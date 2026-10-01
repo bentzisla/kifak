@@ -1,4 +1,4 @@
-import type { SessionSummary } from '@/data/types';
+import type { SessionSummary } from '@app/core';
 import { create } from 'zustand';
 
 /**
