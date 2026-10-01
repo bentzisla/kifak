@@ -62,6 +62,12 @@ await click('gender-' + G); await click('onb-next');
 await click('start-letters'); await click('onb-next');
 await click('goal-10'); await click('onb-next'); await pause(1500);
 let stepNo = 0;
+// Open a step from the Learn map rather than "continue": once >= 10 items are due, Continue starts a review instead.
+async function openRow(id) {
+  const close = p.locator('[data-testid="whats-new-close"]:visible').first();
+  if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+  await p.locator(`[data-testid="lesson-row-${id}"]:visible`).first().click({ timeout: 8000 }); await pause(1000);
+}
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
@@ -101,19 +107,19 @@ async function playLesson(lesson) {
 const t0 = Date.now();
 for (const unit of course.units) {
   for (const lesson of unit.lessonsData) {
-    if (stepNo++ > 0) { await click('continue-path'); await pause(1000); }
+    if (stepNo++ > 0) { await openRow(lesson.id); }
     await playLesson(lesson);
     await pause(1500); await shot('complete-' + lesson.id);
-    await click('complete-continue'); await pause(800);
+    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
   }
   if (unit.checkpoint) {
-    await click('continue-path'); await pause(1000);
+    await openRow('checkpoint-' + unit.id);
     await p.locator('[data-testid="checkpoint-start"]:visible').first().waitFor({ timeout: 8000 });
     await click('checkpoint-start'); await pause(500);
     await playLesson(checkpointLesson(unit));
     await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
     await pause(1200); await shot('checkpoint-' + unit.id);
-    await click('complete-continue'); await pause(800);
+    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
   }
 }
 await shot('learn-end');
