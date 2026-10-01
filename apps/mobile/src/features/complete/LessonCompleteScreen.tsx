@@ -1,4 +1,4 @@
-import { dailyGoalProgress, dailyGoalXp } from '@app/core';
+import { dailyGoalProgress, dailyGoalXp, isReviewLessonId } from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
 import { View } from 'react-native';
 
@@ -21,12 +21,22 @@ export default function LessonCompleteScreen() {
   const pct = Math.round(summary.accuracy * 100);
   const goal = dailyGoalProgress(todayXp, dailyGoalXp(minutes));
   const words = summary.newItemsLearned.map((id) => lexicon[id]).filter((x) => x !== undefined);
-  const title = pct === 100 ? 'מושלם!' : pct >= 60 ? 'כל הכבוד!' : 'סיימתם! כל חזרה מחזקת';
+  const isReview = isReviewLessonId(last.lessonId);
+  const title = isReview
+    ? pct >= 60
+      ? 'סיימתם את החזרה!'
+      : 'סיימתם את החזרה! כל חזרה מחזקת'
+    : pct === 100 ? 'מושלם!' : pct >= 60 ? 'כל הכבוד!' : 'סיימתם! כל חזרה מחזקת';
 
   return (
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }}>
-        <AppText variant="heDisplay">{title}</AppText>
+        <AppText variant="heDisplay" testID={isReview ? 'complete-review-title' : undefined}>
+          {title}
+        </AppText>
+        {isReview && (
+          <AppText variant="heBody" color="textSecondary">{`חזרה על ${last.summary.itemGrades.length} פריטים`}</AppText>
+        )}
 
         <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
           <Card variant="flat" style={{ flex: 1 }}>
@@ -62,7 +72,12 @@ export default function LessonCompleteScreen() {
           </View>
         )}
 
-        <Button testID="complete-continue" title="המשך" onPress={() => router.replace('/learn')} fullWidth />
+        <Button
+          testID="complete-continue"
+          title="המשך"
+          onPress={() => router.replace(isReview ? '/practice' : '/learn')}
+          fullWidth
+        />
       </View>
     </Screen>
   );

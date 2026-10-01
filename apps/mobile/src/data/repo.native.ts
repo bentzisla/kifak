@@ -53,6 +53,10 @@ const userPrefs = sqliteTable('user_prefs', {
   audioOn: integer('audio_on', { mode: 'boolean' }).notNull(),
   micOn: integer('mic_on', { mode: 'boolean' }).notNull(),
   onboarded: integer('onboarded', { mode: 'boolean' }).notNull(),
+  theme: text('theme').notNull().default('system'),
+  arabicScale: real('arabic_scale').notNull().default(1),
+  reminderEnabled: integer('reminder_enabled', { mode: 'boolean' }).notNull().default(false),
+  reminderTime: text('reminder_time').notNull().default('20:00'),
 });
 
 const SCHEMA_SQL = `
@@ -68,6 +72,17 @@ CREATE TABLE IF NOT EXISTS user_prefs (id INTEGER PRIMARY KEY NOT NULL, name TEX
 
 export function initSchema(sqlite: SQLiteDatabase): void {
   sqlite.execSync(SCHEMA_SQL);
+  // Columns added after the first release: ALTER TABLE only when missing (existing installs already have the table).
+  const have = new Set(sqlite.getAllSync<{ name: string }>('PRAGMA table_info(user_prefs)').map((c) => c.name));
+  const added: [string, string][] = [
+    ['theme', "TEXT NOT NULL DEFAULT 'system'"],
+    ['arabic_scale', 'REAL NOT NULL DEFAULT 1'],
+    ['reminder_enabled', 'INTEGER NOT NULL DEFAULT 0'],
+    ['reminder_time', "TEXT NOT NULL DEFAULT '20:00'"],
+  ];
+  for (const [col, def] of added) {
+    if (!have.has(col)) sqlite.execSync(`ALTER TABLE user_prefs ADD COLUMN ${col} ${def}`);
+  }
 }
 
 export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
@@ -89,6 +104,10 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         audioOn: row.audioOn,
         micOn: row.micOn,
         onboarded: row.onboarded,
+        theme: row.theme === 'light' || row.theme === 'dark' ? row.theme : 'system',
+        arabicScale: row.arabicScale === 1.15 || row.arabicScale === 1.3 ? row.arabicScale : 1,
+        reminderEnabled: row.reminderEnabled,
+        reminderTime: row.reminderTime,
       };
     },
     async savePrefs(p) {
@@ -103,6 +122,10 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         audioOn: p.audioOn,
         micOn: p.micOn,
         onboarded: p.onboarded,
+        theme: p.theme,
+        arabicScale: p.arabicScale,
+        reminderEnabled: p.reminderEnabled,
+        reminderTime: p.reminderTime,
       };
       db.insert(userPrefs).values(values).onConflictDoUpdate({ target: userPrefs.id, set: values }).run();
     },
@@ -123,6 +146,10 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         .from(xpLog)
         .where(eq(xpLog.localDay, day))
         .get();
+      return row?.total ?? 0;
+    },
+    async totalXp() {
+      const row = db.select({ total: sql<number>`coalesce(sum(${xpLog.amount}), 0)` }).from(xpLog).get();
       return row?.total ?? 0;
     },
     async getStreak(): Promise<StreakState> {

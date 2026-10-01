@@ -2,6 +2,9 @@ import type { CardJson, LocalDay, PathState, StreakState, XpLogEntry } from '@ap
 
 export type DailyGoalMinutes = 5 | 10 | 15 | 20;
 
+export type ThemePref = 'system' | 'light' | 'dark';
+export type ArabicScale = 1 | 1.15 | 1.3;
+
 export type UserPrefs = {
   name?: string;
   addressGender: 'm' | 'f';
@@ -15,6 +18,11 @@ export type UserPrefs = {
   audioOn: boolean;
   micOn: boolean;
   onboarded: boolean;
+  theme: ThemePref;
+  arabicScale: ArabicScale;
+  reminderEnabled: boolean;
+  /** 'HH:MM' local time of the daily reminder. */
+  reminderTime: string;
 };
 
 export const defaultPrefs: UserPrefs = {
@@ -26,6 +34,10 @@ export const defaultPrefs: UserPrefs = {
   audioOn: true,
   micOn: true,
   onboarded: false,
+  theme: 'system',
+  arabicScale: 1,
+  reminderEnabled: false,
+  reminderTime: '20:00',
 };
 
 export const defaultPath: StoredPath = { nextIndex: 0, includeSection0: true };
@@ -45,6 +57,8 @@ export interface ProgressRepo {
   /** Append-only. */
   appendXp(entry: XpLogEntry): Promise<void>;
   xpOnDay(day: LocalDay): Promise<number>;
+  /** Sum of the whole xp_log. */
+  totalXp(): Promise<number>;
 
   getStreak(): Promise<StreakState>;
   setStreak(streak: StreakState): Promise<void>;

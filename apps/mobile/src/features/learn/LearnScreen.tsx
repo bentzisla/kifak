@@ -6,7 +6,7 @@ import { Pressable, View } from 'react-native';
 import { getUnit, useAppStore } from '@/data';
 import { AppText, Button, Card, ProgressBar, Screen, useTheme } from '@/ui';
 
-type Notice = { kind: 'review' | 'checkpoint' | 'finished' } | null;
+type Notice = { kind: 'checkpoint' | 'finished' } | null;
 
 function useOpenLesson() {
   const router = useRouter();
@@ -92,10 +92,11 @@ function PathRow({ step, index, onOpen }: { step: PathStep; index: number; onOpe
 export default function LearnScreen() {
   const { theme } = useTheme();
   const open = useOpenLesson();
+  const router = useRouter();
   const steps = useAppStore((s) => s.steps);
   const [notice, setNotice] = useState<Notice>(null);
 
-  const onContinue = () => {
+  const onContinue = async () => {
     const state = useAppStore.getState();
     const action = state.continueAction();
     setNotice(null);
@@ -108,12 +109,12 @@ export default function LearnScreen() {
       setNotice({ kind: 'checkpoint' });
     };
 
-    switch (action.kind) {
+        switch (action.kind) {
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
       case 'review':
-        // Review arrives in the next milestone: say so, then carry on with the next lesson.
-        setNotice({ kind: 'review' });
+        // Falls back to the path when no review lesson can be built (e.g. no usable exercises).
+        if (await state.startReview(new Date())) return router.push('/review');
         return openCurrent();
       case 'checkpoint':
         return setNotice({ kind: 'checkpoint' });
@@ -138,11 +139,6 @@ export default function LearnScreen() {
 
         <Button testID="continue-path" title="המשך" onPress={onContinue} fullWidth />
 
-        {notice?.kind === 'review' && (
-          <Card variant="soft" testID="notice-review">
-            <AppText variant="heBody">חזרה על מילים תגיע בגרסה הבאה. בינתיים ממשיכים לשיעור הבא.</AppText>
-          </Card>
-        )}
         {notice?.kind === 'checkpoint' && (
           <Card variant="soft" testID="notice-checkpoint">
             <AppText variant="heH3">בקרוב</AppText>

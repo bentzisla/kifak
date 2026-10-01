@@ -1,5 +1,11 @@
+import type { Lesson } from '@app/content-schema';
 import {
+  buildReviewLesson,
   completeStep,
+  dueItems,
+  pickExtraPracticeItems,
+  pickPracticeItems,
+  reviewXp,
   continueAction as coreContinueAction,
   displayStreak,
   emptyStreak,
@@ -17,7 +23,7 @@ import {
 import { getCalendars } from 'expo-localization';
 import { create } from 'zustand';
 
-import { buildPath } from './content';
+import { buildPath, course, lexicon } from './content';
 import { createRepo, defaultPrefs, type LessonProgress, type ProgressRepo, type UserPrefs } from './repo';
 
 const FALLBACK_TIME_ZONE = 'Asia/Jerusalem';
@@ -30,6 +36,14 @@ export function deviceTimeZone(): string {
     return FALLBACK_TIME_ZONE;
   }
 }
+
+export type RecordReviewInput = {
+  lessonId: string;
+  result: SessionSummary;
+  now: Date;
+};
+
+const ALL_LESSONS: Lesson[] = course.units.flatMap((u) => u.lessonsData);
 
 export type RecordLessonInput = {
   lessonId: string;
@@ -48,13 +62,30 @@ type AppState = {
   /** Raw streak; use `displayedStreak()` for the value to show today. */
   streak: StreakState;
   todayXp: number;
+  /** Sum of the whole xp_log. */
+  totalXp: number;
   dueCount: number;
+  /** Number of items with an FSRS card, i.e. learned (null until first computed). */
+  learnedCount: number;
+  /** The synthetic lesson of the review in progress (set by `startReview`). */
+  reviewLesson?: Lesson;
+  /** True when the current review is "extra practice" (nothing was due). */
+  reviewIsExtra: boolean;
   lessonProgress: Record<string, LessonProgress>;
 
   init(): Promise<void>;
   completeOnboarding(prefs: Partial<UserPrefs>): Promise<void>;
   updatePrefs(partial: Partial<UserPrefs>): Promise<void>;
   recordLessonResult(input: RecordLessonInput): Promise<void>;
+  /**
+   * Builds the review session: the most overdue due items (<= 15); when nothing is due but items were learned,
+   * "extra practice" on the weakest learned items. Returns undefined when nothing is learned (or no exercise exists).
+   */
+  startReview(now: Date): Promise<Lesson | undefined>;
+  /** FSRS grades + review XP + streak day. Never advances the path. */
+  recordReviewResult(input: RecordReviewInput): Promise<void>;
+  /** Recomputes dueCount / learnedCount from the repo. */
+  refreshDue(now?: Date): Promise<void>;
   continueAction(now?: Date): ContinueAction;
   /** Streak to display now (0 once a full day was missed). */
   displayedStreak(now?: Date): number;
@@ -85,27 +116,35 @@ export const useAppStore = create<AppState>((set, get) => ({
   path: { nextIndex: 0 },
   streak: emptyStreak,
   todayXp: 0,
+  totalXp: 0,
   dueCount: 0,
+  learnedCount: 0,
+  reviewLesson: undefined,
+  reviewIsExtra: false,
   lessonProgress: {},
 
   async init() {
     const r = getRepo();
     const now = new Date();
-    const [prefs, storedPath, streak, todayXp, dueCount, progress] = await Promise.all([
+    const [prefs, storedPath, streak, todayXp, totalXp, dueCount, progress] = await Promise.all([
       r.loadPrefs(),
       r.getPath(),
       r.getStreak(),
       r.xpOnDay(today(now)),
+      r.totalXp(),
       r.countDue(now),
       r.getLessonProgress(),
     ]);
+    const learnedCount = Object.keys(await r.getCards()).length;
     set({
       ready: true,
+      learnedCount,
       prefs,
       steps: buildPath(storedPath.includeSection0),
       path: { nextIndex: storedPath.nextIndex },
       streak,
       todayXp,
+      totalXp,
       dueCount,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
     });
@@ -137,14 +176,61 @@ export const useAppStore = create<AppState>((set, get) => ({
     await gradeItems(r, result, now);
     await r.setPath({ nextIndex: path.nextIndex, includeSection0: get().prefs.includeSection0 });
 
-    const [todayXp, dueCount, progress] = await Promise.all([r.xpOnDay(day), r.countDue(now), r.getLessonProgress()]);
+    const [todayXp, totalXp, dueCount, progress, cards] = await Promise.all([
+      r.xpOnDay(day),
+      r.totalXp(),
+      r.countDue(now),
+      r.getLessonProgress(),
+      r.getCards(),
+    ]);
     set({
       streak,
       path,
       todayXp,
+      totalXp,
       dueCount,
+      learnedCount: Object.keys(cards).length,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
     });
+  },
+
+  async startReview(now) {
+    const r = getRepo();
+    const cards = await r.getCards();
+    const states = Object.entries(cards).map(([itemId, card]) => ({ itemId, card }));
+    if (states.length === 0) return undefined;
+    const due = pickPracticeItems(states, now);
+    const extra = due.length === 0;
+    const picked = extra ? pickExtraPracticeItems(states) : due;
+    const lesson = buildReviewLesson({
+      items: picked.map((p) => p.itemId),
+      lessons: ALL_LESSONS,
+      lexicon,
+      seedOrNow: now,
+      day: today(now),
+      enabledKinds: course.course.enabledExerciseKinds,
+    });
+    if (lesson.exercises.length === 0) return undefined;
+    set({ reviewLesson: lesson, reviewIsExtra: extra, dueCount: dueItems(states, now).length, learnedCount: states.length });
+    return lesson;
+  },
+
+  async recordReviewResult({ result, now }) {
+    const r = getRepo();
+    const day = today(now);
+    const streak = recordActivity(get().streak, day);
+    await r.appendXp({ amount: reviewXp(), source: 'review', localDay: day });
+    await r.setStreak(streak);
+    await gradeItems(r, result, now);
+    set({ streak });
+    await get().refreshDue(now);
+    set({ todayXp: await r.xpOnDay(day), totalXp: await r.totalXp() });
+  },
+
+  async refreshDue(now = new Date()) {
+    const r = getRepo();
+    const [dueCount, cards] = await Promise.all([r.countDue(now), r.getCards()]);
+    set({ dueCount, learnedCount: Object.keys(cards).length });
   },
 
   continueAction() {
@@ -164,7 +250,11 @@ export const useAppStore = create<AppState>((set, get) => ({
       path: { nextIndex: 0 },
       streak: emptyStreak,
       todayXp: 0,
+      totalXp: 0,
       dueCount: 0,
+      learnedCount: 0,
+      reviewLesson: undefined,
+      reviewIsExtra: false,
       lessonProgress: {},
     });
   },

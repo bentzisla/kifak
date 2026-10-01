@@ -11,6 +11,7 @@ import {
   type Answer,
   type CheckResult,
   type SessionState,
+  type SessionSummary,
 } from '@app/core';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -34,13 +35,18 @@ const DONT_KNOW = new Set(['type_translit', 'type_ar', 'listen_type']);
 interface Props {
   lesson: Lesson;
   stepIndex: number;
+  /**
+   * Called with the summary when the session ends (reviews). When omitted the player records the lesson result
+   * on the path and opens the lesson-complete screen, as before.
+   */
+  onFinish?: (summary: SessionSummary) => Promise<void> | void;
 }
 
 /**
  * Thin shell over the core engine: createSession -> current -> submit -> advance -> finishSession.
  * All grading happens in `submit`; this file only wires UI state, feedback and navigation.
  */
-export function LessonPlayer({ lesson, stepIndex }: Props) {
+export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const { theme } = useTheme();
   const prefs = useAppStore((s) => s.prefs);
   const unitSection = getUnit(lesson.id.split('.')[0] ?? '')?.section ?? 1;
@@ -116,6 +122,14 @@ export function LessonPlayer({ lesson, stepIndex }: Props) {
     finishing.current = true;
     const summary = finishSession(session, lesson);
     void (async () => {
+      if (onFinish) {
+        try {
+          await onFinish(summary);
+        } catch (e) {
+          console.warn('[lesson] onFinish failed', e);
+        }
+        return;
+      }
       try {
         await useAppStore.getState().recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now: new Date() });
       } catch (e) {
@@ -124,7 +138,7 @@ export function LessonPlayer({ lesson, stepIndex }: Props) {
       useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex });
       router.replace('/lesson-complete');
     })();
-  }, [session, lesson, stepIndex]);
+  }, [session, lesson, stepIndex, onFinish]);
 
   // ---- exit -----------------------------------------------------------------------------------------
   useEffect(() => {
