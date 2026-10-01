@@ -1,18 +1,15 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, ProgressBar, space, useTheme } from '@/ui';
+import { Icon, ProgressBar, space } from '@/ui';
 
 import { rowFromRight } from './layout';
 
-/** Top bar: ✕ at the start (right) edge, lesson ProgressBar filling the rest. */
+/** Top bar: close icon at the start (right) edge, lesson ProgressBar filling the rest. */
 export function LessonHeader({ ratio, onClose }: { ratio: number; onClose: () => void }) {
-  const { theme } = useTheme();
   return (
     <View style={styles.row}>
       <Pressable testID="close" accessibilityRole="button" accessibilityLabel="יציאה מהשיעור" onPress={onClose} style={styles.close}>
-        <AppText variant="heH2" style={{ color: theme.colors.textSecondary }}>
-          ✕
-        </AppText>
+        <Icon name="close" size={26} color="textSecondary" />
       </Pressable>
       <View style={styles.bar} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(ratio * 100) }}>
         <ProgressBar ratio={ratio} variant="lesson" />

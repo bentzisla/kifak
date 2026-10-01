@@ -1,10 +1,14 @@
 import { dailyGoalProgress, dailyGoalXp, isCheckpointLessonId, isReviewLessonId } from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
-import { ScrollView, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, ScrollView, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useLastResult } from '@/features/lesson/result';
-import { AppText, ArabicText, Button, Card, ProgressBar, Screen, Star8, useTheme } from '@/ui';
+import { AppText, ArabicText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
+
+/** Taps on the primary action are ignored for this long after the screen appears (no accidental skip). */
+const ARM_DELAY_MS = 1000;
 
 export default function LessonCompleteScreen() {
   const router = useRouter();
@@ -14,6 +18,16 @@ export default function LessonCompleteScreen() {
   const todayXp = useAppStore((s) => s.todayXp);
   const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
   const gender = useAppStore((s) => s.prefs.addressGender);
+
+  const [armed, setArmed] = useState(false);
+  const fade = useRef(new Animated.Value(0.4)).current;
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setArmed(true);
+      Animated.timing(fade, { toValue: 1, duration: 250, useNativeDriver: true }).start();
+    }, ARM_DELAY_MS);
+    return () => clearTimeout(t);
+  }, [fade]);
 
   if (!last) return <Redirect href="/learn" />;
 
@@ -41,9 +55,12 @@ export default function LessonCompleteScreen() {
 
   const goalCard = (
     <Card variant="flat" style={{ gap: theme.space.s3 }}>
-      <AppText variant="heBodyStrong" style={{ textAlign: 'center' }}>
-        {goal.reached ? `היעד היומי הושלם ✓ ${goalDone}/${goal.goal} XP` : `עוד ${goal.left} XP ליעד היומי`}
-      </AppText>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: theme.space.s2 }}>
+        {goal.reached && <Icon name="check" size={20} color="success" strokeWidth={3} />}
+        <AppText variant="heBodyStrong" style={{ textAlign: 'center' }}>
+          {goal.reached ? `היעד היומי הושלם ${goalDone}/${goal.goal} XP` : `עוד ${goal.left} XP ליעד היומי`}
+        </AppText>
+      </View>
       <ProgressBar ratio={goal.reached ? 1 : goal.fraction} variant="thin" />
     </Card>
   );
@@ -67,15 +84,20 @@ export default function LessonCompleteScreen() {
     </AppText>
   );
 
-  const footer = (
-    <View style={{ paddingVertical: theme.space.s4 }}>
+  // Deliberately NOT bottom-pinned: the in-lesson "המשך"/"בדיקה" button lives at the bottom, so the summary's
+  // action sits mid-screen under the stats, and ignores taps until the screen has settled.
+  const action = (
+    <Animated.View style={{ opacity: fade, paddingVertical: theme.space.s3 }}>
       <Button
         testID="complete-continue"
-        title="המשך"
-        onPress={() => router.replace(isReview ? '/practice' : '/learn')}
+        title="סיום"
+        disabled={!armed}
+        onPress={() => {
+          if (armed) router.replace(isReview ? '/practice' : '/learn');
+        }}
         fullWidth
       />
-    </View>
+    </Animated.View>
   );
 
   if (isCheckpoint) {
@@ -84,14 +106,14 @@ export default function LessonCompleteScreen() {
         <View style={{ flex: 1, justifyContent: 'center', gap: theme.space.s7 }}>
           <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
             <Star8 size={128}>
-              <AppText variant="heDisplay" color="onPrimarySoft">✓</AppText>
+              <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
             </Star8>
             {titleNode}
           </View>
           {stats}
           {goalCard}
+          {action}
         </View>
-        {footer}
       </Screen>
     );
   }
@@ -110,6 +132,7 @@ export default function LessonCompleteScreen() {
 
         {stats}
         {goalCard}
+        {action}
 
         {words.length > 0 && (
           <View style={{ gap: theme.space.s3 }}>
@@ -137,7 +160,6 @@ export default function LessonCompleteScreen() {
           </View>
         )}
       </ScrollView>
-      {footer}
     </Screen>
   );
 }
