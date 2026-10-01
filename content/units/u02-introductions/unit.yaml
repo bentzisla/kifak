@@ -3,7 +3,7 @@
 # TODO(native): Spec ambiguity (conservative choice): the free "home town" slot is not authored — only the listed cities are used; no content/lexicon/places file exists.
 id: u02
 section: 1
-titleHe: אני ...
+titleHe: נעים להכיר! אני...
 goalHe: בסוף היחידה {תוכל|תוכלי} להציג את עצמך בשם, לשאול אדם חדש איך קוראים לו ומאיפה הוא, לספר מאיפה {אתה|את} ומה {אתה|את} עושה (מקצוע או לימודים), ולהגיב ל"נעים להכיר".
 canDoHe:
 - "להציג את עצמך למי שפוגשים בבית קפה — «أنا اسمي …»"

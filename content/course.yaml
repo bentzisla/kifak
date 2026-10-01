@@ -38,13 +38,13 @@ sections:
     titleHe: שלום! מה נשמע?
     dir: u01-greetings
   - id: u02
-    titleHe: אני ...
+    titleHe: נעים להכיר! אני...
     dir: u02-introductions
   - id: u03
     titleHe: רוצה!
     dir: u03-i-want
   - id: u04
-    titleHe: יש? אין?
+    titleHe: יש לכם…? לשאול בכל מקום
     dir: u04-there-is
   - id: u05
     titleHe: איפה?

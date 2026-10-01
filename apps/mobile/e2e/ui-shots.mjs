@@ -70,7 +70,7 @@ async function playLesson(lesson) {
     try {
       if (!seen.has(ex.kind)) { await pause(600); await shot('ex-' + ex.kind); }
       switch (ex.kind) {
-        case 'intro_card': case 'grammar_tip': await click('continue'); continue;
+        case 'intro_card': case 'grammar_tip': case 'tip_card': await click('continue'); continue;
         case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say': case 'fill_gap':
           await click('option-' + ex.answer); await click('check'); break;
         case 'tile_build': await tiles(rg(ex.answer).ar); await click('check'); break;

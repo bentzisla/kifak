@@ -67,7 +67,7 @@ async function playLesson(lesson) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
     try {
       switch (ex.kind) {
-        case 'intro_card': case 'grammar_tip': await click('continue'); continue;
+        case 'intro_card': case 'grammar_tip': case 'tip_card': await click('continue'); continue;
         case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say': case 'fill_gap':
           await click('option-' + ex.answer); await click('check'); break;
         case 'tile_build': await tiles(rg(ex.answer).ar); await click('check'); break;
@@ -112,7 +112,7 @@ for (const unit of course.units) {
     await click('checkpoint-start'); await pause(500);
     await playLesson(checkpointLesson(unit));
     await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
-    await shot('checkpoint-' + unit.id);
+    await pause(1200); await shot('checkpoint-' + unit.id);
     await click('complete-continue'); await pause(800);
   }
 }

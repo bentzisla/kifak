@@ -1,7 +1,7 @@
 id: u01
 section: 1
 titleHe: ברוכים הבאים
-goalHe: אחרי היחידה תוכל/י לבחור בין שלום ובלס
+goalHe: אחרי היחידה {תוכל|תוכלי} לבחור בין שלום ובלס
 frames:
   - f.bidda_speak
 newItems:
