@@ -67,15 +67,15 @@ export function ChoiceList({ items, disabled, onChange, correctIndex }: Props) {
 }
 
 const styles = StyleSheet.create({
-  list: { gap: space.s3, alignSelf: 'stretch' },
+  list: { gap: space.s2, alignSelf: 'stretch' },
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
   card: {
     flex: 1,
-    minHeight: 64,
+    minHeight: 52,
     borderWidth: 2,
     borderRadius: 16,
-    paddingHorizontal: space.s5,
-    paddingVertical: space.s3,
+    paddingHorizontal: space.s4,
+    paddingVertical: space.s1,
     justifyContent: 'center',
     alignItems: 'center',
   },
