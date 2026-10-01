@@ -32,3 +32,4 @@ desktop.ini
 
 # Compiled content (pnpm build-content)
 generated/
+tts-samples/

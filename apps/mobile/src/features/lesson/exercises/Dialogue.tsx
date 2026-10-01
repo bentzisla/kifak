@@ -40,6 +40,10 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
   const reported = useRef(false);
 
   const npc = course.characters.find((ch) => lines.some((l) => l.speaker === ch.id));
+  const speakerGenderOf = (speaker: string): 'm' | 'f' | undefined => {
+    const g = course.characters.find((ch) => ch.id === speaker)?.gender;
+    return g === 'm' || g === 'f' ? g : undefined;
+  };
   const nameOf = (speaker: string) =>
     speaker === 'user' ? 'אתם' : (course.characters.find((ch) => ch.id === speaker)?.nameHe ?? speaker);
 
@@ -50,7 +54,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
   // Character lines (and user lines without a task) just play and move on.
   useEffect(() => {
     if (!line || isTask) return;
-    if (line.speaker !== 'user') play(line.text);
+    if (line.speaker !== 'user') play(line.text, { speakerGender: speakerGenderOf(line.speaker) });
     const t = setTimeout(() => setCur((x) => x + 1), CHARACTER_LINE_MS);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -121,7 +125,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
               ) : (
                 <View style={styles.bubbleRow}>
                   <ArabicBlock text={shownText} gender={gender} showTranslit={showTranslit} size={isLast ? 'M' : 'S'} />
-                  {!mine && <AudioButton size="sm" onPress={() => play(l.text)} />}
+                  {!mine && <AudioButton size="sm" onPress={() => play(l.text, { speakerGender: speakerGenderOf(l.speaker) })} />}
                 </View>
               )}
               {res && res !== 'skipped' && (
