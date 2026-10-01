@@ -38,7 +38,7 @@ exercises:
   - לא, תודה
   - על לא דבר
   - בבקשה (הנה, קח)
-  - מה אתה/את רוצה?
+  - 'מה {אתה|את} רוצה?'
   answer: 0
 - kind: listen_select
   prompt: w.biddha
@@ -49,7 +49,7 @@ exercises:
   - הרבה
   answer: 0
 - kind: what_would_you_say
-  situationHe: אבו סמיר שואל "شو بدّك؟" ואת/ה רוצה קפה.
+  situationHe: 'אבו סמיר שואל "شو بدّك؟" ו{אתה|את} רוצה קפה.'
   options:
   - ar: بدّي قهوة، لو سمحت
     heTranslit: בִּדִּי אַהְוֶה, לַו סַמַחְתּ
@@ -62,7 +62,8 @@ exercises:
     heTranslit: מַע אִסַּלַאמֶה
   answer: 0
 - kind: what_would_you_say
-  situationHe: מציעים לך סוכר ואת/ה לא רוצה.
+  situationHe: 'מציעים לך סוכר ו{אתה|את} לא רוצה.'
+  explainHe: 'لأ، شكرا הוא סירוב מנומס. العفو היא תשובה ל"תודה", לא סירוב.'
   options:
   - ar: العفو
     heTranslit: אִלְעַפוּ
@@ -82,6 +83,7 @@ exercises:
   answer: 1
 - kind: what_would_you_say
   situationHe: קיבלת קפה מאבו סמיר. מה אומרים?
+  explainHe: 'العفو היא התשובה של מי שנתן, לא של מי שקיבל. מי שקיבל אומר شكرا, ובחום: شكرا كتير.'
   options:
   - ar: شكرا كتير!
     heTranslit: שֻכְּרַן כְּתִיר!
@@ -113,6 +115,7 @@ exercises:
   - شكرا
 - kind: tile_build
   promptHe: לא, תודה. אני לא רוצה כלום
+  explainHe: 'ما بدّي شي = "אני לא רוצה כלום". שימו לב ל-ما לפני بدّي.'
   answer:
     ar: لأ، شكرا. ما بدّي شي
     heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי שִי
@@ -149,7 +152,7 @@ exercises:
     heTranslit: בִּדִּי עַצִיר
   - ar: بدّي مي
     heTranslit: בִּדִּי מַיּ
-  promptHe: אבו סמיר שואל מה אתה/את רוצה. ענו.
+  promptHe: 'אבו סמיר שואל מה {אתה|את} רוצה. ענו.'
 - kind: speak_respond
   questionAudio:
     ar: بدّك سكّر؟ / بدِّك سكّر؟

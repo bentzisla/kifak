@@ -116,7 +116,7 @@ items:
         ar: من وين إنتِ؟
         heTranslit: מִן וֵין אִנְתִ?
   he:
-  - מאיפה אתה? / מאיפה את?
+  - מאיפה {אתה|את}?
   pos: phrase
   msaContrast:
     ar: مِن أين أنتَ؟
@@ -154,6 +154,7 @@ items:
   tags:
   - u02
   reviewStatus: draft
+# TODO(native): final -a of حيفا / عكّا / يافا: short (ḥēfa, ʕakka, yāfa) in speech - keep long marker ַא in translit?
 - id: w.haifa
   kind: word
   text:
@@ -460,19 +461,19 @@ items:
   tags:
   - u02
   reviewStatus: draft
-# TODO(native): ممرّض — ض pronounced ḍ (צ') in mmarrḍ? Common alternative أخ/أخت in hospital?
+# TODO(native): feminine ممرّضة written with final -a (after emphatic ض, per 04 §2); confirm. Also elided spoken forms (mmarrḍa / ṭālbe)? ممرّض — ض pronounced ḍ (צ') in mmarrḍ? Common alternative أخ/أخت in hospital?
 - id: w.mumarrid
   kind: word
   text:
     ar: ممرّض / ممرّضة
-    heTranslit: מְמַרֵּצ' / מְמַרֵּצ'ֶה
+    heTranslit: מְמַרֵּצ' / מְמַרֵּצ'ַה
     byGender:
       m:
         ar: ممرّض
         heTranslit: מְמַרֵּצ'
       f:
         ar: ممرّضة
-        heTranslit: מְמַרֵּצ'ֶה
+        heTranslit: מְמַרֵּצ'ַה
   he:
   - אח / אחות (סיעוד)
   pos: noun

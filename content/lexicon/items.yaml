@@ -202,6 +202,7 @@ items:
   tags:
   - u01
   reviewStatus: draft
+# TODO(native): 2nd-person suffix and pronoun vowels as taught (-ak/-ik, إنتَ/إنتِ = inta/inti): confirm vs. urban Palestinian -ek / inte.
 - id: c.keefak
   kind: chunk
   text:
@@ -283,7 +284,7 @@ items:
   kind: chunk
   text:
     ar: الحمد لله
-    arVocalized: الحَمْدُ لِله
+    arVocalized: الحَمْد لِله
     heTranslit: אִלְחַמְדִלְלַה
   he:
   - ברוך השם
@@ -363,6 +364,7 @@ items:
   tags:
   - u01
   reviewStatus: draft
+# TODO(native): arVocalized keeps the diphthong (الخَيْر khayr); spoken form is xēr (translit ח'ֵיר). Casual short form صباحو (sabāḥo) not taught - confirm natural.
 - id: c.sabah_elkheer
   kind: chunk
   text:
@@ -520,6 +522,7 @@ items:
   tags:
   - u01
   reviewStatus: draft
+# TODO(native): masculine pronoun إنتَ spoken inta or inte in urban Palestinian? (kept inta per spec)
 - id: w.inta
   kind: word
   text:
@@ -636,6 +639,7 @@ items:
   tags:
   - u01
   reviewStatus: draft
+# TODO(native): bare يسلمو as thanks (vs يسلمو إيديك / يسلموا) - confirm it is natural alone, used by all genders to anyone.
 - id: c.yislamo
   kind: chunk
   text:
