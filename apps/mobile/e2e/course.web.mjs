@@ -28,6 +28,17 @@ const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
 const click = async (id) => { await p.locator(`[data-testid="${id}"]:visible`).first().click({ timeout: 8000 }); await pause(); };
+// Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
+const awaitTask = async (line) => {
+  const id = line.userTask === "speak" ? "self-ok" : line.userTask === "select" ? "option-" + line.answer : "line-check";
+  for (let i = 0; i < 60; i++) {
+    if (await p.locator(`[data-testid="${id}"]:visible`).count()) break;
+    const next = p.locator("[data-testid=\"dialogue-next\"]:visible").first();
+    if (await next.count()) await next.click({ timeout: 2000 }).catch(() => {});
+    await p.waitForTimeout(250);
+  }
+  await pause(300);
+};
 const shot = (n) => p.screenshot({ path: `${shotsDir}/${n}.png` });
 const rg = (t) => (t.byGender && t.byGender[G]) ? { ...t, ...t.byGender[G] } : t;
 const strip = (s) => s.replace(/[\u064B-\u065F\u0670،؟?!.,]/g, '').trim();
