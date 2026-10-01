@@ -25,17 +25,48 @@ function StatsCard() {
   const todayXp = useAppStore((s) => s.todayXp);
   const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
   const goal = dailyGoalProgress(todayXp, dailyGoalXp(minutes));
+  const shown = Math.min(goal.done, goal.goal);
   return (
     <Card variant="flat" style={{ gap: theme.space.s3 }} testID="learn-stats">
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <AppText variant="heBodyStrong" color="streakText" testID="streak-value">{`🔥 רצף: ${streak}`}</AppText>
-        <AppText variant="heBodyStrong" testID="xp-value">{`${goal.done}/${goal.goal} XP היום`}</AppText>
+        <AppText variant="heBodyStrong" testID="xp-value">{`${shown}/${goal.goal} XP היום`}</AppText>
       </View>
       <ProgressBar ratio={goal.fraction} variant="thin" />
       <AppText variant="heBody" color="textSecondary">
         {goal.reached ? 'היעד היומי הושלם!' : `עוד ${goal.left} XP ליעד היומי`}
       </AppText>
     </Card>
+  );
+}
+
+function UnitHeader({ unitId, items }: { unitId: string; items: { step: PathStep; index: number }[] }) {
+  const { theme } = useTheme();
+  const unit = getUnit(unitId);
+  const done = useAppStore((s) => items.filter(({ index }) => stepStatus(s.path, index) === 'done').length);
+  const total = items.length;
+  return (
+    <View
+      testID={`unit-header-${unitId}`}
+      style={{
+        gap: theme.space.s3,
+        marginTop: theme.space.s5,
+        padding: theme.space.s5,
+        borderRadius: theme.radius.lg,
+        backgroundColor: theme.colors.primarySoft,
+      }}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s3 }}>
+        <AppText variant="heH2" color="onPrimarySoft" style={{ flex: 1 }}>{unit?.titleHe ?? unitId}</AppText>
+        <AppText variant="heSmall" color="onPrimarySoft">{`${done}/${total}`}</AppText>
+      </View>
+      {unit?.goalHe ? (
+        <AppText variant="heBody" color="onPrimarySoft">
+          {unit.goalHe}
+        </AppText>
+      ) : null}
+      <ProgressBar ratio={total ? done / total : 0} variant="thin" />
+    </View>
   );
 }
 
@@ -87,16 +118,30 @@ function PathRow({
         minHeight: 64,
         paddingHorizontal: theme.space.s4,
         borderRadius: theme.radius.lg,
-        borderWidth: 2,
-        borderColor: status === 'current' ? c.primary : c.border,
-        backgroundColor: status === 'done' ? c.successSoft : status === 'current' ? c.primarySoft : c.bgSunken,
-        opacity: status === 'locked' ? 0.65 : 1,
+        borderColor: status === 'current' ? c.primary : status === 'done' ? c.success : c.border,
+        borderWidth: status === 'current' ? 3 : 2,
+        borderStyle: status === 'locked' ? 'dashed' : 'solid',
+        backgroundColor: status === 'done' ? c.successSoft : c.surface,
+        opacity: status === 'locked' ? 0.7 : 1,
       }}
     >
-      <AppText variant="heH2">{status === 'done' ? '✓' : status === 'current' ? '●' : '🔒'}</AppText>
+      <View
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: 20,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: status === 'done' ? c.success : status === 'current' ? c.primary : c.disabledFace,
+        }}
+      >
+        <AppText variant="heH3" style={{ color: status === 'locked' ? c.disabledText : c.textInverse, textAlign: 'center' }}>
+          {status === 'done' ? '✓' : status === 'current' ? '▶' : '🔒'}
+        </AppText>
+      </View>
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong">{title}</AppText>
-        <AppText variant="heBody" color="textSecondary">
+        <AppText variant="heBodyStrong" color={status === 'done' ? 'onSuccessSoft' : 'text'}>{title}</AppText>
+        <AppText variant="heSmall" color={status === 'done' ? 'onSuccessSoft' : 'textSecondary'}>
           {stateLabel}
         </AppText>
       </View>
@@ -150,7 +195,7 @@ export default function LearnScreen() {
 
   return (
     <Screen scroll>
-      <View style={{ gap: theme.space.s5 }}>
+      <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
         <StatsCard />
 
         <Button testID="continue-path" title="המשך" onPress={onContinue} fullWidth />
@@ -162,24 +207,14 @@ export default function LearnScreen() {
           </Card>
         )}
 
-        {groups.map((g) => {
-          const unit = getUnit(g.unitId);
-          return (
-            <View key={g.unitId} style={{ gap: theme.space.s3 }}>
-              <View style={{ gap: theme.space.s1, marginTop: theme.space.s4 }}>
-                <AppText variant="heH2">{unit?.titleHe ?? g.unitId}</AppText>
-                {unit?.goalHe ? (
-                  <AppText variant="heBody" color="textSecondary">
-                    {unit.goalHe}
-                  </AppText>
-                ) : null}
-              </View>
-              {g.items.map(({ step, index }) => (
-                <PathRow key={index} step={step} index={index} onOpen={open} onOpenCheckpoint={openCheckpoint} />
-              ))}
-            </View>
-          );
-        })}
+        {groups.map((g) => (
+          <View key={g.unitId} style={{ gap: theme.space.s3 }}>
+            <UnitHeader unitId={g.unitId} items={g.items} />
+            {g.items.map(({ step, index }) => (
+              <PathRow key={index} step={step} index={index} onOpen={open} onOpenCheckpoint={openCheckpoint} />
+            ))}
+          </View>
+        ))}
       </View>
     </Screen>
   );
