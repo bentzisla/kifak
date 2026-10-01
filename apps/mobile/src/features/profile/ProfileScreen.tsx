@@ -6,6 +6,7 @@ import { useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } 
 import { AppText, Card, Screen, useTheme } from '@/ui';
 
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
+import { getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
 import { ResetProgress } from './ResetProgress';
@@ -62,6 +63,20 @@ const SCALES: ArabicScale[] = [1, 1.15, 1.3];
 const SCALE_LABELS: Record<ArabicScale, string> = { 1: 'רגיל', 1.15: 'גדול', 1.3: 'גדול מאוד' };
 const REMINDER_TIMES = ['08:00', '13:00', '18:00', '20:00', '22:00'];
 
+/** The device speech recognizer's status, probed once per app session. */
+function useSpeechStatus(enabled: boolean): SpeechStatus | undefined {
+  const [status, setStatus] = useState(getSpeechStatus);
+  useEffect(() => {
+    if (!enabled || Platform.OS === 'web') return;
+    let live = true;
+    void resolveEngine().then(() => live && setStatus(getSpeechStatus()));
+    return () => {
+      live = false;
+    };
+  }, [enabled]);
+  return status;
+}
+
 export function ProfileScreen() {
   const prefs = useAppStore((s) => s.prefs);
   const updatePrefs = useAppStore((s) => s.updatePrefs);
@@ -70,6 +85,7 @@ export function ProfileScreen() {
   const todayXp = useAppStore((s) => s.todayXp);
   const totalXp = useAppStore((s) => s.totalXp);
   const [reminderDenied, setReminderDenied] = useState(false);
+  const speechStatus = useSpeechStatus(prefs.speechCheck);
   const toggleReminder = async (on: boolean) => {
     if (on) {
       let ok = false;
@@ -154,6 +170,11 @@ export function ProfileScreen() {
             value={prefs.speechCheck}
             onChange={(v) => void updatePrefs({ speechCheck: v })}
           />
+          {prefs.speechCheck && Platform.OS !== 'web' && (
+            <AppText testID="speech-status" variant="heSmall" color={speechStatus?.ok ? 'success' : 'textSecondary'}>
+              {speechStatus ? `מצב: ${speechStatus.label}` : 'בודקים את זיהוי הדיבור…'}
+            </AppText>
+          )}
           <Divider />
           <SegmentedRow<ThemePref>
             title="מצב תצוגה"

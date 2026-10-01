@@ -147,7 +147,7 @@ function SttPanel({
             <Text style={styles.micIcon}>{listening ? '⏹' : processing ? '…' : '🎤'}</Text>
           </Pressable>
           <AppText variant="heSmall" color="textSecondary">
-            {listening ? 'מקשיבים' : processing ? 'בודקים…' : 'לחצו, אמרו, לחצו שוב'}
+            {listening ? 'מקשיבים' : processing ? 'בודקים…' : 'לחצו, אמרו, לחצו שוב (בדיקה אוטומטית)'}
           </AppText>
         </>
       )}

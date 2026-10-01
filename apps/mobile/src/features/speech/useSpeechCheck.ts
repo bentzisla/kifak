@@ -117,8 +117,9 @@ export function useSpeechCheck(): SpeechCheck {
       module.addListener('speechend', () => {
         if (stateRef.current === 'listening') stop();
       }),
-      module.addListener('error', () => {
+      module.addListener('error', (e) => {
         if (aborting.current) return;
+        console.warn(`[speech] recognizer error: ${e.error} ${e.message}`);
         if (stateRef.current === 'listening' || stateRef.current === 'processing') fail();
       }),
       module.addListener('end', () => {
