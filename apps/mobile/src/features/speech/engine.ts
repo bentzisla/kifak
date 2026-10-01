@@ -158,11 +158,21 @@ async function detect(): Promise<Engine | null> {
       `on-device ${locale} needs download; ${seen}`,
     );
   }
-  // 4) Older Android cannot list locales at all: try the default service with Jordanian Arabic.
-  if (probes.every((p) => p.locales.length === 0)) {
-    return settle({ module, locale: 'ar-JO', onDevice: false }, 'פעיל (ar-JO)', `no locale lists; trying default ar-JO; ${seen}`);
-  }
-  return settle(null, 'אין ערבית בזיהוי הדיבור של הטלפון', seen);
+  // 4) No service lists Arabic. The lists can be the on-device set only (a Hebrew Galaxy reports 31 locales
+  //    without Arabic) while online recognition still accepts Arabic, so try the default service with Jordanian
+  //    Arabic. If it answers "language not supported", markUnsupported() turns the check off for the session.
+  return settle(
+    { module, locale: 'ar-JO', onDevice: false },
+    'בניסיון (ar-JO, דרך האינטרנט)',
+    `no Arabic listed; trying default ar-JO online; ${seen}`,
+  );
+}
+
+/** The recognizer rejected Arabic at runtime: stop offering the automatic check for the rest of the app session. */
+export function markUnsupported(reason: string): void {
+  cachedValue = null;
+  cached = Promise.resolve(null);
+  settle(null, 'אין ערבית בזיהוי הדיבור של הטלפון', `runtime: ${reason}`);
 }
 
 /** Starts the on-device Arabic model download (Android 13+). Re-probes on the next app start. */

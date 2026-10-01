@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useAppStore } from '@/data';
 
-import { peekEngine, resolveEngine, type Engine } from './engine';
+import { markUnsupported, peekEngine, resolveEngine, type Engine } from './engine';
 
 export type SpeechState = 'idle' | 'listening' | 'processing' | 'result' | 'error';
 
@@ -120,6 +120,10 @@ export function useSpeechCheck(): SpeechCheck {
       module.addListener('error', (e) => {
         if (aborting.current) return;
         console.warn(`[speech] recognizer error: ${e.error} ${e.message}`);
+        if (e.error === 'language-not-supported') {
+          markUnsupported(`${e.error} ${e.message}`);
+          setEngine(null);
+        }
         if (stateRef.current === 'listening' || stateRef.current === 'processing') fail();
       }),
       module.addListener('end', () => {
