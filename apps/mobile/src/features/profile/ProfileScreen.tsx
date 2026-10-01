@@ -1,9 +1,11 @@
-import Constants from 'expo-constants';
 import { useEffect, useState } from 'react';
 import { Platform, TextInput, View } from 'react-native';
 
-import { useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
-import { AppText, Button, Card, Screen, useTheme } from '@/ui';
+import { heG } from '@app/core';
+import { appVersion, changelog, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
+import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
+
+import { LevelMap } from '@/features/learn/LevelMap';
 
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
@@ -26,6 +28,7 @@ function NameField() {
   const { theme } = useTheme();
   const name = useAppStore((s) => s.prefs.name);
   const updatePrefs = useAppStore((s) => s.updatePrefs);
+  const gender = useAppStore((s) => s.prefs.addressGender);
   const [text, setText] = useState(name ?? '');
   useEffect(() => setText(name ?? ''), [name]);
   const save = () => {
@@ -39,7 +42,7 @@ function NameField() {
       onChangeText={setText}
       onBlur={save}
       onSubmitEditing={save}
-      placeholder="לומד/ת"
+      placeholder={heG('{לומד|לומדת}', gender)}
       placeholderTextColor={theme.colors.textTertiary}
       accessibilityLabel="שם"
       maxLength={30}
@@ -105,7 +108,7 @@ export function ProfileScreen() {
     await updatePrefs({ reminderEnabled: on });
   };
   const lessons = useAppStore((s) => Object.keys(s.lessonProgress).length);
-  const version = Constants.expoConfig?.version ?? '1.0.0';
+  const version = appVersion;
 
   return (
     <Screen scroll>
@@ -119,6 +122,8 @@ export function ProfileScreen() {
           <Stat value={todayXp} label="XP היום" />
           <Stat value={lessons} label="שיעורים" />
         </Card>
+
+        <LevelMap testID="profile-level-map" />
 
         <SectionTitle>הגדרות</SectionTitle>
         <Card style={{ gap: 4 }}>
@@ -232,6 +237,27 @@ export function ProfileScreen() {
           <AppText variant="heSmall" color="textSecondary">
             ההתקדמות נשמרת רק במכשיר הזה. אין חשבון, ואין שליחת נתונים.
           </AppText>
+        </Card>
+
+        <SectionTitle>מה חדש</SectionTitle>
+        <Card style={{ gap: 16 }} testID="whats-new-list">
+          {changelog.map((entry) => (
+            <View key={entry.version} style={{ gap: 8 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <Icon name="sparkles" size={16} color="primary" />
+                <AppText variant="heBodyStrong">{`גרסה ${entry.version}`}</AppText>
+                <AppText variant="heSmall" color="textSecondary">{entry.date}</AppText>
+              </View>
+              {entry.items.map((item) => (
+                <View key={item} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+                  <View style={{ paddingTop: 5 }}>
+                    <Icon name="check" size={14} color="success" strokeWidth={3} />
+                  </View>
+                  <AppText variant="heSmall" style={{ flex: 1 }}>{item}</AppText>
+                </View>
+              ))}
+            </View>
+          ))}
         </Card>
 
         <ResetProgress />

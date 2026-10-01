@@ -57,6 +57,7 @@ const userPrefs = sqliteTable('user_prefs', {
   arabicScale: real('arabic_scale').notNull().default(1),
   reminderEnabled: integer('reminder_enabled', { mode: 'boolean' }).notNull().default(false),
   reminderTime: text('reminder_time').notNull().default('20:00'),
+  lastSeenVersion: text('last_seen_version'),
 });
 
 const SCHEMA_SQL = `
@@ -79,6 +80,7 @@ export function initSchema(sqlite: SQLiteDatabase): void {
     ['arabic_scale', 'REAL NOT NULL DEFAULT 1'],
     ['reminder_enabled', 'INTEGER NOT NULL DEFAULT 0'],
     ['reminder_time', "TEXT NOT NULL DEFAULT '20:00'"],
+    ['last_seen_version', 'TEXT'],
   ];
   for (const [col, def] of added) {
     if (!have.has(col)) sqlite.execSync(`ALTER TABLE user_prefs ADD COLUMN ${col} ${def}`);
@@ -108,6 +110,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         arabicScale: row.arabicScale === 1.15 || row.arabicScale === 1.3 ? row.arabicScale : 1,
         reminderEnabled: row.reminderEnabled,
         reminderTime: row.reminderTime,
+        lastSeenVersion: row.lastSeenVersion ?? undefined,
       };
     },
     async savePrefs(p) {
@@ -126,6 +129,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         arabicScale: p.arabicScale,
         reminderEnabled: p.reminderEnabled,
         reminderTime: p.reminderTime,
+        lastSeenVersion: p.lastSeenVersion ?? null,
       };
       db.insert(userPrefs).values(values).onConflictDoUpdate({ target: userPrefs.id, set: values }).run();
     },

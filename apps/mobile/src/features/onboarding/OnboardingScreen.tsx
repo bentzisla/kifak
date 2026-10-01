@@ -1,8 +1,9 @@
+import { heG } from "@app/core";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, TextInput, View } from "react-native";
 
-import { useAppStore, type UserPrefs } from "@/data";
+import { appVersion, useAppStore, type UserPrefs } from "@/data";
 import { AppText, Button, ProgressBar, Screen, Star8, useTheme } from "@/ui";
 
 import { Choice } from "./Choice";
@@ -32,6 +33,8 @@ export default function OnboardingScreen() {
   const canNext =
     step === 1 ? gender !== null : step === 2 ? zero !== null : true;
   const last = step === STEP_COUNT - 1;
+  // Step 2 comes after the gender step, so the learner's gender is known; fall back to a neutral phrasing otherwise.
+  const g = (text: string) => heG(text, gender ?? "m");
 
   const finish = async () => {
     if (busy) return;
@@ -43,6 +46,8 @@ export default function OnboardingScreen() {
         addressGender: gender ?? "m",
         includeSection0: zero ?? true,
         dailyGoalMinutes: goal,
+        // A brand-new install has nothing "new" to see yet.
+        lastSeenVersion: appVersion,
       });
       router.replace({
         pathname: "/lesson/[id]",
@@ -129,20 +134,22 @@ export default function OnboardingScreen() {
 
         {step === 2 && (
           <View style={{ gap: theme.space.s4 }}>
-            <AppText variant="heH1">כמה ערבית את/ה קורא/ת?</AppText>
+            <AppText variant="heH1">
+              {gender ? g("כמה ערבית {אתה קורא|את קוראת}?") : "כמה ערבית יוצא לך לקרוא?"}
+            </AppText>
             <AppText color="textSecondary">
               נתחיל מהמקום שמתאים לך. אפשר תמיד לחזור על שיעורים.
             </AppText>
             <Choice
               testID="start-zero"
-              title="מתחיל/ה מאפס"
+              title={g("{מתחיל|מתחילה} מאפס")}
               subtitle="נתחיל מהצלילים והאותיות"
               selected={zero === true}
               onPress={() => setZero(true)}
             />
             <Choice
               testID="start-letters"
-              title="כבר קורא/ת אותיות"
+              title={g("{כבר קורא|כבר קוראת} אותיות")}
               subtitle="נדלג על הכרת האותיות"
               selected={zero === false}
               onPress={() => setZero(false)}
