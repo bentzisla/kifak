@@ -46,7 +46,8 @@
           "speechRecognitionPermission": "האפליקציה משתמשת בזיהוי הדיבור של המכשיר כדי לבדוק את ההגייה שלכם בערבית.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox",
-            "com.google.android.as"
+            "com.google.android.as",
+            "com.google.android.tts"
           ]
         }
       ]
