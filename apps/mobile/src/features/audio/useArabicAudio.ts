@@ -1,42 +1,62 @@
 import type { ArText } from '@app/content-schema';
-import { itemsForArabic, phoneticArabicFromTranslit, resolveGender } from '@app/core';
+import { itemsForArabic, phoneticArabicFromTranslit, resolveGender, ttsClipFor, type TtsText } from '@app/core';
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 
+import { ttsAssets } from './ttsAssets';
+
 /** What can be played: an authored Arabic text, or a lexicon item id ("c.marhaba"). */
 export type AudioTarget = ArText | string;
 
 export interface PlayOptions {
   slow?: boolean;
+  /** Gender of the character speaking (dialogue lines): picks that character's Azure voice. Omit for everything else. */
+  speakerGender?: 'm' | 'f';
 }
+
+/** Rate of the "slow" button on a bundled clip (the clips are already synthesized at -10%). */
+const SLOW_RATE = 0.7;
 
 /** Resolve a target to `{ itemId?, text }` for the addressee gender. Unknown item ids resolve to undefined. */
 function resolveTarget(
   target: AudioTarget,
   gender: 'm' | 'f',
-): { itemId?: string; text: string; heTranslit?: string } | undefined {
+): { itemId?: string; text: string; heTranslit?: string; source: TtsText } | undefined {
   if (typeof target === 'string') {
     const item = lexicon[target];
     if (!item) return undefined;
     const r = resolveGender(item.text, gender);
-    return { itemId: target, text: r.ar, heTranslit: r.heTranslit };
+    return { itemId: target, text: r.ar, heTranslit: r.heTranslit, source: item.text };
   }
   const r = resolveGender(target, gender);
-  return { itemId: itemsForArabic([r.ar], lexicon)[0], text: r.ar, heTranslit: r.heTranslit };
+  return { itemId: itemsForArabic([r.ar], lexicon)[0], text: r.ar, heTranslit: r.heTranslit, source: target };
 }
 
 /**
- * PLACEHOLDER audio backend.
- *
- * No recorded audio ships in the repo yet. Until it does, every clip is synthesized on the device with
- * expo-speech (language 'ar'; rate 0.5 for "slow"). This is the ONE function to replace later: look up the
- * bundled file for `itemId` (+ speed) and play it with expo-audio, falling back to TTS only when an item
- * has no recording (and then mark it "קול סינתטי", docs/screens/lesson-player.md §4.3).
+ * Audio backend. Preferred: the pre-generated Azure neural-TTS mp3 bundled in the app (`ttsAssets`, keyed by
+ * `ttsClipFor`, the same key tools/tts-azure/manifest.mjs generates), played with expo-audio. Fallback, for any
+ * utterance without a bundled clip (not generated yet, or web without the asset): the device voice via expo-speech.
  */
+let clipPlayer: AudioPlayer | null = null;
+
+function stopClip(): void {
+  const p = clipPlayer;
+  clipPlayer = null;
+  if (!p) return;
+  try {
+    p.pause();
+    p.remove();
+  } catch {
+    // already released
+  }
+}
+
 function stopSpeech(): void {
+  stopClip();
   try {
     void Promise.resolve(Speech.stop()).catch(() => undefined);
   } catch {
@@ -44,17 +64,50 @@ function stopSpeech(): void {
   }
 }
 
+/** Plays a bundled clip; returns false (nothing started) when there is none or the player cannot be created. */
+function playBundled(source: TtsText, gender: 'm' | 'f', slow: boolean, speakerGender: 'm' | 'f' | undefined, hooks: { onStart: () => void; onEnd: () => void }): boolean {
+  const asset = ttsAssets[ttsClipFor(source, gender, speakerGender).key];
+  if (asset === undefined) return false;
+  try {
+    const p = createAudioPlayer(asset);
+    clipPlayer = p;
+    const finish = () => {
+      if (clipPlayer === p) {
+        clipPlayer = null;
+        try {
+          p.remove();
+        } catch {
+          // ignore
+        }
+      }
+      hooks.onEnd();
+    };
+    p.addListener('playbackStatusUpdate', (s) => {
+      if (s.didJustFinish) finish();
+    });
+    if (slow) p.setPlaybackRate(SLOW_RATE, 'high');
+    hooks.onStart();
+    p.play();
+    return true;
+  } catch {
+    stopClip();
+    return false;
+  }
+}
+
 function playClip(
-  _itemId: string | undefined,
-  text: string,
-  heTranslit: string | undefined,
-  slow: boolean,
+  resolved: { text: string; heTranslit?: string; source: TtsText },
+  gender: 'm' | 'f',
+  opts: PlayOptions,
   hooks: { onStart: () => void; onEnd: () => void },
 ): void {
   stopSpeech();
+  const slow = opts.slow ?? false;
+  if (playBundled(resolved.source, gender, slow, opts.speakerGender, hooks)) return;
   try {
-    // STOPGAP until native recordings (ADR 0002 / 02-architecture audio row): the device voice reads Arabic script as
-    // MSA (maʿa as-salāmah, q, final -at). `heTranslit` encodes the dialect, so speak a phonetic respelling of it.
+    // Fallback: the device voice reads Arabic script as MSA (maʿa as-salāmah, q, final -at). `heTranslit` encodes
+    // the dialect, so speak a phonetic respelling of it.
+    const { text, heTranslit } = resolved;
     const spoken = heTranslit ? phoneticArabicFromTranslit(heTranslit) || text : text;
     Speech.speak(spoken, {
       language: 'ar',
@@ -94,7 +147,7 @@ export function useArabicAudio() {
       const resolved = resolveTarget(target, gender);
       if (!resolved) return;
       const set = (v: boolean) => mounted.current && setPlaying(v);
-      playClip(resolved.itemId, resolved.text, resolved.heTranslit, opts?.slow ?? false, { onStart: () => set(true), onEnd: () => set(false) });
+      playClip(resolved, gender, opts ?? {}, { onStart: () => set(true), onEnd: () => set(false) });
     },
     [audioOn, gender],
   );
