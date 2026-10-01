@@ -335,7 +335,10 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
     case 'tile_build': {
       const target = resolveGender(exercise.answer, g);
       if (answer.kind === 'dont_know') return wrong(target);
-      return { verdict: matchTiles(need(answer, 'tiles').tiles, target.ar), correctAnswer: target };
+      const placed = need(answer, 'tiles').tiles;
+      // `alsoAccept`: other complete answers buildable from the same tiles (e.g. the same question without the name).
+      const ok = [target, ...(exercise.alsoAccept ?? []).map((t) => resolveGender(t, g))].some((t) => matchTiles(placed, t.ar) === 'correct');
+      return { verdict: ok ? 'correct' : 'wrong', correctAnswer: target };
     }
     case 'tile_build_he': {
       if (answer.kind === 'dont_know') return wrong(exercise.answerHe);
