@@ -1,0 +1,17 @@
+{
+  "name": "arabic-duolingo",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "validate-content": "node tools/validate-content/index.mjs content",
+    "build-content": "pnpm --filter build-packs build",
+    "check": "pnpm typecheck && pnpm test && pnpm validate-content && pnpm build-content"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
