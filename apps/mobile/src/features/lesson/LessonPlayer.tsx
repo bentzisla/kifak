@@ -1,6 +1,7 @@
 import type { Lesson } from '@app/content-schema';
 import {
   advance,
+  heG,
   skipSpeakingFromHere,
   createSession,
   current,
@@ -29,7 +30,7 @@ import { useLastResult } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
 const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'speak_respond', 'dialogue']);
-/** Kinds that offer "לא יודע/ת" (docs/screens/lesson-player.md §3 E / E2). */
+/** Kinds that offer "לא יודע" (docs/screens/lesson-player.md §3 E / E2). */
 const DONT_KNOW = new Set(['type_translit', 'type_ar', 'listen_type']);
 
 interface Props {
@@ -212,7 +213,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         ) : cur && !auto ? (
           <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>
             {kind && DONT_KNOW.has(kind) && (
-              <Button title="לא יודע/ת" variant="ghost" size="sm" fullWidth testID="dont-know" onPress={handleDontKnow} />
+              <Button title={heG('לא {יודע|יודעת}', gender)} variant="ghost" size="sm" fullWidth testID="dont-know" onPress={handleDontKnow} />
             )}
             <Button title="בדיקה" fullWidth disabled={!answer} testID="check" onPress={handleCheck} />
           </View>

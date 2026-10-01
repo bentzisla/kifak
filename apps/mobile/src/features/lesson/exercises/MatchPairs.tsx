@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { AppText, space, useTheme } from '@/ui';
+import { AppText, Icon, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { rowFromRight } from '../components/layout';
@@ -85,7 +85,15 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
       borderColor: done ? c.success : bad ? c.error : sel ? c.primary : c.border,
     };
   };
-  const mark = (side: 'ar' | 'he', i: number) => (matched.has(i) ? '✓ ' : flash && flash[side] === i ? '✕ ' : '');
+  const mark = (side: 'ar' | 'he', i: number) => (matched.has(i) ? 'check' : flash && flash[side] === i ? 'close' : undefined);
+  const badge = (side: 'ar' | 'he', i: number) => {
+    const m = mark(side, i);
+    return m ? (
+      <View style={styles.badge} pointerEvents="none">
+        <Icon name={m} size={14} color={m === 'check' ? 'success' : 'error'} strokeWidth={3} />
+      </View>
+    ) : null;
+  };
 
   return (
     <View style={styles.wrap}>
@@ -103,7 +111,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               style={[styles.card, style('ar', i)]}
             >
               <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" />
-              {mark('ar', i) ? <AppText variant="heCaption">{mark('ar', i)}</AppText> : null}
+              {badge('ar', i)}
             </Pressable>
           ))}
         </View>
@@ -117,7 +125,8 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               onPress={() => pickHe(i)}
               style={[styles.card, style('he', i)]}
             >
-              <AppText variant="heBody" style={{ textAlign: 'center' }}>{`${mark('he', i)}${exercise.pairs[i]!.he}`}</AppText>
+              <AppText variant="heBody" style={{ textAlign: 'center' }}>{exercise.pairs[i]!.he}</AppText>
+              {badge('he', i)}
             </Pressable>
           ))}
         </View>
@@ -129,6 +138,8 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
 const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   cols: { flexDirection: rowFromRight, gap: space.s5 },
-  col: { flex: 1, gap: space.s4 },
-  card: { minHeight: 64, borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center' },
+  col: { flex: 1, gap: space.s3 },
+  // Same fixed height and width for every tile in both columns (fits Arabic S + transliteration).
+  card: { height: 92, alignSelf: 'stretch', borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center' },
+  badge: { position: 'absolute', top: 4, end: 6 },
 });

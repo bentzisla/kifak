@@ -1,11 +1,11 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
-import type { Answer, CheckResult, DiffSegment } from '@app/core';
-import { useEffect } from 'react';
+import { resolveGender, type Answer, type CheckResult, type DiffSegment } from '@app/core';
+import { useEffect, type ReactNode } from 'react';
 import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { SlideInDown } from 'react-native-reanimated';
 
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, elevation, space, type, useTheme } from '@/ui';
+import { AppText, Button, Icon, elevation, space, type, useTheme, type IconName } from '@/ui';
 
 import { hasArabic, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
@@ -39,9 +39,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   // match_pairs "wrong" = pairs were matched after mistakes: a gentle "done" sheet without the answer.
   const tone: 'correct' | 'almost' | 'wrong' = isPairs && v === 'wrong' ? 'almost' : v;
   const palette = {
-    correct: { bg: c.successSoft, fg: c.onSuccessSoft, accent: c.success, onAccent: c.textInverse, button: 'success' as const, icon: '✓' },
-    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, button: 'ember' as const, icon: '!' },
-    wrong: { bg: c.errorSoft, fg: c.onErrorSoft, accent: c.error, onAccent: c.textInverse, button: 'danger' as const, icon: '✕' },
+    correct: { bg: c.successSoft, fg: c.onSuccessSoft, accent: c.success, onAccent: c.textInverse, button: 'success' as const, icon: 'check' as IconName },
+    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, button: 'ember' as const, icon: 'info' as IconName },
+    wrong: { bg: c.errorSoft, fg: c.onErrorSoft, accent: c.error, onAccent: c.textInverse, button: 'danger' as const, icon: 'close' as IconName },
   }[tone];
 
   const lineResults = result.lines ?? [];
@@ -75,37 +75,44 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     >
       <View testID={`verdict-${v}`} style={styles.titleRow}>
         <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
-          <Text style={[styles.icon, { color: palette.onAccent }]}>{palette.icon}</Text>
+          <Icon name={palette.icon} size={20} color={palette.onAccent} strokeWidth={3} />
         </View>
         <AppText variant="heH2" testID="feedback-title" style={{ color: palette.fg }}>
           {title}
         </AppText>
       </View>
 
-      <ScrollView style={styles.body} contentContainerStyle={{ gap: space.s3 }}>
+      <ScrollView style={styles.body} contentContainerStyle={{ gap: space.s3 }} showsVerticalScrollIndicator={false}>
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
-          <AlmostDiff typed={answer.text} diff={result.diff} correct={result.correctAnswer} fg={palette.fg} />
+          <AlmostDiff typed={answer.text} diff={result.diff} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
         )}
         {((v === 'wrong' && !isPairs && !isDialogue) ||
           (v === 'almost' && !isPairs && !isDialogue && answer?.kind !== 'typed')) && (
-          <>
-            <AppText variant="heSmall" style={{ color: palette.fg, textAlign: 'right' }}>
-              התשובה הנכונה:
-            </AppText>
-            <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} fg={palette.fg} />
-          </>
+          <LabelCard label="התשובה הנכונה" tone="good">
+            <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
+          </LabelCard>
         )}
         {isDialogue &&
           lineResults.map((l, i) =>
             l.verdict === 'wrong' ? (
-              <View key={i} style={{ gap: space.s2 }}>
-                <AppText variant="heSmall" style={{ color: palette.fg, textAlign: 'right' }}>
-                  {`שורה ${i + 1}, התשובה הנכונה:`}
-                </AppText>
-                <CorrectAnswer value={l.correctAnswer} gender={gender} showTranslit={showTranslit} fg={palette.fg} />
-              </View>
+              <LabelCard key={i} label={`שורה ${i + 1}, התשובה הנכונה`} tone="good">
+                <CorrectAnswer value={l.correctAnswer} gender={gender} showTranslit={showTranslit} />
+              </LabelCard>
             ) : null,
           )}
+        {!!exercise.explainHe && (
+          <View testID="feedback-explain" style={[styles.explain, { backgroundColor: c.surface, borderColor: c.border }]}>
+            <View style={styles.explainHead}>
+              <Icon name="lightbulb" size={18} color="primary" />
+              <AppText variant="heSmall" color="primary">
+                למה?
+              </AppText>
+            </View>
+            <AppText variant="heSmall" style={{ textAlign: 'right' }}>
+              {exercise.explainHe}
+            </AppText>
+          </View>
+        )}
         {requeued && (
           <AppText variant="heSmall" style={{ color: palette.fg, textAlign: 'right' }}>
             עוד ננסה את זה שוב בהמשך
@@ -118,8 +125,24 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   );
 }
 
-function CorrectAnswer({ value, gender, showTranslit, fg }: { value: ArText | string; gender: Gender; showTranslit: boolean; fg: string }) {
+/** A soft card with a small label above its content. */
+function LabelCard({ label, tone, children }: { label: string; tone: 'good' | 'bad'; children: ReactNode }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View style={[styles.labelCard, { backgroundColor: c.surface, borderColor: c.border, borderStartColor: tone === 'good' ? c.success : c.error }]}>
+      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'right' }}>
+        {label}
+      </AppText>
+      {children}
+    </View>
+  );
+}
+
+function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string; gender: Gender; showTranslit: boolean }) {
   const { play, enabled } = useArabicAudio();
+  const { theme } = useTheme();
+  const fg = theme.colors.text;
   if (typeof value !== 'string') {
     return (
       <View style={styles.answerRow}>
@@ -134,53 +157,78 @@ function CorrectAnswer({ value, gender, showTranslit, fg }: { value: ArText | st
       <View style={styles.answerRow}>
         <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} />
         <View style={{ alignItems: 'center' }}>
-          <Text style={[styles.ar, { color: fg }]}>{value}</Text>
-          {tr ? <AppText variant="trM" style={{ color: fg }}>{tr}</AppText> : null}
+          <Text style={[styles.arL, { color: fg }]}>{value}</Text>
+          {tr ? <AppText variant="trM" color="textSecondary">{tr}</AppText> : null}
         </View>
       </View>
     );
   }
   return (
-    <AppText variant="heBodyStrong" style={{ color: fg, textAlign: 'right' }}>
+    <AppText variant="heBodyStrong" style={{ textAlign: 'right' }}>
       {value}
     </AppText>
   );
 }
 
-/** "What you typed" over "the correct one", the differing characters bold + underlined (not colour alone). */
-function AlmostDiff({ typed, diff, correct, fg }: { typed: string; diff: DiffSegment[] | undefined; correct: ArText | string; fg: string }) {
+/**
+ * Two labelled cards (what you wrote / the correct answer). The differing characters are bold coloured text on a
+ * light tint with a dotted underline (never a dark fill behind text), plus a one-line plain-language hint.
+ */
+function AlmostDiff({
+  typed,
+  diff,
+  correct,
+  gender,
+  showTranslit,
+}: {
+  typed: string;
+  diff: DiffSegment[] | undefined;
+  correct: ArText | string;
+  gender: Gender;
+  showTranslit: boolean;
+}) {
   const { theme } = useTheme();
-  const warn = theme.colors.warning;
-  const correctText = typeof correct === 'string' ? correct : correct.ar;
-  const line = (skip: DiffSegment['type'], fallback: string) =>
-    diff ? (
-      <Text style={[hasArabic(fallback) ? styles.ar : styles.he, { color: fg }]}>
-        {diff
-          .filter((s) => s.type !== skip)
-          .map((s, i) =>
-            s.type === 'same' ? (
-              <Text key={i}>{s.text}</Text>
-            ) : (
-              <Text key={i} style={{ fontWeight: '800', textDecorationLine: 'underline', textDecorationColor: warn, backgroundColor: warn }}>
-                {s.text}
-              </Text>
-            ),
-          )}
-      </Text>
-    ) : (
-      <Text style={[hasArabic(fallback) ? styles.ar : styles.he, { color: fg }]}>{fallback}</Text>
-    );
+  const c = theme.colors;
+  const correctText = typeof correct === 'string' ? correct : resolveGender(correct, gender).ar;
+  const tr = showTranslit && hasArabic(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
+  const line = (skip: DiffSegment['type'], fallback: string, bg: string, fg: string, accent: string) => (
+    <Text style={[hasArabic(fallback) ? styles.arL : styles.heL, { color: c.text }]}>
+      {diff
+        ? diff
+            .filter((s) => s.type !== skip)
+            .map((s, i) =>
+              s.type === 'same' ? (
+                <Text key={i}>{s.text}</Text>
+              ) : (
+                <Text
+                  key={i}
+                  style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: accent }}
+                >
+                  {s.text}
+                </Text>
+              ),
+            )
+        : fallback}
+    </Text>
+  );
+  const missing = diff?.filter((s) => s.type === 'added').map((s) => s.text.trim()).filter(Boolean) ?? [];
+  const extra = diff?.filter((s) => s.type === 'removed').map((s) => s.text.trim()).filter(Boolean) ?? [];
+  const hint = [missing.length ? `החסר: ${missing.join(' ')}` : '', extra.length ? `המיותר: ${extra.join(' ')}` : ''].filter(Boolean);
   return (
-    <View style={{ gap: space.s2 }}>
-      <AppText variant="heSmall" style={{ color: fg, textAlign: 'right' }}>
-        מה שכתבתם:
-      </AppText>
-      {line('added', typed)}
-      <AppText variant="heSmall" style={{ color: fg, textAlign: 'right' }}>
-        הנכון:
-      </AppText>
-      {line('removed', correctText)}
-    </View>
+    <>
+      <LabelCard label="מה שכתבת" tone="bad">
+        {line('added', typed, c.errorSoft, c.onErrorSoft, c.error)}
+      </LabelCard>
+      <LabelCard label="התשובה הנכונה" tone="good">
+        {line('removed', correctText, c.successSoft, c.onSuccessSoft, c.success)}
+        {tr ? <AppText variant="trM" color="textSecondary" style={{ textAlign: 'right' }}>{tr}</AppText> : null}
+      </LabelCard>
+      {hint.length > 0 && (
+        <AppText variant="heSmall" style={{ color: c.onWarningSoft, textAlign: 'right' }}>
+          {hint.join('   ·   ')}
+        </AppText>
+      )}
+    </>
   );
 }
 
@@ -201,8 +249,12 @@ const styles = StyleSheet.create({
   },
   iconCircle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   titleRow: { flexDirection: rowFromRight, alignItems: "center", gap: space.s3 },
-  icon: { fontSize: 18, lineHeight: 22, fontWeight: '800', textAlign: 'center' },
-  body: { maxHeight: 220 },
+  body: { maxHeight: 340 },
+  labelCard: { borderWidth: 1, borderStartWidth: 5, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
+  explain: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
+  explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
+  arL: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize + 6, lineHeight: type.arM.lineHeight + 10, writingDirection: 'rtl', textAlign: 'right' },
+  heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'right' },
   answerRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
   ar: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize, lineHeight: type.arM.lineHeight, writingDirection: 'rtl', textAlign: 'right' },
   he: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize, lineHeight: type.heBody.lineHeight, writingDirection: 'rtl', textAlign: 'right' },
