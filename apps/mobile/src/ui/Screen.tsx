@@ -43,7 +43,8 @@ export function Screen({
       paddingHorizontal: gutter ? space.gutter : 0,
     },
     scrollContent: {
-      paddingVertical: space.s7,
+      paddingTop: space.s7,
+      paddingBottom: space.s11,
     },
   });
 

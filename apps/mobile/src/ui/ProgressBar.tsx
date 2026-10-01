@@ -51,13 +51,13 @@ export function ProgressBar({
   const styles = StyleSheet.create({
     container: {
       height: config.height,
-      backgroundColor: theme.colors.bgSunken,
+      backgroundColor: theme.colors.border,
       borderRadius: radius.pill,
       overflow: 'hidden',
     },
     fill: {
       height: '100%',
-      backgroundColor: theme.colors.success,
+      backgroundColor: theme.colors.primary,
       borderRadius: radius.pill,
     },
   });
