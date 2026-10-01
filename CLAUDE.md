@@ -34,14 +34,14 @@ All §3 rules in `docs/05-content-schema.md` are errors, except the token-compos
 | `docs/00-vision.md` | Goals, non-negotiable pedagogical principles. Wins any conflict. |
 | `docs/04-curriculum.md` | **Linguistic constitution**: reference dialect (§2), MSA Guard (§3), Hebrew transliteration (§4), scope & sequence (§5), QA (§7). |
 | `docs/05-content-schema.md` | Content types (`ArText`, `LexiconItem`, `Lesson`, 15 `Exercise` kinds), answer matching, validator rules. The Zod schema/validator must mirror it. |
-| `docs/adr/` | Scope decisions that override older text anywhere: 0001 no business features, 0002 v1 reliability-first cuts, 0003 restores typing + optional STT and sets a fixed guided path. |
+| `docs/adr/` | Scope decisions that override older text anywhere: 0001 no business features, 0002 v1 reliability-first cuts, 0003 restores typing + optional STT and sets a fixed guided path, 0004 uses the device's own speech recognizer (no backend). |
 | `docs/02-architecture.md` | Stack and 🔒 decisions (Expo/RN, SQLite+Drizzle local-only, FSRS, only a stateless `stt-proxy` backend in v1). Changing a 🔒 item needs an ADR in `docs/adr/`. |
 | `docs/01-product-spec.md`, `docs/03-design-system.md`, `docs/screens/` | Features (marked v1 / later), gamification rules, UI. |
 | `delegation/` | How work is split across model tiers + brief templates. |
 
 ## Architecture in brief
 
-- **v1 is reliability-first** (ADR 0002 as amended by ADR 0003): content and audio bundled and usable offline, lessons run exactly as authored, minimal gamification (XP, streak, daily goal). A **fixed linear guided path** with one Continue button (the user never picks what to learn). Typing exercises accept Arabic or Hebrew transliteration with typo tolerance. Speaking uses optional STT via a stateless `stt-proxy`, always with "I said it right" and a record-and-compare fallback. Don't build anything ADR 0002 still lists as cut without a new ADR.
+- **v1 is reliability-first** (ADR 0002 as amended by ADR 0003): content and audio bundled and usable offline, lessons run exactly as authored, minimal gamification (XP, streak, daily goal). A **fixed linear guided path** with one Continue button (the user never picks what to learn). Typing exercises accept Arabic or Hebrew transliteration with typo tolerance. Speaking uses the device's speech recognizer (ADR 0004, `src/features/speech`), always with "I said it right" and a record-and-compare fallback. Don't build anything ADR 0002 still lists as cut without a new ADR.
 - **Content is data**: YAML in `content/` → `tools/validate-content` → compiled to JSON bundled in the app. `content/course.yaml` → `enabledExerciseKinds` is the list of exercise kinds v1 supports; the validator enforces it.
 - **`content/lexicon/` is the single registry of learnable items.** Lessons reference items by `ItemId` (`w.` word, `c.` chunk, `f.` frame, `g.` grammar). New Arabic in a lesson must exist in the lexicon and be introduced (`intro_card`) before it is tested.
 - **All learning logic lives in pure-TS `packages/core`** (lesson engine, answer matching, FSRS scheduling, XP/streak rules) so it is testable without a device; the Expo app is a rendering shell.

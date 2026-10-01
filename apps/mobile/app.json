@@ -38,7 +38,18 @@
       "expo-sqlite",
       "expo-audio",
       "expo-localization",
-      "expo-notifications"
+      "expo-notifications",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "האפליקציה משתמשת במיקרופון כדי לשמוע אתכם אומרים משפטים בערבית ולבדוק את ההגייה. ההקלטה לא נשמרת.",
+          "speechRecognitionPermission": "האפליקציה משתמשת בזיהוי הדיבור של המכשיר כדי לבדוק את ההגייה שלכם בערבית.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.as"
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
