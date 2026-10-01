@@ -1,0 +1,102 @@
+import { PRACTICE_MAX_ITEMS } from '@app/core';
+import { useRouter } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { View } from 'react-native';
+
+import { useAppStore } from '@/data';
+import { AppText, Button, Card, Screen, useTheme } from '@/ui';
+
+/** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
+const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
+
+/**
+ * Practice tab (docs/screens/practice.md, v1): only "smart review".
+ *  - items learned and due: review of the <= 15 most overdue;
+ *  - items learned, none due: "extra practice" on the weakest learned items (v1 choice, see pickExtraPracticeItems);
+ *  - nothing learned yet: disabled button + explanation.
+ */
+export default function PracticeScreen() {
+  const { theme } = useTheme();
+  const router = useRouter();
+  const dueCount = useAppStore((s) => s.dueCount);
+  const learned = useAppStore((s) => s.learnedCount);
+  const [busy, setBusy] = useState(false);
+  const [empty, setEmpty] = useState(false);
+
+  // Cache refresh on mount; the store also refreshes after every lesson / review.
+  useEffect(() => {
+    void useAppStore.getState().refreshDue();
+  }, []);
+
+  const start = useCallback(async () => {
+    setBusy(true);
+    setEmpty(false);
+    try {
+      const lesson = await useAppStore.getState().startReview(new Date());
+      if (lesson) router.push('/review');
+      else setEmpty(true);
+    } finally {
+      setBusy(false);
+    }
+  }, [router]);
+
+  const none = learned === 0;
+  const allDone = !none && dueCount === 0;
+  const session = Math.min(dueCount, PRACTICE_MAX_ITEMS);
+  const countText =
+    dueCount === 1 ? 'פריט אחד מחכה לחזרה' : `${dueCount} פריטים מחכים לחזרה`;
+
+  return (
+    <Screen scroll>
+      <View style={{ paddingTop: theme.space.s6, gap: theme.space.s5 }}>
+        <AppText variant="heH1">תרגול</AppText>
+
+        <Card variant={none || allDone ? 'soft' : 'flat'} style={{ gap: theme.space.s3 }} testID="practice-hero">
+          <AppText variant="heH2">חזרה חכמה</AppText>
+          {none ? (
+            <AppText variant="heBody" color="textSecondary" testID="practice-empty">
+              עוד אין מה לתרגל. סיימו שיעור ראשון ונתחיל לחזור על מה שלמדתם.
+            </AppText>
+          ) : allDone ? (
+            <>
+              <AppText variant="heBodyStrong" testID="practice-done">
+                הכול מעודכן! חזרו מחר לחזרה הבאה.
+              </AppText>
+              <AppText variant="heBody" color="textSecondary">
+                רוצים עוד תרגול? נחזור על המילים שהכי קשה לכם לזכור.
+              </AppText>
+            </>
+          ) : (
+            <>
+              <AppText variant="heBodyStrong" testID="practice-count">
+                {countText}
+              </AppText>
+              <AppText variant="heBody" color="textSecondary">
+                {dueCount > PRACTICE_MAX_ITEMS
+                  ? `נתרגל ${session} מתוך ${dueCount} · כ-${minutesFor(session)} דקות`
+                  : `כ-${minutesFor(session)} דקות`}
+              </AppText>
+            </>
+          )}
+          {empty && (
+            <AppText variant="heBody" color="danger">
+              לא הצלחנו להכין חזרה כרגע.
+            </AppText>
+          )}
+          <Button
+            testID="start-review"
+            title={allDone ? 'תרגול נוסף' : 'התחל חזרה'}
+            size="lg"
+            fullWidth
+            disabled={none || busy}
+            onPress={start}
+          />
+        </Card>
+
+        {none && (
+          <Button title="לשיעור הראשון" variant="secondary" fullWidth onPress={() => router.replace('/learn')} />
+        )}
+      </View>
+    </Screen>
+  );
+}

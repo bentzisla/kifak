@@ -1,0 +1,113 @@
+# TODO(native): "كريم عنده شاحن" / "سميرة عندها جوّال" — word order (name + عند-pronoun) natural? Fill-gap uses the same pattern.
+id: u04.l4
+type: grammar
+newItems:
+- w.endu
+- w.endha
+- g.fi_vs_end
+reviewItems:
+- w.fi
+- f.fi_X
+- c.ma_fi
+- f.endi_X
+- f.endak_X
+- c.ma_endi
+- w.waat
+- w.fakke
+- w.jawwal
+- w.tawle
+- w.shahen
+- w.wifi
+exercises:
+- kind: intro_card
+  item: w.endu
+- kind: intro_card
+  item: w.endha
+- kind: intro_card
+  item: g.fi_vs_end
+- kind: grammar_tip
+- kind: fill_gap
+  sentence:
+    ar: في واي فاي؟
+    heTranslit: פִי וַאי פַאי?
+  gapIndex: 0
+  options:
+  - في
+  - عندي
+  - عندك
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: أنا عندي شاحن
+    heTranslit: אַנַא עִנְדִי שַאחֶן
+  gapIndex: 1
+  options:
+  - في
+  - عندي
+  answer: 1
+- kind: fill_gap
+  sentence:
+    ar: سميرة عندها جوّال
+    heTranslit: סַמִירַה עִנְדְהַא ג'ַוַּאל
+  gapIndex: 1
+  options:
+  - عندها
+  - عنده
+  - عندي
+  answer: 0
+- kind: tile_build
+  promptHe: 'כרים: יש לו מטען'
+  answer:
+    ar: كريم عنده شاحن
+    heTranslit: כַּרִים עִנְדוֹ שַאחֶן
+  distractors:
+  - عندي
+  - في
+  - وقت
+- kind: type_ar
+  promptHe: לסמירה יש נייד
+  answers:
+  - سميرة عندها جوّال
+  answersTranslit:
+  - סַמִירַה עִנְדְהַא ג'ַוַּאל
+- kind: tile_build
+  promptHe: יש לך מטען? (פונים לגבר)
+  answer:
+    ar: عندَك شاحن؟
+    heTranslit: עִנְדַכּ שַאחֶן?
+  distractors:
+  - في
+  - جوّال
+  - وقت
+- kind: tile_build
+  promptHe: אין לי זמן
+  answer:
+    ar: ما عندي وقت
+    heTranslit: מַא עִנְדִי וַאְת
+  distractors:
+  - في
+  - فكّة
+  - جوّال
+- kind: tile_build
+  promptHe: אין ויי-פיי
+  answer:
+    ar: ما في واي فاي
+    heTranslit: מַא פִי וַאי פַאי
+  distractors:
+  - عندي
+  - طاولة
+  - شاحن
+- kind: tile_build
+  promptHe: יש לה עודף
+  answer:
+    ar: عندها فكّة
+    heTranslit: עִנְדְהַא פַכֶּה
+  distractors:
+  - كريم
+  - وقت
+  - في
+- kind: speak
+  target:
+    ar: عندها جوّال
+    heTranslit: עִנְדְהַא ג'ַוַּאל
+  promptHe: 'אמרו: יש לה נייד'

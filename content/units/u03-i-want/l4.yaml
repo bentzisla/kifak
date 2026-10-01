@@ -1,0 +1,107 @@
+id: u03.l4
+type: grammar
+newItems:
+- g.bidd_pronoun
+- w.biddo
+- w.biddha
+- c.ma_biddi
+reviewItems:
+- f.biddi_X
+- f.biddak_X
+- w.ahwe
+- w.sukkar
+- w.shay
+- w.haleeb
+- w.shi
+- w.shway
+- w.inta
+- w.kteer
+- c.la_shukran
+- w.kaman
+exercises:
+- kind: intro_card
+  item: g.bidd_pronoun
+- kind: intro_card
+  item: w.biddo
+- kind: intro_card
+  item: w.biddha
+- kind: intro_card
+  item: c.ma_biddi
+- kind: grammar_tip
+- kind: fill_gap
+  sentence:
+    ar: جودي بدّها عصير
+    heTranslit: ג'וּדִי בִּדְּהַא עַצִיר
+  gapIndex: 1
+  options:
+  - بدّي
+  - بدّها
+  - بدّو
+  answer: 1
+- kind: fill_gap
+  sentence:
+    ar: كريم بدّو قهوة
+    heTranslit: כַּרִים בִּדּוֹ אַהְוֶה
+  gapIndex: 1
+  options:
+  - بدّها
+  - بدّو
+  - بدّي
+  answer: 1
+- kind: fill_gap
+  sentence:
+    ar: إنتَ بدّك سكّر؟
+    heTranslit: אִנְתַ בִּדַּכּ סֻכַּר?
+  gapIndex: 1
+  options:
+  - بدّي
+  - بدّك
+  - بدّو
+  answer: 1
+- kind: tile_build
+  promptHe: כרים רוצה קפה
+  answer:
+    ar: كريم بدّو قهوة
+    heTranslit: כַּרִים בִּדּוֹ אַהְוֶה
+  distractors:
+  - بدّها
+  - بدّي
+  - شاي
+- kind: type_ar
+  promptHe: ג'ודי רוצה מיץ
+  answers:
+  - جودي بدّها عصير
+  answersTranslit:
+  - ג'וּדִי בִּדְּהַא עַצִיר
+- kind: tile_build
+  promptHe: אני לא רוצה סוכר
+  answer:
+    ar: ما بدّي سكّر
+    heTranslit: מַא בִּדִּי סֻכַּר
+  distractors:
+  - بدّك
+  - شوي
+  - شاي
+- kind: tile_build
+  promptHe: סמירה רוצה חלב
+  answer:
+    ar: سميرة بدّها حليب
+    heTranslit: סַמִירַה בִּדְּהַא חַלִיב
+  distractors:
+  - بدّو
+  - قهوة
+  - كمان
+- kind: tile_build
+  promptHe: אני לא רוצה כלום
+  answer:
+    ar: ما بدّي شي
+    heTranslit: מַא בִּדִּי שִי
+  distractors:
+  - بدّو
+  - شكرا
+  - كتير
+- kind: speak
+  target:
+    ar: بدّي قهوة، ما بدّي سكّر
+    heTranslit: בִּדִּי אַהְוֶה, מַא בִּדִּי סֻכַּר
+  promptHe: 'אמרו: אני רוצה קפה ולא רוצה סוכר'

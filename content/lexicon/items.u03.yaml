@@ -1,0 +1,586 @@
+items:
+- id: f.biddi_X
+  kind: frame
+  text:
+    ar: بدّي ___
+    heTranslit: בִּדִּי ___
+  he:
+  - אני רוצה ___
+  msaContrast:
+    ar: أريد
+    note: הפועל הראשון שלומדים בבית ספר; בדיבור נשמע כמו תרגום
+  audio: []
+  introducedIn: u03.l1
+  tags:
+  - u03
+  reviewStatus: draft
+- id: w.ahwe
+  kind: word
+  text:
+    ar: قهوة
+    heTranslit: אַהְוֶה
+  he:
+  - קפה
+  pos: noun
+  acceptedVariants:
+  - كهوة
+  hearAlso:
+  - ar: كهوة
+    heTranslit: כַּהְוֶה
+    region: כפרי/משולש (k במקום ʔ)
+  audio:
+  - voiceId: samira
+    file: w.ahwe.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.ahwe.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.ahwe.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.ahwe.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l1
+  tags:
+  - u03
+  reviewStatus: draft
+- id: w.shay
+  kind: word
+  text:
+    ar: شاي
+    heTranslit: שַאי
+  he:
+  - תה
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.shay.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.shay.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.shay.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.shay.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l1
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): مي — accepted spelling for Palestinian (مي / ماي / ميّ)? mayy vs mayye?
+- id: w.mayy
+  kind: word
+  text:
+    ar: مي
+    heTranslit: מַיּ
+  he:
+  - מים
+  pos: noun
+  msaContrast:
+    ar: ماء
+    note: המילה בספר הלימוד; בדיבור כמעט לא נשמעת
+  audio:
+  - voiceId: samira
+    file: w.mayy.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.mayy.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.mayy.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.mayy.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l1
+  tags:
+  - u03
+  reviewStatus: draft
+- id: w.aseer
+  kind: word
+  text:
+    ar: عصير
+    heTranslit: עַצִיר
+  he:
+  - מיץ
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.aseer.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.aseer.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.aseer.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.aseer.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l1
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): شكرا — written without tanween (§3.2 forbids ـً); is this spelling accepted, and should the lint get an explicit exception? (T1 decision)
+- id: w.shukran
+  kind: word
+  text:
+    ar: شكرا
+    heTranslit: שֻכְּרַן
+  he:
+  - תודה
+  pos: phrase
+  hearAlso:
+  - ar: مرسي
+    heTranslit: מֶרְסִי
+    region: בצפון/לבנון ובקרב צעירים — "תודה"
+  audio:
+  - voiceId: samira
+    file: w.shukran.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.shukran.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.shukran.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.shukran.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l1
+  tags:
+  - u03
+  reviewStatus: draft
+- id: f.biddak_X
+  kind: frame
+  text:
+    ar: بدّك ___؟ / بدِّك ___؟
+    heTranslit: בִּדַּכּ ___? / בִּדִּכּ ___?
+    byGender:
+      m:
+        ar: بدّك ___؟
+        heTranslit: בִּדַּכּ ___?
+      f:
+        ar: بدِّك ___؟
+        heTranslit: בִּדִּכּ ___?
+  he:
+  - רוצה ___?
+  audio: []
+  introducedIn: u03.l2
+  tags:
+  - u03
+  reviewStatus: draft
+- id: c.shu_biddak
+  kind: chunk
+  text:
+    ar: شو بدّك؟ / شو بدِّك؟
+    heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
+    byGender:
+      m:
+        ar: شو بدّك؟
+        heTranslit: שוּ בִּדַּכּ?
+      f:
+        ar: شو بدِّك؟
+        heTranslit: שוּ בִּדִּכּ?
+  he:
+  - מה אתה/את רוצה?
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.shu_biddak.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.shu_biddak.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.shu_biddak.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.shu_biddak.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l2
+  tags:
+  - u03
+  reviewStatus: draft
+- id: w.sukkar
+  kind: word
+  text:
+    ar: سكّر
+    heTranslit: סֻכַּר
+  he:
+  - סוכר
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.sukkar.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.sukkar.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.sukkar.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.sukkar.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l2
+  tags:
+  - u03
+  reviewStatus: draft
+- id: w.haleeb
+  kind: word
+  text:
+    ar: حليب
+    heTranslit: חַלִיב
+  he:
+  - חלב
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.haleeb.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.haleeb.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.haleeb.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.haleeb.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l2
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): شوي سكّر — natural, or شوية سكّر (shwayye)?
+- id: w.shway
+  kind: word
+  text:
+    ar: شوي
+    heTranslit: שְוַיּ
+  he:
+  - קצת
+  pos: adv
+  msaContrast:
+    ar: قليلاً
+    note: '`قليلاً` נשמע כמו חדשות'
+  audio:
+  - voiceId: samira
+    file: w.shway.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.shway.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.shway.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.shway.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l2
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): بدّك شي كمان؟ — is شي without كمان also complete?
+- id: w.shi
+  kind: word
+  text:
+    ar: شي
+    heTranslit: שִי
+  he:
+  - משהו
+  - דבר
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.shi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.shi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.shi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.shi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l2
+  tags:
+  - u03
+  reviewStatus: draft
+- id: w.bas
+  kind: word
+  text:
+    ar: بس
+    heTranslit: בַּס
+  he:
+  - רק
+  - זה הכל
+  pos: adv
+  msaContrast:
+    ar: فقط
+    note: '`فقط` נשמע כמו כתבה כתובה'
+  audio:
+  - voiceId: samira
+    file: w.bas.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.bas.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.bas.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.bas.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l2
+  tags:
+  - u03
+  reviewStatus: draft
+- id: c.la_shukran
+  kind: chunk
+  text:
+    ar: لأ، شكرا
+    heTranslit: לַאא, שֻכְּרַן
+  he:
+  - לא, תודה
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.la_shukran.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.la_shukran.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.la_shukran.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.la_shukran.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l3
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): لو سمحت / لو سمحتِ — is the feminine heard as سمحتي (lo samaḥti)? law or lo?
+- id: c.law_samaht
+  kind: chunk
+  text:
+    ar: لو سمحت / لو سمحتِ
+    heTranslit: לַו סַמַחְתּ / לַו סַמַחְתִּי
+    byGender:
+      m:
+        ar: لو سمحت
+        heTranslit: לַו סַמַחְתּ
+      f:
+        ar: لو سمحتِ
+        heTranslit: לַו סַמַחְתִּי
+  he:
+  - בבקשה (בקשה מנומסת)
+  - סליחה
+  pos: phrase
+  msaContrast:
+    ar: من فضلك
+    note: נשמע רשמי/כתוב (שלטים, מסעדה יוקרתית)
+  hearAlso:
+  - ar: عن إذنك
+    heTranslit: עַן אִזְנַכּ
+    region: '"סליחה" (כשעוברים/מפריעים), לא "בבקשה"'
+  audio:
+  - voiceId: samira
+    file: c.law_samaht.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.law_samaht.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.law_samaht.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.law_samaht.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l3
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): تفضّل / تفضّلي — ض as ḍ (תפצ'ל) or a light d in fast speech?
+- id: c.tfaddal
+  kind: chunk
+  text:
+    ar: تفضّل / تفضّلي
+    heTranslit: תְפַצַּ'ל / תְפַצַּ'לִי
+    byGender:
+      m:
+        ar: تفضّل
+        heTranslit: תְפַצַּ'ל
+      f:
+        ar: تفضّلي
+        heTranslit: תְפַצַּ'לִי
+  he:
+  - בבקשה (הנה, קח)
+  - תיכנס
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.tfaddal.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.tfaddal.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.tfaddal.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.tfaddal.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l3
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): العفو as reply to شكرا — natural in Palestinian, or prefer ولا يهمّك / تكرم?
+- id: c.el_afu
+  kind: chunk
+  text:
+    ar: العفو
+    heTranslit: אִלְעַפוּ
+  he:
+  - על לא דבר
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.el_afu.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.el_afu.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.el_afu.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.el_afu.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l3
+  tags:
+  - u03
+  reviewStatus: draft
+- id: w.kteer
+  kind: word
+  text:
+    ar: كتير
+    heTranslit: כְּתִיר
+  he:
+  - הרבה
+  - מאוד
+  pos: adv
+  msaContrast:
+    ar: كثير
+    note: ث→t ו-ثير נשמע ספרותי
+  audio:
+  - voiceId: samira
+    file: w.kteer.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.kteer.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.kteer.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.kteer.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l3
+  tags:
+  - u03
+  reviewStatus: draft
+- id: g.bidd_pronoun
+  kind: grammar
+  text:
+    ar: بدّي · بدّك / بدِّك · بدّو · بدّها
+    heTranslit: בִּדִּי · בִּדַּכּ / בִּדִּכּ · בִּדּוֹ · בִּדְּהַא
+  he:
+  - 'بدّ + כינוי: אני / אתה-את / הוא / היא רוצה'
+  audio: []
+  introducedIn: u03.l4
+  tags:
+  - u03
+  reviewStatus: draft
+- id: w.biddo
+  kind: word
+  text:
+    ar: بدّو
+    heTranslit: בִּדּוֹ
+  he:
+  - הוא רוצה
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: w.biddo.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.biddo.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.biddo.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.biddo.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l4
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): بدّها — biddha or bidha (single dal)? Spelling with shadda kept.
+- id: w.biddha
+  kind: word
+  text:
+    ar: بدّها
+    heTranslit: בִּדְּהַא
+  he:
+  - היא רוצה
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: w.biddha.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.biddha.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.biddha.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.biddha.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l4
+  tags:
+  - u03
+  reviewStatus: draft
+# TODO(native): ما بدّي — very common (without مش)? Is مش بدّي also heard?
+- id: c.ma_biddi
+  kind: chunk
+  text:
+    ar: ما بدّي ___
+    heTranslit: מַא בִּדִּי ___
+  he:
+  - אני לא רוצה ___
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.ma_biddi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.ma_biddi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.ma_biddi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.ma_biddi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u03.l4
+  tags:
+  - u03
+  reviewStatus: draft

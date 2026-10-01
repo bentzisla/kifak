@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TextProps, StyleSheet } from 'react-native';
+import { useAppStore } from '@/data';
 import { useTheme } from './theme';
 import { type, space } from './tokens';
 
@@ -78,6 +79,7 @@ export function ArabicText({
   ...props
 }: ArabicTextProps) {
   const { theme } = useTheme();
+  const scale = useAppStore((s) => s.prefs.arabicScale);
 
   // Select text based on gender
   let text = inputText;
@@ -85,7 +87,8 @@ export function ArabicText({
     text = inputText.byGender[gender];
   }
 
-  const arStyle = type[sizeToArStyle[size]];
+  const baseStyle = type[sizeToArStyle[size]];
+  const arStyle = { ...baseStyle, fontSize: baseStyle.fontSize * scale, lineHeight: baseStyle.lineHeight * scale };
   const trStyle = type[sizeToTrStyle[size]];
   const textColor = theme.colors[color as keyof typeof theme.colors] ?? theme.colors.text;
 

@@ -1,0 +1,257 @@
+# TODO(native): Dialogue: جودي بدّها عصير، وإنتَ بدّك قهوة — word order / وإنتَ after a comma natural?
+id: u03.l5
+type: real_life
+newItems: []
+reviewItems:
+- f.biddi_X
+- f.biddak_X
+- c.shu_biddak
+- w.ahwe
+- w.shay
+- w.mayy
+- w.aseer
+- w.sukkar
+- w.haleeb
+- w.shway
+- w.shi
+- w.bas
+- c.la_shukran
+- c.law_samaht
+- c.tfaddal
+- c.el_afu
+- w.kteer
+- w.biddo
+- w.biddha
+- c.ma_biddi
+- c.yislamo
+- w.shukran
+- c.sabah_elkheer
+- c.sabah_ennoor
+- c.maa_issalame
+- c.alhamdulillah
+- c.marhaba
+- w.laa
+exercises:
+- kind: listen_select
+  prompt: c.la_shukran
+  options:
+  - לא, תודה
+  - על לא דבר
+  - בבקשה (הנה, קח)
+  - מה אתה/את רוצה?
+  answer: 0
+- kind: listen_select
+  prompt: w.biddha
+  options:
+  - היא רוצה
+  - הוא רוצה
+  - אני רוצה
+  - הרבה
+  answer: 0
+- kind: what_would_you_say
+  situationHe: אבו סמיר שואל "شو بدّك؟" ואת/ה רוצה קפה.
+  options:
+  - ar: بدّي قهوة، لو سمحت
+    heTranslit: בִּדִּי אַהְוֶה, לַו סַמַחְתּ
+  - ar: العفو
+    heTranslit: אִלְעַפוּ
+  - ar: ما بدّي شي
+    heTranslit: מַא בִּדִּי שִי
+  - ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  answer: 0
+- kind: what_would_you_say
+  situationHe: מציעים לך סוכר ואת/ה לא רוצה.
+  options:
+  - ar: العفو
+    heTranslit: אִלְעַפוּ
+  - ar: لأ، شكرا
+    heTranslit: לַאא, שֻכְּרַן
+  - ar: بدّي سكّر
+    heTranslit: בִּדִּי סֻכַּר
+  - ar: تفضّل / تفضّلي
+    heTranslit: תְפַצַּ'ל / תְפַצַּ'לִי
+    byGender:
+      m:
+        ar: تفضّل
+        heTranslit: תְפַצַּ'ל
+      f:
+        ar: تفضّلي
+        heTranslit: תְפַצַּ'לִי
+  answer: 1
+- kind: what_would_you_say
+  situationHe: קיבלת קפה מאבו סמיר. מה אומרים?
+  options:
+  - ar: شكرا كتير!
+    heTranslit: שֻכְּרַן כְּתִיר!
+  - ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+  - ar: ما بدّي شي
+    heTranslit: מַא בִּדִּי שִי
+  - ar: لأ
+    arVocalized: لَأ
+    heTranslit: לַאא
+  answer: 0
+- kind: tile_build
+  promptHe: רוצה קפה, סמירה? (פונים לאישה)
+  answer:
+    ar: بدِّك قهوة يا سميرة؟
+    heTranslit: בִּדִּכּ אַהְוֶה יַא סַמִירַה?
+  distractors:
+  - بدّي
+  - شاي
+  - شكرا
+- kind: tile_build
+  promptHe: אני רוצה תה, בבקשה (פונים לאבו סמיר)
+  answer:
+    ar: بدّي شاي، لو سمحت
+    heTranslit: בִּדִּי שַאי, לַו סַמַחְתּ
+  distractors:
+  - مي
+  - كتير
+  - شكرا
+- kind: tile_build
+  promptHe: לא, תודה. אני לא רוצה כלום
+  answer:
+    ar: لأ، شكرا. ما بدّي شي
+    heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי שִי
+  distractors:
+  - بدّو
+  - كتير
+  - قهوة
+- kind: tile_build
+  promptHe: אני רוצה קפה וקצת חלב
+  answer:
+    ar: بدّي قهوة وشوي حليب
+    heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ חַלִיב
+  distractors:
+  - شاي
+  - بس
+  - سكّر
+- kind: speak_respond
+  questionAudio:
+    ar: شو بدّك؟ / شو بدِّك؟
+    heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
+    byGender:
+      m:
+        ar: شو بدّك؟
+        heTranslit: שוּ בִּדַּכּ?
+      f:
+        ar: شو بدِّك؟
+        heTranslit: שוּ בִּדִּכּ?
+  expected:
+  - ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+  - ar: بدّي شاي
+    heTranslit: בִּדִּי שַאי
+  - ar: بدّي عصير
+    heTranslit: בִּדִּי עַצִיר
+  - ar: بدّي مي
+    heTranslit: בִּדִּי מַיּ
+  promptHe: אבו סמיר שואל מה אתה/את רוצה. ענו.
+- kind: speak_respond
+  questionAudio:
+    ar: بدّك سكّر؟ / بدِّك سكّر؟
+    heTranslit: בִּדַּכּ סֻכַּר? / בִּדִּכּ סֻכַּר?
+    byGender:
+      m:
+        ar: بدّك سكّر؟
+        heTranslit: בִּדַּכּ סֻכַּר?
+      f:
+        ar: بدِّك سكّر؟
+        heTranslit: בִּדִּכּ סֻכַּר?
+  expected:
+  - ar: لأ، شكرا. ما بدّي سكّر
+    heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר
+  - ar: آه، شوي سكّر
+    heTranslit: אַהּ, שְוַיּ סֻכַּר
+  promptHe: מציעים לך סוכר. ענו.
+- kind: speak_respond
+  questionAudio:
+    ar: شكرا كتير!
+    heTranslit: שֻכְּרַן כְּתִיר!
+  expected:
+  - ar: العفو
+    heTranslit: אִלְעַפוּ
+  promptHe: מודים לך. ענו.
+- kind: speak_respond
+  questionAudio:
+    ar: تفضّل! / تفضّلي!
+    heTranslit: תְפַצַּ'ל! / תְפַצַּ'לִי!
+    byGender:
+      m:
+        ar: تفضّل!
+        heTranslit: תְפַצַּ'ל!
+      f:
+        ar: تفضّلي!
+        heTranslit: תְפַצַּ'לִי!
+  expected:
+  - ar: شكرا كتير
+    heTranslit: שֻכְּרַן כְּתִיר
+  - ar: يسلمو
+    arVocalized: يِسْلَمو
+    heTranslit: יִסְלַמוּ
+  promptHe: 'מגישים לך קפה: "تفضّل". ענו.'
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: صباح الخير! شو بدّك؟ / صباح الخير! شو بدِّك؟
+      heTranslit: צַבַּאח אִלְח'ֵיר! שוּ בִּדַּכּ? / צַבַּאח אִלְח'ֵיר! שוּ בִּדִּכּ?
+      byGender:
+        m:
+          ar: صباح الخير! شو بدّك؟
+          heTranslit: צַבַּאח אִלְח'ֵיר! שוּ בִּדַּכּ?
+        f:
+          ar: صباح الخير! شو بدِّك؟
+          heTranslit: צַבַּאח אִלְח'ֵיר! שוּ בִּדִּכּ?
+  - speaker: user
+    text:
+      ar: صباح النور! بدّي قهوة، لو سمحت.
+      heTranslit: צַבַּאח אִנּוּר! בִּדִּי אַהְוֶה, לַו סַמַחְתּ.
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: تفضّل. بدّك سكّر؟ / تفضّلي. بدِّك سكّر؟
+      heTranslit: תְפַצַּ'ל. בִּדַּכּ סֻכַּר? / תְפַצַּ'לִי. בִּדִּכּ סֻכַּר?
+      byGender:
+        m:
+          ar: تفضّل. بدّك سكّر؟
+          heTranslit: תְפַצַּ'ל. בִּדַּכּ סֻכַּר?
+        f:
+          ar: تفضّلي. بدِّك سكّر؟
+          heTranslit: תְפַצַּ'לִי. בִּדִּכּ סֻכַּר?
+  - speaker: user
+    text:
+      ar: لأ، شكرا. ما بدّي سكّر.
+      heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר.
+    userTask: tile_build
+    distractors:
+    - شوي
+    - كتير
+    - بدّها
+  - speaker: judy
+    text:
+      ar: مرحبا! بدّي عصير!
+      heTranslit: מַרְחַבַּא! בִּדִּי עַצִיר!
+  - speaker: abu_samir
+    text:
+      ar: جودي بدّها عصير، وإنتَ بدّك قهوة. تمام! / جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!
+      heTranslit: ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתַ בִּדַּכּ אַהְוֶה. תַמַאם! / ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתִ בִּדִּכּ אַהְוֶה. תַמַאם!
+      byGender:
+        m:
+          ar: جودي بدّها عصير، وإنتَ بدّك قهوة. تمام!
+          heTranslit: ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתַ בִּדַּכּ אַהְוֶה. תַמַאם!
+        f:
+          ar: جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!
+          heTranslit: ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתִ בִּדִּכּ אַהְוֶה. תַמַאם!
+  - speaker: user
+    text:
+      ar: شكرا كتير!
+      heTranslit: שֻכְּרַן כְּתִיר!
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: العفو!
+      heTranslit: אִלְעַפוּ!

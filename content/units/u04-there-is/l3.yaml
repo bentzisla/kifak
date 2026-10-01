@@ -1,0 +1,140 @@
+id: u04.l3
+type: listening
+newItems:
+- w.tawle
+- w.kursi
+- w.shahen
+- w.makaan
+reviewItems:
+- w.fi
+- f.fi_X
+- c.ah_fi
+- c.ma_fi
+- f.endi_X
+- c.ma_endi
+- w.jawwal
+- w.waat
+- w.fakke
+- w.aah
+exercises:
+- kind: intro_card
+  item: w.tawle
+- kind: intro_card
+  item: w.kursi
+- kind: intro_card
+  item: w.shahen
+- kind: intro_card
+  item: w.makaan
+- kind: listen_select
+  prompt: w.tawle
+  options:
+  - שולחן
+  - כיסא
+  - מטען
+  - מקום
+  answer: 0
+- kind: listen_select
+  prompt: w.kursi
+  options:
+  - כיסא
+  - שולחן
+  - מטען
+  - זמן
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: طاولة
+      heTranslit: טַאוְלֶה
+    he: שולחן
+  - ar:
+      ar: كرسي
+      heTranslit: כֻּרְסִי
+    he: כיסא
+  - ar:
+      ar: شاحن
+      heTranslit: שַאחֶן
+    he: מטען
+  - ar:
+      ar: مكان
+      heTranslit: מַכַּאן
+    he: מקום
+  - ar:
+      ar: جوّال
+      heTranslit: ג'ַוַּאל
+    he: נייד
+- kind: tile_build
+  promptHe: יש שולחן?
+  answer:
+    ar: في طاولة؟
+    heTranslit: פִי טַאוְלֶה?
+  distractors:
+  - كرسي
+  - عندي
+  - وقت
+- kind: listen_select
+  prompt: w.shahen
+  options:
+  - מטען
+  - שולחן
+  - נייד
+  - כיסא
+  answer: 0
+- kind: tile_build
+  promptHe: יש מקום?
+  answer:
+    ar: في مكان؟
+    heTranslit: פִי מַכַּאן?
+  distractors:
+  - طاولة
+  - شاحن
+  - آه
+- kind: translate_select
+  promptHe: אין כיסא
+  options:
+  - ar: ما في كرسي
+    heTranslit: מַא פִי כֻּרְסִי
+  - ar: في كرسي؟
+    heTranslit: פִי כֻּרְסִי?
+  - ar: ما في طاولة
+    heTranslit: מַא פִי טַאוְלֶה
+  - ar: في مكان؟
+    heTranslit: פִי מַכַּאן?
+  answer: 0
+- kind: tile_build
+  promptHe: אין שולחן
+  answer:
+    ar: ما في طاولة
+    heTranslit: מַא פִי טַאוְלֶה
+  distractors:
+  - كرسي
+  - مكان
+  - آه
+- kind: tile_build
+  promptHe: יש לי מטען
+  answer:
+    ar: عندي شاحن
+    heTranslit: עִנְדִי שַאחֶן
+  distractors:
+  - جوّال
+  - وقت
+  - في
+- kind: tile_build
+  promptHe: אין מקום
+  answer:
+    ar: ما في مكان
+    heTranslit: מַא פִי מַכַּאן
+  distractors:
+  - كرسي
+  - طاولة
+  - عندي
+- kind: speak_respond
+  questionAudio:
+    ar: في طاولة؟
+    heTranslit: פִי טַאוְלֶה?
+  expected:
+  - ar: آه، في
+    heTranslit: אַהּ, פִי
+  - ar: لأ، ما في
+    heTranslit: לַאא, מַא פִי
+  promptHe: 'שואלים אתכם: "في طاولة؟" — ענו כאילו יש שולחן.'

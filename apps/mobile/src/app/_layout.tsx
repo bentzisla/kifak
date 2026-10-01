@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { I18nManager, Platform } from 'react-native';
 
 import { useAppStore } from '@/data';
+import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
 import { ThemeProvider, useAppFonts } from '@/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -22,6 +23,9 @@ if (Platform.OS !== 'web') {
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useAppFonts();
   const ready = useAppStore((s) => s.ready);
+  const themePref = useAppStore((s) => s.prefs.theme);
+  const reminderEnabled = useAppStore((s) => s.prefs.reminderEnabled);
+  const reminderTime = useAppStore((s) => s.prefs.reminderTime);
 
   useEffect(() => {
     useAppStore.getState().init().catch((e) => console.warn('[init] failed', e));
@@ -34,6 +38,14 @@ export default function RootLayout() {
     }
   }, []);
 
+  // Re-sync the local reminder whenever the app is ready or the setting changes (also reschedules on app start).
+  useEffect(() => {
+    if (!ready) return;
+    (reminderEnabled ? scheduleDailyReminder(reminderTime, { requestPermission: false }) : cancelReminder()).catch((e) =>
+      console.warn('[reminder] sync failed', e),
+    );
+  }, [ready, reminderEnabled, reminderTime]);
+
   const appReady = ready && (fontsLoaded || !!fontError);
   useEffect(() => {
     if (appReady) SplashScreen.hideAsync().catch(() => {});
@@ -42,7 +54,7 @@ export default function RootLayout() {
   if (!appReady) return null;
 
   return (
-    <ThemeProvider>
+    <ThemeProvider scheme={themePref === 'system' ? undefined : themePref}>
       <Stack screenOptions={{ headerShown: false }} />
     </ThemeProvider>
   );

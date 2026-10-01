@@ -1,0 +1,107 @@
+# TODO(native): שם המשתמש בדיאלוג/צ'קפוינט: دانيال / دانيالا (דַּנְיַאלַה) — confirm the feminine form of the user name and how names are spoken back.
+# TODO(native): Open question carried from spec: is "وأنا كمان" (rather than الشرف إلنا alone) a natural reply to تشرّفنا?
+# TODO(native): Spec ambiguity (conservative choice): the free "home town" slot is not authored — only the listed cities are used; no content/lexicon/places file exists.
+id: u02
+section: 1
+titleHe: אני ...
+goalHe: אחרי היחידה תוכל/י להציג את עצמך בשם, לשאול אדם איך קוראים לו ומאיפה הוא, לומר מאיפה את/ה ומה את/ה עושה (מקצוע/לימודים), ולהגיב ל"נעים להכיר".
+frames:
+- f.ana_ismi_X
+- f.ana_min_X
+newItems:
+- w.ismi
+- c.shu_ismak
+- w.min
+- c.min_ween_inta
+- w.haifa
+- w.akka
+- w.nasra
+- w.uds
+- w.tel_abib
+- w.yafa
+- c.tsharrafna
+- c.elsharaf_ilna
+- w.kaman
+- w.talib
+- w.muallim
+- w.mumarrid
+- w.muhandis
+- w.mubarmij
+- g.no_copula
+grammarTip:
+  titleHe: אין "להיות"
+  bodyHe: 'בעברית בהווה אין "להיות" ("אני סטודנט"), ובערבית זה אותו דבר: מניחים כינוי או שם, ואחריו שם עצם או תואר — בלי פועל ובלי מילת קישור.'
+  examples:
+  - ar: أنا طالب
+    heTranslit: אַנַא טַאלִב
+  - ar: أنا من حيفا
+    heTranslit: אַנַא מִן חֵיפַא
+  - ar: أنا ممرّضة
+    heTranslit: אַנַא מְמַרֵּצ'ֶה (לאישה)
+cultureCards:
+- titleHe: '"מאיפה את/ה?" זו לא חקירה'
+  bodyHe: 'בחברה הערבית השאלה "من وين إنت؟" היא פתיחת שיחה חמה — עונים בשם עיר או כפר, ולעתים מוסיפים משפחה. שמות הערים בערבית הם מה שתראו על שלטים וביישובים ערביים: حيفا, عكّا, الناصرة, يافا.'
+- titleHe: '"אבו סמיר" — שם כבוד'
+  bodyHe: 'אבא נקרא גם על שם בנו הבכור: أبو سمير (אבא של סמיר), أم سمير (אמא של סמיר). פונים כך בלי להזכיר שם פרטי — וזה סימן חיבה ויחס.'
+lessons:
+- l1
+- l2
+- l3
+- l4
+- l5
+checkpoint:
+  promptHe: אתם יושבים בבית הקפה של אבו סמיר. אדם זר (סמירה) שואל איך קוראים לכם ומאיפה אתם. ענו, שאלו אותה בחזרה, והגיבו ל"תשרפנא".
+  turns:
+  - speaker: samira
+    text:
+      ar: مرحبا! شو اسمَك؟ / مرحبا! شو اسمِك؟
+      heTranslit: מַרְחַבַּא! שוּ אִסְמַכּ? / מַרְחַבַּא! שוּ אִסְמִכּ?
+      byGender:
+        m:
+          ar: مرحبا! شو اسمَك؟
+          heTranslit: מַרְחַבַּא! שוּ אִסְמַכּ?
+        f:
+          ar: مرحبا! شو اسمِك؟
+          heTranslit: מַרְחַבַּא! שוּ אִסְמִכּ?
+  - speaker: user
+    text:
+      ar: أنا اسمي دانيال / أنا اسمي دانيالا
+      heTranslit: אַנַא אִסְמִי דַּנְיַאל / אַנַא אִסְמִי דַּנְיַאלַה
+      byGender:
+        m:
+          ar: أنا اسمي دانيال
+          heTranslit: אַנַא אִסְמִי דַּנְיַאל
+        f:
+          ar: أنا اسمي دانيالا
+          heTranslit: אַנַא אִסְמִי דַּנְיַאלַה
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: من وين إنتَ؟ / من وين إنتِ؟
+      heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
+      byGender:
+        m:
+          ar: من وين إنتَ؟
+          heTranslit: מִן וֵין אִנְתַ?
+        f:
+          ar: من وين إنتِ؟
+          heTranslit: מִן וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: أنا من تل أبيب. وإنتِ؟
+      heTranslit: אַנַא מִן תֵּל אַבִּיב. וּאִנְתִ?
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: أنا من الناصرة. تشرّفنا!
+      heTranslit: אַנַא מִן אִנַּאצְרַה. תְשַׁרַּפְנַא!
+  - speaker: user
+    text:
+      ar: الشرف إلنا!
+      heTranslit: אִשַּׁרַף אִלְנַא!
+    userTask: speak
+  rubricHe:
+  - הצגה עצמית עם أنا اسمي ושם
+  - אמירת מקור עם أنا من ושם עיר
+  - שאלה חוזרת וإنتِ (לאישה, כי סמירה אישה)
+  - תגובה מנומסת ל"תשרפנא" (الشرف إلنا)

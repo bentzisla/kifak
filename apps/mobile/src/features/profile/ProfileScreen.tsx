@@ -1,0 +1,205 @@
+import Constants from 'expo-constants';
+import { useEffect, useState } from 'react';
+import { Platform, TextInput, View } from 'react-native';
+
+import { useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
+import { AppText, Card, Screen, useTheme } from '@/ui';
+
+import { scheduleDailyReminder } from '@/features/reminder/reminder';
+
+import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
+import { ResetProgress } from './ResetProgress';
+
+function Stat({ value, label }: { value: number; label: string }) {
+  return (
+    <View style={{ flex: 1, minWidth: 120, gap: 2 }} accessible accessibilityLabel={`${value} ${label}`}>
+      <AppText variant="heH2">{String(value)}</AppText>
+      <AppText variant="heSmall" color="textSecondary">
+        {label}
+      </AppText>
+    </View>
+  );
+}
+
+function NameField() {
+  const { theme } = useTheme();
+  const name = useAppStore((s) => s.prefs.name);
+  const updatePrefs = useAppStore((s) => s.updatePrefs);
+  const [text, setText] = useState(name ?? '');
+  useEffect(() => setText(name ?? ''), [name]);
+  const save = () => {
+    const trimmed = text.trim();
+    if (trimmed !== (name ?? '')) void updatePrefs({ name: trimmed || undefined });
+  };
+  return (
+    <TextInput
+      testID="profile-name"
+      value={text}
+      onChangeText={setText}
+      onBlur={save}
+      onSubmitEditing={save}
+      placeholder="לומד/ת"
+      placeholderTextColor={theme.colors.textTertiary}
+      accessibilityLabel="שם"
+      maxLength={30}
+      returnKeyType="done"
+      style={{
+        fontFamily: theme.type.heH1.fontFamily,
+        fontSize: theme.type.heH1.fontSize,
+        color: theme.colors.text,
+        textAlign: 'right',
+        writingDirection: 'rtl',
+        minHeight: 48,
+        borderBottomWidth: 2,
+        borderBottomColor: theme.colors.border,
+      }}
+    />
+  );
+}
+
+const GOALS: DailyGoalMinutes[] = [5, 10, 15, 20];
+const SCALES: ArabicScale[] = [1, 1.15, 1.3];
+const SCALE_LABELS: Record<ArabicScale, string> = { 1: 'רגיל', 1.15: 'גדול', 1.3: 'גדול מאוד' };
+const REMINDER_TIMES = ['08:00', '13:00', '18:00', '20:00', '22:00'];
+
+export function ProfileScreen() {
+  const prefs = useAppStore((s) => s.prefs);
+  const updatePrefs = useAppStore((s) => s.updatePrefs);
+  const streak = useAppStore((s) => s.displayedStreak());
+  const longest = useAppStore((s) => s.streak.longest);
+  const todayXp = useAppStore((s) => s.todayXp);
+  const totalXp = useAppStore((s) => s.totalXp);
+  const [reminderDenied, setReminderDenied] = useState(false);
+  const toggleReminder = async (on: boolean) => {
+    if (on) {
+      let ok = false;
+      try {
+        ok = await scheduleDailyReminder(prefs.reminderTime);
+      } catch {
+        ok = false;
+      }
+      // Web has no notifications; the switch still records the preference.
+      if (!ok && Platform.OS !== 'web') {
+        setReminderDenied(true);
+        return;
+      }
+    }
+    setReminderDenied(false);
+    await updatePrefs({ reminderEnabled: on });
+  };
+  const lessons = useAppStore((s) => Object.keys(s.lessonProgress).length);
+  const version = Constants.expoConfig?.version ?? '1.0.0';
+
+  return (
+    <Screen scroll>
+      <View style={{ gap: 16 }}>
+        <NameField />
+
+        <Card variant="raised" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
+          <Stat value={streak} label="ימים ברצף" />
+          <Stat value={longest} label="הרצף הארוך ביותר" />
+          <Stat value={totalXp} label="סה״כ XP" />
+          <Stat value={todayXp} label="XP היום" />
+          <Stat value={lessons} label="שיעורים" />
+        </Card>
+
+        <SectionTitle>הגדרות</SectionTitle>
+        <Card style={{ gap: 4 }}>
+          <SegmentedRow
+            title="מגדר פנייה"
+            value={prefs.addressGender}
+            onChange={(v) => void updatePrefs({ addressGender: v })}
+            options={[
+              { value: 'm', label: 'בלשון זכר', testID: 'settings-gender-m' },
+              { value: 'f', label: 'בלשון נקבה', testID: 'settings-gender-f' },
+            ]}
+          />
+          <Divider />
+          <SegmentedRow<boolean | null>
+            title="תעתיק עברי"
+            value={prefs.translit}
+            onChange={(v) => void updatePrefs({ translit: v })}
+            options={[
+              { value: true, label: 'מופעל', testID: 'settings-translit-on' },
+              { value: false, label: 'כבוי', testID: 'settings-translit-off' },
+              { value: null, label: 'לפי השלב', testID: 'settings-translit-auto' },
+            ]}
+          />
+          <Divider />
+          <SegmentedRow<number>
+            title="יעד יומי (דקות)"
+            value={prefs.dailyGoalMinutes}
+            onChange={(v) => void updatePrefs({ dailyGoalMinutes: v as DailyGoalMinutes })}
+            options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
+          />
+          <Divider />
+          <SwitchRow
+            testID="settings-audio"
+            title="שמע"
+            value={prefs.audioOn}
+            onChange={(v) => void updatePrefs({ audioOn: v })}
+          />
+          <Divider />
+          <SwitchRow
+            testID="settings-mic"
+            title="תרגילי מיקרופון"
+            value={prefs.micOn}
+            onChange={(v) => void updatePrefs({ micOn: v })}
+          />
+          <Divider />
+          <SwitchRow
+            testID="settings-speech-check"
+            title="בדיקת דיבור אוטומטית"
+            note="דורשת חיבור לאינטרנט. ההקלטה נשלחת לבדיקה ונמחקת מיד."
+            value={prefs.speechCheck}
+            onChange={(v) => void updatePrefs({ speechCheck: v })}
+          />
+          <Divider />
+          <SegmentedRow<ThemePref>
+            title="מצב תצוגה"
+            value={prefs.theme}
+            onChange={(v) => void updatePrefs({ theme: v })}
+            options={[
+              { value: 'system', label: 'לפי המכשיר', testID: 'settings-theme-system' },
+              { value: 'light', label: 'בהיר', testID: 'settings-theme-light' },
+              { value: 'dark', label: 'כהה', testID: 'settings-theme-dark' },
+            ]}
+          />
+          <Divider />
+          <SegmentedRow<ArabicScale>
+            title="גודל טקסט בערבית"
+            value={prefs.arabicScale}
+            onChange={(v) => void updatePrefs({ arabicScale: v })}
+            options={SCALES.map((n) => ({ value: n, label: SCALE_LABELS[n], testID: `settings-arsize-${n}` }))}
+          />
+          <Divider />
+          <SwitchRow
+            testID="settings-reminder"
+            title="תזכורת יומית"
+            note={reminderDenied ? 'ההתראות חסומות. אפשר לאפשר אותן בהגדרות המכשיר.' : undefined}
+            value={prefs.reminderEnabled}
+            onChange={(v) => void toggleReminder(v)}
+          />
+          {prefs.reminderEnabled ? (
+            <SegmentedRow<string>
+              title="שעת התזכורת"
+              value={prefs.reminderTime}
+              onChange={(v) => void updatePrefs({ reminderTime: v })}
+              options={REMINDER_TIMES.map((t) => ({ value: t, label: t, testID: `settings-reminder-${t.replace(':', '')}` }))}
+            />
+          ) : null}
+        </Card>
+
+        <SectionTitle>אודות</SectionTitle>
+        <Card style={{ gap: 8 }}>
+          <AppText variant="heBody">{`גרסה ${version}`}</AppText>
+          <AppText variant="heSmall" color="textSecondary">
+            ההתקדמות נשמרת רק במכשיר הזה. אין חשבון, ואין שליחת נתונים.
+          </AppText>
+        </Card>
+
+        <ResetProgress />
+      </View>
+    </Screen>
+  );
+}

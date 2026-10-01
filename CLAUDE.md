@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, Unit 1 content and a content validator. Scope changes now go through a new ADR in `docs/adr/`. Implementation has started: the pnpm monorepo from `docs/02-architecture.md` §2 exists with the pure-TS packages; the Expo app (`apps/mobile`) plays Unit 1 end to end.
+A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, Unit 1 content and a content validator. Scope changes now go through a new ADR in `docs/adr/`. Implementation has started: the pnpm monorepo from `docs/02-architecture.md` §2 exists with the pure-TS packages; the Expo app (`apps/mobile`) plays Units 1–4 with checkpoints, practice reviews and settings.
 
 ## Commands
 
@@ -15,7 +15,7 @@ pnpm validate-content        # content rules (exit 0 ok, 1 errors); add --json v
 pnpm build-content           # YAML -> generated/content/course.json (Zod-validated; core tests and the app read it)
 pnpm --filter @app/core exec vitest run src/engine   # one area of core
 cd apps/mobile && npx expo start                     # run the app (Expo Go / dev build / web)
-pnpm --filter @app/mobile export:web && pnpm --filter @app/mobile e2e:web   # plays all of Unit 1 in Chromium (CHROMIUM_PATH to override)
+pnpm --filter @app/mobile export:web && pnpm --filter @app/mobile e2e:web   # plays every unit + checkpoint in Chromium for m and f (CHROMIUM_PATH to override)
 ```
 Add Expo packages with `npx expo install <pkg>` (set `EXPO_OFFLINE=1` if the Expo API is unreachable). The workspace uses `node-linker=hoisted` (.npmrc) for React Native.
 All §3 rules in `docs/05-content-schema.md` are errors, except the token-composition check and the transliterator comparison, which are not implemented yet.

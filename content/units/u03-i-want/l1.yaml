@@ -1,0 +1,118 @@
+id: u03.l1
+type: intro
+newItems:
+- f.biddi_X
+- w.ahwe
+- w.shay
+- w.mayy
+- w.aseer
+- w.shukran
+reviewItems:
+- c.marhaba
+- w.aah
+- w.laa
+- w.ana
+exercises:
+- kind: intro_card
+  item: f.biddi_X
+- kind: intro_card
+  item: w.ahwe
+- kind: intro_card
+  item: w.shay
+- kind: intro_card
+  item: w.mayy
+- kind: intro_card
+  item: w.aseer
+- kind: intro_card
+  item: w.shukran
+- kind: listen_select
+  prompt: w.ahwe
+  options:
+  - קפה
+  - תה
+  - מים
+  - מיץ
+  answer: 0
+- kind: listen_select
+  prompt: w.shay
+  options:
+  - מיץ
+  - תה
+  - קפה
+  - תודה
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قهوة
+      heTranslit: אַהְוֶה
+    he: קפה
+  - ar:
+      ar: شاي
+      heTranslit: שַאי
+    he: תה
+  - ar:
+      ar: مي
+      heTranslit: מַיּ
+    he: מים
+  - ar:
+      ar: عصير
+      heTranslit: עַצִיר
+    he: מיץ
+- kind: listen_select
+  prompt: w.shukran
+  options:
+  - תודה
+  - בבקשה
+  - שלום
+  - כן
+  answer: 0
+- kind: tile_build
+  promptHe: אני רוצה קפה
+  answer:
+    ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+  distractors:
+  - شاي
+  - عصير
+  - أنا
+- kind: tile_build
+  promptHe: אני רוצה מים
+  answer:
+    ar: بدّي مي
+    heTranslit: בִּדִּי מַיּ
+  distractors:
+  - عصير
+  - شاي
+  - شكرا
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مرحبا
+      arVocalized: مَرْحَبا
+      heTranslit: מַרְחַבַּא
+    he: שלום
+  - ar:
+      ar: آه
+      arVocalized: آه
+      heTranslit: אַהּ
+    he: כן
+  - ar:
+      ar: لأ
+      arVocalized: لَأ
+      heTranslit: לַאא
+    he: לא
+  - ar:
+      ar: أنا
+      arVocalized: أَنا
+      heTranslit: אַנַא
+    he: אני
+  - ar:
+      ar: شكرا
+      heTranslit: שֻכְּרַן
+    he: תודה
+- kind: speak
+  target:
+    ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+  promptHe: 'אמרו: אני רוצה קפה'

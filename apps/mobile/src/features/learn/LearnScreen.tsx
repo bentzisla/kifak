@@ -6,12 +6,17 @@ import { Pressable, View } from 'react-native';
 import { getUnit, useAppStore } from '@/data';
 import { AppText, Button, Card, ProgressBar, Screen, useTheme } from '@/ui';
 
-type Notice = { kind: 'review' | 'checkpoint' | 'finished' } | null;
+type Notice = { kind: 'finished' } | null;
 
 function useOpenLesson() {
   const router = useRouter();
   return (lessonId: string, stepIndex: number) =>
     router.push({ pathname: '/lesson/[id]', params: { id: lessonId, step: String(stepIndex) } });
+}
+
+function useOpenCheckpoint() {
+  const router = useRouter();
+  return (unitId: string) => router.push({ pathname: '/checkpoint/[unitId]', params: { unitId } });
 }
 
 function StatsCard() {
@@ -34,7 +39,17 @@ function StatsCard() {
   );
 }
 
-function PathRow({ step, index, onOpen }: { step: PathStep; index: number; onOpen: (lessonId: string, i: number) => void }) {
+function PathRow({
+  step,
+  index,
+  onOpen,
+  onOpenCheckpoint,
+}: {
+  step: PathStep;
+  index: number;
+  onOpen: (lessonId: string, i: number) => void;
+  onOpenCheckpoint: (unitId: string) => void;
+}) {
   const { theme } = useTheme();
   const c = theme.colors;
   const status = useAppStore((s) => stepStatus(s.path, index));
@@ -45,7 +60,7 @@ function PathRow({ step, index, onOpen }: { step: PathStep; index: number; onOpe
   const title = isLesson
     ? `שיעור ${lessonId.split('.l')[1] ?? ''}`
     : `נקודת ביקורת: ${getUnit(step.unitId)?.titleHe ?? ''}`;
-  const tappable = isLesson && status !== 'locked';
+  const tappable = status !== 'locked';
   const stateLabel =
     status === 'done'
       ? best !== undefined
@@ -54,7 +69,7 @@ function PathRow({ step, index, onOpen }: { step: PathStep; index: number; onOpe
       : status === 'current'
         ? isLesson
           ? 'השיעור הבא'
-          : 'בקרוב'
+          : 'אתגר דיבור'
         : 'נעול';
   const testID = `lesson-row-${isLesson ? lessonId : `checkpoint-${step.kind === 'checkpoint' ? step.unitId : ''}`}`;
 
@@ -62,7 +77,7 @@ function PathRow({ step, index, onOpen }: { step: PathStep; index: number; onOpe
     <Pressable
       testID={testID}
       disabled={!tappable}
-      onPress={() => isLesson && onOpen(lessonId, index)}
+      onPress={() => (step.kind === 'lesson' ? onOpen(step.lessonId, index) : onOpenCheckpoint(step.unitId))}
       accessibilityRole={tappable ? 'button' : undefined}
       accessibilityState={{ disabled: !tappable }}
       style={{
@@ -92,10 +107,12 @@ function PathRow({ step, index, onOpen }: { step: PathStep; index: number; onOpe
 export default function LearnScreen() {
   const { theme } = useTheme();
   const open = useOpenLesson();
+  const openCheckpoint = useOpenCheckpoint();
+  const router = useRouter();
   const steps = useAppStore((s) => s.steps);
   const [notice, setNotice] = useState<Notice>(null);
 
-  const onContinue = () => {
+  const onContinue = async () => {
     const state = useAppStore.getState();
     const action = state.continueAction();
     setNotice(null);
@@ -105,18 +122,18 @@ export default function LearnScreen() {
       const cur = state.steps[i];
       if (!cur) return setNotice({ kind: 'finished' });
       if (cur.kind === 'lesson') return open(cur.lessonId, i);
-      setNotice({ kind: 'checkpoint' });
+      openCheckpoint(cur.unitId);
     };
 
     switch (action.kind) {
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
       case 'review':
-        // Review arrives in the next milestone: say so, then carry on with the next lesson.
-        setNotice({ kind: 'review' });
+        // Falls back to the path when no review lesson can be built (e.g. no usable exercises).
+        if (await state.startReview(new Date())) return router.push('/review');
         return openCurrent();
       case 'checkpoint':
-        return setNotice({ kind: 'checkpoint' });
+        return openCheckpoint(action.unitId);
       case 'finished':
         return setNotice({ kind: 'finished' });
     }
@@ -138,17 +155,6 @@ export default function LearnScreen() {
 
         <Button testID="continue-path" title="המשך" onPress={onContinue} fullWidth />
 
-        {notice?.kind === 'review' && (
-          <Card variant="soft" testID="notice-review">
-            <AppText variant="heBody">חזרה על מילים תגיע בגרסה הבאה. בינתיים ממשיכים לשיעור הבא.</AppText>
-          </Card>
-        )}
-        {notice?.kind === 'checkpoint' && (
-          <Card variant="soft" testID="notice-checkpoint">
-            <AppText variant="heH3">בקרוב</AppText>
-            <AppText variant="heBody">נקודת הביקורת (שיחה עם אבו סמיר) תגיע בגרסה הבאה.</AppText>
-          </Card>
-        )}
         {notice?.kind === 'finished' && (
           <Card variant="soft" testID="notice-finished">
             <AppText variant="heH3">כל הכבוד!</AppText>
@@ -169,7 +175,7 @@ export default function LearnScreen() {
                 ) : null}
               </View>
               {g.items.map(({ step, index }) => (
-                <PathRow key={index} step={step} index={index} onOpen={open} />
+                <PathRow key={index} step={step} index={index} onOpen={open} onOpenCheckpoint={openCheckpoint} />
               ))}
             </View>
           );

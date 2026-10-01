@@ -1,0 +1,139 @@
+id: u02.l1
+type: intro
+newItems:
+- w.ismi
+- f.ana_ismi_X
+- c.shu_ismak
+- c.tsharrafna
+- c.elsharaf_ilna
+reviewItems:
+- w.ana
+- c.marhaba
+- c.ahlen
+- c.maa_issalame
+- w.aah
+- w.laa
+exercises:
+- kind: intro_card
+  item: w.ismi
+- kind: intro_card
+  item: f.ana_ismi_X
+- kind: intro_card
+  item: c.shu_ismak
+- kind: intro_card
+  item: c.tsharrafna
+- kind: intro_card
+  item: c.elsharaf_ilna
+- kind: listen_select
+  prompt: c.tsharrafna
+  options:
+  - נעים מאוד
+  - מה שמך?
+  - להתראות
+  - תודה
+  answer: 0
+- kind: listen_select
+  prompt: c.shu_ismak
+  options:
+  - מה שלומך?
+  - מה שמך?
+  - נעים מאוד
+  - להתראות
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أنا اسمي ___
+      heTranslit: אַנַא אִסְמִי ___
+    he: קוראים לי ___
+  - ar:
+      ar: شو اسمَك؟ / شو اسمِك؟
+      heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
+      byGender:
+        m:
+          ar: شو اسمَك؟
+          heTranslit: שוּ אִסְמַכּ?
+        f:
+          ar: شو اسمِك؟
+          heTranslit: שוּ אִסְמִכּ?
+    he: מה שמך?
+  - ar:
+      ar: تشرّفنا
+      heTranslit: תְשַׁרַּפְנַא
+    he: נעים מאוד
+  - ar:
+      ar: الشرف إلنا
+      heTranslit: אִשַּׁרַף אִלְנַא
+    he: הכבוד שלנו (תשובה)
+- kind: listen_select
+  prompt: c.elsharaf_ilna
+  options:
+  - נעים מאוד
+  - מה שמך?
+  - הכבוד שלנו (תשובה)
+  - תודה
+  answer: 2
+- kind: tile_build
+  promptHe: קוראים לי סמירה
+  answer:
+    ar: أنا اسمي سميرة
+    heTranslit: אַנַא אִסְמִי סַמִירַה
+  distractors:
+  - كريم
+  - مرحبا
+  - يا
+- kind: tile_build
+  promptHe: מה שמך, סמירה? (פונים לאישה)
+  answer:
+    ar: شو اسمِك يا سميرة؟
+    heTranslit: שוּ אִסְמִכּ יַא סַמִירַה?
+  distractors:
+  - كيفِك
+  - أهلين
+  - أنا
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: اسمي
+      heTranslit: אִסְמִי
+    he: שמי
+  - ar:
+      ar: أنا
+      arVocalized: أَنا
+      heTranslit: אַנַא
+    he: אני
+  - ar:
+      ar: مع السلامة
+      arVocalized: مَعَ السَّلامَة
+      heTranslit: מַע אִסַּלַאמֶה
+    he: להתראות
+  - ar:
+      ar: آه
+      arVocalized: آه
+      heTranslit: אַהּ
+    he: כן
+  - ar:
+      ar: مرحبا
+      arVocalized: مَرْحَبا
+      heTranslit: מַרְחַבַּא
+    he: שלום
+- kind: what_would_you_say
+  situationHe: סמירה אומרת לך "תשרפנא". מה עונים?
+  options:
+  - ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  - ar: الشرف إلنا
+    heTranslit: אִשַּׁרַף אִלְנַא
+  - ar: لأ
+    arVocalized: لَأ
+    heTranslit: לַאא
+  - ar: أهلين
+    arVocalized: أَهْلين
+    heTranslit: אַהְלֵין
+  answer: 1
+- kind: speak
+  target:
+    ar: تشرّفنا
+    heTranslit: תְשַׁרַּפְנַא
+  promptHe: 'אמרו: נעים מאוד'
