@@ -1,0 +1,44 @@
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import { getUnit } from '@/data';
+import { useArabicAudio } from '@/features/audio';
+import { AppText, Card, space } from '@/ui';
+
+import { ArabicBlock } from '../components/ArabicBlock';
+import { AudioButton } from '../components/AudioButton';
+import type { ExerciseProps } from '../types';
+
+/** grammar_tip carries no data of its own: it shows the unit's `grammarTip` (title, body, examples). */
+export function GrammarTip({ gender, lessonId }: ExerciseProps<'grammar_tip'>) {
+  const unit = getUnit((lessonId ?? '').split('.')[0] ?? '');
+  const tip = unit?.grammarTip;
+  const { play, enabled } = useArabicAudio();
+  if (!tip) return <AppText>אין טיפ לשיעור הזה.</AppText>;
+  return (
+    <ScrollView contentContainerStyle={styles.wrap}>
+      <Card variant="tip" style={styles.card}>
+        <AppText variant="heH2" style={{ textAlign: 'right' }}>
+          {`💡 ${tip.titleHe}`}
+        </AppText>
+        <AppText variant="heBody" style={{ textAlign: 'right' }}>
+          {tip.bodyHe}
+        </AppText>
+      </Card>
+      {tip.examples.map((ex, i) => (
+        <Card key={i} variant="flat" style={styles.example}>
+          <AudioButton size="sm" muted={!enabled} onPress={() => play(ex)} />
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            {/* Examples carry their own (gendered) translit note in heTranslit, so always show it. */}
+            <ArabicBlock text={ex} gender={gender} showTranslit size="M" />
+          </View>
+        </Card>
+      ))}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: space.s4 },
+  card: { gap: space.s3 },
+  example: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
+});

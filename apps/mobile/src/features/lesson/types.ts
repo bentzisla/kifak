@@ -1,0 +1,33 @@
+import type { Exercise, Gender } from '@app/content-schema';
+import type { Answer, CheckResult } from '@app/core';
+
+export type ExerciseKind = Exercise['kind'];
+export type ExerciseOf<K extends ExerciseKind> = Extract<Exercise, { kind: K }>;
+
+/**
+ * Common contract of every exercise component. A component renders the exercise, keeps its own draft state and
+ * reports it as a core `Answer` (or `undefined` while there is no valid answer). It never grades anything:
+ * grading is `submit()` of the core engine, driven by the player shell.
+ */
+export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
+  exercise: ExerciseOf<K>;
+  /** Gender of the addressee (prefs.addressGender). */
+  gender: Gender;
+  /** Hebrew transliteration under Arabic (global switch, already resolved by the shell). */
+  showTranslit: boolean;
+  onAnswerChange: (answer: Answer | undefined) => void;
+  /** True once the answer was submitted (input locked while the FeedbackSheet is up). */
+  disabled: boolean;
+
+  // ---- optional extras supplied by the shell -------------------------------------------------------
+  /** Present after submit: components use it only to mark the correct / wrong option. */
+  result?: CheckResult;
+  /** Enter on a text field: ask the shell to press "בדיקה". */
+  onSubmit?: () => void;
+  /** Lesson id, for exercises that need unit data (grammar_tip). */
+  lessonId?: string;
+  /** Session-level "I can't speak now": speak lines are answered `{kind:'self', ok:true}` automatically. */
+  skipSpeaking?: boolean;
+  /** "לא יכול/ה לדבר עכשיו" was pressed in a speak exercise. */
+  onCantSpeak?: () => void;
+}

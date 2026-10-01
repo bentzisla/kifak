@@ -1,0 +1,82 @@
+import type { ArText } from '@app/content-schema';
+import { ReactNode, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { useArabicAudio } from '@/features/audio';
+import { space, useTheme } from '@/ui';
+
+import { AudioButton } from './AudioButton';
+import { rowFromRight } from './layout';
+
+export interface ChoiceItem {
+  key: string;
+  node: ReactNode;
+  /** Adds an inline play button that plays without selecting. */
+  audio?: ArText | string;
+  a11y?: string;
+}
+
+interface Props {
+  items: ChoiceItem[];
+  disabled: boolean;
+  onChange: (index: number) => void;
+  /** Set only after submit: marks the correct card green and a wrong pick red. */
+  correctIndex?: number;
+}
+
+/** Column of selectable OptionCards (radio semantics). testIDs `option-<index>`. */
+export function ChoiceList({ items, disabled, onChange, correctIndex }: Props) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const [selected, setSelected] = useState<number | undefined>();
+  const { play, enabled } = useArabicAudio();
+
+  return (
+    <View style={styles.list} accessibilityRole="radiogroup">
+      {items.map((item, i) => {
+        const revealed = correctIndex !== undefined;
+        const isSel = selected === i;
+        const isCorrect = revealed && i === correctIndex;
+        const isWrongPick = revealed && isSel && i !== correctIndex;
+        const bg = isCorrect ? c.successSoft : isWrongPick ? c.errorSoft : isSel ? c.primarySoft : c.surface;
+        const border = isCorrect ? c.success : isWrongPick ? c.error : isSel ? c.primary : c.border;
+        return (
+          <View key={item.key} style={styles.row}>
+            <Pressable
+              testID={`option-${i}`}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: isSel, disabled }}
+              accessibilityLabel={item.a11y}
+              disabled={disabled}
+              onPress={() => {
+                setSelected(i);
+                onChange(i);
+              }}
+              style={[styles.card, { backgroundColor: bg, borderColor: border }]}
+            >
+              {item.node}
+            </Pressable>
+            {item.audio !== undefined && (
+              <AudioButton size="md" muted={!enabled} onPress={() => play(item.audio!)} testID={`option-audio-${i}`} />
+            )}
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  list: { gap: space.s3, alignSelf: 'stretch' },
+  row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
+  card: {
+    flex: 1,
+    minHeight: 64,
+    borderWidth: 2,
+    borderRadius: 16,
+    paddingHorizontal: space.s5,
+    paddingVertical: space.s3,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

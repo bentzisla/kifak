@@ -1,0 +1,62 @@
+import type { CardJson, LocalDay, PathState, StreakState, XpLogEntry } from '@app/core';
+
+export type DailyGoalMinutes = 5 | 10 | 15 | 20;
+
+export type UserPrefs = {
+  name?: string;
+  addressGender: 'm' | 'f';
+  /** Onboarding "starting from zero" -> Section 0 on the path. Fixed after onboarding. */
+  includeSection0: boolean;
+  dailyGoalMinutes: DailyGoalMinutes;
+  /** Hebrew transliteration under Arabic; null = not chosen (use the screen's default). */
+  translit: boolean | null;
+  /** Automatic speech check (default on; off = record & compare only). */
+  speechCheck: boolean;
+  audioOn: boolean;
+  micOn: boolean;
+  onboarded: boolean;
+};
+
+export const defaultPrefs: UserPrefs = {
+  addressGender: 'm',
+  includeSection0: true,
+  dailyGoalMinutes: 10,
+  translit: null,
+  speechCheck: true,
+  audioOn: true,
+  micOn: true,
+  onboarded: false,
+};
+
+export const defaultPath: StoredPath = { nextIndex: 0, includeSection0: true };
+
+export type StoredPath = PathState & { includeSection0: boolean };
+
+export type LessonProgress = { lessonId: string; bestAccuracy: number; completedAt: string };
+
+/** Persistence for all user data. All methods are async so native (SQLite) and web (localStorage) share one shape. */
+export interface ProgressRepo {
+  loadPrefs(): Promise<UserPrefs>;
+  savePrefs(prefs: UserPrefs): Promise<void>;
+
+  getPath(): Promise<StoredPath>;
+  setPath(path: StoredPath): Promise<void>;
+
+  /** Append-only. */
+  appendXp(entry: XpLogEntry): Promise<void>;
+  xpOnDay(day: LocalDay): Promise<number>;
+
+  getStreak(): Promise<StreakState>;
+  setStreak(streak: StreakState): Promise<void>;
+
+  getCards(): Promise<Record<string, CardJson>>;
+  upsertCards(cards: { itemId: string; card: CardJson }[]): Promise<void>;
+  /** Number of items whose card is due at `now`. */
+  countDue(now: Date): Promise<number>;
+
+  /** Keeps the max bestAccuracy and the first completedAt. */
+  recordLessonCompletion(input: { lessonId: string; accuracy: number; now: Date }): Promise<void>;
+  getLessonProgress(): Promise<LessonProgress[]>;
+
+  resetAll(): Promise<void>;
+}

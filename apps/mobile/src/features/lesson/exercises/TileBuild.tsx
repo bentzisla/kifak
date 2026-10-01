@@ -1,0 +1,71 @@
+import { resolveGender } from '@app/core';
+import { useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { useArabicAudio } from '@/features/audio';
+import { AppText, Card, space } from '@/ui';
+
+import { ArabicBlock } from '../components/ArabicBlock';
+import { AudioButton } from '../components/AudioButton';
+import { Prompt } from '../components/Prompt';
+import { TileBuilder, type TileSpec } from '../components/TileBuilder';
+import { seededShuffle, translitByWord, words } from '../text';
+import type { ExerciseProps } from '../types';
+
+/** tile_build: Hebrew sentence -> Arabic tiles (answer words + distractors, fixed shuffle). */
+export function TileBuild({ exercise, gender, showTranslit, onAnswerChange, disabled, result }: ExerciseProps<'tile_build'>) {
+  const target = resolveGender(exercise.answer, gender);
+  const tiles = useMemo<TileSpec[]>(() => {
+    const trMap = translitByWord(target, gender, exercise.distractors);
+    const all = [...words(target.ar), ...exercise.distractors];
+    return seededShuffle(all, target.ar).map((text) => ({ text, translit: showTranslit ? trMap.get(text) : undefined }));
+  }, [target, gender, exercise.distractors, showTranslit]);
+
+  return (
+    <View style={styles.wrap}>
+      <Prompt>תרגמו לערבית</Prompt>
+      <Card variant="soft">
+        <AppText variant="heH2" style={{ textAlign: 'right' }}>
+          {exercise.promptHe}
+        </AppText>
+      </Card>
+      <TileBuilder
+        tiles={tiles}
+        script="ar"
+        disabled={disabled}
+        verdict={result?.verdict}
+        onChange={(placed) => onAnswerChange(placed ? { kind: 'tiles', tiles: placed } : undefined)}
+      />
+    </View>
+  );
+}
+
+/** tile_build_he: Arabic sentence (with audio) -> Hebrew tiles. */
+export function TileBuildHe({ exercise, gender, showTranslit, onAnswerChange, disabled, result }: ExerciseProps<'tile_build_he'>) {
+  const { play, enabled } = useArabicAudio();
+  const tiles = useMemo<TileSpec[]>(
+    () => seededShuffle([...words(exercise.answerHe), ...exercise.distractorsHe], exercise.answerHe).map((text) => ({ text })),
+    [exercise.answerHe, exercise.distractorsHe],
+  );
+  return (
+    <View style={styles.wrap}>
+      <Prompt>תרגמו לעברית</Prompt>
+      <View style={styles.row}>
+        <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />
+        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="L" />
+      </View>
+      <TileBuilder
+        tiles={tiles}
+        script="he"
+        disabled={disabled}
+        verdict={result?.verdict}
+        onChange={(placed) => onAnswerChange(placed ? { kind: 'tiles', tiles: placed } : undefined)}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: space.s5, alignSelf: 'stretch' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s4 },
+});
