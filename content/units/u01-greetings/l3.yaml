@@ -1,3 +1,5 @@
+# TODO(native): casual short form صباحو (sabāḥo) between friends — natural in Palestinian? Not in the lexicon, so not taught or mentioned in the tip.
+# TODO(native): arVocalized الخَيْر keeps the diphthong ay; spoken form is xēr (translit ח'ֵיר). Confirm how the vocalized form should be shown.
 id: u01.l3
 type: listening
 newItems:
@@ -23,6 +25,14 @@ exercises:
   item: c.masa_ennoor
 - kind: intro_card
   item: c.mashi_elhal
+- kind: tip_card
+  titleHe: "«صباح الخير» היא ערבית מדוברת"
+  bodyHe: "«صباح الخير» היא לא ברכה 'של ספרים': כך אומרים בבוקר בכל בית קפה ובכל חנות, ועונים «صباح النور». בערב: «مسا الخير» ← «مسا النور». הברכה והתשובה הן זוג — «טוב» נענה ב«אור»."
+  examples:
+  - ar: صباح الخير
+    heTranslit: צַבַּאח אִלְח'ֵיר
+  - ar: صباح النور
+    heTranslit: צַבַּאח אִנּוּר
 - kind: listen_select
   prompt: c.sabah_elkheer
   options:
@@ -104,6 +114,7 @@ exercises:
   - الخير
   - أهلين
 - kind: speak_respond
+  explainHe: "עונים לברכה בברכה מוארת יותר: «صباح الخير» ← «صباح النور» (בוקר אור). ככה גם בערב: «مسا النور»."
   questionAudio: *id004
   expected:
   - *id003

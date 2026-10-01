@@ -24,6 +24,14 @@ exercises:
   item: w.aah
 - kind: intro_card
   item: w.laa
+- kind: tip_card
+  titleHe: "שלוש דרכים להגיד שלום"
+  bodyHe: "«مرحبا» מתאים לכל אדם ובכל שעה. «أهلين» חם וקליל יותר. «أهلا وسهلا» אומרים למי שמגיע אליכם — כמו «ברוך הבא» — והוא עונה «أهلا فيك». בין «مرحبا» ל«أهلين» אפשר להחליף בחופשיות."
+  examples:
+  - ar: مرحبا
+    heTranslit: מַרְחַבַּא
+  - ar: أهلا وسهلا
+    heTranslit: אַהְלַן וּסַהְלַן
 - kind: listen_select
   prompt: c.marhaba
   options:
@@ -63,6 +71,7 @@ exercises:
       heTranslit: לַאא
     he: לא
 - kind: listen_select
+  explainHe: "«مع السلامة» אומרים כשנפרדים (מילולית: ״עם שלום/בשלום״). זו ברכת פרידה — לא תודה."
   prompt: c.maa_issalame
   options:
   - ברוך הבא

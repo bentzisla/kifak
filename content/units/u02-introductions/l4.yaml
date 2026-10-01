@@ -1,3 +1,4 @@
+# TODO(native): ممرّضة final vowel written -a (after emphatic ض, per 04 §2) — confirm; and whether the fem. forms of طالبة/ممرّضة are spoken with the elided vowel (ṭālbe / mmarrḍa) rather than ṭālibe.
 # TODO(native): Fill-gap sentences use a name cue (كريم / سميرة) in the same sentence to disambiguate gender; check these read naturally.
 id: u02.l4
 type: grammar
@@ -23,7 +24,16 @@ exercises:
 - kind: intro_card
   item: w.muhandis
 - kind: grammar_tip
+- kind: tip_card
+  titleHe: "זכר ונקבה במקצועות"
+  bodyHe: "ברוב המקצועות הנקבה היא הזכר + «ـة»: «معلّم» ← «معلّمة», «مهندس» ← «مهندسة». ה־«ـة» נשמעת בדרך כלל ״ה״ בסוף המילה. גבר אומר את הזכר ואישה את הנקבה — לפי מי שמדבר."
+  examples:
+  - ar: معلّم / معلّمة
+    heTranslit: מְעַלֵּם / מְעַלֵּמֶה
+  - ar: مهندس / مهندسة
+    heTranslit: מְהַנְדֶס / מְהַנְדְסֶה
 - kind: fill_gap
+  explainHe: "כרים גבר, לכן «مهندس» בלי ـة."
   sentence:
     ar: أنا اسمي كريم. أنا مهندس
     heTranslit: אַנַא אִסְמִי כַּרִים. אַנַא מְהַנְדֶס
@@ -33,6 +43,7 @@ exercises:
   - مهندسة
   answer: 0
 - kind: fill_gap
+  explainHe: "סמירה אישה, לכן «طالبة» עם ـة."
   sentence:
     ar: أنا اسمي سميرة. أنا طالبة
     heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא טַאלִבֶה
@@ -42,15 +53,17 @@ exercises:
   - طالبة
   answer: 1
 - kind: fill_gap
+  explainHe: "סמירה אישה, לכן «ممرّضة» עם ـة."
   sentence:
     ar: أنا اسمي سميرة. أنا ممرّضة
-    heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא מְמַרֵּצ'ֶה
+    heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא מְמַרֵּצ'ַה
   gapIndex: 4
   options:
   - ممرّض
   - ممرّضة
   answer: 1
 - kind: translate_select
+  explainHe: "גבר אומר «معلّم», אישה אומרת «معلّمة». אין «להיות»: «أنا معلّم» בלי פועל."
   promptHe: אני מורה
   options:
   - ar: أنا مهندس / أنا مهندسة
@@ -72,27 +85,33 @@ exercises:
         ar: أنا معلّمة
         heTranslit: אַנַא מְעַלֵּמֶה
   - ar: أنا ممرّض / أنا ممرّضة
-    heTranslit: אַנַא מְמַרֵּצ' / אַנַא מְמַרֵּצ'ֶה
+    heTranslit: אַנַא מְמַרֵּצ' / אַנַא מְמַרֵּצ'ַה
     byGender:
       m:
         ar: أنا ممرّض
         heTranslit: אַנַא מְמַרֵּצ'
       f:
         ar: أنا ممرّضة
-        heTranslit: אַנַא מְמַרֵּצ'ֶה
+        heTranslit: אַנַא מְמַרֵּצ'ַה
   answer: 1
 - kind: type_ar
-  promptHe: אני סטודנט/ית
+  promptHe: אני {סטודנט|סטודנטית}
+  explainHe: "גם «طالب» וגם «أنا طالب» נכונים — «أنا» אפשר להשמיט כשברור מי מדבר. גבר: «طالب», אישה: «طالبة»."
   answers:
   - أنا طالب
+  - طالب
   answersByGender:
     m:
     - أنا طالب
+    - طالب
     f:
     - أنا طالبة
+    - طالبة
   answersTranslit:
   - אַנַא טַאלִב
+  - טַאלִב
   - אַנַא טַאלִבֶה
+  - טַאלִבֶה
 - kind: tile_build
   promptHe: אני מורה
   answer:
@@ -110,7 +129,7 @@ exercises:
   - طالب
   - كمان
 - kind: tile_build
-  promptHe: אני מהנדס/ת מתל אביב
+  promptHe: אני {מהנדס|מהנדסת} מתל אביב
   answer:
     ar: أنا مهندس من تل أبيب / أنا مهندسة من تل أبيب
     heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיב / אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב
@@ -126,17 +145,18 @@ exercises:
   - معلّم
   - كمان
 - kind: tile_build
-  promptHe: וגם אני אח/אחות
+  explainHe: "«ممرّض» לגבר, «ممرّضة» לאישה. ״וגם אני״ = «وأنا كمان»."
+  promptHe: וגם אני {אח|אחות}
   answer:
     ar: وأنا كمان ممرّض / وأنا كمان ممرّضة
-    heTranslit: וּאַנַא כַּמַאן מְמַרֵּצ' / וּאַנַא כַּמַאן מְמַרֵּצ'ֶה
+    heTranslit: וּאַנַא כַּמַאן מְמַרֵּצ' / וּאַנַא כַּמַאן מְמַרֵּצ'ַה
     byGender:
       m:
         ar: وأنا كمان ممرّض
         heTranslit: וּאַנַא כַּמַאן מְמַרֵּצ'
       f:
         ar: وأنا كمان ممرّضة
-        heTranslit: וּאַנַא כַּמַאן מְמַרֵּצ'ֶה
+        heTranslit: וּאַנַא כַּמַאן מְמַרֵּצ'ַה
   distractors:
   - طالب
   - مهندس

@@ -22,7 +22,16 @@ exercises:
 - kind: intro_card
   item: c.kullo_tamam
 - kind: grammar_tip
+- kind: tip_card
+  titleHe: "«و» נצמדת למילה"
+  bodyHe: "«و» היא ה־«ו'» של «ו...»: «وإنتَ؟» = «ואתה?», «وأنا» = «ואני». היא נכתבת צמודה למילה שאחריה ונשמעת צמודה אליה. זו הדרך הקצרה להחזיר שאלה."
+  examples:
+  - ar: وإنتَ؟
+    heTranslit: וּאִנְתַ?
+  - ar: وإنتِ؟
+    heTranslit: וּאִנְתִ?
 - kind: fill_gap
+  explainHe: "פונים לגבר ב־ـَك: «كيفَك». ו«أبو سمير» בא אחרי «يا»."
   sentence:
     ar: كيفَك يا أبو سمير؟
     heTranslit: כִּיפַכּ יַא אַבּוּ סַמִיר?
@@ -32,6 +41,7 @@ exercises:
   - كيفِك
   answer: 0
 - kind: fill_gap
+  explainHe: "פונים לאישה ב־ـِك: «كيفِك». סמירה אישה."
   sentence:
     ar: كيفِك يا سميرة؟
     heTranslit: כִּיפִכּ יַא סַמִירַה?
@@ -41,6 +51,7 @@ exercises:
   - كيفِك
   answer: 1
 - kind: fill_gap
+  explainHe: "جودي היא אישה, לכן «وإنتِ» עם ـِ. השם בא אחרי «يا»."
   sentence:
     ar: منيح، الحمد لله، وإنتِ يا جودي؟
     heTranslit: מְנִיח, אִלְחַמְדִלְלַה, וּאִנְתִ יַא ג'וּדִי?
@@ -50,7 +61,8 @@ exercises:
   - وإنتِ
   answer: 1
 - kind: tile_build
-  promptHe: אני בסדר (אני גבר)
+  explainHe: "גבר אומר «منيح», אישה אומרת «منيحة». «أنا» אפשר גם להשמיט: «منيح» לבד נכון — כאן מתרגלים את המשפט המלא."
+  promptHe: אני בסדר
   answer:
     ar: أنا منيح
     heTranslit: אַנַא מְנִיח
@@ -83,6 +95,7 @@ exercises:
     heTranslit: אַהְלַן פִיכּ
   answer: 1
 - kind: tile_build
+  explainHe: "«وإنتَ» לגבר (כרים), ואחרי זה «يا كريم». «و» נצמדת ל«إنتَ»."
   promptHe: ואתה, כרים?
   answer:
     ar: وإنتَ يا كريم؟

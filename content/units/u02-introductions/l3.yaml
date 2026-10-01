@@ -27,6 +27,12 @@ exercises:
   item: w.kaman
 - kind: intro_card
   item: w.talib
+- kind: tip_card
+  titleHe: "«وأنا كمان» — ״וגם אני״"
+  bodyHe: "«و» (ו־) נצמדת ל«أنا»: «وأنا» = ״ואני״. «كمان» פירושו ״גם״, והוא בא אחרי מי שמדבר: «وأنا كمان من يافا» = ״וגם אני מיפו״."
+  examples:
+  - ar: وأنا كمان من يافا
+    heTranslit: וּאַנַא כַּמַאן מִן יַאפַא
 - kind: listen_select
   prompt: w.uds
   options:
@@ -83,6 +89,7 @@ exercises:
   - שלום
   answer: 0
 - kind: tile_build
+  explainHe: "«وإنتَ» לגבר, «وإنتِ» לאישה. «و» נצמדת ל«إنتَ»."
   promptHe: אני מחיפה, ואתה? (פונים לגבר)
   answer:
     ar: أنا من حيفا، وإنتَ؟
@@ -92,7 +99,8 @@ exercises:
   - طالب
   - اسمي
 - kind: tile_build
-  promptHe: אני סטודנט/ית
+  explainHe: "גבר: «طالب», אישה: «طالبة» — הנקבה מקבלת ـة. אין «להיות», לכן «أنا طالب» בלי פועל."
+  promptHe: אני {סטודנט|סטודנטית}
   answer:
     ar: أنا طالب / أنا طالبة
     heTranslit: אַנַא טַאלִב / אַנַא טַאלִבֶה
@@ -108,6 +116,7 @@ exercises:
   - كمان
   - حيفا
 - kind: tile_build
+  explainHe: "«و» + «أنا» + «كمان» (גם). ״גם״ בערבית בא אחרי «أنا», לא לפניו."
   promptHe: גם אני מיפו
   answer:
     ar: وأنا كمان من يافا
@@ -134,4 +143,4 @@ exercises:
     heTranslit: אַנַא מִן חֵיפַא
   - ar: أنا من تل أبيب
     heTranslit: אַנַא מִן תֵּל אַבִּיב
-  promptHe: סמירה שואלת אותך מאיפה אתה/את. ענו.
+  promptHe: סמירה שואלת אותך מאיפה {אתה|את}. ענו.
