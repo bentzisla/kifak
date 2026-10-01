@@ -3,9 +3,9 @@
 | Phase | Scope | Exit criteria |
 |---|---|---|
 | **0 · Foundations** | Spikes S3 (RTL rendering) and S4 (Arabic font); monorepo scaffold; `packages/core` lesson engine + answer matching + FSRS with tests; validator + JSON build in CI; design tokens & core components; recruit native reviewers + 2 voice talents | First lesson playable from YAML in a dev build |
-| **1 · v1 (ADR 0002)** | Onboarding, Learn list (all unlocked), Lesson Player with `enabledExerciseKinds`, record & compare speaking, Lesson Complete, Practice (SRS review), XP + streak + daily goal, local daily reminder, settings, Section 0 + Section 1 (U01–U08) recorded and bundled, Sentry. Offline, no backend | Crash-free ≥ 99.7% on internal testers, every lesson completable end-to-end in Maestro E2E, accessibility audit pass |
+| **1 · v1 (ADR 0002)** | Onboarding, guided linear path with Continue button, Lesson Player with `enabledExerciseKinds` (Arabic/transliteration typing), optional STT speech check with record & compare fallback (`stt-proxy`), Lesson Complete, Practice (SRS review), XP + streak + daily goal, local daily reminder, settings, Section 0 + Section 1 (U01–U08) recorded and bundled, Sentry. Usable offline; only backend is `stt-proxy` | Crash-free ≥ 99.7% on internal testers, every lesson completable end-to-end in Maestro E2E, accessibility audit pass |
 | **2 · Store release** | Section 2 content, store listings (Hebrew), privacy policy, TestFlight / Play closed testing → App Store & Google Play | Store approval on both platforms |
-| **Later (each via its own ADR)** | STT scoring (after S1), `type_ar`/`listen_type` with an Arabic keyboard, achievements, stories, Rive characters, SRS inside lessons, transliteration fading, Section 3–5, AI conversations, backup export, English UI | — |
+| **Later (each via its own ADR)** | Achievements, stories, Rive characters, SRS inside lessons, transliteration fading, Section 3–5, AI conversations, backup export, English UI | — |
 
 ## Content production pipeline per unit (steady state)
 1. T2 writes unit spec from template → T1 spot-check.

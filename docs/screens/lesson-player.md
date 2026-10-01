@@ -1,8 +1,8 @@
 # Screen Spec · Lesson Player (נגן השיעור)
 
-> **v1 (ADR 0002):** השיעור רץ בדיוק כפי שנכתב; תשובה שגויה חוזרת בסוף. דיבור = "הקלט והשווה" (ללא STT, ללא רשת). אין `type_ar`/`listen_type`. SRS לא מוזרק לשיעורים (חי רק בטאב Practice).
+> **v1 (ADR 0002, מתוקן ב-[ADR 0003](../adr/0003-typing-speech-guided-path.md)):** השיעור רץ בדיוק כפי שנכתב; תשובה שגויה חוזרת בסוף. תרגילי הקלדה (`type_ar`, `listen_type`) חזרו, עם מתג שיטת קלט (ערבית / תעתיק) וסיוע בטעויות הקלדה קטנות. דיבור = בדיקת STT אופציונלית, תמיד עם "אמרתי נכון" ועם נפילה שקטה ל"הקלט והשווה". SRS לא מוזרק לשיעורים (חי רק בטאב Practice).
 
-**Tier:** T2 · **מקורות:** [ADR 0002](../adr/0002-v1-reliability-first.md), [01-product-spec §3](../01-product-spec.md), [02-architecture §3, §5](../02-architecture.md), [05-content-schema §2](../05-content-schema.md), [04-curriculum §4](../04-curriculum.md), [03-design-system](../03-design-system.md)
+**Tier:** T2 · **מקורות:** [ADR 0002](../adr/0002-v1-reliability-first.md), [ADR 0003](../adr/0003-typing-speech-guided-path.md), [01-product-spec §3](../01-product-spec.md), [02-architecture §3, §5](../02-architecture.md), [05-content-schema §2](../05-content-schema.md), [04-curriculum §4](../04-curriculum.md), [03-design-system](../03-design-system.md)
 
 ## 1. Purpose
 לאפשר למשתמש להשלים שיעור של 12–16 תרגילים (3–5 דקות) בזרימה רציפה: תרגיל → "בדיקה" → משוב מיידי → "המשך".
@@ -95,9 +95,27 @@
   ┌ TextField (RTL, heBody, bgSunken, radius md, 2dp border→primary בפוקוס) ┐
   [ לא יודע/ת → "דלגו" ghost ]
 ```
-- המקלדת (עברית של המערכת) מופיעה אוטומטית; ה"בדיקה" נעוץ מעל המקלדת (`KeyboardStickyView`). אין הקלדה בערבית ואין מקלדת ערבית מותאמת (מחוץ להיקף v1, ADR 0002).
-- התאמה סלחנית לפי [05 §answer-match]: מקבל `almost` (≤ 1 עריכה ל-6 תווים) עם הצגת הפרש.
+- תרגיל תעתיק בלבד, ללא מתג שיטת קלט (המשימה עצמה היא תעתיק). המקלדת (עברית של המערכת) מופיעה אוטומטית; ה"בדיקה" נעוץ מעל המקלדת (`KeyboardStickyView`).
+- התאמה סלחנית לפי [05 §answer-match]: מקבל `almost` (≤ 1 עריכה ל-6 תווים) עם הצגת הפרש (`AnswerDiff`, ראו E2).
 - כפתור "לא יודע/ת" ← נחשב `wrong` ללא ענישה נוספת + מציג תשובה (מפחית לחץ).
+
+### E2. `type_ar` / `listen_type` (הקלדה בערבית או בתעתיק)
+```
+  heH3 "כתבו בערבית"  /  "מה שמעתם? כתבו"
+  type_ar: Card soft heBody "מה שלומך?"     listen_type: [AudioButton normal 96] [🐢 slow 48]
+  ┌ InputModeToggle (Segmented): [ ערבית | תעתיק ] ┐   ← 48dp, מוגדר "ערבית" כברירת מחדל
+  ┌ TextField (bgSunken, radius md, 2dp border→primary בפוקוס) ┐
+  │  ערבית: fontAr arM, RTL     /     תעתיק: heBody, RTL         │
+  [ לא יודע/ת → "דלגו" ghost ]
+  ── "בדיקה" נעוץ מעל המקלדת (KeyboardStickyView) ──
+```
+- **מתג שיטת קלט** (`InputModeToggle`, מעל השדה): "ערבית" (מקלדת ערבית של המערכת) / "תעתיק" (מקלדת עברית של המערכת). החלפה מנקה את השדה ומחליפה את המקלדת (`Keyboard.dismiss` ← פוקוס מחדש ≤ 150ms); `haptic.selection`. **השיטה האחרונה נשמרת** (`user_prefs.typingInputMode`: `ar` / `translit`) וחלה על כל תרגילי ההקלדה הבאים.
+- **ללא מקלדת ערבית במכשיר:** התרגיל נפתח במצב "תעתיק" ומוצג **פעם אחת** `Card tip` מעל השדה: "אין לך מקלדת ערבית. אפשר להוסיף אחת בהגדרות המכשיר, או להמשיך בתעתיק." (+ "הבנתי"; ללא קישור חיצוני חוסם). הזיהוי מתבסס על רשימת המקלדות המותקנות במערכת. אחרי הסגירה לא מוצג שוב (`user_prefs.noArabicKbdTipShown`); המתג נשאר פעיל, ובחירה ב"ערבית" פשוט פותחת את מקלדת המערכת. אין מקלדת מותאמת בתוך האפליקציה.
+- **בדיקה:** קלט ערבי מושווה ל-`answers` / `answersByGender` / `acceptedVariants`; קלט תעתיק מושווה ל-`heTranslit` של התשובות ([05 §answer-match]). נרמול (ניקוד, אותיות ערביות שקולות, רווחים, ניקוד עברי) ואז עד עריכה אחת לכל 6 תווים.
+- **Verdict:** התאמה מדויקת = `correct`; בטווח הטעות = **`almost` ("כמעט, שימו לב לכתיב")** — נחשב נכון (+XP, ללא חזרה) ו-Sheet `almost` מציג **את מה שהקלדתם ואת התשובה הנכונה זו מעל זו, עם הפרש מודגש** (`AnswerDiff`; אותיות שונות ב-`warning` + קו תחתון, לא צבע בלבד). הדגשה זהה בשתי השיטות. מעבר לטווח = `wrong` (תשובה נכונה בערבית + תעתיק לפי מתג התעתיק, התרגיל חוזר בסוף).
+- `listen_type`: אותו תהליך; ב-`no-audio` מוחלף ב-`type_ar` על אותו פריט (או `read_select`, לפי `buildSession`).
+- `autoCorrect=false`, `autoCapitalize=none`, `spellCheck=false`; `textAlign: 'right'`, `writingDirection: 'rtl'`.
+- כפתור "לא יודע/ת" ← `wrong` ללא ענישה נוספת + מציג תשובה.
 
 ### F. `match_pairs` (4–5 זוגות)
 ```
@@ -112,7 +130,7 @@
 - שגיאות בתרגיל: ספירה — **שגיאה ראשונה** = כבר "לא מושלם" (דיוק). אין עונש נוסף.
 - נגמרו כל הזוגות → משוב קצר אוטומטי (`correct` Sheet) עם "המשך". אם היו שגיאות → Sheet `almost`/"סיימנו!" ללא הצגת תשובה.
 
-### G. `speak` (אמירה בקול — הקלט והשווה)
+### G. `speak` (אמירה בקול — בדיקת STT עם נפילה ל"הקלט והשווה")
 ```
   heH3 "אמרו בקול"
   ┌ Card raised ──────────────────────────┐
@@ -121,18 +139,21 @@
   │   "שלום, מה שלומך?"  ← heSmall         │
   │   [AudioButton normal] [slow]          │
   └───────────────────────────────────────┘
-  שלב 1  האזינו      → שלב 2  הקליטו      → שלב 3  השוו ופסקו
-        [ MicButton lg  80dp ]       ← idle / recording [03 §11.2.1]
+        [ MicButton lg  80dp ]       ← idle / recording / processing [03 §11.2.1]
      "לחצו, אמרו, לחצו שוב"  heSmall
      [ לא יכול/ה לדבר עכשיו ]  ghost (§4.1)
-  אחרי ההקלטה:
-     [ ▶ דובר ילידי ]   [ ▶ ההקלטה שלי ]     ← שני AudioButton זה לצד זה
-     [ אמרתי נכון ]  Button success      [ לנסות שוב ]  Button secondary
+  אחרי ההקלטה (תוצאת STT):
+     SpeechResult:  ✓ מילים שזוהו   ·   ✕ מילים להשוואה (לפי מילות המשפט)
+     [ ▶ דובר ילידי ]   [ ▶ השמע הקלטה שלי ]     ← תמיד מוצגים
+     [ אמרתי נכון ]  Button success (תמיד)      [ לנסות שוב ]  Button secondary
 ```
-- **תזרים:** (1) השמעת הדובר הילידי; (2) `MicButton` `idle` ← `recording` (עצירה בלחיצה שנייה או אחרי 8s); (3) מוצגים זה לצד זה "דובר ילידי" ו"ההקלטה שלי", ניתנים לניגון בכל סדר ובכל מספר פעמים; (4) המשתמש פוסק: **"אמרתי נכון"** ← `FeedbackSheet correct` (+2 XP דיבור); **"לנסות שוב"** ← `MicButton` חוזר ל-`idle` וההקלטה הקודמת נמחקת (ללא הגבלת ניסיונות וללא ענישה).
-- **Self-check נחשב נכון.** אין ציון, אין הדגשת מילים שהוחמצו, אין "כמעט", ואין STT — אין צורך ברשת ואין backend.
-- "בדיקה" אינו בשימוש בתרגיל זה: "אמרתי נכון" הוא הכפתור הראשי.
-- **אין הקלטת אודיו שמורה** — ההקלטה נשמרת בזיכרון/קובץ זמני בלבד ונמחקת ביציאה מהתרגיל (Privacy).
+- **תזרים (STT פעיל):** (1) השמעת הדובר הילידי; (2) `MicButton` `idle` ← `recording` (עצירה בלחיצה שנייה או אחרי 8s); (3) **`processing`** — ההקלטה נשלחת ל-`stt-proxy` ([02 §5]); מצב עיבוד עם Spinner בתוך ה-MicButton ו-"בודקים…", **עד 3 שניות** (timeout); (4) **תוצאה:** `SpeechResult` מציג את מילות המשפט כשכל מילה מסומנת **זוהתה** (✓ `success`) או **הוחמצה** (✕ `error`, קו תחתון; הצבע לא לבדו), לפי הציון ב-[02 §5]. ציון מעל הסף = `FeedbackSheet correct` אוטומטי אחרי 600ms (+2 XP דיבור, אפשר לעצור ב"השמע הקלטה שלי"); מתחת לסף — נשארים במסך התוצאה עם הכפתורים.
+- **תמיד נוכחים בכל מסך תוצאה:** "השמע הקלטה שלי" (`AudioButton recording`) ו-**"אמרתי נכון"**, שמקבל את התשובה כנכונה (`FeedbackSheet correct`, +2 XP) גם כשה-STT סבר אחרת. STT לעולם לא חוסם. "לנסות שוב" מוחק את ההקלטה הקודמת וחוזר ל-`idle` (ללא הגבלת ניסיונות וללא ענישה).
+- **נפילה שקטה ל"הקלט והשווה"** (ללא הודעת שגיאה): אופליין, שגיאת שרת/רשת או timeout של 3s ← אין `processing` מתמשך ואין `SpeechResult`; מוצגים רק "דובר ילידי", "השמע הקלטה שלי", "אמרתי נכון", "לנסות שוב" (השוואה עצמית — כמו כשהמתג כבוי).
+- **אחרי 2 ניסיונות STT כושלים ברצף** (שגיאה/timeout/אופליין, בכל תרגיל speak באותה הפעלה; מתאפס בהצלחה או במעבר מסך) — Sheet קצר: "בדיקת הדיבור נראית לא עובדת. לעבור לבדיקה עצמית?" — "כן, עברו" (מכבה את `user_prefs.speechCheck`) / "לא, נמשיך לנסות". מוצג פעם אחת בהפעלה.
+- **`user_prefs.speechCheck` כבוי** (Settings → "בדיקת דיבור אוטומטית", [profile.md](profile.md)): אין שליחה ל-`stt-proxy`; תזרים "הקלט והשווה" בלבד (שלבים 1–2, ואז השוואה ו"אמרתי נכון"/"לנסות שוב").
+- "בדיקה" אינו בשימוש בתרגיל זה. אין `almost` בדיבור.
+- **אין הקלטת אודיו שמורה** — ההקלטה בזיכרון/קובץ זמני בלבד ונמחקת ביציאה מהתרגיל. כשה-STT פעיל האודיו נשלח ל-`stt-proxy` לתמלול בלבד ונמחק שם מיד (Privacy, [ADR 0003](../adr/0003-typing-speech-guided-path.md)).
 - `speak_respond`: אותו תזרים, עם שאלה בשמע (`AudioButton`) ותגובה מוקלטת.
 
 ### H. `dialogue` (תפקידים)
@@ -145,7 +166,7 @@
   select: OptionCard ×2–3 (ar)   tile_build: TileBank   speak: MicButton
   ── אחרי כל תור: הבועה "מתיישבת" והשיחה גוללת
 ```
-- שורות דמות מתנגנות אוטומטית ברצף (הבועה המתנגנת מודגשת כולה, ללא סנכרון פר-מילה); שורת משתמש = משימה (בשורת `speak`: הקלט והשווה, G); **משוב אחרי כל שורה משתמש** קצר (✓/✗ במקום Sheet מלא — `Toast`-שורה בתוך השיחה), ו-**Sheet מלא רק בסיום הדיאלוג** עם סיכום שורות ("2 מתוך 3").
+- שורות דמות מתנגנות אוטומטית ברצף (הבועה המתנגנת מודגשת כולה, ללא סנכרון פר-מילה); שורת משתמש = משימה (בשורת `speak`: תזרים G); **משוב אחרי כל שורה משתמש** קצר (✓/✗ במקום Sheet מלא — `Toast`-שורה בתוך השיחה), ו-**Sheet מלא רק בסיום הדיאלוג** עם סיכום שורות ("2 מתוך 3").
 - שגיאה בשורת משתמש: מציג תשובה נכונה בבועה ומתקדם (לא חוזר) ; התרגיל כולו מוחזר בסוף אם ≥ 1 שגיאה.
 - התצוגה: הבועה האחרונה ב-`arM`; הקודמות מתכווצות ל-`arS` כדי לחסוך גלילה.
 
@@ -158,7 +179,7 @@
 - לאחר בדיקה — Sheet מסביר **למה** האפשרויות האחרות לא מתאימות כשיש (`why`).
 
 ### פריסות P1 (קצר)
-`read_select` = B עם ערבית כתובה במקום שמע; `fill_gap` = משפט ערבי עם "חריץ" (`WordTile ghost`) + 3 אפשרויות Tile מתחת; `speak_respond` = `AudioButton` שאלה + הקלט והשווה (G); `tile_build_he` לפי D; `type_translit` לפי E.
+`read_select` = B עם ערבית כתובה במקום שמע; `fill_gap` = משפט ערבי עם "חריץ" (`WordTile ghost`) + 3 אפשרויות Tile מתחת; `speak_respond` = `AudioButton` שאלה + תזרים G; `tile_build_he` לפי D; `type_translit` לפי E.
 
 ---
 
@@ -174,7 +195,7 @@
 `דיוק` ו-SRS: תרגילים שהוחלפו נרשמים כ-`review` רגילים אך מסומנים `mode:'silent'` (בלי להעלות קושי FSRS "speak").
 
 ### 4.2 הרשאת מיקרופון
-- לפני בקשת הרשאה (תרגיל speak ראשון): Modal `info` עם הסבר ערך: "כדי להקליט את עצמכם ולהשוות לדובר. ההקלטה לא נשמרת." → "אפשר" (פותח הרשאת מערכת) / "לא עכשיו" (מפעיל no-mic ל-15 דק').
+- לפני בקשת הרשאה (תרגיל speak ראשון): Modal `info` עם הסבר ערך: "כדי להקליט את עצמכם ולבדוק את ההגייה. ההקלטה לא נשמרת." → "אפשר" (פותח הרשאת מערכת) / "לא עכשיו" (מפעיל no-mic ל-15 דק').
 - **נדחתה:** MicButton `denied`; לחיצה → Modal "ההרשאה כבויה. פתחו הגדרות או המשיכו בלי דיבור" (`Button primary` "פתיחת הגדרות" + `ghost` "המשך בלי דיבור").
 
 ### 4.3 מצבי נגן כלליים
@@ -182,7 +203,8 @@
 |---|---|
 | **טעינה** | פתיחה < 300ms; Skeleton של הנחיה+אזור אם > 300ms. טעינת שמע ברקע; AudioButton `loading` אם לא מוכן. |
 | **שגיאת שמע** | AudioButton `error` + Toast "אין שמע לפריט הזה. אפשר להמשיך." (תרגיל לא נחסם). TTS fallback מסומן "קול סינתטי" ([00 §3.7]). |
-| **אופליין** | אין מצב נפרד: התוכן והשמע מצורפים באפליקציה, ו"הקלט והשווה" פועל ללא רשת. |
+| **אופליין** | אין מצב נפרד ואין Banner: התוכן והשמע מצורפים באפליקציה; ב-`speak` נפילה שקטה ל"הקלט והשווה" (§3 G). |
+| **STT איטי/נכשל** | מעבר שקט ל"הקלט והשווה" אחרי timeout של 3s או שגיאה; אחרי 2 כשלונות ברצף — הצעה לעבור לבדיקה עצמית (§3 G). |
 | **כשל הקלטה** | MicButton → idle + Toast "ההקלטה לא הצליחה. נסו שוב" + `haptic.error`; התרגיל לא נחסם, ואפשר "לא יכול/ה לדבר עכשיו". |
 | **רקע/חזרה** | האפליקציה לרקע → השהיה, שמע נעצר; חזרה מציגה את התרגיל באותו מצב (Tiles שנבחרו נשמרים). |
 | **אחרון** | אחרי תרגיל אחרון (כולל חזרות של שגויים) → Lesson Complete. |
@@ -198,11 +220,11 @@
 2. `session.submit(answer)` → `{ verdict, feedback, correctAnswer }`.
 3. `FeedbackSheet` עולה (`sheet` 320ms): וריאנט לפי verdict ([03 §11.2.2]), `sfx`+`haptic` תואמים ([03 §7, §8]), `CharacterAvatar` (אם מוצג) → `happy`/`sad`.
 4. **שגוי:** shake של AnswerRow/OptionCard (240ms), תשובה נכונה מוצגת (`ArabicText` + שמע), "למה?" אם קיים; התרגיל נדחף לסוף התור (**אחרי** השאר), מוצג סימון "עוד ננסה שוב" `heSmall`.
-5. **כמעט:** נחשב נכון (+XP), הפרש מודגש; אין חזרה.
+5. **כמעט:** נחשב נכון (+XP); `AnswerDiff` מציג את הקלט של המשתמש ואת התשובה הנכונה עם הפרש מודגש; אין חזרה.
 6. **נכון:** + "+1" מנצנץ ליד ProgressBar, ProgressBar מתקדם.
 7. "המשך" → Sheet יורד (`exit` 150), תרגיל הבא נכנס (`base` slide מימין). אם זה האחרון — מעבר ל-Complete.
 - **רצף נכונות:** 3 נכון ברצף → כותרת חגיגית ("שלוש ברצף!" בסיבוב); 5 → שינוי קל של Avatar `happy` ארוך. לא שוברים קצב; אין הודעות אשמה.
-- `almost` בתרגילי בחירה ובדיבור: לא קיים (רק `type_translit`).
+- `almost` קיים בתרגילי הקלדה בלבד (`type_translit`, `type_ar`, `listen_type`); בתרגילי בחירה ובדיבור לא קיים (בדיבור — מילים שזוהו/הוחמצו).
 
 ---
 
@@ -247,6 +269,8 @@
 | `lesson.prompt.translateSelect` | איך אומרים: |
 | `lesson.prompt.tileBuild` | תרגמו לערבית |
 | `lesson.prompt.typeTranslit` | כתבו בתעתיק עברי |
+| `lesson.prompt.typeAr` | כתבו בערבית |
+| `lesson.prompt.listenType` | מה שמעתם? כתבו |
 | `lesson.prompt.matchPairs` | התאימו כל מילה לפירוש שלה |
 | `lesson.prompt.speak` | אמרו בקול |
 | `lesson.prompt.whatWouldYouSay` | מה תגידו? |
@@ -260,14 +284,28 @@
 | `lesson.mic.tapToStart` | לחצו, אמרו, לחצו שוב |
 | `lesson.mic.listening` | מקליט |
 | `lesson.mic.error` | ההקלטה לא הצליחה. נסו שוב. |
+| `lesson.input.mode.label` | שיטת הקלדה |
+| `lesson.input.mode.ar` | ערבית |
+| `lesson.input.mode.translit` | תעתיק |
+| `lesson.input.placeholder.ar` | כתבו בערבית |
+| `lesson.input.placeholder.translit` | כתבו בתעתיק עברי |
+| `lesson.input.tip.noArabicKbd` | אין לך מקלדת ערבית. אפשר להוסיף אחת בהגדרות המכשיר, או להמשיך בתעתיק. |
+| `lesson.input.tip.dismiss` | הבנתי |
 | `lesson.speak.native` | דובר ילידי |
 | `lesson.speak.mine` | ההקלטה שלי |
+| `lesson.speak.playMine` | השמע הקלטה שלי |
+| `lesson.speak.processing` | בודקים… |
+| `lesson.speak.matched` | מילים שזוהו |
+| `lesson.speak.missed` | מילים להשוואה |
+| `lesson.speak.switchSelf.title` | בדיקת הדיבור נראית לא עובדת. לעבור לבדיקה עצמית? |
+| `lesson.speak.switchSelf.yes` | כן, עברו |
+| `lesson.speak.switchSelf.no` | לא, נמשיך לנסות |
 | `lesson.speak.correct` | אמרתי נכון |
 | `lesson.speak.retry` | לנסות שוב |
 | `lesson.mic.cantSpeak` | לא יכול/ה לדבר עכשיו |
 | `lesson.mic.cantListen` | לא יכול/ה להקשיב עכשיו |
 | `lesson.mic.permission.title` | נשתמש במיקרופון |
-| `lesson.mic.permission.body` | כדי להקליט את עצמכם ולהשוות לדובר. ההקלטה לא נשמרת. |
+| `lesson.mic.permission.body` | כדי להקליט את עצמכם ולבדוק את ההגייה. ההקלטה לא נשמרת. |
 | `lesson.mic.permission.allow` | אפשר |
 | `lesson.mic.permission.later` | לא עכשיו |
 | `lesson.mic.denied.title` | ההרשאה כבויה |
@@ -279,6 +317,8 @@
 | `lesson.feedback.correct.1..4` | נכון! / בול! / מצוין! / יפה מאוד! |
 | `lesson.feedback.almost.title` | כמעט! |
 | `lesson.feedback.almost.diff` | שימו לב לכתיב: |
+| `lesson.feedback.almost.yours` | מה שכתבתם: |
+| `lesson.feedback.almost.correct` | הנכון: |
 | `lesson.feedback.wrong.1..3` | לא בדיוק / כמעט שם / עוד נתקן את זה |
 | `lesson.feedback.correctAnswer` | התשובה הנכונה: |
 | `lesson.feedback.why` | למה? |
@@ -291,16 +331,18 @@
 - **תוויות:** הנחיה `accessibilityRole="header"`. `OptionCard` `radio` + `selected`. `WordTile` `button`, תווית "{translit-he}, ערבית. פירוש: {he}"; במצב ממוקם: "…, במקום {n} מתוך {m}". AnswerRow `accessibilityLabel` "תשובה: …" ומתעדכן. כל טקסט ערבי: `accessibilityLanguage="ar"` (כשמוצג כטקסט) — ללא תווי בקרה.
 - **Sheet:** `liveRegion=assertive` + `announceForAccessibility("נכון")`/"לא בדיוק. התשובה הנכונה: …"; הצבע לא לבדו (✓/≈/✕ + טקסט).
 - **גרירה:** חלופה — tap (תמיד); קורא מסך: Tile ב-bank "לחצו פעמיים להוספה לתשובה"; ב-AnswerRow "לחצו פעמיים להסרה".
-- **MicButton:** לחיצה=התחל, לחיצה=סיום (ללא החזקה), הכרזה "מקליט". כפתורי ההשוואה: "דובר ילידי, השמעה" / "ההקלטה שלי, השמעה".
+- **MicButton:** לחיצה=התחל, לחיצה=סיום (ללא החזקה), הכרזה "מקליט"; במצב עיבוד הכרזה "בודקים" (`busy`). `SpeechResult`: כל מילה מוקראת עם מצבה ("מרחבא, זוהתה" / "…, הוחמצה") — לא רק צבע. כפתורי ההשוואה: "דובר ילידי, השמעה" / "השמע הקלטה שלי".
+- **InputModeToggle:** `accessibilityRole="tablist"`/כל חצי `tab` + `selected`, תווית "שיטת הקלדה: ערבית" ; החלפה מוכרזת ("מקלדת ערבית" / "מקלדת עברית, תעתיק"). שדה ההקלטה: `accessibilityLanguage="ar"` במצב ערבית. `AnswerDiff`: קורא מסך מקבל "מה שכתבתם: …, הנכון: …, ההבדל באות {n}"; ההדגשה כוללת קו תחתון ולא רק צבע.
 - **Dynamic Type 200%:** הנחיה/Tile מתרחבים; TileBank גולל אנכית; ה"בדיקה" נשאר sticky תחתון; הערבית בתקרה ×1.6; פס עליון נשבר ל-2 שורות מ-150%.
 - **מצב תנועה מופחתת, צבע-עיוורון:** לפי [03 §2.5, §6.6].
 - **יעדי מגע:** כל Tile ≥ 56dp, אפשרויות ≥ 64dp, ✕ 48dp.
 - **שמע אוטומטי:** כשקורא-מסך פעיל — אין ניגון אוטומטי; כפתור שמע ייעודי.
 
 ## 10. Data
-- **קורא:** `content_pack` (lesson, lexicon), `item_state` (FSRS), `user_prefs {noMicUntil, noAudioUntil, hapticsOn, sfxOn, genderForAddress, arabicFontScale, translit}`, `session_snapshot`.
-- **כותב:** `session_snapshot` (אחרי כל "המשך"), `xp_log`, `exercise_attempts` (מקומי), `item_state` (FSRS review: correct=Good, correct בפחות מ-2 שניות=Easy, almost=Hard, wrong=Again; `speak` — "אמרתי נכון"=correct), `lesson_progress` בסיום. אין טבלת ניסיונות דיבור והאודיו לא נשמר.
-- **Zustand `lessonSessionStore`:** `{ queue, index, answer, verdict, locked, correctCount, startedAt }`.
+- **קורא:** `content_pack` (lesson, lexicon), `item_state` (FSRS), `user_prefs {noMicUntil, noAudioUntil, hapticsOn, sfxOn, genderForAddress, arabicFontScale, translit, typingInputMode, noArabicKbdTipShown, speechCheck}`, `session_snapshot`.
+- **כותב:** `session_snapshot` (אחרי כל "המשך"), `xp_log`, `exercise_attempts` (מקומי), `item_state` (FSRS review: correct=Good, correct בפחות מ-2 שניות=Easy, almost=Hard, wrong=Again; `speak` — "אמרתי נכון"=correct), `lesson_progress` בסיום. אין טבלת ניסיונות דיבור והאודיו לא נשמר. תוצאת STT לא נשמרת מעבר לתרגיל. `user_prefs.typingInputMode` ו-`noArabicKbdTipShown` נכתבים בהחלפת מתג / סגירת הטיפ.
+- **Zustand `lessonSessionStore`:** `{ queue, index, answer, verdict, locked, correctCount, startedAt, sttFailStreak }`.
+- **רשת:** הקריאה היחידה ל-backend היא `stt-proxy` (stateless) בתרגילי דיבור כש-`speechCheck` מופעל; ללא חשבון.
 - אין אירועי analytics ב-v1 (ADR 0002); רק דיווח קריסות (Sentry).
 
 ## 11. Acceptance tests (Maestro)
@@ -308,8 +350,12 @@
 2. `tile_build`: לחיצה על 2 Tiles נכונים בסדר → "בדיקה" פעיל → `tapOn: "בדיקה"` → `assertVisible: "נכון!"|"בול!"|…` ו-Sheet ירוק עם ✓.
 3. `tile_build` שגוי: סדר הפוך → Sheet `wrong` מציג "התשובה הנכונה:"; אחרי "הבנתי" התרגיל מופיע שוב בסוף השיעור.
 4. `listen_select`: לחיצה על AudioButton → מצב playing; בחירה שגויה → Sheet; `no-audio` → תרגיל מוצג כ-`read_select` (אין AudioButton).
-5. `speak`: `tapOn: MicButton` → `assertVisible: "מקליט"` → `tapOn` שוב → מופיעים "דובר ילידי" ו"ההקלטה שלי" → `tapOn: "אמרתי נכון"` → Sheet `correct`. מצב טיסה: אותה תוצאה.
-6. `speak`: `tapOn: "לנסות שוב"` → MicButton חוזר ל-idle, ההקלטה הקודמת נמחקה; אין הצעת דילוג ואין ציון.
+5. `speak` (STT פעיל, mock): `tapOn: MicButton` → `assertVisible: "מקליט"` → `tapOn` שוב → מצב עיבוד "בודקים…" (≤ 3s) → מסך תוצאה עם מילים שזוהו/הוחמצו ועם "השמע הקלטה שלי" ו-"אמרתי נכון" → `tapOn: "אמרתי נכון"` → Sheet `correct`.
+6. `speak` מצב טיסה / timeout / שגיאת שרת: אין הודעת שגיאה; מוצגים "השמע הקלטה שלי" ו-"אמרתי נכון" ללא `SpeechResult`; `tapOn: "אמרתי נכון"` → `correct`. `tapOn: "לנסות שוב"` → MicButton חוזר ל-idle, ההקלטה הקודמת נמחקה.
+6א. שני כשלונות STT ברצף → Sheet "לעבור לבדיקה עצמית?"; "כן, עברו" → ב-Settings "בדיקת דיבור אוטומטית" כבוי ובתרגיל הבא אין מצב עיבוד ואין בקשת רשת.
+6ב. `type_ar` במצב "ערבית": הקלדת התשובה המדויקת → `correct`; הקלדה עם אות אחת שגויה → Sheet `almost` ("כמעט!") עם `AnswerDiff` (מה שכתבתם / הנכון, אות מודגשת); הקלדה שונה בהרבה → `wrong` והתרגיל חוזר בסוף.
+6ג. `type_ar`: `tapOn: "תעתיק"` → המקלדת מתחלפת לעברית; הקלדת `heTranslit` נכון → `correct`; שגיאה קלה → `almost` עם הדגשה. יציאה וחזרה לתרגיל הקלדה אחר → השיטה האחרונה נבחרה מראש.
+6ד. מכשיר ללא מקלדת ערבית: תרגיל הקלדה נפתח במצב "תעתיק" עם Card "אין לך מקלדת ערבית…"; אחרי "הבנתי" ובתרגיל הבא — הטיפ לא מוצג שוב.
 7. מיקרופון נדחה → `denied` + Modal; "המשך בלי דיבור" → כל ה-`speak` בשיעור מוחלפים.
 8. יציאה: `tapOn: ✕` → Modal; "אני נשאר/ת" סוגר; "צא" → Learn; חזרה לשיעור מציעה "להמשיך".
 9. RTL: Tile ראשון שנבחר מופיע בצד ימין של AnswerRow (screenshot).

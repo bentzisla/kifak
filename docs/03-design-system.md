@@ -2,7 +2,7 @@
 
 > מקור הטוקנים בקוד: `packages/ui/tokens` (ראו [02-architecture.md §2](02-architecture.md)). המסמך הזה הוא המפרט; הקוד חייב לשקף אותו 1:1 (שמות טוקנים באנגלית, camelCase).
 > מסכים שמשתמשים במערכת: [screens/](screens/). תוכן ותעתיק: [04-curriculum.md §4](04-curriculum.md). סוגי תרגיל: [05-content-schema.md §2](05-content-schema.md).
-> **היקף v1:** המסמך כפוף ל-[ADR 0002](adr/0002-v1-reliability-first.md). רכיבים/מצבים שנגרעו מסומנים "מחוץ להיקף v1 (ADR 0002)" או הוסרו.
+> **היקף v1:** המסמך כפוף ל-[ADR 0002](adr/0002-v1-reliability-first.md) כפי שתוקן ב-[ADR 0003](adr/0003-typing-speech-guided-path.md) (הקלדה בערבית/תעתיק, בדיקת דיבור אופציונלית, מסלול מודרך). רכיבים/מצבים שנגרעו מסומנים "מחוץ להיקף v1 (ADR 0002)" או הוסרו.
 > **כל ערך כאן סופי.** שינוי ערך = שינוי ב-`tokens` + עדכון המסמך באותו PR.
 
 ---
@@ -429,8 +429,11 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 - מקשים מופיעים באותו סדר הלוגי; כיוון הגרירה (drag) — אופקי, אינו מהופך.
 - בתרגילי התאמה (`match_pairs`): עמודה ימנית = ערבית, עמודה שמאלית = עברית (כך הערבית ב-"start"). 
 
-### 9.4 הקלדת תעתיק
-שדה `type_translit`: RTL, `textAlign: 'right'`, `writingDirection: 'rtl'`, `autoCorrect=false`, מקלדת עברית של המערכת. אין הקלדה בערבית ואין מקלדת ערבית מותאמת — מחוץ להיקף v1 (ADR 0002).
+### 9.4 הקלדה (ערבית ותעתיק)
+- שדות הקלדה (`type_translit`, `type_ar`, `listen_type`): RTL, `textAlign: 'right'`, `writingDirection: 'rtl'`, `autoCorrect=false`, `autoCapitalize=none`, `spellCheck=false`.
+- **מקלדת:** תמיד של המערכת, לפי שיטת הקלט — `ערבית` ← מקלדת ערבית, `תעתיק` ← מקלדת עברית. אין מקלדת מותאמת בתוך האפליקציה ([ADR 0003](adr/0003-typing-speech-guided-path.md)).
+- **גופן:** במצב ערבית `fontAr` בגודל `arM` (ניקוד לא נדרש מהמשתמש); במצב תעתיק `heBody`.
+- בשני המצבים סוגרי פיסוק ורווחים נורמלים לפני ההשוואה; פיסוק בסוף משפט לא נספר כטעות.
 
 ### 9.5 בדיקת RTL ל-Acceptance (נבדק ע"י Spike S3)
 מסך ייחשב תקין רק אם: אין טקסט שחוצה/דבוק; הניקוד לא נחתך; מספרים לא הפוכים; החצים מהופכים; ה-FeedbackSheet מיושר ימינה; צילום מסך ב-RTL ו-"Pseudo-Locale" ב-CI.
@@ -496,15 +499,18 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 |---|---|---|---|
 | **ArabicText** P0 | הצגת ערבית + ניקוד + תעתיק (§10) | `size` S–Hero, `layout` stacked/inline/wordAligned, `tier` T0/T3 (§10) | default, playing (השמעה: רקע `primarySoft` + קו תחתון 2dp על כל הטקסט, ללא הדגשה פר-מילה) |
 | **AudioButton** P0 | השמעת קול ילידי | `normal` (🔊, `primary` עגול 64dp), `slow` (🐢, `secondary`-soft, 48dp), `inline` (24dp ליד טקסט, hit 48), `recording` (ניגון ההקלטה העצמית של המשתמש; עגול `primarySoft` 64dp, תווית "ההקלטה שלי") | idle, loading (spinner 400ms+ אחרי 300ms בלי buffer), playing (3 גלי-קול מונפשים, 600ms loop), error ("אין שמע" + toast), disabled (מצב ללא-שמע) |
-| **MicButton** P0 | הקלטה עצמית ל"הקלט והשווה" (§11.2.1) | `lg` 80dp (ברירת מחדל בתרגיל), `md` 56dp | `idle`, `recording`, `denied`, `disabled` |
+| **MicButton** P0 | הקלטה לבדיקת דיבור (STT) או ל"הקלט והשווה" (§11.2.1) | `lg` 80dp (ברירת מחדל בתרגיל), `md` 56dp | `idle`, `recording`, `processing`, `result` (`matched` / `missed`), `denied`, `disabled` |
+| **SpeechResult** P0 | תוצאת בדיקת דיבור: מילות המשפט מסומנות זוהו/הוחמצו (§11.2.1) | — | matched, missed (✓/✕ + קו תחתון, לא צבע בלבד) |
+| **InputModeToggle** P0 | מתג שיטת קלט בתרגילי הקלדה: "ערבית / תעתיק" (Segmented, 2 חלקים, 48dp, חלק נבחר `primarySoft` + border `primary` + ✓ קטן) | — | rest, pressed, selected, disabled (נעול אחרי "בדיקה") |
+| **AnswerDiff** P0 | הקלט של המשתמש והתשובה הנכונה בשתי שורות, עם הפרש מודגש (אותיות שונות ב-`warning` + קו תחתון 2dp) | `ar` (`arM`, RTL), `translit` (`heBody`, RTL) | default |
 | **WordTile** P0 | אריח מילה (3D) | `ar` (ערבית, `arM`), `he` (עברית, `heBody`), `ghost` (חריץ ריק מנוקד), `distractor` (זהה חזותית — אסור להבדיל!) | rest, pressed, selected/placed, correct, wrong, almost, disabled, dragging (scale 1.06 + `shadowMd`) |
 | **TileBank** P0 | מאגר Tiles + `AnswerRow` | `build_ar`, `build_he` | empty-answer (קווי שורה רקועים 2dp `border`), partial, full, locked (אחרי בדיקה), shake |
 | **OptionCard** P0 | אפשרות בחירה (listen_select/translate_select/what_would_you_say) | `text-he`, `text-ar` (ערבית+תעתיק לפי מתג התעתיק), `image` (P1); אות-מקש משמאל לא קיימת — מספר 1–4 לנגישות hardware-keyboard | rest, pressed, selected, correct, wrong, disabled |
 | **FeedbackSheet** P0 | משוב תחתון (§11.2.2) | `correct`, `almost`, `wrong` | entering, open, leaving |
 | **StreakFlame** P0 | רצף ימים | `sm` (24), `md` (40), `lg` (96 בחגיגה) ; יום-מספר; | active-today, at-risk (להבה "מהבהבת" אפורה-כתומה, אייקון ⚠ קטן), lost (אפורה), extending (אנימציה) |
 | **XPBadge** P0 | XP שהורווח | `chip` (עיגול `xp`, "+10"), `counter` (מונה גדל), `big` | static, counting (tabular), pop |
-| **LessonRow** P0 | שורת שיעור ברשימת Learn (§11.2.3) | `lesson`, `checkpoint` (אתגר דיבור) | `default`, `recommended`, `completed` |
-| **UnitHeader** P0 | כותרת יחידה ברשימת Learn (לא נדבקת) | — | default |
+| **LessonRow** P0 | שורת שיעור במסלול Learn (§11.2.3) | `lesson`, `checkpoint` (אתגר דיבור) | `locked`, `current`, `completed` |
+| **UnitHeader** P0 | כותרת יחידה במסלול Learn (לא נדבקת) | — | default |
 | **CharacterAvatar** P0 | איור דמות סטטי (§11.2.4) | 6 דמויות × states | idle, happy, sad, talking, celebrate |
 | **SpeechBubble** P0 | בועת דיאלוג | `char` (בועת דמות, זנב start), `user` (זנב end) | idle, playing (הבועה כולה `primarySoft`), user-turn-pending (מקווקו) |
 | **GoalRing** P0 | יעד יומי | `ring` 72dp / `bar` | idle, filling, complete |
@@ -513,15 +519,17 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 | **EmptyState** P0 | ריק | `illustration` (ברוש/דמות), כותרת, CTA | |
 | **ErrorState** P0 | שגיאה/offline | `offline`, `generic` | |
 
-#### 11.2.1 MicButton ותזרים "הקלט והשווה"
-ב-v1 אין זיהוי דיבור וציון הגייה ([ADR 0002](adr/0002-v1-reliability-first.md)). המשתמש מקליט את עצמו, משווה לדובר הילידי ופוסק בעצמו. אין רשת; ההקלטה נשמרת רק בזיכרון/קובץ זמני ונמחקת ביציאה מהתרגיל.
+#### 11.2.1 MicButton ותזרים בדיקת הדיבור
+המשתמש מקליט את עצמו; כשבדיקת הדיבור האוטומטית פעילה (`user_prefs.speechCheck`, ברירת מחדל: פעיל) ההקלטה נבדקת ב-`stt-proxy` ומוצגות מילים שזוהו/הוחמצו ([ADR 0003](adr/0003-typing-speech-guided-path.md)). **הבדיקה לא חוסמת לעולם:** תמיד אפשר להשמיע את ההקלטה ולהכריז "אמרתי נכון", ובאופליין/שגיאה/timeout (3s) התזרים נופל בשקט ל"הקלט והשווה". ההקלטה נשמרת רק בזיכרון/קובץ זמני ונמחקת ביציאה מהתרגיל; האודיו ב-STT נשלח לתמלול בלבד ונמחק.
 | מצב | ויזואל | הפטיקה/צליל | a11y |
 |---|---|---|---|
 | `idle` | עיגול `primary` 80dp, מיקרופון לבן, depth 4 | — | "לחצו כדי להקליט. אמרו: …" |
 | `recording` | pulsing 3 טבעות `primary` 30% אופק (scale 1→1.5, 900ms loop), גל-קול חי בגובה לפי RMS; ספירה לאחור עדינה 8s בטבעת | `medium` + `sfx.micOn` (ובסיום `sfx.micOff`) | live region "מקליט"; לחיצה שנייה = עצור |
+| `processing` | עיגול `primarySoft`, Spinner `primary` במרכז, תווית "בודקים…" מתחת; לא ניתן ללחיצה; **≤ 3s**, אחר כך נפילה ל"הקלט והשווה" | — | `busy`, הכרזה "בודקים" |
+| `result` | המיקרופון חוזר ל-`idle` (קטן, `md`) מתחת ל-`SpeechResult`; מילים: `matched` — ✓ `success` על `successSoft`; `missed` — ✕ `error` + קו תחתון על `errorSoft` | `light` בהופעה (ללא `sfx.wrong`) | כל מילה מוקראת עם מצבה |
 | `denied` | אפור + אייקון מיקרופון חצוי; לחיצה → Modal הרשאות | — | "אין הרשאת מיקרופון" |
 | `disabled` | מצב "לא יכול לדבר עכשיו" | — | |
-**תזרים (שלבי תרגיל `speak`/`speak_respond`):** (1) השמעת הדובר הילידי (`AudioButton normal`/`slow`) → (2) הקלטה (`MicButton` `idle` → `recording`) → (3) כשההקלטה נעצרת: שני `AudioButton` זה לצד זה, "דובר ילידי" ו"ההקלטה שלי" (`recording`), לניגון בכל סדר ובכל מספר פעמים → (4) שני כפתורים: `Button success` "אמרתי נכון" ו-`Button secondary` "לנסות שוב" (חוזר ל-`idle`). "אמרתי נכון" נחשב תשובה נכונה (self-check) ומעביר ל-`FeedbackSheet correct`. אין ציון, אין הדגשת מילים שהוחמצו, ואין צורך ברשת.
+**תזרים (שלבי תרגיל `speak`/`speak_respond`):** (1) השמעת הדובר הילידי (`AudioButton normal`/`slow`) → (2) הקלטה (`MicButton` `idle` → `recording`) → (3) STT פעיל: `processing` (≤ 3s) ← `result` (`SpeechResult`); STT כבוי / נכשל / timeout: ישר לשלב 4 → (4) תמיד: `AudioButton recording` "השמע הקלטה שלי" לצד "דובר ילידי", `Button success` "אמרתי נכון" (מקבל את התשובה כנכונה → `FeedbackSheet correct`) ו-`Button secondary` "לנסות שוב" (חוזר ל-`idle`). אחרי 2 כשלונות STT ברצף מוצעת מעבר לבדיקה עצמית (מכבה את המתג ב-Settings).
 ההקלטה נעצרת אוטומטית אחרי 8s. אין "החזק כדי לדבר" (נגישות מוטורית): לחיצה = התחל, לחיצה = סיים.
 
 #### 11.2.2 FeedbackSheet — מבנה
@@ -538,19 +546,19 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 | וריאנט | רקע | אייקון | כפתור | טקסטים (דוגמאות; מערך סיבובי) |
 |---|---|---|---|---|
 | `correct` | `successSoft` | ✓ `success` | `success` "המשך" | "נכון!", "בול!", "מצוין!", "יפה מאוד!" |
-| `almost` (`type_translit` בלבד) | `warningSoft` + תפר-רץ בקצה העליון | ≈ `warning` | face `warning`, depth `#B97F00` (בכהה `#B8923A`), טקסט `onWarning` | "כמעט!", "קרוב מאוד" + diff: "שימו לב לכתיב:" |
+| `almost` (תרגילי הקלדה: `type_translit`, `type_ar`, `listen_type`) | `warningSoft` + תפר-רץ בקצה העליון | ≈ `warning` | face `warning`, depth `#B97F00` (בכהה `#B8923A`), טקסט `onWarning` | "כמעט!", "קרוב מאוד" + diff (`AnswerDiff`): "שימו לב לכתיב:" |
 | `wrong` | `errorSoft` | ✕ `error` | `danger` "הבנתי" | "לא בדיוק", "כמעט שם", "עוד נתקן את זה" (ללא אשמה; **אסור** "טעות!" כותרת) |
-הצגת תשובה נכונה: `ArabicText` `arM` לפי מתג התעתיק הנוכחי + שורת תרגום. ב-`almost`: הפרש מודגש (אותיות שונות ב-`warning` עם קו תחתון — **ולא** רק צבע).
+הצגת תשובה נכונה: `ArabicText` `arM` לפי מתג התעתיק הנוכחי + שורת תרגום. ב-`almost`: `AnswerDiff` מציג "מה שכתבתם" ו"הנכון" זה מעל זה, והפרש מודגש (אותיות שונות ב-`warning` עם קו תחתון — **ולא** רק צבע); זהה בשיטת קלט ערבית ובשיטת תעתיק.
 קלט מקלדת/קורא-מסך: הפוקוס נכנס ל-Sheet בכותרת; כפתור "המשך" = default action.
 
 #### 11.2.3 LessonRow — מצבים
-שורה ברשימת Learn (ראו [learn-path.md](screens/learn-path.md)): `Card` גובה ≥ 64dp, אייקון סטטוס 40dp בקצה `start`, כותרת שיעור `heBodyStrong`, משנה `heSmall` (כ-{m} דק' · {xp} XP). **הכול פתוח** — אין מצב נעול. כל השורה לחיצה (hit ≥ 48dp).
+שורה במסלול Learn (ראו [learn-path.md](screens/learn-path.md)): `Card` גובה ≥ 64dp, אייקון סטטוס 40dp בקצה `start`, כותרת שיעור `heBodyStrong`, משנה `heSmall` (כ-{m} דק' · {xp} XP). המסלול ליניארי: **רק השיעור הבא זמין**, השאר נעולים, והושלמו ניתנים לתרגול חוזר. כל השורה לחיצה (hit ≥ 48dp), גם הנעולה (לחיצה עליה מציגה Toast עדין).
 | מצב | face / מסגרת | אייקון | עוד |
 |---|---|---|---|
-| `default` | `surface` / border 2dp `border` | כוכב-שמונה קווי | |
-| `recommended` | `primarySoft` / border 2dp `primary` | כוכב-שמונה מלא `primary` + Chip "מומלץ הבא" | בדיוק אחד ברשימה: השיעור הלא-מושלם הראשון; auto-scroll אליו בפתיחה |
+| `locked` | `disabledFace` / border 2dp `border` (טקסט `disabledText` + אייקון מנעול) | מנעול (לא מתהפך, §9.1) | לחיצה → Toast "השלם/י קודם את השיעור הנוכחי"; haptic `light` |
+| `current` | `primarySoft` / border 2dp `primary` | כוכב-שמונה מלא `primary` | בדיוק אחד במסלול: השיעור הבא; לחיצה = פתיחה; auto-scroll אליו בפתיחה |
 | `completed` | `surface` / border `success` | ✓ `success` | לחיצה = תרגול חוזר |
-| `checkpoint` (וריאנט) | כמו `default`/`recommended`/`completed` | אייקון מיקרופון | אתגר דיבור בסוף יחידה; פתוח, ללא חסימה |
+| `checkpoint` (וריאנט) | כמו `locked`/`current`/`completed` | אייקון מיקרופון | אתגר דיבור בסוף יחידה; נפתח רק אחרי שיעורי היחידה |
 הסטטוס מועבר גם בטקסט (תווית נגישות), לא בצבע בלבד.
 
 #### 11.2.4 CharacterAvatar — איורים סטטיים
@@ -639,7 +647,8 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
    - אין תווית שמורכבת מתווי בקרה bidi (נחתכים).
    - `FeedbackSheet`: `accessibilityLiveRegion="assertive"` + `AccessibilityInfo.announceForAccessibility("נכון")`.
    - `ProgressBar`: `accessibilityRole="progressbar"`, `accessibilityValue={{min:0,max:100,now}}`.
-   - `LessonRow`: תווית "שיעור 3, מומלץ הבא" / "שיעור 3" / "שיעור 3, הושלם".
+   - `LessonRow`: תווית "שיעור 3, השיעור הבא" / "שיעור 3, נעול. השלימו קודם את השיעור הנוכחי" / "שיעור 3, הושלם".
+   - `InputModeToggle`: `tablist`/`tab` עם `selected`; `AnswerDiff`: תווית "מה שכתבתם … הנכון …" והדגשה גם בקו תחתון.
    - AudioButton שמיעה: מקדים הכרזה "מנגן" ולא מפעיל אוטומטית מעל קורא-מסך פעיל.
 5. **Dynamic Type עד 200%:** `allowFontScaling` + `maxFontSizeMultiplier=2.0` לעברית; **תקרת 1.6** על ערבית לימודית ו-Tile (כדי שמשפט יישאר בשורה הגיונית, ובצמוד — Tile גדל, שורות חדשות). פריסות: כפתור `minHeight` (לא `height`), טקסט עוטף; ב-≥ 150% שורת העליונה של LessonChrome מתפצלת (progress מעל, כפתור יציאה מתחת). **כל מסך נבדק ב-200%** ללא אובדן תוכן.
 6. **צבע לא לבדו:** §2.5. סימון נכון/שגוי = אייקון + טקסט + מסגרת.
