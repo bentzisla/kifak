@@ -1,0 +1,16 @@
+id: u01
+section: 1
+titleHe: ברוכים הבאים
+goalHe: אחרי היחידה תוכל/י ללמוד
+frames: []
+newItems:
+  - w.test1
+  - w.test2
+  - w.test3
+  - w.test4
+  - w.test5
+  - w.test6
+  - w.test7
+  - w.test8
+lessons:
+  - l1

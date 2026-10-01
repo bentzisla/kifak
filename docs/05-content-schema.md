@@ -1,0 +1,131 @@
+# 05 · Content Schema & Pipeline
+
+Content is **data, not code**. It lives in `content/` as YAML, is validated by `tools/validate-content`, compiled into versioned JSON "packs", and shipped to the app via CDN (not inside the binary, so content updates need no store review).
+
+## 1. Directory layout
+
+```
+content/
+  course.yaml                 # course metadata, sections, unit order
+  lexicon/                    # single source of truth for every learnable item
+    items*.yaml               # loader globs items*.yaml (items.yaml, items.frames.yaml, items.s2.yaml …)
+  characters.yaml             # recurring cast (id, name, gender, voiceIds, avatar)
+  lint/
+    msa-blocklist.yaml        # MSA → colloquial replacements + regex rules
+  units/
+    u01-greetings/
+      unit.yaml               # unit metadata, frames, grammar tip, culture cards
+      l1.yaml … l5.yaml       # lessons: ordered exercise lists
+      story.yaml              # optional
+  audio/                      # NOT in git — object storage; manifest only
+    manifest.yaml
+```
+
+## 2. Types (canonical — the Zod schema in `packages/content-schema` must mirror this)
+
+```ts
+type ItemId = string;          // "w.minih", "c.alhamdulillah", "f.biddi_X", "g.b_imperfect"
+type Gender = "m" | "f";
+
+/** Text in Arabic, with optional gender variants and learner aids. */
+interface ArText {
+  ar: string;                  // with shadda; tashkeel allowed (stripped by app per tier)
+  arVocalized?: string;        // full tashkeel version (T3 display)
+  heTranslit: string;          // Hebrew transliteration per 04-curriculum §4
+  latTranslit?: string;        // optional, for future EN UI / dev debugging
+  byGender?: Partial<Record<Gender, Omit<ArText, "byGender">>>; // addressee-gender forms
+}
+
+interface LexiconItem {
+  id: ItemId;
+  kind: "word" | "chunk" | "frame" | "grammar";
+  text: ArText;
+  he: string[];                // accepted Hebrew meanings, first = canonical
+  pos?: "noun" | "verb" | "adj" | "adv" | "prep" | "pron" | "particle" | "phrase";
+  root?: string;               // "ن ي ح"
+  frequencyRank?: number;
+  acceptedVariants?: string[]; // Arabic spellings/pronunciations accepted as correct (k/q/ʔ variants etc.)
+  msaContrast?: { ar: string; note: string }; // ONLY way MSA appears (🚫 card)
+  hearAlso?: { ar: string; heTranslit: string; region: string }[];
+  audio: AudioRef[];
+  introducedIn: string;        // "u01.l1" — validator checks it's introduced before tested
+  tags?: string[];
+  reviewStatus: "draft" | "model_reviewed" | "native_approved";
+  reviewedBy?: string;
+}
+
+interface AudioRef { voiceId: string; file: string; speed: "normal" | "slow"; durationMs?: number }
+// file naming: "{itemId}.{voiceId}.m4a" (normal), "{itemId}.{voiceId}.slow.m4a" (slow)
+
+interface Unit {
+  id: string;                  // "u01"
+  section: number;
+  titleHe: string;
+  goalHe: string;              // can-do statement: "אחרי היחידה תוכל/י ..."
+  frames: ItemId[];
+  newItems: ItemId[];
+  grammarTip?: { titleHe: string; bodyHe: string; examples: ArText[] }; // body ≤ 40 words
+  cultureCards?: { titleHe: string; bodyHe: string }[];
+  lessons: string[];           // ["l1", …]
+  checkpoint?: SpeakingChallenge;
+}
+
+interface Lesson {
+  id: string;                  // "u01.l1"
+  type: "intro" | "frame" | "listening" | "grammar" | "real_life";
+  newItems: ItemId[];          // ≤ 7
+  reviewItems: ItemId[];
+  exercises: Exercise[];       // 12–16; app may inject SRS reviews at runtime
+}
+
+type Exercise =
+  | { kind: "intro_card"; item: ItemId }
+  | { kind: "grammar_tip" }                                                                     // shows unit.grammarTip; not counted in 12–16 or production ratio
+  | { kind: "listen_select"; prompt: ItemId | ArText; options: string[]; answer: number }       // hear AR → pick HE
+  | { kind: "read_select"; prompt: ArText; options: string[]; answer: number }                  // read AR → pick HE
+  | { kind: "translate_select"; promptHe: string; options: ArText[]; answer: number }           // HE → pick AR
+  | { kind: "tile_build"; promptHe: string; answer: ArText; distractors: string[] }             // build AR from word tiles
+  | { kind: "tile_build_he"; prompt: ArText; answerHe: string; distractorsHe: string[] }        // build HE from tiles
+  | { kind: "type_ar"; promptHe: string; answers: string[]; answersByGender?: Partial<Record<Gender, string[]>> } // type AR; byGender picks by user's address gender
+  | { kind: "type_translit"; prompt: ArText; answers: string[] }                                 // type HE transliteration
+  | { kind: "listen_type"; audio: ItemId | ArText; answers: string[] }                           // dictation
+  | { kind: "match_pairs"; pairs: { ar: ArText; he: string }[] }                                 // 4–5 pairs
+  | { kind: "fill_gap"; sentence: ArText; gapIndex: number; options: string[]; answer: number }
+  | { kind: "speak"; target: ArText; promptHe?: string }                                         // repeat / say
+  | { kind: "speak_respond"; questionAudio: ArText; expected: ArText[]; promptHe: string }      // answer a spoken question
+  | { kind: "what_would_you_say"; situationHe: string; options: ArText[]; answer: number }
+  | { kind: "dialogue"; lines: DialogueLine[] };                                                 // role-play, user fills some lines
+
+interface DialogueLine {
+  speaker: string;             // character id or "user"
+  text: ArText;
+  userTask?: "speak" | "select" | "tile_build";
+  options?: ArText[];          // when userTask = select
+  answer?: number;             // index into options, required when userTask = select
+  distractors?: string[];      // when userTask = tile_build
+}
+
+interface SpeakingChallenge { promptHe: string; turns: DialogueLine[]; rubricHe: string[] }
+```
+
+### Answer-matching rules (implemented in `packages/core/answer-match`)
+Arabic input normalization before comparison: strip tashkeel & tatweel; unify أ إ آ → ا; ى → ي (final); ة ↔ ه (final) accepted; ؤ ئ → ء-family tolerant; collapse whitespace; ignore punctuation. Then accept if equal to any `answers[]` / `acceptedVariants`, or within **1 edit per 6 chars** → "almost correct, check spelling" (counts correct, shows diff). Hebrew transliteration: strip niqqud, unify ח'/כ, ק/כ; same edit tolerance.
+
+## 3. Pipeline
+
+```
+author/LLM writes YAML ─▶ validate-content (schema + lint + pedagogy rules)
+        ─▶ PR ─▶ model review ─▶ native review ─▶ merge
+        ─▶ CI: compile packs (content/{courseId}/{version}/unit-uXX.json + lexicon.json + manifest.json)
+        ─▶ upload to CDN (Supabase Storage / R2) ─▶ app fetches manifest on launch, diff-downloads
+```
+
+### Validator rules (all must pass in CI)
+- Schema valid; all `ItemId` references resolve.
+- Every item tested in a lesson appears earlier as `intro_card` or in `introducedIn` ≤ current lesson.
+- `newItems.length ≤ 7`; `exercises.length` in 12..16 (excluding `grammar_tip`); production exercises ≥ 50% from L2 onward, where the denominator excludes `intro_card` and `grammar_tip`.
+- Every item in `newItems` has its own `intro_card` in that lesson.
+- No MSA blocklist hit in any `ar` field (except inside `msaContrast`).
+- Every `ar` in lessons is either a lexicon item or composed only of lexicon tokens known at that point, plus character names from `characters.yaml` (`nameAr`, incl. أبو/أم compounds) (token check with clitic splitting: و، ب، ل، ال، ـي، ـك، ـو، ـها، ـنا، ـكم، ـهم).
+- `heTranslit` present for every ArText; matches auto-transliterator output or is marked `translitOverride: true`.
+- Audio manifest covers every item with `reviewStatus: native_approved` (warning, not error, before recording phase).

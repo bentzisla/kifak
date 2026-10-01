@@ -1,0 +1,155 @@
+replacements:
+- msa: ماذا
+  colloquial: شو
+  note: ما/ماذا -> שוּ; 'ما' לבדה לא נחסמת בגלל שלילה 'ما' (עבר/בינוני-ב')
+- msa: لماذا
+  colloquial: ليش
+  note: ליש
+- msa: أين
+  colloquial: وين
+  note: וין
+- msa: متى
+  colloquial: إيمتى
+  note: אימתא
+- msa: كيف حالك
+  colloquial: كيفَك / كيفِك
+  note: לפי מגדר הנפנה
+- msa: أريد
+  colloquial: بدّي
+  note: בדי
+- msa: ليس
+  colloquial: مش
+  note: שלילה של שם/תואר
+- msa: الآن
+  colloquial: هلّق / هلأ
+  note: הלא
+- msa: هذا
+  colloquial: هاد
+  note: האד
+- msa: هذه
+  colloquial: هاي
+  note: האי
+- msa: الذي
+  colloquial: اللي
+  note: אלי
+- msa: التي
+  colloquial: اللي
+  note: אלי
+- msa: يوجد
+  colloquial: في
+  note: פי
+- msa: لا يوجد
+  colloquial: ما في
+  note: מא פי
+- msa: جيد
+  colloquial: منيح
+  note: מניח
+- msa: كثير
+  colloquial: كتير
+  note: כתיר
+- msa: جداً
+  colloquial: كتير
+  note: כתיר; גם בכתיב جدا
+- msa: جدا
+  colloquial: كتير
+  note: כתיר
+- msa: قليلاً
+  colloquial: شوي
+  note: שוי
+- msa: قليلا
+  colloquial: شوي
+  note: שוי
+- msa: أيضاً
+  colloquial: كمان
+  note: כמאן
+- msa: أيضا
+  colloquial: كمان
+  note: כמאן
+- msa: فقط
+  colloquial: بس
+  note: בס
+- msa: سوف
+  colloquial: رح
+  note: רח
+- msa: ذهب
+  colloquial: راح
+  note: ראח
+- msa: رأى
+  colloquial: شاف
+  note: שאף
+- msa: تكلم
+  colloquial: حكى
+  note: חכא
+- msa: تكلّم
+  colloquial: حكى
+  note: חכא
+- msa: نعم
+  colloquial: آه / أيوه
+  note: אה / איוה
+- msa: حسناً
+  colloquial: ماشي / طيّب
+  note: מאשי / טיב
+- msa: حسنا
+  colloquial: ماشي / طيّب
+  note: מאשי / טיב
+- msa: جاء
+  colloquial: إجا
+  note: איג'א
+- msa: صغير
+  colloquial: زغير
+  note: זעיר
+- msa: أنتم
+  colloquial: إنتو
+  note: אנתו
+- msa: نحن
+  colloquial: إحنا
+  note: אחנא
+- msa: إلى اللقاء
+  colloquial: مع السلامة
+  note: נשמע כמו חדשות בטלוויזיה (U01 msaContrast)
+- msa: أنا بخير
+  colloquial: منيح / تمام
+  note: תשובת ספר לימוד קלאסית (U01 msaContrast)
+patterns:
+- id: tanween
+  regex: '[\u064B-\u064D]'
+  description: תנוויין (ـً ـٌ ـٍ) ואמצעי إعراب — אסורים. קוד \u064B-\u064D
+- id: sawfa
+  regex: (?<![\u0621-\u064A])سوف(?![\u0621-\u064A])
+  description: سوف — עתיד ספרותי; להשתמש ב-رح
+- id: sa_prefix_tatweel
+  regex: (?<![\u0621-\u064A])سـ[يتنأ]
+  description: סיומת עתיד סـ עם טטוויל לפני תחילית הווה
+- id: sa_prefix_common_verbs
+  regex: (?<![\u0621-\u064A])س[يتنأ](ذهب|كون|قول|فعل|كتب|أكل|شرب|عمل|ساعد|حضر|سافر|عود|وصل)(?![\u0621-\u064A])
+  description: سـ + פועל עתיד נפוץ (سيذهب, ستكون...). רשימה שמרנית כדי להימנע מ-سيارة/ستة; להרחיב לפי קורפוס
+- id: lan
+  regex: (?<![\u0621-\u064A])لن(?![\u0621-\u064A])
+  description: لن — שלילת עתיד ספרותית; להשתמש ב-مش رح
+- id: lam
+  regex: (?<![\u0621-\u064A])لم(?![\u0621-\u064A])
+  description: لم + מצווה — ספרותי; להשתמש ב-ما + עבר
+- id: laysa
+  regex: (?<![\u0621-\u064A])(ليس|ليست|ليسوا|لست|لسنا|لستم)(?![\u0621-\u064A])
+  description: ليس וטיותיו — להשתמש ב-مش
+- id: qad_past
+  regex: (?<![\u0621-\u064A])قد\s+(?!ما(?![\u0621-\u064A]))[\u0621-\u064A]+
+  description: قد + עבר — ספרותי. קוד מסמן כל 'قد' + מילה (חוץ מ-'قد ما'); 'قدّ' (גודל) עם שדה אינו נתפס; לבדוק ידנית
+- id: inna_start
+  regex: (^|[.!؟?]\s*)إن\u0651(?![\u0621-\u064A])
+  description: إنّ בפתיחת משפט — ספרותי
+- id: dual_past
+  regex: (?<![\u0621-\u064A])(ذهبا|كتبا|فعلا|قالا|جاءا|رأيا|وصلا|عملا|أكلا|شربا)(?![\u0621-\u064A])
+  description: זוגי בעבר (ذهبا) — אסור; רשימה שמרנית
+- id: dual_imperfect
+  regex: (?<![\u0621-\u064A])[يت](ذهب|كتب|قول|فعل|عمل|لعب|درس|شرب|أكل|ساعد|سافر|حضر|رجع|وصل|جلس)ان(?![\u0621-\u064A])
+  description: זוגי בהווה (يذهبان, تذهبان) — אסור; רשימה שמרנית כדי לא לפגוע ב-تعبان
+- id: fem_pl_pronouns
+  regex: (?<![\u0621-\u064A])(أنتن|انتن|إنتن|هن)\u0651?(?![\u0621-\u064A])
+  description: כינויי נקבה רבים (أنتنّ, هنّ) — רבים = מגדר משותף (إنتو / هم)
+- id: fem_pl_verbs
+  regex: (?<![\u0621-\u064A])[يت]?(ذهبن|كتبن|قلن|فعلن|جئن|رأين|ذهبن|يذهبن|يكتبن|يفعلن|يقلن)(?![\u0621-\u064A])
+  description: פעלים בנקבה רבים — אסור; רשימה שמרנית
+- id: ma_sh_negation
+  regex: (?<![\u0621-\u064A])ما\s+[\u0621-\u064A\u064B-\u0652]+ش(?![\u0621-\u064A])
+  description: שלילה ما…ش — מצרי/דרומי, לא בניב הזה; להשתמש ב-ما / مش

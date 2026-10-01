@@ -1,0 +1,11 @@
+replacements:
+  - msa: ماذا
+    colloquial: شو
+    note: MSA question word
+  - msa: كيف حالك
+    colloquial: كيفك
+    note: multi-word MSA phrase
+patterns:
+  - id: laysa
+    regex: (?<![\u0621-\u064A])ليس(?![\u0621-\u064A])
+    description: use مش

@@ -1,0 +1,107 @@
+id: u01.l1
+type: intro
+newItems:
+  - w.test1
+  - w.test2
+  - w.test3
+  - w.test4
+  - w.test5
+  - w.test6
+  - w.test7
+  - w.test8
+reviewItems: []
+exercises:
+  - kind: intro_card
+    item: w.test1
+  - kind: listen_select
+    prompt: w.test1
+    options:
+      - book
+      - pen
+    answer: 0
+  - kind: read_select
+    prompt:
+      ar: كتاب
+      heTranslit: kitab
+    options:
+      - book
+      - pen
+    answer: 0
+  - kind: translate_select
+    promptHe: book
+    options:
+      - ar: كتاب
+        heTranslit: kitab
+      - ar: قلم
+        heTranslit: qalam
+    answer: 0
+  - kind: tile_build
+    promptHe: book
+    answer:
+      ar: كتاب
+      heTranslit: kitab
+    distractors:
+      - ا
+  - kind: type_ar
+    promptHe: type book
+    answers:
+      - كتاب
+  - kind: listen_type
+    audio: w.test1
+    answers:
+      - كتاب
+  - kind: match_pairs
+    pairs:
+      - ar:
+          ar: كتاب
+          heTranslit: kitab
+        he: book
+      - ar:
+          ar: قلم
+          heTranslit: qalam
+        he: pen
+  - kind: fill_gap
+    sentence:
+      ar: كتاب جديد
+      heTranslit: kitab jadid
+    gapIndex: 0
+    options:
+      - كتاب
+      - قلم
+    answer: 0
+  - kind: speak
+    target:
+      ar: كتاب
+      heTranslit: kitab
+  - kind: what_would_you_say
+    situationHe: Someone asks what you have
+    options:
+      - ar: كتاب
+        heTranslit: kitab
+      - ar: قلم
+        heTranslit: qalam
+    answer: 0
+  - kind: dialogue
+    lines:
+      - speaker: sara
+        text:
+          ar: كتاب
+          heTranslit: kitab
+      - speaker: user
+        text:
+          ar: كتاب
+          heTranslit: kitab
+        userTask: speak
+  - kind: tile_build_he
+    prompt:
+      ar: قلم
+      heTranslit: qalam
+    answerHe: pen
+    distractorsHe:
+      - book
+  - kind: type_translit
+    prompt:
+      ar: كتاب
+      heTranslit: kitab
+    answers:
+      - kitab

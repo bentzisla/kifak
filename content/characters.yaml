@@ -1,0 +1,37 @@
+characters:
+- id: samira
+  nameAr: سميرة
+  nameHe: סמירה
+  gender: f
+  voiceId: samira
+  descriptionHe: סטודנטית לסיעוד מנצרת, בת 23, אנרגטית. המדריכה הראשית; מופיעה באונבורדינג.
+- id: abu_samir
+  nameAr: أبو سمير
+  nameHe: אבו סמיר
+  gender: m
+  voiceId: abu_samir
+  descriptionHe: בעל מכולת ובית קפה בעכו, בן 60, חם ומצחיק. שוק, אוכל, ברכות ואירוח.
+- id: umm_samir
+  nameAr: أم سمير
+  nameHe: אם סמיר
+  gender: f
+  voiceId: umm_samir
+  descriptionHe: אשתו של אבו סמיר, מבשלת ומארחת. משפחה, בית ואירוח.
+- id: karim
+  nameAr: كريم
+  nameHe: כרים
+  gender: m
+  voiceId: karim
+  descriptionHe: מתכנת מחיפה, בן 30, עובד בחברת היי-טק מעורבת. עבודה, טלפון ותחבורה.
+- id: judy
+  nameAr: جودي
+  nameHe: ג'ודי
+  gender: f
+  voiceId: judy
+  descriptionHe: ילדה בת 9, אחייניתה של סמירה. שאלות פשוטות, משחקים והומור.
+- id: user
+  nameAr: دانيال / دانيالا
+  nameHe: דניאל/ה
+  gender: user
+  voiceId: null
+  descriptionHe: ה"אני" של המשתמש — דמות ישראלית שלומדת ערבית; מגדר הדמות לפי בחירת המשתמש. מייצג את המשתמש בדיאלוגים.

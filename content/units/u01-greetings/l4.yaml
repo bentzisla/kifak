@@ -1,0 +1,118 @@
+id: u01.l4
+type: grammar
+newItems:
+- w.ana
+- w.inta
+- c.w_inta
+- c.kullo_tamam
+reviewItems:
+- c.keefak
+- w.ya
+- w.mneeh
+- c.alhamdulillah
+- w.laa
+- c.marhaba
+exercises:
+- kind: intro_card
+  item: w.ana
+- kind: intro_card
+  item: w.inta
+- kind: intro_card
+  item: c.w_inta
+- kind: intro_card
+  item: c.kullo_tamam
+- kind: grammar_tip
+- kind: fill_gap
+  sentence:
+    ar: كيفَك يا أبو سمير؟
+    heTranslit: כִּיפַכּ יַא אַבּוּ סַמִיר?
+  gapIndex: 0
+  options:
+  - كيفَك
+  - كيفِك
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: كيفِك يا سميرة؟
+    heTranslit: כִּיפִכּ יַא סַמִירַה?
+  gapIndex: 0
+  options:
+  - كيفَك
+  - كيفِك
+  answer: 1
+- kind: fill_gap
+  sentence:
+    ar: منيح، الحمد لله، وإنتِ يا جودي؟
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה, וּאִנְתִ יַא ג'וּדִי?
+  gapIndex: 3
+  options:
+  - وإنتَ
+  - وإنتِ
+  answer: 1
+- kind: tile_build
+  promptHe: אני בסדר (אני גבר)
+  answer:
+    ar: أنا منيح
+    heTranslit: אַנַא מְנִיח
+    byGender:
+      m:
+        ar: أنا منيح
+        heTranslit: אַנַא מְנִיח
+      f:
+        ar: أنا منيحة
+        heTranslit: אַנַא מְנִיחַה
+  distractors:
+  - مرحبا
+  - إنتَ
+  - لأ
+- kind: type_ar
+  promptHe: אני בסדר, ברוך השם
+  answers: []
+  answersByGender:
+    m:
+    - منيح الحمد لله
+    - أنا منيح
+    f:
+    - منيحة الحمد لله
+    - أنا منيحة
+- kind: tile_build
+  promptHe: ואתה, כרים?
+  answer:
+    ar: وإنتَ يا كريم؟
+    heTranslit: וּאִנְתַ יַא כַּרִים?
+  distractors:
+  - أنا
+  - كيفك
+  - منيح
+- kind: type_ar
+  promptHe: ואת? (שואלים אישה)
+  answers:
+  - وإنتِ
+  - وإنتي
+- kind: speak
+  target:
+    ar: وإنتَ؟ / وإنتِ؟
+    heTranslit: וּאִנְתַ? / וּאִנְתִ?
+    byGender:
+      m:
+        ar: وإنتَ؟
+        heTranslit: וּאִנְתַ?
+      f:
+        ar: وإنتِ؟
+        heTranslit: וּאִנְתִ?
+  promptHe: 'שאלו: ואתה? / ואת?'
+- kind: tile_build
+  promptHe: הכל בסדר, ברוך השם
+  answer:
+    ar: كلّه تمام، الحمد لله
+    heTranslit: כֻּלּוֹ תַמַאם, אִלְחַמְדִלְלַה
+  distractors:
+  - لأ
+  - أنا
+  - يا
+- kind: speak
+  target:
+    ar: كلّه تمام
+    arVocalized: كُلُّه تَمام
+    heTranslit: כֻּלּוֹ תַמַאם
+  promptHe: 'אמרו: הכל בסדר'

@@ -1,0 +1,126 @@
+id: u01.l3
+type: listening
+newItems:
+- c.sabah_elkheer
+- c.sabah_ennoor
+- c.masa_elkheer
+- c.masa_ennoor
+- c.mashi_elhal
+reviewItems:
+- c.marhaba
+- c.ahlen
+- c.keefak
+- w.mneeh
+- c.alhamdulillah
+exercises:
+- kind: intro_card
+  item: c.sabah_elkheer
+- kind: intro_card
+  item: c.sabah_ennoor
+- kind: intro_card
+  item: c.masa_elkheer
+- kind: intro_card
+  item: c.masa_ennoor
+- kind: intro_card
+  item: c.mashi_elhal
+- kind: listen_select
+  prompt: c.sabah_elkheer
+  options:
+  - בוקר טוב
+  - ערב טוב
+  - מה שלומך?
+  - להתראות
+  answer: 0
+- kind: listen_select
+  prompt: c.masa_elkheer
+  options:
+  - להתראות
+  - בוקר טוב
+  - ערב טוב
+  - לא
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar: &id004
+      ar: صباح الخير
+      arVocalized: صَباح الخَيْر
+      heTranslit: צַבַּאח אִלְח'ֵיר
+    he: בוקר טוב
+  - ar: &id003
+      ar: صباح النور
+      arVocalized: صَباح النّور
+      heTranslit: צַבַּאח אִנּוּר
+    he: בוקר אור (תשובה)
+  - ar: &id001
+      ar: مسا الخير
+      arVocalized: مَسا الخَيْر
+      heTranslit: מַסַא אִלְח'ֵיר
+    he: ערב טוב
+  - ar:
+      ar: مسا النور
+      arVocalized: مَسا النّور
+      heTranslit: מַסַא אִנּוּר
+    he: ערב אור (תשובה)
+  - ar: &id002
+      ar: ماشي الحال
+      arVocalized: ماشي الحال
+      heTranslit: מַאשִי אִלְחַאל
+    he: הולך, סבבה
+- kind: listen_type
+  audio: c.sabah_elkheer
+  answers:
+  - صباح الخير
+- kind: tile_build
+  promptHe: ערב טוב
+  answer: *id001
+  distractors:
+  - صباح
+  - النور
+  - مرحبا
+- kind: listen_type
+  audio: c.masa_ennoor
+  answers:
+  - مسا النور
+- kind: tile_build
+  promptHe: הולך, סבבה
+  answer: *id002
+  distractors:
+  - مسا
+  - تمام
+  - النور
+- kind: tile_build
+  promptHe: בוקר אור (עונים ל"בוקר טוב")
+  answer: *id003
+  distractors:
+  - مسا
+  - الخير
+  - أهلين
+- kind: speak_respond
+  questionAudio: *id004
+  expected:
+  - *id003
+  promptHe: מישהו אומר לך "בוקר טוב". ענו.
+- kind: speak_respond
+  questionAudio:
+    ar: كيفك؟
+    heTranslit: כִּיפַכּ / כִּיפִכּ
+    byGender:
+      m:
+        ar: كيفَك؟
+        heTranslit: כִּיפַכּ
+      f:
+        ar: كيفِك؟
+        heTranslit: כִּיפִכּ
+  expected:
+  - ar: ماشي الحال، الحمد لله
+    heTranslit: מַאשִי אִלְחַאל, אִלְחַמְדִלְלַה
+  - ar: منيح، الحمد لله
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+    byGender:
+      m:
+        ar: منيح، الحمد لله
+        heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+      f:
+        ar: منيحة، الحمد لله
+        heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
+  promptHe: שואלים אתכם מה שלומכם. ענו.

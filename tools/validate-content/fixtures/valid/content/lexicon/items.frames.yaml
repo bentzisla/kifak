@@ -1,0 +1,11 @@
+items:
+  - id: f.bidda_speak
+    kind: frame
+    text:
+      ar: أنا بدي أتكلم
+      heTranslit: ani biddi atkallam
+    he:
+      - I want to speak
+    reviewStatus: native_approved
+    introducedIn: u01.l2
+    audio: []

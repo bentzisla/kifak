@@ -1,0 +1,17 @@
+{
+  "name": "validate-content",
+  "version": "1.1.0",
+  "description": "Content validator for Arabic learning app",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "validate": "node index.mjs ../../content",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.8.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
