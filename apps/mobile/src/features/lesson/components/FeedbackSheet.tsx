@@ -2,10 +2,10 @@ import type { ArText, Exercise, Gender } from '@app/content-schema';
 import type { Answer, CheckResult, DiffSegment } from '@app/core';
 import { useEffect } from 'react';
 import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { SlideInDown } from 'react-native-reanimated';
 
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, space, type, useTheme } from '@/ui';
+import { AppText, Button, elevation, space, type, useTheme } from '@/ui';
 
 import { hasArabic, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
@@ -39,9 +39,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   // match_pairs "wrong" = pairs were matched after mistakes: a gentle "done" sheet without the answer.
   const tone: 'correct' | 'almost' | 'wrong' = isPairs && v === 'wrong' ? 'almost' : v;
   const palette = {
-    correct: { bg: c.successSoft, fg: c.onSuccessSoft, button: 'success' as const, icon: '✓' },
-    almost: { bg: c.warningSoft, fg: c.onWarningSoft, button: 'ember' as const, icon: '≈' },
-    wrong: { bg: c.errorSoft, fg: c.onErrorSoft, button: 'danger' as const, icon: '✕' },
+    correct: { bg: c.successSoft, fg: c.onSuccessSoft, accent: c.success, onAccent: c.textInverse, button: 'success' as const, icon: '✓' },
+    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, button: 'ember' as const, icon: '!' },
+    wrong: { bg: c.errorSoft, fg: c.onErrorSoft, accent: c.error, onAccent: c.textInverse, button: 'danger' as const, icon: '✕' },
   }[tone];
 
   const lineResults = result.lines ?? [];
@@ -68,13 +68,15 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
 
   return (
     <Animated.View
-      entering={FadeInDown.duration(240)}
+      entering={SlideInDown.duration(240)}
       testID="feedback-sheet"
       accessibilityLiveRegion="assertive"
-      style={[styles.sheet, { backgroundColor: palette.bg }]}
+      style={[styles.sheet, { backgroundColor: palette.bg, borderTopColor: palette.accent }]}
     >
       <View testID={`verdict-${v}`} style={styles.titleRow}>
-        <Text style={[styles.icon, { color: palette.fg }]}>{palette.icon}</Text>
+        <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
+          <Text style={[styles.icon, { color: palette.onAccent }]}>{palette.icon}</Text>
+        </View>
         <AppText variant="heH2" testID="feedback-title" style={{ color: palette.fg }}>
           {title}
         </AppText>
@@ -84,7 +86,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
           <AlmostDiff typed={answer.text} diff={result.diff} correct={result.correctAnswer} fg={palette.fg} />
         )}
-        {v === 'wrong' && !isPairs && !isDialogue && (
+        {((v === 'wrong' && !isPairs && !isDialogue) ||
+          (v === 'almost' && !isPairs && !isDialogue && answer?.kind !== 'typed')) && (
           <>
             <AppText variant="heSmall" style={{ color: palette.fg, textAlign: 'right' }}>
               התשובה הנכונה:
@@ -182,9 +185,23 @@ function AlmostDiff({ typed, diff, correct, fg }: { typed: string; diff: DiffSeg
 }
 
 const styles = StyleSheet.create({
-  sheet: { paddingHorizontal: space.gutter, paddingTop: space.s5, paddingBottom: space.s5, gap: space.s4, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
+  sheet: {
+    paddingHorizontal: space.gutter,
+    paddingTop: space.s5,
+    paddingBottom: space.s5,
+    gap: space.s4,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    borderTopWidth: 3,
+    shadowColor: elevation.shadowLg.ios.shadowColor,
+    shadowOpacity: elevation.shadowLg.ios.shadowOpacity,
+    shadowOffset: elevation.shadowLg.ios.shadowOffset,
+    shadowRadius: elevation.shadowLg.ios.shadowRadius,
+    elevation: elevation.shadowLg.android,
+  },
+  iconCircle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   titleRow: { flexDirection: rowFromRight, alignItems: "center", gap: space.s3 },
-  icon: { fontSize: 24, fontWeight: '800' },
+  icon: { fontSize: 18, lineHeight: 22, fontWeight: '800', textAlign: 'center' },
   body: { maxHeight: 220 },
   answerRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
   ar: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize, lineHeight: type.arM.lineHeight, writingDirection: 'rtl', textAlign: 'right' },

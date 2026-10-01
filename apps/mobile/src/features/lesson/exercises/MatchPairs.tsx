@@ -83,7 +83,6 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
     return {
       backgroundColor: done ? c.successSoft : bad ? c.errorSoft : sel ? c.primarySoft : c.surface,
       borderColor: done ? c.success : bad ? c.error : sel ? c.primary : c.border,
-      opacity: done ? 0.6 : 1,
     };
   };
   const mark = (side: 'ar' | 'he', i: number) => (matched.has(i) ? '✓ ' : flash && flash[side] === i ? '✕ ' : '');
