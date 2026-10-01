@@ -1,0 +1,142 @@
+id: u05.l1
+type: intro
+newItems:
+- w.ween
+- f.ween_X
+- w.hon
+- w.hunak
+- w.areeb
+- w.baaeed
+- c.areeb_min
+reviewItems:
+- w.min
+- w.haifa
+- w.tel_abib
+- w.ana
+- w.aah
+- w.laa
+exercises:
+- kind: intro_card
+  item: w.ween
+- kind: intro_card
+  item: f.ween_X
+- kind: intro_card
+  item: w.hon
+- kind: intro_card
+  item: w.hunak
+- kind: intro_card
+  item: w.areeb
+- kind: intro_card
+  item: w.baaeed
+- kind: intro_card
+  item: c.areeb_min
+- kind: tip_card
+  titleHe: وين و-هون — ערבית של דיבור
+  bodyHe: 'בספרי לימוד של ערבית ספרותית פותחים ב-أين (איפה) וב-هنا (כאן). בדיבור היומיומי אומרים وين ו-هون. אם {תגיד|תגידי} את הצורות הספרותיות, יבינו אותך — אבל {תישמע|תישמעי} כמו קריינית חדשות.'
+  examples:
+  - ar: وين
+    heTranslit: וֵין
+  - ar: هون
+    heTranslit: הוֹן
+- kind: listen_select
+  prompt: w.ween
+  options:
+  - איפה
+  - מתי
+  - מה
+  - מי
+  answer: 0
+  explainHe: 'وين היא מילת השאלה "איפה". היא תמיד באה בתחילת המשפט: وين البنك؟'
+- kind: listen_select
+  prompt: w.hon
+  options:
+  - כאן
+  - שם
+  - קרוב
+  - רחוק
+  answer: 0
+- kind: listen_select
+  prompt: w.areeb
+  options:
+  - קרוב
+  - רחוק
+  - כאן
+  - שם
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: وين
+      heTranslit: וֵין
+    he: איפה
+  - ar:
+      ar: هون
+      heTranslit: הוֹן
+    he: כאן
+  - ar:
+      ar: هناك
+      heTranslit: הֻנַאכּ
+    he: שם
+  - ar:
+      ar: أنا
+      heTranslit: אַנַא
+    he: אני
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قريب
+      heTranslit: אַרִיב
+    he: קרוב
+  - ar:
+      ar: بعيد
+      heTranslit: בַּעִיד
+    he: רחוק
+  - ar:
+      ar: قريب من ___
+      heTranslit: אַרִיב מִן ___
+    he: קרוב ל___
+  - ar:
+      ar: حيفا
+      heTranslit: חֵיפַא
+    he: חיפה
+- kind: translate_select
+  promptHe: איפה תל אביב?
+  options:
+  - ar: وين تل أبيب؟
+    heTranslit: וֵין תֵּל אַבִּיב?
+  - ar: تل أبيب هون
+    heTranslit: תֵּל אַבִּיב הוֹן
+  - ar: أنا من تل أبيب
+    heTranslit: אַנַא מִן תֵּל אַבִּיב
+  - ar: وين حيفا؟
+    heTranslit: וֵין חֵיפַא?
+  answer: 0
+  explainHe: 'وين פותחת את השאלה ואחריה השם, בלי "האם" ובלי פועל: وين تل أبيب؟'
+- kind: what_would_you_say
+  situationHe: שואלים אתכם איפה אתם, ואתם ממש כאן.
+  options:
+  - ar: أنا هون
+    heTranslit: אַנַא הוֹן
+  - ar: أنا هناك
+    heTranslit: אַנַא הֻנַאכּ
+  - ar: وين تل أبيب؟
+    heTranslit: וֵין תֵּל אַבִּיב?
+  - ar: أنا بعيد
+    heTranslit: אַנַא בַּעִיד
+  answer: 0
+  explainHe: 'אין "להיות" בהווה (כמו ביחידה 2): פשוט אומרים أنا ואז המקום — أنا هون, "אני כאן".'
+- kind: tile_build
+  promptHe: קרוב לחיפה
+  answer:
+    ar: قريب من حيفا
+    heTranslit: אַרִיב מִן חֵיפַא
+  distractors:
+  - بعيد
+  - هون
+  - وين
+  explainHe: 'من כאן היא "מ- או ל-": قريب من = "קרוב ל". אל {תשמיט|תשמיטי} אותה — בלעדיה המשפט נקטע.'
+- kind: speak
+  target:
+    ar: وين تل أبيب؟
+    heTranslit: וֵין תֵּל אַבִּיב?
+  promptHe: 'שאלו: איפה תל אביב?'

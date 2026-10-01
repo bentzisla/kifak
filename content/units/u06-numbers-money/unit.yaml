@@ -1,0 +1,121 @@
+# TODO(native): checkpoint juice price سبعطعش شيكل (17) is deliberately high so that "غالي!" is natural.
+id: u06
+section: 1
+titleHe: מספרים וכסף
+goalHe: בסוף היחידה {תוכל|תוכלי} לספור עד 20, לשאול כמה משהו עולה, להבין מחיר בשקלים ולהגיב אם זה יקר, וגם לומר כמה כסף יש לך.
+canDoHe:
+  - "לשאול בבית קפה או בדוכן כמה עולה משהו: قدّيش القهوة؟"
+  - "להבין מחיר שאומרים לך בשקלים, מ-1 עד 20: القهوة خمسة شيكل"
+  - "להגיב בחיוך כשמשהו יקר או לא יקר: غالي! / مش غالي"
+  - "לומר כמה כסף יש לך כשמשלמים: عندي عشرين شيكل"
+frames:
+  - f.addesh_X
+  - f.X_shekel
+newItems:
+  - w.wahed
+  - w.itnen
+  - w.talaate
+  - w.arbaa
+  - w.khamse
+  - w.addesh
+  - w.shekel
+  - w.sitte
+  - w.sabaa
+  - w.tmaane
+  - w.tisaa
+  - w.ashra
+  - f.addesh_X
+  - f.X_shekel
+  - w.fluus
+  - w.ghali
+  - w.rakhees
+  - w.nuss
+  - w.miyye
+  - w.hda3sh
+  - w.tna3sh
+  - w.tlatta3sh
+  - w.arba3ta3sh
+  - w.khamsta3sh
+  - w.sitta3sh
+  - w.saba3ta3sh
+  - w.tmanta3sh
+  - g.number_noun
+  - w.tisi3ta3sh
+  - w.ishreen
+  - c.mish_ghali
+grammarTip:
+  titleHe: מספר + שקל
+  bodyHe: "במחיר אומרים מספר + شيكل, והשקל נשאר ביחיד: خمسة شيكل, عشرة شيكل. שואלים قدّيش ואחריו שם הדבר. הצורות 13 עד 19 נגמרות ב-طعش."
+  examples:
+    - ar: قدّيش القهوة؟
+      heTranslit: אַדֵּיש אִלְאַהְוֶה?
+    - ar: القهوة خمسة شيكل
+      heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל
+    - ar: عندي عشرة شيكل
+      heTranslit: עִנְדִי עַשְׁרַה שֵיכֶּל
+cultureCards:
+  - titleHe: '"غالي!" — הצעד הראשון במיקוח'
+    bodyHe: "בשוק (עכו, יפו, העיר העתיקה) קריאת غالي! בחיוך היא לא עלבון אלא פתיחת משא ומתן: המוכר ירד במחיר או יענה لأ، مش غالي. בחנויות קבועות ובקפה לא מתמקחים."
+  - titleHe: 1, 2, 3 ולא ١، ٢، ٣
+    bodyHe: "בישראל כותבים מספרים בספרות לטיניות (1, 2, 3) גם בערבית: מחירים, שעות, טלפונים. הספרות המזרחיות (١٢٣) נפוצות בספרים ובשלטים רשמיים. האפליקציה מלמדת 1 עד 20 עם ספרות לטיניות."
+lessons:
+  - l1
+  - l2
+  - l3
+  - l4
+  - l5
+checkpoint:
+  promptHe: אתם בבית הקפה של אבו סמיר. שאלו כמה עולים הקפה והמיץ, הגיבו שהמיץ יקר, ואמרו שיש לכם עשרים שקלים.
+  turns:
+    - speaker: user
+      text:
+        ar: قدّيش القهوة؟
+        heTranslit: אַדֵּיש אִלְאַהְוֶה?
+      userTask: speak
+    - speaker: abu_samir
+      text:
+        ar: القهوة خمسة شيكل.
+        heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל.
+    - speaker: user
+      text:
+        ar: وقدّيش العصير؟
+        heTranslit: וְאַדֵּיש אִלְעַצִיר?
+      userTask: speak
+    - speaker: abu_samir
+      text:
+        ar: العصير سبعطعش شيكل.
+        heTranslit: אִלְעַצִיר סַבַעְטַעְש שֵיכֶּל.
+    - speaker: user
+      text:
+        ar: غالي!
+        heTranslit: ע'ַאלִי!
+      userTask: speak
+    - speaker: abu_samir
+      text:
+        ar: لأ، مش غالي!
+        heTranslit: לַאא, מִש ע'ַאלִי!
+    - speaker: abu_samir
+      text:
+        ar: عندَك فلوس؟ / عندِك فلوس؟
+        heTranslit: עִנְדַכּ פְלוּס? / עִנְדִכּ פְלוּס?
+        byGender:
+          m:
+            ar: عندَك فلوس؟
+            heTranslit: עִנְדַכּ פְלוּס?
+          f:
+            ar: عندِك فلوس؟
+            heTranslit: עִנְדִכּ פְלוּס?
+    - speaker: user
+      text:
+        ar: آه، عندي عشرين شيكل
+        heTranslit: אַהּ, עִנְדִי עִשְׁרִין שֵיכֶּל
+      userTask: speak
+    - speaker: abu_samir
+      text:
+        ar: تمام!
+        heTranslit: תַמַאם!
+  rubricHe:
+    - שאלת מחיר עם قدّيش (בלי "האם" ובלי "עולה")
+    - מספר + שקל ביחיד
+    - "תגובה: غالي!"
+    - "ניסוח: عندي + מספר + شيكل"

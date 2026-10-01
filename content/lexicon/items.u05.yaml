@@ -1,0 +1,309 @@
+# TODO(native): هناك vs هونيك; قريب with feminine subjects; دغري spelling; محطّة ending; سوق as sūʔ (docs/curriculum/u05.md section 11).
+items:
+- id: w.ween
+  kind: word
+  text:
+    ar: 'وين'
+    heTranslit: 'וֵין'
+  he:
+  - 'איפה'
+  pos: adv
+  msaContrast:
+    ar: 'أين'
+    note: '''أين'' נשמעת בספרי לימוד ובחדשות; בדיבור — וֵין'
+  audio: []
+  introducedIn: u05.l1
+  tags:
+  - u05
+  reviewStatus: draft
+- id: f.ween_X
+  kind: frame
+  text:
+    ar: 'وين ___؟'
+    heTranslit: 'וֵין ___?'
+  he:
+  - 'איפה ___?'
+  audio: []
+  introducedIn: u05.l1
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.hon
+  kind: word
+  text:
+    ar: 'هون'
+    heTranslit: 'הוֹן'
+  he:
+  - 'כאן'
+  pos: adv
+  msaContrast:
+    ar: 'هنا'
+    note: '''هنا'' נשמעת בחדשות; בדיבור — הוֹן'
+  audio: []
+  introducedIn: u05.l1
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.hunak
+  kind: word
+  text:
+    ar: 'هناك'
+    heTranslit: 'הֻנַאכּ'
+  he:
+  - 'שם'
+  pos: adv
+  hearAlso:
+  - ar: 'هونيك'
+    heTranslit: 'הוֹנִיכּ'
+    region: 'צפון/גליל ולבנון, "שם"'
+  audio: []
+  introducedIn: u05.l1
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.areeb
+  kind: word
+  text:
+    ar: 'قريب'
+    heTranslit: 'אַרִיב'
+  he:
+  - 'קרוב'
+  pos: adj
+  hearAlso:
+  - ar: 'كريب'
+    heTranslit: 'כְּרִיב'
+    region: 'כפרי (ق נהגית k), "קרוב"'
+  audio: []
+  introducedIn: u05.l1
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.baaeed
+  kind: word
+  text:
+    ar: 'بعيد'
+    heTranslit: 'בַּעִיד'
+  he:
+  - 'רחוק'
+  pos: adj
+  audio: []
+  introducedIn: u05.l1
+  tags:
+  - u05
+  reviewStatus: draft
+- id: c.areeb_min
+  kind: chunk
+  text:
+    ar: 'قريب من ___'
+    heTranslit: 'אַרִיב מִן ___'
+  he:
+  - 'קרוב ל___'
+  pos: phrase
+  audio: []
+  introducedIn: u05.l1
+  tags:
+  - u05
+  reviewStatus: draft
+- id: g.al_article
+  kind: grammar
+  text:
+    ar: 'ال + اسم'
+    heTranslit: 'אִלְ- / אִשׁ- + שם עצם'
+  he:
+  - 'ال = "ה"; לפני עיצורים כמו ש ס צ ד ת ר נ ה-ל נבלעת: ال+شارع = אִשְׁשַארִע'
+  audio: []
+  introducedIn: u05.l2
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.bank
+  kind: word
+  text:
+    ar: 'بنك'
+    heTranslit: 'בַּנְכּ'
+  he:
+  - 'בנק'
+  pos: noun
+  audio: []
+  introducedIn: u05.l2
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.soo
+  kind: word
+  text:
+    ar: 'سوق'
+    heTranslit: 'סוּא'
+  he:
+  - 'שוק'
+  pos: noun
+  audio: []
+  introducedIn: u05.l2
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.mahatta
+  kind: word
+  text:
+    ar: 'محطّة'
+    heTranslit: 'מַחַטַּה'
+  he:
+  - 'תחנה'
+  pos: noun
+  audio: []
+  introducedIn: u05.l2
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.matam
+  kind: word
+  text:
+    ar: 'مطعم'
+    heTranslit: 'מַטְעַם'
+  he:
+  - 'מסעדה'
+  pos: noun
+  audio: []
+  introducedIn: u05.l2
+  tags:
+  - u05
+  reviewStatus: draft
+- id: c.ween_elhammam
+  kind: chunk
+  text:
+    ar: 'وين الحمّام؟'
+    heTranslit: 'וֵין אִלְחַמַּאם?'
+  he:
+  - 'איפה השירותים?'
+  pos: phrase
+  audio: []
+  introducedIn: u05.l2
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.saydaliyye
+  kind: word
+  text:
+    ar: 'صيدلية'
+    heTranslit: 'צַיְדַלִיֶּה'
+  he:
+  - 'בית מרקחת'
+  pos: noun
+  audio: []
+  introducedIn: u05.l3
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.shari3
+  kind: word
+  text:
+    ar: 'شارع'
+    heTranslit: 'שַארִע'
+  he:
+  - 'רחוב'
+  pos: noun
+  audio: []
+  introducedIn: u05.l3
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.bayt
+  kind: word
+  text:
+    ar: 'بيت'
+    heTranslit: 'בֵּית'
+  he:
+  - 'בית'
+  pos: noun
+  audio: []
+  introducedIn: u05.l3
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.yimeen
+  kind: word
+  text:
+    ar: 'يمين'
+    heTranslit: 'יַמִין'
+  he:
+  - 'ימין'
+  - 'ימינה'
+  pos: adv
+  audio: []
+  introducedIn: u05.l3
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.shmaal
+  kind: word
+  text:
+    ar: 'شمال'
+    heTranslit: 'שְמַאל'
+  he:
+  - 'שמאל'
+  - 'שמאלה'
+  pos: adv
+  msaContrast:
+    ar: 'يسار'
+    note: '''يسار'' ספרותית; בדיבור — شمال (גם ''צפון'' בהקשר אחר)'
+  audio: []
+  introducedIn: u05.l3
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.dughri
+  kind: word
+  text:
+    ar: 'دغري'
+    heTranslit: 'דְּע''רִי'
+  he:
+  - 'ישר'
+  - 'ישר קדימה'
+  pos: adv
+  msaContrast:
+    ar: 'مباشرةً'
+    note: '''مباشرةً'' ספרותית; בדיבור — דְּע''רִי (נשמע גם בעברית: דוגרי)'
+  audio: []
+  introducedIn: u05.l3
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.baadeen
+  kind: word
+  text:
+    ar: 'بعدين'
+    heTranslit: 'בַּעְדֵין'
+  he:
+  - 'אחר כך'
+  - 'ואז'
+  pos: adv
+  audio: []
+  introducedIn: u05.l3
+  tags:
+  - u05
+  reviewStatus: draft
+- id: g.place_words
+  kind: grammar
+  text:
+    ar: 'هون · هناك · قريب · بعيد'
+    heTranslit: 'הוֹן · הֻנַאכּ · אַרִיב · בַּעִיד'
+  he:
+  - 'מילות מקום: אינן מתכופפות לפי מגדר, ונאמרות אחרי השם'
+  audio: []
+  introducedIn: u05.l4
+  tags:
+  - u05
+  reviewStatus: draft
+- id: c.mish_baeed
+  kind: chunk
+  text:
+    ar: 'مش بعيد'
+    heTranslit: 'מִש בַּעִיד'
+  he:
+  - 'לא רחוק'
+  pos: phrase
+  audio: []
+  introducedIn: u05.l4
+  tags:
+  - u05
+  reviewStatus: draft

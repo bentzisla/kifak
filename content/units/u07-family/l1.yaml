@@ -1,0 +1,131 @@
+id: u07.l1
+type: intro
+newItems:
+  - w.hada
+  - w.hay
+  - f.hada_X
+  - w.axuuy
+  - w.ukhti
+  - w.abuuy
+  - w.immi
+reviewItems:
+  - w.ana
+  - w.inta
+  - c.shu_ismak
+  - w.ismi
+  - c.tsharrafna
+  - c.ahlan_wa_sahlan
+  - w.aah
+  - w.laa
+exercises:
+  - kind: intro_card
+    item: w.hada
+  - kind: intro_card
+    item: w.hay
+  - kind: intro_card
+    item: f.hada_X
+  - kind: intro_card
+    item: w.axuuy
+  - kind: intro_card
+    item: w.ukhti
+  - kind: intro_card
+    item: w.abuuy
+  - kind: intro_card
+    item: w.immi
+  - kind: tip_card
+    titleHe: הַאד או הַאי?
+    bodyHe: 'בערבית מדוברת "זה" מתאים למין של מי שמצביעים עליו: هاد לזכר (אח, אבא) ו-هاي לנקבה (אחות, אמא). בספרים כותבים هذا ו-هذه, אבל בדיבור לא אומרים אותם.'
+    examples:
+      - ar: هاد أخوي
+        heTranslit: הַאד אַח'וּי
+      - ar: هاي أختي
+        heTranslit: הַאי אֻח'ְתִי
+  - kind: listen_select
+    prompt: w.axuuy
+    options:
+      - אחי
+      - אבי
+      - אחותי
+      - אמי
+    answer: 0
+  - kind: listen_select
+    prompt: w.immi
+    options:
+      - אמי
+      - אחותי
+      - סבתי
+      - בתי
+    answer: 0
+    explainHe: إمّي = אמא שלי. הסיומת ـي היא "שלי", ולכן אין צורך במילה נפרדת.
+  - kind: match_pairs
+    pairs:
+      - ar:
+          ar: أخوي
+          heTranslit: אַח'וּי
+        he: אחי
+      - ar:
+          ar: أختي
+          heTranslit: אֻח'ְתִי
+        he: אחותי
+      - ar:
+          ar: أبوي
+          heTranslit: אַבוּי
+        he: אבי
+      - ar:
+          ar: إمّي
+          heTranslit: אִמִּי
+        he: אמי
+  - kind: listen_select
+    prompt:
+      ar: هاي أختي
+      heTranslit: הַאי אֻח'ְתִי
+    options:
+      - זאת אחותי
+      - זה אחי
+      - זאת אמי
+      - זה אבי
+    answer: 0
+  - kind: translate_select
+    promptHe: זה אחי
+    options:
+      - ar: هاد أخوي
+        heTranslit: הַאד אַח'וּי
+      - ar: هاي أخوي
+        heTranslit: הַאי אַח'וּי
+      - ar: هاد أختي
+        heTranslit: הַאד אֻח'ְתִי
+      - ar: هاي أختي
+        heTranslit: הַאי אֻח'ְתִי
+    answer: 0
+    explainHe: אחי הוא זכר, לכן הַאד. לנקבה (אחותי) אומרים הַאי.
+  - kind: listen_select
+    prompt: w.abuuy
+    options:
+      - אבי
+      - אחי
+      - אמי
+      - סבי
+    answer: 0
+  - kind: match_pairs
+    pairs:
+      - ar:
+          ar: هاد أخوي
+          heTranslit: הַאד אַח'וּי
+        he: זה אחי
+      - ar:
+          ar: هاي أختي
+          heTranslit: הַאי אֻח'ְתִי
+        he: זאת אחותי
+      - ar:
+          ar: هاد أبوي
+          heTranslit: הַאד אַבוּי
+        he: זה אבי
+      - ar:
+          ar: هاي إمّي
+          heTranslit: הַאי אִמִּי
+        he: זאת אמי
+  - kind: speak
+    target:
+      ar: هاد أخوي
+      heTranslit: הַאד אַח'וּי
+    promptHe: "הציגו את אחיכם: זה אחי"

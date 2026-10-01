@@ -1,0 +1,112 @@
+# TODO(native): العصير عشرة ونص — position of شيكل (عشرة شيكل ونص vs عشرة ونص); "احدعش" spelling (spec §11 q3).
+id: u06.l3
+type: listening
+newItems:
+  - w.fluus
+  - w.ghali
+  - w.rakhees
+  - w.nuss
+  - w.miyye
+  - w.hda3sh
+  - w.tna3sh
+reviewItems:
+  - w.wahed
+  - w.itnen
+  - w.talaate
+  - w.sitte
+  - w.sabaa
+  - w.ashra
+  - w.shekel
+  - f.endi_X
+  - w.kteer
+  - w.aseer
+  - w.ahwe
+exercises:
+  - kind: intro_card
+    item: w.fluus
+  - kind: intro_card
+    item: w.ghali
+  - kind: intro_card
+    item: w.rakhees
+  - kind: intro_card
+    item: w.nuss
+  - kind: intro_card
+    item: w.miyye
+  - kind: intro_card
+    item: w.hda3sh
+  - kind: intro_card
+    item: w.tna3sh
+  - kind: tip_card
+    titleHe: "مية ו-نص: כך שומעים בשוק"
+    bodyHe: בכתב תמצאו مئة ו-نصف, אבל בדיבור אומרים مية (100) ו-نص (חצי). אם המוכר אומר "عشرة ونص" הוא מתכוון ל-10.5. ואם הוא אומר מחיר גבוה, אפשר לחייך ולהגיד غالي!
+    examples:
+      - ar: مية
+        heTranslit: מִיֶּה
+      - ar: نص
+        heTranslit: נֻצּ
+      - ar: غالي!
+        heTranslit: ע'ַאלִי!
+  - kind: listen_select
+    prompt: w.ghali
+    options:
+      - יקר
+      - זול
+      - חצי
+      - כסף
+    answer: 0
+  - kind: listen_select
+    prompt: w.miyye
+    options:
+      - "10"
+      - "12"
+      - "100"
+      - "20"
+    answer: 2
+    explainHe: مية היא 100. אל תתבלבלו עם مي (מים).
+  - kind: listen_select
+    prompt: w.tna3sh
+    options:
+      - "11"
+      - "12"
+      - "13"
+      - "14"
+    answer: 1
+  - kind: tile_build
+    promptHe: יש לי כסף
+    answer:
+      ar: عندي فلوس
+      heTranslit: עִנְדִי פְלוּס
+    distractors:
+      - شيكل
+      - غالي
+      - وقت
+  - kind: tile_build
+    promptHe: המיץ זול
+    answer:
+      ar: العصير رخيص
+      heTranslit: אִלְעַצִיר רְח'ִיץ
+    distractors:
+      - غالي
+      - فلوس
+      - شيكل
+    explainHe: 'בערבית אין "הוא". אומרים פשוט המיץ + תואר: العصير رخيص.'
+  - kind: tile_build
+    promptHe: המיץ עשר וחצי
+    answer:
+      ar: العصير عشرة ونص
+      heTranslit: אִלְעַצִיר עַשְׁרַה וְנֻצּ
+    distractors:
+      - مية
+      - فلوس
+      - ستّة
+    explainHe: 'ونص = "וחצי": ה-و נצמדת למילה שאחריה. עשר וחצי = 10.5.'
+  - kind: speak_respond
+    questionAudio:
+      ar: العصير احدعش شيكل
+      heTranslit: אִלְעַצִיר חְדַעְש שֵיכֶּל
+    expected:
+      - ar: غالي!
+        heTranslit: ע'ַאלִי!
+      - ar: غالي كتير!
+        heTranslit: ע'ַאלִי כְּתִיר!
+    promptHe: המוכר אומר שהמיץ עולה אחד עשר שקלים. הגיבו שזה יקר.

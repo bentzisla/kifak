@@ -1,0 +1,351 @@
+items:
+# TODO(native): إيش — hear-also for Jerusalem/south/Bedouin: confirm region note.
+- id: w.shu
+  kind: word
+  text:
+    ar: شو
+    heTranslit: שוּ
+  he:
+    - מה
+  pos: particle
+  msaContrast:
+    ar: ماذا / ما
+    note: נשמע כמו ספר לימוד או חדשות
+  hearAlso:
+    - ar: إيش
+      heTranslit: אֵיש
+      region: ירושלים, הדרום והבדואים
+  audio: []
+  introducedIn: u08.l1
+  tags:
+    - u08
+  reviewStatus: draft
+- id: f.shu_X
+  kind: frame
+  text:
+    ar: شو ___؟
+    heTranslit: שוּ ___?
+  he:
+    - מה ___?
+  audio: []
+  introducedIn: u08.l1
+  tags:
+    - u08
+  reviewStatus: draft
+- id: c.shu_hada
+  kind: chunk
+  text:
+    ar: شو هاد؟ / شو هاي؟
+    heTranslit: שוּ הַאד? / שוּ הַאי?
+  he:
+    - מה זה?
+    - מה זאת?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l1
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.meen
+  kind: word
+  text:
+    ar: مين
+    heTranslit: מִין
+  he:
+    - מי
+  pos: particle
+  msaContrast:
+    ar: مَن
+    note: נשמע ספרותי
+  audio: []
+  introducedIn: u08.l1
+  tags:
+    - u08
+  reviewStatus: draft
+- id: c.meen_hada
+  kind: chunk
+  text:
+    ar: مين هاد؟ / مين هاي؟
+    heTranslit: מִין הַאד? / מִין הַאי?
+  he:
+    - מי זה?
+    - מי זאת?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l1
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): شو بتعمل؟ — "what are you doing (now)" vs also "what do you do (work)"? Pronunciation btiʕmal as transliterated בְתִעְמַל (spec §11 q1).
+- id: c.shu_bta3mal
+  kind: chunk
+  text:
+    ar: شو بتعمل؟ / شو بتعملي؟
+    heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+    byGender:
+      m:
+        ar: شو بتعمل؟
+        heTranslit: שוּ בְתִעְמַל?
+      f:
+        ar: شو بتعملي؟
+        heTranslit: שוּ בְתִעְמְלִי?
+  he:
+    - מה אתה עושה?
+    - מה את עושה?
+  pos: phrase
+  msaContrast:
+    ar: ماذا تفعل؟
+    note: נשמע כמו תרגום
+  audio: []
+  introducedIn: u08.l1
+  tags:
+    - u08
+  reviewStatus: draft
+- id: c.shu_elakhbar
+  kind: chunk
+  text:
+    ar: شو الأخبار؟
+    heTranslit: שוּ אִלְאַח'ְבַּאר?
+  he:
+    - מה חדש?
+    - מה נשמע?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l1
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.leesh
+  kind: word
+  text:
+    ar: ليش
+    heTranslit: לֵיש
+  he:
+    - למה
+  pos: particle
+  msaContrast:
+    ar: لماذا
+    note: נשמע כמו חדשות
+  audio: []
+  introducedIn: u08.l2
+  tags:
+    - u08
+  reviewStatus: draft
+- id: f.leesh_X
+  kind: frame
+  text:
+    ar: ليش ___؟
+    heTranslit: לֵיש ___?
+  he:
+    - למה ___?
+  audio: []
+  introducedIn: u08.l2
+  tags:
+    - u08
+  reviewStatus: draft
+- id: c.leesh_la
+  kind: chunk
+  text:
+    ar: ليش لأ؟
+    heTranslit: לֵיש לַאא?
+  he:
+    - למה לא?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l2
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): لأنّو — la-ʔannu vs liʔannu, spelling لأنو/لأنّو/لانو (spec §11 q4).
+- id: c.laannu
+  kind: chunk
+  text:
+    ar: لأنّو
+    heTranslit: לַאַנּוּ
+  he:
+    - כי
+    - מפני ש-
+  pos: phrase
+  msaContrast:
+    ar: لأنّ / بسبب
+    note: ספרותי
+  hearAlso:
+    - ar: عشان
+      heTranslit: עַשַּׁאן
+      region: נפוץ מאוד, "כי / בשביל"
+  audio: []
+  introducedIn: u08.l2
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.hek
+  kind: word
+  text:
+    ar: هيك
+    heTranslit: הֵיכּ
+  he:
+    - ככה
+  pos: adv
+  msaContrast:
+    ar: هكذا
+    note: ספרותי
+  audio: []
+  introducedIn: u08.l2
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): شو في ما في؟ — confirm very common spoken Palestinian greeting between friends, understood everywhere (spec §11 q3).
+- id: c.shu_fi_ma_fi
+  kind: chunk
+  text:
+    ar: شو في ما في؟
+    heTranslit: שוּ פִי מַא פִי?
+  he:
+    - מה העניינים?
+    - מה קורה?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l2
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): إيمتى — spelling إيمتى / إمتى / أيمتى, pronunciation ʔēmta vs ʔimta (spec §11 q2).
+- id: w.emta
+  kind: word
+  text:
+    ar: إيمتى
+    heTranslit: אֵימְתַא
+  he:
+    - מתי
+  pos: particle
+  msaContrast:
+    ar: متى
+    note: מוכרת מבית הספר
+  audio: []
+  introducedIn: u08.l3
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): هلّق — pronounced hallaʔ (ق=ء, as chosen, spelled هلّق) vs hallaq.
+- id: w.hallaq
+  kind: word
+  text:
+    ar: هلّق
+    heTranslit: הַלַּא
+  he:
+    - עכשיו
+  pos: adv
+  msaContrast:
+    ar: الآن
+    note: ספרותי
+  audio: []
+  introducedIn: u08.l3
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.keef
+  kind: word
+  text:
+    ar: كيف
+    heTranslit: כִּיף
+  he:
+    - איך
+  pos: particle
+  audio: []
+  introducedIn: u08.l3
+  tags:
+    - u08
+  reviewStatus: draft
+- id: c.maa_meen
+  kind: chunk
+  text:
+    ar: مع مين؟
+    heTranslit: מַע מִין?
+  he:
+    - עם מי?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l3
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.yaani
+  kind: word
+  text:
+    ar: يعني
+    heTranslit: יַעְנִי
+  he:
+    - כלומר
+    - זאת אומרת
+  pos: particle
+  audio: []
+  introducedIn: u08.l3
+  tags:
+    - u08
+  reviewStatus: draft
+- id: g.question_order
+  kind: grammar
+  text:
+    ar: شو بتعمل؟ · ليش لأ؟
+    heTranslit: שוּ בְתִעְמַל? · לֵיש לַאא?
+  he:
+    - מילת השאלה פותחת את המשפט, והשאר כמו בהצהרה (בלי "האם")
+  audio: []
+  introducedIn: u08.l4
+  tags:
+    - u08
+  reviewStatus: draft
+- id: c.shu_yaani
+  kind: chunk
+  text:
+    ar: شو يعني ___؟
+    heTranslit: שוּ יַעְנִי ___?
+  he:
+    - מה זה אומר ___?
+  pos: phrase
+  msaContrast:
+    ar: ماذا يعني؟
+    note: נשמע כמו תרגום
+  audio: []
+  introducedIn: u08.l4
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): ما فهمت — same form for male/female speaker about themselves; frozen past, no ما…ش (spec §11 q5).
+- id: c.ma_fhimt
+  kind: chunk
+  text:
+    ar: ما فهمت
+    heTranslit: מַא פְהִמְת
+  he:
+    - לא הבנתי
+  pos: phrase
+  msaContrast:
+    ar: لم أفهم
+    note: לم + יחסה אסור בדיבור
+  audio: []
+  introducedIn: u08.l4
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): كيف بتقول/بتقولي ___ بالعربي؟ — btʔūl natural, or شو بتقول / كيف بقولو (spec §11 q6).
+- id: c.keef_btool
+  kind: chunk
+  text:
+    ar: كيف بتقول ___ بالعربي؟ / كيف بتقولي ___ بالعربي؟
+    heTranslit: כִּיף בְּתְאוּל ___ בִּלְעַרַבִּי? / כִּיף בְּתְאוּלִי ___ בִּלְעַרַבִּי?
+    byGender:
+      m:
+        ar: كيف بتقول ___ بالعربي؟
+        heTranslit: כִּיף בְּתְאוּל ___ בִּלְעַרַבִּי?
+      f:
+        ar: كيف بتقولي ___ بالعربي؟
+        heTranslit: כִּיף בְּתְאוּלִי ___ בִּלְעַרַבִּי?
+  he:
+    - איך אומרים ___ בערבית?
+  pos: phrase
+  audio: []
+  introducedIn: u08.l5
+  tags:
+    - u08
+  reviewStatus: draft

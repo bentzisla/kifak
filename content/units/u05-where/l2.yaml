@@ -1,0 +1,110 @@
+id: u05.l2
+type: frame
+newItems:
+- g.al_article
+- w.bank
+- w.soo
+- w.mahatta
+- w.matam
+- c.ween_elhammam
+reviewItems:
+- w.ween
+- f.ween_X
+- w.hon
+- w.hunak
+- w.hammam
+- w.areeb
+- w.baaeed
+exercises:
+- kind: intro_card
+  item: g.al_article
+- kind: intro_card
+  item: w.bank
+- kind: intro_card
+  item: w.soo
+- kind: intro_card
+  item: w.mahatta
+- kind: intro_card
+  item: w.matam
+- kind: intro_card
+  item: c.ween_elhammam
+- kind: tip_card
+  titleHe: ال — ה' הידיעה
+  bodyHe: 'ال פירושה "ה". בכתב היא תמיד נראית אותו דבר, אבל בדיבור הלמ"ד נבלעת לפני אותיות כמו ס, ש, צ, ד, ת, ר, נ: السوق נשמע אִסּוּא ולא "אלסוק". לפני אותיות אחרות, כמו ב ו-מ, שומעים "אִל": אִלְבַּנְכּ.'
+  examples:
+  - ar: السوق
+    heTranslit: אִסּוּא
+  - ar: البنك
+    heTranslit: אִלְבַּנְכּ
+- kind: listen_select
+  prompt: w.bank
+  options:
+  - בנק
+  - שוק
+  - תחנה
+  - מסעדה
+  answer: 0
+- kind: tile_build
+  promptHe: איפה הבנק?
+  answer:
+    ar: وين البنك؟
+    heTranslit: וֵין אִלְבַּנְכּ?
+  distractors:
+  - السوق
+  - هناك
+  - قريب
+  explainHe: 'שואלים وين ואז שם עם ال: البنك, לא "بنك". "הבנק" הוא ידוע, ולכן צריך ال.'
+- kind: listen_select
+  prompt: w.matam
+  options:
+  - מסעדה
+  - בנק
+  - שוק
+  - תחנה
+  answer: 0
+- kind: tile_build
+  promptHe: השוק שם
+  answer:
+    ar: السوق هناك
+    heTranslit: אִסּוּא הֻנַאכּ
+  distractors:
+  - البنك
+  - هون
+  - وين
+  explainHe: 'ال+سوق נשמע אִסּוּא — הלמ"ד נבלעת בס'' ונשמעת כמו ס כפולה.'
+- kind: speak
+  target:
+    ar: وين الحمّام؟
+    heTranslit: וֵין אִלְחַמַּאם?
+  promptHe: 'שאלו: איפה השירותים?'
+- kind: type_translit
+  prompt:
+    ar: سوق
+    heTranslit: סוּא
+  answers:
+  - סוא
+  - סוּא
+  explainHe: 'ה-ق ב-سوق נהגית כעצירה בגרון (א), כמו בכל הערבית הפלסטינית העירונית: סוּא, לא "סוּק".'
+- kind: tile_build
+  promptHe: איפה התחנה?
+  answer:
+    ar: وين المحطّة؟
+    heTranslit: וֵין אִלְמַחַטַּה?
+  distractors:
+  - المطعم
+  - هون
+  - بعيد
+- kind: speak
+  target:
+    ar: وين المطعم؟
+    heTranslit: וֵין אִלְמַטְעַם?
+  promptHe: 'שאלו: איפה המסעדה?'
+- kind: tile_build
+  promptHe: איפה השירותים?
+  answer:
+    ar: وين الحمّام؟
+    heTranslit: וֵין אִלְחַמַּאם?
+  distractors:
+  - البنك
+  - هناك
+  - قريب

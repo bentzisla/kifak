@@ -1,0 +1,107 @@
+id: u05.l3
+type: listening
+newItems:
+- w.saydaliyye
+- w.shari3
+- w.bayt
+- w.yimeen
+- w.shmaal
+- w.dughri
+- w.baadeen
+reviewItems:
+- w.ween
+- f.ween_X
+- w.hon
+- w.hunak
+- w.bank
+- w.soo
+- w.matam
+- w.mahatta
+- c.ween_elhammam
+exercises:
+- kind: intro_card
+  item: w.saydaliyye
+- kind: intro_card
+  item: w.shari3
+- kind: intro_card
+  item: w.bayt
+- kind: intro_card
+  item: w.yimeen
+- kind: intro_card
+  item: w.shmaal
+- kind: intro_card
+  item: w.dughri
+- kind: intro_card
+  item: w.baadeen
+- kind: tip_card
+  titleHe: دغري — כמו "דוגרי"
+  bodyHe: 'המילה دغري ("ישר") הגיעה מטורקית, בדיוק כמו "דוגרי" בעברית — אז יש לך כבר מילה מוכרת. בהוראות כיוון אומרים دغري, ואז وبعدين ("ואז") ו-يمين או شمال. בדיבור לא אומרים يسار — זו צורה ספרותית.'
+  examples:
+  - ar: دغري
+    heTranslit: דְּע'רִי
+  - ar: شمال
+    heTranslit: שְמַאל
+- kind: listen_select
+  prompt: w.saydaliyye
+  options:
+  - בית מרקחת
+  - בנק
+  - בית
+  - רחוב
+  answer: 0
+- kind: listen_select
+  prompt: w.yimeen
+  options:
+  - ימין
+  - שמאל
+  - ישר
+  - אחר כך
+  answer: 0
+  explainHe: 'يمين = "ימין / ימינה": אותה מילה גם כשהולכים ימינה. לא צריך צורה נפרדת.'
+- kind: listen_select
+  prompt: w.dughri
+  options:
+  - ישר
+  - ימין
+  - שמאל
+  - אחר כך
+  answer: 0
+- kind: tile_build
+  promptHe: איפה בית המרקחת?
+  answer:
+    ar: وين الصيدلية؟
+    heTranslit: וֵין אִצַּיְדַלִיֶּה?
+  distractors:
+  - الشارع
+  - يمين
+  - هون
+  explainHe: 'ال+صيدلية נשמע אִצַּיְדַלִיֶּה — ה-ל נבלעת ב-צ, אבל בכתב תמיד כותבים ال.'
+- kind: tile_build
+  promptHe: ישר, ואחר כך ימינה
+  answer:
+    ar: دغري، وبعدين يمين
+    heTranslit: דְּע'רִי, וּבַּעְדֵין יַמִין
+  distractors:
+  - شمال
+  - هناك
+  - البيت
+  explainHe: 'وبعدين = و ("ו") + بعدين ("אחר כך"): שני חלקים שנשמעים כמילה אחת.'
+- kind: tile_build
+  promptHe: הבית שם, שמאלה
+  answer:
+    ar: البيت هناك، شمال
+    heTranslit: אִלְבֵּית הֻנַאכּ, שְמַאל
+  distractors:
+  - يمين
+  - الشارع
+  - دغري
+- kind: speak_respond
+  questionAudio:
+    ar: وين الصيدلية؟
+    heTranslit: וֵין אִצַּיְדַלִיֶּה?
+  expected:
+  - ar: دغري، وبعدين يمين
+    heTranslit: דְּע'רִי, וּבַּעְדֵין יַמִין
+  - ar: دغري، وبعدين شمال
+    heTranslit: דְּע'רִי, וּבַּעְדֵין שְמַאל
+  promptHe: 'עובר אורח שואל איפה בית המרקחת. הסבירו לו: ישר ואז ימינה.'

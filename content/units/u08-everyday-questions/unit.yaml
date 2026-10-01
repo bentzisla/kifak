@@ -1,0 +1,138 @@
+# TODO(native): "ولا شي" as a reply to شو الأخبار؟ (culture card) — confirm it is common (spec §11 q8).
+# TODO(native): Checkpoint — "مع مين بدِّك قهوة؟" / "كيف كريم؟" / "إيمتى بدِّك قهوة؟" (to Samira, feminine بدِّك): confirm natural word order.
+# TODO(native): Dialogue/checkpoint — the user's own lines use byGender (منيح/منيحة, إنتَ/إنتِ, بتعمل/بتعملي); Samira is always addressed in the feminine.
+# Note: the dialogue (L5) and checkpoint use هون / هاد / هاي / اسمو / اسمها / بعدين-type words from U05-U07 as plain text only; no lexicon references to them (those items belong to units written in parallel).
+id: u08
+section: 1
+titleHe: שאלות של כל יום
+goalHe: אחרי היחידה {תוכל|תוכלי} לשאול את שאלות היומיום — מה? מי? למה? מתי? איך? — ולהסביר כשלא הבנת, כך ש{תוכל|תוכלי} לנהל שיחת היכרות של דקה עם סמירה.
+canDoHe:
+- 'לשאול מה נשמע ולהבין את התשובה הקצרה: شو الأخبار؟ / شو في ما في؟'
+- 'להצביע על משהו בשוק או בבית קפה ולשאול מה זה ומי זה: شو هاد؟ / مين هاي؟'
+- 'לשאול "למה?" ו"מתי?" ולענות עם "כי": ليش لأ؟ · إيمتى بدّك قهوة؟ · لأنّو بدّي قهوة'
+- 'להציל שיחה כשלא הבנת: ما فهمت · شو يعني؟ · كيف بتقولي ___ بالعربي؟'
+- 'לנהל שיחת היכרות של דקה עם סמירה: ברכה, מאיפה, מה רוצים, ולשאול שאלה אחת מכל מילת שאלה'
+frames:
+- f.shu_X
+- f.leesh_X
+newItems:
+- w.shu
+- f.shu_X
+- c.shu_hada
+- w.meen
+- c.meen_hada
+- c.shu_bta3mal
+- c.shu_elakhbar
+- w.leesh
+- f.leesh_X
+- c.leesh_la
+- c.laannu
+- w.hek
+- c.shu_fi_ma_fi
+- w.emta
+- w.hallaq
+- w.keef
+- c.maa_meen
+- w.yaani
+- g.question_order
+- c.shu_yaani
+- c.ma_fhimt
+- c.keef_btool
+grammarTip:
+  titleHe: מילת השאלה פותחת
+  bodyHe: 'במשפט שאלה, מילת השאלה באה ראשונה והשאר נשאר כמו בהצהרה: شو بتعمل؟ · ليش لأ؟ · كيف كريم؟. בלי "האם" ובלי היפוך סדר. בשאלת "כן או לא" רק הטון עולה.'
+  examples:
+  - ar: شو بتعمل؟ / شو بتعملي؟
+    heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+  - ar: ليش لأ؟
+    heTranslit: לֵיש לַאא?
+  - ar: إيمتى بدِّك قهوة؟
+    heTranslit: אֵימְתַא בִּדַּכּ אַהְוֶה?
+cultureCards:
+- titleHe: '"שו אלאח''בר?" — שאלה שמצפה לתשובה קצרה'
+  bodyHe: 'כמו "מה נשמע" בעברית: מצפים לתשובה קצרה (تمام, الحمد لله) ולא לסיפור. בין חברים אומרים גם شو في ما في؟. אפשר גם לענות "ولا شي" (כלום מיוחד).'
+- titleHe: 'מה שלמדתם בבית הספר הוא לא מה שאומרים ברחוב'
+  bodyHe: 'בבית הספר למדו אתכם את מילות השאלה הספרותיות: מָאזָא, לִמָאזָא, מָתָא. בדיבור אף אחד לא משתמש בהן. מי שיגיד אותן יובן, אבל ישמע כמו קריין חדשות. ברחוב אומרים שוּ, לֵיש, אֵימְתַא.'
+lessons:
+- l1
+- l2
+- l3
+- l4
+- l5
+checkpoint:
+  promptHe: 'פגשתם את סמירה בבית קפה. ברכו אותה ושאלו מה נשמע, ספרו מאיפה אתם, ושאלו אותה שאלה אחת מכל מילת שאלה: מה, מי, איך, מתי, למה.'
+  turns:
+  - speaker: user
+    text:
+      ar: مرحبا يا سميرة! شو الأخبار؟
+      heTranslit: מַרְחַבַּא יַא סַמִירַה! שוּ אִלְאַח'ְבַּאר?
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: الحمد لله! وإنتَ؟ / الحمد لله! وإنتِ؟
+      heTranslit: אִלְחַמְדִלְלַה! וּאִנְתַ? / אִלְחַמְדִלְלַה! וּאִנְתִ?
+      byGender:
+        m:
+          ar: الحمد لله! وإنتَ؟
+          heTranslit: אִלְחַמְדִלְלַה! וּאִנְתַ?
+        f:
+          ar: الحمد لله! وإنتِ؟
+          heTranslit: אִלְחַמְדִלְלַה! וּאִנְתִ?
+  - speaker: user
+    text:
+      ar: منيح، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟ / منيحة، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟
+      heTranslit: מְנִיח, אִלְחַמְדִלְלַה. אַנַא מִן חֵיפַא. מִן וֵין אִנְתִ יַא סַמִירַה? / מְנִיחַה, אִלְחַמְדִלְלַה. אַנַא מִן חֵיפַא. מִן וֵין אִנְתִ יַא סַמִירַה?
+      byGender:
+        m:
+          ar: منيح، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟
+          heTranslit: מְנִיח, אִלְחַמְדִלְלַה. אַנַא מִן חֵיפַא. מִן וֵין אִנְתִ יַא סַמִירַה?
+        f:
+          ar: منيحة، الحمد لله. أنا من حيفا. من وين إنتِ يا سميرة؟
+          heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה. אַנַא מִן חֵיפַא. מִן וֵין אִנְתִ יַא סַמִירַה?
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: أنا من الناصرة. بدّي قهوة.
+      heTranslit: אַנַא מִן אִנַּאצְרַה. בִּדִּי אַהְוֶה.
+  - speaker: user
+    text:
+      ar: مع مين بدِّك قهوة؟
+      heTranslit: מַע מִין בִּדִּכּ אַהְוֶה?
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: مع كريم!
+      heTranslit: מַע כַּרִים!
+  - speaker: user
+    text:
+      ar: كيف كريم؟
+      heTranslit: כִּיף כַּרִים?
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: كريم منيح.
+      heTranslit: כַּרִים מְנִיח.
+  - speaker: user
+    text:
+      ar: إيمتى بدِّك قهوة؟
+      heTranslit: אֵימְתַא בִּדִּכּ אַהְוֶה?
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: هلّق!
+      heTranslit: הַלַּא!
+  - speaker: user
+    text:
+      ar: ليش هلّق؟
+      heTranslit: לֵיש הַלַּא?
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: لأنّو ما عندي وقت.
+      heTranslit: לַאַנּוּ מַא עִנְדִי וַאְת.
+  rubricHe:
+  - ברכה ושאלה "מה נשמע": مرحبا، شو الأخبار؟
+  - תשובה על עצמך (منيح / منيحة) ואמירה מאיפה {אתה|את}
+  - שאלה אחת לפחות מכל מילת שאלה: شو, مين (مع مين), كيف, إيمتى, ليش
+  - מילת השאלה פותחת את המשפט, בלי "האם"
+  - אם לא הבנת - ما فهمت או شو يعني؟
