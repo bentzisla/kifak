@@ -8,7 +8,9 @@
     "test": "pnpm -r --if-present test",
     "validate-content": "node tools/validate-content/index.mjs content",
     "build-content": "pnpm --filter build-packs build",
-    "check": "pnpm validate-content && pnpm build-content && pnpm typecheck && pnpm test"
+    "check": "pnpm validate-content && pnpm build-content && pnpm typecheck && pnpm test",
+    "tts:manifest": "node --experimental-strip-types --no-warnings tools/tts-azure/manifest.mjs",
+    "tts:generate": "node tools/tts-azure/generate.mjs"
   },
   "devDependencies": {
     "typescript": "~5.9.0",
