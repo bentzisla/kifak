@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useAppStore } from '@/data';
 
-import { peekEngine, resolveEngine, type Engine } from './engine';
+import { markUnsupported, peekEngine, resolveEngine, type Engine } from './engine';
 
 export type SpeechState = 'idle' | 'listening' | 'processing' | 'result' | 'error';
 
@@ -117,8 +117,13 @@ export function useSpeechCheck(): SpeechCheck {
       module.addListener('speechend', () => {
         if (stateRef.current === 'listening') stop();
       }),
-      module.addListener('error', () => {
+      module.addListener('error', (e) => {
         if (aborting.current) return;
+        console.warn(`[speech] recognizer error: ${e.error} ${e.message}`);
+        if (e.error === 'language-not-supported') {
+          markUnsupported(`${e.error} ${e.message}`);
+          setEngine(null);
+        }
         if (stateRef.current === 'listening' || stateRef.current === 'processing') fail();
       }),
       module.addListener('end', () => {
@@ -157,6 +162,7 @@ export function useSpeechCheck(): SpeechCheck {
             continuous: false,
             maxAlternatives: 5,
             requiresOnDeviceRecognition: e.onDevice,
+            androidRecognitionServicePackage: e.service,
             contextualStrings: expected,
           });
           timers.current.max = setTimeout(stop, MAX_LISTEN_MS);
@@ -193,7 +199,7 @@ export function useSpeechCheck(): SpeechCheck {
   );
 
   return {
-    available: enabled && !!engine,
+    available: enabled && !!engine && !engine.needsDownload,
     ready: !enabled || engine !== undefined,
     start,
     stop,

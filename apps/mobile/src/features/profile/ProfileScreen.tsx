@@ -3,9 +3,10 @@ import { useEffect, useState } from 'react';
 import { Platform, TextInput, View } from 'react-native';
 
 import { useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
-import { AppText, Card, Screen, useTheme } from '@/ui';
+import { AppText, Button, Card, Screen, useTheme } from '@/ui';
 
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
+import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
 import { ResetProgress } from './ResetProgress';
@@ -62,6 +63,20 @@ const SCALES: ArabicScale[] = [1, 1.15, 1.3];
 const SCALE_LABELS: Record<ArabicScale, string> = { 1: 'רגיל', 1.15: 'גדול', 1.3: 'גדול מאוד' };
 const REMINDER_TIMES = ['08:00', '13:00', '18:00', '20:00', '22:00'];
 
+/** The device speech recognizer's status, probed once per app session. */
+function useSpeechStatus(enabled: boolean): SpeechStatus | undefined {
+  const [status, setStatus] = useState(getSpeechStatus);
+  useEffect(() => {
+    if (!enabled || Platform.OS === 'web') return;
+    let live = true;
+    void resolveEngine().then(() => live && setStatus(getSpeechStatus()));
+    return () => {
+      live = false;
+    };
+  }, [enabled]);
+  return status;
+}
+
 export function ProfileScreen() {
   const prefs = useAppStore((s) => s.prefs);
   const updatePrefs = useAppStore((s) => s.updatePrefs);
@@ -70,6 +85,8 @@ export function ProfileScreen() {
   const todayXp = useAppStore((s) => s.todayXp);
   const totalXp = useAppStore((s) => s.totalXp);
   const [reminderDenied, setReminderDenied] = useState(false);
+  const speechStatus = useSpeechStatus(prefs.speechCheck);
+  const [downloadNote, setDownloadNote] = useState<string | undefined>();
   const toggleReminder = async (on: boolean) => {
     if (on) {
       let ok = false;
@@ -154,6 +171,25 @@ export function ProfileScreen() {
             value={prefs.speechCheck}
             onChange={(v) => void updatePrefs({ speechCheck: v })}
           />
+          {prefs.speechCheck && Platform.OS !== 'web' && (
+            <AppText testID="speech-status" variant="heSmall" color={speechStatus?.ok ? 'success' : 'textSecondary'}>
+              {speechStatus ? `מצב: ${speechStatus.label}` : 'בודקים את זיהוי הדיבור…'}
+            </AppText>
+          )}
+          {prefs.speechCheck && speechStatus?.canDownload && (
+            <Button
+              title={downloadNote ?? 'הורדת ערבית לזיהוי דיבור'}
+              size="sm"
+              variant="secondary"
+              testID="speech-download"
+              disabled={!!downloadNote}
+              onPress={() =>
+                void downloadArabicModel().then((r) =>
+                  setDownloadNote(r.startsWith('error') ? 'ההורדה לא הצליחה' : 'ההורדה התחילה. פתחו את האפליקציה מחדש בסיום.'),
+                )
+              }
+            />
+          )}
           <Divider />
           <SegmentedRow<ThemePref>
             title="מצב תצוגה"
