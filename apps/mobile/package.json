@@ -5,6 +5,8 @@
   "dependencies": {
     "@app/content-schema": "workspace:*",
     "@app/core": "workspace:*",
+    "@expo-google-fonts/noto-naskh-arabic": "^0.4.5",
+    "@expo-google-fonts/rubik": "^0.4.2",
     "drizzle-orm": "^0.45.3",
     "expo": "~57.0.26",
     "expo-audio": "~57.0.5",
@@ -15,6 +17,7 @@
     "expo-linking": "~57.0.11",
     "expo-localization": "~57.0.2",
     "expo-router": "~57.0.24",
+    "expo-speech": "~57.0.3",
     "expo-splash-screen": "~57.0.9",
     "expo-sqlite": "~57.0.3",
     "expo-status-bar": "~57.0.1",
