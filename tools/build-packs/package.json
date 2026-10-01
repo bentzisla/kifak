@@ -1,0 +1,13 @@
+{
+  "name": "build-packs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsx src/index.ts ../../content ../../generated/content",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": { "@app/content-schema": "workspace:*", "yaml": "^2.8.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "tsx": "^4.20.0", "typescript": "~5.9.0", "vitest": "^4.0.0" }
+}

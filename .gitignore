@@ -29,3 +29,6 @@ desktop.ini
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Compiled content (pnpm build-content)
+generated/

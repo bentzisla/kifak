@@ -1,0 +1,440 @@
+import type { ArText, Exercise, Gender, ItemId, LexiconItem } from '@app/content-schema';
+import {
+  matchHeTiles,
+  matchTiles,
+  matchTyped,
+  normalizeArabic,
+  scoreSpeech,
+  type DiffSegment,
+  type InputMode,
+  type Verdict,
+} from '../answer-match';
+
+/**
+ * Pure answer checking, one rule set per exercise kind (docs/screens/lesson-player.md §3,
+ * docs/05-content-schema.md "Answer-matching rules", ADR 0003).
+ */
+
+export type { Verdict, InputMode };
+
+export interface AnswerContext {
+  /** Gender of the person the learner addresses (user_prefs.genderForAddress). */
+  addressGender: Gender;
+  lexicon: Record<string, LexiconItem>;
+}
+
+/** What the UI submits. Which variants are valid depends on the exercise kind. */
+export type SimpleAnswer =
+  /** listen_select, read_select, translate_select, fill_gap, what_would_you_say, dialogue `select` line. */
+  | { kind: 'choice'; index: number }
+  /** tile_build, tile_build_he, dialogue `tile_build` line: tiles in the order the learner placed them. */
+  | { kind: 'tiles'; tiles: string[] }
+  /** type_ar / listen_type (either mode) and type_translit (mode is forced to 'translit'). */
+  | { kind: 'typed'; text: string; mode: InputMode }
+  /** speak, speak_respond, dialogue `speak` line: STT transcript scored per docs/02 §5. */
+  | { kind: 'stt'; transcript: string }
+  /** speak, speak_respond, dialogue `speak` line: "I said it right" (ok) or a self-assessed miss. */
+  | { kind: 'self'; ok: boolean }
+  /** "Don't know" button (type_*, tiles, selects): wrong, no extra penalty. */
+  | { kind: 'dont_know' };
+
+export type Answer =
+  | SimpleAnswer
+  /**
+   * match_pairs completion. `mistakes` = number of wrong pairings made; any mistake makes the exercise
+   * imperfect (verdict 'wrong', but it is NOT re-queued since every pair was eventually matched).
+   * `missedPairs` (optional, indices into `pairs`) lets item grading blame only the pairs that were missed.
+   */
+  | { kind: 'pairs'; mistakes: number; missedPairs?: number[] }
+  /**
+   * dialogue: the WHOLE dialogue is one exercise. `lines` holds one SimpleAnswer per user line that has a
+   * `userTask`, in dialogue order (character lines and user lines without userTask take no answer).
+   * Verdict: wrong if any user line is wrong, else almost if any is almost, else correct.
+   * Per-line results are returned in `CheckResult.lines`.
+   */
+  | { kind: 'dialogue'; lines: SimpleAnswer[] };
+
+export interface CheckResult {
+  verdict: Verdict;
+  correctAnswer: ArText | string;
+  diff?: DiffSegment[];
+  /** dialogue only: one result per user task line. */
+  lines?: CheckResult[];
+}
+
+export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' }>;
+
+export function isGraded(exercise: Exercise): exercise is GradedExercise {
+  return exercise.kind !== 'intro_card' && exercise.kind !== 'grammar_tip';
+}
+
+/** ArText for one addressee gender (`byGender[g]` wins when present). The result has no `byGender`. */
+export function resolveGender(text: ArText, g: Gender): ArText {
+  const { byGender, ...base } = text;
+  const variant = byGender?.[g];
+  return variant ? { ...base, ...variant } : base;
+}
+
+/** The base text plus every gender variant (used to find lexicon items / tested items). */
+export function allForms(text: ArText): ArText[] {
+  const { byGender, ...base } = text;
+  return byGender ? [base, resolveGender(text, 'm'), resolveGender(text, 'f')] : [base];
+}
+
+// ---- lexicon lookup --------------------------------------------------------------------------
+
+/** Lexicon items having a form (base, or either gender variant) whose normalized Arabic equals `ar`. */
+function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { item: LexiconItem; form: ArText }[] {
+  const target = normalizeArabic(ar);
+  const out: { item: LexiconItem; form: ArText }[] = [];
+  for (const item of Object.values(lexicon)) {
+    for (const form of allForms(item.text)) {
+      if (normalizeArabic(form.ar) === target) {
+        out.push({ item, form });
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+const indexCache = new WeakMap<object, Map<string, ItemId[]>>();
+
+/** normalized Arabic form -> item ids (cached per lexicon object). */
+function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[]> {
+  let idx = indexCache.get(lexicon);
+  if (!idx) {
+    idx = new Map();
+    for (const item of Object.values(lexicon)) {
+      for (const form of allForms(item.text)) {
+        const key = normalizeArabic(form.ar);
+        const ids = idx.get(key) ?? [];
+        if (!ids.includes(item.id)) ids.push(item.id);
+        idx.set(key, ids);
+      }
+    }
+    indexCache.set(lexicon, idx);
+  }
+  return idx;
+}
+
+/** Item ids whose text.ar / byGender ar equals one of the given Arabic strings (best-effort). */
+export function itemsForArabic(texts: readonly string[], lexicon: Record<string, LexiconItem>): ItemId[] {
+  const idx = lexiconIndex(lexicon);
+  const out: ItemId[] = [];
+  for (const t of texts) for (const id of idx.get(normalizeArabic(t)) ?? []) if (!out.includes(id)) out.push(id);
+  return out;
+}
+
+// ---- tested items ------------------------------------------------------------------------------
+
+/**
+ * Items an exercise tests (best-effort, used for per-item FSRS grading):
+ * `intro_card.item`; ItemId prompts (listen_select.prompt, listen_type.audio); and lexicon items whose
+ * `text.ar` or `byGender` ar equals an Arabic text in the exercise (the answer / prompt / target texts).
+ * Sentences that are not lexicon items, or frames with blanks, simply yield no item.
+ * For `dialogue`, returns the union over user lines; use `testedItemsOfDialogueLine` for one line.
+ * For `match_pairs`, returns the union; use `testedItemsOfPair` for one pair.
+ */
+export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconItem>): ItemId[] {
+  const ids: ItemId[] = [];
+  const add = (xs: readonly ItemId[]) => xs.forEach((x) => ids.includes(x) || ids.push(x));
+  const ar = (...ts: ArText[]) => add(itemsForArabic(ts.flatMap((t) => allForms(t).map((f) => f.ar)), lexicon));
+  const strs = (ss: readonly string[]) => add(itemsForArabic(ss, lexicon));
+  switch (exercise.kind) {
+    case 'intro_card':
+      add([exercise.item]);
+      break;
+    case 'grammar_tip':
+      break;
+    case 'listen_select':
+      typeof exercise.prompt === 'string' ? add([exercise.prompt]) : ar(exercise.prompt);
+      break;
+    case 'read_select':
+      ar(exercise.prompt);
+      break;
+    case 'translate_select': {
+      const o = exercise.options[exercise.answer];
+      if (o) ar(o);
+      break;
+    }
+    case 'tile_build':
+      ar(exercise.answer);
+      break;
+    case 'tile_build_he':
+      ar(exercise.prompt);
+      break;
+    case 'type_ar':
+      strs([...exercise.answers, ...(exercise.answersByGender?.m ?? []), ...(exercise.answersByGender?.f ?? [])]);
+      break;
+    case 'type_translit':
+      ar(exercise.prompt);
+      break;
+    case 'listen_type':
+      typeof exercise.audio === 'string' ? add([exercise.audio]) : ar(exercise.audio);
+      strs(exercise.answers);
+      break;
+    case 'match_pairs':
+      exercise.pairs.forEach((p) => ar(p.ar));
+      break;
+    case 'fill_gap': {
+      ar(exercise.sentence);
+      const o = exercise.options[exercise.answer];
+      if (o) strs([o]);
+      break;
+    }
+    case 'speak':
+      ar(exercise.target);
+      break;
+    case 'speak_respond':
+      ar(...exercise.expected);
+      break;
+    case 'what_would_you_say': {
+      const o = exercise.options[exercise.answer];
+      if (o) ar(o);
+      break;
+    }
+    case 'dialogue':
+      exercise.lines.filter(isUserTaskLine).forEach((l) => add(testedItemsOfDialogueLine(l, lexicon)));
+      break;
+  }
+  return ids;
+}
+
+type Line = Extract<Exercise, { kind: 'dialogue' }>['lines'][number];
+
+export function isUserTaskLine(l: Line): boolean {
+  return l.speaker === 'user' && l.userTask !== undefined;
+}
+
+export function testedItemsOfDialogueLine(line: Line, lexicon: Record<string, LexiconItem>): ItemId[] {
+  return itemsForArabic(allForms(line.text).map((f) => f.ar), lexicon);
+}
+
+export function testedItemsOfPair(
+  pair: Extract<Exercise, { kind: 'match_pairs' }>['pairs'][number],
+  lexicon: Record<string, LexiconItem>,
+): ItemId[] {
+  return itemsForArabic(allForms(pair.ar).map((f) => f.ar), lexicon);
+}
+
+// ---- checking ----------------------------------------------------------------------------------
+
+function wrong(correctAnswer: ArText | string): CheckResult {
+  return { verdict: 'wrong', correctAnswer };
+}
+
+function choice(index: number, answer: number, correctAnswer: ArText | string): CheckResult {
+  return { verdict: index === answer ? 'correct' : 'wrong', correctAnswer };
+}
+
+function need<T extends Answer['kind']>(a: Answer, ...kinds: T[]): Extract<Answer, { kind: T }> {
+  if ((kinds as string[]).includes(a.kind)) return a as Extract<Answer, { kind: T }>;
+  throw new Error(`Unexpected answer kind "${a.kind}", expected ${kinds.join(' | ')}`);
+}
+
+function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
+  const texts = expected.map((e) => resolveGender(e, g));
+  const correctAnswer = texts[0]!;
+  const s = need(a, 'stt', 'self', 'dont_know');
+  if (s.kind === 'dont_know') return wrong(correctAnswer);
+  if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
+  // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
+  // learner can still accept with "I said it right" (a 'self' answer).
+  const { verdict } = scoreSpeech(s.transcript, texts.map((t) => t.ar));
+  return { verdict: verdict === 'correct' ? 'correct' : 'wrong', correctAnswer };
+}
+
+function typed(
+  text: string,
+  mode: InputMode,
+  arCandidates: string[],
+  translitCandidates: string[],
+  correctAnswer: ArText | string,
+): CheckResult {
+  const r = matchTyped(text, mode === 'ar' ? arCandidates : translitCandidates, mode);
+  return r.diff ? { verdict: r.verdict, correctAnswer, diff: r.diff } : { verdict: r.verdict, correctAnswer };
+}
+
+/** Arabic answers + acceptedVariants of lexicon items matching an answer; plus heTranslit candidates. */
+function arabicAndTranslit(answers: string[], ctx: AnswerContext) {
+  const variants: string[] = [];
+  const translits: string[] = [];
+  let lexText: ArText | undefined;
+  for (const answer of answers) {
+    for (const { item, form } of lexiconFormsFor(answer, ctx.lexicon)) {
+      variants.push(...(item.acceptedVariants ?? []));
+      translits.push(form.heTranslit);
+      lexText ??= resolveGender(item.text, ctx.addressGender);
+    }
+  }
+  return { variants, translits, lexText };
+}
+
+function checkTyping(
+  answers: string[],
+  answersTranslit: string[] | undefined,
+  a: Answer,
+  ctx: AnswerContext,
+): CheckResult {
+  const lex = arabicAndTranslit(answers, ctx);
+  const arCandidates = [...answers, ...lex.variants];
+  const translitCandidates = answersTranslit ?? lex.translits;
+  const first = answers[0] ?? '';
+  const t = need(a, 'typed', 'dont_know');
+  if (t.kind === 'dont_know') return wrong(lex.lexText && normalizeArabic(lex.lexText.ar) === normalizeArabic(first) ? lex.lexText : first);
+  const correctAnswer: ArText | string =
+    t.mode === 'ar' ? first : (translitCandidates[0] ?? first);
+  return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer);
+}
+
+function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): CheckResult {
+  const g = ctx.addressGender;
+  const text = resolveGender(line.text, g);
+  switch (line.userTask) {
+    case 'select': {
+      const o = line.options?.[line.answer ?? -1];
+      const correct = o ? resolveGender(o, g) : text;
+      return a.kind === 'dont_know' ? wrong(correct) : choice(need(a, 'choice').index, line.answer ?? -1, correct);
+    }
+    case 'tile_build':
+      if (a.kind === 'dont_know') return wrong(text);
+      return { verdict: matchTiles(need(a, 'tiles').tiles, text.ar), correctAnswer: text };
+    default:
+      return speech(a, [line.text], g);
+  }
+}
+
+/** Grade one answer. Throws for intro_card / grammar_tip (not graded) or a mismatched answer kind. */
+export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerContext): CheckResult {
+  const g = ctx.addressGender;
+  switch (exercise.kind) {
+    case 'intro_card':
+    case 'grammar_tip':
+      throw new Error(`${exercise.kind} is not graded`);
+    case 'listen_select':
+    case 'read_select': {
+      const correct = exercise.options[exercise.answer] ?? '';
+      if (answer.kind === 'dont_know') return wrong(correct);
+      return choice(need(answer, 'choice').index, exercise.answer, correct);
+    }
+    case 'translate_select':
+    case 'what_would_you_say': {
+      const o = exercise.options[exercise.answer];
+      const correct = o ? resolveGender(o, g) : '';
+      if (answer.kind === 'dont_know') return wrong(correct);
+      return choice(need(answer, 'choice').index, exercise.answer, correct);
+    }
+    case 'fill_gap': {
+      const correct = exercise.options[exercise.answer] ?? '';
+      if (answer.kind === 'dont_know') return wrong(correct);
+      return choice(need(answer, 'choice').index, exercise.answer, correct);
+    }
+    case 'tile_build': {
+      const target = resolveGender(exercise.answer, g);
+      if (answer.kind === 'dont_know') return wrong(target);
+      return { verdict: matchTiles(need(answer, 'tiles').tiles, target.ar), correctAnswer: target };
+    }
+    case 'tile_build_he': {
+      if (answer.kind === 'dont_know') return wrong(exercise.answerHe);
+      return {
+        verdict: matchHeTiles(need(answer, 'tiles').tiles, exercise.answerHe),
+        correctAnswer: exercise.answerHe,
+      };
+    }
+    case 'type_ar':
+      return checkTyping(
+        exercise.answersByGender?.[g] ?? exercise.answers,
+        exercise.answersTranslit,
+        answer,
+        ctx,
+      );
+    case 'listen_type':
+      return checkTyping(exercise.answers, exercise.answersTranslit, answer, ctx);
+    case 'type_translit': {
+      // The task is transliteration, so the mode is always 'translit'. The gender-resolved prompt's own
+      // heTranslit is also accepted (the prompt shows that form even when `answers` lists the other one).
+      const prompt = resolveGender(exercise.prompt, g);
+      const candidates = [...exercise.answers, prompt.heTranslit];
+      const first = exercise.answers[0] ?? prompt.heTranslit;
+      if (answer.kind === 'dont_know') return wrong(first);
+      const t = need(answer, 'typed');
+      return typed(t.text, 'translit', [], candidates, first);
+    }
+    case 'match_pairs': {
+      const a = need(answer, 'pairs', 'dont_know');
+      const correct = exercise.pairs.map((p) => `${resolveGender(p.ar, g).ar} = ${p.he}`).join('\n');
+      return { verdict: a.kind === 'pairs' && a.mistakes === 0 ? 'correct' : 'wrong', correctAnswer: correct };
+    }
+    case 'speak':
+      return speech(answer, [exercise.target], g);
+    case 'speak_respond':
+      return speech(answer, exercise.expected, g);
+    case 'dialogue': {
+      const d = need(answer, 'dialogue', 'dont_know');
+      const userLines = exercise.lines.filter(isUserTaskLine);
+      const lines = userLines.map((line, i) => {
+        const la: SimpleAnswer = d.kind === 'dialogue' ? (d.lines[i] ?? { kind: 'dont_know' }) : { kind: 'dont_know' };
+        return checkDialogueLine(line, la, ctx);
+      });
+      const verdict: Verdict = lines.some((l) => l.verdict === 'wrong')
+        ? 'wrong'
+        : lines.some((l) => l.verdict === 'almost')
+          ? 'almost'
+          : 'correct';
+      return {
+        verdict,
+        correctAnswer: userLines.map((l) => resolveGender(l.text, g).ar).join('\n'),
+        lines,
+      };
+    }
+  }
+}
+
+// ---- authored correct answers (tests, dev tools) -----------------------------------------------
+
+function simpleCorrectFor(line: Line, ctx: AnswerContext): SimpleAnswer {
+  const text = resolveGender(line.text, ctx.addressGender);
+  switch (line.userTask) {
+    case 'select':
+      return { kind: 'choice', index: line.answer ?? 0 };
+    case 'tile_build':
+      return { kind: 'tiles', tiles: text.ar.split(/\s+/) };
+    default:
+      return { kind: 'stt', transcript: text.ar };
+  }
+}
+
+/** The authored correct answer in the UI's input shape (Arabic mode for typing). Not for intro_card/grammar_tip. */
+export function correctAnswerFor(exercise: Exercise, ctx: AnswerContext): Answer {
+  const g = ctx.addressGender;
+  switch (exercise.kind) {
+    case 'intro_card':
+    case 'grammar_tip':
+      throw new Error(`${exercise.kind} is not graded`);
+    case 'listen_select':
+    case 'read_select':
+    case 'translate_select':
+    case 'fill_gap':
+    case 'what_would_you_say':
+      return { kind: 'choice', index: exercise.answer };
+    case 'tile_build':
+      return { kind: 'tiles', tiles: resolveGender(exercise.answer, g).ar.split(/\s+/) };
+    case 'tile_build_he':
+      return { kind: 'tiles', tiles: exercise.answerHe.split(/\s+/) };
+    case 'type_ar':
+      return { kind: 'typed', mode: 'ar', text: (exercise.answersByGender?.[g] ?? exercise.answers)[0] ?? '' };
+    case 'listen_type':
+      return { kind: 'typed', mode: 'ar', text: exercise.answers[0] ?? '' };
+    case 'type_translit':
+      return { kind: 'typed', mode: 'translit', text: exercise.answers[0] ?? '' };
+    case 'match_pairs':
+      return { kind: 'pairs', mistakes: 0 };
+    case 'speak':
+      return { kind: 'stt', transcript: resolveGender(exercise.target, g).ar };
+    case 'speak_respond':
+      return { kind: 'stt', transcript: resolveGender(exercise.expected[0]!, g).ar };
+    case 'dialogue':
+      return { kind: 'dialogue', lines: exercise.lines.filter(isUserTaskLine).map((l) => simpleCorrectFor(l, ctx)) };
+  }
+}
