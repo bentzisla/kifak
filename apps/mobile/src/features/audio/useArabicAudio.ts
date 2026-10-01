@@ -1,5 +1,5 @@
 import type { ArText } from '@app/content-schema';
-import { itemsForArabic, resolveGender } from '@app/core';
+import { itemsForArabic, phoneticArabicFromTranslit, resolveGender } from '@app/core';
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
@@ -14,13 +14,18 @@ export interface PlayOptions {
 }
 
 /** Resolve a target to `{ itemId?, text }` for the addressee gender. Unknown item ids resolve to undefined. */
-function resolveTarget(target: AudioTarget, gender: 'm' | 'f'): { itemId?: string; text: string } | undefined {
+function resolveTarget(
+  target: AudioTarget,
+  gender: 'm' | 'f',
+): { itemId?: string; text: string; heTranslit?: string } | undefined {
   if (typeof target === 'string') {
     const item = lexicon[target];
-    return item ? { itemId: target, text: resolveGender(item.text, gender).ar } : undefined;
+    if (!item) return undefined;
+    const r = resolveGender(item.text, gender);
+    return { itemId: target, text: r.ar, heTranslit: r.heTranslit };
   }
-  const text = resolveGender(target, gender).ar;
-  return { itemId: itemsForArabic([text], lexicon)[0], text };
+  const r = resolveGender(target, gender);
+  return { itemId: itemsForArabic([r.ar], lexicon)[0], text: r.ar, heTranslit: r.heTranslit };
 }
 
 /**
@@ -42,12 +47,16 @@ function stopSpeech(): void {
 function playClip(
   _itemId: string | undefined,
   text: string,
+  heTranslit: string | undefined,
   slow: boolean,
   hooks: { onStart: () => void; onEnd: () => void },
 ): void {
   stopSpeech();
   try {
-    Speech.speak(text, {
+    // STOPGAP until native recordings (ADR 0002 / 02-architecture audio row): the device voice reads Arabic script as
+    // MSA (maʿa as-salāmah, q, final -at). `heTranslit` encodes the dialect, so speak a phonetic respelling of it.
+    const spoken = heTranslit ? phoneticArabicFromTranslit(heTranslit) || text : text;
+    Speech.speak(spoken, {
       language: 'ar',
       rate: slow ? 0.5 : 1,
       onStart: hooks.onStart,
@@ -85,7 +94,7 @@ export function useArabicAudio() {
       const resolved = resolveTarget(target, gender);
       if (!resolved) return;
       const set = (v: boolean) => mounted.current && setPlaying(v);
-      playClip(resolved.itemId, resolved.text, opts?.slow ?? false, { onStart: () => set(true), onEnd: () => set(false) });
+      playClip(resolved.itemId, resolved.text, resolved.heTranslit, opts?.slow ?? false, { onStart: () => set(true), onEnd: () => set(false) });
     },
     [audioOn, gender],
   );

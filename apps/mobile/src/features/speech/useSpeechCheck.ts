@@ -1,0 +1,205 @@
+import { scoreSpeech, type SpeechResult } from '@app/core';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { useAppStore } from '@/data';
+
+import { peekEngine, resolveEngine, type Engine } from './engine';
+
+export type SpeechState = 'idle' | 'listening' | 'processing' | 'result' | 'error';
+
+/** 3 s without a final result (counted from the moment listening stops) is an error: silent fallback. */
+const RESULT_TIMEOUT_MS = 3000;
+/** Safety net, same as record & compare. */
+const MAX_LISTEN_MS = 8000;
+
+export interface SpeechCheck {
+  /** False on web, with prefs.speechCheck off, without a recognizer or without a supported Arabic locale. */
+  available: boolean;
+  /** False only while the (cached, once per app session) device probe is still running. */
+  ready: boolean;
+  start(expected: string[]): void;
+  stop(): void;
+  /** Back to idle (retry). */
+  reset(): void;
+  state: SpeechState;
+  transcript: string;
+  result?: SpeechResult;
+}
+
+/**
+ * Automatic speech check through the device recognizer (ADR 0004). Never throws: every failure ends in
+ * state 'error', and the caller falls back to record & compare.
+ */
+export function useSpeechCheck(): SpeechCheck {
+  const enabled = useAppStore((s) => s.prefs.speechCheck);
+  const [engine, setEngine] = useState<Engine | null | undefined>(() => peekEngine());
+  const [state, setState] = useState<SpeechState>('idle');
+  const [transcript, setTranscript] = useState('');
+  const [result, setResult] = useState<SpeechResult | undefined>();
+
+  const stateRef = useRef<SpeechState>('idle');
+  const expectedRef = useRef<string[]>([]);
+  const timers = useRef<{ max?: ReturnType<typeof setTimeout>; result?: ReturnType<typeof setTimeout> }>({});
+  const aborting = useRef(false);
+
+  const set = useCallback((s: SpeechState) => {
+    stateRef.current = s;
+    setState(s);
+  }, []);
+
+  const clearTimers = useCallback(() => {
+    clearTimeout(timers.current.max);
+    clearTimeout(timers.current.result);
+    timers.current = {};
+  }, []);
+
+  useEffect(() => {
+    if (!enabled || engine !== undefined) return;
+    let live = true;
+    void resolveEngine().then((e) => live && setEngine(e));
+    return () => {
+      live = false;
+    };
+  }, [enabled, engine]);
+
+  const abort = useCallback(() => {
+    aborting.current = true;
+    try {
+      engine?.module.abort();
+    } catch {
+      // ignore
+    }
+  }, [engine]);
+
+  const fail = useCallback(() => {
+    clearTimers();
+    if (stateRef.current === 'listening' || stateRef.current === 'processing') abort();
+    set('error');
+  }, [abort, clearTimers, set]);
+
+  const stop = useCallback(() => {
+    if (stateRef.current !== 'listening') return;
+    clearTimeout(timers.current.max);
+    set('processing');
+    try {
+      engine?.module.stop();
+    } catch {
+      fail();
+      return;
+    }
+    clearTimeout(timers.current.result);
+    timers.current.result = setTimeout(fail, RESULT_TIMEOUT_MS);
+  }, [engine, fail, set]);
+
+  // Native events.
+  useEffect(() => {
+    const module = engine?.module;
+    if (!module) return;
+    const subs = [
+      module.addListener('result', (e) => {
+        if (!e.isFinal || (stateRef.current !== 'listening' && stateRef.current !== 'processing')) return;
+        const heard = e.results.map((r) => r.transcript).filter((t) => t.trim().length > 0);
+        if (heard.length === 0) {
+          fail();
+          return;
+        }
+        clearTimers();
+        // Best of the alternatives (the recognizer's first guess is not always the closest to the sentence).
+        let best = { text: heard[0]!, scored: scoreSpeech(heard[0]!, expectedRef.current) };
+        for (const h of heard.slice(1)) {
+          const scored = scoreSpeech(h, expectedRef.current);
+          if (scored.score > best.scored.score) best = { text: h, scored };
+        }
+        setTranscript(best.text);
+        setResult(best.scored);
+        set('result');
+      }),
+      module.addListener('speechend', () => {
+        if (stateRef.current === 'listening') stop();
+      }),
+      module.addListener('error', () => {
+        if (aborting.current) return;
+        if (stateRef.current === 'listening' || stateRef.current === 'processing') fail();
+      }),
+      module.addListener('end', () => {
+        if (aborting.current) {
+          aborting.current = false;
+          return;
+        }
+        // Ended without a final result: nothing to score.
+        if (stateRef.current === 'listening' || stateRef.current === 'processing') fail();
+      }),
+    ];
+    return () => subs.forEach((s) => s.remove());
+  }, [engine, fail, stop, clearTimers, set]);
+
+  const start = useCallback(
+    (expected: string[]) => {
+      const e = engine;
+      if (!e || !enabled || (stateRef.current !== 'idle' && stateRef.current !== 'result' && stateRef.current !== 'error')) return;
+      expectedRef.current = expected;
+      setTranscript('');
+      setResult(undefined);
+      aborting.current = false;
+      set('listening');
+      void (async () => {
+        try {
+          const perm = await e.module.requestPermissionsAsync();
+          if (!perm.granted) {
+            fail();
+            return;
+          }
+          // The user may have cancelled while the permission dialog was up.
+          if (stateRef.current !== 'listening') return;
+          e.module.start({
+            lang: e.locale,
+            interimResults: false,
+            continuous: false,
+            maxAlternatives: 5,
+            requiresOnDeviceRecognition: e.onDevice,
+            contextualStrings: expected,
+          });
+          timers.current.max = setTimeout(stop, MAX_LISTEN_MS);
+        } catch {
+          fail();
+        }
+      })();
+    },
+    [engine, enabled, fail, set, stop],
+  );
+
+  const reset = useCallback(() => {
+    clearTimers();
+    if (stateRef.current === 'listening' || stateRef.current === 'processing') abort();
+    setTranscript('');
+    setResult(undefined);
+    set('idle');
+  }, [abort, clearTimers, set]);
+
+  // Leaving the exercise: stop listening, drop timers.
+  useEffect(
+    () => () => {
+      clearTimeout(timers.current.max);
+      clearTimeout(timers.current.result);
+      if (stateRef.current === 'listening' || stateRef.current === 'processing') {
+        try {
+          engine?.module.abort();
+        } catch {
+          // ignore
+        }
+      }
+    },
+    [engine],
+  );
+
+  return {
+    available: enabled && !!engine,
+    ready: !enabled || engine !== undefined,
+    start,
+    stop,
+    reset,
+    state,
+    transcript,
+    result,
+  };
+}

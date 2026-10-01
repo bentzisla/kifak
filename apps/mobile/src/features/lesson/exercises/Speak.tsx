@@ -11,7 +11,7 @@ import { SpeakFlow } from '../components/SpeakFlow';
 import { lexiconMeaning } from '../text';
 import type { ExerciseProps } from '../types';
 
-/** speak: read the target aloud (record & compare self-check; STT comes later). */
+/** speak: read the target aloud (device speech check, record & compare fallback). */
 export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak }: ExerciseProps<'speak'>) {
   const target = resolveGender(exercise.target, gender);
   const meaning = lexiconMeaning(target.ar);
@@ -27,7 +27,14 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
           </AppText>
         ) : null}
       </Card>
-      <SpeakFlow nativeAudio={exercise.target} disabled={disabled} onCantSpeak={onCantSpeak} onSelfOk={() => onAnswerChange({ kind: 'self', ok: true })} />
+      <SpeakFlow
+        nativeAudio={exercise.target}
+        expected={[target.ar]}
+        disabled={disabled}
+        onCantSpeak={onCantSpeak}
+        onSelfOk={() => onAnswerChange({ kind: 'self', ok: true })}
+        onStt={(transcript) => onAnswerChange({ kind: 'stt', transcript })}
+      />
     </View>
   );
 }
@@ -50,7 +57,14 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
         </AppText>
         <ArabicBlock text={expected} gender={gender} showTranslit={showTranslit} size="L" />
       </Card>
-      <SpeakFlow nativeAudio={expected} disabled={disabled} onCantSpeak={onCantSpeak} onSelfOk={() => onAnswerChange({ kind: 'self', ok: true })} />
+      <SpeakFlow
+        nativeAudio={expected}
+        expected={exercise.expected.map((e) => resolveGender(e, gender).ar)}
+        disabled={disabled}
+        onCantSpeak={onCantSpeak}
+        onSelfOk={() => onAnswerChange({ kind: 'self', ok: true })}
+        onStt={(transcript) => onAnswerChange({ kind: 'stt', transcript })}
+      />
     </View>
   );
 }

@@ -150,7 +150,7 @@ export function ProfileScreen() {
           <SwitchRow
             testID="settings-speech-check"
             title="בדיקת דיבור אוטומטית"
-            note="דורשת חיבור לאינטרנט. ההקלטה נשלחת לבדיקה ונמחקת מיד."
+            note="משתמשת בזיהוי הדיבור של הטלפון (ייתכן שצריך להוריד את חבילת השפה הערבית). אם לא עובד, אפשר לבדוק בעצמכם."
             value={prefs.speechCheck}
             onChange={(v) => void updatePrefs({ speechCheck: v })}
           />

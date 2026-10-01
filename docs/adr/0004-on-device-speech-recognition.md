@@ -1,0 +1,20 @@
+# ADR 0004 · Speech check uses the device's own recognizer first
+
+- Status: **accepted** (Ben, 2026-10-01)
+- Amends: [ADR 0003](0003-typing-speech-guided-path.md) §2 (the `stt-proxy` path). Everything else in 0003 still holds.
+
+## Decision
+The automatic speech check in `speak` / `speak_respond` (and dialogue speak lines) uses the **speech recognizer built into the device** (Android's system recognizer, iOS Speech framework) through `expo-speech-recognition`. There is no backend and no API key in v1.
+
+- Locale: try `ar-PS`, then other Levantine locales the device offers (`ar-JO`, `ar-LB`, `ar-SY`, `ar-IL`), then generic `ar`. On-device recognition is preferred when the device supports it; otherwise the system service decides (it may use the network).
+- Phrase hints: the expected sentence and its accepted variants, where the platform supports contextual strings.
+- Scoring is unchanged: the transcript goes through `scoreSpeech` in `packages/core` (02 §5), with no "almost" in speech.
+- Everything in ADR 0003 §2 that protects the learner still applies: "I said it right" always accepts, any failure (no recognizer, no Arabic model, permission denied, error, 3 s without a result) falls back silently to record & compare, and Settings → "Automatic speech check" turns it off.
+
+## Why
+It is free, needs no account, key or server, and works offline on many devices. Quality for Hebrew-accented Palestinian Arabic is unknown. Spike S1 now measures the device recognizer first.
+
+## Consequences
+- v1 has **no backend at all** again. `stt-proxy` and Google Cloud STT stay a later option, behind a new ADR, if the device recognizer proves too weak.
+- `expo-speech-recognition` is a native module, so the app needs a development or release build (not Expo Go). That is already how it is installed.
+- On Android the recognizer comes from the device (usually Google's speech services). If the Arabic language pack is missing, the check falls back to record & compare, and the app may suggest downloading it once.

@@ -3,3 +3,4 @@ export * from './progress';
 export * from './srs';
 export * from './engine';
 export * from './practice';
+export * from './tts/translitToArabic';

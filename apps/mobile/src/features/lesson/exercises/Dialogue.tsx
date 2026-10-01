@@ -173,7 +173,15 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCommit
   }
   if (line.userTask === 'tile_build') return <LineTiles line={line} gender={gender} showTranslit={showTranslit} disabled={disabled} onCommit={onCommit} />;
   if (skipSpeaking) return null;
-  return <SpeakFlow nativeAudio={line.text} disabled={disabled} onSelfOk={() => onCommit({ kind: 'self', ok: true })} />;
+  return (
+    <SpeakFlow
+      nativeAudio={line.text}
+      expected={[resolveGender(line.text, gender).ar]}
+      disabled={disabled}
+      onSelfOk={() => onCommit({ kind: 'self', ok: true })}
+      onStt={(transcript) => onCommit({ kind: 'stt', transcript })}
+    />
+  );
 }
 
 function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking'>) {
