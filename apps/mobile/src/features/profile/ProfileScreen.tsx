@@ -253,7 +253,7 @@ export function ProfileScreen() {
                   <View style={{ paddingTop: 5 }}>
                     <Icon name="check" size={14} color="success" strokeWidth={3} />
                   </View>
-                  <AppText variant="heSmall" style={{ flex: 1 }}>{item}</AppText>
+                  <AppText variant="heSmall" style={{ flex: 1 }}>{heG(item, useAppStore.getState().prefs.addressGender)}</AppText>
                 </View>
               ))}
             </View>

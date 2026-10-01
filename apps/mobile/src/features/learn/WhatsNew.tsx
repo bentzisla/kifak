@@ -1,3 +1,4 @@
+import { heG } from '@app/core';
 import { useEffect, useState } from 'react';
 import { Modal, View } from 'react-native';
 
@@ -50,7 +51,7 @@ export function WhatsNew() {
               <View style={{ paddingTop: 5 }}>
                 <Icon name="checkCircle" size={18} color="success" />
               </View>
-              <AppText style={{ flex: 1 }}>{item}</AppText>
+              <AppText style={{ flex: 1 }}>{heG(item, useAppStore.getState().prefs.addressGender)}</AppText>
             </View>
           ))}
           <Button testID="whats-new-close" title="יופי, הבנתי" onPress={close} fullWidth />
