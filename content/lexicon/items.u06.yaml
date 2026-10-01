@@ -1,0 +1,476 @@
+# TODO(native): spec §11 questions 1-9 (wāḥed vs wāḥad, itnēn spelling, 11-19 -طعش spellings, ثلاثة/تلات before a noun, شيكلين, nuṣṣ/miyye, رخيص register, digit default) apply to every number item below.
+# TODO(native): فلوس — fulūs vs flūs vowelling; غالي / رخيص — the feminine غالية is not taught here (all prices use masculine nouns).
+# TODO(native): c.mish_ghali — "مش غالي" as a ready chunk (added in u06.l5 for the dialogue; not in the unit spec's item list).
+items:
+  - id: w.wahed
+    kind: word
+    text:
+      ar: واحد
+      heTranslit: וַאחֵד
+    he:
+      - אחד (1)
+    pos: noun
+    introducedIn: u06.l1
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.itnen
+    kind: word
+    text:
+      ar: اثنين
+      heTranslit: אִתְנֵין
+    he:
+      - שניים (2)
+    pos: noun
+    acceptedVariants:
+      - اتنين
+    msaContrast:
+      ar: اثنان
+      note: "`اثنان` נשמע ספרותי; בדיבור itnēn"
+    introducedIn: u06.l1
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.talaate
+    kind: word
+    text:
+      ar: ثلاثة
+      heTranslit: תַלַאתֶה
+    he:
+      - שלוש (3)
+    pos: noun
+    acceptedVariants:
+      - تلاتة
+    hearAlso:
+      - ar: تلات
+        heTranslit: תְלַאת
+        region: "צורה סמוכה לפני שם: تلات شيكل"
+    introducedIn: u06.l1
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.arbaa
+    kind: word
+    text:
+      ar: أربعة
+      heTranslit: אַרְבַּעַה
+    he:
+      - ארבע (4)
+    pos: noun
+    introducedIn: u06.l1
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.khamse
+    kind: word
+    text:
+      ar: خمسة
+      heTranslit: ח'ַמְסֶה
+    he:
+      - חמש (5)
+    pos: noun
+    introducedIn: u06.l1
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.addesh
+    kind: word
+    text:
+      ar: قدّيش
+      heTranslit: אַדֵּיש
+    he:
+      - כמה (עולה)?
+    pos: adv
+    msaContrast:
+      ar: بكم
+      note: "`كم` / `بكم` מופיעים בספרי לימוד; בדיבור שואלים قدّيش"
+    hearAlso:
+      - ar: كدّيش
+        heTranslit: כַּדֵּיש
+        region: כפרי/משולש (ק→k)
+    introducedIn: u06.l1
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.shekel
+    kind: word
+    text:
+      ar: شيكل
+      heTranslit: שֵיכֶּל
+    he:
+      - שקל
+    pos: noun
+    hearAlso:
+      - ar: شواكل
+        heTranslit: שַוַאכֶל
+        region: 'רבים: "שקלים"'
+      - ar: شيكلين
+        heTranslit: שֵיכְּלֵין
+        region: '"שני שקלים" (דואל), נפוץ מאוד כמחיר'
+    introducedIn: u06.l1
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.sitte
+    kind: word
+    text:
+      ar: ستّة
+      heTranslit: סִתֶּה
+    he:
+      - שש (6)
+    pos: noun
+    introducedIn: u06.l2
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.sabaa
+    kind: word
+    text:
+      ar: سبعة
+      heTranslit: סַבְעַה
+    he:
+      - שבע (7)
+    pos: noun
+    introducedIn: u06.l2
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.tmaane
+    kind: word
+    text:
+      ar: ثمانية
+      heTranslit: תְמַאנֶה
+    he:
+      - שמונה (8)
+    pos: noun
+    acceptedVariants:
+      - تمانية
+    msaContrast:
+      ar: ثمانية (θamāniya)
+      note: "אותו כתיב, הגייה אחרת: בדיבור tmāne"
+    introducedIn: u06.l2
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.tisaa
+    kind: word
+    text:
+      ar: تسعة
+      heTranslit: תִסְעַה
+    he:
+      - תשע (9)
+    pos: noun
+    introducedIn: u06.l2
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.ashra
+    kind: word
+    text:
+      ar: عشرة
+      heTranslit: עַשְׁרַה
+    he:
+      - עשר (10)
+    pos: noun
+    introducedIn: u06.l2
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: f.addesh_X
+    kind: frame
+    text:
+      ar: قدّيش ___؟
+      heTranslit: אַדֵּיש ___?
+    he:
+      - כמה עולה ___?
+    introducedIn: u06.l2
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: f.X_shekel
+    kind: frame
+    text:
+      ar: ___ شيكل
+      heTranslit: ___ שֵיכֶּל
+    he:
+      - ___ שקלים
+    introducedIn: u06.l2
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.fluus
+    kind: word
+    text:
+      ar: فلوس
+      heTranslit: פְלוּס
+    he:
+      - כסף
+    pos: noun
+    msaContrast:
+      ar: نقود
+      note: "`نقود` נשמע כמו חדשות"
+    introducedIn: u06.l3
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.ghali
+    kind: word
+    text:
+      ar: غالي
+      heTranslit: ע'ַאלִי
+    he:
+      - יקר
+    pos: adj
+    introducedIn: u06.l3
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.rakhees
+    kind: word
+    text:
+      ar: رخيص
+      heTranslit: רְח'ִיץ
+    he:
+      - זול
+    pos: adj
+    introducedIn: u06.l3
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.nuss
+    kind: word
+    text:
+      ar: نص
+      heTranslit: נֻצּ
+    he:
+      - חצי
+    pos: noun
+    msaContrast:
+      ar: نصف
+      note: "`نصف` ספרותי; בדיבור نص"
+    introducedIn: u06.l3
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.miyye
+    kind: word
+    text:
+      ar: مية
+      heTranslit: מִיֶּה
+    he:
+      - מאה (100)
+    pos: noun
+    msaContrast:
+      ar: مئة
+      note: "`مئة` נכתב עם همزة; בדיבור مية"
+    introducedIn: u06.l3
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.hda3sh
+    kind: word
+    text:
+      ar: احدعش
+      heTranslit: חְדַעְש
+    he:
+      - אחד עשר (11)
+    pos: noun
+    introducedIn: u06.l3
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: w.tna3sh
+    kind: word
+    text:
+      ar: اطنعش
+      heTranslit: אִטְנַעְש
+    he:
+      - שנים עשר (12)
+    pos: noun
+    introducedIn: u06.l3
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: w.tlatta3sh
+    kind: word
+    text:
+      ar: ثلطعش
+      heTranslit: תְלַטַּעְש
+    he:
+      - שלושה עשר (13)
+    pos: noun
+    introducedIn: u06.l4
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: w.arba3ta3sh
+    kind: word
+    text:
+      ar: أربعطعش
+      heTranslit: אַרְבַּעְטַעְש
+    he:
+      - ארבעה עשר (14)
+    pos: noun
+    introducedIn: u06.l4
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: w.khamsta3sh
+    kind: word
+    text:
+      ar: خمسطعش
+      heTranslit: ח'ַמְסְטַעְש
+    he:
+      - חמישה עשר (15)
+    pos: noun
+    introducedIn: u06.l4
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: w.sitta3sh
+    kind: word
+    text:
+      ar: ستّعش
+      heTranslit: סִתַּעְש
+    he:
+      - שישה עשר (16)
+    pos: noun
+    introducedIn: u06.l4
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: w.saba3ta3sh
+    kind: word
+    text:
+      ar: سبعطعش
+      heTranslit: סַבַעְטַעְש
+    he:
+      - שבעה עשר (17)
+    pos: noun
+    introducedIn: u06.l4
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: w.tmanta3sh
+    kind: word
+    text:
+      ar: ثمنطعش
+      heTranslit: תְמַנְטַעְש
+    he:
+      - שמונה עשר (18)
+    pos: noun
+    introducedIn: u06.l4
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: g.number_noun
+    kind: grammar
+    text:
+      ar: خمسة شيكل
+      heTranslit: ח'ַמְסֶה שֵיכֶּל
+    he:
+      - 'אחרי מספר, מטבע ביחיד: خمسة شيكل (לא "שקלים")'
+    introducedIn: u06.l4
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.tisi3ta3sh
+    kind: word
+    text:
+      ar: تسعطعش
+      heTranslit: תִסְעַטַעְש
+    he:
+      - תשעה עשר (19)
+    pos: noun
+    introducedIn: u06.l5
+    audio: []
+    tags:
+      - u06
+      - number
+      - number-ladder
+    reviewStatus: draft
+  - id: w.ishreen
+    kind: word
+    text:
+      ar: عشرين
+      heTranslit: עִשְׁרִין
+    he:
+      - עשרים (20)
+    pos: noun
+    introducedIn: u06.l5
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: c.mish_ghali
+    kind: chunk
+    text:
+      ar: مش غالي
+      heTranslit: מִש ע'ַאלִי
+    he:
+      - לא יקר
+    pos: phrase
+    msaContrast:
+      ar: ليس غاليا
+      note: "`ليس` ספרותי; בדיבור مش"
+    introducedIn: u06.l5
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
