@@ -472,11 +472,15 @@ export function validate(contentDir) {
 // ---------- Learner-gendered Hebrew (ADR 0004) ----------
 
 // "תוכל/י", "את/ה": the app knows the learner's gender, so write {תוכל|תוכלי} instead.
+const BAD_RICH_RE = /[«»]|\{(?:ar|b):[^}]*$|\{(?!ar:|b:)[^{}|]*:[^{}]*\}/;
 const SLASH_GENDER_RE = /[א-ת]+\/[א-ת]{1,2}(?![א-ת])/;
 function lintSlashGender(node, where, file, report) {
   if (typeof node === 'string') {
     const m = SLASH_GENDER_RE.exec(node);
     if (m && /[א-ת]/.test(node)) report.error(file, where, `Slash-gender Hebrew "${m[0]}": write {masc|fem} (e.g. {תוכל|תוכלי})`);
+    // Inline markup is {ar:يا} (Arabic) and {b:שם} (emphasis); French quotes « » and half-written markup are rejected.
+    const bad = BAD_RICH_RE.exec(node);
+    if (bad && /[א-ת]/.test(node)) report.error(file, where, `Use {ar:…} for Arabic and {b:…} for emphasis in Hebrew copy (found "${bad[0]}")`);
   } else if (Array.isArray(node)) node.forEach((v, i) => lintSlashGender(v, `${where}[${i}]`, file, report));
   else if (isObj(node)) {
     for (const [k, v] of Object.entries(node)) {
