@@ -9,6 +9,10 @@ export interface Engine {
   module: SpeechModule;
   locale: string;
   onDevice: boolean;
+  /** Android recognition service package to use; undefined = the system default. */
+  service?: string;
+  /** Android on-device service that lists Arabic but has not downloaded it yet. */
+  needsDownload?: boolean;
 }
 
 let moduleRef: SpeechModule | null | undefined;
@@ -49,6 +53,8 @@ export interface SpeechStatus {
   label: string;
   /** Raw details for debugging (locales seen, errors). */
   detail: string;
+  /** The on-device Arabic model can be downloaded from Settings. */
+  canDownload: boolean;
 }
 
 let status: SpeechStatus | undefined;
@@ -58,11 +64,38 @@ export function getSpeechStatus(): SpeechStatus | undefined {
 }
 
 function settle(e: Engine | null, label: string, detail: string): Engine | null {
-  status = { ok: !!e, label, detail };
+  status = { ok: !!e && !e.needsDownload, label, detail, canDownload: !!e?.needsDownload };
   console.warn(`[speech] ${e ? 'available' : 'unavailable'}: ${detail}`);
   return e;
 }
 
+const GOOGLE_APP = 'com.google.android.googlequicksearchbox';
+const ON_DEVICE = 'com.google.android.as';
+
+interface Probe {
+  service?: string;
+  locales: string[];
+  installed: string[];
+  error?: string;
+}
+
+async function probe(module: SpeechModule, service?: string): Promise<Probe> {
+  try {
+    const res = await module.getSupportedLocales(service ? { androidRecognitionServicePackage: service } : {});
+    return { service, locales: res.locales ?? [], installed: res.installedLocales ?? [] };
+  } catch (err) {
+    return { service, locales: [], installed: [], error: String(err) };
+  }
+}
+
+const isArabic = (l: string) => l.toLowerCase().startsWith('ar');
+const pick = (locales: string[]) => pickArabicLocale(locales) ?? locales.find(isArabic)?.replace('_', '-');
+
+/**
+ * Finds a recognizer that knows Arabic. The phone's default service often lists only the installed or system
+ * languages (on a Hebrew Galaxy: 31 locales, no Arabic), so the other services are asked too: the Google app
+ * (online, many locales) and Android System Intelligence (on-device, Arabic after a model download).
+ */
 async function detect(): Promise<Engine | null> {
   const module = getSpeechModule();
   if (!module) return settle(null, 'לא נתמך במכשיר הזה', 'no native module');
@@ -74,28 +107,72 @@ async function detect(): Promise<Engine | null> {
   }
   if (!available) return settle(null, 'אין שירות זיהוי דיבור בטלפון', 'isRecognitionAvailable() = false');
 
-  let locales: string[] = [];
-  let installed: string[] = [];
-  let listError = '';
-  try {
-    const res = await module.getSupportedLocales({});
-    locales = res.locales ?? [];
-    installed = res.installedLocales ?? [];
-  } catch (err) {
-    listError = String(err);
+  let services: string[] = [];
+  if (Platform.OS === 'android') {
+    try {
+      services = module.getSpeechRecognitionServices();
+    } catch {
+      // keep empty
+    }
   }
-  const arabic = locales.filter((l) => l.toLowerCase().startsWith('ar'));
-  // Prefer a Levantine locale; any other Arabic locale is better than none. When the device cannot list its
-  // locales (older Android, or the service does not answer), try Jordanian anyway: a failure falls back silently.
-  const locale =
-    pickArabicLocale(locales) ?? arabic[0]?.replace('_', '-') ?? (locales.length === 0 ? 'ar-JO' : undefined);
-  const seen = `locales=${locales.length} arabic=[${arabic.join(',')}] installed=[${installed.filter((l) => l.toLowerCase().startsWith('ar')).join(',')}]${listError ? ` listError=${listError}` : ''}`;
-  if (!locale) return settle(null, 'אין ערבית בזיהוי הדיבור של הטלפון', seen);
-  let onDevice = false;
+  const candidates: (string | undefined)[] = [undefined];
+  for (const s of [GOOGLE_APP, ...services, ON_DEVICE]) if (!candidates.includes(s)) candidates.push(s);
+  if (Platform.OS !== 'android') candidates.splice(1);
+
+  const probes: Probe[] = [];
+  for (const service of candidates) probes.push(await probe(module, service));
+  const seen = probes
+    .map((p) => `${p.service ?? 'default'}: ${p.error ? `error ${p.error}` : `${p.locales.length} locales, arabic=[${p.locales.filter(isArabic).join(',')}] installed=[${p.installed.filter(isArabic).join(',')}]`}`)
+    .join(' | ');
+  let onDeviceOk = false;
   try {
-    onDevice = module.supportsOnDeviceRecognition() && includesLocale(installed, locale);
+    onDeviceOk = module.supportsOnDeviceRecognition();
   } catch {
     // keep false
   }
-  return settle({ module, locale, onDevice }, `פעיל (${locale}${onDevice ? ', בתוך המכשיר' : ''})`, `chose ${locale} onDevice=${onDevice}; ${seen}`);
+
+  // 1) A service that already lists Arabic, preferring one that does not need a model download.
+  const ready = probes.find((p) => pick(p.locales) && (p.service !== ON_DEVICE || p.installed.some(isArabic)));
+  if (ready) {
+    const locale = pick(ready.locales)!;
+    const onDevice = onDeviceOk && includesLocale(ready.installed, locale);
+    return settle(
+      { module, locale, onDevice, service: ready.service },
+      `פעיל (${locale}${onDevice ? ', בתוך המכשיר' : ''})`,
+      `chose ${ready.service ?? 'default'} ${locale} onDevice=${onDevice}; ${seen}`,
+    );
+  }
+  // 2) The Google app could not list its locales (it often cannot): try it with Jordanian Arabic; a failure falls
+  //    back silently to record & compare.
+  const google = probes.find((p) => p.service === GOOGLE_APP);
+  if (google && services.includes(GOOGLE_APP) && google.locales.length === 0) {
+    return settle({ module, locale: 'ar-JO', onDevice: false, service: GOOGLE_APP }, 'פעיל (ar-JO, דרך Google)', `trying ${GOOGLE_APP} ar-JO; ${seen}`);
+  }
+  // 3) On-device service knows Arabic but has not downloaded it: Settings offers the download.
+  const needs = probes.find((p) => p.service === ON_DEVICE && pick(p.locales));
+  if (needs) {
+    const locale = pick(needs.locales)!;
+    return settle(
+      { module, locale, onDevice: true, service: ON_DEVICE, needsDownload: true },
+      'צריך להוריד את חבילת הערבית לזיהוי דיבור',
+      `on-device ${locale} needs download; ${seen}`,
+    );
+  }
+  // 4) Older Android cannot list locales at all: try the default service with Jordanian Arabic.
+  if (probes.every((p) => p.locales.length === 0)) {
+    return settle({ module, locale: 'ar-JO', onDevice: false }, 'פעיל (ar-JO)', `no locale lists; trying default ar-JO; ${seen}`);
+  }
+  return settle(null, 'אין ערבית בזיהוי הדיבור של הטלפון', seen);
+}
+
+/** Starts the on-device Arabic model download (Android 13+). Re-probes on the next app start. */
+export async function downloadArabicModel(): Promise<string> {
+  const e = await resolveEngine();
+  if (!e?.needsDownload) return 'not needed';
+  try {
+    const res = await e.module.androidTriggerOfflineModelDownload({ locale: e.locale });
+    return res.status;
+  } catch (err) {
+    return `error ${String(err)}`;
+  }
 }

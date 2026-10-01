@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import { Platform, TextInput, View } from 'react-native';
 
 import { useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
-import { AppText, Card, Screen, useTheme } from '@/ui';
+import { AppText, Button, Card, Screen, useTheme } from '@/ui';
 
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
-import { getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
+import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
 import { ResetProgress } from './ResetProgress';
@@ -86,6 +86,7 @@ export function ProfileScreen() {
   const totalXp = useAppStore((s) => s.totalXp);
   const [reminderDenied, setReminderDenied] = useState(false);
   const speechStatus = useSpeechStatus(prefs.speechCheck);
+  const [downloadNote, setDownloadNote] = useState<string | undefined>();
   const toggleReminder = async (on: boolean) => {
     if (on) {
       let ok = false;
@@ -174,6 +175,20 @@ export function ProfileScreen() {
             <AppText testID="speech-status" variant="heSmall" color={speechStatus?.ok ? 'success' : 'textSecondary'}>
               {speechStatus ? `מצב: ${speechStatus.label}` : 'בודקים את זיהוי הדיבור…'}
             </AppText>
+          )}
+          {prefs.speechCheck && speechStatus?.canDownload && (
+            <Button
+              title={downloadNote ?? 'הורדת ערבית לזיהוי דיבור'}
+              size="sm"
+              variant="secondary"
+              testID="speech-download"
+              disabled={!!downloadNote}
+              onPress={() =>
+                void downloadArabicModel().then((r) =>
+                  setDownloadNote(r.startsWith('error') ? 'ההורדה לא הצליחה' : 'ההורדה התחילה. פתחו את האפליקציה מחדש בסיום.'),
+                )
+              }
+            />
           )}
           <Divider />
           <SegmentedRow<ThemePref>

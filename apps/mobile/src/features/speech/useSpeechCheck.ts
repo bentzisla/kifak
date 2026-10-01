@@ -158,6 +158,7 @@ export function useSpeechCheck(): SpeechCheck {
             continuous: false,
             maxAlternatives: 5,
             requiresOnDeviceRecognition: e.onDevice,
+            androidRecognitionServicePackage: e.service,
             contextualStrings: expected,
           });
           timers.current.max = setTimeout(stop, MAX_LISTEN_MS);
@@ -194,7 +195,7 @@ export function useSpeechCheck(): SpeechCheck {
   );
 
   return {
-    available: enabled && !!engine,
+    available: enabled && !!engine && !engine.needsDownload,
     ready: !enabled || engine !== undefined,
     start,
     stop,
