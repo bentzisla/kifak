@@ -14,3 +14,4 @@ export { Button } from './Button';
 export { Card } from './Card';
 export { ProgressBar } from './ProgressBar';
 export { Screen } from './Screen';
+export { Star8 } from './Star8';

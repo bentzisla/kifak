@@ -42,7 +42,11 @@ export function SwitchRow({
         disabled={disabled}
         onValueChange={onChange}
         accessibilityLabel={`${title}, ${value ? 'מופעל' : 'כבוי'}`}
-        trackColor={{ true: theme.colors.primary, false: theme.colors.border }}
+        trackColor={{ true: theme.colors.primary, false: theme.colors.outline }}
+        thumbColor={theme.colors.surface}
+        ios_backgroundColor={theme.colors.outline}
+        // The native thumb translate is not mirrored in RTL: keep the switch itself left-to-right.
+        style={{ direction: 'ltr' }}
       />
     </View>
   );

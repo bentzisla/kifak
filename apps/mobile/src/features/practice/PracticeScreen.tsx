@@ -1,10 +1,10 @@
 import { PRACTICE_MAX_ITEMS } from '@app/core';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Card, Screen, useTheme } from '@/ui';
+import { AppText, Button, Card, Screen, Star8, useTheme } from '@/ui';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
 const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
@@ -47,11 +47,15 @@ export default function PracticeScreen() {
     dueCount === 1 ? 'פריט אחד מחכה לחזרה' : `${dueCount} פריטים מחכים לחזרה`;
 
   return (
-    <Screen scroll>
-      <View style={{ paddingTop: theme.space.s6, gap: theme.space.s5 }}>
+    <Screen>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1, paddingTop: theme.space.s6, gap: theme.space.s5 }}
+        showsVerticalScrollIndicator={false}
+      >
         <AppText variant="heH1">תרגול</AppText>
 
-        <Card variant={none || allDone ? 'soft' : 'flat'} style={{ gap: theme.space.s3 }} testID="practice-hero">
+        <Card variant="flat" style={{ gap: theme.space.s3 }} testID="practice-hero">
           <AppText variant="heH2">חזרה חכמה</AppText>
           {none ? (
             <AppText variant="heBody" color="textSecondary" testID="practice-empty">
@@ -83,19 +87,27 @@ export default function PracticeScreen() {
               לא הצלחנו להכין חזרה כרגע.
             </AppText>
           )}
-          <Button
-            testID="start-review"
-            title={allDone ? 'תרגול נוסף' : 'התחל חזרה'}
-            size="lg"
-            fullWidth
-            disabled={none || busy}
-            onPress={start}
-          />
         </Card>
 
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 160 }}>
+          <Star8 size={140}>
+            <AppText variant="heDisplay" color="onPrimarySoft">{none ? '؟' : allDone ? '✓' : String(dueCount)}</AppText>
+          </Star8>
+        </View>
+      </ScrollView>
+
+      <View style={{ paddingVertical: theme.space.s4, gap: theme.space.s3 }}>
         {none && (
           <Button title="לשיעור הראשון" variant="secondary" fullWidth onPress={() => router.replace('/learn')} />
         )}
+        <Button
+          testID="start-review"
+          title={allDone ? 'תרגול נוסף' : 'התחל חזרה'}
+          size="lg"
+          fullWidth
+          disabled={none || busy}
+          onPress={start}
+        />
       </View>
     </Screen>
   );
