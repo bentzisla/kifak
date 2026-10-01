@@ -1,6 +1,6 @@
 import type { ArText } from '@app/content-schema';
 import { itemsForArabic, phoneticArabicFromTranslit, resolveGender, ttsClipFor, type TtsText } from '@app/core';
-import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
@@ -43,6 +43,20 @@ function resolveTarget(
  */
 let clipPlayer: AudioPlayer | null = null;
 
+/** Once per app run: bundled clips must play with the iPhone silent switch on and after a mic recording. */
+let audioModeSet = false;
+function ensurePlaybackMode(): void {
+  if (audioModeSet) return;
+  audioModeSet = true;
+  try {
+    void Promise.resolve(setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true })).catch(() => {
+      audioModeSet = false;
+    });
+  } catch {
+    audioModeSet = false;
+  }
+}
+
 function stopClip(): void {
   const p = clipPlayer;
   clipPlayer = null;
@@ -68,6 +82,7 @@ function stopSpeech(): void {
 function playBundled(source: TtsText, gender: 'm' | 'f', slow: boolean, speakerGender: 'm' | 'f' | undefined, hooks: { onStart: () => void; onEnd: () => void }): boolean {
   const asset = ttsAssets[ttsClipFor(source, gender, speakerGender).key];
   if (asset === undefined) return false;
+  ensurePlaybackMode();
   try {
     const p = createAudioPlayer(asset);
     clipPlayer = p;

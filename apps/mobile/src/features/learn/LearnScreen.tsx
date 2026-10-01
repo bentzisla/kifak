@@ -287,6 +287,12 @@ function UnitCard({
 
         {expanded && (
           <View style={{ paddingHorizontal: theme.space.s5, paddingBottom: theme.space.s5, gap: theme.space.s4 }}>
+            <ProgressBar ratio={items.length ? doneCount / items.length : 0} variant="thin" />
+            <View style={{ gap: theme.space.s2 }}>
+              {items.map(({ step, index }) => (
+                <PathRow key={index} step={step} index={index} onOpen={onOpen} onOpenCheckpoint={onOpenCheckpoint} />
+              ))}
+            </View>
             {canDo.length > 0 && (
               <View style={{ gap: theme.space.s3 }} testID={`can-do-${unitId}`}>
                 <AppText variant="heSmall" color="textSecondary">בסוף היחידה אפשר לדעת:</AppText>
@@ -300,12 +306,6 @@ function UnitCard({
                 ))}
               </View>
             )}
-            <ProgressBar ratio={items.length ? doneCount / items.length : 0} variant="thin" />
-            <View style={{ gap: theme.space.s2 }}>
-              {items.map(({ step, index }) => (
-                <PathRow key={index} step={step} index={index} onOpen={onOpen} onOpenCheckpoint={onOpenCheckpoint} />
-              ))}
-            </View>
           </View>
         )}
       </View>
