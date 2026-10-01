@@ -4,17 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, Unit 1 content and a content validator. Scope changes now go through a new ADR in `docs/adr/`. The app code (Expo monorepo described in `docs/02-architecture.md` §2) does not exist yet.
+A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, Unit 1 content and a content validator. Scope changes now go through a new ADR in `docs/adr/`. Implementation has started: the pnpm monorepo from `docs/02-architecture.md` §2 exists with the pure-TS packages; the Expo app (`apps/mobile`) is next.
 
 ## Commands
 
 ```bash
-cd tools/validate-content && npm install --no-bin-links   # --no-bin-links: shared folder can't create symlinks
-cd tools/validate-content && npm test                     # validator self-tests (one-defect fixture variants)
-node tools/validate-content/index.mjs content             # from repo root; exit 0 ok, 1 errors, 2 missing dir
-node tools/validate-content/index.mjs content --json      # machine-readable report for CI/agents
+pnpm install                 # pnpm workspace: packages/*, tools/*, apps/*
+pnpm check                   # everything CI runs: validate-content, build-content, typecheck, test
+pnpm validate-content        # content rules (exit 0 ok, 1 errors); add --json via node tools/validate-content/index.mjs content --json
+pnpm build-content           # YAML -> generated/content/course.json (Zod-validated; core tests and the app read it)
+pnpm --filter @app/core exec vitest run src/engine   # one area of core
 ```
-All §3 rules in `docs/05-content-schema.md` are errors, except the token-composition check and the transliterator comparison, which are not implemented yet. When the pnpm monorepo is scaffolded this becomes `pnpm validate-content`.
+All §3 rules in `docs/05-content-schema.md` are errors, except the token-composition check and the transliterator comparison, which are not implemented yet.
+
+## Code layout (implemented so far)
+
+- `packages/content-schema`: Zod mirror of docs/05 §2 plus the compiled `CourseBundle` type and `lessonOrder()`.
+- `packages/core`: pure TS, no RN. `answer-match/` (Arabic/transliteration normalization, typo "almost", tiles, speech scoring), `engine/` (immutable lesson session: `createSession` / `submit` / `advance` / `finishSession`), `progress/` (local day, XP, streak, guided path + Continue), `srs/` (ts-fsrs adapter, practice picking). Time is always passed in; never call `Date.now()` inside core.
+- `tools/build-packs`: content compiler. Relative imports are extensionless (Metro bundles these packages from source).
 
 ## Source-of-truth documents (read before changing related things)
 

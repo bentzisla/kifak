@@ -1,0 +1,159 @@
+import { z } from "zod";
+
+/** Mirrors docs/05-content-schema.md §2. Objects are strict so typos in content fail loudly. */
+
+export const ItemId = z.string().min(1);
+export type ItemId = z.infer<typeof ItemId>;
+
+export const Gender = z.enum(["m", "f"]);
+export type Gender = z.infer<typeof Gender>;
+
+const ArTextBase = z.strictObject({
+  ar: z.string().min(1),
+  arVocalized: z.string().optional(),
+  heTranslit: z.string().min(1),
+  latTranslit: z.string().optional(),
+  translitOverride: z.boolean().optional(),
+});
+
+export const ArText = ArTextBase.extend({
+  byGender: z.strictObject({ m: ArTextBase.optional(), f: ArTextBase.optional() }).optional(),
+});
+export type ArText = z.infer<typeof ArText>;
+
+export const AudioRef = z.strictObject({
+  voiceId: z.string(),
+  file: z.string(),
+  speed: z.enum(["normal", "slow"]),
+  durationMs: z.number().optional(),
+});
+export type AudioRef = z.infer<typeof AudioRef>;
+
+export const LexiconItem = z.strictObject({
+  id: ItemId,
+  kind: z.enum(["word", "chunk", "frame", "grammar"]),
+  text: ArText,
+  he: z.array(z.string()).min(1),
+  pos: z.enum(["noun", "verb", "adj", "adv", "prep", "pron", "particle", "phrase"]).optional(),
+  root: z.string().optional(),
+  frequencyRank: z.number().optional(),
+  acceptedVariants: z.array(z.string()).optional(),
+  msaContrast: z.strictObject({ ar: z.string(), note: z.string() }).optional(),
+  hearAlso: z.array(z.strictObject({ ar: z.string(), heTranslit: z.string(), region: z.string() })).optional(),
+  audio: z.array(AudioRef),
+  introducedIn: z.string(),
+  tags: z.array(z.string()).optional(),
+  reviewStatus: z.enum(["draft", "model_reviewed", "native_approved"]),
+  reviewedBy: z.string().optional(),
+});
+export type LexiconItem = z.infer<typeof LexiconItem>;
+
+export const DialogueLine = z.strictObject({
+  speaker: z.string(), // character id or "user"
+  text: ArText,
+  userTask: z.enum(["speak", "select", "tile_build"]).optional(),
+  options: z.array(ArText).optional(),
+  answer: z.number().int().optional(),
+  distractors: z.array(z.string()).optional(),
+});
+export type DialogueLine = z.infer<typeof DialogueLine>;
+
+export const SpeakingChallenge = z.strictObject({
+  promptHe: z.string(),
+  turns: z.array(DialogueLine),
+  rubricHe: z.array(z.string()),
+});
+export type SpeakingChallenge = z.infer<typeof SpeakingChallenge>;
+
+export const Unit = z.strictObject({
+  id: z.string(),
+  section: z.number().int(),
+  titleHe: z.string(),
+  goalHe: z.string(),
+  frames: z.array(ItemId),
+  newItems: z.array(ItemId),
+  grammarTip: z.strictObject({ titleHe: z.string(), bodyHe: z.string(), examples: z.array(ArText) }).optional(),
+  cultureCards: z.array(z.strictObject({ titleHe: z.string(), bodyHe: z.string() })).optional(),
+  lessons: z.array(z.string()),
+  checkpoint: SpeakingChallenge.optional(),
+});
+export type Unit = z.infer<typeof Unit>;
+
+const idx = z.number().int().nonnegative();
+const ex = <K extends string, S extends z.ZodRawShape>(kind: K, shape: S) =>
+  z.strictObject({ kind: z.literal(kind), ...shape });
+
+const ItemOrText = z.union([ItemId, ArText]);
+
+export const Exercise = z.discriminatedUnion("kind", [
+  ex("intro_card", { item: ItemId }),
+  ex("grammar_tip", {}),
+  ex("listen_select", { prompt: ItemOrText, options: z.array(z.string()), answer: idx }),
+  ex("read_select", { prompt: ArText, options: z.array(z.string()), answer: idx }),
+  ex("translate_select", { promptHe: z.string(), options: z.array(ArText), answer: idx }),
+  ex("tile_build", { promptHe: z.string(), answer: ArText, distractors: z.array(z.string()) }),
+  ex("tile_build_he", { prompt: ArText, answerHe: z.string(), distractorsHe: z.array(z.string()) }),
+  ex("type_ar", {
+    promptHe: z.string(),
+    answers: z.array(z.string()).min(1),
+    answersByGender: z.strictObject({ m: z.array(z.string()).optional(), f: z.array(z.string()).optional() }).optional(),
+    answersTranslit: z.array(z.string()).optional(),
+  }),
+  ex("type_translit", { prompt: ArText, answers: z.array(z.string()).min(1) }),
+  ex("listen_type", {
+    audio: ItemOrText,
+    answers: z.array(z.string()).min(1),
+    answersTranslit: z.array(z.string()).optional(),
+  }),
+  ex("match_pairs", { pairs: z.array(z.strictObject({ ar: ArText, he: z.string() })).min(2) }),
+  ex("fill_gap", { sentence: ArText, gapIndex: idx, options: z.array(z.string()), answer: idx }),
+  ex("speak", { target: ArText, promptHe: z.string().optional() }),
+  ex("speak_respond", { questionAudio: ArText, expected: z.array(ArText).min(1), promptHe: z.string() }),
+  ex("what_would_you_say", { situationHe: z.string(), options: z.array(ArText), answer: idx }),
+  ex("dialogue", { lines: z.array(DialogueLine) }),
+]);
+export type Exercise = z.infer<typeof Exercise>;
+export type ExerciseKind = Exercise["kind"];
+
+export const Lesson = z.strictObject({
+  id: z.string(),
+  type: z.enum(["intro", "frame", "listening", "grammar", "real_life"]),
+  newItems: z.array(ItemId),
+  reviewItems: z.array(ItemId),
+  exercises: z.array(Exercise),
+});
+export type Lesson = z.infer<typeof Lesson>;
+
+const exerciseKinds = Exercise.options.map((o) => o.shape.kind.value) as [ExerciseKind, ...ExerciseKind[]];
+export const ExerciseKindSchema = z.enum(exerciseKinds);
+
+export const Course = z.strictObject({
+  id: z.string(),
+  titleHe: z.string(),
+  title: z.string().optional(),
+  uiLocale: z.string(),
+  targetLocale: z.string(),
+  version: z.string(),
+  enabledExerciseKinds: z.array(ExerciseKindSchema),
+  sections: z.array(
+    z.strictObject({
+      id: z.number().int(),
+      titleHe: z.string(),
+      cefr: z.string().optional(),
+      units: z.array(z.strictObject({ id: z.string(), titleHe: z.string(), dir: z.string().optional() })),
+      checkpoint: z.strictObject({ id: z.string(), titleHe: z.string() }).optional(),
+    }),
+  ),
+});
+export type Course = z.infer<typeof Course>;
+
+export const Character = z.strictObject({
+  id: z.string(),
+  nameAr: z.string(),
+  nameHe: z.string(),
+  gender: z.enum(["m", "f", "user"]), // "user" = the learner's avatar, gender chosen by the user
+  voiceId: z.string().nullable(),
+  descriptionHe: z.string().optional(),
+  avatar: z.string().optional(),
+});
+export type Character = z.infer<typeof Character>;

@@ -1,0 +1,200 @@
+import type { Exercise, ItemId, Lesson } from '@app/content-schema';
+import {
+  checkAnswer,
+  isGraded,
+  isUserTaskLine,
+  testedItems,
+  testedItemsOfDialogueLine,
+  testedItemsOfPair,
+  type Answer,
+  type AnswerContext,
+  type CheckResult,
+  type Verdict,
+} from './answers';
+
+/**
+ * Lesson session as an immutable state + pure reducer functions (state lives in Zustand in the app).
+ *
+ * Rules (docs/screens/lesson-player.md, docs/02-architecture.md §3):
+ *  - authored exercises run in order; no SRS injection;
+ *  - prefs REMOVE exercises, never substitute: skipSpeaking drops speak / speak_respond (and any dialogue that
+ *    has a user `speak` line, since it can't be done without speaking); skipListening drops listen_select / listen_type;
+ *  - a `wrong` verdict re-queues the exercise at the END of the queue, once per wrong attempt. Exception:
+ *    match_pairs is never re-queued (every pair was eventually matched; the mistake only costs accuracy);
+ *  - `almost` and `correct` complete the exercise;
+ *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict = whole dialogue re-queued.
+ */
+
+export interface SessionPrefs {
+  skipSpeaking: boolean;
+  skipListening: boolean;
+}
+
+export interface SessionExercise {
+  exercise: Exercise;
+  /** Index in the authored `lesson.exercises` (stable id of the exercise within the lesson). */
+  authoredIndex: number;
+}
+
+export interface QueueEntry {
+  /** Index into `SessionState.exercises`. */
+  slot: number;
+  /** 0 for the first showing, +1 for every re-queue. */
+  attempt: number;
+}
+
+/** Accumulated per-item outcome across all attempts in this session. */
+export interface ItemOutcome {
+  wrong: boolean;
+  almost: boolean;
+}
+
+export interface SessionState {
+  readonly lessonId: string;
+  readonly exercises: readonly SessionExercise[];
+  readonly queue: readonly QueueEntry[];
+  readonly cursor: number;
+  /** 'feedback' between submit() and advance(). */
+  readonly phase: 'answering' | 'feedback';
+  readonly lastResult?: CheckResult;
+  readonly totalGraded: number;
+  readonly completedGraded: number;
+  /** slot -> verdict of the first attempt (graded exercises only). */
+  readonly firstTry: Readonly<Record<number, Verdict>>;
+  readonly itemOutcomes: Readonly<Record<ItemId, ItemOutcome>>;
+  /** Number of submitted answers (including repeats). */
+  readonly attempts: number;
+}
+
+const SPEAK_KINDS = new Set<string>(['speak', 'speak_respond']);
+const LISTEN_KINDS = new Set<string>(['listen_select', 'listen_type']);
+
+function removedByPrefs(e: Exercise, prefs: SessionPrefs): boolean {
+  if (prefs.skipSpeaking) {
+    if (SPEAK_KINDS.has(e.kind)) return true;
+    if (e.kind === 'dialogue' && e.lines.some((l) => isUserTaskLine(l) && l.userTask === 'speak')) return true;
+  }
+  if (prefs.skipListening && LISTEN_KINDS.has(e.kind)) return true;
+  return false;
+}
+
+export function createSession(lesson: Lesson, prefs: SessionPrefs): SessionState {
+  const exercises = lesson.exercises
+    .map((exercise, authoredIndex) => ({ exercise, authoredIndex }))
+    .filter((x) => !removedByPrefs(x.exercise, prefs));
+  return {
+    lessonId: lesson.id,
+    exercises,
+    queue: exercises.map((_, slot) => ({ slot, attempt: 0 })),
+    cursor: 0,
+    phase: 'answering',
+    totalGraded: exercises.filter((x) => isGraded(x.exercise)).length,
+    completedGraded: 0,
+    firstTry: {},
+    itemOutcomes: {},
+    attempts: 0,
+  };
+}
+
+export interface CurrentExercise extends SessionExercise {
+  slot: number;
+  attempt: number;
+  isRetry: boolean;
+}
+
+export function current(state: SessionState): CurrentExercise | undefined {
+  const entry = state.queue[state.cursor];
+  if (!entry) return undefined;
+  const ex = state.exercises[entry.slot]!;
+  return { ...ex, slot: entry.slot, attempt: entry.attempt, isRetry: entry.attempt > 0 };
+}
+
+export function isFinished(state: SessionState): boolean {
+  return state.cursor >= state.queue.length;
+}
+
+/** Completed graded exercises / total graded exercises, 0..1 (1 when the lesson has no graded exercise). */
+export function progress(state: SessionState): number {
+  return state.totalGraded === 0 ? 1 : state.completedGraded / state.totalGraded;
+}
+
+function markItems(
+  outcomes: Record<ItemId, ItemOutcome>,
+  ids: readonly ItemId[],
+  verdict: Verdict,
+): Record<ItemId, ItemOutcome> {
+  const next = { ...outcomes };
+  for (const id of ids) {
+    const prev = next[id] ?? { wrong: false, almost: false };
+    next[id] = { wrong: prev.wrong || verdict === 'wrong', almost: prev.almost || verdict === 'almost' };
+  }
+  return next;
+}
+
+function recordItems(
+  outcomes: Record<ItemId, ItemOutcome>,
+  exercise: Exercise,
+  answer: Answer,
+  result: CheckResult,
+  ctx: AnswerContext,
+): Record<ItemId, ItemOutcome> {
+  if (exercise.kind === 'dialogue' && result.lines) {
+    let out = outcomes;
+    exercise.lines.filter(isUserTaskLine).forEach((line, i) => {
+      out = markItems(out, testedItemsOfDialogueLine(line, ctx.lexicon), result.lines![i]?.verdict ?? result.verdict);
+    });
+    return out;
+  }
+  if (exercise.kind === 'match_pairs') {
+    const missed = answer.kind === 'pairs' ? answer.missedPairs : undefined;
+    let out = outcomes;
+    exercise.pairs.forEach((pair, i) => {
+      const v: Verdict = result.verdict === 'wrong' && (!missed || missed.includes(i)) ? 'wrong' : 'correct';
+      out = markItems(out, testedItemsOfPair(pair, ctx.lexicon), v);
+    });
+    return out;
+  }
+  return markItems(outcomes, testedItems(exercise, ctx.lexicon), result.verdict);
+}
+
+/**
+ * Grade the current exercise. Returns the new state (phase 'feedback', wrong answers appended to the queue)
+ * and the result. Throws if there is no current exercise, it is not graded, or it was already answered.
+ */
+export function submit(
+  state: SessionState,
+  answer: Answer,
+  ctx: AnswerContext,
+): { state: SessionState; result: CheckResult } {
+  const cur = current(state);
+  if (!cur) throw new Error('Session is finished');
+  if (state.phase !== 'answering') throw new Error('Current exercise already answered; call advance()');
+  if (!isGraded(cur.exercise)) throw new Error(`${cur.exercise.kind} is not graded; call advance()`);
+
+  const result = checkAnswer(cur.exercise, answer, ctx);
+  const requeue = result.verdict === 'wrong' && cur.exercise.kind !== 'match_pairs';
+  const firstTry = cur.attempt === 0 ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
+  return {
+    result,
+    state: {
+      ...state,
+      phase: 'feedback',
+      lastResult: result,
+      queue: requeue ? [...state.queue, { slot: cur.slot, attempt: cur.attempt + 1 }] : state.queue,
+      completedGraded: state.completedGraded + (requeue ? 0 : 1),
+      firstTry,
+      itemOutcomes: recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx),
+      attempts: state.attempts + 1,
+    },
+  };
+}
+
+/** Move to the next queue entry. Allowed after submit(), or directly for intro_card / grammar_tip. */
+export function advance(state: SessionState): SessionState {
+  const cur = current(state);
+  if (!cur) return state;
+  if (state.phase === 'answering' && isGraded(cur.exercise)) {
+    throw new Error('Graded exercise not answered yet; call submit() first');
+  }
+  return { ...state, cursor: state.cursor + 1, phase: 'answering', lastResult: undefined };
+}

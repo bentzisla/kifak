@@ -1,0 +1,146 @@
+import { normalizeArabic, collapseSpaces } from './arabic';
+import { normalizeTranslit, stripHebrewForTiles } from './translit';
+import { diffChars, levenshtein, type DiffSegment } from './distance';
+
+export type Verdict = 'correct' | 'almost' | 'wrong';
+export type InputMode = 'ar' | 'translit';
+
+export interface TypedResult {
+  verdict: Verdict;
+  matched?: string;
+  diff?: DiffSegment[];
+}
+
+/** One edit allowed per 6 characters of the normalized candidate (none below 6). */
+export function allowedEdits(normalizedCandidate: string): number {
+  return Math.floor(Array.from(normalizedCandidate).length / 6);
+}
+
+export function matchTyped(input: string, candidates: string[], mode: InputMode): TypedResult {
+  const norm = mode === 'ar' ? normalizeArabic : normalizeTranslit;
+  const typed = norm(input);
+  let best: { candidate: string; distance: number; allowed: number } | undefined;
+  for (const candidate of candidates) {
+    const n = norm(candidate);
+    const distance = levenshtein(typed, n);
+    if (distance === 0) return { verdict: 'correct', matched: candidate };
+    const allowed = allowedEdits(n);
+    if (distance <= allowed && (!best || distance < best.distance)) {
+      best = { candidate, distance, allowed };
+    }
+  }
+  if (best) {
+    return {
+      verdict: 'almost',
+      matched: best.candidate,
+      diff: diffChars(collapseSpaces(input), best.candidate),
+    };
+  }
+  const first = candidates[0];
+  return first === undefined ? { verdict: 'wrong' } : { verdict: 'wrong', matched: first };
+}
+
+export function matchTiles(selected: string[], answerAr: string): 'correct' | 'wrong' {
+  return normalizeArabic(selected.join(' ')) === normalizeArabic(answerAr) ? 'correct' : 'wrong';
+}
+
+export function matchHeTiles(selected: string[], answerHe: string): 'correct' | 'wrong' {
+  return stripHebrewForTiles(selected.join(' ')) === stripHebrewForTiles(answerHe)
+    ? 'correct'
+    : 'wrong';
+}
+
+// ---- Speech scoring (docs/02 §5) ----
+
+const PHONETIC_CLASSES: Record<string, string> = {
+  'ق': 'ك', // ق -> ك
+  'ء': 'ك', // ء -> ك
+  'ث': 'ت', // ث -> ت
+  'س': 'ت', // س -> ت
+  'ذ': 'د', // ذ -> د
+  'ز': 'د', // ز -> د
+  'ظ': 'د', // ظ -> د
+  'ض': 'د', // ض -> د
+  'ح': 'ه', // ح -> ه
+};
+
+export function phoneticFold(s: string): string {
+  return Array.from(normalizeArabic(s))
+    .map((c) => PHONETIC_CLASSES[c] ?? c)
+    .join('');
+}
+
+function tokens(s: string): string[] {
+  const f = phoneticFold(s);
+  return f === '' ? [] : f.split(' ');
+}
+
+/** Tokens match when equal, or within 1 edit per 4 characters (STT is noisy). */
+function tokensMatch(a: string, b: string): boolean {
+  return levenshtein(a, b) <= Math.floor(Array.from(b).length / 4);
+}
+
+interface Alignment {
+  matched: number;
+  missed: number[];
+}
+
+/** Order-preserving alignment (fuzzy LCS) of expected tokens against heard tokens. */
+function align(expected: string[], heard: string[]): Alignment {
+  const t = Array.from({ length: expected.length + 1 }, () =>
+    new Array<number>(heard.length + 1).fill(0),
+  );
+  for (let i = expected.length - 1; i >= 0; i--) {
+    for (let j = heard.length - 1; j >= 0; j--) {
+      t[i]![j] = tokensMatch(heard[j]!, expected[i]!)
+        ? t[i + 1]![j + 1]! + 1
+        : Math.max(t[i + 1]![j]!, t[i]![j + 1]!);
+    }
+  }
+  const missed: number[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < expected.length) {
+    if (j < heard.length && tokensMatch(heard[j]!, expected[i]!) && t[i]![j] === t[i + 1]![j + 1]! + 1) {
+      i++;
+      j++;
+    } else if (j < heard.length && t[i]![j] === t[i]![j + 1]) {
+      j++;
+    } else {
+      missed.push(i);
+      i++;
+    }
+  }
+  return { matched: expected.length - missed.length, missed };
+}
+
+export interface SpeechResult {
+  score: number;
+  verdict: Verdict;
+  missedTokens: string[];
+}
+
+export function scoreSpeech(transcript: string, expected: string[]): SpeechResult {
+  const heard = tokens(transcript);
+  let best: SpeechResult = { score: 0, verdict: 'wrong', missedTokens: [] };
+  let found = false;
+  for (const candidate of expected) {
+    const exp = normalizeArabic(candidate);
+    const expTokens = tokens(candidate);
+    if (expTokens.length === 0) continue;
+    const { matched, missed } = align(expTokens, heard);
+    const score = matched / expTokens.length;
+    if (!found || score > best.score) {
+      const originals = exp.split(' ');
+      best = { score, verdict: verdictForScore(score), missedTokens: missed.map((i) => originals[i] ?? '') };
+      found = true;
+    }
+  }
+  return best;
+}
+
+function verdictForScore(score: number): Verdict {
+  if (score >= 0.8) return 'correct';
+  if (score >= 0.5) return 'almost';
+  return 'wrong';
+}

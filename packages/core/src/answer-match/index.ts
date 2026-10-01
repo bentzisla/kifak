@@ -1,0 +1,15 @@
+export { normalizeArabic } from './arabic';
+export { normalizeTranslit } from './translit';
+export { levenshtein, diffChars, type DiffSegment } from './distance';
+export {
+  matchTyped,
+  matchTiles,
+  matchHeTiles,
+  scoreSpeech,
+  phoneticFold,
+  allowedEdits,
+  type Verdict,
+  type InputMode,
+  type TypedResult,
+  type SpeechResult,
+} from './match';
