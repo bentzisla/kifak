@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, Unit 1 content and a content validator. Scope changes now go through a new ADR in `docs/adr/`. Implementation has started: the pnpm monorepo from `docs/02-architecture.md` §2 exists with the pure-TS packages; the Expo app (`apps/mobile`) is next.
+A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, Unit 1 content and a content validator. Scope changes now go through a new ADR in `docs/adr/`. Implementation has started: the pnpm monorepo from `docs/02-architecture.md` §2 exists with the pure-TS packages; the Expo app (`apps/mobile`) plays Unit 1 end to end.
 
 ## Commands
 
@@ -14,13 +14,17 @@ pnpm check                   # everything CI runs: validate-content, build-conte
 pnpm validate-content        # content rules (exit 0 ok, 1 errors); add --json via node tools/validate-content/index.mjs content --json
 pnpm build-content           # YAML -> generated/content/course.json (Zod-validated; core tests and the app read it)
 pnpm --filter @app/core exec vitest run src/engine   # one area of core
+cd apps/mobile && npx expo start                     # run the app (Expo Go / dev build / web)
+pnpm --filter @app/mobile export:web && pnpm --filter @app/mobile e2e:web   # plays all of Unit 1 in Chromium (CHROMIUM_PATH to override)
 ```
+Add Expo packages with `npx expo install <pkg>` (set `EXPO_OFFLINE=1` if the Expo API is unreachable). The workspace uses `node-linker=hoisted` (.npmrc) for React Native.
 All §3 rules in `docs/05-content-schema.md` are errors, except the token-composition check and the transliterator comparison, which are not implemented yet.
 
 ## Code layout (implemented so far)
 
 - `packages/content-schema`: Zod mirror of docs/05 §2 plus the compiled `CourseBundle` type and `lessonOrder()`.
 - `packages/core`: pure TS, no RN. `answer-match/` (Arabic/transliteration normalization, typo "almost", tiles, speech scoring), `engine/` (immutable lesson session: `createSession` / `submit` / `advance` / `finishSession`), `progress/` (local day, XP, streak, guided path + Continue), `srs/` (ts-fsrs adapter, practice picking). Time is always passed in; never call `Date.now()` inside core.
+- `apps/mobile`: Expo Router app. `src/ui` (design tokens from docs/03 + primitives), `src/data` (content access, `ProgressRepo` on expo-sqlite+Drizzle with a localStorage version for web, zustand `useAppStore`), `src/features/lesson` (player: one component per exercise kind over core's engine), `src/features/{onboarding,learn,complete}`. Audio is an expo-speech placeholder until native recordings exist (`src/features/audio`).
 - `tools/build-packs`: content compiler. Relative imports are extensionless (Metro bundles these packages from source).
 
 ## Source-of-truth documents (read before changing related things)

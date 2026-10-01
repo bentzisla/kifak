@@ -198,3 +198,23 @@ export function advance(state: SessionState): SessionState {
   }
   return { ...state, cursor: state.cursor + 1, phase: 'answering', lastResult: undefined };
 }
+
+/**
+ * "I can't speak now" mid-lesson (lesson-player.md): drops every speak / speak_respond exercise that has not
+ * been answered yet, including the current one, so they don't count toward progress or accuracy.
+ * Dialogues stay; the player skips their speak lines.
+ */
+export function skipSpeakingFromHere(state: SessionState): SessionState {
+  const keepFrom = state.phase === 'feedback' ? state.cursor + 1 : state.cursor;
+  const removedSlots = new Set<number>();
+  const rest = state.queue.slice(keepFrom).filter((entry) => {
+    const drop = SPEAK_KINDS.has(state.exercises[entry.slot]!.exercise.kind);
+    if (drop) removedSlots.add(entry.slot);
+    return !drop;
+  });
+  return {
+    ...state,
+    queue: [...state.queue.slice(0, keepFrom), ...rest],
+    totalGraded: state.totalGraded - removedSlots.size,
+  };
+}

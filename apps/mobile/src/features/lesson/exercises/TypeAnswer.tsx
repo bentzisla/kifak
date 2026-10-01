@@ -1,0 +1,155 @@
+import type { InputMode } from '@app/core';
+import { useState } from 'react';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+
+import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
+import { AppText, Card, space, type, useTheme } from '@/ui';
+
+import { ArabicBlock } from '../components/ArabicBlock';
+import { AudioButton } from '../components/AudioButton';
+import { Prompt } from '../components/Prompt';
+import { lightHaptic } from '../haptics';
+import type { ExerciseProps } from '../types';
+
+/**
+ * Last typing input mode. The prefs store has no `typingInputMode` field yet, so it lives for the app session
+ * only (module scope). TODO: move to user prefs when the field exists (docs/screens/lesson-player.md §3 E2).
+ */
+let lastMode: InputMode = 'ar';
+
+interface FieldProps {
+  /** Mode switch shown (type_ar / listen_type); type_translit is translit-only. */
+  allowModes: boolean;
+  forcedMode?: InputMode;
+  disabled: boolean;
+  onAnswerChange: ExerciseProps['onAnswerChange'];
+  onSubmit?: () => void;
+}
+
+/** Text field + (optional) mode toggle producing `{kind:'typed', text, mode}`. */
+function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmit }: FieldProps) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const [mode, setMode] = useState<InputMode>(forcedMode ?? lastMode);
+  const [text, setText] = useState('');
+  const [focused, setFocused] = useState(false);
+
+  const emit = (t: string, m: InputMode) => onAnswerChange(t.trim() ? { kind: 'typed', text: t, mode: m } : undefined);
+
+  const toggle = () => {
+    const next: InputMode = mode === 'ar' ? 'translit' : 'ar';
+    lastMode = next;
+    setMode(next);
+    setText('');
+    onAnswerChange(undefined);
+    lightHaptic();
+  };
+
+  return (
+    <View style={styles.field}>
+      {allowModes && (
+        <Pressable
+          testID="mode-toggle"
+          onPress={toggle}
+          disabled={disabled}
+          accessibilityRole="button"
+          accessibilityLabel={`שיטת הקלדה: ${mode === 'ar' ? 'ערבית' : 'תעתיק'}. לחצו להחלפה`}
+          style={[styles.toggle, { backgroundColor: c.bgSunken, borderColor: c.border }]}
+        >
+          {(['ar', 'translit'] as const).map((m) => (
+            <View key={m} testID={`mode-${m}`} style={[styles.half, mode === m && { backgroundColor: c.primary }]}>
+              <AppText variant="heBodyStrong" style={{ color: mode === m ? c.textInverse : c.textSecondary }}>
+                {m === 'ar' ? 'ערבית' : 'תעתיק'}
+              </AppText>
+            </View>
+          ))}
+        </Pressable>
+      )}
+      <TextInput
+        // Re-mount on mode switch so the platform keyboard (Arabic / Hebrew) re-evaluates.
+        key={mode}
+        testID="typing-input"
+        value={text}
+        editable={!disabled}
+        onChangeText={(t) => {
+          setText(t);
+          emit(t, mode);
+        }}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        onSubmitEditing={onSubmit}
+        placeholder={mode === 'ar' ? 'כתבו בערבית' : 'כתבו בתעתיק עברי'}
+        placeholderTextColor={c.textTertiary}
+        autoCorrect={false}
+        autoCapitalize="none"
+        spellCheck={false}
+        returnKeyType="done"
+        accessibilityLabel={mode === 'ar' ? 'כתבו בערבית' : 'כתבו בתעתיק עברי'}
+        accessibilityLanguage={mode === 'ar' ? 'ar' : 'he'}
+        style={[
+          styles.input,
+          mode === 'ar' ? styles.inputAr : styles.inputHe,
+          { backgroundColor: c.bgSunken, color: c.text, borderColor: focused ? c.primary : c.border },
+        ]}
+      />
+    </View>
+  );
+}
+
+/** type_ar: Hebrew sentence -> type the Arabic (or its transliteration). */
+export function TypeAr({ exercise, onAnswerChange, disabled, onSubmit }: ExerciseProps<'type_ar'>) {
+  return (
+    <View style={styles.wrap}>
+      <Prompt>כתבו בערבית</Prompt>
+      <Card variant="soft">
+        <AppText variant="heBody" style={{ textAlign: 'right' }}>
+          {exercise.promptHe}
+        </AppText>
+      </Card>
+      <TypingField allowModes disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
+    </View>
+  );
+}
+
+/** listen_type: hear it, type what you heard (Arabic or transliteration). */
+export function ListenType({ exercise, onAnswerChange, disabled, onSubmit }: ExerciseProps<'listen_type'>) {
+  const { play, playing, enabled } = useArabicAudio();
+  useAutoPlayOnce(exercise.audio);
+  return (
+    <View style={styles.wrap}>
+      <Prompt>מה שמעתם? כתבו</Prompt>
+      <View style={styles.audio}>
+        <AudioButton size="xl" muted={!enabled} playing={playing} onPress={() => play(exercise.audio)} testID="audio" />
+        <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
+      </View>
+      <TypingField allowModes disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
+    </View>
+  );
+}
+
+/** type_translit: Arabic shown -> type its Hebrew transliteration (no mode switch). */
+export function TypeTranslit({ exercise, gender, onAnswerChange, disabled, onSubmit }: ExerciseProps<'type_translit'>) {
+  const { play, enabled } = useArabicAudio();
+  return (
+    <View style={styles.wrap}>
+      <Prompt>כתבו בתעתיק עברי</Prompt>
+      <View style={styles.audio}>
+        {/* The learner is asked for the transliteration, so it must not be shown here: showTranslit=false. */}
+        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={false} size="XL" />
+        <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />
+      </View>
+      <TypingField allowModes={false} forcedMode="translit" disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: space.s5, alignSelf: 'stretch' },
+  audio: { alignItems: 'center', gap: space.s3 },
+  field: { gap: space.s4, alignSelf: 'stretch' },
+  toggle: { flexDirection: 'row', height: 48, borderRadius: 14, borderWidth: 2, overflow: 'hidden' },
+  half: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  input: { minHeight: 56, borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s5, writingDirection: 'rtl', textAlign: 'right' },
+  inputAr: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize },
+  inputHe: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize },
+});

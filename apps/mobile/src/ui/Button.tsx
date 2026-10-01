@@ -124,16 +124,18 @@ export function Button({
     pressable: {
       width: fullWidth ? '100%' : undefined,
     },
+    // The depth edge sits behind the face, offset down; the face stays in normal flow so the
+    // button sizes to its label (an absolute face collapsed non-fullWidth buttons).
     depth: {
+      position: 'absolute',
+      top: config.depth,
+      start: 0,
+      end: 0,
       height: config.height,
       borderRadius: config.radius,
       backgroundColor: depthColor,
     },
     faceContainer: {
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      right: 0,
       height: config.height,
       borderRadius: config.radius,
       backgroundColor: faceColor,

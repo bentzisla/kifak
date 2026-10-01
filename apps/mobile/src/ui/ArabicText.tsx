@@ -102,10 +102,9 @@ export function ArabicText({
 
   const styles = StyleSheet.create({
     arabicText: {
-      fontFamily: 'NotoNaskhArabic',
+      fontFamily: arStyle.fontFamily,
       fontSize: arStyle.fontSize,
       lineHeight: arStyle.lineHeight,
-      fontWeight: arStyle.fontWeight,
       color: textColor,
       writingDirection: 'rtl',
       paddingTop: paddingVertical,
@@ -113,16 +112,15 @@ export function ArabicText({
       includeFontPadding: false,
     },
     translitText: {
-      fontFamily: 'Rubik',
+      fontFamily: trStyle.fontFamily,
       fontSize: trStyle.fontSize,
       lineHeight: trStyle.lineHeight,
-      fontWeight: trStyle.fontWeight,
       color: theme.colors.textSecondary,
       writingDirection: 'rtl',
       marginTop: space.s1,
     },
     container: {
-      flex: 0,
+      // No `flex: 0` here: on web it means flex-basis 0, which collapsed the box and made the next sibling overlap.
       alignItems: 'flex-start',
     },
   });

@@ -12,6 +12,7 @@ import {
   isGraded,
   progress,
   resolveGender,
+  skipSpeakingFromHere,
   submit,
   type AnswerContext,
   type SessionState,
@@ -65,6 +66,23 @@ const find = (kind: Exercise['kind']) => {
 describe('session rules', () => {
   const lesson = lessons[1]!;
   const ctx = ctxFor('m');
+
+  it("skipSpeakingFromHere drops the remaining speak exercises from progress and accuracy", () => {
+    let s = createSession(lesson, open);
+    const speakCount = s.exercises.filter((x) => x.exercise.kind === 'speak' || x.exercise.kind === 'speak_respond').length;
+    expect(speakCount).toBeGreaterThan(0);
+    const total = s.totalGraded;
+    s = skipSpeakingFromHere(s);
+    expect(s.totalGraded).toBe(total - speakCount);
+    while (!isFinished(s)) {
+      const cur = current(s)!;
+      expect(['speak', 'speak_respond']).not.toContain(cur.exercise.kind);
+      if (isGraded(cur.exercise)) s = submit(s, correctAnswerFor(cur.exercise, ctx), ctx).state;
+      s = advance(s);
+    }
+    expect(progress(s)).toBe(1);
+    expect(finishSession(s, lesson).accuracy).toBe(1);
+  });
 
   it('wrong answer re-queues at the end, once per wrong attempt', () => {
     let s = createSession(lesson, open);

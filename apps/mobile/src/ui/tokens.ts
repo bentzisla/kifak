@@ -160,110 +160,93 @@ type TypeStyle = {
 export const type = {
   // Hebrew UI styles
   heDisplay: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_800ExtraBold',
     fontSize: 32,
     lineHeight: 40,
-    fontWeight: '800' as const,
   },
   heH1: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_800ExtraBold',
     fontSize: 26,
     lineHeight: 34,
-    fontWeight: '800' as const,
   },
   heH2: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_700Bold',
     fontSize: 21,
     lineHeight: 28,
-    fontWeight: '700' as const,
   },
   heH3: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_700Bold',
     fontSize: 18,
     lineHeight: 26,
-    fontWeight: '700' as const,
   },
   heBody: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_400Regular',
     fontSize: 16,
     lineHeight: 26,
-    fontWeight: '400' as const,
   },
   heBodyStrong: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_700Bold',
     fontSize: 16,
     lineHeight: 26,
-    fontWeight: '700' as const,
   },
   heButton: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_800ExtraBold',
     fontSize: 17,
     lineHeight: 22,
-    fontWeight: '800' as const,
   },
   heSmall: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_500Medium',
     fontSize: 14,
     lineHeight: 22,
-    fontWeight: '500' as const,
   },
   heCaption: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_500Medium',
     fontSize: 12,
     lineHeight: 18,
-    fontWeight: '500' as const,
   },
 
   // Arabic content styles (§3.2)
   arS: {
-    fontFamily: 'NotoNaskhArabic',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 20,
     lineHeight: 38,
-    fontWeight: '500' as const,
   },
   arM: {
-    fontFamily: 'NotoNaskhArabic',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 25,
     lineHeight: 48,
-    fontWeight: '500' as const,
   },
   arL: {
-    fontFamily: 'NotoNaskhArabic',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 32,
     lineHeight: 60,
-    fontWeight: '500' as const,
   },
   arXL: {
-    fontFamily: 'NotoNaskhArabic',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 44,
     lineHeight: 80,
-    fontWeight: '500' as const,
   },
   arHero: {
-    fontFamily: 'NotoNaskhArabic',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 56,
     lineHeight: 96,
-    fontWeight: '500' as const,
   },
 
   // Transliteration styles (stacked below Arabic)
   trS: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_500Medium',
     fontSize: 13,
     lineHeight: 22,
-    fontWeight: '500' as const,
   },
   trM: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_500Medium',
     fontSize: 15,
     lineHeight: 24,
-    fontWeight: '500' as const,
   },
   trL: {
-    fontFamily: 'Rubik',
+    fontFamily: 'Rubik_500Medium',
     fontSize: 18,
     lineHeight: 28,
-    fontWeight: '500' as const,
   },
 } as const;
 

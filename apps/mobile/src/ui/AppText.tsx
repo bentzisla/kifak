@@ -34,7 +34,6 @@ export function AppText({
       fontFamily: typeStyle.fontFamily,
       fontSize: typeStyle.fontSize,
       lineHeight: typeStyle.lineHeight,
-      fontWeight: typeStyle.fontWeight,
       color: textColor,
       writingDirection: 'rtl',
     },
