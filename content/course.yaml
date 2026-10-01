@@ -4,7 +4,7 @@ title: Spoken Levantine Arabic (Palestinian/Israeli) for Hebrew speakers
 uiLocale: he
 targetLocale: ar-PS
 version: 0.1.0
-# v1 supports only these exercise kinds (ADR 0002). Others are rejected by the validator.
+# v1 supports only these exercise kinds (ADR 0002, amended by ADR 0003). Others are rejected by the validator.
 enabledExerciseKinds:
 - intro_card
 - grammar_tip
@@ -14,6 +14,8 @@ enabledExerciseKinds:
 - tile_build
 - tile_build_he
 - type_translit
+- type_ar
+- listen_type
 - match_pairs
 - fill_gap
 - speak

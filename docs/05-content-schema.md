@@ -86,9 +86,9 @@ type Exercise =
   | { kind: "translate_select"; promptHe: string; options: ArText[]; answer: number }           // HE → pick AR
   | { kind: "tile_build"; promptHe: string; answer: ArText; distractors: string[] }             // build AR from word tiles
   | { kind: "tile_build_he"; prompt: ArText; answerHe: string; distractorsHe: string[] }        // build HE from tiles
-  | { kind: "type_ar"; promptHe: string; answers: string[]; answersByGender?: Partial<Record<Gender, string[]>> } // type AR; byGender picks by user's address gender
+  | { kind: "type_ar"; promptHe: string; answers: string[]; answersByGender?: Partial<Record<Gender, string[]>>; answersTranslit?: string[] } // type AR or HE transliteration (ADR 0003)
   | { kind: "type_translit"; prompt: ArText; answers: string[] }                                 // type HE transliteration
-  | { kind: "listen_type"; audio: ItemId | ArText; answers: string[] }                           // dictation
+  | { kind: "listen_type"; audio: ItemId | ArText; answers: string[]; answersTranslit?: string[] } // dictation, AR or HE transliteration
   | { kind: "match_pairs"; pairs: { ar: ArText; he: string }[] }                                 // 4–5 pairs
   | { kind: "fill_gap"; sentence: ArText; gapIndex: number; options: string[]; answer: number }
   | { kind: "speak"; target: ArText; promptHe?: string }                                         // repeat / say
@@ -110,6 +110,8 @@ interface SpeakingChallenge { promptHe: string; turns: DialogueLine[]; rubricHe:
 
 ### Answer-matching rules (implemented in `packages/core/answer-match`)
 Arabic input normalization before comparison: strip tashkeel & tatweel; unify أ إ آ → ا; ى → ي (final); ة ↔ ه (final) accepted; ؤ ئ → ء-family tolerant; collapse whitespace; ignore punctuation. Then accept if equal to any `answers[]` / `acceptedVariants`, or within **1 edit per 6 chars** → "almost correct, check spelling" (counts correct, shows diff). Hebrew transliteration: strip niqqud, unify ח'/כ, ק/כ; same edit tolerance.
+
+`type_ar` / `listen_type` accept either input mode (ADR 0003): Arabic input is matched against `answers`/`answersByGender`/`acceptedVariants`; transliteration input against `answersTranslit`, or, when that is absent, the `heTranslit` of lexicon items whose `ar` equals an answer.
 
 ## 3. Pipeline
 
