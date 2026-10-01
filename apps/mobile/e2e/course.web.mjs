@@ -84,7 +84,7 @@ async function playLesson(lesson) {
         case 'dialogue':
           for (const line of ex.lines) {
             if (!line.userTask) continue;
-            await pause(1500);
+            await awaitTask(line);
             if (line.userTask === 'speak') await click('self-ok');
             else if (line.userTask === 'select') await click('option-' + line.answer);
             else { await tiles(rg(line.text).ar); await click('line-check'); }
