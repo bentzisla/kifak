@@ -1,0 +1,116 @@
+id: u06.l1
+type: intro
+newItems:
+  - w.wahed
+  - w.itnen
+  - w.talaate
+  - w.arbaa
+  - w.khamse
+  - w.addesh
+  - w.shekel
+reviewItems:
+  - w.aah
+  - w.laa
+  - w.shukran
+exercises:
+  - kind: intro_card
+    item: w.wahed
+  - kind: intro_card
+    item: w.itnen
+  - kind: intro_card
+    item: w.talaate
+  - kind: intro_card
+    item: w.arbaa
+  - kind: intro_card
+    item: w.khamse
+  - kind: intro_card
+    item: w.addesh
+  - kind: intro_card
+    item: w.shekel
+  - kind: tip_card
+    titleHe: "ثلاثة: כותבים ث, אומרים ת"
+    bodyHe: 'בספרים המילה ثلاثة נקראת "תלאתה". בדיבור יומיומי האות ث נהגית כמו ת, והסיומת נהגית "ה" קלה: תַלַאתֶה. הכתיב נשאר אותו כתיב, וההגייה היא שמשתנה. כך גם اثنين: אִתְנֵין.'
+    examples:
+      - ar: ثلاثة
+        heTranslit: תַלַאתֶה
+      - ar: اثنين
+        heTranslit: אִתְנֵין
+  - kind: listen_select
+    prompt: w.talaate
+    options:
+      - "1"
+      - "3"
+      - "4"
+      - "5"
+    answer: 1
+    explainHe: "ث נהגית כאן כמו ת: תַלַאתֶה."
+  - kind: listen_select
+    prompt: w.khamse
+    options:
+      - "2"
+      - "4"
+      - "5"
+      - "3"
+    answer: 2
+  - kind: match_pairs
+    pairs:
+      - ar:
+          ar: واحد
+          heTranslit: וַאחֵד
+        he: "1"
+      - ar:
+          ar: اثنين
+          heTranslit: אִתְנֵין
+        he: "2"
+      - ar:
+          ar: ثلاثة
+          heTranslit: תַלַאתֶה
+        he: "3"
+      - ar:
+          ar: أربعة
+          heTranslit: אַרְבַּעַה
+        he: "4"
+  - kind: listen_select
+    prompt: w.addesh
+    options:
+      - 'כמה עולה?'
+      - 'מה שלומך?'
+      - 'איפה זה?'
+      - 'יש?'
+    answer: 0
+  - kind: match_pairs
+    pairs:
+      - ar:
+          ar: خمسة
+          heTranslit: ח'ַמְסֶה
+        he: "5"
+      - ar:
+          ar: شيكل
+          heTranslit: שֵיכֶּל
+        he: שקל
+      - ar:
+          ar: قدّيش
+          heTranslit: אַדֵּיש
+        he: כמה עולה?
+      - ar:
+          ar: أربعة
+          heTranslit: אַרְבַּעַה
+        he: "4"
+  - kind: translate_select
+    promptHe: שלוש
+    options:
+      - ar: واحد
+        heTranslit: וַאחֵד
+      - ar: ثلاثة
+        heTranslit: תַלַאתֶה
+      - ar: أربعة
+        heTranslit: אַרְבַּעַה
+      - ar: خمسة
+        heTranslit: ח'ַמְסֶה
+    answer: 1
+  - kind: speak
+    target:
+      ar: خمسة شيكل
+      heTranslit: ח'ַמְסֶה שֵיכֶּל
+    promptHe: "אמרו: חמישה שקלים"
+    explainHe: 'אחרי מספר, שקל נשאר ביחיד: خمسة شيكل, בלי "שקלים".'

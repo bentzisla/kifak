@@ -2,10 +2,11 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { getUnit } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Card, space } from '@/ui';
+import { AppText, Card, Icon, space } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
+import { rowFromRight } from '../components/layout';
 import type { ExerciseProps } from '../types';
 
 /** grammar_tip carries no data of its own: it shows the unit's `grammarTip` (title, body, examples). */
@@ -17,9 +18,12 @@ export function GrammarTip({ gender, lessonId }: ExerciseProps<'grammar_tip'>) {
   return (
     <ScrollView contentContainerStyle={styles.wrap}>
       <Card variant="tip" style={styles.card}>
-        <AppText variant="heH2" style={{ textAlign: 'right' }}>
-          {`💡 ${tip.titleHe}`}
-        </AppText>
+        <View style={styles.titleRow}>
+          <Icon name="lightbulb" size={24} color="primary" />
+          <AppText variant="heH2" style={{ textAlign: 'right', flexShrink: 1 }}>
+            {tip.titleHe}
+          </AppText>
+        </View>
         <AppText variant="heBody" style={{ textAlign: 'right' }}>
           {tip.bodyHe}
         </AppText>
@@ -40,5 +44,6 @@ export function GrammarTip({ gender, lessonId }: ExerciseProps<'grammar_tip'>) {
 const styles = StyleSheet.create({
   wrap: { gap: space.s4 },
   card: { gap: space.s3 },
+  titleRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
   example: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
 });

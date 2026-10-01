@@ -1,0 +1,217 @@
+# TODO(native): Dialogue: Karim joins with "وأنا؟ أخوي كبير، وأختي زغيرة" - natural transition?
+# TODO(native): إنتَ متجوّز؟ / إنتِ متجوّزة؟ - spoken question form (spec Q6).
+id: u07.l5
+type: real_life
+newItems:
+  - w.mitjawwiz
+  - w.kbeer
+  - w.zghir
+reviewItems:
+  - c.mashallah
+  - c.endak_wlad
+  - w.wlad
+  - w.ibni
+  - w.axuuy
+  - w.ukhti
+  - w.axuuk
+  - w.ismu
+  - w.isma
+  - f.shu_ism_X
+  - f.hada_X
+  - c.ma_endi
+  - w.ya
+exercises:
+  - kind: intro_card
+    item: w.mitjawwiz
+  - kind: intro_card
+    item: w.kbeer
+  - kind: intro_card
+    item: w.zghir
+  - kind: tip_card
+    titleHe: תואר מסכים עם מי שמדברים עליו
+    bodyHe: "התואר משתנה בין זכר לנקבה: أخوي كبير, אבל أختي كبيرة. כשמדברים על עצמך זה לפי המין שלך: أنا متجوّز או أنا متجوّزة. ושימו לב: בדיבור אומרים زغير, לא صغير."
+    examples:
+      - ar: أخوي كبير
+        heTranslit: אַח'וּי כְּבִיר
+      - ar: أختي زغيرة
+        heTranslit: אֻח'ְתִי זְע'ִירֶה
+  - kind: listen_select
+    prompt: w.kbeer
+    options:
+      - 'גדול'
+      - 'קטן'
+      - 'נשוי'
+      - 'טוב'
+    answer: 0
+  - kind: listen_select
+    prompt:
+      ar: أختي زغيرة
+      heTranslit: אֻח'ְתִי זְע'ִירֶה
+    options:
+      - 'אחותי קטנה'
+      - 'אחותי גדולה'
+      - 'אחי קטן'
+      - 'אחותי נשואה'
+    answer: 0
+    explainHe: زغيرة עם סיומת הנקבה, כי אחותי נקבה.
+  - kind: what_would_you_say
+    situationHe: אבו סמיר שואל אם {אתה נשוי|את נשואה}. {ענה|עני} שכן, {שאתה|שאת} {נשוי|נשואה}.
+    options:
+      - &a1
+        ar: آه، أنا متجوّز / آه، أنا متجوّزة
+        heTranslit: אַהּ, אַנַא מִתְג'ַוֵּז / אַהּ, אַנַא מִתְג'ַוְּזֶה
+        byGender:
+          m:
+            ar: آه، أنا متجوّز
+            heTranslit: אַהּ, אַנַא מִתְג'ַוֵּז
+          f:
+            ar: آه، أنا متجوّزة
+            heTranslit: אַהּ, אַנַא מִתְג'ַוְּזֶה
+      - ar: لأ، ما عندي ولاد
+        heTranslit: לַאא, מַא עִנְדִי וְלַאד
+      - ar: آه، هاد أخوي
+        heTranslit: אַהּ, הַאד אַח'וּי
+      - ar: ما شاء الله
+        heTranslit: מַאשַאלְלַה
+    answer: 0
+  - kind: what_would_you_say
+    situationHe: אבו סמיר מספר שנולד לו נכד. איך מגיבים?
+    options:
+      - ar: ما شاء الله!
+        heTranslit: מַאשַאלְלַה!
+      - ar: ما عندي ولاد
+        heTranslit: מַא עִנְדִי וְלַאד
+      - ar: شو اسمك؟
+        heTranslit: שוּ אִסְמַכּ?
+      - ar: هاي ستّي
+        heTranslit: הַאי סִתִּי
+    answer: 0
+  - kind: tile_build
+    promptHe: אחי גדול
+    answer:
+      ar: أخوي كبير
+      heTranslit: אַח'וּי כְּבִיר
+    distractors:
+      - أخوك
+      - زغير
+      - عندي
+  - kind: tile_build
+    promptHe: אחותי קטנה
+    answer:
+      ar: أختي زغيرة
+      heTranslit: אֻח'ְתִי זְע'ִירֶה
+    distractors:
+      - كبيرة
+      - أخوي
+      - ولد
+    explainHe: אחותי נקבה, לכן زغيرة עם סיומת הנקבה ולא زغير.
+  - kind: tile_build
+    promptHe: אחי נשוי
+    answer:
+      ar: أخوي متجوّز
+      heTranslit: אַח'וּי מִתְג'ַוֵּז
+    distractors:
+      - متجوّزة
+      - أختي
+      - كبير
+  - kind: speak_respond
+    questionAudio:
+      ar: عندَك ولاد؟ / عندِك ولاد؟
+      heTranslit: עִנְדַכּ וְלַאד? / עִנְדִכּ וְלַאד?
+      byGender:
+        m:
+          ar: عندَك ولاد؟
+          heTranslit: עִנְדַכּ וְלַאד?
+        f:
+          ar: عندِك ولاد؟
+          heTranslit: עִנְדִכּ וְלַאד?
+    expected:
+      - ar: آه، عندي ولد وبنت
+        heTranslit: אַהּ, עִנְדִי וַלַד וּבִּנְת
+      - ar: آه، عندي ولاد
+        heTranslit: אַהּ, עִנְדִי וְלַאד
+      - ar: لأ، ما عندي ولاد
+        heTranslit: לַאא, מַא עִנְדִי וְלַאד
+    promptHe: שואלים אם יש לך ילדים. ענו.
+  - kind: speak_respond
+    questionAudio:
+      ar: شو اسم أخوك؟ / شو اسم أخوكِ؟
+      heTranslit: שוּ אִסְם אַח'וּכּ? / שוּ אִסְם אַח'וּכִּי?
+      byGender:
+        m:
+          ar: شو اسم أخوك؟
+          heTranslit: שוּ אִסְם אַח'וּכּ?
+        f:
+          ar: شو اسم أخوكِ؟
+          heTranslit: שוּ אִסְם אַח'וּכִּי?
+    expected:
+      - ar: أخوي كبير. اسمو داني
+        heTranslit: אַח'וּי כְּבִיר. אִסְמוֹ דַּאנִי
+    promptHe: "שואלים מה שם אחיך. ענו: אחי גדול, שמו דני."
+  - kind: speak_respond
+    questionAudio:
+      ar: إنتَ متجوّز؟ / إنتِ متجوّزة؟
+      heTranslit: אִנְתַ מִתְג'ַוֵּז? / אִנְתִ מִתְג'ַוְּזֶה?
+      byGender:
+        m:
+          ar: إنتَ متجوّز؟
+          heTranslit: אִנְתַ מִתְג'ַוֵּז?
+        f:
+          ar: إنتِ متجوّزة؟
+          heTranslit: אִנְתִ מִתְג'ַוְּזֶה?
+    expected:
+      - *a1
+    promptHe: שואלים אם {אתה נשוי|את נשואה}. ענו שכן.
+  - kind: dialogue
+    lines:
+      - speaker: user
+        text:
+          ar: عندك ولاد يا أبو سمير؟
+          heTranslit: עִנְדַכּ וְלַאד יַא אַבּוּ סַמִיר?
+        userTask: speak
+      - speaker: abu_samir
+        text:
+          ar: آه، عندي ولد وبنت. هاد ابني سمير.
+          heTranslit: אַהּ, עִנְדִי וַלַד וּבִּנְת. הַאד אִבְּנִי סַמִיר.
+      - speaker: user
+        text:
+          ar: ما شاء الله! شو اسم بنتك؟
+          heTranslit: מַאשַאלְלַה! שוּ אִסְם בִּנְתַכּ?
+        userTask: tile_build
+        distractors:
+          - اسمها
+          - أخوك
+          - ابنك
+      - speaker: abu_samir
+        text:
+          ar: اسمها ليلى.
+          heTranslit: אִסְמְהַא לֵילַא.
+      - speaker: karim
+        text:
+          ar: وأنا؟ أخوي كبير، وأختي زغيرة.
+          heTranslit: וַאַנַא? אַח'וּי כְּבִיר, וְאֻח'ְתִי זְע'ִירֶה.
+      - speaker: user
+        text:
+          ar: شو اسم أخوك؟
+          heTranslit: שוּ אִסְם אַח'וּכּ?
+        userTask: speak
+      - speaker: karim
+        text:
+          ar: اسمو سامر. وأخوك؟ شو اسمو؟ / اسمو سامر. وأخوكِ؟ شو اسمو؟
+          heTranslit: אִסְמוֹ סַאמֵר. וְאַח'וּכּ? שוּ אִסְמוֹ? / אִסְמוֹ סַאמֵר. וְאַח'וּכִּי? שוּ אִסְמוֹ?
+          byGender:
+            m:
+              ar: اسمو سامر. وأخوك؟ شو اسمو؟
+              heTranslit: אִסְמוֹ סַאמֵר. וְאַח'וּכּ? שוּ אִסְמוֹ?
+            f:
+              ar: اسمو سامر. وأخوكِ؟ شو اسمو؟
+              heTranslit: אִסְמוֹ סַאמֵר. וְאַח'וּכִּי? שוּ אִסְמוֹ?
+      - speaker: user
+        text:
+          ar: أخوي كبير. اسمو داني.
+          heTranslit: אַח'וּי כְּבִיר. אִסְמוֹ דַּאנִי.
+        userTask: speak
+      - speaker: karim
+        text:
+          ar: ما شاء الله!
+          heTranslit: מַאשַאלְלַה!

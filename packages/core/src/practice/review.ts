@@ -3,7 +3,7 @@ import { testedItems } from '../engine/answers';
 import { PRACTICE_MAX_ITEMS, type ItemState } from '../srs/practice';
 
 /** Exercises never used in a review: teaching-only cards, and dialogues (too long for a quick review). */
-const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'dialogue']);
+const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue']);
 /** At most this many exercises per item. */
 export const REVIEW_EXERCISES_PER_ITEM = 2;
 export const REVIEW_MAX_EXERCISES = 15;

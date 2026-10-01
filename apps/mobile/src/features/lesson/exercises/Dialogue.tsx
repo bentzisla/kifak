@@ -1,14 +1,13 @@
 import type { DialogueLine } from '@app/content-schema';
-import { checkAnswer, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
+import { checkAnswer, heG, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { course, lexicon } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, space, useTheme } from '@/ui';
+import { AppText, Button, Icon, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
-import { AudioButton } from '../components/AudioButton';
 import { ChoiceList } from '../components/ChoiceList';
 import { alignStart } from '../components/layout';
 import { Prompt } from '../components/Prompt';
@@ -17,48 +16,111 @@ import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { correctHaptic, wrongHaptic } from '../haptics';
 import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
+import { Avatar, SceneHeader, speakerColor } from './dialogue/parts';
 
-const CHARACTER_LINE_MS = 900;
+const TYPING_MS = 700;
 const RIGHT_FEEDBACK_MS = 900;
 const WRONG_FEEDBACK_MS = 2200;
+const AUDIO_START_CHECK_MS = 450;
+const AUDIO_HARD_CAP_MS = 10000;
+
+/** Minimum time a character line stays on screen: ~1.2 s + 60 ms per Arabic character, capped at 4 s. */
+export const readingDelayMs = (arabic: string) => Math.min(4000, 1200 + 60 * arabic.length);
+
+type Colors = ReturnType<typeof useTheme>['theme']['colors'];
 
 /**
- * dialogue: a chat. Character lines appear in sequence (and play), user lines with a `userTask` are answered
- * inline: `select` (tap an option), `tile_build` (own "בדיקה" button, testID `line-check`), `speak` (record &
- * compare flow, `self-ok`). Each user line gets immediate ✓/✗ feedback in its bubble, then the chat moves on
- * (a wrong line shows the correct text and does NOT repeat). Once every line is done the whole dialogue answer
- * is reported (`{kind:'dialogue', lines}`) and the shell grades it once and shows the summary sheet.
+ * dialogue: a paced chat. A scene header says who is talking; then ONE line at a time: a character's line shows
+ * a "typing…" indicator, appears, plays, and the next line follows once the audio is done and the reading delay
+ * has passed, or at once on "הבא" (testID `dialogue-next`) / a tap on the chat area. On the learner's turn
+ * (`userTask`) the chat waits: `select` (tap an option), `tile_build` (own "בדיקה" button, testID `line-check`),
+ * `speak` (record & compare flow, `self-ok`). Each user line gets immediate ✓/✗ feedback in its bubble, then the
+ * chat moves on (a wrong line shows the correct text and does NOT repeat). Once every line is done the whole
+ * dialogue answer is reported (`{kind:'dialogue', lines}`) and the shell grades it once and shows the summary sheet.
  */
 export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disabled, skipSpeaking }: ExerciseProps<'dialogue'>) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const { play } = useArabicAudio();
+  const { play, playing } = useArabicAudio();
   const lines = exercise.lines;
   const [cur, setCur] = useState(0);
+  const [phase, setPhase] = useState<'typing' | 'shown'>('typing');
+  const [minDone, setMinDone] = useState(false);
+  const [audioDone, setAudioDone] = useState(false);
   const [answers, setAnswers] = useState<SimpleAnswer[]>([]);
   const [results, setResults] = useState<Record<number, CheckResult | 'skipped'>>({});
   const reported = useRef(false);
+  const playingRef = useRef(playing);
+  playingRef.current = playing;
+  const audioStarted = useRef(false);
+  const showNow = useRef<() => void>(() => undefined);
 
-  const npc = course.characters.find((ch) => lines.some((l) => l.speaker === ch.id));
+  const characterOf = (speaker: string) => course.characters.find((ch) => ch.id === speaker);
   const speakerGenderOf = (speaker: string): 'm' | 'f' | undefined => {
-    const g = course.characters.find((ch) => ch.id === speaker)?.gender;
+    const g = characterOf(speaker)?.gender;
     return g === 'm' || g === 'f' ? g : undefined;
   };
-  const nameOf = (speaker: string) =>
-    speaker === 'user' ? 'אתם' : (course.characters.find((ch) => ch.id === speaker)?.nameHe ?? speaker);
+  const learnerLabel = heG('{אתה|את}', gender);
+  const nameOf = (speaker: string) => (speaker === 'user' ? learnerLabel : (characterOf(speaker)?.nameHe ?? speaker));
+
+  const cast = useMemo(() => {
+    const ids: string[] = [];
+    for (const l of lines) if (l.speaker !== 'user' && !ids.includes(l.speaker)) ids.push(l.speaker);
+    return ids.map((id) => course.characters.find((ch) => ch.id === id) ?? { id, nameHe: id, descriptionHe: '' });
+  }, [lines]);
 
   const line: DialogueLine | undefined = lines[cur];
   const isTask = !!line && line.speaker === 'user' && line.userTask !== undefined;
   const isDone = cur >= lines.length;
+  const isCharLine = !!line && line.speaker !== 'user';
 
-  // Character lines (and user lines without a task) just play and move on.
+  // Pace the current non-task line: typing -> shown (+audio) -> wait for audio and reading delay -> advance.
   useEffect(() => {
+    setMinDone(false);
+    setAudioDone(false);
+    audioStarted.current = false;
     if (!line || isTask) return;
-    if (line.speaker !== 'user') play(line.text, { speakerGender: speakerGenderOf(line.speaker) });
-    const t = setTimeout(() => setCur((x) => x + 1), CHARACTER_LINE_MS);
-    return () => clearTimeout(t);
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let shown = false;
+    const show = () => {
+      if (shown) return;
+      shown = true;
+      setPhase('shown');
+      if (line.speaker !== 'user') play(line.text, { speakerGender: speakerGenderOf(line.speaker) });
+      timers.push(setTimeout(() => setMinDone(true), readingDelayMs(resolveGender(line.text, gender).ar)));
+      timers.push(
+        setTimeout(() => {
+          if (playingRef.current) audioStarted.current = true;
+          else setAudioDone(true); // no audio (muted / no clip): nothing to wait for
+        }, AUDIO_START_CHECK_MS),
+      );
+      timers.push(setTimeout(() => setAudioDone(true), AUDIO_HARD_CAP_MS));
+    };
+    showNow.current = show;
+    if (isCharLine) {
+      setPhase('typing');
+      timers.push(setTimeout(show, TYPING_MS));
+    } else show();
+    return () => timers.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur]);
+
+  useEffect(() => {
+    if (!playing && audioStarted.current) setAudioDone(true);
+  }, [playing]);
+
+  const advance = () => setCur((x) => x + 1);
+
+  useEffect(() => {
+    if (line && !isTask && phase === 'shown' && minDone && audioDone) advance();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, minDone, audioDone, cur]);
+
+  const onNext = () => {
+    if (!line || isTask) return;
+    if (phase === 'typing') showNow.current();
+    else advance();
+  };
 
   // Whole dialogue answered.
   useEffect(() => {
@@ -91,52 +153,71 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur, skipSpeaking]);
 
-  const visible = Math.min(cur, lines.length - 1);
   const answered = (i: number) => results[i] !== undefined;
+  // Lines up to and including the current one are on screen; the current character line is a typing tag first.
+  const shownCount = Math.min(cur + 1, lines.length);
+  const typingNow = isCharLine && phase === 'typing' && !isDone;
+  const firstName = cast[0]?.nameHe;
 
   return (
     <View style={styles.wrap}>
-      <Prompt>{`שיחה עם ${npc ? npc.nameHe : 'דמות'}`}</Prompt>
-      {lines.slice(0, visible + 1).map((l, i) => {
-        const mine = l.speaker === 'user';
-        const isLast = i === visible;
-        const pendingTask = mine && l.userTask !== undefined && !answered(i);
-        const res = results[i];
-        const shownText = mine && l.userTask === 'select' && l.options && l.answer !== undefined ? l.options[l.answer]! : l.text;
-        return (
-          <View key={i} style={[styles.bubbleWrap, { alignSelf: mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart }]}>
-            <AppText variant="heCaption" color="textSecondary">
-              {nameOf(l.speaker)}
-            </AppText>
-            <View
-              style={[
-                styles.bubble,
-                {
-                  backgroundColor: mine ? c.primarySoft : c.surface,
-                  borderColor: res && res !== 'skipped' ? (res.verdict === 'wrong' ? c.error : c.success) : c.border,
-                  borderStyle: pendingTask ? 'dashed' : 'solid',
-                },
-              ]}
-            >
-              {pendingTask ? (
-                <AppText variant="heSmall" color="textSecondary">
-                  התור שלכם…
-                </AppText>
-              ) : (
-                <View style={styles.bubbleRow}>
-                  <ArabicBlock text={shownText} gender={gender} showTranslit={showTranslit} size={isLast ? 'M' : 'S'} />
-                  {!mine && <AudioButton size="sm" onPress={() => play(l.text, { speakerGender: speakerGenderOf(l.speaker) })} />}
-                </View>
-              )}
-              {res && res !== 'skipped' && (
-                <AppText variant="heSmall" style={{ color: res.verdict === 'wrong' ? c.error : c.success }}>
-                  {res.verdict === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
-                </AppText>
-              )}
+      <Prompt>{`שיחה עם ${firstName ?? 'דמות'}`}</Prompt>
+      <SceneHeader cast={cast} learnerLabel={learnerLabel} borderColor={c.border} bg={c.surface} />
+      <Pressable onPress={onNext} accessibilityLabel="הבא" style={styles.chat} disabled={!line || isTask}>
+        {lines.slice(0, shownCount).map((l, i) => {
+          const mine = l.speaker === 'user';
+          const isLast = i === cur;
+          if (isLast && typingNow) return <SpeakerTag key={i} id={l.speaker} name={nameOf(l.speaker)} mine={false} typing c={c} />;
+          const pendingTask = mine && l.userTask !== undefined && !answered(i);
+          const res = results[i];
+          const shownText = mine && l.userTask === 'select' && l.options && l.answer !== undefined ? l.options[l.answer]! : l.text;
+          const newSpeaker = i === 0 || lines[i - 1]!.speaker !== l.speaker;
+          const side = mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
+          const color = speakerColor(l.speaker);
+          return (
+            <View key={i} style={[styles.bubbleWrap, { alignSelf: side }]}>
+              {newSpeaker && <SpeakerTag id={l.speaker} name={nameOf(l.speaker)} mine={mine} c={c} />}
+              <View
+                style={[
+                  styles.bubble,
+                  {
+                    backgroundColor: mine ? c.primarySoft : c.surface,
+                    borderColor: res && res !== 'skipped' ? (res.verdict === 'wrong' ? c.error : c.success) : mine ? c.border : color,
+                    borderStyle: pendingTask ? 'dashed' : 'solid',
+                  },
+                ]}
+              >
+                {pendingTask ? (
+                  <AppText variant="heSmall" color="textSecondary">
+                    התור שלכם…
+                  </AppText>
+                ) : (
+                  <View style={styles.bubbleRow}>
+                    <ArabicBlock text={shownText} gender={gender} showTranslit={showTranslit} size={isLast ? 'M' : 'S'} />
+                    {!mine && (
+                      <Pressable
+                        onPress={() => play(l.text, { speakerGender: speakerGenderOf(l.speaker) })}
+                        accessibilityRole="button"
+                        accessibilityLabel="השמעה"
+                        hitSlop={10}
+                        testID={`dialogue-replay-${i}`}
+                      >
+                        <Icon name="speaker" size={20} color={color} />
+                      </Pressable>
+                    )}
+                  </View>
+                )}
+                {res && res !== 'skipped' && (
+                  <AppText variant="heSmall" style={{ color: res.verdict === 'wrong' ? c.error : c.success }}>
+                    {res.verdict === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
+                  </AppText>
+                )}
+              </View>
             </View>
-          </View>
-        );
-      })}
+          );
+        })}
+      </Pressable>
+      {line && !isTask && !isDone && <Button title="הבא" variant="secondary" onPress={onNext} testID="dialogue-next" />}
       {isTask && line && !answered(cur) && (
         <TaskArea
           key={cur}
@@ -147,6 +228,23 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
           onCommit={commit}
           skipSpeaking={!!skipSpeaking}
         />
+      )}
+    </View>
+  );
+}
+
+function SpeakerTag({ id, name, mine, typing, c }: { id: string; name: string; mine: boolean; typing?: boolean; c: Colors }) {
+  const side = mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
+  return (
+    <View style={[styles.tag, { alignSelf: side }]} testID={typing ? 'dialogue-typing' : undefined}>
+      <Avatar id={id} label={name} size={24} />
+      <AppText variant="heCaption" style={{ color: speakerColor(id), fontWeight: '700' }}>
+        {name}
+      </AppText>
+      {typing && (
+        <AppText variant="heCaption" color="textSecondary">
+          מקליד…
+        </AppText>
       )}
     </View>
   );
@@ -206,6 +304,8 @@ function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<Task
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4, alignSelf: 'stretch' },
+  chat: { gap: space.s3, alignSelf: 'stretch' },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: space.s2 },
   bubbleWrap: { maxWidth: '88%', gap: space.s2 },
   bubble: { borderWidth: 2, borderRadius: 18, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   bubbleRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },

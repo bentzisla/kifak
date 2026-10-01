@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Card, Screen, Star8, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, Screen, Star8, useTheme } from '@/ui';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
 const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
@@ -91,7 +91,11 @@ export default function PracticeScreen() {
 
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 160 }}>
           <Star8 size={140}>
-            <AppText variant="heDisplay" color="onPrimarySoft">{none ? '؟' : allDone ? '✓' : String(dueCount)}</AppText>
+            {allDone ? (
+              <Icon name="check" size={56} color="onPrimarySoft" strokeWidth={3} />
+            ) : (
+              <AppText variant="heDisplay" color="onPrimarySoft">{none ? '؟' : String(dueCount)}</AppText>
+            )}
           </Star8>
         </View>
       </ScrollView>

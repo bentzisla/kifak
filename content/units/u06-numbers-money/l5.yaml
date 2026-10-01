@@ -1,0 +1,216 @@
+# TODO(native): "غالي كتير!" as an exclamation; "تمام" as a reply to a price; "وقدّيش" (و + قدّيش) spelled as one word.
+id: u06.l5
+type: real_life
+newItems:
+  - w.tisi3ta3sh
+  - w.ishreen
+  - c.mish_ghali
+reviewItems:
+  - w.ghali
+  - w.fluus
+  - w.addesh
+  - w.shekel
+  - f.addesh_X
+  - f.X_shekel
+  - w.sabaa
+  - w.khamse
+  - w.ashra
+  - w.ahwe
+  - w.aseer
+  - c.tfaddal
+  - w.ya
+  - w.shukran
+  - w.kteer
+  - c.tamam
+  - f.endi_X
+  - w.laa
+  - w.aah
+exercises:
+  - kind: intro_card
+    item: w.tisi3ta3sh
+  - kind: intro_card
+    item: w.ishreen
+  - kind: intro_card
+    item: c.mish_ghali
+  - kind: tip_card
+    titleHe: "تفضّلي: פונים לשומעת, לא לדובר"
+    bodyHe: אבו סמיר הוא גבר, אבל הוא אומר לג'ודי تفضّلي, בנקבה, כי הפנייה מתאימה למי שהוא מדבר איתה ולא למי שמדבר. כשאתם פונים לגבר או לאישה, גם אתם בוחרים לפי המאזין.
+    examples:
+      - ar: تفضّلي يا جودي
+        heTranslit: תְפַצַּ'לִי יַא ג'וּדִי
+  - kind: dialogue
+    lines:
+      - speaker: user
+        text:
+          ar: قدّيش القهوة؟
+          heTranslit: אַדֵּיש אִלְאַהְוֶה?
+        userTask: speak
+      - speaker: abu_samir
+        text:
+          ar: القهوة خمسة شيكل.
+          heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל.
+      - speaker: user
+        text:
+          ar: وقدّيش العصير؟
+          heTranslit: וְאַדֵּיש אִלְעַצִיר?
+        userTask: tile_build
+        distractors:
+          - القهوة
+          - شيكل
+          - غالي
+      - speaker: abu_samir
+        text:
+          ar: العصير سبعة شيكل.
+          heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל.
+      - speaker: user
+        text:
+          ar: غالي!
+          heTranslit: ע'ַאלִי!
+        userTask: speak
+      - speaker: abu_samir
+        text:
+          ar: لأ، مش غالي!
+          heTranslit: לַאא, מִש ע'ַאלִי!
+      - speaker: judy
+        text:
+          ar: عندي عشرة شيكل! بدّي عصير.
+          heTranslit: עִנְדִי עַשְׁרַה שֵיכֶּל! בִּדִּי עַצִיר.
+      - speaker: abu_samir
+        text:
+          ar: تفضّلي يا جودي.
+          heTranslit: תְפַצַּ'לִי יַא ג'וּדִי.
+      - speaker: user
+        text:
+          ar: شكرا كتير.
+          heTranslit: שֻכְּרַן כְּתִיר.
+        userTask: select
+        options:
+          - ar: شكرا كتير.
+            heTranslit: שֻכְּרַן כְּתִיר.
+          - ar: غالي!
+            heTranslit: ע'ַאלִי!
+          - ar: مش غالي
+            heTranslit: מִש ע'ַאלִי
+        answer: 0
+  - kind: speak_respond
+    questionAudio:
+      ar: العصير ثمنطعش شيكل.
+      heTranslit: אִלְעַצִיר תְמַנְטַעְש שֵיכֶּל.
+    expected:
+      - ar: غالي!
+        heTranslit: ע'ַאלִי!
+      - ar: غالي كتير!
+        heTranslit: ע'ַאלִי כְּתִיר!
+    promptHe: המוכר אומר שהמיץ עולה שמונה עשר שקלים. הגיבו שזה יקר.
+  - kind: speak_respond
+    questionAudio:
+      ar: القهوة خمسة شيكل.
+      heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל.
+    expected:
+      - ar: مش غالي
+        heTranslit: מִש ע'ַאלִי
+      - ar: تمام
+        heTranslit: תַמַאם
+    promptHe: הקפה עולה חמישה שקלים. הגיבו שזה לא יקר.
+    explainHe: 'מש + תואר = שלילה: مش غالي = "לא יקר".'
+  - kind: speak_respond
+    questionAudio:
+      ar: عندَك فلوس؟ / عندِك فلوس؟
+      heTranslit: עִנְדַכּ פְלוּס? / עִנְדִכּ פְלוּס?
+      byGender:
+        m:
+          ar: عندَك فلوس؟
+          heTranslit: עִנְדַכּ פְלוּס?
+        f:
+          ar: عندِك فلوس؟
+          heTranslit: עִנְדִכּ פְלוּס?
+    expected:
+      - ar: آه، عندي عشرين شيكل
+        heTranslit: אַהּ, עִנְדִי עִשְׁרִין שֵיכֶּל
+      - ar: عندي عشرين شيكل
+        heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
+    promptHe: שואלים אם יש לך כסף. ענו שיש לך עשרים שקלים.
+  - kind: what_would_you_say
+    situationHe: "{אתה רוצה|את רוצה} לשאול כמה עולה המיץ."
+    options:
+      - ar: قدّيش العصير؟
+        heTranslit: אַדֵּיש אִלְעַצִיר?
+      - ar: العصير غالي
+        heTranslit: אִלְעַצִיר ע'ַאלִי
+      - ar: عندي عصير
+        heTranslit: עִנְדִי עַצִיר
+      - ar: بدّي عصير
+        heTranslit: בִּדִּי עַצִיר
+    answer: 0
+    explainHe: לשאלת מחיר מתחילים ב-قدّيش.
+  - kind: what_would_you_say
+    situationHe: הקפה עולה תשעה עשר שקלים, ו{אתה חושב|את חושבת} שזה יקר. מה אומרים?
+    options:
+      - ar: غالي!
+        heTranslit: ע'ַאלִי!
+      - ar: رخيص
+        heTranslit: רְח'ִיץ
+      - ar: مش غالي
+        heTranslit: מִש ע'ַאלִי
+      - ar: عندي فلوس
+        heTranslit: עִנְדִי פְלוּס
+    answer: 0
+  - kind: what_would_you_say
+    situationHe: "{אתה רוצה|את רוצה} להגיד שיש לך עשרים שקלים."
+    options:
+      - ar: عندي عشرين شيكل
+        heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
+      - ar: قدّيش عشرين؟
+        heTranslit: אַדֵּיש עִשְׁרִין?
+      - ar: عشرين غالي
+        heTranslit: עִשְׁרִין ע'ַאלִי
+      - ar: ما عندي فلوس
+        heTranslit: מַא עִנְדִי פְלוּס
+    answer: 0
+  - kind: tile_build
+    promptHe: כמה עולה הקפה?
+    answer:
+      ar: قدّيش القهوة؟
+      heTranslit: אַדֵּיש אִלְאַהְוֶה?
+    distractors:
+      - العصير
+      - غالي
+      - عندي
+  - kind: tile_build
+    promptHe: המיץ שבעה שקלים
+    answer:
+      ar: العصير سبعة شيكل
+      heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל
+    distractors:
+      - القهوة
+      - ستّة
+      - عشرين
+  - kind: tile_build
+    promptHe: יש לי עשרים שקלים
+    answer:
+      ar: عندي عشرين شيكل
+      heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
+    distractors:
+      - عشرة
+      - فلوس
+      - قدّيش
+    explainHe: "עשרים: עִשְׁרִין. גם כאן השקל נשאר ביחיד."
+  - kind: tile_build
+    promptHe: יש לי תשעה עשר שקלים
+    answer:
+      ar: عندي تسعطعش شيكل
+      heTranslit: עִנְדִי תִסְעַטַעְש שֵיכֶּל
+    distractors:
+      - تسعة
+      - عشرين
+      - فلوس
+  - kind: tile_build
+    promptHe: ובכמה המיץ?
+    answer:
+      ar: وقدّيش العصير؟
+      heTranslit: וְאַדֵּיש אִלְעַצִיר?
+    distractors:
+      - القهوة
+      - شيكل
+      - غالي
+    explainHe: 'ה-و בתחילת وقدّيش פירושה "ו": "ובכמה...?".'

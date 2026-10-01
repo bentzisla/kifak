@@ -62,10 +62,10 @@ export interface CheckResult {
   lines?: CheckResult[];
 }
 
-export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' }>;
+export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' } | { kind: 'tip_card' }>;
 
 export function isGraded(exercise: Exercise): exercise is GradedExercise {
-  return exercise.kind !== 'intro_card' && exercise.kind !== 'grammar_tip';
+  return exercise.kind !== 'intro_card' && exercise.kind !== 'grammar_tip' && exercise.kind !== 'tip_card';
 }
 
 /** ArText for one addressee gender (`byGender[g]` wins when present). The result has no `byGender`. */
@@ -146,6 +146,7 @@ export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconI
       add([exercise.item]);
       break;
     case 'grammar_tip':
+    case 'tip_card':
       break;
     case 'listen_select':
       typeof exercise.prompt === 'string' ? add([exercise.prompt]) : ar(exercise.prompt);
@@ -311,6 +312,7 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
   switch (exercise.kind) {
     case 'intro_card':
     case 'grammar_tip':
+    case 'tip_card':
       throw new Error(`${exercise.kind} is not graded`);
     case 'listen_select':
     case 'read_select': {
@@ -411,6 +413,7 @@ export function correctAnswerFor(exercise: Exercise, ctx: AnswerContext): Answer
   switch (exercise.kind) {
     case 'intro_card':
     case 'grammar_tip':
+    case 'tip_card':
       throw new Error(`${exercise.kind} is not graded`);
     case 'listen_select':
     case 'read_select':

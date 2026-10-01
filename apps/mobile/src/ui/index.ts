@@ -15,3 +15,5 @@ export { Card } from './Card';
 export { ProgressBar } from './ProgressBar';
 export { Screen } from './Screen';
 export { Star8 } from './Star8';
+export { Icon } from './Icon';
+export type { IconName } from './Icon';

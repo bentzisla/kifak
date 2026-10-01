@@ -24,6 +24,14 @@ exercises:
   item: c.tamam
 - kind: intro_card
   item: w.ya
+- kind: tip_card
+  titleHe: "למה «يا» לפני שם?"
+  bodyHe: "כשפונים לאדם בשמו, ערבית שמה «يا» לפני השם: «يا سميرة», «يا كريم». זו הדרך הרגילה לפנות לאדם בשם — בלי «يا» המשפט «كيفِك سميرة؟» נשמע לא טבעי. אפשר גם בלי שם בכלל: «كيفِك؟» לבד נכון לגמרי."
+  examples:
+  - ar: كيفِك يا سميرة؟
+    heTranslit: כִּיפִכּ יַא סַמִירַה?
+  - ar: كيفَك يا كريم؟
+    heTranslit: כִּיפַכּ יַא כַּרִים?
 - kind: translate_select
   promptHe: מה שלומך?
   options:
@@ -52,6 +60,7 @@ exercises:
   target: *id001
   promptHe: 'שאלו: מה שלומך?'
 - kind: tile_build
+  explainHe: "השם בא אחרי «يا»: «يا سميرة». וסמירה אישה, לכן «كيفِك» עם ـِك."
   promptHe: מה שלומך, סמירה? (פונים לאישה)
   answer: &id004
     ar: كيفِك يا سميرة؟
@@ -76,7 +85,8 @@ exercises:
   - מניח
   - מְנִיח
 - kind: tile_build
-  promptHe: אני בסדר, ברוך השם (אני גבר)
+  explainHe: "גבר אומר «منيح» ואישה אומרת «منيحة» — לפי מי שמדבר. בעברית «אני בסדר» לא משתנה, בערבית כן."
+  promptHe: אני בסדר, ברוך השם
   answer: &id002
     ar: منيح، الحمد لله
     heTranslit: מְנִיח, אִלְחַמְדִלְלַה
@@ -112,7 +122,7 @@ exercises:
   - لأ
   - يا
 - kind: what_would_you_say
-  situationHe: חבר שואל אותך מה שלומך, ואת/ה בסדר.
+  situationHe: חבר שואל אותך מה שלומך, ו{אתה|את} בסדר.
   options:
   - *id002
   - ar: مع السلامة
@@ -124,7 +134,7 @@ exercises:
     heTranslit: אַהְלַן וּסַהְלַן
   answer: 0
 - kind: what_would_you_say
-  situationHe: את/ה פונה לסמירה ורוצה לשאול מה שלומה.
+  situationHe: "{אתה|את} פונה לסמירה ורוצה לשאול מה שלומה."
   options:
   - *id004
   - ar: مع السلامة يا سميرة

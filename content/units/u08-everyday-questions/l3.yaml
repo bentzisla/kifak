@@ -1,0 +1,143 @@
+# TODO(native): إيمتى — spelling and vowel (ʔēmta / ʔimta), see unit spec §11 q2.
+id: u08.l3
+type: listening
+newItems:
+- w.emta
+- w.hallaq
+- w.keef
+- c.maa_meen
+- w.yaani
+reviewItems:
+- w.shu
+- w.meen
+- w.leesh
+- c.leesh_la
+- c.laannu
+- f.biddi_X
+- f.biddak_X
+- w.ahwe
+- c.keefak
+- w.kaman
+exercises:
+- kind: intro_card
+  item: w.emta
+- kind: intro_card
+  item: w.hallaq
+- kind: intro_card
+  item: w.keef
+- kind: intro_card
+  item: c.maa_meen
+- kind: intro_card
+  item: w.yaani
+- kind: tip_card
+  titleHe: כִּיף, מילה קטנה עם הרבה שימושים
+  bodyHe: 'כִּיף לבדה פירושה "איך". כבר פגשתם אותה ב-كيفَك, "איך אתה?". ו-يعني, "כלומר", משמשת גם כמילת מילוי, כמו "אתה יודע" בעברית, כשחושבים מה להגיד.'
+  examples:
+  - ar: كيف الأخبار؟
+    heTranslit: כִּיף אִלְאַח'ְבַּאר?
+  - ar: يعني تمام
+    heTranslit: יַעְנִי תַמַאם
+- kind: listen_select
+  prompt: w.emta
+  options:
+  - 'מתי'
+  - 'למה'
+  - 'מי'
+  - 'עכשיו'
+  answer: 0
+  explainHe: 'אֵימְתַא = "מתי". זו המילה היומיומית; המילה מבית הספר (מָתָא) נשמעת כמו חדשות.'
+- kind: listen_select
+  prompt: w.hallaq
+  options:
+  - 'עכשיו'
+  - 'מתי'
+  - 'ככה'
+  - 'עם מי'
+  answer: 0
+  explainHe: 'הַלַּא = "עכשיו". כותבים هلّق, אבל האות ق נהגית כמו אל"ף ("הַלַּא").'
+- kind: listen_select
+  prompt: c.maa_meen
+  options:
+  - 'עם מי?'
+  - 'מי זה?'
+  - 'מה זה?'
+  - 'מתי?'
+  answer: 0
+  explainHe: 'مع = "עם", ומין = "מי", ולכן مع مين? = "עם מי?". המילה مع כבר פגשתם ב-مع السلامة.'
+- kind: tile_build
+  promptHe: מתי את רוצה קפה, סמירה? (פונים לאישה)
+  answer:
+    ar: إيمتى بدِّك قهوة يا سميرة؟
+    heTranslit: אֵימְתַא בִּדִּכּ אַהְוֶה יַא סַמִירַה?
+  distractors:
+  - شو
+  - هلّق
+  - كيف
+  explainHe: 'מילת השאלה إيمتى פותחת את המשפט. אחריה בא משפט כמו בהצהרה: بدِّك قهوة. לאישה: بدِّك, לגבר: بدّك.'
+- kind: tile_build
+  promptHe: אני רוצה קפה עכשיו
+  answer:
+    ar: بدّي قهوة هلّق
+    heTranslit: בִּדִּי אַהְוֶה הַלַּא
+  distractors:
+  - إيمتى
+  - كمان
+  - هيك
+  explainHe: 'هلّق ("עכשיו") בא בסוף המשפט, כמו "עכשיו" בעברית.'
+- kind: tile_build
+  promptHe: עם מי, סמירה?
+  answer:
+    ar: مع مين يا سميرة؟
+    heTranslit: מַע מִין יַא סַמִירַה?
+  distractors:
+  - شو
+  - إيمتى
+  - كيف
+- kind: tile_build
+  promptHe: מתי? עכשיו!
+  answer:
+    ar: إيمتى؟ هلّق!
+    heTranslit: אֵימְתַא? הַלַּא!
+  distractors:
+  - كيف
+  - مين
+  - هيك
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: إيمتى
+      heTranslit: אֵימְתַא
+    he: מתי
+  - ar:
+      ar: هلّق
+      heTranslit: הַלַּא
+    he: עכשיו
+  - ar:
+      ar: كيف
+      heTranslit: כִּיף
+    he: איך
+  - ar:
+      ar: مع مين؟
+      heTranslit: מַע מִין?
+    he: עם מי?
+  - ar:
+      ar: يعني
+      heTranslit: יַעְנִי
+    he: כלומר
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى بدّك قهوة؟ / إيمتى بدِّك قهوة؟
+    heTranslit: אֵימְתַא בִּדַּכּ אַהְוֶה? / אֵימְתַא בִּדִּכּ אַהְוֶה?
+    byGender:
+      m:
+        ar: إيمتى بدّك قهوة؟
+        heTranslit: אֵימְתַא בִּדַּכּ אַהְוֶה?
+      f:
+        ar: إيمتى بدِّك قهوة؟
+        heTranslit: אֵימְתַא בִּדִּכּ אַהְוֶה?
+  expected:
+  - ar: بدّي قهوة هلّق
+    heTranslit: בִּדִּי אַהְוֶה הַלַּא
+  - ar: هلّق
+    heTranslit: הַלַּא
+  promptHe: אבו סמיר שואל מתי {אתה|את} רוצה קפה. ענו שעכשיו.

@@ -1,12 +1,12 @@
 import type { ArText } from '@app/content-schema';
-import { normalizeArabic } from '@app/core';
+import { heG, normalizeArabic } from '@app/core';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
 import { recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
-import { AppText, Button, space, useTheme } from '@/ui';
+import { AppText, Button, Icon, space, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 
@@ -33,6 +33,7 @@ interface Props {
  */
 export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, onCantSpeak }: Props) {
   const micOn = useAppStore((s) => s.prefs.micOn);
+  const gender = useAppStore((s) => s.prefs.addressGender);
   const perm = useMicPermission(micOn);
   const { play, playing, enabled } = useArabicAudio();
   const speech = useSpeechCheck();
@@ -69,7 +70,7 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
       {onCantSpeak && !disabled && (
         <Pressable testID="cant-speak" accessibilityRole="button" onPress={onCantSpeak} style={styles.ghost}>
           <AppText variant="heSmall" color="primary">
-            לא יכול/ה לדבר עכשיו
+            {heG('לא {יכול|יכולה} לדבר עכשיו', gender)}
           </AppText>
         </Pressable>
       )}
@@ -144,7 +145,7 @@ function SttPanel({
             onPress={() => (listening ? speech.stop() : speech.start(expected))}
             style={[styles.mic, { backgroundColor: listening ? c.error : c.primary, borderColor: listening ? c.errorDepth : c.primaryDepth, opacity: processing ? 0.6 : 1 }]}
           >
-            <Text style={styles.micIcon}>{listening ? '⏹' : processing ? '…' : '🎤'}</Text>
+            <MicGlyph state={listening ? 'stop' : processing ? 'wait' : 'mic'} />
           </Pressable>
           <AppText variant="heSmall" color="textSecondary">
             {listening ? 'מקשיבים' : processing ? 'בודקים…' : 'לחצו, אמרו, לחצו שוב (בדיקה אוטומטית)'}
@@ -161,12 +162,12 @@ function SttPanel({
           </AppText>
           <View style={styles.words}>
             {marked.map((w, i) => (
-              <Text
-                key={i}
-                style={[styles.word, { color: w.ok ? c.success : c.error, textDecorationLine: w.ok ? 'none' : 'underline' }]}
-              >
-                {w.ok ? '✓' : '✕'} {w.word}
-              </Text>
+              <View key={i} style={styles.wordRow}>
+                <Icon name={w.ok ? 'check' : 'close'} size={16} color={w.ok ? 'success' : 'error'} strokeWidth={3} />
+                <Text style={[styles.word, { color: w.ok ? c.success : c.error, textDecorationLine: w.ok ? 'none' : 'underline' }]}>
+                  {w.word}
+                </Text>
+              </View>
             ))}
           </View>
           {missed && (
@@ -200,6 +201,13 @@ function SttPanel({
   );
 }
 
+/** Mic / stop / waiting glyph inside the round mic button (icons, not emoji). */
+function MicGlyph({ state }: { state: 'mic' | 'stop' | 'wait' }) {
+  if (state === 'stop') return <View style={[styles.stopSquare, { backgroundColor: '#FFFFFF' }]} />;
+  if (state === 'wait') return <AppText variant="heH2" style={{ color: '#FFFFFF' }}>...</AppText>;
+  return <Icon name="mic" size={32} color="#FFFFFF" />;
+}
+
 function Recorder({ disabled, onSelfOk }: { disabled: boolean; onSelfOk: () => void }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -219,7 +227,7 @@ function Recorder({ disabled, onSelfOk }: { disabled: boolean; onSelfOk: () => v
             onPress={() => void (recording ? rec.stop() : rec.start())}
             style={[styles.mic, { backgroundColor: recording ? c.error : c.primary, borderColor: recording ? c.errorDepth : c.primaryDepth }]}
           >
-            <Text style={styles.micIcon}>{recording ? '⏹' : '🎤'}</Text>
+            <MicGlyph state={recording ? 'stop' : 'mic'} />
           </Pressable>
           <AppText variant="heSmall" color="textSecondary">
             {recording ? 'מקליט' : rec.failed ? 'ההקלטה לא הצליחה. נסו שוב.' : 'לחצו, אמרו, לחצו שוב'}
@@ -263,7 +271,8 @@ const styles = StyleSheet.create({
   audioRow: { flexDirection: 'row', alignItems: 'center', gap: space.s5 },
   selfRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s4 },
   mic: { width: 80, height: 80, borderRadius: 40, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
-  micIcon: { fontSize: 32 },
+  wordRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  stopSquare: { width: 22, height: 22, borderRadius: 4 },
   words: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s3 },
   word: { fontSize: 20, fontWeight: '600' },
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },

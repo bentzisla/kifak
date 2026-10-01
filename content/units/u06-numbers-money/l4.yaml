@@ -1,0 +1,105 @@
+id: u06.l4
+type: grammar
+newItems:
+  - w.tlatta3sh
+  - w.arba3ta3sh
+  - w.khamsta3sh
+  - w.sitta3sh
+  - w.saba3ta3sh
+  - w.tmanta3sh
+  - g.number_noun
+reviewItems:
+  - w.talaate
+  - w.arbaa
+  - w.khamse
+  - w.sitte
+  - w.sabaa
+  - w.hda3sh
+  - w.tna3sh
+  - w.shekel
+  - w.addesh
+  - f.addesh_X
+  - f.endi_X
+  - w.fluus
+exercises:
+  - kind: intro_card
+    item: w.tlatta3sh
+  - kind: intro_card
+    item: w.arba3ta3sh
+  - kind: intro_card
+    item: w.khamsta3sh
+  - kind: intro_card
+    item: w.sitta3sh
+  - kind: intro_card
+    item: w.saba3ta3sh
+  - kind: intro_card
+    item: w.tmanta3sh
+  - kind: intro_card
+    item: g.number_noun
+  - kind: grammar_tip
+  - kind: tip_card
+    titleHe: "13 עד 19: מוסיפים טעש"
+    bodyHe: 'את 11 ו-12 צריך לזכור כמו שהם (احدعش, اطنعش). מ-13 עד 19 לוקחים את המספר ומוסיפים -طعش (טַעְש), שהיא "עשר" מקוצרת: ארבע + טעש = אַרְבַּעְטַעְש. אותו דפוס חוזר בכולם.'
+    examples:
+      - ar: أربعطعش
+        heTranslit: אַרְבַּעְטַעְש
+      - ar: خمسطعش
+        heTranslit: ח'ַמְסְטַעְש
+  - kind: fill_gap
+    sentence:
+      ar: قدّيش القهوة؟
+      heTranslit: אַדֵּיש אִלְאַהְוֶה?
+    gapIndex: 0
+    options:
+      - قدّيش
+      - غالي
+      - عندي
+    answer: 0
+  - kind: fill_gap
+    sentence:
+      ar: العصير سبعة شيكل
+      heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל
+    gapIndex: 2
+    options:
+      - شيكل
+      - فلوس
+      - غالي
+    answer: 0
+    explainHe: "אחרי מספר בא שקל ביחיד: سبعة شيكل."
+  - kind: tile_build
+    promptHe: יש לי ארבעה עשר שקלים
+    answer:
+      ar: عندي أربعطعش شيكل
+      heTranslit: עִנְדִי אַרְבַּעְטַעְש שֵיכֶּל
+    distractors:
+      - أربعة
+      - ستّعش
+      - فلوس
+    explainHe: גם אחרי 14 השקל נשאר ביחיד.
+  - kind: tile_build
+    promptHe: המיץ שישה עשר שקלים
+    answer:
+      ar: العصير ستّعش شيكل
+      heTranslit: אִלְעַצִיר סִתַּעְש שֵיכֶּל
+    distractors:
+      - ستّة
+      - سبعطعش
+      - قدّيش
+  - kind: tile_build
+    promptHe: יש לי שבעה עשר שקלים
+    answer:
+      ar: عندي سبعطعش شيكل
+      heTranslit: עִנְדִי סַבַעְטַעְש שֵיכֶּל
+    distractors:
+      - سبعة
+      - ثمنطعش
+      - فلوس
+  - kind: tile_build
+    promptHe: הקפה שלושה עשר שקלים
+    answer:
+      ar: القهوة ثلطعش شيكل
+      heTranslit: אִלְאַהְוֶה תְלַטַּעְש שֵיכֶּל
+    distractors:
+      - ثلاثة
+      - خمسطعش
+      - غالي

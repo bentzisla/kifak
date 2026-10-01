@@ -1,0 +1,205 @@
+id: u05.l5
+type: real_life
+newItems: []
+reviewItems:
+- w.ween
+- f.ween_X
+- w.hon
+- w.hunak
+- w.areeb
+- w.baaeed
+- c.areeb_min
+- w.bank
+- w.mahatta
+- w.matam
+- c.ween_elhammam
+- w.saydaliyye
+- w.yimeen
+- w.shmaal
+- w.dughri
+- w.baadeen
+- c.mish_baeed
+- c.law_samaht
+- w.shukran
+- w.kteer
+- c.el_afu
+exercises:
+- kind: listen_select
+  prompt: c.ween_elhammam
+  options:
+  - 'איפה השירותים?'
+  - 'איפה הבנק?'
+  - 'קרוב לשירותים'
+  - 'רחוק מהשירותים'
+  answer: 0
+- kind: listen_select
+  prompt: c.mish_baeed
+  options:
+  - 'לא רחוק'
+  - 'רחוק'
+  - 'קרוב'
+  - 'ישר'
+  answer: 0
+- kind: what_would_you_say
+  situationHe: אתם בבית קפה ורוצים לדעת איפה השירותים.
+  options:
+  - ar: وين الحمّام؟
+    heTranslit: וֵין אִלְחַמַּאם?
+  - ar: الحمّام هناك
+    heTranslit: אִלְחַמַּאם הֻנַאכּ
+  - ar: في حمّام؟
+    heTranslit: פִי חַמַּאם?
+  - ar: قريب من هون
+    heTranslit: אַרִיב מִן הוֹן
+  answer: 0
+  explainHe: 'وين + שם עם ال היא השאלה על מקום. في حمّام؟ שואלת אם בכלל יש שירותים, לא איפה הם.'
+- kind: what_would_you_say
+  situationHe: מישהו אמר לכם "ישר ואז שמאלה". איך מודים לו?
+  options:
+  - ar: شكرا كتير!
+    heTranslit: שֻכְּרַן כְּתִיר!
+  - ar: العفو!
+    heTranslit: אִלְעַפוּ!
+  - ar: وين الصيدلية؟
+    heTranslit: וֵין אִצַּיְדַלִיֶּה?
+  - ar: دغري
+    heTranslit: דְּע'רִי
+  answer: 0
+- kind: what_would_you_say
+  situationHe: אתם מחפשים את התחנה ורוצים לשאול איפה היא.
+  options:
+  - ar: وين المحطّة؟
+    heTranslit: וֵין אִלְמַחַטַּה?
+  - ar: وين البنك؟
+    heTranslit: וֵין אִלְבַּנְכּ?
+  - ar: أنا هون
+    heTranslit: אַנַא הוֹן
+  - ar: وبعدين يمين
+    heTranslit: וּבַּעְדֵין יַמִין
+  answer: 0
+- kind: tile_build
+  promptHe: בבקשה, איפה התחנה? (פונים לכרים)
+  answer:
+    ar: لو سمحت يا كريم، وين المحطّة؟
+    heTranslit: לַו סַמַחְתּ יַא כַּרִים, וֵין אִלְמַחַטַּה?
+  distractors:
+  - البنك
+  - هناك
+  - شكرا
+- kind: tile_build
+  promptHe: ישר, ואז שמאלה
+  answer:
+    ar: دغري، وبعدين شمال
+    heTranslit: דְּע'רִי, וּבַּעְדֵין שְמַאל
+  distractors:
+  - يمين
+  - بعيد
+  - هون
+- kind: tile_build
+  promptHe: המסעדה לא רחוקה
+  answer:
+    ar: المطعم مش بعيد
+    heTranslit: אִלְמַטְעַם מִש בַּעִיד
+  distractors:
+  - قريب
+  - السوق
+  - وين
+- kind: tile_build
+  promptHe: הבנק שם
+  answer:
+    ar: البنك هناك
+    heTranslit: אִלְבַּנְכּ הֻנַאכּ
+  distractors:
+  - هون
+  - الشارع
+  - بعيد
+- kind: speak_respond
+  questionAudio:
+    ar: وين البنك؟
+    heTranslit: וֵין אִלְבַּנְכּ?
+  expected:
+  - ar: هناك، شمال
+    heTranslit: הֻנַאכּ, שְמַאל
+  - ar: هناك
+    heTranslit: הֻנַאכּ
+  promptHe: 'שואלים אתכם איפה הבנק. הצביעו ואמרו: שם, שמאלה.'
+- kind: speak_respond
+  questionAudio:
+    ar: وين المطعم؟
+    heTranslit: וֵין אִלְמַטְעַם?
+  expected:
+  - ar: دغري، وبعدين يمين
+    heTranslit: דְּע'רִי, וּבַּעְדֵין יַמִין
+  - ar: دغري
+    heTranslit: דְּע'רִי
+  promptHe: 'שואלים אתכם איפה המסעדה. ענו: ישר, ואז ימינה.'
+- kind: speak_respond
+  questionAudio:
+    ar: قريب من هون؟
+    heTranslit: אַרִיב מִן הוֹן?
+  expected:
+  - ar: آه، مش بعيد
+    heTranslit: אַהּ, מִש בַּעִיד
+  - ar: مش بعيد
+    heTranslit: מִש בַּעִיד
+  promptHe: שואלים אם זה קרוב מכאן. ענו שזה לא רחוק.
+- kind: speak_respond
+  questionAudio:
+    ar: وين السوق؟
+    heTranslit: וֵין אִסּוּא?
+  expected:
+  - ar: دغري، وبعدين شمال
+    heTranslit: דְּע'רִי, וּבַּעְדֵין שְמַאל
+  - ar: هناك
+    heTranslit: הֻנַאכּ
+  promptHe: 'שואלים אתכם איפה השוק. ענו: ישר, ואז שמאלה.'
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: لو سمحت يا كريم، وين الصيدلية؟
+      heTranslit: לַו סַמַחְתּ יַא כַּרִים, וֵין אִצַּיְדַלִיֶּה?
+    userTask: speak
+  - speaker: karim
+    text:
+      ar: قريب! دغري، وبعدين يمين.
+      heTranslit: אַרִיב! דְּע'רִי, וּבַּעְדֵין יַמִין.
+  - speaker: user
+    text:
+      ar: قريب من هون؟
+      heTranslit: אַרִיב מִן הוֹן?
+    userTask: tile_build
+    distractors:
+    - بعيد
+    - هناك
+    - مش
+  - speaker: karim
+    text:
+      ar: آه، مش بعيد.
+      heTranslit: אַהּ, מִש בַּעִיד.
+  - speaker: user
+    text:
+      ar: والبنك؟ وين البنك؟
+      heTranslit: וּאִלְבַּנְכּ? וֵין אִלְבַּנְכּ?
+    userTask: speak
+  - speaker: karim
+    text:
+      ar: هناك، شمال.
+      heTranslit: הֻנַאכּ, שְמַאל.
+  - speaker: user
+    text:
+      ar: شكرا كتير يا كريم!
+      heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
+    userTask: select
+    options:
+    - ar: وين البنك؟
+      heTranslit: וֵין אִלְבַּנְכּ?
+    - ar: شكرا كتير يا كريم!
+      heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
+    - ar: العفو يا كريم!
+      heTranslit: אִלְעַפוּ יַא כַּרִים!
+    answer: 1
+  - speaker: karim
+    text:
+      ar: العفو!
+      heTranslit: אִלְעַפוּ!

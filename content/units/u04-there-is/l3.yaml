@@ -16,6 +16,8 @@ reviewItems:
 - w.waat
 - w.fakke
 - w.aah
+- f.biddi_X
+- c.law_samaht
 exercises:
 - kind: intro_card
   item: w.tawle
@@ -65,6 +67,7 @@ exercises:
     he: נייד
 - kind: tile_build
   promptHe: יש שולחן?
+  explainHe: 'في + שולחן, עם טון עולה. בלי هل.'
   answer:
     ar: في طاولة؟
     heTranslit: פִי טַאוְלֶה?
@@ -91,6 +94,7 @@ exercises:
   - آه
 - kind: translate_select
   promptHe: אין כיסא
+  explainHe: 'ما في = אין, ומיד אחריו הדבר שחסר.'
   options:
   - ar: ما في كرسي
     heTranslit: מַא פִי כֻּרְסִי
@@ -112,6 +116,7 @@ exercises:
   - آه
 - kind: tile_build
   promptHe: יש לי מטען
+  explainHe: 'המטען שייך לך, לכן عندي (אצלי) ולא في. في אומרת שמשהו קיים במקום.'
   answer:
     ar: عندي شاحن
     heTranslit: עִנְדִי שַאחֶן
@@ -128,6 +133,16 @@ exercises:
   - كرسي
   - طاولة
   - عندي
+- kind: tile_build
+  promptHe: אני רוצה שולחן, בבקשה (פונים לאבו סמיר)
+  answer:
+    ar: بدّي طاولة، لو سمحت
+    heTranslit: בִּדִּי טַאוְלֶה, לַו סַמַחְתּ
+  distractors:
+  - في
+  - عندي
+  - كرسي
+  explainHe: 'משלבים את מה שלמדתם: بدّي + הדבר + لو سمحت. אפשר לשאול في طاولة؟ ("יש שולחן?") ואפשר גם לבקש ישר.'
 - kind: speak_respond
   questionAudio:
     ar: في طاولة؟

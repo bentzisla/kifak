@@ -1,5 +1,7 @@
+import { heG } from '@app/core';
 import { Modal, StyleSheet, View } from 'react-native';
 
+import { useAppStore } from '@/data';
 import { AppText, Button, space, useTheme } from '@/ui';
 
 interface Props {
@@ -14,6 +16,7 @@ interface Props {
 export function ExitDialog({ visible, hasProgress, onStay, onLeave }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const gender = useAppStore((s) => s.prefs.addressGender);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onStay}>
       <View style={[styles.scrim, { backgroundColor: c.scrim }]}>
@@ -25,7 +28,7 @@ export function ExitDialog({ visible, hasProgress, onStay, onLeave }: Props) {
             {/* v1 deviation: progress is not snapshotted yet (docs §6 promises 24h), so don't promise it. */}
             {hasProgress ? 'ההתקדמות בשיעור הזה לא תישמר.' : 'לא תפסידו כלום.'}
           </AppText>
-          <Button title="אני נשאר/ת" fullWidth testID="exit-stay" onPress={onStay} />
+          <Button title={heG('אני {נשאר|נשארת}', gender)} fullWidth testID="exit-stay" onPress={onStay} />
           <Button title="צא" variant="danger" fullWidth testID="exit-leave" onPress={onLeave} />
         </View>
       </View>

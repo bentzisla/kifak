@@ -26,6 +26,16 @@ exercises:
   item: c.yislamo
 - kind: intro_card
   item: c.allah_ysalmak
+- kind: tip_card
+  titleHe: "להיפרד או להגיד תודה?"
+  bodyHe: "«مع السلامة» אומרים כשנפרדים. «يسلمو» (או «شكرا») אומרים כשמודים למישהו — אי אפשר להחליף ביניהם. למי שהודה לכם עונים «الله يسلمك» (״שאלוהים ישמור עליך״), ואותה תשובה מתאימה גם כשמישהו נפרד מכם ב«مع السلامة». כל השלוש באות מאותו שורש, ס-ל-ם: שלמות ושלום."
+  examples:
+  - ar: مع السلامة
+    heTranslit: מַע אִסַּלַאמֶה
+  - ar: يسلمو
+    heTranslit: יִסְלַמוּ
+  - ar: الله يسلمك
+    heTranslit: אַלְלַה יְסַלְמַכּ
 - kind: listen_select
   prompt: c.mish_battal
   options:
@@ -52,6 +62,7 @@ exercises:
   - أنا
   - يا
 - kind: tile_build
+  explainHe: "«يسلمو» = תודה, «مع السلامة» = להתראות. שתי ברכות שונות, ושתיהן נאמרות כאן ברצף."
   promptHe: תודה. להתראות!
   answer:
     ar: يسلمو، مع السلامة
@@ -61,6 +72,7 @@ exercises:
   - آه
   - الله
 - kind: what_would_you_say
+  explainHe: "מודים ב«يسلمو». «مع السلامة» היא רק פרידה."
   situationHe: אבו סמיר מגיש לך קפה. תודה לו.
   options:
   - &id003
@@ -77,7 +89,8 @@ exercises:
     heTranslit: לַאא
   answer: 0
 - kind: what_would_you_say
-  situationHe: את/ה עוזב/ת את בית הקפה.
+  explainHe: "נפרדים ב«مع السلامة». «صباح الخير» ו«أهلين» הן ברכות פתיחה."
+  situationHe: "{אתה|את} {עוזב|עוזבת} את בית הקפה."
   options:
   - *id002
   - ar: صباح الخير
@@ -114,6 +127,7 @@ exercises:
   - *id001
   promptHe: אבו סמיר שואל מה שלומך. ענו.
 - kind: speak_respond
+  explainHe: "עונים למי שהודה: «الله يسلمك». ـَك לגבר ו־ـِك לאישה."
   questionAudio: *id003
   expected:
   - ar: الله يسلمك

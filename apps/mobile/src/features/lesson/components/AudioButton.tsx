@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
-import { useTheme } from '@/ui';
+import { Icon, useTheme } from '@/ui';
 
 interface Props {
   onPress: () => void;
@@ -39,7 +39,7 @@ export function AudioButton({ onPress, size = 'lg', slow, playing, muted, testID
         },
       ]}
     >
-      <Text style={{ fontSize: d * 0.45 }}>{muted ? '🔇' : slow ? '🐢' : playing ? '🔊' : '🔈'}</Text>
+      <Icon name={muted ? 'muted' : slow ? 'slow' : 'speaker'} size={Math.round(d * 0.5)} color={playing ? 'textInverse' : 'primary'} />
     </Pressable>
   );
 }

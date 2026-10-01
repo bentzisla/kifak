@@ -1,0 +1,140 @@
+id: u05.l4
+type: grammar
+newItems:
+- g.place_words
+- c.mish_baeed
+reviewItems:
+- w.ween
+- f.ween_X
+- w.hon
+- w.hunak
+- w.areeb
+- w.baaeed
+- c.areeb_min
+- w.bank
+- w.soo
+- w.saydaliyye
+- w.shari3
+- w.bayt
+- w.yimeen
+- w.shmaal
+- w.dughri
+exercises:
+- kind: intro_card
+  item: g.place_words
+- kind: intro_card
+  item: c.mish_baeed
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: מש ולא מא — שלילה של "רחוק"
+  bodyHe: 'כדי להגיד "לא רחוק" או "לא קרוב" שמים مش לפני המילה: مش بعيد. את ما משאירים לפעלים ולצירופים כמו ما في ו-ما عندي (יחידה 4). כלל אצבע: לפני שם תואר או מילת מקום — مش.'
+  examples:
+  - ar: مش بعيد
+    heTranslit: מִש בַּעִיד
+  - ar: ما في
+    heTranslit: מַא פִי
+- kind: fill_gap
+  sentence:
+    ar: وين البنك؟
+    heTranslit: וֵין אִלְבַּנְכּ?
+  gapIndex: 0
+  options:
+  - وين
+  - هناك
+  - قريب
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: قريب من هون
+    heTranslit: אַרִיב מִן הוֹן
+  gapIndex: 1
+  options:
+  - من
+  - وين
+  - مش
+  answer: 0
+  explainHe: 'אחרי قريب בא من ואז המקום: "קרוב ל-". قريب לא משתנה לפי מי שמדבר או מי שמדברים אליו — מילות מקום לא מתכופפות.'
+- kind: fill_gap
+  sentence:
+    ar: مش بعيد
+    heTranslit: מִש בַּעִיד
+  gapIndex: 0
+  options:
+  - مش
+  - وين
+  - بعدين
+  answer: 0
+  explainHe: 'مش שולל את بعيد: "לא רחוק". אין צורך בפועל "להיות".'
+- kind: tile_build
+  promptHe: לא רחוק
+  answer:
+    ar: مش بعيد
+    heTranslit: מִש בַּעִיד
+  distractors:
+  - قريب
+  - هون
+  - وين
+- kind: tile_build
+  promptHe: קרוב מכאן?
+  answer:
+    ar: قريب من هون؟
+    heTranslit: אַרִיב מִן הוֹן?
+  distractors:
+  - بعيد
+  - هناك
+  - مش
+- kind: tile_build
+  promptHe: הבית קרוב לשוק
+  answer:
+    ar: البيت قريب من السوق
+    heTranslit: אִלְבֵּית אַרִיב מִן אִסּוּא
+  distractors:
+  - بعيد
+  - الشارع
+  - هناك
+  explainHe: 'من מוסיפה "מ- או ל-" ואז השם עם ال: من السوق. הצורה هناك לא מתחברת למשפט כזה.'
+- kind: tile_build
+  promptHe: איפה הבנק? הוא לא רחוק
+  answer:
+    ar: وين البنك؟ مش بعيد
+    heTranslit: וֵין אִלְבַּנְכּ? מִש בַּעִיד
+  distractors:
+  - قريب
+  - هون
+  - يمين
+- kind: tile_build
+  promptHe: הרחוב שם
+  answer:
+    ar: الشارع هناك
+    heTranslit: אִשְׁשַארִע הֻנַאכּ
+  distractors:
+  - هون
+  - البيت
+  - بعيد
+  explainHe: 'ال+شارع נשמע אִשְׁשַארִע — הלמ"ד נבלעת בש'', והש'' נשמעת כפולה.'
+- kind: listen_select
+  prompt: c.mish_baeed
+  options:
+  - 'לא רחוק'
+  - 'רחוק'
+  - 'קרוב'
+  - 'לא קרוב'
+  answer: 0
+- kind: listen_select
+  prompt: c.areeb_min
+  options:
+  - 'קרוב ל___'
+  - 'רחוק מ___'
+  - 'איפה ___'
+  - 'כאן'
+  answer: 0
+- kind: speak
+  target:
+    ar: مش بعيد
+    heTranslit: מִש בַּעִיד
+  promptHe: 'אמרו: לא רחוק'
+- kind: speak
+  target:
+    ar: قريب من هون؟
+    heTranslit: אַרִיב מִן הוֹן?
+  promptHe: 'שאלו: קרוב מכאן?'

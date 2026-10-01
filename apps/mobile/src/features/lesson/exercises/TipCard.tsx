@@ -1,0 +1,47 @@
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import { useArabicAudio } from '@/features/audio';
+import { AppText, Card, Icon, space } from '@/ui';
+
+import { ArabicBlock } from '../components/ArabicBlock';
+import { AudioButton } from '../components/AudioButton';
+import { rowFromRight } from '../components/layout';
+import type { ExerciseProps } from '../types';
+
+/** A short "why is it said like this" card (ADR 0004). Ungraded: "המשך" moves on, so it is always skippable. */
+export function TipCard({ exercise, gender }: ExerciseProps<'tip_card'>) {
+  const { play, enabled } = useArabicAudio();
+  return (
+    <ScrollView contentContainerStyle={styles.wrap} testID="tip-card">
+      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'right' }}>
+        רגע של הבנה · אפשר לדלג
+      </AppText>
+      <Card variant="tip" style={styles.card}>
+        <View style={styles.titleRow}>
+          <Icon name="lightbulb" size={26} color="primary" />
+          <AppText variant="heH2" style={{ flex: 1, textAlign: 'right' }}>
+            {exercise.titleHe}
+          </AppText>
+        </View>
+        <AppText variant="heBody" style={{ textAlign: 'right' }}>
+          {exercise.bodyHe}
+        </AppText>
+      </Card>
+      {(exercise.examples ?? []).map((ex, i) => (
+        <Card key={i} variant="flat" style={styles.example}>
+          <AudioButton size="sm" muted={!enabled} onPress={() => play(ex)} />
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            <ArabicBlock text={ex} gender={gender} showTranslit size="M" />
+          </View>
+        </Card>
+      ))}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: space.s4 },
+  card: { gap: space.s3 },
+  titleRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
+  example: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
+});
