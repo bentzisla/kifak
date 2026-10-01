@@ -84,8 +84,8 @@ exercises:
       ar: عشرة
       heTranslit: עַשְׁרַה
     answers:
-      - עשרה
-      - עַשְׁרַה
+      - 'עשרה'
+      - 'עַשְׁרַה'
   - kind: speak
     target:
       ar: العصير سبعة شيكل

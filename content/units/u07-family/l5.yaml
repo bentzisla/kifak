@@ -38,20 +38,20 @@ exercises:
   - kind: listen_select
     prompt: w.kbeer
     options:
-      - גדול
-      - קטן
-      - נשוי
-      - טוב
+      - 'גדול'
+      - 'קטן'
+      - 'נשוי'
+      - 'טוב'
     answer: 0
   - kind: listen_select
     prompt:
       ar: أختي زغيرة
       heTranslit: אֻח'ְתִי זְע'ִירֶה
     options:
-      - אחותי קטנה
-      - אחותי גדולה
-      - אחי קטן
-      - אחותי נשואה
+      - 'אחותי קטנה'
+      - 'אחותי גדולה'
+      - 'אחי קטן'
+      - 'אחותי נשואה'
     answer: 0
     explainHe: زغيرة עם סיומת הנקבה, כי אחותי נקבה.
   - kind: what_would_you_say

@@ -73,10 +73,10 @@ exercises:
   - kind: listen_select
     prompt: w.addesh
     options:
-      - כמה עולה?
-      - מה שלומך?
-      - איפה זה?
-      - יש?
+      - 'כמה עולה?'
+      - 'מה שלומך?'
+      - 'איפה זה?'
+      - 'יש?'
     answer: 0
   - kind: match_pairs
     pairs:

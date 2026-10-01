@@ -41,27 +41,27 @@ exercises:
 - kind: listen_select
   prompt: w.ween
   options:
-  - איפה
-  - מתי
-  - מה
-  - מי
+  - 'איפה'
+  - 'מתי'
+  - 'מה'
+  - 'מי'
   answer: 0
   explainHe: 'وين היא מילת השאלה "איפה". היא תמיד באה בתחילת המשפט: وين البنك؟'
 - kind: listen_select
   prompt: w.hon
   options:
-  - כאן
-  - שם
-  - קרוב
-  - רחוק
+  - 'כאן'
+  - 'שם'
+  - 'קרוב'
+  - 'רחוק'
   answer: 0
 - kind: listen_select
   prompt: w.areeb
   options:
-  - קרוב
-  - רחוק
-  - כאן
-  - שם
+  - 'קרוב'
+  - 'רחוק'
+  - 'כאן'
+  - 'שם'
   answer: 0
 - kind: match_pairs
   pairs:

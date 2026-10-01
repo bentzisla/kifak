@@ -43,18 +43,18 @@ exercises:
   - kind: listen_select
     prompt: w.axuuy
     options:
-      - אחי
-      - אבי
-      - אחותי
-      - אמי
+      - 'אחי'
+      - 'אבי'
+      - 'אחותי'
+      - 'אמי'
     answer: 0
   - kind: listen_select
     prompt: w.immi
     options:
-      - אמי
-      - אחותי
-      - סבתי
-      - בתי
+      - 'אמי'
+      - 'אחותי'
+      - 'סבתי'
+      - 'בתי'
     answer: 0
     explainHe: إمّي = אמא שלי. הסיומת ـي היא "שלי", ולכן אין צורך במילה נפרדת.
   - kind: match_pairs
@@ -80,10 +80,10 @@ exercises:
       ar: هاي أختي
       heTranslit: הַאי אֻח'ְתִי
     options:
-      - זאת אחותי
-      - זה אחי
-      - זאת אמי
-      - זה אבי
+      - 'זאת אחותי'
+      - 'זה אחי'
+      - 'זאת אמי'
+      - 'זה אבי'
     answer: 0
   - kind: translate_select
     promptHe: זה אחי
@@ -101,10 +101,10 @@ exercises:
   - kind: listen_select
     prompt: w.abuuy
     options:
-      - אבי
-      - אחי
-      - אמי
-      - סבי
+      - 'אבי'
+      - 'אחי'
+      - 'אמי'
+      - 'סבי'
     answer: 0
   - kind: match_pairs
     pairs:

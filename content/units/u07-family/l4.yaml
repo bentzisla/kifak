@@ -102,9 +102,9 @@ exercises:
       - اخوه
       - أخوو
     answersTranslit:
-      - אַח'וּה
-      - אחוה
-      - אחוו
+      - 'אַח''וּה'
+      - 'אחוה'
+      - 'אחוו'
   - kind: tile_build
     promptHe: שמו סאמר
     answer:

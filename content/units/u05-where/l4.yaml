@@ -115,18 +115,18 @@ exercises:
 - kind: listen_select
   prompt: c.mish_baeed
   options:
-  - לא רחוק
-  - רחוק
-  - קרוב
-  - לא קרוב
+  - 'לא רחוק'
+  - 'רחוק'
+  - 'קרוב'
+  - 'לא קרוב'
   answer: 0
 - kind: listen_select
   prompt: c.areeb_min
   options:
-  - קרוב ל___
-  - רחוק מ___
-  - איפה ___
-  - כאן
+  - 'קרוב ל___'
+  - 'רחוק מ___'
+  - 'איפה ___'
+  - 'כאן'
   answer: 0
 - kind: speak
   target:

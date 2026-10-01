@@ -49,10 +49,10 @@ exercises:
   - kind: listen_select
     prompt: w.ghali
     options:
-      - יקר
-      - זול
-      - חצי
-      - כסף
+      - 'יקר'
+      - 'זול'
+      - 'חצי'
+      - 'כסף'
     answer: 0
   - kind: listen_select
     prompt: w.miyye

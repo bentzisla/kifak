@@ -48,12 +48,16 @@ sections:
     dir: u04-there-is
   - id: u05
     titleHe: איפה?
+    dir: u05-where
   - id: u06
     titleHe: מספרים וכסף
+    dir: u06-numbers-money
   - id: u07
     titleHe: המשפחה
+    dir: u07-family
   - id: u08
     titleHe: שאלות של כל יום
+    dir: u08-everyday-questions
   checkpoint:
     id: cp1
     titleHe: 'Checkpoint 1: שיחת היכרות של 60 שניות עם דמות'

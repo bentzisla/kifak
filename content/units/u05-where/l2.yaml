@@ -39,10 +39,10 @@ exercises:
 - kind: listen_select
   prompt: w.bank
   options:
-  - בנק
-  - שוק
-  - תחנה
-  - מסעדה
+  - 'בנק'
+  - 'שוק'
+  - 'תחנה'
+  - 'מסעדה'
   answer: 0
 - kind: tile_build
   promptHe: איפה הבנק?
@@ -57,10 +57,10 @@ exercises:
 - kind: listen_select
   prompt: w.matam
   options:
-  - מסעדה
-  - בנק
-  - שוק
-  - תחנה
+  - 'מסעדה'
+  - 'בנק'
+  - 'שוק'
+  - 'תחנה'
   answer: 0
 - kind: tile_build
   promptHe: השוק שם
@@ -82,8 +82,8 @@ exercises:
     ar: سوق
     heTranslit: סוּא
   answers:
-  - סוא
-  - סוּא
+  - 'סוא'
+  - 'סוּא'
   explainHe: 'ה-ق ב-سوق נהגית כעצירה בגרון (א), כמו בכל הערבית הפלסטינית העירונית: סוּא, לא "סוּק".'
 - kind: tile_build
   promptHe: איפה התחנה?

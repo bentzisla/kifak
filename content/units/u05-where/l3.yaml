@@ -44,27 +44,27 @@ exercises:
 - kind: listen_select
   prompt: w.saydaliyye
   options:
-  - בית מרקחת
-  - בנק
-  - בית
-  - רחוב
+  - 'בית מרקחת'
+  - 'בנק'
+  - 'בית'
+  - 'רחוב'
   answer: 0
 - kind: listen_select
   prompt: w.yimeen
   options:
-  - ימין
-  - שמאל
-  - ישר
-  - אחר כך
+  - 'ימין'
+  - 'שמאל'
+  - 'ישר'
+  - 'אחר כך'
   answer: 0
   explainHe: 'يمين = "ימין / ימינה": אותה מילה גם כשהולכים ימינה. לא צריך צורה נפרדת.'
 - kind: listen_select
   prompt: w.dughri
   options:
-  - ישר
-  - ימין
-  - שמאל
-  - אחר כך
+  - 'ישר'
+  - 'ימין'
+  - 'שמאל'
+  - 'אחר כך'
   answer: 0
 - kind: tile_build
   promptHe: איפה בית המרקחת?

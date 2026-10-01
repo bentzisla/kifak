@@ -43,18 +43,18 @@ exercises:
   - kind: listen_select
     prompt: w.walad
     options:
-      - ילד
-      - ילדה
-      - משפחה
-      - שם
+      - 'ילד'
+      - 'ילדה'
+      - 'משפחה'
+      - 'שם'
     answer: 0
   - kind: listen_select
     prompt: w.eele
     options:
-      - משפחה
-      - ילדה
-      - בית
-      - אחות
+      - 'משפחה'
+      - 'ילדה'
+      - 'בית'
+      - 'אחות'
     answer: 0
     explainHe: בדיבור אומרים عيلة. את عائلة שומעים בחדשות ורואים בכתב.
   - kind: translate_select
@@ -94,9 +94,9 @@ exercises:
       ar: اسمو سامر
       heTranslit: אִסְמוֹ סַאמֵר
     answers:
-      - אסמו סאמר
-      - אִסְמוֹ סַאמֵר
-      - אסמו סמר
+      - 'אסמו סאמר'
+      - 'אִסְמוֹ סַאמֵר'
+      - 'אסמו סמר'
   - kind: speak
     target:
       ar: شو اسمو؟
