@@ -46,7 +46,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "export:web": "expo export --platform web --output-dir dist-web",
-    "e2e:web": "node e2e/unit1.web.mjs && G=f node e2e/unit1.web.mjs"
+    "e2e:web": "node e2e/course.web.mjs && G=f node e2e/course.web.mjs"
   },
   "private": true
 }

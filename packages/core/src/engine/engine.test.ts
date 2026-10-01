@@ -4,6 +4,7 @@ import course from '../../../../generated/content/course.json';
 import {
   advance,
   checkAnswer,
+  checkpointLesson,
   correctAnswerFor,
   createSession,
   current,
@@ -232,4 +233,26 @@ describe('answer rules', () => {
     expect(r.lines?.length).toBe(good.lines.length);
     expect(checkAnswer(e, good, m).verdict).toBe('correct');
   });
+});
+
+describe('checkpointLesson', () => {
+  const withCp = bundle.units.filter((u) => u.checkpoint);
+  it('exists for u01-u04', () => {
+    expect(withCp.length).toBeGreaterThanOrEqual(4);
+  });
+  it('is undefined without a checkpoint', () => {
+    expect(checkpointLesson({ id: 'x', newItems: [] })).toBeUndefined();
+  });
+  for (const g of ['m', 'f'] as const) {
+    for (const unit of withCp) {
+      it(`${unit.id} checkpoint completes with authored answers (${g})`, () => {
+        const l = checkpointLesson(unit)!;
+        expect(l.id).toBe(`checkpoint.${unit.id}`);
+        expect(l.exercises.length).toBe(1);
+        const { s, log } = playPerfect(l, g);
+        expect(log).toEqual([]);
+        expect(finishSession(s, l).accuracy).toBe(1);
+      });
+    }
+  }
 });

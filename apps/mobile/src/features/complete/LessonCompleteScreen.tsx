@@ -1,4 +1,4 @@
-import { dailyGoalProgress, dailyGoalXp, isReviewLessonId } from '@app/core';
+import { dailyGoalProgress, dailyGoalXp, isCheckpointLessonId, isReviewLessonId } from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
 import { View } from 'react-native';
 
@@ -22,7 +22,10 @@ export default function LessonCompleteScreen() {
   const goal = dailyGoalProgress(todayXp, dailyGoalXp(minutes));
   const words = summary.newItemsLearned.map((id) => lexicon[id]).filter((x) => x !== undefined);
   const isReview = isReviewLessonId(last.lessonId);
-  const title = isReview
+  const isCheckpoint = isCheckpointLessonId(last.lessonId);
+  const title = isCheckpoint
+    ? 'עברת את נקודת הביקורת!'
+    : isReview
     ? pct >= 60
       ? 'סיימתם את החזרה!'
       : 'סיימתם את החזרה! כל חזרה מחזקת'
@@ -31,7 +34,7 @@ export default function LessonCompleteScreen() {
   return (
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }}>
-        <AppText variant="heDisplay" testID={isReview ? 'complete-review-title' : undefined}>
+        <AppText variant="heDisplay" testID={isReview ? 'complete-review-title' : isCheckpoint ? 'complete-checkpoint-title' : undefined}>
           {title}
         </AppText>
         {isReview && (

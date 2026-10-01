@@ -8,6 +8,7 @@ import {
   reviewXp,
   continueAction as coreContinueAction,
   displayStreak,
+  lessonXp,
   emptyStreak,
   newCard,
   recordActivity,
@@ -45,6 +46,13 @@ export type RecordReviewInput = {
 
 const ALL_LESSONS: Lesson[] = course.units.flatMap((u) => u.lessonsData);
 
+export type RecordCheckpointInput = {
+  unitId: string;
+  stepIndex: number;
+  result: SessionSummary;
+  now: Date;
+};
+
 export type RecordLessonInput = {
   lessonId: string;
   /** Index of the lesson in `steps` (the path step being played). */
@@ -77,6 +85,8 @@ type AppState = {
   completeOnboarding(prefs: Partial<UserPrefs>): Promise<void>;
   updatePrefs(partial: Partial<UserPrefs>): Promise<void>;
   recordLessonResult(input: RecordLessonInput): Promise<void>;
+  /** Unit checkpoint: FSRS grades + XP + streak day + completes the path step (replays change nothing on the path). */
+  recordCheckpointResult(input: RecordCheckpointInput): Promise<void>;
   /**
    * Builds the review session: the most overdue due items (<= 15); when nothing is due but items were learned,
    * "extra practice" on the weakest learned items. Returns undefined when nothing is learned (or no exercise exists).
@@ -192,6 +202,24 @@ export const useAppStore = create<AppState>((set, get) => ({
       learnedCount: Object.keys(cards).length,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
     });
+  },
+
+  async recordCheckpointResult({ stepIndex, result, now }) {
+    const r = getRepo();
+    const day = today(now);
+    const streak = recordActivity(get().streak, day);
+    const path = completeStep(get().path, stepIndex, get().steps);
+    await r.appendXp({ amount: lessonXp({ accuracy: result.accuracy, speakCount: 0 }), source: 'lesson', localDay: day });
+    await r.setStreak(streak);
+    await gradeItems(r, result, now);
+    await r.setPath({ nextIndex: path.nextIndex, includeSection0: get().prefs.includeSection0 });
+    const [todayXp, totalXp, dueCount, cards] = await Promise.all([
+      r.xpOnDay(day),
+      r.totalXp(),
+      r.countDue(now),
+      r.getCards(),
+    ]);
+    set({ streak, path, todayXp, totalXp, dueCount, learnedCount: Object.keys(cards).length });
   },
 
   async startReview(now) {
