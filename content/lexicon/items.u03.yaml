@@ -8,7 +8,7 @@ items:
   - אני רוצה ___
   msaContrast:
     ar: أريد
-    note: הפועל הראשון שלומדים בבית ספר; בדיבור נשמע כמו תרגום
+    note: נשמע כמו תרגום
   audio: []
   introducedIn: u03.l1
   tags:
@@ -81,7 +81,7 @@ items:
   pos: noun
   msaContrast:
     ar: ماء
-    note: המילה בספר הלימוד; בדיבור כמעט לא נשמעת
+    note: רק בכתב
   audio:
   - voiceId: samira
     file: w.mayy.samira.m4a

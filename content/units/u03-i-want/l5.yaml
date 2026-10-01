@@ -214,6 +214,7 @@ exercises:
       ar: صباح النور! بدّي قهوة، لو سمحت.
       heTranslit: צַבַּאח אִנּוּר! בִּדִּי אַהְוֶה, לַו סַמַחְתּ.
     userTask: speak
+    hintHe: 'אמרו לאבו סמיר שאתם רוצים קפה, בבקשה'
   - speaker: abu_samir
     text:
       ar: تفضّل. بدّك سكّر؟ / تفضّلي. بدِّك سكّر؟
@@ -230,6 +231,7 @@ exercises:
       ar: لأ، شكرا. ما بدّي سكّر.
       heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר.
     userTask: tile_build
+    hintHe: 'סרבו להצעת הסוכר: לא, תודה, אני לא רוצה סוכר'
     distractors:
     - شوي
     - كتير
@@ -254,6 +256,7 @@ exercises:
       ar: شكرا كتير!
       heTranslit: שֻכְּרַן כְּתִיר!
     userTask: speak
+    hintHe: 'הודו לאבו סמיר: תודה רבה'
   - speaker: abu_samir
     text:
       ar: العفو!

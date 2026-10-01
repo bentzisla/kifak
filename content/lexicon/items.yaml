@@ -158,7 +158,7 @@ items:
   pos: particle
   msaContrast:
     ar: نعم
-    note: נלמד בבית ספר; בדיבור נשמע מאוד פורמלי
+    note: מאוד פורמלי, כמעט לא בדיבור
   audio:
   - voiceId: samira
     file: w.aah.samira.m4a
@@ -258,7 +258,7 @@ items:
   pos: adj
   msaContrast:
     ar: أنا بخير
-    note: תשובת ספר הלימוד הקלאסית
+    note: בכתב ובעיתונים
   hearAlso:
   - ar: مليح
     heTranslit: מְלִיח
@@ -319,7 +319,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أنا بخير
-    note: תשובת ספר הלימוד הקלאסית
+    note: בכתב ובעיתונים
   audio:
   - voiceId: samira
     file: c.tamam.samira.m4a

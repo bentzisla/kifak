@@ -2,6 +2,7 @@ import type { Lesson } from '@app/content-schema';
 import {
   advance,
   heG,
+  skipListeningFromHere,
   skipSpeakingFromHere,
   createSession,
   current,
@@ -117,6 +118,14 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     setSession(next);
   }, []);
 
+  const handleCantListen = useCallback(() => {
+    const next = skipListeningFromHere(sessionRef.current);
+    sessionRef.current = next;
+    answerRef.current = undefined;
+    setAnswer(undefined);
+    setSession(next);
+  }, []);
+
   // ---- finish ---------------------------------------------------------------------------------------
   useEffect(() => {
     if (!isFinished(session) || finishing.current) return;
@@ -187,6 +196,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               lessonId={lesson.id}
               skipSpeaking={skipSpeaking}
               onCantSpeak={handleCantSpeak}
+              onCantListen={handleCantListen}
             />
           ) : (
             <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>

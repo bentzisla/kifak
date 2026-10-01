@@ -61,7 +61,7 @@ function NameField() {
   );
 }
 
-const GOALS: DailyGoalMinutes[] = [5, 10, 15, 20];
+const GOALS: DailyGoalMinutes[] = [5, 10, 15, 20, 30, 45, 60];
 const SCALES: ArabicScale[] = [1, 1.15, 1.3];
 const SCALE_LABELS: Record<ArabicScale, string> = { 1: 'רגיל', 1.15: 'גדול', 1.3: 'גדול מאוד' };
 const REMINDER_TIMES = ['08:00', '13:00', '18:00', '20:00', '22:00'];
@@ -86,6 +86,7 @@ export function ProfileScreen() {
   const streak = useAppStore((s) => s.displayedStreak());
   const longest = useAppStore((s) => s.streak.longest);
   const todayXp = useAppStore((s) => s.todayXp);
+  const goalXp = useAppStore((s) => s.goalXp);
   const totalXp = useAppStore((s) => s.totalXp);
   const [reminderDenied, setReminderDenied] = useState(false);
   const speechStatus = useSpeechStatus(prefs.speechCheck);
@@ -154,6 +155,9 @@ export function ProfileScreen() {
             onChange={(v) => void updatePrefs({ dailyGoalMinutes: v as DailyGoalMinutes })}
             options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
           />
+          <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
+            {`היעד מתעדכן לפי קצב הלמידה שלכם בימים האחרונים. היעד היום: ${goalXp} XP`}
+          </AppText>
           <Divider />
           <SwitchRow
             testID="settings-audio"

@@ -169,6 +169,7 @@ exercises:
       ar: صباح النور!
       heTranslit: צַבַּאח אִנּוּר!
     userTask: speak
+    hintHe: 'ענו לאבו סמיר שאומר לכם בוקר טוב: בוקר אור'
   - speaker: abu_samir
     text:
       ar: أهلا وسهلا! كيفك؟
@@ -192,6 +193,7 @@ exercises:
           ar: أهلا فيك. منيحة، الحمد لله. وإنتَ؟
           heTranslit: אַהְלַן פִיכּ. מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתַ?
     userTask: select
+    hintHe: 'ענו שאתם בסדר, ברוך השם, ושאלו אותו מה שלומו (ואתה?)'
     answer: 1
     options:
     - ar: مع السلامة. تمام، أهلين.
@@ -220,6 +222,7 @@ exercises:
       ar: أهلين! كيفِك يا سميرة؟
       heTranslit: אַהְלֵין! כִּיפִכּ יַא סַמִירַה?
     userTask: tile_build
+    hintHe: 'ברכו את סמירה בשלום חם ושאלו אותה מה שלומה'
     distractors:
     - مرحبا
     - منيح
@@ -233,6 +236,7 @@ exercises:
       ar: يسلمو. مع السلامة!
       heTranslit: יִסְלַמוּ. מַע אִסַּלַאמֶה!
     userTask: speak
+    hintHe: 'הודו לה (ישלמו ידייך) ואמרו להתראות'
   - speaker: samira
     text:
       ar: الله يسلمَك / يسلمِك!

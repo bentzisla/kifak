@@ -1,4 +1,4 @@
-import { dailyGoalProgress, dailyGoalXp, isCheckpointLessonId, isReviewLessonId } from '@app/core';
+import { dailyGoalProgress, isCheckpointLessonId, isReviewLessonId } from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, ScrollView, View } from 'react-native';
@@ -16,7 +16,7 @@ export default function LessonCompleteScreen() {
   const last = useLastResult((s) => s.last);
   const streak = useAppStore((s) => s.displayedStreak());
   const todayXp = useAppStore((s) => s.todayXp);
-  const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
+  const goalXp = useAppStore((s) => s.goalXp);
   const gender = useAppStore((s) => s.prefs.addressGender);
 
   const [armed, setArmed] = useState(false);
@@ -33,7 +33,7 @@ export default function LessonCompleteScreen() {
 
   const { summary } = last;
   const pct = Math.round(summary.accuracy * 100);
-  const goal = dailyGoalProgress(todayXp, dailyGoalXp(minutes));
+  const goal = dailyGoalProgress(todayXp, goalXp);
   const goalDone = Math.min(goal.done, goal.goal);
   const words = summary.newItemsLearned.map((id) => lexicon[id]).filter((x) => x !== undefined);
   const isReview = isReviewLessonId(last.lessonId);

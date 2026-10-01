@@ -152,6 +152,15 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         .get();
       return row?.total ?? 0;
     },
+    async xpByDay(sinceDay) {
+      const rows = db
+        .select({ day: xpLog.localDay, total: sql<number>`sum(${xpLog.amount})` })
+        .from(xpLog)
+        .where(sql`${xpLog.localDay} >= ${sinceDay}`)
+        .groupBy(xpLog.localDay)
+        .all();
+      return Object.fromEntries(rows.map((r) => [r.day, r.total]));
+    },
     async totalXp() {
       const row = db.select({ total: sql<number>`coalesce(sum(${xpLog.amount}), 0)` }).from(xpLog).get();
       return row?.total ?? 0;

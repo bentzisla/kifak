@@ -169,6 +169,7 @@ exercises:
           ar: عندك ولاد يا أبو سمير؟
           heTranslit: עִנְדַכּ וְלַאד יַא אַבּוּ סַמִיר?
         userTask: speak
+        hintHe: 'שאלו את אבו סמיר אם יש לו ילדים'
       - speaker: abu_samir
         text:
           ar: آه، عندي ولد وبنت. هاد ابني سمير.
@@ -178,6 +179,7 @@ exercises:
           ar: ما شاء الله! شو اسم بنتك؟
           heTranslit: מַאשַאלְלַה! שוּ אִסְם בִּנְתַכּ?
         userTask: tile_build
+        hintHe: 'הגיבו מאשאללה ושאלו מה שם הבת שלו'
         distractors:
           - اسمها
           - أخوك
@@ -195,6 +197,7 @@ exercises:
           ar: شو اسم أخوك؟
           heTranslit: שוּ אִסְם אַח'וּכּ?
         userTask: speak
+        hintHe: 'שאלו את כרים מה שם אחיו'
       - speaker: karim
         text:
           ar: اسمو سامر. وأخوك؟ شو اسمو؟ / اسمو سامر. وأخوكِ؟ شو اسمو؟
@@ -211,6 +214,7 @@ exercises:
           ar: أخوي كبير. اسمو داني.
           heTranslit: אַח'וּי כְּבִיר. אִסְמוֹ דַּאנִי.
         userTask: speak
+        hintHe: 'ספרו שאחיכם גדול ושמו דני'
       - speaker: karim
         text:
           ar: ما شاء الله!

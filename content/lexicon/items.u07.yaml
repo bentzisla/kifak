@@ -232,7 +232,7 @@ items:
     pos: phrase
     msaContrast:
       ar: هل لديك أولاد؟
-      note: "`هل لديك` — שאלה מספר לימוד"
+      note: "`هل لديك` בכתב"
     audio: []
     introducedIn: u07.l3
     tags:

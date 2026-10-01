@@ -59,7 +59,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما اسمُك؟
-    note: משפט הפתיחה בספרי לימוד MSA
+    note: בכתב ובעיתונים
   audio:
   - voiceId: samira
     file: c.shu_ismak.samira.m4a
@@ -120,7 +120,7 @@ items:
   pos: phrase
   msaContrast:
     ar: مِن أين أنتَ؟
-    note: שאלה קלאסית מבית הספר
+    note: בעיתונים ובכתב
   hearAlso:
   - ar: منين إنتَ؟
     heTranslit: מִנֵּין אִנְתַ?

@@ -10,7 +10,7 @@ items:
   pos: particle
   msaContrast:
     ar: ماذا / ما
-    note: נשמע כמו ספר לימוד או חדשות
+    note: בכתב או בחדשות
   hearAlso:
     - ar: إيش
       heTranslit: אֵיש
@@ -220,7 +220,7 @@ items:
   pos: particle
   msaContrast:
     ar: متى
-    note: מוכרת מבית הספר
+    note: בכתב ובחדשות
   audio: []
   introducedIn: u08.l3
   tags:

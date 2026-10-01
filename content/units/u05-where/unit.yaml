@@ -65,6 +65,7 @@ checkpoint:
       ar: لو سمحت يا كريم، وين الصيدلية؟
       heTranslit: לַו סַמַחְתּ יַא כַּרִים, וֵין אִצַּיְדַלִיֶּה?
     userTask: speak
+    hintHe: 'שאלו את כרים איפה בית המרקחת, בבקשה'
   - speaker: karim
     text:
       ar: قريب! دغري، وبعدين يمين.
@@ -74,6 +75,7 @@ checkpoint:
       ar: قريب من هون؟
       heTranslit: אַרִיב מִן הוֹן?
     userTask: speak
+    hintHe: 'שאלו אם זה קרוב מכאן'
   - speaker: karim
     text:
       ar: آه، مش بعيد.
@@ -83,6 +85,7 @@ checkpoint:
       ar: شكرا كتير يا كريم!
       heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
     userTask: speak
+    hintHe: 'הודו לכרים: תודה רבה, כרים'
   - speaker: karim
     text:
       ar: العفو!

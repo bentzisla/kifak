@@ -45,6 +45,7 @@ exercises:
           ar: قدّيش القهوة؟
           heTranslit: אַדֵּיש אִלְאַהְוֶה?
         userTask: speak
+        hintHe: 'שאלו כמה עולה הקפה'
       - speaker: abu_samir
         text:
           ar: القهوة خمسة شيكل.
@@ -54,6 +55,7 @@ exercises:
           ar: وقدّيش العصير؟
           heTranslit: וְאַדֵּיש אִלְעַצִיר?
         userTask: tile_build
+        hintHe: 'שאלו: ובכמה המיץ?'
         distractors:
           - القهوة
           - شيكل
@@ -67,6 +69,7 @@ exercises:
           ar: غالي!
           heTranslit: ע'ַאלִי!
         userTask: speak
+        hintHe: 'הגיבו שזה יקר'
       - speaker: abu_samir
         text:
           ar: لأ، مش غالي!
@@ -84,6 +87,7 @@ exercises:
           ar: شكرا كتير.
           heTranslit: שֻכְּרַן כְּתִיר.
         userTask: select
+        hintHe: 'הודו: תודה רבה'
         options:
           - ar: شكرا كتير.
             heTranslit: שֻכְּרַן כְּתִיר.

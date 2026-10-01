@@ -1,6 +1,6 @@
 import type { CardJson, LocalDay, PathState, StreakState, XpLogEntry } from '@app/core';
 
-export type DailyGoalMinutes = 5 | 10 | 15 | 20;
+export type DailyGoalMinutes = 5 | 10 | 15 | 20 | 30 | 45 | 60;
 
 export type ThemePref = 'system' | 'light' | 'dark';
 export type ArabicScale = 1 | 1.15 | 1.3;
@@ -59,6 +59,8 @@ export interface ProgressRepo {
   /** Append-only. */
   appendXp(entry: XpLogEntry): Promise<void>;
   xpOnDay(day: LocalDay): Promise<number>;
+  /** XP per local day for every day >= `sinceDay` (days without XP are absent). */
+  xpByDay(sinceDay: LocalDay): Promise<Record<LocalDay, number>>;
   /** Sum of the whole xp_log. */
   totalXp(): Promise<number>;
 

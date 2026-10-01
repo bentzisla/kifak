@@ -52,6 +52,8 @@ export const DialogueLine = z.strictObject({
   speaker: z.string(), // character id or "user"
   text: ArText,
   userTask: z.enum(["speak", "select", "tile_build"]).optional(),
+  // Hebrew instruction shown on the learner's pending turn: what to say, in meaning (supports {m|f}, {ar:}, {b:}).
+  hintHe: z.string().optional(),
   options: z.array(ArText).optional(),
   answer: z.number().int().optional(),
   distractors: z.array(z.string()).optional(),

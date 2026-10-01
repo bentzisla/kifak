@@ -60,6 +60,11 @@ export function createRepo(): ProgressRepo {
     async xpOnDay(day) {
       return read<XpLogEntry[]>('xp', []).reduce((s, e) => (e.localDay === day ? s + e.amount : s), 0);
     },
+    async xpByDay(sinceDay) {
+      const out: Record<string, number> = {};
+      for (const e of read<XpLogEntry[]>('xp', [])) if (e.localDay >= sinceDay) out[e.localDay] = (out[e.localDay] ?? 0) + e.amount;
+      return out;
+    },
     async totalXp() {
       return read<XpLogEntry[]>('xp', []).reduce((s, e) => s + e.amount, 0);
     },

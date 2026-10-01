@@ -188,9 +188,16 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
                 ]}
               >
                 {pendingTask ? (
-                  <AppText variant="heSmall" color="textSecondary">
-                    התור שלכם…
-                  </AppText>
+                  <View style={{ gap: space.s2 }}>
+                    <AppText variant="heSmall" color="textSecondary">
+                      התור שלכם…
+                    </AppText>
+                    {l.hintHe ? (
+                      <AppText variant="heBody" testID={`dialogue-hint-${i}`}>
+                        {heG(l.hintHe, gender)}
+                      </AppText>
+                    ) : null}
+                  </View>
                 ) : (
                   <View style={styles.bubbleRow}>
                     <ArabicBlock text={shownText} gender={gender} showTranslit={showTranslit} size={isLast ? 'M' : 'S'} />

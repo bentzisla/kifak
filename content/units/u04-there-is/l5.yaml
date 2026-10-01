@@ -208,6 +208,7 @@ exercises:
       ar: لو سمحت، في طاولة؟
       heTranslit: לַו סַמַחְתּ, פִי טַאוְלֶה?
     userTask: speak
+    hintHe: 'בקשו מאבו סמיר שולחן: בבקשה, יש שולחן?'
   - speaker: abu_samir
     text:
       ar: آه، في! تفضّل. / آه، في! تفضّلي.
@@ -224,6 +225,7 @@ exercises:
       ar: في واي فاي؟
       heTranslit: פִי וַאי פַאי?
     userTask: tile_build
+    hintHe: 'שאלו אם יש ויי-פיי'
     distractors:
     - عندك
     - كرسي
@@ -237,6 +239,7 @@ exercises:
       ar: عندَك شاحن؟
       heTranslit: עִנְדַכּ שַאחֶן?
     userTask: speak
+    hintHe: 'שאלו את אבו סמיר אם יש לו מטען'
   - speaker: abu_samir
     text:
       ar: لأ، ما عندي شاحن.
@@ -257,6 +260,7 @@ exercises:
       ar: شكرا كتير يا كريم!
       heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
     userTask: select
+    hintHe: 'הודו לכרים על המטען: תודה רבה, כרים'
     options:
     - ar: ما عندي شاحن
       heTranslit: מַא עִנְדִי שַאחֶן

@@ -61,6 +61,7 @@ checkpoint:
       ar: لو سمحت، في طاولة؟
       heTranslit: לַו סַמַחְתּ, פִי טַאוְלֶה?
     userTask: speak
+    hintHe: 'בקשו שולחן: בבקשה, יש שולחן?'
   - speaker: abu_samir
     text:
       ar: آه، في. تفضّل. / آه، في. تفضّلي.
@@ -77,6 +78,7 @@ checkpoint:
       ar: في واي فاي؟
       heTranslit: פִי וַאי פַאי?
     userTask: speak
+    hintHe: 'שאלו אם יש ויי-פיי'
   - speaker: abu_samir
     text:
       ar: آه، في واي فاي.
@@ -86,6 +88,7 @@ checkpoint:
       ar: عندَك شاحن؟
       heTranslit: עִנְדַכּ שַאחֶן?
     userTask: speak
+    hintHe: 'שאלו את אבו סמיר אם יש לו מטען'
   - speaker: abu_samir
     text:
       ar: لأ، ما عندي شاحن. عندَك فكّة؟ / لأ، ما عندي شاحن. عندِك فكّة؟
@@ -102,6 +105,7 @@ checkpoint:
       ar: آه، عندي فكّة
       heTranslit: אַהּ, עִנְדִי פַכֶּה
     userTask: speak
+    hintHe: 'ענו שכן, יש לכם עודף'
   - speaker: abu_samir
     text:
       ar: تمام!

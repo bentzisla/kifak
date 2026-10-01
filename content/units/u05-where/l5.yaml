@@ -160,6 +160,7 @@ exercises:
       ar: لو سمحت يا كريم، وين الصيدلية؟
       heTranslit: לַו סַמַחְתּ יַא כַּרִים, וֵין אִצַּיְדַלִיֶּה?
     userTask: speak
+    hintHe: 'שאלו את כרים איפה בית המרקחת, בבקשה'
   - speaker: karim
     text:
       ar: قريب! دغري، وبعدين يمين.
@@ -169,6 +170,7 @@ exercises:
       ar: قريب من هون؟
       heTranslit: אַרִיב מִן הוֹן?
     userTask: tile_build
+    hintHe: 'שאלו אם זה קרוב מכאן'
     distractors:
     - بعيد
     - هناك
@@ -182,6 +184,7 @@ exercises:
       ar: والبنك؟ وين البنك؟
       heTranslit: וּאִלְבַּנְכּ? וֵין אִלְבַּנְכּ?
     userTask: speak
+    hintHe: 'שאלו איפה הבנק'
   - speaker: karim
     text:
       ar: هناك، شمال.
@@ -191,6 +194,7 @@ exercises:
       ar: شكرا كتير يا كريم!
       heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
     userTask: select
+    hintHe: 'הודו לכרים: תודה רבה, כרים'
     options:
     - ar: وين البنك؟
       heTranslit: וֵין אִלְבַּנְכּ?
