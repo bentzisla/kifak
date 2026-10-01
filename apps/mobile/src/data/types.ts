@@ -23,6 +23,8 @@ export type UserPrefs = {
   reminderEnabled: boolean;
   /** 'HH:MM' local time of the daily reminder. */
   reminderTime: string;
+  /** App version whose "What's new" the learner has seen (unset = brand new install). */
+  lastSeenVersion?: string;
 };
 
 export const defaultPrefs: UserPrefs = {
