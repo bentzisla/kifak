@@ -1,0 +1,94 @@
+# TODO(native): هناك vs هونيك/هنيك for "there" and its vowels (hunāk / hināk) — spec §11 q1.
+# TODO(native): قريب with a feminine subject (قريبة?) — answers are written without a subject to avoid the question (spec §11 q2).
+# TODO(native): دغري spelling/pronunciation (دغري / دوغري; dɣri / dughri) — spec §11 q3.
+# TODO(native): bare يمين / شمال in directions vs ع اليمين / ع الشمال — spec §11 q4, q6.
+# TODO(native): محطّة ending (maḥaṭṭa / maḥaṭṭe) and سوق as sūʔ — spec §11 q5.
+# TODO(native): وبعدين in directions — spec §11 q7.
+id: u05
+section: 1
+titleHe: איפה?
+goalHe: אחרי היחידה {תוכל|תוכלי} לשאול איפה משהו נמצא, להבין תשובה פשוטה של כיוון (קרוב, רחוק, ישר, ימינה, שמאלה) ולהגיד איפה אתה נמצא.
+canDoHe:
+- 'לשאול עובר אורח איפה בית המרקחת או השירותים: وين الصيدلية؟ / وين الحمّام؟'
+- 'להבין הוראות כיוון קצרות כמו دغري، وبعدين يمين — ישר ואז ימינה'
+- 'לשאול אם משהו קרוב ולהבין את התשובה: قريب من هون؟ — مش بعيد'
+- 'להגיד איפה {אתה|את} נמצא ולהצביע על מקום: أنا هون, البنك هناك'
+frames:
+- f.ween_X
+newItems:
+- w.ween
+- f.ween_X
+- w.hon
+- w.hunak
+- w.areeb
+- w.baaeed
+- c.areeb_min
+- g.al_article
+- w.bank
+- w.soo
+- w.mahatta
+- w.matam
+- c.ween_elhammam
+- w.saydaliyye
+- w.shari3
+- w.bayt
+- w.yimeen
+- w.shmaal
+- w.dughri
+- w.baadeen
+- g.place_words
+- c.mish_baeed
+grammarTip:
+  titleHe: מילות מקום
+  bodyHe: 'هون (כאן), هناك (שם), قريب (קרוב), بعيد (רחוק) — אין כאן הטיות: אותה מילה לגבר, לאישה ולכל מקום. שואלים وين + שם, והמילה נאמרת אחרי השם: البنك هناك.'
+  examples:
+  - ar: وين البنك؟
+    heTranslit: וֵין אִלְבַּנְכּ?
+  - ar: البنك هناك
+    heTranslit: אִלְבַּנְכּ הֻנַאכּ
+  - ar: قريب! دغري، وبعدين يمين
+    heTranslit: אַרִיב! דְּע'רִי, וּבַּעְדֵין יַמִין
+cultureCards:
+- titleHe: אין שמות רחוב — יש נקודות ציון
+  bodyHe: 'ביישובים ערביים רבים מכוונים לפי נקודות ציון ("אחרי הבית של אבו סמיר, ליד הצומת") ולא לפי שמות רחובות. לכן אחרי وين...؟ שומעים בדרך כלל دغري עם יד מורמת, ואז נקודה שרואים. מקובל לשאול עוד אדם אחד או שניים — זה לא מביך.'
+lessons:
+- l1
+- l2
+- l3
+- l4
+- l5
+checkpoint:
+  promptHe: אתם ברחוב ומחפשים בית מרקחת. שאלו את כרים איפה הוא, הבינו הסבר קצר ("ישר ואז ימינה"), ובסוף תודו.
+  turns:
+  - speaker: user
+    text:
+      ar: لو سمحت يا كريم، وين الصيدلية؟
+      heTranslit: לַו סַמַחְתּ יַא כַּרִים, וֵין אִצַּיְדַלִיֶּה?
+    userTask: speak
+  - speaker: karim
+    text:
+      ar: قريب! دغري، وبعدين يمين.
+      heTranslit: אַרִיב! דְּע'רִי, וּבַּעְדֵין יַמִין.
+  - speaker: user
+    text:
+      ar: قريب من هون؟
+      heTranslit: אַרִיב מִן הוֹן?
+    userTask: speak
+  - speaker: karim
+    text:
+      ar: آه، مش بعيد.
+      heTranslit: אַהּ, מִש בַּעִיד.
+  - speaker: user
+    text:
+      ar: شكرا كتير يا كريم!
+      heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
+    userTask: speak
+  - speaker: karim
+    text:
+      ar: العفو!
+      heTranslit: אִלְעַפוּ!
+  rubricHe:
+  - 'בקשה מנומסת: لو سمحت + פנייה בשם (يا كريم)'
+  - 'שאלה עם وين + שם עם ال'
+  - 'הבנת הוראת כיוון (دغري, يمين) ושאלת קרבה עם قريب من'
+  - 'תודה והשלמה: شكرا كتير'

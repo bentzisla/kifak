@@ -30,6 +30,14 @@ exercises:
   item: w.waat
 - kind: intro_card
   item: w.jawwal
+- kind: tip_card
+  titleHe: 'عندي = "אצלי"'
+  bodyHe: 'המילה عند פירושה "אצל". מוסיפים לה את אותן סיומות שמכירים מ-بدّي: عندي = "אצלי" = יש לי, عندك = "אצלך" = יש לך (לגבר عندَك, לאישה عندِك). אין פועל "יש" ואין "אני" נפרד. ובשלילה: ما عندي = אין לי. בספרים תיפגשו את لدي; בשיחה תמיד عندي.'
+  examples:
+  - ar: عندي وقت
+    heTranslit: עִנְדִי וַאְת
+  - ar: ما عندي فكّة
+    heTranslit: מַא עִנְדִי פַכֶּה
 - kind: listen_select
   prompt: w.fakke
   options:
@@ -40,6 +48,7 @@ exercises:
   answer: 0
 - kind: tile_build
   promptHe: יש לי זמן
+  explainHe: 'عندي ("אצלי") = יש לי. אין פועל "יש" ואין צורך באנא (أنا).'
   answer:
     ar: عندي وقت
     heTranslit: עִנְדִי וַאְת
@@ -64,6 +73,7 @@ exercises:
   - ג'ַוַּאל
 - kind: tile_build
   promptHe: אין לי עודף
+  explainHe: 'ما לפני عندي: ما عندي = אין לי. אותו עיקרון כמו ما بدّي.'
   answer:
     ar: ما عندي فكّة
     heTranslit: מַא עִנְדִי פַכֶּה
@@ -73,6 +83,7 @@ exercises:
   - آه
 - kind: tile_build
   promptHe: יש לך זמן, סמירה? (פונים לאישה)
+  explainHe: 'סמירה היא אישה, לכן عندِك עם "אִ" (עִנְדִכּ). לגבר: عندَك.'
   answer:
     ar: عندِك وقت يا سميرة؟
     heTranslit: עִנְדִכּ וַאְת יַא סַמִירַה?
@@ -113,4 +124,4 @@ exercises:
     heTranslit: לַאא, מַא עִנְדִי פַכֶּה
   - ar: آه، عندي
     heTranslit: אַהּ, עִנְדִי
-  promptHe: שואלים אם יש לך עודף. ענו.
+  promptHe: 'בקיוסק, אחרי ששילמת בשטר גדול, המוכר שואל אם יש לך עודף. ענו.'

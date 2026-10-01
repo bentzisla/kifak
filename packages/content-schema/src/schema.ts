@@ -70,6 +70,8 @@ export const Unit = z.strictObject({
   section: z.number().int(),
   titleHe: z.string(),
   goalHe: z.string(),
+  // Concrete things the learner can say/do after the unit, shown before it starts (ADR 0004).
+  canDoHe: z.array(z.string()).optional(),
   frames: z.array(ItemId),
   newItems: z.array(ItemId),
   grammarTip: z.strictObject({ titleHe: z.string(), bodyHe: z.string(), examples: z.array(ArText) }).optional(),
@@ -80,14 +82,17 @@ export const Unit = z.strictObject({
 export type Unit = z.infer<typeof Unit>;
 
 const idx = z.number().int().nonnegative();
+// explainHe: optional "why" note shown in the feedback sheet after answering (ADR 0004).
 const ex = <K extends string, S extends z.ZodRawShape>(kind: K, shape: S) =>
-  z.strictObject({ kind: z.literal(kind), ...shape });
+  z.strictObject({ kind: z.literal(kind), explainHe: z.string().optional(), ...shape });
 
 const ItemOrText = z.union([ItemId, ArText]);
 
 export const Exercise = z.discriminatedUnion("kind", [
   ex("intro_card", { item: ItemId }),
   ex("grammar_tip", {}),
+  // Short, skippable intuition card (ADR 0004). Ungraded, like grammar_tip.
+  ex("tip_card", { titleHe: z.string(), bodyHe: z.string(), examples: z.array(ArText).optional() }),
   ex("listen_select", { prompt: ItemOrText, options: z.array(z.string()), answer: idx }),
   ex("read_select", { prompt: ArText, options: z.array(z.string()), answer: idx }),
   ex("translate_select", { promptHe: z.string(), options: z.array(ArText), answer: idx }),

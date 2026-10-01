@@ -28,6 +28,17 @@ const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
 const click = async (id) => { await p.locator(`[data-testid="${id}"]:visible`).first().click({ timeout: 8000 }); await pause(); };
+// Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
+const awaitTask = async (line) => {
+  const id = line.userTask === "speak" ? "self-ok" : line.userTask === "select" ? "option-" + line.answer : "line-check";
+  for (let i = 0; i < 60; i++) {
+    if (await p.locator(`[data-testid="${id}"]:visible`).count()) break;
+    const next = p.locator("[data-testid=\"dialogue-next\"]:visible").first();
+    if (await next.count()) await next.click({ timeout: 2000 }).catch(() => {});
+    await p.waitForTimeout(250);
+  }
+  await pause(300);
+};
 const shot = (n) => p.screenshot({ path: `${shotsDir}/${n}.png` });
 const rg = (t) => (t.byGender && t.byGender[G]) ? { ...t, ...t.byGender[G] } : t;
 const strip = (s) => s.replace(/[\u064B-\u065F\u0670،؟?!.,]/g, '').trim();
@@ -51,12 +62,18 @@ await click('gender-' + G); await click('onb-next');
 await click('start-letters'); await click('onb-next');
 await click('goal-10'); await click('onb-next'); await pause(1500);
 let stepNo = 0;
+// Open a step from the Learn map rather than "continue": once >= 10 items are due, Continue starts a review instead.
+async function openRow(id) {
+  const close = p.locator('[data-testid="whats-new-close"]:visible').first();
+  if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+  await p.locator(`[data-testid="lesson-row-${id}"]:visible`).first().click({ timeout: 8000 }); await pause(1000);
+}
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
     try {
       switch (ex.kind) {
-        case 'intro_card': case 'grammar_tip': await click('continue'); continue;
+        case 'intro_card': case 'grammar_tip': case 'tip_card': await click('continue'); continue;
         case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say': case 'fill_gap':
           await click('option-' + ex.answer); await click('check'); break;
         case 'tile_build': await tiles(rg(ex.answer).ar); await click('check'); break;
@@ -73,7 +90,7 @@ async function playLesson(lesson) {
         case 'dialogue':
           for (const line of ex.lines) {
             if (!line.userTask) continue;
-            await pause(1500);
+            await awaitTask(line);
             if (line.userTask === 'speak') await click('self-ok');
             else if (line.userTask === 'select') await click('option-' + line.answer);
             else { await tiles(rg(line.text).ar); await click('line-check'); }
@@ -90,19 +107,19 @@ async function playLesson(lesson) {
 const t0 = Date.now();
 for (const unit of course.units) {
   for (const lesson of unit.lessonsData) {
-    if (stepNo++ > 0) { await click('continue-path'); await pause(1000); }
+    if (stepNo++ > 0) { await openRow(lesson.id); }
     await playLesson(lesson);
     await pause(1500); await shot('complete-' + lesson.id);
-    await click('complete-continue'); await pause(800);
+    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
   }
   if (unit.checkpoint) {
-    await click('continue-path'); await pause(1000);
+    await openRow('checkpoint-' + unit.id);
     await p.locator('[data-testid="checkpoint-start"]:visible').first().waitFor({ timeout: 8000 });
     await click('checkpoint-start'); await pause(500);
     await playLesson(checkpointLesson(unit));
     await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
-    await shot('checkpoint-' + unit.id);
-    await click('complete-continue'); await pause(800);
+    await pause(1200); await shot('checkpoint-' + unit.id);
+    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
   }
 }
 await shot('learn-end');

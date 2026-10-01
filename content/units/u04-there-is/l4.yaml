@@ -15,6 +15,11 @@ reviewItems:
 - w.waat
 - w.fakke
 - w.jawwal
+- f.biddi_X
+- w.ahwe
+- w.shay
+- w.haleeb
+- c.law_samaht
 - w.tawle
 - w.shahen
 - w.wifi
@@ -25,6 +30,14 @@ exercises:
   item: w.endha
 - kind: intro_card
   item: g.fi_vs_end
+- kind: tip_card
+  titleHe: 'אותן סיומות כמו بدّي'
+  bodyHe: 'عنده ו-عندها בנויות כמו بدّو ו-بدّها: אותה סיומת, אותו כלל. ـي = אני, ـك = אתה או את, ـو = הוא, ـها = היא. מי שכבר יודע את بدّ + כינוי, יודע גם את عند + כינוי.'
+  examples:
+  - ar: بدّو شاي، عنده شاحن
+    heTranslit: בִּדּוֹ שַאי, עִנְדוֹ שַאחֶן
+  - ar: بدّها قهوة، عندها جوّال
+    heTranslit: בִּדְּהַא אַהְוֶה, עִנְדְהַא ג'ַוַּאל
 - kind: grammar_tip
 - kind: fill_gap
   sentence:
@@ -36,6 +49,7 @@ exercises:
   - عندي
   - عندك
   answer: 0
+  explainHe: 'ויי-פיי הוא משהו שקיים במקום, לא שייך לאדם מסוים, לכן في.'
 - kind: fill_gap
   sentence:
     ar: أنا عندي شاحن
@@ -45,6 +59,7 @@ exercises:
   - في
   - عندي
   answer: 1
+  explainHe: 'המטען שייך לך ("אצלי"), לכן عندي. أنا רק מדגישה — אפשר גם בלעדיה.'
 - kind: fill_gap
   sentence:
     ar: سميرة عندها جوّال
@@ -55,8 +70,10 @@ exercises:
   - عنده
   - عندي
   answer: 0
+  explainHe: 'סמירה היא "היא", לכן ـها: عندها = יש לה. ـو (عنده) היה מתאים לגבר.'
 - kind: tile_build
   promptHe: 'כרים: יש לו מטען'
+  explainHe: 'כרים הוא "הוא", לכן عنده (ـو) ולא عندها.'
   answer:
     ar: كريم عنده شاحن
     heTranslit: כַּרִים עִנְדוֹ שַאחֶן
@@ -81,6 +98,7 @@ exercises:
   - وقت
 - kind: tile_build
   promptHe: אין לי זמן
+  explainHe: 'הזמן שלך, לכן ما عندي. ما + عندي = אין לי.'
   answer:
     ar: ما عندي وقت
     heTranslit: מַא עִנְדִי וַאְת
@@ -90,6 +108,7 @@ exercises:
   - جوّال
 - kind: tile_build
   promptHe: אין ויי-פיי
+  explainHe: 'ויי-פיי לא שייך לאדם, לכן ما في (אין במקום) ולא ما عندي.'
   answer:
     ar: ما في واي فاي
     heTranslit: מַא פִי וַאי פַאי
@@ -106,6 +125,26 @@ exercises:
   - كريم
   - وقت
   - في
+- kind: tile_build
+  promptHe: 'אין חלב. אני רוצה רק קפה'
+  answer:
+    ar: ما في حليب. بدّي قهوة بس
+    heTranslit: מַא פִי חַלִיב. בִּדִּי אַהְוֶה בַּס
+  distractors:
+  - عندي
+  - شاي
+  - كتير
+  explainHe: 'ما في = אין (במקום), بدّي = אני רוצה, بس בסוף = רק. הדפוסים של שתי היחידות במשפט אחד.'
+- kind: speak_respond
+  questionAudio:
+    ar: ما في قهوة، في شاي
+    heTranslit: מַא פִי אַהְוֶה, פִי שַאי
+  expected:
+  - ar: بدّي شاي، لو سمحت
+    heTranslit: בִּדִּי שַאי, לַו סַמַחְתּ
+  - ar: بدّي شاي
+    heTranslit: בִּדִּי שַאי
+  promptHe: 'ביקשת קפה, ואבו סמיר אומר: "ما في قهوة، في شاي". בקשו תה.'
 - kind: speak
   target:
     ar: عندها جوّال

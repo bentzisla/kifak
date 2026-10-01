@@ -24,7 +24,7 @@ import {
 import { getCalendars } from 'expo-localization';
 import { create } from 'zustand';
 
-import { buildPath, course, lexicon } from './content';
+import { buildPath, course, lexicon, setContentGender } from './content';
 import { createRepo, defaultPrefs, type LessonProgress, type ProgressRepo, type UserPrefs } from './repo';
 
 const FALLBACK_TIME_ZONE = 'Asia/Jerusalem';
@@ -287,3 +287,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     });
   },
 }));
+
+// Learner-gendered Hebrew in content follows the saved gender (ADR 0004).
+setContentGender(useAppStore.getState().prefs.addressGender);
+useAppStore.subscribe((s) => setContentGender(s.prefs.addressGender));

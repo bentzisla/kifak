@@ -8,6 +8,7 @@ version: 0.1.0
 enabledExerciseKinds:
 - intro_card
 - grammar_tip
+- tip_card
 - listen_select
 - read_select
 - translate_select
@@ -37,22 +38,26 @@ sections:
     titleHe: שלום! מה נשמע?
     dir: u01-greetings
   - id: u02
-    titleHe: אני ...
+    titleHe: נעים להכיר! אני...
     dir: u02-introductions
   - id: u03
     titleHe: רוצה!
     dir: u03-i-want
   - id: u04
-    titleHe: יש? אין?
+    titleHe: יש לכם…? לשאול בכל מקום
     dir: u04-there-is
   - id: u05
     titleHe: איפה?
+    dir: u05-where
   - id: u06
     titleHe: מספרים וכסף
+    dir: u06-numbers-money
   - id: u07
     titleHe: המשפחה
+    dir: u07-family
   - id: u08
     titleHe: שאלות של כל יום
+    dir: u08-everyday-questions
   checkpoint:
     id: cp1
     titleHe: 'Checkpoint 1: שיחת היכרות של 60 שניות עם דמות'

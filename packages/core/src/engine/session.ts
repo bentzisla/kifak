@@ -113,9 +113,15 @@ export function isFinished(state: SessionState): boolean {
   return state.cursor >= state.queue.length;
 }
 
-/** Completed graded exercises / total graded exercises, 0..1 (1 when the lesson has no graded exercise). */
+/**
+ * Lesson progress 0..1. Ungraded cards (intro_card, grammar_tip, tip_card) count once passed, so the bar moves
+ * through a run of new-word cards too; graded exercises count once answered without a re-queue.
+ */
 export function progress(state: SessionState): number {
-  return state.totalGraded === 0 ? 1 : state.completedGraded / state.totalGraded;
+  const ungraded = state.queue.filter((q) => !isGraded(state.exercises[q.slot]!.exercise));
+  const passed = state.queue.slice(0, state.cursor).filter((q) => !isGraded(state.exercises[q.slot]!.exercise)).length;
+  const total = state.totalGraded + ungraded.length;
+  return total === 0 ? 1 : (state.completedGraded + passed) / total;
 }
 
 function markItems(

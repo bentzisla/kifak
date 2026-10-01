@@ -1,0 +1,109 @@
+id: u07.l2
+type: frame
+newItems:
+  - f.shu_ism_X
+  - w.ismu
+  - w.isma
+  - w.walad
+  - w.bint
+  - w.eele
+reviewItems:
+  - w.hada
+  - w.hay
+  - f.hada_X
+  - w.axuuy
+  - w.ukhti
+  - w.abuuy
+  - w.immi
+  - c.shu_ismak
+  - w.ismi
+exercises:
+  - kind: intro_card
+    item: f.shu_ism_X
+  - kind: intro_card
+    item: w.ismu
+  - kind: intro_card
+    item: w.isma
+  - kind: intro_card
+    item: w.walad
+  - kind: intro_card
+    item: w.bint
+  - kind: intro_card
+    item: w.eele
+  - kind: tip_card
+    titleHe: אותה מילה, סיומת אחרת
+    bodyHe: 'اسم = "שם". מוסיפים לה ـو ומקבלים "שמו", או ـها ומקבלים "שמה". כמו ـي ב"שמי": הסיומת אומרת של מי השם.'
+    examples:
+      - ar: اسمي
+        heTranslit: אִסְמִי
+      - ar: اسمو
+        heTranslit: אִסְמוֹ
+      - ar: اسمها
+        heTranslit: אִסְמְהַא
+  - kind: listen_select
+    prompt: w.walad
+    options:
+      - 'ילד'
+      - 'ילדה'
+      - 'משפחה'
+      - 'שם'
+    answer: 0
+  - kind: listen_select
+    prompt: w.eele
+    options:
+      - 'משפחה'
+      - 'ילדה'
+      - 'בית'
+      - 'אחות'
+    answer: 0
+    explainHe: בדיבור אומרים عيلة. את عائلة שומעים בחדשות ורואים בכתב.
+  - kind: translate_select
+    promptHe: מה שמה?
+    options:
+      - ar: شو اسمو؟
+        heTranslit: שוּ אִסְמוֹ?
+      - ar: شو اسمها؟
+        heTranslit: שוּ אִסְמְהַא?
+      - ar: اسمها ليلى
+        heTranslit: אִסְמְהַא לֵילַא
+      - ar: شو اسمك؟
+        heTranslit: שוּ אִסְמַכּ?
+    answer: 1
+    explainHe: "שואלים על נקבה, לכן הסיומת ـها: اسمها."
+  - kind: tile_build
+    promptHe: שמה לילא
+    answer:
+      ar: اسمها ليلى
+      heTranslit: אִסְמְהַא לֵילַא
+    distractors:
+      - اسمو
+      - شو
+      - سامر
+    explainHe: בערבית אין "הוא נקרא" וגם לא "הוא/היא". פשוט "שמה לילא".
+  - kind: tile_build
+    promptHe: מה שמו?
+    answer:
+      ar: شو اسمو؟
+      heTranslit: שוּ אִסְמוֹ?
+    distractors:
+      - اسمها
+      - اسمي
+      - هاد
+  - kind: type_translit
+    prompt:
+      ar: اسمو سامر
+      heTranslit: אִסְמוֹ סַאמֵר
+    answers:
+      - 'אסמו סאמר'
+      - 'אִסְמוֹ סַאמֵר'
+      - 'אסמו סמר'
+  - kind: speak
+    target:
+      ar: شو اسمو؟
+      heTranslit: שוּ אִסְמוֹ?
+    promptHe: "הצביעו על ילד ושאלו: מה שמו?"
+  - kind: speak
+    target:
+      ar: اسمها ليلى
+      heTranslit: אִסְמְהַא לֵילַא
+    promptHe: "אמרו: שמה לילא"

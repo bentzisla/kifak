@@ -1,0 +1,247 @@
+# TODO(native): كيف بتقول/بتقولي ___ بالعربي؟ — natural, or شو بتقول / كيف بقولو ___ (spec §11 q6)?
+# Note: the dialogue uses هون (U05) and اسمو / اسمها (U07) as plain text, as written in the unit spec; they are not referenced as lexicon items here.
+id: u08.l5
+type: real_life
+newItems:
+- c.keef_btool
+reviewItems:
+- w.shu
+- w.meen
+- w.leesh
+- w.emta
+- w.hallaq
+- w.keef
+- c.shu_hada
+- c.meen_hada
+- c.shu_bta3mal
+- c.shu_elakhbar
+- c.shu_fi_ma_fi
+- c.leesh_la
+- c.laannu
+- c.maa_meen
+- c.shu_yaani
+- c.ma_fhimt
+- w.yaani
+- c.keefak
+- c.alhamdulillah
+- w.ahwe
+- f.biddi_X
+- w.kaman
+exercises:
+- kind: intro_card
+  item: c.keef_btool
+- kind: listen_select
+  prompt: c.keef_btool
+  options:
+  - 'איך אומרים ___ בערבית?'
+  - 'מה זה אומר ___?'
+  - 'מתי אומרים ___?'
+  - 'למה אומרים ___?'
+  answer: 0
+  explainHe: 'כִּיף בְּתְאוּל(י) ___ בִּלְעַרַבִּי? במקום ___ אומרים את המילה שרוצים לדעת. בְּתְאוּל פונים לגבר, בְּתְאוּלִי פונים לאישה.'
+- kind: listen_select
+  prompt: c.ma_fhimt
+  options:
+  - 'לא הבנתי'
+  - 'אין לי'
+  - 'לא רוצה'
+  - 'הבנתי'
+  answer: 0
+- kind: what_would_you_say
+  situationHe: סמירה אמרה משפט ארוך, ו{אתה|את} לא הבנת אף מילה.
+  options:
+  - ar: ما فهمت
+    heTranslit: מַא פְהִמְת
+  - ar: مع مين؟
+    heTranslit: מַע מִין?
+  - ar: ليش لأ؟
+    heTranslit: לֵיש לַאא?
+  - ar: هلّق
+    heTranslit: הַלַּא
+  answer: 0
+  explainHe: 'ما فهمت = "לא הבנתי", ואז אפשר לבקש עזרה: شو يعني؟.'
+- kind: what_would_you_say
+  situationHe: '{אתה|את} רוצה לשאול את סמירה איך אומרים מילה בערבית.'
+  options:
+  - ar: كيف بتقولي ___ بالعربي؟
+    heTranslit: כִּיף בְּתְאוּלִי ___ בִּלְעַרַבִּי?
+  - ar: شو يعني ___؟
+    heTranslit: שוּ יַעְנִי ___?
+  - ar: ليش ___؟
+    heTranslit: לֵיש ___?
+  - ar: مع مين ___؟
+    heTranslit: מַע מִין ___?
+  answer: 0
+  explainHe: 'סמירה היא אישה, ולכן בתוך המשפט הפועל מקבל ـي: بتقولي. כך שואלים כל אישה "איך אומרים".'
+- kind: what_would_you_say
+  situationHe: סמירה אמרה מילה שלא מכירים, ו{אתה|את} רוצה לדעת מה היא אומרת.
+  options:
+  - ar: شو يعني ___؟
+    heTranslit: שוּ יַעְנִי ___?
+  - ar: مين هاد؟
+    heTranslit: מִין הַאד?
+  - ar: ليش لأ؟
+    heTranslit: לֵיש לַאא?
+  - ar: إيمتى؟
+    heTranslit: אֵימְתַא?
+  answer: 0
+  explainHe: 'שוּ יַעְנִי + המילה = "מה זה אומר ___?". שואלים על המילה עצמה, לא על האדם.'
+- kind: tile_build
+  promptHe: שלום סמירה! מה נשמע?
+  answer:
+    ar: مرحبا يا سميرة! شو الأخبار؟
+    heTranslit: מַרְחַבַּא יַא סַמִירַה! שוּ אִלְאַח'ְבַּאר?
+  distractors:
+  - مين
+  - ليش
+  - كيف
+- kind: tile_build
+  promptHe: גם אני רוצה קפה עכשיו!
+  answer:
+    ar: أنا كمان بدّي قهوة هلّق!
+    heTranslit: אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!
+  distractors:
+  - ليش
+  - لأنّو
+  - مين
+- kind: tile_build
+  promptHe: מי זאת, סמירה?
+  answer:
+    ar: مين هاي يا سميرة؟
+    heTranslit: מִין הַאי יַא סַמִירַה?
+  distractors:
+  - شو
+  - ليش
+  - كيف
+- kind: tile_build
+  promptHe: 'בסדר, ברוך השם. ואת, ג''ודי?'
+  answer:
+    ar: منيح، الحمد لله. وإنتِ يا جودي؟ / منيحة، الحمد لله. وإنتِ يا جودي؟
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתִ יַא ג'וּדִי? / מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתִ יַא ג'וּדִי?
+    byGender:
+      m:
+        ar: منيح، الحمد لله. وإنتِ يا جودي؟
+        heTranslit: מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתִ יַא ג'וּדִי?
+      f:
+        ar: منيحة، الحمد لله. وإنتِ يا جودي؟
+        heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתִ יַא ג'וּדִי?
+  distractors:
+  - مرحبا
+  - كمان
+  - لأ
+  explainHe: 'ג''ודי היא ילדה, ולכן בשאלה אליה: وإنتِ (עם כסרה). צורת منيح / منيحة תלויה בך ולא בה.'
+- kind: speak_respond
+  questionAudio:
+    ar: شو الأخبار؟
+    heTranslit: שוּ אִלְאַח'ְבַּאר?
+  expected:
+  - ar: تمام، الحمد لله
+    heTranslit: תַמַאם, אִלְחַמְדִלְלַה
+  - ar: الحمد لله
+    heTranslit: אִלְחַמְדִלְלַה
+  promptHe: סמירה שואלת מה נשמע. ענו בקצרה.
+- kind: speak_respond
+  questionAudio:
+    ar: شو هاد؟
+    heTranslit: שוּ הַאד?
+  expected:
+  - ar: هاد شاي
+    heTranslit: הַאד שַאי
+  promptHe: ג'ודי מצביעה על הכוס שלך ושואלת מה זה. ענו שזה תה.
+- kind: speak_respond
+  questionAudio:
+    ar: شو بتعمل؟ / شو بتعملي؟
+    heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+    byGender:
+      m:
+        ar: شو بتعمل؟
+        heTranslit: שוּ בְתִעְמַל?
+      f:
+        ar: شو بتعملي؟
+        heTranslit: שוּ בְתִעְמְלִי?
+  expected:
+  - ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+  - ar: عندي وقت
+    heTranslit: עִנְדִי וַאְת
+  promptHe: כרים שואל מה {אתה|את} עושה. ענו שאתם רוצים קפה.
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: مرحبا! شو الأخبار؟
+      heTranslit: מַרְחַבַּא! שוּ אִלְאַח'ְבַּאר?
+  - speaker: user
+    text:
+      ar: أهلين! الحمد لله. شو بتعملي هون يا سميرة؟
+      heTranslit: אַהְלֵין! אִלְחַמְדִלְלַה. שוּ בְתִעְמְלִי הוֹן יַא סַמִירַה?
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: أنا هون لأنّو بدّي قهوة. وإنتَ؟ شو بتعمل؟ / أنا هون لأنّو بدّي قهوة. وإنتِ؟ شو بتعملي؟
+      heTranslit: אַנַא הוֹן לַאַנּוּ בִּדִּי אַהְוֶה. וּאִנְתַ? שוּ בְתִעְמַל? / אַנַא הוֹן לַאַנּוּ בִּדִּי אַהְוֶה. וּאִנְתִ? שוּ בְתִעְמְלִי?
+      byGender:
+        m:
+          ar: أنا هون لأنّو بدّي قهوة. وإنتَ؟ شو بتعمل؟
+          heTranslit: אַנַא הוֹן לַאַנּוּ בִּדִּי אַהְוֶה. וּאִנְתַ? שוּ בְתִעְמַל?
+        f:
+          ar: أنا هون لأنّو بدّي قهوة. وإنتِ؟ شو بتعملي؟
+          heTranslit: אַנַא הוֹן לַאַנּוּ בִּדִּי אַהְוֶה. וּאִנְתִ? שוּ בְתִעְמְלִי?
+  - speaker: user
+    text:
+      ar: أنا كمان بدّي قهوة هلّق!
+      heTranslit: אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!
+    userTask: tile_build
+    distractors:
+    - ليش
+    - مين
+    - هيك
+  - speaker: judy
+    text:
+      ar: مرحبا! مين هاد؟ / مرحبا! مين هاي؟
+      heTranslit: מַרְחַבַּא! מִין הַאד? / מַרְחַבַּא! מִין הַאי?
+      byGender:
+        m:
+          ar: مرحبا! مين هاد؟
+          heTranslit: מַרְחַבַּא! מִין הַאד?
+        f:
+          ar: مرحبا! مين هاي؟
+          heTranslit: מַרְחַבַּא! מִין הַאי?
+  - speaker: samira
+    text:
+      ar: اسمو دانيال. / اسمها دانيالا.
+      heTranslit: אִסְמוֹ דַּנְיַאל. / אִסְמְהַא דַּנְיֵלַה.
+      byGender:
+        m:
+          ar: اسمو دانيال.
+          heTranslit: אִסְמוֹ דַּנְיַאל.
+        f:
+          ar: اسمها دانيالا.
+          heTranslit: אִסְמְהַא דַּנְיֵלַה.
+  - speaker: judy
+    text:
+      ar: أهلين! كيفَك؟ / أهلين! كيفِك؟
+      heTranslit: אַהְלֵין! כִּיפַכּ? / אַהְלֵין! כִּיפִכּ?
+      byGender:
+        m:
+          ar: أهلين! كيفَك؟
+          heTranslit: אַהְלֵין! כִּיפַכּ?
+        f:
+          ar: أهلين! كيفِك؟
+          heTranslit: אַהְלֵין! כִּיפִכּ?
+  - speaker: user
+    text:
+      ar: منيح، الحمد لله. وإنتِ؟ كيفِك يا جودي؟ / منيحة، الحمد لله. وإنتِ؟ كيفِك يا جودي؟
+      heTranslit: מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתִ? כִּיפִכּ יַא ג'וּדִי? / מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתִ? כִּיפִכּ יַא ג'וּדִי?
+      byGender:
+        m:
+          ar: منيح، الحمد لله. وإنتِ؟ كيفِك يا جودي؟
+          heTranslit: מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתִ? כִּיפִכּ יַא ג'וּדִי?
+        f:
+          ar: منيحة، الحمد لله. وإنتِ؟ كيفِك يا جودي؟
+          heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתִ? כִּיפִכּ יַא ג'וּדִי?
+    userTask: speak
+  - speaker: judy
+    text:
+      ar: كتير منيح!
+      heTranslit: כְּתִיר מְנִיח!

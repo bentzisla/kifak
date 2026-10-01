@@ -169,6 +169,7 @@ items:
   - u04
   reviewStatus: draft
 # TODO(native): "في عندك ___؟" (hearAlso only) vs plain عندك ___؟ — which is the primary frame?
+# TODO(native): is the hearAlso form "في عندك ___؟" really heard in Palestinian (region note "everywhere" is unverified; it may be Syrian/Lebanese-leaning)? If not, delete the hearAlso entry.
 - id: f.endak_X
   kind: frame
   text:

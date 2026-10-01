@@ -25,6 +25,14 @@ exercises:
   item: w.aseer
 - kind: intro_card
   item: w.shukran
+- kind: tip_card
+  titleHe: 'למה אין "אני רוצה"? — بدّي'
+  bodyHe: 'בערבית מדוברת אין פועל "לרצות". יש מילה אחת, بدّ ("רצון"), ומוסיפים לה סיומת שאומרת של מי הרצון: بدّ + ي = "הרצון שלי" = אני רוצה. לכן אין צורך להגיד "אני" — بدّي קפה כבר אומר הכול. בספרים תיפגשו את أريد; בשיחה היא נשמעת כמו קריין חדשות, אז נשארים עם بدّي.'
+  examples:
+  - ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+  - ar: بدّي مي
+    heTranslit: בִּדִּי מַיּ
 - kind: listen_select
   prompt: w.ahwe
   options:
@@ -69,6 +77,7 @@ exercises:
   answer: 0
 - kind: tile_build
   promptHe: אני רוצה קפה
+  explainHe: 'אין צורך להגיד "אני" (أنا): הסיומת ـي ב-بدّي כבר אומרת "אני".'
   answer:
     ar: بدّي قهوة
     heTranslit: בִּדִּי אַהְוֶה
@@ -78,6 +87,7 @@ exercises:
   - أنا
 - kind: tile_build
   promptHe: אני רוצה מים
+  explainHe: '"מים" בדיבור הם مي. המילה ماء קיימת בספרים ובחדשות, לא בשיחה.'
   answer:
     ar: بدّي مي
     heTranslit: בִּדִּי מַיּ

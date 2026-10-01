@@ -27,6 +27,16 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: w.telefon
+- kind: tip_card
+  titleHe: 'הדפוס של כל חנות: שואלים, שומעים, מבקשים'
+  bodyHe: 'ברוב המצבים זה אותו רצף: שואלים في ___؟, שומעים آه، في או ما في, ואז מבקשים ב-بدّي. ואם משהו חסר אצל האדם עצמו, שואלים אותו ישירות עם عندك. שלושת הצעדים האלה מכסים בית קפה, קיוסק ומסעדה.'
+  examples:
+  - ar: في حليب؟
+    heTranslit: פִי חַלִיב?
+  - ar: ما في
+    heTranslit: מַא פִי
+  - ar: بدّي قهوة بس
+    heTranslit: בִּדִּי אַהְוֶה בַּס
 - kind: listen_select
   prompt: w.telefon
   options:
@@ -44,7 +54,8 @@ exercises:
   - יש לה
   answer: 0
 - kind: what_would_you_say
-  situationHe: את/ה רוצה לשאול אם יש שולחן פנוי.
+  situationHe: '{אתה|את} רוצה לשאול אם יש שולחן פנוי.'
+  explainHe: 'כשרוצים לדעת אם קיים משהו במקום: في + הדבר. عندَك היה שואל אם השולחן שייך לאבו סמיר.'
   options:
   - ar: في طاولة؟
     heTranslit: פִי טַאוְלֶה?
@@ -64,6 +75,7 @@ exercises:
   answer: 0
 - kind: what_would_you_say
   situationHe: שואלים אותך אם יש לך מטען, ואין לך.
+  explainHe: 'ما عندي = אין לך (בעלות). في شاحن שואלת אם קיים מטען במקום, לא אם יש לך.'
   options:
   - ar: لأ، ما عندي شاحن
     heTranslit: לַאא, מַא עִנְדִי שַאחֶן
@@ -104,6 +116,29 @@ exercises:
   - عندك
   - كرسي
   - شكرا
+- kind: what_would_you_say
+  situationHe: 'אבו סמיר אומר: "ما في طاولة". אתה עדיין רוצה לשבת. מה שואלים?'
+  options:
+  - ar: في مكان؟
+    heTranslit: פִי מַכַּאן?
+  - ar: ما في مكان
+    heTranslit: מַא פִי מַכַּאן
+  - ar: عندي طاولة
+    heTranslit: עִנְדִי טַאוְלֶה
+  - ar: آه، في
+    heTranslit: אַהּ, פִי
+  answer: 0
+  explainHe: 'مكان = "מקום". في مكان؟ = "יש מקום?" — שאלה שימושית בכל בית קפה מלא.'
+- kind: tile_build
+  promptHe: אני רוצה מטען, בבקשה (פונים לאבו סמיר)
+  answer:
+    ar: بدّي شاحن، لو سمحت
+    heTranslit: בִּדִּי שַאחֶן, לַו סַמַחְתּ
+  distractors:
+  - عندك
+  - في
+  - تلفون
+  explainHe: 'לא תמיד שואלים אם יש. אפשר גם לבקש ישר עם بدّي, ולהוסיף נימוס עם لو سمحت.'
 - kind: tile_build
   promptHe: אין לי מטען
   answer:
