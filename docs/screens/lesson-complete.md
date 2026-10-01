@@ -7,7 +7,7 @@
 
 ## 2. Entry / Exit
 - **כניסה:** `/lesson/[lessonId]/complete` (replace של נגן השיעור). מקבל `LessonResult` מ-`session.finish()`: `{ xp, accuracy, durationMs, newItemsLearned[], srsUpdates[], events[], crownsEarned, streakBefore, streakAfter, dailyGoal{done,goal}, speakCount, perfect }`.
-- **יציאה:** "המשך" → `/(tabs)/learn` (אנימציית ההתקדמות בצומת, [learn-path.md §5]); ב-`onboarding` → `/(onboarding)/save-progress`; ב-`review` → `/(tabs)/practice`. "עוד שיעור" (כפתור משני) → השיעור הבא ישירות. "תרגול הטעויות" (אם היו) → `/lesson/mistakes` (P1).
+- **יציאה:** "המשך" → `/(tabs)/learn` (אנימציית ההתקדמות בצומת, [learn-path.md §5]); ב-`onboarding` → `/(tabs)/learn` (חגיגת "היום הראשון"); ב-`review` → `/(tabs)/practice`. "עוד שיעור" (כפתור משני) → השיעור הבא ישירות. "תרגול הטעויות" (אם היו) → `/lesson/mistakes` (P1).
 - אסור לחזור לנגן (gesture disabled); back = "המשך".
 
 ## 3. Layout
@@ -37,7 +37,7 @@
 │ שורת 7 ימים: ● ● ● ○ ○ ○ ○ (היום מודגש)    │
 │ GoalRing: "יעד יומי: 10/10 XP ✓"           │
 │ [ המשך ]                                   │
-קלף 4 · הישג / ליגה (P1, אם יש)
+קלף 4 · הישג (P1, אם יש)
 │ Badge איור (כוכב-שמונה) + "הישג חדש!"       │
 ```
 - **לוח אחד אם אין קלפים נוספים:** קלף 1 בלבד, כפתור "המשך" ישירות.
@@ -59,11 +59,11 @@
 |---|---|
 | **טעינה** | אין (נתונים מקומיים, חישוב < 100ms). `finish()` מחזיר לפני ניווט. |
 | **ריק** | אין מילים חדשות → דילוג על קלף 2. אין רצף (לא שיעור ראשון היום) → דילוג על קלף 3. |
-| **שגיאה (שמירה/סנכרון)** | התקדמות נשמרת מקומית תמיד; כשל סנכרון: אין חסימה, Toast שקט רק אם נכשל > 3 פעמים: "נשמור ברגע שיהיה חיבור". |
-| **אופליין** | זהה — אירועים בתור (`event_queue`), רמז קטן "נשמר במכשיר" (אייקון ענן-חצוי 16dp) בפינה; אין חסימה. |
-| **onboarding** | קלף 1 קצר (1.5s אוטומטי), בלי Stat, ללא קלפים נוספים → save-progress. |
+| **שגיאה (שמירה)** | התקדמות נשמרת מקומית (SQLite) בטרנזקציה אחת; כשל כתיבה: Toast `error` "השמירה נכשלה. נסו שוב." ו-retry אוטומטי; אין חסימה של "המשך". |
+| **אופליין** | זהה — הכול מקומי; אין חסימה. |
+| **onboarding** | קלף 1 קצר (1.5s אוטומטי), בלי Stat, ללא קלפים נוספים → Learn. |
 | **מצב שקט (no-mic/no-audio)** | מציג "שיעור שקט" ללא "דיברתם X משפטים" (מחליף: "בניתם X משפטים"). |
-| **רצף נשבר/הוקפא** | קלף 3 מציג `StreakFlame frozen` + "הקפאת רצף שימשה אתמול" (P1). |
+| **רצף נשבר/הוקפא** | קלף 3 מציג `StreakFlame frozen` + "הקפאת רצף שימשה אתמול" (הקפאה שנצברה אוטומטית — 1 לכל 7 ימי רצף, עד 2). |
 
 ## 5. Interactions & motion — כוריאוגרפיה (ציר זמן)
 | t (ms) | אירוע | טוקן |
@@ -125,9 +125,9 @@
 
 ## 8. Data
 - **קורא:** `LessonResult` מה-session; `streaks`; `user_prefs.dailyGoalMin` + XP היומי; `characters.yaml`.
-- **כותב (לפני הצגה, טרנזקציה אחת):** `lesson_progress` (crowns, bestAccuracy, completedAt), `item_state` (FSRS), `event_queue` (`xp_event {amount, source:'lesson', clientId}` אידמפוטנטי), עדכון `streaks` מקומי (יום מקומי לפי TZ מכשיר), פתיחת השיעור הבא.
+- **כותב (לפני הצגה, טרנזקציה אחת):** `lesson_progress` (crowns, bestAccuracy, completedAt), `item_state` (FSRS), `xp_log` (`{amount, source:'lesson', clientId}` אידמפוטנטי), עדכון `streaks` מקומי (יום מקומי לפי TZ מכשיר), פתיחת השיעור הבא.
 - **אירועים:** `lesson_completed {lessonId, xp, accuracy, durationMs, perfect, speakCount, newItems}`, `streak_extended {n}`, `daily_goal_reached`, `complete_word_played {itemId}`, `complete_word_added`, `complete_continue_tapped`, `complete_another_tapped`.
-- אחסון ההישג/ליגה: P1.
+- אחסון ההישג: P1.
 
 ## 9. Acceptance tests (Maestro)
 1. סיום שיעור עם 100% → `assertVisible: "מושלם!"` ו-"+15" (או 15 XP) ו-"100%".
@@ -135,6 +135,6 @@
 3. שיעור עם 3 פריטים חדשים → קלף "מילים חדשות שלמדת" עם 3 שורות; `tapOn` AudioButton → playing.
 4. שיעור ראשון היום → קלף רצף מציג "יום אחד ברצף!" ו"היום הראשון ברצף שלכם"; שיעור שני באותו יום → אין קלף רצף.
 5. `tapOn: "המשך"` → נחיתה ב-Learn; הצומת הושלם והבא `current`.
-6. מצב טיסה: מציג "נשמר במכשיר"; אין שגיאה; XP נכתב ל-`event_queue`.
+6. מצב טיסה: אין שגיאה; XP נכתב ל-`xp_log` המקומי.
 7. Reduce Motion: אין קונפטי (assert אין Skia canvas), XP מוצג סופי מיד.
-8. onboarding: מציג חגיגה קצרה ועובר אוטומטית ל"הרגע אמרת את המשפט הראשון שלך".
+8. onboarding: מציג חגיגה קצרה ועובר אוטומטית ל"הרגע אמרת את המשפט הראשון שלך" ומשם ל-Learn.

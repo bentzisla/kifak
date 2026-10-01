@@ -14,7 +14,7 @@
 ## 3. Layout — מסגרת (`LessonChrome`)
 ```
 ┌──────────────────────────────────────────┐
-│ [✕]  [════ ProgressBar lesson ══════]  [♥5]│  ← 56dp; ✕ בקצה start (ימין)
+│ [✕]  [════ ProgressBar lesson ═══════════] │  ← 56dp; ✕ בקצה start (ימין)
 ├──────────────────────────────────────────┤
 │  heH3  הנחיית התרגיל (יישור start)        │
 │                                          │
@@ -25,7 +25,7 @@
 └──────────────────────────────────────────┘
         ↑ FeedbackSheet עולה מעל התחתון
 ```
-**הערה:** ✕ ב-RTL ממוקם בקצה **start (ימין)**, ה-`HeartCounter` בקצה `end` (שמאל), `ProgressBar` ביניהם (ממלא מימין לשמאל). `HeartCounter` מוסתר ב-`onboarding` וב-P0 (מוצג מ-P1).
+**הערה:** ✕ ב-RTL ממוקם בקצה **start (ימין)**, `ProgressBar` ממלא את שאר השורה (מימין לשמאל). הכותרת העליונה כוללת רק התקדמות ויציאה — אין מונה לבבות/אנרגיה (ADR 0001); הרצף מוצג ב-Learn ובמסך הסיום.
 - אזור התוכן: `gutter` 20, מרווח עליון 16 מההנחיה.
 - כפתור "בדיקה": `primary lg`, disabled עד שיש קלט תקף. אחרי בדיקה הוא מוחלף ב-`FeedbackSheet` (הכפתור שם הוא "המשך").
 - **רקע במסך תרגיל:** `bg` נקי, ללא מרקם.
@@ -108,7 +108,7 @@
 ```
 - אין כפתור "בדיקה": כל זוג נבדק מיד. בחירת שני Tiles (אחד מכל עמודה) → התאמה נכונה: שניהם `success` + ✓ + נעלמים (`pop`→fade 240ms), `sfx.matchPair`, `haptic.success`; שגויה: שניהם `error` + ✕ + shake קל 200ms, חוזרים אחרי 500ms, `haptic.error`.
 - ללחיצה על Tile ערבי מנגן שמע (הבחירה נשארת פעילה).
-- שגיאות בתרגיל: ספירה — **שגיאה ראשונה** = כבר "לא מושלם" (דיוק); `heart` יורד פעם אחת לכל תרגיל, לא לכל זוג (P1).
+- שגיאות בתרגיל: ספירה — **שגיאה ראשונה** = כבר "לא מושלם" (דיוק). אין עונש נוסף.
 - נגמרו כל הזוגות → משוב קצר אוטומטי (`correct` Sheet) עם "המשך". אם היו שגיאות → Sheet `almost`/"סיימנו!" ללא הצגת תשובה.
 
 ### G. `speak` (אמירה בקול)
@@ -127,7 +127,7 @@
 - מצבים: `idle` → `listening` (VAD/8s) → `processing` (<1.5s p75) → `result-pass` / `result-almost` / `result-fail`.
 - `pass` (≥ 0.8): FeedbackSheet `correct` (+2 XP דיבור). `almost` (0.5–0.8): Sheet `almost`, **מילים שלא זוהו** בתפר-רץ + "נסו שוב" או "המשך". `fail` (<0.5): "לא שמענו טוב — נסו שוב" (MicButton → idle); אחרי **2 כשלונות**: מופיעה הצעה "לדלג על דיבור ל-15 דקות?" (`Card` בין ה-Mic ל-"בדיקה") — [02 §5]; ללא ענישה.
 - אחרי תוצאה אפשר "שמע את עצמך" (P1) והשוואה לדובר ילידי.
-- **אין הקלטת אודיו שמורה** ללא opt-in (Privacy).
+- **אין הקלטת אודיו שמורה** — האודיו מעובד ונמחק (Privacy).
 
 ### H. `dialogue` (תפקידים)
 ```
@@ -182,8 +182,8 @@
 | **אחרון** | אחרי תרגיל אחרון (כולל חזרות של שגויים) → Lesson Complete. |
 | **הצלחה** | `session.finish()` → events → מסך סיום. |
 
-### 4.4 לבבות (P1) ואינסוף
-טעות (`wrong`) = −1 לב (`sfx.heartLoss`, `HeartCounter` lost). `almost` — אין. 0 לבבות → Modal "נגמרו הלבבות" עם שלושה כפתורים: `primary` "תרגול חזרה להרוויח לב" (ללמוד כדי להרוויח), `secondary` "המשך מאוחר יותר" (שומר snapshot), ו-`ghost` "המשך בכל זאת" — **זמין תמיד בסקשנים 1–2** (אין חסימת התקדמות בליבה, [01 §4]); בסקשן 3+ הוא מוסתר עד Super/הרווחת לב.
+### 4.4 טעויות ללא עלות
+טעות (`wrong`) אינה עולה דבר: אין לבבות, אנרגיה או נעילה — התרגיל חוזר בסוף השיעור (§5) והמשתמש ממשיך ללא הגבלה. `almost` — אין עונש. ראו [ADR 0001](../adr/0001-no-business-features.md).
 
 ---
 
@@ -280,10 +280,6 @@
 | `lesson.feedback.retryLater` | עוד ננסה את זה שוב בהמשך |
 | `lesson.feedback.streak3` | שלוש ברצף! |
 | `lesson.feedback.dialogueSummary` | {ok} מתוך {total} שורות נכונות |
-| `lesson.hearts.empty.title` | נגמרו הלבבות |
-| `lesson.hearts.empty.practice` | תרגול חזרה להרוויח לב |
-| `lesson.hearts.empty.later` | המשך מאוחר יותר |
-| `lesson.hearts.empty.continue` | המשך בכל זאת |
 | `lesson.report.title` | דיווח על התרגיל |
 | `lesson.report.accept` | התשובה שלי צריכה להתקבל |
 | `lesson.report.error` | טעות בתוכן |
@@ -302,8 +298,8 @@
 
 ## 10. Data
 - **קורא:** `content_pack` (lesson, lexicon), `item_state` (FSRS, `translitTier`), `user_prefs {noMicUntil, noAudioUntil, hapticsOn, sfxOn, genderForAddress, arabicFontScale, translitLock}`, `session_snapshot`.
-- **כותב:** `session_snapshot` (אחרי כל "המשך"), `event_queue` (`xp_event`, `exercise_attempt`), `item_state` (FSRS review: correct=Good, correct בפחות מ-2 שניות=Easy, almost=Hard, wrong=Again), `speech_attempts` (transcript+score; אודיו רק opt-in), `lesson_progress` בסיום.
-- **Zustand `lessonSessionStore`:** `{ queue, index, answer, verdict, locked, hearts, correctCount, startedAt }`.
+- **כותב:** `session_snapshot` (אחרי כל "המשך"), `xp_log`, `exercise_attempts` (מקומי), `item_state` (FSRS review: correct=Good, correct בפחות מ-2 שניות=Easy, almost=Hard, wrong=Again), `speech_attempts` (transcript+score; אודיו לא נשמר), `lesson_progress` בסיום.
+- **Zustand `lessonSessionStore`:** `{ queue, index, answer, verdict, locked, correctCount, startedAt }`.
 - **אירועים:** `lesson_started`, `exercise_shown {kind, itemId, tier}`, `exercise_answered {kind, verdict, ms, attempts}`, `audio_played {itemId, speed}`, `speak_attempt {score, passed}`, `speak_skip_offered/accepted`, `no_mic_enabled {minutes}`, `no_audio_enabled`, `word_long_press {itemId}`, `word_added_to_mine`, `report_answer {exerciseId, type}`, `lesson_abandoned {index}`, `lesson_completed`.
 
 ## 11. Acceptance tests (Maestro)

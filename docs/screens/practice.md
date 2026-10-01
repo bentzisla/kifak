@@ -31,7 +31,7 @@
 │ └─────────────────┘ └─────────────────┘    │
 │ ┌ Card pressable ┐ ┌ Card pressable ┐    │
 │ │ ✎ תרגול טעויות   │ │ 💬 שיחה עם דמות   │    │
-│ │ 7 מ-7 הימים      │ │ Super · בקרוב     │    │
+│ │ 7 מ-7 הימים      │ │ בקרוב     │    │
 │ └─────────────────┘ └─────────────────┘    │
 │ heH3 "החוזק שלך"  [ מד חוזק זיכרון: 4 פסים ]│
 └──────────────────────────────────────────┘
@@ -58,7 +58,7 @@
 - Hero: Avatar `idle` (תמונת PNG סטטית אם מחוץ ל-viewport; Rive אחד בלבד במסך); כשיש ≥ 20 פריטים — "נשימה" עדינה (scale 1.02, 2000ms) לכפתור.
 - מספר פריטים: `withTiming` count-up 400ms בכניסה ראשונה.
 - פתיחת כרטיס נעול: `haptic.warning`, shake 180ms, Toast "זמין בקרוב".
-- Pull-to-refresh: חישוב מחדש של "due" + סנכרון.
+- Pull-to-refresh: חישוב מחדש של "due".
 - **Reduce motion:** אין נשימה/count-up/shake; מעבר crossfade.
 - **בניית שיעור חזרה** (לוגיקה, `packages/core`): 10–15 פריטים "due" לפי FSRS (עדיפות: overdue ביותר → חלש ביותר), תרגילים נוצרים מ-`generators` ([02 §3]): `listen_select`, `translate_select`, `tile_build`, `type_ar`, `speak`; ≥ 50% הפקה; `no-mic` מוחל.
 
@@ -86,7 +86,7 @@
 | `practice.mistakes.title` | תרגול טעויות |
 | `practice.mistakes.count` | {n} מ-7 הימים האחרונים |
 | `practice.conversation.title` | שיחה עם דמות |
-| `practice.conversation.sub` | Super · בקרוב |
+| `practice.conversation.sub` | בקרוב |
 | `practice.soon` | בקרוב |
 | `practice.soon.toast` | זמין בקרוב |
 | `practice.strength.title` | החוזק שלך |

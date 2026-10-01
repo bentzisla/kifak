@@ -26,7 +26,7 @@
 | מוטיב | מקור | איפה מופיע | איפה אסור |
 |---|---|---|---|
 | **כוכב שמונה-קודקודים** (נג'מה, "عين الطير" — עין הציפור) | תטריז | אייקון אפליקציה, LessonNode legendary, חותמת "יחידה הושלמה", מסך פתיחה | רקע תרגילים |
-| **תבנית תפר-צלב** — רשת של תאי 4dp, צורות "x" | תטריז | `StitchBorder` (פס דק בראש UnitHeader, 8dp גובה), מילוי פס-ההתקדמות (מרקם, 12% אלפא), קונפטי ("x" ו"+" במקום עיגולים), רקע Paywall | תוך Card לימודי |
+| **תבנית תפר-צלב** — רשת של תאי 4dp, צורות "x" | תטריז | `StitchBorder` (פס דק בראש UnitHeader, 8dp גובה), מילוי פס-ההתקדמות (מרקם, 12% אלפא), קונפטי ("x" ו"+" במקום עיגולים) | תוך Card לימודי |
 | **תפר רץ** (running stitch) — קו מקווקו 4dp/4dp, עובי 2dp | רקמה | מסגרת "מצב Legendary", מסגרת פנימית של FeedbackSheet "כמעט!" , קו חיבור בין LessonNodes | כפתורים רגילים |
 | **ברוש / עלה זית** | תטריז/נוף | ריק-מצב (empty state), מפריד סקשנים | — |
 | **קשת אבן** (קשת "עכו") כצורת חלון | אדריכלות | מסגרת תמונת דמות ב-Onboarding ו-Profile (radius עליון מלא) | כפתורים |
@@ -46,8 +46,8 @@
 | `olive` (זית) | ירוק-אפרפר | משני/ניטרלי חם (דקורציה בלבד) |
 | `sun` (שמש) | זהב | XP, כוכבים |
 | `ember` (גחלת) | כתום-שקיעה | רצף (streak), CTA משני |
-| `pomegranate` (רימון) | אדום-ורדרד | שגיאה, לבבות |
-| `lapis` | כחול כהה | יהלומים, קישורים |
+| `pomegranate` (רימון) | אדום-ורדרד | שגיאה |
+| `lapis` | כחול כהה | צבע סקשן, קישורים |
 | `limestone` (כורכר) | קרם חם | רקעים ניטרליים |
 | `umber` (אומבר) | חום כהה | טקסט |
 
@@ -87,8 +87,7 @@
 | `onXp` | `#2B2118` | 9.74:1 |
 | `streak` | `#E8590C` | להבה (אייקון גדול בלבד) |
 | `streakText` | `#B84A00` | מספר הרצף כטקסט על `bg` (4.99:1) |
-| `heart` | `#E0364A` | HeartCounter (אייקון, תמיד עם מספר) |
-| `gem` | `#2F52C4` | יהלומים (6.72:1 עם לבן) |
+| `lapis` | `#2F52C4` | צבע סקשן, קישורים (6.72:1 עם לבן) |
 | `disabledFace` | `#EDE3D2` | פני כפתור disabled |
 | `disabledText` | `#9A8A76` | טקסט disabled (פטור מ-AA, אך ≥ 3:1 על `disabledFace` נשמר ע"י אייקון-מנעול) |
 | `scrim` | `rgba(33,24,16,0.55)` | רקע Modal |
@@ -131,8 +130,7 @@
 | `onXp` | `#14110E` |
 | `streak` | `#FF8A3D` |
 | `streakText` | `#FF8A3D` |
-| `heart` | `#FF6B7D` |
-| `gem` | `#8FA8FF` |
+| `lapis` | `#8FA8FF` |
 | `disabledFace` | `#2B251F` |
 | `disabledText` | `#7F7060` |
 | `scrim` | `rgba(0,0,0,0.65)` |
@@ -302,7 +300,7 @@
 | `secondary` | `surface` + border 2dp `border` | `outline`? **לא** — `border` ב-2dp + depth `outline`(קווית) | `primary` |
 | `success` | `success` | `successDepth` | `textInverse` |
 | `danger` | `error` | `errorDepth` | `textInverse` |
-| `ember` (חגיגה, Paywall) | `secondary` | `secondaryDepth` | `textInverse` |
+| `ember` (חגיגה) | `secondary` | `secondaryDepth` | `textInverse` |
 | `ghost` | שקוף | — | `primary` (ללא 3D; מצב פוקוס = טבעת) |
 | `disabled` | `disabledFace` | — | `disabledText` |
 
@@ -400,7 +398,6 @@
 | `sfx.matchPair` | זוג נכון | זכוכית כפולה | 250ms |
 | `sfx.lessonComplete` | סוף שיעור | פנפרה של 5 תווים + תופי דרבוקה קלים | 1800ms |
 | `sfx.streak` | רצף עולה | להבה "פוף" + ציפצוף | 900ms |
-| `sfx.heartLoss` | איבוד לב | "פופ" נמוך | 250ms |
 | `sfx.unitComplete` | סיום יחידה | כמו lessonComplete + קלוז'ר מלא | 2400ms |
 | `sfx.tick` | טיימר Legendary | טיק-טק עדין | 50ms |
 כללים: עוצמת SFX = 70% מקול הקלטות השמע הלימודי; הקלטת שמע לימודי (דובר ילידי) **תמיד** מנצחת ומשתיקה SFX (duck 100%) בזמן הפעלה; כיבוד מתג השתקה פיזי באייפון (`playsInSilentModeIOS: false` ל-SFX, `true` לשמע לימודי רק אחרי לחיצה מפורשת); מצב "ללא שמע" משתיק גם SFX.
@@ -504,8 +501,7 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 | **TileBank** P0 | מאגר Tiles + `AnswerRow` | `build_ar`, `build_he` | empty-answer (קווי שורה רקועים 2dp `border`), partial, full, locked (אחרי בדיקה), shake |
 | **OptionCard** P0 | אפשרות בחירה (listen_select/translate_select/what_would_you_say) | `text-he`, `text-ar` (ערבית+תעתיק לפי tier), `image` (P1); אות-מקש משמאל לא קיימת — מספר 1–4 לנגישות hardware-keyboard | rest, pressed, selected, correct, wrong, disabled |
 | **FeedbackSheet** P0 | משוב תחתון (§11.2.2) | `correct`, `almost`, `wrong` | entering, open, leaving |
-| **HeartCounter** P1 | לבבות (5) | `compact` (אייקון+מספר), `row` (5 לבבות) | full, lost (אנימציית "פוף" 400ms), regen-timer, infinite (Super: ∞) |
-| **StreakFlame** P0 | רצף ימים | `sm` (24), `md` (40), `lg` (96 בחגיגה) ; יום-מספר; | active-today, at-risk (להבה "מהבהבת" אפורה-כתומה, אייקון ⚠ קטן), frozen (להבה כחולה + פתית), lost (אפורה), extending (אנימציה) |
+| **StreakFlame** P0 | רצף ימים | `sm` (24), `md` (40), `lg` (96 בחגיגה) ; יום-מספר; | active-today, at-risk (להבה "מהבהבת" אפורה-כתומה, אייקון ⚠ קטן), frozen (להבה כחולה + פתית; הקפאה שנצברה אוטומטית ושימשה), lost (אפורה), extending (אנימציה) |
 | **XPBadge** P0 | XP שהורווח | `chip` (עיגול `xp`, "+10"), `counter` (מונה גדל), `big` | static, counting (tabular), pop |
 | **LessonNode** P0 | צומת במסלול (§11.2.3) | `lesson`, `checkpoint`(כוכב-שמונה), `chest` (P1), `story` (P1) | `locked`, `available`, `current`, `completed` (1–5 כתרים), `legendary` |
 | **UnitHeader** P0 | כותרת יחידה | `sticky` (במסלול) | default, collapsed-sticky, locked |
@@ -557,7 +553,7 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 | `available` | `primary` / `primaryDepth` | כוכב-שמונה קודקודים לבן (קווי) | |
 | `current` | `primary` / `primaryDepth` + טבעת התקדמות `xp` 6dp סביב + "נשימה" + בועת "התחל!" (`SpeechBubble` קטנה מעל, ממש מעל הצומת) | כוכב-מלא | מוקד המסך; auto-scroll אליו |
 | `completed` | `xp` / `xpDepth`(#D99A00) | ✓ או כתרים 1–5 (נקודות בטבעת) | לחיצה = חזרה/תרגול |
-| `legendary` | `surface` + מסגרת **תפר רץ** 3dp `secondary` + כוכב שמונה צבוע בזהב | כוכב-שמונה | דורש Super (P1); נעילה אחרת |
+| `legendary` | `surface` + מסגרת **תפר רץ** 3dp `secondary` + כוכב שמונה צבוע בזהב | כוכב-שמונה | פתוח לכולם (ללא נעילה) |
 | `checkpoint` | גדול יותר (92dp), צורת **כוכב שמונה-קודקודים** מעוגל | דמות/אייקון מיקרופון | אתגר דיבור |
 `xpDepth` = `#D99A00` (בכהה `#B8830A`).
 
@@ -573,7 +569,7 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 
 ### 11.3 מסכי-על (Layout)
 - **`ScreenContainer`:** safe-area, `bg`, gutter 20.
-- **`LessonChrome`:** שורת עליונה 56dp (יציאה, ProgressBar, HeartCounter), אזור תוכן גולל, כותרת תחתון קבוע (כפתור בדיקה) על `bg` + safe-bottom.
+- **`LessonChrome`:** שורת עליונה 56dp (כפתור יציאה ו-ProgressBar בלבד), אזור תוכן גולל, כותרת תחתון קבוע (כפתור בדיקה) על `bg` + safe-bottom.
 
 ---
 
@@ -602,7 +598,7 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 ### 12.3 כללי שימוש
 1. סמירה מלווה (מופיעה ב-80% מהמצבים הרגשיים); שאר הדמויות בהקשר שלהן.
 2. **רגש בטעות = נחמה**: `sad` של דמות = "אמפתי" (נטיית ראש, חיוך מעודד אחרי 400ms). ללא טקסט האשמה.
-3. איור מלא-מסך רק במצבים: Onboarding, Lesson Complete, ריק/שגיאה, Paywall, סיפורים.
+3. איור מלא-מסך רק במצבים: Onboarding, Lesson Complete, ריק/שגיאה, סיפורים.
 4. תמונות הלימוד (P1, פריטי אוצר מילים): איור גאומטרי באותו סגנון, רקע שקוף, 1:1.
 5. צילום מסך/איור לא כולל טקסט עברי או ערבי "אפוי" (טקסט נשאר חי).
 
@@ -649,7 +645,7 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
    - `ProgressBar`: `accessibilityRole="progressbar"`, `accessibilityValue={{min:0,max:100,now}}`.
    - `LessonNode`: תווית "שיעור 3, זמין" / "נעול" / "הושלם, 3 כתרים".
    - AudioButton שמיעה: מקדים הכרזה "מנגן" ולא מפעיל אוטומטית מעל קורא-מסך פעיל.
-5. **Dynamic Type עד 200%:** `allowFontScaling` + `maxFontSizeMultiplier=2.0` לעברית; **תקרת 1.6** על ערבית לימודית ו-Tile (כדי שמשפט יישאר בשורה הגיונית, ובצמוד — Tile גדל, שורות חדשות). פריסות: כפתור `minHeight` (לא `height`), טקסט עוטף; ב-≥ 150% שורת העליונה של LessonChrome מתפצלת (progress מעל, hearts מתחת). **כל מסך נבדק ב-200%** ללא אובדן תוכן.
+5. **Dynamic Type עד 200%:** `allowFontScaling` + `maxFontSizeMultiplier=2.0` לעברית; **תקרת 1.6** על ערבית לימודית ו-Tile (כדי שמשפט יישאר בשורה הגיונית, ובצמוד — Tile גדל, שורות חדשות). פריסות: כפתור `minHeight` (לא `height`), טקסט עוטף; ב-≥ 150% שורת העליונה של LessonChrome מתפצלת (progress מעל, כפתור יציאה מתחת). **כל מסך נבדק ב-200%** ללא אובדן תוכן.
 6. **צבע לא לבדו:** §2.5. סימון נכון/שגוי = אייקון + טקסט + מסגרת.
 7. **תנועה:** §6.6; אין הבהוב > 3 פעמים/שניה; קונפטי ≤ 1.6s.
 8. **זמן:** אין טיימר שמכריח (חוץ מ-Legendary — ניתן לכבות בהגדרות "ללא זמן").

@@ -32,7 +32,7 @@ All §3 rules in `docs/05-content-schema.md` are errors, except the token-compos
 - **Content is data**: YAML in `content/` → `tools/validate-content` → compiled to versioned JSON packs on a CDN → app diff-downloads. Content updates never need an app release.
 - **`content/lexicon/` is the single registry of learnable items.** Lessons reference items by `ItemId` (`w.` word, `c.` chunk, `f.` frame, `g.` grammar). New Arabic in a lesson must exist in the lexicon and be introduced (`intro_card`) before it is tested.
 - **All learning logic lives in pure-TS `packages/core`** (lesson engine, answer matching, FSRS scheduling, XP/streak rules) so it is testable without a device; the Expo app is a rendering shell.
-- **Local-first**: SQLite holds packs, progress, SRS state and an event queue; Supabase sync is idempotent event batches. Speech goes through an Edge Function STT proxy, never vendor keys in the app.
+- **Local-only, no accounts**: SQLite on the device is the only store of user data (packs, progress, SRS, streak/XP). There are no payments, sign-up, accounts, sync, hearts or usage limits at this stage (`docs/adr/0001-no-business-features.md`); don't add them without a new ADR. The backend is a static content CDN plus stateless, device-attested Edge Functions (STT proxy); vendor keys never go in the app.
 
 ## Hard rules for any Arabic you write
 

@@ -3,10 +3,10 @@
 | Phase | Scope | Exit criteria |
 |---|---|---|
 | **0 · Foundations** | Spikes S1–S4 (02 §9); monorepo scaffold; `packages/core` lesson engine + answer-match + FSRS with tests; validator + pack builder in CI; design tokens & core components; recruit 2 native reviewers + 2 voice talents | S1 passes; first lesson playable from YAML in a dev build |
-| **1 · Closed alpha (MVP)** | Onboarding, Learn path, Lesson Player (P0 exercise kinds), Lesson Complete, Practice (SRS review), streak + XP + daily goal, local-first + sync, Supabase auth (Apple/Google/email/anonymous), Section 0 + Section 1 (U01–U08) native-approved and recorded, Sentry, PostHog | 50 testers, D7 ≥ 30%, lesson crash-free ≥ 99.5%, ≥ 70% try speaking on day 1 |
-| **2 · Beta (TestFlight / Play closed testing)** | Section 2 content, Stories, hearts, leagues, achievements, push notifications, My Words, speaking coach, settings complete, accessibility audit, Hebrew store listings | 500 testers, D30 ≥ 12%, accessibility audit pass, store pre-review checklist (02 §7) green |
-| **3 · Public launch** | Section 3 content, RevenueCat + Super subscription + paywall, legendary levels, account deletion, privacy policy/terms, App Store & Google Play release | Store approval both platforms; rating ≥ 4.6 in first 1,000 reviews |
-| **4 · Growth** | Section 4–5, AI character conversations, friends, professional tracks (health, education), English UI, B2B dashboard | — |
+| **1 · Closed alpha (MVP)** | Onboarding, Learn path, Lesson Player (P0 exercise kinds), Lesson Complete, Practice (SRS review), streak + XP + daily goal, local-only storage (no accounts), stt-proxy, Section 0 + Section 1 (U01–U08) native-approved and recorded, Sentry, PostHog | 50 testers, D7 ≥ 30%, lesson crash-free ≥ 99.5%, ≥ 70% try speaking on day 1 |
+| **2 · Beta (TestFlight / Play closed testing)** | Section 2 content, Stories, achievements, push notifications, My Words, speaking coach, settings complete, accessibility audit, Hebrew store listings | 500 testers, D30 ≥ 12%, accessibility audit pass, store pre-review checklist (02 §7) green |
+| **3 · Public launch** | Section 3 content, legendary levels, privacy policy, App Store & Google Play release (free, no accounts, no purchases) | Store approval both platforms; rating ≥ 4.6 in first 1,000 reviews |
+| **4 · Growth** | Section 4–5, AI character conversations, backup export/import, professional tracks (health, education), English UI. Any business features need a new ADR (see ADR 0001) | — |
 
 ## Content production pipeline per unit (steady state)
 1. T2 writes unit spec from template → T1 spot-check.
