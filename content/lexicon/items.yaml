@@ -1,0 +1,698 @@
+items:
+- id: c.marhaba
+  kind: chunk
+  text:
+    ar: مرحبا
+    arVocalized: مَرْحَبا
+    heTranslit: מַרְחַבַּא
+  he:
+  - שלום
+  - היי
+  pos: phrase
+  hearAlso:
+  - ar: هلا
+    heTranslit: הַלַא
+    region: בכל מקום, ברכה קלילה
+  audio:
+  - voiceId: samira
+    file: c.marhaba.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.marhaba.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.marhaba.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.marhaba.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l1
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.ahlen
+  kind: chunk
+  text:
+    ar: أهلين
+    arVocalized: أَهْلين
+    heTranslit: אַהְלֵין
+  he:
+  - היי
+  - שלום
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.ahlen.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.ahlen.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.ahlen.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.ahlen.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l1
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.ahlan_wa_sahlan
+  kind: chunk
+  text:
+    ar: أهلا وسهلا
+    arVocalized: أَهْلا وَسَهْلا
+    heTranslit: אַהְלַן וּסַהְלַן
+  he:
+  - ברוך הבא
+  - אהלן
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.ahlan_wa_sahlan.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.ahlan_wa_sahlan.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.ahlan_wa_sahlan.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.ahlan_wa_sahlan.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l1
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.ahlan_feek
+  kind: chunk
+  text:
+    ar: أهلا فيك / فيكِ
+    arVocalized: أَهْلا فيكَ / فيكِ
+    heTranslit: אַהְלַן פִיכּ / פִיכִּי
+    byGender:
+      m:
+        ar: أهلا فيك
+        heTranslit: אַהְלַן פִיכּ
+      f:
+        ar: أهلا فيكِ
+        heTranslit: אַהְלַן פִיכִּי
+  he:
+  - אהלן גם לך
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.ahlan_feek.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.ahlan_feek.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.ahlan_feek.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.ahlan_feek.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l1
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.maa_issalame
+  kind: chunk
+  text:
+    ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  he:
+  - להתראות
+  - לך לשלום
+  pos: phrase
+  msaContrast:
+    ar: إلى اللقاء
+    note: נשמע כמו חדשות בטלוויזיה
+  audio:
+  - voiceId: samira
+    file: c.maa_issalame.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.maa_issalame.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.maa_issalame.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.maa_issalame.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l1
+  tags:
+  - u01
+  reviewStatus: draft
+- id: w.aah
+  kind: word
+  text:
+    ar: آه
+    arVocalized: آه
+    heTranslit: אַהּ
+  he:
+  - כן
+  pos: particle
+  msaContrast:
+    ar: نعم
+    note: נלמד בבית ספר; בדיבור נשמע מאוד פורמלי
+  audio:
+  - voiceId: samira
+    file: w.aah.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.aah.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.aah.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.aah.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l1
+  tags:
+  - u01
+  reviewStatus: draft
+- id: w.laa
+  kind: word
+  text:
+    ar: لأ
+    arVocalized: لَأ
+    heTranslit: לַאא
+  he:
+  - לא
+  pos: particle
+  audio:
+  - voiceId: samira
+    file: w.laa.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.laa.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.laa.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.laa.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l1
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.keefak
+  kind: chunk
+  text:
+    ar: كيفك؟
+    heTranslit: כִּיפַכּ / כִּיפִכּ
+    byGender:
+      m:
+        ar: كيفَك؟
+        heTranslit: כִּיפַכּ
+      f:
+        ar: كيفِك؟
+        heTranslit: כִּיפִכּ
+  he:
+  - מה שלומך?
+  - מה נשמע?
+  pos: phrase
+  hearAlso:
+  - ar: كيف الحال؟
+    heTranslit: כִּיף אִלְחַאל
+    region: בכל מקום, "מה המצב?"
+  audio:
+  - voiceId: samira
+    file: c.keefak.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.keefak.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.keefak.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.keefak.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l2
+  tags:
+  - u01
+  reviewStatus: draft
+- id: w.mneeh
+  kind: word
+  text:
+    ar: منيح / منيحة
+    arVocalized: مْنيح / مْنيحة
+    heTranslit: מְנִיח / מְנִיחַה
+    byGender:
+      m:
+        ar: منيح
+        heTranslit: מְנִיח
+      f:
+        ar: منيحة
+        heTranslit: מְנִיחַה
+  he:
+  - טוב
+  pos: adj
+  msaContrast:
+    ar: أنا بخير
+    note: תשובת ספר הלימוד הקלאסית
+  hearAlso:
+  - ar: مليح
+    heTranslit: מְלִיח
+    region: צפון/לבנון — "טוב"
+  audio:
+  - voiceId: samira
+    file: w.mneeh.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.mneeh.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.mneeh.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.mneeh.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l2
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.alhamdulillah
+  kind: chunk
+  text:
+    ar: الحمد لله
+    arVocalized: الحَمْدُ لِله
+    heTranslit: אִלְחַמְדִלְלַה
+  he:
+  - ברוך השם
+  - בסדר תודה
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.alhamdulillah.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.alhamdulillah.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.alhamdulillah.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.alhamdulillah.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l2
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.tamam
+  kind: chunk
+  text:
+    ar: تمام
+    arVocalized: تَمام
+    heTranslit: תַמַאם
+  he:
+  - מצוין
+  - בסדר גמור
+  pos: phrase
+  msaContrast:
+    ar: أنا بخير
+    note: תשובת ספר הלימוד הקלאסית
+  audio:
+  - voiceId: samira
+    file: c.tamam.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.tamam.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.tamam.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.tamam.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l2
+  tags:
+  - u01
+  reviewStatus: draft
+- id: w.ya
+  kind: word
+  text:
+    ar: يا
+    arVocalized: يا
+    heTranslit: יַא
+  he:
+  - יא (פנייה)
+  - הי...
+  pos: particle
+  audio:
+  - voiceId: samira
+    file: w.ya.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.ya.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.ya.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.ya.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l2
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.sabah_elkheer
+  kind: chunk
+  text:
+    ar: صباح الخير
+    arVocalized: صَباح الخَيْر
+    heTranslit: צַבַּאח אִלְח'ֵיר
+  he:
+  - בוקר טוב
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.sabah_elkheer.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.sabah_elkheer.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.sabah_elkheer.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.sabah_elkheer.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l3
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.sabah_ennoor
+  kind: chunk
+  text:
+    ar: صباح النور
+    arVocalized: صَباح النّور
+    heTranslit: צַבַּאח אִנּוּר
+  he:
+  - בוקר אור (תשובה)
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.sabah_ennoor.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.sabah_ennoor.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.sabah_ennoor.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.sabah_ennoor.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l3
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.masa_elkheer
+  kind: chunk
+  text:
+    ar: مسا الخير
+    arVocalized: مَسا الخَيْر
+    heTranslit: מַסַא אִלְח'ֵיר
+  he:
+  - ערב טוב
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.masa_elkheer.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.masa_elkheer.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.masa_elkheer.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.masa_elkheer.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l3
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.masa_ennoor
+  kind: chunk
+  text:
+    ar: مسا النور
+    arVocalized: مَسا النّور
+    heTranslit: מַסַא אִנּוּר
+  he:
+  - ערב אור (תשובה)
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.masa_ennoor.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.masa_ennoor.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.masa_ennoor.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.masa_ennoor.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l3
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.mashi_elhal
+  kind: chunk
+  text:
+    ar: ماشي الحال
+    arVocalized: ماشي الحال
+    heTranslit: מַאשִי אִלְחַאל
+  he:
+  - הולך, סבבה
+  - הולך
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.mashi_elhal.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.mashi_elhal.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.mashi_elhal.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.mashi_elhal.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l3
+  tags:
+  - u01
+  reviewStatus: draft
+- id: w.ana
+  kind: word
+  text:
+    ar: أنا
+    arVocalized: أَنا
+    heTranslit: אַנַא
+  he:
+  - אני
+  pos: pron
+  audio:
+  - voiceId: samira
+    file: w.ana.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.ana.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.ana.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.ana.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l4
+  tags:
+  - u01
+  reviewStatus: draft
+- id: w.inta
+  kind: word
+  text:
+    ar: إنتَ / إنتِ
+    heTranslit: אִנְתַ / אִנְתִ
+    byGender:
+      m:
+        ar: إنتَ
+        heTranslit: אִנְתַ
+      f:
+        ar: إنتِ
+        heTranslit: אִנְתִ
+  he:
+  - אתה / את
+  pos: pron
+  audio:
+  - voiceId: samira
+    file: w.inta.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.inta.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.inta.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.inta.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l4
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.w_inta
+  kind: chunk
+  text:
+    ar: وإنتَ؟ / وإنتِ؟
+    heTranslit: וּאִנְתַ? / וּאִנְתִ?
+    byGender:
+      m:
+        ar: وإنتَ؟
+        heTranslit: וּאִנְתַ?
+      f:
+        ar: وإنتِ؟
+        heTranslit: וּאִנְתִ?
+  he:
+  - ואתה? / ואת?
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.w_inta.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.w_inta.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.w_inta.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.w_inta.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l4
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.kullo_tamam
+  kind: chunk
+  text:
+    ar: كلّه تمام
+    arVocalized: كُلُّه تَمام
+    heTranslit: כֻּלּוֹ תַמַאם
+  he:
+  - הכל בסדר
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.kullo_tamam.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.kullo_tamam.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.kullo_tamam.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.kullo_tamam.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l4
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.mish_battal
+  kind: chunk
+  text:
+    ar: مش بطّال
+    arVocalized: مِش بَطّال
+    heTranslit: מִש בַּטַּאל
+  he:
+  - לא רע
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.mish_battal.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.mish_battal.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.mish_battal.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.mish_battal.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l5
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.yislamo
+  kind: chunk
+  text:
+    ar: يسلمو
+    arVocalized: يِسْلَمو
+    heTranslit: יִסְלַמוּ
+  he:
+  - תודה (חם, יומיומי)
+  - תודה
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.yislamo.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.yislamo.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.yislamo.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.yislamo.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l5
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.allah_ysalmak
+  kind: chunk
+  text:
+    ar: الله يسلمك
+    arVocalized: الله يِسْلَمَك / يِسْلَمِك
+    heTranslit: אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ
+    byGender:
+      m:
+        ar: الله يسلمَك
+        heTranslit: אַלְלַה יְסַלְמַכּ
+      f:
+        ar: الله يسلمِك
+        heTranslit: אַלְלַה יְסַלְמִכּ
+  he:
+  - תשובה ל״יסלמו״ / פרידה
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.allah_ysalmak.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.allah_ysalmak.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.allah_ysalmak.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.allah_ysalmak.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u01.l5
+  tags:
+  - u01
+  reviewStatus: draft

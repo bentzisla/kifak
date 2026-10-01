@@ -1,0 +1,88 @@
+items:
+  - id: w.test1
+    kind: word
+    text:
+      ar: كتاب
+      heTranslit: kitab
+    he:
+      - book
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.test2
+    kind: word
+    text:
+      ar: قلم
+      heTranslit: qalam
+    he:
+      - pen
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.test3
+    kind: word
+    text:
+      ar: ورقة
+      heTranslit: waraqa
+    he:
+      - paper
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.test4
+    kind: word
+    text:
+      ar: مدرسة
+      heTranslit: madrasa
+    he:
+      - school
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.test5
+    kind: word
+    text:
+      ar: معلم
+      heTranslit: mualim
+    he:
+      - teacher
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.test6
+    kind: word
+    text:
+      ar: طالب
+      heTranslit: talib
+    he:
+      - student
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.test7
+    kind: word
+    text:
+      ar: صف
+      heTranslit: saff
+    he:
+      - class
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.test8
+    kind: word
+    text:
+      ar: درس
+      heTranslit: dars
+    he:
+      - lesson
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []

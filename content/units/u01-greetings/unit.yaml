@@ -1,0 +1,115 @@
+id: u01
+section: 1
+titleHe: שלום! מה נשמע?
+goalHe: אחרי היחידה תוכל/י לברך כל אדם בכל שעה, לשאול מה שלומו, לענות, להחזיר שאלה ולהיפרד — בפנייה נכונה לגבר ולאישה.
+frames:
+- f.sabah_X
+- f.keefak_ya_X
+- f.X_alhamdulillah
+- f.w_inta
+newItems:
+- c.marhaba
+- c.ahlen
+- c.ahlan_wa_sahlan
+- c.ahlan_feek
+- c.maa_issalame
+- w.aah
+- w.laa
+- c.keefak
+- w.mneeh
+- c.alhamdulillah
+- c.tamam
+- w.ya
+- c.sabah_elkheer
+- c.sabah_ennoor
+- c.masa_elkheer
+- c.masa_ennoor
+- c.mashi_elhal
+- w.ana
+- w.inta
+- c.w_inta
+- c.kullo_tamam
+- c.mish_battal
+- c.yislamo
+- c.allah_ysalmak
+grammarTip:
+  titleHe: לגבר או לאישה?
+  bodyHe: 'בערבית, כשפונים לגבר המילה מסתיימת ב-ـَك (אַכּ) וכשפונים לאישה ב-ـِك (אִכּ). אותו דבר ב"אתה/את": إنتَ / إنتِ.'
+  examples:
+  - ar: كيفَك؟
+    heTranslit: כִּיפַכּ? (לגבר)
+  - ar: كيفِك؟
+    heTranslit: כִּיפִכּ? (לאישה)
+  - ar: الله يسلمِك
+    heTranslit: אַלְלַה יְסַלְמִכּ (לאישה)
+cultureCards:
+- titleHe: '"אלחמדללה" — גם אם לא דתיים'
+  bodyHe: התשובה ל"כיפכּ" כמעט תמיד כוללת الحمد لله — זו נוסחה חברתית, כמו "ברוך השם" בעברית, וכל אחד יכול להשתמש בה. מקובל לשאול "מה שלומך" כמה פעמים ברצף, ולשאול גם על המשפחה.
+lessons:
+- l1
+- l2
+- l3
+- l4
+- l5
+checkpoint:
+  promptHe: אתם נכנסים לבית הקפה של אבו סמיר בערב. ברכו אותו, שאלו מה שלומו, ענו על שאלתו, והיפרדו.
+  turns:
+  - speaker: user
+    text:
+      ar: مسا الخير!
+      heTranslit: מַסַא אִלְח'ֵיר!
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: مسا النور!
+      heTranslit: מַסַא אִנּוּר!
+  - speaker: user
+    text:
+      ar: كيفَك يا أبو سمير؟
+      heTranslit: כִּיפַכּ יַא אַבּוּ סַמִיר?
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: مش بطّال، الحمد لله. وإنتَ؟ / وإنتِ؟
+      heTranslit: מִש בַּטַּאל, אִלְחַמְדִלְלַה. וּאִנְתַ? / וּאִנְתִ?
+      byGender:
+        m:
+          ar: مش بطّال، الحمد لله. وإنتَ؟
+          heTranslit: מִש בַּטַּאל, אִלְחַמְדִלְלַה. וּאִנְתַ?
+        f:
+          ar: مش بطّال، الحمد لله. وإنتِ؟
+          heTranslit: מִש בַּטַּאל, אִלְחַמְדִלְלַה. וּאִנְתִ?
+  - speaker: user
+    text:
+      ar: منيح، الحمد لله
+      heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+      byGender:
+        m:
+          ar: منيح، الحمد لله
+          heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+        f:
+          ar: منيحة، الحمد لله
+          heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
+    userTask: speak
+  - speaker: user
+    text:
+      ar: مع السلامة
+      arVocalized: مَعَ السَّلامَة
+      heTranslit: מַע אִסַּלַאמֶה
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: الله يسلمك!
+      heTranslit: אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ!
+      byGender:
+        m:
+          ar: الله يسلمَك!
+          heTranslit: אַלְלַה יְסַלְמַכּ!
+        f:
+          ar: الله يسلمِك!
+          heTranslit: אַלְלַה יְסַלְמִכּ!
+  rubricHe:
+  - ברכת ערב נכונה (مسا الخير) ולא ברכת בוקר
+  - פנייה בצורה הנכונה לאבו סמיר (كيفَك — לגבר)
+  - תשובה עם الحمد لله והתאמת מגדר (منيح / منيحة)
+  - פרידה מנומסת (مع السلامة)

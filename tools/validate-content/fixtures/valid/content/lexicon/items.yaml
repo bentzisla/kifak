@@ -1,0 +1,36 @@
+items:
+  - id: w.marhaba
+    kind: word
+    text:
+      ar: مرحبا
+      heTranslit: marhaba
+    he:
+      - hello
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.salam
+    kind: word
+    text:
+      ar: السلام
+      heTranslit: as-salam
+    he:
+      - peace
+    reviewStatus: native_approved
+    introducedIn: u01.l1
+    audio: []
+
+  - id: w.shu
+    kind: word
+    text:
+      ar: شو
+      heTranslit: shu
+    he:
+      - what
+    msaContrast:
+      ar: ماذا
+      note: MSA form; only allowed inside msaContrast
+    reviewStatus: native_approved
+    introducedIn: u01.l2
+    audio: []

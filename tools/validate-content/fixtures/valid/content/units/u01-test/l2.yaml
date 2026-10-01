@@ -1,0 +1,117 @@
+id: u01.l2
+type: frame
+newItems:
+  - w.salam
+reviewItems:
+  - w.marhaba
+exercises:
+  - kind: intro_card
+    item: w.salam
+  - kind: listen_select
+    prompt: w.salam
+    options:
+      - peace
+      - hello
+    answer: 0
+  - kind: read_select
+    prompt:
+      ar: السلام
+      heTranslit: as-salam
+    options:
+      - peace
+      - hello
+    answer: 0
+  - kind: translate_select
+    promptHe: peace
+    options:
+      - ar: السلام
+        heTranslit: as-salam
+      - ar: مرحبا
+        heTranslit: marhaba
+    answer: 0
+  - kind: tile_build
+    promptHe: Say "peace"
+    answer:
+      ar: السلام
+      heTranslit: as-salam
+    distractors:
+      - و
+  - kind: type_ar
+    promptHe: Type "peace"
+    answers:
+      - السلام
+    answersByGender:
+      m:
+        - السلام
+      f:
+        - السلام
+  - kind: listen_type
+    audio: w.salam
+    answers:
+      - السلام
+  - kind: speak
+    target:
+      ar: السلام
+      heTranslit: as-salam
+  - kind: speak_respond
+    questionAudio:
+      ar: كيفك
+      heTranslit: keefak
+    expected:
+      - ar: بخير
+        heTranslit: bikhayr
+    promptHe: Respond to greeting
+  - kind: dialogue
+    lines:
+      - speaker: sara
+        text:
+          ar: السلام عليكم
+          heTranslit: as-salam alaikum
+      - speaker: user
+        text:
+          ar: وعليكم السلام
+          heTranslit: wa alaikum as-salam
+        userTask: speak
+      - speaker: user
+        text:
+          ar: مرحبا
+          heTranslit: marhaba
+        userTask: select
+        answer: 1
+        options:
+          - ar: السلام
+            heTranslit: as-salam
+          - ar: مرحبا
+            heTranslit: marhaba
+  - kind: match_pairs
+    pairs:
+      - ar:
+          ar: مرحبا
+          heTranslit: marhaba
+        he: hello
+      - ar:
+          ar: السلام
+          heTranslit: as-salam
+        he: peace
+  - kind: fill_gap
+    sentence:
+      ar: السلام عليكم
+      heTranslit: as-salam alaikum
+    gapIndex: 0
+    options:
+      - السلام
+      - مرحبا
+    answer: 0
+  - kind: tile_build_he
+    prompt:
+      ar: مرحبا
+      heTranslit: marhaba
+    answerHe: hello
+    distractorsHe:
+      - goodbye
+  - kind: type_translit
+    prompt:
+      ar: السلام
+      heTranslit: as-salam
+    answers:
+      - as-salam

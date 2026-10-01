@@ -1,0 +1,18 @@
+id: u01
+section: 1
+titleHe: ברוכים הבאים
+goalHe: אחרי היחידה תוכל/י לבחור בין שלום ובלס
+frames:
+  - f.bidda_speak
+newItems:
+  - w.marhaba
+  - w.salam
+lessons:
+  - l1
+  - l2
+grammarTip:
+  titleHe: טיפ
+  bodyHe: קצר וענייני
+  examples:
+    - ar: مرحبا
+      heTranslit: marhaba

@@ -1,0 +1,232 @@
+id: u01.l5
+type: real_life
+newItems:
+- c.mish_battal
+- c.yislamo
+- c.allah_ysalmak
+reviewItems:
+- c.keefak
+- w.mneeh
+- c.alhamdulillah
+- c.ahlan_wa_sahlan
+- c.ahlan_feek
+- c.maa_issalame
+- c.sabah_elkheer
+- c.sabah_ennoor
+- c.marhaba
+- c.ahlen
+- c.tamam
+- c.kullo_tamam
+- c.w_inta
+- w.ya
+exercises:
+- kind: intro_card
+  item: c.mish_battal
+- kind: intro_card
+  item: c.yislamo
+- kind: intro_card
+  item: c.allah_ysalmak
+- kind: listen_select
+  prompt: c.mish_battal
+  options:
+  - לא רע
+  - בוקר טוב
+  - תודה
+  - להתראות
+  answer: 0
+- kind: listen_select
+  prompt: c.allah_ysalmak
+  options:
+  - בוקר טוב
+  - תשובה ל״יסלמו״ / פרידה
+  - כן
+  - לא
+  answer: 1
+- kind: tile_build
+  promptHe: לא רע, ברוך השם
+  answer: &id001
+    ar: مش بطّال، الحمد لله
+    heTranslit: מִש בַּטַּאל, אִלְחַמְדִלְלַה
+  distractors:
+  - لأ
+  - أنا
+  - يا
+- kind: tile_build
+  promptHe: תודה. להתראות!
+  answer:
+    ar: يسلمو، مع السلامة
+    heTranslit: יִסְלַמוּ, מַע אִסַּלַאמֶה
+  distractors:
+  - مرحبا
+  - آه
+  - الله
+- kind: what_would_you_say
+  situationHe: אבו סמיר מגיש לך קפה. תודה לו.
+  options:
+  - &id003
+    ar: يسلمو
+    arVocalized: يِسْلَمو
+    heTranslit: יִסְלַמוּ
+  - &id002
+    ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  - *id001
+  - ar: لأ
+    arVocalized: لَأ
+    heTranslit: לַאא
+  answer: 0
+- kind: what_would_you_say
+  situationHe: את/ה עוזב/ת את בית הקפה.
+  options:
+  - *id002
+  - ar: صباح الخير
+    arVocalized: صَباح الخَيْر
+    heTranslit: צַבַּאח אִלְח'ֵיר
+  - ar: أهلين
+    arVocalized: أَهْلين
+    heTranslit: אַהְלֵין
+  - ar: آه
+    arVocalized: آه
+    heTranslit: אַהּ
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: كيفك؟
+    heTranslit: כִּיפַכּ / כִּיפִכּ
+    byGender:
+      m:
+        ar: كيفَك؟
+        heTranslit: כִּיפַכּ
+      f:
+        ar: كيفِك؟
+        heTranslit: כִּיפִכּ
+  expected:
+  - ar: منيح، الحمد لله
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+    byGender:
+      m:
+        ar: منيح، الحمد لله
+        heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+      f:
+        ar: منيحة، الحمد لله
+        heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
+  - *id001
+  promptHe: אבו סמיר שואל מה שלומך. ענו.
+- kind: speak_respond
+  questionAudio: *id003
+  expected:
+  - ar: الله يسلمك
+    arVocalized: الله يِسْلَمَك / يِسْلَمِك
+    heTranslit: אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ
+    byGender:
+      m:
+        ar: الله يسلمَك
+        heTranslit: אַלְלַה יְסַלְמַכּ
+      f:
+        ar: الله يسلمِك
+        heTranslit: אַלְלַה יְסַלְמִכּ
+  promptHe: סמירה אומרת לך "תודה" (يسلمو). ענו.
+- kind: speak_respond
+  questionAudio:
+    ar: أهلا وسهلا
+    arVocalized: أَهْلا وَسَهْلا
+    heTranslit: אַהְלַן וּסַהְלַן
+  expected:
+  - ar: أهلا فيك / فيكِ
+    arVocalized: أَهْلا فيكَ / فيكِ
+    heTranslit: אַהְלַן פִיכּ / פִיכִּי
+    byGender:
+      m:
+        ar: أهلا فيك
+        heTranslit: אַהְלַן פִיכּ
+      f:
+        ar: أهلا فيكِ
+        heTranslit: אַהְלַן פִיכִּי
+  promptHe: מישהו מקבל אותך בברכה "אהלן וסהלן". ענו.
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: صباح الخير!
+      heTranslit: צַבַּאח אִלְח'ֵיר!
+  - speaker: user
+    text:
+      ar: صباح النور!
+      heTranslit: צַבַּאח אִנּוּר!
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: أهلا وسهلا! كيفك؟
+      heTranslit: אַהְלַן וּסַהְלַן! כִּיפַכּ / כִּיפִכּ?
+      byGender:
+        m:
+          ar: أهلا وسهلا! كيفَك؟
+          heTranslit: אַהְלַן וּסַהְלַן! כִּיפַכּ?
+        f:
+          ar: أهلا وسهلا! كيفِك؟
+          heTranslit: אַהְלַן וּסַהְלַן! כִּיפִכּ?
+  - speaker: user
+    text:
+      ar: أهلا فيك. منيح، الحمد لله. وإنتَ؟
+      heTranslit: אַהְלַן פִיכּ. מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתַ?
+      byGender:
+        m:
+          ar: أهلا فيك. منيح، الحمد لله. وإنتَ؟
+          heTranslit: אַהְלַן פִיכּ. מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתַ?
+        f:
+          ar: أهلا فيك. منيحة، الحمد لله. وإنتَ؟
+          heTranslit: אַהְלַן פִיכּ. מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתַ?
+    userTask: select
+    answer: 1
+    options:
+    - ar: مع السلامة. تمام، أهلين.
+      heTranslit: מַע אִסַּלַאמֶה. תַמַאם, אַהְלֵין.
+    - ar: أهلا فيك. منيح، الحمد لله. وإنتَ؟
+      heTranslit: אַהְלַן פִיכּ. מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתַ?
+      byGender:
+        m:
+          ar: أهلا فيك. منيح، الحمد لله. وإنتَ؟
+          heTranslit: אַהְלַן פִיכּ. מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתַ?
+        f:
+          ar: أهلا فيك. منيحة، الحمد لله. وإنتَ؟
+          heTranslit: אַהְלַן פִיכּ. מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתַ?
+    - ar: لأ. مرحبا. وإنتَ؟
+      heTranslit: לַאא. מַרְחַבַּא. וּאִנְתַ?
+  - speaker: abu_samir
+    text:
+      ar: مش بطّال، الحمد لله.
+      heTranslit: מִש בַּטַּאל, אִלְחַמְדִלְלַה.
+  - speaker: samira
+    text:
+      ar: مرحبا!
+      heTranslit: מַרְחַבַּא!
+  - speaker: user
+    text:
+      ar: أهلين! كيفِك يا سميرة؟
+      heTranslit: אַהְלֵין! כִּיפִכּ יַא סַמִירַה?
+    userTask: tile_build
+    distractors:
+    - مرحبا
+    - منيح
+    - وإنتَ
+  - speaker: samira
+    text:
+      ar: تمام، كلّه تمام.
+      heTranslit: תַמַאם, כֻּלּוֹ תַמַאם.
+  - speaker: user
+    text:
+      ar: يسلمو. مع السلامة!
+      heTranslit: יִסְלַמוּ. מַע אִסַּלַאמֶה!
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: الله يسلمَك / يسلمِك!
+      heTranslit: אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ!
+      byGender:
+        m:
+          ar: الله يسلمَك!
+          heTranslit: אַלְלַה יְסַלְמַכּ!
+        f:
+          ar: الله يسلمِك!
+          heTranslit: אַלְלַה יְסַלְמִכּ!

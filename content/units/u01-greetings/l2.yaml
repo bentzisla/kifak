@@ -1,0 +1,134 @@
+id: u01.l2
+type: frame
+newItems:
+- c.keefak
+- w.mneeh
+- c.alhamdulillah
+- c.tamam
+- w.ya
+reviewItems:
+- c.marhaba
+- c.ahlen
+- c.ahlan_wa_sahlan
+- w.aah
+- w.laa
+- c.maa_issalame
+exercises:
+- kind: intro_card
+  item: c.keefak
+- kind: intro_card
+  item: w.mneeh
+- kind: intro_card
+  item: c.alhamdulillah
+- kind: intro_card
+  item: c.tamam
+- kind: intro_card
+  item: w.ya
+- kind: translate_select
+  promptHe: מה שלומך?
+  options:
+  - &id001
+    ar: كيفك؟
+    heTranslit: כִּיפַכּ / כִּיפִכּ
+    byGender:
+      m:
+        ar: كيفَك؟
+        heTranslit: כִּיפַכּ
+      f:
+        ar: كيفِك؟
+        heTranslit: כִּיפִכּ
+  - ar: مرحبا
+    arVocalized: مَرْحَبا
+    heTranslit: מַרְחַבַּא
+  - &id003
+    ar: لأ
+    arVocalized: لَأ
+    heTranslit: לַאא
+  - ar: أهلين
+    arVocalized: أَهْلين
+    heTranslit: אַהְלֵין
+  answer: 0
+- kind: speak
+  target: *id001
+  promptHe: 'שאלו: מה שלומך?'
+- kind: tile_build
+  promptHe: מה שלומך, סמירה? (פונים לאישה)
+  answer: &id004
+    ar: كيفِك يا سميرة؟
+    heTranslit: כִּיפִכּ יַא סַמִירַה?
+  distractors:
+  - مرحبا
+  - منيح
+  - لأ
+- kind: type_translit
+  prompt:
+    ar: منيح / منيحة
+    arVocalized: مْنيح / مْنيحة
+    heTranslit: מְנִיח / מְנִיחַה
+    byGender:
+      m:
+        ar: منيح
+        heTranslit: מְנִיח
+      f:
+        ar: منيحة
+        heTranslit: מְנִיחַה
+  answers:
+  - מניח
+  - מְנִיח
+- kind: tile_build
+  promptHe: אני בסדר, ברוך השם (אני גבר)
+  answer: &id002
+    ar: منيح، الحمد لله
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+    byGender:
+      m:
+        ar: منيح، الحمد لله
+        heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+      f:
+        ar: منيحة، الحمد لله
+        heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
+  distractors:
+  - لأ
+  - مرحبا
+  - يا
+- kind: type_translit
+  prompt:
+    ar: الحمد لله
+    arVocalized: الحَمْدُ لِله
+    heTranslit: אִלְחַמְדִלְלַה
+  answers:
+  - אלחמדללה
+  - אִלְחַמְדִלְלַה
+- kind: speak
+  target: *id002
+  promptHe: 'ענו: אני בסדר, ברוך השם'
+- kind: tile_build
+  promptHe: מצוין, ברוך השם
+  answer:
+    ar: تمام، الحمد لله
+    heTranslit: תַמַאם, אִלְחַמְדִלְלַה
+  distractors:
+  - مرحبا
+  - لأ
+  - يا
+- kind: what_would_you_say
+  situationHe: חבר שואל אותך מה שלומך, ואת/ה בסדר.
+  options:
+  - *id002
+  - ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  - *id003
+  - ar: أهلا وسهلا
+    arVocalized: أَهْلا وَسَهْلا
+    heTranslit: אַהְלַן וּסַהְלַן
+  answer: 0
+- kind: what_would_you_say
+  situationHe: את/ה פונה לסמירה ורוצה לשאול מה שלומה.
+  options:
+  - *id004
+  - ar: مع السلامة يا سميرة
+    heTranslit: מַע אִסַּלַאמֶה יַא סַמִירַה
+  - ar: لأ يا سميرة
+    heTranslit: לַאא יַא סַמִירַה
+  answer: 0

@@ -1,0 +1,63 @@
+items:
+- id: f.sabah_X
+  kind: frame
+  text:
+    ar: صباح ___
+    heTranslit: צַבַּאח ___
+  he:
+  - בוקר ___
+  audio: []
+  introducedIn: u01.l3
+  tags:
+  - u01
+  reviewStatus: draft
+- id: f.keefak_ya_X
+  kind: frame
+  text:
+    ar: كيفك يا ___؟
+    heTranslit: כִּיפַכּ / כִּיפִכּ יַא ___?
+    byGender:
+      m:
+        ar: كيفَك يا ___؟
+        heTranslit: כִּיפַכּ יַא ___?
+      f:
+        ar: كيفِك يا ___؟
+        heTranslit: כִּיפִכּ יַא ___?
+  he:
+  - מה שלומך, ___?
+  audio: []
+  introducedIn: u01.l2
+  tags:
+  - u01
+  reviewStatus: draft
+- id: f.X_alhamdulillah
+  kind: frame
+  text:
+    ar: ___، الحمد لله
+    heTranslit: ___, אִלְחַמְדִלְלַה
+  he:
+  - ___, ברוך השם
+  audio: []
+  introducedIn: u01.l2
+  tags:
+  - u01
+  reviewStatus: draft
+- id: f.w_inta
+  kind: frame
+  text:
+    ar: ___، وإنتَ؟ / وإنتِ؟
+    heTranslit: ___, וּאִנְתַ? / וּאִנְתִ?
+    byGender:
+      m:
+        ar: ___، وإنتَ؟
+        heTranslit: ___, וּאִנְתַ?
+      f:
+        ar: ___، وإنتِ؟
+        heTranslit: ___, וּאִנְתִ?
+  he:
+  - ___, ואתה? / ואת?
+  audio: []
+  introducedIn: u01.l4
+  tags:
+  - u01
+  reviewStatus: draft

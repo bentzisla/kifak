@@ -1,0 +1,496 @@
+#!/usr/bin/env node
+// Content validator. Spec: docs/05-content-schema.md §2 (types) and §3 (Validator rules).
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { parse as parseYaml } from 'yaml';
+
+const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
+const REVIEW_STATUSES = ['draft', 'model_reviewed', 'native_approved'];
+const LESSON_TYPES = ['intro', 'frame', 'listening', 'grammar', 'real_life'];
+const EXERCISE_KINDS = [
+  'intro_card', 'grammar_tip', 'listen_select', 'read_select', 'translate_select',
+  'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
+  'match_pairs', 'fill_gap', 'speak', 'speak_respond', 'what_would_you_say', 'dialogue',
+];
+const PRODUCTION_KINDS = new Set([
+  'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
+  'speak', 'speak_respond', 'dialogue',
+]);
+const USER_TASKS = ['speak', 'select', 'tile_build'];
+const ITEM_ID_RE = /^[a-z]+\.[A-Za-z0-9_]+$/;
+
+class Report {
+  constructor() { this.errors = []; this.warnings = []; }
+  error(file, where, message) { this.errors.push({ file, path: where || '', message }); }
+  warn(file, where, message) { this.warnings.push({ file, path: where || '', message }); }
+}
+
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const isStr = (v) => typeof v === 'string' && v.length > 0;
+
+function loadYaml(filepath) {
+  try {
+    return parseYaml(fs.readFileSync(filepath, 'utf-8'));
+  } catch (e) {
+    throw new Error(`Failed to parse YAML: ${e.message.split('\n')[0]}`);
+  }
+}
+
+// ---------- MSA lint ----------
+
+function stripArabicDiacritics(text) {
+  return text.replace(/[ً-ْـ]/g, '');
+}
+function tokenize(text) {
+  return stripArabicDiacritics(text).split(/[\s\p{P}؟،؛]+/u).filter(Boolean);
+}
+function containsSequence(tokens, seq) {
+  if (seq.length === 0) return false;
+  for (let i = 0; i + seq.length <= tokens.length; i++) {
+    if (seq.every((t, j) => tokens[i + j] === t)) return true;
+  }
+  return false;
+}
+
+function prepareBlocklist(raw) {
+  const bl = isObj(raw) ? raw : {};
+  const replacements = (bl.replacements || [])
+    .filter((r) => r && isStr(r.msa))
+    .map((r) => ({ msa: r.msa, seq: tokenize(r.msa), note: r.colloquial ? `use ${r.colloquial}` : (r.note || '') }));
+  const patterns = [];
+  for (const p of bl.patterns || []) {
+    if (!p || !p.regex) continue;
+    try {
+      patterns.push({ id: p.id || p.regex, re: new RegExp(p.regex, 'u'), description: p.description || '' });
+    } catch {
+      try { patterns.push({ id: p.id || p.regex, re: new RegExp(p.regex), description: p.description || '' }); } catch { /* invalid regex: skip */ }
+    }
+  }
+  return { replacements, patterns };
+}
+
+function msaHits(text, bl) {
+  if (!isStr(text)) return [];
+  const hits = [];
+  const tokens = tokenize(text);
+  for (const r of bl.replacements) {
+    if (containsSequence(tokens, r.seq)) hits.push(`MSA blocklist hit: "${r.msa}"${r.note ? ` (${r.note})` : ''}`);
+  }
+  // Patterns run on the raw text (so diacritic rules like tanween can fire) and on the stripped text.
+  const noTatweel = text.replace(/ـ/g, '');
+  const stripped = stripArabicDiacritics(text);
+  for (const p of bl.patterns) {
+    if (p.re.test(noTatweel) || p.re.test(stripped)) hits.push(`MSA pattern hit: ${p.id}`);
+  }
+  return hits;
+}
+
+/** Recursively lint every `ar` / `arVocalized` string; skip anything under `msaContrast`. */
+function lintTree(node, where, file, bl, report) {
+  if (Array.isArray(node)) {
+    node.forEach((v, i) => lintTree(v, `${where}[${i}]`, file, bl, report));
+  } else if (isObj(node)) {
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'msaContrast') continue;
+      const p = where ? `${where}.${k}` : k;
+      if ((k === 'ar' || k === 'arVocalized') && typeof v === 'string') {
+        for (const msg of msaHits(v, bl)) report.error(file, p, `${msg} in "${v}"`);
+      } else {
+        lintTree(v, p, file, bl, report);
+      }
+    }
+  }
+}
+
+/** Plain Arabic strings in exercises (answers, distractors, gap options) are linted too. */
+function lintExerciseStrings(ex, where, file, bl, report) {
+  const lintList = (list, p) => {
+    if (!Array.isArray(list)) return;
+    list.forEach((s, i) => {
+      for (const msg of msaHits(s, bl)) report.error(file, `${p}[${i}]`, `${msg} in "${s}"`);
+    });
+  };
+  switch (ex.kind) {
+    case 'tile_build': lintList(ex.distractors, `${where}.distractors`); break;
+    case 'type_ar':
+      lintList(ex.answers, `${where}.answers`);
+      if (isObj(ex.answersByGender)) {
+        for (const [g, l] of Object.entries(ex.answersByGender)) lintList(l, `${where}.answersByGender.${g}`);
+      }
+      break;
+    case 'listen_type': lintList(ex.answers, `${where}.answers`); break;
+    case 'fill_gap': lintList(ex.options, `${where}.options`); break;
+    case 'dialogue':
+      (ex.lines || []).forEach((l, i) => isObj(l) && lintList(l.distractors, `${where}.lines[${i}].distractors`));
+      break;
+    default:
+  }
+}
+
+// ---------- ArText: heTranslit presence everywhere ----------
+
+function checkArTexts(node, where, file, report) {
+  if (Array.isArray(node)) {
+    node.forEach((v, i) => checkArTexts(v, `${where}[${i}]`, file, report));
+  } else if (isObj(node)) {
+    if (typeof node.ar === 'string' && !('note' in node && !('heTranslit' in node)) && !isStr(node.heTranslit)) {
+      report.error(file, where, `ArText "${node.ar}" missing heTranslit`);
+    }
+    if ('heTranslit' in node && typeof node.ar !== 'string') report.error(file, where, `ArText missing ar`);
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'msaContrast') continue;
+      checkArTexts(v, where ? `${where}.${k}` : k, file, report);
+    }
+  }
+}
+
+// ---------- Loading ----------
+
+function globLexiconFiles(contentDir) {
+  const dir = path.join(contentDir, 'lexicon');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => /^items.*\.yaml$/.test(f)).sort().map((f) => path.join(dir, f));
+}
+
+function listOf(data, key) {
+  if (Array.isArray(data)) return data;
+  if (isObj(data) && Array.isArray(data[key])) return data[key];
+  return [];
+}
+
+function lessonOrder(id) {
+  const m = /^u(\d+)\.l(\d+)$/.exec(id || '');
+  return m ? Number(m[1]) * 1000 + Number(m[2]) : null;
+}
+
+// ---------- Validation ----------
+
+function validateLexiconItem(item, file, idx, ctx) {
+  const { report } = ctx;
+  const where = `items[${idx}]${item && item.id ? ` (${item.id})` : ''}`;
+  if (!isObj(item)) return report.error(file, where, 'Lexicon item is not an object');
+  if (!isStr(item.id)) { report.error(file, where, 'LexiconItem missing id'); return; }
+  if (ctx.lexicon.has(item.id)) report.error(file, where, `Duplicate item id ${item.id} (also in ${ctx.lexicon.get(item.id).file})`);
+  else ctx.lexicon.set(item.id, { item, file });
+  if (!LEXICON_KINDS.includes(item.kind)) report.error(file, where, `Invalid kind "${item.kind}"`);
+  if (!isObj(item.text)) report.error(file, where, 'Missing text (ArText)');
+  if (!Array.isArray(item.he) || item.he.length === 0) report.error(file, where, 'he must be a non-empty array');
+  if (!Array.isArray(item.audio)) report.error(file, where, 'audio must be an array');
+  if (!isStr(item.introducedIn) || lessonOrder(item.introducedIn) === null) {
+    report.error(file, where, `introducedIn must look like "u01.l1" (got ${JSON.stringify(item.introducedIn)})`);
+  }
+  if (!REVIEW_STATUSES.includes(item.reviewStatus)) report.error(file, where, `Invalid reviewStatus "${item.reviewStatus}"`);
+  checkArTexts(item, where, file, report);
+}
+
+function validateUnit(ctx, file, unit) {
+  const { report } = ctx;
+  if (!isObj(unit)) return report.error(file, '', 'Unit file is not an object');
+  if (!isStr(unit.id)) report.error(file, '', 'Unit missing id');
+  for (const key of ['frames', 'newItems']) {
+    if (unit[key] === undefined) continue;
+    if (!Array.isArray(unit[key])) { report.error(file, key, `Unit.${key} must be an array`); continue; }
+    unit[key].forEach((id, i) => {
+      if (!ctx.lexicon.has(id)) report.error(file, `${key}[${i}]`, `Unit references unknown ${key === 'frames' ? 'frame' : 'item'}: ${id}`);
+    });
+  }
+  if (!Array.isArray(unit.lessons) || unit.lessons.length === 0) report.error(file, 'lessons', 'Unit.lessons must be a non-empty array');
+  if (unit.grammarTip) {
+    const words = String(unit.grammarTip.bodyHe || '').trim().split(/\s+/).filter(Boolean).length;
+    if (words > 40) report.error(file, 'grammarTip.bodyHe', `grammarTip body has ${words} words (max 40)`);
+  }
+}
+
+function validateDialogueLine(ctx, file, line, where) {
+  const { report } = ctx;
+  if (!isObj(line)) return report.error(file, where, 'Dialogue line is not an object');
+  if (!isStr(line.speaker)) report.error(file, where, 'Dialogue line missing speaker');
+  else if (line.speaker !== 'user' && !ctx.characters.has(line.speaker)) {
+    report.error(file, `${where}.speaker`, `Unknown speaker "${line.speaker}" (not in characters.yaml)`);
+  }
+  if (!isObj(line.text)) report.error(file, where, 'Dialogue line missing text (ArText)');
+  if (line.userTask !== undefined && !USER_TASKS.includes(line.userTask)) {
+    report.error(file, `${where}.userTask`, `Invalid userTask "${line.userTask}"`);
+  }
+  if (line.userTask === 'select') {
+    if (!Array.isArray(line.options) || line.options.length < 2) {
+      report.error(file, where, 'userTask select requires options (at least 2)');
+    } else if (!Number.isInteger(line.answer) || line.answer < 0 || line.answer >= line.options.length) {
+      report.error(file, `${where}.answer`, `userTask select requires answer index in 0..${line.options.length - 1} (got ${JSON.stringify(line.answer)})`);
+    }
+  }
+  if (line.userTask === 'tile_build' && line.distractors !== undefined && !Array.isArray(line.distractors)) {
+    report.error(file, `${where}.distractors`, 'distractors must be an array');
+  }
+}
+
+function itemRefs(ex) {
+  const refs = [];
+  if (isStr(ex.item)) refs.push(ex.item);
+  for (const k of ['prompt', 'audio']) if (typeof ex[k] === 'string') refs.push(ex[k]);
+  return refs;
+}
+
+function validateExercise(ctx, file, ex, where) {
+  const { report } = ctx;
+  if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
+  if (!EXERCISE_KINDS.includes(ex.kind)) return report.error(file, where, `Unknown exercise kind "${ex.kind}"`);
+  const needAnswerIdx = (opts) => {
+    if (!Array.isArray(opts) || opts.length < 2) return report.error(file, where, `${ex.kind} needs options (at least 2)`);
+    if (!Number.isInteger(ex.answer) || ex.answer < 0 || ex.answer >= opts.length) {
+      report.error(file, `${where}.answer`, `answer must be an index in 0..${opts.length - 1} (got ${JSON.stringify(ex.answer)})`);
+    }
+  };
+  switch (ex.kind) {
+    case 'listen_select': case 'read_select': case 'translate_select': case 'fill_gap': case 'what_would_you_say':
+      needAnswerIdx(ex.options); break;
+    case 'type_ar': {
+      const hasAns = Array.isArray(ex.answers) && ex.answers.length > 0;
+      const hasByG = isObj(ex.answersByGender) && Object.values(ex.answersByGender).some((l) => Array.isArray(l) && l.length);
+      if (!hasAns && !hasByG) report.error(file, where, 'type_ar needs answers or answersByGender');
+      if (ex.answersByGender !== undefined) {
+        if (!isObj(ex.answersByGender)) report.error(file, where, 'answersByGender must be an object');
+        else for (const [g, l] of Object.entries(ex.answersByGender)) {
+          if (!['m', 'f'].includes(g)) report.error(file, `${where}.answersByGender.${g}`, `Invalid gender key "${g}"`);
+          if (!Array.isArray(l) || l.length === 0) report.error(file, `${where}.answersByGender.${g}`, 'must be a non-empty array of strings');
+        }
+      }
+      break;
+    }
+    case 'type_translit': case 'listen_type':
+      if (!Array.isArray(ex.answers) || ex.answers.length === 0) report.error(file, where, `${ex.kind} needs non-empty answers`);
+      break;
+    case 'match_pairs':
+      if (!Array.isArray(ex.pairs) || ex.pairs.length < 4 || ex.pairs.length > 5) {
+        report.warn(file, where, `match_pairs should have 4-5 pairs (has ${Array.isArray(ex.pairs) ? ex.pairs.length : 0})`);
+      }
+      break;
+    case 'dialogue':
+      if (!Array.isArray(ex.lines) || ex.lines.length === 0) report.error(file, where, 'dialogue needs lines');
+      else ex.lines.forEach((l, i) => validateDialogueLine(ctx, file, l, `${where}.lines[${i}]`));
+      break;
+    default:
+  }
+}
+
+function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
+  const { report } = ctx;
+  if (!isObj(lesson)) return report.error(file, '', 'Lesson file is not an object');
+  if (!isStr(lesson.id)) report.error(file, '', 'Lesson missing id');
+  else if (isObj(unit) && isStr(unit.id) && lesson.id !== `${unit.id}.${fileLessonKey}`) {
+    report.error(file, 'id', `Lesson id "${lesson.id}" should be "${unit.id}.${fileLessonKey}"`);
+  }
+  if (!LESSON_TYPES.includes(lesson.type)) report.error(file, 'type', `Invalid lesson type "${lesson.type}"`);
+  const newItems = Array.isArray(lesson.newItems) ? lesson.newItems : [];
+  const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
+  if (!Array.isArray(lesson.newItems)) report.error(file, 'newItems', 'Lesson.newItems must be an array');
+  if (!Array.isArray(lesson.reviewItems)) report.error(file, 'reviewItems', 'Lesson.reviewItems must be an array');
+  if (!Array.isArray(lesson.exercises)) report.error(file, 'exercises', 'Lesson.exercises must be an array');
+
+  if (newItems.length > 7) report.error(file, 'newItems', `Lesson has ${newItems.length} newItems (max 7)`);
+  for (const key of ['newItems', 'reviewItems']) {
+    (Array.isArray(lesson[key]) ? lesson[key] : []).forEach((id, i) => {
+      if (!ctx.lexicon.has(id)) report.error(file, `${key}[${i}]`, `Lesson references unknown item: ${id}`);
+    });
+  }
+
+  const counted = exercises.filter((e) => !(isObj(e) && e.kind === 'grammar_tip'));
+  if (counted.length < 12 || counted.length > 16) {
+    report.error(file, 'exercises', `Lesson has ${counted.length} exercises excluding grammar_tip (must be 12-16)`);
+  }
+
+  if (exercises.some((e) => isObj(e) && e.kind === 'grammar_tip') && !(unit && unit.grammarTip)) {
+    report.error(file, 'exercises', 'grammar_tip exercise but unit.yaml has no grammarTip');
+  }
+
+  const lessonOrd = lessonOrder(lesson.id) ?? lessonOrder(unit && unit.id ? `${unit.id}.${fileLessonKey}` : '');
+  const introed = new Set();
+  const allIntros = new Set(exercises.filter((e) => isObj(e) && e.kind === 'intro_card').map((e) => e.item));
+
+  exercises.forEach((ex, i) => {
+    const where = `exercises[${i}]`;
+    validateExercise(ctx, file, ex, where);
+    if (!isObj(ex)) return;
+    if (ex.kind === 'intro_card') {
+      if (!ctx.lexicon.has(ex.item)) report.error(file, where, `intro_card references unknown item: ${ex.item}`);
+      introed.add(ex.item);
+      return;
+    }
+    for (const id of itemRefs(ex)) {
+      if (!ITEM_ID_RE.test(id)) continue;
+      const entry = ctx.lexicon.get(id);
+      if (!entry) { report.error(file, where, `${ex.kind} references unknown item: ${id}`); continue; }
+      if (introed.has(id)) continue;
+      if (newItems.includes(id)) {
+        report.error(file, where, `${ex.kind} uses newItem ${id} before its intro_card`);
+        continue;
+      }
+      const introOrd = lessonOrder(entry.item.introducedIn);
+      if (lessonOrd !== null && introOrd !== null && introOrd > lessonOrd) {
+        report.error(file, where, `${ex.kind} tests ${id} which is introduced later (${entry.item.introducedIn})`);
+      }
+    }
+  });
+
+  for (const id of newItems) {
+    if (!allIntros.has(id)) report.error(file, 'newItems', `newItem ${id} has no intro_card in this lesson`);
+  }
+
+  // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
+  const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
+  const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && e.kind !== 'grammar_tip');
+  if (num >= 2 && denomList.length > 0) {
+    const prod = denomList.filter((e) => PRODUCTION_KINDS.has(e.kind)).length;
+    if (prod / denomList.length < 0.5) {
+      report.error(file, 'exercises', `Production exercises are ${prod}/${denomList.length} = ${Math.round((100 * prod) / denomList.length)}% (must be >= 50% from L2 onward)`);
+    }
+  }
+}
+
+function validateCheckpoint(ctx, file, unit) {
+  const cp = unit.checkpoint;
+  if (!cp) return;
+  if (!Array.isArray(cp.turns)) return ctx.report.error(file, 'checkpoint.turns', 'checkpoint.turns must be an array');
+  cp.turns.forEach((t, i) => validateDialogueLine(ctx, file, t, `checkpoint.turns[${i}]`));
+}
+
+export function validate(contentDir) {
+  const report = new Report();
+  const ctx = { report, lexicon: new Map(), characters: new Map() };
+  const rel = (p) => path.relative(contentDir, p).split(path.sep).join('/');
+  const lintFiles = []; // { file, data }
+
+  // Lexicon: glob items*.yaml and merge
+  const lexFiles = globLexiconFiles(contentDir);
+  if (lexFiles.length === 0) report.error('lexicon', '', 'No lexicon/items*.yaml files found');
+  for (const f of lexFiles) {
+    try {
+      const data = loadYaml(f);
+      listOf(data, 'items').forEach((item, i) => validateLexiconItem(item, rel(f), i, ctx));
+      lintFiles.push({ file: rel(f), data });
+    } catch (e) { report.error(rel(f), '', e.message); }
+  }
+
+  // Characters
+  const charsPath = path.join(contentDir, 'characters.yaml');
+  if (fs.existsSync(charsPath)) {
+    try {
+      listOf(loadYaml(charsPath), 'characters').forEach((c) => { if (c && c.id) ctx.characters.set(c.id, c); });
+    } catch (e) { report.error('characters.yaml', '', e.message); }
+  } else report.error('characters.yaml', '', 'File not found');
+
+  // Blocklist
+  let blocklist = prepareBlocklist({});
+  const blPath = path.join(contentDir, 'lint', 'msa-blocklist.yaml');
+  if (fs.existsSync(blPath)) {
+    try { blocklist = prepareBlocklist(loadYaml(blPath)); } catch (e) { report.error('lint/msa-blocklist.yaml', '', e.message); }
+  } else report.warn('lint/msa-blocklist.yaml', '', 'File not found; MSA lint skipped');
+
+  // Units and lessons
+  const unitsDir = path.join(contentDir, 'units');
+  if (fs.existsSync(unitsDir)) {
+    for (const unitDir of fs.readdirSync(unitsDir).sort()) {
+      const unitPath = path.join(unitsDir, unitDir);
+      if (!fs.statSync(unitPath).isDirectory()) continue;
+      const unitFile = path.join(unitPath, 'unit.yaml');
+      if (!fs.existsSync(unitFile)) { report.error(`units/${unitDir}`, '', 'Missing unit.yaml'); continue; }
+      let unit;
+      try { unit = loadYaml(unitFile); } catch (e) { report.error(rel(unitFile), '', e.message); continue; }
+      validateUnit(ctx, rel(unitFile), unit);
+      validateCheckpoint(ctx, rel(unitFile), unit || {});
+      checkArTexts(unit, '', rel(unitFile), report);
+      lintFiles.push({ file: rel(unitFile), data: unit });
+
+      const listed = Array.isArray(unit && unit.lessons) ? unit.lessons : [];
+      const onDisk = fs.readdirSync(unitPath).filter((f) => /^l\d+\.yaml$/.test(f));
+      for (const f of onDisk) {
+        if (!listed.includes(f.replace(/\.yaml$/, ''))) report.warn(`units/${unitDir}/${f}`, '', 'Lesson file not listed in unit.lessons');
+      }
+      const extra = ['story.yaml'].filter((f) => fs.existsSync(path.join(unitPath, f)));
+      for (const f of extra) {
+        try {
+          const data = loadYaml(path.join(unitPath, f));
+          lintFiles.push({ file: `units/${unitDir}/${f}`, data });
+          checkArTexts(data, '', `units/${unitDir}/${f}`, report);
+        } catch (e) { report.error(`units/${unitDir}/${f}`, '', e.message); }
+      }
+      for (const key of listed) {
+        const lf = path.join(unitPath, `${key}.yaml`);
+        if (!fs.existsSync(lf)) { report.error(rel(unitFile), 'lessons', `Lesson file missing: ${key}.yaml`); continue; }
+        try {
+          const lesson = loadYaml(lf);
+          validateLesson(ctx, rel(lf), lesson, unit, key);
+          checkArTexts(lesson, '', rel(lf), report);
+          lintFiles.push({ file: rel(lf), data: lesson });
+        } catch (e) { report.error(rel(lf), '', e.message); }
+      }
+
+      // Unit newItems should be covered by some lesson's newItems
+      try {
+        const covered = new Set();
+        for (const key of listed) {
+          const lf = path.join(unitPath, `${key}.yaml`);
+          if (fs.existsSync(lf)) listOf(loadYaml(lf), 'newItems').forEach((id) => covered.add(id));
+          // newItems is a plain array in lessons; listOf handles arrays directly
+        }
+        for (const id of (unit && unit.newItems) || []) {
+          if (!covered.has(id)) report.warn(rel(unitFile), 'newItems', `Unit newItem ${id} is not a newItem of any lesson`);
+        }
+      } catch { /* already reported */ }
+    }
+  } else report.warn('units', '', 'No units directory');
+
+  // MSA lint across every file loaded (lexicon, unit, lessons, story)
+  for (const { file, data } of lintFiles) {
+    lintTree(data, '', file, blocklist, report);
+    const exs = isObj(data) && Array.isArray(data.exercises) ? data.exercises : [];
+    exs.forEach((ex, i) => isObj(ex) && lintExerciseStrings(ex, `exercises[${i}]`, file, blocklist, report));
+  }
+
+  return report;
+}
+
+// ---------- Output ----------
+
+function printHuman(report) {
+  console.log('\n=== Validation Report ===\n');
+  for (const [label, list] of [['ERRORS', report.errors], ['WARNINGS', report.warnings]]) {
+    if (!list.length) continue;
+    console.log(`${label}:`);
+    const byFile = new Map();
+    for (const e of list) { if (!byFile.has(e.file)) byFile.set(e.file, []); byFile.get(e.file).push(e); }
+    for (const [file, items] of byFile) {
+      console.log(`  ${file}`);
+      for (const e of items) console.log(`    - ${e.path ? `[${e.path}] ` : ''}${e.message}`);
+    }
+    console.log();
+  }
+  console.log(`${report.errors.length} error(s), ${report.warnings.length} warning(s)`);
+  if (!report.errors.length && !report.warnings.length) console.log('All validations passed!');
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const json = args.includes('--json');
+  const contentDir = args.find((a) => !a.startsWith('--')) || './content';
+  if (!fs.existsSync(contentDir)) {
+    const msg = `Content directory not found: ${contentDir}`;
+    if (json) console.log(JSON.stringify({ ok: false, errors: [{ file: '', path: '', message: msg }], warnings: [] }, null, 2));
+    else console.error(msg);
+    process.exit(2);
+  }
+  const report = validate(contentDir);
+  if (json) {
+    console.log(JSON.stringify({
+      ok: report.errors.length === 0,
+      errorCount: report.errors.length,
+      warningCount: report.warnings.length,
+      errors: report.errors,
+      warnings: report.warnings,
+    }, null, 2));
+  } else printHuman(report);
+  process.exit(report.errors.length ? 1 : 0);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) main();

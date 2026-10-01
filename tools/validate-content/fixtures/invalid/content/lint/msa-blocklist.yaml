@@ -1,0 +1,11 @@
+replacements:
+  - msa: كتاب
+    colloquial: كتّاب
+    note: MSA word for book
+  - msa: قلم
+    colloquial: قليم
+    note: MSA word for pen
+patterns:
+  - id: test_pattern
+    regex: "درس"
+    description: Pattern test

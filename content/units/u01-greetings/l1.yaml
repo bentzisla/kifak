@@ -1,0 +1,108 @@
+id: u01.l1
+type: intro
+newItems:
+- c.marhaba
+- c.ahlen
+- c.ahlan_wa_sahlan
+- c.ahlan_feek
+- c.maa_issalame
+- w.aah
+- w.laa
+reviewItems: []
+exercises:
+- kind: intro_card
+  item: c.marhaba
+- kind: intro_card
+  item: c.ahlen
+- kind: intro_card
+  item: c.ahlan_wa_sahlan
+- kind: intro_card
+  item: c.ahlan_feek
+- kind: intro_card
+  item: c.maa_issalame
+- kind: intro_card
+  item: w.aah
+- kind: intro_card
+  item: w.laa
+- kind: listen_select
+  prompt: c.marhaba
+  options:
+  - כן
+  - שלום
+  - לא
+  - ברוך הבא
+  answer: 1
+- kind: listen_select
+  prompt: c.ahlen
+  options:
+  - להתראות
+  - כן
+  - היי
+  - לא
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar: &id004
+      ar: أهلا وسهلا
+      arVocalized: أَهْلا وَسَهْلا
+      heTranslit: אַהְלַן וּסַהְלַן
+    he: ברוך הבא
+  - ar: &id003
+      ar: مع السلامة
+      arVocalized: مَعَ السَّلامَة
+      heTranslit: מַע אִסַּלַאמֶה
+    he: להתראות
+  - ar: &id002
+      ar: آه
+      arVocalized: آه
+      heTranslit: אַהּ
+    he: כן
+  - ar: &id001
+      ar: لأ
+      arVocalized: لَأ
+      heTranslit: לַאא
+    he: לא
+- kind: listen_select
+  prompt: c.maa_issalame
+  options:
+  - ברוך הבא
+  - כן
+  - להתראות
+  - לא
+  answer: 2
+- kind: translate_select
+  promptHe: כן
+  options:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar: &id005
+      ar: مرحبا
+      arVocalized: مَرْحَبا
+      heTranslit: מַרְחַבַּא
+    he: שלום
+  - ar:
+      ar: أهلا فيك / فيكِ
+      arVocalized: أَهْلا فيكَ / فيكِ
+      heTranslit: אַהְלַן פִיכּ / פִיכִּי
+      byGender:
+        m:
+          ar: أهلا فيك
+          heTranslit: אַהְלַן פִיכּ
+        f:
+          ar: أهلا فيكِ
+          heTranslit: אַהְלַן פִיכִּי
+    he: אהלן גם לך
+  - ar: *id002
+    he: כן
+  - ar: *id001
+    he: לא
+  - ar: *id004
+    he: ברוך הבא
+- kind: speak
+  target: *id005
+  promptHe: 'אמרו: שלום'

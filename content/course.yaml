@@ -1,0 +1,107 @@
+id: lev-ps-he
+titleHe: ערבית מדוברת — ניב פלסטיני-ישראלי
+title: Spoken Levantine Arabic (Palestinian/Israeli) for Hebrew speakers
+uiLocale: he
+targetLocale: ar-PS
+version: 0.1.0
+sections:
+- id: 0
+  titleHe: צלילים
+  cefr: —
+  units:
+  - id: u00
+    titleHe: צלילים
+- id: 1
+  titleHe: השיחה הראשונה
+  cefr: Pre-A1 → A1
+  units:
+  - id: u01
+    titleHe: שלום! מה נשמע?
+    dir: u01-greetings
+  - id: u02
+    titleHe: אני ...
+  - id: u03
+    titleHe: רוצה!
+  - id: u04
+    titleHe: יש? אין?
+  - id: u05
+    titleHe: איפה?
+  - id: u06
+    titleHe: מספרים וכסף
+  - id: u07
+    titleHe: המשפחה
+  - id: u08
+    titleHe: שאלות של כל יום
+  checkpoint:
+    id: cp1
+    titleHe: 'Checkpoint 1: שיחת היכרות של 60 שניות עם דמות'
+- id: 2
+  titleHe: חיים יומיומיים
+  cefr: A1 → A2
+  units:
+  - id: u09
+    titleHe: אוכל ושתייה
+  - id: u10
+    titleHe: במכולת ובשוק
+  - id: u11
+    titleHe: זמן וימים
+  - id: u12
+    titleHe: מה אתה עושה?
+  - id: u13
+    titleHe: תחבורה וכיוונים
+  - id: u14
+    titleHe: בבית ובעבודה
+  - id: u15
+    titleHe: בטלפון ובוואטסאפ
+  - id: u16
+    titleHe: בריאות והרגשות
+  checkpoint:
+    id: cp2
+    titleHe: 'Checkpoint 2: הזמנת אוכל + שאלת דרך + קביעת פגישה'
+- id: 3
+  titleHe: לספר ולתכנן
+  cefr: A2
+  units:
+  - id: u17
+    titleHe: מה עשית אתמול?
+  - id: u18
+    titleHe: עבר — פעלים חלשים
+  - id: u19
+    titleHe: שלילה בכל הזמנים
+  - id: u20
+    titleHe: מה תעשה מחר?
+  - id: u21
+    titleHe: לתאר אנשים ומקומות
+  - id: u22
+    titleHe: הייתי / היה לי
+  - id: u23
+    titleHe: צריך, יכול, מותר
+  - id: u24
+    titleHe: סיפור קצר על עצמי
+  checkpoint:
+    id: cp3
+    titleHe: 'Checkpoint 3: לספר על סוף השבוע ותוכניות לשבוע הבא (90 שניות)'
+- id: 4
+  titleHe: שטף חברתי
+  cefr: A2 → B1
+  units:
+  - id: u25
+    titleHe: ברכות ונימוסים
+  - id: u26
+    titleHe: אירוח וביקורים
+  - id: u27
+    titleHe: חגים ואירועים
+  - id: u28
+    titleHe: הבעת דעה והסכמה / אי-הסכמה
+  - id: u29
+    titleHe: בקשות ותלונות בנימוס
+  - id: u30
+    titleHe: ביטויים וסלנג נפוץ
+  - id: u31
+    titleHe: מקום עבודה מעורב
+  - id: u32
+    titleHe: בתי חולים ומרפאות
+- id: 5
+  titleHe: משחק חופשי
+  cefr: B1
+  units: []

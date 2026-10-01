@@ -1,0 +1,6 @@
+characters:
+  - id: sara
+    name: سارة
+    gender: f
+    voiceIds: ["sara_f"]
+    avatar: sara.png
