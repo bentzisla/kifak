@@ -20,6 +20,10 @@ pnpm --filter @app/mobile export:web && pnpm --filter @app/mobile e2e:web   # pl
 Add Expo packages with `npx expo install <pkg>` (set `EXPO_OFFLINE=1` if the Expo API is unreachable). The workspace uses `node-linker=hoisted` (.npmrc) for React Native.
 All §3 rules in `docs/05-content-schema.md` are errors, except the token-composition check and the transliterator comparison, which are not implemented yet.
 
+**e2e is slow: run it only after large changes** (new exercise kinds, player/engine rewrites, new units), not after copy or style edits; `pnpm check` is the default gate.
+
+Hebrew content copy marks Arabic as `{ar:يا}` and emphasis as `{b:שם}` (rendered by `AppText`); never use « » (the validator rejects them).
+
 ## Code layout (implemented so far)
 
 - `packages/content-schema`: Zod mirror of docs/05 §2 plus the compiled `CourseBundle` type and `lessonOrder()`.

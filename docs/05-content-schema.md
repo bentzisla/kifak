@@ -84,7 +84,7 @@ type Exercise =
   | { kind: "listen_select"; prompt: ItemId | ArText; options: string[]; answer: number }       // hear AR → pick HE
   | { kind: "read_select"; prompt: ArText; options: string[]; answer: number }                  // read AR → pick HE
   | { kind: "translate_select"; promptHe: string; options: ArText[]; answer: number }           // HE → pick AR
-  | { kind: "tile_build"; promptHe: string; answer: ArText; distractors: string[] }             // build AR from word tiles
+  | { kind: "tile_build"; promptHe: string; answer: ArText; alsoAccept?: ArText[]; distractors: string[] }             // build AR from word tiles
   | { kind: "tile_build_he"; prompt: ArText; answerHe: string; distractorsHe: string[] }        // build HE from tiles
   | { kind: "type_ar"; promptHe: string; answers: string[]; answersByGender?: Partial<Record<Gender, string[]>>; answersTranslit?: string[] } // type AR or HE transliteration (ADR 0003)
   | { kind: "type_translit"; prompt: ArText; answers: string[] }                                 // type HE transliteration

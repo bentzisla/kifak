@@ -210,6 +210,20 @@ describe('answer rules', () => {
     expect(checkAnswer(ex2, { kind: 'typed', mode: 'translit', text: 'מניח, אלחמדללה' }, cm).verdict).toBe('wrong');
   });
 
+  it('tile_build accepts alsoAccept variants (question without the name) and still rejects other orders', () => {
+    const ex = {
+      kind: 'tile_build',
+      promptHe: 'x',
+      answer: { ar: 'من وين إنتَ يا كريم؟', heTranslit: 'מִן וֵין אִנְתַ יַא כַּרִים?' },
+      alsoAccept: [{ ar: 'من وين إنتَ؟', heTranslit: 'מִן וֵין אִנְתַ?' }],
+      distractors: ['أنا'],
+    } as Exercise;
+    const ctx = ctxFor('m');
+    const v = (tiles: string[]) => checkAnswer(ex, { kind: 'tiles', tiles }, ctx).verdict;
+    expect(v(['من', 'وين', 'إنتَ', 'يا', 'كريم'])).toBe('correct');
+    expect(v(['من', 'وين', 'إنتَ'])).toBe('correct');
+    expect(v(['وين', 'من', 'إنتَ'])).toBe('wrong');
+  });
   it('speak: self ok is always correct; stt scored', () => {
     const { e } = find('speak');
     expect(checkAnswer(e, { kind: 'self', ok: true }, f).verdict).toBe('correct');

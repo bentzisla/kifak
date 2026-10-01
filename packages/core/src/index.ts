@@ -6,3 +6,4 @@ export * from './practice';
 export * from './tts/translitToArabic';
 export * from './tts/ttsKey';
 export * from './text/gendered';
+export * from './text/rich';

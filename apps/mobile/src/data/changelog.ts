@@ -6,6 +6,17 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.1.1',
+    date: '2026-10-01',
+    items: [
+      'בחירת תשובה: הבועות קטנות יותר, וכל האפשרויות נראות בלי לגלול',
+      'בהסברים, מילים בערבית מוצגות בגופן הערבי במקום בסוגריים מיוחדים',
+      'בנייה של "מאיפה אתה/את": גם בלי השם בסוף התשובה נכונה',
+      'במסך הלמידה השיעורים מופיעים מיד אחרי פתיחת יחידה',
+      'השמע מתנגן גם כשהאייפון על שקט',
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-10-01',
     items: [

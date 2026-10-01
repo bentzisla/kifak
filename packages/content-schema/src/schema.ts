@@ -96,7 +96,7 @@ export const Exercise = z.discriminatedUnion("kind", [
   ex("listen_select", { prompt: ItemOrText, options: z.array(z.string()), answer: idx }),
   ex("read_select", { prompt: ArText, options: z.array(z.string()), answer: idx }),
   ex("translate_select", { promptHe: z.string(), options: z.array(ArText), answer: idx }),
-  ex("tile_build", { promptHe: z.string(), answer: ArText, distractors: z.array(z.string()) }),
+  ex("tile_build", { promptHe: z.string(), answer: ArText, alsoAccept: z.array(ArText).optional(), distractors: z.array(z.string()) }),
   ex("tile_build_he", { prompt: ArText, answerHe: z.string(), distractorsHe: z.array(z.string()) }),
   ex("type_ar", {
     promptHe: z.string(),

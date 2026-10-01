@@ -45,7 +45,7 @@ function walk(node, source) {
     for (const [k, v] of Object.entries(node)) if (k !== 'text' && k !== 'speaker') walk(v, source);
     return;
   }
-  for (const v of Object.values(node)) walk(v, source);
+  for (const [k, v] of Object.entries(node)) if (k !== 'alsoAccept') walk(v, source); // accepted variants are never played
 }
 
 for (const [id, item] of Object.entries(course.lexicon)) walk(item.text, `lexicon:${id}`);

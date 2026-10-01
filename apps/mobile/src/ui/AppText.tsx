@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, TextProps, StyleSheet } from 'react-native';
+import { splitRich } from '@app/core';
 import { useTheme } from './theme';
 import { type } from './tokens';
 
@@ -45,7 +46,27 @@ export function AppText({
       style={[styles.text, style]}
       allowFontScaling
     >
-      {children}
+      {typeof children === 'string' ? renderRich(children, typeStyle.fontSize) : children}
     </Text>
+  );
+}
+
+/** `{ar:…}` -> Arabic face (own bidi run, so the letters never flip), `{b:…}` -> bold; plain strings pass through. */
+function renderRich(s: string, fontSize: number): React.ReactNode {
+  if (!s.includes('{')) return s;
+  const parts = splitRich(s);
+  if (parts.length === 1 && parts[0]!.type === 'text') return s;
+  return parts.map((p, i) =>
+    p.type === 'ar' ? (
+      <Text key={i} style={{ fontFamily: type.arS.fontFamily, fontSize: fontSize + 3 }}>
+        {p.text}
+      </Text>
+    ) : p.type === 'b' ? (
+      <Text key={i} style={{ fontWeight: '800' }}>
+        {p.text}
+      </Text>
+    ) : (
+      p.text
+    ),
   );
 }
