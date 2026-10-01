@@ -158,7 +158,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
 
   // ---- render ---------------------------------------------------------------------------------------
   const kind = cur?.exercise.kind;
-  const graded = kind !== undefined && kind !== 'intro_card' && kind !== 'grammar_tip';
+  const graded = kind !== undefined && kind !== 'intro_card' && kind !== 'grammar_tip' && kind !== 'tip_card';
   const auto = kind !== undefined && AUTO_SUBMIT.has(kind);
   const requeued = !!feedback && feedback.verdict === 'wrong' && kind !== 'match_pairs';
 

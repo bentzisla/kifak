@@ -9,7 +9,7 @@ const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
 const REVIEW_STATUSES = ['draft', 'model_reviewed', 'native_approved'];
 const LESSON_TYPES = ['intro', 'frame', 'listening', 'grammar', 'real_life'];
 const EXERCISE_KINDS = [
-  'intro_card', 'grammar_tip', 'listen_select', 'read_select', 'translate_select',
+  'intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select',
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
   'match_pairs', 'fill_gap', 'speak', 'speak_respond', 'what_would_you_say', 'dialogue',
 ];
@@ -17,6 +17,8 @@ const PRODUCTION_KINDS = new Set([
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
   'speak', 'speak_respond', 'dialogue',
 ]);
+// Ungraded cards: not counted in the 12-16 exercise rule or the production ratio.
+const UNGRADED_EXTRA = new Set(['grammar_tip', 'tip_card']);
 const USER_TASKS = ['speak', 'select', 'tile_build'];
 const ITEM_ID_RE = /^[a-z]+\.[A-Za-z0-9_]+$/;
 
@@ -267,6 +269,9 @@ function validateExercise(ctx, file, ex, where) {
         report.warn(file, where, `match_pairs should have 4-5 pairs (has ${Array.isArray(ex.pairs) ? ex.pairs.length : 0})`);
       }
       break;
+    case 'tip_card':
+      if (!isStr(ex.titleHe) || !isStr(ex.bodyHe)) report.error(file, where, 'tip_card needs titleHe and bodyHe');
+      break;
     case 'dialogue':
       if (!Array.isArray(ex.lines) || ex.lines.length === 0) report.error(file, where, 'dialogue needs lines');
       else ex.lines.forEach((l, i) => validateDialogueLine(ctx, file, l, `${where}.lines[${i}]`));
@@ -296,9 +301,9 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     });
   }
 
-  const counted = exercises.filter((e) => !(isObj(e) && e.kind === 'grammar_tip'));
+  const counted = exercises.filter((e) => !(isObj(e) && UNGRADED_EXTRA.has(e.kind)));
   if (counted.length < 12 || counted.length > 16) {
-    report.error(file, 'exercises', `Lesson has ${counted.length} exercises excluding grammar_tip (must be 12-16)`);
+    report.error(file, 'exercises', `Lesson has ${counted.length} exercises excluding grammar_tip/tip_card (must be 12-16)`);
   }
 
   if (exercises.some((e) => isObj(e) && e.kind === 'grammar_tip') && !(unit && unit.grammarTip)) {
@@ -340,7 +345,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
 
   // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
   const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
-  const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && e.kind !== 'grammar_tip');
+  const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
   if (num >= 2 && denomList.length > 0) {
     const prod = denomList.filter((e) => PRODUCTION_KINDS.has(e.kind)).length;
     if (prod / denomList.length < 0.5) {
@@ -456,11 +461,29 @@ export function validate(contentDir) {
   // MSA lint across every file loaded (lexicon, unit, lessons, story)
   for (const { file, data } of lintFiles) {
     lintTree(data, '', file, blocklist, report);
+    lintSlashGender(data, '', file, report);
     const exs = isObj(data) && Array.isArray(data.exercises) ? data.exercises : [];
     exs.forEach((ex, i) => isObj(ex) && lintExerciseStrings(ex, `exercises[${i}]`, file, blocklist, report));
   }
 
   return report;
+}
+
+// ---------- Learner-gendered Hebrew (ADR 0004) ----------
+
+// "תוכל/י", "את/ה": the app knows the learner's gender, so write {תוכל|תוכלי} instead.
+const SLASH_GENDER_RE = /[א-ת]+\/[א-ת]{1,2}(?![א-ת])/;
+function lintSlashGender(node, where, file, report) {
+  if (typeof node === 'string') {
+    const m = SLASH_GENDER_RE.exec(node);
+    if (m && /[א-ת]/.test(node)) report.error(file, where, `Slash-gender Hebrew "${m[0]}": write {masc|fem} (e.g. {תוכל|תוכלי})`);
+  } else if (Array.isArray(node)) node.forEach((v, i) => lintSlashGender(v, `${where}[${i}]`, file, report));
+  else if (isObj(node)) {
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'heTranslit' || k === 'ar' || k === 'arVocalized') continue; // Arabic + its transliteration
+      lintSlashGender(v, where ? `${where}.${k}` : k, file, report);
+    }
+  }
 }
 
 // ---------- Output ----------

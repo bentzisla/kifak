@@ -8,6 +8,7 @@ version: 0.1.0
 enabledExerciseKinds:
 - intro_card
 - grammar_tip
+- tip_card
 - listen_select
 - read_select
 - translate_select
