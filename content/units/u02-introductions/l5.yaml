@@ -1,0 +1,255 @@
+# TODO(native): Dialogue: "أنا أبو سمير" as self-introduction with a kunya — natural, or should it be "أنا أبو سمير، صاحب المحل"-style? Kept as in spec.
+id: u02.l5
+type: real_life
+newItems:
+- w.mubarmij
+reviewItems:
+- c.shu_ismak
+- c.min_ween_inta
+- c.tsharrafna
+- c.elsharaf_ilna
+- w.talib
+- w.muhandis
+- w.kaman
+- w.uds
+- w.tel_abib
+- c.maa_issalame
+- c.w_inta
+- c.ahlen
+- c.ahlan_wa_sahlan
+- c.allah_ysalmak
+- w.laa
+- w.haifa
+- w.akka
+- w.nasra
+- w.yafa
+exercises:
+- kind: intro_card
+  item: w.mubarmij
+- kind: listen_select
+  prompt: w.mubarmij
+  options:
+  - מתכנת / מתכנתת
+  - מורה
+  - אח / אחות (סיעוד)
+  - מהנדס / מהנדסת
+  answer: 0
+- kind: listen_select
+  prompt: c.elsharaf_ilna
+  options:
+  - נעים מאוד
+  - הכבוד שלנו (תשובה)
+  - מה שמך?
+  - להתראות
+  answer: 1
+- kind: what_would_you_say
+  situationHe: פגשת את אבו סמיר ואת/ה רוצה לומר לו "נעים מאוד".
+  options:
+  - ar: الشرف إلنا
+    heTranslit: אִשַּׁרַף אִלְנַא
+  - ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  - ar: لأ
+    arVocalized: لَأ
+    heTranslit: לַאא
+  - ar: تشرّفنا
+    heTranslit: תְשַׁרַּפְנַא
+  answer: 3
+- kind: what_would_you_say
+  situationHe: שואלים אותך "من وين إنتَ؟" ואת/ה מתל אביב.
+  options:
+  - ar: أنا من تل أبيب
+    heTranslit: אַנַא מִן תֵּל אַבִּיב
+  - ar: أنا طالب / أنا طالبة
+    heTranslit: אַנַא טַאלִב / אַנַא טַאלִבֶה
+    byGender:
+      m:
+        ar: أنا طالب
+        heTranslit: אַנַא טַאלִב
+      f:
+        ar: أنا طالبة
+        heTranslit: אַנַא טַאלִבֶה
+  - ar: تشرّفنا
+    heTranslit: תְשַׁרַּפְנַא
+  - ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  answer: 0
+- kind: what_would_you_say
+  situationHe: את/ה רוצה לשאול את סמירה איך קוראים לה.
+  options:
+  - ar: أنا اسمي سميرة
+    heTranslit: אַנַא אִסְמִי סַמִירַה
+  - ar: أهلين يا سميرة
+    heTranslit: אַהְלֵין יַא סַמִירַה
+  - ar: شو اسمِك يا سميرة؟
+    heTranslit: שוּ אִסְמִכּ יַא סַמִירַה?
+  - ar: من وين إنتِ يا سميرة؟
+    heTranslit: מִן וֵין אִנְתִ יַא סַמִירַה?
+  answer: 2
+- kind: tile_build
+  promptHe: קוראים לי כרים. אני מתכנת
+  answer:
+    ar: أنا اسمي كريم. أنا مبرمج
+    heTranslit: אַנַא אִסְמִי כַּרִים. אַנַא מְבַרְמֶג'
+  distractors:
+  - مهندس
+  - من
+  - كمان
+- kind: tile_build
+  promptHe: גם אני מעכו
+  answer:
+    ar: وأنا كمان من عكّا
+    heTranslit: וּאַנַא כַּמַאן מִן עַכַּא
+  distractors:
+  - يافا
+  - طالب
+  - اسمي
+- kind: tile_build
+  promptHe: מאיפה אתה, כרים? (פונים לגבר)
+  answer:
+    ar: من وين إنتَ يا كريم؟
+    heTranslit: מִן וֵין אִנְתַ יַא כַּרִים?
+  distractors:
+  - أنا
+  - حيفا
+  - مرحبا
+- kind: speak_respond
+  questionAudio:
+    ar: شو اسمَك؟ / شو اسمِك؟
+    heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
+    byGender:
+      m:
+        ar: شو اسمَك؟
+        heTranslit: שוּ אִסְמַכּ?
+      f:
+        ar: شو اسمِك؟
+        heTranslit: שוּ אִסְמִכּ?
+  expected:
+  - ar: أنا اسمي دانيال / أنا اسمي دانيالا
+    heTranslit: אַנַא אִסְמִי דַּנְיַאל / אַנַא אִסְמִי דַּנְיַאלַה
+    byGender:
+      m:
+        ar: أنا اسمي دانيال
+        heTranslit: אַנַא אִסְמִי דַּנְיַאל
+      f:
+        ar: أنا اسمي دانيالا
+        heTranslit: אַנַא אִסְמִי דַּנְיַאלַה
+  promptHe: 'סמירה שואלת איך קוראים לך. ענו: קוראים לי ... (אפשר עם השם שלך)'
+- kind: speak_respond
+  questionAudio:
+    ar: من وين إنتَ؟ / من وين إنتِ؟
+    heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
+    byGender:
+      m:
+        ar: من وين إنتَ؟
+        heTranslit: מִן וֵין אִנְתַ?
+      f:
+        ar: من وين إنتِ؟
+        heTranslit: מִן וֵין אִנְתִ?
+  expected:
+  - ar: أنا من تل أبيب
+    heTranslit: אַנַא מִן תֵּל אַבִּיב
+  - ar: أنا من حيفا
+    heTranslit: אַנַא מִן חֵיפַא
+  - ar: أنا من القدس
+    heTranslit: אַנַא מִן אִלְאֻדְס
+  promptHe: אבו סמיר שואל מאיפה אתה/את. ענו.
+- kind: speak_respond
+  questionAudio:
+    ar: تشرّفنا
+    heTranslit: תְשַׁרַּפְנַא
+  expected:
+  - ar: الشرف إلنا
+    heTranslit: אִשַּׁרַף אִלְנַא
+  promptHe: מישהו אומר לך "תשרפנא". ענו.
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: مرحبا! أنا اسمي سميرة. شو اسمَك؟ / مرحبا! أنا اسمي سميرة. شو اسمِك؟
+      heTranslit: מַרְחַבַּא! אַנַא אִסְמִי סַמִירַה. שוּ אִסְמַכּ? / מַרְחַבַּא! אַנַא אִסְמִי סַמִירַה. שוּ אִסְמִכּ?
+      byGender:
+        m:
+          ar: مرحبا! أنا اسمي سميرة. شو اسمَك؟
+          heTranslit: מַרְחַבַּא! אַנַא אִסְמִי סַמִירַה. שוּ אִסְמַכּ?
+        f:
+          ar: مرحبا! أنا اسمي سميرة. شو اسمِك؟
+          heTranslit: מַרְחַבַּא! אַנַא אִסְמִי סַמִירַה. שוּ אִסְמִכּ?
+  - speaker: user
+    text:
+      ar: أهلين! أنا اسمي دانيال. تشرّفنا. / أهلين! أنا اسمي دانيالا. تشرّفنا.
+      heTranslit: אַהְלֵין! אַנַא אִסְמִי דַּנְיַאל. תְשַׁרַּפְנַא. / אַהְלֵין! אַנַא אִסְמִי דַּנְיַאלַה. תְשַׁרַּפְנַא.
+      byGender:
+        m:
+          ar: أهلين! أنا اسمي دانيال. تشرّفنا.
+          heTranslit: אַהְלֵין! אַנַא אִסְמִי דַּנְיַאל. תְשַׁרַּפְנַא.
+        f:
+          ar: أهلين! أنا اسمي دانيالا. تشرّفنا.
+          heTranslit: אַהְלֵין! אַנַא אִסְמִי דַּנְיַאלַה. תְשַׁרַּפְנַא.
+    userTask: speak
+  - speaker: samira
+    text:
+      ar: الشرف إلنا! من وين إنتَ؟ / الشرف إلنا! من وين إنتِ؟
+      heTranslit: אִשַּׁרַף אִלְנַא! מִן וֵין אִנְתַ? / אִשַּׁרַף אִלְנַא! מִן וֵין אִנְתִ?
+      byGender:
+        m:
+          ar: الشرف إلنا! من وين إنتَ؟
+          heTranslit: אִשַּׁרַף אִלְנַא! מִן וֵין אִנְתַ?
+        f:
+          ar: الشرف إلنا! من وين إنتِ؟
+          heTranslit: אִשַּׁרַף אִלְנַא! מִן וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: أنا من تل أبيب. وإنتِ؟
+      heTranslit: אַנַא מִן תֵּל אַבִּיב. וּאִנְתִ?
+    userTask: tile_build
+    distractors:
+    - القدس
+    - حيفا
+    - كمان
+  - speaker: samira
+    text:
+      ar: أنا من الناصرة. أنا طالبة.
+      heTranslit: אַנַא מִן אִנַּאצְרַה. אַנַא טַאלִבֶה.
+  - speaker: user
+    text:
+      ar: وأنا كمان طالب. / وأنا كمان طالبة.
+      heTranslit: וּאַנַא כַּמַאן טַאלִב. / וּאַנַא כַּמַאן טַאלִבֶה.
+      byGender:
+        m:
+          ar: وأنا كمان طالب.
+          heTranslit: וּאַנַא כַּמַאן טַאלִב.
+        f:
+          ar: وأنا كمان طالبة.
+          heTranslit: וּאַנַא כַּמַאן טַאלִבֶה.
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: أهلا وسهلا! أنا أبو سمير. أنا من عكّا.
+      heTranslit: אַהְלַן וּסַהְלַן! אַנַא אַבּוּ סַמִיר. אַנַא מִן עַכַּא.
+  - speaker: user
+    text:
+      ar: تشرّفنا يا أبو سمير!
+      heTranslit: תְשַׁרַּפְנַא יַא אַבּוּ סַמִיר!
+    userTask: select
+    options:
+    - ar: مع السلامة يا أبو سمير!
+      heTranslit: מַע אִסַּלַאמֶה יַא אַבּוּ סַמִיר!
+    - ar: تشرّفنا يا أبو سمير!
+      heTranslit: תְשַׁרַּפְנַא יַא אַבּוּ סַמִיר!
+    - ar: أنا اسمي أبو سمير!
+      heTranslit: אַנַא אִסְמִי אַבּוּ סַמִיר!
+    answer: 1
+  - speaker: abu_samir
+    text:
+      ar: الله يسلمَك! / الله يسلمِك!
+      heTranslit: אַלְלַה יְסַלְמַכּ! / אַלְלַה יְסַלְמִכּ!
+      byGender:
+        m:
+          ar: الله يسلمَك!
+          heTranslit: אַלְלַה יְסַלְמַכּ!
+        f:
+          ar: الله يسلمِك!
+          heTranslit: אַלְלַה יְסַלְמִכּ!

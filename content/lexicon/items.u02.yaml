@@ -1,0 +1,573 @@
+items:
+- id: w.ismi
+  kind: word
+  text:
+    ar: اسمي
+    heTranslit: אִסְמִי
+  he:
+  - שמי
+  pos: noun
+  hearAlso:
+  - ar: إسمي
+    heTranslit: אִסְמִי
+    region: ההגייה בפועל; הכתיב ללא המזה מקובל
+  audio:
+  - voiceId: samira
+    file: w.ismi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.ismi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.ismi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.ismi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l1
+  tags:
+  - u02
+  reviewStatus: draft
+- id: f.ana_ismi_X
+  kind: frame
+  text:
+    ar: أنا اسمي ___
+    heTranslit: אַנַא אִסְמִי ___
+  he:
+  - קוראים לי ___
+  audio: []
+  introducedIn: u02.l1
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): MSA contrast "ما اسمُك؟" appears only in msaContrast; confirm colloquial شو اسمك is the default opener.
+- id: c.shu_ismak
+  kind: chunk
+  text:
+    ar: شو اسمَك؟ / شو اسمِك؟
+    heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
+    byGender:
+      m:
+        ar: شو اسمَك؟
+        heTranslit: שוּ אִסְמַכּ?
+      f:
+        ar: شو اسمِك؟
+        heTranslit: שוּ אִסְמִכּ?
+  he:
+  - מה שמך?
+  - איך קוראים לך?
+  pos: phrase
+  msaContrast:
+    ar: ما اسمُك؟
+    note: משפט הפתיחה בספרי לימוד MSA
+  audio:
+  - voiceId: samira
+    file: c.shu_ismak.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.shu_ismak.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.shu_ismak.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.shu_ismak.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l1
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.min
+  kind: word
+  text:
+    ar: من
+    heTranslit: מִן
+  he:
+  - מ- (מקור)
+  pos: prep
+  audio:
+  - voiceId: samira
+    file: w.min.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.min.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.min.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.min.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l2
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): منين إنت؟ — kept as hearAlso only; is it also common among Israeli-Palestinians?
+- id: c.min_ween_inta
+  kind: chunk
+  text:
+    ar: من وين إنتَ؟ / من وين إنتِ؟
+    heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
+    byGender:
+      m:
+        ar: من وين إنتَ؟
+        heTranslit: מִן וֵין אִנְתַ?
+      f:
+        ar: من وين إنتِ؟
+        heTranslit: מִן וֵין אִנְתִ?
+  he:
+  - מאיפה אתה? / מאיפה את?
+  pos: phrase
+  msaContrast:
+    ar: مِن أين أنتَ؟
+    note: שאלה קלאסית מבית הספר
+  hearAlso:
+  - ar: منين إنتَ؟
+    heTranslit: מִנֵּין אִנְתַ?
+    region: צפון/גליל, לבנון — "מאיפה אתה?"
+  audio:
+  - voiceId: samira
+    file: c.min_ween_inta.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.min_ween_inta.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.min_ween_inta.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.min_ween_inta.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l2
+  tags:
+  - u02
+  reviewStatus: draft
+- id: f.ana_min_X
+  kind: frame
+  text:
+    ar: أنا من ___
+    heTranslit: אַנַא מִן ___
+  he:
+  - אני מ___
+  audio: []
+  introducedIn: u02.l2
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.haifa
+  kind: word
+  text:
+    ar: حيفا
+    heTranslit: חֵיפַא
+  he:
+  - חיפה
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.haifa.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.haifa.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.haifa.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.haifa.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l2
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.akka
+  kind: word
+  text:
+    ar: عكّا
+    heTranslit: עַכַּא
+  he:
+  - עכו
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.akka.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.akka.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.akka.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.akka.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l2
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): Keep ال in الناصرة when it fills the أنا من ___ slot (current), or drop it?
+- id: w.nasra
+  kind: word
+  text:
+    ar: الناصرة
+    heTranslit: אִנַּאצְרַה
+  he:
+  - נצרת
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.nasra.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.nasra.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.nasra.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.nasra.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l2
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.uds
+  kind: word
+  text:
+    ar: القدس
+    heTranslit: אִלְאֻדְס
+  he:
+  - ירושלים
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.uds.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.uds.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.uds.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.uds.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l3
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): تل أبيب spoken tel ʔabīb (as transliterated)? and يافا yāfa vs yāfo.
+- id: w.tel_abib
+  kind: word
+  text:
+    ar: تل أبيب
+    heTranslit: תֵּל אַבִּיב
+  he:
+  - תל אביב
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.tel_abib.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.tel_abib.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.tel_abib.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.tel_abib.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l3
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.yafa
+  kind: word
+  text:
+    ar: يافا
+    heTranslit: יַאפַא
+  he:
+  - יפו
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.yafa.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.yafa.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.yafa.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.yafa.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l3
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): תشرّفنا / فرصة سعيدة: is فرصة سعيدة natural colloquially or too MSA-translated (kept in hearAlso only)?
+- id: c.tsharrafna
+  kind: chunk
+  text:
+    ar: تشرّفنا
+    heTranslit: תְשַׁרַּפְנַא
+  he:
+  - נעים מאוד
+  - נעים להכיר
+  pos: phrase
+  msaContrast:
+    ar: تشرّفتُ بمعرفتك
+    note: נשמע רשמי/כתוב
+  hearAlso:
+  - ar: فرصة سعيدة
+    heTranslit: פֻרְצַה סַעִידֶה
+    region: חלופה ל-تشرّفنا, בעיקר בעבודה
+  audio:
+  - voiceId: samira
+    file: c.tsharrafna.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.tsharrafna.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.tsharrafna.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.tsharrafna.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l1
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): الشرف إلنا — natural reply to تشرّفنا (vs الله يحييك / وأنا كمان)? Spoken form iš-šaraf ilna as transliterated?
+- id: c.elsharaf_ilna
+  kind: chunk
+  text:
+    ar: الشرف إلنا
+    heTranslit: אִשַּׁרַף אִלְנַא
+  he:
+  - הכבוד שלנו (תשובה)
+  - הכבוד שלנו
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.elsharaf_ilna.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.elsharaf_ilna.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.elsharaf_ilna.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.elsharaf_ilna.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l1
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.kaman
+  kind: word
+  text:
+    ar: كمان
+    heTranslit: כַּמַאן
+  he:
+  - גם
+  - עוד
+  pos: adv
+  msaContrast:
+    ar: أيضاً
+    note: נשמע כמו חדשות
+  audio:
+  - voiceId: samira
+    file: w.kaman.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.kaman.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.kaman.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.kaman.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l3
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.talib
+  kind: word
+  text:
+    ar: طالب / طالبة
+    heTranslit: טַאלִב / טַאלִבֶה
+    byGender:
+      m:
+        ar: طالب
+        heTranslit: טַאלִב
+      f:
+        ar: طالبة
+        heTranslit: טַאלִבֶה
+  he:
+  - סטודנט / סטודנטית
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.talib.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.talib.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.talib.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.talib.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l3
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.muallim
+  kind: word
+  text:
+    ar: معلّم / معلّمة
+    heTranslit: מְעַלֵּם / מְעַלֵּמֶה
+    byGender:
+      m:
+        ar: معلّم
+        heTranslit: מְעַלֵּם
+      f:
+        ar: معلّمة
+        heTranslit: מְעַלֵּמֶה
+  he:
+  - מורה
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.muallim.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.muallim.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.muallim.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.muallim.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l4
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): ممرّض — ض pronounced ḍ (צ') in mmarrḍ? Common alternative أخ/أخت in hospital?
+- id: w.mumarrid
+  kind: word
+  text:
+    ar: ممرّض / ممرّضة
+    heTranslit: מְמַרֵּצ' / מְמַרֵּצ'ֶה
+    byGender:
+      m:
+        ar: ممرّض
+        heTranslit: מְמַרֵּצ'
+      f:
+        ar: ممرّضة
+        heTranslit: מְמַרֵּצ'ֶה
+  he:
+  - אח / אחות (סיעוד)
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.mumarrid.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.mumarrid.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.mumarrid.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.mumarrid.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l4
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.muhandis
+  kind: word
+  text:
+    ar: مهندس / مهندسة
+    heTranslit: מְהַנְדֶס / מְהַנְדְסֶה
+    byGender:
+      m:
+        ar: مهندس
+        heTranslit: מְהַנְדֶס
+      f:
+        ar: مهندسة
+        heTranslit: מְהַנְדְסֶה
+  he:
+  - מהנדס / מהנדסת
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.muhandis.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.muhandis.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.muhandis.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.muhandis.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l4
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): مبرمج — spoken mbarmež / mbarmže or mubarmiž? Is it the common word (vs مطوّر)?
+- id: w.mubarmij
+  kind: word
+  text:
+    ar: مبرمج / مبرمجة
+    heTranslit: מְבַרְמֶג' / מְבַרְמְג'ֶה
+    byGender:
+      m:
+        ar: مبرمج
+        heTranslit: מְבַרְמֶג'
+      f:
+        ar: مبرمجة
+        heTranslit: מְבַרְמְג'ֶה
+  he:
+  - מתכנת / מתכנתת
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.mubarmij.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.mubarmij.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.mubarmij.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.mubarmij.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u02.l5
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): هو appears only here (not a lexicon item); transliteration huwwe → הֻוֶּה unverified.
+- id: g.no_copula
+  kind: grammar
+  text:
+    ar: أنا طالب · هو معلّم
+    heTranslit: אַנַא טַאלִב · הֻוֶּה מְעַלֵּם
+  he:
+  - 'אין "להיות" בהווה: אומרים פשוט "אני סטודנט"'
+  audio: []
+  introducedIn: u02.l4
+  tags:
+  - u02
+  reviewStatus: draft

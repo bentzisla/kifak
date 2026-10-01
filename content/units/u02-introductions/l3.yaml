@@ -1,0 +1,137 @@
+id: u02.l3
+type: listening
+newItems:
+- w.uds
+- w.tel_abib
+- w.yafa
+- w.kaman
+- w.talib
+reviewItems:
+- w.haifa
+- w.akka
+- w.nasra
+- w.min
+- f.ana_min_X
+- c.min_ween_inta
+- w.ismi
+- w.ana
+- c.w_inta
+exercises:
+- kind: intro_card
+  item: w.uds
+- kind: intro_card
+  item: w.tel_abib
+- kind: intro_card
+  item: w.yafa
+- kind: intro_card
+  item: w.kaman
+- kind: intro_card
+  item: w.talib
+- kind: listen_select
+  prompt: w.uds
+  options:
+  - ירושלים
+  - חיפה
+  - יפו
+  - נצרת
+  answer: 0
+- kind: listen_select
+  prompt: w.yafa
+  options:
+  - תל אביב
+  - יפו
+  - עכו
+  - ירושלים
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حيفا
+      heTranslit: חֵיפַא
+    he: חיפה
+  - ar:
+      ar: عكّا
+      heTranslit: עַכַּא
+    he: עכו
+  - ar:
+      ar: الناصرة
+      heTranslit: אִנַּאצְרַה
+    he: נצרת
+  - ar:
+      ar: القدس
+      heTranslit: אִלְאֻדְס
+    he: ירושלים
+  - ar:
+      ar: تل أبيب
+      heTranslit: תֵּל אַבִּיב
+    he: תל אביב
+- kind: tile_build
+  promptHe: אני מירושלים
+  answer:
+    ar: أنا من القدس
+    heTranslit: אַנַא מִן אִלְאֻדְס
+  distractors:
+  - يافا
+  - اسمي
+  - كمان
+- kind: listen_select
+  prompt: w.kaman
+  options:
+  - גם
+  - לא
+  - כן
+  - שלום
+  answer: 0
+- kind: tile_build
+  promptHe: אני מחיפה, ואתה? (פונים לגבר)
+  answer:
+    ar: أنا من حيفا، وإنتَ؟
+    heTranslit: אַנַא מִן חֵיפַא, וּאִנְתַ?
+  distractors:
+  - عكّا
+  - طالب
+  - اسمي
+- kind: tile_build
+  promptHe: אני סטודנט/ית
+  answer:
+    ar: أنا طالب / أنا طالبة
+    heTranslit: אַנַא טַאלִב / אַנַא טַאלִבֶה
+    byGender:
+      m:
+        ar: أنا طالب
+        heTranslit: אַנַא טַאלִב
+      f:
+        ar: أنا طالبة
+        heTranslit: אַנַא טַאלִבֶה
+  distractors:
+  - من
+  - كمان
+  - حيفا
+- kind: tile_build
+  promptHe: גם אני מיפו
+  answer:
+    ar: وأنا كمان من يافا
+    heTranslit: וּאַנַא כַּמַאן מִן יַאפַא
+  distractors:
+  - القدس
+  - طالب
+  - اسمي
+- kind: speak_respond
+  questionAudio:
+    ar: من وين إنتَ؟ / من وين إنتِ؟
+    heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
+    byGender:
+      m:
+        ar: من وين إنتَ؟
+        heTranslit: מִן וֵין אִנְתַ?
+      f:
+        ar: من وين إنتِ؟
+        heTranslit: מִן וֵין אִנְתִ?
+  expected:
+  - ar: أنا من القدس
+    heTranslit: אַנַא מִן אִלְאֻדְס
+  - ar: أنا من حيفا
+    heTranslit: אַנַא מִן חֵיפַא
+  - ar: أنا من تل أبيب
+    heTranslit: אַנַא מִן תֵּל אַבִּיב
+  promptHe: סמירה שואלת אותך מאיפה אתה/את. ענו.

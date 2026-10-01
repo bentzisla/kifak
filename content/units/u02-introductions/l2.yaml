@@ -1,0 +1,99 @@
+id: u02.l2
+type: frame
+newItems:
+- w.min
+- c.min_ween_inta
+- f.ana_min_X
+- w.haifa
+- w.akka
+- w.nasra
+reviewItems:
+- w.ismi
+- f.ana_ismi_X
+- c.shu_ismak
+- c.tsharrafna
+- w.ana
+- c.marhaba
+exercises:
+- kind: intro_card
+  item: w.min
+- kind: intro_card
+  item: c.min_ween_inta
+- kind: intro_card
+  item: f.ana_min_X
+- kind: intro_card
+  item: w.haifa
+- kind: intro_card
+  item: w.akka
+- kind: intro_card
+  item: w.nasra
+- kind: listen_select
+  prompt: c.min_ween_inta
+  options:
+  - מאיפה אתה? / מאיפה את?
+  - מה שמך?
+  - מה שלומך?
+  - נעים מאוד
+  answer: 0
+- kind: tile_build
+  promptHe: אני מחיפה
+  answer:
+    ar: أنا من حيفا
+    heTranslit: אַנַא מִן חֵיפַא
+  distractors:
+  - عكّا
+  - اسمي
+  - مرحبا
+- kind: translate_select
+  promptHe: אני מעכו
+  options:
+  - ar: أنا من حيفا
+    heTranslit: אַנַא מִן חֵיפַא
+  - ar: أنا من الناصرة
+    heTranslit: אַנַא מִן אִנַּאצְרַה
+  - ar: أنا من عكّا
+    heTranslit: אַנַא מִן עַכַּא
+  - ar: أنا اسمي سميرة
+    heTranslit: אַנַא אִסְמִי סַמִירַה
+  answer: 2
+- kind: listen_select
+  prompt: w.nasra
+  options:
+  - נצרת
+  - חיפה
+  - עכו
+  - שלום
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: عكّا
+    heTranslit: עַכַּא
+  answers:
+  - עכא
+  - עַכַּא
+- kind: speak
+  target:
+    ar: أنا من الناصرة
+    heTranslit: אַנַא מִן אִנַּאצְרַה
+  promptHe: 'אמרו: אני מנצרת'
+- kind: tile_build
+  promptHe: מאיפה את, סמירה? (פונים לאישה)
+  answer:
+    ar: من وين إنتِ يا سميرة؟
+    heTranslit: מִן וֵין אִנְתִ יַא סַמִירַה?
+  distractors:
+  - أنا
+  - حيفا
+  - مرحبا
+- kind: speak
+  target:
+    ar: من وين إنتَ؟ / من وين إنتِ؟
+    heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
+    byGender:
+      m:
+        ar: من وين إنتَ؟
+        heTranslit: מִן וֵין אִנְתַ?
+      f:
+        ar: من وين إنتِ؟
+        heTranslit: מִן וֵין אִנְתִ?
+  promptHe: 'שאלו: מאיפה אתה? / מאיפה את?'

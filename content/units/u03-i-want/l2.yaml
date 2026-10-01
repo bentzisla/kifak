@@ -1,0 +1,116 @@
+id: u03.l2
+type: frame
+newItems:
+- f.biddak_X
+- c.shu_biddak
+- w.sukkar
+- w.haleeb
+- w.shway
+- w.shi
+- w.bas
+reviewItems:
+- c.maa_issalame
+- c.alhamdulillah
+- f.biddi_X
+- w.ahwe
+- w.shay
+- w.mayy
+- w.aseer
+- w.shukran
+- w.inta
+exercises:
+- kind: intro_card
+  item: f.biddak_X
+- kind: intro_card
+  item: c.shu_biddak
+- kind: intro_card
+  item: w.sukkar
+- kind: intro_card
+  item: w.haleeb
+- kind: intro_card
+  item: w.shway
+- kind: intro_card
+  item: w.shi
+- kind: intro_card
+  item: w.bas
+- kind: listen_select
+  prompt: c.shu_biddak
+  options:
+  - מה אתה/את רוצה?
+  - מה שמך?
+  - מה שלומך?
+  - מאיפה אתה?
+  answer: 0
+- kind: tile_build
+  promptHe: רוצה סוכר, כרים? (פונים לגבר)
+  answer:
+    ar: بدّك سكّر يا كريم؟
+    heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
+  distractors:
+  - شوي
+  - حليب
+  - بس
+- kind: listen_select
+  prompt: w.haleeb
+  options:
+  - חלב
+  - סוכר
+  - תה
+  - קצת
+  answer: 0
+- kind: what_would_you_say
+  situationHe: אבו סמיר שואל "شو بدّك؟" ואת/ה רוצה קפה עם קצת סוכר.
+  options:
+  - ar: شو بدّك يا أبو سمير؟
+    heTranslit: שוּ בִּדַּכּ יַא אַבּוּ סַמִיר?
+  - ar: بدّي قهوة وشوي سكّر
+    heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ סֻכַּר
+  - ar: مع السلامة
+    arVocalized: مَعَ السَّلامَة
+    heTranslit: מַע אִסַּלַאמֶה
+  - ar: الحمد لله
+    arVocalized: الحَمْدُ لِله
+    heTranslit: אִלְחַמְדִלְלַה
+  answer: 1
+- kind: tile_build
+  promptHe: מה את רוצה, סמירה? (פונים לאישה)
+  answer:
+    ar: شو بدِّك يا سميرة؟
+    heTranslit: שוּ בִּדִּכּ יַא סַמִירַה?
+  distractors:
+  - قهوة
+  - بدّي
+  - أنا
+- kind: tile_build
+  promptHe: אני רוצה רק קפה
+  answer:
+    ar: بدّي قهوة بس
+    heTranslit: בִּדִּי אַהְוֶה בַּס
+  distractors:
+  - شاي
+  - سكّر
+  - شوي
+- kind: speak
+  target:
+    ar: شو بدّك؟ / شو بدِّك؟
+    heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
+    byGender:
+      m:
+        ar: شو بدّك؟
+        heTranslit: שוּ בִּדַּכּ?
+      f:
+        ar: شو بدِّك؟
+        heTranslit: שוּ בִּדִּכּ?
+  promptHe: 'שאלו: מה אתה/את רוצה?'
+- kind: speak
+  target:
+    ar: بدّك شي؟ / بدِّك شي؟
+    heTranslit: בִּדַּכּ שִי? / בִּדִּכּ שִי?
+    byGender:
+      m:
+        ar: بدّك شي؟
+        heTranslit: בִּדַּכּ שִי?
+      f:
+        ar: بدِّك شي؟
+        heTranslit: בִּדִּכּ שִי?
+  promptHe: 'שאלו: רוצה משהו?'

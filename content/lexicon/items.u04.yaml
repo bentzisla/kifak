@@ -1,0 +1,518 @@
+items:
+# TODO(native): في / ما في — confirm it is the default for "there is / there isn't" among Israeli-Palestinians (not فيه / موجود / ماكو).
+- id: w.fi
+  kind: word
+  text:
+    ar: في
+    heTranslit: פִי
+  he:
+  - יש
+  pos: particle
+  msaContrast:
+    ar: يوجد
+    note: '`يوجد` נשמע כמו כתבה/שלט'
+  audio:
+  - voiceId: samira
+    file: w.fi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.fi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.fi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.fi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l1
+  tags:
+  - u04
+  reviewStatus: draft
+- id: f.fi_X
+  kind: frame
+  text:
+    ar: في ___؟
+    heTranslit: פִי ___?
+  he:
+  - יש ___?
+  audio: []
+  introducedIn: u04.l1
+  tags:
+  - u04
+  reviewStatus: draft
+- id: c.ah_fi
+  kind: chunk
+  text:
+    ar: آه، في
+    heTranslit: אַהּ, פִי
+  he:
+  - כן, יש
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.ah_fi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.ah_fi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.ah_fi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.ah_fi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l1
+  tags:
+  - u04
+  reviewStatus: draft
+- id: c.ma_fi
+  kind: chunk
+  text:
+    ar: ما في
+    heTranslit: מַא פִי
+  he:
+  - אין
+  pos: phrase
+  msaContrast:
+    ar: لا يوجد / ليس هناك
+    note: נשמע כמו שלט
+  audio:
+  - voiceId: samira
+    file: c.ma_fi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.ma_fi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.ma_fi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.ma_fi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l1
+  tags:
+  - u04
+  reviewStatus: draft
+- id: w.hammam
+  kind: word
+  text:
+    ar: حمّام
+    heTranslit: חַמַּאם
+  he:
+  - שירותים
+  - חדר רחצה
+  pos: noun
+  hearAlso:
+  - ar: تواليت
+    heTranslit: טוַאלֵט
+    region: מילה שאולה ל"שירותים", בעיקר בעיר
+  audio:
+  - voiceId: samira
+    file: w.hammam.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.hammam.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.hammam.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.hammam.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l1
+  tags:
+  - u04
+  reviewStatus: draft
+# TODO(native): واي فاي — two words (as written) or وايفاي as one?
+- id: w.wifi
+  kind: word
+  text:
+    ar: واي فاي
+    heTranslit: וַאי פַאי
+  he:
+  - ויי-פיי
+  pos: noun
+  hearAlso:
+  - ar: وايفاي
+    heTranslit: וַאיפַאי
+    region: כתיב כמילה אחת בוואטסאפ
+  audio:
+  - voiceId: samira
+    file: w.wifi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.wifi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.wifi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.wifi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l1
+  tags:
+  - u04
+  reviewStatus: draft
+- id: f.endi_X
+  kind: frame
+  text:
+    ar: عندي ___
+    heTranslit: עִנְדִי ___
+  he:
+  - יש לי ___
+  msaContrast:
+    ar: لدي
+    note: '`لدي` נשמע ספרותי; בדיבור תמיד عند'
+  audio: []
+  introducedIn: u04.l2
+  tags:
+  - u04
+  reviewStatus: draft
+# TODO(native): "في عندك ___؟" (hearAlso only) vs plain عندك ___؟ — which is the primary frame?
+- id: f.endak_X
+  kind: frame
+  text:
+    ar: عندَك ___؟ / عندِك ___؟
+    heTranslit: עִנְדַכּ ___? / עִנְדִכּ ___?
+    byGender:
+      m:
+        ar: عندَك ___؟
+        heTranslit: עִנְדַכּ ___?
+      f:
+        ar: عندِك ___؟
+        heTranslit: עִנְדִכּ ___?
+  he:
+  - יש לך ___?
+  hearAlso:
+  - ar: في عندك ___؟
+    heTranslit: פִי עִנְדַכּ ___?
+    region: בכל מקום — "יש לך ___?"
+  audio: []
+  introducedIn: u04.l2
+  tags:
+  - u04
+  reviewStatus: draft
+- id: c.ma_endi
+  kind: chunk
+  text:
+    ar: ما عندي ___
+    heTranslit: מַא עִנְדִי ___
+  he:
+  - אין לי ___
+  pos: phrase
+  msaContrast:
+    ar: ليس لدي
+    note: אותו דבר
+  audio:
+  - voiceId: samira
+    file: c.ma_endi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.ma_endi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.ma_endi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.ma_endi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l2
+  tags:
+  - u04
+  reviewStatus: draft
+- id: c.ah_endi
+  kind: chunk
+  text:
+    ar: آه، عندي
+    heTranslit: אַהּ, עִנְדִי
+  he:
+  - כן, יש לי
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: c.ah_endi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: c.ah_endi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: c.ah_endi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: c.ah_endi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l2
+  tags:
+  - u04
+  reviewStatus: draft
+# TODO(native): فكّة — the common word for change/small money (vs صرف / خردة / فراطة)?
+- id: w.fakke
+  kind: word
+  text:
+    ar: فكّة
+    heTranslit: פַכֶּה
+  he:
+  - עודף
+  - כסף קטן
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.fakke.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.fakke.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.fakke.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.fakke.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l2
+  tags:
+  - u04
+  reviewStatus: draft
+- id: w.waat
+  kind: word
+  text:
+    ar: وقت
+    heTranslit: וַאְת
+  he:
+  - זמן
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.waat.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.waat.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.waat.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.waat.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l2
+  tags:
+  - u04
+  reviewStatus: draft
+# TODO(native): جوّال — really heard as "mobile" by Palestinian speakers, or موبايل / خلوي more common?
+- id: w.jawwal
+  kind: word
+  text:
+    ar: جوّال
+    heTranslit: ג'ַוַּאל
+  he:
+  - נייד
+  - טלפון סלולרי
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.jawwal.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.jawwal.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.jawwal.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.jawwal.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l2
+  tags:
+  - u04
+  reviewStatus: draft
+- id: w.tawle
+  kind: word
+  text:
+    ar: طاولة
+    heTranslit: טַאוְלֶה
+  he:
+  - שולחן
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.tawle.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.tawle.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.tawle.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.tawle.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l3
+  tags:
+  - u04
+  reviewStatus: draft
+# TODO(native): كرسي — kursi or kirsi? 
+- id: w.kursi
+  kind: word
+  text:
+    ar: كرسي
+    heTranslit: כֻּרְסִי
+  he:
+  - כיסא
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.kursi.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.kursi.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.kursi.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.kursi.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l3
+  tags:
+  - u04
+  reviewStatus: draft
+# TODO(native): شاحن — šāḥen or šaḥen?
+- id: w.shahen
+  kind: word
+  text:
+    ar: شاحن
+    heTranslit: שַאחֶן
+  he:
+  - מטען
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.shahen.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.shahen.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.shahen.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.shahen.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l3
+  tags:
+  - u04
+  reviewStatus: draft
+- id: w.makaan
+  kind: word
+  text:
+    ar: مكان
+    heTranslit: מַכַּאן
+  he:
+  - מקום
+  - מקום פנוי
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.makaan.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.makaan.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.makaan.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.makaan.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l3
+  tags:
+  - u04
+  reviewStatus: draft
+# TODO(native): عنده / عندها — pronounced ʕindo / ʕindha as transliterated, or ʕindu / ʕinda?
+- id: w.endu
+  kind: word
+  text:
+    ar: عنده
+    heTranslit: עִנְדוֹ
+  he:
+  - יש לו
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: w.endu.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.endu.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.endu.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.endu.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l4
+  tags:
+  - u04
+  reviewStatus: draft
+- id: w.endha
+  kind: word
+  text:
+    ar: عندها
+    heTranslit: עִנְדְהַא
+  he:
+  - יש לה
+  pos: phrase
+  audio:
+  - voiceId: samira
+    file: w.endha.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.endha.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.endha.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.endha.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l4
+  tags:
+  - u04
+  reviewStatus: draft
+- id: g.fi_vs_end
+  kind: grammar
+  text:
+    ar: في ___ · عند + כינוי
+    heTranslit: פִי ___ · עִנְד + כינוי
+  he:
+  - في = "יש" (קיים, בלי בעלות); عند + כינוי = "יש ל-" (בעלות)
+  audio: []
+  introducedIn: u04.l4
+  tags:
+  - u04
+  reviewStatus: draft
+# TODO(native): تلفون — tilifōn (as transliterated) or talafōn?
+- id: w.telefon
+  kind: word
+  text:
+    ar: تلفون
+    heTranslit: תִּלִפוֹן
+  he:
+  - טלפון
+  pos: noun
+  audio:
+  - voiceId: samira
+    file: w.telefon.samira.m4a
+    speed: normal
+  - voiceId: samira
+    file: w.telefon.samira.slow.m4a
+    speed: slow
+  - voiceId: abu_samir
+    file: w.telefon.abu_samir.m4a
+    speed: normal
+  - voiceId: abu_samir
+    file: w.telefon.abu_samir.slow.m4a
+    speed: slow
+  introducedIn: u04.l5
+  tags:
+  - u04
+  reviewStatus: draft

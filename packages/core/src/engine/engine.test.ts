@@ -19,7 +19,7 @@ import {
 } from './index';
 
 const bundle = course as unknown as CourseBundle;
-const lessons: Lesson[] = bundle.units.filter((u) => u.id === 'u01').flatMap((u) => u.lessonsData);
+const lessons: Lesson[] = bundle.units.flatMap((u) => u.lessonsData);
 const ctxFor = (g: Gender): AnswerContext => ({ addressGender: g, lexicon: bundle.lexicon });
 const open = { skipSpeaking: false, skipListening: false };
 
@@ -39,8 +39,8 @@ function playPerfect(lesson: Lesson, g: Gender, prefs = open) {
   return { s, log };
 }
 
-describe('real u01 content', () => {
-  it('has lessons', () => expect(lessons.length).toBe(5));
+describe('real course content (every unit)', () => {
+  it('has lessons', () => expect(lessons.length).toBeGreaterThanOrEqual(5));
   for (const g of ['m', 'f'] as const) {
     for (const lesson of lessons) {
       it(`${lesson.id} completes with authored answers (${g})`, () => {

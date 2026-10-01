@@ -1,0 +1,124 @@
+id: u04.l1
+type: intro
+newItems:
+- w.fi
+- f.fi_X
+- c.ah_fi
+- c.ma_fi
+- w.hammam
+- w.wifi
+reviewItems:
+- w.ahwe
+- w.sukkar
+- w.kaman
+- w.bas
+- w.mayy
+- w.aah
+- w.laa
+- c.la_shukran
+exercises:
+- kind: intro_card
+  item: w.fi
+- kind: intro_card
+  item: f.fi_X
+- kind: intro_card
+  item: c.ah_fi
+- kind: intro_card
+  item: c.ma_fi
+- kind: intro_card
+  item: w.hammam
+- kind: intro_card
+  item: w.wifi
+- kind: listen_select
+  prompt: c.ma_fi
+  options:
+  - אין
+  - יש
+  - כן
+  - לא
+  answer: 0
+- kind: listen_select
+  prompt: w.hammam
+  options:
+  - שירותים
+  - ויי-פיי
+  - קפה
+  - חלב
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: في
+      heTranslit: פִי
+    he: יש
+  - ar:
+      ar: ما في
+      heTranslit: מַא פִי
+    he: אין
+  - ar:
+      ar: حمّام
+      heTranslit: חַמַּאם
+    he: שירותים
+  - ar:
+      ar: واي فاي
+      heTranslit: וַאי פַאי
+    he: ויי-פיי
+- kind: listen_select
+  prompt: c.ah_fi
+  options:
+  - כן, יש
+  - אין
+  - לא, תודה
+  - מה יש?
+  answer: 0
+- kind: translate_select
+  promptHe: יש ויי-פיי?
+  options:
+  - ar: في واي فاي؟
+    heTranslit: פִי וַאי פַאי?
+  - ar: ما في واي فاي
+    heTranslit: מַא פִי וַאי פַאי
+  - ar: في حمّام؟
+    heTranslit: פִי חַמַּאם?
+  - ar: واي فاي
+    heTranslit: וַאי פַאי
+  answer: 0
+- kind: what_would_you_say
+  situationHe: את/ה בבית קפה ורוצה לשאול אם יש שירותים.
+  options:
+  - ar: في حمّام؟
+    heTranslit: פִי חַמַּאם?
+  - ar: آه، في
+    heTranslit: אַהּ, פִי
+  - ar: ما في
+    heTranslit: מַא פִי
+  - ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قهوة
+      heTranslit: אַהְוֶה
+    he: קפה
+  - ar:
+      ar: سكّر
+      heTranslit: סֻכַּר
+    he: סוכר
+  - ar:
+      ar: كمان
+      heTranslit: כַּמַאן
+    he: גם
+  - ar:
+      ar: بس
+      heTranslit: בַּס
+    he: רק
+  - ar:
+      ar: مي
+      heTranslit: מַיּ
+    he: מים
+- kind: speak
+  target:
+    ar: في حمّام؟
+    heTranslit: פִי חַמַּאם?
+  promptHe: 'שאלו: יש שירותים?'

@@ -1,0 +1,138 @@
+# TODO(native): لو سمحتِ (fem. to Samira) vs لو سمحتي — see spec question 4.
+id: u03.l3
+type: listening
+newItems:
+- c.la_shukran
+- c.law_samaht
+- c.tfaddal
+- c.el_afu
+- w.kteer
+reviewItems:
+- f.biddi_X
+- f.biddak_X
+- w.ahwe
+- w.shay
+- w.mayy
+- w.aseer
+- w.shukran
+- w.sukkar
+- w.haleeb
+- w.shway
+- w.bas
+- w.aah
+- w.laa
+exercises:
+- kind: intro_card
+  item: c.la_shukran
+- kind: intro_card
+  item: c.law_samaht
+- kind: intro_card
+  item: c.tfaddal
+- kind: intro_card
+  item: c.el_afu
+- kind: intro_card
+  item: w.kteer
+- kind: listen_select
+  prompt: c.law_samaht
+  options:
+  - בבקשה (בקשה מנומסת)
+  - תודה
+  - על לא דבר
+  - לא, תודה
+  answer: 0
+- kind: listen_select
+  prompt: c.tfaddal
+  options:
+  - בבקשה (הנה, קח)
+  - על לא דבר
+  - לא, תודה
+  - מה אתה/את רוצה?
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لو سمحت / لو سمحتِ
+      heTranslit: לַו סַמַחְתּ / לַו סַמַחְתִּי
+      byGender:
+        m:
+          ar: لو سمحت
+          heTranslit: לַו סַמַחְתּ
+        f:
+          ar: لو سمحتِ
+          heTranslit: לַו סַמַחְתִּי
+    he: בבקשה (בקשה מנומסת)
+  - ar:
+      ar: تفضّل / تفضّلي
+      heTranslit: תְפַצַּ'ל / תְפַצַּ'לִי
+      byGender:
+        m:
+          ar: تفضّل
+          heTranslit: תְפַצַּ'ל
+        f:
+          ar: تفضّلي
+          heTranslit: תְפַצַּ'לִי
+    he: בבקשה (הנה, קח)
+  - ar:
+      ar: العفو
+      heTranslit: אִלְעַפוּ
+    he: על לא דבר
+  - ar:
+      ar: لأ، شكرا
+      heTranslit: לַאא, שֻכְּרַן
+    he: לא, תודה
+  - ar:
+      ar: كتير
+      heTranslit: כְּתִיר
+    he: הרבה
+- kind: tile_build
+  promptHe: לא, תודה
+  answer:
+    ar: لأ، شكرا
+    heTranslit: לַאא, שֻכְּרַן
+  distractors:
+  - كتير
+  - بدّي
+  - آه
+- kind: listen_select
+  prompt: c.el_afu
+  options:
+  - על לא דבר
+  - לא, תודה
+  - הרבה
+  - בבקשה (הנה, קח)
+  answer: 0
+- kind: tile_build
+  promptHe: תודה רבה
+  answer:
+    ar: شكرا كتير
+    heTranslit: שֻכְּרַן כְּתִיר
+  distractors:
+  - لأ
+  - العفو
+  - شوي
+- kind: tile_build
+  promptHe: אני רוצה מים, בבקשה (פונים לאבו סמיר)
+  answer:
+    ar: بدّي مي، لو سمحت
+    heTranslit: בִּדִּי מַיּ, לַו סַמַחְתּ
+  distractors:
+  - قهوة
+  - شكرا
+  - كتير
+- kind: tile_build
+  promptHe: אני רוצה מיץ, בבקשה (פונים לסמירה)
+  answer:
+    ar: بدّي عصير، لو سمحتِ
+    heTranslit: בִּדִּי עַצִיר, לַו סַמַחְתִּי
+  distractors:
+  - شاي
+  - شكرا
+  - لأ
+- kind: speak_respond
+  questionAudio:
+    ar: شكرا كتير!
+    heTranslit: שֻכְּרַן כְּתִיר!
+  expected:
+  - ar: العفو
+    heTranslit: אִלְעַפוּ
+  promptHe: 'מודים לך: "شكرا كتير". ענו.'

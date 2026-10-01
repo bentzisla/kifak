@@ -1,0 +1,107 @@
+# TODO(native): Spec ambiguity resolved conservatively: g.fi_vs_end heTranslit written as "פִי ___ · עִנְד + כינוי" instead of "—" (validator requires a transliteration on every ArText).
+# TODO(native): Dialogue/checkpoint: "عندك شاحن؟" to Abu Samir is fixed masculine (addressee is a man); his lines to the user are byGender (تفضّل/تفضّلي, عندَك/عندِك).
+# TODO(native): جوّال, فكّة, كرسي/شاحن vowels, عنده/عندها endings, واي فاي spelling, تلفون vowels: see spec §11 questions 3-8 (flagged on the lexicon items).
+id: u04
+section: 1
+titleHe: יש? אין?
+goalHe: אחרי היחידה תוכל/י לשאול אם יש משהו ("יש?"), לענות "יש"/"אין", ולומר או לשאול מה יש לך/לו/לה — למשל במקום, בבית קפה או בשיחה עם חבר/ה.
+frames:
+- f.fi_X
+- f.endi_X
+- f.endak_X
+newItems:
+- w.fi
+- c.ah_fi
+- c.ma_fi
+- w.hammam
+- w.wifi
+- c.ma_endi
+- c.ah_endi
+- w.fakke
+- w.waat
+- w.jawwal
+- w.tawle
+- w.kursi
+- w.shahen
+- w.makaan
+- w.endu
+- w.endha
+- g.fi_vs_end
+- w.telefon
+grammarTip:
+  titleHe: في או عند?
+  bodyHe: 'في = "יש" (קיים). عند + כינוי = "יש ל-" (שייך): عندي, عندك / عندِك, عنده, عندها. שניהם נשללים עם ما: ما في, ما عندي.'
+  examples:
+  - ar: في واي فاي؟
+    heTranslit: פִי וַאי פַאי?
+  - ar: ما في سكّر
+    heTranslit: מַא פִי סֻכַּר
+  - ar: عندي وقت
+    heTranslit: עִנְדִי וַאְת
+cultureCards:
+- titleHe: '"חמאם" — שירותים'
+  bodyHe: 'حمّام הוא גם חדר רחצה וגם שירותים. בבית קפה או בחנות מבקשים אותו מבעל המקום בנימוס: لو سمحت، في حمّام؟ (ולא "טואלט"). בבתים פרטיים פונים לבעלי הבית — ולרוב מקבלים הצעה עוד לפני שמבקשים.'
+lessons:
+- l1
+- l2
+- l3
+- l4
+- l5
+checkpoint:
+  promptHe: אתם נכנסים לבית הקפה של אבו סמיר. בקשו שולחן, שאלו על ויי-פיי ועל מטען, וענו כששואלים אתכם אם יש לכם עודף.
+  turns:
+  - speaker: user
+    text:
+      ar: لو سمحت، في طاولة؟
+      heTranslit: לַו סַמַחְתּ, פִי טַאוְלֶה?
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: آه، في. تفضّل. / آه، في. تفضّلي.
+      heTranslit: אַהּ, פִי. תְפַצַּ'ל. / אַהּ, פִי. תְפַצַּ'לִי.
+      byGender:
+        m:
+          ar: آه، في. تفضّل.
+          heTranslit: אַהּ, פִי. תְפַצַּ'ל.
+        f:
+          ar: آه، في. تفضّلي.
+          heTranslit: אַהּ, פִי. תְפַצַּ'לִי.
+  - speaker: user
+    text:
+      ar: في واي فاي؟
+      heTranslit: פִי וַאי פַאי?
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: آه، في واي فاي.
+      heTranslit: אַהּ, פִי וַאי פַאי.
+  - speaker: user
+    text:
+      ar: عندَك شاحن؟
+      heTranslit: עִנְדַכּ שַאחֶן?
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: لأ، ما عندي شاحن. عندَك فكّة؟ / لأ، ما عندي شاحن. عندِك فكّة؟
+      heTranslit: לַאא, מַא עִנְדִי שַאחֶן. עִנְדַכּ פַכֶּה? / לַאא, מַא עִנְדִי שַאחֶן. עִנְדִכּ פַכֶּה?
+      byGender:
+        m:
+          ar: لأ، ما عندي شاحن. عندَك فكّة؟
+          heTranslit: לַאא, מַא עִנְדִי שַאחֶן. עִנְדַכּ פַכֶּה?
+        f:
+          ar: لأ، ما عندي شاحن. عندِك فكّة؟
+          heTranslit: לַאא, מַא עִנְדִי שַאחֶן. עִנְדִכּ פַכֶּה?
+  - speaker: user
+    text:
+      ar: آه، عندي فكّة
+      heTranslit: אַהּ, עִנְדִי פַכֶּה
+    userTask: speak
+  - speaker: abu_samir
+    text:
+      ar: تمام!
+      heTranslit: תַמַאם!
+  rubricHe:
+  - 'בקשה מנומסת: لو سمحت، في طاولة؟'
+  - שאלה על ויי-פיי עם في (בלי "האם")
+  - שאלה לגבר עם عندك (צורת זכר) ותשובה עם عندي / ما عندي
+  - הבחנה בין في (יש) לבין عند (יש ל-)

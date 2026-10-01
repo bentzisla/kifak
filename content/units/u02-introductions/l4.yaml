@@ -1,0 +1,155 @@
+# TODO(native): Fill-gap sentences use a name cue (كريم / سميرة) in the same sentence to disambiguate gender; check these read naturally.
+id: u02.l4
+type: grammar
+newItems:
+- g.no_copula
+- w.mumarrid
+- w.muallim
+- w.muhandis
+reviewItems:
+- w.talib
+- w.ana
+- w.min
+- w.haifa
+- w.kaman
+- w.tel_abib
+exercises:
+- kind: intro_card
+  item: g.no_copula
+- kind: intro_card
+  item: w.mumarrid
+- kind: intro_card
+  item: w.muallim
+- kind: intro_card
+  item: w.muhandis
+- kind: grammar_tip
+- kind: fill_gap
+  sentence:
+    ar: أنا اسمي كريم. أنا مهندس
+    heTranslit: אַנַא אִסְמִי כַּרִים. אַנַא מְהַנְדֶס
+  gapIndex: 4
+  options:
+  - مهندس
+  - مهندسة
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: أنا اسمي سميرة. أنا طالبة
+    heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא טַאלִבֶה
+  gapIndex: 4
+  options:
+  - طالب
+  - طالبة
+  answer: 1
+- kind: fill_gap
+  sentence:
+    ar: أنا اسمي سميرة. أنا ممرّضة
+    heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא מְמַרֵּצ'ֶה
+  gapIndex: 4
+  options:
+  - ممرّض
+  - ممرّضة
+  answer: 1
+- kind: translate_select
+  promptHe: אני מורה
+  options:
+  - ar: أنا مهندس / أنا مهندسة
+    heTranslit: אַנַא מְהַנְדֶס / אַנַא מְהַנְדְסֶה
+    byGender:
+      m:
+        ar: أنا مهندس
+        heTranslit: אַנַא מְהַנְדֶס
+      f:
+        ar: أنا مهندسة
+        heTranslit: אַנַא מְהַנְדְסֶה
+  - ar: أنا معلّم / أنا معلّمة
+    heTranslit: אַנַא מְעַלֵּם / אַנַא מְעַלֵּמֶה
+    byGender:
+      m:
+        ar: أنا معلّم
+        heTranslit: אַנַא מְעַלֵּם
+      f:
+        ar: أنا معلّمة
+        heTranslit: אַנַא מְעַלֵּמֶה
+  - ar: أنا ممرّض / أنا ممرّضة
+    heTranslit: אַנַא מְמַרֵּצ' / אַנַא מְמַרֵּצ'ֶה
+    byGender:
+      m:
+        ar: أنا ممرّض
+        heTranslit: אַנַא מְמַרֵּצ'
+      f:
+        ar: أنا ممرّضة
+        heTranslit: אַנַא מְמַרֵּצ'ֶה
+  answer: 1
+- kind: type_ar
+  promptHe: אני סטודנט/ית
+  answers:
+  - أنا طالب
+  answersByGender:
+    m:
+    - أنا طالب
+    f:
+    - أنا طالبة
+  answersTranslit:
+  - אַנַא טַאלִב
+  - אַנַא טַאלִבֶה
+- kind: tile_build
+  promptHe: אני מורה
+  answer:
+    ar: أنا معلّم / أنا معلّمة
+    heTranslit: אַנַא מְעַלֵּם / אַנַא מְעַלֵּמֶה
+    byGender:
+      m:
+        ar: أنا معلّم
+        heTranslit: אַנַא מְעַלֵּם
+      f:
+        ar: أنا معلّمة
+        heTranslit: אַנַא מְעַלֵּמֶה
+  distractors:
+  - من
+  - طالب
+  - كمان
+- kind: tile_build
+  promptHe: אני מהנדס/ת מתל אביב
+  answer:
+    ar: أنا مهندس من تل أبيب / أنا مهندسة من تل أبيب
+    heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיב / אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב
+    byGender:
+      m:
+        ar: أنا مهندس من تل أبيب
+        heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיב
+      f:
+        ar: أنا مهندسة من تل أبيب
+        heTranslit: אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב
+  distractors:
+  - حيفا
+  - معلّم
+  - كمان
+- kind: tile_build
+  promptHe: וגם אני אח/אחות
+  answer:
+    ar: وأنا كمان ممرّض / وأنا كمان ممرّضة
+    heTranslit: וּאַנַא כַּמַאן מְמַרֵּצ' / וּאַנַא כַּמַאן מְמַרֵּצ'ֶה
+    byGender:
+      m:
+        ar: وأنا كمان ممرّض
+        heTranslit: וּאַנַא כַּמַאן מְמַרֵּצ'
+      f:
+        ar: وأنا كمان ممرّضة
+        heTranslit: וּאַנַא כַּמַאן מְמַרֵּצ'ֶה
+  distractors:
+  - طالب
+  - مهندس
+  - من
+- kind: speak
+  target:
+    ar: أنا معلّم / أنا معلّمة
+    heTranslit: אַנַא מְעַלֵּם / אַנַא מְעַלֵּמֶה
+    byGender:
+      m:
+        ar: أنا معلّم
+        heTranslit: אַנַא מְעַלֵּם
+      f:
+        ar: أنا معلّمة
+        heTranslit: אַנַא מְעַלֵּמֶה
+  promptHe: 'אמרו: אני מורה'
