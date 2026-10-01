@@ -2,6 +2,7 @@
 
 > מקור הטוקנים בקוד: `packages/ui/tokens` (ראו [02-architecture.md §2](02-architecture.md)). המסמך הזה הוא המפרט; הקוד חייב לשקף אותו 1:1 (שמות טוקנים באנגלית, camelCase).
 > מסכים שמשתמשים במערכת: [screens/](screens/). תוכן ותעתיק: [04-curriculum.md §4](04-curriculum.md). סוגי תרגיל: [05-content-schema.md §2](05-content-schema.md).
+> **היקף v1:** המסמך כפוף ל-[ADR 0002](adr/0002-v1-reliability-first.md). רכיבים/מצבים שנגרעו מסומנים "מחוץ להיקף v1 (ADR 0002)" או הוסרו.
 > **כל ערך כאן סופי.** שינוי ערך = שינוי ב-`tokens` + עדכון המסמך באותו PR.
 
 ---
@@ -25,13 +26,13 @@
 
 | מוטיב | מקור | איפה מופיע | איפה אסור |
 |---|---|---|---|
-| **כוכב שמונה-קודקודים** (נג'מה, "عين الطير" — עין הציפור) | תטריז | אייקון אפליקציה, LessonNode legendary, חותמת "יחידה הושלמה", מסך פתיחה | רקע תרגילים |
-| **תבנית תפר-צלב** — רשת של תאי 4dp, צורות "x" | תטריז | `StitchBorder` (פס דק בראש UnitHeader, 8dp גובה), מילוי פס-ההתקדמות (מרקם, 12% אלפא), קונפטי ("x" ו"+" במקום עיגולים) | תוך Card לימודי |
-| **תפר רץ** (running stitch) — קו מקווקו 4dp/4dp, עובי 2dp | רקמה | מסגרת "מצב Legendary", מסגרת פנימית של FeedbackSheet "כמעט!" , קו חיבור בין LessonNodes | כפתורים רגילים |
+| **כוכב שמונה-קודקודים** (נג'מה, "عين الطير" — עין הציפור) | תטריז | אייקון אפליקציה, אייקון "הושלם" ב-LessonRow, מסך פתיחה | רקע תרגילים |
+| **תבנית תפר-צלב** — רשת של תאי 4dp, צורות "x" | תטריז | `StitchBorder` (פס דק בראש UnitHeader, 8dp גובה), מילוי פס-ההתקדמות (מרקם, 12% אלפא) | תוך Card לימודי |
+| **תפר רץ** (running stitch) — קו מקווקו 4dp/4dp, עובי 2dp | רקמה | מסגרת פנימית של FeedbackSheet "כמעט!" | כפתורים רגילים |
 | **ברוש / עלה זית** | תטריז/נוף | ריק-מצב (empty state), מפריד סקשנים | — |
 | **קשת אבן** (קשת "עכו") כצורת חלון | אדריכלות | מסגרת תמונת דמות ב-Onboarding ו-Profile (radius עליון מלא) | כפתורים |
 
-מרקמים: רק וקטור (Skia/SVG), אין תמונות-רסטר לרקעים. כל תבנית נבנית מתא-בסיס 4dp כדי להישאר חדה בכל צפיפות.
+מרקמים: רק וקטור (SVG), אין תמונות-רסטר לרקעים. כל תבנית נבנית מתא-בסיס 4dp כדי להישאר חדה בכל צפיפות.
 
 ---
 
@@ -218,7 +219,7 @@
 | `arHero` | 56 | 96 | 1.7 | `fontArDisplay`, ברכת פתיחה בלבד |
 
 כללי ערבית:
-1. **line-height מינימלי 1.8× בטקסט מנוקד** (T3/T2). בטקסט ללא ניקוד (T0/T1 בלי ניקוד) מותר 1.6× — אבל ברירת המחדל במערכת היא 1.8 כדי למנוע קפיצת פריסה כשהניקוד נדלק/נכבה.
+1. **line-height מינימלי 1.8× בטקסט מנוקד** (T3). בטקסט ללא ניקוד (T0) מותר 1.6× — אבל ברירת המחדל במערכת היא 1.8 כדי למנוע קפיצת פריסה כשהתעתיק/הניקוד נדלקים או נכבים בהגדרות.
 2. `includeFontPadding: false` (Android) ו-`paddingTop`/`paddingBottom` מפורש = `(lineHeight - size) / 2` לחיתוך נקי של ניקוד. **אסור `overflow: hidden`** על מיכל עם טקסט ערבי.
 3. אסור letterSpacing ≠ 0 על ערבית (שובר חיבור אותיות). אסור `textTransform`.
 4. אסור לחתוך (`numberOfLines`) טקסט ערבי לימודי. עוטפים בשורות; Tile לא נחתך אלא גדל.
@@ -260,7 +261,7 @@
 - Button: `md` (16; גבוה ≥ 56 → 18). Tile: `sm` (12). Card: `lg` (20). Sheet: `xl` למעלה בלבד. Modal: `xl`. ProgressBar: `pill`.
 
 ### 4.3 `elevation` — שתי שפות
-1. **עומק 3D** (לכל דבר שנלחץ): `depth` = `face` + קצה מוצק, ללא צל. `depth.button=4`, `depth.tile=3`, `depth.card=2`, `depth.node=6` (LessonNode גדול).
+1. **עומק 3D** (לכל דבר שנלחץ): `depth` = `face` + קצה מוצק, ללא צל. `depth.button=4`, `depth.tile=3`, `depth.card=2`.
 2. **צל רך** (לדברים צפים): 
 | טוקן | iOS shadow | Android elevation | שימוש |
 |---|---|---|---|
@@ -315,13 +316,13 @@
 ### 6.1 עקרונות
 1. **פיזיקלי ולא דקורטיבי** — כל תנועה מסבירה סיבה (נלחץ, נבחר, הצליח).
 2. **מהיר בפעולה, איטי בחגיגה** — פעולת משתמש ≤ 150ms; חגיגה 600–1200ms.
-3. **תמיד על UI thread** (Reanimated worklets / Rive / Skia). אסור `Animated` של RN ליבה ואסור `setState` בלולאת אנימציה ([02 §6](02-architecture.md): 60fps).
+3. **תמיד על UI thread** (Reanimated worklets בלבד). אסור `Animated` של RN ליבה ואסור `setState` בלולאת אנימציה ([02 §6](02-architecture.md): 60fps).
 4. **תנועה אחת בכל רגע** במוקד; שאר המסך שקט. 
 5. **אין אנימציה שחוסמת קלט** ארוכה מ-400ms, חוץ מ-Lesson Complete.
 6. כיוון תנועה מכבד RTL: כניסת מסך מימין לשמאל (push = slide מימין), "הבא" נכנס מימין.
 
 ### 6.2 טוקני משך (`motion.duration`)
-`instant=80 · fast=150 · base=240 · slow=400 · sheet=320 · celebrate=900 · confetti=1600`
+`instant=80 · fast=150 · base=240 · slow=400 · sheet=320 · celebrate=900`
 ### 6.3 טוקני easing (`motion.easing`)
 | שם | ערך | שימוש |
 |---|---|---|
@@ -336,7 +337,6 @@
 | `pop` | 11 | 260 | 1 | הופעת Tile/תג/XP (overshoot קל) |
 | `sheet` | 22 | 190 | 1 | FeedbackSheet, Modal |
 | `settle` | 16 | 140 | 1.1 | Tile שעף לשורת התשובה |
-| `bounce` | 8 | 200 | 1 | LessonNode current (נשימה), הישג |
 
 ### 6.5 מפת אנימציות מרכזית
 | אירוע | אנימציה | משך |
@@ -348,9 +348,8 @@
 | כמעט | Sheet עולה, אין shake, Tile שגוי מסומן ב"תפר רץ" | 320 |
 | מעבר תרגיל | הנוכחי יוצא שמאלה (−24dp, fade 0), הבא נכנס מימין (+24dp → 0) | 240 |
 | מילוי ProgressBar | `withTiming` ל-ratio החדש, `base` + "ניצנוץ" חולף (shimmer 600ms) | 240 |
-| Lesson Complete | רצף מ-§ lesson-complete.md: Avatar `celebrate`, קונפטי "x/+" (Skia), XP מונה | 900–1600 |
-| LessonNode current | נשימה: scale 1 → 1.06 → 1, loop 1800ms, `bounce` | ∞ (עוצר ב-reduce-motion) |
-| StreakFlame עולה | להבה scale 0.6→1.15→1 `pop` + ניצוצות | 600 |
+| Lesson Complete | רצף מ-§ lesson-complete.md: איור הדמות (`celebrate`, `pop`), XP מונה | ≤ 900 |
+| StreakFlame עולה | להבה scale 0.6→1.15→1 `pop` | 600 |
 | Toast | נכנס מלמעלה −16dp + fade, נשאר 3000ms, יוצא `exit` 150 | |
 
 ### 6.6 Reduce Motion (`AccessibilityInfo.isReduceMotionEnabled` + הגדרה פנימית)
@@ -360,9 +359,8 @@
 | translate/slide בין תרגילים | crossfade 150ms |
 | spring/overshoot | `withTiming` 150ms `standard` ללא overshoot |
 | shake | הבהוב מסגרת `error` פעמיים (2 × 120ms), ללא תזוזה |
-| קונפטי / ניצוצות | **מבוטלים**; במקומם כוכב סטטי גדול + `scale` 0.95→1 ב-150ms |
-| נשימת LessonNode | סטטי |
-| Rive `celebrate`/`talking` | פריים-ציור "happy" סטטי; `talking`: פתיחת פה סטטית בלבד, בלי לולאה |
+| `pop`/scale בחגיגת סיום | איור סטטי + `scale` 0.95→1 ב-150ms |
+| מעברי איור דמות (fade/slide/scale) | החלפה מיידית או crossfade 150ms |
 | shimmer ProgressBar | מבוטל |
 | 3D press | נשמר (משוב תפקודי, 80ms) |
 העדפת מערכת מנצחת; ההגדרה "הפחת אנימציות" באפליקציה = OR לוגי עם המערכת.
@@ -377,7 +375,7 @@
 | `haptic.medium` | `impactAsync(Medium)` | הנחת Tile בשורת התשובה, התחלת הקלטה, לחיצה ארוכה פתוחה |
 | `haptic.success` | `notificationAsync(Success)` | תשובה נכונה, שיעור הושלם, התאמת זוג נכונה |
 | `haptic.warning` | `notificationAsync(Warning)` | "כמעט!" |
-| `haptic.error` | `notificationAsync(Error)` | תשובה שגויה, ניסיון הקלטה כושל |
+| `haptic.error` | `notificationAsync(Error)` | תשובה שגויה, כשל בהקלטה |
 | `haptic.selection` | `selectionAsync()` | גלילת בורר (יעד יומי), תנועת Tile ברשימה |
 כללים: פטיקה **לא** על כל לחיצה בשאר המסכים; כבוי כשהגדרת "אפקטים והפטיקה" כבויה; באנדרואיד ללא תמיכה — no-op; אסור יותר מפטיקה אחת ל-100ms.
 
@@ -398,8 +396,7 @@
 | `sfx.matchPair` | זוג נכון | זכוכית כפולה | 250ms |
 | `sfx.lessonComplete` | סוף שיעור | פנפרה של 5 תווים + תופי דרבוקה קלים | 1800ms |
 | `sfx.streak` | רצף עולה | להבה "פוף" + ציפצוף | 900ms |
-| `sfx.unitComplete` | סיום יחידה | כמו lessonComplete + קלוז'ר מלא | 2400ms |
-| `sfx.tick` | טיימר Legendary | טיק-טק עדין | 50ms |
+| `sfx.tick` | מונה XP במסך הסיום | טיק-טק עדין | 50ms |
 כללים: עוצמת SFX = 70% מקול הקלטות השמע הלימודי; הקלטת שמע לימודי (דובר ילידי) **תמיד** מנצחת ומשתיקה SFX (duck 100%) בזמן הפעלה; כיבוד מתג השתקה פיזי באייפון (`playsInSilentModeIOS: false` ל-SFX, `true` לשמע לימודי רק אחרי לחיצה מפורשת); מצב "ללא שמע" משתיק גם SFX.
 
 ---
@@ -432,43 +429,46 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 - מקשים מופיעים באותו סדר הלוגי; כיוון הגרירה (drag) — אופקי, אינו מהופך.
 - בתרגילי התאמה (`match_pairs`): עמודה ימנית = ערבית, עמודה שמאלית = עברית (כך הערבית ב-"start"). 
 
-### 9.4 מילוי-ריק (`fill_gap`) וכתיבה
-שדה הקלדת ערבית: `textAlign: 'right'`, `writingDirection: 'rtl'`, `keyboardType` ערבית (אינה נכפית; מציגים הנחיה "החליפו לקלדת ערבית" אם לא זוהתה). שדה הקלדת תעתיק עברי: RTL, `autoCorrect=false`.
+### 9.4 הקלדת תעתיק
+שדה `type_translit`: RTL, `textAlign: 'right'`, `writingDirection: 'rtl'`, `autoCorrect=false`, מקלדת עברית של המערכת. אין הקלדה בערבית ואין מקלדת ערבית מותאמת — מחוץ להיקף v1 (ADR 0002).
 
 ### 9.5 בדיקת RTL ל-Acceptance (נבדק ע"י Spike S3)
 מסך ייחשב תקין רק אם: אין טקסט שחוצה/דבוק; הניקוד לא נחתך; מספרים לא הפוכים; החצים מהופכים; ה-FeedbackSheet מיושר ימינה; צילום מסך ב-RTL ו-"Pseudo-Locale" ב-CI.
 
 ---
 
-## 10. מבנה `ArabicText` ומדרגות תעתיק
+## 10. מבנה `ArabicText` ותעתיק
 
 הרכיב היחיד שמציג ערבית. הוא — ורק הוא — מחליט על ניקוד ותעתיק, לפי [04-curriculum.md §4](04-curriculum.md).
 
-### 10.1 מדרגות (`translitTier`)
-| מדרגה | מתי (ברירת מחדל) | ערבית | ניקוד | תעתיק עברי | עוד |
-|---|---|---|---|---|---|
-| **T3** | Section 1 | `arVocalized` מלא | מלא | **תמיד מתחת** (`trL/trM`) | |
-| **T2** | Section 2 | `ar` + ניקוד חלקי (דו-משמעי בלבד) | חלקי | נחשף בלחיצה (`tap-to-reveal`, chip "אבג" 48dp); **תמיד גלוי בפריט חדש** | |
-| **T1** | Section 3 | `ar` ללא ניקוד (ניקוד בלחיצה ארוכה) | ללא | רק פריט חדש / נכשל ≥ 2 | |
-| **T0** | Section 4+ | `ar` נקי | ללא | ללא (זמין בהגדרות + לחיצה ארוכה) | |
-משתמש יכול **לנעול** מדרגה בהגדרות; ה-SRS מוריד מדרגה **פר-פריט** כש-stability > 21 יום (`item_state.translitTier`). `ArabicText` מקבל `tier` מחושב מהמעטפת (lesson engine מחשב; הרכיב אינו מחליט לבד).
+### 10.1 תעתיק: הגדרה גלובלית אחת
+ב-v1 יש **מתג אחד גלובלי: תעתיק עברי מופעל/כבוי** (`user_prefs.translit`: `true` / `false` / `null`). אין התאמה אוטומטית פר-פריט (דעיכה לפי stability) ואין "מדרגות" בהתנהגות הממשק ([ADR 0002](adr/0002-v1-reliability-first.md)).
+- `null` (המשתמש לא בחר) = ברירת המחדל של **הסקשן הנוכחי**: מופעל בסקשנים 0–2, כבוי מ-3 ואילך. ברגע שהמשתמש בוחר ב-Settings — הערך חל על כל המסלול.
+- הטקסט לא משתנה מעצמו: אותו פריט נראה אותו דבר בכל פעם עד שהמשתמש משנה את המתג.
+- ה-shell (נגן השיעור, מסכי הסיום) מחשב `translit` ומעביר ל-`ArabicText`; הרכיב לא מחליט לבד.
+
+| מתג | וריאנט תצוגה | ערבית | ניקוד | תעתיק עברי |
+|---|---|---|---|---|
+| **מופעל** | `T3` | `arVocalized` מלא | מלא | **תמיד מתחת** (`trL/trM/trS`) |
+| **כבוי** | `T0` | `ar` נקי | ללא | ללא (זמין בלחיצה ארוכה על מילה) |
+
+הרכיב עשוי לתמוך בוריאנטים נוספים (`T1`, `T2`) כ-display variants בלבד; ב-v1 אף מסך לא משתמש בהם.
 
 ### 10.2 API (props)
 ```ts
 <ArabicText
   text={ArText}                 // ar, arVocalized, heTranslit, byGender
   size="S|M|L|XL|Hero"          // ברירת מחדל M
-  tier="T0|T1|T2|T3"
+  tier="T0|T3"                  // וריאנט תצוגה; נגזר מהמתג הגלובלי (מופעל=T3, כבוי=T0)
   gender="m"|"f"                // בוחר byGender אם קיים
   layout="stacked" | "inline" | "wordAligned"
   playable                      // לחיצה = שמע (AudioButton מובנה, ראה §11)
-  highlight={wordIndex|null}    // karaoke / מילה שגויה (תפר-רץ)
-  wordTap="translate"           // לחיצה ארוכה: popover תרגום+תעתיק+הוסף למילים שלי
+  wordTap="translate"           // לחיצה ארוכה: popover תרגום+תעתיק+AudioButton
   color="text|onPrimary|…"
 />
 ```
-**מצבי חשיפה:** `T2` מציג chip תעתיק; לחיצה → crossfade 150ms לתעתיק 4s אחרי כן מתכווץ. **לחיצה ארוכה על מילה** (T0–T3, ≥ 350ms): popover `Card` 12dp מעל המילה: תרגום (`heBodyStrong`) + תעתיק + כפתור "הוסף למילים שלי" + AudioButton; הפטיקה `medium`.
-**כשהנתונים חסרים:** אם `heTranslit` חסר ב-T3 — הרכיב זורק שגיאת dev ומציג בפרודקשן ערבית בלבד (הוולידטור אמור למנוע).
+**לחיצה ארוכה על מילה** (≥ 350ms): popover `Card` 12dp מעל המילה: תרגום (`heBodyStrong`) + תעתיק + AudioButton; הפטיקה `medium`.
+**כשהנתונים חסרים:** אם `heTranslit` חסר כשהתעתיק מופעל — הרכיב זורק שגיאת dev ומציג בפרודקשן ערבית בלבד (הוולידטור אמור למנוע).
 
 ---
 
@@ -494,43 +494,41 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 
 | רכיב | מטרה | וריאנטים | מצבים |
 |---|---|---|---|
-| **ArabicText** P0 | הצגת ערבית + ניקוד + תעתיק (§10) | `size` S–Hero, `layout` stacked/inline/wordAligned, `tier` T0–T3 | default, playing (הדגשת מילה פעילה — רקע `primarySoft` + קו תחתון 2dp), highlighted-error, translit-collapsed, translit-revealed |
-| **AudioButton** P0 | השמעת קול ילידי | `normal` (🔊, `primary` עגול 64dp), `slow` (🐢, `secondary`-soft, 48dp), `inline` (24dp ליד טקסט, hit 48) | idle, loading (spinner 400ms+ אחרי 300ms בלי buffer), playing (3 גלי-קול מונפשים, 600ms loop), error ("אין שמע" + toast), disabled (מצב ללא-שמע) |
-| **MicButton** P0 | הקלטת דיבור (§11.2.1) | `lg` 80dp (ברירת מחדל בתרגיל), `md` 56dp | `idle`, `listening`, `processing`, `result-pass`, `result-almost`, `result-fail`, `denied`, `disabled` |
+| **ArabicText** P0 | הצגת ערבית + ניקוד + תעתיק (§10) | `size` S–Hero, `layout` stacked/inline/wordAligned, `tier` T0/T3 (§10) | default, playing (השמעה: רקע `primarySoft` + קו תחתון 2dp על כל הטקסט, ללא הדגשה פר-מילה) |
+| **AudioButton** P0 | השמעת קול ילידי | `normal` (🔊, `primary` עגול 64dp), `slow` (🐢, `secondary`-soft, 48dp), `inline` (24dp ליד טקסט, hit 48), `recording` (ניגון ההקלטה העצמית של המשתמש; עגול `primarySoft` 64dp, תווית "ההקלטה שלי") | idle, loading (spinner 400ms+ אחרי 300ms בלי buffer), playing (3 גלי-קול מונפשים, 600ms loop), error ("אין שמע" + toast), disabled (מצב ללא-שמע) |
+| **MicButton** P0 | הקלטה עצמית ל"הקלט והשווה" (§11.2.1) | `lg` 80dp (ברירת מחדל בתרגיל), `md` 56dp | `idle`, `recording`, `denied`, `disabled` |
 | **WordTile** P0 | אריח מילה (3D) | `ar` (ערבית, `arM`), `he` (עברית, `heBody`), `ghost` (חריץ ריק מנוקד), `distractor` (זהה חזותית — אסור להבדיל!) | rest, pressed, selected/placed, correct, wrong, almost, disabled, dragging (scale 1.06 + `shadowMd`) |
 | **TileBank** P0 | מאגר Tiles + `AnswerRow` | `build_ar`, `build_he` | empty-answer (קווי שורה רקועים 2dp `border`), partial, full, locked (אחרי בדיקה), shake |
-| **OptionCard** P0 | אפשרות בחירה (listen_select/translate_select/what_would_you_say) | `text-he`, `text-ar` (ערבית+תעתיק לפי tier), `image` (P1); אות-מקש משמאל לא קיימת — מספר 1–4 לנגישות hardware-keyboard | rest, pressed, selected, correct, wrong, disabled |
+| **OptionCard** P0 | אפשרות בחירה (listen_select/translate_select/what_would_you_say) | `text-he`, `text-ar` (ערבית+תעתיק לפי מתג התעתיק), `image` (P1); אות-מקש משמאל לא קיימת — מספר 1–4 לנגישות hardware-keyboard | rest, pressed, selected, correct, wrong, disabled |
 | **FeedbackSheet** P0 | משוב תחתון (§11.2.2) | `correct`, `almost`, `wrong` | entering, open, leaving |
-| **StreakFlame** P0 | רצף ימים | `sm` (24), `md` (40), `lg` (96 בחגיגה) ; יום-מספר; | active-today, at-risk (להבה "מהבהבת" אפורה-כתומה, אייקון ⚠ קטן), frozen (להבה כחולה + פתית; הקפאה שנצברה אוטומטית ושימשה), lost (אפורה), extending (אנימציה) |
+| **StreakFlame** P0 | רצף ימים | `sm` (24), `md` (40), `lg` (96 בחגיגה) ; יום-מספר; | active-today, at-risk (להבה "מהבהבת" אפורה-כתומה, אייקון ⚠ קטן), lost (אפורה), extending (אנימציה) |
 | **XPBadge** P0 | XP שהורווח | `chip` (עיגול `xp`, "+10"), `counter` (מונה גדל), `big` | static, counting (tabular), pop |
-| **LessonNode** P0 | צומת במסלול (§11.2.3) | `lesson`, `checkpoint`(כוכב-שמונה), `chest` (P1), `story` (P1) | `locked`, `available`, `current`, `completed` (1–5 כתרים), `legendary` |
-| **UnitHeader** P0 | כותרת יחידה | `sticky` (במסלול) | default, collapsed-sticky, locked |
-| **CharacterAvatar** P0 | דמות Rive (§11.2.4) | 6 דמויות × states | idle, happy, sad, talking, celebrate |
-| **SpeechBubble** P0 | בועת דיאלוג | `char` (בועת דמות, זנב start), `user` (זנב end), `thinking` | idle, speaking (karaoke), user-turn-pending (מקווקו) |
+| **LessonRow** P0 | שורת שיעור ברשימת Learn (§11.2.3) | `lesson`, `checkpoint` (אתגר דיבור) | `default`, `recommended`, `completed` |
+| **UnitHeader** P0 | כותרת יחידה ברשימת Learn (לא נדבקת) | — | default |
+| **CharacterAvatar** P0 | איור דמות סטטי (§11.2.4) | 6 דמויות × states | idle, happy, sad, talking, celebrate |
+| **SpeechBubble** P0 | בועת דיאלוג | `char` (בועת דמות, זנב start), `user` (זנב end) | idle, playing (הבועה כולה `primarySoft`), user-turn-pending (מקווקו) |
 | **GoalRing** P0 | יעד יומי | `ring` 72dp / `bar` | idle, filling, complete |
-| **TabBar** P0 | ניווט תחתי | 3 טאבים ב-P0 (למידה, תרגול, פרופיל), 5 ב-P1 | selected (אייקון מלא + כתם `primarySoft` + תווית), badge-dot |
+| **TabBar** P0 | ניווט תחתי | 3 טאבים (למידה, תרגול, פרופיל) | selected (אייקון מלא + כתם `primarySoft` + תווית), badge-dot |
 | **Stat** P0 | מספר+תווית (פרופיל) | `icon-left` | |
 | **EmptyState** P0 | ריק | `illustration` (ברוש/דמות), כותרת, CTA | |
 | **ErrorState** P0 | שגיאה/offline | `offline`, `generic` | |
 
-#### 11.2.1 MicButton — מצבים
+#### 11.2.1 MicButton ותזרים "הקלט והשווה"
+ב-v1 אין זיהוי דיבור וציון הגייה ([ADR 0002](adr/0002-v1-reliability-first.md)). המשתמש מקליט את עצמו, משווה לדובר הילידי ופוסק בעצמו. אין רשת; ההקלטה נשמרת רק בזיכרון/קובץ זמני ונמחקת ביציאה מהתרגיל.
 | מצב | ויזואל | הפטיקה/צליל | a11y |
 |---|---|---|---|
 | `idle` | עיגול `primary` 80dp, מיקרופון לבן, depth 4 | — | "לחצו כדי להקליט. אמרו: …" |
-| `listening` | pulsing 3 טבעות `primary` 30% אופק (scale 1→1.5, 900ms loop), גל-קול חי בגובה לפי RMS; ספירה לאחור עדינה 8s בטבעת | `medium` + `sfx.micOn` | live region "מקליט"; לחיצה שנייה = עצור |
-| `processing` | פנים `primarySoft`, 3 נקודות מקפצות (`pop`, stagger 120ms), לא לחיץ | `sfx.micOff` | "בודק את ההגייה" |
-| `result-pass` | טבעת `success` + ✓, Avatar→happy | `success`, `sfx.correct` | |
-| `result-almost` | טבעת `warning` + ≈, מילים שהוחמצו מסומנות בתפר-רץ | `warning`, `sfx.almost` | |
-| `result-fail` | טבעת `error` + ✕ + "נסו שוב" (idle חוזר אחרי 600ms) | `error` | |
+| `recording` | pulsing 3 טבעות `primary` 30% אופק (scale 1→1.5, 900ms loop), גל-קול חי בגובה לפי RMS; ספירה לאחור עדינה 8s בטבעת | `medium` + `sfx.micOn` (ובסיום `sfx.micOff`) | live region "מקליט"; לחיצה שנייה = עצור |
 | `denied` | אפור + אייקון מיקרופון חצוי; לחיצה → Modal הרשאות | — | "אין הרשאת מיקרופון" |
 | `disabled` | מצב "לא יכול לדבר עכשיו" | — | |
-הקלטה אוטומטית נעצרת ע"י VAD או 8s ([02 §5](02-architecture.md)). אין "החזק כדי לדבר" (נגישות מוטורית): לחיצה = התחל, לחיצה = סיים.
+**תזרים (שלבי תרגיל `speak`/`speak_respond`):** (1) השמעת הדובר הילידי (`AudioButton normal`/`slow`) → (2) הקלטה (`MicButton` `idle` → `recording`) → (3) כשההקלטה נעצרת: שני `AudioButton` זה לצד זה, "דובר ילידי" ו"ההקלטה שלי" (`recording`), לניגון בכל סדר ובכל מספר פעמים → (4) שני כפתורים: `Button success` "אמרתי נכון" ו-`Button secondary` "לנסות שוב" (חוזר ל-`idle`). "אמרתי נכון" נחשב תשובה נכונה (self-check) ומעביר ל-`FeedbackSheet correct`. אין ציון, אין הדגשת מילים שהוחמצו, ואין צורך ברשת.
+ההקלטה נעצרת אוטומטית אחרי 8s. אין "החזק כדי לדבר" (נגישות מוטורית): לחיצה = התחל, לחיצה = סיים.
 
 #### 11.2.2 FeedbackSheet — מבנה
 תחתון, מעל `bg`, radius עליון `xl`, צל `shadowLg`, גובה הכי קטן 148dp (+ safe-area). נשאר עד "המשך".
 ```
 ┌───────────────────────────────────────────┐
-│ (●✓)  נכון!  / מצוין! / בול!       [🚩]   │  ← heH2 + אייקון 32; 🚩 דיווח (P1)
+│ (●✓)  נכון!  / מצוין! / בול!              │  ← heH2 + אייקון 32
 │  ← תשובה נכונה (רק שגוי/כמעט): ArabicText  │
 │  ← "למה?" הסבר קצר (אם קיים), heSmall      │
 │  [ ▶ שמע ]   (תמיד לתשובה הנכונה)          │
@@ -540,32 +538,30 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 | וריאנט | רקע | אייקון | כפתור | טקסטים (דוגמאות; מערך סיבובי) |
 |---|---|---|---|---|
 | `correct` | `successSoft` | ✓ `success` | `success` "המשך" | "נכון!", "בול!", "מצוין!", "יפה מאוד!" |
-| `almost` | `warningSoft` + תפר-רץ בקצה העליון | ≈ `warning` | face `warning`, depth `#B97F00` (בכהה `#B8923A`), טקסט `onWarning` | "כמעט!", "קרוב מאוד" + diff: "שימו לב לכתיב:" |
+| `almost` (`type_translit` בלבד) | `warningSoft` + תפר-רץ בקצה העליון | ≈ `warning` | face `warning`, depth `#B97F00` (בכהה `#B8923A`), טקסט `onWarning` | "כמעט!", "קרוב מאוד" + diff: "שימו לב לכתיב:" |
 | `wrong` | `errorSoft` | ✕ `error` | `danger` "הבנתי" | "לא בדיוק", "כמעט שם", "עוד נתקן את זה" (ללא אשמה; **אסור** "טעות!" כותרת) |
-הצגת תשובה נכונה: `ArabicText` `arM` עם tier נוכחי + שורת תרגום. ב-`almost`: הפרש מודגש (אותיות שונות ב-`warning` עם קו תחתון — **ולא** רק צבע).
+הצגת תשובה נכונה: `ArabicText` `arM` לפי מתג התעתיק הנוכחי + שורת תרגום. ב-`almost`: הפרש מודגש (אותיות שונות ב-`warning` עם קו תחתון — **ולא** רק צבע).
 קלט מקלדת/קורא-מסך: הפוקוס נכנס ל-Sheet בכותרת; כפתור "המשך" = default action.
 
-#### 11.2.3 LessonNode — מצבים
-קוטר 76dp (hit 96dp), depth.node 6dp, מסלול עיגול 3D.
-| מצב | face / depth | אייקון | עוד |
+#### 11.2.3 LessonRow — מצבים
+שורה ברשימת Learn (ראו [learn-path.md](screens/learn-path.md)): `Card` גובה ≥ 64dp, אייקון סטטוס 40dp בקצה `start`, כותרת שיעור `heBodyStrong`, משנה `heSmall` (כ-{m} דק' · {xp} XP). **הכול פתוח** — אין מצב נעול. כל השורה לחיצה (hit ≥ 48dp).
+| מצב | face / מסגרת | אייקון | עוד |
 |---|---|---|---|
-| `locked` | `disabledFace` / `border` | מנעול | לחיצה: Toast "השלימו את השיעור הקודם" + shake קל |
-| `available` | `primary` / `primaryDepth` | כוכב-שמונה קודקודים לבן (קווי) | |
-| `current` | `primary` / `primaryDepth` + טבעת התקדמות `xp` 6dp סביב + "נשימה" + בועת "התחל!" (`SpeechBubble` קטנה מעל, ממש מעל הצומת) | כוכב-מלא | מוקד המסך; auto-scroll אליו |
-| `completed` | `xp` / `xpDepth`(#D99A00) | ✓ או כתרים 1–5 (נקודות בטבעת) | לחיצה = חזרה/תרגול |
-| `legendary` | `surface` + מסגרת **תפר רץ** 3dp `secondary` + כוכב שמונה צבוע בזהב | כוכב-שמונה | פתוח לכולם (ללא נעילה) |
-| `checkpoint` | גדול יותר (92dp), צורת **כוכב שמונה-קודקודים** מעוגל | דמות/אייקון מיקרופון | אתגר דיבור |
-`xpDepth` = `#D99A00` (בכהה `#B8830A`).
+| `default` | `surface` / border 2dp `border` | כוכב-שמונה קווי | |
+| `recommended` | `primarySoft` / border 2dp `primary` | כוכב-שמונה מלא `primary` + Chip "מומלץ הבא" | בדיוק אחד ברשימה: השיעור הלא-מושלם הראשון; auto-scroll אליו בפתיחה |
+| `completed` | `surface` / border `success` | ✓ `success` | לחיצה = תרגול חוזר |
+| `checkpoint` (וריאנט) | כמו `default`/`recommended`/`completed` | אייקון מיקרופון | אתגר דיבור בסוף יחידה; פתוח, ללא חסימה |
+הסטטוס מועבר גם בטקסט (תווית נגישות), לא בצבע בלבד.
 
-#### 11.2.4 CharacterAvatar — Rive
-קובץ `.riv` פר-דמות (`samira.riv`, `abu_samir.riv`, `um_samir.riv`, `karim.riv`, `judy.riv`, `daniel.riv`/`daniela.riv`) באותו חוזה:
-- **Artboard:** `Main` 400×400. **State machine:** `Main`.
-- **Inputs:** `talking` (Boolean), `happy` (Trigger), `sad` (Trigger), `celebrate` (Trigger), `lookAt` (Number −1…1, מבט אופקי; 0 = מרכז), `mouth` (Number 0–1 – פתיחת פה, אופציונלי ללפ-סינק גס).
-- **States:** `idle` (נשימה + מצמוץ אקראי 3–6s, לולאה), `happy` (חיוך + קפיצה קלה, 900ms חוזר ל-idle), `sad` (**אמפתי**: גבות מורמות, ראש נוטה, 800ms; **אסור** דמעות/כעס/אכזבה), `talking` (לולאת פה כל עוד `talking=true`), `celebrate` (קפיצה + ידיים למעלה + קונפטי-חלקיק, 1600ms).
-- **Performance budget:** ≤ 150KB לקובץ, ≤ 40 עצמות; מופע אחד פעיל במסך (שאר סטטיים כ-PNG 2x); pause כש-offscreen; Spike S2.
-- **פולבק:** `reduceMotion` או כשל טעינה → תמונת PNG סטטית לכל state (`<name>_<state>.png`).
+#### 11.2.4 CharacterAvatar — איורים סטטיים
+ב-v1 הדמויות הן **איורים סטטיים** (WebP/PNG 2x–3x, שקוף) ללא Rive ([ADR 0002](adr/0002-v1-reliability-first.md)). קובץ לכל דמות ולכל state: `<name>_<state>.png` — דמויות: `samira`, `abu_samir`, `um_samir`, `karim`, `judy`, `daniel`/`daniela`; states: `idle`, `happy`, `sad`, `talking`, `celebrate`.
+- **מעברים (אופציונלי):** החלפת state = crossfade 150ms; כניסה = `pop` (scale 0.9→1) או fade/slide קצר — Reanimated בלבד, לא חובה ולא חוסם. אין לולאות, מצמוץ או לפ-סינק.
+- **`sad` = אמפתי:** גבות מורמות, ראש נוטה; **אסור** דמעות/כעס/אכזבה.
+- **`talking`:** איור עם פה פתוח; מוצג בזמן ניגון שמע של הדמות.
+- **תקציב:** ≤ 60KB לתמונה; הכול מצורף בבינארי.
 - **גדלים:** `xs 48`, `sm 72`, `md 120`, `lg 200`, `hero 280`.
 - **a11y:** `accessibilityRole="image"`, תווית "סמירה, מחייכת"; דקורטיבי בתרגיל → `accessibilityElementsHidden`.
+- **תנועה מופחתת:** ללא מעברים — החלפה מיידית.
 
 ### 11.3 מסכי-על (Layout)
 - **`ScreenContainer`:** safe-area, `bg`, gutter 20.
@@ -580,7 +576,7 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 - פינות מעוגלות בעקביות, ללא חדות — תואם `radius`.
 - פלטה מוגבלת: 5 גווני עור, `sea`, `zaatar`, `ember`, `sun`, `limestone`, `umber`; **מקסימום 6 צבעים בציור**.
 - פרטי רקמה (פס תפר-צלב על שרוול/צווארון/סינר) כחתימה על כל דמות — **פס אחד, לא יותר**.
-- פנים: עיניים-נקודה ענקיות + גבות אקספרסיביות (הן נושאות את הרגש), פה גמיש (Rive). פרופורציה: ראש ≈ 40% מגובה הגוף.
+- פנים: עיניים-נקודה ענקיות + גבות אקספרסיביות (הן נושאות את הרגש), פה גמיש. פרופורציה: ראש ≈ 40% מגובה הגוף.
 - רקעים: צורות שטוחות של נוף (קשת אבן, עצי זית, גג כורכר, ים), תמיד **מטושטשות-בצבע** (פחות ניגודיות מהדמות), אף פעם לא מאחורי תוכן לימודי.
 - מותר להוסיף "מרקם נייר" (grain 4% אלפא) על איורים גדולים בלבד.
 
@@ -592,13 +588,13 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 | **אם סמיר** | שיער אפור-חום אסוף, צעיף-צוואר קל עם גבול תטריז, מצקת ביד | אדמה+קרם+ורוד-רימון | חיבוק, מקרבת צלחת | חמה — ידיים מציעות |
 | **כרים** 30, חיפה | משקפיים עגולות, קפוצ'ון אפור, אוזניות סביב הצוואר, מדבקת-כוכב על לפטופ | אפור+כחול+כתום-נקודה | נד-ראש עם אוזניות, מבט-טלפון | קליל, דיגיטלי |
 | **ג'ודי** 9 | צמות קצרות, מעיל צהוב, פער בשיניים, כדור בידיים | `sun`+כחול+אדום | קפיצה, "שואלת למה" (שיפוע ראש) | קפיצית |
-| **דניאל/ה** (המשתמש) | ניטרלי-מגדרית כברירת מחדל, חולצה כחולה-ים; התאמה אישית: 6 תסרוקות, 5 גווני עור, אביזרים (P1) | `sea`+חום | סגנון זהה לשאר; זהה בשיעור בעת מסך "אני" | |
+| **דניאל/ה** (המשתמש) | ניטרלי-מגדרית כברירת מחדל, חולצה כחולה-ים; התאמה אישית: 6 תסרוקות, 5 גווני עור, אביזרים (מחוץ להיקף v1) | `sea`+חום | סגנון זהה לשאר; זהה בשיעור בעת מסך "אני" | |
 החלטה: הדמויות מופיעות **ללא סמלים דתיים/פוליטיים בולטים כברירת מחדל**; כיסוי ראש לאם סמיר — **נשאר לאישור T1/ביקורת ילידית** (ראו הערות לארכיטקט).
 
 ### 12.3 כללי שימוש
 1. סמירה מלווה (מופיעה ב-80% מהמצבים הרגשיים); שאר הדמויות בהקשר שלהן.
 2. **רגש בטעות = נחמה**: `sad` של דמות = "אמפתי" (נטיית ראש, חיוך מעודד אחרי 400ms). ללא טקסט האשמה.
-3. איור מלא-מסך רק במצבים: Onboarding, Lesson Complete, ריק/שגיאה, סיפורים.
+3. איור מלא-מסך רק במצבים: Onboarding, Lesson Complete, ריק/שגיאה.
 4. תמונות הלימוד (P1, פריטי אוצר מילים): איור גאומטרי באותו סגנון, רקע שקוף, 1:1.
 5. צילום מסך/איור לא כולל טקסט עברי או ערבי "אפוי" (טקסט נשאר חי).
 
@@ -622,11 +618,11 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
 רקע שכבת `bg`-גרדיאנט חם + StitchBorder עליון; מכשיר ממסגר 85% רוחב; כיתוב `heDisplay` 800 בחלק העליון (עד 5 מילים); כל המסכים **בתוכן אמיתי** (לא Lorem), במצב בהיר.
 | # | כיתוב | מסך |
 |---|---|---|
-| 1 | "דברו ערבית מהשיעור הראשון" | Lesson player — speak (MicButton listening) + סמירה |
+| 1 | "דברו ערבית מהשיעור הראשון" | Lesson player — speak (הקלט והשווה: שני כפתורי שמע) + סמירה |
 | 2 | "ערבית אמיתית, כמו שמדברים" | intro_card T3 "كيفك؟" + תעתיק |
 | 3 | "בנו משפטים. בלי לשנן." | tile_build באמצע בנייה |
-| 4 | "מסלול שמוביל לשיחה" | learn path עם LessonNodes |
-| 5 | "הרצף שלכם, החגיגה שלכם" | lesson complete + רצף |
+| 4 | "מסלול שמוביל לשיחה" | רשימת Learn עם LessonRows |
+| 5 | "הרצף שלכם, ההתקדמות שלכם" | lesson complete + רצף |
 | 6 | "הכירו את סמירה, אבו סמיר וכל השכונה" | קולאז' הדמויות בקשת אבן |
 תווית "בלי פרסומות" ו-"מיקרופון אופציונלי" בצילום 6 כשורת סמלים.
 
@@ -643,12 +639,12 @@ bidi.ltr(txt)      // `⁦${txt}⁩`  — מספרים, אנגלית, שמות �
    - אין תווית שמורכבת מתווי בקרה bidi (נחתכים).
    - `FeedbackSheet`: `accessibilityLiveRegion="assertive"` + `AccessibilityInfo.announceForAccessibility("נכון")`.
    - `ProgressBar`: `accessibilityRole="progressbar"`, `accessibilityValue={{min:0,max:100,now}}`.
-   - `LessonNode`: תווית "שיעור 3, זמין" / "נעול" / "הושלם, 3 כתרים".
+   - `LessonRow`: תווית "שיעור 3, מומלץ הבא" / "שיעור 3" / "שיעור 3, הושלם".
    - AudioButton שמיעה: מקדים הכרזה "מנגן" ולא מפעיל אוטומטית מעל קורא-מסך פעיל.
 5. **Dynamic Type עד 200%:** `allowFontScaling` + `maxFontSizeMultiplier=2.0` לעברית; **תקרת 1.6** על ערבית לימודית ו-Tile (כדי שמשפט יישאר בשורה הגיונית, ובצמוד — Tile גדל, שורות חדשות). פריסות: כפתור `minHeight` (לא `height`), טקסט עוטף; ב-≥ 150% שורת העליונה של LessonChrome מתפצלת (progress מעל, כפתור יציאה מתחת). **כל מסך נבדק ב-200%** ללא אובדן תוכן.
 6. **צבע לא לבדו:** §2.5. סימון נכון/שגוי = אייקון + טקסט + מסגרת.
-7. **תנועה:** §6.6; אין הבהוב > 3 פעמים/שניה; קונפטי ≤ 1.6s.
-8. **זמן:** אין טיימר שמכריח (חוץ מ-Legendary — ניתן לכבות בהגדרות "ללא זמן").
+7. **תנועה:** §6.6; אין הבהוב > 3 פעמים/שניה.
+8. **זמן:** אין טיימר שמכריח בשום תרגיל.
 9. **מצב "ללא מיקרופון / ללא שמע"** (חזון §4): הופך את התרגיל, לא חוסם ([lesson-player.md](screens/lesson-player.md) §4).
 10. **חלופות לגרירה:** Tile — לחיצה מציבה (גרירה היא אופציה, [2.5.7 Dragging Movements]). match_pairs — בחירת שני אריחים.
 11. **שגיאות:** הודעה מתארת מה קרה ומה לעשות; כל שדה עם תווית גלויה.

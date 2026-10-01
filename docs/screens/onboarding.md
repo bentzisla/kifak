@@ -1,6 +1,8 @@
 # Screen Spec · Onboarding
 
-**Tier:** T2 · **מקורות:** [01-product-spec §2](../01-product-spec.md), [03-design-system.md](../03-design-system.md)
+> **v1 (ADR 0002):** כמה שאלות ואז ישר לשיעור הראשון; בלי חשבון, בלי מבחן מיקום, בלי אנימציות Rive, ובלי analytics. התזכורת היומית היא התראה מקומית אחת בשעה שהמשתמש בוחר.
+
+**Tier:** T2 · **מקורות:** [ADR 0002](../adr/0002-v1-reliability-first.md), [01-product-spec §2](../01-product-spec.md), [03-design-system.md](../03-design-system.md)
 
 ## 1. Purpose
 להביא משתמש חדש מהפתיחה ועד **המשפט הראשון שלו בערבית ("مرحبا، كيفك؟") תוך 90 שניות**, בלי הרשמה ובלי חשבון.
@@ -22,7 +24,7 @@
 │                                   │
 │        ⌒ קשת אבן (arch frame)     │
 │       [ CharacterAvatar Samira    │
-│            hero 280  · talking ]  │
+│            hero 280  · talking, סטטי ] │
 │                                   │
 │   ArabicText Hero  أهلين!         │
 │   (fontArDisplay 56, T3 translit  │
@@ -35,7 +37,7 @@
 ```
 **3.2 Why** — כותרת `heH2` "למה את/ה לומד/ת ערבית?" + 5 `Chip choice` גדולים (כל אחד כ-`OptionCard` 64dp עם אייקון): עבודה / שכנים וחברים / משפחה / טיול / סתם מסקרנות. בחירה יחידה. סמירה מגיבה בבועה לפי בחירה.
 **3.3 Gender** — "איך לפנות אליך?" שני `OptionCard` גדולים: "בלשון זכר" (`كيفَك`) / "בלשון נקבה" (`كيفِك`), כל אחד עם `ArabicText` T3 + `AudioButton inline`. הסבר קטן: "משפיע על הפנייה בערבית. אפשר לשנות בהגדרות."
-**3.4 Level** — "כמה ערבית את/ה יודע/ת?": 3 `OptionCard`: "מתחיל/ה מאפס", "מכיר/ה את האותיות", "רוצה מבחן מיקום" (P1: ניתוב ל-Placement; ב-P0 → מתחיל מאפס עם Toast "מבחן המיקום בקרוב").
+**3.4 Level** — "כמה ערבית את/ה יודע/ת?": 2 `OptionCard`: "מתחיל/ה מאפס", "מכיר/ה את האותיות". שתי הבחירות נכנסות לאותו שיעור ראשון; כל הרשימה ב-Learn פתוחה, ואין מבחן מיקום (מחוץ להיקף v1).
 **3.5 Goal** — "מה היעד היומי?": 4 `OptionCard` 5 / 10 / 15 / 20 דקות, עם תווית "רגוע / סטנדרטי / רציני / אינטנסיבי"; ברירת-מחדל נבחרת: 10.
 **3.6 First lesson** — נגן שיעור מלא ([lesson-player.md](lesson-player.md)) במצב `onboarding`: 6 תרגילים, ללא "יציאה" מלבד Modal ("לצאת? אפשר להמשיך מאוחר יותר"), מסתיים ב-`speak` "مرحبا، كيفك؟". סדר: `intro_card` (مرحبا) → `listen_select` → `intro_card` (كيفك؟) → `translate_select` → `tile_build` (مرحبا، كيفك؟) → `speak`.
 **3.7 First sentence** (אחרי Lesson Complete קצר של 1.5s):
@@ -44,25 +46,25 @@
  heH1 "הרגע אמרת את המשפט הראשון שלך בערבית!"
  [Button primary: המשך]
 ```
-**3.8 Notifications** — `Card tip` עם `StreakFlame md`: "נזכיר לך לשמור על הרצף — פעם ביום, לא יותר." כפתור "כן, תזכירו לי" (מפעיל את בקשת ההרשאה של המערכת) / "לא עכשיו". בחירת שעה: `Chip` "בוקר 08:00 · צהריים 13:00 · ערב 20:00" (ברירת מחדל ערב).
+**3.8 Notifications** — `Card tip` עם `StreakFlame md`: "נזכיר לך לשמור על הרצף — פעם ביום, לא יותר." בורר שעה (time picker של המערכת, ברירת מחדל 20:00). כפתור "כן, תזכירו לי" (מפעיל את בקשת ההרשאה של המערכת ותזכורת **מקומית** יומית אחת בשעה שנבחרה) / "לא עכשיו".
 
 ## 4. States
 | שלב | טעינה | ריק | שגיאה | אופליין | הצלחה |
 |---|---|---|---|---|---|
-| welcome | טעינת Rive: PNG סטטי של סמירה + `Skeleton` עד 800ms | — | כשל Rive → PNG | פועל | — |
+| welcome | איור סמירה סטטי (מצורף בבינארי; ללא טעינה) | — | — | פועל | — |
 | why/gender/level/goal | — | "המשך" disabled (`disabledFace`) | — | פועל | "המשך" פעיל |
-| first-lesson | חבילת `onb.1` מצורפת בבינארי (offline-capable תמיד) | — | כשל מיקרופון → Mic denied flow (lesson-player §4.2) | **פועל מלא**; STT דורש רשת → נפילה ל-no-mic ([02 §3]) | → first-sentence |
+| first-lesson | חבילת `onb.1` מצורפת בבינארי (offline-capable תמיד) | — | כשל מיקרופון → Mic denied flow (lesson-player §4.2) | **פועל מלא** (כולל "הקלט והשווה", ללא רשת) | → first-sentence |
 | first-sentence | — | — | — | פועל | → notifications |
 | notifications | — | — | הרשאה נדחתה: ממשיכים ללא התראות, שורה ב-Profile להפעלה מחדש | פועל | → `/(tabs)/learn` |
 
 ## 5. Interactions & motion
-- כניסת מסך: slide מימין (`base` 240, `enter`). `Avatar` מופיע עם `pop` + `talking` 1.2s בפתיחה (עם שמע "أهلين" — הקלטה ילידית אחת, אוטומטי **פעם אחת** רק אחרי לחיצה על המסך הראשונה כדי לא להפתיע; אם האייפון מושתק — ללא שמע + כיתוב).
+- כניסת מסך: slide מימין (`base` 240, `enter`). איור סמירה מופיע עם `pop` (איור `talking` סטטי) בפתיחה (עם שמע "أهلين" — הקלטה ילידית אחת, אוטומטי **פעם אחת** רק אחרי לחיצה על המסך הראשונה כדי לא להפתיע; אם האייפון מושתק — ללא שמע + כיתוב).
 - בחירת `OptionCard`: haptic `light`, `sfx.tap`, face → `primarySoft`+מסגרת `primary` + ✓ בפינה (`pop`).
 - "המשך": haptic `light`; מעבר שלב `base`.
 - `ProgressBar thin` ממלא בין שלבים, `base`.
-- סמירה: `happy` בבחירה, `talking` כשבועה נפתחת.
-- **Reduce motion:** slide → crossfade 150ms; Avatar → PNG סטטי; בלי קונפטי.
-- תוצאת `speak` ב-first-lesson מוסברת ב-lesson-player; בסיום, `Avatar celebrate` + `haptic.success` + `sfx.lessonComplete` (גרסה קצרה).
+- סמירה: איור `happy` בבחירה, `talking` כשבועה נפתחת (החלפת איור סטטי, crossfade 150ms).
+- **Reduce motion:** slide → crossfade 150ms; החלפת איור מיידית.
+- ה-`speak` ב-first-lesson הוא "הקלט והשווה" ([lesson-player §3.1 G](lesson-player.md)); בסיום, איור `celebrate` + `haptic.success` + `sfx.lessonComplete` (גרסה קצרה).
 
 ## 6. Copy (i18n)
 | key | טקסט |
@@ -84,8 +86,6 @@
 | `onboarding.level.title` | כמה ערבית את/ה יודע/ת? |
 | `onboarding.level.zero` | מתחיל/ה מאפס |
 | `onboarding.level.letters` | מכיר/ה את האותיות |
-| `onboarding.level.placement` | רוצה מבחן מיקום |
-| `onboarding.level.placement.soon` | מבחן המיקום יגיע בקרוב. נתחיל מההתחלה. |
 | `onboarding.goal.title` | מה היעד היומי? |
 | `onboarding.goal.5` | 5 דקות · רגוע |
 | `onboarding.goal.10` | 10 דקות · סטנדרטי |
@@ -99,7 +99,7 @@
 | `onboarding.notif.body` | פעם ביום, לא יותר. |
 | `onboarding.notif.yes` | כן, תזכירו לי |
 | `onboarding.notif.no` | לא עכשיו |
-| `onboarding.notif.time.morning` / `.noon` / `.evening` | בוקר 08:00 / צהריים 13:00 / ערב 20:00 |
+| `onboarding.notif.time` | באיזו שעה להזכיר? |
 
 ## 7. Accessibility
 - סדר פוקוס: חזרה → progress (קריאה בלבד) → כותרת → אפשרויות (ימין→שמאל, מעלה→מטה) → "המשך".
@@ -112,15 +112,14 @@
 ## 8. Data
 - **כותב:** `user_prefs {reason, genderForAddress, startLevel, dailyGoalMin, notifTime, notifEnabled, onboardingDone}` (SQLite); ללא שרת וללא חשבון.
 - **קורא:** חבילת `onb.1` (מצורפת), `characters.yaml` (סמירה).
-- **אירועים:** `onboarding_started`, `onboarding_step_completed {step}`, `onboarding_choice {step, value}`, `onboarding_first_lesson_started`, `first_speak_attempt {passed}`, `onboarding_lesson_completed {duration_s}`, `notif_permission {granted}`, `onboarding_finished {total_s}`.
-- יעד מדידה: `onboarding_finished.total_s` חציוני ≤ 240 (והזמן מ-`onboarding_started` עד `first_speak_attempt` ≤ 90 ש' בחציון, יעד [01 §2]).
+- אין אירועי analytics ב-v1 (ADR 0002). יעד ה-90 שניות ([01 §2]) נבדק בבדיקות שמישות ידניות, לא בטלמטריה.
 
 ## 9. Acceptance tests (Maestro)
 1. הפעלה נקייה → רואה "יאללה, בואו נדבר ערבית" ו"أهلين!" → `tapOn: "בואו נתחיל"`.
 2. בחירת "עבודה" → "המשך" מופעל; `tapOn: "המשך"`. בשלב מגדר בחירת "בלשון נקבה" → "המשך".
 3. בחירת "מתחיל/ה מאפס" ויעד "10 דקות" → ההפעלה מתחילה שיעור: `assertVisible: "مرحبا"`.
-4. השלמת 6 התרגילים (הדמיית מיקרופון מאושרת) → מסך "הרגע אמרת את המשפט הראשון שלך".
-5. `tapOn: "המשך"` → בקשת התראות → `tapOn: "לא עכשיו"` → נחיתה ב-Learn, `assertVisible: LessonNode current`.
+4. השלמת 6 התרגילים (הרשאת מיקרופון מאושרת; הקלטה ← "אמרתי נכון") → מסך "הרגע אמרת את המשפט הראשון שלך".
+5. `tapOn: "המשך"` → בקשת התראות (בורר שעה, ברירת מחדל 20:00) → `tapOn: "לא עכשיו"` → נחיתה ב-Learn, `assertVisible: LessonNode current`.
 6. תרחיש מיקרופון נדחה: ההרשאה נדחית → התרגיל האחרון מוחלף ב-`tile_build` ואפשר להשלים; Learn נטען.
 7. תרחיש אופליין (מצב טיסה): כל הצעדים מושלמים, מסך "המשפט הראשון" ובקשת ההתראות מוצגים; אין מסך חשבון בשום שלב.
 8. פתיחה מחדש באמצע (kill app אחרי שלב 3) → חוזרים לשלב 4 עם הבחירות שנשמרו.

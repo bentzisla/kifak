@@ -9,7 +9,8 @@
 
 ## Rules
 - 12–16 exercises per lesson; each new item gets an `intro_card` before it's tested.
-- From L2 on, ≥ 50% production exercises (`tile_build`, `type_ar`, `type_translit`, `listen_type`, `speak`, `speak_respond`, `dialogue` with speak/tile tasks).
+- Use only the kinds in `content/course.yaml` → `enabledExerciseKinds` (v1 has no `type_ar`/`listen_type`; use `tile_build` instead).
+- From L2 on, ≥ 50% production exercises (`tile_build`, `tile_build_he`, `type_translit`, `speak`, `speak_respond`, `dialogue` with speak/tile tasks).
 - Distractors: same part of speech, already-learned, never a correct synonym, never a gender-variant of the answer.
 - Gendered addressee text → use `byGender` with both `m` and `f`.
 - Audio fields: reference `voiceId: "samira"` / `"abu_samir"` etc. and `file: "{{itemId}}.{{voiceId}}.m4a"`; files don't need to exist yet.

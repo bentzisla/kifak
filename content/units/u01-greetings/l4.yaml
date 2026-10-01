@@ -65,16 +65,23 @@ exercises:
   - مرحبا
   - إنتَ
   - لأ
-- kind: type_ar
+- kind: translate_select
   promptHe: אני בסדר, ברוך השם
-  answers: []
-  answersByGender:
-    m:
-    - منيح الحمد لله
-    - أنا منيح
-    f:
-    - منيحة الحمد لله
-    - أنا منيحة
+  options:
+  - ar: مع السلامة
+    heTranslit: מַע אִסַּלַאמֶה
+  - ar: منيح، الحمد لله
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+    byGender:
+      m:
+        ar: منيح، الحمد لله
+        heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+      f:
+        ar: منيحة، الحمد لله
+        heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
+  - ar: أهلا فيك
+    heTranslit: אַהְלַן פִיכּ
+  answer: 1
 - kind: tile_build
   promptHe: ואתה, כרים?
   answer:
@@ -84,11 +91,16 @@ exercises:
   - أنا
   - كيفك
   - منيح
-- kind: type_ar
+- kind: translate_select
   promptHe: ואת? (שואלים אישה)
-  answers:
-  - وإنتِ
-  - وإنتي
+  options:
+  - ar: وإنتَ؟
+    heTranslit: וּאִנְתַ?
+  - ar: وإنتِ؟
+    heTranslit: וּאִנְתִ?
+  - ar: كيفك؟
+    heTranslit: כִּיפַכּ?
+  answer: 1
 - kind: speak
   target:
     ar: وإنتَ؟ / وإنتِ؟

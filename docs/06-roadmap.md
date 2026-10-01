@@ -2,18 +2,17 @@
 
 | Phase | Scope | Exit criteria |
 |---|---|---|
-| **0 · Foundations** | Spikes S1–S4 (02 §9); monorepo scaffold; `packages/core` lesson engine + answer-match + FSRS with tests; validator + pack builder in CI; design tokens & core components; recruit 2 native reviewers + 2 voice talents | S1 passes; first lesson playable from YAML in a dev build |
-| **1 · Closed alpha (MVP)** | Onboarding, Learn path, Lesson Player (P0 exercise kinds), Lesson Complete, Practice (SRS review), streak + XP + daily goal, local-only storage (no accounts), stt-proxy, Section 0 + Section 1 (U01–U08) native-approved and recorded, Sentry, PostHog | 50 testers, D7 ≥ 30%, lesson crash-free ≥ 99.5%, ≥ 70% try speaking on day 1 |
-| **2 · Beta (TestFlight / Play closed testing)** | Section 2 content, Stories, achievements, push notifications, My Words, speaking coach, settings complete, accessibility audit, Hebrew store listings | 500 testers, D30 ≥ 12%, accessibility audit pass, store pre-review checklist (02 §7) green |
-| **3 · Public launch** | Section 3 content, legendary levels, privacy policy, App Store & Google Play release (free, no accounts, no purchases) | Store approval both platforms; rating ≥ 4.6 in first 1,000 reviews |
-| **4 · Growth** | Section 4–5, AI character conversations, backup export/import, professional tracks (health, education), English UI. Any business features need a new ADR (see ADR 0001) | — |
+| **0 · Foundations** | Spikes S3 (RTL rendering) and S4 (Arabic font); monorepo scaffold; `packages/core` lesson engine + answer matching + FSRS with tests; validator + JSON build in CI; design tokens & core components; recruit native reviewers + 2 voice talents | First lesson playable from YAML in a dev build |
+| **1 · v1 (ADR 0002)** | Onboarding, Learn list (all unlocked), Lesson Player with `enabledExerciseKinds`, record & compare speaking, Lesson Complete, Practice (SRS review), XP + streak + daily goal, local daily reminder, settings, Section 0 + Section 1 (U01–U08) recorded and bundled, Sentry. Offline, no backend | Crash-free ≥ 99.7% on internal testers, every lesson completable end-to-end in Maestro E2E, accessibility audit pass |
+| **2 · Store release** | Section 2 content, store listings (Hebrew), privacy policy, TestFlight / Play closed testing → App Store & Google Play | Store approval on both platforms |
+| **Later (each via its own ADR)** | STT scoring (after S1), `type_ar`/`listen_type` with an Arabic keyboard, achievements, stories, Rive characters, SRS inside lessons, transliteration fading, Section 3–5, AI conversations, backup export, English UI | — |
 
 ## Content production pipeline per unit (steady state)
 1. T2 writes unit spec from template → T1 spot-check.
 2. T2/T3 author lesson YAML → validator → T2 review.
 3. Native reviewer approves (target 2 units/week/reviewer).
 4. Voice recording session (batch 4 units), editing, loudness normalization (-16 LUFS), upload, manifest.
-5. Pack published to staging CDN → internal play-test → production.
+5. JSON rebuilt and bundled → internal play-test → EAS Update or store release.
 
 ## Team (minimum)
 1 mobile lead (RN), 1 full-stack (Supabase/infra/speech), 1 product designer (+ illustrator/Rive animator contract), 1 Arabic content lead (native, linguistics background), voice talents (contract), PM/founder. Models do first drafts of specs, content and boilerplate under the delegation protocol.

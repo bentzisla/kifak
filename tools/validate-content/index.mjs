@@ -236,6 +236,7 @@ function validateExercise(ctx, file, ex, where) {
   const { report } = ctx;
   if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
   if (!EXERCISE_KINDS.includes(ex.kind)) return report.error(file, where, `Unknown exercise kind "${ex.kind}"`);
+  if (ctx.enabledKinds && !ctx.enabledKinds.has(ex.kind)) report.error(file, where, `Exercise kind "${ex.kind}" is not enabled in course.yaml enabledExerciseKinds`);
   const needAnswerIdx = (opts) => {
     if (!Array.isArray(opts) || opts.length < 2) return report.error(file, where, `${ex.kind} needs options (at least 2)`);
     if (!Number.isInteger(ex.answer) || ex.answer < 0 || ex.answer >= opts.length) {
@@ -358,6 +359,17 @@ function validateCheckpoint(ctx, file, unit) {
 export function validate(contentDir) {
   const report = new Report();
   const ctx = { report, lexicon: new Map(), characters: new Map() };
+
+  // course.yaml: optional enabledExerciseKinds restricts which kinds the current release supports
+  const coursePath = path.join(contentDir, 'course.yaml');
+  if (fs.existsSync(coursePath)) {
+    try {
+      const course = loadYaml(coursePath);
+      if (course && Array.isArray(course.enabledExerciseKinds)) ctx.enabledKinds = new Set(course.enabledExerciseKinds);
+    } catch (e) {
+      report.error('course.yaml', '', `YAML parse error: ${e.message}`);
+    }
+  }
   const rel = (p) => path.relative(contentDir, p).split(path.sep).join('/');
   const lintFiles = []; // { file, data }
 

@@ -1,6 +1,6 @@
 # 05 · Content Schema & Pipeline
 
-Content is **data, not code**. It lives in `content/` as YAML, is validated by `tools/validate-content`, compiled into versioned JSON "packs", and shipped to the app via CDN (not inside the binary, so content updates need no store review).
+Content is **data, not code**. It lives in `content/` as YAML, is validated by `tools/validate-content`, compiled to JSON, and **bundled into the app** in v1 (updates ship via EAS Update or a store release). CDN packs with diff download are a later option (ADR 0002). `course.yaml` → `enabledExerciseKinds` lists the exercise kinds the current release supports; the validator rejects others.
 
 ## 1. Directory layout
 
@@ -116,8 +116,7 @@ Arabic input normalization before comparison: strip tashkeel & tatweel; unify أ
 ```
 author/LLM writes YAML ─▶ validate-content (schema + lint + pedagogy rules)
         ─▶ PR ─▶ model review ─▶ native review ─▶ merge
-        ─▶ CI: compile packs (content/{courseId}/{version}/unit-uXX.json + lexicon.json + manifest.json)
-        ─▶ upload to CDN (Supabase Storage / R2) ─▶ app fetches manifest on launch, diff-downloads
+        ─▶ CI: compile JSON (unit-uXX.json + lexicon.json + manifest.json) ─▶ bundled into the app build (v1)
 ```
 
 ### Validator rules (all must pass in CI)
