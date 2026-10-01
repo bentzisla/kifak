@@ -66,10 +66,14 @@ exercises:
       arVocalized: ماشي الحال
       heTranslit: מַאשִי אִלְחַאל
     he: הולך, סבבה
-- kind: listen_type
-  audio: c.sabah_elkheer
-  answers:
-  - صباح الخير
+- kind: listen_select
+  prompt: c.sabah_elkheer
+  options:
+  - ערב טוב
+  - בוקר טוב
+  - הולך, סבבה
+  - להתראות
+  answer: 1
 - kind: tile_build
   promptHe: ערב טוב
   answer: *id001
@@ -77,10 +81,14 @@ exercises:
   - صباح
   - النور
   - مرحبا
-- kind: listen_type
-  audio: c.masa_ennoor
-  answers:
-  - مسا النور
+- kind: listen_select
+  prompt: c.masa_ennoor
+  options:
+  - ערב אור (תשובה)
+  - בוקר טוב
+  - שלום, היי
+  - מה שלומך?
+  answer: 0
 - kind: tile_build
   promptHe: הולך, סבבה
   answer: *id002

@@ -142,6 +142,8 @@ Course (Levantine-PS for Hebrew speakers)
 | T0 | Section 4+ | ללא תעתיק (זמין בהגדרות) |
 המשתמש יכול לנעול מדרגה בהגדרות. מנוע ה-SRS מוריד מדרגה **לפריט** כשהוא "בשל" (stability > 21 יום).
 
+> **v1** ([ADR 0002](adr/0002-v1-reliability-first.md)): רק מתג גלובלי "תעתיק עברי on/off", עם ברירת מחדל לפי Section (on ב-Sections 0–2). ההורדה האוטומטית לפי פריט נדחתה לגרסה מאוחרת.
+
 ---
 
 ## 5. מסלול הלימוד (Scope & Sequence)

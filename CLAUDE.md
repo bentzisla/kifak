@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The repo is currently **spec + content stage**: design docs, curriculum, delegation templates, Unit 1 content and a content validator. The app code (Expo monorepo described in `docs/02-architecture.md` §2) does not exist yet.
+A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, Unit 1 content and a content validator. Scope changes now go through a new ADR in `docs/adr/`. The app code (Expo monorepo described in `docs/02-architecture.md` §2) does not exist yet.
 
 ## Commands
 
@@ -23,16 +23,18 @@ All §3 rules in `docs/05-content-schema.md` are errors, except the token-compos
 | `docs/00-vision.md` | Goals, non-negotiable pedagogical principles. Wins any conflict. |
 | `docs/04-curriculum.md` | **Linguistic constitution**: reference dialect (§2), MSA Guard (§3), Hebrew transliteration (§4), scope & sequence (§5), QA (§7). |
 | `docs/05-content-schema.md` | Content types (`ArText`, `LexiconItem`, `Lesson`, 15 `Exercise` kinds), answer matching, validator rules. The Zod schema/validator must mirror it. |
-| `docs/02-architecture.md` | Stack and 🔒 decisions (Expo/RN, SQLite+Drizzle local-first, Supabase, FSRS). Changing a 🔒 item needs an ADR in `docs/adr/`. |
-| `docs/01-product-spec.md`, `docs/03-design-system.md`, `docs/screens/` | Features (P0/P1/P2), gamification rules, UI. |
+| `docs/adr/` | Scope decisions that override older text anywhere: 0001 no business features, 0002 v1 reliability-first cuts. |
+| `docs/02-architecture.md` | Stack and 🔒 decisions (Expo/RN, SQLite+Drizzle local-only, FSRS, no backend in v1). Changing a 🔒 item needs an ADR in `docs/adr/`. |
+| `docs/01-product-spec.md`, `docs/03-design-system.md`, `docs/screens/` | Features (marked v1 / later), gamification rules, UI. |
 | `delegation/` | How work is split across model tiers + brief templates. |
 
 ## Architecture in brief
 
-- **Content is data**: YAML in `content/` → `tools/validate-content` → compiled to versioned JSON packs on a CDN → app diff-downloads. Content updates never need an app release.
+- **v1 is reliability-first** (`docs/adr/0002-v1-reliability-first.md`): offline app with **no backend**, content and audio bundled, lessons run exactly as authored, speaking is record & compare (no STT), minimal gamification (XP, streak, daily goal). Don't build anything that ADR lists as cut without a new ADR.
+- **Content is data**: YAML in `content/` → `tools/validate-content` → compiled to JSON bundled in the app. `content/course.yaml` → `enabledExerciseKinds` is the list of exercise kinds v1 supports (no `type_ar`/`listen_type`); the validator enforces it.
 - **`content/lexicon/` is the single registry of learnable items.** Lessons reference items by `ItemId` (`w.` word, `c.` chunk, `f.` frame, `g.` grammar). New Arabic in a lesson must exist in the lexicon and be introduced (`intro_card`) before it is tested.
 - **All learning logic lives in pure-TS `packages/core`** (lesson engine, answer matching, FSRS scheduling, XP/streak rules) so it is testable without a device; the Expo app is a rendering shell.
-- **Local-first**: SQLite holds packs, progress, SRS state and an event queue; Supabase sync is idempotent event batches. Speech goes through an Edge Function STT proxy, never vendor keys in the app.
+- **Local-only, no accounts**: SQLite on the device is the only store of user data (progress, SRS, streak/XP). There are no payments, sign-up, accounts, sync, hearts or usage limits (`docs/adr/0001-no-business-features.md`); don't add them without a new ADR. If a backend is added later it is stateless Edge Functions only; vendor keys never go in the app.
 
 ## Hard rules for any Arabic you write
 
