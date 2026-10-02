@@ -1,0 +1,129 @@
+id: u11.l1
+type: intro
+newItems:
+- w.sa3a
+- c.addesh_issa3a
+- f.issa3a_X
+- w.wahde
+- w.tnteen
+- c.u_nuss
+- c.u_rub3
+reviewItems:
+- w.talaate
+- w.arbaa
+- w.khamse
+- w.sitte
+- w.sabaa
+- w.tmaane
+- w.tisaa
+- w.ashra
+- w.hda3sh
+- w.tna3sh
+- w.nuss
+- w.addesh
+- g.number_noun
+exercises:
+- kind: intro_card
+  item: w.sa3a
+- kind: intro_card
+  item: c.addesh_issa3a
+- kind: intro_card
+  item: f.issa3a_X
+- kind: intro_card
+  item: w.wahde
+- kind: intro_card
+  item: w.tnteen
+- kind: intro_card
+  item: c.u_nuss
+- kind: intro_card
+  item: c.u_rub3
+- kind: tip_card
+  titleHe: לא "כּאם" — מה השעה
+  bodyHe: |-
+    לא אומרים {ar:كام} — זו מצרית.
+    שואלים כמו {ar:قدّيش} של המחיר:
+    - {ar:قدّيش الساعة؟} = מה השעה?
+    - {ar:الساعة ثلاثة} = שלוש
+    - {ar:وحدة} = אחת · {ar:ثنتين} = שתיים
+  examples:
+  - ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?
+  - ar: الساعة ثلاثة
+    heTranslit: אִסַּאעַה תַלַאתֶה
+  - ar: الساعة وحدة
+    heTranslit: אִסַּאעַה וַחְדֶה
+- kind: listen_select
+  prompt: w.sa3a
+  options:
+  - שעה
+  - יום
+  - קפה
+  - מים
+  answer: 0
+- kind: listen_select
+  prompt: w.wahde
+  options:
+  - שתיים
+  - שלוש
+  - אחת
+  - עשר
+  answer: 2
+- kind: listen_select
+  prompt:
+    ar: الساعة ثلاثة و نص
+    heTranslit: אִסַּאעַה תַלַאתֶה וּנֻצּ
+  options:
+  - שלוש ורבע
+  - שתיים וחצי
+  - חמש
+  - שלוש וחצי
+  answer: 3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ساعة
+      heTranslit: סַאעַה
+    he: שעה
+  - ar:
+      ar: وحدة
+      heTranslit: וַחְדֶה
+    he: אחת
+  - ar:
+      ar: ثنتين
+      heTranslit: תִנְתֵין
+    he: שתיים
+  - ar:
+      ar: و نص
+      heTranslit: וּנֻצּ
+    he: וחצי
+  - ar:
+      ar: و ربع
+      heTranslit: וּרֻבְּע
+    he: ורבע
+- kind: translate_select
+  promptHe: מה השעה?
+  options:
+  - ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?
+  - ar: الساعة وحدة
+    heTranslit: אִסַּאעַה וַחְדֶה
+  - ar: الساعة ثنتين
+    heTranslit: אִסַּאעַה תִנְתֵין
+  - ar: الساعة عشرة
+    heTranslit: אִסַּאעַה עַשְׁרַה
+  answer: 0
+  explainHe: לא {ar:كام} — זו מצרית. שואלים {ar:قدّيش الساعة؟}.
+- kind: tile_build
+  promptHe: השעה שלוש וחצי
+  answer:
+    ar: الساعة ثلاثة و نص
+    heTranslit: אִסַּאעַה תַלַאתֶה וּנֻצּ
+  distractors:
+  - وحدة
+  - ثنتين
+  - خمسة
+- kind: speak
+  promptHe: "שאלו בקול: מה השעה?"
+  target:
+    ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?

@@ -1,0 +1,374 @@
+id: u10.l5
+type: real_life
+newItems:
+- w.khalas
+- w.battikh
+reviewItems:
+- c.ahlen
+- c.tfaddal
+- c.shu_biddak
+- c.law_samaht
+- c.tamam
+- c.mish_ghali
+- w.ashra
+- w.shekel
+- w.ghali
+- c.la_shukran
+- c.yislamo
+- c.maa_issalame
+- w.hek
+- f.aateeni_X
+- w.keelo
+- c.nuss_keelo
+- w.bandora
+- w.khiyar
+- c.addesh_elkeelo
+- c.fi_arkhas
+- c.bikaffi
+- c.yalla
+- w.kees
+- w.habbe
+- w.labane
+- c.ta3al
+- c.istanna
+- w.hon
+- w.akka
+- w.ana
+- w.hallaq
+- w.biddo
+- w.kaman
+- w.laa
+- w.fi
+- w.endu
+- w.bas
+- w.ya
+- w.shu
+- w.hada
+- w.rakhees
+- w.soo
+exercises:
+- kind: intro_card
+  item: w.khalas
+- kind: intro_card
+  item: w.battikh
+- kind: tip_card
+  titleHe: חלאס, אבל עם ח'
+  bodyHe: |-
+    {ar:خلص} זה "חלאס" — זהו, נגמר.
+    בעברית אומרים עם ח; בערבית שומעים ח' ({ar:خ}).
+    - {ar:خلص، بكفّي} = זהו, מספיק
+  examples:
+  - ar: خلص، بكفّي
+    heTranslit: חַ'לַצ, בִּכַּפִּי
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: أهلين! تعال. شو بدّك؟ / أهلين! تعالي. شو بدِّك؟
+      heTranslit: אַהְלֵין! תַעַאל. שוּ בִּדַּכּ? / אַהְלֵין! תַעַאלִי. שוּ בִּדִּכּ?
+      byGender:
+        m:
+          ar: أهلين! تعال. شو بدّك؟
+          heTranslit: אַהְלֵין! תַעַאל. שוּ בִּדַּכּ?
+        f:
+          ar: أهلين! تعالي. شو بدِّك؟
+          heTranslit: אַהְלֵין! תַעַאלִי. שוּ בִּדִּכּ?
+  - speaker: user
+    userTask: tile_build
+    hintHe: בקשו מאבו סמיר קילו עגבניות בנימוס
+    text:
+      ar: أعطيني كيلو بندورة، لو سمحت. / أعطيني كيلو بندورة، لو سمحتِ.
+      heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה, לַו סַמַחְתּ. / אַעְטִינִי כִּילוֹ בַּנְדוֹרַה, לַו סַמַחְתִּי.
+      byGender:
+        m:
+          ar: أعطيني كيلو بندورة، لو سمحت.
+          heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה, לַו סַמַחְתּ.
+        f:
+          ar: أعطيني كيلو بندورة، لو سمحتِ.
+          heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה, לַו סַמַחְתִּי.
+    distractors:
+    - خيار
+    - تفاح
+    - لحم
+  - speaker: abu_samir
+    text:
+      ar: تفضّل. بدّك شي كمان؟ / تفضّلي. بدِّك شي كمان؟
+      heTranslit: תְפַצַּ'ל. בִּדַּכּ שִי כַּמַאן? / תְפַצַּ'לִי. בִּדִּכּ שִי כַּמַאן?
+      byGender:
+        m:
+          ar: تفضّل. بدّك شي كمان؟
+          heTranslit: תְפַצַּ'ל. בִּדַּכּ שִי כַּמַאן?
+        f:
+          ar: تفضّلي. بدِّك شي كمان؟
+          heTranslit: תְפַצַּ'לִי. בִּדִּכּ שִי כַּמַאן?
+  - speaker: user
+    userTask: speak
+    hintHe: בקשו חצי קילו מלפפונים ושאלו כמה הקילו
+    text:
+      ar: نص كيلو خيار. قدّيش الكيلو؟
+      heTranslit: נֻצּ כִּילוֹ חִ'יַאר. אַדֵּיש אִלְכִּילוֹ?
+  - speaker: abu_samir
+    text:
+      ar: الخيار عشرة شيكل.
+      heTranslit: אִלְחִ'יַאר עַשְׁרַה שֵיכֶּל.
+  - speaker: user
+    userTask: speak
+    hintHe: אמרו שזה יקר ושאלו אם יש יותר זול
+    text:
+      ar: غالي! في أرخص؟
+      heTranslit: ע'ַאלִי! פִי אַרְחַ'צ?
+  - speaker: abu_samir
+    text:
+      ar: لأ، مش غالي! يلّا، بكفّي هيك.
+      heTranslit: לַאא, מִש ע'ַאלִי! יַלַּא, בִּכַּפִּי הֵיכּ.
+  - speaker: user
+    userTask: tile_build
+    hintHe: הסכימו ובקשו גם שקית בנימוס
+    text:
+      ar: تمام. وكيس، لو سمحت. / تمام. وكيس، لو سمحتِ.
+      heTranslit: תַמַאם. וְכִּיס, לַו סַמַחְתּ. / תַמַאם. וְכִּיס, לַו סַמַחְתִּי.
+      byGender:
+        m:
+          ar: تمام. وكيس، لو سمحت.
+          heTranslit: תַמַאם. וְכִּיס, לַו סַמַחְתּ.
+        f:
+          ar: تمام. وكيس، لو سمحتِ.
+          heTranslit: תַמַאם. וְכִּיס, לַו סַמַחְתִּי.
+    distractors:
+    - حبّة
+    - بطّيخ
+    - رز
+  - speaker: abu_samir
+    text:
+      ar: تفضّل. استنّى — في لبنة كمان. بدّك؟ / تفضّلي. استنّي — في لبنة كمان. بدِّك؟
+      heTranslit: תְפַצַּ'ל. אִסְתַנַּא — פִי לַבַּנֶה כַּמַאן. בִּדַּכּ? / תְפַצַּ'לִי. אִסְתַנִּי — פִי לַבַּנֶה כַּמַאן. בִּדִּכּ?
+      byGender:
+        m:
+          ar: تفضّل. استنّى — في لبنة كمان. بدّك؟
+          heTranslit: תְפַצַּ'ל. אִסְתַנַּא — פִי לַבַּנֶה כַּמַאן. בִּדַּכּ?
+        f:
+          ar: تفضّلي. استنّي — في لبنة كمان. بدِّك؟
+          heTranslit: תְפַצַּ'לִי. אִסְתַנִּי — פִי לַבַּנֶה כַּמַאן. בִּדִּכּ?
+  - speaker: user
+    userTask: select
+    hintHe: סרבו בנימוס ללבנה, אמרו שזה מספיק והודו
+    text:
+      ar: لأ، شكرا. خلص، بكفّي. يسلمو!
+      heTranslit: לַאא, שֻכְּרַן. חַ'לַצ, בִּכַּפִּי. יִסְלַמוּ!
+    options:
+    - ar: لأ، شكرا. خلص، بكفّي. يسلمو!
+      heTranslit: לַאא, שֻכְּרַן. חַ'לַצ, בִּכַּפִּי. יִסְלַמוּ!
+    - ar: أعطيني كيلو لحم.
+      heTranslit: אַעְטִינִי כִּילוֹ לַחְם.
+    - ar: بدّي آكل هلّق.
+      heTranslit: בִּדִּי אַאכוֹל הַלַּא.
+    - ar: وين الحمّام؟
+      heTranslit: וֵין אִלְחַמַּאם?
+    answer: 0
+  - speaker: abu_samir
+    text:
+      ar: يسلمو. مع السلامة!
+      heTranslit: יִסְלַמוּ. מַע אִסַּלַאמֶה!
+  - speaker: user
+    userTask: speak
+    hintHe: היפרדו מאבו סמיר
+    text:
+      ar: مع السلامة!
+      heTranslit: מַע אִסַּלַאמֶה!
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: هاد دكّان أبو سمير في عكا. أنا هون هلّق.
+      heTranslit: הַאד דֻכַּאן אַבּוּ סַמִיר פִי עַכַּא. אַנַא הוֹן הַלַּא.
+  - speaker: samira
+    text:
+      ar: كريم هون كمان. بدّو بندورة.
+      heTranslit: כַּרִים הוֹן כַּמַאן. בִּדּוֹ בַּנְדוֹרַה.
+  - speaker: samira
+    text:
+      ar: "كريم: أعطيني كيلو بندورة. قدّيش الكيلو؟"
+      heTranslit: "כַּרִים: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה. אַדֵּיש אִלְכִּילוֹ?"
+  - speaker: samira
+    text:
+      ar: "أبو سمير: عشرة شيكل."
+      heTranslit: "אַבּוּ סַמִיר: עַשְׁרַה שֵיכֶּל."
+  - speaker: samira
+    text:
+      ar: "كريم: غالي! في أرخص؟"
+      heTranslit: "כַּרִים: ע'ַאלִי! פִי אַרְחַ'צ?"
+  - speaker: samira
+    text:
+      ar: "أبو سمير: هاد رخيص يا كريم! يلّا، بكفّي."
+      heTranslit: "אַבּוּ סַמִיר: הַאד רְח'ִיץ יַא כַּרִים! יַלַּא, בִּכַּפִּי."
+  - speaker: samira
+    text:
+      ar: "كريم: لأ. أعطيني نص كيلو. مش كيلو!"
+      heTranslit: "כַּרִים: לַאא. אַעְטִינִי נֻצּ כִּילוֹ. מִש כִּילוֹ!"
+  - speaker: samira
+    text:
+      ar: "أبو سمير: تمام. بدّك خيار؟"
+      heTranslit: "אַבּוּ סַמִיר: תַמַאם. בִּדַּכּ חִ'יַאר?"
+  - speaker: samira
+    text:
+      ar: "كريم: أعطيني حبّة خيار. حبّة، مش كيلو!"
+      heTranslit: "כַּרִים: אַעְטִינִי חַבֵּה חִ'יַאר. חַבֵּה, מִש כִּילוֹ!"
+  - speaker: samira
+    text:
+      ar: "كريم: قدّيش البطّيخ؟ غالي! في أرخص؟"
+      heTranslit: "כַּרִים: אַדֵּיש אִלְבַּטִּיח'? ע'ַאלִי! פִי אַרְחַ'צ?"
+  - speaker: samira
+    text:
+      ar: "أبو سمير: يا كريم، استنّى! بكفّي هيك. هاد مش غالي."
+      heTranslit: "אַבּוּ סַמִיר: יַא כַּרִים, אִסְתַנַּא! בִּכַּפִּי הֵיכּ. הַאד מִש ע'ַאלִי."
+  - speaker: samira
+    text:
+      ar: "كريم: وكيس كمان، لو سمحت."
+      heTranslit: "כַּרִים: וְכִּיס כַּמַאן, לַו סַמַחְתּ."
+  - speaker: samira
+    text:
+      ar: "أبو سمير: تعال، تفضّل. يلّا، خلص."
+      heTranslit: "אַבּוּ סַמִיר: תַעַאל, תְפַצַּ'ל. יַלַּא, חַ'לַצ."
+  - speaker: samira
+    text:
+      ar: كريم عنده عشرة شيكل بس. يسلمو!
+      heTranslit: כַּרִים עִנְדוֹ עַשְׁרַה שֵיכֶּל בַּס. יִסְלַמוּ!
+- kind: translate_select
+  promptHe: מה כרים מבקש בהתחלה?
+  options:
+  - ar: أعطيني كيلو بندورة
+    heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה
+  - ar: أعطيني كيلو لحم
+    heTranslit: אַעְטִינִי כִּילוֹ לַחְם
+  - ar: أعطيني كيس
+    heTranslit: אַעְטִינִי כִּיס
+  - ar: أعطيني حبّة بطّيخ
+    heTranslit: אַעְטִינִי חַבֵּה בַּטִּיח'
+  answer: 0
+- kind: translate_select
+  promptHe: מה כרים לוקח במקום קילו עגבניות?
+  options:
+  - ar: كيلو خيار
+    heTranslit: כִּילוֹ חִ'יַאר
+  - ar: نص كيلو
+    heTranslit: נֻצּ כִּילוֹ
+  - ar: كيلو تفاح
+    heTranslit: כִּילוֹ תֻפַּאח
+  - ar: حبّة ليمون
+    heTranslit: חַבֵּה לֵימוּן
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "كريم: غالي! في أرخص؟"
+    heTranslit: "כַּרִים: ע'ַאלִי! פִי אַרְחַ'צ?"
+  options:
+  - כרים אומר שהאוכל טעים
+  - כרים מבקש מים
+  - כרים אומר שזה יקר ושואל אם יש יותר זול
+  - כרים מבקש את החשבון
+  answer: 2
+- kind: tile_build_he
+  prompt:
+    ar: "كريم: أعطيني حبّة خيار. حبّة، مش كيلو!"
+    heTranslit: "כַּרִים: אַעְטִינִי חַבֵּה חִ'יַאר. חַבֵּה, מִש כִּילוֹ!"
+  answerHe: תן לי מלפפון אחד. יחידה, לא קילו
+  distractorsHe:
+  - קילו
+  - עגבניות
+  - שקית
+- kind: translate_select
+  promptHe: כמה כסף יש לכרים בסוף?
+  options:
+  - ar: مية شيكل
+    heTranslit: מִיֶּה שֵיכֶּל
+  - ar: خمسة شيكل
+    heTranslit: ח'ַמְסֶה שֵיכֶּל
+  - ar: عشرة شيكل
+    heTranslit: עַשְׁרַה שֵיכֶּל
+  - ar: عشرين شيكل
+    heTranslit: עִשְׁרִין שֵיכֶּל
+  answer: 2
+- kind: speak_respond
+  questionAudio:
+    ar: شو بدّو كريم؟
+    heTranslit: שוּ בִּדּוֹ כַּרִים?
+  promptHe: ספרו בקצרה מה כרים רוצה במכולת, ומה הוא אומר על המחיר.
+  expected:
+  - ar: كريم بدّو بندورة. غالي! في أرخص.
+    heTranslit: כַּרִים בִּדּוֹ בַּנְדוֹרַה. ע'ַאלִי! פִי אַרְחַ'צ.
+  - ar: أعطيني نص كيلو. مش كيلو.
+    heTranslit: אַעְטִינִי נֻצּ כִּילוֹ. מִש כִּילוֹ.
+  - ar: كريم بدّو حبّة خيار وكيس. عنده عشرة شيكل.
+    heTranslit: כַּרִים בִּדּוֹ חַבֵּה חִ'יַאר וְכִּיס. עִנְדוֹ עַשְׁרַה שֵיכֶּל.
+- kind: tile_build
+  promptHe: זהו, מספיק
+  answer:
+    ar: خلص، بكفّي.
+    heTranslit: חַ'לַצ, בִּכַּפִּי.
+  distractors:
+  - بطّيخ
+  - تفاح
+  - موز
+- kind: tile_build
+  promptHe: האבטיח יקר. יש יותר זול?
+  answer:
+    ar: البطّيخ غالي. في أرخص؟
+    heTranslit: אִלְבַּטִּיח' ע'ַאלִי. פִי אַרְחַ'צ?
+  distractors:
+  - تفاح
+  - موز
+  - خيار
+- kind: what_would_you_say
+  situationHe: סיימתם לקנות במכולת. אמרו שזהו, שמספיק.
+  options:
+  - ar: خلص، بكفّي.
+    heTranslit: חַ'לַצ, בִּכַּפִּי.
+  - ar: أعطيني كيلو لحم.
+    heTranslit: אַעְטִינִי כִּילוֹ לַחְם.
+  - ar: في أرخص؟
+    heTranslit: פִי אַרְחַ'צ?
+  - ar: تعال هون. / تعالي هون.
+    heTranslit: תַעַאל הוֹן. / תַעַאלִי הוֹן.
+    byGender:
+      m:
+        ar: تعال هون.
+        heTranslit: תַעַאל הוֹן.
+      f:
+        ar: تعالي هون.
+        heTranslit: תַעַאלִי הוֹן.
+  answer: 0
+- kind: speak
+  promptHe: "אמרו בקול: זהו. תודה"
+  target:
+    ar: خلص. يسلمو.
+    heTranslit: חַ'לַצ. יִסְלַמוּ.
+- kind: listen_select
+  prompt: w.battikh
+  options:
+  - תפוחים
+  - בננות
+  - אבטיח
+  - גזר
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: خلص
+      heTranslit: חַ'לַצ
+    he: חלאס, זהו
+  - ar:
+      ar: بطّيخ
+      heTranslit: בַּטִּיח'
+    he: אבטיח
+  - ar:
+      ar: بكفّي
+      heTranslit: בִּכַּפִּי
+    he: מספיק
+  - ar:
+      ar: يلّا
+      heTranslit: יַלַּא
+    he: יאללה
+  - ar:
+      ar: كيس
+      heTranslit: כִּיס
+    he: שקית

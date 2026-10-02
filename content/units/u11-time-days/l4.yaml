@@ -1,0 +1,132 @@
+id: u11.l4
+type: grammar
+newItems:
+- w.eljum3a
+- w.elsabt
+- w.yomeen
+- w.sa3teen
+- g.clock
+- c.rah_aji
+- f.rah_aji_X
+reviewItems:
+- f.biddi_X
+- c.tamam
+- w.biddo
+- w.elyom
+- w.bukra
+- w.issobh
+- f.issa3a_X
+- w.wahde
+- w.tnteen
+- w.talaate
+- w.elhad
+- w.elkhamis
+- c.yalla
+exercises:
+- kind: intro_card
+  item: w.eljum3a
+- kind: intro_card
+  item: w.elsabt
+- kind: intro_card
+  item: w.yomeen
+- kind: intro_card
+  item: w.sa3teen
+- kind: intro_card
+  item: g.clock
+- kind: intro_card
+  item: c.rah_aji
+- kind: intro_card
+  item: f.rah_aji_X
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: יומיים, שעתיים
+  bodyHe: |-
+    בעברית: יומיים, שעתיים — זוגי רק לזמן ולמידות.
+    אותו דבר:
+    - {ar:يومين} = יומיים
+    - {ar:ساعتين} = שעתיים
+    {ar:رح أجي} = אני אבוא. צ'אנק שלם, בלי לפרק.
+  examples:
+  - ar: يومين
+    heTranslit: יוֹמֵין
+  - ar: ساعتين
+    heTranslit: סַאעְתֵין
+  - ar: رح أجي بكرا
+    heTranslit: רַח אַגִ'י בֻּכְּרַא
+- kind: fill_gap
+  explainHe: לשעה אחת אומרים {ar:وحدة}, לא {ar:واحد} של הספירה.
+  sentence:
+    ar: الساعة وحدة
+    heTranslit: אִסַּאעַה וַחְדֶה
+  gapIndex: 1
+  options:
+  - وحدة
+  - ثنتين
+  - واحد
+  answer: 0
+- kind: fill_gap
+  explainHe: לשעה שתיים אומרים {ar:ثنتين}, לא {ar:اثنين} של הספירה.
+  sentence:
+    ar: الساعة ثنتين
+    heTranslit: אִסַּאעַה תִנְתֵין
+  gapIndex: 1
+  options:
+  - ثنتين
+  - وحدة
+  - اثنين
+  answer: 0
+- kind: tile_build
+  promptHe: אני אבוא מחר
+  answer:
+    ar: رح أجي بكرا
+    heTranslit: רַח אַגִ'י בֻּכְּרַא
+  distractors:
+  - مبارح
+  - اليوم
+  - ساعتين
+- kind: tile_build
+  promptHe: אני אבוא ביום שישי
+  answer:
+    ar: رح أجي يوم الجمعة
+    heTranslit: רַח אַגִ'י יוֹם אִלְג'ֻמְעַה
+  distractors:
+  - السبت
+  - الحد
+  - مبارح
+- kind: tile_build
+  promptHe: שעתיים? לא, בשלוש
+  answer:
+    ar: ساعتين؟ لأ، الساعة ثلاثة
+    heTranslit: סַאעְתֵין? לַאא, אִסַּאעַה תַלַאתֶה
+  distractors:
+  - يومين
+  - وحدة
+  - الجمعة
+- kind: speak
+  promptHe: "אמרו בקול: אני אבוא בשלוש"
+  target:
+    ar: رح أجي الساعة ثلاثة
+    heTranslit: רַח אַגִ'י אִסַּאעַה תַלַאתֶה
+- kind: translate_select
+  promptHe: מחר שבת
+  options:
+  - ar: بكرا السبت
+    heTranslit: בֻּכְּרַא אִסַּבְּת
+  - ar: اليوم الجمعة
+    heTranslit: אִלְיוֹם אִלְג'ֻמְעַה
+  - ar: مبارح الخميس
+    heTranslit: מְבַּארֵח אִלְח'ַמִיס
+  - ar: يوم الحد
+    heTranslit: יוֹם אִלְחַדּ
+  answer: 0
+- kind: type_ar
+  promptHe: אני אבוא
+  answers:
+  - رح أجي
+- kind: type_translit
+  prompt:
+    ar: الجمعة
+    heTranslit: אִלְג'ֻמְעַה
+  answers:
+  - אלג'ומעה
+  - אִלְג'ֻמְעַה

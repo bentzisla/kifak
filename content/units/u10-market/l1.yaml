@@ -1,0 +1,126 @@
+id: u10.l1
+type: intro
+newItems:
+- f.aateeni_X
+- c.aateeni
+- w.keelo
+- c.nuss_keelo
+- w.dukkan
+- w.bandora
+- w.khiyar
+reviewItems:
+- w.khubz
+- w.jibne
+- w.lahm
+- w.ruzz
+- w.bayd
+- c.law_samaht
+- f.biddi_X
+- w.ahwe
+- w.shay
+exercises:
+- kind: intro_card
+  item: f.aateeni_X
+- kind: intro_card
+  item: c.aateeni
+- kind: intro_card
+  item: w.keelo
+- kind: intro_card
+  item: c.nuss_keelo
+- kind: intro_card
+  item: w.dukkan
+- kind: intro_card
+  item: w.bandora
+- kind: intro_card
+  item: w.khiyar
+- kind: tip_card
+  titleHe: ציווי כמו בעברית
+  bodyHe: |-
+    בעברית אומרים תן, בוא, חכה — מילה קצרה.
+    גם בערבית: ציווי קצר, לא משפט ארוך.
+    - {ar:أعطيني} = תן/תני לי
+    - אחר כך שמים מה שרוצים: {ar:أعطيني خبز}
+  examples:
+  - ar: أعطيني
+    heTranslit: אַעְטִינִי
+  - ar: أعطيني خبز
+    heTranslit: אַעְטִינִי ח'ֻבְּז
+- kind: listen_select
+  prompt: w.keelo
+  options:
+  - לחם
+  - קילו
+  - עגבנייה
+  - מלפפון
+  answer: 1
+- kind: listen_select
+  prompt: w.bandora
+  options:
+  - מלפפון
+  - קילו
+  - עגבנייה
+  - חנות
+  answer: 2
+- kind: listen_select
+  prompt: w.khiyar
+  options:
+  - לחם
+  - גבינה
+  - מלפפון
+  - קפה
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أعطيني
+      heTranslit: אַעְטִינִי
+    he: תן/תני לי
+  - ar:
+      ar: كيلو
+      heTranslit: כִּילוֹ
+    he: קילו
+  - ar:
+      ar: بندورة
+      heTranslit: בַּנְדוֹרַה
+    he: עגבנייה
+  - ar:
+      ar: خيار
+      heTranslit: חִ'יַאר
+    he: מלפפון
+  - ar:
+      ar: دكّان
+      heTranslit: דֻכַּאן
+    he: מכולת
+- kind: translate_select
+  promptHe: "{תן|תני} לי לחם, בבקשה"
+  options:
+  - ar: أعطيني خبز، لو سمحت. / أعطيني خبز، لو سمحتِ.
+    heTranslit: אַעְטִינִי ח'ֻבְּז, לַו סַמַחְתּ. / אַעְטִינִי ח'ֻבְּז, לַו סַמַחְתִּי.
+    byGender:
+      m:
+        ar: أعطيني خبز، لو سمحت.
+        heTranslit: אַעְטִינִי ח'ֻבְּז, לַו סַמַחְתּ.
+      f:
+        ar: أعطيني خبز، لو سمحتِ.
+        heTranslit: אַעְטִינִי ח'ֻבְּז, לַו סַמַחְתִּי.
+  - ar: أعطيني كيلو بندورة.
+    heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה.
+  - ar: بدّي خبز.
+    heTranslit: בִּדִּי ח'ֻבְּז.
+  - ar: نص كيلو خيار.
+    heTranslit: נֻצּ כִּילוֹ חִ'יַאר.
+  answer: 0
+- kind: tile_build
+  promptHe: "{תן|תני} לי קילו עגבניות"
+  answer:
+    ar: أعطيني كيلو بندورة.
+    heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה.
+  distractors:
+  - خيار
+  - خبز
+  - لحم
+- kind: speak
+  promptHe: "אמרו בקול: {תן|תני} לי לחם"
+  target:
+    ar: أعطيني خبز.
+    heTranslit: אַעְטִינִי ח'ֻבְּז.

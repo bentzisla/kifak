@@ -1,0 +1,138 @@
+id: u10.l3
+type: listening
+newItems:
+- w.arkhas
+- c.fi_arkhas
+- c.bikaffi
+- c.yalla
+- w.tuffah
+- w.moz
+- w.jazar
+reviewItems:
+- f.aateeni_X
+- w.keelo
+- c.nuss_keelo
+- c.addesh_elkeelo
+- w.bandora
+- w.ghali
+- w.rakhees
+- c.mish_ghali
+- w.ashra
+- w.shekel
+- w.hada
+- f.biddi_X
+- w.hek
+exercises:
+- kind: intro_card
+  item: w.arkhas
+- kind: intro_card
+  item: c.fi_arkhas
+- kind: intro_card
+  item: c.bikaffi
+- kind: intro_card
+  item: c.yalla
+- kind: intro_card
+  item: w.tuffah
+- kind: intro_card
+  item: w.moz
+- kind: intro_card
+  item: w.jazar
+- kind: tip_card
+  titleHe: יאללה שכבר יודעים
+  bodyHe: |-
+    {ar:يلّا} זה יאללה — המילה שכבר אומרים בעברית.
+    בחנות: "קדימה, די".
+    - {ar:يلّا، بكفّي} = יאללה, מספיק
+    - {ar:في أرخص؟} = יש יותר זול?
+  examples:
+  - ar: يلّا، بكفّي
+    heTranslit: יַלַּא, בִּכַּפִּי
+  - ar: في أرخص؟
+    heTranslit: פִי אַרְחַ'צ?
+- kind: listen_select
+  prompt: c.fi_arkhas
+  options:
+  - יש יותר זול?
+  - מספיק
+  - יאללה
+  - כמה הקילו?
+  answer: 0
+- kind: listen_select
+  prompt: c.bikaffi
+  options:
+  - יקר
+  - זול
+  - מספיק
+  - יאללה
+  answer: 2
+- kind: tile_build
+  promptHe: יאללה, מספיק
+  answer:
+    ar: يلّا، بكفّي.
+    heTranslit: יַלַּא, בִּכַּפִּי.
+  distractors:
+  - تفاح
+  - موز
+  - جزر
+- kind: tile_build
+  promptHe: מספיק ככה
+  answer:
+    ar: بكفّي هيك.
+    heTranslit: בִּכַּפִּי הֵיכּ.
+  distractors:
+  - تفاح
+  - موز
+  - أرخص
+- kind: tile_build
+  promptHe: זה יקר. יש יותר זול?
+  answer:
+    ar: هاد غالي. في أرخص؟
+    heTranslit: הַאד ע'ַאלִי. פִי אַרְחַ'צ?
+  distractors:
+  - تفاح
+  - موز
+  - بندورة
+- kind: listen_type
+  audio: c.fi_arkhas
+  answers:
+  - في أرخص؟
+  - في أرخص
+- kind: speak
+  promptHe: "אמרו בקול: יש יותר זול?"
+  target:
+    ar: في أرخص؟
+    heTranslit: פִי אַרְחַ'צ?
+- kind: speak_respond
+  questionAudio:
+    ar: الخيار عشرة شيكل.
+    heTranslit: אִלְחִ'יַאר עַשְׁרַה שֵיכֶּל.
+  promptHe: שמעתם מחיר. אמרו שזה יקר ושאלו אם יש יותר זול.
+  expected:
+  - ar: غالي! في أرخص؟
+    heTranslit: ע'ַאלִי! פִי אַרְחַ'צ?
+  - ar: في أرخص؟
+    heTranslit: פִי אַרְחַ'צ?
+  - ar: هاد غالي. في أرخص؟
+    heTranslit: הַאד ע'ַאלִי. פִי אַרְחַ'צ?
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بكفّي
+      heTranslit: בִּכַּפִּי
+    he: מספיק
+  - ar:
+      ar: يلّا
+      heTranslit: יַלַּא
+    he: יאללה
+  - ar:
+      ar: تفاح
+      heTranslit: תֻפַּאח
+    he: תפוחים
+  - ar:
+      ar: موز
+      heTranslit: מוֹז
+    he: בננות
+  - ar:
+      ar: جزر
+      heTranslit: ג'ַזַר
+    he: גזר

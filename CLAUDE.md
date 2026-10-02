@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, content validator, and ADRs. Scope changes go through a new ADR in `docs/adr/`. The pnpm monorepo from `docs/02-architecture.md` §2 is in place; the Expo app (`apps/mobile`) plays **Units 1–9** with checkpoints, practice reviews, profile/settings, tip cards / explainHe (ADR 0005), a level map, and the full syllabus to C2 in `docs/07-syllabus.md` (ADR 0006, proposed). Lexicon items remain `reviewStatus: draft` until a human native reviewer approves them.
+A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, content validator, and ADRs. Scope changes go through a new ADR in `docs/adr/`. The pnpm monorepo from `docs/02-architecture.md` §2 is in place; the Expo app (`apps/mobile`) plays **Units 1–11** with checkpoints, practice reviews, profile/settings, tip cards / explainHe (ADR 0005), a level map, and the full syllabus to C2 in `docs/07-syllabus.md` (ADR 0006). Lexicon items remain `reviewStatus: draft` until a human native reviewer approves them.
 
 ## Commands
 
@@ -15,6 +15,8 @@ pnpm validate-content        # content rules (exit 0 ok, 1 errors); add --json v
 pnpm build-content           # YAML -> generated/content/course.json (Zod-validated; core tests and the app read it)
 pnpm --filter @app/core exec vitest run src/engine   # one area of core
 cd apps/mobile && npx expo start                     # run the app (Expo Go / dev build / web)
+# phone install: only the connected device ABI (usually arm64-v8a), never all four
+#   cd apps/mobile/android && gradlew installRelease -PreactNativeArchitectures=arm64-v8a
 pnpm --filter @app/mobile export:web && pnpm --filter @app/mobile e2e:web   # plays every unit + checkpoint in Chromium for m and f (CHROMIUM_PATH to override)
 ```
 Add Expo packages with `npx expo install <pkg>` (set `EXPO_OFFLINE=1` if the Expo API is unreachable). The workspace uses `node-linker=hoisted` (.npmrc) for React Native.

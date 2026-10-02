@@ -33,10 +33,13 @@ const CASES: Array<[string, string]> = [
   ['פִי ___ · עִנְד + כינוי', 'فِي، عِنْد'], // unvocalised editor note dropped
   ['כִּיפִכּ? (לאישה)', 'كِيفِك؟'], // parenthesised hint dropped
   ['אַהְלַן וּסַהְלַן! כִּיפַכּ / כִּיפִכּ?', 'أَهْلَن وَسَهْلَن! كِيفَك؟'], // first alternative, tail punctuation kept
-  ['שְוַיּ', 'شِوَي'],
+  ['שְוַיּ', 'شِوَيّ'], // final dagesh on י is a geminate (shwayy)
   ['תִּלִפוֹן', 'تِلِفُون'],
   ['תְשַׁרַּפְנַא', 'تِشَرَّفْنَا'],
   ['שַאחֶן', 'شَاحِن'], // charger: bare final ن (Azure truncates شَاحِنْ)
+  ['נֻצּ', 'نُصّ'], // geminate ṣ; bare نُص is read with tanwīn ("nussan")
+  ['אִטְנַעְש', 'اِطْنَعْش'], // wasl alif, not إِ — else Levantine TTS adds b- ("bitnaʿsh")
+  ['רֻזּ', 'رُزّ'],
 ];
 
 describe('phoneticArabicFromTranslit: real content', () => {

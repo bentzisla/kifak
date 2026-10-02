@@ -70,8 +70,10 @@ sections:
     dir: u09-food-drink
   - id: u10
     titleHe: במכולת ובשוק
+    dir: u10-market
   - id: u11
     titleHe: זמן וימים
+    dir: u11-time-days
   - id: u12
     titleHe: מה אתה עושה?
   - id: u13

@@ -37,7 +37,8 @@
  *       often truncate a final sukun coda (e.g. شَاحِنْ → "shaah"); a bare ن/ك/م… is pronounced in full.
  *   Dagesh = gemination -> shadda ّ (letter, shadda, vowel). §4 says dagesh on בּ/כּ/פּ marks distinction AND doubling,
  *   but the content writes every b/k with a dagesh (plain ב would be v), so on ב כ פ the dagesh is NOT read as doubling.
- *   On ת the dagesh doubles only after a short vowel mid-word. A dagesh on a word-final consonant (אַהּ, סַמַחְתּ) is a mapiq, not doubling.
+ *   On ת the dagesh doubles only after a short vowel mid-word. Word-final dagesh on ה or ת (אַהּ, סַמַחְתּ) is a mapiq,
+ *   not doubling; on any other letter it is a real geminate (נֻצּ → نُصّ, רֻזּ → رُزّ, שְוַיּ → شِوَيّ).
  *
  * Endings
  *   final -ֶה / -ֵה -> ِه, final -ַה -> َه (the ה is a real written ه, NEVER ة: MSA TTS would read ة as -at / -a).
@@ -174,11 +175,12 @@ function convertWord(word: string): string {
     let vowel: Vowel | undefined = c.vowel;
     if (!vowel && next && nextRole!.kind === 'mater' && nextRole!.ar === 'و' && !c.sheva) vowel = 'u';
 
-    // gemination (see header: dagesh on ב כ פ is not doubling; ת only after a short vowel; never word-initial/final)
+    // gemination (see header: dagesh on ב כ פ is not doubling; ת only after a short vowel mid-word;
+    // word-final ה/ת dagesh is mapiq; other word-final dagesh is a real geminate)
     let gem = merged;
-    if (c.dagesh && i > 0 && !isFinal) {
-      if (c.ch === 'ב' || c.ch === 'כ' || c.ch === 'פ') gem = gem || false;
-      else if (c.ch === 'ת') gem = gem || (!!prev && prevRole!.kind === 'cons' && !!prev.vowel);
+    if (c.dagesh && i > 0) {
+      if (c.ch === 'ב' || c.ch === 'כ' || c.ch === 'פ' || c.ch === 'ה') gem = gem || false;
+      else if (c.ch === 'ת') gem = !isFinal && (!!prev && prevRole!.kind === 'cons' && !!prev.vowel);
       else gem = true;
     }
 
@@ -234,5 +236,17 @@ export function phoneticArabicFromTranslit(heTranslit: string): string {
     // anything else (quotes, dashes, stray ASCII) is dropped
   }
   flush();
-  return out.replace(/\s+([؟،؛!.])/g, '$1').replace(/\s+/g, ' ').trim();
+  return dialectSafeTts(out.replace(/\s+([؟،؛!.])/g, '$1').replace(/\s+/g, ' ').trim());
+}
+
+/**
+ * Azure neural + device Arabic voices still parse a few dialect spellings as MSA/verbs:
+ *   نُص  → tanwīn "nussan";  إِطْنَعْش → Levantine b-imperfect "bitnaʿsh".
+ * Whole-word respell only; the learner-facing heTranslit is unchanged.
+ */
+function dialectSafeTts(s: string): string {
+  if (!s) return s;
+  return s
+    .replace(/(^|[^\u0600-\u06FF])نُص(?=$|[^\u0600-\u06FF])/g, '$1نُصّ')
+    .replace(/(^|[^\u0600-\u06FF])إِطْنَعْشْ?(?=$|[^\u0600-\u06FF])/g, '$1اِطْنَعْش');
 }

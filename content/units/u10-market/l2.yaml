@@ -1,0 +1,149 @@
+id: u10.l2
+type: frame
+newItems:
+- f.keelo_X
+- w.habbe
+- w.kees
+- w.batata
+- w.lemoon
+- w.zeitun
+- c.addesh_elkeelo
+reviewItems:
+- f.aateeni_X
+- c.aateeni
+- w.keelo
+- c.nuss_keelo
+- w.bandora
+- w.khiyar
+- w.dukkan
+- w.addesh
+- w.shekel
+- w.nuss
+- w.khubz
+- w.basal
+- c.law_samaht
+exercises:
+- kind: intro_card
+  item: f.keelo_X
+- kind: intro_card
+  item: w.habbe
+- kind: intro_card
+  item: w.kees
+- kind: intro_card
+  item: w.batata
+- kind: intro_card
+  item: w.lemoon
+- kind: intro_card
+  item: w.zeitun
+- kind: intro_card
+  item: c.addesh_elkeelo
+- kind: tip_card
+  titleHe: ⚠ כיס? לא!
+  bodyHe: |-
+    {ar:كيس} נשמע כמו "כיס", אבל זו שקית.
+    - {ar:كيس} = שקית
+    - {ar:كيلو} = קילו (כמו בעברית)
+    - {ar:ليمون} = לימון
+    - {ar:زيتون} = זיתים
+  examples:
+  - ar: كيس
+    heTranslit: כִּיס
+  - ar: كيلو
+    heTranslit: כִּילוֹ
+- kind: tile_build
+  promptHe: קילו עגבניות
+  answer:
+    ar: كيلو بندورة.
+    heTranslit: כִּילוֹ בַּנְדוֹרַה.
+  distractors:
+  - خيار
+  - بطاطا
+  - ليمون
+- kind: tile_build
+  promptHe: חצי קילו מלפפונים
+  answer:
+    ar: نص كيلو خيار.
+    heTranslit: נֻצּ כִּילוֹ חִ'יַאר.
+  distractors:
+  - بندورة
+  - بطاطا
+  - كيس
+- kind: tile_build
+  promptHe: קילו תפוחי אדמה
+  answer:
+    ar: كيلو بطاطا.
+    heTranslit: כִּילוֹ בַּטַאטַא.
+  distractors:
+  - بندورة
+  - خيار
+  - زيتون
+- kind: tile_build
+  promptHe: "{תן|תני} לי לימון אחד"
+  answer:
+    ar: أعطيني حبّة ليمون.
+    heTranslit: אַעְטִינִי חַבֵּה לֵימוּן.
+  distractors:
+  - خيار
+  - كيس
+  - بندورة
+- kind: listen_select
+  prompt: c.addesh_elkeelo
+  options:
+  - כמה הקילו?
+  - תן לי קילו
+  - חצי קילו
+  - יש לחם?
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: حبّة
+      heTranslit: חַבֵּה
+    he: יחידה
+  - ar:
+      ar: كيس
+      heTranslit: כִּיס
+    he: שקית
+  - ar:
+      ar: بطاطا
+      heTranslit: בַּטַאטַא
+    he: תפוחי אדמה
+  - ar:
+      ar: ليمون
+      heTranslit: לֵימוּן
+    he: לימון
+  - ar:
+      ar: زيتون
+      heTranslit: זֵיתוּן
+    he: זיתים
+- kind: speak
+  promptHe: "שאלו את המוכר: כמה הקילו?"
+  target:
+    ar: قدّيش الكيلو؟
+    heTranslit: אַדֵּיש אִלְכִּילוֹ?
+- kind: type_translit
+  prompt:
+    ar: كيلو
+    heTranslit: כִּילוֹ
+  answers:
+  - כילו
+  - כִּילוֹ
+- kind: what_would_you_say
+  situationHe: אתם בשוק ורוצים לדעת את מחיר הקילו. שאלו את המוכר.
+  options:
+  - ar: قدّيش الكيلو؟
+    heTranslit: אַדֵּיש אִלְכִּילוֹ?
+  - ar: أعطيني كيلو بندورة.
+    heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה.
+  - ar: أعطيني كيس، لو سمحت. / أعطيني كيس، لو سمحتِ.
+    heTranslit: אַעְטִינִי כִּיס, לַו סַמַחְתּ. / אַעְטִינִי כִּיס, לַו סַמַחְתִּי.
+    byGender:
+      m:
+        ar: أعطيني كيس، لو سمحت.
+        heTranslit: אַעְטִינִי כִּיס, לַו סַמַחְתּ.
+      f:
+        ar: أعطيني كيس، لو سمحتِ.
+        heTranslit: אַעְטִינִי כִּיס, לַו סַמַחְתִּי.
+  - ar: كيلو بطاطا.
+    heTranslit: כִּילוֹ בַּטַאטַא.
+  answer: 0

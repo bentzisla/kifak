@@ -1,0 +1,135 @@
+id: u10.l4
+type: grammar
+newItems:
+- g.imperative
+- c.ta3al
+- c.istanna
+- w.tani
+- w.labane
+- w.filfil
+- w.mishmish
+reviewItems:
+- c.aateeni
+- f.aateeni_X
+- w.dukkan
+- w.kees
+- w.hon
+- w.shway
+- c.tfaddal
+- c.yalla
+- w.zaaki
+- w.fi
+exercises:
+- kind: intro_card
+  item: g.imperative
+- kind: intro_card
+  item: c.ta3al
+- kind: intro_card
+  item: c.istanna
+- kind: intro_card
+  item: w.tani
+- kind: intro_card
+  item: w.labane
+- kind: intro_card
+  item: w.filfil
+- kind: intro_card
+  item: w.mishmish
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: בוא / בואי
+  bodyHe: |-
+    כמו בעברית, הציווי משתנה לפי מי שפונים אליו:
+    - לגבר: {ar:تعال} · {ar:استنّى}
+    - לאישה: {ar:تعالي} · {ar:استنّي}
+    {ar:أعطيني} נשאר אותו דבר לשניהם.
+  examples:
+  - ar: تعال هون
+    heTranslit: תַעַאל הוֹן
+  - ar: تعالي هون
+    heTranslit: תַעַאלִי הוֹן
+  - ar: استنّى شوي
+    heTranslit: אִסְתַנַּא שְוַיּ
+- kind: fill_gap
+  explainHe: "מדברים עם כרים (גבר): {ar:تعال} בלי י בסוף."
+  sentence:
+    ar: تعال هون يا كريم.
+    heTranslit: תַעַאל הוֹן יַא כַּרִים.
+  gapIndex: 0
+  options:
+  - تعال
+  - تعالي
+  answer: 0
+- kind: fill_gap
+  explainHe: "מדברים עם סמירה (אישה): {ar:استنّي} עם י בסוף."
+  sentence:
+    ar: استنّي شوي يا سميرة.
+    heTranslit: אִסְתַנִּי שְוַיּ יַא סַמִירַה.
+  gapIndex: 0
+  options:
+  - استنّى
+  - استنّي
+  answer: 1
+- kind: tile_build
+  promptHe: "אמרו לכרים (גבר): בוא לכאן"
+  answer:
+    ar: تعال هون.
+    heTranslit: תַעַאל הוֹן.
+  distractors:
+  - تعالي
+  - استنّى
+  - ثاني
+- kind: tile_build
+  promptHe: יש לבנה במכולת?
+  answer:
+    ar: في لبنة في الدكّان؟
+    heTranslit: פִי לַבַּנֶה פִי אִדֻּכַּאן?
+  distractors:
+  - فلفل
+  - مشمش
+  - ثاني
+- kind: tile_build
+  promptHe: הפלפל טעים. {תן|תני} לי פלפל
+  answer:
+    ar: الفلفل زاكي. أعطيني فلفل.
+    heTranslit: אִלְפִלְפִל זַאכִּי. אַעְטִינִי פִלְפִל.
+  distractors:
+  - لبنة
+  - مشمش
+  - ثاني
+- kind: tile_build
+  promptHe: "{תן|תני} לי עוד אחד, בבקשה"
+  answer:
+    ar: أعطيني ثاني، لو سمحت. / أعطيني ثاني، لو سمحتِ.
+    heTranslit: אַעְטִינִי תַאנִי, לַו סַמַחְתּ. / אַעְטִינִי תַאנִי, לַו סַמַחְתִּי.
+    byGender:
+      m:
+        ar: أعطيني ثاني، لو سمحت.
+        heTranslit: אַעְטִינִי תַאנִי, לַו סַמַחְתּ.
+      f:
+        ar: أعطيني ثاني، لو سمحتِ.
+        heTranslit: אַעְטִינִי תַאנִי, לַו סַמַחְתִּי.
+  distractors:
+  - فلفل
+  - لبنة
+  - كيس
+- kind: speak
+  promptHe: "אמרו לסמירה (אישה): חכי קצת"
+  target:
+    ar: استنّي شوي.
+    heTranslit: אִסְתַנִּי שְוַיּ.
+- kind: translate_select
+  promptHe: בוא לכאן (מדברים עם גבר)
+  options:
+  - ar: تعال هون.
+    heTranslit: תַעַאל הוֹן.
+  - ar: تعالي هون.
+    heTranslit: תַעַאלִי הוֹן.
+  - ar: استنّى شوي.
+    heTranslit: אִסְתַנַּא שְוַיּ.
+  - ar: أعطيني ثاني.
+    heTranslit: אַעְטִינִי תַאנִי.
+  answer: 0
+- kind: type_ar
+  promptHe: משמש
+  answers:
+  - مشمش

@@ -1,0 +1,21 @@
+---
+description: When installing the app on a connected phone, build only that device's ABI — not every architecture.
+alwaysApply: true
+---
+
+# Install to the connected phone
+
+When asked to install / send / build for the phone (`adb`):
+
+1. Read the device ABI: `adb shell getprop ro.product.cpu.abi` (the current phone is `arm64-v8a`).
+2. Build **only that ABI**. Do not compile `armeabi-v7a`, `x86`, or `x86_64` for a device install. Override on the Gradle command; do not edit `android/gradle.properties` (that list is for store/universal builds).
+
+```
+cd apps/mobile/android
+$env:JAVA_HOME = "C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot"
+$env:GRADLE_USER_HOME = "C:\Users\bentz\.gradle"
+.\gradlew.bat installRelease -PreactNativeArchitectures=arm64-v8a
+```
+
+3. Use JDK 17 (`jdk-17.0.20.101-hotspot`), not JDK 24. Point `GRADLE_USER_HOME` at `C:\Users\bentz\.gradle` so Ninja paths stay under 260 characters (the Cursor sandbox Gradle cache is too long).
+4. After install: `adb shell am force-stop com.bentzisla.arabicduolingo` then start `.MainActivity`.

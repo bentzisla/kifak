@@ -1,0 +1,140 @@
+id: u11.l2
+type: frame
+newItems:
+- w.elyom
+- w.bukra
+- w.mbareh
+- w.issobh
+- w.elmasa
+- w.elduhr
+- w.leel
+reviewItems:
+- w.emta
+- w.hallaq
+- w.fatoor
+- w.ghada
+- w.asha
+- w.ahwe
+- c.sabah_elkheer
+- c.masa_elkheer
+- w.hon
+- w.ana
+- w.shu
+- f.issa3a_X
+- w.sa3a
+exercises:
+- kind: intro_card
+  item: w.elyom
+- kind: intro_card
+  item: w.bukra
+- kind: intro_card
+  item: w.mbareh
+- kind: intro_card
+  item: w.issobh
+- kind: intro_card
+  item: w.elmasa
+- kind: intro_card
+  item: w.elduhr
+- kind: intro_card
+  item: w.leel
+- kind: tip_card
+  titleHe: ظهر זה צהריים
+  bodyHe: |-
+    {ar:ظهر} = צהריים. ظ ערבית נשמעת כמו צ עברית.
+    מחר הוא {ar:بكرا}, לא {ar:غدا} — {ar:غدا} זו ארוחת צהריים.
+    - {ar:اليوم} = היום
+    - {ar:بكرا} = מחר
+    - {ar:مبارح} = אתמול
+    - {ar:الظهر} = בצהריים
+  examples:
+  - ar: اليوم الصبح
+    heTranslit: אִלְיוֹם אִצֻּבְּח
+  - ar: بكرا
+    heTranslit: בֻּכְּרַא
+  - ar: الظهر
+    heTranslit: אִטּ'ֻהְר
+- kind: tile_build
+  promptHe: היום בבוקר
+  answer:
+    ar: اليوم الصبح
+    heTranslit: אִלְיוֹם אִצֻּבְּח
+  distractors:
+  - مبارح
+  - الليل
+  - المسا
+- kind: tile_build
+  promptHe: מחר בערב
+  answer:
+    ar: بكرا المسا
+    heTranslit: בֻּכְּרַא אִלְמַסַא
+  distractors:
+  - اليوم
+  - مبارح
+  - الظهر
+- kind: tile_build
+  promptHe: ארוחת הצהריים בצהריים
+  answer:
+    ar: الغدا الظهر
+    heTranslit: אִלְע'ַדַא אִטּ'ֻהְר
+  distractors:
+  - الفطور
+  - العشا
+  - الليل
+- kind: listen_select
+  prompt: w.mbareh
+  options:
+  - מחר
+  - היום
+  - אתמול
+  - עכשיו
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: اليوم
+      heTranslit: אִלְיוֹם
+    he: היום
+  - ar:
+      ar: بكرا
+      heTranslit: בֻּכְּרַא
+    he: מחר
+  - ar:
+      ar: مبارح
+      heTranslit: מְבַּארֵח
+    he: אתמול
+  - ar:
+      ar: الصبح
+      heTranslit: אִצֻּבְּח
+    he: בבוקר
+  - ar:
+      ar: الظهر
+      heTranslit: אִטּ'ֻהְר
+    he: בצהריים
+- kind: speak
+  promptHe: "אמרו בקול: אני כאן בלילה"
+  target:
+    ar: أنا هون الليل
+    heTranslit: אַנַא הוֹן אִלֵּיל
+- kind: type_translit
+  prompt:
+    ar: بكرا
+    heTranslit: בֻּכְּרַא
+  answers:
+  - בכרא
+  - בֻּכְּרַא
+- kind: type_ar
+  promptHe: אתמול
+  answers:
+  - مبارح
+- kind: what_would_you_say
+  situationHe: שואלים מתי תגיעו. אמרו מחר בבוקר.
+  options:
+  - ar: بكرا الصبح
+    heTranslit: בֻּכְּרַא אִצֻּבְּח
+  - ar: مبارح الظهر
+    heTranslit: מְבַּארֵח אִטּ'ֻהְר
+  - ar: اليوم الليل
+    heTranslit: אִלְיוֹם אִלֵּיל
+  - ar: هلّق
+    heTranslit: הַלַּא
+  answer: 0

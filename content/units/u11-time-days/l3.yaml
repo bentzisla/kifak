@@ -1,0 +1,122 @@
+id: u11.l3
+type: listening
+newItems:
+- w.yom
+- f.yom_X
+- w.elhad
+- w.elitnen
+- w.eltalat
+- w.elarba3
+- w.elkhamis
+reviewItems:
+- g.al_article
+- w.emta
+- w.ana
+- w.hon
+- w.bukra
+- w.elyom
+- w.mbareh
+- w.hallaq
+exercises:
+- kind: intro_card
+  item: w.yom
+- kind: intro_card
+  item: f.yom_X
+- kind: intro_card
+  item: w.elhad
+- kind: intro_card
+  item: w.elitnen
+- kind: intro_card
+  item: w.eltalat
+- kind: intro_card
+  item: w.elarba3
+- kind: intro_card
+  item: w.elkhamis
+- kind: tip_card
+  titleHe: ימים כמו מספרים
+  bodyHe: |-
+    כמו בעברית, חלק מהימים הם מספרים:
+    - {ar:الحد} = ראשון (אחד)
+    - {ar:الاثنين} = שני
+    - {ar:التلات} = שלישי
+    - {ar:الأربع} = רביעי
+    - {ar:الخميس} = חמישי
+    {ar:يوم} = יום (ā ערבית = o עברית).
+  examples:
+  - ar: يوم الحد
+    heTranslit: יוֹם אִלְחַדּ
+  - ar: يوم التلات
+    heTranslit: יוֹם אִתְּלַאת
+  - ar: يوم الخميس
+    heTranslit: יוֹם אִלְח'ַמִיס
+- kind: listen_select
+  prompt: w.elhad
+  options:
+  - יום שני
+  - יום ראשון
+  - יום חמישי
+  - יום רביעי
+  answer: 1
+- kind: listen_select
+  prompt: w.eltalat
+  options:
+  - יום שלישי
+  - יום ראשון
+  - יום שני
+  - יום חמישי
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: يوم الخميس
+    heTranslit: יוֹם אִלְח'ַמִיס
+  answers:
+  - يوم الخميس
+- kind: tile_build
+  promptHe: יום ראשון
+  answer:
+    ar: يوم الحد
+    heTranslit: יוֹם אִלְחַדּ
+  distractors:
+  - الاثنين
+  - التلات
+  - الخميس
+- kind: tile_build
+  promptHe: יום שני
+  answer:
+    ar: يوم الاثنين
+    heTranslit: יוֹם אִלְאִתְנֵין
+  distractors:
+  - الحد
+  - التلات
+  - الأربع
+- kind: tile_build
+  promptHe: אתמול חמישי
+  answer:
+    ar: مبارح الخميس
+    heTranslit: מְבַּארֵח אִלְח'ַמִיס
+  distractors:
+  - اليوم
+  - بكرا
+  - التلات
+- kind: speak
+  promptHe: "אמרו בקול: יום שלישי"
+  target:
+    ar: يوم التلات
+    heTranslit: יוֹם אִתְּלַאת
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى؟
+    heTranslit: אֵימְתַא?
+  promptHe: "ענו: יום חמישי"
+  expected:
+  - ar: يوم الخميس
+    heTranslit: יוֹם אִלְח'ַמִיס
+  - ar: الخميس
+    heTranslit: אִלְח'ַמִיס
+- kind: type_translit
+  prompt:
+    ar: الأربع
+    heTranslit: אִלְאַרְבַּע
+  answers:
+  - אלארבע
+  - אִלְאַרְבַּע

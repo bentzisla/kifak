@@ -1,0 +1,505 @@
+items:
+- id: w.sa3a
+  kind: word
+  text:
+    ar: ساعة
+    heTranslit: סַאעַה
+  he:
+  - "שעה (גם: שעון)"
+  pos: noun
+  msaContrast:
+    ar: ساعة
+    note: אותו כתיב, הגייה MSA sāʕah עם ة=ah
+  audio: []
+  introducedIn: u11.l1
+  tags:
+  - u11
+  reviewStatus: draft
+- id: c.addesh_issa3a
+  kind: chunk
+  text:
+    ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?
+  he:
+  - מה השעה?
+  pos: phrase
+  acceptedVariants:
+  - الساعة قدّيش؟
+  msaContrast:
+    ar: كم الساعة؟
+    note: كم מספר הלימוד; كام מצרית — אסורה כתשובה נדרשת
+  hearAlso:
+  - ar: الساعة قدّيش؟
+    heTranslit: אִסַּאעַה אַדֵּיש?
+    region: אותו תוכן, סדר הפוך; מתקבל כתשובה, לא נדרש
+  - ar: كام
+    heTranslit: כַּאם
+    region: מצרית / טלוויזיה — אצלנו לא
+  audio: []
+  introducedIn: u11.l1
+  tags:
+  - u11
+  reviewStatus: draft
+- id: f.issa3a_X
+  kind: frame
+  text:
+    ar: الساعة ___
+    heTranslit: אִסַּאעַה ___
+  he:
+  - השעה ___
+  - בשעה ___
+  audio: []
+  introducedIn: u11.l1
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.wahde
+  kind: word
+  text:
+    ar: وحدة
+    heTranslit: וַחְדֶה
+  he:
+  - אחת (לשעה)
+  pos: noun
+  audio: []
+  introducedIn: u11.l1
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.tnteen
+  kind: word
+  text:
+    ar: ثنتين
+    heTranslit: תִנְתֵין
+  he:
+  - שתיים (לשעה)
+  pos: noun
+  acceptedVariants:
+  - تنتين
+  audio: []
+  introducedIn: u11.l1
+  tags:
+  - u11
+  reviewStatus: draft
+- id: c.u_nuss
+  kind: chunk
+  text:
+    ar: و نص
+    heTranslit: וּנֻצּ
+  he:
+  - וחצי
+  pos: phrase
+  audio: []
+  introducedIn: u11.l1
+  tags:
+  - u11
+  reviewStatus: draft
+- id: c.u_rub3
+  kind: chunk
+  text:
+    ar: و ربع
+    heTranslit: וּרֻבְּע
+  he:
+  - ורבע
+  pos: phrase
+  hearAlso:
+  - ar: إلا ربع
+    heTranslit: אִלַּא רֻבְּע
+    region: רבע ל- (לא נדרש ביחידה)
+  audio: []
+  introducedIn: u11.l1
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.elyom
+  kind: word
+  text:
+    ar: اليوم
+    heTranslit: אִלְיוֹם
+  he:
+  - היום
+  pos: noun
+  msaContrast:
+    ar: هذا اليوم
+    note: בדיבור اليوم
+  audio: []
+  introducedIn: u11.l2
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.bukra
+  kind: word
+  text:
+    ar: بكرا
+    heTranslit: בֻּכְּרַא
+  he:
+  - מחר
+  pos: adv
+  acceptedVariants:
+  - بكرة
+  msaContrast:
+    ar: غداً
+    note: תנוויין אסור; ו-غدا כבר = ארוחת צהריים (U09)
+  hearAlso:
+  - ar: بكرة
+    heTranslit: בֻּכְּרַה
+    region: כתיב עם ة; אצלנו بكرا
+  audio: []
+  introducedIn: u11.l2
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.mbareh
+  kind: word
+  text:
+    ar: مبارح
+    heTranslit: מְבַּארֵח
+  he:
+  - אתמול
+  pos: adv
+  msaContrast:
+    ar: البارحة
+    note: البارحة/أمس ספרותיים; امبارح מצרי
+  hearAlso:
+  - ar: امبارح
+    heTranslit: אִמְבַּארֵח
+    region: מצרית — אתמול; אצלנו مبارح
+  audio: []
+  introducedIn: u11.l2
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.issobh
+  kind: word
+  text:
+    ar: الصبح
+    heTranslit: אִצֻּבְּח
+  he:
+  - בבוקר
+  - הבוקר
+  pos: noun
+  msaContrast:
+    ar: الصباح
+    note: הכתיב/ההגייה הספרותיים
+  audio: []
+  introducedIn: u11.l2
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.elmasa
+  kind: word
+  text:
+    ar: المسا
+    heTranslit: אִלְמַסַא
+  he:
+  - בערב
+  - הערב
+  pos: noun
+  msaContrast:
+    ar: المساء
+    note: הכתיב הספרותי עם ء
+  audio: []
+  introducedIn: u11.l2
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.elduhr
+  kind: word
+  text:
+    ar: الظهر
+    heTranslit: אִטּ'ֻהְר
+  he:
+  - בצהריים
+  pos: noun
+  msaContrast:
+    ar: الظهر
+    note: הגייה MSA ẓuhr זהירה; בדיבור ḍuhr
+  audio: []
+  introducedIn: u11.l2
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.leel
+  kind: word
+  text:
+    ar: الليل
+    heTranslit: אִלֵּיל
+  he:
+  - בלילה
+  - הלילה
+  pos: noun
+  audio: []
+  introducedIn: u11.l2
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.yom
+  kind: word
+  text:
+    ar: يوم
+    heTranslit: יוֹם
+  he:
+  - יום
+  pos: noun
+  msaContrast:
+    ar: يوم
+    note: הגייה MSA yawm זהירה
+  audio: []
+  introducedIn: u11.l3
+  tags:
+  - u11
+  reviewStatus: draft
+- id: f.yom_X
+  kind: frame
+  text:
+    ar: يوم ___
+    heTranslit: יוֹם ___
+  he:
+  - ביום ___
+  - יום ___
+  audio: []
+  introducedIn: u11.l3
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.elhad
+  kind: word
+  text:
+    ar: الحد
+    heTranslit: אִלְחַדּ
+  he:
+  - יום ראשון
+  pos: noun
+  msaContrast:
+    ar: الأحد
+    note: כתוב/זהיר; בדיבור الحد
+  hearAlso:
+  - ar: الأحد
+    heTranslit: אִלְאַחַד
+    region: זהיר/כתוב — יום ראשון
+  audio: []
+  introducedIn: u11.l3
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.elitnen
+  kind: word
+  text:
+    ar: الاثنين
+    heTranslit: אִלְאִתְנֵין
+  he:
+  - יום שני
+  pos: noun
+  audio: []
+  introducedIn: u11.l3
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.eltalat
+  kind: word
+  text:
+    ar: التلات
+    heTranslit: אִתְּלַאת
+  he:
+  - יום שלישי
+  pos: noun
+  msaContrast:
+    ar: الثلاثاء
+    note: ספרותי; בדיבור التلات
+  hearAlso:
+  - ar: الثلاث
+    heTranslit: אִתְּלַאת
+    region: קרוב למדובר
+  - ar: الثلاثاء
+    heTranslit: אִתְּלַאתַא
+    region: ספרותי — שלישי
+  audio: []
+  introducedIn: u11.l3
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.elarba3
+  kind: word
+  text:
+    ar: الأربع
+    heTranslit: אִלְאַרְבַּע
+  he:
+  - יום רביעי
+  pos: noun
+  msaContrast:
+    ar: الأربعاء
+    note: ספרותי; בדיבור الأربع
+  hearAlso:
+  - ar: الأربعاء
+    heTranslit: אִלְאַרְבַּעַא
+    region: ספרותי — רביעי
+  audio: []
+  introducedIn: u11.l3
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.elkhamis
+  kind: word
+  text:
+    ar: الخميس
+    heTranslit: אִלְח'ַמִיס
+  he:
+  - יום חמישי
+  pos: noun
+  audio: []
+  introducedIn: u11.l3
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.eljum3a
+  kind: word
+  text:
+    ar: الجمعة
+    heTranslit: אִלְג'ֻמְעַה
+  he:
+  - יום שישי
+  pos: noun
+  audio: []
+  introducedIn: u11.l4
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.elsabt
+  kind: word
+  text:
+    ar: السبت
+    heTranslit: אִסַּבְּת
+  he:
+  - שבת
+  pos: noun
+  audio: []
+  introducedIn: u11.l4
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.yomeen
+  kind: word
+  text:
+    ar: يومين
+    heTranslit: יוֹמֵין
+  he:
+  - יומיים
+  pos: noun
+  audio: []
+  introducedIn: u11.l4
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.sa3teen
+  kind: word
+  text:
+    ar: ساعتين
+    heTranslit: סַאעְתֵין
+  he:
+  - שעתיים
+  pos: noun
+  audio: []
+  introducedIn: u11.l4
+  tags:
+  - u11
+  reviewStatus: draft
+- id: g.clock
+  kind: grammar
+  text:
+    ar: الساعة وحدة · يومين · ساعتين
+    heTranslit: אִסַּאעַה וַחְדֶה · יוֹמֵין · סַאעְתֵין
+  he:
+  - שעה נקבה (1=`وحدة`, 2=`ثنتين`) · זוגי לזמן כמו בעברית
+  audio: []
+  introducedIn: u11.l4
+  tags:
+  - u11
+  reviewStatus: draft
+- id: c.rah_aji
+  kind: chunk
+  text:
+    ar: رح أجي
+    heTranslit: רַח אַגִ'י
+  he:
+  - אני אבוא
+  pos: phrase
+  msaContrast:
+    ar: سوف آتي
+    note: سوف/سـ בבלוק-ליסט; צ'אנק קפוא, לא נטיית עתיד
+  hearAlso:
+  - ar: راح أجي
+    heTranslit: רַאח אַגִ'י
+    region: וריאנט ל-رح
+  audio: []
+  introducedIn: u11.l4
+  tags:
+  - u11
+  reviewStatus: draft
+- id: f.rah_aji_X
+  kind: frame
+  text:
+    ar: رح أجي ___
+    heTranslit: רַח אַגִ'י ___
+  he:
+  - אני אבוא ___
+  audio: []
+  introducedIn: u11.l4
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.maw3ed
+  kind: word
+  text:
+    ar: موعد
+    heTranslit: מַוְעֵד
+  he:
+  - פגישה
+  - תור
+  pos: noun
+  audio: []
+  introducedIn: u11.l5
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.ba3d
+  kind: word
+  text:
+    ar: بعد
+    heTranslit: בַּעְד
+  he:
+  - אחרי
+  pos: prep
+  audio: []
+  introducedIn: u11.l5
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.abl
+  kind: word
+  text:
+    ar: قبل
+    heTranslit: אַבְּל
+  he:
+  - לפני
+  pos: prep
+  msaContrast:
+    ar: قبل
+    note: הגייה MSA qabl עם q; בדיבור ʔabl
+  audio: []
+  introducedIn: u11.l5
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.usbu3
+  kind: word
+  text:
+    ar: أسبوع
+    heTranslit: אֻסְבּוּע
+  he:
+  - שבוע
+  pos: noun
+  audio: []
+  introducedIn: u11.l5
+  tags:
+  - u11
+  reviewStatus: draft

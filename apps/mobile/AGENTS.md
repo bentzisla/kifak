@@ -29,6 +29,17 @@ Run lint and typecheck before declaring any task done.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
+## Install on the connected phone
+
+Do **not** build every ABI. Detect the device (`adb shell getprop ro.product.cpu.abi`) and pass only that architecture. The phone currently on adb is `arm64-v8a`. Leave `android/gradle.properties` `reactNativeArchitectures` as the full list (store builds); override on the command:
+
+```
+cd android
+.\gradlew.bat installRelease -PreactNativeArchitectures=arm64-v8a
+```
+
+On this Windows machine use JDK 17 (`C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot`) and `GRADLE_USER_HOME=C:\Users\bentz\.gradle`.
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
