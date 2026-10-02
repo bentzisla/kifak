@@ -18,7 +18,8 @@ import {
  * Rules (docs/screens/lesson-player.md, docs/02-architecture.md §3):
  *  - authored exercises run in order; no SRS injection;
  *  - prefs REMOVE exercises, never substitute: skipSpeaking drops speak / speak_respond (and any dialogue that
- *    has a user `speak` line, since it can't be done without speaking); skipListening drops listen_select / listen_type;
+ *    has a user `speak` line, since it can't be done without speaking); skipListening drops listen_select / listen_type
+ *    and any dialogue with no user line (a narrated story is listening only);
  *  - a `wrong` verdict re-queues the exercise at the END of the queue, once per wrong attempt. Exception:
  *    match_pairs is never re-queued (every pair was eventually matched; the mistake only costs accuracy);
  *  - `almost` and `correct` complete the exercise;
@@ -74,7 +75,10 @@ function removedByPrefs(e: Exercise, prefs: SessionPrefs): boolean {
     if (SPEAK_KINDS.has(e.kind)) return true;
     if (e.kind === 'dialogue' && e.lines.some((l) => isUserTaskLine(l) && l.userTask === 'speak')) return true;
   }
-  if (prefs.skipListening && LISTEN_KINDS.has(e.kind)) return true;
+  if (prefs.skipListening) {
+    if (LISTEN_KINDS.has(e.kind)) return true;
+    if (e.kind === 'dialogue' && !e.lines.some(isUserTaskLine)) return true;
+  }
   return false;
 }
 

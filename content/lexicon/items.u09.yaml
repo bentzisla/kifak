@@ -1,0 +1,556 @@
+items:
+- id: f.biddi_akol_X
+  kind: frame
+  text:
+    ar: بدّي آكل ___
+    heTranslit: בִּדִּי אַאכוֹל ___
+  he:
+  - אני רוצה לאכול ___
+  msaContrast:
+    ar: أريد أن آكل
+    note: נשמע כמו תרגום
+  audio: []
+  introducedIn: u09.l1
+  tags:
+  - u09
+  reviewStatus: draft
+- id: f.biddi_ashrab_X
+  kind: frame
+  text:
+    ar: بدّي أشرب ___
+    heTranslit: בִּדִּי אַשְרַבּ ___
+  he:
+  - אני רוצה לשתות ___
+  msaContrast:
+    ar: أريد أن أشرب
+    note: נשמע כמו תרגום
+  audio: []
+  introducedIn: u09.l1
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.jawaan
+  kind: word
+  text:
+    ar: جوعان / جوعانة
+    heTranslit: ג'וּעַאן / ג'וּעַאנֶה
+    byGender:
+      m:
+        ar: جوعان
+        heTranslit: ג'וּעַאן
+      f:
+        ar: جوعانة
+        heTranslit: ג'וּעַאנֶה
+  he:
+  - רעב / רעבה
+  pos: adj
+  msaContrast:
+    ar: جائع
+    note: ג'וּעַאן בדיבור
+  audio: []
+  introducedIn: u09.l1
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.atshaan
+  kind: word
+  text:
+    ar: عطشان / عطشانة
+    heTranslit: עַטְשַאן / עַטְשַאנֶה
+    byGender:
+      m:
+        ar: عطشان
+        heTranslit: עַטְשַאן
+      f:
+        ar: عطشانة
+        heTranslit: עַטְשַאנֶה
+  he:
+  - צמא / צמאה
+  pos: adj
+  audio: []
+  introducedIn: u09.l1
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.khubz
+  kind: word
+  text:
+    ar: خبز
+    heTranslit: ח'ֻבְּז
+  he:
+  - לחם
+  pos: noun
+  audio: []
+  introducedIn: u09.l1
+  tags:
+  - u09
+  reviewStatus: draft
+- id: c.biddak_takol
+  kind: chunk
+  text:
+    ar: بدّك تاكل؟ / بدِّك تاكلي؟
+    heTranslit: בִּדַּכּ תַאכוֹל? / בִּדִּכּ תַאכְלִי?
+    byGender:
+      m:
+        ar: بدّك تاكل؟
+        heTranslit: בִּדַּכּ תַאכוֹל?
+      f:
+        ar: بدِّك تاكلي؟
+        heTranslit: בִּדִּכּ תַאכְלִי?
+  he:
+  - "{אתה|את} רוצה לאכול?"
+  pos: phrase
+  msaContrast:
+    ar: هل تريد أن تأكل؟
+    note: בדיבור אינטונציה + بدّك
+  audio: []
+  introducedIn: u09.l1
+  tags:
+  - u09
+  reviewStatus: draft
+- id: c.biddak_tishrab
+  kind: chunk
+  text:
+    ar: بدّك تشرب؟ / بدِّك تشربي؟
+    heTranslit: בִּדַּכּ תִשְרַבּ? / בִּדִּכּ תִשְרְבִי?
+    byGender:
+      m:
+        ar: بدّك تشرب؟
+        heTranslit: בִּדַּכּ תִשְרַבּ?
+      f:
+        ar: بدِّك تشربي؟
+        heTranslit: בִּדִּכּ תִשְרְבִי?
+  he:
+  - "{אתה|את} רוצה לשתות?"
+  pos: phrase
+  audio: []
+  introducedIn: u09.l1
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.jibne
+  kind: word
+  text:
+    ar: جبنة
+    heTranslit: ג'ִבְּנֶה
+  he:
+  - גבינה
+  pos: noun
+  audio: []
+  introducedIn: u09.l2
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.bayd
+  kind: word
+  text:
+    ar: بيض
+    heTranslit: בֵּיצ'
+  he:
+  - ביצים
+  pos: noun
+  hearAlso:
+  - ar: بيضة
+    heTranslit: בֵּיצַ'ה
+    region: ביצה אחת
+  audio: []
+  introducedIn: u09.l2
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.ruzz
+  kind: word
+  text:
+    ar: رز
+    heTranslit: רֻזּ
+  he:
+  - אורז
+  pos: noun
+  msaContrast:
+    ar: أرز
+    note: ספרותי/כתוב; בדיבור رز
+  audio: []
+  introducedIn: u09.l2
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.salata
+  kind: word
+  text:
+    ar: سلطة
+    heTranslit: סַלַטַה
+  he:
+  - סלט
+  pos: noun
+  audio: []
+  introducedIn: u09.l2
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.hummus
+  kind: word
+  text:
+    ar: حمّص
+    heTranslit: חֻמֻּצ
+  he:
+  - חומוס
+  pos: noun
+  audio: []
+  introducedIn: u09.l2
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.akel
+  kind: word
+  text:
+    ar: أكل
+    heTranslit: אַכֶל
+  he:
+  - אוכל
+  pos: noun
+  msaContrast:
+    ar: طعام
+    note: נשמע כמו שלט או חדשות
+  audio: []
+  introducedIn: u09.l2
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.maa
+  kind: word
+  text:
+    ar: مع
+    heTranslit: מַע
+  he:
+  - עם
+  pos: prep
+  audio: []
+  introducedIn: u09.l2
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.zaaki
+  kind: word
+  text:
+    ar: زاكي / زاكية
+    heTranslit: זַאכִּי / זַאכְיֶה
+    byGender:
+      m:
+        ar: زاكي
+        heTranslit: זַאכִּי
+      f:
+        ar: زاكية
+        heTranslit: זַאכְיֶה
+  he:
+  - טעים / טעימה
+  pos: adj
+  hearAlso:
+  - ar: لذيذ
+    heTranslit: לַדִיד
+    region: בכל מקום
+  audio: []
+  introducedIn: u09.l3
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.helw
+  kind: word
+  text:
+    ar: حلو / حلوة
+    heTranslit: חִלוּ / חִלְוֶה
+    byGender:
+      m:
+        ar: حلو
+        heTranslit: חִלוּ
+      f:
+        ar: حلوة
+        heTranslit: חִלְוֶה
+  he:
+  - מתוק / מתוקה
+  pos: adj
+  audio: []
+  introducedIn: u09.l3
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.shbaan
+  kind: word
+  text:
+    ar: شبعان / شبعانة
+    heTranslit: שַבְעַאן / שַבְעַאנֶה
+    byGender:
+      m:
+        ar: شبعان
+        heTranslit: שַבְעַאן
+      f:
+        ar: شبعانة
+        heTranslit: שַבְעַאנֶה
+  he:
+  - שבע / שבעה
+  pos: adj
+  audio: []
+  introducedIn: u09.l3
+  tags:
+  - u09
+  reviewStatus: draft
+- id: c.sahhteen
+  kind: chunk
+  text:
+    ar: صحّتين
+    heTranslit: צַחְתֵין
+  he:
+  - בתיאבון
+  pos: phrase
+  msaContrast:
+    ar: بالهناء والشفاء
+    note: נשמע כמו ברכה בטלוויזיה
+  hearAlso:
+  - ar: صحّتين وعافية
+    heTranslit: צַחְתֵין וְעַאפְיֶה
+    region: בכל מקום
+  audio: []
+  introducedIn: u09.l3
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.enab
+  kind: word
+  text:
+    ar: عنب
+    heTranslit: עִנַבּ
+  he:
+  - ענבים
+  pos: noun
+  audio: []
+  introducedIn: u09.l3
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.rumman
+  kind: word
+  text:
+    ar: رمّان
+    heTranslit: רֻמַּאן
+  he:
+  - רימון
+  pos: noun
+  audio: []
+  introducedIn: u09.l3
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.lahm
+  kind: word
+  text:
+    ar: لحم
+    heTranslit: לַחְם
+  he:
+  - בשר
+  pos: noun
+  audio: []
+  introducedIn: u09.l3
+  tags:
+  - u09
+  reviewStatus: draft
+- id: g.biddi_verb
+  kind: grammar
+  text:
+    ar: بدّي آكل · بدّك تاكل
+    heTranslit: בִּדִּי אַאכוֹל · בִּדַּכּ תַאכוֹל
+  he:
+  - אני רוצה לאכול · {אתה רוצה|את רוצה} לאכול?
+  audio: []
+  introducedIn: u09.l4
+  tags:
+  - u09
+  reviewStatus: draft
+- id: f.bahibb_X
+  kind: frame
+  text:
+    ar: بحبّ ___
+    heTranslit: בַּחִבּ ___
+  he:
+  - אני {אוהב|אוהבת} ___
+  msaContrast:
+    ar: أحبّ
+    note: נשמע כמו ספרותית
+  audio: []
+  introducedIn: u09.l4
+  tags:
+  - u09
+  reviewStatus: draft
+- id: c.ma_bahibb
+  kind: chunk
+  text:
+    ar: ما بحبّ ___
+    heTranslit: מַא בַּחִבּ ___
+  he:
+  - אני לא {אוהב|אוהבת} ___
+  pos: phrase
+  msaContrast:
+    ar: لا أحبّ
+    note: בדיבור ما + ב
+  audio: []
+  introducedIn: u09.l4
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.milh
+  kind: word
+  text:
+    ar: ملح
+    heTranslit: מִלְח
+  he:
+  - מלח
+  pos: noun
+  audio: []
+  introducedIn: u09.l4
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.zeit
+  kind: word
+  text:
+    ar: زيت
+    heTranslit: זֵית
+  he:
+  - שמן
+  pos: noun
+  audio: []
+  introducedIn: u09.l4
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.basal
+  kind: word
+  text:
+    ar: بصل
+    heTranslit: בַּצַל
+  he:
+  - בצל
+  pos: noun
+  audio: []
+  introducedIn: u09.l4
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.toom
+  kind: word
+  text:
+    ar: ثوم
+    heTranslit: תוּם
+  he:
+  - שום
+  pos: noun
+  audio: []
+  introducedIn: u09.l4
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.menu
+  kind: word
+  text:
+    ar: منيو
+    heTranslit: מֶנְיוּ
+  he:
+  - תפריט
+  pos: noun
+  msaContrast:
+    ar: قائمة الطعام
+    note: נשמע כמו בית ספר
+  audio: []
+  introducedIn: u09.l5
+  tags:
+  - u09
+  reviewStatus: draft
+- id: c.biddi_atlub
+  kind: chunk
+  text:
+    ar: بدّي أطلب ___
+    heTranslit: בִּדִּי אַטְלֻבּ ___
+  he:
+  - אני רוצה להזמין ___
+  pos: phrase
+  audio: []
+  introducedIn: u09.l5
+  tags:
+  - u09
+  reviewStatus: draft
+- id: c.alhisaab
+  kind: chunk
+  text:
+    ar: الحساب لو سمحت / لو سمحتِ
+    heTranslit: אִלְחִסַאב, לַו סַמַחְתּ / סַמַחְתִּי
+    byGender:
+      m:
+        ar: الحساب لو سمحت
+        heTranslit: אִלְחִסַאב, לַו סַמַחְתּ
+      f:
+        ar: الحساب لو سمحتِ
+        heTranslit: אִלְחִסַאב, לַו סַמַחְתִּי
+  he:
+  - החשבון, בבקשה
+  pos: phrase
+  audio: []
+  introducedIn: u09.l5
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.bala
+  kind: word
+  text:
+    ar: بلا
+    heTranslit: בַּלַא
+  he:
+  - בלי
+  pos: prep
+  audio: []
+  introducedIn: u09.l5
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.fatoor
+  kind: word
+  text:
+    ar: فطور
+    heTranslit: פְטוּר
+  he:
+  - ארוחת בוקר
+  pos: noun
+  audio: []
+  introducedIn: u09.l5
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.ghada
+  kind: word
+  text:
+    ar: غدا
+    heTranslit: ע'ַדַא
+  he:
+  - ארוחת צהריים
+  pos: noun
+  msaContrast:
+    ar: غداء
+    note: הכתיב הספרותי
+  audio: []
+  introducedIn: u09.l5
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.asha
+  kind: word
+  text:
+    ar: عشا
+    heTranslit: עַשַא
+  he:
+  - ארוחת ערב
+  pos: noun
+  msaContrast:
+    ar: عشاء
+    note: הכתיב הספרותי
+  audio: []
+  introducedIn: u09.l5
+  tags:
+  - u09
+  reviewStatus: draft

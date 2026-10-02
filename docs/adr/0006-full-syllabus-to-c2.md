@@ -1,6 +1,6 @@
 # ADR 0006 · Full syllabus to C2, Hebrew bridge, and a three-tier content pipeline with Cursor subagents
 
-- Status: **proposed** (awaiting Ben's acceptance)
+- Status: **accepted** (Ben, 2026-10-02)
 - Builds on: ADR 0002 (stories with karaoke stay cut), ADR 0005 (level map Pre-A1 → B2)
 - Amends: `docs/04-curriculum.md` §5 (Sections 5+), `docs/06-roadmap.md` "Later" row
 

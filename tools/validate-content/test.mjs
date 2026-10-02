@@ -75,6 +75,15 @@ const msaVocalized = mutated((edit) => edit(L1, (d) => {
   ex.prompt.arVocalized = 'مَاذَا';
 }));
 check('MSA in arVocalized (diacritics stripped) is caught', hasErr(msaVocalized, /"ماذا"/));
+const hebInAr = mutated((edit) => edit(L1, (d) => {
+  const ex = d.exercises.find((e) => e.kind === 'translate_select');
+  ex.options[1].ar = 'شבעان';
+}));
+check('Hebrew letters inside an ar field are caught', hasErr(hebInAr, /Hebrew letters inside Arabic text/));
+const hebInMarkup = mutated((edit) => edit(L1, (d) => {
+  d.exercises.push({ kind: 'tip_card', titleHe: 'טיפ', bodyHe: 'אומרים {ar:شבעان}' });
+}));
+check('Hebrew letters inside {ar:…} markup are caught', hasErr(hebInMarkup, /Hebrew letters inside Arabic markup/));
 const msaByGender = mutated((edit) => edit('lexicon/items.yaml', (d) => {
   d.items[0].text.byGender = { m: { ar: 'مرحبا ماذا', heTranslit: 'x' } };
 }));

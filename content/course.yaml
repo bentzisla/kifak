@@ -67,6 +67,7 @@ sections:
   units:
   - id: u09
     titleHe: אוכל ושתייה
+    dir: u09-food-drink
   - id: u10
     titleHe: במכולת ובשוק
   - id: u11
@@ -128,6 +129,137 @@ sections:
   - id: u32
     titleHe: בתי חולים ומרפאות
 - id: 5
-  titleHe: משחק חופשי
+  titleHe: לדבר על הכול
   cefr: B1
-  units: []
+  units:
+  - id: u33
+    titleHe: מה קורה עכשיו
+  - id: u34
+    titleHe: הוראות ואיסורים
+  - id: u35
+    titleHe: אותו, לו, לי
+  - id: u36
+    titleHe: אם ולו
+  - id: u37
+    titleHe: משפטים מורכבים
+  - id: u38
+    titleHe: רגשות ויחסים
+  - id: u39
+    titleHe: עבודה ופרנסה
+  - id: u40
+    titleHe: משפחה מורחבת ומעגל החיים
+  - id: u41
+    titleHe: סידורים ובירוקרטיה
+  - id: u42
+    titleHe: טיולים ומזג אוויר
+  checkpoint:
+    id: cp5
+    titleHe: 'Checkpoint 5: חוויה + תוכנית + פתרון בעיה (2–3 דקות)'
+- id: 6
+  titleHe: שורשים ושטף
+  cefr: B1+
+  units:
+  - id: u43
+    titleHe: שורשים ובניינים א'
+  - id: u44
+    titleHe: שורשים ובניינים ב'
+  - id: u45
+    titleHe: לנחש מילים מהשורש
+  - id: u46
+    titleHe: רבים שבורים
+  - id: u47
+    titleHe: מספרים מתקדמים
+  - id: u48
+    titleHe: השוואה והכי
+  - id: u49
+    titleHe: תהליכים והוראות
+  - id: u50
+    titleHe: דיבור עקיף ושמועות
+  - id: u51
+    titleHe: בריאות מתקדם
+  - id: u52
+    titleHe: טכנולוגיה ורשתות
+  checkpoint:
+    id: cp6
+    titleHe: 'Checkpoint 6: הקבוצה המשפחתית בווטסאפ'
+- id: 7
+  titleHe: לדון ולשכנע
+  cefr: B2
+  units:
+  - id: u53
+    titleHe: דעה מנומקת
+  - id: u54
+    titleHe: סכסוך ופיוס
+  - id: u55
+    titleHe: אילו הייתי…
+  - id: u56
+    titleHe: התחיל, המשיך, הפסיק
+  - id: u57
+    titleHe: זיכרונות
+  - id: u58
+    titleHe: הומור, הקנטה ואירוניה
+  - id: u59
+    titleHe: פתגמים א'
+  - id: u60
+    titleHe: חברה ויומיום
+  - id: u61
+    titleHe: האזנה למדיה מדוברת
+  - id: u62
+    titleHe: תקשורת מקצועית
+  checkpoint:
+    id: cp7
+    titleHe: 'Checkpoint 7: משא ומתן על חוזה (5 דקות)'
+- id: 8
+  titleHe: דקויות ומגוון
+  cefr: C1
+  units:
+  - id: u63
+    titleHe: מבטאים א' — עיר, כפר, בדואים
+  - id: u64
+    titleHe: מבטאים ב' — ערים ושכנים
+  - id: u65
+    titleHe: משלבים
+  - id: u66
+    titleHe: עברית בתוך ערבית
+  - id: u67
+    titleHe: לספר סיפור
+  - id: u68
+    titleHe: תמיכה ונחמה
+  - id: u69
+    titleHe: טקסים ומעגל החיים
+  - id: u70
+    titleHe: שירים ופולקלור
+  - id: u71
+    titleHe: פרגמטיקה
+  - id: u72
+    titleHe: טיעון מופשט
+  checkpoint:
+    id: cp8
+    titleHe: 'Checkpoint 8: פאנל הורים + שחזור סיפור (10 דקות)'
+- id: 9
+  titleHe: כמו מקומי
+  cefr: C2
+  units:
+  - id: u73
+    titleHe: ניבים ופתגמים ב'
+  - id: u74
+    titleHe: הומור ומשחקי מילים
+  - id: u75
+    titleHe: שפה רגישה
+  - id: u76
+    titleHe: מסלול מקצועי מתקדם
+  - id: u77
+    titleHe: דיבור מהיר
+  - id: u78
+    titleHe: סלנג צעירים ורשת
+  - id: u79
+    titleHe: דיבור בציבור
+  - id: u80
+    titleHe: תיווך ותרגום
+  - id: u81
+    titleHe: דקדוק מעודן
+  - id: u82
+    titleHe: גמר
+  checkpoint:
+    id: cp9
+    titleHe: 'Checkpoint 9: הערכת C2'

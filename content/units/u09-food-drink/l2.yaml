@@ -1,0 +1,117 @@
+id: u09.l2
+type: frame
+newItems:
+- w.jibne
+- w.bayd
+- w.ruzz
+- w.salata
+- w.hummus
+- w.akel
+- w.maa
+reviewItems:
+- w.khubz
+- f.biddi_akol_X
+- w.jawaan
+- w.atshaan
+- w.kbeer
+- w.shay
+- w.ahwe
+exercises:
+- kind: intro_card
+  item: w.jibne
+- kind: intro_card
+  item: w.bayd
+- kind: tip_card
+  titleHe: ض נשמעת כמו צ
+  bodyHe: |-
+    כמה מילים כבר מוכרות לכם:
+    - {ar:بيض} = ביצים (ض = צ)
+    - {ar:جبنة} = גבינה
+    - {ar:سلطة} = סלט
+    - {ar:رز} = אורז
+    - {ar:أكل} = אוכל
+  examples:
+  - ar: بيض
+    heTranslit: בֵּיצ'
+  - ar: جبنة
+    heTranslit: ג'ִבְּנֶה
+- kind: intro_card
+  item: w.ruzz
+- kind: intro_card
+  item: w.salata
+- kind: intro_card
+  item: w.hummus
+- kind: intro_card
+  item: w.akel
+- kind: intro_card
+  item: w.maa
+- kind: listen_select
+  prompt: w.hummus
+  options:
+  - סלט
+  - חומוס
+  - גבינה
+  - ביצים
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: جبنة
+      heTranslit: ג'ִבְּנֶה
+    he: גבינה
+  - ar:
+      ar: بيض
+      heTranslit: בֵּיצ'
+    he: ביצים
+  - ar:
+      ar: رز
+      heTranslit: רֻזּ
+    he: אורז
+  - ar:
+      ar: سلطة
+      heTranslit: סַלַטַה
+    he: סלט
+  - ar:
+      ar: مع
+      heTranslit: מַע
+    he: עם
+- kind: tile_build
+  promptHe: אני רוצה לאכול לחם עם גבינה
+  answer:
+    ar: بدّي آكل خبز مع جبنة
+    heTranslit: בִּדִּי אַאכוֹל ח'ֻבְּז מַע ג'ִבְּנֶה
+  distractors:
+  - بيض
+  - رز
+  - سلطة
+- kind: tile_build
+  promptHe: אני רוצה לאכול ביצים ולחם
+  answer:
+    ar: بدّي آكل بيض وخبز
+    heTranslit: בִּדִּי אַאכוֹל בֵּיצ' וְח'ֻבְּז
+  distractors:
+  - حمّص
+  - مع
+  - مي
+- kind: tile_build
+  promptHe: אני רוצה לאכול סלט וחומוס
+  answer:
+    ar: بدّي آكل سلطة وحمّص
+    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וְחֻמֻּצ
+  distractors:
+  - خبز
+  - جبنة
+  - أكل
+- kind: type_translit
+  prompt:
+    ar: أكل
+    heTranslit: אַכֶל
+  answers:
+  - אכל
+  - אַכֶל
+  - אָכֶל
+- kind: speak
+  promptHe: "אמרו בקול: אני רוצה לשתות קפה עם חלב"
+  target:
+    ar: بدّي أشرب قهوة مع حليب
+    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיב

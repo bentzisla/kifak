@@ -126,7 +126,7 @@ describe('session rules', () => {
       expect(kinds).not.toContain('speak_respond');
       expect(kinds).not.toContain('listen_select');
       expect(kinds).not.toContain('listen_type');
-      expect(kinds).not.toContain('dialogue'); // u01.l5 dialogue has a speak line
+      expect(kinds).not.toContain('dialogue'); // a dialogue has a speak line or is a narrated story
       const { log } = playPerfect(l, 'f', { skipSpeaking: true, skipListening: true });
       expect(log).toEqual([]);
     }

@@ -1,0 +1,129 @@
+id: u09.l4
+type: grammar
+newItems:
+- g.biddi_verb
+- f.bahibb_X
+- c.ma_bahibb
+- w.milh
+- w.zeit
+- w.basal
+- w.toom
+reviewItems:
+- f.biddi_akol_X
+- f.biddi_ashrab_X
+- w.khubz
+- w.lahm
+- w.ruzz
+- w.enab
+- w.rumman
+- w.ahwe
+- w.shay
+- w.zaaki
+exercises:
+- kind: intro_card
+  item: g.biddi_verb
+- kind: intro_card
+  item: f.bahibb_X
+- kind: intro_card
+  item: c.ma_bahibb
+- kind: intro_card
+  item: w.milh
+- kind: intro_card
+  item: w.zeit
+- kind: intro_card
+  item: w.basal
+- kind: intro_card
+  item: w.toom
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: מילים שכבר מכירים
+  bodyHe: |-
+    עוד מילות אוכל שנשמעות כמו עברית:
+    - {ar:ملح} = מלח
+    - {ar:بصل} = בצל
+    - {ar:عنب} = ענב
+    - {ar:رمّان} = רימון (ā ערבית = o עברית)
+    - {ar:ثوم} = שום (ת ערבית = ש עברית)
+    - {ar:زيت} = זית (שמן זית)
+  examples:
+  - ar: ملح
+    heTranslit: מִלְח
+  - ar: زيت
+    heTranslit: זֵית
+- kind: fill_gap
+  sentence:
+    ar: بدّي آكل خبز مع جبنة
+    heTranslit: בִּדִּי אַאכוֹל ח'ֻבְּז מַע ג'ִבְּנֶה
+  gapIndex: 1
+  options:
+  - آكل
+  - تاكل
+  - تاكلي
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: بدّي آكل سلطة وحمّص.
+    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וְחֻמֻּצ.
+  gapIndex: 1
+  options:
+  - آكل
+  - تاكل
+  - تاكلي
+  answer: 0
+- kind: listen_select
+  prompt: w.basal
+  options:
+  - בצל
+  - שום
+  - מלח
+  - שמן
+  answer: 0
+- kind: translate_select
+  promptHe: אני {אוהב|אוהבת} קפה
+  options:
+  - ar: بحبّ القهوة
+    heTranslit: בַּחִבּ אִלְאַהְוֶה
+  - ar: ما بحبّ القهوة
+    heTranslit: מַא בַּחִבּ אִלְאַהְוֶה
+  - ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+  - ar: القهوة زاكية
+    heTranslit: אִלְאַהְוֶה זַאכְיֶה
+  answer: 0
+- kind: tile_build
+  promptHe: אני לא {אוהב|אוהבת} בצל
+  answer:
+    ar: ما بحبّ البصل
+    heTranslit: מַא בַּחִבּ אִלְבַּצַל
+  distractors:
+  - ثوم
+  - زيت
+  - ملح
+- kind: tile_build
+  promptHe: אני {אוהב|אוהבת} בשר עם שום
+  answer:
+    ar: بحبّ اللحم مع الثوم
+    heTranslit: בַּחִבּ אִלְלַחְם מַע אִתּוּם
+  distractors:
+  - بصل
+  - رز
+  - خبز
+- kind: tile_build
+  promptHe: אני {אוהב|אוהבת} לחם עם שמן
+  answer:
+    ar: بحبّ الخبز مع الزيت
+    heTranslit: בַּחִבּ אִלְח'ֻבְּז מַע אִזֵּית
+  distractors:
+  - ملح
+  - جبنة
+  - بيض
+- kind: type_ar
+  promptHe: אני לא {אוהב|אוהבת} שום
+  answers:
+  - ما بحبّ الثوم
+  - ما بحب الثوم
+- kind: speak
+  promptHe: "אמרו בקול: אני אוהב חומוס מאוד"
+  target:
+    ar: بحبّ الحمّص كتير
+    heTranslit: בַּחִבּ אִלְחֻמֻּצ כְּתִיר

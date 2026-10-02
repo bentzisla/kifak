@@ -133,7 +133,14 @@ function registerInCourse(u) {
   const section = sections.items.find((s) => s.get('id') === u.section);
   if (!section) fail(`course.yaml has no section ${u.section}; add it first`);
   const units = section.get('units');
-  if (units.items.some((x) => x.get('id') === u.id)) return;
+  const existing = units.items.find((x) => x.get('id') === u.id);
+  if (existing) {
+    if (existing.get('dir') !== u.dir) {
+      existing.set('dir', u.dir);
+      fs.writeFileSync(f, doc.toString({ lineWidth: 0, indentSeq: false }));
+    }
+    return;
+  }
   units.add(doc.createNode({ id: u.id, titleHe: u.titleHe, dir: u.dir }));
   fs.writeFileSync(f, doc.toString({ lineWidth: 0, indentSeq: false }));
 }

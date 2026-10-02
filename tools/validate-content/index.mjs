@@ -94,6 +94,8 @@ function msaHits(text, bl) {
   return hits;
 }
 
+const HEBREW_LETTER_RE = /[\u05D0-\u05EA]/;
+
 /** Recursively lint every `ar` / `arVocalized` string; skip anything under `msaContrast`. */
 function lintTree(node, where, file, bl, report) {
   if (Array.isArray(node)) {
@@ -104,6 +106,7 @@ function lintTree(node, where, file, bl, report) {
       const p = where ? `${where}.${k}` : k;
       if ((k === 'ar' || k === 'arVocalized') && typeof v === 'string') {
         for (const msg of msaHits(v, bl)) report.error(file, p, `${msg} in "${v}"`);
+        if (HEBREW_LETTER_RE.test(v)) report.error(file, p, `Hebrew letters inside Arabic text "${v}"`);
       } else {
         lintTree(v, p, file, bl, report);
       }
@@ -528,6 +531,9 @@ function lintSlashGender(node, where, file, report) {
     // Inline markup is {ar:يا} (Arabic) and {b:שם} (emphasis); French quotes « » and half-written markup are rejected.
     const bad = BAD_RICH_RE.exec(node);
     if (bad && /[א-ת]/.test(node)) report.error(file, where, `Use {ar:…} for Arabic and {b:…} for emphasis in Hebrew copy (found "${bad[0]}")`);
+    for (const [tok, inner] of node.matchAll(/\{ar:([^}]*)\}/g)) {
+      if (HEBREW_LETTER_RE.test(inner)) report.error(file, where, `Hebrew letters inside Arabic markup "${tok}"`);
+    }
   } else if (Array.isArray(node)) node.forEach((v, i) => lintSlashGender(v, `${where}[${i}]`, file, report));
   else if (isObj(node)) {
     for (const [k, v] of Object.entries(node)) {

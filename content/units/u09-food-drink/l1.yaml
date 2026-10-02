@@ -1,0 +1,136 @@
+id: u09.l1
+type: intro
+newItems:
+- f.biddi_akol_X
+- f.biddi_ashrab_X
+- w.jawaan
+- w.atshaan
+- w.khubz
+- c.biddak_takol
+- c.biddak_tishrab
+reviewItems:
+- w.ahwe
+- w.shay
+- w.mayy
+- w.aseer
+- w.haleeb
+- w.sukkar
+- f.biddi_X
+- f.biddak_X
+- c.shu_biddak
+- w.kbeer
+- c.law_samaht
+- c.la_shukran
+exercises:
+- kind: intro_card
+  item: f.biddi_akol_X
+- kind: intro_card
+  item: f.biddi_ashrab_X
+- kind: tip_card
+  titleHe: בלי "ל-" לפני הפועל
+  bodyHe: |-
+    בעברית: אני רוצה ל-אכול.
+    בערבית אין "ל-": אחרי {ar:بدّي} בא הפועל ישר.
+    - {ar:بدّي آكل} = אני רוצה לאכול
+    - {ar:بدّي أشرب} = אני רוצה לשתות
+  examples:
+  - ar: بدّي آكل
+    heTranslit: בִּדִּי אַאכוֹל
+  - ar: بدّي أشرب
+    heTranslit: בִּדִּי אַשְרַבּ
+- kind: intro_card
+  item: w.jawaan
+- kind: intro_card
+  item: w.atshaan
+- kind: intro_card
+  item: w.khubz
+- kind: intro_card
+  item: c.biddak_takol
+- kind: intro_card
+  item: c.biddak_tishrab
+- kind: listen_select
+  prompt: w.jawaan
+  options:
+  - רעב
+  - צמא
+  - עייף
+  - שבע
+  answer: 0
+- kind: listen_select
+  prompt: w.atshaan
+  options:
+  - שבע
+  - צמא
+  - רעב
+  - עייף
+  answer: 1
+- kind: listen_select
+  prompt: w.khubz
+  options:
+  - חלב
+  - קפה
+  - לחם
+  - מים
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدّي آكل
+      heTranslit: בִּדִּי אַאכוֹל
+    he: אני רוצה לאכול
+  - ar:
+      ar: بدّي أشرب
+      heTranslit: בִּדִּי אַשְרַבּ
+    he: אני רוצה לשתות
+  - ar:
+      ar: جوعان
+      heTranslit: ג'וּעַאן
+    he: רעב
+  - ar:
+      ar: عطشان
+      heTranslit: עַטְשַאן
+    he: צמא
+  - ar:
+      ar: خبز
+      heTranslit: ח'ֻבְּז
+    he: לחם
+- kind: translate_select
+  promptHe: אתה רוצה לאכול? (פונים לגבר)
+  options:
+  - ar: بدّك تاكل؟
+    heTranslit: בִּדַּכּ תַאכוֹל?
+  - ar: بدّك تشرب؟
+    heTranslit: בִּדַּכּ תִשְרַבּ?
+  - ar: بدّي آكل
+    heTranslit: בִּדִּי אַאכוֹל
+  - ar: شو بدّك؟
+    heTranslit: שוּ בִּדַּכּ?
+  answer: 0
+- kind: tile_build
+  promptHe: אני {רעב|רעבה}. אני רוצה לאכול!
+  answer:
+    ar: أنا جوعان. بدّي آكل! / أنا جوعانة. بدّي آكل!
+    heTranslit: אַנַא ג'וּעַאן. בִּדִּי אַאכוֹל! / אַנַא ג'וּעַאנֶה. בִּדִּי אַאכוֹל!
+    byGender:
+      m:
+        ar: أنا جوعان. بدّي آكل!
+        heTranslit: אַנַא ג'וּעַאן. בִּדִּי אַאכוֹל!
+      f:
+        ar: أنا جوعانة. بدّي آكل!
+        heTranslit: אַנַא ג'וּעַאנֶה. בִּדִּי אַאכוֹל!
+  distractors:
+  - عطشان
+  - شاي
+  - خبز
+- kind: speak
+  promptHe: "אמרו בקול: אני {צמא|צמאה}, אני רוצה לשתות מים"
+  target:
+    ar: أنا عطشان. بدّي أشرب مي! / أنا عطشانة. بدّي أشرب مي!
+    heTranslit: אַנַא עַטְשַאן. בִּדִּי אַשְרַבּ מַיּ! / אַנַא עַטְשַאנֶה. בִּדִּי אַשְרַבּ מַיּ!
+    byGender:
+      m:
+        ar: أنا عطشان. بدّي أشرب مي!
+        heTranslit: אַנַא עַטְשַאן. בִּדִּי אַשְרַבּ מַיּ!
+      f:
+        ar: أنا عطشانة. بدّي أشرب مي!
+        heTranslit: אַנַא עַטְשַאנֶה. בִּדִּי אַשְרַבּ מַיּ!

@@ -1,0 +1,147 @@
+id: u09.l3
+type: listening
+newItems:
+- w.zaaki
+- w.helw
+- w.shbaan
+- c.sahhteen
+- w.enab
+- w.rumman
+- w.lahm
+reviewItems:
+- w.akel
+- w.hummus
+- w.ruzz
+- w.salata
+- w.khubz
+- w.ahwe
+- w.sukkar
+- w.kteer
+- w.kaman
+- c.yislamo
+exercises:
+- kind: intro_card
+  item: w.zaaki
+- kind: intro_card
+  item: w.helw
+- kind: intro_card
+  item: w.shbaan
+- kind: intro_card
+  item: c.sahhteen
+- kind: intro_card
+  item: w.enab
+- kind: intro_card
+  item: w.rumman
+- kind: intro_card
+  item: w.lahm
+- kind: tip_card
+  titleHe: ⚠ לחם? לא!
+  bodyHe: |-
+    {ar:لحم} נשמע כמו "לחם", אבל זה בשר.
+    לחם הוא {ar:خبز}.
+    - {ar:لحم} = בשר
+    - {ar:خبز} = לחם
+  examples:
+  - ar: بدّي آكل لحم
+    heTranslit: בִּדִּי אַאכוֹל לַחְם
+  - ar: بدّي آكل خبز
+    heTranslit: בִּדִּי אַאכוֹל ח'ֻבְּז
+- kind: listen_select
+  prompt: w.zaaki
+  options:
+  - טעים
+  - מתוק
+  - מלוח
+  - חם
+  answer: 0
+- kind: listen_select
+  prompt: w.lahm
+  options:
+  - לחם
+  - בשר
+  - חלב
+  - גבינה
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: زاكي
+      heTranslit: זַאכִּי
+    he: טעים
+  - ar:
+      ar: حلو
+      heTranslit: חִלוּ
+    he: מתוק
+  - ar:
+      ar: شبعان
+      heTranslit: שַבְעַאן
+    he: שבע
+  - ar:
+      ar: عنب
+      heTranslit: עִנַבּ
+    he: ענבים
+  - ar:
+      ar: رمّان
+      heTranslit: רֻמַּאן
+    he: רימון
+- kind: tile_build
+  promptHe: האוכל טעים מאוד!
+  answer:
+    ar: الأكل زاكي كتير!
+    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר!
+  distractors:
+  - حلو
+  - لحم
+  - شبعان
+- kind: tile_build
+  promptHe: אני רוצה לאכול אורז ובשר
+  answer:
+    ar: بدّي آكل رز ولحم
+    heTranslit: בִּדִּי אַאכוֹל רֻזּ וְלַחְם
+  distractors:
+  - خبز
+  - زاكي
+  - عنب
+- kind: tile_build
+  promptHe: אני {שבע|שבעה}. האוכל טעים מאוד!
+  answer:
+    ar: أنا شبعان. الأكل زاكي كتير! / أنا شبعانة. الأكل زاكي كتير!
+    heTranslit: אַנַא שַבְעַאן. אִלְאַכֶל זַאכִּי כְּתִיר! / אַנַא שַבְעַאנֶה. אִלְאַכֶל זַאכִּי כְּתִיר!
+    byGender:
+      m:
+        ar: أنا شبعان. الأكل زاكي كتير!
+        heTranslit: אַנַא שַבְעַאן. אִלְאַכֶל זַאכִּי כְּתִיר!
+      f:
+        ar: أنا شبعانة. الأكل زاكي كتير!
+        heTranslit: אַנַא שַבְעַאנֶה. אִלְאַכֶל זַאכִּי כְּתִיר!
+  distractors:
+  - جوعان
+  - رمّان
+  - حلو
+- kind: listen_type
+  audio: c.sahhteen
+  answers:
+  - صحّتين
+  - صحتين
+- kind: speak
+  promptHe: "אמרו בקול: הענבים מתוקים והרימון מתוק גם"
+  target:
+    ar: العنب حلو، والرمّان حلو كمان
+    heTranslit: אִלְעִנַבּ חִלוּ, וְאִרֻּמַּאן חִלוּ כַּמַאן
+- kind: speak_respond
+  questionAudio:
+    ar: تفضّل، صحّتين! / تفضّلي، صحّتين!
+    heTranslit: תְפַצַּ'ל, צַחְתֵין! / תְפַצַּ'לִי, צַחְתֵין!
+    byGender:
+      m:
+        ar: تفضّل، صحّتين!
+        heTranslit: תְפַצַּ'ל, צַחְתֵין!
+      f:
+        ar: تفضّلي، صحّتين!
+        heTranslit: תְפַצַּ'לִי, צַחְתֵין!
+  promptHe: מגישים לכם אוכל ואומרים בתיאבון. הודו להם.
+  expected:
+  - ar: يسلمو!
+    heTranslit: יִסְלַמוּ!
+  - ar: شكرا كتير!
+    heTranslit: שֻכְּרַן כְּתִיר!
