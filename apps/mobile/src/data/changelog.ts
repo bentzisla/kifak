@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.2.1',
+    date: '2026-10-02',
+    items: [
+      'הסברים מסודרים: שורה לכל כינוי וביטוי, והערבית לא מתערבבת עם העברית',
+      'בשיחות, אייקון ההשמעה נשאר בתוך הבועה גם בהודעות ארוכות',
+      'תרגילי "סרבו" ו"בבקשה לאישה/לגבר" מנוסחים ברור יותר',
+    ],
+  },
+  {
     version: '1.2.0',
     date: '2026-10-02',
     items: [
