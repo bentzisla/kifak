@@ -11,6 +11,7 @@ import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
+import { ProgressHistory } from './ProgressHistory';
 import { ResetProgress } from './ResetProgress';
 
 function Stat({ value, label }: { value: number; label: string }) {
@@ -123,6 +124,8 @@ export function ProfileScreen() {
           <Stat value={todayXp} label="XP היום" />
           <Stat value={lessons} label="שיעורים" />
         </Card>
+
+        <ProgressHistory />
 
         <LevelMap testID="profile-level-map" />
 
