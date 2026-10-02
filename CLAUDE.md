@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, Unit 1 content and a content validator. Scope changes now go through a new ADR in `docs/adr/`. Implementation has started: the pnpm monorepo from `docs/02-architecture.md` §2 exists with the pure-TS packages; the Expo app (`apps/mobile`) plays Units 1–4 with checkpoints, practice reviews and settings.
+A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, optimized for getting learners speaking everyday sentences as fast as possible. The **spec phase is closed and final** (2026-10-01): design docs, curriculum, delegation templates, content validator, and ADRs. Scope changes go through a new ADR in `docs/adr/`. The pnpm monorepo from `docs/02-architecture.md` §2 is in place; the Expo app (`apps/mobile`) plays **Units 1–8** with checkpoints, practice reviews, profile/settings, tip cards / explainHe (ADR 0005), and a level map. Lexicon items remain `reviewStatus: draft` until a human native reviewer approves them.
 
 ## Commands
 
@@ -28,8 +28,8 @@ Hebrew content copy marks Arabic as `{ar:يا}` and emphasis as `{b:שם}` (rend
 
 - `packages/content-schema`: Zod mirror of docs/05 §2 plus the compiled `CourseBundle` type and `lessonOrder()`.
 - `packages/core`: pure TS, no RN. `answer-match/` (Arabic/transliteration normalization, typo "almost", tiles, speech scoring), `engine/` (immutable lesson session: `createSession` / `submit` / `advance` / `finishSession`), `progress/` (local day, XP, streak, guided path + Continue), `srs/` (ts-fsrs adapter, practice picking). Time is always passed in; never call `Date.now()` inside core.
-- `apps/mobile`: Expo Router app. `src/ui` (design tokens from docs/03 + primitives), `src/data` (content access, `ProgressRepo` on expo-sqlite+Drizzle with a localStorage version for web, zustand `useAppStore`), `src/features/lesson` (player: one component per exercise kind over core's engine), `src/features/{onboarding,learn,complete}`. Audio is an expo-speech placeholder until native recordings exist (`src/features/audio`).
-- `tools/build-packs`: content compiler. Relative imports are extensionless (Metro bundles these packages from source).
+- `apps/mobile`: Expo Router app. `src/ui` (design tokens from docs/03 + primitives), `src/data` (content access, `ProgressRepo` on expo-sqlite+Drizzle with a localStorage version for web, zustand `useAppStore`), `src/features/lesson` (player: one component per exercise kind over core's engine), `src/features/{onboarding,learn,complete,practice,profile,speech,reminder}`. Audio prefers bundled Azure neural-TTS clips (`src/features/audio`, generated via `tools/tts-azure`); falls back to device `expo-speech` when a clip is missing. Prefer one shared `expo-audio` player (a player-per-clip leaks native AudioTracks).
+- `tools/build-packs`: content compiler. `tools/unit-pack`: import/export a whole unit as one `.pack.yaml`. Relative imports are extensionless (Metro bundles these packages from source).
 
 ## Source-of-truth documents (read before changing related things)
 
@@ -38,7 +38,7 @@ Hebrew content copy marks Arabic as `{ar:يا}` and emphasis as `{b:שם}` (rend
 | `docs/00-vision.md` | Goals, non-negotiable pedagogical principles. Wins any conflict. |
 | `docs/04-curriculum.md` | **Linguistic constitution**: reference dialect (§2), MSA Guard (§3), Hebrew transliteration (§4), scope & sequence (§5), QA (§7). |
 | `docs/05-content-schema.md` | Content types (`ArText`, `LexiconItem`, `Lesson`, 15 `Exercise` kinds), answer matching, validator rules. The Zod schema/validator must mirror it. |
-| `docs/adr/` | Scope decisions that override older text anywhere: 0001 no business features, 0002 v1 reliability-first cuts, 0003 restores typing + optional STT and sets a fixed guided path, 0004 uses the device's own speech recognizer (no backend). |
+| `docs/adr/` | Scope decisions that override older text anywhere: 0001 no business features, 0002 v1 reliability-first cuts, 0003 restores typing + optional STT and sets a fixed guided path, 0004 uses the device's own speech recognizer (no backend), 0005 tip cards / explainHe / gendered Hebrew / level map / changelog. |
 | `docs/02-architecture.md` | Stack and 🔒 decisions (Expo/RN, SQLite+Drizzle local-only, FSRS, only a stateless `stt-proxy` backend in v1). Changing a 🔒 item needs an ADR in `docs/adr/`. |
 | `docs/01-product-spec.md`, `docs/03-design-system.md`, `docs/screens/` | Features (marked v1 / later), gamification rules, UI. |
 | `delegation/` | How work is split across model tiers + brief templates. |
