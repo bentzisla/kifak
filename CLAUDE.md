@@ -61,7 +61,7 @@ Hebrew content copy marks Arabic as `{ar:يا}` and emphasis as `{b:שם}` (rend
 
 ## Working with delegation
 
-Unit specs follow `delegation/templates/unit-spec.md` with `docs/curriculum/u01.md` as the exemplar; lesson YAML follows `delegation/templates/lesson-content.md` with `content/units/u01-greetings/` as the exemplar. When delegating to a cheaper model, hand it a filled template with exact file paths and acceptance checks — don't ask it to explore. Review output with `delegation/templates/review-checklist.md`.
+Unit specs follow `delegation/templates/unit-spec.md` with `docs/curriculum/u01.md` as the exemplar; lesson YAML follows `delegation/templates/lesson-content.md` with `content/units/u01-greetings/` as the exemplar. When delegating to a cheaper model, hand it a filled template with exact file paths and acceptance checks — don't ask it to explore. Review output with `delegation/templates/review-checklist.md`. To get a whole unit from another model in one file, hand it `delegation/unit-pack/FORMAT.md` + `TEMPLATE.yaml`; import its `.pack.yaml` with `node tools/unit-pack/index.mjs import <file>` (`export <unitId>` goes the other way), then run `pnpm validate-content`.
 
 ## Language conventions
 

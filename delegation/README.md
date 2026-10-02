@@ -38,6 +38,7 @@ T1 writes/updates constitution docs + template
 |---|---|
 | [templates/unit-spec.md](templates/unit-spec.md) | T1→T2: write a unit spec. Exemplar: [docs/curriculum/u01.md](../docs/curriculum/u01.md) |
 | [templates/lesson-content.md](templates/lesson-content.md) | T2→T2/T3: turn a unit spec into lesson YAML |
+| [unit-pack/FORMAT.md](unit-pack/FORMAT.md) | Any model: write a WHOLE unit (vocab, translations, transliteration, lessons, dialogue) as one `.pack.yaml`; start from [TEMPLATE.yaml](unit-pack/TEMPLATE.yaml); `node tools/unit-pack/index.mjs import` turns it into `content/` |
 | [templates/screen-spec.md](templates/screen-spec.md) | T1→T2: specify a screen |
 | [templates/t3-task.md](templates/t3-task.md) | T2→T3: leaf task |
 | [templates/review-checklist.md](templates/review-checklist.md) | T2/T1: review output |
