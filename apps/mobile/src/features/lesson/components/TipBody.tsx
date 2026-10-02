@@ -59,5 +59,5 @@ export function TipBody({ text, variant = 'heBody', color }: { text: string; var
 const styles = StyleSheet.create({
   wrap: { gap: space.s2, alignSelf: 'stretch' },
   item: { flexDirection: rowFromRight, alignItems: 'flex-start', gap: space.s2 },
-  text: { textAlign: 'right' },
+  text: { textAlign: 'auto' },
 });

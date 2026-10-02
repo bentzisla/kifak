@@ -103,7 +103,7 @@ export function TypeAr({ exercise, onAnswerChange, disabled, onSubmit }: Exercis
     <View style={styles.wrap}>
       <Prompt>כתבו בערבית</Prompt>
       <Card variant="soft">
-        <AppText variant="heBody" style={{ textAlign: 'right' }}>
+        <AppText variant="heBody" style={{ textAlign: 'auto' }}>
           {exercise.promptHe}
         </AppText>
       </Card>
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   field: { gap: space.s4, alignSelf: 'stretch' },
   toggle: { flexDirection: 'row', height: 48, borderRadius: 14, borderWidth: 2, overflow: 'hidden' },
   half: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  input: { minHeight: 56, borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s5, writingDirection: 'rtl', textAlign: 'right' },
+  input: { minHeight: 56, borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s5, writingDirection: 'rtl', textAlign: 'auto' },
   inputAr: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize },
   inputHe: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize },
 });

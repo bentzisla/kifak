@@ -14,13 +14,13 @@ export function TipCard({ exercise, gender }: ExerciseProps<'tip_card'>) {
   const { play, enabled } = useArabicAudio();
   return (
     <ScrollView contentContainerStyle={styles.wrap} testID="tip-card">
-      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'right' }}>
+      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
         רגע של הבנה · אפשר לדלג
       </AppText>
       <Card variant="tip" style={styles.card}>
         <View style={styles.titleRow}>
           <Icon name="lightbulb" size={26} color="primary" />
-          <AppText variant="heH2" style={{ flex: 1, textAlign: 'right' }}>
+          <AppText variant="heH2" style={{ flex: 1, textAlign: 'auto' }}>
             {RLM + markArabic(exercise.titleHe)}
           </AppText>
         </View>
