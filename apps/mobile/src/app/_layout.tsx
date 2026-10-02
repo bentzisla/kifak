@@ -18,6 +18,14 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 if (Platform.OS !== 'web') {
   I18nManager.allowRTL(true);
   I18nManager.forceRTL(true);
+} else if (typeof document !== 'undefined' && !document.querySelector('[data-hide-expo-fast-refresh]')) {
+  // Expo's DevLoadingView (`.__expo_fast_refresh`) is a 42×42 #1B1D1E square:
+  // position:fixed; bottom:8px; left:8px; z-index:9999. After bundle events it
+  // often stays on screen and covers the tab bar / bottom button row.
+  const style = document.createElement('style');
+  style.setAttribute('data-hide-expo-fast-refresh', '');
+  style.textContent = '.__expo_fast_refresh{display:none!important}';
+  document.head.appendChild(style);
 }
 
 export default function RootLayout() {
