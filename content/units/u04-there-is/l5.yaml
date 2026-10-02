@@ -1,4 +1,4 @@
-# TODO(native): "أنا عندي شاحن" (Karim) — is the explicit أنا natural/emphatic here, or drop it?
+# TODO(native): Abu Samir referring to Karim in the third person (عنده) instead of Karim offering the charger — natural?
 id: u04.l5
 type: real_life
 newItems:
@@ -242,34 +242,23 @@ exercises:
     hintHe: 'שאלו את אבו סמיר אם יש לו מטען'
   - speaker: abu_samir
     text:
-      ar: لأ، ما عندي شاحن.
-      heTranslit: לַאא, מַא עִנְדִי שַאחֶן.
-  - speaker: karim
-    text:
-      ar: أنا عندي شاحن. تفضّل! / أنا عندي شاحن. تفضّلي!
-      heTranslit: אַנַא עִנְדִי שַאחֶן. תְפַצַּ'ל! / אַנַא עִנְדִי שַאחֶן. תְפַצַּ'לִי!
-      byGender:
-        m:
-          ar: أنا عندي شاحن. تفضّل!
-          heTranslit: אַנַא עִנְדִי שַאחֶן. תְפַצַּ'ל!
-        f:
-          ar: أنا عندي شاحن. تفضّلي!
-          heTranslit: אַנַא עִנְדִי שַאחֶן. תְפַצַּ'לִי!
+      ar: لأ، ما عندي شاحن. كريم عنده شاحن.
+      heTranslit: לַאא, מַא עִנְדִי שַאחֶן. כַּרִים עִנְדוֹ שַאחֶן.
   - speaker: user
     text:
-      ar: شكرا كتير يا كريم!
-      heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
+      ar: شكرا كتير يا أبو سمير!
+      heTranslit: שֻכְּרַן כְּתִיר יַא אַבּוּ סַמִיר!
     userTask: select
-    hintHe: 'הודו לכרים על המטען: תודה רבה, כרים'
+    hintHe: 'הודו לאבו סמיר: תודה רבה, אבו סמיר'
     options:
     - ar: ما عندي شاحن
       heTranslit: מַא עִנְדִי שַאחֶן
-    - ar: شكرا كتير يا كريم!
-      heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
-    - ar: العفو يا كريم!
-      heTranslit: אִלְעַפוּ יַא כַּרִים!
+    - ar: شكرا كتير يا أبو سمير!
+      heTranslit: שֻכְּרַן כְּתִיר יַא אַבּוּ סַמִיר!
+    - ar: العفو يا أبو سمير!
+      heTranslit: אִלְעַפוּ יַא אַבּוּ סַמִיר!
     answer: 1
-  - speaker: karim
+  - speaker: abu_samir
     text:
       ar: العفو.
       heTranslit: אִלְעַפוּ.

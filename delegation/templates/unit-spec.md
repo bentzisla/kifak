@@ -19,7 +19,7 @@ Exactly the sections of the exemplar:
 7. **"Hear also" variants** — only common regional variants.
 8. **Culture card(s)** — 0–2.
 9. **Lesson plan** — L1..L5 per §1 lesson structure: new items per lesson (≤ 7), target exercise mix using only `enabledExerciseKinds` from `content/course.yaml`.
-10. **Real-life dialogue** (L5) — 6–10 lines with cast from `docs/01-product-spec.md` §7.
+10. **Real-life dialogue** (L5) — 6–10 lines, **exactly two speakers** (the learner and one character from `docs/01-product-spec.md` §7). Other people may be mentioned in the third person, but they do not speak.
 11. **Open questions for native reviewer** — every item you're not sure of.
 
 ## Acceptance
