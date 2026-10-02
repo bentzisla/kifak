@@ -18,7 +18,7 @@ cd apps/mobile && npx expo start                     # run the app (Expo Go / de
 pnpm --filter @app/mobile export:web && pnpm --filter @app/mobile e2e:web   # plays every unit + checkpoint in Chromium for m and f (CHROMIUM_PATH to override)
 ```
 Add Expo packages with `npx expo install <pkg>` (set `EXPO_OFFLINE=1` if the Expo API is unreachable). The workspace uses `node-linker=hoisted` (.npmrc) for React Native.
-All §3 rules in `docs/05-content-schema.md` are errors, except the token-composition check and the transliterator comparison, which are not implemented yet.
+All §3 rules in `docs/05-content-schema.md` are errors, except the token-composition check and the transliterator comparison (`tools/translit`), which are implemented as **warnings** (exit 0; tighten to errors later).
 
 **e2e is slow: run it only after large changes** (new exercise kinds, player/engine rewrites, new units), not after copy or style edits; `pnpm check` is the default gate.
 
@@ -29,7 +29,7 @@ Hebrew content copy marks Arabic as `{ar:يا}` and emphasis as `{b:שם}` (rend
 - `packages/content-schema`: Zod mirror of docs/05 §2 plus the compiled `CourseBundle` type and `lessonOrder()`.
 - `packages/core`: pure TS, no RN. `answer-match/` (Arabic/transliteration normalization, typo "almost", tiles, speech scoring), `engine/` (immutable lesson session: `createSession` / `submit` / `advance` / `finishSession`), `progress/` (local day, XP, streak, guided path + Continue), `srs/` (ts-fsrs adapter, practice picking). Time is always passed in; never call `Date.now()` inside core.
 - `apps/mobile`: Expo Router app. `src/ui` (design tokens from docs/03 + primitives), `src/data` (content access, `ProgressRepo` on expo-sqlite+Drizzle with a localStorage version for web, zustand `useAppStore`), `src/features/lesson` (player: one component per exercise kind over core's engine), `src/features/{onboarding,learn,complete,practice,profile,speech,reminder}`. Audio prefers bundled Azure neural-TTS clips (`src/features/audio`, generated via `tools/tts-azure`); falls back to device `expo-speech` when a clip is missing. Prefer one shared `expo-audio` player (a player-per-clip leaks native AudioTracks).
-- `tools/build-packs`: content compiler. `tools/unit-pack`: import/export a whole unit as one `.pack.yaml`. Relative imports are extensionless (Metro bundles these packages from source).
+- `tools/build-packs`: content compiler. `tools/unit-pack`: import/export a whole unit as one `.pack.yaml`. `tools/translit`: rule-based Arabic→Hebrew for validator warnings. Relative imports are extensionless (Metro bundles these packages from source).
 
 ## Source-of-truth documents (read before changing related things)
 

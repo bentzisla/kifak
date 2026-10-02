@@ -2,6 +2,7 @@ import type { InputMode } from '@app/core';
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Card, space, type, useTheme } from '@/ui';
 
@@ -11,12 +12,6 @@ import { CantListenButton } from '../components/CantListenButton';
 import { Prompt } from '../components/Prompt';
 import { lightHaptic } from '../haptics';
 import type { ExerciseProps } from '../types';
-
-/**
- * Last typing input mode. The prefs store has no `typingInputMode` field yet, so it lives for the app session
- * only (module scope). TODO: move to user prefs when the field exists (docs/screens/lesson-player.md §3 E2).
- */
-let lastMode: InputMode = 'ar';
 
 interface FieldProps {
   /** Mode switch shown (type_ar / listen_type); type_translit is translit-only. */
@@ -31,7 +26,9 @@ interface FieldProps {
 function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmit }: FieldProps) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const [mode, setMode] = useState<InputMode>(forcedMode ?? lastMode);
+  const typingInputMode = useAppStore((s) => s.prefs.typingInputMode);
+  const updatePrefs = useAppStore((s) => s.updatePrefs);
+  const [mode, setMode] = useState<InputMode>(forcedMode ?? typingInputMode);
   const [text, setText] = useState('');
   const [focused, setFocused] = useState(false);
 
@@ -39,7 +36,7 @@ function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmi
 
   const toggle = () => {
     const next: InputMode = mode === 'ar' ? 'translit' : 'ar';
-    lastMode = next;
+    void updatePrefs({ typingInputMode: next });
     setMode(next);
     setText('');
     onAnswerChange(undefined);

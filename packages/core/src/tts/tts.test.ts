@@ -5,37 +5,38 @@ import { phoneticArabicFromTranslit as conv } from './translitToArabic';
 
 // Real heTranslit values from content/lexicon/*.yaml and content/units/*/*.yaml (expected = dialect-phonetic Arabic).
 const CASES: Array<[string, string]> = [
-  ['מַע אִסַּלַאמֶה', 'مَعْ إِسَّلَامِه'], // ma' issalāme (not ma'a as-salāmah)
+  ['מַע אִסַּלַאמֶה', 'مَع إِسَّلَامِه'], // ma' issalāme (not ma'a as-salāmah); bare word-final consonants (no sukun)
   ['מַרְחַבַּא', 'مَرْحَبَا'],
-  ['כִּיפַכּ', 'كِيفَكْ'],
-  ['כִּיפִכּ?', 'كِيفِكْ؟'],
+  ['כִּיפַכּ', 'كِيفَك'],
+  ['כִּיפִכּ?', 'كِيفِك؟'],
   ['אִלְחַמְדִלְלַה', 'إِلْحَمْدِلَّه'], // sukun-lam + lam merge into a geminate
   ['מְנִיחַה', 'مِنِيحَه'], // final -ah is ه, never ة
-  ["צַבַּאח אִלְח'ֵיר", "صَبَاحْ إِلْخِيرْ"],
+  ["צַבַּאח אִלְח'ֵיר", "صَبَاح إِلْخِير"],
   ['אַהְוֶה', 'أَهْوِه'], // qahwe: ق is a glottal stop
   ['יִסְלַמוּ', 'يِسْلَمُو'],
-  ['תַמַאם', 'تَمَامْ'],
+  ['תַמַאם', 'تَمَام'],
   ['אַנַא', 'أَنَا'],
   ['אִנְתִ', 'إِنْتِ'],
-  ['שוּ אִסְמִכּ?', 'شُو إِسْمِكْ؟'], // bare consonant + וּ takes damma
-  ['כֻּלּוֹ תַמַאם', 'كُلُّو تَمَامْ'], // וֹ = long o, dagesh = shadda
-  ['לַו סַמַחְתּ', 'لَوْ سَمَحْتْ'], // ַו = aw
-  ['מִן וֵין אִנְתַ?', 'مِنْ وِينْ إِنْتَ؟'], // ֵי long e -> ِي
+  ['שוּ אִסְמִכּ?', 'شُو إِسْمِك؟'], // bare consonant + וּ takes damma
+  ['כֻּלּוֹ תַמַאם', 'كُلُّو تَمَام'], // וֹ = long o, dagesh = shadda
+  ['לַו סַמַחְתּ', 'لَوْ سَمَحْت'], // ַו = aw (mater keeps its sukun); bare final ת
+  ['מִן וֵין אִנְתַ?', 'مِن وِين إِنْتَ؟'], // ֵי long e -> ِي
   ['עִנְדִי טַאוְלֶה', 'عِنْدِي طَاوْلِه'],
-  ["אַהּ, פִי! תְפַצַּ'ל.", "أَهْ، فِي! تِفَضَّلْ."], // mapiq, ص' = ض, initial sheva -> kasra
-  ["ג'ַוַּאל", "جَوَّالْ"],
-  ['לַאא', 'لَاأْ'], // long ā + glottal stop
-  ['עִנְדִכּ וַאְת?', 'عِنْدِكْ وَأْتْ؟'], // wa't: ق = ء with sukun
+  ["אַהּ, פִי! תְפַצַּ'ל.", "أَه، فِي! تِفَضَّل."], // mapiq, ص' = ض, initial sheva -> kasra
+  ["ג'ַוַּאל", "جَوَّال"],
+  ['לַאא', 'لَاأ'], // long ā + glottal stop
+  ['עִנְדִכּ וַאְת?', 'عِنْدِك وَأْت؟'], // wa't: ق = ء with sukun (mid-word)
   ['וּאִנְתִ?', 'وَإِنْتِ؟'], // word-initial conjunction וּ
   ["אַנַא מְמַרֵּצ'ֶה", "أَنَا مِمَرِّضِه"],
   ['בִּדְּהַא', 'بِدّهَا'], // geminate without vowel: no sukun after the shadda
   ['אַנַא אִסְמִי ___', 'أَنَا إِسْمِي'], // blanks dropped
-  ['פִי ___ · עִנְד + כינוי', 'فِي، عِنْدْ'], // unvocalised editor note dropped
-  ['כִּיפִכּ? (לאישה)', 'كِيفِكْ؟'], // parenthesised hint dropped
-  ['אַהְלַן וּסַהְלַן! כִּיפַכּ / כִּיפִכּ?', 'أَهْلَنْ وَسَهْلَنْ! كِيفَكْ؟'], // first alternative, tail punctuation kept
-  ['שְוַיּ', 'شِوَيْ'],
-  ['תִּלִפוֹן', 'تِلِفُونْ'],
+  ['פִי ___ · עִנְד + כינוי', 'فِي، عِنْد'], // unvocalised editor note dropped
+  ['כִּיפִכּ? (לאישה)', 'كِيفِك؟'], // parenthesised hint dropped
+  ['אַהְלַן וּסַהְלַן! כִּיפַכּ / כִּיפִכּ?', 'أَهْلَن وَسَهْلَن! كِيفَك؟'], // first alternative, tail punctuation kept
+  ['שְוַיּ', 'شِوَي'],
+  ['תִּלִפוֹן', 'تِلِفُون'],
   ['תְשַׁרַּפְנַא', 'تِشَرَّفْنَا'],
+  ['שַאחֶן', 'شَاحِن'], // charger: bare final ن (Azure truncates شَاحِنْ)
 ];
 
 describe('phoneticArabicFromTranslit: real content', () => {

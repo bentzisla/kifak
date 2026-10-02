@@ -40,7 +40,8 @@ cd tools/validate-content && npm test
 - **Exercises**: known kinds only; select-style `answer` indexes in range; `type_ar` accepts `answers` and/or `answersByGender`; dialogue lines: `speaker` must be `user` or an id in `characters.yaml` (also for `checkpoint.turns`), `userTask: select` needs `options` and an in-range `answer`.
 - **ArText**: every object with an `ar` string needs `heTranslit` (except `msaContrast`).
 - **MSA lint** (`lint/msa-blocklist.yaml`): every `ar` and `arVocalized` string anywhere in lexicon, unit and lesson files (recursively: byGender, options, dialogue lines, grammarTip examples, checkpoint, ...) is checked, skipping anything under `msaContrast`. Plain Arabic strings in `type_ar`/`listen_type` answers, `tile_build`/dialogue distractors and `fill_gap` options are checked too. Diacritics and tatweel are stripped before whole-word / multi-word-phrase matching; regex patterns run on both raw and stripped text.
-- Not implemented yet: lexicon-token composition check and auto-transliterator comparison (§3).
+- **Token composition** (§3): every lesson `ar` (and plain Arabic answers/distractors/options) must be a known lexicon stem with `introducedIn` ≤ that lesson, or composed of such stems plus character `nameAr` from `characters.yaml`, after clitic splitting (`و ب ل ال` prefixes; `ي ك و ها نا كم هم` suffixes). Slash alternatives are checked per side; `___` blanks are skipped. **Implemented as a warning** (not an error yet).
+- **Auto-transliterator** (§3): `tools/translit` compares authored `heTranslit` to a rule-based Arabic→Hebrew rendering (docs/04 §4; dialect defaults ق→א, ث→ת, ذ→ד, ج→ג׳), after the same `normalizeTranslit` folding as `packages/core`. Skips `translitOverride: true` and anything under `msaContrast`. **Implemented as a warning** (not an error yet).
 
 ## Fixtures
 

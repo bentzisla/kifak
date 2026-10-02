@@ -58,6 +58,7 @@ const userPrefs = sqliteTable('user_prefs', {
   reminderEnabled: integer('reminder_enabled', { mode: 'boolean' }).notNull().default(false),
   reminderTime: text('reminder_time').notNull().default('20:00'),
   lastSeenVersion: text('last_seen_version'),
+  typingInputMode: text('typing_input_mode').notNull().default('ar'),
 });
 
 const SCHEMA_SQL = `
@@ -81,6 +82,7 @@ export function initSchema(sqlite: SQLiteDatabase): void {
     ['reminder_enabled', 'INTEGER NOT NULL DEFAULT 0'],
     ['reminder_time', "TEXT NOT NULL DEFAULT '20:00'"],
     ['last_seen_version', 'TEXT'],
+    ['typing_input_mode', "TEXT NOT NULL DEFAULT 'ar'"],
   ];
   for (const [col, def] of added) {
     if (!have.has(col)) sqlite.execSync(`ALTER TABLE user_prefs ADD COLUMN ${col} ${def}`);
@@ -111,6 +113,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         reminderEnabled: row.reminderEnabled,
         reminderTime: row.reminderTime,
         lastSeenVersion: row.lastSeenVersion ?? undefined,
+        typingInputMode: row.typingInputMode === 'translit' ? 'translit' : 'ar',
       };
     },
     async savePrefs(p) {
@@ -130,6 +133,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         reminderEnabled: p.reminderEnabled,
         reminderTime: p.reminderTime,
         lastSeenVersion: p.lastSeenVersion ?? null,
+        typingInputMode: p.typingInputMode,
       };
       db.insert(userPrefs).values(values).onConflictDoUpdate({ target: userPrefs.id, set: values }).run();
     },

@@ -13,5 +13,7 @@ On the PC, after content changes:
 5. commit `apps/mobile/assets/audio/tts/*.mp3` + `apps/mobile/src/features/audio/ttsAssets.ts` (+ `manifest.json`)
 
 Notes: the key = first 16 hex of FNV-1a-64 over `voice|ttsText` (`packages/core/src/tts/ttsKey.ts`, shared with the app).
+Changing `phoneticArabicFromTranslit` (or any `heTranslit`) changes `ttsText` → new keys; old mp3s become orphans until
+you re-run steps 3–4 with `-- --prune`. Until then the app falls back to device TTS (same phonetic string).
 `manifest.mjs` needs Node >= 22.6 (runs the shared TypeScript via `--experimental-strip-types`); `generate.mjs` needs Node >= 18.
 `ttsAssets.ts` is generated from the mp3s actually present; both scripts rewrite it. `samples.mjs` is the separate voice audition.

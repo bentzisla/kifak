@@ -173,5 +173,44 @@ check('missing heTranslit is an error', hasErr(noTranslit, /missing heTranslit/)
 const missingDir = run(path.join(here, 'fixtures', 'does-not-exist'));
 check('missing content dir exits 2', missingDir.code === 2);
 
+const hasWarn = (r, re) => r.json && r.json.warnings.some((e) => re.test(e.message));
+
+console.log('item 7: token composition + translit warnings');
+const badToken = mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'speak').target = { ar: 'زرقطيس', heTranslit: 'זַרַקְטִיס' };
+}));
+check('unknown lesson Arabic stem is a warning (not error)', badToken.code === 0 && hasWarn(badToken, /not composed of known/) &&
+  !(badToken.json.errors || []).some((e) => /not composed of known/.test(e.message)));
+const knownToken = mutated((edit) => edit(L1, (d) => {
+  // مرحبا is a known lexicon stem at u01.l1
+  d.exercises.find((e) => e.kind === 'speak').target = { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' };
+}));
+check(
+  'known lexicon stem does not warn on composition',
+  !knownToken.json.warnings.some((w) => /not composed of known/.test(w.message) && /"مرحبا"/.test(w.message)),
+);
+
+const badHe = mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'read_select').prompt = { ar: 'مرحبا', heTranslit: 'בננה' };
+}));
+check('heTranslit mismatch is a warning (not error)', badHe.code === 0 && hasWarn(badHe, /heTranslit mismatch/) &&
+  !(badHe.json.errors || []).some((e) => /heTranslit mismatch/.test(e.message)));
+const overrideOk = mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'read_select').prompt = {
+    ar: 'أهلين', heTranslit: 'בננה', translitOverride: true,
+  };
+}));
+check(
+  'translitOverride skips heTranslit mismatch warning',
+  !overrideOk.json.warnings.some((w) => /أهلين/.test(w.message) && /heTranslit mismatch/.test(w.message)),
+);
+const msaExempt = mutated((edit) => edit('lexicon/items.yaml', (d) => {
+  d.items[2].msaContrast = { ar: 'لماذا', note: 'MSA only in contrast' };
+}));
+check(
+  'msaContrast tree is exempt from translit comparison',
+  !msaExempt.json.warnings.some((w) => /لماذا/.test(w.message)),
+);
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

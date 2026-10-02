@@ -32,7 +32,9 @@
  *   Sheva (or no vowel at all) on a consonant -> sukun ْ, except
  *     - word-initial sheva (תְפַצַּ'ל, מְעַלֵּם): Arabic cannot start with sukun, so it becomes a kasra (tifaddal, mi'allem);
  *     - a sukun consonant followed by the same consonant (לְלַ in אִלְחַמְדִלְלַה) merges into one geminate;
- *     - a word-final ה after a vowel carries no mark (it is the vowel's carrier, see below).
+ *     - a word-final ה after a vowel carries no mark (it is the vowel's carrier, see below);
+ *     - any other word-final consonant is left bare (no sukun): Azure ar-JO neural (and some device voices)
+ *       often truncate a final sukun coda (e.g. شَاحِنْ → "shaah"); a bare ن/ك/م… is pronounced in full.
  *   Dagesh = gemination -> shadda ّ (letter, shadda, vowel). §4 says dagesh on בּ/כּ/פּ marks distinction AND doubling,
  *   but the content writes every b/k with a dagesh (plain ב would be v), so on ב כ פ the dagesh is NOT read as doubling.
  *   On ת the dagesh doubles only after a short vowel mid-word. A dagesh on a word-final consonant (אַהּ, סַמַחְתּ) is a mapiq, not doubling.
@@ -186,7 +188,7 @@ function convertWord(word: string): string {
     let mark = '';
     if (vowel) mark = HARAKA[vowel];
     else if (i === 0) mark = c.sheva ? KASRA : ''; // word-initial schwa -> kasra (tifaddal), never a leading sukun
-    else if (c.ch === 'ה' && isFinal && !c.dagesh && prev && (prev.vowel || prevRole!.kind === 'mater')) mark = '';
+    else if (isFinal) mark = ''; // bare coda (see header): final ה carrier, and Azure-safe final consonants
     else mark = SUKUN;
     if (gem && mark === SUKUN) mark = ''; // a geminate without a vowel (בִּדְּהַא) is just the shadda
     out += ar + (gem ? SHADDA : '') + mark;

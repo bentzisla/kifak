@@ -7,6 +7,7 @@ import { AppText, Card, space, type, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
+import { TipBody } from '../components/TipBody';
 import type { ExerciseProps } from '../types';
 
 /** intro_card: shows one new item with audio; no answer, the shell shows "המשך" immediately. */
@@ -20,6 +21,7 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
 
   const spoken = resolveGender(item.text, gender).ar;
   const hasGender = !!item.text.byGender?.m && !!item.text.byGender?.f;
+  const grammarHe = item.kind === 'grammar';
 
   return (
     <View style={styles.wrap}>
@@ -30,9 +32,13 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
           </AppText>
         </View>
         <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" />
-        <AppText variant="heBodyStrong" style={{ textAlign: 'center' }}>
-          {item.he.join(' / ')}
-        </AppText>
+        {grammarHe ? (
+          <TipBody text={item.he.join('\n')} />
+        ) : (
+          <AppText variant="heBodyStrong" style={{ textAlign: 'center' }}>
+            {item.he.join(' / ')}
+          </AppText>
+        )}
         <View style={styles.audioRow}>
           <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(exercise.item)} testID="audio" />
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.item, { slow: true })} testID="audio-slow" />

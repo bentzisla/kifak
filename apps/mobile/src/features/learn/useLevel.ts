@@ -1,4 +1,4 @@
-import { levelEstimate, type LevelEstimate, type LevelSection } from '@app/core';
+import { levelEstimate, studyPace, type LevelEstimate, type LevelSection } from '@app/core';
 import { useMemo } from 'react';
 
 import { course, getUnit, useAppStore } from '@/data';
@@ -19,18 +19,35 @@ function plannedSections(): LevelSection[] {
   });
 }
 
-/** The learner's level position and the time estimate to B2, from lessons finished and the daily goal. */
-export function useLevel(dailyGoalOverride?: number): LevelEstimate {
+/**
+ * The learner's level position and time-to-B2 estimate.
+ * Pace comes from recent XP history when available; otherwise the daily goal.
+ * `paceOverrideMinutes` is a what-if (e.g. double pace) that keeps the same progress snapshot.
+ */
+export function useLevel(paceOverrideMinutes?: number): LevelEstimate {
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
   const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
+  const recentXpDays = useAppStore((s) => s.recentXpDays);
   const completedLessons = useMemo(
     () => steps.slice(0, nextIndex).filter((st) => st.kind === 'lesson').length,
     [steps, nextIndex],
   );
   const sections = useMemo(plannedSections, []);
+  const pace = useMemo(
+    () => studyPace({ recentXpByDay: recentXpDays, dailyGoalMinutes: minutes }),
+    [recentXpDays, minutes],
+  );
   return useMemo(
-    () => levelEstimate({ sections, completedLessons, dailyGoalMinutes: dailyGoalOverride ?? minutes }),
-    [sections, completedLessons, minutes, dailyGoalOverride],
+    () =>
+      levelEstimate({
+        sections,
+        completedLessons,
+        dailyGoalMinutes: minutes,
+        paceMinutesPerDay: paceOverrideMinutes ?? pace.minutesPerDay,
+        paceSource: pace.fromHistory ? 'history' : 'goal',
+        paceActiveDays: pace.activeDays,
+      }),
+    [sections, completedLessons, minutes, pace, paceOverrideMinutes],
   );
 }

@@ -1,8 +1,9 @@
-import { LEVELS, type Level } from '@app/core';
-import { View } from 'react-native';
+import { heG, LEVELS, PACE_LOOKBACK_DAYS, type Level } from '@app/core';
+import { router } from 'expo-router';
+import { Pressable, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, useTheme } from '@/ui';
+import { AppText, Card, Icon, ProgressBar, useTheme } from '@/ui';
 
 import { useLevel } from './useLevel';
 
@@ -32,20 +33,36 @@ export function formatMonths(months: number): string {
   return Number.isInteger(years) ? `כ-${years} שנים` : `כ-${Math.floor(years)} שנים וחצי`;
 }
 
+function formatPaceMinutes(minutes: number): string {
+  const rounded = minutes < 5 ? Math.round(minutes * 10) / 10 : Math.round(minutes);
+  if (rounded === 1) return 'דקה אחת';
+  if (rounded === 2) return 'שתי דקות';
+  return `${rounded} דקות`;
+}
+
+function percentHe(fraction: number): string {
+  return `${Math.round(Math.max(0, Math.min(1, fraction)) * 100)}%`;
+}
+
 /**
- * Where the learner is on the Pre-A1 .. B2 scale, what that level means in real life, and a rough time estimate.
- * The scale runs in reading direction (starts on the right in RTL).
+ * Full level map for Learn: position on Pre-A1→B2, lesson/hours progress, meaning, and a pace-based
+ * time-to-B2 estimate (recent XP, falling back to the daily goal).
  */
 export function LevelMap({ testID = 'level-map' }: { testID?: string }) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const goalMinutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
   const est = useLevel();
-  const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
-  const doubledMinutes = Math.min(60, minutes * 2);
+  const doubledMinutes = Math.min(120, Math.round(est.paceMinutesPerDay * 2));
   const doubled = useLevel(doubledMinutes);
   const p = Math.max(0, Math.min(4, est.position));
   const ratio = p / 4;
   const next = est.nextLevel;
+  const paceLine =
+    est.paceSource === 'history'
+      ? `בקצב שלך (ממוצע ${formatPaceMinutes(est.paceMinutesPerDay)} ביום ב-${PACE_LOOKBACK_DAYS} הימים האחרונים, ${est.paceActiveDays} ימי לימוד) — בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`
+      : `עדיין אין מספיק היסטוריה, אז לפי היעד היומי (${goalMinutes} דקות) — בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`;
 
   return (
     <Card variant="flat" style={{ gap: theme.space.s5 }} testID={testID}>
@@ -62,6 +79,28 @@ export function LevelMap({ testID = 'level-map' }: { testID?: string }) {
           </AppText>
         </View>
         <AppText variant="heBody">{MEANING[est.level]}</AppText>
+        <AppText variant="heCaption" color="textTertiary">
+          הסולם הוא לפי CEFR לדיבור יומיומי (לא לקריאה ולכתיבה בערבית ספרותית).
+        </AppText>
+      </View>
+
+      {/* Progress toward B2: lessons on the path + hours on the scale. */}
+      <View style={{ gap: theme.space.s3 }} testID="level-progress">
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: theme.space.s3 }}>
+          <AppText variant="heBodyStrong">ההתקדמות ל-{iso('B2')}</AppText>
+          <AppText variant="heSmall" color="textSecondary" testID="level-progress-pct">
+            {percentHe(est.fractionToTarget)}
+          </AppText>
+        </View>
+        <ProgressBar ratio={est.fractionToTarget} variant="thin" />
+        <AppText variant="heSmall" color="textSecondary" testID="level-lessons">
+          {`${est.completedLessons} מתוך ${est.plannedLessons} שיעורים במסלול · כ-${Math.round(est.hoursDone)} מתוך ${Math.round(est.hoursDone + est.hoursToTarget)} שעות לימוד מודרך`}
+        </AppText>
+        {next ? (
+          <AppText variant="heCaption" color="textTertiary">
+            {`עד ${iso(next)}: עוד כ-${Math.round(est.hoursToNext)} שעות (${percentHe(est.fractionToNext)} בתוך הרמה הנוכחית).`}
+          </AppText>
+        ) : null}
       </View>
 
       {/* The scale: 5 equal columns; the track spans the centres of the first and last column. */}
@@ -121,7 +160,7 @@ export function LevelMap({ testID = 'level-map' }: { testID?: string }) {
             <Icon name="clock" size={18} color="primary" />
           </View>
           <AppText variant="heBodyStrong" style={{ flex: 1 }} testID="level-estimate">
-            {`בקצב היעד היומי שלך (${minutes} דקות) — בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}`}
+            {paceLine}
           </AppText>
         </View>
         {next ? (
@@ -129,15 +168,69 @@ export function LevelMap({ testID = 'level-map' }: { testID?: string }) {
             {`עד ${iso(next)} (${MEANING[next].replace(/\.$/, '')}): בערך ${formatMonths(est.monthsToNext)}.`}
           </AppText>
         ) : null}
-        {minutes < 60 ? (
+        {est.paceMinutesPerDay < 60 ? (
           <AppText variant="heSmall" color="textSecondary">
-            {`ב-${doubledMinutes} דקות ביום: בערך ${formatMonths(doubled.monthsToTarget)} ל-${iso('B2')}.`}
+            {heG(
+              `אם {תכפיל|תכפילי} את הקצב (כ-${formatPaceMinutes(doubledMinutes)} ביום): בערך ${formatMonths(doubled.monthsToTarget)} ל-${iso('B2')}.`,
+              gender,
+            )}
           </AppText>
         ) : null}
         <AppText variant="heCaption" color="textTertiary">
-          זו הערכה גסה, לא מדידה. כדי להגיע ל-B2 צריך גם הרבה שיחה אמיתית עם דוברי ערבית מחוץ לאפליקציה.
+          זו הערכה גסה לפי זמן לימוד באפליקציה, לא מדידה. כדי להגיע ל-B2 צריך גם הרבה שיחה אמיתית עם דוברי ערבית מחוץ לאפליקציה.
         </AppText>
       </View>
     </Card>
+  );
+}
+
+/**
+ * Compact summary for Profile: same numbers as LevelMap, links to Learn for the full explanation.
+ */
+export function LevelSummary({ testID = 'level-summary' }: { testID?: string }) {
+  const { theme } = useTheme();
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const est = useLevel();
+  const paceHint =
+    est.paceSource === 'history'
+      ? `לפי הקצב שלך · ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}`
+      : `לפי היעד היומי · ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}`;
+
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={heG(`הרמה ${est.level}, ${paceHint}. לפתיחת הפירוט במסך הלמידה`, gender)}
+      onPress={() => router.push('/learn')}
+    >
+      <Card variant="flat" style={{ gap: theme.space.s3 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s3 }}>
+          <View style={{ flex: 1, gap: theme.space.s1 }}>
+            <AppText variant="heCaption" color="textSecondary">
+              הרמה שלך
+            </AppText>
+            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: theme.space.s3 }}>
+              <AppText variant="heH2" color="primary" testID="level-current">
+                {iso(est.level)}
+              </AppText>
+              <AppText variant="heSmall" color="textSecondary">
+                {percentHe(est.fractionToTarget)} ל-{iso('B2')}
+              </AppText>
+            </View>
+          </View>
+          <Icon name="chevron" size={20} color="textTertiary" />
+        </View>
+        <ProgressBar ratio={est.fractionToTarget} variant="thin" />
+        <AppText variant="heSmall" color="textSecondary" numberOfLines={2}>
+          {MEANING[est.level]}
+        </AppText>
+        <AppText variant="heCaption" color="textTertiary" testID="level-estimate">
+          {`${est.completedLessons}/${est.plannedLessons} שיעורים · ${paceHint}`}
+        </AppText>
+        <AppText variant="heCaption" color="primary">
+          {heG('לפירוט המלא — מסך הלמידה', gender)}
+        </AppText>
+      </Card>
+    </Pressable>
   );
 }

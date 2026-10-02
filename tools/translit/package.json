@@ -1,0 +1,14 @@
+{
+  "name": "translit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Arabic → Hebrew rule-based transliterator (docs/04 §4)",
+  "main": "index.mjs",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

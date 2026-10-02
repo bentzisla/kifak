@@ -4,6 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse as parseYaml } from 'yaml';
+import {
+  characterStems,
+  checkLessonTokenComposition,
+  lexiconStemsAt,
+} from './tokens.mjs';
+import { checkTranslitTree } from './translit-check.mjs';
 
 const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
 const REVIEW_STATUSES = ['draft', 'model_reviewed', 'native_approved'];
@@ -464,6 +470,47 @@ export function validate(contentDir) {
     lintSlashGender(data, '', file, report);
     const exs = isObj(data) && Array.isArray(data.exercises) ? data.exercises : [];
     exs.forEach((ex, i) => isObj(ex) && lintExerciseStrings(ex, `exercises[${i}]`, file, blocklist, report));
+  }
+
+  // §3 heTranslit vs auto-transliterator — WARNING (not error yet)
+  for (const { file, data } of lintFiles) {
+    checkTranslitTree(data, '', (where, ar, expected, got) => {
+      report.warn(file, where, `heTranslit mismatch for "${ar}": expected "${expected}" got "${got}"`);
+    });
+  }
+
+  // §3 lesson token composition — WARNING (not error yet)
+  const charStemSet = characterStems([...ctx.characters.values()]);
+  if (fs.existsSync(unitsDir)) {
+    for (const unitDir of fs.readdirSync(unitsDir).sort()) {
+      const unitPath = path.join(unitsDir, unitDir);
+      if (!fs.statSync(unitPath).isDirectory()) continue;
+      const unitFile = path.join(unitPath, 'unit.yaml');
+      if (!fs.existsSync(unitFile)) continue;
+      let unit;
+      try { unit = loadYaml(unitFile); } catch { continue; }
+      const listed = Array.isArray(unit && unit.lessons) ? unit.lessons : [];
+      for (const key of listed) {
+        const lf = path.join(unitPath, `${key}.yaml`);
+        if (!fs.existsSync(lf)) continue;
+        let lesson;
+        try { lesson = loadYaml(lf); } catch { continue; }
+        const lessonId = (lesson && lesson.id) || (unit && unit.id ? `${unit.id}.${key}` : key);
+        const lessonOrd = lessonOrder(lessonId);
+        const known = new Set([...lexiconStemsAt(ctx.lexicon, lessonOrd), ...charStemSet]);
+        checkLessonTokenComposition(lesson, rel(lf), known, (f, where, msg) => report.warn(f, where, msg));
+      }
+      // Checkpoint turns live on the unit
+      if (unit && unit.checkpoint) {
+        const known = new Set([...lexiconStemsAt(ctx.lexicon, null), ...charStemSet]);
+        checkLessonTokenComposition(
+          { exercises: [{ kind: 'dialogue', lines: unit.checkpoint.turns || [] }] },
+          rel(unitFile),
+          known,
+          (f, where, msg) => report.warn(f, where, msg),
+        );
+      }
+    }
   }
 
   return report;

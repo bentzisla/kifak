@@ -5,7 +5,7 @@ import { heG } from '@app/core';
 import { appVersion, changelog, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
-import { LevelMap } from '@/features/learn/LevelMap';
+import { LevelSummary } from '@/features/learn/LevelMap';
 
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
@@ -124,7 +124,7 @@ export function ProfileScreen() {
           <Stat value={lessons} label="שיעורים" />
         </Card>
 
-        <LevelMap testID="profile-level-map" />
+        <LevelSummary testID="profile-level-map" />
 
         <SectionTitle>הגדרות</SectionTitle>
         <Card style={{ gap: 4 }}>

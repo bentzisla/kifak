@@ -13,6 +13,8 @@ export type UserPrefs = {
   dailyGoalMinutes: DailyGoalMinutes;
   /** Hebrew transliteration under Arabic; null = not chosen (use the screen's default). */
   translit: boolean | null;
+  /** Last typing input mode for type_ar / listen_type (remembered across exercises). */
+  typingInputMode: 'ar' | 'translit';
   /** Automatic speech check (default on; off = record & compare only). */
   speechCheck: boolean;
   audioOn: boolean;
@@ -32,6 +34,7 @@ export const defaultPrefs: UserPrefs = {
   includeSection0: true,
   dailyGoalMinutes: 10,
   translit: null,
+  typingInputMode: 'ar',
   speechCheck: true,
   audioOn: true,
   micOn: true,
