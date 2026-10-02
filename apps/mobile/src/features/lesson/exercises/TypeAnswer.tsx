@@ -7,6 +7,7 @@ import { AppText, Card, space, type, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
+import { CantListenButton } from '../components/CantListenButton';
 import { Prompt } from '../components/Prompt';
 import { lightHaptic } from '../haptics';
 import type { ExerciseProps } from '../types';
@@ -112,7 +113,7 @@ export function TypeAr({ exercise, onAnswerChange, disabled, onSubmit }: Exercis
 }
 
 /** listen_type: hear it, type what you heard (Arabic or transliteration). */
-export function ListenType({ exercise, onAnswerChange, disabled, onSubmit }: ExerciseProps<'listen_type'>) {
+export function ListenType({ exercise, onAnswerChange, disabled, onSubmit, onCantListen }: ExerciseProps<'listen_type'>) {
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.audio);
   return (
@@ -123,6 +124,7 @@ export function ListenType({ exercise, onAnswerChange, disabled, onSubmit }: Exe
         <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
       </View>
       <TypingField allowModes disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
+      <CantListenButton onPress={onCantListen} disabled={disabled} />
     </View>
   );
 }

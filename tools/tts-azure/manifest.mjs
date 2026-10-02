@@ -22,7 +22,6 @@ const isArText = (o) => o && typeof o === 'object' && typeof o.ar === 'string' &
 /** key -> manifest row */
 const rows = new Map();
 function add(text, source, speakerGender) {
-  if (text.ar.includes('___')) return; // frame templates with a blank are never spoken whole
   for (const learner of ['m', 'f']) {
     const clip = ttsClipFor(text, learner, speakerGender);
     if (!clip.ttsText.trim()) continue;

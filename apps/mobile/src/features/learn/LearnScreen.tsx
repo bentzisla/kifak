@@ -1,4 +1,4 @@
-import { dailyGoalProgress, dailyGoalXp, stepStatus, type PathStep } from '@app/core';
+import { dailyGoalProgress, stepStatus, type PathStep } from '@app/core';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -29,8 +29,8 @@ function StatsCard() {
   const { theme } = useTheme();
   const streak = useAppStore((s) => s.displayedStreak());
   const todayXp = useAppStore((s) => s.todayXp);
-  const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
-  const goal = dailyGoalProgress(todayXp, dailyGoalXp(minutes));
+  const goalXp = useAppStore((s) => s.goalXp);
+  const goal = dailyGoalProgress(todayXp, goalXp);
   const shown = Math.min(goal.done, goal.goal);
   return (
     <Card variant="flat" style={{ gap: theme.space.s3 }} testID="learn-stats">
@@ -306,6 +306,12 @@ function UnitCard({
                 ))}
               </View>
             )}
+            {(unit?.cultureCards ?? []).map((card) => (
+              <View key={card.titleHe} style={{ gap: theme.space.s2 }} testID={`culture-${unitId}`}>
+                <AppText variant="heSmall" color="textSecondary">{card.titleHe}</AppText>
+                <AppText variant="heBody">{card.bodyHe}</AppText>
+              </View>
+            ))}
           </View>
         )}
       </View>

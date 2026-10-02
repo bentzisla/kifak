@@ -30,4 +30,6 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
   skipSpeaking?: boolean;
   /** "לא יכול/ה לדבר עכשיו" was pressed in a speak exercise. */
   onCantSpeak?: () => void;
+  /** "לא יכול/ה להקשיב עכשיו" was pressed in a listening exercise. */
+  onCantListen?: () => void;
 }

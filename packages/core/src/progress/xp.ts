@@ -8,7 +8,7 @@ export const SPEAK_BONUS_XP = 2;
 /** docs/screens/practice.md: review hero card shows XPBadge +10. */
 export const REVIEW_XP = 10;
 
-export const DAILY_GOAL_MINUTES = [5, 10, 15, 20] as const;
+export const DAILY_GOAL_MINUTES = [5, 10, 15, 20, 30, 45, 60] as const;
 export type DailyGoalMinutes = (typeof DAILY_GOAL_MINUTES)[number];
 /** Assumption (docs only list minutes): 2 XP per minute, so 5 min = one lesson. */
 export const XP_PER_GOAL_MINUTE = 2;
@@ -34,6 +34,24 @@ export function xpOnDay(log: readonly XpLogEntry[], day: LocalDay): number {
 
 export function dailyGoalXp(minutes: DailyGoalMinutes): number {
   return minutes * XP_PER_GOAL_MINUTE;
+}
+
+/** Days of history the adaptive goal looks at. */
+export const ADAPTIVE_GOAL_DAYS = 7;
+
+/**
+ * Today's goal in XP: the chosen goal, nudged toward what the learner actually does. `recent` = XP of each of the last
+ * `ADAPTIVE_GOAL_DAYS` days before today (0 for idle days). With fewer than 2 active days the chosen goal stands;
+ * otherwise the target is 15% above the average active day, rounded to 5 XP and kept between half and double the chosen goal.
+ */
+export function adaptiveGoalXp(minutes: DailyGoalMinutes, recent: readonly number[]): number {
+  const base = dailyGoalXp(minutes);
+  const active = recent.filter((x) => x > 0);
+  if (active.length < 2) return base;
+  const avg = active.reduce((a, b) => a + b, 0) / active.length;
+  const target = Math.round((avg * 1.15) / 5) * 5;
+  const lo = Math.max(10, Math.round(base / 2));
+  return Math.min(base * 2, Math.max(lo, target));
 }
 
 export type DailyGoalProgress = { done: number; goal: number; left: number; fraction: number; reached: boolean };

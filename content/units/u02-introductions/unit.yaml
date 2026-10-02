@@ -81,6 +81,7 @@ checkpoint:
           ar: أنا اسمي دانيالا
           heTranslit: אַנַא אִסְמִי דַּנְיַאלַה
     userTask: speak
+    hintHe: 'אמרו לסמירה שקוראים לכם {דניאל|דניאלה}'
   - speaker: samira
     text:
       ar: من وين إنتَ؟ / من وين إنتِ؟
@@ -97,6 +98,7 @@ checkpoint:
       ar: أنا من تل أبيب. وإنتِ؟
       heTranslit: אַנַא מִן תֵּל אַבִּיב. וּאִנְתִ?
     userTask: speak
+    hintHe: 'אמרו שאתם מתל אביב, ושאלו אותה: ואת?'
   - speaker: samira
     text:
       ar: أنا من الناصرة. تشرّفنا!
@@ -106,6 +108,7 @@ checkpoint:
       ar: الشرف إلنا!
       heTranslit: אִשַּׁרַף אִלְנַא!
     userTask: speak
+    hintHe: 'ענו לה בנימוס: הכבוד שלי'
   rubricHe:
   - הצגה עצמית עם أنا اسمي ושם
   - אמירת מקור עם أنا من ושם עיר

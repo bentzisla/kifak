@@ -6,12 +6,13 @@ import { AppText, space } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
+import { CantListenButton } from '../components/CantListenButton';
 import { ChoiceList } from '../components/ChoiceList';
 import { Prompt } from '../components/Prompt';
 import type { ExerciseProps } from '../types';
 
 /** listen_select (audio -> Hebrew option) and read_select (Arabic text -> Hebrew option). */
-export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result }: ExerciseProps<'listen_select'>) {
+export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result, onCantListen }: ExerciseProps<'listen_select'>) {
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.prompt);
   const promptText = typeof exercise.prompt === 'string' ? lexicon[exercise.prompt]?.text : exercise.prompt;
@@ -32,6 +33,7 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
         correctIndex={result ? exercise.answer : undefined}
         onChange={(index) => onAnswerChange({ kind: 'choice', index })}
       />
+      <CantListenButton onPress={onCantListen} disabled={disabled} />
     </View>
   );
 }

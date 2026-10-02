@@ -93,7 +93,7 @@ items:
     pos: adv
     msaContrast:
       ar: بكم
-      note: "`كم` / `بكم` מופיעים בספרי לימוד; בדיבור שואלים قدّيش"
+      note: "`كم` בכתב; בדיבור قدّيش"
     hearAlso:
       - ar: كدّيش
         heTranslit: כַּדֵּיש

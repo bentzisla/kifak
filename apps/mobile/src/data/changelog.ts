@@ -6,6 +6,18 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.2.0',
+    date: '2026-10-02',
+    items: [
+      'תיקון השמע: גם משפטי השלמה כמו "بدّي ___" מושמעים עכשיו',
+      '"לא {יכול|יכולה} להקשיב עכשיו" בתרגילי האזנה',
+      'בשיחות, כל תור שלכם מסביר מה בדיוק לומר (שם, עיר ועוד)',
+      'היעד היומי מתעדכן לפי הקצב שלכם, ואפשר לבחור עד 60 דקות ביום',
+      'הרחבה על ההגייה של {ar:ق} באזורים שונים בארץ',
+      'הצגת "בדיבור מול ספרותית" קומפקטית, עם הדרך המדוברת למעלה',
+    ],
+  },
+  {
     version: '1.1.1',
     date: '2026-10-01',
     items: [

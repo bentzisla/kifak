@@ -1,9 +1,9 @@
-import { normalizeArabic, resolveGender } from '@app/core';
+import { resolveGender } from '@app/core';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { lexicon } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Card, Icon, space, type, useTheme } from '@/ui';
+import { AppText, Card, space, type, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
@@ -46,26 +46,20 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
       </Card>
       {item.msaContrast && (
         <Card variant="soft" style={styles.msa} testID="msa-contrast">
-          <View style={styles.msaHead}>
-            <Icon name="info" size={18} color="textSecondary" />
-            <AppText variant="heSmall" color="textSecondary">
-              בספרותית אומרים אחרת
-            </AppText>
-          </View>
           <View style={styles.msaRow}>
-            <AppText variant="heCaption" color="textSecondary">
-              בספרותית
-            </AppText>
-            <DiffLine text={item.msaContrast.ar} other={spoken} bg={c.errorSoft} fg={c.onErrorSoft} accent={c.error} base={c.textSecondary} />
-          </View>
-          <View style={styles.msaRow}>
-            <AppText variant="heCaption" color="textSecondary">
+            <AppText variant="heCaption" color="textSecondary" style={styles.msaLabel}>
               בדיבור
             </AppText>
-            <DiffLine text={spoken} other={item.msaContrast.ar} bg={c.successSoft} fg={c.onSuccessSoft} accent={c.success} base={c.text} />
+            <Text style={[styles.ar, { color: c.text }]}>{spoken}</Text>
+          </View>
+          <View style={styles.msaRow}>
+            <AppText variant="heCaption" color="textSecondary" style={styles.msaLabel}>
+              בספרותית
+            </AppText>
+            <Text style={[styles.ar, styles.arMuted, { color: c.textSecondary }]}>{item.msaContrast.ar}</Text>
           </View>
           {!!item.msaContrast.note && (
-            <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
+            <AppText variant="heCaption" color="textSecondary" style={{ textAlign: 'center' }}>
               {item.msaContrast.note}
             </AppText>
           )}
@@ -81,36 +75,9 @@ const styles = StyleSheet.create({
   chip: { position: 'absolute', top: space.s4, end: space.s4, paddingHorizontal: space.s4, borderRadius: 999 },
   audioRow: { flexDirection: 'row', alignItems: 'center', gap: space.s5 },
   genderRow: { flexDirection: 'row', gap: space.s6 },
-  msa: { alignItems: 'stretch', gap: space.s3 },
-  msaHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s2 },
-  msaRow: { alignItems: 'center', gap: 2 },
+  msa: { alignItems: 'stretch', gap: space.s2, paddingVertical: space.s3 },
+  msaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s3 },
+  msaLabel: { minWidth: 56, textAlign: 'center' },
+  arMuted: { fontSize: 20, lineHeight: 28 },
   ar: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize, lineHeight: type.arM.lineHeight, writingDirection: 'rtl', textAlign: 'center' },
 });
-
-const words = (t: string) => t.split(/s+/).filter(Boolean);
-const norm = (w: string) => normalizeArabic(w);
-
-/** Arabic line where the words that do not appear in `other` are bold, tinted and dotted-underlined. */
-function DiffLine({ text, other, bg, fg, accent, base }: { text: string; other: string; bg: string; fg: string; accent: string; base: string }) {
-  const otherSet = new Set(words(other).map(norm));
-  const ws = words(text);
-  return (
-    <Text style={[styles.ar, { color: base }]}>
-      {ws.map((w, i) => {
-        const diff = !otherSet.has(norm(w));
-        return (
-          <Text key={i}>
-            {diff ? (
-              <Text style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: accent }}>
-                {w}
-              </Text>
-            ) : (
-              w
-            )}
-            {i < ws.length - 1 ? ' ' : ''}
-          </Text>
-        );
-      })}
-    </Text>
-  );
-}

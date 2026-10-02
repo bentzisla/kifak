@@ -203,7 +203,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ليس لدي
-    note: אותו דבר
+    note: נשמע ספרותי
   audio:
   - voiceId: samira
     file: c.ma_endi.samira.m4a
