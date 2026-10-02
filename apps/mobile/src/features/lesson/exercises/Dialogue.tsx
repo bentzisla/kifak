@@ -303,22 +303,24 @@ function Turn({
           ) : null}
         </View>
       ) : (
-        <ArabicBlock text={text} gender={gender} showTranslit={showTranslit} size={compact ? 'S' : 'M'} align="start" />
-        {onReplay && (
-          <Pressable
-            onPress={onReplay}
-            accessibilityRole="button"
-            accessibilityLabel={`השמעה, ${name}`}
-            hitSlop={10}
-            testID={`dialogue-replay-${index}`}
-            style={styles.replay}
-          >
-            <Icon name="speaker" size={22} color={playing ? 'primary' : tint} />
-            <AppText variant="heCaption" color="textSecondary">
-              השמעה
-            </AppText>
-          </Pressable>
-        )}
+        <View style={{ gap: space.s2 }}>
+          <ArabicBlock text={text} gender={gender} showTranslit={showTranslit} size={compact ? 'S' : 'M'} align="start" />
+          {onReplay ? (
+            <Pressable
+              onPress={onReplay}
+              accessibilityRole="button"
+              accessibilityLabel={`השמעה, ${name}`}
+              hitSlop={10}
+              testID={`dialogue-replay-${index}`}
+              style={styles.replay}
+            >
+              <Icon name="speaker" size={22} color={playing ? 'primary' : tint} />
+              <AppText variant="heCaption" color="textSecondary">
+                השמעה
+              </AppText>
+            </Pressable>
+          ) : null}
+        </View>
       )}
       {verdict && (
         <AppText variant="heSmall" style={{ color: verdict === 'wrong' ? colors.error : colors.success }}>
