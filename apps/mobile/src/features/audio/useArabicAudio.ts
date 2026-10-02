@@ -21,16 +21,28 @@ export interface PlayOptions {
 /** Rate of the "slow" button on a bundled clip (the clips are already synthesized at -10%). */
 const SLOW_RATE = 0.7;
 
+/**
+ * Every playback request and how it was served, for the e2e (`window.__audioTrace` on web): `bundled` = the Azure
+ * clip, `device` = the fallback voice (no clip for this utterance: fix the content/manifest), `none` = nothing.
+ */
+export const audioTrace: { text: string; via: 'bundled' | 'device' | 'none' }[] = [];
+function trace(text: string, via: 'bundled' | 'device' | 'none'): void {
+  if (audioTrace.length < 5000) audioTrace.push({ text, via });
+  if (typeof window !== 'undefined') (window as unknown as { __audioTrace?: typeof audioTrace }).__audioTrace = audioTrace;
+}
+
 /** Resolve a target to `{ itemId?, text }` for the addressee gender. Unknown item ids resolve to undefined. */
 function resolveTarget(
   target: AudioTarget,
   gender: 'm' | 'f',
 ): { itemId?: string; text: string; heTranslit?: string; source: TtsText } | undefined {
   if (typeof target === 'string') {
-    const item = lexicon[target];
-    if (!item) return undefined;
+    // An item id, or (feedback "correct answer") a bare Arabic string: map it to its lexicon item so the bundled clip is found.
+    const id = lexicon[target] ? target : itemsForArabic([target], lexicon)[0];
+    const item = id ? lexicon[id] : undefined;
+    if (!item) return { text: target, source: { ar: target, heTranslit: '' } };
     const r = resolveGender(item.text, gender);
-    return { itemId: target, text: r.ar, heTranslit: r.heTranslit, source: item.text };
+    return { itemId: id, text: r.ar, heTranslit: r.heTranslit, source: item.text };
   }
   const r = resolveGender(target, gender);
   return { itemId: itemsForArabic([r.ar], lexicon)[0], text: r.ar, heTranslit: r.heTranslit, source: target };
@@ -41,7 +53,32 @@ function resolveTarget(
  * `ttsClipFor`, the same key tools/tts-azure/manifest.mjs generates), played with expo-audio. Fallback, for any
  * utterance without a bundled clip (not generated yet, or web without the asset): the device voice via expo-speech.
  */
-let clipPlayer: AudioPlayer | null = null;
+/**
+ * ONE player for the whole app, reused for every clip (`replace`). A player per clip leaks a native AudioTrack each
+ * time (`remove()` only drops the JS registry entry): after ~30 clips Android refuses new tracks and all audio goes silent.
+ */
+let sharedPlayer: AudioPlayer | null = null;
+let audioPlayersCreated = 0; // e2e asserts this stays 1 (a player per clip leaks native AudioTracks)
+let currentHooks: { onStart: () => void; onEnd: () => void } | null = null;
+
+function getPlayer(): AudioPlayer {
+  if (!sharedPlayer) {
+    const p = createAudioPlayer(null);
+    audioPlayersCreated++;
+    if (typeof window !== 'undefined') (window as unknown as { __audioPlayers?: number }).__audioPlayers = audioPlayersCreated;
+    p.addListener('playbackStatusUpdate', (st) => {
+      if (st.didJustFinish) endClip();
+    });
+    sharedPlayer = p;
+  }
+  return sharedPlayer;
+}
+
+function endClip(): void {
+  const h = currentHooks;
+  currentHooks = null;
+  h?.onEnd();
+}
 
 /** Once per app run: bundled clips must play with the iPhone silent switch on and after a mic recording. */
 let audioModeSet = false;
@@ -58,15 +95,15 @@ function ensurePlaybackMode(): void {
 }
 
 function stopClip(): void {
-  const p = clipPlayer;
-  clipPlayer = null;
-  if (!p) return;
+  const h = currentHooks;
+  currentHooks = null;
+  if (!h) return;
   try {
-    p.pause();
-    p.remove();
+    sharedPlayer?.pause();
   } catch {
-    // already released
+    // ignore
   }
+  h.onEnd();
 }
 
 function stopSpeech(): void {
@@ -78,34 +115,21 @@ function stopSpeech(): void {
   }
 }
 
-/** Plays a bundled clip; returns false (nothing started) when there is none or the player cannot be created. */
+/** Plays a bundled clip; returns false (nothing started) when there is none or the player cannot be used. */
 function playBundled(source: TtsText, gender: 'm' | 'f', slow: boolean, speakerGender: 'm' | 'f' | undefined, hooks: { onStart: () => void; onEnd: () => void }): boolean {
   const asset = ttsAssets[ttsClipFor(source, gender, speakerGender).key];
   if (asset === undefined) return false;
   ensurePlaybackMode();
   try {
-    const p = createAudioPlayer(asset);
-    clipPlayer = p;
-    const finish = () => {
-      if (clipPlayer === p) {
-        clipPlayer = null;
-        try {
-          p.remove();
-        } catch {
-          // ignore
-        }
-      }
-      hooks.onEnd();
-    };
-    p.addListener('playbackStatusUpdate', (s) => {
-      if (s.didJustFinish) finish();
-    });
-    if (slow) p.setPlaybackRate(SLOW_RATE, 'high');
+    const p = getPlayer();
+    currentHooks = hooks;
+    p.replace(asset);
+    p.setPlaybackRate(slow ? SLOW_RATE : 1, 'high');
     hooks.onStart();
     p.play();
     return true;
   } catch {
-    stopClip();
+    currentHooks = null;
     return false;
   }
 }
@@ -118,7 +142,8 @@ function playClip(
 ): void {
   stopSpeech();
   const slow = opts.slow ?? false;
-  if (playBundled(resolved.source, gender, slow, opts.speakerGender, hooks)) return;
+  if (playBundled(resolved.source, gender, slow, opts.speakerGender, hooks)) return trace(resolved.text, 'bundled');
+  trace(resolved.text, 'device');
   try {
     // Fallback: the device voice reads Arabic script as MSA (maʿa as-salāmah, q, final -at). `heTranslit` encodes
     // the dialect, so speak a phonetic respelling of it.
@@ -160,7 +185,7 @@ export function useArabicAudio() {
     (target: AudioTarget, opts?: PlayOptions) => {
       if (!audioOn) return;
       const resolved = resolveTarget(target, gender);
-      if (!resolved) return;
+      if (!resolved) return trace(typeof target === 'string' ? target : target.ar, 'none');
       const set = (v: boolean) => mounted.current && setPlaying(v);
       playClip(resolved, gender, opts ?? {}, { onStart: () => set(true), onEnd: () => set(false) });
     },

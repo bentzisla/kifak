@@ -68,10 +68,19 @@ async function openRow(id) {
   if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
   await p.locator(`[data-testid="lesson-row-${id}"]:visible`).first().click({ timeout: 8000 }); await pause(1000);
 }
+// Audio: every speaker button on screen must be served by a bundled clip (window.__audioTrace, see useArabicAudio).
+const tapAll = async (selector) => {
+  const l = p.locator(`${selector}:visible`);
+  const n = Math.min(await l.count(), 6);
+  for (let i = 0; i < n; i++) await l.nth(i).click({ timeout: 3000 }).catch(() => {});
+};
+const tapAudio = () => tapAll('[data-testid="audio"], [data-testid="native-audio"], [data-testid^="option-audio-"], [data-testid="example-audio"], [data-testid^="dialogue-replay-"]');
+const audioProblems = () => p.evaluate(() => (window.__audioTrace || []).filter((e) => e.via !== 'bundled'));
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
     try {
+      await tapAudio();
       switch (ex.kind) {
         case 'intro_card': case 'grammar_tip': case 'tip_card': await click('continue'); continue;
         case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say': case 'fill_gap':
@@ -99,6 +108,7 @@ async function playLesson(lesson) {
         default: throw new Error('unhandled ' + ex.kind);
       }
       const v = await p.locator('[data-testid^="verdict-"]:visible').first().getAttribute('data-testid', { timeout: 5000 }).catch(() => 'no-verdict');
+      await tapAll('[data-testid="feedback-audio"]');
       if (v !== 'verdict-correct') { await shot('fail'); console.log('VERDICT', tag, v); badVerdicts++; }
       await click('continue');
     } catch (e) { await shot('fail'); console.log('FAIL', tag, e.message.split('\n')[0]); await b.close(); server.close(); process.exit(1); }
@@ -123,7 +133,19 @@ for (const unit of course.units) {
   }
 }
 await shot('learn-end');
+const traced = await p.evaluate(() => (window.__audioTrace || []).length);
+const noClip = await audioProblems();
+const players = await p.evaluate(() => window.__audioPlayers || 0);
 await b.close(); server.close();
+if (traced < 200) { console.log(`only ${traced} audio requests traced: audio buttons are not exercised`); process.exit(1); }
+if (players > 1) { console.log(`${players} audio players were created (must be exactly 1: a player per clip leaks native AudioTracks)`); process.exit(1); }
+if (noClip.length) {
+  const uniq = [...new Map(noClip.map((e) => [e.text, e])).values()];
+  console.log(`${uniq.length} utterance(s) have no bundled audio clip (device voice / nothing):`);
+  for (const e of uniq.slice(0, 40)) console.log('  ' + e.via + ': ' + e.text);
+  process.exit(1);
+}
 if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); process.exit(1); }
 if (errs.length) { console.log('console errors:', errs.slice(0, 8)); process.exit(1); }
+console.log(`Audio: ${traced} requests, all bundled clips`);
 console.log(`All ${course.units.length} units + checkpoints played end to end (address ${G}, ${Math.round((Date.now() - t0) / 1000)}s): every exercise correct`);

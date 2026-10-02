@@ -146,7 +146,7 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
   if (typeof value !== 'string') {
     return (
       <View style={styles.answerRow}>
-        <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} />
+        <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" />
         <ArabicBlock text={value} gender={gender} showTranslit={showTranslit} size="M" />
       </View>
     );
@@ -155,7 +155,7 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
     const tr = showTranslit ? lexiconTranslit(value, gender) : undefined;
     return (
       <View style={styles.answerRow}>
-        <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} />
+        <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" />
         <View style={{ alignItems: 'center' }}>
           <Text style={[styles.arL, { color: fg }]}>{value}</Text>
           {tr ? <AppText variant="trM" color="textSecondary">{tr}</AppText> : null}
