@@ -19,11 +19,16 @@ interface Props {
  */
 export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, align = 'center' }: Props) {
   const resolved = resolveGender(text, gender);
+  // Chat bubbles (`start`) keep Arabic RTL-right-aligned; prompts stay centered.
+  const textAlign = align === 'center' ? 'center' : 'right';
   return (
-    <View style={align === 'center' ? styles.center : undefined}>
-      <ArabicText text={resolved} size={size} tier={showTranslit ? 'T3' : 'T0'} color={color} style={{ textAlign: 'center' }} />
+    <View style={align === 'center' ? styles.center : styles.start}>
+      <ArabicText text={resolved} size={size} tier={showTranslit ? 'T3' : 'T0'} color={color} style={{ textAlign }} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({ center: { alignItems: 'center' } });
+const styles = StyleSheet.create({
+  center: { alignItems: 'center' },
+  start: { alignItems: 'stretch', alignSelf: 'stretch' },
+});
