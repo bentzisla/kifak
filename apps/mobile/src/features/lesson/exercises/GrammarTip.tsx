@@ -32,7 +32,7 @@ export function GrammarTip({ gender, lessonId }: ExerciseProps<'grammar_tip'>) {
           <AudioButton size="sm" muted={!enabled} onPress={() => play(ex)} testID="example-audio" />
           <View style={{ flex: 1, alignItems: 'center' }}>
             {/* Examples carry their own (gendered) translit note in heTranslit, so always show it. */}
-            <ArabicBlock text={ex} gender={gender} showTranslit size="M" />
+            <ArabicBlock text={ex} gender={gender} showTranslit size="M" glossable />
           </View>
         </Card>
       ))}

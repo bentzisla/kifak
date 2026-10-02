@@ -201,7 +201,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
                 ) : (
                   <View style={styles.bubbleRow}>
                     <View style={{ flexShrink: 1 }}>
-                      <ArabicBlock text={shownText} gender={gender} showTranslit={showTranslit} size={isLast ? 'M' : 'S'} />
+                      <ArabicBlock text={shownText} gender={gender} showTranslit={showTranslit} size={isLast ? 'M' : 'S'} glossable />
                     </View>
                     {!mine && (
                       <Pressable

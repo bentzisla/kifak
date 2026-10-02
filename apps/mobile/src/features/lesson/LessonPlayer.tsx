@@ -1,7 +1,11 @@
 import type { Lesson } from '@app/content-schema';
+import { lessonOrder } from '@app/content-schema';
 import {
   advance,
+  glossConcealFor,
   heG,
+  introducedIdsAt,
+  lookupWordGloss,
   skipListeningFromHere,
   skipSpeakingFromHere,
   createSession,
@@ -14,19 +18,21 @@ import {
   type CheckResult,
   type SessionState,
   type SessionSummary,
+  type WordGloss,
 } from '@app/core';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
-import { getUnit, lexicon, useAppStore } from '@/data';
+import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { AppText, Button, Screen, space, useTheme } from '@/ui';
 
 import { ExerciseView } from './exercises';
 import { ExitDialog } from './components/ExitDialog';
 import { FeedbackSheet } from './components/FeedbackSheet';
 import { LessonHeader } from './components/LessonHeader';
-import { almostHaptic, correctHaptic, wrongHaptic } from './haptics';
+import { GlossProvider, WordGlossHint } from './components/WordGloss';
+import { almostHaptic, correctHaptic, lightHaptic, wrongHaptic } from './haptics';
 import { useLastResult } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
@@ -72,6 +78,54 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const ctx = useMemo(() => ({ addressGender: gender, lexicon }), [gender]);
   const cur = current(session);
   const feedback = session.phase === 'feedback' ? session.lastResult : undefined;
+  const exerciseIndex = cur?.authoredIndex ?? -1;
+
+  const introducedIds = useMemo(
+    () =>
+      introducedIdsAt({
+        lexicon,
+        lessonOrder: lessonOrder(course),
+        lessonId: lesson.id,
+        exercises: lesson.exercises,
+        exerciseIndex,
+      }),
+    [lesson, exerciseIndex],
+  );
+  const conceal = useMemo(
+    () => (cur ? glossConcealFor(cur.exercise, gender) : { meanings: [], translits: [] }),
+    [cur, gender],
+  );
+  const lookupGloss = useCallback(
+    (token: string) => lookupWordGloss({ token, lexicon, introducedIds, gender, conceal }),
+    [introducedIds, gender, conceal],
+  );
+  const [hint, setHint] = useState<{ token: string; gloss: WordGloss } | null>(null);
+  const hintRef = useRef(hint);
+  hintRef.current = hint;
+  const toggleGloss = useCallback(
+    (token: string) => {
+      const g = lookupGloss(token);
+      if (!g) {
+        setHint(null);
+        return;
+      }
+      if (hintRef.current?.token === token) {
+        setHint(null);
+        return;
+      }
+      setHint({ token, gloss: g });
+      lightHaptic();
+    },
+    [lookupGloss],
+  );
+  const dismissGloss = useCallback(() => setHint(null), []);
+  useEffect(() => {
+    setHint(null);
+  }, [session.cursor, session.phase]);
+  const glossApi = useMemo(
+    () => ({ lookup: lookupGloss, activeToken: hint?.token ?? null, toggle: toggleGloss }),
+    [lookupGloss, hint, toggleGloss],
+  );
 
   // ---- engine wiring -------------------------------------------------------------------------------
   const doSubmit = useCallback(
@@ -173,6 +227,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const requeued = !!feedback && feedback.verdict === 'wrong' && kind !== 'match_pairs';
 
   return (
+    <GlossProvider api={glossApi}>
     <Screen gutter={false}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <LessonHeader ratio={progress(session)} onClose={() => setExitOpen(true)} />
@@ -205,6 +260,12 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           )}
         </ScrollView>
 
+        {session.phase === 'answering' && hint ? (
+          <View style={styles.hint}>
+            <WordGlossHint gloss={hint.gloss} onDismiss={dismissGloss} />
+          </View>
+        ) : null}
+
         {cur && feedback ? (
           <FeedbackSheet
             exercise={cur.exercise}
@@ -231,6 +292,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       </KeyboardAvoidingView>
       <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={() => setExitOpen(false)} onLeave={leave} />
     </Screen>
+    </GlossProvider>
   );
 }
 
@@ -238,4 +300,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   body: { flexGrow: 1, paddingHorizontal: space.gutter, paddingTop: space.s5, paddingBottom: space.s7 },
   bar: { paddingHorizontal: space.gutter, paddingTop: space.s3, paddingBottom: space.s5, gap: space.s2 },
+  hint: { paddingHorizontal: space.gutter, paddingBottom: space.s2 },
 });
