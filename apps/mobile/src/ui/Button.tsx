@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Pressable,
   PressableProps,
@@ -74,6 +74,11 @@ export function Button({
   const translateY = useSharedValue(0);
   const isDisabled = disabled || loading;
 
+  // §5 disabled: flat (face flush down), no visible depth edge.
+  useEffect(() => {
+    translateY.value = disabled ? config.depth : 0;
+  }, [disabled, config.depth, translateY]);
+
   const handlePressIn = () => {
     if (isDisabled) return;
     pressedRef.current = true;
@@ -120,15 +125,17 @@ export function Button({
   const styles = StyleSheet.create({
     container: {
       alignSelf: fullWidth ? 'stretch' : 'flex-start',
-    },
-    pressable: {
       width: fullWidth ? '100%' : undefined,
     },
-    // The depth edge sits behind the face, offset down; the face stays in normal flow so the
-    // button sizes to its label (an absolute face collapsed non-fullWidth buttons).
+    pressable: {
+      position: 'relative',
+      overflow: 'visible',
+      width: fullWidth ? '100%' : undefined,
+    },
+    // Depth at the bottom (§5); face stays in normal flow so non-fullWidth buttons size to their label.
     depth: {
       position: 'absolute',
-      top: config.depth,
+      bottom: 0,
       start: 0,
       end: 0,
       height: config.height,
@@ -175,8 +182,7 @@ export function Button({
         accessible
         {...props}
       >
-        {/* Depth layer (always visible beneath) */}
-        <View style={styles.depth} />
+        {!disabled && <View style={styles.depth} />}
 
         {/* Face layer (animates down on press) */}
         <Animated.View style={[styles.faceContainer, animatedFaceStyle]}>
