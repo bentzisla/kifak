@@ -1,0 +1,110 @@
+# Unit pack template. Copy to <unitId>.pack.yaml, replace every "FILL", delete comments you do not need.
+# Full rules: delegation/unit-pack/FORMAT.md. A complete valid example: delegation/unit-pack/example-u03.pack.yaml.
+format: unit-pack/1
+
+unit:
+  id: u09                       # FILL
+  dir: u09-short-slug           # FILL: folder name under content/units
+  section: 1                    # FILL
+  titleHe: FILL                 # short unit title, Hebrew
+  goalHe: 'אחרי היחידה {תוכל|תוכלי} FILL.'
+  canDoHe:                      # 3-5 concrete things, each with an Arabic example
+  - 'FILL: משפט בעברית: {ar:مثال} ("תרגום")'
+  grammarTip:                   # optional; bodyHe <= 40 words, one idea, concrete examples, one line per sentence
+    titleHe: 'FILL כותרת עם {ar:ערבית}'
+    bodyHe: |-
+      FILL משפט פתיחה שמתחיל ממה שהלומד כבר מכיר.
+      - {ar:بدّي} = אני רוצה
+      - {ar:بدّك} = אתה / את רוצה
+    examples:
+    - ar: FILL
+      heTranslit: FILL
+  cultureCards:                 # optional, 0-2
+  - titleHe: FILL
+    bodyHe: |-
+      FILL משפט אחד בכל שורה.
+  openQuestions:                # everything you are unsure about (becomes TODO(native) comments)
+  - 'FILL: האם X נכון בדיבור? / תרגום של Y?'
+
+vocab:                          # EVERY new item: translation + transliteration + where it is introduced
+- id: f.example_X               # frame with ___
+  kind: frame
+  lesson: l1
+  ar: بدّي ___
+  heTranslit: בִּדִּי ___
+  he: [אני רוצה ___]
+- id: w.example                 # word
+  kind: word
+  lesson: l1
+  ar: قهوة
+  heTranslit: אַהְוֶה
+  he: [קפה]
+  pos: noun
+- id: c.example_chunk           # chunk with gender forms
+  kind: chunk
+  lesson: l2
+  ar: شو بدّك؟ / شو بدِّك؟
+  heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
+  byGender:
+    m: {ar: شو بدّك؟, heTranslit: שוּ בִּדַּכּ?}
+    f: {ar: شو بدِّك؟, heTranslit: שוּ בִּדִּכּ?}
+  he:
+  - 'מה {אתה|את} רוצה?'
+# ... up to 7 new items per lesson, 20-35 per unit
+
+lessons:
+- id: l1
+  type: intro                   # intro | frame | listening | grammar | real_life
+  review: []                    # earlier item ids this lesson re-tests
+  exercises:                    # 12-16 (intro_card counts; tip_card/grammar_tip do not)
+  - {kind: intro_card, item: f.example_X}
+  - {kind: intro_card, item: w.example}
+  - kind: tip_card
+    titleHe: FILL
+    bodyHe: |-
+      FILL
+    examples:
+    - {ar: FILL, heTranslit: FILL}
+  - kind: listen_select
+    prompt: w.example
+    options: [קפה, תה, מים, מיץ]
+    answer: 0
+  - kind: match_pairs
+    pairs:
+    - {ar: {ar: قهوة, heTranslit: אַהְוֶה}, he: קפה}
+    - {ar: {ar: FILL, heTranslit: FILL}, he: FILL}
+  - kind: tile_build
+    promptHe: אני רוצה קפה
+    answer: {ar: بدّي قهوة, heTranslit: בִּדִּי אַהְוֶה}
+    distractors: [شاي, مي]
+  # ... more exercises, see FORMAT.md §5 for every kind
+
+- id: l2
+  type: frame
+  review: []
+  exercises: []                 # FILL (from l2 on, >= 50% production exercises)
+
+- id: l3
+  type: listening
+  review: []
+  exercises: []                 # FILL
+
+- id: l4
+  type: grammar
+  review: []
+  exercises: []                 # FILL
+
+- id: l5
+  type: real_life
+  review: []
+  exercises:                    # FILL: ends with a 6-10 line dialogue
+  - kind: dialogue
+    lines:
+    - speaker: abu_samir
+      text: {ar: أهلين!, heTranslit: אַהְלֵין!}
+    - speaker: user
+      text: {ar: بدّي قهوة, heTranslit: בִּדִּי אַהְוֶה}
+      userTask: speak
+      hintHe: 'אמרו לאבו סמיר שאתם רוצים קפה'
+
+# characters:                   # only for a NEW speaker (id, nameAr, nameHe, gender m|f, voiceId, descriptionHe)

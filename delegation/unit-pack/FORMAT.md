@@ -1,0 +1,185 @@
+# Unit pack format (`unit-pack/1`)
+
+One YAML file = one complete unit: vocabulary with translations and transliteration, explanation cards, five lessons of exercises, a dialogue and a checkpoint. The repo's importer turns it into the real content files (`node tools/unit-pack/index.mjs import pack.yaml`), so **you write only the pack**, never `content/` files.
+
+You are an authoring model. Hand back **one file**: `<unitId>.pack.yaml`. Start from `TEMPLATE.yaml` (every field, with comments); `example-u03.pack.yaml` is a real, valid, complete unit (exported from the app) to copy style from.
+
+## 0. Read first
+- `docs/04-curriculum.md` §2 (dialect), §3 (MSA guard), §4 (Hebrew transliteration) are binding.
+- `content/lint/msa-blocklist.yaml`: forms you must not write.
+- The unit's row in `docs/04-curriculum.md` §5 and the previous unit packs / `docs/curriculum/uNN.md`: words already taught may be reused (put them in `review`), **never redefined** in `vocab`.
+
+## 1. Pack skeleton
+
+```yaml
+format: unit-pack/1
+unit:        # §2
+vocab:       # §3: every NEW item, with translation + transliteration
+lessons:     # §4: l1..l5, each with its exercises (§5)
+characters:  # optional: only if you need a speaker not in content/characters.yaml
+```
+
+## 2. `unit`
+| field | required | notes |
+|---|---|---|
+| `id`, `dir`, `section`, `titleHe` | yes | `dir` = `u09-short-slug`; `section` = course section number |
+| `goalHe` | yes | "אחרי היחידה {תוכל\|תוכלי} …", one sentence |
+| `canDoHe` | no | 3-5 concrete things the learner can say, each with a short Arabic example |
+| `frames` | no | defaults to all `vocab` items with `kind: frame` |
+| `grammarTip` | no | `{titleHe, bodyHe, examples[]}`, body ≤ 40 words (see §6) |
+| `cultureCards` | no | `[{titleHe, bodyHe}]`, 0-2 |
+| `checkpoint` | no | `{promptHe, turns[], rubricHe[]}`; turns are dialogue lines (§5 `dialogue`) |
+| `openQuestions` | no | list of strings: everything you are unsure about (words, spelling, translation, gender forms). They become `# TODO(native)` comments. **Doubts go here, never silently into the content.** |
+
+## 3. `vocab`: the word list
+One entry per NEW learnable item (≤ 7 per lesson, 20-35 per unit). Each entry:
+
+```yaml
+- id: w.ahwe            # w. word · c. chunk (fixed phrase/sentence) · f. frame (with ___) · g. grammar pattern
+  kind: word            # word | chunk | frame | grammar
+  lesson: l1            # lesson where it is introduced (it needs an intro_card there)
+  ar: قهوة              # colloquial Arabic, shadda always, no tanween
+  heTranslit: אַהְוֶה    # Hebrew letters + partial niqqud (§7)
+  he: [קפה]             # Hebrew meaning(s): REQUIRED, short, no explanations
+  pos: noun             # optional: noun verb adj adv prep pron particle phrase
+  byGender:             # only if the text addresses someone (you m / you f): both forms
+    m: {ar: بدّك, heTranslit: בִּדַּכּ}
+    f: {ar: بدِّك, heTranslit: בִּדִּכּ}
+  acceptedVariants: [كهوة]                       # optional: other spellings the typing checker accepts
+  hearAlso:                                      # optional: regional variants, shown only as "also heard"
+  - {ar: كهوة, heTranslit: כַּהְוֶה, region: כפרי/משולש}
+  msaContrast: {ar: أريد, note: נשמע כמו תרגום}   # optional: only where a learner who studied MSA would say the MSA form
+  note: free text for the reviewer                # optional, ignored by the importer
+```
+- `id`: `kind prefix` + ASCII slug of the pronunciation (`w.kteer`). Unique across the whole course.
+- A `frame` has `___` in `ar` (`بدّي ___`). A `grammar` item is the pattern shown on its intro card (use a concrete example, e.g. `في شاي · عندي شاي` with he `יש תה (סתם קיים) · יש לי תה (אצלי)`, never an abstract formula).
+- Words you need but are not sure how to say/translate: still write your best form and add it to `openQuestions`.
+
+## 4. `lessons`
+```yaml
+- id: l1
+  type: intro            # intro | frame | listening | grammar | real_life (l5 = real_life)
+  review: [w.ahwe, ...]  # earlier items this lesson re-tests (any unit)
+  exercises: [ ... ]     # 12-16 graded exercises (§5)
+```
+Rules the validator enforces:
+- Every new item has its own `intro_card` in its lesson, **before** it is tested. Items from earlier units need no intro.
+- 12-16 exercises per lesson (`intro_card` counts; `grammar_tip` / `tip_card` do not). From l2 on, ≥ 50% production exercises (kinds marked **P** in §5), denominator excluding `intro_card`, `grammar_tip`, `tip_card`.
+- Only items from this unit, earlier units and character names may appear in Arabic. No new Arabic outside `vocab`.
+- Gender: text addressed to the learner uses `byGender`; the learner's gender is unknown.
+- Suggested arc: l1 and l2 introduce items (≤ 7 each); l3 more items or a skill (listening); l4 grammar / contrast; l5 real life: a `dialogue` with 6-10 lines, plus speaking.
+
+## 5. Exercise kinds (use only these)
+Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…}` for Arabic words and `{b:…}` for bold. `ArText` below = `{ar, heTranslit, byGender?}`.
+
+```yaml
+- {kind: intro_card, item: w.ahwe}                       # shows the item with audio. ungraded
+- kind: tip_card                                          # short explanation card, skippable. ungraded (§6)
+  titleHe: למה אין "אני רוצה"?
+  bodyHe: |-
+    ...
+  examples: [{ar: بدّي قهوة, heTranslit: בִּדִּי אַהְוֶה}]
+- kind: listen_select        # hear Arabic, pick Hebrew. prompt = item id or ArText
+  prompt: w.ahwe
+  options: [קפה, תה, מים, מיץ]
+  answer: 0                  # index into options
+- kind: read_select          # read Arabic, pick Hebrew
+  prompt: {ar: قهوة, heTranslit: אַהְוֶה}
+  options: [...]
+  answer: 0
+- kind: translate_select     # Hebrew -> pick the Arabic
+  promptHe: קפה
+  options: [{ar: قهوة, heTranslit: אַהְוֶה}, ...]
+  answer: 0
+- kind: match_pairs          # 4-5 pairs
+  pairs: [{ar: {ar: قهوة, heTranslit: אַהְוֶה}, he: קפה}, ...]
+- kind: fill_gap            # sentence = the FULL correct sentence; the app blanks the word at gapIndex
+  sentence: {ar: أنا اسمي سميرة. أنا طالبة, heTranslit: ...}
+  gapIndex: 4                # 0-based word index (أنا=0 اسمي=1 سميرة=2 أنا=3 طالبة=4)
+  options: [طالب, طالبة, معلّم]   # the correct word + wrong ones
+  answer: 1                  # index of the correct word in options
+- kind: what_would_you_say   # situation -> pick the right Arabic
+  situationHe: מציעים לך סוכר ו{אתה|את} לא רוצה.
+  options: [ArText, ...]
+  answer: 0
+# production exercises (P):
+- kind: tile_build           # P  build the Arabic sentence from word tiles
+  promptHe: אני רוצה קפה, בבקשה
+  answer: {ar: بدّي قهوة، لو سمحت, heTranslit: ...}
+  alsoAccept: [ArText]       # optional: other complete correct answers
+  distractors: [شاي, مي]     # 2-4 single wrong words (§6)
+- kind: tile_build_he        # P  build the Hebrew sentence from tiles
+  prompt: ArText
+  answerHe: אני רוצה קפה
+  distractorsHe: [תה, מים]
+- kind: type_ar              # P  type Arabic or Hebrew transliteration
+  promptHe: קפה
+  answers: [قهوة]
+  answersByGender: {m: [...], f: [...]}      # optional
+  answersTranslit: [אהווה]                    # optional extra accepted transliterations
+- kind: type_translit        # P  see Arabic, type the Hebrew transliteration
+  prompt: ArText
+  answers: [אהווה]
+- kind: listen_type          # P  dictation. audio = item id or ArText
+  audio: w.ahwe
+  answers: [قهوة]
+- kind: speak                # P  repeat aloud
+  target: ArText
+  promptHe: אמרו בקול
+- kind: speak_respond        # P  answer a spoken question
+  questionAudio: ArText
+  expected: [ArText]         # accepted answers (the first is shown as "you can answer")
+  promptHe: מודים לך. ענו.
+- kind: dialogue             # P  a chat; the learner has the lines with userTask
+  lines:
+  - {speaker: abu_samir, text: ArText}                       # character line (audio)
+  - speaker: user
+    text: ArText
+    userTask: speak          # speak | select | tile_build
+    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # REQUIRED on user turns: what to say, in meaning
+    # select:     options: [ArText...], answer: 0 (no text needed beyond the correct one)
+    # tile_build: distractors: [word, word]
+```
+Every exercise may carry `explainHe`: one short sentence shown after answering ("why").
+Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_samir` (f), `karim` (m), `judy` (f) or `user`. Check `content/characters.yaml`.
+
+## 6. Writing for the learner (the part models get wrong)
+1. **Every instruction says exactly what to do and with whom.** Name the intended answer in meaning ("סרבו בנימוס", "מדברים עם אישה: סמירה"). Never leave open whether the learner should accept or refuse, or whether the address is to a man or a woman. When the answer depends on a gender, the instruction states who is addressed; do not hide it in a name alone.
+2. **Explanations (`tip_card`, `grammarTip`, `cultureCards`) must be instantly intuitive.** Maximum 40 words in `grammarTip.bodyHe`; tip cards ≤ 60. Rules:
+   - One idea per card. Start from something the learner already knows (Hebrew, or an earlier item), then show the new thing with 2-3 **concrete** Arabic examples, not an abstract formula.
+   - Layout is by lines: one sentence per line, written with `|-` and real line breaks. A list of forms is one `- ` line per form (`- {ar:بدّي} = אני רוצה`). Never one long paragraph.
+   - Arabic inside Hebrew text is always `{ar:…}`. No raw Arabic in Hebrew prose.
+   - If you doubt a card is clear, shorten it and add a concrete example instead of more text.
+3. **Distractors** (`tile_build` etc.): same type of word, already learned, never a valid synonym of the answer and never the other gender form of the answer. 2-4 per exercise.
+4. **Typing/tiles:** put every accepted alternative in `alsoAccept` / `answers`. A sentence with an optional word (a name) must not require it unless the prompt asks for it.
+5. Keep `listen_select` options to 4 short Hebrew options, one clearly correct. Mix the position of the correct `answer`.
+
+## 7. Arabic and transliteration rules
+- **Spoken Palestinian/Israeli Levantine only.** No MSA outside `msaContrast`; no Egyptian/Gulf forms. Forbidden: tanween, سوف, لن, لم, ليس, ماذا/لماذا/أين/متى/كيف حالك, أريد, dual/feminine plural verb forms. Check `content/lint/msa-blocklist.yaml`.
+- Pronunciation default: ق = glottal stop (written א in the transliteration), ث = ת (t), ذ = ד (d), ج = ג' (ž). Other pronunciations only in `hearAlso` / `acceptedVariants`.
+- Spelling: the common educated-WhatsApp spelling of colloquial Arabic (`قلب`, `ثلاثة`, `كتير`, `شوي`, `منيح`, `هلّق`). Always write shadda (ّ). Do not write full vowel marks, only where meaning is ambiguous.
+- `heTranslit`: Hebrew letters with partial niqqud, following `docs/04-curriculum.md` §4: ء/ق(ʔ)=א, ج=ג', خ=ח', غ=ע', ض=צ', ص=צ, ط=ט, ع=ע, ث=ת, ذ=ד. Vowels: a=ַ i=ִ u=ֻ/וּ e=ֶ/ֵ o=וֹ. Double letters get dagesh only on בּ כּ פּ. The transliteration of a sentence includes the punctuation of the Arabic.
+- Gendered text: `ar` shows both `m / f` joined with ` / ` and `byGender` has both forms. Example: `ar: بدّك شاي؟ / بدِّك شاي؟`.
+- `reviewStatus` is always draft (the importer sets it). Never claim native approval.
+
+## 8. YAML pitfalls (the importer fails on these)
+- A string containing `{`, `}`, `:`, ` #` or starting with `'`, `"`, `-`, `?`, `[` must be quoted `'...'` (double any `'` inside) or written as a `|-` block. Never put `{אתה|את}` or `{ar:…}` text inside a one-line `[a, b]` list: use a block list (`- '...'`).
+- `key: value` where value has a colon, e.g. `promptHe: 'מדברים עם אישה: סמירה'`, must be quoted.
+- Indent with spaces only. Lines of a `|-` block are indented 2 more than the key.
+- Test: `node -e "require('yaml').parse(require('fs').readFileSync('<file>','utf8'))"` must print nothing.
+
+## 9. Checklist before you hand back the file
+- [ ] File parses as YAML, `format: unit-pack/1`, one file only.
+- [ ] Every `vocab` entry has `ar`, `heTranslit`, `he`, `lesson`; ids are unique and prefixed.
+- [ ] Every new item has an `intro_card` in its lesson, before any other use.
+- [ ] 12-16 exercises per lesson, ≥ 50% production from l2, ≤ 7 new items per lesson.
+- [ ] No Arabic that is not in `vocab`, earlier units, or character names.
+- [ ] No MSA / tanween; transliteration present everywhere an Arabic text appears.
+- [ ] Every user turn in a dialogue has `hintHe`; every instruction states what to do (§6.1).
+- [ ] All doubts are in `unit.openQuestions`.
+
+## 10. After you hand it back (done by the integrator, not by you)
+```bash
+node tools/unit-pack/index.mjs import <unitId>.pack.yaml   # writes content/lexicon/items.<id>.yaml, content/units/<dir>/*.yaml, registers the unit in course.yaml
+node tools/validate-content/index.mjs content                # fix what it reports (usually in the pack), re-import with --force
+```
