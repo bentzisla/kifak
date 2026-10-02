@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  REVIEW_DUE_THRESHOLD, completeStep, continueAction, dailyGoalProgress, dailyGoalXp, dayDiff,
-  displayStreak, emptyStreak, lessonXp, recordActivity, reviewXp, stepStatus, toLocalDay, xpOnDay,
+  REVIEW_DUE_THRESHOLD, completeStep, continueAction, continueLabel, dailyGoalProgress, dailyGoalXp,
+  dayDiff, displayStreak, emptyStreak, lessonOrdinal, lessonXp, recordActivity, reviewXp, stepStatus,
+  toLocalDay, xpOnDay,
   type PathStep, type StreakState,
 } from './index';
 
@@ -97,5 +98,33 @@ describe('path', () => {
     expect(continueAction({ path, state: { nextIndex: 1 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
     expect(continueAction({ path, state: { nextIndex: 2 }, dueReviewCount: 0 })).toEqual({ kind: 'checkpoint', unitId: 'u01' });
     expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0 })).toEqual({ kind: 'finished' });
+    expect(continueAction({ path, state: { nextIndex: 2 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
+    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
+  });
+  it('lessonOrdinal from path ids', () => {
+    expect(lessonOrdinal('u01.l1')).toBe(1);
+    expect(lessonOrdinal('u04.l12')).toBe(12);
+    expect(lessonOrdinal('checkpoint.u01')).toBeUndefined();
+  });
+  it('Continue labels name the destination honestly', () => {
+    const lesson = continueLabel(
+      { kind: 'lesson', lessonId: 'u01.l2' },
+      { lessonType: 'frame', unitTitleHe: 'שלום! מה נשמע?', unitNumber: 1 },
+    );
+    expect(lesson).toEqual({
+      caption: "שיעור 2 · תבניות · כ-4 דק'",
+      detail: 'יחידה 1 · שלום! מה נשמע?',
+      accessibilityLabel: "המשך, שיעור 2 · תבניות · כ-4 דק', יחידה 1 · שלום! מה נשמע?",
+    });
+    expect(continueLabel({ kind: 'checkpoint', unitId: 'u01' }, { unitTitleHe: 'שלום! מה נשמע?', unitNumber: 1 })).toEqual({
+      caption: 'אתגר דיבור',
+      detail: 'יחידה 1 · שלום! מה נשמע?',
+      accessibilityLabel: 'המשך, אתגר דיבור, יחידה 1 · שלום! מה נשמע?',
+    });
+    expect(continueLabel({ kind: 'review' })).toEqual({
+      caption: 'חזרה קצרה',
+      accessibilityLabel: 'המשך, חזרה קצרה',
+    });
+    expect(continueLabel({ kind: 'finished' })).toBeNull();
   });
 });

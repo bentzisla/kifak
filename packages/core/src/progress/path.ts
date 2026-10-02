@@ -15,6 +15,87 @@ export type ContinueAction =
   | { kind: 'checkpoint'; unitId: string }
   | { kind: 'finished' };
 
+/** Typical lesson length in the course (12–16 exercises). Used only in Continue copy. */
+export const CONTINUE_LESSON_MINUTES = 4;
+
+const LESSON_TYPE_HE = {
+  intro: 'מילים חדשות',
+  frame: 'תבניות',
+  listening: 'שמיעה',
+  grammar: 'דקדוק',
+  real_life: 'מהחיים',
+} as const;
+
+export type LessonTypeHe = keyof typeof LESSON_TYPE_HE;
+
+/** Hebrew lines shown under Learn "המשך", matching `continueAction` so the destination is obvious. */
+export type ContinueLabel = {
+  /** `heSmall` line: what tapping does. */
+  caption: string;
+  /** Optional unit line under the caption. */
+  detail?: string;
+  accessibilityLabel: string;
+};
+
+/** Lesson index from ids like `u01.l3` → 3. */
+export function lessonOrdinal(lessonId: string): number | undefined {
+  const m = /\.l(\d+)$/i.exec(lessonId);
+  if (!m) return undefined;
+  const n = Number.parseInt(m[1]!, 10);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+/**
+ * Copy for the single Continue control (ADR 0003). `null` when the path is finished
+ * and there is no due review — the button should be hidden.
+ */
+export function continueLabel(
+  action: ContinueAction,
+  meta: {
+    lessonType?: LessonTypeHe;
+    unitTitleHe?: string;
+    unitNumber?: number;
+  } = {},
+): ContinueLabel | null {
+  switch (action.kind) {
+    case 'finished':
+      return null;
+    case 'review':
+      return { caption: 'חזרה קצרה', accessibilityLabel: 'המשך, חזרה קצרה' };
+    case 'checkpoint': {
+      const detail = unitDetail(meta.unitNumber, meta.unitTitleHe);
+      return {
+        caption: 'אתגר דיבור',
+        ...(detail ? { detail } : {}),
+        accessibilityLabel: detail ? `המשך, אתגר דיבור, ${detail}` : 'המשך, אתגר דיבור',
+      };
+    }
+    case 'lesson': {
+      const n = lessonOrdinal(action.lessonId);
+      const typeHe = meta.lessonType ? LESSON_TYPE_HE[meta.lessonType] : undefined;
+      const parts = [
+        n !== undefined ? `שיעור ${n}` : 'השיעור הבא',
+        typeHe,
+        `כ-${CONTINUE_LESSON_MINUTES} דק'`,
+      ].filter(Boolean);
+      const caption = parts.join(' · ');
+      const detail = unitDetail(meta.unitNumber, meta.unitTitleHe);
+      return {
+        caption,
+        ...(detail ? { detail } : {}),
+        accessibilityLabel: detail ? `המשך, ${caption}, ${detail}` : `המשך, ${caption}`,
+      };
+    }
+  }
+}
+
+function unitDetail(unitNumber: number | undefined, unitTitleHe: string | undefined): string | undefined {
+  if (unitNumber !== undefined && unitTitleHe) return `יחידה ${unitNumber} · ${unitTitleHe}`;
+  if (unitTitleHe) return unitTitleHe;
+  if (unitNumber !== undefined) return `יחידה ${unitNumber}`;
+  return undefined;
+}
+
 export function stepStatus(state: PathState, index: number): StepStatus {
   if (index < state.nextIndex) return 'done';
   return index === state.nextIndex ? 'current' : 'locked';
