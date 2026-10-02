@@ -538,6 +538,7 @@ export const ttsAssets: Record<string, number> = {
   'd3926a630ab14c29': require('../../../assets/audio/tts/d3926a630ab14c29.mp3'),
   'd3f7b5f953d805df': require('../../../assets/audio/tts/d3f7b5f953d805df.mp3'),
   'd5784afcc6eb0b89': require('../../../assets/audio/tts/d5784afcc6eb0b89.mp3'),
+  'd60d668629471c84': require('../../../assets/audio/tts/d60d668629471c84.mp3'),
   'd60fd69fff8ec4be': require('../../../assets/audio/tts/d60fd69fff8ec4be.mp3'),
   'd64c5e8c5fffb157': require('../../../assets/audio/tts/d64c5e8c5fffb157.mp3'),
   'd66dd70819364485': require('../../../assets/audio/tts/d66dd70819364485.mp3'),

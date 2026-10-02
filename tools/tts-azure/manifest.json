@@ -1647,15 +1647,6 @@
     ]
   },
   {
-    "key": "3eeb695def7ea033",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "أَهْ، شِوَيْ سُكَرْ",
-    "heTranslit": "אַהּ, שְוַיּ סֻכַּר",
-    "sources": [
-      "u03.l5#10:speak_respond"
-    ]
-  },
-  {
     "key": "3f3ed83adb973234",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "فِي؟",
@@ -3298,15 +3289,6 @@
     "sources": [
       "u06.l2#9:tile_build",
       "u06:grammarTip"
-    ]
-  },
-  {
-    "key": "81fe9eefbbe85723",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "فِي، عِنْدْ",
-    "heTranslit": "פִי ___ · עִנְד + כינוי",
-    "sources": [
-      "lexicon:g.fi_vs_end"
     ]
   },
   {
@@ -5184,6 +5166,15 @@
     "sources": [
       "u03.l5#13:dialogue",
       "u03:checkpoint"
+    ]
+  },
+  {
+    "key": "d60d668629471c84",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "فِي شَايْ، عِنْدِي شَايْ",
+    "heTranslit": "פִי שַאי · עִנְדִי שַאי",
+    "sources": [
+      "lexicon:g.fi_vs_end"
     ]
   },
   {
