@@ -204,9 +204,6 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
       {line && !isTask && !isDone && <Button title="הבא" variant="secondary" onPress={onNext} testID="dialogue-next" />}
       {isTask && line && !answered(cur) && (
         <View style={styles.task} testID="dialogue-task">
-          <AppText variant="heSmall" color="textSecondary">
-            {line.hintHe ? heG(line.hintHe, gender) : 'התור שלכם'}
-          </AppText>
           <TaskArea
             key={cur}
             line={line}
@@ -306,22 +303,22 @@ function Turn({
           ) : null}
         </View>
       ) : (
-        <View style={styles.bubbleBody}>
-          <View style={{ flex: 1, minWidth: 0 }}>
-            <ArabicBlock text={text} gender={gender} showTranslit={showTranslit} size={compact ? 'S' : 'M'} align="start" />
-          </View>
-          {onReplay && (
-            <Pressable
-              onPress={onReplay}
-              accessibilityRole="button"
-              accessibilityLabel={`השמעה, ${name}`}
-              hitSlop={10}
-              testID={`dialogue-replay-${index}`}
-            >
-              <Icon name="speaker" size={22} color={playing ? 'primary' : tint} />
-            </Pressable>
-          )}
-        </View>
+        <ArabicBlock text={text} gender={gender} showTranslit={showTranslit} size={compact ? 'S' : 'M'} align="start" />
+        {onReplay && (
+          <Pressable
+            onPress={onReplay}
+            accessibilityRole="button"
+            accessibilityLabel={`השמעה, ${name}`}
+            hitSlop={10}
+            testID={`dialogue-replay-${index}`}
+            style={styles.replay}
+          >
+            <Icon name="speaker" size={22} color={playing ? 'primary' : tint} />
+            <AppText variant="heCaption" color="textSecondary">
+              השמעה
+            </AppText>
+          </Pressable>
+        )}
       )}
       {verdict && (
         <AppText variant="heSmall" style={{ color: verdict === 'wrong' ? colors.error : colors.success }}>
@@ -413,6 +410,6 @@ const styles = StyleSheet.create({
     gap: space.s2,
   },
   typingBubble: { minWidth: 96 },
-  bubbleBody: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
+  replay: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2, alignSelf: 'flex-start', minHeight: 48 },
   task: { gap: space.s3, alignSelf: 'stretch' },
 });

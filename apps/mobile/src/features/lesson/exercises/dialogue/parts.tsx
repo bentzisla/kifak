@@ -14,6 +14,13 @@ export function speakerTint(id: string, colors: Colors): string {
   return id === 'user' ? colors.secondary : colors.primary;
 }
 
+/** Skip kunya prefixes so אבו סמיר is ס, not the same א as אתה. */
+function avatarInitial(id: string, label: string): string {
+  const raw = label.trim();
+  const name = id === 'user' ? raw : raw.replace(/^(אבו|אם)\s+/, '');
+  return name.charAt(0) || raw.charAt(0) || '?';
+}
+
 export function Avatar({
   id,
   label,
@@ -28,7 +35,7 @@ export function Avatar({
   const { theme } = useTheme();
   const c = theme.colors;
   const bg = speakerTint(id, c);
-  const initial = label.trim().charAt(0) || '?';
+  const initial = avatarInitial(id, label);
   return (
     <View
       accessibilityRole="image"
