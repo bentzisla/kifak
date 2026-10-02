@@ -46,7 +46,7 @@ export function TranslateSelect({ exercise, ...rest }: ExerciseProps<'translate_
   return (
     <View style={styles.wrap}>
       <Prompt>איך אומרים:</Prompt>
-      <AppText variant="heH2" style={{ textAlign: 'right' }}>
+      <AppText variant="heH2" style={{ textAlign: 'auto' }}>
         {exercise.promptHe}
       </AppText>
       <ArabicChoices options={exercise.options} answer={exercise.answer} {...rest} />
@@ -60,7 +60,7 @@ export function WhatWouldYouSay({ exercise, ...rest }: ExerciseProps<'what_would
     <View style={styles.wrap}>
       <Prompt>מה תגידו?</Prompt>
       <Card variant="soft">
-        <AppText variant="heBody" style={{ textAlign: 'right' }}>
+        <AppText variant="heBody" style={{ textAlign: 'auto' }}>
           {exercise.situationHe}
         </AppText>
       </Card>

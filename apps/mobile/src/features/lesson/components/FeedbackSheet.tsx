@@ -108,13 +108,13 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
                 למה?
               </AppText>
             </View>
-            <AppText variant="heSmall" style={{ textAlign: 'right' }}>
+            <AppText variant="heSmall" style={{ textAlign: 'auto' }}>
               {exercise.explainHe}
             </AppText>
           </View>
         )}
         {requeued && (
-          <AppText variant="heSmall" style={{ color: palette.fg, textAlign: 'right' }}>
+          <AppText variant="heSmall" style={{ color: palette.fg, textAlign: 'auto' }}>
             עוד ננסה את זה שוב בהמשך
           </AppText>
         )}
@@ -131,7 +131,7 @@ function LabelCard({ label, tone, children }: { label: string; tone: 'good' | 'b
   const c = theme.colors;
   return (
     <View style={[styles.labelCard, { backgroundColor: c.surface, borderColor: c.border, borderStartColor: tone === 'good' ? c.success : c.error }]}>
-      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'right' }}>
+      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
         {label}
       </AppText>
       {children}
@@ -164,7 +164,7 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
     );
   }
   return (
-    <AppText variant="heBodyStrong" style={{ textAlign: 'right' }}>
+    <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
       {value}
     </AppText>
   );
@@ -221,10 +221,10 @@ function AlmostDiff({
       </LabelCard>
       <LabelCard label="התשובה הנכונה" tone="good">
         {line('removed', correctText, c.successSoft, c.onSuccessSoft, c.success)}
-        {tr ? <AppText variant="trM" color="textSecondary" style={{ textAlign: 'right' }}>{tr}</AppText> : null}
+        {tr ? <AppText variant="trM" color="textSecondary" style={{ textAlign: 'auto' }}>{tr}</AppText> : null}
       </LabelCard>
       {hint.length > 0 && (
-        <AppText variant="heSmall" style={{ color: c.onWarningSoft, textAlign: 'right' }}>
+        <AppText variant="heSmall" style={{ color: c.onWarningSoft, textAlign: 'auto' }}>
           {hint.join('   ·   ')}
         </AppText>
       )}
@@ -253,9 +253,9 @@ const styles = StyleSheet.create({
   labelCard: { borderWidth: 1, borderStartWidth: 5, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explain: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
-  arL: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize + 6, lineHeight: type.arM.lineHeight + 10, writingDirection: 'rtl', textAlign: 'right' },
-  heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'right' },
+  arL: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize + 6, lineHeight: type.arM.lineHeight + 10, writingDirection: 'rtl', textAlign: 'auto' },
+  heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'auto' },
   answerRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
-  ar: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize, lineHeight: type.arM.lineHeight, writingDirection: 'rtl', textAlign: 'right' },
-  he: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize, lineHeight: type.heBody.lineHeight, writingDirection: 'rtl', textAlign: 'right' },
+  ar: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize, lineHeight: type.arM.lineHeight, writingDirection: 'rtl', textAlign: 'auto' },
+  he: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize, lineHeight: type.heBody.lineHeight, writingDirection: 'rtl', textAlign: 'auto' },
 });

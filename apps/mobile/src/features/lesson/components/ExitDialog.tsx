@@ -21,10 +21,10 @@ export function ExitDialog({ visible, hasProgress, onStay, onLeave }: Props) {
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onStay}>
       <View style={[styles.scrim, { backgroundColor: c.scrim }]}>
         <View testID="exit-dialog" accessibilityViewIsModal style={[styles.card, { backgroundColor: c.surface }]}>
-          <AppText variant="heH2" accessibilityRole="header" style={{ textAlign: 'right' }}>
+          <AppText variant="heH2" accessibilityRole="header" style={{ textAlign: 'auto' }}>
             לצאת מהשיעור?
           </AppText>
-          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'right' }}>
+          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'auto' }}>
             {/* v1 deviation: progress is not snapshotted yet (docs §6 promises 24h), so don't promise it. */}
             {hasProgress ? 'ההתקדמות בשיעור הזה לא תישמר.' : 'לא תפסידו כלום.'}
           </AppText>

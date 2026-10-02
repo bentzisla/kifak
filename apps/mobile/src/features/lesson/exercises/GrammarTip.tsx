@@ -21,7 +21,7 @@ export function GrammarTip({ gender, lessonId }: ExerciseProps<'grammar_tip'>) {
       <Card variant="tip" style={styles.card}>
         <View style={styles.titleRow}>
           <Icon name="lightbulb" size={24} color="primary" />
-          <AppText variant="heH2" style={{ textAlign: 'right', flexShrink: 1 }}>
+          <AppText variant="heH2" style={{ textAlign: 'auto', flexShrink: 1 }}>
             {RLM + markArabic(tip.titleHe)}
           </AppText>
         </View>

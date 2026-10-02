@@ -51,7 +51,7 @@ function NameField() {
         fontFamily: theme.type.heH1.fontFamily,
         fontSize: theme.type.heH1.fontSize,
         color: theme.colors.text,
-        textAlign: 'right',
+        textAlign: 'auto',
         writingDirection: 'rtl',
         minHeight: 48,
         borderBottomWidth: 2,

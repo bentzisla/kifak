@@ -25,7 +25,7 @@ export function TileBuild({ exercise, gender, showTranslit, onAnswerChange, disa
     <View style={styles.wrap}>
       <Prompt>תרגמו לערבית</Prompt>
       <Card variant="soft">
-        <AppText variant="heH2" style={{ textAlign: 'right' }}>
+        <AppText variant="heH2" style={{ textAlign: 'auto' }}>
           {exercise.promptHe}
         </AppText>
       </Card>
