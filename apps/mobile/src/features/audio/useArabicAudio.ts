@@ -106,6 +106,28 @@ function stopClip(): void {
   h.onEnd();
 }
 
+/**
+ * expo-audio's web player calls `HTMLMediaElement.play()` and drops the promise. Pausing the shared
+ * player for the next clip rejects that promise with AbortError, which the browser logs as a console
+ * error. Catch only that interruption; any other rejection still surfaces.
+ */
+export function playPlayer(p: AudioPlayer): void {
+  const media = (p as AudioPlayer & { media?: { play: () => Promise<void> } }).media;
+  const nativePlay = media?.play;
+  if (media && nativePlay) {
+    media.play = () => {
+      const pending = nativePlay.call(media);
+      void Promise.resolve(pending).catch((err: unknown) => {
+        const name = err && typeof err === 'object' && 'name' in err ? String((err as { name: unknown }).name) : '';
+        if (name === 'AbortError') return;
+        console.error(err);
+      });
+      return pending;
+    };
+  }
+  p.play();
+}
+
 function stopSpeech(): void {
   stopClip();
   try {
@@ -126,7 +148,7 @@ function playBundled(source: TtsText, gender: 'm' | 'f', slow: boolean, speakerG
     p.replace(asset);
     p.setPlaybackRate(slow ? SLOW_RATE : 1, 'high');
     hooks.onStart();
-    p.play();
+    playPlayer(p);
     return true;
   } catch {
     currentHooks = null;
