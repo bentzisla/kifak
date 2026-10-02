@@ -167,9 +167,7 @@ exercises:
   expected:
   - ar: لأ، شكرا. ما بدّي سكّر
     heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר
-  - ar: آه، شوي سكّر
-    heTranslit: אַהּ, שְוַיּ סֻכַּר
-  promptHe: מציעים לך סוכר. ענו.
+  promptHe: 'מציעים לך סוכר ו{אתה|את} לא רוצה. סרבו בנימוס.'
 - kind: speak_respond
   questionAudio:
     ar: شكرا كتير!
