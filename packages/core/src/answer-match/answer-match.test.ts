@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  basOrderVariants,
   diffChars,
+  expandBasAnswers,
   levenshtein,
   matchHeTiles,
   matchTiles,
@@ -111,6 +113,85 @@ describe('tiles', () => {
     expect(matchHeTiles(['מה', 'שלומך'], 'מה שלומך?')).toBe('correct');
     expect(matchHeTiles(['מהשלומך'], 'מה שלומך')).toBe('correct');
     expect(matchHeTiles(['שלומך', 'מה'], 'מה שלומך?')).toBe('wrong');
+  });
+});
+
+describe('bas order', () => {
+  it('accepts بدي بس قهوة and بدي قهوة بس, and rejects other orders', () => {
+    const answer = 'بدّي قهوة بس';
+    expect(matchTiles(['بدّي', 'قهوة', 'بس'], answer)).toBe('correct');
+    expect(matchTiles(['بدّي', 'بس', 'قهوة'], answer)).toBe('correct');
+    expect(matchTiles(['بَدّي', 'بَس', 'قَهْوَة'], answer)).toBe('correct');
+    expect(matchTiles(['بس', 'بدّي', 'قهوة'], answer)).toBe('wrong');
+    expect(matchTiles(['قهوة', 'بدّي', 'بس'], answer)).toBe('wrong');
+    expect(matchTiles(['بدّي', 'شاي', 'بس'], answer)).toBe('wrong');
+    expect(matchTyped('بدي بس قهوة', [answer], 'ar').verdict).toBe('correct');
+    expect(matchTyped('بس بدي قهوة', [answer], 'ar').verdict).toBe('wrong');
+  });
+
+  it('accepts the Hebrew transliteration in either slot, including באס', () => {
+    const answer = 'בִּדִּי אַהְוֶה בַּס';
+    expect(matchTyped('בדי אהוה בס', [answer], 'translit').verdict).toBe('correct');
+    expect(matchTyped('בִּדִּי בַּס אַהְוֶה', [answer], 'translit').verdict).toBe('correct');
+    expect(matchTyped('בדי באס אהוה', [answer], 'translit').verdict).toBe('correct');
+    expect(matchTyped('באס בדי אהוה', [answer], 'translit').verdict).toBe('wrong');
+    expect(matchTyped('בס בדי אהוה', [answer], 'translit').verdict).toBe('wrong');
+    expect(matchHeTiles(['בִּדִּי', 'בַּס', 'אַהְוֶה'], answer)).toBe('correct');
+    expect(matchHeTiles(['בִּדִּי', 'אַהְוֶה', 'בַּס'], answer)).toBe('correct');
+    expect(matchHeTiles(['בַּס', 'בִּדִּי', 'אַהְוֶה'], answer)).toBe('wrong');
+  });
+
+  it('moves بس only inside its clause', () => {
+    const answer = 'ما في حليب. بدّي قهوة بس';
+    expect(matchTiles(['ما', 'في', 'حليب.', 'بدّي', 'قهوة', 'بس'], answer)).toBe('correct');
+    expect(matchTiles(['ما', 'في', 'حليب.', 'بدّي', 'بس', 'قهوة'], answer)).toBe('correct');
+    expect(matchTiles(['ما', 'في', 'بس', 'حليب.', 'بدّي', 'قهوة'], answer)).toBe('wrong');
+    expect(matchTiles(['بدّي', 'بس', 'قهوة', 'ما', 'في', 'حليب'], answer)).toBe('wrong');
+    expect(matchTyped('ما في حليب. بدي بس قهوة', [answer], 'ar').verdict).toBe('correct');
+  });
+
+  it('does not float بس across negation or through an unrelated chunk', () => {
+    expect(matchTiles(['ما', 'في', 'بس', 'حليب'], 'ما في حليب بس')).toBe('wrong');
+    expect(matchTiles(['ما', 'في', 'حليب', 'بس'], 'ما في حليب بس')).toBe('correct');
+    expect(matchTiles(['شكرا', 'بس', 'كتير'], 'شكرا كتير بس')).toBe('wrong');
+    expect(matchTyped('بس بدي قهوة', ['بدي قهوة بس'], 'ar').verdict).toBe('wrong');
+    expect(matchTyped('بدي قهوة بس', ['بس بدي قهوة'], 'ar').verdict).toBe('wrong');
+  });
+
+  it('floats بس after في and عنده, which take a complement the same way', () => {
+    expect(matchTiles(['في', 'بس', 'حليب'], 'في حليب بس')).toBe('correct');
+    expect(matchTiles(['عنده', 'بس', 'شاحن'], 'عنده شاحن بس')).toBe('correct');
+    expect(matchTyped('ענדו בס שאחנ', ['עִנְדוֹ שַאחֶן בַּס'], 'translit').verdict).toBe('correct');
+    expect(matchTyped('סמירה בדהא בס אהוה', ['סַמִירַה בִּדְּהַא אַהְוֶה בַּס'], 'translit').verdict).toBe('correct');
+  });
+
+  it('floats بس after the predicate, including a subject or a leading ו, and across a long complement', () => {
+    expect(matchTiles(['سميرة', 'بدّها', 'بس', 'قهوة'], 'سميرة بدّها قهوة بس')).toBe('correct');
+    expect(matchTiles(['سميرة', 'بس', 'بدّها', 'قهوة'], 'سميرة بدّها قهوة بس')).toBe('wrong');
+    expect(matchTiles(['وبدّي', 'بس', 'قهوة'], 'وبدّي قهوة بس')).toBe('correct');
+    expect(matchTiles(['بدّي', 'بس', 'قهوة', 'وشوي', 'سكّر'], 'بدّي قهوة وشوي سكّر بس')).toBe('correct');
+    expect(matchTiles(['بدّي', 'قهوة', 'وشوي', 'بس', 'سكّر'], 'بدّي قهوة وشوي سكّر بس')).toBe('wrong');
+    expect(matchTiles(['بدّي', 'قهوة', 'بس', 'وشوي', 'سكّر'], 'بدّي قهوة وشوي سكّر بس')).toBe('wrong');
+  });
+
+  it('does not move بس when the clause has two of them', () => {
+    expect(matchTiles(['بدّي', 'بس', 'قهوة', 'بس'], 'بدّي بس قهوة بس')).toBe('correct');
+    expect(matchTiles(['بدّي', 'قهوة', 'بس', 'بس'], 'بدّي بس قهوة بس')).toBe('wrong');
+  });
+
+  it('accepts either side of a one-word phrase and leaves sentences without بس alone', () => {
+    expect(matchTiles(['بس', 'قهوة'], 'قهوة بس')).toBe('correct');
+    expect(matchTiles(['قهوة', 'بس'], 'بس قهوة')).toBe('correct');
+    expect(matchTiles(['بس', 'بدّي'], 'بدّي بس')).toBe('wrong');
+    expect(basOrderVariants('منيح، الحمد لله', 'ar')).toEqual(['منيح، الحمد لله']);
+    expect(expandBasAnswers('בִּדִּי אַהְוֶה בַּס', 'translit').length).toBeGreaterThan(1);
+  });
+
+  it('scores the other بس slot as heard, and not a free reorder', () => {
+    expect(scoreSpeech('بدي بس قهوة', ['بدي قهوة بس']).verdict).toBe('correct');
+    expect(scoreSpeech('ما في حليب. بدي بس قهوة', ['ما في حليب. بدي قهوة بس']).verdict).toBe('correct');
+    expect(scoreSpeech('بس بدي قهوة', ['بدي قهوة بس']).verdict).not.toBe('correct');
+    expect(scoreSpeech('قهوة بدي بس', ['بدي قهوة بس']).verdict).not.toBe('correct');
   });
 });
 

@@ -801,7 +801,7 @@ lessons:
     - أنا
   - kind: tile_build
     promptHe: אני רוצה רק קפה
-    explainHe: بس עומדת בסוף המשפט ופירושה "רק / זה הכול".
+    explainHe: '{ar:بس} פירושה "רק / זה הכול": {ar:بدّي قهوة بس} וגם {ar:بدّي بس قهوة}.'
     answer:
       ar: بدّي قهوة بس
       heTranslit: בִּדִּי אַהְוֶה בַּס
