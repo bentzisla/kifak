@@ -6,7 +6,7 @@ import { AppText, Card, Icon, space } from '@/ui';
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { rowFromRight } from '../components/layout';
-import { TipBody } from '../components/TipBody';
+import { markArabic, RLM, TipBody } from '../components/TipBody';
 import type { ExerciseProps } from '../types';
 
 /** A short "why is it said like this" card (ADR 0004). Ungraded: "המשך" moves on, so it is always skippable. */
@@ -21,7 +21,7 @@ export function TipCard({ exercise, gender }: ExerciseProps<'tip_card'>) {
         <View style={styles.titleRow}>
           <Icon name="lightbulb" size={26} color="primary" />
           <AppText variant="heH2" style={{ flex: 1, textAlign: 'right' }}>
-            {exercise.titleHe}
+            {RLM + markArabic(exercise.titleHe)}
           </AppText>
         </View>
         <TipBody text={exercise.bodyHe} />

@@ -7,7 +7,7 @@ import { AppText, Card, Icon, space } from '@/ui';
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { rowFromRight } from '../components/layout';
-import { TipBody } from '../components/TipBody';
+import { markArabic, RLM, TipBody } from '../components/TipBody';
 import type { ExerciseProps } from '../types';
 
 /** grammar_tip carries no data of its own: it shows the unit's `grammarTip` (title, body, examples). */
@@ -22,7 +22,7 @@ export function GrammarTip({ gender, lessonId }: ExerciseProps<'grammar_tip'>) {
         <View style={styles.titleRow}>
           <Icon name="lightbulb" size={24} color="primary" />
           <AppText variant="heH2" style={{ textAlign: 'right', flexShrink: 1 }}>
-            {tip.titleHe}
+            {RLM + markArabic(tip.titleHe)}
           </AppText>
         </View>
         <TipBody text={tip.bodyHe} />

@@ -6,6 +6,7 @@ import { Pressable, View } from 'react-native';
 import { course, getUnit, useAppStore } from '@/data';
 import { AppText, Button, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
 
+import { TipBody } from '@/features/lesson/components/TipBody';
 import { LevelMap, iso } from './LevelMap';
 import { WhatsNew } from './WhatsNew';
 
@@ -309,7 +310,7 @@ function UnitCard({
             {(unit?.cultureCards ?? []).map((card) => (
               <View key={card.titleHe} style={{ gap: theme.space.s2 }} testID={`culture-${unitId}`}>
                 <AppText variant="heSmall" color="textSecondary">{card.titleHe}</AppText>
-                <AppText variant="heBody">{card.bodyHe}</AppText>
+                <TipBody text={card.bodyHe} />
               </View>
             ))}
           </View>
