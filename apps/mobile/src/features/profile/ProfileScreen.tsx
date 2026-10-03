@@ -13,6 +13,7 @@ import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
+import { ProgressHistory } from './ProgressHistory';
 import { ProgressSummary } from './ProgressSummary';
 import { ResetProgress } from './ResetProgress';
 
@@ -180,6 +181,8 @@ export function ProfileScreen() {
         </Card>
 
         <ProgressSummary />
+
+        <ProgressHistory />
 
         <LevelMap testID="profile-level-map" />
 

@@ -8,7 +8,9 @@ import {
   reviewXp,
   continueAction as coreContinueAction,
   ADAPTIVE_GOAL_DAYS,
+  XP_HISTORY_DAYS,
   adaptiveGoalXp,
+  addLocalDays,
   dailyGoalXp,
   displayStreak,
   lessonXp,
@@ -77,6 +79,8 @@ type AppState = {
   goalXp: number;
   /** Sum of the whole xp_log. */
   totalXp: number;
+  /** Sparse XP per local day for the last `XP_HISTORY_DAYS` (idle days omitted). */
+  xpHistory: Record<string, number>;
   dueCount: number;
   /** Number of items with an FSRS card, i.e. learned (null until first computed). */
   learnedCount: number;
@@ -114,6 +118,11 @@ function getRepo(): ProgressRepo {
 
 const today = (now: Date): string => toLocalDay(now, deviceTimeZone());
 
+/** Sparse XP totals for the profile graph window (idle days are filled with 0 in core). */
+async function loadXpHistory(r: ProgressRepo, now: Date): Promise<Record<string, number>> {
+  return r.xpByDay(addLocalDays(today(now), -(XP_HISTORY_DAYS - 1)));
+}
+
 /** Today's goal in XP: the chosen minutes, adapted to the XP of the last days (see `adaptiveGoalXp`). */
 async function goalFor(r: ProgressRepo, minutes: UserPrefs['dailyGoalMinutes'], now: Date): Promise<number> {
   const days = Array.from({ length: ADAPTIVE_GOAL_DAYS }, (_, i) => today(new Date(now.getTime() - (i + 1) * 86_400_000)));
@@ -140,6 +149,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   todayXp: 0,
   goalXp: dailyGoalXp(defaultPrefs.dailyGoalMinutes),
   totalXp: 0,
+  xpHistory: {},
   dueCount: 0,
   learnedCount: 0,
   reviewLesson: undefined,
@@ -149,7 +159,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   async init() {
     const r = getRepo();
     const now = new Date();
-    const [prefs, storedPath, streak, todayXp, totalXp, dueCount, progress] = await Promise.all([
+    const [prefs, storedPath, streak, todayXp, totalXp, dueCount, progress, xpHistory] = await Promise.all([
       r.loadPrefs(),
       r.getPath(),
       r.getStreak(),
@@ -157,6 +167,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       r.totalXp(),
       r.countDue(now),
       r.getLessonProgress(),
+      loadXpHistory(r, now),
     ]);
     const learnedCount = Object.keys(await r.getCards()).length;
     const goalXp = await goalFor(r, prefs.dailyGoalMinutes, now);
@@ -170,6 +181,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       streak,
       todayXp,
       totalXp,
+      xpHistory,
       dueCount,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
     });
@@ -201,12 +213,13 @@ export const useAppStore = create<AppState>((set, get) => ({
     await gradeItems(r, result, now);
     await r.setPath({ nextIndex: path.nextIndex, includeSection0: get().prefs.includeSection0 });
 
-    const [todayXp, totalXp, dueCount, progress, cards] = await Promise.all([
+    const [todayXp, totalXp, dueCount, progress, cards, xpHistory] = await Promise.all([
       r.xpOnDay(day),
       r.totalXp(),
       r.countDue(now),
       r.getLessonProgress(),
       r.getCards(),
+      loadXpHistory(r, now),
     ]);
     const goalXp = await goalFor(r, get().prefs.dailyGoalMinutes, now);
     set({
@@ -215,6 +228,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       todayXp,
       goalXp,
       totalXp,
+      xpHistory,
       dueCount,
       learnedCount: Object.keys(cards).length,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
@@ -230,13 +244,14 @@ export const useAppStore = create<AppState>((set, get) => ({
     await r.setStreak(streak);
     await gradeItems(r, result, now);
     await r.setPath({ nextIndex: path.nextIndex, includeSection0: get().prefs.includeSection0 });
-    const [todayXp, totalXp, dueCount, cards] = await Promise.all([
+    const [todayXp, totalXp, dueCount, cards, xpHistory] = await Promise.all([
       r.xpOnDay(day),
       r.totalXp(),
       r.countDue(now),
       r.getCards(),
+      loadXpHistory(r, now),
     ]);
-    set({ streak, path, todayXp, totalXp, dueCount, learnedCount: Object.keys(cards).length, goalXp: await goalFor(r, get().prefs.dailyGoalMinutes, now) });
+    set({ streak, path, todayXp, totalXp, xpHistory, dueCount, learnedCount: Object.keys(cards).length, goalXp: await goalFor(r, get().prefs.dailyGoalMinutes, now) });
   },
 
   async startReview(now) {
@@ -269,7 +284,12 @@ export const useAppStore = create<AppState>((set, get) => ({
     await gradeItems(r, result, now);
     set({ streak });
     await get().refreshDue(now);
-    set({ todayXp: await r.xpOnDay(day), totalXp: await r.totalXp(), goalXp: await goalFor(r, get().prefs.dailyGoalMinutes, now) });
+    set({
+      todayXp: await r.xpOnDay(day),
+      totalXp: await r.totalXp(),
+      xpHistory: await loadXpHistory(r, now),
+      goalXp: await goalFor(r, get().prefs.dailyGoalMinutes, now),
+    });
   },
 
   async refreshDue(now = new Date()) {
@@ -297,6 +317,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       todayXp: 0,
       goalXp: dailyGoalXp(defaultPrefs.dailyGoalMinutes),
       totalXp: 0,
+      xpHistory: {},
       dueCount: 0,
       learnedCount: 0,
       reviewLesson: undefined,
