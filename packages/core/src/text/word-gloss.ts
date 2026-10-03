@@ -1,0 +1,174 @@
+import type { Exercise, Gender, LexiconItem } from '@app/content-schema';
+import { normalizeArabic } from '../answer-match/arabic';
+import { normalizeTranslit } from '../answer-match/translit';
+import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
+import { allForms, resolveGender } from '../engine/answers';
+import { heG } from './gendered';
+
+/**
+ * Tap-to-gloss for a single Arabic word the learner is reading.
+ *
+ * A gloss is returned only when exactly one Hebrew meaning is licensed: the token matches a
+ * lexicon word or chunk (gender form, accepted spelling, or hear-also), that item is already
+ * introduced, and every match agrees on the canonical gloss (`he[0]`). Frames, grammar notes,
+ * and MSA contrasts are not matched. Anything ambiguous or unknown yields nothing — never a guess.
+ *
+ * The full expected answer of an exercise is not returned as a sentence translation. Callers pass
+ * `conceal` from `glossConcealFor` so a gloss that *is* that answer (or a transliteration the
+ * learner must type) is withheld. Individual known words stay available.
+ */
+
+export interface WordGloss {
+  itemId: string;
+  /** Canonical Hebrew meaning (`he[0]`), with learner-gender markup resolved. */
+  he: string;
+  /** Hebrew transliteration of the matched form. Omitted when it would be the typed answer. */
+  heTranslit?: string;
+  /** Arabic of the matched form. */
+  ar: string;
+}
+
+export interface GlossConceal {
+  /** Canonical glosses that are the full expected answer and must not be shown. */
+  meanings: readonly string[];
+  /** Transliterations that are the full expected answer. The meaning may still be shown. */
+  translits: readonly string[];
+}
+
+const HE_MARKS = /[֑-ֽֿ-ׇ]/g;
+
+/** Hebrew meaning comparison: niqqud and punctuation stripped, spacing collapsed. ק and כ stay distinct. */
+export function normalizeGlossHe(s: string): string {
+  return s.replace(HE_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+
+interface Hit {
+  id: string;
+  kind: 'word' | 'chunk';
+  he: string;
+  ar: string;
+  heTranslit: string;
+}
+
+function hitsFor(token: string, lexicon: Record<string, LexiconItem>, gender: Gender): Hit[] {
+  const key = normalizeArabic(token);
+  if (!key) return [];
+  const out: Hit[] = [];
+  for (const item of Object.values(lexicon)) {
+    if (item.kind !== 'word' && item.kind !== 'chunk') continue;
+    const he = heG(item.he[0] ?? '', gender).trim();
+    if (!he) continue;
+    const gendered = resolveGender(item.text, gender);
+    let matched: { ar: string; heTranslit: string } | undefined;
+    const consider = (ar: string, heTranslit: string) => {
+      if (!matched && normalizeArabic(ar) === key) matched = { ar, heTranslit };
+    };
+    // The learner's gender form wins when it is the thing on screen.
+    consider(gendered.ar, gendered.heTranslit);
+    if (!matched) for (const form of allForms(item.text)) consider(form.ar, form.heTranslit);
+    if (!matched) for (const v of item.acceptedVariants ?? []) consider(v, gendered.heTranslit);
+    if (!matched) for (const h of item.hearAlso ?? []) consider(h.ar, h.heTranslit);
+    if (matched) out.push({ id: item.id, kind: item.kind, he, ar: matched.ar, heTranslit: matched.heTranslit });
+  }
+  return out;
+}
+
+export function lookupWordGloss(args: {
+  token: string;
+  lexicon: Record<string, LexiconItem>;
+  /** Item ids the learner has already met (see `introducedIdsAt`). */
+  introducedIds: ReadonlySet<string>;
+  gender?: Gender;
+  conceal?: GlossConceal;
+}): WordGloss | undefined {
+  const gender = args.gender ?? 'm';
+  const hits = hitsFor(args.token, args.lexicon, gender).filter((h) => args.introducedIds.has(h.id));
+  if (hits.length === 0) return undefined;
+  const meanings = new Set(hits.map((h) => normalizeGlossHe(h.he)));
+  if (meanings.size !== 1) return undefined;
+  const heNorm = [...meanings][0]!;
+  if (!heNorm) return undefined;
+  const blocked = (args.conceal?.meanings ?? []).some((m) => normalizeGlossHe(heG(m, gender)) === heNorm);
+  if (blocked) return undefined;
+  const hit = hits.find((h) => h.kind === 'word') ?? hits[0]!;
+  let heTranslit: string | undefined = hit.heTranslit.trim() ? hit.heTranslit : undefined;
+  if (heTranslit) {
+    const tr = normalizeTranslit(heTranslit);
+    const hide = (args.conceal?.translits ?? []).some((t) => {
+      const n = normalizeTranslit(heG(t, gender));
+      return n.length > 0 && n === tr;
+    });
+    if (hide) heTranslit = undefined;
+  }
+  return { itemId: hit.id, he: hit.he, heTranslit, ar: hit.ar };
+}
+
+/**
+ * Strings that must not be shown as a word gloss because they are the exercise's full expected answer.
+ * Production exercises that ask for Hebrew (`tile_build_he`) or a Hebrew option (`read_select`) conceal
+ * that meaning. Exercises that ask for a transliteration conceal the transliteration only, so a known
+ * word's meaning can still be shown. The Arabic the learner must produce is not a Hebrew gloss.
+ */
+export function glossConcealFor(exercise: Exercise, gender: Gender): GlossConceal {
+  void gender;
+  switch (exercise.kind) {
+    case 'read_select':
+    case 'listen_select': {
+      const answer = exercise.options[exercise.answer];
+      return { meanings: answer ? [answer] : [], translits: [] };
+    }
+    case 'tile_build_he':
+      return { meanings: [exercise.answerHe], translits: [] };
+    case 'type_translit':
+      return { meanings: [], translits: [...exercise.answers] };
+    case 'type_ar':
+    case 'listen_type':
+      return { meanings: [], translits: [...(exercise.answersTranslit ?? [])] };
+    default:
+      return { meanings: [], translits: [] };
+  }
+}
+
+const COURSE_LESSON = /^u\d+\.l\d+$/;
+
+/**
+ * Lexicon ids introduced by the time the learner is on `exerciseIndex` (authored order).
+ * Previous lessons count in full. Items of the current lesson count once their `intro_card`
+ * is on screen or already passed. A checkpoint counts the whole unit. A review (any other id)
+ * counts every item whose `introducedIn` is on the course path.
+ */
+export function introducedIdsAt(args: {
+  lexicon: Record<string, { id: string; introducedIn: string }>;
+  lessonOrder: readonly string[];
+  lessonId: string;
+  exercises: readonly { kind: string; item?: string }[];
+  exerciseIndex: number;
+}): Set<string> {
+  const { lexicon, lessonOrder, lessonId, exercises, exerciseIndex } = args;
+  const checkpoint = isCheckpointLessonId(lessonId);
+  let here = lessonOrder.indexOf(lessonId);
+  if (checkpoint) {
+    const unitId = lessonId.slice(CHECKPOINT_LESSON_PREFIX.length);
+    let last = -1;
+    lessonOrder.forEach((id, i) => {
+      if (id.startsWith(`${unitId}.`)) last = i;
+    });
+    here = last < 0 ? -1 : last + 1;
+  }
+  const seen = new Set<string>();
+  exercises.forEach((ex, i) => {
+    if (i <= exerciseIndex && ex.kind === 'intro_card' && ex.item) seen.add(ex.item);
+  });
+  const out = new Set<string>();
+  const review = here < 0 && !checkpoint && !COURSE_LESSON.test(lessonId);
+  for (const item of Object.values(lexicon)) {
+    if (seen.has(item.id)) {
+      out.add(item.id);
+      continue;
+    }
+    const at = lessonOrder.indexOf(item.introducedIn);
+    if (here >= 0 && at >= 0 && at < here) out.add(item.id);
+    else if (review && at >= 0) out.add(item.id);
+  }
+  return out;
+}
