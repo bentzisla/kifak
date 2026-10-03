@@ -1,8 +1,10 @@
-import { StyleSheet, View } from 'react-native';
+import { splitRich } from '@app/core';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { AppText, space } from '@/ui';
+import { AppText, space, type, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
+import { GlossWord } from './WordGloss';
 
 /** Right-to-left mark: forces the paragraph direction to RTL even when the line starts with Arabic. */
 export const RLM = '‏';
@@ -27,28 +29,55 @@ export function tipLines(text: string): string[] {
 /**
  * Tip body text: one line per sentence; a line starting with "- " is a list item (bullet on the right edge).
  * Arabic is marked `{ar:…}` (added automatically when missing) so each run keeps its own direction.
+ * Inside a lesson, those Arabic words open a gloss; outside one they stay inline.
  */
+/** One tip line. `{ar:…}` words are tappable inside a lesson; elsewhere they stay inline Arabic. */
+function RichLine({ line, variant, color }: { line: string; variant: 'heBody' | 'heSmall'; color?: string }) {
+  const { theme } = useTheme();
+  const ui = type[variant];
+  const textColor = (color && theme.colors[color as keyof typeof theme.colors]) || theme.colors.text;
+  const parts = splitRich(line);
+  return (
+    <Text style={[styles.text, { fontFamily: ui.fontFamily, fontSize: ui.fontSize, lineHeight: ui.lineHeight, color: textColor, writingDirection: 'rtl' }]}>
+      {parts.map((p, i) => {
+        if (p.type === 'b') {
+          return (
+            <Text key={i} style={{ fontWeight: '800' }}>
+              {p.text}
+            </Text>
+          );
+        }
+        if (p.type !== 'ar') return <Text key={i}>{p.text}</Text>;
+        const ws = p.text.split(/\s+/).filter(Boolean);
+        return ws.map((w, j) => (
+          <Text key={`${i}-${j}`}>
+            {j > 0 ? ' ' : ''}
+            <GlossWord
+              token={w}
+              style={{ fontFamily: type.arS.fontFamily, fontSize: ui.fontSize + 3, lineHeight: ui.lineHeight, color: textColor, writingDirection: 'rtl' }}
+            />
+          </Text>
+        ));
+      })}
+    </Text>
+  );
+}
+
 export function TipBody({ text, variant = 'heBody', color }: { text: string; variant?: 'heBody' | 'heSmall'; color?: string }) {
   return (
     <View style={styles.wrap}>
       {tipLines(text).map((raw, i) => {
         const item = raw.startsWith('- ');
         const line = RLM + markArabic(item ? raw.slice(2) : raw);
-        if (!item) {
-          return (
-            <AppText key={i} variant={variant} color={color} style={styles.text}>
-              {line}
-            </AppText>
-          );
-        }
+        if (!item) return <RichLine key={i} line={line} variant={variant} color={color} />;
         return (
           <View key={i} style={styles.item}>
             <AppText variant={variant} color="primary">
               •
             </AppText>
-            <AppText variant={variant} color={color} style={[styles.text, { flex: 1 }]}>
-              {line}
-            </AppText>
+            <View style={{ flex: 1 }}>
+              <RichLine line={line} variant={variant} color={color} />
+            </View>
           </View>
         );
       })}

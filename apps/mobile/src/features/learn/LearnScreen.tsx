@@ -1,16 +1,16 @@
-import { dailyGoalProgress, stepStatus, type PathStep } from '@app/core';
+import { stepStatus, type PathStep } from '@app/core';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { course, getUnit, useAppStore } from '@/data';
-import { AppText, Button, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
+import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
 
 import { TipBody } from '@/features/lesson/components/TipBody';
+import { ContinuePath, useContinueAction } from './ContinuePath';
 import { LevelMap, iso } from './LevelMap';
 import { WhatsNew } from './WhatsNew';
 
-type Notice = { kind: 'finished' } | null;
 type Item = { step: PathStep; index: number };
 
 const stepUnitId = (step: PathStep) => (step.kind === 'lesson' ? step.lessonId.split('.')[0]! : step.unitId);
@@ -24,30 +24,6 @@ function useOpenLesson() {
 function useOpenCheckpoint() {
   const router = useRouter();
   return (unitId: string) => router.push({ pathname: '/checkpoint/[unitId]', params: { unitId } });
-}
-
-function StatsCard() {
-  const { theme } = useTheme();
-  const streak = useAppStore((s) => s.displayedStreak());
-  const todayXp = useAppStore((s) => s.todayXp);
-  const goalXp = useAppStore((s) => s.goalXp);
-  const goal = dailyGoalProgress(todayXp, goalXp);
-  const shown = Math.min(goal.done, goal.goal);
-  return (
-    <Card variant="flat" style={{ gap: theme.space.s3 }} testID="learn-stats">
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
-          <Icon name="flame" size={20} color="streak" />
-          <AppText variant="heBodyStrong" color="streakText" testID="streak-value">{`רצף: ${streak}`}</AppText>
-        </View>
-        <AppText variant="heBodyStrong" testID="xp-value">{`${shown}/${goal.goal} XP היום`}</AppText>
-      </View>
-      <ProgressBar ratio={goal.fraction} variant="thin" />
-      <AppText variant="heBody" color="textSecondary">
-        {goal.reached ? 'היעד היומי הושלם!' : `עוד ${goal.left} XP ליעד היומי`}
-      </AppText>
-    </Card>
-  );
 }
 
 /** Band colours per section, from the palette: calm, alternating teal / sand / olive. */
@@ -328,32 +304,23 @@ export default function LearnScreen() {
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
-  const [notice, setNotice] = useState<Notice>(null);
+  const continueKind = useContinueAction().kind;
 
   const onContinue = async () => {
     const state = useAppStore.getState();
     const action = state.continueAction();
-    setNotice(null);
-
-    const openCurrent = () => {
-      const i = state.path.nextIndex;
-      const cur = state.steps[i];
-      if (!cur) return setNotice({ kind: 'finished' });
-      if (cur.kind === 'lesson') return open(cur.lessonId, i);
-      openCheckpoint(cur.unitId);
-    };
 
     switch (action.kind) {
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
       case 'review':
-        // Falls back to the path when no review lesson can be built (e.g. no usable exercises).
-        if (await state.startReview(new Date())) return router.push('/review');
-        return openCurrent();
+        // Caption says "חזרה קצרה"; always open /review even if no session can be built.
+        await state.startReview(new Date());
+        return router.push('/review');
       case 'checkpoint':
         return openCheckpoint(action.unitId);
       case 'finished':
-        return setNotice({ kind: 'finished' });
+        return;
     }
   };
 
@@ -390,11 +357,9 @@ export default function LearnScreen() {
   return (
     <Screen scroll>
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
-        <StatsCard />
+        <ContinuePath onContinue={onContinue} />
 
-        <Button testID="continue-path" title="המשך" onPress={onContinue} fullWidth />
-
-        {notice?.kind === 'finished' && (
+        {continueKind === 'finished' && (
           <Card variant="soft" testID="notice-finished">
             <AppText variant="heH3">כל הכבוד!</AppText>
             <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד תוכן בדרך.</AppText>

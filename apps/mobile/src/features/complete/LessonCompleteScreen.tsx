@@ -2,6 +2,7 @@ import { dailyGoalProgress, isCheckpointLessonId, isReviewLessonId } from '@app/
 import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { lexicon, useAppStore } from '@/data';
 import { useLastResult } from '@/features/lesson/result';
@@ -13,6 +14,7 @@ const ARM_DELAY_MS = 1000;
 export default function LessonCompleteScreen() {
   const router = useRouter();
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
   const last = useLastResult((s) => s.last);
   const streak = useAppStore((s) => s.displayedStreak());
   const todayXp = useAppStore((s) => s.todayXp);
@@ -87,7 +89,15 @@ export default function LessonCompleteScreen() {
   // Deliberately NOT bottom-pinned: the in-lesson "המשך"/"בדיקה" button lives at the bottom, so the summary's
   // action sits mid-screen under the stats, and ignores taps until the screen has settled.
   const action = (
-    <Animated.View style={{ opacity: fade, paddingVertical: theme.space.s3 }}>
+    <Animated.View
+      style={{
+        opacity: fade,
+        alignSelf: 'stretch',
+        width: '100%',
+        paddingTop: theme.space.s3,
+        paddingBottom: Math.max(theme.space.s3, insets.bottom),
+      }}
+    >
       <Button
         testID="complete-continue"
         title="סיום"
@@ -103,7 +113,7 @@ export default function LessonCompleteScreen() {
   if (isCheckpoint) {
     return (
       <Screen>
-        <View style={{ flex: 1, justifyContent: 'center', gap: theme.space.s7 }}>
+        <View style={{ flex: 1, justifyContent: 'center', gap: theme.space.s7, alignSelf: 'stretch' }}>
           <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
             <Star8 size={128}>
               <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
@@ -122,7 +132,12 @@ export default function LessonCompleteScreen() {
     <Screen>
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={{ gap: theme.space.s5, paddingTop: theme.space.s7, paddingBottom: theme.space.s5 }}
+        contentContainerStyle={{
+          gap: theme.space.s5,
+          paddingTop: theme.space.s7,
+          paddingBottom: theme.space.s5,
+          alignItems: 'stretch',
+        }}
         showsVerticalScrollIndicator={false}
       >
         {titleNode}

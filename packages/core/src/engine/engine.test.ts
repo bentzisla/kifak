@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CourseBundle, Exercise, Gender, Lesson } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
+import { basOrderVariants, normalizeArabic } from '../answer-match';
 import {
   advance,
   checkAnswer,
@@ -246,6 +247,89 @@ describe('answer rules', () => {
     expect(r.verdict).toBe('wrong');
     expect(r.lines?.length).toBe(good.lines.length);
     expect(checkAnswer(e, good, m).verdict).toBe('correct');
+  });
+});
+
+describe('بس word order', () => {
+  const ctx = ctxFor('m');
+
+  function productionArabic(ex: Exercise, g: Gender): string[] {
+    switch (ex.kind) {
+      case 'tile_build':
+        return [resolveGender(ex.answer, g).ar, ...(ex.alsoAccept ?? []).map((t) => resolveGender(t, g).ar)];
+      case 'type_ar':
+        return ex.answersByGender?.[g] ?? ex.answers;
+      case 'listen_type':
+        return ex.answers;
+      case 'speak':
+        return [resolveGender(ex.target, g).ar];
+      case 'speak_respond':
+        return ex.expected.map((t) => resolveGender(t, g).ar);
+      case 'dialogue':
+        return ex.lines.filter((l) => l.speaker === 'user').map((l) => resolveGender(l.text, g).ar);
+      default:
+        return [];
+    }
+  }
+
+  it('every authored production answer that uses بس also accepts the other natural slot', () => {
+    const hits: string[] = [];
+    for (const lesson of lessons) {
+      for (const ex of lesson.exercises) {
+        for (const ar of productionArabic(ex, 'm')) {
+          const variants = basOrderVariants(ar, 'ar').filter((v) => normalizeArabic(v) !== normalizeArabic(ar));
+          if (!normalizeArabic(ar).split(' ').includes('بس')) continue;
+          if (variants.length === 0) continue;
+          hits.push(`${lesson.id} ${ex.kind}`);
+          if (ex.kind === 'tile_build') {
+            for (const v of variants) {
+              const tiles = v.split(/\s+/).filter(Boolean);
+              expect(checkAnswer(ex, { kind: 'tiles', tiles }, ctx).verdict, v).toBe('correct');
+            }
+            const toks = ar.split(/\s+/).filter(Boolean);
+            const idxs = toks.flatMap((t, i) => (normalizeArabic(t) === 'بس' ? [] : [i]));
+            expect(idxs.length).toBeGreaterThanOrEqual(2);
+            const swapped = [...toks];
+            const a = idxs[0]!;
+            const b = idxs[1]!;
+            [swapped[a], swapped[b]] = [swapped[b]!, swapped[a]!];
+            expect(checkAnswer(ex, { kind: 'tiles', tiles: swapped }, ctx).verdict).toBe('wrong');
+          }
+        }
+      }
+    }
+    expect(hits).toContain('u03.l2 tile_build');
+    expect(hits).toContain('u04.l4 tile_build');
+  });
+
+  it('typing and speech accept بدي بس قهوة for an authored final بس', () => {
+    const typeEx: Exercise = {
+      kind: 'type_ar',
+      promptHe: 'אני רוצה רק קפה',
+      answers: ['بدّي قهوة بس'],
+      answersTranslit: ['בִּדִּי אַהְוֶה בַּס'],
+    };
+    expect(checkAnswer(typeEx, { kind: 'typed', mode: 'ar', text: 'بدي بس قهوة' }, ctx).verdict).toBe('correct');
+    expect(checkAnswer(typeEx, { kind: 'typed', mode: 'translit', text: 'בדי בס אהוה' }, ctx).verdict).toBe('correct');
+    expect(checkAnswer(typeEx, { kind: 'typed', mode: 'translit', text: 'בדי באס אהוה' }, ctx).verdict).toBe('correct');
+    expect(checkAnswer(typeEx, { kind: 'typed', mode: 'ar', text: 'بس بدي قهوة' }, ctx).verdict).toBe('wrong');
+    expect(checkAnswer(typeEx, { kind: 'typed', mode: 'ar', text: 'قهوة بدي بس' }, ctx).verdict).toBe('wrong');
+
+    const speakEx: Exercise = {
+      kind: 'speak',
+      target: { ar: 'بدّي قهوة بس', heTranslit: 'בִּדִּי אַהְוֶה בַּס' },
+    };
+    expect(checkAnswer(speakEx, { kind: 'stt', transcript: 'بدي بس قهوة' }, ctx).verdict).toBe('correct');
+    expect(checkAnswer(speakEx, { kind: 'stt', transcript: 'بس بدي قهوة' }, ctx).verdict).toBe('wrong');
+
+    const two: Exercise = {
+      kind: 'tile_build',
+      promptHe: 'אין חלב. אני רוצה רק קפה',
+      answer: { ar: 'ما في حليب. بدّي قهوة بس', heTranslit: 'מַא פִי חַלִיב. בִּדִּי אַהְוֶה בַּס' },
+      distractors: ['شاي'],
+    };
+    expect(checkAnswer(two, { kind: 'tiles', tiles: ['ما', 'في', 'حليب.', 'بدّي', 'بس', 'قهوة'] }, ctx).verdict).toBe('correct');
+    expect(checkAnswer(two, { kind: 'tiles', tiles: ['ما', 'في', 'بس', 'حليب.', 'بدّي', 'قهوة'] }, ctx).verdict).toBe('wrong');
   });
 });
 

@@ -31,7 +31,7 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
             חדש!
           </AppText>
         </View>
-        <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" />
+        <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" glossable />
         {grammarHe ? (
           <TipBody text={item.he.join('\n')} />
         ) : (

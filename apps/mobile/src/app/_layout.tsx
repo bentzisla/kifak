@@ -9,6 +9,15 @@ import { ThemeProvider, useAppFonts } from '@/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
+/** Expo's DevLoadingView is a 42×42 #1B1D1E square (fixed, bottom-left, z-index 9999). */
+function hideExpoFastRefreshBadge() {
+  if (typeof document === 'undefined' || document.querySelector('[data-hide-expo-fast-refresh]')) return;
+  const style = document.createElement('style');
+  style.setAttribute('data-hide-expo-fast-refresh', '');
+  style.textContent = '.__expo_fast_refresh{display:none!important}';
+  document.head.appendChild(style);
+}
+
 /**
  * The whole UI is Hebrew, so the layout is always RTL.
  * Native: `forceRTL` only takes effect after a native restart, so the very first launch after
@@ -18,6 +27,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 if (Platform.OS !== 'web') {
   I18nManager.allowRTL(true);
   I18nManager.forceRTL(true);
+} else {
+  hideExpoFastRefreshBadge();
 }
 
 export default function RootLayout() {
@@ -35,6 +46,7 @@ export default function RootLayout() {
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       document.documentElement.dir = 'rtl';
       document.documentElement.lang = 'he';
+      hideExpoFastRefreshBadge();
     }
   }, []);
 

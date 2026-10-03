@@ -1,0 +1,238 @@
+import type { Exercise, LexiconItem } from '@app/content-schema';
+import { describe, expect, it } from 'vitest';
+
+import { glossConcealFor, introducedIdsAt, lookupWordGloss } from './word-gloss';
+
+function item(over: Partial<LexiconItem> & Pick<LexiconItem, 'id' | 'text' | 'he'>): LexiconItem {
+  return {
+    kind: 'word',
+    audio: [],
+    introducedIn: 'u01.l1',
+    reviewStatus: 'draft',
+    ...over,
+  };
+}
+
+const marhaba = item({
+  id: 'c.marhaba',
+  kind: 'chunk',
+  text: { ar: 'مرحبا', arVocalized: 'مَرْحَبا', heTranslit: 'מַרְחַבַּא' },
+  he: ['שלום', 'היי'],
+  hearAlso: [{ ar: 'هلا', heTranslit: 'הַלַא', region: 'כללי' }],
+  msaContrast: { ar: 'السلام عليكم', note: 'ספרותי' },
+});
+
+const keefak = item({
+  id: 'c.keefak',
+  kind: 'chunk',
+  text: {
+    ar: 'كيفك؟',
+    heTranslit: 'כִּיפַכּ / כִּיפִכּ',
+    byGender: {
+      m: { ar: 'كيفَك؟', heTranslit: 'כִּיפַכּ' },
+      f: { ar: 'كيفِك؟', heTranslit: 'כִּיפִכּ' },
+    },
+  },
+  he: ['מה שלומך?'],
+  introducedIn: 'u01.l2',
+});
+
+const ahwe = item({
+  id: 'w.ahwe',
+  text: { ar: 'قهوة', heTranslit: 'אַהְוֶה' },
+  he: ['קפה'],
+  acceptedVariants: ['كهوة'],
+  introducedIn: 'u03.l1',
+});
+
+const mneeh = item({
+  id: 'w.mneeh',
+  text: {
+    ar: 'منيح',
+    heTranslit: 'מְנִיח',
+    byGender: {
+      m: { ar: 'منيح', heTranslit: 'מְנִיח' },
+      f: { ar: 'منيحة', heTranslit: 'מְנִיחַה' },
+    },
+  },
+  he: ['טוב'],
+  msaContrast: { ar: 'أنا بخير', note: 'בכתב' },
+  introducedIn: 'u01.l2',
+});
+
+const frame = item({
+  id: 'f.biddi',
+  kind: 'frame',
+  text: { ar: 'بدّي ___', heTranslit: 'בִּדִּי' },
+  he: ['אני רוצה ___'],
+  introducedIn: 'u03.l1',
+});
+
+const lexicon: Record<string, LexiconItem> = {
+  [marhaba.id]: marhaba,
+  [keefak.id]: keefak,
+  [ahwe.id]: ahwe,
+  [mneeh.id]: mneeh,
+  [frame.id]: frame,
+};
+
+const allIds = new Set(Object.keys(lexicon));
+
+describe('lookupWordGloss', () => {
+  it('returns the canonical gloss of an introduced word, not the other meanings', () => {
+    const g = lookupWordGloss({ token: 'مرحبا', lexicon, introducedIds: allIds });
+    expect(g).toEqual({ itemId: 'c.marhaba', he: 'שלום', heTranslit: 'מַרְחַבַּא', ar: 'مرحبا' });
+  });
+
+  it('matches tashkeel and trailing punctuation on the token', () => {
+    expect(lookupWordGloss({ token: 'مَرْحَبا', lexicon, introducedIds: allIds })?.he).toBe('שלום');
+    expect(lookupWordGloss({ token: 'مرحبا،', lexicon, introducedIds: allIds })?.he).toBe('שלום');
+    expect(lookupWordGloss({ token: 'كيفَك؟', lexicon, introducedIds: allIds, gender: 'm' })?.heTranslit).toBe('כִּיפַכּ');
+  });
+
+  it('uses the addressee gender form', () => {
+    const f = lookupWordGloss({ token: 'كيفِك', lexicon, introducedIds: allIds, gender: 'f' });
+    expect(f?.he).toBe('מה שלומך?');
+    expect(f?.heTranslit).toBe('כִּיפִכּ');
+    expect(lookupWordGloss({ token: 'منيحة', lexicon, introducedIds: allIds, gender: 'f' })?.he).toBe('טוב');
+  });
+
+  it('matches an accepted spelling and a hear-also form of the same item', () => {
+    expect(lookupWordGloss({ token: 'كهوة', lexicon, introducedIds: allIds })?.itemId).toBe('w.ahwe');
+    expect(lookupWordGloss({ token: 'هلا', lexicon, introducedIds: allIds })?.he).toBe('שלום');
+  });
+
+  it('does not gloss a word that is not introduced', () => {
+    expect(lookupWordGloss({ token: 'قهوة', lexicon, introducedIds: new Set(['c.marhaba']) })).toBeUndefined();
+  });
+
+  it('does not guess: unknown tokens, MSA, frames, clitics, and whole sentences stay unresolved', () => {
+    expect(lookupWordGloss({ token: 'سميرة', lexicon, introducedIds: allIds })).toBeUndefined();
+    expect(lookupWordGloss({ token: 'أنا بخير', lexicon, introducedIds: allIds })).toBeUndefined();
+    expect(lookupWordGloss({ token: 'السلام عليكم', lexicon, introducedIds: allIds })).toBeUndefined();
+    expect(lookupWordGloss({ token: 'بدّي', lexicon, introducedIds: allIds })).toBeUndefined();
+    expect(lookupWordGloss({ token: 'والقهوة', lexicon, introducedIds: allIds })).toBeUndefined();
+    expect(lookupWordGloss({ token: 'كيفك يا سميرة', lexicon, introducedIds: allIds })).toBeUndefined();
+    expect(lookupWordGloss({ token: '؟', lexicon, introducedIds: allIds })).toBeUndefined();
+  });
+
+  it('refuses when two introduced items disagree on the meaning', () => {
+    const other = item({ id: 'w.other', text: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' }, he: ['להתראות'] });
+    const lex = { ...lexicon, [other.id]: other };
+    expect(lookupWordGloss({ token: 'مرحبا', lexicon: lex, introducedIds: new Set([...allIds, other.id]) })).toBeUndefined();
+  });
+
+  it('uses the one introduced item when another match is still ahead in the course', () => {
+    const other = item({
+      id: 'w.other',
+      text: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' },
+      he: ['להתראות'],
+      introducedIn: 'u09.l1',
+    });
+    const lex = { ...lexicon, [other.id]: other };
+    expect(lookupWordGloss({ token: 'مرحبا', lexicon: lex, introducedIds: new Set(['c.marhaba']) })?.he).toBe('שלום');
+  });
+
+  it('does not reveal a gloss that is the full expected answer', () => {
+    const conceal = { meanings: ['שלום'], translits: [] };
+    expect(lookupWordGloss({ token: 'مرحبا', lexicon, introducedIds: allIds, conceal })).toBeUndefined();
+  });
+
+  it('hides a transliteration the learner must type, and still shows the meaning', () => {
+    const g = lookupWordGloss({
+      token: 'منيح',
+      lexicon,
+      introducedIds: allIds,
+      conceal: { meanings: [], translits: ['מניח', 'מְנִיח'] },
+    });
+    expect(g?.he).toBe('טוב');
+    expect(g?.heTranslit).toBeUndefined();
+  });
+
+  it('still glosses a known word when the concealed answer is a longer Hebrew sentence', () => {
+    const g = lookupWordGloss({
+      token: 'قهوة',
+      lexicon,
+      introducedIds: allIds,
+      conceal: { meanings: ['אני רוצה קפה'], translits: [] },
+    });
+    expect(g?.he).toBe('קפה');
+  });
+});
+
+describe('glossConcealFor', () => {
+  it('conceals the correct Hebrew option and the full Hebrew build answer', () => {
+    const read: Exercise = { kind: 'read_select', prompt: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' }, options: ['לא', 'שלום'], answer: 1 };
+    expect(glossConcealFor(read, 'm')).toEqual({ meanings: ['שלום'], translits: [] });
+    const build: Exercise = {
+      kind: 'tile_build_he',
+      prompt: { ar: 'بدي قهوة', heTranslit: 'בִּדִּי אַהְוֶה' },
+      answerHe: 'אני רוצה קפה',
+      distractorsHe: ['תה'],
+    };
+    expect(glossConcealFor(build, 'm').meanings).toEqual(['אני רוצה קפה']);
+  });
+
+  it('conceals transliterations for typing, not the Hebrew meaning', () => {
+    const ex: Exercise = {
+      kind: 'type_translit',
+      prompt: { ar: 'منيح', heTranslit: 'מְנִיח' },
+      answers: ['מניח', 'מְנִיח'],
+    };
+    expect(glossConcealFor(ex, 'm')).toEqual({ meanings: [], translits: ['מניח', 'מְנִיח'] });
+    const speak: Exercise = { kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } };
+    expect(glossConcealFor(speak, 'm')).toEqual({ meanings: [], translits: [] });
+  });
+});
+
+describe('introducedIdsAt', () => {
+  const order = ['u01.l1', 'u01.l2', 'u02.l1'];
+  const lex = {
+    'c.marhaba': { id: 'c.marhaba', introducedIn: 'u01.l1' },
+    'c.keefak': { id: 'c.keefak', introducedIn: 'u01.l2' },
+    'w.ahwe': { id: 'w.ahwe', introducedIn: 'u02.l1' },
+    'w.future': { id: 'w.future', introducedIn: 'u09.l9' },
+  };
+  const exercises = [
+    { kind: 'intro_card', item: 'c.keefak' },
+    { kind: 'read_select' },
+  ];
+
+  it('includes earlier lessons and the intro card on screen, not later items', () => {
+    const at0 = introducedIdsAt({ lexicon: lex, lessonOrder: order, lessonId: 'u01.l2', exercises, exerciseIndex: 0 });
+    expect([...at0].sort()).toEqual(['c.keefak', 'c.marhaba']);
+    const before = introducedIdsAt({
+      lexicon: lex,
+      lessonOrder: order,
+      lessonId: 'u01.l2',
+      exercises: [{ kind: 'tip_card' }, ...exercises],
+      exerciseIndex: 0,
+    });
+    expect(before.has('c.keefak')).toBe(false);
+    expect(before.has('c.marhaba')).toBe(true);
+    expect(before.has('w.ahwe')).toBe(false);
+    expect(before.has('w.future')).toBe(false);
+  });
+
+  it('counts a finished unit at its checkpoint and the whole path in a review', () => {
+    const cp = introducedIdsAt({
+      lexicon: lex,
+      lessonOrder: order,
+      lessonId: 'checkpoint.u01',
+      exercises: [{ kind: 'dialogue' }],
+      exerciseIndex: 0,
+    });
+    expect(cp.has('c.marhaba')).toBe(true);
+    expect(cp.has('c.keefak')).toBe(true);
+    expect(cp.has('w.ahwe')).toBe(false);
+    const review = introducedIdsAt({
+      lexicon: lex,
+      lessonOrder: order,
+      lessonId: 'review.2026-10-02',
+      exercises: [],
+      exerciseIndex: 0,
+    });
+    expect(review.has('w.ahwe')).toBe(true);
+    expect(review.has('w.future')).toBe(false);
+  });
+});

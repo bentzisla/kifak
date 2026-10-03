@@ -7,6 +7,7 @@ import { AppText, space, type, useTheme } from '@/ui';
 import { ChoiceList } from '../components/ChoiceList';
 import { rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
+import { GlossWord } from '../components/WordGloss';
 import { lexiconTranslit, words } from '../text';
 import type { ExerciseProps } from '../types';
 
@@ -26,12 +27,14 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
         {ws.map((w, i) =>
           i === exercise.gapIndex ? (
             <View key={i} testID="gap" style={[styles.gap, { borderColor: pickedText ? c.primary : c.outline, backgroundColor: pickedText ? c.primarySoft : c.bgSunken }]}>
-              <Text style={[styles.ar, { color: c.text }]}>{pickedText ?? '     '}</Text>
+              {pickedText ? (
+                <GlossWord token={pickedText} style={[styles.ar, { color: c.text }]} />
+              ) : (
+                <Text style={[styles.ar, { color: c.text }]}>     </Text>
+              )}
             </View>
           ) : (
-            <Text key={i} style={[styles.ar, { color: c.text }]}>
-              {w}
-            </Text>
+            <GlossWord key={i} token={w} style={[styles.ar, { color: c.text }]} />
           ),
         )}
       </View>

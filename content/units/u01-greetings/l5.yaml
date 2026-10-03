@@ -213,21 +213,17 @@ exercises:
     text:
       ar: مش بطّال، الحمد لله.
       heTranslit: מִש בַּטַּאל, אִלְחַמְדִלְלַה.
-  - speaker: samira
-    text:
-      ar: مرحبا!
-      heTranslit: מַרְחַבַּא!
   - speaker: user
     text:
-      ar: أهلين! كيفِك يا سميرة؟
-      heTranslit: אַהְלֵין! כִּיפִכּ יַא סַמִירַה?
+      ar: أهلين! كيفَك يا أبو سمير؟
+      heTranslit: אַהְלֵין! כִּיפַכּ יַא אַבּוּ סַמִיר?
     userTask: tile_build
-    hintHe: 'ברכו את סמירה בשלום חם ושאלו אותה מה שלומה'
+    hintHe: 'ברכו את אבו סמיר בשלום חם ושאלו אותו מה שלומו'
     distractors:
     - مرحبا
     - منيح
     - وإنتَ
-  - speaker: samira
+  - speaker: abu_samir
     text:
       ar: تمام، كلّه تمام.
       heTranslit: תַמַאם, כֻּלּוֹ תַמַאם.
@@ -236,8 +232,8 @@ exercises:
       ar: يسلمو. مع السلامة!
       heTranslit: יִסְלַמוּ. מַע אִסַּלַאמֶה!
     userTask: speak
-    hintHe: 'הודו לה (ישלמו ידייך) ואמרו להתראות'
-  - speaker: samira
+    hintHe: 'הודו לו ({ar:يسلمو}) ואמרו להתראות'
+  - speaker: abu_samir
     text:
       ar: الله يسلمَك / يسلمِك!
       heTranslit: אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ!

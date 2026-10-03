@@ -72,16 +72,15 @@ exercises:
         hintHe: 'הגיבו שזה יקר'
       - speaker: abu_samir
         text:
-          ar: لأ، مش غالي!
-          heTranslit: לַאא, מִש ע'ַאלִי!
-      - speaker: judy
-        text:
-          ar: عندي عشرة شيكل! بدّي عصير.
-          heTranslit: עִנְדִי עַשְׁרַה שֵיכֶּל! בִּדִּי עַצִיר.
-      - speaker: abu_samir
-        text:
-          ar: تفضّلي يا جودي.
-          heTranslit: תְפַצַּ'לִי יַא ג'וּדִי.
+          ar: لأ، مش غالي! تفضّل. / لأ، مش غالي! تفضّلي.
+          heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'ל. / לַאא, מִש ע'ַאלִי! תְפַצַּ'לִי.
+          byGender:
+            m:
+              ar: لأ، مش غالي! تفضّل.
+              heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'ל.
+            f:
+              ar: لأ، مش غالي! تفضّلي.
+              heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'לִי.
       - speaker: user
         text:
           ar: شكرا كتير.

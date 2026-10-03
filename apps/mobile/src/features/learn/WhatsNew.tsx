@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { Modal, View } from 'react-native';
 
 import { appVersion, changelog, useAppStore } from '@/data';
+import { CollapseControl } from '@/features/whatsNew/CollapseControl';
+import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
 import { AppText, Button, Icon, useTheme } from '@/ui';
 
 /**
@@ -16,6 +18,7 @@ export function WhatsNew() {
   const lastSeen = useAppStore((s) => s.prefs.lastSeenVersion);
   const updatePrefs = useAppStore((s) => s.updatePrefs);
   const [open, setOpen] = useState(false);
+  const [notesOpen, toggleNotes] = useSessionOpen('whats-new-modal', true);
 
   const entry = changelog.find((e) => e.version === appVersion);
   const changed = ready && onboarded && lastSeen !== appVersion;
@@ -41,19 +44,27 @@ export function WhatsNew() {
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <Icon name="sparkles" size={22} color="primary" />
-            <AppText variant="heH2" style={{ flex: 1 }}>
-              מה חדש
-            </AppText>
+            <View style={{ flex: 1 }}>
+              <CollapseControl
+                title="מה חדש"
+                variant="heH2"
+                open={notesOpen}
+                onToggle={toggleNotes}
+                testID="whats-new-toggle"
+              />
+            </View>
             <AppText variant="heSmall" color="textSecondary">{`גרסה ${appVersion}`}</AppText>
           </View>
-          {entry.items.map((item) => (
-            <View key={item} style={{ flexDirection: 'row', gap: theme.space.s3, alignItems: 'flex-start' }}>
-              <View style={{ paddingTop: 5 }}>
-                <Icon name="checkCircle" size={18} color="success" />
-              </View>
-              <AppText style={{ flex: 1 }}>{heG(item, useAppStore.getState().prefs.addressGender)}</AppText>
-            </View>
-          ))}
+          {notesOpen
+            ? entry.items.map((item) => (
+                <View key={item} testID="whats-new-item" style={{ flexDirection: 'row', gap: theme.space.s3, alignItems: 'flex-start' }}>
+                  <View style={{ paddingTop: 5 }}>
+                    <Icon name="checkCircle" size={18} color="success" />
+                  </View>
+                  <AppText style={{ flex: 1 }}>{heG(item, useAppStore.getState().prefs.addressGender)}</AppText>
+                </View>
+              ))
+            : null}
           <Button testID="whats-new-close" title="יופי, הבנתי" onPress={close} fullWidth />
         </View>
       </View>

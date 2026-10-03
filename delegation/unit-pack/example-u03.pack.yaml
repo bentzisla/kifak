@@ -801,7 +801,7 @@ lessons:
     - أنا
   - kind: tile_build
     promptHe: אני רוצה רק קפה
-    explainHe: بس עומדת בסוף המשפט ופירושה "רק / זה הכול".
+    explainHe: '{ar:بس} פירושה "רק / זה הכול": {ar:بدّي قهوة بس} וגם {ar:بدّي بس قهوة}.'
     answer:
       ar: بدّي قهوة بس
       heTranslit: בִּדִּי אַהְוֶה בַּס
@@ -1331,10 +1331,7 @@ lessons:
       - شوي
       - كتير
       - بدّها
-    - speaker: judy
-      text:
-        ar: مرحبا! بدّي عصير!
-        heTranslit: מַרְחַבַּא! בִּדִּי עַצִיר!
+    # Judy is mentioned, not a speaker — max two unique speakers.
     - speaker: abu_samir
       text:
         ar: جودي بدّها عصير، وإنتَ بدّك قهوة. تمام! / جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!

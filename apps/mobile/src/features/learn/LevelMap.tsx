@@ -1,5 +1,6 @@
 import { heG, LEVELS, PACE_LOOKBACK_DAYS, type Level } from '@app/core';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { useAppStore } from '@/data';
@@ -56,6 +57,7 @@ export function LevelMap({ testID = 'level-map' }: { testID?: string }) {
   const est = useLevel();
   const doubledMinutes = Math.min(120, Math.round(est.paceMinutesPerDay * 2));
   const doubled = useLevel(doubledMinutes);
+  const [estimateOpen, setEstimateOpen] = useState(false);
   const p = Math.max(0, Math.min(4, est.position));
   const ratio = p / 4;
   const next = est.nextLevel;
@@ -155,30 +157,43 @@ export function LevelMap({ testID = 'level-map' }: { testID?: string }) {
       </View>
 
       <View style={{ gap: theme.space.s3, borderTopWidth: 1, borderTopColor: c.border, paddingTop: theme.space.s4 }}>
-        <View style={{ flexDirection: 'row', gap: theme.space.s3, alignItems: 'flex-start' }}>
-          <View style={{ paddingTop: 3 }}>
-            <Icon name="clock" size={18} color="primary" />
+        <Pressable
+          testID="level-estimate-toggle"
+          accessibilityRole="button"
+          accessibilityState={{ expanded: estimateOpen }}
+          accessibilityLabel={estimateOpen ? 'הסתר את הערכת הזמן' : 'הצג את הערכת הזמן'}
+          onPress={() => setEstimateOpen((open) => !open)}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3, minHeight: 48 }}
+        >
+          <Icon name="clock" size={18} color="primary" />
+          <AppText variant="heBodyStrong" style={{ flex: 1 }}>
+            {estimateOpen ? 'הסתר את הערכת הזמן' : 'הצג את הערכת הזמן'}
+          </AppText>
+          <View style={{ transform: [{ rotate: estimateOpen ? '180deg' : '0deg' }] }}>
+            <Icon name="chevronDown" size={18} color="textSecondary" />
           </View>
-          <AppText variant="heBodyStrong" style={{ flex: 1 }} testID="level-estimate">
-            {paceLine}
-          </AppText>
-        </View>
-        {next ? (
-          <AppText variant="heSmall" color="textSecondary">
-            {`עד ${iso(next)} (${MEANING[next].replace(/\.$/, '')}): בערך ${formatMonths(est.monthsToNext)}.`}
-          </AppText>
+        </Pressable>
+        {estimateOpen ? (
+          <View style={{ gap: theme.space.s3 }} testID="level-estimate">
+            <AppText variant="heBodyStrong">{paceLine}</AppText>
+            {next ? (
+              <AppText variant="heSmall" color="textSecondary">
+                {`עד ${iso(next)} (${MEANING[next].replace(/\.$/, '')}): בערך ${formatMonths(est.monthsToNext)}.`}
+              </AppText>
+            ) : null}
+            {est.paceMinutesPerDay < 60 ? (
+              <AppText variant="heSmall" color="textSecondary">
+                {heG(
+                  `אם {תכפיל|תכפילי} את הקצב (כ-${formatPaceMinutes(doubledMinutes)} ביום): בערך ${formatMonths(doubled.monthsToTarget)} ל-${iso('B2')}.`,
+                  gender,
+                )}
+              </AppText>
+            ) : null}
+            <AppText variant="heCaption" color="textTertiary">
+              זו הערכה גסה לפי זמן לימוד באפליקציה, לא מדידה. כדי להגיע ל-B2 צריך גם הרבה שיחה אמיתית עם דוברי ערבית מחוץ לאפליקציה.
+            </AppText>
+          </View>
         ) : null}
-        {est.paceMinutesPerDay < 60 ? (
-          <AppText variant="heSmall" color="textSecondary">
-            {heG(
-              `אם {תכפיל|תכפילי} את הקצב (כ-${formatPaceMinutes(doubledMinutes)} ביום): בערך ${formatMonths(doubled.monthsToTarget)} ל-${iso('B2')}.`,
-              gender,
-            )}
-          </AppText>
-        ) : null}
-        <AppText variant="heCaption" color="textTertiary">
-          זו הערכה גסה לפי זמן לימוד באפליקציה, לא מדידה. כדי להגיע ל-B2 צריך גם הרבה שיחה אמיתית עם דוברי ערבית מחוץ לאפליקציה.
-        </AppText>
       </View>
     </Card>
   );

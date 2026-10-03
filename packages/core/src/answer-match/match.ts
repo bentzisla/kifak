@@ -1,4 +1,5 @@
 import { normalizeArabic, collapseSpaces } from './arabic';
+import { basOrderVariants, expandBasAnswers } from './bas-order';
 import { normalizeTranslit, stripHebrewForTiles } from './translit';
 import { diffChars, levenshtein, type DiffSegment } from './distance';
 
@@ -20,7 +21,8 @@ export function matchTyped(input: string, candidates: string[], mode: InputMode)
   const norm = mode === 'ar' ? normalizeArabic : normalizeTranslit;
   const typed = norm(input);
   let best: { candidate: string; distance: number; allowed: number } | undefined;
-  for (const candidate of candidates) {
+  const expanded = candidates.flatMap((c) => expandBasAnswers(c, mode));
+  for (const candidate of expanded) {
     const n = norm(candidate);
     const distance = levenshtein(typed, n);
     if (distance === 0) return { verdict: 'correct', matched: candidate };
@@ -41,11 +43,13 @@ export function matchTyped(input: string, candidates: string[], mode: InputMode)
 }
 
 export function matchTiles(selected: string[], answerAr: string): 'correct' | 'wrong' {
-  return normalizeArabic(selected.join(' ')) === normalizeArabic(answerAr) ? 'correct' : 'wrong';
+  const got = normalizeArabic(selected.join(' '));
+  return basOrderVariants(answerAr, 'ar').some((v) => normalizeArabic(v) === got) ? 'correct' : 'wrong';
 }
 
 export function matchHeTiles(selected: string[], answerHe: string): 'correct' | 'wrong' {
-  return stripHebrewForTiles(selected.join(' ')) === stripHebrewForTiles(answerHe)
+  const got = stripHebrewForTiles(selected.join(' '));
+  return basOrderVariants(answerHe, 'translit').some((v) => stripHebrewForTiles(v) === got)
     ? 'correct'
     : 'wrong';
 }
@@ -124,7 +128,7 @@ export function scoreSpeech(transcript: string, expected: string[]): SpeechResul
   const heard = tokens(transcript);
   let best: SpeechResult = { score: 0, verdict: 'wrong', missedTokens: [] };
   let found = false;
-  for (const candidate of expected) {
+  for (const candidate of expected.flatMap((c) => basOrderVariants(c, 'ar'))) {
     const exp = normalizeArabic(candidate);
     const expTokens = tokens(candidate);
     if (expTokens.length === 0) continue;

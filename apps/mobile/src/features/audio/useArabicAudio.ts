@@ -9,6 +9,28 @@ import { lexicon, useAppStore } from '@/data';
 
 import { ttsAssets } from './ttsAssets';
 
+/**
+ * Chrome reports an unhandled rejection when `pause()` or `load()` cuts off an in-flight `play()`
+ * (`AbortError: The play() request was interrupted by a call to pause()`). Speaker buttons and
+ * dialogue replay do that on purpose. Swallow only that rejection so it is not a console error.
+ */
+function installInterruptedPlayGuard(): void {
+  if (typeof HTMLMediaElement === 'undefined') return;
+  const proto = HTMLMediaElement.prototype as HTMLMediaElement & { __levPlayGuard?: boolean };
+  if (proto.__levPlayGuard) return;
+  const original = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+    const pending = original.call(this);
+    void pending.catch((err: unknown) => {
+      const name = err !== null && typeof err === 'object' && 'name' in err ? String((err as { name: unknown }).name) : '';
+      if (name !== 'AbortError') console.error(err);
+    });
+    return pending;
+  };
+  proto.__levPlayGuard = true;
+}
+installInterruptedPlayGuard();
+
 /** What can be played: an authored Arabic text, or a lexicon item id ("c.marhaba"). */
 export type AudioTarget = ArText | string;
 

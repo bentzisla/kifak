@@ -176,6 +176,30 @@ const badCheckpoint = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => 
 }));
 check('unknown checkpoint speaker is an error', hasErr(badCheckpoint, /Unknown speaker "ghost"/));
 
+console.log('item 6b: two-speaker cap');
+const threeSpeakers = mutated((edit) => {
+  edit('characters.yaml', (d) => { d.characters.push({ id: 'omar', name: 'عمر', gender: 'm', voiceIds: ['omar'] }); });
+  edit(L2, (d) => {
+    d.exercises.find((e) => e.kind === 'dialogue').lines.push({ speaker: 'omar', text: { ar: 'مرحبا', heTranslit: 'marhaba' } });
+  });
+});
+check('dialogue with 3 speakers is an error', hasErr(threeSpeakers, /max 2 so the learner can follow/));
+const threeCp = mutated((edit) => {
+  edit('characters.yaml', (d) => { d.characters.push({ id: 'omar', name: 'عمر', gender: 'm', voiceIds: ['omar'] }); });
+  edit('units/u01-test/unit.yaml', (d) => {
+    d.checkpoint = {
+      promptHe: 'x',
+      rubricHe: [],
+      turns: [
+        { speaker: 'sara', text: { ar: 'مرحبا', heTranslit: 'marhaba' } },
+        { speaker: 'user', text: { ar: 'أهلا', heTranslit: 'ahlan' } },
+        { speaker: 'omar', text: { ar: 'مرحبا', heTranslit: 'marhaba' } },
+      ],
+    };
+  });
+});
+check('checkpoint with 3 speakers is an error', hasErr(threeCp, /max 2 so the learner can follow/));
+
 console.log('misc');
 const noTranslit = mutated((edit) => edit(L1, (d) => { delete d.exercises.find((e) => e.kind === 'read_select').prompt.heTranslit; }));
 check('missing heTranslit is an error', hasErr(noTranslit, /missing heTranslit/));
