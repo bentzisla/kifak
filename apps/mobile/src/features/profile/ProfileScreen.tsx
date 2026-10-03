@@ -6,12 +6,68 @@ import { appVersion, changelog, useAppStore, type ArabicScale, type DailyGoalMin
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
 import { LevelMap } from '@/features/learn/LevelMap';
+import { CollapseControl } from '@/features/whatsNew/CollapseControl';
+import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
 
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
+import { ProgressHistory } from './ProgressHistory';
+import { ProgressSummary } from './ProgressSummary';
 import { ResetProgress } from './ResetProgress';
+
+function ChangelogEntry({ version, date, items }: { version: string; date: string; items: string[] }) {
+  const [open, toggle] = useSessionOpen(`whats-new-${version}`, true);
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  return (
+    <View style={{ gap: 8 }} testID={`whats-new-entry-${version}`}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Icon name="sparkles" size={16} color="primary" />
+        <View style={{ flex: 1 }}>
+          <CollapseControl
+            title={`גרסה ${version}`}
+            variant="heBodyStrong"
+            open={open}
+            onToggle={toggle}
+            testID={`whats-new-entry-toggle-${version}`}
+          />
+        </View>
+        <AppText variant="heSmall" color="textSecondary">
+          {date}
+        </AppText>
+      </View>
+      {open
+        ? items.map((item) => (
+            <View key={item} testID={`whats-new-entry-item-${version}`} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+              <View style={{ paddingTop: 5 }}>
+                <Icon name="check" size={14} color="success" strokeWidth={3} />
+              </View>
+              <AppText variant="heSmall" style={{ flex: 1 }}>
+                {heG(item, gender)}
+              </AppText>
+            </View>
+          ))
+        : null}
+    </View>
+  );
+}
+
+function WhatsNewList() {
+  const [open, toggle] = useSessionOpen('whats-new-list', true);
+  return (
+    <View>
+      <CollapseControl title="מה חדש" open={open} onToggle={toggle} testID="whats-new-list-toggle" />
+      {open ? (
+        <Card style={{ gap: 16 }} testID="whats-new-list">
+          {changelog.map((entry) => (
+            <ChangelogEntry key={entry.version} version={entry.version} date={entry.date} items={entry.items} />
+          ))}
+        </Card>
+      ) : null}
+    </View>
+  );
+}
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
@@ -123,6 +179,10 @@ export function ProfileScreen() {
           <Stat value={todayXp} label="XP היום" />
           <Stat value={lessons} label="שיעורים" />
         </Card>
+
+        <ProgressSummary />
+
+        <ProgressHistory />
 
         <LevelMap testID="profile-level-map" />
 
@@ -243,26 +303,7 @@ export function ProfileScreen() {
           </AppText>
         </Card>
 
-        <SectionTitle>מה חדש</SectionTitle>
-        <Card style={{ gap: 16 }} testID="whats-new-list">
-          {changelog.map((entry) => (
-            <View key={entry.version} style={{ gap: 8 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <Icon name="sparkles" size={16} color="primary" />
-                <AppText variant="heBodyStrong">{`גרסה ${entry.version}`}</AppText>
-                <AppText variant="heSmall" color="textSecondary">{entry.date}</AppText>
-              </View>
-              {entry.items.map((item) => (
-                <View key={item} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-                  <View style={{ paddingTop: 5 }}>
-                    <Icon name="check" size={14} color="success" strokeWidth={3} />
-                  </View>
-                  <AppText variant="heSmall" style={{ flex: 1 }}>{heG(item, useAppStore.getState().prefs.addressGender)}</AppText>
-                </View>
-              ))}
-            </View>
-          ))}
-        </Card>
+        <WhatsNewList />
 
         <ResetProgress />
       </View>

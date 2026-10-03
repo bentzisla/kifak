@@ -137,7 +137,7 @@ export function TypeTranslit({ exercise, gender, onAnswerChange, disabled, onSub
       <Prompt>כתבו בתעתיק עברי</Prompt>
       <View style={styles.audio}>
         {/* The learner is asked for the transliteration, so it must not be shown here: showTranslit=false. */}
-        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={false} size="XL" />
+        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={false} size="XL" glossable />
         <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />
       </View>
       <TypingField allowModes={false} forcedMode="translit" disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />

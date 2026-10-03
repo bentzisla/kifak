@@ -1,5 +1,6 @@
 import { LEVELS, type Level } from '@app/core';
-import { View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, View } from 'react-native';
 
 import { useAppStore } from '@/data';
 import { AppText, Card, Icon, useTheme } from '@/ui';
@@ -43,6 +44,7 @@ export function LevelMap({ testID = 'level-map' }: { testID?: string }) {
   const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
   const doubledMinutes = Math.min(60, minutes * 2);
   const doubled = useLevel(doubledMinutes);
+  const [estimateOpen, setEstimateOpen] = useState(false);
   const p = Math.max(0, Math.min(4, est.position));
   const ratio = p / 4;
   const next = est.nextLevel;
@@ -116,27 +118,42 @@ export function LevelMap({ testID = 'level-map' }: { testID?: string }) {
       </View>
 
       <View style={{ gap: theme.space.s3, borderTopWidth: 1, borderTopColor: c.border, paddingTop: theme.space.s4 }}>
-        <View style={{ flexDirection: 'row', gap: theme.space.s3, alignItems: 'flex-start' }}>
-          <View style={{ paddingTop: 3 }}>
-            <Icon name="clock" size={18} color="primary" />
+        <Pressable
+          testID="level-estimate-toggle"
+          accessibilityRole="button"
+          accessibilityState={{ expanded: estimateOpen }}
+          accessibilityLabel={estimateOpen ? 'הסתר את הערכת הזמן' : 'הצג את הערכת הזמן'}
+          onPress={() => setEstimateOpen((open) => !open)}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3, minHeight: 48 }}
+        >
+          <Icon name="clock" size={18} color="primary" />
+          <AppText variant="heBodyStrong" style={{ flex: 1 }}>
+            {estimateOpen ? 'הסתר את הערכת הזמן' : 'הצג את הערכת הזמן'}
+          </AppText>
+          <View style={{ transform: [{ rotate: estimateOpen ? '180deg' : '0deg' }] }}>
+            <Icon name="chevronDown" size={18} color="textSecondary" />
           </View>
-          <AppText variant="heBodyStrong" style={{ flex: 1 }} testID="level-estimate">
-            {`בקצב היעד היומי שלך (${minutes} דקות) — בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}`}
-          </AppText>
-        </View>
-        {next ? (
-          <AppText variant="heSmall" color="textSecondary">
-            {`עד ${iso(next)} (${MEANING[next].replace(/\.$/, '')}): בערך ${formatMonths(est.monthsToNext)}.`}
-          </AppText>
+        </Pressable>
+        {estimateOpen ? (
+          <View style={{ gap: theme.space.s3 }} testID="level-estimate">
+            <AppText variant="heBodyStrong">
+              {`בקצב היעד היומי שלך (${minutes} דקות) — בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}`}
+            </AppText>
+            {next ? (
+              <AppText variant="heSmall" color="textSecondary">
+                {`עד ${iso(next)} (${MEANING[next].replace(/\.$/, '')}): בערך ${formatMonths(est.monthsToNext)}.`}
+              </AppText>
+            ) : null}
+            {minutes < 60 ? (
+              <AppText variant="heSmall" color="textSecondary">
+                {`ב-${doubledMinutes} דקות ביום: בערך ${formatMonths(doubled.monthsToTarget)} ל-${iso('B2')}.`}
+              </AppText>
+            ) : null}
+            <AppText variant="heCaption" color="textTertiary">
+              זו הערכה גסה, לא מדידה. כדי להגיע ל-B2 צריך גם הרבה שיחה אמיתית עם דוברי ערבית מחוץ לאפליקציה.
+            </AppText>
+          </View>
         ) : null}
-        {minutes < 60 ? (
-          <AppText variant="heSmall" color="textSecondary">
-            {`ב-${doubledMinutes} דקות ביום: בערך ${formatMonths(doubled.monthsToTarget)} ל-${iso('B2')}.`}
-          </AppText>
-        ) : null}
-        <AppText variant="heCaption" color="textTertiary">
-          זו הערכה גסה, לא מדידה. כדי להגיע ל-B2 צריך גם הרבה שיחה אמיתית עם דוברי ערבית מחוץ לאפליקציה.
-        </AppText>
       </View>
     </Card>
   );

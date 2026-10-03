@@ -141,7 +141,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
     # tile_build: distractors: [word, word]
 ```
 Every exercise may carry `explainHe`: one short sentence shown after answering ("why").
-Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_samir` (f), `karim` (m), `judy` (f) or `user`. Check `content/characters.yaml`.
+Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_samir` (f), `karim` (m), `judy` (f) or `user`. Check `content/characters.yaml`. **Max two unique speakers per dialogue** (learner + one character).
 
 ## 6. Writing for the learner (the part models get wrong)
 1. **Every instruction says exactly what to do and with whom.** Name the intended answer in meaning ("סרבו בנימוס", "מדברים עם אישה: סמירה"). Never leave open whether the learner should accept or refuse, or whether the address is to a man or a woman. When the answer depends on a gender, the instruction states who is addressed; do not hide it in a name alone.

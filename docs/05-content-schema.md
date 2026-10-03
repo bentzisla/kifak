@@ -113,6 +113,8 @@ Arabic input normalization before comparison: strip tashkeel & tatweel; unify أ
 
 `type_ar` / `listen_type` accept either input mode (ADR 0003): Arabic input is matched against `answers`/`answersByGender`/`acceptedVariants`; transliteration input against `answersTranslit`, or, when that is absent, the `heTranslit` of lexicon items whose `ar` equals an answer.
 
+Restrictive **بس** ("only"; transliteration **בס**, and the learner spelling **באס**) may also stand in the other licensed slot of its clause. Other words stay in order. The two slots are immediately after a complement-taking head (بدّي / بدّك / بدّو / بدّها, في, عندي / عندك / …, including a leading و) and the end of that clause: بدّي قهوة بس and بدّي بس قهوة. A one-word phrase accepts both قهوة بس and بس قهوة. Clause-initial بس ("but") is not rewritten. A clause that contains ما, مش, لأ, or لا is not rewritten, so ما في حليب بس does not license ما في بس حليب. Clauses split on sentence punctuation first, so ما في حليب. بدّي قهوة بس still licenses بدّي بس قهوة in the second clause. Tiles, typing, and speech all use this.
+
 ## 3. Pipeline
 
 ```

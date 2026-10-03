@@ -1,4 +1,5 @@
 export { normalizeArabic } from './arabic';
+export { basOrderVariants, expandBasAnswers, type AnswerScript } from './bas-order';
 export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
 export {

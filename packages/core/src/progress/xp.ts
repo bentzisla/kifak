@@ -1,4 +1,4 @@
-import type { LocalDay } from './localDay';
+import { daysEndingOn, type LocalDay } from './localDay';
 
 /** docs/01-product-spec.md: 10 XP per lesson, +5 bonus at 100%. */
 export const LESSON_XP = 10;
@@ -30,6 +30,34 @@ export function reviewXp(): number {
 
 export function xpOnDay(log: readonly XpLogEntry[], day: LocalDay): number {
   return log.reduce((sum, e) => (e.localDay === day ? sum + e.amount : sum), 0);
+}
+
+/** Profile graph ranges. The repo already stores XP per local day; these windows are filled with 0s. */
+export const HISTORY_RANGES = [7, 30] as const;
+export type HistoryRange = (typeof HISTORY_RANGES)[number];
+/** How many days of XP the app keeps ready for the profile graph (the longer range). */
+export const XP_HISTORY_DAYS = 30;
+
+export type DailyXpPoint = { day: LocalDay; xp: number };
+
+/**
+ * Dense daily XP series: one point per day in `days`, 0 when `byDay` has no entry.
+ * `byDay` is the sparse map from `ProgressRepo.xpByDay` (idle days omitted).
+ */
+export function dailyXpSeries(
+  byDay: Readonly<Record<string, number | undefined>>,
+  days: readonly LocalDay[],
+): DailyXpPoint[] {
+  return days.map((day) => ({ day, xp: byDay[day] ?? 0 }));
+}
+
+/** Last `range` local days ending on `today`, oldest first, idle days as 0. */
+export function historyXpSeries(
+  byDay: Readonly<Record<string, number | undefined>>,
+  today: LocalDay,
+  range: HistoryRange,
+): DailyXpPoint[] {
+  return dailyXpSeries(byDay, daysEndingOn(today, range));
 }
 
 export function dailyGoalXp(minutes: DailyGoalMinutes): number {

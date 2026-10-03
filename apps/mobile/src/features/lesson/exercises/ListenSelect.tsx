@@ -22,7 +22,7 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
       <View style={styles.audio}>
         <AudioButton size="xl" muted={!enabled} playing={playing} onPress={() => play(exercise.prompt)} testID="audio" />
         <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.prompt, { slow: true })} testID="audio-slow" />
-        {result && promptText ? <ArabicBlock text={promptText} gender={gender} showTranslit={showTranslit} size="M" /> : null}
+        {result && promptText ? <ArabicBlock text={promptText} gender={gender} showTranslit={showTranslit} size="M" glossable /> : null}
       </View>
       <ChoiceList
         items={exercise.options.map((o, i) => ({
@@ -42,7 +42,7 @@ export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, dis
   return (
     <View style={styles.wrap}>
       <Prompt>מה זה אומר?</Prompt>
-      <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" />
+      <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable />
       <ChoiceList
         items={exercise.options.map((o, i) => ({ key: String(i), node: <AppText variant="heBody">{o}</AppText> }))}
         disabled={disabled}

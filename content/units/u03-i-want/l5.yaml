@@ -234,10 +234,7 @@ exercises:
     - شوي
     - كتير
     - بدّها
-  - speaker: judy
-    text:
-      ar: مرحبا! بدّي عصير!
-      heTranslit: מַרְחַבַּא! בִּדִּי עַצִיר!
+  # TODO(native): Abu Samir referring to Judy off-screen (بدّها) so the dialogue stays two speakers — natural in a café?
   - speaker: abu_samir
     text:
       ar: جودي بدّها عصير، وإنتَ بدّك قهوة. تمام! / جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!

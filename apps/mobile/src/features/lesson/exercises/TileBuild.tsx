@@ -52,7 +52,7 @@ export function TileBuildHe({ exercise, gender, showTranslit, onAnswerChange, di
       <Prompt>תרגמו לעברית</Prompt>
       <View style={styles.row}>
         <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />
-        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="L" />
+        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="L" glossable />
       </View>
       <TileBuilder
         tiles={tiles}

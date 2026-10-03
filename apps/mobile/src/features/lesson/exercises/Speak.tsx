@@ -20,7 +20,7 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
     <View style={styles.wrap}>
       <Prompt>{exercise.promptHe ?? 'אמרו בקול'}</Prompt>
       <Card variant="raised" style={styles.card}>
-        <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size="XL" />
+        <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size="XL" glossable />
         {meaning ? (
           <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
             {meaning}
@@ -55,7 +55,7 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
         <AppText variant="heSmall" color="textSecondary">
           אפשר לענות:
         </AppText>
-        <ArabicBlock text={expected} gender={gender} showTranslit={showTranslit} size="L" />
+        <ArabicBlock text={expected} gender={gender} showTranslit={showTranslit} size="L" glossable />
       </Card>
       <SpeakFlow
         nativeAudio={expected}
