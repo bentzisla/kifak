@@ -32,4 +32,9 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
   onCantSpeak?: () => void;
   /** "לא יכול/ה להקשיב עכשיו" was pressed in a listening exercise. */
   onCantListen?: () => void;
+  /**
+   * 0..1 progress inside the current exercise, before it is submitted. Stories (one long dialogue) use this
+   * so the lesson bar moves on each line.
+   */
+  onIntraProgress?: (ratio: number) => void;
 }

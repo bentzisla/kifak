@@ -1,7 +1,7 @@
-import { stepStatus, type PathStep } from '@app/core';
-import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { heG, stepStatus, type PathStep } from '@app/core';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { course, getUnit, useAppStore } from '@/data';
 import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
@@ -37,24 +37,47 @@ function sectionTone(theme: Theme, i: number) {
   return tones[i % tones.length]!;
 }
 
+/** What the learner can do once the whole section is finished. Tapped open from the section headline. */
+const SECTION_AFTER: Record<number, string> = {
+  0: 'אחרי הסקשן האוזן מבחינה בצלילים שאין בעברית — ע, ח, והגיית ק כמו א — והשיעורים הבאים נשמעים ברורים יותר.',
+  1: 'אחרי הסקשן {תוכל|תוכלי} לנהל שיחת היכרות של כדקה: שלום, שם, מאיפה {אתה|את}, מה {אתה|את} רוצה, יש או אין, איפה, מחיר, משפחה, ושאלות כשלא הבנת.',
+  2: 'אחרי הסקשן {תוכל|תוכלי} לעבור יום רגיל: להזמין אוכל, לקנות בשוק, לומר שעה ויום, לספר מה {אתה|את} עושה, לשאול איך מגיעים, לדבר על הבית ועל הודעות, ולומר שכואב לך.',
+  3: 'אחרי הסקשן {תוכל|תוכלי} לספר מה עשית אתמול ומה תעשה מחר, לשלול, לתאר אדם או מקום, ולומר "הייתי" ו"צריך".',
+  4: 'אחרי הסקשן {תוכל|תוכלי} להיות {נעים|נעימה} בחברה: ברכה, אירוח, חג, דעה, בקשה מנומסת, סלנג יומיומי, ושיחה בעבודה או במרפאה.',
+  5: 'אחרי הסקשן {תוכל|תוכלי} לדבר על מה שקורה עכשיו, לתת הוראה, לחבר משפט, ולספר על רגשות, עבודה, משפחה, סידורים וטיול.',
+  6: 'אחרי הסקשן {תוכל|תוכלי} לזהות שורש, לנחש מילה חדשה, להשוות, לתאר תהליך, ולמסור מה מישהו אחר אמר.',
+  7: 'אחרי הסקשן {תוכל|תוכלי} להחזיק דעה מנומקת, ליישב מחלוקת, לדבר על "אילו", על זיכרון ועל הומור, ולנהל משא ומתן.',
+  8: 'אחרי הסקשן {תוכל|תוכלי} להבין הבדלי מבטא ומשלב, עברית בתוך ערבית, לספר סיפור, לנחם, ולהחזיק טיעון ארוך.',
+  9: 'אחרי הסקשן {תוכל|תוכלי} להישמע כמו מישהו שחי כאן: פתגם, הומור, סלנג, דיבור מהיר, דיבור בפני אחרים, ותיווך בין עברית לערבית.',
+};
+
 function SectionBanner({
   index,
   section,
   doneUnits,
   fraction,
+  open,
+  onToggle,
+  afterHe,
 }: {
   index: number;
   section: { id: number; titleHe: string; cefr?: string; units: { id: string }[] };
   doneUnits: number;
   fraction: number;
+  open: boolean;
+  onToggle: () => void;
+  afterHe: string;
 }) {
   const { theme } = useTheme();
   const tone = sectionTone(theme, index);
   const total = section.units.length;
   const soon = total === 0;
   return (
-    <View
+    <Pressable
       testID={`section-header-${section.id}`}
+      onPress={onToggle}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
       style={{ backgroundColor: tone.bg, borderRadius: theme.radius.xl, padding: theme.space.s6, gap: theme.space.s3 }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -80,7 +103,20 @@ function SectionBanner({
         {soon ? 'היחידות יתפרסמו בהמשך' : `${total} יחידות · ${doneUnits} הושלמו`}
       </AppText>
       {!soon && <ProgressBar ratio={fraction} variant="thin" />}
-    </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
+        <AppText variant="heSmall" style={{ color: tone.fg, flex: 1 }}>
+          {open ? 'הסתרה' : 'מה אפשר אחרי הסקשן'}
+        </AppText>
+        <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>
+          <Icon name="chevronDown" size={18} color={tone.fg} />
+        </View>
+      </View>
+      {open ? (
+        <AppText variant="heBody" testID={`section-after-${section.id}`} style={{ color: tone.fg }}>
+          {afterHe}
+        </AppText>
+      ) : null}
+    </Pressable>
   );
 }
 
@@ -120,11 +156,13 @@ function PathRow({
   index,
   onOpen,
   onOpenCheckpoint,
+  anchorRef,
 }: {
   step: PathStep;
   index: number;
   onOpen: (lessonId: string, i: number) => void;
   onOpenCheckpoint: (unitId: string) => void;
+  anchorRef: RefObject<View | null>;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -149,6 +187,7 @@ function PathRow({
 
   return (
     <Pressable
+      ref={status === 'current' ? anchorRef : undefined}
       testID={testID}
       disabled={!tappable}
       onPress={() => (step.kind === 'lesson' ? onOpen(step.lessonId, index) : onOpenCheckpoint(step.unitId))}
@@ -158,22 +197,35 @@ function PathRow({
         flexDirection: 'row',
         alignItems: 'center',
         gap: theme.space.s4,
-        minHeight: 52,
+        minHeight: status === 'current' ? 76 : 52,
         paddingHorizontal: theme.space.s4,
-        borderRadius: theme.radius.md,
-        backgroundColor: status === 'current' ? c.primarySoft : 'transparent',
+        paddingVertical: status === 'current' ? theme.space.s3 : 0,
+        borderRadius: status === 'current' ? theme.radius.lg : theme.radius.md,
+        backgroundColor: status === 'current' ? c.primary : 'transparent',
         opacity: status === 'locked' ? 0.6 : 1,
       }}
     >
       <Icon
         name={isLesson ? (status === 'done' ? 'checkCircle' : status === 'current' ? 'play' : 'lock') : 'flag'}
-        size={18}
-        color={status === 'done' ? 'success' : status === 'current' ? 'primary' : 'textTertiary'}
+        size={status === 'current' ? 22 : 18}
+        color={status === 'done' ? 'success' : status === 'current' ? 'textInverse' : 'textTertiary'}
       />
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={status === 'current' ? 'onPrimarySoft' : 'text'}>{title}</AppText>
-        <AppText variant="heSmall" color={status === 'current' ? 'onPrimarySoft' : 'textSecondary'}>{stateLabel}</AppText>
+        <AppText variant="heBodyStrong" color={status === 'current' ? 'textInverse' : 'text'}>{title}</AppText>
+        <AppText variant="heSmall" color={status === 'current' ? 'textInverse' : 'textSecondary'}>{stateLabel}</AppText>
       </View>
+      {status === 'current' ? (
+        <View
+          style={{
+            borderRadius: theme.radius.pill,
+            backgroundColor: c.surface,
+            paddingHorizontal: theme.space.s4,
+            paddingVertical: theme.space.s2,
+          }}
+        >
+          <AppText variant="heSmall" color="primary">התחילו</AppText>
+        </View>
+      ) : null}
     </Pressable>
   );
 }
@@ -187,6 +239,7 @@ function UnitCard({
   doneCount,
   onOpen,
   onOpenCheckpoint,
+  anchorRef,
 }: {
   unitId: string;
   number: number;
@@ -196,12 +249,14 @@ function UnitCard({
   doneCount: number;
   onOpen: (lessonId: string, i: number) => void;
   onOpenCheckpoint: (unitId: string) => void;
+  anchorRef: RefObject<View | null>;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const unit = getUnit(unitId);
   const soon = state === 'soon';
   const [override, setOverride] = useState<boolean | undefined>(undefined);
+  const [notesOpen, setNotesOpen] = useState(false);
   const expanded = !soon && (override ?? state === 'current');
   const canDo = unit?.canDoHe ?? [];
 
@@ -267,12 +322,34 @@ function UnitCard({
             <ProgressBar ratio={items.length ? doneCount / items.length : 0} variant="thin" />
             <View style={{ gap: theme.space.s2 }}>
               {items.map(({ step, index }) => (
-                <PathRow key={index} step={step} index={index} onOpen={onOpen} onOpenCheckpoint={onOpenCheckpoint} />
+                <PathRow
+                  key={index}
+                  step={step}
+                  index={index}
+                  onOpen={onOpen}
+                  onOpenCheckpoint={onOpenCheckpoint}
+                  anchorRef={anchorRef}
+                />
               ))}
             </View>
-            {canDo.length > 0 && (
+            {(canDo.length > 0 || (unit?.cultureCards?.length ?? 0) > 0) && (
+              <Pressable
+                testID={`unit-notes-${unitId}`}
+                onPress={() => setNotesOpen((v) => !v)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: notesOpen }}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2, minHeight: 44 }}
+              >
+                <AppText variant="heBodyStrong" color="primary" style={{ flex: 1 }}>
+                  {notesOpen ? 'הסתרת ההסבר' : 'מה תדעו בסוף היחידה'}
+                </AppText>
+                <View style={{ transform: [{ rotate: notesOpen ? '180deg' : '0deg' }] }}>
+                  <Icon name="chevronDown" size={20} color="primary" />
+                </View>
+              </Pressable>
+            )}
+            {notesOpen && canDo.length > 0 && (
               <View style={{ gap: theme.space.s3 }} testID={`can-do-${unitId}`}>
-                <AppText variant="heSmall" color="textSecondary">בסוף היחידה אפשר לדעת:</AppText>
                 {canDo.map((line) => (
                   <View key={line} style={{ flexDirection: 'row', gap: theme.space.s3, alignItems: 'flex-start' }}>
                     <View style={{ paddingTop: 4 }}>
@@ -283,12 +360,13 @@ function UnitCard({
                 ))}
               </View>
             )}
-            {(unit?.cultureCards ?? []).map((card) => (
-              <View key={card.titleHe} style={{ gap: theme.space.s2 }} testID={`culture-${unitId}`}>
-                <AppText variant="heSmall" color="textSecondary">{card.titleHe}</AppText>
-                <TipBody text={card.bodyHe} />
-              </View>
-            ))}
+            {notesOpen &&
+              (unit?.cultureCards ?? []).map((card) => (
+                <View key={card.titleHe} style={{ gap: theme.space.s2 }} testID={`culture-${unitId}`}>
+                  <AppText variant="heSmall" color="textSecondary">{card.titleHe}</AppText>
+                  <TipBody text={card.bodyHe} />
+                </View>
+              ))}
           </View>
         )}
       </View>
@@ -304,7 +382,37 @@ export default function LearnScreen() {
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
+  const gender = useAppStore((s) => s.prefs.addressGender);
   const continueKind = useContinueAction().kind;
+  const scrollRef = useRef<ScrollView>(null);
+  const contentRef = useRef<View>(null);
+  const nextRowRef = useRef<View>(null);
+  const [openSections, setOpenSections] = useState<Record<number, boolean>>({});
+
+  const jumpToNext = useCallback(() => {
+    const row = nextRowRef.current;
+    const content = contentRef.current;
+    const scroller = scrollRef.current;
+    if (!row || !content || !scroller) return;
+    row.measureLayout(
+      content,
+      (_x, y) => {
+        scroller.scrollTo({ y: Math.max(0, y + theme.space.s7 - theme.space.s5), animated: false });
+      },
+      () => undefined,
+    );
+  }, [theme.space.s5, theme.space.s7]);
+
+  useFocusEffect(
+    useCallback(() => {
+      const soon = setTimeout(jumpToNext, 0);
+      const later = setTimeout(jumpToNext, 400);
+      return () => {
+        clearTimeout(soon);
+        clearTimeout(later);
+      };
+    }, [jumpToNext, nextIndex]),
+  );
 
   const onContinue = async () => {
     const state = useAppStore.getState();
@@ -355,7 +463,7 @@ export default function LearnScreen() {
   };
 
   return (
-    <Screen scroll>
+    <Screen scroll scrollRef={scrollRef} contentRef={contentRef}>
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
         <ContinuePath onContinue={onContinue} />
 
@@ -379,7 +487,15 @@ export default function LearnScreen() {
             : 0;
           return (
             <View key={section.id} style={{ gap: theme.space.s5, marginTop: theme.space.s5 }}>
-              <SectionBanner index={si} section={section} doneUnits={doneUnits} fraction={fraction} />
+              <SectionBanner
+                index={si}
+                section={section}
+                doneUnits={doneUnits}
+                fraction={fraction}
+                open={!!openSections[section.id]}
+                onToggle={() => setOpenSections((prev) => ({ ...prev, [section.id]: !prev[section.id] }))}
+                afterHe={heG(SECTION_AFTER[section.id] ?? 'אחרי הסקשן אפשר להמשיך ליחידות הבאות.', gender)}
+              />
               <View>
                 {section.units.map((u, ui) => {
                   const unit = getUnit(u.id);
@@ -395,6 +511,7 @@ export default function LearnScreen() {
                       doneCount={doneCount}
                       onOpen={open}
                       onOpenCheckpoint={openCheckpoint}
+                      anchorRef={nextRowRef}
                     />
                   );
                 })}

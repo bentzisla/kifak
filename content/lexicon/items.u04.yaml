@@ -298,15 +298,21 @@ items:
   tags:
   - u04
   reviewStatus: draft
-# TODO(native): جوّال — really heard as "mobile" by Palestinian speakers, or موبايل / خلوي more common?
+# Native 2026-10-03: جوّال is the West Bank word. In Israel the everyday words are تلفون and موبايل.
 - id: w.jawwal
   kind: word
   text:
     ar: جوّال
     heTranslit: ג'ַוַּאל
   he:
-  - נייד
-  - טלפון סלולרי
+  - נייד (בגדה)
+  hearAlso:
+  - ar: موبايل
+    heTranslit: מוֹבַּאיְל
+    region: בארץ ביום-יום, יחד עם تلفון
+  - ar: خلوي
+    heTranslit: חַ'לַוִי
+    region: נשמע, פחות מ-تلفون
   pos: noun
   audio:
   - voiceId: samira
@@ -491,7 +497,7 @@ items:
   tags:
   - u04
   reviewStatus: draft
-# TODO(native): تلفون — tilifōn (as transliterated) or talafōn?
+# Native 2026-10-03: both tilifōn and talafōn are heard. Taught form stays תִּלִפוֹן.
 - id: w.telefon
   kind: word
   text:
@@ -499,6 +505,13 @@ items:
     heTranslit: תִּלִפוֹן
   he:
   - טלפון
+  hearAlso:
+  - ar: تلافون
+    heTranslit: תַלַאפוֹן
+    region: אותה מילה, תנועות אחרות
+  - ar: بلفون
+    heTranslit: בִּלְפוֹן
+    region: נפוץ בארץ, כמו تلفون
   pos: noun
   audio:
   - voiceId: samira

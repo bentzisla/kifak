@@ -72,6 +72,12 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   /** Session-level "I can't speak now": speak exercises are answered `self ok` automatically for the rest of the lesson. */
   const [skipSpeaking, setSkipSpeaking] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
+  const [intra, setIntra] = useState(0);
+  const [intraCursor, setIntraCursor] = useState(session.cursor);
+  if (intraCursor !== session.cursor) {
+    setIntraCursor(session.cursor);
+    setIntra(0);
+  }
   const finishing = useRef(false);
   const scroll = useRef<ScrollView>(null);
 
@@ -230,7 +236,10 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     <GlossProvider api={glossApi}>
     <Screen gutter={false}>
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <LessonHeader ratio={progress(session)} onClose={() => setExitOpen(true)} />
+        <LessonHeader
+          ratio={progress(session, session.phase === 'answering' ? intra : 0)}
+          onClose={() => setExitOpen(true)}
+        />
         <ScrollView
           ref={scroll}
           style={styles.flex}
@@ -252,6 +261,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               skipSpeaking={skipSpeaking}
               onCantSpeak={handleCantSpeak}
               onCantListen={handleCantListen}
+              onIntraProgress={setIntra}
             />
           ) : (
             <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>

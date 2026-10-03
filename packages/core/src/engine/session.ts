@@ -120,12 +120,18 @@ export function isFinished(state: SessionState): boolean {
 /**
  * Lesson progress 0..1. Ungraded cards (intro_card, grammar_tip, tip_card) count once passed, so the bar moves
  * through a run of new-word cards too; graded exercises count once answered without a re-queue.
+ *
+ * `intra` (0..1) is how far the current exercise has gotten before it is submitted. Stories are one `dialogue`,
+ * so without this the bar sits still for the whole story. Ignored once the exercise is already in the feedback
+ * phase (it is then counted in `completedGraded`, or re-queued and not counted).
  */
-export function progress(state: SessionState): number {
+export function progress(state: SessionState, intra = 0): number {
   const ungraded = state.queue.filter((q) => !isGraded(state.exercises[q.slot]!.exercise));
   const passed = state.queue.slice(0, state.cursor).filter((q) => !isGraded(state.exercises[q.slot]!.exercise)).length;
   const total = state.totalGraded + ungraded.length;
-  return total === 0 ? 1 : (state.completedGraded + passed) / total;
+  if (total === 0) return 1;
+  const partial = state.phase === 'answering' && state.cursor < state.queue.length ? Math.min(1, Math.max(0, intra)) : 0;
+  return Math.min(1, (state.completedGraded + passed + partial) / total);
 }
 
 function markItems(

@@ -6,6 +6,27 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.2.9',
+    date: '2026-10-03',
+    items: [
+      'בשוק, "עוד אחד" נאמר {ar:كمان واحد}',
+      'לשני שקלים אומרים {ar:شيكلين}, ועל שם נקבה {ar:غالية}',
+      'בארץ אומרים {ar:تلفون} ו-{ar:موبايل}; {ar:جوّال} נשאר המילה של הגדה',
+      'רבע לשעה מזהים כ-{ar:إلا ربع}',
+    ],
+  },
+  {
+    version: '1.2.8',
+    date: '2026-10-03',
+    items: [
+      'מסך הלמידה נפתח על השיעור הבא, והכפתור שלו בולט',
+      'לחיצה על כותרת סקשן מראה מה {תוכל|תוכלי} לעשות אחריו',
+      'ההסבר בסוף היחידה נפתח רק בלחיצה',
+      'בסיפורים פס ההתקדמות זז עם כל שורה',
+      'תיקון הגייה: {ar:فهمت} נשמע עם ת׳ בסוף',
+    ],
+  },
+  {
     version: '1.2.7',
     date: '2026-10-03',
     items: [

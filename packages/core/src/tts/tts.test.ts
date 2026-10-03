@@ -20,6 +20,7 @@ const CASES: Array<[string, string]> = [
   ['שוּ אִסְמִכּ?', 'شُو إِسْمِك؟'], // bare consonant + וּ takes damma
   ['כֻּלּוֹ תַמַאם', 'كُلُّو تَمَام'], // וֹ = long o, dagesh = shadda
   ['לַו סַמַחְתּ', 'لَوْ سَمَحْت'], // ַו = aw (mater keeps its sukun); bare final ת
+  ['מַא פְהִמְת', 'مَا فِهِمْتّ'], // "fihmet", not "fihm"
   ['מִן וֵין אִנְתַ?', 'مِن وِين إِنْتَ؟'], // ֵי long e -> ِي
   ['עִנְדִי טַאוְלֶה', 'عِنْدِي طَاوْلِه'],
   ["אַהּ, פִי! תְפַצַּ'ל.", "أَه، فِي! تِفَضَّل."], // mapiq, ص' = ض, initial sheva -> kasra

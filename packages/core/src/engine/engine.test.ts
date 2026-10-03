@@ -65,6 +65,31 @@ const find = (kind: Exercise['kind']) => {
   throw new Error(kind);
 };
 
+describe('story progress', () => {
+  const story: Lesson = {
+    id: 't.story',
+    type: 'real_life',
+    newItems: [],
+    reviewItems: [],
+    exercises: [
+      {
+        kind: 'dialogue',
+        lines: [
+          { speaker: 'samira', text: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } },
+          { speaker: 'samira', text: { ar: 'كيفك', heTranslit: 'כִּיפַכּ' } },
+        ],
+      },
+    ],
+  };
+
+  it('advances through story lines before the dialogue is submitted', () => {
+    const s = createSession(story, open);
+    expect(progress(s, 0)).toBe(0);
+    expect(progress(s, 0.5)).toBe(0.5);
+    expect(progress(s)).toBe(0);
+  });
+});
+
 describe('session rules', () => {
   const lesson = lessons[1]!;
   const ctx = ctxFor('m');

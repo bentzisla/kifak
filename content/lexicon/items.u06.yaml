@@ -1,5 +1,5 @@
 # TODO(native): spec §11 questions 1-9 (wāḥed vs wāḥad, itnēn spelling, 11-19 -طعش spellings, ثلاثة/تلات before a noun, شيكلين, nuṣṣ/miyye, رخيص register, digit default) apply to every number item below.
-# TODO(native): فلوس — fulūs vs flūs vowelling; غالي / رخيص — the feminine غالية is not taught here (all prices use masculine nouns).
+# Native 2026-10-03: فلوس (flūs) stays; مصاري is also said. غالية is the feminine and must be recognized. Two shekels is شيكلين.
 # TODO(native): c.mish_ghali — "مش غالي" as a ready chunk (added in u06.l5 for the dialogue; not in the unit spec's item list).
 items:
   - id: w.wahed
@@ -230,6 +230,10 @@ items:
     he:
       - כסף
     pos: noun
+    hearAlso:
+      - ar: مصاري
+        heTranslit: מַצַארִי
+        region: נפוץ בארץ; فلوس נשאר המילה שמייצרים
     msaContrast:
       ar: نقود
       note: "`نقود` נשמע כמו חדשות"
@@ -246,6 +250,10 @@ items:
     he:
       - יקר
     pos: adj
+    hearAlso:
+      - ar: غالية
+        heTranslit: ע'ַאלְיֶה
+        region: נקבה. הקפה غالي, העגבנייה غالية
     introducedIn: u06.l3
     audio: []
     tags:

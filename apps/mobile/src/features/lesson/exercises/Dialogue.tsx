@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { course, lexicon } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, Icon, radius, space, useTheme } from '@/ui';
+import { AppText, Button, Icon, ProgressBar, radius, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { ChoiceList } from '../components/ChoiceList';
@@ -36,7 +36,7 @@ type Colors = ReturnType<typeof useTheme>['theme']['colors'];
  * skip ahead on "הבא" / a tap (`dialogue-next`). Learner `userTask` lines wait for select / tiles / speak.
  * Each user line gets in-bubble ✓/✗; the whole dialogue is graded once at the end.
  */
-export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disabled, skipSpeaking }: ExerciseProps<'dialogue'>) {
+export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disabled, skipSpeaking, onIntraProgress }: ExerciseProps<'dialogue'>) {
   const { theme } = useTheme();
   const c = theme.colors;
   const { play, playing } = useArabicAudio();
@@ -113,6 +113,11 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
   const advance = () => setCur((x) => x + 1);
 
   useEffect(() => {
+    const ratio = lines.length === 0 ? 1 : Math.min(1, (isDone ? lines.length : cur + 1) / lines.length);
+    onIntraProgress?.(ratio);
+  }, [cur, isDone, lines.length, onIntraProgress]);
+
+  useEffect(() => {
     if (line && !isTask && phase === 'shown' && minDone && audioDone) advance();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, minDone, audioDone, cur]);
@@ -160,6 +165,12 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
   return (
     <View style={styles.wrap}>
       <Prompt>{`שיחה עם ${firstName ?? 'דמות'}`}</Prompt>
+      <View style={styles.progress} testID="dialogue-progress">
+        <ProgressBar ratio={lines.length === 0 ? 1 : Math.min(1, (isDone ? lines.length : cur + 1) / lines.length)} variant="thin" />
+        <AppText variant="heCaption" color="textSecondary">
+          {`${Math.min(lines.length, isDone ? lines.length : cur + 1)} מתוך ${lines.length}`}
+        </AppText>
+      </View>
       <SceneHeader cast={cast} learnerLabel={learnerLabel} currentSpeaker={currentSpeaker} />
       <Pressable onPress={onNext} accessibilityLabel="הבא" style={styles.chat} disabled={!line || isTask}>
         {lines.slice(0, shownCount).map((l, i) => {
@@ -399,6 +410,7 @@ function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<Task
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4, alignSelf: 'stretch' },
+  progress: { gap: space.s2, alignSelf: 'stretch' },
   chat: { gap: space.s4, alignSelf: 'stretch' },
   turn: { maxWidth: '92%', gap: space.s2 },
   charRow: { flexDirection: rowFromRight, alignItems: 'flex-end', gap: space.s2 },

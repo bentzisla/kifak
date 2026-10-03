@@ -396,8 +396,12 @@ items:
     ar: ثاني
     heTranslit: תַאנִי
   he:
-  - עוד אחד, אחר
+  - אחר
   pos: adj
+  hearAlso:
+  - ar: كمان واحد
+    heTranslit: כַּמַאן וַאחֵד
+    region: כך מבקשים עוד אחד בחנות. ثاني לבד נשמע פחות
   audio: []
   introducedIn: u10.l4
   tags:

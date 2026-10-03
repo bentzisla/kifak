@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type Ref } from 'react';
 import {
   View,
   ViewProps,
@@ -14,6 +14,10 @@ interface ScreenProps extends Omit<ViewProps, 'style'> {
   children: React.ReactNode;
   scroll?: boolean;
   scrollProps?: ScrollViewProps;
+  /** Scroll view, so a screen can jump to a row after it lays out. */
+  scrollRef?: Ref<ScrollView>;
+  /** The view inside the scroller. `measureLayout` against it matches `scrollTo`. */
+  contentRef?: Ref<View>;
   gutter?: boolean;
   style?: ViewProps['style'];
 }
@@ -27,6 +31,8 @@ export function Screen({
   children,
   scroll = false,
   scrollProps,
+  scrollRef,
+  contentRef,
   gutter = true,
   style,
   ...props
@@ -49,7 +55,7 @@ export function Screen({
   });
 
   const content = (
-    <View style={[styles.content, style]} {...props}>
+    <View ref={contentRef} style={[styles.content, style]} {...props}>
       {children}
     </View>
   );
@@ -58,6 +64,7 @@ export function Screen({
     <SafeAreaView style={styles.safeArea}>
       {scroll ? (
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           {...scrollProps}

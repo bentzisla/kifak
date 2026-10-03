@@ -35,6 +35,7 @@
  *     - a word-final ה after a vowel carries no mark (it is the vowel's carrier, see below);
  *     - any other word-final consonant is left bare (no sukun): Azure ar-JO neural (and some device voices)
  *       often truncate a final sukun coda (e.g. شَاحِنْ → "shaah"); a bare ن/ك/م… is pronounced in full.
+ *       A final فهمت is still dropped ("fihm"); dialectSafeTts adds a shadda on that word only.
  *   Dagesh = gemination -> shadda ّ (letter, shadda, vowel). §4 says dagesh on בּ/כּ/פּ marks distinction AND doubling,
  *   but the content writes every b/k with a dagesh (plain ב would be v), so on ב כ פ the dagesh is NOT read as doubling.
  *   On ת the dagesh doubles only after a short vowel mid-word. Word-final dagesh on ה or ת (אַהּ, סַמַחְתּ) is a mapiq,
@@ -248,5 +249,7 @@ function dialectSafeTts(s: string): string {
   if (!s) return s;
   return s
     .replace(/(^|[^\u0600-\u06FF])نُص(?=$|[^\u0600-\u06FF])/g, '$1نُصّ')
-    .replace(/(^|[^\u0600-\u06FF])إِطْنَعْشْ?(?=$|[^\u0600-\u06FF])/g, '$1اِطْنَعْش');
+    .replace(/(^|[^\u0600-\u06FF])إِطْنَعْشْ?(?=$|[^\u0600-\u06FF])/g, '$1اِطْنَعْش')
+    // فهمت: Azure drops the final ت ("fihm"). A shadda releases it. Other -Ct words (بنت, سبت) stay bare.
+    .replace(/فِهِمْت(?=$|[^\u0600-\u06FF])/g, 'فِهِمْتّ');
 }
