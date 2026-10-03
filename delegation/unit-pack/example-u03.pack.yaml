@@ -1331,10 +1331,7 @@ lessons:
       - شوي
       - كتير
       - بدّها
-    - speaker: judy
-      text:
-        ar: مرحبا! بدّي عصير!
-        heTranslit: מַרְחַבַּא! בִּדִּי עַצִיר!
+    # Judy is mentioned, not a speaker — max two unique speakers.
     - speaker: abu_samir
       text:
         ar: جودي بدّها عصير، وإنتَ بدّك قهوة. تمام! / جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!

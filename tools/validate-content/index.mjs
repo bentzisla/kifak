@@ -274,7 +274,10 @@ function validateExercise(ctx, file, ex, where) {
       break;
     case 'dialogue':
       if (!Array.isArray(ex.lines) || ex.lines.length === 0) report.error(file, where, 'dialogue needs lines');
-      else ex.lines.forEach((l, i) => validateDialogueLine(ctx, file, l, `${where}.lines[${i}]`));
+      else {
+        ex.lines.forEach((l, i) => validateDialogueLine(ctx, file, l, `${where}.lines[${i}]`));
+        validateSpeakerCap(ctx, file, ex.lines, where);
+      }
       break;
     default:
   }
@@ -354,11 +357,32 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   }
 }
 
+function uniqueSpeakers(lines) {
+  const ids = [];
+  for (const l of lines || []) {
+    if (isObj(l) && isStr(l.speaker) && !ids.includes(l.speaker)) ids.push(l.speaker);
+  }
+  return ids;
+}
+
+/** Pedagogy/UX cap: two people (learner + one character). Not in docs/05 §2; Zod stays unchanged. */
+function validateSpeakerCap(ctx, file, lines, where) {
+  const ids = uniqueSpeakers(lines);
+  if (ids.length > 2) {
+    ctx.report.error(
+      file,
+      where,
+      `dialogue has ${ids.length} speakers (${ids.join(', ')}); max 2 so the learner can follow who is talking`,
+    );
+  }
+}
+
 function validateCheckpoint(ctx, file, unit) {
   const cp = unit.checkpoint;
   if (!cp) return;
   if (!Array.isArray(cp.turns)) return ctx.report.error(file, 'checkpoint.turns', 'checkpoint.turns must be an array');
   cp.turns.forEach((t, i) => validateDialogueLine(ctx, file, t, `checkpoint.turns[${i}]`));
+  validateSpeakerCap(ctx, file, cp.turns, 'checkpoint.turns');
 }
 
 export function validate(contentDir) {
