@@ -191,8 +191,8 @@ export function GlossableArabic({
     : glossTokens(text, showTranslit);
   const tr = type[trKey[size]];
   return (
-    <View style={{ alignSelf: 'stretch', alignItems: align === 'center' ? 'center' : 'stretch' }}>
-      <Text style={[arStyle, { textAlign: align === 'center' ? 'center' : 'right' }]} accessibilityLanguage="ar">
+    <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, alignItems: align === 'center' ? 'center' : 'stretch' }}>
+      <Text style={[arStyle, { textAlign: align === 'center' ? 'center' : 'right', maxWidth: '100%' }]} accessibilityLanguage="ar">
         {tokens.map((p, i) => (
           <Text key={`${p.token}-${i}`}>
             {i > 0 ? ' ' : ''}

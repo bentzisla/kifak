@@ -113,6 +113,7 @@ export function ArabicText({
       paddingTop: paddingVertical,
       paddingBottom: paddingVertical,
       includeFontPadding: false,
+      maxWidth: '100%',
     },
     translitText: {
       fontFamily: trStyle.fontFamily,
@@ -124,7 +125,11 @@ export function ArabicText({
     },
     container: {
       // No `flex: 0` here: on web it means flex-basis 0, which collapsed the box and made the next sibling overlap.
+      // minWidth 0 lets a long line wrap inside a flex row instead of overflowing the screen.
       alignItems: 'flex-start',
+      alignSelf: 'stretch',
+      maxWidth: '100%',
+      minWidth: 0,
     },
   });
 

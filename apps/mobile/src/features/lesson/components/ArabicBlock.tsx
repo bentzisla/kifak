@@ -46,6 +46,8 @@ export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, ali
 }
 
 const styles = StyleSheet.create({
-  center: { alignItems: 'center' },
-  start: { alignItems: 'stretch', alignSelf: 'stretch' },
+  // Stretch and allow shrink so a long sentence wraps inside a row (next to a speaker button)
+  // instead of painting past the screen edge.
+  center: { alignItems: 'center', alignSelf: 'stretch', maxWidth: '100%', minWidth: 0 },
+  start: { alignItems: 'stretch', alignSelf: 'stretch', maxWidth: '100%', minWidth: 0 },
 });

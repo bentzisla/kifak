@@ -147,7 +147,9 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
     return (
       <View style={styles.answerRow}>
         <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" />
-        <ArabicBlock text={value} gender={gender} showTranslit={showTranslit} size="M" />
+        <View style={styles.answerText}>
+          <ArabicBlock text={value} gender={gender} showTranslit={showTranslit} size="M" />
+        </View>
       </View>
     );
   }
@@ -156,7 +158,7 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
     return (
       <View style={styles.answerRow}>
         <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" />
-        <View style={{ alignItems: 'center' }}>
+        <View style={styles.answerText}>
           <Text style={[styles.arL, { color: fg }]}>{value}</Text>
           {tr ? <AppText variant="trM" color="textSecondary">{tr}</AppText> : null}
         </View>
@@ -255,7 +257,8 @@ const styles = StyleSheet.create({
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
   arL: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize + 6, lineHeight: type.arM.lineHeight + 10, writingDirection: 'rtl', textAlign: 'auto' },
   heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'auto' },
-  answerRow: { flexDirection: 'row', alignItems: 'center', gap: space.s3 },
+  answerRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: space.s3 },
+  answerText: { flex: 1, minWidth: 0, alignItems: 'center' },
   ar: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize, lineHeight: type.arM.lineHeight, writingDirection: 'rtl', textAlign: 'auto' },
   he: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize, lineHeight: type.heBody.lineHeight, writingDirection: 'rtl', textAlign: 'auto' },
 });

@@ -29,6 +29,12 @@ characters:
   gender: f
   voiceId: judy
   descriptionHe: ילדה בת 9, אחייניתה של סמירה. שאלות פשוטות, משחקים והומור.
+- id: sawwaq
+  nameAr: سوّاق
+  nameHe: נהג
+  gender: m
+  voiceId: sawwaq
+  descriptionHe: נהג האוטובוס. מופיע בסיפור של יחידת התחבורה.
 - id: user
   nameAr: دانيال / دانيالا
   nameHe: דניאל/ה

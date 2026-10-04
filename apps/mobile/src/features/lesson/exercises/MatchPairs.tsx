@@ -1,4 +1,4 @@
-import { resolveGender } from '@app/core';
+import { heG, resolveGender } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -136,7 +136,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               style={[styles.card, style('he', i)]}
             >
               {stateOf('he', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
-              <AppText variant="heBody" style={{ textAlign: 'center' }}>{exercise.pairs[i]!.he}</AppText>
+              <AppText variant="heBody" style={{ textAlign: 'center' }}>{heG(exercise.pairs[i]!.he, gender)}</AppText>
               {badge('he', i)}
             </Pressable>
           ))}

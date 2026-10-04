@@ -29,7 +29,7 @@ export function TipCard({ exercise, gender }: ExerciseProps<'tip_card'>) {
       {(exercise.examples ?? []).map((ex, i) => (
         <Card key={i} variant="flat" style={styles.example}>
           <AudioButton size="sm" muted={!enabled} onPress={() => play(ex)} testID="example-audio" />
-          <View style={{ flex: 1, alignItems: 'center' }}>
+          <View style={{ flex: 1, minWidth: 0, alignItems: 'center' }}>
             <ArabicBlock text={ex} gender={gender} showTranslit size="M" glossable />
           </View>
         </Card>

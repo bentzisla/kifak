@@ -71,6 +71,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
   card: {
     flex: 1,
+    minWidth: 0,
     minHeight: 52,
     borderWidth: 2,
     borderRadius: 16,

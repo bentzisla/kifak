@@ -51,7 +51,9 @@ export function TileBuildHe({ exercise, gender, showTranslit, onAnswerChange, di
       <Prompt>תרגמו לעברית</Prompt>
       <View style={styles.row}>
         <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />
-        <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="L" glossable />
+        <View style={styles.prompt}>
+          <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="L" glossable />
+        </View>
       </View>
       <TileBuilder
         tiles={tiles}
@@ -66,5 +68,6 @@ export function TileBuildHe({ exercise, gender, showTranslit, onAnswerChange, di
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s4 },
+  row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: space.s4 },
+  prompt: { flex: 1, minWidth: 0 },
 });
