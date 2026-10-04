@@ -8,6 +8,8 @@ import {
 } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { playPlayer } from './useArabicAudio';
+
 export type MicPermission = 'checking' | 'granted' | 'unavailable';
 
 const PERMISSION_TIMEOUT_MS = 2500;
@@ -115,7 +117,7 @@ export function useMicRecording() {
         if (s.didJustFinish) setPlayingMine(false);
       });
       setPlayingMine(true);
-      p.play();
+      playPlayer(p);
     } catch {
       setPlayingMine(false);
     }
