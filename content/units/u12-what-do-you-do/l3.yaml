@@ -1,0 +1,116 @@
+id: u12.l3
+type: listening
+newItems:
+- c.bil3ab
+- c.batbukh
+- c.bisbah
+- c.bisma3
+- c.badrus
+- w.riyaada
+- w.aghani
+reviewItems:
+- f.bahibb_X
+- w.issobh
+- w.elmasa
+- w.akel
+- w.zaaki
+- c.kull_yom
+- c.shu_bta3mal
+exercises:
+- kind: intro_card
+  item: c.bil3ab
+- kind: intro_card
+  item: c.batbukh
+- kind: intro_card
+  item: c.bisbah
+- kind: intro_card
+  item: c.bisma3
+- kind: intro_card
+  item: c.badrus
+- kind: intro_card
+  item: w.riyaada
+- kind: intro_card
+  item: w.aghani
+- kind: tip_card
+  titleHe: ס נשמעת כמו ש
+  bodyHe: |-
+    {ar:بسمع} = אני {שומע|שומעת}. ס ערבית, ש עברית.
+    - {ar:بلعب} = אני {משחק|משחקת} · {ar:رياضة} = ספורט
+    - {ar:بطبخ} = אני {מבשל|מבשלת}
+    - {ar:بسبح} = אני שוחה
+    - {ar:بدرس} = אני {לומד|לומדת}
+    {ar:أغاني} = שירים.
+  examples:
+  - ar: بسمع أغاني
+    heTranslit: בִּסְמַע אַע'ַאנִי
+  - ar: بلعب رياضة
+    heTranslit: בִּלְעַב רִיַאצַ'ה
+- kind: listen_select
+  prompt: c.bisbah
+  options:
+  - אני שומע
+  - אני מבשל
+  - אני שוחה
+  - אני משחק
+  answer: 2
+- kind: listen_select
+  prompt: w.riyaada
+  options:
+  - שירים
+  - עבודה
+  - ספורט
+  - קפה
+  answer: 2
+- kind: listen_type
+  audio:
+    ar: بدرس كلّ يوم
+    heTranslit: בַּדְרֻס כֻּלּ יוֹם
+  answers:
+  - بدرس كلّ يوم
+- kind: tile_build
+  promptHe: אני {משחק|משחקת} ספורט
+  answer:
+    ar: بلعب رياضة
+    heTranslit: בִּלְעַב רִיַאצַ'ה
+  distractors:
+  - أغاني
+  - بطبخ
+  - شوي
+- kind: tile_build
+  promptHe: אני {מבשל|מבשלת} כל יום. האוכל טעים.
+  answer:
+    ar: بطبخ كلّ يوم. الأكل زاكي
+    heTranslit: בַּטְבֻּח' כֻּלּ יוֹם. אִלְאַכֶל זַאכִּי
+  distractors:
+  - أغاني
+  - بسبح
+  - الصبح
+- kind: tile_build
+  promptHe: אני {שומע|שומעת} שירים
+  answer:
+    ar: بسمع أغاني
+    heTranslit: בִּסְמַע אַע'ַאנִי
+  distractors:
+  - رياضة
+  - بدرس
+  - الصبح
+- kind: speak
+  promptHe: אמרו שאתם משחקים ספורט
+  target:
+    ar: بلعب رياضة
+    heTranslit: בִּלְעַב רִיַאצַ'ה
+- kind: speak_respond
+  promptHe: ענו ש{אתה|את} {משחק|משחקת} ספורט.
+  questionAudio:
+    ar: شو بتعمل؟ / شو بتعملي؟
+    heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+    byGender:
+      m:
+        ar: شو بتعمل؟
+        heTranslit: שוּ בְתִעְמַל?
+      f:
+        ar: شو بتعملي؟
+        heTranslit: שוּ בְתִעְמְלִי?
+  expected:
+  - ar: بلعب رياضة
+    heTranslit: בִּלְעַב רִיַאצַ'ה

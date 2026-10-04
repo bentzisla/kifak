@@ -1,4 +1,4 @@
-import { heG, stepStatus, type PathStep } from '@app/core';
+import { stepStatus, type PathStep } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -37,47 +37,24 @@ function sectionTone(theme: Theme, i: number) {
   return tones[i % tones.length]!;
 }
 
-/** What the learner can do once the whole section is finished. Tapped open from the section headline. */
-const SECTION_AFTER: Record<number, string> = {
-  0: 'אחרי הסקשן האוזן מבחינה בצלילים שאין בעברית — ע, ח, והגיית ק כמו א — והשיעורים הבאים נשמעים ברורים יותר.',
-  1: 'אחרי הסקשן {תוכל|תוכלי} לנהל שיחת היכרות של כדקה: שלום, שם, מאיפה {אתה|את}, מה {אתה|את} רוצה, יש או אין, איפה, מחיר, משפחה, ושאלות כשלא הבנת.',
-  2: 'אחרי הסקשן {תוכל|תוכלי} לעבור יום רגיל: להזמין אוכל, לקנות בשוק, לומר שעה ויום, לספר מה {אתה|את} עושה, לשאול איך מגיעים, לדבר על הבית ועל הודעות, ולומר שכואב לך.',
-  3: 'אחרי הסקשן {תוכל|תוכלי} לספר מה עשית אתמול ומה תעשה מחר, לשלול, לתאר אדם או מקום, ולומר "הייתי" ו"צריך".',
-  4: 'אחרי הסקשן {תוכל|תוכלי} להיות {נעים|נעימה} בחברה: ברכה, אירוח, חג, דעה, בקשה מנומסת, סלנג יומיומי, ושיחה בעבודה או במרפאה.',
-  5: 'אחרי הסקשן {תוכל|תוכלי} לדבר על מה שקורה עכשיו, לתת הוראה, לחבר משפט, ולספר על רגשות, עבודה, משפחה, סידורים וטיול.',
-  6: 'אחרי הסקשן {תוכל|תוכלי} לזהות שורש, לנחש מילה חדשה, להשוות, לתאר תהליך, ולמסור מה מישהו אחר אמר.',
-  7: 'אחרי הסקשן {תוכל|תוכלי} להחזיק דעה מנומקת, ליישב מחלוקת, לדבר על "אילו", על זיכרון ועל הומור, ולנהל משא ומתן.',
-  8: 'אחרי הסקשן {תוכל|תוכלי} להבין הבדלי מבטא ומשלב, עברית בתוך ערבית, לספר סיפור, לנחם, ולהחזיק טיעון ארוך.',
-  9: 'אחרי הסקשן {תוכל|תוכלי} להישמע כמו מישהו שחי כאן: פתגם, הומור, סלנג, דיבור מהיר, דיבור בפני אחרים, ותיווך בין עברית לערבית.',
-};
-
 function SectionBanner({
   index,
   section,
   doneUnits,
   fraction,
-  open,
-  onToggle,
-  afterHe,
 }: {
   index: number;
   section: { id: number; titleHe: string; cefr?: string; units: { id: string }[] };
   doneUnits: number;
   fraction: number;
-  open: boolean;
-  onToggle: () => void;
-  afterHe: string;
 }) {
   const { theme } = useTheme();
   const tone = sectionTone(theme, index);
   const total = section.units.length;
   const soon = total === 0;
   return (
-    <Pressable
+    <View
       testID={`section-header-${section.id}`}
-      onPress={onToggle}
-      accessibilityRole="button"
-      accessibilityState={{ expanded: open }}
       style={{ backgroundColor: tone.bg, borderRadius: theme.radius.xl, padding: theme.space.s6, gap: theme.space.s3 }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -103,20 +80,7 @@ function SectionBanner({
         {soon ? 'היחידות יתפרסמו בהמשך' : `${total} יחידות · ${doneUnits} הושלמו`}
       </AppText>
       {!soon && <ProgressBar ratio={fraction} variant="thin" />}
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
-        <AppText variant="heSmall" style={{ color: tone.fg, flex: 1 }}>
-          {open ? 'הסתרה' : 'מה אפשר אחרי הסקשן'}
-        </AppText>
-        <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>
-          <Icon name="chevronDown" size={18} color={tone.fg} />
-        </View>
-      </View>
-      {open ? (
-        <AppText variant="heBody" testID={`section-after-${section.id}`} style={{ color: tone.fg }}>
-          {afterHe}
-        </AppText>
-      ) : null}
-    </Pressable>
+    </View>
   );
 }
 
@@ -314,7 +278,6 @@ function UnitCard({
               </>
             )}
           </View>
-          {expanded && unit?.goalHe ? <AppText variant="heBody">{unit.goalHe}</AppText> : null}
         </Pressable>
 
         {expanded && (
@@ -382,12 +345,11 @@ export default function LearnScreen() {
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
-  const gender = useAppStore((s) => s.prefs.addressGender);
   const continueKind = useContinueAction().kind;
   const scrollRef = useRef<ScrollView>(null);
   const contentRef = useRef<View>(null);
   const nextRowRef = useRef<View>(null);
-  const [openSections, setOpenSections] = useState<Record<number, boolean>>({});
+  const viewportH = useRef(0);
 
   const jumpToNext = useCallback(() => {
     const row = nextRowRef.current;
@@ -396,12 +358,16 @@ export default function LearnScreen() {
     if (!row || !content || !scroller) return;
     row.measureLayout(
       content,
-      (_x, y) => {
-        scroller.scrollTo({ y: Math.max(0, y + theme.space.s7 - theme.space.s5), animated: false });
+      (_x, y, _w, h) => {
+        const pad = theme.space.s7;
+        const viewH = viewportH.current;
+        const rowCenter = y + pad + h / 2;
+        const target = viewH > 0 ? rowCenter - viewH / 2 : y + pad;
+        scroller.scrollTo({ y: Math.max(0, target), animated: false });
       },
       () => undefined,
     );
-  }, [theme.space.s5, theme.space.s7]);
+  }, [theme.space.s7]);
 
   useFocusEffect(
     useCallback(() => {
@@ -463,7 +429,12 @@ export default function LearnScreen() {
   };
 
   return (
-    <Screen scroll scrollRef={scrollRef} contentRef={contentRef}>
+    <Screen
+      scroll
+      scrollRef={scrollRef}
+      contentRef={contentRef}
+      scrollProps={{ onLayout: (e) => { viewportH.current = e.nativeEvent.layout.height; } }}
+    >
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
         <ContinuePath onContinue={onContinue} />
 
@@ -487,15 +458,7 @@ export default function LearnScreen() {
             : 0;
           return (
             <View key={section.id} style={{ gap: theme.space.s5, marginTop: theme.space.s5 }}>
-              <SectionBanner
-                index={si}
-                section={section}
-                doneUnits={doneUnits}
-                fraction={fraction}
-                open={!!openSections[section.id]}
-                onToggle={() => setOpenSections((prev) => ({ ...prev, [section.id]: !prev[section.id] }))}
-                afterHe={heG(SECTION_AFTER[section.id] ?? 'אחרי הסקשן אפשר להמשיך ליחידות הבאות.', gender)}
-              />
+              <SectionBanner index={si} section={section} doneUnits={doneUnits} fraction={fraction} />
               <View>
                 {section.units.map((u, ui) => {
                   const unit = getUnit(u.id);

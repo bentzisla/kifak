@@ -1,0 +1,126 @@
+id: u12.l1
+type: intro
+newItems:
+- w.shughol
+- c.shu_shughlak
+- f.bashtghil_X
+- c.btishtghil
+- w.shirke
+- w.doktor
+- c.kull_yom
+reviewItems:
+- w.mubarmij
+- w.muallim
+- w.muhandis
+- w.mumarrid
+- w.haifa
+- c.shu_bta3mal
+- w.yom
+exercises:
+- kind: intro_card
+  item: w.shughol
+- kind: intro_card
+  item: c.shu_shughlak
+- kind: intro_card
+  item: f.bashtghil_X
+- kind: intro_card
+  item: c.btishtghil
+- kind: intro_card
+  item: w.shirke
+- kind: intro_card
+  item: w.doktor
+- kind: intro_card
+  item: c.kull_yom
+- kind: tip_card
+  titleHe: "{ar:شغلك}, לא {ar:بتعمل}"
+  bodyHe: |-
+    {ar:شو بتعمل؟} = מה {אתה|את} עושה (U08).
+    {ar:شو شغلك؟} = במה {אתה|את} {עובד|עובדת}.
+    - {ar:بشتغل مبرمج} = אני {עובד|עובדת} כמתכנת
+    - {ar:بشتغل} אותו דבר לגבר ולאישה
+    - {ar:كلّ يوم} = כל יום
+  examples:
+  - ar: شو شغلك؟
+    heTranslit: שוּ שֻׁע'לַכּ?
+  - ar: بشتغل مبرمج
+    heTranslit: בַּשְׁתְעֵ'ל מְבַרְמֶג'
+- kind: listen_select
+  prompt: w.shughol
+  options:
+  - עבודה
+  - קפה
+  - חיפה
+  - סטודנט
+  answer: 0
+- kind: listen_select
+  prompt: c.shu_shughlak
+  options:
+  - מה השעה?
+  - מה אתה עושה עכשיו?
+  - במה אתה עובד?
+  - איפה חיפה?
+  answer: 2
+- kind: listen_select
+  prompt: c.btishtghil
+  options:
+  - אני רופא
+  - אתה עובד?
+  - כל יום
+  - חברה
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شغل
+      heTranslit: שֻׁע'וֹל
+    he: עבודה
+  - ar:
+      ar: شركة
+      heTranslit: שִׁרְכֶּה
+    he: חברה
+  - ar:
+      ar: دكتور
+      heTranslit: דֹּכְּתוֹר
+    he: רופא
+  - ar:
+      ar: كلّ يوم
+      heTranslit: כֻּלּ יוֹם
+    he: כל יום
+  - ar:
+      ar: شو شغلك؟
+      heTranslit: שוּ שֻׁע'לַכּ?
+    he: במה אתה עובד?
+- kind: translate_select
+  promptHe: אני {עובד|עובדת} כמתכנת
+  explainHe: "{ar:بشتغل مبرمج} = אני עובד כמתכנת. {ar:شو بتعمل؟} שואל מה עושים עכשיו, לא מה המקצוע."
+  options:
+  - ar: بشتغل مبرمج
+    heTranslit: בַּשְׁתְעֵ'ל מְבַרְמֶג'
+  - ar: أنا دكتور
+    heTranslit: אַנַא דֹּכְּתוֹר
+  - ar: شو بتعمل؟
+    heTranslit: שוּ בְתִעְמַל?
+  - ar: كلّ يوم
+    heTranslit: כֻּלּ יוֹם
+  answer: 0
+- kind: tile_build
+  promptHe: אני {עובד|עובדת} בחברה בחיפה
+  answer:
+    ar: بشتغل في شركة في حيفا
+    heTranslit: בַּשְׁתְעֵ'ל פִי שִׁרְכֶּה פִי חֵיפַא
+  distractors:
+  - مبرمج
+  - دكتور
+  - يوم
+- kind: speak
+  promptHe: שאלו במה {אתה|את} {עובד|עובדת}
+  target:
+    ar: شو شغلك؟ / شو شغلكِ؟
+    heTranslit: שוּ שֻׁע'לַכּ? / שוּ שֻׁע'לִכּ?
+    byGender:
+      m:
+        ar: شو شغلك؟
+        heTranslit: שוּ שֻׁע'לַכּ?
+      f:
+        ar: شو شغلكِ؟
+        heTranslit: שוּ שֻׁע'לִכּ?

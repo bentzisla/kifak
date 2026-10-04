@@ -33,6 +33,8 @@ export interface GlossConceal {
   meanings: readonly string[];
   /** Transliterations that are the full expected answer. The meaning may still be shown. */
   translits: readonly string[];
+  /** Arabic strings that are the full expected answer. A Hebrew tap must not reveal one of these. */
+  arabic?: readonly string[];
 }
 
 const HE_MARKS = /[֑-ֽֿ-ׇ]/g;
@@ -104,11 +106,65 @@ export function lookupWordGloss(args: {
 }
 
 /**
+ * Tap-to-gloss the other way: a Hebrew word the learner already met, showing its Arabic.
+ * Only an exact meaning matches (`he` after gender markup), and only when every match is the
+ * same Arabic word. The full expected Arabic answer of the current exercise is withheld.
+ */
+export function lookupHebrewGloss(args: {
+  token: string;
+  lexicon: Record<string, LexiconItem>;
+  introducedIds: ReadonlySet<string>;
+  gender?: Gender;
+  conceal?: GlossConceal;
+}): WordGloss | undefined {
+  const gender = args.gender ?? 'm';
+  const key = normalizeGlossHe(args.token);
+  if (!key) return undefined;
+  const hits: Hit[] = [];
+  for (const item of Object.values(args.lexicon)) {
+    if (item.kind !== 'word' && item.kind !== 'chunk') continue;
+    if (!args.introducedIds.has(item.id)) continue;
+    const forms = item.he.map((h) => normalizeGlossHe(heG(h, gender))).filter(Boolean);
+    if (!forms.includes(key)) continue;
+    const he = heG(item.he[0] ?? '', gender).trim();
+    if (!he) continue;
+    const gendered = resolveGender(item.text, gender);
+    hits.push({ id: item.id, kind: item.kind, he, ar: gendered.ar, heTranslit: gendered.heTranslit });
+  }
+  if (hits.length === 0) return undefined;
+  const arabic = new Set(hits.map((h) => normalizeArabic(h.ar)));
+  if (arabic.size !== 1) return undefined;
+  const hit = hits.find((h) => h.kind === 'word') ?? hits[0]!;
+  const arKey = normalizeArabic(hit.ar);
+  const blocked = (args.conceal?.arabic ?? []).some((a) => normalizeArabic(heG(a, gender)) === arKey && arKey.length > 0);
+  if (blocked) return undefined;
+  const heBlocked = (args.conceal?.meanings ?? []).some((m) => normalizeGlossHe(heG(m, gender)) === key);
+  if (heBlocked) return undefined;
+  return { itemId: hit.id, he: hit.he, heTranslit: hit.heTranslit.trim() ? hit.heTranslit : undefined, ar: hit.ar };
+}
+
+/** Words and chunks whose intro lesson is already behind the learner on the guided path. */
+export function learnedVocabulary(args: {
+  lexicon: Record<string, { id: string; kind: string; introducedIn: string; he: readonly string[] }>;
+  lessonOrder: readonly string[];
+  nextIndex: number;
+}): { id: string; introducedIn: string }[] {
+  const done = new Set(args.lessonOrder.slice(0, Math.max(0, args.nextIndex)));
+  return Object.values(args.lexicon)
+    .filter((item) => (item.kind === 'word' || item.kind === 'chunk') && done.has(item.introducedIn))
+    .map((item) => ({ id: item.id, introducedIn: item.introducedIn }));
+}
+
+/**
  * Strings that must not be shown as a word gloss because they are the exercise's full expected answer.
  * Production exercises that ask for Hebrew (`tile_build_he`) or a Hebrew option (`read_select`) conceal
  * that meaning. Exercises that ask for a transliteration conceal the transliteration only, so a known
  * word's meaning can still be shown. The Arabic the learner must produce is not a Hebrew gloss.
  */
+function arabicForms(text: { ar: string; heTranslit: string; byGender?: { m?: { ar: string; heTranslit: string }; f?: { ar: string; heTranslit: string } } }): string[] {
+  return allForms(text).map((f) => f.ar);
+}
+
 export function glossConcealFor(exercise: Exercise, gender: Gender): GlossConceal {
   void gender;
   switch (exercise.kind) {
@@ -123,7 +179,16 @@ export function glossConcealFor(exercise: Exercise, gender: Gender): GlossConcea
       return { meanings: [], translits: [...exercise.answers] };
     case 'type_ar':
     case 'listen_type':
-      return { meanings: [], translits: [...(exercise.answersTranslit ?? [])] };
+      return { meanings: [], translits: [...(exercise.answersTranslit ?? [])], arabic: [...exercise.answers] };
+    case 'tile_build':
+      return { meanings: [], translits: [], arabic: arabicForms(exercise.answer) };
+    case 'translate_select':
+    case 'what_would_you_say': {
+      const opt = exercise.options[exercise.answer];
+      return { meanings: [], translits: [], arabic: opt ? arabicForms(opt) : [] };
+    }
+    case 'speak':
+      return { meanings: [], translits: [], arabic: arabicForms(exercise.target) };
     default:
       return { meanings: [], translits: [] };
   }

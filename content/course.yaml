@@ -76,14 +76,19 @@ sections:
     dir: u11-time-days
   - id: u12
     titleHe: מה אתה עושה?
+    dir: u12-what-do-you-do
   - id: u13
     titleHe: תחבורה וכיוונים
+    dir: u13-transport
   - id: u14
     titleHe: בבית ובעבודה
+    dir: u14-home-work
   - id: u15
     titleHe: בטלפון ובוואטסאפ
+    dir: u15-phone
   - id: u16
     titleHe: בריאות והרגשות
+    dir: u16-health
   checkpoint:
     id: cp2
     titleHe: 'Checkpoint 2: הזמנת אוכל + שאלת דרך + קביעת פגישה'

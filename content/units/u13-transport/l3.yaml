@@ -1,0 +1,123 @@
+id: u13.l3
+type: listening
+newItems:
+- w.addaam
+- w.wara
+- w.jamb
+- w.gharb
+- c.waqqif_hon
+- c.itla3
+- c.inzel
+reviewItems:
+- w.dughri
+- w.yimeen
+- w.shmaal
+- w.hon
+- c.law_samaht
+- w.baadeen
+- w.bank
+- w.shari3
+- w.bayt
+- w.baas
+- w.3ala
+- w.min
+- w.mahatta
+exercises:
+- kind: intro_card
+  item: w.addaam
+- kind: intro_card
+  item: w.wara
+- kind: intro_card
+  item: w.jamb
+- kind: intro_card
+  item: w.gharb
+- kind: intro_card
+  item: c.waqqif_hon
+- kind: intro_card
+  item: c.itla3
+- kind: intro_card
+  item: c.inzel
+- kind: tip_card
+  titleHe: ע' זה מערב
+  bodyHe: |-
+    {ar:غرب} = מערב. ע' ערבית, ע עברית.
+    {ar:قدّام} = מול. ק' הפכה לא.
+    - {ar:ورا} = מאחורי
+    - {ar:جنب} = ליד
+    - {ar:وقّف هون} = עצור כאן
+    - {ar:اطلع} = עלה · {ar:انزل} = רד
+    {ar:شمال} בפנייה = שמאל, כמו ב-U05.
+  examples:
+  - ar: غرب
+    heTranslit: ע'ַרְבּ
+  - ar: وقّف هون
+    heTranslit: וַאְאֵף הוֹן
+  - ar: اطلع على الباص
+    heTranslit: אִטְלַע עַלַא אִלְבַּאס
+- kind: listen_select
+  prompt: c.waqqif_hon
+  options:
+  - עצור כאן
+  - עלה
+  - רד
+  - מערב
+  answer: 0
+- kind: listen_select
+  prompt: w.gharb
+  options:
+  - שמאל
+  - ימין
+  - מערב
+  - מאחורי
+  answer: 2
+- kind: listen_type
+  audio:
+    ar: اطلع على الباص.
+    heTranslit: אִטְלַע עַלַא אִלְבַּאס.
+  answers:
+  - اطلع على الباص
+  - اطلع على الباص.
+- kind: tile_build
+  promptHe: אמרו לכרים, גבר, לעלות לאוטובוס.
+  explainHe: "בלי {ar:على}, {ar:اطلع} יכול להיות לצאת. לאוטובוס: {ar:اطلع على الباص}."
+  answer:
+    ar: اطلع على الباص.
+    heTranslit: אִטְלַע עַלַא אִלְבַּאס.
+  distractors:
+  - انزل
+  - تكسي
+  - يمين
+- kind: tile_build
+  promptHe: אמרו לסמירה לרדת מהאוטובוס.
+  explainHe: יורדים {ar:من الباص}. {ar:اركب} נשמע, לא התשובה.
+  answer:
+    ar: انزلي من الباص.
+    heTranslit: אִנְזְלִי מִן אִלְבַּאס.
+  distractors:
+  - اطلع
+  - سيّارة
+  - ورا
+- kind: tile_build
+  promptHe: כרים נוהג. בקשו ממנו לעצור מול הבנק, בנימוס.
+  answer:
+    ar: وقّف قدّام البنك، لو سمحت.
+    heTranslit: וַאְאֵף אֻדַּאם אִלְבַּנְכּ, לַו סַמַחְתּ.
+  distractors:
+  - انزل
+  - يمين
+  - تكسي
+- kind: speak
+  promptHe: "אמרו: מערב."
+  target:
+    ar: غرب
+    heTranslit: ע'ַרְבּ
+- kind: speak_respond
+  questionAudio:
+    ar: بالباص؟ المحطّة مش بعيد.
+    heTranslit: בִּלְבַּאס? אִלְמַחַטַּה מִש בַּעִיד.
+  promptHe: כרים נוהג ואומר שהתחנה לא רחוקה. בקשו ממנו, גבר, לעצור כאן.
+  expected:
+  - ar: وقّف هون.
+    heTranslit: וַאְאֵף הוֹן.
+  - ar: وقّف هون، لو سمحت.
+    heTranslit: וַאְאֵף הוֹן, לַו סַמַחְתּ.

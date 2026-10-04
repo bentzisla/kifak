@@ -3,9 +3,10 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Card, space } from '@/ui';
+import { Card, space } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
+import { GlossableHebrew } from '../components/WordGloss';
 import { AudioButton } from '../components/AudioButton';
 import { Prompt } from '../components/Prompt';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
@@ -25,9 +26,7 @@ export function TileBuild({ exercise, gender, showTranslit, onAnswerChange, disa
     <View style={styles.wrap}>
       <Prompt>תרגמו לערבית</Prompt>
       <Card variant="soft">
-        <AppText variant="heH2" style={{ textAlign: 'auto' }}>
-          {exercise.promptHe}
-        </AppText>
+        <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'auto' }} />
       </Card>
       <TileBuilder
         tiles={tiles}

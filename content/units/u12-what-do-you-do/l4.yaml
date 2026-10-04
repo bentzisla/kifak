@@ -1,0 +1,132 @@
+id: u12.l4
+type: grammar
+newItems:
+- g.present_b
+- w.huwwe
+- w.hiyye
+- w.ihna
+- c.byishtghil
+- c.mnishtghil
+- c.am
+reviewItems:
+- w.ana
+- w.inta
+- w.hallaq
+- w.haifa
+- w.mubarmij
+- f.biddi_X
+- w.shirke
+exercises:
+- kind: intro_card
+  item: g.present_b
+- kind: intro_card
+  item: w.huwwe
+- kind: intro_card
+  item: w.hiyye
+- kind: intro_card
+  item: w.ihna
+- kind: intro_card
+  item: c.byishtghil
+- kind: intro_card
+  item: c.mnishtghil
+- kind: intro_card
+  item: c.am
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: א־ת־י־נ זה הווה
+  bodyHe: |-
+    האותיות כמו עתיד בעברית, אבל זה הווה.
+    - {ar:بكتب} = אני כותב (לא "אני אכתוב")
+    - {ar:بتكتب} = אתה כותב · {ar:بتكتبي} = את כותבת
+    - {ar:بيكتب} = הוא כותב
+    - {ar:منكتب} = אנחנו כותבים
+    אחרי {ar:بدّي} אין ב: {ar:بدّي أكتب}.
+  examples:
+  - ar: بكتب
+    heTranslit: בַּכְּתֻבּ
+  - ar: بتكتبي
+    heTranslit: בְּתִכְּתְבִי
+  - ar: منكتب
+    heTranslit: מְנִכְּתֻבּ
+- kind: fill_gap
+  explainHe: '{ar:بكتب} = אני כותב, הווה. לא "אני אכתוב".'
+  sentence:
+    ar: أنا بكتب
+    heTranslit: אַנַא בַּכְּתֻבּ
+  gapIndex: 1
+  options:
+  - بكتب
+  - بتكتب
+  - بيكتب
+  - منكتب
+  answer: 0
+- kind: fill_gap
+  explainHe: "פונים לאישה: {ar:إنتِ بتكتبي} עם י. {ar:هي بتكتب} בלי י, כמו {ar:إنتَ بتكتب}."
+  sentence:
+    ar: إنتِ بتكتبي
+    heTranslit: אִנְתִ בְּתִכְּתְבִי
+  gapIndex: 1
+  options:
+  - بتكتبي
+  - بتكتب
+  - بيكتب
+  - بكتب
+  answer: 0
+- kind: fill_gap
+  explainHe: "{ar:منكتب} = אנחנו כותבים. לא {ar:بنكتب}."
+  sentence:
+    ar: إحنا منكتب
+    heTranslit: אִחְנַא מְנִכְּתֻבּ
+  gapIndex: 1
+  options:
+  - منكتب
+  - بيكتب
+  - بتكتب
+  - بكتب
+  answer: 0
+- kind: tile_build
+  promptHe: כרים עובד בחברה
+  answer:
+    ar: كريم بيشتغل في الشركة
+    heTranslit: כַּרִים בִּישְׁתְעֵ'ל פִי אִשִּׁרְכֶּה
+  distractors:
+  - منشتغل
+  - بكتب
+  - عم
+- kind: tile_build
+  promptHe: אנחנו עובדים
+  explainHe: אצלנו {ar:منشتغل}. {ar:بنشتغل} שומעים, לא נדרש.
+  answer:
+    ar: إحنا منشتغل
+    heTranslit: אִחְנַא מְנִשְׁתְעֵ'ל
+  distractors:
+  - بنشتغل
+  - بيشتغل
+  - بكتب
+- kind: tile_build
+  promptHe: עכשיו אני {עובד|עובדת}
+  answer:
+    ar: هلّق عم بشتغل
+    heTranslit: הַלַּא עַם בַּשְׁתְעֵ'ל
+  distractors:
+  - منكتب
+  - بيكتب
+  - بتكتبي
+- kind: speak
+  promptHe: "אמרו: הוא כותב"
+  target:
+    ar: هو بيكتب
+    heTranslit: הֻוֶּה בִּיכְּתֻבּ
+- kind: translate_select
+  promptHe: היא כותבת
+  explainHe: "{ar:هي بتكتب} אותה מילה כמו {ar:إنتَ بتكتب}. בלי יא. {ar:بتكتبي} = את כותבת."
+  options:
+  - ar: بتكتب
+    heTranslit: בְּתִכְּתֻבּ
+  - ar: بتكتبي
+    heTranslit: בְּתִכְּתְבִי
+  - ar: بيكتب
+    heTranslit: בִּיכְּתֻבּ
+  - ar: منكتب
+    heTranslit: מְנִכְּתֻבּ
+  answer: 0

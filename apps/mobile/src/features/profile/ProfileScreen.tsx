@@ -1,5 +1,6 @@
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, TextInput, View } from 'react-native';
+import { Platform, Pressable, TextInput, View } from 'react-native';
 
 import { heG } from '@app/core';
 import { appVersion, changelog, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
@@ -166,6 +167,7 @@ export function ProfileScreen() {
   };
   const lessons = useAppStore((s) => Object.keys(s.lessonProgress).length);
   const version = appVersion;
+  const router = useRouter();
 
   return (
     <Screen scroll>
@@ -183,6 +185,15 @@ export function ProfileScreen() {
         <ProgressSummary />
 
         <ProgressHistory />
+
+        <Pressable testID="open-words" accessibilityRole="button" onPress={() => router.push('/words')}>
+          <Card variant="raised" style={{ gap: 4 }}>
+            <AppText variant="heH3">המילים שלמדת</AppText>
+            <AppText variant="heSmall" color="textSecondary">
+              עברית וערבית. לחיצה על מילה מראה את התרגום, ומתג מחליף את הסדר.
+            </AppText>
+          </Card>
+        </Pressable>
 
         <LevelMap testID="profile-level-map" />
 

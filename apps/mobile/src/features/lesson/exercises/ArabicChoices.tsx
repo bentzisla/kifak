@@ -2,11 +2,12 @@ import type { ArText } from '@app/content-schema';
 import { resolveGender } from '@app/core';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, Card, space } from '@/ui';
+import { Card, space } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { ChoiceList } from '../components/ChoiceList';
 import { Prompt } from '../components/Prompt';
+import { GlossableHebrew } from '../components/WordGloss';
 import type { ExerciseProps } from '../types';
 
 interface Shared {
@@ -46,9 +47,7 @@ export function TranslateSelect({ exercise, ...rest }: ExerciseProps<'translate_
   return (
     <View style={styles.wrap}>
       <Prompt>איך אומרים:</Prompt>
-      <AppText variant="heH2" style={{ textAlign: 'auto' }}>
-        {exercise.promptHe}
-      </AppText>
+      <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'auto' }} />
       <ArabicChoices options={exercise.options} answer={exercise.answer} {...rest} />
     </View>
   );
@@ -60,9 +59,7 @@ export function WhatWouldYouSay({ exercise, ...rest }: ExerciseProps<'what_would
     <View style={styles.wrap}>
       <Prompt>מה תגידו?</Prompt>
       <Card variant="soft">
-        <AppText variant="heBody" style={{ textAlign: 'auto' }}>
-          {exercise.situationHe}
-        </AppText>
+        <GlossableHebrew text={exercise.situationHe} variant="heBody" style={{ textAlign: 'auto' }} />
       </Card>
       <ArabicChoices options={exercise.options} answer={exercise.answer} {...rest} />
     </View>

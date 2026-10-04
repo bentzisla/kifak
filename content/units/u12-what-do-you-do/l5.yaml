@@ -1,0 +1,280 @@
+id: u12.l5
+type: real_life
+newItems:
+- w.kompyuter
+- w.barnamaj
+- w.zabun
+- c.sawa
+- w.imeel
+reviewItems:
+- c.ahlen
+- c.tamam
+- c.yislamo
+- c.maa_issalame
+- w.ghada
+- w.haifa
+- w.mneeh
+- w.biddo
+- w.elduhr
+- w.ba3d
+- w.leel
+exercises:
+- kind: intro_card
+  item: w.kompyuter
+- kind: intro_card
+  item: w.barnamaj
+- kind: intro_card
+  item: w.zabun
+- kind: intro_card
+  item: c.sawa
+- kind: intro_card
+  item: w.imeel
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أهلين! شو شغلك؟ / شو شغلكِ؟
+      heTranslit: אַהְלֵין! שוּ שֻׁע'לַכּ? / שוּ שֻׁע'לִכּ?
+      byGender:
+        m:
+          ar: أهلين! شو شغلك؟
+          heTranslit: אַהְלֵין! שוּ שֻׁע'לַכּ?
+        f:
+          ar: أهلين! شو شغلكِ؟
+          heTranslit: אַהְלֵין! שוּ שֻׁע'לִכּ?
+  - speaker: user
+    text:
+      ar: بشتغل في شركة في حيفا.
+      heTranslit: בַּשְׁתְעֵ'ל פִי שִׁרְכֶּה פִי חֵיפַא.
+    userTask: speak
+    hintHe: אמרו שאתם עובדים בחברה בחיפה
+  - speaker: karim
+    text:
+      ar: بتحكي عربيّ؟
+      heTranslit: בְּתִחְכִּי עַרַבִּי?
+  - speaker: user
+    text:
+      ar: بحكي عربيّ شوي. وبحكي عبريّ.
+      heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ. וּבַחְכִּי עִבְּרִי.
+    userTask: speak
+    hintHe: אמרו שאתם מדברים קצת ערבית, וגם עברית
+  - speaker: karim
+    text:
+      ar: تمام. وأنا بعرف عبريّ. منشتغل سوا؟
+      heTranslit: תַמַאם. וַאַנַא בַּעְרֵף עִבְּרִי. מְנִשְׁתְעֵ'ל סַוַא?
+  - speaker: user
+    text:
+      ar: آه. شو بتعمل هون؟
+      heTranslit: אַהּ. שוּ בְתִעְמַל הוֹן?
+    userTask: tile_build
+    hintHe: הסכימו ושאלו מה הוא עושה כאן
+    distractors:
+    - شو شغلك
+    - وين
+    - قدّيش
+  - speaker: karim
+    text:
+      ar: أنا مبرمج. بكتب إيميل وبرنامج. في كمبيوتر.
+      heTranslit: אַנַא מְבַרְמֶג'. בַּכְּתֻבּ אִימֵיל וּבַרְנַאמַג'. פִי כּוֹמְפְּיוּטֶר.
+  - speaker: user
+    text:
+      ar: بحبّ الرياضة. بلعب كلّ يوم. وإنتَ؟
+      heTranslit: בַּחִבּ אִרِّיַאצַ'ה. בִּלְעַב כֻּלּ יוֹם. וּאִנְתַ?
+    userTask: select
+    hintHe: אמרו שאתם אוהבים ספורט, משחקים כל יום, ושאלו אותו
+    options:
+    - ar: بحبّ الرياضة. بلعب كلّ يوم. وإنتَ؟
+      heTranslit: בַּחִבּ אִרِّיַאצַ'ה. בִּלְעַב כֻּלּ יוֹם. וּאִנְתַ?
+    - ar: شو شغلك؟
+      heTranslit: שוּ שֻׁע'לַכּ?
+    - ar: ما بعرف
+      heTranslit: מַא בַּעְרֵף
+    answer: 0
+  - speaker: karim
+    text:
+      ar: أنا بطبخ المسا. هلّق عم بشتغل.
+      heTranslit: אַנַא בַּטְבֻּח' אִלְמַסַא. הַלַּא עַם בַּשְׁתְעֵ'ל.
+  - speaker: user
+    text:
+      ar: منيح. يسلمو. مع السلامة!
+      heTranslit: מְנִיח. יִסְלַמוּ. מַע אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: אמרו שזה טוב, הודו והיפרדו
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: هاد كريم. هو مبرمج.
+      heTranslit: הַאד כַּרִים. הֻוֶּה מְבַרְמֶג'.
+  - speaker: samira
+    text:
+      ar: بيشتغل في شركة في حيفا.
+      heTranslit: בִּישְׁתְעֵ'ל פִי שִׁרְכֶּה פִי חֵיפַא.
+  - speaker: samira
+    text:
+      ar: كلّ يوم الصبح كريم بيشتغل.
+      heTranslit: כֻּלּ יוֹם אִצֻּבְּח כַּרִים בִּישְׁתְעֵ'ל.
+  - speaker: samira
+    text:
+      ar: في كمبيوتر. كريم بيكتب برنامج وإيميل.
+      heTranslit: פִי כּוֹמְפְּיוּטֶר. כַּרִים בִּיכְּתֻבּ בַּרְנַאמַג' וְאִימֵיל.
+  - speaker: samira
+    text:
+      ar: كريم بيحكي عربيّ، وبيحكي عبريّ كمان.
+      heTranslit: כַּרִים בִּיחְכִּי עַרַבִּי, וּבִיחְכִּי עִבְּרִי כַּמַאן.
+  - speaker: samira
+    text:
+      ar: في زبون. الزبون بيحكي إنجليزيّ شوي.
+      heTranslit: פִי זַבּוּן. אִזַּבּוּן בִּיחְכִּי אִנְגְּלִיזִי שְוַיּ.
+  - speaker: samira
+    text:
+      ar: "كريم: أنا بعرف إنجليزيّ شوي. ما بعرف كتير."
+      heTranslit: "כַּרִים: אַנַא בַּעְרֵף אִנְגְּלִיזִי שְוַיּ. מַא בַּעְרֵף כְּתִיר."
+  - speaker: samira
+    text:
+      ar: الظهر في غدا. كريم بدّو غدا.
+      heTranslit: אִטּ'ֻהְר פִי ע'ַדַא. כַּרִים בִּדּוֹ ע'ַדַא.
+  - speaker: samira
+    text:
+      ar: بعد الظهر هو بيشتغل كمان. عم بيكتب هلّق.
+      heTranslit: בַּעְד אִטּ'ֻהְר הֻוֶּה בִּישְׁתְעֵ'ל כַּמַאן. עַם בִּיכְּתֻבּ הַלַּא.
+  - speaker: samira
+    text:
+      ar: المسا كريم بيطبخ.
+      heTranslit: אִלְמַסַא כַּרִים בִּיטְבֻּח'.
+  - speaker: samira
+    text:
+      ar: الليل بيسمع أغاني. هو بيحبّ الأغاني.
+      heTranslit: אִלֵּיל בִּיסְמַע אַע'ַאנִי. הֻוֶּה בִּיחִבּ אִלְאַע'ַאנִי.
+  - speaker: samira
+    text:
+      ar: وكلّ يوم بيلعب رياضة.
+      heTranslit: וּכֻלּ יוֹם בִּילְעַב רִיַאצַ'ה.
+  - speaker: samira
+    text:
+      ar: "أنا: وأنا بدرس كلّ يوم. أنا مش في الشركة."
+      heTranslit: "אַנַא: וַאַנַא בַּדְרֻס כֻּלּ יוֹם. אַנַא מִש פִי אִשִּׁרְכֶּה."
+  - speaker: samira
+    text:
+      ar: "كريم: إحنا منحكى عبريّ في الشركة. يسلمو!"
+      heTranslit: "כַּרִים: אִחְנַא מְנִחְכִּי עִבְּרִי פִי אִשִּׁרְכֶּה. יִסְלַמוּ!"
+- kind: translate_select
+  promptHe: איפה כרים עובד?
+  options:
+  - ar: في شركة في حيفا
+    heTranslit: פִי שִׁרְכֶּה פִי חֵיפַא
+  - ar: في الدكّان
+    heTranslit: פִי אִדֻּכַּאן
+  - ar: في البيت
+    heTranslit: פִי אִלְבֵּית
+  - ar: في عكّا
+    heTranslit: פִי עַכַּא
+  answer: 0
+- kind: translate_select
+  promptHe: מה כרים כותב בעבודה?
+  options:
+  - ar: برنامج وإيميل
+    heTranslit: בַּרְנַאמַג' וְאִימֵיל
+  - ar: أغاني
+    heTranslit: אַע'ַאנִי
+  - ar: غدا
+    heTranslit: ע'ַדַא
+  - ar: رياضة
+    heTranslit: רִיַאצַ'ה
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: بعد الظهر هو بيشتغل كمان. عم بيكتب هلّق.
+    heTranslit: בַּעְד אִטּ'ֻהְר הֻוֶּה בִּישְׁתְעֵ'ל כַּמַאן. עַם בִּיכְּתֻבּ הַלַּא.
+  options:
+  - הוא בבית
+  - הוא עובד, ועכשיו הוא כותב
+  - הוא מבשל
+  - הוא שוחה
+  answer: 1
+- kind: tile_build_he
+  prompt:
+    ar: كريم بيحكي عربيّ، وبيحكي عبريّ كمان.
+    heTranslit: כַּרִים בִּיחְכִּי עַרַבִּי, וּבִיחְכִּי עִבְּרִי כַּמַאן.
+  answerHe: כרים מדבר ערבית, וגם עברית
+  distractorsHe:
+  - אנגלית
+  - בבוקר
+  - לקוח
+- kind: read_select
+  explainHe: "סמירה אומרת על עצמה: {ar:بدرس كلّ يوم}. היא לא בחברה."
+  prompt:
+    ar: "أنا: وأنا بدرس كلّ يوم. أنا مش في الشركة."
+    heTranslit: "אַנַא: וַאַנַא בַּדְרֻס כֻּלּ יוֹם. אַנַא מִש פִי אִשִּׁרְכֶּה."
+  options:
+  - אני עובדת בחברה
+  - אני לומדת כל יום
+  - אני מבשלת בערב
+  - אני רופאה
+  answer: 1
+- kind: speak_respond
+  promptHe: ספרו איפה כרים עובד, מה הוא כותב, ואיזו שפה הוא מדבר.
+  questionAudio:
+    ar: وين بيشتغل كريم؟
+    heTranslit: וֵין בִּישְׁתְעֵ'ל כַּרִים?
+  expected:
+  - ar: كريم بيشتغل في شركة في حيفا.
+    heTranslit: כַּרִים בִּישְׁתְעֵ'ל פִי שִׁרְכֶּה פִי חֵיפַא.
+  - ar: بيكتب برنامج وإيميل.
+    heTranslit: בִּיכְּתֻבּ בַּרְנַאמַג' וְאִימֵיל.
+  - ar: بيحكي عربيّ وعبريّ.
+    heTranslit: בִּיחְכִּי עַרַבִּי וּעִבְּרִי.
+- kind: tile_build
+  promptHe: יש מחשב כאן
+  answer:
+    ar: في كمبيوتر هون
+    heTranslit: פִי כּוֹמְפְּיוּטֶר הוֹן
+  distractors:
+  - زبون
+  - إيميل
+  - برنامج
+- kind: tile_build
+  promptHe: אנחנו עובדים יחד
+  answer:
+    ar: إحنا منشتغل سوا
+    heTranslit: אִחְנַא מְנִשְׁתְעֵ'ל סַוַא
+  distractors:
+  - كمبيوتر
+  - زبون
+  - إيميل
+- kind: tip_card
+  titleHe: '{ar:عم} זה לא "עם"'
+  bodyHe: |-
+    {ar:عم} בלי שדה = באמצע לעשות, עכשיו.
+    זה לא "עם", ולא דוד.
+    - {ar:عم بشتغل} = אני {עובד|עובדת} עכשיו
+    - {ar:هلّق عم بكتب} = עכשיו אני כותב
+    השיטה המלאה ב-U33.
+    {ar:سوا} = יחד.
+  examples:
+  - ar: عم بشتغل
+    heTranslit: עַם בַּשְׁתְעֵ'ל
+  - ar: هلّق عم بكتب
+    heTranslit: הַלַּא עַם בַּכְּתֻבּ
+  - ar: سوا
+    heTranslit: סַוַא
+- kind: what_would_you_say
+  situationHe: כרים שואל {ar:شو شغلك؟}. {אתה|את} {רופא|רופאה}. ענו בתשובה הנדרשת.
+  explainHe: התשובה הנדרשת {ar:أنا دكتور} / {ar:أنا دكتورة}. {ar:بشتغل دكتور} שומעים, לא נדרש.
+  options:
+  - ar: أنا دكتور / أنا دكتورة
+    heTranslit: אַנַא דֹּכְּתוֹר / אַנַא דֹּכְּתוֹרַה
+    byGender:
+      m:
+        ar: أنا دكتور
+        heTranslit: אַנַא דֹּכְּתוֹר
+      f:
+        ar: أنا دكتورة
+        heTranslit: אַנַא דֹּכְּתוֹרַה
+  - ar: بشتغل دكتور
+    heTranslit: בַּשְׁתְעֵ'ל דֹּכְּתוֹר
+  - ar: شو بتعمل؟
+    heTranslit: שוּ בְתִעְמַל?
+  - ar: ما بعرف
+    heTranslit: מַא בַּעְרֵף
+  answer: 0

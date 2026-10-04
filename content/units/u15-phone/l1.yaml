@@ -1,0 +1,144 @@
+id: u15.l1
+type: intro
+newItems:
+- c.alo
+- c.meen_ma3i
+- f.ma3i_X
+- w.khatt
+- c.3ala_khatt
+- c.lahza
+- w.numra
+reviewItems:
+- w.meen
+- c.ma3i
+- c.ma3ak
+- w.telefon
+- w.jawwal
+- w.miftaah
+- w.bayt
+- w.bas
+- w.fi
+exercises:
+- kind: intro_card
+  item: c.alo
+- kind: intro_card
+  item: c.meen_ma3i
+- kind: intro_card
+  item: f.ma3i_X
+- kind: intro_card
+  item: w.khatt
+- kind: intro_card
+  item: c.3ala_khatt
+- kind: intro_card
+  item: c.lahza
+- kind: intro_card
+  item: w.numra
+- kind: tip_card
+  titleHe: מי על הקו
+  bodyHe: |-
+    {ar:ألو؟} פותחים טלפון.
+    {ar:مين معي؟} = מי על הקו.
+    עונים {ar:معك سميرة} או {ar:أنا سميرة}.
+    לא {ar:معي سميرة}.
+    {ar:على الخطّ} = על הקו.
+    {ar:لحظة} = רגע.
+    {ar:نمرة} = מספר. לא נמר.
+  examples:
+  - ar: ألو؟ مين معي؟
+    heTranslit: אַלוֹ? מִין מַעִי?
+  - ar: معك سميرة.
+    heTranslit: מַעַכּ סַמִירַה.
+- kind: listen_select
+  prompt: c.alo
+  options:
+  - הלו?
+  - רגע
+  - מספר
+  - על הקו
+  answer: 0
+- kind: listen_select
+  prompt: c.meen_ma3i
+  options:
+  - עם מי?
+  - מי על הקו?
+  - המפתח אצלי
+  - הלו?
+  answer: 1
+  explainHe: "{ar:مين معي؟} = מי על הקו. {ar:مع مين؟} = עם מי, משהו אחר."
+- kind: listen_select
+  prompt: c.ma3i
+  options:
+  - אצלי, איתי
+  - מי על הקו
+  - הלו
+  - מספר
+  answer: 0
+  explainHe: "{ar:معي} = אצלי או איתי, כמו בבית. על הקו לא עונים {ar:معي} והשם."
+- kind: listen_select
+  prompt: w.telefon
+  options:
+  - נייד
+  - מספר
+  - טלפון
+  - רגע
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ألو؟
+      heTranslit: אַלוֹ?
+    he: הלו?
+  - ar:
+      ar: لحظة
+      heTranslit: לַחְטַ'ה
+    he: רגע
+  - ar:
+      ar: نمرة
+      heTranslit: נֻמְרַה
+    he: מספר
+  - ar:
+      ar: خطّ
+      heTranslit: חַ'טּ
+    he: קו
+  - ar:
+      ar: على الخطّ
+      heTranslit: עַלַא אִלְחַ'טּ
+    he: על הקו
+- kind: translate_select
+  promptHe: "סמירה עונה לכרים (גבר): מי על הקו?"
+  options:
+  - ar: معك سميرة.
+    heTranslit: מַעַכּ סַמִירַה.
+  - ar: معي سميرة.
+    heTranslit: מַעִי סַמִירַה.
+  - ar: معكِ سميرة.
+    heTranslit: מַעִכּ סַמִירַה.
+  - ar: مين معي؟
+    heTranslit: מִין מַעִי?
+  answer: 0
+  explainHe: לגבר עונים {ar:معك سميرة}, או {ar:أنا سميرة}. {ar:معي سميرة} = סמירה בחדר. {ar:معكِ} פונה לאישה.
+- kind: read_select
+  prompt:
+    ar: المفتاح معي في البيت. بس مين معي على الخطّ؟
+    heTranslit: אִלְמִפְתַאח מַעִי פִי אִלְבֵּית. בַּס מִין מַעִי עַלַא אִלְחַ'טּ?
+  options:
+  - המפתח אצלי בבית. מי על הקו?
+  - סמירה איתך על הקו
+  - אין קליטה
+  - שלח לי מספר
+  answer: 0
+  explainHe: "{ar:المفتاح معي} = המפתח אצלי. {ar:مين معي؟} היא השאלה, לא התשובה."
+- kind: tile_build
+  promptHe: "שאלו בטלפון: מי על הקו?"
+  answer:
+    ar: مين معي؟
+    heTranslit: מִין מַעִי?
+  distractors:
+  - معك
+  - لحظة
+  - نمرة
+- kind: speak
+  promptHe: "ענו לטלפון: הלו?"
+  target:
+    ar: ألو؟
+    heTranslit: אַלוֹ?

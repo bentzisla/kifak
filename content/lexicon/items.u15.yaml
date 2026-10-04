@@ -1,0 +1,584 @@
+items:
+- id: c.alo
+  kind: chunk
+  text:
+    ar: ألو؟
+    heTranslit: אַלוֹ?
+  he:
+  - הלו? (בטלפון)
+  pos: phrase
+  msaContrast:
+    ar: من المتحدّث؟
+    note: מַן של בית הספר; אצלנו مين. לא من معي؟
+  hearAlso:
+  - ar: الو
+    heTranslit: אַלּוֹ
+    region: פתיחה; התשובה הנדרשת ألو
+  - ar: هالو
+    heTranslit: הַאלּוֹ
+    region: פתיחה; התשובה הנדרשת ألو
+  audio: []
+  introducedIn: u15.l1
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.meen_ma3i
+  kind: chunk
+  text:
+    ar: مين معي؟
+    heTranslit: מִין מַעִי?
+  he:
+  - מי על הקו?
+  pos: phrase
+  audio: []
+  introducedIn: u15.l1
+  tags:
+  - u15
+  reviewStatus: draft
+- id: f.ma3i_X
+  kind: frame
+  text:
+    ar: معي ___
+    heTranslit: מַעִי ___
+  he:
+  - איתי ___
+  pos: phrase
+  audio: []
+  introducedIn: u15.l1
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.khatt
+  kind: word
+  text:
+    ar: خطّ
+    heTranslit: חַ'טּ
+  he:
+  - קו (טלפון)
+  pos: noun
+  audio: []
+  introducedIn: u15.l1
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.3ala_khatt
+  kind: chunk
+  text:
+    ar: على الخطّ
+    heTranslit: עַלַא אִלְחַ'טּ
+  he:
+  - על הקו
+  pos: phrase
+  audio: []
+  introducedIn: u15.l1
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.lahza
+  kind: chunk
+  text:
+    ar: لحظة
+    heTranslit: לַחְטַ'ה
+  he:
+  - רגע
+  - שנייה
+  pos: phrase
+  msaContrast:
+    ar: انتظر
+    note: ציווי מספר הלימוד; استنّى כבר מ-U10
+  audio: []
+  introducedIn: u15.l1
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.numra
+  kind: word
+  text:
+    ar: نمرة
+    heTranslit: נֻמְרַה
+  he:
+  - מספר (טלפון)
+  pos: noun
+  msaContrast:
+    ar: رقم الهاتف
+    note: התשובה הנדרשת نمرة. رقم רק hear-also
+  hearAlso:
+  - ar: رقم
+    heTranslit: רַאְם
+    region: מספר; התשובה הנדרשת نمرة. לא נסגר אם ق נשמע ק
+  audio: []
+  introducedIn: u15.l1
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.shu_numratak
+  kind: chunk
+  text:
+    ar: شو نمرتك؟ / شو نمرتكِ؟
+    heTranslit: שוּ נֻמְרִתַכּ? / שוּ נֻמְרִתִכּ?
+    byGender:
+      m:
+        ar: شو نمرتك؟
+        heTranslit: שוּ נֻמְרִתַכּ?
+      f:
+        ar: شو نمرتكِ؟
+        heTranslit: שוּ נֻמְרִתִכּ?
+  he:
+  - מה המספר שלך?
+  pos: phrase
+  audio: []
+  introducedIn: u15.l2
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.bahkiik_baadeen
+  kind: chunk
+  text:
+    ar: بحكيك بعدين. / بحكيكِ بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין. / בַּחְכִּיכִּ בַּעְדֵין.
+    byGender:
+      m:
+        ar: بحكيك بعدين.
+        heTranslit: בַּחְכִּיכּ בַּעְדֵין.
+      f:
+        ar: بحكيكِ بعدين.
+        heTranslit: בַּחְכִּיכִּ בַּעְדֵין.
+  he:
+  - אדבר איתך אחר כך
+  pos: phrase
+  msaContrast:
+    ar: سوف أكلمك
+    note: سوف בבלוק-ליסט. אין כאן رح. بحكيلك הוא אגיד לך, לא נרדף
+  audio: []
+  introducedIn: u15.l2
+  tags:
+  - u15
+  reviewStatus: draft
+- id: f.bahkiik_X
+  kind: frame
+  text:
+    ar: بحكيك ___ / بحكيكِ ___
+    heTranslit: בַּחְכִּיכּ ___ / בַּחְכִּיכִּ ___
+    byGender:
+      m:
+        ar: بحكيك ___
+        heTranslit: בַּחְכִּיכּ ___
+      f:
+        ar: بحكيكِ ___
+        heTranslit: בַּחְכִּיכִּ ___
+  he:
+  - אדבר איתך ___
+  pos: phrase
+  audio: []
+  introducedIn: u15.l2
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.btisma3ni
+  kind: chunk
+  text:
+    ar: بتسمعني؟ / بتسمعيني؟
+    heTranslit: בְּתִסְמַעְנִי? / בְּתִסְמַעִינִי?
+    byGender:
+      m:
+        ar: بتسمعني؟
+        heTranslit: בְּתִסְמַעְנִי?
+      f:
+        ar: بتسمعيني؟
+        heTranslit: בְּתִסְמַעִינִי?
+  he:
+  - אתה שומע אותי?
+  - את שומעת אותי?
+  pos: phrase
+  msaContrast:
+    ar: هل تسمعني؟
+    note: האם + צורה ספרותית
+  audio: []
+  introducedIn: u15.l2
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.mashghool
+  kind: word
+  text:
+    ar: مشغول / مشغولة
+    heTranslit: מַשְׁע'וּל / מַשְׁע'וּלֶה
+    byGender:
+      m:
+        ar: مشغول
+        heTranslit: מַשְׁע'וּל
+      f:
+        ar: مشغولة
+        heTranslit: מַשְׁע'וּלֶה
+  he:
+  - עסוק
+  - עסוקה
+  pos: adj
+  audio: []
+  introducedIn: u15.l2
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.khatt_mashghool
+  kind: chunk
+  text:
+    ar: الخطّ مشغول
+    heTranslit: אִלְחַ'טּ מַשְׁע'וּל
+  he:
+  - הקו תפוס
+  pos: phrase
+  audio: []
+  introducedIn: u15.l2
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.ma_fi_shabake
+  kind: chunk
+  text:
+    ar: ما في شبكة
+    heTranslit: מַא פִי שַׁבַּכֶּה
+  he:
+  - אין קליטה
+  pos: phrase
+  audio: []
+  introducedIn: u15.l2
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.ib3atli
+  kind: chunk
+  text:
+    ar: ابعتلي / ابعتيلي
+    heTranslit: אִבְּעַתְלִי / אִבְּעַתִילִי
+    byGender:
+      m:
+        ar: ابعتلي
+        heTranslit: אִבְּעַתְלִי
+      f:
+        ar: ابعتيلي
+        heTranslit: אִבְּעַתִילִי
+  he:
+  - שלח לי
+  - שלחי לי
+  pos: phrase
+  msaContrast:
+    ar: أرسل لي
+    note: ציווי מספר הלימוד
+  hearAlso:
+  - ar: ابعثلي
+    heTranslit: אִבְּעַתְלִי
+    region: אותו צליל; הכתיב הנדרש ابعتلي
+  audio: []
+  introducedIn: u15.l3
+  tags:
+  - u15
+  reviewStatus: draft
+- id: f.ib3atli_X
+  kind: frame
+  text:
+    ar: ابعتلي ___ / ابعتيلي ___
+    heTranslit: אִבְּעַתְלִי ___ / אִבְּעַתִילִי ___
+    byGender:
+      m:
+        ar: ابعتلي ___
+        heTranslit: אִבְּעַתְלִי ___
+      f:
+        ar: ابعتيلي ___
+        heTranslit: אִבְּעַתִילִי ___
+  he:
+  - "{שלח|שלחי} לי ___"
+  pos: phrase
+  audio: []
+  introducedIn: u15.l3
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.watsab
+  kind: word
+  text:
+    ar: واتساب
+    heTranslit: וַאתְסַאפּ
+  he:
+  - וואטסאפ
+  pos: noun
+  hearAlso:
+  - ar: واتس
+    heTranslit: וַאתְס
+    region: קיצור; התשובה הנדרשת واتساب
+  - ar: واتس اب
+    heTranslit: וַאתְס אַפּ
+    region: קיצור; התשובה הנדרשת واتساب
+  audio: []
+  introducedIn: u15.l3
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.sura
+  kind: word
+  text:
+    ar: صورة
+    heTranslit: צוּרַה
+  he:
+  - תמונה
+  pos: noun
+  audio: []
+  introducedIn: u15.l3
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.rinn_3alayy
+  kind: chunk
+  text:
+    ar: رنّ عليّ / رنّي عليّ
+    heTranslit: רִנּ עַלַיּ / רִנִּי עַלַיּ
+    byGender:
+      m:
+        ar: رنّ عليّ
+        heTranslit: רִנּ עַלַיּ
+      f:
+        ar: رنّي عليّ
+        heTranslit: רִנִּי עַלַיּ
+  he:
+  - תתקשר אליי
+  - תתקשרי אליי
+  pos: phrase
+  hearAlso:
+  - ar: كلّمني
+    heTranslit: כַּלֵّמְנִי
+    region: תתקשר אליי; התשובה הנדרשת رنّ عليّ
+  - ar: كلّميني
+    heTranslit: כַּלְּמִינִי
+    region: תתקשרי אליי; התשובה הנדרשת رنّي عليّ
+  audio: []
+  introducedIn: u15.l3
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.rudd
+  kind: chunk
+  text:
+    ar: ردّ على التلفون / ردّي على التلفون
+    heTranslit: רֻדּ עַלַא אִתִּלִפוֹן / רֻדִּי עַלַא אִתִּלִפוֹן
+    byGender:
+      m:
+        ar: ردّ على التلفون
+        heTranslit: רֻדּ עַלַא אִתִּלִפוֹן
+      f:
+        ar: ردّي على التلفون
+        heTranslit: רֻדִּי עַלַא אִתִּלִפוֹן
+  he:
+  - ענה לטלפון
+  - עני לטלפון
+  pos: phrase
+  audio: []
+  introducedIn: u15.l3
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.sawt
+  kind: word
+  text:
+    ar: صوت
+    heTranslit: צַוְתּ
+  he:
+  - קול
+  - צליל
+  pos: noun
+  audio: []
+  introducedIn: u15.l3
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.ma_bisma3ak
+  kind: chunk
+  text:
+    ar: ما بسمعك / ما بسمعكِ
+    heTranslit: מַא בִּסְמַעַכּ / מַא בִּסְמַעִכּ
+    byGender:
+      m:
+        ar: ما بسمعك
+        heTranslit: מַא בִּסְמַעַכּ
+      f:
+        ar: ما بسمعكِ
+        heTranslit: מַא בִּסְמַעִכּ
+  he:
+  - אני לא שומע אותך
+  - אני לא שומעת אותך
+  pos: phrase
+  msaContrast:
+    ar: لا أسمعك
+    note: לא + פועל ספרותי; בדיבור ما + ב
+  audio: []
+  introducedIn: u15.l4
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.ma_btisma3ni
+  kind: chunk
+  text:
+    ar: ما بتسمعني / ما بتسمعيني
+    heTranslit: מַא בְּתִסְמַעְנִי / מַא בְּתִסְמַעִינִי
+    byGender:
+      m:
+        ar: ما بتسمعني
+        heTranslit: מַא בְּתִסְמַעְנִי
+      f:
+        ar: ما بتسمعيني
+        heTranslit: מַא בְּתִסְמַעִינִי
+  he:
+  - אתה לא שומע אותי
+  - את לא שומעת אותי
+  pos: phrase
+  audio: []
+  introducedIn: u15.l4
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.ihki_shway_shway
+  kind: chunk
+  text:
+    ar: احكي شوي شوي
+    heTranslit: אִחְכִּי שְוַיּ שְוַיּ
+  he:
+  - דבר לאט
+  - דברי לאט
+  pos: phrase
+  hearAlso:
+  - ar: على مهلك
+    heTranslit: עַלַא מַהְלַכּ
+    region: לאט; התשובה הנדרשת احكي شوي شوي
+  audio: []
+  introducedIn: u15.l4
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.dawsha
+  kind: word
+  text:
+    ar: دوشة
+    heTranslit: דּוֹשַה
+  he:
+  - רעש
+  pos: noun
+  msaContrast:
+    ar: ضجة
+    note: רעש בטקסט כתוב; התשובה הנדרשת دوشة
+  hearAlso:
+  - ar: ضجة
+    heTranslit: צַ'גַ'ה
+    region: ספרותי/כתוב; התשובה הנדרשת دوشة
+  audio: []
+  introducedIn: u15.l4
+  tags:
+  - u15
+  reviewStatus: draft
+- id: w.3unwaan
+  kind: word
+  text:
+    ar: عنوان
+    heTranslit: עֻנְוַאן
+  he:
+  - כתובת
+  pos: noun
+  audio: []
+  introducedIn: u15.l4
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.bib3at
+  kind: chunk
+  text:
+    ar: ببعت
+    heTranslit: בִּבְּעַת
+  he:
+  - אני {שולח|שולחת}
+  pos: verb
+  audio: []
+  introducedIn: u15.l4
+  tags:
+  - u15
+  reviewStatus: draft
+- id: g.phone_formula
+  kind: grammar
+  text:
+    ar: بحكيك/بحكيكِ · بتسمعني/بتسمعيني · ابعتلي/ابعتيلي · بسمعك/بسمعكِ · ما بسمعك/ما بسمعكِ · رنّ عليّ/رنّي عليّ · ردّ/ردّي · شوف/شوفي
+    heTranslit: בַּחְכִּיכּ/בַּחְכִּיכִּ · בְּתִסְמַעְנִי/בְּתִסְמַעִינִי · אִבְּעַתְלִי/אִבְּעַתִילִי · בִּסְמַעַכּ/בִּסְמַעִכּ · מַא בִּסְמַעַכּ/מַא בִּסְמַעִכּ · רִנּ עַלַיּ/רִנִּי עַלַיּ · רֻדּ/רֻדִּי · שוּף/שוּפִי
+  he:
+  - מגדר הנמען בתוך הביטוי
+  audio: []
+  introducedIn: u15.l4
+  tags:
+  - u15
+  reviewStatus: draft
+- id: g.arabizi
+  kind: grammar
+  text:
+    ar: 3=ع · 7=ح · 2=ء · ba3den=بعدين · mar7aba=مرحبا · 2ahwe=قهوة · b7kiik=بحكيك
+    heTranslit: —
+  he:
+  - "ערביזי: קוראים, לא כותבים"
+  audio: []
+  introducedIn: u15.l5
+  tags:
+  - u15
+  reviewStatus: draft
+- id: f.ib3atli_3ala_X
+  kind: frame
+  text:
+    ar: ابعتلي على ___ / ابعتيلي على ___
+    heTranslit: אִבְּעַתְלִי עַלַא ___ / אִבְּעַתִילִי עַלַא ___
+    byGender:
+      m:
+        ar: ابعتلي على ___
+        heTranslit: אִבְּעַתְלִי עַלַא ___
+      f:
+        ar: ابعتيلي على ___
+        heTranslit: אִבְּעַתִילִי עַלַא ___
+  he:
+  - "{שלח|שלחי} לי ב־___"
+  pos: phrase
+  audio: []
+  introducedIn: u15.l5
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.shoof
+  kind: chunk
+  text:
+    ar: شوف / شوفي
+    heTranslit: שוּף / שוּפִי
+    byGender:
+      m:
+        ar: شوف
+        heTranslit: שוּף
+      f:
+        ar: شوفي
+        heTranslit: שוּפִי
+  he:
+  - תראה
+  - תראי
+  pos: phrase
+  msaContrast:
+    ar: انظر
+    note: ציווי מספר הלימוד
+  audio: []
+  introducedIn: u15.l5
+  tags:
+  - u15
+  reviewStatus: draft
+- id: c.mish_hallaq
+  kind: chunk
+  text:
+    ar: مش هلّق
+    heTranslit: מִש הַלַּא
+  he:
+  - לא עכשיו
+  pos: phrase
+  msaContrast:
+    ar: ليس الآن
+    note: ليس ועכשיו הספרותי בבלוק-ליסט
+  audio: []
+  introducedIn: u15.l5
+  tags:
+  - u15
+  reviewStatus: draft

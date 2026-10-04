@@ -1,7 +1,6 @@
 import type { ArText } from '@app/content-schema';
-import { itemsForArabic, phoneticArabicFromTranslit, resolveGender, ttsClipFor, type TtsText } from '@app/core';
+import { itemsForArabic, resolveGender, ttsClipFor, type TtsText } from '@app/core';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-import * as Speech from 'expo-speech';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
@@ -45,7 +44,7 @@ const SLOW_RATE = 0.7;
 
 /**
  * Every playback request and how it was served, for the e2e (`window.__audioTrace` on web): `bundled` = the Azure
- * clip, `device` = the fallback voice (no clip for this utterance: fix the content/manifest), `none` = nothing.
+ * clip, `none` = no bundled clip (the device voice is never used: it reads Arabic as MSA).
  */
 export const audioTrace: { text: string; via: 'bundled' | 'device' | 'none' }[] = [];
 function trace(text: string, via: 'bundled' | 'device' | 'none'): void {
@@ -71,9 +70,10 @@ function resolveTarget(
 }
 
 /**
- * Audio backend. Preferred: the pre-generated Azure neural-TTS mp3 bundled in the app (`ttsAssets`, keyed by
- * `ttsClipFor`, the same key tools/tts-azure/manifest.mjs generates), played with expo-audio. Fallback, for any
- * utterance without a bundled clip (not generated yet, or web without the asset): the device voice via expo-speech.
+ * Audio backend: the pre-generated Azure neural-TTS mp3 bundled in the app (`ttsAssets`, keyed by
+ * `ttsClipFor`, the same key tools/tts-azure/manifest.mjs generates), played with expo-audio.
+ * There is no device-voice fallback. The phone's Arabic voice reads script as Modern Standard Arabic,
+ * so a missing clip stays silent instead of inventing that pronunciation.
  */
 /**
  * ONE player for the whole app, reused for every clip (`replace`). A player per clip leaks a native AudioTrack each
@@ -130,11 +130,6 @@ function stopClip(): void {
 
 function stopSpeech(): void {
   stopClip();
-  try {
-    void Promise.resolve(Speech.stop()).catch(() => undefined);
-  } catch {
-    // ignore: nothing was speaking / unsupported
-  }
 }
 
 /** Plays a bundled clip; returns false (nothing started) when there is none or the player cannot be used. */
@@ -165,24 +160,8 @@ function playClip(
   stopSpeech();
   const slow = opts.slow ?? false;
   if (playBundled(resolved.source, gender, slow, opts.speakerGender, hooks)) return trace(resolved.text, 'bundled');
-  trace(resolved.text, 'device');
-  try {
-    // Fallback: the device voice reads Arabic script as MSA (maʿa as-salāmah, q, final -at). `heTranslit` encodes
-    // the dialect, so speak a phonetic respelling of it.
-    const { text, heTranslit } = resolved;
-    const spoken = heTranslit ? phoneticArabicFromTranslit(heTranslit) || text : text;
-    Speech.speak(spoken, {
-      language: 'ar',
-      rate: slow ? 0.5 : 1,
-      onStart: hooks.onStart,
-      onDone: hooks.onEnd,
-      onStopped: hooks.onEnd,
-      onError: hooks.onEnd,
-    });
-  } catch {
-    // Web without speechSynthesis, or no Arabic voice: never throw into the UI.
-    hooks.onEnd();
-  }
+  trace(resolved.text, 'none');
+  hooks.onEnd();
 }
 
 /**

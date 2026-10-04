@@ -1,0 +1,130 @@
+id: u12.l2
+type: frame
+newItems:
+- f.bahki_X
+- c.btahki
+- w.arabi
+- w.ibri
+- w.inglizi
+- f.ba3ref_X
+- c.ma_ba3ref
+reviewItems:
+- w.shway
+- w.mneeh
+- w.kteer
+- c.shu_shughlak
+- f.bashtghil_X
+exercises:
+- kind: intro_card
+  item: f.bahki_X
+- kind: intro_card
+  item: c.btahki
+- kind: intro_card
+  item: w.arabi
+- kind: intro_card
+  item: w.ibri
+- kind: intro_card
+  item: w.inglizi
+- kind: intro_card
+  item: f.ba3ref_X
+- kind: intro_card
+  item: c.ma_ba3ref
+- kind: tip_card
+  titleHe: ערבי, עברי
+  bodyHe: |-
+    {ar:عربيّ} = ערבי, וגם השפה.
+    {ar:عبريّ} = עברי. {ar:إنجليزيّ} = אנגלית.
+    - {ar:بحكي عربيّ شوي} = אני {מדבר|מדברת} קצת ערבית
+    - {ar:بتحكي عبريّ؟} = {אתה|את} {מדבר|מדברת} עברית?
+    - {ar:بعرف} = אני {יודע|יודעת} · {ar:ما بعرف} = אני לא {יודע|יודעת}
+  examples:
+  - ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+  - ar: بتحكي عبريّ؟
+    heTranslit: בְּתִחְכִּי עִבְּרִי?
+  - ar: ما بعرف
+    heTranslit: מַא בַּעְרֵף
+- kind: tile_build
+  promptHe: אני {מדבר|מדברת} ערבית
+  answer:
+    ar: بحكي عربيّ.
+    heTranslit: בַּחְכִּי עַרַבִּי.
+  distractors:
+  - عبريّ
+  - إنجليزيّ
+  - شوي
+- kind: tile_build
+  promptHe: אני {מדבר|מדברת} קצת ערבית
+  answer:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+  distractors:
+  - منيح
+  - كتير
+  - عبريّ
+- kind: tile_build
+  promptHe: אני לא {יודע|יודעת} הרבה
+  answer:
+    ar: ما بعرف كتير
+    heTranslit: מַא בַּעְרֵף כְּתִיר
+  distractors:
+  - شوي
+  - منيح
+  - عربيّ
+- kind: listen_select
+  prompt:
+    ar: بتحكي إنجليزيّ؟
+    heTranslit: בְּתִחְכִּי אִנְגְּלִיזִי?
+  options:
+  - אני יודע עברית
+  - אתה מדבר אנגלית?
+  - אני עובד
+  - כל יום
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عربيّ
+      heTranslit: עַרַבִּי
+    he: ערבית
+  - ar:
+      ar: عبريّ
+      heTranslit: עִבְּרִי
+    he: עברית
+  - ar:
+      ar: إنجليزيّ
+      heTranslit: אִנְגְּלִיזִי
+    he: אנגלית
+  - ar:
+      ar: بعرف
+      heTranslit: בַּעְרֵף
+    he: אני יודע
+  - ar:
+      ar: ما بعرف
+      heTranslit: מַא בַּעְרֵף
+    he: אני לא יודע
+- kind: speak
+  promptHe: אמרו שאתם מדברים קצת ערבית
+  target:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+- kind: type_translit
+  prompt:
+    ar: إنجليزيّ
+    heTranslit: אִנְגְּלִיזִי
+  answers:
+  - אִנְגְּלִיזִי
+  - אינגליזי
+- kind: what_would_you_say
+  situationHe: שואלים אם {אתה|את} {מדבר|מדברת} ערבית. {אתה|את} {מדבר|מדברת} רק קצת. ענו בכנות.
+  explainHe: התשובה הנדרשת {ar:بحكي عربيّ شوي}. לא {ar:عربيّة}.
+  options:
+  - ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+  - ar: بحكي عربيّ منيح
+    heTranslit: בַּחְכִּי עַרַבִּי מְנִיח
+  - ar: ما بعرف
+    heTranslit: מַא בַּעְרֵף
+  - ar: شو شغلك؟
+    heTranslit: שוּ שֻׁע'לַכּ?
+  answer: 0

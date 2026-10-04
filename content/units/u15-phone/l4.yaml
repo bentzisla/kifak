@@ -1,0 +1,126 @@
+id: u15.l4
+type: grammar
+newItems:
+- c.ma_bisma3ak
+- c.ma_btisma3ni
+- c.ihki_shway_shway
+- w.dawsha
+- w.3unwaan
+- c.bib3at
+- g.phone_formula
+reviewItems:
+- c.ma_fhimt
+- w.shway
+- w.mneeh
+- c.bisma3
+- f.bahki_X
+- w.aah
+exercises:
+- kind: intro_card
+  item: c.ma_bisma3ak
+- kind: intro_card
+  item: c.ma_btisma3ni
+- kind: intro_card
+  item: c.ihki_shway_shway
+- kind: intro_card
+  item: w.dawsha
+- kind: intro_card
+  item: w.3unwaan
+- kind: intro_card
+  item: c.bib3at
+- kind: intro_card
+  item: g.phone_formula
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: הכ״ף נשארת בפנים
+  bodyHe: |-
+    {ar:ما بسمعك} = אני לא שומע אותך.
+    {ar:ما بتسمعني} = אתה לא שומע אותי.
+    לגבר {ar:بحكيك}. לאישה {ar:بحكيكِ}.
+    לכרים: {ar:آه، بسمعك}. לסמירה: {ar:آه، بسمعكِ}.
+    {ar:احكي شوي شوي} = דבר לאט, גם לאישה.
+    {ar:دوشة} = רעש. {ar:عنوان} = כתובת.
+    {ar:ببعت} = אני {שולח|שולחת} עכשיו.
+  examples:
+  - ar: ما بسمعك.
+    heTranslit: מַא בִּסְמַעַכּ.
+  - ar: احكي شوي شوي.
+    heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+- kind: fill_gap
+  sentence:
+    ar: بحكيك بعدين
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין
+  gapIndex: 0
+  options:
+  - بحكيك
+  - بحكيكِ
+  - بحكي
+  answer: 0
+  explainHe: "פונים לכרים (גבר): {ar:بحكيك}. לסמירה: {ar:بحكيكِ}. {ar:بحكي} בלי כ״ף = אני מדבר. {ar:بحكيلك} = אגיד לך."
+- kind: fill_gap
+  sentence:
+    ar: بتسمعيني يا سميرة
+    heTranslit: בְּתִסְמַעִינִי יַא סַמִירַה
+  gapIndex: 0
+  options:
+  - بتسمعني
+  - بتسمعيني
+  answer: 1
+  explainHe: "פונים לסמירה (אישה): {ar:بتسمعيني}."
+- kind: fill_gap
+  sentence:
+    ar: ابعتلي النمرة
+    heTranslit: אִבְּעַתְלִי אִנֻּמְרַה
+  gapIndex: 0
+  options:
+  - ابعتلي
+  - ابعتيلي
+  - أعطيني
+  answer: 0
+  explainHe: "פונים לכרים (גבר): {ar:ابعتلي}. לסמירה: {ar:ابعتيلي}."
+- kind: tile_build
+  promptHe: "אמרו לכרים (גבר): אני לא שומע אותך."
+  answer:
+    ar: ما بسمعك.
+    heTranslit: מַא בִּסְמַעַכּ.
+  distractors:
+  - دوشة
+  - لحظة
+  - نمرة
+  explainHe: "כמו {ar:ما فهمت}: {ar:ما} לפני הפועל. לא {ar:مش بسمعك}."
+- kind: tile_build
+  promptHe: בקשו מכרים (גבר) לדבר לאט. אותה צורה גם לאישה.
+  answer:
+    ar: احكي شوي شوي.
+    heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+  distractors:
+  - دوشة
+  - عنوان
+  - شبكة
+- kind: tile_build
+  promptHe: "אמרו לכרים (גבר): כן, אני שומע אותך."
+  answer:
+    ar: آه، بسمعك.
+    heTranslit: אַהּ, בִּסְמַעַכּ.
+  distractors:
+  - دوشة
+  - لحظة
+  - نمرة
+  explainHe: החיוב {ar:بسمعك} הוא הזוג של {ar:ما بسمعك}. לכרים (גבר), בלי י אחרי הכ״ף.
+- kind: speak
+  promptHe: "אמרו לכרים (גבר): אני לא שומע אותך."
+  target:
+    ar: ما بسمعك.
+    heTranslit: מַא בִּסְמַעַכּ.
+- kind: translate_select
+  promptHe: "לכרים (גבר): אני לא שומע אותך."
+  options:
+  - ar: ما بسمعك.
+    heTranslit: מַא בִּסְמַעַכּ.
+  - ar: ما بتسمعني.
+    heTranslit: מַא בְּתִסְמַעְנִי.
+  - ar: بتسمعني؟
+    heTranslit: בְּתִסְמַעְנִי?
+  - ar: بحكيك بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
+  answer: 0

@@ -374,14 +374,18 @@ function uniqueSpeakers(lines) {
   return ids;
 }
 
-/** Pedagogy/UX cap: two people (learner + one character). Not in docs/05 §2; Zod stays unchanged. */
+/**
+ * A scene may use the whole cast (the named characters plus the learner). Each bubble is labelled,
+ * so the learner can follow more than one person. Not in docs/05 §2; Zod stays unchanged.
+ */
+const MAX_SPEAKERS = 6;
 function validateSpeakerCap(ctx, file, lines, where) {
   const ids = uniqueSpeakers(lines);
-  if (ids.length > 2) {
+  if (ids.length > MAX_SPEAKERS) {
     ctx.report.error(
       file,
       where,
-      `dialogue has ${ids.length} speakers (${ids.join(', ')}); max 2 so the learner can follow who is talking`,
+      `dialogue has ${ids.length} speakers (${ids.join(', ')}); max ${MAX_SPEAKERS} so the learner can follow who is talking`,
     );
   }
 }

@@ -1,0 +1,145 @@
+id: u14.l3
+type: grammar
+newItems:
+- c.ma3i
+- c.ma3ak
+- f.X_ma3i
+- c.ili
+- f.X_ili
+- c.3alayy
+- g.prep_pronoun
+reviewItems:
+- f.endi_X
+- w.jawwal
+- w.telefon
+- w.miftaah
+- w.daftar
+- w.shughol
+- w.fatoor
+- w.bayt
+- w.hada
+- w.kaman
+- w.laa
+- w.hiyye
+- w.raayeh
+- w.madrase
+exercises:
+- kind: intro_card
+  item: c.ma3i
+- kind: intro_card
+  item: c.ma3ak
+- kind: intro_card
+  item: f.X_ma3i
+- kind: intro_card
+  item: c.ili
+- kind: intro_card
+  item: f.X_ili
+- kind: intro_card
+  item: c.3alayy
+- kind: intro_card
+  item: g.prep_pronoun
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: אצלי זה לא יש לי
+  bodyHe: |-
+    {ar:معي} = אצלי עכשיו, על הגוף.
+    {ar:عندي} = יש לי. זה לא אותו דבר.
+    {ar:معك} לגבר, {ar:معكِ} לאישה.
+    {ar:إلي} = שלי, או לי.
+    {ar:عليّ} = עליי.
+    {ar:الشغل عليّ} = העבודה עליי.
+  examples:
+  - ar: المفتاح معي.
+    heTranslit: אִלְמִפְתַאח מַעִי.
+  - ar: الشغل عليّ.
+    heTranslit: אִשֻּׁע'וֹל עַלַיּ.
+- kind: fill_gap
+  explainHe: "{ar:معي} = אצלי עכשיו. {ar:عندي} = יש לי."
+  sentence:
+    ar: المفتاح معي
+    heTranslit: אִלְמִפְתַאח מַעִי
+  gapIndex: 1
+  options:
+  - معي
+  - معك
+  - إلي
+  - عليّ
+  answer: 0
+- kind: fill_gap
+  explainHe: "{ar:إلي} = שלי, או לי. בלי שדה."
+  sentence:
+    ar: المفتاح إلي
+    heTranslit: אִלְמִפְתַאח אִלִי
+  gapIndex: 1
+  options:
+  - معي
+  - إلي
+  - عليّ
+  - معك
+  answer: 1
+- kind: fill_gap
+  explainHe: "{ar:عليّ} = עליי, האחריות. {ar:إلي} = שלי."
+  sentence:
+    ar: الشغل عليّ
+    heTranslit: אִשֻּׁע'וֹל עַלַיּ
+  gapIndex: 1
+  options:
+  - معي
+  - إلي
+  - عليّ
+  - عندي
+  answer: 2
+- kind: tile_build
+  promptHe: המפתח אצלי.
+  answer:
+    ar: المفتاح معي.
+    heTranslit: אִלְמִפְתַאח מַעִי.
+  distractors:
+  - إلي.
+  - دفتر.
+  - باب
+- kind: tile_build
+  promptHe: המחברת שלך. לגבר {ar:إلك}, לאישה {ar:إلكِ}.
+  answer:
+    ar: الدفتر إلك. / الدفتر إلكِ.
+    heTranslit: אִדַּפְתַר אִלַכּ. / אִדַּפְתַר אִלִכּ.
+    byGender:
+      m:
+        ar: الدفتر إلك.
+        heTranslit: אִדַּפְתַר אִלַכּ.
+      f:
+        ar: الدفتر إلكِ.
+        heTranslit: אִדַּפְתַר אִלִכּ.
+  distractors:
+  - معي.
+  - عليّ.
+  - باب
+- kind: tile_build
+  promptHe: שאלו אם הג'וואל אצלם. לגבר {ar:معك}, לאישה {ar:معكِ}.
+  answer:
+    ar: الجوال معك؟ / الجوال معكِ؟
+    heTranslit: אִלְגַ'וַּאל מַעַכּ? / אִלְגַ'וַּאל מַעִכּ?
+    byGender:
+      m:
+        ar: الجوال معك؟
+        heTranslit: אִלְגַ'וַּאל מַעַכּ?
+      f:
+        ar: الجوال معكِ؟
+        heTranslit: אִלְגַ'וַּאל מַעִכּ?
+  distractors:
+  - إلي.
+  - باب
+  - تخت
+- kind: speak
+  promptHe: אמרו שהמפתח אצלכם עכשיו.
+  target:
+    ar: المفتاح معي.
+    heTranslit: אִלְמִפְתַאח מַעִי.
+- kind: listen_select
+  prompt: c.3alayy
+  options:
+  - שלי
+  - אצלי
+  - עליי
+  - יש לי
+  answer: 2

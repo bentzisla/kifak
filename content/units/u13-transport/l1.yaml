@@ -1,0 +1,129 @@
+id: u13.l1
+type: intro
+newItems:
+- w.baas
+- w.taksi
+- w.sayyaara
+- f.bil_X
+- f.keef_bawsal_la_X
+- c.biddi_arooh
+- c.biddi_aji
+reviewItems:
+- w.ween
+- w.mahatta
+- w.haifa
+- w.nasra
+- w.akka
+- w.bank
+- w.bayt
+- f.biddi_X
+- w.fi
+- w.hon
+- w.aah
+- w.dughri
+- w.yimeen
+- w.baadeen
+- w.keef
+exercises:
+- kind: intro_card
+  item: w.baas
+- kind: intro_card
+  item: w.taksi
+- kind: intro_card
+  item: w.sayyaara
+- kind: intro_card
+  item: f.bil_X
+- kind: intro_card
+  item: f.keef_bawsal_la_X
+- kind: intro_card
+  item: c.biddi_arooh
+- kind: intro_card
+  item: c.biddi_aji
+- kind: tip_card
+  titleHe: במה נוסעים
+  bodyHe: |-
+    {ar:باص} = אוטובוס. {ar:تكسي} = מונית. {ar:سيّارة} = מכונית.
+    - {ar:بالباص} = באוטובוס
+    - {ar:كيف بوصل لحيفا؟} = איך אני מגיע לחיפה?
+    - {ar:بدّي أروح} = אני רוצה ללכת
+    - {ar:بدّي أجي} = אני רוצה לבוא
+    {ar:رح أجي} מ-U11 נשאר "אני אבוא".
+  examples:
+  - ar: بالباص
+    heTranslit: בִּלְבַּאס
+  - ar: كيف بوصل لحيفا؟
+    heTranslit: כִּיף בַּוְצַל לַחֵיפַא?
+  - ar: بدّي أروح
+    heTranslit: בִּדִּי אַרוּח
+- kind: listen_select
+  prompt: w.baas
+  options:
+  - אוטובוס
+  - מונית
+  - מכונית
+  - תחנה
+  answer: 0
+- kind: listen_select
+  prompt: w.taksi
+  options:
+  - מכונית
+  - אוטובוס
+  - מונית
+  - בית
+  answer: 2
+- kind: listen_select
+  prompt: w.sayyaara
+  options:
+  - מונית
+  - תחנה
+  - אוטובוס
+  - מכונית
+  answer: 3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: باص
+      heTranslit: בַּאס
+    he: אוטובוס
+  - ar:
+      ar: تكسي
+      heTranslit: תַּכְּסִי
+    he: מונית
+  - ar:
+      ar: سيّارة
+      heTranslit: סַיַּארַה
+    he: מכונית
+  - ar:
+      ar: بالباص
+      heTranslit: בִּלְבַּאס
+    he: באוטובוס
+  - ar:
+      ar: بدّي أروح
+      heTranslit: בִּדִּי אַרוּח
+    he: אני רוצה ללכת
+- kind: translate_select
+  promptHe: איך אני {מגיע|מגיעה} לתחנה?
+  options:
+  - ar: بالباص.
+    heTranslit: בִּלְבַּאס.
+  - ar: كيف بوصل للمحطّة؟
+    heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
+  - ar: بدّي أجي.
+    heTranslit: בִּדִּי אַגִ'י.
+  - ar: بالسيّارة.
+    heTranslit: בִּסַּיַּארַה.
+  answer: 1
+- kind: tile_build
+  promptHe: אני רוצה לנסוע באוטובוס.
+  answer:
+    ar: بدّي أروح بالباص.
+    heTranslit: בִּדִּי אַרוּח בִּלְבַּאס.
+  distractors:
+  - تكسي
+  - أجي
+  - سيّارة
+- kind: speak
+  promptHe: שאלו איך מגיעים לתחנה.
+  target:
+    ar: كيف بوصل للمحطّة؟
+    heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?

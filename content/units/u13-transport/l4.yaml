@@ -1,0 +1,131 @@
+id: u13.l4
+type: frame
+newItems:
+- c.brooh
+- c.biji
+- c.btrooh
+- w.mit2akhkher
+- w.sharq
+- w.dawwar
+- c.yalla_nrooh
+reviewItems:
+- c.kull_yom
+- c.rah_aji
+- w.bukra
+- w.hallaq
+- w.bas
+- w.sa3a
+- w.tnteen
+- w.wahde
+- w.elyom
+- w.raayeh
+- w.gharb
+- w.hiyye
+- w.baas
+exercises:
+- kind: intro_card
+  item: c.brooh
+- kind: intro_card
+  item: c.biji
+- kind: intro_card
+  item: c.btrooh
+- kind: intro_card
+  item: w.mit2akhkher
+- kind: intro_card
+  item: w.sharq
+- kind: intro_card
+  item: w.dawwar
+- kind: intro_card
+  item: c.yalla_nrooh
+- kind: tip_card
+  titleHe: עכשיו או כל יום
+  bodyHe: |-
+    {ar:رايح} = עכשיו, בדרך.
+    {ar:بروح} = הולך בדרך כלל.
+    - {ar:كلّ يوم بروح} = כל יום אני הולך
+    - {ar:بدّي أروح} = אני רוצה ללכת
+    - {ar:يلّا نروح} = יאללה נלך
+    לא אומרים כאן {ar:راح} (עבר) ולא {ar:رح أروح}.
+    {ar:متأخّر} = מאחר.
+  examples:
+  - ar: كلّ يوم بروح
+    heTranslit: כֻּלּ יוֹם בְּרוּח
+  - ar: يلّا نروح
+    heTranslit: יַלַּא נְרוּח
+  - ar: متأخّر
+    heTranslit: מִתְאַחַּ'ר
+- kind: fill_gap
+  sentence:
+    ar: كريم رايح على حيفا
+    heTranslit: כַּרִים רַאיֵח עַלַא חֵיפַא
+  gapIndex: 1
+  options:
+  - رايحة
+  - رايح
+  - بروح
+  answer: 1
+  explainHe: כרים גבר, לכן {ar:رايح}.
+- kind: fill_gap
+  sentence:
+    ar: سميرة رايحة على الناصرة
+    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה
+  gapIndex: 1
+  options:
+  - رايح
+  - بروح
+  - رايحة
+  answer: 2
+  explainHe: סמירה אישה, לכן {ar:رايحة}.
+- kind: fill_gap
+  sentence:
+    ar: كريم بروح كلّ يوم
+    heTranslit: כַּרִים בְּרוּח כֻּלּ יוֹם
+  gapIndex: 1
+  options:
+  - رايح
+  - رايحة
+  - بروح
+  answer: 2
+  explainHe: "{ar:كلّ يوم} = הרגל, לכן {ar:بروح}. {ar:رايح} זה עכשיו."
+- kind: tile_build
+  promptHe: "אמרו: יאללה נלך."
+  answer:
+    ar: يلّا نروح.
+    heTranslit: יַלַּא נְרוּח.
+  distractors:
+  - باص
+  - رايح
+  - هون
+- kind: tile_build
+  promptHe: "אמרו: היא נוסעת באוטובוס כל יום."
+  answer:
+    ar: هي بتروح بالباص كلّ يوم.
+    heTranslit: הִיֶّה בִּתְרוּח בִּלְבַּאס כֻּלּ יוֹם.
+  distractors:
+  - جاي
+  - تكسي
+  - قدّام
+- kind: speak
+  promptHe: אמרו שסמירה מאחרת.
+  target:
+    ar: سميرة متأخّرة.
+    heTranslit: סַמִירַה מִתְאַחַּ'רַה.
+- kind: translate_select
+  promptHe: מזרח
+  options:
+  - ar: شرق
+    heTranslit: שַרְא
+  - ar: غرب
+    heTranslit: ע'ַרְבּ
+  - ar: دوّار
+    heTranslit: דֻוַּאר
+  - ar: قدّام
+    heTranslit: אֻדַּאם
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: حيفا غرب الناصرة. الناصرة شرق حيفا. عكّا شمال حيفا.
+    heTranslit: חֵיפַא ע'ַרְבּ אִנַּאצְרַה. אִנַּאצְרַה שַרְא חֵיפַא. עַכַּא שְמַאל חֵיפַא.
+  answers:
+  - حيفا غرب الناصرة. الناصرة شرق حيفا. عكّا شمال حيفا.
+  explainHe: במשפט {ar:عكّا شمال حيفا} המילה {ar:شمال} היא צפון. בפנייה, כמו ב-U05, היא שמאל.

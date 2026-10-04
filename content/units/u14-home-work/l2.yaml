@@ -1,0 +1,132 @@
+id: u14.l2
+type: frame
+newItems:
+- w.miftaah
+- w.shubbak
+- w.takht
+- w.khazane
+- w.daftar
+- c.sakker
+- c.iftah
+reviewItems:
+- w.tawle
+- w.kursi
+- c.law_samaht
+- w.sukkar
+- w.matbakh
+- w.bab
+- w.fi
+- w.ween
+exercises:
+- kind: intro_card
+  item: w.miftaah
+- kind: intro_card
+  item: w.shubbak
+- kind: intro_card
+  item: w.takht
+- kind: intro_card
+  item: w.khazane
+- kind: intro_card
+  item: w.daftar
+- kind: intro_card
+  item: c.sakker
+- kind: intro_card
+  item: c.iftah
+- kind: tip_card
+  titleHe: מפתח, וסוגרים
+  bodyHe: |-
+    {ar:مفتاح} = מפתח. {ar:شباك} = חלון. {ar:تخت} = מיטה.
+    {ar:خزانة} = ארון. {ar:دفتر} = מחברת.
+    {ar:سكّر الباب} = סגור את הדלת. {ar:افتح} = פתח.
+    הסוכר מ-U03 נשמע אחרת: סֻכַּר.
+    כאן {ar:سكّر} הוא סגור.
+  examples:
+  - ar: مفتاح
+    heTranslit: מִפְתַאח
+  - ar: خزانة
+    heTranslit: ח'ַזַאנֶה
+  - ar: سكّر / سكّري
+    heTranslit: סַכֵּר / סַכְּרִי
+- kind: tile_build
+  promptHe: סגרו את הדלת. לגבר {ar:سكّر}, לאישה {ar:سكّري}.
+  answer: &a1
+    ar: سكّر الباب. / سكّري الباب.
+    heTranslit: סַכֵּר אִלְבַּאבּ. / סַכְּרִי אִלְבַּאבּ.
+    byGender:
+      m:
+        ar: سكّر الباب.
+        heTranslit: סַכֵּר אִלְבַּאבּ.
+      f:
+        ar: سكّري الباب.
+        heTranslit: סַכְּרִי אִלְבַּאבּ.
+  distractors:
+  - شباك
+  - دفتر
+  - تخت
+- kind: tile_build
+  promptHe: פתחו את החלון. לגבר {ar:افتح}, לאישה {ar:افتحي}.
+  answer: &a2
+    ar: افتح الشباك. / افتحي الشباك.
+    heTranslit: אִפְתַּח אִשֻּׁבַּאכּ. / אִפְתַּחִי אִשֻּׁבַּאכּ.
+    byGender:
+      m:
+        ar: افتح الشباك.
+        heTranslit: אִפְתַּח אִשֻּׁבַּאכּ.
+      f:
+        ar: افتحي الشباك.
+        heTranslit: אִפְתַּחִי אִשֻּׁבַּאכּ.
+  distractors:
+  - باب
+  - دفتر
+  - خزانة
+- kind: tile_build
+  promptHe: המפתח בארון.
+  answer:
+    ar: المفتاح في الخزانة.
+    heTranslit: אִלְמִפְתַאח פִי אִלְחַ'זַאנֶה.
+  distractors:
+  - شباك
+  - تخت
+  - باب
+- kind: fill_gap
+  explainHe: "פונים לגבר: {ar:سكّر}. לאישה: {ar:سكّري}. זה סגור, לא הסוכר."
+  sentence:
+    ar: سكّر الباب.
+    heTranslit: סַכֵּר אִלְבַּאבּ.
+  gapIndex: 0
+  options:
+  - سكّر
+  - افتح
+  - شباك
+  - دفتر
+  answer: 0
+- kind: speak
+  promptHe: שאלו איפה המפתח.
+  target:
+    ar: وين المفتاح؟
+    heTranslit: וֵין אִלְמִפְתַאח?
+- kind: type_translit
+  prompt:
+    ar: دفتر
+    heTranslit: דַפְתַר
+  answers:
+  - דפתר
+  - דַפְתַר
+- kind: what_would_you_say
+  situationHe: אתם אחרונים שיוצאים. בקשו לסגור את הדלת. לגבר {ar:سكّر}, לאישה {ar:سكّري}.
+  options:
+  - *a1
+  - *a2
+  - ar: وين المفتاح؟
+    heTranslit: וֵין אִלְמִפְתַאח?
+  - ar: المفتاح في الخزانة.
+    heTranslit: אִלְמִפְתַאח פִי אִלְחַ'זַאנֶה.
+  answer: 0
+- kind: listen_select
+  prompt: w.shubbak
+  options:
+  - מיטה
+  - דלת
+  - חלון
+  - מפתח
+  answer: 2

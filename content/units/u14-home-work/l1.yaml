@@ -1,0 +1,118 @@
+id: u14.l1
+type: intro
+newItems:
+- w.matbakh
+- w.ghurfe
+- w.nom
+- w.salon
+- w.maktab
+- w.madrase
+- w.bab
+reviewItems:
+- w.ween
+- f.ween_X
+- w.bayt
+- w.fi
+- w.hon
+exercises:
+- kind: intro_card
+  item: w.matbakh
+- kind: intro_card
+  item: w.ghurfe
+- kind: intro_card
+  item: w.nom
+- kind: intro_card
+  item: w.salon
+- kind: intro_card
+  item: w.maktab
+- kind: intro_card
+  item: w.madrase
+- kind: intro_card
+  item: w.bab
+- kind: tip_card
+  titleHe: משרד, לא מכתב
+  bodyHe: |-
+    {ar:مطبخ} = מטבח. {ar:غرفة} = חדר. {ar:صالون} = סלון.
+    {ar:مكتب} = משרד, וגם שולחן כתיבה.
+    זה לא מכתב.
+    {ar:مدرسة} = בית ספר. לא מדרשה.
+    {ar:باب} = דלת. {ar:غرفة النوم} = חדר שינה.
+  examples:
+  - ar: مكتب
+    heTranslit: מַכְתַבּ
+  - ar: مدرسة
+    heTranslit: מַדְרַסֶה
+  - ar: غرفة النوم
+    heTranslit: ע'ֻרְפִת אִנּוֹם
+- kind: listen_select
+  prompt: w.matbakh
+  options:
+  - חדר
+  - סלון
+  - מטבח
+  - דלת
+  answer: 2
+- kind: listen_select
+  prompt: w.maktab
+  options:
+  - משרד
+  - מכתב
+  - בית ספר
+  - מטבח
+  answer: 0
+- kind: listen_select
+  prompt: w.nom
+  options:
+  - חדר
+  - מיטה
+  - סלון
+  - שינה
+  answer: 3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: غرفة
+      heTranslit: ע'ֻרְפֶה
+    he: חדר
+  - ar:
+      ar: صالون
+      heTranslit: סַאלוֹן
+    he: סלון
+  - ar:
+      ar: باب
+      heTranslit: בַּאבּ
+    he: דלת
+  - ar:
+      ar: مدرسة
+      heTranslit: מַדְרַסֶה
+    he: בית ספר
+  - ar:
+      ar: مكتب
+      heTranslit: מַכְתַבּ
+    he: משרד
+- kind: translate_select
+  promptHe: חדר
+  options:
+  - ar: صالون
+    heTranslit: סַאלוֹן
+  - ar: غرفة
+    heTranslit: ע'ֻרְפֶה
+  - ar: باب
+    heTranslit: בַּאבּ
+  - ar: مطبخ
+    heTranslit: מַטְבַּח'
+  answer: 1
+- kind: tile_build
+  promptHe: איפה המטבח?
+  answer:
+    ar: وين المطبخ؟
+    heTranslit: וֵין אִלְמַטְבַּח'?
+  distractors:
+  - غرفة
+  - صالون
+  - باب
+- kind: speak
+  promptHe: "אמרו בקול: איפה בית הספר?"
+  target:
+    ar: وين المدرسة؟
+    heTranslit: וֵין אִלְמַדְרַסֶה?

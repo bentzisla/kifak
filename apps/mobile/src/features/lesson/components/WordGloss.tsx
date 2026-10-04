@@ -87,6 +87,62 @@ export function GlossWord({
   );
 }
 
+/** Hebrew sentence split into tappable words, keeping the spaces between them. */
+export function hebrewGlossParts(text: string): { token: string; display: string }[] {
+  const out: { token: string; display: string }[] = [];
+  for (const bit of text.split(/(\s+)/)) {
+    if (!bit) continue;
+    if (/^\s+$/.test(bit)) {
+      out.push({ token: '', display: bit });
+      continue;
+    }
+    const token = bit.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+    out.push({ token, display: bit });
+  }
+  return out;
+}
+
+/** A Hebrew sentence. Known words open the Arabic; anything unresolved stays plain text. Rich `{ar:}` / `{b:}` copy stays as-is. */
+export function GlossableHebrew({
+  text,
+  variant = 'heBody',
+  style,
+  accessibilityRole,
+}: {
+  text: string;
+  variant?: keyof typeof type;
+  style?: StyleProp<TextStyle>;
+  accessibilityRole?: 'header';
+}) {
+  const { theme } = useTheme();
+  if (text.includes('{')) {
+    return (
+      <AppText variant={variant} style={style} accessibilityRole={accessibilityRole}>
+        {text}
+      </AppText>
+    );
+  }
+  const base = type[variant];
+  const textStyle: TextStyle = {
+    fontFamily: base.fontFamily,
+    fontSize: base.fontSize,
+    lineHeight: base.lineHeight,
+    color: theme.colors.text,
+    writingDirection: 'rtl',
+  };
+  return (
+    <Text style={[textStyle, style]} accessibilityLanguage="he" accessibilityRole={accessibilityRole}>
+      {hebrewGlossParts(text).map((p, i) =>
+        p.token ? (
+          <GlossWord key={`${p.token}-${i}`} token={p.token} display={p.display} style={textStyle} />
+        ) : (
+          p.display
+        ),
+      )}
+    </Text>
+  );
+}
+
 /** A sentence the learner is reading, one tappable word at a time. */
 export function GlossableArabic({
   text,

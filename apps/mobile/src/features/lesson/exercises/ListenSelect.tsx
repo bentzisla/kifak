@@ -2,7 +2,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { lexicon } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, space } from '@/ui';
+import { space } from '@/ui';
+
+import { GlossableHebrew } from '../components/WordGloss';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
@@ -27,7 +29,7 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
       <ChoiceList
         items={exercise.options.map((o, i) => ({
           key: String(i),
-          node: <AppText variant="heBody">{o}</AppText>,
+          node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} />,
         }))}
         disabled={disabled}
         correctIndex={result ? exercise.answer : undefined}
@@ -44,7 +46,7 @@ export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, dis
       <Prompt>מה זה אומר?</Prompt>
       <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable />
       <ChoiceList
-        items={exercise.options.map((o, i) => ({ key: String(i), node: <AppText variant="heBody">{o}</AppText> }))}
+        items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} /> }))}
         disabled={disabled}
         correctIndex={result ? exercise.answer : undefined}
         onChange={(index) => onAnswerChange({ kind: 'choice', index })}

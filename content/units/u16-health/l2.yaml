@@ -1,0 +1,128 @@
+id: u16.l2
+type: frame
+newItems:
+- w.halq
+- w.udn
+- c.shu_maalak
+- c.booja3ni
+- c.btuuja3ni
+- f.booja3ni_X
+- c.ma_booja3ni
+reviewItems:
+- g.poss_suffix
+- w.raas
+- w.iid
+- w.ijr
+- w.dahr
+exercises:
+- kind: intro_card
+  item: w.halq
+- kind: intro_card
+  item: w.udn
+  explainHe: הכתיב הנדרש {ar:دان}. {ar:إدن} וריאנט, בלי תעתיק כאן.
+- kind: intro_card
+  item: c.shu_maalak
+- kind: intro_card
+  item: c.booja3ni
+- kind: intro_card
+  item: c.btuuja3ni
+- kind: intro_card
+  item: f.booja3ni_X
+- kind: intro_card
+  item: c.ma_booja3ni
+- kind: tip_card
+  titleHe: האיבר כואב
+  bodyHe: |-
+    {ar:شو مالك؟} = מה יש לך?
+    {ar:راسي بوجعني} = הראש כואב לי.
+    {ar:إيدي بتوجعني} = היד כואבת לי.
+    הסיומת נשארת. אני לא משנה אותה.
+    {ar:دان} = אוזן. {ar:حلق} = גרון.
+    {ar:ما بوجعني} = לא כואב לי.
+    גם נשמע {ar:إدن}. הכתיב הנדרש {ar:دان}.
+  examples:
+  - ar: شو مالك؟ / شو مالكِ؟
+    heTranslit: שוּ מַאלַכּ? / שוּ מַאלִכּ?
+    byGender:
+      m:
+        ar: شو مالك؟
+        heTranslit: שוּ מַאלַכּ?
+      f:
+        ar: شو مالكِ؟
+        heTranslit: שוּ מַאלִכּ?
+  - ar: راسي بوجعني
+    heTranslit: רַאסִי בּוֹגַ'עְנִי
+  - ar: إيدي بتوجعني
+    heTranslit: אִידִי בְּתוּגַ'עְנִי
+- kind: tile_build
+  promptHe: הראש כואב לי
+  answer:
+    ar: راسي بوجعني
+    heTranslit: רַאסִי בּוֹגַ'עְנִי
+  distractors:
+  - بتوجعني
+  - إيد
+  - دان
+  explainHe: "ראש זכר, אז {ar:بوجعني}. יד נקבה: {ar:بتوجعني}."
+- kind: tile_build
+  promptHe: היד כואבת לי
+  answer:
+    ar: إيدي بتوجعني
+    heTranslit: אִידִי בְּתוּגַ'עְנִי
+  distractors:
+  - بوجعني
+  - راس
+  - حلق
+- kind: tile_build
+  promptHe: האוזן לא כואבת לי
+  answer:
+    ar: داني ما بتوجعني
+    heTranslit: דַאנִי מַא בְּתוּגַ'עְנִי
+  distractors:
+  - بوجعني
+  - راس
+  - حلق
+- kind: fill_gap
+  sentence:
+    ar: إيدي بتوجعني
+    heTranslit: אִידִי בְּתוּגַ'עְנִי
+  gapIndex: 1
+  options:
+  - بوجعني
+  - بتوجعني
+  - هاد
+  answer: 1
+  explainHe: "יד נקבה: {ar:بتوجعني}. ראש זכר: {ar:بوجعني}."
+- kind: speak
+  promptHe: אמרו שהראש כואב לכם.
+  target:
+    ar: راسي بوجعني
+    heTranslit: רַאסִי בּוֹגַ'עְנִי
+- kind: type_translit
+  prompt:
+    ar: شو مالك؟
+    heTranslit: שוּ מַאלַכּ?
+  answers:
+  - שוּ מַאלַכּ
+  - שו מאלכ
+- kind: what_would_you_say
+  situationHe: חבר (גבר) שקט. שאלו אותו מה יש לו.
+  options:
+  - ar: شو مالك؟
+    heTranslit: שוּ מַאלַכּ?
+  - ar: شو مالكِ؟
+    heTranslit: שוּ מַאלִכּ?
+  - ar: راسي بوجعني
+    heTranslit: רַאסִי בּוֹגַ'עְנִי
+  - ar: هاد راس
+    heTranslit: הַאד רַאס
+  answer: 0
+  explainHe: לגבר {ar:شو مالك؟}. לאישה {ar:شو مالكِ؟}.
+- kind: listen_select
+  prompt: w.halq
+  options:
+  - אוזן
+  - יד
+  - גרון
+  - ראש
+  answer: 2

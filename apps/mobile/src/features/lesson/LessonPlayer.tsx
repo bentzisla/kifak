@@ -3,6 +3,7 @@ import { lessonOrder } from '@app/content-schema';
 import {
   advance,
   glossConcealFor,
+  lookupHebrewGloss,
   heG,
   introducedIdsAt,
   lookupWordGloss,
@@ -102,7 +103,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     [cur, gender],
   );
   const lookupGloss = useCallback(
-    (token: string) => lookupWordGloss({ token, lexicon, introducedIds, gender, conceal }),
+    (token: string) =>
+      lookupWordGloss({ token, lexicon, introducedIds, gender, conceal }) ??
+      lookupHebrewGloss({ token, lexicon, introducedIds, gender, conceal }),
     [introducedIds, gender, conceal],
   );
   const [hint, setHint] = useState<{ token: string; gloss: WordGloss } | null>(null);

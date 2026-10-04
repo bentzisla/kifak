@@ -1,0 +1,515 @@
+items:
+- id: w.matbakh
+  kind: word
+  text:
+    ar: مطبخ
+    heTranslit: מַטְבַּח'
+  he:
+  - מטבח
+  pos: noun
+  audio: []
+  introducedIn: u14.l1
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.ghurfe
+  kind: word
+  text:
+    ar: غرفة
+    heTranslit: ע'ֻרְפֶה
+  he:
+  - חדר
+  pos: noun
+  hearAlso:
+  - ar: أوضة
+    heTranslit: אוֹצַ'ה
+    region: חלק מהדוברים; התשובה הנדרשת غرفة
+  audio: []
+  introducedIn: u14.l1
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.nom
+  kind: word
+  text:
+    ar: نوم
+    heTranslit: נוֹם
+  he:
+  - שינה
+  pos: noun
+  audio: []
+  introducedIn: u14.l1
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.salon
+  kind: word
+  text:
+    ar: صالون
+    heTranslit: סַאלוֹן
+  he:
+  - סלון
+  pos: noun
+  msaContrast:
+    ar: غرفة الجلوس
+    note: שם הסלון בטקסט כתוב; בדיבור صالون
+  hearAlso:
+  - ar: قعدة
+    heTranslit: אַעְדַה
+    region: כפר; לא אותו חדר כמו صالون. דיוואן לא נוסף
+  audio: []
+  introducedIn: u14.l1
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.maktab
+  kind: word
+  text:
+    ar: مكتب
+    heTranslit: מַכְתַבּ
+  he:
+  - משרד
+  - שולחן כתיבה
+  pos: noun
+  audio: []
+  introducedIn: u14.l1
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.madrase
+  kind: word
+  text:
+    ar: مدرسة
+    heTranslit: מַדְרַסֶה
+  he:
+  - בית ספר
+  pos: noun
+  audio: []
+  introducedIn: u14.l1
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.bab
+  kind: word
+  text:
+    ar: باب
+    heTranslit: בַּאבּ
+  he:
+  - דלת
+  pos: noun
+  audio: []
+  introducedIn: u14.l1
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.miftaah
+  kind: word
+  text:
+    ar: مفتاح
+    heTranslit: מִפְתַאח
+  he:
+  - מפתח
+  pos: noun
+  audio: []
+  introducedIn: u14.l2
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.shubbak
+  kind: word
+  text:
+    ar: شباك
+    heTranslit: שֻׁבַּאכּ
+  he:
+  - חלון
+  pos: noun
+  audio: []
+  introducedIn: u14.l2
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.takht
+  kind: word
+  text:
+    ar: تخت
+    heTranslit: תַחְ'תּ
+  he:
+  - מיטה
+  pos: noun
+  hearAlso:
+  - ar: سرير
+    heTranslit: סִרִיר
+    region: מיטה; התשובה הנדרשת تخت
+  audio: []
+  introducedIn: u14.l2
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.khazane
+  kind: word
+  text:
+    ar: خزانة
+    heTranslit: ח'ַזַאנֶה
+  he:
+  - ארון
+  pos: noun
+  hearAlso:
+  - ar: دولاب
+    heTranslit: דֻלַאבּ
+    region: "בארץ גם גלגל; התשובה הנדרשת خزانة, והיא נקבה: فيها"
+  audio: []
+  introducedIn: u14.l2
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.daftar
+  kind: word
+  text:
+    ar: دفتر
+    heTranslit: דַפְתַר
+  he:
+  - מחברת
+  pos: noun
+  audio: []
+  introducedIn: u14.l2
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.sakker
+  kind: chunk
+  text:
+    ar: سكّر / سكّري
+    heTranslit: סַכֵּר / סַכְּרִי
+    byGender:
+      m:
+        ar: سكّر
+        heTranslit: סַכֵּר
+      f:
+        ar: سكّري
+        heTranslit: סַכְּרִי
+  he:
+  - סגור
+  - סגרי
+  pos: verb
+  msaContrast:
+    ar: أغلق
+    note: ציווי מספר הלימוד; אומרים سكّر
+  audio: []
+  introducedIn: u14.l2
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.iftah
+  kind: chunk
+  text:
+    ar: افتح / افتحي
+    heTranslit: אִפְתַּח / אִפְתַּחִי
+    byGender:
+      m:
+        ar: افتح
+        heTranslit: אִפְתַּח
+      f:
+        ar: افتحي
+        heTranslit: אִפְתַּחִי
+  he:
+  - פתח
+  - פתחי
+  pos: verb
+  audio: []
+  introducedIn: u14.l2
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.ma3i
+  kind: chunk
+  text:
+    ar: معي
+    heTranslit: מַעִי
+  he:
+  - איתי
+  - אצלי (עכשיו)
+  pos: phrase
+  msaContrast:
+    ar: لديّ
+    note: יש לי הספרותי נשאר عندي; معي הוא אצלי עכשיו
+  audio: []
+  introducedIn: u14.l3
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.ma3ak
+  kind: chunk
+  text:
+    ar: معك / معكِ
+    heTranslit: מַעַכּ / מַעִכּ
+    byGender:
+      m:
+        ar: معك
+        heTranslit: מַעַכּ
+      f:
+        ar: معكِ
+        heTranslit: מַעִכּ
+  he:
+  - איתך
+  pos: phrase
+  audio: []
+  introducedIn: u14.l3
+  tags:
+  - u14
+  reviewStatus: draft
+- id: f.X_ma3i
+  kind: frame
+  text:
+    ar: ___ معي / معك / معكِ
+    heTranslit: ___ מַעִי / מַעַכּ / מַעִכּ
+    byGender:
+      m:
+        ar: ___ معي / معك
+        heTranslit: ___ מַעִי / מַעַכּ
+      f:
+        ar: ___ معي / معكِ
+        heTranslit: ___ מַעִי / מַעִכּ
+  he:
+  - ___ אצלי
+  - ___ אצלך
+  pos: phrase
+  audio: []
+  introducedIn: u14.l3
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.ili
+  kind: chunk
+  text:
+    ar: إلي
+    heTranslit: אִלִי
+  he:
+  - שלי
+  - לי
+  pos: phrase
+  hearAlso:
+  - ar: لي
+    heTranslit: לִי
+    region: לי; התשובה הנדרשת إلي בלי שדה
+  - ar: إليّ
+    heTranslit: אִלִּיּ
+    region: עם שדה, קרוב ל-اللي; לא מלמדים כשלי
+  audio: []
+  introducedIn: u14.l3
+  tags:
+  - u14
+  reviewStatus: draft
+- id: f.X_ili
+  kind: frame
+  text:
+    ar: ___ إلي / إلك / إلكِ
+    heTranslit: ___ אִלִי / אִלַכּ / אִלִכּ
+    byGender:
+      m:
+        ar: ___ إلي / إلك
+        heTranslit: ___ אִלִי / אִלַכּ
+      f:
+        ar: ___ إلي / إلكِ
+        heTranslit: ___ אִלִי / אִלִכּ
+  he:
+  - ___ שלי
+  - ___ שלך
+  pos: phrase
+  audio: []
+  introducedIn: u14.l3
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.3alayy
+  kind: chunk
+  text:
+    ar: عليّ
+    heTranslit: עַלַיּ
+  he:
+  - עליי
+  pos: phrase
+  audio: []
+  introducedIn: u14.l3
+  tags:
+  - u14
+  reviewStatus: draft
+- id: g.prep_pronoun
+  kind: grammar
+  text:
+    ar: معي · معك/معكِ · معو · معها · معنا · إلي · إلك/إلكِ · إلو · إلها · إلنا · عليّ · عليك/عليكِ · عليه · عليها · علينا · فيها · فيه
+    heTranslit: מַעִי · מַעַכּ/מַעִכּ · מַעֹו · מַעְהַא · מַעְנַא · אִלִי · אִלַכּ/אִלִכּ · אִלֹו · אִלְהַא · אִלְנַא · עַלַיּ · עַלַיכּ/עַלַיְכִּ · עַלֵיה · עַלֵיהַא · עַלֵינַא · פִיהַא · פִיה
+  he:
+  - מילת יחס + כינוי
+  hearAlso:
+  - ar: معاه
+    heTranslit: מַעַאָה
+    region: איתו; התשובה הנדרשת معو
+  - ar: إله
+    heTranslit: אִלֹהּ
+    region: שלו אצל חלק מהדוברים; התשובה הנדרשת إلو
+  audio: []
+  introducedIn: u14.l3
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.illi
+  kind: chunk
+  text:
+    ar: اللي
+    heTranslit: אִלִּי
+  he:
+  - ש־
+  - אשר
+  pos: phrase
+  msaContrast:
+    ar: الذي / التي
+    note: הצ׳אנק המדובר הוא اللي
+  audio: []
+  introducedIn: u14.l4
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.biddi_arawweh
+  kind: chunk
+  text:
+    ar: بدّي أروّح
+    heTranslit: בִּדִּי אַרַוֵּח
+  he:
+  - אני רוצה ללכת הביתה
+  pos: phrase
+  msaContrast:
+    ar: أريد أن أعود
+    note: אני רוצה ללכת הביתה; לא אני הולך הביתה, ולא سوف
+  hearAlso:
+  - ar: أروح على البيت
+    heTranslit: אַרוּח עַלַא אִלְבֵּית
+    region: בלי בניין שני; התשובה הנדרשת بدّي أروّح
+  audio: []
+  introducedIn: u14.l4
+  tags:
+  - u14
+  reviewStatus: draft
+- id: f.biddi_arawweh_X
+  kind: frame
+  text:
+    ar: بدّي أروّح ___
+    heTranslit: בִּדִּי אַרַוֵּח ___
+  he:
+  - אני רוצה ללכת הביתה ___
+  pos: phrase
+  audio: []
+  introducedIn: u14.l4
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.ijtimaa3
+  kind: word
+  text:
+    ar: اجتماع
+    heTranslit: אִגְ'תִמַאע
+  he:
+  - ישיבה
+  - פגישת עבודה
+  pos: noun
+  audio: []
+  introducedIn: u14.l4
+  tags:
+  - u14
+  reviewStatus: draft
+- id: f.endi_ijtimaa3_X
+  kind: frame
+  text:
+    ar: عندي اجتماع ___
+    heTranslit: עִנְדִי אִגְ'תִמַאע ___
+  he:
+  - יש לי ישיבה ___
+  pos: phrase
+  audio: []
+  introducedIn: u14.l4
+  tags:
+  - u14
+  reviewStatus: draft
+- id: g.idafa_ta
+  kind: grammar
+  text:
+    ar: غرفة النوم · مدرسة جودي · ساعة الاجتماع · سيارة كريم
+    heTranslit: ע'ֻרְפִת אִנּוֹם · מַדְרַסִת ג'וּדִי · סַאעִת אִלְאִגְ'תִמַאע · סַיַּארִת כַּרִים
+  he:
+  - "סמיכות: ة נהיית ת"
+  audio: []
+  introducedIn: u14.l4
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.risale
+  kind: word
+  text:
+    ar: رسالة
+    heTranslit: רִסַאלֶה
+  he:
+  - מכתב
+  pos: noun
+  audio: []
+  introducedIn: u14.l4
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.istiraha
+  kind: word
+  text:
+    ar: استراحة
+    heTranslit: אִסְתִרַאחַה
+  he:
+  - הפסקה
+  pos: noun
+  hearAlso:
+  - ar: بريك
+    heTranslit: בְּרֵיק
+    region: הפסקה שאולה; התשובה הנדרשת استراحة
+  audio: []
+  introducedIn: u14.l5
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.fiha
+  kind: chunk
+  text:
+    ar: فيها / فيه
+    heTranslit: פִיהַא / פִיה
+  he:
+  - בתוכה
+  - בתוכו
+  pos: phrase
+  audio: []
+  introducedIn: u14.l5
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.3aleeh
+  kind: chunk
+  text:
+    ar: عليه / عليها
+    heTranslit: עַלֵיה / עַלֵיהַא
+  he:
+  - עליו
+  - עליה
+  pos: phrase
+  audio: []
+  introducedIn: u14.l5
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.ilo
+  kind: chunk
+  text:
+    ar: إلو / إلها
+    heTranslit: אִלֹו / אִלְהַא
+  he:
+  - שלו
+  - שלה
+  pos: phrase
+  audio: []
+  introducedIn: u14.l5
+  tags:
+  - u14
+  reviewStatus: draft

@@ -1,0 +1,124 @@
+id: u15.l2
+type: frame
+newItems:
+- c.shu_numratak
+- c.bahkiik_baadeen
+- f.bahkiik_X
+- c.btisma3ni
+- w.mashghool
+- c.khatt_mashghool
+- c.ma_fi_shabake
+reviewItems:
+- w.baadeen
+- w.hallaq
+- w.ijtimaa3
+- w.sa3a
+- w.khamse
+- f.bahki_X
+- c.ma_fi
+- w.shu
+- w.fi
+exercises:
+- kind: intro_card
+  item: c.shu_numratak
+- kind: intro_card
+  item: c.bahkiik_baadeen
+- kind: intro_card
+  item: f.bahkiik_X
+- kind: intro_card
+  item: c.btisma3ni
+- kind: intro_card
+  item: w.mashghool
+- kind: intro_card
+  item: c.khatt_mashghool
+- kind: intro_card
+  item: c.ma_fi_shabake
+- kind: tip_card
+  titleHe: אחר כך, בלי {ar:رح}
+  bodyHe: |-
+    {ar:بحكيك بعدين} = אדבר איתך אחר כך.
+    זה הווה. לא עתיד עם {ar:رح}.
+    {ar:بتسمعني؟} = אתה שומע אותי?
+    {ar:الخطّ مشغول} = הקו תפוס.
+    {ar:ما في شبكة} = אין קליטה.
+    {ar:شو نمرتك؟} = מה המספר שלך?
+  examples:
+  - ar: بحكيك بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
+  - ar: ما في شبكة.
+    heTranslit: מַא פִי שַׁבַּכֶּה.
+- kind: listen_select
+  prompt: c.ma_fi_shabake
+  options:
+  - הקו תפוס
+  - אין קו
+  - אין קליטה
+  - עסוק
+  answer: 2
+  explainHe: "{ar:ما في شبكة} = אין קליטה. {ar:ما في خطّ} = אין קו, לא אותה משמעות."
+- kind: tile_build
+  promptHe: "אמרו לכרים (גבר): אדבר איתך אחר כך."
+  answer:
+    ar: بحكيك بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
+  distractors:
+  - شبكة
+  - لحظة
+  - نمرة
+  explainHe: "לכרים (גבר): {ar:بحكيك بعدين}. {ar:بحكيلك} = אגיד לך, לא אדבר איתך."
+- kind: tile_build
+  promptHe: "אמרו: הקו תפוס."
+  answer:
+    ar: الخطّ مشغول.
+    heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
+  distractors:
+  - شبكة
+  - نمرة
+  - لحظة
+  explainHe: "הקו זכר: {ar:الخطّ مشغول}, גם כשאישה מדברת."
+- kind: tile_build
+  promptHe: "אמרו לכרים (גבר): אדבר איתך בחמש."
+  answer:
+    ar: بحكيك الساعة خمسة.
+    heTranslit: בַּחְכִּיכּ אִסַּאעַה ח'ַמְסֶה.
+  distractors:
+  - شبكة
+  - لحظة
+  - نمرة
+- kind: fill_gap
+  sentence:
+    ar: ما في شبكة
+    heTranslit: מַא פִי שַׁבַּכֶּה
+  gapIndex: 2
+  options:
+  - شبكة
+  - خطّ
+  - نمرة
+  - لحظة
+  answer: 0
+  explainHe: "{ar:ما في شبكة} = אין קליטה. {ar:ما في خطّ} = אין קו, וזו לא התשובה כאן."
+- kind: speak
+  promptHe: "אמרו לכרים (גבר): אדבר איתך אחר כך."
+  target:
+    ar: بحكيك بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
+- kind: type_translit
+  prompt:
+    ar: نمرة
+    heTranslit: נֻמְרַה
+  answers:
+  - נמרה
+  - נֻמְרַה
+- kind: what_would_you_say
+  situationHe: כרים (גבר) על הקו, והקליטה חלשה. שאלו אותו אם הוא שומע אתכם.
+  options:
+  - ar: بتسمعني؟
+    heTranslit: בְּתִסְמַעְנִי?
+  - ar: شو نمرتك؟
+    heTranslit: שוּ נֻמְרִתַכּ?
+  - ar: بحكيك بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
+  - ar: مين معي؟
+    heTranslit: מִין מַעִי?
+  answer: 0
+  explainHe: לכרים (גבר) השאלה היא {ar:بتسمعني؟}.

@@ -1,0 +1,150 @@
+id: u14.l4
+type: frame
+newItems:
+- c.illi
+- c.biddi_arawweh
+- f.biddi_arawweh_X
+- w.ijtimaa3
+- f.endi_ijtimaa3_X
+- g.idafa_ta
+- w.risale
+reviewItems:
+- c.biddi_arooh
+- w.hallaq
+- w.ba3d
+- w.baadeen
+- w.sa3a
+- w.khamse
+- w.bukra
+- w.issobh
+- w.elyom
+- w.ghada
+- w.haifa
+- w.3ala
+- w.maktab
+- w.takht
+- w.miftaah
+- w.kursi
+- w.tnteen
+- c.3alayy
+- w.shughol
+exercises:
+- kind: intro_card
+  item: c.illi
+- kind: intro_card
+  item: c.biddi_arawweh
+- kind: intro_card
+  item: f.biddi_arawweh_X
+- kind: intro_card
+  item: w.ijtimaa3
+- kind: intro_card
+  item: f.endi_ijtimaa3_X
+- kind: intro_card
+  item: g.idafa_ta
+- kind: intro_card
+  item: w.risale
+- kind: tip_card
+  titleHe: בסמיכות ה-ה נהיית ת
+  bodyHe: |-
+    {ar:ة} בסוף מילה נשמעת בלי ת.
+    בסמיכות היא נהיית ת, כמו שעה ואז שעת.
+    {ar:غرفة} לבד.
+    {ar:غرفة النوم} עם ת.
+    גם {ar:مدرسة جودي} ו-{ar:ساعة الاجتماع}.
+  examples:
+  - ar: غرفة النوم
+    heTranslit: ע'ֻרְפִת אִנּוֹם
+  - ar: مدرسة جودي
+    heTranslit: מַדְרַסִת ג'וּדִי
+  - ar: ساعة الاجتماع
+    heTranslit: סַאעִת אִלְאִגְ'תִמַאע
+- kind: tip_card
+  titleHe: הביתה, לא לחיפה
+  bodyHe: |-
+    {ar:بدّي أروّح} = אני רוצה ללכת הביתה.
+    {ar:بدّي أروح} מ-U13 = ללכת למקום.
+    {ar:عندي اجتماع} = יש לי ישיבה.
+    {ar:اللي} = ש־.
+    {ar:المفتاح اللي على التخت} = המפתח שעל המיטה.
+    {ar:رسالة} = מכתב. {ar:مكتب} = משרד.
+  examples:
+  - ar: بدّي أروّح هلّق.
+    heTranslit: בִּדִּי אַרַוֵּח הַלַּא.
+  - ar: المفتاح اللي على التخت.
+    heTranslit: אִלְמִפְתַאח אִלִּי עַלַא אִתַּחְ'תּ.
+- kind: fill_gap
+  explainHe: בסמיכות {ar:غرفة النوم} בלי ال על המילה הראשונה. ה-ة נשמעת ת.
+  sentence:
+    ar: غرفة النوم ورا المطبخ.
+    heTranslit: ע'ֻרְפִת אִנּוֹם וַרַא אִלְמַטְבַּח'.
+  gapIndex: 0
+  options:
+  - غرفة
+  - الغرفة
+  - مدرسة
+  - ساعة
+  answer: 0
+- kind: fill_gap
+  explainHe: "{ar:ساعة الاجتماع} נשמעת עם ת. לבד {ar:ساعة} בלי ת."
+  sentence:
+    ar: ساعة الاجتماع ثنتين.
+    heTranslit: סַאעִת אִלְאִגְ'תִמַאע תִנְתֵין.
+  gapIndex: 0
+  options:
+  - ساعة
+  - الساعة
+  - غرفة
+  - رسالة
+  answer: 0
+- kind: tile_build
+  promptHe: אני רוצה ללכת הביתה עכשיו.
+  answer:
+    ar: بدّي أروّح هلّق.
+    heTranslit: בִּדִּי אַרַוֵּח הַלַּא.
+  distractors:
+  - اجتماع
+  - مفتاح
+  - رسالة
+- kind: tile_build
+  promptHe: המפתח שעל המיטה.
+  answer:
+    ar: المفتاح اللي على التخت.
+    heTranslit: אִלְמִפְתַאח אִלִּי עַלַא אִתַּחְ'תּ.
+  distractors:
+  - كرسي
+  - باب
+  - دفتر
+- kind: tile_build
+  promptHe: אני רוצה ללכת הביתה. אני לא רוצה ללכת לחיפה.
+  answer:
+    ar: بدّي أروّح. مش بدّي أروح على حيفا.
+    heTranslit: בִּדִּי אַרַוֵּח. מִש בִּדִּי אַרוּח עַלַא חֵיפַא.
+  distractors:
+  - اجتماع
+  - مفتاح
+  - رسالة
+- kind: speak
+  promptHe: אמרו שאתם רוצים ללכת הביתה.
+  target:
+    ar: بدّي أروّح.
+    heTranslit: בִּדִּי אַרַוֵּח.
+- kind: what_would_you_say
+  situationHe: כרים במשרד. אמרו שיש לכם ישיבה בשתיים.
+  options:
+  - ar: بدّي أروّح هلّق.
+    heTranslit: בִּדִּי אַרַוֵּח הַלַּא.
+  - ar: عندي اجتماع الساعة ثنتين.
+    heTranslit: עִנְדִי אִגְ'תִמַאע אִסַּאעַה תִנְתֵין.
+  - ar: وين المفتاح؟
+    heTranslit: וֵין אִלְמִפְתַאח?
+  - ar: المفتاح معي.
+    heTranslit: אִלְמִפְתַאח מַעִי.
+  answer: 1
+- kind: listen_select
+  prompt: w.risale
+  options:
+  - משרד
+  - ישיבה
+  - מכתב
+  - מחברת
+  answer: 2

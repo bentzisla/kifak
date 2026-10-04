@@ -21,20 +21,14 @@ import { Avatar, SceneHeader, speakerTint, type CharacterLike } from './dialogue
 const TYPING_MS = 700;
 const RIGHT_FEEDBACK_MS = 900;
 const WRONG_FEEDBACK_MS = 2200;
-const AUDIO_START_CHECK_MS = 450;
-const AUDIO_HARD_CAP_MS = 10000;
-
-/** Minimum time a character line stays on screen: ~1.2 s + 60 ms per Arabic character, capped at 4 s. */
-export const readingDelayMs = (arabic: string) => Math.min(4000, 1200 + 60 * arabic.length);
 
 type Colors = ReturnType<typeof useTheme>['theme']['colors'];
 
 /**
- * dialogue: a two-person chat (learner + one character). Character turns sit at the start edge (right in RTL);
- * the learner's turns sit at the end. Every bubble is labelled with the speaker's name and avatar. A scene
- * header highlights who is speaking. Character lines type, play, then wait for audio + a reading delay, or
- * skip ahead on "הבא" / a tap (`dialogue-next`). Learner `userTask` lines wait for select / tiles / speak.
- * Each user line gets in-bubble ✓/✗; the whole dialogue is graded once at the end.
+ * dialogue: a chat. Each speaker has a name and avatar; successive characters sit on opposite sides so a
+ * story is not one person the whole way. Character lines type, then play, and stay until "הבא" (`dialogue-next`).
+ * Learner `userTask` lines wait for select / tiles / speak. Each user line gets in-bubble ✓/✗; the whole
+ * dialogue is graded once at the end.
  */
 export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disabled, skipSpeaking, onIntraProgress }: ExerciseProps<'dialogue'>) {
   const { theme } = useTheme();
@@ -43,14 +37,9 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
   const lines = exercise.lines;
   const [cur, setCur] = useState(0);
   const [phase, setPhase] = useState<'typing' | 'shown'>('typing');
-  const [minDone, setMinDone] = useState(false);
-  const [audioDone, setAudioDone] = useState(false);
   const [answers, setAnswers] = useState<SimpleAnswer[]>([]);
   const [results, setResults] = useState<Record<number, CheckResult | 'skipped'>>({});
   const reported = useRef(false);
-  const playingRef = useRef(playing);
-  playingRef.current = playing;
-  const audioStarted = useRef(false);
   const showNow = useRef<() => void>(() => undefined);
 
   const characterOf = (speaker: string) => course.characters.find((ch) => ch.id === speaker);
@@ -77,9 +66,6 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
   const currentSpeaker = isDone ? undefined : line?.speaker;
 
   useEffect(() => {
-    setMinDone(false);
-    setAudioDone(false);
-    audioStarted.current = false;
     if (!line || isTask) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
     let shown = false;
@@ -88,14 +74,6 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
       shown = true;
       setPhase('shown');
       if (line.speaker !== 'user') play(line.text, { speakerGender: speakerGenderOf(line.speaker) });
-      timers.push(setTimeout(() => setMinDone(true), readingDelayMs(resolveGender(line.text, gender).ar)));
-      timers.push(
-        setTimeout(() => {
-          if (playingRef.current) audioStarted.current = true;
-          else setAudioDone(true);
-        }, AUDIO_START_CHECK_MS),
-      );
-      timers.push(setTimeout(() => setAudioDone(true), AUDIO_HARD_CAP_MS));
     };
     showNow.current = show;
     if (isCharLine) {
@@ -106,21 +84,12 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur]);
 
-  useEffect(() => {
-    if (!playing && audioStarted.current) setAudioDone(true);
-  }, [playing]);
-
   const advance = () => setCur((x) => x + 1);
 
   useEffect(() => {
     const ratio = lines.length === 0 ? 1 : Math.min(1, (isDone ? lines.length : cur + 1) / lines.length);
     onIntraProgress?.(ratio);
   }, [cur, isDone, lines.length, onIntraProgress]);
-
-  useEffect(() => {
-    if (line && !isTask && phase === 'shown' && minDone && audioDone) advance();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, minDone, audioDone, cur]);
 
   const onNext = () => {
     if (!line || isTask) return;
@@ -159,12 +128,19 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
   const answered = (i: number) => results[i] !== undefined;
   const shownCount = Math.min(cur + 1, lines.length);
   const typingNow = isCharLine && phase === 'typing' && !isDone;
-  const firstName = cast[0]?.nameHe;
+  const names = cast.map((ch) => ch.nameHe).filter(Boolean);
+  const title = names.length <= 1 ? `שיחה עם ${names[0] ?? 'דמות'}` : `שיחה: ${names.join(', ')}`;
   const charPlaying = !!isCharLine && phase === 'shown' && playing;
+  const learnerSide = alignStart === 'flex-end' ? 'flex-start' : 'flex-end';
+  const sideOf = (speaker: string): 'flex-start' | 'flex-end' => {
+    if (speaker === 'user') return learnerSide;
+    const idx = cast.findIndex((ch) => ch.id === speaker);
+    return (idx < 0 ? 0 : idx) % 2 === 0 ? alignStart : learnerSide;
+  };
 
   return (
     <View style={styles.wrap}>
-      <Prompt>{`שיחה עם ${firstName ?? 'דמות'}`}</Prompt>
+      <Prompt>{title}</Prompt>
       <View style={styles.progress} testID="dialogue-progress">
         <ProgressBar ratio={lines.length === 0 ? 1 : Math.min(1, (isDone ? lines.length : cur + 1) / lines.length)} variant="thin" />
         <AppText variant="heCaption" color="textSecondary">
@@ -196,6 +172,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
               key={i}
               index={i}
               mine={mine}
+              atEnd={sideOf(l.speaker) !== alignStart}
               name={nameOf(l.speaker)}
               speakerId={l.speaker}
               pending={pendingTask}
@@ -252,6 +229,7 @@ function TypingRow({ id, name, gender, colors }: { id: string; name: string; gen
 function Turn({
   index,
   mine,
+  atEnd,
   name,
   speakerId,
   pending,
@@ -267,6 +245,7 @@ function Turn({
 }: {
   index: number;
   mine: boolean;
+  atEnd: boolean;
   name: string;
   speakerId: string;
   pending: boolean;
@@ -281,7 +260,7 @@ function Turn({
   onReplay?: () => void;
 }) {
   const tint = speakerTint(speakerId, colors);
-  const side = mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
+  const side = atEnd ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
   const verdict = result && result !== 'skipped' ? result.verdict : undefined;
   const border =
     verdict === 'wrong' ? colors.error : verdict === 'correct' ? colors.success : pending ? colors.outline : playing ? colors.primary : tint;
@@ -347,10 +326,10 @@ function Turn({
       testID={`dialogue-turn-${index}`}
       accessibilityLabel={`${name}${pending ? ', התור שלכם' : ''}`}
     >
-      <View style={mine ? styles.userRow : styles.charRow}>
-        {!mine && <Avatar id={speakerId} label={name} size={36} talking={playing} />}
+      <View style={atEnd ? styles.userRow : styles.charRow}>
+        {!atEnd && <Avatar id={speakerId} label={name} size={36} talking={playing || (mine && pending)} />}
         {inner}
-        {mine && <Avatar id={speakerId} label={name} size={36} talking={pending} />}
+        {atEnd && <Avatar id={speakerId} label={name} size={36} talking={playing || (mine && pending)} />}
       </View>
     </View>
   );

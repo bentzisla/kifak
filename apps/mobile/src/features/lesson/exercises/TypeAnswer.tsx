@@ -7,6 +7,7 @@ import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Card, space, type, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
+import { GlossableHebrew } from '../components/WordGloss';
 import { AudioButton } from '../components/AudioButton';
 import { CantListenButton } from '../components/CantListenButton';
 import { Prompt } from '../components/Prompt';
@@ -100,9 +101,7 @@ export function TypeAr({ exercise, onAnswerChange, disabled, onSubmit }: Exercis
     <View style={styles.wrap}>
       <Prompt>כתבו בערבית</Prompt>
       <Card variant="soft">
-        <AppText variant="heBody" style={{ textAlign: 'auto' }}>
-          {exercise.promptHe}
-        </AppText>
+        <GlossableHebrew text={exercise.promptHe} variant="heBody" style={{ textAlign: 'auto' }} />
       </Card>
       <TypingField allowModes disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
     </View>

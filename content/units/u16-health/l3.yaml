@@ -1,0 +1,159 @@
+id: u16.l3
+type: listening
+newItems:
+- w.ta3baan
+- w.mabsoot
+- w.za3laan
+- w.mareed
+- w.khaayef
+- f.ana_mood_X
+- c.salamtak
+reviewItems:
+- w.jawaan
+- c.shu_maalak
+exercises:
+- kind: intro_card
+  item: w.ta3baan
+  explainHe: עייף, וגם לא מרגיש טוב. לא רק עייף.
+- kind: intro_card
+  item: w.mabsoot
+- kind: intro_card
+  item: w.za3laan
+- kind: intro_card
+  item: w.mareed
+- kind: intro_card
+  item: w.khaayef
+- kind: intro_card
+  item: f.ana_mood_X
+- kind: intro_card
+  item: c.salamtak
+  explainHe: רפואה שלמה. אומרים את זה לאדם, שירגיש טוב.
+- kind: tip_card
+  titleHe: מבסוט
+  bodyHe: |-
+    {ar:مبسوط} = שמח. מילה שהעברית שאלה.
+    {ar:تعبان} = עייף, וגם לא מרגיש טוב.
+    {ar:مريض} = חולה.
+    {ar:زعلان} = מוטרד. {ar:خايف} = מפחד.
+    התואר לפי מי שמדבר.
+    {ar:سلامتك} = רפואה שלמה, לאדם עצמו.
+    לפעמים שומעים {ar:عيّان}.
+  examples:
+  - ar: أنا مبسوط. / أنا مبسوطة.
+    heTranslit: אַנַא מַבְּסוּט. / אַנַא מַבְּסוּטַה.
+    byGender:
+      m:
+        ar: أنا مبسوط.
+        heTranslit: אַנַא מַבְּסוּט.
+      f:
+        ar: أنا مبسوطة.
+        heTranslit: אַנַא מַבְּסוּטַה.
+  - ar: أنا تعبان. / أنا تعبانة.
+    heTranslit: אַנַא תַּעְבַּאן. / אַנַא תַּעְבַּאנֶה.
+    byGender:
+      m:
+        ar: أنا تعبان.
+        heTranslit: אַנַא תַּעְבַּאן.
+      f:
+        ar: أنا تعبانة.
+        heTranslit: אַנַא תַּעְבַּאנֶה.
+  - ar: سلامتك / سلامتكِ
+    heTranslit: סַלַאמִתַכּ / סַלַאמִתִכּ
+    byGender:
+      m:
+        ar: سلامتك
+        heTranslit: סַלַאמִתַכּ
+      f:
+        ar: سلامتكِ
+        heTranslit: סַלַאמִתִכּ
+- kind: listen_select
+  prompt: w.ta3baan
+  options:
+  - עייף, גם לא מרגיש טוב
+  - שמח
+  - מוטרד
+  - מפחד
+  answer: 0
+- kind: listen_select
+  prompt: w.khaayef
+  options:
+  - שמח
+  - חולה
+  - מוטרד
+  - מפחד
+  answer: 3
+- kind: listen_type
+  audio:
+    ar: أنا زعلان.
+    heTranslit: אַנַא זַעְלַאן.
+  answers:
+  - أنا زعلان.
+  - أنا زعلان
+- kind: tile_build
+  promptHe: אמרו ש{אתה|את} עייף/עייפה, גם אם לא מרגישים טוב.
+  answer:
+    ar: أنا تعبان. / أنا تعبانة.
+    heTranslit: אַנַא תַּעְבַּאן. / אַנַא תַּעְבַּאנֶה.
+    byGender:
+      m:
+        ar: أنا تعبان.
+        heTranslit: אַנַא תַּעְבַּאן.
+      f:
+        ar: أنا تعبانة.
+        heTranslit: אַנַא תַּעְבַּאנֶה.
+  distractors:
+  - مبسوط
+  - زعلان
+  - خايف
+- kind: tile_build
+  promptHe: אמרו ש{אתה|את} שמח/שמחה.
+  answer:
+    ar: أنا مبسوط. / أنا مبسوطة.
+    heTranslit: אַנַא מַבְּסוּט. / אַנַא מַבְּסוּטַה.
+    byGender:
+      m:
+        ar: أنا مبسوط.
+        heTranslit: אַנַא מַבְּסוּט.
+      f:
+        ar: أنا مبسوطة.
+        heTranslit: אַנַא מַבְּסוּטַה.
+  distractors:
+  - تعبان
+  - زعلان
+  - خايف
+- kind: tile_build
+  promptHe: אמרו ש{אתה|את} חולה.
+  answer:
+    ar: أنا مريض. / أنا مريضة.
+    heTranslit: אַנַא מַרִיץ'. / אַנַא מַרִיצַ'ה.
+    byGender:
+      m:
+        ar: أنا مريض.
+        heTranslit: אַנַא מַרִיץ'.
+      f:
+        ar: أنا مريضة.
+        heTranslit: אַנַא מַרִיצַ'ה.
+  distractors:
+  - تعبان
+  - مبسوط
+  - زعلان
+- kind: speak
+  promptHe: אמרו בקול ש{אתה|את} עייף/עייפה.
+  target:
+    ar: أنا تعبان. / أنا تعبانة.
+    heTranslit: אַנַא תַּעְבַּאן. / אַנַא תַּעְבַּאנֶה.
+    byGender:
+      m:
+        ar: أنا تعبان.
+        heTranslit: אַנַא תַּעְבַּאן.
+      f:
+        ar: أنا تعبانة.
+        heTranslit: אַנַא תַּעְבַּאנֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: راسي بوجعني.
+    heTranslit: רַאסִי בּוֹגַ'עְנִי.
+  promptHe: גבר אומר שהראש כואב לו. אמרו לו רפואה שלמה.
+  expected:
+  - ar: سلامتك.
+    heTranslit: סַלַאמִתַכּ.

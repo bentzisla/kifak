@@ -1,7 +1,7 @@
 import type { Exercise, LexiconItem } from '@app/content-schema';
 import { describe, expect, it } from 'vitest';
 
-import { glossConcealFor, introducedIdsAt, lookupWordGloss } from './word-gloss';
+import { glossConcealFor, introducedIdsAt, learnedVocabulary, lookupHebrewGloss, lookupWordGloss } from './word-gloss';
 
 function item(over: Partial<LexiconItem> & Pick<LexiconItem, 'id' | 'text' | 'he'>): LexiconItem {
   return {
@@ -181,7 +181,53 @@ describe('glossConcealFor', () => {
     };
     expect(glossConcealFor(ex, 'm')).toEqual({ meanings: [], translits: ['מניח', 'מְנִיח'] });
     const speak: Exercise = { kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } };
-    expect(glossConcealFor(speak, 'm')).toEqual({ meanings: [], translits: [] });
+    expect(glossConcealFor(speak, 'm')).toEqual({ meanings: [], translits: [], arabic: ['مرحبا'] });
+  });
+});
+
+describe('lookupHebrewGloss', () => {
+  it('returns the Arabic of an introduced Hebrew word', () => {
+    expect(lookupHebrewGloss({ token: 'קפה', lexicon, introducedIds: allIds })).toEqual({
+      itemId: 'w.ahwe',
+      he: 'קפה',
+      heTranslit: 'אַהְוֶה',
+      ar: 'قهوة',
+    });
+  });
+
+  it('ignores punctuation and a word that is not introduced', () => {
+    expect(lookupHebrewGloss({ token: 'קפה.', lexicon, introducedIds: allIds })?.ar).toBe('قهوة');
+    expect(lookupHebrewGloss({ token: 'קפה', lexicon, introducedIds: new Set(['c.marhaba']) })).toBeUndefined();
+  });
+
+  it('does not guess when two Arabic words share the Hebrew', () => {
+    const other = item({ id: 'w.other', text: { ar: 'شاي', heTranslit: 'שַאי' }, he: ['קפה'] });
+    const lex = { ...lexicon, [other.id]: other };
+    expect(lookupHebrewGloss({ token: 'קפה', lexicon: lex, introducedIds: new Set([...allIds, other.id]) })).toBeUndefined();
+  });
+
+  it('does not reveal the Arabic when it is the whole expected answer', () => {
+    expect(
+      lookupHebrewGloss({
+        token: 'קפה',
+        lexicon,
+        introducedIds: allIds,
+        conceal: { meanings: [], translits: [], arabic: ['قهوة'] },
+      }),
+    ).toBeUndefined();
+  });
+});
+
+describe('learnedVocabulary', () => {
+  it('keeps words and chunks from lessons already behind the learner', () => {
+    const lex = {
+      'w.ahwe': { id: 'w.ahwe', kind: 'word', introducedIn: 'u01.l1', he: ['קפה'] },
+      'c.marhaba': { id: 'c.marhaba', kind: 'chunk', introducedIn: 'u01.l2', he: ['שלום'] },
+      'g.tip': { id: 'g.tip', kind: 'grammar', introducedIn: 'u01.l1', he: ['טיפ'] },
+      'w.later': { id: 'w.later', kind: 'word', introducedIn: 'u02.l1', he: ['אחר כך'] },
+    };
+    const ids = learnedVocabulary({ lexicon: lex, lessonOrder: ['u01.l1', 'u01.l2', 'u02.l1'], nextIndex: 2 }).map((item) => item.id);
+    expect(ids.sort()).toEqual(['c.marhaba', 'w.ahwe']);
   });
 });
 

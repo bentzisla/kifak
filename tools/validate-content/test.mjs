@@ -176,16 +176,22 @@ const badCheckpoint = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => 
 }));
 check('unknown checkpoint speaker is an error', hasErr(badCheckpoint, /Unknown speaker "ghost"/));
 
-console.log('item 6b: two-speaker cap');
-const threeSpeakers = mutated((edit) => {
-  edit('characters.yaml', (d) => { d.characters.push({ id: 'omar', name: 'عمر', gender: 'm', voiceIds: ['omar'] }); });
+console.log('item 6b: speaker cap');
+const extraIds = ['omar', 'a', 'b', 'c', 'd', 'e'];
+const tooManySpeakers = mutated((edit) => {
+  edit('characters.yaml', (d) => {
+    for (const id of extraIds) d.characters.push({ id, name: id, gender: 'm', voiceIds: [id] });
+  });
   edit(L2, (d) => {
-    d.exercises.find((e) => e.kind === 'dialogue').lines.push({ speaker: 'omar', text: { ar: 'مرحبا', heTranslit: 'marhaba' } });
+    const lines = d.exercises.find((e) => e.kind === 'dialogue').lines;
+    for (const id of extraIds) lines.push({ speaker: id, text: { ar: 'مرحبا', heTranslit: 'marhaba' } });
   });
 });
-check('dialogue with 3 speakers is an error', hasErr(threeSpeakers, /max 2 so the learner can follow/));
+check('dialogue with more speakers than the cast is an error', hasErr(tooManySpeakers, /max 6 so the learner can follow/));
 const threeCp = mutated((edit) => {
-  edit('characters.yaml', (d) => { d.characters.push({ id: 'omar', name: 'عمر', gender: 'm', voiceIds: ['omar'] }); });
+  edit('characters.yaml', (d) => {
+    for (const id of extraIds) d.characters.push({ id, name: id, gender: 'm', voiceIds: [id] });
+  });
   edit('units/u01-test/unit.yaml', (d) => {
     d.checkpoint = {
       promptHe: 'x',
@@ -193,12 +199,12 @@ const threeCp = mutated((edit) => {
       turns: [
         { speaker: 'sara', text: { ar: 'مرحبا', heTranslit: 'marhaba' } },
         { speaker: 'user', text: { ar: 'أهلا', heTranslit: 'ahlan' } },
-        { speaker: 'omar', text: { ar: 'مرحبا', heTranslit: 'marhaba' } },
+        ...extraIds.map((id) => ({ speaker: id, text: { ar: 'مرحبا', heTranslit: 'marhaba' } })),
       ],
     };
   });
 });
-check('checkpoint with 3 speakers is an error', hasErr(threeCp, /max 2 so the learner can follow/));
+check('checkpoint with more speakers than the cast is an error', hasErr(threeCp, /max 6 so the learner can follow/));
 
 console.log('misc');
 const noTranslit = mutated((edit) => edit(L1, (d) => { delete d.exercises.find((e) => e.kind === 'read_select').prompt.heTranslit; }));

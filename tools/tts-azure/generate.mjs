@@ -2,8 +2,11 @@
 // Synthesizes the missing clips of manifest.json with Azure neural TTS -> apps/mobile/assets/audio/tts/<key>.mp3,
 // then regenerates apps/mobile/src/features/audio/ttsAssets.ts. Dependency-free, Node >= 18.
 // Usage: AZURE_SPEECH_KEY=... AZURE_SPEECH_REGION=eastus node tools/tts-azure/generate.mjs [--prune] [--limit N]
-//   --prune    also delete mp3s whose key is no longer in the manifest
-//   --limit N  synthesize at most N clips this run (e.g. to try a few first)
+//   --prune            also delete mp3s whose key is no longer in the manifest
+//   --revoice-words    re-synthesize one-word clips
+//   --revoice-phrases  re-synthesize sentences
+//   --revoice-jiim     re-synthesize every clip that contains ج (Palestinian j, not a hard g)
+//   --limit N          synthesize at most N clips this run (e.g. to try a few first)
 // The key is read from the environment only and is never printed or written.
 import { mkdir, readFile, rm, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -11,6 +14,9 @@ import { manifestPath, mp3Dir, presentKeys, writeTtsAssets } from './paths.mjs';
 
 const args = process.argv.slice(2);
 const prune = args.includes('--prune');
+const revoiceWords = args.includes('--revoice-words');
+const revoicePhrases = args.includes('--revoice-phrases');
+const revoiceJiim = args.includes('--revoice-jiim');
 const li = args.indexOf('--limit');
 const limit = li >= 0 ? Number(args[li + 1]) : Infinity;
 
@@ -25,8 +31,32 @@ const MIN_INTERVAL_MS = 4200; // F0 tier: stay at or under ~15 requests per minu
 const MAX_RETRIES = 6;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * ar-JO reads ج as a hard g, and its IPA set has no j, so a phoneme tag still comes out as g.
+ * A word that contains ج is spoken by the Lebanese voice (ج = j). Every other word stays Jordanian,
+ * so glottal ق and the rest of the dialect spelling are unchanged. Checked by ear via speech-to-text:
+ * إِلْجُمْعَه → "El Juma", رَح أَجِي → "Rach Eji", وَأْت beside a j-word still heard as وقت.
+ */
+const JIIM_VOICE = {
+  'ar-JO-TaimNeural': 'ar-LB-RamiNeural',
+  'ar-JO-SanaNeural': 'ar-LB-LaylaNeural',
+};
+
+function spoken(voice, text) {
+  const jiimVoice = JIIM_VOICE[voice] ?? voice;
+  return text
+    .split(/(\s+)/)
+    .map((tok) => {
+      if (!tok || /^\s+$/.test(tok)) return tok;
+      const v = tok.includes('ج') ? jiimVoice : voice;
+      return `<voice name="${v}"><prosody rate="-10%">${esc(tok)}</prosody></voice>`;
+    })
+    .join('');
+}
+
 const ssml = (voice, text) =>
-  `<speak version="1.0" xml:lang="${voice.slice(0, 5)}" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="${voice}"><prosody rate="-10%">${esc(text)}</prosody></voice></speak>`;
+  `<speak version="1.0" xml:lang="ar-JO" xmlns="http://www.w3.org/2001/10/synthesis">${spoken(voice, text)}</speak>`;
 
 async function synth(row) {
   for (let attempt = 0; ; attempt++) {
@@ -60,7 +90,12 @@ async function synth(row) {
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 await mkdir(mp3Dir, { recursive: true });
 const have = new Set(await presentKeys());
-const missing = manifest.filter((r) => !have.has(r.key)).slice(0, limit);
+const wordRow = (r) => !/\s/.test(String(r.ttsText).trim());
+const phraseRow = (r) => /\s/.test(String(r.ttsText).trim());
+const jiimRow = (r) => String(r.ttsText).includes('ج');
+const missing = manifest
+  .filter((r) => !have.has(r.key) || (revoiceWords && wordRow(r)) || (revoicePhrases && phraseRow(r)) || (revoiceJiim && jiimRow(r)))
+  .slice(0, limit);
 console.log(`${manifest.length} in manifest, ${have.size} mp3s present, ${missing.length} to synthesize`);
 
 let made = 0;
