@@ -1,7 +1,7 @@
 import type { Exercise, LexiconItem } from '@app/content-schema';
 import { describe, expect, it } from 'vitest';
 
-import { glossConcealFor, introducedIdsAt, learnedVocabulary, lookupHebrewGloss, lookupWordGloss } from './word-gloss';
+import { choiceAnswerGloss, glossConcealFor, introducedIdsAt, learnedVocabulary, lookupHebrewGloss, lookupWordGloss } from './word-gloss';
 
 function item(over: Partial<LexiconItem> & Pick<LexiconItem, 'id' | 'text' | 'he'>): LexiconItem {
   return {
@@ -182,6 +182,51 @@ describe('glossConcealFor', () => {
     expect(glossConcealFor(ex, 'm')).toEqual({ meanings: [], translits: ['מניח', 'מְנִיח'] });
     const speak: Exercise = { kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } };
     expect(glossConcealFor(speak, 'm')).toEqual({ meanings: [], translits: [], arabic: ['مرحبا'] });
+  });
+});
+
+describe('choiceAnswerGloss', () => {
+  it('glosses the correct Hebrew option that conceal would hide, and not a distractor', () => {
+    const listen: Exercise = {
+      kind: 'listen_select',
+      prompt: { ar: 'مش بطّال', heTranslit: 'מִש בַּטַּאל' },
+      options: ['בוקר טוב', 'לא רע'],
+      answer: 1,
+    };
+    const conceal = glossConcealFor(listen, 'm');
+    expect(lookupHebrewGloss({ token: 'לא רע', lexicon, introducedIds: allIds, conceal })).toBeUndefined();
+    expect(choiceAnswerGloss({ exercise: listen, token: 'לא רע', lexicon, gender: 'm' })).toEqual({
+      itemId: '',
+      he: 'לא רע',
+      ar: 'مش بطّال',
+      heTranslit: 'מִש בַּטַּאל',
+    });
+    expect(choiceAnswerGloss({ exercise: listen, token: 'בוקר טוב', lexicon, gender: 'm' })).toBeUndefined();
+  });
+
+  it('uses the lexicon text when the prompt is an item id', () => {
+    const listen: Exercise = {
+      kind: 'listen_select',
+      prompt: 'w.ahwe',
+      options: ['תה', 'קפה'],
+      answer: 1,
+    };
+    expect(choiceAnswerGloss({ exercise: listen, token: 'קפה', lexicon, gender: 'm' })?.ar).toBe('قهوة');
+    expect(choiceAnswerGloss({ exercise: listen, token: 'תה', lexicon, gender: 'm' })).toBeUndefined();
+  });
+
+  it('glosses the correct Arabic option from the Hebrew prompt', () => {
+    const ex: Exercise = {
+      kind: 'translate_select',
+      promptHe: 'שלום',
+      options: [
+        { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' },
+        { ar: 'لأ', heTranslit: 'לַא' },
+      ],
+      answer: 0,
+    };
+    expect(choiceAnswerGloss({ exercise: ex, token: 'مرحبا', lexicon, gender: 'm' })?.he).toBe('שלום');
+    expect(choiceAnswerGloss({ exercise: ex, token: 'لأ', lexicon, gender: 'm' })).toBeUndefined();
   });
 });
 

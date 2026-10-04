@@ -15,16 +15,18 @@ interface Props {
   align?: 'center' | 'start';
   /**
    * Split the sentence into words and gloss a tap from the lexicon.
-   * Leave this off on answer options and tiles: those are the expected answer, not the text being read.
+   * Choice options turn this on for every option, including the correct one.
    */
   glossable?: boolean;
+  /** Gloss the whole phrase as one tap. Used on choice options so a multi-word answer is tappable too. */
+  asPhrase?: boolean;
 }
 
 /**
  * The player's single way to show Arabic: gender-resolved, vocalized + transliteration when the global
  * switch is on (T3), clean Arabic otherwise (T0).
  */
-export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, align = 'center', glossable = false }: Props) {
+export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, align = 'center', glossable = false, asPhrase = false }: Props) {
   const resolved = resolveGender(text, gender);
   // Chat bubbles (`start`) keep Arabic RTL-right-aligned; prompts stay centered.
   const textAlign = align === 'center' ? 'center' : 'right';
@@ -32,7 +34,7 @@ export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, ali
   if (glossable) {
     return (
       <View style={frame}>
-        <GlossableArabic text={resolved} showTranslit={showTranslit} size={size} color={color} align={align} />
+        <GlossableArabic text={resolved} showTranslit={showTranslit} size={size} color={color} align={align} asPhrase={asPhrase} />
       </View>
     );
   }

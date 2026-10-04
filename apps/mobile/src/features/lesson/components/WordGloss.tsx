@@ -51,17 +51,20 @@ export function GlossWord({
   token,
   display,
   style,
+  always = false,
 }: {
   token: string;
   display?: string;
   style: StyleProp<TextStyle>;
+  /** Draw the gloss affordance even when this token has no meaning, so a choice list cannot mark the answer by leaving it plain. */
+  always?: boolean;
 }) {
   const api = useGloss();
   const { theme } = useTheme();
   const shown = display ?? token;
   const gloss = api?.lookup(token);
-  if (!api || !gloss) return <Text style={style}>{shown}</Text>;
-  const on = api.activeToken === token;
+  if (!api || (!gloss && !always)) return <Text style={style}>{shown}</Text>;
+  const on = !!gloss && api.activeToken === token;
   return (
     <Text
       onPress={(e) => {
@@ -108,11 +111,14 @@ export function GlossableHebrew({
   variant = 'heBody',
   style,
   accessibilityRole,
+  asPhrase = false,
 }: {
   text: string;
   variant?: keyof typeof type;
   style?: StyleProp<TextStyle>;
   accessibilityRole?: 'header';
+  /** Look the whole string up as one gloss, so a choice is tappable even when it is several words. */
+  asPhrase?: boolean;
 }) {
   const { theme } = useTheme();
   if (text.includes('{')) {
@@ -130,6 +136,13 @@ export function GlossableHebrew({
     color: theme.colors.text,
     writingDirection: 'rtl',
   };
+  if (asPhrase) {
+    return (
+      <Text style={[textStyle, style]} accessibilityLanguage="he" accessibilityRole={accessibilityRole}>
+        <GlossWord token={text} display={text} style={textStyle} always />
+      </Text>
+    );
+  }
   return (
     <Text style={[textStyle, style]} accessibilityLanguage="he" accessibilityRole={accessibilityRole}>
       {hebrewGlossParts(text).map((p, i) =>
@@ -150,12 +163,15 @@ export function GlossableArabic({
   size,
   color,
   align,
+  asPhrase = false,
 }: {
   text: ArText;
   showTranslit: boolean;
   size: 'S' | 'M' | 'L' | 'XL';
   color?: string;
   align: 'center' | 'start';
+  /** Look the whole phrase up as one gloss, so every choice is tappable the same way. */
+  asPhrase?: boolean;
 }) {
   const { theme } = useTheme();
   const scale = useAppStore((s) => s.prefs.arabicScale);
@@ -170,7 +186,9 @@ export function GlossableArabic({
     color: textColor,
     writingDirection: 'rtl',
   };
-  const tokens = glossTokens(text, showTranslit);
+  const tokens = asPhrase
+    ? [{ token: text.ar, display: showTranslit && text.arVocalized ? text.arVocalized : text.ar }]
+    : glossTokens(text, showTranslit);
   const tr = type[trKey[size]];
   return (
     <View style={{ alignSelf: 'stretch', alignItems: align === 'center' ? 'center' : 'stretch' }}>
@@ -178,7 +196,7 @@ export function GlossableArabic({
         {tokens.map((p, i) => (
           <Text key={`${p.token}-${i}`}>
             {i > 0 ? ' ' : ''}
-            <GlossWord token={p.token} display={p.display} style={arStyle} />
+            <GlossWord token={p.token} display={p.display} style={arStyle} always={asPhrase} />
           </Text>
         ))}
       </Text>

@@ -14,7 +14,8 @@ import type { ExerciseProps } from '../types';
 
 /**
  * match_pairs: Arabic column on the right, Hebrew on the left. Pick one card per column; a right pair
- * turns green and stays ticked, a wrong pair flashes red and resets after 500ms. No "בדיקה" button: when all
+ * stays on screen faded with a check, the card you are matching now keeps a primary bar and a target
+ * mark, and a wrong pair flashes red and resets after 500ms. No "בדיקה" button: when all
  * pairs are matched the component reports `{kind:'pairs', mistakes, missedPairs}` and the shell shows feedback.
  * testIDs use the PAIR index for both columns: `pair-ar-<i>` and `pair-he-<i>` belong together
  * (the Hebrew column is shuffled on screen).
@@ -76,23 +77,30 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
     if (selAr !== undefined) resolve(selAr, i);
   };
 
+  const stateOf = (side: 'ar' | 'he', i: number): 'done' | 'bad' | 'current' | 'idle' => {
+    if (matched.has(i)) return 'done';
+    if (flash && flash[side] === i) return 'bad';
+    if ((side === 'ar' ? selAr : selHe) === i) return 'current';
+    return 'idle';
+  };
   const style = (side: 'ar' | 'he', i: number) => {
-    const done = matched.has(i);
-    const bad = flash && flash[side] === i;
-    const sel = (side === 'ar' ? selAr : selHe) === i;
+    const state = stateOf(side, i);
     return {
-      backgroundColor: done ? c.successSoft : bad ? c.errorSoft : sel ? c.primarySoft : c.surface,
-      borderColor: done ? c.success : bad ? c.error : sel ? c.primary : c.border,
+      backgroundColor: state === 'done' ? c.successSoft : state === 'bad' ? c.errorSoft : state === 'current' ? c.primarySoft : c.surface,
+      borderColor: state === 'done' ? c.success : state === 'bad' ? c.error : state === 'current' ? c.primary : c.border,
+      opacity: state === 'done' ? 0.55 : 1,
     };
   };
-  const mark = (side: 'ar' | 'he', i: number) => (matched.has(i) ? 'check' : flash && flash[side] === i ? 'close' : undefined);
   const badge = (side: 'ar' | 'he', i: number) => {
-    const m = mark(side, i);
-    return m ? (
+    const state = stateOf(side, i);
+    if (state === 'idle') return null;
+    const name = state === 'done' ? 'checkCircle' : state === 'current' ? 'target' : 'close';
+    const color = state === 'done' ? 'success' : state === 'current' ? 'primary' : 'error';
+    return (
       <View style={styles.badge} pointerEvents="none">
-        <Icon name={m} size={14} color={m === 'check' ? 'success' : 'error'} strokeWidth={3} />
+        <Icon name={name} size={state === 'current' ? 16 : 18} color={color} strokeWidth={2.5} />
       </View>
-    ) : null;
+    );
   };
 
   return (
@@ -106,10 +114,11 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               testID={`pair-ar-${i}`}
               accessibilityRole="button"
               accessibilityState={{ selected: selAr === i, disabled: matched.has(i) }}
-              accessibilityLabel={`${resolveGender(p.ar, gender).heTranslit}, ערבית`}
+              accessibilityLabel={`${resolveGender(p.ar, gender).heTranslit}, ערבית${matched.has(i) ? ', הותאם' : selAr === i ? ', נבחר' : ''}`}
               onPress={() => pickAr(i)}
               style={[styles.card, style('ar', i)]}
             >
+              {stateOf('ar', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
               <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" />
               {badge('ar', i)}
             </Pressable>
@@ -122,9 +131,11 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               testID={`pair-he-${i}`}
               accessibilityRole="button"
               accessibilityState={{ selected: selHe === i, disabled: matched.has(i) }}
+              accessibilityLabel={`${exercise.pairs[i]!.he}${matched.has(i) ? ', הותאם' : selHe === i ? ', נבחר' : ''}`}
               onPress={() => pickHe(i)}
               style={[styles.card, style('he', i)]}
             >
+              {stateOf('he', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
               <AppText variant="heBody" style={{ textAlign: 'center' }}>{exercise.pairs[i]!.he}</AppText>
               {badge('he', i)}
             </Pressable>
@@ -140,6 +151,7 @@ const styles = StyleSheet.create({
   cols: { flexDirection: rowFromRight, gap: space.s5 },
   col: { flex: 1, gap: space.s3 },
   // Same fixed height and width for every tile in both columns (fits Arabic S + transliteration).
-  card: { height: 92, alignSelf: 'stretch', borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center' },
+  card: { height: 92, alignSelf: 'stretch', borderWidth: 3, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   badge: { position: 'absolute', top: 4, end: 6 },
+  currentBar: { position: 'absolute', start: 0, top: 10, bottom: 10, width: 6, borderRadius: 3 },
 });

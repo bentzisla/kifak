@@ -15,7 +15,8 @@ import { heG } from './gendered';
  *
  * The full expected answer of an exercise is not returned as a sentence translation. Callers pass
  * `conceal` from `glossConcealFor` so a gloss that *is* that answer (or a transliteration the
- * learner must type) is withheld. Individual known words stay available.
+ * learner must type) is withheld. Individual known words stay available. Choice options are the
+ * exception: `choiceAnswerGloss` still glosses the correct option, so it is not the only plain word.
  */
 
 export interface WordGloss {
@@ -143,6 +144,48 @@ export function lookupHebrewGloss(args: {
   return { itemId: hit.id, he: hit.he, heTranslit: hit.heTranslit.trim() ? hit.heTranslit : undefined, ar: hit.ar };
 }
 
+/**
+ * Gloss for the correct choice itself, built from the exercise rather than the lexicon.
+ * Choice lists conceal that string so the prompt cannot be tapped for the answer. Without this,
+ * the correct option is the only one with no gloss, which marks it. Distractors stay on the lexicon.
+ */
+export function choiceAnswerGloss(args: {
+  exercise: Exercise | undefined;
+  token: string;
+  lexicon: Record<string, { text?: { ar: string; heTranslit: string; byGender?: { m?: { ar: string; heTranslit: string }; f?: { ar: string; heTranslit: string } } } }>;
+  gender?: Gender;
+}): WordGloss | undefined {
+  const exercise = args.exercise;
+  if (!exercise) return undefined;
+  const gender = args.gender ?? 'm';
+  if (exercise.kind === 'listen_select' || exercise.kind === 'read_select') {
+    const answer = exercise.options[exercise.answer];
+    if (!answer || normalizeGlossHe(answer) !== normalizeGlossHe(args.token) || !normalizeGlossHe(args.token)) return undefined;
+    const prompt = typeof exercise.prompt === 'string' ? args.lexicon[exercise.prompt]?.text : exercise.prompt;
+    if (!prompt) return undefined;
+    const resolved = resolveGender(prompt, gender);
+    return {
+      itemId: typeof exercise.prompt === 'string' ? exercise.prompt : '',
+      he: heG(answer, gender),
+      ar: resolved.ar,
+      heTranslit: resolved.heTranslit.trim() ? resolved.heTranslit : undefined,
+    };
+  }
+  if (exercise.kind === 'translate_select') {
+    const opt = exercise.options[exercise.answer];
+    if (!opt) return undefined;
+    const resolved = resolveGender(opt, gender);
+    if (!resolved.ar || normalizeArabic(resolved.ar) !== normalizeArabic(args.token)) return undefined;
+    return {
+      itemId: '',
+      he: heG(exercise.promptHe, gender),
+      ar: resolved.ar,
+      heTranslit: resolved.heTranslit.trim() ? resolved.heTranslit : undefined,
+    };
+  }
+  return undefined;
+}
+
 /** Words and chunks whose intro lesson is already behind the learner on the guided path. */
 export function learnedVocabulary(args: {
   lexicon: Record<string, { id: string; kind: string; introducedIn: string; he: readonly string[] }>;
@@ -157,9 +200,11 @@ export function learnedVocabulary(args: {
 
 /**
  * Strings that must not be shown as a word gloss because they are the exercise's full expected answer.
- * Production exercises that ask for Hebrew (`tile_build_he`) or a Hebrew option (`read_select`) conceal
- * that meaning. Exercises that ask for a transliteration conceal the transliteration only, so a known
- * word's meaning can still be shown. The Arabic the learner must produce is not a Hebrew gloss.
+ * Production exercises that ask for Hebrew (`tile_build_he`) conceal that meaning. Exercises that ask
+ * for a transliteration conceal the transliteration only, so a known word's meaning can still be shown.
+ * Choice exercises still list the expected option here so a tap on the prompt does not reveal it, but
+ * `choiceAnswerGloss` glosses that same option when it is one of the choices — a missing gloss on only
+ * the correct choice would mark the answer.
  */
 function arabicForms(text: { ar: string; heTranslit: string; byGender?: { m?: { ar: string; heTranslit: string }; f?: { ar: string; heTranslit: string } } }): string[] {
   return allForms(text).map((f) => f.ar);

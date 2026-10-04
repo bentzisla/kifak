@@ -32,7 +32,7 @@ function ArabicChoices({
           key: String(i),
           audio: o,
           a11y: `${r.heTranslit}, ערבית`,
-          node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size={showTranslit ? 'S' : 'M'} />,
+          node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size={showTranslit ? 'S' : 'M'} glossable asPhrase />,
         };
       })}
       disabled={disabled}

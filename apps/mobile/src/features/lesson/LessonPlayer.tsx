@@ -2,6 +2,7 @@ import type { Lesson } from '@app/content-schema';
 import { lessonOrder } from '@app/content-schema';
 import {
   advance,
+  choiceAnswerGloss,
   glossConcealFor,
   lookupHebrewGloss,
   heG,
@@ -105,8 +106,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const lookupGloss = useCallback(
     (token: string) =>
       lookupWordGloss({ token, lexicon, introducedIds, gender, conceal }) ??
-      lookupHebrewGloss({ token, lexicon, introducedIds, gender, conceal }),
-    [introducedIds, gender, conceal],
+      lookupHebrewGloss({ token, lexicon, introducedIds, gender, conceal }) ??
+      choiceAnswerGloss({ exercise: cur?.exercise, token, lexicon, gender }),
+    [introducedIds, gender, conceal, cur],
   );
   const [hint, setHint] = useState<{ token: string; gloss: WordGloss } | null>(null);
   const hintRef = useRef(hint);

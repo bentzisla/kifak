@@ -29,7 +29,7 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
       <ChoiceList
         items={exercise.options.map((o, i) => ({
           key: String(i),
-          node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} />,
+          node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} asPhrase />,
         }))}
         disabled={disabled}
         correctIndex={result ? exercise.answer : undefined}
@@ -46,7 +46,7 @@ export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, dis
       <Prompt>מה זה אומר?</Prompt>
       <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable />
       <ChoiceList
-        items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} /> }))}
+        items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} asPhrase /> }))}
         disabled={disabled}
         correctIndex={result ? exercise.answer : undefined}
         onChange={(index) => onAnswerChange({ kind: 'choice', index })}
