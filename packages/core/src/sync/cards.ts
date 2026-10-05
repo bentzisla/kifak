@@ -51,12 +51,13 @@ export function replayCard(input: {
  * after that baseline. A baseline is authoritative up to its own `createdAt`: reviews older than the item's latest
  * baseline are assumed to be inside it and are not replayed.
  *
+ * `reviewForItem` (e.g. `id => reviewFor(importanceOf(lexicon[id]))`) wins over `review`.
  * With `itemIds`, only those items are computed (replay just the items touched by newly pulled events).
  * Items with neither a baseline nor a review are absent from the result.
  */
 export function deriveCards(
   events: readonly SyncEvent[],
-  opts: { review?: ReviewFn; itemIds?: ReadonlySet<string> } = {},
+  opts: { review?: ReviewFn; reviewForItem?: (itemId: string) => ReviewFn; itemIds?: ReadonlySet<string> } = {},
 ): Record<string, CardJson> {
   const { itemIds } = opts;
   const wanted = (itemId: string): boolean => !itemIds || itemIds.has(itemId);
@@ -90,7 +91,8 @@ export function deriveCards(
     const card = replayCard({
       ...(b ? { baseline: { card: b.card, at: b.at } } : {}),
       reviews: reviews.get(itemId) ?? [],
-      ...(opts.review ? { review: opts.review } : {}),
+      // Per-item scheduling (importance tiers, ADR 0008 §2) must match what the device did live.
+      ...(opts.reviewForItem ? { review: opts.reviewForItem(itemId) } : opts.review ? { review: opts.review } : {}),
     });
     if (card) entries.push([itemId, card]);
   }

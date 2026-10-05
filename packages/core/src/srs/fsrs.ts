@@ -77,7 +77,11 @@ export interface ReviewOptions {
 
 export function review(card: CardJson, grade: Grade, now: Date, opts: ReviewOptions = {}): CardJson {
   const s = opts.importance === undefined ? scheduler : schedulerFor(opts.importance);
-  return toJson(s.next(fromJson(card), now, RATINGS[grade]).card);
+  // ts-fsrs throws when `now` is a day or more before the last review (a device clock moved back, or a synced
+  // review from a device whose clock was ahead). Review at the last-review time instead of losing the session.
+  const last = card.last_review ? Date.parse(card.last_review) : NaN;
+  const at = Number.isFinite(last) && last > now.getTime() ? new Date(last) : now;
+  return toJson(s.next(fromJson(card), at, RATINGS[grade]).card);
 }
 
 /**

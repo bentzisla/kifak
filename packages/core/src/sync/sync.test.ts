@@ -3,7 +3,7 @@ import {
   addLocalDays, continueAction, emptyStreak, recordActivity, stepStatus,
   type PathStep, type StreakState,
 } from '../progress';
-import { newCard, review, type CardJson, type Grade } from '../srs';
+import { newCard, review, reviewFor, type CardJson, type Grade } from '../srs';
 import {
   deriveCards, deriveCompletedSteps, deriveLessonBest, derivePath, deriveStreak, deriveSummary, deriveXpByDay,
   mergeEvents, mergePrefs, parseStepId, replayCard, stepIdOf,
@@ -757,5 +757,19 @@ describe('convergence of two devices (property tests, 200 random event logs)', {
       const events = [b, ...later.map((entry, i) => session(`s${i}`, entry.at, { reviews: [entry] })), session('stale', stale[0]!.at, { reviews: stale })];
       expect(deriveCards(r.shuffle(events))['c.kif_halak'], `seed ${seed}`).toEqual(expected);
     }
+  });
+});
+
+describe('deriveCards with per-item scheduling', () => {
+  it('replays each item with its own review function', () => {
+    const at = '2026-10-05T10:00:00.000Z';
+    const session: SessionEvent = {
+      id: '0192a000-0000-7000-8000-000000000001', type: 'session', createdAt: at, sessionKind: 'lesson',
+      stepId: 'lesson:u01.l1', completedStep: true, localDay: '2026-10-05', xp: 10, accuracy: 1,
+      reviews: [{ itemId: 'w.a', grade: 'good', at }, { itemId: 'w.b', grade: 'good', at }],
+    };
+    const tiered = deriveCards([session], { reviewForItem: (id) => reviewFor(id === 'w.a' ? 1 : 5) });
+    expect(tiered['w.a']).toEqual(review(newCard(new Date(at)), 'good', new Date(at), { importance: 1 }));
+    expect(tiered['w.b']).toEqual(review(newCard(new Date(at)), 'good', new Date(at), { importance: 5 }));
   });
 });

@@ -333,3 +333,14 @@ describe('leeches', () => {
     expect(isLeech(card)).toBe(true);
   });
 });
+
+describe('review when the clock moved back', () => {
+  it('does not throw and schedules from the last review time', () => {
+    const t0 = new Date('2026-10-05T10:00:00Z');
+    const card = review(newCard(t0), 'good', t0);
+    const twoDaysEarlier = new Date('2026-10-03T10:00:00Z');
+    const next = review(card, 'good', twoDaysEarlier);
+    expect(Date.parse(next.last_review!)).toBe(t0.getTime());
+    expect(next.reps).toBe(card.reps + 1);
+  });
+});
