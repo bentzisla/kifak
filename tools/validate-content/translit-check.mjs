@@ -25,7 +25,8 @@ export function checkTranslitTree(node, where, onMismatch) {
     return;
   }
 
-  if (typeof node.ar === 'string' && typeof node.heTranslit === 'string') {
+  // Only Arabic-script text is checkable (a Latin chat-spelling "b7kiiki" is not).
+  if (typeof node.ar === 'string' && typeof node.heTranslit === 'string' && /[ء-ي]/.test(node.ar)) {
     const expectedRaw = arabicToHebrew(node.ar, { vocalized: node.arVocalized });
     const expected = normalizeTranslit(expectedRaw);
     const got = normalizeTranslit(node.heTranslit);
