@@ -1,10 +1,16 @@
 import { Tabs } from 'expo-router';
 import type { ColorValue } from 'react-native';
+import { AccountIcon } from '@/features/account/AccountIcon';
 import { Icon, useTheme, type IconName } from '@/ui';
 
 // Line icons from the app's icon set. They take the tab tint, so icon and label always share one colour.
 const icon = (name: IconName) => ({ color, focused }: { color: ColorValue; focused: boolean }) => (
   <Icon name={name} size={24} color={String(color)} strokeWidth={focused ? 2.75 : 2} />
+);
+
+// The Lucide "users" icon is not in the app's icon set yet; the account screens' icon set has it.
+const friendsIcon = ({ color, focused }: { color: ColorValue; focused: boolean }) => (
+  <AccountIcon name="friends" size={24} color={String(color)} strokeWidth={focused ? 2.75 : 2} />
 );
 
 export default function TabsLayout() {
@@ -21,6 +27,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="learn" options={{ title: 'למידה', tabBarIcon: icon('route'), tabBarButtonTestID: 'tab-learn' }} />
       <Tabs.Screen name="practice" options={{ title: 'תרגול', tabBarIcon: icon('repeat'), tabBarButtonTestID: 'tab-practice' }} />
+      <Tabs.Screen name="friends" options={{ title: 'חברים', tabBarIcon: friendsIcon, tabBarButtonTestID: 'tab-friends' }} />
       <Tabs.Screen name="profile" options={{ title: 'פרופיל', tabBarIcon: icon('user'), tabBarButtonTestID: 'tab-profile' }} />
     </Tabs>
   );

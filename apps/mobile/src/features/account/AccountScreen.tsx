@@ -5,6 +5,7 @@ import { AccessibilityInfo, Linking, Platform, Pressable, View } from 'react-nat
 
 import { useAppStore } from '@/data';
 import { AppText, Button, Card, Icon, Screen, Star8, useTheme } from '@/ui';
+import { FriendsSettingsLink } from '@/features/friends/FriendsSettingsLink';
 
 import { AccountIcon } from './AccountIcon';
 import { Benefits, BackRow, InfoCard } from './AccountParts';
@@ -353,6 +354,8 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
             {copy.sync.never}
           </AppText>
         </Card>
+
+        <FriendsSettingsLink />
 
         <Button testID="account-signout" title={copy.signOut.cta} variant="secondary" fullWidth onPress={() => setConfirming(true)} />
 
