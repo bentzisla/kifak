@@ -12,6 +12,8 @@ export const ClientStats = z.object({
   strengthenedWeek: z.int().min(0).max(100_000),
   /** The furthest completed path step, or null when there is none yet. */
   currentStepId: StepId.nullable(),
+  /** Lessons completed so far; friends derive the level label from it. Optional and additive: an older client omits it. */
+  completedLessons: z.int().min(0).max(10_000).optional(),
 });
 export type ClientStats = z.infer<typeof ClientStats>;
 

@@ -136,8 +136,9 @@ describe("auth shapes", () => {
     expect(ok(UpdateMeRequest, { displayName: "x".repeat(41) })).toBe(false);
     expect(ok(UpdateMeRequest, { displayName: "   " })).toBe(false);
     expect(ok(UpdateMeRequest, { displayName: 5 })).toBe(false);
-    // unknown keys are stripped, so a body cannot set the id, email or (before the friends task) the handle
-    expect(UpdateMeRequest.parse({ displayName: "Dana", id: "x", email: "a@b.c", handle: "dana" })).toEqual({ displayName: "Dana" });
+    // unknown keys are stripped, so a body cannot set the id or the email (the handle and the privacy switches are fields now)
+    expect(UpdateMeRequest.parse({ displayName: "Dana", id: "x", email: "a@b.c", handle: "dana" })).toEqual({ displayName: "Dana", handle: "dana" });
+    expect(UpdateMeRequest.parse({ displayName: "Dana", id: "x", email: "a@b.c" })).toEqual({ displayName: "Dana" });
   });
 
   it("parses the error body", () => {

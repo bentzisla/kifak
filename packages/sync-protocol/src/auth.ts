@@ -43,9 +43,16 @@ export const MeResponse = z.object({
 });
 export type MeResponse = z.infer<typeof MeResponse>;
 
-/** PATCH /v1/me. Only the fields present change; unknown keys are ignored (handle and privacy switches come later). */
+/**
+ * PATCH /v1/me. Only the fields present change; unknown keys are ignored. `handle` is length-bounded here and checked
+ * by `validateHandle` (friends.ts) plus the Worker's blocklist, so a bad one answers 400 `handle_invalid`, and a taken
+ * one 409 `handle_taken`.
+ */
 export const UpdateMeRequest = z.object({
   displayName: z.string().trim().min(1).max(40).optional(),
+  handle: z.string().max(64).optional(),
+  visibility: Visibility.optional(),
+  searchable: z.boolean().optional(),
 });
 export type UpdateMeRequest = z.infer<typeof UpdateMeRequest>;
 
