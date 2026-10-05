@@ -253,5 +253,25 @@ check(
   !msaExempt.json.warnings.some((w) => /لماذا/.test(w.message)),
 );
 
+console.log('item 8: lexicon importance (ADR 0008 §2)');
+const lexFiles = ['lexicon/items.yaml', 'lexicon/items.frames.yaml'];
+const withImportance = (value) => (edit) => lexFiles.forEach((f) => edit(f, (d) => { d.items.forEach((it) => { it.importance = value; }); }));
+const impWarnings = (r) => r.json.warnings.filter((w) => /importance missing/.test(w.message));
+check('item without importance is a warning (not an error)', v.code === 0 && impWarnings(v).length > 0 && !hasErr(v, /importance/));
+check('the warning names the item', impWarnings(v).some((w) => /\(w\.marhaba\)/.test(w.path)));
+const allImp = mutated(withImportance(2));
+check('importance on every item silences the warning', allImp.code === 0 && impWarnings(allImp).length === 0, JSON.stringify(allImp.json && allImp.json.warnings.slice(0, 2)));
+const oneImp = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].importance = 1; }));
+check('only the items still missing importance warn', impWarnings(oneImp).length === impWarnings(v).length - 1 && !impWarnings(oneImp).some((w) => /\(w\.marhaba\)/.test(w.path)));
+for (const ok of [1, 3, 5]) {
+  const r = mutated(withImportance(ok));
+  check(`importance ${ok} is accepted`, r.code === 0 && !hasErr(r, /importance/));
+}
+for (const bad of [0, 6, 2.5, -1, '2', null, true]) {
+  const r = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].importance = bad; }));
+  check(`importance ${JSON.stringify(bad)} is an error`, r.code === 1 && hasErr(r, /importance must be an integer 1-5/) &&
+    r.json.errors.some((e) => /\(w\.marhaba\)/.test(e.path)));
+}
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

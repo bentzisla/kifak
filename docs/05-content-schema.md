@@ -44,6 +44,7 @@ interface LexiconItem {
   pos?: "noun" | "verb" | "adj" | "adv" | "prep" | "pron" | "particle" | "phrase";
   root?: string;               // "ن ي ح"
   frequencyRank?: number;
+  importance?: 1 | 2 | 3 | 4 | 5; // 1 = everyday core … 5 = rare; missing counts as 3; weights review scheduling (adr/0008-retention-and-challenge.md §2)
   acceptedVariants?: string[]; // Arabic spellings/pronunciations accepted as correct (k/q/ʔ variants etc.)
   msaContrast?: { ar: string; note: string }; // ONLY way MSA appears (🚫 card)
   hearAlso?: { ar: string; heTranslit: string; region: string }[];

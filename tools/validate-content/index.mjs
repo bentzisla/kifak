@@ -195,6 +195,12 @@ function validateLexiconItem(item, file, idx, ctx) {
     report.error(file, where, `introducedIn must look like "u01.l1" (got ${JSON.stringify(item.introducedIn)})`);
   }
   if (!REVIEW_STATUSES.includes(item.reviewStatus)) report.error(file, where, `Invalid reviewStatus "${item.reviewStatus}"`);
+  // ADR 0008 §2: 1 = everyday core ... 5 = rare. Missing is a warning (counts as 3) until every item has it.
+  if (item.importance === undefined) {
+    report.warn(file, where, 'importance missing (integer 1-5: 1 = everyday core, 5 = rare; counts as 3; run `pnpm importance` for a draft)');
+  } else if (!Number.isInteger(item.importance) || item.importance < 1 || item.importance > 5) {
+    report.error(file, where, `importance must be an integer 1-5 (got ${JSON.stringify(item.importance)})`);
+  }
   checkArTexts(item, where, file, report);
 }
 
