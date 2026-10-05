@@ -1,0 +1,198 @@
+import type { ArText, Exercise, LexiconItem } from '@app/content-schema';
+import { normalizeArabic } from '../answer-match';
+import { resolveGender } from '../engine/answers';
+import type { ChallengeLevel } from './controller';
+import type { Skill } from './skills';
+
+/**
+ * Exercise transforms for the challenge controller (ADR 0008 §4). A transform only re-presents an exercise
+ * with its own authored answers: no new Arabic or Hebrew is produced. It is a whitelist, deterministic, and
+ * leaves an exercise unchanged whenever the correct answer cannot be derived unambiguously.
+ */
+
+/** Minimum skill level at which each transform applies. Tuning is a one-line change. */
+export const TRANSFORM_LEVELS = {
+  /** recognition: translate_select -> type_ar. */
+  translateToTyping: 1,
+  /** listening: listen_select -> listen_type. */
+  listenToDictation: 1,
+  /** production: tile_build word bank has half its distractors. */
+  halveDistractors: 1,
+  /** production: tile_build -> type_ar. */
+  tileToTyping: 2,
+  /** listening: slow-audio button hidden (UI flag). */
+  hideSlowAudio: 3,
+} as const satisfies Record<string, ChallengeLevel>;
+
+/** Dictating a sentence longer than this many words is too hard, so listen_select stays a choice. */
+export const LISTEN_TYPE_MAX_WORDS = 6;
+
+export interface TransformContext {
+  lexicon: Record<string, LexiconItem>;
+}
+
+export interface TransformUi {
+  /** Hide the slow-audio button until the first wrong answer. */
+  hideSlowAudio: boolean;
+}
+
+export interface TransformResult {
+  exercise: Exercise;
+  ui: TransformUi;
+}
+
+type Of<K extends Exercise['kind']> = Extract<Exercise, { kind: K }>;
+
+// ---- accepted-answer derivation ------------------------------------------------------------------
+
+/** Alternatives authored in one string, e.g. "أنا معلّم / أنا معلّمة". */
+const ALTERNATIVES = /\s+\/\s+/;
+
+function alternatives(s: string): string[] {
+  return s.split(ALTERNATIVES).map((p) => p.trim()).filter((p) => p !== '');
+}
+
+function uniqueArabic(xs: string[]): string[] {
+  const seen = new Set<string>();
+  return xs.filter((x) => {
+    const key = normalizeArabic(x);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function unique(xs: string[]): string[] {
+  return [...new Set(xs)];
+}
+
+interface Forms {
+  /** The base text's Arabic (alternatives split). */
+  base: string[];
+  /** Arabic addressed to a man / to a woman (the base when the text is not gendered). */
+  m: string[];
+  f: string[];
+  /** Base plus both gender forms, for exercises that cannot ask for one gender (listen_type). */
+  all: string[];
+  /** Hebrew transliterations of every form. */
+  translit: string[];
+  gendered: boolean;
+}
+
+function formsOf(text: ArText): Forms {
+  const base = uniqueArabic(alternatives(text.ar));
+  if (!text.byGender) {
+    return { base, m: base, f: base, all: base, translit: unique(alternatives(text.heTranslit)), gendered: false };
+  }
+  const m = resolveGender(text, 'm');
+  const f = resolveGender(text, 'f');
+  const mAr = uniqueArabic(alternatives(m.ar));
+  const fAr = uniqueArabic(alternatives(f.ar));
+  return {
+    base,
+    m: mAr,
+    f: fAr,
+    all: uniqueArabic([...base, ...mAr, ...fAr]),
+    translit: unique([...alternatives(m.heTranslit), ...alternatives(f.heTranslit)]),
+    gendered: true,
+  };
+}
+
+const BLANK = '___';
+
+function usable(forms: Forms[]): boolean {
+  const all = forms.flatMap((f) => f.all);
+  return all.length > 0 && all.every((a) => !a.includes(BLANK));
+}
+
+function wordCount(s: string): number {
+  return s.split(/\s+/).filter((w) => w !== '').length;
+}
+
+function withExplain(explainHe: string | undefined): { explainHe?: string } {
+  return explainHe === undefined ? {} : { explainHe };
+}
+
+// ---- the transforms ------------------------------------------------------------------------------
+
+/** type_ar from a Hebrew prompt and the Arabic texts that answer it; `undefined` when that is not derivable. */
+function typeArFrom(promptHe: string, texts: ArText[], explainHe: string | undefined): Of<'type_ar'> | undefined {
+  const forms = texts.map(formsOf);
+  if (!usable(forms)) return undefined;
+  const answers = uniqueArabic(forms.flatMap((f) => f.base));
+  const translit = unique(forms.flatMap((f) => f.translit));
+  return {
+    kind: 'type_ar',
+    ...withExplain(explainHe),
+    promptHe,
+    answers,
+    ...(forms.some((f) => f.gendered)
+      ? { answersByGender: { m: uniqueArabic(forms.flatMap((f) => f.m)), f: uniqueArabic(forms.flatMap((f) => f.f)) } }
+      : {}),
+    ...(translit.length > 0 ? { answersTranslit: translit } : {}),
+  };
+}
+
+function translateSelectToTypeAr(ex: Of<'translate_select'>): Exercise | undefined {
+  const correct = ex.options[ex.answer];
+  return correct ? typeArFrom(ex.promptHe, [correct], ex.explainHe) : undefined;
+}
+
+function tileBuildToTypeAr(ex: Of<'tile_build'>): Exercise | undefined {
+  return typeArFrom(ex.promptHe, [ex.answer, ...(ex.alsoAccept ?? [])], ex.explainHe);
+}
+
+function listenSelectToListenType(ex: Of<'listen_select'>, ctx: TransformContext): Exercise | undefined {
+  const text = typeof ex.prompt === 'string' ? ctx.lexicon[ex.prompt]?.text : ex.prompt;
+  if (!text) return undefined;
+  const forms = formsOf(text);
+  if (!usable([forms]) || forms.all.some((a) => wordCount(a) > LISTEN_TYPE_MAX_WORDS)) return undefined;
+  return {
+    kind: 'listen_type',
+    ...withExplain(ex.explainHe),
+    audio: ex.prompt,
+    answers: forms.all,
+    ...(forms.translit.length > 0 ? { answersTranslit: forms.translit } : {}),
+  };
+}
+
+function halveDistractors(ex: Of<'tile_build'>): Exercise {
+  const keep = Math.ceil(ex.distractors.length / 2);
+  return keep === ex.distractors.length ? ex : { ...ex, distractors: ex.distractors.slice(0, keep) };
+}
+
+function transformKind(ex: Exercise, levels: Record<Skill, ChallengeLevel>, ctx: TransformContext): Exercise {
+  switch (ex.kind) {
+    case 'translate_select':
+      return levels.recognition >= TRANSFORM_LEVELS.translateToTyping ? (translateSelectToTypeAr(ex) ?? ex) : ex;
+    case 'listen_select':
+      return levels.listening >= TRANSFORM_LEVELS.listenToDictation ? (listenSelectToListenType(ex, ctx) ?? ex) : ex;
+    case 'tile_build': {
+      if (levels.production >= TRANSFORM_LEVELS.tileToTyping) {
+        const typed = tileBuildToTypeAr(ex);
+        if (typed) return typed;
+      }
+      return levels.production >= TRANSFORM_LEVELS.halveDistractors ? halveDistractors(ex) : ex;
+    }
+    default:
+      return ex;
+  }
+}
+
+/**
+ * Re-present `ex` for the learner's current challenge levels. Level 0 everywhere returns the same object.
+ * `ui.hideSlowAudio` is decided from the original kind, so it also applies to a listen_select that stays a choice.
+ */
+export function transformExercise(
+  ex: Exercise,
+  levels: Record<Skill, ChallengeLevel>,
+  ctx: TransformContext,
+): TransformResult {
+  return {
+    exercise: transformKind(ex, levels, ctx),
+    ui: {
+      hideSlowAudio:
+        levels.listening >= TRANSFORM_LEVELS.hideSlowAudio && (ex.kind === 'listen_select' || ex.kind === 'listen_type'),
+    },
+  };
+}

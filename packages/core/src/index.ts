@@ -3,6 +3,7 @@ export * from './progress';
 export * from './srs';
 export * from './engine';
 export * from './practice';
+export * from './challenge';
 export * from './tts/translitToArabic';
 export * from './tts/ttsKey';
 export * from './text/gendered';
