@@ -1,0 +1,16 @@
+{
+  "packVersion": 1,
+  "schemaVersion": 1,
+  "contentVersion": "0000000000000000",
+  "minAppVersion": "0.0.0",
+  "lexicon": { "file": "lexicon.00112233445566ff.json", "size": 27, "sha256": "fixture" },
+  "units": {
+    "u01": {
+      "file": "units/u01.0123456789abcdef.json",
+      "size": 29,
+      "sha256": "fixture",
+      "audio": { "file": "audio/u01.fedcba9876543210.bin", "size": 8, "sha256": "fixture", "clips": 0 }
+    }
+  },
+  "order": ["u01"]
+}

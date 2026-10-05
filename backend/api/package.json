@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "test": "vitest run",
+    "assemble": "node scripts/assemble-public.mjs",
+    "dev": "node scripts/assemble-public.mjs && wrangler dev",
+    "test": "node scripts/assemble-public.mjs --fixture && vitest run",
     "typecheck": "tsc --noEmit",
-    "deploy": "wrangler deploy",
+    "deploy": "node scripts/assemble-public.mjs && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply arabic --local",
     "db:migrate:remote": "wrangler d1 migrations apply arabic --remote"
   },
