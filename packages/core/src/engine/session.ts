@@ -1,4 +1,8 @@
-import type { Exercise, ItemId, Lesson } from '@app/content-schema';
+import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
+import type { ChallengeLevel } from '../challenge/controller';
+import { latencyFlag, type LatencyFlag } from '../challenge/latency';
+import type { Skill } from '../challenge/skills';
+import { transformExercise, type TransformUi } from '../challenge/transforms';
 import {
   checkAnswer,
   isGraded,
@@ -11,6 +15,7 @@ import {
   type CheckResult,
   type Verdict,
 } from './answers';
+import { isCheckpointLessonId } from './checkpoint';
 import {
   constituentCredit,
   constituentTextOfDialogueLine,
@@ -31,6 +36,10 @@ import {
  *    match_pairs is never re-queued (every pair was eventually matched; the mistake only costs accuracy);
  *  - `almost` and `correct` complete the exercise;
  *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict = whole dialogue re-queued;
+ *  - `createSession` opts (all optional): `levels` runs every exercise through the challenge transforms (ADR 0008 §4;
+ *    never in `real_life`, checkpoint or review lessons) and keeps the original kind and UI flags on the slot;
+ *    `medianLatencyMs` + the `timing` passed to `submit` turn very fast / slow first-try answers into `easy` / `hard`
+ *    item grades (ADR 0008 §5). With none of them a session behaves exactly as before;
  *  - item outcomes (FSRS grades) come from `testedItems` (whole-text match) and, for the items inside a sentence, from
  *    `constituentCredit` (token match, see constituents.ts); pass `ctx.introducedBefore` (`introducedByLesson`) so Arabic
  *    shared with a later item is credited to the item the lesson has introduced, and no item is credited early.
@@ -42,9 +51,57 @@ export interface SessionPrefs {
 }
 
 export interface SessionExercise {
+  /** What the learner sees; the authored exercise unless a challenge transform re-presented it. */
   exercise: Exercise;
   /** Index in the authored `lesson.exercises` (stable id of the exercise within the lesson). */
   authoredIndex: number;
+  /** The authored kind. Set only when `createSession` ran the transforms (`opts.levels`). */
+  originalKind?: Exercise['kind'];
+  /** Presentation flags from the transforms (e.g. hide the slow-audio button). Set together with `originalKind`. */
+  ui?: TransformUi;
+}
+
+/** Options of `createSession`. Every field is optional. */
+export interface SessionOptions {
+  /** Challenge levels (`levelsOf(challengeState)`): each exercise goes through `transformExercise`. */
+  levels?: Record<Skill, ChallengeLevel>;
+  /** The lexicon the transforms read (a `listen_select` prompt can be an ItemId). */
+  lexicon?: Record<string, LexiconItem>;
+  /** The lesson's type when it is not `lesson.type`. `real_life` lessons are never transformed. */
+  lessonType?: Lesson['type'];
+  /** The learner's median answer time per kind (see `medianLatenciesByKind`), for the `easy` / slow grades. */
+  medianLatencyMs?: Partial<Record<Exercise['kind'], number>>;
+}
+
+/** When the exercise was shown and answered, in ms epoch (the UI's clock; core never reads one). */
+export interface AnswerTiming {
+  shownAt: number;
+  answeredAt: number;
+}
+
+/** One user line of a dialogue, as answered on the first attempt. */
+export interface FirstTryLine {
+  verdict: Verdict;
+  userTask: 'speak' | 'select' | 'tile_build';
+  /** The answer was "I said it right" (a `self` answer). */
+  self: boolean;
+  /**
+   * The items to review if the line is missed: the lexicon items the line's whole text is
+   * (`testedItemsOfDialogueLine`) plus the items inside the sentence its verdict puts at risk (constituent credit).
+   */
+  items: ItemId[];
+}
+
+/** Facts about a slot's first attempt, kept for `finishSession`. */
+export interface FirstTryInfo {
+  /** The kind the learner saw (after transforms). */
+  kind: Exercise['kind'];
+  /** The answer was "I said it right" (a `self` answer). */
+  self: boolean;
+  /** Time between `shownAt` and `answeredAt`, when the UI passed valid timing. */
+  ms?: number;
+  /** dialogue only: one entry per user task line. */
+  lines?: FirstTryLine[];
 }
 
 export interface QueueEntry {
@@ -57,12 +114,17 @@ export interface QueueEntry {
 /**
  * Accumulated per-item outcome across all attempts in this session. `wrong` (again) and `almost` (hard) come from
  * an exercise that is the item's whole text; `weak` (hard) from a sentence the item only occurs in, which was
- * missed or almost right without the diff blaming this item. No flag at all = good.
+ * missed or almost right without the diff blaming this item; `slow` (hard) and `easy` come from answer latency.
+ * Precedence: wrong > almost / weak / slow > easy > good (no flag).
  */
 export interface ItemOutcome {
   wrong: boolean;
   almost: boolean;
   weak: boolean;
+  /** A first-try correct answer much slower than the learner's median (or a choice after 12 s): FSRS `hard`. */
+  slow: boolean;
+  /** A first-try correct production answer much faster than the median: FSRS `easy` when nothing else is flagged. */
+  easy: boolean;
 }
 
 export interface SessionState {
@@ -80,6 +142,15 @@ export interface SessionState {
   readonly itemOutcomes: Readonly<Record<ItemId, ItemOutcome>>;
   /** Number of submitted answers (including repeats). */
   readonly attempts: number;
+  /** slot -> facts about the first attempt (graded exercises only); feeds the summary's skill outcomes and latencies. */
+  readonly firstTryInfo: Readonly<Record<number, FirstTryInfo>>;
+  /** Personal median answer time per kind, from `createSession` opts. */
+  readonly medianLatencyMs?: Readonly<Partial<Record<Exercise['kind'], number>>>;
+  /**
+   * True when the caller opted into the challenge / latency inputs (`createSession` opts, or timing on `submit`):
+   * `finishSession` then also reports `skillOutcomes`, `latencies` and `productionFirstTryCorrect`.
+   */
+  readonly tracking: boolean;
 }
 
 const SPEAK_KINDS = new Set<string>(['speak', 'speak_respond']);
@@ -97,10 +168,25 @@ function removedByPrefs(e: Exercise, prefs: SessionPrefs): boolean {
   return false;
 }
 
-export function createSession(lesson: Lesson, prefs: SessionPrefs): SessionState {
-  const exercises = lesson.exercises
+const REVIEW_LESSON_PREFIX = 'review.';
+
+/** Story (`real_life`) questions have many valid answers, so they, checkpoints and reviews run as authored. */
+function transformsAllowed(lesson: Lesson, lessonType: Lesson['type']): boolean {
+  return lessonType !== 'real_life' && !isCheckpointLessonId(lesson.id) && !lesson.id.startsWith(REVIEW_LESSON_PREFIX);
+}
+
+export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: SessionOptions): SessionState {
+  const authored = lesson.exercises
     .map((exercise, authoredIndex) => ({ exercise, authoredIndex }))
     .filter((x) => !removedByPrefs(x.exercise, prefs));
+  const levels = opts?.levels;
+  const transform = levels !== undefined && transformsAllowed(lesson, opts?.lessonType ?? lesson.type);
+  const exercises: SessionExercise[] = transform
+    ? authored.map((x) => {
+        const t = transformExercise(x.exercise, levels, { lexicon: opts?.lexicon ?? {} });
+        return { exercise: t.exercise, authoredIndex: x.authoredIndex, originalKind: x.exercise.kind, ui: t.ui };
+      })
+    : authored;
   return {
     lessonId: lesson.id,
     exercises,
@@ -112,6 +198,9 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs): SessionState
     firstTry: {},
     itemOutcomes: {},
     attempts: 0,
+    firstTryInfo: {},
+    ...(opts?.medianLatencyMs ? { medianLatencyMs: opts.medianLatencyMs } : {}),
+    tracking: opts !== undefined,
   };
 }
 
@@ -149,7 +238,7 @@ export function progress(state: SessionState, intra = 0): number {
   return Math.min(1, (state.completedGraded + passed + partial) / total);
 }
 
-const NO_OUTCOME: ItemOutcome = { wrong: false, almost: false, weak: false };
+const NO_OUTCOME: ItemOutcome = { wrong: false, almost: false, weak: false, slow: false, easy: false };
 
 function markItems(
   outcomes: Record<ItemId, ItemOutcome>,
@@ -172,15 +261,35 @@ function markConstituents(outcomes: Record<ItemId, ItemOutcome>, credit: Constit
   return next;
 }
 
-/** Whole-text items first (their rules are exact), then the items inside the sentence that were not already graded. */
+/** The latency flag of a first-try correct answer, set on the items that answer was credited to. */
+function markLatency(
+  outcomes: Record<ItemId, ItemOutcome>,
+  ids: readonly ItemId[],
+  flag: LatencyFlag,
+): Record<ItemId, ItemOutcome> {
+  const next = { ...outcomes };
+  for (const id of ids) {
+    const prev = next[id] ?? NO_OUTCOME;
+    next[id] = flag === 'slow' ? { ...prev, slow: true } : { ...prev, easy: true };
+  }
+  return next;
+}
+
+/**
+ * Whole-text items first (their rules are exact), then the items inside the sentence that were not already graded.
+ * `latency` (only ever given for a first-try correct answer) flags every item the exercise credited.
+ */
 function markExercise(
   outcomes: Record<ItemId, ItemOutcome>,
   whole: readonly ItemId[],
   texts: readonly string[],
   result: Pick<CheckResult, 'verdict' | 'diff'>,
   ctx: AnswerContext,
+  latency?: LatencyFlag,
 ): Record<ItemId, ItemOutcome> {
-  return markConstituents(markItems(outcomes, whole, result.verdict), constituentCredit(texts, result, ctx, whole));
+  const credit = constituentCredit(texts, result, ctx, whole);
+  const marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
+  return latency && result.verdict === 'correct' ? markLatency(marked, [...whole, ...credit.good], latency) : marked;
 }
 
 function recordItems(
@@ -189,6 +298,7 @@ function recordItems(
   answer: Answer,
   result: CheckResult,
   ctx: AnswerContext,
+  latency?: LatencyFlag,
 ): Record<ItemId, ItemOutcome> {
   if (exercise.kind === 'dialogue' && result.lines) {
     let out = outcomes;
@@ -209,21 +319,53 @@ function recordItems(
     let out = outcomes;
     exercise.pairs.forEach((pair, i) => {
       const v: Verdict = result.verdict === 'wrong' && (!missed || missed.includes(i)) ? 'wrong' : 'correct';
-      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx);
+      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx, latency);
     });
     return out;
   }
-  return markExercise(outcomes, testedItems(exercise, ctx.lexicon, ctx), constituentTexts(exercise, ctx), result, ctx);
+  return markExercise(outcomes, testedItems(exercise, ctx.lexicon, ctx), constituentTexts(exercise, ctx), result, ctx, latency);
+}
+
+/** Milliseconds between `shownAt` and `answeredAt`; `undefined` when there is no usable timing. */
+function elapsedMs(timing: AnswerTiming | undefined): number | undefined {
+  if (!timing) return undefined;
+  const ms = timing.answeredAt - timing.shownAt;
+  return Number.isFinite(ms) && ms >= 0 ? ms : undefined;
+}
+
+function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult, ctx: AnswerContext, ms: number | undefined): FirstTryInfo {
+  const info: FirstTryInfo = { kind: exercise.kind, self: answer.kind === 'self', ...(ms === undefined ? {} : { ms }) };
+  if (exercise.kind !== 'dialogue' || !result.lines) return info;
+  return {
+    ...info,
+    lines: exercise.lines.filter(isUserTaskLine).map((line, i) => {
+      const lineResult = result.lines![i] ?? result;
+      const whole = testedItemsOfDialogueLine(line, ctx.lexicon, ctx);
+      // A sentence is rarely a lexicon item itself: also keep the items inside it that this miss would put at risk.
+      const credit = constituentCredit([constituentTextOfDialogueLine(line, ctx.addressGender)], lineResult, ctx, whole);
+      return {
+        verdict: lineResult.verdict,
+        userTask: line.userTask!,
+        self: answer.kind === 'dialogue' && answer.lines[i]?.kind === 'self',
+        items: [...new Set([...whole, ...credit.wrong, ...credit.weak])],
+      };
+    }),
+  };
 }
 
 /**
  * Grade the current exercise. Returns the new state (phase 'feedback', wrong answers appended to the queue)
  * and the result. Throws if there is no current exercise, it is not graded, or it was already answered.
+ *
+ * `timing` (optional, the UI's ms clock) is kept for the summary's `latencies`; a first-try CORRECT answer that was
+ * much faster / slower than `opts.medianLatencyMs` for its kind (or a choice after 12 s) also flags the items it
+ * credited (see `latencyFlag`). Without timing nothing changes.
  */
 export function submit(
   state: SessionState,
   answer: Answer,
   ctx: AnswerContext,
+  timing?: AnswerTiming,
 ): { state: SessionState; result: CheckResult } {
   const cur = current(state);
   if (!cur) throw new Error('Session is finished');
@@ -232,7 +374,13 @@ export function submit(
 
   const result = checkAnswer(cur.exercise, answer, ctx);
   const requeue = result.verdict === 'wrong' && cur.exercise.kind !== 'match_pairs';
-  const firstTry = cur.attempt === 0 ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
+  const first = cur.attempt === 0;
+  const firstTry = first ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
+  const ms = elapsedMs(timing);
+  const latency =
+    first && result.verdict === 'correct' && ms !== undefined
+      ? latencyFlag(cur.exercise.kind, ms, state.medianLatencyMs?.[cur.exercise.kind])
+      : undefined;
   return {
     result,
     state: {
@@ -242,8 +390,10 @@ export function submit(
       queue: requeue ? [...state.queue, { slot: cur.slot, attempt: cur.attempt + 1 }] : state.queue,
       completedGraded: state.completedGraded + (requeue ? 0 : 1),
       firstTry,
-      itemOutcomes: recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx),
+      firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms) } : state.firstTryInfo,
+      itemOutcomes: recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency),
       attempts: state.attempts + 1,
+      tracking: state.tracking || ms !== undefined,
     },
   };
 }
