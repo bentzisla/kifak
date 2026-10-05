@@ -1,0 +1,226 @@
+import { levelEstimate } from '@app/core';
+import { describe, expect, it } from 'vitest';
+
+import { course, getUnit } from '@/data/content';
+
+import { agoHe } from './ago';
+import {
+  friendLevel,
+  friendStreakNow,
+  friendWeek,
+  groupDigits,
+  lastActiveKind,
+  plannedSectionsOf,
+  sortFriends,
+  unitIdOfStep,
+  unitInfoOf,
+  viewerSunday,
+  type CourseIndex,
+} from './display';
+import { friendRow, SUNDAY, TODAY } from './testing/harness';
+
+const states = (w: ReturnType<typeof friendWeek>) => w.days.map((d) => d.state[0]).join('');
+const todayIndex = (w: ReturnType<typeof friendWeek>) => w.days.findIndex((d) => d.today);
+
+describe('friendWeek', () => {
+  it("reads bit i of the mask as day i of the friend's week, Sunday first", () => {
+    // 2026-10-14 is a Wednesday. Active: Sunday, Monday, Wednesday (today).
+    const w = friendWeek(friendRow(1, { weekDaysMask: 0b0001011, weekStart: SUNDAY }), TODAY);
+    expect(states(w)).toBe('aamafff');
+    expect(w.activeCount).toBe(3);
+    expect(todayIndex(w)).toBe(3);
+    expect(w.stale).toBe(false);
+    expect(w.strengthened).toBe(5);
+  });
+
+  it('marks days up to today without a bit as missed and later days as future', () => {
+    const w = friendWeek(friendRow(1, { weekDaysMask: 0b0000001 }), TODAY);
+    expect(states(w)).toBe('ammmfff'); // Sun active, Mon..Wed missed (Wed is today, not yet active), Thu..Sat future
+  });
+
+  it('treats a weekStart earlier than the viewer\'s current Sunday as an empty week', () => {
+    const w = friendWeek(friendRow(1, { weekStart: '2026-10-04', weekDaysMask: 0b1111111, strengthenedWeek: 12 }), TODAY);
+    expect(w.stale).toBe(true);
+    expect(w.activeCount).toBe(0);
+    expect(w.strengthened).toBe(0);
+    expect(todayIndex(w)).toBe(3); // the viewer's own week frame, with today marked
+    expect(states(w)).toBe('mmmmfff');
+  });
+
+  it('rolls over on the viewer\'s Sunday: last week\'s data goes empty, a friend already on the new week shows', () => {
+    const sunday = '2026-10-18';
+    expect(viewerSunday(sunday)).toBe(sunday);
+    const stale = friendWeek(friendRow(1, { weekStart: SUNDAY, weekDaysMask: 0b0111111 }), sunday);
+    expect(stale.stale).toBe(true);
+    expect(stale.activeCount).toBe(0);
+    expect(states(stale)).toBe('mffffff');
+    expect(todayIndex(stale)).toBe(0);
+
+    const fresh = friendWeek(friendRow(1, { weekStart: sunday, weekDaysMask: 0b0000001, lastActiveDay: sunday }), sunday);
+    expect(fresh.stale).toBe(false);
+    expect(states(fresh)).toBe('affffff');
+    expect(fresh.activeCount).toBe(1);
+  });
+
+  it('keeps a week that is a day ahead (the friend is east of the viewer) and marks no today', () => {
+    // The viewer is on Saturday 2026-10-17; the friend's clock already says Sunday 2026-10-18.
+    const w = friendWeek(friendRow(1, { weekStart: '2026-10-18', weekDaysMask: 0b0000001 }), '2026-10-17');
+    expect(w.stale).toBe(false);
+    expect(states(w)).toBe('affffff');
+    expect(todayIndex(w)).toBe(-1);
+  });
+
+  it('counts a full week', () => {
+    const w = friendWeek(friendRow(1, { weekDaysMask: 127 }), '2026-10-17');
+    expect(w.activeCount).toBe(7);
+    expect(todayIndex(w)).toBe(6);
+  });
+});
+
+describe('friendStreakNow', () => {
+  it('is alive through yesterday and 0 after that', () => {
+    expect(friendStreakNow({ streakCurrent: 12, lastActiveDay: TODAY }, TODAY)).toBe(12);
+    expect(friendStreakNow({ streakCurrent: 12, lastActiveDay: '2026-10-13' }, TODAY)).toBe(12);
+    expect(friendStreakNow({ streakCurrent: 12, lastActiveDay: '2026-10-12' }, TODAY)).toBe(0);
+    expect(friendStreakNow({ streakCurrent: 12, lastActiveDay: '2026-10-15' }, TODAY)).toBe(12); // friend is a day ahead
+    expect(friendStreakNow({ streakCurrent: 0, lastActiveDay: null }, TODAY)).toBe(0);
+  });
+});
+
+describe('lastActiveKind', () => {
+  const at = (day: string | null) => lastActiveKind({ lastActiveDay: day }, TODAY);
+  it('says today, yesterday, N days, a month, or none', () => {
+    expect(at(TODAY)).toEqual({ kind: 'today' });
+    expect(at('2026-10-15')).toEqual({ kind: 'today' });
+    expect(at('2026-10-13')).toEqual({ kind: 'yesterday' });
+    expect(at('2026-10-12')).toEqual({ kind: 'days', n: 2 });
+    expect(at('2026-09-14')).toEqual({ kind: 'days', n: 30 });
+    expect(at('2026-09-13')).toEqual({ kind: 'month' });
+    expect(at(null)).toEqual({ kind: 'none' });
+  });
+});
+
+describe('sortFriends', () => {
+  it('orders by recent activity, people with none last, then by name, and never by anything else', () => {
+    const rows = [
+      friendRow(1, { displayName: 'Dana', lastActiveDay: '2026-10-10' }),
+      friendRow(2, { displayName: 'Noa', lastActiveDay: null }),
+      friendRow(3, { displayName: 'Ben', lastActiveDay: TODAY, streakCurrent: 0 }),
+      friendRow(4, { displayName: 'Alon', lastActiveDay: TODAY, streakCurrent: 99, completedLessons: 400 }),
+      friendRow(5, { displayName: 'דנה', lastActiveDay: '2026-10-13' }),
+    ];
+    expect(sortFriends(rows).map((r) => r.displayName)).toEqual(['Alon', 'Ben', 'דנה', 'Dana', 'Noa']);
+  });
+
+  it('does not change its input and is stable for equal rows', () => {
+    const rows = [friendRow(1, { displayName: 'A' }), friendRow(2, { displayName: 'A' })];
+    const copy = [...rows];
+    expect(sortFriends(rows).map((r) => r.id)).toEqual([rows[0]!.id, rows[1]!.id]);
+    expect(rows).toEqual(copy);
+  });
+
+  it('has no XP field to sort by', () => {
+    expect('totalXp' in friendRow(1)).toBe(false);
+  });
+});
+
+describe('the current unit', () => {
+  const index: CourseIndex = {
+    sections: [
+      { id: 0, units: [{ id: 'u00', titleHe: 'צלילים' }] },
+      { id: 1, units: [{ id: 'u01', titleHe: 'שלום' }, { id: 'u02', titleHe: 'נעים להכיר' }] },
+      { id: 2, units: [{ id: 'u09', titleHe: 'אוכל' }] },
+    ],
+  };
+
+  it('takes the unit id from any kind of step', () => {
+    expect(unitIdOfStep('lesson:u07.l3')).toBe('u07');
+    expect(unitIdOfStep('checkpoint:u05')).toBe('u05');
+    expect(unitIdOfStep('unittest:u08')).toBe('u08');
+    expect(unitIdOfStep(null)).toBeNull();
+    expect(unitIdOfStep('garbage')).toBeNull();
+  });
+
+  it('numbers units across sections, section 0 as 0', () => {
+    expect(unitInfoOf('lesson:u00.l1', index)).toEqual({ unitId: 'u00', number: 0, title: 'צלילים' });
+    expect(unitInfoOf('lesson:u01.l2', index)).toEqual({ unitId: 'u01', number: 1, title: 'שלום' });
+    expect(unitInfoOf('checkpoint:u02', index)).toEqual({ unitId: 'u02', number: 2, title: 'נעים להכיר' });
+    expect(unitInfoOf('lesson:u09.l1', index)).toEqual({ unitId: 'u09', number: 3, title: 'אוכל' });
+  });
+
+  it('is null without a step or for a unit the course does not have', () => {
+    expect(unitInfoOf(null, index)).toBeNull();
+    expect(unitInfoOf('lesson:u99.l1', index)).toBeNull();
+  });
+
+  it('agrees with the learner\'s own numbering on the real course', () => {
+    expect(unitInfoOf('lesson:u00.l1', course.course)).toMatchObject({ number: 0, title: 'צלילים' });
+    expect(unitInfoOf('lesson:u01.l1', course.course)).toMatchObject({ number: 1, title: 'שלום! מה נשמע?' });
+    expect(unitInfoOf('lesson:u09.l1', course.course)).toMatchObject({ number: 9, title: 'אוכל ושתייה' });
+  });
+});
+
+describe('friendLevel', () => {
+  const index: CourseIndex = {
+    sections: [
+      { id: 0, units: [{ id: 'u00', titleHe: 'a' }] },
+      { id: 1, units: [{ id: 'u01', titleHe: 'b' }, { id: 'u02', titleHe: 'c' }] },
+      { id: 2, units: [{ id: 'u03', titleHe: 'd' }] },
+      { id: 3, units: [] },
+    ],
+  };
+  const lessons: Record<string, number> = { u00: 3, u01: 5, u02: 5 };
+  const sections = plannedSectionsOf(index, (id) => lessons[id]);
+
+  it('plans lessons per section like the learner\'s level map (authored count, 5 when unknown, 20 for an empty section)', () => {
+    expect(sections).toEqual([
+      { id: 0, plannedLessons: 3 },
+      { id: 1, plannedLessons: 10 },
+      { id: 2, plannedLessons: 5 },
+      { id: 3, plannedLessons: 20 },
+    ]);
+  });
+
+  it('is Pre-A1 at the start and climbs with completed lessons', () => {
+    expect(friendLevel(0, sections)).toMatchObject({ level: 'Pre-A1', nextLevel: 'A1', position: 0 });
+    expect(friendLevel(5, sections).level).toBe('Pre-A1');
+    expect(friendLevel(10, sections)).toMatchObject({ level: 'A1' });
+    expect(friendLevel(20, sections).level).toBe('A2');
+  });
+
+  it('is the very same estimate the learner sees', () => {
+    const real = plannedSectionsOf(course.course, (id) => getUnit(id)?.lessonsData.length);
+    for (const done of [0, 7, 20, 40, 80]) {
+      const own = levelEstimate({ sections: real, completedLessons: done, dailyGoalMinutes: 20 });
+      expect(friendLevel(done, real)).toEqual({ level: own.level, nextLevel: own.nextLevel, position: own.position, fractionToNext: own.fractionToNext });
+    }
+  });
+});
+
+describe('agoHe', () => {
+  const t = 1_000_000_000_000;
+  it('keeps the boundaries of docs/screens/account.md', () => {
+    expect(agoHe(t, t)).toBe('עכשיו');
+    expect(agoHe(t, t + 59_000)).toBe('עכשיו');
+    expect(agoHe(t, t + 60_000)).toBe('לפני דקה');
+    expect(agoHe(t, t + 2 * 60_000)).toBe("לפני 2 דק'");
+    expect(agoHe(t, t + 59 * 60_000 + 59_000)).toBe("לפני 59 דק'");
+    expect(agoHe(t, t + 3_600_000)).toBe('לפני שעה');
+    expect(agoHe(t, t + 2 * 3_600_000)).toBe('לפני שעתיים');
+    expect(agoHe(t, t + 23 * 3_600_000 + 59 * 60_000)).toBe('לפני 23 שעות');
+    expect(agoHe(t, t + 24 * 3_600_000)).toBe('לפני יום');
+    expect(agoHe(t, t + 48 * 3_600_000)).toBe('לפני יומיים');
+    expect(agoHe(t, t + 5 * 86_400_000)).toBe('לפני 5 ימים');
+  });
+  it('reads a clock that runs behind as now', () => {
+    expect(agoHe(t + 10 * 60_000, t)).toBe('עכשיו');
+  });
+});
+
+describe('groupDigits', () => {
+  it('adds thousands separators', () => {
+    expect(groupDigits(12340)).toBe('12,340');
+    expect(groupDigits(999)).toBe('999');
+    expect(groupDigits(1000000)).toBe('1,000,000');
+  });
+});

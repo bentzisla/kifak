@@ -1,0 +1,146 @@
+/*
+ * What the Friends screens show about another person, derived from the wire rows (docs/screens/friends.md §3.1).
+ * Pure: the viewer's local day and the course are passed in, nothing here reads a clock or the app's data layer.
+ *
+ * Days are the FRIEND's local days, the viewer's `today` is the viewer's, so every rule is tolerant by a day.
+ * Nothing in here looks at XP: a list is sorted by recent activity only.
+ */
+import { addLocalDays, dayDiff, levelEstimate, weekdaySun0, type Level, type LevelSection } from '@app/core';
+import type { FriendRow } from '@app/sync-protocol';
+
+// ---- The week -----------------------------------------------------------------------------------------------------
+
+/** Hebrew weekday letters, Sunday first (the civil week of ProgressHistory). */
+export const HE_WEEKDAY = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'] as const;
+
+export type DayState = 'active' | 'missed' | 'future';
+export type WeekDay = { state: DayState; today: boolean };
+export type FriendWeek = {
+  /** Seven days, Sunday first. */
+  days: WeekDay[];
+  activeCount: number;
+  /** Words strengthened this week; 0 when the friend's week is older than the viewer's. */
+  strengthened: number;
+  /** The friend has not synced since an earlier week: the whole week reads as empty. */
+  stale: boolean;
+};
+
+/** The Sunday of the viewer's current week. */
+export const viewerSunday = (today: string): string => addLocalDays(today, -weekdaySun0(today));
+
+/**
+ * The seven dots. A `weekStart` earlier than the viewer's current Sunday means the friend has not been seen since an
+ * earlier week: every dot is empty and nothing counts as strengthened. Otherwise bit i of the mask is day i of the
+ * friend's week; days up to `today` without a bit are missed, later days are still to come.
+ */
+export function friendWeek(row: Pick<FriendRow, 'weekDaysMask' | 'weekStart' | 'strengthenedWeek'>, today: string): FriendWeek {
+  const sunday = viewerSunday(today);
+  const stale = row.weekStart < sunday;
+  const mask = stale ? 0 : row.weekDaysMask;
+  const start = stale ? sunday : row.weekStart;
+  const todayIndex = dayDiff(start, today); // may be outside 0..6 when the friend's clock is a day ahead
+  const days: WeekDay[] = Array.from({ length: 7 }, (_, i) => {
+    const active = ((mask >> i) & 1) === 1;
+    const state: DayState = active ? 'active' : i <= todayIndex ? 'missed' : 'future';
+    return { state, today: i === todayIndex };
+  });
+  return { days, activeCount: days.filter((d) => d.state === 'active').length, strengthened: stale ? 0 : row.strengthenedWeek, stale };
+}
+
+/** The friend's streak as it stands for the viewer: alive only while the last active day is today, yesterday or later. */
+export function friendStreakNow(row: Pick<FriendRow, 'streakCurrent' | 'lastActiveDay'>, today: string): number {
+  if (row.lastActiveDay === null) return 0;
+  return dayDiff(row.lastActiveDay, today) <= 1 ? row.streakCurrent : 0;
+}
+
+// ---- Last active --------------------------------------------------------------------------------------------------
+
+export type LastActive = { kind: 'none' } | { kind: 'today' } | { kind: 'yesterday' } | { kind: 'days'; n: number } | { kind: 'month' };
+
+export function lastActiveKind(row: Pick<FriendRow, 'lastActiveDay'>, today: string): LastActive {
+  if (row.lastActiveDay === null) return { kind: 'none' };
+  const n = dayDiff(row.lastActiveDay, today);
+  if (n <= 0) return { kind: 'today' };
+  if (n === 1) return { kind: 'yesterday' };
+  return n <= 30 ? { kind: 'days', n } : { kind: 'month' };
+}
+
+/**
+ * Most recently active first, people with no activity last, then by name. The same function orders the server's answer
+ * and the cache, so the order never jumps between offline and online. Never looks at XP (a row has none).
+ */
+export function sortFriends<T extends Pick<FriendRow, 'lastActiveDay' | 'displayName'>>(rows: readonly T[]): T[] {
+  return [...rows].sort((a, b) => {
+    if (a.lastActiveDay !== b.lastActiveDay) {
+      if (a.lastActiveDay === null) return 1;
+      if (b.lastActiveDay === null) return -1;
+      return a.lastActiveDay < b.lastActiveDay ? 1 : -1;
+    }
+    return a.displayName.localeCompare(b.displayName, 'he');
+  });
+}
+
+// ---- Unit and level -----------------------------------------------------------------------------------------------
+
+/** The course index (`course.course` of the bundle): sections in order, each with its units. */
+export type CourseIndex = {
+  sections: readonly { id: number; units: readonly { id: string; titleHe: string }[] }[];
+};
+
+/** `lesson:u07.l3`, `checkpoint:u05` and `unittest:u08` all name a unit. */
+export function unitIdOfStep(stepId: string | null): string | null {
+  if (!stepId) return null;
+  const m = /^(?:lesson|checkpoint|unittest):([a-z0-9]+)/.exec(stepId);
+  return m ? m[1]! : null;
+}
+
+export type UnitInfo = {
+  unitId: string;
+  /** 0 for the sounds unit of section 0, which is shown by its title alone; later units count from 1. */
+  number: number;
+  title: string;
+};
+
+/** The unit a friend is on, numbered like the learner's own Continue caption. Null when there is no step or the course lacks it. */
+export function unitInfoOf(stepId: string | null, course: CourseIndex): UnitInfo | null {
+  const unitId = unitIdOfStep(stepId);
+  if (!unitId) return null;
+  let n = 0;
+  for (const s of course.sections) {
+    for (const u of s.units) {
+      if (s.id !== 0) n += 1;
+      if (u.id === unitId) return { unitId, number: s.id === 0 ? 0 : n, title: u.titleHe };
+    }
+  }
+  return null;
+}
+
+/** Lessons per unit assumed for units without content, and per empty section: the same defaults as the learner's `useLevel`. */
+const DEFAULT_LESSONS_PER_UNIT = 5;
+const DEFAULT_EMPTY_SECTION_LESSONS = 20;
+
+/** Planned lessons per course section: the learner's own `plannedSections` (features/learn/useLevel.ts) with the data layer injected. */
+export function plannedSectionsOf(course: CourseIndex, lessonCount: (unitId: string) => number | undefined): LevelSection[] {
+  return course.sections.map((s) => ({
+    id: s.id,
+    plannedLessons: s.units.length ? s.units.reduce((n, u) => n + (lessonCount(u.id) ?? DEFAULT_LESSONS_PER_UNIT), 0) : DEFAULT_EMPTY_SECTION_LESSONS,
+  }));
+}
+
+export type FriendLevel = {
+  level: Level;
+  nextLevel?: Level;
+  /** Scale coordinate, Pre-A1 = 0 ... B2 = 4. */
+  position: number;
+  /** 0..1 progress from `level` to `nextLevel`. */
+  fractionToNext: number;
+};
+
+/** The level of someone who finished `completedLessons` lessons: the same `levelEstimate` the learner's own level map uses. */
+export function friendLevel(completedLessons: number, sections: readonly LevelSection[]): FriendLevel {
+  const est = levelEstimate({ sections, completedLessons, dailyGoalMinutes: 10 });
+  return { level: est.level, nextLevel: est.nextLevel, position: est.position, fractionToNext: est.fractionToNext };
+}
+
+/** 12340 -> "12,340". */
+export const groupDigits = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
