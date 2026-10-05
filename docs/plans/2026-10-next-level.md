@@ -98,7 +98,7 @@ Proposed fix (F-02, your call on UX): **a tap anywhere on an option selects it.*
 | Free-tier limit (2026) | Our use per daily active user (DAU) | Capacity |
 |---|---|---|
 | Workers: 100,000 requests/day, 10 ms CPU per request | about 10 (1 sync on open, 1 per session × ~5, 2 friends refreshes, 1 manifest) | ~10,000 DAU |
-| D1: 100,000 rows written/day | about 10. **One `session_events` row per finished session** (reviews batched as JSON) plus 1 `user_stats` upsert, × ~5 sessions | ~10,000 DAU |
+| D1: 100,000 rows written/day | **measured (A-07): ~6 rows per finished session** (event row + its index entries + the stats upsert; reviews are batched as JSON in the event), × ~5 sessions ≈ 30 | **~3,300 DAU** |
 | D1: 5M rows read/day, 5 GB storage | pulls by `(user_id, seq)` index, friends list ≈ number of friends | well above |
 | Static Assets: unlimited requests (25 MiB/file, 20,000 files/version) | 1 JSON + 1 audio bundle per unit version | fits |
 
@@ -413,3 +413,15 @@ Each brief is built from `delegation/templates/code-task.md` (D-06) and contains
 | Privacy law (Amendment 13, GDPR) now applies to stored personal data | Data minimisation (no analytics, email only for account identity), deletion endpoint, privacy policy (R-02), no personal data in logs |
 | Social pressure features turning into "playing the app" | No leagues or ranks; friends list sorted by recency; learning metrics first (§5.5) |
 | Generated exercises showing wrong Arabic | Only lexicon items (already reviewed data) are shown; no new strings are generated; validator-style tests over every item |
+
+## 10. Progress (updated by the orchestrator)
+
+| Lane | Done (merged into `ccr-b4b4f393-v9a57x`) | Next |
+|---|---|---|
+| F | F-01, F-03, F-04, F-05, F-06, F-07, F-08, F-09, F-10, F-11, F-12, F-13, F-14, F-15 | F-02 (e2e running) |
+| D | D-01, D-02, D-03 (02, 05, CLAUDE.md), D-04 (decided: nitro Google sign-in + GIS redirect on web), D-05, D-06 | — |
+| A | A-01, A-02, A-03a, A-03b, A-04, A-05, A-06, A-07 | A-08/A-09/W-02 (running), then A-10, A-11, A-12 |
+| C | C-01, C-02, C-03 (+ C-05 audio) | C-04 keep-local policy + boot wiring, C-06, C-07 |
+| W | W-01 | W-02 (with A-08) |
+| L | L-01/L-02, L-03, L-04, L-05, L-06 (core), L-07, L-07b, L-08, L-09 (core) | W1a data wiring (running), W1b player/UI wiring, L-10, L-11, L-12 |
+| S | specs (D-05) | S-01/S-02 (running), then S-03..S-07 |
