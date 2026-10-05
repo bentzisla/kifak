@@ -71,6 +71,8 @@ export type RecordLessonInput = {
 
 type AppState = {
   ready: boolean;
+  /** Why `init()` failed (cleared when it is retried); the app shows a retry screen while this is set. */
+  initError?: string;
   prefs: UserPrefs;
   /** Linear path steps for the current prefs. */
   steps: PathStep[];
@@ -188,6 +190,7 @@ async function gradeItems(
 
 export const useAppStore = create<AppState>((set, get) => ({
   ready: false,
+  initError: undefined,
   prefs: { ...defaultPrefs },
   steps: buildPath(defaultPrefs.includeSection0),
   path: { nextIndex: 0 },
@@ -204,36 +207,42 @@ export const useAppStore = create<AppState>((set, get) => ({
   lessonProgress: {},
 
   async init() {
-    const r = getRepo();
-    const now = new Date();
-    const [prefs, storedPath, streak, todayXp, totalXp, dueCount, progress, recentXpDays, xpHistory] = await Promise.all([
-      r.loadPrefs(),
-      r.getPath(),
-      r.getStreak(),
-      r.xpOnDay(today(now)),
-      r.totalXp(),
-      r.countDue(now),
-      r.getLessonProgress(),
-      loadRecentXpDays(r, now),
-      loadXpHistory(r, now),
-    ]);
-    const learnedCount = Object.keys(await r.getCards()).length;
-    const goalXp = await goalFor(r, prefs.dailyGoalMinutes, now);
-    set({
-      ready: true,
-      goalXp,
-      learnedCount,
-      prefs,
-      steps: buildPath(storedPath.includeSection0),
-      path: { nextIndex: storedPath.nextIndex },
-      streak,
-      todayXp,
-      totalXp,
-      recentXpDays,
-      xpHistory,
-      dueCount,
-      lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
-    });
+    set({ initError: undefined });
+    try {
+      const r = getRepo();
+      const now = new Date();
+      const [prefs, storedPath, streak, todayXp, totalXp, dueCount, progress, recentXpDays, xpHistory] = await Promise.all([
+        r.loadPrefs(),
+        r.getPath(),
+        r.getStreak(),
+        r.xpOnDay(today(now)),
+        r.totalXp(),
+        r.countDue(now),
+        r.getLessonProgress(),
+        loadRecentXpDays(r, now),
+        loadXpHistory(r, now),
+      ]);
+      const learnedCount = Object.keys(await r.getCards()).length;
+      const goalXp = await goalFor(r, prefs.dailyGoalMinutes, now);
+      set({
+        ready: true,
+        goalXp,
+        learnedCount,
+        prefs,
+        steps: buildPath(storedPath.includeSection0),
+        path: { nextIndex: storedPath.nextIndex },
+        streak,
+        todayXp,
+        totalXp,
+        recentXpDays,
+        xpHistory,
+        dueCount,
+        lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
+      });
+    } catch (e) {
+      console.warn('[init] failed', e);
+      set({ initError: (e instanceof Error ? e.message : String(e)) || 'Unknown error' });
+    }
   },
 
   async completeOnboarding(partial) {

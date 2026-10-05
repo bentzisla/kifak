@@ -1,10 +1,11 @@
 import { toLocalDay } from '@app/core';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
 
 import { deviceTimeZone, useAppStore } from '@/data';
+import { InitError } from '@/features/boot/InitError';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
 import { ThemeProvider, useAppFonts } from '@/ui';
 
@@ -35,6 +36,7 @@ if (Platform.OS !== 'web') {
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useAppFonts();
   const ready = useAppStore((s) => s.ready);
+  const initError = useAppStore((s) => s.initError);
   const themePref = useAppStore((s) => s.prefs.theme);
   const reminderEnabled = useAppStore((s) => s.prefs.reminderEnabled);
   const reminderTime = useAppStore((s) => s.prefs.reminderTime);
@@ -96,10 +98,36 @@ export default function RootLayout() {
     };
   }, [ready]);
 
-  const appReady = ready && (fontsLoaded || !!fontError);
+  // If loading the saved progress fails, show a retry screen instead of a blank app behind the splash.
+  // `init()` clears `initError` while it retries, so remember the last message and the retry itself to avoid a blank flash.
+  const [retrying, setRetrying] = useState(false);
+  const [lastError, setLastError] = useState('');
   useEffect(() => {
-    if (appReady) SplashScreen.hideAsync().catch(() => {});
-  }, [appReady]);
+    if (initError !== undefined) setLastError(initError);
+  }, [initError]);
+  const retry = useCallback(() => {
+    setRetrying(true);
+    useAppStore
+      .getState()
+      .init()
+      .catch((e) => console.warn('[init] retry failed', e))
+      .finally(() => setRetrying(false));
+  }, []);
+
+  const fontsOk = fontsLoaded || !!fontError;
+  const appReady = ready && fontsOk;
+  const showInitError = !ready && fontsOk && (initError !== undefined || retrying);
+  useEffect(() => {
+    if (appReady || showInitError) SplashScreen.hideAsync().catch(() => {});
+  }, [appReady, showInitError]);
+
+  if (showInitError) {
+    return (
+      <ThemeProvider scheme={themePref === 'system' ? undefined : themePref}>
+        <InitError message={initError ?? lastError} busy={retrying} onRetry={retry} />
+      </ThemeProvider>
+    );
+  }
 
   if (!appReady) return null;
 
