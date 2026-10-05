@@ -70,6 +70,14 @@ describe('XP v2', () => {
     expect(checkpointXp(false)).toBe(5);
   });
 
+  it('checkpointXp: an unassessed pass (nothing assessed) earns 5, an assessed one is unchanged', () => {
+    expect(checkpointXp(true, false)).toBe(5);
+    expect(checkpointXp(false, false)).toBe(5);
+    expect(checkpointXp(true, true)).toBe(15);
+    expect(checkpointXp(false, true)).toBe(5);
+    expect(checkpointXp(true, undefined)).toBe(15);
+  });
+
   it('keeps the v1 functions', () => {
     expect(lessonXp({ accuracy: 1 })).toBe(15);
     expect(lessonXp({ accuracy: 0.5 })).toBe(10);

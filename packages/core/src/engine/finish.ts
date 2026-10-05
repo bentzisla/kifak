@@ -56,6 +56,7 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
     if (!slotEx || !info) continue;
     if (info.lines) {
       for (const line of info.lines) {
+        if (line.skipped) continue; // a skipped line says nothing about the learner's speaking
         out.push({
           skill: LINE_SKILL[line.userTask],
           firstTryCorrect: line.verdict !== 'wrong',

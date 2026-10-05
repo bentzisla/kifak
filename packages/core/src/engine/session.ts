@@ -40,6 +40,9 @@ import {
  *    never in `real_life`, checkpoint or review lessons) and keeps the original kind and UI flags on the slot;
  *    `medianLatencyMs` + the `timing` passed to `submit` turn very fast / slow first-try answers into `easy` / `hard`
  *    item grades (ADR 0008 §5). With none of them a session behaves exactly as before;
+ *  - a `skipped` speaking line (`{ kind: 'skipped' }`: the mic is off) is NOT assessed: it records no item outcome and no
+ *    skill outcome, it is left out of the checkpoint score, and a standalone speak / a dialogue whose user lines were ALL
+ *    skipped does not count toward accuracy or progress either (like `skipSpeakingFromHere`);
  *  - item outcomes (FSRS grades) come from `testedItems` (whole-text match) and, for the items inside a sentence, from
  *    `constituentCredit` (token match, see constituents.ts); pass `ctx.introducedBefore` (`introducedByLesson`) so Arabic
  *    shared with a later item is credited to the item the lesson has introduced, and no item is credited early.
@@ -90,6 +93,8 @@ export interface FirstTryLine {
    * (`testedItemsOfDialogueLine`) plus the items inside the sentence its verdict puts at risk (constituent credit).
    */
   items: ItemId[];
+  /** The learner skipped the line (`{ kind: 'skipped' }`): it is not assessed (verdict `correct`, no items). Absent otherwise. */
+  skipped?: boolean;
 }
 
 /** Facts about a slot's first attempt, kept for `finishSession`. */
@@ -300,10 +305,13 @@ function recordItems(
   ctx: AnswerContext,
   latency?: LatencyFlag,
 ): Record<ItemId, ItemOutcome> {
+  // A skipped line / exercise is not assessed: no item is credited or blamed for it.
+  if (result.skipped && exercise.kind !== 'dialogue') return outcomes;
   if (exercise.kind === 'dialogue' && result.lines) {
     let out = outcomes;
     exercise.lines.filter(isUserTaskLine).forEach((line, i) => {
       const lineResult = result.lines![i] ?? result;
+      if (lineResult.skipped) return;
       out = markExercise(
         out,
         testedItemsOfDialogueLine(line, ctx.lexicon, ctx),
@@ -340,6 +348,7 @@ function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult,
     ...info,
     lines: exercise.lines.filter(isUserTaskLine).map((line, i) => {
       const lineResult = result.lines![i] ?? result;
+      if (lineResult.skipped) return { verdict: 'correct', userTask: line.userTask!, self: false, items: [], skipped: true };
       const whole = testedItemsOfDialogueLine(line, ctx.lexicon, ctx);
       // A sentence is rarely a lexicon item itself: also keep the items inside it that this miss would put at risk.
       const credit = constituentCredit([constituentTextOfDialogueLine(line, ctx.addressGender)], lineResult, ctx, whole);
@@ -360,6 +369,11 @@ function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult,
  * `timing` (optional, the UI's ms clock) is kept for the summary's `latencies`; a first-try CORRECT answer that was
  * much faster / slower than `opts.medianLatencyMs` for its kind (or a choice after 12 s) also flags the items it
  * credited (see `latencyFlag`). Without timing nothing changes.
+ *
+ * A `skipped` answer (see `SimpleAnswer`) completes the exercise without assessing it: `result.skipped` is set, no item
+ * outcome is recorded for the skipped lines, and when the FIRST attempt skipped everything (a standalone speak, a dialogue
+ * with only skipped user lines) the exercise leaves `totalGraded` and has no `firstTry` entry, so it moves neither
+ * accuracy nor skill outcomes. A dialogue keeps its `firstTryInfo` so the checkpoint score can leave the skipped lines out.
  */
 export function submit(
   state: SessionState,
@@ -375,10 +389,12 @@ export function submit(
   const result = checkAnswer(cur.exercise, answer, ctx);
   const requeue = result.verdict === 'wrong' && cur.exercise.kind !== 'match_pairs';
   const first = cur.attempt === 0;
-  const firstTry = first ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
+  // Nothing to assess on the first attempt (all skipped): the exercise is out of the accuracy / progress counts.
+  const unassessed = first && result.skipped === true;
+  const firstTry = first && !unassessed ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
   const ms = elapsedMs(timing);
   const latency =
-    first && result.verdict === 'correct' && ms !== undefined
+    first && result.verdict === 'correct' && !result.skipped && ms !== undefined
       ? latencyFlag(cur.exercise.kind, ms, state.medianLatencyMs?.[cur.exercise.kind])
       : undefined;
   return {
@@ -388,7 +404,8 @@ export function submit(
       phase: 'feedback',
       lastResult: result,
       queue: requeue ? [...state.queue, { slot: cur.slot, attempt: cur.attempt + 1 }] : state.queue,
-      completedGraded: state.completedGraded + (requeue ? 0 : 1),
+      totalGraded: state.totalGraded - (unassessed ? 1 : 0),
+      completedGraded: state.completedGraded + (requeue || unassessed ? 0 : 1),
       firstTry,
       firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms) } : state.firstTryInfo,
       itemOutcomes: recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency),

@@ -64,8 +64,15 @@ export function reviewXpV2(input: { itemsReviewed: number; accuracy: number }): 
   return Math.min(REVIEW_XP_MAX, Math.max(REVIEW_XP_MIN, Number.isFinite(raw) ? raw : 0));
 }
 
-/** Checkpoint XP: a pass earns 15, a failed try 5. */
-export function checkpointXp(passed: boolean): number {
+/** An unassessed checkpoint pass (every speaking line skipped, or the dialogue dropped because the mic is off) earns this. */
+export const CHECKPOINT_UNASSESSED_XP = 5;
+
+/**
+ * Checkpoint XP: a pass earns 15, a failed try 5. `assessed` is `CheckpointResult.assessed`: `false` (nothing was
+ * assessed, the learner is let through) earns 5 whatever `passed` says; omitted counts as assessed.
+ */
+export function checkpointXp(passed: boolean, assessed?: boolean): number {
+  if (assessed === false) return CHECKPOINT_UNASSESSED_XP;
   return passed ? CHECKPOINT_PASS_XP : CHECKPOINT_FAIL_XP;
 }
 

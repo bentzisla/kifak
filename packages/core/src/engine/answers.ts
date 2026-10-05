@@ -50,6 +50,12 @@ export type SimpleAnswer =
   | { kind: 'stt'; transcript: string }
   /** speak, speak_respond, dialogue `speak` line: "I said it right" (ok) or a self-assessed miss. */
   | { kind: 'self'; ok: boolean }
+  /**
+   * speak, speak_respond, dialogue `speak` line: the learner can't speak now (mic off). The line is NOT assessed:
+   * the verdict is `correct` so the flow continues and nothing is re-queued, the result carries `skipped: true`, and the
+   * line is left out of item grading, skill outcomes and the checkpoint score. Any other exercise / line kind throws.
+   */
+  | { kind: 'skipped' }
   /** "Don't know" button (type_*, tiles, selects): wrong, no extra penalty. */
   | { kind: 'dont_know' };
 
@@ -75,6 +81,11 @@ export interface CheckResult {
   diff?: DiffSegment[];
   /** dialogue only: one result per user task line. */
   lines?: CheckResult[];
+  /**
+   * The learner skipped this (speaking) line / exercise (`{ kind: 'skipped' }`): the verdict is `correct` only so that
+   * the flow goes on. On a dialogue result: every user task line was skipped. Absent otherwise.
+   */
+  skipped?: boolean;
 }
 
 export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' } | { kind: 'tip_card' }>;
@@ -296,8 +307,9 @@ function need<T extends Answer['kind']>(a: Answer, ...kinds: T[]): Extract<Answe
 function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
   const texts = expected.map((e) => resolveGender(e, g));
   const correctAnswer = texts[0]!;
-  const s = need(a, 'stt', 'self', 'dont_know');
+  const s = need(a, 'stt', 'self', 'dont_know', 'skipped');
   if (s.kind === 'dont_know') return wrong(correctAnswer);
+  if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
   if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
@@ -450,6 +462,7 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
         verdict,
         correctAnswer: userLines.map((l) => resolveGender(l.text, g).ar).join('\n'),
         lines,
+        ...(lines.length > 0 && lines.every((l) => l.skipped) ? { skipped: true } : {}),
       };
     }
   }

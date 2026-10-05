@@ -100,6 +100,7 @@ describe('checkpoint gate', () => {
     expect(finishSession(s, lesson).checkpoint).toEqual({
       score: 0.7,
       passed: true,
+      assessed: true,
       missedItems: ['w.shway', 'w.ana'],
     });
     const all = firstTry(10, new Set([0, 1, 2, 3, 4])).s;
@@ -121,10 +122,10 @@ describe('checkpoint gate', () => {
   it("'I don't know' misses every line", () => {
     const lesson = checkpointOf(5);
     const s = submit(createSession(lesson, open), { kind: 'dont_know' }, ctx).state;
-    expect(finishSession(s, lesson).checkpoint).toEqual({ score: 0, passed: false, missedItems: ids });
+    expect(finishSession(s, lesson).checkpoint).toEqual({ score: 0, passed: false, assessed: true, missedItems: ids });
   });
 
-  it('scores 0 before anything is answered and when the session has no user line (skipping cannot pass)', () => {
+  it('scores 0 before anything is answered; a session with no user line (mic off) is an unassessed pass (ADR 0003: never block)', () => {
     const lesson = checkpointOf(4);
     expect(checkpointScore(createSession(lesson, open))).toBe(0);
     const speaking: Lesson = {
@@ -133,7 +134,7 @@ describe('checkpoint gate', () => {
     };
     const quiet = createSession(speaking, { skipSpeaking: true, skipListening: false });
     expect(quiet.exercises).toHaveLength(0);
-    expect(finishSession(quiet, speaking).checkpoint).toEqual({ score: 0, passed: false, missedItems: [] });
+    expect(finishSession(quiet, speaking).checkpoint).toEqual({ score: 1, passed: true, assessed: false, missedItems: [] });
   });
 
   it('is reported for checkpoint lessons only', () => {
@@ -173,7 +174,7 @@ describe('checkpoint gate on the real course', () => {
           if (isGraded(cur.exercise)) s = submit(s, correctAnswerFor(cur.exercise, c), c).state;
           s = advance(s);
         }
-        expect(finishSession(s, lesson).checkpoint, `${unit.id} (${g})`).toEqual({ score: 1, passed: true, missedItems: [] });
+        expect(finishSession(s, lesson).checkpoint, `${unit.id} (${g})`).toEqual({ score: 1, passed: true, assessed: true, missedItems: [] });
         const failed = submit(createSession(lesson, open), { kind: 'dont_know' }, c).state;
         const cp = finishSession(failed, lesson).checkpoint!;
         expect(cp.passed, unit.id).toBe(false);
