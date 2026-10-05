@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Platform, Pressable, TextInput, View } from 'react-native';
 
 import { heG } from '@app/core';
-import { appVersion, changelog, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
+import { appVersion, changelog, useAppStore, contentDownloadsEnabled, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
 import { AccountCard } from '@/features/account/AccountCard';
@@ -309,6 +309,19 @@ export function ProfileScreen() {
               options={REMINDER_TIMES.map((t) => ({ value: t, label: t, testID: `settings-reminder-${t.replace(':', '')}` }))}
             />
           ) : null}
+          {contentDownloadsEnabled() && (
+            <>
+              <Divider />
+              <Pressable
+                onPress={() => router.push('/settings/storage')}
+                accessibilityRole="button"
+                style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8 }}
+              >
+                <AppText variant="heBody">אחסון ואופליין</AppText>
+                <Icon name="chevron" size={20} color="textSecondary" />
+              </Pressable>
+            </>
+          )}
         </Card>
 
         <SectionTitle>אודות</SectionTitle>
