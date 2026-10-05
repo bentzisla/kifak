@@ -1,6 +1,6 @@
 import { applyPacks } from '../content';
 import type { AssembleReport } from './assemble';
-import { loadLocalPacks, updatePacks } from './store';
+import { loadLocalPacks, removeUnit, updatePacks } from './store';
 import type { UpdateOptions, UpdateSummary } from './types';
 
 /*
@@ -45,4 +45,14 @@ export async function refreshContentInBackground(options?: UpdateOptions): Promi
   const summary = await updatePacks(options);
   if (summary.status === 'updated') await bootContent();
   return summary;
+}
+
+/**
+ * Deletes a downloaded unit (`removeUnit`) and, if something was deleted, reloads and applies the content, so the
+ * unit is served from the bundle again or leaves the course (`onContentChanged` listeners run). Never throws.
+ */
+export async function removeContentUnit(unitId: string): Promise<boolean> {
+  const removed = await removeUnit(unitId);
+  if (removed) await bootContent();
+  return removed;
 }

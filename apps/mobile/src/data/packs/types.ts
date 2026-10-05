@@ -116,6 +116,8 @@ export interface UpdateSummary {
   units: string[];
   /** Units named in `unitIds` that the server's manifest does not have. */
   missingUnits?: string[];
+  /** Every unit the server's manifest has a pack for (course order). Set whenever the manifest was fetched. */
+  serverUnits?: string[];
   /** Files and clips deleted by the garbage collection. */
   removed: number;
 }

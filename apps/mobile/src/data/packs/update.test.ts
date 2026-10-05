@@ -54,6 +54,12 @@ describe('runUpdate: first update', () => {
     expect(io.files.size).toBe(0);
   });
 
+  it('reports the units the server has a pack for, whether or not anything was downloaded', async () => {
+    expect(await run(fresh())).toMatchObject({ status: 'up-to-date', serverUnits: U3 });
+    expect(await run(fresh(v2))).toMatchObject({ status: 'updated', serverUnits: [...U3, 'u04'] });
+    expect((await run(fresh(v2), { unitIds: ['u02', 'u99'] })).missingUnits).toEqual(['u99']);
+  });
+
   it('downloads exactly the files whose hash differs, verifies them and commits the manifest', async () => {
     const io = fresh(v2);
     const summary = await run(io);
