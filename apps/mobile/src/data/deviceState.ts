@@ -1,0 +1,92 @@
+/*
+ * Device-local learner state that is not part of the event log (ADR 0008 §4-§5): the challenge controller's state and
+ * the answer-time history behind the personal medians. Both live in the repo's key/value store (`getKv` / `setKv`) as
+ * JSON, and are written by `writeSession` inside the same transaction as the session itself.
+ *
+ * What is stored is read back defensively: a missing, truncated or hand-edited value never throws, it falls back to
+ * the empty state (or drops the bad entries), so a corrupt row cannot stop the app from starting.
+ */
+import {
+  CHALLENGE_WINDOW_SIZE,
+  MAX_CHALLENGE_LEVEL,
+  SKILLS,
+  emptyChallengeState,
+  type ChallengeLevel,
+  type ChallengeSample,
+  type ChallengeState,
+  type LatencySample,
+} from '@app/core';
+
+import type { ProgressRepo } from './types';
+
+/** `kv` keys. */
+export const CHALLENGE_STATE_KEY = 'challenge_state';
+export const LATENCY_HISTORY_KEY = 'latency_history';
+
+/** The history keeps this many of the most recent samples (`medianLatenciesByKind` only looks at the last 50 per kind). */
+export const LATENCY_HISTORY_MAX = 300;
+
+function parseJson(raw: string | null): unknown {
+  if (raw === null) return undefined;
+  try {
+    return JSON.parse(raw) as unknown;
+  } catch {
+    return undefined;
+  }
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+function sanitizeSample(v: unknown): ChallengeSample | undefined {
+  if (!isRecord(v) || typeof v.ok !== 'boolean') return undefined;
+  const w = typeof v.w === 'number' && Number.isFinite(v.w) && v.w > 0 ? v.w : undefined;
+  return w === undefined ? undefined : { ok: v.ok, w };
+}
+
+/** A stored `ChallengeState` (JSON text), or the empty state when it is missing or unusable; a skill that is broken starts empty. */
+export function parseChallengeState(raw: string | null): ChallengeState {
+  const parsed = parseJson(raw);
+  const state = emptyChallengeState();
+  if (!isRecord(parsed)) return state;
+  for (const skill of SKILLS) {
+    const entry = parsed[skill];
+    if (!isRecord(entry)) continue;
+    const level = entry.level;
+    if (typeof level !== 'number' || !Number.isInteger(level) || level < 0 || level > MAX_CHALLENGE_LEVEL) continue;
+    const window = Array.isArray(entry.window) ? entry.window.map(sanitizeSample).filter((s): s is ChallengeSample => s !== undefined) : [];
+    state[skill] = { level: level as ChallengeLevel, window: window.slice(-CHALLENGE_WINDOW_SIZE) };
+  }
+  return state;
+}
+
+function sanitizeLatency(v: unknown): LatencySample | undefined {
+  if (!isRecord(v) || typeof v.kind !== 'string' || typeof v.firstTryCorrect !== 'boolean') return undefined;
+  if (typeof v.ms !== 'number' || !Number.isFinite(v.ms) || v.ms < 0) return undefined;
+  return { kind: v.kind as LatencySample['kind'], ms: v.ms, firstTryCorrect: v.firstTryCorrect };
+}
+
+/** A stored latency history (JSON text), oldest first, at most `LATENCY_HISTORY_MAX` entries; bad entries are dropped. */
+export function parseLatencyHistory(raw: string | null): LatencySample[] {
+  const parsed = parseJson(raw);
+  if (!Array.isArray(parsed)) return [];
+  return parsed.map(sanitizeLatency).filter((s): s is LatencySample => s !== undefined).slice(-LATENCY_HISTORY_MAX);
+}
+
+export async function loadChallengeState(r: ProgressRepo): Promise<ChallengeState> {
+  return parseChallengeState(await r.getKv(CHALLENGE_STATE_KEY));
+}
+
+export async function saveChallengeState(r: ProgressRepo, state: ChallengeState): Promise<void> {
+  await r.setKv(CHALLENGE_STATE_KEY, JSON.stringify(state));
+}
+
+export async function loadLatencyHistory(r: ProgressRepo): Promise<LatencySample[]> {
+  return parseLatencyHistory(await r.getKv(LATENCY_HISTORY_KEY));
+}
+
+/** Appends `added` (chronological) to the stored history, keeps the last `LATENCY_HISTORY_MAX`, and returns the new history. */
+export async function appendLatencyHistory(r: ProgressRepo, added: readonly LatencySample[]): Promise<LatencySample[]> {
+  const next = [...(await loadLatencyHistory(r)), ...added].slice(-LATENCY_HISTORY_MAX);
+  await r.setKv(LATENCY_HISTORY_KEY, JSON.stringify(next));
+  return next;
+}

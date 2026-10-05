@@ -1,19 +1,26 @@
 import {
+  CHECKPOINT_FAIL_XP,
+  CHECKPOINT_PASS_XP,
+  REVIEW_XP_MIN,
   deriveCards,
   deriveCompletedSteps,
   deriveLessonBest,
   derivePath,
   deriveSummary,
-  lessonXp,
+  emptyChallengeState,
+  lessonXpV2,
   newCard,
   recordActivity,
   review,
-  reviewXp,
+  reviewFor,
   toLocalDay,
   type CardJson,
+  type CheckpointResult,
   type Grade,
+  type LatencySample,
   type PathStep,
   type SessionSummary,
+  type SkillOutcome,
   type StreakState,
 } from '@app/core';
 import { SyncEvent } from '@app/sync-protocol';
@@ -23,8 +30,21 @@ vi.mock('expo-sqlite', async () => (await import('./testing/fakeExpoSqlite')).fa
 // `drizzle-orm/expo-sqlite` also re-exports a live-query module that imports the real expo-sqlite; the repo only needs the driver.
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
+import { lexicon } from './content';
+import { LATENCY_HISTORY_MAX, loadChallengeState, loadLatencyHistory } from './deviceState';
 import { idN } from './eventLogContract';
-import { ensureBaseline, gradeItems, loadNextIndex, sessionXp, writeSession, type SessionTarget } from './persist';
+import {
+  REPLAY_MIN_ACCURACY,
+  REPLAY_WINDOW_MS,
+  checkpointOf,
+  ensureBaseline,
+  gradeItems,
+  loadNextIndex,
+  sessionXp,
+  writeSession,
+  type SessionTarget,
+  type SessionWrite,
+} from './persist';
 import { createRepo as createNativeRepo } from './repo.native';
 import { createRepo as createWebRepo } from './repo.web';
 import type { ProgressRepo } from './types';
@@ -79,10 +99,17 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
   });
 
   /** What the store does for one finished session: advance the streak, then `writeSession`. */
-  async function play(target: SessionTarget, result: SessionSummary, now: Date, on: ProgressRepo = repo, path: readonly PathStep[] = steps) {
+  async function play(
+    target: SessionTarget,
+    result: SessionSummary,
+    now: Date,
+    on: ProgressRepo = repo,
+    path: readonly PathStep[] = steps,
+    extra: Partial<SessionWrite> = {},
+  ) {
     const day = dayOf(now);
     streak = recordActivity(streak, day);
-    return writeSession(on, { target, result, now, day, eventId: idN(++counter), streak, steps: path, includeSection0: true });
+    return writeSession(on, { target, result, now, day, eventId: idN(++counter), streak, steps: path, includeSection0: true, ...extra });
   }
 
   const lesson = (lessonId: string): SessionTarget => ({ kind: 'lesson', lessonId });
@@ -100,12 +127,15 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     path: await repo.getPath(),
     events: await repo.listEvents(),
     steps: [...(await repo.getCompletedSteps())],
+    challenge: await repo.getKv('challenge_state'),
+    latency: await repo.getKv('latency_history'),
   });
 
   describe('writeSession: a lesson', () => {
     it('completes the next step: event, completed step, xp, streak, lesson progress, cards and the legacy path row, together', async () => {
       const now = at(5, 8);
-      const result = summary({ xp: 15, newItemsLearned: ['w.a'], grades: [['w.a', 'good'], ['w.b', 'again']], accuracy: 0.75 });
+      // `xp` is the v1 number finishSession still reports; the XP written is XP v2: 10 + 2 first-try-correct production exercises.
+      const result = summary({ xp: 15, newItemsLearned: ['w.a'], grades: [['w.a', 'good'], ['w.b', 'again']], accuracy: 0.75, productionFirstTryCorrect: 2 });
 
       const { event, nextIndex } = await play(lesson('u01.l1'), result, now);
 
@@ -118,7 +148,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
         stepId: 'lesson:u01.l1',
         completedStep: true,
         localDay: '2026-10-05',
-        xp: 15,
+        xp: 12,
         accuracy: 0.75,
         reviews: [
           { itemId: 'w.a', grade: 'good', at: now.toISOString() },
@@ -128,7 +158,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       });
       expect(await repo.listEvents()).toEqual([event]);
       expect([...(await repo.getCompletedSteps())]).toEqual([['lesson:u01.l1', { completedAt: now.toISOString(), bestAccuracy: 0.75 }]]);
-      expect(await repo.xpOnDay('2026-10-05')).toBe(15);
+      expect(await repo.xpOnDay('2026-10-05')).toBe(12);
       expect(await repo.getStreak()).toEqual({ current: 1, longest: 1, lastDay: '2026-10-05' });
       expect(await repo.getLessonProgress()).toEqual([{ lessonId: 'u01.l1', bestAccuracy: 0.75, completedAt: now.toISOString() }]);
       expect(Object.keys(await repo.getCards()).sort()).toEqual(['w.a', 'w.b']);
@@ -204,30 +234,123 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     });
   });
 
-  describe('writeSession: a checkpoint', () => {
-    it('logs accuracy XP without the speaking bonus, completes its step and writes no lesson progress', async () => {
+  describe('writeSession: a checkpoint (ADR 0008 §5 gate)', () => {
+    const checkpoint = (over: Partial<CheckpointResult> = {}): CheckpointResult => ({ score: 0.9, passed: true, assessed: true, missedItems: [], ...over });
+    const cp: SessionTarget = { kind: 'checkpoint', unitId: 'u01' };
+
+    it('a pass earns 15, completes its step, advances the path and writes no lesson progress', async () => {
       await play(lesson('u01.l1'), summary(), at(5, 8));
       await play(lesson('u01.l2'), summary(), at(5, 9));
-      const result = summary({ xp: 99, accuracy: 0.9, grades: [['w.a', 'good']] });
+      const result = summary({ xp: 99, accuracy: 0.9, grades: [['w.a', 'good']], checkpoint: checkpoint() });
 
-      const { event, nextIndex } = await play({ kind: 'checkpoint', unitId: 'u01' }, result, at(5, 10));
+      const written = await play(cp, result, at(5, 10));
 
-      expect(nextIndex).toBe(3);
-      expect(event).toMatchObject({ sessionKind: 'checkpoint', stepId: 'checkpoint:u01', completedStep: true, xp: lessonXp({ accuracy: 0.9, speakCount: 0 }), accuracy: 0.9 });
-      expect(await repo.xpOnDay('2026-10-05')).toBe(15 + 15 + lessonXp({ accuracy: 0.9, speakCount: 0 }));
+      expect(written.nextIndex).toBe(3);
+      expect(written.xp).toBe(CHECKPOINT_PASS_XP);
+      expect(written.checkpoint).toEqual(checkpoint());
+      expect(written.event).toMatchObject({ sessionKind: 'checkpoint', stepId: 'checkpoint:u01', completedStep: true, xp: 15, accuracy: 0.9 });
+      expect(await repo.xpOnDay('2026-10-05')).toBe(15 + 15 + 15);
       expect((await repo.getLessonProgress()).map((p) => p.lessonId).sort()).toEqual(['u01.l1', 'u01.l2']);
       expect(await repo.getPath()).toEqual({ nextIndex: 3, includeSection0: true });
+      expect((await repo.getCompletedSteps()).has('checkpoint:u01')).toBe(true);
+    });
+
+    it('a failed try earns 5, is logged with completedStep false, and moves neither the path nor the completed steps', async () => {
+      await play(lesson('u01.l1'), summary(), at(5, 8));
+      await play(lesson('u01.l2'), summary(), at(5, 9));
+      const completedBefore = [...(await repo.getCompletedSteps())];
+
+      const written = await play(cp, summary({ accuracy: 0.5, grades: [['w.missed', 'again']], checkpoint: checkpoint({ score: 0.5, passed: false, missedItems: ['w.missed'] }) }), at(5, 10));
+
+      expect(written.nextIndex).toBe(2);
+      expect(written.xp).toBe(CHECKPOINT_FAIL_XP);
+      expect(written.event).toMatchObject({ sessionKind: 'checkpoint', stepId: 'checkpoint:u01', completedStep: false, xp: 5 });
+      expect(written.checkpoint).toMatchObject({ passed: false, missedItems: ['w.missed'] });
+      expect(await repo.getPath()).toEqual({ nextIndex: 2, includeSection0: true });
+      expect([...(await repo.getCompletedSteps())]).toEqual(completedBefore);
+      expect((await repo.getCards())['w.missed']).toBeDefined(); // the grades still land: the missed item is now scheduled
+      expect(SyncEvent.safeParse(written.event).success).toBe(true);
+    });
+
+    it('retries are unlimited: the path moves on the first pass only, and a pass after a fail completes it', async () => {
+      await play(lesson('u01.l1'), summary(), at(5, 8));
+      await play(lesson('u01.l2'), summary(), at(5, 9));
+      const fail = summary({ accuracy: 0.4, checkpoint: checkpoint({ score: 0.4, passed: false }) });
+
+      expect((await play(cp, fail, at(5, 10))).nextIndex).toBe(2);
+      expect((await play(cp, fail, at(5, 11))).nextIndex).toBe(2);
+      const passed = await play(cp, summary({ accuracy: 0.8, checkpoint: checkpoint({ score: 0.8 }) }), at(5, 12));
+
+      expect(passed.event.completedStep).toBe(true);
+      expect(passed.nextIndex).toBe(3);
+      expect((await repo.getCompletedSteps()).get('checkpoint:u01')?.completedAt).toBe(at(5, 12).toISOString());
+      expect(await repo.countEvents()).toBe(5);
+    });
+
+    it('a failed replay of a checkpoint that was passed changes nothing on the path, and a passed replay changes nothing either', async () => {
+      await play(lesson('u01.l1'), summary(), at(5, 8));
+      await play(lesson('u01.l2'), summary(), at(5, 9));
+      await play(cp, summary({ checkpoint: checkpoint() }), at(5, 10));
+      const completedBefore = [...(await repo.getCompletedSteps())];
+
+      const failed = await play(cp, summary({ accuracy: 0.3, checkpoint: checkpoint({ score: 0.3, passed: false }) }), at(6, 10));
+      const again = await play(cp, summary({ accuracy: 0.9, checkpoint: checkpoint() }), at(6, 11));
+
+      expect(failed.nextIndex).toBe(3);
+      expect(failed.event.completedStep).toBe(false);
+      expect(again.nextIndex).toBe(3);
+      expect([...(await repo.getCompletedSteps())].map(([id]) => id)).toEqual(completedBefore.map(([id]) => id));
+    });
+
+    it('a pass that is beyond the frontier (a locked checkpoint) is logged and paid but completes nothing', async () => {
+      const written = await play(cp, summary({ checkpoint: checkpoint() }), at(5, 10));
+
+      expect(written.nextIndex).toBe(0);
+      expect(written.event.completedStep).toBe(false);
+      expect(written.xp).toBe(15);
+    });
+
+    it('an unassessed pass (every speaking line skipped) completes the step and earns 5', async () => {
+      await play(lesson('u01.l1'), summary(), at(5, 8));
+      await play(lesson('u01.l2'), summary(), at(5, 9));
+
+      const written = await play(cp, summary({ checkpoint: { score: 1, passed: true, assessed: false, missedItems: [] } }), at(5, 10));
+
+      expect(written.xp).toBe(5);
+      expect(written.event.completedStep).toBe(true);
+      expect(written.nextIndex).toBe(3);
+    });
+
+    it('judges a summary without a checkpoint verdict by its accuracy: 70% passes, 69% fails', async () => {
+      await play(lesson('u01.l1'), summary(), at(5, 8));
+      await play(lesson('u01.l2'), summary(), at(5, 9));
+
+      expect((await play(cp, summary({ accuracy: 0.69 }), at(5, 10))).event.completedStep).toBe(false);
+      expect((await play(cp, summary({ accuracy: 0.7 }), at(5, 11))).event.completedStep).toBe(true);
+    });
+
+    it('is all or nothing: a failing write leaves the failed try out entirely', async () => {
+      await play(lesson('u01.l1'), summary(), at(5, 8));
+      await play(lesson('u01.l2'), summary(), at(5, 9));
+      const before = await noProgress();
+
+      await expect(play(cp, summary({ checkpoint: checkpoint() }), at(5, 10), failing('upsertCompletedStep'))).rejects.toThrow('upsertCompletedStep failed');
+
+      expect(await noProgress()).toEqual(before);
     });
   });
 
   describe('writeSession: a review', () => {
-    it('grades only items that already have a card, logs only those, earns the flat review XP and never touches the path', async () => {
+    it('grades only items that already have a card, logs only those, earns review XP v2 for the items graded and never touches the path', async () => {
       await play(lesson('u01.l1'), summary({ grades: [['w.has_card', 'good']] }), at(5, 8));
       const pathBefore = await repo.getPath();
       const completedBefore = await repo.getCompletedSteps();
 
-      const { event } = await play({ kind: 'review' }, summary({ xp: 99, accuracy: 0.5, grades: [['w.has_card', 'again'], ['w.never_taught', 'good']] }), at(6, 8));
+      const { event, xp, newCards } = await play({ kind: 'review' }, summary({ xp: 99, accuracy: 0.5, grades: [['w.has_card', 'again'], ['w.never_taught', 'good']] }), at(6, 8));
 
+      // One item was actually graded (the never-taught one is skipped): round(1 x 0.5) = 1, raised to the minimum of 2.
+      expect(xp).toBe(2);
+      expect(newCards).toBe(0);
       expect(event).toEqual({
         id: idN(2),
         type: 'session',
@@ -235,22 +358,339 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
         sessionKind: 'review',
         completedStep: false,
         localDay: '2026-10-06',
-        xp: reviewXp(),
+        xp: 2,
         accuracy: 0.5,
         reviews: [{ itemId: 'w.has_card', grade: 'again', at: at(6, 8).toISOString() }],
       });
       expect(Object.keys(await repo.getCards())).toEqual(['w.has_card']);
-      expect(await repo.xpOnDay('2026-10-06')).toBe(reviewXp());
+      expect(await repo.xpOnDay('2026-10-06')).toBe(2);
       expect(await repo.getPath()).toEqual(pathBefore);
       expect(await repo.getCompletedSteps()).toEqual(completedBefore);
       expect(SyncEvent.safeParse(event).success).toBe(true);
     });
 
-    it('a review with nothing to grade still logs the session and the XP', async () => {
+    it('a review with nothing to grade still logs the session and the minimum XP', async () => {
       const { event } = await play({ kind: 'review' }, summary({ grades: [] }), at(5, 8));
       expect(event.reviews).toEqual([]);
-      expect(await repo.totalXp()).toBe(reviewXp());
+      expect(await repo.totalXp()).toBe(REVIEW_XP_MIN);
       expect(await repo.countEvents()).toBe(1);
+    });
+
+    it('pays clamp(round(items graded x accuracy), 2, 20): 10 items at 90% = 9, 30 items at 100% = 20', async () => {
+      const cardIds = Array.from({ length: 30 }, (_, i) => `w.r${i}`);
+      await play(lesson('u01.l1'), summary({ grades: cardIds.map((id): [string, Grade] => [id, 'good']) }), at(5, 8));
+
+      const ten = await play({ kind: 'review' }, summary({ accuracy: 0.9, grades: cardIds.slice(0, 10).map((id): [string, Grade] => [id, 'good']) }), at(6, 8));
+      const thirty = await play({ kind: 'review' }, summary({ accuracy: 1, grades: cardIds.map((id): [string, Grade] => [id, 'good']) }), at(6, 9));
+
+      expect(ten.xp).toBe(9);
+      expect(thirty.xp).toBe(20);
+    });
+
+    it('does not count the same item twice, nor an item it did not grade', async () => {
+      await play(lesson('u01.l1'), summary({ grades: [['w.a', 'good'], ['w.b', 'good']] }), at(5, 8));
+
+      const dup = await play({ kind: 'review' }, summary({ accuracy: 1, grades: [['w.a', 'good'], ['w.a', 'good'], ['w.b', 'good'], ['w.z', 'good']] }), at(6, 8));
+
+      expect(dup.xp).toBe(2); // w.a and w.b: 2 distinct items graded (w.z skipped)
+    });
+  });
+
+  describe('writeSession: replaying a lesson (ADR 0008 §5)', () => {
+    const first = at(5, 8);
+    const plus = (ms: number) => new Date(first.getTime() + ms);
+    const HOUR = 3_600_000;
+
+    it('a replay of a lesson completed less than 24 h ago with >= 95% earns 2 XP, whatever its own accuracy', async () => {
+      const original = await play(lesson('u01.l1'), summary({ accuracy: 1 }), first);
+      expect(original.xp).toBe(15);
+
+      const perfect = await play(lesson('u01.l1'), summary({ accuracy: 1, productionFirstTryCorrect: 5 }), plus(HOUR));
+      const sloppy = await play(lesson('u01.l1'), summary({ accuracy: 0.4 }), plus(2 * HOUR));
+
+      expect(perfect.xp).toBe(2);
+      expect(sloppy.xp).toBe(2); // the perfect play is still inside the window: alternating sloppy and perfect replays cannot farm XP
+      expect(perfect.event).toMatchObject({ xp: 2, completedStep: true, stepId: 'lesson:u01.l1' });
+      expect(await repo.xpOnDay('2026-10-05')).toBe(15 + 2 + 2);
+    });
+
+    it('24 h is the boundary: 1 ms short of it is still a replay, exactly 24 h is a new lesson', async () => {
+      await play(lesson('u01.l1'), summary({ accuracy: 1 }), first);
+      await play(lesson('u01.l2'), summary({ accuracy: 1 }), first); // a second lesson with one perfect session, for the exact boundary
+
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 1 }), plus(REPLAY_WINDOW_MS - 1))).xp).toBe(2);
+      expect((await play(lesson('u01.l2'), summary({ accuracy: 1 }), plus(REPLAY_WINDOW_MS))).xp).toBe(15);
+    });
+
+    it('a session that falls out of the window stops counting, a later perfect one keeps it going', async () => {
+      await play(lesson('u01.l1'), summary({ accuracy: 1 }), first); // 08:00 day 5
+      await play(lesson('u01.l1'), summary({ accuracy: 0.97 }), at(5, 20)); // a replay: 2 XP, and itself a recent >= 95% session
+
+      // 09:00 day 6: 25 h after the first play, 13 h after the second.
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 1 }), at(6, 9))).xp).toBe(2);
+      // 22:00 day 6: the first two are older than 24 h, the one at 09:00 day 6 is not.
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 1 }), at(6, 22))).xp).toBe(2);
+      // 23:00 day 7: even the play at 22:00 day 6 is now 25 h old, so nothing is recent any more.
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 1 }), at(7, 23))).xp).toBe(15);
+    });
+
+    it('0.95 is the accuracy boundary: 19 of 20 counts, 0.9499 does not', async () => {
+      expect(REPLAY_MIN_ACCURACY).toBe(0.95);
+      await play(lesson('u01.l1'), summary({ accuracy: 19 / 20 }), first);
+      await play(lesson('u01.l2'), summary({ accuracy: 0.9499 }), first);
+
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 1 }), plus(HOUR))).xp).toBe(2);
+      expect((await play(lesson('u01.l2'), summary({ accuracy: 1 }), plus(HOUR))).xp).toBe(15);
+    });
+
+    it('a recent play below 95% does not make the next play a replay, however many there are', async () => {
+      await play(lesson('u01.l1'), summary({ accuracy: 0.9 }), first);
+
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 0.9 }), plus(HOUR))).xp).toBe(10);
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 1 }), plus(2 * HOUR))).xp).toBe(15);
+    });
+
+    it('the step must have been completed before: a lesson beyond the frontier pays in full every time', async () => {
+      const a = await play(lesson('u02.l1'), summary({ accuracy: 1 }), first);
+      const b = await play(lesson('u02.l1'), summary({ accuracy: 1 }), plus(HOUR));
+
+      expect(a.event.completedStep).toBe(false);
+      expect([a.xp, b.xp]).toEqual([15, 15]);
+    });
+
+    it('only the same step counts: a perfect play of another lesson, a checkpoint or a review does not', async () => {
+      await play(lesson('u01.l1'), summary({ accuracy: 1 }), first);
+      await play(lesson('u01.l2'), summary({ accuracy: 0.8 }), plus(HOUR)); // completes l2 but not >= 95%
+      await play({ kind: 'review' }, summary({ accuracy: 1 }), plus(2 * HOUR));
+
+      expect((await play(lesson('u01.l2'), summary({ accuracy: 1 }), plus(3 * HOUR))).xp).toBe(15);
+    });
+
+    it('a step completed by a baseline (no session in the log) pays in full', async () => {
+      await repo.upsertCompletedStep('lesson:u01.l1', first.toISOString(), 1);
+
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 1 }), plus(HOUR))).xp).toBe(15);
+    });
+
+    it('a session in the future (a clock that went back) is not "within the last 24 h"', async () => {
+      await play(lesson('u01.l1'), summary({ accuracy: 1 }), plus(5 * HOUR));
+
+      expect((await play(lesson('u01.l1'), summary({ accuracy: 1 }), first)).xp).toBe(15);
+    });
+
+    it('does not apply to checkpoints or reviews', async () => {
+      await play(lesson('u01.l1'), summary(), first);
+      await play(lesson('u01.l2'), summary(), plus(HOUR));
+      const cp: SessionTarget = { kind: 'checkpoint', unitId: 'u01' };
+      const verdict: CheckpointResult = { score: 1, passed: true, assessed: true, missedItems: [] };
+
+      expect((await play(cp, summary({ checkpoint: verdict }), plus(2 * HOUR))).xp).toBe(15);
+      expect((await play(cp, summary({ checkpoint: verdict }), plus(3 * HOUR))).xp).toBe(15);
+    });
+  });
+
+  describe('writeSession: what the learner earned', () => {
+    it('counts the items graded good or easy as strengthened, and the cards it created as new', async () => {
+      const first = await play(
+        lesson('u01.l1'),
+        summary({ grades: [['w.a', 'good'], ['w.b', 'easy'], ['w.c', 'hard'], ['w.d', 'again']] }),
+        at(5, 8),
+      );
+      expect(first).toMatchObject({ strengthened: 2, newCards: 4 });
+
+      const second = await play(
+        lesson('u01.l2'),
+        summary({ grades: [['w.a', 'good'], ['w.c', 'good'], ['w.e', 'good'], ['w.d', 'hard']] }),
+        at(5, 9),
+      );
+      expect(second).toMatchObject({ strengthened: 3, newCards: 1 }); // w.a, w.c and the new w.e; only w.e is a new card
+    });
+
+    it('a review creates no cards', async () => {
+      await play(lesson('u01.l1'), summary({ grades: [['w.a', 'good']] }), at(5, 8));
+
+      const out = await play({ kind: 'review' }, summary({ grades: [['w.a', 'good'], ['w.z', 'good']] }), at(6, 8));
+
+      expect(out).toMatchObject({ strengthened: 1, newCards: 0 });
+    });
+
+    it('a session with no grades earns nothing to strengthen', async () => {
+      expect(await play(lesson('u01.l1'), summary({ grades: [] }), at(5, 8))).toMatchObject({ strengthened: 0, newCards: 0, xp: 15 });
+    });
+  });
+
+  describe('gradeItems: importance and warm-up (ADR 0008 §2-§3)', () => {
+    const now = at(5, 8);
+    const tier = (id: string) => (id === 'w.core' ? 1 : id === 'w.rare' ? 5 : 3);
+
+    it('schedules each card towards its tier: tier 1 comes back sooner than tier 5, and tier 3 is the stock scheduler', async () => {
+      await gradeItems(repo, summary({ grades: [['w.core', 'easy'], ['w.mid', 'easy'], ['w.rare', 'easy']] }), now, { importanceOf: tier });
+
+      const cards = await repo.getCards();
+      expect(cards['w.core']).toEqual(review(newCard(now), 'easy', now, { importance: 1 }));
+      expect(cards['w.rare']).toEqual(review(newCard(now), 'easy', now, { importance: 5 }));
+      expect(cards['w.mid']).toEqual(review(newCard(now), 'easy', now)); // the stock scheduler: tier 3 is today's behaviour
+      expect(new Date(cards['w.core']!.due).getTime()).toBeLessThan(new Date(cards['w.mid']!.due).getTime());
+      expect(new Date(cards['w.mid']!.due).getTime()).toBeLessThan(new Date(cards['w.rare']!.due).getTime());
+    });
+
+    it('defaults to the importance in the course lexicon', async () => {
+      const ids = Object.keys(lexicon);
+      const core = ids.find((id) => lexicon[id]!.importance === 1)!;
+      const rare = ids.find((id) => lexicon[id]!.importance === 5)!;
+
+      await gradeItems(repo, summary({ grades: [[core, 'easy'], [rare, 'easy']] }), now);
+
+      const cards = await repo.getCards();
+      expect(cards[core]).toEqual(review(newCard(now), 'easy', now, { importance: 1 }));
+      expect(cards[core]).not.toEqual(review(newCard(now), 'easy', now)); // it really is a different schedule from the stock one
+      expect(cards[rare]).toEqual(review(newCard(now), 'easy', now, { importance: 5 }));
+    });
+
+    it('a card written live is the card the event log replays, when the replay uses the same tier', async () => {
+      await play(lesson('u01.l1'), summary({ grades: [['w.core', 'easy']] }), at(5, 8), repo, steps, { importanceOf: tier });
+      await play(lesson('u01.l2'), summary({ grades: [['w.core', 'good']] }), at(25, 8), repo, steps, { importanceOf: tier });
+      const events = await repo.listEvents();
+
+      const replayed = deriveCards(events, { review: reviewFor(1), itemIds: new Set(['w.core']) });
+
+      expect(replayed['w.core']).toEqual((await repo.getCards())['w.core']);
+      // `deriveCards` takes ONE review function: a replay that ignores the tier produces a different card.
+      expect(deriveCards(events, { itemIds: new Set(['w.core']) })['w.core']).not.toEqual(replayed['w.core']);
+    });
+
+    it('items only a warm-up graded are graded existingOnly: a card that exists is updated, one that does not is not created', async () => {
+      await gradeItems(repo, summary({ grades: [['w.has', 'good']] }), at(1, 8));
+
+      const applied = await gradeItems(
+        repo,
+        summary({ grades: [['w.has', 'again'], ['w.warm_only', 'good'], ['w.lesson', 'good']], warmupItems: ['w.has', 'w.warm_only'] }),
+        now,
+      );
+
+      expect(applied).toEqual([{ itemId: 'w.has', grade: 'again' }, { itemId: 'w.lesson', grade: 'good' }]);
+      expect(Object.keys(await repo.getCards()).sort()).toEqual(['w.has', 'w.lesson']);
+    });
+
+    it('writeSession leaves a warm-up-only item out of the event and of newCards', async () => {
+      const written = await play(lesson('u01.l1'), summary({ grades: [['w.warm_only', 'good'], ['w.lesson', 'good']], warmupItems: ['w.warm_only'], newItemsLearned: ['w.lesson'] }), now);
+
+      expect(written.event.reviews.map((r) => r.itemId)).toEqual(['w.lesson']);
+      expect(written.newCards).toBe(1);
+      expect(Object.keys(await repo.getCards())).toEqual(['w.lesson']);
+    });
+  });
+
+  describe('writeSession: the challenge state and the latency history (ADR 0008 §4-§5)', () => {
+    const outcomes = (skill: SkillOutcome['skill'], n: number, firstTryCorrect = true, weight = 1): SkillOutcome[] =>
+      Array.from({ length: n }, () => ({ skill, firstTryCorrect, weight }));
+    const latencies = (from: number, n: number, kind: LatencySample['kind'] = 'type_ar'): LatencySample[] =>
+      Array.from({ length: n }, (_, i) => ({ kind, ms: from + i, firstTryCorrect: true }));
+
+    it('folds the lesson skill outcomes into the stored state and returns before and after', async () => {
+      const out = await play(lesson('u01.l1'), summary({ skillOutcomes: [...outcomes('production', 11), ...outcomes('recognition', 2, false)] }), at(5, 8));
+
+      expect(out.challenge?.before).toEqual(emptyChallengeState());
+      expect(out.challenge?.after.production.window).toHaveLength(11);
+      expect(out.challenge?.after.production.level).toBe(0); // 11 samples are not enough to escalate (12)
+      expect(await loadChallengeState(repo)).toEqual(out.challenge?.after);
+    });
+
+    it('escalates a skill at > 90% over >= 12 samples, across sessions, and resets its window', async () => {
+      await play(lesson('u01.l1'), summary({ skillOutcomes: outcomes('production', 8) }), at(5, 8));
+      const out = await play(lesson('u01.l2'), summary({ skillOutcomes: outcomes('production', 4) }), at(5, 9)); // the 12th sample escalates
+
+      expect(out.challenge?.before.production).toMatchObject({ level: 0 });
+      expect(out.challenge?.after.production).toEqual({ level: 1, window: [] });
+      expect((await loadChallengeState(repo)).production.level).toBe(1);
+    });
+
+    it('eases a skill at < 65% over >= 8 samples', async () => {
+      await play(lesson('u01.l1'), summary({ skillOutcomes: outcomes('listening', 12) }), at(5, 8)); // up to level 1
+      expect((await loadChallengeState(repo)).listening.level).toBe(1);
+
+      await play(lesson('u01.l2'), summary({ skillOutcomes: outcomes('listening', 8, false) }), at(5, 9));
+
+      expect((await loadChallengeState(repo)).listening).toEqual({ level: 0, window: [] });
+    });
+
+    it('stores a self-graded speaking outcome at half weight', async () => {
+      await play(lesson('u01.l1'), summary({ skillOutcomes: [{ skill: 'speaking', firstTryCorrect: true, weight: 0.5 }] }), at(5, 8));
+
+      expect((await loadChallengeState(repo)).speaking.window).toEqual([{ ok: true, w: 0.5 }]);
+    });
+
+    it("'gentle' keeps every level at 0 while the windows fill, and adaptive resumes from them", async () => {
+      const gentle = await play(lesson('u01.l1'), summary({ skillOutcomes: outcomes('production', 14) }), at(5, 8), repo, steps, { challengeMode: 'gentle' });
+      expect(gentle.challenge?.after.production).toMatchObject({ level: 0 });
+      expect(gentle.challenge?.after.production.window).toHaveLength(14);
+
+      const adaptive = await play(lesson('u01.l2'), summary({ skillOutcomes: outcomes('production', 1) }), at(5, 9), repo, steps, { challengeMode: 'adaptive' });
+      expect(adaptive.challenge?.after.production.level).toBe(1);
+    });
+
+    it('a lesson with no skill outcomes writes no challenge state; a checkpoint and a review never fold any', async () => {
+      await play(lesson('u01.l1'), summary(), at(5, 8));
+      await play(lesson('u01.l2'), summary(), at(5, 9));
+      const verdict: CheckpointResult = { score: 1, passed: true, assessed: true, missedItems: [] };
+      const withOutcomes = { skillOutcomes: outcomes('production', 20), latencies: latencies(100, 10), checkpoint: verdict };
+
+      const cp = await play({ kind: 'checkpoint', unitId: 'u01' }, summary(withOutcomes), at(5, 10));
+      const rv = await play({ kind: 'review' }, summary({ skillOutcomes: outcomes('production', 20), latencies: latencies(100, 10) }), at(5, 11));
+
+      expect(cp.challenge).toBeUndefined();
+      expect(rv.challenge).toBeUndefined();
+      expect(await repo.getKv('challenge_state')).toBeNull();
+      expect(await repo.getKv('latency_history')).toBeNull();
+    });
+
+    it('appends the answer times to the history in order', async () => {
+      await play(lesson('u01.l1'), summary({ latencies: latencies(1000, 3) }), at(5, 8));
+      const out = await play(lesson('u01.l2'), summary({ latencies: [{ kind: 'listen_select', ms: 4000, firstTryCorrect: false }] }), at(5, 9));
+
+      expect(out.latencyHistory?.map((l) => [l.kind, l.ms])).toEqual([['type_ar', 1000], ['type_ar', 1001], ['type_ar', 1002], ['listen_select', 4000]]);
+      expect(await loadLatencyHistory(repo)).toEqual(out.latencyHistory);
+    });
+
+    it(`keeps only the last ${LATENCY_HISTORY_MAX} samples`, async () => {
+      await play(lesson('u01.l1'), summary({ latencies: latencies(0, 250) }), at(5, 8));
+      const out = await play(lesson('u01.l2'), summary({ latencies: latencies(1000, 100) }), at(5, 9));
+
+      const history = await loadLatencyHistory(repo);
+      expect(history).toHaveLength(LATENCY_HISTORY_MAX);
+      expect(out.latencyHistory).toEqual(history);
+      expect(history[0]!.ms).toBe(50); // 350 samples in all: the first 50 are gone
+      expect(history.at(-1)!.ms).toBe(1099);
+    });
+
+    it('a single session with more samples than the cap keeps its last ones', async () => {
+      await play(lesson('u01.l1'), summary({ latencies: latencies(0, 500) }), at(5, 8));
+
+      const history = await loadLatencyHistory(repo);
+      expect(history).toHaveLength(LATENCY_HISTORY_MAX);
+      expect(history[0]!.ms).toBe(200);
+    });
+
+    it('starts over from a corrupt stored value instead of failing the session', async () => {
+      await repo.setKv('challenge_state', '{broken');
+      await repo.setKv('latency_history', '"nonsense"');
+
+      const out = await play(lesson('u01.l1'), summary({ skillOutcomes: outcomes('production', 2), latencies: latencies(5, 2) }), at(5, 8));
+
+      expect(out.challenge?.before).toEqual(emptyChallengeState());
+      expect(out.challenge?.after.production.window).toHaveLength(2);
+      expect(out.latencyHistory).toHaveLength(2);
+    });
+
+    it.each<keyof ProgressRepo>(['setKv', 'appendEvent', 'upsertCards'])('is all or nothing: when %s fails the challenge state and the history are untouched', async (method) => {
+      await play(lesson('u01.l1'), summary({ skillOutcomes: outcomes('production', 3), latencies: latencies(1, 3) }), at(5, 8));
+      const before = await noProgress();
+
+      await expect(
+        play(lesson('u01.l2'), summary({ skillOutcomes: outcomes('production', 9), latencies: latencies(100, 4), grades: [['w.x', 'good']] }), at(5, 9), failing(method)),
+      ).rejects.toThrow(`${method} failed`);
+
+      expect(await noProgress()).toEqual(before);
     });
   });
 
@@ -366,11 +806,38 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     });
   });
 
-  describe('sessionXp', () => {
-    it('is the summary XP for a lesson, accuracy XP for a checkpoint and the flat XP for a review', () => {
-      expect(sessionXp(lesson('u01.l1'), summary({ xp: 17, accuracy: 0.85 }))).toBe(17);
-      expect(sessionXp({ kind: 'checkpoint', unitId: 'u01' }, summary({ xp: 17, accuracy: 1 }))).toBe(lessonXp({ accuracy: 1, speakCount: 0 }));
-      expect(sessionXp({ kind: 'review' }, summary({ xp: 17 }))).toBe(reviewXp());
+  describe('sessionXp (XP v2)', () => {
+    it('lesson: 10, +5 at 100%, +1 per first-try-correct production exercise (max +5), 2 for a replay; the summary xp is not read', () => {
+      expect(sessionXp(lesson('u01.l1'), summary({ xp: 17, accuracy: 0.85 }))).toBe(10);
+      expect(sessionXp(lesson('u01.l1'), summary({ xp: 17, accuracy: 1 }))).toBe(lessonXpV2({ accuracy: 1 }));
+      expect(sessionXp(lesson('u01.l1'), summary({ accuracy: 1, productionFirstTryCorrect: 3 }))).toBe(18);
+      expect(sessionXp(lesson('u01.l1'), summary({ accuracy: 0.5, productionFirstTryCorrect: 9 }))).toBe(15);
+      expect(sessionXp(lesson('u01.l1'), summary({ accuracy: 1, productionFirstTryCorrect: 5 }), { replayOfRecentPerfect: true })).toBe(2);
+    });
+
+    it('checkpoint: 15 for a pass, 5 for a fail and for an unassessed pass', () => {
+      const cp: SessionTarget = { kind: 'checkpoint', unitId: 'u01' };
+      expect(sessionXp(cp, summary({ checkpoint: { score: 0.8, passed: true, assessed: true, missedItems: [] } }))).toBe(15);
+      expect(sessionXp(cp, summary({ checkpoint: { score: 0.4, passed: false, assessed: true, missedItems: [] } }))).toBe(5);
+      expect(sessionXp(cp, summary({ checkpoint: { score: 1, passed: true, assessed: false, missedItems: [] } }))).toBe(5);
+      expect(sessionXp(cp, summary({ accuracy: 0.9 }))).toBe(15); // no verdict: judged by accuracy
+    });
+
+    it('review: clamp(round(items x accuracy), 2, 20); the items default to the distinct graded ids', () => {
+      const grades = (n: number): [string, Grade][] => Array.from({ length: n }, (_, i) => [`w.${i}`, 'good']);
+      expect(sessionXp({ kind: 'review' }, summary({ accuracy: 0.8, grades: grades(10) }))).toBe(8);
+      expect(sessionXp({ kind: 'review' }, summary({ accuracy: 1, grades: grades(1) }))).toBe(2);
+      expect(sessionXp({ kind: 'review' }, summary({ accuracy: 1, grades: grades(40) }))).toBe(20);
+      expect(sessionXp({ kind: 'review' }, summary({ accuracy: 0.5, grades: grades(10) }), { itemsReviewed: 15 })).toBe(8);
+    });
+  });
+
+  describe('checkpointOf', () => {
+    it('is the verdict of the summary when it has one, else the accuracy against the gate', () => {
+      const verdict = { score: 0.3, passed: false, assessed: true, missedItems: ['w.a'] };
+      expect(checkpointOf(summary({ accuracy: 1, checkpoint: verdict }))).toBe(verdict);
+      expect(checkpointOf(summary({ accuracy: 0.7 }))).toEqual({ score: 0.7, passed: true, assessed: true, missedItems: [] });
+      expect(checkpointOf(summary({ accuracy: 0.69 }))).toMatchObject({ passed: false });
     });
   });
 
