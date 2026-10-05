@@ -23,7 +23,9 @@ import {
  *  - a `wrong` verdict re-queues the exercise at the END of the queue, once per wrong attempt. Exception:
  *    match_pairs is never re-queued (every pair was eventually matched; the mistake only costs accuracy);
  *  - `almost` and `correct` complete the exercise;
- *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict = whole dialogue re-queued.
+ *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict = whole dialogue re-queued;
+ *  - item outcomes (FSRS grades) come from `testedItems`; pass `ctx.introducedBefore` (`introducedByLesson`) so Arabic
+ *    shared with a later item is credited to the item the lesson has introduced.
  */
 
 export interface SessionPrefs {
@@ -157,7 +159,7 @@ function recordItems(
   if (exercise.kind === 'dialogue' && result.lines) {
     let out = outcomes;
     exercise.lines.filter(isUserTaskLine).forEach((line, i) => {
-      out = markItems(out, testedItemsOfDialogueLine(line, ctx.lexicon), result.lines![i]?.verdict ?? result.verdict);
+      out = markItems(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), result.lines![i]?.verdict ?? result.verdict);
     });
     return out;
   }
@@ -166,11 +168,11 @@ function recordItems(
     let out = outcomes;
     exercise.pairs.forEach((pair, i) => {
       const v: Verdict = result.verdict === 'wrong' && (!missed || missed.includes(i)) ? 'wrong' : 'correct';
-      out = markItems(out, testedItemsOfPair(pair, ctx.lexicon), v);
+      out = markItems(out, testedItemsOfPair(pair, ctx.lexicon, ctx), v);
     });
     return out;
   }
-  return markItems(outcomes, testedItems(exercise, ctx.lexicon), result.verdict);
+  return markItems(outcomes, testedItems(exercise, ctx.lexicon, ctx), result.verdict);
 }
 
 /**

@@ -1,5 +1,5 @@
 import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
-import { testedItems } from '../engine/answers';
+import { introducedByLesson, testedItems } from '../engine/answers';
 import { PRACTICE_MAX_ITEMS, type ItemState } from '../srs/practice';
 
 /** Exercises never used in a review: teaching-only cards, and dialogues (too long for a quick review). */
@@ -29,6 +29,11 @@ export interface BuildReviewInput {
    * so a review never tests something never taught. Omitted = no restriction.
    */
   learned?: ReadonlySet<ItemId>;
+  /**
+   * Course order (`lessonOrder(bundle)`). When given, Arabic shared by several items counts for the ones introduced
+   * by the exercise's own lesson, not for a later item with the same text (see `TestedItemsOptions`).
+   */
+  lessonOrder?: readonly string[];
 }
 
 function hash(s: string): number {
@@ -72,7 +77,7 @@ interface Candidate {
  * Pure and deterministic for a given input.
  */
 export function buildReviewLesson(input: BuildReviewInput): Lesson {
-  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned } = input;
+  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder } = input;
   const picked = new Set(items);
   const seedStr = seedOrNow instanceof Date ? seedOrNow.toISOString().slice(0, 10) : String(seedOrNow);
   const dayStr = day ?? (seedOrNow instanceof Date ? seedStr : seedStr.slice(0, 10));
@@ -83,9 +88,10 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
   const seen = new Set<string>();
   for (const lesson of lessons) {
     const homeItems = new Set(lesson.newItems);
+    const introducedBefore = lessonOrder ? introducedByLesson(lexicon, lessonOrder, lesson.id) : undefined;
     lesson.exercises.forEach((exercise, i) => {
       if (EXCLUDED_KINDS.has(exercise.kind) || (enabled && !enabled.has(exercise.kind))) return;
-      const tested = testedItems(exercise, lexicon);
+      const tested = testedItems(exercise, lexicon, { introducedBefore });
       if (learned && tested.some((t) => !learned.has(t))) return;
       const hits = tested.filter((t) => picked.has(t));
       if (hits.length === 0) return;

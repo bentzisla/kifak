@@ -1,4 +1,4 @@
-import type { Lesson } from '@app/content-schema';
+import { lessonOrder, type Lesson } from '@app/content-schema';
 import {
   buildReviewLesson,
   completeStep,
@@ -343,6 +343,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       lessons: playedLessons(steps, path.nextIndex, lessonProgress),
       learned: new Set(Object.keys(cards)),
       lexicon,
+      lessonOrder: lessonOrder(course),
       seedOrNow: now,
       day: today(now),
       enabledKinds: course.course.enabledExerciseKinds,
