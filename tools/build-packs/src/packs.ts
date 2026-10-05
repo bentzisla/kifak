@@ -8,6 +8,7 @@ import { encodeAudioBundle } from "./audio-bundle";
  * Downloadable content packs (ADR 0007 §4, docs/plans/2026-10-next-level.md §3.4), emitted next to course.json:
  *
  *   manifest.json
+ *   core.<hash>.json                 (course structure, characters and bundle version: lets a NEW unit reach an installed app)
  *   lexicon.<hash>.json
  *   units/<unitId>.<hash>.json
  *   audio/<unitId>.<hash>.bin        (container: see audio-bundle.ts)
@@ -16,7 +17,7 @@ import { encodeAudioBundle } from "./audio-bundle";
  * content always yields byte-identical files (no timestamps; key order is the one course.json already has).
  */
 
-/** Version of the pack file wrappers (`{packVersion, unit}` / `{packVersion, lexicon}`) and of the manifest. */
+/** Version of the pack file wrappers (the `packVersion` field of the core, lexicon and unit packs) and of the manifest. */
 export const PACK_VERSION = 1;
 /** Version of the `CourseBundle` shape inside the packs. Bump when an app that knows N cannot read N+1. */
 export const CONTENT_SCHEMA_VERSION = 1;
@@ -35,11 +36,23 @@ export interface PackFileEntry {
   sha256: string;
 }
 
+/**
+ * `core.<hash>.json`: everything of a `CourseBundle` that is neither the lexicon nor a unit, so a downloaded
+ * core replaces `course` (sections, so new units appear in the path), `characters` and `version` in the app.
+ */
+export interface CorePack {
+  packVersion: number;
+  course: CourseBundle["course"];
+  characters: CourseBundle["characters"];
+  version: CourseBundle["version"];
+}
+
 export interface PackManifest {
   packVersion: number;
   schemaVersion: number;
   contentVersion: string;
   minAppVersion: string;
+  core: PackFileEntry;
   lexicon: PackFileEntry;
   units: Record<string, PackFileEntry & { audio: (PackFileEntry & { clips: number }) | null }>;
   /** Course order (sections, then units) of the units that have content. */
@@ -122,11 +135,13 @@ export function buildPacks({ bundle, ttsRows, readClip, minAppVersion }: BuildPa
     }
   }
 
+  const corePack: CorePack = { packVersion: PACK_VERSION, course: bundle.course, characters: bundle.characters, version: bundle.version };
+  const core = put("core.<hash>.json", text(JSON.stringify(corePack)));
   const lexicon = put("lexicon.<hash>.json", text(JSON.stringify({ packVersion: PACK_VERSION, lexicon: bundle.lexicon })));
 
   const units: PackManifest["units"] = {};
   const order: string[] = [];
-  const versionLines = [`lexicon ${lexicon.sha256}`];
+  const versionLines = [`core ${core.sha256}`, `lexicon ${lexicon.sha256}`];
   for (const unit of bundle.units) {
     const entry = put(`units/${unit.id}.<hash>.json`, text(JSON.stringify({ packVersion: PACK_VERSION, unit })));
     versionLines.push(`unit ${unit.id} ${entry.sha256}`);
@@ -146,6 +161,7 @@ export function buildPacks({ bundle, ttsRows, readClip, minAppVersion }: BuildPa
     schemaVersion: CONTENT_SCHEMA_VERSION,
     contentVersion: shortHash(sha256Hex(text(versionLines.join("\n")))),
     minAppVersion,
+    core,
     lexicon,
     units,
     order,

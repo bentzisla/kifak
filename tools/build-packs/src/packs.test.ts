@@ -63,7 +63,7 @@ describe("buildPacks", () => {
   });
 
   it("names every file by the first 16 hex of its SHA-256 and describes it correctly in the manifest", () => {
-    const entries = [manifest.lexicon, ...Object.values(manifest.units)];
+    const entries = [manifest.core, manifest.lexicon, ...Object.values(manifest.units)];
     for (const e of entries) {
       const bytes = files.get(e.file)!;
       expect(bytes).toBeDefined();
@@ -71,7 +71,25 @@ describe("buildPacks", () => {
       expect(e.sha256).toBe(sha(bytes));
       expect(e.file).toContain(`.${e.sha256.slice(0, 16)}.json`);
     }
-    expect([...files.keys()].sort()).toEqual(["manifest.json", manifest.lexicon.file, ...Object.values(manifest.units).map((u) => u.file)].sort());
+    expect([...files.keys()].sort()).toEqual(
+      ["manifest.json", manifest.core.file, manifest.lexicon.file, ...Object.values(manifest.units).map((u) => u.file)].sort(),
+    );
+  });
+
+  it("puts the course structure, characters and version into core.<hash>.json", () => {
+    expect(manifest.core.file).toMatch(/^core\.[0-9a-f]{16}\.json$/);
+    const pack = json(files.get(manifest.core.file));
+    expect(pack).toEqual({ packVersion: 1, course: courseJson.course, characters: courseJson.characters, version: courseJson.version });
+    // Together with the lexicon and the unit packs it is the whole bundle: nothing of course.json is left out.
+    expect(Object.keys(pack)).toEqual(["packVersion", "course", "characters", "version"]);
+    const rebuilt = {
+      version: pack.version,
+      course: pack.course,
+      characters: pack.characters,
+      lexicon: json(files.get(manifest.lexicon.file)).lexicon,
+      units: manifest.order.map((id) => json(files.get(manifest.units[id]!.file)).unit),
+    };
+    expect(rebuilt).toEqual(courseJson);
   });
 
   it("puts each unit exactly as in course.json into units/<unitId>.<hash>.json", () => {
@@ -100,6 +118,15 @@ describe("buildPacks", () => {
     expect(Buffer.from(b.files.get("manifest.json")!).equals(Buffer.from(a.files.get("manifest.json")!))).toBe(true);
     expect([...b.files.keys()].sort()).toEqual([...a.files.keys()].sort());
     for (const [path, bytes] of a.files) expect(Buffer.from(b.files.get(path)!).equals(Buffer.from(bytes))).toBe(true);
+  });
+
+  it("changes contentVersion when only the core pack changes", () => {
+    const a = buildPacks(input([]));
+    const b = buildPacks({ ...input([]), bundle: { ...bundle, version: `${bundle.version}-next` } });
+    expect(b.manifest.core.sha256).not.toBe(a.manifest.core.sha256);
+    expect(b.manifest.lexicon.sha256).toBe(a.manifest.lexicon.sha256);
+    expect(b.manifest.units.u01!.sha256).toBe(a.manifest.units.u01!.sha256);
+    expect(b.manifest.contentVersion).not.toBe(a.manifest.contentVersion);
   });
 
   it("changes contentVersion when a clip changes", () => {
