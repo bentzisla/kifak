@@ -1,21 +1,27 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
+import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
-/** Mirrors migrations/0001_init.sql + 0002_auth.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
+/** Mirrors migrations/0001_init.sql, 0002_auth.sql and 0003_friends.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
 
-export const users = sqliteTable("users", {
-  id: text("id").primaryKey(),
-  googleSub: text("google_sub").unique(),
-  appleSub: text("apple_sub").unique(),
-  email: text("email").notNull(),
-  displayName: text("display_name").notNull(),
-  /** 1 once the user edited the name: a later Google sign-in then no longer overwrites it. */
-  displayNameCustom: integer("display_name_custom", { mode: "boolean" }).notNull().default(false),
-  handle: text("handle").unique(),
-  avatarUrl: text("avatar_url"),
-  visibility: text("visibility", { enum: ["followers", "private"] }).notNull().default("followers"),
-  searchable: integer("searchable", { mode: "boolean" }).notNull().default(true),
-  createdAt: text("created_at").notNull(),
-});
+export const users = sqliteTable(
+  "users",
+  {
+    id: text("id").primaryKey(),
+    googleSub: text("google_sub").unique(),
+    appleSub: text("apple_sub").unique(),
+    email: text("email").notNull(),
+    displayName: text("display_name").notNull(),
+    /** 1 once the user edited the name: a later Google sign-in then no longer overwrites it. */
+    displayNameCustom: integer("display_name_custom", { mode: "boolean" }).notNull().default(false),
+    handle: text("handle").unique(),
+    avatarUrl: text("avatar_url"),
+    visibility: text("visibility", { enum: ["followers", "private"] }).notNull().default("followers"),
+    searchable: integer("searchable", { mode: "boolean" }).notNull().default(true),
+    createdAt: text("created_at").notNull(),
+  },
+  // Handles are stored lower-case already; this makes the database refuse two that differ only in case.
+  (t) => [uniqueIndex("idx_users_handle_lower").on(sql`lower(${t.handle})`)],
+);
 
 export const authSessions = sqliteTable(
   "auth_sessions",
@@ -83,5 +89,67 @@ export const userStats = sqliteTable("user_stats", {
   /** Quota counters for the user's events (rows and payload bytes), maintained on insert. */
   eventCount: integer("event_count").notNull().default(0),
   eventBytes: integer("event_bytes").notNull().default(0),
+  /** Bit i (0 = Sunday) set = a session on day i of the week that starts on `weekStart` (friends' week dots). */
+  weekDaysMask: integer("week_days_mask").notNull().default(0),
+  /** From the client's `clientStats.completedLessons`; friends derive the level label from it. */
+  completedLessons: integer("completed_lessons").notNull().default(0),
   updatedAt: text("updated_at").notNull(),
 });
+
+/** `followerId` follows `followeeId`; `pending` is a request to a private account. WITHOUT ROWID in SQL (the primary key is the table). */
+export const follows = sqliteTable(
+  "follows",
+  {
+    followerId: text("follower_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    followeeId: text("followee_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    status: text("status", { enum: ["active", "pending"] }).notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.followerId, t.followeeId] }), index("idx_follows_followee").on(t.followeeId, t.status, t.createdAt)],
+);
+
+/** `blockerId` blocked `blockedId`. No follow exists between two people while a block does (either direction). */
+export const blocks = sqliteTable(
+  "blocks",
+  {
+    blockerId: text("blocker_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    blockedId: text("blocked_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.blockerId, t.blockedId] }), index("idx_blocks_blocked").on(t.blockedId)],
+);
+
+/** One permanent invite code per user. */
+export const inviteCodes = sqliteTable("invite_codes", {
+  code: text("code").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .unique()
+    .references(() => users.id, { onDelete: "cascade" }),
+  createdAt: text("created_at").notNull(),
+});
+
+export const reports = sqliteTable(
+  "reports",
+  {
+    id: integer("id").primaryKey(),
+    reporterId: text("reporter_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    targetId: text("target_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    reason: text("reason", { enum: ["handle", "name", "other"] }).notNull(),
+    note: text("note"),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [index("idx_reports_reporter").on(t.reporterId, t.createdAt), index("idx_reports_target").on(t.targetId)],
+);

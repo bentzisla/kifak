@@ -148,7 +148,8 @@ export function syncRoutes(deps: AppDeps) {
       (stored === undefined ||
         stored.learnedItems !== client.learnedItems ||
         stored.strengthenedWeek !== client.strengthenedWeek ||
-        stored.currentStepId !== client.currentStepId);
+        stored.currentStepId !== client.currentStepId ||
+        (client.completedLessons !== undefined && stored.completedLessons !== client.completedLessons));
 
     let statsRow = stored;
     if (inserted.length > 0 || clientChanged) {
@@ -165,6 +166,8 @@ export function syncRoutes(deps: AppDeps) {
           currentStepId: client?.currentStepId ?? null,
           learnedItems: client?.learnedItems ?? 0,
           strengthenedWeek: client?.strengthenedWeek ?? 0,
+          completedLessons: client?.completedLessons ?? 0,
+          weekDaysMask: derived?.weekDaysMask ?? 0,
           eventCount: inserted.length,
           eventBytes: newBytes,
           updatedAt: nowIso,
@@ -184,11 +187,14 @@ export function syncRoutes(deps: AppDeps) {
               streakCurrent: derived.streakCurrent,
               streakLongest: sql`MAX(${userStats.streakLongest}, ${derived.streakLongest})`,
               lastActiveDay: derived.lastActiveDay,
+              weekDaysMask: derived.weekDaysMask,
             }),
             ...(client && {
               currentStepId: client.currentStepId,
               learnedItems: client.learnedItems,
               strengthenedWeek: client.strengthenedWeek,
+              // An older client leaves it out: keep the stored value.
+              ...(client.completedLessons !== undefined && { completedLessons: client.completedLessons }),
             }),
           },
         })

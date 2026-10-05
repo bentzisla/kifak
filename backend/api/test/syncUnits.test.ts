@@ -115,6 +115,7 @@ describe("week and streak derivation", () => {
       weekXp: 75,
       streakCurrent: 1,
       streakLongest: 3,
+      weekDaysMask: 0b0001011, // Sun 11, Mon 12 and Wed 14 (bits 0, 1, 3); Sat 10 is the week before
     });
   });
 
@@ -123,7 +124,7 @@ describe("week and streak derivation", () => {
   });
 
   it("has no last day and an empty week for a learner without sessions", () => {
-    expect(deriveStats([], [], 0, new Date(T0))).toEqual({ lastActiveDay: null, weekStart: "2026-10-11", weekXp: 0, streakCurrent: 0, streakLongest: 0 });
+    expect(deriveStats([], [], 0, new Date(T0))).toEqual({ lastActiveDay: null, weekStart: "2026-10-11", weekXp: 0, streakCurrent: 0, streakLongest: 0, weekDaysMask: 0 });
   });
 
   it("handles a streak across a month and a year boundary", () => {

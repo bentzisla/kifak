@@ -19,6 +19,8 @@ export type DerivedStats = {
   weekXp: number;
   streakCurrent: number;
   streakLongest: number;
+  /** Bit i (0 = Sunday) set = a session on day i of the week that starts on `weekStart`. */
+  weekDaysMask: number;
 };
 
 /**
@@ -32,6 +34,9 @@ export type DerivedStats = {
  * compares `weekStart` with the current Sunday to know that. `streakCurrent` is likewise the run that ends on
  * `lastActiveDay` (a reader shows 0 when that day is before yesterday, like core's `displayStreak`).
  * `streakLongest` never drops below `storedLongest`, so reading only the newest days cannot shrink a record.
+ * `weekDaysMask` marks the days of that same week that have sessions. It comes from `recentXp`, which already holds
+ * every active day from the week's Sunday to `lastActiveDay`, so it costs no extra read, it starts over by itself when
+ * a session opens a new week (the week is the one of the newest day), and a session from an earlier week sets no bit.
  */
 export function deriveStats(activeDays: readonly string[], recentXp: readonly DayXp[], storedLongest: number, now: Date): DerivedStats {
   const lastActiveDay = activeDays[0] ?? null;
@@ -43,6 +48,7 @@ export function deriveStats(activeDays: readonly string[], recentXp: readonly Da
     weekXp: recentXp.filter((d) => d.day >= weekStart).reduce((sum, d) => sum + d.xp, 0),
     streakCurrent: streak.current,
     streakLongest: streak.longest,
+    weekDaysMask: recentXp.reduce((mask, d) => (d.day >= weekStart ? mask | (1 << weekdaySun0(d.day)) : mask), 0),
   };
 }
 
