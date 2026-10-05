@@ -74,6 +74,7 @@ function headersFile(files) {
     ["/content/units/*", IMMUTABLE],
     ["/content/audio/*", IMMUTABLE],
     ["/content/lexicon.*", IMMUTABLE],
+    ["/content/core.*", IMMUTABLE],
     ["/_expo/static/*", IMMUTABLE],
     ["/assets/*", IMMUTABLE],
   ];
