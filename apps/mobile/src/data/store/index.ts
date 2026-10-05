@@ -1,0 +1,23 @@
+import { create } from 'zustand';
+
+import { setContentGender } from '../content';
+import { createPrefsSlice } from './prefs';
+import { createProgressSlice } from './progress';
+import { createReviewSlice } from './review';
+import type { AppState } from './types';
+
+export { deviceTimeZone } from './helpers';
+export type { AppState } from './types';
+export type { RecordCheckpointInput, RecordLessonInput } from './progress';
+export type { RecordReviewInput } from './review';
+
+/** The app store, composed from the slices (zustand "slices" pattern): see `./types` for how to add one. */
+export const useAppStore = create<AppState>()((...a) => ({
+  ...createProgressSlice(...a),
+  ...createReviewSlice(...a),
+  ...createPrefsSlice(...a),
+}));
+
+// Learner-gendered Hebrew in content follows the saved gender (ADR 0004).
+setContentGender(useAppStore.getState().prefs.addressGender);
+useAppStore.subscribe((s) => setContentGender(s.prefs.addressGender));
