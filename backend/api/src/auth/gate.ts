@@ -17,6 +17,8 @@ const PUBLIC_ROUTES = new Map<string, number | null>([
   ["GET /v1/health", null],
   ["HEAD /v1/health", null],
   ["POST /v1/auth/google", 10],
+  // The browser's form post from Google Identity Services (the web app's sign-in); guarded by its own CSRF check.
+  ["POST /v1/auth/google/web-callback", 10],
   ["POST /v1/auth/refresh", 30],
 ]);
 
