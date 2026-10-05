@@ -126,4 +126,57 @@ describe('pickExtraPracticeItems', () => {
     const out = pickExtraPracticeItems([mk('a', 5), mk('b', 1), mk('c', 3)], 2);
     expect(out.map((x) => x.itemId)).toEqual(['b', 'c']);
   });
+
+  describe('with importance (ADR 0008 §2)', () => {
+    const now = new Date('2026-06-01T08:00:00Z');
+    const DAY = 86_400_000;
+    /** A learned card with the given stability, reviewed `ago` days before `now`. Nothing here is due. */
+    const learned = (itemId: string, stability: number, ago: number) => {
+      const last = new Date(now.getTime() - ago * DAY);
+      return {
+        itemId,
+        card: {
+          ...newCard(last),
+          state: 2,
+          stability,
+          reps: 4,
+          last_review: last.toISOString(),
+          due: new Date(last.getTime() + stability * 4 * DAY).toISOString(),
+        },
+      };
+    };
+    const tiers: Record<string, 1 | 2 | 3 | 4 | 5> = { core: 1, mid: 3, rare: 5 };
+    const importanceOf = (id: string) => tiers[id] ?? 3;
+
+    it('ranks every learned item by w x (1 - R), not by stability', () => {
+      // Stability order is rare < mid < core (weakest first today); with weights the core word comes first.
+      const states = [learned('core', 30, 20), learned('mid', 8, 5), learned('rare', 3, 4)];
+      expect(pickExtraPracticeItems(states, 10).map((s) => s.itemId)).toEqual(['rare', 'mid', 'core']);
+      const out = pickExtraPracticeItems(states, 10, { importanceOf, now });
+      expect(out.map((s) => s.itemId)).toEqual(['core', 'mid', 'rare']);
+    });
+    it('respects the limit, never returns more than 15 and does not touch the input', () => {
+      const states = Array.from({ length: 30 }, (_, i) => learned(`i${String(i).padStart(2, '0')}`, 10, i + 1));
+      const before = JSON.stringify(states);
+      const opts = { importanceOf: () => 3 as const, now };
+      expect(pickExtraPracticeItems(states, 4, opts)).toHaveLength(4);
+      expect(pickExtraPracticeItems(states, 99, opts)).toHaveLength(15);
+      expect(pickExtraPracticeItems(states, undefined, opts)).toHaveLength(10);
+      // Equal tiers: the most forgotten (longest ago) first.
+      expect(pickExtraPracticeItems(states, 2, opts).map((s) => s.itemId)).toEqual(['i29', 'i28']);
+      expect(JSON.stringify(states)).toBe(before);
+    });
+    it('breaks ties by earlier due, then itemId', () => {
+      const a = learned('b', 10, 5);
+      const b = learned('a', 10, 5);
+      const c = { ...learned('c', 10, 5), card: { ...a.card, due: new Date(Date.parse(a.card.due) - DAY).toISOString() } };
+      const out = pickExtraPracticeItems([a, b, c], 10, { importanceOf: () => 3, now });
+      expect(out.map((s) => s.itemId)).toEqual(['c', 'a', 'b']);
+    });
+    it('without options it is unchanged', () => {
+      const states = [learned('core', 30, 20), learned('mid', 8, 5), learned('rare', 3, 4)];
+      expect(pickExtraPracticeItems(states)).toEqual(pickExtraPracticeItems(states, 10, undefined));
+      expect(pickExtraPracticeItems(states).map((s) => s.itemId)).toEqual(['rare', 'mid', 'core']);
+    });
+  });
 });

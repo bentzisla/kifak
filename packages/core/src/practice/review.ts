@@ -1,6 +1,7 @@
 import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import { introducedByLesson, testedItems } from '../engine/answers';
-import { PRACTICE_MAX_ITEMS, type ItemState } from '../srs/practice';
+import type { ImportanceOf } from '../srs/importance';
+import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/practice';
 
 /** Exercises never used in a review: teaching-only cards, and dialogues (too long for a quick review). */
 const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue']);
@@ -138,10 +139,25 @@ export function isReviewLessonId(id: string): boolean {
   return id.startsWith('review.');
 }
 
+export interface ExtraPracticeOptions {
+  /** Importance tier of an item (ADR 0008 §2). */
+  importanceOf: ImportanceOf;
+  /** The time `R(now)` is measured at. */
+  now: Date;
+}
+
 /**
  * "Extra practice" when nothing is due: the weakest learned items (lowest FSRS stability, then soonest due).
+ * With `opts` (ADR 0008 §2) every learned item is ranked by `w x (1 - R(now))` instead, so the everyday words
+ * that have faded most come first (ties: earlier due, then itemId).
  */
-export function pickExtraPracticeItems(states: readonly ItemState[], limit: number = EXTRA_PRACTICE_ITEMS): ItemState[] {
+export function pickExtraPracticeItems(
+  states: readonly ItemState[],
+  limit: number = EXTRA_PRACTICE_ITEMS,
+  opts?: ExtraPracticeOptions,
+): ItemState[] {
+  const cap = Math.min(limit, PRACTICE_MAX_ITEMS);
+  if (opts) return rankByPriority(states, opts.now, opts.importanceOf).slice(0, cap);
   return [...states]
     .sort(
       (a, b) =>
@@ -149,5 +165,5 @@ export function pickExtraPracticeItems(states: readonly ItemState[], limit: numb
         Date.parse(a.card.due) - Date.parse(b.card.due) ||
         a.itemId.localeCompare(b.itemId),
     )
-    .slice(0, Math.min(limit, PRACTICE_MAX_ITEMS));
+    .slice(0, cap);
 }

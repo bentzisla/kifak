@@ -122,9 +122,14 @@ export function continueAction(input: {
   path: readonly PathStep[];
   state: PathState;
   dueReviewCount: number;
+  /**
+   * Importance-weighted due count (`reviewPressure` in srs, ADR 0008 §2). When present it is compared with
+   * `REVIEW_DUE_THRESHOLD` instead of `dueReviewCount`.
+   */
+  reviewPressure?: number;
 }): ContinueAction {
   const { path, state, dueReviewCount } = input;
-  if (dueReviewCount >= REVIEW_DUE_THRESHOLD) return { kind: 'review' };
+  if ((input.reviewPressure ?? dueReviewCount) >= REVIEW_DUE_THRESHOLD) return { kind: 'review' };
   const step = path[state.nextIndex];
   if (!step) return { kind: 'finished' };
   return step.kind === 'lesson'
