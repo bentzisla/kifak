@@ -64,7 +64,29 @@ function migrateToV1(db: SqlExec): void {
   }
 }
 
-export const MIGRATIONS: readonly Migration[] = [{ version: 1, up: migrateToV1 }];
+/**
+ * Migration 2 (ADR 0007 §3, plan WP A-03b): the offline-first event log.
+ *   - `events`: immutable `SyncEvent`s (session / baseline / prefs) as JSON in `payload`; `synced` = 0 until the server has it.
+ *   - `completed_steps`: the path as a set of step ids (`lesson:u01.l1`, `checkpoint:u05`) with first completion time and best accuracy.
+ *   - `sync_state`: one row (id 1): the server cursor, the last sync time and this device's id (a UUID, created at first use).
+ * No data is copied here: step ids need course content, so the baseline event is built by the app at first launch
+ * (`persist.ts`). `item_state`, `xp_log`, `lesson_progress`, `streak` and `path` stay as caches of the events.
+ */
+const SCHEMA_V2_SQL = `
+CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY NOT NULL, type TEXT NOT NULL, created_at TEXT NOT NULL, local_day TEXT, payload TEXT NOT NULL, synced INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS events_synced_created ON events (synced, created_at);
+CREATE TABLE IF NOT EXISTS completed_steps (step_id TEXT PRIMARY KEY NOT NULL, completed_at TEXT NOT NULL, best_accuracy REAL NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS sync_state (id INTEGER PRIMARY KEY NOT NULL, cursor TEXT, last_sync_at TEXT, device_id TEXT NOT NULL);
+`;
+
+function migrateToV2(db: SqlExec): void {
+  db.exec(SCHEMA_V2_SQL);
+}
+
+export const MIGRATIONS: readonly Migration[] = [
+  { version: 1, up: migrateToV1 },
+  { version: 2, up: migrateToV2 },
+];
 
 /** The `user_version` of a fully migrated database. */
 export const LATEST_VERSION = MIGRATIONS[MIGRATIONS.length - 1]!.version;

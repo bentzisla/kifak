@@ -64,6 +64,11 @@ const USER_PREFS_COLUMNS_V1 = [
   'typing_input_mode',
 ];
 
+/** Every table of the latest schema, sorted by name (the order `tables()` returns). */
+const ALL_TABLES = ['completed_steps', 'events', 'item_state', 'lesson_progress', 'path', 'streak', 'sync_state', 'user_prefs', 'xp_log'];
+/** The tables migration 2 adds. */
+const EVENT_TABLES = ['completed_steps', 'events', 'sync_state'];
+
 const tables = (db: SqlExec) =>
   db.all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name").map((r) => r.name);
 const indexes = (db: SqlExec) =>
@@ -96,8 +101,8 @@ describe('migrate: fresh database', () => {
     expect(migrate(db)).toEqual({ from: 0, to: LATEST_VERSION });
 
     expect(readVersion(db)).toBe(LATEST_VERSION);
-    expect(tables(db)).toEqual(['item_state', 'lesson_progress', 'path', 'streak', 'user_prefs', 'xp_log']);
-    expect(indexes(db)).toEqual(['item_state_due', 'xp_log_day']);
+    expect(tables(db)).toEqual(ALL_TABLES);
+    expect(indexes(db)).toEqual(['events_synced_created', 'item_state_due', 'xp_log_day']);
     expect(columns(db, 'user_prefs')).toEqual(USER_PREFS_COLUMNS_V1);
   });
 
@@ -187,8 +192,109 @@ describe('migrate: existing installs (user_version 0)', () => {
 
     migrate(db);
 
-    expect(tables(db)).toEqual(['item_state', 'lesson_progress', 'path', 'streak', 'user_prefs', 'xp_log']);
+    expect(tables(db)).toEqual(ALL_TABLES);
     expect(db.all('SELECT item_id FROM item_state')).toEqual([{ item_id: 'w.salam' }]);
+  });
+});
+
+describe('migration 2: the event log', () => {
+  const rows = (db: SqlExec, table: string) => db.all(`SELECT * FROM ${table}`);
+
+  it('creates events, completed_steps and sync_state with the agreed columns and the (synced, created_at) index', () => {
+    const { db } = memoryDb();
+    migrate(db);
+
+    expect(columns(db, 'events')).toEqual(['id', 'type', 'created_at', 'local_day', 'payload', 'synced']);
+    expect(columns(db, 'completed_steps')).toEqual(['step_id', 'completed_at', 'best_accuracy']);
+    expect(columns(db, 'sync_state')).toEqual(['id', 'cursor', 'last_sync_at', 'device_id']);
+    expect(db.all("SELECT sql FROM sqlite_master WHERE name = 'events_synced_created'")).toEqual([
+      { sql: 'CREATE INDEX events_synced_created ON events (synced, created_at)' },
+    ]);
+    for (const table of EVENT_TABLES) expect(rows(db, table)).toEqual([]);
+  });
+
+  it('applies the column defaults and constraints', () => {
+    const { db } = memoryDb();
+    migrate(db);
+
+    db.run("INSERT INTO events (id, type, created_at, payload) VALUES ('e1', 'session', '2026-10-05T08:00:00.000Z', '{}')");
+    db.run("INSERT INTO completed_steps (step_id, completed_at) VALUES ('lesson:u01.l1', '2026-10-05T08:00:00.000Z')");
+    expect(rows(db, 'events')).toEqual([
+      { id: 'e1', type: 'session', created_at: '2026-10-05T08:00:00.000Z', local_day: null, payload: '{}', synced: 0 },
+    ]);
+    expect(rows(db, 'completed_steps')).toEqual([{ step_id: 'lesson:u01.l1', completed_at: '2026-10-05T08:00:00.000Z', best_accuracy: 0 }]);
+
+    expect(() => db.run("INSERT INTO events (id, type, created_at, payload) VALUES ('e1', 'session', 'x', '{}')")).toThrow(); // id is the primary key
+    expect(() => db.run("INSERT INTO events (id, type, created_at) VALUES ('e2', 'session', 'x')")).toThrow(); // payload is required
+    expect(() => db.run('INSERT INTO sync_state (id) VALUES (1)')).toThrow(); // device_id is required
+    db.run("INSERT INTO sync_state (id, device_id) VALUES (1, 'device-1')");
+    expect(rows(db, 'sync_state')).toEqual([{ id: 1, cursor: null, last_sync_at: null, device_id: 'device-1' }]);
+  });
+
+  it('upgrades a version-1 database with learner data without touching it', () => {
+    const { raw, db } = memoryDb();
+    raw.exec(FIRST_RELEASE_SQL);
+    raw.exec(FIRST_RELEASE_ROWS_SQL);
+    expect(migrate(db, MIGRATIONS.slice(0, 1))).toEqual({ from: 0, to: 1 }); // the app as it shipped before this migration
+    raw.exec("UPDATE user_prefs SET theme = 'dark', last_seen_version = '1.2.0'");
+    expect(readVersion(db)).toBe(1);
+    expect(tables(db)).not.toContain('events');
+    const before = { ...snapshot(db), prefs: rows(db, 'user_prefs') };
+
+    expect(migrate(db)).toEqual({ from: 1, to: 2 });
+
+    expect(readVersion(db)).toBe(2);
+    expect({ ...snapshot(db), prefs: rows(db, 'user_prefs') }).toEqual(before);
+    expect(tables(db)).toEqual(ALL_TABLES);
+    for (const table of EVENT_TABLES) expect(rows(db, table)).toEqual([]); // no backfill in SQL: the app builds the baseline
+  });
+
+  it('goes straight from a first-release (version 0) database to version 2 with the data intact', () => {
+    const { raw, db } = memoryDb();
+    raw.exec(FIRST_RELEASE_SQL);
+    raw.exec(FIRST_RELEASE_ROWS_SQL);
+    const before = snapshot(db);
+
+    expect(migrate(db)).toEqual({ from: 0, to: 2 });
+
+    expect(snapshot(db)).toEqual(before);
+    expect(tables(db)).toEqual(ALL_TABLES);
+  });
+
+  it('is safe to run twice and keeps events that were already written', () => {
+    const { db } = memoryDb();
+    migrate(db);
+    db.run("INSERT INTO events (id, type, created_at, payload, synced) VALUES ('e1', 'baseline', '2026-10-05T08:00:00.000Z', '{}', 1)");
+    db.run("INSERT INTO sync_state (id, cursor, device_id) VALUES (1, 'c1', 'device-1')");
+
+    MIGRATIONS[1]!.up(db); // IF NOT EXISTS: running the body again changes nothing
+
+    expect(rows(db, 'events')).toHaveLength(1);
+    expect(rows(db, 'sync_state')).toEqual([{ id: 1, cursor: 'c1', last_sync_at: null, device_id: 'device-1' }]);
+  });
+
+  it('is undone as a whole when it fails after creating a table', () => {
+    const { raw, db } = memoryDb();
+    raw.exec(FIRST_RELEASE_SQL);
+    raw.exec(FIRST_RELEASE_ROWS_SQL);
+    migrate(db, MIGRATIONS.slice(0, 1));
+    const before = snapshot(db);
+    const broken: Migration[] = [
+      MIGRATIONS[0]!,
+      {
+        version: 2,
+        up(d) {
+          MIGRATIONS[1]!.up(d);
+          throw new Error('after creating the event tables');
+        },
+      },
+    ];
+
+    expect(() => migrate(db, broken)).toThrow('after creating the event tables');
+
+    expect(readVersion(db)).toBe(1);
+    expect(tables(db)).not.toContain('events');
+    expect(snapshot(db)).toEqual(before);
   });
 });
 
