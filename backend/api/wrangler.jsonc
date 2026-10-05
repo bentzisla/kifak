@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arabic-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+
+  // Free tier. Create the database once with `wrangler d1 create arabic` and paste its id below.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "arabic",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Not secret. JWT_SECRET is, so it is never in this file: `wrangler secret put JWT_SECRET`.
+  "vars": {
+    // Comma-separated Google OAuth client ids (Android, iOS, Web) accepted as the ID token audience.
+    "GOOGLE_CLIENT_IDS": "",
+    // Public origin of this Worker, e.g. https://arabic-api.<account>.workers.dev (used for invite links).
+    "APP_ORIGIN": ""
+  },
+
+  // The web app (W-01) and content packs (C-02) are static assets of this same Worker: one origin, no CORS.
+  // Only the API and the pages that need code run the Worker first; everything else is served by the asset layer.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*", "/i/*", "/account/*"]
+  }
+}
