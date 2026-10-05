@@ -61,20 +61,17 @@ interface Props {
 export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const { theme } = useTheme();
   const prefs = useAppStore((s) => s.prefs);
-  const { steps, path } = useAppStore((s) => ({ steps: s.steps, path: s.path }));
-
-  // Get unit ID from lesson ID; for regular and checkpoint lessons
-  let unitId = unitIdOfLessonId(lesson.id);
-  // For review lessons, get unit from the current path step
-  if (!unitId && isReviewLessonId(lesson.id)) {
-    const step = path.nextIndex < steps.length ? steps[path.nextIndex] : steps[steps.length - 1];
-    if (step?.kind === 'lesson') {
-      unitId = unitIdOfLessonId(step.lessonId);
-    } else if (step?.kind === 'checkpoint') {
-      unitId = step.unitId;
-    }
-  }
-
+  const steps = useAppStore((s) => s.steps);
+  const nextIndex = useAppStore((s) => s.path.nextIndex);
+  // A review has no unit of its own: use the unit of the learner's current path step.
+  const pathStep = steps[Math.min(nextIndex, steps.length - 1)];
+  const unitId =
+    unitIdOfLessonId(lesson.id) ??
+    (isReviewLessonId(lesson.id) && pathStep
+      ? pathStep.kind === 'lesson'
+        ? unitIdOfLessonId(pathStep.lessonId)
+        : pathStep.unitId
+      : undefined);
   const unitSection = getUnit(unitId ?? '')?.section ?? 1;
   // Global transliteration switch; null = the section default (on in sections 0-2, docs/03 §10.1).
   const showTranslit = prefs.translit ?? unitSection <= 2;
