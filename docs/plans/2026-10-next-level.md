@@ -54,6 +54,9 @@ Method: read the core engine, SRS, practice, store, repos and screens. Ran `pnpm
 | BUG-17 | S3 | **Full card-table scans.** Every lesson end loads and `JSON.parse`s every FSRS card 3–4 times (`gradeItems`, `learnedCount`, `refreshDue`). That is O(items) and grows to thousands of items at C2. | `store.ts:153,192,242,274,333` | F-14 |
 | BUG-18 | design | Checkpoints always "pass" and advance (0% gives "עברת את נקודת הביקורת!"). Lesson replays earn full XP without limit, review XP is a flat 10, and the FSRS `easy` grade is never used. These feed §5. | `LessonCompleteScreen.tsx:43`, `progress/xp.ts` | L-08, L-09 |
 | BUG-19 | design | Install size: 1,477 bundled TTS clips are already **31 MB for 16 of 83 units**. At C2 that is about 160 MB, well over the 80 MB target in 02 §6. Content packs (§3.4) fix this. | `apps/mobile/assets/audio/tts` | C-07 |
+| BUG-20 | S2 | **65 utterances have no audio clip.** 64 are story lines changed in commit `8784026`, plus `g.arabizi`. The committed TTS manifest was stale, so this was hidden; the app falls back to the device voice. | refreshed `tools/tts-azure/manifest.json` | Ben: `pnpm tts:manifest && pnpm tts:generate` (Azure key) |
+| BUG-21 | S2 | **Arabic shadda/kasra characters typed inside Hebrew `heTranslit`** (23 strings, units 12–16). They split words in answer matching. | `docs/curriculum/audit/translit-warnings-2026-10.md` row 1 | F-15 |
+| BUG-22 | S3 | Transliteration inconsistencies (feminine yod, construct ة, names, one probable Arabic typo `منحكى`). | same audit, rows 2–8 | content lane + native review |
 
 ### 1.1 e2e local reproduction
 
@@ -276,6 +279,7 @@ Legend: ★ runs e2e · 🔒 needs T1 review · "→" means depends on.
 | F-12 | T2 | BUG-15: sun-letter assimilation in `tools/translit`; re-baseline warnings and list the remaining real ones in the PR. | `tools/translit/*` | warnings drop by ≥ 70%, translit tests green |
 | F-13 | T3 | BUG-16: regenerate the lockfile importer. | `pnpm-lock.yaml` | `pnpm install --frozen-lockfile` leaves the tree clean |
 | F-14 | T3 | BUG-17: `countCards()` and `getCards(ids)` on `ProgressRepo` (native and web); the store uses them. | `data/repo.*`, `data/types.ts`, `store.ts` | typecheck + existing tests |
+| F-15 | T3 | BUG-21: replace Arabic `ّ`/`ِ` inside `heTranslit` with Hebrew dagesh `ּ` / hiriq `ִ` (mechanical), and add a validator error for any Arabic-script character in `heTranslit` | `content/**` (heTranslit only), `tools/validate-content/*` | 0 such strings; `pnpm check` green |
 
 F-03/F-04/F-06/F-07/F-08/F-14 all touch `store.ts`, so run them **one after another, in that order**, or merge them into one T2 WP. Everything else in Phase F runs in parallel.
 
