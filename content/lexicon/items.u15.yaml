@@ -514,7 +514,7 @@ items:
   kind: grammar
   text:
     ar: 3=ع · 7=ح · 2=ء · ba3den=بعدين · mar7aba=مرحبا · 2ahwe=قهوة · b7kiik=بحكيك
-    heTranslit: —
+    heTranslit: ע · ח · א · בַּעְדֵין · מַרְחַבַּא · אַהְוֶה · בַּחְכִּיכּ
   he:
   - "ערביזי: קוראים, לא כותבים"
   audio: []

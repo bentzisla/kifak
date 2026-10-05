@@ -149,6 +149,9 @@ function checkArTexts(node, where, file, report) {
       report.error(file, where, `ArText "${node.ar}" missing heTranslit`);
     }
     if ('heTranslit' in node && typeof node.ar !== 'string') report.error(file, where, `ArText missing ar`);
+    if (typeof node.heTranslit === 'string' && !HEBREW_LETTER_RE.test(node.heTranslit)) {
+      report.error(file, where, `heTranslit "${node.heTranslit}" must contain at least one Hebrew letter`);
+    }
     for (const [k, v] of Object.entries(node)) {
       if (k === 'msaContrast') continue;
       checkArTexts(v, where ? `${where}.${k}` : k, file, report);

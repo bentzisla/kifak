@@ -3,7 +3,7 @@ items:
     kind: frame
     text:
       ar: أنا بدي أتكلم
-      heTranslit: ani biddi atkallam
+      heTranslit: אנא בדי אתכלם
     he:
       - I want to speak
     reviewStatus: native_approved

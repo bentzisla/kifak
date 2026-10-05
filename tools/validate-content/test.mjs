@@ -113,24 +113,24 @@ const tooFew = mutated((edit) => edit(L1, (d) => { d.exercises.splice(8, 2); }))
 check('exercise count <12 (excluding grammar_tip) is an error', hasErr(tooFew, /must be 12-16/));
 const tipNotCounted = mutated((edit) => edit(L1, (d) => {
   // l1 has 12 counted exercises + 1 grammar_tip; add 4 more counted => 16 counted (ok), 17 raw
-  for (let i = 0; i < 4; i++) d.exercises.push({ kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'marhaba' } });
+  for (let i = 0; i < 4; i++) d.exercises.push({ kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } });
 }));
 check('grammar_tip is excluded from the 12-16 count (16 counted + tip passes)', tipNotCounted.code === 0, JSON.stringify(tipNotCounted.json && tipNotCounted.json.errors));
 const tooMany = mutated((edit) => edit(L1, (d) => {
-  for (let i = 0; i < 5; i++) d.exercises.push({ kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'marhaba' } });
+  for (let i = 0; i < 5; i++) d.exercises.push({ kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } });
 }));
 check('17 counted exercises is an error', hasErr(tooMany, /\(must be 12-16\)/));
 const lowRatio = mutated((edit) => edit(L2, (d) => {
   d.exercises = d.exercises.map((e) => (['tile_build', 'type_ar', 'listen_type', 'speak', 'tile_build_he', 'type_translit'].includes(e.kind)
-    ? { kind: 'read_select', prompt: { ar: 'مرحبا', heTranslit: 'marhaba' }, options: ['a', 'b'], answer: 0 } : e));
+    ? { kind: 'read_select', prompt: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' }, options: ['a', 'b'], answer: 0 } : e));
 }));
 check('production ratio < 50% from L2 is an error', hasErr(lowRatio, /Production exercises/));
 // ratio denominator excludes intro_card: 1 intro + (2 production out of 4 non-intro) must pass; with intro counted it would be 2/5
 const ratioDenom = mutated((edit) => edit(L2, (d) => {
   const intro = d.exercises[0];
   const prod = [];
-  const other = { kind: 'read_select', prompt: { ar: 'مرحبا', heTranslit: 'marhaba' }, options: ['a', 'b'], answer: 0 };
-  d.exercises = [intro, intro, intro, intro, ...Array(6).fill(other), ...Array(6).fill({ kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'marhaba' } }), prod].flat();
+  const other = { kind: 'read_select', prompt: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' }, options: ['a', 'b'], answer: 0 };
+  d.exercises = [intro, intro, intro, intro, ...Array(6).fill(other), ...Array(6).fill({ kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } }), prod].flat();
   d.newItems = ['w.salam'];
 }));
 check('ratio denominator excludes intro_card (6/12 passes despite 4 intros)', !hasErr(ratioDenom, /Production exercises/), JSON.stringify(ratioDenom.json && ratioDenom.json.errors));
@@ -209,6 +209,8 @@ check('checkpoint with more speakers than the cast is an error', hasErr(threeCp,
 console.log('misc');
 const noTranslit = mutated((edit) => edit(L1, (d) => { delete d.exercises.find((e) => e.kind === 'read_select').prompt.heTranslit; }));
 check('missing heTranslit is an error', hasErr(noTranslit, /missing heTranslit/));
+const noHebrewInTranslit = mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'read_select').prompt.heTranslit = '—'; }));
+check('heTranslit without Hebrew letters is an error', hasErr(noHebrewInTranslit, /must contain at least one Hebrew letter/));
 const missingDir = run(path.join(here, 'fixtures', 'does-not-exist'));
 check('missing content dir exits 2', missingDir.code === 2);
 
