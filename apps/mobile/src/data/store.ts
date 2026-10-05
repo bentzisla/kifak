@@ -12,6 +12,7 @@ import {
   adaptiveGoalXp,
   addLocalDays,
   dailyGoalXp,
+  daysEndingOn,
   displayStreak,
   lessonXp,
   emptyStreak,
@@ -126,9 +127,9 @@ function getRepo(): ProgressRepo {
 
 const today = (now: Date): string => toLocalDay(now, deviceTimeZone());
 
-/** Local days before `now`, oldest → newest, length `count`. */
+/** Local days before today, oldest → newest, length `count`. Calendar arithmetic, so a 23 h or 25 h DST day is not skipped. */
 function daysBefore(now: Date, count: number): string[] {
-  return Array.from({ length: count }, (_, i) => today(new Date(now.getTime() - (count - i) * 86_400_000)));
+  return daysEndingOn(addLocalDays(today(now), -1), count);
 }
 
 /** Sparse XP totals for the profile graph window (idle days are filled with 0 in core). */
