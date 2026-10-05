@@ -1,4 +1,4 @@
-import { stepStatus, type PathStep } from '@app/core';
+import { continueAction, stepStatus, type PathStep } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -382,14 +382,16 @@ export default function LearnScreen() {
 
   const onContinue = async () => {
     const state = useAppStore.getState();
-    const action = state.continueAction();
+    let action = state.continueAction();
+    // A review that cannot be built (no exercise for the due items) must not block the path: carry on as if none were due.
+    if (action.kind === 'review' && !(await state.startReview(new Date()))) {
+      action = continueAction({ path: state.steps, state: state.path, dueReviewCount: 0 });
+    }
 
     switch (action.kind) {
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
       case 'review':
-        // Caption says "חזרה קצרה"; always open /review even if no session can be built.
-        await state.startReview(new Date());
         return router.push('/review');
       case 'checkpoint':
         return openCheckpoint(action.unitId);

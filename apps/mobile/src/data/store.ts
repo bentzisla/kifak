@@ -320,7 +320,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     const r = getRepo();
     const cards = await r.getCards();
     const states = Object.entries(cards).map(([itemId, card]) => ({ itemId, card }));
-    if (states.length === 0) return undefined;
+    // Clear any earlier review so a failed build can never replay a stale one.
+    if (states.length === 0) {
+      set({ reviewLesson: undefined });
+      return undefined;
+    }
     const due = pickPracticeItems(states, now);
     const extra = due.length === 0;
     const picked = extra ? pickExtraPracticeItems(states) : due;
@@ -334,7 +338,10 @@ export const useAppStore = create<AppState>((set, get) => ({
       day: today(now),
       enabledKinds: course.course.enabledExerciseKinds,
     });
-    if (lesson.exercises.length === 0) return undefined;
+    if (lesson.exercises.length === 0) {
+      set({ reviewLesson: undefined });
+      return undefined;
+    }
     set({ reviewLesson: lesson, reviewIsExtra: extra, dueCount: dueItems(states, now).length, learnedCount: states.length });
     return lesson;
   },
