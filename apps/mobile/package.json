@@ -57,7 +57,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "export:web": "expo export --platform web --output-dir dist-web",
-    "e2e:web": "node e2e/course.web.mjs && G=f node e2e/course.web.mjs"
+    "e2e:web": "node e2e/course.web.mjs && G=f node e2e/course.web.mjs",
+    "e2e:challenge": "node e2e/challenge.web.mjs"
   },
   "private": true
 }
