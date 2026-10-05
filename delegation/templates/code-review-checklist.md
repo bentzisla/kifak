@@ -5,6 +5,7 @@ Verdict: **approve** · **fix** (list each item with file:line) · **escalate** 
 ## Scope
 - [ ] Only the brief's owned files changed (`git diff --stat`). Nothing generated (`generated/`, `dist-web/`, `e2e-shots/`) is committed.
 - [ ] The change does what the brief asks, no more: no drive-by refactors, renames or reformatting.
+- [ ] Content edits are minimal text edits: `git diff --stat content/` matches the expected size, and no YAML file was re-serialized.
 - [ ] No ADR-level change slipped in (new dependency with native code, new backend surface, schema change) without the brief saying so.
 
 ## Correctness

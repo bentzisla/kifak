@@ -29,6 +29,7 @@ If another file must change, stop and report why. Never touch other lanes' files
 - Match the surrounding style (comment density, naming, extensionless relative imports in packages/*).
 - Hebrew UI copy: `{masc|fem}` for learner gender, `{ar:…}` for Arabic, never « ». No new Arabic.
 - No secrets in the repo; no network calls in tests.
+- Content (`content/**/*.yaml`) is edited as TEXT, line by line: never load and re-dump YAML (it reorders keys, drops `# TODO(native)` comments and turns a 22-line fix into a 4,000-line diff). The brief states the expected diff size; check it with `git diff --stat`.
 
 ## 6. Done when
 - [ ] `{{command}}` passes (start with the narrowest test command, end with `pnpm check`)
