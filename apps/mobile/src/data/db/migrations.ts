@@ -24,6 +24,11 @@ export interface SqlExec {
   all<T>(sql: string, ...params: SqlParam[]): T[];
   /** Runs one statement with parameters and discards the result. */
   run(sql: string, ...params: SqlParam[]): void;
+  /**
+   * Optional: runs one statement once per row of parameters, preparing it only once (a bulk insert). An implementation
+   * that has no prepared statements leaves it out and callers loop over `run`.
+   */
+  runMany?(sql: string, rows: readonly (readonly SqlParam[])[]): void;
 }
 
 export type Migration = {

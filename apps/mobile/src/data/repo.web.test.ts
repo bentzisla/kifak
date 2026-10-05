@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { defineDeviceStateContract, defineEventLogContract, session } from './eventLogContract';
+import { defineDeviceStateContract, defineEventLogContract, defineLessonProgressContract, session } from './eventLogContract';
 import { createRepo } from './repo.web';
 
 /** The parts of the DOM Storage API the repo uses; keys are enumerable like in a browser (`Object.keys(localStorage)`). */
@@ -32,6 +32,32 @@ defineEventLogContract('web repo on localStorage', () => freshRepo(fakeLocalStor
 defineEventLogContract('web repo on the memory fallback', () => freshRepo(undefined));
 defineDeviceStateContract('web repo on localStorage', () => freshRepo(fakeLocalStorage()));
 defineDeviceStateContract('web repo on the memory fallback', () => freshRepo(undefined));
+defineLessonProgressContract('web repo on localStorage', () => freshRepo(fakeLocalStorage()));
+defineLessonProgressContract('web repo on the memory fallback', () => freshRepo(undefined));
+
+describe('web repo: appendEvents is one read and one write', () => {
+  it('touches localStorage once for the whole batch', async () => {
+    const base = fakeLocalStorage();
+    let reads = 0;
+    let writes = 0;
+    const storage = new Proxy(base, {
+      get: (target, prop) =>
+        prop === 'getItem'
+          ? (k: string) => (reads++, target.getItem(k))
+          : prop === 'setItem'
+            ? (k: string, v: string) => (writes++, target.setItem(k, v))
+            : Reflect.get(target, prop),
+    });
+    const repo = await freshRepo(storage);
+    reads = 0;
+    writes = 0;
+
+    await repo.appendEvents(Array.from({ length: 50 }, (_, i) => session(i + 1, `2026-10-05T08:${String(i).padStart(2, '0')}:00.000Z`)));
+
+    expect({ reads, writes }).toEqual({ reads: 1, writes: 1 });
+    expect(await repo.countEvents()).toBe(50);
+  });
+});
 
 describe('web repo: transaction covers every kind of write, not only the event log', () => {
   it('undoes xp, streak, path, cards and lesson progress when fn throws', async () => {

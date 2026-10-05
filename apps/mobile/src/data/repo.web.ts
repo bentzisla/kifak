@@ -159,11 +159,36 @@ export function createRepo(): ProgressRepo {
     async getLessonProgress() {
       return Object.values(read<Record<string, LessonProgress>>('lessons', {}));
     },
+    async upsertLessonProgress({ lessonId, bestAccuracy, completedAt }) {
+      const all = read<Record<string, LessonProgress>>('lessons', {});
+      const at = canonicalIso(completedAt);
+      const best = clamp01(bestAccuracy);
+      const prev = Object.hasOwn(all, lessonId) ? all[lessonId] : undefined;
+      all[lessonId] = {
+        lessonId,
+        bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, best),
+        completedAt: prev && Date.parse(prev.completedAt) <= Date.parse(at) ? prev.completedAt : at,
+      };
+      write('lessons', all);
+    },
     transaction: runTransaction,
     async appendEvent(event) {
       const all = read<StoredEvent[]>('events', []);
       if (all.some((e) => e.event.id === event.id)) return;
       write('events', [...all, { event, synced: false }]);
+    },
+    async appendEvents(events) {
+      if (events.length === 0) return 0;
+      const all = read<StoredEvent[]>('events', []);
+      const known = new Set(all.map((e) => e.event.id));
+      const added: StoredEvent[] = [];
+      for (const event of events) {
+        if (known.has(event.id)) continue;
+        known.add(event.id);
+        added.push({ event, synced: false });
+      }
+      if (added.length > 0) write('events', [...all, ...added]);
+      return added.length;
     },
     async listEvents({ unsyncedOnly = false, limit, types } = {}) {
       const wanted = types && new Set(types);

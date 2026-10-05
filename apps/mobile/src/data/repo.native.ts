@@ -8,6 +8,7 @@ import { createEventStore } from './db/eventStore';
 import { backupDatabaseName, hasUserData, LATEST_VERSION, migrate, readVersion, type SqlExec, type SqlParam } from './db/migrations';
 import { createTransactionRunner } from './db/transaction';
 import { newId } from './ids';
+import { canonicalIso, clamp01 } from './normalize';
 import { defaultPath, defaultPrefs, type ProgressRepo, type UserPrefs } from './types';
 
 export * from './types';
@@ -82,6 +83,14 @@ function toSqlExec(sqlite: SQLiteDatabase): SqlExec {
     all: <T>(sql: string, ...params: SqlParam[]) => sqlite.getAllSync<T>(sql, ...params),
     run: (sql, ...params) => {
       sqlite.runSync(sql, ...params);
+    },
+    runMany: (sql, rows) => {
+      const statement = sqlite.prepareSync(sql);
+      try {
+        for (const row of rows) statement.executeSync([...row]);
+      } finally {
+        statement.finalizeSync();
+      }
     },
   };
 }
@@ -254,9 +263,27 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
     async getLessonProgress() {
       return db.select().from(lessonProgress).all();
     },
+    async upsertLessonProgress({ lessonId, bestAccuracy, completedAt }) {
+      const at = canonicalIso(completedAt);
+      const best = clamp01(bestAccuracy);
+      const prev = db.select().from(lessonProgress).where(eq(lessonProgress.lessonId, lessonId)).get();
+      const values = {
+        lessonId,
+        bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, best),
+        completedAt: prev && Date.parse(prev.completedAt) <= Date.parse(at) ? prev.completedAt : at,
+      };
+      db.insert(lessonProgress).values(values).onConflictDoUpdate({ target: lessonProgress.lessonId, set: values }).run();
+    },
     transaction: runTransaction,
     async appendEvent(event) {
       eventStore.appendEvent(event);
+    },
+    async appendEvents(events) {
+      let added = 0;
+      atomically(() => {
+        added = eventStore.appendEvents(events);
+      });
+      return added;
     },
     async listEvents(opts) {
       return eventStore.listEvents(opts);

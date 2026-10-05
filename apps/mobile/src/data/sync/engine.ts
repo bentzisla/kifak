@@ -110,13 +110,6 @@ function parseResponse(raw: unknown):
   };
 }
 
-/** Appends the events this device does not have yet; returns how many that were (an id that is stored already is ignored). Inside a transaction. */
-async function appendNew(repo: ProgressRepo, events: readonly SyncEvent[]): Promise<number> {
-  const before = await repo.countEvents();
-  for (const event of events) await repo.appendEvent(event);
-  return (await repo.countEvents()) - before;
-}
-
 const failureKind = (e: unknown): TransportFailureKind => (e instanceof SyncTransportError ? e.kind : 'error');
 
 async function run(input: SyncInput): Promise<SyncReport> {
@@ -158,7 +151,7 @@ async function run(input: SyncInput): Promise<SyncReport> {
       }
 
       const appended = await repo.transaction(async () => {
-        const added = await appendNew(repo, pulled);
+        const added = await repo.appendEvents(pulled);
         // Everything the server holds is synced: what it accepted or rejected, and what it sent (this includes our own
         // events from an earlier request whose answer got lost, which are still unsynced here).
         await repo.markSynced([...accepted, ...rejected.map((r) => r.id), ...pulled.map((e) => e.id)]);

@@ -19,6 +19,8 @@ const MARK_SYNCED_CHUNK = 500;
 
 export type EventStore = {
   appendEvent(event: SyncEvent): void;
+  /** Appends many events (ids that are stored already are ignored) with one prepared statement; returns how many were new. */
+  appendEvents(events: readonly SyncEvent[]): number;
   listEvents(opts?: ListEventsOptions): SyncEvent[];
   markSynced(ids: readonly string[]): void;
   countEvents(): number;
@@ -35,11 +37,24 @@ export type EventStore = {
 type SyncStateRow = { device_id: string; cursor: string | null; last_sync_at: string | null };
 
 /** `newDeviceId` supplies the UUID of this device the first time `getSyncState` runs. */
+const INSERT_EVENT_SQL =
+  'INSERT INTO events (id, type, created_at, local_day, payload, synced, step_id) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT (id) DO NOTHING';
+
+const eventRow = (event: SyncEvent): SqlParam[] => [
+  event.id,
+  event.type,
+  event.createdAt,
+  event.type === 'session' ? event.localDay : null,
+  JSON.stringify(event),
+  event.type === 'session' ? (event.stepId ?? null) : null,
+];
+
 export function createEventStore(db: SqlExec, newDeviceId: () => string): EventStore {
   const readSyncState = (): SyncState | undefined => {
     const row = db.all<SyncStateRow>('SELECT device_id, cursor, last_sync_at FROM sync_state WHERE id = 1')[0];
     return row && { deviceId: row.device_id, cursor: row.cursor, lastSyncAt: row.last_sync_at };
   };
+  const countEvents = (): number => db.all<{ n: number }>('SELECT count(*) AS n FROM events')[0]?.n ?? 0;
   const ensureSyncState = (): SyncState => {
     const existing = readSyncState();
     if (existing) return existing;
@@ -50,15 +65,16 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
 
   return {
     appendEvent(event) {
-      db.run(
-        'INSERT INTO events (id, type, created_at, local_day, payload, synced, step_id) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT (id) DO NOTHING',
-        event.id,
-        event.type,
-        event.createdAt,
-        event.type === 'session' ? event.localDay : null,
-        JSON.stringify(event),
-        event.type === 'session' ? (event.stepId ?? null) : null,
-      );
+      db.run(INSERT_EVENT_SQL, ...eventRow(event));
+    },
+
+    appendEvents(events) {
+      if (events.length === 0) return 0;
+      const before = countEvents();
+      const rows = events.map(eventRow);
+      if (db.runMany) db.runMany(INSERT_EVENT_SQL, rows);
+      else for (const row of rows) db.run(INSERT_EVENT_SQL, ...row);
+      return countEvents() - before;
     },
 
     listEvents(opts = {}) {
@@ -87,9 +103,7 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
       }
     },
 
-    countEvents() {
-      return db.all<{ n: number }>('SELECT count(*) AS n FROM events')[0]?.n ?? 0;
-    },
+    countEvents,
 
     lastSession(stepId, opts = {}) {
       // The index (step_id, created_at) narrows this to the few sessions of one step; the accuracy lives in the payload,

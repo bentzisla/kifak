@@ -6,7 +6,7 @@ vi.mock('expo-sqlite', async () => (await import('./testing/fakeExpoSqlite')).fa
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
 import { MIGRATIONS, migrate, readVersion, type SqlExec } from './db/migrations';
-import { defineDeviceStateContract, defineEventLogContract, session } from './eventLogContract';
+import { defineDeviceStateContract, defineEventLogContract, defineLessonProgressContract, session } from './eventLogContract';
 import { createRepo } from './repo.native';
 import { fakeExpoSqliteState, FakeSQLiteDatabase } from './testing/fakeExpoSqlite';
 
@@ -30,6 +30,7 @@ beforeEach(() => {
 
 defineEventLogContract('native repo', () => createRepo(freshName()));
 defineDeviceStateContract('native repo', () => createRepo(freshName()));
+defineLessonProgressContract('native repo', () => createRepo(freshName()));
 
 describe('native repo: everything that existed before the event log still works', () => {
   it('round-trips cards, XP, streak, path, lesson progress and prefs', async () => {

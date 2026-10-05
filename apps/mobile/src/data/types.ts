@@ -115,6 +115,12 @@ export interface ProgressRepo {
   /** Keeps the max bestAccuracy and the first completedAt. */
   recordLessonCompletion(input: { lessonId: string; accuracy: number; now: Date }): Promise<void>;
   getLessonProgress(): Promise<LessonProgress[]>;
+  /**
+   * Merges a lesson's best into the stored one: the earliest `completedAt` and the highest `bestAccuracy` win, so applying
+   * the same values twice, or two devices' values in any order, ends the same (what the sync cache rebuild needs).
+   * `completedAt` is stored in the canonical format and must be a timestamp (throws RangeError otherwise); accuracy is clamped to 0..1.
+   */
+  upsertLessonProgress(progress: LessonProgress): Promise<void>;
 
   /**
    * Runs `fn` as ONE atomic unit: every repo write made inside it is committed together, or none is when `fn`
@@ -125,6 +131,12 @@ export interface ProgressRepo {
 
   /** Appends an immutable event, unsynced. An event with an id that is already stored is ignored (set union by id). */
   appendEvent(event: SyncEvent): Promise<void>;
+  /**
+   * Appends many events, unsynced, as ONE read and ONE write (web) or one prepared statement in one transaction (SQLite),
+   * instead of a read-modify-write per event. An id that is stored already (or repeats inside `events`) is ignored.
+   * Returns how many events were new.
+   */
+  appendEvents(events: readonly SyncEvent[]): Promise<number>;
   /** Stored events ordered by (createdAt, id), the order the server and every device replay them in. */
   listEvents(opts?: ListEventsOptions): Promise<SyncEvent[]>;
   /** Marks events as acknowledged by the server. Unknown ids are ignored. */

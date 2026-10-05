@@ -99,8 +99,7 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       expect(events).toHaveLength(server.stored.length);
       expect(events).toHaveLength(9); // 4 + 3 sessions, 2 prefs events
       const want = derived(events);
-      // completedAt of a lesson both devices played is the one limit of the repo (see rebuild.ts): the rest is exact.
-      const [a, b] = [await snapshot(A.repo, { lessonCompletedAt: false }), await snapshot(B.repo, { lessonCompletedAt: false })];
+      const [a, b] = [await snapshot(A.repo), await snapshot(B.repo)];
       expect(a).toEqual(b);
       for (const s of [a, b]) {
         expect(s.cards).toEqual(want.cards);
@@ -108,7 +107,7 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
         expect(s.xpByDay).toEqual(want.xpByDay);
         expect(s.totalXp).toBe(want.totalXp);
         expect(s.streak).toEqual(want.streak);
-        expect(s.lessons).toEqual(Object.entries(want.lessonBest).map(([lessonId, v]) => ({ lessonId, bestAccuracy: v.bestAccuracy })));
+        expect(s.lessons).toEqual(Object.entries(want.lessonBest).map(([lessonId, v]) => ({ lessonId, bestAccuracy: v.bestAccuracy, completedAt: v.completedAt })));
       }
 
       // And the numbers are the real ones: both devices' sessions, three days in a row, the latest writer's prefs.
@@ -141,7 +140,7 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       expect(server.stored).toHaveLength(9);
     });
 
-    it('lesson best: the accuracy converges, completedAt keeps the first value this device saw (limit of the repo)', async () => {
+    it('lesson best: accuracy and completedAt both converge (the earliest time and the best accuracy win)', async () => {
       await playOffline();
       for (const who of [A, B, A, B]) await who.sync(server);
 
@@ -149,11 +148,10 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       const b = new Map((await B.repo.getLessonProgress()).map((p) => [p.lessonId, p]));
       expect(a.get('u01.l1')?.bestAccuracy).toBe(0.8);
       expect(b.get('u01.l1')?.bestAccuracy).toBe(0.8);
-      // B played u01.l1 first (08:00), A at 09:00. The derivation says 08:00; B has it, A cannot lower its own 09:00.
+      // B played u01.l1 first (08:00), A at 09:00: A takes B's earlier time, so both have what the derivation says.
       expect(b.get('u01.l1')?.completedAt).toBe(at(5, 8).toISOString());
-      expect(a.get('u01.l1')?.completedAt).toBe(at(5, 9).toISOString());
-      // A lesson only one device played is identical on both.
-      expect(b.get('u01.l3')).toEqual(a.get('u01.l3'));
+      expect(a.get('u01.l1')?.completedAt).toBe(at(5, 8).toISOString());
+      expect([...a.entries()].sort()).toEqual([...b.entries()].sort());
     });
   });
 
@@ -225,7 +223,7 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       const events = await A.repo.listEvents();
       expect(events.map((e) => e.type).sort()).toEqual(['baseline', 'session', 'session', 'session']);
       const want = derived(events);
-      const [a, b] = [await snapshot(A.repo, { lessonCompletedAt: false }), await snapshot(B.repo, { lessonCompletedAt: false })];
+      const [a, b] = [await snapshot(A.repo), await snapshot(B.repo)];
       expect(a).toEqual(b);
       expect(a.cards).toEqual(want.cards);
       expect(a.completedSteps).toEqual(want.completedSteps);
@@ -509,9 +507,9 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       let calls = 0;
       const flaky: ProgressRepo = {
         ...A.repo,
-        async appendEvent(e) {
-          if (++calls === 2) throw new Error('disk full');
-          return A.repo.appendEvent(e);
+        async appendEvents(events) {
+          if (++calls === 1) throw new Error('disk full');
+          return A.repo.appendEvents(events);
         },
       };
 
@@ -548,7 +546,7 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       expect(second).toMatchObject({ status: 'ok', pulled: 0 });
       expect(second.rebuilt?.cards).toBeGreaterThan(0);
       expect(await A.repo.getKv(STALE_KEY)).toBe('0');
-      expect((await snapshot(A.repo, { lessonCompletedAt: false })).cards).toEqual(derived(await A.repo.listEvents()).cards);
+      expect((await snapshot(A.repo)).cards).toEqual(derived(await A.repo.listEvents()).cards);
     });
   });
 

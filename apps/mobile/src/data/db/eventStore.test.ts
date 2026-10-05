@@ -11,20 +11,29 @@ import { createTransactionRunner } from './transaction';
 // Vite cannot resolve the prefix-only builtin `node:sqlite` with a static import, so load it at runtime.
 const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite') as typeof import('node:sqlite');
 
-function sqlExec(db: InstanceType<typeof DatabaseSync>): SqlExec {
+function sqlExec(db: InstanceType<typeof DatabaseSync>, { prepared = false } = {}): SqlExec {
   return {
     exec: (sql) => db.exec(sql),
     all: <T>(sql: string, ...params: (string | number | null)[]) => db.prepare(sql).all(...params).map((row) => ({ ...row })) as T[],
     run: (sql, ...params) => {
       db.prepare(sql).run(...params);
     },
+    // The way `repo.native.ts` does it (prepare once, run per row); left out, the store loops over `run`.
+    ...(prepared
+      ? {
+          runMany: (sql: string, rows: readonly (readonly (string | number | null)[])[]) => {
+            const statement = db.prepare(sql);
+            for (const row of rows) statement.run(...row);
+          },
+        }
+      : {}),
   };
 }
 
 /** A migrated in-memory database, wired the way `repo.native.ts` wires expo-sqlite: the event store plus the transaction runner. */
-function openStore() {
+function openStore({ prepared = false } = {}) {
   const raw = new DatabaseSync(':memory:');
-  const db = sqlExec(raw);
+  const db = sqlExec(raw, { prepared });
   migrate(db);
   const store = createEventStore(db, newId);
   const transaction = createTransactionRunner({
@@ -35,6 +44,7 @@ function openStore() {
   const repo: EventLogRepo = {
     transaction,
     appendEvent: async (e) => store.appendEvent(e),
+    appendEvents: async (e) => store.appendEvents(e),
     listEvents: async (o) => store.listEvents(o),
     markSynced: async (ids) => store.markSynced(ids),
     countEvents: async () => store.countEvents(),
@@ -47,6 +57,7 @@ function openStore() {
 }
 
 defineEventLogContract('sqlite event store', () => openStore().repo);
+defineEventLogContract('sqlite event store with a prepared bulk insert', () => openStore({ prepared: true }).repo);
 
 describe('sqlite event store: storage details', () => {
   it('stores the whole event as the payload, with the day of a session in local_day and its step in step_id', () => {

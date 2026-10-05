@@ -9,8 +9,8 @@
  * It uses only existing repo methods, which shapes two details:
  *  - XP: `xp_log` is append-only, so the cache is brought to the derivation by appending the per-day difference (a
  *    negative amount when the cache is ahead). Needs no repo change, but a `replaceXpLog(byDay)` would be cleaner.
- *  - lesson best: `recordLessonCompletion` keeps the FIRST `completedAt` it saw, so a device that played a lesson
- *    itself keeps its own time even when another device played it earlier. `bestAccuracy` always converges.
+ *  - lesson best: `upsertLessonProgress` keeps the earliest `completedAt` and the highest `bestAccuracy`, which is the
+ *    derivation's own rule, so both converge.
  */
 import {
   ACCOUNT_PREF_KEYS,
@@ -110,12 +110,12 @@ export function rebuildCaches(repo: ProgressRepo, input: { lexicon: ImportanceLe
       changes.completedSteps += 1;
     }
 
-    // Lesson best: every lesson that has a session or a baseline entry.
+    // Lesson best: every lesson that has a session or a baseline entry; the repo keeps the earliest time and the best accuracy.
     const localLessons = new Map((await repo.getLessonProgress()).map((p) => [p.lessonId, p]));
     for (const [lessonId, d] of Object.entries(deriveLessonBest(events))) {
       const l = localLessons.get(lessonId);
-      if (l && l.bestAccuracy >= d.bestAccuracy) continue;
-      await repo.recordLessonCompletion({ lessonId, accuracy: d.bestAccuracy, now: new Date(timeOf(d.completedAt)) });
+      if (l && l.bestAccuracy >= d.bestAccuracy && timeOf(l.completedAt) <= timeOf(d.completedAt)) continue;
+      await repo.upsertLessonProgress({ lessonId, bestAccuracy: d.bestAccuracy, completedAt: d.completedAt });
       changes.lessonBest += 1;
     }
 
