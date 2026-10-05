@@ -40,6 +40,9 @@ import {
  *    never in `real_life`, checkpoint or review lessons) and keeps the original kind and UI flags on the slot;
  *    `medianLatencyMs` + the `timing` passed to `submit` turn very fast / slow first-try answers into `easy` / `hard`
  *    item grades (ADR 0008 §5). With none of them a session behaves exactly as before;
+ *  - `createSession` opts `warmup` (ADR 0008 §3, from `pickWarmup`): those exercises are played BEFORE the lesson's own,
+ *    marked `warmup: true`, never transformed, and graded like any other (accuracy, progress, item outcomes);
+ *    `finishSession` then also reports `warmupItems`, the items only a warm-up slot graded (the app grades them `existingOnly`);
  *  - a `skipped` speaking line (`{ kind: 'skipped' }`: the mic is off) is NOT assessed: it records no item outcome and no
  *    skill outcome, it is left out of the checkpoint score, and a standalone speak / a dialogue whose user lines were ALL
  *    skipped does not count toward accuracy or progress either (like `skipSpeakingFromHere`);
@@ -62,6 +65,8 @@ export interface SessionExercise {
   originalKind?: Exercise['kind'];
   /** Presentation flags from the transforms (e.g. hide the slow-audio button). Set together with `originalKind`. */
   ui?: TransformUi;
+  /** A warm-up exercise (`opts.warmup`), played before the lesson's own; its `authoredIndex` is `-1 - i`. Absent otherwise. */
+  warmup?: boolean;
 }
 
 /** Options of `createSession`. Every field is optional. */
@@ -74,6 +79,12 @@ export interface SessionOptions {
   lessonType?: Lesson['type'];
   /** The learner's median answer time per kind (see `medianLatenciesByKind`), for the `easy` / slow grades. */
   medianLatencyMs?: Partial<Record<Exercise['kind'], number>>;
+  /**
+   * Interleaved warm-up (ADR 0008 §3): the exercises `pickWarmup` chose, placed before the lesson's own exercises.
+   * The learner's `prefs` apply to them like to any exercise (a speak warm-up is dropped when speaking is off);
+   * transforms do not. The app passes none for the first lesson of the course.
+   */
+  warmup?: Exercise[];
 }
 
 /** When the exercise was shown and answered, in ms epoch (the UI's clock; core never reads one). */
@@ -156,6 +167,11 @@ export interface SessionState {
    * `finishSession` then also reports `skillOutcomes`, `latencies` and `productionFirstTryCorrect`.
    */
   readonly tracking: boolean;
+  /**
+   * Present only when the session has warm-up slots: the items each kind of slot credited, so `finishSession` can tell
+   * the items ONLY a warm-up graded (`warmupItems`). Skipped answers credit nothing.
+   */
+  readonly itemSources?: { readonly warmup: readonly ItemId[]; readonly lesson: readonly ItemId[] };
 }
 
 const SPEAK_KINDS = new Set<string>(['speak', 'speak_respond']);
@@ -186,12 +202,18 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     .filter((x) => !removedByPrefs(x.exercise, prefs));
   const levels = opts?.levels;
   const transform = levels !== undefined && transformsAllowed(lesson, opts?.lessonType ?? lesson.type);
-  const exercises: SessionExercise[] = transform
+  const own: SessionExercise[] = transform
     ? authored.map((x) => {
         const t = transformExercise(x.exercise, levels, { lexicon: opts?.lexicon ?? {} });
         return { exercise: t.exercise, authoredIndex: x.authoredIndex, originalKind: x.exercise.kind, ui: t.ui };
       })
     : authored;
+  // Warm-up first (ADR 0008 §3): as handed over (no transforms), minus what the prefs remove. The index is the
+  // position in `opts.warmup`, so it stays stable when a pref drops an earlier one.
+  const warm: SessionExercise[] = (opts?.warmup ?? [])
+    .map((exercise, i): SessionExercise => ({ exercise, authoredIndex: -1 - i, warmup: true }))
+    .filter((x) => !removedByPrefs(x.exercise, prefs));
+  const exercises = [...warm, ...own];
   return {
     lessonId: lesson.id,
     exercises,
@@ -206,6 +228,7 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     firstTryInfo: {},
     ...(opts?.medianLatencyMs ? { medianLatencyMs: opts.medianLatencyMs } : {}),
     tracking: opts !== undefined,
+    ...(warm.length > 0 ? { itemSources: { warmup: [], lesson: [] } } : {}),
   };
 }
 
@@ -409,10 +432,25 @@ export function submit(
       firstTry,
       firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms) } : state.firstTryInfo,
       itemOutcomes: recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency),
+      ...(state.itemSources ? { itemSources: sourcesAfter(state.itemSources, cur, answer, result, ctx) } : {}),
       attempts: state.attempts + 1,
       tracking: state.tracking || ms !== undefined,
     },
   };
+}
+
+/** Remember which kind of slot (warm-up or lesson) credited which items, for `finishSession.warmupItems`. */
+function sourcesAfter(
+  sources: NonNullable<SessionState['itemSources']>,
+  cur: CurrentExercise,
+  answer: Answer,
+  result: CheckResult,
+  ctx: AnswerContext,
+): NonNullable<SessionState['itemSources']> {
+  const touched = Object.keys(recordItems({}, cur.exercise, answer, result, ctx));
+  if (touched.length === 0) return sources;
+  const kind = cur.warmup ? 'warmup' : 'lesson';
+  return { ...sources, [kind]: [...new Set([...sources[kind], ...touched])] };
 }
 
 /** Move to the next queue entry. Allowed after submit(), or directly for intro_card / grammar_tip. */

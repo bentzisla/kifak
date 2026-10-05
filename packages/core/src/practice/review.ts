@@ -48,6 +48,11 @@ export interface BuildReviewInput {
    * `REVIEW_MAX_EXERCISES`.
    */
   leeches?: ReadonlySet<ItemId>;
+  /**
+   * At most this many exercises per picked item (default `REVIEW_EXERCISES_PER_ITEM`, 2). `1` gives every item at most
+   * one exercise (a multi-item exercise still covers several): the interleaved warm-up (`pickWarmup`) uses it.
+   */
+  exercisesPerItem?: number;
 }
 
 export interface ReviewGenerateOptions {
@@ -90,6 +95,7 @@ const EASY_KINDS = new Set<string>([
  */
 export function buildReviewLesson(input: BuildReviewInput): Lesson {
   const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder, generate, leeches } = input;
+  const perItem = input.exercisesPerItem ?? REVIEW_EXERCISES_PER_ITEM;
   const picked = new Set(items);
   const seedStr = seedOrNow instanceof Date ? seedOrNow.toISOString().slice(0, 10) : String(seedOrNow);
   const dayStr = day ?? (seedOrNow instanceof Date ? seedStr : seedStr.slice(0, 10));
@@ -164,7 +170,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
     chosen.push(cand);
     count.set(id, 1);
   }
-  for (let r = 2; r <= REVIEW_EXERCISES_PER_ITEM; r++) round(r);
+  for (let r = 2; r <= perItem; r++) round(r);
 
   let entries = shuffle(chosen, rand);
 

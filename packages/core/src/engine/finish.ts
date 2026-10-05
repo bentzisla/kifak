@@ -35,6 +35,12 @@ export interface SessionSummary {
   productionFirstTryCorrect?: number;
   /** Checkpoint lessons only (ADR 0008 §5): the first-try score, whether it passes, and the items of the missed lines. */
   checkpoint?: CheckpointResult;
+  /**
+   * Only when the session had warm-up slots (`createSession` opts `warmup`; empty when none of them credited anything):
+   * the items whose grades in `itemGrades` came ONLY from warm-up slots (no lesson slot touched them and the lesson does
+   * not introduce them). The app grades these with `existingOnly`, so a warm-up never creates a card.
+   */
+  warmupItems?: ItemId[];
 }
 
 const SPEAK_KINDS = new Set<string>(['speak', 'speak_respond']);
@@ -89,6 +95,12 @@ function productionFirstTryCorrectOf(state: SessionState): number {
   }).length;
 }
 
+/** Items a warm-up slot graded that no lesson slot did and the lesson does not introduce. */
+function warmupOnlyItems(sources: NonNullable<SessionState['itemSources']>, lesson: Lesson): ItemId[] {
+  const lessonOwn = new Set([...sources.lesson, ...lesson.newItems]);
+  return sources.warmup.filter((id) => !lessonOwn.has(id));
+}
+
 export function finishSession(state: SessionState, lesson: Lesson): SessionSummary {
   const graded = state.totalGraded;
   const firstTryCorrect = Object.values(state.firstTry).filter((v) => v !== 'wrong').length;
@@ -123,5 +135,6 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
         }
       : {}),
     ...(isCheckpointLessonId(lesson.id) ? { checkpoint: checkpointResult(state) } : {}),
+    ...(state.itemSources ? { warmupItems: warmupOnlyItems(state.itemSources, lesson) } : {}),
   };
 }
