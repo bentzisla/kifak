@@ -15,7 +15,7 @@ export type ReviewSeed = Date | string | number;
 export interface BuildReviewInput {
   /** Picked item ids, in priority order (most overdue / weakest first). */
   items: readonly ItemId[];
-  /** All lessons of the course (source of authored exercises). */
+  /** Lessons to draw authored exercises from (the app passes only the ones the learner has played). */
   lessons: readonly Lesson[];
   lexicon: Record<string, LexiconItem>;
   /** Seed for deterministic shuffling; a Date is also used for the id (`review.YYYY-MM-DD`, UTC) unless `day` is given. */
@@ -24,6 +24,11 @@ export interface BuildReviewInput {
   day?: string;
   /** Course `enabledExerciseKinds`; when given, only these kinds are used. */
   enabledKinds?: readonly string[];
+  /**
+   * Items the learner has been taught. When given, an exercise is skipped if any item it tests is not in this set,
+   * so a review never tests something never taught. Omitted = no restriction.
+   */
+  learned?: ReadonlySet<ItemId>;
 }
 
 function hash(s: string): number {
@@ -63,11 +68,11 @@ interface Candidate {
 
 /**
  * Synthetic review lesson (docs/screens/practice.md, 02-architecture §3): authored exercises only, chosen from
- * all lessons so that every picked item is tested, <= 2 exercises per item, <= 15 exercises in total.
+ * `lessons` so that every picked item is tested, <= 2 exercises per item, <= 15 exercises in total.
  * Pure and deterministic for a given input.
  */
 export function buildReviewLesson(input: BuildReviewInput): Lesson {
-  const { items, lessons, lexicon, seedOrNow, day, enabledKinds } = input;
+  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned } = input;
   const picked = new Set(items);
   const seedStr = seedOrNow instanceof Date ? seedOrNow.toISOString().slice(0, 10) : String(seedOrNow);
   const dayStr = day ?? (seedOrNow instanceof Date ? seedStr : seedStr.slice(0, 10));
@@ -81,6 +86,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
     lesson.exercises.forEach((exercise, i) => {
       if (EXCLUDED_KINDS.has(exercise.kind) || (enabled && !enabled.has(exercise.kind))) return;
       const tested = testedItems(exercise, lexicon);
+      if (learned && tested.some((t) => !learned.has(t))) return;
       const hits = tested.filter((t) => picked.has(t));
       if (hits.length === 0) return;
       const key = `${lesson.id}#${i}`;

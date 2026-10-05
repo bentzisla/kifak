@@ -79,6 +79,46 @@ describe('buildReviewLesson (real u01 content)', () => {
   });
 });
 
+describe('buildReviewLesson with a restricted lesson list and learned items', () => {
+  // A learner who has played the first two u01 lessons only.
+  const played = u01.slice(0, 2);
+  const learned = new Set(played.flatMap((l) => l.newItems));
+  const items = [...learned].slice(0, 12);
+  const playedExercises = new Set<unknown>(played.flatMap((l) => l.exercises));
+  const restricted = buildReviewLesson({ items, lessons: played, lexicon, seedOrNow: '2026-01-01', learned });
+
+  it('only uses exercises of the given lessons', () => {
+    expect(restricted.exercises.length).toBeGreaterThan(0);
+    for (const e of restricted.exercises) expect(playedExercises.has(e)).toBe(true);
+  });
+
+  it('never tests an item outside the learned set, even when every lesson is offered', () => {
+    const all = buildReviewLesson({ items, lessons, lexicon, seedOrNow: '2026-01-01', learned });
+    expect(all.exercises.length).toBeGreaterThan(0);
+    for (const e of all.exercises) {
+      for (const t of testedItems(e, lexicon)) expect(learned.has(t)).toBe(true);
+    }
+  });
+
+  it('the learned filter changes the outcome when the lessons would test unlearned items', () => {
+    const unrestricted = buildReviewLesson({ items, lessons, lexicon, seedOrNow: '2026-01-01' });
+    const leaks = unrestricted.exercises.filter((e) => testedItems(e, lexicon).some((t) => !learned.has(t)));
+    expect(leaks.length).toBeGreaterThan(0);
+  });
+
+  it('is unchanged when learned is omitted or covers everything', () => {
+    const base = build(items);
+    expect(buildReviewLesson({ items, lessons, lexicon, seedOrNow: '2026-01-01', learned: undefined })).toEqual(base);
+    expect(
+      buildReviewLesson({ items, lessons, lexicon, seedOrNow: '2026-01-01', learned: new Set(Object.keys(lexicon)) }),
+    ).toEqual(base);
+  });
+
+  it('is deterministic', () => {
+    expect(buildReviewLesson({ items, lessons: played, lexicon, seedOrNow: '2026-01-01', learned })).toEqual(restricted);
+  });
+});
+
 describe('pickExtraPracticeItems', () => {
   it('returns the weakest first', () => {
     const now = new Date('2026-01-01T00:00:00Z');

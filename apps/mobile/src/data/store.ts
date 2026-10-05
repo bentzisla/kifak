@@ -104,7 +104,8 @@ type AppState = {
   recordCheckpointResult(input: RecordCheckpointInput): Promise<void>;
   /**
    * Builds the review session: the most overdue due items (<= 15); when nothing is due but items were learned,
-   * "extra practice" on the weakest learned items. Returns undefined when nothing is learned (or no exercise exists).
+   * "extra practice" on the weakest learned items. Only items the learner has learned, tested in lessons they have
+   * played. Returns undefined when nothing is learned (or no exercise exists).
    */
   startReview(now: Date): Promise<Lesson | undefined>;
   /** FSRS grades + review XP + streak day. Never advances the path. */
@@ -148,14 +149,33 @@ async function loadRecentXpDays(r: ProgressRepo, now: Date): Promise<number[]> {
   return days.map((d) => byDay[d] ?? 0);
 }
 
-async function gradeItems(r: ProgressRepo, result: SessionSummary, now: Date): Promise<void> {
+/** Lessons the learner has played: path lessons before the current step, plus replays (any lesson with progress). */
+function playedLessons(steps: readonly PathStep[], nextIndex: number, progress: Record<string, LessonProgress>): Lesson[] {
+  const ids = new Set(Object.keys(progress));
+  steps.forEach((step, i) => {
+    if (i < nextIndex && step.kind === 'lesson') ids.add(step.lessonId);
+  });
+  return ALL_LESSONS.filter((l) => ids.has(l.id));
+}
+
+/**
+ * Applies the session's FSRS grades. `existingOnly` (reviews) skips items that have no card yet, so a review never
+ * starts tracking something the learner was not taught; lessons and checkpoints create cards as they go.
+ */
+async function gradeItems(
+  r: ProgressRepo,
+  result: SessionSummary,
+  now: Date,
+  { existingOnly = false }: { existingOnly?: boolean } = {},
+): Promise<void> {
   if (result.itemGrades.length === 0) return;
   const cards = await r.getCards();
-  const updates = result.itemGrades.map(({ itemId, grade }) => {
+  const grades = existingOnly ? result.itemGrades.filter(({ itemId }) => cards[itemId]) : result.itemGrades;
+  const updates = grades.map(({ itemId, grade }) => {
     const base: CardJson = cards[itemId] ?? newCard(now);
     return { itemId, card: review(base, grade, now) };
   });
-  await r.upsertCards(updates);
+  if (updates.length > 0) await r.upsertCards(updates);
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
@@ -296,9 +316,11 @@ export const useAppStore = create<AppState>((set, get) => ({
     const due = pickPracticeItems(states, now);
     const extra = due.length === 0;
     const picked = extra ? pickExtraPracticeItems(states) : due;
+    const { steps, path, lessonProgress } = get();
     const lesson = buildReviewLesson({
       items: picked.map((p) => p.itemId),
-      lessons: ALL_LESSONS,
+      lessons: playedLessons(steps, path.nextIndex, lessonProgress),
+      learned: new Set(Object.keys(cards)),
       lexicon,
       seedOrNow: now,
       day: today(now),
@@ -315,7 +337,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     const streak = recordActivity(get().streak, day);
     await r.appendXp({ amount: reviewXp(), source: 'review', localDay: day });
     await r.setStreak(streak);
-    await gradeItems(r, result, now);
+    await gradeItems(r, result, now, { existingOnly: true });
     set({ streak });
     await get().refreshDue(now);
     const [todayXp, totalXp, recentXpDays, xpHistory, goalXp] = await Promise.all([
