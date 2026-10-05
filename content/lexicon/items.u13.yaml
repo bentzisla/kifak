@@ -1,608 +1,608 @@
 items:
-- id: w.baas
-  kind: word
-  importance: 5
-  text:
-    ar: باص
-    heTranslit: בַּאס
-  he:
-  - אוטובוס
-  pos: noun
-  msaContrast:
-    ar: حافلة
-    note: שלטים ומפות; אומרים باص
-  hearAlso:
-  - ar: أوتوبيس
-    heTranslit: אוֹטוֹבִּיס
-    region: מצרי או ישן; לא תשובה נדרשת
-  audio: []
-  introducedIn: u13.l1
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.taksi
-  kind: word
-  importance: 5
-  text:
-    ar: تكسي
-    heTranslit: תַּכְּסִי
-  he:
-  - מונית
-  pos: noun
-  msaContrast:
-    ar: سيارة أجرة
-    note: אותו שלט; אומרים تكسي
-  hearAlso:
-  - ar: تاكسي
-    heTranslit: תַאכְּסִי
-    region: כתיב עם אלף; אצלנו تكسي
-  - ar: سرفيس
-    heTranslit: סֶרְוִיס
-    region: מונית שירות בין ערים; לא נדרש
-  audio: []
-  introducedIn: u13.l1
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.sayyaara
-  kind: word
-  importance: 5
-  text:
-    ar: سيّارة
-    heTranslit: סַיַּארַה
-  he:
-  - מכונית
-  pos: noun
-  audio: []
-  introducedIn: u13.l1
-  tags:
-  - u13
-  reviewStatus: draft
-- id: f.bil_X
-  kind: frame
-  importance: 3
-  text:
-    ar: بالـ ___
-    heTranslit: בִּלְ־ ___
-  he:
-  - ב־___
-  pos: phrase
-  audio: []
-  introducedIn: u13.l1
-  tags:
-  - u13
-  reviewStatus: draft
-- id: f.keef_bawsal_la_X
-  kind: frame
-  importance: 2
-  text:
-    ar: كيف بوصل لـ___؟
-    heTranslit: כִּיף בַּוְצַל לַ־___?
-  he:
-  - איך אני {מגיע|מגיעה} ל־___?
-  pos: phrase
-  msaContrast:
-    ar: كيف أصل إلى
-    note: إلى וצורה ספרותית; אומרים كيف بوصل لـ
-  audio: []
-  introducedIn: u13.l1
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.biddi_arooh
-  kind: chunk
-  importance: 2
-  text:
-    ar: بدّي أروح
-    heTranslit: בִּדִּי אַרוּח
-  he:
-  - אני רוצה ללכת
-  pos: phrase
-  msaContrast:
-    ar: أريد أن أذهب
-    note: أريد בבלוק-ליסט; אחרי بدّي בלי ב, ולא أروّح
-  audio: []
-  introducedIn: u13.l1
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.biddi_aji
-  kind: chunk
-  importance: 3
-  text:
-    ar: بدّي أجي
-    heTranslit: בִּדִּי אַגִ'י
-  he:
-  - אני רוצה לבוא
-  pos: phrase
-  audio: []
-  introducedIn: u13.l1
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.raayeh
-  kind: word
-  importance: 2
-  text:
-    ar: رايح / رايحة
-    heTranslit: רַאיֵח / רַאיְחַה
-    byGender:
-      m:
-        ar: رايح
-        heTranslit: רַאיֵח
-      f:
-        ar: رايحة
-        heTranslit: רַאיְחַה
-  he:
-  - הולך
-  - הולכת
-  pos: adj
-  msaContrast:
-    ar: ذاهب / ذاهبة
-    note: בית הספר; אומרים رايح / رايحة
-  audio: []
-  introducedIn: u13.l2
-  tags:
-  - u13
-  reviewStatus: draft
-- id: f.raayeh_3ala_X
-  kind: frame
-  importance: 1
-  text:
-    ar: رايح على ___ / رايحة على ___
-    heTranslit: רַאיֵח עַלַא ___ / רַאיְחַה עַלַא ___
-    byGender:
-      m:
-        ar: رايح على ___
-        heTranslit: רַאיֵח עַלַא ___
-      f:
-        ar: رايحة على ___
-        heTranslit: רַאיְחַה עַלַא ___
-  he:
-  - הולך ל־___
-  - הולכת ל־___
-  pos: phrase
-  hearAlso:
-  - ar: رايح ع حيفا / رايحة ع حيفا
-    heTranslit: רַאיֵח עַ חֵיפַא / רַאיְחַה עַ חֵיפַא
-    region: קיצור על, בלי ה׳ על שם עיר; לא عالحيفا ולא عالناصرة
-  audio: []
-  introducedIn: u13.l2
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.jaay
-  kind: word
-  importance: 4
-  text:
-    ar: جاي / جايّة
-    heTranslit: גַ'אי / גַ'איֶّה
-    byGender:
-      m:
-        ar: جاي
-        heTranslit: גַ'אי
-      f:
-        ar: جايّة
-        heTranslit: גַ'איֶّה
-  he:
-  - בא
-  - באה
-  pos: adj
-  msaContrast:
-    ar: قادم
-    note: חדשות; אומרים جاي / جايّة
-  audio: []
-  introducedIn: u13.l2
-  tags:
-  - u13
-  reviewStatus: draft
-- id: f.jaay_min_X
-  kind: frame
-  importance: 2
-  text:
-    ar: جاي من ___ / جايّة من ___
-    heTranslit: גַ'אי מִן ___ / גַ'איֶّה מִן ___
-    byGender:
-      m:
-        ar: جاي من ___
-        heTranslit: גַ'אי מִן ___
-      f:
-        ar: جايّة من ___
-        heTranslit: גַ'איֶّה מִן ___
-  he:
-  - בא מ־___
-  - באה מ־___
-  pos: phrase
-  audio: []
-  introducedIn: u13.l2
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.ween_raayeh
-  kind: chunk
-  importance: 2
-  text:
-    ar: وين رايح؟ / وين رايحة؟
-    heTranslit: וֵין רַאיֵח? / וֵין רַאיְחַה?
-    byGender:
-      m:
-        ar: وين رايح؟
-        heTranslit: וֵין רַאיֵח?
-      f:
-        ar: وين رايحة؟
-        heTranslit: וֵין רַאיְחַה?
-  he:
-  - לאן אתה הולך?
-  - לאן את הולכת?
-  pos: phrase
-  msaContrast:
-    ar: إلى أين تذهب؟
-    note: أين ו-إلى; אומרים وين رايح؟
-  hearAlso:
-  - ar: لوين رايح؟
-    heTranslit: לְוֵין רַאיֵח?
-    region: נשמע; התשובה הנדרשת وين رايح؟
-  audio: []
-  introducedIn: u13.l2
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.3ala
-  kind: word
-  importance: 1
-  text:
-    ar: على
-    heTranslit: עַלַא
-  he:
-  - על
-  - אל
-  pos: prep
-  msaContrast:
-    ar: إلى
-    note: אל המדובר אינו إلى
-  hearAlso:
-  - ar: عالباص
-    heTranslit: עַלבַּאס
-    region: כיווץ على+ال; במשפטים נדרש עלى או לـ, לא על שם עיר
-  - ar: عالمحطّة
-    heTranslit: עַלְמַחַטַּה
-    region: כיווץ على+ال; לא עالحيفا ולא عالناصرة
-  - ar: عاليمين
-    heTranslit: עַלְיַמִין
-    region: כיווץ على+ال על מילה עם ה׳, לא על שם עיר
-  audio: []
-  introducedIn: u13.l2
-  tags:
-  - u13
-  reviewStatus: draft
-- id: g.raayeh_jaay
-  kind: grammar
-  importance: 2
-  text:
-    ar: رايح/رايحة · جاي/جايّة · الباص رايح · السيّارة رايحة
-    heTranslit: רַאיֵח/רַאיְחַה · גַ'אי/גַ'איֶّה · אִלְבַּאס רַאיֵח · אִסַּיַּארַה רַאיְחַה
-  he:
-  - "בינוני תנועה: מסכים עם מי שהולך"
-  audio: []
-  introducedIn: u13.l2
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.addaam
-  kind: word
-  importance: 3
-  text:
-    ar: قدّام
-    heTranslit: אֻדַּאם
-  he:
-  - מול
-  pos: prep
-  audio: []
-  introducedIn: u13.l3
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.wara
-  kind: word
-  importance: 3
-  text:
-    ar: ورا
-    heTranslit: וַרַא
-  he:
-  - מאחורי
-  pos: prep
-  audio: []
-  introducedIn: u13.l3
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.jamb
-  kind: word
-  importance: 3
-  text:
-    ar: جنب
-    heTranslit: גַ'נְבּ
-  he:
-  - ליד
-  pos: prep
-  audio: []
-  introducedIn: u13.l3
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.gharb
-  kind: word
-  importance: 3
-  text:
-    ar: غرب
-    heTranslit: ע'ַרְבּ
-  he:
-  - מערב
-  pos: noun
-  audio: []
-  introducedIn: u13.l3
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.waqqif_hon
-  kind: chunk
-  importance: 2
-  text:
-    ar: وقّف هون / وقّفي هون
-    heTranslit: וַאְאֵף הוֹן / וַאְאְפִי הוֹן
-    byGender:
-      m:
-        ar: وقّف هون
-        heTranslit: וַאְאֵף הוֹן
-      f:
-        ar: وقّفي هون
-        heTranslit: וַאְאְפִי הוֹן
-  he:
-  - עצור כאן
-  - עצרי כאן
-  pos: phrase
-  msaContrast:
-    ar: توقف هنا
-    note: هنا ספרותי; אומרים وقّف هون
-  hearAlso:
-  - ar: وقف هون
-    heTranslit: וּאַף הוֹן
-    region: בניין ראשון, עמוד; לנהג אומרים وقّف
-  audio: []
-  introducedIn: u13.l3
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.itla3
-  kind: chunk
-  importance: 2
-  text:
-    ar: اطلع / اطلعي
-    heTranslit: אִטְלַע / אִטְלַעִי
-    byGender:
-      m:
-        ar: اطلع
-        heTranslit: אִטְלַע
-      f:
-        ar: اطلعي
-        heTranslit: אִטְלַעִי
-  he:
-  - עלה
-  - עלי
-  pos: phrase
-  msaContrast:
-    ar: اصعد
-    note: הוראת עלה מספר הלימוד; אומרים اطلع على الباص
-  hearAlso:
-  - ar: اركب الباص
-    heTranslit: אִרְכַּבּ אִלְבַּאס
-    region: נשמע; התשובה הנדרשת اطلع على الباص
-  audio: []
-  introducedIn: u13.l3
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.inzel
-  kind: chunk
-  importance: 2
-  text:
-    ar: انزل / انزلي
-    heTranslit: אִנְזַל / אִנְזְלִי
-    byGender:
-      m:
-        ar: انزل
-        heTranslit: אִנְזַל
-      f:
-        ar: انزلي
-        heTranslit: אִנְזְלִי
-  he:
-  - רד
-  - רדי
-  pos: phrase
-  audio: []
-  introducedIn: u13.l3
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.brooh
-  kind: chunk
-  importance: 3
-  text:
-    ar: بروح
-    heTranslit: בְּרוּח
-  he:
-  - אני {הולך|הולכת} (הרגל)
-  pos: phrase
-  audio: []
-  introducedIn: u13.l4
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.biji
-  kind: chunk
-  importance: 3
-  text:
-    ar: بيجي
-    heTranslit: בִּיגִ'י
-  he:
-  - הוא בא
-  - זה בא
-  pos: phrase
-  audio: []
-  introducedIn: u13.l4
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.btrooh
-  kind: chunk
-  importance: 3
-  text:
-    ar: بتروح / بتروحي
-    heTranslit: בִּתְרוּח / בִּתְרוּחִי
-    byGender:
-      m:
-        ar: بتروح
-        heTranslit: בִּתְרוּח
-      f:
-        ar: بتروحي
-        heTranslit: בִּתְרוּחִי
-  he:
-  - אתה הולך
-  - את הולכת
-  pos: phrase
-  audio: []
-  introducedIn: u13.l4
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.mit2akhkher
-  kind: word
-  importance: 4
-  text:
-    ar: متأخّر / متأخّرة
-    heTranslit: מִתְאַחַּ'ר / מִתְאַחַּ'רַה
-    byGender:
-      m:
-        ar: متأخّر
-        heTranslit: מִתְאַחַּ'ר
-      f:
-        ar: متأخّرة
-        heTranslit: מִתְאַחַּ'רַה
-  he:
-  - מאחר
-  - מאחרת
-  pos: adj
-  audio: []
-  introducedIn: u13.l4
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.sharq
-  kind: word
-  importance: 5
-  text:
-    ar: شرق
-    heTranslit: שַרְא
-  he:
-  - מזרח
-  pos: noun
-  audio: []
-  introducedIn: u13.l4
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.dawwar
-  kind: word
-  importance: 4
-  text:
-    ar: دوّار
-    heTranslit: דֻוַּאר
-  he:
-  - כיכר
-  pos: noun
-  audio: []
-  introducedIn: u13.l4
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.yalla_nrooh
-  kind: chunk
-  importance: 3
-  text:
-    ar: يلّا نروح
-    heTranslit: יַלַּא נְרוּח
-  he:
-  - יאללה נלך
-  pos: phrase
-  hearAlso:
-  - ar: منروح
-    heTranslit: מְנְרוּח
-    region: הווה אנחנו; הצ'אנק הנדרש يلّا نروح
-  - ar: بنروح
-    heTranslit: בִּנְרוּח
-    region: לבנון, סוריה וחלק מהדוברים; לא נדרש
-  audio: []
-  introducedIn: u13.l4
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.tazkara
-  kind: word
-  importance: 5
-  text:
-    ar: تذكرة
-    heTranslit: תַזְכַּרַה
-  he:
-  - כרטיס
-  pos: noun
-  audio: []
-  introducedIn: u13.l5
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.sawwaq
-  kind: word
-  importance: 5
-  text:
-    ar: سوّاق
-    heTranslit: סֻוַּאא
-  he:
-  - נהג
-  pos: noun
-  msaContrast:
-    ar: سائق
-    note: ספרותי; אומרים سوّاق
-  audio: []
-  introducedIn: u13.l5
-  tags:
-  - u13
-  reviewStatus: draft
-- id: c.byoosal
-  kind: chunk
-  importance: 3
-  text:
-    ar: بيوصل
-    heTranslit: בִּיוּצַל
-  he:
-  - הוא מגיע
-  - זה מגיע
-  pos: phrase
-  audio: []
-  introducedIn: u13.l5
-  tags:
-  - u13
-  reviewStatus: draft
-- id: w.ishaara
-  kind: word
-  importance: 5
-  text:
-    ar: إشارة
-    heTranslit: אִשַׁארַה
-  he:
-  - רמזור
-  pos: noun
-  audio: []
-  introducedIn: u13.l5
-  tags:
-  - u13
-  reviewStatus: draft
+  - id: w.baas
+    kind: word
+    importance: 5
+    text:
+      ar: باص
+      heTranslit: בַּאס
+    he:
+      - אוטובוס
+    pos: noun
+    msaContrast:
+      ar: حافلة
+      note: שלטים ומפות; אומרים باص
+    hearAlso:
+      - ar: أوتوبيس
+        heTranslit: אוֹטוֹבִּיס
+        region: מצרי או ישן; לא תשובה נדרשת
+    audio: []
+    introducedIn: u13.l1
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.taksi
+    kind: word
+    importance: 5
+    text:
+      ar: تكسي
+      heTranslit: תַּכְּסִי
+    he:
+      - מונית
+    pos: noun
+    msaContrast:
+      ar: سيارة أجرة
+      note: אותו שלט; אומרים تكسي
+    hearAlso:
+      - ar: تاكسي
+        heTranslit: תַאכְּסִי
+        region: כתיב עם אלף; אצלנו تكسي
+      - ar: سرفيس
+        heTranslit: סֶרְוִיס
+        region: מונית שירות בין ערים; לא נדרש
+    audio: []
+    introducedIn: u13.l1
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.sayyaara
+    kind: word
+    importance: 5
+    text:
+      ar: سيّارة
+      heTranslit: סַיַּארַה
+    he:
+      - מכונית
+    pos: noun
+    audio: []
+    introducedIn: u13.l1
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: f.bil_X
+    kind: frame
+    importance: 3
+    text:
+      ar: بالـ ___
+      heTranslit: בִּלְ־ ___
+    he:
+      - ב־___
+    pos: phrase
+    audio: []
+    introducedIn: u13.l1
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: f.keef_bawsal_la_X
+    kind: frame
+    importance: 2
+    text:
+      ar: كيف بوصل لـ___؟
+      heTranslit: כִּיף בַּוְצַל לַ־___?
+    he:
+      - איך אני {מגיע|מגיעה} ל־___?
+    pos: phrase
+    msaContrast:
+      ar: كيف أصل إلى
+      note: إلى וצורה ספרותית; אומרים كيف بوصل لـ
+    audio: []
+    introducedIn: u13.l1
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.biddi_arooh
+    kind: chunk
+    importance: 2
+    text:
+      ar: بدّي أروح
+      heTranslit: בִּדִּי אַרוּח
+    he:
+      - אני רוצה ללכת
+    pos: phrase
+    msaContrast:
+      ar: أريد أن أذهب
+      note: أريد בבלוק-ליסט; אחרי بدّي בלי ב, ולא أروّح
+    audio: []
+    introducedIn: u13.l1
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.biddi_aji
+    kind: chunk
+    importance: 3
+    text:
+      ar: بدّي أجي
+      heTranslit: בִּדִּי אַגִ'י
+    he:
+      - אני רוצה לבוא
+    pos: phrase
+    audio: []
+    introducedIn: u13.l1
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.raayeh
+    kind: word
+    importance: 2
+    text:
+      ar: رايح / رايحة
+      heTranslit: רַאיֵח / רַאיְחַה
+      byGender:
+        m:
+          ar: رايح
+          heTranslit: רַאיֵח
+        f:
+          ar: رايحة
+          heTranslit: רַאיְחַה
+    he:
+      - הולך
+      - הולכת
+    pos: adj
+    msaContrast:
+      ar: ذاهب / ذاهبة
+      note: בית הספר; אומרים رايح / رايحة
+    audio: []
+    introducedIn: u13.l2
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: f.raayeh_3ala_X
+    kind: frame
+    importance: 1
+    text:
+      ar: رايح على ___ / رايحة على ___
+      heTranslit: רַאיֵח עַלַא ___ / רַאיְחַה עַלַא ___
+      byGender:
+        m:
+          ar: رايح على ___
+          heTranslit: רַאיֵח עַלַא ___
+        f:
+          ar: رايحة على ___
+          heTranslit: רַאיְחַה עַלַא ___
+    he:
+      - הולך ל־___
+      - הולכת ל־___
+    pos: phrase
+    hearAlso:
+      - ar: رايح ع حيفا / رايحة ع حيفا
+        heTranslit: רַאיֵח עַ חֵיפַא / רַאיְחַה עַ חֵיפַא
+        region: קיצור על, בלי ה׳ על שם עיר; לא عالحيفا ולא عالناصرة
+    audio: []
+    introducedIn: u13.l2
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.jaay
+    kind: word
+    importance: 4
+    text:
+      ar: جاي / جايّة
+      heTranslit: גַ'אי / גַ'איֶּה
+      byGender:
+        m:
+          ar: جاي
+          heTranslit: גַ'אי
+        f:
+          ar: جايّة
+          heTranslit: גַ'איֶּה
+    he:
+      - בא
+      - באה
+    pos: adj
+    msaContrast:
+      ar: قادم
+      note: חדשות; אומרים جاي / جايّة
+    audio: []
+    introducedIn: u13.l2
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: f.jaay_min_X
+    kind: frame
+    importance: 2
+    text:
+      ar: جاي من ___ / جايّة من ___
+      heTranslit: גַ'אי מִן ___ / גַ'איֶּה מִן ___
+      byGender:
+        m:
+          ar: جاي من ___
+          heTranslit: גַ'אי מִן ___
+        f:
+          ar: جايّة من ___
+          heTranslit: גַ'איֶּה מִן ___
+    he:
+      - בא מ־___
+      - באה מ־___
+    pos: phrase
+    audio: []
+    introducedIn: u13.l2
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.ween_raayeh
+    kind: chunk
+    importance: 2
+    text:
+      ar: وين رايح؟ / وين رايحة؟
+      heTranslit: וֵין רַאיֵח? / וֵין רַאיְחַה?
+      byGender:
+        m:
+          ar: وين رايح؟
+          heTranslit: וֵין רַאיֵח?
+        f:
+          ar: وين رايحة؟
+          heTranslit: וֵין רַאיְחַה?
+    he:
+      - לאן אתה הולך?
+      - לאן את הולכת?
+    pos: phrase
+    msaContrast:
+      ar: إلى أين تذهب؟
+      note: أين ו-إلى; אומרים وين رايح؟
+    hearAlso:
+      - ar: لوين رايح؟
+        heTranslit: לְוֵין רַאיֵח?
+        region: נשמע; התשובה הנדרשת وين رايح؟
+    audio: []
+    introducedIn: u13.l2
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.3ala
+    kind: word
+    importance: 1
+    text:
+      ar: على
+      heTranslit: עַלַא
+    he:
+      - על
+      - אל
+    pos: prep
+    msaContrast:
+      ar: إلى
+      note: אל המדובר אינו إلى
+    hearAlso:
+      - ar: عالباص
+        heTranslit: עַלבַּאס
+        region: כיווץ على+ال; במשפטים נדרש עלى או לـ, לא על שם עיר
+      - ar: عالمحطّة
+        heTranslit: עַלְמַחַטַּה
+        region: כיווץ على+ال; לא עالحيفا ולא عالناصرة
+      - ar: عاليمين
+        heTranslit: עַלְיַמִין
+        region: כיווץ على+ال על מילה עם ה׳, לא על שם עיר
+    audio: []
+    introducedIn: u13.l2
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: g.raayeh_jaay
+    kind: grammar
+    importance: 2
+    text:
+      ar: رايح/رايحة · جاي/جايّة · الباص رايح · السيّارة رايحة
+      heTranslit: רַאיֵח/רַאיְחַה · גַ'אי/גַ'איֶּה · אִלְבַּאס רַאיֵח · אִסַּיַּארַה רַאיְחַה
+    he:
+      - "בינוני תנועה: מסכים עם מי שהולך"
+    audio: []
+    introducedIn: u13.l2
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.addaam
+    kind: word
+    importance: 3
+    text:
+      ar: قدّام
+      heTranslit: אֻדַּאם
+    he:
+      - מול
+    pos: prep
+    audio: []
+    introducedIn: u13.l3
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.wara
+    kind: word
+    importance: 3
+    text:
+      ar: ورا
+      heTranslit: וַרַא
+    he:
+      - מאחורי
+    pos: prep
+    audio: []
+    introducedIn: u13.l3
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.jamb
+    kind: word
+    importance: 3
+    text:
+      ar: جنب
+      heTranslit: גַ'נְבּ
+    he:
+      - ליד
+    pos: prep
+    audio: []
+    introducedIn: u13.l3
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.gharb
+    kind: word
+    importance: 3
+    text:
+      ar: غرب
+      heTranslit: ע'ַרְבּ
+    he:
+      - מערב
+    pos: noun
+    audio: []
+    introducedIn: u13.l3
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.waqqif_hon
+    kind: chunk
+    importance: 2
+    text:
+      ar: وقّف هون / وقّفي هون
+      heTranslit: וַאְאֵף הוֹן / וַאְאְפִי הוֹן
+      byGender:
+        m:
+          ar: وقّف هون
+          heTranslit: וַאְאֵף הוֹן
+        f:
+          ar: وقّفي هون
+          heTranslit: וַאְאְפִי הוֹן
+    he:
+      - עצור כאן
+      - עצרי כאן
+    pos: phrase
+    msaContrast:
+      ar: توقف هنا
+      note: هنا ספרותי; אומרים وقّف هون
+    hearAlso:
+      - ar: وقف هون
+        heTranslit: וּאַף הוֹן
+        region: בניין ראשון, עמוד; לנהג אומרים وقّف
+    audio: []
+    introducedIn: u13.l3
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.itla3
+    kind: chunk
+    importance: 2
+    text:
+      ar: اطلع / اطلعي
+      heTranslit: אִטְלַע / אִטְלַעִי
+      byGender:
+        m:
+          ar: اطلع
+          heTranslit: אִטְלַע
+        f:
+          ar: اطلعي
+          heTranslit: אִטְלַעִי
+    he:
+      - עלה
+      - עלי
+    pos: phrase
+    msaContrast:
+      ar: اصعد
+      note: הוראת עלה מספר הלימוד; אומרים اطلع على الباص
+    hearAlso:
+      - ar: اركب الباص
+        heTranslit: אִרְכַּבּ אִלְבַּאס
+        region: נשמע; התשובה הנדרשת اطلع على الباص
+    audio: []
+    introducedIn: u13.l3
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.inzel
+    kind: chunk
+    importance: 2
+    text:
+      ar: انزل / انزلي
+      heTranslit: אִנְזַל / אִנְזְלִי
+      byGender:
+        m:
+          ar: انزل
+          heTranslit: אִנְזַל
+        f:
+          ar: انزلي
+          heTranslit: אִנְזְלִי
+    he:
+      - רד
+      - רדי
+    pos: phrase
+    audio: []
+    introducedIn: u13.l3
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.brooh
+    kind: chunk
+    importance: 3
+    text:
+      ar: بروح
+      heTranslit: בְּרוּח
+    he:
+      - אני {הולך|הולכת} (הרגל)
+    pos: phrase
+    audio: []
+    introducedIn: u13.l4
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.biji
+    kind: chunk
+    importance: 3
+    text:
+      ar: بيجي
+      heTranslit: בִּיגִ'י
+    he:
+      - הוא בא
+      - זה בא
+    pos: phrase
+    audio: []
+    introducedIn: u13.l4
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.btrooh
+    kind: chunk
+    importance: 3
+    text:
+      ar: بتروح / بتروحي
+      heTranslit: בִּתְרוּח / בִּתְרוּחִי
+      byGender:
+        m:
+          ar: بتروح
+          heTranslit: בִּתְרוּח
+        f:
+          ar: بتروحي
+          heTranslit: בִּתְרוּחִי
+    he:
+      - אתה הולך
+      - את הולכת
+    pos: phrase
+    audio: []
+    introducedIn: u13.l4
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.mit2akhkher
+    kind: word
+    importance: 4
+    text:
+      ar: متأخّر / متأخّرة
+      heTranslit: מִתְאַחַּ'ר / מִתְאַחַּ'רַה
+      byGender:
+        m:
+          ar: متأخّر
+          heTranslit: מִתְאַחַּ'ר
+        f:
+          ar: متأخّرة
+          heTranslit: מִתְאַחַּ'רַה
+    he:
+      - מאחר
+      - מאחרת
+    pos: adj
+    audio: []
+    introducedIn: u13.l4
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.sharq
+    kind: word
+    importance: 5
+    text:
+      ar: شرق
+      heTranslit: שַרְא
+    he:
+      - מזרח
+    pos: noun
+    audio: []
+    introducedIn: u13.l4
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.dawwar
+    kind: word
+    importance: 4
+    text:
+      ar: دوّار
+      heTranslit: דֻוַּאר
+    he:
+      - כיכר
+    pos: noun
+    audio: []
+    introducedIn: u13.l4
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.yalla_nrooh
+    kind: chunk
+    importance: 3
+    text:
+      ar: يلّا نروح
+      heTranslit: יַלַּא נְרוּח
+    he:
+      - יאללה נלך
+    pos: phrase
+    hearAlso:
+      - ar: منروح
+        heTranslit: מְנְרוּח
+        region: הווה אנחנו; הצ'אנק הנדרש يلّا نروح
+      - ar: بنروح
+        heTranslit: בִּנְרוּח
+        region: לבנון, סוריה וחלק מהדוברים; לא נדרש
+    audio: []
+    introducedIn: u13.l4
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.tazkara
+    kind: word
+    importance: 5
+    text:
+      ar: تذكرة
+      heTranslit: תַזְכַּרַה
+    he:
+      - כרטיס
+    pos: noun
+    audio: []
+    introducedIn: u13.l5
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.sawwaq
+    kind: word
+    importance: 5
+    text:
+      ar: سوّاق
+      heTranslit: סֻוַּאא
+    he:
+      - נהג
+    pos: noun
+    msaContrast:
+      ar: سائق
+      note: ספרותי; אומרים سوّاق
+    audio: []
+    introducedIn: u13.l5
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: c.byoosal
+    kind: chunk
+    importance: 3
+    text:
+      ar: بيوصل
+      heTranslit: בִּיוּצַל
+    he:
+      - הוא מגיע
+      - זה מגיע
+    pos: phrase
+    audio: []
+    introducedIn: u13.l5
+    tags:
+      - u13
+    reviewStatus: draft
+  - id: w.ishaara
+    kind: word
+    importance: 5
+    text:
+      ar: إشارة
+      heTranslit: אִשַׁארַה
+    he:
+      - רמזור
+    pos: noun
+    audio: []
+    introducedIn: u13.l5
+    tags:
+      - u13
+    reviewStatus: draft

@@ -95,6 +95,8 @@ function msaHits(text, bl) {
 }
 
 const HEBREW_LETTER_RE = /[\u05D0-\u05EA]/;
+// Arabic diacritics that should never appear in heTranslit: shadda, kasra, fatha, damma, sukun
+const ARABIC_DIACRITICS_RE = /[\u064E\u064F\u0650\u0651\u0652]/;
 
 /** Recursively lint every `ar` / `arVocalized` string; skip anything under `msaContrast`. */
 function lintTree(node, where, file, bl, report) {
@@ -151,6 +153,9 @@ function checkArTexts(node, where, file, report) {
     if ('heTranslit' in node && typeof node.ar !== 'string') report.error(file, where, `ArText missing ar`);
     if (typeof node.heTranslit === 'string' && !HEBREW_LETTER_RE.test(node.heTranslit)) {
       report.error(file, where, `heTranslit "${node.heTranslit}" must contain at least one Hebrew letter`);
+    }
+    if (typeof node.heTranslit === 'string' && ARABIC_DIACRITICS_RE.test(node.heTranslit)) {
+      report.error(file, where, `heTranslit "${node.heTranslit}" must not contain Arabic diacritics (shadda, kasra, fatha, damma, sukun)`);
     }
     for (const [k, v] of Object.entries(node)) {
       if (k === 'msaContrast') continue;

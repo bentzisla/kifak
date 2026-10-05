@@ -211,6 +211,8 @@ const noTranslit = mutated((edit) => edit(L1, (d) => { delete d.exercises.find((
 check('missing heTranslit is an error', hasErr(noTranslit, /missing heTranslit/));
 const noHebrewInTranslit = mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'read_select').prompt.heTranslit = '—'; }));
 check('heTranslit without Hebrew letters is an error', hasErr(noHebrewInTranslit, /must contain at least one Hebrew letter/));
+const arabicDiacriticsInTranslit = mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'read_select').prompt.heTranslit = 'מַרְחַבַّا'; }));
+check('heTranslit with Arabic diacritics is an error', hasErr(arabicDiacriticsInTranslit, /must not contain Arabic diacritics/));
 const missingDir = run(path.join(here, 'fixtures', 'does-not-exist'));
 check('missing content dir exits 2', missingDir.code === 2);
 

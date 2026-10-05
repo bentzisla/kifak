@@ -1,148 +1,148 @@
 id: u13.l2
 type: grammar
 newItems:
-- w.raayeh
-- f.raayeh_3ala_X
-- w.jaay
-- f.jaay_min_X
-- c.ween_raayeh
-- w.3ala
-- g.raayeh_jaay
+  - w.raayeh
+  - f.raayeh_3ala_X
+  - w.jaay
+  - f.jaay_min_X
+  - c.ween_raayeh
+  - w.3ala
+  - g.raayeh_jaay
 reviewItems:
-- f.bashtghil_X
-- w.huwwe
-- w.hiyye
-- w.shughol
-- w.ana
-- w.inta
-- w.baas
-- w.sayyaara
-- w.taksi
-- c.biddi_arooh
-- w.haifa
-- w.nasra
+  - f.bashtghil_X
+  - w.huwwe
+  - w.hiyye
+  - w.shughol
+  - w.ana
+  - w.inta
+  - w.baas
+  - w.sayyaara
+  - w.taksi
+  - c.biddi_arooh
+  - w.haifa
+  - w.nasra
 exercises:
-- kind: intro_card
-  item: w.raayeh
-- kind: intro_card
-  item: f.raayeh_3ala_X
-- kind: intro_card
-  item: w.jaay
-- kind: intro_card
-  item: f.jaay_min_X
-- kind: intro_card
-  item: c.ween_raayeh
-- kind: intro_card
-  item: w.3ala
-- kind: intro_card
-  item: g.raayeh_jaay
-- kind: grammar_tip
-- kind: tip_card
-  titleHe: הולך משתנה
-  bodyHe: |-
-    {ar:بشتغل} אותו דבר לגבר ולאישה.
-    {ar:رايح} גבר, {ar:رايحة} אישה.
-    - {ar:وين رايح؟} = לאן אתה הולך?
-    - {ar:رايح على حيفا} = הולך לחיפה
-    - {ar:جاي من الناصرة} = בא מנצרת
-    {ar:الباص رايح}. {ar:السيّارة رايحة}.
-  examples:
-  - ar: وين رايح؟
-    heTranslit: וֵין רַאיֵח?
-  - ar: رايح على حيفا
-    heTranslit: רַאיֵח עַלַא חֵיפַא
-  - ar: جاي من الناصرة
-    heTranslit: גַ'אי מִן אִנַּאצְרַה
-- kind: tile_build
-  promptHe: אמרו ש{אתה הולך|את הולכת} לחיפה.
-  answer:
-    ar: أنا رايح على حيفا. / أنا رايحة على حيفا.
-    heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא. / אַנַא רַאיְחַה עַלַא חֵיפַא.
-    byGender:
-      m:
-        ar: أنا رايح على حيفا.
-        heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא.
-      f:
-        ar: أنا رايحة على حيفا.
-        heTranslit: אַנַא רַאיְחַה עַלַא חֵיפַא.
-  alsoAccept:
-  - ar: أنا رايح ع حيفا. / أنا رايحة ع حيفا.
-    heTranslit: אַנַא רַאיֵח עַ חֵיפַא. / אַנַא רַאיְחַה עַ חֵיפַא.
-    byGender:
-      m:
-        ar: أنا رايح ع حيفا.
-        heTranslit: אַנַא רַאיֵח עַ חֵיפַא.
-      f:
-        ar: أنا رايحة ع حيفا.
-        heTranslit: אַנַא רַאיְחַה עַ חֵיפַא.
-  distractors:
-  - جاي
-  - باص
-  - من
-- kind: tile_build
-  promptHe: אמרו שסמירה הולכת לנצרת.
-  answer:
-    ar: سميرة رايحة على الناصرة.
-    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה.
-  distractors:
-  - باص
-  - جاي
-  - من
-- kind: tile_build
-  promptHe: אמרו ש{אתה בא|את באה} מחיפה.
-  answer:
-    ar: أنا جاي من حيفا. / أنا جايّة من حيفا.
-    heTranslit: אַנַא גַ'אי מִן חֵיפַא. / אַנַא גַ'איֶّה מִן חֵיפַא.
-    byGender:
-      m:
-        ar: أنا جاي من حيفا.
-        heTranslit: אַנַא גַ'אי מִן חֵיפַא.
-      f:
-        ar: أنا جايّة من حيفا.
-        heTranslit: אַנַא גַ'איֶّה מִן חֵיפַא.
-  distractors:
-  - رايح
-  - على
-  - باص
-- kind: listen_select
-  prompt:
-    ar: الباص رايح على حيفا.
-    heTranslit: אִלְבַּאס רַאיֵח עַלַא חֵיפַא.
-  options:
-  - האוטובוס הולך לחיפה
-  - המכונית הולכת לעכו
-  - הוא בא מנצרת
-  - עצור כאן
-  answer: 0
-- kind: speak
-  promptHe: אמרו ש{אתה הולך|את הולכת} לחיפה.
-  target:
-    ar: أنا رايح على حيفا. / أنا رايحة على حيفا.
-    heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא. / אַנַא רַאיְחַה עַלַא חֵיפַא.
-    byGender:
-      m:
-        ar: أنا رايح على حيفا.
-        heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא.
-      f:
-        ar: أنا رايحة على حيفا.
-        heTranslit: אַנַא רַאיְחַה עַלַא חֵיפַא.
-- kind: type_translit
-  prompt:
-    ar: رايح على حيفا
-    heTranslit: רַאיֵח עַלַא חֵיפַא
-  answers:
-  - רַאיֵח עַלַא חֵיפַא
-  - ראיח עלא חיפא
-- kind: what_would_you_say
-  situationHe: אתם רוצים לדעת לאן כרים הולך. שאלו אותו. כרים גבר.
-  explainHe: לכרים, גבר, אומרים {ar:وين رايح؟}.
-  options:
-  - ar: وين رايح؟
-    heTranslit: וֵין רַאיֵח?
-  - ar: وين رايحة؟
-    heTranslit: וֵין רַאיְחַה?
-  - ar: كيف بوصل لحيفا؟
-    heTranslit: כִּיף בַּוְצַל לַחֵיפַא?
-  - ar: جاي من حيفا.
-    heTranslit: גַ'אי מִן חֵיפַא.
-  answer: 0
+  - kind: intro_card
+    item: w.raayeh
+  - kind: intro_card
+    item: f.raayeh_3ala_X
+  - kind: intro_card
+    item: w.jaay
+  - kind: intro_card
+    item: f.jaay_min_X
+  - kind: intro_card
+    item: c.ween_raayeh
+  - kind: intro_card
+    item: w.3ala
+  - kind: intro_card
+    item: g.raayeh_jaay
+  - kind: grammar_tip
+  - kind: tip_card
+    titleHe: הולך משתנה
+    bodyHe: |-
+      {ar:بشتغل} אותו דבר לגבר ולאישה.
+      {ar:رايح} גבר, {ar:رايحة} אישה.
+      - {ar:وين رايح؟} = לאן אתה הולך?
+      - {ar:رايح على حيفا} = הולך לחיפה
+      - {ar:جاي من الناصرة} = בא מנצרת
+      {ar:الباص رايح}. {ar:السيّارة رايحة}.
+    examples:
+      - ar: وين رايح؟
+        heTranslit: וֵין רַאיֵח?
+      - ar: رايح على حيفا
+        heTranslit: רַאיֵח עַלַא חֵיפַא
+      - ar: جاي من الناصرة
+        heTranslit: גַ'אי מִן אִנַּאצְרַה
+  - kind: tile_build
+    promptHe: אמרו ש{אתה הולך|את הולכת} לחיפה.
+    answer:
+      ar: أنا رايح على حيفا. / أنا رايحة على حيفا.
+      heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא. / אַנַא רַאיְחַה עַלַא חֵיפַא.
+      byGender:
+        m:
+          ar: أنا رايح على حيفا.
+          heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא.
+        f:
+          ar: أنا رايحة على حيفا.
+          heTranslit: אַנַא רַאיְחַה עַלַא חֵיפַא.
+    alsoAccept:
+      - ar: أنا رايح ع حيفا. / أنا رايحة ع حيفا.
+        heTranslit: אַנַא רַאיֵח עַ חֵיפַא. / אַנַא רַאיְחַה עַ חֵיפַא.
+        byGender:
+          m:
+            ar: أنا رايح ع حيفا.
+            heTranslit: אַנַא רַאיֵח עַ חֵיפַא.
+          f:
+            ar: أنا رايحة ع حيفا.
+            heTranslit: אַנַא רַאיְחַה עַ חֵיפַא.
+    distractors:
+      - جاي
+      - باص
+      - من
+  - kind: tile_build
+    promptHe: אמרו שסמירה הולכת לנצרת.
+    answer:
+      ar: سميرة رايحة على الناصرة.
+      heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה.
+    distractors:
+      - باص
+      - جاي
+      - من
+  - kind: tile_build
+    promptHe: אמרו ש{אתה בא|את באה} מחיפה.
+    answer:
+      ar: أنا جاي من حيفا. / أنا جايّة من حيفا.
+      heTranslit: אַנַא גַ'אי מִן חֵיפַא. / אַנַא גַ'איֶּה מִן חֵיפַא.
+      byGender:
+        m:
+          ar: أنا جاي من حيفا.
+          heTranslit: אַנַא גַ'אי מִן חֵיפַא.
+        f:
+          ar: أنا جايّة من حيفا.
+          heTranslit: אַנַא גַ'איֶּה מִן חֵיפַא.
+    distractors:
+      - رايح
+      - على
+      - باص
+  - kind: listen_select
+    prompt:
+      ar: الباص رايح على حيفا.
+      heTranslit: אִלְבַּאס רַאיֵח עַלַא חֵיפַא.
+    options:
+      - האוטובוס הולך לחיפה
+      - המכונית הולכת לעכו
+      - הוא בא מנצרת
+      - עצור כאן
+    answer: 0
+  - kind: speak
+    promptHe: אמרו ש{אתה הולך|את הולכת} לחיפה.
+    target:
+      ar: أنا رايح على حيفا. / أنا رايحة على حيفا.
+      heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא. / אַנַא רַאיְחַה עַלַא חֵיפַא.
+      byGender:
+        m:
+          ar: أنا رايح على حيفا.
+          heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא.
+        f:
+          ar: أنا رايحة على حيفا.
+          heTranslit: אַנַא רַאיְחַה עַלַא חֵיפַא.
+  - kind: type_translit
+    prompt:
+      ar: رايح على حيفا
+      heTranslit: רַאיֵח עַלַא חֵיפַא
+    answers:
+      - רַאיֵח עַלַא חֵיפַא
+      - ראיח עלא חיפא
+  - kind: what_would_you_say
+    situationHe: אתם רוצים לדעת לאן כרים הולך. שאלו אותו. כרים גבר.
+    explainHe: לכרים, גבר, אומרים {ar:وين رايح؟}.
+    options:
+      - ar: وين رايح؟
+        heTranslit: וֵין רַאיֵח?
+      - ar: وين رايحة؟
+        heTranslit: וֵין רַאיְחַה?
+      - ar: كيف بوصل لحيفا؟
+        heTranslit: כִּיף בַּוְצַל לַחֵיפַא?
+      - ar: جاي من حيفا.
+        heTranslit: גַ'אי מִן חֵיפַא.
+    answer: 0
