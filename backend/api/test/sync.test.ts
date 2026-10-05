@@ -113,17 +113,16 @@ describe("push and pull", () => {
     expect(r3.pull).toEqual([]);
     expect(r3.accepted).toEqual([e3.id]);
 
-    // The phone's cursor never moved (it pulled nothing), so it sees its own events again plus the web's: harmless, the merge is a set union by id.
+    // The phone gets only what the web wrote: its own e1, e2 and p1 are left out, however old its cursor is.
     const r4 = await c.syncOk(phone.bearer, { deviceId: "phone", cursor: r1.cursor });
-    expect(r4.pull.map((e) => e.id)).toEqual([e1.id, e2.id, p1.id, e3.id]);
-    const known = new Set([...[e1, e2, p1].map((e) => e.id), ...r4.pull.map((e) => e.id)]);
-    expect(known).toEqual(new Set([e1.id, e2.id, p1.id, e3.id]));
-    // The web did not pull when it pushed e3, so its cursor skipped over e3: its own event comes back once, then nothing.
-    const w2 = await c.syncOk(web.bearer, { cursor: r3.cursor });
-    expect(w2.pull.map((e) => e.id)).toEqual([e3.id]);
+    expect(r4.pull.map((e) => e.id)).toEqual([e3.id]);
+    // The web does not get its own e3 back either, and its cursor still moves to the end of the log.
+    const w2 = await c.syncOk(web.bearer, { deviceId: "web", cursor: r3.cursor });
+    expect(w2.pull).toEqual([]);
+    expect(w2.cursor).toBe(r4.cursor);
     // Both devices now hold the same four events, and the next sync from either has nothing new.
-    expect((await c.syncOk(phone.bearer, { cursor: r4.cursor })).pull).toEqual([]);
-    expect((await c.syncOk(web.bearer, { cursor: w2.cursor })).pull).toEqual([]);
+    expect((await c.syncOk(phone.bearer, { deviceId: "phone", cursor: r4.cursor })).pull).toEqual([]);
+    expect((await c.syncOk(web.bearer, { deviceId: "web", cursor: w2.cursor })).pull).toEqual([]);
     expect(r4.stats.totalXp).toBe(35);
     expect(r3.stats).toEqual(r4.stats);
   });
@@ -193,18 +192,23 @@ describe("push and pull", () => {
     expect(pulled).not.toHaveProperty("userId");
   });
 
-  it("excludes the ids pushed in this request from the pull, and pulls them on the next one", async () => {
+  it("excludes the ids pushed in this request from the pull, and gives another device the rest later", async () => {
     const c = client();
     const a = await c.signIn();
     const e1 = sessionEvent({ localDay: "2026-10-13" });
     const e2 = sessionEvent({ localDay: "2026-10-14" });
-    await c.syncOk(a.bearer, { push: [e1] });
-    const second = await c.syncOk(a.bearer, { push: [e1, e2] }); // e1 again (known), e2 new
+    await c.syncOk(a.bearer, { deviceId: "phone", push: [e1] });
+    // e1 was stored by the phone; the tablet re-pushes it (it has it) with e2 (new): neither comes back in this answer.
+    const second = await c.syncOk(a.bearer, { deviceId: "tablet", cursor: "0", push: [e1, e2] });
     expect(second.pull).toEqual([]);
-    expect(second.cursor).toBe("0"); // nothing returned: the cursor stays where it was
-    const third = await c.syncOk(a.bearer, { push: [] });
-    expect(third.pull.map((e) => e.id)).toEqual([e1.id, e2.id]);
+    expect(second.cursor).toBe(String((await storedEvent(e1.id))!["seq"])); // the end of the log as it was read: e2 did not exist yet
+    // The tablet's own e2 is not echoed, and its cursor reaches it.
+    const third = await c.syncOk(a.bearer, { deviceId: "tablet", cursor: second.cursor });
+    expect(third.pull).toEqual([]);
     expect(third.cursor).toBe(String((await storedEvent(e2.id))!["seq"]));
+    // The phone never had e2.
+    const phone = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0" });
+    expect(phone.pull.map((e) => e.id)).toEqual([e2.id]);
   });
 
   it("pages a long history by seq: 600 events come as 500 + 100", async () => {
@@ -217,21 +221,21 @@ describe("push and pull", () => {
     );
     expect(events).toHaveLength(600);
     for (let i = 0; i < 600; i += 200) {
-      const res = await c.syncOk(phone.bearer, { push: events.slice(i, i + 200) });
+      const res = await c.syncOk(phone.bearer, { deviceId: "phone", push: events.slice(i, i + 200) });
       expect(res.accepted).toHaveLength(200);
       expect(res.rejected).toEqual([]);
     }
 
-    const page1 = await c.syncOk(web.bearer, { cursor: null });
+    const page1 = await c.syncOk(web.bearer, { deviceId: "web", cursor: null });
     expect(page1.pull).toHaveLength(MAX_PULL_EVENTS);
     expect(page1.hasMore).toBe(true);
-    const page2 = await c.syncOk(web.bearer, { cursor: page1.cursor });
+    const page2 = await c.syncOk(web.bearer, { deviceId: "web", cursor: page1.cursor });
     expect(page2.pull).toHaveLength(100);
     expect(page2.hasMore).toBe(false);
     const all = [...page1.pull, ...page2.pull].map((e) => e.id);
     expect(all).toEqual(events.map((e) => e.id)); // every event once, in arrival order
     expect(Number(page2.cursor)).toBeGreaterThan(Number(page1.cursor));
-    const page3 = await c.syncOk(web.bearer, { cursor: page2.cursor });
+    const page3 = await c.syncOk(web.bearer, { deviceId: "web", cursor: page2.cursor });
     expect(page3.pull).toEqual([]);
     expect(page3.cursor).toBe(page2.cursor);
     expect(page3.hasMore).toBe(false);
@@ -252,6 +256,128 @@ describe("push and pull", () => {
     expect(merged).toMatchObject({ dailyGoalMinutes: 20, addressGender: "f" });
     // Prefs are derived from the log on read; the server keeps no second copy to drift.
     expect(await countRows("account_prefs", phone.user.id)).toBe(0);
+  });
+});
+
+/** `n` distinct prefs events: cheap to push in bulk (no per-day session cap, no stats work). */
+const manyPrefs = (n: number) => Array.from({ length: n }, () => prefsEvent());
+const headSeq = async (userId: string) =>
+  (await env.DB.prepare("SELECT MAX(seq) AS m FROM events WHERE user_id = ?").bind(userId).first<{ m: number }>())!.m;
+
+describe("a device's own events are not echoed back", () => {
+  it("stores the pushing device's id on each event and keeps the first one for a re-push", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const e = sessionEvent();
+    await c.syncOk(a.bearer, { deviceId: "phone", push: [e] });
+    expect((await storedEvent(e.id))!["device_id"]).toBe("phone");
+    await c.syncOk(a.bearer, { deviceId: "tablet", push: [e] });
+    expect((await storedEvent(e.id))!["device_id"]).toBe("phone"); // the first copy wins, device included
+  });
+
+  it("does not send a device its earlier batches while it flushes a backlog (no N^2 echo)", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const web = await c.signInAgain(a);
+    const backlog = manyPrefs(300);
+    let cursor: string | null = null;
+    let pulled = 0;
+    for (let i = 0; i < backlog.length; i += 50) {
+      const res: SyncResponse = await c.syncOk(a.bearer, { deviceId: "phone", cursor, push: backlog.slice(i, i + 50) });
+      expect(res.accepted).toHaveLength(50);
+      pulled += res.pull.length;
+      expect(res.hasMore).toBe(false);
+      cursor = res.cursor;
+    }
+    expect(pulled).toBe(0); // before: 0 + 50 + 100 + ... = 750 echoes for six batches
+    // One more round with nothing to push: its own last batch is skipped and the cursor reaches the end of the log.
+    const last = await c.syncOk(a.bearer, { deviceId: "phone", cursor });
+    expect(last.pull).toEqual([]);
+    expect(last.cursor).toBe(String(await headSeq(a.user.id)));
+    // Another device still receives all of it.
+    const other = await c.syncOk(web.bearer, { deviceId: "web", cursor: null });
+    expect(other.pull.map((e) => e.id)).toEqual(backlog.map((e) => e.id));
+  });
+
+  it("still sends another device of the same user what this device wrote, and this device what the other wrote", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const mine = prefsEvent();
+    const theirs = prefsEvent();
+    const first = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0", push: [mine] });
+    await c.syncOk(a.bearer, { deviceId: "web", cursor: "0", push: [theirs] });
+    expect((await c.syncOk(a.bearer, { deviceId: "web", cursor: "0" })).pull.map((e) => e.id)).toEqual([mine.id]);
+    expect((await c.syncOk(a.bearer, { deviceId: "phone", cursor: first.cursor })).pull.map((e) => e.id)).toEqual([theirs.id]);
+  });
+
+  it("always sends events stored without a device id (rows from before the migration), even to the device that wrote them", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const old = prefsEvent();
+    const fresh = prefsEvent();
+    await c.syncOk(a.bearer, { deviceId: "phone", push: [old] });
+    await env.DB.prepare("UPDATE events SET device_id = NULL WHERE id = ?").bind(old.id).run(); // as 0004 leaves existing rows
+    await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0", push: [fresh] });
+    const res = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0" });
+    expect(res.pull.map((e) => e.id)).toEqual([old.id]); // the legacy row, not the stored-with-device one
+    expect(res.cursor).toBe(String(await headSeq(a.user.id)));
+  });
+
+  it("moves the cursor over a page that is only the device's own events, and stops", async () => {
+    const c = client();
+    const a = await c.signIn();
+    // 600 own events: more than a page, so a filter applied after the page limit would return nothing and never advance.
+    for (let i = 0; i < 3; i++) await c.syncOk(a.bearer, { deviceId: "phone", push: manyPrefs(200) });
+    const res = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0" });
+    expect(res.pull).toEqual([]);
+    expect(res.hasMore).toBe(false);
+    expect(res.cursor).toBe(String(await headSeq(a.user.id)));
+    expect(Number(res.cursor)).toBeGreaterThan(0);
+    // Asking again from the new cursor has nothing to scan and keeps the cursor.
+    const again = await c.syncOk(a.bearer, { deviceId: "phone", cursor: res.cursor });
+    expect(again).toMatchObject({ pull: [], hasMore: false, cursor: res.cursor });
+  });
+
+  it("pages past a long run of own events to the other device's events, each exactly once", async () => {
+    const c = client();
+    const a = await c.signIn();
+    for (let i = 0; i < 3; i++) await c.syncOk(a.bearer, { deviceId: "phone", push: manyPrefs(200) }); // 600 own
+    const theirs = manyPrefs(520);
+    for (let i = 0; i < theirs.length; i += 200) await c.syncOk(a.bearer, { deviceId: "web", push: theirs.slice(i, i + 200) });
+    const own = manyPrefs(30);
+    await c.syncOk(a.bearer, { deviceId: "phone", push: own }); // 30 more own events at the very end
+
+    const page1 = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0" });
+    expect(page1.pull).toHaveLength(MAX_PULL_EVENTS);
+    expect(page1.hasMore).toBe(true);
+    expect(page1.cursor).toBe(String((await storedEvent(page1.pull[MAX_PULL_EVENTS - 1]!.id))!["seq"]));
+    const page2 = await c.syncOk(a.bearer, { deviceId: "phone", cursor: page1.cursor });
+    expect(page2.pull).toHaveLength(20);
+    expect(page2.hasMore).toBe(false);
+    expect(page2.cursor).toBe(String(await headSeq(a.user.id))); // past the trailing own events too
+    expect([...page1.pull, ...page2.pull].map((e) => e.id)).toEqual(theirs.map((e) => e.id));
+    expect((await c.syncOk(a.bearer, { deviceId: "phone", cursor: page2.cursor })).pull).toEqual([]);
+  });
+
+  it("gives a device with no cursor (a fresh install, or a reset that kept the device id) everything, its own events included", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const mine = [prefsEvent(), prefsEvent()];
+    await c.syncOk(a.bearer, { deviceId: "phone", push: mine });
+    // The app clears its log and its cursor together, and keeps only the device id: it must be able to restore its history.
+    const restored = await c.syncOk(a.bearer, { deviceId: "phone", cursor: null });
+    expect(restored.pull.map((e) => e.id)).toEqual(mine.map((e) => e.id));
+    expect(restored.cursor).toBe(String(await headSeq(a.user.id)));
+    expect((await c.syncOk(a.bearer, { deviceId: "phone", cursor: restored.cursor })).pull).toEqual([]);
+  });
+
+  it("never moves the cursor back, whatever the log holds", async () => {
+    const c = client();
+    const a = await c.signIn();
+    await c.syncOk(a.bearer, { deviceId: "phone", push: [prefsEvent()] });
+    const res = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "999999" });
+    expect(res.pull).toEqual([]);
+    expect(res.cursor).toBe("999999");
   });
 });
 
@@ -407,8 +533,11 @@ describe("D1 cost (free tier: 100k rows written and 5M rows read a day)", () => 
     // History: 3 sessions a day for 60 days.
     const history = Array.from({ length: 180 }, (_, i) => sessionEvent({ localDay: dayPlus("2026-08-01", Math.floor(i / 3)), xp: 1 }));
     await c.syncOk(a.bearer, { push: history });
+    meter.reset();
     const caught = await c.syncOk(a.bearer, { cursor: null });
     expect(caught.pull).toHaveLength(180);
+    expect(meter.total.rowsRead).toBeLessThanOrEqual(5 + 2 * 180 + 2); // measured 365 = 5 + 2n: the newest-seq read adds nothing visible
+    expect(meter.total.calls).toBeLessThanOrEqual(2);
 
     // One more finished session: its event row and the stats row. 5 rows for the event (table, id, (user, seq) and
     // (user, day, xp) indexes, plus SQLite's AUTOINCREMENT counter) + 1 for user_stats.
@@ -419,17 +548,42 @@ describe("D1 cost (free tier: 100k rows written and 5M rows read a day)", () => 
     expect(meter.total.rowsRead).toBeLessThan(250); // ~2 per active day for the streak, plus the newest week
     expect(meter.total.calls).toBeLessThanOrEqual(6);
 
-    // Nothing to send, nothing new (it only gets its own last event back once): reads only.
+    // Nothing to send, nothing new (its own last event is skipped, not sent back): reads only.
     meter.reset();
     const quiet = await c.syncOk(a.bearer, { cursor: pushed.cursor });
-    expect(quiet.pull).toHaveLength(1);
+    expect(quiet.pull).toHaveLength(0);
+    expect(quiet.cursor).toBe(String((await env.DB.prepare("SELECT MAX(seq) AS m FROM events WHERE user_id = ?").bind(a.user.id).first<{ m: number }>())!.m));
     expect(meter.total.rowsWritten).toBe(0);
-    expect(meter.total.rowsRead).toBeLessThan(15);
+    expect(meter.total.rowsRead).toBeLessThan(15); // measured 6: the gate, the stats row, one index row each for the page and the newest seq
     expect(meter.total.calls).toBeLessThanOrEqual(2);
     meter.reset();
     await c.syncOk(a.bearer, { cursor: quiet.cursor });
-    expect(meter.total.rowsRead).toBeLessThan(10);
+    expect(meter.total.rowsRead).toBeLessThan(10); // measured 6
     expect(meter.total.rowsWritten).toBe(0);
+  });
+
+  it("reads about one row per event the device skips, once, and nothing for events it has moved past", async () => {
+    const meter = meterD1(env.DB);
+    const c = client(makeApp(), testEnv({ DB: meter.binding }));
+    const a = await c.signIn();
+    meter.reset();
+    const first = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0", push: manyPrefs(50) });
+    const baseline = { ...meter.total };
+    // The next round skips the 50 events it pushed before: each is scanned once on the (user, seq) index (the filter
+    // is a residual test on that scan, no new index) and never sent. Measured: 53 rows more than the first round.
+    meter.reset();
+    const second = await c.syncOk(a.bearer, { deviceId: "phone", cursor: first.cursor, push: manyPrefs(50) });
+    expect(second.pull).toEqual([]);
+    expect(meter.total.rowsRead - baseline.rowsRead).toBeLessThanOrEqual(50 * 2);
+    expect(meter.total.rowsWritten).toBeLessThanOrEqual(baseline.rowsWritten); // device_id adds no rows to write
+    expect(meter.total.calls).toBe(baseline.calls);
+    // The cursor then sits past them: the next rounds scan only what is new.
+    const third = await c.syncOk(a.bearer, { deviceId: "phone", cursor: second.cursor });
+    expect(third.pull).toEqual([]);
+    meter.reset();
+    const fourth = await c.syncOk(a.bearer, { deviceId: "phone", cursor: third.cursor });
+    expect(fourth.cursor).toBe(third.cursor);
+    expect(meter.total.rowsRead).toBeLessThan(10);
   });
 
   it("stays inside D1's limits for a full 200-event push: at most 100 bound values per statement, few round trips", async () => {
