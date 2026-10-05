@@ -6,6 +6,7 @@ import { heG } from '@app/core';
 import { appVersion, changelog, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
+import { AccountCard } from '@/features/account/AccountCard';
 import { LevelMap } from '@/features/learn/LevelMap';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
 import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
@@ -173,6 +174,8 @@ export function ProfileScreen() {
     <Screen scroll>
       <View style={{ gap: 16 }}>
         <NameField />
+
+        <AccountCard />
 
         <Card variant="raised" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
           <Stat value={streak} label="ימים ברצף" />

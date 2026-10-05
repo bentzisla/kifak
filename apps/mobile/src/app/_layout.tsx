@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
 
 import { deviceTimeZone, useAppStore } from '@/data';
+import { useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
 import { ThemeProvider, useAppFonts } from '@/ui';
@@ -52,6 +53,13 @@ export default function RootLayout() {
       hideExpoFastRefreshBadge();
     }
   }, []);
+
+  // Accounts are optional: read the saved session once the app is usable (local storage only, never the network;
+  // the profile refreshes in the background). A build without a backend settles at 'unavailable' and does nothing.
+  useEffect(() => {
+    if (!ready) return;
+    useAccountStore.getState().init().catch((e) => console.warn('[account] init failed', e));
+  }, [ready]);
 
   // Re-sync the local reminder whenever the app is ready or the setting changes (also reschedules on app start).
   useEffect(() => {

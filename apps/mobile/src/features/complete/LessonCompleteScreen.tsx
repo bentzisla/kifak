@@ -5,6 +5,7 @@ import { Animated, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { lexicon, useAppStore } from '@/data';
+import { useSaveProgressOffer } from '@/features/account/useSaveProgressOffer';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, ArabicText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
 
@@ -16,6 +17,8 @@ export default function LessonCompleteScreen() {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const last = useLastResult((s) => s.last);
+  // After the very first completed lesson, a guest on a build with accounts is offered "save your progress" once.
+  const offerSave = useSaveProgressOffer(last?.lessonId);
   const streak = useAppStore((s) => s.displayedStreak());
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
@@ -103,7 +106,9 @@ export default function LessonCompleteScreen() {
         title="סיום"
         disabled={!armed}
         onPress={() => {
-          if (armed) router.replace(isReview ? '/practice' : '/learn');
+          if (!armed) return;
+          if (offerSave) router.replace('/account?from=first-lesson');
+          else router.replace(isReview ? '/practice' : '/learn');
         }}
         fullWidth
       />
