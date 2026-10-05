@@ -20,7 +20,11 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
   const graded = state.totalGraded;
   const firstTryCorrect = Object.values(state.firstTry).filter((v) => v !== 'wrong').length;
   const accuracy = graded === 0 ? 1 : firstTryCorrect / graded;
-  const speakCount = state.exercises.filter((x) => SPEAK_KINDS.has(x.exercise.kind)).length;
+  // Count only speak exercises that were actually answered (have a firstTry entry).
+  // firstTry keys are slot indices into state.exercises.
+  const speakCount = state.exercises.reduce((count, ex, slot) => {
+    return count + (SPEAK_KINDS.has(ex.exercise.kind) && state.firstTry.hasOwnProperty(slot) ? 1 : 0);
+  }, 0);
   const itemGrades = Object.entries(state.itemOutcomes).map(([itemId, o]) => ({
     itemId,
     grade: (o.wrong ? 'again' : o.almost ? 'hard' : 'good') as Grade,

@@ -223,10 +223,18 @@ function dropFromHere(state: SessionState, kinds: Set<string>): SessionState {
     if (drop) removedSlots.add(entry.slot);
     return !drop;
   });
+
+  // Only slots that were never answered (no firstTry entry) should reduce totalGraded.
+  // Slots with firstTry entries are already counted in completedGraded or will be once answered.
+  const unansweredRemovedCount = Array.from(removedSlots).filter((slot) => !state.firstTry.hasOwnProperty(slot)).length;
+  // Slots that were already answered but are now dropped should be marked as completed.
+  const answeredRemovedCount = removedSlots.size - unansweredRemovedCount;
+
   return {
     ...state,
     queue: [...state.queue.slice(0, keepFrom), ...rest],
-    totalGraded: state.totalGraded - removedSlots.size,
+    totalGraded: state.totalGraded - unansweredRemovedCount,
+    completedGraded: state.completedGraded + answeredRemovedCount,
   };
 }
 
