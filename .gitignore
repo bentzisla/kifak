@@ -33,3 +33,6 @@ desktop.ini
 # Compiled content (pnpm build-content)
 generated/
 tts-samples/
+
+# Agent worktrees (Claude Code)
+.claude/worktrees/
