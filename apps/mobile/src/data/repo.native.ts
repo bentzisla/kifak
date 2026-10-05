@@ -2,17 +2,18 @@ import { emptyStreak, type CardJson, type StreakState, type XpLogEntry } from '@
 import { eq, inArray, lte, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
+import { backupDatabaseSync, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 
+import { backupDatabaseName, hasUserData, LATEST_VERSION, migrate, readVersion, type SqlExec, type SqlParam } from './db/migrations';
 import { defaultPath, defaultPrefs, type ProgressRepo, type UserPrefs } from './types';
 
 export * from './types';
 
 /*
- * SQLite repo (docs/02-architecture.md §4). Schema management is deliberately minimal: no
- * drizzle-kit migrations. `initSchema` runs `CREATE TABLE IF NOT EXISTS` on every start, so
- * adding a table is safe; changing an existing table needs a manual `ALTER TABLE` step added
- * to `initSchema` guarded by `PRAGMA user_version`.
+ * SQLite repo (docs/02-architecture.md §4). The schema is versioned with `PRAGMA user_version` and managed by
+ * the ordered migrations in `./db/migrations` (pure, tested against node:sqlite); `migrateDatabase` below runs
+ * them when the database is opened. To change the schema, append a migration there (no drizzle-kit). The
+ * Drizzle table definitions below are the query-side mirror of the latest schema and must be kept in step.
  * Singleton tables (user_prefs, path, streak) hold one row with id = 1.
  */
 const itemState = sqliteTable('item_state', {
@@ -61,37 +62,46 @@ const userPrefs = sqliteTable('user_prefs', {
   typingInputMode: text('typing_input_mode').notNull().default('ar'),
 });
 
-const SCHEMA_SQL = `
-CREATE TABLE IF NOT EXISTS item_state (item_id TEXT PRIMARY KEY NOT NULL, fsrs_card_json TEXT NOT NULL, due TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS item_state_due ON item_state (due);
-CREATE TABLE IF NOT EXISTS lesson_progress (lesson_id TEXT PRIMARY KEY NOT NULL, best_accuracy REAL NOT NULL, completed_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS path (id INTEGER PRIMARY KEY NOT NULL, next_lesson_index INTEGER NOT NULL, include_section0 INTEGER NOT NULL);
-CREATE TABLE IF NOT EXISTS xp_log (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, amount INTEGER NOT NULL, source TEXT NOT NULL, local_day TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS xp_log_day ON xp_log (local_day);
-CREATE TABLE IF NOT EXISTS streak (id INTEGER PRIMARY KEY NOT NULL, current INTEGER NOT NULL, longest INTEGER NOT NULL, last_day TEXT);
-CREATE TABLE IF NOT EXISTS user_prefs (id INTEGER PRIMARY KEY NOT NULL, name TEXT, address_gender TEXT NOT NULL, include_section0 INTEGER NOT NULL, daily_goal_minutes INTEGER NOT NULL, translit_on INTEGER, speech_check INTEGER NOT NULL, audio_on INTEGER NOT NULL, mic_on INTEGER NOT NULL, onboarded INTEGER NOT NULL);
-`;
+/** Adapts expo-sqlite's synchronous API to the pure migration runner. */
+function toSqlExec(sqlite: SQLiteDatabase): SqlExec {
+  return {
+    exec: (sql) => sqlite.execSync(sql),
+    all: <T>(sql: string, ...params: SqlParam[]) => sqlite.getAllSync<T>(sql, ...params),
+    run: (sql, ...params) => {
+      sqlite.runSync(sql, ...params);
+    },
+  };
+}
 
-export function initSchema(sqlite: SQLiteDatabase): void {
-  sqlite.execSync(SCHEMA_SQL);
-  // Columns added after the first release: ALTER TABLE only when missing (existing installs already have the table).
-  const have = new Set(sqlite.getAllSync<{ name: string }>('PRAGMA table_info(user_prefs)').map((c) => c.name));
-  const added: [string, string][] = [
-    ['theme', "TEXT NOT NULL DEFAULT 'system'"],
-    ['arabic_scale', 'REAL NOT NULL DEFAULT 1'],
-    ['reminder_enabled', 'INTEGER NOT NULL DEFAULT 0'],
-    ['reminder_time', "TEXT NOT NULL DEFAULT '20:00'"],
-    ['last_seen_version', 'TEXT'],
-    ['typing_input_mode', "TEXT NOT NULL DEFAULT 'ar'"],
-  ];
-  for (const [col, def] of added) {
-    if (!have.has(col)) sqlite.execSync(`ALTER TABLE user_prefs ADD COLUMN ${col} ${def}`);
+/**
+ * Copies the database to `arabic.backup-v<from>.db` (SQLite online backup) before a migration touches it.
+ * A failed backup is logged and does not stop the migration: migrations are transactional and roll back on
+ * error, so the backup is a second safety net, not a gate.
+ */
+function backupBeforeMigrating(sqlite: SQLiteDatabase, databaseName: string, fromVersion: number): void {
+  try {
+    const backup = openDatabaseSync(backupDatabaseName(databaseName, fromVersion));
+    try {
+      backupDatabaseSync({ sourceDatabase: sqlite, destDatabase: backup });
+    } finally {
+      backup.closeSync();
+    }
+  } catch (e) {
+    console.warn('[db] backup before migration failed; continuing', e);
   }
+}
+
+/** Brings `sqlite` to the latest schema, backing it up first when it holds learner data and is behind. */
+export function migrateDatabase(sqlite: SQLiteDatabase, databaseName: string): void {
+  const exec = toSqlExec(sqlite);
+  const from = readVersion(exec);
+  if (from < LATEST_VERSION && hasUserData(exec)) backupBeforeMigrating(sqlite, databaseName, from);
+  migrate(exec);
 }
 
 export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
   const sqlite = openDatabaseSync(databaseName);
-  initSchema(sqlite);
+  migrateDatabase(sqlite, databaseName);
   const db = drizzle(sqlite);
 
   return {

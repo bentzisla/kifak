@@ -48,6 +48,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "export:web": "expo export --platform web --output-dir dist-web",
     "e2e:web": "node e2e/course.web.mjs && G=f node e2e/course.web.mjs"
   },

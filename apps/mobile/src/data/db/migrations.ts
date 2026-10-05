@@ -1,0 +1,129 @@
+/*
+ * Versioned SQLite migrations (ADR 0007 §3, plan WP A-01). PURE: no expo imports, so it runs unchanged
+ * against expo-sqlite on the device and against `node:sqlite` in the tests.
+ *
+ * The schema version is `PRAGMA user_version`. Installs from before this file have `user_version = 0`
+ * and some or all of the tables and columns of migration 1, so migration 1 is written to be safe on a
+ * fresh database and on any of those installs.
+ *
+ * Rules for adding a migration (never edit one that has shipped):
+ *   - append `{ version: N + 1, up }` to `MIGRATIONS`; versions are consecutive, starting at 1;
+ *   - `up` may run any SQL; it runs inside the shared transaction, so a throw undoes it and every other
+ *     pending migration, and `user_version` stays where it was;
+ *   - do not use statements that cannot run inside a transaction (e.g. `VACUUM`, `PRAGMA foreign_keys`).
+ */
+
+/** Values the migrations bind as parameters (a subset that expo-sqlite and node:sqlite both accept). */
+export type SqlParam = string | number | null;
+
+/** The minimal synchronous SQL surface the migrations need. */
+export interface SqlExec {
+  /** Runs one or more statements; no parameters, no result. */
+  exec(sql: string): void;
+  /** Runs one statement and returns every row as a plain object. */
+  all<T>(sql: string, ...params: SqlParam[]): T[];
+  /** Runs one statement with parameters and discards the result. */
+  run(sql: string, ...params: SqlParam[]): void;
+}
+
+export type Migration = {
+  /** Target `user_version` once this migration has run. */
+  version: number;
+  up(db: SqlExec): void;
+};
+
+/** Tables of the first release; `IF NOT EXISTS`, so existing installs are left untouched. */
+const SCHEMA_V1_SQL = `
+CREATE TABLE IF NOT EXISTS item_state (item_id TEXT PRIMARY KEY NOT NULL, fsrs_card_json TEXT NOT NULL, due TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS item_state_due ON item_state (due);
+CREATE TABLE IF NOT EXISTS lesson_progress (lesson_id TEXT PRIMARY KEY NOT NULL, best_accuracy REAL NOT NULL, completed_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS path (id INTEGER PRIMARY KEY NOT NULL, next_lesson_index INTEGER NOT NULL, include_section0 INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS xp_log (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, amount INTEGER NOT NULL, source TEXT NOT NULL, local_day TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS xp_log_day ON xp_log (local_day);
+CREATE TABLE IF NOT EXISTS streak (id INTEGER PRIMARY KEY NOT NULL, current INTEGER NOT NULL, longest INTEGER NOT NULL, last_day TEXT);
+CREATE TABLE IF NOT EXISTS user_prefs (id INTEGER PRIMARY KEY NOT NULL, name TEXT, address_gender TEXT NOT NULL, include_section0 INTEGER NOT NULL, daily_goal_minutes INTEGER NOT NULL, translit_on INTEGER, speech_check INTEGER NOT NULL, audio_on INTEGER NOT NULL, mic_on INTEGER NOT NULL, onboarded INTEGER NOT NULL);
+`;
+
+/** `user_prefs` columns added after the first release, in the order they shipped. */
+const USER_PREFS_ADDED_COLUMNS: readonly (readonly [column: string, definition: string])[] = [
+  ['theme', "TEXT NOT NULL DEFAULT 'system'"],
+  ['arabic_scale', 'REAL NOT NULL DEFAULT 1'],
+  ['reminder_enabled', 'INTEGER NOT NULL DEFAULT 0'],
+  ['reminder_time', "TEXT NOT NULL DEFAULT '20:00'"],
+  ['last_seen_version', 'TEXT'],
+  ['typing_input_mode', "TEXT NOT NULL DEFAULT 'ar'"],
+];
+
+/** Migration 1: the schema as of app 1.2.x. Idempotent, so it is a no-op on a fully up-to-date version-0 database. */
+function migrateToV1(db: SqlExec): void {
+  db.exec(SCHEMA_V1_SQL);
+  // Columns added after the first release: ALTER TABLE only when missing (existing installs already have some or all).
+  const have = new Set(db.all<{ name: string }>('PRAGMA table_info(user_prefs)').map((c) => c.name));
+  for (const [column, definition] of USER_PREFS_ADDED_COLUMNS) {
+    if (!have.has(column)) db.exec(`ALTER TABLE user_prefs ADD COLUMN ${column} ${definition}`);
+  }
+}
+
+export const MIGRATIONS: readonly Migration[] = [{ version: 1, up: migrateToV1 }];
+
+/** The `user_version` of a fully migrated database. */
+export const LATEST_VERSION = MIGRATIONS[MIGRATIONS.length - 1]!.version;
+
+/** The database's schema version (`PRAGMA user_version`; 0 for a new or pre-migration database). */
+export function readVersion(db: SqlExec): number {
+  return db.all<{ user_version: number }>('PRAGMA user_version')[0]?.user_version ?? 0;
+}
+
+/** True when the learner has progress worth backing up: any FSRS card or any XP entry. Safe on a database without these tables. */
+export function hasUserData(db: SqlExec): boolean {
+  for (const table of ['item_state', 'xp_log']) {
+    const exists = db.all<{ n: number }>("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = ?", table)[0]?.n ?? 0;
+    if (exists === 0) continue;
+    if ((db.all<{ n: number }>(`SELECT count(*) AS n FROM ${table}`)[0]?.n ?? 0) > 0) return true;
+  }
+  return false;
+}
+
+/** `arabic.db` -> `arabic.backup-v0.db`; `arabic.<userId>.db` -> `arabic.<userId>.backup-v0.db`. */
+export function backupDatabaseName(databaseName: string, fromVersion: number): string {
+  return databaseName.replace(/(\.db)?$/, `.backup-v${fromVersion}.db`);
+}
+
+function assertValid(migrations: readonly Migration[]): void {
+  migrations.forEach((m, i) => {
+    if (m.version !== i + 1) throw new Error(`Migration versions must be consecutive from 1: found ${m.version} at position ${i + 1}`);
+  });
+}
+
+/**
+ * Brings the database up to the latest schema and returns the version it started at and the one it ended at.
+ *
+ * All pending migrations and the `user_version` bump run in ONE `BEGIN IMMEDIATE` transaction (SQLite DDL and
+ * `user_version` are transactional): on any error everything is rolled back, the original error is rethrown, and
+ * the database is exactly as it was. A database already at the latest version is not written to at all.
+ *
+ * A database NEWER than this build (the app was downgraded) is left alone: nothing runs and `to === from`.
+ *
+ * `migrations` is a parameter only so the tests can inject failing ones.
+ */
+export function migrate(db: SqlExec, migrations: readonly Migration[] = MIGRATIONS): { from: number; to: number } {
+  assertValid(migrations);
+  const latest = migrations[migrations.length - 1]?.version ?? 0;
+  const from = readVersion(db);
+  if (from >= latest) return { from, to: from };
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const m of migrations) if (m.version > from) m.up(db);
+    db.exec(`PRAGMA user_version = ${latest}`);
+    db.exec('COMMIT');
+  } catch (e) {
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      /* SQLite may already have rolled back on its own; the original error is the one to report */
+    }
+    throw e;
+  }
+  return { from, to: latest };
+}
