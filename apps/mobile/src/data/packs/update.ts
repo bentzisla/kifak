@@ -173,7 +173,7 @@ async function isVerifiedOnDisk(io: PackIO, entry: PackFileEntry): Promise<boole
   return bytes !== undefined && bytes.length === entry.size && (await io.sha256Hex(bytes)) === entry.sha256;
 }
 
-/** Writes the clips of a verified audio bundle to `audio/`; returns their keys. Clips already there with the right size are kept. */
+/** Writes the clips of a verified audio bundle to `audio/`; returns their keys. Clips that are already there and identical are kept. */
 async function extractClips(io: PackIO, entry: AudioEntry, bytes: Uint8Array): Promise<string[]> {
   let clips: Map<string, Uint8Array>;
   try {

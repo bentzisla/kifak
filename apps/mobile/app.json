@@ -58,7 +58,8 @@
     },
     "extra": {
       "supportsRTL": true,
-      "forcesRTL": true
+      "forcesRTL": true,
+      "apiBaseUrl": ""
     }
   }
 }
