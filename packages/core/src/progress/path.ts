@@ -1,6 +1,6 @@
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
 import { isReviewLessonId } from '../practice/review';
-import { isUnitTestLessonId, unitIdOfUnitTest } from './testout';
+import { isUnitTestLessonId, unitIdOfUnitTest } from '../engine/unittest';
 
 export type PathStep =
   | { kind: 'lesson'; lessonId: string }

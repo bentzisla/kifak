@@ -3,7 +3,7 @@ import type { ChallengeLevel } from '../challenge/controller';
 import { latencyFlag, type LatencyFlag } from '../challenge/latency';
 import type { Skill } from '../challenge/skills';
 import { transformExercise, type TransformUi } from '../challenge/transforms';
-import { isUnitTestLessonId } from '../progress/testout';
+import { isUnitTestLessonId } from './unittest';
 import {
   checkAnswer,
   isGraded,

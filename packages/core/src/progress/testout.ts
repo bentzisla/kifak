@@ -1,11 +1,14 @@
 import { lessonOrder, type CourseBundle, type Exercise, type ItemId, type Lesson } from '@app/content-schema';
 import { LATENCY_PRODUCTION_KINDS } from '../challenge/latency';
 import { introducedByLesson, testedItems } from '../engine/answers';
+import { isUnitTestLessonId, unitIdOfUnitTest, unitTestLessonId } from '../engine/unittest';
 import type { SessionSummary } from '../engine/finish';
 import { hash, rng, shuffle } from '../practice/rng';
 import { stepIdOf } from '../sync/stepId';
 import type { StepId } from '../sync/types';
 import { unitIdOfLessonId, type PathStep } from './path';
+
+export { UNIT_TEST_LESSON_PREFIX, isUnitTestLessonId, unitIdOfUnitTest, unitTestLessonId } from '../engine/unittest';
 
 /**
  * Test-out / fast track (ADR 0008 §6): two good lessons in a row offer to jump over the rest of a unit, to its
@@ -25,7 +28,6 @@ export const UNIT_TEST_SIZE = 12;
 export const UNIT_TEST_PASS_SCORE = 0.85;
 /** A unit with fewer eligible exercises than this has no unit test. */
 export const UNIT_TEST_MIN_EXERCISES = 8;
-export const UNIT_TEST_LESSON_PREFIX = 'unittest.';
 
 /** One finished lesson play, as the app knows it from the session it just recorded and the event log. */
 export type LessonRun = { lessonId: string; accuracy: number; graded: number; productionGraded: number };
@@ -33,6 +35,15 @@ export type LessonRun = { lessonId: string; accuracy: number; graded: number; pr
 /** Graded production exercises of a finished session: its `skillOutcomes` with skill `production` (0 when it has none). */
 export function productionGradedOf(summary: Pick<SessionSummary, 'skillOutcomes'>): number {
   return summary.skillOutcomes?.filter((o) => o.skill === 'production').length ?? 0;
+}
+
+/**
+ * The run of a finished lesson. `graded` and `productionGraded` both count `skillOutcomes` (one per graded first try,
+ * one per user line of a dialogue), so the production share is never above 1; without outcomes, `summary.graded`.
+ */
+export function lessonRunOf(lessonId: string, summary: Pick<SessionSummary, 'accuracy' | 'graded' | 'skillOutcomes'>): LessonRun {
+  const graded = summary.skillOutcomes ? summary.skillOutcomes.length : summary.graded;
+  return { lessonId, accuracy: summary.accuracy, graded, productionGraded: productionGradedOf(summary) };
 }
 
 export type TestOutTarget = { kind: 'checkpoint'; unitId: string } | { kind: 'unittest'; unitId: string };
@@ -101,22 +112,6 @@ export function testOutOffer(input: {
 
 /** Kinds a unit test never uses: teaching-only cards and dialogues (as in a review), and speaking (the test is silent). */
 const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'speak', 'speak_respond']);
-
-export function unitTestLessonId(unitId: string): string {
-  return `${UNIT_TEST_LESSON_PREFIX}${unitId}`;
-}
-
-/** True for the synthetic lessons built by `buildUnitTest`. */
-export function isUnitTestLessonId(id: string): boolean {
-  return id.startsWith(UNIT_TEST_LESSON_PREFIX);
-}
-
-/** `unittest.u12` -> `u12`; undefined for anything else (or an empty or dotted unit part). */
-export function unitIdOfUnitTest(id: string): string | undefined {
-  if (!isUnitTestLessonId(id)) return undefined;
-  const unitId = id.slice(UNIT_TEST_LESSON_PREFIX.length);
-  return /^[^.\s]+$/.test(unitId) ? unitId : undefined;
-}
 
 /** A unit test passes at `UNIT_TEST_PASS_SCORE` first-try accuracy or better. */
 export function passesUnitTest(accuracy: number): boolean {

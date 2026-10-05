@@ -15,6 +15,7 @@ import {
   UNIT_TEST_PASS_SCORE,
   UNIT_TEST_SIZE,
   buildUnitTest,
+  lessonRunOf,
   isUnitTestLessonId,
   passesUnitTest,
   productionGradedOf,
@@ -611,5 +612,17 @@ describe('testOutCompletion', () => {
     expect(lessonIds(result.steps)).toEqual(['u12.l3', 'u12.l4', 'u12.l5']);
     const expected = [...new Set(u12.lessonsData.filter((l) => !['u12.l1', 'u12.l2'].includes(l.id)).flatMap((l) => l.newItems))];
     expect(result.newItems).toEqual(expected);
+  });
+});
+
+describe('lessonRunOf', () => {
+  it('counts graded and production from the same skill outcomes, so a dialogue cannot push the share above 1', () => {
+    const outcome = (skill: 'production' | 'recognition') => ({ skill, correct: true, weight: 1 }) as never;
+    const run = lessonRunOf('u01.l2', { accuracy: 1, graded: 2, skillOutcomes: [outcome('production'), outcome('production'), outcome('production'), outcome('recognition')] });
+    expect(run).toEqual({ lessonId: 'u01.l2', accuracy: 1, graded: 4, productionGraded: 3 });
+  });
+
+  it('falls back to summary.graded without outcomes', () => {
+    expect(lessonRunOf('u01.l2', { accuracy: 0.5, graded: 6 })).toEqual({ lessonId: 'u01.l2', accuracy: 0.5, graded: 6, productionGraded: 0 });
   });
 });
