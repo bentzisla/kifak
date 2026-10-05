@@ -1,6 +1,7 @@
 items:
 - id: f.sabah_X
   kind: frame
+  importance: 2
   text:
     ar: صباح ___
     heTranslit: צַבַּאח ___
@@ -13,6 +14,7 @@ items:
   reviewStatus: draft
 - id: f.keefak_ya_X
   kind: frame
+  importance: 2
   text:
     ar: كيفك يا ___؟
     heTranslit: כִּיפַכּ / כִּיפִכּ יַא ___?
@@ -32,6 +34,7 @@ items:
   reviewStatus: draft
 - id: f.X_alhamdulillah
   kind: frame
+  importance: 1
   text:
     ar: ___، الحمد لله
     heTranslit: ___, אִלְחַמְדִלְלַה
@@ -44,6 +47,7 @@ items:
   reviewStatus: draft
 - id: f.w_inta
   kind: frame
+  importance: 1
   text:
     ar: ___، وإنتَ؟ / وإنتِ؟
     heTranslit: ___, וּאִנְתַ? / וּאִנְתִ?

@@ -1,6 +1,7 @@
 items:
 - id: w.shughol
   kind: word
+  importance: 5
   text:
     ar: شغل
     heTranslit: שֻׁע'וֹל
@@ -19,6 +20,7 @@ items:
   reviewStatus: draft
 - id: c.shu_shughlak
   kind: chunk
+  importance: 2
   text:
     ar: شو بتشتغل؟ / شو بتشتغلي؟
     heTranslit: שוּ בְּתִשְׁתְעֵ'ל? / שוּ בְּתִשְׁתַעְ'לִי?
@@ -50,6 +52,7 @@ items:
   reviewStatus: draft
 - id: f.bashtghil_X
   kind: frame
+  importance: 2
   text:
     ar: بشتغل ___
     heTranslit: בַּשְׁתְעֵ'ל ___
@@ -80,6 +83,7 @@ items:
   reviewStatus: draft
 - id: c.btishtghil
   kind: chunk
+  importance: 2
   text:
     ar: بتشتغل؟ / بتشتغلي؟
     heTranslit: בְּתִשְׁתְעֵ'ל? / בְּתִשְׁתַעְ'לִי?
@@ -101,6 +105,7 @@ items:
   reviewStatus: draft
 - id: w.shirke
   kind: word
+  importance: 4
   text:
     ar: شركة
     heTranslit: שִׁרְכֶּה
@@ -114,6 +119,7 @@ items:
   reviewStatus: draft
 - id: w.doktor
   kind: word
+  importance: 3
   text:
     ar: دكتور / دكتورة
     heTranslit: דֹּכְּתוֹר / דֹּכְּתוֹרַה
@@ -142,6 +148,7 @@ items:
   reviewStatus: draft
 - id: c.kull_yom
   kind: chunk
+  importance: 2
   text:
     ar: كلّ يوم
     heTranslit: כֻּלּ יוֹם
@@ -155,6 +162,7 @@ items:
   reviewStatus: draft
 - id: f.bahki_X
   kind: frame
+  importance: 3
   text:
     ar: بحكي ___
     heTranslit: בַּחְכִּי ___
@@ -175,6 +183,7 @@ items:
   reviewStatus: draft
 - id: c.btahki
   kind: chunk
+  importance: 3
   text:
     ar: بتحكي؟
     heTranslit: בְּתִחְכִּי?
@@ -192,6 +201,7 @@ items:
   reviewStatus: draft
 - id: w.arabi
   kind: word
+  importance: 4
   text:
     ar: عربيّ
     heTranslit: עַרַבִּי
@@ -206,6 +216,7 @@ items:
   reviewStatus: draft
 - id: w.ibri
   kind: word
+  importance: 4
   text:
     ar: عبريّ
     heTranslit: עִבְּרִי
@@ -219,6 +230,7 @@ items:
   reviewStatus: draft
 - id: w.inglizi
   kind: word
+  importance: 4
   text:
     ar: إنجليزيّ
     heTranslit: אִנְגְּלִיזִי
@@ -236,6 +248,7 @@ items:
   reviewStatus: draft
 - id: f.ba3ref_X
   kind: frame
+  importance: 2
   text:
     ar: بعرف ___
     heTranslit: בַּעְרֵף ___
@@ -256,6 +269,7 @@ items:
   reviewStatus: draft
 - id: c.ma_ba3ref
   kind: chunk
+  importance: 3
   text:
     ar: ما بعرف
     heTranslit: מַא בַּעְרֵף
@@ -272,6 +286,7 @@ items:
   reviewStatus: draft
 - id: c.bil3ab
   kind: chunk
+  importance: 3
   text:
     ar: بلعب
     heTranslit: בִּלְעַב
@@ -285,6 +300,7 @@ items:
   reviewStatus: draft
 - id: c.batbukh
   kind: chunk
+  importance: 3
   text:
     ar: بطبخ
     heTranslit: בַּטְבֻּח'
@@ -298,6 +314,7 @@ items:
   reviewStatus: draft
 - id: c.bisbah
   kind: chunk
+  importance: 3
   text:
     ar: بسبح
     heTranslit: בִּסְבַּח
@@ -311,6 +328,7 @@ items:
   reviewStatus: draft
 - id: c.bisma3
   kind: chunk
+  importance: 3
   text:
     ar: بسمع
     heTranslit: בִּסְמַע
@@ -324,6 +342,7 @@ items:
   reviewStatus: draft
 - id: c.badrus
   kind: chunk
+  importance: 3
   text:
     ar: بدرس
     heTranslit: בַּדְרֻס
@@ -337,6 +356,7 @@ items:
   reviewStatus: draft
 - id: w.riyaada
   kind: word
+  importance: 4
   text:
     ar: رياضة
     heTranslit: רִיַאצַ'ה
@@ -354,6 +374,7 @@ items:
   reviewStatus: draft
 - id: w.aghani
   kind: word
+  importance: 4
   text:
     ar: أغاني
     heTranslit: אַע'ַאנִי
@@ -367,6 +388,7 @@ items:
   reviewStatus: draft
 - id: g.present_b
   kind: grammar
+  importance: 5
   text:
     ar: بكتب · بتكتب · بتكتبي · بيكتب · منكتب
     heTranslit: בַּכְּתֻבּ · בְּתִכְּתֻבּ · בְּתִכְּתְבִי · בִּיכְּתֻבּ · מְנִכְּתֻבּ
@@ -386,6 +408,7 @@ items:
   reviewStatus: draft
 - id: w.huwwe
   kind: word
+  importance: 4
   text:
     ar: هو
     heTranslit: הֻוֶּה
@@ -403,6 +426,7 @@ items:
   reviewStatus: draft
 - id: w.hiyye
   kind: word
+  importance: 2
   text:
     ar: هي
     heTranslit: הִיֶּה
@@ -420,6 +444,7 @@ items:
   reviewStatus: draft
 - id: w.ihna
   kind: word
+  importance: 4
   text:
     ar: إحنا
     heTranslit: אִחְנַא
@@ -436,6 +461,7 @@ items:
   reviewStatus: draft
 - id: c.byishtghil
   kind: chunk
+  importance: 3
   text:
     ar: بيشتغل
     heTranslit: בִּישְׁתְעֵ'ל
@@ -449,6 +475,7 @@ items:
   reviewStatus: draft
 - id: c.mnishtghil
   kind: chunk
+  importance: 3
   text:
     ar: منشتغل
     heTranslit: מְנִשְׁתְעֵ'ל
@@ -462,6 +489,7 @@ items:
   reviewStatus: draft
 - id: c.am
   kind: chunk
+  importance: 3
   text:
     ar: عم
     heTranslit: עַם
@@ -482,6 +510,7 @@ items:
   reviewStatus: draft
 - id: w.kompyuter
   kind: word
+  importance: 3
   text:
     ar: كمبيوتر
     heTranslit: כּוֹמְפְּיוּטֶר
@@ -498,6 +527,7 @@ items:
   reviewStatus: draft
 - id: w.barnamaj
   kind: word
+  importance: 5
   text:
     ar: برنامج
     heTranslit: בַּרְנַאמַג'
@@ -515,6 +545,7 @@ items:
   reviewStatus: draft
 - id: w.zabun
   kind: word
+  importance: 5
   text:
     ar: زبون
     heTranslit: זַבּוּן
@@ -528,6 +559,7 @@ items:
   reviewStatus: draft
 - id: c.sawa
   kind: chunk
+  importance: 3
   text:
     ar: سوا
     heTranslit: סַוַא
@@ -541,6 +573,7 @@ items:
   reviewStatus: draft
 - id: w.imeel
   kind: word
+  importance: 5
   text:
     ar: إيميل
     heTranslit: אִימֵיל

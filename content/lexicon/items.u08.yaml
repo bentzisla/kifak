@@ -2,6 +2,7 @@ items:
 # TODO(native): إيش — hear-also for Jerusalem/south/Bedouin: confirm region note.
 - id: w.shu
   kind: word
+  importance: 1
   text:
     ar: شو
     heTranslit: שוּ
@@ -22,6 +23,7 @@ items:
   reviewStatus: draft
 - id: f.shu_X
   kind: frame
+  importance: 1
   text:
     ar: شو ___؟
     heTranslit: שוּ ___?
@@ -34,6 +36,7 @@ items:
   reviewStatus: draft
 - id: c.shu_hada
   kind: chunk
+  importance: 3
   text:
     ar: شو هاد؟ / شو هاي؟
     heTranslit: שוּ הַאד? / שוּ הַאי?
@@ -48,6 +51,7 @@ items:
   reviewStatus: draft
 - id: w.meen
   kind: word
+  importance: 2
   text:
     ar: مين
     heTranslit: מִין
@@ -64,6 +68,7 @@ items:
   reviewStatus: draft
 - id: c.meen_hada
   kind: chunk
+  importance: 3
   text:
     ar: مين هاد؟ / مين هاي؟
     heTranslit: מִין הַאד? / מִין הַאי?
@@ -79,6 +84,7 @@ items:
 # TODO(native): شو بتعمل؟ — "what are you doing (now)" vs also "what do you do (work)"? Pronunciation btiʕmal as transliterated בְתִעְמַל (spec §11 q1).
 - id: c.shu_bta3mal
   kind: chunk
+  importance: 2
   text:
     ar: شو بتعمل؟ / شو بتعملي؟
     heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
@@ -103,6 +109,7 @@ items:
   reviewStatus: draft
 - id: c.shu_elakhbar
   kind: chunk
+  importance: 2
   text:
     ar: شو الأخبار؟
     heTranslit: שוּ אִלְאַח'ְבַּאר?
@@ -117,6 +124,7 @@ items:
   reviewStatus: draft
 - id: w.leesh
   kind: word
+  importance: 3
   text:
     ar: ليش
     heTranslit: לֵיש
@@ -133,6 +141,7 @@ items:
   reviewStatus: draft
 - id: f.leesh_X
   kind: frame
+  importance: 2
   text:
     ar: ليش ___؟
     heTranslit: לֵיש ___?
@@ -145,6 +154,7 @@ items:
   reviewStatus: draft
 - id: c.leesh_la
   kind: chunk
+  importance: 3
   text:
     ar: ليش لأ؟
     heTranslit: לֵיש לַאא?
@@ -159,6 +169,7 @@ items:
 # TODO(native): لأنّو — la-ʔannu vs liʔannu, spelling لأنو/لأنّو/لانو (spec §11 q4).
 - id: c.laannu
   kind: chunk
+  importance: 2
   text:
     ar: لأنّو
     heTranslit: לַאַנּוּ
@@ -180,6 +191,7 @@ items:
   reviewStatus: draft
 - id: w.hek
   kind: word
+  importance: 3
   text:
     ar: هيك
     heTranslit: הֵיכּ
@@ -197,6 +209,7 @@ items:
 # TODO(native): شو في ما في؟ — confirm very common spoken Palestinian greeting between friends, understood everywhere (spec §11 q3).
 - id: c.shu_fi_ma_fi
   kind: chunk
+  importance: 3
   text:
     ar: شو في ما في؟
     heTranslit: שוּ פִי מַא פִי?
@@ -212,6 +225,7 @@ items:
 # TODO(native): إيمتى — spelling إيمتى / إمتى / أيمتى, pronunciation ʔēmta vs ʔimta (spec §11 q2).
 - id: w.emta
   kind: word
+  importance: 2
   text:
     ar: إيمتى
     heTranslit: אֵימְתַא
@@ -229,6 +243,7 @@ items:
 # TODO(native): هلّق — pronounced hallaʔ (ق=ء, as chosen, spelled هلّق) vs hallaq.
 - id: w.hallaq
   kind: word
+  importance: 1
   text:
     ar: هلّق
     heTranslit: הַלַּא
@@ -245,6 +260,7 @@ items:
   reviewStatus: draft
 - id: w.keef
   kind: word
+  importance: 2
   text:
     ar: كيف
     heTranslit: כִּיף
@@ -258,6 +274,7 @@ items:
   reviewStatus: draft
 - id: c.maa_meen
   kind: chunk
+  importance: 3
   text:
     ar: مع مين؟
     heTranslit: מַע מִין?
@@ -271,6 +288,7 @@ items:
   reviewStatus: draft
 - id: w.yaani
   kind: word
+  importance: 3
   text:
     ar: يعني
     heTranslit: יַעְנִי
@@ -285,6 +303,7 @@ items:
   reviewStatus: draft
 - id: g.question_order
   kind: grammar
+  importance: 5
   text:
     ar: شو بتعمل؟ · ليش لأ؟
     heTranslit: שוּ בְתִעְמַל? · לֵיש לַאא?
@@ -297,6 +316,7 @@ items:
   reviewStatus: draft
 - id: c.shu_yaani
   kind: chunk
+  importance: 3
   text:
     ar: شو يعني ___؟
     heTranslit: שוּ יַעְנִי ___?
@@ -314,6 +334,7 @@ items:
 # TODO(native): ما فهمت — same form for male/female speaker about themselves; frozen past, no ما…ش (spec §11 q5).
 - id: c.ma_fhimt
   kind: chunk
+  importance: 2
   text:
     ar: ما فهمت
     heTranslit: מַא פְהִמְת
@@ -331,6 +352,7 @@ items:
 # TODO(native): كيف بتقول/بتقولي ___ بالعربي؟ — btʔūl natural, or شو بتقول / كيف بقولو (spec §11 q6).
 - id: c.keef_btool
   kind: chunk
+  importance: 3
   text:
     ar: كيف بتقول ___ بالعربي؟ / كيف بتقولي ___ بالعربي؟
     heTranslit: כִּיף בְּתְאוּל ___ בִּלְעַרַבִּי? / כִּיף בְּתְאוּלִי ___ בִּלְעַרַבִּי?

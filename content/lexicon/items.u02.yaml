@@ -1,6 +1,7 @@
 items:
 - id: w.ismi
   kind: word
+  importance: 2
   text:
     ar: اسمي
     heTranslit: אִסְמִי
@@ -30,6 +31,7 @@ items:
   reviewStatus: draft
 - id: f.ana_ismi_X
   kind: frame
+  importance: 2
   text:
     ar: أنا اسمي ___
     heTranslit: אַנַא אִסְמִי ___
@@ -43,6 +45,7 @@ items:
 # TODO(native): MSA contrast "ما اسمُك؟" appears only in msaContrast; confirm colloquial شو اسمك is the default opener.
 - id: c.shu_ismak
   kind: chunk
+  importance: 1
   text:
     ar: شو اسمَك؟ / شو اسمِك؟
     heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
@@ -79,6 +82,7 @@ items:
   reviewStatus: draft
 - id: w.min
   kind: word
+  importance: 1
   text:
     ar: من
     heTranslit: מִן
@@ -105,6 +109,7 @@ items:
 # TODO(native): منين إنت؟ — kept as hearAlso only; is it also common among Israeli-Palestinians?
 - id: c.min_ween_inta
   kind: chunk
+  importance: 2
   text:
     ar: من وين إنتَ؟ / من وين إنتِ؟
     heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
@@ -144,6 +149,7 @@ items:
   reviewStatus: draft
 - id: f.ana_min_X
   kind: frame
+  importance: 1
   text:
     ar: أنا من ___
     heTranslit: אַנַא מִן ___
@@ -157,6 +163,7 @@ items:
 # TODO(native): final -a of حيفا / عكّا / يافا: short (ḥēfa, ʕakka, yāfa) in speech - keep long marker ַא in translit?
 - id: w.haifa
   kind: word
+  importance: 1
   text:
     ar: حيفا
     heTranslit: חֵיפַא
@@ -182,6 +189,7 @@ items:
   reviewStatus: draft
 - id: w.akka
   kind: word
+  importance: 1
   text:
     ar: عكّا
     heTranslit: עַכַּא
@@ -208,6 +216,7 @@ items:
 # TODO(native): Keep ال in الناصرة when it fills the أنا من ___ slot (current), or drop it?
 - id: w.nasra
   kind: word
+  importance: 1
   text:
     ar: الناصرة
     heTranslit: אִנַּאצְרַה
@@ -233,6 +242,7 @@ items:
   reviewStatus: draft
 - id: w.uds
   kind: word
+  importance: 3
   text:
     ar: القدس
     heTranslit: אִלְאֻדְס
@@ -259,6 +269,7 @@ items:
 # TODO(native): تل أبيب spoken tel ʔabīb (as transliterated)? and يافا yāfa vs yāfo.
 - id: w.tel_abib
   kind: word
+  importance: 2
   text:
     ar: تل أبيب
     heTranslit: תֵּל אַבִּיב
@@ -284,6 +295,7 @@ items:
   reviewStatus: draft
 - id: w.yafa
   kind: word
+  importance: 3
   text:
     ar: يافا
     heTranslit: יַאפַא
@@ -310,6 +322,7 @@ items:
 # TODO(native): תشرّفنا / فرصة سعيدة: is فرصة سعيدة natural colloquially or too MSA-translated (kept in hearAlso only)?
 - id: c.tsharrafna
   kind: chunk
+  importance: 2
   text:
     ar: تشرّفنا
     heTranslit: תְשַׁרַּפְנַא
@@ -344,6 +357,7 @@ items:
 # TODO(native): الشرف إلنا — natural reply to تشرّفنا (vs الله يحييك / وأنا كمان)? Spoken form iš-šaraf ilna as transliterated?
 - id: c.elsharaf_ilna
   kind: chunk
+  importance: 3
   text:
     ar: الشرف إلنا
     heTranslit: אִשַּׁרַף אִלְנַא
@@ -370,6 +384,7 @@ items:
   reviewStatus: draft
 - id: w.kaman
   kind: word
+  importance: 1
   text:
     ar: كمان
     heTranslit: כַּמַאן
@@ -399,6 +414,7 @@ items:
   reviewStatus: draft
 - id: w.talib
   kind: word
+  importance: 3
   text:
     ar: طالب / طالبة
     heTranslit: טַאלִב / טַאלִבֶה
@@ -431,6 +447,7 @@ items:
   reviewStatus: draft
 - id: w.muallim
   kind: word
+  importance: 3
   text:
     ar: معلّم / معلّمة
     heTranslit: מְעַלֵּם / מְעַלֵּמֶה
@@ -464,6 +481,7 @@ items:
 # TODO(native): feminine ممرّضة written with final -a (after emphatic ض, per 04 §2); confirm. Also elided spoken forms (mmarrḍa / ṭālbe)? ممرّض — ض pronounced ḍ (צ') in mmarrḍ? Common alternative أخ/أخت in hospital?
 - id: w.mumarrid
   kind: word
+  importance: 3
   text:
     ar: ممرّض / ممرّضة
     heTranslit: מְמַרֵּצ' / מְמַרֵּצ'ַה
@@ -496,6 +514,7 @@ items:
   reviewStatus: draft
 - id: w.muhandis
   kind: word
+  importance: 3
   text:
     ar: مهندس / مهندسة
     heTranslit: מְהַנְדֶס / מְהַנְדְסֶה
@@ -529,6 +548,7 @@ items:
 # TODO(native): مبرمج — spoken mbarmež / mbarmže or mubarmiž? Is it the common word (vs مطوّر)?
 - id: w.mubarmij
   kind: word
+  importance: 3
   text:
     ar: مبرمج / مبرمجة
     heTranslit: מְבַרְמֶג' / מְבַרְמְג'ֶה
@@ -562,6 +582,7 @@ items:
 # TODO(native): هو appears only here (not a lexicon item); transliteration huwwe → הֻוֶּה unverified.
 - id: g.no_copula
   kind: grammar
+  importance: 3
   text:
     ar: أنا طالب · هو معلّم
     heTranslit: אַנַא טַאלִב · הֻוֶּה מְעַלֵּם

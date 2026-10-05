@@ -3,6 +3,7 @@
 items:
   - id: w.hada
     kind: word
+    importance: 1
     text:
       ar: هاد
       heTranslit: הַאד
@@ -19,6 +20,7 @@ items:
     reviewStatus: draft
   - id: w.hay
     kind: word
+    importance: 1
     text:
       ar: هاي
       heTranslit: הַאי
@@ -35,6 +37,7 @@ items:
     reviewStatus: draft
   - id: f.hada_X
     kind: frame
+    importance: 1
     text:
       ar: هاد ___ / هاي ___
       heTranslit: הַאד ___ / הַאי ___
@@ -47,6 +50,7 @@ items:
     reviewStatus: draft
   - id: w.axuuy
     kind: word
+    importance: 3
     text:
       ar: أخوي
       heTranslit: אַח'וּי
@@ -64,6 +68,7 @@ items:
     reviewStatus: draft
   - id: w.ukhti
     kind: word
+    importance: 3
     text:
       ar: أختي
       heTranslit: אֻח'ְתִי
@@ -77,6 +82,7 @@ items:
     reviewStatus: draft
   - id: w.abuuy
     kind: word
+    importance: 4
     text:
       ar: أبوي
       heTranslit: אַבוּי
@@ -98,6 +104,7 @@ items:
     reviewStatus: draft
   - id: w.immi
     kind: word
+    importance: 4
     text:
       ar: إمّي
       heTranslit: אִמִּי
@@ -119,6 +126,7 @@ items:
     reviewStatus: draft
   - id: f.shu_ism_X
     kind: frame
+    importance: 2
     text:
       ar: شو اسم ___؟
       heTranslit: שוּ אִסְם ___?
@@ -131,6 +139,7 @@ items:
     reviewStatus: draft
   - id: w.ismu
     kind: word
+    importance: 3
     text:
       ar: اسمو
       heTranslit: אִסְמוֹ
@@ -144,6 +153,7 @@ items:
     reviewStatus: draft
   - id: w.isma
     kind: word
+    importance: 2
     text:
       ar: اسمها
       heTranslit: אִסְמְהַא
@@ -157,6 +167,7 @@ items:
     reviewStatus: draft
   - id: w.walad
     kind: word
+    importance: 3
     text:
       ar: ولد
       heTranslit: וַלַד
@@ -171,6 +182,7 @@ items:
     reviewStatus: draft
   - id: w.bint
     kind: word
+    importance: 4
     text:
       ar: بنت
       heTranslit: בִּנְת
@@ -185,6 +197,7 @@ items:
     reviewStatus: draft
   - id: w.eele
     kind: word
+    importance: 4
     text:
       ar: عيلة
       heTranslit: עֵילֶה
@@ -201,6 +214,7 @@ items:
     reviewStatus: draft
   - id: w.wlad
     kind: word
+    importance: 3
     text:
       ar: ولاد
       heTranslit: וְלַאד
@@ -217,6 +231,7 @@ items:
     reviewStatus: draft
   - id: c.endak_wlad
     kind: chunk
+    importance: 2
     text:
       ar: عندَك ولاد؟ / عندِك ولاد؟
       heTranslit: עִנְדַכּ וְלַאד? / עִנְדִכּ וְלַאד?
@@ -240,6 +255,7 @@ items:
     reviewStatus: draft
   - id: w.ibni
     kind: word
+    importance: 3
     text:
       ar: ابني
       heTranslit: אִבְּנִי
@@ -253,6 +269,7 @@ items:
     reviewStatus: draft
   - id: w.jiddi
     kind: word
+    importance: 4
     text:
       ar: جدّي
       heTranslit: ג'ִדִּי
@@ -271,6 +288,7 @@ items:
     reviewStatus: draft
   - id: w.sitti
     kind: word
+    importance: 4
     text:
       ar: ستّي
       heTranslit: סִתִּי
@@ -289,6 +307,7 @@ items:
     reviewStatus: draft
   - id: c.mashallah
     kind: chunk
+    importance: 3
     text:
       ar: ما شاء الله
       heTranslit: מַאשַאלְלַה
@@ -303,6 +322,7 @@ items:
     reviewStatus: draft
   - id: g.poss_suffix
     kind: grammar
+    importance: 5
     text:
       ar: ـي · ـك / ـكِ · ـو · ـها
       heTranslit: ـִי · ـַכּ / ـִכּ · ـוֹ · ـְהַא
@@ -315,6 +335,7 @@ items:
     reviewStatus: draft
   - id: w.axuuk
     kind: word
+    importance: 4
     text:
       ar: أخوك / أخوكِ
       heTranslit: אַח'וּכּ / אַח'וּכִּי
@@ -335,6 +356,7 @@ items:
     reviewStatus: draft
   - id: w.axuuh
     kind: word
+    importance: 4
     text:
       ar: أخوه
       heTranslit: אַח'וּה
@@ -348,6 +370,7 @@ items:
     reviewStatus: draft
   - id: w.axuuha
     kind: word
+    importance: 4
     text:
       ar: أخوها
       heTranslit: אַח'וּהַא
@@ -361,6 +384,7 @@ items:
     reviewStatus: draft
   - id: w.mitjawwiz
     kind: word
+    importance: 4
     text:
       ar: متجوّز / متجوّزة
       heTranslit: מִתְג'ַוֵּז / מִתְג'ַוְּזֶה
@@ -382,6 +406,7 @@ items:
     reviewStatus: draft
   - id: w.kbeer
     kind: word
+    importance: 3
     text:
       ar: كبير / كبيرة
       heTranslit: כְּבִיר / כְּבִירֶה
@@ -404,6 +429,7 @@ items:
     reviewStatus: draft
   - id: w.zghir
     kind: word
+    importance: 4
     text:
       ar: زغير / زغيرة
       heTranslit: זְע'ִיר / זְע'ִירֶה

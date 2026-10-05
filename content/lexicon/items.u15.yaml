@@ -1,6 +1,7 @@
 items:
 - id: c.alo
   kind: chunk
+  importance: 2
   text:
     ar: ألو؟
     heTranslit: אַלוֹ?
@@ -24,6 +25,7 @@ items:
   reviewStatus: draft
 - id: c.meen_ma3i
   kind: chunk
+  importance: 2
   text:
     ar: مين معي؟
     heTranslit: מִין מַעִי?
@@ -37,6 +39,7 @@ items:
   reviewStatus: draft
 - id: f.ma3i_X
   kind: frame
+  importance: 1
   text:
     ar: معي ___
     heTranslit: מַעִי ___
@@ -50,6 +53,7 @@ items:
   reviewStatus: draft
 - id: w.khatt
   kind: word
+  importance: 5
   text:
     ar: خطّ
     heTranslit: חַ'טּ
@@ -63,6 +67,7 @@ items:
   reviewStatus: draft
 - id: c.3ala_khatt
   kind: chunk
+  importance: 3
   text:
     ar: على الخطّ
     heTranslit: עַלַא אִלְחַ'טּ
@@ -76,6 +81,7 @@ items:
   reviewStatus: draft
 - id: c.lahza
   kind: chunk
+  importance: 3
   text:
     ar: لحظة
     heTranslit: לַחְטַ'ה
@@ -93,6 +99,7 @@ items:
   reviewStatus: draft
 - id: w.numra
   kind: word
+  importance: 4
   text:
     ar: نمرة
     heTranslit: נֻמְרַה
@@ -113,6 +120,7 @@ items:
   reviewStatus: draft
 - id: c.shu_numratak
   kind: chunk
+  importance: 3
   text:
     ar: شو نمرتك؟ / شو نمرتكِ؟
     heTranslit: שוּ נֻמְרִתַכּ? / שוּ נֻמְרִתִכּ?
@@ -133,6 +141,7 @@ items:
   reviewStatus: draft
 - id: c.bahkiik_baadeen
   kind: chunk
+  importance: 2
   text:
     ar: بحكيك بعدين. / بحكيكِ بعدين.
     heTranslit: בַּחְכִּיכּ בַּעְדֵין. / בַּחְכִּיכִּ בַּעְדֵין.
@@ -156,6 +165,7 @@ items:
   reviewStatus: draft
 - id: f.bahkiik_X
   kind: frame
+  importance: 3
   text:
     ar: بحكيك ___ / بحكيكِ ___
     heTranslit: בַּחְכִּיכּ ___ / בַּחְכִּיכִּ ___
@@ -176,6 +186,7 @@ items:
   reviewStatus: draft
 - id: c.btisma3ni
   kind: chunk
+  importance: 2
   text:
     ar: بتسمعني؟ / بتسمعيني؟
     heTranslit: בְּתִסְמַעְנִי? / בְּתִסְמַעִינִי?
@@ -200,6 +211,7 @@ items:
   reviewStatus: draft
 - id: w.mashghool
   kind: word
+  importance: 4
   text:
     ar: مشغول / مشغولة
     heTranslit: מַשְׁע'וּל / מַשְׁע'וּלֶה
@@ -221,6 +233,7 @@ items:
   reviewStatus: draft
 - id: c.khatt_mashghool
   kind: chunk
+  importance: 3
   text:
     ar: الخطّ مشغول
     heTranslit: אִלְחַ'טּ מַשְׁע'וּל
@@ -234,6 +247,7 @@ items:
   reviewStatus: draft
 - id: c.ma_fi_shabake
   kind: chunk
+  importance: 3
   text:
     ar: ما في شبكة
     heTranslit: מַא פִי שַׁבַּכֶּה
@@ -247,6 +261,7 @@ items:
   reviewStatus: draft
 - id: c.ib3atli
   kind: chunk
+  importance: 2
   text:
     ar: ابعتلي / ابعتيلي
     heTranslit: אִבְּעַתְלִי / אִבְּעַתִילִי
@@ -275,6 +290,7 @@ items:
   reviewStatus: draft
 - id: f.ib3atli_X
   kind: frame
+  importance: 2
   text:
     ar: ابعتلي ___ / ابعتيلي ___
     heTranslit: אִבְּעַתְלִי ___ / אִבְּעַתִילִי ___
@@ -295,6 +311,7 @@ items:
   reviewStatus: draft
 - id: w.watsab
   kind: word
+  importance: 5
   text:
     ar: واتساب
     heTranslit: וַאתְסַאפּ
@@ -315,6 +332,7 @@ items:
   reviewStatus: draft
 - id: w.sura
   kind: word
+  importance: 3
   text:
     ar: صورة
     heTranslit: צוּרַה
@@ -328,6 +346,7 @@ items:
   reviewStatus: draft
 - id: c.rinn_3alayy
   kind: chunk
+  importance: 3
   text:
     ar: رنّ عليّ / رنّي عليّ
     heTranslit: רִנּ עַלַיּ / רִנִּי עַלַיּ
@@ -356,6 +375,7 @@ items:
   reviewStatus: draft
 - id: c.rudd
   kind: chunk
+  importance: 4
   text:
     ar: ردّ على التلفون / ردّي على التلفون
     heTranslit: רֻדּ עַלַא אִתִּלִפוֹן / רֻדִּי עַלַא אִתִּלִפוֹן
@@ -377,6 +397,7 @@ items:
   reviewStatus: draft
 - id: w.sawt
   kind: word
+  importance: 5
   text:
     ar: صوت
     heTranslit: צַוְתּ
@@ -391,6 +412,7 @@ items:
   reviewStatus: draft
 - id: c.ma_bisma3ak
   kind: chunk
+  importance: 3
   text:
     ar: ما بسمعك / ما بسمعكِ
     heTranslit: מַא בִּסְמַעַכּ / מַא בִּסְמַעִכּ
@@ -415,6 +437,7 @@ items:
   reviewStatus: draft
 - id: c.ma_btisma3ni
   kind: chunk
+  importance: 4
   text:
     ar: ما بتسمعني / ما بتسمعيني
     heTranslit: מַא בְּתִסְמַעְנִי / מַא בְּתִסְמַעִינִי
@@ -436,6 +459,7 @@ items:
   reviewStatus: draft
 - id: c.ihki_shway_shway
   kind: chunk
+  importance: 4
   text:
     ar: احكي شوي شوي
     heTranslit: אִחְכִּי שְוַיּ שְוַיּ
@@ -454,6 +478,7 @@ items:
   reviewStatus: draft
 - id: w.dawsha
   kind: word
+  importance: 4
   text:
     ar: دوشة
     heTranslit: דּוֹשַה
@@ -474,6 +499,7 @@ items:
   reviewStatus: draft
 - id: w.3unwaan
   kind: word
+  importance: 5
   text:
     ar: عنوان
     heTranslit: עֻנְוַאן
@@ -487,6 +513,7 @@ items:
   reviewStatus: draft
 - id: c.bib3at
   kind: chunk
+  importance: 3
   text:
     ar: ببعت
     heTranslit: בִּבְּעַת
@@ -500,6 +527,7 @@ items:
   reviewStatus: draft
 - id: g.phone_formula
   kind: grammar
+  importance: 5
   text:
     ar: بحكيك/بحكيكِ · بتسمعني/بتسمعيني · ابعتلي/ابعتيلي · بسمعك/بسمعكِ · ما بسمعك/ما بسمعكِ · رنّ عليّ/رنّي عليّ · ردّ/ردّي · شوف/شوفي
     heTranslit: בַּחְכִּיכּ/בַּחְכִּיכִּ · בְּתִסְמַעְנִי/בְּתִסְמַעִינִי · אִבְּעַתְלִי/אִבְּעַתִילִי · בִּסְמַעַכּ/בִּסְמַעִכּ · מַא בִּסְמַעַכּ/מַא בִּסְמַעִכּ · רִנּ עַלַיּ/רִנִּי עַלַיּ · רֻדּ/רֻדִּי · שוּף/שוּפִי
@@ -512,6 +540,7 @@ items:
   reviewStatus: draft
 - id: g.arabizi
   kind: grammar
+  importance: 5
   text:
     ar: 3=ع · 7=ح · 2=ء · ba3den=بعدين · mar7aba=مرحبا · 2ahwe=قهوة · b7kiik=بحكيك
     heTranslit: ע · ח · א · בַּעְדֵין · מַרְחַבַּא · אַהְוֶה · בַּחְכִּיכּ
@@ -524,6 +553,7 @@ items:
   reviewStatus: draft
 - id: f.ib3atli_3ala_X
   kind: frame
+  importance: 3
   text:
     ar: ابعتلي على ___ / ابعتيلي على ___
     heTranslit: אִבְּעַתְלִי עַלַא ___ / אִבְּעַתִילִי עַלַא ___
@@ -544,6 +574,7 @@ items:
   reviewStatus: draft
 - id: c.shoof
   kind: chunk
+  importance: 4
   text:
     ar: شوف / شوفي
     heTranslit: שוּף / שוּפִי
@@ -568,6 +599,7 @@ items:
   reviewStatus: draft
 - id: c.mish_hallaq
   kind: chunk
+  importance: 4
   text:
     ar: مش هلّق
     heTranslit: מִש הַלַּא

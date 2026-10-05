@@ -1,6 +1,7 @@
 items:
 - id: f.aateeni_X
   kind: frame
+  importance: 2
   text:
     ar: أعطيني ___
     heTranslit: אַעְטִינִי ___
@@ -16,6 +17,7 @@ items:
   reviewStatus: draft
 - id: c.aateeni
   kind: chunk
+  importance: 2
   text:
     ar: أعطيني
     heTranslit: אַעְטִינִי
@@ -33,6 +35,7 @@ items:
   reviewStatus: draft
 - id: w.keelo
   kind: word
+  importance: 3
   text:
     ar: كيلو
     heTranslit: כִּילוֹ
@@ -49,6 +52,7 @@ items:
   reviewStatus: draft
 - id: c.nuss_keelo
   kind: chunk
+  importance: 2
   text:
     ar: نص كيلو
     heTranslit: נֻצּ כִּילוֹ
@@ -65,6 +69,7 @@ items:
   reviewStatus: draft
 - id: w.dukkan
   kind: word
+  importance: 4
   text:
     ar: دكّان
     heTranslit: דֻכַּאן
@@ -89,6 +94,7 @@ items:
   reviewStatus: draft
 - id: w.bandora
   kind: word
+  importance: 3
   text:
     ar: بندورة
     heTranslit: בַּנְדוֹרַה
@@ -109,6 +115,7 @@ items:
   reviewStatus: draft
 - id: w.khiyar
   kind: word
+  importance: 3
   text:
     ar: خيار
     heTranslit: חִ'יַאר
@@ -122,6 +129,7 @@ items:
   reviewStatus: draft
 - id: f.keelo_X
   kind: frame
+  importance: 2
   text:
     ar: كيلو ___
     heTranslit: כִּילוֹ ___
@@ -134,6 +142,7 @@ items:
   reviewStatus: draft
 - id: w.habbe
   kind: word
+  importance: 4
   text:
     ar: حبّة
     heTranslit: חַבֵּה
@@ -147,6 +156,7 @@ items:
   reviewStatus: draft
 - id: w.kees
   kind: word
+  importance: 4
   text:
     ar: كيس
     heTranslit: כִּיס
@@ -160,6 +170,7 @@ items:
   reviewStatus: draft
 - id: w.batata
   kind: word
+  importance: 5
   text:
     ar: بطاطا
     heTranslit: בַּטַאטַא
@@ -180,6 +191,7 @@ items:
   reviewStatus: draft
 - id: w.lemoon
   kind: word
+  importance: 4
   text:
     ar: ليمون
     heTranslit: לֵימוּן
@@ -193,6 +205,7 @@ items:
   reviewStatus: draft
 - id: w.zeitun
   kind: word
+  importance: 5
   text:
     ar: زيتون
     heTranslit: זֵיתוּן
@@ -206,6 +219,7 @@ items:
   reviewStatus: draft
 - id: c.addesh_elkeelo
   kind: chunk
+  importance: 3
   text:
     ar: قدّيش الكيلو؟
     heTranslit: אַדֵּיש אִלְכִּילוֹ?
@@ -222,6 +236,7 @@ items:
   reviewStatus: draft
 - id: w.arkhas
   kind: word
+  importance: 4
   text:
     ar: أرخص
     heTranslit: אַרְחַ'צ
@@ -235,6 +250,7 @@ items:
   reviewStatus: draft
 - id: c.fi_arkhas
   kind: chunk
+  importance: 2
   text:
     ar: في أرخص؟
     heTranslit: פִי אַרְחַ'צ?
@@ -251,6 +267,7 @@ items:
   reviewStatus: draft
 - id: c.bikaffi
   kind: chunk
+  importance: 2
   text:
     ar: بكفّي
     heTranslit: בִּכַּפִּי
@@ -271,6 +288,7 @@ items:
   reviewStatus: draft
 - id: c.yalla
   kind: chunk
+  importance: 2
   text:
     ar: يلّا
     heTranslit: יַלַּא
@@ -287,6 +305,7 @@ items:
   reviewStatus: draft
 - id: w.tuffah
   kind: word
+  importance: 4
   text:
     ar: تفاح
     heTranslit: תֻפַּאח
@@ -300,6 +319,7 @@ items:
   reviewStatus: draft
 - id: w.moz
   kind: word
+  importance: 5
   text:
     ar: موز
     heTranslit: מוֹז
@@ -313,6 +333,7 @@ items:
   reviewStatus: draft
 - id: w.jazar
   kind: word
+  importance: 5
   text:
     ar: جزر
     heTranslit: ג'ַזַר
@@ -326,6 +347,7 @@ items:
   reviewStatus: draft
 - id: g.imperative
   kind: grammar
+  importance: 5
   text:
     ar: أعطيني · تعال · استنّى
     heTranslit: אַעְטִינִי · תַעַאל · אִסְתַנַּא
@@ -338,6 +360,7 @@ items:
   reviewStatus: draft
 - id: c.ta3al
   kind: chunk
+  importance: 2
   text:
     ar: تعال / تعالي
     heTranslit: תַעַאל / תַעַאלִי
@@ -365,6 +388,7 @@ items:
   reviewStatus: draft
 - id: c.istanna
   kind: chunk
+  importance: 2
   text:
     ar: استنّى / استنّي
     heTranslit: אִסְתַנַּא / אִסְתַנִּי
@@ -392,6 +416,7 @@ items:
   reviewStatus: draft
 - id: w.tani
   kind: word
+  importance: 5
   text:
     ar: ثاني
     heTranslit: תַאנִי
@@ -409,6 +434,7 @@ items:
   reviewStatus: draft
 - id: w.labane
   kind: word
+  importance: 4
   text:
     ar: لبنة
     heTranslit: לַבַּנֶה
@@ -422,6 +448,7 @@ items:
   reviewStatus: draft
 - id: w.filfil
   kind: word
+  importance: 5
   text:
     ar: فلفل
     heTranslit: פִלְפִל
@@ -435,6 +462,7 @@ items:
   reviewStatus: draft
 - id: w.mishmish
   kind: word
+  importance: 5
   text:
     ar: مشمش
     heTranslit: מִשְמִש
@@ -448,6 +476,7 @@ items:
   reviewStatus: draft
 - id: w.khalas
   kind: word
+  importance: 5
   text:
     ar: خلص
     heTranslit: חַ'לַצ
@@ -464,6 +493,7 @@ items:
   reviewStatus: draft
 - id: w.battikh
   kind: word
+  importance: 5
   text:
     ar: بطّيخ
     heTranslit: בַּטִּיח'
