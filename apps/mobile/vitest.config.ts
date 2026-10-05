@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 
 const src = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
-/** Unit tests for the PURE data-layer modules only (no React Native, no expo). */
+/** Unit tests for the PURE modules only (data layer, account logic): no React Native, no expo. */
 export default defineConfig({
   resolve: {
     alias: [
@@ -14,6 +14,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/data/**/*.test.ts'],
+    include: ['src/data/**/*.test.ts', 'src/features/account/**/*.test.ts'],
   },
 });
