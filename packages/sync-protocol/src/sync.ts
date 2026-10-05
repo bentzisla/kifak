@@ -3,11 +3,25 @@ import { SyncEvent } from "./events";
 import { MAX_PUSH_EVENTS } from "./limits";
 import { EventId, IsoTimestamp, LocalDay, NonNegInt, StepId } from "./primitives";
 
+/**
+ * Display-only numbers the client computes from its own data (the server cannot derive them: they need the lexicon
+ * and the FSRS cards). The Worker stores them as given for the friends view; nothing is decided from them.
+ */
+export const ClientStats = z.object({
+  learnedItems: z.int().min(0).max(100_000),
+  strengthenedWeek: z.int().min(0).max(100_000),
+  /** The furthest completed path step, or null when there is none yet. */
+  currentStepId: StepId.nullable(),
+});
+export type ClientStats = z.infer<typeof ClientStats>;
+
 const requestHead = {
   deviceId: z.string().min(1).max(64),
   schemaVersion: z.int().min(1),
   /** The `cursor` of the previous response; null on the first pull of a device. */
   cursor: z.string().max(64).nullable(),
+  /** Optional and additive: an older client simply omits it and the server keeps the stored values. */
+  clientStats: ClientStats.optional(),
 };
 
 /** POST /v1/sync body. */
@@ -31,7 +45,11 @@ export type SyncRequestEnvelope = z.infer<typeof SyncRequestEnvelope>;
 export const UserStats = z.object({
   totalXp: NonNegInt,
   weekXp: NonNegInt,
-  /** Monday of the current week, as a local day. */
+  /**
+   * Sunday that starts the week of `lastActiveDay` (Israeli weeks start on Sunday), or of the current week in
+   * Asia/Jerusalem for a learner with no activity. `weekXp` counts the days from this Sunday on, so a reader that
+   * sees a `weekStart` before the current week's Sunday must show this week as 0.
+   */
   weekStart: LocalDay,
   streakCurrent: NonNegInt,
   streakLongest: NonNegInt,

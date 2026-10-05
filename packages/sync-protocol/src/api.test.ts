@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ApiError,
   AuthResponse,
+  ClientStats,
   GoogleAuthRequest,
   MAX_PULL_EVENTS,
   MAX_PUSH_EVENTS,
@@ -49,6 +50,24 @@ describe("SyncRequest", () => {
   it("rejects an invalid event inside push", () => {
     expect(ok(SyncRequest, { ...req, push: [{ ...session, xp: 51 }] })).toBe(false);
     expect(ok(SyncRequest, { ...req, cursor: undefined })).toBe(false);
+  });
+
+  it("takes optional clientStats and rejects out-of-range ones", () => {
+    const cs = { learnedItems: 14, strengthenedWeek: 6, currentStepId: "lesson:u01.l2" };
+    expect(ok(SyncRequest, req)).toBe(true); // an older client omits it
+    expect(SyncRequest.parse({ ...req, clientStats: cs }).clientStats).toEqual(cs);
+    expect(SyncRequestEnvelope.parse({ ...req, clientStats: cs }).clientStats).toEqual(cs);
+    expect(ok(ClientStats, { ...cs, currentStepId: null })).toBe(true);
+    for (const bad of [
+      { ...cs, learnedItems: -1 },
+      { ...cs, learnedItems: 1.5 },
+      { ...cs, strengthenedWeek: 100_001 },
+      { ...cs, currentStepId: "unit-1" },
+      { learnedItems: 1, strengthenedWeek: 1 },
+    ]) {
+      expect(ok(ClientStats, bad)).toBe(false);
+      expect(ok(SyncRequest, { ...req, clientStats: bad })).toBe(false);
+    }
   });
 
   it("envelope accepts a bad event so the server can reject it individually", () => {

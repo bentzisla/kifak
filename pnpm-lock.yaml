@@ -132,6 +132,9 @@ importers:
 
   backend/api:
     dependencies:
+      '@app/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@app/sync-protocol':
         specifier: workspace:*
         version: link:../../packages/sync-protocol

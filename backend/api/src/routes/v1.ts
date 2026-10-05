@@ -7,6 +7,7 @@ import { apiError } from "../http";
 import { createRateLimiter } from "../lib/rateLimit";
 import { authRoutes } from "./auth";
 import { meRoutes } from "./me";
+import { syncRoutes } from "./sync";
 
 /**
  * Everything under /v1. Mount new routers above the catch-all at the bottom. The auth gate runs first and
@@ -32,6 +33,7 @@ export function createV1(deps: AppDeps) {
 
   v1.route("/auth", authRoutes(deps));
   v1.route("/me", meRoutes());
+  v1.route("/sync", syncRoutes(deps));
 
   v1.all("*", (c) => apiError(c, 404, "not_found", "No such endpoint."));
   return v1;

@@ -13,6 +13,7 @@
     "db:migrate:remote": "wrangler d1 migrations apply arabic --remote"
   },
   "dependencies": {
+    "@app/core": "workspace:*",
     "@app/sync-protocol": "workspace:*",
     "drizzle-orm": "^0.45.3",
     "hono": "^4.13.0",

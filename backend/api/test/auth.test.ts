@@ -3,7 +3,7 @@ import { env } from "cloudflare:workers";
 import { decodeJwt, jwtVerify, SignJWT } from "jose";
 import { beforeEach, describe, expect, it } from "vitest";
 import { sha256Hex } from "../src/lib/crypto";
-import { CLIENT_ID, clock, client, countRows, DAY_MS, googleToken, makeApp, OTHER_CLIENT_ID, T0, testEnv, unique, uuidv7 } from "./helpers";
+import { CLIENT_ID, clock, client, countRows, DAY_MS, googleToken, makeApp, OTHER_CLIENT_ID, sessionEvent, T0, testEnv, unique } from "./helpers";
 
 beforeEach(() => {
   clock.ms = T0;
@@ -389,7 +389,7 @@ describe("access tokens and the auth gate", () => {
     const c = client(app);
     const publicRoutes = new Set(["GET /v1/health", "POST /v1/auth/google", "POST /v1/auth/refresh"]);
     const routes = app.routes.filter((r) => r.path.startsWith("/v1/") && r.method !== "ALL");
-    expect(routes.map((r) => `${r.method} ${r.path}`)).toEqual(expect.arrayContaining(["POST /v1/auth/logout", "GET /v1/me", "PATCH /v1/me", "DELETE /v1/me"]));
+    expect(routes.map((r) => `${r.method} ${r.path}`)).toEqual(expect.arrayContaining(["POST /v1/auth/logout", "GET /v1/me", "PATCH /v1/me", "DELETE /v1/me", "POST /v1/sync"]));
     for (const r of routes) {
       const key = `${r.method} ${r.path}`;
       if (publicRoutes.has(key)) continue;
@@ -463,15 +463,8 @@ describe("GET/PATCH/DELETE /v1/me", () => {
     const phone = await c.signIn();
     const web = await c.signInAgain(phone);
     const bystander = await c.signIn();
-    // Rows that sync (a later change) will create, inserted directly: the cascade has to clear them all.
-    const insertEvent = (userId: string) =>
-      env.DB.prepare("INSERT INTO events (id, user_id, type, created_at, local_day, xp, payload) VALUES (?, ?, 'session', '2026-10-14T10:00:00.000Z', '2026-10-14', 10, '{}')").bind(uuidv7(), userId);
-    await env.DB.batch([
-      insertEvent(phone.user.id),
-      insertEvent(phone.user.id),
-      insertEvent(bystander.user.id),
-      env.DB.prepare("INSERT INTO user_stats (user_id, updated_at) VALUES (?, '2026-10-14T09:00:00.000Z')").bind(phone.user.id),
-    ]);
+    await c.syncOk(phone.bearer, { push: [sessionEvent({ localDay: "2026-10-13" }), sessionEvent({ localDay: "2026-10-14" })] });
+    await c.syncOk(bystander.bearer, { push: [sessionEvent()] });
     await env.DB.prepare("INSERT INTO account_prefs (user_id, json, updated_at) VALUES (?, '{}', 'x')").bind(phone.user.id).run();
     for (const table of ["users", "events", "auth_sessions", "user_stats", "account_prefs"] as const) {
       expect(await countRows(table, phone.user.id), table).toBeGreaterThan(0);
