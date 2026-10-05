@@ -1,0 +1,284 @@
+/*
+ * Test helper (not a test file): the behaviour every `ProgressRepo` must have for the event log, run against both
+ * implementations: SQLite (`db/eventStore.test.ts`, on node:sqlite) and localStorage (`repo.web.test.ts`).
+ * That is how "localStorage parity" is checked instead of assumed.
+ */
+import type { BaselineEvent, SessionEvent, SyncEvent } from '@app/core';
+import { SyncEvent as SyncEventSchema } from '@app/sync-protocol';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import type { ProgressRepo } from './types';
+
+export type EventLogRepo = Pick<
+  ProgressRepo,
+  | 'transaction'
+  | 'appendEvent'
+  | 'listEvents'
+  | 'markSynced'
+  | 'countEvents'
+  | 'getCompletedSteps'
+  | 'upsertCompletedStep'
+  | 'getSyncState'
+  | 'setSyncState'
+>;
+
+export const idN = (n: number): string => `0199c3a0-0000-7000-8000-${String(n).padStart(12, '0')}`;
+
+export function session(n: number, createdAt: string, extra: Partial<SessionEvent> = {}): SessionEvent {
+  return {
+    id: idN(n),
+    type: 'session',
+    createdAt,
+    sessionKind: 'lesson',
+    stepId: 'lesson:u01.l1',
+    completedStep: true,
+    localDay: '2026-10-05',
+    xp: 15,
+    accuracy: 1,
+    reviews: [{ itemId: 'w.salam', grade: 'good', at: createdAt }],
+    newItems: ['w.salam'],
+    ...extra,
+  };
+}
+
+export function baseline(n: number, createdAt: string): BaselineEvent {
+  return {
+    id: idN(n),
+    type: 'baseline',
+    createdAt,
+    cards: {},
+    completedSteps: ['lesson:u01.l1'],
+    xpByDay: { '2026-10-01': 10 },
+  };
+}
+
+/** `make` returns a repo over an EMPTY store each time it is called. */
+export function defineEventLogContract(name: string, make: () => Promise<EventLogRepo> | EventLogRepo): void {
+  describe(`${name}: events`, () => {
+    let repo: EventLogRepo;
+    beforeEach(async () => {
+      repo = await make();
+    });
+
+    it('stores events and returns them exactly as appended, in (createdAt, id) order, and they are valid sync events', async () => {
+      const b = baseline(1, '2026-10-05T07:00:00.000Z');
+      const s1 = session(2, '2026-10-05T08:00:00.000Z');
+      const s2 = session(3, '2026-10-05T08:00:00.000Z', { stepId: 'lesson:u01.l2' }); // same instant: the id breaks the tie
+      await repo.appendEvent(s2);
+      await repo.appendEvent(b);
+      await repo.appendEvent(s1);
+
+      const stored = await repo.listEvents();
+
+      expect(stored).toEqual([b, s1, s2]);
+      expect(await repo.countEvents()).toBe(3);
+      for (const e of stored) expect(SyncEventSchema.safeParse(e).success).toBe(true);
+    });
+
+    it('ignores an event whose id is already stored, even with different content (set union by id)', async () => {
+      const first = session(1, '2026-10-05T08:00:00.000Z');
+      await repo.appendEvent(first);
+      await repo.appendEvent({ ...first, xp: 1 });
+      await repo.appendEvent(first);
+
+      expect(await repo.listEvents()).toEqual([first]);
+      expect(await repo.countEvents()).toBe(1);
+    });
+
+    it('is empty at first', async () => {
+      expect(await repo.listEvents()).toEqual([]);
+      expect(await repo.countEvents()).toBe(0);
+    });
+
+    it('filters by sync state, type and limit, and combines them', async () => {
+      const events: SyncEvent[] = [
+        baseline(1, '2026-10-05T07:00:00.000Z'),
+        session(2, '2026-10-05T08:00:00.000Z'),
+        session(3, '2026-10-05T09:00:00.000Z'),
+        session(4, '2026-10-05T10:00:00.000Z'),
+      ];
+      for (const e of events) await repo.appendEvent(e);
+      await repo.markSynced([idN(1), idN(3)]);
+
+      expect((await repo.listEvents({ unsyncedOnly: true })).map((e) => e.id)).toEqual([idN(2), idN(4)]);
+      expect((await repo.listEvents({ types: ['baseline'] })).map((e) => e.id)).toEqual([idN(1)]);
+      expect((await repo.listEvents({ types: ['session', 'prefs'] })).map((e) => e.id)).toEqual([idN(2), idN(3), idN(4)]);
+      expect(await repo.listEvents({ types: [] })).toEqual([]);
+      expect((await repo.listEvents({ limit: 2 })).map((e) => e.id)).toEqual([idN(1), idN(2)]); // the oldest first
+      expect((await repo.listEvents({ unsyncedOnly: true, types: ['session'], limit: 1 })).map((e) => e.id)).toEqual([idN(2)]);
+      expect(await repo.listEvents({ limit: 0 })).toEqual([]);
+    });
+
+    it('markSynced ignores unknown ids, is idempotent and handles more ids than one statement takes', async () => {
+      await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+      await repo.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+      const manyUnknown = Array.from({ length: 1_200 }, (_, i) => idN(1_000 + i));
+
+      await repo.markSynced([...manyUnknown, idN(2)]);
+      await repo.markSynced([idN(2)]);
+      await repo.markSynced([]);
+
+      expect((await repo.listEvents({ unsyncedOnly: true })).map((e) => e.id)).toEqual([idN(1)]);
+      expect(await repo.countEvents()).toBe(2);
+    });
+  });
+
+  describe(`${name}: completed steps`, () => {
+    let repo: EventLogRepo;
+    beforeEach(async () => {
+      repo = await make();
+    });
+
+    it('is empty at first', async () => {
+      expect((await repo.getCompletedSteps()).size).toBe(0);
+    });
+
+    it('keeps the earliest completedAt and the highest accuracy', async () => {
+      await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T09:00:00.000Z', 0.6);
+      await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 0.5); // earlier, worse
+      await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-06T08:00:00.000Z', 0.9); // later, better
+      await repo.upsertCompletedStep('checkpoint:u01', '2026-10-07T08:00:00.000Z', 0);
+
+      expect([...(await repo.getCompletedSteps())]).toEqual([
+        ['checkpoint:u01', { completedAt: '2026-10-07T08:00:00.000Z', bestAccuracy: 0 }],
+        ['lesson:u01.l1', { completedAt: '2026-10-05T08:00:00.000Z', bestAccuracy: 0.9 }],
+      ]);
+    });
+
+    it('compares times as times, whatever their spelling, and stores them in one format', async () => {
+      await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T10:00:00+02:00', 0.5); // = 08:00:00.000Z
+      await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T09:00:00Z', 0.5);
+
+      expect((await repo.getCompletedSteps()).get('lesson:u01.l1')?.completedAt).toBe('2026-10-05T08:00:00.000Z');
+    });
+
+    it('clamps accuracy to 0..1 and rejects a timestamp that is not one', async () => {
+      await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 7);
+      await repo.upsertCompletedStep('lesson:u01.l2', '2026-10-05T08:00:00.000Z', Number.NaN);
+
+      expect((await repo.getCompletedSteps()).get('lesson:u01.l1')?.bestAccuracy).toBe(1);
+      expect((await repo.getCompletedSteps()).get('lesson:u01.l2')?.bestAccuracy).toBe(0);
+      await expect(Promise.resolve().then(() => repo.upsertCompletedStep('lesson:u01.l3', 'yesterday', 1))).rejects.toThrow(RangeError);
+      expect((await repo.getCompletedSteps()).has('lesson:u01.l3')).toBe(false);
+    });
+  });
+
+  describe(`${name}: sync state`, () => {
+    let repo: EventLogRepo;
+    beforeEach(async () => {
+      repo = await make();
+    });
+
+    it('creates the device id on first use and never changes it', async () => {
+      const first = await repo.getSyncState();
+
+      expect(first.deviceId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+      expect(first).toEqual({ deviceId: first.deviceId, cursor: null, lastSyncAt: null });
+      expect(await repo.getSyncState()).toEqual(first);
+      await repo.setSyncState({ cursor: 'c1' });
+      expect((await repo.getSyncState()).deviceId).toBe(first.deviceId);
+    });
+
+    it('updates only the fields given, and null clears one', async () => {
+      await repo.setSyncState({ cursor: 'c1', lastSyncAt: '2026-10-05T08:00:00.000Z' });
+      await repo.setSyncState({ cursor: 'c2' });
+      expect(await repo.getSyncState()).toMatchObject({ cursor: 'c2', lastSyncAt: '2026-10-05T08:00:00.000Z' });
+
+      await repo.setSyncState({ lastSyncAt: null });
+      expect(await repo.getSyncState()).toMatchObject({ cursor: 'c2', lastSyncAt: null });
+
+      await repo.setSyncState({});
+      expect(await repo.getSyncState()).toMatchObject({ cursor: 'c2', lastSyncAt: null });
+    });
+
+    it('creates the device id by itself when setSyncState is the first call', async () => {
+      await repo.setSyncState({ cursor: 'c1' });
+      const state = await repo.getSyncState();
+      expect(state.cursor).toBe('c1');
+      expect(state.deviceId.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe(`${name}: transaction`, () => {
+    let repo: EventLogRepo;
+    beforeEach(async () => {
+      repo = await make();
+    });
+
+    it('commits every write and returns the value of fn', async () => {
+      const out = await repo.transaction(async () => {
+        await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+        await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 1);
+        return 'done';
+      });
+
+      expect(out).toBe('done');
+      expect(await repo.countEvents()).toBe(1);
+      expect((await repo.getCompletedSteps()).size).toBe(1);
+    });
+
+    it('lets fn read what it wrote before the commit', async () => {
+      await repo.transaction(async () => {
+        await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+        expect(await repo.countEvents()).toBe(1);
+        await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 1);
+        expect((await repo.getCompletedSteps()).size).toBe(1);
+      });
+    });
+
+    it('undoes every write when fn throws, rethrows, and keeps what was there before', async () => {
+      await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+      await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 0.5);
+
+      await expect(
+        repo.transaction(async () => {
+          await repo.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+          await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T07:00:00.000Z', 1);
+          await repo.upsertCompletedStep('lesson:u01.l2', '2026-10-05T09:00:00.000Z', 1);
+          throw new Error('boom');
+        }),
+      ).rejects.toThrow('boom');
+
+      expect((await repo.listEvents()).map((e) => e.id)).toEqual([idN(1)]);
+      expect([...(await repo.getCompletedSteps())]).toEqual([['lesson:u01.l1', { completedAt: '2026-10-05T08:00:00.000Z', bestAccuracy: 0.5 }]]);
+    });
+
+    it('also undoes the writes when fn throws synchronously', async () => {
+      await expect(
+        repo.transaction(() => {
+          void repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+          throw new Error('sync boom');
+        }),
+      ).rejects.toThrow('sync boom');
+      expect(await repo.countEvents()).toBe(0);
+    });
+
+    it('never overlaps two transactions, and a failed one does not block the next', async () => {
+      const log: string[] = [];
+      let release!: () => void;
+      const gate = new Promise<void>((resolve) => (release = resolve));
+
+      const first = repo.transaction(async () => {
+        log.push('first:start');
+        await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+        await gate;
+        log.push('first:end');
+        throw new Error('first fails');
+      });
+      const second = repo.transaction(async () => {
+        log.push('second:start');
+        await repo.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+        log.push('second:end');
+        return 2;
+      });
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      expect(log).toEqual(['first:start']); // the second one waits
+      release();
+
+      await expect(first).rejects.toThrow('first fails');
+      expect(await second).toBe(2);
+      expect(log).toEqual(['first:start', 'first:end', 'second:start', 'second:end']);
+      expect((await repo.listEvents()).map((e) => e.id)).toEqual([idN(2)]);
+    });
+  });
+}

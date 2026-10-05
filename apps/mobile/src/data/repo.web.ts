@@ -1,6 +1,18 @@
-import { emptyStreak, type CardJson, type StreakState, type XpLogEntry } from '@app/core';
+import { emptyStreak, type CardJson, type StepId, type StreakState, type SyncEvent, type XpLogEntry } from '@app/core';
 
-import { defaultPath, defaultPrefs, type LessonProgress, type ProgressRepo, type StoredPath, type UserPrefs } from './types';
+import { createTransactionRunner } from './db/transaction';
+import { newId } from './ids';
+import { canonicalIso, clamp01 } from './normalize';
+import {
+  defaultPath,
+  defaultPrefs,
+  type CompletedStep,
+  type LessonProgress,
+  type ProgressRepo,
+  type StoredPath,
+  type SyncState,
+  type UserPrefs,
+} from './types';
 
 export * from './types';
 
@@ -8,23 +20,31 @@ export * from './types';
 const PREFIX = 'arabic.';
 const memory = new Map<string, string>();
 
+/** Writes of the open `transaction()`, applied together when it commits and dropped when it fails. */
+let pending: Map<string, string> | null = null;
+
 function read<T>(key: string, fallback: T): T {
   try {
-    const raw = globalThis.localStorage?.getItem(PREFIX + key) ?? memory.get(key) ?? null;
+    const raw = pending?.get(key) ?? globalThis.localStorage?.getItem(PREFIX + key) ?? memory.get(key) ?? null;
     return raw === null ? fallback : (JSON.parse(raw) as T);
   } catch {
     return fallback;
   }
 }
 
-function write(key: string, value: unknown): void {
-  const raw = JSON.stringify(value);
+function store(key: string, raw: string): void {
   try {
     if (!globalThis.localStorage) throw new Error('no storage');
     globalThis.localStorage.setItem(PREFIX + key, raw);
   } catch {
     memory.set(key, raw);
   }
+}
+
+function write(key: string, value: unknown): void {
+  const raw = JSON.stringify(value);
+  if (pending) pending.set(key, raw);
+  else store(key, raw);
 }
 
 function clear(): void {
@@ -38,6 +58,35 @@ function clear(): void {
   } catch {
     /* ignore */
   }
+}
+
+/** localStorage has no transactions: buffer the writes and apply them at commit. Shared, like the storage itself. */
+const runTransaction = createTransactionRunner({
+  begin() {
+    pending = new Map();
+  },
+  commit() {
+    const writes = pending;
+    pending = null;
+    for (const [key, raw] of writes ?? []) store(key, raw);
+  },
+  rollback() {
+    pending = null;
+  },
+});
+
+/** An event as stored: the web has no `events` table, so the whole log is one JSON array. */
+type StoredEvent = { event: SyncEvent; synced: boolean };
+
+const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+/** The device id is created the first time the state is read and written back at once, so it never changes. */
+function readOrCreateSyncState(): SyncState {
+  const stored = read<Partial<SyncState> | null>('sync_state', null);
+  if (stored?.deviceId) return { deviceId: stored.deviceId, cursor: stored.cursor ?? null, lastSyncAt: stored.lastSyncAt ?? null };
+  const created: SyncState = { deviceId: newId(), cursor: null, lastSyncAt: null };
+  write('sync_state', created);
+  return created;
 }
 
 export function createRepo(): ProgressRepo {
@@ -106,8 +155,59 @@ export function createRepo(): ProgressRepo {
     async getLessonProgress() {
       return Object.values(read<Record<string, LessonProgress>>('lessons', {}));
     },
+    transaction: runTransaction,
+    async appendEvent(event) {
+      const all = read<StoredEvent[]>('events', []);
+      if (all.some((e) => e.event.id === event.id)) return;
+      write('events', [...all, { event, synced: false }]);
+    },
+    async listEvents({ unsyncedOnly = false, limit, types } = {}) {
+      const wanted = types && new Set(types);
+      const matches = read<StoredEvent[]>('events', [])
+        .filter((e) => (!unsyncedOnly || !e.synced) && (!wanted || wanted.has(e.event.type)))
+        .map((e) => e.event)
+        .sort((a, b) => compareText(a.createdAt, b.createdAt) || compareText(a.id, b.id));
+      return limit === undefined ? matches : matches.slice(0, Math.max(0, Math.floor(limit)));
+    },
+    async markSynced(ids) {
+      const done = new Set(ids);
+      const all = read<StoredEvent[]>('events', []);
+      if (all.some((e) => done.has(e.event.id) && !e.synced)) {
+        write('events', all.map((e) => (done.has(e.event.id) ? { ...e, synced: true } : e)));
+      }
+    },
+    async countEvents() {
+      return read<StoredEvent[]>('events', []).length;
+    },
+    async getCompletedSteps() {
+      const all = read<Record<StepId, CompletedStep>>('completed_steps', {});
+      return new Map(Object.keys(all).sort(compareText).map((stepId) => [stepId, all[stepId]!]));
+    },
+    async upsertCompletedStep(stepId, completedAt, accuracy) {
+      const all = read<Record<StepId, CompletedStep>>('completed_steps', {});
+      const at = canonicalIso(completedAt);
+      const best = clamp01(accuracy);
+      const prev = Object.hasOwn(all, stepId) ? all[stepId] : undefined;
+      all[stepId] = prev
+        ? { completedAt: prev.completedAt <= at ? prev.completedAt : at, bestAccuracy: Math.max(prev.bestAccuracy, best) }
+        : { completedAt: at, bestAccuracy: best };
+      write('completed_steps', all);
+    },
+    async getSyncState() {
+      return readOrCreateSyncState();
+    },
+    async setSyncState(partial) {
+      const state = readOrCreateSyncState();
+      write('sync_state', {
+        ...state,
+        ...(partial.cursor !== undefined ? { cursor: partial.cursor } : {}),
+        ...(partial.lastSyncAt !== undefined ? { lastSyncAt: partial.lastSyncAt } : {}),
+      });
+    },
     async resetAll() {
+      const deviceId = read<Partial<SyncState> | null>('sync_state', null)?.deviceId;
       clear();
+      if (deviceId) write('sync_state', { deviceId, cursor: null, lastSyncAt: null } satisfies SyncState);
     },
   };
 }

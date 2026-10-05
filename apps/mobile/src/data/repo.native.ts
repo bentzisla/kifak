@@ -4,7 +4,10 @@ import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { backupDatabaseSync, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 
+import { createEventStore } from './db/eventStore';
 import { backupDatabaseName, hasUserData, LATEST_VERSION, migrate, readVersion, type SqlExec, type SqlParam } from './db/migrations';
+import { createTransactionRunner } from './db/transaction';
+import { newId } from './ids';
 import { defaultPath, defaultPrefs, type ProgressRepo, type UserPrefs } from './types';
 
 export * from './types';
@@ -13,8 +16,12 @@ export * from './types';
  * SQLite repo (docs/02-architecture.md §4). The schema is versioned with `PRAGMA user_version` and managed by
  * the ordered migrations in `./db/migrations` (pure, tested against node:sqlite); `migrateDatabase` below runs
  * them when the database is opened. To change the schema, append a migration there (no drizzle-kit). The
- * Drizzle table definitions below are the query-side mirror of the latest schema and must be kept in step.
- * Singleton tables (user_prefs, path, streak) hold one row with id = 1.
+ * Drizzle table definitions below are the query-side mirror of the latest schema and must be kept in step, except
+ * for the event log (`events`, `completed_steps`, `sync_state`), which is queried through `./db/eventStore`.
+ * Singleton tables (user_prefs, path, streak, sync_state) hold one row with id = 1.
+ *
+ * `item_state`, `xp_log`, `lesson_progress`, `streak` and `path` are caches that drive the UI; the source of truth
+ * for sync is the `events` table, written in the same transaction (`transaction`) as those caches.
  */
 const itemState = sqliteTable('item_state', {
   itemId: text('item_id').primaryKey(),
@@ -103,6 +110,17 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
   const sqlite = openDatabaseSync(databaseName);
   migrateDatabase(sqlite, databaseName);
   const db = drizzle(sqlite);
+  const eventStore = createEventStore(toSqlExec(sqlite), newId);
+  const runTransaction = createTransactionRunner({
+    begin: () => sqlite.execSync('BEGIN IMMEDIATE'),
+    commit: () => sqlite.execSync('COMMIT'),
+    rollback: () => sqlite.execSync('ROLLBACK'),
+  });
+  /** Runs `fn` in a transaction, or just joins the one `transaction()` already opened (SQLite cannot nest BEGIN). */
+  const atomically = (fn: () => void): void => {
+    if (sqlite.isInTransactionSync()) fn();
+    else sqlite.withTransactionSync(fn);
+  };
 
   return {
     async loadPrefs() {
@@ -201,10 +219,10 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
       return row?.n ?? 0;
     },
     async upsertCards(cards) {
-      db.transaction((tx) => {
+      atomically(() => {
         for (const { itemId, card } of cards) {
           const values = { itemId, fsrsCardJson: JSON.stringify(card), due: card.due };
-          tx.insert(itemState).values(values).onConflictDoUpdate({ target: itemState.itemId, set: values }).run();
+          db.insert(itemState).values(values).onConflictDoUpdate({ target: itemState.itemId, set: values }).run();
         }
       });
     },
@@ -228,9 +246,35 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
     async getLessonProgress() {
       return db.select().from(lessonProgress).all();
     },
+    transaction: runTransaction,
+    async appendEvent(event) {
+      eventStore.appendEvent(event);
+    },
+    async listEvents(opts) {
+      return eventStore.listEvents(opts);
+    },
+    async markSynced(ids) {
+      eventStore.markSynced(ids);
+    },
+    async countEvents() {
+      return eventStore.countEvents();
+    },
+    async getCompletedSteps() {
+      return eventStore.getCompletedSteps();
+    },
+    async upsertCompletedStep(stepId, completedAt, accuracy) {
+      eventStore.upsertCompletedStep(stepId, completedAt, accuracy);
+    },
+    async getSyncState() {
+      return eventStore.getSyncState();
+    },
+    async setSyncState(partial) {
+      eventStore.setSyncState(partial);
+    },
     async resetAll() {
-      db.transaction((tx) => {
-        for (const t of [itemState, lessonProgress, path, xpLog, streak, userPrefs]) tx.delete(t).run();
+      atomically(() => {
+        for (const t of [itemState, lessonProgress, path, xpLog, streak, userPrefs]) db.delete(t).run();
+        eventStore.clear();
       });
     },
   };

@@ -1,0 +1,92 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { defineEventLogContract, session } from './eventLogContract';
+import { createRepo } from './repo.web';
+
+/** The parts of the DOM Storage API the repo uses; keys are enumerable like in a browser (`Object.keys(localStorage)`). */
+function fakeLocalStorage(): Storage {
+  const data: Record<string, string> = {};
+  const methods = {
+    getItem: (k: string) => (Object.hasOwn(data, k) ? data[k]! : null),
+    setItem: (k: string, v: string) => void (data[k] = String(v)),
+    removeItem: (k: string) => void delete data[k],
+  };
+  return new Proxy(data, {
+    get: (target, prop: string) => (prop in methods ? methods[prop as keyof typeof methods] : target[prop]),
+    ownKeys: (target) => Reflect.ownKeys(target),
+    getOwnPropertyDescriptor: (target, prop) => Reflect.getOwnPropertyDescriptor(target, prop),
+  }) as unknown as Storage;
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+/** An empty repo on the given storage: `undefined` = no localStorage at all, so the in-memory fallback is used. */
+async function freshRepo(storage: Storage | undefined) {
+  vi.stubGlobal('localStorage', storage);
+  const repo = createRepo();
+  await repo.resetAll(); // the memory fallback outlives repos
+  return repo;
+}
+
+defineEventLogContract('web repo on localStorage', () => freshRepo(fakeLocalStorage()));
+defineEventLogContract('web repo on the memory fallback', () => freshRepo(undefined));
+
+describe('web repo: transaction covers every kind of write, not only the event log', () => {
+  it('undoes xp, streak, path, cards and lesson progress when fn throws', async () => {
+    const repo = await freshRepo(fakeLocalStorage());
+    await repo.appendXp({ amount: 5, source: 'lesson', localDay: '2026-10-04' });
+
+    await expect(
+      repo.transaction(async () => {
+        await repo.appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-05' });
+        await repo.setStreak({ current: 3, longest: 3, lastDay: '2026-10-05' });
+        await repo.setPath({ nextIndex: 4, includeSection0: true });
+        await repo.recordLessonCompletion({ lessonId: 'u01.l1', accuracy: 1, now: new Date('2026-10-05T08:00:00Z') });
+        expect(await repo.totalXp()).toBe(15); // reads see the open transaction's writes
+        throw new Error('boom');
+      }),
+    ).rejects.toThrow('boom');
+
+    expect(await repo.totalXp()).toBe(5);
+    expect(await repo.getStreak()).toEqual({ current: 0, longest: 0, lastDay: null });
+    expect(await repo.getPath()).toEqual({ nextIndex: 0, includeSection0: true });
+    expect(await repo.getLessonProgress()).toEqual([]);
+  });
+
+  it('applies all of them when fn succeeds', async () => {
+    const repo = await freshRepo(fakeLocalStorage());
+    await repo.transaction(async () => {
+      await repo.appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-05' });
+      await repo.setPath({ nextIndex: 4, includeSection0: true });
+    });
+    expect(await repo.totalXp()).toBe(10);
+    expect((await repo.getPath()).nextIndex).toBe(4);
+  });
+
+  it('writes straight through outside a transaction', async () => {
+    const storage = fakeLocalStorage();
+    const repo = await freshRepo(storage);
+    await repo.setPath({ nextIndex: 2, includeSection0: true });
+    expect(JSON.parse(storage.getItem('arabic.path')!)).toEqual({ nextIndex: 2, includeSection0: true });
+  });
+});
+
+describe('web repo: resetAll', () => {
+  it('deletes events, completed steps, cursor and progress, but keeps the device id', async () => {
+    for (const storage of [fakeLocalStorage(), undefined]) {
+      const repo = await freshRepo(storage);
+      const { deviceId } = await repo.getSyncState();
+      await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+      await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 1);
+      await repo.setSyncState({ cursor: 'c1', lastSyncAt: '2026-10-05T08:00:00.000Z' });
+      await repo.appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-05' });
+
+      await repo.resetAll();
+
+      expect(await repo.countEvents()).toBe(0);
+      expect((await repo.getCompletedSteps()).size).toBe(0);
+      expect(await repo.totalXp()).toBe(0);
+      expect(await repo.getSyncState()).toEqual({ deviceId, cursor: null, lastSyncAt: null });
+    }
+  });
+});

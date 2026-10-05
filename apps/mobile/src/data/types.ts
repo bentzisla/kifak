@@ -1,4 +1,4 @@
-import type { CardJson, LocalDay, PathState, StreakState, XpLogEntry } from '@app/core';
+import type { CardJson, LocalDay, PathState, StepId, StreakState, SyncEvent, XpLogEntry } from '@app/core';
 
 export type DailyGoalMinutes = 5 | 10 | 15 | 20 | 30 | 45 | 60;
 
@@ -51,6 +51,21 @@ export type StoredPath = PathState & { includeSection0: boolean };
 
 export type LessonProgress = { lessonId: string; bestAccuracy: number; completedAt: string };
 
+/** First completion time (ISO UTC) and best accuracy (0..1) of one path step. */
+export type CompletedStep = { completedAt: string; bestAccuracy: number };
+
+export type ListEventsOptions = {
+  /** Only events the server has not acknowledged (`markSynced`). */
+  unsyncedOnly?: boolean;
+  /** At most this many, oldest first. */
+  limit?: number;
+  /** Only these event types (`'session'`, `'baseline'`, `'prefs'`). */
+  types?: readonly string[];
+};
+
+/** Sync bookkeeping of this device. `deviceId` is created once and never changes (not even on reset). */
+export type SyncState = { deviceId: string; cursor: string | null; lastSyncAt: string | null };
+
 /** Persistence for all user data. All methods are async so native (SQLite) and web (localStorage) share one shape. */
 export interface ProgressRepo {
   loadPrefs(): Promise<UserPrefs>;
@@ -82,5 +97,30 @@ export interface ProgressRepo {
   recordLessonCompletion(input: { lessonId: string; accuracy: number; now: Date }): Promise<void>;
   getLessonProgress(): Promise<LessonProgress[]>;
 
+  /**
+   * Runs `fn` as ONE atomic unit: every repo write made inside it is committed together, or none is when `fn`
+   * throws or rejects. Transactions never overlap (a second call waits for the first), so do not call
+   * `transaction` from inside `fn`. Returns what `fn` returns.
+   */
+  transaction<T>(fn: () => Promise<T> | T): Promise<T>;
+
+  /** Appends an immutable event, unsynced. An event with an id that is already stored is ignored (set union by id). */
+  appendEvent(event: SyncEvent): Promise<void>;
+  /** Stored events ordered by (createdAt, id), the order the server and every device replay them in. */
+  listEvents(opts?: ListEventsOptions): Promise<SyncEvent[]>;
+  /** Marks events as acknowledged by the server. Unknown ids are ignored. */
+  markSynced(ids: readonly string[]): Promise<void>;
+  countEvents(): Promise<number>;
+
+  /** The path as a set of completed steps (`stepIdOf`), with first completion time and best accuracy. */
+  getCompletedSteps(): Promise<Map<StepId, CompletedStep>>;
+  /** Keeps the earliest `completedAt` and the highest accuracy, so completing a step again changes nothing. */
+  upsertCompletedStep(stepId: StepId, completedAt: string, accuracy: number): Promise<void>;
+
+  /** Creates the device id on first use. */
+  getSyncState(): Promise<SyncState>;
+  setSyncState(partial: Partial<Pick<SyncState, 'cursor' | 'lastSyncAt'>>): Promise<void>;
+
+  /** Deletes all progress, events and prefs. Only `SyncState.deviceId` survives. */
   resetAll(): Promise<void>;
 }

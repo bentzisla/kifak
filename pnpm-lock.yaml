@@ -23,6 +23,9 @@ importers:
       '@app/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@app/sync-protocol':
+        specifier: workspace:*
+        version: link:../../packages/sync-protocol
       '@expo-google-fonts/noto-naskh-arabic':
         specifier: ^0.4.5
         version: 0.4.5
