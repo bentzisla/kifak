@@ -1,5 +1,6 @@
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
 import { isReviewLessonId } from '../practice/review';
+import { isUnitTestLessonId, unitIdOfUnitTest } from './testout';
 
 export type PathStep =
   | { kind: 'lesson'; lessonId: string }
@@ -48,9 +49,10 @@ export function lessonOrdinal(lessonId: string): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
-/** Unit of a lesson id: `u05.l3` and `checkpoint.u05` → `u05`; reviews (`review.<day>`) and anything else → undefined. */
+/** Unit of a lesson id: `u05.l3`, `checkpoint.u05` and `unittest.u05` → `u05`; reviews (`review.<day>`) and anything else → undefined. */
 export function unitIdOfLessonId(lessonId: string): string | undefined {
   if (isCheckpointLessonId(lessonId)) return lessonId.slice(CHECKPOINT_LESSON_PREFIX.length);
+  if (isUnitTestLessonId(lessonId)) return unitIdOfUnitTest(lessonId);
   if (isReviewLessonId(lessonId)) return undefined;
   const m = /^(u\d+)\.l\d+$/i.exec(lessonId);
   return m ? m[1] : undefined;
