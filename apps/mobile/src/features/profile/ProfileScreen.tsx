@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, TextInput, View } from 'react-native';
 
-import { heG } from '@app/core';
+import { heG, type ChallengeMode } from '@app/core';
 import { appVersion, changelog, useAppStore, contentDownloadsEnabled, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
@@ -233,6 +233,19 @@ export function ProfileScreen() {
           />
           <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
             {`היעד מתעדכן לפי קצב הלמידה שלכם בימים האחרונים. היעד היום: ${goalXp} XP`}
+          </AppText>
+          <Divider />
+          <SegmentedRow<ChallengeMode>
+            title="רמת אתגר"
+            value={prefs.challenge}
+            onChange={(v) => void updatePrefs({ challenge: v })}
+            options={[
+              { value: 'adaptive', label: 'מותאמת', testID: 'settings-challenge-adaptive' },
+              { value: 'gentle', label: 'עדינה', testID: 'settings-challenge-gentle' },
+            ]}
+          />
+          <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
+            מותאמת מעלה את הקושי במה שקל לכם; עדינה משאירה את התרגילים כפי שנכתבו.
           </AppText>
           <Divider />
           <SwitchRow
