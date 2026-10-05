@@ -1,122 +1,122 @@
 id: u16.l1
 type: intro
 newItems:
-  - w.raas
-  - w.batn
-  - w.iid
-  - w.3een
-  - w.sinn
-  - w.ijr
-  - w.dahr
+- w.raas
+- w.batn
+- w.iid
+- w.3een
+- w.sinn
+- w.ijr
+- w.dahr
 reviewItems:
-  - w.hada
-  - w.hay
-  - g.al_article
-  - w.elduhr
+- w.hada
+- w.hay
+- g.al_article
+- w.elduhr
 exercises:
-  - kind: intro_card
-    item: w.raas
-  - kind: intro_card
-    item: w.batn
-  - kind: intro_card
-    item: w.iid
-  - kind: intro_card
-    item: w.3een
-  - kind: intro_card
-    item: w.sinn
-  - kind: intro_card
-    item: w.ijr
-  - kind: intro_card
-    item: w.dahr
-    explainHe: "גב. אותו שורש כמו {ar:الظهر} (צהריים). התנועה אחרת: {ar:ضَهْر} מול {ar:الضُّهر}."
-  - kind: tip_card
-    titleHe: ראש, יד, רגל
-    bodyHe: |-
-      {ar:راس} = ראש. שומעים אַ, בעברית אֹ.
-      {ar:إيد} = יד. {ar:عين} = עין. {ar:سنّ} = שן.
-      {ar:بطن} זכר. אומרים {ar:هاد بطن}.
-      {ar:إجر} = רגל. {ar:رجّال} = גבר.
-      {ar:ضهر} = גב. {ar:الظهر} = צהריים.
-      אותו שורש. התנועה אחרת: {ar:ضَهْر} מול {ar:الضُّهر}.
-    examples:
-      - ar: هاد راس
-        heTranslit: הַאד רַאס
-      - ar: هاي إيد
-        heTranslit: הַאי אִיד
-      - ar: هاد ضهر
-        heTranslit: הַאד צַ'הַר
-  - kind: listen_select
-    prompt: w.raas
-    options:
-      - יד
-      - ראש
-      - בטן
-      - עין
-    answer: 1
-  - kind: listen_select
-    prompt: w.ijr
-    options:
-      - רגל
-      - גבר
-      - גב
-      - שן
-    answer: 0
-    explainHe: "{ar:إجر} = רגל. {ar:رجّال} = גבר, ולא לומדים אותו כאן."
-  - kind: listen_select
-    prompt: w.batn
-    options:
-      - עין
-      - שן
-      - גב
-      - בטן
-    answer: 3
-    explainHe: בערבית {ar:بطن} זכר. אומרים {ar:هاد بطن}.
-  - kind: match_pairs
-    pairs:
-      - ar:
-          ar: راس
-          heTranslit: רַאס
-        he: ראש
-      - ar:
-          ar: بطن
-          heTranslit: בַּטֶן
-        he: בטן
-      - ar:
-          ar: إيد
-          heTranslit: אִיד
-        he: יד
-      - ar:
-          ar: عين
-          heTranslit: עֵין
-        he: עין
-      - ar:
-          ar: سنّ
-          heTranslit: סִנּ
-        he: שן
-  - kind: translate_select
-    promptHe: גב
-    options:
-      - ar: ضهر
-        heTranslit: צַ'הַר
-      - ar: راس
-        heTranslit: רַאס
-      - ar: بطن
-        heTranslit: בַּטֶן
-      - ar: إيد
-        heTranslit: אִיד
-    answer: 0
-    explainHe: "{ar:ضهر} = גב. {ar:الظهر} = צהריים. אותו שורש, תנועה אחרת."
-  - kind: tile_build
-    promptHe: זו יד
-    answer:
-      ar: هاي إيد
-      heTranslit: הַאי אִיד
-    distractors:
-      - راس
-      - بطن
-      - ضهر
-  - kind: speak
-    promptHe: אמרו בקול שזה ראש.
-    target:
-      ar: هاد راس
-      heTranslit: הַאד רַאס
+- kind: intro_card
+  item: w.raas
+- kind: intro_card
+  item: w.batn
+- kind: intro_card
+  item: w.iid
+- kind: intro_card
+  item: w.3een
+- kind: intro_card
+  item: w.sinn
+- kind: intro_card
+  item: w.ijr
+- kind: intro_card
+  item: w.dahr
+  explainHe: "גב. אותו שורש כמו {ar:الظهر} (צהריים). התנועה אחרת: {ar:ضَهْر} מול {ar:الضُّهر}."
+- kind: tip_card
+  titleHe: ראש, יד, רגל
+  bodyHe: |-
+    {ar:راس} = ראש. שומעים אַ, בעברית אֹ.
+    {ar:إيد} = יד. {ar:عين} = עין. {ar:سنّ} = שן.
+    {ar:بطن} זכר. אומרים {ar:هاد بطن}.
+    {ar:إجر} = רגל. {ar:رجّال} = גבר.
+    {ar:ضهر} = גב. {ar:الظهر} = צהריים.
+    אותו שורש. התנועה אחרת: {ar:ضَهْر} מול {ar:الضُّهر}.
+  examples:
+  - ar: هاد راس
+    heTranslit: הַאד רַאס
+  - ar: هاي إيد
+    heTranslit: הַאי אִיד
+  - ar: هاد ضهر
+    heTranslit: הַאד צַ'הַר
+- kind: listen_select
+  prompt: w.raas
+  options:
+  - יד
+  - ראש
+  - בטן
+  - עין
+  answer: 1
+- kind: listen_select
+  prompt: w.ijr
+  options:
+  - רגל
+  - גבר
+  - גב
+  - שן
+  answer: 0
+  explainHe: "{ar:إجر} = רגל. {ar:رجّال} = גבר, ולא לומדים אותו כאן."
+- kind: listen_select
+  prompt: w.batn
+  options:
+  - עין
+  - שן
+  - גב
+  - בטן
+  answer: 3
+  explainHe: בערבית {ar:بطن} זכר. אומרים {ar:هاد بطن}.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: راس
+      heTranslit: רַאס
+    he: ראש
+  - ar:
+      ar: بطن
+      heTranslit: בַּטֶן
+    he: בטן
+  - ar:
+      ar: إيد
+      heTranslit: אִיד
+    he: יד
+  - ar:
+      ar: عين
+      heTranslit: עֵין
+    he: עין
+  - ar:
+      ar: سنّ
+      heTranslit: סִנּ
+    he: שן
+- kind: translate_select
+  promptHe: גב
+  options:
+  - ar: ضهر
+    heTranslit: צַ'הַר
+  - ar: راس
+    heTranslit: רַאס
+  - ar: بطن
+    heTranslit: בַּטֶן
+  - ar: إيد
+    heTranslit: אִיד
+  answer: 0
+  explainHe: "{ar:ضهر} = גב. {ar:الظهر} = צהריים. אותו שורש, תנועה אחרת."
+- kind: tile_build
+  promptHe: זו יד
+  answer:
+    ar: هاي إيد
+    heTranslit: הַאי אִיד
+  distractors:
+  - راس
+  - بطن
+  - ضهر
+- kind: speak
+  promptHe: אמרו בקול שזה ראש.
+  target:
+    ar: هاد راس
+    heTranslit: הַאד רַאס

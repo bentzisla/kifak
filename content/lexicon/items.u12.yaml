@@ -1,587 +1,587 @@
 items:
-  - id: w.shughol
-    kind: word
-    importance: 5
-    text:
-      ar: شغل
-      heTranslit: שֻׁע'וֹל
-    he:
-      - עבודה
-      - משרה
-    pos: noun
-    hearAlso:
-      - ar: بريك
-        heTranslit: בְּרֵיכּ
-        region: הפסקה בעבודה; לא נדרש ביחידה
-    audio: []
-    introducedIn: u12.l1
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.shu_shughlak
-    kind: chunk
-    importance: 2
-    text:
-      ar: شو بتشتغل؟ / شو بتشتغلي؟
-      heTranslit: שוּ בְּתִשְׁתְעֵ'ל? / שוּ בְּתִשְׁתַעְ'לִי?
-      byGender:
-        m:
-          ar: شو بتشتغل؟
-          heTranslit: שוּ בְּתִשְׁתְעֵ'ל?
-        f:
-          ar: شو بتشتغلي؟
-          heTranslit: שוּ בְּתִשְׁתַעְ'לִי?
-    he:
-      - במה אתה עובד?
-      - במה את עובדת?
-    pos: phrase
-    msaContrast:
-      ar: ما عملك؟ / ماذا تعمل؟
-      note: ماذا בבלוק-ליסט; השאלה למקצוע היא شو بتشتغل לא شو بتعمل
-    hearAlso:
-      - ar: شو شغلك؟
-        heTranslit: שוּ שֻׁע'לַכּ?
-        region: נשמע ישיר; השאלה הרגילה היא شو بتشتغل
-      - ar: إيش شغلك؟
-        heTranslit: אֵיש שֻׁע'לַכּ?
-        region: צפון, במקום شو
-    audio: []
-    introducedIn: u12.l1
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: f.bashtghil_X
-    kind: frame
-    importance: 2
-    text:
-      ar: بشتغل ___
-      heTranslit: בַּשְׁתְעֵ'ל ___
-    he:
-      - אני {עובד|עובדת} כ־___
-      - אני {עובד|עובדת} ב־___
-    pos: phrase
-    msaContrast:
-      ar: أعمل
-      note: צורת בית הספר ל"אני עובד"
-    hearAlso:
-      - ar: بنشتغل
-        heTranslit: בִּנִשְׁתְעֵ'ל
-        region: לבנון, סוריה, וגם משולש ירושלים ודרום; אצלנו منشتغل
-      - ar: بحيفا
-        heTranslit: בְּחֵיפַא
-        region: ב־ של מקום; במשפטים נדרש في
-      - ar: بالشركة
-        heTranslit: בִּשִּׁרְכֶּה
-        region: ב־ של מקום; במשפטים נדרש في
-      - ar: بأشتغل
-        heTranslit: בְּאַשְׁתְעֵ'ל
-        region: היפר-תיקון; בדיבור האלף נופלת
-    audio: []
-    introducedIn: u12.l1
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.btishtghil
-    kind: chunk
-    importance: 2
-    text:
-      ar: بتشتغل؟ / بتشتغلي؟
-      heTranslit: בְּתִשְׁתְעֵ'ל? / בְּתִשְׁתַעְ'לִי?
-      byGender:
-        m:
-          ar: بتشتغل؟
-          heTranslit: בְּתִשְׁתְעֵ'ל?
-        f:
-          ar: بتشتغلي؟
-          heTranslit: בְּתִשְׁתַעְ'לִי?
-    he:
-      - אתה עובד?
-      - את עובדת?
-    pos: phrase
-    audio: []
-    introducedIn: u12.l1
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.shirke
-    kind: word
-    importance: 4
-    text:
-      ar: شركة
-      heTranslit: שִׁרְכֶּה
-    he:
-      - חברה (עסק)
-    pos: noun
-    audio: []
-    introducedIn: u12.l1
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.doktor
-    kind: word
-    importance: 3
-    text:
-      ar: دكتور / دكتورة
-      heTranslit: דֹּכְּתוֹר / דֹּכְּתוֹרַה
-      byGender:
-        m:
-          ar: دكتور
-          heTranslit: דֹּכְּתוֹר
-        f:
-          ar: دكتورة
-          heTranslit: דֹּכְּתוֹרַה
-    he:
-      - רופא
-      - רופאה
-    pos: noun
-    msaContrast:
-      ar: طبيب / طبيبة
-      note: طبيب שלט וחדשות; אומרים دكتور
-    hearAlso:
-      - ar: بشتغل دكتور
-        heTranslit: בַּשְׁתְעֵ'ל דֹּכְּתוֹר
-        region: נשמע גם כתשובה ל־شو بتشتغل؛ התשובה הנדרשת נשארת أنا دكتور
-    audio: []
-    introducedIn: u12.l1
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.kull_yom
-    kind: chunk
-    importance: 2
-    text:
-      ar: كلّ يوم
-      heTranslit: כֻּלּ יוֹם
-    he:
-      - כל יום
-    pos: phrase
-    audio: []
-    introducedIn: u12.l1
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: f.bahki_X
-    kind: frame
-    importance: 3
-    text:
-      ar: بحكي ___
-      heTranslit: בַּחְכִּי ___
-    he:
-      - אני {מדבר|מדברת} ___
-    pos: phrase
-    msaContrast:
-      ar: أتكلّم / أتحدّث
-      note: تكلّم בבלוק-ליסט
-    hearAlso:
-      - ar: بحكي بالعربي
-        heTranslit: בַּחְכִּי בִּלְעַרַבִּי
-        region: גם נשמע; התשובה הנדרשת بحكي عربيّ
-    audio: []
-    introducedIn: u12.l2
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.btahki
-    kind: chunk
-    importance: 3
-    text:
-      ar: بتحكي؟
-      heTranslit: בְּתִחְכִּי?
-    he:
-      - אתה מדבר?
-      - את מדברת?
-    pos: phrase
-    msaContrast:
-      ar: هل تتكلّم العربيّة؟
-      note: האם + צורה ספרותית; אצלנו בלי יידוע ובלי عربيّة
-    audio: []
-    introducedIn: u12.l2
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.arabi
-    kind: word
-    importance: 4
-    text:
-      ar: عربيّ
-      heTranslit: עַרַבִּי
-    he:
-      - ערבית (השפה)
-      - ערבי
-    pos: noun
-    audio: []
-    introducedIn: u12.l2
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.ibri
-    kind: word
-    importance: 4
-    text:
-      ar: عبريّ
-      heTranslit: עִבְּרִי
-    he:
-      - עברית
-    pos: noun
-    audio: []
-    introducedIn: u12.l2
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.inglizi
-    kind: word
-    importance: 4
-    text:
-      ar: إنجليزيّ
-      heTranslit: אִנְגְּלִיזִי
-    he:
-      - אנגלית
-    pos: noun
-    hearAlso:
-      - ar: إنكليزيّ
-        heTranslit: אִנְכְּלִיזִי
-        region: כ עם k; אצלנו إنجليزيّ, לא התשובה הנדרשת
-    audio: []
-    introducedIn: u12.l2
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: f.ba3ref_X
-    kind: frame
-    importance: 2
-    text:
-      ar: بعرف ___
-      heTranslit: בַּעְרֵף ___
-    he:
-      - אני {יודע|יודעת} ___
-    pos: phrase
-    msaContrast:
-      ar: أعرف
-      note: בלי ב נשמע ספרותי, או צורת הבקשה שאחרי بدّي
-    hearAlso:
-      - ar: بأعرف
-        heTranslit: בְּאַעְרֵף
-        region: היפר-תיקון; בדיבור האלף נופלת
-    audio: []
-    introducedIn: u12.l2
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.ma_ba3ref
-    kind: chunk
-    importance: 3
-    text:
-      ar: ما بعرف
-      heTranslit: מַא בַּעְרֵף
-    he:
-      - אני לא {יודע|יודעת}
-    pos: phrase
-    msaContrast:
-      ar: لا أعرف
-      note: لا + צורה ספרותית; בדיבור ما + ב
-    audio: []
-    introducedIn: u12.l2
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.bil3ab
-    kind: chunk
-    importance: 3
-    text:
-      ar: بلعب
-      heTranslit: בִּלְעַב
-    he:
-      - אני {משחק|משחקת}
-    pos: verb
-    audio: []
-    introducedIn: u12.l3
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.batbukh
-    kind: chunk
-    importance: 3
-    text:
-      ar: بطبخ
-      heTranslit: בַּטְבֻּח'
-    he:
-      - אני {מבשל|מבשלת}
-    pos: verb
-    audio: []
-    introducedIn: u12.l3
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.bisbah
-    kind: chunk
-    importance: 3
-    text:
-      ar: بسبح
-      heTranslit: בִּסְבַּח
-    he:
-      - אני שוחה
-    pos: verb
-    audio: []
-    introducedIn: u12.l3
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.bisma3
-    kind: chunk
-    importance: 3
-    text:
-      ar: بسمع
-      heTranslit: בִּסְמַע
-    he:
-      - אני {שומע|שומעת}
-    pos: verb
-    audio: []
-    introducedIn: u12.l3
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.badrus
-    kind: chunk
-    importance: 3
-    text:
-      ar: بدرس
-      heTranslit: בַּדְרֻס
-    he:
-      - אני {לומד|לומדת}
-    pos: verb
-    audio: []
-    introducedIn: u12.l3
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.riyaada
-    kind: word
-    importance: 4
-    text:
-      ar: رياضة
-      heTranslit: רִיַאצַ'ה
-    he:
-      - ספורט
-    pos: noun
-    hearAlso:
-      - ar: سبور
-        heTranslit: סְבּוֹר
-        region: ספורט ברחוב; התשובה הנדרשת رياضة
-    audio: []
-    introducedIn: u12.l3
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.aghani
-    kind: word
-    importance: 4
-    text:
-      ar: أغاني
-      heTranslit: אַע'ַאנִי
-    he:
-      - שירים
-    pos: noun
-    audio: []
-    introducedIn: u12.l3
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: g.present_b
-    kind: grammar
-    importance: 5
-    text:
-      ar: بكتب · بتكتب · بتكتبي · بيكتب · منكتب
-      heTranslit: בַּכְּתֻבּ · בְּתִכְּתֻבּ · בְּתִכְּתְבִי · בִּיכְּתֻבּ · מְנִכְּתֻבּ
-    he:
-      - הווה עם ב; תחיליות א־ת־י־נ
-    msaContrast:
-      ar: تكتبين / نكتب / سوف نكتب
-      note: סיומת נקבה ספרותית, או בלי ב, או سوف האסור
-    hearAlso:
-      - ar: بنكتب
-        heTranslit: בִּנִכְּתֻבּ
-        region: לבנון, סוריה, וגם משולש ירושלים ודרום; אצלנו منكتب
-    audio: []
-    introducedIn: u12.l4
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.huwwe
-    kind: word
-    importance: 4
-    text:
-      ar: هو
-      heTranslit: הֻוֶּה
-    he:
-      - הוא
-    pos: pron
-    hearAlso:
-      - ar: هوّ
-        heTranslit: הֻוֶּה
-        region: כתיב עם שדה
-    audio: []
-    introducedIn: u12.l4
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.hiyye
-    kind: word
-    importance: 2
-    text:
-      ar: هي
-      heTranslit: הִיֶּה
-    he:
-      - היא
-    pos: pron
-    hearAlso:
-      - ar: هيّ
-        heTranslit: הִיֶּה
-        region: כתיב עם שדה
-    audio: []
-    introducedIn: u12.l4
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.ihna
-    kind: word
-    importance: 4
-    text:
-      ar: إحنا
-      heTranslit: אִחְנַא
-    he:
-      - אנחנו
-    pos: pron
-    msaContrast:
-      ar: نحن
-      note: בבלוק-ליסט; בדיבור إحنا
-    audio: []
-    introducedIn: u12.l4
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.byishtghil
-    kind: chunk
-    importance: 3
-    text:
-      ar: بيشتغل
-      heTranslit: בִּישְׁתְעֵ'ל
-    he:
-      - הוא עובד
-    pos: verb
-    audio: []
-    introducedIn: u12.l4
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.mnishtghil
-    kind: chunk
-    importance: 3
-    text:
-      ar: منشتغل
-      heTranslit: מְנִשְׁתְעֵ'ל
-    he:
-      - אנחנו עובדים
-    pos: verb
-    audio: []
-    introducedIn: u12.l4
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.am
-    kind: chunk
-    importance: 2
-    text:
-      ar: عم
-      heTranslit: עַם
-    he:
-      - (עכשיו) באמצע לעשות
-    pos: particle
-    msaContrast:
-      ar: إنّني أقوم بـ
-      note: אין إنّني בדיבור
-    hearAlso:
-      - ar: عمّال بشتغل
-        heTranslit: עַמַּאל בַּשְׁתְעֵ'ל
-        region: וריאנט של عم (עכשיו באמצע)
-    audio: []
-    introducedIn: u12.l4
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.kompyuter
-    kind: word
-    importance: 3
-    text:
-      ar: كمبيوتر
-      heTranslit: כּוֹמְפְּיוּטֶר
-    he:
-      - מחשב
-    pos: noun
-    msaContrast:
-      ar: حاسوب
-      note: תרגום ספרותי; אומרים كمبيوتر
-    audio: []
-    introducedIn: u12.l5
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.barnamaj
-    kind: word
-    importance: 5
-    text:
-      ar: برنامج
-      heTranslit: בַּרְנַאמַג'
-    he:
-      - תוכנית (תוכנה)
-    pos: noun
-    hearAlso:
-      - ar: كود
-        heTranslit: כּוֹד
-        region: הייטק, במקום برنامج
-    audio: []
-    introducedIn: u12.l5
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.zabun
-    kind: word
-    importance: 5
-    text:
-      ar: زبون
-      heTranslit: זַבּוּן
-    he:
-      - לקוח
-    pos: noun
-    audio: []
-    introducedIn: u12.l5
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: c.sawa
-    kind: chunk
-    importance: 3
-    text:
-      ar: سوا
-      heTranslit: סַוַא
-    he:
-      - יחד
-    pos: adv
-    audio: []
-    introducedIn: u12.l5
-    tags:
-      - u12
-    reviewStatus: draft
-  - id: w.imeel
-    kind: word
-    importance: 5
-    text:
-      ar: إيميل
-      heTranslit: אִימֵיל
-    he:
-      - אימייל
-    pos: noun
-    audio: []
-    introducedIn: u12.l5
-    tags:
-      - u12
-    reviewStatus: draft
+- id: w.shughol
+  kind: word
+  importance: 5
+  text:
+    ar: شغل
+    heTranslit: שֻׁע'וֹל
+  he:
+  - עבודה
+  - משרה
+  pos: noun
+  hearAlso:
+  - ar: بريك
+    heTranslit: בְּרֵיכּ
+    region: הפסקה בעבודה; לא נדרש ביחידה
+  audio: []
+  introducedIn: u12.l1
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.shu_shughlak
+  kind: chunk
+  importance: 2
+  text:
+    ar: شو بتشتغل؟ / شو بتشتغلي؟
+    heTranslit: שוּ בְּתִשְׁתְעֵ'ל? / שוּ בְּתִשְׁתַעְ'לִי?
+    byGender:
+      m:
+        ar: شو بتشتغل؟
+        heTranslit: שוּ בְּתִשְׁתְעֵ'ל?
+      f:
+        ar: شو بتشتغلي؟
+        heTranslit: שוּ בְּתִשְׁתַעְ'לִי?
+  he:
+  - במה אתה עובד?
+  - במה את עובדת?
+  pos: phrase
+  msaContrast:
+    ar: ما عملك؟ / ماذا تعمل؟
+    note: ماذا בבלוק-ליסט; השאלה למקצוע היא شو بتشتغل לא شو بتعمل
+  hearAlso:
+  - ar: شو شغلك؟
+    heTranslit: שוּ שֻׁע'לַכּ?
+    region: נשמע ישיר; השאלה הרגילה היא شو بتشتغل
+  - ar: إيش شغلك؟
+    heTranslit: אֵיש שֻׁע'לַכּ?
+    region: צפון, במקום شو
+  audio: []
+  introducedIn: u12.l1
+  tags:
+  - u12
+  reviewStatus: draft
+- id: f.bashtghil_X
+  kind: frame
+  importance: 2
+  text:
+    ar: بشتغل ___
+    heTranslit: בַּשְׁתְעֵ'ל ___
+  he:
+  - אני {עובד|עובדת} כ־___
+  - אני {עובד|עובדת} ב־___
+  pos: phrase
+  msaContrast:
+    ar: أعمل
+    note: צורת בית הספר ל"אני עובד"
+  hearAlso:
+  - ar: بنشتغل
+    heTranslit: בִּנִשְׁתְעֵ'ל
+    region: לבנון, סוריה, וגם משולש ירושלים ודרום; אצלנו منشتغل
+  - ar: بحيفا
+    heTranslit: בְּחֵיפַא
+    region: ב־ של מקום; במשפטים נדרש في
+  - ar: بالشركة
+    heTranslit: בִּשִּׁרְכֶּה
+    region: ב־ של מקום; במשפטים נדרש في
+  - ar: بأشتغل
+    heTranslit: בְּאַשְׁתְעֵ'ל
+    region: היפר-תיקון; בדיבור האלף נופלת
+  audio: []
+  introducedIn: u12.l1
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.btishtghil
+  kind: chunk
+  importance: 2
+  text:
+    ar: بتشتغل؟ / بتشتغلي؟
+    heTranslit: בְּתִשְׁתְעֵ'ל? / בְּתִשְׁתַעְ'לִי?
+    byGender:
+      m:
+        ar: بتشتغل؟
+        heTranslit: בְּתִשְׁתְעֵ'ל?
+      f:
+        ar: بتشتغلي؟
+        heTranslit: בְּתִשְׁתַעְ'לִי?
+  he:
+  - אתה עובד?
+  - את עובדת?
+  pos: phrase
+  audio: []
+  introducedIn: u12.l1
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.shirke
+  kind: word
+  importance: 4
+  text:
+    ar: شركة
+    heTranslit: שִׁרְכֶּה
+  he:
+  - חברה (עסק)
+  pos: noun
+  audio: []
+  introducedIn: u12.l1
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.doktor
+  kind: word
+  importance: 3
+  text:
+    ar: دكتور / دكتورة
+    heTranslit: דֹּכְּתוֹר / דֹּכְּתוֹרַה
+    byGender:
+      m:
+        ar: دكتور
+        heTranslit: דֹּכְּתוֹר
+      f:
+        ar: دكتورة
+        heTranslit: דֹּכְּתוֹרַה
+  he:
+  - רופא
+  - רופאה
+  pos: noun
+  msaContrast:
+    ar: طبيب / طبيبة
+    note: طبيب שלט וחדשות; אומרים دكتور
+  hearAlso:
+  - ar: بشتغل دكتور
+    heTranslit: בַּשְׁתְעֵ'ל דֹּכְּתוֹר
+    region: נשמע גם כתשובה ל־شو بتشتغل؛ התשובה הנדרשת נשארת أنا دكتور
+  audio: []
+  introducedIn: u12.l1
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.kull_yom
+  kind: chunk
+  importance: 2
+  text:
+    ar: كلّ يوم
+    heTranslit: כֻּלּ יוֹם
+  he:
+  - כל יום
+  pos: phrase
+  audio: []
+  introducedIn: u12.l1
+  tags:
+  - u12
+  reviewStatus: draft
+- id: f.bahki_X
+  kind: frame
+  importance: 3
+  text:
+    ar: بحكي ___
+    heTranslit: בַּחְכִּי ___
+  he:
+  - אני {מדבר|מדברת} ___
+  pos: phrase
+  msaContrast:
+    ar: أتكلّم / أتحدّث
+    note: تكلّم בבלוק-ליסט
+  hearAlso:
+  - ar: بحكي بالعربي
+    heTranslit: בַּחְכִּי בִּלְעַרַבִּי
+    region: גם נשמע; התשובה הנדרשת بحكي عربيّ
+  audio: []
+  introducedIn: u12.l2
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.btahki
+  kind: chunk
+  importance: 3
+  text:
+    ar: بتحكي؟
+    heTranslit: בְּתִחְכִּי?
+  he:
+  - אתה מדבר?
+  - את מדברת?
+  pos: phrase
+  msaContrast:
+    ar: هل تتكلّم العربيّة؟
+    note: האם + צורה ספרותית; אצלנו בלי יידוע ובלי عربيّة
+  audio: []
+  introducedIn: u12.l2
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.arabi
+  kind: word
+  importance: 4
+  text:
+    ar: عربيّ
+    heTranslit: עַרַבִּי
+  he:
+  - ערבית (השפה)
+  - ערבי
+  pos: noun
+  audio: []
+  introducedIn: u12.l2
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.ibri
+  kind: word
+  importance: 4
+  text:
+    ar: عبريّ
+    heTranslit: עִבְּרִי
+  he:
+  - עברית
+  pos: noun
+  audio: []
+  introducedIn: u12.l2
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.inglizi
+  kind: word
+  importance: 4
+  text:
+    ar: إنجليزيّ
+    heTranslit: אִנְגְּלִיזִי
+  he:
+  - אנגלית
+  pos: noun
+  hearAlso:
+  - ar: إنكليزيّ
+    heTranslit: אִנְכְּלִיזִי
+    region: כ עם k; אצלנו إنجليزيّ, לא התשובה הנדרשת
+  audio: []
+  introducedIn: u12.l2
+  tags:
+  - u12
+  reviewStatus: draft
+- id: f.ba3ref_X
+  kind: frame
+  importance: 2
+  text:
+    ar: بعرف ___
+    heTranslit: בַּעְרֵף ___
+  he:
+  - אני {יודע|יודעת} ___
+  pos: phrase
+  msaContrast:
+    ar: أعرف
+    note: בלי ב נשמע ספרותי, או צורת הבקשה שאחרי بدّي
+  hearAlso:
+  - ar: بأعرف
+    heTranslit: בְּאַעְרֵף
+    region: היפר-תיקון; בדיבור האלף נופלת
+  audio: []
+  introducedIn: u12.l2
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.ma_ba3ref
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما بعرف
+    heTranslit: מַא בַּעְרֵף
+  he:
+  - אני לא {יודע|יודעת}
+  pos: phrase
+  msaContrast:
+    ar: لا أعرف
+    note: لا + צורה ספרותית; בדיבור ما + ב
+  audio: []
+  introducedIn: u12.l2
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.bil3ab
+  kind: chunk
+  importance: 3
+  text:
+    ar: بلعب
+    heTranslit: בִּלְעַב
+  he:
+  - אני {משחק|משחקת}
+  pos: verb
+  audio: []
+  introducedIn: u12.l3
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.batbukh
+  kind: chunk
+  importance: 3
+  text:
+    ar: بطبخ
+    heTranslit: בַּטְבֻּח'
+  he:
+  - אני {מבשל|מבשלת}
+  pos: verb
+  audio: []
+  introducedIn: u12.l3
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.bisbah
+  kind: chunk
+  importance: 3
+  text:
+    ar: بسبح
+    heTranslit: בִּסְבַּח
+  he:
+  - אני שוחה
+  pos: verb
+  audio: []
+  introducedIn: u12.l3
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.bisma3
+  kind: chunk
+  importance: 3
+  text:
+    ar: بسمع
+    heTranslit: בִּסְמַע
+  he:
+  - אני {שומע|שומעת}
+  pos: verb
+  audio: []
+  introducedIn: u12.l3
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.badrus
+  kind: chunk
+  importance: 3
+  text:
+    ar: بدرس
+    heTranslit: בַּדְרֻס
+  he:
+  - אני {לומד|לומדת}
+  pos: verb
+  audio: []
+  introducedIn: u12.l3
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.riyaada
+  kind: word
+  importance: 4
+  text:
+    ar: رياضة
+    heTranslit: רִיַאצַ'ה
+  he:
+  - ספורט
+  pos: noun
+  hearAlso:
+  - ar: سبور
+    heTranslit: סְבּוֹר
+    region: ספורט ברחוב; התשובה הנדרשת رياضة
+  audio: []
+  introducedIn: u12.l3
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.aghani
+  kind: word
+  importance: 4
+  text:
+    ar: أغاني
+    heTranslit: אַע'ַאנִי
+  he:
+  - שירים
+  pos: noun
+  audio: []
+  introducedIn: u12.l3
+  tags:
+  - u12
+  reviewStatus: draft
+- id: g.present_b
+  kind: grammar
+  importance: 5
+  text:
+    ar: بكتب · بتكتب · بتكتبي · بيكتب · منكتب
+    heTranslit: בַּכְּתֻבּ · בְּתִכְּתֻבּ · בְּתִכְּתְבִי · בִּיכְּתֻבּ · מְנִכְּתֻבּ
+  he:
+  - הווה עם ב; תחיליות א־ת־י־נ
+  msaContrast:
+    ar: تكتبين / نكتب / سوف نكتب
+    note: סיומת נקבה ספרותית, או בלי ב, או سوف האסור
+  hearAlso:
+  - ar: بنكتب
+    heTranslit: בִּנִכְּתֻבּ
+    region: לבנון, סוריה, וגם משולש ירושלים ודרום; אצלנו منكتب
+  audio: []
+  introducedIn: u12.l4
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.huwwe
+  kind: word
+  importance: 4
+  text:
+    ar: هو
+    heTranslit: הֻוֶּה
+  he:
+  - הוא
+  pos: pron
+  hearAlso:
+  - ar: هوّ
+    heTranslit: הֻוֶּה
+    region: כתיב עם שדה
+  audio: []
+  introducedIn: u12.l4
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.hiyye
+  kind: word
+  importance: 2
+  text:
+    ar: هي
+    heTranslit: הִיֶּה
+  he:
+  - היא
+  pos: pron
+  hearAlso:
+  - ar: هيّ
+    heTranslit: הִיֶּה
+    region: כתיב עם שדה
+  audio: []
+  introducedIn: u12.l4
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.ihna
+  kind: word
+  importance: 4
+  text:
+    ar: إحنا
+    heTranslit: אִחְנַא
+  he:
+  - אנחנו
+  pos: pron
+  msaContrast:
+    ar: نحن
+    note: בבלוק-ליסט; בדיבור إحنا
+  audio: []
+  introducedIn: u12.l4
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.byishtghil
+  kind: chunk
+  importance: 3
+  text:
+    ar: بيشتغل
+    heTranslit: בִּישְׁתְעֵ'ל
+  he:
+  - הוא עובד
+  pos: verb
+  audio: []
+  introducedIn: u12.l4
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.mnishtghil
+  kind: chunk
+  importance: 3
+  text:
+    ar: منشتغل
+    heTranslit: מְנִשְׁתְעֵ'ל
+  he:
+  - אנחנו עובדים
+  pos: verb
+  audio: []
+  introducedIn: u12.l4
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.am
+  kind: chunk
+  importance: 2
+  text:
+    ar: عم
+    heTranslit: עַם
+  he:
+  - (עכשיו) באמצע לעשות
+  pos: particle
+  msaContrast:
+    ar: إنّني أقوم بـ
+    note: אין إنّني בדיבור
+  hearAlso:
+  - ar: عمّال بشتغل
+    heTranslit: עַמַּאל בַּשְׁתְעֵ'ל
+    region: וריאנט של عم (עכשיו באמצע)
+  audio: []
+  introducedIn: u12.l4
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.kompyuter
+  kind: word
+  importance: 3
+  text:
+    ar: كمبيوتر
+    heTranslit: כּוֹמְפְּיוּטֶר
+  he:
+  - מחשב
+  pos: noun
+  msaContrast:
+    ar: حاسوب
+    note: תרגום ספרותי; אומרים كمبيوتر
+  audio: []
+  introducedIn: u12.l5
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.barnamaj
+  kind: word
+  importance: 5
+  text:
+    ar: برنامج
+    heTranslit: בַּרְנַאמַג'
+  he:
+  - תוכנית (תוכנה)
+  pos: noun
+  hearAlso:
+  - ar: كود
+    heTranslit: כּוֹד
+    region: הייטק, במקום برنامج
+  audio: []
+  introducedIn: u12.l5
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.zabun
+  kind: word
+  importance: 5
+  text:
+    ar: زبون
+    heTranslit: זַבּוּן
+  he:
+  - לקוח
+  pos: noun
+  audio: []
+  introducedIn: u12.l5
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.sawa
+  kind: chunk
+  importance: 3
+  text:
+    ar: سوا
+    heTranslit: סַוַא
+  he:
+  - יחד
+  pos: adv
+  audio: []
+  introducedIn: u12.l5
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.imeel
+  kind: word
+  importance: 5
+  text:
+    ar: إيميل
+    heTranslit: אִימֵיל
+  he:
+  - אימייל
+  pos: noun
+  audio: []
+  introducedIn: u12.l5
+  tags:
+  - u12
+  reviewStatus: draft

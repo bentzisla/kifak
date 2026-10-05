@@ -1,293 +1,293 @@
 id: u13.l5
 type: real_life
 newItems:
-  - w.tazkara
-  - w.sawwaq
-  - c.byoosal
-  - w.ishaara
+- w.tazkara
+- w.sawwaq
+- c.byoosal
+- w.ishaara
 reviewItems:
-  - c.ahlen
-  - c.tamam
-  - c.yislamo
-  - c.maa_issalame
-  - w.mneeh
-  - w.talib
-  - w.hay
-  - c.mish_baeed
-  - w.maw3ed
-  - w.dawwar
-  - c.yalla_nrooh
-  - w.mit2akhkher
-  - w.haifa
-  - w.baas
-  - c.itla3
-  - w.addaam
-  - w.jamb
-  - w.wara
-  - w.gharb
+- c.ahlen
+- c.tamam
+- c.yislamo
+- c.maa_issalame
+- w.mneeh
+- w.talib
+- w.hay
+- c.mish_baeed
+- w.maw3ed
+- w.dawwar
+- c.yalla_nrooh
+- w.mit2akhkher
+- w.haifa
+- w.baas
+- c.itla3
+- w.addaam
+- w.jamb
+- w.wara
+- w.gharb
 exercises:
-  - kind: intro_card
-    item: w.tazkara
-  - kind: intro_card
-    item: w.sawwaq
-  - kind: intro_card
-    item: c.byoosal
-  - kind: intro_card
-    item: w.ishaara
-  - kind: tip_card
-    titleHe: כיכר, לא דואר
-    bodyHe: |-
-      {ar:دوّار} = כיכר. לא דואר.
-      {ar:إشارة} = רמזור.
-      - {ar:تذكرة} = כרטיס
-      - {ar:سوّاق} = נהג
-      - {ar:الباص بيوصل} = האוטובוס מגיע
-      {ar:وقّف هون} לנהג זה מנומס, עם {ar:لو سمحت}.
-    examples:
-      - ar: دوّار
-        heTranslit: דֻוַּאר
-      - ar: إشارة
-        heTranslit: אִשַׁארַה
-      - ar: سوّاق
-        heTranslit: סֻוַּאא
-  - kind: dialogue
-    lines:
-      - speaker: karim
-        text:
-          ar: أهلين! وين رايح؟ / وين رايحة؟
-          heTranslit: אַהְלֵין! וֵין רַאיֵח? / וֵין רַאיְחַה?
-          byGender:
-            m:
-              ar: أهلين! وين رايح؟
-              heTranslit: אַהְלֵין! וֵין רַאיֵח?
-            f:
-              ar: أهلين! وين رايحة؟
-              heTranslit: אַהְלֵין! וֵין רַאיְחַה?
-      - speaker: user
-        text:
-          ar: أنا رايح على الناصرة. / أنا رايحة على الناصرة.
-          heTranslit: אַנַא רַאיֵח עַלַא אִנַּאצְרַה. / אַנַא רַאיְחַה עַלַא אִנַּאצְרַה.
-          byGender:
-            m:
-              ar: أنا رايح على الناصرة.
-              heTranslit: אַנַא רַאיֵח עַלַא אִנַּאצְרַה.
-            f:
-              ar: أنا رايحة على الناصرة.
-              heTranslit: אַנַא רַאיְחַה עַלַא אִנַּאצְרַה.
-        userTask: speak
-        hintHe: אמרו שאתם הולכים לנצרת
-      - speaker: karim
-        text:
-          ar: بالباص؟ المحطّة مش بعيد.
-          heTranslit: בִּלְבַּאס? אִלְמַחַטַּה מִש בַּעִיד.
-      - speaker: user
-        text:
-          ar: كيف بوصل للمحطّة؟
-          heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
-        userTask: tile_build
-        hintHe: שאלו איך מגיעים לתחנה
-        distractors:
-          - وين رايح
-          - حافلة
-          - إلى
-      - speaker: karim
-        text:
-          ar: دغري، وبعدين يمين. المحطّة قدّام البنك، جنب الشارع.
-          heTranslit: דְּע'רִי, וּבַּעְדֵין יַמִין. אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ, גַ'נְבּ אִשַּׁארִע.
-      - speaker: user
-        text:
-          ar: تمام. بدّي أروح بالباص.
-          heTranslit: תַמַאם. בִּדִּי אַרוּח בִּלְבַּאס.
-        userTask: select
-        hintHe: אמרו שזה בסדר, ואתם רוצים לנסוע באוטובוס
-        options:
-          - ar: تمام. بدّي أروح بالباص.
-            heTranslit: תַמַאם. בִּדִּי אַרוּח בִּלְבַּאס.
-          - ar: شو بتشتغل؟
-            heTranslit: שוּ בְּתִשְׁתְעֵ'ל?
-          - ar: بدّي أجي بالتكسي.
-            heTranslit: בִּדִּי אַגִ'י בִּתַּכְּסִי.
-          - ar: كيف بوصل لحيفا؟
-            heTranslit: כִּיף בַּוְצַל לַחֵיפַא?
-        answer: 0
-      - speaker: karim
-        text:
-          ar: الباص رايح على الناصرة. اطلع، وانزل في الناصرة. / الباص رايح على الناصرة. اطلعي، وانزلي في الناصرة.
-          heTranslit: אִלְבַּאס רַאיֵח עַלַא אִנַּאצְרַה. אִטְלַע, וַאִנְזַל פִי אִנַּאצְרַה. / אִלְבַּאס רַאיֵח עַלַא אִנַּאצְרַה. אִטְלַעִי, וַאִנְזְלִי פִי אִנַּאצְרַה.
-          byGender:
-            m:
-              ar: الباص رايح على الناصرة. اطلع، وانزل في الناصرة.
-              heTranslit: אִלְבַּאס רַאיֵח עַלַא אִנַּאצְרַה. אִטְלַע, וַאִנְזַל פִי אִנַּאצְרַה.
-            f:
-              ar: الباص رايح على الناصرة. اطلعي، وانزلي في الناصرة.
-              heTranslit: אִלְבַּאס רַאיֵח עַלַא אִנַּאצְרַה. אִטְלַעִי, וַאִנְזְלִי פִי אִנַּאצְרַה.
-      - speaker: user
-        text:
-          ar: وقّف هون، لو سمحت.
-          heTranslit: וַאְאֵף הוֹן, לַו סַמַחְתּ.
-        userTask: speak
-        hintHe: בקשו מכרים לעצור כאן, בנימוס
-      - speaker: karim
-        text:
-          ar: تمام. التذكرة في الباص. السوّاق منيح.
-          heTranslit: תַמַאם. אִתַּזְכַּרַה פִי אִלְבַּאס. אִסֻּוַּאא מְנִיח.
-      - speaker: user
-        text:
-          ar: يسلمو. مع السلامة!
-          heTranslit: יִסְלַמוּ. מַע אִסַּלַאמֶה!
-        userTask: speak
-        hintHe: הודו והיפרדו
-  - kind: dialogue
-    lines:
-      - speaker: umm_samir
-        text:
-          ar: هاي سميرة. هي طالبة من الناصرة.
-          heTranslit: הַאי סַמִירַה. הִיֶּה טַאלִבֶה מִן אִנַּאצְרַה.
-      - speaker: umm_samir
-        text:
-          ar: اليوم هي رايحة على حيفا.
-          heTranslit: אִלְיוֹם הִיֶּה רַאיְחַה עַלַא חֵיפַא.
-      - speaker: umm_samir
-        text:
-          ar: الموعد الساعة وحدة. هلّق الساعة ثنتين.
-          heTranslit: אִלְמַוְעֵד אִסַּאעַה וַחְדֶה. הַלַּא אִסַּאעַה תִנְתֵין.
-      - speaker: umm_samir
-        text:
-          ar: سميرة متأخّرة. هي مش في المحطّة.
-          heTranslit: סַמִירַה מִתְאַחַּ'רַה. הִיֶּה מִש פִי אִלְמַחַטַּה.
-      - speaker: umm_samir
-        text:
-          ar: الباص في المحطّة. الباص رايح على حيفا.
-          heTranslit: אִלְבַּאס פִי אִלְמַחַטַּה. אִלְבַּאס רַאיֵח עַלַא חֵיפַא.
-      - speaker: umm_samir
-        text:
-          ar: سميرة في البيت. البيت مش بعيد.
-          heTranslit: סַמִירַה פִי אִלְבֵּית. אִלְבֵּית מִש בַּעִיד.
-      - speaker: samira
-        text:
-          ar: بدّي أروح! وين الباص؟
-          heTranslit: בִּדִּי אַרוּח! וֵין אִלְבַּאס?
-      - speaker: umm_samir
-        text:
-          ar: الباص جاي. بيوصل هلّق. في سوّاق.
-          heTranslit: אִלְבַּאס גַ'אי. בִּיוּצַל הַלַּא. פִי סֻוַּאא.
-      - speaker: sawwaq
-        text:
-          ar: التذكرة؟
-          heTranslit: אִתַּזְכַּרַה?
-      - speaker: samira
-        text:
-          ar: التذكرة في البيت! أنا متأخّرة.
-          heTranslit: אִתַּזְכַּרַה פִי אִלְבֵּית! אַנַא מִתְאַחַּ'רַה.
-      - speaker: umm_samir
-        text:
-          ar: المحطّة قدّام البنك، جنب الشارع، ورا الإشارة.
-          heTranslit: אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ, גַ'נְבּ אִשַּׁארִע, וַרַא אִלְאִשַׁארַה.
-      - speaker: umm_samir
-        text:
-          ar: سميرة رايحة دغري، وبعدين يمين. الدوّار قدّام.
-          heTranslit: סַמִירַה רַאיְחַה דְּע'רִי, וּבַּעְדֵין יַמִין. אִדֻּוַּאר אֻדַּאם.
-      - speaker: sawwaq
-        text:
-          ar: اطلعي! الباص رايح.
-          heTranslit: אִטְלַעִי! אִלְבַּאס רַאיֵח.
-      - speaker: umm_samir
-        text:
-          ar: سميرة في الباص. الباص رايح غرب، على حيفا. يلّا نروح!
-          heTranslit: סַמִירַה פִי אִלְבַּאס. אִלְבַּאס רַאיֵח ע'ַרְבּ, עַלַא חֵיפַא. יַלַּא נְרוּח!
-  - kind: translate_select
-    promptHe: לאן סמירה הולכת?
+- kind: intro_card
+  item: w.tazkara
+- kind: intro_card
+  item: w.sawwaq
+- kind: intro_card
+  item: c.byoosal
+- kind: intro_card
+  item: w.ishaara
+- kind: tip_card
+  titleHe: כיכר, לא דואר
+  bodyHe: |-
+    {ar:دوّار} = כיכר. לא דואר.
+    {ar:إشارة} = רמזור.
+    - {ar:تذكرة} = כרטיס
+    - {ar:سوّاق} = נהג
+    - {ar:الباص بيوصل} = האוטובוס מגיע
+    {ar:وقّف هون} לנהג זה מנומס, עם {ar:لو سمحت}.
+  examples:
+  - ar: دوّار
+    heTranslit: דֻוַּאר
+  - ar: إشارة
+    heTranslit: אִשַׁארַה
+  - ar: سوّاق
+    heTranslit: סֻוַּאא
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أهلين! وين رايح؟ / وين رايحة؟
+      heTranslit: אַהְלֵין! וֵין רַאיֵח? / וֵין רַאיְחַה?
+      byGender:
+        m:
+          ar: أهلين! وين رايح؟
+          heTranslit: אַהְלֵין! וֵין רַאיֵח?
+        f:
+          ar: أهلين! وين رايحة؟
+          heTranslit: אַהְלֵין! וֵין רַאיְחַה?
+  - speaker: user
+    text:
+      ar: أنا رايح على الناصرة. / أنا رايحة على الناصرة.
+      heTranslit: אַנַא רַאיֵח עַלַא אִנַּאצְרַה. / אַנַא רַאיְחַה עַלַא אִנַּאצְרַה.
+      byGender:
+        m:
+          ar: أنا رايح على الناصرة.
+          heTranslit: אַנַא רַאיֵח עַלַא אִנַּאצְרַה.
+        f:
+          ar: أنا رايحة على الناصرة.
+          heTranslit: אַנַא רַאיְחַה עַלַא אִנַּאצְרַה.
+    userTask: speak
+    hintHe: אמרו שאתם הולכים לנצרת
+  - speaker: karim
+    text:
+      ar: بالباص؟ المحطّة مش بعيد.
+      heTranslit: בִּלְבַּאס? אִלְמַחַטַּה מִש בַּעִיד.
+  - speaker: user
+    text:
+      ar: كيف بوصل للمحطّة؟
+      heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
+    userTask: tile_build
+    hintHe: שאלו איך מגיעים לתחנה
+    distractors:
+    - وين رايح
+    - حافلة
+    - إلى
+  - speaker: karim
+    text:
+      ar: دغري، وبعدين يمين. المحطّة قدّام البنك، جنب الشارع.
+      heTranslit: דְּע'רִי, וּבַּעְדֵין יַמִין. אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ, גַ'נְבּ אִשַּׁארִע.
+  - speaker: user
+    text:
+      ar: تمام. بدّي أروح بالباص.
+      heTranslit: תַמַאם. בִּדִּי אַרוּח בִּלְבַּאס.
+    userTask: select
+    hintHe: אמרו שזה בסדר, ואתם רוצים לנסוע באוטובוס
     options:
-      - ar: على حيفا
-        heTranslit: עַלַא חֵיפַא
-      - ar: على عكّا
-        heTranslit: עַלַא עַכַּא
-      - ar: على البيت
-        heTranslit: עַלַא אִלְבֵּית
-      - ar: على الدكّان
-        heTranslit: עַלַא אִדֻּכַּאן
+    - ar: تمام. بدّي أروح بالباص.
+      heTranslit: תַמַאם. בִּדִּי אַרוּח בִּלְבַּאס.
+    - ar: شو بتشتغل؟
+      heTranslit: שוּ בְּתִשְׁתְעֵ'ל?
+    - ar: بدّي أجي بالتكسي.
+      heTranslit: בִּדִּי אַגִ'י בִּתַּכְּסִי.
+    - ar: كيف بوصل لحيفا؟
+      heTranslit: כִּיף בַּוְצַל לַחֵיפַא?
     answer: 0
-  - kind: translate_select
-    promptHe: מה השעה עכשיו בסיפור?
-    options:
-      - ar: ثنتين
-        heTranslit: תִנְתֵין
-      - ar: وحدة
-        heTranslit: וַחְדֶה
-      - ar: الصبح
-        heTranslit: אִצֻּבְּח
-      - ar: الليل
-        heTranslit: אִלֵּיל
-    answer: 0
-  - kind: listen_select
-    prompt:
-      ar: التذكرة في البيت! أنا متأخّرة.
-      heTranslit: אִתַּזְכַּרַה פִי אִלְבֵּית! אַנַא מִתְאַחַּ'רַה.
-    options:
-      - הכרטיס בבית, והיא מאחרת
-      - היא כבר בחיפה
-      - השעה אחת
-      - אין אוטובוס
-    answer: 0
-  - kind: tile_build_he
-    prompt:
+  - speaker: karim
+    text:
+      ar: الباص رايح على الناصرة. اطلع، وانزل في الناصرة. / الباص رايح على الناصرة. اطلعي، وانزلي في الناصرة.
+      heTranslit: אִלְבַּאס רַאיֵח עַלַא אִנַּאצְרַה. אִטְלַע, וַאִנְזַל פִי אִנַּאצְרַה. / אִלְבַּאס רַאיֵח עַלַא אִנַּאצְרַה. אִטְלַעִי, וַאִנְזְלִי פִי אִנַּאצְרַה.
+      byGender:
+        m:
+          ar: الباص رايح على الناصرة. اطلع، وانزل في الناصرة.
+          heTranslit: אִלְבַּאס רַאיֵח עַלַא אִנַּאצְרַה. אִטְלַע, וַאִנְזַל פִי אִנַּאצְרַה.
+        f:
+          ar: الباص رايح على الناصرة. اطلعي، وانزلي في الناصرة.
+          heTranslit: אִלְבַּאס רַאיֵח עַלַא אִנַּאצְרַה. אִטְלַעִי, וַאִנְזְלִי פִי אִנַּאצְרַה.
+  - speaker: user
+    text:
+      ar: وقّف هون، لو سمحت.
+      heTranslit: וַאְאֵף הוֹן, לַו סַמַחְתּ.
+    userTask: speak
+    hintHe: בקשו מכרים לעצור כאן, בנימוס
+  - speaker: karim
+    text:
+      ar: تمام. التذكرة في الباص. السوّاق منيح.
+      heTranslit: תַמַאם. אִתַּזְכַּרַה פִי אִלְבַּאס. אִסֻּוַּאא מְנִיח.
+  - speaker: user
+    text:
+      ar: يسلمو. مع السلامة!
+      heTranslit: יִסְלַמוּ. מַע אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: הודו והיפרדו
+- kind: dialogue
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: هاي سميرة. هي طالبة من الناصرة.
+      heTranslit: הַאי סַמִירַה. הִיֶּה טַאלִבֶה מִן אִנַּאצְרַה.
+  - speaker: umm_samir
+    text:
+      ar: اليوم هي رايحة على حيفا.
+      heTranslit: אִלְיוֹם הִיֶּה רַאיְחַה עַלַא חֵיפַא.
+  - speaker: umm_samir
+    text:
+      ar: الموعد الساعة وحدة. هلّق الساعة ثنتين.
+      heTranslit: אִלְמַוְעֵד אִסַּאעַה וַחְדֶה. הַלַּא אִסַּאעַה תִנְתֵין.
+  - speaker: umm_samir
+    text:
+      ar: سميرة متأخّرة. هي مش في المحطّة.
+      heTranslit: סַמִירַה מִתְאַחַּ'רַה. הִיֶּה מִש פִי אִלְמַחַטַּה.
+  - speaker: umm_samir
+    text:
       ar: الباص في المحطّة. الباص رايح على حيفا.
       heTranslit: אִלְבַּאס פִי אִלְמַחַטַּה. אִלְבַּאס רַאיֵח עַלַא חֵיפַא.
-    answerHe: האוטובוס בתחנה. האוטובוס הולך לחיפה
-    distractorsHe:
-      - מונית
-      - מערב
-      - כרטיס
-  - kind: read_select
-    prompt:
-      ar: المحطّة قدّام البنك
-      heTranslit: אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ
-    options:
-      - מול הבנק
-      - בעכו
-      - בחברה
-      - מאחורי הבית
-    answer: 0
-    explainHe: איפה התחנה? {ar:قدّام البنك}.
-  - kind: speak_respond
-    questionAudio:
-      ar: وين رايحة سميرة؟
-      heTranslit: וֵין רַאיְחַה סַמִירַה?
-    promptHe: ספרו לאן סמירה הולכת, שהיא מאחרת, ואיפה התחנה.
-    expected:
-      - ar: سميرة رايحة على حيفا.
-        heTranslit: סַמִירַה רַאיְחַה עַלַא חֵיפַא.
-      - ar: هي متأخّرة.
-        heTranslit: הִיֶּה מִתְאַחַּ'רַה.
-      - ar: المحطّة قدّام البنك.
-        heTranslit: אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ.
-  - kind: tile_build
-    promptHe: הכרטיס באוטובוס.
-    answer:
-      ar: التذكرة في الباص.
-      heTranslit: אִתַּזְכַּרַה פִי אִלְבַּאס.
-    distractors:
-      - سوّاق
-      - دوّار
-      - إشارة
-  - kind: tile_build
-    promptHe: נהג המונית בסדר.
-    answer:
-      ar: سوّاق التكسي منيح.
-      heTranslit: סֻוַּאא אִתַּכְּסִי מְנִיח.
-    distractors:
-      - تذكرة
-      - باص
-      - رايح
-  - kind: what_would_you_say
-    situationHe: כרים נוהג. בקשו ממנו לעצור כאן, בנימוס.
-    options:
-      - ar: وقّف هون، لو سمحت.
-        heTranslit: וַאְאֵף הוֹן, לַו סַמַחְתּ.
-      - ar: انزل من الباص.
-        heTranslit: אִנְזַל מִן אִלְבַּאס.
-      - ar: بدّي تذكرة.
-        heTranslit: בִּדִּי תַזְכַּרַה.
-      - ar: كيف بوصل للمحطّة؟
-        heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
-    answer: 0
+  - speaker: umm_samir
+    text:
+      ar: سميرة في البيت. البيت مش بعيد.
+      heTranslit: סַמִירַה פִי אִלְבֵּית. אִלְבֵּית מִש בַּעִיד.
+  - speaker: samira
+    text:
+      ar: "بدّي أروح! وين الباص؟"
+      heTranslit: "בִּדִּי אַרוּח! וֵין אִלְבַּאס?"
+  - speaker: umm_samir
+    text:
+      ar: الباص جاي. بيوصل هلّق. في سوّاق.
+      heTranslit: אִלְבַּאס גַ'אי. בִּיוּצַל הַלַּא. פִי סֻוַּאא.
+  - speaker: sawwaq
+    text:
+      ar: "التذكرة؟"
+      heTranslit: "אִתַּזְכַּרַה?"
+  - speaker: samira
+    text:
+      ar: "التذكرة في البيت! أنا متأخّرة."
+      heTranslit: "אִתַּזְכַּרַה פִי אִלְבֵּית! אַנַא מִתְאַחַּ'רַה."
+  - speaker: umm_samir
+    text:
+      ar: المحطّة قدّام البنك، جنب الشارع، ورا الإشارة.
+      heTranslit: אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ, גַ'נְבּ אִשַּׁארִע, וַרַא אִלְאִשַׁארַה.
+  - speaker: umm_samir
+    text:
+      ar: سميرة رايحة دغري، وبعدين يمين. الدوّار قدّام.
+      heTranslit: סַמִירַה רַאיְחַה דְּע'רִי, וּבַּעְדֵין יַמִין. אִדֻּוַּאר אֻדַּאם.
+  - speaker: sawwaq
+    text:
+      ar: "اطلعي! الباص رايح."
+      heTranslit: "אִטְלַעִי! אִלְבַּאס רַאיֵח."
+  - speaker: umm_samir
+    text:
+      ar: سميرة في الباص. الباص رايح غرب، على حيفا. يلّا نروح!
+      heTranslit: סַמִירַה פִי אִלְבַּאס. אִלְבַּאס רַאיֵח ע'ַרְבּ, עַלַא חֵיפַא. יַלַּא נְרוּח!
+- kind: translate_select
+  promptHe: לאן סמירה הולכת?
+  options:
+  - ar: على حيفا
+    heTranslit: עַלַא חֵיפַא
+  - ar: على عكّا
+    heTranslit: עַלַא עַכַּא
+  - ar: على البيت
+    heTranslit: עַלַא אִלְבֵּית
+  - ar: على الدكّان
+    heTranslit: עַלַא אִדֻּכַּאן
+  answer: 0
+- kind: translate_select
+  promptHe: מה השעה עכשיו בסיפור?
+  options:
+  - ar: ثنتين
+    heTranslit: תִנְתֵין
+  - ar: وحدة
+    heTranslit: וַחְדֶה
+  - ar: الصبح
+    heTranslit: אִצֻּבְּח
+  - ar: الليل
+    heTranslit: אִלֵּיל
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: التذكرة في البيت! أنا متأخّرة.
+    heTranslit: אִתַּזְכַּרַה פִי אִלְבֵּית! אַנַא מִתְאַחַּ'רַה.
+  options:
+  - הכרטיס בבית, והיא מאחרת
+  - היא כבר בחיפה
+  - השעה אחת
+  - אין אוטובוס
+  answer: 0
+- kind: tile_build_he
+  prompt:
+    ar: الباص في المحطّة. الباص رايح على حيفا.
+    heTranslit: אִלְבַּאס פִי אִלְמַחַטַּה. אִלְבַּאס רַאיֵח עַלַא חֵיפַא.
+  answerHe: האוטובוס בתחנה. האוטובוס הולך לחיפה
+  distractorsHe:
+  - מונית
+  - מערב
+  - כרטיס
+- kind: read_select
+  prompt:
+    ar: المحطّة قدّام البنك
+    heTranslit: אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ
+  options:
+  - מול הבנק
+  - בעכו
+  - בחברה
+  - מאחורי הבית
+  answer: 0
+  explainHe: איפה התחנה? {ar:قدّام البنك}.
+- kind: speak_respond
+  questionAudio:
+    ar: وين رايحة سميرة؟
+    heTranslit: וֵין רַאיְחַה סַמִירַה?
+  promptHe: ספרו לאן סמירה הולכת, שהיא מאחרת, ואיפה התחנה.
+  expected:
+  - ar: سميرة رايحة على حيفا.
+    heTranslit: סַמִירַה רַאיְחַה עַלַא חֵיפַא.
+  - ar: هي متأخّرة.
+    heTranslit: הִיֶּה מִתְאַחַּ'רַה.
+  - ar: المحطّة قدّام البنك.
+    heTranslit: אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ.
+- kind: tile_build
+  promptHe: הכרטיס באוטובוס.
+  answer:
+    ar: التذكرة في الباص.
+    heTranslit: אִתַּזְכַּרַה פִי אִלְבַּאס.
+  distractors:
+  - سوّاق
+  - دوّار
+  - إشارة
+- kind: tile_build
+  promptHe: נהג המונית בסדר.
+  answer:
+    ar: سوّاق التكسي منيح.
+    heTranslit: סֻוַּאא אִתַּכְּסִי מְנִיח.
+  distractors:
+  - تذكرة
+  - باص
+  - رايح
+- kind: what_would_you_say
+  situationHe: כרים נוהג. בקשו ממנו לעצור כאן, בנימוס.
+  options:
+  - ar: وقّف هون، لو سمحت.
+    heTranslit: וַאְאֵף הוֹן, לַו סַמַחְתּ.
+  - ar: انزل من الباص.
+    heTranslit: אִנְזַל מִן אִלְבַּאס.
+  - ar: بدّي تذكرة.
+    heTranslit: בִּדִּי תַזְכַּרַה.
+  - ar: كيف بوصل للمحطّة؟
+    heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
+  answer: 0

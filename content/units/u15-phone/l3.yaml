@@ -1,112 +1,112 @@
 id: u15.l3
 type: listening
 newItems:
-  - c.ib3atli
-  - f.ib3atli_X
-  - w.watsab
-  - w.sura
-  - c.rinn_3alayy
-  - c.rudd
-  - w.sawt
+- c.ib3atli
+- f.ib3atli_X
+- w.watsab
+- w.sura
+- c.rinn_3alayy
+- c.rudd
+- w.sawt
 reviewItems:
-  - w.risale
-  - w.jawwal
-  - c.aateeni
-  - c.3alayy
-  - w.kaman
+- w.risale
+- w.jawwal
+- c.aateeni
+- c.3alayy
+- w.kaman
 exercises:
-  - kind: intro_card
-    item: c.ib3atli
-  - kind: intro_card
-    item: f.ib3atli_X
-  - kind: intro_card
-    item: w.watsab
-  - kind: intro_card
-    item: w.sura
-  - kind: intro_card
-    item: c.rinn_3alayy
-  - kind: intro_card
-    item: c.rudd
-  - kind: intro_card
-    item: w.sawt
-  - kind: tip_card
-    titleHe: שלח לי
-    bodyHe: |-
-      {ar:ابعتلي} = שלח לי. {ar:ابعتيلي} לאישה.
-      {ar:صورة} = תמונה. לא צורה.
-      {ar:رسالة} = גם הודעה, לא רק מכתב.
-      {ar:واتساب} = וואטסאפ.
-      {ar:رنّ عليّ} = תתקשר אליי.
-      {ar:ردّ} = ענה לטלפון. {ar:صوت} = קול.
-    examples:
-      - ar: ابعتلي الصورة.
-        heTranslit: אִבְּעַתְלִי אִצּוּרַה.
-      - ar: رنّ عليّ.
-        heTranslit: רִנּ עַלַיּ.
-  - kind: listen_select
-    prompt: w.sura
-    options:
-      - צורה
-      - תמונה
-      - קול
-      - הודעה
-    answer: 1
-    explainHe: "{ar:صورة} = תמונה, לא צורה."
-  - kind: listen_select
-    prompt: w.watsab
-    options:
-      - אימייל
-      - טלפון
-      - וואטסאפ
-      - מספר
-    answer: 2
-  - kind: listen_type
-    audio:
-      ar: ابعتلي الصورة.
-      heTranslit: אִבְּעַתְלִי אִצּוּרַה.
-    answers:
-      - ابعتلي الصورة.
-      - ابعتلي الصورة
-  - kind: tile_build
-    promptHe: בקשו מכרים (גבר) לשלוח את המספר.
-    answer:
-      ar: ابعتلي النمرة.
-      heTranslit: אִבְּעַתְלִי אִנֻּמְרַה.
-    distractors:
-      - صورة
-      - صوت
-      - رسالة
-  - kind: tile_build
-    promptHe: בקשו מכרים (גבר) לשלוח את ההודעה.
-    answer:
-      ar: ابعتلي الرسالة.
-      heTranslit: אִבְּעַתְלִי אִרִּסַאלֶה.
-    distractors:
-      - نمرة
-      - صورة
-      - صوت
-  - kind: tile_build
-    promptHe: בקשו מכרים (גבר) לענות לטלפון.
-    answer:
-      ar: ردّ على التلفون.
-      heTranslit: רֻדּ עַלַא אִתִּלִפוֹן.
-    distractors:
-      - رنّ
-      - صورة
-      - شبكة
-    explainHe: "{ar:ردّ على التلفون} = ענה לטלפון. {ar:جاوب} עונה על שאלה, לא על טלפון."
-  - kind: speak
-    promptHe: בקשו מכרים (גבר) לשלוח את התמונה.
-    target:
-      ar: ابعتلي الصورة.
-      heTranslit: אִבְּעַתְלִי אִצּוּרַה.
-  - kind: speak_respond
-    questionAudio:
-      ar: الخطّ مشغول.
-      heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
-    promptHe: הקו תפוס. בקשו מכרים (גבר) להתקשר אליכם.
-    expected:
-      - ar: رنّ عليّ.
-        heTranslit: רִנּ עַלַיּ.
-      - ar: رنّ عليّ بعدين.
-        heTranslit: רִנּ עַלַיּ בַּעְדֵין.
+- kind: intro_card
+  item: c.ib3atli
+- kind: intro_card
+  item: f.ib3atli_X
+- kind: intro_card
+  item: w.watsab
+- kind: intro_card
+  item: w.sura
+- kind: intro_card
+  item: c.rinn_3alayy
+- kind: intro_card
+  item: c.rudd
+- kind: intro_card
+  item: w.sawt
+- kind: tip_card
+  titleHe: שלח לי
+  bodyHe: |-
+    {ar:ابعتلي} = שלח לי. {ar:ابعتيلي} לאישה.
+    {ar:صورة} = תמונה. לא צורה.
+    {ar:رسالة} = גם הודעה, לא רק מכתב.
+    {ar:واتساب} = וואטסאפ.
+    {ar:رنّ عليّ} = תתקשר אליי.
+    {ar:ردّ} = ענה לטלפון. {ar:صوت} = קול.
+  examples:
+  - ar: ابعتلي الصورة.
+    heTranslit: אִבְּעַתְלִי אִצּוּרַה.
+  - ar: رنّ عليّ.
+    heTranslit: רִנּ עַלַיּ.
+- kind: listen_select
+  prompt: w.sura
+  options:
+  - צורה
+  - תמונה
+  - קול
+  - הודעה
+  answer: 1
+  explainHe: "{ar:صورة} = תמונה, לא צורה."
+- kind: listen_select
+  prompt: w.watsab
+  options:
+  - אימייל
+  - טלפון
+  - וואטסאפ
+  - מספר
+  answer: 2
+- kind: listen_type
+  audio:
+    ar: ابعتلي الصورة.
+    heTranslit: אִבְּעַתְלִי אִצּוּרַה.
+  answers:
+  - ابعتلي الصورة.
+  - ابعتلي الصورة
+- kind: tile_build
+  promptHe: בקשו מכרים (גבר) לשלוח את המספר.
+  answer:
+    ar: ابعتلي النمرة.
+    heTranslit: אִבְּעַתְלִי אִנֻּמְרַה.
+  distractors:
+  - صورة
+  - صوت
+  - رسالة
+- kind: tile_build
+  promptHe: בקשו מכרים (גבר) לשלוח את ההודעה.
+  answer:
+    ar: ابعتلي الرسالة.
+    heTranslit: אִבְּעַתְלִי אִרִּסַאלֶה.
+  distractors:
+  - نمرة
+  - صورة
+  - صوت
+- kind: tile_build
+  promptHe: בקשו מכרים (גבר) לענות לטלפון.
+  answer:
+    ar: ردّ على التلفون.
+    heTranslit: רֻדּ עַלַא אִתִּלִפוֹן.
+  distractors:
+  - رنّ
+  - صورة
+  - شبكة
+  explainHe: "{ar:ردّ على التلفون} = ענה לטלפון. {ar:جاوب} עונה על שאלה, לא על טלפון."
+- kind: speak
+  promptHe: בקשו מכרים (גבר) לשלוח את התמונה.
+  target:
+    ar: ابعتلي الصورة.
+    heTranslit: אִבְּעַתְלִי אִצּוּרַה.
+- kind: speak_respond
+  questionAudio:
+    ar: الخطّ مشغول.
+    heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
+  promptHe: הקו תפוס. בקשו מכרים (גבר) להתקשר אליכם.
+  expected:
+  - ar: رنّ عليّ.
+    heTranslit: רִנּ עַלַיּ.
+  - ar: رنّ عليّ بعدين.
+    heTranslit: רִנּ עַלַיּ בַּעְדֵין.

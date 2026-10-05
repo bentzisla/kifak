@@ -1,611 +1,611 @@
 items:
-  - id: w.raas
-    kind: word
-    importance: 4
-    text:
-      ar: راس
-      heTranslit: רַאס
-    he:
-      - ראש
-    pos: noun
-    hearAlso:
-      - ar: رأس
-        heTranslit: רַאס
-        region: אותו צליל; הכתיב הנדרש راس
-    audio: []
-    introducedIn: u16.l1
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.batn
-    kind: word
-    importance: 5
-    text:
-      ar: بطن
-      heTranslit: בַּטֶן
-    he:
-      - בטן
-    pos: noun
-    audio: []
-    introducedIn: u16.l1
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.iid
-    kind: word
-    importance: 5
-    text:
-      ar: إيد
-      heTranslit: אִיד
-    he:
-      - יד
-    pos: noun
-    msaContrast:
-      ar: يد
-      note: נשמעת כמו ספר; אומרים إيد
-    audio: []
-    introducedIn: u16.l1
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.3een
-    kind: word
-    importance: 5
-    text:
-      ar: عين
-      heTranslit: עֵין
-    he:
-      - עין
-    pos: noun
-    audio: []
-    introducedIn: u16.l1
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.sinn
-    kind: word
-    importance: 5
-    text:
-      ar: سنّ
-      heTranslit: סִנּ
-    he:
-      - שן
-    pos: noun
-    audio: []
-    introducedIn: u16.l1
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.ijr
-    kind: word
-    importance: 5
-    text:
-      ar: إجر
-      heTranslit: אִגְ'ר
-    he:
-      - רגל
-    pos: noun
-    msaContrast:
-      ar: رجل
-      note: ספרותית לרגל וגם מתבלבלת עם גבר
-    hearAlso:
-      - ar: رجّال
-        heTranslit: רַגַּ'אל
-        region: גבר לא רגל; לא פריט
-      - ar: رجل
-        heTranslit: רִגְ'ל
-        region: ספרותי לרגל; התשובה הנדרשת إجر
-    audio: []
-    introducedIn: u16.l1
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.dahr
-    kind: word
-    importance: 5
-    text:
-      ar: ضهر
-      heTranslit: צַ'הַר
-    he:
-      - גב
-    pos: noun
-    hearAlso:
-      - ar: ظهر
-        heTranslit: טַ'הַר
-        region: אם מאייתים כמו צהריים; התשובה הנדרשת ضهر
-      - ar: ضهري
-        heTranslit: צַ'הְרִי
-        region: עם סיומת שלי; האיות ظهر לא נדרש
-    audio: []
-    introducedIn: u16.l1
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.halq
-    kind: word
-    importance: 5
-    text:
-      ar: حلق
-      heTranslit: חַלְא
-    he:
-      - גרון
-    pos: noun
-    audio: []
-    introducedIn: u16.l2
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.udn
-    kind: word
-    importance: 5
-    text:
-      ar: دان
-      heTranslit: דַאן
-    he:
-      - אוזן
-    pos: noun
-    msaContrast:
-      ar: أذن
-      note: צורה מילונית; התשובה הנדרשת دان
-    hearAlso:
-      - ar: أذن
-        heTranslit: אֻדְ'ן
-        region: מילוני; התשובה הנדרשת دان
-      - ar: إذن
-        heTranslit: אֻדְ'ן
-        region: מילוני; התשובה הנדרשת دان
-    audio: []
-    introducedIn: u16.l2
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.shu_maalak
-    kind: chunk
-    importance: 3
-    text:
-      ar: شو مالك؟ / شو مالكِ؟
-      heTranslit: שוּ מַאלַכּ? / שוּ מַאלִכּ?
-      byGender:
-        m:
-          ar: شو مالك؟
-          heTranslit: שוּ מַאלַכּ?
-        f:
-          ar: شو مالكِ؟
-          heTranslit: שוּ מַאלִכּ?
-    he:
-      - מה יש לך?
-    pos: phrase
-    msaContrast:
-      ar: ما بك
-      note: ماذا בבלוק-ליסט; אומרים شو مالك
-    hearAlso:
-      - ar: شو فيك؟
-        heTranslit: שוּ פִיכּ?
-        region: גם נשמע; התשובה הנדרשת شو مالك
-      - ar: شو فيكِ؟
-        heTranslit: שוּ פִיכִּ?
-        region: גם נשמע; התשובה הנדרשת شو مالكِ
-    audio: []
-    introducedIn: u16.l2
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.booja3ni
-    kind: chunk
-    importance: 2
-    text:
-      ar: بوجعني
-      heTranslit: בּוֹגַ'עְנִי
-    he:
-      - כואב לי
-    pos: verb
-    msaContrast:
-      ar: يؤلمني
-      note: פועל מספר הלימוד; אצלנו האיבר הוא הנושא
-    hearAlso:
-      - ar: بيوجعني
-        heTranslit: בִּיוּגַ'עְנִי
-        region: עם י; התשובה הנדרשת بوجعني
-    audio: []
-    introducedIn: u16.l2
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.btuuja3ni
-    kind: chunk
-    importance: 3
-    text:
-      ar: بتوجعني
-      heTranslit: בְּתוּגַ'עְנִי
-    he:
-      - כואבת לי
-    pos: verb
-    audio: []
-    introducedIn: u16.l2
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: f.booja3ni_X
-    kind: frame
-    importance: 3
-    text:
-      ar: بوجعني ___ / بتوجعني ___
-      heTranslit: בּוֹגַ'עְנִי ___ / בְּתוּגַ'עְנִי ___
-    he:
-      - כואב לי ___ / כואבת לי ___
-    pos: phrase
-    audio: []
-    introducedIn: u16.l2
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.ma_booja3ni
-    kind: chunk
-    importance: 3
-    text:
-      ar: ما بوجعني / ما بتوجعني
-      heTranslit: מַא בּוֹגַ'עְנִי / מַא בְּתוּגַ'עְנִי
-    he:
-      - לא כואב לי
-      - לא כואבת לי
-    pos: phrase
-    audio: []
-    introducedIn: u16.l2
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.ta3baan
-    kind: word
-    importance: 4
-    text:
-      ar: تعبان / تعبانة
-      heTranslit: תַּעְבַּאן / תַּעְבַּאנֶה
-      byGender:
-        m:
-          ar: تعبان
-          heTranslit: תַּעְבַּאן
-        f:
-          ar: تعبانة
-          heTranslit: תַּעְבַּאנֶה
-    he:
-      - עייף / עייפה
-      - לא מרגיש טוב / לא מרגישה טוב
-    pos: adj
-    msaContrast:
-      ar: متعب
-      note: בינוני ספרותי
-    audio: []
-    introducedIn: u16.l3
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.mabsoot
-    kind: word
-    importance: 4
-    text:
-      ar: مبسوط / مبسوطة
-      heTranslit: מַבְּסוּט / מַבְּסוּטַה
-      byGender:
-        m:
-          ar: مبسوط
-          heTranslit: מַבְּסוּט
-        f:
-          ar: مبسوطة
-          heTranslit: מַבְּסוּטַה
-    he:
-      - שמח / שמחה
-    pos: adj
-    msaContrast:
-      ar: سعيد
-      note: שמח של ספר; אומרים مبسوط
-    audio: []
-    introducedIn: u16.l3
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.za3laan
-    kind: word
-    importance: 4
-    text:
-      ar: زعلان / زعلانة
-      heTranslit: זַעְלַאן / זַעְלַאנֶה
-      byGender:
-        m:
-          ar: زعلان
-          heTranslit: זַעְלַאן
-        f:
-          ar: زعلانة
-          heTranslit: זַעְלַאנֶה
-    he:
-      - מוטרד / מוטרדת
-    pos: adj
-    msaContrast:
-      ar: حزين
-      note: עצוב של ספר; زعلان רחב יותר
-    audio: []
-    introducedIn: u16.l3
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.mareed
-    kind: word
-    importance: 4
-    text:
-      ar: مريض / مريضة
-      heTranslit: מַרִיץ' / מַרִיצַ'ה
-      byGender:
-        m:
-          ar: مريض
-          heTranslit: מַרִיץ'
-        f:
-          ar: مريضة
-          heTranslit: מַרִיצַ'ה
-    he:
-      - חולה
-    pos: adj
-    hearAlso:
-      - ar: عيّان
-        heTranslit: עַיַּאן
-        region: נשמע; התשובה הנדרשת مريض. התעתיק משורת הדקדוק
-      - ar: عيّانة
-        heTranslit: עַיַּאנֶה
-        region: נשמע; התשובה הנדרשת مريضة
-    audio: []
-    introducedIn: u16.l3
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.khaayef
-    kind: word
-    importance: 4
-    text:
-      ar: خايف / خايفة
-      heTranslit: ח'ַאיֵף / ח'ַאיְפֶה
-      byGender:
-        m:
-          ar: خايف
-          heTranslit: ח'ַאיֵף
-        f:
-          ar: خايفة
-          heTranslit: ח'ַאיְפֶה
-    he:
-      - מפחד / מפחדת
-    pos: adj
-    audio: []
-    introducedIn: u16.l3
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: f.ana_mood_X
-    kind: frame
-    importance: 1
-    text:
-      ar: أنا ___
-      heTranslit: אַנַא ___
-    he:
-      - אני ___
-    pos: phrase
-    audio: []
-    introducedIn: u16.l3
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.salamtak
-    kind: chunk
-    importance: 3
-    text:
-      ar: سلامتك / سلامتكِ
-      heTranslit: סַלַאמִתַכּ / סַלַאמִתִכּ
-      byGender:
-        m:
-          ar: سلامتك
-          heTranslit: סַלַאמִתַכּ
-        f:
-          ar: سلامتكِ
-          heTranslit: סַלַאמִתִכּ
-    he:
-      - רפואה שלמה
-      - תרגיש טוב / תרגישי טוב
-    pos: phrase
-    audio: []
-    introducedIn: u16.l3
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.sukhune
-    kind: word
-    importance: 4
-    text:
-      ar: سخونة
-      heTranslit: סֻח'וּנֶה
-    he:
-      - חום
-    pos: noun
-    msaContrast:
-      ar: حمّى
-      note: חום בטקסט רפואי; אומרים سخونة
-    hearAlso:
-      - ar: سخنة
-        heTranslit: סֻחְ'נֶה
-        region: חום קצר; התשובה הנדרשת سخونة
-      - ar: حمّى
-        heTranslit: חַמַּא
-        region: ספרותי; התשובה הנדרשת سخونة
-    audio: []
-    introducedIn: u16.l4
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.endi_sukhune
-    kind: chunk
-    importance: 3
-    text:
-      ar: عندي سخونة
-      heTranslit: עִנְדִי סֻח'וּנֶה
-    he:
-      - יש לי חום
-    pos: phrase
-    audio: []
-    introducedIn: u16.l4
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.bard
-    kind: word
-    importance: 4
-    text:
-      ar: برد
-      heTranslit: בַּרְד
-    he:
-      - צינון
-      - קור
-    pos: noun
-    audio: []
-    introducedIn: u16.l4
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.endi_bard
-    kind: chunk
-    importance: 3
-    text:
-      ar: عندي برد
-      heTranslit: עִנְדִי בַּרְד
-    he:
-      - יש לי צינון
-    pos: phrase
-    audio: []
-    introducedIn: u16.l4
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.3ind_doktor
-    kind: chunk
-    importance: 3
-    text:
-      ar: عند الدكتور / عند الدكتورة
-      heTranslit: עִנְד אִדֹּכְּתוֹר / עִנְד אִדֹּכְּתוֹרַה
-    he:
-      - אצל הרופא
-      - אצל הרופאה
-    pos: phrase
-    audio: []
-    introducedIn: u16.l4
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: g.feel_agree
-    kind: grammar
-    importance: 5
-    text:
-      ar: راسي بوجعني · إيدي بتوجعني · أنا تعبان/تعبانة · أنا مبسوط/مبسوطة · أنا زعلان/زعلانة · أنا مريض/مريضة · أنا خايف/خايفة
-      heTranslit: רַאסִי בּוֹגַ'עְנִי · אִידִי בְּתוּגַ'עְנִי · אַנַא תַּעְבַּאן/תַּעְבַּאנֶה · אַנַא מַבְּסוּט/מַבְּסוּטַה · אַנַא זַעְלַאן/זַעְלַאנֶה · אַנַא מַרִיץ'/מַרִיצַ'ה · אַנַא ח'ַאיֵף/ח'ַאיְפֶה
-    he:
-      - האיבר בוחר את הפועל; אני בוחר את התואר
-    audio: []
-    introducedIn: u16.l4
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.mish_ta3baan
-    kind: chunk
-    importance: 3
-    text:
-      ar: مش تعبان / مش تعبانة
-      heTranslit: מִש תַּעְבַּאן / מִש תַּעְבַּאנֶה
-      byGender:
-        m:
-          ar: مش تعبان
-          heTranslit: מִש תַּעְבַּאן
-        f:
-          ar: مش تعبانة
-          heTranslit: מִש תַּעְבַּאנֶה
-    he:
-      - אני לא עייף
-      - אני לא עייפה
-    pos: phrase
-    msaContrast:
-      ar: لست
-      note: ليس בבלוק-ליסט; אומרים مش
-    audio: []
-    introducedIn: u16.l4
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: w.tumm
-    kind: word
-    importance: 5
-    text:
-      ar: تمّ
-      heTranslit: תֻמּ
-    he:
-      - פה
-    pos: noun
-    msaContrast:
-      ar: فم
-      note: פה בטקסט כתוב; אומרים تمّ
-    hearAlso:
-      - ar: فم
-        heTranslit: פַם
-        region: ספרותי לפה; התשובה הנדרשת تمّ
-    audio: []
-    introducedIn: u16.l5
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.ruh_doktor
-    kind: chunk
-    importance: 4
-    text:
-      ar: روح عند الدكتور / روحي عند الدكتور
-      heTranslit: רוּח עִנְד אִדֹּכְּתוֹר / רוּחִי עִנְד אִדֹּכְּתוֹר
-      byGender:
-        m:
-          ar: روح عند الدكتور
-          heTranslit: רוּח עִנְד אִדֹּכְּתוֹר
-        f:
-          ar: روحي عند الدكتور
-          heTranslit: רוּחִי עִנְד אִדֹּכְּתוֹר
-    he:
-      - לך לרופא
-      - לכי לרופא
-    pos: phrase
-    msaContrast:
-      ar: اذهب إلى الطبيب
-      note: ذهب ו-إلى מספר הלימוד; אומרים روح عند الدكتور
-    audio: []
-    introducedIn: u16.l5
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.biddi_ashoof_doktor
-    kind: chunk
-    importance: 4
-    text:
-      ar: بدّي أشوف دكتور
-      heTranslit: בִּדִּי אַשׁוּף דֹּכְּתוֹר
-    he:
-      - אני רוצה לראות רופא
-    pos: phrase
-    msaContrast:
-      ar: أريد أن أرى الطبيب
-      note: أريد בבלוק-ליסט; אחרי بدّي ולא העבר شاف
-    audio: []
-    introducedIn: u16.l5
-    tags:
-      - u16
-    reviewStatus: draft
-  - id: c.biddi_artah
-    kind: chunk
-    importance: 4
-    text:
-      ar: بدّي أرتاح
-      heTranslit: בִּדִּי אַרְתַּאח
-    he:
-      - אני רוצה לנוח
-    pos: phrase
-    audio: []
-    introducedIn: u16.l5
-    tags:
-      - u16
-    reviewStatus: draft
+- id: w.raas
+  kind: word
+  importance: 4
+  text:
+    ar: راس
+    heTranslit: רַאס
+  he:
+  - ראש
+  pos: noun
+  hearAlso:
+  - ar: رأس
+    heTranslit: רַאס
+    region: אותו צליל; הכתיב הנדרש راس
+  audio: []
+  introducedIn: u16.l1
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.batn
+  kind: word
+  importance: 5
+  text:
+    ar: بطن
+    heTranslit: בַּטֶן
+  he:
+  - בטן
+  pos: noun
+  audio: []
+  introducedIn: u16.l1
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.iid
+  kind: word
+  importance: 5
+  text:
+    ar: إيد
+    heTranslit: אִיד
+  he:
+  - יד
+  pos: noun
+  msaContrast:
+    ar: يد
+    note: נשמעת כמו ספר; אומרים إيد
+  audio: []
+  introducedIn: u16.l1
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.3een
+  kind: word
+  importance: 5
+  text:
+    ar: عين
+    heTranslit: עֵין
+  he:
+  - עין
+  pos: noun
+  audio: []
+  introducedIn: u16.l1
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.sinn
+  kind: word
+  importance: 5
+  text:
+    ar: سنّ
+    heTranslit: סִנּ
+  he:
+  - שן
+  pos: noun
+  audio: []
+  introducedIn: u16.l1
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.ijr
+  kind: word
+  importance: 5
+  text:
+    ar: إجر
+    heTranslit: אִגְ'ר
+  he:
+  - רגל
+  pos: noun
+  msaContrast:
+    ar: رجل
+    note: ספרותית לרגל וגם מתבלבלת עם גבר
+  hearAlso:
+  - ar: رجّال
+    heTranslit: רַגַּ'אל
+    region: גבר לא רגל; לא פריט
+  - ar: رجل
+    heTranslit: רִגְ'ל
+    region: ספרותי לרגל; התשובה הנדרשת إجر
+  audio: []
+  introducedIn: u16.l1
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.dahr
+  kind: word
+  importance: 5
+  text:
+    ar: ضهر
+    heTranslit: צַ'הַר
+  he:
+  - גב
+  pos: noun
+  hearAlso:
+  - ar: ظهر
+    heTranslit: טַ'הַר
+    region: אם מאייתים כמו צהריים; התשובה הנדרשת ضهر
+  - ar: ضهري
+    heTranslit: צַ'הְרִי
+    region: עם סיומת שלי; האיות ظهر לא נדרש
+  audio: []
+  introducedIn: u16.l1
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.halq
+  kind: word
+  importance: 5
+  text:
+    ar: حلق
+    heTranslit: חַלְא
+  he:
+  - גרון
+  pos: noun
+  audio: []
+  introducedIn: u16.l2
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.udn
+  kind: word
+  importance: 5
+  text:
+    ar: دان
+    heTranslit: דַאן
+  he:
+  - אוזן
+  pos: noun
+  msaContrast:
+    ar: أذن
+    note: צורה מילונית; התשובה הנדרשת دان
+  hearAlso:
+  - ar: أذن
+    heTranslit: אֻדְ'ן
+    region: מילוני; התשובה הנדרשת دان
+  - ar: إذن
+    heTranslit: אֻדְ'ן
+    region: מילוני; התשובה הנדרשת دان
+  audio: []
+  introducedIn: u16.l2
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.shu_maalak
+  kind: chunk
+  importance: 3
+  text:
+    ar: شو مالك؟ / شو مالكِ؟
+    heTranslit: שוּ מַאלַכּ? / שוּ מַאלִכּ?
+    byGender:
+      m:
+        ar: شو مالك؟
+        heTranslit: שוּ מַאלַכּ?
+      f:
+        ar: شو مالكِ؟
+        heTranslit: שוּ מַאלִכּ?
+  he:
+  - מה יש לך?
+  pos: phrase
+  msaContrast:
+    ar: ما بك
+    note: ماذا בבלוק-ליסט; אומרים شو مالك
+  hearAlso:
+  - ar: شو فيك؟
+    heTranslit: שוּ פִיכּ?
+    region: גם נשמע; התשובה הנדרשת شو مالك
+  - ar: شو فيكِ؟
+    heTranslit: שוּ פִיכִּ?
+    region: גם נשמע; התשובה הנדרשת شو مالكِ
+  audio: []
+  introducedIn: u16.l2
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.booja3ni
+  kind: chunk
+  importance: 2
+  text:
+    ar: بوجعني
+    heTranslit: בּוֹגַ'עְנִי
+  he:
+  - כואב לי
+  pos: verb
+  msaContrast:
+    ar: يؤلمني
+    note: פועל מספר הלימוד; אצלנו האיבר הוא הנושא
+  hearAlso:
+  - ar: بيوجعني
+    heTranslit: בִּיוּגַ'עְנִי
+    region: עם י; התשובה הנדרשת بوجعني
+  audio: []
+  introducedIn: u16.l2
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.btuuja3ni
+  kind: chunk
+  importance: 3
+  text:
+    ar: بتوجعني
+    heTranslit: בְּתוּגַ'עְנִי
+  he:
+  - כואבת לי
+  pos: verb
+  audio: []
+  introducedIn: u16.l2
+  tags:
+  - u16
+  reviewStatus: draft
+- id: f.booja3ni_X
+  kind: frame
+  importance: 3
+  text:
+    ar: بوجعني ___ / بتوجعني ___
+    heTranslit: בּוֹגַ'עְנִי ___ / בְּתוּגַ'עְנִי ___
+  he:
+  - כואב לי ___ / כואבת לי ___
+  pos: phrase
+  audio: []
+  introducedIn: u16.l2
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.ma_booja3ni
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما بوجعني / ما بتوجعني
+    heTranslit: מַא בּוֹגַ'עְנִי / מַא בְּתוּגַ'עְנִי
+  he:
+  - לא כואב לי
+  - לא כואבת לי
+  pos: phrase
+  audio: []
+  introducedIn: u16.l2
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.ta3baan
+  kind: word
+  importance: 4
+  text:
+    ar: تعبان / تعبانة
+    heTranslit: תַּעְבַּאן / תַּעְבַּאנֶה
+    byGender:
+      m:
+        ar: تعبان
+        heTranslit: תַּעְבַּאן
+      f:
+        ar: تعبانة
+        heTranslit: תַּעְבַּאנֶה
+  he:
+  - עייף / עייפה
+  - לא מרגיש טוב / לא מרגישה טוב
+  pos: adj
+  msaContrast:
+    ar: متعب
+    note: בינוני ספרותי
+  audio: []
+  introducedIn: u16.l3
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.mabsoot
+  kind: word
+  importance: 4
+  text:
+    ar: مبسوط / مبسوطة
+    heTranslit: מַבְּסוּט / מַבְּסוּטַה
+    byGender:
+      m:
+        ar: مبسوط
+        heTranslit: מַבְּסוּט
+      f:
+        ar: مبسوطة
+        heTranslit: מַבְּסוּטַה
+  he:
+  - שמח / שמחה
+  pos: adj
+  msaContrast:
+    ar: سعيد
+    note: שמח של ספר; אומרים مبسوط
+  audio: []
+  introducedIn: u16.l3
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.za3laan
+  kind: word
+  importance: 4
+  text:
+    ar: زعلان / زعلانة
+    heTranslit: זַעְלַאן / זַעְלַאנֶה
+    byGender:
+      m:
+        ar: زعلان
+        heTranslit: זַעְלַאן
+      f:
+        ar: زعلانة
+        heTranslit: זַעְלַאנֶה
+  he:
+  - מוטרד / מוטרדת
+  pos: adj
+  msaContrast:
+    ar: حزين
+    note: עצוב של ספר; زعلان רחב יותר
+  audio: []
+  introducedIn: u16.l3
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.mareed
+  kind: word
+  importance: 4
+  text:
+    ar: مريض / مريضة
+    heTranslit: מַרִיץ' / מַרִיצַ'ה
+    byGender:
+      m:
+        ar: مريض
+        heTranslit: מַרִיץ'
+      f:
+        ar: مريضة
+        heTranslit: מַרִיצַ'ה
+  he:
+  - חולה
+  pos: adj
+  hearAlso:
+  - ar: عيّان
+    heTranslit: עַיַּאן
+    region: נשמע; התשובה הנדרשת مريض. התעתיק משורת הדקדוק
+  - ar: عيّانة
+    heTranslit: עַיַּאנֶה
+    region: נשמע; התשובה הנדרשת مريضة
+  audio: []
+  introducedIn: u16.l3
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.khaayef
+  kind: word
+  importance: 4
+  text:
+    ar: خايف / خايفة
+    heTranslit: ח'ַאיֵף / ח'ַאיְפֶה
+    byGender:
+      m:
+        ar: خايف
+        heTranslit: ח'ַאיֵף
+      f:
+        ar: خايفة
+        heTranslit: ח'ַאיְפֶה
+  he:
+  - מפחד / מפחדת
+  pos: adj
+  audio: []
+  introducedIn: u16.l3
+  tags:
+  - u16
+  reviewStatus: draft
+- id: f.ana_mood_X
+  kind: frame
+  importance: 1
+  text:
+    ar: أنا ___
+    heTranslit: אַנַא ___
+  he:
+  - אני ___
+  pos: phrase
+  audio: []
+  introducedIn: u16.l3
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.salamtak
+  kind: chunk
+  importance: 3
+  text:
+    ar: سلامتك / سلامتكِ
+    heTranslit: סַלַאמִתַכּ / סַלַאמִתִכּ
+    byGender:
+      m:
+        ar: سلامتك
+        heTranslit: סַלַאמִתַכּ
+      f:
+        ar: سلامتكِ
+        heTranslit: סַלַאמִתִכּ
+  he:
+  - רפואה שלמה
+  - תרגיש טוב / תרגישי טוב
+  pos: phrase
+  audio: []
+  introducedIn: u16.l3
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.sukhune
+  kind: word
+  importance: 4
+  text:
+    ar: سخونة
+    heTranslit: סֻח'וּנֶה
+  he:
+  - חום
+  pos: noun
+  msaContrast:
+    ar: حمّى
+    note: חום בטקסט רפואי; אומרים سخونة
+  hearAlso:
+  - ar: سخنة
+    heTranslit: סֻחְ'נֶה
+    region: חום קצר; התשובה הנדרשת سخونة
+  - ar: حمّى
+    heTranslit: חַמַּא
+    region: ספרותי; התשובה הנדרשת سخونة
+  audio: []
+  introducedIn: u16.l4
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.endi_sukhune
+  kind: chunk
+  importance: 3
+  text:
+    ar: عندي سخونة
+    heTranslit: עִנְדִי סֻח'וּנֶה
+  he:
+  - יש לי חום
+  pos: phrase
+  audio: []
+  introducedIn: u16.l4
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.bard
+  kind: word
+  importance: 4
+  text:
+    ar: برد
+    heTranslit: בַּרְד
+  he:
+  - צינון
+  - קור
+  pos: noun
+  audio: []
+  introducedIn: u16.l4
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.endi_bard
+  kind: chunk
+  importance: 3
+  text:
+    ar: عندي برد
+    heTranslit: עִנְדִי בַּרְד
+  he:
+  - יש לי צינון
+  pos: phrase
+  audio: []
+  introducedIn: u16.l4
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.3ind_doktor
+  kind: chunk
+  importance: 3
+  text:
+    ar: عند الدكتور / عند الدكتورة
+    heTranslit: עִנְד אִדֹּכְּתוֹר / עִנְד אִדֹּכְּתוֹרַה
+  he:
+  - אצל הרופא
+  - אצל הרופאה
+  pos: phrase
+  audio: []
+  introducedIn: u16.l4
+  tags:
+  - u16
+  reviewStatus: draft
+- id: g.feel_agree
+  kind: grammar
+  importance: 5
+  text:
+    ar: راسي بوجعني · إيدي بتوجعني · أنا تعبان/تعبانة · أنا مبسوط/مبسوطة · أنا زعلان/زعلانة · أنا مريض/مريضة · أنا خايف/خايفة
+    heTranslit: רַאסִי בּוֹגַ'עְנִי · אִידִי בְּתוּגַ'עְנִי · אַנַא תַּעְבַּאן/תַּעְבַּאנֶה · אַנַא מַבְּסוּט/מַבְּסוּטַה · אַנַא זַעְלַאן/זַעְלַאנֶה · אַנַא מַרִיץ'/מַרִיצַ'ה · אַנַא ח'ַאיֵף/ח'ַאיְפֶה
+  he:
+  - האיבר בוחר את הפועל; אני בוחר את התואר
+  audio: []
+  introducedIn: u16.l4
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.mish_ta3baan
+  kind: chunk
+  importance: 3
+  text:
+    ar: مش تعبان / مش تعبانة
+    heTranslit: מִש תַּעְבַּאן / מִש תַּעְבַּאנֶה
+    byGender:
+      m:
+        ar: مش تعبان
+        heTranslit: מִש תַּעְבַּאן
+      f:
+        ar: مش تعبانة
+        heTranslit: מִש תַּעְבַּאנֶה
+  he:
+  - אני לא עייף
+  - אני לא עייפה
+  pos: phrase
+  msaContrast:
+    ar: لست
+    note: ليس בבלוק-ליסט; אומרים مش
+  audio: []
+  introducedIn: u16.l4
+  tags:
+  - u16
+  reviewStatus: draft
+- id: w.tumm
+  kind: word
+  importance: 5
+  text:
+    ar: تمّ
+    heTranslit: תֻמּ
+  he:
+  - פה
+  pos: noun
+  msaContrast:
+    ar: فم
+    note: פה בטקסט כתוב; אומרים تمّ
+  hearAlso:
+  - ar: فم
+    heTranslit: פַם
+    region: ספרותי לפה; התשובה הנדרשת تمّ
+  audio: []
+  introducedIn: u16.l5
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.ruh_doktor
+  kind: chunk
+  importance: 4
+  text:
+    ar: روح عند الدكتور / روحي عند الدكتور
+    heTranslit: רוּח עִנְד אִדֹּכְּתוֹר / רוּחִי עִנְד אִדֹּכְּתוֹר
+    byGender:
+      m:
+        ar: روح عند الدكتور
+        heTranslit: רוּח עִנְד אִדֹּכְּתוֹר
+      f:
+        ar: روحي عند الدكتور
+        heTranslit: רוּחִי עִנְד אִדֹּכְּתוֹר
+  he:
+  - לך לרופא
+  - לכי לרופא
+  pos: phrase
+  msaContrast:
+    ar: اذهب إلى الطبيب
+    note: ذهب ו-إلى מספר הלימוד; אומרים روح عند الدكتور
+  audio: []
+  introducedIn: u16.l5
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.biddi_ashoof_doktor
+  kind: chunk
+  importance: 4
+  text:
+    ar: بدّي أشوف دكتور
+    heTranslit: בִּדִּי אַשׁוּף דֹּכְּתוֹר
+  he:
+  - אני רוצה לראות רופא
+  pos: phrase
+  msaContrast:
+    ar: أريد أن أرى الطبيب
+    note: أريد בבלוק-ליסט; אחרי بدّي ולא העבר شاف
+  audio: []
+  introducedIn: u16.l5
+  tags:
+  - u16
+  reviewStatus: draft
+- id: c.biddi_artah
+  kind: chunk
+  importance: 4
+  text:
+    ar: بدّي أرتاح
+    heTranslit: בִּדִּי אַרְתַּאח
+  he:
+  - אני רוצה לנוח
+  pos: phrase
+  audio: []
+  introducedIn: u16.l5
+  tags:
+  - u16
+  reviewStatus: draft
