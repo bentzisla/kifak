@@ -1,9 +1,11 @@
 import type { ArText, Gender } from '@app/content-schema';
 import { resolveGender } from '@app/core';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { ArabicText } from '@/ui';
+import { AppText, ArabicText, space } from '@/ui';
 
+import { alignStart } from './layout';
+import { useTranslitFade } from './useTranslitFade';
 import { GlossableArabic } from './WordGloss';
 
 interface Props {
@@ -24,23 +26,41 @@ interface Props {
 
 /**
  * The player's single way to show Arabic: gender-resolved, vocalized + transliteration when the global
- * switch is on (T3), clean Arabic otherwise (T0).
+ * switch is on (T3), clean Arabic otherwise (T0). With the switch on "auto", the transliteration of a well-known word
+ * (FSRS stability >= 21 days) is hidden behind a small "הצג תעתיק" tap (ADR 0008 §4, see `useTranslitFade`).
  */
 export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, align = 'center', glossable = false, asPhrase = false }: Props) {
   const resolved = resolveGender(text, gender);
+  const fade = useTranslitFade(text, gender, showTranslit);
+  const translit = showTranslit && !fade.hidden;
   // Chat bubbles (`start`) keep Arabic RTL-right-aligned; prompts stay centered.
   const textAlign = align === 'center' ? 'center' : 'right';
   const frame = align === 'center' ? styles.center : styles.start;
-  if (glossable) {
-    return (
-      <View style={frame}>
-        <GlossableArabic text={resolved} showTranslit={showTranslit} size={size} color={color} align={align} asPhrase={asPhrase} />
-      </View>
-    );
-  }
   return (
     <View style={frame}>
-      <ArabicText text={resolved} size={size} tier={showTranslit ? 'T3' : 'T0'} color={color} style={{ textAlign }} />
+      {glossable ? (
+        <GlossableArabic text={resolved} showTranslit={translit} size={size} color={color} align={align} asPhrase={asPhrase} />
+      ) : (
+        <ArabicText text={resolved} size={size} tier={translit ? 'T3' : 'T0'} color={color} style={{ textAlign }} />
+      )}
+      {fade.hidden ? (
+        <Pressable
+          testID="translit-reveal"
+          accessibilityRole="button"
+          accessibilityLabel="הצג תעתיק"
+          hitSlop={12}
+          onPress={(e) => {
+            // Inside an answer card the tap is the card's own; this one only reveals.
+            (e as { stopPropagation?: () => void }).stopPropagation?.();
+            fade.reveal();
+          }}
+          style={[styles.reveal, { alignSelf: align === 'center' ? 'center' : alignStart }]}
+        >
+          <AppText variant="heCaption" color="primary" style={{ textDecorationLine: 'underline' }}>
+            הצג תעתיק
+          </AppText>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -50,4 +70,5 @@ const styles = StyleSheet.create({
   // instead of painting past the screen edge.
   center: { alignItems: 'center', alignSelf: 'stretch', maxWidth: '100%', minWidth: 0 },
   start: { alignItems: 'stretch', alignSelf: 'stretch', maxWidth: '100%', minWidth: 0 },
+  reveal: { paddingVertical: space.s2, paddingHorizontal: space.s3 },
 });
