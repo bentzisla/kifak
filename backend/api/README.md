@@ -2,7 +2,7 @@
 
 The backend of the app: one Cloudflare Worker (Hono router, Drizzle on D1) that serves the API under `/v1/*` and, as static assets of the same origin, the web app and content packs. Decisions are in [ADR 0007](../../docs/adr/0007-accounts-backend-sync-friends.md) and [the plan, section 3](../../docs/plans/2026-10-next-level.md).
 
-It has Sign in with Google, the sync endpoint, the profile endpoints and the account deletion page. It also serves the web app at `/` and the content packs at `/content/`. Friends come in a later work package. The wire format shared with the app lives in `packages/sync-protocol`.
+It has Sign in with Google, the sync endpoint, the profile endpoints, the friends endpoints (follows, blocks, search, invites, reports), the invite landing page and the account deletion page. It also serves the web app at `/` and the content packs at `/content/`. The wire format shared with the app lives in `packages/sync-protocol`.
 
 ```
 src/index.ts          the deployed Worker: createApp() with the real dependencies
@@ -10,11 +10,18 @@ src/app.ts            createApp(deps): request id, /v1 router, /account, asset f
 src/deps.ts           AppDeps (Google key set, clock): what tests replace; defaultDeps() is production
 src/routes/v1.ts      everything under /v1 (mount new routers above the 404 catch-all)
 src/routes/auth.ts    /v1/auth/google, /refresh, /logout
-src/routes/me.ts      /v1/me (GET, PATCH, DELETE)
+src/routes/me.ts      /v1/me (GET, PATCH: name, handle, visibility, searchable; DELETE)
 src/routes/sync.ts    /v1/sync
+src/routes/friends.ts /v1/follows, /following, /followers, /blocks
+src/routes/users.ts   /v1/users/search and /v1/users/:id/summary
+src/routes/invites.ts /v1/invites (the caller's code, what a code leads to, accepting it)
+src/routes/reports.ts /v1/reports
+src/routes/invitePage.ts GET /i/:code, the public landing page of a shared invite link
 src/routes/account.ts GET /account/delete (static Hebrew/English page)
 src/auth/             gate.ts (the auth middleware), google.ts (ID token check), tokens.ts (access/refresh tokens), view.ts
 src/sync/             screen.ts (per-event checks), plan.ts (duplicates, caps, quota), activity.ts + stats.ts (user_stats), limits.ts
+src/friends/          relations.ts (relation + block checks), follow.ts and block.ts (the atomic writes), views.ts (friend rows and their order),
+                      inviteCode.ts, handleBlocklist.ts (reserved and offensive handles), http.ts (404 and 429 helpers)
 src/lib/              rate limiter, bounded body reader, uuidv7, text helpers
 src/http.ts           apiError() and the error handler (never leaks stack traces or personal data)
 src/env.ts            Env: the bindings (DB, ASSETS, GOOGLE_CLIENT_IDS, APP_ORIGIN, JWT_SECRET)
@@ -35,12 +42,43 @@ Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything 
 | `POST /v1/auth/refresh` | `RefreshRequest {refreshToken}` → `AuthResponse` (the refresh token is rotated). 401 `invalid_refresh`, `refresh_reused` (the previous token was replayed: the session is revoked) |
 | `POST /v1/auth/logout` | none → 204; revokes the session of the access token |
 | `GET /v1/me` | → `MeResponse` |
-| `PATCH /v1/me` | `{displayName?}` (1 to 40, trimmed) → `MeResponse` |
+| `PATCH /v1/me` | `{displayName?, handle?, visibility?, searchable?}` → `MeResponse`. `handle`: after trimming and lower-casing `^[a-z][a-z0-9_]{2,19}$`, or 3 to 20 Hebrew letters (א-ת) with no mixing, and not on the blocklist: 400 `handle_invalid`; taken (case-insensitively) 409 `handle_taken`. `visibility`: `followers` or `private`. `searchable`: boolean. A bad field changes nothing |
 | `DELETE /v1/me` | → 204; deletes the user row, the foreign keys cascade to events, sessions, prefs and stats |
 | `POST /v1/sync` | `SyncRequest` (`{deviceId, schemaVersion, cursor, push[≤200], clientStats?}`) → `SyncResponse` (`{accepted, rejected[{id, reason}], pull, cursor, hasMore, stats}`). 409 `upgrade_required`, 413 over 1 MB |
 | `GET /account/delete` | static page (Hebrew RTL, with an English part) on how to delete the account; no sign-in |
+| `GET /i/:code` | the landing page of a shared invite link (Hebrew RTL HTML, strict CSP, no sign-in): the inviter's display name and handle, a button to `arabicduolingo://add/<code>` and a link to `/add/<code>`. An unknown or malformed code gets the same page without the inviter. 60 views a minute per IP |
 
 Access token: HS256 JWT, claims `sub` (user id), `sid` (auth session id), `iat`, `exp` = 1 hour; the gate checks the signature, then the live session row (not revoked, not expired). Refresh token: 32 random bytes, base64url; only its SHA-256 is stored; 180 days from the last rotation; each use rotates it and moves the old hash to `prev_refresh_hash`. The client must refresh single-flight per device and store the new token before using it: a lost response or two simultaneous refreshes look like a replay and end the session.
+
+### Friends (ADR 0007 §6)
+
+All of these need a token. The caller is always the token's user; a person in the path or body is only ever the *other* side. A path id that is not a UUID is a 404. `Relation` is `none | following | requested | follows_you` (`self` is added for summaries and invites of oneself).
+
+| Route | Body → response, errors |
+|---|---|
+| `GET /v1/users/search?handle=` | → `{users: {id, displayName, handle, relation, private}[]}`: the exact handle first, then handles that start with it, at most 20, only `searchable` people, never the caller or anyone in a block with the caller. 3 to 20 characters after trimming and lower-casing (a leading `@` is ignored): 400 under 3, an empty list for text no handle can match. 20 searches a minute per user: 429. No avatar |
+| `POST /v1/follows/:userId` | → `{relation: 'following' \| 'requested'}`. A private account makes it `requested` (pending); a repeat is harmless; a pending request to an account that has since opened becomes `following`; an active follow is never downgraded. 409 `handle_required` (the caller has no handle), 409 `following_limit` (200 follows and requests), 400 `self_follow`, 404 (unknown, malformed, or blocked either way) |
+| `DELETE /v1/follows/:userId` | → 204 always: unfollows or cancels a request |
+| `GET /v1/following` | → `{following: FriendRow[], requests: {id, displayName, handle}[], followersCount}`. Only ACTIVE follows, most recent activity first (people with none last), then name, never XP. `FriendRow = {id, displayName, handle, avatarUrl, streakCurrent, lastActiveDay, weekDaysMask, weekStart, strengthenedWeek, currentStepId, completedLessons}` and has no XP field. `weekDaysMask` bit i (0 = Sunday) is a session on day i of the week starting `weekStart`; a reader whose current Sunday is later shows the week empty. `requests` are the newest 50 incoming pending requests; `followersCount` counts active followers up to 1000 |
+| `GET /v1/followers` | → `{followers: {id, displayName, handle, avatarUrl}[]}`: active followers, newest first, at most 200 |
+| `POST /v1/followers/:userId/approve` | → 204 (also when already active); 404 when that person has no request to the caller |
+| `DELETE /v1/followers/:userId` | → 204 always: removes a follower or declines a request, silently |
+| `POST /v1/blocks/:userId` | → 204. Also removes every follow and request between the two, both ways, in one transaction. Idempotent; looks the same whether or not the other person had blocked first. 400 `self_block`, 404 unknown, 409 `block_limit` (500) |
+| `DELETE /v1/blocks/:userId` | → 204 always; follows are not restored |
+| `GET /v1/blocks` | → `{blocked: {id, displayName, handle, avatarUrl: null}[]}`: the caller's own blocks, newest first, at most 200 |
+| `GET /v1/users/:userId/summary` | the caller themselves (`relation: 'self'`) or an active follower: `{...FriendRow, relation, locked: false, private, streakLongest, totalXp}`. Everyone else: `{id, displayName, handle, relation, locked: true, private}`. 404 for unknown, malformed and blocked-either-way, all with the same body |
+| `POST /v1/invites` | → `{code, url}`: the caller's permanent code (10 characters of `23456789ABCDEFGHJKMNPQRSTUVWXYZ`, from the CSPRNG), created on the first call; `url` is `<APP_ORIGIN or the request origin>/i/<code>`. No handle needed |
+| `GET /v1/invites/:code` | → `{inviter: {id, displayName, handle}, relation}`. Codes are read in any case. 404 unknown, malformed or the inviter is in a block with the caller. 30 lookups and accepts a minute per user: 429 |
+| `POST /v1/invites/:code/accept` | → `{userId, relation: 'following' \| 'requested'}`: follows the inviter under the rules of `POST /v1/follows`. 400 `self_invite`, 409 `handle_required`, 404 as above |
+| `POST /v1/reports` | `{userId, reason: 'handle' \| 'name' \| 'other', note?: ≤ 300}` → 204. The reporter is the token's user. 5 a day per reporter: 429. 400 for oneself or a bad body, 404 unknown. Stored in `reports` for manual handling; nobody is notified |
+
+Privacy and relationship rules, all enforced on the server:
+
+- **Who sees what.** Stats (streak, week, step, level, XP caption) go only to the person themselves and to people who actively follow them. A pending request, a stranger and a blocked person get the locked summary or a 404. `avatarUrl` appears only for active relations and never in search. No response carries an email, a Google subject or XP in a list. A private account (`visibility: 'private'`) only changes how a follow starts (pending, until approved); people who already follow stay when an account turns private, and pending requests stay pending when it opens (the owner can still approve them).
+- **Blocks.** One block removes every follow between the two people and no follow can be made while it exists: the follow is one conditional `INSERT ... SELECT` that checks the block, the target and the caller's handle in the same statement, and the block is written before the follows are deleted, in one transaction, so a racing follow either goes away with the block or writes nothing. On top of that every query that returns another person's data checks both directions of `blocks` itself (`notBlockedWith`), so even a stale follow row would not show someone. A block hides each person from the other in search, summaries, lists and invites, and the answer is the same 404 as for a person who does not exist.
+- **No IDOR.** Every write names the caller on one side: unfollow deletes `follower_id = me`, approve and remove-follower use `followee_id = me`, block and unblock use `blocker_id = me`, the report's reporter is the token's user. The only ids that come from a path or body are the other side, and an id that is not a UUID is a 404 without a query.
+- **Deletion.** Every foreign key is `ON DELETE CASCADE`: deleting an account removes the follows it is on either side of, the blocks it made or received, its invite code and the reports it made or that name it.
+- **Handles** are stored lower-case (Hebrew as it is) and are unique case-insensitively (`users.handle UNIQUE` plus a unique index on `lower(handle)`). The blocklist (`src/friends/handleBlocklist.ts`) holds words that look official ("admin", "support") and a short list of slurs and profanity; long words match anywhere in the handle, short or ambiguous ones only as the whole handle, digits are read both as dropped and as letters ("adm1n"). A few innocent names that contain a long listed word are refused too; the person picks another handle.
 
 ### Sync semantics
 
@@ -48,11 +86,11 @@ Access token: HS256 JWT, claims `sub` (user id), `sid` (auth session id), `iat`,
 - Per-event rejections (the rest of the batch still goes through): `invalid_event: <field>`, `created_in_future` (more than 1 day ahead), `created_too_old` (before 2025), `updated_in_future` (prefs), `bad_local_day` (a session whose `localDay` is more than 2 days from the UTC date of `createdAt`), `too_many_sessions` (40 per local day, stored plus earlier in the batch; duplicates never count), `quota_exceeded` (50,000 events or 64 MB per user), `id_conflict`.
 - Pull: this user's events with `seq > cursor` in seq order, at most 500 events and about 2 MB per page, never including the ids pushed in the same request; `cursor` is the last returned seq (the input cursor when nothing is returned). Consequence: a device gets its own pushed events back once on its next sync; the merge is a set union by id, so this is harmless.
 - Account prefs are not stored a second time: a device merges the pulled `prefs` events with core's `mergePrefs` (last writer wins per field). The `account_prefs` table is unused for now.
-- `user_stats` is updated only when a push inserted something (or `clientStats` changed): `total_xp` is incremented in SQL by the XP of the newly inserted sessions; streak, `last_active_day` and `week_xp` are recomputed from the log (the newest 400 active days). `weekStart` is the Sunday of the week of `last_active_day` (Israeli weeks), so a reader that sees a `weekStart` older than the current Sunday shows the week as 0, and `streak_current` is the run that ends on `last_active_day` (show 0 when that is before yesterday). `clientStats` (learned items, strengthened this week, current step) are stored as given and are display-only. Baseline events are stored and synced but do not feed the server stats yet.
+- `user_stats` is updated only when a push inserted something (or `clientStats` changed): `total_xp` is incremented in SQL by the XP of the newly inserted sessions; streak, `last_active_day` and `week_xp` are recomputed from the log (the newest 400 active days). `weekStart` is the Sunday of the week of `last_active_day` (Israeli weeks), so a reader that sees a `weekStart` older than the current Sunday shows the week as 0, and `streak_current` is the run that ends on `last_active_day` (show 0 when that is before yesterday). `week_days_mask` (bit i = a session on day i of that same week, Sunday = 0) is derived from the same query as the week's XP, so it costs no extra read and starts over by itself when a session opens a new week; a session from an earlier week sets no bit. `clientStats` (learned items, strengthened this week, current step, and the optional `completedLessons` that friends turn into a level; an older client that leaves it out keeps the stored value) are stored as given and are display-only. Baseline events are stored and synced but do not feed the server stats yet.
 
 ### Limits and abuse
 
-- Rate limit: 10 requests/minute per IP on `/auth/google`, 30 on `/auth/refresh`, 60 per signed-in user on everything else. It is an in-memory sliding window **per isolate**, so best effort only (several isolates multiply it, a recycled isolate forgets it); it blunts a noisy client, it is not a security boundary.
+- Rate limit: 10 requests/minute per IP on `/auth/google`, 30 on `/auth/refresh`, 60 per signed-in user on everything else, and tighter budgets on the friends routes that can be used to probe (search 20 a minute, invite lookups 30 a minute, reports 5 a day, invite page 60 a minute per IP). It is an in-memory sliding window **per isolate**, so best effort only (several isolates multiply it, a recycled isolate forgets it); it blunts a noisy client, it is not a security boundary.
 - Bodies: 16 KB on auth and profile routes, 1 MB on sync (the header and the stream are both checked).
 - Nothing from a token, an email, a name or a request body is logged or put in an error message.
 
@@ -67,6 +105,17 @@ Access token: HS256 JWT, claims `sub` (user id), `sid` (auth session id), `iat`,
 | sync pushing k sessions | as above | 5k + 1 | 6 |
 | sign-in (new / existing user) | 2 / 8 | 10 / 6 | 2 |
 | refresh | ~4 | 3 | 2 |
+| `GET /v1/following`, 50 friends + 3 requests + 20 followers | ~180 (3 per friend, 1 per follower counted, 2 per request) | 0 | 2 |
+| `GET /v1/following`, 200 friends + over 1000 followers | ~1,600 (the count stops at 1000) | 0 | 2 |
+| `GET /v1/followers`, 50 followers | ~100 | 0 | 2 |
+| `GET /v1/users/search`, 400 handles share the prefix | ~21 (one per result) | 0 | 2 |
+| `GET /v1/users/:id/summary`, `GET /v1/invites/:code` | ~4 / ~3 | 0 | 2 |
+| follow (new / repeat), accept an invite | ~7 / ~15, ~8 | 2 / 0, 2 | 2 / 3, 3 |
+| unfollow, block, unblock | ~2, ~7, ~2 | 1, 2, 1 | 2 |
+| create the invite code (new / existing), `GET /i/:code` | 2 / ≤5, 2 | 2 / 0, 0 | 3 / 2, 1 |
+| report, `PATCH /v1/me` with a handle | 5, 3 | 3, 3 | 2 |
+
+The friends reads are index-only seeks (the link tables are `WITHOUT ROWID`), the Friends list is sorted in code, and a block is checked with two separate `NOT EXISTS`: `test/friendsMigration.test.ts` asserts the query plans (no table scans, no sort step) and `test/friendsCost.test.ts` asserts the row counts above. D1 bills a sort step and the one-`NOT EXISTS`-with-`OR` plan at an extra row per person, which is why neither is used.
 
 So the free tier's 100,000 rows written per day is about 16,000 finished sessions, and the plan's "10 rows written per user per day" is closer to 30 (5 sessions x 6).
 
