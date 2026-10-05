@@ -11,6 +11,13 @@ import {
   type CheckResult,
   type Verdict,
 } from './answers';
+import {
+  constituentCredit,
+  constituentTextOfDialogueLine,
+  constituentTextOfPair,
+  constituentTexts,
+  type ConstituentCredit,
+} from './constituents';
 
 /**
  * Lesson session as an immutable state + pure reducer functions (state lives in Zustand in the app).
@@ -24,8 +31,9 @@ import {
  *    match_pairs is never re-queued (every pair was eventually matched; the mistake only costs accuracy);
  *  - `almost` and `correct` complete the exercise;
  *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict = whole dialogue re-queued;
- *  - item outcomes (FSRS grades) come from `testedItems`; pass `ctx.introducedBefore` (`introducedByLesson`) so Arabic
- *    shared with a later item is credited to the item the lesson has introduced.
+ *  - item outcomes (FSRS grades) come from `testedItems` (whole-text match) and, for the items inside a sentence, from
+ *    `constituentCredit` (token match, see constituents.ts); pass `ctx.introducedBefore` (`introducedByLesson`) so Arabic
+ *    shared with a later item is credited to the item the lesson has introduced, and no item is credited early.
  */
 
 export interface SessionPrefs {
@@ -46,10 +54,15 @@ export interface QueueEntry {
   attempt: number;
 }
 
-/** Accumulated per-item outcome across all attempts in this session. */
+/**
+ * Accumulated per-item outcome across all attempts in this session. `wrong` (again) and `almost` (hard) come from
+ * an exercise that is the item's whole text; `weak` (hard) from a sentence the item only occurs in, which was
+ * missed or almost right without the diff blaming this item. No flag at all = good.
+ */
 export interface ItemOutcome {
   wrong: boolean;
   almost: boolean;
+  weak: boolean;
 }
 
 export interface SessionState {
@@ -136,6 +149,8 @@ export function progress(state: SessionState, intra = 0): number {
   return Math.min(1, (state.completedGraded + passed + partial) / total);
 }
 
+const NO_OUTCOME: ItemOutcome = { wrong: false, almost: false, weak: false };
+
 function markItems(
   outcomes: Record<ItemId, ItemOutcome>,
   ids: readonly ItemId[],
@@ -143,10 +158,29 @@ function markItems(
 ): Record<ItemId, ItemOutcome> {
   const next = { ...outcomes };
   for (const id of ids) {
-    const prev = next[id] ?? { wrong: false, almost: false };
-    next[id] = { wrong: prev.wrong || verdict === 'wrong', almost: prev.almost || verdict === 'almost' };
+    const prev = next[id] ?? NO_OUTCOME;
+    next[id] = { ...prev, wrong: prev.wrong || verdict === 'wrong', almost: prev.almost || verdict === 'almost' };
   }
   return next;
+}
+
+function markConstituents(outcomes: Record<ItemId, ItemOutcome>, credit: ConstituentCredit): Record<ItemId, ItemOutcome> {
+  const next = { ...outcomes };
+  for (const id of credit.good) next[id] = next[id] ?? NO_OUTCOME;
+  for (const id of credit.weak) next[id] = { ...(next[id] ?? NO_OUTCOME), weak: true };
+  for (const id of credit.wrong) next[id] = { ...(next[id] ?? NO_OUTCOME), wrong: true };
+  return next;
+}
+
+/** Whole-text items first (their rules are exact), then the items inside the sentence that were not already graded. */
+function markExercise(
+  outcomes: Record<ItemId, ItemOutcome>,
+  whole: readonly ItemId[],
+  texts: readonly string[],
+  result: Pick<CheckResult, 'verdict' | 'diff'>,
+  ctx: AnswerContext,
+): Record<ItemId, ItemOutcome> {
+  return markConstituents(markItems(outcomes, whole, result.verdict), constituentCredit(texts, result, ctx, whole));
 }
 
 function recordItems(
@@ -159,7 +193,14 @@ function recordItems(
   if (exercise.kind === 'dialogue' && result.lines) {
     let out = outcomes;
     exercise.lines.filter(isUserTaskLine).forEach((line, i) => {
-      out = markItems(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), result.lines![i]?.verdict ?? result.verdict);
+      const lineResult = result.lines![i] ?? result;
+      out = markExercise(
+        out,
+        testedItemsOfDialogueLine(line, ctx.lexicon, ctx),
+        [constituentTextOfDialogueLine(line, ctx.addressGender)],
+        lineResult,
+        ctx,
+      );
     });
     return out;
   }
@@ -168,11 +209,11 @@ function recordItems(
     let out = outcomes;
     exercise.pairs.forEach((pair, i) => {
       const v: Verdict = result.verdict === 'wrong' && (!missed || missed.includes(i)) ? 'wrong' : 'correct';
-      out = markItems(out, testedItemsOfPair(pair, ctx.lexicon, ctx), v);
+      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx);
     });
     return out;
   }
-  return markItems(outcomes, testedItems(exercise, ctx.lexicon, ctx), result.verdict);
+  return markExercise(outcomes, testedItems(exercise, ctx.lexicon, ctx), constituentTexts(exercise, ctx), result, ctx);
 }
 
 /**

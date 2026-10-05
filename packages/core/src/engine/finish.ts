@@ -8,7 +8,11 @@ export interface SessionSummary {
   accuracy: number;
   xp: number;
   newItemsLearned: ItemId[];
-  /** One FSRS grade per tested item: wrong at least once -> again, else almost at least once -> hard, else good. */
+  /**
+   * One FSRS grade per item the lesson graded (a whole-text match, or an item inside a sentence) or introduced
+   * (`lesson.newItems`): wrong at least once -> again, else almost or weak at least once -> hard, else good.
+   * A new item with no in-lesson evidence is good: its intro card was its first exposure.
+   */
   itemGrades: { itemId: ItemId; grade: Grade }[];
   graded: number;
   firstTryCorrect: number;
@@ -27,8 +31,14 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
   }, 0);
   const itemGrades = Object.entries(state.itemOutcomes).map(([itemId, o]) => ({
     itemId,
-    grade: (o.wrong ? 'again' : o.almost ? 'hard' : 'good') as Grade,
+    grade: (o.wrong ? 'again' : o.almost || o.weak ? 'hard' : 'good') as Grade,
   }));
+  const hasGrade = new Set(itemGrades.map((g) => g.itemId));
+  for (const itemId of lesson.newItems) {
+    if (hasGrade.has(itemId)) continue;
+    hasGrade.add(itemId);
+    itemGrades.push({ itemId, grade: 'good' });
+  }
   return {
     accuracy,
     xp: lessonXp({ accuracy, speakCount }),
