@@ -1,249 +1,193 @@
-import { useAppStore, courseUnitIds, getUnit, contentDownloadsEnabled, course } from '@/data';
-import { AppText, Button, Card, Icon, ProgressBar, Screen, useTheme } from '@/ui';
 import { useRouter } from 'expo-router';
-import { Platform, Pressable, View, Alert, ScrollView } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 
-import { Divider, SectionTitle } from '@/features/profile/parts';
-import { formatBytes, getStatusLabel } from './labels';
+import { contentDownloadsEnabled, course, useAppStore } from '@/data';
+import { getConnection } from '@/data/packs/network';
+import type { UnitContentStatus } from '@/data/store/contentStatus';
+import { AppText, Button, Card, Icon, Screen, useTheme, type IconName } from '@/ui';
 
+import { ltr } from '@/features/account/format';
+import { Divider, SectionTitle, SwitchRow } from '@/features/profile/parts';
+import { formatBytes, getQueuedReasonLabel, getStatusLabel } from './labels';
+
+const KEEP_LABEL = { completed: 'התחלתם אותה', current: 'היחידה הנוכחית', next: 'מהשתיים הבאות' } as const;
+
+/** Bytes this device holds for a unit beyond the app itself: a downloaded pack, or a newer copy of a bundled unit. */
+const downloadedBytes = (s: UnitContentStatus | undefined): number =>
+  s && (s.state === 'downloaded' || s.state === 'bundled') ? (s.bytes ?? 0) : 0;
+
+const STATUS_ICON: Record<UnitContentStatus['state'], { name: IconName; color: 'textSecondary' | 'success' | 'primary' | 'error' }> = {
+  bundled: { name: 'check', color: 'textSecondary' },
+  downloaded: { name: 'checkCircle', color: 'success' },
+  downloading: { name: 'download', color: 'primary' },
+  queued: { name: 'clock', color: 'textSecondary' },
+  missing: { name: 'cloudOff', color: 'textSecondary' },
+  failed: { name: 'info', color: 'error' },
+};
+
+/**
+ * Settings → Storage & offline (docs/screens/offline-storage.md): what is kept on the device, the mobile-data switch,
+ * and download / delete per unit. Only reachable when downloads are enabled (a backend is configured, native).
+ */
 export function StorageScreen() {
   const { theme } = useTheme();
   const router = useRouter();
-
-  // Only render if downloads are enabled
-  if (!contentDownloadsEnabled()) {
-    return null;
-  }
-
   const contentStatus = useAppStore((s) => s.contentStatus);
   const contentKeep = useAppStore((s) => s.contentKeep);
+  const downloadOnCellular = useAppStore((s) => s.downloadOnCellular);
+  const setDownloadOnCellular = useAppStore((s) => s.setDownloadOnCellular);
   const refreshContent = useAppStore((s) => s.refreshContent);
   const removeDownloadedUnit = useAppStore((s) => s.removeDownloadedUnit);
-  const contentUpdating = useAppStore((s) => s.contentUpdating);
 
-  // Calculate usage
-  let totalBytes = 0;
-  for (const status of Object.values(contentStatus)) {
-    if ((status.state === 'downloaded' || status.state === 'bundled') && status.bytes) {
-      totalBytes += status.bytes;
+  if (!contentDownloadsEnabled()) return null;
+
+  const statuses = Object.entries(contentStatus);
+  const usedBytes = statuses.reduce((sum, [, s]) => sum + downloadedBytes(s), 0);
+  const onDevice = statuses.filter(([, s]) => s.state === 'bundled' || s.state === 'downloaded').length;
+  const bundledCount = statuses.filter(([, s]) => s.state === 'bundled').length;
+  const deletable = statuses.filter(([, s]) => downloadedBytes(s) > 0).map(([id]) => id);
+
+  const download = async (unitId: string, bytes: number | undefined) => {
+    if (!downloadOnCellular && (await getConnection()) === 'metered') {
+      Alert.alert('להוריד בנתונים סלולריים?', bytes ? `ההורדה היא כ-${ltr(formatBytes(bytes))}. אפשר להמתין ל-Wi-Fi.` : 'אפשר להמתין ל-Wi-Fi.', [
+        { text: 'להמתין ל-Wi-Fi', style: 'cancel', onPress: () => void refreshContent({ unitIds: [unitId] }) },
+        { text: 'הורדה עכשיו', onPress: () => void refreshContent({ unitIds: [unitId], force: true }) },
+      ]);
+      return;
     }
-  }
+    void refreshContent({ unitIds: [unitId] });
+  };
 
-  const downloadedCount = Object.values(contentStatus).filter((s) => s.state === 'downloaded').length;
-  const bundledCount = Object.values(contentStatus).filter((s) => s.state === 'bundled').length;
+  const deleteAll = () => {
+    Alert.alert(
+      'למחוק את כל ההורדות?',
+      `יימחקו ${deletable.length} יחידות (${ltr(formatBytes(usedBytes))}). היחידות המובנות באפליקציה נשארות. אפשר להוריד שוב בכל רגע, וחזרות על יחידות שנמחקו יצטרכו חיבור עד שיורדו שוב.`,
+      [
+        { text: 'ביטול', style: 'cancel' },
+        { text: 'מחיקה', style: 'destructive', onPress: () => void Promise.all(deletable.map((id) => removeDownloadedUnit(id))) },
+      ],
+    );
+  };
 
-  const units = courseUnitIds();
-
-  // Build a map of unit ID to its number in the course (replicate LearnScreen logic)
-  const unitNumbers: Record<string, number> = {};
-  let n = 0;
-  for (const section of course.course.sections) {
-    for (const unit of section.units) {
-      unitNumbers[unit.id] = section.id === 0 ? 0 : ++n;
-    }
-  }
+  // Units in course order, grouped by section; only units the device has or can get (not "coming soon" ones).
+  let unitNumber = 0;
+  const sections = course.course.sections.map((section) => ({
+    section,
+    units: section.units
+      .map((u) => ({ ...u, number: section.id === 0 ? undefined : ++unitNumber, status: contentStatus[u.id] }))
+      .filter((u) => u.status && !(u.status.state === 'missing' && u.status.reason === 'unpublished')),
+  }));
 
   return (
     <Screen scroll>
-      <View style={{ gap: 16 }}>
+      <View style={{ gap: theme.space.s4, paddingBottom: theme.space.s8 }}>
         <Pressable
           onPress={() => router.back()}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, marginBottom: 8 }}
+          accessibilityRole="button"
+          accessibilityLabel="חזרה"
+          testID="storage-back"
+          style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2, minHeight: 44 }}
         >
-          <Icon name="chevron" size={24} color="primary" />
-          <AppText variant="heBody" color="primary">
-            חזרה
-          </AppText>
+          <View style={{ transform: [{ rotate: '-90deg' }] }}>
+            <Icon name="chevronDown" size={22} color="primary" />
+          </View>
+          <AppText variant="heBodyStrong" color="primary">חזרה</AppText>
         </Pressable>
-
         <AppText variant="heH1">אחסון ואופליין</AppText>
 
-        {/* Summary Card */}
-        <Card variant="raised" style={{ gap: 12 }}>
-          <AppText variant="heBodyStrong">
-            בשימוש: {formatBytes(totalBytes)} מתוך ללא הגבלה
-          </AppText>
-          <AppText variant="heSmall" color="textSecondary">
-            {units.length} יחידות במכשיר · {bundledCount} מובנות באפליקציה
-          </AppText>
+        <Card variant="raised" style={{ gap: theme.space.s2 }}>
+          <AppText variant="heBodyStrong">{`בשימוש: ${ltr(formatBytes(usedBytes))}`}</AppText>
+          <AppText variant="heSmall" color="textSecondary">{`${onDevice} יחידות במכשיר · ${bundledCount} מובנות באפליקציה`}</AppText>
         </Card>
 
-        {/* Auto Save Card */}
-        <Card style={{ gap: 12 }}>
+        <Card style={{ gap: theme.space.s2 }}>
           <AppText variant="heBodyStrong">נשמר אוטומטית</AppText>
-          <View style={{ gap: 8 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          {['יחידות שהתחלתם. החזרות צריכות את התרגילים שלהן.', 'היחידה הנוכחית', 'השתיים הבאות'].map((line) => (
+            <View key={line} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
               <Icon name="check" size={16} color="success" />
-              <AppText variant="heSmall">יחידות שהתחלתם</AppText>
+              <AppText variant="heSmall" style={{ flex: 1 }}>{line}</AppText>
             </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Icon name="check" size={16} color="success" />
-              <AppText variant="heSmall">היחידה הנוכחית</AppText>
-            </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Icon name="check" size={16} color="success" />
-              <AppText variant="heSmall">השתיים הבאות</AppText>
-            </View>
-          </View>
-          <AppText variant="heSmall" color="textSecondary">
-            יורדות לבד כשיש Wi-Fi.
-          </AppText>
+          ))}
+          <AppText variant="heSmall" color="textSecondary">יורדות לבד כשיש Wi-Fi.</AppText>
         </Card>
 
-        {/* Settings Card */}
-        <Card style={{ gap: 4 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 56, paddingVertical: 8 }}>
-            <AppText variant="heBody">הורדה בנתונים סלולריים</AppText>
-            <Button
-              title="רענון"
-              size="sm"
-              variant="secondary"
-              disabled={contentUpdating}
-              onPress={() => void refreshContent({ force: true })}
-            />
-          </View>
+        <Card>
+          <SwitchRow
+            title="הורדה בנתונים סלולריים"
+            note={downloadOnCellular ? undefined : 'כבוי: ההורדות האוטומטיות מחכות ל-Wi-Fi.'}
+            value={downloadOnCellular}
+            onChange={(on) => void setDownloadOnCellular(on)}
+            testID="storage-cellular"
+          />
         </Card>
 
-        {/* Units Section */}
-        <AppText variant="heH3">היחידות</AppText>
-
-        {units.length === 0 ? (
-          <AppText variant="heSmall" color="textSecondary">
-            אין יחידות זמינות כרגע.
-          </AppText>
-        ) : (
-          units.map((unitId) => {
-            const unit = getUnit(unitId);
-            const unitNumber = unitNumbers[unitId];
-            const status = contentStatus[unitId];
-            const keepReason = contentKeep[unitId];
-
-            if (!unit) return null;
-
-            return (
-              <View key={unitId} style={{ gap: 8 }}>
-                <Card style={{ gap: 8 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
-                    <View style={{ flex: 1, gap: 4 }}>
-                      <AppText variant="heCaption" color="textSecondary">
-                        יחידה {unitNumber ?? ''}
-                      </AppText>
-                      <AppText variant="heBodyStrong">{unit.titleHe}</AppText>
-                      {keepReason && (
-                        <View style={{ flexDirection: 'row', gap: 4, alignItems: 'center' }}>
-                          <View
-                            style={{
-                              backgroundColor: theme.colors.primarySoft,
-                              paddingHorizontal: 8,
-                              paddingVertical: 2,
-                              borderRadius: theme.radius.pill,
-                            }}
-                          >
-                            <AppText variant="heCaption" color="primary">
-                              {keepReason === 'current' ? 'היחידה הנוכחית' : keepReason === 'completed' ? 'התחלתם אותה' : 'מהשתיים הבאות'}
-                            </AppText>
-                          </View>
+        <AppText variant="heH3" accessibilityRole="header">היחידות</AppText>
+        {sections.map(({ section, units }) =>
+          units.length === 0 ? null : (
+            <View key={section.id} style={{ gap: theme.space.s2 }}>
+              <SectionTitle>{section.id === 0 ? `פתיחה · ${section.titleHe}` : `סקשן ${section.id} · ${section.titleHe}`}</SectionTitle>
+              {units.map((unit) => {
+                const status = unit.status!;
+                const keep = contentKeep[unit.id];
+                const icon = STATUS_ICON[status.state];
+                return (
+                  <Card key={unit.id} testID={`storage-unit-${unit.id}`} style={{ gap: theme.space.s2 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
+                          {unit.number !== undefined ? (
+                            <AppText variant="heCaption" color="textSecondary">{`יחידה ${unit.number}`}</AppText>
+                          ) : null}
+                          {keep ? (
+                            <View style={{ backgroundColor: theme.colors.primarySoft, paddingHorizontal: 8, paddingVertical: 2, borderRadius: theme.radius.pill }}>
+                              <AppText variant="heCaption" color="primary">{KEEP_LABEL[keep]}</AppText>
+                            </View>
+                          ) : null}
                         </View>
-                      )}
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                        {status?.state === 'bundled' && (
-                          <>
-                            <Icon name="check" size={16} color="textSecondary" />
-                            <AppText variant="heSmall" color="textSecondary">
-                              {getStatusLabel(status)}
-                            </AppText>
-                          </>
-                        )}
-                        {status?.state === 'downloaded' && (
-                          <>
-                            <Icon name="checkCircle" size={16} color="success" />
-                            <AppText variant="heSmall">
-                              {getStatusLabel(status)}
-                            </AppText>
-                          </>
-                        )}
-                        {status?.state === 'downloading' && (
-                          <>
-                            <Icon name="download" size={16} color="primary" />
-                            <AppText variant="heSmall">
-                              {getStatusLabel(status)}
-                            </AppText>
-                          </>
-                        )}
-                        {status?.state === 'queued' && (
-                          <>
-                            <Icon name="clock" size={16} color="textSecondary" />
-                            <AppText variant="heSmall" color="textSecondary">
-                              {getStatusLabel(status)}
-                            </AppText>
-                          </>
-                        )}
-                        {status?.state === 'missing' && (
-                          <>
-                            <Icon name="cloudOff" size={16} color="textSecondary" />
-                            <AppText variant="heSmall" color="textSecondary">
-                              {getStatusLabel(status)}
-                            </AppText>
-                          </>
-                        )}
-                        {status?.state === 'failed' && (
-                          <>
-                            <Icon name="info" size={16} color="error" />
-                            <AppText variant="heSmall" color="error">
-                              {getStatusLabel(status)}
-                            </AppText>
-                          </>
-                        )}
+                        <AppText variant="heBodyStrong">{unit.titleHe}</AppText>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
+                          <Icon name={icon.name} size={16} color={icon.color} />
+                          <AppText variant="heSmall" color={status.state === 'failed' ? 'error' : status.state === 'downloaded' ? 'text' : 'textSecondary'}>
+                            {status.state === 'queued' ? `${getStatusLabel(status)} · ${getQueuedReasonLabel(status.reason)}` : getStatusLabel(status)}
+                          </AppText>
+                        </View>
                       </View>
+                      {status.state === 'downloaded' ? (
+                        <Pressable
+                          onPress={() => void removeDownloadedUnit(unit.id)}
+                          accessibilityRole="button"
+                          accessibilityLabel={`מחיקה: ${unit.titleHe}`}
+                          testID={`storage-delete-${unit.id}`}
+                          style={{ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}
+                        >
+                          <Icon name="trash" size={22} color="textSecondary" />
+                        </Pressable>
+                      ) : status.state === 'missing' || status.state === 'failed' ? (
+                        <Button
+                          title={status.state === 'failed' ? 'נסו שוב' : 'הורדה'}
+                          size="sm"
+                          variant="secondary"
+                          testID={`storage-download-${unit.id}`}
+                          onPress={() => void download(unit.id, status.bytes)}
+                        />
+                      ) : status.state === 'queued' ? (
+                        <Button title="ביטול" size="sm" variant="ghost" onPress={() => void removeDownloadedUnit(unit.id)} />
+                      ) : null}
                     </View>
-
-                    {status?.state === 'downloaded' && (
-                      <Pressable
-                        onPress={() => {
-                          void removeDownloadedUnit(unitId);
-                        }}
-                        accessibilityRole="button"
-                        accessibilityLabel="מחיקה"
-                      >
-                        <Icon name="trash" size={24} color="textSecondary" />
-                      </Pressable>
-                    )}
-                    {status?.state === 'missing' && (
-                      <Button
-                        title="הורדה"
-                        size="sm"
-                        variant="secondary"
-                        onPress={() => void refreshContent({ unitIds: [unitId] })}
-                      />
-                    )}
-                    {status?.state === 'failed' && (
-                      <Button
-                        title="נסו שוב"
-                        size="sm"
-                        variant="secondary"
-                        onPress={() => void refreshContent({ unitIds: [unitId] })}
-                      />
-                    )}
-                  </View>
-
-                  {status?.state === 'downloading' && (
-                    <ProgressBar ratio={0.5} variant="thin" />
-                  )}
-                </Card>
-              </View>
-            );
-          })
+                  </Card>
+                );
+              })}
+            </View>
+          ),
         )}
 
-        {/* Delete All Button */}
+        <Divider />
         <Button
-          title="מחיקת כל מה שהורד"
-          size="sm"
+          title={deletable.length === 0 ? 'אין מה למחוק' : 'מחיקת כל מה שהורד'}
           variant="secondary"
-          disabled={downloadedCount === 0}
-          onPress={() => {
-            // Handle delete all
-          }}
+          disabled={deletable.length === 0}
+          testID="storage-delete-all"
+          onPress={deleteAll}
         />
       </View>
     </Screen>

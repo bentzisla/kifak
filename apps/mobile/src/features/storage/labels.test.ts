@@ -56,7 +56,8 @@ describe('getStatusLabel', () => {
 
   it('returns failed label', () => {
     const status: UnitContentStatus = { state: 'failed', reason: 'network' };
-    expect(getStatusLabel(status)).toBe('ההורדה נכשלה');
+    expect(getStatusLabel(status)).toBe('ההורדה נכשלה. נסו שוב.');
+    expect(getStatusLabel({ state: 'failed', reason: 'verify' })).toBe('הקובץ שירד לא עבר בדיקה, ולכן לא השתמשנו בו. נסו שוב.');
   });
 });
 
