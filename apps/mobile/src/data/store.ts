@@ -50,7 +50,8 @@ export type RecordReviewInput = {
   now: Date;
 };
 
-const ALL_LESSONS: Lesson[] = course.units.flatMap((u) => u.lessonsData);
+/** Every lesson of the course as it reads now: `course` is rebuilt when the learner's gender changes, so never cache this. */
+const allLessons = (): Lesson[] => course.units.flatMap((u) => u.lessonsData);
 
 export type RecordCheckpointInput = {
   unitId: string;
@@ -155,7 +156,7 @@ function playedLessons(steps: readonly PathStep[], nextIndex: number, progress: 
   steps.forEach((step, i) => {
     if (i < nextIndex && step.kind === 'lesson') ids.add(step.lessonId);
   });
-  return ALL_LESSONS.filter((l) => ids.has(l.id));
+  return allLessons().filter((l) => ids.has(l.id));
 }
 
 /**
