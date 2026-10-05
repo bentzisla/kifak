@@ -95,7 +95,8 @@ function readOrCreateSyncState(): SyncState {
 export function createRepo(): ProgressRepo {
   return {
     async loadPrefs() {
-      return { ...defaultPrefs, ...read<Partial<UserPrefs>>('prefs', {}) };
+      const prefs: UserPrefs = { ...defaultPrefs, ...read<Partial<UserPrefs>>('prefs', {}) };
+      return { ...prefs, challenge: prefs.challenge === 'gentle' ? 'gentle' : 'adaptive' }; // like the SQLite repo: any other value is the default
     },
     async savePrefs(prefs) {
       write('prefs', prefs);

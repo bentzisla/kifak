@@ -83,6 +83,9 @@ describe('web repo: the challenge pref and the key/value store', () => {
     await repo.savePrefs({ ...(await repo.loadPrefs()), challenge: 'gentle' });
     expect((await repo.loadPrefs()).challenge).toBe('gentle');
     expect((await repo.loadPrefs()).name).toBe('Dana');
+
+    storage.setItem('arabic.prefs', JSON.stringify({ challenge: 'brutal' })); // not a mode: the default, as in the SQLite repo
+    expect((await repo.loadPrefs()).challenge).toBe('adaptive');
   });
 
   it('keeps kv values in localStorage under their own keys, so a reload finds them', async () => {
