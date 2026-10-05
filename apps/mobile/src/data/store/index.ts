@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { setContentGender } from '../content';
 import { createChallengeSlice } from './challenge';
+import { createContentSlice } from './content';
 import { createPrefsSlice } from './prefs';
 import { createProgressSlice } from './progress';
 import { createReviewSlice } from './review';
@@ -11,6 +12,8 @@ export { deviceTimeZone } from './helpers';
 export type { AppState } from './types';
 export type { RecordCheckpointInput, RecordLessonInput } from './progress';
 export type { RecordReviewInput } from './review';
+export type { ContentSlice, RefreshContentOptions } from './content';
+export type { ContentUnitState, UnitContentStatus } from './contentStatus';
 export { effectiveLevels, zeroLevels } from './outcome';
 export type { LevelChange, SessionOutcome } from './outcome';
 
@@ -20,6 +23,7 @@ export const useAppStore = create<AppState>()((...a) => ({
   ...createReviewSlice(...a),
   ...createPrefsSlice(...a),
   ...createChallengeSlice(...a),
+  ...createContentSlice(...a),
 }));
 
 // Learner-gendered Hebrew in content follows the saved gender (ADR 0004).

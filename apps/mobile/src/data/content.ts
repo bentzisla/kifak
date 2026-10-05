@@ -97,6 +97,18 @@ export function applyPacks(packs: LoadedPacks): AssembleReport {
   return report;
 }
 
+/**
+ * Unit ids in course order: every unit the course index lists (also those whose pack is not on this device and so have
+ * no lessons or steps here), then units that have content but are not listed. The storage status and the keep-local
+ * policy walk this, since `buildPath` only sees the units that have content.
+ */
+export function courseUnitIds(): string[] {
+  const ids = new Set<string>();
+  for (const section of course.course.sections) for (const cu of section.units) ids.add(cu.id);
+  for (const unit of course.units) ids.add(unit.id);
+  return [...ids];
+}
+
 export function getLesson(id: string): Lesson | undefined {
   return lessonsById.get(id);
 }
