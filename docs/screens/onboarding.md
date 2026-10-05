@@ -1,5 +1,7 @@
 # Screen Spec · Onboarding
 
+> **ADR 0007 (2026-10-05):** חשבון אופציונלי (Sign in with Google) נוסף. כל מקום במסמך הזה שאומר "אין חשבון" מתייחס למצב אורח; מסך החשבון, הגיבוי והחברים מוגדרים ב-[account.md](account.md), [friends.md](friends.md) ו-[offline-storage.md](offline-storage.md).
+
 > **v1 (ADR 0002):** כמה שאלות ואז ישר לשיעור הראשון; בלי חשבון, בלי מבחן מיקום (השאלה "כמה ערבית את/ה יודע/ת?" רק קובעת אם סקשן 0 על המסלול), בלי אנימציות Rive, ובלי analytics. התזכורת היומית היא התראה מקומית אחת בשעה שהמשתמש בוחר.
 
 **Tier:** T2 · **מקורות:** [ADR 0002](../adr/0002-v1-reliability-first.md), [01-product-spec §2](../01-product-spec.md), [03-design-system.md](../03-design-system.md)

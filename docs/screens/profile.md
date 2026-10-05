@@ -1,5 +1,7 @@
 # Screen Spec · Profile (פרופיל)
 
+> **ADR 0007 (2026-10-05):** חשבון אופציונלי (Sign in with Google) נוסף. כל מקום במסמך הזה שאומר "אין חשבון" מתייחס למצב אורח; מסך החשבון, הגיבוי והחברים מוגדרים ב-[account.md](account.md), [friends.md](friends.md) ו-[offline-storage.md](offline-storage.md).
+
 > **v1 (ADR 0002):** אין הישגים, הקפאות/תיקון רצף, הגדרת מדרגות תעתיק, "הרצף בסכנה" כהתראה או analytics. הרצף = יום מקומי אחד עם שיעור אחד לפחות. תעתיק = מתג אחד גלובלי. תזכורת = התראה מקומית יומית אחת בשעה שהמשתמש בוחר.
 
 **Tier:** T2 · **מקורות:** [ADR 0002](../adr/0002-v1-reliability-first.md), [01-product-spec §4, §10](../01-product-spec.md), [04-curriculum §4](../04-curriculum.md), [02-architecture §4, §7](../02-architecture.md), [03-design-system](../03-design-system.md)
