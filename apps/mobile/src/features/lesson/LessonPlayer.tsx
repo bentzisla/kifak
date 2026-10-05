@@ -6,6 +6,7 @@ import {
   glossConcealFor,
   lookupHebrewGloss,
   heG,
+  introducedByLesson,
   introducedIdsAt,
   lookupWordGloss,
   skipListeningFromHere,
@@ -96,7 +97,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const finishing = useRef(false);
   const scroll = useRef<ScrollView>(null);
 
-  const ctx = useMemo(() => ({ addressGender: gender, lexicon }), [gender]);
+  // Arabic shared by several lexicon items is graded as the one this lesson has already introduced (BUG-06).
+  const ctx = useMemo(
+    () => ({ addressGender: gender, lexicon, introducedBefore: introducedByLesson(lexicon, lessonOrder(course), lesson.id) }),
+    [gender, lesson.id],
+  );
   const cur = current(session);
   const feedback = session.phase === 'feedback' ? session.lastResult : undefined;
   const exerciseIndex = cur?.authoredIndex ?? -1;
