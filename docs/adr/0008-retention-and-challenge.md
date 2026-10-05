@@ -55,7 +55,7 @@ All rules below are **pure functions in `packages/core`** (time passed in), dete
 
   | Level | Transform |
   |---|---|
-  | ≥ 1 | `translate_select` → `type_translit` (answers = options[answer].heTranslit) |
+  | ≥ 1 | `translate_select` → `type_ar` (answers = the correct option's `ar`, its `heTranslit` as `answersTranslit`, `byGender` as `answersByGender`). `type_translit` would show the answer, so it is not used |
   | ≥ 1 | `listen_select` → `listen_type` when the prompt is an item with an Arabic `text` |
   | ≥ 2 | `tile_build` → `type_ar` (answers = answer.ar and alsoAccept) |
   | ≥ 2 | word-bank distractors halved |
