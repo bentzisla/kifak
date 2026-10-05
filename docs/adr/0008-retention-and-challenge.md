@@ -1,0 +1,100 @@
+# ADR 0008 · Retention engine (everyday words first) and challenge engine (no "playing the app")
+
+- Status: **accepted** (Ben, 2026-10-05)
+- Amends: [ADR 0002](0002-v1-reliability-first.md):
+  - "SRS reviews injected into lessons, generated exercises" → allowed as specified in §2 and §3;
+  - "per-item transliteration fading" → allowed as in §4;
+  - "placement test, section tests" → test-out as in §6.
+
+  Amends [ADR 0003](0003-typing-speech-guided-path.md) §3 (Continue priority, checkpoint gate) and docs/05 (`importance` field). Everything else in 0002/0003 still holds.
+- Plan: [docs/plans/2026-10-next-level.md](../plans/2026-10-next-level.md) §4–§5.
+
+## Context
+The 2026-10 audit found that 162 of 447 taught items never enter spaced repetition, and that reviews pick by "most overdue" with no notion of how useful a word is. The app also rewards replays and skipping. Every lesson earns at least 10 XP, a checkpoint "passes" at 0%, and nothing gets harder for a learner who finds everything easy. These are the patterns critics fault Duolingo for. The product goal (00-vision) is speaking everyday Palestinian Arabic as fast as possible.
+
+All rules below are **pure functions in `packages/core`** (time passed in), deterministic and unit-tested. Thresholds are constants in one file per module, so tuning them is a one-line change.
+
+## Decision
+
+### 1. Every taught item is scheduled
+- When a lesson is completed, every id in `lesson.newItems` gets an FSRS card. The grade comes from in-lesson evidence when there is some; otherwise it is `good` (first exposure).
+- Sentence exercises credit their **constituent lexicon items**, found by token matching (as in `text/word-gloss`). A correct answer gives `good` to each item. A wrong answer gives `again` to the items the diff blames, or `hard` to all of them when there is no diff.
+- Reviews only grade items that already have a card, and only use exercises from lessons the learner has played whose items are all learned.
+
+### 2. Importance tiers and weighted scheduling
+- `LexiconItem.importance?: 1 | 2 | 3 | 4 | 5`, where 1 is everyday core and 5 is rare. A missing value counts as 3.
+- `tools/importance` drafts the values from course usage: the number of lessons, exercises and dialogue lines using the item, its kind, and the 07-syllabus core frames. A native reviewer confirms the tier-1 list.
+- The validator warns when the field is missing (warning, not error, until every unit has it).
+
+| Importance | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| FSRS target retention | 0.95 | 0.93 | 0.90 | 0.87 | 0.85 |
+| Priority weight `w` | 3 | 2 | 1.5 | 1 | 0.7 |
+
+- **Picking:** due items are ranked by `w × (1 − R(now))`, where R is FSRS retrievability, instead of "most overdue".
+- **Review pressure** = Σ `w/1.5` over due items. With only tier-3 items this equals the due count, so the ADR 0003 threshold carries over. Continue starts a review when review pressure ≥ 10.
+  - This is a **soft cap**: the next lesson can always be opened from the path.
+- **Leeches:** an item with ≥ 4 lapses is re-taught. Its intro card is shown again inside the next review, followed by an easier (recognition) exercise.
+
+### 3. Generated single-item review exercises
+- An item with no usable authored exercise gets one generated exercise. These use **existing kinds and components only**, built from lexicon data:
+  - `listen_select`: audio of the item → choose its Hebrew meaning;
+  - `translate_select`: Hebrew meaning → choose the Arabic;
+  - `type_translit`: Arabic → type the transliteration.
+- Distractors are learned items of the same kind (and `pos` when present), with distinct meanings.
+- **No new Arabic or Hebrew string is ever produced**; only existing `text` and `he[0]` values are recombined. Deterministic from a seed.
+- **Interleaving:** a lesson opens with up to **3 due review exercises** (highest priority first) when any are due, except the learner's first lesson of the course.
+
+### 4. Challenge controller (desirable difficulty)
+- A rolling first-try accuracy is kept per skill: **recognition** (select kinds, match), **production** (tile, type), **listening** (listen_*), and **speaking** (speak*, self-graded speaking counts at half weight). The window is the last 30 graded first tries per skill, stored in the session events.
+- **Challenge level 0–3** per skill:
+  - escalate one level when accuracy > 0.90 over ≥ 12 samples;
+  - ease one level when accuracy < 0.65 over ≥ 8 samples;
+  - the target band is **75–85%**.
+- **Transforms** use the same authored answers, and are whitelisted and tested on every lesson:
+
+  | Level | Transform |
+  |---|---|
+  | ≥ 1 | `translate_select` → `type_translit` (answers = options[answer].heTranslit) |
+  | ≥ 1 | `listen_select` → `listen_type` when the prompt is an item with an Arabic `text` |
+  | ≥ 2 | `tile_build` → `type_ar` (answers = answer.ar and alsoAccept) |
+  | ≥ 2 | word-bank distractors halved |
+  | ≥ 3 | slow-audio button hidden until the first wrong answer |
+
+  Easing reverses them, and adds the item's intro card before a re-queued exercise.
+- **Transliteration fading:** when the global transliteration setting is "auto" (null), an item's transliteration is hidden once its FSRS stability is ≥ 21 days. A tap reveals it. An explicit on or off setting always wins.
+- **Settings → "challenge":** adaptive (default) or gentle (never above level 0).
+
+### 5. Grading and XP that reward learning
+- **Latency-aware grades:** the UI passes `shownAt` and `answeredAt`.
+  - A first-try correct production answer faster than 0.5 × the learner's median for that kind → `easy`.
+  - Correct but slower than 2.5 × the median, or a first-try correct choice answer after more than 12 s → `hard`.
+- **XP v2:**
+  - **Lesson:** 10 + 5 for 100%, + 1 per first-try-correct production exercise (max +5).
+  - **Replays:** replaying a lesson completed less than 24 h ago with ≥ 95% earns **2 XP**.
+  - **Review:** `clamp(round(items reviewed × accuracy), 2, 20)`.
+  - **Checkpoint:** a pass earns 15, a fail 5.
+  - Accuracy cannot be raised by skipping (BUG-07).
+- **Checkpoint gate:** the checkpoint score is the share of user lines correct on the first attempt. **≥ 70% passes** and advances the path; below that, the path stays, retries are unlimited, and a targeted review of the missed lines' items is offered.
+
+### 6. Test-out (fast track)
+- Two consecutive lessons of a unit at ≥ 95% first-try, with production ≥ 50% of the graded exercises, offer "jump ahead":
+  - if the unit has a checkpoint, to the checkpoint;
+  - otherwise, to a **unit test**: 12 authored production exercises from the unit's lessons, passing at ≥ 85%.
+- Passing completes the unit's remaining lesson steps, and their `newItems` get cards graded `good`.
+- A placement test for new learners is later.
+
+### 7. Honest metrics
+Profile, Lesson Complete and the friends pane show:
+- words strengthened (items whose R rose this session or week),
+- core-word retention (average R of tier-1 learned items),
+- production share,
+- the accuracy band.
+
+XP and streak stay, but the learning numbers come first.
+
+## Consequences
+- docs/05 gains `importance`. `packages/content-schema` and `tools/validate-content` mirror it.
+- `packages/core` gains `retention/` and `challenge/`, and the engine accepts `transforms`, `warmup` and timing inputs.
+- Personal FSRS parameter optimisation (from the learner's own review log) is a later spike.
+- Native reviewers get a new, short task: confirm the tier-1 core list.

@@ -1,6 +1,6 @@
 # Plan · Next level: bug fixes, accounts + backend + offline sync, friends, retention and challenge
 
-- Status: **PROPOSED, awaiting Ben's approval.** Nothing below is implemented yet.
+- Status: **APPROVED** (Ben, 2026-10-05) with the answers recorded under "Decisions". Scope changes are in [ADR 0007](../adr/0007-accounts-backend-sync-friends.md) and [ADR 0008](../adr/0008-retention-and-challenge.md).
 - Date: 2026-10-05 · Base: `main` @ `8784026`
 - Author tier: T1 (architect). Implementation is split into work packages (WPs) for T1/T2/T3 agents (§7).
 
@@ -17,17 +17,17 @@
 
 Two new ADRs carry the scope changes: **0007** (accounts, backend, sync, friends) and **0008** (retention and challenge). See §6.
 
-### Decisions needed from you (recommendation first)
+### Decisions (answered 2026-10-05)
 
 | # | Question | Recommendation |
 |---|---|---|
-| Q1 | "Google IAP": Google **Identity-Aware Proxy** protects internal web apps behind a paid Google Cloud load balancer. It is not a consumer mobile login. If you meant **In-App Purchases**, that is payments, which ADR 0001 rules out. | **Sign in with Google** (OpenID Connect ID token verified by our backend). This plan assumes it. |
-| Q2 | Accounts optional or required? | **Optional.** Guest mode works fully offline, and the app offers "save your progress" after lesson 1. Friends need an account. This keeps the "first lesson in under a minute" principle from 00-vision. |
-| Q3 | Hosting | **Cloudflare (free)**: Workers + D1 + Static Assets. Firebase Spark is the fallback (§3.1). You need to open a free Cloudflare account. |
-| Q4 | iOS App Store: guideline 4.8 requires Sign in with Apple when Google is the only social login. | Ship **Android first** with Google. Add Apple sign-in (WP R-01) before the iOS store release. |
-| Q5 | Friends privacy default | Profiles are visible to followers and findable by handle (never by email). There is a "private account" switch where follows need approval, plus remove follower and block. |
-| Q6 | Review debt: may a large review backlog pause new lessons? | **Soft cap.** Continue picks reviews first while the backlog is high, but the next lesson can still be opened from the path. |
-| Q7 | Checkpoints as real gates | **Yes, ≥ 70% to pass**, with unlimited retries and a targeted review of the weak items between tries. |
+| Q1 ✅ | "Google IAP": Google **Identity-Aware Proxy** protects internal web apps behind a paid Google Cloud load balancer. It is not a consumer mobile login. If you meant **In-App Purchases**, that is payments, which ADR 0001 rules out. | **Sign in with Google** (OpenID Connect ID token verified by our backend). This plan assumes it. |
+| Q2 ✅ | Accounts optional or required? | **Optional.** Guest mode works fully offline, and the app offers "save your progress" after lesson 1. Friends need an account. This keeps the "first lesson in under a minute" principle from 00-vision. |
+| Q3 ✅ | Hosting | **Cloudflare (free)**: Workers + D1 + Static Assets. Firebase Spark is the fallback (§3.1). You need to open a free Cloudflare account. |
+| Q4 ✅ | iOS App Store: guideline 4.8 requires Sign in with Apple when Google is the only social login. | **Answered: a web app for now.** iPhone users use the web build in Safari, installable to the home screen (WP W-01). Apple sign-in (R-01) waits until an iOS store build is made. |
+| Q5 ✅ | Friends privacy default | Profiles are visible to followers and findable by handle (never by email). There is a "private account" switch where follows need approval, plus remove follower and block. |
+| Q6 ✅ | Review debt: may a large review backlog pause new lessons? | **Soft cap.** Continue picks reviews first while the backlog is high, but the next lesson can still be opened from the path. |
+| Q7 ✅ | Checkpoints as real gates | **Yes, ≥ 70% to pass**, with unlimited retries and a targeted review of the weak items between tries. |
 
 ## 1. Bug audit (found 2026-10-05)
 
@@ -342,9 +342,17 @@ D-01, D-02, D-03 (T1) · D-04 (T2 spike: Google sign-in on Expo SDK 57, results 
 | S-06 | T3 | Add friend: handle search, share invite link, deep link `arabicduolingo://add/<code>` | S-03 |
 | S-07 | T3 | Profile → choose handle, visibility, searchable | S-01, A-09 |
 
+**Lane W: web app for iPhone users** (Q4, ADR 0007 §5)
+
+| WP | Tier | Title | → |
+|---|---|---|---|
+| W-01 | T2 ★ | Serve the Expo web export from the same Worker: static assets at `/`, SPA fallback, API kept under `/v1`. Add the web app manifest, icons and `apple-mobile-web-app-*` meta so Safari installs it. CI deploys it with the API. | A-05 |
+| W-02 | T2 | Web persistence per account (namespaced `localStorage`, size guard, migration of the current `arabic.*` keys) and Google sign-in on web | A-08 |
+| W-03 | T2 | Later: a service worker caching the app shell, packs and audio for offline web use | W-01, C-04 |
+
 **Lane R: release** (→ A-12)
 
-R-01 T2: Sign in with Apple (before the iOS release). · R-02 human + T2: privacy policy (Hebrew/English), App Privacy labels, Play Data Safety, account deletion URL. · R-03 T2: Sentry in the app, Worker error logging, alert at 70% of D1/Workers free quota. · R-04 T1 ★: final integration review, full-course e2e m/f, two-device sync e2e.
+R-01 T2: Sign in with Apple (deferred until an iOS store build; iPhone users use W-01 meanwhile). · R-02 human + T2: privacy policy (Hebrew/English), App Privacy labels, Play Data Safety, account deletion URL. · R-03 T2: Sentry in the app, Worker error logging, alert at 70% of D1/Workers free quota. · R-04 T1 ★: final integration review, full-course e2e m/f, two-device sync e2e.
 
 ### 7.4 Ordering, parallelism and hot files
 
