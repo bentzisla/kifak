@@ -1,6 +1,6 @@
 import { PRACTICE_MAX_ITEMS } from '@app/core';
-import { useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { useAppStore } from '@/data';
@@ -23,10 +23,13 @@ export default function PracticeScreen() {
   const [busy, setBusy] = useState(false);
   const [empty, setEmpty] = useState(false);
 
-  // Cache refresh on mount; the store also refreshes after every lesson / review.
-  useEffect(() => {
-    void useAppStore.getState().refreshDue();
-  }, []);
+  // Cache refresh every time the tab gains focus (cards fall due while the app stays open); the store also
+  // refreshes after every lesson / review.
+  useFocusEffect(
+    useCallback(() => {
+      void useAppStore.getState().refreshDue();
+    }, []),
+  );
 
   const start = useCallback(async () => {
     setBusy(true);

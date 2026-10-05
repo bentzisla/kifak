@@ -114,6 +114,12 @@ type AppState = {
   recordReviewResult(input: RecordReviewInput): Promise<void>;
   /** Recomputes dueCount / learnedCount from the repo. */
   refreshDue(now?: Date): Promise<void>;
+  /**
+   * Recomputes everything that depends on the current day (today's XP and goal, pace and history windows, due and
+   * learned counts) from the repo. Called when the app returns to the foreground and when the local day changes;
+   * the displayed streak follows because `displayedStreak` is read against the clock on every store update.
+   */
+  refreshDay(now?: Date): Promise<void>;
   continueAction(now?: Date): ContinueAction;
   /** Streak to display now (0 once a full day was missed). */
   displayedStreak(now?: Date): number;
@@ -356,6 +362,20 @@ export const useAppStore = create<AppState>((set, get) => ({
     const r = getRepo();
     const [dueCount, cards] = await Promise.all([r.countDue(now), r.getCards()]);
     set({ dueCount, learnedCount: Object.keys(cards).length });
+  },
+
+  async refreshDay(now = new Date()) {
+    if (!get().ready) return;
+    const r = getRepo();
+    const [todayXp, goalXp, recentXpDays, xpHistory, dueCount, cards] = await Promise.all([
+      r.xpOnDay(today(now)),
+      goalFor(r, get().prefs.dailyGoalMinutes, now),
+      loadRecentXpDays(r, now),
+      loadXpHistory(r, now),
+      r.countDue(now),
+      r.getCards(),
+    ]);
+    set({ todayXp, goalXp, recentXpDays, xpHistory, dueCount, learnedCount: Object.keys(cards).length });
   },
 
   continueAction() {
