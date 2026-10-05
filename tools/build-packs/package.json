@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsx src/index.ts ../../content ../../generated/content",
+    "build": "tsx src/index.ts ../../content ../../generated/content ../../generated/packs",
     "typecheck": "tsc -p .",
     "test": "vitest run"
   },
