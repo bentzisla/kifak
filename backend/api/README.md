@@ -34,12 +34,13 @@ dist-public/          the assembled static assets (build artefact, git-ignored)
 
 ## Endpoints
 
-Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything under `/v1` needs `Authorization: Bearer <access token>` **except** `GET /v1/health`, `POST /v1/auth/google` and `POST /v1/auth/refresh` (the list is `PUBLIC_ROUTES` in `src/auth/gate.ts`; a route that is not on it is private by default, unknown paths included).
+Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything under `/v1` needs `Authorization: Bearer <access token>` **except** `GET /v1/health`, `POST /v1/auth/google`, `POST /v1/auth/google/web-callback` and `POST /v1/auth/refresh` (the list is `PUBLIC_ROUTES` in `src/auth/gate.ts`; a route that is not on it is private by default, unknown paths included).
 
 | Route | Body → response |
 |---|---|
 | `POST /v1/auth/google` | `GoogleAuthRequest {idToken, deviceLabel?}` → `AuthResponse {accessToken, accessTokenExpiresAt, refreshToken, user}`. 401 `invalid_token`; 503 `auth_not_configured` (no client ids or no `JWT_SECRET`), `auth_unavailable` (Google's keys unreachable) |
 | `POST /v1/auth/refresh` | `RefreshRequest {refreshToken}` → `AuthResponse` (the refresh token is rotated). 401 `invalid_refresh`, `refresh_reused` (the previous token was replayed: the session is revoked) |
+| `POST /v1/auth/google/web-callback` | Google Identity Services redirect sign-in for the web app: form POST `credential` + `g_csrf_token` (double-submit cookie checked first) → a no-store HTML page whose one hashed script puts the `AuthResponse` in `sessionStorage['auth.handoff']` and opens `/account?signedIn=1`. Tokens never appear in a URL or header. 400 CSRF/body, 401 bad token, 503 not configured; 10/min per IP |
 | `POST /v1/auth/logout` | none → 204; revokes the session of the access token |
 | `GET /v1/me` | → `MeResponse` |
 | `PATCH /v1/me` | `{displayName?, handle?, visibility?, searchable?}` → `MeResponse`. `handle`: after trimming and lower-casing `^[a-z][a-z0-9_]{2,19}$`, or 3 to 20 Hebrew letters (א-ת) with no mixing, and not on the blocklist: 400 `handle_invalid`; taken (case-insensitively) 409 `handle_taken`. `visibility`: `followers` or `private`. `searchable`: boolean. A bad field changes nothing |

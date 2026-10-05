@@ -7,6 +7,7 @@ import { appVersion, changelog, useAppStore, type ArabicScale, type DailyGoalMin
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
 import { AccountCard } from '@/features/account/AccountCard';
+import { useAccountStore } from '@/features/account';
 import { LevelMap } from '@/features/learn/LevelMap';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
 import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
@@ -140,6 +141,7 @@ function useSpeechStatus(enabled: boolean): SpeechStatus | undefined {
 
 export function ProfileScreen() {
   const prefs = useAppStore((s) => s.prefs);
+  const signedIn = useAccountStore((s) => s.status === 'signed-in');
   const updatePrefs = useAppStore((s) => s.updatePrefs);
   const streak = useAppStore((s) => s.displayedStreak());
   const longest = useAppStore((s) => s.streak.longest);
@@ -313,7 +315,9 @@ export function ProfileScreen() {
         <Card style={{ gap: 8 }}>
           <AppText variant="heBody">{`גרסה ${version}`}</AppText>
           <AppText variant="heSmall" color="textSecondary">
-            ההתקדמות נשמרת רק במכשיר הזה. אין חשבון, ואין שליחת נתונים.
+            {signedIn
+              ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
+              : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
           </AppText>
         </Card>
 
