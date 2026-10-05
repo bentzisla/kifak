@@ -1,7 +1,9 @@
 import { ApiError, SYNC_SCHEMA_VERSION } from "@app/sync-protocol";
 import { SELF } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
+import { client } from "./helpers";
 
+// SELF runs the deployed wiring: `createApp()` with the real wrangler.jsonc bindings (no Google client ids configured).
 const get = (path: string, init?: RequestInit) => SELF.fetch(`https://api.test${path}`, init);
 
 describe("GET /v1/health", () => {
@@ -15,6 +17,7 @@ describe("GET /v1/health", () => {
   it("is never cached and carries a request id", async () => {
     const res = await get("/v1/health");
     expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     expect(res.headers.get("x-request-id")).toBeTruthy();
   });
 
@@ -25,18 +28,46 @@ describe("GET /v1/health", () => {
 });
 
 describe("unknown /v1 routes", () => {
-  it("answers a JSON 404 in the ApiError shape", async () => {
+  it("need a token like every other route, so they cannot be used to map the API", async () => {
     const res = await get("/v1/x");
-    expect(res.status).toBe(404);
-    expect(res.headers.get("content-type")).toContain("application/json");
-    const body = ApiError.parse(await res.json());
-    expect(body.error.code).toBe("not_found");
+    expect(res.status).toBe(401);
+    expect(ApiError.parse(await res.json()).error.code).toBe("unauthorized");
+    const post = await get("/v1/auth/nope/deeper", { method: "POST", body: "{}" });
+    expect(post.status).toBe(401);
   });
 
-  it("does the same for other methods and nested paths", async () => {
-    const res = await get("/v1/auth/nope/deeper", { method: "POST", body: "{}" });
+  it("answer a JSON 404 in the ApiError shape once signed in", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const res = await c.call("/v1/x", { bearer: a.bearer });
     expect(res.status).toBe(404);
-    expect(ApiError.safeParse(await res.json()).success).toBe(true);
+    expect(res.headers.get("content-type")).toContain("application/json");
+    expect(ApiError.parse(res.json()).error.code).toBe("not_found");
+    const nested = await c.call("/v1/auth/nope/deeper", { method: "POST", body: "{}", bearer: a.bearer });
+    expect(nested.status).toBe(404);
+    expect(ApiError.safeParse(nested.json()).success).toBe(true);
+  });
+});
+
+describe("the deployed wiring", () => {
+  it("answers 503 on sign-in while the repo's config has no Google client id", async () => {
+    const res = await get("/v1/auth/google", { method: "POST", body: JSON.stringify({ idToken: "a.b.c" }) });
+    expect(res.status).toBe(503);
+    expect(ApiError.parse(await res.json()).error.code).toBe("auth_not_configured");
+  });
+
+  it("refuses the private routes with a bad token", async () => {
+    for (const path of ["/v1/me", "/v1/sync"]) {
+      const res = await get(path, { method: path === "/v1/sync" ? "POST" : "GET", headers: { authorization: "Bearer a.b.c" } });
+      expect(res.status, path).toBe(401);
+    }
+  });
+
+  it("serves the account deletion page from the Worker", async () => {
+    const res = await get("/account/delete");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/html");
+    expect(await res.text()).toContain("מחיקת חשבון");
   });
 });
 

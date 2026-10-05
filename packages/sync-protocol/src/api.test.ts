@@ -13,6 +13,7 @@ import {
   SyncRequest,
   SyncRequestEnvelope,
   SyncResponse,
+  UpdateMeRequest,
   UserStats,
 } from "./index";
 import { AT, baseline, ID_A, prefs, session, stats } from "./fixtures";
@@ -107,6 +108,17 @@ describe("auth shapes", () => {
     expect(MeResponse.parse(me)).toEqual(me);
     expect(ok(MeResponse, { user: { ...me.user, visibility: "public" } })).toBe(false);
     expect(ok(MeResponse, { user })).toBe(false);
+  });
+
+  it("trims and bounds the display name on PATCH /v1/me", () => {
+    expect(UpdateMeRequest.parse({ displayName: "  Dana  " })).toEqual({ displayName: "Dana" });
+    expect(UpdateMeRequest.parse({})).toEqual({});
+    expect(UpdateMeRequest.parse({ displayName: "x".repeat(40) }).displayName).toHaveLength(40);
+    expect(ok(UpdateMeRequest, { displayName: "x".repeat(41) })).toBe(false);
+    expect(ok(UpdateMeRequest, { displayName: "   " })).toBe(false);
+    expect(ok(UpdateMeRequest, { displayName: 5 })).toBe(false);
+    // unknown keys are stripped, so a body cannot set the id, email or (before the friends task) the handle
+    expect(UpdateMeRequest.parse({ displayName: "Dana", id: "x", email: "a@b.c", handle: "dana" })).toEqual({ displayName: "Dana" });
   });
 
   it("parses the error body", () => {

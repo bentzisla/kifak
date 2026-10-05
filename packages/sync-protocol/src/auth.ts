@@ -43,6 +43,12 @@ export const MeResponse = z.object({
 });
 export type MeResponse = z.infer<typeof MeResponse>;
 
+/** PATCH /v1/me. Only the fields present change; unknown keys are ignored (handle and privacy switches come later). */
+export const UpdateMeRequest = z.object({
+  displayName: z.string().trim().min(1).max(40).optional(),
+});
+export type UpdateMeRequest = z.infer<typeof UpdateMeRequest>;
+
 /** Every non-2xx JSON body from /v1/*; no stack traces, no personal data. */
 export const ApiError = z.object({
   error: z.object({ code: z.string(), message: z.string() }),

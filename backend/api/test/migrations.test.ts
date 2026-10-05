@@ -1,4 +1,5 @@
 import { env } from "cloudflare:workers";
+import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { db } from "../src/db/client";
 import { users } from "../src/db/schema";
@@ -15,7 +16,7 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init migration", () => {
+describe("0001_init + 0002_auth migrations", () => {
   it("creates the five tables", async () => {
     expect(await tables()).toEqual(["account_prefs", "auth_sessions", "events", "user_stats", "users"]);
   });
@@ -23,28 +24,55 @@ describe("0001_init migration", () => {
   it("creates the columns the Drizzle schema expects", async () => {
     expect(await columns("users")).toEqual([
       "id", "google_sub", "apple_sub", "email", "display_name", "handle", "avatar_url", "visibility", "searchable", "created_at",
+      "display_name_custom",
     ]);
-    expect(await columns("events")).toEqual(["seq", "id", "user_id", "type", "created_at", "local_day", "payload"]);
+    expect(await columns("events")).toEqual(["seq", "id", "user_id", "type", "created_at", "local_day", "payload", "xp"]);
     expect(await columns("auth_sessions")).toEqual([
-      "id", "user_id", "refresh_hash", "device_label", "created_at", "expires_at", "revoked_at", "rotated_at",
+      "id", "user_id", "refresh_hash", "device_label", "created_at", "expires_at", "revoked_at", "rotated_at", "prev_refresh_hash",
     ]);
     expect(await columns("account_prefs")).toEqual(["user_id", "json", "updated_at"]);
     expect(await columns("user_stats")).toEqual([
       "user_id", "total_xp", "week_xp", "week_start", "streak_current", "streak_longest",
-      "last_active_day", "current_step_id", "learned_items", "strengthened_week", "updated_at",
+      "last_active_day", "current_step_id", "learned_items", "strengthened_week", "updated_at", "event_count", "event_bytes",
     ]);
   });
 
   it("creates the lookup indexes", async () => {
     const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'idx_%' ORDER BY name").all<{ name: string }>();
-    expect(results.map((r) => r.name)).toEqual(["idx_auth_sessions_user_id", "idx_events_user_local_day", "idx_events_user_seq"]);
+    expect(results.map((r) => r.name)).toEqual([
+      "idx_auth_sessions_prev_refresh", "idx_auth_sessions_user_id", "idx_events_user_day_xp", "idx_events_user_seq",
+    ]);
   });
 
   it("round-trips a user through Drizzle with the schema defaults", async () => {
     const d = db(env);
     await d.insert(users).values({ id: "u1", email: "a@example.com", displayName: "A", createdAt: "2026-10-05T00:00:00.000Z" });
-    const [row] = await d.select().from(users);
-    expect(row).toMatchObject({ id: "u1", visibility: "followers", searchable: true, handle: null, googleSub: null });
+    const [row] = await d.select().from(users).where(eq(users.id, "u1"));
+    expect(row).toMatchObject({ id: "u1", visibility: "followers", searchable: true, handle: null, googleSub: null, displayNameCustom: false });
+  });
+
+  // D1 bills rows READ per row scanned, so the sync and auth queries must run on the indexes they were designed for.
+  it("serves the sync and auth queries from their indexes", async () => {
+    const plan = async (sql: string, ...binds: unknown[]) => {
+      const { results } = await env.DB.prepare(`EXPLAIN QUERY PLAN ${sql}`).bind(...binds).all<{ detail: string }>();
+      return results.map((r) => r.detail).join(" | ");
+    };
+    // Active days and per-day XP for the streak and the week: index only, newest first, no sort, no table reads.
+    const days = await plan("SELECT local_day, SUM(xp) FROM events WHERE user_id = ? AND local_day IS NOT NULL GROUP BY local_day ORDER BY local_day DESC LIMIT 400", "u");
+    expect(days).toContain("COVERING INDEX idx_events_user_day_xp");
+    expect(days).not.toContain("TEMP B-TREE");
+    // Sessions already stored for the pushed days.
+    expect(await plan("SELECT local_day, count(*) FROM events WHERE user_id = ? AND local_day IN (SELECT value FROM json_each(?)) GROUP BY local_day", "u", "[]")).toContain("idx_events_user_day_xp");
+    // The pull page: by (user_id, seq), already in seq order.
+    const pull = await plan("SELECT seq, payload FROM events WHERE user_id = ? AND seq > ? AND id NOT IN (SELECT value FROM json_each(?)) ORDER BY seq LIMIT 501", "u", 0, "[]");
+    expect(pull).toContain("idx_events_user_seq");
+    expect(pull).not.toContain("TEMP B-TREE");
+    // Which pushed ids exist: the unique index on id.
+    expect(await plan("SELECT id, user_id FROM events WHERE id IN (SELECT value FROM json_each(?))", "[]")).toContain("sqlite_autoindex_events_1");
+    // Refresh: current or previous hash, each by its own index.
+    const refresh = await plan("SELECT * FROM auth_sessions WHERE refresh_hash = ?1 OR prev_refresh_hash = ?1", "h");
+    expect(refresh).toContain("(refresh_hash=?)");
+    expect(refresh).toContain("idx_auth_sessions_prev_refresh");
   });
 
   it("deletes a user's rows with the user (account deletion relies on the cascade)", async () => {
