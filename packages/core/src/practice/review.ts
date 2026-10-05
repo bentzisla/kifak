@@ -2,6 +2,8 @@ import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema'
 import { introducedByLesson, testedItems } from '../engine/answers';
 import type { ImportanceOf } from '../srs/importance';
 import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/practice';
+import { generateItemExercise } from './generate';
+import { hash, rng, shuffle } from './rng';
 
 /** Exercises never used in a review: teaching-only cards, and dialogues (too long for a quick review). */
 const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue']);
@@ -35,33 +37,26 @@ export interface BuildReviewInput {
    * by the exercise's own lesson, not for a later item with the same text (see `TestedItemsOptions`).
    */
   lessonOrder?: readonly string[];
+  /**
+   * ADR 0008 §3: an item with no usable authored exercise gets one generated from the lexicon
+   * (`generateItemExercise`). Omitted = authored exercises only.
+   */
+  generate?: ReviewGenerateOptions;
+  /**
+   * Leeches (ADR 0008 §2): picked items in this set are re-taught. Their `intro_card` is shown right before
+   * their first exercise in the review, and that exercise is a recognition one. Intro cards do not count toward
+   * `REVIEW_MAX_EXERCISES`.
+   */
+  leeches?: ReadonlySet<ItemId>;
 }
 
-function hash(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
-  return h >>> 0;
-}
-
-/** mulberry32 */
-function rng(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function shuffle<T>(xs: readonly T[], rand: () => number): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
+export interface ReviewGenerateOptions {
+  /** Items the learner has been taught: the pool generated distractors are drawn from. */
+  learned: ReadonlySet<ItemId>;
+  /** FSRS stability (days) of an item; below 7 or unknown gets a recognition exercise, 7 or more a typing one. */
+  stabilityOf?: (id: ItemId) => number | undefined;
+  /** Course order, to prefer distractors introduced near the item. Defaults to the review's own `lessonOrder`. */
+  lessonOrder?: readonly string[];
 }
 
 interface Candidate {
@@ -73,12 +68,28 @@ interface Candidate {
 }
 
 /**
- * Synthetic review lesson (docs/screens/practice.md, 02-architecture §3): authored exercises only, chosen from
+ * Kinds a leech may start with (ADR 0008 §2): picking or matching, never typing, building Arabic or speaking.
+ * The split follows `challenge/skills.ts` (recognition plus the listening-by-selection kind).
+ */
+const EASY_KINDS = new Set<string>([
+  'listen_select',
+  'read_select',
+  'translate_select',
+  'what_would_you_say',
+  'fill_gap',
+  'match_pairs',
+  'tile_build_he',
+]);
+
+/**
+ * Synthetic review lesson (docs/screens/practice.md, 02-architecture §3): authored exercises chosen from
  * `lessons` so that every picked item is tested, <= 2 exercises per item, <= 15 exercises in total.
- * Pure and deterministic for a given input.
+ * With `generate` (ADR 0008 §3) an item no authored exercise tests gets one generated exercise (it counts toward
+ * the 15); with `leeches` (ADR 0008 §2) each leech starts with a recognition exercise preceded by its intro card
+ * (intro cards are not counted). Pure and deterministic for a given input.
  */
 export function buildReviewLesson(input: BuildReviewInput): Lesson {
-  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder } = input;
+  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder, generate, leeches } = input;
   const picked = new Set(items);
   const seedStr = seedOrNow instanceof Date ? seedOrNow.toISOString().slice(0, 10) : String(seedOrNow);
   const dayStr = day ?? (seedOrNow instanceof Date ? seedStr : seedStr.slice(0, 10));
@@ -118,19 +129,96 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
     return true;
   };
 
-  // Round 1: every item not yet covered gets one exercise. Rounds 2+: top up to 2 per item until the cap.
-  for (const id of items) {
-    if (chosen.length >= REVIEW_MAX_EXERCISES) break;
-    if ((count.get(id) ?? 0) < 1) take(id);
-  }
-  for (let round = 2; round <= REVIEW_EXERCISES_PER_ITEM; round++) {
+  const round = (n: number) => {
     for (const id of items) {
       if (chosen.length >= REVIEW_MAX_EXERCISES) break;
-      if ((count.get(id) ?? 0) < round) take(id);
+      if ((count.get(id) ?? 0) < n) take(id);
     }
+  };
+
+  /** One generated exercise for `id` (ADR 0008 §3), or undefined when `generate` is off or none can be built. */
+  const generated = (id: ItemId, recognitionOnly = false): Candidate | undefined => {
+    if (!generate) return undefined;
+    const exercise = generateItemExercise({
+      itemId: id,
+      lexicon,
+      learned: generate.learned,
+      seed: seedStr,
+      stability: generate.stabilityOf?.(id),
+      lessonOrder: generate.lessonOrder ?? lessonOrder,
+      enabledKinds,
+      recognitionOnly,
+    });
+    return exercise && { key: `generated#${id}`, exercise, home: true, tested: [id] };
+  };
+
+  // Round 1: every item not yet covered gets one authored exercise. Then every item still without any gets a
+  // generated one, before rounds 2+ top up to 2 per item, so a second authored exercise never crowds out the
+  // only exercise an item would get. All rounds stop at the cap.
+  round(1);
+  for (const id of items) {
+    if (chosen.length >= REVIEW_MAX_EXERCISES) break;
+    if ((count.get(id) ?? 0) > 0) continue;
+    const cand = generated(id);
+    if (!cand) continue;
+    chosen.push(cand);
+    count.set(id, 1);
+  }
+  for (let r = 2; r <= REVIEW_EXERCISES_PER_ITEM; r++) round(r);
+
+  let entries = shuffle(chosen, rand);
+
+  // Leeches (ADR 0008 §2): start each with a recognition exercise and show its intro card right before it.
+  const leechIds = leeches ? items.filter((id) => leeches.has(id) && lexicon[id]) : [];
+  const covering = (list: readonly Candidate[], id: ItemId) => list.filter((c) => c.tested.includes(id)).length;
+  const firstOf = (list: readonly Candidate[], id: ItemId) => list.findIndex((c) => c.tested.includes(id));
+  for (const id of leechIds) {
+    const i = firstOf(entries, id);
+    if (i < 0 || EASY_KINDS.has(entries[i]!.exercise.kind)) continue;
+    // An easy exercise on the same item later in the order only has to move up.
+    const j = entries.findIndex((c, k) => k > i && c.tested.includes(id) && EASY_KINDS.has(c.exercise.kind));
+    if (j > i) {
+      entries = [...entries.slice(0, i), entries[j]!, ...entries.slice(i, j), ...entries.slice(j + 1)];
+      continue;
+    }
+    const easy = generated(id, true);
+    if (!easy) continue;
+    const old = entries[i]!;
+    const strands = old.tested.some((t) => t !== id && picked.has(t) && covering(entries, t) < 2);
+    if (!strands) {
+      // Swap: nothing else loses its only exercise.
+      entries = [...entries.slice(0, i), easy, ...entries.slice(i + 1)];
+      continue;
+    }
+    // Keep the old exercise (it is another item's only one) and put the easy one before it, then drop surplus
+    // second exercises from the end until the cap holds again; if that is not possible, leave the order alone.
+    const next = [...entries.slice(0, i), easy, ...entries.slice(i)];
+    const guarded = () => new Set<Candidate>([easy, ...leechIds.map((l) => next[firstOf(next, l)]!)]);
+    while (next.length > REVIEW_MAX_EXERCISES) {
+      const keep = guarded();
+      let drop = -1;
+      for (let k = next.length - 1; k >= 0 && drop < 0; k--) {
+        const c = next[k]!;
+        if (!keep.has(c) && c.tested.every((t) => !picked.has(t) || covering(next, t) >= 2)) drop = k;
+      }
+      if (drop < 0) break;
+      next.splice(drop, 1);
+    }
+    if (next.length <= REVIEW_MAX_EXERCISES) entries = next;
   }
 
-  const exercises = shuffle(chosen, rand).map((c) => c.exercise);
+  const introFor = new Map<number, ItemId[]>();
+  if (!enabled || enabled.has('intro_card')) {
+    for (const id of leechIds) {
+      const i = firstOf(entries, id);
+      if (i >= 0) (introFor.get(i) ?? introFor.set(i, []).get(i)!).push(id);
+    }
+  }
+  const exercises: Exercise[] = [];
+  entries.forEach((c, i) => {
+    for (const id of introFor.get(i) ?? []) exercises.push({ kind: 'intro_card', item: id });
+    exercises.push(c.exercise);
+  });
   return { id: `review.${dayStr}`, type: 'frame', newItems: [], reviewItems: [...items], exercises };
 }
 

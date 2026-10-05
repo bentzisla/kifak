@@ -1,9 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import type { CourseBundle, Gender, Lesson } from '@app/content-schema';
+import { lessonOrder } from '@app/content-schema';
+import type { CourseBundle, Exercise, Gender, ItemId, Lesson } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
-import { advance, correctAnswerFor, createSession, current, isFinished, isGraded, submit, testedItems } from '../engine';
+import {
+  advance,
+  allForms,
+  correctAnswerFor,
+  createSession,
+  current,
+  introducedByLesson,
+  isFinished,
+  isGraded,
+  submit,
+  testedItems,
+} from '../engine';
 import { newCard } from '../srs';
-import { buildReviewLesson, isReviewLessonId, pickExtraPracticeItems } from './index';
+import { REVIEW_MAX_EXERCISES, buildReviewLesson, isReviewLessonId, pickExtraPracticeItems } from './index';
 
 const bundle = course as unknown as CourseBundle;
 const lessons: Lesson[] = bundle.units.flatMap((u) => u.lessonsData);
@@ -177,6 +189,330 @@ describe('pickExtraPracticeItems', () => {
       const states = [learned('core', 30, 20), learned('mid', 8, 5), learned('rare', 3, 4)];
       expect(pickExtraPracticeItems(states)).toEqual(pickExtraPracticeItems(states, 10, undefined));
       expect(pickExtraPracticeItems(states).map((s) => s.itemId)).toEqual(['rare', 'mid', 'core']);
+    });
+  });
+});
+
+// ---- generated exercises and leech re-teaching (ADR 0008 §2, §3) -------------------------------------------------
+
+const order = lessonOrder(bundle);
+const allIds = new Set(Object.keys(lexicon));
+const wordsAndChunks = Object.values(lexicon).filter((i) => i.kind === 'word' || i.kind === 'chunk');
+const hasBlank = (id: string) => allForms(lexicon[id]!.text).some((f) => f.ar.includes('___'));
+const NOT_REVIEWED = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue']);
+/** Test-side copy of the kinds a leech may start with. */
+const EASY = new Set<string>(['listen_select', 'read_select', 'translate_select', 'what_would_you_say', 'fill_gap', 'match_pairs', 'tile_build_he']);
+const isIntro = (e: Exercise) => e.kind === 'intro_card';
+const introItem = (e: Exercise) => (e as Extract<Exercise, { kind: 'intro_card' }>).item;
+
+/** Items some authored, reviewable exercise of the course tests (the same rule `buildReviewLesson` applies). */
+const authoredCovered = new Set<ItemId>();
+for (const l of lessons) {
+  const introducedBefore = introducedByLesson(lexicon, order, l.id);
+  for (const e of l.exercises) {
+    if (!NOT_REVIEWED.has(e.kind)) for (const t of testedItems(e, lexicon, { introducedBefore })) authoredCovered.add(t);
+  }
+}
+
+type ReviewInput = Parameters<typeof buildReviewLesson>[0];
+const generateAll = (extra: Partial<NonNullable<ReviewInput['generate']>> = {}) => ({
+  learned: allIds,
+  lessonOrder: order,
+  ...extra,
+});
+const buildAll = (items: ItemId[], seed: string, extra: Partial<ReviewInput> = {}) =>
+  buildReviewLesson({ items, lessons, lexicon, seedOrNow: seed, learned: allIds, lessonOrder: order, ...extra });
+const covers = (lesson: Lesson, id: ItemId) => lesson.exercises.some((e) => !isIntro(e) && testedItems(e, lexicon).includes(id));
+
+function play(review: Lesson, g: Gender): void {
+  const ctx = { addressGender: g, lexicon };
+  let s = createSession(review, { skipSpeaking: false, skipListening: false });
+  while (!isFinished(s)) {
+    const cur = current(s)!;
+    if (isGraded(cur.exercise)) {
+      const r = submit(s, correctAnswerFor(cur.exercise, ctx), ctx);
+      expect(r.result.verdict).toBe('correct');
+      s = r.state;
+    }
+    s = advance(s);
+  }
+  expect(s.queue.length).toBe(review.exercises.length);
+}
+
+describe('buildReviewLesson with generated exercises', () => {
+  const ids = wordsAndChunks.map((i) => i.id);
+  const batches = Array.from({ length: Math.ceil(ids.length / 15) }, (_, k) => ids.slice(k * 15, k * 15 + 15));
+
+  it('has something to generate: some word/chunk items have no authored exercise', () => {
+    expect(ids.filter((id) => !authoredCovered.has(id)).length).toBeGreaterThan(0);
+  });
+
+  it('gives every picked item at least one exercise, in batches of 15 over the whole lexicon', () => {
+    let unreviewableWithout = 0;
+    let unreviewableWith = 0;
+    batches.forEach((items, k) => {
+      const without = buildAll(items, `b${k}`);
+      const withGen = buildAll(items, `b${k}`, { generate: generateAll({ stabilityOf: () => 1 }) });
+      expect(withGen.exercises.length).toBeLessThanOrEqual(REVIEW_MAX_EXERCISES);
+      for (const id of items) {
+        if (!covers(without, id)) unreviewableWithout++;
+        if (covers(without, id)) expect(covers(withGen, id), `${id} stays covered`).toBe(true);
+        if (!covers(withGen, id)) {
+          unreviewableWith++;
+          // The only reason left is a blank in the Arabic: those chunks are never generated.
+          expect(hasBlank(id), `${id} should have been generated`).toBe(true);
+          expect(authoredCovered.has(id)).toBe(false);
+        }
+      }
+    });
+    expect(unreviewableWithout).toBeGreaterThan(0);
+    expect(unreviewableWith).toBeLessThan(unreviewableWithout);
+  });
+
+  it('is the authored lesson, unchanged, when every picked item already has an authored exercise', () => {
+    const covered = ids.filter((id) => authoredCovered.has(id)).slice(0, 12);
+    const base = buildAll(covered, 'same');
+    expect(buildAll(covered, 'same', { generate: generateAll() })).toEqual(base);
+    expect(buildAll(covered, 'same', { generate: undefined })).toEqual(base);
+  });
+
+  it('adds the generated exercise for an item without one (a recognition exercise at stability 1, typing at 30)', () => {
+    const [id] = ids.filter((i) => !authoredCovered.has(i) && !hasBlank(i));
+    expect(id).toBeDefined();
+    expect(buildAll([id!], 's').exercises).toEqual([]);
+    const weak = buildAll([id!], 's', { generate: generateAll({ stabilityOf: () => 1 }) });
+    expect(weak.exercises).toHaveLength(1);
+    expect(['listen_select', 'translate_select']).toContain(weak.exercises[0]!.kind);
+    expect(weak.reviewItems).toEqual([id]);
+    const strong = buildAll([id!], 's', { generate: generateAll({ stabilityOf: () => 30 }) });
+    expect(strong.exercises.map((e) => e.kind)).toEqual(['type_translit']);
+    // Unknown stability counts as weak.
+    expect(['listen_select', 'translate_select']).toContain(buildAll([id!], 's', { generate: generateAll() }).exercises[0]!.kind);
+  });
+
+  it('counts generated exercises toward the 15-exercise cap and keeps every item covered', () => {
+    // Items without an authored exercise mixed with items that have two or more.
+    const missing = ids.filter((id) => !authoredCovered.has(id) && !hasBlank(id)).slice(0, 8);
+    const rich = ids.filter((id) => authoredCovered.has(id)).slice(0, 12);
+    const items = [...rich.slice(0, 7), ...missing, ...rich.slice(7)].slice(0, 15);
+    const lesson = buildAll(items, 'cap', { generate: generateAll({ stabilityOf: () => 1 }) });
+    expect(lesson.exercises.length).toBeLessThanOrEqual(REVIEW_MAX_EXERCISES);
+    for (const id of items) expect(covers(lesson, id), id).toBe(true);
+    // More items than the cap: still capped.
+    const many = buildAll(ids.slice(0, 40), 'cap2', { generate: generateAll() });
+    expect(many.exercises.length).toBeLessThanOrEqual(REVIEW_MAX_EXERCISES);
+  });
+
+  it('is deterministic', () => {
+    const stabilityOf = (id: string) => (id.length % 2 ? 1 : 30);
+    const a = buildAll(batches[3]!, 'det', { generate: generateAll({ stabilityOf }) });
+    expect(buildAll(batches[3]!, 'det', { generate: generateAll({ stabilityOf }) })).toEqual(a);
+  });
+
+  for (const g of ['m', 'f'] as const) {
+    it(`every exercise of a review with generated exercises is completable (${g})`, () => {
+      const stabilityOf = (id: string) => (id.length % 2 ? 1 : 30);
+      for (const k of [0, 5, 12, 20]) play(buildAll(batches[k]!, `play${k}`, { generate: generateAll({ stabilityOf }) }), g);
+    });
+  }
+
+  it('respects enabledKinds (no generated select when only typing is enabled, and the reverse)', () => {
+    const [id] = ids.filter((i) => !authoredCovered.has(i) && !hasBlank(i));
+    const typingOnly = buildAll([id!], 'k', { enabledKinds: ['type_translit'], generate: generateAll({ stabilityOf: () => 1 }) });
+    expect(typingOnly.exercises).toEqual([]);
+    const selectOnly = buildAll([id!], 'k', {
+      enabledKinds: ['listen_select', 'translate_select'],
+      generate: generateAll({ stabilityOf: () => 30 }),
+    });
+    expect(selectOnly.exercises).toEqual([]);
+  });
+});
+
+describe('buildReviewLesson with leeches', () => {
+  const played = lessons.filter((l) => ['u01', 'u02', 'u03'].some((u) => l.id.startsWith(`${u}.`)));
+  const learned = new Set(played.flatMap((l) => l.newItems));
+  const items = [...learned].slice(0, 15);
+  const leechSet = new Set([items[1]!, items[4]!, items[7]!, items[10]!]);
+  const base = { items, lessons: played, lexicon, learned, lessonOrder: order };
+  const generate = { learned, lessonOrder: order };
+
+  function expectLeechesReTaught(lesson: Lesson, leeches: ReadonlySet<ItemId>, picked: readonly ItemId[]) {
+    expect(lesson.exercises.filter((e) => !isIntro(e)).length).toBeLessThanOrEqual(REVIEW_MAX_EXERCISES);
+    const taught = [...leeches].filter((l) => picked.includes(l) && covers(lesson, l));
+    expect(lesson.exercises.filter(isIntro).map(introItem).sort()).toEqual([...taught].sort());
+    for (const id of taught) {
+      const k = lesson.exercises.findIndex((e) => isIntro(e) && introItem(e) === id);
+      expect(k, `${id} has an intro card`).toBeGreaterThanOrEqual(0);
+      // The first exercise after the card (other leeches' cards may come in between) tests the leech and is a
+      // recognition one; nothing before the card tests it.
+      const firstReal = lesson.exercises.slice(k + 1).find((e) => !isIntro(e))!;
+      expect(testedItems(firstReal, lexicon)).toContain(id);
+      expect(EASY.has(firstReal.kind), `${id} starts with ${firstReal.kind}`).toBe(true);
+      for (const e of lesson.exercises.slice(0, k)) if (!isIntro(e)) expect(testedItems(e, lexicon)).not.toContain(id);
+    }
+  }
+
+  it('shows each leech intro card right before its first exercise, which is a recognition one', () => {
+    for (let s = 0; s < 40; s++) {
+      const lesson = buildReviewLesson({ ...base, seedOrNow: `leech${s}`, generate, leeches: leechSet });
+      expectLeechesReTaught(lesson, leechSet, items);
+      expect(lesson.reviewItems).toEqual(items);
+    }
+  });
+
+  it('changes the exercises for leeches (swap or move) without changing how many there are', () => {
+    let changed = 0;
+    for (let s = 0; s < 40; s++) {
+      const plain = buildReviewLesson({ ...base, seedOrNow: `leech${s}`, generate });
+      const withLeeches = buildReviewLesson({ ...base, seedOrNow: `leech${s}`, generate, leeches: leechSet });
+      const real = withLeeches.exercises.filter((e) => !isIntro(e));
+      expect(real.length).toBe(plain.exercises.length);
+      if (JSON.stringify(plain.exercises) !== JSON.stringify(real)) changed++;
+    }
+    expect(changed).toBeGreaterThan(5);
+  });
+
+  it('adds intro cards only for picked leeches', () => {
+    const lesson = buildReviewLesson({ ...base, seedOrNow: 'x', generate, leeches: new Set(['w.not_picked', ...leechSet]) });
+    expect(lesson.exercises.filter(isIntro).length).toBeLessThanOrEqual(leechSet.size);
+    const none = buildReviewLesson({ ...base, seedOrNow: 'x', generate, leeches: new Set() });
+    expect(none).toEqual(buildReviewLesson({ ...base, seedOrNow: 'x', generate }));
+    expect(none.exercises.some(isIntro)).toBe(false);
+  });
+
+  it('is deterministic', () => {
+    const a = buildReviewLesson({ ...base, seedOrNow: 'd', generate, leeches: leechSet });
+    expect(buildReviewLesson({ ...base, seedOrNow: 'd', generate, leeches: new Set(leechSet) })).toEqual(a);
+  });
+
+  it('works without generate: the intro card is still placed before the leech\'s first exercise', () => {
+    for (let s = 0; s < 10; s++) {
+      const lesson = buildReviewLesson({ ...base, seedOrNow: `ng${s}`, leeches: leechSet });
+      const plain = buildReviewLesson({ ...base, seedOrNow: `ng${s}` });
+      expect(lesson.exercises.filter((e) => !isIntro(e)).length).toBe(plain.exercises.length);
+      for (const id of leechSet) {
+        if (!covers(lesson, id)) continue;
+        const k = lesson.exercises.findIndex((e) => isIntro(e) && introItem(e) === id);
+        expect(k).toBeGreaterThanOrEqual(0);
+        const firstReal = lesson.exercises.slice(k + 1).find((e) => !isIntro(e))!;
+        expect(testedItems(firstReal, lexicon)).toContain(id);
+      }
+    }
+  });
+
+  it('leaves out intro cards when intro_card is not an enabled kind', () => {
+    const kinds = bundle.course.enabledExerciseKinds.filter((k) => k !== 'intro_card');
+    const lesson = buildReviewLesson({ ...base, seedOrNow: 'e', generate, leeches: leechSet, enabledKinds: kinds });
+    expect(lesson.exercises.some(isIntro)).toBe(false);
+  });
+
+  for (const g of ['m', 'f'] as const) {
+    it(`every exercise of a review with leeches is completable (${g})`, () => {
+      play(buildReviewLesson({ ...base, seedOrNow: 'play', generate, leeches: leechSet }), g);
+    });
+  }
+
+  describe('on controlled lessons made of real exercises', () => {
+    const reviewable = lessons.flatMap((l) => l.exercises).filter((e) => !NOT_REVIEWED.has(e.kind));
+    const testedOf = (e: Exercise) => testedItems(e, lexicon);
+    const standalone = (t: ItemId) => lexicon[t]!.kind !== 'frame' && !hasBlank(t);
+    const single = (e: Exercise) => {
+      const t = testedOf(e);
+      return t.length === 1 && standalone(t[0]!) ? t[0]! : undefined;
+    };
+    const lessonOf = (exercises: Exercise[]): Lesson => ({ id: 'x.l1', type: 'frame', newItems: [], reviewItems: [], exercises });
+    const run = (exercises: Exercise[], picked: ItemId[], leeches: ItemId[], withGenerate = true, seed = 'c') =>
+      buildReviewLesson({
+        items: picked,
+        lessons: [lessonOf(exercises)],
+        lexicon,
+        seedOrNow: seed,
+        generate: withGenerate ? { learned: allIds, lessonOrder: order } : undefined,
+        leeches: new Set(leeches),
+      });
+    /** A production exercise testing a standalone word/chunk `a` and another item `b` (usually the frame built on `a`). */
+    const multiProduction = () => {
+      for (const e of reviewable) {
+        if (EASY.has(e.kind)) continue;
+        const t = testedOf(e);
+        const a = t.find(standalone);
+        const b = t.find((x) => x !== a);
+        if (a && b) return { multi: e, a, b };
+      }
+      throw new Error('no multi-item production exercise in the course');
+    };
+
+    it('swaps a production exercise that only tests the leech for a generated recognition exercise', () => {
+      const prod = reviewable.find((e) => ['tile_build', 'type_ar', 'type_translit', 'listen_type', 'speak'].includes(e.kind) && single(e))!;
+      expect(prod).toBeDefined();
+      const id = single(prod)!;
+      const lesson = run([prod], [id], [id]);
+      expect(lesson.exercises).toHaveLength(2);
+      expect(lesson.exercises[0]).toEqual({ kind: 'intro_card', item: id });
+      expect(['listen_select', 'translate_select']).toContain(lesson.exercises[1]!.kind);
+      expect(lesson.exercises).not.toContain(prod);
+      expect(testedOf(lesson.exercises[1]!)).toContain(id);
+      // No generator: the authored exercise stays, with the intro card before it.
+      expect(run([prod], [id], [id], false).exercises).toEqual([{ kind: 'intro_card', item: id }, prod]);
+    });
+
+    it('moves an authored recognition exercise on the same item up front instead of generating one', () => {
+      const byItem = new Map<ItemId, Exercise[]>();
+      for (const e of reviewable) {
+        const id = single(e);
+        if (id) (byItem.get(id) ?? byItem.set(id, []).get(id)!).push(e);
+      }
+      const pair = [...byItem.entries()].find(([, es]) => es.some((e) => EASY.has(e.kind)) && es.some((e) => !EASY.has(e.kind)));
+      expect(pair).toBeDefined();
+      const [id, es] = pair!;
+      const easy = es.find((e) => EASY.has(e.kind))!;
+      const hard = es.find((e) => !EASY.has(e.kind))!;
+      let hardFirstWithoutLeech = 0;
+      for (let s = 0; s < 20; s++) {
+        const lesson = run([easy, hard], [id], [id], true, `m${s}`);
+        const real = lesson.exercises.filter((e) => !isIntro(e));
+        expect(real).toHaveLength(2);
+        expect(real[0]).toBe(easy);
+        expect(real[1]).toBe(hard);
+        expect(lesson.exercises[0]).toEqual({ kind: 'intro_card', item: id });
+        if (run([easy, hard], [id], [], true, `m${s}`).exercises[0] === hard) hardFirstWithoutLeech++;
+      }
+      expect(hardFirstWithoutLeech).toBeGreaterThan(0);
+    });
+
+    it('keeps a multi-item production exercise that is another picked item\'s only one: the recognition exercise goes before it', () => {
+      const { multi, a, b } = multiProduction();
+      const lesson = run([multi], [a, b], [a]);
+      expect(lesson.exercises).toHaveLength(3);
+      expect(lesson.exercises[0]).toEqual({ kind: 'intro_card', item: a });
+      expect(['listen_select', 'translate_select']).toContain(lesson.exercises[1]!.kind);
+      expect(testedOf(lesson.exercises[1]!)).toContain(a);
+      expect(lesson.exercises[2]).toBe(multi);
+      expect(covers(lesson, b)).toBe(true);
+    });
+
+    it('trims surplus second exercises to stay within the cap when it has to insert', () => {
+      const { multi, a, b } = multiProduction();
+      const byItem = new Map<ItemId, Exercise[]>();
+      for (const e of reviewable) {
+        const id = single(e);
+        if (id && id !== a && id !== b && !['listen_select', 'translate_select'].includes(e.kind)) {
+          (byItem.get(id) ?? byItem.set(id, []).get(id)!).push(e);
+        }
+      }
+      const others = [...byItem.entries()].filter(([, es]) => es.length >= 2).slice(0, 13);
+      expect(others).toHaveLength(13);
+      const exercises = [multi, ...others.flatMap(([, es]) => es.slice(0, 2))];
+      const picked = [a, b, ...others.map(([id]) => id)];
+      // Without a leech the lesson is exactly at the cap.
+      expect(run(exercises, picked, [], true).exercises).toHaveLength(REVIEW_MAX_EXERCISES);
+      const lesson = run(exercises, picked, [a]);
+      const k = lesson.exercises.findIndex(isIntro);
+      expect(lesson.exercises[k]).toEqual({ kind: 'intro_card', item: a });
+      expect(['listen_select', 'translate_select']).toContain(lesson.exercises[k + 1]!.kind);
+      expect(lesson.exercises.filter((e) => !isIntro(e))).toHaveLength(REVIEW_MAX_EXERCISES);
+      expect(lesson.exercises).toContain(multi);
+      for (const id of picked) expect(covers(lesson, id), id).toBe(true);
     });
   });
 });
