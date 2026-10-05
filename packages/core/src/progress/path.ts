@@ -1,3 +1,6 @@
+import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
+import { isReviewLessonId } from '../practice/review';
+
 export type PathStep =
   | { kind: 'lesson'; lessonId: string }
   | { kind: 'checkpoint'; unitId: string };
@@ -43,6 +46,27 @@ export function lessonOrdinal(lessonId: string): number | undefined {
   if (!m) return undefined;
   const n = Number.parseInt(m[1]!, 10);
   return Number.isFinite(n) ? n : undefined;
+}
+
+/**
+ * Extract the unit ID from a lesson ID.
+ * Returns:
+ * - `u05` for regular lessons like `u05.l3`
+ * - `u05` for checkpoint lessons like `checkpoint.u05`
+ * - `undefined` for review lessons like `review.2026-10-05` and anything else
+ */
+export function unitIdOfLessonId(lessonId: string): string | undefined {
+  // Checkpoint: checkpoint.u05 -> u05
+  if (isCheckpointLessonId(lessonId)) {
+    return lessonId.slice(CHECKPOINT_LESSON_PREFIX.length);
+  }
+  // Review: review.YYYY-MM-DD -> undefined
+  if (isReviewLessonId(lessonId)) {
+    return undefined;
+  }
+  // Regular lesson: u05.l3 -> u05
+  const m = /^(u\d+)\.l\d+$/i.exec(lessonId);
+  return m ? m[1] : undefined;
 }
 
 /**

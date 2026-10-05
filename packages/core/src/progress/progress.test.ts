@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   REVIEW_DUE_THRESHOLD, completeStep, continueAction, continueLabel, dailyGoalProgress, dailyGoalXp,
   dayDiff, displayStreak, emptyStreak, lessonOrdinal, lessonXp, recordActivity, reviewXp, stepStatus,
-  toLocalDay, xpOnDay,
+  toLocalDay, unitIdOfLessonId, xpOnDay,
   type PathStep, type StreakState,
 } from './index';
 
@@ -105,6 +105,22 @@ describe('path', () => {
     expect(lessonOrdinal('u01.l1')).toBe(1);
     expect(lessonOrdinal('u04.l12')).toBe(12);
     expect(lessonOrdinal('checkpoint.u01')).toBeUndefined();
+  });
+  it('unitIdOfLessonId extracts unit from lesson, checkpoint and review ids', () => {
+    // Regular lessons
+    expect(unitIdOfLessonId('u05.l3')).toBe('u05');
+    expect(unitIdOfLessonId('u01.l1')).toBe('u01');
+    expect(unitIdOfLessonId('u82.l16')).toBe('u82');
+    // Checkpoint lessons
+    expect(unitIdOfLessonId('checkpoint.u05')).toBe('u05');
+    expect(unitIdOfLessonId('checkpoint.u01')).toBe('u01');
+    // Review lessons return undefined
+    expect(unitIdOfLessonId('review.2026-10-05')).toBeUndefined();
+    expect(unitIdOfLessonId('review.2026-01-01')).toBeUndefined();
+    // Invalid ids
+    expect(unitIdOfLessonId('invalid')).toBeUndefined();
+    expect(unitIdOfLessonId('u05')).toBeUndefined();
+    expect(unitIdOfLessonId('')).toBeUndefined();
   });
   it('Continue labels name the destination honestly', () => {
     const lesson = continueLabel(
