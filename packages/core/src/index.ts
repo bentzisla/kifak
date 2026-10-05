@@ -8,3 +8,4 @@ export * from './tts/ttsKey';
 export * from './text/gendered';
 export * from './text/rich';
 export * from './text/word-gloss';
+export * from './sync';
