@@ -104,6 +104,12 @@ async function playLesson(lesson) {
             else if (line.userTask === 'select') await click('option-' + line.answer);
             else { await tiles(rg(line.text).ar); await click('line-check'); }
           }
+          // Character lines after the last learner turn still wait for "הבא" before the dialogue is done.
+          for (let i = 0; i < 20 && !(await p.locator('[data-testid^="verdict-"]:visible').count()); i++) {
+            const next = p.locator('[data-testid="dialogue-next"]:visible').first();
+            if (await next.count()) await next.click({ timeout: 2000 }).catch(() => {});
+            await p.waitForTimeout(400);
+          }
           await pause(2500); break;
         default: throw new Error('unhandled ' + ex.kind);
       }
@@ -137,15 +143,18 @@ const traced = await p.evaluate(() => (window.__audioTrace || []).length);
 const noClip = await audioProblems();
 const players = await p.evaluate(() => window.__audioPlayers || 0);
 await b.close(); server.close();
-if (traced < 200) { console.log(`only ${traced} audio requests traced: audio buttons are not exercised`); process.exit(1); }
-if (players > 1) { console.log(`${players} audio players were created (must be exactly 1: a player per clip leaks native AudioTracks)`); process.exit(1); }
+// Report every category before exiting, so one run shows all problems.
+let failed = false;
+if (traced < 200) { console.log(`only ${traced} audio requests traced: audio buttons are not exercised`); failed = true; }
+if (players > 1) { console.log(`${players} audio players were created (must be exactly 1: a player per clip leaks native AudioTracks)`); failed = true; }
 if (noClip.length) {
   const uniq = [...new Map(noClip.map((e) => [e.text, e])).values()];
   console.log(`${uniq.length} utterance(s) have no bundled audio clip (device voice / nothing):`);
   for (const e of uniq.slice(0, 40)) console.log('  ' + e.via + ': ' + e.text);
-  process.exit(1);
+  failed = true;
 }
-if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); process.exit(1); }
-if (errs.length) { console.log('console errors:', errs.slice(0, 8)); process.exit(1); }
+if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); failed = true; }
+if (errs.length) { console.log('console errors:', errs.slice(0, 8)); failed = true; }
+if (failed) process.exit(1);
 console.log(`Audio: ${traced} requests, all bundled clips`);
 console.log(`All ${course.units.length} units + checkpoints played end to end (address ${G}, ${Math.round((Date.now() - t0) / 1000)}s): every exercise correct`);

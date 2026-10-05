@@ -1,7 +1,7 @@
 import type { ArText } from '@app/content-schema';
 import type { WordGloss } from '@app/core';
 import { createContext, useContext, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
 import { AppText, Icon, radius, space, type, useTheme } from '@/ui';
@@ -23,6 +23,17 @@ export function GlossProvider({ api, children }: { api: GlossApi; children: Reac
 
 export function useGloss(): GlossApi | null {
   return useContext(GlossContext);
+}
+
+/**
+ * Set by a selectable control (an answer card): a tap anywhere on it, words included, belongs to the control, so
+ * its words open their gloss on long-press instead. `onTap` is the control's own action, because a Text that has
+ * `onLongPress` becomes the touch responder on native and would swallow the tap before the parent Pressable saw it.
+ */
+const LongPressGlossContext = createContext<{ onTap?: () => void } | null>(null);
+
+export function GlossOnLongPress({ onTap, children }: { onTap?: () => void; children: ReactNode }) {
+  return <LongPressGlossContext.Provider value={{ onTap }}>{children}</LongPressGlossContext.Provider>;
 }
 
 const sizeKey = { S: 'arS', M: 'arM', L: 'arL', XL: 'arXL' } as const;
@@ -60,20 +71,35 @@ export function GlossWord({
   always?: boolean;
 }) {
   const api = useGloss();
+  const longPress = useContext(LongPressGlossContext);
   const { theme } = useTheme();
   const shown = display ?? token;
   const gloss = api?.lookup(token);
   if (!api || (!gloss && !always)) return <Text style={style}>{shown}</Text>;
   const on = !!gloss && api.activeToken === token;
+  // React Native Web has no Text long-press; a right-click / touch-hold (contextmenu) stands in for it there.
+  const webLongPress =
+    Platform.OS === 'web' && longPress
+      ? {
+          onContextMenu: (e: { preventDefault?: () => void; stopPropagation?: () => void }) => {
+            e.preventDefault?.();
+            e.stopPropagation?.();
+            api.toggle(token);
+          },
+        }
+      : null;
   return (
     <Text
+      {...webLongPress}
       onPress={(e) => {
         (e as { stopPropagation?: () => void }).stopPropagation?.();
-        api.toggle(token);
+        if (longPress) longPress.onTap?.();
+        else api.toggle(token);
       }}
+      onLongPress={longPress ? () => api.toggle(token) : undefined}
       selectable={false}
-      accessibilityRole="button"
-      accessibilityLabel={`פירוש למילה ${shown}`}
+      accessibilityRole={longPress ? undefined : 'button'}
+      accessibilityLabel={longPress ? undefined : `פירוש למילה ${shown}`}
       testID="gloss-word"
       style={[
         style,
