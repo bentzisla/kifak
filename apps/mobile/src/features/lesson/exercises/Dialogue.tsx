@@ -120,7 +120,8 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
 
   useEffect(() => {
     if (isTask && line?.userTask === 'speak' && skipSpeaking && results[cur] === undefined) {
-      commit({ kind: 'self', ok: true }, true);
+      // Not assessed (the engine records no grade, skill outcome or checkpoint score for it): never a fake "I said it right".
+      commit({ kind: 'skipped' }, true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur, skipSpeaking]);
