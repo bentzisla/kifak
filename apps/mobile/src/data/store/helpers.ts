@@ -5,13 +5,18 @@ import {
   adaptiveGoalXp,
   addLocalDays,
   daysEndingOn,
+  isDue,
   PACE_LOOKBACK_DAYS,
+  reviewPressure as coreReviewPressure,
   toLocalDay,
+  type CardJson,
+  type ItemState,
   type PathStep,
 } from '@app/core';
 import { getCalendars } from 'expo-localization';
 
 import { course } from '../content';
+import { importanceOfId } from '../importance';
 import { createRepo, type LessonProgress, type ProgressRepo, type UserPrefs } from '../repo';
 
 const FALLBACK_TIME_ZONE = 'Asia/Jerusalem';
@@ -57,6 +62,40 @@ export async function loadRecentXpDays(r: ProgressRepo, now: Date): Promise<numb
   const days = daysBefore(now, PACE_LOOKBACK_DAYS);
   const byDay = await r.xpByDay(days[0]!);
   return days.map((d) => byDay[d] ?? 0);
+}
+
+/** What the store derives from the learner's FSRS cards at one moment (one read of the cards, so the numbers agree). */
+export type CardSnapshot = {
+  /** Every card by item id. Internal: `sessionOptionsFor` picks the warm-up from it; screens should not select it. */
+  cards: Record<string, CardJson>;
+  /** Cards due at `now`. */
+  dueCount: number;
+  /** Importance-weighted due count (`reviewPressure`, ADR 0008 §2): Continue starts a review at 10. */
+  reviewPressure: number;
+  /** Items with a card, i.e. learned. */
+  learnedCount: number;
+  /** FSRS stability in days per learned item (the transliteration fades from 21 days, `shouldHideTranslit`). */
+  cardStability: Record<string, number>;
+};
+
+/** The `ItemState`s of a card map, the shape core's picking functions take. */
+export function statesOf(cards: Record<string, CardJson>): ItemState[] {
+  return Object.entries(cards).map(([itemId, card]) => ({ itemId, card }));
+}
+
+export function snapshotOf(cards: Record<string, CardJson>, now: Date): CardSnapshot {
+  const states = statesOf(cards);
+  return {
+    cards,
+    dueCount: states.filter((s) => isDue(s.card, now)).length,
+    reviewPressure: coreReviewPressure(states, now, importanceOfId),
+    learnedCount: states.length,
+    cardStability: Object.fromEntries(states.map((s) => [s.itemId, s.card.stability])),
+  };
+}
+
+export async function loadCardSnapshot(r: ProgressRepo, now: Date): Promise<CardSnapshot> {
+  return snapshotOf(await r.getCards(), now);
 }
 
 /** Lessons the learner has played: path lessons before the current step, plus replays (any lesson with progress). */

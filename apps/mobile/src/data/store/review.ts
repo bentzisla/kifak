@@ -1,18 +1,23 @@
 import { lessonOrder, type Lesson } from '@app/content-schema';
 import {
+  EXTRA_PRACTICE_ITEMS,
+  PRACTICE_MAX_ITEMS,
   buildReviewLesson,
-  dueItems,
+  leechItems,
   pickExtraPracticeItems,
   pickPracticeItems,
   recordActivity,
+  type CardJson,
   type SessionSummary,
 } from '@app/core';
 import type { StateCreator } from 'zustand';
 
 import { course, lexicon } from '../content';
+import { importanceOfId } from '../importance';
 import { newId } from '../ids';
 import { writeSession } from '../persist';
-import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, today } from './helpers';
+import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, snapshotOf, statesOf, today } from './helpers';
+import { outcomeOf, type SessionOutcome } from './outcome';
 import type { AppState } from './types';
 
 export type RecordReviewInput = {
@@ -23,61 +28,102 @@ export type RecordReviewInput = {
 
 /** The practice review: building the session and recording its result. */
 export type ReviewSlice = {
-  /** The synthetic lesson of the review in progress (set by `startReview`). */
+  /** The synthetic lesson of the review in progress (set by `startReview` and `startTargetedReview`). */
   reviewLesson?: Lesson;
   /** True when the current review is "extra practice" (nothing was due). */
   reviewIsExtra: boolean;
 
   /**
-   * Builds the review session: the most overdue due items (<= 15); when nothing is due but items were learned,
-   * "extra practice" on the weakest learned items. Only items the learner has learned, tested in lessons they have
+   * Builds the review session (ADR 0008 §2-§3): the due items most worth reviewing first, ranked by importance x how
+   * likely they are forgotten (<= 15); when nothing is due but items were learned, "extra practice" on the learned items
+   * that have faded most. An item with no authored exercise gets a generated one, and a leech (>= 4 lapses) is re-taught
+   * (its intro card, then a recognition exercise). Only items the learner has learned, tested in lessons they have
    * played. Returns undefined when nothing is learned (or no exercise exists).
    */
   startReview(now: Date): Promise<Lesson | undefined>;
-  /** FSRS grades + review XP + streak day. Never advances the path. */
-  recordReviewResult(input: RecordReviewInput): Promise<void>;
+  /**
+   * A review of exactly these items (the `missedItems` of a failed checkpoint), at most 15, in the order given; items
+   * that have no card are left out. Sets `reviewLesson` like `startReview` (`reviewIsExtra` false) and returns it, or
+   * returns undefined (and clears `reviewLesson`) when none of the items has a card or no exercise exists.
+   */
+  startTargetedReview(itemIds: string[], now: Date): Promise<Lesson | undefined>;
+  /**
+   * FSRS grades (each card scheduled for its importance tier) + review XP v2 (`clamp(round(items graded x accuracy), 2, 20)`)
+   * + streak day. Never advances the path. Returns what the learner earned (`newCards` is always 0).
+   */
+  recordReviewResult(input: RecordReviewInput): Promise<SessionOutcome>;
 };
+
+
+/**
+ * The review lesson for `items` (ids with a card, most urgent first): authored exercises from the lessons the learner
+ * has played, a generated one for an item with none (ADR 0008 §3), and a leech's intro card first (ADR 0008 §2).
+ */
+function buildReview(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>, cards: Record<string, CardJson>, items: readonly string[], now: Date): Lesson {
+  const learned = new Set(Object.keys(cards));
+  const order = lessonOrder(course);
+  return buildReviewLesson({
+    items,
+    lessons: playedLessons(state.steps, state.path.nextIndex, state.lessonProgress),
+    learned,
+    lexicon,
+    lessonOrder: order,
+    seedOrNow: now,
+    day: today(now),
+    enabledKinds: course.course.enabledExerciseKinds,
+    generate: { learned, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order },
+    leeches: new Set(leechItems(statesOf(cards)).map((s) => s.itemId)),
+  });
+}
+
+/**
+ * The store update that makes `lesson` the review in progress, with the numbers that come from `cards`; an empty lesson
+ * clears the review instead, so a failed build can never replay a stale one.
+ */
+function reviewPatch(lesson: Lesson, cards: Record<string, CardJson>, now: Date, extra: boolean): Partial<AppState> {
+  if (lesson.exercises.length === 0) return { reviewLesson: undefined };
+  const { dueCount, reviewPressure, learnedCount, cardStability } = snapshotOf(cards, now);
+  return { reviewLesson: lesson, reviewIsExtra: extra, dueCount, reviewPressure, learnedCount, cardStability, cards };
+}
 
 export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (set, get) => ({
   reviewLesson: undefined,
   reviewIsExtra: false,
 
   async startReview(now) {
-    const r = getRepo();
-    const cards = await r.getCards();
-    const states = Object.entries(cards).map(([itemId, card]) => ({ itemId, card }));
+    const cards = await getRepo().getCards();
+    const states = statesOf(cards);
     // Clear any earlier review so a failed build can never replay a stale one.
     if (states.length === 0) {
       set({ reviewLesson: undefined });
       return undefined;
     }
-    const due = pickPracticeItems(states, now);
+    const due = pickPracticeItems(states, now, PRACTICE_MAX_ITEMS, { importanceOf: importanceOfId });
     const extra = due.length === 0;
-    const picked = extra ? pickExtraPracticeItems(states) : due;
-    const { steps, path, lessonProgress } = get();
-    const lesson = buildReviewLesson({
-      items: picked.map((p) => p.itemId),
-      lessons: playedLessons(steps, path.nextIndex, lessonProgress),
-      learned: new Set(Object.keys(cards)),
-      lexicon,
-      lessonOrder: lessonOrder(course),
-      seedOrNow: now,
-      day: today(now),
-      enabledKinds: course.course.enabledExerciseKinds,
-    });
-    if (lesson.exercises.length === 0) {
+    const picked = extra ? pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }) : due;
+    const lesson = buildReview(get(), cards, picked.map((p) => p.itemId), now);
+    const patch = reviewPatch(lesson, cards, now, extra);
+    set(patch);
+    return patch.reviewLesson;
+  },
+
+  async startTargetedReview(itemIds, now) {
+    const cards = await getRepo().getCards();
+    const items = [...new Set(itemIds)].filter((id) => cards[id]).slice(0, PRACTICE_MAX_ITEMS);
+    if (items.length === 0) {
       set({ reviewLesson: undefined });
       return undefined;
     }
-    set({ reviewLesson: lesson, reviewIsExtra: extra, dueCount: dueItems(states, now).length, learnedCount: states.length });
-    return lesson;
+    const patch = reviewPatch(buildReview(get(), cards, items, now), cards, now, false);
+    set(patch);
+    return patch.reviewLesson;
   },
 
   async recordReviewResult({ result, now }) {
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
-    await writeSession(r, {
+    const written = await writeSession(r, {
       target: { kind: 'review' },
       result,
       now,
@@ -86,7 +132,9 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       streak,
       steps: get().steps,
       includeSection0: get().prefs.includeSection0,
+      challengeMode: get().prefs.challenge,
     });
+    const outcome = outcomeOf(written, get());
     set({ streak });
     await get().refreshDue(now);
     const [todayXp, totalXp, recentXpDays, xpHistory, goalXp] = await Promise.all([
@@ -97,5 +145,6 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       goalFor(r, get().prefs.dailyGoalMinutes, now),
     ]);
     set({ todayXp, totalXp, recentXpDays, xpHistory, goalXp });
+    return outcome;
   },
 });

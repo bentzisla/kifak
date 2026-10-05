@@ -2,9 +2,11 @@ import {
   continueAction as coreContinueAction,
   dailyGoalXp,
   displayStreak,
+  emptyChallengeState,
   emptyStreak,
   PACE_LOOKBACK_DAYS,
   recordActivity,
+  type CardJson,
   type ContinueAction,
   type PathState,
   type PathStep,
@@ -14,10 +16,12 @@ import {
 import type { StateCreator } from 'zustand';
 
 import { buildPath } from '../content';
+import { loadChallengeState, loadLatencyHistory } from '../deviceState';
 import { newId } from '../ids';
 import { ensureBaseline, loadNextIndex, writeSession } from '../persist';
-import { defaultPrefs, type LessonProgress } from '../repo';
-import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, today } from './helpers';
+import { defaultPrefs, type LessonProgress, type ProgressRepo, type UserPrefs } from '../repo';
+import { getRepo, goalFor, loadCardSnapshot, loadRecentXpDays, loadXpHistory, today, type CardSnapshot } from './helpers';
+import { outcomeOf, type SessionOutcome } from './outcome';
 import type { AppState } from './types';
 
 export type RecordCheckpointInput = {
@@ -59,16 +63,45 @@ export type ProgressSlice = {
   recentXpDays: number[];
   /** Sparse XP per local day for the last `XP_HISTORY_DAYS` (idle days omitted). */
   xpHistory: Record<string, number>;
+  /** Number of items whose card is due. */
   dueCount: number;
+  /**
+   * Importance-weighted due count (ADR 0008 §2): the sum of `w / 1.5` over the due items, so a due everyday word counts
+   * more than a due rare one (tier 3 counts exactly 1). `continueAction()` starts a review at 10. Computed wherever
+   * `dueCount` is.
+   */
+  reviewPressure: number;
   /** Number of items with an FSRS card, i.e. learned (null until first computed). */
   learnedCount: number;
+  /**
+   * FSRS stability in days per learned item (items without a card are absent). Transliteration fading (ADR 0008 §4): when
+   * the global setting is "auto" (`prefs.translit === null`) an item's transliteration is hidden once
+   * `(cardStability[id] ?? 0) >= TRANSLIT_FADE_STABILITY_DAYS` (21, from core); a tap reveals it, and an explicit
+   * on or off setting always wins. `shouldHideTranslit(card, translit)` in core is the same rule on a card.
+   */
+  cardStability: Record<string, number>;
+  /**
+   * Every card by item id, from the same read as the numbers above. Internal: `sessionOptionsFor` builds the warm-up
+   * from it. Screens should select `cardStability`, `dueCount` or `reviewPressure`, not this.
+   */
+  cards: Record<string, CardJson>;
   lessonProgress: Record<string, LessonProgress>;
 
   init(): Promise<void>;
-  recordLessonResult(input: RecordLessonInput): Promise<void>;
-  /** Unit checkpoint: FSRS grades + XP + streak day + completes the path step (replays change nothing on the path). */
-  recordCheckpointResult(input: RecordCheckpointInput): Promise<void>;
-  /** Recomputes dueCount / learnedCount from the repo. */
+  /**
+   * A finished path lesson: FSRS grades (each card scheduled for its importance tier) + XP v2 + streak day + completes the
+   * path step (replays change nothing on the path) + folds the skill outcomes into the challenge state and appends the
+   * answer times to the latency history. All of it in one transaction. Returns what the learner earned.
+   */
+  recordLessonResult(input: RecordLessonInput): Promise<SessionOutcome>;
+  /**
+   * A finished unit checkpoint: FSRS grades + XP (15 for a pass, 5 for a try that failed, ADR 0008 §5) + streak day.
+   * The path step is completed, and the path advances, ONLY when `result.checkpoint.passed` (>= 70%); a failed try
+   * leaves the path where it was and can be repeated without limit. The outcome carries the `checkpoint` verdict, whose
+   * `missedItems` feed `startTargetedReview`.
+   */
+  recordCheckpointResult(input: RecordCheckpointInput): Promise<SessionOutcome>;
+  /** Recomputes dueCount / reviewPressure / learnedCount / cardStability from the repo. */
   refreshDue(now?: Date): Promise<void>;
   /**
    * Recomputes everything that depends on the current day (today's XP and goal, pace and history windows, due and
@@ -76,11 +109,31 @@ export type ProgressSlice = {
    * the displayed streak follows because `displayedStreak` is read against the clock on every store update.
    */
   refreshDay(now?: Date): Promise<void>;
+  /** The Continue button's destination. A review starts when `reviewPressure` (not the raw `dueCount`) reaches 10. */
   continueAction(now?: Date): ContinueAction;
   /** Streak to display now (0 once a full day was missed). */
   displayedStreak(now?: Date): number;
   resetProgress(): Promise<void>;
 };
+
+/** The store fields that follow from one read of the cards. */
+function cardPatch(snap: CardSnapshot) {
+  const { cards, dueCount, reviewPressure, learnedCount, cardStability } = snap;
+  return { cards, dueCount, reviewPressure, learnedCount, cardStability };
+}
+
+/** The numbers every finished session re-reads from the repo (and `init` / `refreshDay` too). */
+async function loadNumbers(r: ProgressRepo, now: Date, dailyGoalMinutes: UserPrefs['dailyGoalMinutes']) {
+  const [todayXp, totalXp, recentXpDays, xpHistory, goalXp, snap] = await Promise.all([
+    r.xpOnDay(today(now)),
+    r.totalXp(),
+    loadRecentXpDays(r, now),
+    loadXpHistory(r, now),
+    goalFor(r, dailyGoalMinutes, now),
+    loadCardSnapshot(r, now),
+  ]);
+  return { todayXp, totalXp, recentXpDays, xpHistory, goalXp, ...cardPatch(snap) };
+}
 
 export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> = (set, get) => ({
   ready: false,
@@ -94,7 +147,10 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   recentXpDays: Array.from({ length: PACE_LOOKBACK_DAYS }, () => 0),
   xpHistory: {},
   dueCount: 0,
+  reviewPressure: 0,
   learnedCount: 0,
+  cardStability: {},
+  cards: {},
   lessonProgress: {},
 
   async init() {
@@ -109,31 +165,22 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       const baseline = await ensureBaseline(r, steps, now, newId);
       if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
       const nextIndex = await loadNextIndex(r, steps);
-      const [prefs, streak, todayXp, totalXp, dueCount, progress, recentXpDays, xpHistory] = await Promise.all([
+      const [prefs, streak, progress, challengeState, latencyHistory] = await Promise.all([
         r.loadPrefs(),
         r.getStreak(),
-        r.xpOnDay(today(now)),
-        r.totalXp(),
-        r.countDue(now),
         r.getLessonProgress(),
-        loadRecentXpDays(r, now),
-        loadXpHistory(r, now),
+        loadChallengeState(r),
+        loadLatencyHistory(r),
       ]);
-      const learnedCount = await r.countCards();
-      const goalXp = await goalFor(r, prefs.dailyGoalMinutes, now);
       set({
         ready: true,
-        goalXp,
-        learnedCount,
+        ...(await loadNumbers(r, now, prefs.dailyGoalMinutes)),
         prefs,
         steps,
         path: { nextIndex },
         streak,
-        todayXp,
-        totalXp,
-        recentXpDays,
-        xpHistory,
-        dueCount,
+        challengeState,
+        latencyHistory,
         lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
       });
     } catch (e) {
@@ -146,7 +193,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
-    const { nextIndex } = await writeSession(r, {
+    const written = await writeSession(r, {
       target: { kind: 'lesson', lessonId },
       result,
       now,
@@ -155,38 +202,27 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       streak,
       steps: get().steps,
       includeSection0: get().prefs.includeSection0,
+      challengeMode: get().prefs.challenge,
     });
-    const path = { nextIndex };
+    const outcome = outcomeOf(written, get());
 
-    const [todayXp, totalXp, dueCount, progress, learnedCount, recentXpDays, xpHistory] = await Promise.all([
-      r.xpOnDay(day),
-      r.totalXp(),
-      r.countDue(now),
-      r.getLessonProgress(),
-      r.countCards(),
-      loadRecentXpDays(r, now),
-      loadXpHistory(r, now),
-    ]);
-    const goalXp = await goalFor(r, get().prefs.dailyGoalMinutes, now);
+    const [numbers, progress] = await Promise.all([loadNumbers(r, now, get().prefs.dailyGoalMinutes), r.getLessonProgress()]);
     set({
       streak,
-      path,
-      todayXp,
-      goalXp,
-      totalXp,
-      recentXpDays,
-      xpHistory,
-      dueCount,
-      learnedCount,
+      path: { nextIndex: written.nextIndex },
+      ...numbers,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
+      ...(written.challenge ? { challengeState: written.challenge.after } : {}),
+      ...(written.latencyHistory ? { latencyHistory: written.latencyHistory } : {}),
     });
+    return outcome;
   },
 
   async recordCheckpointResult({ unitId, result, now }) {
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
-    const { nextIndex } = await writeSession(r, {
+    const written = await writeSession(r, {
       target: { kind: 'checkpoint', unitId },
       result,
       now,
@@ -195,52 +231,24 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       streak,
       steps: get().steps,
       includeSection0: get().prefs.includeSection0,
+      challengeMode: get().prefs.challenge,
     });
-    const path = { nextIndex };
-    const [todayXp, totalXp, dueCount, learnedCount, recentXpDays, xpHistory] = await Promise.all([
-      r.xpOnDay(day),
-      r.totalXp(),
-      r.countDue(now),
-      r.countCards(),
-      loadRecentXpDays(r, now),
-      loadXpHistory(r, now),
-    ]);
-    set({
-      streak,
-      path,
-      todayXp,
-      totalXp,
-      recentXpDays,
-      xpHistory,
-      dueCount,
-      learnedCount,
-      goalXp: await goalFor(r, get().prefs.dailyGoalMinutes, now),
-    });
+    set({ streak, path: { nextIndex: written.nextIndex }, ...(await loadNumbers(r, now, get().prefs.dailyGoalMinutes)) });
+    return outcomeOf(written, get());
   },
 
   async refreshDue(now = new Date()) {
-    const r = getRepo();
-    const [dueCount, learnedCount] = await Promise.all([r.countDue(now), r.countCards()]);
-    set({ dueCount, learnedCount });
+    set(cardPatch(await loadCardSnapshot(getRepo(), now)));
   },
 
   async refreshDay(now = new Date()) {
     if (!get().ready) return;
-    const r = getRepo();
-    const [todayXp, goalXp, recentXpDays, xpHistory, dueCount, learnedCount] = await Promise.all([
-      r.xpOnDay(today(now)),
-      goalFor(r, get().prefs.dailyGoalMinutes, now),
-      loadRecentXpDays(r, now),
-      loadXpHistory(r, now),
-      r.countDue(now),
-      r.countCards(),
-    ]);
-    set({ todayXp, goalXp, recentXpDays, xpHistory, dueCount, learnedCount });
+    set(await loadNumbers(getRepo(), now, get().prefs.dailyGoalMinutes));
   },
 
   continueAction() {
-    const { steps, path, dueCount } = get();
-    return coreContinueAction({ path: steps, state: path, dueReviewCount: dueCount });
+    const { steps, path, dueCount, reviewPressure } = get();
+    return coreContinueAction({ path: steps, state: path, dueReviewCount: dueCount, reviewPressure });
   },
 
   displayedStreak(now = new Date()) {
@@ -260,7 +268,12 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       recentXpDays: Array.from({ length: PACE_LOOKBACK_DAYS }, () => 0),
       xpHistory: {},
       dueCount: 0,
+      reviewPressure: 0,
       learnedCount: 0,
+      cardStability: {},
+      cards: {},
+      challengeState: emptyChallengeState(),
+      latencyHistory: [],
       reviewLesson: undefined,
       reviewIsExtra: false,
       lessonProgress: {},

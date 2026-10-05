@@ -10,6 +10,11 @@ export type PrefsSlice = {
   prefs: UserPrefs;
 
   completeOnboarding(prefs: Partial<UserPrefs>): Promise<void>;
+  /**
+   * Merges `partial` into the prefs and saves them. `updatePrefs({ challenge: 'gentle' | 'adaptive' })` is the
+   * Settings "challenge" switch (ADR 0008 §4): it takes effect on the next `sessionOptionsFor`, and switching to
+   * gentle keeps the stored accuracy windows, so switching back resumes where the learner was.
+   */
   updatePrefs(partial: Partial<UserPrefs>): Promise<void>;
 };
 
