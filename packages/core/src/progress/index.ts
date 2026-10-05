@@ -3,3 +3,4 @@ export * from './xp';
 export * from './streak';
 export * from './path';
 export * from './level';
+export * from './keep';
