@@ -1,10 +1,8 @@
 import {
-  completeStep,
   continueAction as coreContinueAction,
   dailyGoalXp,
   displayStreak,
   emptyStreak,
-  lessonXp,
   PACE_LOOKBACK_DAYS,
   recordActivity,
   type ContinueAction,
@@ -16,12 +14,15 @@ import {
 import type { StateCreator } from 'zustand';
 
 import { buildPath } from '../content';
+import { newId } from '../ids';
+import { ensureBaseline, loadNextIndex, writeSession } from '../persist';
 import { defaultPrefs, type LessonProgress } from '../repo';
-import { getRepo, goalFor, gradeItems, loadRecentXpDays, loadXpHistory, today } from './helpers';
+import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, today } from './helpers';
 import type { AppState } from './types';
 
 export type RecordCheckpointInput = {
   unitId: string;
+  /** Not read any more: the step is identified by `unitId` (kept so callers do not change). */
   stepIndex: number;
   result: SessionSummary;
   now: Date;
@@ -29,7 +30,7 @@ export type RecordCheckpointInput = {
 
 export type RecordLessonInput = {
   lessonId: string;
-  /** Index of the lesson in `steps` (the path step being played). */
+  /** Not read any more: the step is identified by `lessonId` (kept so callers do not change). */
   stepIndex: number;
   result: SessionSummary;
   now: Date;
@@ -42,6 +43,7 @@ export type ProgressSlice = {
   initError?: string;
   /** Linear path steps for the current prefs. */
   steps: PathStep[];
+  /** Where the learner is on `steps`: derived from the completed step ids, never stored as an index. */
   path: PathState;
   /** Raw streak; use `displayedStreak()` for the value to show today. */
   streak: StreakState;
@@ -100,9 +102,15 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     try {
       const r = getRepo();
       const now = new Date();
-      const [prefs, storedPath, streak, todayXp, totalXp, dueCount, progress, recentXpDays, xpHistory] = await Promise.all([
+      const storedPath = await r.getPath();
+      const steps = buildPath(storedPath.includeSection0);
+      // First launch after the event log shipped: snapshot the legacy tables once. A failure stops init (retry
+      // screen), because playing without a baseline would leave the pre-sync progress out of the log for good.
+      const baseline = await ensureBaseline(r, steps, now, newId);
+      if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
+      const nextIndex = await loadNextIndex(r, steps);
+      const [prefs, streak, todayXp, totalXp, dueCount, progress, recentXpDays, xpHistory] = await Promise.all([
         r.loadPrefs(),
-        r.getPath(),
         r.getStreak(),
         r.xpOnDay(today(now)),
         r.totalXp(),
@@ -118,8 +126,8 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
         goalXp,
         learnedCount,
         prefs,
-        steps: buildPath(storedPath.includeSection0),
-        path: { nextIndex: storedPath.nextIndex },
+        steps,
+        path: { nextIndex },
         streak,
         todayXp,
         totalXp,
@@ -134,17 +142,21 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     }
   },
 
-  async recordLessonResult({ lessonId, stepIndex, result, now }) {
+  async recordLessonResult({ lessonId, result, now }) {
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
-    const path = completeStep(get().path, stepIndex, get().steps);
-
-    await r.recordLessonCompletion({ lessonId, accuracy: result.accuracy, now });
-    await r.appendXp({ amount: result.xp, source: 'lesson', localDay: day });
-    await r.setStreak(streak);
-    await gradeItems(r, result, now);
-    await r.setPath({ nextIndex: path.nextIndex, includeSection0: get().prefs.includeSection0 });
+    const { nextIndex } = await writeSession(r, {
+      target: { kind: 'lesson', lessonId },
+      result,
+      now,
+      day,
+      eventId: newId(),
+      streak,
+      steps: get().steps,
+      includeSection0: get().prefs.includeSection0,
+    });
+    const path = { nextIndex };
 
     const [todayXp, totalXp, dueCount, progress, learnedCount, recentXpDays, xpHistory] = await Promise.all([
       r.xpOnDay(day),
@@ -170,15 +182,21 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     });
   },
 
-  async recordCheckpointResult({ stepIndex, result, now }) {
+  async recordCheckpointResult({ unitId, result, now }) {
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
-    const path = completeStep(get().path, stepIndex, get().steps);
-    await r.appendXp({ amount: lessonXp({ accuracy: result.accuracy, speakCount: 0 }), source: 'lesson', localDay: day });
-    await r.setStreak(streak);
-    await gradeItems(r, result, now);
-    await r.setPath({ nextIndex: path.nextIndex, includeSection0: get().prefs.includeSection0 });
+    const { nextIndex } = await writeSession(r, {
+      target: { kind: 'checkpoint', unitId },
+      result,
+      now,
+      day,
+      eventId: newId(),
+      streak,
+      steps: get().steps,
+      includeSection0: get().prefs.includeSection0,
+    });
+    const path = { nextIndex };
     const [todayXp, totalXp, dueCount, learnedCount, recentXpDays, xpHistory] = await Promise.all([
       r.xpOnDay(day),
       r.totalXp(),

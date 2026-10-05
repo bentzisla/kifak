@@ -1,0 +1,59 @@
+/*
+ * Builds the immutable `SessionEvent` that every finished session appends to the event log (ADR 0007 §3).
+ * PURE: ids and the clock come in as arguments. The result is the wire format: it parses with `SyncEvent` from
+ * `@app/sync-protocol`, which is what gets pushed to the server unchanged.
+ */
+import type { Grade, LocalDay, SessionEvent, StepId } from '@app/core';
+import { MAX_XP_PER_SESSION } from '@app/sync-protocol';
+
+import { clamp01 } from './normalize';
+
+/** An FSRS grade that was actually applied to a card in this session. */
+export type AppliedGrade = { itemId: string; grade: Grade };
+
+export type SessionEventInput = {
+  /** A new UUIDv7 (`newId()`). */
+  id: string;
+  /** When the session finished: `createdAt` of the event and `at` of each review. */
+  now: Date;
+  sessionKind: SessionEvent['sessionKind'];
+  /** The path step played (`stepIdOf`); none for a review. */
+  stepId?: StepId | undefined;
+  /** True when the step is (or already was) completed by this session. */
+  completedStep: boolean;
+  localDay: LocalDay;
+  /** XP actually logged for the session. */
+  xp: number;
+  /** 0..1, as `finishSession` computes it. */
+  accuracy: number;
+  /** One entry per card the session changed. A review leaves out items that have no card (see `gradeItems`). */
+  applied: readonly AppliedGrade[];
+  /** Items the lesson introduced; left out of the event when empty. */
+  newItems?: readonly string[] | undefined;
+};
+
+/**
+ * The server rejects a session with more than `MAX_XP_PER_SESSION` XP, and a rejected event never syncs, so the event
+ * carries at most that. Real sessions earn at most 15 + 2 per speaking exercise, far below it; this only guards
+ * against a future XP rule that forgets the limit.
+ */
+function eventXp(xp: number): number {
+  return Number.isFinite(xp) ? Math.min(MAX_XP_PER_SESSION, Math.max(0, Math.round(xp))) : 0;
+}
+
+export function buildSessionEvent(input: SessionEventInput): SessionEvent {
+  const at = input.now.toISOString();
+  return {
+    id: input.id,
+    type: 'session',
+    createdAt: at,
+    sessionKind: input.sessionKind,
+    ...(input.stepId !== undefined ? { stepId: input.stepId } : {}),
+    completedStep: input.completedStep,
+    localDay: input.localDay,
+    xp: eventXp(input.xp),
+    accuracy: clamp01(input.accuracy),
+    reviews: input.applied.map(({ itemId, grade }) => ({ itemId, grade, at })),
+    ...(input.newItems && input.newItems.length > 0 ? { newItems: [...input.newItems] } : {}),
+  };
+}

@@ -5,13 +5,9 @@ import {
   adaptiveGoalXp,
   addLocalDays,
   daysEndingOn,
-  newCard,
   PACE_LOOKBACK_DAYS,
-  review,
   toLocalDay,
-  type CardJson,
   type PathStep,
-  type SessionSummary,
 } from '@app/core';
 import { getCalendars } from 'expo-localization';
 
@@ -70,24 +66,4 @@ export function playedLessons(steps: readonly PathStep[], nextIndex: number, pro
     if (i < nextIndex && step.kind === 'lesson') ids.add(step.lessonId);
   });
   return allLessons().filter((l) => ids.has(l.id));
-}
-
-/**
- * Applies the session's FSRS grades. `existingOnly` (reviews) skips items that have no card yet, so a review never
- * starts tracking something the learner was not taught; lessons and checkpoints create cards as they go.
- */
-export async function gradeItems(
-  r: ProgressRepo,
-  result: SessionSummary,
-  now: Date,
-  { existingOnly = false }: { existingOnly?: boolean } = {},
-): Promise<void> {
-  if (result.itemGrades.length === 0) return;
-  const cards = await r.getCards([...new Set(result.itemGrades.map((g) => g.itemId))]);
-  const grades = existingOnly ? result.itemGrades.filter(({ itemId }) => cards[itemId]) : result.itemGrades;
-  const updates = grades.map(({ itemId, grade }) => {
-    const base: CardJson = cards[itemId] ?? newCard(now);
-    return { itemId, card: review(base, grade, now) };
-  });
-  if (updates.length > 0) await r.upsertCards(updates);
 }

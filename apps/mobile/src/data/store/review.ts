@@ -5,13 +5,14 @@ import {
   pickExtraPracticeItems,
   pickPracticeItems,
   recordActivity,
-  reviewXp,
   type SessionSummary,
 } from '@app/core';
 import type { StateCreator } from 'zustand';
 
 import { course, lexicon } from '../content';
-import { getRepo, goalFor, gradeItems, loadRecentXpDays, loadXpHistory, playedLessons, today } from './helpers';
+import { newId } from '../ids';
+import { writeSession } from '../persist';
+import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, today } from './helpers';
 import type { AppState } from './types';
 
 export type RecordReviewInput = {
@@ -76,9 +77,16 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
-    await r.appendXp({ amount: reviewXp(), source: 'review', localDay: day });
-    await r.setStreak(streak);
-    await gradeItems(r, result, now, { existingOnly: true });
+    await writeSession(r, {
+      target: { kind: 'review' },
+      result,
+      now,
+      day,
+      eventId: newId(),
+      streak,
+      steps: get().steps,
+      includeSection0: get().prefs.includeSection0,
+    });
     set({ streak });
     await get().refreshDue(now);
     const [todayXp, totalXp, recentXpDays, xpHistory, goalXp] = await Promise.all([
