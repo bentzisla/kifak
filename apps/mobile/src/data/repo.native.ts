@@ -1,5 +1,5 @@
 import { emptyStreak, type CardJson, type StreakState, type XpLogEntry } from '@app/core';
-import { eq, lte, sql } from 'drizzle-orm';
+import { eq, inArray, lte, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
@@ -177,10 +177,18 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
       const values = { id: 1, current: s.current, longest: s.longest, lastDay: s.lastDay };
       db.insert(streak).values(values).onConflictDoUpdate({ target: streak.id, set: values }).run();
     },
-    async getCards() {
+    async getCards(ids) {
       const out: Record<string, CardJson> = {};
-      for (const r of db.select().from(itemState).all()) out[r.itemId] = JSON.parse(r.fsrsCardJson) as CardJson;
+      if (ids && ids.length === 0) return out;
+      const rows = ids
+        ? db.select().from(itemState).where(inArray(itemState.itemId, [...ids])).all()
+        : db.select().from(itemState).all();
+      for (const r of rows) out[r.itemId] = JSON.parse(r.fsrsCardJson) as CardJson;
       return out;
+    },
+    async countCards() {
+      const row = db.select({ n: sql<number>`count(*)` }).from(itemState).get();
+      return row?.n ?? 0;
     },
     async upsertCards(cards) {
       db.transaction((tx) => {

@@ -70,7 +70,10 @@ export interface ProgressRepo {
   getStreak(): Promise<StreakState>;
   setStreak(streak: StreakState): Promise<void>;
 
-  getCards(): Promise<Record<string, CardJson>>;
+  /** Cards by item id: all of them, or only those of `ids` (items without a card are absent). */
+  getCards(ids?: readonly string[]): Promise<Record<string, CardJson>>;
+  /** Number of items with a card (without loading them). */
+  countCards(): Promise<number>;
   upsertCards(cards: { itemId: string; card: CardJson }[]): Promise<void>;
   /** Number of items whose card is due at `now`. */
   countDue(now: Date): Promise<number>;

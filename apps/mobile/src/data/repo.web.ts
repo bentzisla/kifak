@@ -74,8 +74,15 @@ export function createRepo(): ProgressRepo {
     async setStreak(streak) {
       write('streak', streak);
     },
-    async getCards() {
-      return read<Record<string, CardJson>>('cards', {});
+    async getCards(ids) {
+      const all = read<Record<string, CardJson>>('cards', {});
+      if (!ids) return all;
+      const out: Record<string, CardJson> = {};
+      for (const id of ids) if (all[id]) out[id] = all[id];
+      return out;
+    },
+    async countCards() {
+      return Object.keys(read<Record<string, CardJson>>('cards', {})).length;
     },
     async upsertCards(cards) {
       const all = read<Record<string, CardJson>>('cards', {});
