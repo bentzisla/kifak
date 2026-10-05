@@ -73,12 +73,13 @@ describe('computeUsage', () => {
     item('w.salam', 'سلام', 'u01.l1'),
     item('w.bayt', 'بيت', 'u01.l1'),
     item('f.sabah', 'صباح ___', 'u01.l2'),
+    item('f.sabah_ya', 'صباح ___ يا ___', 'u01.l2'),
     item('w.unused', 'زرافة', 'u01.l1'),
   ];
   const b = bundle(lexicon, [
     unit('u01', {
       l1: [intro('w.salam'), intro('w.bayt'), speak('سَلام عليكم'), speak('سلام')],
-      l2: [read('صباح الخير'), speak('بيتي كبير')],
+      l2: [read('صباح الخير'), speak('بيتي كبير'), speak('صباح الخير يا سارة')],
     }),
     unit('u02', { l1: [speak('سلام')] }, { kind: 'dialogue', lines: [line('sara', 'صباح النور'), line('user', 'بيت', 'speak')] }),
   ]);
@@ -93,8 +94,10 @@ describe('computeUsage', () => {
     expect(usage.get('w.bayt')).toEqual({ usage: 2, spread: 2 });
   });
 
-  it('matches a frame by its fixed word in a lesson and in a checkpoint dialogue line of a character', () => {
-    expect(usage.get('f.sabah')).toEqual({ usage: 2, spread: 2 }); // u01.l2 and checkpoint.u02
+  it('matches a frame by its fixed words in a lesson, but never by a single fixed word', () => {
+    // "صباح ___" alone would match every sentence with صباح; it counts only through whole-text matches.
+    expect(usage.get('f.sabah')).toEqual({ usage: 0, spread: 0 });
+    expect(usage.get('f.sabah_ya')).toEqual({ usage: 1, spread: 1 }); // u01.l2
   });
 
   it('gives an item that never occurs zero', () => {

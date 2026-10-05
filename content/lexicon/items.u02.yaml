@@ -31,7 +31,7 @@ items:
   reviewStatus: draft
 - id: f.ana_ismi_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: أنا اسمي ___
     heTranslit: אַנַא אִסְמִי ___

@@ -489,7 +489,7 @@ items:
   reviewStatus: draft
 - id: c.am
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: عم
     heTranslit: עַם

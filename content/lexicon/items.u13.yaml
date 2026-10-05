@@ -74,7 +74,7 @@ items:
   reviewStatus: draft
 - id: f.keef_bawsal_la_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: كيف بوصل لـ___؟
     heTranslit: כִּיף בַּוְצַל לַ־___?
@@ -147,7 +147,7 @@ items:
   reviewStatus: draft
 - id: f.raayeh_3ala_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: رايح على ___ / رايحة على ___
     heTranslit: רַאיֵח עַלַא ___ / רַאיְחַה עַלַא ___
@@ -198,7 +198,7 @@ items:
   reviewStatus: draft
 - id: f.jaay_min_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: جاي من ___ / جايّة من ___
     heTranslit: גַ'אי מִן ___ / גַ'איֶّה מִן ___
@@ -277,7 +277,7 @@ items:
   reviewStatus: draft
 - id: g.raayeh_jaay
   kind: grammar
-  importance: 3
+  importance: 2
   text:
     ar: رايح/رايحة · جاي/جايّة · الباص رايح · السيّارة رايحة
     heTranslit: רַאיֵח/רַאיְחַה · גַ'אי/גַ'איֶّה · אִלְבַּאס רַאיֵח · אִסַּיַּארַה רַאיְחַה
@@ -346,7 +346,7 @@ items:
   reviewStatus: draft
 - id: c.waqqif_hon
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: وقّف هون / وقّفي هون
     heTranslit: וַאְאֵף הוֹן / וַאְאְפִי הוֹן
@@ -375,7 +375,7 @@ items:
   reviewStatus: draft
 - id: c.itla3
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: اطلع / اطلعي
     heTranslit: אִטְלַע / אִטְלַעִי
@@ -404,7 +404,7 @@ items:
   reviewStatus: draft
 - id: c.inzel
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: انزل / انزلي
     heTranslit: אִנְזַל / אִנְזְלִי

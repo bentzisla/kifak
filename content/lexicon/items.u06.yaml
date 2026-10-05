@@ -90,7 +90,7 @@ items:
     reviewStatus: draft
   - id: w.addesh
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: قدّيش
       heTranslit: אַדֵּיש
@@ -111,7 +111,7 @@ items:
     reviewStatus: draft
   - id: w.shekel
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: شيكل
       heTranslit: שֵיכֶּל
@@ -212,7 +212,7 @@ items:
     reviewStatus: draft
   - id: f.addesh_X
     kind: frame
-    importance: 1
+    importance: 2
     text:
       ar: قدّيش ___؟
       heTranslit: אַדֵּיש ___?
@@ -225,7 +225,7 @@ items:
     reviewStatus: draft
   - id: f.X_shekel
     kind: frame
-    importance: 1
+    importance: 2
     text:
       ar: ___ شيكل
       heTranslit: ___ שֵיכֶּל

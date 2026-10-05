@@ -236,7 +236,7 @@ items:
   reviewStatus: draft
 - id: c.ma3i
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: معي
     heTranslit: מַעִי
@@ -414,7 +414,7 @@ items:
   reviewStatus: draft
 - id: f.biddi_arawweh_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بدّي أروّح ___
     heTranslit: בִּדִּי אַרַוֵּח ___
@@ -517,7 +517,7 @@ items:
   reviewStatus: draft
 - id: c.3aleeh
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: عليه / عليها
     heTranslit: עַלֵיה / עַלֵיהַא

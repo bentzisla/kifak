@@ -214,7 +214,7 @@ items:
   reviewStatus: draft
 - id: w.akel
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: أكل
     heTranslit: אַכֶל
@@ -245,7 +245,7 @@ items:
   reviewStatus: draft
 - id: w.zaaki
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: زاكي / زاكية
     heTranslit: זַאכִּי / זַאכְיֶה

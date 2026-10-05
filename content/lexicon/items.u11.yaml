@@ -44,7 +44,7 @@ items:
   reviewStatus: draft
 - id: f.issa3a_X
   kind: frame
-  importance: 1
+  importance: 3
   text:
     ar: الساعة ___
     heTranslit: אִסַּאעַה ___
@@ -72,7 +72,7 @@ items:
   reviewStatus: draft
 - id: w.tnteen
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: ثنتين
     heTranslit: תִנְתֵין
@@ -137,7 +137,7 @@ items:
   reviewStatus: draft
 - id: w.bukra
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: بكرا
     heTranslit: בֻּכְּרַא
@@ -266,7 +266,7 @@ items:
   reviewStatus: draft
 - id: f.yom_X
   kind: frame
-  importance: 1
+  importance: 3
   text:
     ar: يوم ___
     heTranslit: יוֹם ___

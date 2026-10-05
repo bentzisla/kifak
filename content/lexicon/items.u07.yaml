@@ -37,7 +37,7 @@ items:
     reviewStatus: draft
   - id: f.hada_X
     kind: frame
-    importance: 1
+    importance: 3
     text:
       ar: هاد ___ / هاي ___
       heTranslit: הַאד ___ / הַאי ___

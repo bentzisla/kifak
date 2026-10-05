@@ -39,7 +39,7 @@ items:
   reviewStatus: draft
 - id: f.ma3i_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: معي ___
     heTranslit: מַעִי ___

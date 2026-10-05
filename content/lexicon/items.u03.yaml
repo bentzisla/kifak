@@ -1,7 +1,7 @@
 items:
 - id: f.biddi_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: بدّي ___
     heTranslit: בִּדִּי ___
@@ -162,7 +162,7 @@ items:
   reviewStatus: draft
 - id: f.biddak_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: بدّك ___؟ / بدِّك ___؟
     heTranslit: בִּדַּכּ ___? / בִּדִּכּ ___?
@@ -241,7 +241,7 @@ items:
   reviewStatus: draft
 - id: w.haleeb
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: حليب
     heTranslit: חַלִיב
@@ -555,7 +555,7 @@ items:
 # TODO(native): بدّها — biddha or bidha (single dal)? Spelling with shadda kept.
 - id: w.biddha
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: بدّها
     heTranslit: בִּדְּהַא

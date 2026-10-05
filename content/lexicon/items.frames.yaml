@@ -1,7 +1,7 @@
 items:
 - id: f.sabah_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: صباح ___
     heTranslit: צַבַּאח ___

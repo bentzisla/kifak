@@ -23,7 +23,7 @@ items:
   reviewStatus: draft
 - id: f.shu_X
   kind: frame
-  importance: 1
+  importance: 3
   text:
     ar: شو ___؟
     heTranslit: שוּ ___?
@@ -141,7 +141,7 @@ items:
   reviewStatus: draft
 - id: f.leesh_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: ليش ___؟
     heTranslit: לֵיש ___?

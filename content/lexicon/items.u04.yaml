@@ -31,7 +31,7 @@ items:
   reviewStatus: draft
 - id: f.fi_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: في ___؟
     heTranslit: פִי ___?
@@ -161,7 +161,7 @@ items:
   reviewStatus: draft
 - id: f.endi_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: عندي ___
     heTranslit: עִנְדִי ___
@@ -179,7 +179,7 @@ items:
 # TODO(native): is the hearAlso form "في عندك ___؟" really heard in Palestinian (region note "everywhere" is unverified; it may be Syrian/Lebanese-leaning)? If not, delete the hearAlso entry.
 - id: f.endak_X
   kind: frame
-  importance: 1
+  importance: 3
   text:
     ar: عندَك ___؟ / عندِك ___؟
     heTranslit: עִנְדַכּ ___? / עִנְדִכּ ___?

@@ -19,7 +19,7 @@ items:
   reviewStatus: draft
 - id: f.ween_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: 'وين ___؟'
     heTranslit: 'וֵין ___?'
@@ -85,7 +85,7 @@ items:
   reviewStatus: draft
 - id: w.baaeed
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: 'بعيد'
     heTranslit: 'בַּעִיד'
@@ -323,7 +323,7 @@ items:
   reviewStatus: draft
 - id: c.mish_baeed
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: 'مش بعيد'
     heTranslit: 'מִש בַּעִיד'

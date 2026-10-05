@@ -227,7 +227,7 @@ items:
   reviewStatus: draft
 - id: f.booja3ni_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: بوجعني ___ / بتوجعني ___
     heTranslit: בּוֹגַ'עְנִי ___ / בְּתוּגַ'עְנִי ___

@@ -64,6 +64,9 @@ export function patternsFor(item: LexiconItem): string[][][] {
     for (const alt of form.ar.split('/')) {
       const segs = segmentsOf(alt);
       if (segs.length === 0) continue;
+      // A frame with a blank and a single fixed word ("أنا ___") would match every sentence with that word;
+      // it is counted only through whole-text matches (testedItems), and the word item gets the token credit.
+      if (alt.includes('___') && segs.flat().length < 2) continue;
       const key = segs.map((s) => s.join(' ')).join('|');
       if (seen.has(key)) continue;
       seen.add(key);
