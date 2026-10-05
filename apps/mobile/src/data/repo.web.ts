@@ -80,6 +80,9 @@ type StoredEvent = { event: SyncEvent; synced: boolean };
 
 const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
+/** Float slack for `minAccuracy`, as in the SQL event store. */
+const ACCURACY_EPSILON = 1e-9;
+
 /** The device id is created the first time the state is read and written back at once, so it never changes. */
 function readOrCreateSyncState(): SyncState {
   const stored = read<Partial<SyncState> | null>('sync_state', null);
@@ -178,6 +181,29 @@ export function createRepo(): ProgressRepo {
     },
     async countEvents() {
       return read<StoredEvent[]>('events', []).length;
+    },
+    async lastSessionFor(stepId, { since, until, minAccuracy } = {}) {
+      const after = since?.toISOString();
+      const upTo = until?.toISOString();
+      let best: { createdAt: string; id: string; accuracy: number } | undefined;
+      for (const { event } of read<StoredEvent[]>('events', [])) {
+        if (event.type !== 'session' || event.stepId !== stepId) continue;
+        if (after !== undefined && !(event.createdAt > after)) continue;
+        if (upTo !== undefined && !(event.createdAt <= upTo)) continue;
+        if (!Number.isFinite(event.accuracy)) continue;
+        if (minAccuracy !== undefined && event.accuracy < minAccuracy - ACCURACY_EPSILON) continue;
+        // Latest by (createdAt, id), like the SQL `ORDER BY created_at DESC, id DESC`.
+        if (!best || compareText(best.createdAt, event.createdAt) < 0 || (best.createdAt === event.createdAt && compareText(best.id, event.id) < 0)) {
+          best = { createdAt: event.createdAt, id: event.id, accuracy: event.accuracy };
+        }
+      }
+      return best && { createdAt: best.createdAt, accuracy: best.accuracy };
+    },
+    async getKv(key) {
+      return read<string | null>(`kv.${key}`, null);
+    },
+    async setKv(key, value) {
+      write(`kv.${key}`, value);
     },
     async getCompletedSteps() {
       const all = read<Record<StepId, CompletedStep>>('completed_steps', {});

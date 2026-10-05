@@ -1,4 +1,4 @@
-import type { CardJson, LocalDay, PathState, StepId, StreakState, SyncEvent, XpLogEntry } from '@app/core';
+import type { CardJson, ChallengeMode, LocalDay, PathState, StepId, StreakState, SyncEvent, XpLogEntry } from '@app/core';
 
 export type DailyGoalMinutes = 5 | 10 | 15 | 20 | 30 | 45 | 60;
 
@@ -27,6 +27,11 @@ export type UserPrefs = {
   reminderTime: string;
   /** App version whose "What's new" the learner has seen (unset = brand new install). */
   lastSeenVersion?: string;
+  /**
+   * Challenge engine (ADR 0008 §4): 'adaptive' (default) raises the difficulty of a skill the learner finds easy;
+   * 'gentle' never goes above level 0. Switching to gentle keeps the stored accuracy windows.
+   */
+  challenge: ChallengeMode;
 };
 
 export const defaultPrefs: UserPrefs = {
@@ -43,6 +48,7 @@ export const defaultPrefs: UserPrefs = {
   arabicScale: 1,
   reminderEnabled: false,
   reminderTime: '20:00',
+  challenge: 'adaptive',
 };
 
 export const defaultPath: StoredPath = { nextIndex: 0, includeSection0: true };
@@ -61,6 +67,19 @@ export type ListEventsOptions = {
   limit?: number;
   /** Only these event types (`'session'`, `'baseline'`, `'prefs'`). */
   types?: readonly string[];
+};
+
+/** A session event found by `ProgressRepo.lastSessionFor`: when it finished and how accurate it was (0..1). */
+export type SessionLookup = { createdAt: string; accuracy: number };
+
+/** Narrows `ProgressRepo.lastSessionFor`; every bound is optional and they combine. */
+export type SessionLookupOptions = {
+  /** Only events created strictly AFTER this instant. */
+  since?: Date;
+  /** Only events created at or before this instant. */
+  until?: Date;
+  /** Only events with accuracy >= this (a 1e-9 slack, so exact thresholds like 0.95 never flip on rounding). */
+  minAccuracy?: number;
 };
 
 /** Sync bookkeeping of this device. `deviceId` is created once and never changes (not even on reset). */
@@ -117,10 +136,25 @@ export interface ProgressRepo {
   /** Keeps the earliest `completedAt` and the highest accuracy, so completing a step again changes nothing. */
   upsertCompletedStep(stepId: StepId, completedAt: string, accuracy: number): Promise<void>;
 
+  /**
+   * The most recent `session` event of the path step `stepId` (`stepIdOf`), or undefined when there is none. With
+   * `opts` it is the most recent one that also satisfies every bound, so "was this step played in the last 24 h with
+   * >= 95%?" is one call. Events are ordered like `listEvents`: (createdAt, id), latest wins.
+   */
+  lastSessionFor(stepId: StepId, opts?: SessionLookupOptions): Promise<SessionLookup | undefined>;
+
+  /**
+   * Device-local key/value store for small JSON blobs that belong to the learner but are not part of the event log
+   * (the challenge state and the latency history, see `./deviceState`). Writes made inside `transaction` commit and
+   * roll back with it. `resetAll` clears every key.
+   */
+  getKv(key: string): Promise<string | null>;
+  setKv(key: string, value: string): Promise<void>;
+
   /** Creates the device id on first use. */
   getSyncState(): Promise<SyncState>;
   setSyncState(partial: Partial<Pick<SyncState, 'cursor' | 'lastSyncAt'>>): Promise<void>;
 
-  /** Deletes all progress, events and prefs. Only `SyncState.deviceId` survives. */
+  /** Deletes all progress, events, prefs and key/value rows. Only `SyncState.deviceId` survives. */
   resetAll(): Promise<void>;
 }

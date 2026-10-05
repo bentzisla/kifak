@@ -83,9 +83,49 @@ function migrateToV2(db: SqlExec): void {
   db.exec(SCHEMA_V2_SQL);
 }
 
+/**
+ * Migration 3 (ADR 0008, plan WP W1a): retention and challenge.
+ *   - `user_prefs.challenge`: 'adaptive' (default) or 'gentle'; existing rows get the default.
+ *   - `kv`: small device-local JSON blobs that belong to the learner but not to the event log: `challenge_state` (the
+ *     per-skill accuracy windows and levels) and `latency_history` (the answer times behind the personal medians).
+ *   - `events.step_id` + the index `events_step_created (step_id, created_at)`: the path step a session event belongs to,
+ *     so "was this step played in the last 24 h with >= 95%?" (`lastSessionFor`, the XP replay rule) is an index lookup
+ *     and not a scan of the whole log. `appendEvent` fills the column from now on; the events that already exist are
+ *     backfilled here from their payload in JS (`JSON.parse`), so nothing depends on SQLite's JSON functions.
+ * Safe on an install that has some of it already (`IF NOT EXISTS`; a column is added only when missing).
+ */
+const SCHEMA_V3_SQL = `
+CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS events_step_created ON events (step_id, created_at);
+`;
+
+/** The `stepId` of a stored session payload, or undefined for anything else (a baseline, a prefs event, garbage). */
+function stepIdOfPayload(payload: string): string | undefined {
+  try {
+    const parsed = JSON.parse(payload) as { type?: unknown; stepId?: unknown } | null;
+    return parsed?.type === 'session' && typeof parsed.stepId === 'string' ? parsed.stepId : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function migrateToV3(db: SqlExec): void {
+  const prefsColumns = new Set(db.all<{ name: string }>('PRAGMA table_info(user_prefs)').map((c) => c.name));
+  if (!prefsColumns.has('challenge')) db.exec("ALTER TABLE user_prefs ADD COLUMN challenge TEXT NOT NULL DEFAULT 'adaptive'");
+
+  const eventColumns = new Set(db.all<{ name: string }>('PRAGMA table_info(events)').map((c) => c.name));
+  if (!eventColumns.has('step_id')) db.exec('ALTER TABLE events ADD COLUMN step_id TEXT');
+  for (const row of db.all<{ id: string; payload: string }>("SELECT id, payload FROM events WHERE type = 'session' AND step_id IS NULL")) {
+    const stepId = stepIdOfPayload(row.payload);
+    if (stepId !== undefined) db.run('UPDATE events SET step_id = ? WHERE id = ?', stepId, row.id);
+  }
+  db.exec(SCHEMA_V3_SQL);
+}
+
 export const MIGRATIONS: readonly Migration[] = [
   { version: 1, up: migrateToV1 },
   { version: 2, up: migrateToV2 },
+  { version: 3, up: migrateToV3 },
 ];
 
 /** The `user_version` of a fully migrated database. */

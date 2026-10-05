@@ -18,6 +18,7 @@ export * from './types';
  * them when the database is opened. To change the schema, append a migration there (no drizzle-kit). The
  * Drizzle table definitions below are the query-side mirror of the latest schema and must be kept in step, except
  * for the event log (`events`, `completed_steps`, `sync_state`), which is queried through `./db/eventStore`.
+ * `kv` is the device-local key/value store (challenge state, latency history).
  * Singleton tables (user_prefs, path, streak, sync_state) hold one row with id = 1.
  *
  * `item_state`, `xp_log`, `lesson_progress`, `streak` and `path` are caches that drive the UI; the source of truth
@@ -67,6 +68,11 @@ const userPrefs = sqliteTable('user_prefs', {
   reminderTime: text('reminder_time').notNull().default('20:00'),
   lastSeenVersion: text('last_seen_version'),
   typingInputMode: text('typing_input_mode').notNull().default('ar'),
+  challenge: text('challenge').notNull().default('adaptive'),
+});
+const kv = sqliteTable('kv', {
+  key: text('key').primaryKey(),
+  value: text('value').notNull(),
 });
 
 /** Adapts expo-sqlite's synchronous API to the pure migration runner. */
@@ -142,6 +148,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         reminderTime: row.reminderTime,
         lastSeenVersion: row.lastSeenVersion ?? undefined,
         typingInputMode: row.typingInputMode === 'translit' ? 'translit' : 'ar',
+        challenge: row.challenge === 'gentle' ? 'gentle' : 'adaptive',
       };
     },
     async savePrefs(p) {
@@ -162,6 +169,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         reminderTime: p.reminderTime,
         lastSeenVersion: p.lastSeenVersion ?? null,
         typingInputMode: p.typingInputMode,
+        challenge: p.challenge,
       };
       db.insert(userPrefs).values(values).onConflictDoUpdate({ target: userPrefs.id, set: values }).run();
     },
@@ -259,6 +267,15 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
     async countEvents() {
       return eventStore.countEvents();
     },
+    async lastSessionFor(stepId, opts) {
+      return eventStore.lastSession(stepId, opts);
+    },
+    async getKv(key) {
+      return db.select().from(kv).where(eq(kv.key, key)).get()?.value ?? null;
+    },
+    async setKv(key, value) {
+      db.insert(kv).values({ key, value }).onConflictDoUpdate({ target: kv.key, set: { value } }).run();
+    },
     async getCompletedSteps() {
       return eventStore.getCompletedSteps();
     },
@@ -273,7 +290,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
     },
     async resetAll() {
       atomically(() => {
-        for (const t of [itemState, lessonProgress, path, xpLog, streak, userPrefs]) db.delete(t).run();
+        for (const t of [itemState, lessonProgress, path, xpLog, streak, userPrefs, kv]) db.delete(t).run();
         eventStore.clear();
       });
     },

@@ -49,15 +49,15 @@ function openStore() {
 defineEventLogContract('sqlite event store', () => openStore().repo);
 
 describe('sqlite event store: storage details', () => {
-  it('stores the whole event as the payload, with the day of a session in local_day', () => {
+  it('stores the whole event as the payload, with the day of a session in local_day and its step in step_id', () => {
     const { db, store } = openStore();
     const s = session(1, '2026-10-05T08:00:00.000Z', { localDay: '2026-10-04' });
     store.appendEvent(s);
     store.appendEvent({ id: idN(2), type: 'baseline', createdAt: '2026-10-05T07:00:00.000Z', cards: {}, completedSteps: [], xpByDay: {} });
 
-    expect(db.all<{ id: string; type: string; created_at: string; local_day: string | null; synced: number; payload: string }>('SELECT * FROM events ORDER BY id')).toEqual([
-      { id: idN(1), type: 'session', created_at: '2026-10-05T08:00:00.000Z', local_day: '2026-10-04', synced: 0, payload: JSON.stringify(s) },
-      { id: idN(2), type: 'baseline', created_at: '2026-10-05T07:00:00.000Z', local_day: null, synced: 0, payload: expect.any(String) },
+    expect(db.all<{ id: string; type: string; created_at: string; local_day: string | null; synced: number; payload: string; step_id: string | null }>('SELECT * FROM events ORDER BY id')).toEqual([
+      { id: idN(1), type: 'session', created_at: '2026-10-05T08:00:00.000Z', local_day: '2026-10-04', synced: 0, payload: JSON.stringify(s), step_id: 'lesson:u01.l1' },
+      { id: idN(2), type: 'baseline', created_at: '2026-10-05T07:00:00.000Z', local_day: null, synced: 0, payload: expect.any(String), step_id: null },
     ]);
   });
 
@@ -65,6 +65,83 @@ describe('sqlite event store: storage details', () => {
     const { db } = openStore();
     const plan = db.all<{ detail: string }>('EXPLAIN QUERY PLAN SELECT payload FROM events WHERE synced = 0 ORDER BY created_at, id');
     expect(plan.map((p) => p.detail).join(' ')).toContain('events_synced_created');
+  });
+
+  it('looks up the sessions of a step through the (step_id, created_at) index', () => {
+    const { db } = openStore();
+    const plan = db.all<{ detail: string }>("EXPLAIN QUERY PLAN SELECT created_at, payload FROM events WHERE type = 'session' AND step_id = ? AND created_at > ? ORDER BY created_at DESC, id DESC", 'lesson:u01.l1', 'x');
+    expect(plan.map((p) => p.detail).join(' ')).toContain('events_step_created');
+  });
+
+  it('keeps step_id null for a session without a step (a review) and for any other event type', () => {
+    const { db, store } = openStore();
+    const { stepId: _stepId, ...review } = session(1, '2026-10-05T08:00:00.000Z', { sessionKind: 'review' });
+    store.appendEvent(review);
+    store.appendEvent({ id: idN(2), type: 'baseline', createdAt: '2026-10-05T07:00:00.000Z', cards: {}, completedSteps: [], xpByDay: {} });
+
+    expect(db.all('SELECT step_id FROM events')).toEqual([{ step_id: null }, { step_id: null }]);
+  });
+
+  describe('lastSession', () => {
+    const l1 = 'lesson:u01.l1';
+    const at = (hour: number, minute = 0) => `2026-10-05T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00.000Z`;
+
+    it('is undefined when the step was never played, and ignores other steps, reviews and baselines', () => {
+      const { store } = openStore();
+      expect(store.lastSession(l1)).toBeUndefined();
+      store.appendEvent(session(1, at(8), { stepId: 'lesson:u01.l2' }));
+      const { stepId: _stepId, ...review } = session(2, at(9), { sessionKind: 'review' });
+      store.appendEvent(review);
+      store.appendEvent({ id: idN(3), type: 'baseline', createdAt: at(7), cards: {}, completedSteps: [l1], xpByDay: {} });
+      expect(store.lastSession(l1)).toBeUndefined();
+    });
+
+    it('returns the latest session of the step, with its time and accuracy; the id breaks a tie at the same instant', () => {
+      const { store } = openStore();
+      store.appendEvent(session(1, at(8), { accuracy: 0.5 }));
+      store.appendEvent(session(3, at(10), { accuracy: 0.8 }));
+      store.appendEvent(session(2, at(10), { accuracy: 0.9 }));
+      store.appendEvent(session(4, at(9), { accuracy: 1 }));
+
+      expect(store.lastSession(l1)).toEqual({ createdAt: at(10), accuracy: 0.8 }); // idN(3) > idN(2)
+    });
+
+    it('since is exclusive and until is inclusive (the 24 h rule: strictly less than 24 h ago)', () => {
+      const { store } = openStore();
+      store.appendEvent(session(1, at(8)));
+
+      expect(store.lastSession(l1, { since: new Date(at(8)) })).toBeUndefined(); // exactly at `since` is not after it
+      expect(store.lastSession(l1, { since: new Date('2026-10-05T07:59:59.999Z') })).toEqual({ createdAt: at(8), accuracy: 1 });
+      expect(store.lastSession(l1, { until: new Date(at(8)) })).toEqual({ createdAt: at(8), accuracy: 1 });
+      expect(store.lastSession(l1, { until: new Date('2026-10-05T07:59:59.999Z') })).toBeUndefined();
+    });
+
+    it('minAccuracy picks the latest session that is accurate enough, not just the latest session', () => {
+      const { store } = openStore();
+      store.appendEvent(session(1, at(8), { accuracy: 0.96 }));
+      store.appendEvent(session(2, at(9), { accuracy: 0.6 }));
+
+      expect(store.lastSession(l1)).toEqual({ createdAt: at(9), accuracy: 0.6 });
+      expect(store.lastSession(l1, { minAccuracy: 0.95 })).toEqual({ createdAt: at(8), accuracy: 0.96 });
+      expect(store.lastSession(l1, { minAccuracy: 0.97 })).toBeUndefined();
+    });
+
+    it('minAccuracy has slack for float noise: 19 of 20 = 0.95 passes a 0.95 threshold, 0.9499 does not', () => {
+      const { store } = openStore();
+      store.appendEvent(session(1, at(8), { accuracy: 19 / 20 }));
+      expect(store.lastSession(l1, { minAccuracy: 0.95 })).toBeDefined();
+      store.appendEvent(session(2, at(9), { stepId: 'lesson:u01.l2', accuracy: 0.9499 }));
+      expect(store.lastSession('lesson:u01.l2', { minAccuracy: 0.95 })).toBeUndefined();
+    });
+
+    it('skips a payload that is not JSON or has no usable accuracy instead of throwing', () => {
+      const { db, store } = openStore();
+      db.run("INSERT INTO events (id, type, created_at, local_day, payload, synced, step_id) VALUES (?, 'session', ?, '2026-10-05', '{broken', 0, ?)", idN(9), at(12), l1);
+      db.run("INSERT INTO events (id, type, created_at, local_day, payload, synced, step_id) VALUES (?, 'session', ?, '2026-10-05', ?, 0, ?)", idN(8), at(11), JSON.stringify({ accuracy: 'high' }), l1);
+      store.appendEvent(session(1, at(8), { accuracy: 0.7 }));
+
+      expect(store.lastSession(l1)).toEqual({ createdAt: at(8), accuracy: 0.7 });
+    });
   });
 
   it('clear() deletes events and completed steps and forgets the cursor, but keeps the device id', () => {

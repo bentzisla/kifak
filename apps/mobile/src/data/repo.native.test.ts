@@ -6,7 +6,7 @@ vi.mock('expo-sqlite', async () => (await import('./testing/fakeExpoSqlite')).fa
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
 import { MIGRATIONS, migrate, readVersion, type SqlExec } from './db/migrations';
-import { defineEventLogContract, session } from './eventLogContract';
+import { defineDeviceStateContract, defineEventLogContract, session } from './eventLogContract';
 import { createRepo } from './repo.native';
 import { fakeExpoSqliteState, FakeSQLiteDatabase } from './testing/fakeExpoSqlite';
 
@@ -29,6 +29,7 @@ beforeEach(() => {
 });
 
 defineEventLogContract('native repo', () => createRepo(freshName()));
+defineDeviceStateContract('native repo', () => createRepo(freshName()));
 
 describe('native repo: everything that existed before the event log still works', () => {
   it('round-trips cards, XP, streak, path, lesson progress and prefs', async () => {
@@ -54,6 +55,20 @@ describe('native repo: everything that existed before the event log still works'
     expect(await repo.getPath()).toEqual({ nextIndex: 4, includeSection0: false });
     expect(await repo.getLessonProgress()).toEqual([{ lessonId: 'u01.l1', bestAccuracy: 0.9, completedAt: '2026-10-05T08:00:00.000Z' }]);
     expect(await repo.loadPrefs()).toMatchObject({ name: 'Dana', onboarded: true });
+  });
+
+  it('stores the challenge pref (adaptive by default) and reads any other value as adaptive', async () => {
+    const name = freshName();
+    const repo = createRepo(name);
+    expect((await repo.loadPrefs()).challenge).toBe('adaptive');
+
+    await repo.savePrefs({ ...(await repo.loadPrefs()), challenge: 'gentle' });
+    expect((await repo.loadPrefs()).challenge).toBe('gentle');
+    await repo.savePrefs({ ...(await repo.loadPrefs()), challenge: 'adaptive' });
+    expect((await repo.loadPrefs()).challenge).toBe('adaptive');
+
+    fakeExpoSqliteState.databases.get(name)!.execSync("UPDATE user_prefs SET challenge = 'brutal'");
+    expect((await repo.loadPrefs()).challenge).toBe('adaptive');
   });
 
   it('upsertCards on its own is atomic: a bad row undoes the rows before it', async () => {
@@ -106,9 +121,11 @@ describe('native repo: everything that existed before the event log still works'
     await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
     await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 1);
     await repo.setSyncState({ cursor: 'c1', lastSyncAt: '2026-10-05T08:00:00.000Z' });
+    await repo.setKv('challenge_state', '{}');
 
     await repo.resetAll();
 
+    expect(await repo.getKv('challenge_state')).toBeNull();
     expect(await repo.countCards()).toBe(0);
     expect(await repo.totalXp()).toBe(0);
     expect(await repo.getStreak()).toEqual({ current: 0, longest: 0, lastDay: null });
@@ -170,6 +187,23 @@ describe('native repo: opening an existing database', () => {
     expect(fakeExpoSqliteState.backups).toEqual([['legacy-v1.db', 'legacy-v1.backup-v1.db']]);
     expect(await repo.totalXp()).toBe(10);
     expect((await repo.getSyncState()).deviceId.length).toBeGreaterThan(0);
+  });
+
+  it('migrates a version-2 install (the app with the event log): backs it up as version 2, keeps the prefs and the events, and finds old sessions by step', async () => {
+    const db = prefill('legacy-v2.db', 2);
+    const old = { id: 'e1', type: 'session', createdAt: '2026-10-05T08:00:00.000Z', sessionKind: 'lesson', stepId: 'lesson:u01.l1', completedStep: true, localDay: '2026-10-05', xp: 15, accuracy: 0.97, reviews: [] };
+    db.runSync('INSERT INTO events (id, type, created_at, local_day, payload, synced) VALUES (?, ?, ?, ?, ?, 1)', old.id, old.type, old.createdAt, old.localDay, JSON.stringify(old));
+    db.execSync("INSERT INTO user_prefs VALUES (1, 'Dana', 'f', 0, 20, 1, 0, 1, 0, 1, 'dark', 1.15, 1, '19:30', '1.2.0', 'translit')");
+    expect(readVersion(exec(db))).toBe(2);
+
+    const repo = createRepo('legacy-v2.db');
+
+    expect(readVersion(exec(db))).toBe(MIGRATIONS.length);
+    expect(fakeExpoSqliteState.backups).toEqual([['legacy-v2.db', 'legacy-v2.backup-v2.db']]);
+    expect(await repo.loadPrefs()).toMatchObject({ name: 'Dana', theme: 'dark', arabicScale: 1.15, typingInputMode: 'translit', challenge: 'adaptive' });
+    expect(await repo.listEvents()).toEqual([old]);
+    expect(await repo.lastSessionFor('lesson:u01.l1', { minAccuracy: 0.95 })).toEqual({ createdAt: old.createdAt, accuracy: 0.97 });
+    expect(await repo.getKv('challenge_state')).toBeNull();
   });
 
   it('does not back up a new database, nor one that is already current', async () => {

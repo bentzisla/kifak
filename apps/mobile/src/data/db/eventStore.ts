@@ -9,7 +9,10 @@ import type { StepId, SyncEvent } from '@app/core';
 
 import type { SqlExec, SqlParam } from './migrations';
 import { canonicalIso, clamp01 } from '../normalize';
-import type { CompletedStep, ListEventsOptions, SyncState } from '../types';
+import type { CompletedStep, ListEventsOptions, SessionLookup, SessionLookupOptions, SyncState } from '../types';
+
+/** Float slack for `minAccuracy`, so an exact threshold (19 of 20 = 0.95) never flips on rounding. */
+const ACCURACY_EPSILON = 1e-9;
 
 /** Ids per `UPDATE ... IN (...)`: far below SQLite's bound-variable limit, even the old 999. */
 const MARK_SYNCED_CHUNK = 500;
@@ -19,6 +22,8 @@ export type EventStore = {
   listEvents(opts?: ListEventsOptions): SyncEvent[];
   markSynced(ids: readonly string[]): void;
   countEvents(): number;
+  /** The latest session event of a step that satisfies `opts` (see `ProgressRepo.lastSessionFor`). */
+  lastSession(stepId: StepId, opts?: SessionLookupOptions): SessionLookup | undefined;
   getCompletedSteps(): Map<StepId, CompletedStep>;
   upsertCompletedStep(stepId: StepId, completedAt: string, accuracy: number): void;
   getSyncState(): SyncState;
@@ -46,12 +51,13 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
   return {
     appendEvent(event) {
       db.run(
-        'INSERT INTO events (id, type, created_at, local_day, payload, synced) VALUES (?, ?, ?, ?, ?, 0) ON CONFLICT (id) DO NOTHING',
+        'INSERT INTO events (id, type, created_at, local_day, payload, synced, step_id) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT (id) DO NOTHING',
         event.id,
         event.type,
         event.createdAt,
         event.type === 'session' ? event.localDay : null,
         JSON.stringify(event),
+        event.type === 'session' ? (event.stepId ?? null) : null,
       );
     },
 
@@ -83,6 +89,37 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
 
     countEvents() {
       return db.all<{ n: number }>('SELECT count(*) AS n FROM events')[0]?.n ?? 0;
+    },
+
+    lastSession(stepId, opts = {}) {
+      // The index (step_id, created_at) narrows this to the few sessions of one step; the accuracy lives in the payload,
+      // so it is checked here (newest first, the first match wins) instead of with SQLite's JSON functions.
+      const where = ["type = 'session'", 'step_id = ?'];
+      const params: SqlParam[] = [stepId];
+      if (opts.since) {
+        where.push('created_at > ?');
+        params.push(opts.since.toISOString());
+      }
+      if (opts.until) {
+        where.push('created_at <= ?');
+        params.push(opts.until.toISOString());
+      }
+      const rows = db.all<{ created_at: string; payload: string }>(
+        `SELECT created_at, payload FROM events WHERE ${where.join(' AND ')} ORDER BY created_at DESC, id DESC`,
+        ...params,
+      );
+      for (const row of rows) {
+        let accuracy: unknown;
+        try {
+          accuracy = (JSON.parse(row.payload) as { accuracy?: unknown }).accuracy;
+        } catch {
+          continue;
+        }
+        if (typeof accuracy !== 'number' || !Number.isFinite(accuracy)) continue;
+        if (opts.minAccuracy !== undefined && accuracy < opts.minAccuracy - ACCURACY_EPSILON) continue;
+        return { createdAt: row.created_at, accuracy };
+      }
+      return undefined;
     },
 
     getCompletedSteps() {

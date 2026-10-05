@@ -45,7 +45,7 @@ INSERT INTO streak VALUES (1, 2, 3, '2026-01-02');
 INSERT INTO user_prefs VALUES (1, 'Dana', 'f', 0, 20, 1, 0, 1, 0, 1);
 `;
 
-const USER_PREFS_COLUMNS_V1 = [
+const USER_PREFS_COLUMNS = [
   'id',
   'name',
   'address_gender',
@@ -62,10 +62,13 @@ const USER_PREFS_COLUMNS_V1 = [
   'reminder_time',
   'last_seen_version',
   'typing_input_mode',
+  'challenge',
 ];
 
 /** Every table of the latest schema, sorted by name (the order `tables()` returns). */
-const ALL_TABLES = ['completed_steps', 'events', 'item_state', 'lesson_progress', 'path', 'streak', 'sync_state', 'user_prefs', 'xp_log'];
+const ALL_TABLES = ['completed_steps', 'events', 'item_state', 'kv', 'lesson_progress', 'path', 'streak', 'sync_state', 'user_prefs', 'xp_log'];
+/** The tables as of migration 2 (before `kv`). */
+const TABLES_V2 = ALL_TABLES.filter((t) => t !== 'kv');
 /** The tables migration 2 adds. */
 const EVENT_TABLES = ['completed_steps', 'events', 'sync_state'];
 
@@ -102,16 +105,16 @@ describe('migrate: fresh database', () => {
 
     expect(readVersion(db)).toBe(LATEST_VERSION);
     expect(tables(db)).toEqual(ALL_TABLES);
-    expect(indexes(db)).toEqual(['events_synced_created', 'item_state_due', 'xp_log_day']);
-    expect(columns(db, 'user_prefs')).toEqual(USER_PREFS_COLUMNS_V1);
+    expect(indexes(db)).toEqual(['events_step_created', 'events_synced_created', 'item_state_due', 'xp_log_day']);
+    expect(columns(db, 'user_prefs')).toEqual(USER_PREFS_COLUMNS);
   });
 
   it('gives a new user_prefs row the column defaults', () => {
     const { db } = memoryDb();
     migrate(db);
     db.run('INSERT INTO user_prefs (id, address_gender, include_section0, daily_goal_minutes, speech_check, audio_on, mic_on, onboarded) VALUES (1, ?, 1, 10, 1, 1, 1, 0)', 'm');
-    expect(db.all('SELECT theme, arabic_scale, reminder_enabled, reminder_time, last_seen_version, typing_input_mode FROM user_prefs')).toEqual([
-      { theme: 'system', arabic_scale: 1, reminder_enabled: 0, reminder_time: '20:00', last_seen_version: null, typing_input_mode: 'ar' },
+    expect(db.all('SELECT theme, arabic_scale, reminder_enabled, reminder_time, last_seen_version, typing_input_mode, challenge FROM user_prefs')).toEqual([
+      { theme: 'system', arabic_scale: 1, reminder_enabled: 0, reminder_time: '20:00', last_seen_version: null, typing_input_mode: 'ar', challenge: 'adaptive' },
     ]);
   });
 });
@@ -128,7 +131,7 @@ describe('migrate: existing installs (user_version 0)', () => {
 
     expect(readVersion(db)).toBe(LATEST_VERSION);
     expect(snapshot(db)).toEqual(before);
-    expect(columns(db, 'user_prefs')).toEqual(USER_PREFS_COLUMNS_V1);
+    expect(columns(db, 'user_prefs')).toEqual(USER_PREFS_COLUMNS);
     expect(db.all('SELECT * FROM user_prefs')).toEqual([
       {
         id: 1,
@@ -147,6 +150,7 @@ describe('migrate: existing installs (user_version 0)', () => {
         reminder_time: '20:00',
         last_seen_version: null,
         typing_input_mode: 'ar',
+        challenge: 'adaptive',
       },
     ]);
   });
@@ -164,7 +168,7 @@ describe('migrate: existing installs (user_version 0)', () => {
     migrate(db);
 
     expect(snapshot(db)).toEqual(before);
-    expect(columns(db, 'user_prefs')).toEqual(USER_PREFS_COLUMNS_V1);
+    expect(columns(db, 'user_prefs')).toEqual(USER_PREFS_COLUMNS);
     expect(db.all('SELECT theme, arabic_scale, reminder_time, typing_input_mode FROM user_prefs')).toEqual([
       { theme: 'dark', arabic_scale: 1.3, reminder_time: '20:00', typing_input_mode: 'ar' },
     ]);
@@ -199,10 +203,12 @@ describe('migrate: existing installs (user_version 0)', () => {
 
 describe('migration 2: the event log', () => {
   const rows = (db: SqlExec, table: string) => db.all(`SELECT * FROM ${table}`);
+  /** The app as it shipped with the event log, before migration 3. */
+  const UP_TO_V2 = MIGRATIONS.slice(0, 2);
 
   it('creates events, completed_steps and sync_state with the agreed columns and the (synced, created_at) index', () => {
     const { db } = memoryDb();
-    migrate(db);
+    migrate(db, UP_TO_V2);
 
     expect(columns(db, 'events')).toEqual(['id', 'type', 'created_at', 'local_day', 'payload', 'synced']);
     expect(columns(db, 'completed_steps')).toEqual(['step_id', 'completed_at', 'best_accuracy']);
@@ -215,7 +221,7 @@ describe('migration 2: the event log', () => {
 
   it('applies the column defaults and constraints', () => {
     const { db } = memoryDb();
-    migrate(db);
+    migrate(db, UP_TO_V2);
 
     db.run("INSERT INTO events (id, type, created_at, payload) VALUES ('e1', 'session', '2026-10-05T08:00:00.000Z', '{}')");
     db.run("INSERT INTO completed_steps (step_id, completed_at) VALUES ('lesson:u01.l1', '2026-10-05T08:00:00.000Z')");
@@ -241,11 +247,11 @@ describe('migration 2: the event log', () => {
     expect(tables(db)).not.toContain('events');
     const before = { ...snapshot(db), prefs: rows(db, 'user_prefs') };
 
-    expect(migrate(db)).toEqual({ from: 1, to: 2 });
+    expect(migrate(db, UP_TO_V2)).toEqual({ from: 1, to: 2 });
 
     expect(readVersion(db)).toBe(2);
     expect({ ...snapshot(db), prefs: rows(db, 'user_prefs') }).toEqual(before);
-    expect(tables(db)).toEqual(ALL_TABLES);
+    expect(tables(db)).toEqual(TABLES_V2);
     for (const table of EVENT_TABLES) expect(rows(db, table)).toEqual([]); // no backfill in SQL: the app builds the baseline
   });
 
@@ -255,10 +261,10 @@ describe('migration 2: the event log', () => {
     raw.exec(FIRST_RELEASE_ROWS_SQL);
     const before = snapshot(db);
 
-    expect(migrate(db)).toEqual({ from: 0, to: 2 });
+    expect(migrate(db, UP_TO_V2)).toEqual({ from: 0, to: 2 });
 
     expect(snapshot(db)).toEqual(before);
-    expect(tables(db)).toEqual(ALL_TABLES);
+    expect(tables(db)).toEqual(TABLES_V2);
   });
 
   it('is safe to run twice and keeps events that were already written', () => {
@@ -295,6 +301,149 @@ describe('migration 2: the event log', () => {
     expect(readVersion(db)).toBe(1);
     expect(tables(db)).not.toContain('events');
     expect(snapshot(db)).toEqual(before);
+  });
+});
+
+describe('migration 3: retention and challenge', () => {
+  const rows = (db: SqlExec, table: string) => db.all(`SELECT * FROM ${table}`);
+  const UP_TO_V2 = MIGRATIONS.slice(0, 2);
+  const session = (id: string, createdAt: string, stepId?: string) =>
+    JSON.stringify({ id, type: 'session', createdAt, sessionKind: 'lesson', ...(stepId ? { stepId } : {}), completedStep: true, localDay: '2026-10-05', xp: 10, accuracy: 1, reviews: [] });
+
+  /** A version-2 database: a learner with prefs, an event log (every kind of payload) and the first-release rows. */
+  function version2WithData() {
+    const { raw, db } = memoryDb();
+    raw.exec(FIRST_RELEASE_SQL);
+    raw.exec(FIRST_RELEASE_ROWS_SQL);
+    migrate(db, UP_TO_V2);
+    raw.exec("UPDATE user_prefs SET theme = 'dark', last_seen_version = '1.2.0', typing_input_mode = 'translit'");
+    db.run('INSERT INTO events (id, type, created_at, local_day, payload, synced) VALUES (?, ?, ?, ?, ?, 1)', 'e1', 'session', '2026-10-05T08:00:00.000Z', '2026-10-05', session('e1', '2026-10-05T08:00:00.000Z', 'lesson:u01.l1'));
+    db.run('INSERT INTO events (id, type, created_at, local_day, payload, synced) VALUES (?, ?, ?, ?, ?, 0)', 'e2', 'session', '2026-10-05T09:00:00.000Z', '2026-10-05', session('e2', '2026-10-05T09:00:00.000Z')); // a review: no step
+    db.run('INSERT INTO events (id, type, created_at, local_day, payload, synced) VALUES (?, ?, ?, ?, ?, 0)', 'e3', 'baseline', '2026-10-05T07:00:00.000Z', null, JSON.stringify({ id: 'e3', type: 'baseline', createdAt: '2026-10-05T07:00:00.000Z', stepId: 'lesson:ignored', cards: {}, completedSteps: [], xpByDay: {} }));
+    db.run('INSERT INTO events (id, type, created_at, local_day, payload, synced) VALUES (?, ?, ?, ?, ?, 0)', 'e4', 'session', '2026-10-05T10:00:00.000Z', '2026-10-05', '{not json'); // corrupt
+    db.run('INSERT INTO events (id, type, created_at, local_day, payload, synced) VALUES (?, ?, ?, ?, ?, 0)', 'e5', 'session', '2026-10-05T11:00:00.000Z', '2026-10-05', 'null');
+    db.run('INSERT INTO events (id, type, created_at, local_day, payload, synced) VALUES (?, ?, ?, ?, ?, 0)', 'e6', 'session', '2026-10-05T12:00:00.000Z', '2026-10-05', session('e6', '2026-10-05T12:00:00.000Z', 'checkpoint:u01'));
+    db.run("INSERT INTO completed_steps (step_id, completed_at, best_accuracy) VALUES ('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 1)");
+    db.run("INSERT INTO sync_state (id, cursor, device_id) VALUES (1, 'c1', 'device-1')");
+    return { raw, db };
+  }
+
+  it('on a fresh database: the challenge column, the kv table, events.step_id and its index', () => {
+    const { db } = memoryDb();
+    migrate(db);
+
+    expect(readVersion(db)).toBe(3);
+    expect(columns(db, 'user_prefs')).toContain('challenge');
+    expect(columns(db, 'kv')).toEqual(['key', 'value']);
+    expect(columns(db, 'events')).toEqual(['id', 'type', 'created_at', 'local_day', 'payload', 'synced', 'step_id']);
+    expect(db.all("SELECT sql FROM sqlite_master WHERE name = 'events_step_created'")).toEqual([
+      { sql: 'CREATE INDEX events_step_created ON events (step_id, created_at)' },
+    ]);
+    expect(rows(db, 'kv')).toEqual([]);
+  });
+
+  it('gives a new user_prefs row challenge = adaptive, and a kv row needs a value and a unique key', () => {
+    const { db } = memoryDb();
+    migrate(db);
+    db.run('INSERT INTO user_prefs (id, address_gender, include_section0, daily_goal_minutes, speech_check, audio_on, mic_on, onboarded) VALUES (1, ?, 1, 10, 1, 1, 1, 0)', 'm');
+    expect(db.all('SELECT challenge FROM user_prefs')).toEqual([{ challenge: 'adaptive' }]);
+
+    db.run("INSERT INTO kv (key, value) VALUES ('challenge_state', '{}')");
+    expect(() => db.run("INSERT INTO kv (key, value) VALUES ('challenge_state', '{}')")).toThrow(); // key is the primary key
+    expect(() => db.run("INSERT INTO kv (key) VALUES ('latency_history')")).toThrow(); // value is required
+  });
+
+  it('upgrades a version-2 database with data: every row stays, prefs get challenge = adaptive, no kv rows are invented', () => {
+    const { db } = version2WithData();
+    const before = snapshot(db);
+    const prefsBefore = rows(db, 'user_prefs');
+    const completedBefore = rows(db, 'completed_steps');
+    const syncBefore = rows(db, 'sync_state');
+    expect(readVersion(db)).toBe(2);
+    expect(tables(db)).toEqual(TABLES_V2);
+
+    expect(migrate(db)).toEqual({ from: 2, to: 3 });
+
+    expect(readVersion(db)).toBe(3);
+    expect(tables(db)).toEqual(ALL_TABLES);
+    expect(snapshot(db)).toEqual(before);
+    expect(rows(db, 'completed_steps')).toEqual(completedBefore);
+    expect(rows(db, 'sync_state')).toEqual(syncBefore);
+    expect(rows(db, 'user_prefs')).toEqual(prefsBefore.map((p) => ({ ...(p as object), challenge: 'adaptive' })));
+    expect(rows(db, 'kv')).toEqual([]);
+  });
+
+  it('backfills events.step_id from the payload of session events only, and leaves the events themselves untouched', () => {
+    const { db } = version2WithData();
+    const before = db.all<{ id: string; type: string; created_at: string; local_day: string | null; payload: string; synced: number }>('SELECT * FROM events ORDER BY id');
+
+    migrate(db);
+
+    expect(db.all('SELECT id, step_id FROM events ORDER BY id')).toEqual([
+      { id: 'e1', step_id: 'lesson:u01.l1' },
+      { id: 'e2', step_id: null }, // a review has no step
+      { id: 'e3', step_id: null }, // a baseline is not a session, even with a stepId in it
+      { id: 'e4', step_id: null }, // a payload that is not JSON does not stop the migration
+      { id: 'e5', step_id: null },
+      { id: 'e6', step_id: 'checkpoint:u01' },
+    ]);
+    const after = db.all<{ id: string; type: string; created_at: string; local_day: string | null; payload: string; synced: number; step_id: string | null }>('SELECT * FROM events ORDER BY id');
+    expect(after.map(({ step_id: _step, ...rest }) => rest)).toEqual(before);
+  });
+
+  it('is safe to run twice, and on an install that already has the column, the index or the table', () => {
+    const { raw, db } = version2WithData();
+    migrate(db);
+    db.run("INSERT INTO kv (key, value) VALUES ('challenge_state', '{\"x\":1}')");
+    raw.exec("UPDATE user_prefs SET challenge = 'gentle'");
+
+    MIGRATIONS[2]!.up(db); // the body again: nothing is added twice, nothing is overwritten
+
+    expect(rows(db, 'kv')).toEqual([{ key: 'challenge_state', value: '{"x":1}' }]);
+    expect(db.all('SELECT challenge FROM user_prefs')).toEqual([{ challenge: 'gentle' }]);
+    expect(db.all('SELECT step_id FROM events WHERE id = ?', 'e1')).toEqual([{ step_id: 'lesson:u01.l1' }]);
+    expect(indexes(db).filter((i) => i === 'events_step_created')).toHaveLength(1);
+  });
+
+  it('goes straight from a first-release (version 0) database to the latest with the data intact', () => {
+    const { raw, db } = memoryDb();
+    raw.exec(FIRST_RELEASE_SQL);
+    raw.exec(FIRST_RELEASE_ROWS_SQL);
+    const before = snapshot(db);
+
+    expect(migrate(db)).toEqual({ from: 0, to: LATEST_VERSION });
+
+    expect(snapshot(db)).toEqual(before);
+    expect(tables(db)).toEqual(ALL_TABLES);
+    expect(db.all('SELECT name, challenge FROM user_prefs')).toEqual([{ name: 'Dana', challenge: 'adaptive' }]);
+  });
+
+  it('is undone as a whole when it fails after the column and the backfill, and the next run succeeds', () => {
+    const { db } = version2WithData();
+    const before = { ...snapshot(db), events: rows(db, 'events'), prefs: rows(db, 'user_prefs') };
+    let fail = true;
+    const flaky: Migration[] = [
+      ...UP_TO_V2,
+      {
+        version: 3,
+        up(d) {
+          MIGRATIONS[2]!.up(d);
+          if (fail) throw new Error('after migration 3');
+        },
+      },
+    ];
+
+    expect(() => migrate(db, flaky)).toThrow('after migration 3');
+
+    expect(readVersion(db)).toBe(2);
+    expect(tables(db)).toEqual(TABLES_V2);
+    expect(columns(db, 'user_prefs')).not.toContain('challenge');
+    expect(columns(db, 'events')).not.toContain('step_id');
+    expect({ ...snapshot(db), events: rows(db, 'events'), prefs: rows(db, 'user_prefs') }).toEqual(before);
+
+    fail = false;
+    expect(migrate(db, flaky)).toEqual({ from: 2, to: 3 });
+    expect(columns(db, 'events')).toContain('step_id');
   });
 });
 

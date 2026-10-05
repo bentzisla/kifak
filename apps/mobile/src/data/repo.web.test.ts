@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { defineEventLogContract, session } from './eventLogContract';
+import { defineDeviceStateContract, defineEventLogContract, session } from './eventLogContract';
 import { createRepo } from './repo.web';
 
 /** The parts of the DOM Storage API the repo uses; keys are enumerable like in a browser (`Object.keys(localStorage)`). */
@@ -30,6 +30,8 @@ async function freshRepo(storage: Storage | undefined) {
 
 defineEventLogContract('web repo on localStorage', () => freshRepo(fakeLocalStorage()));
 defineEventLogContract('web repo on the memory fallback', () => freshRepo(undefined));
+defineDeviceStateContract('web repo on localStorage', () => freshRepo(fakeLocalStorage()));
+defineDeviceStateContract('web repo on the memory fallback', () => freshRepo(undefined));
 
 describe('web repo: transaction covers every kind of write, not only the event log', () => {
   it('undoes xp, streak, path, cards and lesson progress when fn throws', async () => {
@@ -71,6 +73,28 @@ describe('web repo: transaction covers every kind of write, not only the event l
   });
 });
 
+describe('web repo: the challenge pref and the key/value store', () => {
+  it('prefs saved before the challenge pref existed read as adaptive, and the pref round-trips', async () => {
+    const storage = fakeLocalStorage();
+    const repo = await freshRepo(storage);
+    storage.setItem('arabic.prefs', JSON.stringify({ name: 'Dana', onboarded: true })); // what an older build wrote
+
+    expect((await repo.loadPrefs()).challenge).toBe('adaptive');
+    await repo.savePrefs({ ...(await repo.loadPrefs()), challenge: 'gentle' });
+    expect((await repo.loadPrefs()).challenge).toBe('gentle');
+    expect((await repo.loadPrefs()).name).toBe('Dana');
+  });
+
+  it('keeps kv values in localStorage under their own keys, so a reload finds them', async () => {
+    const storage = fakeLocalStorage();
+    const repo = await freshRepo(storage);
+    await repo.setKv('latency_history', '[1,2]');
+
+    expect(await createRepo().getKv('latency_history')).toBe('[1,2]'); // a second repo over the same storage
+    expect(storage.getItem('arabic.kv.latency_history')).toBe(JSON.stringify('[1,2]'));
+  });
+});
+
 describe('web repo: resetAll', () => {
   it('deletes events, completed steps, cursor and progress, but keeps the device id', async () => {
     for (const storage of [fakeLocalStorage(), undefined]) {
@@ -80,9 +104,11 @@ describe('web repo: resetAll', () => {
       await repo.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 1);
       await repo.setSyncState({ cursor: 'c1', lastSyncAt: '2026-10-05T08:00:00.000Z' });
       await repo.appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-05' });
+      await repo.setKv('challenge_state', '{}');
 
       await repo.resetAll();
 
+      expect(await repo.getKv('challenge_state')).toBeNull();
       expect(await repo.countEvents()).toBe(0);
       expect((await repo.getCompletedSteps()).size).toBe(0);
       expect(await repo.totalXp()).toBe(0);

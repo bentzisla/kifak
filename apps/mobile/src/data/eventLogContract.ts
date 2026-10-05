@@ -282,3 +282,107 @@ export function defineEventLogContract(name: string, make: () => Promise<EventLo
     });
   });
 }
+
+export type DeviceStateRepo = Pick<ProgressRepo, 'transaction' | 'appendEvent' | 'lastSessionFor' | 'getKv' | 'setKv'>;
+
+/**
+ * What both repos must do for ADR 0008's device state: the key/value store (`getKv` / `setKv`) and the "last session of a
+ * step" lookup behind the replay-XP rule (`lastSessionFor`). `make` returns a repo over an EMPTY store each time.
+ */
+export function defineDeviceStateContract(name: string, make: () => Promise<DeviceStateRepo> | DeviceStateRepo): void {
+  describe(`${name}: key/value store`, () => {
+    let repo: DeviceStateRepo;
+    beforeEach(async () => {
+      repo = await make();
+    });
+
+    it('returns null for a key that was never set, and what was set for one that was', async () => {
+      expect(await repo.getKv('challenge_state')).toBeNull();
+      await repo.setKv('challenge_state', '{"a":1}');
+      expect(await repo.getKv('challenge_state')).toBe('{"a":1}');
+      expect(await repo.getKv('latency_history')).toBeNull();
+    });
+
+    it('overwrites a value, keeps keys apart, and stores any text (Hebrew, quotes, a long JSON array)', async () => {
+      const long = JSON.stringify(Array.from({ length: 300 }, (_, i) => ({ kind: 'type_ar', ms: 1000 + i, firstTryCorrect: i % 2 === 0 })));
+      await repo.setKv('a', 'one');
+      await repo.setKv('b', 'שלום "עולם"\n');
+      await repo.setKv('a', long);
+
+      expect(await repo.getKv('a')).toBe(long);
+      expect(await repo.getKv('b')).toBe('שלום "עולם"\n');
+    });
+
+    it('commits with the transaction, reads its own writes inside it, and is undone when it throws', async () => {
+      await repo.setKv('k', 'before');
+
+      await repo.transaction(async () => {
+        await repo.setKv('k', 'inside');
+        expect(await repo.getKv('k')).toBe('inside');
+      });
+      expect(await repo.getKv('k')).toBe('inside');
+
+      await expect(
+        repo.transaction(async () => {
+          await repo.setKv('k', 'lost');
+          await repo.setKv('new', 'lost too');
+          throw new Error('boom');
+        }),
+      ).rejects.toThrow('boom');
+      expect(await repo.getKv('k')).toBe('inside');
+      expect(await repo.getKv('new')).toBeNull();
+    });
+  });
+
+  describe(`${name}: lastSessionFor`, () => {
+    const l1 = 'lesson:u01.l1';
+    const at = (hour: number) => `2026-10-05T${String(hour).padStart(2, '0')}:00:00.000Z`;
+    let repo: DeviceStateRepo;
+    beforeEach(async () => {
+      repo = await make();
+    });
+
+    it('is undefined when the step was never played, and ignores other steps, reviews and baselines', async () => {
+      expect(await repo.lastSessionFor(l1)).toBeUndefined();
+      await repo.appendEvent(session(1, at(8), { stepId: 'lesson:u01.l2' }));
+      const { stepId: _stepId, ...review } = session(2, at(9), { sessionKind: 'review' });
+      await repo.appendEvent(review);
+      await repo.appendEvent(baseline(3, at(7)));
+      expect(await repo.lastSessionFor(l1)).toBeUndefined();
+    });
+
+    it('returns the latest session of the step, with its time and accuracy', async () => {
+      await repo.appendEvent(session(1, at(8), { accuracy: 0.5 }));
+      await repo.appendEvent(session(3, at(10), { accuracy: 0.8 }));
+      await repo.appendEvent(session(2, at(10), { accuracy: 0.9 })); // same instant: the greater id wins, like listEvents' order
+      await repo.appendEvent(session(4, at(9), { accuracy: 1 }));
+
+      expect(await repo.lastSessionFor(l1)).toEqual({ createdAt: at(10), accuracy: 0.8 });
+    });
+
+    it('since is exclusive and until is inclusive', async () => {
+      await repo.appendEvent(session(1, at(8)));
+
+      expect(await repo.lastSessionFor(l1, { since: new Date(at(8)) })).toBeUndefined();
+      expect(await repo.lastSessionFor(l1, { since: new Date('2026-10-05T07:59:59.999Z') })).toEqual({ createdAt: at(8), accuracy: 1 });
+      expect(await repo.lastSessionFor(l1, { until: new Date(at(8)) })).toEqual({ createdAt: at(8), accuracy: 1 });
+      expect(await repo.lastSessionFor(l1, { until: new Date('2026-10-05T07:59:59.999Z') })).toBeUndefined();
+    });
+
+    it('minAccuracy picks the latest session that is accurate enough, with float slack at the threshold', async () => {
+      await repo.appendEvent(session(1, at(8), { accuracy: 19 / 20 }));
+      await repo.appendEvent(session(2, at(9), { accuracy: 0.6 }));
+
+      expect(await repo.lastSessionFor(l1)).toEqual({ createdAt: at(9), accuracy: 0.6 });
+      expect(await repo.lastSessionFor(l1, { minAccuracy: 0.95 })).toEqual({ createdAt: at(8), accuracy: 0.95 });
+      expect(await repo.lastSessionFor(l1, { minAccuracy: 0.96 })).toBeUndefined();
+    });
+
+    it('sees an event written earlier in the same transaction', async () => {
+      await repo.transaction(async () => {
+        await repo.appendEvent(session(1, at(8)));
+        expect(await repo.lastSessionFor(l1)).toEqual({ createdAt: at(8), accuracy: 1 });
+      });
+    });
+  });
+}
