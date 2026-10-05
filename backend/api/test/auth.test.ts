@@ -444,7 +444,8 @@ describe("GET/PATCH/DELETE /v1/me", () => {
     expect((await c.call("/v1/me", { method: "PATCH", body: "nope", bearer: a.bearer })).status).toBe(400);
 
     const before = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(a.user.id).first();
-    const res = await c.send("PATCH", "/v1/me", { id: "someone-else", email: "evil@example.com", handle: "taken", visibility: "private", searchable: false, googleSub: "x" }, a.bearer);
+    // The profile fields (handle, visibility, searchable) are real fields now, see friends.test.ts; the identity ones are still ignored.
+    const res = await c.send("PATCH", "/v1/me", { id: "someone-else", email: "evil@example.com", googleSub: "x", appleSub: "y", displayNameCustom: false }, a.bearer);
     expect(res.status).toBe(200);
     expect(await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(a.user.id).first()).toEqual(before); // nothing was written
     expect(MeResponse.parse(res.json()).user).toMatchObject({ displayName: "Stable", email: "stable@example.com", handle: null, visibility: "followers" });

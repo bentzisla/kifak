@@ -6,8 +6,12 @@ import type { AppEnv } from "../env";
 import { apiError } from "../http";
 import { createRateLimiter } from "../lib/rateLimit";
 import { authRoutes } from "./auth";
+import { friendsRoutes } from "./friends";
+import { inviteRoutes } from "./invites";
 import { meRoutes } from "./me";
+import { reportRoutes } from "./reports";
 import { syncRoutes } from "./sync";
+import { userRoutes } from "./users";
 
 /**
  * Everything under /v1. Mount new routers above the catch-all at the bottom. The auth gate runs first and
@@ -34,6 +38,12 @@ export function createV1(deps: AppDeps) {
   v1.route("/auth", authRoutes(deps));
   v1.route("/me", meRoutes());
   v1.route("/sync", syncRoutes(deps));
+
+  // Friends (ADR 0007 §6). Authenticated like everything else; the caller's identity is only ever the token's.
+  v1.route("/", friendsRoutes(deps)); // /follows, /following, /followers, /blocks
+  v1.route("/users", userRoutes(deps, limiter));
+  v1.route("/invites", inviteRoutes(deps, limiter));
+  v1.route("/reports", reportRoutes(deps, limiter));
 
   v1.all("*", (c) => apiError(c, 404, "not_found", "No such endpoint."));
   return v1;

@@ -4,6 +4,7 @@ import { defaultDeps, type AppDeps } from "./deps";
 import type { AppEnv } from "./env";
 import { onError } from "./http";
 import { accountRoutes } from "./routes/account";
+import { invitePageRoutes } from "./routes/invitePage";
 import { createV1 } from "./routes/v1";
 
 /**
@@ -19,6 +20,7 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
 
   app.route("/v1", createV1(deps));
   app.route("/account", accountRoutes());
+  app.route("/i", invitePageRoutes(deps));
 
   // Not the API: the web app, content packs and placeholder page. With `run_worker_first` in wrangler.jsonc
   // only /v1, /i and /account reach this Worker, so this serves the asset layer for those that are not code yet.
