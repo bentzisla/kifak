@@ -16,64 +16,101 @@ import {
 
 export * from './types';
 
-/** localStorage-backed repo (web smoke tests). Falls back to memory when storage is unavailable. */
-const PREFIX = 'arabic.';
+/**
+ * localStorage-backed repo (the web app, and the tests). Falls back to memory when storage is unavailable.
+ *
+ * A repo is one STORE: the primary one under `arabic.` (the device's own store, whoever owns it) or an account store
+ * under `arabic.<storeKey>.` (a second account on the same device, ADR 0007 §3). Stores share the one localStorage, so
+ * every key is the prefix plus a name, and `resetAll` removes only the keys of ITS store: clearing the primary store
+ * must not take the account stores along with it (their keys also start with `arabic.`).
+ */
+const PRIMARY_PREFIX = 'arabic.';
+/** The names the primary store writes (`kv.<key>` rows besides): what `resetAll` of the primary store may delete. */
+const PRIMARY_NAMES: ReadonlySet<string> = new Set(['prefs', 'path', 'xp', 'streak', 'cards', 'lessons', 'events', 'completed_steps', 'sync_state']);
+/** Raw values by FULL key (prefix included), for when localStorage is unavailable. */
 const memory = new Map<string, string>();
 
-/** Writes of the open `transaction()`, applied together when it commits and dropped when it fails. */
-let pending: Map<string, string> | null = null;
+type WebStorage = {
+  read<T>(key: string, fallback: T): T;
+  write(key: string, value: unknown): void;
+  clear(): void;
+  runTransaction: ProgressRepo['transaction'];
+};
 
-function read<T>(key: string, fallback: T): T {
-  try {
-    const raw = pending?.get(key) ?? globalThis.localStorage?.getItem(PREFIX + key) ?? memory.get(key) ?? null;
-    return raw === null ? fallback : (JSON.parse(raw) as T);
-  } catch {
-    return fallback;
+function createWebStorage(prefix: string): WebStorage {
+  /** Writes of the open `transaction()`, applied together when it commits and dropped when it fails. */
+  let pending: Map<string, string> | null = null;
+
+  /** Is the full key one this store wrote? (An account store owns everything under its prefix; the primary one only its names.) */
+  const owns = (fullKey: string): boolean => {
+    if (!fullKey.startsWith(prefix)) return false;
+    if (prefix !== PRIMARY_PREFIX) return true;
+    const name = fullKey.slice(prefix.length);
+    return PRIMARY_NAMES.has(name) || name.startsWith('kv.');
+  };
+
+  const store = (key: string, raw: string): void => {
+    try {
+      if (!globalThis.localStorage) throw new Error('no storage');
+      globalThis.localStorage.setItem(prefix + key, raw);
+    } catch {
+      memory.set(prefix + key, raw);
+    }
+  };
+
+  return {
+    read<T>(key: string, fallback: T): T {
+      try {
+        const raw = pending?.get(key) ?? globalThis.localStorage?.getItem(prefix + key) ?? memory.get(prefix + key) ?? null;
+        return raw === null ? fallback : (JSON.parse(raw) as T);
+      } catch {
+        return fallback;
+      }
+    },
+    write(key, value) {
+      const raw = JSON.stringify(value);
+      if (pending) pending.set(key, raw);
+      else store(key, raw);
+    },
+    clear() {
+      for (const key of [...memory.keys()]) if (owns(key)) memory.delete(key);
+      try {
+        const ls = globalThis.localStorage;
+        if (!ls) return;
+        Object.keys(ls)
+          .filter(owns)
+          .forEach((k) => ls.removeItem(k));
+      } catch {
+        /* ignore */
+      }
+    },
+    // localStorage has no transactions: buffer the writes and apply them at commit.
+    runTransaction: createTransactionRunner({
+      begin() {
+        pending = new Map();
+      },
+      commit() {
+        const writes = pending;
+        pending = null;
+        for (const [key, raw] of writes ?? []) store(key, raw);
+      },
+      rollback() {
+        pending = null;
+      },
+    }),
+  };
+}
+
+/** One storage (and one transaction runner) per prefix, shared by every repo over it, like the storage itself. */
+const storages = new Map<string, WebStorage>();
+function webStorage(prefix: string): WebStorage {
+  let found = storages.get(prefix);
+  if (!found) {
+    found = createWebStorage(prefix);
+    storages.set(prefix, found);
   }
+  return found;
 }
-
-function store(key: string, raw: string): void {
-  try {
-    if (!globalThis.localStorage) throw new Error('no storage');
-    globalThis.localStorage.setItem(PREFIX + key, raw);
-  } catch {
-    memory.set(key, raw);
-  }
-}
-
-function write(key: string, value: unknown): void {
-  const raw = JSON.stringify(value);
-  if (pending) pending.set(key, raw);
-  else store(key, raw);
-}
-
-function clear(): void {
-  memory.clear();
-  try {
-    const ls = globalThis.localStorage;
-    if (!ls) return;
-    Object.keys(ls)
-      .filter((k) => k.startsWith(PREFIX))
-      .forEach((k) => ls.removeItem(k));
-  } catch {
-    /* ignore */
-  }
-}
-
-/** localStorage has no transactions: buffer the writes and apply them at commit. Shared, like the storage itself. */
-const runTransaction = createTransactionRunner({
-  begin() {
-    pending = new Map();
-  },
-  commit() {
-    const writes = pending;
-    pending = null;
-    for (const [key, raw] of writes ?? []) store(key, raw);
-  },
-  rollback() {
-    pending = null;
-  },
-});
 
 /** An event as stored: the web has no `events` table, so the whole log is one JSON array. */
 type StoredEvent = { event: SyncEvent; synced: boolean };
@@ -83,8 +120,8 @@ const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 
 /** Float slack for `minAccuracy`, as in the SQL event store. */
 const ACCURACY_EPSILON = 1e-9;
 
-/** The device id is created the first time the state is read and written back at once, so it never changes. */
-function readOrCreateSyncState(): SyncState {
+/** The device id is created the first time the state is read and written back at once; it changes only when the log is cleared (`resetAll`). */
+function readOrCreateSyncState({ read, write }: WebStorage): SyncState {
   const stored = read<Partial<SyncState> | null>('sync_state', null);
   if (stored?.deviceId) return { deviceId: stored.deviceId, cursor: stored.cursor ?? null, lastSyncAt: stored.lastSyncAt ?? null };
   const created: SyncState = { deviceId: newId(), cursor: null, lastSyncAt: null };
@@ -92,7 +129,10 @@ function readOrCreateSyncState(): SyncState {
   return created;
 }
 
-export function createRepo(): ProgressRepo {
+/** `prefix` is the store: `arabic.` (the primary store, the default) or `arabic.<storeKey>.` (see `createAccountRepo`). */
+export function createRepo(prefix: string = PRIMARY_PREFIX): ProgressRepo {
+  const storage = webStorage(prefix);
+  const { read, write } = storage;
   return {
     async loadPrefs() {
       const prefs: UserPrefs = { ...defaultPrefs, ...read<Partial<UserPrefs>>('prefs', {}) };
@@ -171,7 +211,7 @@ export function createRepo(): ProgressRepo {
       };
       write('lessons', all);
     },
-    transaction: runTransaction,
+    transaction: storage.runTransaction,
     async appendEvent(event) {
       const all = read<StoredEvent[]>('events', []);
       if (all.some((e) => e.event.id === event.id)) return;
@@ -204,6 +244,12 @@ export function createRepo(): ProgressRepo {
       if (all.some((e) => done.has(e.event.id) && !e.synced)) {
         write('events', all.map((e) => (done.has(e.event.id) ? { ...e, synced: true } : e)));
       }
+    },
+    async markAllUnsynced() {
+      const all = read<StoredEvent[]>('events', []);
+      if (all.some((e) => e.synced)) write('events', all.map((e) => (e.synced ? { ...e, synced: false } : e)));
+      const state = readOrCreateSyncState(storage);
+      write('sync_state', { ...state, cursor: null, lastSyncAt: null });
     },
     async countEvents() {
       return read<StoredEvent[]>('events', []).length;
@@ -246,10 +292,13 @@ export function createRepo(): ProgressRepo {
       write('completed_steps', all);
     },
     async getSyncState() {
-      return readOrCreateSyncState();
+      return readOrCreateSyncState(storage);
+    },
+    async renewDeviceId() {
+      write('sync_state', { deviceId: newId(), cursor: null, lastSyncAt: null } satisfies SyncState);
     },
     async setSyncState(partial) {
-      const state = readOrCreateSyncState();
+      const state = readOrCreateSyncState(storage);
       write('sync_state', {
         ...state,
         ...(partial.cursor !== undefined ? { cursor: partial.cursor } : {}),
@@ -257,9 +306,15 @@ export function createRepo(): ProgressRepo {
       });
     },
     async resetAll() {
-      const deviceId = read<Partial<SyncState> | null>('sync_state', null)?.deviceId;
-      clear();
-      if (deviceId) write('sync_state', { deviceId, cursor: null, lastSyncAt: null } satisfies SyncState);
+      storage.clear();
+      // A new device id with the emptied log: see `EventStore.clear` (the server tells devices apart by it).
+      write('sync_state', { deviceId: newId(), cursor: null, lastSyncAt: null } satisfies SyncState);
     },
   };
+}
+
+/** The repo of an account store (`storeKey` as `storeKeyOf` makes it: lower-case letters, digits and hyphens). */
+export function createAccountRepo(storeKey: string): ProgressRepo {
+  if (!/^[0-9a-z-]+$/.test(storeKey)) throw new RangeError('not a store key');
+  return createRepo(`${PRIMARY_PREFIX}${storeKey}.`);
 }

@@ -16,10 +16,12 @@ export type EventLogRepo = Pick<
   | 'appendEvents'
   | 'listEvents'
   | 'markSynced'
+  | 'markAllUnsynced'
   | 'countEvents'
   | 'getCompletedSteps'
   | 'upsertCompletedStep'
   | 'getSyncState'
+  | 'renewDeviceId'
   | 'setSyncState'
 >;
 
@@ -153,6 +155,22 @@ export function defineEventLogContract(name: string, make: () => Promise<EventLo
       expect(await repo.listEvents({ limit: 0 })).toEqual([]);
     });
 
+    it('markAllUnsynced makes every event unsynced again, forgets the cursor and keeps the device id and the events', async () => {
+      await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+      await repo.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+      await repo.markSynced([idN(1)]);
+      const { deviceId } = await repo.getSyncState();
+      await repo.setSyncState({ cursor: 'c9', lastSyncAt: '2026-10-05T10:00:00.000Z' });
+
+      await repo.markAllUnsynced();
+
+      expect((await repo.listEvents({ unsyncedOnly: true })).map((e) => e.id)).toEqual([idN(1), idN(2)]);
+      expect(await repo.countEvents()).toBe(2);
+      expect(await repo.getSyncState()).toEqual({ deviceId, cursor: null, lastSyncAt: null });
+      await repo.markAllUnsynced(); // idempotent
+      expect((await repo.listEvents({ unsyncedOnly: true })).length).toBe(2);
+    });
+
     it('markSynced ignores unknown ids, is idempotent and handles more ids than one statement takes', async () => {
       await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
       await repo.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
@@ -233,6 +251,23 @@ export function defineEventLogContract(name: string, make: () => Promise<EventLo
 
       await repo.setSyncState({});
       expect(await repo.getSyncState()).toMatchObject({ cursor: 'c2', lastSyncAt: null });
+    });
+
+    it('renewDeviceId gives a new id and forgets the cursor, but keeps the events and which of them are synced', async () => {
+      await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+      await repo.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+      await repo.markSynced([idN(1)]);
+      await repo.setSyncState({ cursor: 'c9', lastSyncAt: '2026-10-05T10:00:00.000Z' });
+      const before = await repo.getSyncState();
+
+      await repo.renewDeviceId();
+
+      const after = await repo.getSyncState();
+      expect(after).toEqual({ deviceId: expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-7/), cursor: null, lastSyncAt: null });
+      expect(after.deviceId).not.toBe(before.deviceId);
+      expect(await repo.getSyncState()).toEqual(after);
+      expect(await repo.countEvents()).toBe(2);
+      expect((await repo.listEvents({ unsyncedOnly: true })).map((e) => e.id)).toEqual([idN(2)]);
     });
 
     it('creates the device id by itself when setSyncState is the first call', async () => {

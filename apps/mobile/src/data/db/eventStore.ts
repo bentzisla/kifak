@@ -23,14 +23,22 @@ export type EventStore = {
   appendEvents(events: readonly SyncEvent[]): number;
   listEvents(opts?: ListEventsOptions): SyncEvent[];
   markSynced(ids: readonly string[]): void;
+  /** Every event unsynced again, and no cursor / last sync time: the store starts over with whatever account it meets next. */
+  markAllUnsynced(): void;
   countEvents(): number;
   /** The latest session event of a step that satisfies `opts` (see `ProgressRepo.lastSessionFor`). */
   lastSession(stepId: StepId, opts?: SessionLookupOptions): SessionLookup | undefined;
   getCompletedSteps(): Map<StepId, CompletedStep>;
   upsertCompletedStep(stepId: StepId, completedAt: string, accuracy: number): void;
   getSyncState(): SyncState;
+  /** A new device id; the cursor and the last sync time are forgotten; the events stay. */
+  renewDeviceId(): void;
   setSyncState(partial: Partial<Pick<SyncState, 'cursor' | 'lastSyncAt'>>): void;
-  /** Deletes every event and completed step, and forgets the cursor; keeps the device id. */
+  /**
+   * Deletes every event and completed step and starts the sync state over: no cursor, no last sync, and a NEW device id.
+   * The server leaves a device's own events out of what it sends back once the device has a cursor, so a device id must
+   * belong to one local log: an emptied log with the old id would never be sent the events it had before.
+   */
   clear(): void;
 };
 
@@ -55,6 +63,10 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
     return row && { deviceId: row.device_id, cursor: row.cursor, lastSyncAt: row.last_sync_at };
   };
   const countEvents = (): number => db.all<{ n: number }>('SELECT count(*) AS n FROM events')[0]?.n ?? 0;
+  const renewDeviceId = (): void => {
+    ensureSyncState();
+    db.run('UPDATE sync_state SET device_id = ?, cursor = NULL, last_sync_at = NULL WHERE id = 1', newDeviceId());
+  };
   const ensureSyncState = (): SyncState => {
     const existing = readSyncState();
     if (existing) return existing;
@@ -101,6 +113,12 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
         const chunk = ids.slice(i, i + MARK_SYNCED_CHUNK);
         db.run(`UPDATE events SET synced = 1 WHERE id IN (${chunk.map(() => '?').join(', ')})`, ...chunk);
       }
+    },
+
+    markAllUnsynced() {
+      db.exec('UPDATE events SET synced = 0 WHERE synced = 1;');
+      ensureSyncState();
+      db.exec('UPDATE sync_state SET cursor = NULL, last_sync_at = NULL WHERE id = 1;');
     },
 
     countEvents,
@@ -157,6 +175,8 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
 
     getSyncState: ensureSyncState,
 
+    renewDeviceId,
+
     setSyncState(partial) {
       ensureSyncState();
       const sets: string[] = [];
@@ -173,7 +193,8 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
     },
 
     clear() {
-      db.exec('DELETE FROM events; DELETE FROM completed_steps; UPDATE sync_state SET cursor = NULL, last_sync_at = NULL;');
+      db.exec('DELETE FROM events; DELETE FROM completed_steps;');
+      renewDeviceId();
     },
   };
 }

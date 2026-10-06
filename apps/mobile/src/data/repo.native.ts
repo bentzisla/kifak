@@ -291,6 +291,9 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
     async markSynced(ids) {
       eventStore.markSynced(ids);
     },
+    async markAllUnsynced() {
+      atomically(() => eventStore.markAllUnsynced());
+    },
     async countEvents() {
       return eventStore.countEvents();
     },
@@ -312,6 +315,9 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
     async getSyncState() {
       return eventStore.getSyncState();
     },
+    async renewDeviceId() {
+      eventStore.renewDeviceId();
+    },
     async setSyncState(partial) {
       eventStore.setSyncState(partial);
     },
@@ -322,4 +328,10 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
       });
     },
   };
+}
+
+/** The repo of an account store: the database `arabic.<storeKey>.db` (`storeKey` as `storeKeyOf` makes it). */
+export function createAccountRepo(storeKey: string): ProgressRepo {
+  if (!/^[0-9a-z-]+$/.test(storeKey)) throw new RangeError('not a store key');
+  return createRepo(`arabic.${storeKey}.db`);
 }

@@ -82,7 +82,11 @@ export type SessionLookupOptions = {
   minAccuracy?: number;
 };
 
-/** Sync bookkeeping of this device. `deviceId` is created once and never changes (not even on reset). */
+/**
+ * Sync bookkeeping of one local store. `deviceId` is created with the store and belongs to ITS event log: it is new
+ * whenever the log is cleared (`resetAll`), and no two stores share one (the server tells a device's own events from
+ * other devices' by it, and leaves the own ones out of a pull).
+ */
 export type SyncState = { deviceId: string; cursor: string | null; lastSyncAt: string | null };
 
 /** Persistence for all user data. All methods are async so native (SQLite) and web (localStorage) share one shape. */
@@ -141,6 +145,11 @@ export interface ProgressRepo {
   listEvents(opts?: ListEventsOptions): Promise<SyncEvent[]>;
   /** Marks events as acknowledged by the server. Unknown ids are ignored. */
   markSynced(ids: readonly string[]): Promise<void>;
+  /**
+   * Makes every stored event unsynced again and forgets the cursor and the time of the last sync: this store is about to
+   * be sent to an account that has none of it (progress kept after the account was deleted).
+   */
+  markAllUnsynced(): Promise<void>;
   countEvents(): Promise<number>;
 
   /** The path as a set of completed steps (`stepIdOf`), with first completion time and best accuracy. */
@@ -165,8 +174,14 @@ export interface ProgressRepo {
 
   /** Creates the device id on first use. */
   getSyncState(): Promise<SyncState>;
+  /**
+   * A new device id, and no cursor and no last sync time; the events and which of them are synced stay. For a log that
+   * may exist elsewhere under the old id (a copy restored from a backup onto another phone): the server leaves a
+   * device's own events out of its pulls, so two copies of one log must not share an id.
+   */
+  renewDeviceId(): Promise<void>;
   setSyncState(partial: Partial<Pick<SyncState, 'cursor' | 'lastSyncAt'>>): Promise<void>;
 
-  /** Deletes all progress, events, prefs and key/value rows. Only `SyncState.deviceId` survives. */
+  /** Deletes all progress, events, prefs and key/value rows, and starts the sync state over with a new `deviceId` and no cursor. */
   resetAll(): Promise<void>;
 }

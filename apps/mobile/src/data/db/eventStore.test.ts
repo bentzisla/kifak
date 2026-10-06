@@ -47,10 +47,12 @@ function openStore({ prepared = false } = {}) {
     appendEvents: async (e) => store.appendEvents(e),
     listEvents: async (o) => store.listEvents(o),
     markSynced: async (ids) => store.markSynced(ids),
+    markAllUnsynced: async () => store.markAllUnsynced(),
     countEvents: async () => store.countEvents(),
     getCompletedSteps: async () => store.getCompletedSteps(),
     upsertCompletedStep: async (s, at, acc) => store.upsertCompletedStep(s, at, acc),
     getSyncState: async () => store.getSyncState(),
+    renewDeviceId: async () => store.renewDeviceId(),
     setSyncState: async (p) => store.setSyncState(p),
   };
   return { raw, db, store, repo };
@@ -155,7 +157,7 @@ describe('sqlite event store: storage details', () => {
     });
   });
 
-  it('clear() deletes events and completed steps and forgets the cursor, but keeps the device id', () => {
+  it('clear() deletes events and completed steps, forgets the cursor and starts a NEW device id (an id belongs to one log)', () => {
     const { store } = openStore();
     store.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
     store.upsertCompletedStep('lesson:u01.l1', '2026-10-05T08:00:00.000Z', 1);
@@ -166,12 +168,17 @@ describe('sqlite event store: storage details', () => {
 
     expect(store.countEvents()).toBe(0);
     expect(store.getCompletedSteps().size).toBe(0);
-    expect(store.getSyncState()).toEqual({ deviceId, cursor: null, lastSyncAt: null });
+    const after = store.getSyncState();
+    expect(after).toEqual({ deviceId: expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-7/), cursor: null, lastSyncAt: null });
+    expect(after.deviceId).not.toBe(deviceId);
+    expect(store.getSyncState().deviceId).toBe(after.deviceId); // the new one is kept
+    store.clear();
+    expect(store.getSyncState().deviceId).not.toBe(after.deviceId); // every clear is a new log
   });
 
   it('clear() on a database that never had a sync state does nothing odd', () => {
     const { store } = openStore();
     store.clear();
-    expect(store.getSyncState().cursor).toBeNull();
+    expect(store.getSyncState()).toEqual({ deviceId: expect.any(String), cursor: null, lastSyncAt: null });
   });
 });
