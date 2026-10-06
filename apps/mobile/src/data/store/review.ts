@@ -145,6 +145,7 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       goalFor(r, get().prefs.dailyGoalMinutes, now),
     ]);
     set({ todayXp, totalXp, recentXpDays, xpHistory, goalXp });
+    get().scheduleSync();
     return outcome;
   },
 });
