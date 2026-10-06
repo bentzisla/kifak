@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import type { ColorValue } from 'react-native';
+import { accountAvailable } from '@/features/account';
 import { AccountIcon } from '@/features/account/AccountIcon';
 import { Icon, useTheme, type IconName } from '@/ui';
 
@@ -27,7 +28,11 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="learn" options={{ title: 'למידה', tabBarIcon: icon('route'), tabBarButtonTestID: 'tab-learn' }} />
       <Tabs.Screen name="practice" options={{ title: 'תרגול', tabBarIcon: icon('repeat'), tabBarButtonTestID: 'tab-practice' }} />
-      <Tabs.Screen name="friends" options={{ title: 'חברים', tabBarIcon: friendsIcon, tabBarButtonTestID: 'tab-friends' }} />
+      {/* Friends need an account: a build with no backend configured has no Friends tab (docs/screens/friends.md). A guest in a build WITH accounts keeps the tab, which shows the sign-in prompt. */}
+      <Tabs.Screen
+        name="friends"
+        options={{ title: 'חברים', tabBarIcon: friendsIcon, tabBarButtonTestID: 'tab-friends', ...(accountAvailable ? {} : { href: null }) }}
+      />
       <Tabs.Screen name="profile" options={{ title: 'פרופיל', tabBarIcon: icon('user'), tabBarButtonTestID: 'tab-profile' }} />
     </Tabs>
   );
