@@ -55,7 +55,7 @@ describe("PATCH /v1/me handle", () => {
     ["mixed scripts", "דנהdana"],
     ["Hebrew with digits", "דנה_1"],
     ["a control character", "dana\u0007k"],
-    ["a bidi override", "dana‮k"],
+    ["a bidi override", "dana\u202ek"],
   ])("refuses %s with 400 handle_invalid", async (_name, handle) => {
     const c = client();
     const a = await c.signIn();

@@ -7,7 +7,7 @@ import { rowFromRight } from './layout';
 import { GlossWord } from './WordGloss';
 
 /** Right-to-left mark: forces the paragraph direction to RTL even when the line starts with Arabic. */
-export const RLM = '‏';
+export const RLM = '\u200f';
 
 const MARKER = /(\{(?:ar|b):[^}]*\})/;
 const ARABIC_RUN = /[؀-ۿ]+(?:[ ]+[؀-ۿ]+)*/g;

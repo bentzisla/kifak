@@ -18,7 +18,7 @@ const MEANING: Record<Level, string> = {
 };
 
 /** Keep Latin level names (and arrows) in their own left-to-right run inside Hebrew text. */
-export const iso = (s: string) => `⁦${s}⁩`;
+export const iso = (s: string) => `\u2066${s}\u2069`;
 
 /** "3 חודשים", "כשנה וחצי", "כ-8 שנים". */
 export function formatMonths(months: number): string {
