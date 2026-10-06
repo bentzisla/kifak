@@ -18,7 +18,7 @@
   - Deep link `arabicduolingo://add/<code>` (הסכמה מ-`app.json`).
   - קישור `https://<host>/i/<code>`. הקישור מוגש על ידי ה-Worker כדף נחיתה קטן עם שני כפתורים: "פתיחה באפליקציה" (`arabicduolingo://add/<code>`) ו"להמשיך בדפדפן" (גרסת הרשת, `/add/<code>`). הדף עצמו הוא של ה-backend ולא מוגדר כאן. Universal Links / App Links מאומתים הם צעד מאוחר יותר.
 - **יציאה:** תוצאת חיפוש ← `/friend/[userId]` ([friend-profile.md](friend-profile.md)). עקיבה מוצלחת מהזמנה ← `/(tabs)/friends` עם `Toast`. "הגדרות פרטיות" ← `/account?from=profile&section=privacy`. "המשך עם Google" בנחיתה ← `/account?from=invite&returnTo=/add/<code>`. "חזרה" ← המסך הקודם (או `/learn` כשנכנסו מקישור בלי היסטוריה).
-- **קישור שהגיע לפני onboarding:** אם `prefs.onboarded` שקר, שומרים `device_prefs.pendingInviteCode` (תוקף 7 ימים), ממשיכים רגיל ל-onboarding ולשיעור הראשון, ואחרי ההתחברות הראשונה (או כשהמשתמש נכנס לטאב חברים מחובר) מנווטים ל-`/add/<code>`. הקוד נמחק אחרי שימוש, אחרי פקיעה או אחרי "לא עכשיו".
+- **קישור שהגיע לפני onboarding או בלי התחברות:** כש-`/add/<code>` נפתח בזמן ש-`prefs.onboarded` שקר או שהמשתמש מנותק, הקוד נשמר באחסון ברמת המכשיר של החשבון (`features/account/pendingInvite.ts`, מפתח `invite.pending` ב-kv של החשבון: Keychain/Keystore בנייטיב, `localStorage` תחת `account.` באתר; לא חנות ההתקדמות, ולכן "איפוס התקדמות" לא נוגע בו), תוקף 7 ימים, קוד אחד (חדש מחליף ישן). הנחיתה עצמה ממשיכה לעבוד כרגיל. אחרי שהמשתמש סיים onboarding **ומחובר**, `/add/<code>` נפתח **פעם אחת**: מיד אחרי ההתחברות במסך החשבון (כשלהתחברות אין יעד משלה, `returnTo`), או כשהוא נכנס לטאב חברים מחובר. הקוד נמחק אחרי שנפתח, אחרי פקיעה, אחרי "לא עכשיו", אחרי שהנחיתה הוצגה למשתמש מחובר שסיים onboarding, ואחרי עקיבה מוצלחת.
 
 ## 3. Layout
 > האלמנט הראשון בכל שורה הוא בצד **start** (ימין).
@@ -64,7 +64,8 @@
 ### 3.2 שיתוף קישור
 - **native:** `Share.share({ message })` של RN (`message` = `addFriend.invite.message` עם ה-`url`) (גיליון השיתוף של המערכת: WhatsApp, SMS וכו'). `Button` ב-`loading` רק בזמן יצירת הקוד הראשונה.
 - **web:** `navigator.share({ text, url })` אם קיים; אחרת `navigator.clipboard.writeText(url)` ו-`Toast success` `addFriend.invite.copied`, והכפתור "העתקת הקישור" גלוי. אין תלות חדשה (`expo-clipboard` לא נוסף).
-- **הקוד:** `POST /v1/invites` בפעם הראשונה בלבד ← נשמר ב-`account.inviteCode` (ב-SQLite של החשבון) ולכן אחר כך השיתוף עובד גם אופליין. הקוד קבוע לחשבון (אין סיבוב קוד בגרסה הראשונה) ובעל לפחות 64 ביט אנטרופיה.
+- **הקוד:** `POST /v1/invites` בפעם הראשונה בלבד ← נשמר במטמון הלא-מקוון של חברים (`FriendsCache.invite`) ולכן אחר כך השיתוף עובד גם אופליין. הקוד קבוע לחשבון עד שמחליפים אותו ובעל לפחות 64 ביט אנטרופיה.
+- **קישור חדש (סיבוב, סקירת האבטחה F10):** ב-`InviteCard`, מתחת לשיתוף, כפתור `ghost` "קישור חדש" (רק כשיש קישור; `disabled` אופליין עם `addFriend.invite.rotate.offline`). הוא פותח `Overlay` של אישור: "ליצור קישור הזמנה חדש?" / "הקישור הקודם יפסיק לעבוד. מי שכבר עוקב נשאר." / "יצירת קישור חדש" / "ביטול". אישור ← `DELETE /v1/invites` ואז `POST /v1/invites`, והקישור השמור מתעדכן. הקישור הקודם נשכח ברגע שהשרת הסיר אותו: אם היצירה השנייה נכשלת, `addFriend.invite.rotate.error.dropped` ואין קישור שמור (השיתוף הבא ייצור אחד). אם הסרת הקישור הקודם נכשלה, `addFriend.invite.rotate.error` והקישור הקודם נשאר. הצלחה ← `Toast` `addFriend.invite.rotated`.
 - **ההודעה:** `addFriend.invite.message` היא מחרוזת רגילה (בלי סימון `{ar:}`, כי היא נשלחת לאפליקציות אחרות).
 
 ### 3.3 נחיתה `/add/[code]`
@@ -89,7 +90,7 @@
 | **כבר עוקב** | `addFriend.landing.already` + `Button primary` "לפרופיל". |
 | **זה הקישור שלי** | `addFriend.landing.self`, `Button` "חזרה". |
 | **קוד לא תקף, פג או נחסם** | `ErrorState generic` `addFriend.landing.invalid.*`. לא מבדילים בין "לא קיים" ל"חסום". |
-| **אופליין** | `addFriend.landing.offline`, הקוד נשמר ב-`pendingInviteCode`, "נסו שוב". |
+| **אופליין** | `addFriend.landing.offline` ו"נסו שוב". |
 
 ### 3.4 `HandleSheet` (בחירת שם משתמש)
 `Modal` מסוג `bottomSheet`. נפתח: (א) אוטומטית **פעם אחת** בכניסה ראשונה ל-`/friends/add` בלי handle (`device_prefs.handlePromptSeen`); (ב) בלחיצה על "בחירה" ב-`HandleCard`; (ג) מ-"שם משתמש" ב-[account.md](account.md) §3.3; (ד) לפני עקיבה כשאין handle (כאן ובפרופיל חבר).
@@ -121,6 +122,8 @@
 |---|---|
 | **התחלה** | שדה ריק, `addFriend.search.hint`, בלי בקשת רשת. |
 | **פחות מ-3 תווים** | רק ההנחיה. אין בקשת רשת. |
+| **3 או 4 תווים** | בקשה אחת; השרת מחפש **רק את שם המשתמש המדויק** (F8: חיפוש תחילית רק מ-5 תווים, כדי שחיפוש קצר לא ימנה את כולם). מעל התוצאות שורת `addFriend.search.hint.exact`; אם אין התאמה: `addFriend.search.empty.exact`. |
+| **5 תווים ומעלה** | התאמה מדויקת ראשונה ואחריה שמות שמתחילים כך (עד 10 מהשרת). |
 | **מחפש** | אחרי 400ms debounce: `Skeleton` של 2 שורות. בקשה קודמת בדרך מבוטלת (`AbortController`). |
 | **תוצאות** | עד 8 שורות: התאמה מדויקת ראשונה, אחריה התאמות תחילית; משתמשים עם `searchable = false` לא מופיעים; אני וחסומים (בכל כיוון) לא מופיעים. |
 | **ריק** | `addFriend.search.empty`. |
@@ -149,8 +152,18 @@
 | `addFriend.back` | חזרה |
 | `addFriend.search.title` | חיפוש לפי שם משתמש |
 | `addFriend.search.placeholder` | שם משתמש |
-| `addFriend.search.hint` | הקלידו לפחות 3 תווים. |
+| `addFriend.search.hint` | הקלידו את שם המשתמש של החבר, לפחות 3 תווים. |
+| `addFriend.search.hint.exact` | עם 3 או 4 תווים נמצא רק שם משתמש זהה בדיוק. מ-5 תווים נציג גם שמות שמתחילים כך. |
 | `addFriend.search.empty` | לא מצאנו אף אחד עם שם משתמש כזה. בדקו את האיות, או שלחו קישור הזמנה. |
+| `addFriend.search.empty.exact` | לא מצאנו שם משתמש זהה בדיוק. עם 3 או 4 תווים נמצא רק שם מלא, אז הקלידו את כולו, או שלחו קישור הזמנה. |
+| `addFriend.invite.rotate` | קישור חדש |
+| `addFriend.invite.rotate.title` | ליצור קישור הזמנה חדש? |
+| `addFriend.invite.rotate.body` | הקישור הקודם יפסיק לעבוד. מי שכבר עוקב נשאר. |
+| `addFriend.invite.rotate.confirm` | יצירת קישור חדש |
+| `addFriend.invite.rotated` | נוצר קישור חדש. הקישור הקודם הפסיק לעבוד. |
+| `addFriend.invite.rotate.error` | לא הצלחנו ליצור קישור חדש. הקישור הקודם נשאר כמו שהיה. נסו שוב. |
+| `addFriend.invite.rotate.error.dropped` | הקישור הקודם הפסיק לעבוד, אבל לא הצלחנו ליצור קישור חדש. הקישו על שיתוף כדי ליצור אותו. |
+| `addFriend.invite.rotate.offline` | יצירת קישור חדש דורשת חיבור לאינטרנט. |
 | `addFriend.search.offline` | חיפוש דורש חיבור לאינטרנט. |
 | `addFriend.search.error` | החיפוש לא הצליח. נסו שוב. |
 | `addFriend.search.slow` | בדקו שוב בעוד רגע. |
@@ -206,7 +219,7 @@
 
 ## 7. Accessibility
 - **סדר פוקוס:** חזרה ← כותרת ← `HandleCard` (אם קיים) ← שדה חיפוש ← תוצאות ← כרטיס ההזמנה (קישור, שיתוף, העתקה) ← פרטיות. בנחיתה: חזרה ← כותרת ← גוף ← כפתור ראשי ← "לא עכשיו".
-- **שדה החיפוש:** `accessibilityLabel` "חיפוש לפי שם משתמש", `accessibilityHint` "הקלידו לפחות 3 תווים". תוצאות מוכרזות ב-`accessibilityLiveRegion="polite"`: "נמצאו 2 תוצאות" / "לא נמצאו תוצאות".
+- **שדה החיפוש:** `accessibilityLabel` "חיפוש לפי שם משתמש", `accessibilityHint` "הקלידו את שם המשתמש של החבר, לפחות 3 תווים". תוצאות מוכרזות ב-`accessibilityLiveRegion="polite"`: "נמצאו 2 תוצאות" / "לא נמצאו תוצאות".
 - **`SearchResultRow`:** גוף השורה `button` ("פתיחת הפרופיל של דנה כהן, שם משתמש dana_k"); כפתור העקיבה נפרד עם תווית מלאה ("עקבו אחרי דנה כהן"); handle בלי `@` ובלי תווי bidi בתווית. `PersonAvatar` דקורטיבי.
 - **`HandleSheet`:** הפוקוס הראשוני על השדה; שגיאה מוכרזת ב-`accessibilityLiveRegion="assertive"` ומקושרת לשדה; כללי הכתיבה מוקראים כ`accessibilityHint`. התצוגה המקדימה בלי תווי bidi.
 - **שיתוף:** `Button` עם תווית "שיתוף קישור הזמנה". ה-pill של הקישור הוא טקסט `selectable` ומוסתר מקורא המסך (`accessibilityElementsHidden`), כי כפתורי השיתוף וההעתקה הם החלופה; בלי זה הקורא היה מקריא כתובת אות-אות.
@@ -237,7 +250,7 @@ function validateHandle(input: string):
   | { ok: true; handle: string }                      // normalised: trimmed, NFC, Latin lower-cased
   | { ok: false; reason: 'short' | 'long' | 'chars' | 'mixed' };
 ```
-- **Store:** slice `friends` (חיפוש: state מקומי של המסך, לא נשמר) ו-slice `account`: `account.user.handle`, `account.inviteCode`. `device_prefs`: `handlePromptSeen`, `pendingInviteCode`, `pendingInviteSavedAt`.
+- **Store:** slice `friends` (חיפוש: state מקומי של המסך, לא נשמר) ו-slice `account`: `account.user.handle`, `account.inviteCode`. `device_prefs`: `handlePromptSeen`. הקישור שמחכה (`invite.pending`: קוד וזמן) ב-kv של החשבון, ראו §2.
 - **פרטיות:** חיפוש לפי handle בלבד (לא אימייל, לא שם). `avatarUrl` לא מוחזר בתוצאות חיפוש ובנחיתה. אין ייבוא אנשי קשר. בלי נתונים אישיים בלוגים.
 - **מצב רשת:** `useOnline()` ([account.md](account.md) §8).
 - אין analytics ואין התראות ללא פעולה של המשתמש.
@@ -245,9 +258,9 @@ function validateHandle(input: string):
 ## 9. Acceptance tests (Maestro)
 1. משתמש מחובר בלי handle נכנס ל-`/friends/add` לראשונה ← `HandleSheet` נפתח לבד. מקלידים `ab` ← "צריך לפחות 3 תווים." ו"שמירה" `disabled`; `דנהdana` ← "אי אפשר לערבב עברית ולטינית."; `dana_k` ← "כך יופיע: @dana_k" ← "שמירה" ← Toast "שם המשתמש נשמר" ו-`HandleCard` נעלם. בכניסה שנייה ה-Sheet לא נפתח לבד.
 2. שם תפוס (השרת המדומה מחזיר 409) ← "השם הזה תפוס. נסו שם אחר." והשדה נשאר עם הטקסט.
-3. חיפוש: מקלידים `da` ← רק "הקלידו לפחות 3 תווים." ובלי בקשת רשת; מקלידים `dan` ← אחרי כ-400ms בקשה אחת (גם אם הוקלד מהר) ותוצאות עם שם ו-handle; מחרוזת בלי התאמה ← "לא מצאנו אף אחד עם שם משתמש כזה…". מצב טיסה ← "חיפוש דורש חיבור לאינטרנט."
+3. חיפוש: מקלידים `da` ← רק "הקלידו את שם המשתמש של החבר, לפחות 3 תווים." ובלי בקשת רשת; מקלידים `dan` ← אחרי כ-400ms בקשה אחת (גם אם הוקלד מהר) ו"עם 3 או 4 תווים נמצא רק שם משתמש זהה בדיוק…" מעל התוצאה (השרת מחפש רק שם מדויק); בלי התאמה ← "לא מצאנו שם משתמש זהה בדיוק…"; מקלידים 5 תווים או יותר ← גם שמות שמתחילים כך, ובלי התאמה "לא מצאנו אף אחד עם שם משתמש כזה…". מצב טיסה ← "חיפוש דורש חיבור לאינטרנט."
 4. עקיבה מתוצאה: משתמש רגיל ← `tapOn: עקבו` ← "עוקבים"; חשבון פרטי ← "בקשת מעקב" ← "הבקשה נשלחה". `tapOn` על גוף השורה ← `/friend/<id>`. משתמש בלי handle שלוחץ "עקבו" ← `HandleSheet` ואחרי השמירה העקיבה מתבצעת.
 5. שיתוף: `tapOn: שיתוף קישור הזמנה` ← גיליון השיתוף של המערכת עם `https://<host>/i/<code>` והודעה "בואו ללמוד ערבית מדוברת יחד!"; בלחיצה שנייה אותו קוד (נשמר ב-`account.inviteCode`); במצב טיסה עם קוד שמור השיתוף עובד, ובלי קוד שמור הכפתור `disabled` עם "יצירת הקישור הראשונה דורשת חיבור לאינטרנט."
 6. deep link מחובר: `openLink: arabicduolingo://add/<code>` ← "הזמנה מ-דנה" ← `tapOn: עקבו אחרי דנה` ← Toast "אתם עוקבים עכשיו אחרי דנה" ← טאב חברים מציג אותה. אותו קוד פעם שנייה ← "אתם כבר עוקבים אחרי דנה."
-7. deep link מנותק: אותו קישור ← "כדי לעקוב צריך חשבון…" ← `tapOn: התחברות` ← `/account` עם היתרונות ושורת הפרטיות ← "המשך עם Google" ← אחרי ההתחברות חוזרים אוטומטית לנחיתה ומבקשים אישור. משתמש חדש לגמרי: onboarding ושיעור ראשון קודם, והקוד נשמר (`pendingInviteCode`) ומופעל אחרי ההתחברות.
+7. deep link מנותק: אותו קישור ← "כדי לעקוב צריך חשבון…" ← `tapOn: התחברות` ← `/account` עם היתרונות ושורת הפרטיות ← "המשך עם Google" ← אחרי ההתחברות חוזרים אוטומטית לנחיתה ומבקשים אישור. משתמש חדש לגמרי שעוזב את הנחיתה בלי להתחבר: onboarding ושיעור ראשון קודם, והקוד נשמר (`invite.pending`) ומופעל פעם אחת אחרי ההתחברות; "לא עכשיו" מוחק אותו.
 8. קוד לא תקף ← "הקישור לא תקף"; הקוד של המשתמש עצמו ← "זה הקישור שלכם. שלחו אותו לחברים."; שורת "פרטיות" ← `/account` גלול לכרטיס "פרטיות וחברים".

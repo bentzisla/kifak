@@ -7,7 +7,7 @@
 **Tier:** T2 · **מקורות:** [ADR 0007](../adr/0007-accounts-backend-sync-friends.md) §6, §7 · [plan 2026-10](../plans/2026-10-next-level.md) §3.5 · [03-design-system](../03-design-system.md) · [friends.md](friends.md) · [profile.md](profile.md) · [learn-path.md](learn-path.md)
 
 **רכיבים:** קיימים: `Screen`, `Card`, `Button`, `AppText`, `Icon`, `ProgressBar`, `Choice` (`features/onboarding`), `SegmentedRow` (`features/profile/parts.tsx`). מ-03 §11.1 שעדיין לא בקוד: `Skeleton`, `ErrorState`, `Chip`, `Toast`, `Modal`, `IconButton`. מ-[account.md](account.md): `PersonAvatar`. מ-[friends.md](friends.md): `WeekDots`. **שינויים בקוד קיים (בלי שינוי מראה למשתמש עצמו):**
-- `ProgressHistory` (`features/profile`) מקבל props חדשים: `variant?: 'self' | 'friend'`, `xpByDay?`, `today?`. ברירת המחדל היא ההתנהגות של היום (קורא מה-store). ב-`friend` ראו §3.
+- הפעילות ב-7 וב-30 הימים היא `ActivityChart` חדש ב-`features/friends` (ריבועי ימים, בלי XP; ראו §3), לא שינוי של `ProgressHistory`.
 - `Stat` (מקומי היום ב-`ProfileScreen.tsx`) מיוצא מ-`features/profile/parts.tsx`.
 - `LevelScale` ({ level, position }) מחולץ מ-`LevelMap.tsx`: רק את סרגל חמש הרמות, בלי טקסטי ההסבר וההערכה. `LevelMap` משתמש בו.
 - **אייקונים חדשים ל-`ICONS` ב-`src/ui/Icon.tsx` (Lucide):** `more: Ellipsis`, `userPlus: UserPlus`, `userCheck: UserCheck`, `ban: Ban`. הדיווח משתמש ב-`flag` הקיים.
@@ -45,14 +45,14 @@
 │ │ heSmall כרגע: יחידה 7 · בשוק           │ │
 │ │ heSmall 6 יחידות הושלמו               │ │
 │ └──────────────────────────────────────┘ │
-│ ProgressHistory variant="friend"  (7 / 30) │
+│ ActivityChart  (7 ימים · 30 ימים)          │
 │ heCaption  עודכן לפני 2 דק'                │
 └──────────────────────────────────────────┘
 ```
-- **כותרת:** `PersonAvatar xl` (תמונה רק כשהקשר פעיל: ראו [account.md](account.md) §3.5), שם `heH1`, handle `heSmall` עם `bidi.ltr`. ללא פעולות מתחת לשם מלבד כפתור העקיבה.
+- **כותרת:** `PersonAvatar xl` (תמונה רק כשהקשר פעיל: ראו [account.md](account.md) §3.5), שם `heH1`, handle `heSmall` עם `bidi.ltr`. ללא פעולות מתחת לשם מלבד כפתור העקיבה. **שם ריק:** חשבון חדש יכול להיות בלי שם תצוגה (`displayName: ''`); בכל מקום שמוצג אדם (גם שורות חברים, עוקבים, בקשות, חיפוש, נחיתת ההזמנה וכרטיס החשבון) מוצג השם, ובלעדיו `@handle` (פעם אחת, בלי שורת ה-handle הנפרדת), ובלעדיו "ללא שם"; האות באווטאר באה מאותו מקור (`personName`, `personInitialSource` ב-`display.ts`).
 - **כרטיס סטטיסטיקה:** שלוש `Stat` בשורה מתעטפת (`flexWrap`, `minWidth: 120` כמו בפרופיל). הרצף מחושב `friendStreakNow` ([friends.md](friends.md) §3.1). "מילים שהתחזקו" = `strengthenedWeek` אחרי `friendWeek`. ה-XP הוא שורת `heCaption` ב-`textTertiary` בלי הדגשה, בלי `XPBadge`, ובלי השוואה.
 - **רמה:** `levelEstimate` עם `completedLessons` שנספרים מ-`completedStepIds` (מזהים שמתחילים ב-`lesson:`; שדות הקצב לא בשימוש) ← `level` ו-`position` ל-`LevelScale`. "N יחידות הושלמו" = מספר היחידות שכל צעדיהן (שיעורים ונקודת ביקורת) מופיעים ב-`completedStepIds`, לפי אינדקס הקורס אצל המציג; סקשן 0 לא נספר. "כרגע" = היחידה של `currentStepId` (כמו ב-[friends.md](friends.md) §3.1).
-- **`ProgressHistory variant="friend"`:** אותו גרף עמודות ובורר 7/30 יום (`SegmentedRow`), עם שלושה הבדלים: כותרת "פעילות לפי יום" במקום "XP לפי יום"; בלי תווית מקסימום XP ובלי "XP" בציר; שורת הסיכום היא `friend.activity.summary` (מספר ימי פעילות) ולא סכום XP. עמודות לפי `activity` (XP דליל ליום, ימי החבר) כדי שהצורה תספר "עקביות". הערה: הימים הם ימי החבר לפי אזור הזמן שלו, ולכן העמודה האחרונה יכולה לסטות ביום אחד ממי שנמצא באזור זמן רחוק.
+- **`ActivityChart`** (`features/friends/ActivityChart.tsx`, במקום `ProgressHistory variant="friend"`): `Card flat` "פעילות לפי יום" עם שתי שורות ריבועי ימים, **בלי XP**: "7 הימים האחרונים" (שבעה ריבועים 32dp עם אות היום מתחת) ו"30 הימים האחרונים" (שלוש שורות של עשרה ריבועים 20dp), כל אחת עם "N מתוך M ימים". יום עם פעילות = ריבוע מלא, יום בלי = ריבוע ריק על רקע שקוע עם מסגרת דקה, והיום = טבעת נוספת (הצורה מספרת, לא הצבע לבד). הנתונים: `activity30` של `GET /v1/users/:id/summary` (הימים עם סשן מתוך 30 הימים שנגמרים ב-`lastActiveDay`), והחלון הוא 7 או 30 הימים שנגמרים ב"היום" של המציג (`activityDays`); יום אחרי `lastActiveDay` הוא ריק מעצם הגדרתו. הנקודות של השבוע הנוכחי (`WeekDots`) נשארות בכרטיס הסטטיסטיקה. כששרת ישן לא שולח `activity30`, אין גרף: נשארת הערה `friend.activityNote` ("הנתונים הם של השבוע הנוכחי."). הערה: הימים הם ימי החבר לפי אזור הזמן שלו, ולכן הריבוע האחרון יכול לסטות ביום אחד ממי שנמצא באזור זמן רחוק.
 
 ### 3.1 כפתור העקיבה (מצב לפי `relation` ו-`private`)
 | מצב | כפתור | פעולה |
@@ -93,7 +93,6 @@
 - **עקיבה:** עדכון אופטימי של הכפתור (crossfade 150ms), `haptic.success` בהצלחה (אחרי תשובת השרת), `Toast success` `friend.follow.done` / `friend.follow.requested`. בחשבון רגיל הכרטיסים נכנסים ב-fade 240ms.
 - **הפסקת מעקב / ביטול בקשה:** `haptic.light`; בהפסקת מעקב `Modal confirm` (§3.1), הכרטיסים נעלמים וחוזר המצב הנעול.
 - **Pull-to-refresh:** `GET /v1/users/:id/summary`. רענון אוטומטי בכניסה כשהמטמון ישן מ-5 דקות.
-- **בורר 7/30:** כמו ב-`ProgressHistory` הקיים (`SegmentedRow`), `haptic.selection`.
 - **Sheets/Modals:** פתיחה `sheet` 320ms. סגירה בלחיצה על scrim מותרת, חוץ מ-`confirm` של חסימה ושל הפסקת מעקב בחשבון פרטי.
 - **Reduce motion:** ה-crossfades מוחלפים בהחלפה מיידית; הגרף נטען בלי אנימציית גידול.
 
@@ -128,9 +127,11 @@
 | `friend.units.one` | יחידה אחת הושלמה |
 | `friend.units.other` | {n} יחידות הושלמו |
 | `friend.activity.title` | פעילות לפי יום |
-| `friend.activity.range.7` / `.30` | 7 ימים / 30 ימים |
-| `friend.activity.summary` | {n} ימי פעילות ב-{range} הימים האחרונים |
-| `friend.activity.summary.zero` | אין פעילות ב-{range} הימים האחרונים |
+| `friend.activity.7.title` / `friend.activity.30.title` | 7 הימים האחרונים / 30 הימים האחרונים |
+| `friend.activity.count` | {n} מתוך {m} ימים |
+| `friend.activity.a11y` | פעילות ב-{n} מתוך {m} הימים האחרונים |
+| `friend.activity.legend` | ריבוע מלא הוא יום עם פעילות. הימים הם לפי השעון של החבר. |
+| `friend.activityNote` | הנתונים הם של השבוע הנוכחי. (רק כששרת ישן לא שולח `activity30`) |
 | `friend.locked.public` | עקבו כדי לראות את הרצף וההתקדמות. |
 | `friend.private.title` | חשבון פרטי |
 | `friend.private.body` | כדי לראות את הפעילות צריך לעקוב ולקבל אישור. |
@@ -161,7 +162,7 @@
 ## 7. Accessibility
 - **סדר פוקוס:** חזרה ← עוד פעולות ← שם (כותרת) ← handle ← כפתור העקיבה ← כרטיס הסטטיסטיקה ← הרמה ← הגרף. הכרטיסים הם `header` + קבוצות; כפתור העקיבה הוא הפעולה הראשית (מוקרא עם מצבו: "עקבו אחרי דנה" / "עוקבים אחרי דנה. הקישו להפסקת מעקב" / "הבקשה נשלחה. הקישו לביטול").
 - `Stat`: תווית מאוחדת ("12 ימים ברצף"). `WeekDots`: תווית אחת לשבוע ("השבוע: 4 ימי פעילות מתוך 7"), והמצב בצורה ולא בצבע בלבד.
-- `ProgressHistory variant="friend"`: `accessibilityRole="image"` עם "ימי פעילות ב-7 הימים האחרונים: 4 מתוך 7. ימים בלי פעילות מוצגים כאפס". בלי מספרי XP בתווית.
+- `ActivityChart`: כל אחד משני הגרפים הוא `accessibilityRole="image"` אחד עם "פעילות ב-4 מתוך 7 הימים האחרונים" / "פעילות ב-12 מתוך 30 הימים האחרונים". בלי מספרי XP בתווית.
 - `LevelScale`: תווית "הרמה הנוכחית A2" (כמו ב-`LevelMap`); `bidi.ltr` על שמות הרמות.
 - Sheet: שורות `button` 56dp; `Modal confirm` של חסימה מכריז כותרת וגוף, הפוקוס הראשוני על "ביטול". דיווח: `Choice` הוא `radio`.
 - 48dp לכל פקד; ב-200% הכרטיסים מתרחבים (`minHeight`), ה-`Stat`ים נערמים לעמודה אחת.
@@ -210,7 +211,7 @@ type UserSummary = PersonRow & {
 - אין אירועי analytics, אין התראות על פעולות עקיבה.
 
 ## 9. Acceptance tests (Maestro)
-1. מטאב חברים `tapOn` על חבר מדומה ← `/friend/<id>`: שם, handle, `Stat`ים של רצף, שיא ו"מילים התחזקו השבוע", שבע נקודות עם אותיות ימים, "הרמה בערבית מדוברת" עם סרגל, "N יחידות הושלמו" וגרף "פעילות לפי יום".
+1. מטאב חברים `tapOn` על חבר מדומה ← `/friend/<id>`: שם, handle, `Stat`ים של רצף, שיא ו"מילים התחזקו השבוע", שבע נקודות עם אותיות ימים, "הרמה בערבית מדוברת" עם סרגל, "N יחידות הושלמו" ו"פעילות לפי יום": שורת 7 ריבועים ו-30 ריבועים בשלוש שורות, בלי XP (ובלי ההערה על השבוע הנוכחי).
 2. ה-XP מופיע רק כשורת `heCaption` קטנה ("סה״כ XP: …") בתחתית כרטיס הסטטיסטיקה, ואין בשום מקום במסך מספר שלי להשוואה, דירוג, או "אתם מול".
 3. נעול ורגיל: מתוצאת חיפוש `tapOn` על משתמש ציבורי שאני לא עוקב אחריו ← כותרת ו"עקבו כדי לראות את הרצף וההתקדמות." בלי סטטיסטיקה. `tapOn: עקבו` ← הכפתור הופך ל"עוקבים" והכרטיסים נטענים.
 4. חשבון פרטי: "בקשת מעקב" ← "הבקשה נשלחה" והכרטיסים נשארים מוסתרים עם "חשבון פרטי"; `tapOn: הבקשה נשלחה` ← Toast "הבקשה בוטלה" והכפתור חוזר ל"בקשת מעקב".

@@ -1,9 +1,12 @@
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, RefreshControl, View } from 'react-native';
 
+import { useAppStore } from '@/data';
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
+import { pendingInviteRoute } from '../account/pendingInvite';
+import { pendingInvite } from '../account/runtime';
 import { useOnline } from '../account/useOnline';
 import { agoHe } from './ago';
 import { copy, followersLabel } from './copy';
@@ -71,6 +74,22 @@ function SignedInFriends({ userId }: { userId: string }) {
   const hasData = lastFetchedAt !== null;
   const offline = offlineFlag || !online;
   const actionsDisabled = offline;
+
+  // An invite link that was opened before the learner could use it (not onboarded, or signed out) is opened now, once:
+  // this screen only exists for a signed-in learner (docs/screens/add-friend.md §2). Until onboarding is done it waits.
+  const onboarded = useAppStore((s) => s.prefs.onboarded);
+  useEffect(() => {
+    let live = true;
+    void pendingInvite.peek().then(async (code) => {
+      const route = pendingInviteRoute({ code, onboarded, status: 'signed-in', initialized: true });
+      if (!live || !route) return;
+      await pendingInvite.clearIf(code);
+      router.push(route as Href);
+    });
+    return () => {
+      live = false;
+    };
+  }, [onboarded, router]);
 
   // Enter: read the offline copy (no request), then refresh when it is old (at most every 5 minutes on its own).
   useEffect(() => {

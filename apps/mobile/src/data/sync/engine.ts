@@ -32,6 +32,11 @@ export const DEFAULT_MAX_PUSH_PER_REQUEST = 50;
 /** Serialized size of the pushed events per request; the Worker refuses bodies over 1 MB. */
 export const DEFAULT_MAX_PUSH_BYTES = 600_000;
 
+/**
+ * `ok`, or why the run stopped early. `rate_limited` is not a failure: the Worker answers 429 beyond 10 syncs a minute per
+ * account, so a big backlog (up to `DEFAULT_MAX_ROUNDS` requests in one call) can hit it. The run stops there, keeps what
+ * its earlier rounds applied, and `retryAfterMs` says when to call again.
+ */
 export type SyncStatus = 'ok' | TransportFailureKind;
 
 export type SyncInput = {
@@ -74,6 +79,8 @@ export type SyncReport = {
   stats?: UserStats;
   /** Why a local failure ended the run (status `error`). Never contains event data. */
   message?: string;
+  /** Status `rate_limited`: how long the server asked to wait (its `Retry-After`), or null when it did not say. */
+  retryAfterMs?: number | null;
 };
 
 /** The unsynced events of the next request: oldest first, at most `maxEvents`, and about `maxBytes` (never none). */
@@ -130,6 +137,8 @@ async function run(input: SyncInput): Promise<SyncReport> {
         raw = await transport.sync({ deviceId, schemaVersion: SYNC_SCHEMA_VERSION, cursor, push, clientStats: input.clientStats });
       } catch (e) {
         report.status = failureKind(e);
+        // Stop at the first 429, whatever rounds are left: more requests would only be refused again (and count against the minute).
+        if (report.status === 'rate_limited') report.retryAfterMs = e instanceof SyncTransportError ? e.retryAfterMs : null;
         return await finish(input, report);
       }
       const answer = parseResponse(raw);
@@ -208,6 +217,8 @@ const queues = new WeakMap<ProgressRepo, Promise<unknown>>();
  *    unsynced and are sent again (the server takes an id it already has again and changes nothing).
  *  - `unauthorized`: the caller refreshes the tokens and calls again.
  *  - `upgrade_required`: this app is too old for the server; the caller stops syncing until it is updated.
+ *  - `rate_limited`: the server answered 429. The run ends there (no more requests this call) and `retryAfterMs` says how
+ *    long to wait; the caller calls again then and the sync continues from the first unsynced event.
  */
 export function syncNow(input: SyncInput): Promise<SyncReport> {
   const result = (queues.get(input.repo) ?? Promise.resolve()).then(() => run(input));

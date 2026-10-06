@@ -10,6 +10,7 @@ import { notFound, overBudget } from "../friends/http";
 import { isUserId, notBlockedWith, relationJoins, relationOf } from "../friends/relations";
 import { friendColumns, toFriendRow } from "../friends/views";
 import type { RateLimiter } from "../lib/rateLimit";
+import { activityDaysOf } from "../sync/stats";
 
 const MAX_SEARCH_RESULTS = 10;
 /** From this many characters an exact handle is looked up (the 400 under it stays, so a one-letter probe is not a request). */
@@ -87,7 +88,14 @@ export function userRoutes(deps: AppDeps, limiter: RateLimiter) {
     const rel = relationJoins(me);
 
     const [row] = await db(c.env)
-      .select({ ...friendColumns, visibility: users.visibility, streakLongest: userStats.streakLongest, totalXp: userStats.totalXp, ...rel.columns })
+      .select({
+        ...friendColumns,
+        visibility: users.visibility,
+        streakLongest: userStats.streakLongest,
+        totalXp: userStats.totalXp,
+        activityMask: userStats.activityMask,
+        ...rel.columns,
+      })
       .from(users)
       .leftJoin(userStats, eq(userStats.userId, users.id))
       .leftJoin(rel.mine, rel.mineOn(users.id))
@@ -105,6 +113,7 @@ export function userRoutes(deps: AppDeps, limiter: RateLimiter) {
         private: isPrivate,
         streakLongest: row.streakLongest ?? 0,
         totalXp: row.totalXp ?? 0,
+        activity30: activityDaysOf(row.activityMask ?? 0, row.lastActiveDay),
       });
     }
     return c.json<LockedSummary>({

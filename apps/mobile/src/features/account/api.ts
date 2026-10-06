@@ -15,7 +15,11 @@
  * - Every change of the stored session (sign-in, sign-out, a refresh result) goes through one ordered write queue
  *   and carries a "generation": a refresh that was in flight when the learner signed out or in again is discarded
  *   instead of resurrecting the old session.
- * - No token, email or name is ever put in an error or a log line: errors carry a kind, a status and a code only.
+ * - A request can name the user it is FOR (`userId`, the sync): it is refused (`signed-out`) when the session on this device
+ *   is a different user's now, also after a refresh or a 401 (another sign-in can have happened while it waited), so the
+ *   events of one account's store never go out with another account's token (security review F15).
+ * - No token, email or name is ever put in an error or a log line: errors carry a kind, a status, a code and (429 only)
+ *   how long the server asked to wait.
  */
 import { ApiError, AuthResponse, MeResponse, type UpdateMeRequest } from '@app/sync-protocol';
 
@@ -39,12 +43,13 @@ export type ApiErrorKind =
   /** A 2xx whose body is not the documented shape. */
   | 'bad-response';
 
-/** Never contains a token, an email or a name: only what is safe to log. */
+/** Never contains a token, an email or a name: only what is safe to log. `retryAfterMs`: the server's `Retry-After` of a 429. */
 export class ApiRequestError extends Error {
   constructor(
     readonly kind: ApiErrorKind,
     readonly status: number | null = null,
     readonly code: string | null = null,
+    readonly retryAfterMs: number | null = null,
   ) {
     super(`api:${kind}${status === null ? '' : `:${status}`}${code === null ? '' : `:${code}`}`);
     this.name = 'ApiRequestError';
@@ -58,7 +63,7 @@ type Parser<T> = { safeParse(value: unknown): { success: true; data: T } | { suc
 export type FetchLike = (
   url: string,
   init: { method: string; headers: Record<string, string>; body?: string; signal?: AbortSignal; credentials?: 'omit' },
-) => Promise<{ status: number; ok: boolean; text(): Promise<string> }>;
+) => Promise<{ status: number; ok: boolean; text(): Promise<string>; headers?: { get(name: string): string | null } }>;
 
 export type ApiClientOptions = {
   /** Origin of the API without a trailing slash; '' means same origin (web). */
@@ -85,7 +90,13 @@ const REFRESH_SKEW_MS = 60_000;
 /** The two codes with which POST /v1/auth/refresh says "this session is over" (backend/api/src/routes/auth.ts). */
 const REFUSED_REFRESH = new Set(['invalid_refresh', 'refresh_reused']);
 
-type Reply = { status: number; ok: boolean; json: unknown };
+type Reply = { status: number; ok: boolean; json: unknown; retryAfterMs: number | null };
+
+/** `Retry-After` in whole seconds (the Worker's form) as milliseconds; anything else (a date, junk, none) is null. */
+export function retryAfterMsOf(value: string | null | undefined): number | null {
+  if (typeof value !== 'string' || !/^\d{1,6}$/.test(value.trim())) return null;
+  return Number(value.trim()) * 1000;
+}
 
 export type ApiClient = ReturnType<typeof createApiClient>;
 
@@ -162,7 +173,15 @@ export function createApiClient(opts: ApiClientOptions) {
           json = undefined; // not JSON: judged by the status alone
         }
       }
-      return { status: res.status, ok: res.ok, json };
+      let retryAfterMs: number | null = null;
+      if (res.status === 429) {
+        try {
+          retryAfterMs = retryAfterMsOf(res.headers?.get('retry-after'));
+        } catch {
+          /* a header that cannot be read is no header */
+        }
+      }
+      return { status: res.status, ok: res.ok, json, retryAfterMs };
     } catch {
       throw new ApiRequestError(timedOut ? 'timeout' : 'network');
     } finally {
@@ -174,7 +193,8 @@ export function createApiClient(opts: ApiClientOptions) {
     const parsed = ApiError.safeParse(reply.json);
     const code = parsed.success ? parsed.data.error.code : null;
     if (reply.status === 401) return new ApiRequestError('unauthorized', 401, code);
-    if (reply.status >= 500 || reply.status === 429) return new ApiRequestError('server', reply.status, code);
+    if (reply.status === 429) return new ApiRequestError('server', reply.status, code, reply.retryAfterMs);
+    if (reply.status >= 500) return new ApiRequestError('server', reply.status, code);
     return new ApiRequestError('client', reply.status, code);
   }
 
@@ -269,15 +289,21 @@ export function createApiClient(opts: ApiClientOptions) {
   }
 
   // --- requests ---------------------------------------------------------------------------------------------------
-  type RequestOptions<T> = { body?: unknown; schema?: Parser<T>; timeoutMs?: number };
+  /** `userId`: the user this request is for. It is refused with `signed-out` when the session is anyone else's (see the top). */
+  type RequestOptions<T> = { body?: unknown; schema?: Parser<T>; timeoutMs?: number; userId?: string };
+
+  /** The session on this device is not the user the request was made for (or there is none). */
+  const notForThisUser = (o: { userId?: string }): boolean => o.userId !== undefined && tokens?.userId !== o.userId;
 
   /** An authenticated call: 401 -> one (single-flight) refresh -> one retry. */
   async function request<T = void>(method: string, path: string, o: RequestOptions<T> = {}): Promise<T> {
     const used = tokens?.accessToken ?? null;
-    if (used === null) throw new ApiRequestError('signed-out');
+    if (used === null || notForThisUser(o)) throw new ApiRequestError('signed-out');
     let reply = await send(method, path, { body: o.body, bearer: used, timeoutMs: o.timeoutMs });
     if (reply.status === 401) {
       const fresh = await refreshTokens(used);
+      // The refresh can hand back the token of whoever signed in while this request waited (see `refreshTokens`): not ours to use.
+      if (notForThisUser(o)) throw new ApiRequestError('signed-out');
       reply = await send(method, path, { body: o.body, bearer: fresh, timeoutMs: o.timeoutMs });
     }
     if (o.schema) return parse(o.schema, reply);

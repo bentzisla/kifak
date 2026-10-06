@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { createApiClient } from './api';
 import { KEYS } from './authStorage';
+import { nameErrorText } from './copy';
 import { createAccount, type AccountDataHooks, type AccountDeps } from './store';
 import { apiError, authResponse, fakeFetch, memoryStorage, NOW, type FakeReply, type FakeRequest } from './testing/fakes';
 
@@ -330,6 +331,27 @@ describe('updateDisplayName', () => {
     const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, handler: (req) => (req.method === 'PATCH' ? 'network-error' : { status: 200, json: meOf(authResponse(1)) }) });
     await t.state().init();
     expect(await t.state().updateDisplayName('Dana')).toBe('network');
+  });
+
+  it('turns the server\'s 400 invalid_name into "invalid", and every answer into a Hebrew line', async () => {
+    const reply = (status: number, code: string): FakeReply => ({ status, json: { error: { code, message: 'x' } } });
+    const answers: [FakeReply, string][] = [
+      [reply(400, 'invalid_name'), 'invalid'], // a name made only of symbols or invisible characters (F13)
+      [reply(400, 'bad_request'), 'invalid'],
+      [reply(500, 'internal_error'), 'server'],
+      ['network-error', 'network'],
+    ];
+    for (const [answer, expected] of answers) {
+      const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, handler: (req) => (req.method === 'PATCH' ? answer : { status: 200, json: meOf(authResponse(1)) }) });
+      await t.state().init();
+      const result = await t.state().updateDisplayName('☆☆');
+      expect(result).toBe(expected);
+      expect(nameErrorText(result)).toMatch(/[֐-׿]/); // Hebrew
+      expect(nameErrorText(result)).not.toMatch(/«|»/); // no « »
+    }
+    expect(nameErrorText('invalid')).toBe('בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. נסו שם אחר.');
+    expect(nameErrorText('ok')).toBeNull();
+    for (const r of ['network', 'server', 'expired'] as const) expect(nameErrorText(r)).toBeTruthy();
   });
 });
 

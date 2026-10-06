@@ -4,7 +4,9 @@ import { Pressable, View } from 'react-native';
 import { useAppStore } from '@/data';
 import { AppText, Card, Icon, useTheme } from '@/ui';
 
-import { copy, g, learnerWord } from './copy';
+import { personInitialSource, personName } from '@/features/friends/display';
+
+import { copy, g } from './copy';
 import { PersonAvatar } from './PersonAvatar';
 import { useAccountStore } from './runtime';
 import { syncedText } from './syncLine';
@@ -29,7 +31,9 @@ export function AccountCard() {
   const unavailable = status === 'unavailable';
   const signedIn = status === 'signed-in';
   const expired = status === 'expired';
-  const name = prefsName?.trim() || user?.displayName?.trim() || learnerWord(gender);
+  // The name the learner chose in the app, else the account's; a new account may have none, then the @handle, then "ללא שם".
+  const person = { displayName: prefsName?.trim() || user?.displayName || '', handle: user?.handle ?? null };
+  const name = personName(person);
 
   const title = signedIn ? name : expired ? copy.card.expiredTitle : copy.title;
   const body = unavailable
@@ -41,7 +45,7 @@ export function AccountCard() {
         : copy.card.signedOutBody;
 
   const leading = signedIn ? (
-    <PersonAvatar name={name} userId={user?.id ?? ''} size="md" photoUrl={user?.avatarUrl} showPhoto />
+    <PersonAvatar name={personInitialSource(person)} userId={user?.id ?? ''} size="md" photoUrl={user?.avatarUrl} showPhoto />
   ) : (
     <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
       <Icon name={expired ? 'info' : 'user'} size={28} color={unavailable ? 'textTertiary' : 'primary'} />

@@ -44,6 +44,7 @@ describe("GET /v1/users/:id/summary", () => {
       private: false,
       streakLongest: SECRETS.longest,
       totalXp: SECRETS.xp,
+      activity30: [],
     });
     expect(res.text).not.toContain(me.email);
   });

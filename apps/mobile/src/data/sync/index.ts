@@ -8,4 +8,4 @@ export type { CacheChanges, ImportanceLexicon } from './rebuild';
 export { loadRejectedEvents, MAX_REJECTED_KEPT, REJECTED_KEY } from './rejected';
 export type { RejectedEvent } from './rejected';
 export { failureKindOfHttp, SyncTransportError } from './transport';
-export type { SyncTransport, TransportFailureKind } from './transport';
+export type { SyncContext, SyncTransport, TransportFailureKind } from './transport';

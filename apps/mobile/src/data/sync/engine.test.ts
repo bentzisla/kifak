@@ -500,6 +500,40 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       expect((await A.repo.getSyncState()).cursor).toBe('50');
     });
 
+    it('stops at the first 429 (no more requests this call), keeps the earlier rounds and says when to come back', async () => {
+      const events = plainEvents(3000, 120);
+      await appendAll(A.repo, events);
+      server.rateLimit(2, 7_000); // the Worker's 10 a minute, here 2
+
+      const report = await A.sync(server, NOW, { maxPushPerRequest: 25 });
+
+      expect(report).toMatchObject({ status: 'rate_limited', rounds: 3, accepted: 50, complete: false, retryAfterMs: 7_000 });
+      expect(server.requests).toHaveLength(3); // rounds 4 and 5 were never sent
+      expect(server.stored).toHaveLength(50); // the refused request stored nothing
+      expect(await A.repo.listEvents({ unsyncedOnly: true })).toHaveLength(70);
+
+      // The minute passes: the next call continues with the oldest unsynced event, and every event arrives once.
+      server.newWindow();
+      const rest = await A.sync(server, NOW, { maxPushPerRequest: 25 });
+      expect(rest).toMatchObject({ status: 'rate_limited', rounds: 3, accepted: 50, complete: false });
+      server.newWindow();
+      const last = await A.sync(server, NOW, { maxPushPerRequest: 25 });
+      expect(last).toMatchObject({ status: 'ok', accepted: 20, complete: true });
+      expect(server.stored.map((s) => s.id)).toEqual(events.map((e) => e.id));
+      expect(await A.repo.listEvents({ unsyncedOnly: true })).toEqual([]);
+    });
+
+    it('a 429 without a Retry-After says null, and one on the very first request changes nothing', async () => {
+      await appendAll(A.repo, plainEvents(3000, 3));
+      const before = await fullState(A.repo);
+      server.rateLimit(0, null);
+
+      const report = await A.sync(server);
+
+      expect(report).toMatchObject({ status: 'rate_limited', rounds: 1, accepted: 0, pulled: 0, complete: false, retryAfterMs: null });
+      expect(await fullState(A.repo)).toEqual(before);
+    });
+
     it('a local failure while applying the answer rolls the round back', async () => {
       const events = plainEvents(4000, 3);
       await appendAll(B.repo, events);

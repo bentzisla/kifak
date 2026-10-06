@@ -18,7 +18,7 @@ async function transportFor(handler: (req: FakeRequest) => FakeReply | Promise<F
   const lost: string[] = [];
   const api = createApiClient({ baseUrl: 'https://api.example.com', fetch: server.fetch, storage, now: () => NOW, onSessionLost: (r) => lost.push(r) });
   await api.init();
-  return { transport: createSyncTransport(api), server, kv, lost };
+  return { transport: createSyncTransport(api), api, server, kv, lost };
 }
 
 const kindOf = async (p: Promise<unknown>) => {
@@ -105,9 +105,33 @@ describe('the sync transport', () => {
     expect(await kindOf((await transportFor(() => ({ status: 409, json: apiError('conflict') }))).transport.sync(REQUEST))).toBe('error');
   });
 
+  it('429 is rate_limited (not an error) and carries the Retry-After, in ms; without a usable header it says null', async () => {
+    const limited = async (headers?: Record<string, string>) => {
+      const t = await transportFor(() => ({ status: 429, json: apiError('rate_limited'), headers }));
+      try {
+        await t.transport.sync(REQUEST);
+        return null;
+      } catch (e) {
+        expect(e).toBeInstanceOf(SyncTransportError);
+        return e as SyncTransportError;
+      }
+    };
+    expect(await limited({ 'Retry-After': '7' })).toMatchObject({ kind: 'rate_limited', retryAfterMs: 7000 });
+    expect(await limited({ 'retry-after': '60' })).toMatchObject({ kind: 'rate_limited', retryAfterMs: 60_000 });
+    const odd: (Record<string, string> | undefined)[] = [undefined, {}, { 'Retry-After': 'Wed, 21 Oct 2026 07:28:00 GMT' }, { 'Retry-After': '-5' }, { 'Retry-After': '' }, { 'Retry-After': '1e9' }];
+    for (const headers of odd) {
+      expect(await limited(headers)).toMatchObject({ kind: 'rate_limited', retryAfterMs: null });
+    }
+  });
+
+  it('a 429 is neither refreshed nor retried (one request)', async () => {
+    const t = await transportFor(() => ({ status: 429, json: apiError('rate_limited'), headers: { 'Retry-After': '3' } }));
+    expect(await kindOf(t.transport.sync(REQUEST))).toBe('rate_limited');
+    expect(t.server.calls).toHaveLength(1);
+  });
+
   it.each<[string, { status: number; json?: unknown }]>([
     ['a server error', { status: 500, json: apiError('internal_error') }],
-    ['rate limiting', { status: 429, json: apiError('rate_limited') }],
     ['a body that is too large', { status: 413, json: apiError('too_large') }],
     ['an invalid request', { status: 400, json: apiError('invalid_request') }],
     ['the daily quota', { status: 503, json: apiError('quota') }],
@@ -120,6 +144,56 @@ describe('the sync transport', () => {
     } else {
       expect(await kindOf(t.transport.sync(REQUEST))).toBe('error');
     }
+  });
+
+  describe('whose events these are (security review F15)', () => {
+    const OTHER = authResponse(7, { id: 'user-2' });
+
+    it('sends the events of the expected user with that user\'s token, refresh included', async () => {
+      let syncs = 0;
+      const t = await transportFor((req) => {
+        if (req.path === '/v1/auth/refresh') return { status: 200, json: authResponse(2) };
+        return ++syncs === 1 ? { status: 401, json: apiError('unauthorized') } : { status: 200, json: BODY };
+      });
+      expect(await t.transport.sync(REQUEST, { userId: 'user-1' })).toEqual(BODY);
+      expect(t.server.calls.filter((c) => c.path === '/v1/sync').map((c) => c.authorization)).toEqual(['Bearer access-1', 'Bearer access-2']);
+    });
+
+    it('refuses (unauthorized, nothing on the wire) when the session on the device is another user\'s by the time of the request', async () => {
+      const t = await transportFor(() => ({ status: 200, json: BODY }));
+      // The old account's session ended and the learner signed in as someone else, but the data layer has not caught up yet.
+      await t.api.adopt(OTHER);
+
+      expect(await kindOf(t.transport.sync(REQUEST, { userId: 'user-1' }))).toBe('unauthorized');
+
+      expect(t.server.calls).toHaveLength(0); // the old store's events never left, with anybody's token
+      // The same request for the user who IS signed in goes through.
+      expect(await t.transport.sync(REQUEST, { userId: 'user-2' })).toEqual(BODY);
+      expect(t.server.calls.map((c) => c.authorization)).toEqual(['Bearer access-7']);
+    });
+
+    it('refuses to send again with the new user\'s token when the sign-in happened while the first request was in the air', async () => {
+      const ref: { api?: Awaited<ReturnType<typeof transportFor>>['api'] } = {};
+      const t = await transportFor(async (req) => {
+        if (req.path !== '/v1/sync') return { status: 500 };
+        // The first answer is a 401, and by the time it arrives the session was lost and another user signed in.
+        await ref.api!.adopt(OTHER);
+        return { status: 401, json: apiError('unauthorized') };
+      });
+      ref.api = t.api;
+
+      expect(await kindOf(t.transport.sync(REQUEST, { userId: 'user-1' }))).toBe('unauthorized');
+
+      // One request, with the old user's own token; the retry that would have carried the same events with `access-7` never happened.
+      expect(t.server.calls.map((c) => [c.path, c.authorization])).toEqual([['/v1/sync', 'Bearer access-1']]);
+    });
+
+    it('a request that names no user is not checked (everything else the client sends)', async () => {
+      const t = await transportFor(() => ({ status: 200, json: BODY }));
+      await t.api.adopt(OTHER);
+      expect(await t.transport.sync(REQUEST)).toEqual(BODY);
+      expect(t.server.calls.map((c) => c.authorization)).toEqual(['Bearer access-7']);
+    });
   });
 
   it('never puts a token, an email or a name in the error', () => {

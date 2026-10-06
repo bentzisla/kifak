@@ -22,6 +22,8 @@ export type FailureKind =
   | 'handle_invalid'
   | 'following_limit'
   | 'block_limit'
+  /** 400 `invalid_name`: a display name with no letter or digit in it (PATCH /v1/me). */
+  | 'name_invalid'
   /** Following, inviting or blocking oneself. */
   | 'self'
   /** The person closed a handle sheet instead of choosing a handle. */
@@ -33,6 +35,7 @@ const BY_CODE: Record<string, FailureKind> = {
   handle_taken: 'handle_taken',
   handle_invalid: 'handle_invalid',
   handle_blocked: 'handle_invalid',
+  invalid_name: 'name_invalid',
   following_limit: 'following_limit',
   block_limit: 'block_limit',
   self_follow: 'self',

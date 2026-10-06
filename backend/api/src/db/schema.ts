@@ -91,14 +91,17 @@ export const userStats = sqliteTable("user_stats", {
   /** Quota counters for the user's events (rows and payload bytes), maintained on insert. */
   eventCount: integer("event_count").notNull().default(0),
   eventBytes: integer("event_bytes").notNull().default(0),
-  /** The UTC day of the latest push that stored events, and the new events (all types, and prefs alone) stored on that day: the daily budget. Any other day reads as 0. */
+  /** The UTC day of the latest push that stored events, and the new events (all types, and prefs alone) and payload bytes stored on that day: the daily budgets. Any other day reads as 0. */
   insDay: text("ins_day"),
   insCount: integer("ins_count").notNull().default(0),
   insPrefs: integer("ins_prefs").notNull().default(0),
+  insBytes: integer("ins_bytes").notNull().default(0),
   /** Baseline events stored, ever. */
   baselineCount: integer("baseline_count").notNull().default(0),
   /** Bit i (0 = Sunday) set = a session on day i of the week that starts on `weekStart` (friends' week dots). */
   weekDaysMask: integer("week_days_mask").notNull().default(0),
+  /** Bit i (0 = `lastActiveDay`) set = a session on the day i days before it, i below 30 (the friend profile's activity chart). */
+  activityMask: integer("activity_mask").notNull().default(0),
   /** From the client's `clientStats.completedLessons`; friends derive the level label from it. */
   completedLessons: integer("completed_lessons").notNull().default(0),
   updatedAt: text("updated_at").notNull(),

@@ -6,17 +6,20 @@
  *    `invalid_event: <field>` and the rest of the batch still goes through;
  *  - the pull is the events with `seq` after the cursor, never the ids pushed in the same request, one page at a time;
  *    `cursor` is the last returned seq (the input cursor when nothing is returned), `hasMore` says there are more pages.
- * Plus switches to make a request fail, to lose an answer after the server applied it, and to inject odd events.
+ * Plus switches to make a request fail, to lose an answer after the server applied it, to inject odd events, and to
+ * answer 429 beyond N requests a "minute" (`rateLimit`, `newWindow`: the test says when the minute is over).
  */
 import { SyncEvent as SyncEventSchema, type SyncRequest, type SyncResponse } from '@app/sync-protocol';
 
-import { SyncTransportError, type SyncTransport } from './transport';
+import { SyncTransportError, type SyncContext, type SyncTransport } from './transport';
 
 export class FakeServer implements SyncTransport {
   /** Stored events in seq order (seq = index + 1). */
   readonly stored: { seq: number; id: string; event: unknown }[] = [];
   /** Every request, as it arrived (deep copies). */
   readonly requests: SyncRequest[] = [];
+  /** The context of every request (who it said it was for), in the same order as `requests`. */
+  readonly contexts: (SyncContext | undefined)[] = [];
   /** Events per pull page (the real Worker: 500). */
   pageSize = 500;
 
@@ -24,6 +27,7 @@ export class FakeServer implements SyncTransport {
   private loseAnswers = 0;
   private extraPull: unknown[] = [];
   private rawAnswer: unknown;
+  private limit: { max: number; left: number; retryAfterMs: number | null } | null = null;
 
   /** The next request fails with `error` instead of being handled. */
   failNext(error: Error = new SyncTransportError('offline')): void {
@@ -45,14 +49,33 @@ export class FakeServer implements SyncTransport {
     this.rawAnswer = body;
   }
 
+  /**
+   * At most `max` requests are handled per window; the next ones are refused with a 429 (kind `rate_limited`, carrying
+   * `retryAfterMs`) and store nothing, like the Worker beyond 10 syncs a minute. A request that is refused still counts in
+   * `requests`. `newWindow()` is "a minute has passed".
+   */
+  rateLimit(max: number, retryAfterMs: number | null = 60_000): void {
+    this.limit = { max, left: max, retryAfterMs };
+  }
+
+  /** The rate limit's window is over: `max` requests are allowed again. */
+  newWindow(): void {
+    if (this.limit) this.limit.left = this.limit.max;
+  }
+
   /** The events the server holds, in seq order. */
   get events(): { id: string; type: string }[] {
     return this.stored.map((s) => s.event as { id: string; type: string });
   }
 
-  async sync(req: SyncRequest): Promise<SyncResponse> {
+  async sync(req: SyncRequest, ctx?: SyncContext): Promise<SyncResponse> {
     // What crosses the wire is JSON: neither side can mutate the other's objects.
     this.requests.push(JSON.parse(JSON.stringify(req)) as SyncRequest);
+    this.contexts.push(ctx);
+    if (this.limit) {
+      if (this.limit.left === 0) throw new SyncTransportError('rate_limited', 'rate_limited', this.limit.retryAfterMs);
+      this.limit.left -= 1;
+    }
     const failure = this.failures.shift();
     if (failure) throw failure;
     if (this.rawAnswer !== undefined) {

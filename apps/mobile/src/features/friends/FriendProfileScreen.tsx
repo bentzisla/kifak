@@ -7,11 +7,23 @@ import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 import { Choice } from '@/features/onboarding/Choice';
 
 import { BackRow } from '../account/AccountParts';
+import { ActivityChart } from './ActivityChart';
 import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
 import { agoHe } from './ago';
 import { actionErrorText, copy, lastActiveLabel, lessonsLabel } from './copy';
-import { friendLevel, friendStreakNow, friendWeek, groupDigits, lastActiveKind, unitInfoOf } from './display';
+import {
+  activityDays,
+  friendLevel,
+  friendStreakNow,
+  friendWeek,
+  groupDigits,
+  hasPersonName,
+  lastActiveKind,
+  personInitialSource,
+  personName,
+  unitInfoOf,
+} from './display';
 import type { FailureKind } from './errors';
 import { hapticLight, hapticSuccess } from './feedback';
 import { FriendsIcon } from './FriendsIcon';
@@ -101,8 +113,8 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
   const [pulling, setPulling] = useState(false);
   const [reason, setReason] = useState<ReportReason | null>(null);
   const lastName = useRef('');
-  if (data) lastName.current = data.displayName;
-  const name = data?.displayName ?? lastName.current;
+  if (data) lastName.current = personName(data);
+  const name = data ? personName(data) : lastName.current;
 
   const load = useCallback(
     async (force: boolean) => {
@@ -288,6 +300,9 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
     const level = full ? friendLevel(full.completedLessons, view.sections) : null;
     const unit = full ? unitInfoOf(full.currentStepId, view.index) : null;
     const lastActive = full ? lastActiveLabel(lastActiveKind(full, today)) : '';
+    // The 7- and 30-day chart needs the server's list; an older server sends none and the profile keeps the week dots and the note.
+    const week7 = full ? activityDays(full, today, 7) : null;
+    const month30 = full ? activityDays(full, today, 30) : null;
     const followsMe = relation === 'follows_you';
     const showPhoto = !!full && relation !== 'none';
 
@@ -310,12 +325,12 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
     body = (
       <View style={{ gap: theme.space.s5 }}>
         <View style={{ alignItems: 'center', gap: theme.space.s3 }}>
-          <PersonAvatar name={data.displayName} userId={data.id} size="xl" photoUrl={full?.avatarUrl} showPhoto={showPhoto} />
+          <PersonAvatar name={personInitialSource(data)} userId={data.id} size="xl" photoUrl={full?.avatarUrl} showPhoto={showPhoto} />
           <AppText variant="heH1" accessibilityRole="header" style={{ textAlign: 'center' }} testID="friend-name">
-            {data.displayName}
+            {name}
           </AppText>
           <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', gap: theme.space.s3 }}>
-            {data.handle ? (
+            {data.handle && hasPersonName(data) ? (
               <AppText variant="heSmall" color="textSecondary" testID="friend-handle">
                 {ltr(`@${data.handle}`)}
               </AppText>
@@ -378,9 +393,13 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
               </AppText>
             </Card>
 
-            <AppText variant="heCaption" color="textTertiary" testID="friend-activity-note">
-              {copy.profile.activityNote}
-            </AppText>
+            {week7 && month30 ? (
+              <ActivityChart week={week7} month={month30} />
+            ) : (
+              <AppText variant="heCaption" color="textTertiary" testID="friend-activity-note">
+                {copy.profile.activityNote}
+              </AppText>
+            )}
           </>
         ) : (
           <Card variant="soft" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s4 }} testID="friend-locked">

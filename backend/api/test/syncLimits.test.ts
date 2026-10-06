@@ -62,32 +62,195 @@ describe("per-event size", () => {
   });
 });
 
-describe("per-user storage caps: 10,000 events and 4 MB", () => {
+describe("per-user storage caps: 100,000 events and 40 MB (a lifetime, not a year)", () => {
   const seed = (userId: string, set: string, value: number) =>
     env.DB.prepare(`INSERT INTO user_stats (user_id, ${set}, updated_at) VALUES (?, ?, '2026-10-14T09:00:00.000Z')`).bind(userId, value).run();
 
-  it("stops at 10,000 stored events, counting the batch itself", async () => {
+  it("stops at 100,000 stored events, counting the batch itself", async () => {
     const c = client();
     const a = await c.signIn();
-    await seed(a.user.id, "event_count", 9_999);
+    await seed(a.user.id, "event_count", 99_999);
     const [first, second] = [sessionEvent({ localDay: "2026-10-12" }), sessionEvent({ localDay: "2026-10-13" })];
     const res = await c.syncOk(a.bearer, { push: [first, second] });
     expect(res.accepted).toEqual([first.id]);
     expect(res.rejected).toEqual([{ id: second.id, reason: "quota_exceeded" }]);
   });
 
-  it("stops at 4 MB of stored payload", async () => {
+  it("stops at 40 MB of stored payload", async () => {
     const c = client();
     const a = await c.signIn();
-    await seed(a.user.id, "event_bytes", 4 * 1024 * 1024 - 10);
+    await seed(a.user.id, "event_bytes", 40 * 1024 * 1024 - 10);
     const e = sessionEvent();
     expect((await c.syncOk(a.bearer, { push: [e] })).rejected).toEqual([{ id: e.id, reason: "quota_exceeded" }]);
     // One byte of room is not enough either, but an exactly fitting event is stored.
     const b = await c.signIn();
     const probe = sessionEvent();
-    await seed(b.user.id, "event_bytes", 4 * 1024 * 1024 - JSON.stringify(probe).length);
+    await seed(b.user.id, "event_bytes", 40 * 1024 * 1024 - JSON.stringify(probe).length);
     expect((await c.syncOk(b.bearer, { push: [probe] })).accepted).toEqual([probe.id]);
   });
+
+  it("is far above what a year of daily use stores: the old 10,000 events and 4 MB no longer reject", async () => {
+    const c = client();
+    const a = await c.signIn();
+    await seed(a.user.id, "event_bytes", 4 * 1024 * 1024 + 1);
+    await env.DB.prepare("UPDATE user_stats SET event_count = 10_000 WHERE user_id = ?").bind(a.user.id).run();
+    const e = sessionEvent();
+    expect((await c.syncOk(a.bearer, { push: [e] })).accepted).toEqual([e.id]);
+  });
+});
+
+/**
+ * A session of about `bytes` stored bytes (within one review, about 130 bytes), on `localDay`. The reviews are all alike, so
+ * two sessions of the same target size are exactly the same size, whatever their day.
+ */
+const sessionOfAbout = (bytes: number, localDay: string) => {
+  const review = { itemId: "c.item12", grade: "good" as const, at: isoOf(localDay), latencyMs: 912, kind: "typed-translate", skill: "production" as const };
+  const withReviews = (n: number) => sessionEvent({ localDay, xp: 1, reviews: Array.from({ length: n }, () => review) });
+  let n = reviewsFor.get(bytes) ?? 1;
+  if (!reviewsFor.has(bytes)) {
+    while (JSON.stringify(withReviews(n)).length < bytes - 65 && n < 300) n += 1;
+    reviewsFor.set(bytes, n);
+  }
+  return withReviews(n);
+};
+const reviewsFor = new Map<number, number>();
+const bytesOf = (e: object) => new TextEncoder().encode(JSON.stringify(e)).length;
+
+describe("daily byte budget: 1 MB of new payload per user per UTC day", () => {
+  /** n sessions of about `bytes` each, at most 40 to a local day (the per-day cap), oldest day first. */
+  const many = (n: number, bytes: number, from = "2026-07-01") =>
+    Array.from({ length: n }, (_, i) => sessionOfAbout(bytes, dayPlus(from, Math.floor(i / MAX_SESSIONS_PER_DAY))));
+
+  it("defers what goes over 1 MB (neither accepted nor rejected, not stored), counts the requests of the day together, and takes it the next UTC day", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const all = many(200, 8 * 1024); // 8 KB each: about 1.6 MB, so the byte budget binds long before the 300 events
+    const each = bytesOf(all[0]!);
+    expect(each).toBeGreaterThan(8 * 1024 - 100);
+    expect(each).toBeLessThan(8 * 1024 + 100);
+    const fit = Math.floor((1024 * 1024) / each); // about 127
+
+    const r1 = await c.syncOk(a.bearer, { push: all.slice(0, 100) }); // 800 KB
+    expect(r1.accepted).toHaveLength(100);
+    const r2 = await c.syncOk(a.bearer, { push: all.slice(100) });
+    expect(r2.accepted).toEqual(ids(all.slice(100, fit)));
+    expect(r2.rejected).toEqual([]); // the device keeps the rest and sends it again
+    expect(await countRows("events", a.user.id)).toBe(fit);
+    const day = await stats(a.user.id);
+    expect(day!["ins_day"]).toBe("2026-10-14");
+    expect(day!["ins_bytes"]).toBeLessThanOrEqual(1024 * 1024);
+    expect(day!["ins_bytes"] + each).toBeGreaterThan(1024 * 1024); // the next one really did not fit
+    expect(day!["ins_count"]).toBe(fit);
+    expect(day!["event_bytes"]).toBe(day!["ins_bytes"]);
+    expect(r2.stats.totalXp).toBe(fit); // the deferred ones are not in the stats either
+
+    // Re-sending: what is stored is accepted again (a duplicate costs nothing), the rest stays deferred.
+    const r3 = await c.syncOk(a.bearer, { push: all.slice(100) });
+    expect(r3.accepted).toEqual(ids(all.slice(100, fit)));
+    expect(r3.rejected).toEqual([]);
+    expect(await countRows("events", a.user.id)).toBe(fit);
+
+    tomorrow();
+    const next = await c.signInAgain(a);
+    const r4 = await c.syncOk(next.bearer, { deviceId: "dev-2", push: all.slice(fit) });
+    expect(r4.accepted).toEqual(ids(all.slice(fit)));
+    expect(r4.rejected).toEqual([]);
+    expect(await countRows("events", a.user.id)).toBe(200);
+    const after = await stats(a.user.id);
+    expect(after!["ins_day"]).toBe("2026-10-15");
+    expect(after!["ins_count"]).toBe(200 - fit);
+    expect(after!["ins_bytes"]).toBe(after!["event_bytes"] - day!["event_bytes"]); // the day rolled over: only today's bytes
+  });
+
+  it("is per event: a big event over the budget waits, a smaller one after it in the same push is stored", async () => {
+    const c = client();
+    const a = await c.signIn();
+    await env.DB.prepare("INSERT INTO user_stats (user_id, ins_day, ins_count, ins_bytes, updated_at) VALUES (?, '2026-10-14', 5, ?, '2026-10-14T09:00:00.000Z')")
+      .bind(a.user.id, 1024 * 1024 - 5_000)
+      .run();
+    const big = sessionOfAbout(8_000, "2026-10-12");
+    const small = sessionOfAbout(1_000, "2026-10-13");
+    const res = await c.syncOk(a.bearer, { push: [big, small] });
+    expect(res.accepted).toEqual([small.id]);
+    expect(res.rejected).toEqual([]);
+    expect(await stats(a.user.id)).toMatchObject({ ins_count: 6 });
+  });
+
+  it("does not hold back a duplicate, prefs or another account", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const b = await c.signIn();
+    const e = sessionEvent({ localDay: "2026-10-12" });
+    await c.syncOk(a.bearer, { push: [e] });
+    await env.DB.prepare("UPDATE user_stats SET ins_bytes = 1048576 WHERE user_id = ?").bind(a.user.id).run();
+    const fresh = sessionEvent({ localDay: "2026-10-13" });
+    const res = await c.syncOk(a.bearer, { push: [e, fresh] });
+    expect(res.accepted).toEqual([e.id]); // the copy the server holds is accepted again, the new one waits
+    expect(res.rejected).toEqual([]);
+    // Nothing is stored for a user at the budget, whatever its type (every event counts its bytes) ...
+    expect((await c.syncOk(a.bearer, { push: [prefsEvent()] })).accepted).toEqual([]);
+    // ... and another account has a budget of its own.
+    const theirs = sessionEvent({ localDay: "2026-10-12" });
+    expect((await c.syncOk(b.bearer, { push: [theirs] })).accepted).toEqual([theirs.id]);
+  });
+
+  it("adds up the bytes of two devices syncing at the same moment (incremented in SQL)", async () => {
+    const c = client();
+    const phone = await c.signIn();
+    const web = await c.signInAgain(phone);
+    const first = sessionEvent({ localDay: "2026-10-01" });
+    await c.syncOk(phone.bearer, { push: [first] }); // the stats row exists
+    const [p, w1, w2] = [sessionEvent({ localDay: "2026-10-02" }), sessionEvent({ localDay: "2026-10-03" }), sessionEvent({ localDay: "2026-10-04" })];
+    await Promise.all([c.syncOk(phone.bearer, { deviceId: "phone", push: [p] }), c.syncOk(web.bearer, { deviceId: "web", push: [w1, w2] })]);
+    const row = await stats(phone.user.id);
+    expect(row!["ins_bytes"]).toBe(bytesOf(first) + bytesOf(p) + bytesOf(w1) + bytesOf(w2));
+    expect(row!["event_bytes"]).toBe(row!["ins_bytes"]);
+  });
+
+  it("restarts the byte count in SQL when the stored day is not today", async () => {
+    const c = client();
+    const a = await c.signIn();
+    await env.DB.prepare("INSERT INTO user_stats (user_id, ins_day, ins_count, ins_bytes, updated_at) VALUES (?, '2026-10-13', 10, 1048576, '2026-10-13T09:00:00.000Z')").bind(a.user.id).run();
+    const e = sessionEvent();
+    expect((await c.syncOk(a.bearer, { push: [e] })).accepted).toEqual([e.id]);
+    expect(await stats(a.user.id)).toMatchObject({ ins_day: "2026-10-14", ins_count: 1, ins_bytes: bytesOf(e) });
+  });
+
+  it("takes a heavy but legitimate history in full: 3,000 sessions of 4 KB (12 MB) pushed over several days, none rejected", async () => {
+    const c = client();
+    let a = await c.signIn();
+    const history = many(3000, 4 * 1024, "2026-06-01"); // 75 local days of 40 sessions: June 1 to August 14
+    expect(bytesOf(history[0]!)).toBeGreaterThan(4 * 1024 - 100);
+    const unsynced = new Set(history.map((e) => e.id));
+    const rejected: unknown[] = [];
+
+    let days = 0;
+    while (unsynced.size > 0) {
+      expect(days).toBeLessThan(30); // 12 MB at 1 MB a day is 12 or 13 days; it must not take more
+      // The app's loop: the first 200 unsynced events per request, until a response takes fewer than it was sent.
+      for (;;) {
+        const batch = history.filter((e) => unsynced.has(e.id)).slice(0, 200);
+        if (batch.length === 0) break;
+        const res = await c.syncOk(a.bearer, { push: batch });
+        rejected.push(...res.rejected);
+        for (const id of res.accepted) unsynced.delete(id);
+        if (res.accepted.length < batch.length) break; // deferred by today's budget: the rest waits for tomorrow
+      }
+      const today = await stats(a.user.id);
+      expect(today!["ins_bytes"]).toBeLessThanOrEqual(1024 * 1024);
+      days += 1;
+      clock.ms += DAY_MS;
+      a = await c.signInAgain(a);
+    }
+    expect(rejected).toEqual([]);
+    expect(days).toBeGreaterThanOrEqual(11); // the byte budget really was what paced it
+    expect(days).toBeLessThanOrEqual(14);
+    expect(await countRows("events", a.user.id)).toBe(3000);
+    const final = await stats(a.user.id);
+    expect(final!["event_count"]).toBe(3000);
+    expect(final!["event_bytes"]).toBeLessThan(40 * 1024 * 1024);
+    expect(final!["event_bytes"]).toBeGreaterThan(11 * 1024 * 1024);
+  }, 120_000);
 });
 
 describe("baseline events: at most 3 per user, ever", () => {

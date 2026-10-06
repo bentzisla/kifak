@@ -14,6 +14,7 @@ import { accountConfigured, readAccountConfig } from './config';
 import { signOutOfGoogle } from './google';
 import { consumeAuthHandoff } from './handoff';
 import { kv } from './kv';
+import { createPendingInvite } from './pendingInvite';
 import { createAccount } from './store';
 import { createSyncTransport } from './syncTransport';
 
@@ -25,6 +26,9 @@ const rawPolicyUrl = (Constants.expoConfig?.extra as Record<string, unknown> | u
 export const privacyPolicyUrl = typeof rawPolicyUrl === 'string' && /^https:\/\//i.test(rawPolicyUrl.trim()) ? rawPolicyUrl.trim() : '';
 
 export const authStorage = createAuthStorage(kv);
+
+/** An invite link opened before the learner could use it (not onboarded, or signed out), kept on this device until they are signed in. */
+export const pendingInvite = createPendingInvite(kv);
 
 const sessionStore = (): Storage | undefined => {
   try {

@@ -1,7 +1,7 @@
-import { addLocalDays, deriveStreak, toLocalDay, weekdaySun0 } from "@app/core";
+import { addLocalDays, dayDiff, deriveStreak, toLocalDay, weekdaySun0 } from "@app/core";
 import type { UserStats } from "@app/sync-protocol";
 import type { userStats } from "../db/schema";
-import { SERVER_TIME_ZONE } from "./limits";
+import { ACTIVITY_DAYS, SERVER_TIME_ZONE } from "./limits";
 
 type StatsRow = typeof userStats.$inferSelect;
 
@@ -21,7 +21,30 @@ export type DerivedStats = {
   streakLongest: number;
   /** Bit i (0 = Sunday) set = a session on day i of the week that starts on `weekStart`. */
   weekDaysMask: number;
+  /** Bit i (0 = `lastActiveDay`) set = a session on the day i days before `lastActiveDay`, for i below ACTIVITY_DAYS. */
+  activityMask: number;
 };
+
+/**
+ * The activity mask of a learner: bit i is a session on the day i days before `lastActiveDay` (bit 0 is `lastActiveDay`
+ * itself). `activeDays` is the learner's distinct active days in any order; days older than ACTIVITY_DAYS are ignored.
+ * Always recomputed from the log, never incremented, so a session that arrives late (an offline device) sets its own bit.
+ */
+export function activityMaskOf(activeDays: readonly string[], lastActiveDay: string | null): number {
+  if (lastActiveDay === null) return 0;
+  return activeDays.reduce((mask, day) => {
+    const back = dayDiff(day, lastActiveDay);
+    return back >= 0 && back < ACTIVITY_DAYS ? mask | (1 << back) : mask;
+  }, 0);
+}
+
+/** The active days an activity mask stands for, oldest first (what the friend summary sends as `activity30`). */
+export function activityDaysOf(mask: number, lastActiveDay: string | null): string[] {
+  if (lastActiveDay === null) return [];
+  const days: string[] = [];
+  for (let back = ACTIVITY_DAYS - 1; back >= 0; back--) if (mask & (1 << back)) days.push(addLocalDays(lastActiveDay, -back));
+  return days;
+}
 
 /**
  * Streak, last active day and this-week XP from a learner's session days.
@@ -37,6 +60,8 @@ export type DerivedStats = {
  * `weekDaysMask` marks the days of that same week that have sessions. It comes from `recentXp`, which already holds
  * every active day from the week's Sunday to `lastActiveDay`, so it costs no extra read, it starts over by itself when
  * a session opens a new week (the week is the one of the newest day), and a session from an earlier week sets no bit.
+ * `activityMask` is the same idea over the 30 days that end on `lastActiveDay`, from `activeDays` (which holds up to
+ * 400 days, so it always covers them), likewise at no extra read.
  */
 export function deriveStats(activeDays: readonly string[], recentXp: readonly DayXp[], storedLongest: number, now: Date): DerivedStats {
   const lastActiveDay = activeDays[0] ?? null;
@@ -49,6 +74,7 @@ export function deriveStats(activeDays: readonly string[], recentXp: readonly Da
     streakCurrent: streak.current,
     streakLongest: streak.longest,
     weekDaysMask: recentXp.reduce((mask, d) => (d.day >= weekStart ? mask | (1 << weekdaySun0(d.day)) : mask), 0),
+    activityMask: activityMaskOf(activeDays, lastActiveDay),
   };
 }
 

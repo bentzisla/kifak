@@ -14,7 +14,7 @@
 להציע לשמור את ההתקדמות בחשבון Google (פעם אחת אחרי השיעור הראשון, ובכל רגע מהפרופיל), ולהציג ולנהל את החשבון: סנכרון, פרטיות, התנתקות ומחיקה. המשתמש לא נדרש להתחבר כדי ללמוד, והמסך לא מעכב אותו.
 
 ## 2. Entry / Exit
-- **Routes (Expo Router):** `/account` ו-`/account/delete` (Stack מעל הטאבים; בלי header מובנה: שורת "חזרה" כמו ב-`WordsScreen`).
+- **Routes (Expo Router):** `/account` ו-`/account/remove` (Stack מעל הטאבים; בלי header מובנה: שורת "חזרה" כמו ב-`WordsScreen`). המסך נקרא `remove` ולא `delete` כי ה-Worker עונה בעצמו ב-`/account/delete` בדף הציבורי של מחיקת חשבון (הקישור של Google Play), ולכן מסך באפליקציה בשם הזה לא היה נטען ברענון באתר (סקירת האבטחה, F17).
 - **פרמטרים של `/account`:** `from=first-lesson | profile | friends | invite` (קובע כותרת ויציאה), `returnTo` (נתיב פנימי מתוך רשימה סגורה: `/add/<code>`, `/friends/add`, `/(tabs)/friends`; כל ערך אחר מתעלמים ממנו), `section=privacy` (גלילה לכרטיס הפרטיות).
 - **כניסה:**
 
@@ -140,7 +140,7 @@
 - **משתמשים חסומים** (`Modal` מסוג `bottomSheet`): כותרת, רשימת שורות (`PersonAvatar sm` ראשי תיבות, שם, handle, `Button secondary sm` "ביטול חסימה"), מצב ריק "לא חסמתם אף אחד".
 - **`HandleSheet`:** מוגדר ב-[add-friend.md](add-friend.md) §3.4 ונפתח גם משורת "שם משתמש" כאן.
 
-### 3.7 `/account/delete`
+### 3.7 `/account/remove`
 שלב 1: מסך מלא (שורת "חזרה", ללא הכפתור האדום).
 ```
 ┌──────────────────────────────────────────┐
@@ -343,7 +343,7 @@
 
 - **מקומי:**
   - טוקנים: `expo-secure-store` (מפתחות `auth.access`, `auth.refresh`); web: `localStorage` מרחב `arabic.auth`.
-  - `account_prefs` (נסנכרן): שם, מגדר פנייה, יעד יומי וכו' (ADR 0007 §3); `device_prefs` (לא מסונכרן): `savePromptSeen`, `pendingInviteCode`.
+  - `account_prefs` (נסנכרן): שם, מגדר פנייה, יעד יומי וכו' (ADR 0007 §3); `device_prefs` (לא מסונכרן): `savePromptSeen`. קישור הזמנה שהגיע לפני שאפשר היה להשתמש בו (`invite.pending`, קוד וזמן) נשמר ב-kv של החשבון ולא באחסון ההתקדמות ([add-friend.md](add-friend.md) §2); אחרי ההתחברות במסך הזה הוא נפתח פעם אחת, אם אין להתחברות יעד משלה (`returnTo`) וה-onboarding הסתיים.
   - קבצי מסד: `arabic.<userId>.db` ו-`arabic.guest.db`; התנתקות עם "להשאיר" ממשיכה עם ההתקדמות כאורח; "להסיר" מוחקת את קובץ החשבון ומתחילה מצב אורח חדש (onboarding שוב). המכניקה בפועל של A-10.
   - `AccountRepo` (proposed): `getSession()`, `setSession()`, `clearSession()`, `unsyncedCount()`, `removeAccountData(userId)`.
 - **כללי נתונים:** בלי אירועי analytics (ADR 0001 §7). בלי נתונים אישיים בלוגים (ADR 0007 §7). שם התצוגה נשלח ב-`PATCH /v1/me` כש-`NameField` נשמר; אם ריק נשלח `{לומד|לומדת}` לפי מגדר הפנייה.
