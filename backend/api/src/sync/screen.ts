@@ -1,7 +1,7 @@
 import { dayDiff } from "@app/core";
 import { SyncEvent } from "@app/sync-protocol";
 import { utf8Length } from "../lib/crypto";
-import { EARLIEST_EVENT_MS, MAX_FUTURE_SKEW_MS, MAX_LOCAL_DAY_DRIFT_DAYS } from "./limits";
+import { EARLIEST_EVENT_MS, MAX_EVENT_PAYLOAD_BYTES, MAX_FUTURE_SKEW_MS, MAX_LOCAL_DAY_DRIFT_DAYS } from "./limits";
 
 export type Rejection = { id: string; reason: string };
 
@@ -29,7 +29,7 @@ const reasonFor = (path: PropertyKey[]): string =>
   `invalid_event${path.length ? `: ${path.map(String).join(".")}` : ""}`.slice(0, 120);
 
 /**
- * Per-event checks that need no database: the event schema, then the clock rules. Invalid events are rejected
+ * Per-event checks that need no database: the event schema, then the clock rules, then the size of the stored form. Invalid events are rejected
  * one by one, never failing the batch. A repeated id inside one push keeps its first copy. The user is not
  * involved here at all: nothing in an event can name another account.
  */
@@ -71,12 +71,19 @@ export function screenPush(raw: readonly unknown[], nowMs: number): { candidates
       }
     }
 
+    // The size of what would be stored, after the schema stripped unknown keys: a valid event can still be huge
+    // (300 reviews with 100-character ids), and every stored byte counts against the user's and the database's quota.
     const payload = JSON.stringify(e);
+    const bytes = utf8Length(payload);
+    if (bytes > MAX_EVENT_PAYLOAD_BYTES[e.type]) {
+      reason("event_too_large");
+      continue;
+    }
     candidates.push({
       id: e.id,
       type: e.type,
       payload,
-      bytes: utf8Length(payload),
+      bytes,
       createdAt: e.createdAt,
       localDay: e.type === "session" ? e.localDay : null,
       xp: e.type === "session" ? e.xp : null,

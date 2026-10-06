@@ -20,12 +20,42 @@ export const EARLIEST_EVENT_MS = Date.parse("2025-01-01T00:00:00.000Z");
 export const MAX_LOCAL_DAY_DRIFT_DAYS = 2;
 
 /**
- * Per-user storage quota. `events` is the only table that grows without a natural bound and D1's free storage is
- * shared by every user, so one account must not be able to fill it. Honest use is a few KB per session: these are
- * years of heavy use, not a limit anyone should meet.
+ * Per-user storage quota. `events` is the only table that grows without a natural bound, and a Workers Free D1
+ * database holds 500 MB in all (auth and friends tables included), so one account must not be able to take it.
+ * A finished session is about 2 KB with 15 reviews and 4 KB with 30 (measured), so 4 MB is roughly 1,000 to 2,000 sessions: a year or more of daily use, not years (see the README).
  */
-export const MAX_EVENTS_PER_USER = 50_000;
-export const MAX_EVENT_BYTES_PER_USER = 64 * 1024 * 1024;
+export const MAX_EVENTS_PER_USER = 10_000;
+export const MAX_EVENT_BYTES_PER_USER = 4 * 1024 * 1024;
+
+/**
+ * Largest event, in UTF-8 bytes of the stored (re-serialised) JSON, by type. A session with the most reviews the
+ * schema allows and ordinary item ids is about 40 KB; a prefs event is a few hundred bytes (the schema allows no free
+ * text beyond a 40-character name); a baseline holds one card per learned item (about 230 bytes each, so 512 KB holds about 2,300 cards).
+ */
+export const MAX_EVENT_PAYLOAD_BYTES = { session: 64 * 1024, prefs: 2 * 1024, baseline: 512 * 1024 } as const;
+
+/** A baseline is written once, when an install that predates sync migrates; a few (a reinstall, a second device) are normal. */
+export const MAX_BASELINES_PER_USER = 3;
+
+/** Prefs events a user may add per UTC day (a settings change is one event; the newest value wins anyway). */
+export const MAX_PREFS_PER_USER_PER_DAY = 100;
+
+/**
+ * New events (all types) one user may add per UTC day. The sessions cap (40 per local day) already bounds honest use;
+ * this bounds an account that spreads events over many back-dated days. Events over it are DEFERRED, not rejected:
+ * the Worker answers neither "accepted" nor "rejected" for them, so the app keeps them unsynced and sends them again.
+ */
+export const MAX_NEW_EVENTS_PER_USER_PER_DAY = 300;
+
+/** Sync requests per user per minute (in memory, per isolate, like the other limits). */
+export const SYNC_REQUESTS_PER_MINUTE = 10;
+
+/**
+ * No new event is stored while the database is above this size (Workers Free allows 500 MB per D1 database): auth and
+ * friends writes must keep working. The size comes free with every D1 batch (`meta.size_after`, see db/client.ts).
+ * Events are deferred like those over the daily budget, so nothing is lost on the device.
+ */
+export const MAX_DB_BYTES_FOR_EVENTS = 400 * 1024 * 1024;
 
 /**
  * Soft cap on the payload bytes of one pull page (the page is also capped at MAX_PULL_EVENTS events). The page

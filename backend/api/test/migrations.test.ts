@@ -16,7 +16,7 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device migrations", () => {
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits migrations", () => {
   it("creates the nine tables", async () => {
     expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "reports", "user_stats", "users"]);
   });
@@ -34,7 +34,7 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device migrations", 
     expect(await columns("user_stats")).toEqual([
       "user_id", "total_xp", "week_xp", "week_start", "streak_current", "streak_longest",
       "last_active_day", "current_step_id", "learned_items", "strengthened_week", "updated_at", "event_count", "event_bytes",
-      "week_days_mask", "completed_lessons",
+      "week_days_mask", "completed_lessons", "ins_day", "ins_count", "ins_prefs", "baseline_count",
     ]);
     expect(await columns("follows")).toEqual(["follower_id", "followee_id", "status", "created_at"]);
     expect(await columns("blocks")).toEqual(["blocker_id", "blocked_id", "created_at"]);

@@ -2,13 +2,21 @@ import { MAX_PULL_EVENTS, SYNC_SCHEMA_VERSION, SyncRequestEnvelope } from "@app/
 import { and, asc, eq, gt, isNull, ne, or, sql, type AnyColumn } from "drizzle-orm";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { db } from "../db/client";
+import { db, lastSeenDbSize } from "../db/client";
 import { events, userStats } from "../db/schema";
 import type { AppDeps } from "../deps";
 import type { AppEnv } from "../env";
+import { overBudget } from "../friends/http";
 import { apiError } from "../http";
 import { readJson } from "../lib/body";
-import { MAX_SYNC_BODY_BYTES, PULL_PAGE_BYTE_BUDGET, STREAK_LOOKBACK_DAYS } from "../sync/limits";
+import type { RateLimiter } from "../lib/rateLimit";
+import {
+  MAX_DB_BYTES_FOR_EVENTS,
+  MAX_SYNC_BODY_BYTES,
+  PULL_PAGE_BYTE_BUDGET,
+  STREAK_LOOKBACK_DAYS,
+  SYNC_REQUESTS_PER_MINUTE,
+} from "../sync/limits";
 import { readActivity } from "../sync/activity";
 import { planInserts } from "../sync/plan";
 import { screenPush } from "../sync/screen";
@@ -31,7 +39,7 @@ const notInJson = (column: AnyColumn, values: readonly string[]) =>
 const INSERT_ROWS_PER_STATEMENT = 12;
 
 /** POST /v1/sync (ADR 0007 §3): push events, pull what this device has not seen, and get the learner's stats. */
-export function syncRoutes(deps: AppDeps) {
+export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
   const r = new Hono<AppEnv>();
 
   r.post("/", async (c) => {
@@ -39,6 +47,10 @@ export function syncRoutes(deps: AppDeps) {
     const nowIso = now.toISOString();
     // The one source of the account: the verified access token. Nothing below reads a user id from the request.
     const userId = c.get("userId");
+    // On top of the gate's per-minute budget, and before the body is read: a sync is the one request that can write
+    // many rows. The app syncs on app open, after a session and when the network returns, so it retries on its own.
+    const limited = overBudget(c, limiter, `sync:${userId}`, SYNC_REQUESTS_PER_MINUTE, 60_000, now.getTime());
+    if (limited) return limited;
 
     const json = await readJson(c, MAX_SYNC_BODY_BYTES);
     // Checked before the rest of the shape so that a newer client, whose body may no longer parse, still gets "upgrade".
@@ -85,12 +97,25 @@ export function syncRoutes(deps: AppDeps) {
     ]);
     const stored = statsRows[0];
 
+    // The batch above told D1's size (see db/client.ts); no extra query. Over the guard nothing new is stored.
+    const dbSize = lastSeenDbSize();
+    const today = nowIso.slice(0, 10);
+
     const plan = planInserts({
       candidates,
       ownIds: new Set(existing.filter((e) => e.userId === userId).map((e) => e.id)),
       foreignIds: new Set(existing.filter((e) => e.userId !== userId).map((e) => e.id)),
       sessionsPerDay: new Map(dayCounts.flatMap((row) => (row.day === null ? [] : [[row.day, Number(row.n)] as const]))),
-      stored: { eventCount: stored?.eventCount ?? 0, eventBytes: stored?.eventBytes ?? 0 },
+      stored: {
+        eventCount: stored?.eventCount ?? 0,
+        eventBytes: stored?.eventBytes ?? 0,
+        baselineCount: stored?.baselineCount ?? 0,
+        insDay: stored?.insDay ?? null,
+        insCount: stored?.insCount ?? 0,
+        insPrefs: stored?.insPrefs ?? 0,
+      },
+      today,
+      databaseFull: dbSize !== undefined && dbSize > MAX_DB_BYTES_FOR_EVENTS,
     });
     const acceptedIds = new Set(plan.duplicates);
     const allRejected = [...rejected, ...plan.rejected];
@@ -140,6 +165,8 @@ export function syncRoutes(deps: AppDeps) {
     const inserted = plan.toInsert.filter((e) => insertedIds.has(e.id));
     const newXp = inserted.reduce((sum, e) => sum + (e.xp ?? 0), 0);
     const newBytes = inserted.reduce((sum, e) => sum + e.bytes, 0);
+    const newPrefs = inserted.filter((e) => e.type === "prefs").length;
+    const newBaselines = inserted.filter((e) => e.type === "baseline").length;
 
     // D1 call 3 (only when a session was inserted): the learner's active days and this week's XP, from the log.
     let derived: DerivedStats | undefined;
@@ -150,7 +177,9 @@ export function syncRoutes(deps: AppDeps) {
 
     // D1 call 4 (only when something changed): the stats upsert. Counters are incremented IN SQL (`x = x + ?`) so
     // two devices syncing at once cannot overwrite each other's increments; streak and week are recomputed from
-    // the event log (a stale write by a racing request is corrected by the next push).
+    // the event log (a stale write by a racing request is corrected by the next push). The quota counters (stored
+    // events and bytes, today's new events, baselines) ride on this one write, so a push still writes one stats row.
+    // The daily ones restart in SQL when `ins_day` is not today: SET expressions see the old row, whatever the order.
     const client = req.clientStats;
     const clientChanged =
       client !== undefined &&
@@ -179,6 +208,10 @@ export function syncRoutes(deps: AppDeps) {
           weekDaysMask: derived?.weekDaysMask ?? 0,
           eventCount: inserted.length,
           eventBytes: newBytes,
+          insDay: inserted.length > 0 ? today : null,
+          insCount: inserted.length,
+          insPrefs: newPrefs,
+          baselineCount: newBaselines,
           updatedAt: nowIso,
         })
         .onConflictDoUpdate({
@@ -189,6 +222,10 @@ export function syncRoutes(deps: AppDeps) {
               totalXp: sql`${userStats.totalXp} + ${newXp}`,
               eventCount: sql`${userStats.eventCount} + ${inserted.length}`,
               eventBytes: sql`${userStats.eventBytes} + ${newBytes}`,
+              insDay: today,
+              insCount: sql`CASE WHEN ${userStats.insDay} = ${today} THEN ${userStats.insCount} + ${inserted.length} ELSE ${inserted.length} END`,
+              insPrefs: sql`CASE WHEN ${userStats.insDay} = ${today} THEN ${userStats.insPrefs} + ${newPrefs} ELSE ${newPrefs} END`,
+              baselineCount: sql`${userStats.baselineCount} + ${newBaselines}`,
             }),
             ...(derived && {
               weekXp: derived.weekXp,

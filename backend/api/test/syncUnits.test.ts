@@ -4,7 +4,14 @@ import { describe, expect, it } from "vitest";
 import { db } from "../src/db/client";
 import { uuidv7 } from "../src/lib/uuid";
 import { readActivity } from "../src/sync/activity";
-import { MAX_EVENT_BYTES_PER_USER, MAX_EVENTS_PER_USER } from "../src/sync/limits";
+import {
+  MAX_BASELINES_PER_USER,
+  MAX_EVENT_BYTES_PER_USER,
+  MAX_EVENT_PAYLOAD_BYTES,
+  MAX_EVENTS_PER_USER,
+  MAX_NEW_EVENTS_PER_USER_PER_DAY,
+  MAX_PREFS_PER_USER_PER_DAY,
+} from "../src/sync/limits";
 import { planInserts } from "../src/sync/plan";
 import { screenPush, type Candidate } from "../src/sync/screen";
 import { currentWeekStart, deriveStats, weekStartOf } from "../src/sync/stats";
@@ -34,6 +41,66 @@ describe("screenPush", () => {
   });
 });
 
+describe("screenPush: event size", () => {
+  const long = "w." + "x".repeat(98); // an item id at the schema's limit (100 characters)
+  const review = (itemId: string) => ({ itemId, grade: "good" as const, at: isoOf("2026-10-14"), latencyMs: 900, kind: "k".repeat(40), skill: "recognition" as const });
+  const bigSession = (n: number) => sessionEvent({ reviews: Array.from({ length: n }, () => review(long)) });
+
+  it("rejects a session whose stored form is over 64 KB with event_too_large, and keeps one under it", () => {
+    const big = bigSession(300);
+    expect(JSON.stringify(big).length).toBeGreaterThan(MAX_EVENT_PAYLOAD_BYTES.session);
+    const small = bigSession(100);
+    expect(JSON.stringify(small).length).toBeLessThan(MAX_EVENT_PAYLOAD_BYTES.session);
+    const { candidates, rejected } = screenPush([big, small], T0);
+    expect(rejected).toEqual([{ id: big.id, reason: "event_too_large" }]);
+    expect(candidates.map((c) => c.id)).toEqual([small.id]);
+  });
+
+  it("measures UTF-8 bytes, not characters", () => {
+    // Two-byte Hebrew letters: the string is under the cap by length and over it by bytes.
+    const hebrew = "w." + "ש".repeat(98);
+    const e = sessionEvent({ reviews: Array.from({ length: 250 }, () => review(hebrew)) });
+    const json = JSON.stringify(e);
+    expect(json.length).toBeLessThan(MAX_EVENT_PAYLOAD_BYTES.session);
+    expect(new TextEncoder().encode(json).length).toBeGreaterThan(MAX_EVENT_PAYLOAD_BYTES.session);
+    expect(screenPush([e], T0).rejected).toEqual([{ id: e.id, reason: "event_too_large" }]);
+  });
+
+  it("measures what would be stored: keys the schema strips do not count", () => {
+    const e = { ...sessionEvent(), junk: "x".repeat(MAX_EVENT_PAYLOAD_BYTES.session * 2) };
+    const { candidates, rejected } = screenPush([e], T0);
+    expect(rejected).toEqual([]);
+    expect(candidates).toHaveLength(1);
+  });
+
+  it("rejects a baseline over 512 KB and keeps one under it", () => {
+    const card = { due: "2026-10-20T10:00:00.000Z", stability: 3.123456789, difficulty: 5.123456789, elapsed_days: 2, scheduled_days: 3, learning_steps: 0, reps: 4, lapses: 0, state: 2, last_review: "2026-10-17T10:00:00.000Z" };
+    const baseline = (n: number) => ({
+      id: uuidv7(T0),
+      type: "baseline" as const,
+      createdAt: isoOf("2026-10-14"),
+      cards: Object.fromEntries(Array.from({ length: n }, (_, i) => [`w.item${i}`, card])),
+      completedSteps: [],
+      xpByDay: {},
+    });
+    const big = baseline(2500);
+    const ok = baseline(1500);
+    expect(JSON.stringify(big).length).toBeGreaterThan(MAX_EVENT_PAYLOAD_BYTES.baseline);
+    expect(JSON.stringify(ok).length).toBeLessThan(MAX_EVENT_PAYLOAD_BYTES.baseline);
+    const { candidates, rejected } = screenPush([big, ok], T0);
+    expect(rejected).toEqual([{ id: big.id, reason: "event_too_large" }]);
+    expect(candidates.map((c) => c.id)).toEqual([ok.id]);
+  });
+
+  it("allows a prefs event only 2 KB (no valid prefs event is near it, the cap is a backstop)", () => {
+    expect(MAX_EVENT_PAYLOAD_BYTES.prefs).toBe(2 * 1024);
+    const prefs = { id: uuidv7(T0), type: "prefs" as const, createdAt: isoOf("2026-10-14"), updatedAt: isoOf("2026-10-14"), values: { name: "ש".repeat(40), addressGender: "f" as const, dailyGoalMinutes: 10 as const } };
+    const { candidates, rejected } = screenPush([prefs], T0);
+    expect(rejected).toEqual([]);
+    expect(candidates[0]!.bytes).toBeLessThan(MAX_EVENT_PAYLOAD_BYTES.prefs);
+  });
+});
+
 describe("planInserts", () => {
   const cand = (over: Partial<Candidate> = {}): Candidate => ({
     id: Math.random().toString(36),
@@ -45,7 +112,15 @@ describe("planInserts", () => {
     xp: 1,
     ...over,
   });
-  const base = { ownIds: new Set<string>(), foreignIds: new Set<string>(), sessionsPerDay: new Map<string, number>(), stored: { eventCount: 0, eventBytes: 0 } };
+  const empty = { eventCount: 0, eventBytes: 0, baselineCount: 0, insDay: null, insCount: 0, insPrefs: 0 };
+  const base = {
+    ownIds: new Set<string>(),
+    foreignIds: new Set<string>(),
+    sessionsPerDay: new Map<string, number>(),
+    stored: empty,
+    today: "2026-10-14",
+    databaseFull: false,
+  };
 
   it("does not let a duplicate count against the day cap", () => {
     const dups = Array.from({ length: MAX_SESSIONS_PER_DAY }, () => cand());
@@ -72,17 +147,91 @@ describe("planInserts", () => {
   it("rejects ids that belong to another account, before anything else", () => {
     const stolen = cand();
     const plan = planInserts({ ...base, candidates: [stolen], foreignIds: new Set([stolen.id]) });
-    expect(plan).toEqual({ toInsert: [], duplicates: [], rejected: [{ id: stolen.id, reason: "id_conflict" }] });
+    expect(plan).toEqual({ toInsert: [], duplicates: [], rejected: [{ id: stolen.id, reason: "id_conflict" }], deferred: [] });
   });
 
   it("enforces the per-user event and byte quota, counting the batch itself", () => {
     const two = [cand(), cand()];
-    const byCount = planInserts({ ...base, candidates: two, stored: { eventCount: MAX_EVENTS_PER_USER - 1, eventBytes: 0 } });
+    const byCount = planInserts({ ...base, candidates: two, stored: { ...empty, eventCount: MAX_EVENTS_PER_USER - 1 } });
     expect(byCount.toInsert).toHaveLength(1);
     expect(byCount.rejected).toEqual([{ id: two[1]!.id, reason: "quota_exceeded" }]);
-    const byBytes = planInserts({ ...base, candidates: two, stored: { eventCount: 0, eventBytes: MAX_EVENT_BYTES_PER_USER - 150 } });
+    const byBytes = planInserts({ ...base, candidates: two, stored: { ...empty, eventBytes: MAX_EVENT_BYTES_PER_USER - 150 } });
     expect(byBytes.toInsert).toHaveLength(1);
     expect(byBytes.rejected[0]!.reason).toBe("quota_exceeded");
+  });
+
+  const kind = (type: Candidate["type"]) => cand({ type, localDay: null, xp: null });
+
+  it("stores at most 3 baselines per user, ever, counting the batch itself", () => {
+    const four = Array.from({ length: 4 }, () => kind("baseline"));
+    const fresh = planInserts({ ...base, candidates: four });
+    expect(fresh.toInsert).toHaveLength(MAX_BASELINES_PER_USER);
+    expect(fresh.rejected).toEqual([{ id: four[3]!.id, reason: "quota_exceeded" }]);
+    const later = planInserts({ ...base, candidates: [kind("baseline")], stored: { ...empty, baselineCount: MAX_BASELINES_PER_USER } });
+    expect(later.toInsert).toEqual([]);
+    expect(later.rejected[0]!.reason).toBe("quota_exceeded");
+    // A baseline already stored is a duplicate, not a new one: re-sending it keeps working at the cap.
+    const own = kind("baseline");
+    const again = planInserts({ ...base, candidates: [own], ownIds: new Set([own.id]), stored: { ...empty, baselineCount: MAX_BASELINES_PER_USER } });
+    expect(again.duplicates).toEqual([own.id]);
+  });
+
+  it("stores at most 100 prefs events per user per UTC day, and the count restarts on another day", () => {
+    const some = Array.from({ length: 3 }, () => kind("prefs"));
+    const today = planInserts({ ...base, candidates: some, stored: { ...empty, insDay: "2026-10-14", insCount: 98, insPrefs: MAX_PREFS_PER_USER_PER_DAY - 2 } });
+    expect(today.toInsert).toHaveLength(2);
+    expect(today.rejected).toEqual([{ id: some[2]!.id, reason: "quota_exceeded" }]);
+    const yesterday = planInserts({ ...base, candidates: some, stored: { ...empty, insDay: "2026-10-13", insCount: 100, insPrefs: MAX_PREFS_PER_USER_PER_DAY } });
+    expect(yesterday.toInsert).toHaveLength(3);
+    // Sessions are not prefs: they are not held back by the prefs cap.
+    const mixed = planInserts({ ...base, candidates: [cand()], stored: { ...empty, insDay: "2026-10-14", insCount: 100, insPrefs: MAX_PREFS_PER_USER_PER_DAY } });
+    expect(mixed.toInsert).toHaveLength(1);
+  });
+
+  it("defers (neither stores nor rejects) what is over today's budget, counting the batch itself", () => {
+    const five = Array.from({ length: 5 }, () => cand());
+    const plan = planInserts({ ...base, candidates: five, stored: { ...empty, insDay: "2026-10-14", insCount: MAX_NEW_EVENTS_PER_USER_PER_DAY - 2 } });
+    expect(plan.toInsert.map((c) => c.id)).toEqual(five.slice(0, 2).map((c) => c.id));
+    expect(plan.deferred).toEqual(five.slice(2).map((c) => c.id));
+    expect(plan.rejected).toEqual([]);
+    // Yesterday's count is today's zero.
+    const next = planInserts({ ...base, candidates: five, stored: { ...empty, insDay: "2026-10-13", insCount: MAX_NEW_EVENTS_PER_USER_PER_DAY } });
+    expect(next.toInsert).toHaveLength(5);
+    expect(next.deferred).toEqual([]);
+  });
+
+  it("does not count a duplicate against the budget, and a deferred session does not use up its local day", () => {
+    const stored = Array.from({ length: 3 }, () => cand());
+    const fresh = cand();
+    const full = { ...empty, insDay: "2026-10-14", insCount: MAX_NEW_EVENTS_PER_USER_PER_DAY };
+    const plan = planInserts({ ...base, candidates: [...stored, fresh], ownIds: new Set(stored.map((c) => c.id)), stored: full });
+    expect(plan.duplicates).toHaveLength(3);
+    expect(plan.deferred).toEqual([fresh.id]);
+    // 39 sessions stored that local day, 2 pushed with no budget left: both are deferred, not "too many".
+    const two = [cand(), cand()];
+    const over = planInserts({ ...base, candidates: two, sessionsPerDay: new Map([["2026-10-14", 39]]), stored: full });
+    expect(over.deferred).toHaveLength(2);
+    expect(over.rejected).toEqual([]);
+  });
+
+  it("defers every new event while the database is over its size guard, but still accepts duplicates", () => {
+    const stored = cand();
+    const fresh = [cand(), kind("prefs"), kind("baseline")];
+    const plan = planInserts({ ...base, candidates: [stored, ...fresh], ownIds: new Set([stored.id]), databaseFull: true });
+    expect(plan.duplicates).toEqual([stored.id]);
+    expect(plan.toInsert).toEqual([]);
+    expect(plan.deferred).toEqual(fresh.map((c) => c.id));
+    expect(plan.rejected).toEqual([]);
+  });
+
+  it("rejects for good (not defers) what no later day can fix, even with the budget used up", () => {
+    const full = { ...empty, insDay: "2026-10-14", insCount: MAX_NEW_EVENTS_PER_USER_PER_DAY, eventCount: MAX_EVENTS_PER_USER };
+    const plan = planInserts({ ...base, candidates: [cand()], stored: full, databaseFull: true });
+    expect(plan.rejected).toEqual([{ id: expect.any(String), reason: "quota_exceeded" }]);
+    expect(plan.deferred).toEqual([]);
+    const day = planInserts({ ...base, candidates: [cand()], sessionsPerDay: new Map([["2026-10-14", 40]]), stored: { ...empty, insDay: "2026-10-14", insCount: MAX_NEW_EVENTS_PER_USER_PER_DAY } });
+    expect(day.rejected[0]!.reason).toBe("too_many_sessions");
+    expect(day.deferred).toEqual([]);
   });
 });
 

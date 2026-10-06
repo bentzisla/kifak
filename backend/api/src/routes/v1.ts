@@ -37,7 +37,7 @@ export function createV1(deps: AppDeps) {
 
   v1.route("/auth", authRoutes(deps));
   v1.route("/me", meRoutes());
-  v1.route("/sync", syncRoutes(deps));
+  v1.route("/sync", syncRoutes(deps, limiter));
 
   // Friends (ADR 0007 §6). Authenticated like everything else; the caller's identity is only ever the token's.
   v1.route("/", friendsRoutes(deps)); // /follows, /following, /followers, /blocks

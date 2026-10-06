@@ -22,6 +22,13 @@ const storedStats = (userId: string) => env.DB.prepare("SELECT * FROM user_stats
 const storedEvent = (id: string) => env.DB.prepare("SELECT * FROM events WHERE id = ?").bind(id).first<Record<string, any>>();
 const dayPlus = (from: string, n: number) => new Date(Date.parse(`${from}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 
+/**
+ * A new UTC day for the daily quota counters (300 new events, 100 prefs). The tests that use it are about paging and
+ * echo and need a backlog no single real day could upload; the limits themselves are tested in syncLimits.test.ts.
+ */
+const newUtcDay = (userId: string) =>
+  env.DB.prepare("UPDATE user_stats SET ins_day = NULL, ins_count = 0, ins_prefs = 0 WHERE user_id = ?").bind(userId).run();
+
 describe("authentication and request shape", () => {
   it("requires a signed-in user", async () => {
     const c = client();
@@ -42,9 +49,11 @@ describe("authentication and request shape", () => {
     const c = client();
     const a = await c.signIn();
     const ok = { deviceId: "d", schemaVersion: 1, cursor: null, push: [] };
+    // The limit is 10 sync requests a minute per user, and this test sends 17: a minute passes between the groups.
     for (const body of [{}, { ...ok, deviceId: "" }, { ...ok, deviceId: undefined }, { ...ok, push: "x" }, { ...ok, schemaVersion: 0 }, { ...ok, schemaVersion: "1" }, { ...ok, cursor: 5 }, { ...ok, push: Array.from({ length: 201 }, () => 1) }]) {
       expect((await c.send("POST", "/v1/sync", body, a.bearer)).status, JSON.stringify(body).slice(0, 80)).toBe(400);
     }
+    clock.ms += 61_000;
     for (const cursor of ["abc", "-1", "1e3", "1.5", " 1", "9".repeat(16), ""]) {
       expect((await c.send("POST", "/v1/sync", { ...ok, cursor }, a.bearer)).status, `cursor ${cursor}`).toBe(400);
     }
@@ -221,6 +230,7 @@ describe("push and pull", () => {
     );
     expect(events).toHaveLength(600);
     for (let i = 0; i < 600; i += 200) {
+      await newUtcDay(phone.user.id);
       const res = await c.syncOk(phone.bearer, { deviceId: "phone", push: events.slice(i, i + 200) });
       expect(res.accepted).toHaveLength(200);
       expect(res.rejected).toEqual([]);
@@ -261,6 +271,19 @@ describe("push and pull", () => {
 
 /** `n` distinct prefs events: cheap to push in bulk (no per-day session cap, no stats work). */
 const manyPrefs = (n: number) => Array.from({ length: n }, () => prefsEvent());
+/**
+ * Uploads a backlog the way a device would over several days: at most 100 events a request (the prefs cap), each request
+ * on a fresh UTC day for the quota counters and a minute after the one before (sync is limited to 10 requests a minute).
+ */
+async function pushBacklog(c: ReturnType<typeof client>, bearer: string, userId: string, deviceId: string, backlog: PrefsEvent[]) {
+  for (let i = 0; i < backlog.length; i += 100) {
+    await newUtcDay(userId);
+    clock.ms += 61_000;
+    const chunk = backlog.slice(i, i + 100);
+    const res = await c.syncOk(bearer, { deviceId, push: chunk });
+    expect(res.accepted).toHaveLength(chunk.length);
+  }
+}
 const headSeq = async (userId: string) =>
   (await env.DB.prepare("SELECT MAX(seq) AS m FROM events WHERE user_id = ?").bind(userId).first<{ m: number }>())!.m;
 
@@ -283,6 +306,7 @@ describe("a device's own events are not echoed back", () => {
     let cursor: string | null = null;
     let pulled = 0;
     for (let i = 0; i < backlog.length; i += 50) {
+      await newUtcDay(a.user.id);
       const res: SyncResponse = await c.syncOk(a.bearer, { deviceId: "phone", cursor, push: backlog.slice(i, i + 50) });
       expect(res.accepted).toHaveLength(50);
       pulled += res.pull.length;
@@ -327,7 +351,7 @@ describe("a device's own events are not echoed back", () => {
     const c = client();
     const a = await c.signIn();
     // 600 own events: more than a page, so a filter applied after the page limit would return nothing and never advance.
-    for (let i = 0; i < 3; i++) await c.syncOk(a.bearer, { deviceId: "phone", push: manyPrefs(200) });
+    await pushBacklog(c, a.bearer, a.user.id, "phone", manyPrefs(600));
     const res = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0" });
     expect(res.pull).toEqual([]);
     expect(res.hasMore).toBe(false);
@@ -341,11 +365,11 @@ describe("a device's own events are not echoed back", () => {
   it("pages past a long run of own events to the other device's events, each exactly once", async () => {
     const c = client();
     const a = await c.signIn();
-    for (let i = 0; i < 3; i++) await c.syncOk(a.bearer, { deviceId: "phone", push: manyPrefs(200) }); // 600 own
+    await pushBacklog(c, a.bearer, a.user.id, "phone", manyPrefs(600)); // 600 own
     const theirs = manyPrefs(520);
-    for (let i = 0; i < theirs.length; i += 200) await c.syncOk(a.bearer, { deviceId: "web", push: theirs.slice(i, i + 200) });
+    await pushBacklog(c, a.bearer, a.user.id, "web", theirs);
     const own = manyPrefs(30);
-    await c.syncOk(a.bearer, { deviceId: "phone", push: own }); // 30 more own events at the very end
+    await pushBacklog(c, a.bearer, a.user.id, "phone", own); // 30 more own events at the very end
 
     const page1 = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "0" });
     expect(page1.pull).toHaveLength(MAX_PULL_EVENTS);
