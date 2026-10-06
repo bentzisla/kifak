@@ -418,11 +418,11 @@ Each brief is built from `delegation/templates/code-task.md` (D-06) and contains
 
 | Lane | Done (merged into `ccr-b4b4f393-v9a57x`) | Next |
 |---|---|---|
-| F | F-01 … F-15 (all) | — |
-| D | D-01 … D-06; docs for the new modules (CLAUDE.md, 02, tts-azure) | — |
-| A | A-01 … A-11 (A-10 per-account stores + A-11 sync wired), backend own-device echo, A-12 review (docs/plans/2026-10-security-review.md) | A-12 backend fixes (running), A-12 app fixes (F15, F17, invite rotation button) |
-| C | C-01 … C-07 (C-07: opt-in `APP_BUNDLE=section1`) | — |
-| W | W-01, W-02 | W-03 (later) |
-| L | L-01 … L-09, L-07b, W1a, W1b (incl. L-11), L-10 core, L-12 | L-10 app wiring (running) |
-| S | specs (D-05), S-01, S-02 | S-03..S-07 (running) |
-| R | R-03 (own error reports + quota alert instead of Sentry) | R-02 (human: privacy policy from the security review §privacy), R-04 |
+| F | F-01 … F-15 (all) | BUG-20 (65 clips need `pnpm tts:generate` with the Azure key), BUG-22 (native review) |
+| D | D-01 … D-06; docs for the new modules | — |
+| A | A-01 … A-12 (review + backend and app fixes, S-08 follow-ups) | — |
+| C | C-01 … C-07 | — |
+| W | W-01, W-02 | W-03 service worker (later) |
+| L | L-01 … L-12, L-07b, W1a, W1b | — |
+| S | S-01 … S-08 | — |
+| R | R-03, R-04 (full course e2e m/f: every exercise correct, only missing clips reported; `e2e:sync` two devices; `e2e:testout`; `e2e:challenge`) | R-01 Apple sign-in (before an iOS build), R-02 privacy policy (human) |
