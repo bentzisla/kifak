@@ -69,6 +69,21 @@ describe("the deployed wiring", () => {
     expect(res.headers.get("content-type")).toContain("text/html");
     expect(await res.text()).toContain("מחיקת חשבון");
   });
+
+  // The app's own screens live under /account too (/account and /account/remove). The Worker runs first for /account/*,
+  // so a reload of one of them must be handed to the web app, and only /account/delete is the Worker's own page: the app's
+  // deletion screen is /account/remove for that reason (security review F17).
+  it("hands the app's own /account screens to the web app and keeps /account/delete as its own page", async () => {
+    for (const path of ["/account/remove", "/account"]) {
+      const res = await get(path);
+      expect(res.status, path).toBe(200);
+      const html = await res.text();
+      expect(html, path).toContain("<html");
+      expect(html, path).not.toContain("מחיקת חשבון"); // not the deletion page
+      expect(res.headers.get("content-security-policy"), path).not.toBe("default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
+    }
+    expect(await (await get("/account/delete")).text()).toContain("מחיקת חשבון");
+  });
 });
 
 describe("everything else", () => {

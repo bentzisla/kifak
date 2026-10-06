@@ -364,7 +364,7 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
         <Pressable
           testID="account-delete"
           accessibilityRole="button"
-          onPress={() => router.push('/account/delete')}
+          onPress={() => router.push('/account/remove')}
           style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}
         >
           <AccountIcon name="trash" size={20} color="error" />

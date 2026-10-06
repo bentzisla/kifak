@@ -22,7 +22,7 @@ const FAILURE_COPY: Record<Failure, string> = {
   expired: copy.delete.errorExpired,
 };
 
-/** The address of the public deletion page of the backend (works without the app: Google Play requires it). */
+/** The address of the public deletion page of the backend (works without the app: Google Play requires it). It stays `/account/delete`: that is the Worker's page, not a route of the app. */
 const deletionPageUrl = (): string => {
   const origin = accountConfig.baseUrl || (typeof location !== 'undefined' ? location.origin : '');
   return `${origin}/account/delete`;
@@ -42,7 +42,11 @@ function Row({ icon, text, color }: { icon: IconName; text: string; color: 'erro
   );
 }
 
-/** /account/delete: what is deleted, then a second, explicit confirmation. Needs the network (the server must answer). */
+/**
+ * /account/remove: what is deleted, then a second, explicit confirmation. Needs the network (the server must answer).
+ * Not `/account/delete`: the Worker answers that path with its public deletion page (what Google Play links to), so on
+ * web a reload of the app's own screen of that name would have shown the static page instead (security review F17).
+ */
 export function DeleteAccountScreen() {
   const { theme } = useTheme();
   const router = useRouter();

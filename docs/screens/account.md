@@ -14,7 +14,7 @@
 להציע לשמור את ההתקדמות בחשבון Google (פעם אחת אחרי השיעור הראשון, ובכל רגע מהפרופיל), ולהציג ולנהל את החשבון: סנכרון, פרטיות, התנתקות ומחיקה. המשתמש לא נדרש להתחבר כדי ללמוד, והמסך לא מעכב אותו.
 
 ## 2. Entry / Exit
-- **Routes (Expo Router):** `/account` ו-`/account/delete` (Stack מעל הטאבים; בלי header מובנה: שורת "חזרה" כמו ב-`WordsScreen`).
+- **Routes (Expo Router):** `/account` ו-`/account/remove` (Stack מעל הטאבים; בלי header מובנה: שורת "חזרה" כמו ב-`WordsScreen`). המסך נקרא `remove` ולא `delete` כי ה-Worker עונה בעצמו ב-`/account/delete` בדף הציבורי של מחיקת חשבון (הקישור של Google Play), ולכן מסך באפליקציה בשם הזה לא היה נטען ברענון באתר (סקירת האבטחה, F17).
 - **פרמטרים של `/account`:** `from=first-lesson | profile | friends | invite` (קובע כותרת ויציאה), `returnTo` (נתיב פנימי מתוך רשימה סגורה: `/add/<code>`, `/friends/add`, `/(tabs)/friends`; כל ערך אחר מתעלמים ממנו), `section=privacy` (גלילה לכרטיס הפרטיות).
 - **כניסה:**
 
@@ -140,7 +140,7 @@
 - **משתמשים חסומים** (`Modal` מסוג `bottomSheet`): כותרת, רשימת שורות (`PersonAvatar sm` ראשי תיבות, שם, handle, `Button secondary sm` "ביטול חסימה"), מצב ריק "לא חסמתם אף אחד".
 - **`HandleSheet`:** מוגדר ב-[add-friend.md](add-friend.md) §3.4 ונפתח גם משורת "שם משתמש" כאן.
 
-### 3.7 `/account/delete`
+### 3.7 `/account/remove`
 שלב 1: מסך מלא (שורת "חזרה", ללא הכפתור האדום).
 ```
 ┌──────────────────────────────────────────┐
