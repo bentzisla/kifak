@@ -14,6 +14,7 @@ export { deviceTimeZone } from './helpers';
 export type { AppState } from './types';
 export type { RecordCheckpointInput, RecordLessonInput } from './progress';
 export type { RecordReviewInput } from './review';
+export { finishedSectionId, sectionRefreshItems } from './refresh';
 export type { RecordTestOutInput, TestOutOutcome, TestOutSlice } from './testout';
 export type { ContentSlice, RefreshContentOptions } from './content';
 export { setSyncTransport } from './sync';

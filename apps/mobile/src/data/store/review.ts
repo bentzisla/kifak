@@ -18,6 +18,7 @@ import { newId } from '../ids';
 import { writeSession } from '../persist';
 import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, snapshotOf, statesOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
+import { sectionRefreshItems } from './refresh';
 import type { AppState } from './types';
 
 export type RecordReviewInput = {
@@ -47,6 +48,12 @@ export type ReviewSlice = {
    * returns undefined (and clears `reviewLesson`) when none of the items has a card or no exercise exists.
    */
   startTargetedReview(itemIds: string[], now: Date): Promise<Lesson | undefined>;
+  /**
+   * The section refresh (ADR 0009 §3): at the end of a section, a review of the items not used for 20 lessons or 14 days,
+   * the most important first, at most 15 a session. Sets `reviewLesson` like `startReview`; returns undefined (and clears
+   * `reviewLesson`) when no refresh is required here or no exercise exists.
+   */
+  startSectionRefresh(now: Date): Promise<Lesson | undefined>;
   /**
    * FSRS grades (each card scheduled for its importance tier) + review XP v2 (`clamp(round(items graded x accuracy), 2, 20)`)
    * + streak day. Never advances the path. Returns what the learner earned (`newCards` is always 0).
@@ -110,6 +117,18 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
   async startTargetedReview(itemIds, now) {
     const cards = await getRepo().getCards();
     const items = [...new Set(itemIds)].filter((id) => cards[id]).slice(0, PRACTICE_MAX_ITEMS);
+    if (items.length === 0) {
+      set({ reviewLesson: undefined });
+      return undefined;
+    }
+    const patch = reviewPatch(buildReview(get(), cards, items, now), cards, now, false);
+    set(patch);
+    return patch.reviewLesson;
+  },
+
+  async startSectionRefresh(now) {
+    const cards = await getRepo().getCards();
+    const items = sectionRefreshItems({ ...get(), cards }, now).slice(0, PRACTICE_MAX_ITEMS);
     if (items.length === 0) {
       set({ reviewLesson: undefined });
       return undefined;
