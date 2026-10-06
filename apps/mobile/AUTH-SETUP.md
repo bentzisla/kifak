@@ -65,6 +65,14 @@ Accounts switch on per platform when their settings are present:
   `expo.extra` at export time **and Metro caches that**: after changing `extra` in `app.json`, export with `--clear`
   (`cd apps/mobile && EXPO_OFFLINE=1 npx expo export --clear --platform web --output-dir dist-web`) or the old values
   stay in the bundle. A fresh CI checkout is not affected.
+- **Release builds (`APP_BUNDLE`)**: by default (`APP_BUNDLE=full`, or unset) the app bundles every unit and every
+  audio clip, so it needs no backend and its size grows with the course (BUG-19). `APP_BUNDLE=section1 pnpm build-content`
+  makes the app bundle only Section 0/1 (U00 to U08) with the whole lexicon and the course index; later units and their
+  audio then come as content packs from the backend (ADR 0007 section 4). Use it for a store build once the backend is
+  deployed and `extra.apiBaseUrl` is set: the build refuses to run with an empty `apiBaseUrl`, since a slim app without a
+  backend would lose those units. Run `pnpm build-content` with the same value right before `expo export` or Gradle (it
+  writes the app's inputs, `generated/content/app-course.json` and `app-tts-assets.ts`; `course.json` and the packs stay
+  complete), and `pnpm --filter build-packs size` prints what each scope bundles against the 80 MB target.
 
 ## 5. How it signs in (for reference)
 
