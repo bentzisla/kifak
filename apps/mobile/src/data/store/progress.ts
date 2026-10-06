@@ -95,8 +95,9 @@ export type ProgressSlice = {
   init(): Promise<void>;
   /**
    * A finished path lesson: FSRS grades (each card scheduled for its importance tier) + XP v2 + streak day + completes the
-   * path step (replays change nothing on the path) + folds the skill outcomes into the challenge state and appends the
-   * answer times to the latency history. All of it in one transaction. Returns what the learner earned.
+   * path step (replays change nothing on the path) + folds the skill outcomes into the challenge state, appends the
+   * answer times to the latency history and the lesson's run to `recentLessonRuns` (the "jump ahead" offer). All of it in
+   * one transaction. Returns what the learner earned.
    */
   recordLessonResult(input: RecordLessonInput): Promise<SessionOutcome>;
   /**
@@ -184,6 +185,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
       ...(written.challenge ? { challengeState: written.challenge.after } : {}),
       ...(written.latencyHistory ? { latencyHistory: written.latencyHistory } : {}),
+      ...(written.lessonRuns ? { recentLessonRuns: written.lessonRuns } : {}),
     }));
     if (get().steps !== steps) await settlePath();
     get().scheduleContentRefresh(now); // the frontier moved: fetch what is now ahead
@@ -265,6 +267,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       cards: {},
       challengeState: emptyChallengeState(),
       latencyHistory: [],
+      recentLessonRuns: [],
       reviewLesson: undefined,
       reviewIsExtra: false,
       lessonProgress: {},

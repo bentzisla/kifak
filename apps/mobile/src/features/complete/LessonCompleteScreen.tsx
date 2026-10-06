@@ -1,4 +1,12 @@
-import { CHECKPOINT_PASS_SCORE, dailyGoalProgress, isCheckpointLessonId, isReviewLessonId, unitIdOfLessonId } from '@app/core';
+import {
+  CHECKPOINT_PASS_SCORE,
+  UNIT_TEST_PASS_SCORE,
+  dailyGoalProgress,
+  isCheckpointLessonId,
+  isReviewLessonId,
+  unitIdOfLessonId,
+  type TestOutOffer,
+} from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, ScrollView, View } from 'react-native';
@@ -6,7 +14,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { lexicon, useAppStore } from '@/data';
 import { useSaveProgressOffer } from '@/features/account/useSaveProgressOffer';
-import { CheckpointRetryButtons, LevelUpChips, StrengthenedStat } from '@/features/lesson/components/CompleteParts';
+import {
+  CheckpointRetryButtons,
+  LevelUpChips,
+  StrengthenedStat,
+  TestOutOfferCard,
+  TestOutRetryButtons,
+  lessonsMarkedHe,
+} from '@/features/lesson/components/CompleteParts';
+import { e2ePlain } from '@/features/lesson/e2e';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, ArabicText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
 
@@ -34,6 +50,26 @@ export default function LessonCompleteScreen() {
     }, ARM_DELAY_MS);
     return () => clearTimeout(t);
   }, [fade]);
+
+  // The "jump ahead" offer (ADR 0008 §6) follows a path lesson only: not a review, a checkpoint, a test-out, and not a
+  // lesson played by the e2e harness's plain run.
+  const testOut = last?.testOut;
+  const offerAllowed = last !== undefined && !testOut && !isCheckpointLessonId(last.lessonId) && !isReviewLessonId(last.lessonId) && !e2ePlain;
+  const [offer, setOffer] = useState<TestOutOffer | null>(null);
+  useEffect(() => {
+    if (!offerAllowed) return;
+    let live = true;
+    useAppStore
+      .getState()
+      .testOutOfferNow()
+      .then((o) => {
+        if (live) setOffer(o);
+      })
+      .catch((e) => console.warn('[testout] could not read the offer', e));
+    return () => {
+      live = false;
+    };
+  }, [offerAllowed, last]);
 
   if (!last) return <Redirect href="/learn" />;
 
@@ -128,6 +164,65 @@ export default function LessonCompleteScreen() {
     </Animated.View>
   );
 
+  // A test-out that passed (ADR 0008 §6): the unit's remaining lessons are marked completed.
+  if (testOut?.passed) {
+    return (
+      <Screen>
+        <View style={{ flex: 1, justifyContent: 'center', gap: theme.space.s7, alignSelf: 'stretch' }}>
+          <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
+            <Star8 size={128}>
+              <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
+            </Star8>
+            <View testID="testout-passed" style={{ alignItems: 'center', gap: theme.space.s3 }}>
+              <AppText variant="heDisplay" style={{ textAlign: 'center' }}>
+                עברת!
+              </AppText>
+              {testOut.completedLessons > 0 ? (
+                <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="testout-lessons">
+                  {lessonsMarkedHe(testOut.completedLessons)}
+                </AppText>
+              ) : null}
+            </View>
+            {checkpoint && !checkpoint.assessed ? (
+              <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="complete-checkpoint-unassessed">
+                בלי בדיקת דיבור הפעם
+              </AppText>
+            ) : null}
+          </View>
+          {stats}
+          {goalCard}
+          {action}
+        </View>
+      </Screen>
+    );
+  }
+
+  // A unit test below the pass mark (ADR 0008 §6): the path stays, and trying again is free.
+  if (testOut && !testOut.passed && testOut.kind === 'unittest') {
+    return (
+      <Screen scroll>
+        <View style={{ gap: theme.space.s6, paddingTop: theme.space.s7, paddingBottom: theme.space.s5, alignSelf: 'stretch' }}>
+          <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
+            <Star8 size={128}>
+              <Icon name="repeat" size={56} color="onPrimarySoft" strokeWidth={3} />
+            </Star8>
+            <AppText variant="heDisplay" style={{ textAlign: 'center' }} testID="testout-failed">
+              {`עוד לא. צריך ${Math.round(UNIT_TEST_PASS_SCORE * 100)}%`}
+            </AppText>
+            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
+              אפשר לנסות שוב, או להמשיך במסלול כרגיל.
+            </AppText>
+          </View>
+          {stats}
+          {goalCard}
+          <Animated.View style={{ opacity: fade, alignSelf: 'stretch', paddingBottom: Math.max(theme.space.s3, insets.bottom) }}>
+            <TestOutRetryButtons unitId={testOut.unitId} armed={armed} />
+          </Animated.View>
+        </View>
+      </Screen>
+    );
+  }
+
   // A checkpoint below the pass mark (ADR 0008 §5): the path stays, retries are unlimited, a targeted review is offered.
   if (checkpoint && !checkpoint.passed) {
     return (
@@ -147,7 +242,7 @@ export default function LessonCompleteScreen() {
           {stats}
           {goalCard}
           <Animated.View style={{ opacity: fade, alignSelf: 'stretch', paddingBottom: Math.max(theme.space.s3, insets.bottom) }}>
-            <CheckpointRetryButtons unitId={unitIdOfLessonId(last.lessonId)} missedItems={checkpoint.missedItems} armed={armed} />
+            <CheckpointRetryButtons unitId={unitIdOfLessonId(last.lessonId)} missedItems={checkpoint.missedItems} armed={armed} testOut={testOut !== undefined} />
           </Animated.View>
         </View>
       </Screen>
@@ -196,6 +291,7 @@ export default function LessonCompleteScreen() {
 
         {stats}
         {learning}
+        {offer ? <TestOutOfferCard offer={offer} armed={armed} /> : null}
         {goalCard}
         {action}
 
