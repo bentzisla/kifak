@@ -81,7 +81,7 @@ All rules below are **pure functions in `packages/core`** (time passed in), dete
 ### 6. Test-out (fast track)
 - Two consecutive lessons of a unit at ≥ 95% first-try, with production ≥ 50% of the graded exercises, offer "jump ahead":
   - if the unit has a checkpoint, to the checkpoint;
-  - otherwise, to a **unit test**: 12 authored production exercises from the unit's lessons, passing at ≥ 85%.
+  - otherwise, to a **unit test**: 12 authored production exercises from the unit's lessons, passing at ≥ 85%. It earns XP like a checkpoint (15 for a pass, 5 for a fail) and is never transformed.
 - Passing completes the unit's remaining lesson steps, and their `newItems` get cards graded `good`.
 - A placement test for new learners is later.
 

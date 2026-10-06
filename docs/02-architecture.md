@@ -20,7 +20,7 @@ Status: **baseline (2026-10), updated for [ADR 0007](adr/0007-accounts-backend-s
 | Audio | Azure neural TTS clips (`tools/tts-azure`), Section 1 bundled, later units in per-unit audio packs; expo-audio, one shared player; device `expo-speech` fallback | Offline after download; app size stays small. |
 | AI conversation (later) | Edge Function → Claude API, strict dialect system prompt + MSA-guard post-filter | Free practice with characters. |
 | Analytics | **None in v1** (ADR 0002) | Fewer SDKs and privacy forms. |
-| Crash/perf | Sentry | |
+| Crash/perf | Own error reports: the app posts scrubbed reports (no user or device id) to `POST /v1/client-errors`, which only writes Workers Logs; a daily GitHub Actions job alerts at 70% of the D1/Workers free limits | No third-party crash SDK (R-03; privacy, ADR 0007 §7). |
 | Reminders | expo-notifications, **local** scheduled notification only | No push server. |
 | CI/CD | GitHub Actions + EAS Build/Submit/Update; `wrangler deploy` for the Worker (when `vars.CF_DEPLOY == '1'`) | Lint, typecheck, tests, content validation, store builds, backend deploy. |
 | Web app | Expo web export served by the Worker, installable from Safari (ADR 0007 §5) | iPhone users until an iOS store build exists. |
@@ -67,12 +67,16 @@ Practice tab (optional): picks 10–15 due items by `importance weight × (1 −
 
 ## 4. Data model
 
-**Local (SQLite)** — the only store of user data:
+**Local (SQLite)** — the source of truth on the device:
 `item_state(itemId, fsrs_card_json, due)`, `lesson_progress(lessonId, bestAccuracy, completedAt)`, `path(nextLessonIndex, includeSection0)`, `xp_log(id, amount, source, localDay)`, `streak(current, longest, lastDay)`, `user_prefs(name, addressGender, translitOn, …)`. Content is read from the bundled JSON, not SQLite.
 
 **Events and sync (ADR 0007 §3):** user progress is written as immutable events with client UUIDv7 ids: `session` (one per finished lesson / review / checkpoint / warm-up, with per-item grades and timestamps), `baseline` (one-time snapshot of a pre-sync install) and `prefs` (account prefs, last writer wins). FSRS cards are a replayed cache; the path is the set of completed step ids (`lesson:u01.l1`, `checkpoint:u05`), never an index; streak and XP history derive from session days. Merging is a set union by event id (pure functions in `packages/core/src/sync`).
 
-**Server (D1):** `users`, `auth_sessions` (hashed refresh tokens), `events` (`seq` cursor per user), `account_prefs`, `user_stats` (for friends), and the friends tables (`follows`, `blocks`, `invite_codes`). One finished session = one event row + one stats upsert (free-tier write budget). Account deletion hard-deletes every row.
+**Stores on one device (A-10):** the primary store (`arabic.db`, web prefix `arabic.`) is where a guest plays; the first account that signs in claims it (its events are pushed: the guest merge). Another account gets its own store (`arabic.<userId>.db`, web `arabic.<userId>.`). The owner is kept inside each store (kv `account_owner`); the active store is recorded in a device-level pointer (native: `documentDirectory/active_store`; web: `localStorage['device.active_store']`). A store that has an owner is never merged into another account. Clearing a store's log always gives it a new device id and no cursor, and so does every new sign-in (the server leaves a device's own events out of pulls). Tokens live outside the stores: `expo-secure-store` on native, `localStorage` keys `account.*` on web.
+
+**Web sign-in:** Google Identity Services in redirect mode posts the ID token to `POST /v1/auth/google/web-callback` (double-submit CSRF cookie). The Worker answers with a small page (script-hash CSP, `no-store`) that puts the session into `sessionStorage["auth.handoff"]` and moves on to `/account?signedIn=1`; the app takes it out at start. Tokens never appear in a URL.
+
+**Server (D1):** `users`, `auth_sessions` (hashed refresh tokens), `events` (`seq` cursor per user, `device_id`), `account_prefs`, `user_stats` (for friends and the daily insert budget), and the friends tables (`follows`, `blocks`, `invite_codes`, `reports`). One finished session = one event row + one stats upsert (free-tier write budget); per-user size, count and daily limits keep one account from filling the free database (docs/plans/2026-10-security-review.md). Account deletion hard-deletes every row (foreign-key cascades).
 
 **Backup (P2):** user-initiated export/import of a single JSON file via the OS share sheet.
 
