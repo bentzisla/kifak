@@ -6,10 +6,12 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
-    version: '1.2.16',
+    version: '1.2.17',
     date: '2026-10-07',
     items: [
-      'תוקן: המסלול נתקע על "קודם חזרה קצרה". חזרה אחת פותחת את השיעור הבא, והחזרה כבר לא נתקעת על פריטים שאי אפשר לתרגל',
+      'אין יותר "קודם חזרה קצרה" לפני שיעור: השיעור הבא תמיד נפתח. הרענון נשאר בסוף כל סקשן, והחזרות בלשונית תרגול',
+      'יחידה 13, שיעור 5: השיחה והסיפור קוצרו, ויש תרגילים ביניהם',
+      '"מה תדעו בסוף היחידה" קצר יותר: שלוש שורות, והערות התרבות נפתחות בלחיצה',
     ],
   },
   {

@@ -6,7 +6,6 @@ import {
   emptyStreak,
   PACE_LOOKBACK_DAYS,
   recordActivity,
-  stepIdOf,
   type CardJson,
   type ContinueAction,
   type PathState,
@@ -73,7 +72,7 @@ export type ProgressSlice = {
   dueCount: number;
   /**
    * Importance-weighted due count (ADR 0008 §2): the sum of `w / 1.5` over the due items, so a due everyday word counts
-   * more than a due rare one (tier 3 counts exactly 1). `continueAction()` starts a review at 10. Computed wherever
+   * more than a due rare one (tier 3 counts exactly 1). Computed wherever
    * `dueCount` is.
    */
   reviewPressure: number;
@@ -116,10 +115,7 @@ export type ProgressSlice = {
    * the displayed streak follows because `displayedStreak` is read against the clock on every store update.
    */
   refreshDay(now?: Date): Promise<void>;
-  /**
-   * The Continue button's destination. A review starts when `reviewPressure` (not the raw `dueCount`) reaches 10, unless
-   * one was already finished for the step that is next (`reviewedStepId`).
-   */
+  /** The Continue button's destination: the next path step. Due reviews never come first (ADR 0009 §2, withdrawn); they are on the Practice tab. */
   continueAction(now?: Date): ContinueAction;
   /** Streak to display now (0 once a full day was missed). */
   displayedStreak(now?: Date): number;
@@ -231,10 +227,8 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   },
 
   continueAction() {
-    const { steps, path, dueCount, reviewPressure, reviewedStepId } = get();
-    const next = steps[path.nextIndex];
-    const reviewDone = next !== undefined && stepIdOf(next) === reviewedStepId;
-    return coreContinueAction({ path: steps, state: path, dueReviewCount: dueCount, reviewPressure, reviewDone });
+    const { steps, path } = get();
+    return coreContinueAction({ path: steps, state: path, dueReviewCount: 0 });
   },
 
   displayedStreak(now = new Date()) {
@@ -276,7 +270,6 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       recentLessonRuns: [],
       reviewLesson: undefined,
       reviewIsExtra: false,
-      reviewedStepId: null,
       lessonProgress: {},
     });
     publishStatus();

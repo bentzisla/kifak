@@ -117,9 +117,6 @@ describe('path', () => {
     // Finished path + pressure: still a review.
     expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0, reviewPressure: 10 })).toEqual({ kind: 'review' });
     expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0, reviewPressure: 3 })).toEqual({ kind: 'finished' });
-    // ADR 0009 §2: a review finished for the next step opens it; at the end of the path reviews go on.
-    expect(continueAction({ ...at1, dueReviewCount: 50, reviewPressure: 50, reviewDone: true })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
-    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 50, reviewPressure: 50, reviewDone: true })).toEqual({ kind: 'review' });
   });
   it('Continue with real review pressure: 5 core words due start a review, 12 rare ones do not', () => {
     const now = new Date('2026-06-01T08:00:00Z');

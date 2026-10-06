@@ -1,4 +1,4 @@
-import { continueAction, continueLabel, stepIdOf, type ContinueAction } from '@app/core';
+import { continueAction, continueLabel, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 
@@ -31,32 +31,22 @@ export function unitNumberOf(unitId: string, includeSection0: boolean): number |
 export function useContinueAction(): ContinueAction {
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
-  const dueCount = useAppStore((s) => s.dueCount);
   // The same inputs as the store's `continueAction()`, so the caption always names where Continue really goes.
-  const reviewPressure = useAppStore((s) => s.reviewPressure);
-  const reviewedStepId = useAppStore((s) => s.reviewedStepId);
-  const next = steps[nextIndex];
-  const reviewDone = next !== undefined && stepIdOf(next) === reviewedStepId;
-  return continueAction({ path: steps, state: { nextIndex }, dueReviewCount: dueCount, reviewPressure, reviewDone });
+  return continueAction({ path: steps, state: { nextIndex }, dueReviewCount: 0 });
 }
 
-/**
- * What has to come before the next new step, if anything: the section refresh at the end of a section (ADR 0009 §3),
- * or the review Continue starts when enough items are due.
- */
-export function useReviewFirst(): { kind: 'refresh'; count: number } | { kind: 'review' } | null {
+/** The section refresh that has to come before the next new step (ADR 0009 §3), with its number of items, or null. */
+export function useReviewFirst(): { kind: 'refresh'; count: number } | null {
   const steps = useAppStore((s) => s.steps);
   const path = useAppStore((s) => s.path);
   const cards = useAppStore((s) => s.cards);
   const lessonProgress = useAppStore((s) => s.lessonProgress);
-  const action = useContinueAction();
   const count = useMemo(
     // The e2e harness plays the authored path only (see features/lesson/e2e.ts).
     () => (e2ePlain ? 0 : sectionRefreshItems({ steps, path, cards, lessonProgress }, new Date()).length),
     [steps, path, cards, lessonProgress],
   );
-  if (count > 0) return { kind: 'refresh', count };
-  return action.kind === 'review' ? { kind: 'review' } : null;
+  return count > 0 ? { kind: 'refresh', count } : null;
 }
 
 /** Primary Learn CTA: one Continue control plus a caption that names the next path step. */
@@ -69,7 +59,7 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const lesson = action.kind === 'lesson' ? getLesson(action.lessonId) : undefined;
   const first = useReviewFirst();
   const label =
-    first?.kind === 'refresh'
+    first
       ? {
           caption: 'רענון סוף הסקשן',
           detail: `${first.count} מילים שלא תרגלתם מזמן`,

@@ -19,9 +19,9 @@ import { buildPath, course, getLesson, lexicon } from '../content';
 import { useAppStore } from './index';
 
 /*
- * The "review first" gate of the Learn path (ADR 0009 §2) with the real course, for a learner who played every lesson up
- * to u13.l5 and comes back with everything due. Regression: frames and grammar items have no review exercise, stayed
- * due forever, filled the review's 15 places and kept the gate shut.
+ * Due reviews with the real course, for a learner who played every lesson up to u13.l5 and comes back with everything
+ * due. Regression: frames and grammar items have no review exercise, stayed due forever and filled the review's 15
+ * places; while a due review came before the next step (ADR 0009 §2, withdrawn) that kept the path shut.
  */
 
 const steps = buildPath(false);
@@ -65,30 +65,16 @@ beforeEach(async () => {
   useAppStore.setState({ ready: false, initError: undefined });
 });
 
-describe('the review before the next new step', () => {
-  it('one finished review opens the next step, and the step after it asks for a review again', async () => {
-    const now = await playUpToTarget(90);
-    expect(store().continueAction().kind).toBe('review');
+// Each test plays 60 lessons through the engine first.
+describe('due reviews and the path', { timeout: 60_000 }, () => {
+  it('a long backlog never comes before the next step: reviews are on the Practice tab', async () => {
+    await playUpToTarget(90);
 
-    const lesson = (await store().startReview(now))!;
-    await store().recordReviewResult({ lessonId: lesson.id, result: play(lesson), now });
-
-    expect(store().reviewPressure).toBeGreaterThanOrEqual(10); // most of the backlog is still due
+    expect(store().reviewPressure).toBeGreaterThanOrEqual(10);
     expect(store().continueAction()).toEqual({ kind: 'lesson', lessonId: 'u13.l5' });
-
-    // Survives a restart of the app.
-    useAppStore.setState({ ready: false, reviewedStepId: null });
-    await store().init();
-    await store().refreshDue(now);
-    expect(store().continueAction()).toEqual({ kind: 'lesson', lessonId: 'u13.l5' });
-
-    await store().recordLessonResult({ lessonId: 'u13.l5', stepIndex: target, result: play(getLesson('u13.l5')!), now });
-    await store().refreshDue(now);
-    expect(store().path.nextIndex).toBe(target + 1);
-    expect(store().continueAction().kind).toBe('review');
   });
 
-  it('every review tests the items it picked, so reviews alone bring the pressure under the gate', async () => {
+  it('every review tests the items it picked, so reviews alone clear the backlog', async () => {
     let now = await playUpToTarget(90);
     const unreviewable = Object.keys(store().cards).filter((id) => !isReviewableItem(lexicon[id]!));
     expect(unreviewable.length).toBeGreaterThan(5); // frames and grammar items are learned too

@@ -8,7 +8,6 @@ import {
   pickExtraPracticeItems,
   rankByPriority,
   recordActivity,
-  stepIdOf,
   testedItems,
   type CardJson,
   type SessionSummary,
@@ -36,11 +35,6 @@ export type ReviewSlice = {
   reviewLesson?: Lesson;
   /** True when the current review is "extra practice" (nothing was due). */
   reviewIsExtra: boolean;
-  /**
-   * The id of the path step that was next when the learner last finished a review (ADR 0009 §2): while it is still the
-   * next step, it opens without another review first. Device-local (`REVIEW_GATE_KEY`).
-   */
-  reviewedStepId: string | null;
 
   /**
    * Builds the review session (ADR 0008 §2-§3): the due items most worth reviewing first, ranked by importance x how
@@ -91,9 +85,6 @@ function buildReview(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>,
   });
 }
 
-/** `kv` key of `reviewedStepId`. Device-local, per store. */
-export const REVIEW_GATE_KEY = 'review_gate_step';
-
 /**
  * `buildReview` for the first `PRACTICE_MAX_ITEMS` of `ranked` that get an exercise. An item no exercise can test is
  * passed over, so it never takes the place of one that can be reviewed (and a review is never built around it).
@@ -118,7 +109,6 @@ function reviewPatch(lesson: Lesson, cards: Record<string, CardJson>, now: Date,
 export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (set, get) => ({
   reviewLesson: undefined,
   reviewIsExtra: false,
-  reviewedStepId: null,
 
   async startReview(now) {
     const cards = await getRepo().getCards();
@@ -178,11 +168,7 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       challengeMode: get().prefs.challenge,
     });
     const outcome = outcomeOf(written, get());
-    // One finished review opens the next step (ADR 0009 §2), however many items are still due.
-    const next = get().steps[get().path.nextIndex];
-    const reviewedStepId = next ? stepIdOf(next) : null;
-    if (reviewedStepId !== null) await r.setKv(REVIEW_GATE_KEY, reviewedStepId);
-    set({ streak, reviewedStepId });
+    set({ streak });
     await get().refreshDue(now);
     const [todayXp, totalXp, recentXpDays, xpHistory, goalXp] = await Promise.all([
       r.xpOnDay(day),

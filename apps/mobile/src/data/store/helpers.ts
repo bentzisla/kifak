@@ -69,7 +69,7 @@ export type CardSnapshot = {
   cards: Record<string, CardJson>;
   /** Cards due at `now`, of the items a review can test (`reviewStatesOf`). */
   dueCount: number;
-  /** Importance-weighted due count (`reviewPressure`, ADR 0008 §2): Continue starts a review at 10. */
+  /** Importance-weighted due count (`reviewPressure`, ADR 0008 §2). */
   reviewPressure: number;
   /** Items with a card, i.e. learned. */
   learnedCount: number;

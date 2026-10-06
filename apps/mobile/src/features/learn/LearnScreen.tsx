@@ -1,4 +1,4 @@
-import { continueAction, stepStatus, type PathStep } from '@app/core';
+import { stepStatus, type PathStep } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -88,6 +88,47 @@ function SectionBanner({
 
 type UnitState = 'done' | 'current' | 'locked' | 'soon';
 
+/** "What you will know" shows at most this many lines, each with one example. */
+const CAN_DO_SHOWN = 3;
+
+/**
+ * A `canDoHe` line is "the ability: examples, glosses, variants" (or with a dash). The unit card shows the ability and
+ * its first example only, so the list stays short.
+ */
+export function canDoShort(line: string): string {
+  const sep = /: | — /.exec(line);
+  if (!sep) return line;
+  const head = line.slice(0, sep.index).trim();
+  const rest = line.slice(sep.index + sep[0].length).trim();
+  const end = rest.search(/ \(|,| \/| ·| — /);
+  const example = (end < 0 ? rest : rest.slice(0, end)).trim();
+  // Never cut inside a {ar:...} / {a|b} mark.
+  const balanced = example.split('{').length === example.split('}').length;
+  return example && balanced ? `${head}: ${example}` : head;
+}
+
+/** A culture note of the unit: only its title until it is tapped. */
+function CultureNote({ title, body, testID }: { title: string; body: string; testID: string }) {
+  const { theme } = useTheme();
+  const [open, setOpen] = useState(false);
+  return (
+    <View testID={testID} style={{ gap: theme.space.s2 }}>
+      <Pressable
+        onPress={() => setOpen((v) => !v)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2, minHeight: 44 }}
+      >
+        <AppText variant="heSmall" color="textSecondary" style={{ flex: 1 }}>{title}</AppText>
+        <View style={{ transform: [{ rotate: open ? '180deg' : '0deg' }] }}>
+          <Icon name="chevronDown" size={16} color="textSecondary" />
+        </View>
+      </Pressable>
+      {open ? <TipBody text={body} /> : null}
+    </View>
+  );
+}
+
 function Node({ state }: { state: UnitState }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -135,7 +176,7 @@ function PathRow({
   const status = useAppStore((s) => stepStatus(s.path, index));
   const best = useAppStore((s) => (step.kind === 'lesson' ? s.lessonProgress[step.lessonId]?.bestAccuracy : undefined));
 
-  // ADR 0009: while a review or the section refresh is due, the current step opens it first, and the row says so.
+  // ADR 0009 §3: while the section refresh is due, the current step opens it first, and the row says so.
   const first = useReviewFirst();
   const reviewFirst = first !== null && status === 'current';
 
@@ -150,9 +191,7 @@ function PathRow({
         : 'הושלם'
       : status === 'current'
         ? reviewFirst
-          ? first?.kind === 'refresh'
-            ? 'קודם רענון סוף הסקשן'
-            : 'קודם חזרה קצרה'
+          ? 'קודם רענון סוף הסקשן'
           : isLesson
             ? 'השיעור הבא'
             : 'אתגר דיבור'
@@ -197,7 +236,7 @@ function PathRow({
             paddingVertical: theme.space.s2,
           }}
         >
-          <AppText variant="heSmall" color="primary">{reviewFirst ? 'לחזרה' : 'התחילו'}</AppText>
+          <AppText variant="heSmall" color="primary">{reviewFirst ? 'לרענון' : 'התחילו'}</AppText>
         </View>
       ) : null}
     </Pressable>
@@ -272,7 +311,7 @@ function UnitCard({
   const [override, setOverride] = useState<boolean | undefined>(undefined);
   const [notesOpen, setNotesOpen] = useState(false);
   const expanded = !soon && (override ?? state === 'current');
-  const canDo = unit?.canDoHe ?? [];
+  const canDo = (unit?.canDoHe ?? []).slice(0, CAN_DO_SHOWN).map(canDoShort);
 
   // Mark only what does not simply work offline: a kept unit that is being fetched, waits, or is not on the device.
   const contentStatus = useAppStore((s) => s.contentStatus[unitId]);
@@ -414,10 +453,7 @@ function UnitCard({
             )}
             {notesOpen &&
               (unit?.cultureCards ?? []).map((card) => (
-                <View key={card.titleHe} style={{ gap: theme.space.s2 }} testID={`culture-${unitId}`}>
-                  <AppText variant="heSmall" color="textSecondary">{card.titleHe}</AppText>
-                  <TipBody text={card.bodyHe} />
-                </View>
+                <CultureNote key={card.titleHe} title={card.titleHe} body={card.bodyHe} testID={`culture-${unitId}`} />
               ))}
           </View>
         )}
@@ -472,21 +508,17 @@ export default function LearnScreen() {
   );
 
   /**
-   * ADR 0009: the section refresh at the end of a section, and otherwise a due review, come before the next new step.
-   * True when one of them was opened instead. One that cannot be built (no exercise for the items) must not block the path.
+   * ADR 0009 §3: the section refresh at the end of a section comes before the next new step. True when it was opened
+   * instead. One that cannot be built (no exercise for the items) must not block the path.
    */
   const reviewFirst = async (): Promise<boolean> => {
-    const state = useAppStore.getState();
-    const now = new Date();
-    const opened =
-      (e2ePlain ? undefined : await state.startSectionRefresh(now)) ??
-      (state.continueAction().kind === 'review' ? await state.startReview(now) : undefined);
+    const opened = e2ePlain ? undefined : await useAppStore.getState().startSectionRefresh(new Date());
     if (!opened) return false;
     router.push('/review');
     return true;
   };
 
-  // Replaying a finished step is always allowed; only the current (new) step waits for a due review.
+  // Replaying a finished step is always allowed; only the current (new) step waits for the section refresh.
   const openStep = async (lessonId: string, index: number) => {
     if (index === useAppStore.getState().path.nextIndex && (await reviewFirst())) return;
     return open(lessonId, index);
@@ -501,14 +533,14 @@ export default function LearnScreen() {
   const onContinue = async () => {
     if (await reviewFirst()) return;
     const state = useAppStore.getState();
-    const action = continueAction({ path: state.steps, state: state.path, dueReviewCount: 0 });
+    const action = state.continueAction();
 
     switch (action.kind) {
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
       case 'checkpoint':
         return openCheckpoint(action.unitId);
-      case 'finished':
+      default:
         return;
     }
   };
@@ -597,13 +629,13 @@ export default function LearnScreen() {
               {section.units.some((u) => u.items.length > 0) ? (
                 <SectionRefreshRow
                   state={
-                    first?.kind === 'refresh' && finishedSection === section.id
+                    first !== null && finishedSection === section.id
                       ? 'current'
                       : section.units.every((u) => u.items.every((i) => i.index < nextIndex))
                         ? 'done'
                         : 'locked'
                   }
-                  count={first?.kind === 'refresh' ? first.count : 0}
+                  count={first?.count ?? 0}
                   onOpen={onContinue}
                 />
               ) : null}

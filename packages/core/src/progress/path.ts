@@ -10,7 +10,7 @@ export type PathStep =
 export type PathState = { nextIndex: number };
 export type StepStatus = 'done' | 'current' | 'locked';
 
-/** ADR 0003: Continue starts a review once this many items are due. */
+/** ADR 0003: Continue starts a review once this many items are due. The app no longer passes due counts (ADR 0009 §2, withdrawn). */
 export const REVIEW_DUE_THRESHOLD = 10;
 
 export type ContinueAction =
@@ -129,16 +129,10 @@ export function continueAction(input: {
    * `REVIEW_DUE_THRESHOLD` instead of `dueReviewCount`.
    */
   reviewPressure?: number;
-  /**
-   * A review was finished since the path last advanced (ADR 0009 §2): the next step opens even while reviews are
-   * still due, so one review per new step is enough. Ignored at the end of the path.
-   */
-  reviewDone?: boolean;
 }): ContinueAction {
   const { path, state, dueReviewCount } = input;
+  if ((input.reviewPressure ?? dueReviewCount) >= REVIEW_DUE_THRESHOLD) return { kind: 'review' };
   const step = path[state.nextIndex];
-  const reviewDue = (input.reviewPressure ?? dueReviewCount) >= REVIEW_DUE_THRESHOLD;
-  if (reviewDue && !(input.reviewDone && step)) return { kind: 'review' };
   if (!step) return { kind: 'finished' };
   return step.kind === 'lesson'
     ? { kind: 'lesson', lessonId: step.lessonId }
