@@ -113,6 +113,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
         insDay: stored?.insDay ?? null,
         insCount: stored?.insCount ?? 0,
         insPrefs: stored?.insPrefs ?? 0,
+        insBytes: stored?.insBytes ?? 0,
       },
       today,
       databaseFull: dbSize !== undefined && dbSize > MAX_DB_BYTES_FOR_EVENTS,
@@ -178,7 +179,8 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
     // D1 call 4 (only when something changed): the stats upsert. Counters are incremented IN SQL (`x = x + ?`) so
     // two devices syncing at once cannot overwrite each other's increments; streak and week are recomputed from
     // the event log (a stale write by a racing request is corrected by the next push). The quota counters (stored
-    // events and bytes, today's new events, baselines) ride on this one write, so a push still writes one stats row.
+    // events and bytes, today's new events and bytes, baselines) ride on this one write, so a push still writes one
+    // stats row, and so do the week's and the 30 days' activity masks.
     // The daily ones restart in SQL when `ins_day` is not today: SET expressions see the old row, whatever the order.
     const client = req.clientStats;
     const clientChanged =
@@ -206,11 +208,13 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
           strengthenedWeek: client?.strengthenedWeek ?? 0,
           completedLessons: client?.completedLessons ?? 0,
           weekDaysMask: derived?.weekDaysMask ?? 0,
+          activityMask: derived?.activityMask ?? 0,
           eventCount: inserted.length,
           eventBytes: newBytes,
           insDay: inserted.length > 0 ? today : null,
           insCount: inserted.length,
           insPrefs: newPrefs,
+          insBytes: newBytes,
           baselineCount: newBaselines,
           updatedAt: nowIso,
         })
@@ -225,6 +229,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
               insDay: today,
               insCount: sql`CASE WHEN ${userStats.insDay} = ${today} THEN ${userStats.insCount} + ${inserted.length} ELSE ${inserted.length} END`,
               insPrefs: sql`CASE WHEN ${userStats.insDay} = ${today} THEN ${userStats.insPrefs} + ${newPrefs} ELSE ${newPrefs} END`,
+              insBytes: sql`CASE WHEN ${userStats.insDay} = ${today} THEN ${userStats.insBytes} + ${newBytes} ELSE ${newBytes} END`,
               baselineCount: sql`${userStats.baselineCount} + ${newBaselines}`,
             }),
             ...(derived && {
@@ -234,6 +239,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
               streakLongest: sql`MAX(${userStats.streakLongest}, ${derived.streakLongest})`,
               lastActiveDay: derived.lastActiveDay,
               weekDaysMask: derived.weekDaysMask,
+              activityMask: derived.activityMask,
             }),
             ...(client && {
               currentStepId: client.currentStepId,

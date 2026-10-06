@@ -149,6 +149,13 @@ export const FullSummary = FriendRow.extend({
   streakLongest: NonNegInt,
   /** A small caption on the profile; it is not in any list and nothing may sort by it. */
   totalXp: NonNegInt,
+  /**
+   * The days with a session among the 30 that end on `lastActiveDay` (ascending, no repeats, no XP). A reader draws the
+   * days before its own "today" from it: days after `lastActiveDay` have no session by definition. Optional so that an
+   * older server (which does not send it) and an older client (which ignores it) still work; the profile then falls back
+   * to the week dots of `weekDaysMask`.
+   */
+  activity30: z.array(LocalDay).max(30).optional(),
 });
 export type FullSummary = z.infer<typeof FullSummary>;
 

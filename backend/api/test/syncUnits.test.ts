@@ -9,12 +9,13 @@ import {
   MAX_EVENT_BYTES_PER_USER,
   MAX_EVENT_PAYLOAD_BYTES,
   MAX_EVENTS_PER_USER,
+  MAX_NEW_BYTES_PER_USER_PER_DAY,
   MAX_NEW_EVENTS_PER_USER_PER_DAY,
   MAX_PREFS_PER_USER_PER_DAY,
 } from "../src/sync/limits";
 import { planInserts } from "../src/sync/plan";
 import { screenPush, type Candidate } from "../src/sync/screen";
-import { currentWeekStart, deriveStats, weekStartOf } from "../src/sync/stats";
+import { activityDaysOf, activityMaskOf, currentWeekStart, deriveStats, weekStartOf } from "../src/sync/stats";
 import { isoOf, meterD1, sessionEvent, T0, unique } from "./helpers";
 
 describe("screenPush", () => {
@@ -112,7 +113,7 @@ describe("planInserts", () => {
     xp: 1,
     ...over,
   });
-  const empty = { eventCount: 0, eventBytes: 0, baselineCount: 0, insDay: null, insCount: 0, insPrefs: 0 };
+  const empty = { eventCount: 0, eventBytes: 0, baselineCount: 0, insDay: null, insCount: 0, insPrefs: 0, insBytes: 0 };
   const base = {
     ownIds: new Set<string>(),
     foreignIds: new Set<string>(),
@@ -200,6 +201,28 @@ describe("planInserts", () => {
     expect(next.deferred).toEqual([]);
   });
 
+  it("defers what would take today's stored bytes over 1 MB, per event, counting the batch itself", () => {
+    expect(MAX_NEW_BYTES_PER_USER_PER_DAY).toBe(1024 * 1024);
+    const big = (bytes: number) => cand({ bytes });
+    const [a, b, c, small] = [big(400 * 1024), big(400 * 1024), big(400 * 1024), big(10 * 1024)];
+    const plan = planInserts({ ...base, candidates: [a, b, c, small] });
+    // a and b fit (800 KB); c would make 1,200 KB; the small one after it still fits (810 KB).
+    expect(plan.toInsert.map((e) => e.id)).toEqual([a.id, b.id, small.id]);
+    expect(plan.deferred).toEqual([c.id]);
+    expect(plan.rejected).toEqual([]);
+    // Bytes already stored today count; yesterday's do not; exactly 1 MB is allowed.
+    const left = planInserts({ ...base, candidates: [big(1024)], stored: { ...empty, insDay: "2026-10-14", insBytes: MAX_NEW_BYTES_PER_USER_PER_DAY - 1024 } });
+    expect(left.toInsert).toHaveLength(1);
+    const over = planInserts({ ...base, candidates: [big(1025)], stored: { ...empty, insDay: "2026-10-14", insBytes: MAX_NEW_BYTES_PER_USER_PER_DAY - 1024 } });
+    expect(over.deferred).toHaveLength(1);
+    const next = planInserts({ ...base, candidates: [big(512 * 1024)], stored: { ...empty, insDay: "2026-10-13", insBytes: MAX_NEW_BYTES_PER_USER_PER_DAY } });
+    expect(next.toInsert).toHaveLength(1); // the biggest event of all (a 512 KB baseline) always fits a fresh day
+    // A duplicate is accepted whatever the budget; a deferred event is not a quota failure.
+    const dup = cand({ bytes: 5000 });
+    const full = planInserts({ ...base, candidates: [dup], ownIds: new Set([dup.id]), stored: { ...empty, insDay: "2026-10-14", insBytes: MAX_NEW_BYTES_PER_USER_PER_DAY } });
+    expect(full.duplicates).toEqual([dup.id]);
+  });
+
   it("does not count a duplicate against the budget, and a deferred session does not use up its local day", () => {
     const stored = Array.from({ length: 3 }, () => cand());
     const fresh = cand();
@@ -265,6 +288,7 @@ describe("week and streak derivation", () => {
       streakCurrent: 1,
       streakLongest: 3,
       weekDaysMask: 0b0001011, // Sun 11, Mon 12 and Wed 14 (bits 0, 1, 3); Sat 10 is the week before
+      activityMask: 0b11101, // counted back from the 14th: the 14th (bit 0), the 12th (2), the 11th (3) and the 10th (4)
     });
   });
 
@@ -273,7 +297,23 @@ describe("week and streak derivation", () => {
   });
 
   it("has no last day and an empty week for a learner without sessions", () => {
-    expect(deriveStats([], [], 0, new Date(T0))).toEqual({ lastActiveDay: null, weekStart: "2026-10-11", weekXp: 0, streakCurrent: 0, streakLongest: 0, weekDaysMask: 0 });
+    expect(deriveStats([], [], 0, new Date(T0))).toEqual({ lastActiveDay: null, weekStart: "2026-10-11", weekXp: 0, streakCurrent: 0, streakLongest: 0, weekDaysMask: 0, activityMask: 0 });
+  });
+
+  it("keeps the 30 days that end on the last active day as a mask, and turns it back into days, oldest first", () => {
+    const days = ["2026-10-14", "2026-10-12", "2026-09-15", "2026-09-14", "2026-08-01"]; // the 15th of September is 29 days back, the 14th is 30
+    const mask = activityMaskOf(days, "2026-10-14");
+    expect(mask).toBe(1 | (1 << 2) | (1 << 29));
+    expect(activityDaysOf(mask, "2026-10-14")).toEqual(["2026-09-15", "2026-10-12", "2026-10-14"]);
+    // Order of the input does not matter, a repeated day is one bit, a day after the anchor sets nothing.
+    expect(activityMaskOf([...days].reverse().concat("2026-10-12"), "2026-10-14")).toBe(mask);
+    expect(activityMaskOf(["2026-10-15", "2026-10-14"], "2026-10-14")).toBe(1);
+    expect(activityMaskOf([], null)).toBe(0);
+    expect(activityDaysOf(0, "2026-10-14")).toEqual([]);
+    expect(activityDaysOf(1, null)).toEqual([]);
+    // Across a month and a year boundary.
+    expect(activityDaysOf(activityMaskOf(["2027-01-02", "2026-12-31", "2026-12-03"], "2027-01-02"), "2027-01-02")).toEqual(["2026-12-31", "2027-01-02"]);
+    expect(activityDaysOf(activityMaskOf(["2027-01-02", "2026-12-04"], "2027-01-02"), "2027-01-02")).toEqual(["2026-12-04", "2027-01-02"]); // 29 days back is still in
   });
 
   it("handles a streak across a month and a year boundary", () => {

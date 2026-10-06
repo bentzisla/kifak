@@ -20,12 +20,16 @@ export const EARLIEST_EVENT_MS = Date.parse("2025-01-01T00:00:00.000Z");
 export const MAX_LOCAL_DAY_DRIFT_DAYS = 2;
 
 /**
- * Per-user storage quota. `events` is the only table that grows without a natural bound, and a Workers Free D1
- * database holds 500 MB in all (auth and friends tables included), so one account must not be able to take it.
- * A finished session is about 2 KB with 15 reviews and 4 KB with 30 (measured), so 4 MB is roughly 1,000 to 2,000 sessions: a year or more of daily use, not years (see the README).
+ * Per-user lifetime storage cap. `events` is the only table that grows without a natural bound and a Workers Free D1
+ * database holds 500 MB in all (auth and friends tables included), but this cap is deliberately NOT what protects the
+ * database: abuse is bounded by the daily budgets below (at most 300 events and 1 MB per user per UTC day) and by the
+ * 400 MB global guard. The lifetime cap only has to stop pathological growth, so it must sit far above a real learner:
+ * a finished session is about 2 KB with 15 reviews and 4 KB with 30 (measured), so 40 MB is about 10,000 to 20,000
+ * sessions, decades of daily use. (It was 4 MB: a year or so, after which events were rejected for good, and the app
+ * never sends a rejected event again, so a long-time learner would have silently stopped syncing.)
  */
-export const MAX_EVENTS_PER_USER = 10_000;
-export const MAX_EVENT_BYTES_PER_USER = 4 * 1024 * 1024;
+export const MAX_EVENTS_PER_USER = 100_000;
+export const MAX_EVENT_BYTES_PER_USER = 40 * 1024 * 1024;
 
 /**
  * Largest event, in UTF-8 bytes of the stored (re-serialised) JSON, by type. A session with the most reviews the
@@ -47,6 +51,15 @@ export const MAX_PREFS_PER_USER_PER_DAY = 100;
  */
 export const MAX_NEW_EVENTS_PER_USER_PER_DAY = 300;
 
+/**
+ * New payload bytes (the stored JSON of all types) one user may add per UTC day: 1 MB, about 250 sessions of 4 KB. Deferred
+ * like the event budget. Together with the event budget it caps what an account can add to a day, so 100 abusive accounts
+ * add at most 100 MB a day and the 400 MB guard stops them; an honest learner (a few sessions of 2 to 4 KB a day, or a
+ * first sync of a long history spread over some days) never meets it. The biggest single event is 512 KB (a baseline), so
+ * an event that is deferred for bytes always fits on a fresh day.
+ */
+export const MAX_NEW_BYTES_PER_USER_PER_DAY = 1024 * 1024;
+
 /** Sync requests per user per minute (in memory, per isolate, like the other limits). */
 export const SYNC_REQUESTS_PER_MINUTE = 10;
 
@@ -65,6 +78,9 @@ export const PULL_PAGE_BYTE_BUDGET = 2 * 1024 * 1024;
 
 /** The streak query reads at most this many distinct active days (newest first). */
 export const STREAK_LOOKBACK_DAYS = 400;
+
+/** The friend profile's activity chart covers this many local days, ending on the learner's last active day. */
+export const ACTIVITY_DAYS = 30;
 
 /** Israel's time zone: a new learner's `weekStart` is the Sunday of the current week there. */
 export const SERVER_TIME_ZONE = "Asia/Jerusalem";

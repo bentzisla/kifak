@@ -132,6 +132,20 @@ describe("friend payloads", () => {
     expect(ok(UserSummary, { ...full, relation: "self" })).toBe(true);
     expect(ok(UserSummary, { ...locked, relation: "self" })).toBe(false);
   });
+
+  it("carries the 30-day activity as local days, optional so an older server still parses", () => {
+    const full = { ...friend, relation: "following", locked: false, private: false, streakLongest: 30, totalXp: 4210 };
+    expect(UserSummary.parse(full)).not.toHaveProperty("activity30"); // an older server leaves it out
+    expect(UserSummary.parse({ ...full, activity30: [] })).toMatchObject({ activity30: [] });
+    const days = ["2026-09-15", "2026-10-12", "2026-10-14"];
+    expect(UserSummary.parse({ ...full, activity30: days })).toMatchObject({ activity30: days });
+    expect(ok(UserSummary, { ...full, activity30: ["2026-9-15"] })).toBe(false); // not a local day
+    expect(ok(UserSummary, { ...full, activity30: ["2026-10-14", 5] })).toBe(false);
+    expect(ok(UserSummary, { ...full, activity30: Array.from({ length: 31 }, (_, i) => `2026-09-${String((i % 28) + 1).padStart(2, "0")}`) })).toBe(false); // 30 days at most
+    // A locked summary has no stats at all, the chart included: an unknown key is dropped, not exposed.
+    const locked = { id: ID, displayName: "x", handle: "xyz", relation: "requested", locked: true, private: true };
+    expect(UserSummary.parse({ ...locked, activity30: days })).not.toHaveProperty("activity30");
+  });
 });
 
 describe("requests", () => {

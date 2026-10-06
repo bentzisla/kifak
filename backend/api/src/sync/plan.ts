@@ -3,6 +3,7 @@ import {
   MAX_BASELINES_PER_USER,
   MAX_EVENT_BYTES_PER_USER,
   MAX_EVENTS_PER_USER,
+  MAX_NEW_BYTES_PER_USER_PER_DAY,
   MAX_NEW_EVENTS_PER_USER_PER_DAY,
   MAX_PREFS_PER_USER_PER_DAY,
 } from "./limits";
@@ -21,10 +22,12 @@ export type PlanInput = {
     eventCount: number;
     eventBytes: number;
     baselineCount: number;
-    /** The UTC day `insCount` and `insPrefs` were counted on (null: never). They are zero on any other day. */
+    /** The UTC day `insCount`, `insPrefs` and `insBytes` were counted on (null: never). They are zero on any other day. */
     insDay: string | null;
     insCount: number;
     insPrefs: number;
+    /** Payload bytes stored on `insDay`. */
+    insBytes: number;
   };
   /** The UTC day of this request, YYYY-MM-DD. */
   today: string;
@@ -39,8 +42,8 @@ export type Plan = {
   /** Events refused for good. The device marks these done and never sends them again. */
   rejected: Rejection[];
   /**
-   * Events that would be stored but for a limit that passes (today's budget is used up, or the database is over its size
-   * guard). They are in neither `accepted` nor `rejected`, so the device keeps them unsynced and sends them again later.
+   * Events that would be stored but for a limit that passes (today's event or byte budget is used up, or the database is
+   * over its size guard). They are in neither `accepted` nor `rejected`, so the device keeps them unsynced and sends them again later.
    */
   deferred: string[];
 };
@@ -52,7 +55,7 @@ export type Plan = {
  * `too_many_sessions`), while new sessions count together with those stored and those earlier in the same push.
  *
  * The limits that never clear for that event (per-user storage, baselines, prefs per day, sessions per local day) come
- * before the two that pass with time (the daily budget, the database size guard): an event that can never be stored
+ * before the ones that pass with time (the daily event and byte budgets, the database size guard): an event that can never be stored
  * is rejected at once instead of being retried for ever behind the others.
  */
 export function planInserts(input: PlanInput): Plan {
@@ -64,6 +67,7 @@ export function planInserts(input: PlanInput): Plan {
   let baselines = input.stored.baselineCount;
   let addedToday = sameDay ? input.stored.insCount : 0;
   let prefsToday = sameDay ? input.stored.insPrefs : 0;
+  let bytesToday = sameDay ? input.stored.insBytes : 0;
 
   for (const c of input.candidates) {
     if (input.foreignIds.has(c.id)) {
@@ -88,7 +92,8 @@ export function planInserts(input: PlanInput): Plan {
       plan.rejected.push({ id: c.id, reason: "too_many_sessions" });
       continue;
     }
-    if (input.databaseFull || addedToday >= MAX_NEW_EVENTS_PER_USER_PER_DAY) {
+    // Per event, not per batch: an event too big for what is left of today's bytes waits, and a smaller one after it may still fit.
+    if (input.databaseFull || addedToday >= MAX_NEW_EVENTS_PER_USER_PER_DAY || bytesToday + c.bytes > MAX_NEW_BYTES_PER_USER_PER_DAY) {
       plan.deferred.push(c.id);
       continue;
     }
@@ -98,6 +103,7 @@ export function planInserts(input: PlanInput): Plan {
     if (c.type === "prefs") prefsToday += 1;
     count += 1;
     bytes += c.bytes;
+    bytesToday += c.bytes;
     addedToday += 1;
     plan.toInsert.push(c);
   }

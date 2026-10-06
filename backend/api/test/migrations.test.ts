@@ -16,7 +16,7 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits migrations", () => {
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget migrations", () => {
   it("creates the nine tables", async () => {
     expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "reports", "user_stats", "users"]);
   });
@@ -34,7 +34,7 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     expect(await columns("user_stats")).toEqual([
       "user_id", "total_xp", "week_xp", "week_start", "streak_current", "streak_longest",
       "last_active_day", "current_step_id", "learned_items", "strengthened_week", "updated_at", "event_count", "event_bytes",
-      "week_days_mask", "completed_lessons", "ins_day", "ins_count", "ins_prefs", "baseline_count",
+      "week_days_mask", "completed_lessons", "ins_day", "ins_count", "ins_prefs", "baseline_count", "ins_bytes", "activity_mask",
     ]);
     expect(await columns("follows")).toEqual(["follower_id", "followee_id", "status", "created_at"]);
     expect(await columns("blocks")).toEqual(["blocker_id", "blocked_id", "created_at"]);
@@ -91,6 +91,29 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     const refresh = await plan("SELECT * FROM auth_sessions WHERE refresh_hash = ?1 OR prev_refresh_hash = ?1", "h");
     expect(refresh).toContain("(refresh_hash=?)");
     expect(refresh).toContain("idx_auth_sessions_prev_refresh");
+  });
+
+  it("0006 fills activity_mask from the log of a learner who already has sessions, and only 29 days back from the last active day", async () => {
+    const migration = env.TEST_MIGRATIONS.find((m) => m.name.startsWith("0006"));
+    const update = migration?.queries.find((q) => q.trim().startsWith("UPDATE"));
+    expect(update).toBeDefined();
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO users (id, email, display_name, created_at) VALUES ('m1', 'm1@example.com', 'M', 'x'), ('m2', 'm2@example.com', 'N', 'x'), ('m3', 'm3@example.com', 'O', 'x')"),
+    ]);
+    const session = (id: string, user: string, day: string) =>
+      env.DB.prepare("INSERT INTO events (id, user_id, type, created_at, local_day, xp, payload) VALUES (?, ?, 'session', 'x', ?, 1, '{}')").bind(id, user, day);
+    await env.DB.batch([
+      // m1: the 14th (bit 0, twice: one bit), the 12th (bit 2), the 15th of September (29 days back: bit 29), the 14th of September (30 back: out)
+      session("m1a", "m1", "2026-10-14"), session("m1b", "m1", "2026-10-14"), session("m1c", "m1", "2026-10-12"),
+      session("m1d", "m1", "2026-09-15"), session("m1e", "m1", "2026-09-14"),
+      session("m2a", "m2", "2026-10-01"), // m2: only its own sessions count
+      env.DB.prepare("INSERT INTO user_stats (user_id, last_active_day, updated_at) VALUES ('m1', '2026-10-14', 'x'), ('m2', '2026-10-01', 'x'), ('m3', NULL, 'x')"),
+    ]);
+    await env.DB.prepare(update!).run();
+    const mask = async (u: string) => (await env.DB.prepare("SELECT activity_mask AS m FROM user_stats WHERE user_id = ?").bind(u).first<{ m: number }>())?.m;
+    expect(await mask("m1")).toBe(1 | (1 << 2) | (1 << 29));
+    expect(await mask("m2")).toBe(1);
+    expect(await mask("m3")).toBe(0); // no last active day: nothing to anchor on
   });
 
   it("leaves events.device_id NULL for a row written without one (what 0004 does to existing rows)", async () => {
