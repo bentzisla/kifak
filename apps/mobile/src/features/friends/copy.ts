@@ -123,7 +123,14 @@ export const copy = {
     reportSent: 'תודה, הדיווח נשלח.', // friend.report.sent
     notFoundTitle: 'המשתמש לא נמצא', // friend.notFound.title
     notFoundBody: 'ייתכן ששם המשתמש השתנה או שהחשבון הוסר.', // friend.notFound.body
+    // Shown only when the server did not send the 30-day list (an older server): then the week dots are all there is.
     activityNote: 'הנתונים הם של השבוע הנוכחי.',
+    activityTitle: 'פעילות לפי יום',
+    activity7Title: '7 הימים האחרונים',
+    activity30Title: '30 הימים האחרונים',
+    activityCount: (n: number, of: number) => `${n} מתוך ${of} ימים`,
+    activityA11y: (n: number, of: number) => `פעילות ב-${n} מתוך ${of} הימים האחרונים`,
+    activityLegend: 'ריבוע מלא הוא יום עם פעילות. הימים הם לפי השעון של החבר.',
     signedOutBody: 'התחברו כדי לראות פרופילים של חברים.',
   },
   add: {

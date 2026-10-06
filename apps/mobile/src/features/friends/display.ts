@@ -53,6 +53,29 @@ export function friendStreakNow(row: Pick<FriendRow, 'streakCurrent' | 'lastActi
   return dayDiff(row.lastActiveDay, today) <= 1 ? row.streakCurrent : 0;
 }
 
+// ---- The activity chart (7 and 30 days) ---------------------------------------------------------------------------
+
+export type ActivityDay = { day: string; active: boolean; today: boolean; /** 0 = Sunday, for the weekday letter. */ weekday: number };
+
+/**
+ * The last `count` days that end on the viewer's `today`, oldest first, each marked active when the friend had a session
+ * that day (`activity30`, the friend's own local days). Days after the friend's last active day are inactive by
+ * definition, and the server's list reaches 29 days back from that day, so any window that ends on or after it is
+ * complete. Returns null when the server sent no list (an older server): the screen then shows the week dots only.
+ * No XP, only whether the day had activity.
+ */
+export function activityDays(summary: { activity30?: readonly string[] }, today: string, count: 7 | 30): ActivityDay[] | null {
+  if (summary.activity30 === undefined) return null;
+  const active = new Set(summary.activity30);
+  return Array.from({ length: count }, (_, i) => {
+    const day = addLocalDays(today, i - (count - 1));
+    return { day, active: active.has(day), today: i === count - 1, weekday: weekdaySun0(day) };
+  });
+}
+
+/** How many of the days were active. */
+export const activeDayCount = (days: readonly ActivityDay[]): number => days.filter((d) => d.active).length;
+
 // ---- Last active --------------------------------------------------------------------------------------------------
 
 export type LastActive = { kind: 'none' } | { kind: 'today' } | { kind: 'yesterday' } | { kind: 'days'; n: number } | { kind: 'month' };

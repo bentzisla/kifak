@@ -5,6 +5,8 @@ import { course, getUnit } from '@/data/content';
 
 import { agoHe } from './ago';
 import {
+  activeDayCount,
+  activityDays,
   friendLevel,
   friendStreakNow,
   friendWeek,
@@ -214,6 +216,50 @@ describe('agoHe', () => {
   });
   it('reads a clock that runs behind as now', () => {
     expect(agoHe(t + 10 * 60_000, t)).toBe('עכשיו');
+  });
+});
+
+describe('activityDays: the 7- and 30-day chart', () => {
+  // 2026-10-14 is a Wednesday.
+  const summary = { activity30: ['2026-09-15', '2026-10-08', '2026-10-12', '2026-10-14'] };
+
+  it('is the last N days ending on the viewer\'s today, oldest first, each active when the friend had a session', () => {
+    const week = activityDays(summary, TODAY, 7)!;
+    expect(week.map((d) => d.day)).toEqual(['2026-10-08', '2026-10-09', '2026-10-10', '2026-10-11', '2026-10-12', '2026-10-13', '2026-10-14']);
+    expect(week.map((d) => (d.active ? 'x' : '.')).join('')).toBe('x...x.x');
+    expect(week.map((d) => d.today)).toEqual([false, false, false, false, false, false, true]);
+    expect(week.map((d) => d.weekday)).toEqual([4, 5, 6, 0, 1, 2, 3]); // Thursday .. Wednesday, Sunday = 0
+    expect(activeDayCount(week)).toBe(3);
+
+    const month = activityDays(summary, TODAY, 30)!;
+    expect(month).toHaveLength(30);
+    expect(month[0]!.day).toBe('2026-09-15'); // 29 days back, the oldest the server holds, is inside
+    expect(month[0]!.active).toBe(true);
+    expect(month.at(-1)).toMatchObject({ day: TODAY, today: true, active: true });
+    expect(activeDayCount(month)).toBe(4);
+    expect(month.filter((d) => d.today)).toHaveLength(1);
+  });
+
+  it('shows days after the friend\'s last active day as inactive, and a friend away for weeks as an empty chart', () => {
+    const away = activityDays({ activity30: ['2026-09-01', '2026-09-03'] }, TODAY, 30)!; // last seen six weeks ago
+    expect(activeDayCount(away)).toBe(0);
+    expect(activeDayCount(activityDays({ activity30: [] }, TODAY, 7)!)).toBe(0);
+  });
+
+  it('works across a month and a year boundary', () => {
+    const week = activityDays({ activity30: ['2026-12-31', '2027-01-02'] }, '2027-01-03', 7)!;
+    expect(week.map((d) => d.day)).toEqual(['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03']);
+    expect(week.map((d) => (d.active ? 'x' : '.')).join('')).toBe('...x.x.');
+  });
+
+  it('is null when the server sent no list, so the screen keeps the week dots and its note', () => {
+    expect(activityDays({}, TODAY, 7)).toBeNull();
+    expect(activityDays({ activity30: undefined }, TODAY, 30)).toBeNull();
+  });
+
+  it('carries no XP at all', () => {
+    const day = activityDays({ activity30: [TODAY] }, TODAY, 7)!.at(-1)!;
+    expect(Object.keys(day).sort()).toEqual(['active', 'day', 'today', 'weekday']);
   });
 });
 
