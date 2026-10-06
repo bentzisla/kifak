@@ -81,9 +81,81 @@ describe("scrubText", () => {
     expect(scrubText("failed for dana.cohen+test@example.co.il now")).toBe("failed for [email] now");
     expect(scrubText("mail דנה@דוגמה.קום.")).toBe("mail [email].");
     expect(scrubText("a@b.c and d@e.fg")).toBe("[email] and [email]");
-    // Not emails: a bare @handle and a source file in a Firefox frame.
-    expect(scrubText("see @dana.x")).toBe("see @dana.x");
+    // Not an email: a bare @handle (the handle rule takes it) and a source file in a Firefox frame (code, kept).
+    expect(scrubText("see @dana.x")).toBe("see @:handle.x");
     expect(scrubText("render@entry.js:1:2")).toBe("render@entry.js:1:2");
+  });
+
+  it("replaces @handles with @:handle: an @ and 3 or more word characters, ASCII or Hebrew", () => {
+    expect(scrubText("follow failed for @dana_cohen")).toBe("follow failed for @:handle");
+    expect(scrubText("@abc and @ab and @a1_")).toBe("@:handle and @ab and @:handle");
+    expect(scrubText("ask @dana, @dana. or (@dana)")).toBe("ask @:handle, @:handle. or (@:handle)");
+    expect(scrubText("no such user @דנהכהן")).toBe("no such user @:handle");
+    expect(scrubText("no such user @דנה_12")).toBe("no such user @:handle");
+    expect(scrubText("@dana@dana")).toBe("@:handle@:handle");
+    // Never both: an email is [email], not an email with a handle left over.
+    expect(scrubText("dana@example.com and @dana")).toBe("[email] and @:handle");
+    expect(scrubText("a@@@abc")).toBe("a@@@:handle");
+  });
+
+  it("keeps @scope/package names and the file of a stack frame: they are code, not people", () => {
+    for (const text of [
+      "Cannot find module '@app/core'",
+      "at /node_modules/@babel/core/index.js:1:2",
+      "at /node_modules/@expo/vector-icons/Icon.js:1:2",
+      "render@entry.js:1:2",
+      "render@index.android.bundle:1:2",
+    ]) {
+      expect(scrubText(text)).toBe(text);
+    }
+    // ... but a handle that merely sits next to such text is still removed.
+    expect(scrubText("@react-navigation/native failed for @dana")).toBe("@react-navigation/native failed for @:handle");
+  });
+
+  it("replaces every run of Hebrew or Arabic letters with :text, whatever the script around it", () => {
+    expect(scrubText("שגיאה בשם דנה")).toBe(":text :text :text");
+    expect(scrubText("خطأ في الاسم")).toBe(":text :text :text");
+    expect(scrubText("name דנה cohen, answer: مرحبا!")).toBe("name :text cohen, answer: :text!");
+    expect(scrubText("הכל(שלום)ok")).toBe(":text(:text)ok");
+    expect(scrubText("ש")).toBe(":text");
+    // Niqqud, final letters, Hebrew points and Arabic diacritics belong to the run.
+    expect(scrubText("שָׁלוֹם ךםןףץ")).toBe(":text :text");
+    expect(scrubText("مَرْحَبًا")).toBe(":text");
+    // The Arabic Supplement block and the presentation forms (copied text from a PDF, or joined glyphs from a font).
+    expect(scrubText("ݐݑݒ יִﬞײַ ﭐﭑ ﹰﹱ")).toBe(":text :text :text :text");
+  });
+
+  it("covers each range from its first to its last code point, and nothing next to it", () => {
+    for (const ch of ["֐", "א", "ۿ", "ݐ", "ݿ", "יִ", "﷿", "ﹰ", "\uFEFF"]) {
+      expect(scrubText(`a${ch}b`), `U+${ch.charCodeAt(0).toString(16)}`).toBe("a:textb");
+    }
+    // Just outside: Armenian (U+058F), Syriac (U+0700), the gap before Arabic Supplement (U+074F), Thaana (U+0780),
+    // the letter-like block before the Hebrew presentation forms (U+FB1C), variation selectors (U+FE00), the gap before
+    // Arabic Presentation Forms-B (U+FE6F) and the halfwidth forms (U+FF00).
+    for (const ch of ["֏", "܀", "ݏ", "ހ", "﬜", "︀", "﹯", "＀"]) {
+      expect(scrubText(`a${ch}b`), `U+${ch.charCodeAt(0).toString(16)}`).toBe(`a${ch}b`);
+    }
+  });
+
+  it("still turns long Arabic-Indic digit runs into [num] rather than :text", () => {
+    expect(scrubText("رقم ٠٥٠١٢٣٤٥٦٧")).toBe(":text [num]");
+    expect(scrubText("ثلاثة ۰۵۰۱۲۳")).toBe(":text [num]");
+  });
+
+  it("leaves code alone: no handle and no script means no change", () => {
+    for (const text of ["a@b", "me @ you", "@", "@@", "x @1 y", "price: 5 @ 3", "a:text", "[email]"]) {
+      expect(scrubText(text)).toBe(text);
+    }
+  });
+
+  it("runs in linear time on hostile input: many @ signs and a million Hebrew letters", () => {
+    const started = Date.now();
+    expect(scrubText("@a".repeat(500_000), 300).length).toBeLessThanOrEqual(300);
+    expect(scrubText("@" + "a".repeat(1_000_000), 300).length).toBeLessThanOrEqual(300);
+    expect(scrubText("ש".repeat(1_000_000))).toBe(":text");
+    expect(scrubText("@abc".repeat(100_000)).length).toBe(8 * 100_000);
+    expect(scrubText("א ".repeat(200_000)).length).toBe(6 * 200_000);
+    expect(Date.now() - started).toBeLessThan(3000);
   });
 
   it("removes JWT-like tokens, whole or partial", () => {
@@ -116,7 +188,7 @@ describe("scrubText", () => {
     expect(scrubText("phone 0501234567 ok")).toBe("phone [num] ok");
     expect(scrubText("123456")).toBe("[num]");
     expect(scrubText("12345 and 1.5 and 2026-10-05")).toBe("12345 and 1.5 and 2026-10-05");
-    expect(scrubText("رقم ٠٥٠١٢٣٤٥٦٧")).toBe("رقم [num]");
+    expect(scrubText("٠٥٠١٢٣٤٥٦٧")).toBe("[num]");
   });
 
   it("removes URL query strings", () => {
@@ -139,6 +211,7 @@ describe("scrubText", () => {
       "api:server:503:auth_unavailable",
       "Unexpected answer kind \"typing\", expected choice | match",
       "u01.l1 is missing",
+      "Cannot find module '@app/core'",
     ]) {
       expect(scrubText(text)).toBe(text);
     }
@@ -163,7 +236,8 @@ describe("scrubText", () => {
     const messy = [
       `Bearer ${"x".repeat(30)} for dana@example.com at /i/ABCDEFGHJK?x=1 id 0198f0a2-1b3c-7def-8123-456789abcdef call 0501234567`,
       "eyJabc.def.ghi and /Users/ben/x and render@entry.js:1:2",
-      "Bearer [token] [email] [id] [num] :param",
+      "Bearer [token] [email] [id] [num] :param @:handle :text",
+      "failed for @dana_cohen (דנה כהן) with @react-navigation/native and خطأ ٠٥٠١٢٣٤٥٦٧",
     ];
     for (const text of messy) {
       const once = scrubText(text);
@@ -198,6 +272,25 @@ describe("scrubStack", () => {
     expect(stack).toContain(".js:1:123456)");
     expect(stack).toContain("app.js:10:20");
     expect(stack).toContain("entry.js:1:2345678");
+  });
+
+  it("keeps the function@file shape of a Firefox/Safari frame, but scrubs handles and Hebrew in messages and names", () => {
+    const stack = scrubStack(
+      [
+        "Error: user @dana_cohen not found, name דנה כהן",
+        "render@https://x.dev/entry.js:1:2345678",
+        "@https://x.dev/@expo/metro/x.js:3:4",
+        "load@/Users/dana/app.js:5:6",
+        "    at Object.<anonymous> (/app/node_modules/@babel/core/index.js:7:8)",
+      ].join("\n"),
+    );
+    expect(stack.split("\n")).toEqual([
+      "Error: user @:handle not found, name :text :text",
+      "render@https://x.dev/entry.js:1:2345678",
+      "@https://x.dev/@expo/metro/x.js:3:4",
+      "load@/Users/[user]/app.js:5:6",
+      "    at Object.<anonymous> (/app/node_modules/@babel/core/index.js:7:8)",
+    ]);
   });
 
   it("does not exempt digits that are only shaped like a location in a message line", () => {

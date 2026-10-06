@@ -9,7 +9,8 @@ import { IsoTimestamp } from "./primitives";
  * (the schema is strict, so a client cannot add one), and the free-text fields go through the scrubbers below on the
  * device before sending and again in the Worker before logging. The scrubbers live here, in one place, so the two
  * sides cannot drift apart. They are written without lookbehind, Unicode property escapes or the `s`/`u` flags (they
- * run on Hermes as well as in V8) and are linear in the input, so a hostile 2 KB string cannot burn the Worker's CPU.
+ * run on Hermes as well as in V8; the Hebrew and Arabic ranges are plain `\uXXXX` character classes) and are linear in
+ * the input, so a hostile 2 KB string cannot burn the Worker's CPU.
  */
 
 export const CLIENT_ERROR_PLATFORMS = ["android", "ios", "web"] as const;
@@ -65,6 +66,19 @@ function scrubEmails(text: string): string {
   return out + text.slice(cursor);
 }
 
+/**
+ * `@handle`: an `@` and at least 3 word characters, ASCII or a Hebrew letter (handles can be Hebrew), then any more word
+ * characters and hyphens (so `@react-navigation` is one token). The 3 are a lower bound, a shorter `@ab` is left alone.
+ */
+const HANDLE = /@([\w\u05D0-\u05EA]{3,}[\w\u05D0-\u05EA-]*)/g;
+/** What follows `@name` in a Firefox/Safari stack frame (`render@entry.js:1:2`): a source file, not a person. */
+const SOURCE_FILE_AFTER = /^(?:\.[\w-]+)*\.(?:m?js|cjs|jsx?|tsx?|hbc|bundle|map)(?!\w)/i;
+/**
+ * A run of Hebrew or Arabic letters: the Hebrew and Arabic blocks, Arabic Supplement, and the Hebrew and Arabic
+ * presentation forms. Typed answers, names and messages of this app are in these scripts, and code is not. (The Arabic
+ * block also holds the Arabic-Indic digits; runs of 6 or more are `[num]` first, shorter ones are `:text` with the rest.)
+ */
+const SCRIPT_RUN = /[\u0590-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF]+/g;
 /** A run of ASCII digits or Arabic-Indic digits (٠-٩, ۰-۹) of at least 6. */
 const DIGIT_RUN = /[0-9٠-٩۰-۹]{6,}/g;
 /** Long base64 / base64url / hex runs: tokens, ids, UUIDs, hashes. */
@@ -77,6 +91,18 @@ const QUERY = /([^\s?])\?[^\s#"')\]>]+/g;
 const INVITE_PATH = /(\/(?:i|add)\/)[^\s/?#)"'\]]+/gi;
 const HOME_UNIX = /(\/(?:Users|home)\/)[^/\s)"']+/g;
 const HOME_WINDOWS = /([A-Za-z]:\\Users\\)[^\\\s)"']+/gi;
+
+/**
+ * `@dana_cohen` -> `@:handle`. An `@name` that is code stays: `@scope/package` (a module path or an import error, with or
+ * without hyphens in the scope) and the file of a Firefox/Safari frame (`render@entry.js:1:2`). Emails are gone by now.
+ */
+function scrubHandles(text: string): string {
+  if (!text.includes("@")) return text;
+  return text.replace(HANDLE, (match: string, _name: string, offset: number) => {
+    const after = text.slice(offset + match.length, offset + match.length + 64);
+    return after.startsWith("/") || SOURCE_FILE_AFTER.test(after) ? match : "@:handle";
+  });
+}
 
 /** Cuts to `max` code units without leaving half of a surrogate pair at the end. */
 function truncate(text: string, max: number): string {
@@ -95,10 +121,11 @@ function bound(text: string, limit: number): string {
 }
 
 /**
- * Removes what could identify a person from free text: emails, URL query strings, invite codes in paths, home
- * directory names, JWT-like tokens (`eyJ...`), bearer strings, any run of 24 or more base64/hex characters (also
- * UUIDs) and any run of 6 or more digits. Replacements are fixed words in brackets that no rule matches again, so
- * the function is idempotent. `max` truncates the result.
+ * Removes what could identify a person from free text: emails, `@handles` (to `@:handle`), URL query strings, invite
+ * codes in paths, home directory names, JWT-like tokens (`eyJ...`), bearer strings, any run of 24 or more base64/hex
+ * characters (also UUIDs), any run of 6 or more digits, and every run of Hebrew or Arabic letters (to `:text`: a name
+ * or an answer typed by the learner can be anything, and code is never in these scripts). Replacements are fixed words
+ * that no rule matches again, so the function is idempotent. `max` truncates the result.
  */
 export function scrubText(text: string, max: number = Number.POSITIVE_INFINITY): string {
   let s = Number.isFinite(max) ? bound(text, max * 4) : text;
@@ -106,9 +133,11 @@ export function scrubText(text: string, max: number = Number.POSITIVE_INFINITY):
   s = s.replace(INVITE_PATH, "$1:param");
   s = s.replace(HOME_UNIX, "$1[user]").replace(HOME_WINDOWS, "$1[user]");
   s = scrubEmails(s);
+  s = scrubHandles(s);
   s = s.replace(JWT, "[token]").replace(BEARER, "Bearer [token]");
   s = s.replace(LONG_RUN, "[id]");
   s = s.replace(DIGIT_RUN, "[num]");
+  s = s.replace(SCRIPT_RUN, ":text");
   return Number.isFinite(max) ? truncate(s, max) : s;
 }
 
@@ -120,9 +149,14 @@ const MAX_LINE = 1000;
 
 function scrubFrameLine(line: string): string {
   const cut = line.length > MAX_LINE ? line.slice(0, MAX_LINE) : line;
-  const location = V8_FRAME.test(cut) || JSC_FRAME.test(cut) ? FRAME_LOCATION.exec(cut) : null;
+  const jsc = !V8_FRAME.test(cut) && JSC_FRAME.test(cut);
+  const location = V8_FRAME.test(cut) || jsc ? FRAME_LOCATION.exec(cut) : null;
   if (location === null) return scrubText(cut);
-  return scrubText(cut.slice(0, location.index)) + location[0];
+  const head = cut.slice(0, location.index);
+  // `render@https://x.dev/entry.js`: the `@` there separates the function from its file, it is not a handle.
+  const at = jsc ? head.indexOf("@") : -1;
+  const scrubbed = at === -1 ? scrubText(head) : `${scrubText(head.slice(0, at))}@${scrubText(head.slice(at + 1))}`;
+  return scrubbed + location[0];
 }
 
 /** The first `CLIENT_ERROR_MAX_STACK_LINES` lines of a stack, each scrubbed (frame line:column numbers are kept), at most 2000 characters. */

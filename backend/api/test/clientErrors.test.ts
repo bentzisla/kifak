@@ -114,6 +114,21 @@ describe("POST /v1/client-errors", () => {
     expect(ClientErrorReport.safeParse(logReport).success).toBe(true);
   });
 
+  it("scrubs @handles and Hebrew or Arabic text before logging (library errors can carry both)", async () => {
+    const c = noDbClient();
+    const res = await c.send("POST", "/v1/client-errors", {
+      ...report,
+      name: "Error",
+      message: "follow failed for @dana_cohen (דנה כהן), answer مرحبا, module @app/core",
+      stack: "Error: no user @dana_cohen named שלום\n    at f (address at index.android.bundle:1:2)",
+    });
+    expect(res.status).toBe(204);
+    const line = JSON.parse(logged()[0]!);
+    expect(line.message).toBe("follow failed for @:handle (:text :text), answer :text, module @app/core");
+    expect(line.stack).toBe("Error: no user @:handle named :text\n    at f (address at index.android.bundle:1:2)");
+    expect(logged()[0]).not.toMatch(/dana|[\u0590-\u06FF]/);
+  });
+
   it("omits the optional fields when the report has none", async () => {
     const { stack: _s, route: _r, ...bare } = report;
     expect((await noDbClient().send("POST", "/v1/client-errors", bare)).status).toBe(204);

@@ -24,7 +24,10 @@
 
   // Workers Logs (free tier): the Worker's console output, so unexpected errors (src/http.ts) and the app's error reports
   // (POST /v1/client-errors) can be read in the dashboard under Workers > Logs. Nothing leaves Cloudflare.
-  "observability": { "enabled": true },
+  // invocation_logs: false switches off the automatic log line Cloudflare writes for every request: it holds the full
+  // request URL, and the URLs here carry personal data (invite codes in /i/<code> and /v1/invites/<code>, user ids in
+  // /v1/users/<id>/summary). Our own console lines (route PATTERNS only) stay on; logs.enabled follows "enabled".
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
 
   // The web app (W-01) and content packs (C-02) are static assets of this same Worker: one origin, no CORS.
   // ./dist-public is a build artefact: `pnpm assemble` (scripts/assemble-public.mjs) puts the Expo web export at /, the
