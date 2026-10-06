@@ -14,7 +14,7 @@ import type { StateCreator } from 'zustand';
 
 import { course, lexicon } from '../content';
 import { importanceOfId } from '../importance';
-import { playedLessons, statesOf, today } from './helpers';
+import { playedLessons, reviewStatesOf, today } from './helpers';
 import { effectiveLevels } from './outcome';
 import type { AppState } from './types';
 
@@ -50,7 +50,7 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
     // A unit test (ADR 0008 §6) plays the authored exercises as they are: no warm-up, no levels, no transforms, no latency grades.
     if (isUnitTestLessonId(lesson.id)) return {};
     const { prefs, challengeState, latencyHistory, cards, steps, path, lessonProgress } = get();
-    const states = statesOf(cards);
+    const states = reviewStatesOf(cards);
 
     let warmup: Exercise[] = [];
     if (states.length > 0 && !isCheckpointLessonId(lesson.id) && !isReviewLessonId(lesson.id)) {

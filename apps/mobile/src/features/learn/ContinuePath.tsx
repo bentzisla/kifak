@@ -1,4 +1,4 @@
-import { continueAction, continueLabel, type ContinueAction } from '@app/core';
+import { continueAction, continueLabel, stepIdOf, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 
@@ -34,7 +34,10 @@ export function useContinueAction(): ContinueAction {
   const dueCount = useAppStore((s) => s.dueCount);
   // The same inputs as the store's `continueAction()`, so the caption always names where Continue really goes.
   const reviewPressure = useAppStore((s) => s.reviewPressure);
-  return continueAction({ path: steps, state: { nextIndex }, dueReviewCount: dueCount, reviewPressure });
+  const reviewedStepId = useAppStore((s) => s.reviewedStepId);
+  const next = steps[nextIndex];
+  const reviewDone = next !== undefined && stepIdOf(next) === reviewedStepId;
+  return continueAction({ path: steps, state: { nextIndex }, dueReviewCount: dueCount, reviewPressure, reviewDone });
 }
 
 /**

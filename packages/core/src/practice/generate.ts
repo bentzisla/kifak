@@ -65,8 +65,11 @@ function normalizeHe(s: string): string {
   return s.replace(HE_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
-/** A word or chunk that stands alone: frames, grammar items and chunks with a blank (`___`) cannot be asked as is. */
-function isGeneratable(item: LexiconItem): boolean {
+/**
+ * A word or chunk that stands alone: frames, grammar items and chunks with a blank (`___`) cannot be asked as is.
+ * No review exercise can test such an item, so it must not count as due or be picked for a review.
+ */
+export function isReviewableItem(item: LexiconItem): boolean {
   if (item.kind !== 'word' && item.kind !== 'chunk') return false;
   const he0 = item.he[0];
   if (!he0 || normalizeHe(he0) === '') return false;
@@ -79,7 +82,7 @@ function poolOf(lexicon: Record<string, LexiconItem>): Pool {
   if (!pool) {
     const entries: PoolEntry[] = [];
     Object.values(lexicon).forEach((item, index) => {
-      if (!isGeneratable(item)) return;
+      if (!isReviewableItem(item)) return;
       entries.push({
         item,
         index,

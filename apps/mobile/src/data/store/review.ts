@@ -3,10 +3,13 @@ import {
   EXTRA_PRACTICE_ITEMS,
   PRACTICE_MAX_ITEMS,
   buildReviewLesson,
+  isDue,
   leechItems,
   pickExtraPracticeItems,
-  pickPracticeItems,
+  rankByPriority,
   recordActivity,
+  stepIdOf,
+  testedItems,
   type CardJson,
   type SessionSummary,
 } from '@app/core';
@@ -16,7 +19,7 @@ import { course, lexicon } from '../content';
 import { importanceOfId } from '../importance';
 import { newId } from '../ids';
 import { writeSession } from '../persist';
-import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, snapshotOf, statesOf, today } from './helpers';
+import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, reviewStatesOf, snapshotOf, statesOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshItems } from './refresh';
 import type { AppState } from './types';
@@ -33,6 +36,11 @@ export type ReviewSlice = {
   reviewLesson?: Lesson;
   /** True when the current review is "extra practice" (nothing was due). */
   reviewIsExtra: boolean;
+  /**
+   * The id of the path step that was next when the learner last finished a review (ADR 0009 §2): while it is still the
+   * next step, it opens without another review first. Device-local (`REVIEW_GATE_KEY`).
+   */
+  reviewedStepId: string | null;
 
   /**
    * Builds the review session (ADR 0008 §2-§3): the due items most worth reviewing first, ranked by importance x how
@@ -83,6 +91,20 @@ function buildReview(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>,
   });
 }
 
+/** `kv` key of `reviewedStepId`. Device-local, per store. */
+export const REVIEW_GATE_KEY = 'review_gate_step';
+
+/**
+ * `buildReview` for the first `PRACTICE_MAX_ITEMS` of `ranked` that get an exercise. An item no exercise can test is
+ * passed over, so it never takes the place of one that can be reviewed (and a review is never built around it).
+ */
+function buildReviewOfFirst(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>, cards: Record<string, CardJson>, ranked: readonly string[], now: Date): Lesson {
+  const wide = buildReview(state, cards, ranked, now);
+  const tested = new Set(wide.exercises.flatMap((e) => testedItems(e, lexicon)));
+  const items = ranked.filter((id) => tested.has(id)).slice(0, PRACTICE_MAX_ITEMS);
+  return items.length === ranked.length ? wide : buildReview(state, cards, items, now);
+}
+
 /**
  * The store update that makes `lesson` the review in progress, with the numbers that come from `cards`; an empty lesson
  * clears the review instead, so a failed build can never replay a stale one.
@@ -96,19 +118,21 @@ function reviewPatch(lesson: Lesson, cards: Record<string, CardJson>, now: Date,
 export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (set, get) => ({
   reviewLesson: undefined,
   reviewIsExtra: false,
+  reviewedStepId: null,
 
   async startReview(now) {
     const cards = await getRepo().getCards();
-    const states = statesOf(cards);
+    const states = reviewStatesOf(cards);
     // Clear any earlier review so a failed build can never replay a stale one.
     if (states.length === 0) {
       set({ reviewLesson: undefined });
       return undefined;
     }
-    const due = pickPracticeItems(states, now, PRACTICE_MAX_ITEMS, { importanceOf: importanceOfId });
+    const due = rankByPriority(states.filter((s) => isDue(s.card, now)), now, importanceOfId);
     const extra = due.length === 0;
-    const picked = extra ? pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }) : due;
-    const lesson = buildReview(get(), cards, picked.map((p) => p.itemId), now);
+    const lesson = extra
+      ? buildReview(get(), cards, pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }).map((p) => p.itemId), now)
+      : buildReviewOfFirst(get(), cards, due.map((p) => p.itemId), now);
     const patch = reviewPatch(lesson, cards, now, extra);
     set(patch);
     return patch.reviewLesson;
@@ -128,12 +152,12 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
 
   async startSectionRefresh(now) {
     const cards = await getRepo().getCards();
-    const items = sectionRefreshItems({ ...get(), cards }, now).slice(0, PRACTICE_MAX_ITEMS);
+    const items = sectionRefreshItems({ ...get(), cards }, now);
     if (items.length === 0) {
       set({ reviewLesson: undefined });
       return undefined;
     }
-    const patch = reviewPatch(buildReview(get(), cards, items, now), cards, now, false);
+    const patch = reviewPatch(buildReviewOfFirst(get(), cards, items, now), cards, now, false);
     set(patch);
     return patch.reviewLesson;
   },
@@ -154,7 +178,11 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       challengeMode: get().prefs.challenge,
     });
     const outcome = outcomeOf(written, get());
-    set({ streak });
+    // One finished review opens the next step (ADR 0009 §2), however many items are still due.
+    const next = get().steps[get().path.nextIndex];
+    const reviewedStepId = next ? stepIdOf(next) : null;
+    if (reviewedStepId !== null) await r.setKv(REVIEW_GATE_KEY, reviewedStepId);
+    set({ streak, reviewedStepId });
     await get().refreshDue(now);
     const [todayXp, totalXp, recentXpDays, xpHistory, goalXp] = await Promise.all([
       r.xpOnDay(day),

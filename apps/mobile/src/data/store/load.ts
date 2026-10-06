@@ -8,6 +8,7 @@ import { ensureBaseline, loadLessonRuns, loadNextIndex } from '../persist';
 import type { ProgressRepo, UserPrefs } from '../types';
 import { loadContentState, settlePath } from './contentSync';
 import { goalFor, loadCardSnapshot, loadRecentXpDays, loadXpHistory, today, type CardSnapshot } from './helpers';
+import { REVIEW_GATE_KEY } from './review';
 import type { AppState } from './types';
 
 /*
@@ -48,7 +49,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
   const baseline = await ensureBaseline(r, steps, now, newId);
   if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
   const nextIndex = await loadNextIndex(r, steps);
-  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, content, accountOwner, syncState, numbers] = await Promise.all([
+  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, content, accountOwner, syncState, numbers, reviewedStepId] = await Promise.all([
     r.getStreak(),
     r.getLessonProgress(),
     loadChallengeState(r),
@@ -58,6 +59,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     getAccountOwner(r),
     r.getSyncState(),
     loadNumbers(r, now, prefs.dailyGoalMinutes),
+    r.getKv(REVIEW_GATE_KEY),
   ]);
   return {
     ready: true,
@@ -75,6 +77,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     lastSyncAt: syncState.lastSyncAt,
     reviewLesson: undefined,
     reviewIsExtra: false,
+    reviewedStepId,
   };
 }
 

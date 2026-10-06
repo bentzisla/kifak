@@ -3,6 +3,7 @@ import {
   CHECKPOINT_PASS_XP,
   REVIEW_XP_MIN,
   checkpointLessonId,
+  isReviewableItem,
   newCard,
   review,
   stepIdOf,
@@ -279,7 +280,8 @@ describe('recordReviewResult', () => {
 
 const zeroLevels = { recognition: 0, production: 0, listening: 0, speaking: 0 };
 const isWord = (id: string) => lexicon[id]!.kind === 'word';
-const idsWithImportance = (tier: number) => Object.keys(lexicon).filter((id) => lexicon[id]!.importance === tier);
+/** Items a review can test (frames, grammar items and chunks with a blank are never due). */
+const idsWithImportance = (tier: number) => Object.keys(lexicon).filter((id) => lexicon[id]!.importance === tier && isReviewableItem(lexicon[id]!));
 const outcomes = (skill: SkillOutcome['skill'], n: number, firstTryCorrect = true): SkillOutcome[] =>
   Array.from({ length: n }, () => ({ skill, firstTryCorrect, weight: 1 }));
 

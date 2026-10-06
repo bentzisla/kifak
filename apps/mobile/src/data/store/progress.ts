@@ -6,6 +6,7 @@ import {
   emptyStreak,
   PACE_LOOKBACK_DAYS,
   recordActivity,
+  stepIdOf,
   type CardJson,
   type ContinueAction,
   type PathState,
@@ -115,7 +116,10 @@ export type ProgressSlice = {
    * the displayed streak follows because `displayedStreak` is read against the clock on every store update.
    */
   refreshDay(now?: Date): Promise<void>;
-  /** The Continue button's destination. A review starts when `reviewPressure` (not the raw `dueCount`) reaches 10. */
+  /**
+   * The Continue button's destination. A review starts when `reviewPressure` (not the raw `dueCount`) reaches 10, unless
+   * one was already finished for the step that is next (`reviewedStepId`).
+   */
   continueAction(now?: Date): ContinueAction;
   /** Streak to display now (0 once a full day was missed). */
   displayedStreak(now?: Date): number;
@@ -227,8 +231,10 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   },
 
   continueAction() {
-    const { steps, path, dueCount, reviewPressure } = get();
-    return coreContinueAction({ path: steps, state: path, dueReviewCount: dueCount, reviewPressure });
+    const { steps, path, dueCount, reviewPressure, reviewedStepId } = get();
+    const next = steps[path.nextIndex];
+    const reviewDone = next !== undefined && stepIdOf(next) === reviewedStepId;
+    return coreContinueAction({ path: steps, state: path, dueReviewCount: dueCount, reviewPressure, reviewDone });
   },
 
   displayedStreak(now = new Date()) {
@@ -270,6 +276,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       recentLessonRuns: [],
       reviewLesson: undefined,
       reviewIsExtra: false,
+      reviewedStepId: null,
       lessonProgress: {},
     });
     publishStatus();
