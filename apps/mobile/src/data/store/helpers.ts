@@ -1,0 +1,106 @@
+import type { Lesson } from '@app/content-schema';
+import {
+  ADAPTIVE_GOAL_DAYS,
+  XP_HISTORY_DAYS,
+  adaptiveGoalXp,
+  addLocalDays,
+  daysEndingOn,
+  isDue,
+  PACE_LOOKBACK_DAYS,
+  reviewPressure as coreReviewPressure,
+  toLocalDay,
+  type CardJson,
+  type ItemState,
+  type PathStep,
+} from '@app/core';
+import { getCalendars } from 'expo-localization';
+
+import { course } from '../content';
+import { importanceOfId } from '../importance';
+import { type LessonProgress, type ProgressRepo, type UserPrefs } from '../repo';
+import { getRepo } from '../stores';
+
+export { getRepo };
+
+const FALLBACK_TIME_ZONE = 'Asia/Jerusalem';
+
+/** Device time zone (IANA), falling back to Asia/Jerusalem. */
+export function deviceTimeZone(): string {
+  try {
+    return getCalendars()[0]?.timeZone ?? FALLBACK_TIME_ZONE;
+  } catch {
+    return FALLBACK_TIME_ZONE;
+  }
+}
+
+/** Every lesson of the course as it reads now: `course` is rebuilt when the learner's gender changes, so never cache this. */
+export const allLessons = (): Lesson[] => course.units.flatMap((u) => u.lessonsData);
+
+export const today = (now: Date): string => toLocalDay(now, deviceTimeZone());
+
+/** Local days before today, oldest → newest, length `count`. Calendar arithmetic, so a 23 h or 25 h DST day is not skipped. */
+export function daysBefore(now: Date, count: number): string[] {
+  return daysEndingOn(addLocalDays(today(now), -1), count);
+}
+
+/** Sparse XP totals for the profile graph window (idle days are filled with 0 in core). */
+export async function loadXpHistory(r: ProgressRepo, now: Date): Promise<Record<string, number>> {
+  return r.xpByDay(addLocalDays(today(now), -(XP_HISTORY_DAYS - 1)));
+}
+
+/** Today's goal in XP: the chosen minutes, adapted to the XP of the last days (see `adaptiveGoalXp`). */
+export async function goalFor(r: ProgressRepo, minutes: UserPrefs['dailyGoalMinutes'], now: Date): Promise<number> {
+  const days = daysBefore(now, ADAPTIVE_GOAL_DAYS);
+  const byDay = await r.xpByDay(days[0]!);
+  return adaptiveGoalXp(minutes, days.map((d) => byDay[d] ?? 0));
+}
+
+/** XP per day for the pace lookback window (oldest → newest). */
+export async function loadRecentXpDays(r: ProgressRepo, now: Date): Promise<number[]> {
+  const days = daysBefore(now, PACE_LOOKBACK_DAYS);
+  const byDay = await r.xpByDay(days[0]!);
+  return days.map((d) => byDay[d] ?? 0);
+}
+
+/** What the store derives from the learner's FSRS cards at one moment (one read of the cards, so the numbers agree). */
+export type CardSnapshot = {
+  /** Every card by item id. Internal: `sessionOptionsFor` picks the warm-up from it; screens should not select it. */
+  cards: Record<string, CardJson>;
+  /** Cards due at `now`. */
+  dueCount: number;
+  /** Importance-weighted due count (`reviewPressure`, ADR 0008 §2): Continue starts a review at 10. */
+  reviewPressure: number;
+  /** Items with a card, i.e. learned. */
+  learnedCount: number;
+  /** FSRS stability in days per learned item (the transliteration fades from 21 days, `shouldHideTranslit`). */
+  cardStability: Record<string, number>;
+};
+
+/** The `ItemState`s of a card map, the shape core's picking functions take. */
+export function statesOf(cards: Record<string, CardJson>): ItemState[] {
+  return Object.entries(cards).map(([itemId, card]) => ({ itemId, card }));
+}
+
+export function snapshotOf(cards: Record<string, CardJson>, now: Date): CardSnapshot {
+  const states = statesOf(cards);
+  return {
+    cards,
+    dueCount: states.filter((s) => isDue(s.card, now)).length,
+    reviewPressure: coreReviewPressure(states, now, importanceOfId),
+    learnedCount: states.length,
+    cardStability: Object.fromEntries(states.map((s) => [s.itemId, s.card.stability])),
+  };
+}
+
+export async function loadCardSnapshot(r: ProgressRepo, now: Date): Promise<CardSnapshot> {
+  return snapshotOf(await r.getCards(), now);
+}
+
+/** Lessons the learner has played: path lessons before the current step, plus replays (any lesson with progress). */
+export function playedLessons(steps: readonly PathStep[], nextIndex: number, progress: Record<string, LessonProgress>): Lesson[] {
+  const ids = new Set(Object.keys(progress));
+  steps.forEach((step, i) => {
+    if (i < nextIndex && step.kind === 'lesson') ids.add(step.lessonId);
+  });
+  return allLessons().filter((l) => ids.has(l.id));
+}

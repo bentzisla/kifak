@@ -1,6 +1,7 @@
 items:
 - id: w.baas
   kind: word
+  importance: 5
   text:
     ar: باص
     heTranslit: בַּאס
@@ -21,6 +22,7 @@ items:
   reviewStatus: draft
 - id: w.taksi
   kind: word
+  importance: 5
   text:
     ar: تكسي
     heTranslit: תַּכְּסִי
@@ -44,6 +46,7 @@ items:
   reviewStatus: draft
 - id: w.sayyaara
   kind: word
+  importance: 5
   text:
     ar: سيّارة
     heTranslit: סַיַּארַה
@@ -57,6 +60,7 @@ items:
   reviewStatus: draft
 - id: f.bil_X
   kind: frame
+  importance: 3
   text:
     ar: بالـ ___
     heTranslit: בִּלְ־ ___
@@ -70,6 +74,7 @@ items:
   reviewStatus: draft
 - id: f.keef_bawsal_la_X
   kind: frame
+  importance: 2
   text:
     ar: كيف بوصل لـ___؟
     heTranslit: כִּיף בַּוְצַל לַ־___?
@@ -86,6 +91,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_arooh
   kind: chunk
+  importance: 2
   text:
     ar: بدّي أروح
     heTranslit: בִּדִּי אַרוּח
@@ -102,6 +108,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_aji
   kind: chunk
+  importance: 3
   text:
     ar: بدّي أجي
     heTranslit: בִּדִּי אַגִ'י
@@ -115,6 +122,7 @@ items:
   reviewStatus: draft
 - id: w.raayeh
   kind: word
+  importance: 2
   text:
     ar: رايح / رايحة
     heTranslit: רַאיֵח / רַאיְחַה
@@ -139,6 +147,7 @@ items:
   reviewStatus: draft
 - id: f.raayeh_3ala_X
   kind: frame
+  importance: 1
   text:
     ar: رايح على ___ / رايحة على ___
     heTranslit: רַאיֵח עַלַא ___ / רַאיְחַה עַלַא ___
@@ -164,16 +173,17 @@ items:
   reviewStatus: draft
 - id: w.jaay
   kind: word
+  importance: 4
   text:
     ar: جاي / جايّة
-    heTranslit: גַ'אי / גַ'איֶّה
+    heTranslit: גַ'אי / גַ'איֶּה
     byGender:
       m:
         ar: جاي
         heTranslit: גַ'אי
       f:
         ar: جايّة
-        heTranslit: גַ'איֶّה
+        heTranslit: גַ'איֶּה
   he:
   - בא
   - באה
@@ -188,16 +198,17 @@ items:
   reviewStatus: draft
 - id: f.jaay_min_X
   kind: frame
+  importance: 2
   text:
     ar: جاي من ___ / جايّة من ___
-    heTranslit: גַ'אי מִן ___ / גַ'איֶّה מִן ___
+    heTranslit: גַ'אי מִן ___ / גַ'איֶּה מִן ___
     byGender:
       m:
         ar: جاي من ___
         heTranslit: גַ'אי מִן ___
       f:
         ar: جايّة من ___
-        heTranslit: גַ'איֶّה מִן ___
+        heTranslit: גַ'איֶּה מִן ___
   he:
   - בא מ־___
   - באה מ־___
@@ -209,6 +220,7 @@ items:
   reviewStatus: draft
 - id: c.ween_raayeh
   kind: chunk
+  importance: 2
   text:
     ar: وين رايح؟ / وين رايحة؟
     heTranslit: וֵין רַאיֵח? / וֵין רַאיְחַה?
@@ -237,6 +249,7 @@ items:
   reviewStatus: draft
 - id: w.3ala
   kind: word
+  importance: 1
   text:
     ar: على
     heTranslit: עַלַא
@@ -264,9 +277,10 @@ items:
   reviewStatus: draft
 - id: g.raayeh_jaay
   kind: grammar
+  importance: 2
   text:
     ar: رايح/رايحة · جاي/جايّة · الباص رايح · السيّارة رايحة
-    heTranslit: רַאיֵח/רַאיְחַה · גַ'אי/גַ'איֶّה · אִלְבַּאס רַאיֵח · אִסַּיַּארַה רַאיְחַה
+    heTranslit: רַאיֵח/רַאיְחַה · גַ'אי/גַ'איֶּה · אִלְבַּאס רַאיֵח · אִסַּיַּארַה רַאיְחַה
   he:
   - "בינוני תנועה: מסכים עם מי שהולך"
   audio: []
@@ -276,6 +290,7 @@ items:
   reviewStatus: draft
 - id: w.addaam
   kind: word
+  importance: 3
   text:
     ar: قدّام
     heTranslit: אֻדַּאם
@@ -289,6 +304,7 @@ items:
   reviewStatus: draft
 - id: w.wara
   kind: word
+  importance: 3
   text:
     ar: ورا
     heTranslit: וַרַא
@@ -302,6 +318,7 @@ items:
   reviewStatus: draft
 - id: w.jamb
   kind: word
+  importance: 3
   text:
     ar: جنب
     heTranslit: גַ'נְבּ
@@ -315,6 +332,7 @@ items:
   reviewStatus: draft
 - id: w.gharb
   kind: word
+  importance: 3
   text:
     ar: غرب
     heTranslit: ע'ַרְבּ
@@ -328,6 +346,7 @@ items:
   reviewStatus: draft
 - id: c.waqqif_hon
   kind: chunk
+  importance: 2
   text:
     ar: وقّف هون / وقّفي هون
     heTranslit: וַאְאֵף הוֹן / וַאְאְפִי הוֹן
@@ -356,6 +375,7 @@ items:
   reviewStatus: draft
 - id: c.itla3
   kind: chunk
+  importance: 2
   text:
     ar: اطلع / اطلعي
     heTranslit: אִטְלַע / אִטְלַעִי
@@ -384,6 +404,7 @@ items:
   reviewStatus: draft
 - id: c.inzel
   kind: chunk
+  importance: 2
   text:
     ar: انزل / انزلي
     heTranslit: אִנְזַל / אִנְזְלִי
@@ -405,6 +426,7 @@ items:
   reviewStatus: draft
 - id: c.brooh
   kind: chunk
+  importance: 3
   text:
     ar: بروح
     heTranslit: בְּרוּח
@@ -418,6 +440,7 @@ items:
   reviewStatus: draft
 - id: c.biji
   kind: chunk
+  importance: 3
   text:
     ar: بيجي
     heTranslit: בִּיגִ'י
@@ -432,6 +455,7 @@ items:
   reviewStatus: draft
 - id: c.btrooh
   kind: chunk
+  importance: 3
   text:
     ar: بتروح / بتروحي
     heTranslit: בִּתְרוּח / בִּתְרוּחִי
@@ -453,6 +477,7 @@ items:
   reviewStatus: draft
 - id: w.mit2akhkher
   kind: word
+  importance: 4
   text:
     ar: متأخّر / متأخّرة
     heTranslit: מִתְאַחַּ'ר / מִתְאַחַּ'רַה
@@ -474,6 +499,7 @@ items:
   reviewStatus: draft
 - id: w.sharq
   kind: word
+  importance: 5
   text:
     ar: شرق
     heTranslit: שַרְא
@@ -487,6 +513,7 @@ items:
   reviewStatus: draft
 - id: w.dawwar
   kind: word
+  importance: 4
   text:
     ar: دوّار
     heTranslit: דֻוַּאר
@@ -500,6 +527,7 @@ items:
   reviewStatus: draft
 - id: c.yalla_nrooh
   kind: chunk
+  importance: 3
   text:
     ar: يلّا نروح
     heTranslit: יַלַּא נְרוּח
@@ -520,6 +548,7 @@ items:
   reviewStatus: draft
 - id: w.tazkara
   kind: word
+  importance: 5
   text:
     ar: تذكرة
     heTranslit: תַזְכַּרַה
@@ -533,6 +562,7 @@ items:
   reviewStatus: draft
 - id: w.sawwaq
   kind: word
+  importance: 5
   text:
     ar: سوّاق
     heTranslit: סֻוַּאא
@@ -549,6 +579,7 @@ items:
   reviewStatus: draft
 - id: c.byoosal
   kind: chunk
+  importance: 3
   text:
     ar: بيوصل
     heTranslit: בִּיוּצַל
@@ -563,6 +594,7 @@ items:
   reviewStatus: draft
 - id: w.ishaara
   kind: word
+  importance: 5
   text:
     ar: إشارة
     heTranslit: אִשַׁארַה

@@ -1,6 +1,7 @@
 items:
 - id: w.sa3a
   kind: word
+  importance: 3
   text:
     ar: ساعة
     heTranslit: סַאעַה
@@ -17,6 +18,7 @@ items:
   reviewStatus: draft
 - id: c.addesh_issa3a
   kind: chunk
+  importance: 3
   text:
     ar: قدّيش الساعة؟
     heTranslit: אַדֵּיש אִסַּאעַה?
@@ -42,6 +44,7 @@ items:
   reviewStatus: draft
 - id: f.issa3a_X
   kind: frame
+  importance: 3
   text:
     ar: الساعة ___
     heTranslit: אִסַּאעַה ___
@@ -55,6 +58,7 @@ items:
   reviewStatus: draft
 - id: w.wahde
   kind: word
+  importance: 3
   text:
     ar: وحدة
     heTranslit: וַחְדֶה
@@ -68,6 +72,7 @@ items:
   reviewStatus: draft
 - id: w.tnteen
   kind: word
+  importance: 1
   text:
     ar: ثنتين
     heTranslit: תִנְתֵין
@@ -83,6 +88,7 @@ items:
   reviewStatus: draft
 - id: c.u_nuss
   kind: chunk
+  importance: 3
   text:
     ar: و نص
     heTranslit: וּנֻצּ
@@ -96,6 +102,7 @@ items:
   reviewStatus: draft
 - id: c.u_rub3
   kind: chunk
+  importance: 3
   text:
     ar: و ربع
     heTranslit: וּרֻבְּע
@@ -113,6 +120,7 @@ items:
   reviewStatus: draft
 - id: w.elyom
   kind: word
+  importance: 3
   text:
     ar: اليوم
     heTranslit: אִלְיוֹם
@@ -129,6 +137,7 @@ items:
   reviewStatus: draft
 - id: w.bukra
   kind: word
+  importance: 2
   text:
     ar: بكرا
     heTranslit: בֻּכְּרַא
@@ -151,6 +160,7 @@ items:
   reviewStatus: draft
 - id: w.mbareh
   kind: word
+  importance: 3
   text:
     ar: مبارح
     heTranslit: מְבַּארֵח
@@ -171,6 +181,7 @@ items:
   reviewStatus: draft
 - id: w.issobh
   kind: word
+  importance: 1
   text:
     ar: الصبح
     heTranslit: אִצֻּבְּח
@@ -188,6 +199,7 @@ items:
   reviewStatus: draft
 - id: w.elmasa
   kind: word
+  importance: 2
   text:
     ar: المسا
     heTranslit: אִלְמַסַא
@@ -205,6 +217,7 @@ items:
   reviewStatus: draft
 - id: w.elduhr
   kind: word
+  importance: 3
   text:
     ar: الظهر
     heTranslit: אִטּ'ֻהְר
@@ -221,6 +234,7 @@ items:
   reviewStatus: draft
 - id: w.leel
   kind: word
+  importance: 2
   text:
     ar: الليل
     heTranslit: אִלֵּיל
@@ -235,6 +249,7 @@ items:
   reviewStatus: draft
 - id: w.yom
   kind: word
+  importance: 2
   text:
     ar: يوم
     heTranslit: יוֹם
@@ -251,6 +266,7 @@ items:
   reviewStatus: draft
 - id: f.yom_X
   kind: frame
+  importance: 3
   text:
     ar: يوم ___
     heTranslit: יוֹם ___
@@ -264,6 +280,7 @@ items:
   reviewStatus: draft
 - id: w.elhad
   kind: word
+  importance: 3
   text:
     ar: الحد
     heTranslit: אִלְחַדּ
@@ -284,6 +301,7 @@ items:
   reviewStatus: draft
 - id: w.elitnen
   kind: word
+  importance: 5
   text:
     ar: الاثنين
     heTranslit: אִלְאִתְנֵין
@@ -297,6 +315,7 @@ items:
   reviewStatus: draft
 - id: w.eltalat
   kind: word
+  importance: 5
   text:
     ar: التلات
     heTranslit: אִתְּלַאת
@@ -320,6 +339,7 @@ items:
   reviewStatus: draft
 - id: w.elarba3
   kind: word
+  importance: 4
   text:
     ar: الأربع
     heTranslit: אִלְאַרְבַּע
@@ -340,6 +360,7 @@ items:
   reviewStatus: draft
 - id: w.elkhamis
   kind: word
+  importance: 3
   text:
     ar: الخميس
     heTranslit: אִלְח'ַמִיס
@@ -353,6 +374,7 @@ items:
   reviewStatus: draft
 - id: w.eljum3a
   kind: word
+  importance: 4
   text:
     ar: الجمعة
     heTranslit: אִלְג'ֻמְעַה
@@ -366,6 +388,7 @@ items:
   reviewStatus: draft
 - id: w.elsabt
   kind: word
+  importance: 4
   text:
     ar: السبت
     heTranslit: אִסַּבְּת
@@ -379,6 +402,7 @@ items:
   reviewStatus: draft
 - id: w.yomeen
   kind: word
+  importance: 4
   text:
     ar: يومين
     heTranslit: יוֹמֵין
@@ -392,6 +416,7 @@ items:
   reviewStatus: draft
 - id: w.sa3teen
   kind: word
+  importance: 5
   text:
     ar: ساعتين
     heTranslit: סַאעְתֵין
@@ -405,6 +430,7 @@ items:
   reviewStatus: draft
 - id: g.clock
   kind: grammar
+  importance: 5
   text:
     ar: الساعة وحدة · يومين · ساعتين
     heTranslit: אִסַּאעַה וַחְדֶה · יוֹמֵין · סַאעְתֵין
@@ -417,6 +443,7 @@ items:
   reviewStatus: draft
 - id: c.rah_aji
   kind: chunk
+  importance: 2
   text:
     ar: رح أجي
     heTranslit: רַח אַגִ'י
@@ -437,6 +464,7 @@ items:
   reviewStatus: draft
 - id: f.rah_aji_X
   kind: frame
+  importance: 2
   text:
     ar: رح أجي ___
     heTranslit: רַח אַגִ'י ___
@@ -449,6 +477,7 @@ items:
   reviewStatus: draft
 - id: w.maw3ed
   kind: word
+  importance: 3
   text:
     ar: موعد
     heTranslit: מַוְעֵד
@@ -463,6 +492,7 @@ items:
   reviewStatus: draft
 - id: w.ba3d
   kind: word
+  importance: 2
   text:
     ar: بعد
     heTranslit: בַּעְד
@@ -476,6 +506,7 @@ items:
   reviewStatus: draft
 - id: w.abl
   kind: word
+  importance: 5
   text:
     ar: قبل
     heTranslit: אַבְּל
@@ -492,6 +523,7 @@ items:
   reviewStatus: draft
 - id: w.usbu3
   kind: word
+  importance: 5
   text:
     ar: أسبوع
     heTranslit: אֻסְבּוּע

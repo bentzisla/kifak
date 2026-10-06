@@ -1,0 +1,94 @@
+# ADR 0007 · Optional Google accounts, a free backend, offline-first sync, friends and a web app
+
+- Status: **accepted** (Ben, 2026-10-05)
+- Supersedes: [ADR 0001](0001-no-business-features.md) §2 (no accounts), §4 (progress local only), §5 (no friends), §6 (minimal backend). ADR 0001 §1 (no payments, ads or IAP), §3 (no usage limits) and §7 (no product analytics) still hold.
+- Amends: [02-architecture.md](../02-architecture.md) 🔒 *Backend* and *Local data*. ADR 0004 (on-device speech) is unchanged.
+- Plan: [docs/plans/2026-10-next-level.md](../plans/2026-10-next-level.md) §3 has the full design; this ADR records the decisions.
+
+## Context
+Learners lose everything when they change or reset a phone, cannot learn on two devices, and cannot see friends who learn with them. iPhone users have no build yet. Running costs must stay at zero for now.
+
+## Decision
+
+### 1. Accounts: optional, Sign in with Google
+- **Optional.** The app still opens straight into onboarding and the first lesson, with no sign-up. After lesson 1, and from Profile, the app offers "save your progress" with **Sign in with Google**. Friends need an account; nothing else does.
+- The client obtains a Google **OpenID Connect ID token**. The backend verifies it against Google's JWKS (`iss`, `aud` in our client ids, `exp`, `email_verified`) and issues its own tokens: an **access token** (JWT, 1 hour) and a **refresh token** (random 256-bit, stored only as a SHA-256 hash, 180 days, rotated on every use, with reuse detection that revokes the session).
+- Tokens live in `expo-secure-store` on native and in `localStorage` on web.
+- **Account deletion** is in the app (Profile → Account) and on a web page served by the backend (Google Play requires both). It hard-deletes every row of the user.
+- **Sign in with Apple is deferred.** iPhone users use the web app (§5) until an iOS store build exists; Apple sign-in is then required by App Store guideline 4.8.
+
+### 2. Backend: Cloudflare Workers + D1 + Static Assets (free tier)
+- One Worker (`backend/api`, TypeScript, **Hono** router, **Drizzle** on **D1**). It serves:
+  - the API under `/v1/*`,
+  - content packs under `/content/*`,
+  - the web app at `/`.
+- Free limits: Workers 100k requests/day; D1 100k rows written and 5M rows read per day; static assets unlimited. Since 2026-09-01, D1 queries fail once a daily free limit is exceeded. The app is offline-first, so sync retries later and the learner notices nothing.
+- **Write budget rule:** one finished session = one event row (its reviews batched as JSON) plus one `user_stats` upsert.
+- **Portable:** Hono and Drizzle run on Node, Bun and Deno with SQLite or Postgres. No Cloudflare-only API is used outside one adapter file per binding.
+- GitHub keeps the code and CI, and deploys with `wrangler deploy` from Actions. GitHub Pages cannot run the API.
+- **Rejected:**
+  - Supabase free tier: pauses after 7 days without activity.
+  - Firebase Spark: no SQL, vendor lock-in.
+  - Google Identity-Aware Proxy: protects internal web apps behind a paid load balancer; it is not a consumer login.
+
+### 3. Offline-first sync: events, not state
+- The device database stays the source of truth for the UI. Each account has its own local database file (`arabic.<userId>.db`, plus `arabic.guest.db`). Signing out keeps the file by default.
+- User progress is stored as **immutable events** with client UUIDv7 ids: one `session` event per finished lesson, review, checkpoint or warm-up. It carries the step id, local day, XP, accuracy, the per-item FSRS grades with timestamps, and latencies.
+- Everything else is derived:
+
+  | Derived data | Source |
+  |---|---|
+  | FSRS cards | replay of `baseline` + `session` reviews, sorted by time |
+  | path | set of completed step ids; the next step is the first incomplete step after the furthest completed one |
+  | streak and XP history | session `local_day` + `xp` |
+
+- **Account prefs** are last-writer-wins on `updated_at`: name, address gender, Section 0 choice, daily goal, transliteration default, speech check. Device prefs are never synced.
+- Merging is a **set union by event id**, so it is commutative, idempotent and order-free. Two offline devices converge, and a guest database merges into an account on first sign-in.
+- **Protocol:** one endpoint, `POST /v1/sync {deviceId, schemaVersion, cursor, push[≤200]}` → `{accepted, rejected, pull, cursor, hasMore, stats}`. Shared Zod schemas live in `packages/sync-protocol`.
+- **Server checks:** schema validity, XP ≤ 50 per session, ≤ 40 sessions per day, timestamps clamped. The server keeps `user_stats` for friends.
+- **The path is stored as completed step ids** (`lesson:u01.l1`, `checkpoint:u05`), never as an index, so content updates cannot move a learner.
+- Recording a session is **one local transaction**.
+
+### 4. Content from the backend, kept offline
+- `tools/build-packs` also emits content packs:
+  - `manifest.json`
+  - `units/uNN.<hash>.json`
+  - `lexicon.<hash>.json`
+  - one `audio/uNN.<hash>.bin` clip bundle per unit
+- Packs are served as immutable static assets.
+- The app bundles **Section 1 (U01–U08) and the lexicon** as the first-run baseline. It downloads and keeps:
+  - every unit with a completed step (reviews need their exercises),
+  - the current unit,
+  - the next 2 units.
+
+  Each pack is hash-checked and swapped in atomically; on any failure the app falls back to the bundled content. `getLesson`, `getUnit` and `course` keep their signatures.
+- This supersedes ADR 0002's "content and audio are bundled in the app" and its "content packs over a CDN" cut.
+
+### 5. Web app for iPhone users (for now)
+- The Expo web export is deployed as static assets of the same Worker: one origin, so no CORS.
+- It is **installable from Safari** ("Add to Home Screen"): web app manifest, icons, `apple-mobile-web-app-*` meta tags, and a standalone display.
+- Google sign-in works on web. Progress is stored in per-account `localStorage` namespaces and synced like native.
+- Speech check stays off on web: record & compare, and "I said it right", still work.
+- A service worker for full offline web use is a later step. The web app needs the network on first load and works from cache after that, as far as the browser keeps it.
+
+### 6. Friends (no chat, no leagues)
+- One-way **follow**, by **handle** search (never by email or name) or by **invite link** (`/i/<code>` → `arabicduolingo://add/<code>`).
+- A **private account** switch makes follows need approval. Users can remove a follower or block someone, and hide from search.
+- **Friends tab:** the people you follow, **sorted by recent activity, never ranked by XP**. Each shows streak, active days this week, words strengthened this week, current unit, level and last active day. The friend profile adds the 7- and 30-day activity chart.
+- **Out of scope:** chat, leagues, leaderboards, comments, reactions and notifications about friends. Each needs its own ADR.
+
+### 7. Privacy
+We now store personal data: Google `sub`, email, display name, optional avatar URL, and learning events. That means:
+- data minimisation (no analytics),
+- no personal data in logs,
+- a privacy policy in Hebrew and English,
+- updated App Privacy labels and Play Data Safety,
+- deletion as in §1.
+
+This covers GDPR and the Israeli Privacy Protection Law (Amendment 13).
+
+## Consequences
+- 02-architecture §1, §2, §4, §6 and §7 are updated. `backend/*` joins the pnpm workspace.
+- The store checklist gains account deletion and, before an iOS build, Sign in with Apple.
+- The owner creates a free Cloudflare account and a Google Cloud OAuth client (Android, iOS and Web client ids). Until then the app runs exactly as today: guest-only and fully offline.
+- Uninstalling no longer loses progress for signed-in learners.

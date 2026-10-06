@@ -42,3 +42,32 @@ jobs:
         with:
           name: e2e-shots
           path: apps/mobile/e2e-shots
+
+  # Off until Ben has created the Cloudflare D1 database and set the repository variable CF_DEPLOY=1
+  # plus the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see backend/api/README.md).
+  # Deploys the Worker with the web app and the content packs as its static assets.
+  deploy-api:
+    needs: [check]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY == '1'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-api
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build-content # content packs (generated/packs), served under /content
+      - run: pnpm --filter @app/mobile export:web # the web app (apps/mobile/dist-web), served at /
+        env:
+          EXPO_OFFLINE: '1'
+      - run: pnpm --filter @app/api assemble # web export + packs + _headers -> backend/api/dist-public
+      - run: pnpm --filter @app/api exec wrangler d1 migrations apply arabic --remote
+      - run: pnpm --filter @app/api exec wrangler deploy

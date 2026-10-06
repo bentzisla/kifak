@@ -1,5 +1,9 @@
 // Web smoke test: onboarding, then plays every lesson and checkpoint of every unit with the authored answers and
 // expects every exercise to grade correct. Usage: pnpm --filter @app/mobile e2e:web  (G=f for feminine address).
+// E2E_UNITS=u01,u02 plays only those units and their checkpoints (a prefix of the course: the path is linear, so a unit
+// cannot be opened before the ones in front of it are done). The challenge engine's warm-ups and transforms would break
+// "answer by the authored list", so the page runs with window.__E2E_PLAIN__ (features/lesson/e2e.ts); the real flow
+// without the flag is what challenge.web.mjs plays.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -22,8 +26,16 @@ const shotsDir = path.resolve(here, '../e2e-shots'); fs.mkdirSync(shotsDir, { re
 const course = JSON.parse(fs.readFileSync(path.resolve(here, '../../../generated/content/course.json'), 'utf8'));
 const checkpointLesson = (unit) => ({ id: 'checkpoint.' + unit.id, exercises: [{ kind: 'dialogue', lines: unit.checkpoint.turns }] });
 const G = process.env.G || 'm';
+const only = (process.env.E2E_UNITS || '').split(',').map((x) => x.trim()).filter(Boolean);
+const units = only.length ? course.units.filter((u) => only.includes(u.id)) : course.units;
+const unknownUnits = only.filter((id) => !course.units.some((u) => u.id === id));
+if (unknownUnits.length || units.some((u, i) => u.id !== course.units[i].id)) {
+  console.log(`E2E_UNITS must name existing units starting at the first one (${course.units.slice(0, 3).map((u) => u.id).join(',')}...): got ${only.join(',')}`);
+  process.exit(2);
+}
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const p = await b.newPage({ viewport: { width: 400, height: 860 } });
+await p.addInitScript(() => { window.__E2E_PLAIN__ = true; });
 const errs = []; p.on('pageerror', e => { if (!/AbortError: The play\(\) request was interrupted/.test(String(e))) errs.push(String(e)); }); p.on('console', m => { if (m.type() === 'error' && !/AbortError: The play\(\) request was interrupted/.test(m.text())) errs.push(m.text()); });  // browser noise when a new clip replaces one that was still starting
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
@@ -104,6 +116,12 @@ async function playLesson(lesson) {
             else if (line.userTask === 'select') await click('option-' + line.answer);
             else { await tiles(rg(line.text).ar); await click('line-check'); }
           }
+          // Character lines after the last learner turn still wait for "הבא" before the dialogue is done.
+          for (let i = 0; i < 100 && !(await p.locator('[data-testid^="verdict-"]:visible').count()); i++) {
+            const next = p.locator('[data-testid="dialogue-next"]:visible').first();
+            if (await next.count()) await next.click({ timeout: 2000 }).catch(() => {});
+            await p.waitForTimeout(400);
+          }
           await pause(2500); break;
         default: throw new Error('unhandled ' + ex.kind);
       }
@@ -115,7 +133,7 @@ async function playLesson(lesson) {
   }
 }
 const t0 = Date.now();
-for (const unit of course.units) {
+for (const unit of units) {
   for (const lesson of unit.lessonsData) {
     if (stepNo++ > 0) { await openRow(lesson.id); }
     await playLesson(lesson);
@@ -137,15 +155,20 @@ const traced = await p.evaluate(() => (window.__audioTrace || []).length);
 const noClip = await audioProblems();
 const players = await p.evaluate(() => window.__audioPlayers || 0);
 await b.close(); server.close();
-if (traced < 200) { console.log(`only ${traced} audio requests traced: audio buttons are not exercised`); process.exit(1); }
-if (players > 1) { console.log(`${players} audio players were created (must be exactly 1: a player per clip leaks native AudioTracks)`); process.exit(1); }
+// Report every category before exiting, so one run shows all problems.
+let failed = false;
+// 200 audio requests for the whole course; fewer lessons (E2E_UNITS) trace proportionally fewer.
+const minTraced = Math.min(200, 8 * stepNo);
+if (traced < minTraced) { console.log(`only ${traced} audio requests traced (expected at least ${minTraced}): audio buttons are not exercised`); failed = true; }
+if (players > 1) { console.log(`${players} audio players were created (must be exactly 1: a player per clip leaks native AudioTracks)`); failed = true; }
 if (noClip.length) {
   const uniq = [...new Map(noClip.map((e) => [e.text, e])).values()];
   console.log(`${uniq.length} utterance(s) have no bundled audio clip (device voice / nothing):`);
   for (const e of uniq.slice(0, 40)) console.log('  ' + e.via + ': ' + e.text);
-  process.exit(1);
+  failed = true;
 }
-if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); process.exit(1); }
-if (errs.length) { console.log('console errors:', errs.slice(0, 8)); process.exit(1); }
+if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); failed = true; }
+if (errs.length) { console.log('console errors:', errs.slice(0, 8)); failed = true; }
+if (failed) process.exit(1);
 console.log(`Audio: ${traced} requests, all bundled clips`);
-console.log(`All ${course.units.length} units + checkpoints played end to end (address ${G}, ${Math.round((Date.now() - t0) / 1000)}s): every exercise correct`);
+console.log(`All ${units.length} units + checkpoints played end to end (address ${G}, ${Math.round((Date.now() - t0) / 1000)}s): every exercise correct`);

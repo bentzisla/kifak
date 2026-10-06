@@ -53,6 +53,48 @@ interface Hit {
   heTranslit: string;
 }
 
+/**
+ * One Arabic word of running text, normalized for lexicon matching (`normalizeArabic`), with the character range
+ * `[start, end)` of the whitespace-separated raw word it came from. This is the one tokenizer for "which lexicon
+ * items occur in this text": the tap-to-gloss lookup (a tapped word is one raw word) and the engine's constituent
+ * credit (`engine/constituents`) both go through it.
+ */
+export interface ArabicToken {
+  token: string;
+  start: number;
+  end: number;
+}
+
+export function arabicTokenSpans(text: string): ArabicToken[] {
+  const out: ArabicToken[] = [];
+  for (const m of text.matchAll(/\S+/g)) {
+    const start = m.index ?? 0;
+    const end = start + m[0].length;
+    for (const token of normalizeArabic(m[0]).split(' ')) if (token) out.push({ token, start, end });
+  }
+  return out;
+}
+
+/** The normalized tokens of `text` (see `arabicTokenSpans`). */
+export function arabicTokens(text: string): string[] {
+  return arabicTokenSpans(text).map((t) => t.token);
+}
+
+/**
+ * Every Arabic spelling under which `item` is recognised in running text, in match priority: the form for
+ * `gender` (the one on screen wins), then every gender form, accepted spellings, and hear-also variants.
+ * `heTranslit` is the transliteration that goes with the spelling.
+ */
+export function lexiconItemForms(item: LexiconItem, gender: Gender): { ar: string; heTranslit: string }[] {
+  const gendered = resolveGender(item.text, gender);
+  return [
+    { ar: gendered.ar, heTranslit: gendered.heTranslit },
+    ...allForms(item.text).map((f) => ({ ar: f.ar, heTranslit: f.heTranslit })),
+    ...(item.acceptedVariants ?? []).map((ar) => ({ ar, heTranslit: gendered.heTranslit })),
+    ...(item.hearAlso ?? []).map((h) => ({ ar: h.ar, heTranslit: h.heTranslit })),
+  ];
+}
+
 function hitsFor(token: string, lexicon: Record<string, LexiconItem>, gender: Gender): Hit[] {
   const key = normalizeArabic(token);
   if (!key) return [];
@@ -61,16 +103,7 @@ function hitsFor(token: string, lexicon: Record<string, LexiconItem>, gender: Ge
     if (item.kind !== 'word' && item.kind !== 'chunk') continue;
     const he = heG(item.he[0] ?? '', gender).trim();
     if (!he) continue;
-    const gendered = resolveGender(item.text, gender);
-    let matched: { ar: string; heTranslit: string } | undefined;
-    const consider = (ar: string, heTranslit: string) => {
-      if (!matched && normalizeArabic(ar) === key) matched = { ar, heTranslit };
-    };
-    // The learner's gender form wins when it is the thing on screen.
-    consider(gendered.ar, gendered.heTranslit);
-    if (!matched) for (const form of allForms(item.text)) consider(form.ar, form.heTranslit);
-    if (!matched) for (const v of item.acceptedVariants ?? []) consider(v, gendered.heTranslit);
-    if (!matched) for (const h of item.hearAlso ?? []) consider(h.ar, h.heTranslit);
+    const matched = lexiconItemForms(item, gender).find((f) => normalizeArabic(f.ar) === key);
     if (matched) out.push({ id: item.id, kind: item.kind, he, ar: matched.ar, heTranslit: matched.heTranslit });
   }
   return out;

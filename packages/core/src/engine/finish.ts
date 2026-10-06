@@ -1,6 +1,12 @@
 import type { ItemId, Lesson } from '@app/content-schema';
+import { SELF_GRADED_WEIGHT } from '../challenge/controller';
+import { LATENCY_PRODUCTION_KINDS, type LatencySample } from '../challenge/latency';
+import type { SkillOutcome } from '../challenge/outcomes';
+import { skillOf, type Skill } from '../challenge/skills';
 import { lessonXp } from '../progress';
 import type { Grade } from '../srs';
+import { isCheckpointLessonId } from './checkpoint';
+import { checkpointResult, type CheckpointResult } from './gate';
 import type { SessionState } from './session';
 
 export interface SessionSummary {
@@ -8,23 +14,112 @@ export interface SessionSummary {
   accuracy: number;
   xp: number;
   newItemsLearned: ItemId[];
-  /** One FSRS grade per tested item: wrong at least once -> again, else almost at least once -> hard, else good. */
+  /**
+   * One FSRS grade per item the lesson graded (a whole-text match, or an item inside a sentence) or introduced
+   * (`lesson.newItems`): wrong at least once -> again, else almost, weak or slow (latency) at least once -> hard,
+   * else easy (a fast first-try correct production answer) when flagged, else good.
+   * A new item with no in-lesson evidence is good: its intro card was its first exposure.
+   */
   itemGrades: { itemId: ItemId; grade: Grade }[];
   graded: number;
   firstTryCorrect: number;
+  /**
+   * One entry per graded first try (a dialogue: one per user line), for `applySkillOutcomes`. The skill is the
+   * AUTHORED kind's, so a transformed exercise still counts for the skill it was written for. Present only when the
+   * session was created with `createSession` opts or timing (the app always passes them).
+   */
+  skillOutcomes?: SkillOutcome[];
+  /** One entry per first-try answer that had timing (never a dialogue), kind = what the learner saw. Same presence rule. */
+  latencies?: LatencySample[];
+  /** Graded slots answered right on the first try whose shown kind is tile_build / type_ar / type_translit / listen_type. Same presence rule. */
+  productionFirstTryCorrect?: number;
+  /** Checkpoint lessons only (ADR 0008 §5): the first-try score, whether it passes, and the items of the missed lines. */
+  checkpoint?: CheckpointResult;
+  /**
+   * Only when the session had warm-up slots (`createSession` opts `warmup`; empty when none of them credited anything):
+   * the items whose grades in `itemGrades` came ONLY from warm-up slots (no lesson slot touched them and the lesson does
+   * not introduce them). The app grades these with `existingOnly`, so a warm-up never creates a card.
+   */
+  warmupItems?: ItemId[];
 }
 
 const SPEAK_KINDS = new Set<string>(['speak', 'speak_respond']);
+
+/** Slots that have a first-try verdict, in slot order. */
+function answeredSlots(state: SessionState): number[] {
+  return Object.keys(state.firstTry)
+    .map(Number)
+    .sort((a, b) => a - b);
+}
+
+const LINE_SKILL = { speak: 'speaking', select: 'recognition', tile_build: 'production' } as const satisfies Record<string, Skill>;
+
+function skillOutcomesOf(state: SessionState): SkillOutcome[] {
+  const out: SkillOutcome[] = [];
+  for (const slot of answeredSlots(state)) {
+    const slotEx = state.exercises[slot];
+    const info = state.firstTryInfo[slot];
+    if (!slotEx || !info) continue;
+    if (info.lines) {
+      for (const line of info.lines) {
+        if (line.skipped) continue; // a skipped line says nothing about the learner's speaking
+        out.push({
+          skill: LINE_SKILL[line.userTask],
+          firstTryCorrect: line.verdict !== 'wrong',
+          weight: line.self ? SELF_GRADED_WEIGHT : 1,
+        });
+      }
+      continue;
+    }
+    const skill = skillOf(slotEx.originalKind ?? slotEx.exercise.kind);
+    if (skill === undefined) continue;
+    out.push({ skill, firstTryCorrect: state.firstTry[slot] !== 'wrong', weight: info.self ? SELF_GRADED_WEIGHT : 1 });
+  }
+  return out;
+}
+
+function latenciesOf(state: SessionState): LatencySample[] {
+  const out: LatencySample[] = [];
+  for (const slot of answeredSlots(state)) {
+    const info = state.firstTryInfo[slot];
+    if (!info || info.ms === undefined || info.kind === 'dialogue') continue;
+    out.push({ kind: info.kind, ms: info.ms, firstTryCorrect: state.firstTry[slot] !== 'wrong' });
+  }
+  return out;
+}
+
+function productionFirstTryCorrectOf(state: SessionState): number {
+  return answeredSlots(state).filter((slot) => {
+    const info = state.firstTryInfo[slot];
+    return info !== undefined && LATENCY_PRODUCTION_KINDS.has(info.kind) && state.firstTry[slot] !== 'wrong';
+  }).length;
+}
+
+/** Items a warm-up slot graded that no lesson slot did and the lesson does not introduce. */
+function warmupOnlyItems(sources: NonNullable<SessionState['itemSources']>, lesson: Lesson): ItemId[] {
+  const lessonOwn = new Set([...sources.lesson, ...lesson.newItems]);
+  return sources.warmup.filter((id) => !lessonOwn.has(id));
+}
 
 export function finishSession(state: SessionState, lesson: Lesson): SessionSummary {
   const graded = state.totalGraded;
   const firstTryCorrect = Object.values(state.firstTry).filter((v) => v !== 'wrong').length;
   const accuracy = graded === 0 ? 1 : firstTryCorrect / graded;
-  const speakCount = state.exercises.filter((x) => SPEAK_KINDS.has(x.exercise.kind)).length;
+  // Count only speak exercises that were actually answered (have a firstTry entry).
+  // firstTry keys are slot indices into state.exercises.
+  const speakCount = state.exercises.reduce((count, ex, slot) => {
+    return count + (SPEAK_KINDS.has(ex.exercise.kind) && state.firstTry.hasOwnProperty(slot) ? 1 : 0);
+  }, 0);
   const itemGrades = Object.entries(state.itemOutcomes).map(([itemId, o]) => ({
     itemId,
-    grade: (o.wrong ? 'again' : o.almost ? 'hard' : 'good') as Grade,
+    grade: (o.wrong ? 'again' : o.almost || o.weak || o.slow ? 'hard' : o.easy ? 'easy' : 'good') as Grade,
   }));
+  const hasGrade = new Set(itemGrades.map((g) => g.itemId));
+  for (const itemId of lesson.newItems) {
+    if (hasGrade.has(itemId)) continue;
+    hasGrade.add(itemId);
+    itemGrades.push({ itemId, grade: 'good' });
+  }
   return {
     accuracy,
     xp: lessonXp({ accuracy, speakCount }),
@@ -32,5 +127,14 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
     itemGrades,
     graded,
     firstTryCorrect,
+    ...(state.tracking
+      ? {
+          skillOutcomes: skillOutcomesOf(state),
+          latencies: latenciesOf(state),
+          productionFirstTryCorrect: productionFirstTryCorrectOf(state),
+        }
+      : {}),
+    ...(isCheckpointLessonId(lesson.id) ? { checkpoint: checkpointResult(state) } : {}),
+    ...(state.itemSources ? { warmupItems: warmupOnlyItems(state.itemSources, lesson) } : {}),
   };
 }

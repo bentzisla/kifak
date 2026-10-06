@@ -1,6 +1,6 @@
 # ADR 0003 · Restore typing and speech recognition, guided path instead of "everything unlocked"
 
-- Status: **accepted** (Ben, 2026-10-01)
+- Status: **accepted** (Ben, 2026-10-01). §3 (Continue priority, checkpoints) is amended by [ADR 0008](0008-retention-and-challenge.md).
 - Amends: [ADR 0002](0002-v1-reliability-first.md). The three rows below replace the matching rows there. Everything else in 0002 still holds.
 
 ## 1. Typing exercises are back (`type_ar`, `listen_type`)

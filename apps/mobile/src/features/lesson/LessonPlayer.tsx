@@ -6,6 +6,7 @@ import {
   glossConcealFor,
   lookupHebrewGloss,
   heG,
+  introducedByLesson,
   introducedIdsAt,
   lookupWordGloss,
   skipListeningFromHere,
@@ -14,8 +15,10 @@ import {
   current,
   finishSession,
   isFinished,
+  isReviewLessonId,
   progress,
   submit,
+  unitIdOfLessonId,
   type Answer,
   type CheckResult,
   type SessionState,
@@ -26,14 +29,16 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
-import { course, getUnit, lexicon, useAppStore } from '@/data';
+import { course, getUnit, lexicon, useAppStore, type SessionOutcome } from '@/data';
 import { AppText, Button, Screen, space, useTheme } from '@/ui';
 
 import { ExerciseView } from './exercises';
 import { ExitDialog } from './components/ExitDialog';
 import { FeedbackSheet } from './components/FeedbackSheet';
 import { LessonHeader } from './components/LessonHeader';
+import { alignStart } from './components/layout';
 import { GlossProvider, WordGlossHint } from './components/WordGloss';
+import { e2ePlain } from './e2e';
 import { almostHaptic, correctHaptic, lightHaptic, wrongHaptic } from './haptics';
 import { useLastResult } from './result';
 
@@ -59,13 +64,30 @@ interface Props {
 export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const { theme } = useTheme();
   const prefs = useAppStore((s) => s.prefs);
-  const unitSection = getUnit(lesson.id.split('.')[0] ?? '')?.section ?? 1;
+  const steps = useAppStore((s) => s.steps);
+  const nextIndex = useAppStore((s) => s.path.nextIndex);
+  // A review has no unit of its own: use the unit of the learner's current path step.
+  const pathStep = steps[Math.min(nextIndex, steps.length - 1)];
+  const unitId =
+    unitIdOfLessonId(lesson.id) ??
+    (isReviewLessonId(lesson.id) && pathStep
+      ? pathStep.kind === 'lesson'
+        ? unitIdOfLessonId(pathStep.lessonId)
+        : pathStep.unitId
+      : undefined);
+  const unitSection = getUnit(unitId ?? '')?.section ?? 1;
   // Global transliteration switch; null = the section default (on in sections 0-2, docs/03 §10.1).
   const showTranslit = prefs.translit ?? unitSection <= 2;
   const gender = prefs.addressGender;
 
+  // The challenge engine's inputs (ADR 0008 §3-§5): challenge levels, the warm-up of due reviews, the learner's median
+  // answer times. The e2e harness plays the authored list, so it asks for none of them (see ./e2e).
   const [session, setSession] = useState<SessionState>(() =>
-    createSession(lesson, { skipSpeaking: !prefs.micOn, skipListening: !prefs.audioOn }),
+    createSession(
+      lesson,
+      { skipSpeaking: !prefs.micOn, skipListening: !prefs.audioOn },
+      e2ePlain ? {} : useAppStore.getState().sessionOptionsFor(lesson),
+    ),
   );
   const sessionRef = useRef(session);
   sessionRef.current = session;
@@ -83,10 +105,23 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const finishing = useRef(false);
   const scroll = useRef<ScrollView>(null);
 
-  const ctx = useMemo(() => ({ addressGender: gender, lexicon }), [gender]);
+  // Arabic shared by several lexicon items is graded as the one this lesson has already introduced (BUG-06).
+  const ctx = useMemo(
+    () => ({ addressGender: gender, lexicon, introducedBefore: introducedByLesson(lexicon, lessonOrder(course), lesson.id) }),
+    [gender, lesson.id],
+  );
   const cur = current(session);
   const feedback = session.phase === 'feedback' ? session.lastResult : undefined;
   const exerciseIndex = cur?.authoredIndex ?? -1;
+
+  // When the current slot was put on screen: the latency of an answer is `answeredAt - shownAt` (ADR 0008 §5). A new
+  // cursor is a new showing (a re-queued exercise comes back at a later cursor); `skipSpeakingFromHere` can also swap
+  // the slot under the same cursor.
+  const shownAt = useRef(Date.now());
+  const showing = `${session.cursor}:${cur?.slot ?? -1}`;
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, [showing]);
 
   const introducedIds = useMemo(
     () =>
@@ -143,7 +178,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     (a: Answer | undefined): CheckResult | undefined => {
       const s = sessionRef.current;
       if (!a || s.phase !== 'answering' || !current(s)) return undefined;
-      const { state, result } = submit(s, a, ctx);
+      const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() });
       sessionRef.current = state;
       setSession(state);
       (result.verdict === 'correct' ? correctHaptic : result.verdict === 'almost' ? almostHaptic : wrongHaptic)();
@@ -205,12 +240,13 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         }
         return;
       }
+      let outcome: SessionOutcome | undefined;
       try {
-        await useAppStore.getState().recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now: new Date() });
+        outcome = await useAppStore.getState().recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now: new Date() });
       } catch (e) {
         console.warn('[lesson] could not persist the result', e);
       }
-      useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex });
+      useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex, outcome });
       router.replace('/lesson-complete');
     })();
   }, [session, lesson, stepIndex, onFinish]);
@@ -252,12 +288,15 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           keyboardShouldPersistTaps="handled"
           onContentSizeChange={() => kind === 'dialogue' && scroll.current?.scrollToEnd({ animated: true })}
         >
+          {cur?.warmup ? <WarmupChip /> : null}
           {cur ? (
             <ExerciseView
-              key={`${session.cursor}`}
+              key={showing}
               exercise={cur.exercise}
               gender={gender}
               showTranslit={showTranslit}
+              // Challenge level 3 hides the slow-audio button until the first wrong answer (the re-queued retry shows it).
+              hideSlowAudio={!!cur.ui?.hideSlowAudio && !cur.isRetry}
               onAnswerChange={handleAnswerChange}
               disabled={session.phase === 'feedback'}
               result={feedback}
@@ -311,8 +350,26 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   );
 }
 
+/** Marks an interleaved review exercise that plays before the lesson's own (ADR 0008 §3). */
+function WarmupChip() {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View
+      testID="warmup-chip"
+      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
+      accessibilityLabel="חזרה קצרה"
+    >
+      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
+        חזרה קצרה
+      </AppText>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  chip: { alignSelf: alignStart, borderWidth: 1, borderRadius: 999, paddingHorizontal: space.s4, paddingVertical: space.s1, marginBottom: space.s4 },
   body: { flexGrow: 1, paddingHorizontal: space.gutter, paddingTop: space.s5, paddingBottom: space.s7 },
   bar: { paddingHorizontal: space.gutter, paddingTop: space.s3, paddingBottom: space.s5, gap: space.s2 },
   hint: { paddingHorizontal: space.gutter, paddingBottom: space.s2 },

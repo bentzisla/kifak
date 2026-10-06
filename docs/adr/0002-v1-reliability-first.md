@@ -1,6 +1,6 @@
 # ADR 0002 · v1 is reliability-first: cut complex Duolingo-style features
 
-- Status: **accepted** (Ben, 2026-10-01). **Partly amended by [ADR 0003](0003-typing-speech-guided-path.md)**: typing exercises, speech recognition and the unlocked lesson list are replaced there.
+- Status: **accepted** (Ben, 2026-10-01). **Partly amended by [ADR 0003](0003-typing-speech-guided-path.md)**: typing exercises, speech recognition and the unlocked lesson list are replaced there. **Also amended by [ADR 0007](0007-accounts-backend-sync-friends.md)** (content packs over the network) **and [ADR 0008](0008-retention-and-challenge.md)** (SRS inside lessons, generated single-item reviews, per-item transliteration fading, test-out).
 - Builds on: [ADR 0001](0001-no-business-features.md)
 
 ## Decision

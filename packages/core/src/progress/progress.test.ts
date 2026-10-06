@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { newCard, reviewPressure } from '../srs';
 import {
   REVIEW_DUE_THRESHOLD, completeStep, continueAction, continueLabel, dailyGoalProgress, dailyGoalXp,
   dayDiff, displayStreak, emptyStreak, lessonOrdinal, lessonXp, recordActivity, reviewXp, stepStatus,
-  toLocalDay, xpOnDay,
+  toLocalDay, unitIdOfLessonId, xpOnDay,
   type PathStep, type StreakState,
 } from './index';
 
@@ -101,10 +102,54 @@ describe('path', () => {
     expect(continueAction({ path, state: { nextIndex: 2 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
     expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
   });
+  it('Continue uses reviewPressure instead of dueReviewCount when given (ADR 0008 §2)', () => {
+    const at1 = { path, state: { nextIndex: 1 } };
+    // Pressure below the threshold wins over a high due count (many rare words are due).
+    expect(continueAction({ ...at1, dueReviewCount: 20, reviewPressure: 9.9 })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
+    // Pressure at the threshold wins over a low due count (a few core words are due).
+    expect(continueAction({ ...at1, dueReviewCount: 5, reviewPressure: 10 })).toEqual({ kind: 'review' });
+    expect(continueAction({ ...at1, dueReviewCount: 0, reviewPressure: REVIEW_DUE_THRESHOLD })).toEqual({ kind: 'review' });
+    // A pressure of 0 is a value, not "absent".
+    expect(continueAction({ ...at1, dueReviewCount: 50, reviewPressure: 0 })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
+    // Absent: dueReviewCount as before.
+    expect(continueAction({ ...at1, dueReviewCount: 10, reviewPressure: undefined })).toEqual({ kind: 'review' });
+    expect(continueAction({ ...at1, dueReviewCount: 9, reviewPressure: undefined })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
+    // Finished path + pressure: still a review.
+    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0, reviewPressure: 10 })).toEqual({ kind: 'review' });
+    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0, reviewPressure: 3 })).toEqual({ kind: 'finished' });
+  });
+  it('Continue with real review pressure: 5 core words due start a review, 12 rare ones do not', () => {
+    const now = new Date('2026-06-01T08:00:00Z');
+    const due = (n: number, prefix: string) =>
+      Array.from({ length: n }, (_, i) => ({ itemId: `${prefix}${i}`, card: { ...newCard(now), due: now.toISOString() } }));
+    const core = due(5, 'core');
+    const rare = due(12, 'rare');
+    const importanceOf = (id: string) => (id.startsWith('core') ? 1 : 5);
+    const pressure = (s: typeof core) => reviewPressure(s, now, importanceOf);
+    const at1 = { path, state: { nextIndex: 1 } };
+    expect(continueAction({ ...at1, dueReviewCount: core.length, reviewPressure: pressure(core) })).toEqual({ kind: 'review' });
+    expect(continueAction({ ...at1, dueReviewCount: rare.length, reviewPressure: pressure(rare) })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
+  });
   it('lessonOrdinal from path ids', () => {
     expect(lessonOrdinal('u01.l1')).toBe(1);
     expect(lessonOrdinal('u04.l12')).toBe(12);
     expect(lessonOrdinal('checkpoint.u01')).toBeUndefined();
+  });
+  it('unitIdOfLessonId extracts unit from lesson, checkpoint and review ids', () => {
+    // Regular lessons
+    expect(unitIdOfLessonId('u05.l3')).toBe('u05');
+    expect(unitIdOfLessonId('u01.l1')).toBe('u01');
+    expect(unitIdOfLessonId('u82.l16')).toBe('u82');
+    // Checkpoint lessons
+    expect(unitIdOfLessonId('checkpoint.u05')).toBe('u05');
+    expect(unitIdOfLessonId('checkpoint.u01')).toBe('u01');
+    // Review lessons return undefined
+    expect(unitIdOfLessonId('review.2026-10-05')).toBeUndefined();
+    expect(unitIdOfLessonId('review.2026-01-01')).toBeUndefined();
+    // Invalid ids
+    expect(unitIdOfLessonId('invalid')).toBeUndefined();
+    expect(unitIdOfLessonId('u05')).toBeUndefined();
+    expect(unitIdOfLessonId('')).toBeUndefined();
   });
   it('Continue labels name the destination honestly', () => {
     const lesson = continueLabel(

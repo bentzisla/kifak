@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
+import { localClipUri } from '@/data/packs/store';
 
 import { ttsAssets } from './ttsAssets';
 
@@ -43,11 +44,12 @@ export interface PlayOptions {
 const SLOW_RATE = 0.7;
 
 /**
- * Every playback request and how it was served, for the e2e (`window.__audioTrace` on web): `bundled` = the Azure
- * clip, `none` = no bundled clip (the device voice is never used: it reads Arabic as MSA).
+ * Every playback request and how it was served, for the e2e (`window.__audioTrace` on web): `downloaded` = an Azure
+ * clip from a content pack (native only), `bundled` = the Azure clip bundled in the app, `none` = no clip at all
+ * (the device voice is never used: it reads Arabic as MSA).
  */
-export const audioTrace: { text: string; via: 'bundled' | 'device' | 'none' }[] = [];
-function trace(text: string, via: 'bundled' | 'device' | 'none'): void {
+export const audioTrace: { text: string; via: 'downloaded' | 'bundled' | 'device' | 'none' }[] = [];
+function trace(text: string, via: 'downloaded' | 'bundled' | 'device' | 'none'): void {
   if (audioTrace.length < 5000) audioTrace.push({ text, via });
   if (typeof window !== 'undefined') (window as unknown as { __audioTrace?: typeof audioTrace }).__audioTrace = audioTrace;
 }
@@ -70,10 +72,10 @@ function resolveTarget(
 }
 
 /**
- * Audio backend: the pre-generated Azure neural-TTS mp3 bundled in the app (`ttsAssets`, keyed by
- * `ttsClipFor`, the same key tools/tts-azure/manifest.mjs generates), played with expo-audio.
- * There is no device-voice fallback. The phone's Arabic voice reads script as Modern Standard Arabic,
- * so a missing clip stays silent instead of inventing that pronunciation.
+ * Audio backend: the pre-generated Azure neural-TTS mp3, a downloaded one (content packs, `localClipUri`) or else the
+ * one bundled in the app (`ttsAssets`), both keyed by `ttsClipFor`, the same key tools/tts-azure/manifest.mjs
+ * generates, played with expo-audio. There is no device-voice fallback. The phone's Arabic voice reads script as
+ * Modern Standard Arabic, so a missing clip stays silent instead of inventing that pronunciation.
  */
 /**
  * ONE player for the whole app, reused for every clip (`replace`). A player per clip leaks a native AudioTrack each
@@ -132,23 +134,40 @@ function stopSpeech(): void {
   stopClip();
 }
 
-/** Plays a bundled clip; returns false (nothing started) when there is none or the player cannot be used. */
-function playBundled(source: TtsText, gender: 'm' | 'f', slow: boolean, speakerGender: 'm' | 'f' | undefined, hooks: { onStart: () => void; onEnd: () => void }): boolean {
-  const asset = ttsAssets[ttsClipFor(source, gender, speakerGender).key];
-  if (asset === undefined) return false;
+/**
+ * Plays the clip for `source`: a downloaded one if the content store has it, else the one bundled in the app. Returns how
+ * it was served, or undefined (nothing started) when there is no clip or the player cannot be used.
+ */
+function playBundled(
+  source: TtsText,
+  gender: 'm' | 'f',
+  slow: boolean,
+  speakerGender: 'm' | 'f' | undefined,
+  hooks: { onStart: () => void; onEnd: () => void },
+): 'downloaded' | 'bundled' | undefined {
+  const key = ttsClipFor(source, gender, speakerGender).key;
+  const candidates: { via: 'downloaded' | 'bundled'; asset: string | number }[] = [];
+  const downloaded = localClipUri(key);
+  if (downloaded !== undefined) candidates.push({ via: 'downloaded', asset: downloaded });
+  const bundled = ttsAssets[key];
+  if (bundled !== undefined) candidates.push({ via: 'bundled', asset: bundled });
+  if (candidates.length === 0) return undefined;
   ensurePlaybackMode();
-  try {
-    const p = getPlayer();
-    currentHooks = hooks;
-    p.replace(asset);
-    p.setPlaybackRate(slow ? SLOW_RATE : 1, 'high');
-    hooks.onStart();
-    p.play();
-    return true;
-  } catch {
-    currentHooks = null;
-    return false;
+  for (const { via, asset } of candidates) {
+    try {
+      const p = getPlayer();
+      currentHooks = hooks;
+      p.replace(asset);
+      p.setPlaybackRate(slow ? SLOW_RATE : 1, 'high');
+      hooks.onStart();
+      p.play();
+      return via;
+    } catch {
+      // the downloaded file could not be played: try the bundled clip
+      currentHooks = null;
+    }
   }
+  return undefined;
 }
 
 function playClip(
@@ -159,7 +178,8 @@ function playClip(
 ): void {
   stopSpeech();
   const slow = opts.slow ?? false;
-  if (playBundled(resolved.source, gender, slow, opts.speakerGender, hooks)) return trace(resolved.text, 'bundled');
+  const via = playBundled(resolved.source, gender, slow, opts.speakerGender, hooks);
+  if (via) return trace(resolved.text, via);
   trace(resolved.text, 'none');
   hooks.onEnd();
 }

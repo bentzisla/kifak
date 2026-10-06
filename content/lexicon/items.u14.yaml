@@ -1,6 +1,7 @@
 items:
 - id: w.matbakh
   kind: word
+  importance: 5
   text:
     ar: مطبخ
     heTranslit: מַטְבַּח'
@@ -14,6 +15,7 @@ items:
   reviewStatus: draft
 - id: w.ghurfe
   kind: word
+  importance: 3
   text:
     ar: غرفة
     heTranslit: ע'ֻרְפֶה
@@ -31,6 +33,7 @@ items:
   reviewStatus: draft
 - id: w.nom
   kind: word
+  importance: 5
   text:
     ar: نوم
     heTranslit: נוֹם
@@ -44,6 +47,7 @@ items:
   reviewStatus: draft
 - id: w.salon
   kind: word
+  importance: 5
   text:
     ar: صالون
     heTranslit: סַאלוֹן
@@ -64,6 +68,7 @@ items:
   reviewStatus: draft
 - id: w.maktab
   kind: word
+  importance: 5
   text:
     ar: مكتب
     heTranslit: מַכְתַבּ
@@ -78,6 +83,7 @@ items:
   reviewStatus: draft
 - id: w.madrase
   kind: word
+  importance: 3
   text:
     ar: مدرسة
     heTranslit: מַדְרַסֶה
@@ -91,6 +97,7 @@ items:
   reviewStatus: draft
 - id: w.bab
   kind: word
+  importance: 5
   text:
     ar: باب
     heTranslit: בַּאבּ
@@ -104,6 +111,7 @@ items:
   reviewStatus: draft
 - id: w.miftaah
   kind: word
+  importance: 4
   text:
     ar: مفتاح
     heTranslit: מִפְתַאח
@@ -117,6 +125,7 @@ items:
   reviewStatus: draft
 - id: w.shubbak
   kind: word
+  importance: 5
   text:
     ar: شباك
     heTranslit: שֻׁבַּאכּ
@@ -130,6 +139,7 @@ items:
   reviewStatus: draft
 - id: w.takht
   kind: word
+  importance: 4
   text:
     ar: تخت
     heTranslit: תַחְ'תּ
@@ -147,6 +157,7 @@ items:
   reviewStatus: draft
 - id: w.khazane
   kind: word
+  importance: 5
   text:
     ar: خزانة
     heTranslit: ח'ַזַאנֶה
@@ -164,6 +175,7 @@ items:
   reviewStatus: draft
 - id: w.daftar
   kind: word
+  importance: 4
   text:
     ar: دفتر
     heTranslit: דַפְתַר
@@ -177,6 +189,7 @@ items:
   reviewStatus: draft
 - id: c.sakker
   kind: chunk
+  importance: 1
   text:
     ar: سكّر / سكّري
     heTranslit: סַכֵּר / סַכְּרִי
@@ -201,6 +214,7 @@ items:
   reviewStatus: draft
 - id: c.iftah
   kind: chunk
+  importance: 3
   text:
     ar: افتح / افتحي
     heTranslit: אִפְתַּח / אִפְתַּחִי
@@ -222,6 +236,7 @@ items:
   reviewStatus: draft
 - id: c.ma3i
   kind: chunk
+  importance: 1
   text:
     ar: معي
     heTranslit: מַעִי
@@ -239,6 +254,7 @@ items:
   reviewStatus: draft
 - id: c.ma3ak
   kind: chunk
+  importance: 2
   text:
     ar: معك / معكِ
     heTranslit: מַעַכּ / מַעִכּ
@@ -259,6 +275,7 @@ items:
   reviewStatus: draft
 - id: f.X_ma3i
   kind: frame
+  importance: 1
   text:
     ar: ___ معي / معك / معكِ
     heTranslit: ___ מַעִי / מַעַכּ / מַעִכּ
@@ -280,6 +297,7 @@ items:
   reviewStatus: draft
 - id: c.ili
   kind: chunk
+  importance: 3
   text:
     ar: إلي
     heTranslit: אִלִי
@@ -301,6 +319,7 @@ items:
   reviewStatus: draft
 - id: f.X_ili
   kind: frame
+  importance: 2
   text:
     ar: ___ إلي / إلك / إلكِ
     heTranslit: ___ אִלִי / אִלַכּ / אִלִכּ
@@ -322,6 +341,7 @@ items:
   reviewStatus: draft
 - id: c.3alayy
   kind: chunk
+  importance: 1
   text:
     ar: عليّ
     heTranslit: עַלַיּ
@@ -335,6 +355,7 @@ items:
   reviewStatus: draft
 - id: g.prep_pronoun
   kind: grammar
+  importance: 5
   text:
     ar: معي · معك/معكِ · معو · معها · معنا · إلي · إلك/إلكِ · إلو · إلها · إلنا · عليّ · عليك/عليكِ · عليه · عليها · علينا · فيها · فيه
     heTranslit: מַעִי · מַעַכּ/מַעִכּ · מַעֹו · מַעְהַא · מַעְנַא · אִלִי · אִלַכּ/אִלִכּ · אִלֹו · אִלְהַא · אִלְנַא · עַלַיּ · עַלַיכּ/עַלַיְכִּ · עַלֵיה · עַלֵיהַא · עַלֵינַא · פִיהַא · פִיה
@@ -354,6 +375,7 @@ items:
   reviewStatus: draft
 - id: c.illi
   kind: chunk
+  importance: 3
   text:
     ar: اللي
     heTranslit: אִלִּי
@@ -371,6 +393,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_arawweh
   kind: chunk
+  importance: 2
   text:
     ar: بدّي أروّح
     heTranslit: בִּדִּי אַרַוֵּח
@@ -391,6 +414,7 @@ items:
   reviewStatus: draft
 - id: f.biddi_arawweh_X
   kind: frame
+  importance: 1
   text:
     ar: بدّي أروّح ___
     heTranslit: בִּדִּי אַרַוֵּח ___
@@ -404,6 +428,7 @@ items:
   reviewStatus: draft
 - id: w.ijtimaa3
   kind: word
+  importance: 4
   text:
     ar: اجتماع
     heTranslit: אִגְ'תִמַאע
@@ -418,6 +443,7 @@ items:
   reviewStatus: draft
 - id: f.endi_ijtimaa3_X
   kind: frame
+  importance: 2
   text:
     ar: عندي اجتماع ___
     heTranslit: עִנְדִי אִגְ'תִמַאע ___
@@ -431,6 +457,7 @@ items:
   reviewStatus: draft
 - id: g.idafa_ta
   kind: grammar
+  importance: 5
   text:
     ar: غرفة النوم · مدرسة جودي · ساعة الاجتماع · سيارة كريم
     heTranslit: ע'ֻרְפִת אִנּוֹם · מַדְרַסִת ג'וּדִי · סַאעִת אִלְאִגְ'תִמַאע · סַיַּארִת כַּרִים
@@ -443,6 +470,7 @@ items:
   reviewStatus: draft
 - id: w.risale
   kind: word
+  importance: 3
   text:
     ar: رسالة
     heTranslit: רִסַאלֶה
@@ -456,6 +484,7 @@ items:
   reviewStatus: draft
 - id: w.istiraha
   kind: word
+  importance: 5
   text:
     ar: استراحة
     heTranslit: אִסְתִרַאחַה
@@ -473,6 +502,7 @@ items:
   reviewStatus: draft
 - id: c.fiha
   kind: chunk
+  importance: 4
   text:
     ar: فيها / فيه
     heTranslit: פִיהַא / פִיה
@@ -487,6 +517,7 @@ items:
   reviewStatus: draft
 - id: c.3aleeh
   kind: chunk
+  importance: 3
   text:
     ar: عليه / عليها
     heTranslit: עַלֵיה / עַלֵיהַא
@@ -501,6 +532,7 @@ items:
   reviewStatus: draft
 - id: c.ilo
   kind: chunk
+  importance: 2
   text:
     ar: إلو / إلها
     heTranslit: אִלֹו / אִלְהַא

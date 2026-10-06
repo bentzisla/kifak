@@ -28,6 +28,54 @@ export function reviewXp(): number {
   return REVIEW_XP;
 }
 
+// ---- XP v2 (ADR 0008 §5): XP pays for learning, not tapping ----------------------------------------------------
+
+/** Lesson base XP, the 100% bonus and the production cap are the v1 constants; replays of a recent perfect lesson pay this. */
+export const REPLAY_XP = 2;
+/** +1 per first-try-correct production exercise, up to this many. */
+export const PRODUCTION_BONUS_MAX_XP = 5;
+export const REVIEW_XP_MIN = 2;
+export const REVIEW_XP_MAX = 20;
+export const CHECKPOINT_PASS_XP = 15;
+export const CHECKPOINT_FAIL_XP = 5;
+
+/**
+ * Lesson XP v2: 10, +5 at 100% accuracy, +1 per first-try-correct production exercise (at most +5). A replay of a
+ * lesson completed less than 24 h ago with at least 95% (`replayOfRecentPerfect`, decided by the app) earns exactly 2.
+ * `accuracy` is a fraction 0..1. XP is never reduced for mistakes.
+ */
+export function lessonXpV2(input: {
+  accuracy: number;
+  productionFirstTryCorrect?: number;
+  replayOfRecentPerfect?: boolean;
+}): number {
+  if (input.replayOfRecentPerfect) return REPLAY_XP;
+  const production = Number.isFinite(input.productionFirstTryCorrect) ? Math.floor(input.productionFirstTryCorrect!) : 0;
+  return (
+    LESSON_XP +
+    (input.accuracy >= 1 ? PERFECT_BONUS_XP : 0) +
+    Math.min(PRODUCTION_BONUS_MAX_XP, Math.max(0, production))
+  );
+}
+
+/** Review XP v2: `clamp(round(items reviewed x accuracy), 2, 20)`. `accuracy` is a fraction 0..1. */
+export function reviewXpV2(input: { itemsReviewed: number; accuracy: number }): number {
+  const raw = Math.round(input.itemsReviewed * input.accuracy);
+  return Math.min(REVIEW_XP_MAX, Math.max(REVIEW_XP_MIN, Number.isFinite(raw) ? raw : 0));
+}
+
+/** An unassessed checkpoint pass (every speaking line skipped, or the dialogue dropped because the mic is off) earns this. */
+export const CHECKPOINT_UNASSESSED_XP = 5;
+
+/**
+ * Checkpoint XP: a pass earns 15, a failed try 5. `assessed` is `CheckpointResult.assessed`: `false` (nothing was
+ * assessed, the learner is let through) earns 5 whatever `passed` says; omitted counts as assessed.
+ */
+export function checkpointXp(passed: boolean, assessed?: boolean): number {
+  if (assessed === false) return CHECKPOINT_UNASSESSED_XP;
+  return passed ? CHECKPOINT_PASS_XP : CHECKPOINT_FAIL_XP;
+}
+
 export function xpOnDay(log: readonly XpLogEntry[], day: LocalDay): number {
   return log.reduce((sum, e) => (e.localDay === day ? sum + e.amount : sum), 0);
 }

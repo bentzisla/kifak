@@ -1,3 +1,7 @@
+import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
+import { isReviewLessonId } from '../practice/review';
+import { isUnitTestLessonId, unitIdOfUnitTest } from '../engine/unittest';
+
 export type PathStep =
   | { kind: 'lesson'; lessonId: string }
   | { kind: 'checkpoint'; unitId: string };
@@ -43,6 +47,15 @@ export function lessonOrdinal(lessonId: string): number | undefined {
   if (!m) return undefined;
   const n = Number.parseInt(m[1]!, 10);
   return Number.isFinite(n) ? n : undefined;
+}
+
+/** Unit of a lesson id: `u05.l3`, `checkpoint.u05` and `unittest.u05` → `u05`; reviews (`review.<day>`) and anything else → undefined. */
+export function unitIdOfLessonId(lessonId: string): string | undefined {
+  if (isCheckpointLessonId(lessonId)) return lessonId.slice(CHECKPOINT_LESSON_PREFIX.length);
+  if (isUnitTestLessonId(lessonId)) return unitIdOfUnitTest(lessonId);
+  if (isReviewLessonId(lessonId)) return undefined;
+  const m = /^(u\d+)\.l\d+$/i.exec(lessonId);
+  return m ? m[1] : undefined;
 }
 
 /**
@@ -111,9 +124,14 @@ export function continueAction(input: {
   path: readonly PathStep[];
   state: PathState;
   dueReviewCount: number;
+  /**
+   * Importance-weighted due count (`reviewPressure` in srs, ADR 0008 §2). When present it is compared with
+   * `REVIEW_DUE_THRESHOLD` instead of `dueReviewCount`.
+   */
+  reviewPressure?: number;
 }): ContinueAction {
   const { path, state, dueReviewCount } = input;
-  if (dueReviewCount >= REVIEW_DUE_THRESHOLD) return { kind: 'review' };
+  if ((input.reviewPressure ?? dueReviewCount) >= REVIEW_DUE_THRESHOLD) return { kind: 'review' };
   const step = path[state.nextIndex];
   if (!step) return { kind: 'finished' };
   return step.kind === 'lesson'

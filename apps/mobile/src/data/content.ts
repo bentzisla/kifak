@@ -1,9 +1,22 @@
 import type { CourseBundle, Gender, Lesson, LexiconItem } from '@app/content-schema';
 import { heG, type PathStep } from '@app/core';
 
-import courseJson from '../../../../generated/content/course.json';
+import courseJson from '../../../../generated/content/app-course.json';
 
-const rawCourse = courseJson as unknown as CourseBundle;
+import { assembleCourseWithReport, type AssembleReport } from './packs/assemble';
+import type { LoadedPacks } from './packs/types';
+
+/**
+ * The course compiled into the app (`pnpm build-content`): `app-course.json`, which is the whole course (course.json)
+ * unless the build has `APP_BUNDLE=section1`, then only Section 0/1 units. The baseline that downloaded packs are laid over.
+ */
+const bundled = courseJson as unknown as CourseBundle;
+
+/** Ids of the units the bundled course contains. */
+export const bundledUnitIds: readonly string[] = bundled.units.map((u) => u.id);
+
+/** The bundled course, or (after `applyPacks`) the bundled course with downloaded packs on top. Not yet resolved for gender. */
+let rawCourse: CourseBundle = bundled;
 
 /** Every string with `{masc|fem}` Hebrew resolved for the learner (ADR 0004). */
 function resolveDeep<T>(node: T, g: Gender): T {
@@ -17,9 +30,15 @@ function resolveDeep<T>(node: T, g: Gender): T {
   return node;
 }
 
-const byGender: Partial<Record<Gender, CourseBundle>> = {};
+/**
+ * The gender-resolved copies, cached per source bundle: `applyPacks` swaps the source, so its copies are built afresh,
+ * the old ones are dropped with it, and going back to the bundled course finds its copies again.
+ */
+const byGender = new WeakMap<CourseBundle, Partial<Record<Gender, CourseBundle>>>();
 function courseFor(g: Gender): CourseBundle {
-  return (byGender[g] ??= resolveDeep(rawCourse, g));
+  let copies = byGender.get(rawCourse);
+  if (!copies) byGender.set(rawCourse, (copies = {}));
+  return (copies[g] ??= resolveDeep(rawCourse, g));
 }
 
 let contentGender: Gender = 'm';
@@ -46,6 +65,52 @@ function rebuild() {
   unitsById = new Map(course.units.map((u) => [u.id, u]));
 }
 rebuild();
+
+const contentListeners = new Set<() => void>();
+
+/**
+ * Calls `listener` after `applyPacks` has replaced the course (so `steps` can be rebuilt, screens refreshed).
+ * Not called for gender changes (`setContentGender`). Returns the unsubscribe function.
+ */
+export function onContentChanged(listener: () => void): () => void {
+  contentListeners.add(listener);
+  return () => {
+    contentListeners.delete(listener);
+  };
+}
+
+/**
+ * Rebuilds the course from the bundled one plus downloaded packs (`loadLocalPacks()` of data/packs/store): packs
+ * replace or add units, the lexicon and the course structure; see `assembleCourseWithReport`. `course`, `lexicon`,
+ * `getLesson`, `getUnit` and `buildPath` then serve the assembled content. Applying no packs restores the bundled
+ * course. Returns what was used and what was ignored.
+ */
+export function applyPacks(packs: LoadedPacks): AssembleReport {
+  const report = assembleCourseWithReport(bundled, packs);
+  if (report.bundle === rawCourse) return report;
+  rawCourse = report.bundle;
+  rebuild();
+  for (const listener of [...contentListeners]) {
+    try {
+      listener();
+    } catch (e) {
+      console.warn('[content] a content listener failed', e);
+    }
+  }
+  return report;
+}
+
+/**
+ * Unit ids in course order: every unit the course index lists (also those whose pack is not on this device and so have
+ * no lessons or steps here), then units that have content but are not listed. The storage status and the keep-local
+ * policy walk this, since `buildPath` only sees the units that have content.
+ */
+export function courseUnitIds(): string[] {
+  const ids = new Set<string>();
+  for (const section of course.course.sections) for (const cu of section.units) ids.add(cu.id);
+  for (const unit of course.units) ids.add(unit.id);
+  return [...ids];
+}
 
 export function getLesson(id: string): Lesson | undefined {
   return lessonsById.get(id);

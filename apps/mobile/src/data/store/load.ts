@@ -1,0 +1,122 @@
+import { ACCOUNT_PREF_KEYS } from '@app/core';
+
+import { getAccountOwner } from '../accountOwner';
+import { buildPath } from '../content';
+import { loadChallengeState, loadLatencyHistory } from '../deviceState';
+import { newId } from '../ids';
+import { ensureBaseline, loadLessonRuns, loadNextIndex } from '../persist';
+import type { ProgressRepo, UserPrefs } from '../types';
+import { loadContentState, settlePath } from './contentSync';
+import { goalFor, loadCardSnapshot, loadRecentXpDays, loadXpHistory, today, type CardSnapshot } from './helpers';
+import type { AppState } from './types';
+
+/*
+ * Reading the store's state back from the active store: the whole of it (`loadStoreState`: app start, and a switch of
+ * the active store) and what a sync that brought changes can have touched (`reloadAfterSync`).
+ */
+
+/** The store fields that follow from one read of the cards. */
+export function cardPatch(snap: CardSnapshot): Pick<AppState, 'cards' | 'dueCount' | 'reviewPressure' | 'learnedCount' | 'cardStability'> {
+  const { cards, dueCount, reviewPressure, learnedCount, cardStability } = snap;
+  return { cards, dueCount, reviewPressure, learnedCount, cardStability };
+}
+
+/** The numbers every finished session re-reads from the repo (and `init` / `refreshDay` too). */
+export async function loadNumbers(r: ProgressRepo, now: Date, dailyGoalMinutes: UserPrefs['dailyGoalMinutes']) {
+  const [todayXp, totalXp, recentXpDays, xpHistory, goalXp, snap] = await Promise.all([
+    r.xpOnDay(today(now)),
+    r.totalXp(),
+    loadRecentXpDays(r, now),
+    loadXpHistory(r, now),
+    goalFor(r, dailyGoalMinutes, now),
+    loadCardSnapshot(r, now),
+  ]);
+  return { todayXp, totalXp, recentXpDays, xpHistory, goalXp, ...cardPatch(snap) };
+}
+
+/**
+ * Everything the store holds that comes from the active store, as one patch (`ready: true`): prefs, the path (from the
+ * completed step ids, for the path of the prefs' Section 0 choice, never from the legacy path row), streak, XP, cards,
+ * lesson progress, the challenge state, the recent lesson plays of the test-out offer, the device settings of the downloaded content, who owns the store and when it
+ * last synced. First writes the one-time baseline of an install that predates the event log. A failure throws and
+ * changes nothing (the caller shows the retry screen, or leaves the old store active).
+ */
+export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partial<AppState>> {
+  const prefs = await r.loadPrefs();
+  const steps = buildPath(prefs.includeSection0);
+  // A failure stops init (retry screen), because playing without a baseline would leave the pre-sync progress out of the log for good.
+  const baseline = await ensureBaseline(r, steps, now, newId);
+  if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
+  const nextIndex = await loadNextIndex(r, steps);
+  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, content, accountOwner, syncState, numbers] = await Promise.all([
+    r.getStreak(),
+    r.getLessonProgress(),
+    loadChallengeState(r),
+    loadLatencyHistory(r),
+    loadLessonRuns(r),
+    loadContentState(r),
+    getAccountOwner(r),
+    r.getSyncState(),
+    loadNumbers(r, now, prefs.dailyGoalMinutes),
+  ]);
+  return {
+    ready: true,
+    ...numbers,
+    prefs,
+    steps,
+    path: { nextIndex },
+    streak,
+    challengeState,
+    latencyHistory,
+    recentLessonRuns,
+    lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
+    ...content,
+    accountOwner,
+    lastSyncAt: syncState.lastSyncAt,
+    reviewLesson: undefined,
+    reviewIsExtra: false,
+  };
+}
+
+type Api = {
+  set(partial: Partial<AppState> | ((state: AppState) => Partial<AppState>)): void;
+  get(): AppState;
+};
+
+/**
+ * A sync brought changes (events of another device, or caches the rebuild corrected): re-reads what they can have
+ * touched, which is nearly everything: cards, due counts, lesson progress, streak, XP and goal, the account prefs, the
+ * path (Section 0 may have changed, which swaps the steps), and where the learner stands on it.
+ *
+ * A device whose learner has not been through onboarding but whose account has history (or prefs) is onboarded: the
+ * account already answered those questions on another device. Device prefs (theme, audio, reminder) are not touched.
+ * Does nothing when `r` is no longer the active store's repo (a store switch happened meanwhile).
+ */
+export async function reloadAfterSync(r: ProgressRepo, { set, get }: Api, now: Date, stillActive: () => boolean): Promise<void> {
+  const loaded = await r.loadPrefs();
+  const onboardedByHistory = !loaded.onboarded && (await r.listEvents({ limit: 1 })).length > 0;
+  if (onboardedByHistory) await r.savePrefs({ ...loaded, onboarded: true });
+
+  const current = get().prefs;
+  const prefs: UserPrefs = { ...current, ...(onboardedByHistory ? { onboarded: true } : {}) };
+  for (const key of ACCOUNT_PREF_KEYS) (prefs as Record<string, unknown>)[key] = loaded[key];
+
+  const steps = prefs.includeSection0 === current.includeSection0 ? get().steps : buildPath(prefs.includeSection0);
+  const [nextIndex, streak, progress, numbers] = await Promise.all([
+    loadNextIndex(r, steps),
+    r.getStreak(),
+    r.getLessonProgress(),
+    loadNumbers(r, now, prefs.dailyGoalMinutes),
+  ]);
+  if (!stillActive()) return;
+  set({
+    prefs,
+    steps,
+    path: { nextIndex },
+    streak,
+    lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
+    ...numbers,
+  });
+  if (get().steps !== steps) await settlePath(); // a content update swapped the steps meanwhile
+}
+

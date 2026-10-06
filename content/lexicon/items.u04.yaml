@@ -2,6 +2,7 @@ items:
 # TODO(native): في / ما في — confirm it is the default for "there is / there isn't" among Israeli-Palestinians (not فيه / موجود / ماكو).
 - id: w.fi
   kind: word
+  importance: 1
   text:
     ar: في
     heTranslit: פִי
@@ -30,6 +31,7 @@ items:
   reviewStatus: draft
 - id: f.fi_X
   kind: frame
+  importance: 2
   text:
     ar: في ___؟
     heTranslit: פִי ___?
@@ -42,6 +44,7 @@ items:
   reviewStatus: draft
 - id: c.ah_fi
   kind: chunk
+  importance: 3
   text:
     ar: آه، في
     heTranslit: אַהּ, פִי
@@ -67,6 +70,7 @@ items:
   reviewStatus: draft
 - id: c.ma_fi
   kind: chunk
+  importance: 1
   text:
     ar: ما في
     heTranslit: מַא פִי
@@ -95,6 +99,7 @@ items:
   reviewStatus: draft
 - id: w.hammam
   kind: word
+  importance: 3
   text:
     ar: حمّام
     heTranslit: חַמַּאם
@@ -126,6 +131,7 @@ items:
 # TODO(native): واي فاي — two words (as written) or وايفاي as one?
 - id: w.wifi
   kind: word
+  importance: 3
   text:
     ar: واي فاي
     heTranslit: וַאי פַאי
@@ -155,6 +161,7 @@ items:
   reviewStatus: draft
 - id: f.endi_X
   kind: frame
+  importance: 2
   text:
     ar: عندي ___
     heTranslit: עִנְדִי ___
@@ -172,6 +179,7 @@ items:
 # TODO(native): is the hearAlso form "في عندك ___؟" really heard in Palestinian (region note "everywhere" is unverified; it may be Syrian/Lebanese-leaning)? If not, delete the hearAlso entry.
 - id: f.endak_X
   kind: frame
+  importance: 3
   text:
     ar: عندَك ___؟ / عندِك ___؟
     heTranslit: עִנְדַכּ ___? / עִנְדִכּ ___?
@@ -195,6 +203,7 @@ items:
   reviewStatus: draft
 - id: c.ma_endi
   kind: chunk
+  importance: 1
   text:
     ar: ما عندي ___
     heTranslit: מַא עִנְדִי ___
@@ -223,6 +232,7 @@ items:
   reviewStatus: draft
 - id: c.ah_endi
   kind: chunk
+  importance: 1
   text:
     ar: آه، عندي
     heTranslit: אַהּ, עִנְדִי
@@ -249,6 +259,7 @@ items:
 # TODO(native): فكّة — the common word for change/small money (vs صرف / خردة / فراطة)?
 - id: w.fakke
   kind: word
+  importance: 3
   text:
     ar: فكّة
     heTranslit: פַכֶּה
@@ -275,6 +286,7 @@ items:
   reviewStatus: draft
 - id: w.waat
   kind: word
+  importance: 3
   text:
     ar: وقت
     heTranslit: וַאְת
@@ -301,6 +313,7 @@ items:
 # Native 2026-10-03: جوّال is the West Bank word. In Israel the everyday words are تلفون and موبايل.
 - id: w.jawwal
   kind: word
+  importance: 3
   text:
     ar: جوّال
     heTranslit: ג'ַוַּאל
@@ -333,6 +346,7 @@ items:
   reviewStatus: draft
 - id: w.tawle
   kind: word
+  importance: 3
   text:
     ar: طاولة
     heTranslit: טַאוְלֶה
@@ -359,6 +373,7 @@ items:
 # TODO(native): كرسي — kursi or kirsi? 
 - id: w.kursi
   kind: word
+  importance: 4
   text:
     ar: كرسي
     heTranslit: כֻּרְסִי
@@ -385,6 +400,7 @@ items:
 # TODO(native): شاحن — šāḥen or šaḥen?
 - id: w.shahen
   kind: word
+  importance: 3
   text:
     ar: شاحن
     heTranslit: שַאחֶן
@@ -410,6 +426,7 @@ items:
   reviewStatus: draft
 - id: w.makaan
   kind: word
+  importance: 4
   text:
     ar: مكان
     heTranslit: מַכַּאן
@@ -437,6 +454,7 @@ items:
 # TODO(native): عنده / عندها — pronounced ʕindo / ʕindha as transliterated, or ʕindu / ʕinda?
 - id: w.endu
   kind: word
+  importance: 3
   text:
     ar: عنده
     heTranslit: עִנְדוֹ
@@ -462,6 +480,7 @@ items:
   reviewStatus: draft
 - id: w.endha
   kind: word
+  importance: 2
   text:
     ar: عندها
     heTranslit: עִנְדְהַא
@@ -487,6 +506,7 @@ items:
   reviewStatus: draft
 - id: g.fi_vs_end
   kind: grammar
+  importance: 5
   text:
     ar: في شاي · عندي شاي
     heTranslit: פִי שַאי · עִנְדִי שַאי
@@ -500,6 +520,7 @@ items:
 # Native 2026-10-03: both tilifōn and talafōn are heard. Taught form stays תִּלִפוֹן.
 - id: w.telefon
   kind: word
+  importance: 3
   text:
     ar: تلفون
     heTranslit: תִּלִפוֹן

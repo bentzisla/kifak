@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arabic-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+
+  // Free tier. Create the database once with `wrangler d1 create arabic` and paste its id below.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "arabic",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Not secret. JWT_SECRET is, so it is never in this file: `wrangler secret put JWT_SECRET`.
+  "vars": {
+    // Comma-separated Google OAuth client ids (Android, iOS, Web) accepted as the ID token audience.
+    "GOOGLE_CLIENT_IDS": "",
+    // Public origin of this Worker, e.g. https://arabic-api.<account>.workers.dev (used for invite links).
+    "APP_ORIGIN": ""
+  },
+
+  // One Cron Trigger a day (free tier allows 5): scheduled() in src/index.ts sweeps expired and long-revoked auth sessions
+  // of every user. 03:17 UTC is a quiet hour in Israel (05:17 or 06:17 local); the odd minute avoids the top-of-hour crowd.
+  "triggers": { "crons": ["17 3 * * *"] },
+
+  // Workers Logs (free tier): the Worker's console output, so unexpected errors (src/http.ts) and the app's error reports
+  // (POST /v1/client-errors) can be read in the dashboard under Workers > Logs. Nothing leaves Cloudflare.
+  // invocation_logs: false switches off the automatic log line Cloudflare writes for every request: it holds the full
+  // request URL, and the URLs here carry personal data (invite codes in /i/<code> and /v1/invites/<code>, user ids in
+  // /v1/users/<id>/summary). Our own console lines (route PATTERNS only) stay on; logs.enabled follows "enabled".
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+
+  // The web app (W-01) and content packs (C-02) are static assets of this same Worker: one origin, no CORS.
+  // ./dist-public is a build artefact: `pnpm assemble` (scripts/assemble-public.mjs) puts the Expo web export at /, the
+  // content packs at /content/ and a generated _headers file (cache rules) there. dev and deploy run it first.
+  // Only the API and the pages that need code run the Worker first; everything else is served by the asset layer.
+  "assets": {
+    "directory": "./dist-public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*", "/i/*", "/account/*"]
+  }
+}

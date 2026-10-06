@@ -4,6 +4,7 @@
 items:
   - id: w.wahed
     kind: word
+    importance: 3
     text:
       ar: واحد
       heTranslit: וַאחֵד
@@ -18,6 +19,7 @@ items:
     reviewStatus: draft
   - id: w.itnen
     kind: word
+    importance: 4
     text:
       ar: اثنين
       heTranslit: אִתְנֵין
@@ -37,6 +39,7 @@ items:
     reviewStatus: draft
   - id: w.talaate
     kind: word
+    importance: 3
     text:
       ar: ثلاثة
       heTranslit: תַלַאתֶה
@@ -57,6 +60,7 @@ items:
     reviewStatus: draft
   - id: w.arbaa
     kind: word
+    importance: 4
     text:
       ar: أربعة
       heTranslit: אַרְבַּעַה
@@ -71,6 +75,7 @@ items:
     reviewStatus: draft
   - id: w.khamse
     kind: word
+    importance: 1
     text:
       ar: خمسة
       heTranslit: ח'ַמְסֶה
@@ -85,6 +90,7 @@ items:
     reviewStatus: draft
   - id: w.addesh
     kind: word
+    importance: 1
     text:
       ar: قدّيش
       heTranslit: אַדֵּיש
@@ -105,6 +111,7 @@ items:
     reviewStatus: draft
   - id: w.shekel
     kind: word
+    importance: 1
     text:
       ar: شيكل
       heTranslit: שֵיכֶּל
@@ -125,6 +132,7 @@ items:
     reviewStatus: draft
   - id: w.sitte
     kind: word
+    importance: 4
     text:
       ar: ستّة
       heTranslit: סִתֶּה
@@ -139,6 +147,7 @@ items:
     reviewStatus: draft
   - id: w.sabaa
     kind: word
+    importance: 3
     text:
       ar: سبعة
       heTranslit: סַבְעַה
@@ -153,6 +162,7 @@ items:
     reviewStatus: draft
   - id: w.tmaane
     kind: word
+    importance: 4
     text:
       ar: ثمانية
       heTranslit: תְמַאנֶה
@@ -172,6 +182,7 @@ items:
     reviewStatus: draft
   - id: w.tisaa
     kind: word
+    importance: 4
     text:
       ar: تسعة
       heTranslit: תִסְעַה
@@ -186,6 +197,7 @@ items:
     reviewStatus: draft
   - id: w.ashra
     kind: word
+    importance: 2
     text:
       ar: عشرة
       heTranslit: עַשְׁרַה
@@ -200,6 +212,7 @@ items:
     reviewStatus: draft
   - id: f.addesh_X
     kind: frame
+    importance: 2
     text:
       ar: قدّيش ___؟
       heTranslit: אַדֵּיש ___?
@@ -212,6 +225,7 @@ items:
     reviewStatus: draft
   - id: f.X_shekel
     kind: frame
+    importance: 2
     text:
       ar: ___ شيكل
       heTranslit: ___ שֵיכֶּל
@@ -224,6 +238,7 @@ items:
     reviewStatus: draft
   - id: w.fluus
     kind: word
+    importance: 3
     text:
       ar: فلوس
       heTranslit: פְלוּס
@@ -244,6 +259,7 @@ items:
     reviewStatus: draft
   - id: w.ghali
     kind: word
+    importance: 2
     text:
       ar: غالي
       heTranslit: ע'ַאלִי
@@ -261,6 +277,7 @@ items:
     reviewStatus: draft
   - id: w.rakhees
     kind: word
+    importance: 3
     text:
       ar: رخيص
       heTranslit: רְח'ִיץ
@@ -274,6 +291,7 @@ items:
     reviewStatus: draft
   - id: w.nuss
     kind: word
+    importance: 2
     text:
       ar: نص
       heTranslit: נֻצּ
@@ -290,6 +308,7 @@ items:
     reviewStatus: draft
   - id: w.miyye
     kind: word
+    importance: 2
     text:
       ar: مية
       heTranslit: מִיֶּה
@@ -307,6 +326,7 @@ items:
     reviewStatus: draft
   - id: w.hda3sh
     kind: word
+    importance: 4
     text:
       ar: احدعش
       heTranslit: חְדַעְש
@@ -322,6 +342,7 @@ items:
     reviewStatus: draft
   - id: w.tna3sh
     kind: word
+    importance: 4
     text:
       ar: اطنعش
       heTranslit: אִטְנַעְש
@@ -337,6 +358,7 @@ items:
     reviewStatus: draft
   - id: w.tlatta3sh
     kind: word
+    importance: 4
     text:
       ar: ثلطعش
       heTranslit: תְלַטַּעְש
@@ -352,6 +374,7 @@ items:
     reviewStatus: draft
   - id: w.arba3ta3sh
     kind: word
+    importance: 4
     text:
       ar: أربعطعش
       heTranslit: אַרְבַּעְטַעְש
@@ -367,6 +390,7 @@ items:
     reviewStatus: draft
   - id: w.khamsta3sh
     kind: word
+    importance: 4
     text:
       ar: خمسطعش
       heTranslit: ח'ַמְסְטַעְש
@@ -382,6 +406,7 @@ items:
     reviewStatus: draft
   - id: w.sitta3sh
     kind: word
+    importance: 4
     text:
       ar: ستّعش
       heTranslit: סִתַּעְש
@@ -397,6 +422,7 @@ items:
     reviewStatus: draft
   - id: w.saba3ta3sh
     kind: word
+    importance: 4
     text:
       ar: سبعطعش
       heTranslit: סַבַעְטַעְש
@@ -412,6 +438,7 @@ items:
     reviewStatus: draft
   - id: w.tmanta3sh
     kind: word
+    importance: 4
     text:
       ar: ثمنطعش
       heTranslit: תְמַנְטַעְש
@@ -427,6 +454,7 @@ items:
     reviewStatus: draft
   - id: g.number_noun
     kind: grammar
+    importance: 3
     text:
       ar: خمسة شيكل
       heTranslit: ח'ַמְסֶה שֵיכֶּל
@@ -439,6 +467,7 @@ items:
     reviewStatus: draft
   - id: w.tisi3ta3sh
     kind: word
+    importance: 4
     text:
       ar: تسعطعش
       heTranslit: תִסְעַטַעְש
@@ -454,6 +483,7 @@ items:
     reviewStatus: draft
   - id: w.ishreen
     kind: word
+    importance: 3
     text:
       ar: عشرين
       heTranslit: עִשְׁרִין
@@ -468,6 +498,7 @@ items:
     reviewStatus: draft
   - id: c.mish_ghali
     kind: chunk
+    importance: 2
     text:
       ar: مش غالي
       heTranslit: מִש ע'ַאלִי

@@ -91,7 +91,7 @@ exercises:
     he: עין
   - ar:
       ar: سنّ
-      heTranslit: סִנّ
+      heTranslit: סִנּ
     he: שן
 - kind: translate_select
   promptHe: גב

@@ -1,16 +1,21 @@
-import { checkpointLesson, type SessionSummary } from '@app/core';
+import { checkpointLesson, passesCheckpoint, type SessionSummary } from '@app/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { getUnit, useAppStore } from '@/data';
+import { getUnit, useAppStore, type SessionOutcome } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Screen, useTheme } from '@/ui';
 
-/** `/checkpoint/<unitId>`: intro (prompt + rubric), then the unit's speaking challenge as a synthetic dialogue lesson. */
+/**
+ * `/checkpoint/<unitId>`: intro (prompt + rubric), then the unit's speaking challenge as a synthetic dialogue lesson.
+ * With `?testOut=1` (the "jump ahead" offer of Lesson Complete, ADR 0008 §6) the result is recorded as a test-out: passing
+ * also marks the unit's remaining lessons completed.
+ */
 export default function CheckpointRoute() {
-  const { unitId } = useLocalSearchParams<{ unitId: string }>();
+  const { unitId, testOut: testOutParam } = useLocalSearchParams<{ unitId: string; testOut?: string }>();
+  const testOut = testOutParam === '1';
   const { theme } = useTheme();
   const steps = useAppStore((s) => s.steps);
   const [started, setStarted] = useState(false);
@@ -23,15 +28,33 @@ export default function CheckpointRoute() {
     async (summary: SessionSummary) => {
       if (!lesson) return;
       const now = new Date();
+      let outcome: SessionOutcome | undefined;
       try {
-        await useAppStore.getState().recordCheckpointResult({ unitId: unit!.id, stepIndex, result: summary, now });
+        outcome = testOut
+          ? await useAppStore.getState().recordTestOutResult({ kind: 'checkpoint', unitId: unit!.id, result: summary, now })
+          : await useAppStore.getState().recordCheckpointResult({ unitId: unit!.id, stepIndex, result: summary, now });
       } catch (e) {
         console.warn('[checkpoint] could not persist the result', e);
       }
-      useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex });
+      useLastResult.getState().set({
+        lessonId: lesson.id,
+        summary,
+        stepIndex,
+        outcome,
+        ...(testOut
+          ? {
+              testOut: {
+                kind: 'checkpoint' as const,
+                unitId: unit!.id,
+                passed: outcome?.testOut?.passed ?? (summary.checkpoint?.passed ?? passesCheckpoint(summary.accuracy)),
+                completedLessons: outcome?.testOut?.completedLessons ?? 0,
+              },
+            }
+          : {}),
+      });
       router.replace('/lesson-complete');
     },
-    [lesson, unit, stepIndex],
+    [lesson, unit, stepIndex, testOut],
   );
 
   if (!unit || !lesson || !unit.checkpoint) {
@@ -51,6 +74,11 @@ export default function CheckpointRoute() {
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }}>
         <AppText variant="heH1" testID="checkpoint-title">{`נקודת ביקורת: ${unit.titleHe}`}</AppText>
+        {testOut ? (
+          <AppText variant="heBody" color="textSecondary" testID="checkpoint-testout-note">
+            מי שעובר, השיעורים שנשארו ביחידה מסומנים כהושלמו.
+          </AppText>
+        ) : null}
         <Card variant="soft" style={{ gap: theme.space.s2 }}>
           <AppText variant="heBody" testID="checkpoint-prompt">{unit.checkpoint.promptHe}</AppText>
         </Card>

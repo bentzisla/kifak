@@ -1,0 +1,68 @@
+import { errors, jwtVerify } from "jose";
+import type { AppDeps } from "../deps";
+
+export type GoogleIdentity = {
+  /** Google's stable account id; the only key accounts are matched on (never the email). */
+  sub: string;
+  email: string;
+  /** The `given_name` claim as sent (cleaned and bounded by the caller): the first choice for a new account's display name. */
+  givenName: unknown;
+  /** The `name` claim as sent (cleaned and bounded by the caller). */
+  name: unknown;
+  /** The `picture` claim as sent (validated by the caller). */
+  picture: unknown;
+};
+
+export type GoogleVerdict =
+  | { ok: true; identity: GoogleIdentity }
+  | { ok: false; status: 401 | 503; code: "invalid_token" | "auth_not_configured" | "auth_unavailable" };
+
+/** Google's two documented spellings of the issuer. */
+const GOOGLE_ISSUERS = ["accounts.google.com", "https://accounts.google.com"];
+
+/** jose errors that mean "could not get Google's keys" (timeout, non-200, unparseable key set), not "bad token". */
+const KEY_FETCH_PROBLEMS = new Set(["ERR_JWKS_TIMEOUT", "ERR_JOSE_GENERIC", "ERR_JWKS_INVALID"]);
+
+/** The configured OAuth client ids (Android, iOS, Web). An empty list means sign-in is not configured. */
+export function parseClientIds(raw: string | undefined): string[] {
+  return (raw ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Verifies a Google OpenID Connect ID token (ADR 0007 §1): signature against Google's keys (RS256 only), `iss`,
+ * `aud` is one of our client ids, `exp` is present and in the future, and the email is verified.
+ *
+ * `reason` of a failure is deliberately coarse: the caller must not tell a client why a token was refused beyond
+ * "invalid", and nothing from the token (claims, email, name) is ever put in an error or a log line.
+ */
+export async function verifyGoogleIdToken(
+  idToken: string,
+  clientIds: readonly string[],
+  deps: Pick<AppDeps, "googleJwks" | "now">,
+): Promise<GoogleVerdict> {
+  if (clientIds.length === 0) return { ok: false, status: 503, code: "auth_not_configured" };
+  try {
+    const { payload } = await jwtVerify(idToken, deps.googleJwks, {
+      algorithms: ["RS256"],
+      issuer: GOOGLE_ISSUERS,
+      audience: [...clientIds],
+      currentDate: deps.now(),
+      requiredClaims: ["sub", "exp", "iss", "aud"],
+    });
+    if (typeof payload.sub !== "string" || !payload.sub || payload.sub.length > 255) return invalid();
+    // Strictly boolean true: an unverified address must never create or sign in to an account.
+    if (payload["email_verified"] !== true) return invalid();
+    const email = payload["email"];
+    if (typeof email !== "string" || !email || email.length > 320) return invalid();
+    return { ok: true, identity: { sub: payload.sub, email, givenName: payload["given_name"], name: payload["name"], picture: payload["picture"] } };
+  } catch (err) {
+    // A token problem is the client's (401). Google's key endpoint being unreachable or answering badly is ours (503).
+    const tokenProblem = err instanceof errors.JOSEError && !KEY_FETCH_PROBLEMS.has(err.code);
+    return tokenProblem ? invalid() : { ok: false, status: 503, code: "auth_unavailable" };
+  }
+}
+
+const invalid = (): GoogleVerdict => ({ ok: false, status: 401, code: "invalid_token" });

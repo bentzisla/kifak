@@ -1,0 +1,397 @@
+import * as Haptics from 'expo-haptics';
+import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, Linking, Platform, Pressable, View } from 'react-native';
+
+import { useAppStore } from '@/data';
+import { AppText, Button, Card, Icon, Screen, Star8, useTheme } from '@/ui';
+import { personInitialSource, personName } from '@/features/friends/display';
+import { FriendsSettingsLink } from '@/features/friends/FriendsSettingsLink';
+
+import { AccountIcon } from './AccountIcon';
+import { Benefits, BackRow, InfoCard } from './AccountParts';
+import { copy, g } from './copy';
+import { ltr } from './format';
+import { requestGoogleIdToken } from './google';
+import { GoogleSignInButton } from './GoogleSignInButton';
+import type { GoogleIdTokenResult } from './googleTypes';
+import { rememberAfterSignIn, takeAfterSignIn } from './handoff';
+import { destinationAfterSignIn, destinationOnLeave, parseAccountEntry, type AccountEntry } from './navigation';
+import { PersonAvatar } from './PersonAvatar';
+import { accountConfig, authStorage, pendingInvite, privacyPolicyUrl, useAccountStore } from './runtime';
+import { SignOutModal } from './SignOutModal';
+import { SyncCard } from './SyncCard';
+import { useOnline } from './useOnline';
+
+type SignInError = 'network' | 'server' | 'google';
+
+const first = (v: unknown): string | undefined => (Array.isArray(v) ? (typeof v[0] === 'string' ? v[0] : undefined) : typeof v === 'string' ? v : undefined);
+
+const sessionStore = (): Storage | undefined => {
+  try {
+    return globalThis.sessionStorage;
+  } catch {
+    return undefined;
+  }
+};
+
+const announce = (text: string) => {
+  if (Platform.OS !== 'web') AccessibilityInfo.announceForAccessibility(text);
+};
+
+const successHaptic = () => {
+  if (Platform.OS === 'web') return; // the browser blocks vibration without a tap on the page, and logs it
+  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {
+    /* haptics are not available on web and some devices */
+  });
+};
+
+/** /account: the optional account. Signed out: what it gives and Google sign-in. Signed in: the account card. */
+export function AccountScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams();
+  const rawFrom = first(params['from']);
+  const rawReturnTo = first(params['returnTo']);
+  const rawSection = first(params['section']);
+  const entry = useMemo(
+    () => parseAccountEntry({ from: rawFrom, returnTo: rawReturnTo, section: rawSection }),
+    [rawFrom, rawReturnTo, rawSection],
+  );
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const onboarded = useAppStore((s) => s.prefs.onboarded);
+  const status = useAccountStore((s) => s.status);
+  const initialized = useAccountStore((s) => s.initialized);
+  const justSignedIn = useAccountStore((s) => s.justSignedIn);
+  const online = useOnline();
+
+  const [error, setError] = useState<SignInError | null>(first(params['signInError']) === '1' ? 'google' : null);
+  const [signedInNote, setSignedInNote] = useState(false);
+
+  /**
+   * Just signed in: where to? An invite link the learner opened earlier (before onboarding, or signed out) is opened now,
+   * once, when the sign-in has no place of its own to go to and the onboarding is done; until then it stays remembered
+   * (`pendingInvite.ts`, docs/screens/add-friend.md §2).
+   */
+  const goAfterSignIn = useCallback(
+    async (target: AccountEntry) => {
+      const pending = target.returnTo || !onboarded ? null : await pendingInvite.take();
+      const dest = destinationAfterSignIn(target, pending);
+      if (dest) router.replace(dest as Href);
+    },
+    [onboarded, router],
+  );
+
+  const leave = useCallback(() => {
+    const dest = destinationOnLeave(entry);
+    if (dest) router.replace(dest as Href);
+    else if (router.canGoBack()) router.back();
+    else router.replace('/profile');
+  }, [entry, router]);
+
+  // The one-time offer after the first lesson counts as shown the moment the screen is, even if the app is closed now.
+  useEffect(() => {
+    if (entry.from === 'first-lesson' && initialized && status !== 'unavailable') void authStorage.markPromptSeen();
+  }, [entry.from, initialized, status]);
+
+  // Web: the Google button leaves the page and the redirect comes back to a new URL, so remember where to go next.
+  useEffect(() => {
+    if (Platform.OS === 'web' && initialized && (status === 'signed-out' || status === 'expired')) rememberAfterSignIn(sessionStore(), entry);
+  }, [initialized, status, entry]);
+
+  // Web: the redirect has just delivered a sign-in (the store consumed the handoff in init()).
+  useEffect(() => {
+    if (!justSignedIn) return;
+    useAccountStore.getState().clearJustSignedIn();
+    const remembered = takeAfterSignIn(sessionStore());
+    setSignedInNote(true);
+    announce(g(copy.signInSuccess, gender));
+    successHaptic();
+    try {
+      globalThis.history?.replaceState?.(null, '', '/account'); // drop ?signedIn=1
+    } catch {
+      /* not a browser */
+    }
+    void goAfterSignIn(remembered ?? entry);
+  }, [justSignedIn, entry, gender, goAfterSignIn]);
+
+  const onGoogleResult = useCallback(
+    async (result: GoogleIdTokenResult) => {
+      if (!result.ok) {
+        // A dismissed dialog is the learner's choice: no message, no toast, only a screen reader announcement.
+        if (result.reason === 'cancelled') announce(copy.error.cancelledA11y);
+        else setError(result.reason === 'network' ? 'network' : 'google');
+        return;
+      }
+      setError(null);
+      const res = await useAccountStore.getState().signInWithIdToken(result.idToken);
+      if (!res.ok) {
+        setError(res.reason === 'network' ? 'network' : res.reason === 'server' ? 'server' : 'google');
+        return;
+      }
+      setSignedInNote(true);
+      announce(g(copy.signInSuccess, gender));
+      successHaptic();
+      await goAfterSignIn(entry);
+    },
+    [entry, gender, goAfterSignIn],
+  );
+
+  const retry = useCallback(() => {
+    setError(null);
+    // Native: ask Google again. Web: Google's own button is on the page, so clearing the message is the retry.
+    if (Platform.OS !== 'web') void requestGoogleIdToken(accountConfig).then(onGoogleResult);
+  }, [onGoogleResult]);
+
+  if (!initialized) {
+    return (
+      <Screen>
+        <View style={{ flex: 1 }} testID="account-loading" />
+      </Screen>
+    );
+  }
+
+  if (status === 'unavailable') {
+    return (
+      <Screen scroll>
+        <View style={{ gap: 16 }} testID="account-unavailable">
+          <BackRow onPress={leave} testID="account-back" />
+          <AppText variant="heH1">{copy.title}</AppText>
+          <InfoCard body={copy.card.unavailableBody} />
+        </View>
+      </Screen>
+    );
+  }
+
+  if (status === 'signed-in') {
+    return <SignedInView note={signedInNote} onLeave={leave} />;
+  }
+
+  return (
+    <SignedOutView
+      entry={entry}
+      expired={status === 'expired'}
+      busy={status === 'signing-in'}
+      online={online}
+      error={error}
+      onGoogleResult={onGoogleResult}
+      onRetry={retry}
+      onLeave={leave}
+    />
+  );
+}
+
+function SignedOutView({
+  entry,
+  expired,
+  busy,
+  online,
+  error,
+  onGoogleResult,
+  onRetry,
+  onLeave,
+}: {
+  entry: AccountEntry;
+  expired: boolean;
+  busy: boolean;
+  online: boolean;
+  error: SignInError | null;
+  onGoogleResult: (r: GoogleIdTokenResult) => void;
+  onRetry: () => void;
+  onLeave: () => void;
+}) {
+  const { theme } = useTheme();
+  const firstLesson = entry.from === 'first-lesson' && !expired;
+  const errorCard =
+    error === 'network' ? (
+      <InfoCard testID="account-error" title={copy.error.networkTitle} body={copy.error.networkBody} actionTitle={copy.error.retry} onAction={onRetry} />
+    ) : error === 'server' ? (
+      <InfoCard testID="account-error" title={copy.error.serverTitle} body={copy.error.serverBody} actionTitle={copy.error.retry} onAction={onRetry} />
+    ) : error === 'google' ? (
+      <InfoCard testID="account-error" body={copy.error.googleBody} actionTitle={copy.error.retry} onAction={onRetry} />
+    ) : null;
+
+  return (
+    <Screen scroll>
+      <View style={{ gap: theme.space.s5 }} testID="account-signed-out">
+        {firstLesson ? null : <BackRow onPress={onLeave} testID="account-back" />}
+
+        {firstLesson ? (
+          <View style={{ alignItems: 'center', gap: theme.space.s4 }}>
+            <Star8 size={96}>
+              <Icon name="check" size={48} color="onPrimarySoft" strokeWidth={3} />
+            </Star8>
+            <AppText variant="heH1" style={{ textAlign: 'center' }} accessibilityRole="header">
+              {copy.firstLesson.title}
+            </AppText>
+            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
+              {copy.firstLesson.body}
+            </AppText>
+          </View>
+        ) : expired ? (
+          <AppText variant="heH1" accessibilityRole="header">
+            {copy.card.expiredTitle}
+          </AppText>
+        ) : (
+          <View style={{ gap: theme.space.s3 }}>
+            <AppText variant="heH1" accessibilityRole="header">
+              {copy.signedOut.title}
+            </AppText>
+            <AppText variant="heBody" color="textSecondary">
+              {copy.signedOut.body}
+            </AppText>
+          </View>
+        )}
+
+        {expired ? <InfoCard testID="account-expired" body={copy.expired.body} /> : <Benefits />}
+
+        {errorCard}
+
+        {!online ? (
+          <AppText variant="heSmall" color="textSecondary" testID="account-offline">
+            {copy.error.networkBody}
+          </AppText>
+        ) : null}
+
+        <GoogleSignInButton onResult={onGoogleResult} loading={busy} offline={!online} />
+
+        {firstLesson ? (
+          <View style={{ gap: theme.space.s3 }}>
+            <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
+              {copy.firstLesson.skipNote}
+            </AppText>
+            <Button testID="account-skip" title={copy.firstLesson.skip} variant="ghost" size="lg" fullWidth onPress={onLeave} />
+          </View>
+        ) : null}
+
+        <View style={{ gap: theme.space.s2 }}>
+          <AppText variant="heCaption" color="textSecondary">
+            {copy.privacy.line}
+          </AppText>
+          {privacyPolicyUrl ? (
+            <Button title={copy.privacy.link} variant="ghost" size="sm" onPress={() => void Linking.openURL(privacyPolicyUrl)} testID="account-privacy-link" />
+          ) : null}
+        </View>
+
+        {firstLesson ? null : (
+          <AppText variant="heSmall" color="textSecondary">
+            {copy.optionalNote}
+          </AppText>
+        )}
+
+        {expired ? <SignOutLink /> : null}
+      </View>
+    </Screen>
+  );
+}
+
+/** From the expired state: leave the account for good (back to a plain guest). */
+function SignOutLink() {
+  const [busy, setBusy] = useState(false);
+  return (
+    <Button
+      testID="account-forget"
+      title={copy.signOut.cta}
+      variant="ghost"
+      size="sm"
+      loading={busy}
+      onPress={() => {
+        setBusy(true);
+        void useAccountStore.getState().signOut().finally(() => setBusy(false));
+      }}
+    />
+  );
+}
+
+function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void }) {
+  const { theme } = useTheme();
+  const router = useRouter();
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const prefsName = useAppStore((s) => s.prefs.name);
+  const user = useAccountStore((s) => s.user);
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const mounted = useRef(true);
+  useEffect(
+    () => () => {
+      mounted.current = false;
+    },
+    [],
+  );
+
+  // The name the learner chose in the app, else the account's; a new account may have none, then the @handle, then "ללא שם".
+  const person = { displayName: prefsName?.trim() || user?.displayName || '', handle: user?.handle ?? null };
+  const name = personName(person);
+
+  const unsynced = useAppStore((s) => s.unsyncedCount > 0);
+  // The warning of "remove from this device" is only true when something has not reached the account yet.
+  useEffect(() => {
+    if (confirming) void useAppStore.getState().refreshUnsynced();
+  }, [confirming]);
+
+  const confirmSignOut = async (removeLocal: boolean) => {
+    setBusy(true);
+    try {
+      // The progress stays on this device and the learner carries on as a guest; with `removeLocal` what has not been
+      // sent yet is sent first, then this device's progress is removed (the account keeps it).
+      await useAccountStore.getState().signOut({ removeLocal });
+    } finally {
+      if (mounted.current) {
+        setBusy(false);
+        setConfirming(false);
+      }
+    }
+    onLeave();
+  };
+
+  return (
+    <Screen scroll>
+      <View style={{ gap: theme.space.s5 }} testID="account-signed-in">
+        <BackRow onPress={onLeave} testID="account-back" />
+        <AppText variant="heH1" accessibilityRole="header">
+          {copy.title}
+        </AppText>
+
+        {note ? (
+          <InfoCard testID="account-success" icon="checkCircle" body={g(copy.signInSuccess, gender)} />
+        ) : null}
+
+        <Card variant="raised" testID="account-card">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s5 }}>
+            <PersonAvatar name={personInitialSource(person)} userId={user?.id ?? ''} size="lg" photoUrl={user?.avatarUrl} showPhoto />
+            <View style={{ flex: 1 }}>
+              <AppText variant="heH3" testID="account-name">
+                {name}
+              </AppText>
+              {user?.email ? (
+                <AppText variant="heSmall" color="textSecondary" testID="account-email" accessibilityLabel={`${copy.emailLabel}: ${user.email}`}>
+                  {ltr(user.email)}
+                </AppText>
+              ) : null}
+            </View>
+          </View>
+        </Card>
+
+        <SyncCard />
+
+        <FriendsSettingsLink />
+
+        <Button testID="account-signout" title={copy.signOut.cta} variant="secondary" fullWidth onPress={() => setConfirming(true)} />
+
+        <Pressable
+          testID="account-delete"
+          accessibilityRole="button"
+          onPress={() => router.push('/account/remove')}
+          style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}
+        >
+          <AccountIcon name="trash" size={20} color="error" />
+          <AppText variant="heBodyStrong" color="error" style={{ flex: 1 }}>
+            {copy.delete.entry}
+          </AppText>
+          <Icon name="chevron" size={20} color="error" />
+        </Pressable>
+      </View>
+
+      <SignOutModal visible={confirming} busy={busy} unsynced={unsynced} onCancel={() => setConfirming(false)} onConfirm={(removeLocal) => void confirmSignOut(removeLocal)} />
+    </Screen>
+  );
+}

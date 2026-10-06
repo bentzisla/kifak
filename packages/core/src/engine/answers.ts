@@ -9,6 +9,7 @@ import {
   type InputMode,
   type Verdict,
 } from '../answer-match';
+import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
 
 /**
  * Pure answer checking, one rule set per exercise kind (docs/screens/lesson-player.md §3,
@@ -17,7 +18,21 @@ import {
 
 export type { Verdict, InputMode };
 
-export interface AnswerContext {
+/**
+ * Options for resolving which lexicon items an Arabic text "tests". Absent = every match counts.
+ */
+export interface TestedItemsOptions {
+  /**
+   * True when the item's `introducedIn` is the lesson being played or an earlier one (build it with
+   * `introducedByLesson`). Different items can share one Arabic form (a word and a later frame
+   * `<word> ___`, or two chunks that differ only by a shadda); when an Arabic text matches several items,
+   * the ones this rejects are dropped, so a later item is not graded or glossed as tested early.
+   * If no candidate passes, nothing is dropped: that is a content problem, not an ambiguity.
+   */
+  introducedBefore?: (itemId: ItemId) => boolean;
+}
+
+export interface AnswerContext extends TestedItemsOptions {
   /** Gender of the person the learner addresses (user_prefs.genderForAddress). */
   addressGender: Gender;
   lexicon: Record<string, LexiconItem>;
@@ -35,6 +50,12 @@ export type SimpleAnswer =
   | { kind: 'stt'; transcript: string }
   /** speak, speak_respond, dialogue `speak` line: "I said it right" (ok) or a self-assessed miss. */
   | { kind: 'self'; ok: boolean }
+  /**
+   * speak, speak_respond, dialogue `speak` line: the learner can't speak now (mic off). The line is NOT assessed:
+   * the verdict is `correct` so the flow continues and nothing is re-queued, the result carries `skipped: true`, and the
+   * line is left out of item grading, skill outcomes and the checkpoint score. Any other exercise / line kind throws.
+   */
+  | { kind: 'skipped' }
   /** "Don't know" button (type_*, tiles, selects): wrong, no extra penalty. */
   | { kind: 'dont_know' };
 
@@ -60,6 +81,11 @@ export interface CheckResult {
   diff?: DiffSegment[];
   /** dialogue only: one result per user task line. */
   lines?: CheckResult[];
+  /**
+   * The learner skipped this (speaking) line / exercise (`{ kind: 'skipped' }`): the verdict is `correct` only so that
+   * the flow goes on. On a dialogue result: every user task line was skipped. Absent otherwise.
+   */
+  skipped?: boolean;
 }
 
 export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' } | { kind: 'tip_card' }>;
@@ -118,12 +144,49 @@ function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[
   return idx;
 }
 
-/** Item ids whose text.ar / byGender ar equals one of the given Arabic strings (best-effort). */
-export function itemsForArabic(texts: readonly string[], lexicon: Record<string, LexiconItem>): ItemId[] {
+/**
+ * Item ids whose text.ar / byGender ar equals one of the given Arabic strings (best-effort).
+ * With `opts.introducedBefore`, a string that matches several items keeps only those it accepts (see `TestedItemsOptions`).
+ */
+export function itemsForArabic(
+  texts: readonly string[],
+  lexicon: Record<string, LexiconItem>,
+  opts?: TestedItemsOptions,
+): ItemId[] {
   const idx = lexiconIndex(lexicon);
+  const introduced = opts?.introducedBefore;
   const out: ItemId[] = [];
-  for (const t of texts) for (const id of idx.get(normalizeArabic(t)) ?? []) if (!out.includes(id)) out.push(id);
+  for (const t of texts) {
+    const matches = idx.get(normalizeArabic(t)) ?? [];
+    const taught = introduced && matches.length > 1 ? matches.filter(introduced) : matches;
+    for (const id of taught.length > 0 ? taught : matches) if (!out.includes(id)) out.push(id);
+  }
   return out;
+}
+
+/**
+ * Predicate for `TestedItemsOptions.introducedBefore` while `lessonId` is being played: true for an item whose
+ * `introducedIn` is that lesson or an earlier one in `lessonOrder` (`lessonOrder(bundle)`). A checkpoint counts as
+ * the end of its unit. A lesson that is not on the path (a review) and an `introducedIn` that is not on the path
+ * accept everything, so nothing is dropped on a guess.
+ */
+export function introducedByLesson(
+  lexicon: Record<string, LexiconItem>,
+  lessonOrder: readonly string[],
+  lessonId: string,
+): (itemId: ItemId) => boolean {
+  let here = lessonOrder.indexOf(lessonId);
+  if (isCheckpointLessonId(lessonId)) {
+    const unitPrefix = `${lessonId.slice(CHECKPOINT_LESSON_PREFIX.length)}.`;
+    here = lessonOrder.reduce((last, id, i) => (id.startsWith(unitPrefix) ? i : last), -1);
+  }
+  if (here < 0) return () => true;
+  const position = new Map(lessonOrder.map((id, i) => [id, i]));
+  return (itemId) => {
+    const introducedIn = lexicon[itemId]?.introducedIn;
+    const at = introducedIn === undefined ? undefined : position.get(introducedIn);
+    return at === undefined || at <= here;
+  };
 }
 
 // ---- tested items ------------------------------------------------------------------------------
@@ -135,12 +198,14 @@ export function itemsForArabic(texts: readonly string[], lexicon: Record<string,
  * Sentences that are not lexicon items, or frames with blanks, simply yield no item.
  * For `dialogue`, returns the union over user lines; use `testedItemsOfDialogueLine` for one line.
  * For `match_pairs`, returns the union; use `testedItemsOfPair` for one pair.
+ * `opts.introducedBefore` resolves Arabic shared by several items in favour of the ones already introduced
+ * (explicit ItemId prompts are never filtered).
  */
-export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconItem>): ItemId[] {
+export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconItem>, opts?: TestedItemsOptions): ItemId[] {
   const ids: ItemId[] = [];
   const add = (xs: readonly ItemId[]) => xs.forEach((x) => ids.includes(x) || ids.push(x));
-  const ar = (...ts: ArText[]) => add(itemsForArabic(ts.flatMap((t) => allForms(t).map((f) => f.ar)), lexicon));
-  const strs = (ss: readonly string[]) => add(itemsForArabic(ss, lexicon));
+  const ar = (...ts: ArText[]) => add(itemsForArabic(ts.flatMap((t) => allForms(t).map((f) => f.ar)), lexicon, opts));
+  const strs = (ss: readonly string[]) => add(itemsForArabic(ss, lexicon, opts));
   switch (exercise.kind) {
     case 'intro_card':
       add([exercise.item]);
@@ -196,7 +261,7 @@ export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconI
       break;
     }
     case 'dialogue':
-      exercise.lines.filter(isUserTaskLine).forEach((l) => add(testedItemsOfDialogueLine(l, lexicon)));
+      exercise.lines.filter(isUserTaskLine).forEach((l) => add(testedItemsOfDialogueLine(l, lexicon, opts)));
       break;
   }
   return ids;
@@ -208,15 +273,20 @@ export function isUserTaskLine(l: Line): boolean {
   return l.speaker === 'user' && l.userTask !== undefined;
 }
 
-export function testedItemsOfDialogueLine(line: Line, lexicon: Record<string, LexiconItem>): ItemId[] {
-  return itemsForArabic(allForms(line.text).map((f) => f.ar), lexicon);
+export function testedItemsOfDialogueLine(
+  line: Line,
+  lexicon: Record<string, LexiconItem>,
+  opts?: TestedItemsOptions,
+): ItemId[] {
+  return itemsForArabic(allForms(line.text).map((f) => f.ar), lexicon, opts);
 }
 
 export function testedItemsOfPair(
   pair: Extract<Exercise, { kind: 'match_pairs' }>['pairs'][number],
   lexicon: Record<string, LexiconItem>,
+  opts?: TestedItemsOptions,
 ): ItemId[] {
-  return itemsForArabic(allForms(pair.ar).map((f) => f.ar), lexicon);
+  return itemsForArabic(allForms(pair.ar).map((f) => f.ar), lexicon, opts);
 }
 
 // ---- checking ----------------------------------------------------------------------------------
@@ -237,8 +307,9 @@ function need<T extends Answer['kind']>(a: Answer, ...kinds: T[]): Extract<Answe
 function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
   const texts = expected.map((e) => resolveGender(e, g));
   const correctAnswer = texts[0]!;
-  const s = need(a, 'stt', 'self', 'dont_know');
+  const s = need(a, 'stt', 'self', 'dont_know', 'skipped');
   if (s.kind === 'dont_know') return wrong(correctAnswer);
+  if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
   if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
@@ -391,6 +462,7 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
         verdict,
         correctAnswer: userLines.map((l) => resolveGender(l.text, g).ar).join('\n'),
         lines,
+        ...(lines.length > 0 && lines.every((l) => l.skipped) ? { skipped: true } : {}),
       };
     }
   }

@@ -2,10 +2,12 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, Pressable, TextInput, View } from 'react-native';
 
-import { heG } from '@app/core';
-import { appVersion, changelog, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
+import { heG, type ChallengeMode } from '@app/core';
+import { appVersion, changelog, useAppStore, contentDownloadsEnabled, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
+import { AccountCard } from '@/features/account/AccountCard';
+import { useAccountStore } from '@/features/account';
 import { LevelMap } from '@/features/learn/LevelMap';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
 import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
@@ -14,6 +16,7 @@ import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
+import { LearningReportCard } from './LearningReportCard';
 import { ProgressHistory } from './ProgressHistory';
 import { ProgressSummary } from './ProgressSummary';
 import { ResetProgress } from './ResetProgress';
@@ -139,6 +142,7 @@ function useSpeechStatus(enabled: boolean): SpeechStatus | undefined {
 
 export function ProfileScreen() {
   const prefs = useAppStore((s) => s.prefs);
+  const signedIn = useAccountStore((s) => s.status === 'signed-in');
   const updatePrefs = useAppStore((s) => s.updatePrefs);
   const streak = useAppStore((s) => s.displayedStreak());
   const longest = useAppStore((s) => s.streak.longest);
@@ -173,6 +177,10 @@ export function ProfileScreen() {
     <Screen scroll>
       <View style={{ gap: 16 }}>
         <NameField />
+
+        <AccountCard />
+
+        <LearningReportCard />
 
         <Card variant="raised" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
           <Stat value={streak} label="ימים ברצף" />
@@ -228,6 +236,19 @@ export function ProfileScreen() {
           />
           <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
             {`היעד מתעדכן לפי קצב הלמידה שלכם בימים האחרונים. היעד היום: ${goalXp} XP`}
+          </AppText>
+          <Divider />
+          <SegmentedRow<ChallengeMode>
+            title="רמת אתגר"
+            value={prefs.challenge}
+            onChange={(v) => void updatePrefs({ challenge: v })}
+            options={[
+              { value: 'adaptive', label: 'מותאמת', testID: 'settings-challenge-adaptive' },
+              { value: 'gentle', label: 'עדינה', testID: 'settings-challenge-gentle' },
+            ]}
+          />
+          <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
+            מותאמת מעלה את הקושי במה שקל לכם; עדינה משאירה את התרגילים כפי שנכתבו.
           </AppText>
           <Divider />
           <SwitchRow
@@ -304,13 +325,28 @@ export function ProfileScreen() {
               options={REMINDER_TIMES.map((t) => ({ value: t, label: t, testID: `settings-reminder-${t.replace(':', '')}` }))}
             />
           ) : null}
+          {contentDownloadsEnabled() && (
+            <>
+              <Divider />
+              <Pressable
+                onPress={() => router.push('/settings/storage')}
+                accessibilityRole="button"
+                style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8 }}
+              >
+                <AppText variant="heBody">אחסון ואופליין</AppText>
+                <Icon name="chevron" size={20} color="textSecondary" />
+              </Pressable>
+            </>
+          )}
         </Card>
 
         <SectionTitle>אודות</SectionTitle>
         <Card style={{ gap: 8 }}>
           <AppText variant="heBody">{`גרסה ${version}`}</AppText>
           <AppText variant="heSmall" color="textSecondary">
-            ההתקדמות נשמרת רק במכשיר הזה. אין חשבון, ואין שליחת נתונים.
+            {signedIn
+              ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
+              : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
           </AppText>
         </Card>
 

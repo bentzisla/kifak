@@ -37,6 +37,7 @@ export const LexiconItem = z.strictObject({
   pos: z.enum(["noun", "verb", "adj", "adv", "prep", "pron", "particle", "phrase"]).optional(),
   root: z.string().optional(),
   frequencyRank: z.number().optional(),
+  importance: z.number().int().min(1).max(5).optional(), // 1 = everyday core ... 5 = rare; missing counts as 3 (ADR 0008 §2)
   acceptedVariants: z.array(z.string()).optional(),
   msaContrast: z.strictObject({ ar: z.string(), note: z.string() }).optional(),
   hearAlso: z.array(z.strictObject({ ar: z.string(), heTranslit: z.string(), region: z.string() })).optional(),

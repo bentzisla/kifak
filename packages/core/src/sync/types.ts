@@ -1,0 +1,68 @@
+import type { LocalDay } from '../progress/localDay';
+import type { CardJson, Grade } from '../srs/fsrs';
+
+/*
+ * Domain types of the offline-first event log (ADR 0007 §3). Plain TS on purpose: `@app/sync-protocol`
+ * mirrors them with Zod, so field names here are the wire format and must not drift.
+ */
+
+/** `'lesson:u01.l1'` | `'checkpoint:u05'` | `'unittest:u12'`. Stored instead of an index so content updates cannot move a learner. */
+export type StepId = string;
+
+/** One graded item inside a finished session. `at` is when it was answered (ISO UTC). */
+export type ReviewEntry = {
+  itemId: string;
+  grade: Grade;
+  at: string;
+  latencyMs?: number;
+  kind?: string;
+  skill?: 'recognition' | 'production' | 'listening' | 'speaking';
+};
+
+/** A finished lesson, review, checkpoint, warm-up or unit test. Immutable once written. */
+export type SessionEvent = {
+  id: string;
+  type: 'session';
+  createdAt: string;
+  sessionKind: 'lesson' | 'review' | 'checkpoint' | 'warmup' | 'unittest';
+  stepId?: StepId;
+  completedStep: boolean;
+  localDay: LocalDay;
+  xp: number;
+  accuracy: number;
+  reviews: ReviewEntry[];
+  newItems?: string[];
+};
+
+/** Snapshot of everything a device knew before it started syncing (written once by the migration). */
+export type BaselineEvent = {
+  id: string;
+  type: 'baseline';
+  createdAt: string;
+  cards: Record<string, CardJson>;
+  completedSteps: StepId[];
+  xpByDay: Record<LocalDay, number>;
+  lessonBest?: Record<string, { bestAccuracy: number; completedAt: string }>;
+  streak?: { current: number; longest: number; lastDay: LocalDay | null };
+};
+
+export type AccountPrefs = {
+  name?: string;
+  addressGender: 'm' | 'f';
+  includeSection0: boolean;
+  dailyGoalMinutes: 5 | 10 | 15 | 20 | 30 | 45 | 60;
+  translit: boolean | null;
+  speechCheck: boolean;
+  challenge?: 'adaptive' | 'gentle';
+};
+
+/** Some account prefs changed. Each field merges on its own: the latest `updatedAt` wins. */
+export type PrefsEvent = {
+  id: string;
+  type: 'prefs';
+  createdAt: string;
+  updatedAt: string;
+  values: Partial<AccountPrefs>;
+};
+
+export type SyncEvent = SessionEvent | BaselineEvent | PrefsEvent;

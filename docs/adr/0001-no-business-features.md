@@ -1,6 +1,6 @@
 # ADR 0001 · No business features, accounts or usage limits in this stage
 
-- Status: **accepted** (Ben, 2026-10-01)
+- Status: **accepted** (Ben, 2026-10-01). **Partly superseded by [ADR 0007](0007-accounts-backend-sync-friends.md)**: §2 (accounts), §4 (local-only progress), §5 (friends) and §6 (minimal backend) are replaced there; §1, §3 and §7 still hold.
 - Supersedes: monetization, accounts, sync, hearts and leagues in the original 01/02/06 drafts
 
 ## Decision

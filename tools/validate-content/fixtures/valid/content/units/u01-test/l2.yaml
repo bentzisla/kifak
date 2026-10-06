@@ -16,7 +16,7 @@ exercises:
   - kind: read_select
     prompt:
       ar: السلام
-      heTranslit: as-salam
+      heTranslit: אלסלאמ
     options:
       - peace
       - hello
@@ -25,15 +25,15 @@ exercises:
     promptHe: peace
     options:
       - ar: السلام
-        heTranslit: as-salam
+        heTranslit: אלסלאמ
       - ar: مرحبا
-        heTranslit: marhaba
+        heTranslit: מַרְחַבַּא
     answer: 0
   - kind: tile_build
     promptHe: Say "peace"
     answer:
       ar: السلام
-      heTranslit: as-salam
+      heTranslit: אלסלאמ
     distractors:
       - و
   - kind: type_ar
@@ -52,51 +52,51 @@ exercises:
   - kind: speak
     target:
       ar: السلام
-      heTranslit: as-salam
+      heTranslit: אלסלאמ
   - kind: speak_respond
     questionAudio:
       ar: كيفك
-      heTranslit: keefak
+      heTranslit: קיפַק
     expected:
       - ar: بخير
-        heTranslit: bikhayr
+        heTranslit: בכיר
     promptHe: Respond to greeting
   - kind: dialogue
     lines:
       - speaker: sara
         text:
           ar: السلام عليكم
-          heTranslit: as-salam alaikum
+          heTranslit: אלסלאמ עלייכום
       - speaker: user
         text:
           ar: وعليكم السلام
-          heTranslit: wa alaikum as-salam
+          heTranslit: וע לייכום אלסלאם
         userTask: speak
       - speaker: user
         text:
           ar: مرحبا
-          heTranslit: marhaba
+          heTranslit: מַרְחַבַּא
         userTask: select
         answer: 1
         options:
           - ar: السلام
-            heTranslit: as-salam
+            heTranslit: אלסלאמ
           - ar: مرحبا
-            heTranslit: marhaba
+            heTranslit: מַרְחַבַּא
   - kind: match_pairs
     pairs:
       - ar:
           ar: مرحبا
-          heTranslit: marhaba
+          heTranslit: מַרְחַבַּא
         he: hello
       - ar:
           ar: السلام
-          heTranslit: as-salam
+          heTranslit: אלסלאמ
         he: peace
   - kind: fill_gap
     sentence:
       ar: السلام عليكم
-      heTranslit: as-salam alaikum
+      heTranslit: אלסלאמ עלייכום
     gapIndex: 0
     options:
       - السلام
@@ -105,13 +105,13 @@ exercises:
   - kind: tile_build_he
     prompt:
       ar: مرحبا
-      heTranslit: marhaba
+      heTranslit: מַרְחַבַּא
     answerHe: hello
     distractorsHe:
       - goodbye
   - kind: type_translit
     prompt:
       ar: السلام
-      heTranslit: as-salam
+      heTranslit: אלסלאמ
     answers:
-      - as-salam
+      - אלסלאמ

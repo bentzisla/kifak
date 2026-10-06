@@ -1,0 +1,31 @@
+{
+  "name": "@app/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assemble": "node scripts/assemble-public.mjs",
+    "dev": "node scripts/assemble-public.mjs && wrangler dev",
+    "test": "node scripts/assemble-public.mjs --fixture && vitest run",
+    "typecheck": "tsc --noEmit",
+    "deploy": "node scripts/assemble-public.mjs && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply arabic --local",
+    "db:migrate:remote": "wrangler d1 migrations apply arabic --remote"
+  },
+  "dependencies": {
+    "@app/core": "workspace:*",
+    "@app/sync-protocol": "workspace:*",
+    "drizzle-orm": "^0.45.3",
+    "hono": "^4.13.0",
+    "jose": "^6.2.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.22.0",
+    "@cloudflare/workers-types": "^5.20261005.1",
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.124.0"
+  }
+}

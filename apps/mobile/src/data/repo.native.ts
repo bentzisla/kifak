@@ -1,19 +1,29 @@
 import { emptyStreak, type CardJson, type StreakState, type XpLogEntry } from '@app/core';
-import { eq, lte, sql } from 'drizzle-orm';
+import { eq, inArray, lte, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
+import { backupDatabaseSync, openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
 
+import { createEventStore } from './db/eventStore';
+import { backupDatabaseName, hasUserData, LATEST_VERSION, migrate, readVersion, type SqlExec, type SqlParam } from './db/migrations';
+import { createTransactionRunner } from './db/transaction';
+import { newId } from './ids';
+import { canonicalIso, clamp01 } from './normalize';
 import { defaultPath, defaultPrefs, type ProgressRepo, type UserPrefs } from './types';
 
 export * from './types';
 
 /*
- * SQLite repo (docs/02-architecture.md §4). Schema management is deliberately minimal: no
- * drizzle-kit migrations. `initSchema` runs `CREATE TABLE IF NOT EXISTS` on every start, so
- * adding a table is safe; changing an existing table needs a manual `ALTER TABLE` step added
- * to `initSchema` guarded by `PRAGMA user_version`.
- * Singleton tables (user_prefs, path, streak) hold one row with id = 1.
+ * SQLite repo (docs/02-architecture.md §4). The schema is versioned with `PRAGMA user_version` and managed by
+ * the ordered migrations in `./db/migrations` (pure, tested against node:sqlite); `migrateDatabase` below runs
+ * them when the database is opened. To change the schema, append a migration there (no drizzle-kit). The
+ * Drizzle table definitions below are the query-side mirror of the latest schema and must be kept in step, except
+ * for the event log (`events`, `completed_steps`, `sync_state`), which is queried through `./db/eventStore`.
+ * `kv` is the device-local key/value store (challenge state, latency history).
+ * Singleton tables (user_prefs, path, streak, sync_state) hold one row with id = 1.
+ *
+ * `item_state`, `xp_log`, `lesson_progress`, `streak` and `path` are caches that drive the UI; the source of truth
+ * for sync is the `events` table, written in the same transaction (`transaction`) as those caches.
  */
 const itemState = sqliteTable('item_state', {
   itemId: text('item_id').primaryKey(),
@@ -59,40 +69,73 @@ const userPrefs = sqliteTable('user_prefs', {
   reminderTime: text('reminder_time').notNull().default('20:00'),
   lastSeenVersion: text('last_seen_version'),
   typingInputMode: text('typing_input_mode').notNull().default('ar'),
+  challenge: text('challenge').notNull().default('adaptive'),
+});
+const kv = sqliteTable('kv', {
+  key: text('key').primaryKey(),
+  value: text('value').notNull(),
 });
 
-const SCHEMA_SQL = `
-CREATE TABLE IF NOT EXISTS item_state (item_id TEXT PRIMARY KEY NOT NULL, fsrs_card_json TEXT NOT NULL, due TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS item_state_due ON item_state (due);
-CREATE TABLE IF NOT EXISTS lesson_progress (lesson_id TEXT PRIMARY KEY NOT NULL, best_accuracy REAL NOT NULL, completed_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS path (id INTEGER PRIMARY KEY NOT NULL, next_lesson_index INTEGER NOT NULL, include_section0 INTEGER NOT NULL);
-CREATE TABLE IF NOT EXISTS xp_log (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, amount INTEGER NOT NULL, source TEXT NOT NULL, local_day TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS xp_log_day ON xp_log (local_day);
-CREATE TABLE IF NOT EXISTS streak (id INTEGER PRIMARY KEY NOT NULL, current INTEGER NOT NULL, longest INTEGER NOT NULL, last_day TEXT);
-CREATE TABLE IF NOT EXISTS user_prefs (id INTEGER PRIMARY KEY NOT NULL, name TEXT, address_gender TEXT NOT NULL, include_section0 INTEGER NOT NULL, daily_goal_minutes INTEGER NOT NULL, translit_on INTEGER, speech_check INTEGER NOT NULL, audio_on INTEGER NOT NULL, mic_on INTEGER NOT NULL, onboarded INTEGER NOT NULL);
-`;
+/** Adapts expo-sqlite's synchronous API to the pure migration runner. */
+function toSqlExec(sqlite: SQLiteDatabase): SqlExec {
+  return {
+    exec: (sql) => sqlite.execSync(sql),
+    all: <T>(sql: string, ...params: SqlParam[]) => sqlite.getAllSync<T>(sql, ...params),
+    run: (sql, ...params) => {
+      sqlite.runSync(sql, ...params);
+    },
+    runMany: (sql, rows) => {
+      const statement = sqlite.prepareSync(sql);
+      try {
+        for (const row of rows) statement.executeSync([...row]);
+      } finally {
+        statement.finalizeSync();
+      }
+    },
+  };
+}
 
-export function initSchema(sqlite: SQLiteDatabase): void {
-  sqlite.execSync(SCHEMA_SQL);
-  // Columns added after the first release: ALTER TABLE only when missing (existing installs already have the table).
-  const have = new Set(sqlite.getAllSync<{ name: string }>('PRAGMA table_info(user_prefs)').map((c) => c.name));
-  const added: [string, string][] = [
-    ['theme', "TEXT NOT NULL DEFAULT 'system'"],
-    ['arabic_scale', 'REAL NOT NULL DEFAULT 1'],
-    ['reminder_enabled', 'INTEGER NOT NULL DEFAULT 0'],
-    ['reminder_time', "TEXT NOT NULL DEFAULT '20:00'"],
-    ['last_seen_version', 'TEXT'],
-    ['typing_input_mode', "TEXT NOT NULL DEFAULT 'ar'"],
-  ];
-  for (const [col, def] of added) {
-    if (!have.has(col)) sqlite.execSync(`ALTER TABLE user_prefs ADD COLUMN ${col} ${def}`);
+/**
+ * Copies the database to `arabic.backup-v<from>.db` (SQLite online backup) before a migration touches it.
+ * A failed backup is logged and does not stop the migration: migrations are transactional and roll back on
+ * error, so the backup is a second safety net, not a gate.
+ */
+function backupBeforeMigrating(sqlite: SQLiteDatabase, databaseName: string, fromVersion: number): void {
+  try {
+    const backup = openDatabaseSync(backupDatabaseName(databaseName, fromVersion));
+    try {
+      backupDatabaseSync({ sourceDatabase: sqlite, destDatabase: backup });
+    } finally {
+      backup.closeSync();
+    }
+  } catch (e) {
+    console.warn('[db] backup before migration failed; continuing', e);
   }
+}
+
+/** Brings `sqlite` to the latest schema, backing it up first when it holds learner data and is behind. */
+export function migrateDatabase(sqlite: SQLiteDatabase, databaseName: string): void {
+  const exec = toSqlExec(sqlite);
+  const from = readVersion(exec);
+  if (from < LATEST_VERSION && hasUserData(exec)) backupBeforeMigrating(sqlite, databaseName, from);
+  migrate(exec);
 }
 
 export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
   const sqlite = openDatabaseSync(databaseName);
-  initSchema(sqlite);
+  migrateDatabase(sqlite, databaseName);
   const db = drizzle(sqlite);
+  const eventStore = createEventStore(toSqlExec(sqlite), newId);
+  const runTransaction = createTransactionRunner({
+    begin: () => sqlite.execSync('BEGIN IMMEDIATE'),
+    commit: () => sqlite.execSync('COMMIT'),
+    rollback: () => sqlite.execSync('ROLLBACK'),
+  });
+  /** Runs `fn` in a transaction, or just joins the one `transaction()` already opened (SQLite cannot nest BEGIN). */
+  const atomically = (fn: () => void): void => {
+    if (sqlite.isInTransactionSync()) fn();
+    else sqlite.withTransactionSync(fn);
+  };
 
   return {
     async loadPrefs() {
@@ -114,6 +157,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         reminderTime: row.reminderTime,
         lastSeenVersion: row.lastSeenVersion ?? undefined,
         typingInputMode: row.typingInputMode === 'translit' ? 'translit' : 'ar',
+        challenge: row.challenge === 'gentle' ? 'gentle' : 'adaptive',
       };
     },
     async savePrefs(p) {
@@ -134,6 +178,7 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
         reminderTime: p.reminderTime,
         lastSeenVersion: p.lastSeenVersion ?? null,
         typingInputMode: p.typingInputMode,
+        challenge: p.challenge,
       };
       db.insert(userPrefs).values(values).onConflictDoUpdate({ target: userPrefs.id, set: values }).run();
     },
@@ -177,16 +222,24 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
       const values = { id: 1, current: s.current, longest: s.longest, lastDay: s.lastDay };
       db.insert(streak).values(values).onConflictDoUpdate({ target: streak.id, set: values }).run();
     },
-    async getCards() {
+    async getCards(ids) {
       const out: Record<string, CardJson> = {};
-      for (const r of db.select().from(itemState).all()) out[r.itemId] = JSON.parse(r.fsrsCardJson) as CardJson;
+      if (ids && ids.length === 0) return out;
+      const rows = ids
+        ? db.select().from(itemState).where(inArray(itemState.itemId, [...ids])).all()
+        : db.select().from(itemState).all();
+      for (const r of rows) out[r.itemId] = JSON.parse(r.fsrsCardJson) as CardJson;
       return out;
     },
+    async countCards() {
+      const row = db.select({ n: sql<number>`count(*)` }).from(itemState).get();
+      return row?.n ?? 0;
+    },
     async upsertCards(cards) {
-      db.transaction((tx) => {
+      atomically(() => {
         for (const { itemId, card } of cards) {
           const values = { itemId, fsrsCardJson: JSON.stringify(card), due: card.due };
-          tx.insert(itemState).values(values).onConflictDoUpdate({ target: itemState.itemId, set: values }).run();
+          db.insert(itemState).values(values).onConflictDoUpdate({ target: itemState.itemId, set: values }).run();
         }
       });
     },
@@ -210,10 +263,75 @@ export function createRepo(databaseName = 'arabic.db'): ProgressRepo {
     async getLessonProgress() {
       return db.select().from(lessonProgress).all();
     },
+    async upsertLessonProgress({ lessonId, bestAccuracy, completedAt }) {
+      const at = canonicalIso(completedAt);
+      const best = clamp01(bestAccuracy);
+      const prev = db.select().from(lessonProgress).where(eq(lessonProgress.lessonId, lessonId)).get();
+      const values = {
+        lessonId,
+        bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, best),
+        completedAt: prev && Date.parse(prev.completedAt) <= Date.parse(at) ? prev.completedAt : at,
+      };
+      db.insert(lessonProgress).values(values).onConflictDoUpdate({ target: lessonProgress.lessonId, set: values }).run();
+    },
+    transaction: runTransaction,
+    async appendEvent(event) {
+      eventStore.appendEvent(event);
+    },
+    async appendEvents(events) {
+      let added = 0;
+      atomically(() => {
+        added = eventStore.appendEvents(events);
+      });
+      return added;
+    },
+    async listEvents(opts) {
+      return eventStore.listEvents(opts);
+    },
+    async markSynced(ids) {
+      eventStore.markSynced(ids);
+    },
+    async markAllUnsynced() {
+      atomically(() => eventStore.markAllUnsynced());
+    },
+    async countEvents() {
+      return eventStore.countEvents();
+    },
+    async lastSessionFor(stepId, opts) {
+      return eventStore.lastSession(stepId, opts);
+    },
+    async getKv(key) {
+      return db.select().from(kv).where(eq(kv.key, key)).get()?.value ?? null;
+    },
+    async setKv(key, value) {
+      db.insert(kv).values({ key, value }).onConflictDoUpdate({ target: kv.key, set: { value } }).run();
+    },
+    async getCompletedSteps() {
+      return eventStore.getCompletedSteps();
+    },
+    async upsertCompletedStep(stepId, completedAt, accuracy) {
+      eventStore.upsertCompletedStep(stepId, completedAt, accuracy);
+    },
+    async getSyncState() {
+      return eventStore.getSyncState();
+    },
+    async renewDeviceId() {
+      eventStore.renewDeviceId();
+    },
+    async setSyncState(partial) {
+      eventStore.setSyncState(partial);
+    },
     async resetAll() {
-      db.transaction((tx) => {
-        for (const t of [itemState, lessonProgress, path, xpLog, streak, userPrefs]) tx.delete(t).run();
+      atomically(() => {
+        for (const t of [itemState, lessonProgress, path, xpLog, streak, userPrefs, kv]) db.delete(t).run();
+        eventStore.clear();
       });
     },
   };
+}
+
+/** The repo of an account store: the database `arabic.<storeKey>.db` (`storeKey` as `storeKeyOf` makes it). */
+export function createAccountRepo(storeKey: string): ProgressRepo {
+  if (!/^[0-9a-z-]+$/.test(storeKey)) throw new RangeError('not a store key');
+  return createRepo(`arabic.${storeKey}.db`);
 }

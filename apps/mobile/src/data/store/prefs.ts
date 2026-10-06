@@ -1,0 +1,59 @@
+import type { StateCreator } from 'zustand';
+
+import { buildPath } from '../content';
+import { newId } from '../ids';
+import { defaultPrefs, type UserPrefs } from '../repo';
+import { prefsEventFor } from '../sync';
+import { getRepo, goalFor } from './helpers';
+import type { AppState } from './types';
+
+/** The learner's preferences (onboarding choices and settings). */
+export type PrefsSlice = {
+  prefs: UserPrefs;
+
+  completeOnboarding(prefs: Partial<UserPrefs>): Promise<void>;
+  /**
+   * Merges `partial` into the prefs and saves them. `updatePrefs({ challenge: 'gentle' | 'adaptive' })` is the
+   * Settings "challenge" switch (ADR 0008 §4): it takes effect on the next `sessionOptionsFor`, and switching to
+   * gentle keeps the stored accuracy windows, so switching back resumes where the learner was.
+   */
+  updatePrefs(partial: Partial<UserPrefs>): Promise<void>;
+};
+
+export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set, get) => ({
+  prefs: { ...defaultPrefs },
+
+  async completeOnboarding(partial) {
+    const prefs: UserPrefs = { ...get().prefs, ...partial, onboarded: true };
+    const r = getRepo();
+    // The choices are saved, the path starts, and the account fields among them become a `prefs` event (so they reach
+    // the account and the learner's other devices): one transaction, either all of it or none.
+    await r.transaction(async () => {
+      await r.savePrefs(prefs);
+      await r.setPath({ nextIndex: 0, includeSection0: prefs.includeSection0 });
+      const event = prefsEventFor(partial, new Date(), newId());
+      if (event) await r.appendEvent(event);
+    });
+    set({ prefs, steps: buildPath(prefs.includeSection0), path: { nextIndex: 0 } });
+    get().scheduleSync();
+  },
+
+  async updatePrefs(partial) {
+    const current = get().prefs;
+    const prefs: UserPrefs = { ...current, ...partial };
+    // Only what actually changed is an event: saving the same value again must not spend a write on the server.
+    const changed = Object.fromEntries(Object.entries(partial).filter(([key, value]) => !Object.is((current as Record<string, unknown>)[key], value)));
+    const r = getRepo();
+    let synced = false;
+    await r.transaction(async () => {
+      await r.savePrefs(prefs);
+      const event = prefsEventFor(changed, new Date(), newId());
+      if (event) {
+        await r.appendEvent(event);
+        synced = true;
+      }
+    });
+    set({ prefs, goalXp: await goalFor(r, prefs.dailyGoalMinutes, new Date()) });
+    if (synced) get().scheduleSync();
+  },
+});

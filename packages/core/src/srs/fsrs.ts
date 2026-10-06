@@ -1,4 +1,5 @@
-import { createEmptyCard, fsrs, Rating, State, type Card } from 'ts-fsrs';
+import { createEmptyCard, fsrs, generatorParameters, Rating, State, type Card, type FSRS } from 'ts-fsrs';
+import { DEFAULT_IMPORTANCE, importanceOf, TARGET_RETENTION, type Importance } from './importance';
 
 /** Plain JSON card (dates as ISO strings); stored in item_state.fsrs_card_json. */
 export type CardJson = {
@@ -22,7 +23,10 @@ export type CardJson = {
  */
 export type Grade = 'again' | 'hard' | 'good' | 'easy';
 
+/** Stock scheduler (request_retention 0.9 = tier 3); used when no importance is given and for retrievability. */
 const scheduler = fsrs();
+/** One scheduler per importance tier (ADR 0008 §2), built on first use. Tier 3 is the stock scheduler. */
+const tierSchedulers = new Map<Importance, FSRS>([[DEFAULT_IMPORTANCE, scheduler]]);
 const RATINGS = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
 
 function toJson(card: Card): CardJson {
@@ -53,10 +57,56 @@ export function newCard(now: Date): CardJson {
   return toJson(createEmptyCard(now));
 }
 
-export function review(card: CardJson, grade: Grade, now: Date): CardJson {
-  return toJson(scheduler.next(fromJson(card), now, RATINGS[grade]).card);
+function schedulerFor(importance: number | undefined): FSRS {
+  const tier = importanceOf({ importance });
+  let s = tierSchedulers.get(tier);
+  if (!s) {
+    s = fsrs(generatorParameters({ request_retention: TARGET_RETENTION[tier] }));
+    tierSchedulers.set(tier, s);
+  }
+  return s;
+}
+
+export interface ReviewOptions {
+  /**
+   * The item's importance tier (ADR 0008 §2): schedules towards that tier's target retention
+   * (0.95 ... 0.85). Omitted or invalid = tier 3 = the stock scheduler (retention 0.9).
+   */
+  importance?: Importance;
+}
+
+export function review(card: CardJson, grade: Grade, now: Date, opts: ReviewOptions = {}): CardJson {
+  const s = opts.importance === undefined ? scheduler : schedulerFor(opts.importance);
+  // ts-fsrs throws when `now` is a day or more before the last review (a device clock moved back, or a synced
+  // review from a device whose clock was ahead). Review at the last-review time instead of losing the session.
+  const last = card.last_review ? Date.parse(card.last_review) : NaN;
+  const at = Number.isFinite(last) && last > now.getTime() ? new Date(last) : now;
+  return toJson(s.next(fromJson(card), at, RATINGS[grade]).card);
+}
+
+/**
+ * `review` bound to one importance tier: fits `replayCard` / `deriveCards` `review` (a `ReviewFn`), so a card
+ * replayed from the event log gets the same schedule as one reviewed live.
+ */
+export function reviewFor(importance?: Importance): (card: CardJson, grade: Grade, now: Date) => CardJson {
+  return (card, grade, now) => review(card, grade, now, { importance });
 }
 
 export function isDue(card: CardJson, now: Date): boolean {
   return new Date(card.due).getTime() <= now.getTime();
+}
+
+const DAY_MS = 86_400_000;
+
+/**
+ * Probability (0..1) of recalling the item at `now`: the FSRS forgetting curve for the card's stability and the
+ * time since `last_review` (fractional days, never negative). A card that was never reviewed has 0.
+ * The curve is the same for every importance tier (the tier only changes the intervals).
+ */
+export function retrievability(card: CardJson, now: Date): number {
+  if (card.state === State.New || !card.last_review || !(card.stability > 0)) return 0;
+  const last = Date.parse(card.last_review);
+  if (!Number.isFinite(last)) return 0;
+  const elapsedDays = Math.max((now.getTime() - last) / DAY_MS, 0);
+  return scheduler.forgetting_curve(elapsedDays, card.stability);
 }

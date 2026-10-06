@@ -16,7 +16,7 @@ exercises:
   - kind: read_select
     prompt:
       ar: مرحبا
-      heTranslit: marhaba
+      heTranslit: מַרְחַבַּא
     options:
       - hello
       - goodbye
@@ -25,15 +25,15 @@ exercises:
     promptHe: hello
     options:
       - ar: مرحبا
-        heTranslit: marhaba
+        heTranslit: מַרְחַבַּא
       - ar: وداعا
-        heTranslit: wadaan
+        heTranslit: וִדאַע
     answer: 0
   - kind: tile_build
     promptHe: Say "hello"
     answer:
       ar: مرحبا
-      heTranslit: marhaba
+      heTranslit: מַרְחַבַּא
     distractors:
       - و
       - ا
@@ -49,16 +49,16 @@ exercises:
     pairs:
       - ar:
           ar: مرحبا
-          heTranslit: marhaba
+          heTranslit: מַרְחַבַּא
         he: hello
       - ar:
           ar: سلام
-          heTranslit: salam
+          heTranslit: סלאם
         he: peace
   - kind: fill_gap
     sentence:
       ar: مرحبا كيفك
-      heTranslit: marhaba keefak
+      heTranslit: מַרְחַבַּא קיפַק
     gapIndex: 0
     options:
       - مرحبا
@@ -67,23 +67,23 @@ exercises:
   - kind: speak
     target:
       ar: مرحبا
-      heTranslit: marhaba
+      heTranslit: מַרְחַבַּא
   - kind: what_would_you_say
     situationHe: Someone greets you
     options:
       - ar: مرحبا
-        heTranslit: marhaba
+        heTranslit: מַרְחַבַּא
       - ar: وداعا
-        heTranslit: wadaan
+        heTranslit: וִדאַע
     answer: 0
   - kind: dialogue
     lines:
       - speaker: sara
         text:
           ar: مرحبا
-          heTranslit: marhaba
+          heTranslit: מַרְחַבַּא
       - speaker: user
         text:
           ar: مرحبا
-          heTranslit: marhaba
+          heTranslit: מַרְחַבַּא
         userTask: speak

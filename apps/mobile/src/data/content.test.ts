@@ -1,0 +1,140 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import type { CourseBundle } from '@app/content-schema';
+
+import { applyPacks, buildPath, bundledUnitIds, course, getLesson, getUnit, lexicon, onContentChanged, setContentGender } from './content';
+import type { CorePack, UnitPack } from './packs/types';
+
+/** content.ts is the one place the app reads the course from: downloaded packs must show up through its unchanged API. */
+
+type Unit = CourseBundle['units'][number];
+const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o)) as T;
+
+const bundledCourse = course;
+const bundledLexicon = lexicon;
+const firstId = bundledUnitIds[0]!;
+const lastId = bundledUnitIds[bundledUnitIds.length - 1]!;
+const bundledSteps = buildPath(true);
+
+const newUnit = (id: string, over: Partial<Unit> = {}): UnitPack => {
+  const unit = clone(course.units.find((u) => u.id === lastId)!);
+  unit.id = id;
+  unit.lessonsData = unit.lessonsData.slice(0, 2).map((l, i) => ({ ...l, id: `${id}.l${i + 1}` }));
+  unit.lessons = unit.lessonsData.map((l) => l.id);
+  delete (unit as { checkpoint?: unknown }).checkpoint;
+  return { packVersion: 1, unit: { ...unit, ...over } };
+};
+
+afterEach(() => {
+  applyPacks({ units: [] });
+  setContentGender('m');
+});
+
+describe('content source', () => {
+  it('serves the bundled course until packs are applied', () => {
+    expect(course.units.map((u) => u.id)).toEqual(bundledUnitIds);
+    expect(getUnit(firstId)).toBe(course.units[0]);
+    expect(applyPacks({ units: [] }).ignored).toEqual([]);
+    expect(course).toBe(bundledCourse);
+  });
+
+  it('serves a downloaded unit through getUnit, getLesson, course and buildPath, and tells the listeners', () => {
+    const edited = newUnit(firstId, { titleHe: 'כותרת חדשה' });
+    const keep = edited.unit.lessonsData.map((l) => l.id);
+    const listener = vi.fn();
+    const off = onContentChanged(listener);
+
+    const report = applyPacks({ units: [edited] });
+    expect(report.used.units).toEqual([firstId]);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(getUnit(firstId)!.titleHe).toBe('כותרת חדשה');
+    expect(course.units[0]!.titleHe).toBe('כותרת חדשה');
+    expect(course.units.map((u) => u.id)).toEqual(bundledUnitIds);
+    expect(getLesson(keep[0]!)).toEqual(edited.unit.lessonsData[0]);
+    expect(buildPath(true).filter((s) => s.kind === 'lesson' && keep.includes(s.lessonId))).toHaveLength(keep.length);
+    expect(getUnit(bundledUnitIds[1]!)).toEqual(bundledCourse.units[1]);
+
+    // applying nothing puts the bundle back (a rollback)
+    applyPacks({ units: [] });
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(getUnit(firstId)!.titleHe).toBe(bundledCourse.units[0]!.titleHe);
+    expect(course).toBe(bundledCourse);
+    expect(buildPath(true)).toEqual(bundledSteps);
+
+    off();
+    applyPacks({ units: [edited] });
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not tell the listeners when nothing changed', () => {
+    const listener = vi.fn();
+    const off = onContentChanged(listener);
+    applyPacks({ units: [] });
+    expect(listener).not.toHaveBeenCalled();
+    off();
+  });
+
+  it('adds a unit the bundle does not have: the core pack puts it in the course, its pack gives it lessons, buildPath walks it', () => {
+    const added = newUnit('u99');
+    const core: CorePack = {
+      packVersion: 1,
+      version: 'next',
+      characters: bundledCourse.characters,
+      course: {
+        ...clone(bundledCourse.course),
+        sections: [
+          ...clone(bundledCourse.course.sections),
+          { ...clone(bundledCourse.course.sections[0]!), id: 99, units: [{ id: 'u99', titleHe: 'יחידה חדשה' }] },
+        ],
+      },
+    };
+    applyPacks({ core, units: [added] });
+    expect(course.version).toBe('next');
+    expect(course.units.map((u) => u.id)).toEqual([...bundledUnitIds, 'u99']);
+    expect(getUnit('u99')).toBeDefined();
+    expect(getLesson('u99.l1')).toBeDefined();
+    const steps = buildPath(true);
+    expect(steps.slice(-2)).toEqual([
+      { kind: 'lesson', lessonId: 'u99.l1' },
+      { kind: 'lesson', lessonId: 'u99.l2' },
+    ]);
+    expect(steps.length).toBe(bundledSteps.length + 2);
+  });
+
+  it('serves a downloaded lexicon through the `lexicon` export', () => {
+    const [id, item] = Object.entries(bundledLexicon)[0]!;
+    applyPacks({ lexicon: { packVersion: 1, lexicon: { [id]: item } }, units: [] });
+    expect(Object.keys(lexicon)).toEqual([id]);
+    applyPacks({ units: [] });
+    expect(lexicon).toBe(bundledLexicon);
+  });
+
+  it('resolves gendered Hebrew in downloaded content for the learner, also after the gender changes', () => {
+    applyPacks({ units: [newUnit(firstId, { titleHe: 'אתה {מוכן|מוכנה}' })] });
+    expect(getUnit(firstId)!.titleHe).toBe('אתה מוכן');
+    setContentGender('f');
+    expect(getUnit(firstId)!.titleHe).toBe('אתה מוכנה');
+    applyPacks({ units: [newUnit(firstId, { titleHe: 'את {עסוק|עסוקה}' })] });
+    expect(getUnit(firstId)!.titleHe).toBe('את עסוקה');
+  });
+
+  it('ignores packs it cannot read and keeps the bundle', () => {
+    const report = applyPacks({ units: [{ packVersion: 2, unit: newUnit(firstId).unit }] });
+    expect(report.ignored).toHaveLength(1);
+    expect(course).toBe(bundledCourse);
+  });
+
+  it('keeps notifying the other listeners when one throws', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const bad = vi.fn(() => {
+      throw new Error('boom');
+    });
+    const good = vi.fn();
+    const offs = [onContentChanged(bad), onContentChanged(good)];
+    applyPacks({ units: [newUnit(firstId)] });
+    expect(bad).toHaveBeenCalled();
+    expect(good).toHaveBeenCalled();
+    offs.forEach((off) => off());
+    warn.mockRestore();
+  });
+});

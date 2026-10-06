@@ -1,6 +1,7 @@
 items:
 - id: f.biddi_akol_X
   kind: frame
+  importance: 1
   text:
     ar: بدّي آكل ___
     heTranslit: בִּדִּי אַאכוֹל ___
@@ -16,6 +17,7 @@ items:
   reviewStatus: draft
 - id: f.biddi_ashrab_X
   kind: frame
+  importance: 3
   text:
     ar: بدّي أشرب ___
     heTranslit: בִּדִּי אַשְרַבּ ___
@@ -31,6 +33,7 @@ items:
   reviewStatus: draft
 - id: w.jawaan
   kind: word
+  importance: 3
   text:
     ar: جوعان / جوعانة
     heTranslit: ג'וּעַאן / ג'וּעַאנֶה
@@ -54,6 +57,7 @@ items:
   reviewStatus: draft
 - id: w.atshaan
   kind: word
+  importance: 4
   text:
     ar: عطشان / عطشانة
     heTranslit: עַטְשַאן / עַטְשַאנֶה
@@ -74,6 +78,7 @@ items:
   reviewStatus: draft
 - id: w.khubz
   kind: word
+  importance: 2
   text:
     ar: خبز
     heTranslit: ח'ֻבְּז
@@ -87,6 +92,7 @@ items:
   reviewStatus: draft
 - id: c.biddak_takol
   kind: chunk
+  importance: 2
   text:
     ar: بدّك تاكل؟ / بدِّك تاكلي؟
     heTranslit: בִּדַּכּ תַאכוֹל? / בִּדִּכּ תַאכְלִי?
@@ -110,6 +116,7 @@ items:
   reviewStatus: draft
 - id: c.biddak_tishrab
   kind: chunk
+  importance: 3
   text:
     ar: بدّك تشرب؟ / بدِّك تشربي؟
     heTranslit: בִּדַּכּ תִשְרַבּ? / בִּדִּכּ תִשְרְבִי?
@@ -130,6 +137,7 @@ items:
   reviewStatus: draft
 - id: w.jibne
   kind: word
+  importance: 3
   text:
     ar: جبنة
     heTranslit: ג'ִבְּנֶה
@@ -143,6 +151,7 @@ items:
   reviewStatus: draft
 - id: w.bayd
   kind: word
+  importance: 4
   text:
     ar: بيض
     heTranslit: בֵּיצ'
@@ -160,6 +169,7 @@ items:
   reviewStatus: draft
 - id: w.ruzz
   kind: word
+  importance: 3
   text:
     ar: رز
     heTranslit: רֻזּ
@@ -176,6 +186,7 @@ items:
   reviewStatus: draft
 - id: w.salata
   kind: word
+  importance: 3
   text:
     ar: سلطة
     heTranslit: סַלַטַה
@@ -189,6 +200,7 @@ items:
   reviewStatus: draft
 - id: w.hummus
   kind: word
+  importance: 3
   text:
     ar: حمّص
     heTranslit: חֻמֻּצ
@@ -202,6 +214,7 @@ items:
   reviewStatus: draft
 - id: w.akel
   kind: word
+  importance: 1
   text:
     ar: أكل
     heTranslit: אַכֶל
@@ -218,6 +231,7 @@ items:
   reviewStatus: draft
 - id: w.maa
   kind: word
+  importance: 1
   text:
     ar: مع
     heTranslit: מַע
@@ -231,6 +245,7 @@ items:
   reviewStatus: draft
 - id: w.zaaki
   kind: word
+  importance: 1
   text:
     ar: زاكي / زاكية
     heTranslit: זַאכִּי / זַאכְיֶה
@@ -255,6 +270,7 @@ items:
   reviewStatus: draft
 - id: w.helw
   kind: word
+  importance: 4
   text:
     ar: حلو / حلوة
     heTranslit: חִלוּ / חִלְוֶה
@@ -275,6 +291,7 @@ items:
   reviewStatus: draft
 - id: w.shbaan
   kind: word
+  importance: 4
   text:
     ar: شبعان / شبعانة
     heTranslit: שַבְעַאן / שַבְעַאנֶה
@@ -295,6 +312,7 @@ items:
   reviewStatus: draft
 - id: c.sahhteen
   kind: chunk
+  importance: 2
   text:
     ar: صحّتين
     heTranslit: צַחְתֵין
@@ -315,6 +333,7 @@ items:
   reviewStatus: draft
 - id: w.enab
   kind: word
+  importance: 4
   text:
     ar: عنب
     heTranslit: עִנַבּ
@@ -328,6 +347,7 @@ items:
   reviewStatus: draft
 - id: w.rumman
   kind: word
+  importance: 5
   text:
     ar: رمّان
     heTranslit: רֻמַּאן
@@ -341,6 +361,7 @@ items:
   reviewStatus: draft
 - id: w.lahm
   kind: word
+  importance: 3
   text:
     ar: لحم
     heTranslit: לַחְם
@@ -354,6 +375,7 @@ items:
   reviewStatus: draft
 - id: g.biddi_verb
   kind: grammar
+  importance: 5
   text:
     ar: بدّي آكل · بدّك تاكل
     heTranslit: בִּדִּי אַאכוֹל · בִּדַּכּ תַאכוֹל
@@ -366,6 +388,7 @@ items:
   reviewStatus: draft
 - id: f.bahibb_X
   kind: frame
+  importance: 2
   text:
     ar: بحبّ ___
     heTranslit: בַּחִבּ ___
@@ -381,6 +404,7 @@ items:
   reviewStatus: draft
 - id: c.ma_bahibb
   kind: chunk
+  importance: 3
   text:
     ar: ما بحبّ ___
     heTranslit: מַא בַּחִבּ ___
@@ -397,6 +421,7 @@ items:
   reviewStatus: draft
 - id: w.milh
   kind: word
+  importance: 5
   text:
     ar: ملح
     heTranslit: מִלְח
@@ -410,6 +435,7 @@ items:
   reviewStatus: draft
 - id: w.zeit
   kind: word
+  importance: 4
   text:
     ar: زيت
     heTranslit: זֵית
@@ -423,6 +449,7 @@ items:
   reviewStatus: draft
 - id: w.basal
   kind: word
+  importance: 4
   text:
     ar: بصل
     heTranslit: בַּצַל
@@ -436,6 +463,7 @@ items:
   reviewStatus: draft
 - id: w.toom
   kind: word
+  importance: 5
   text:
     ar: ثوم
     heTranslit: תוּם
@@ -449,6 +477,7 @@ items:
   reviewStatus: draft
 - id: w.menu
   kind: word
+  importance: 5
   text:
     ar: منيو
     heTranslit: מֶנְיוּ
@@ -465,6 +494,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_atlub
   kind: chunk
+  importance: 3
   text:
     ar: بدّي أطلب ___
     heTranslit: בִּדִּי אַטְלֻבּ ___
@@ -478,6 +508,7 @@ items:
   reviewStatus: draft
 - id: c.alhisaab
   kind: chunk
+  importance: 1
   text:
     ar: الحساب لو سمحت / لو سمحتِ
     heTranslit: אִלְחִסַאב, לַו סַמַחְתּ / סַמַחְתִּי
@@ -498,6 +529,7 @@ items:
   reviewStatus: draft
 - id: w.bala
   kind: word
+  importance: 5
   text:
     ar: بلا
     heTranslit: בַּלַא
@@ -511,6 +543,7 @@ items:
   reviewStatus: draft
 - id: w.fatoor
   kind: word
+  importance: 3
   text:
     ar: فطور
     heTranslit: פְטוּר
@@ -524,6 +557,7 @@ items:
   reviewStatus: draft
 - id: w.ghada
   kind: word
+  importance: 2
   text:
     ar: غدا
     heTranslit: ע'ַדַא
@@ -540,6 +574,7 @@ items:
   reviewStatus: draft
 - id: w.asha
   kind: word
+  importance: 5
   text:
     ar: عشا
     heTranslit: עַשַא

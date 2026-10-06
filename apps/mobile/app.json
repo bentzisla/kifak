@@ -50,6 +50,13 @@
             "com.google.android.tts"
           ]
         }
+      ],
+      "expo-secure-store",
+      [
+        "react-native-nitro-google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.REPLACE_WITH_IOS_CLIENT_ID"
+        }
       ]
     ],
     "experiments": {
@@ -58,7 +65,11 @@
     },
     "extra": {
       "supportsRTL": true,
-      "forcesRTL": true
+      "forcesRTL": true,
+      "apiBaseUrl": "",
+      "googleWebClientId": "",
+      "googleIosClientId": "",
+      "privacyPolicyUrl": ""
     }
   }
 }

@@ -3,7 +3,7 @@ items:
     kind: word
     text:
       ar: مرحبا
-      heTranslit: marhaba
+      heTranslit: מַרְחַבַּא
     he:
       - hello
     reviewStatus: native_approved
@@ -14,7 +14,7 @@ items:
     kind: word
     text:
       ar: السلام
-      heTranslit: as-salam
+      heTranslit: אלסלאמ
     he:
       - peace
     reviewStatus: native_approved
@@ -25,7 +25,7 @@ items:
     kind: word
     text:
       ar: شو
-      heTranslit: shu
+      heTranslit: שו
     he:
       - what
     msaContrast:

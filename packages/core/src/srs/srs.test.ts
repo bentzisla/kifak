@@ -1,5 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { dueItems, isDue, newCard, pickPracticeItems, review, type CardJson, type ItemState } from './index';
+import { replayCard } from '../sync';
+import {
+  LEECH_LAPSES,
+  dueItems,
+  isDue,
+  isLeech,
+  leechItems,
+  newCard,
+  pickPracticeItems,
+  priorityScore,
+  rankByPriority,
+  retrievability,
+  review,
+  reviewFor,
+  reviewPressure,
+  type CardJson,
+  type Grade,
+  type Importance,
+  type ItemState,
+} from './index';
 
 const t0 = new Date('2026-05-01T08:00:00Z');
 const days = (n: number): Date => new Date(t0.getTime() + n * 86_400_000);
@@ -53,5 +72,275 @@ describe('practice', () => {
     expect(pickPracticeItems(many, t0, 12)).toHaveLength(12);
     expect(pickPracticeItems(many, t0, 50)).toHaveLength(15);
     expect(pickPracticeItems(many.slice(0, 4), t0)).toHaveLength(4);
+  });
+});
+
+/** A card in the review state, last reviewed `ago` days before `now`, with the given stability. */
+const matureCard = (stability: number, ago: number, now: Date): CardJson => {
+  const last = new Date(now.getTime() - ago * 86_400_000);
+  return {
+    ...newCard(last),
+    state: 2,
+    stability,
+    difficulty: 5,
+    reps: 5,
+    scheduled_days: Math.round(stability),
+    last_review: last.toISOString(),
+    due: new Date(last.getTime() + stability * 86_400_000).toISOString(),
+  };
+};
+
+const TIERS: Importance[] = [1, 2, 3, 4, 5];
+/** Two good reviews take a new card into the review state. */
+const learned = (importance?: Importance): CardJson => {
+  const opts = importance === undefined ? {} : { importance };
+  return review(review(newCard(t0), 'good', t0, opts), 'good', days(1), opts);
+};
+
+describe('review with an importance tier', () => {
+  it('is identical to the stock scheduler when importance is omitted or 3', () => {
+    for (const grade of ['again', 'hard', 'good', 'easy'] as Grade[]) {
+      const base = learned();
+      expect(review(base, grade, days(10), { importance: 3 })).toEqual(review(base, grade, days(10)));
+      expect(review(base, grade, days(10), {})).toEqual(review(base, grade, days(10)));
+    }
+    expect(learned(3)).toEqual(learned());
+  });
+  it('an invalid tier falls back to the stock scheduler', () => {
+    const base = learned();
+    expect(review(base, 'good', days(10), { importance: 9 as Importance })).toEqual(review(base, 'good', days(10)));
+  });
+  it('higher importance schedules the next review sooner (higher target retention)', () => {
+    const base = learned();
+    const intervals = TIERS.map((t) => review(base, 'good', days(10), { importance: t }).scheduled_days);
+    for (let i = 1; i < intervals.length; i++) expect(intervals[i]!).toBeGreaterThan(intervals[i - 1]!);
+  });
+  it('only the interval differs: the memory state after the review is the same in every tier', () => {
+    const base = learned();
+    const states = TIERS.map((t) => review(base, 'good', days(10), { importance: t }));
+    for (const c of states) {
+      expect(c.stability).toBe(states[0]!.stability);
+      expect(c.difficulty).toBe(states[0]!.difficulty);
+      expect(c.reps).toBe(states[0]!.reps);
+    }
+  });
+  it('does not mutate its input and survives a JSON round trip', () => {
+    const base = learned(1);
+    const copy = JSON.parse(JSON.stringify(base)) as CardJson;
+    const next = review(base, 'again', days(10), { importance: 1 });
+    expect(base).toEqual(copy);
+    const again = review(JSON.parse(JSON.stringify(next)) as CardJson, 'good', days(12), { importance: 1 });
+    expect(again.reps).toBe(next.reps + 1);
+  });
+});
+
+describe('reviewFor', () => {
+  it('binds the tier', () => {
+    const base = learned();
+    for (const t of TIERS) {
+      expect(reviewFor(t)(base, 'good', days(10))).toEqual(review(base, 'good', days(10), { importance: t }));
+    }
+    expect(reviewFor()(base, 'hard', days(10))).toEqual(review(base, 'hard', days(10)));
+    expect(reviewFor(3)(base, 'hard', days(10))).toEqual(review(base, 'hard', days(10)));
+  });
+  it('replays an event log to the same card as live reviews (replayCard review)', () => {
+    const at = [t0, days(1), days(5), days(20)];
+    const grades: Grade[] = ['good', 'good', 'hard', 'again'];
+    for (const t of TIERS) {
+      let live = newCard(at[0]!);
+      at.forEach((when, i) => {
+        live = review(live, grades[i]!, when, { importance: t });
+      });
+      const replayed = replayCard({
+        reviews: at.map((when, i) => ({ itemId: 'w.x', grade: grades[i]!, at: when.toISOString() })),
+        review: reviewFor(t),
+      });
+      expect(replayed).toEqual(live);
+    }
+  });
+});
+
+describe('retrievability', () => {
+  it('is 0 for a card that was never reviewed', () => {
+    expect(retrievability(newCard(t0), t0)).toBe(0);
+    expect(retrievability(newCard(t0), days(30))).toBe(0);
+    expect(retrievability({ ...matureCard(10, 1, t0), last_review: null }, t0)).toBe(0);
+    expect(retrievability({ ...matureCard(10, 1, t0), last_review: 'not a date' }, t0)).toBe(0);
+    expect(retrievability({ ...matureCard(10, 1, t0), stability: 0 }, t0)).toBe(0);
+  });
+  it('is 1 right after a review and never above 1 for a clock that runs backwards', () => {
+    const c = review(newCard(t0), 'good', t0);
+    expect(retrievability(c, t0)).toBe(1);
+    expect(retrievability(c, new Date(t0.getTime() - 86_400_000))).toBe(1);
+  });
+  it('decays monotonically and stays within 0..1', () => {
+    const c = matureCard(10, 0, t0);
+    let prev = 1;
+    for (const d of [0.5, 1, 2, 5, 10, 30, 100, 1000]) {
+      const r = retrievability(c, days(d));
+      expect(r).toBeLessThanOrEqual(prev);
+      expect(r).toBeGreaterThan(0);
+      prev = r;
+    }
+  });
+  it('is about 0.9 after `stability` days (FSRS definition of stability)', () => {
+    expect(retrievability(matureCard(20, 20, t0), t0)).toBeCloseTo(0.9, 2);
+    expect(retrievability(matureCard(5, 5, t0), t0)).toBeCloseTo(0.9, 2);
+  });
+  it('is higher for a more stable card at the same elapsed time', () => {
+    expect(retrievability(matureCard(30, 10, t0), t0)).toBeGreaterThan(retrievability(matureCard(5, 10, t0), t0));
+  });
+  it('uses fractional days', () => {
+    const c = matureCard(10, 0, t0);
+    const half = retrievability(c, new Date(t0.getTime() + 43_200_000));
+    expect(half).toBeLessThan(1);
+    expect(half).toBeGreaterThan(retrievability(c, days(1)));
+  });
+  it('a card reviewed at its tier retention is at about that retention when due', () => {
+    const target: Record<Importance, number> = { 1: 0.95, 2: 0.93, 3: 0.9, 4: 0.87, 5: 0.85 };
+    for (const t of TIERS) {
+      const card = review(learned(t), 'good', days(10), { importance: t });
+      expect(retrievability(card, new Date(card.due))).toBeCloseTo(target[t], 2);
+    }
+  });
+});
+
+describe('priority picking (importance-weighted)', () => {
+  const withSpec = (spec: Record<string, { tier: Importance; stability: number; ago: number }>) => {
+    const tiers = new Map(Object.entries(spec).map(([id, v]) => [id, v.tier] as const));
+    const states: ItemState[] = Object.entries(spec).map(([itemId, v]) => ({
+      itemId,
+      card: matureCard(v.stability, v.ago, t0),
+    }));
+    return { states, importanceOf: (id: string): Importance => tiers.get(id) ?? 3 };
+  };
+
+  it('ranks by w x (1 - R) instead of overdue-ness', () => {
+    // rare: forgotten more (R lower) and due earlier; core: fresher in memory but worth 3 / 0.7 times more.
+    const { states, importanceOf } = withSpec({
+      rare: { tier: 5, stability: 10, ago: 30 },
+      core: { tier: 1, stability: 10, ago: 14 },
+    });
+    const [rare, core] = states as [ItemState, ItemState];
+    expect(retrievability(rare.card, t0)).toBeLessThan(retrievability(core.card, t0));
+    expect(Date.parse(rare.card.due)).toBeLessThan(Date.parse(core.card.due));
+    expect(priorityScore(core, t0, importanceOf)).toBeGreaterThan(priorityScore(rare, t0, importanceOf));
+
+    expect(pickPracticeItems(states, t0).map((s) => s.itemId)).toEqual(['rare', 'core']);
+    expect(pickPracticeItems(states, t0, 15, { importanceOf }).map((s) => s.itemId)).toEqual(['core', 'rare']);
+  });
+  it('with equal tiers it equals "lowest R first" (= most overdue for the same stability)', () => {
+    const { states } = withSpec({
+      a: { tier: 3, stability: 10, ago: 15 },
+      b: { tier: 3, stability: 10, ago: 40 },
+      c: { tier: 3, stability: 10, ago: 25 },
+    });
+    expect(pickPracticeItems(states, t0, 15, { importanceOf: () => 3 }).map((s) => s.itemId)).toEqual(['b', 'c', 'a']);
+    expect(pickPracticeItems(states, t0).map((s) => s.itemId)).toEqual(['b', 'c', 'a']);
+  });
+  it('only picks due items, caps at the limit and never above 15', () => {
+    const many: ItemState[] = Array.from({ length: 30 }, (_, i) => ({
+      itemId: `i${String(i).padStart(2, '0')}`,
+      card: matureCard(10, 12 + i, t0),
+    }));
+    const future: ItemState = { itemId: 'future', card: matureCard(100, 1, t0) };
+    const opts = { importanceOf: () => 2 as Importance };
+    const picked = pickPracticeItems([...many, future], t0, 50, opts);
+    expect(picked).toHaveLength(15);
+    expect(picked.some((s) => s.itemId === 'future')).toBe(false);
+    expect(picked[0]?.itemId).toBe('i29');
+    expect(pickPracticeItems(many, t0, 4, opts)).toHaveLength(4);
+    expect(pickPracticeItems([future], t0, 15, opts)).toEqual([]);
+  });
+  it('breaks ties by earlier due, then itemId, and does not mutate the input', () => {
+    const base = matureCard(10, 20, t0);
+    const earlier: CardJson = { ...base, due: new Date(Date.parse(base.due) - 3_600_000).toISOString() };
+    const states: ItemState[] = [
+      { itemId: 'z', card: base },
+      { itemId: 'b', card: base },
+      { itemId: 'a', card: base },
+      { itemId: 'm', card: earlier },
+    ];
+    const before = JSON.stringify(states);
+    expect(rankByPriority(states, t0, () => 3).map((s) => s.itemId)).toEqual(['m', 'a', 'b', 'z']);
+    expect(JSON.stringify(states)).toBe(before);
+  });
+  it('a never-reviewed (new) card has R = 0 and so the top score for its tier', () => {
+    const fresh: ItemState = { itemId: 'new', card: newCard(t0) };
+    expect(priorityScore(fresh, t0, () => 1)).toBe(3);
+    expect(priorityScore(fresh, t0, () => 5)).toBe(0.7);
+  });
+});
+
+describe('reviewPressure', () => {
+  const dueCard = (): CardJson => matureCard(10, 30, t0);
+  const futureCard = (): CardJson => matureCard(100, 1, t0);
+  const mkStates = (tier: Importance, n: number, prefix: string, card = dueCard): ItemState[] =>
+    Array.from({ length: n }, (_, i) => ({ itemId: `${prefix}${tier}.${i}`, card: card() }));
+  const tierOf = (id: string): Importance => Number(/^[a-z]+(\d)/.exec(id)![1]) as Importance;
+
+  it('equals the due count when everything is tier 3 (or no importanceOf is given)', () => {
+    const states = [...mkStates(3, 7, 'x'), ...mkStates(3, 4, 'f', futureCard)];
+    expect(reviewPressure(states, t0, () => 3)).toBe(7);
+    expect(reviewPressure(states, t0)).toBe(7);
+    expect(reviewPressure([], t0)).toBe(0);
+  });
+  it('weighs due items by w / 1.5 and ignores items that are not due', () => {
+    const states = [...mkStates(1, 3, 'a'), ...mkStates(2, 3, 'b'), ...mkStates(4, 3, 'd'), ...mkStates(1, 9, 'f', futureCard)];
+    // 3 x 2 + 3 x (2 / 1.5) + 3 x (1 / 1.5)
+    expect(reviewPressure(states, t0, tierOf)).toBeCloseTo(6 + 4 + 2, 9);
+    // Without importanceOf every item counts as tier 3.
+    expect(reviewPressure(states, t0)).toBe(9);
+  });
+  it('hits the threshold exactly despite float noise in 0.7', () => {
+    // 5 x 0.7 + 5 x 1.5 + 4 x 1 = 15 = 10 x 1.5
+    const states = [...mkStates(5, 5, 'a'), ...mkStates(3, 5, 'b'), ...mkStates(4, 4, 'c')];
+    expect(reviewPressure(states, t0, tierOf)).toBe(10);
+  });
+  it('core words build pressure faster than rare ones', () => {
+    expect(reviewPressure(mkStates(1, 5, 'a'), t0, tierOf)).toBe(10);
+    expect(reviewPressure(mkStates(5, 5, 'a'), t0, tierOf)).toBeCloseTo((5 * 0.7) / 1.5, 9);
+  });
+});
+
+describe('leeches', () => {
+  const withLapses = (itemId: string, lapses: number): ItemState => ({ itemId, card: { ...newCard(t0), lapses } });
+  it('an item with >= 4 lapses is a leech', () => {
+    expect(LEECH_LAPSES).toBe(4);
+    expect(isLeech({ ...newCard(t0), lapses: 3 })).toBe(false);
+    expect(isLeech({ ...newCard(t0), lapses: 4 })).toBe(true);
+    expect(isLeech({ ...newCard(t0), lapses: 9 })).toBe(true);
+    expect(isLeech(newCard(t0))).toBe(false);
+  });
+  it('leechItems sorts by lapses descending, then itemId', () => {
+    const states = [withLapses('b', 4), withLapses('ok', 2), withLapses('c', 7), withLapses('a', 4)];
+    expect(leechItems(states).map((s) => s.itemId)).toEqual(['c', 'a', 'b']);
+    expect(leechItems([withLapses('x', 0)])).toEqual([]);
+    expect(leechItems([])).toEqual([]);
+  });
+  it('lapses accumulate through real reviews', () => {
+    let card = learned();
+    let t = 10;
+    for (let i = 0; i < LEECH_LAPSES; i++) {
+      expect(isLeech(card)).toBe(false);
+      // Forget it, then relearn it so the next `again` is a lapse of a review-state card.
+      card = review(card, 'again', days(t), { importance: 1 });
+      card = review(card, 'good', days((t += 1)), { importance: 1 });
+      card = review(card, 'good', days((t += 3)), { importance: 1 });
+      t += 30;
+    }
+    expect(card.lapses).toBe(LEECH_LAPSES);
+    expect(isLeech(card)).toBe(true);
+  });
+});
+
+describe('review when the clock moved back', () => {
+  it('does not throw and schedules from the last review time', () => {
+    const t0 = new Date('2026-10-05T10:00:00Z');
+    const card = review(newCard(t0), 'good', t0);
+    const twoDaysEarlier = new Date('2026-10-03T10:00:00Z');
+    const next = review(card, 'good', twoDaysEarlier);
+    expect(Date.parse(next.last_review!)).toBe(t0.getTime());
+    expect(next.reps).toBe(card.reps + 1);
   });
 });

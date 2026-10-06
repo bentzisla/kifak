@@ -7,6 +7,7 @@ import { space, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { rowFromRight } from './layout';
+import { GlossOnLongPress } from './WordGloss';
 
 export interface ChoiceItem {
   key: string;
@@ -24,12 +25,19 @@ interface Props {
   correctIndex?: number;
 }
 
-/** Column of selectable OptionCards (radio semantics). testIDs `option-<index>`. */
+/**
+ * Column of selectable OptionCards (radio semantics). testIDs `option-<index>`. A tap anywhere on a card selects it;
+ * glossable words inside open their gloss on long-press only (GlossOnLongPress).
+ */
 export function ChoiceList({ items, disabled, onChange, correctIndex }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   const [selected, setSelected] = useState<number | undefined>();
   const { play, enabled } = useArabicAudio();
+  const choose = (i: number) => {
+    setSelected(i);
+    onChange(i);
+  };
 
   return (
     <View style={styles.list} accessibilityRole="radiogroup">
@@ -48,13 +56,10 @@ export function ChoiceList({ items, disabled, onChange, correctIndex }: Props) {
               accessibilityState={{ selected: isSel, disabled }}
               accessibilityLabel={item.a11y}
               disabled={disabled}
-              onPress={() => {
-                setSelected(i);
-                onChange(i);
-              }}
+              onPress={() => choose(i)}
               style={[styles.card, { backgroundColor: bg, borderColor: border }]}
             >
-              {item.node}
+              <GlossOnLongPress onTap={disabled ? undefined : () => choose(i)}>{item.node}</GlossOnLongPress>
             </Pressable>
             {item.audio !== undefined && (
               <AudioButton size="md" muted={!enabled} onPress={() => play(item.audio!)} testID={`option-audio-${i}`} />

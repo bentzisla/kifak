@@ -4,4 +4,4 @@
  * non-Metro tooling) sees: the shared types plus the localStorage implementation as a fallback.
  */
 export * from './types';
-export { createRepo } from './repo.web';
+export { createAccountRepo, createRepo } from './repo.web';
