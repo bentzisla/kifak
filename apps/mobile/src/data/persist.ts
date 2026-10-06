@@ -363,7 +363,9 @@ export type TestOutWritten = SessionWritten & {
 export async function writeTestOut(r: ProgressRepo, w: TestOutWrite): Promise<TestOutWritten> {
   const { kind, unitId, result, now, day } = w;
   const checkpoint = kind === 'checkpoint' ? checkpointOf(result) : undefined;
-  const passed = checkpoint ? checkpoint.passed : passesUnitTest(result.accuracy);
+  // A checkpoint skips lessons only when its speaking was checked: an unassessed pass (mic off, every line skipped) is
+  // still an ordinary checkpoint try below, but jumping ahead needs evidence, or test-out would reward skipping.
+  const passed = checkpoint ? checkpoint.passed && checkpoint.assessed : passesUnitTest(result.accuracy);
   const importance = w.importanceOf ? { importanceOf: w.importanceOf } : {};
   const lessonsById = new Map(w.bundle.units.flatMap((u) => u.lessonsData).map((l) => [l.id, l]));
 

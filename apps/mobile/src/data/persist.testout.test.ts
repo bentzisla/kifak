@@ -423,6 +423,19 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(await loadNextIndex(repo, steps)).toBe(2);
     });
 
+    it('an unassessed pass (mic off) skips nothing: the checkpoint stays ahead and the lessons stay to play', async () => {
+      await reach(2);
+
+      const written = await testOut('checkpoint', 'u01', testSummary(1, [], { checkpoint: verdict(1, true, false) }), now);
+
+      expect(written.passed).toBe(false);
+      expect(written.completedLessons).toBe(0);
+      expect(written.events).toHaveLength(1);
+      expect(written.event).toMatchObject({ sessionKind: 'checkpoint', stepId: 'checkpoint:u01', completedStep: false });
+      expect(await completedIds()).toEqual(U1.slice(0, 2).map((id) => `lesson:${id}`));
+      expect(await loadNextIndex(repo, steps)).toBe(2);
+    });
+
     it('with every lesson done it is an ordinary checkpoint pass', async () => {
       await reach(5);
 

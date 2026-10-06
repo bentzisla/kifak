@@ -1,4 +1,4 @@
-import { recordActivity, testOutOffer, TESTOUT_RUNS, type LessonRun, type SessionSummary, type StepId, type TestOutOffer } from '@app/core';
+import { buildUnitTest, recordActivity, testOutOffer, TESTOUT_RUNS, type LessonRun, type SessionSummary, type StepId, type TestOutOffer } from '@app/core';
 import type { StateCreator } from 'zustand';
 
 import { course } from '../content';
@@ -52,7 +52,13 @@ export const createTestOutSlice: StateCreator<AppState, [], [], TestOutSlice> = 
     const { steps, recentLessonRuns } = get();
     if (recentLessonRuns.length < TESTOUT_RUNS) return null; // nothing to read from the repo for
     const completed = new Set<StepId>((await getRepo().getCompletedSteps()).keys());
-    return testOutOffer({ bundle: course, steps, completed, runs: recentLessonRuns });
+    const offer = testOutOffer({ bundle: course, steps, completed, runs: recentLessonRuns });
+    // With the mic off a checkpoint cannot check speaking, and an unchecked pass skips nothing (writeTestOut): offer the
+    // silent unit test instead, when the unit has enough exercises for one.
+    if (offer?.target.kind === 'checkpoint' && !get().prefs.micOn) {
+      return buildUnitTest(course, offer.unitId, 0) ? { ...offer, target: { kind: 'unittest', unitId: offer.unitId } } : null;
+    }
+    return offer;
   },
 
   async recordTestOutResult({ kind, unitId, result, now }) {

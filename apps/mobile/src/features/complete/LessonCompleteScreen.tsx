@@ -223,6 +223,30 @@ export default function LessonCompleteScreen() {
     );
   }
 
+  // A test-out checkpoint that passed without its speaking being checked (mic off): nothing is skipped (persist.ts).
+  if (testOut && !testOut.passed && checkpoint && checkpoint.passed && !checkpoint.assessed) {
+    return (
+      <Screen>
+        <View style={{ flex: 1, justifyContent: 'center', gap: theme.space.s7, alignSelf: 'stretch' }}>
+          <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
+            <Star8 size={128}>
+              <Icon name="repeat" size={56} color="onPrimarySoft" strokeWidth={3} />
+            </Star8>
+            <AppText variant="heDisplay" style={{ textAlign: 'center' }} testID="testout-unassessed">
+              כדי לקפוץ קדימה צריך בדיקת דיבור
+            </AppText>
+            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
+              הפעם לא נבדק דיבור, ולכן השיעורים לא דולגו. אפשר להמשיך בשיעורים כרגיל, או להפעיל את המיקרופון ולנסות שוב.
+            </AppText>
+          </View>
+          {stats}
+          {goalCard}
+          {action}
+        </View>
+      </Screen>
+    );
+  }
+
   // A checkpoint below the pass mark (ADR 0008 §5): the path stays, retries are unlimited, a targeted review is offered.
   if (checkpoint && !checkpoint.passed) {
     return (

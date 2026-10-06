@@ -175,6 +175,14 @@ describe('testOutOfferNow', () => {
     expect(await store().testOutOfferNow()).toBeNull();
   });
 
+  it('offers the unit test instead of the checkpoint when the mic is off', async () => {
+    await store().updatePrefs({ micOn: false });
+    await playLesson(U1[0]!, day1);
+    await playLesson(U1[1]!, hour(day1, 1));
+
+    expect(await store().testOutOfferNow()).toMatchObject({ unitId: 'u01', target: { kind: 'unittest', unitId: 'u01' } });
+  });
+
   it('offers the unit test where the unit has no checkpoint', async () => {
     const u9 = lessonsOf('u09');
     const before = steps.slice(0, indexOf({ kind: 'lesson', lessonId: u9[0]! }));
