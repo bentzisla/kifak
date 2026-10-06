@@ -41,7 +41,7 @@ export type FakeRequest = {
   authorization: string | null;
   body: any;
 };
-export type FakeReply = { status: number; json?: unknown } | 'network-error' | 'hang';
+export type FakeReply = { status: number; json?: unknown; headers?: Record<string, string> } | 'network-error' | 'hang';
 
 /** A `fetch` that answers from `handler` and records every call. `hang` never answers until the request is aborted. */
 export function fakeFetch(handler: (req: FakeRequest) => FakeReply | Promise<FakeReply>) {
@@ -61,8 +61,14 @@ export function fakeFetch(handler: (req: FakeRequest) => FakeReply | Promise<Fak
         init.signal?.addEventListener('abort', () => reject(new Error('aborted')));
       });
     }
-    const r = reply as { status: number; json?: unknown };
-    return { status: r.status, ok: r.status >= 200 && r.status < 300, text: async () => (r.json === undefined ? '' : JSON.stringify(r.json)) };
+    const r = reply as { status: number; json?: unknown; headers?: Record<string, string> };
+    const headers = Object.fromEntries(Object.entries(r.headers ?? {}).map(([k, v]) => [k.toLowerCase(), v]));
+    return {
+      status: r.status,
+      ok: r.status >= 200 && r.status < 300,
+      text: async () => (r.json === undefined ? '' : JSON.stringify(r.json)),
+      headers: { get: (name: string) => headers[name.toLowerCase()] ?? null },
+    };
   };
   return { fetch, calls, count: (path: string) => calls.filter((c) => c.path === path).length };
 }

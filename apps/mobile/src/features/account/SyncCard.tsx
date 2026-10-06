@@ -49,7 +49,10 @@ export function SyncCard() {
     const [report] = await Promise.all([useAppStore.getState().syncNow('manual'), wait(MIN_SPINNER_MS)]);
     setManual(false);
     // Offline has its own line, and "no sync ran" (an app that is too old, nobody signed in) is shown by the status.
-    setManualFailed(report !== undefined && report.status !== 'ok' && report.status !== 'offline' && report.status !== 'upgrade_required');
+    // A paced sync (429) is neither: the rest of the backlog goes out by itself after the server's Retry-After.
+    setManualFailed(
+      report !== undefined && report.status !== 'ok' && report.status !== 'offline' && report.status !== 'upgrade_required' && report.status !== 'rate_limited',
+    );
   }, []);
 
   const line = syncLine({ status, lastSyncAt, now, online, manualFailed });

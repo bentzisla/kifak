@@ -18,16 +18,33 @@ import type { AppState } from './types';
  *   user        the account this device syncs as (`startSyncing` / `stopSyncing`); null = guest, expired or signed out
  *   generation  bumped whenever `user` changes: a sync that was started under an older one is cancelled (its answer is
  *               dropped, never applied), so a sign-out or a switch of account can never receive a late answer
+ *
+ * Every request names the account its events belong to (`user`, as of the start of that sync): the transport refuses to
+ * send it when the device's session is another user's by then. `generation` is only bumped when the data layer is told
+ * about an account change, which can be a moment after the API client already holds the new tokens, so the check cannot
+ * live here alone (security review F15).
+ *
+ * Pacing: the Worker allows 10 syncs a minute per account and answers 429 with `Retry-After` beyond that, which a big
+ * backlog (one call is up to 20 requests) can reach. That is not an error: the engine stops, `syncStatus` goes back to
+ * `idle`, and one retry is scheduled after the `Retry-After`, where the sync continues with what is still unsynced. Other
+ * triggers (a finished session, the app becoming active) do nothing in the meantime; the retry covers them.
  */
 
 export type SyncStatus = 'off' | 'idle' | 'syncing' | 'offline' | 'error' | 'upgrade';
-/** Why a sync runs; only `foreground` is throttled. */
-export type SyncReason = 'init' | 'sign-in' | 'session' | 'foreground' | 'network' | 'manual' | 'sign-out';
+/** Why a sync runs; only `foreground` is throttled. `retry` is the runtime's own continuation after a 429. */
+export type SyncReason = 'init' | 'sign-in' | 'session' | 'foreground' | 'network' | 'manual' | 'sign-out' | 'retry';
 
 /** The app becoming active syncs at most this often. */
 export const FOREGROUND_MIN_GAP_MS = 2 * 60 * 1000;
 /** A finished session (or a settings change) syncs this long after the last one, so a burst becomes one request. */
 export const SESSION_SYNC_DEBOUNCE_MS = 2_000;
+/** After a 429 without a usable `Retry-After`: the Worker's window is a minute. */
+export const RATE_LIMIT_DEFAULT_WAIT_MS = 60_000;
+/** A `Retry-After` is clamped into this range: never a busy loop, never a sync parked for hours. */
+export const RATE_LIMIT_MIN_WAIT_MS = 1_000;
+export const RATE_LIMIT_MAX_WAIT_MS = 10 * 60_000;
+/** Consecutive 429 continuations before the runtime stops scheduling and waits for the next trigger (500 events a minute: this is hours of backlog). */
+export const MAX_RATE_LIMIT_RETRIES = 30;
 
 type Api = {
   set(partial: Partial<AppState> | ((state: AppState) => Partial<AppState>)): void;
@@ -56,11 +73,16 @@ const runtime = {
   lastForegroundAt: undefined as number | undefined,
   /** The server said this app is too old: no more requests until the app is updated (restarted). */
   tooOld: false,
+  /** The scheduled continuation after a 429, the number of them in a row, and when the server is expected to answer again (ms). */
+  retryTimer: undefined as ReturnType<typeof setTimeout> | undefined,
+  retries: 0,
+  blockedUntil: 0,
 };
 
 /** Test seam: forgets every module-level fact (the app never calls it). */
 export function resetSyncRuntime(): void {
   if (runtime.debounce !== undefined) clearTimeout(runtime.debounce);
+  if (runtime.retryTimer !== undefined) clearTimeout(runtime.retryTimer);
   Object.assign(runtime, {
     transport: null,
     user: null,
@@ -70,6 +92,9 @@ export function resetSyncRuntime(): void {
     debounce: undefined,
     lastForegroundAt: undefined,
     tooOld: false,
+    retryTimer: undefined,
+    retries: 0,
+    blockedUntil: 0,
   });
   runtime.cancelers.clear();
 }
@@ -90,10 +115,41 @@ function clearDebounce(): void {
   runtime.debounce = undefined;
 }
 
+/** Forgets the continuation after a 429 (a new account, a sign-out, or a sync that ended some other way). */
+function clearRateLimit(): void {
+  if (runtime.retryTimer !== undefined) clearTimeout(runtime.retryTimer);
+  runtime.retryTimer = undefined;
+  runtime.retries = 0;
+  runtime.blockedUntil = 0;
+}
+
+/**
+ * The server answered 429: no more requests until `afterMs` (its `Retry-After`) has passed, then one that continues the
+ * sync. Replaces an earlier continuation. Gives up scheduling after MAX_RATE_LIMIT_RETRIES in a row (the next trigger
+ * starts over).
+ */
+function scheduleRetry(afterMs: number | null | undefined): void {
+  if (runtime.retryTimer !== undefined) clearTimeout(runtime.retryTimer);
+  runtime.retryTimer = undefined;
+  if (runtime.retries >= MAX_RATE_LIMIT_RETRIES) {
+    runtime.retries = 0; // the next trigger gets a fresh budget
+    runtime.blockedUntil = 0;
+    return;
+  }
+  runtime.retries += 1;
+  const wait = Math.min(RATE_LIMIT_MAX_WAIT_MS, Math.max(RATE_LIMIT_MIN_WAIT_MS, afterMs ?? RATE_LIMIT_DEFAULT_WAIT_MS));
+  runtime.blockedUntil = Date.now() + wait;
+  runtime.retryTimer = setTimeout(() => {
+    runtime.retryTimer = undefined;
+    void syncNow('retry');
+  }, wait);
+}
+
 /** Cancels what is in flight (its answer is dropped) and waits for the local end of it, which is quick. Never rejects. */
 async function cancelAndSettle(): Promise<void> {
   runtime.generation += 1;
   clearDebounce();
+  clearRateLimit();
   for (const cancel of [...runtime.cancelers]) cancel();
   await Promise.all([runtime.running, runtime.followUp]);
 }
@@ -102,6 +158,7 @@ async function cancelAndSettle(): Promise<void> {
 export function startSyncing(userId: string): void {
   runtime.user = userId;
   runtime.generation += 1;
+  clearRateLimit(); // the other account's pause is not this one's
   if (store().get().syncStatus === 'off') store().set({ syncStatus: 'idle' });
 }
 
@@ -112,8 +169,12 @@ export async function stopSyncing(): Promise<void> {
   store().set({ syncStatus: 'off' });
 }
 
-/** The transport of one sync: its request is dropped, as if the network failed, the moment `generation` is no longer `gen`. */
-function guarded(transport: SyncTransport, gen: number): { transport: SyncTransport; release: () => void } {
+/**
+ * The transport of one sync: its request is dropped, as if the network failed, the moment `generation` is no longer `gen`,
+ * and it names `user`, the account these events belong to, so the HTTP client can refuse it when the device's session is
+ * someone else's by then.
+ */
+function guarded(transport: SyncTransport, gen: number, user: string): { transport: SyncTransport; release: () => void } {
   let cancel!: () => void;
   const cancelled = new Promise<never>((_, reject) => {
     cancel = () => reject(new SyncTransportError('offline', 'cancelled'));
@@ -125,7 +186,7 @@ function guarded(transport: SyncTransport, gen: number): { transport: SyncTransp
     transport: {
       sync: async (req) => {
         if (gen !== runtime.generation) throw new SyncTransportError('offline', 'cancelled');
-        return Promise.race([transport.sync(req), cancelled]);
+        return Promise.race([transport.sync(req, { userId: user }), cancelled]);
       },
     },
   };
@@ -139,6 +200,8 @@ const statusOf = (report: SyncReport): SyncStatus => {
       return 'offline';
     case 'upgrade_required':
       return 'upgrade';
+    case 'rate_limited':
+      return 'idle'; // not a failure: the run was paced, and the runtime continues after the Retry-After
     default:
       return 'error'; // 'error', or 'unauthorized' after the client's own refresh: nothing the learner can do from here
   }
@@ -152,13 +215,15 @@ async function syncOnce(): Promise<SyncReport | undefined> {
   const repo = getRepo();
   const stillOurs = () => gen === runtime.generation && repo === getRepo();
   const now = new Date();
-  const wire = guarded(transport, gen);
+  const wire = guarded(transport, gen, user);
   try {
     set({ syncStatus: 'syncing' });
     const clientStats = await loadClientStats(repo, get().steps, today(now));
     const report = await runSync({ repo, transport: wire.transport, now, lexicon, clientStats });
     if (!stillOurs()) return report; // signed out, or another account: whatever happened is not for this store's numbers
     if (report.status === 'upgrade_required') runtime.tooOld = true;
+    if (report.status === 'rate_limited') scheduleRetry(report.retryAfterMs);
+    else clearRateLimit(); // anything else ends the pause (an answer of any kind means the server took a request)
     const [state, unsynced] = await Promise.all([
       repo.getSyncState(),
       report.complete ? Promise.resolve(0) : repo.listEvents({ unsyncedOnly: true }).then((e) => e.length),
@@ -190,6 +255,9 @@ async function syncOnce(): Promise<SyncReport | undefined> {
  */
 export function syncNow(reason: SyncReason): Running {
   if (!canSync()) return Promise.resolve(undefined);
+  // The server just said "not yet" (429): only the scheduled continuation and a learner's own request go through; the
+  // rest would be refused again, and the continuation already covers what they wanted to send.
+  if (reason !== 'retry' && reason !== 'manual' && Date.now() < runtime.blockedUntil) return Promise.resolve(undefined);
   if (reason === 'foreground') {
     const at = Date.now();
     if (runtime.lastForegroundAt !== undefined && at - runtime.lastForegroundAt < FOREGROUND_MIN_GAP_MS) return Promise.resolve(undefined);

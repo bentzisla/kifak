@@ -7,9 +7,16 @@
  * How an answer is told to the engine (`SyncTransportError.kind`):
  *   no answer in time, no network          offline            quiet, tried again on the next trigger
  *   401 after the client's own refresh,    unauthorized      nothing more to try from here (the client already ended
- *   or the session is gone                                   the session if the server refused the refresh)
+ *   or the session is gone, or the session                   the session if the server refused the refresh)
+ *   is another user's than `ctx.userId`
  *   409 `upgrade_required`                 upgrade_required  syncing stays off until the app is updated
- *   anything else (5xx, 429, 413, 400)     error
+ *   429 (with `Retry-After`)               rate_limited      not a failure: the engine stops, the runtime continues later
+ *   anything else (5xx, 413, 400)          error
+ *
+ * Whose events these are (`ctx.userId`, the account the data layer syncs as) goes to the API client with the request:
+ * the client refuses a request when the session on the device belongs to someone else by the time it is sent, also after
+ * a refresh. Without that, a session loss followed at once by a sign-in as another user could send the old account's
+ * events with the new account's token (security review F15).
  *
  * The body of a 200 is handed over as it came: the engine validates the response and every pulled event itself, and one
  * event it cannot read must not make the whole answer unusable. No token, email or name is ever put in an error.
@@ -35,8 +42,11 @@ export function toTransportError(e: unknown): SyncTransportError {
       case 'session-lost':
       case 'signed-out':
         return new SyncTransportError('unauthorized');
-      default:
-        return new SyncTransportError(e.status === null ? 'error' : failureKindOfHttp(e.status, e.code ?? undefined));
+      default: {
+        if (e.status === null) return new SyncTransportError('error');
+        const kind = failureKindOfHttp(e.status, e.code ?? undefined);
+        return kind === 'rate_limited' ? new SyncTransportError(kind, kind, e.retryAfterMs) : new SyncTransportError(kind);
+      }
     }
   }
   return new SyncTransportError('error');
@@ -44,9 +54,14 @@ export function toTransportError(e: unknown): SyncTransportError {
 
 export function createSyncTransport(api: Pick<ApiClient, 'request'>): SyncTransport {
   return {
-    async sync(req) {
+    async sync(req, ctx) {
       try {
-        return (await api.request<unknown>('POST', '/v1/sync', { body: req, schema: rawBody, timeoutMs: SYNC_TIMEOUT_MS })) as Awaited<ReturnType<SyncTransport['sync']>>;
+        return (await api.request<unknown>('POST', '/v1/sync', {
+          body: req,
+          schema: rawBody,
+          timeoutMs: SYNC_TIMEOUT_MS,
+          userId: ctx?.userId,
+        })) as Awaited<ReturnType<SyncTransport['sync']>>;
       } catch (e) {
         throw toTransportError(e);
       }

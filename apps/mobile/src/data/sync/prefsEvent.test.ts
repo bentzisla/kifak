@@ -65,7 +65,7 @@ describe('failureKindOfHttp', () => {
     expect(failureKindOfHttp(409, 'upgrade_required')).toBe('upgrade_required');
     expect(failureKindOfHttp(409, 'something_else')).toBe('error');
     expect(failureKindOfHttp(413)).toBe('error');
-    expect(failureKindOfHttp(429)).toBe('error');
+    expect(failureKindOfHttp(429)).toBe('rate_limited');
     expect(failureKindOfHttp(500)).toBe('error');
   });
 });
