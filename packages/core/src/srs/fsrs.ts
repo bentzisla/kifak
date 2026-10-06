@@ -92,11 +92,20 @@ export function reviewFor(importance?: Importance): (card: CardJson, grade: Grad
   return (card, grade, now) => review(card, grade, now, { importance });
 }
 
-export function isDue(card: CardJson, now: Date): boolean {
-  return new Date(card.due).getTime() <= now.getTime();
-}
-
 const DAY_MS = 86_400_000;
+
+/**
+ * ADR 0009: an item the learner has not reviewed for this many days is due, whatever FSRS scheduled. FSRS
+ * intervals grow without limit, so a well-known word could otherwise go unseen for many months.
+ */
+export const MAX_UNSEEN_DAYS = 60;
+
+/** Due by its FSRS date, or not reviewed for `MAX_UNSEEN_DAYS`. */
+export function isDue(card: CardJson, now: Date): boolean {
+  if (new Date(card.due).getTime() <= now.getTime()) return true;
+  const last = card.last_review ? Date.parse(card.last_review) : NaN;
+  return Number.isFinite(last) && now.getTime() - last >= MAX_UNSEEN_DAYS * DAY_MS;
+}
 
 /**
  * Probability (0..1) of recalling the item at `now`: the FSRS forgetting curve for the card's stability and the
