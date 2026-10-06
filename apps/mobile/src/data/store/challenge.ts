@@ -3,6 +3,7 @@ import {
   emptyChallengeState,
   isCheckpointLessonId,
   isReviewLessonId,
+  isUnitTestLessonId,
   medianLatenciesByKind,
   pickWarmup,
   type ChallengeState,
@@ -33,6 +34,7 @@ export type ChallengeSlice = {
    *  - `levels`: the challenge level of each skill (`challengeState`); all 0 when `prefs.challenge` is 'gentle';
    *  - `lexicon` and `lessonType`: what the challenge transforms read (`real_life` lessons are never transformed);
    *  - `medianLatencyMs`: the learner's median answer time per exercise kind, for the easy / slow FSRS grades;
+   *  - a unit test (ADR 0008 §6) gets `{}`: no levels, no warm-up, no medians, the authored exercises as they are;
    *  - `warmup`: up to 3 due review exercises to play before the lesson (ADR 0008 §3), `[]` for a checkpoint, a review,
    *    a learner with no card yet (so never in the very first lesson) and when nothing is due. The lesson being started
    *    is never a source of its own warm-up.
@@ -45,6 +47,8 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
   latencyHistory: [],
 
   sessionOptionsFor(lesson, now = new Date()) {
+    // A unit test (ADR 0008 §6) plays the authored exercises as they are: no warm-up, no levels, no transforms, no latency grades.
+    if (isUnitTestLessonId(lesson.id)) return {};
     const { prefs, challengeState, latencyHistory, cards, steps, path, lessonProgress } = get();
     const states = statesOf(cards);
 

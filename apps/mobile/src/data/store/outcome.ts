@@ -26,6 +26,11 @@ export type SessionOutcome = {
   newCards: number;
   /** Checkpoints only: the score, the verdict (`passed`) and the items of the missed lines (for `startTargetedReview`). */
   checkpoint?: CheckpointResult;
+  /**
+   * Test-outs only (`recordTestOutResult`, ADR 0008 §6): whether the unit test / checkpoint passed, and how many lesson steps
+   * passing marked completed (0 when it failed, or when the unit had none left).
+   */
+  testOut?: { passed: boolean; completedLessons: number };
   /** The challenge level of every skill after this session (always all 0 in 'gentle' mode). */
   challengeLevels: Record<Skill, ChallengeLevel>;
   /** The skills whose level moved because of this session, for level-up / level-down chips. Empty in 'gentle' mode. */

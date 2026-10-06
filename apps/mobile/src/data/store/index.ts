@@ -7,12 +7,14 @@ import { createPrefsSlice } from './prefs';
 import { createProgressSlice } from './progress';
 import { createReviewSlice } from './review';
 import { createSyncSlice } from './sync';
+import { createTestOutSlice } from './testout';
 import type { AppState } from './types';
 
 export { deviceTimeZone } from './helpers';
 export type { AppState } from './types';
 export type { RecordCheckpointInput, RecordLessonInput } from './progress';
 export type { RecordReviewInput } from './review';
+export type { RecordTestOutInput, TestOutOutcome, TestOutSlice } from './testout';
 export type { ContentSlice, RefreshContentOptions } from './content';
 export { setSyncTransport } from './sync';
 export type { SyncReason, SyncSlice, SyncStatus } from './sync';
@@ -28,6 +30,7 @@ export const useAppStore = create<AppState>()((...a) => ({
   ...createChallengeSlice(...a),
   ...createContentSlice(...a),
   ...createSyncSlice(...a),
+  ...createTestOutSlice(...a),
 }));
 
 // Learner-gendered Hebrew in content follows the saved gender (ADR 0004).

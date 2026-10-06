@@ -58,7 +58,8 @@
     "test": "vitest run",
     "export:web": "expo export --platform web --output-dir dist-web",
     "e2e:web": "node e2e/course.web.mjs && G=f node e2e/course.web.mjs",
-    "e2e:challenge": "node e2e/challenge.web.mjs"
+    "e2e:challenge": "node e2e/challenge.web.mjs",
+    "e2e:testout": "node e2e/testout.web.mjs"
   },
   "private": true
 }

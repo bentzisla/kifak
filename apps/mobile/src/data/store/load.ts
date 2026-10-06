@@ -4,7 +4,7 @@ import { getAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
 import { loadChallengeState, loadLatencyHistory } from '../deviceState';
 import { newId } from '../ids';
-import { ensureBaseline, loadNextIndex } from '../persist';
+import { ensureBaseline, loadLessonRuns, loadNextIndex } from '../persist';
 import type { ProgressRepo, UserPrefs } from '../types';
 import { loadContentState, settlePath } from './contentSync';
 import { goalFor, loadCardSnapshot, loadRecentXpDays, loadXpHistory, today, type CardSnapshot } from './helpers';
@@ -37,7 +37,7 @@ export async function loadNumbers(r: ProgressRepo, now: Date, dailyGoalMinutes: 
 /**
  * Everything the store holds that comes from the active store, as one patch (`ready: true`): prefs, the path (from the
  * completed step ids, for the path of the prefs' Section 0 choice, never from the legacy path row), streak, XP, cards,
- * lesson progress, the challenge state, the device settings of the downloaded content, who owns the store and when it
+ * lesson progress, the challenge state, the recent lesson plays of the test-out offer, the device settings of the downloaded content, who owns the store and when it
  * last synced. First writes the one-time baseline of an install that predates the event log. A failure throws and
  * changes nothing (the caller shows the retry screen, or leaves the old store active).
  */
@@ -48,11 +48,12 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
   const baseline = await ensureBaseline(r, steps, now, newId);
   if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
   const nextIndex = await loadNextIndex(r, steps);
-  const [streak, progress, challengeState, latencyHistory, content, accountOwner, syncState, numbers] = await Promise.all([
+  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, content, accountOwner, syncState, numbers] = await Promise.all([
     r.getStreak(),
     r.getLessonProgress(),
     loadChallengeState(r),
     loadLatencyHistory(r),
+    loadLessonRuns(r),
     loadContentState(r),
     getAccountOwner(r),
     r.getSyncState(),
@@ -67,6 +68,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     streak,
     challengeState,
     latencyHistory,
+    recentLessonRuns,
     lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
     ...content,
     accountOwner,
