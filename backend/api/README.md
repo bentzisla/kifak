@@ -18,6 +18,7 @@ src/routes/invites.ts /v1/invites (the caller's code, what a code leads to, acce
 src/routes/reports.ts /v1/reports
 src/routes/invitePage.ts GET /i/:code, the public landing page of a shared invite link
 src/routes/account.ts GET /account/delete (static Hebrew/English page)
+src/routes/clientErrors.ts POST /v1/client-errors (the app's error reports; public, mounted in app.ts before the auth gate, no D1)
 src/auth/             gate.ts (the auth middleware), google.ts (ID token check), tokens.ts (access/refresh tokens), view.ts
 src/sync/             screen.ts (per-event checks), plan.ts (duplicates, caps, quota), activity.ts + stats.ts (user_stats), limits.ts
 src/friends/          relations.ts (relation + block checks), follow.ts and block.ts (the atomic writes), views.ts (friend rows and their order),
@@ -28,13 +29,14 @@ src/env.ts            Env: the bindings (DB, ASSETS, GOOGLE_CLIENT_IDS, APP_ORIG
 src/db/schema.ts      Drizzle tables; migrations/*.sql are the hand-written twins, keep them in step
 src/db/client.ts      db(env): the only D1-specific file besides env.ts
 scripts/assemble-public.mjs   builds the static assets dir (see "Static assets" below)
+scripts/quota-check.mjs       the free-tier quota alert (see "Monitoring"); quota.mjs is its pure part, quota.d.mts its types
 public-placeholder/   the page served at / when there is no web export yet
 dist-public/          the assembled static assets (build artefact, git-ignored)
 ```
 
 ## Endpoints
 
-Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything under `/v1` needs `Authorization: Bearer <access token>` **except** `GET /v1/health`, `POST /v1/auth/google`, `POST /v1/auth/google/web-callback` and `POST /v1/auth/refresh` (the list is `PUBLIC_ROUTES` in `src/auth/gate.ts`; a route that is not on it is private by default, unknown paths included).
+Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything under `/v1` needs `Authorization: Bearer <access token>` **except** `GET /v1/health`, `POST /v1/auth/google`, `POST /v1/auth/google/web-callback` and `POST /v1/auth/refresh` (the list is `PUBLIC_ROUTES` in `src/auth/gate.ts`; a route that is not on it is private by default, unknown paths included). The one other public route is `POST /v1/client-errors`: it is mounted in `src/app.ts` **before** the `/v1` router, so the gate never sees the request (a stolen or garbage `Authorization` header is not even read), and it is not in `PUBLIC_ROUTES`. Its `GET` and every other method fall through to the gate and answer 401.
 
 | Route | Body → response |
 |---|---|
@@ -46,6 +48,7 @@ Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything 
 | `PATCH /v1/me` | `{displayName?, handle?, visibility?, searchable?}` → `MeResponse`. `handle`: after trimming and lower-casing `^[a-z][a-z0-9_]{2,19}$`, or 3 to 20 Hebrew letters (א-ת) with no mixing, and not on the blocklist: 400 `handle_invalid`; taken (case-insensitively) 409 `handle_taken`. `visibility`: `followers` or `private`. `searchable`: boolean. A bad field changes nothing |
 | `DELETE /v1/me` | → 204; deletes the user row, the foreign keys cascade to events, sessions, prefs and stats |
 | `POST /v1/sync` | `SyncRequest` (`{deviceId, schemaVersion, cursor, push[≤200], clientStats?}`) → `SyncResponse` (`{accepted, rejected[{id, reason}], pull, cursor, hasMore, stats}`). 409 `upgrade_required`, 413 over 1 MB |
+| `POST /v1/client-errors` | `ClientErrorReport {appVersion, platform, kind, name, message, stack?, route?, at}` → 204, no sign-in. 400 for a body the strict schema refuses, 413 over 8 KB, 429 beyond 30 reports a minute per isolate (not logged). Written to Workers Logs only, never to D1 (see "Monitoring") |
 | `GET /account/delete` | static page (Hebrew RTL, with an English part) on how to delete the account; no sign-in |
 | `GET /i/:code` | the landing page of a shared invite link (Hebrew RTL HTML, strict CSP, no sign-in): the inviter's display name and handle, a button to `arabicduolingo://add/<code>` and a link to `/add/<code>`. An unknown or malformed code gets the same page without the inviter. 60 views a minute per IP |
 
@@ -92,8 +95,8 @@ Privacy and relationship rules, all enforced on the server:
 ### Limits and abuse
 
 - Rate limit: 10 requests/minute per IP on `/auth/google`, 30 on `/auth/refresh`, 60 per signed-in user on everything else, and tighter budgets on the friends routes that can be used to probe (search 20 a minute, invite lookups 30 a minute, reports 5 a day, invite page 60 a minute per IP). It is an in-memory sliding window **per isolate**, so best effort only (several isolates multiply it, a recycled isolate forgets it); it blunts a noisy client, it is not a security boundary.
-- Bodies: 16 KB on auth and profile routes, 1 MB on sync (the header and the stream are both checked).
-- Nothing from a token, an email, a name or a request body is logged or put in an error message.
+- Bodies: 16 KB on auth and profile routes, 1 MB on sync, 8 KB on client error reports (the header and the stream are both checked).
+- Nothing from a token, an email, a name or a request body is logged or put in an error message. The only log lines are the error handler's (request id, method, route pattern, status, error class) and the client error reports below.
 
 ### D1 cost (rows read / written, index entries included; measured with the local emulator)
 
@@ -207,3 +210,18 @@ Migrations are append-only: add `migrations/0002_<name>.sql`, never edit one tha
 ## Free tier
 
 Workers: 100,000 requests/day. D1: 100,000 rows written and 5 million rows read per day, 5 GB. Static assets: unlimited requests. Since 2026-09-01 D1 queries fail once a daily free limit is exceeded; the app is offline-first, so sync simply retries later. One finished session costs one `events` row plus one `user_stats` upsert, which D1 bills as about 6 rows written because index entries count (see the cost table above); Workers Free also allows only 10 ms of CPU per request, and validating a maximal push of 200 sessions with 30 reviews each takes about 10 ms, so a client should send at most a few dozen events per request. `/v1/health` touches no binding. See ADR 0007 section 2 for the budget and the portability rule (Hono and Drizzle run on Node, Bun and Deno; no Cloudflare-only API outside `env.ts` and `db/client.ts`).
+
+## Monitoring
+
+No third-party crash or analytics service (ADR 0001 section 7, ADR 0007 section 7). Two things are watched, both on Cloudflare's free tier.
+
+**Errors.** `wrangler.jsonc` has `"observability": { "enabled": true }`, so the Worker's console output lands in Workers Logs: Cloudflare dashboard, Workers & Pages, `arabic-api`, **Logs**. Free-tier Workers Logs keep a few days of events and take a limited number per day, which is why the app and the Worker both cap how much they send. Two kinds of line appear, each one JSON object:
+
+- **Worker errors** (`src/http.ts`, an unexpected exception inside a request): `{"requestId", "method", "route", "status": 500, "error"}`. `route` is the registered pattern (`/v1/users/:userId/summary`), never the requested path, because paths can hold invite codes and user ids; no header, body, query, token, IP or exception text is logged. Search by `requestId` to match a line with the `X-Request-Id` header of a user's report.
+- **App errors** (`POST /v1/client-errors`): `{"type": "client_error", "appVersion", "platform", "kind", "name", "message", "stack"?, "route"?, "at", "requestId"}`. `kind` is `render` (the Expo Router error boundary caught it), `init` (loading the saved progress failed), `unhandled` (an uncaught error: React Native's `ErrorUtils` on native, `window` `error` on web) or `promise` (an unhandled rejection, web only). Filter on `type = client_error` in the dashboard.
+
+What a client error report contains, and why it holds no personal data: the app version, the platform, the kind, the error's name and message, the first 12 lines of its stack (at most 2,000 characters), the route with every id-like segment replaced by `:param` (and every segment after `/i/` or `/add/`), and the time. The schema (`ClientErrorReport` in `packages/sync-protocol`) is strict, so there is no field for a user id, device id, email, name, handle or token and an extra one is a 400. The free-text fields are scrubbed on the device and scrubbed again in the Worker with the same code: emails, JWT-like tokens, bearer strings, any run of 24 or more base64/hex characters (which also covers UUIDs), runs of 6 or more digits, URL query strings, invite codes and home-directory names are removed (`scrubText`, `scrubStack` and `scrubRoute` in `packages/sync-protocol/src/clientError.ts`). Stack frames keep their `:line:column`. The Worker does not read the `Authorization` header, the IP or the user agent, never touches D1, and logs exactly one line per accepted report. The app sends at most 5 per run (each distinct name and message once), once, with a 5 second timeout and no retry, only in a release build that has a backend, and a Worker isolate accepts at most 30 a minute (429 beyond that, not logged). A stack from a release build has bytecode offsets, not source lines: to read one, keep the source map of the build it came from.
+
+**Free-tier quota.** `.github/workflows/quota.yml` runs `scripts/quota-check.mjs` every day at 20:40 UTC (and on demand: Actions, "Cloudflare quota", Run workflow), only when the repository variable `CF_DEPLOY` is `1`. It asks Cloudflare's GraphQL Analytics API for today's (UTC) Workers requests (`workersInvocationsAdaptive`) and D1 rows read and written (`d1AnalyticsAdaptiveGroups`) for the whole account, prints one line per metric with its share of the daily free limit (100,000 requests, 5,000,000 rows read, 100,000 rows written) and exits 1 when any is at or above 70% (`ALERT_THRESHOLD` in `scripts/quota.mjs`), or 2 when the check itself fails (missing secret, HTTP or GraphQL error, no account in the answer). A failed scheduled run makes GitHub email the repository owner: that email is the alert. The usage also goes to the run's summary page. The pure part, `evaluateUsage`, is tested with fixture JSON in `test/quota.test.ts`; run it by hand with `CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node backend/api/scripts/quota-check.mjs`.
+
+The workflow reuses the deploy job's secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs **Account Analytics: Read** in addition to the Workers and D1 edit permissions that deploying needs; without it the job fails with exit 2 and "no account in the response". GitHub switches off scheduled workflows in a repository that has had no activity for 60 days; re-enable it in the Actions tab if the daily run stops.

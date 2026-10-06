@@ -22,6 +22,10 @@
     "APP_ORIGIN": ""
   },
 
+  // Workers Logs (free tier): the Worker's console output, so unexpected errors (src/http.ts) and the app's error reports
+  // (POST /v1/client-errors) can be read in the dashboard under Workers > Logs. Nothing leaves Cloudflare.
+  "observability": { "enabled": true },
+
   // The web app (W-01) and content packs (C-02) are static assets of this same Worker: one origin, no CORS.
   // ./dist-public is a build artefact: `pnpm assemble` (scripts/assemble-public.mjs) puts the Expo web export at /, the
   // content packs at /content/ and a generated _headers file (cache rules) there. dev and deploy run it first.

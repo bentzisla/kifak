@@ -14,6 +14,6 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: ['src/data/**/*.test.ts', 'src/features/account/**/*.test.ts', 'src/features/storage/**/*.test.ts'],
+    include: ['src/data/**/*.test.ts', 'src/features/account/**/*.test.ts', 'src/features/errors/**/*.test.ts', 'src/features/storage/**/*.test.ts'],
   },
 });

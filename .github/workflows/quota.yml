@@ -1,0 +1,33 @@
+name: Cloudflare quota
+
+# The free-tier alert (plan section 9, ADR 0007 section 2): once a day, read today's (UTC) Workers requests and D1 rows
+# from Cloudflare's GraphQL Analytics API and fail when any is at or above 70% of its daily free limit. A failed
+# scheduled run makes GitHub email the repository owner: that email is the alert. Exit code 1 means a limit is close,
+# 2 means the check itself could not run (see the job log).
+#
+# Off until the repository variable CF_DEPLOY is 1 (the same switch as the deploy-api job in ci.yml) and the secrets
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID exist. The token needs Account Analytics: Read as well as the Workers
+# and D1 edit permissions the deploy uses (backend/api/README.md, "Monitoring").
+on:
+  schedule:
+    - cron: '40 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quota:
+    if: vars.CF_DEPLOY == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Plain Node (global fetch), no dependencies to install.
+      - run: node backend/api/scripts/quota-check.mjs
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

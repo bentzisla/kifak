@@ -4,6 +4,7 @@ import { defaultDeps, type AppDeps } from "./deps";
 import type { AppEnv } from "./env";
 import { onError } from "./http";
 import { accountRoutes } from "./routes/account";
+import { clientErrorRoutes } from "./routes/clientErrors";
 import { invitePageRoutes } from "./routes/invitePage";
 import { createV1 } from "./routes/v1";
 
@@ -18,6 +19,8 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
   // Sets the X-Request-Id response header (reuses a sane incoming one) so a user report can be matched to a log line.
   app.use("*", requestId());
 
+  // Before /v1 on purpose: public (guests report too) and outside the auth gate, which never sees this request.
+  app.route("/v1/client-errors", clientErrorRoutes(deps));
   app.route("/v1", createV1(deps));
   app.route("/account", accountRoutes());
   app.route("/i", invitePageRoutes(deps));

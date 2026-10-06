@@ -7,10 +7,17 @@ import { AppState, I18nManager, Platform } from 'react-native';
 import { deviceTimeZone, onNetworkBack, setSyncTransport, useAppStore } from '@/data';
 import { accountAvailable, syncTransport, useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
+import { installErrorHandlers } from '@/features/errors/install';
+import { reportError } from '@/features/errors/report';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
 import { ThemeProvider, useAppFonts } from '@/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// Expo Router's error boundary for the whole app: a retry screen instead of a crash, and the failure is reported.
+export { ErrorBoundary } from '@/features/errors/ErrorBoundary';
+// Uncaught errors and unhandled promise rejections, reported once and then handled as before.
+installErrorHandlers();
 
 /** Expo's DevLoadingView is a 42×42 #1B1D1E square (fixed, bottom-left, z-index 9999). */
 function hideExpoFastRefreshBadge() {
@@ -129,7 +136,10 @@ export default function RootLayout() {
   const [retrying, setRetrying] = useState(false);
   const [lastError, setLastError] = useState('');
   useEffect(() => {
-    if (initError !== undefined) setLastError(initError);
+    if (initError !== undefined) {
+      setLastError(initError);
+      reportError('init', { name: 'InitError', message: initError });
+    }
   }, [initError]);
   const retry = useCallback(() => {
     setRetrying(true);
