@@ -6,6 +6,7 @@ import { getCookie } from "hono/cookie";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { parseClientIds, verifyGoogleIdToken } from "../auth/google";
 import { jwtSecretConfigured, newRefreshToken, signAccessToken } from "../auth/tokens";
+import { REVOKED_SESSION_KEEP_DAYS } from "../auth/sweep";
 import { authResponse } from "../auth/view";
 import { db } from "../db/client";
 import { authSessions, users } from "../db/schema";
@@ -19,8 +20,6 @@ import { uuidv7 } from "../lib/uuid";
 
 /** Signed-in devices kept per account; signing in on one more drops the least recently created session. */
 const MAX_SESSIONS_PER_USER = 20;
-/** A revoked session row is kept this long (audit of reuse) before the next sign-in sweeps it. */
-const REVOKED_SESSION_KEEP_DAYS = 30;
 
 const NOT_CONFIGURED = "Sign-in is not available on this server yet.";
 

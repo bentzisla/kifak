@@ -22,6 +22,10 @@
     "APP_ORIGIN": ""
   },
 
+  // One Cron Trigger a day (free tier allows 5): scheduled() in src/index.ts sweeps expired and long-revoked auth sessions
+  // of every user. 03:17 UTC is a quiet hour in Israel (05:17 or 06:17 local); the odd minute avoids the top-of-hour crowd.
+  "triggers": { "crons": ["17 3 * * *"] },
+
   // Workers Logs (free tier): the Worker's console output, so unexpected errors (src/http.ts) and the app's error reports
   // (POST /v1/client-errors) can be read in the dashboard under Workers > Logs. Nothing leaves Cloudflare.
   // invocation_logs: false switches off the automatic log line Cloudflare writes for every request: it holds the full
