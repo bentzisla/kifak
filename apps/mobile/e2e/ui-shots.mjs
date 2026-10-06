@@ -108,7 +108,7 @@ for (const unit of course.units.slice(0, 1)) {
     if (stepNo++ > 0) { await click('continue-path'); await pause(1000); }
     await playLesson(lesson);
     await pause(1500); await shot('complete-' + lesson.id);
-    await click('complete-continue'); await pause(800);
+    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
   if (unit.checkpoint) {
     await click('continue-path'); await pause(1000);
@@ -117,7 +117,7 @@ for (const unit of course.units.slice(0, 1)) {
     await playLesson(checkpointLesson(unit));
     await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
     await shot('checkpoint-' + unit.id);
-    await click('complete-continue'); await pause(800);
+    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
 }
 await shot('learn-end');

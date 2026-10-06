@@ -36,6 +36,8 @@ jobs:
       - run: pnpm --filter @app/mobile export:web
         env:
           EXPO_OFFLINE: '1'
+          # The course e2e plays the guest app: no account offer, no calls to Google (apps/mobile/app.config.js).
+          E2E_NO_ACCOUNTS: '1'
       - run: pnpm --filter @app/mobile e2e:web
       - if: failure()
         uses: actions/upload-artifact@v4

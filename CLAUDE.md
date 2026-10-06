@@ -17,7 +17,7 @@ pnpm --filter @app/core exec vitest run src/engine   # one area of core
 cd apps/mobile && npx expo start                     # run the app (Expo Go / dev build / web)
 # phone install: only the connected device ABI (usually arm64-v8a), never all four
 #   cd apps/mobile/android && gradlew installRelease -PreactNativeArchitectures=arm64-v8a
-pnpm --filter @app/mobile export:web && pnpm --filter @app/mobile e2e:web   # plays every unit + checkpoint in Chromium for m and f (CHROMIUM_PATH to override)
+E2E_NO_ACCOUNTS=1 pnpm --filter @app/mobile export:web && pnpm --filter @app/mobile e2e:web   # (accounts off for e2e) plays every unit + checkpoint in Chromium for m and f (CHROMIUM_PATH to override)
 #   E2E_UNITS=u01,u02 limits it to a prefix of the course; e2e:challenge plays the real challenge flow (warm-ups, transforms)
 pnpm --filter @app/api test                          # Worker tests (vitest-pool-workers, local D1); `pnpm --filter @app/api dev` runs wrangler dev
 APP_BUNDLE=section1 pnpm build-content               # release builds with a backend: bundle only Sections 0-1 (default: full)

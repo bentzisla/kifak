@@ -66,8 +66,8 @@
     "extra": {
       "supportsRTL": true,
       "forcesRTL": true,
-      "apiBaseUrl": "",
-      "googleWebClientId": "",
+      "apiBaseUrl": "https://arabic-api.arabic-v1.workers.dev",
+      "googleWebClientId": "787077342280-pq9es8d66dh57e4bpr6vp076jv3h9qqk.apps.googleusercontent.com",
       "googleIosClientId": "",
       "privacyPolicyUrl": ""
     }

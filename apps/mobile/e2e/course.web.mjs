@@ -138,7 +138,7 @@ for (const unit of units) {
     if (stepNo++ > 0) { await openRow(lesson.id); }
     await playLesson(lesson);
     await pause(1500); await shot('complete-' + lesson.id);
-    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
+    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
   if (unit.checkpoint) {
     await openRow('checkpoint-' + unit.id);
@@ -147,7 +147,7 @@ for (const unit of units) {
     await playLesson(checkpointLesson(unit));
     await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
     await pause(1200); await shot('checkpoint-' + unit.id);
-    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
+    await p.waitForTimeout(1200); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
 }
 await shot('learn-end');

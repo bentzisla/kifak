@@ -245,7 +245,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     await shot('complete-' + lessonId);
     if (!(xp > 0)) fail(`${lessonId}: Lesson Complete shows ${xp} XP`);
     if (strengthened === undefined) fail(`${lessonId}: Lesson Complete has no "מילים שהתחזקו" stat`);
-    if (proceed) { await click('complete-continue'); await pause(800); }
+    if (proceed) { await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {}); }
   }
   /** Opens a path row of the (expanded) current unit on Learn: `lesson-row-<id>`, a lesson id or `checkpoint-<unit>`. */
   async function openRow(id) {

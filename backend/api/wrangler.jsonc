@@ -9,7 +9,7 @@
     {
       "binding": "DB",
       "database_name": "arabic",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "fb4eb539-16b1-42f2-b733-a30dd6f67582",
       "migrations_dir": "migrations"
     }
   ],
@@ -17,9 +17,9 @@
   // Not secret. JWT_SECRET is, so it is never in this file: `wrangler secret put JWT_SECRET`.
   "vars": {
     // Comma-separated Google OAuth client ids (Android, iOS, Web) accepted as the ID token audience.
-    "GOOGLE_CLIENT_IDS": "",
+    "GOOGLE_CLIENT_IDS": "787077342280-pq9es8d66dh57e4bpr6vp076jv3h9qqk.apps.googleusercontent.com,787077342280-2m5o83v8f7beljib4nchfhuabtjb85o0.apps.googleusercontent.com",
     // Public origin of this Worker, e.g. https://arabic-api.<account>.workers.dev (used for invite links).
-    "APP_ORIGIN": ""
+    "APP_ORIGIN": "https://arabic-api.arabic-v1.workers.dev"
   },
 
   // One Cron Trigger a day (free tier allows 5): scheduled() in src/index.ts sweeps expired and long-revoked auth sessions

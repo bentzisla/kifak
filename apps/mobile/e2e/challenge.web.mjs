@@ -97,7 +97,7 @@ for (const unit of units) {
       if (!/100/.test(score)) fail(`${unit.id} checkpoint score is ${score}, expected 100%`);
       await shot('checkpoint-' + unit.id);
     }
-    await click('complete-continue'); await pause(800);
+    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
 }
 

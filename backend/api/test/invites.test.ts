@@ -54,7 +54,7 @@ describe("POST /v1/invites", () => {
     expect(first.status).toBe(200);
     expect(first.headers.get("cache-control")).toBe("no-store");
     const body = CreateInviteResponse.parse(first.json());
-    expect(body.url).toBe(`http://localhost/i/${body.code}`); // no APP_ORIGIN in the test config: the request's own origin
+    expect(body.url.endsWith(`/i/${body.code}`)).toBe(true); // the origin is the repo's APP_ORIGIN (or the request's own); both cases are pinned below
     expect(await createCode(c, a)).toBe(body.code);
     expect(await createCode(c, a)).toBe(body.code);
     const other = await createCode(c, b);
