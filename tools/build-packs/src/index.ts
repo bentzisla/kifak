@@ -1,21 +1,23 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { appBundleSummary, assertBackendConfigured, parseBundleScope, writeAppBundle } from "./app-bundle";
 import { buildBundle } from "./build";
-import { buildPacks, packsSummary, writePacks, type TtsManifestRow } from "./packs";
+import { buildPacks, packsSummary, writePacks } from "./packs";
+import { presentClipKeys, readAppConfig, readTtsRows, ttsDir, ttsManifestFile } from "./repo";
 
 const [contentDir, outDir, packsArg] = process.argv.slice(2);
 if (!contentDir || !outDir) {
   console.error("usage: tsx src/index.ts <contentDir> <outDir> [packsDir]   (packsDir defaults to <outDir>/../packs)");
+  console.error("env: APP_BUNDLE=full|section1 (default full) picks what the app bundles; see src/app-bundle.ts");
   process.exit(1);
 }
 
-const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const ttsManifestFile = join(repoRoot, "tools/tts-azure/manifest.json");
-const ttsDir = join(repoRoot, "apps/mobile/assets/audio/tts");
-const appJsonFile = join(repoRoot, "apps/mobile/app.json");
-
 try {
+  // Checked first, so a refused build leaves generated/ as it was.
+  const scope = parseBundleScope(process.env.APP_BUNDLE);
+  const appConfig = readAppConfig();
+  assertBackendConfigured(scope, appConfig.apiBaseUrl);
+
   const bundle = buildBundle(resolve(contentDir));
   const json = JSON.stringify(bundle);
   mkdirSync(resolve(outDir), { recursive: true });
@@ -25,20 +27,36 @@ try {
     `course.json: ${bundle.units.length} units, ${lessons} lessons, ${Object.keys(bundle.lexicon).length} lexicon items, ${Buffer.byteLength(json)} bytes`,
   );
 
-  const minAppVersion = (JSON.parse(readFileSync(appJsonFile, "utf8")) as { expo?: { version?: string } }).expo?.version;
-  if (!minAppVersion) throw new Error(`${appJsonFile}\n  expo.version is missing`);
-  let ttsRows: TtsManifestRow[] = [];
-  if (existsSync(ttsManifestFile)) ttsRows = JSON.parse(readFileSync(ttsManifestFile, "utf8")) as TtsManifestRow[];
-  else console.warn(`warning: ${ttsManifestFile} not found, packs have no audio (run pnpm tts:manifest)`);
+  const ttsRows = readTtsRows();
+  if (!ttsRows) {
+    const why = `${ttsManifestFile} not found (run pnpm tts:manifest)`;
+    if (scope !== "full") throw new Error(`APP_BUNDLE=${scope} picks its audio from the tts manifest, but ${why}`);
+    console.warn(`warning: ${why}, packs have no audio`);
+  }
+
+  // What the app imports: app-course.json and app-tts-assets.ts (apps/mobile re-exports them), next to course.json.
+  const app = writeAppBundle({
+    bundle,
+    courseJson: json,
+    scope,
+    ttsRows: ttsRows ?? [],
+    present: presentClipKeys(),
+    outDir,
+    ttsDir,
+  });
+  console.log(appBundleSummary(app));
 
   const packsDir = resolve(packsArg ?? join(resolve(outDir), "..", "packs"));
   const built = buildPacks({
     bundle,
-    ttsRows,
-    minAppVersion,
+    ttsRows: ttsRows ?? [],
+    minAppVersion: appConfig.version,
     readClip: (key) => {
-      const file = join(ttsDir, `${key}.mp3`);
-      return existsSync(file) ? new Uint8Array(readFileSync(file)) : undefined;
+      try {
+        return new Uint8Array(readFileSync(join(ttsDir, `${key}.mp3`)));
+      } catch {
+        return undefined;
+      }
     },
   });
   writePacks(built, packsDir);

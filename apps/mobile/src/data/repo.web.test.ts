@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { defineDeviceStateContract, defineEventLogContract, session } from './eventLogContract';
-import { createRepo } from './repo.web';
+import { defineDeviceStateContract, defineEventLogContract, defineLessonProgressContract, idN, session } from './eventLogContract';
+import { createAccountRepo, createRepo } from './repo.web';
 
 /** The parts of the DOM Storage API the repo uses; keys are enumerable like in a browser (`Object.keys(localStorage)`). */
 function fakeLocalStorage(): Storage {
@@ -32,6 +32,32 @@ defineEventLogContract('web repo on localStorage', () => freshRepo(fakeLocalStor
 defineEventLogContract('web repo on the memory fallback', () => freshRepo(undefined));
 defineDeviceStateContract('web repo on localStorage', () => freshRepo(fakeLocalStorage()));
 defineDeviceStateContract('web repo on the memory fallback', () => freshRepo(undefined));
+defineLessonProgressContract('web repo on localStorage', () => freshRepo(fakeLocalStorage()));
+defineLessonProgressContract('web repo on the memory fallback', () => freshRepo(undefined));
+
+describe('web repo: appendEvents is one read and one write', () => {
+  it('touches localStorage once for the whole batch', async () => {
+    const base = fakeLocalStorage();
+    let reads = 0;
+    let writes = 0;
+    const storage = new Proxy(base, {
+      get: (target, prop) =>
+        prop === 'getItem'
+          ? (k: string) => (reads++, target.getItem(k))
+          : prop === 'setItem'
+            ? (k: string, v: string) => (writes++, target.setItem(k, v))
+            : Reflect.get(target, prop),
+    });
+    const repo = await freshRepo(storage);
+    reads = 0;
+    writes = 0;
+
+    await repo.appendEvents(Array.from({ length: 50 }, (_, i) => session(i + 1, `2026-10-05T08:${String(i).padStart(2, '0')}:00.000Z`)));
+
+    expect({ reads, writes }).toEqual({ reads: 1, writes: 1 });
+    expect(await repo.countEvents()).toBe(50);
+  });
+});
 
 describe('web repo: transaction covers every kind of write, not only the event log', () => {
   it('undoes xp, streak, path, cards and lesson progress when fn throws', async () => {
@@ -99,7 +125,7 @@ describe('web repo: the challenge pref and the key/value store', () => {
 });
 
 describe('web repo: resetAll', () => {
-  it('deletes events, completed steps, cursor and progress, but keeps the device id', async () => {
+  it('deletes events, completed steps, cursor and progress, and starts over with a new device id', async () => {
     for (const storage of [fakeLocalStorage(), undefined]) {
       const repo = await freshRepo(storage);
       const { deviceId } = await repo.getSyncState();
@@ -115,7 +141,99 @@ describe('web repo: resetAll', () => {
       expect(await repo.countEvents()).toBe(0);
       expect((await repo.getCompletedSteps()).size).toBe(0);
       expect(await repo.totalXp()).toBe(0);
-      expect(await repo.getSyncState()).toEqual({ deviceId, cursor: null, lastSyncAt: null });
+      const after = await repo.getSyncState();
+      expect(after).toEqual({ deviceId: expect.any(String), cursor: null, lastSyncAt: null });
+      expect(after.deviceId).not.toBe(deviceId);
+      expect(await repo.getSyncState()).toEqual(after); // and it stays
     }
+  });
+});
+
+describe('web repo: account stores (arabic.<storeKey>.)', () => {
+  const KEY = '0199c3a0-1111-7000-8000-000000000001';
+
+  it('keeps the primary store and an account store apart, in localStorage and in the memory fallback', async () => {
+    for (const storage of [fakeLocalStorage(), undefined]) {
+      vi.stubGlobal('localStorage', storage);
+      const primary = createRepo();
+      const account = createAccountRepo(KEY);
+      await primary.resetAll();
+      await account.resetAll();
+
+      await primary.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+      await primary.appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-05' });
+      await primary.setKv('k', 'primary');
+      await account.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+      await account.setKv('k', 'account');
+
+      expect((await primary.listEvents()).map((e) => e.id)).toEqual([idN(1)]);
+      expect((await account.listEvents()).map((e) => e.id)).toEqual([idN(2)]);
+      expect(await primary.totalXp()).toBe(10);
+      expect(await account.totalXp()).toBe(0);
+      expect(await primary.getKv('k')).toBe('primary');
+      expect(await account.getKv('k')).toBe('account');
+      expect((await primary.getSyncState()).deviceId).not.toBe((await account.getSyncState()).deviceId);
+      if (storage) {
+        expect(storage.getItem(`arabic.${KEY}.events`)).not.toBeNull();
+        expect(storage.getItem('arabic.events')).not.toBeNull();
+      }
+    }
+  });
+
+  it('resetAll of the primary store leaves an account store and unrelated keys alone, and the other way round', async () => {
+    const storage = fakeLocalStorage();
+    vi.stubGlobal('localStorage', storage);
+    const primary = createRepo();
+    const account = createAccountRepo(KEY);
+    storage.setItem('account.auth.tokens', 'secret'); // the account module's own keys
+    storage.setItem('device.active_store', 'primary');
+    await primary.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+    await primary.setKv('k', 'p');
+    await account.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+    await account.setKv('k', 'a');
+    const accountDevice = (await account.getSyncState()).deviceId;
+    const primaryDevice = (await primary.getSyncState()).deviceId;
+
+    await primary.resetAll();
+
+    expect(await primary.countEvents()).toBe(0);
+    expect(await primary.getKv('k')).toBeNull();
+    expect((await account.listEvents()).map((e) => e.id)).toEqual([idN(2)]);
+    expect(await account.getKv('k')).toBe('a');
+    expect(storage.getItem('account.auth.tokens')).toBe('secret');
+    expect(storage.getItem('device.active_store')).toBe('primary');
+
+    await primary.appendEvent(session(3, '2026-10-05T10:00:00.000Z'));
+    await account.resetAll();
+
+    expect(await account.countEvents()).toBe(0);
+    expect((await account.getSyncState()).deviceId).not.toBe(accountDevice); // a reset starts a new log, so a new device id
+    expect((await primary.listEvents()).map((e) => e.id)).toEqual([idN(3)]);
+    expect((await primary.getSyncState()).deviceId).not.toBe(primaryDevice); // the first reset renewed the primary's id
+    // No two stores ever share a device id, before or after any reset.
+    expect(new Set([primaryDevice, accountDevice, (await primary.getSyncState()).deviceId, (await account.getSyncState()).deviceId]).size).toBe(4);
+  });
+
+  it('runs a transaction of one store without touching the other', async () => {
+    vi.stubGlobal('localStorage', fakeLocalStorage());
+    const primary = createRepo();
+    const account = createAccountRepo(KEY);
+    await primary.resetAll();
+    await account.resetAll();
+
+    await expect(
+      account.transaction(async () => {
+        await account.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+        await primary.appendEvent(session(2, '2026-10-05T09:00:00.000Z')); // not part of the account's transaction
+        throw new Error('boom');
+      }),
+    ).rejects.toThrow('boom');
+
+    expect(await account.countEvents()).toBe(0);
+    expect(await primary.countEvents()).toBe(1);
+  });
+
+  it('refuses a store key that could name another store or key', () => {
+    for (const bad of ['', 'a.b', 'A', 'x y', '../x', 'kv.prefs']) expect(() => createAccountRepo(bad)).toThrow(RangeError);
   });
 });

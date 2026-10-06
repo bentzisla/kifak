@@ -15,15 +15,18 @@ import {
 } from '@app/core';
 import type { StateCreator } from 'zustand';
 
+import { setAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
-import { loadChallengeState, loadLatencyHistory } from '../deviceState';
 import { newId } from '../ids';
 import { bootContent } from '../packs/boot';
-import { ensureBaseline, loadNextIndex, writeSession } from '../persist';
-import { defaultPrefs, type LessonProgress, type ProgressRepo, type UserPrefs } from '../repo';
-import { loadContentState, publishStatus, resetContentSync, settlePath } from './contentSync';
-import { getRepo, goalFor, loadCardSnapshot, loadRecentXpDays, loadXpHistory, today, type CardSnapshot } from './helpers';
+import { writeSession } from '../persist';
+import { defaultPrefs, type LessonProgress } from '../repo';
+import { restoreActiveStore } from '../stores';
+import { publishStatus, resetContentSync, settlePath } from './contentSync';
+import { getRepo, goalFor, loadCardSnapshot, today } from './helpers';
+import { cardPatch, loadNumbers, loadStoreState } from './load';
 import { outcomeOf, type SessionOutcome } from './outcome';
+import { syncingAs } from './syncRuntime';
 import type { AppState } from './types';
 
 export type RecordCheckpointInput = {
@@ -118,25 +121,6 @@ export type ProgressSlice = {
   resetProgress(): Promise<void>;
 };
 
-/** The store fields that follow from one read of the cards. */
-function cardPatch(snap: CardSnapshot) {
-  const { cards, dueCount, reviewPressure, learnedCount, cardStability } = snap;
-  return { cards, dueCount, reviewPressure, learnedCount, cardStability };
-}
-
-/** The numbers every finished session re-reads from the repo (and `init` / `refreshDay` too). */
-async function loadNumbers(r: ProgressRepo, now: Date, dailyGoalMinutes: UserPrefs['dailyGoalMinutes']) {
-  const [todayXp, totalXp, recentXpDays, xpHistory, goalXp, snap] = await Promise.all([
-    r.xpOnDay(today(now)),
-    r.totalXp(),
-    loadRecentXpDays(r, now),
-    loadXpHistory(r, now),
-    goalFor(r, dailyGoalMinutes, now),
-    loadCardSnapshot(r, now),
-  ]);
-  return { todayXp, totalXp, recentXpDays, xpHistory, goalXp, ...cardPatch(snap) };
-}
-
 export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> = (set, get) => ({
   ready: false,
   initError: undefined,
@@ -160,37 +144,13 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     try {
       // First, so downloaded packs are applied before the path is built from the course.
       await bootContent();
-      const r = getRepo();
+      // Which local store is the active one (the device-level pointer), before anything is read from it.
+      await restoreActiveStore();
       const now = new Date();
-      const storedPath = await r.getPath();
-      const steps = buildPath(storedPath.includeSection0);
-      // First launch after the event log shipped: snapshot the legacy tables once. A failure stops init (retry
-      // screen), because playing without a baseline would leave the pre-sync progress out of the log for good.
-      const baseline = await ensureBaseline(r, steps, now, newId);
-      if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
-      const nextIndex = await loadNextIndex(r, steps);
-      const [prefs, streak, progress, challengeState, latencyHistory, content] = await Promise.all([
-        r.loadPrefs(),
-        r.getStreak(),
-        r.getLessonProgress(),
-        loadChallengeState(r),
-        loadLatencyHistory(r),
-        loadContentState(r),
-      ]);
-      set({
-        ready: true,
-        ...(await loadNumbers(r, now, prefs.dailyGoalMinutes)),
-        prefs,
-        steps,
-        path: { nextIndex },
-        streak,
-        challengeState,
-        latencyHistory,
-        lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
-        ...content,
-      });
-      // Non-blocking: the app is usable at once, the downloads follow (a no-op without an apiBaseUrl, on web, offline).
+      set(await loadStoreState(getRepo(), now));
+      // Non-blocking: the app is usable at once, the downloads and the sync follow (both no-ops when they are not configured).
       get().scheduleContentRefresh(now);
+      void get().syncNow('init');
     } catch (e) {
       console.warn('[init] failed', e);
       set({ initError: (e instanceof Error ? e.message : String(e)) || 'Unknown error' });
@@ -227,6 +187,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     }));
     if (get().steps !== steps) await settlePath();
     get().scheduleContentRefresh(now); // the frontier moved: fetch what is now ahead
+    get().scheduleSync();
     return outcome;
   },
 
@@ -250,6 +211,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     set((s) => ({ streak, ...(s.steps === steps ? { path: { nextIndex: written.nextIndex } } : {}), ...numbers }));
     if (get().steps !== steps) await settlePath();
     get().scheduleContentRefresh(now);
+    get().scheduleSync();
     return outcomeOf(written, get());
   },
 
@@ -272,9 +234,18 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   },
 
   async resetProgress() {
-    await getRepo().resetAll();
+    const r = getRepo();
+    await r.resetAll();
+    // `resetAll` also forgot who owns the store. A learner who is signed in stays the owner (the progress is in their
+    // account and comes back with the next sync); a guest store, or one whose session expired, is a guest store again.
+    const owner = syncingAs();
+    if (owner !== null) await setAccountOwner(r, owner);
     resetContentSync();
     set({
+      accountOwner: owner,
+      lastSyncAt: null,
+      lastSyncStats: undefined,
+      unsyncedCount: 0,
       removedUnits: [],
       downloadOnCellular: false,
       contentKeep: {},

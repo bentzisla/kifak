@@ -17,6 +17,7 @@ export default defineConfig({
     include: [
       'src/data/**/*.test.ts',
       'src/features/account/**/*.test.ts',
+      'src/features/errors/**/*.test.ts',
       'src/features/friends/**/*.test.ts',
       'src/features/storage/**/*.test.ts',
     ],

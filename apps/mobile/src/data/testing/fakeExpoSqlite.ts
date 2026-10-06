@@ -66,6 +66,7 @@ export class FakeSQLiteDatabase {
   prepareSync(sql: string) {
     const statement = this.raw.prepare(sql);
     return {
+      finalizeSync: () => undefined,
       executeSync: (params: unknown[]) => {
         if (!readsRows(sql)) {
           const r = statement.run(...binds(params));

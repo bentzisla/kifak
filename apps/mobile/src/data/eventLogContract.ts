@@ -13,12 +13,15 @@ export type EventLogRepo = Pick<
   ProgressRepo,
   | 'transaction'
   | 'appendEvent'
+  | 'appendEvents'
   | 'listEvents'
   | 'markSynced'
+  | 'markAllUnsynced'
   | 'countEvents'
   | 'getCompletedSteps'
   | 'upsertCompletedStep'
   | 'getSyncState'
+  | 'renewDeviceId'
   | 'setSyncState'
 >;
 
@@ -90,6 +93,49 @@ export function defineEventLogContract(name: string, make: () => Promise<EventLo
       expect(await repo.countEvents()).toBe(0);
     });
 
+    it('appendEvents stores a batch unsynced, in the same order and shape as appendEvent, and returns how many were new', async () => {
+      const b = baseline(1, '2026-10-05T07:00:00.000Z');
+      const s1 = session(2, '2026-10-05T08:00:00.000Z');
+      const s2 = session(3, '2026-10-05T09:00:00.000Z', { stepId: 'lesson:u01.l2' });
+
+      expect(await repo.appendEvents([s2, b, s1])).toBe(3);
+
+      expect(await repo.listEvents()).toEqual([b, s1, s2]);
+      expect((await repo.listEvents({ unsyncedOnly: true })).map((e) => e.id)).toEqual([idN(1), idN(2), idN(3)]);
+      expect(await repo.countEvents()).toBe(3);
+    });
+
+    it('appendEvents ignores ids that are stored already (even with other content) and repeats inside the batch, and counts only the new ones', async () => {
+      const first = session(1, '2026-10-05T08:00:00.000Z');
+      await repo.appendEvent(first);
+      await repo.markSynced([first.id]);
+      const second = session(2, '2026-10-05T09:00:00.000Z');
+
+      expect(await repo.appendEvents([{ ...first, xp: 1 }, second, second, session(3, '2026-10-05T10:00:00.000Z')])).toBe(2);
+      expect(await repo.appendEvents([first, second])).toBe(0);
+      expect(await repo.appendEvents([])).toBe(0);
+
+      expect((await repo.listEvents()).map((e) => e.id)).toEqual([idN(1), idN(2), idN(3)]);
+      expect((await repo.listEvents())[0]).toEqual(first); // unchanged
+      expect((await repo.listEvents({ unsyncedOnly: true })).map((e) => e.id)).toEqual([idN(2), idN(3)]); // the synced mark is kept
+    });
+
+    it('appendEvents is undone with its transaction', async () => {
+      await expect(
+        repo.transaction(async () => {
+          await repo.appendEvents([session(1, '2026-10-05T08:00:00.000Z'), session(2, '2026-10-05T09:00:00.000Z')]);
+          throw new Error('boom');
+        }),
+      ).rejects.toThrow('boom');
+      expect(await repo.countEvents()).toBe(0);
+
+      await repo.transaction(async () => {
+        expect(await repo.appendEvents([session(1, '2026-10-05T08:00:00.000Z')])).toBe(1);
+        expect(await repo.countEvents()).toBe(1);
+      });
+      expect(await repo.countEvents()).toBe(1);
+    });
+
     it('filters by sync state, type and limit, and combines them', async () => {
       const events: SyncEvent[] = [
         baseline(1, '2026-10-05T07:00:00.000Z'),
@@ -107,6 +153,22 @@ export function defineEventLogContract(name: string, make: () => Promise<EventLo
       expect((await repo.listEvents({ limit: 2 })).map((e) => e.id)).toEqual([idN(1), idN(2)]); // the oldest first
       expect((await repo.listEvents({ unsyncedOnly: true, types: ['session'], limit: 1 })).map((e) => e.id)).toEqual([idN(2)]);
       expect(await repo.listEvents({ limit: 0 })).toEqual([]);
+    });
+
+    it('markAllUnsynced makes every event unsynced again, forgets the cursor and keeps the device id and the events', async () => {
+      await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+      await repo.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+      await repo.markSynced([idN(1)]);
+      const { deviceId } = await repo.getSyncState();
+      await repo.setSyncState({ cursor: 'c9', lastSyncAt: '2026-10-05T10:00:00.000Z' });
+
+      await repo.markAllUnsynced();
+
+      expect((await repo.listEvents({ unsyncedOnly: true })).map((e) => e.id)).toEqual([idN(1), idN(2)]);
+      expect(await repo.countEvents()).toBe(2);
+      expect(await repo.getSyncState()).toEqual({ deviceId, cursor: null, lastSyncAt: null });
+      await repo.markAllUnsynced(); // idempotent
+      expect((await repo.listEvents({ unsyncedOnly: true })).length).toBe(2);
     });
 
     it('markSynced ignores unknown ids, is idempotent and handles more ids than one statement takes', async () => {
@@ -189,6 +251,23 @@ export function defineEventLogContract(name: string, make: () => Promise<EventLo
 
       await repo.setSyncState({});
       expect(await repo.getSyncState()).toMatchObject({ cursor: 'c2', lastSyncAt: null });
+    });
+
+    it('renewDeviceId gives a new id and forgets the cursor, but keeps the events and which of them are synced', async () => {
+      await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+      await repo.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+      await repo.markSynced([idN(1)]);
+      await repo.setSyncState({ cursor: 'c9', lastSyncAt: '2026-10-05T10:00:00.000Z' });
+      const before = await repo.getSyncState();
+
+      await repo.renewDeviceId();
+
+      const after = await repo.getSyncState();
+      expect(after).toEqual({ deviceId: expect.stringMatching(/^[0-9a-f]{8}-[0-9a-f]{4}-7/), cursor: null, lastSyncAt: null });
+      expect(after.deviceId).not.toBe(before.deviceId);
+      expect(await repo.getSyncState()).toEqual(after);
+      expect(await repo.countEvents()).toBe(2);
+      expect((await repo.listEvents({ unsyncedOnly: true })).map((e) => e.id)).toEqual([idN(2)]);
     });
 
     it('creates the device id by itself when setSyncState is the first call', async () => {
@@ -383,6 +462,72 @@ export function defineDeviceStateContract(name: string, make: () => Promise<Devi
         await repo.appendEvent(session(1, at(8)));
         expect(await repo.lastSessionFor(l1)).toEqual({ createdAt: at(8), accuracy: 1 });
       });
+    });
+  });
+}
+
+export type LessonProgressRepo = Pick<ProgressRepo, 'transaction' | 'recordLessonCompletion' | 'upsertLessonProgress' | 'getLessonProgress'>;
+
+/** `upsertLessonProgress`, the merge the sync cache rebuild uses: the earliest time and the best accuracy win, in any order. */
+export function defineLessonProgressContract(name: string, make: () => Promise<LessonProgressRepo> | LessonProgressRepo): void {
+  describe(`${name}: upsertLessonProgress`, () => {
+    let repo: LessonProgressRepo;
+    beforeEach(async () => {
+      repo = await make();
+    });
+
+    it('inserts a lesson that has no progress yet', async () => {
+      await repo.upsertLessonProgress({ lessonId: 'u01.l1', bestAccuracy: 0.8, completedAt: '2026-10-05T09:00:00.000Z' });
+      expect(await repo.getLessonProgress()).toEqual([{ lessonId: 'u01.l1', bestAccuracy: 0.8, completedAt: '2026-10-05T09:00:00.000Z' }]);
+    });
+
+    it('keeps the earliest completedAt and the highest bestAccuracy, whatever the order', async () => {
+      const a = { lessonId: 'u01.l1', bestAccuracy: 0.6, completedAt: '2026-10-05T09:00:00.000Z' };
+      const b = { lessonId: 'u01.l1', bestAccuracy: 0.9, completedAt: '2026-10-06T09:00:00.000Z' }; // later, better
+      const c = { lessonId: 'u01.l1', bestAccuracy: 0.5, completedAt: '2026-10-05T08:00:00.000Z' }; // earlier, worse
+      for (const order of [[a, b, c], [c, b, a], [b, a, c], [a, a, a]]) {
+        const fresh = await make();
+        for (const p of order) await fresh.upsertLessonProgress(p);
+        const want = order.includes(b) ? 0.9 : 0.6;
+        const wantAt = order.includes(c) ? c.completedAt : a.completedAt;
+        expect(await fresh.getLessonProgress()).toEqual([{ lessonId: 'u01.l1', bestAccuracy: want, completedAt: wantAt }]);
+      }
+    });
+
+    it('lowers a completedAt that recordLessonCompletion set later than another device did, and never raises one', async () => {
+      await repo.recordLessonCompletion({ lessonId: 'u01.l1', accuracy: 0.8, now: new Date('2026-10-05T09:00:00.000Z') });
+
+      await repo.upsertLessonProgress({ lessonId: 'u01.l1', bestAccuracy: 0.8, completedAt: '2026-10-05T08:00:00.000Z' });
+      await repo.upsertLessonProgress({ lessonId: 'u01.l1', bestAccuracy: 0.1, completedAt: '2026-10-09T08:00:00.000Z' });
+
+      expect(await repo.getLessonProgress()).toEqual([{ lessonId: 'u01.l1', bestAccuracy: 0.8, completedAt: '2026-10-05T08:00:00.000Z' }]);
+    });
+
+    it('compares times as times, stores them in one format, clamps the accuracy and rejects a timestamp that is not one', async () => {
+      await repo.upsertLessonProgress({ lessonId: 'u01.l1', bestAccuracy: 7, completedAt: '2026-10-05T10:00:00+02:00' }); // 08:00:00.000Z
+      await repo.upsertLessonProgress({ lessonId: 'u01.l1', bestAccuracy: 0.2, completedAt: '2026-10-05T09:00:00Z' });
+      await repo.upsertLessonProgress({ lessonId: 'u01.l2', bestAccuracy: Number.NaN, completedAt: '2026-10-05T09:00:00Z' });
+
+      expect(await repo.getLessonProgress()).toEqual(
+        expect.arrayContaining([
+          { lessonId: 'u01.l1', bestAccuracy: 1, completedAt: '2026-10-05T08:00:00.000Z' },
+          { lessonId: 'u01.l2', bestAccuracy: 0, completedAt: '2026-10-05T09:00:00.000Z' },
+        ]),
+      );
+      await expect(Promise.resolve().then(() => repo.upsertLessonProgress({ lessonId: 'u01.l3', bestAccuracy: 1, completedAt: 'yesterday' }))).rejects.toThrow(RangeError);
+      expect((await repo.getLessonProgress()).map((p) => p.lessonId).sort()).toEqual(['u01.l1', 'u01.l2']);
+    });
+
+    it('is undone with its transaction', async () => {
+      await repo.upsertLessonProgress({ lessonId: 'u01.l1', bestAccuracy: 0.5, completedAt: '2026-10-05T09:00:00.000Z' });
+      await expect(
+        repo.transaction(async () => {
+          await repo.upsertLessonProgress({ lessonId: 'u01.l1', bestAccuracy: 1, completedAt: '2026-10-05T08:00:00.000Z' });
+          await repo.upsertLessonProgress({ lessonId: 'u01.l2', bestAccuracy: 1, completedAt: '2026-10-05T08:00:00.000Z' });
+          throw new Error('boom');
+        }),
+      ).rejects.toThrow('boom');
+      expect(await repo.getLessonProgress()).toEqual([{ lessonId: 'u01.l1', bestAccuracy: 0.5, completedAt: '2026-10-05T09:00:00.000Z' }]);
     });
   });
 }

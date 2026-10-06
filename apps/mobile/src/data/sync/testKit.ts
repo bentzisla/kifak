@@ -115,7 +115,7 @@ export async function createDevice(name: string, repo: ProgressRepo, idBase: num
 }
 
 /** Everything a learner can see, in a shape that `toEqual` compares: the caches, the account prefs, the log. */
-export async function snapshot(repo: ProgressRepo, { lessonCompletedAt = true } = {}) {
+export async function snapshot(repo: ProgressRepo) {
   const prefs = await repo.loadPrefs();
   return {
     cards: await repo.getCards(),
@@ -123,9 +123,7 @@ export async function snapshot(repo: ProgressRepo, { lessonCompletedAt = true } 
     xpByDay: await repo.xpByDay('0000-01-01'),
     totalXp: await repo.totalXp(),
     streak: await repo.getStreak(),
-    lessons: (await repo.getLessonProgress())
-      .map((p) => (lessonCompletedAt ? p : { lessonId: p.lessonId, bestAccuracy: p.bestAccuracy }))
-      .sort((a, b) => (a.lessonId < b.lessonId ? -1 : 1)),
+    lessons: (await repo.getLessonProgress()).sort((a, b) => (a.lessonId < b.lessonId ? -1 : 1)),
     accountPrefs: Object.fromEntries(ACCOUNT_PREF_KEYS.map((k) => [k, prefs[k]])),
     eventIds: (await repo.listEvents()).map((e) => e.id),
   };

@@ -1,7 +1,9 @@
 import type { StateCreator } from 'zustand';
 
 import { buildPath } from '../content';
+import { newId } from '../ids';
 import { defaultPrefs, type UserPrefs } from '../repo';
+import { prefsEventFor } from '../sync';
 import { getRepo, goalFor } from './helpers';
 import type { AppState } from './types';
 
@@ -24,14 +26,34 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
   async completeOnboarding(partial) {
     const prefs: UserPrefs = { ...get().prefs, ...partial, onboarded: true };
     const r = getRepo();
-    await r.savePrefs(prefs);
-    await r.setPath({ nextIndex: 0, includeSection0: prefs.includeSection0 });
+    // The choices are saved, the path starts, and the account fields among them become a `prefs` event (so they reach
+    // the account and the learner's other devices): one transaction, either all of it or none.
+    await r.transaction(async () => {
+      await r.savePrefs(prefs);
+      await r.setPath({ nextIndex: 0, includeSection0: prefs.includeSection0 });
+      const event = prefsEventFor(partial, new Date(), newId());
+      if (event) await r.appendEvent(event);
+    });
     set({ prefs, steps: buildPath(prefs.includeSection0), path: { nextIndex: 0 } });
+    get().scheduleSync();
   },
 
   async updatePrefs(partial) {
-    const prefs: UserPrefs = { ...get().prefs, ...partial };
-    await getRepo().savePrefs(prefs);
-    set({ prefs, goalXp: await goalFor(getRepo(), prefs.dailyGoalMinutes, new Date()) });
+    const current = get().prefs;
+    const prefs: UserPrefs = { ...current, ...partial };
+    // Only what actually changed is an event: saving the same value again must not spend a write on the server.
+    const changed = Object.fromEntries(Object.entries(partial).filter(([key, value]) => !Object.is((current as Record<string, unknown>)[key], value)));
+    const r = getRepo();
+    let synced = false;
+    await r.transaction(async () => {
+      await r.savePrefs(prefs);
+      const event = prefsEventFor(changed, new Date(), newId());
+      if (event) {
+        await r.appendEvent(event);
+        synced = true;
+      }
+    });
+    set({ prefs, goalXp: await goalFor(r, prefs.dailyGoalMinutes, new Date()) });
+    if (synced) get().scheduleSync();
   },
 });

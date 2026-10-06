@@ -84,14 +84,14 @@ describe.each(pairs)('random offline play and syncs: %s', (_name, makePair) => {
     expect(events.map((e) => e.id)).toEqual((await B.repo.listEvents()).map((e) => e.id));
     expect(events).toHaveLength(server.stored.length);
     const want = derived(events);
-    const [a, b] = [await snapshot(A.repo, { lessonCompletedAt: false }), await snapshot(B.repo, { lessonCompletedAt: false })];
+    const [a, b] = [await snapshot(A.repo), await snapshot(B.repo)];
     expect(a).toEqual(b);
     expect(a.cards).toEqual(want.cards);
     expect(a.completedSteps).toEqual(want.completedSteps);
     expect(a.totalXp).toBe(want.totalXp);
     expect(Object.fromEntries(Object.entries(a.xpByDay).filter(([, xp]) => xp > 0))).toEqual(want.xpByDay);
     expect(a.streak).toEqual(want.streak);
-    expect(a.lessons).toEqual(Object.entries(want.lessonBest).map(([lessonId, v]) => ({ lessonId, bestAccuracy: v.bestAccuracy })));
+    expect(a.lessons).toEqual(Object.entries(want.lessonBest).map(([lessonId, v]) => ({ lessonId, bestAccuracy: v.bestAccuracy, completedAt: v.completedAt })));
 
     // Nothing is left to do: another round of syncs changes nothing and sends nothing.
     for (const d of devices) {

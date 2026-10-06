@@ -1,12 +1,15 @@
 import type { CourseBundle, Gender, Lesson, LexiconItem } from '@app/content-schema';
 import { heG, type PathStep } from '@app/core';
 
-import courseJson from '../../../../generated/content/course.json';
+import courseJson from '../../../../generated/content/app-course.json';
 
 import { assembleCourseWithReport, type AssembleReport } from './packs/assemble';
 import type { LoadedPacks } from './packs/types';
 
-/** The course compiled into the app (`pnpm build-content`). The baseline that downloaded packs are laid over. */
+/**
+ * The course compiled into the app (`pnpm build-content`): `app-course.json`, which is the whole course (course.json)
+ * unless the build has `APP_BUNDLE=section1`, then only Section 0/1 units. The baseline that downloaded packs are laid over.
+ */
 const bundled = courseJson as unknown as CourseBundle;
 
 /** Ids of the units the bundled course contains. */

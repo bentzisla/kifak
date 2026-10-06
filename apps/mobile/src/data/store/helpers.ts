@@ -17,7 +17,10 @@ import { getCalendars } from 'expo-localization';
 
 import { course } from '../content';
 import { importanceOfId } from '../importance';
-import { createRepo, type LessonProgress, type ProgressRepo, type UserPrefs } from '../repo';
+import { type LessonProgress, type ProgressRepo, type UserPrefs } from '../repo';
+import { getRepo } from '../stores';
+
+export { getRepo };
 
 const FALLBACK_TIME_ZONE = 'Asia/Jerusalem';
 
@@ -32,11 +35,6 @@ export function deviceTimeZone(): string {
 
 /** Every lesson of the course as it reads now: `course` is rebuilt when the learner's gender changes, so never cache this. */
 export const allLessons = (): Lesson[] => course.units.flatMap((u) => u.lessonsData);
-
-let repo: ProgressRepo | null = null;
-export function getRepo(): ProgressRepo {
-  return (repo ??= createRepo());
-}
 
 export const today = (now: Date): string => toLocalDay(now, deviceTimeZone());
 

@@ -45,7 +45,18 @@ export const copy = {
   optionalNote: 'אפשר להמשיך ללמוד גם בלי חשבון.',
   signInSuccess: '{מחובר|מחוברת}. ההתקדמות נשמרת בחשבון.',
   emailLabel: 'אימייל',
-  sync: { title: 'סנכרון', never: 'עוד לא סונכרן' },
+  sync: {
+    title: 'סנכרון', // account.sync.title
+    last: (ago: string) => `סונכרן ${ago}`, // account.sync.last
+    never: 'עוד לא סונכרן', // account.sync.never
+    syncing: 'מסנכרנים…', // account.sync.syncing
+    now: 'סנכרון עכשיו', // account.sync.now
+    offline: 'אין חיבור. נסנכרן אוטומטית כשיחזור.', // account.sync.offline
+    failed: 'לא הצלחנו לסנכרן עכשיו. ננסה שוב אוטומטית.', // account.sync.failed
+    upgrade: 'כדי להמשיך לסנכרן צריך לעדכן את האפליקציה.',
+    pendingOne: 'פעילות אחת ממתינה לסנכרון', // account.sync.pending.one
+    pendingMany: (n: number) => `${n} פעילויות ממתינות לסנכרון`, // account.sync.pending.other
+  },
   signOut: {
     cta: 'התנתקות',
     title: 'להתנתק?',

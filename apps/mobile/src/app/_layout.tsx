@@ -4,13 +4,20 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
 
-import { deviceTimeZone, useAppStore } from '@/data';
-import { useAccountStore } from '@/features/account';
+import { deviceTimeZone, onNetworkBack, setSyncTransport, useAppStore } from '@/data';
+import { accountAvailable, syncTransport, useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
+import { installErrorHandlers } from '@/features/errors/install';
+import { reportError } from '@/features/errors/report';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
 import { ThemeProvider, useAppFonts } from '@/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// Expo Router's error boundary for the whole app: a retry screen instead of a crash, and the failure is reported.
+export { ErrorBoundary } from '@/features/errors/ErrorBoundary';
+// Uncaught errors and unhandled promise rejections, reported once and then handled as before.
+installErrorHandlers();
 
 /** Expo's DevLoadingView is a 42×42 #1B1D1E square (fixed, bottom-left, z-index 9999). */
 function hideExpoFastRefreshBadge() {
@@ -53,6 +60,24 @@ export default function RootLayout() {
       hideExpoFastRefreshBadge();
     }
   }, []);
+
+  // Sync (ADR 0007 §3): the data layer gets its HTTP client from the account feature (it never imports it), and is told
+  // when a sync is worth trying: the app becomes active (at most every 2 minutes, the store throttles it) and the network
+  // comes back. The other triggers (after the start, after a session, "sync now") live in the store. Nothing here waits
+  // for the network or shows anything: a build without accounts, or a guest, syncs nothing.
+  useEffect(() => {
+    if (!ready || !accountAvailable) return;
+    setSyncTransport(syncTransport);
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void useAppStore.getState().syncNow('foreground');
+    });
+    const stopNetwork = onNetworkBack(() => void useAppStore.getState().syncNow('network'));
+    return () => {
+      appState.remove();
+      stopNetwork();
+      setSyncTransport(null);
+    };
+  }, [ready]);
 
   // Accounts are optional: read the saved session once the app is usable (local storage only, never the network;
   // the profile refreshes in the background). A build without a backend settles at 'unavailable' and does nothing.
@@ -111,7 +136,10 @@ export default function RootLayout() {
   const [retrying, setRetrying] = useState(false);
   const [lastError, setLastError] = useState('');
   useEffect(() => {
-    if (initError !== undefined) setLastError(initError);
+    if (initError !== undefined) {
+      setLastError(initError);
+      reportError('init', { name: 'InitError', message: initError });
+    }
   }, [initError]);
   const retry = useCallback(() => {
     setRetrying(true);

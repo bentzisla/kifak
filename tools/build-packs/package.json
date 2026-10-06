@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsx src/index.ts ../../content ../../generated/content ../../generated/packs",
+    "size": "tsx src/size.ts",
     "typecheck": "tsc -p .",
     "test": "vitest run"
   },

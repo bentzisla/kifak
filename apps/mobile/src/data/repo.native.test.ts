@@ -5,9 +5,10 @@ vi.mock('expo-sqlite', async () => (await import('./testing/fakeExpoSqlite')).fa
 // `drizzle-orm/expo-sqlite` also re-exports a live-query module that imports the real expo-sqlite; the repo only needs the driver.
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
-import { MIGRATIONS, migrate, readVersion, type SqlExec } from './db/migrations';
-import { defineDeviceStateContract, defineEventLogContract, session } from './eventLogContract';
-import { createRepo } from './repo.native';
+import { claimStore, getAccountOwner, releaseStore } from './accountOwner';
+import { backupDatabaseName, MIGRATIONS, migrate, readVersion, type SqlExec } from './db/migrations';
+import { defineDeviceStateContract, defineEventLogContract, defineLessonProgressContract, session } from './eventLogContract';
+import { createAccountRepo, createRepo } from './repo.native';
 import { fakeExpoSqliteState, FakeSQLiteDatabase } from './testing/fakeExpoSqlite';
 
 /*
@@ -30,6 +31,7 @@ beforeEach(() => {
 
 defineEventLogContract('native repo', () => createRepo(freshName()));
 defineDeviceStateContract('native repo', () => createRepo(freshName()));
+defineLessonProgressContract('native repo', () => createRepo(freshName()));
 
 describe('native repo: everything that existed before the event log still works', () => {
   it('round-trips cards, XP, streak, path, lesson progress and prefs', async () => {
@@ -109,7 +111,7 @@ describe('native repo: everything that existed before the event log still works'
     expect(await repo.totalXp()).toBe(0);
   });
 
-  it('resetAll empties every table, including the event log, and keeps only the device id', async () => {
+  it('resetAll empties every table, including the event log, and starts the sync state over with a new device id', async () => {
     const repo = createRepo(freshName());
     const { deviceId } = await repo.getSyncState();
     await repo.upsertCards([{ itemId: 'w.a', card: newCard(new Date('2026-10-01T08:00:00Z')) }]);
@@ -134,7 +136,9 @@ describe('native repo: everything that existed before the event log still works'
     expect((await repo.loadPrefs()).name).toBeUndefined();
     expect(await repo.countEvents()).toBe(0);
     expect((await repo.getCompletedSteps()).size).toBe(0);
-    expect(await repo.getSyncState()).toEqual({ deviceId, cursor: null, lastSyncAt: null });
+    const after = await repo.getSyncState();
+    expect(after).toEqual({ deviceId: expect.any(String), cursor: null, lastSyncAt: null });
+    expect(after.deviceId).not.toBe(deviceId);
   });
 });
 
@@ -216,5 +220,62 @@ describe('native repo: opening an existing database', () => {
     const first = await createRepo('same.db').getSyncState();
     const second = await createRepo('same.db').getSyncState();
     expect(second.deviceId).toBe(first.deviceId);
+  });
+});
+
+describe('native repo: account stores (arabic.<storeKey>.db)', () => {
+  const KEY = '0199c3a0-1111-7000-8000-000000000002';
+
+  it('is a database of its own, next to the primary one, with its own device id', async () => {
+    const primary = createRepo('arabic.db');
+    const account = createAccountRepo(KEY);
+    await primary.resetAll();
+    await account.resetAll();
+    await primary.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+    await account.appendEvent(session(2, '2026-10-05T09:00:00.000Z'));
+    await account.setKv('k', 'a');
+
+    expect(fakeExpoSqliteState.databases.has(`arabic.${KEY}.db`)).toBe(true);
+    expect((await primary.listEvents()).map((e) => e.id)).not.toEqual((await account.listEvents()).map((e) => e.id));
+    expect(await primary.getKv('k')).toBeNull();
+    expect((await primary.getSyncState()).deviceId).not.toBe((await account.getSyncState()).deviceId);
+
+    const [primaryDevice, accountDevice] = [(await primary.getSyncState()).deviceId, (await account.getSyncState()).deviceId];
+    await account.resetAll();
+    expect(await primary.countEvents()).toBe(1); // the other store is not touched
+    expect((await primary.getSyncState()).deviceId).toBe(primaryDevice);
+    const renewed = (await account.getSyncState()).deviceId;
+    expect(new Set([primaryDevice, accountDevice, renewed]).size).toBe(3); // a reset is a new log: a new id, never one another store has
+  });
+
+  it('backs up under its own name before migrating, and refuses a store key that is not one', () => {
+    expect(backupDatabaseName(`arabic.${KEY}.db`, 2)).toBe(`arabic.${KEY}.backup-v2.db`);
+    for (const bad of ['', 'a.b', 'A', '../x']) expect(() => createAccountRepo(bad)).toThrow(RangeError);
+  });
+});
+
+describe('native repo: account ownership', () => {
+  const U = '0199c3a0-aaaa-7000-8000-00000000000a';
+
+  it('claims a guest store, renews its device id on a new sign-in, and releases it when the account is deleted (on SQLite)', async () => {
+    const repo = createRepo(freshName());
+    await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
+    await repo.markSynced([session(1, '2026-10-05T08:00:00.000Z').id]);
+    await repo.setSyncState({ cursor: 'c9', lastSyncAt: '2026-10-05T10:00:00.000Z' });
+    const first = (await repo.getSyncState()).deviceId;
+
+    await claimStore(repo, U);
+    expect(await getAccountOwner(repo)).toBe(U);
+    expect(await repo.listEvents({ unsyncedOnly: true })).toHaveLength(1);
+    expect(await repo.getSyncState()).toMatchObject({ cursor: null, lastSyncAt: null });
+    const claimed = (await repo.getSyncState()).deviceId;
+    expect(claimed).not.toBe(first);
+
+    await claimStore(repo, U, { renewDevice: true });
+    expect((await repo.getSyncState()).deviceId).not.toBe(claimed);
+
+    await releaseStore(repo);
+    expect(await getAccountOwner(repo)).toBeNull();
+    expect(await repo.countEvents()).toBe(1);
   });
 });

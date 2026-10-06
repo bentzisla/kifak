@@ -2,7 +2,6 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Modal, View } from 'react-native';
 
-import { useAppStore } from '@/data';
 import { Choice } from '@/features/onboarding/Choice';
 import { Divider } from '@/features/profile/parts';
 import { AppText, Button, Card, Icon, Screen, Star8, useTheme, type IconName } from '@/ui';
@@ -62,13 +61,13 @@ export function DeleteAccountScreen() {
   const confirmDelete = async () => {
     setBusy(true);
     setFailure(null);
-    const result = await useAccountStore.getState().deleteAccount();
+    // The account is deleted on the server; this device keeps its progress as a guest unless the learner said otherwise
+    // (`removeLocal`), and the data layer does either as part of the deletion.
+    const result = await useAccountStore.getState().deleteAccount({ removeLocal });
     if (result === 'ok') {
-      // The account is gone from the server. This device keeps its progress as a guest unless the learner said otherwise.
       setDone(true);
       setBusy(false);
       setConfirming(false);
-      if (removeLocal) await useAppStore.getState().resetProgress();
       return;
     }
     setBusy(false);

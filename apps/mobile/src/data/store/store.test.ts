@@ -782,7 +782,7 @@ describe('importanceOfId', () => {
 });
 
 describe('resetProgress', () => {
-  it('clears the event log and the steps, and keeps the device id', async () => {
+  it('clears the event log and the steps, and starts the sync state over with a new device id', async () => {
     await store().init();
     const { deviceId } = await repo().getSyncState();
     await store().recordLessonResult({ lessonId: lessonAt(0), stepIndex: 0, result: summary(), now: day1 });
@@ -791,7 +791,8 @@ describe('resetProgress', () => {
 
     expect(await repo().countEvents()).toBe(0);
     expect((await repo().getCompletedSteps()).size).toBe(0);
-    expect((await repo().getSyncState()).deviceId).toBe(deviceId);
+    expect(await repo().getSyncState()).toEqual({ deviceId: expect.any(String), cursor: null, lastSyncAt: null });
+    expect((await repo().getSyncState()).deviceId).not.toBe(deviceId);
     expect(store().path).toEqual({ nextIndex: 0 });
     expect(store().totalXp).toBe(0);
 

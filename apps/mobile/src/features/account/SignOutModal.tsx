@@ -8,17 +8,20 @@ import { copy } from './copy';
 
 /**
  * The sign-out confirmation (docs/screens/account.md §3.6): keep this device's progress (the default; the learner
- * carries on as a guest) or remove it from this device. Removing warns first, because nothing is synced to the
- * account yet: until the sync engine exists every bit of progress counts as "not yet saved".
+ * carries on as a guest) or remove it from this device. Removing warns first when something has not reached the
+ * account yet (`unsynced`): what is left is sent as the learner confirms, but that needs the network.
  */
 export function SignOutModal({
   visible,
   busy,
+  unsynced,
   onCancel,
   onConfirm,
 }: {
   visible: boolean;
   busy: boolean;
+  /** Some activity has not been sent to the account yet (`unsyncedCount > 0`). */
+  unsynced: boolean;
   onCancel: () => void;
   /** `removeLocal`: also reset this device's progress after signing out. */
   onConfirm: (removeLocal: boolean) => void;
@@ -53,7 +56,7 @@ export function SignOutModal({
             selected={removeLocal}
             onPress={() => setRemoveLocal(true)}
           />
-          {removeLocal ? (
+          {removeLocal && unsynced ? (
             <Card variant="soft" accessibilityLiveRegion="polite" style={{ backgroundColor: theme.colors.warningSoft, flexDirection: 'row', gap: theme.space.s3, alignItems: 'flex-start' }}>
               <View style={{ paddingTop: 3 }}>
                 <Icon name="info" size={20} color="onWarningSoft" />
