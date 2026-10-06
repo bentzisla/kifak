@@ -98,7 +98,10 @@ export type FriendRow = z.infer<typeof FriendRow>;
 
 // ---- Requests and responses ------------------------------------------------------------------------------------------
 
-/** GET /v1/users/search?handle=<q>: no avatar in search results. `private` = the account needs approval to follow. */
+/**
+ * GET /v1/users/search?handle=<q>: no avatar in search results. `private` = the account needs approval to follow. At most 10
+ * people: the exact handle from 3 characters, plus handles that start with the text only from 5 characters.
+ */
 export const SearchRow = z.object({
   id: z.string().min(1),
   displayName: z.string(),
@@ -160,7 +163,7 @@ export type LockedSummary = z.infer<typeof LockedSummary>;
 export const UserSummary = z.discriminatedUnion("locked", [FullSummary, LockedSummary]);
 export type UserSummary = z.infer<typeof UserSummary>;
 
-/** POST /v1/invites: the caller's permanent code and the link to share. */
+/** POST /v1/invites: the caller's code and the link to share. It stays the same until `DELETE /v1/invites` (204, no body) drops it; the next POST then mints a new one. */
 export const CreateInviteResponse = z.object({ code: InviteCode, url: z.string() });
 export type CreateInviteResponse = z.infer<typeof CreateInviteResponse>;
 
@@ -171,7 +174,11 @@ export const InviteInfoResponse = z.object({
 });
 export type InviteInfoResponse = z.infer<typeof InviteInfoResponse>;
 
-/** POST /v1/invites/:code/accept: the caller followed the inviter (`requested` if the inviter's account is private). */
+/**
+ * POST /v1/invites/:code/accept: the caller followed the inviter. Through an invite the follow is `following` even when the
+ * inviter's account is private (handing out the link is the approval); `requested` stays in the type for a follow that is
+ * still waiting, and a client must handle both.
+ */
 export const AcceptInviteResponse = z.object({
   userId: z.string().min(1),
   relation: z.enum(["following", "requested"]),

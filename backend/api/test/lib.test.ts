@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createRateLimiter } from "../src/lib/rateLimit";
-import { cleanText, initialDisplayName, safeAvatarUrl, truncate } from "../src/lib/text";
+import { cleanText, hasLetterOrDigit, initialDisplayName, safeAvatarUrl, truncate } from "../src/lib/text";
 import { uuidv7 } from "../src/lib/uuid";
 
 describe("uuidv7", () => {
@@ -25,11 +25,29 @@ describe("text helpers", () => {
     expect(truncate("abc", 5)).toBe("abc");
   });
 
-  it("derives the first display name", () => {
-    expect(initialDisplayName("Dana", "d@example.com")).toBe("Dana");
-    expect(initialDisplayName(undefined, "dana.levi@example.com")).toBe("dana.levi");
-    expect(initialDisplayName(42, "@example.com")).toBe("לומד/ת");
-    expect(initialDisplayName("x".repeat(100), "a@b.c")).toHaveLength(40);
+  it("strips Unicode format characters except ZWNJ and ZWJ", () => {
+    expect(cleanText("a\u200Bb\u200Ec\u200Fd\u2060e\u00ADf\uFEFFg\u061Ch")).toBe("abcdefgh");
+    expect(cleanText("a\u2066b\u2069c\u202Ad\u202Ee")).toBe("abcde");
+    expect(cleanText("a\u200Cb\u200Dc")).toBe("a\u200Cb\u200Dc");
+    // Two spaces that surround an invisible character are still one space.
+    expect(cleanText("a \u200B b")).toBe("a b");
+  });
+
+  it("tells a name with a letter or a digit from one without", () => {
+    for (const ok of ["a", "7", "א", "ب", "٣", "Dana", "😀 x"]) expect(hasLetterOrDigit(ok), ok).toBe(true);
+    for (const bad of ["", " ", "😀", "-_!?", "\u0301", "…"]) expect(hasLetterOrDigit(bad), bad).toBe(false);
+  });
+
+  it("derives the first display name from given_name, then name, never from the email", () => {
+    expect(initialDisplayName("Dana", "Dana Levi")).toBe("Dana");
+    expect(initialDisplayName(undefined, "Dana Levi")).toBe("Dana Levi");
+    expect(initialDisplayName("", "Dana Levi")).toBe("Dana Levi");
+    expect(initialDisplayName("😀", "Dana Levi")).toBe("Dana Levi"); // nothing readable in the first
+    expect(initialDisplayName(undefined, undefined)).toBe("");
+    expect(initialDisplayName(42, ["x"])).toBe("");
+    expect(initialDisplayName("\u200B", "   ")).toBe("");
+    expect(initialDisplayName("x".repeat(100), "a")).toHaveLength(40);
+    expect(initialDisplayName("a".repeat(39) + "😀", undefined)).toBe("a".repeat(39));
   });
 
   it("accepts only plain https avatar URLs", () => {

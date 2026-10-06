@@ -1,4 +1,8 @@
-/** UUIDv7 (RFC 9562): 48-bit Unix ms timestamp, then random bits. Used for user and auth-session ids (event ids come from clients). */
+/**
+ * UUIDv7 (RFC 9562): 48-bit Unix ms timestamp, then random bits. Used for auth-session ids (event ids come from clients).
+ * NOT for user ids since F11: ids are shown to other users and a v7 id says when the account was made, so new accounts get
+ * `crypto.randomUUID()` (v4). Users made before that keep their v7 ids; everything that takes a user id accepts any version.
+ */
 export function uuidv7(nowMs: number = Date.now()): string {
   const b = new Uint8Array(16);
   crypto.getRandomValues(b);

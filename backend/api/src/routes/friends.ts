@@ -138,7 +138,8 @@ export function friendsRoutes(deps: AppDeps) {
     if (target === me) return apiError(c, 400, "self_block", "You cannot block yourself.");
     const result = await blockUser(db(c.env), me, target, deps.now().toISOString());
     if (result === "limit") return apiError(c, 409, "block_limit", "You have blocked as many people as the app allows.");
-    return result === "ok" ? c.body(null, 204) : notFound(c);
+    // 204 for a person who does not exist too (nothing is stored): the answer must not tell which ids are accounts.
+    return c.body(null, 204);
   });
 
   r.delete("/blocks/:userId", async (c) => {

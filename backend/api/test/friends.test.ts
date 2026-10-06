@@ -412,9 +412,16 @@ describe("blocks", () => {
     const self = await block(c, a, a.id);
     expect(self.status).toBe(400);
     expect(errorOf(self).code).toBe("self_block");
-    expect((await block(c, a, UNKNOWN)).status).toBe(404);
+    // F7: an id that is not an account is answered like a block that was made (nothing is stored), so the answer does not
+    // tell which ids are accounts. A malformed id is not an id at all: that stays a 404.
+    const unknown = await block(c, a, UNKNOWN);
+    expect([unknown.status, unknown.text]).toEqual([204, ""]);
     expect((await block(c, a, "nope")).status).toBe(404);
     expect(await countWhere("blocks", "blocker_id = ?", a.id)).toBe(0);
+    const b = await person(c);
+    const known = await block(c, a, b.id);
+    expect([known.status, known.text]).toEqual([unknown.status, unknown.text]);
+    expect(await countWhere("blocks", "blocker_id = ?", a.id)).toBe(1);
   });
 
   it("lists the caller's blocks without avatars, and unblocks idempotently without restoring follows", async () => {
@@ -469,6 +476,9 @@ describe("blocks", () => {
     const over = await block(c, a, others[MAX_BLOCKS]!.id);
     expect(over.status).toBe(409);
     expect(errorOf(over).code).toBe("block_limit");
+    // At the cap every new id gets the same answer, an account or not (F7): `block_limit` cannot be used to find accounts.
+    const nobody = await block(c, a, "0199a1b2-c3d4-7e5f-8a6b-1c2d3e4f5a6b");
+    expect([nobody.status, errorOf(nobody).code]).toEqual([409, "block_limit"]);
     expect((await block(c, a, others[0]!.id)).status).toBe(204);
     expect(await countWhere("blocks", "blocker_id = ?", a.id)).toBe(MAX_BLOCKS);
   });

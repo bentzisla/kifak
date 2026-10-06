@@ -9,7 +9,7 @@ import type { AppEnv } from "../env";
 import { isBlockedHandle } from "../friends/handleBlocklist";
 import { apiError } from "../http";
 import { readValidated, SMALL_BODY_BYTES } from "../lib/body";
-import { cleanText } from "../lib/text";
+import { cleanText, hasLetterOrDigit } from "../lib/text";
 
 const HANDLE_MESSAGES: Record<HandleProblem, string> = {
   short: "A handle needs at least 3 characters.",
@@ -47,8 +47,10 @@ export function meRoutes() {
     // Only these whitelisted fields are ever written; nothing from the body names another user or column.
     const changes: Partial<Pick<typeof users.$inferInsert, "displayName" | "displayNameCustom" | "handle" | "visibility" | "searchable">> = {};
     if (body.displayName !== undefined) {
-      const displayName = cleanText(body.displayName); // control and bidi-override characters are dropped, not stored
-      if (!displayName) return apiError(c, 400, "bad_request", "Malformed request.");
+      // Control and format characters (zero-width, bidi marks and overrides, ...) are dropped, not stored, and what is left
+      // must have a letter or a digit: a name of only emoji, punctuation or invisible characters would show as nothing.
+      const displayName = cleanText(body.displayName);
+      if (!hasLetterOrDigit(displayName)) return apiError(c, 400, "invalid_name", "Use at least one letter or digit in your name.");
       changes.displayName = displayName;
       changes.displayNameCustom = true; // keeps the name across later Google sign-ins
     }

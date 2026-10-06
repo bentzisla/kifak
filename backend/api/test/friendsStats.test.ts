@@ -68,7 +68,7 @@ describe("week_days_mask", () => {
 
   it("keeps the old week's mask with the old week's start while the learner is away, so a reader can tell it is stale", async () => {
     const c = client();
-    const a = await c.signIn();
+    const a = await person(c, { handle: null }); // open to followers: a new account is private, and the test is not about approval
     await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-12" })] });
     clock.ms = Date.parse("2026-10-21T09:00:00.000Z"); // the next Wednesday, no session since
     const b = await person(c);

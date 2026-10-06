@@ -12,16 +12,20 @@ export const freshHandle = () => `u${Array.from(crypto.getRandomValues(new Uint8
 /**
  * A signed-in test user with a handle (default: unique), optionally private or hidden from search.
  * Goes through the real API: sign-in, then PATCH /v1/me.
+ *
+ * A NEW account is private (follow requests need approval), but most friends tests are about what happens when a follow
+ * goes through, so a test user is opened to followers unless the test says `visibility: "private"` or
+ * `visibility: "default"` (leave it as sign-in made it).
  */
 export async function person(
   c: Client,
-  opts: { name?: string; handle?: string | null; visibility?: "followers" | "private"; searchable?: boolean } = {},
+  opts: { name?: string; handle?: string | null; visibility?: "followers" | "private" | "default"; searchable?: boolean } = {},
 ): Promise<Person> {
   const a = await c.signIn({ name: opts.name ?? "Test User" });
   const handle = opts.handle === undefined ? freshHandle() : opts.handle;
   const patch: Record<string, unknown> = {};
   if (handle !== null) patch["handle"] = handle;
-  if (opts.visibility) patch["visibility"] = opts.visibility;
+  if (opts.visibility !== "default") patch["visibility"] = opts.visibility ?? "followers";
   if (opts.searchable !== undefined) patch["searchable"] = opts.searchable;
   let user = a.user;
   if (Object.keys(patch).length > 0) {

@@ -88,6 +88,74 @@ describe("POST /v1/invites", () => {
   });
 });
 
+describe("DELETE /v1/invites (rotate the code, F10)", () => {
+  const drop = (c: C, who: Person) => c.send("DELETE", "/v1/invites", undefined, who.bearer);
+
+  it("drops the caller's code (204), and the next POST mints a different one", async () => {
+    const c = client();
+    const a = await person(c, { name: "Rotating" });
+    const b = await person(c);
+    const old = await createCode(c, a);
+    const res = await drop(c, a);
+    expect([res.status, res.text]).toEqual([204, ""]);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(await countWhere("invite_codes", "user_id = ?", a.id)).toBe(0);
+
+    const fresh = await createCode(c, a);
+    expect(fresh).not.toBe(old);
+    expect(await countWhere("invite_codes", "user_id = ?", a.id)).toBe(1);
+    expect(await createCode(c, a)).toBe(fresh); // permanent again until the next rotation
+    // The old link is dead everywhere, the new one works, and each answers as an unknown code does.
+    const unknown = await info(c, b, "ABCDEFGHJK");
+    for (const res of [await info(c, b, old), await accept(c, b, old)]) {
+      expect(res.status).toBe(404);
+      expect(res.text).toBe(unknown.text);
+    }
+    expect((await c.call(`/i/${old}`)).text).not.toContain("Rotating");
+    expect((await c.call(`/i/${fresh}`)).text).toContain("Rotating");
+    expect((await info(c, b, fresh)).status).toBe(200);
+    expect(AcceptInviteResponse.parse((await accept(c, b, fresh)).json())).toEqual({ userId: a.id, relation: "following" });
+  });
+
+  it("is idempotent: 204 when there is no code, and again", async () => {
+    const c = client();
+    const a = await person(c);
+    expect((await drop(c, a)).status).toBe(204);
+    await createCode(c, a);
+    expect((await drop(c, a)).status).toBe(204);
+    expect((await drop(c, a)).status).toBe(204);
+    expect(await countWhere("invite_codes", "user_id = ?", a.id)).toBe(0);
+  });
+
+  it("keeps the follows that were made through the old code", async () => {
+    const c = client();
+    const a = await person(c);
+    const friend = await person(c);
+    const old = await createCode(c, a);
+    await accept(c, friend, old);
+    await drop(c, a);
+    expect(await followRow(friend.id, a.id)).toEqual({ status: "active" });
+  });
+
+  it("only ever drops the caller's own code", async () => {
+    const c = client();
+    const a = await person(c);
+    const b = await person(c);
+    const bCode = await createCode(c, b);
+    await createCode(c, a);
+    await c.send("DELETE", `/v1/invites/${bCode}`, undefined, a.bearer); // a path code is not an instruction: no such route
+    await c.send("DELETE", "/v1/invites", { userId: b.id, code: bCode }, a.bearer);
+    expect(await countWhere("invite_codes", "user_id = ?", a.id)).toBe(0);
+    expect(await countWhere("invite_codes", "user_id = ?", b.id)).toBe(1);
+    expect((await info(c, a, bCode)).status).toBe(200);
+  });
+
+  it("needs a token", async () => {
+    const c = client();
+    expect((await c.send("DELETE", "/v1/invites")).status).toBe(401);
+  });
+});
+
 describe("GET /v1/invites/:code", () => {
   it("says who invited and how the caller stands with them", async () => {
     const c = client();
@@ -155,12 +223,75 @@ describe("POST /v1/invites/:code/accept", () => {
     expect(await countWhere("follows", "follower_id = ?", me.id)).toBe(1);
   });
 
-  it("asks a private inviter for approval", async () => {
+  // F9: new accounts are private, so without this rule nobody could connect through a link without a second step. Sharing
+  // the link is the approval; following the same person by id (or finding them by search) still asks.
+  it("follows a private inviter at once: handing out the link is the approval", async () => {
+    const c = client();
+    const inviter = await person(c, { visibility: "default" }); // exactly as sign-in made it: private
+    expect((await c.send("GET", "/v1/me", undefined, inviter.bearer)).json<any>().user.visibility).toBe("private");
+    const me = await person(c);
+    const byId = await person(c);
+    const code = await createCode(c, inviter);
+
+    const res = await accept(c, me, code);
+    expect(res.status).toBe(200);
+    expect(AcceptInviteResponse.parse(res.json())).toEqual({ userId: inviter.id, relation: "following" });
+    expect(await followRow(me.id, inviter.id)).toEqual({ status: "active" });
+    // ... and the inviter's summary of the follower and the follower's list agree.
+    expect((await c.send("GET", "/v1/following", undefined, me.bearer)).json<any>().following.map((f: any) => f.id)).toEqual([inviter.id]);
+    expect((await c.send("GET", "/v1/followers", undefined, inviter.bearer)).json<any>().followers.map((f: any) => f.id)).toEqual([me.id]);
+
+    // The same private account by id, with no link: a request that waits for approval.
+    expect((await follow(c, byId, inviter.id)).json<any>()).toEqual({ relation: "requested" });
+    expect(await followRow(byId.id, inviter.id)).toEqual({ status: "pending" });
+  });
+
+  it("turns a pending request into a follow when the same person then uses the invite link", async () => {
     const c = client();
     const inviter = await person(c, { visibility: "private" });
     const me = await person(c);
-    expect((await accept(c, me, await createCode(c, inviter))).json<any>().relation).toBe("requested");
-    expect(await followRow(me.id, inviter.id)).toEqual({ status: "pending" });
+    expect((await follow(c, me, inviter.id)).json<any>()).toEqual({ relation: "requested" });
+    expect((await accept(c, me, await createCode(c, inviter))).json<any>()).toEqual({ userId: inviter.id, relation: "following" });
+    expect(await followRow(me.id, inviter.id)).toEqual({ status: "active" });
+    expect(await countWhere("follows", "follower_id = ?", me.id)).toBe(1);
+  });
+
+  it("still refuses a blocked caller exactly like an unknown code, even one who has no handle yet (F7)", async () => {
+    const c = client();
+    const inviter = await person(c);
+    const blocked = await person(c);
+    const blockedNoHandle = await person(c, { handle: null });
+    const code = await createCode(c, inviter);
+    await block(c, inviter, blocked.id);
+    await block(c, inviter, blockedNoHandle.id);
+    const unknown = await accept(c, blocked, "ABCDEFGHJK");
+    expect(unknown.status).toBe(404);
+    for (const who of [blocked, blockedNoHandle]) {
+      const res = await accept(c, who, code);
+      expect([res.status, res.text], who.id).toEqual([unknown.status, unknown.text]);
+    }
+    // The other direction too: the caller blocked the inviter.
+    const blocker = await person(c, { handle: null });
+    await block(c, blocker, inviter.id);
+    const mine = await accept(c, blocker, code);
+    expect([mine.status, mine.text]).toEqual([unknown.status, unknown.text]);
+    expect(await countWhere("follows", "followee_id = ?", inviter.id)).toBe(0);
+    // Only an unblocked caller without a handle hears handle_required.
+    const fresh = await person(c, { handle: null });
+    expect(errorOf(await accept(c, fresh, code)).code).toBe("handle_required");
+  });
+
+  it("answers handle_required after not_found for a follow by id too", async () => {
+    const c = client();
+    const target = await person(c);
+    const nameless = await person(c, { handle: null });
+    await block(c, target, nameless.id);
+    const blocked = await follow(c, nameless, target.id);
+    const unknown = await follow(c, nameless, "0199a1b2-c3d4-7e5f-8a6b-1c2d3e4f5a6b");
+    expect([blocked.status, blocked.text]).toEqual([unknown.status, unknown.text]);
+    expect(blocked.status).toBe(404);
+    const other = await person(c);
+    expect(errorOf(await follow(c, nameless, other.id)).code).toBe("handle_required");
   });
 
   it("needs a handle", async () => {

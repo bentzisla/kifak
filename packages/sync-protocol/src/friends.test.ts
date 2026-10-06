@@ -84,6 +84,9 @@ describe("validateHandle", () => {
 describe("ids and codes", () => {
   it("only accepts UUID-shaped user ids", () => {
     expect(ok(UserId, ID)).toBe(true);
+    // F11: new accounts get random (v4) ids, older ones have v7 ids; both are user ids, whatever the version nibble.
+    expect(ok(UserId, "6a12cef5-5a67-4ba9-8693-8f07e9b9d828")).toBe(true);
+    for (const version of "1234567") expect(ok(UserId, `6a12cef5-5a67-${version}ba9-8693-8f07e9b9d828`), version).toBe(true);
     for (const bad of ["", "u1", "../etc", ID.toUpperCase(), `${ID} `, "x".repeat(200)]) expect(ok(UserId, bad)).toBe(false);
   });
 

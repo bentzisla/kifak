@@ -5,6 +5,8 @@ export type GoogleIdentity = {
   /** Google's stable account id; the only key accounts are matched on (never the email). */
   sub: string;
   email: string;
+  /** The `given_name` claim as sent (cleaned and bounded by the caller): the first choice for a new account's display name. */
+  givenName: unknown;
   /** The `name` claim as sent (cleaned and bounded by the caller). */
   name: unknown;
   /** The `picture` claim as sent (validated by the caller). */
@@ -55,7 +57,7 @@ export async function verifyGoogleIdToken(
     if (payload["email_verified"] !== true) return invalid();
     const email = payload["email"];
     if (typeof email !== "string" || !email || email.length > 320) return invalid();
-    return { ok: true, identity: { sub: payload.sub, email, name: payload["name"], picture: payload["picture"] } };
+    return { ok: true, identity: { sub: payload.sub, email, givenName: payload["given_name"], name: payload["name"], picture: payload["picture"] } };
   } catch (err) {
     // A token problem is the client's (401). Google's key endpoint being unreachable or answering badly is ours (503).
     const tokenProblem = err instanceof errors.JOSEError && !KEY_FETCH_PROBLEMS.has(err.code);

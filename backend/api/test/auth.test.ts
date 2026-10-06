@@ -33,7 +33,8 @@ describe("POST /v1/auth/google", () => {
     const auth = AuthResponse.parse(res.json());
 
     expect(auth.user).toMatchObject({ displayName: "Dana Levi", handle: null, avatarUrl: "https://lh3.googleusercontent.com/a/dana", createdAt: new Date(T0).toISOString() });
-    expect(auth.user.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    // A random (v4) id: a time-ordered v7 id would say when the account was made. The auth session id is still a v7.
+    expect(auth.user.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     // The email never travels back in the auth response.
     expect(res.text).not.toContain(String(claims["email"]));
     expect(auth.user).not.toHaveProperty("email");
@@ -94,9 +95,11 @@ describe("POST /v1/auth/google", () => {
     const long = (await c.signIn({ name: "ש".repeat(60) })).user.displayName;
     expect(long).toBe("ש".repeat(40));
     expect((await c.signIn({ name: "  \u202Eevil\u0007  name " })).user.displayName).toBe("evil name");
+    // No name at all is an empty name (the app shows its own word for it), never the email's local part.
     const noName = await c.signIn({ name: undefined, email: "dana.levi@example.com" });
-    expect(noName.user.displayName).toBe("dana.levi");
-    expect((await c.signIn({ name: "   ", email: "x@example.com" })).user.displayName).toBe("x");
+    expect(noName.user.displayName).toBe("");
+    expect(JSON.stringify(noName.user)).not.toContain("dana.levi");
+    expect((await c.signIn({ name: "   ", email: "x@example.com" })).user.displayName).toBe("");
     // Only https avatars are kept; anything else would reach other users' clients through the friends view.
     expect((await c.signIn({ picture: "http://insecure.example.com/a.png" })).user.avatarUrl).toBeNull();
     expect((await c.signIn({ picture: "javascript:alert(1)" })).user.avatarUrl).toBeNull();
@@ -104,6 +107,41 @@ describe("POST /v1/auth/google", () => {
     expect((await c.signIn({ picture: undefined })).user.avatarUrl).toBeNull();
     // An emoji at the cut must not leave half a surrogate pair.
     expect((await c.signIn({ name: `${"a".repeat(39)}😀` })).user.displayName).toBe("a".repeat(39));
+  });
+
+  it("names a new account by the Google given_name, then name, and never by the email (F9)", async () => {
+    const c = client();
+    // given_name wins over the full name: a friend needs a first name, not a surname.
+    expect((await c.signIn({ given_name: "Dana", family_name: "Levi", name: "Dana Levi" })).user.displayName).toBe("Dana");
+    expect((await c.signIn({ given_name: "דנה", name: "דנה לוי" })).user.displayName).toBe("דנה");
+    // Without given_name, the full name; without either, nothing.
+    expect((await c.signIn({ name: "Dana Levi" })).user.displayName).toBe("Dana Levi");
+    expect((await c.signIn({ given_name: undefined, name: undefined, email: "dana.levi@example.com" })).user.displayName).toBe("");
+    // A claim with nothing readable in it is skipped for the next one.
+    expect((await c.signIn({ given_name: "\u200B\u200E 😀", name: "Dana Levi" })).user.displayName).toBe("Dana Levi");
+    expect((await c.signIn({ given_name: 7, name: ["x"] })).user.displayName).toBe("");
+    // The same cleaning as everywhere: format characters out, bounded length.
+    expect((await c.signIn({ given_name: "Da\u200Bna\u202E" })).user.displayName).toBe("Dana");
+    expect((await c.signIn({ given_name: "x".repeat(90) })).user.displayName).toBe("x".repeat(40));
+  });
+
+  it("starts every new account private, and keeps the choice of an existing one", async () => {
+    const c = client();
+    const a = await c.signIn();
+    expect(await env.DB.prepare("SELECT visibility FROM users WHERE id = ?").bind(a.user.id).first()).toEqual({ visibility: "private" });
+    await c.send("PATCH", "/v1/me", { visibility: "followers" }, a.bearer);
+    await c.signInAgain(a);
+    expect(await env.DB.prepare("SELECT visibility FROM users WHERE id = ?").bind(a.user.id).first()).toEqual({ visibility: "followers" });
+  });
+
+  it("keeps the stored name when a later sign-in brings no readable name", async () => {
+    const c = client();
+    const first = await c.signIn({ given_name: "Dana" });
+    const sub = decodeJwt(first.idToken).sub!;
+    const again = AuthResponse.parse((await c.send("POST", "/v1/auth/google", { idToken: await googleToken({ sub, name: undefined, given_name: undefined }) })).json());
+    expect(again.user.displayName).toBe("Dana"); // never overwritten with an empty name
+    const renamed = AuthResponse.parse((await c.send("POST", "/v1/auth/google", { idToken: await googleToken({ sub, given_name: "Dani" }) })).json());
+    expect(renamed.user.displayName).toBe("Dani"); // a name that is not the user's own still follows Google
   });
 
   const unsignedToken = () => {
@@ -418,7 +456,7 @@ describe("GET/PATCH/DELETE /v1/me", () => {
       avatarUrl: a.user.avatarUrl,
       createdAt: new Date(T0).toISOString(),
       email: "owner@example.com",
-      visibility: "followers",
+      visibility: "private", // a new account needs approval for followers until its owner opens it
       searchable: true,
     });
   });
@@ -442,6 +480,9 @@ describe("GET/PATCH/DELETE /v1/me", () => {
     for (const displayName of ["", "   ", "x".repeat(41), 5, null, "\u0007\u202E"]) {
       expect((await c.send("PATCH", "/v1/me", { displayName }, a.bearer)).status, JSON.stringify(displayName)).toBe(400);
     }
+    // A name with nothing readable once cleaned is `invalid_name` (F13); a malformed field is `bad_request`.
+    expect((await c.send("PATCH", "/v1/me", { displayName: "\u0007\u202E" }, a.bearer)).json<any>().error.code).toBe("invalid_name");
+    expect((await c.send("PATCH", "/v1/me", { displayName: "" }, a.bearer)).json<any>().error.code).toBe("bad_request");
     expect((await c.call("/v1/me", { method: "PATCH", body: "nope", bearer: a.bearer })).status).toBe(400);
 
     const before = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(a.user.id).first();
@@ -449,7 +490,40 @@ describe("GET/PATCH/DELETE /v1/me", () => {
     const res = await c.send("PATCH", "/v1/me", { id: "someone-else", email: "evil@example.com", googleSub: "x", appleSub: "y", displayNameCustom: false }, a.bearer);
     expect(res.status).toBe(200);
     expect(await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(a.user.id).first()).toEqual(before); // nothing was written
-    expect(MeResponse.parse(res.json()).user).toMatchObject({ displayName: "Stable", email: "stable@example.com", handle: null, visibility: "followers" });
+    expect(MeResponse.parse(res.json()).user).toMatchObject({ displayName: "Stable", email: "stable@example.com", handle: null, visibility: "private" });
+  });
+
+  it("strips format characters from a name, keeps ZWNJ and ZWJ, and needs a letter or digit (F13)", async () => {
+    const c = client();
+    const a = await c.signIn({ name: "Before" });
+    const name = async (displayName: string) => c.send("PATCH", "/v1/me", { displayName }, a.bearer);
+    const stored = async () => (await env.DB.prepare("SELECT display_name FROM users WHERE id = ?").bind(a.user.id).first<{ display_name: string }>())!.display_name;
+
+    // Cf is removed: zero-width space, LRM, RLM, word joiner, soft hyphen, BOM, the Arabic letter mark, bidi isolates and overrides.
+    for (const junk of ["\u200B", "\u200E", "\u200F", "\u2060", "\u00AD", "\uFEFF", "\u061C", "\u2066", "\u2069", "\u202A", "\u202E", "\u180E"]) {
+      const res = await name(`Da${junk}na`);
+      expect(res.status, `U+${junk.charCodeAt(0).toString(16)}`).toBe(200);
+      expect(await stored(), `U+${junk.charCodeAt(0).toString(16)}`).toBe("Dana");
+    }
+    // ... except ZWNJ and ZWJ, which spell real words (Persian "می\u200Cخواهم", emoji and Indic joins).
+    expect((await name("می\u200Cخواهم")).status).toBe(200);
+    expect(await stored()).toBe("می\u200Cخواهم");
+    expect((await name("a\u200Db")).status).toBe(200);
+    expect(await stored()).toBe("a\u200Db");
+    // Hebrew with niqqud and ordinary punctuation is fine.
+    expect((await name("דָּנָה-לוי")).status).toBe(200);
+    expect(await stored()).toBe("דָּנָה-לוי");
+
+    // Nothing readable left: refused, and nothing is written.
+    const before = await stored();
+    for (const bad of ["\u200B\u200B", "\u200E\u200F", "😀", "😀😀 !!", "---", "\u200C", "\u200D\u200C", "…", "\u0300\u0301"]) {
+      const res = await name(bad);
+      expect(res.status, JSON.stringify(bad)).toBe(400);
+      expect(res.json<any>().error.code, JSON.stringify(bad)).toBe("invalid_name");
+    }
+    expect(await stored()).toBe(before);
+    // One letter or digit anywhere is enough, in any script.
+    for (const ok of ["7", "😀 a", "😀 א", "😀 ٣", "!! ب"]) expect((await name(ok)).status, ok).toBe(200);
   });
 
   it("acts on the token's user and on nobody else", async () => {

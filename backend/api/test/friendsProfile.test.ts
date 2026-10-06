@@ -2,7 +2,7 @@ import { ApiError, SearchResponse, UserSummary } from "@app/sync-protocol";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createRateLimiter } from "../src/lib/rateLimit";
-import { client, clock, T0 } from "./helpers";
+import { client, clock, makeApp, T0, testEnv } from "./helpers";
 import { block, countWhere, follow, followRow, getFollowing, person, seedFollows, seedUsers, setStats, unfollow, type Person } from "./friendsHelpers";
 
 beforeEach(() => {
@@ -157,40 +157,67 @@ describe("GET /v1/users/search", () => {
     for (const q of ["x".repeat(21), "dana k", "a%c", "dan'a", "דנהabc"]) expect((await search(c, a, q)).json<any>()).toEqual({ users: [] });
   });
 
-  it("finds the exact handle first, then handles that start with it, in order, at most 20", async () => {
+  it("finds the exact handle first, then handles that start with it, in order, at most 10", async () => {
     const c = client();
     const a = await person(c);
     await seedUsers(25, { handlePrefix: "zebra" }); // zebra0 .. zebra24
     const exact = await person(c, { handle: "zebra", name: "Exact" });
     const res = await search(c, a, "zebra");
     const body = SearchResponse.parse(res.json());
-    expect(body.users).toHaveLength(20);
+    expect(body.users).toHaveLength(10);
     expect(body.users[0]).toMatchObject({ id: exact.id, handle: "zebra", displayName: "Exact" });
     expect(body.users.slice(1).map((u) => u.handle)).toEqual(
-      Array.from({ length: 25 }, (_, i) => `zebra${i}`).sort().slice(0, 19),
+      Array.from({ length: 25 }, (_, i) => `zebra${i}`).sort().slice(0, 9),
     );
     // A longer text narrows it.
     expect((await search(c, a, "zebra2")).json<any>().users.map((u: any) => u.handle)).toEqual(["zebra2", "zebra20", "zebra21", "zebra22", "zebra23", "zebra24"]);
+  });
+
+  it("looks up the exact handle from 3 characters but lists handles that start with the text only from 5 (F8)", async () => {
+    const c = client();
+    const a = await person(c);
+    const full3 = await person(c, { handle: "abc" });
+    const full4 = await person(c, { handle: "abcd" });
+    await person(c, { handle: "abcde" });
+    await person(c, { handle: "abcdef" });
+    await person(c, { handle: "abcdeg" });
+    const handles = async (q: string) => (await search(c, a, q)).json<any>().users.map((u: any) => u.handle);
+    // 3 and 4 characters: the person whose handle this is, and nobody who merely starts with it.
+    expect(await handles("abc")).toEqual(["abc"]);
+    expect(await handles("abcd")).toEqual(["abcd"]);
+    expect((await search(c, a, "abc")).json<any>().users[0].id).toBe(full3.id);
+    expect((await search(c, a, "abcd")).json<any>().users[0].id).toBe(full4.id);
+    expect(await handles("abx")).toEqual([]);
+    // 5 and more: the exact one first, then the longer ones.
+    expect(await handles("abcde")).toEqual(["abcde", "abcdef", "abcdeg"]);
+    expect(await handles("abcdef")).toEqual(["abcdef"]);
+    // A leading @ and spaces are not counted: "@abcd" is 4 characters.
+    expect(await handles("@abcd")).toEqual(["abcd"]);
+    expect(await handles("  @abcde ")).toEqual(["abcde", "abcdef", "abcdeg"]);
   });
 
   it("ignores case, surrounding spaces and a leading @", async () => {
     const c = client();
     const a = await person(c);
     const found = await person(c, { handle: "dana_levi" });
-    for (const q of ["DANA_levi", "  dana_levi ", "@Dana_Levi", "dana"]) {
+    for (const q of ["DANA_levi", "  dana_levi ", "@Dana_Levi", "dana_", "@DANA_"]) {
       expect((await search(c, a, q)).json<any>().users.map((u: any) => u.id), q).toContain(found.id);
     }
+    // "dana" is a 4 character probe: it would only find a person called exactly "dana".
+    expect((await search(c, a, "dana")).json<any>().users).toEqual([]);
   });
 
-  it("finds Hebrew handles by prefix", async () => {
+  it("finds Hebrew handles by prefix from 5 letters, and the exact one from 3", async () => {
     const c = client();
     const a = await person(c);
     const found = await person(c, { handle: "שירליקס" });
     await person(c, { handle: "שירלי" });
+    await person(c, { handle: "שיר" });
     const ids = (await search(c, a, "שירלי")).json<any>().users.map((u: any) => u.handle);
     expect(ids).toEqual(["שירלי", "שירליקס"]);
     expect((await search(c, a, "שירלי")).json<any>().users[1].id).toBe(found.id);
-    expect((await search(c, a, "שיר")).json<any>().users.map((u: any) => u.handle)).toEqual(["שירלי", "שירליקס"]);
+    expect((await search(c, a, "שיר")).json<any>().users.map((u: any) => u.handle)).toEqual(["שיר"]);
+    expect((await search(c, a, "שירל")).json<any>().users).toEqual([]);
   });
 
   it("treats the text literally: no wildcard, and an underscore is not 'any character'", async () => {
@@ -198,8 +225,10 @@ describe("GET /v1/users/search", () => {
     const a = await person(c);
     await person(c, { handle: "ab_cdxy" });
     await person(c, { handle: "abxcdxy" });
-    expect((await search(c, a, "ab_")).json<any>().users.map((u: any) => u.handle)).toEqual(["ab_cdxy"]);
+    expect((await search(c, a, "ab_cd")).json<any>().users.map((u: any) => u.handle)).toEqual(["ab_cdxy"]);
+    expect((await search(c, a, "ab_cdxy")).json<any>().users.map((u: any) => u.handle)).toEqual(["ab_cdxy"]);
     expect((await search(c, a, "ab%")).json<any>().users).toEqual([]);
+    expect((await search(c, a, "ab%cd")).json<any>().users).toEqual([]);
   });
 
   it("leaves out the caller, people who hide from search, people without a handle and blocks in either direction", async () => {
@@ -244,20 +273,20 @@ describe("GET /v1/users/search", () => {
 
   it("says how the caller stands with each person", async () => {
     const c = client();
-    const a = await person(c, { handle: "rel_me" });
-    const following = await person(c, { handle: "rel_following" });
-    const requested = await person(c, { handle: "rel_requested", visibility: "private" });
-    const fan = await person(c, { handle: "rel_fan" });
-    const mutual = await person(c, { handle: "rel_mutual" });
-    await person(c, { handle: "rel_none" });
+    const a = await person(c, { handle: "rlcmp_me" });
+    const following = await person(c, { handle: "rlcmp_following" });
+    const requested = await person(c, { handle: "rlcmp_requested", visibility: "private" });
+    const fan = await person(c, { handle: "rlcmp_fan" });
+    const mutual = await person(c, { handle: "rlcmp_mutual" });
+    await person(c, { handle: "rlcmp_none" });
     await follow(c, a, following.id);
     await follow(c, a, requested.id);
     await follow(c, fan, a.id);
     await follow(c, a, mutual.id);
     await follow(c, mutual, a.id);
 
-    const relations = Object.fromEntries((await search(c, a, "rel_")).json<any>().users.map((u: any) => [u.handle, u.relation]));
-    expect(relations).toEqual({ rel_following: "following", rel_requested: "requested", rel_fan: "follows_you", rel_mutual: "following", rel_none: "none" });
+    const relations = Object.fromEntries((await search(c, a, "rlcmp")).json<any>().users.map((u: any) => [u.handle, u.relation]));
+    expect(relations).toEqual({ rlcmp_following: "following", rlcmp_requested: "requested", rlcmp_fan: "follows_you", rlcmp_mutual: "following", rlcmp_none: "none" });
   });
 
   it("has its own budget of 20 searches a minute", async () => {
@@ -324,7 +353,7 @@ describe("POST /v1/reports", () => {
     const c = client();
     const a = await person(c);
     const b = await person(c);
-    const res = await c.send("POST", "/v1/reports", { userId: b.id, reason: "handle", note: "  rude ‮ handle\u0007  " }, a.bearer);
+    const res = await c.send("POST", "/v1/reports", { userId: b.id, reason: "handle", note: "  rude \u202E handle\u0007  " }, a.bearer);
     expect(res.status).toBe(204);
     expect(res.text).toBe("");
     const row = await env.DB.prepare("SELECT * FROM reports WHERE target_id = ?").bind(b.id).first<Record<string, any>>();
@@ -357,7 +386,10 @@ describe("POST /v1/reports", () => {
       expect((await c.send("POST", "/v1/reports", body, a.bearer)).status, JSON.stringify(body)).toBe(400);
     }
     expect((await c.send("POST", "/v1/reports", { userId: a.id, reason: "other" }, a.bearer)).status).toBe(400);
-    expect((await c.send("POST", "/v1/reports", { userId: UNKNOWN, reason: "other" }, a.bearer)).status).toBe(404);
+    // An id that is not an account is answered like a stored report (F7: no oracle for which ids exist), and stores nothing.
+    const unknown = await c.send("POST", "/v1/reports", { userId: UNKNOWN, reason: "other" }, a.bearer);
+    expect(unknown.status).toBe(204);
+    expect(unknown.text).toBe("");
     expect((await c.call("/v1/reports", { method: "POST", bearer: a.bearer, body: "x".repeat(20_000) })).status).toBe(413);
     expect(await countWhere("reports", "reporter_id = ?", a.id)).toBe(0);
   });
@@ -373,6 +405,56 @@ describe("POST /v1/reports", () => {
     expect(await countWhere("reports", "reporter_id = ?", a.id)).toBe(5);
     // Someone else still can.
     expect((await c.send("POST", "/v1/reports", { userId: a.id, reason: "other" }, b.bearer)).status).toBe(204);
+  });
+
+  // F6: the in-memory limiter is per isolate, so a second isolate (here a second app instance, with its own empty limiter
+  // over the same database) must meet the same limit: it is part of the INSERT.
+  it("holds the limit in the database, across isolates: 5 per reporter per 24 hours", async () => {
+    const first = client();
+    const a = await person(first);
+    const targets = await Promise.all([person(first), person(first), person(first)]);
+    for (let i = 0; i < 5; i++) {
+      const res = await first.send("POST", "/v1/reports", { userId: targets[i % 3]!.id, reason: "other" }, a.bearer);
+      expect(res.status).toBe(204);
+    }
+    expect(await countWhere("reports", "reporter_id = ?", a.id)).toBe(5);
+
+    const other = client(makeApp(), testEnv()); // a fresh limiter: what a second isolate would have
+    const over = await other.send("POST", "/v1/reports", { userId: targets[0]!.id, reason: "handle" }, a.bearer);
+    expect(over.status).toBe(429);
+    expect(over.json<any>().error.code).toBe("rate_limited");
+    expect(Number(over.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect(Number(over.headers.get("retry-after"))).toBeLessThanOrEqual(24 * 3600);
+    expect(await countWhere("reports", "reporter_id = ?", a.id)).toBe(5); // nothing more was stored
+
+    // Another reporter is not held back, and neither is the same reporter 24 hours later (the oldest reports age out).
+    expect((await other.send("POST", "/v1/reports", { userId: a.id, reason: "other" }, targets[0]!.bearer)).status).toBe(204);
+    clock.ms = T0 + 24 * 3600_000 + 1000;
+    const later = client(makeApp(), testEnv());
+    const again = await later.signInAgain(a);
+    expect((await later.send("POST", "/v1/reports", { userId: targets[0]!.id, reason: "other" }, again.bearer)).status).toBe(204);
+    expect(await countWhere("reports", "reporter_id = ?", a.id)).toBe(6);
+  });
+
+  it("answers the limit without regard to who is reported, and never tells an account from an id that is not one (F7)", async () => {
+    const c = client();
+    const a = await person(c);
+    const b = await person(c);
+    // Under the limit: a stored report and an unknown id look the same, byte for byte.
+    const stored = await c.send("POST", "/v1/reports", { userId: b.id, reason: "other" }, a.bearer);
+    const unknown = await c.send("POST", "/v1/reports", { userId: UNKNOWN, reason: "other" }, a.bearer);
+    expect([stored.status, stored.text]).toEqual([unknown.status, unknown.text]);
+    expect(stored.status).toBe(204);
+    expect(await countWhere("reports", "reporter_id = ?", a.id)).toBe(1);
+    const filler = client(makeApp(), testEnv()); // its own limiter: these four are what bring the database to 5
+    for (let i = 0; i < 4; i++) expect((await filler.send("POST", "/v1/reports", { userId: b.id, reason: "other" }, a.bearer)).status).toBe(204);
+    expect(await countWhere("reports", "reporter_id = ?", a.id)).toBe(5);
+    // At the limit: 429 for a known person and for an unknown id alike (on a fresh limiter, so it is the database that answers).
+    const other = client(makeApp(), testEnv());
+    const known = await other.send("POST", "/v1/reports", { userId: b.id, reason: "name" }, a.bearer);
+    const nobody = await other.send("POST", "/v1/reports", { userId: UNKNOWN, reason: "name" }, a.bearer);
+    expect([known.status, nobody.status]).toEqual([429, 429]);
+    expect(known.json<any>()).toEqual(nobody.json<any>());
   });
 
   it("uses a sliding 24 hour window", () => {

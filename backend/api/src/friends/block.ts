@@ -1,6 +1,6 @@
 import { and, eq, or, sql } from "drizzle-orm";
 import type { Db } from "../db/client";
-import { blocks, follows, users } from "../db/schema";
+import { blocks, follows } from "../db/schema";
 
 /** Most people one account can block, so GET /v1/blocks stays one bounded query. */
 export const MAX_BLOCKS = 500;
@@ -37,13 +37,13 @@ export async function blockUser(d: Db, meId: string, targetId: string, nowIso: s
   ]);
   if (inserted.length > 0) return "ok";
 
-  // Nothing was inserted: already blocked, no such person, or the cap.
-  const [existing, target, count] = await d.batch([
+  // Nothing was inserted: already blocked, the cap, or no such person (the only other way the statement writes nothing).
+  // The cap is answered before "no such person" and without looking at the id, so at the cap every id gets the same answer
+  // and `limit` cannot be used to tell accounts from ids that are not.
+  const [existing, count] = await d.batch([
     d.select({ id: blocks.blockedId }).from(blocks).where(and(eq(blocks.blockerId, meId), eq(blocks.blockedId, targetId))).limit(1),
-    d.select({ id: users.id }).from(users).where(eq(users.id, targetId)).limit(1),
     d.select({ n: sql<number>`count(*)` }).from(blocks).where(eq(blocks.blockerId, meId)),
   ]);
   if (existing[0]) return "ok";
-  if (!target[0]) return "not_found";
   return Number(count[0]?.n ?? 0) >= MAX_BLOCKS ? "limit" : "not_found";
 }

@@ -18,15 +18,19 @@ const relationFor = (status: FollowStatus) => (status === "active" ? "following"
  * The write is ONE conditional statement, so the checks and the insert cannot be separated by a concurrent block or
  * account deletion: the target must exist, the caller must have a handle, neither may have blocked the other, and the
  * caller must be under the follow cap (or already have this row). A private target makes it `pending`, otherwise
- * `active`. A repeat is harmless; a `pending` row whose target has since opened their account becomes `active`, and an
- * `active` row is never downgraded. Only when nothing was written do further reads work out why, to answer the caller.
+ * `active`, EXCEPT when `viaInvite` is set: the follow comes through the target's own invite link, and sharing that link
+ * is the approval, so it is `active` whatever their visibility (new accounts are private by default, so this is the
+ * normal way two friends connect). A repeat is harmless; a `pending` row whose target has since opened their account, or
+ * who is now followed through their invite link, becomes `active`, and an `active` row is never downgraded. Only when
+ * nothing was written do further reads work out why, to answer the caller.
  */
-export async function followUser(d: Db, meId: string, targetId: string, nowIso: string): Promise<FollowResult> {
+export async function followUser(d: Db, meId: string, targetId: string, nowIso: string, viaInvite = false): Promise<FollowResult> {
   if (meId === targetId) return { ok: false, error: "self" };
 
+  const status = viaInvite ? sql`'active'` : sql`CASE t.visibility WHEN 'private' THEN 'pending' ELSE 'active' END`;
   const written = await d.all<{ status: FollowStatus }>(sql`
     INSERT INTO follows (follower_id, followee_id, status, created_at)
-    SELECT ${meId}, t.id, CASE t.visibility WHEN 'private' THEN 'pending' ELSE 'active' END, ${nowIso}
+    SELECT ${meId}, t.id, ${status}, ${nowIso}
     FROM users t
     WHERE t.id = ${targetId}
       AND EXISTS (SELECT 1 FROM users m WHERE m.id = ${meId} AND m.handle IS NOT NULL)
@@ -54,8 +58,10 @@ export async function followUser(d: Db, meId: string, targetId: string, nowIso: 
     d.select({ status: follows.status }).from(follows).where(and(eq(follows.followerId, meId), eq(follows.followeeId, targetId))).limit(1),
     d.select({ n: sql<number>`count(*)` }).from(follows).where(eq(follows.followerId, meId)),
   ]);
-  if (!me[0]?.handle) return { ok: false, error: "handle_required" };
+  // An unknown person and a block (either way) come first, so a caller who has no handle yet cannot tell, from
+  // `handle_required` here and a 404 after choosing one, that someone is blocking them or does not exist.
   if (!target[0] || blocked[0]) return { ok: false, error: "not_found" };
+  if (!me[0]?.handle) return { ok: false, error: "handle_required" };
   if (existing[0]) return { ok: true, relation: relationFor(existing[0].status) };
   return { ok: false, error: Number(count[0]?.n ?? 0) >= MAX_FOLLOWING ? "limit" : "not_found" };
 }

@@ -147,14 +147,25 @@ describe("PATCH /v1/me handle", () => {
 });
 
 describe("PATCH /v1/me visibility and searchable", () => {
-  it("defaults to followers-only visibility and searchable, and changes both", async () => {
+  it("starts a new account private (follow requests need approval) and searchable, and changes both", async () => {
     const c = client();
     const a = await c.signIn();
-    expect((await c.send("GET", "/v1/me", undefined, a.bearer)).json<any>().user).toMatchObject({ visibility: "followers", searchable: true });
-    const res = await c.send("PATCH", "/v1/me", { visibility: "private", searchable: false }, a.bearer);
-    expect(MeResponse.parse(res.json()).user).toMatchObject({ visibility: "private", searchable: false });
-    expect(await env.DB.prepare("SELECT visibility, searchable FROM users WHERE id = ?").bind(a.user.id).first()).toEqual({ visibility: "private", searchable: 0 });
-    expect((await c.send("PATCH", "/v1/me", { searchable: true }, a.bearer)).json<any>().user).toMatchObject({ visibility: "private", searchable: true });
+    expect((await c.send("GET", "/v1/me", undefined, a.bearer)).json<any>().user).toMatchObject({ visibility: "private", searchable: true });
+    const res = await c.send("PATCH", "/v1/me", { visibility: "followers", searchable: false }, a.bearer);
+    expect(MeResponse.parse(res.json()).user).toMatchObject({ visibility: "followers", searchable: false });
+    expect(await env.DB.prepare("SELECT visibility, searchable FROM users WHERE id = ?").bind(a.user.id).first()).toEqual({ visibility: "followers", searchable: 0 });
+    expect((await c.send("PATCH", "/v1/me", { searchable: true }, a.bearer)).json<any>().user).toMatchObject({ visibility: "followers", searchable: true });
+  });
+
+  it("does not make an existing account private when it signs in again, and keeps a visibility the user chose", async () => {
+    const c = client();
+    const a = await c.signIn();
+    await c.send("PATCH", "/v1/me", { visibility: "followers" }, a.bearer);
+    const again = await c.signInAgain(a);
+    expect((await c.send("GET", "/v1/me", undefined, again.bearer)).json<any>().user.visibility).toBe("followers");
+    // An account made before the default changed has the old column default and is left as it is (nothing migrates it).
+    await env.DB.prepare("INSERT INTO users (id, email, display_name, google_sub, created_at) VALUES ('legacy-user', 'l@example.com', 'L', 'legacy-sub', 'x')").run();
+    expect(await env.DB.prepare("SELECT visibility FROM users WHERE id = 'legacy-user'").first()).toEqual({ visibility: "followers" });
   });
 
   it("refuses values outside the allowed ones and writes nothing", async () => {
@@ -163,17 +174,17 @@ describe("PATCH /v1/me visibility and searchable", () => {
     for (const body of [{ visibility: "public" }, { visibility: 1 }, { searchable: "yes" }, { searchable: 0 }, { visibility: "private", searchable: "no" }]) {
       expect((await c.send("PATCH", "/v1/me", body, a.bearer)).status, JSON.stringify(body)).toBe(400);
     }
-    expect(await env.DB.prepare("SELECT visibility, searchable FROM users WHERE id = ?").bind(a.user.id).first()).toEqual({ visibility: "followers", searchable: 1 });
+    expect(await env.DB.prepare("SELECT visibility, searchable FROM users WHERE id = ?").bind(a.user.id).first()).toEqual({ visibility: "private", searchable: 1 });
   });
 
   it("changes several fields in one request, atomically (a bad handle changes nothing else)", async () => {
     const c = client();
     const a = await c.signIn({ name: "Before" });
-    const bad = await c.send("PATCH", "/v1/me", { displayName: "After", handle: "ab", visibility: "private" }, a.bearer);
+    const bad = await c.send("PATCH", "/v1/me", { displayName: "After", handle: "ab", visibility: "followers" }, a.bearer);
     expect(bad.status).toBe(400);
-    expect(await env.DB.prepare("SELECT display_name, visibility FROM users WHERE id = ?").bind(a.user.id).first()).toEqual({ display_name: "Before", visibility: "followers" });
-    const good = await c.send("PATCH", "/v1/me", { displayName: "After", handle: "after_ok", visibility: "private" }, a.bearer);
-    expect(good.json<any>().user).toMatchObject({ displayName: "After", handle: "after_ok", visibility: "private" });
+    expect(await env.DB.prepare("SELECT display_name, visibility FROM users WHERE id = ?").bind(a.user.id).first()).toEqual({ display_name: "Before", visibility: "private" });
+    const good = await c.send("PATCH", "/v1/me", { displayName: "After", handle: "after_ok", visibility: "followers" }, a.bearer);
+    expect(good.json<any>().user).toMatchObject({ displayName: "After", handle: "after_ok", visibility: "followers" });
   });
 
   it("an existing follower stays when the account turns private, and a new follower has to ask", async () => {

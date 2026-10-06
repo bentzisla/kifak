@@ -90,13 +90,55 @@ describe("D1 cost of the friends endpoints (free tier: 5M rows read and 100k row
     const { meter, c } = metered();
     meter.reset();
     const res = await c.send("GET", "/v1/users/search?handle=crowd", undefined, me.bearer);
-    expect(res.json<any>().users).toHaveLength(20);
+    expect(res.json<any>().users).toHaveLength(10);
     console.log("GET /v1/users/search (400 matches):", JSON.stringify(meter.total));
-    expect(meter.total.rowsRead).toBeLessThanOrEqual(20 * 2 + 5); // about one per result: the scan stops at the limit
+    expect(meter.total.rowsRead).toBeLessThanOrEqual(10 * 2 + 5); // about one per result: the scan stops at the limit
     expect(meter.total.calls).toBe(2);
     meter.reset();
     await c.send("GET", "/v1/users/search?handle=nobody_here", undefined, me.bearer);
     expect(meter.total.rowsRead).toBeLessThanOrEqual(3);
+    // 3 and 4 characters look up the exact handle only: one seek, no range scan, so a short probe never reads a crowd.
+    meter.reset();
+    const short = await c.send("GET", "/v1/users/search?handle=cro", undefined, me.bearer);
+    expect(short.json<any>().users).toEqual([]);
+    expect(meter.total.rowsRead).toBeLessThanOrEqual(3);
+    expect(meter.total.calls).toBe(2); // the gate and the one query
+  });
+
+  it("DELETE /v1/invites writes the code's rows and nothing else; the next POST writes the new ones", async () => {
+    const setup = client();
+    const me = await person(setup);
+    await setup.send("POST", "/v1/invites", undefined, me.bearer);
+    const { meter, c } = metered();
+    meter.reset();
+    expect((await c.send("DELETE", "/v1/invites", undefined, me.bearer)).status).toBe(204);
+    console.log("DELETE /v1/invites:", JSON.stringify(meter.total));
+    expect(meter.total.rowsWritten).toBeLessThanOrEqual(2); // the row and its user_id index entry (WITHOUT ROWID, code is the key)
+    expect(meter.total.calls).toBe(2);
+    meter.reset();
+    expect((await c.send("DELETE", "/v1/invites", undefined, me.bearer)).status).toBe(204);
+    expect(meter.total.rowsWritten).toBe(0); // nothing to delete
+  });
+
+  it("POST /v1/reports with the 24 hour cap in the INSERT: a stored report is still 3 rows written, a refused one writes none", async () => {
+    const setup = client();
+    const me = await person(setup);
+    const target = await person(setup);
+    const { meter, c } = metered();
+    meter.reset();
+    expect((await c.send("POST", "/v1/reports", { userId: target.id, reason: "other" }, me.bearer)).status).toBe(204);
+    console.log("POST /v1/reports:", JSON.stringify(meter.total));
+    expect(meter.total.rowsWritten).toBeLessThanOrEqual(3);
+    expect(meter.total.rowsRead).toBeLessThanOrEqual(8); // the gate, the target, and the reporter's reports of the last day (at most 5 entries)
+    expect(meter.total.calls).toBe(2);
+    for (let i = 0; i < 4; i++) await c.send("POST", "/v1/reports", { userId: target.id, reason: "other" }, me.bearer);
+    // The sixth (a second app instance has no in-memory count, the database does): 429, nothing written.
+    const { meter: m2, c: c2 } = metered();
+    m2.reset();
+    expect((await c2.send("POST", "/v1/reports", { userId: target.id, reason: "other" }, me.bearer)).status).toBe(429);
+    expect(m2.total.rowsWritten).toBe(0);
+    expect(m2.total.rowsRead).toBeLessThanOrEqual(16);
+    expect(m2.total.calls).toBe(3); // the gate, the refused insert, the count that tells the limit from an unknown id
   });
 
   it("GET /v1/users/:id/summary is a few rows", async () => {

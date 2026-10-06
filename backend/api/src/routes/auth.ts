@@ -50,20 +50,25 @@ async function signInWithGoogle(
 
   const d = db(c.env);
   const nowIso = now.toISOString();
-  const displayName = initialDisplayName(identity.name, identity.email);
+  const displayName = initialDisplayName(identity.givenName, identity.name);
   const avatarUrl = safeAvatarUrl(identity.picture);
 
   // One statement: create the account on first sign-in, refresh email and avatar on later ones, and keep a
   // display name the user edited. Matching is by Google `sub` only (never by email), and being one statement it
   // cannot create two accounts when two first sign-ins race.
+  //
+  // A new account is private (follow requests need the owner's approval) and has a random (v4) id: a time-ordered
+  // v7 id would show when the account was made. An existing account keeps its visibility and its id, and a name
+  // that is not the user's own still follows Google, but never turns into an empty one.
   const [user] = await d
     .insert(users)
     .values({
-      id: uuidv7(now.getTime()),
+      id: crypto.randomUUID(),
       googleSub: identity.sub,
       email: identity.email,
       displayName,
       avatarUrl,
+      visibility: "private",
       createdAt: nowIso,
     })
     .onConflictDoUpdate({
@@ -71,7 +76,7 @@ async function signInWithGoogle(
       set: {
         email: identity.email,
         avatarUrl,
-        displayName: sql`CASE WHEN ${users.displayNameCustom} = 1 THEN ${users.displayName} ELSE ${displayName} END`,
+        displayName: sql`CASE WHEN ${users.displayNameCustom} = 1 OR ${displayName} = '' THEN ${users.displayName} ELSE ${displayName} END`,
       },
     })
     .returning();

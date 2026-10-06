@@ -54,6 +54,14 @@ export function inviteRoutes(deps: AppDeps, limiter: RateLimiter) {
     return c.json<CreateInviteResponse>({ code, url: `${publicOrigin(c)}/i/${code}` });
   });
 
+  // Drops the caller's code (F10): the old link stops working at once (the landing page and /accept answer as for an unknown
+  // code), and the next POST mints a new one. Follows already made through the old code stay. 204 whether or not there
+  // was a code, so it is safe to repeat.
+  r.delete("/", async (c) => {
+    await db(c.env).delete(inviteCodes).where(eq(inviteCodes.userId, c.get("userId")));
+    return c.body(null, 204);
+  });
+
   // What the code leads to, for the landing screen. Unknown codes and inviters in a block with the caller are the same 404.
   r.get("/:code", async (c) => {
     const code = parseInviteCode(c.req.param("code"));
@@ -78,7 +86,10 @@ export function inviteRoutes(deps: AppDeps, limiter: RateLimiter) {
     });
   });
 
-  // Follow the inviter, under the same rules as POST /v1/follows/:id (a private inviter makes it a request).
+  // Follow the inviter, under the same rules as POST /v1/follows/:id except that a private inviter does NOT make it a request:
+  // the inviter handed out their own link, which is the approval (new accounts are private by default, so without this
+  // nobody could connect through a link without a second step). A block either way is the same 404 as an unknown code,
+  // and it comes before the caller's own `handle_required`.
   r.post("/:code/accept", async (c) => {
     const code = parseInviteCode(c.req.param("code"));
     if (code === null) return notFound(c);
@@ -91,7 +102,7 @@ export function inviteRoutes(deps: AppDeps, limiter: RateLimiter) {
     if (!invite) return notFound(c);
     if (invite.userId === me) return apiError(c, 400, "self_invite", "This is your own invite.");
 
-    const result = await followUser(d, me, invite.userId, deps.now().toISOString());
+    const result = await followUser(d, me, invite.userId, deps.now().toISOString(), true);
     return result.ok
       ? c.json<AcceptInviteResponse>({ userId: invite.userId, relation: result.relation })
       : followRefused(c, result.error, "self_invite");
