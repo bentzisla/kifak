@@ -7,6 +7,7 @@ import { AppText, Card, Icon, useTheme } from '@/ui';
 import { copy, g, learnerWord } from './copy';
 import { PersonAvatar } from './PersonAvatar';
 import { useAccountStore } from './runtime';
+import { syncedText } from './syncLine';
 
 /**
  * The account entry at the top of Profile's settings (docs/screens/account.md §3.4). Tapping it opens /account.
@@ -21,6 +22,7 @@ export function AccountCard() {
   const status = useAccountStore((s) => s.status);
   const initialized = useAccountStore((s) => s.initialized);
   const user = useAccountStore((s) => s.user);
+  const lastSyncAt = useAppStore((s) => s.lastSyncAt);
 
   if (!initialized) return null; // the local state is read in a moment; no flash of the wrong card
 
@@ -33,7 +35,7 @@ export function AccountCard() {
   const body = unavailable
     ? copy.card.unavailableBody
     : signedIn
-      ? `${g(copy.card.signedInStatus, gender)} · ${copy.sync.never}`
+      ? `${g(copy.card.signedInStatus, gender)} · ${syncedText(lastSyncAt, Date.now())}`
       : expired
         ? copy.card.expiredBody
         : copy.card.signedOutBody;

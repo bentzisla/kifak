@@ -6,6 +6,8 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
+import { useAppStore } from '@/data';
+
 import { createApiClient, type FetchLike } from './api';
 import { createAuthStorage } from './authStorage';
 import { accountConfigured, readAccountConfig } from './config';
@@ -13,6 +15,7 @@ import { signOutOfGoogle } from './google';
 import { consumeAuthHandoff } from './handoff';
 import { kv } from './kv';
 import { createAccount } from './store';
+import { createSyncTransport } from './syncTransport';
 
 export const accountConfig = readAccountConfig(Constants.expoConfig?.extra, Platform.OS);
 export const accountAvailable = accountConfigured(accountConfig);
@@ -60,6 +63,16 @@ const { useAccountStore, api } = createAccount({
   deviceLabel: Platform.OS,
   consumeHandoff: Platform.OS === 'web' ? () => consumeAuthHandoff(sessionStore()) : undefined,
   afterSignOut: signOutOfGoogle,
+  // What an account change means for the learner's progress on this device lives in the data layer (src/data).
+  data: {
+    attach: (userId, { newSession }) => useAppStore.getState().attachAccount(userId, { newSession }),
+    flush: async () => {
+      await useAppStore.getState().syncNow('sign-out');
+    },
+    detach: (opts) => useAppStore.getState().detachAccount(opts),
+    deleted: (opts) => useAppStore.getState().accountDeleted(opts),
+    expired: () => useAppStore.getState().suspendSync(),
+  },
 });
 
 export { useAccountStore };
@@ -72,3 +85,6 @@ export const accountApi = api;
  * or offline. Refreshes a token that is about to expire, through the same single-flight refresh as every other call.
  */
 export const getAccessToken = (): Promise<string | null> => api.getAccessToken();
+
+/** The sync engine's transport: POST /v1/sync through the API client above. The root layout hands it to the data layer (`setSyncTransport`). */
+export const syncTransport = createSyncTransport(api);

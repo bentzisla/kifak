@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { createApiClient } from './api';
 import { KEYS } from './authStorage';
-import { createAccount, type AccountDeps } from './store';
+import { createAccount, type AccountDataHooks, type AccountDeps } from './store';
 import { apiError, authResponse, fakeFetch, memoryStorage, NOW, type FakeReply, type FakeRequest } from './testing/fakes';
 
 const meOf = (auth: AuthResponse, email = 'dana@example.com') => ({ user: { ...auth.user, email, visibility: 'followers', searchable: true } });
@@ -14,6 +14,7 @@ type Setup = {
   handoff?: AuthResponse | null;
   handler?: (req: FakeRequest) => FakeReply | Promise<FakeReply>;
   afterSignOut?: () => Promise<void>;
+  data?: AccountDataHooks;
 };
 
 function setup(o: Setup = {}) {
@@ -36,6 +37,7 @@ function setup(o: Setup = {}) {
     deviceLabel: 'android',
     consumeHandoff: () => o.handoff ?? null,
     afterSignOut: o.afterSignOut,
+    data: o.data,
   };
   const { useAccountStore, api } = createAccount(deps);
   return { store: useAccountStore, api, kv, server, state: () => useAccountStore.getState() };
@@ -328,5 +330,163 @@ describe('updateDisplayName', () => {
     const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, handler: (req) => (req.method === 'PATCH' ? 'network-error' : { status: 200, json: meOf(authResponse(1)) }) });
     await t.state().init();
     expect(await t.state().updateDisplayName('Dana')).toBe('network');
+  });
+});
+
+/** The data layer as a recording fake: what the account store tells it, in order, with what the session looked like at that moment. */
+function recordingData(opts: { failAttach?: boolean; slowFlush?: boolean } = {}) {
+  const log: string[] = [];
+  const data: AccountDataHooks = {
+    attach: async (userId, { newSession }) => {
+      log.push(`attach:${userId}:${newSession ? 'new' : 'saved'}`);
+      if (opts.failAttach) throw new Error('disk full');
+    },
+    flush: () => {
+      log.push('flush');
+      return opts.slowFlush ? new Promise<void>(() => undefined) : Promise.resolve();
+    },
+    detach: async ({ removeLocal }) => void log.push(`detach:${removeLocal ? 'remove' : 'keep'}`),
+    deleted: async ({ removeLocal }) => void log.push(`deleted:${removeLocal ? 'remove' : 'keep'}`),
+    expired: () => void log.push('expired'),
+  };
+  return { data, log };
+}
+
+describe('the local progress follows the account', () => {
+  it('links the store at an app start with the saved session, as an old session, before the account is shown', async () => {
+    const { data, log } = recordingData();
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
+    await t.state().init();
+    expect(log).toEqual(['attach:user-1:saved']);
+    expect(t.state()).toMatchObject({ status: 'signed-in', initialized: true });
+  });
+
+  it('links the store after a sign-in as a NEW session, once the tokens are stored, and a web redirect sign-in too', async () => {
+    const { data, log } = recordingData();
+    const t = setup({
+      data,
+      handler: (req) => (req.path === '/v1/auth/google' ? { status: 200, json: authResponse(4) } : { status: 200, json: meOf(authResponse(4)) }),
+    });
+    await t.state().init();
+    expect(log).toEqual([]); // signed out: nothing to link
+    await t.state().signInWithIdToken('google-token');
+    expect(log).toEqual(['attach:user-1:new']);
+    expect(await t.kv.get(KEYS.tokens)).not.toBeNull();
+
+    const web = recordingData();
+    const w = setup({ data: web.data, handoff: authResponse(7) });
+    await w.state().init();
+    expect(web.log).toEqual(['attach:user-1:new']);
+  });
+
+  it('a store that cannot be linked never fails the sign-in: the learner is signed in, and learning is not touched', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { data } = recordingData({ failAttach: true });
+    const t = setup({ data, handler: (req) => (req.path === '/v1/auth/google' ? { status: 200, json: authResponse(4) } : { status: 200, json: meOf(authResponse(4)) }) });
+    await t.state().init();
+
+    expect(await t.state().signInWithIdToken('google-token')).toEqual({ ok: true });
+
+    expect(t.state().status).toBe('signed-in');
+    expect(warn.mock.calls.flat().join(' ')).not.toMatch(/dana|example\.com|access-|refresh-/i); // nothing personal in the log
+    warn.mockRestore();
+  });
+
+  it('sign-out keeps the progress by default: the tokens go first, then the data layer is told to stop (keep)', async () => {
+    const { data, log } = recordingData();
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
+    await t.state().init();
+    log.length = 0;
+
+    await t.state().signOut();
+
+    expect(log).toEqual(['detach:keep']);
+    expect(await t.kv.get(KEYS.tokens)).toBeNull();
+    expect(t.state().status).toBe('signed-out');
+  });
+
+  it('sign-out with "remove from this device" first sends what is pending (while the session works), then removes it', async () => {
+    const { data, log } = recordingData();
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
+    await t.state().init();
+    log.length = 0;
+
+    await t.state().signOut({ removeLocal: true });
+
+    expect(log).toEqual(['flush', 'detach:remove']);
+    expect(t.server.calls.findIndex((c) => c.path === '/v1/auth/logout')).toBeGreaterThanOrEqual(0);
+    expect(t.state().status).toBe('signed-out');
+  });
+
+  it('a flush that never ends does not hold the sign-out up for more than a few seconds, and the progress is removed anyway', async () => {
+    vi.useFakeTimers();
+    const { data, log } = recordingData({ slowFlush: true });
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
+    await t.state().init();
+    log.length = 0;
+
+    const out = t.state().signOut({ removeLocal: true });
+    await vi.advanceTimersByTimeAsync(6_001);
+    await out;
+    vi.useRealTimers();
+
+    expect(log).toEqual(['flush', 'detach:remove']);
+    expect(t.state().status).toBe('signed-out');
+  });
+
+  it('a data layer that fails to remove the progress still signs the learner out', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { data } = recordingData();
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data: { ...data, detach: async () => Promise.reject(new Error('disk full')) } });
+    await t.state().init();
+
+    await t.state().signOut({ removeLocal: true });
+
+    expect(t.state().status).toBe('signed-out');
+    expect(await t.kv.get(KEYS.tokens)).toBeNull();
+    warn.mockRestore();
+  });
+
+  it('deleting the account tells the data layer, with the learner\'s choice for this device, only after the server confirmed', async () => {
+    for (const removeLocal of [false, true]) {
+      const { data, log } = recordingData();
+      const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
+      await t.state().init();
+      log.length = 0;
+
+      expect(await t.state().deleteAccount({ removeLocal })).toBe('ok');
+
+      expect(log).toEqual([`deleted:${removeLocal ? 'remove' : 'keep'}`]);
+    }
+
+    const failing = recordingData();
+    const f = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data: failing.data, handler: (req) => (req.method === 'DELETE' ? { status: 500, json: apiError('internal_error') } : { status: 200, json: meOf(authResponse(1)) }) });
+    await f.state().init();
+    failing.log.length = 0;
+    expect(await f.state().deleteAccount({ removeLocal: true })).toBe('server');
+    expect(failing.log).toEqual([]); // the server did not confirm: nothing is removed
+  });
+
+  it('an expired session stops syncing and keeps everything; an account deleted elsewhere makes the progress guest progress', async () => {
+    const refreshRefused = (code: string) => (req: FakeRequest): FakeReply => (req.path === '/v1/auth/refresh' ? { status: 401, json: apiError(code) } : { status: 401, json: apiError('unauthorized') });
+
+    const expired = recordingData();
+    const e = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data: expired.data, handler: refreshRefused('refresh_reused') });
+    await e.state().init();
+    await vi.waitFor(() => expect(e.state().status).toBe('expired'));
+    expect(expired.log).toEqual(['attach:user-1:saved', 'expired']);
+
+    const deleted = recordingData();
+    const d = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data: deleted.data, handler: refreshRefused('account_deleted') });
+    await d.state().init();
+    await vi.waitFor(() => expect(d.state().status).toBe('signed-out'));
+    expect(deleted.log).toEqual(['attach:user-1:saved', 'deleted:keep']);
+  });
+
+  it('a build without a data layer behaves exactly as before', async () => {
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE } });
+    await t.state().init();
+    await t.state().signOut({ removeLocal: true });
+    expect(t.state().status).toBe('signed-out');
   });
 });

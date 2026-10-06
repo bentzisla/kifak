@@ -6,6 +6,10 @@
  * Accounts are optional. `unavailable` (no backend or no Google client id in this build) and `signed-out` change
  * nothing about learning, and nothing here ever waits for the network before the app is usable: `init()` reads only
  * local storage, and refreshes the profile in the background.
+ *
+ * The learner's data lives in the data layer (`src/data`), which never imports this feature: whatever must happen to
+ * the local progress when the account changes (link the store to the account, stop syncing, remove it from the device)
+ * goes through `deps.data`, called at the right moment of each action.
  */
 import type { AuthResponse, PublicUser } from '@app/sync-protocol';
 import { create } from 'zustand';
@@ -37,10 +41,17 @@ export type AccountState = {
   init(): Promise<void>;
   /** Exchanges a Google ID token for a session. Never throws. */
   signInWithIdToken(idToken: string): Promise<SignInResult>;
-  /** Signs out: ends the session on the server (best effort), forgets the tokens and the cached profile. */
-  signOut(): Promise<void>;
-  /** DELETE /v1/me, then forgets the session. Needs the network; local learning data is not touched. */
-  deleteAccount(): Promise<DeleteResult>;
+  /**
+   * Signs out: ends the session on the server (best effort), forgets the tokens and the cached profile. The progress
+   * stays on this device and the learner keeps playing, unless `removeLocal`: then what has not been sent yet is sent
+   * first (best effort, a few seconds at most) and the device's progress is removed.
+   */
+  signOut(opts?: { removeLocal?: boolean }): Promise<void>;
+  /**
+   * DELETE /v1/me, then forgets the session. Needs the network. The progress on this device stays as guest progress,
+   * unless `removeLocal`.
+   */
+  deleteAccount(opts?: { removeLocal?: boolean }): Promise<DeleteResult>;
   updateDisplayName(name: string): Promise<UpdateNameResult>;
   refreshMe(): Promise<void>;
   /** The screens call these once they have shown the one-time notes. */
@@ -60,6 +71,25 @@ export type AccountDeps = {
   consumeHandoff?: () => AuthResponse | null;
   /** Native: also signs out of the Google SDK, so the next sign-in shows the account picker. */
   afterSignOut?: () => Promise<void>;
+  /** What the account's changes mean for the learner's local progress (the data layer). Without it the account only holds the session. */
+  data?: AccountDataHooks;
+};
+
+/** The data layer as the account store sees it. Every call is awaited where the order matters, and a rejection is only logged. */
+export type AccountDataHooks = {
+  /**
+   * The learner is signed in as `userId` (the tokens are stored): link the local store to the account and start syncing.
+   * `newSession`: the learner has just signed in, as opposed to an app start with the saved session.
+   */
+  attach(userId: string, opts: { newSession: boolean }): Promise<void>;
+  /** Best effort, while the tokens still work: send what is not sent yet. The caller does not wait for it for long. Never rejects. */
+  flush(): Promise<void>;
+  /** Signed out: stop syncing; `removeLocal` also removes the progress from this device. */
+  detach(opts: { removeLocal: boolean }): Promise<void>;
+  /** The account was deleted: stop syncing; the progress stays as guest progress unless `removeLocal`. */
+  deleted(opts: { removeLocal: boolean }): Promise<void>;
+  /** The server ended the session: stop syncing, keep everything. */
+  expired(): void;
 };
 
 const SIGN_OUT_DEADLINE_MS = 6_000;
@@ -94,6 +124,16 @@ export function createAccount(deps: AccountDeps) {
     if (!signingOut) onSessionLost(reason);
   });
 
+  /** Runs a hook of the data layer; its failure is the data layer's problem, never the account's (and never logged with details: they are personal). */
+  const dataCall = async (what: string, run: (data: AccountDataHooks) => Promise<void> | void): Promise<void> => {
+    if (!deps.data) return;
+    try {
+      await run(deps.data);
+    } catch {
+      console.warn(`[account] the local progress could not follow: ${what}`);
+    }
+  };
+
   const useAccountStore = create<AccountState>()((set, get) => {
     /** Keeps the cached profile (for showing the account offline) in step with the state. Failures are harmless. */
     const cacheProfile = (user: AccountUser, expired = false) =>
@@ -122,6 +162,7 @@ export function createAccount(deps: AccountDeps) {
           const handoff = deps.consumeHandoff?.() ?? null;
           if (handoff) {
             await api.adopt(handoff);
+            await dataCall('sign-in', (d) => d.attach(handoff.user.id, { newSession: true }));
             const user = withUser(handoff.user, null);
             await cacheProfile(user);
             set({ status: 'signed-in', user, initialized: true, justSignedIn: true });
@@ -131,6 +172,7 @@ export function createAccount(deps: AccountDeps) {
 
           const [tokens, profile] = await Promise.all([api.init(), deps.storage.loadProfile().catch(() => null)]);
           if (tokens) {
+            await dataCall('start', (d) => d.attach(tokens.userId, { newSession: false }));
             const cached = profile && profile.user.id === tokens.userId ? withUser(profile.user, profile.email) : null;
             const user = cached ?? withUser({ id: tokens.userId, displayName: '', handle: null, avatarUrl: null, createdAt: '' }, null);
             set({ status: 'signed-in', user, initialized: true });
@@ -151,6 +193,7 @@ export function createAccount(deps: AccountDeps) {
         set({ status: 'signing-in' });
         try {
           const auth = await api.signInWithGoogle(idToken, deps.deviceLabel);
+          await dataCall('sign-in', (d) => d.attach(auth.user.id, { newSession: true }));
           const user = withUser(auth.user, null);
           await cacheProfile(user);
           set({ status: 'signed-in', user, justSignedIn: false });
@@ -165,22 +208,30 @@ export function createAccount(deps: AccountDeps) {
         }
       },
 
-      async signOut() {
+      async signOut({ removeLocal = false } = {}) {
         signingOut = true;
         try {
+          // Progress that is about to be removed from this device is sent first, while the session still works (the
+          // modal warned about what is left when this cannot finish: offline, or slow).
+          if (removeLocal) {
+            const flushing = sleep(SIGN_OUT_DEADLINE_MS);
+            await Promise.race([dataCall('flush', (d) => d.flush()), flushing.promise]);
+            flushing.cancel();
+          }
           // Ends the session on the server so a copied refresh token stops working, but never holds the learner up
           // for long: offline or slow, the device forgets the session anyway.
           const deadline = sleep(SIGN_OUT_DEADLINE_MS);
           await Promise.race([api.logout(), deadline.promise]);
           deadline.cancel();
           await forgetEverything();
+          await dataCall('sign-out', (d) => d.detach({ removeLocal }));
           set({ status: 'signed-out', user: null, justSignedIn: false });
         } finally {
           signingOut = false;
         }
       },
 
-      async deleteAccount() {
+      async deleteAccount({ removeLocal = false } = {}) {
         const { status } = get();
         if (status !== 'signed-in') return 'expired';
         try {
@@ -193,6 +244,7 @@ export function createAccount(deps: AccountDeps) {
             // must sign in again to delete: claiming success here would tell them their data is gone when it is not.
             if (deleteMayHaveRun) {
               await forgetEverything();
+              await dataCall('delete', (d) => d.deleted({ removeLocal }));
               set({ status: 'signed-out', user: null });
               return 'ok';
             }
@@ -211,6 +263,7 @@ export function createAccount(deps: AccountDeps) {
         }
         deleteMayHaveRun = false;
         await forgetEverything();
+        await dataCall('delete', (d) => d.deleted({ removeLocal }));
         set({ status: 'signed-out', user: null, justSignedIn: false });
         return 'ok';
       },
@@ -261,10 +314,12 @@ export function createAccount(deps: AccountDeps) {
     const { user } = useAccountStore.getState();
     if (reason === 'deleted') {
       void deps.storage.clearProfile().catch(() => undefined);
+      void dataCall('deleted elsewhere', (d) => d.deleted({ removeLocal: false }));
       useAccountStore.setState({ status: 'signed-out', user: null, deletedElsewhere: true });
       return;
     }
     // The tokens are already gone. The account card now asks the learner to sign in again; learning goes on.
+    void dataCall('expired', (d) => d.expired());
     useAccountStore.setState({ status: 'expired' });
     if (user) void deps.storage.saveProfile({ user: publicPart(user), email: user.email, expired: true }).catch(() => undefined);
   }

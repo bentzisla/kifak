@@ -18,6 +18,7 @@ import { destinationAfterSignIn, destinationOnLeave, parseAccountEntry, type Acc
 import { PersonAvatar } from './PersonAvatar';
 import { accountConfig, authStorage, privacyPolicyUrl, useAccountStore } from './runtime';
 import { SignOutModal } from './SignOutModal';
+import { SyncCard } from './SyncCard';
 import { useOnline } from './useOnline';
 
 type SignInError = 'network' | 'server' | 'google';
@@ -304,12 +305,18 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
 
   const name = prefsName?.trim() || user?.displayName?.trim() || learnerWord(gender);
 
+  const unsynced = useAppStore((s) => s.unsyncedCount > 0);
+  // The warning of "remove from this device" is only true when something has not reached the account yet.
+  useEffect(() => {
+    if (confirming) void useAppStore.getState().refreshUnsynced();
+  }, [confirming]);
+
   const confirmSignOut = async (removeLocal: boolean) => {
     setBusy(true);
     try {
-      await useAccountStore.getState().signOut();
-      // Until per-account databases exist (A-10), "remove from this device" is a reset of this device's progress.
-      if (removeLocal) await useAppStore.getState().resetProgress();
+      // The progress stays on this device and the learner carries on as a guest; with `removeLocal` what has not been
+      // sent yet is sent first, then this device's progress is removed (the account keeps it).
+      await useAccountStore.getState().signOut({ removeLocal });
     } finally {
       if (mounted.current) {
         setBusy(false);
@@ -347,12 +354,7 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
           </View>
         </Card>
 
-        <Card variant="flat" style={{ gap: theme.space.s2 }}>
-          <AppText variant="heH3">{copy.sync.title}</AppText>
-          <AppText variant="heSmall" color="textSecondary" testID="account-sync-status">
-            {copy.sync.never}
-          </AppText>
-        </Card>
+        <SyncCard />
 
         <Button testID="account-signout" title={copy.signOut.cta} variant="secondary" fullWidth onPress={() => setConfirming(true)} />
 
@@ -370,7 +372,7 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
         </Pressable>
       </View>
 
-      <SignOutModal visible={confirming} busy={busy} onCancel={() => setConfirming(false)} onConfirm={(removeLocal) => void confirmSignOut(removeLocal)} />
+      <SignOutModal visible={confirming} busy={busy} unsynced={unsynced} onCancel={() => setConfirming(false)} onConfirm={(removeLocal) => void confirmSignOut(removeLocal)} />
     </Screen>
   );
 }
