@@ -17,7 +17,7 @@ export function ResetProgress() {
   const [busy, setBusy] = useState(false);
 
   const close = () => setStep(0);
-  const go = (path: '/account?from=profile' | '/account/delete') => {
+  const go = (path: '/account?from=profile' | '/account/remove') => {
     close();
     router.push(path);
   };
@@ -51,7 +51,7 @@ export function ResetProgress() {
                   כדי להסיר אותה מהמכשיר הזה, התנתקו והסירו אותה משם. כדי למחוק גם את הגיבוי, מחקו את החשבון.
                 </AppText>
                 <Button testID="reset-sign-out" title="התנתקות והסרה מהמכשיר" onPress={() => go('/account?from=profile')} />
-                <Button testID="reset-delete-account" title="מחיקת החשבון" variant="secondary" onPress={() => go('/account/delete')} />
+                <Button testID="reset-delete-account" title="מחיקת החשבון" variant="secondary" onPress={() => go('/account/remove')} />
                 <Button title="ביטול" variant="ghost" onPress={close} />
               </>
             ) : step === 1 ? (
