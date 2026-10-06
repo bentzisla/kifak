@@ -7,6 +7,7 @@ import { Divider } from '@/features/profile/parts';
 import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
 import { copy } from './copy';
+import { hasPersonName, personInitialSource, personName } from './display';
 
 /**
  * Incoming follow requests (docs/screens/friends.md §3.1; only a private account has them). Approve and decline act
@@ -33,12 +34,12 @@ export function RequestsCard({
         <View key={row.id} style={{ gap: theme.space.s4 }} testID={`request-${row.id}`}>
           {i > 0 ? <Divider /> : null}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4 }}>
-            <PersonAvatar name={row.displayName} userId={row.id} size="sm" />
+            <PersonAvatar name={personInitialSource(row)} userId={row.id} size="sm" />
             <View style={{ flex: 1 }}>
               <AppText variant="heBodyStrong" numberOfLines={1}>
-                {row.displayName}
+                {personName(row)}
               </AppText>
-              {row.handle ? (
+              {row.handle && hasPersonName(row) ? (
                 <AppText variant="heCaption" color="textTertiary">
                   {ltr(`@${row.handle}`)}
                 </AppText>
@@ -53,7 +54,7 @@ export function RequestsCard({
                 size="sm"
                 fullWidth
                 disabled={disabled}
-                accessibilityLabel={copy.requests.approveA11y(row.displayName)}
+                accessibilityLabel={copy.requests.approveA11y(personName(row))}
                 onPress={() => onApprove(row)}
               />
             </View>
@@ -65,7 +66,7 @@ export function RequestsCard({
                 size="sm"
                 fullWidth
                 disabled={disabled}
-                accessibilityLabel={copy.requests.declineA11y(row.displayName)}
+                accessibilityLabel={copy.requests.declineA11y(personName(row))}
                 onPress={() => onDecline(row)}
               />
             </View>

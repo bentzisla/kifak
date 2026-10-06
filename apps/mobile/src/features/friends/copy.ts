@@ -23,6 +23,7 @@ export const copy = {
   actionError: 'הפעולה לא הצליחה. נסו שוב.', // friends.action.error
   tooMany: 'ביקשתם הרבה פעולות בזמן קצר. נסו שוב בעוד רגע.', // friend.error.tooMany
   followingLimit: 'הגעתם למספר המקסימלי של חברים שאפשר לעקוב אחריהם.',
+  nameInvalid: 'בשם צריך להיות לפחות אות או ספרה אחת. נסו שם אחר.', // PATCH /v1/me: 400 invalid_name
   expired: 'ההתחברות פגה. התחברו שוב כדי לראות חברים.', // friends.expired
   unavailable: 'חברים עדיין לא זמינים בגרסה הזאת. הלמידה עצמה לא דורשת חשבון.',
   signedOut: {
@@ -137,8 +138,11 @@ export const copy = {
     title: 'הוספת חבר', // addFriend.title
     searchTitle: 'חיפוש לפי שם משתמש', // addFriend.search.title
     placeholder: 'שם משתמש', // addFriend.search.placeholder
-    hint: 'הקלידו לפחות 3 תווים.', // addFriend.search.hint
+    // The server finds the exact handle from 3 characters and lists handles that start with the text only from 5 (F8).
+    hint: 'הקלידו את שם המשתמש של החבר, לפחות 3 תווים.', // addFriend.search.hint
+    hintExact: 'עם 3 או 4 תווים נמצא רק שם משתמש זהה בדיוק. מ-5 תווים נציג גם שמות שמתחילים כך.', // addFriend.search.hint.exact
     empty: 'לא מצאנו אף אחד עם שם משתמש כזה. בדקו את האיות, או שלחו קישור הזמנה.', // addFriend.search.empty
+    emptyExact: 'לא מצאנו שם משתמש זהה בדיוק. עם 3 או 4 תווים נמצא רק שם מלא, אז הקלידו את כולו, או שלחו קישור הזמנה.', // addFriend.search.empty.exact
     offline: 'חיפוש דורש חיבור לאינטרנט.', // addFriend.search.offline
     error: 'החיפוש לא הצליח. נסו שוב.', // addFriend.search.error
     slow: 'בדקו שוב בעוד רגע.', // addFriend.search.slow
@@ -158,6 +162,16 @@ export const copy = {
     inviteMessage: (url: string) => `בואו ללמוד ערבית מדוברת יחד! ${url}`, // addFriend.invite.message
     inviteOffline: 'יצירת הקישור הראשונה דורשת חיבור לאינטרנט.', // addFriend.invite.offline
     inviteError: 'לא הצלחנו ליצור קישור. נסו שוב.', // addFriend.invite.error
+    // Rotating the link (F10): the old one stops working, people who already follow stay.
+    inviteRotate: 'קישור חדש', // addFriend.invite.rotate
+    inviteRotateTitle: 'ליצור קישור הזמנה חדש?', // addFriend.invite.rotate.title
+    inviteRotateBody: 'הקישור הקודם יפסיק לעבוד. מי שכבר עוקב נשאר.', // addFriend.invite.rotate.body
+    inviteRotateConfirm: 'יצירת קישור חדש', // addFriend.invite.rotate.confirm
+    inviteRotateCancel: 'ביטול', // addFriend.invite.rotate.cancel
+    inviteRotateOffline: 'יצירת קישור חדש דורשת חיבור לאינטרנט.', // addFriend.invite.rotate.offline
+    inviteRotated: 'נוצר קישור חדש. הקישור הקודם הפסיק לעבוד.', // addFriend.invite.rotated
+    inviteRotateError: 'לא הצלחנו ליצור קישור חדש. הקישור הקודם נשאר כמו שהיה. נסו שוב.', // addFriend.invite.rotate.error
+    inviteRotateErrorDropped: 'הקישור הקודם הפסיק לעבוד, אבל לא הצלחנו ליצור קישור חדש. הקישו על שיתוף כדי ליצור אותו.', // addFriend.invite.rotate.error.dropped
     handleCardTitle: 'בחרו שם משתמש', // addFriend.handle.card.title
     handleCardBody: 'כדי שחברים ימצאו אתכם, ולפני שאפשר לעקוב אחרי מישהו.', // addFriend.handle.card.body
     handleCardCta: 'בחירה', // addFriend.handle.card.cta
@@ -264,6 +278,8 @@ export function actionErrorText(reason: FailureKind): string | null {
       return copy.offlineActions;
     case 'following_limit':
       return copy.followingLimit;
+    case 'name_invalid':
+      return copy.nameInvalid;
     case 'expired':
       return copy.expired;
     default:

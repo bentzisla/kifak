@@ -8,6 +8,37 @@
 import { addLocalDays, dayDiff, levelEstimate, weekdaySun0, type Level, type LevelSection } from '@app/core';
 import type { FriendRow } from '@app/sync-protocol';
 
+import { ltr } from '../account/format';
+
+// ---- Names --------------------------------------------------------------------------------------------------------
+
+/** What a person with no name and no handle is called. */
+export const NO_NAME = 'ללא שם';
+
+/** The name as the person wrote it, without surrounding blanks, or '' when nothing visible is left (only spaces and invisible format characters). */
+const visibleName = (displayName: string): string => (/[^\s\p{Cf}]/u.test(displayName) ? displayName.trim() : '');
+
+/**
+ * What a person is called on screen. A new account may have no display name at all (`displayName: ''`), so every place
+ * that shows a person goes through here: the name, else their @handle (as a left-to-right isolate, so it keeps its order
+ * inside Hebrew text), else "ללא שם". The handle is public to anyone who could see the person (the invite and search
+ * rows already show it), so falling back to it adds nothing.
+ */
+export function personName(p: { displayName: string; handle?: string | null }): string {
+  const name = visibleName(p.displayName);
+  if (name) return name;
+  const handle = p.handle?.trim();
+  return handle ? ltr(`@${handle}`) : NO_NAME;
+}
+
+/** The person has a name of their own, so `personName` is it and the @handle can be shown beside it (when there is none the handle IS the name, shown once). */
+export const hasPersonName = (p: { displayName: string }): boolean => visibleName(p.displayName) !== '';
+
+/** The text an avatar takes its initial from: the name, else the handle (without the @), else nothing (the avatar then shows "?"). */
+export function personInitialSource(p: { displayName: string; handle?: string | null }): string {
+  return visibleName(p.displayName) || p.handle?.trim() || '';
+}
+
 // ---- The week -----------------------------------------------------------------------------------------------------
 
 /** Hebrew weekday letters, Sunday first (the civil week of ProgressHistory). */

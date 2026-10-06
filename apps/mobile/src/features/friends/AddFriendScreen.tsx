@@ -11,20 +11,21 @@ import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
 import { useOnline } from '../account/useOnline';
 import { actionErrorText, copy } from './copy';
+import { hasPersonName, personInitialSource, personName } from './display';
 import { announce, hapticLight, hapticSuccess } from './feedback';
 import { FriendsIcon } from './FriendsIcon';
 import { HandleSheet } from './HandleSheet';
 import { useFriendsAccess, useFriendsSession, useHandleGate } from './hooks';
-import { SkeletonBlock } from './parts';
+import { ConfirmBody, Overlay, SkeletonBlock } from './parts';
 import { useFriendsStore } from './runtime';
+import { searchKindOf, searchQueryOf, SEARCH_EXACT_FROM } from './search';
 import { needsCopyButton, useInviteShare } from './share';
 import { SignInPrompt } from './SignInPrompt';
 import { showToast, ToastHost } from './toast';
 
 const DEBOUNCE_MS = 400;
 const RETRY_AFTER_RATE_LIMIT_MS = 5_000;
-const MIN_QUERY = 3;
-/** The server answers up to 20; the screen shows the first 8 (docs/screens/add-friend.md §4). */
+/** The server answers up to 10; the screen shows the first 8 (docs/screens/add-friend.md §4). */
 const MAX_RESULTS = 8;
 
 type Relation = 'none' | 'following' | 'requested' | 'follows_you';
@@ -104,7 +105,9 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
 
   // ---- search ----------------------------------------------------------------------------------------------------
   const [text, setText] = useState('');
-  const query = text.trim().replace(/^@+/, '');
+  const query = searchQueryOf(text);
+  // 3 or 4 characters find only the exact handle, 5 or more also the handles that start with the text (server F8).
+  const searchKind = searchKindOf(query);
   const [search, setSearch] = useState<Search>({ kind: 'idle' });
   const [retryTick, setRetryTick] = useState(0);
   const seq = useRef(0);
@@ -113,7 +116,7 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
 
   useEffect(() => {
     seq.current += 1; // anything still on the wire is stale now
-    if (query.length < MIN_QUERY || !online) {
+    if (query.length < SEARCH_EXACT_FROM || !online) {
       setSearch({ kind: 'idle' });
       return;
     }
@@ -150,6 +153,23 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
     setRelations((r) => ({ ...r, [row.id]: res.value }));
     if (res.value === 'following') hapticSuccess();
     else hapticLight();
+  };
+
+  // A new invite link (F10): confirmed first, because the old link stops working for everyone who has it.
+  const [rotateOpen, setRotateOpen] = useState(false);
+  const [rotating, setRotating] = useState(false);
+  const rotate = async () => {
+    setRotating(true);
+    const res = await useFriendsStore.getState().rotateInvite();
+    setRotating(false);
+    setRotateOpen(false);
+    if (res.ok) {
+      hapticSuccess();
+      showToast(copy.add.inviteRotated, 'success');
+      return;
+    }
+    // The old link is gone as soon as the server dropped it (the store then holds none): say which of the two happened.
+    showToast(useFriendsStore.getState().invite === null ? copy.add.inviteRotateErrorDropped : copy.add.inviteRotateError, 'error');
   };
 
   const privacyLine = me ? (me.visibility === 'private' ? copy.add.privacyPrivate : me.searchable ? copy.add.privacyOpen : copy.add.privacyHidden) : null;
@@ -222,7 +242,7 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
               ) : null}
             </View>
 
-            {query.length < MIN_QUERY ? (
+            {searchKind === 'short' ? (
               <AppText variant="heCaption" color="textSecondary" testID="add-search-hint">
                 {copy.add.hint}
               </AppText>
@@ -244,30 +264,38 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
             ) : search.kind === 'results' ? (
               search.rows.length === 0 ? (
                 <AppText variant="heSmall" color="textSecondary" testID="add-search-empty" accessibilityLiveRegion="polite">
-                  {copy.add.empty}
+                  {searchKind === 'exact' ? copy.add.emptyExact : copy.add.empty}
                 </AppText>
               ) : (
                 <View style={{ gap: theme.space.s3 }} testID="add-search-results">
+                  {searchKind === 'exact' ? (
+                    <AppText variant="heCaption" color="textSecondary" testID="add-search-hint-exact">
+                      {copy.add.hintExact}
+                    </AppText>
+                  ) : null}
                   {search.rows.map((row) => {
                     const relation = relationOf(row);
                     const done = relation === 'following' || relation === 'requested';
+                    const name = personName(row);
                     return (
                       <Card key={row.id} variant="flat" style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: theme.space.s4 }} testID={`result-${row.id}`}>
                         <Pressable
                           accessibilityRole="button"
-                          accessibilityLabel={copy.add.openA11y(row.displayName, row.handle)}
+                          accessibilityLabel={copy.add.openA11y(name, row.handle)}
                           onPress={() => router.push(`/friend/${row.id}`)}
                           style={{ flex: 1, minWidth: 160, flexDirection: 'row', alignItems: 'center', gap: theme.space.s4 }}
                           testID={`result-open-${row.id}`}
                         >
-                          <PersonAvatar name={row.displayName} userId={row.id} size="sm" />
+                          <PersonAvatar name={personInitialSource(row)} userId={row.id} size="sm" />
                           <View style={{ flex: 1 }}>
                             <AppText variant="heBodyStrong" numberOfLines={1}>
-                              {row.displayName}
+                              {name}
                             </AppText>
-                            <AppText variant="heCaption" color="textTertiary">
-                              {ltr(`@${row.handle}`)}
-                            </AppText>
+                            {hasPersonName(row) ? (
+                              <AppText variant="heCaption" color="textTertiary">
+                                {ltr(`@${row.handle}`)}
+                              </AppText>
+                            ) : null}
                           </View>
                         </Pressable>
                         <Button
@@ -277,7 +305,7 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
                           size="sm"
                           disabled={done || actionsDisabled}
                           loading={following === row.id}
-                          accessibilityLabel={done ? undefined : copy.add.followA11y(row.displayName)}
+                          accessibilityLabel={done ? undefined : copy.add.followA11y(name)}
                           onPress={() => void follow(row)}
                         />
                       </Card>
@@ -313,6 +341,16 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
                 {copy.add.inviteOffline}
               </AppText>
             ) : null}
+            {invite ? (
+              <>
+                <Button testID="add-invite-rotate" title={copy.add.inviteRotate} variant="ghost" fullWidth disabled={actionsDisabled || sharing} onPress={() => setRotateOpen(true)} />
+                {actionsDisabled ? (
+                  <AppText variant="heSmall" color="textSecondary" testID="add-invite-rotate-offline">
+                    {copy.add.inviteRotateOffline}
+                  </AppText>
+                ) : null}
+              </>
+            ) : null}
           </Card>
 
           <Pressable testID="add-privacy" accessibilityRole="button" onPress={() => router.push('/friends/settings')} accessibilityLabel={`${copy.add.privacyTitle}. ${privacyLine ?? ''}`}>
@@ -330,6 +368,18 @@ function AddFriend({ userId, onBack }: { userId: string; onBack: () => void }) {
           </Pressable>
         </View>
       </Screen>
+      <Overlay visible={rotateOpen} placement="center" onClose={() => setRotateOpen(false)} dismissable={!rotating} testID="add-rotate-overlay">
+        <ConfirmBody
+          testID="add-rotate"
+          title={copy.add.inviteRotateTitle}
+          body={copy.add.inviteRotateBody}
+          confirmLabel={copy.add.inviteRotateConfirm}
+          cancelLabel={copy.add.inviteRotateCancel}
+          busy={rotating}
+          onConfirm={() => void rotate()}
+          onCancel={() => setRotateOpen(false)}
+        />
+      </Overlay>
       <HandleSheet {...handleGate.sheetProps} initial={me?.handle ?? ''} />
       <ToastHost />
     </View>

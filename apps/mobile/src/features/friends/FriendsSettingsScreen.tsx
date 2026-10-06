@@ -9,6 +9,7 @@ import { BackRow } from '../account/AccountParts';
 import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
 import { copy } from './copy';
+import { hasPersonName, personInitialSource, personName } from './display';
 import { HandleSheet } from './HandleSheet';
 import { useFriendsAccess, useFriendsSession, useHandleGate } from './hooks';
 import { StatePanel } from './parts';
@@ -169,12 +170,12 @@ function Settings({ userId, onBack }: { userId: string; onBack: () => void }) {
                 <View key={person.id} style={{ gap: theme.space.s4 }} testID={`blocked-${person.id}`}>
                   {i > 0 ? <Divider /> : null}
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4 }}>
-                    <PersonAvatar name={person.displayName} userId={person.id} size="sm" />
+                    <PersonAvatar name={personInitialSource(person)} userId={person.id} size="sm" />
                     <View style={{ flex: 1 }}>
                       <AppText variant="heBodyStrong" numberOfLines={1}>
-                        {person.displayName}
+                        {personName(person)}
                       </AppText>
-                      {person.handle ? (
+                      {person.handle && hasPersonName(person) ? (
                         <AppText variant="heCaption" color="textTertiary">
                           {ltr(`@${person.handle}`)}
                         </AppText>
@@ -187,7 +188,7 @@ function Settings({ userId, onBack }: { userId: string; onBack: () => void }) {
                       variant="secondary"
                       disabled={actionsDisabled}
                       loading={unblocking === person.id}
-                      accessibilityLabel={copy.settings.unblockA11y(person.displayName)}
+                      accessibilityLabel={copy.settings.unblockA11y(personName(person))}
                       onPress={() => void unblock(person.id)}
                     />
                   </View>

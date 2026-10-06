@@ -54,8 +54,10 @@ export function createFriendsApi(request: RequestFn) {
     block: (userId: string) => request('POST', `/v1/blocks/${id(userId)}`),
     unblock: (userId: string) => request('DELETE', `/v1/blocks/${id(userId)}`),
 
-    /** POST /v1/invites: the caller's permanent code and link (created on the first call). */
+    /** POST /v1/invites: the caller's code and link (created on the first call, the same until it is dropped). */
     createInvite: () => request('POST', '/v1/invites', { schema: CreateInviteResponse }),
+    /** DELETE /v1/invites (204 always): drops the code, so the old link stops working; follows made through it stay. The next POST mints a new one. */
+    deleteInvite: () => request('DELETE', '/v1/invites'),
     /** GET /v1/invites/:code: who the code belongs to. 404 for an unknown, malformed or blocked code. */
     invite: (code: string) => request('GET', `/v1/invites/${id(code)}`, { schema: InviteInfoResponse }),
     /** POST /v1/invites/:code/accept: follows the inviter. */

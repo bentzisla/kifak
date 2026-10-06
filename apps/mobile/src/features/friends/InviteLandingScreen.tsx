@@ -3,11 +3,15 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
+import { useAppStore } from '@/data';
 import { AppText, Button, Screen, useTheme } from '@/ui';
 
 import { BackRow } from '../account/AccountParts';
+import { shouldRememberInvite } from '../account/pendingInvite';
 import { PersonAvatar } from '../account/PersonAvatar';
+import { pendingInvite } from '../account/runtime';
 import { actionErrorText, copy } from './copy';
+import { personInitialSource, personName } from './display';
 import { hapticSuccess } from './feedback';
 import { HandleSheet } from './HandleSheet';
 import { useFriendsAccess, useFriendsSession, useHandleGate } from './hooks';
@@ -31,6 +35,22 @@ export function InviteLandingScreen() {
   const raw = first(params['code']).trim();
   const code = raw.toUpperCase();
   const { mode, userId } = useFriendsAccess();
+  const onboarded = useAppStore((s) => s.prefs.onboarded);
+
+  // A link opened before the learner could use it (not onboarded, or signed out) is remembered on this device, and opened
+  // once after they are signed in (docs/screens/add-friend.md §2). Once it is on screen for a signed-in, onboarded learner
+  // this IS that opening, so it is forgotten. A build without accounts has nothing to remember it for.
+  const validCode = InviteCode.safeParse(code).success;
+  useEffect(() => {
+    if (mode === 'loading' || mode === 'unavailable' || !validCode) return;
+    if (shouldRememberInvite({ onboarded, signedIn: mode === 'signed-in' })) void pendingInvite.remember(code);
+    else void pendingInvite.clearIf(code);
+  }, [mode, onboarded, validCode, code]);
+  /** "Not now": the learner does not want this link, so it is not brought back later. */
+  const notNow = useCallback(() => {
+    void pendingInvite.clearIf(code);
+    router.replace('/learn');
+  }, [code, router]);
 
   const leave = useCallback(() => {
     if (router.canGoBack()) router.back();
@@ -57,15 +77,15 @@ export function InviteLandingScreen() {
             title={copy.landing.titleAnonymous}
             body={copy.landing.signedOutBody}
           />
-          <Button testID="landing-not-now" title={copy.landing.notNow} variant="ghost" size="lg" fullWidth onPress={() => router.replace('/learn')} />
+          <Button testID="landing-not-now" title={copy.landing.notNow} variant="ghost" size="lg" fullWidth onPress={notNow} />
         </View>
       </Screen>
     );
   }
-  return <Landing userId={userId} code={code} onLeave={leave} />;
+  return <Landing userId={userId} code={code} onLeave={leave} onNotNow={notNow} />;
 }
 
-function Landing({ userId, code, onLeave }: { userId: string; code: string; onLeave: () => void }) {
+function Landing({ userId, code, onLeave, onNotNow }: { userId: string; code: string; onLeave: () => void; onNotNow: () => void }) {
   const { theme } = useTheme();
   const router = useRouter();
   const { actionsDisabled } = useFriendsSession(userId);
@@ -103,6 +123,7 @@ function Landing({ userId, code, onLeave }: { userId: string; code: string; onLe
       return;
     }
     hapticSuccess();
+    void pendingInvite.clearIf(code); // used: a learner who was not onboarded yet had it remembered too
     showToast(res.value.relation === 'following' ? copy.landing.success(name) : copy.landing.successPrivate(name), 'success');
     router.replace('/(tabs)/friends');
   };
@@ -130,8 +151,8 @@ function Landing({ userId, code, onLeave }: { userId: string; code: string; onLe
     );
   } else {
     const { inviter, relation } = lookup.info;
-    const name = inviter.displayName;
-    const avatar = <PersonAvatar name={name} userId={inviter.id} size="xl" />;
+    const name = personName(inviter);
+    const avatar = <PersonAvatar name={personInitialSource(inviter)} userId={inviter.id} size="xl" />;
     if (relation === 'self') {
       body = (
         <View style={{ alignItems: 'center', gap: theme.space.s5 }} testID="landing-self">
@@ -164,7 +185,7 @@ function Landing({ userId, code, onLeave }: { userId: string; code: string; onLe
           </AppText>
           <View style={{ alignSelf: 'stretch', gap: theme.space.s3 }}>
             <Button testID="landing-follow" title={copy.landing.follow(name)} size="lg" fullWidth loading={busy} disabled={actionsDisabled} onPress={() => void follow(name)} />
-            <Button testID="landing-not-now" title={copy.landing.notNow} variant="ghost" size="lg" fullWidth disabled={busy} onPress={() => router.replace('/learn')} />
+            <Button testID="landing-not-now" title={copy.landing.notNow} variant="ghost" size="lg" fullWidth disabled={busy} onPress={onNotNow} />
             {actionsDisabled ? (
               <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
                 {copy.landing.offline}

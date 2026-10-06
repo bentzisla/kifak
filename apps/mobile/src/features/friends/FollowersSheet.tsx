@@ -7,6 +7,7 @@ import { AppText, Button, Card, useTheme } from '@/ui';
 import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
 import { copy } from './copy';
+import { hasPersonName, personInitialSource, personName } from './display';
 import { FriendsIcon } from './FriendsIcon';
 import { IconButton, Overlay } from './parts';
 import { useFriendsStore } from './runtime';
@@ -65,15 +66,16 @@ export function FollowersSheet({ visible, onClose, disabled }: { visible: boolea
       ) : (
         followers.map((person) => {
           const mode = open?.id === person.id ? open.mode : 'closed';
+          const name = personName(person);
           return (
             <View key={person.id} style={{ gap: theme.space.s3 }} testID={`follower-${person.id}`}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, minHeight: 56 }}>
-                <PersonAvatar name={person.displayName} userId={person.id} size="sm" />
+                <PersonAvatar name={personInitialSource(person)} userId={person.id} size="sm" />
                 <View style={{ flex: 1 }}>
                   <AppText variant="heBodyStrong" numberOfLines={1}>
-                    {person.displayName}
+                    {name}
                   </AppText>
-                  {person.handle ? (
+                  {person.handle && hasPersonName(person) ? (
                     <AppText variant="heCaption" color="textTertiary">
                       {ltr(`@${person.handle}`)}
                     </AppText>
@@ -81,7 +83,7 @@ export function FollowersSheet({ visible, onClose, disabled }: { visible: boolea
                 </View>
                 <IconButton
                   testID={`follower-more-${person.id}`}
-                  label={copy.followers.more(person.displayName)}
+                  label={copy.followers.more(name)}
                   disabled={disabled || busy}
                   onPress={() => setOpen(mode === 'closed' ? { id: person.id, mode: 'actions' } : null)}
                 >
@@ -100,9 +102,9 @@ export function FollowersSheet({ visible, onClose, disabled }: { visible: boolea
               ) : null}
               {mode === 'remove' || mode === 'block' ? (
                 <Card variant="soft" style={{ gap: theme.space.s3 }} accessibilityLiveRegion="polite">
-                  <AppText variant="heBodyStrong">{mode === 'remove' ? copy.followers.removeTitle(person.displayName) : copy.profile.blockTitle(person.displayName)}</AppText>
+                  <AppText variant="heBodyStrong">{mode === 'remove' ? copy.followers.removeTitle(name) : copy.profile.blockTitle(name)}</AppText>
                   <AppText variant="heSmall" color="textSecondary">
-                    {mode === 'remove' ? copy.followers.removeBody(person.displayName) : copy.profile.blockBody(person.displayName)}
+                    {mode === 'remove' ? copy.followers.removeBody(name) : copy.profile.blockBody(name)}
                   </AppText>
                   <View style={{ flexDirection: 'row', gap: theme.space.s4 }}>
                     <View style={{ flex: 1 }}>

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { course, getUnit } from '@/data/content';
 
+import { initialsOf } from '../account/avatar';
 import { agoHe } from './ago';
 import {
   activeDayCount,
@@ -12,6 +13,9 @@ import {
   friendWeek,
   groupDigits,
   lastActiveKind,
+  NO_NAME,
+  personInitialSource,
+  personName,
   plannedSectionsOf,
   sortFriends,
   unitIdOfStep,
@@ -19,7 +23,7 @@ import {
   viewerSunday,
   type CourseIndex,
 } from './display';
-import { friendRow, SUNDAY, TODAY } from './testing/harness';
+import { friendRow, requestRow, SUNDAY, TODAY, uid } from './testing/harness';
 
 const states = (w: ReturnType<typeof friendWeek>) => w.days.map((d) => d.state[0]).join('');
 const todayIndex = (w: ReturnType<typeof friendWeek>) => w.days.findIndex((d) => d.today);
@@ -216,6 +220,47 @@ describe('agoHe', () => {
   });
   it('reads a clock that runs behind as now', () => {
     expect(agoHe(t + 10 * 60_000, t)).toBe('עכשיו');
+  });
+});
+
+describe('personName: a new account may have no display name', () => {
+  it('shows the name when there is one, trimmed', () => {
+    expect(personName({ displayName: 'דנה כהן', handle: 'dana_k' })).toBe('דנה כהן');
+    expect(personName({ displayName: '  Dana  ', handle: null })).toBe('Dana');
+    expect(personInitialSource({ displayName: 'דנה כהן', handle: 'dana_k' })).toBe('דנה כהן');
+  });
+
+  it('falls back to @handle (as a left-to-right isolate) for an empty name, then to "ללא שם"', () => {
+    expect(personName({ displayName: '', handle: 'dana_k' })).toBe('⁦@dana_k⁩');
+    expect(personName({ displayName: '', handle: null })).toBe('ללא שם');
+    expect(personName({ displayName: '', handle: '' })).toBe(NO_NAME);
+    expect(personName({ displayName: '', handle: '   ' })).toBe(NO_NAME);
+    expect(personName({ displayName: '' })).toBe(NO_NAME);
+    expect(NO_NAME).toBe('ללא שם');
+  });
+
+  it('treats a name with nothing visible in it as empty (blanks, zero-width and direction marks)', () => {
+    for (const blank of [' ', '   ', '\t\n', '​', '‏‎', '‮', ' ⁦⁩ ', '﻿']) {
+      expect(personName({ displayName: blank, handle: 'ron' }), JSON.stringify(blank)).toBe('⁦@ron⁩');
+      expect(personName({ displayName: blank, handle: null }), JSON.stringify(blank)).toBe(NO_NAME);
+    }
+    // A name that merely contains such characters stays a name.
+    expect(personName({ displayName: '‏רון', handle: 'ron' })).toBe('‏רון');
+  });
+
+  it('gives the avatar the name, else the handle without the @, else nothing', () => {
+    expect(personInitialSource({ displayName: '', handle: 'dana_k' })).toBe('dana_k');
+    expect(personInitialSource({ displayName: ' ​ ', handle: 'dana_k' })).toBe('dana_k');
+    expect(personInitialSource({ displayName: '', handle: null })).toBe('');
+    expect(initialsOf(personInitialSource({ displayName: '', handle: 'dana_k' }))).toBe('D');
+    expect(initialsOf(personInitialSource({ displayName: '', handle: null }))).toBe('?');
+  });
+
+  it('is what every person row is named by: the same answer for a friend, a request, a follower and a blocked person', () => {
+    const noName = { displayName: '', handle: 'yael' };
+    for (const row of [friendRow(1, noName), requestRow(2, noName), { id: uid(3), displayName: '', handle: 'yael', avatarUrl: null }]) {
+      expect(personName(row)).toBe('⁦@yael⁩');
+    }
   });
 });
 

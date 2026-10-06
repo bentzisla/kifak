@@ -105,6 +105,13 @@ export type FriendsState = {
   acceptInviteFlow(code: string, askHandle: () => Promise<boolean>): Promise<Res<{ userId: string; relation: FollowRelation }>>;
   /** The caller's invite link: the saved one (so sharing works offline), else created once. */
   createInvite(): Promise<Res<InviteInfo>>;
+  /**
+   * A new invite link (security review F10): DELETE /v1/invites drops the code (the old link stops working, people who
+   * already follow stay), then POST /v1/invites mints another. The saved link is forgotten as soon as the server dropped
+   * the old one, so a failure of the second call never leaves a dead link to be shared: `invite` is then null and the
+   * next share creates one. Needs the network.
+   */
+  rotateInvite(): Promise<Res<InviteInfo>>;
 
   loadMe(): Promise<Res<MeInfo>>;
   saveHandle(raw: string): Promise<Res<string>>;
@@ -496,6 +503,15 @@ export function createFriendsStore(deps: FriendsDeps) {
           persist();
         });
         return res.ok ? ok({ code: res.value.code, url: res.value.url }) : res;
+      },
+
+      async rotateInvite() {
+        const dropped = await guarded(() => deps.api.deleteInvite(), () => {
+          set({ invite: null });
+          persist();
+        });
+        if (!dropped.ok) return dropped;
+        return get().createInvite();
       },
 
       async loadMe() {

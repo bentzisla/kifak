@@ -5,11 +5,12 @@ import { AccessibilityInfo, Linking, Platform, Pressable, View } from 'react-nat
 
 import { useAppStore } from '@/data';
 import { AppText, Button, Card, Icon, Screen, Star8, useTheme } from '@/ui';
+import { personInitialSource, personName } from '@/features/friends/display';
 import { FriendsSettingsLink } from '@/features/friends/FriendsSettingsLink';
 
 import { AccountIcon } from './AccountIcon';
 import { Benefits, BackRow, InfoCard } from './AccountParts';
-import { copy, g, learnerWord } from './copy';
+import { copy, g } from './copy';
 import { ltr } from './format';
 import { requestGoogleIdToken } from './google';
 import { GoogleSignInButton } from './GoogleSignInButton';
@@ -17,7 +18,7 @@ import type { GoogleIdTokenResult } from './googleTypes';
 import { rememberAfterSignIn, takeAfterSignIn } from './handoff';
 import { destinationAfterSignIn, destinationOnLeave, parseAccountEntry, type AccountEntry } from './navigation';
 import { PersonAvatar } from './PersonAvatar';
-import { accountConfig, authStorage, privacyPolicyUrl, useAccountStore } from './runtime';
+import { accountConfig, authStorage, pendingInvite, privacyPolicyUrl, useAccountStore } from './runtime';
 import { SignOutModal } from './SignOutModal';
 import { SyncCard } from './SyncCard';
 import { useOnline } from './useOnline';
@@ -57,6 +58,7 @@ export function AccountScreen() {
     [rawFrom, rawReturnTo, rawSection],
   );
   const gender = useAppStore((s) => s.prefs.addressGender);
+  const onboarded = useAppStore((s) => s.prefs.onboarded);
   const status = useAccountStore((s) => s.status);
   const initialized = useAccountStore((s) => s.initialized);
   const justSignedIn = useAccountStore((s) => s.justSignedIn);
@@ -64,6 +66,20 @@ export function AccountScreen() {
 
   const [error, setError] = useState<SignInError | null>(first(params['signInError']) === '1' ? 'google' : null);
   const [signedInNote, setSignedInNote] = useState(false);
+
+  /**
+   * Just signed in: where to? An invite link the learner opened earlier (before onboarding, or signed out) is opened now,
+   * once, when the sign-in has no place of its own to go to and the onboarding is done; until then it stays remembered
+   * (`pendingInvite.ts`, docs/screens/add-friend.md §2).
+   */
+  const goAfterSignIn = useCallback(
+    async (target: AccountEntry) => {
+      const pending = target.returnTo || !onboarded ? null : await pendingInvite.take();
+      const dest = destinationAfterSignIn(target, pending);
+      if (dest) router.replace(dest as Href);
+    },
+    [onboarded, router],
+  );
 
   const leave = useCallback(() => {
     const dest = destinationOnLeave(entry);
@@ -95,9 +111,8 @@ export function AccountScreen() {
     } catch {
       /* not a browser */
     }
-    const dest = destinationAfterSignIn(remembered ?? entry);
-    if (dest) router.replace(dest as Href);
-  }, [justSignedIn, entry, gender, router]);
+    void goAfterSignIn(remembered ?? entry);
+  }, [justSignedIn, entry, gender, goAfterSignIn]);
 
   const onGoogleResult = useCallback(
     async (result: GoogleIdTokenResult) => {
@@ -116,10 +131,9 @@ export function AccountScreen() {
       setSignedInNote(true);
       announce(g(copy.signInSuccess, gender));
       successHaptic();
-      const dest = destinationAfterSignIn(entry);
-      if (dest) router.replace(dest as Href);
+      await goAfterSignIn(entry);
     },
-    [entry, gender, router],
+    [entry, gender, goAfterSignIn],
   );
 
   const retry = useCallback(() => {
@@ -304,7 +318,9 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
     [],
   );
 
-  const name = prefsName?.trim() || user?.displayName?.trim() || learnerWord(gender);
+  // The name the learner chose in the app, else the account's; a new account may have none, then the @handle, then "ללא שם".
+  const person = { displayName: prefsName?.trim() || user?.displayName || '', handle: user?.handle ?? null };
+  const name = personName(person);
 
   const unsynced = useAppStore((s) => s.unsyncedCount > 0);
   // The warning of "remove from this device" is only true when something has not reached the account yet.
@@ -341,7 +357,7 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
 
         <Card variant="raised" testID="account-card">
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s5 }}>
-            <PersonAvatar name={name} userId={user?.id ?? ''} size="lg" photoUrl={user?.avatarUrl} showPhoto />
+            <PersonAvatar name={personInitialSource(person)} userId={user?.id ?? ''} size="lg" photoUrl={user?.avatarUrl} showPhoto />
             <View style={{ flex: 1 }}>
               <AppText variant="heH3" testID="account-name">
                 {name}

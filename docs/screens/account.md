@@ -343,7 +343,7 @@
 
 - **מקומי:**
   - טוקנים: `expo-secure-store` (מפתחות `auth.access`, `auth.refresh`); web: `localStorage` מרחב `arabic.auth`.
-  - `account_prefs` (נסנכרן): שם, מגדר פנייה, יעד יומי וכו' (ADR 0007 §3); `device_prefs` (לא מסונכרן): `savePromptSeen`, `pendingInviteCode`.
+  - `account_prefs` (נסנכרן): שם, מגדר פנייה, יעד יומי וכו' (ADR 0007 §3); `device_prefs` (לא מסונכרן): `savePromptSeen`. קישור הזמנה שהגיע לפני שאפשר היה להשתמש בו (`invite.pending`, קוד וזמן) נשמר ב-kv של החשבון ולא באחסון ההתקדמות ([add-friend.md](add-friend.md) §2); אחרי ההתחברות במסך הזה הוא נפתח פעם אחת, אם אין להתחברות יעד משלה (`returnTo`) וה-onboarding הסתיים.
   - קבצי מסד: `arabic.<userId>.db` ו-`arabic.guest.db`; התנתקות עם "להשאיר" ממשיכה עם ההתקדמות כאורח; "להסיר" מוחקת את קובץ החשבון ומתחילה מצב אורח חדש (onboarding שוב). המכניקה בפועל של A-10.
   - `AccountRepo` (proposed): `getSession()`, `setSession()`, `clearSession()`, `unsyncedCount()`, `removeAccountData(userId)`.
 - **כללי נתונים:** בלי אירועי analytics (ADR 0001 §7). בלי נתונים אישיים בלוגים (ADR 0007 §7). שם התצוגה נשלח ב-`PATCH /v1/me` כש-`NameField` נשמר; אם ריק נשלח `{לומד|לומדת}` לפי מגדר הפנייה.

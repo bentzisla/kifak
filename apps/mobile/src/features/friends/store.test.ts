@@ -528,6 +528,88 @@ describe('invites and search', () => {
     expect(offline.server.calls).toHaveLength(0);
   });
 
+  describe('a new invite link (F10)', () => {
+    /** A server that mints a different code after every DELETE, like the Worker. */
+    function mint(opts: { failCreateAfterDrop?: boolean; failDrop?: boolean } = {}) {
+      let n = 0;
+      let dropped = false;
+      return (req: FakeRequest): FakeReply => {
+        if (req.method === 'DELETE' && req.path === '/v1/invites') {
+          if (opts.failDrop) return { status: 500, json: { error: { code: 'internal_error', message: 'x' } } };
+          dropped = true;
+          return { status: 204 };
+        }
+        if (req.method === 'POST' && req.path === '/v1/invites') {
+          if (dropped && opts.failCreateAfterDrop) return 'network-error';
+          if (dropped) n += 1;
+          dropped = false;
+          const code = `ABCDEFGHJK`.slice(0, 9) + 'ABCDEFGHJK'[n]!;
+          return { status: 200, json: { code, url: `https://x.example/i/${code}` } };
+        }
+        return { status: 404, json: { error: { code: 'not_found', message: 'x' } } };
+      };
+    }
+
+    it('drops the old code, then mints and saves another, and sharing offline uses the new one', async () => {
+      const t = await harness({ handler: mint() });
+      await t.state().enter(uid(1));
+      const first = await t.state().createInvite();
+      expect(first).toMatchObject({ ok: true, value: { code: 'ABCDEFGHJA' } });
+
+      const res = await t.state().rotateInvite();
+
+      expect(res).toEqual({ ok: true, value: { code: 'ABCDEFGHJB', url: 'https://x.example/i/ABCDEFGHJB' } });
+      expect(t.state().invite).toEqual({ code: 'ABCDEFGHJB', url: 'https://x.example/i/ABCDEFGHJB' });
+      expect(t.server.calls.map((c) => `${c.method} ${c.path}`)).toEqual(['POST /v1/invites', 'DELETE /v1/invites', 'POST /v1/invites']);
+      expect(t.server.calls[1]).toMatchObject({ authorization: 'Bearer access-1' });
+      // The offline copy holds the new link, not the old one.
+      await flush();
+      const offline = await harness({ handler: () => 'network-error', cache: t.cache });
+      await offline.state().enter(uid(1));
+      expect(await offline.state().createInvite()).toMatchObject({ ok: true, value: { code: 'ABCDEFGHJB' } });
+    });
+
+    it('forgets the old link as soon as the server dropped it, so a failure of the new one never leaves a dead link to share', async () => {
+      const t = await harness({ handler: mint({ failCreateAfterDrop: true }) });
+      await t.state().enter(uid(1));
+      await t.state().createInvite();
+
+      const res = await t.state().rotateInvite();
+
+      expect(res).toEqual({ ok: false, reason: 'offline' });
+      expect(t.state().invite).toBeNull();
+      await flush();
+      const later = await harness({ handler: mint(), cache: t.cache });
+      await later.state().enter(uid(1));
+      expect(later.state().invite).toBeNull(); // the saved copy is gone too: the next share creates a link
+    });
+
+    it('keeps the old link when the server could not drop it', async () => {
+      const t = await harness({ handler: mint({ failDrop: true }) });
+      await t.state().enter(uid(1));
+      await t.state().createInvite();
+
+      expect(await t.state().rotateInvite()).toEqual({ ok: false, reason: 'server' });
+
+      expect(t.state().invite).toMatchObject({ code: 'ABCDEFGHJA' });
+      expect(t.server.calls.map((c) => c.method)).toEqual(['POST', 'DELETE']); // no second POST
+    });
+
+    it('is dropped when the account changes meanwhile (an answer for another user is never applied)', async () => {
+      let release!: () => void;
+      const gate = new Promise<void>((r) => (release = r));
+      const handler = mint();
+      const t = await harness({ handler: async (req) => (req.method === 'DELETE' ? (await gate, handler(req)) : handler(req)) });
+      await t.state().enter(uid(1));
+      await t.state().createInvite();
+      const pending = t.state().rotateInvite();
+      await t.state().leave();
+      release();
+      expect(await pending).toMatchObject({ ok: false });
+      expect(t.state().invite).toBeNull();
+    });
+  });
+
   it('searches by handle with the text encoded', async () => {
     const t = await harness({ handler: () => ({ status: 200, json: { users: [{ id: uid(2), displayName: 'D', handle: 'dana_k', relation: 'none', private: false }] } }) });
     await t.state().enter(uid(1));

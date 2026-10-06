@@ -5,6 +5,8 @@
 import type { Gender } from '@app/content-schema';
 import { heG } from '@app/core';
 
+import type { UpdateNameResult } from './store';
+
 export const copy = {
   title: 'חשבון', // account.title
   back: 'חזרה', // account.back
@@ -113,7 +115,19 @@ export const copy = {
     retry: 'נסו שוב',
   },
   deletedElsewhere: 'החשבון נמחק. ההתקדמות נשארה במכשיר הזה, ואפשר להמשיך כאורחים.',
+  // Changing the display name (PATCH /v1/me): what each answer says. 400 `invalid_name` is a name with no letter or digit in it.
+  nameError: {
+    invalid: 'בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. נסו שם אחר.', // account.name.error.invalid
+    network: 'אין חיבור לאינטרנט. נסו שוב כשיחזור.', // account.name.error.network
+    server: 'השם לא נשמר. נסו שוב בעוד כמה דקות.', // account.name.error.server
+    expired: 'ההתחברות פגה. התחברו שוב ונסו שוב.', // account.name.error.expired
+  },
 } as const;
+
+/** What a failed display-name change says; null for `ok`. */
+export function nameErrorText(result: UpdateNameResult): string | null {
+  return result === 'ok' ? null : copy.nameError[result];
+}
 
 /** Resolves `{זכר|נקבה}` in a copy string. */
 export const g = (text: string, gender: Gender): string => heG(text, gender);

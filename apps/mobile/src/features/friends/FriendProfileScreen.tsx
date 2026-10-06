@@ -18,7 +18,10 @@ import {
   friendStreakNow,
   friendWeek,
   groupDigits,
+  hasPersonName,
   lastActiveKind,
+  personInitialSource,
+  personName,
   unitInfoOf,
 } from './display';
 import type { FailureKind } from './errors';
@@ -110,8 +113,8 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
   const [pulling, setPulling] = useState(false);
   const [reason, setReason] = useState<ReportReason | null>(null);
   const lastName = useRef('');
-  if (data) lastName.current = data.displayName;
-  const name = data?.displayName ?? lastName.current;
+  if (data) lastName.current = personName(data);
+  const name = data ? personName(data) : lastName.current;
 
   const load = useCallback(
     async (force: boolean) => {
@@ -322,12 +325,12 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
     body = (
       <View style={{ gap: theme.space.s5 }}>
         <View style={{ alignItems: 'center', gap: theme.space.s3 }}>
-          <PersonAvatar name={data.displayName} userId={data.id} size="xl" photoUrl={full?.avatarUrl} showPhoto={showPhoto} />
+          <PersonAvatar name={personInitialSource(data)} userId={data.id} size="xl" photoUrl={full?.avatarUrl} showPhoto={showPhoto} />
           <AppText variant="heH1" accessibilityRole="header" style={{ textAlign: 'center' }} testID="friend-name">
-            {data.displayName}
+            {name}
           </AppText>
           <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center', gap: theme.space.s3 }}>
-            {data.handle ? (
+            {data.handle && hasPersonName(data) ? (
               <AppText variant="heSmall" color="textSecondary" testID="friend-handle">
                 {ltr(`@${data.handle}`)}
               </AppText>

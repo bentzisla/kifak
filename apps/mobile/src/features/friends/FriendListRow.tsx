@@ -6,7 +6,7 @@ import { AppText, Card, Icon, useTheme } from '@/ui';
 import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
 import { copy, lastActiveLabel, strengthenedLabel, unitLabel } from './copy';
-import { friendLevel, friendStreakNow, friendWeek, lastActiveKind, unitInfoOf } from './display';
+import { friendLevel, friendStreakNow, friendWeek, hasPersonName, lastActiveKind, personInitialSource, personName, unitInfoOf } from './display';
 import type { CourseView } from './hooks';
 import { Chip } from './parts';
 import { WeekDots } from './WeekDots';
@@ -25,9 +25,10 @@ export function FriendListRow({ row, today, view, onPress }: { row: FriendRow; t
   const level = friendLevel(row.completedLessons, view.sections).level;
   const strengthened = strengthenedLabel(week.strengthened);
   const idle = row.lastActiveDay === null;
+  const name = personName(row);
 
   const label = [
-    row.displayName + (row.handle ? `, ${copy.row.handleA11y(row.handle)}` : ''),
+    name + (row.handle && hasPersonName(row) ? `, ${copy.row.handleA11y(row.handle)}` : ''),
     copy.row.streakA11y(streak),
     copy.row.weekA11y(week.activeCount),
     strengthened,
@@ -42,11 +43,11 @@ export function FriendListRow({ row, today, view, onPress }: { row: FriendRow; t
   return (
     <Pressable testID={`friend-row-${row.id}`} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
       <Card variant="flat" style={{ minHeight: 112, flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s4 }}>
-        <PersonAvatar name={row.displayName} userId={row.id} size="md" photoUrl={row.avatarUrl} showPhoto />
+        <PersonAvatar name={personInitialSource(row)} userId={row.id} size="md" photoUrl={row.avatarUrl} showPhoto />
         <View style={{ flex: 1, gap: theme.space.s2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <AppText variant="heBodyStrong" numberOfLines={1} style={{ flex: 1 }}>
-              {row.displayName}
+              {name}
             </AppText>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }} testID={`friend-streak-${row.id}`}>
               <Icon name="flame" size={18} color={streak > 0 ? 'streak' : 'textTertiary'} />
@@ -55,7 +56,7 @@ export function FriendListRow({ row, today, view, onPress }: { row: FriendRow; t
               </AppText>
             </View>
           </View>
-          {row.handle ? (
+          {row.handle && hasPersonName(row) ? (
             <AppText variant="heCaption" color="textTertiary">
               {ltr(`@${row.handle}`)}
             </AppText>
