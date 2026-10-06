@@ -3,12 +3,13 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { course, getUnit, useAppStore, contentDownloadsEnabled } from '@/data';
+import { course, finishedSectionId, getUnit, useAppStore, contentDownloadsEnabled } from '@/data';
 import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { TipBody } from '@/features/lesson/components/TipBody';
-import { ContinuePath, useContinueAction } from './ContinuePath';
+import { e2ePlain } from '@/features/lesson/e2e';
+import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
 import { LevelMap, iso } from './LevelMap';
 import { WhatsNew } from './WhatsNew';
 
@@ -134,8 +135,9 @@ function PathRow({
   const status = useAppStore((s) => stepStatus(s.path, index));
   const best = useAppStore((s) => (step.kind === 'lesson' ? s.lessonProgress[step.lessonId]?.bestAccuracy : undefined));
 
-  // ADR 0009: while a review is due, the current step opens the review first, and the row says so.
-  const reviewFirst = useContinueAction().kind === 'review' && status === 'current';
+  // ADR 0009: while a review or the section refresh is due, the current step opens it first, and the row says so.
+  const first = useReviewFirst();
+  const reviewFirst = first !== null && status === 'current';
 
   const isLesson = step.kind === 'lesson';
   const lessonId = isLesson ? step.lessonId : '';
@@ -148,7 +150,9 @@ function PathRow({
         : 'הושלם'
       : status === 'current'
         ? reviewFirst
-          ? 'קודם חזרה קצרה'
+          ? first?.kind === 'refresh'
+            ? 'קודם רענון סוף הסקשן'
+            : 'קודם חזרה קצרה'
           : isLesson
             ? 'השיעור הבא'
             : 'אתגר דיבור'
@@ -196,6 +200,46 @@ function PathRow({
           <AppText variant="heSmall" color="primary">{reviewFirst ? 'לחזרה' : 'התחילו'}</AppText>
         </View>
       ) : null}
+    </Pressable>
+  );
+}
+
+/** The refresh at the end of a section (ADR 0009 §3): words not used for a long time, before the next section opens. */
+function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'current' | 'done'; count: number; onOpen: () => void }) {
+  const { theme } = useTheme();
+  const current = state === 'current';
+  return (
+    <Pressable
+      testID="section-refresh"
+      disabled={!current}
+      onPress={onOpen}
+      accessibilityRole={current ? 'button' : undefined}
+      accessibilityState={{ disabled: !current }}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: theme.space.s4,
+        minHeight: 64,
+        paddingHorizontal: theme.space.s5,
+        paddingVertical: theme.space.s3,
+        borderRadius: theme.radius.lg,
+        borderWidth: 2,
+        borderColor: current ? theme.colors.primary : theme.colors.border,
+        backgroundColor: current ? theme.colors.primary : theme.colors.surface,
+        opacity: state === 'locked' ? 0.6 : 1,
+      }}
+    >
+      <Icon
+        name={state === 'done' ? 'checkCircle' : state === 'current' ? 'repeat' : 'lock'}
+        size={20}
+        color={state === 'done' ? 'success' : current ? 'textInverse' : 'textTertiary'}
+      />
+      <View style={{ flex: 1 }}>
+        <AppText variant="heBodyStrong" color={current ? 'textInverse' : 'text'}>רענון סוף הסקשן</AppText>
+        <AppText variant="heSmall" color={current ? 'textInverse' : 'textSecondary'}>
+          {current ? `${count} מילים שלא תרגלתם מזמן` : state === 'done' ? 'הושלם' : 'מילים שלא תרגלתם מזמן · נפתח בסוף הסקשן'}
+        </AppText>
+      </View>
     </Pressable>
   );
 }
@@ -391,6 +435,8 @@ export default function LearnScreen() {
   const nextIndex = useAppStore((s) => s.path.nextIndex);
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
   const continueKind = useContinueAction().kind;
+  const first = useReviewFirst();
+  const finishedSection = finishedSectionId(steps, nextIndex);
   const scrollRef = useRef<ScrollView>(null);
   const contentRef = useRef<View>(null);
   const nextRowRef = useRef<View>(null);
@@ -426,12 +472,16 @@ export default function LearnScreen() {
   );
 
   /**
-   * ADR 0009: while a review is due, the next new step waits for it. True when the review was opened instead.
-   * A review that cannot be built (no exercise for the due items) must not block the path.
+   * ADR 0009: the section refresh at the end of a section, and otherwise a due review, come before the next new step.
+   * True when one of them was opened instead. One that cannot be built (no exercise for the items) must not block the path.
    */
   const reviewFirst = async (): Promise<boolean> => {
     const state = useAppStore.getState();
-    if (state.continueAction().kind !== 'review' || !(await state.startReview(new Date()))) return false;
+    const now = new Date();
+    const opened =
+      (e2ePlain ? undefined : await state.startSectionRefresh(now)) ??
+      (state.continueAction().kind === 'review' ? await state.startReview(now) : undefined);
+    if (!opened) return false;
     router.push('/review');
     return true;
   };
@@ -544,6 +594,19 @@ export default function LearnScreen() {
                   );
                 })}
               </View>
+              {section.units.some((u) => u.items.length > 0) ? (
+                <SectionRefreshRow
+                  state={
+                    first?.kind === 'refresh' && finishedSection === section.id
+                      ? 'current'
+                      : section.units.every((u) => u.items.every((i) => i.index < nextIndex))
+                        ? 'done'
+                        : 'locked'
+                  }
+                  count={first?.kind === 'refresh' ? first.count : 0}
+                  onOpen={onContinue}
+                />
+              ) : null}
             </View>
           );
         })}

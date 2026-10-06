@@ -1,7 +1,9 @@
 import { continueAction, continueLabel, type ContinueAction } from '@app/core';
+import { useMemo } from 'react';
 import { View } from 'react-native';
 
-import { course, getLesson, getUnit, useAppStore } from '@/data';
+import { course, getLesson, getUnit, sectionRefreshItems, useAppStore } from '@/data';
+import { e2ePlain } from '@/features/lesson/e2e';
 import { AppText, Button, useTheme } from '@/ui';
 
 function unitIdOf(action: ContinueAction): string | undefined {
@@ -35,6 +37,25 @@ export function useContinueAction(): ContinueAction {
   return continueAction({ path: steps, state: { nextIndex }, dueReviewCount: dueCount, reviewPressure });
 }
 
+/**
+ * What has to come before the next new step, if anything: the section refresh at the end of a section (ADR 0009 §3),
+ * or the review Continue starts when enough items are due.
+ */
+export function useReviewFirst(): { kind: 'refresh'; count: number } | { kind: 'review' } | null {
+  const steps = useAppStore((s) => s.steps);
+  const path = useAppStore((s) => s.path);
+  const cards = useAppStore((s) => s.cards);
+  const lessonProgress = useAppStore((s) => s.lessonProgress);
+  const action = useContinueAction();
+  const count = useMemo(
+    // The e2e harness plays the authored path only (see features/lesson/e2e.ts).
+    () => (e2ePlain ? 0 : sectionRefreshItems({ steps, path, cards, lessonProgress }, new Date()).length),
+    [steps, path, cards, lessonProgress],
+  );
+  if (count > 0) return { kind: 'refresh', count };
+  return action.kind === 'review' ? { kind: 'review' } : null;
+}
+
 /** Primary Learn CTA: one Continue control plus a caption that names the next path step. */
 export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const { theme } = useTheme();
@@ -43,11 +64,19 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const unitId = unitIdOf(action);
   const unit = unitId ? getUnit(unitId) : undefined;
   const lesson = action.kind === 'lesson' ? getLesson(action.lessonId) : undefined;
-  const label = continueLabel(action, {
-    lessonType: lesson?.type,
-    unitTitleHe: unit?.titleHe,
-    unitNumber: unitId ? unitNumberOf(unitId, includeSection0) : undefined,
-  });
+  const first = useReviewFirst();
+  const label =
+    first?.kind === 'refresh'
+      ? {
+          caption: 'רענון סוף הסקשן',
+          detail: `${first.count} מילים שלא תרגלתם מזמן`,
+          accessibilityLabel: 'המשך, רענון סוף הסקשן',
+        }
+      : continueLabel(action, {
+          lessonType: lesson?.type,
+          unitTitleHe: unit?.titleHe,
+          unitNumber: unitId ? unitNumberOf(unitId, includeSection0) : undefined,
+        });
 
   if (!label) return null;
 
