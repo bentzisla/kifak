@@ -40,6 +40,8 @@ export const copy = {
   followers: {
     title: 'עוקבים', // friends.followers.title
     empty: 'עוד אין עוקבים.', // friends.followers.empty
+    offline: 'אין חיבור. כשהחיבור יחזור נציג את העוקבים.',
+    loadFailed: 'לא הצלחנו לטעון את העוקבים. נסו שוב.',
     remove: 'הסרה מהעוקבים', // friends.followers.remove
     block: 'חסימה',
     more: (name: string) => `עוד פעולות על ${name}`,

@@ -76,8 +76,11 @@ export type FriendsState = {
   handlePromptSeen: boolean;
 
   enter(userId: string): Promise<void>;
-  /** Forgets everything in memory; `clearCache` also deletes the offline copy (sign-out, deleted account). */
-  leave(opts?: { clearCache?: boolean }): Promise<void>;
+  /**
+   * Forgets everything in memory; `clearCache` also deletes the offline copy (sign-out, deleted account) of `userId`,
+   * or of the entered user when none is given (the store may never have been entered in this app run).
+   */
+  leave(opts?: { clearCache?: boolean; userId?: string | null }): Promise<void>;
   /** Resolves true when the data is fresh (fetched now, or still fresh), false when it could not be refreshed. */
   refresh(opts?: { force?: boolean }): Promise<boolean>;
 
@@ -267,7 +270,7 @@ export function createFriendsStore(deps: FriendsDeps) {
       },
 
       async leave(opts) {
-        const uid = get().userId;
+        const uid = opts?.userId ?? get().userId;
         epoch += 1;
         inflight = null;
         failures = 0;

@@ -22,15 +22,18 @@ type RowMode = 'closed' | 'actions' | 'remove' | 'block';
 export function FollowersSheet({ visible, onClose, disabled }: { visible: boolean; onClose: () => void; disabled: boolean }) {
   const { theme } = useTheme();
   const followers = useFriendsStore((s) => s.followers);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<'offline' | 'other' | null>(null);
   const [open, setOpen] = useState<{ id: string; mode: RowMode } | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!visible) return;
     setOpen(null);
-    setFailed(false);
-    void useFriendsStore.getState().loadFollowers().then((r) => setFailed(!r.ok));
+    setFailed(null);
+    void useFriendsStore
+      .getState()
+      .loadFollowers()
+      .then((r) => setFailed(r.ok ? null : r.reason === 'offline' ? 'offline' : 'other'));
   }, [visible]);
 
   const act = async (person: PersonRow, kind: 'remove' | 'block') => {
@@ -52,8 +55,8 @@ export function FollowersSheet({ visible, onClose, disabled }: { visible: boolea
         {copy.followers.title}
       </AppText>
       {followers === null ? (
-        <AppText variant="heBody" color="textSecondary" accessibilityLiveRegion="polite">
-          {failed ? copy.errorTitle : ' '}
+        <AppText variant="heBody" color="textSecondary" accessibilityLiveRegion="polite" testID="followers-load-failed">
+          {failed === 'offline' ? copy.followers.offline : failed ? copy.followers.loadFailed : ' '}
         </AppText>
       ) : followers.length === 0 ? (
         <AppText variant="heBody" color="textSecondary" testID="followers-empty">
