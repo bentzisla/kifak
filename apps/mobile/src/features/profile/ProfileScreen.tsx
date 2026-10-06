@@ -16,6 +16,7 @@ import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
+import { LearningReportCard } from './LearningReportCard';
 import { ProgressHistory } from './ProgressHistory';
 import { ProgressSummary } from './ProgressSummary';
 import { ResetProgress } from './ResetProgress';
@@ -178,6 +179,8 @@ export function ProfileScreen() {
         <NameField />
 
         <AccountCard />
+
+        <LearningReportCard />
 
         <Card variant="raised" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
           <Stat value={streak} label="ימים ברצף" />
