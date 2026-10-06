@@ -26,12 +26,14 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
   onSubmit?: () => void;
   /** Lesson id, for exercises that need unit data (grammar_tip). */
   lessonId?: string;
-  /** Session-level "I can't speak now": speak lines are answered `{kind:'self', ok:true}` automatically. */
+  /** Session-level "I can't speak now": speak lines of a dialogue are answered `{kind:'skipped'}` automatically. */
   skipSpeaking?: boolean;
   /** "לא יכול/ה לדבר עכשיו" was pressed in a speak exercise. */
   onCantSpeak?: () => void;
   /** "לא יכול/ה להקשיב עכשיו" was pressed in a listening exercise. */
   onCantListen?: () => void;
+  /** Challenge level 3 (ADR 0008 §4): the slow-audio button is not shown until the first wrong answer. */
+  hideSlowAudio?: boolean;
   /**
    * 0..1 progress inside the current exercise, before it is submitted. Stories (one long dialogue) use this
    * so the lesson bar moves on each line.

@@ -109,7 +109,7 @@ export function TypeAr({ exercise, onAnswerChange, disabled, onSubmit }: Exercis
 }
 
 /** listen_type: hear it, type what you heard (Arabic or transliteration). */
-export function ListenType({ exercise, onAnswerChange, disabled, onSubmit, onCantListen }: ExerciseProps<'listen_type'>) {
+export function ListenType({ exercise, onAnswerChange, disabled, onSubmit, onCantListen, hideSlowAudio }: ExerciseProps<'listen_type'>) {
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.audio);
   return (
@@ -117,7 +117,9 @@ export function ListenType({ exercise, onAnswerChange, disabled, onSubmit, onCan
       <Prompt>מה שמעתם? כתבו</Prompt>
       <View style={styles.audio}>
         <AudioButton size="xl" muted={!enabled} playing={playing} onPress={() => play(exercise.audio)} testID="audio" />
-        <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
+        {hideSlowAudio ? null : (
+          <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
+        )}
       </View>
       <TypingField allowModes disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
       <CantListenButton onPress={onCantListen} disabled={disabled} />

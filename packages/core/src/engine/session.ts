@@ -3,6 +3,7 @@ import type { ChallengeLevel } from '../challenge/controller';
 import { latencyFlag, type LatencyFlag } from '../challenge/latency';
 import type { Skill } from '../challenge/skills';
 import { transformExercise, type TransformUi } from '../challenge/transforms';
+import { isUnitTestLessonId } from './unittest';
 import {
   checkAnswer,
   isGraded,
@@ -37,7 +38,7 @@ import {
  *  - `almost` and `correct` complete the exercise;
  *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict = whole dialogue re-queued;
  *  - `createSession` opts (all optional): `levels` runs every exercise through the challenge transforms (ADR 0008 §4;
- *    never in `real_life`, checkpoint or review lessons) and keeps the original kind and UI flags on the slot;
+ *    never in `real_life`, checkpoint, review or unit test lessons) and keeps the original kind and UI flags on the slot;
  *    `medianLatencyMs` + the `timing` passed to `submit` turn very fast / slow first-try answers into `easy` / `hard`
  *    item grades (ADR 0008 §5). With none of them a session behaves exactly as before;
  *  - `createSession` opts `warmup` (ADR 0008 §3, from `pickWarmup`): those exercises are played BEFORE the lesson's own,
@@ -191,9 +192,17 @@ function removedByPrefs(e: Exercise, prefs: SessionPrefs): boolean {
 
 const REVIEW_LESSON_PREFIX = 'review.';
 
-/** Story (`real_life`) questions have many valid answers, so they, checkpoints and reviews run as authored. */
+/**
+ * Story (`real_life`) questions have many valid answers, so they, checkpoints and reviews run as authored. A unit
+ * test (ADR 0008 §6) is a test of the authored exercises, so it runs as authored too.
+ */
 function transformsAllowed(lesson: Lesson, lessonType: Lesson['type']): boolean {
-  return lessonType !== 'real_life' && !isCheckpointLessonId(lesson.id) && !lesson.id.startsWith(REVIEW_LESSON_PREFIX);
+  return (
+    lessonType !== 'real_life' &&
+    !isCheckpointLessonId(lesson.id) &&
+    !lesson.id.startsWith(REVIEW_LESSON_PREFIX) &&
+    !isUnitTestLessonId(lesson.id)
+  );
 }
 
 export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: SessionOptions): SessionState {

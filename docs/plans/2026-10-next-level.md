@@ -418,10 +418,11 @@ Each brief is built from `delegation/templates/code-task.md` (D-06) and contains
 
 | Lane | Done (merged into `ccr-b4b4f393-v9a57x`) | Next |
 |---|---|---|
-| F | F-01, F-03, F-04, F-05, F-06, F-07, F-08, F-09, F-10, F-11, F-12, F-13, F-14, F-15 | F-02 (e2e running) |
-| D | D-01, D-02, D-03 (02, 05, CLAUDE.md), D-04 (decided: nitro Google sign-in + GIS redirect on web), D-05, D-06 | — |
-| A | A-01, A-02, A-03a, A-03b, A-04, A-05, A-06, A-07 | A-08/A-09/W-02 (running), then A-10, A-11, A-12 |
-| C | C-01, C-02, C-03 (+ C-05 audio) | C-04 keep-local policy + boot wiring, C-06, C-07 |
-| W | W-01 | W-02 (with A-08) |
-| L | L-01/L-02, L-03, L-04, L-05, L-06 (core), L-07, L-07b, L-08, L-09 (core) | W1a data wiring (running), W1b player/UI wiring, L-10, L-11, L-12 |
-| S | specs (D-05) | S-01/S-02 (running), then S-03..S-07 |
+| F | F-01 … F-15 (all) | — |
+| D | D-01, D-02, D-03 (02, 05, CLAUDE.md), D-04 (decided: nitro Google sign-in + GIS redirect on web), D-05, D-06 | docs for the new modules (02 web handoff, CLAUDE.md code layout) |
+| A | A-01, A-02, A-03a, A-03b, A-04, A-05, A-06, A-07, A-08, A-09, A-11 (sync engine module) | A-10 + A-11 wiring (running), backend own-device echo (running), then A-12 |
+| C | C-01, C-02, C-03 (+ C-05 audio), C-04, C-06 | C-07 |
+| W | W-01, W-02 (web sign-in by redirect; per-account storage comes with A-10) | W-03 (later) |
+| L | L-01/L-02, L-03, L-04, L-05, L-06, L-07, L-07b, L-08, L-09, W1a data wiring | W1b player/UI wiring incl. L-11 (running), L-10 core (running), then L-10 app, L-12 |
+| S | specs (D-05), S-01, S-02 | S-03..S-07 (running) |
+| R | — | R-03, R-02 (human), R-04 |

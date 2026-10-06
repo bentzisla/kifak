@@ -117,7 +117,7 @@ describe('createSession with challenge levels', () => {
     }
   });
 
-  it('never transforms real_life lessons, checkpoints or reviews', () => {
+  it('never transforms real_life lessons, checkpoints, reviews or unit tests', () => {
     const untouched = (l: Lesson, opts?: Parameters<typeof createSession>[2]) => {
       const s = createSession(l, open, { levels: uniform(3), lexicon, ...opts });
       expect(s.exercises.map((x) => x.exercise)).toEqual(l.exercises);
@@ -126,6 +126,8 @@ describe('createSession with challenge levels', () => {
     untouched(lessonOf([translate, tiles, listen], { type: 'real_life' }));
     untouched(lessonOf([translate, tiles, listen], { id: 'review.2026-10-05' }));
     untouched(lessonOf([translate, tiles, listen], { id: 'checkpoint.u01', type: 'listening' }));
+    // A unit test (ADR 0008 §6) is a synthetic `frame` lesson that tests the authored exercises as they are.
+    untouched(lessonOf([translate, tiles, listen], { id: 'unittest.u12', type: 'frame' }));
     // The caller's lessonType wins over the lesson's own.
     untouched(lessonOf([translate, tiles, listen], { type: 'frame' }), { lessonType: 'real_life' });
     // ... and a real_life lesson with a different lessonType is transformed.

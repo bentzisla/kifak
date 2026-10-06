@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 
 import { bundledSlots } from './baseline';
 import { normalizeBaseUrl } from './manifest';
-import { loadClipKeys, loadLocal, PackError, runUpdate, toHex, type PackIO } from './update';
+import { loadClipKeys, loadInventory, loadLocal, PackError, runRemoveUnit, runUpdate, toHex, type PackIO } from './update';
 import type { LocalContent, UpdateOptions, UpdateSummary } from './types';
 
 /*
@@ -162,6 +162,43 @@ export function updatePacks(options: UpdateOptions = {}): Promise<UpdateSummary>
       return summary;
     } catch (e) {
       return { status: 'failed', error: 'storage', message: e instanceof Error ? e.message : String(e), downloaded: [], downloadedBytes: 0, units: [], removed: 0 };
+    }
+  });
+}
+
+/** Is downloading configured at all (`extra.apiBaseUrl`)? Without it the app is fully bundled and never touches the network. */
+export function contentDownloadsEnabled(): boolean {
+  return baseUrl !== '';
+}
+
+/**
+ * Bytes on disk of each downloaded unit (pack plus audio bundle), by unit id; a unit that is only bundled is absent.
+ * Reads the applied manifest and file sizes, not the packs themselves. Never throws.
+ */
+export function contentInventory(): Promise<Record<string, number>> {
+  return serial(async () => {
+    try {
+      return await loadInventory(getIO());
+    } catch {
+      return {};
+    }
+  });
+}
+
+/**
+ * Deletes a downloaded unit: its pack, its audio bundle and the clips no other unit needs (see `runRemoveUnit`). The
+ * bundled copy, if the unit has one, is served again once the caller reloads (boot.ts `removeContentUnit` does).
+ * Returns whether anything was deleted. Never throws.
+ */
+export function removeUnit(unitId: string): Promise<boolean> {
+  return serial(async () => {
+    try {
+      const removed = await runRemoveUnit(getIO(), unitId);
+      if (removed) clipKeys = await loadClipKeys(getIO());
+      return removed;
+    } catch (e) {
+      warnOnce('remove', `could not remove ${unitId}: ${e instanceof Error ? e.message : String(e)}`);
+      return false;
     }
   });
 }

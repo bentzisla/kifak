@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
-/** Mirrors migrations/0001_init.sql, 0002_auth.sql and 0003_friends.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
+/** Mirrors migrations/0001_init.sql to 0004_event_device.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
 
 export const users = sqliteTable(
   "users",
@@ -58,6 +58,8 @@ export const events = sqliteTable(
     xp: integer("xp"),
     /** The validated SyncEvent as JSON text (re-serialised from the parsed event, never the raw request). */
     payload: text("payload").notNull(),
+    /** The `deviceId` of the sync request that stored the event; NULL for rows stored before migration 0004. A pull leaves a device's own events out. */
+    deviceId: text("device_id"),
   },
   (t) => [
     index("idx_events_user_seq").on(t.userId, t.seq),

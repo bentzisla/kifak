@@ -3,8 +3,9 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { course, getUnit, useAppStore } from '@/data';
+import { course, getUnit, useAppStore, contentDownloadsEnabled } from '@/data';
 import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
+import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { ContinuePath, useContinueAction } from './ContinuePath';
@@ -224,6 +225,17 @@ function UnitCard({
   const expanded = !soon && (override ?? state === 'current');
   const canDo = unit?.canDoHe ?? [];
 
+  // Mark only what does not simply work offline: a kept unit that is being fetched, waits, or is not on the device.
+  const contentStatus = useAppStore((s) => s.contentStatus[unitId]);
+  const kept = useAppStore((s) => s.contentKeep[unitId] !== undefined);
+  const showDownloadBadge =
+    contentDownloadsEnabled() &&
+    !soon &&
+    contentStatus !== undefined &&
+    (contentStatus.state === 'downloading' ||
+      contentStatus.state === 'queued' ||
+      (contentStatus.state === 'missing' && contentStatus.reason !== 'unpublished' && (kept || state !== 'locked')));
+
   return (
     <View testID={`unit-header-${unitId}`} style={{ flexDirection: 'row', gap: theme.space.s4, alignItems: 'stretch' }}>
       {/* timeline rail: a hairline through the node of every unit */}
@@ -257,6 +269,34 @@ function UnitCard({
             <View style={{ flex: 1, gap: 2 }}>
               <AppText variant="heCaption" color="textSecondary">{`יחידה ${number}`}</AppText>
               <AppText variant="heH3" color={soon ? 'textSecondary' : 'text'}>{title}</AppText>
+              {showDownloadBadge && contentStatus && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
+                  {contentStatus.state === 'downloading' && (
+                    <>
+                      <Icon name="download" size={16} color="primary" />
+                      <AppText variant="heSmall" color="primary">
+                        מורידים…
+                      </AppText>
+                    </>
+                  )}
+                  {contentStatus.state === 'queued' && (
+                    <>
+                      <Icon name="clock" size={16} color="textSecondary" />
+                      <AppText variant="heSmall" color="textSecondary">
+                        {`ממתינה להורדה${getQueuedReasonShort(contentStatus.reason) ? ` · ${getQueuedReasonShort(contentStatus.reason)}` : ''}`}
+                      </AppText>
+                    </>
+                  )}
+                  {contentStatus.state === 'missing' && (
+                    <>
+                      <Icon name="cloudOff" size={16} color="textSecondary" />
+                      <AppText variant="heSmall" color="textSecondary">
+                        לא זמינה בלי חיבור
+                      </AppText>
+                    </>
+                  )}
+                </View>
+              )}
             </View>
             {soon ? (
               <View

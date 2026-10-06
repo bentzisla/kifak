@@ -14,7 +14,7 @@ import { Prompt } from '../components/Prompt';
 import type { ExerciseProps } from '../types';
 
 /** listen_select (audio -> Hebrew option) and read_select (Arabic text -> Hebrew option). */
-export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result, onCantListen }: ExerciseProps<'listen_select'>) {
+export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result, onCantListen, hideSlowAudio }: ExerciseProps<'listen_select'>) {
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.prompt);
   const promptText = typeof exercise.prompt === 'string' ? lexicon[exercise.prompt]?.text : exercise.prompt;
@@ -23,7 +23,9 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
       <Prompt>מה שמעתם?</Prompt>
       <View style={styles.audio}>
         <AudioButton size="xl" muted={!enabled} playing={playing} onPress={() => play(exercise.prompt)} testID="audio" />
-        <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.prompt, { slow: true })} testID="audio-slow" />
+        {hideSlowAudio ? null : (
+          <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.prompt, { slow: true })} testID="audio-slow" />
+        )}
         {result && promptText ? <ArabicBlock text={promptText} gender={gender} showTranslit={showTranslit} size="M" glossable /> : null}
       </View>
       <ChoiceList

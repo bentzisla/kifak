@@ -16,7 +16,7 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends migrations", () => {
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device migrations", () => {
   it("creates the nine tables", async () => {
     expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "reports", "user_stats", "users"]);
   });
@@ -26,7 +26,7 @@ describe("0001_init + 0002_auth + 0003_friends migrations", () => {
       "id", "google_sub", "apple_sub", "email", "display_name", "handle", "avatar_url", "visibility", "searchable", "created_at",
       "display_name_custom",
     ]);
-    expect(await columns("events")).toEqual(["seq", "id", "user_id", "type", "created_at", "local_day", "payload", "xp"]);
+    expect(await columns("events")).toEqual(["seq", "id", "user_id", "type", "created_at", "local_day", "payload", "xp", "device_id"]);
     expect(await columns("auth_sessions")).toEqual([
       "id", "user_id", "refresh_hash", "device_label", "created_at", "expires_at", "revoked_at", "rotated_at", "prev_refresh_hash",
     ]);
@@ -73,12 +73,31 @@ describe("0001_init + 0002_auth + 0003_friends migrations", () => {
     const pull = await plan("SELECT seq, payload FROM events WHERE user_id = ? AND seq > ? AND id NOT IN (SELECT value FROM json_each(?)) ORDER BY seq LIMIT 501", "u", 0, "[]");
     expect(pull).toContain("idx_events_user_seq");
     expect(pull).not.toContain("TEMP B-TREE");
+    // ... and with the device filter (0004): still that one range scan, device_id is a residual test on it, so no new index.
+    const ownOut = await plan(
+      "SELECT seq, payload FROM events WHERE user_id = ? AND seq > ? AND (device_id IS NULL OR device_id <> ?) AND id NOT IN (SELECT value FROM json_each(?)) ORDER BY seq LIMIT 501",
+      "u", 0, "d", "[]",
+    );
+    expect(ownOut).toContain("SEARCH events USING INDEX idx_events_user_seq (user_id=? AND seq>?)");
+    expect(ownOut).not.toContain("TEMP B-TREE");
+    expect(ownOut).not.toContain("SCAN events");
+    // The newest seq of a user (the cursor at the end of the log): one seek on the same index, nothing scanned.
+    const head = await plan("SELECT max(seq) FROM events WHERE user_id = ?", "u");
+    expect(head).toContain("idx_events_user_seq (user_id=?)");
+    expect(head).not.toContain("SCAN events");
     // Which pushed ids exist: the unique index on id.
     expect(await plan("SELECT id, user_id FROM events WHERE id IN (SELECT value FROM json_each(?))", "[]")).toContain("sqlite_autoindex_events_1");
     // Refresh: current or previous hash, each by its own index.
     const refresh = await plan("SELECT * FROM auth_sessions WHERE refresh_hash = ?1 OR prev_refresh_hash = ?1", "h");
     expect(refresh).toContain("(refresh_hash=?)");
     expect(refresh).toContain("idx_auth_sessions_prev_refresh");
+  });
+
+  it("leaves events.device_id NULL for a row written without one (what 0004 does to existing rows)", async () => {
+    await env.DB.prepare("INSERT INTO users (id, email, display_name, created_at) VALUES ('u3', 'c@example.com', 'C', 'x')").run();
+    await env.DB.prepare("INSERT INTO events (id, user_id, type, created_at, payload) VALUES ('e-legacy', 'u3', 'prefs', 'x', '{}')").run();
+    const row = await env.DB.prepare("SELECT device_id FROM events WHERE id = 'e-legacy'").first<{ device_id: string | null }>();
+    expect(row?.device_id).toBeNull();
   });
 
   it("deletes a user's rows with the user (account deletion relies on the cascade)", async () => {

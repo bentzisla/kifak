@@ -244,6 +244,7 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
     await clearTmp(io);
     const remote = await fetchRemoteManifest(io, baseUrl);
     contentVersion = remote.contentVersion;
+    const serverUnits = [...new Set([...remote.order, ...Object.keys(remote.units)])].filter((id) => remote.units[id]);
 
     const index = await readClipIndex(io);
     const stored = (await readApplied(io)).applied;
@@ -254,7 +255,7 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
     // Compared with what the manifest file says, not with the usable part of it: dangling entries get rewritten.
     const diff = diffSlots(plan.next, storedSlots);
     const missingUnits = plan.missingUnits.length > 0 ? plan.missingUnits : undefined;
-    if (plan.fetch.length === 0 && !diff.changed) return summary({ status: 'up-to-date', contentVersion, missingUnits });
+    if (plan.fetch.length === 0 && !diff.changed) return summary({ status: 'up-to-date', contentVersion, missingUnits, serverUnits });
 
     const downloaded: string[] = [];
     let downloadedBytes = 0;
@@ -290,7 +291,7 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
     await writeAtomic(io, MANIFEST_FILE, JSON.stringify(manifest));
 
     const removed = await collectGarbage(io, manifest, nextIndex);
-    return summary({ status: 'updated', contentVersion, downloaded, downloadedBytes, units: diff.units, removed, missingUnits });
+    return summary({ status: 'updated', contentVersion, downloaded, downloadedBytes, units: diff.units, removed, missingUnits, serverUnits });
   } catch (e) {
     return summary({
       status: 'failed',
@@ -318,6 +319,52 @@ export async function collectGarbage(io: PackIO, applied: SlotState, index: Clip
     // listing failed: nothing is deleted, nothing breaks
   }
   return removed;
+}
+
+/**
+ * Deletes a unit's downloaded pack and audio bundle and the clips no other unit needs. The unit goes back to the
+ * bundled content, or (not bundled) is gone until it is downloaded again. Never throws.
+ *
+ * Commit order: the manifest first (the unit is no longer applied), then the clip index, then the garbage collection
+ * of the files. A crash after the manifest leaves the unit removed, plus index keys and clips nothing applied needs;
+ * the next garbage collection (the next removal, or an update that changes the downloaded state) deletes them, and
+ * until then they are harmless: nothing that is applied points at a missing file. A clip that another applied unit's bundle also
+ * contains stays (`keepUnitsOnly` drops only this unit from the index). Returns false when nothing of the unit was
+ * downloaded, or when the applied state could not be read or written (the downloaded content is then left as it is).
+ */
+export async function runRemoveUnit(io: PackIO, unitId: string): Promise<boolean> {
+  try {
+    const { applied } = await readApplied(io);
+    if (!applied || (!applied.units[unitId] && !applied.audio[unitId])) return false;
+    const { [unitId]: _unit, ...units } = applied.units;
+    const { [unitId]: _audio, ...audio } = applied.audio;
+    const manifest: AppliedManifest = { ...applied, units, audio };
+    await writeAtomic(io, MANIFEST_FILE, JSON.stringify(manifest));
+    const index = keepUnitsOnly(await readClipIndex(io), new Set(Object.keys(audio)));
+    await writeAtomic(io, AUDIO_INDEX_FILE, serializeClipIndex(index));
+    await collectGarbage(io, manifest, index);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Bytes on disk per downloaded unit (its pack plus its audio bundle), for the units whose files are all there.
+ * Reads only the applied manifest, the clip index and file sizes (not the packs), so it is cheap. Never throws.
+ */
+export async function loadInventory(io: PackIO): Promise<Record<string, number>> {
+  const out: Record<string, number> = {};
+  try {
+    const { applied } = await readApplied(io);
+    if (!applied) return out;
+    const usable = await usableSlots(io, applied, await readClipIndex(io));
+    for (const [id, entry] of Object.entries(usable.units)) out[id] = entry.size;
+    for (const [id, entry] of Object.entries(usable.audio)) out[id] = (out[id] ?? 0) + entry.size;
+  } catch {
+    // an unreadable store reads as empty
+  }
+  return out;
 }
 
 /**

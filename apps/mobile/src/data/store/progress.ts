@@ -18,8 +18,10 @@ import type { StateCreator } from 'zustand';
 import { buildPath } from '../content';
 import { loadChallengeState, loadLatencyHistory } from '../deviceState';
 import { newId } from '../ids';
+import { bootContent } from '../packs/boot';
 import { ensureBaseline, loadNextIndex, writeSession } from '../persist';
 import { defaultPrefs, type LessonProgress, type ProgressRepo, type UserPrefs } from '../repo';
+import { loadContentState, publishStatus, resetContentSync, settlePath } from './contentSync';
 import { getRepo, goalFor, loadCardSnapshot, loadRecentXpDays, loadXpHistory, today, type CardSnapshot } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import type { AppState } from './types';
@@ -156,6 +158,8 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   async init() {
     set({ initError: undefined });
     try {
+      // First, so downloaded packs are applied before the path is built from the course.
+      await bootContent();
       const r = getRepo();
       const now = new Date();
       const storedPath = await r.getPath();
@@ -165,12 +169,13 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       const baseline = await ensureBaseline(r, steps, now, newId);
       if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
       const nextIndex = await loadNextIndex(r, steps);
-      const [prefs, streak, progress, challengeState, latencyHistory] = await Promise.all([
+      const [prefs, streak, progress, challengeState, latencyHistory, content] = await Promise.all([
         r.loadPrefs(),
         r.getStreak(),
         r.getLessonProgress(),
         loadChallengeState(r),
         loadLatencyHistory(r),
+        loadContentState(r),
       ]);
       set({
         ready: true,
@@ -182,7 +187,10 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
         challengeState,
         latencyHistory,
         lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
+        ...content,
       });
+      // Non-blocking: the app is usable at once, the downloads follow (a no-op without an apiBaseUrl, on web, offline).
+      get().scheduleContentRefresh(now);
     } catch (e) {
       console.warn('[init] failed', e);
       set({ initError: (e instanceof Error ? e.message : String(e)) || 'Unknown error' });
@@ -193,6 +201,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
+    const steps = get().steps;
     const written = await writeSession(r, {
       target: { kind: 'lesson', lessonId },
       result,
@@ -200,21 +209,24 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       day,
       eventId: newId(),
       streak,
-      steps: get().steps,
+      steps,
       includeSection0: get().prefs.includeSection0,
       challengeMode: get().prefs.challenge,
     });
     const outcome = outcomeOf(written, get());
 
     const [numbers, progress] = await Promise.all([loadNumbers(r, now, get().prefs.dailyGoalMinutes), r.getLessonProgress()]);
-    set({
+    set((s) => ({
       streak,
-      path: { nextIndex: written.nextIndex },
+      // `written.nextIndex` is an index into `steps`; a content update may have replaced them meanwhile (settled below).
+      ...(s.steps === steps ? { path: { nextIndex: written.nextIndex } } : {}),
       ...numbers,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
       ...(written.challenge ? { challengeState: written.challenge.after } : {}),
       ...(written.latencyHistory ? { latencyHistory: written.latencyHistory } : {}),
-    });
+    }));
+    if (get().steps !== steps) await settlePath();
+    get().scheduleContentRefresh(now); // the frontier moved: fetch what is now ahead
     return outcome;
   },
 
@@ -222,6 +234,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
+    const steps = get().steps;
     const written = await writeSession(r, {
       target: { kind: 'checkpoint', unitId },
       result,
@@ -229,11 +242,14 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       day,
       eventId: newId(),
       streak,
-      steps: get().steps,
+      steps,
       includeSection0: get().prefs.includeSection0,
       challengeMode: get().prefs.challenge,
     });
-    set({ streak, path: { nextIndex: written.nextIndex }, ...(await loadNumbers(r, now, get().prefs.dailyGoalMinutes)) });
+    const numbers = await loadNumbers(r, now, get().prefs.dailyGoalMinutes);
+    set((s) => ({ streak, ...(s.steps === steps ? { path: { nextIndex: written.nextIndex } } : {}), ...numbers }));
+    if (get().steps !== steps) await settlePath();
+    get().scheduleContentRefresh(now);
     return outcomeOf(written, get());
   },
 
@@ -257,7 +273,11 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
 
   async resetProgress() {
     await getRepo().resetAll();
+    resetContentSync();
     set({
+      removedUnits: [],
+      downloadOnCellular: false,
+      contentKeep: {},
       prefs: { ...defaultPrefs },
       steps: buildPath(defaultPrefs.includeSection0),
       path: { nextIndex: 0 },
@@ -278,5 +298,6 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       reviewIsExtra: false,
       lessonProgress: {},
     });
+    publishStatus();
   },
 });

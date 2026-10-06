@@ -1,5 +1,5 @@
 import { MAX_PULL_EVENTS, SYNC_SCHEMA_VERSION, SyncRequestEnvelope } from "@app/sync-protocol";
-import { and, asc, eq, gt, sql, type AnyColumn } from "drizzle-orm";
+import { and, asc, eq, gt, isNull, ne, or, sql, type AnyColumn } from "drizzle-orm";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { db } from "../db/client";
@@ -27,7 +27,7 @@ const inJson = (column: AnyColumn, values: readonly string[]) =>
 const notInJson = (column: AnyColumn, values: readonly string[]) =>
   sql`${column} NOT IN (SELECT value FROM json_each(${JSON.stringify(values)}))`;
 
-/** Rows per INSERT statement: 7 bound columns each, so 84 of D1's 100 bound parameters per query. */
+/** Rows per INSERT statement: 8 bound columns each, so 96 of D1's 100 bound parameters per query. */
 const INSERT_ROWS_PER_STATEMENT = 12;
 
 /** POST /v1/sync (ADR 0007 §3): push events, pull what this device has not seen, and get the learner's stats. */
@@ -58,9 +58,14 @@ export function syncRoutes(deps: AppDeps) {
     const d = db(c.env);
 
     // D1 call 1 (one round trip): the stats row, which pushed ids already exist (and whose they are), the stored
-    // session count of each pushed day, and the pull page. The page is read before the inserts and leaves out the
-    // pushed ids, so it never contains this request's own events.
-    const [statsRows, existing, dayCounts, pullRows] = await d.batch([
+    // session count of each pushed day, the pull page and the newest seq of the log. The page is read before the
+    // inserts and leaves out the pushed ids, so it never contains this request's own events, and (once the device
+    // has a cursor) it leaves out every event this device pushed in an earlier request: the device has them. The
+    // filter is in SQL, so the page limit counts only events that are really sent and a long run of the device's own
+    // events can never fill a page and stall the cursor. A null cursor (a fresh install, or a reset that kept the
+    // device id) means the device holds nothing, so it gets everything, its own earlier events included.
+    const ownEventsOut = req.cursor === null ? undefined : or(isNull(events.deviceId), ne(events.deviceId, req.deviceId));
+    const [statsRows, existing, dayCounts, pullRows, headRows] = await d.batch([
       d.select().from(userStats).where(eq(userStats.userId, userId)).limit(1),
       d.select({ id: events.id, userId: events.userId }).from(events).where(inJson(events.id, pushedIds)),
       d
@@ -71,9 +76,12 @@ export function syncRoutes(deps: AppDeps) {
       d
         .select({ seq: events.seq, payload: events.payload })
         .from(events)
-        .where(and(eq(events.userId, userId), gt(events.seq, cursor), notInJson(events.id, pushedIds)))
+        .where(and(eq(events.userId, userId), gt(events.seq, cursor), ownEventsOut, notInJson(events.id, pushedIds)))
         .orderBy(asc(events.seq))
         .limit(MAX_PULL_EVENTS + 1),
+      // The newest seq of this user's log, read in the same transaction as the page: when the page reaches the end
+      // of the log, the cursor jumps to it (one index row), so the events skipped at the tail are not scanned again.
+      d.select({ head: sql<number | null>`max(${events.seq})` }).from(events).where(eq(events.userId, userId)),
     ]);
     const stored = statsRows[0];
 
@@ -100,6 +108,7 @@ export function syncRoutes(deps: AppDeps) {
             plan.toInsert.slice(i, i + INSERT_ROWS_PER_STATEMENT).map((e) => ({
               id: e.id,
               userId,
+              deviceId: req.deviceId,
               type: e.type,
               createdAt: e.createdAt,
               localDay: e.localDay,
@@ -211,7 +220,10 @@ export function syncRoutes(deps: AppDeps) {
       page.push(row);
     }
     const hasMore = pullRows.length > page.length;
-    const nextCursor = String(page.length > 0 ? page[page.length - 1]!.seq : cursor);
+    // More to come: continue after the last event sent. The end of the log: everything up to the newest seq seen by the
+    // read was either sent or left out on purpose (this device's own events), so the cursor goes there, never back.
+    const lastSent = page.length > 0 ? page[page.length - 1]!.seq : cursor;
+    const nextCursor = String(hasMore ? lastSent : Math.max(lastSent, Number(headRows[0]?.head ?? 0)));
 
     // Stored payloads are our own validated JSON, so they are spliced into the response as they are: no JSON.parse
     // and re-stringify of up to 500 events on a free-tier Worker with a 10 ms CPU budget.

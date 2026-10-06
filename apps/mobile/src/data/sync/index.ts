@@ -1,0 +1,11 @@
+export { syncNow, DEFAULT_MAX_PUSH_BYTES, DEFAULT_MAX_PUSH_PER_REQUEST, DEFAULT_MAX_ROUNDS } from './engine';
+export type { SyncInput, SyncReport, SyncStatus } from './engine';
+export { computeClientStats, loadClientStats, weekStartOf } from './clientStats';
+export type { ClientStatsInput } from './clientStats';
+export { prefsEventFor } from './prefsEvent';
+export { hasChanges, rebuildCaches, STALE_KEY } from './rebuild';
+export type { CacheChanges, ImportanceLexicon } from './rebuild';
+export { loadRejectedEvents, MAX_REJECTED_KEPT, REJECTED_KEY } from './rejected';
+export type { RejectedEvent } from './rejected';
+export { failureKindOfHttp, SyncTransportError } from './transport';
+export type { SyncTransport, TransportFailureKind } from './transport';

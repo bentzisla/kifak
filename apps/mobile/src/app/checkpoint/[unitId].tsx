@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { getUnit, useAppStore } from '@/data';
+import { getUnit, useAppStore, type SessionOutcome } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Screen, useTheme } from '@/ui';
@@ -23,12 +23,13 @@ export default function CheckpointRoute() {
     async (summary: SessionSummary) => {
       if (!lesson) return;
       const now = new Date();
+      let outcome: SessionOutcome | undefined;
       try {
-        await useAppStore.getState().recordCheckpointResult({ unitId: unit!.id, stepIndex, result: summary, now });
+        outcome = await useAppStore.getState().recordCheckpointResult({ unitId: unit!.id, stepIndex, result: summary, now });
       } catch (e) {
         console.warn('[checkpoint] could not persist the result', e);
       }
-      useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex });
+      useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex, outcome });
       router.replace('/lesson-complete');
     },
     [lesson, unit, stepIndex],
