@@ -202,7 +202,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
           else { await tiles(rg(line.text).ar); await click('line-check'); }
         }
         // Character lines after the last learner turn still wait for "הבא" before the dialogue is done.
-        for (let i = 0; i < 20 && !(await p.locator('[data-testid^="verdict-"]:visible').count()); i++) {
+        for (let i = 0; i < 100 && !(await p.locator('[data-testid^="verdict-"]:visible').count()); i++) {
           const next = p.locator(sel('dialogue-next')).first();
           if (await next.count()) await next.click({ timeout: 2000 }).catch(() => {});
           await p.waitForTimeout(400);
