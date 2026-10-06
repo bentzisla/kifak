@@ -83,9 +83,9 @@ export function LearningReportCard() {
               </AppText>
               {report.band && (
                 <AppText variant="heSmall" color="textSecondary">
-                  {report.band === 'below' && 'מתחת לטווח המאתגר (75–85%)'}
-                  {report.band === 'target' && 'בטווח המאתגר (75–85%)'}
-                  {report.band === 'above' && 'מעל הטווח המאתגר (75–85%)'}
+                  {report.band === 'below' && `מתחת לטווח המאתגר (${ltr('75–85%')})`}
+                  {report.band === 'target' && `בטווח המאתגר (${ltr('75–85%')})`}
+                  {report.band === 'above' && `מעל הטווח המאתגר (${ltr('75–85%')})`}
                 </AppText>
               )}
             </View>
