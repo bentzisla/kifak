@@ -134,6 +134,9 @@ function PathRow({
   const status = useAppStore((s) => stepStatus(s.path, index));
   const best = useAppStore((s) => (step.kind === 'lesson' ? s.lessonProgress[step.lessonId]?.bestAccuracy : undefined));
 
+  // ADR 0009: while a review is due, the current step opens the review first, and the row says so.
+  const reviewFirst = useContinueAction().kind === 'review' && status === 'current';
+
   const isLesson = step.kind === 'lesson';
   const lessonId = isLesson ? step.lessonId : '';
   const title = isLesson ? `שיעור ${lessonId.split('.l')[1] ?? ''}` : 'נקודת ביקורת';
@@ -144,9 +147,11 @@ function PathRow({
         ? `הושלם · דיוק ${Math.round(best * 100)}%`
         : 'הושלם'
       : status === 'current'
-        ? isLesson
-          ? 'השיעור הבא'
-          : 'אתגר דיבור'
+        ? reviewFirst
+          ? 'קודם חזרה קצרה'
+          : isLesson
+            ? 'השיעור הבא'
+            : 'אתגר דיבור'
         : 'נעול';
   const testID = `lesson-row-${isLesson ? lessonId : `checkpoint-${step.kind === 'checkpoint' ? step.unitId : ''}`}`;
 
@@ -188,7 +193,7 @@ function PathRow({
             paddingVertical: theme.space.s2,
           }}
         >
-          <AppText variant="heSmall" color="primary">התחילו</AppText>
+          <AppText variant="heSmall" color="primary">{reviewFirst ? 'לחזרה' : 'התחילו'}</AppText>
         </View>
       ) : null}
     </Pressable>
@@ -420,19 +425,37 @@ export default function LearnScreen() {
     }, [jumpToNext, nextIndex]),
   );
 
-  const onContinue = async () => {
+  /**
+   * ADR 0009: while a review is due, the next new step waits for it. True when the review was opened instead.
+   * A review that cannot be built (no exercise for the due items) must not block the path.
+   */
+  const reviewFirst = async (): Promise<boolean> => {
     const state = useAppStore.getState();
-    let action = state.continueAction();
-    // A review that cannot be built (no exercise for the due items) must not block the path: carry on as if none were due.
-    if (action.kind === 'review' && !(await state.startReview(new Date()))) {
-      action = continueAction({ path: state.steps, state: state.path, dueReviewCount: 0 });
-    }
+    if (state.continueAction().kind !== 'review' || !(await state.startReview(new Date()))) return false;
+    router.push('/review');
+    return true;
+  };
+
+  // Replaying a finished step is always allowed; only the current (new) step waits for a due review.
+  const openStep = async (lessonId: string, index: number) => {
+    if (index === useAppStore.getState().path.nextIndex && (await reviewFirst())) return;
+    return open(lessonId, index);
+  };
+  const openStepCheckpoint = async (unitId: string) => {
+    const state = useAppStore.getState();
+    const current = state.steps[state.path.nextIndex];
+    if (current?.kind === 'checkpoint' && current.unitId === unitId && (await reviewFirst())) return;
+    return openCheckpoint(unitId);
+  };
+
+  const onContinue = async () => {
+    if (await reviewFirst()) return;
+    const state = useAppStore.getState();
+    const action = continueAction({ path: state.steps, state: state.path, dueReviewCount: 0 });
 
     switch (action.kind) {
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
-      case 'review':
-        return router.push('/review');
       case 'checkpoint':
         return openCheckpoint(action.unitId);
       case 'finished':
@@ -514,8 +537,8 @@ export default function LearnScreen() {
                       items={u.items}
                       state={states[ui]!}
                       doneCount={doneCount}
-                      onOpen={open}
-                      onOpenCheckpoint={openCheckpoint}
+                      onOpen={openStep}
+                      onOpenCheckpoint={openStepCheckpoint}
                       anchorRef={nextRowRef}
                     />
                   );

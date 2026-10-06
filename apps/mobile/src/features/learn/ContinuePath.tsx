@@ -30,7 +30,9 @@ export function useContinueAction(): ContinueAction {
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
   const dueCount = useAppStore((s) => s.dueCount);
-  return continueAction({ path: steps, state: { nextIndex }, dueReviewCount: dueCount });
+  // The same inputs as the store's `continueAction()`, so the caption always names where Continue really goes.
+  const reviewPressure = useAppStore((s) => s.reviewPressure);
+  return continueAction({ path: steps, state: { nextIndex }, dueReviewCount: dueCount, reviewPressure });
 }
 
 /** Primary Learn CTA: one Continue control plus a caption that names the next path step. */

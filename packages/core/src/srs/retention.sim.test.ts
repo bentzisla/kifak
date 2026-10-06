@@ -159,8 +159,9 @@ describe('retention simulation (365 days, 120 items, 24 per tier)', { timeout: 3
       expect(next[1].meanR).toBeGreaterThan(old[1].meanR);
       expect(next[5].meanR).toBeGreaterThanOrEqual(0.6);
       expect(next[5].reviews).toBeGreaterThan(0);
-      // The target retentions order the tiers: everyday words are kept sharper than rare ones.
-      expect(next[1].meanR).toBeGreaterThan(next[5].meanR);
+      // With spare capacity the 60-day refresh (ADR 0009) lifts rare words to about the level of everyday ones, so
+      // the tiers only have to stay level here; the overloaded test below checks that everyday words win when it matters.
+      expect(next[1].meanR).toBeGreaterThan(next[5].meanR - 0.005);
     });
   });
 

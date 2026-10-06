@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { replayCard } from '../sync';
 import {
   LEECH_LAPSES,
+  MAX_UNSEEN_DAYS,
   dueItems,
   isDue,
   isLeech,
@@ -37,6 +38,18 @@ describe('fsrs adapter', () => {
     expect(isDue(revived, days(30))).toBe(true);
     // reviewing a revived card works too
     expect(review(revived, 'easy', days(30)).reps).toBe(2);
+  });
+  it('an item not reviewed for 60 days is due even when FSRS scheduled it later (ADR 0009)', () => {
+    let c = newCard(t0);
+    let at = t0;
+    for (let i = 0; i < 6; i++) {
+      c = review(c, 'easy', at);
+      at = new Date(c.due);
+    }
+    const last = Date.parse(c.last_review!);
+    expect(Date.parse(c.due) - last).toBeGreaterThan(MAX_UNSEEN_DAYS * 86_400_000);
+    expect(isDue(c, new Date(last + 59 * 86_400_000))).toBe(false);
+    expect(isDue(c, new Date(last + 60 * 86_400_000))).toBe(true);
   });
   it('hard lands between again and good', () => {
     const learned = review(review(newCard(t0), 'good', t0), 'good', days(1));

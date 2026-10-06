@@ -33,7 +33,7 @@ All rules below are **pure functions in `packages/core`** (time passed in), dete
 
 - **Picking:** due items are ranked by `w × (1 − R(now))`, where R is FSRS retrievability, instead of "most overdue".
 - **Review pressure** = Σ `w/1.5` over due items. With only tier-3 items this equals the due count, so the ADR 0003 threshold carries over. Continue starts a review when review pressure ≥ 10.
-  - This is a **soft cap**: the next lesson can always be opened from the path.
+  - This is a **soft cap**: the next lesson can always be opened from the path. (Superseded by [ADR 0009](0009-refresh-unseen-items.md): a due review comes before the next new step, and an item not reviewed for 60 days is due.)
 - **Leeches:** an item with ≥ 4 lapses is re-taught. Its intro card is shown again inside the next review, followed by an easier (recognition) exercise.
 
 ### 3. Generated single-item review exercises
