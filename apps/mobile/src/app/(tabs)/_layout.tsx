@@ -2,6 +2,8 @@ import { Tabs } from 'expo-router';
 import type { ColorValue } from 'react-native';
 import { accountAvailable } from '@/features/account';
 import { AccountIcon } from '@/features/account/AccountIcon';
+// Binds the Friends store to the account for every tab route (clears the friends of an account that signs out or is deleted).
+import '@/features/friends/runtime';
 import { Icon, useTheme, type IconName } from '@/ui';
 
 // Line icons from the app's icon set. They take the tab tint, so icon and label always share one colour.
