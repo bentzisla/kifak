@@ -1,0 +1,74 @@
+/*
+ * Typed wrappers over the account API client's `request` for every friends endpoint (backend/api/README.md "Friends").
+ * Pure: `request` is passed in (the real one adds the bearer token and the single-flight refresh), and every response
+ * is parsed with the schemas of `packages/sync-protocol`, which are the wire format. A malformed answer is an error.
+ *
+ * Path ids are encoded, so an id from a link can never add a path segment.
+ */
+import {
+  AcceptInviteResponse,
+  BlocksResponse,
+  CreateInviteResponse,
+  FollowersResponse,
+  FollowingResponse,
+  FollowResponse,
+  InviteInfoResponse,
+  MeResponse,
+  SearchResponse,
+  UserSummary,
+  type ReportReason,
+  type UpdateMeRequest,
+} from '@app/sync-protocol';
+
+import type { ApiClient } from '../account/api';
+
+export type RequestFn = ApiClient['request'];
+
+export type MeUser = MeResponse['user'];
+
+const id = encodeURIComponent;
+
+export function createFriendsApi(request: RequestFn) {
+  return {
+    /** GET /v1/following: the list, the incoming requests and the followers count in one call. */
+    following: () => request('GET', '/v1/following', { schema: FollowingResponse }),
+    /** GET /v1/followers. */
+    followers: async () => (await request('GET', '/v1/followers', { schema: FollowersResponse })).followers,
+
+    /** POST /v1/follows/:userId. 409 `handle_required` when the caller has no handle. */
+    follow: (userId: string) => request('POST', `/v1/follows/${id(userId)}`, { schema: FollowResponse }),
+    /** DELETE /v1/follows/:userId: unfollows or cancels a request (204 always). */
+    unfollow: (userId: string) => request('DELETE', `/v1/follows/${id(userId)}`),
+    /** POST /v1/followers/:userId/approve. */
+    approve: (userId: string) => request('POST', `/v1/followers/${id(userId)}/approve`),
+    /** DELETE /v1/followers/:userId: removes a follower or declines a request, silently. */
+    removeFollower: (userId: string) => request('DELETE', `/v1/followers/${id(userId)}`),
+
+    /** GET /v1/users/search?handle=. The caller trims; a leading `@` is ignored by the server too. */
+    search: async (handle: string) => (await request('GET', `/v1/users/search?handle=${encodeURIComponent(handle)}`, { schema: SearchResponse })).users,
+    /** GET /v1/users/:userId/summary: full for oneself and active followed people, locked for everyone else. */
+    summary: (userId: string) => request('GET', `/v1/users/${id(userId)}/summary`, { schema: UserSummary }),
+
+    /** GET /v1/blocks. */
+    blocked: async () => (await request('GET', '/v1/blocks', { schema: BlocksResponse })).blocked,
+    block: (userId: string) => request('POST', `/v1/blocks/${id(userId)}`),
+    unblock: (userId: string) => request('DELETE', `/v1/blocks/${id(userId)}`),
+
+    /** POST /v1/invites: the caller's permanent code and link (created on the first call). */
+    createInvite: () => request('POST', '/v1/invites', { schema: CreateInviteResponse }),
+    /** GET /v1/invites/:code: who the code belongs to. 404 for an unknown, malformed or blocked code. */
+    invite: (code: string) => request('GET', `/v1/invites/${id(code)}`, { schema: InviteInfoResponse }),
+    /** POST /v1/invites/:code/accept: follows the inviter. */
+    acceptInvite: (code: string) => request('POST', `/v1/invites/${id(code)}/accept`, { schema: AcceptInviteResponse }),
+
+    /** POST /v1/reports (204). */
+    report: (userId: string, reason: ReportReason) => request('POST', '/v1/reports', { body: { userId, reason } }),
+
+    /** GET /v1/me, for the handle and the two privacy switches. */
+    me: async (): Promise<MeUser> => (await request('GET', '/v1/me', { schema: MeResponse })).user,
+    /** PATCH /v1/me: handle, visibility, searchable (only the fields present change). */
+    updateMe: async (patch: UpdateMeRequest): Promise<MeUser> => (await request('PATCH', '/v1/me', { body: patch, schema: MeResponse })).user,
+  };
+}
+
+export type FriendsApi = ReturnType<typeof createFriendsApi>;
