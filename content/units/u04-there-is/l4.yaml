@@ -46,6 +46,7 @@ exercises:
     heTranslit: בִּדְּהַא אַהְוֶה, עִנְדְהַא ג'ַוַּאל
 - kind: grammar_tip
 - kind: fill_gap
+  meaningHe: יש ויי-פיי?
   sentence:
     ar: في واي فاي؟
     heTranslit: פִי וַאי פַאי?
@@ -57,6 +58,7 @@ exercises:
   answer: 0
   explainHe: 'ויי-פיי הוא משהו שקיים במקום, לא שייך לאדם מסוים, לכן في.'
 - kind: fill_gap
+  meaningHe: יש לי מטען
   sentence:
     ar: أنا عندي شاحن
     heTranslit: אַנַא עִנְדִי שַאחֶן
@@ -67,6 +69,7 @@ exercises:
   answer: 1
   explainHe: 'המטען שייך לך ("אצלי"), לכן عندي. أنا רק מדגישה — אפשר גם בלעדיה.'
 - kind: fill_gap
+  meaningHe: לסמירה יש נייד
   sentence:
     ar: سميرة عندها جوّال
     heTranslit: סַמִירַה עִנְדְהַא ג'ַוַּאל
@@ -78,7 +81,7 @@ exercises:
   answer: 0
   explainHe: 'סמירה היא "היא", לכן ـها: عندها = יש לה. ـو (عنده) היה מתאים לגבר.'
 - kind: tile_build
-  promptHe: 'כרים: יש לו מטען'
+  promptHe: לכרים יש מטען
   explainHe: 'כרים הוא "הוא", לכן عنده (ـو) ולא عندها.'
   answer:
     ar: كريم عنده شاحن

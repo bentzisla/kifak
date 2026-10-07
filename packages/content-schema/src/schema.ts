@@ -114,7 +114,8 @@ export const Exercise = z.discriminatedUnion("kind", [
     answersTranslit: z.array(z.string()).optional(),
   }),
   ex("match_pairs", { pairs: z.array(z.strictObject({ ar: ArText, he: z.string() })).min(2) }),
-  ex("fill_gap", { sentence: ArText, gapIndex: idx, options: z.array(z.string()), answer: idx }),
+  // meaningHe: what the full sentence means, so only one option fits.
+  ex("fill_gap", { sentence: ArText, gapIndex: idx, options: z.array(z.string()), answer: idx, meaningHe: z.string().optional() }),
   ex("speak", { target: ArText, promptHe: z.string().optional() }),
   ex("speak_respond", { questionAudio: ArText, expected: z.array(ArText).min(1), promptHe: z.string() }),
   ex("what_would_you_say", { situationHe: z.string(), options: z.array(ArText), answer: idx }),

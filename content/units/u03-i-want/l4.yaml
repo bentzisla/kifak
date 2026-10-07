@@ -29,6 +29,7 @@ exercises:
   item: c.ma_biddi
 - kind: grammar_tip
 - kind: fill_gap
+  meaningHe: ג'ודי רוצה מיץ
   sentence:
     ar: جودي بدّها عصير
     heTranslit: ג'וּדִי בִּדְּהַא עַצִיר
@@ -40,6 +41,7 @@ exercises:
   - بدّو
   answer: 1
 - kind: fill_gap
+  meaningHe: כרים רוצה קפה
   sentence:
     ar: كريم بدّو قهوة
     heTranslit: כַּרִים בִּדּוֹ אַהְוֶה
@@ -51,6 +53,7 @@ exercises:
   - بدّي
   answer: 1
 - kind: fill_gap
+  meaningHe: כרים, אתה רוצה סוכר?
   sentence:
     ar: يا كريم بدّك سكّر؟
     heTranslit: יַא כַּרִים בִּדַּכּ סֻכַּר?

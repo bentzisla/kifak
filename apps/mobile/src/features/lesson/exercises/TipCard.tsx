@@ -24,7 +24,7 @@ export function TipCard({ exercise, gender }: ExerciseProps<'tip_card'>) {
             {RLM + markArabic(exercise.titleHe)}
           </AppText>
         </View>
-        <TipBody text={exercise.bodyHe} />
+        <TipBody text={exercise.bodyHe} relaxed />
       </Card>
       {(exercise.examples ?? []).map((ex, i) => (
         <Card key={i} variant="flat" style={styles.example}>
@@ -40,7 +40,7 @@ export function TipCard({ exercise, gender }: ExerciseProps<'tip_card'>) {
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4 },
-  card: { gap: space.s3 },
+  card: { gap: space.s4 },
   titleRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
   example: { flexDirection: 'row', alignItems: 'center', gap: space.s4 },
 });

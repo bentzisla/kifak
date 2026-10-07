@@ -19,16 +19,15 @@ import type { ExerciseProps } from '../types';
 import { Avatar, SceneHeader, speakerTint, type CharacterLike } from './dialogue/parts';
 
 const TYPING_MS = 700;
-const RIGHT_FEEDBACK_MS = 900;
-const WRONG_FEEDBACK_MS = 2200;
 
 type Colors = ReturnType<typeof useTheme>['theme']['colors'];
 
 /**
  * dialogue: a chat. Each speaker has a name and avatar; successive characters sit on opposite sides so a
  * story is not one person the whole way. Character lines type, then play, and stay until "הבא" (`dialogue-next`).
- * Learner `userTask` lines wait for select / tiles / speak. Each user line gets in-bubble ✓/✗; the whole
- * dialogue is graded once at the end.
+ * Learner `userTask` lines wait for select / tiles / speak. Each user line gets in-bubble ✓/✗ and also stays
+ * until "הבא": nothing moves on by itself, and only the button advances (a tap on a bubble is for reading it).
+ * The whole dialogue is graded once at the end.
  */
 export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disabled, skipSpeaking, onIntraProgress }: ExerciseProps<'dialogue'>) {
   const { theme } = useTheme();
@@ -92,8 +91,10 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
   }, [cur, isDone, lines.length, onIntraProgress]);
 
   const onNext = () => {
-    if (!line || isTask) return;
-    if (phase === 'typing') showNow.current();
+    if (!line) return;
+    if (isTask) {
+      if (results[cur] !== undefined && results[cur] !== 'skipped') advance();
+    } else if (phase === 'typing') showNow.current();
     else advance();
   };
 
@@ -115,7 +116,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
     setAnswers((a) => [...a, answer]);
     setResults((r) => ({ ...r, [index]: skipped ? 'skipped' : res }));
     if (!skipped) (res.verdict === 'wrong' ? wrongHaptic : correctHaptic)();
-    setTimeout(() => setCur((x) => x + 1), skipped ? 300 : res.verdict === 'wrong' ? WRONG_FEEDBACK_MS : RIGHT_FEEDBACK_MS);
+    if (skipped) setTimeout(advance, 300);
   };
 
   useEffect(() => {
@@ -149,7 +150,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
         </AppText>
       </View>
       <SceneHeader cast={cast} learnerLabel={learnerLabel} currentSpeaker={currentSpeaker} />
-      <Pressable onPress={onNext} accessibilityLabel="הבא" style={styles.chat} disabled={!line || isTask}>
+      <View style={styles.chat}>
         {lines.slice(0, shownCount).map((l, i) => {
           const mine = l.speaker === 'user';
           const isLast = i === cur;
@@ -189,8 +190,8 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
             />
           );
         })}
-      </Pressable>
-      {line && !isTask && !isDone && <Button title="הבא" variant="secondary" onPress={onNext} testID="dialogue-next" />}
+      </View>
+      {line && !isDone && (!isTask || (results[cur] !== undefined && results[cur] !== 'skipped')) && <Button title="הבא" variant="secondary" onPress={onNext} testID="dialogue-next" />}
       {isTask && line && !answered(cur) && (
         <View style={styles.task} testID="dialogue-task">
           <TaskArea

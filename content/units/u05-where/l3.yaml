@@ -87,7 +87,7 @@ exercises:
   - البيت
   explainHe: 'وبعدين = و ("ו") + بعدين ("אחר כך"): שני חלקים שנשמעים כמילה אחת.'
 - kind: tile_build
-  promptHe: הבית שם, שמאלה
+  promptHe: הבית שם, משמאל
   answer:
     ar: البيت هناك، شمال
     heTranslit: אִלְבֵּית הֻנַאכּ, שְמַאל

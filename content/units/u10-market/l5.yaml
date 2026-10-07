@@ -52,11 +52,11 @@ exercises:
 - kind: intro_card
   item: w.battikh
 - kind: tip_card
-  titleHe: חלאס, אבל עם ח'
+  titleHe: "{ar:خلص} היא חלאס, עם ח'"
   bodyHe: |-
-    {ar:خلص} זה "חלאס" — זהו, נגמר.
-    בעברית אומרים עם ח; בערבית שומעים ח' ({ar:خ}).
-    - {ar:خلص، بكفّي} = זהו, מספיק
+    {ar:خلص} (זהו, נגמר) היא ה"חלאס" מהעברית.
+    בעברית אומרים ח רגילה, ובערבית האות {ar:خ} נשמעת ח'.
+    {ar:خلص، بكفّي} (זהו, מספיק)
   examples:
   - ar: خلص، بكفّي
     heTranslit: חַ'לַצ, בִּכַּפִּי
@@ -177,14 +177,14 @@ exercises:
       heTranslit: מַע אִסַּלַאמֶה!
 - kind: dialogue
   lines:
-  - speaker: samira
+  - speaker: karim
     text:
       ar: هاد دكّان أبو سمير في عكا. أنا هون هلّق.
       heTranslit: הַאד דֻכַּאן אַבּוּ סַמִיר פִי עַכַּא. אַנַא הוֹן הַלַּא.
-  - speaker: samira
+  - speaker: abu_samir
     text:
-      ar: كريم هون كمان. بدّو بندورة.
-      heTranslit: כַּרִים הוֹן כַּמַאן. בִּדּוֹ בַּנְדוֹרַה.
+      ar: أهلين يا كريم! شو بدّك؟
+      heTranslit: אַהְלֵין יַא כַּרִים! שוּ בִּדַּכּ?
   - speaker: karim
     text:
       ar: "أعطيني كيلو بندورة. قدّيش الكيلو؟"
@@ -229,10 +229,10 @@ exercises:
     text:
       ar: "تعال، تفضّل. يلّا، خلص."
       heTranslit: "תַעַאל, תְפַצַּ'ל. יַלַּא, חַ'לַצ."
-  - speaker: samira
+  - speaker: karim
     text:
-      ar: كريم عنده عشرة شيكل بس. يسلمو!
-      heTranslit: כַּרִים עִנְדוֹ עַשְׁרַה שֵיכֶּל בַּס. יִסְלַמוּ!
+      ar: عندي عشرة شيكل بس. يسلمو!
+      heTranslit: עִנְדִי עַשְׁרַה שֵיכֶּל בַּס. יִסְלַמוּ!
 - kind: translate_select
   promptHe: מה כרים מבקש בהתחלה?
   options:

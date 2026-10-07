@@ -34,6 +34,7 @@ exercises:
   - ar: ما في
     heTranslit: מַא פִי
 - kind: fill_gap
+  meaningHe: איפה הבנק?
   sentence:
     ar: وين البنك؟
     heTranslit: וֵין אִלְבַּנְכּ?
@@ -44,6 +45,7 @@ exercises:
   - قريب
   answer: 0
 - kind: fill_gap
+  meaningHe: קרוב מכאן
   sentence:
     ar: قريب من هون
     heTranslit: אַרִיב מִן הוֹן
@@ -55,6 +57,7 @@ exercises:
   answer: 0
   explainHe: 'אחרי قريب בא من ואז המקום: "קרוב ל-". قريب לא משתנה לפי מי שמדבר או מי שמדברים אליו — מילות מקום לא מתכופפות.'
 - kind: fill_gap
+  meaningHe: לא רחוק
   sentence:
     ar: مش بعيد
     heTranslit: מִש בַּעִיד

@@ -33,6 +33,7 @@ exercises:
   - ar: مهندس / مهندسة
     heTranslit: מְהַנְדֶס / מְהַנְדְסֶה
 - kind: fill_gap
+  meaningHe: קוראים לי כרים. אני מהנדס
   explainHe: "כרים גבר, לכן {ar:مهندس} בלי ـة."
   sentence:
     ar: أنا اسمي كريم. أنا مهندس
@@ -43,6 +44,7 @@ exercises:
   - مهندسة
   answer: 0
 - kind: fill_gap
+  meaningHe: קוראים לי סמירה. אני סטודנטית
   explainHe: "סמירה אישה, לכן {ar:طالبة} עם ـة."
   sentence:
     ar: أنا اسمي سميرة. أنا طالبة
@@ -53,6 +55,7 @@ exercises:
   - طالبة
   answer: 1
 - kind: fill_gap
+  meaningHe: קוראים לי סמירה. אני אחות (בבית חולים)
   explainHe: "סמירה אישה, לכן {ar:ممرّضة} עם ـة."
   sentence:
     ar: أنا اسمي سميرة. أنا ممرّضة

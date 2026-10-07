@@ -187,7 +187,7 @@ const tooManySpeakers = mutated((edit) => {
     for (const id of extraIds) lines.push({ speaker: id, text: { ar: 'مرحبا', heTranslit: 'marhaba' } });
   });
 });
-check('dialogue with more speakers than the cast is an error', hasErr(tooManySpeakers, /max 6 so the learner can follow/));
+check('dialogue with more speakers than the cast is an error', hasErr(tooManySpeakers, /max 2 so the learner can follow/));
 const threeCp = mutated((edit) => {
   edit('characters.yaml', (d) => {
     for (const id of extraIds) d.characters.push({ id, name: id, gender: 'm', voiceIds: [id] });
@@ -204,7 +204,7 @@ const threeCp = mutated((edit) => {
     };
   });
 });
-check('checkpoint with more speakers than the cast is an error', hasErr(threeCp, /max 6 so the learner can follow/));
+check('checkpoint with more speakers than the cast is an error', hasErr(threeCp, /max 2 so the learner can follow/));
 
 console.log('misc');
 const noTranslit = mutated((edit) => edit(L1, (d) => { delete d.exercises.find((e) => e.kind === 'read_select').prompt.heTranslit; }));

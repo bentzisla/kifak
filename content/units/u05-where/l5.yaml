@@ -122,7 +122,7 @@ exercises:
     heTranslit: הֻנַאכּ, שְמַאל
   - ar: هناك
     heTranslit: הֻנַאכּ
-  promptHe: 'שואלים אתכם איפה הבנק. הצביעו ואמרו: שם, שמאלה.'
+  promptHe: 'שואלים אתכם איפה הבנק. הצביעו ואמרו: שם, משמאל.'
 - kind: speak_respond
   questionAudio:
     ar: وين المطعم؟
