@@ -3,10 +3,12 @@ import {
   EXTRA_PRACTICE_ITEMS,
   PRACTICE_MAX_ITEMS,
   buildReviewLesson,
+  isDue,
   leechItems,
   pickExtraPracticeItems,
-  pickPracticeItems,
+  rankByPriority,
   recordActivity,
+  testedItems,
   type CardJson,
   type SessionSummary,
 } from '@app/core';
@@ -16,7 +18,7 @@ import { course, lexicon } from '../content';
 import { importanceOfId } from '../importance';
 import { newId } from '../ids';
 import { writeSession } from '../persist';
-import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, snapshotOf, statesOf, today } from './helpers';
+import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, reviewStatesOf, snapshotOf, statesOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshItems } from './refresh';
 import type { AppState } from './types';
@@ -84,6 +86,17 @@ function buildReview(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>,
 }
 
 /**
+ * `buildReview` for the first `PRACTICE_MAX_ITEMS` of `ranked` that get an exercise. An item no exercise can test is
+ * passed over, so it never takes the place of one that can be reviewed (and a review is never built around it).
+ */
+function buildReviewOfFirst(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>, cards: Record<string, CardJson>, ranked: readonly string[], now: Date): Lesson {
+  const wide = buildReview(state, cards, ranked, now);
+  const tested = new Set(wide.exercises.flatMap((e) => testedItems(e, lexicon)));
+  const items = ranked.filter((id) => tested.has(id)).slice(0, PRACTICE_MAX_ITEMS);
+  return items.length === ranked.length ? wide : buildReview(state, cards, items, now);
+}
+
+/**
  * The store update that makes `lesson` the review in progress, with the numbers that come from `cards`; an empty lesson
  * clears the review instead, so a failed build can never replay a stale one.
  */
@@ -99,16 +112,17 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
 
   async startReview(now) {
     const cards = await getRepo().getCards();
-    const states = statesOf(cards);
+    const states = reviewStatesOf(cards);
     // Clear any earlier review so a failed build can never replay a stale one.
     if (states.length === 0) {
       set({ reviewLesson: undefined });
       return undefined;
     }
-    const due = pickPracticeItems(states, now, PRACTICE_MAX_ITEMS, { importanceOf: importanceOfId });
+    const due = rankByPriority(states.filter((s) => isDue(s.card, now)), now, importanceOfId);
     const extra = due.length === 0;
-    const picked = extra ? pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }) : due;
-    const lesson = buildReview(get(), cards, picked.map((p) => p.itemId), now);
+    const lesson = extra
+      ? buildReview(get(), cards, pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }).map((p) => p.itemId), now)
+      : buildReviewOfFirst(get(), cards, due.map((p) => p.itemId), now);
     const patch = reviewPatch(lesson, cards, now, extra);
     set(patch);
     return patch.reviewLesson;
@@ -128,12 +142,12 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
 
   async startSectionRefresh(now) {
     const cards = await getRepo().getCards();
-    const items = sectionRefreshItems({ ...get(), cards }, now).slice(0, PRACTICE_MAX_ITEMS);
+    const items = sectionRefreshItems({ ...get(), cards }, now);
     if (items.length === 0) {
       set({ reviewLesson: undefined });
       return undefined;
     }
-    const patch = reviewPatch(buildReview(get(), cards, items, now), cards, now, false);
+    const patch = reviewPatch(buildReviewOfFirst(get(), cards, items, now), cards, now, false);
     set(patch);
     return patch.reviewLesson;
   },

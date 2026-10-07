@@ -2,6 +2,7 @@ import { REFRESH_MIN_ITEMS, unusedItems, type PathStep } from '@app/core';
 
 import { course } from '../content';
 import { importanceOfId } from '../importance';
+import { reviewStatesOf } from '../reviewable';
 import type { AppState } from './types';
 
 const unitOfStep = (step: PathStep): string => (step.kind === 'lesson' ? step.lessonId.split('.')[0]! : step.unitId);
@@ -30,7 +31,7 @@ export function finishedSectionId(steps: readonly PathStep[], nextIndex: number)
  */
 export function sectionRefreshItems(state: Pick<AppState, 'steps' | 'path' | 'cards' | 'lessonProgress'>, now: Date): string[] {
   if (finishedSectionId(state.steps, state.path.nextIndex) === undefined) return [];
-  const states = Object.entries(state.cards).map(([itemId, card]) => ({ itemId, card }));
+  const states = reviewStatesOf(state.cards);
   const unused = unusedItems(states, now, {
     lessonCompletedAt: Object.values(state.lessonProgress).map((p) => p.completedAt),
     importanceOf: importanceOfId,

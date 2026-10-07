@@ -10,7 +10,7 @@ export type PathStep =
 export type PathState = { nextIndex: number };
 export type StepStatus = 'done' | 'current' | 'locked';
 
-/** ADR 0003: Continue starts a review once this many items are due. */
+/** ADR 0003: Continue starts a review once this many items are due. The app no longer passes due counts (ADR 0009 §2, withdrawn). */
 export const REVIEW_DUE_THRESHOLD = 10;
 
 export type ContinueAction =

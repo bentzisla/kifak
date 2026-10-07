@@ -3,6 +3,7 @@ import {
   CHECKPOINT_PASS_XP,
   REVIEW_XP_MIN,
   checkpointLessonId,
+  isReviewableItem,
   newCard,
   review,
   stepIdOf,
@@ -279,7 +280,8 @@ describe('recordReviewResult', () => {
 
 const zeroLevels = { recognition: 0, production: 0, listening: 0, speaking: 0 };
 const isWord = (id: string) => lexicon[id]!.kind === 'word';
-const idsWithImportance = (tier: number) => Object.keys(lexicon).filter((id) => lexicon[id]!.importance === tier);
+/** Items a review can test (frames, grammar items and chunks with a blank are never due). */
+const idsWithImportance = (tier: number) => Object.keys(lexicon).filter((id) => lexicon[id]!.importance === tier && isReviewableItem(lexicon[id]!));
 const outcomes = (skill: SkillOutcome['skill'], n: number, firstTryCorrect = true): SkillOutcome[] =>
   Array.from({ length: n }, () => ({ skill, firstTryCorrect, weight: 1 }));
 
@@ -730,33 +732,33 @@ describe('recordReviewResult: what the learner earned', () => {
   });
 });
 
-describe('review pressure and Continue (ADR 0008 §2)', () => {
+describe('review pressure (ADR 0008 §2); Continue never waits for a due review (ADR 0009 §2, withdrawn)', () => {
   const t0 = day1;
   const nowDue = day2;
 
-  async function expectContinue(ids: readonly string[], kind: 'review' | 'lesson', dueCount: number, pressure: number) {
+  async function expectPressure(ids: readonly string[], dueCount: number, pressure: number) {
     await store().init();
     await seedCards(ids, t0);
     await store().refreshDue(nowDue);
 
     expect(store().dueCount).toBe(dueCount);
     expect(store().reviewPressure).toBeCloseTo(pressure, 6);
-    expect(store().continueAction().kind).toBe(kind);
+    expect(store().continueAction().kind).toBe('lesson');
   }
 
-  it('7 due everyday words (tier 1) are pressure 14: Continue starts a review although only 7 are due', async () => {
-    await expectContinue(idsWithImportance(1).slice(0, 7), 'review', 7, 14);
+  it('7 due everyday words (tier 1) are pressure 14', async () => {
+    await expectPressure(idsWithImportance(1).slice(0, 7), 7, 14);
   });
 
-  it('12 due rare words (tier 5) are pressure 5.6: Continue goes on with the next lesson although 12 are due', async () => {
-    await expectContinue(idsWithImportance(5).slice(0, 12), 'lesson', 12, (12 * 0.7) / 1.5);
+  it('12 due rare words (tier 5) are pressure 5.6', async () => {
+    await expectPressure(idsWithImportance(5).slice(0, 12), 12, (12 * 0.7) / 1.5);
   });
 
-  it('with only tier-3 items the pressure is the due count, so 10 start a review and 9 do not', async () => {
+  it('with only tier-3 items the pressure is the due count', async () => {
     const tier3 = idsWithImportance(3);
-    await expectContinue(tier3.slice(0, 10), 'review', 10, 10);
+    await expectPressure(tier3.slice(0, 10), 10, 10);
     await store().resetProgress();
-    await expectContinue(tier3.slice(0, 9), 'lesson', 9, 9);
+    await expectPressure(tier3.slice(0, 9), 9, 9);
   });
 
   it('is recomputed with the day: items that are not due yet add nothing', async () => {
@@ -769,7 +771,7 @@ describe('review pressure and Continue (ADR 0008 §2)', () => {
 
     await store().refreshDay(nowDue);
     expect(store().reviewPressure).toBe(14);
-    expect(store().continueAction().kind).toBe('review');
+    expect(store().continueAction().kind).toBe('lesson');
   });
 });
 
