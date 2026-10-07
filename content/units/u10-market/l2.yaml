@@ -38,13 +38,9 @@ exercises:
 - kind: intro_card
   item: c.addesh_elkeelo
 - kind: tip_card
-  titleHe: ⚠ כיס? לא!
+  titleHe: ⚠ {ar:كيس} היא שקית, לא כיס
   bodyHe: |-
-    {ar:كيس} נשמע כמו "כיס", אבל זו שקית.
-    - {ar:كيس} = שקית
-    - {ar:كيلو} = קילו (כמו בעברית)
-    - {ar:ليمون} = לימון
-    - {ar:زيتون} = זיתים
+    {ar:كيس} נשמעת כמו "כיס", אבל פירושה שקית.
   examples:
   - ar: كيس
     heTranslit: כִּיס

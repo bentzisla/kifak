@@ -91,7 +91,7 @@ type Exercise =
   | { kind: "type_translit"; prompt: ArText; answers: string[] }                                 // type HE transliteration
   | { kind: "listen_type"; audio: ItemId | ArText; answers: string[]; answersTranslit?: string[] } // dictation, AR or HE transliteration
   | { kind: "match_pairs"; pairs: { ar: ArText; he: string }[] }                                 // 4–5 pairs
-  | { kind: "fill_gap"; sentence: ArText; gapIndex: number; options: string[]; answer: number }
+  | { kind: "fill_gap"; sentence: ArText; gapIndex: number; options: string[]; answer: number; meaningHe?: string } // meaningHe: Hebrew meaning of the full sentence, shown so only one option fits
   | { kind: "speak"; target: ArText; promptHe?: string }                                         // repeat / say
   | { kind: "speak_respond"; questionAudio: ArText; expected: ArText[]; promptHe: string }      // answer a spoken question
   | { kind: "what_would_you_say"; situationHe: string; options: ArText[]; answer: number }

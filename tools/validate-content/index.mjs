@@ -389,10 +389,10 @@ function uniqueSpeakers(lines) {
 }
 
 /**
- * A scene may use the whole cast (the named characters plus the learner). Each bubble is labelled,
- * so the learner can follow more than one person. Not in docs/05 §2; Zod stays unchanged.
+ * A scene has two speakers at most, the learner included: with more, the learner loses track of who
+ * is talking. Not in docs/05 §2; Zod stays unchanged.
  */
-const MAX_SPEAKERS = 6;
+const MAX_SPEAKERS = 2;
 function validateSpeakerCap(ctx, file, lines, where) {
   const ids = uniqueSpeakers(lines);
   if (ids.length > MAX_SPEAKERS) {

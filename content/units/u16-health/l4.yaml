@@ -32,14 +32,14 @@ exercises:
   item: c.mish_ta3baan
 - kind: grammar_tip
 - kind: tip_card
-  titleHe: חום, לא ברד
+  titleHe: עייף או עייפה
   bodyHe: |-
-    {ar:عندي سخونة} = יש לי חום.
-    {ar:عندي برد} = יש לי צינון. לא ברד.
-    {ar:عند الدكتور} = אצל הרופא.
-    {ar:مش تعبان} = אני לא עייף.
-    הראש {ar:بوجعني}. היד {ar:بتوجعني}.
-    אני {ar:تعبان} או {ar:تعبانة}.
+    גבר אומר על עצמו {ar:تعبان}, ואישה אומרת {ar:تعبانة}.
+- kind: tip_card
+  titleHe: ⚠ {ar:برد} היא צינון, לא ברד
+  bodyHe: |-
+    {ar:عندي سخونة} (יש לי חום)
+    {ar:عندي برد} (יש לי צינון), ולא ברד.
   examples:
   - ar: عندي سخونة
     heTranslit: עִנְדִי סֻח'וּנֶה
@@ -48,6 +48,7 @@ exercises:
   - ar: راسي بوجعني
     heTranslit: רַאסִי בּוֹגַ'עְנִי
 - kind: fill_gap
+  meaningHe: הראש כואב לי
   sentence:
     ar: راسي بوجعني
     heTranslit: רַאסִי בּוֹגַ'עְנִי
@@ -59,6 +60,7 @@ exercises:
   answer: 1
   explainHe: "ראש זכר: {ar:بوجعني}. יד נקבה: {ar:بتوجعني}."
 - kind: fill_gap
+  meaningHe: אני עייפה
   sentence:
     ar: أنا تعبانة
     heTranslit: אַנַא תַּעְבַּאנֶה
@@ -70,6 +72,7 @@ exercises:
   answer: 1
   explainHe: דוברת אומרת על עצמה {ar:تعبانة}. דובר אומר {ar:تعبان}.
 - kind: fill_gap
+  meaningHe: אני לא עייף
   sentence:
     ar: أنا مش تعبان
     heTranslit: אַנַא מִש תַּעְבַּאן

@@ -37,6 +37,7 @@ exercises:
   - ar: شو يعني تمام؟
     heTranslit: שוּ יַעְנִי תַמַאם?
 - kind: fill_gap
+  meaningHe: למה לא?
   sentence:
     ar: ___ لأ؟
     heTranslit: ___ לַאא?
@@ -48,6 +49,7 @@ exercises:
   answer: 0
   explainHe: 'מילת השאלה פותחת את המשפט: ليش לأ؟ ("למה לא?"), בלי "האם" ובלי היפוך סדר.'
 - kind: fill_gap
+  meaningHe: מה זה?
   sentence:
     ar: ___ هاد؟
     heTranslit: ___ הַאד?
@@ -59,6 +61,7 @@ exercises:
   answer: 0
   explainHe: 'שוּ הַאד? = "מה זה?". בלי "הוא" באמצע ובלי פועל: מילת השאלה ואחריה המילה שעליה שואלים.'
 - kind: fill_gap
+  meaningHe: לא הבנתי
   sentence:
     ar: ___ فهمت
     heTranslit: ___ פְהִמְת

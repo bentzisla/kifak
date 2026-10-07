@@ -63,9 +63,20 @@ function RichLine({ line, variant, color }: { line: string; variant: 'heBody' | 
   );
 }
 
-export function TipBody({ text, variant = 'heBody', color }: { text: string; variant?: 'heBody' | 'heSmall'; color?: string }) {
+export function TipBody({
+  text,
+  variant = 'heBody',
+  color,
+  relaxed,
+}: {
+  text: string;
+  variant?: 'heBody' | 'heSmall';
+  color?: string;
+  /** More air between lines, for a full-screen card. */
+  relaxed?: boolean;
+}) {
   return (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, relaxed && styles.relaxed]}>
       {tipLines(text).map((raw, i) => {
         const item = raw.startsWith('- ');
         const line = RLM + markArabic(item ? raw.slice(2) : raw);
@@ -87,6 +98,7 @@ export function TipBody({ text, variant = 'heBody', color }: { text: string; var
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s2, alignSelf: 'stretch' },
+  relaxed: { gap: space.s4 },
   item: { flexDirection: rowFromRight, alignItems: 'flex-start', gap: space.s2 },
   text: { textAlign: 'auto' },
 });

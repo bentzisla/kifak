@@ -46,6 +46,7 @@ exercises:
       - ar: خمسطعش
         heTranslit: ח'ַמְסְטַעְש
   - kind: fill_gap
+    meaningHe: כמה עולה הקפה?
     sentence:
       ar: قدّيش القهوة؟
       heTranslit: אַדֵּיש אִלְאַהְוֶה?
@@ -56,6 +57,7 @@ exercises:
       - عندي
     answer: 0
   - kind: fill_gap
+    meaningHe: המיץ עולה שבעה שקלים
     sentence:
       ar: العصير سبعة شيكل
       heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל

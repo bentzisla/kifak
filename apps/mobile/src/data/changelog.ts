@@ -6,6 +6,17 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.2.18',
+    date: '2026-10-07',
+    items: [
+      'בשיחות ובסיפורים יש עכשיו שני דוברים לכל היותר',
+      'שורה בשיחה לא מתחלפת מעצמה: עוברים הלאה רק בלחיצה על "הבא", גם אחרי התשובה שלכם',
+      '"השלימו את המשפט" מראה מה המשפט אמור להגיד, כך שרק תשובה אחת מתאימה',
+      'כרטיסי ההסבר קצרים, מרווחים ופשוטים יותר, ובלי קודים פנימיים של יחידות',
+      'תיקוני ניסוח בעברית (למשל "הישיבה בשעה שתיים", "עושה ספורט")',
+    ],
+  },
+  {
     version: '1.2.17',
     date: '2026-10-07',
     items: [
