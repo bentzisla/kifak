@@ -72,7 +72,7 @@ export function GoalRing({ todayXp, goalXp, testID = 'goal-ring' }: { todayXp: n
           adjustsFontSizeToFit
           style={{ fontVariant: ['tabular-nums'], textAlign: 'center', maxWidth: SIZE - 2 * STROKE - 2 }}
         >
-          {`‎${done}/${goal}‎`}
+          {`\u200E${done}/${goal}\u200E`}
         </AppText>
       )}
     </View>
