@@ -52,5 +52,5 @@ export const NudgesResponse = z.object({ nudges: z.array(NudgeRow) });
 export type NudgesResponse = z.infer<typeof NudgesResponse>;
 
 /** POST /v1/nudges/seen (204): marks the caller's own nudges with these ids as seen. */
-export const NudgesSeenRequest = z.object({ ids: z.array(z.string().min(1)).min(1).max(50) });
+export const NudgesSeenRequest = z.object({ ids: z.array(z.string().min(1).max(64)).min(1).max(50) });
 export type NudgesSeenRequest = z.infer<typeof NudgesSeenRequest>;

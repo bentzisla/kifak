@@ -68,5 +68,7 @@ describe("nudge responses", () => {
     expect(ok(NudgesSeenRequest, { ids: Array.from({ length: 50 }, (_, i) => `n${i}`) })).toBe(true);
     expect(ok(NudgesSeenRequest, { ids: Array.from({ length: 51 }, (_, i) => `n${i}`) })).toBe(false);
     expect(ok(NudgesSeenRequest, { ids: [""] })).toBe(false);
+    expect(ok(NudgesSeenRequest, { ids: ["x".repeat(64)] })).toBe(true);
+    expect(ok(NudgesSeenRequest, { ids: ["x".repeat(65)] })).toBe(false);
   });
 });

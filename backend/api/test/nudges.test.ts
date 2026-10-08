@@ -179,6 +179,33 @@ describe("POST /v1/nudges and GET /v1/nudges", () => {
     expect(await countWhere("nudges", "from_id = ?", a.id)).toBe(1);
   });
 
+  it("refuses a `today` more than 2 days from the server's UTC date, before any other rule, and accepts it within 2 days", async () => {
+    const c = client();
+    const { a, b } = await pair(c);
+    for (const today of ["2030-01-01", "2026-10-17", "2026-10-11", "2020-01-01"]) {
+      const res = await nudge(c, a, { userId: b.id, today });
+      expect(res.status, today).toBe(400);
+      expect(errorOf(res).code).toBe("bad_local_day");
+    }
+    // Checked before the 404s too: the answer does not depend on the other person.
+    expect(errorOf(await nudge(c, a, { userId: UNKNOWN, today: "2030-01-01" })).code).toBe("bad_local_day");
+    expect(await countWhere("nudges", "from_id = ?", a.id)).toBe(0);
+    for (const today of ["2026-10-13", "2026-10-15"]) {
+      const other = await person(c, { name: "Other" });
+      await follow(c, a, other.id);
+      await follow(c, other, a.id);
+      expect((await nudge(c, a, { userId: other.id, today })).status, today).toBe(201);
+    }
+  });
+
+  it("accepts the edges, 2 days either way", async () => {
+    const c = client();
+    for (const today of ["2026-10-12", "2026-10-16"]) {
+      const { a, b } = await pair(c);
+      expect((await nudge(c, a, { userId: b.id, today })).status, today).toBe(201);
+    }
+  });
+
   it("needs a token on all three endpoints", async () => {
     const c = client();
     for (const [method, path] of [["POST", "/v1/nudges"], ["GET", "/v1/nudges"], ["POST", "/v1/nudges/seen"]] as const) {

@@ -5,6 +5,7 @@ import {
   type CreateNudgeResponse,
   type NudgesResponse,
 } from "@app/sync-protocol";
+import { dayDiff } from "@app/core";
 import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { db } from "../db/client";
@@ -19,6 +20,8 @@ import { cleanText } from "../lib/text";
 
 /** Unseen nudges GET returns (the newest). */
 const MAX_NUDGES_SHOWN = 20;
+/** `today` may differ from the server's UTC date by this many days either way (time zones justify 1; 2 is the margin). */
+const MAX_TODAY_DRIFT_DAYS = 2;
 
 /**
  * Nudges (ADR 0010 §2): a fixed message from one person to a friend who follows them back, while that friend has not
@@ -47,6 +50,11 @@ export function nudgeRoutes(deps: AppDeps) {
     if (!parsed.success) return apiError(c, 400, "bad_request", "Malformed request.");
     const body = parsed.data;
     const me = c.get("userId");
+    // `today` keys the one-per-day and 20-a-day limits and the already-studied check, so it must be a real day: a sender
+    // who may pick any day gets a fresh allowance for each.
+    if (Math.abs(dayDiff(deps.now().toISOString().slice(0, 10), body.today)) > MAX_TODAY_DRIFT_DAYS) {
+      return apiError(c, 400, "bad_local_day", "That day is not today.");
+    }
     if (body.userId === me) return notFound(c);
     const text = body.text === undefined ? undefined : cleanText(body.text);
     if (body.template === "custom" && !text) return apiError(c, 400, "bad_request", "Malformed request.");
