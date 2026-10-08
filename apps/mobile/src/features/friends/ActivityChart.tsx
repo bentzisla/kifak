@@ -3,7 +3,8 @@ import { View } from 'react-native';
 import { AppText, Card, useTheme } from '@/ui';
 
 import { copy } from './copy';
-import { activeDayCount, HE_WEEKDAY, type ActivityDay } from './display';
+import { DayBars } from './DayBars';
+import { activeDayCount, dayBarTotals, HE_WEEKDAY, type ActivityDay, type DayBar } from './display';
 
 const WEEK_SQUARE = 32;
 /** 10 of them and 9 gaps (236dp) fit a 320dp-wide phone inside the screen gutters and the card's own padding. */
@@ -52,12 +53,25 @@ function Square({ day, size, testID }: { day: ActivityDay; size: number; testID?
 /**
  * The friend's activity of the last 7 and 30 days as rows of day squares (docs/screens/friend-profile.md §3), under the
  * stats card and next to the dots of the current week, which stay. `week` and `month` come from `activityDays`, oldest
- * first and ending today. Each chart is one element for a screen reader, with its count.
+ * first and ending today. Each chart is one element for a screen reader, with its count. `bars` (from `recentDayBars`,
+ * ADR 0010) turns the 7-day row into bars of XP and sessions; without it (an older server) the row stays squares.
  */
-export function ActivityChart({ week, month, testID = 'friend-activity' }: { week: readonly ActivityDay[]; month: readonly ActivityDay[]; testID?: string }) {
+export function ActivityChart({
+  week,
+  month,
+  bars,
+  testID = 'friend-activity',
+}: {
+  week: readonly ActivityDay[];
+  month: readonly ActivityDay[];
+  bars?: readonly DayBar[] | null;
+  testID?: string;
+}) {
   const { theme } = useTheme();
   const weekActive = activeDayCount(week);
   const monthActive = activeDayCount(month);
+  const showBars = !!bars && bars.length > 0 && bars.every((b) => b.known);
+  const totals = showBars ? dayBarTotals(bars) : null;
   const rows = Array.from({ length: Math.ceil(month.length / MONTH_PER_ROW) }, (_, i) => month.slice(i * MONTH_PER_ROW, (i + 1) * MONTH_PER_ROW));
 
   return (
@@ -70,25 +84,34 @@ export function ActivityChart({ week, month, testID = 'friend-activity' }: { wee
         <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: theme.space.s3 }}>
           <AppText variant="heBodyStrong">{copy.profile.activity7Title}</AppText>
           <AppText variant="heSmall" color="textSecondary" testID={`${testID}-7-count`}>
-            {copy.profile.activityCount(weekActive, week.length)}
+            {totals ? copy.profile.weekTotals(totals.xp, totals.sessions) : copy.profile.activityCount(weekActive, week.length)}
           </AppText>
         </View>
-        <View
-          testID={`${testID}-7`}
-          accessible
-          accessibilityRole="image"
-          accessibilityLabel={copy.profile.activityA11y(weekActive, week.length)}
-          style={{ flexDirection: 'row', gap: GAP, alignSelf: 'flex-start' }}
-        >
-          {week.map((day) => (
-            <View key={day.day} style={{ width: WEEK_SQUARE, alignItems: 'center', gap: 2 }}>
-              <Square day={day} size={WEEK_SQUARE} testID={`${testID}-7-${day.day}-${day.active ? 'active' : 'idle'}${day.today ? '-today' : ''}`} />
-              <AppText variant="heCaption" color={day.today ? 'primary' : 'textTertiary'}>
-                {HE_WEEKDAY[day.weekday]}
-              </AppText>
-            </View>
-          ))}
-        </View>
+        {showBars ? (
+          <>
+            <DayBars days={bars} testID={`${testID}-7`} />
+            <AppText variant="heCaption" color="textTertiary" testID={`${testID}-7-legend`}>
+              {copy.profile.dayBarsLegend}
+            </AppText>
+          </>
+        ) : (
+          <View
+            testID={`${testID}-7`}
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel={copy.profile.activityA11y(weekActive, week.length)}
+            style={{ flexDirection: 'row', gap: GAP, alignSelf: 'flex-start' }}
+          >
+            {week.map((day) => (
+              <View key={day.day} style={{ width: WEEK_SQUARE, alignItems: 'center', gap: 2 }}>
+                <Square day={day} size={WEEK_SQUARE} testID={`${testID}-7-${day.day}-${day.active ? 'active' : 'idle'}${day.today ? '-today' : ''}`} />
+                <AppText variant="heCaption" color={day.today ? 'primary' : 'textTertiary'}>
+                  {HE_WEEKDAY[day.weekday]}
+                </AppText>
+              </View>
+            ))}
+          </View>
+        )}
       </View>
 
       <View style={{ gap: theme.space.s3 }}>
