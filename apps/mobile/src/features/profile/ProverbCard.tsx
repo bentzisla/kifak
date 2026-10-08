@@ -33,15 +33,17 @@ function Sparkle({ x, y, animate }: { x: number; y: number; animate: boolean }) 
 /** The hidden proverb card (a surprise: nothing in the app points to it). `proverb` null = closed. */
 export function ProverbCard({ proverb, onClose }: { proverb: Proverb | null; onClose: () => void }) {
   const { theme } = useTheme();
-  const [animate, setAnimate] = useState(false);
+  // null until the reduce-motion answer is known, so the sparkles never mount in the wrong state and flash.
+  const [animate, setAnimate] = useState<boolean | null>(null);
 
   useEffect(() => {
     if (!proverb) return;
+    setAnimate(null);
     correctHaptic();
     let live = true;
     AccessibilityInfo.isReduceMotionEnabled()
       .then((reduce) => live && setAnimate(!reduce))
-      .catch(() => undefined);
+      .catch(() => live && setAnimate(false))
     return () => {
       live = false;
     };
@@ -56,9 +58,10 @@ export function ProverbCard({ proverb, onClose }: { proverb: Proverb | null; onC
           style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl, padding: theme.space.s7, gap: theme.space.s4 }}
         >
           <View style={{ alignItems: 'center', justifyContent: 'center', paddingVertical: theme.space.s5 }}>
-            {SPARKLES.map((s, i) => (
-              <Sparkle key={`${i}-${animate}`} x={s.x} y={s.y} animate={animate} />
-            ))}
+            {animate !== null &&
+              SPARKLES.map((s, i) => (
+                <Sparkle key={i} x={s.x} y={s.y} animate={animate} />
+              ))}
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
               <ArabicText text={{ ar: 'مثل اليوم', heTranslit: '' }} tier="T0" size="M" />
               <AppText variant="heH2">·</AppText>

@@ -370,7 +370,12 @@ export function ProfileScreen() {
 
           <SectionTitle>אודות</SectionTitle>
           <Card style={{ gap: 8 }}>
-            <Pressable testID="version-line" onPress={onVersionTap}>
+            <Pressable
+              testID="version-line"
+              accessible={false}
+              onPress={onVersionTap}
+              style={Platform.OS === 'web' ? ({ cursor: 'default' } as object) : undefined}
+            >
               <AppText variant="heBody">{`גרסה ${version}`}</AppText>
             </Pressable>
             <AppText variant="heSmall" color="textSecondary">
