@@ -814,3 +814,22 @@ describe('recordEggDiscovery', () => {
     expect(await repo().countEvents()).toBe(0);
   });
 });
+
+describe('nudge prefs (ADR 0010)', () => {
+  it('are on and locked by default, are kept on the device and read back by init, and never write an event', async () => {
+    await store().init();
+    expect(store().nudgePrefs).toEqual({ nudgesEnabled: true, customNudgeUnlocked: false });
+
+    await store().setNudgePrefs({ customNudgeUnlocked: true });
+    await store().setNudgePrefs({ nudgesEnabled: false });
+    expect(store().nudgePrefs).toEqual({ nudgesEnabled: false, customNudgeUnlocked: true });
+    expect(JSON.parse((await repo().getKv('nudge_prefs'))!)).toEqual({ nudgesEnabled: false, customNudgeUnlocked: true });
+    expect(await repo().countEvents()).toBe(0);
+
+    useAppStore.setState({ nudgePrefs: { nudgesEnabled: true, customNudgeUnlocked: false } });
+    await store().init();
+    expect(store().nudgePrefs).toEqual({ nudgesEnabled: false, customNudgeUnlocked: true });
+
+    await store().setNudgePrefs({ nudgesEnabled: true, customNudgeUnlocked: false });
+  });
+});

@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand';
 
 import { buildPath } from '../content';
-import { loadEggDiscoveries, saveEggDiscoveries } from '../deviceState';
+import { defaultNudgePrefs, loadEggDiscoveries, saveEggDiscoveries, saveNudgePrefs, type NudgePrefs } from '../deviceState';
 import { newId } from '../ids';
 import { defaultPrefs, type UserPrefs } from '../repo';
 import { prefsEventFor } from '../sync';
@@ -24,10 +24,15 @@ export type PrefsSlice = {
    * first). A device-local number in the key/value store (like the challenge state): it never syncs and needs no migration.
    */
   recordEggDiscovery(): Promise<number>;
+
+  /** Device-only nudge switches (ADR 0010 §2): receiving nudges, and the unlocked free-text option. Never synced. */
+  nudgePrefs: NudgePrefs;
+  setNudgePrefs(partial: Partial<NudgePrefs>): Promise<void>;
 };
 
 export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set, get) => ({
   prefs: { ...defaultPrefs },
+  nudgePrefs: { ...defaultNudgePrefs },
 
   async completeOnboarding(partial) {
     const prefs: UserPrefs = { ...get().prefs, ...partial, onboarded: true };
@@ -68,5 +73,11 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
     const before = await loadEggDiscoveries(r);
     await saveEggDiscoveries(r, before + 1);
     return before;
+  },
+
+  async setNudgePrefs(partial) {
+    const next: NudgePrefs = { ...get().nudgePrefs, ...partial };
+    set({ nudgePrefs: next });
+    await saveNudgePrefs(getRepo(), next);
   },
 });
