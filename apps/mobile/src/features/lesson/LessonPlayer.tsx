@@ -294,6 +294,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <LessonHeader
           ratio={progress(session, session.phase === 'answering' ? intra : 0)}
+          done={session.completedGraded}
+          total={session.totalGraded}
           onClose={() => setExitOpen(true)}
           onExplanation={lastExplanation && session.phase === 'answering' ? () => setExplanationOpen(true) : undefined}
         />
