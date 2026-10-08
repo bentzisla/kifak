@@ -1,16 +1,13 @@
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { HISTORY_RANGES, historyXpSeries, toLocalDay, weekdaySun0, type HistoryRange } from '@app/core';
+import { HISTORY_RANGES, historyXpSeries, toLocalDay, type HistoryRange } from '@app/core';
 import { deviceTimeZone, useAppStore } from '@/data';
 import { DayBars } from '@/features/friends/DayBars';
 import { AppText, Card, useTheme } from '@/ui';
 
 import { ownDayBars } from './ownDayBars';
 import { SegmentedRow } from './parts';
-
-/** Hebrew weekday letters, Sunday first (civil week in this locale). */
-const HE_WEEKDAY = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'] as const;
 
 const CHART_H = 120;
 const ZERO_STUB = 4;
@@ -21,7 +18,6 @@ function heDate(day: string): string {
 }
 
 function barLabel(day: string, range: HistoryRange, index: number): string {
-  if (range === 7) return HE_WEEKDAY[weekdaySun0(day)] ?? '';
   if (index === 0 || index === range - 1 || index % 7 === 0) return heDate(day);
   return '';
 }

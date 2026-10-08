@@ -157,9 +157,9 @@ describe('path', () => {
       { lessonType: 'frame', unitTitleHe: 'שלום! מה נשמע?', unitNumber: 1 },
     );
     expect(lesson).toEqual({
-      caption: "שיעור 2 · תבניות · כ-4 דק'",
+      caption: "שיעור 2 · תבניות · כ-5 דק'",
       detail: 'יחידה 1 · שלום! מה נשמע?',
-      accessibilityLabel: "המשך, שיעור 2 · תבניות · כ-4 דק', יחידה 1 · שלום! מה נשמע?",
+      accessibilityLabel: "המשך, שיעור 2 · תבניות · כ-5 דק', יחידה 1 · שלום! מה נשמע?",
     });
     expect(continueLabel({ kind: 'checkpoint', unitId: 'u01' }, { unitTitleHe: 'שלום! מה נשמע?', unitNumber: 1 })).toEqual({
       caption: 'אתגר דיבור',

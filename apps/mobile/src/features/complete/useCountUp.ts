@@ -27,5 +27,6 @@ export function useCountUp(target: number): number {
     return () => cancelAnimationFrame(raf);
   }, [reduce, target]);
 
-  return value;
+  // Under reduce-motion the final number from the first frame, so it never shows "+0" and jumps.
+  return reduce ? target : value;
 }

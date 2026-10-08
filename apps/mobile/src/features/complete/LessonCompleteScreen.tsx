@@ -127,8 +127,9 @@ export default function LessonCompleteScreen() {
 
   // The longest run of consecutive correct answers, from 3 up (a summary restored without it shows nothing).
   const longestRun = summary.longestCorrectRun ?? 0;
+  // relative + zIndex: the Celebration stars paint above the opaque blocks that follow (goal card, new words).
   const stats = (
-    <View style={{ gap: theme.space.s3 }}>
+    <View style={{ gap: theme.space.s3, position: 'relative', zIndex: 1 }}>
       <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
         {/* LRM keeps the plus sign on the left of the digits in RTL ("+15", not "15+"). */}
         {stat(`\u200E+${shownXp}`, 'XP', 'complete-xp', 'text', { onLayout: setXpBox, a11y: `${xp} XP` })}
