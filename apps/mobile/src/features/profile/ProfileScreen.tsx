@@ -230,15 +230,6 @@ export function ProfileScreen() {
 
           <ProgressSummary />
 
-          <Pressable testID="open-words" accessibilityRole="button" onPress={() => router.push('/words')}>
-            <Card variant="raised" style={{ gap: 4 }}>
-              <AppText variant="heH3">המילים שלמדת</AppText>
-              <AppText variant="heSmall" color="textSecondary">
-                עברית וערבית. לחיצה על מילה מראה את התרגום, ומתג מחליף את הסדר.
-              </AppText>
-            </Card>
-          </Pressable>
-
           <LevelMap testID="profile-level-map" />
 
           <SectionTitle>הגדרות</SectionTitle>

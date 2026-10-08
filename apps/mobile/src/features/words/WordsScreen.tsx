@@ -7,6 +7,8 @@ import { Pressable, Text, View } from 'react-native';
 import { course, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
 import { SwitchRow } from '@/features/profile/parts';
+
+import { buildWordRows } from './learned';
 import { AppText, Card, Icon, Screen, useTheme, type } from '@/ui';
 
 /**
@@ -22,17 +24,13 @@ export function WordsScreen() {
   const [openId, setOpenId] = useState<string | null>(null);
   const { play, enabled } = useArabicAudio();
 
-  const rows = useMemo(() => {
-    const learned = new Set(learnedVocabulary({ lexicon, lessonOrder: lessonOrder(course), nextIndex }).map((item) => item.id));
-    return Object.values(lexicon)
-      .filter((item) => learned.has(item.id))
-      .map((item) => {
-        const text = resolveGender(item.text, gender);
-        return { id: item.id, he: heG(item.he[0] ?? '', gender), ar: text.ar, heTranslit: text.heTranslit, audio: item.text };
-      })
-      .filter((row) => row.he && row.ar)
-      .sort((a, b) => (arabicFirst ? a.ar : a.he).localeCompare(arabicFirst ? b.ar : b.he, arabicFirst ? 'ar' : 'he'));
-  }, [arabicFirst, gender, nextIndex]);
+  const rows = useMemo(
+    () =>
+      buildWordRows({ lexicon, lessonOrder: lessonOrder(course), nextIndex, gender }).sort((a, b) =>
+        (arabicFirst ? a.ar : a.he).localeCompare(arabicFirst ? b.ar : b.he, arabicFirst ? 'ar' : 'he'),
+      ),
+    [arabicFirst, gender, nextIndex],
+  );
 
   return (
     <Screen scroll>
