@@ -9,7 +9,7 @@
 **רכיבים:** קיימים: `Screen`, `Card`, `Button`, `AppText`, `Icon`, `ProgressBar`, `Choice` (`features/onboarding`), `SegmentedRow` (`features/profile/parts.tsx`). מ-03 §11.1 שעדיין לא בקוד: `Skeleton`, `ErrorState`, `Chip`, `Toast`, `Modal`, `IconButton`. מ-[account.md](account.md): `PersonAvatar`. מ-[friends.md](friends.md): `WeekDots`. **שינויים בקוד קיים (בלי שינוי מראה למשתמש עצמו):**
 - הפעילות ב-7 וב-30 הימים היא `ActivityChart` חדש ב-`features/friends` (שורת 7 הימים: עמודות `DayBars` של XP ושיעורים; 30 הימים: ריבועי ימים, בלי XP; ראו §3), לא שינוי של `ProgressHistory`.
 - `Stat` (מקומי היום ב-`ProfileScreen.tsx`) מיוצא מ-`features/profile/parts.tsx`.
-- `LevelScale` ({ level, position }) מחולץ מ-`LevelMap.tsx`: רק את סרגל חמש הרמות, בלי טקסטי ההסבר וההערכה. `LevelMap` משתמש בו.
+- `LevelScale` ({ level, position }) הוא סרגל חמש הרמות בלבד, בלי טקסטי ההסבר וההערכה (`features/friends/LevelScale.tsx`); הסרגל של הלומד עצמו חי ב-`LevelCard` (פרופיל, הגדרות).
 - **אייקונים חדשים ל-`ICONS` ב-`src/ui/Icon.tsx` (Lucide):** `more: Ellipsis`, `userPlus: UserPlus`, `userCheck: UserCheck`, `ban: Ban`. הדיווח משתמש ב-`flag` הקיים.
 
 ## 1. Purpose
@@ -174,7 +174,7 @@
 - **סדר פוקוס:** חזרה ← עוד פעולות ← שם (כותרת) ← handle ← כפתור העקיבה ← כרטיס הסטטיסטיקה ← הרמה ← הגרף. הכרטיסים הם `header` + קבוצות; כפתור העקיבה הוא הפעולה הראשית (מוקרא עם מצבו: "עקבו אחרי דנה" / "עוקבים אחרי דנה. הקישו להפסקת מעקב" / "הבקשה נשלחה. הקישו לביטול").
 - `Stat`: תווית מאוחדת ("12 ימים ברצף"). `WeekDots`: תווית אחת לשבוע ("השבוע: 4 ימי פעילות מתוך 7"), והמצב בצורה ולא בצבע בלבד.
 - `ActivityChart`: כל אחד משני הגרפים הוא `accessibilityRole="image"` אחד. `DayBars` (7 הימים) מקריא את הימים עם פעילות בלבד, מהישן לחדש: "יום ראשון: 35 XP, 3 שיעורים; יום שלישי: 5 XP, שיעור אחד", ו"אין פעילות" כשכולם 0. ריבועי 30 הימים (וגם ריבועי 7 הימים מול שרת ישן): "פעילות ב-12 מתוך 30 הימים האחרונים", בלי מספרי XP בתווית.
-- `LevelScale`: תווית "הרמה הנוכחית A2" (כמו ב-`LevelMap`); `bidi.ltr` על שמות הרמות.
+- `LevelScale`: תווית "הרמה הנוכחית A2" (כמו ב-`LevelCard`); `bidi.ltr` על שמות הרמות.
 - Sheet: שורות `button` 56dp; `Modal confirm` של חסימה מכריז כותרת וגוף, הפוקוס הראשוני על "ביטול". דיווח: `Choice` הוא `radio`.
 - 48dp לכל פקד; ב-200% הכרטיסים מתרחבים (`minHeight`), ה-`Stat`ים נערמים לעמודה אחת.
 - ניגודיות: `textTertiary` לשורת ה-XP על `surface` ≥ 4.5 (03 §2.4); `streakText` על `surface` 4.99.
