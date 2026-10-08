@@ -1,6 +1,7 @@
-import { normalizeHandle, type FullSummary, type LockedSummary, type SearchResponse } from "@app/sync-protocol";
+import { normalizeHandle, RecentDay, type FullSummary, type LockedSummary, type SearchResponse } from "@app/sync-protocol";
 import { and, asc, eq, gte, lt, ne, type SQL } from "drizzle-orm";
 import { Hono } from "hono";
+import { z } from "zod";
 import { db } from "../db/client";
 import { userStats, users } from "../db/schema";
 import type { AppDeps } from "../deps";
@@ -19,6 +20,19 @@ const EXACT_MATCH_FROM = 3;
 const PREFIX_MATCH_FROM = 5;
 const SEARCH_BUDGET_PER_MINUTE = 20;
 const MAX_QUERY_LENGTH = 64;
+
+const RecentDays = z.array(RecentDay).max(7);
+
+/** The stored `recent_days` JSON as the summary's field; NULL, malformed or invalid JSON leaves the field out (an old row, or one not computed yet). */
+function recentDaysField(stored: string | null): { recentDays?: RecentDay[] } {
+  if (stored === null) return {};
+  try {
+    const parsed = RecentDays.safeParse(JSON.parse(stored));
+    return parsed.success ? { recentDays: parsed.data } : {};
+  } catch {
+    return {};
+  }
+}
 
 /** /v1/users: search by handle and a person's summary. */
 export function userRoutes(deps: AppDeps, limiter: RateLimiter) {
@@ -89,11 +103,12 @@ export function userRoutes(deps: AppDeps, limiter: RateLimiter) {
 
     const [row] = await db(c.env)
       .select({
-        ...friendColumns,
+        ...friendColumns(me),
         visibility: users.visibility,
         streakLongest: userStats.streakLongest,
         totalXp: userStats.totalXp,
         activityMask: userStats.activityMask,
+        recentDays: userStats.recentDays,
         ...rel.columns,
       })
       .from(users)
@@ -114,6 +129,7 @@ export function userRoutes(deps: AppDeps, limiter: RateLimiter) {
         streakLongest: row.streakLongest ?? 0,
         totalXp: row.totalXp ?? 0,
         activity30: activityDaysOf(row.activityMask ?? 0, row.lastActiveDay),
+        ...recentDaysField(row.recentDays),
       });
     }
     return c.json<LockedSummary>({

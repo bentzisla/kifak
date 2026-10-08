@@ -159,6 +159,13 @@ export interface SessionState {
   readonly itemOutcomes: Readonly<Record<ItemId, ItemOutcome>>;
   /** Number of submitted answers (including repeats). */
   readonly attempts: number;
+  /**
+   * Consecutive graded answers whose verdict is `correct` (retries included). `wrong` resets it, `almost` and a skipped
+   * answer leave it alone. Drives the in-lesson "N in a row" celebration; it changes no XP rule.
+   */
+  readonly correctRun: number;
+  /** The highest `correctRun` reached in this session. */
+  readonly longestCorrectRun: number;
   /** slot -> facts about the first attempt (graded exercises only); feeds the summary's skill outcomes and latencies. */
   readonly firstTryInfo: Readonly<Record<number, FirstTryInfo>>;
   /** Personal median answer time per kind, from `createSession` opts. */
@@ -234,6 +241,8 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     firstTry: {},
     itemOutcomes: {},
     attempts: 0,
+    correctRun: 0,
+    longestCorrectRun: 0,
     firstTryInfo: {},
     ...(opts?.medianLatencyMs ? { medianLatencyMs: opts.medianLatencyMs } : {}),
     tracking: opts !== undefined,
@@ -424,6 +433,9 @@ export function submit(
   // Nothing to assess on the first attempt (all skipped): the exercise is out of the accuracy / progress counts.
   const unassessed = first && result.skipped === true;
   const firstTry = first && !unassessed ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
+  // A skipped answer assessed nothing, so it neither extends nor breaks the run (`almost` holds it too).
+  const correctRun =
+    result.verdict === 'wrong' ? 0 : result.verdict === 'correct' && !result.skipped ? state.correctRun + 1 : state.correctRun;
   const ms = elapsedMs(timing);
   const latency =
     first && result.verdict === 'correct' && !result.skipped && ms !== undefined
@@ -443,6 +455,8 @@ export function submit(
       itemOutcomes: recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency),
       ...(state.itemSources ? { itemSources: sourcesAfter(state.itemSources, cur, answer, result, ctx) } : {}),
       attempts: state.attempts + 1,
+      correctRun,
+      longestCorrectRun: Math.max(state.longestCorrectRun, correctRun),
       tracking: state.tracking || ms !== undefined,
     },
   };
@@ -507,4 +521,17 @@ export function skipSpeakingFromHere(state: SessionState): SessionState {
 /** "I can't listen now" mid-lesson: same as skipSpeakingFromHere for listen_select / listen_type. */
 export function skipListeningFromHere(state: SessionState): SessionState {
   return dropFromHere(state, LISTEN_KINDS);
+}
+
+/** A run of correct answers worth a celebration: 3, 5, and every multiple of 5 from 10 (10, 15, 20, ...). */
+export function isCorrectRunMilestone(n: number): boolean {
+  return n === 3 || n === 5 || (n >= 10 && n % 5 === 0);
+}
+
+/** Feedback-sheet title for a run milestone (Hebrew; the app shows it instead of the rotating "correct" titles). */
+export function correctRunTitle(n: number): string {
+  if (n === 3) return 'שלוש ברצף!';
+  if (n === 5) return 'חמש ברצף, אש! 🔥';
+  if (n === 10) return 'עשר ברצף, אין עליך!';
+  return `${n} ברצף!`;
 }

@@ -103,6 +103,7 @@
 | `complete.continue` | המשך |
 | `complete.another` | עוד שיעור אחד |
 | `complete.offlineSaved` | נשמר במכשיר |
+| `complete.longestRun` | הרצף הכי ארוך בשיעור: {n} תשובות נכונות ברצף (מוצג מ-3 ומעלה, `heSmall` עם אייקון להבה, מתחת ל-Stat) |
 
 ## 7. Accessibility
 - סדר פוקוס: כותרת (header) → Stat ×3 → (מילים/רצף) → "המשך" → "עוד שיעור". הפוקוס עובר לכותרת בכל קלף.

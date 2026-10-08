@@ -14,6 +14,7 @@ import {
   createSession,
   current,
   finishSession,
+  isCorrectRunMilestone,
   isFinished,
   isReviewLessonId,
   progress,
@@ -27,7 +28,7 @@ import {
 } from '@app/core';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore, type SessionOutcome } from '@/data';
 import { AppText, Button, Screen, space, useTheme } from '@/ui';
@@ -35,11 +36,13 @@ import { AppText, Button, Screen, space, useTheme } from '@/ui';
 import { ExerciseView } from './exercises';
 import { ExitDialog } from './components/ExitDialog';
 import { FeedbackSheet } from './components/FeedbackSheet';
+import { ExplanationSheet } from './components/ExplanationSheet';
 import { LessonHeader } from './components/LessonHeader';
 import { alignStart } from './components/layout';
 import { GlossProvider, WordGlossHint } from './components/WordGloss';
 import { e2ePlain } from './e2e';
-import { almostHaptic, correctHaptic, lightHaptic, wrongHaptic } from './haptics';
+import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
+import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { useLastResult } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
@@ -96,6 +99,10 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   /** Session-level "I can't speak now": speak exercises are answered `self ok` automatically for the rest of the lesson. */
   const [skipSpeaking, setSkipSpeaking] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
+  /** The last ungraded card the learner passed; reopened read-only in a sheet (engine state is untouched). */
+  const [lastExplanation, setLastExplanation] = useState<LastExplanation | null>(null);
+  const [explanationOpen, setExplanationOpen] = useState(false);
+  const closeExplanation = useCallback(() => setExplanationOpen(false), []);
   const [intra, setIntra] = useState(0);
   const [intraCursor, setIntraCursor] = useState(session.cursor);
   if (intraCursor !== session.cursor) {
@@ -181,7 +188,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() });
       sessionRef.current = state;
       setSession(state);
-      (result.verdict === 'correct' ? correctHaptic : result.verdict === 'almost' ? almostHaptic : wrongHaptic)();
+      // A run milestone (same condition as the feedback sheet's celebration) fires its own pattern instead of the plain one.
+      const kind = current(s)?.exercise.kind;
+      const milestone =
+        result.verdict === 'correct' && !result.skipped && kind !== 'match_pairs' && kind !== 'dialogue' && isCorrectRunMilestone(state.correctRun);
+      (milestone ? streakHaptic : result.verdict === 'correct' ? correctHaptic : result.verdict === 'almost' ? almostHaptic : wrongHaptic)();
       return result;
     },
     [ctx],
@@ -201,6 +212,10 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const handleDontKnow = useCallback(() => doSubmit({ kind: 'dont_know' }), [doSubmit]);
 
   const goNext = useCallback(() => {
+    const leaving = current(sessionRef.current);
+    if (leaving && explanationToRemember(leaving.exercise.kind)) {
+      setLastExplanation({ exercise: leaving.exercise, cursor: sessionRef.current.cursor });
+    }
     const next = advance(sessionRef.current);
     sessionRef.current = next;
     answerRef.current = undefined;
@@ -280,6 +295,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         <LessonHeader
           ratio={progress(session, session.phase === 'answering' ? intra : 0)}
           onClose={() => setExitOpen(true)}
+          onExplanation={lastExplanation && session.phase === 'answering' ? () => setExplanationOpen(true) : undefined}
         />
         <ScrollView
           ref={scroll}
@@ -289,6 +305,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           onContentSizeChange={() => kind === 'dialogue' && scroll.current?.scrollToEnd({ animated: true })}
         >
           {cur?.warmup ? <WarmupChip /> : null}
+          {lastExplanation && session.phase === 'answering' && showBackChip(session.cursor, lastExplanation.cursor) ? (
+            <BackChip label={backChipLabel(lastExplanation.exercise.kind)} onPress={() => setExplanationOpen(true)} />
+          ) : null}
           {cur ? (
             <ExerciseView
               key={showing}
@@ -314,7 +333,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           )}
         </ScrollView>
 
-        {session.phase === 'answering' && hint ? (
+        {session.phase === 'answering' && hint && !explanationOpen ? (
           <View style={styles.hint}>
             <WordGlossHint gloss={hint.gloss} onDismiss={dismissGloss} />
           </View>
@@ -329,6 +348,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             showTranslit={showTranslit}
             attempts={session.attempts}
             requeued={requeued}
+            correctRun={session.correctRun}
             onContinue={goNext}
           />
         ) : cur && !graded ? (
@@ -344,6 +364,15 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           </View>
         ) : null}
       </KeyboardAvoidingView>
+      {explanationOpen && lastExplanation ? (
+        <ExplanationSheet
+          explanation={lastExplanation}
+          gender={gender}
+          showTranslit={showTranslit}
+          lessonId={lesson.id}
+          onClose={closeExplanation}
+        />
+      ) : null}
       <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={() => setExitOpen(false)} onLeave={leave} />
     </Screen>
     </GlossProvider>
@@ -364,6 +393,25 @@ function WarmupChip() {
         חזרה קצרה
       </AppText>
     </View>
+  );
+}
+
+/** Reopens the explanation card the learner just passed (shown on the exercise right after it). */
+function BackChip({ label, onPress }: { label: string; onPress: () => void }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <Pressable
+      testID="back-to-tip"
+      accessibilityRole="button"
+      accessibilityLabel={label.replace('↩ ', '')}
+      onPress={onPress}
+      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
+    >
+      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
+        {label}
+      </AppText>
+    </Pressable>
   );
 }
 

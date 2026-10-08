@@ -8,6 +8,11 @@ import { agoHe } from './ago';
 import {
   activeDayCount,
   activityDays,
+  DAY_BAR_TRACK,
+  dayBarHeight,
+  dayBarScale,
+  dayBarsLabel,
+  dayBarTotals,
   friendLevel,
   friendStreakNow,
   friendWeek,
@@ -17,6 +22,7 @@ import {
   personInitialSource,
   personName,
   plannedSectionsOf,
+  recentDayBars,
   sortFriends,
   unitIdOfStep,
   unitInfoOf,
@@ -313,5 +319,82 @@ describe('groupDigits', () => {
     expect(groupDigits(12340)).toBe('12,340');
     expect(groupDigits(999)).toBe('999');
     expect(groupDigits(1000000)).toBe('1,000,000');
+  });
+});
+
+describe('recentDayBars: sessions and XP of the last 7 days (ADR 0010)', () => {
+  const recent = [
+    { d: '2026-10-12', xp: 35, n: 3 },
+    { d: '2026-10-14', xp: 20, n: 1 },
+  ];
+
+  it("is the seven local days that end on the viewer's today, oldest first", () => {
+    const bars = recentDayBars(recent, TODAY, TODAY);
+    expect(bars.map((b) => b.day)).toEqual(['2026-10-08', '2026-10-09', '2026-10-10', '2026-10-11', '2026-10-12', '2026-10-13', '2026-10-14']);
+    expect(bars.map((b) => b.weekday)).toEqual([4, 5, 6, 0, 1, 2, 3]);
+    expect(bars.map((b) => b.today)).toEqual([false, false, false, false, false, false, true]);
+    expect(bars.every((b) => b.known)).toBe(true);
+  });
+
+  it('takes xp and sessions from the list and is 0 for a day that is not in it', () => {
+    const bars = recentDayBars(recent, TODAY, TODAY);
+    expect(bars.map((b) => b.xp)).toEqual([0, 0, 0, 0, 35, 0, 20]);
+    expect(bars.map((b) => b.sessions)).toEqual([0, 0, 0, 0, 3, 0, 1]);
+    expect(dayBarTotals(bars)).toEqual({ xp: 55, sessions: 4 });
+  });
+
+  it("is 0 after the friend's last active day, even for a day the list names (clock skew)", () => {
+    const bars = recentDayBars(recent, '2026-10-12', TODAY);
+    expect(bars.map((b) => b.xp)).toEqual([0, 0, 0, 0, 35, 0, 0]);
+    expect(bars.map((b) => b.sessions)).toEqual([0, 0, 0, 0, 3, 0, 0]);
+  });
+
+  it('is all zero, but known, for a friend who was last active ten days ago', () => {
+    const away = [{ d: '2026-10-04', xp: 50, n: 2 }];
+    const bars = recentDayBars(away, '2026-10-04', TODAY);
+    expect(bars.map((b) => b.xp)).toEqual([0, 0, 0, 0, 0, 0, 0]);
+    expect(bars.every((b) => b.known)).toBe(true);
+    expect(recentDayBars([], null, TODAY).every((b) => b.known && b.xp === 0 && b.sessions === 0)).toBe(true);
+  });
+
+  it('is unknown for every day when the server sent no list (an older server)', () => {
+    const bars = recentDayBars(undefined, TODAY, TODAY);
+    expect(bars).toHaveLength(7);
+    expect(bars.some((b) => b.known)).toBe(false);
+    expect(bars.every((b) => b.xp === 0 && b.sessions === 0)).toBe(true);
+  });
+
+  it('works across a month and a year boundary', () => {
+    const bars = recentDayBars([{ d: '2026-12-31', xp: 10, n: 1 }], '2026-12-31', '2027-01-02');
+    expect(bars.map((b) => b.day)).toEqual(['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02']);
+    expect(bars.map((b) => b.xp)).toEqual([0, 0, 0, 0, 10, 0, 0]);
+  });
+});
+
+describe('dayBarsLabel: the one spoken label of the day bars', () => {
+  it('lists the days with activity, oldest first', () => {
+    const bars = recentDayBars([{ d: '2026-10-11', xp: 35, n: 3 }, { d: '2026-10-13', xp: 5, n: 1 }], TODAY, TODAY);
+    expect(dayBarsLabel(bars)).toBe('יום ראשון: 35 XP, 3 שיעורים; יום שלישי: 5 XP, שיעור אחד');
+  });
+
+  it('says there was no activity when every day is 0', () => {
+    expect(dayBarsLabel(recentDayBars([], null, TODAY))).toBe('אין פעילות');
+  });
+});
+
+describe('the height of a day bar', () => {
+  it('scales against the largest day, but never zooms in below 20 XP', () => {
+    const bars = (xps: number[]) => xps.map((xp, i) => ({ day: `2026-10-0${i + 1}`, weekday: i, xp, sessions: 0, today: false, known: true }));
+    expect(dayBarScale(bars([0, 5, 0, 3, 0, 0, 0]))).toBe(20);
+    expect(dayBarScale(bars([0, 5, 80, 3, 0, 0, 0]))).toBe(80);
+    expect(dayBarHeight(80, 80)).toBe(DAY_BAR_TRACK);
+    expect(dayBarHeight(40, 80)).toBe(DAY_BAR_TRACK / 2);
+    expect(dayBarHeight(5, 20)).toBe(18);
+  });
+
+  it('is 0 without XP, at least 4 dp with any, and never above the track', () => {
+    expect(dayBarHeight(0, 20)).toBe(0);
+    expect(dayBarHeight(1, 400)).toBe(4);
+    expect(dayBarHeight(500, 400)).toBe(DAY_BAR_TRACK);
   });
 });

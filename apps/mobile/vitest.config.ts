@@ -19,6 +19,8 @@ export default defineConfig({
       'src/features/account/**/*.test.ts',
       'src/features/errors/**/*.test.ts',
       'src/features/friends/**/*.test.ts',
+      'src/features/lesson/**/*.test.ts',
+      'src/features/profile/**/*.test.ts',
       'src/features/storage/**/*.test.ts',
     ],
   },

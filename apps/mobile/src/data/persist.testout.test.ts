@@ -78,6 +78,7 @@ function lessonSummary(lessonId: string, over: Partial<SessionSummary> = {}): Se
     itemGrades: items.map((itemId) => ({ itemId, grade: 'good' as const })),
     graded: 4,
     firstTryCorrect: 4,
+    longestCorrectRun: 0,
     skillOutcomes: [PRODUCTION, PRODUCTION, RECOGNITION, RECOGNITION],
     ...over,
   };
@@ -92,6 +93,7 @@ function testSummary(accuracy: number, grades: [string, Grade][] = [], over: Par
     itemGrades: grades.map(([itemId, grade]) => ({ itemId, grade })),
     graded: 12,
     firstTryCorrect: Math.round(accuracy * 12),
+    longestCorrectRun: 0,
     ...over,
   };
 }

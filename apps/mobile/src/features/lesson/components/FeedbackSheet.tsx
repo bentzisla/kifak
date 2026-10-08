@@ -1,5 +1,5 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
-import { resolveGender, type Answer, type CheckResult, type DiffSegment } from '@app/core';
+import { correctRunTitle, isCorrectRunMilestone, resolveGender, type Answer, type CheckResult, type DiffSegment } from '@app/core';
 import { useEffect, type ReactNode } from 'react';
 import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { SlideInDown } from 'react-native-reanimated';
@@ -11,6 +11,7 @@ import { hasArabic, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 import { rowFromRight } from './layout';
+import { StreakBurst } from './StreakBurst';
 
 const CORRECT_TITLES = ['נכון!', 'בול!', 'מצוין!', 'יפה מאוד!'];
 const WRONG_TITLES = ['לא בדיוק', 'כמעט שם', 'עוד נתקן את זה'];
@@ -25,11 +26,13 @@ interface Props {
   attempts: number;
   /** The exercise was re-queued (wrong, not match_pairs). */
   requeued: boolean;
+  /** Consecutive correct answers including this one (`SessionState.correctRun`); a milestone swaps the title and adds the burst. */
+  correctRun?: number;
   onContinue: () => void;
 }
 
 /** Bottom sheet replacing the "בדיקה" button after submit (docs/03 §11.2.2). */
-export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, onContinue }: Props) {
+export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   const isPairs = exercise.kind === 'match_pairs';
@@ -44,6 +47,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     wrong: { bg: c.errorSoft, fg: c.onErrorSoft, accent: c.error, onAccent: c.textInverse, button: 'danger' as const, icon: 'close' as IconName },
   }[tone];
 
+  // Only a plain correct answer celebrates; match_pairs and dialogue keep their own titles.
+  const runMilestone = v === 'correct' && !result.skipped && !isPairs && !isDialogue && isCorrectRunMilestone(correctRun);
   const lineResults = result.lines ?? [];
   const okLines = lineResults.filter((l) => l.verdict !== 'wrong').length;
   const title = isPairs
@@ -53,7 +58,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     : isDialogue
       ? `${okLines} מתוך ${lineResults.length} שורות נכונות`
       : v === 'correct'
-        ? CORRECT_TITLES[attempts % CORRECT_TITLES.length]!
+        ? runMilestone
+          ? correctRunTitle(correctRun)
+          : CORRECT_TITLES[attempts % CORRECT_TITLES.length]!
         : v === 'almost'
           ? 'כמעט! שימו לב לכתיב'
           : WRONG_TITLES[attempts % WRONG_TITLES.length]!;
@@ -73,13 +80,16 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
       accessibilityLiveRegion="assertive"
       style={[styles.sheet, { backgroundColor: palette.bg, borderTopColor: palette.accent }]}
     >
-      <View testID={`verdict-${v}`} style={styles.titleRow}>
-        <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
-          <Icon name={palette.icon} size={20} color={palette.onAccent} strokeWidth={3} />
+      <View testID={runMilestone ? `correct-run-${correctRun}` : undefined}>
+        <View testID={`verdict-${v}`} style={styles.titleRow}>
+          <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
+            <Icon name={palette.icon} size={20} color={palette.onAccent} strokeWidth={3} />
+          </View>
+          <AppText variant="heH2" testID="feedback-title" style={{ color: palette.fg }}>
+            {title}
+          </AppText>
+          {runMilestone && <StreakBurst n={correctRun} />}
         </View>
-        <AppText variant="heH2" testID="feedback-title" style={{ color: palette.fg }}>
-          {title}
-        </AppText>
       </View>
 
       <ScrollView style={styles.body} contentContainerStyle={{ gap: space.s3 }} showsVerticalScrollIndicator={false}>

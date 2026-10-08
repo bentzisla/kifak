@@ -194,16 +194,39 @@ describe("GET /v1/following", () => {
         strengthenedWeek: 7,
         currentStepId: "lesson:u07.l3",
         completedLessons: 41,
+        mutual: false,
       },
     ]);
     expect(Object.keys(res.json<any>().following[0]).sort()).toEqual(
-      ["avatarUrl", "completedLessons", "currentStepId", "displayName", "handle", "id", "lastActiveDay", "streakCurrent", "strengthenedWeek", "weekDaysMask", "weekStart"],
+      ["avatarUrl", "completedLessons", "currentStepId", "displayName", "handle", "id", "lastActiveDay", "mutual", "streakCurrent", "strengthenedWeek", "weekDaysMask", "weekStart"],
     );
     // Neither the number 4321, nor "xp" in any key, nor the longest streak, nor the email.
     expect(res.text).not.toMatch(/xp/i);
     expect(res.text).not.toContain("4321");
     expect(res.text).not.toContain(f.email);
     expect(res.text).not.toContain("streakLongest");
+  });
+
+  it("marks a friend who follows back (both active) as mutual, on both lists; a pending or missing back-follow is not", async () => {
+    const c = client();
+    const a = await person(c, { name: "A" });
+    const b = await person(c, { name: "B", visibility: "private" });
+    const solo = await person(c, { name: "Solo" });
+    await follow(c, a, solo.id); // one way
+    await follow(c, a, b.id); // pending: b is private
+    await follow(c, b, a.id); // b follows a (active), a's request to b still waits
+    expect((await getFollowing(c, b)).following).toEqual([expect.objectContaining({ id: a.id, mutual: false })]);
+    expect((await getFollowing(c, a)).following).toEqual([expect.objectContaining({ id: solo.id, mutual: false })]); // the pending one is not listed
+
+    await c.send("POST", `/v1/followers/${a.id}/approve`, undefined, b.bearer);
+    expect((await getFollowing(c, b)).following).toEqual([expect.objectContaining({ id: a.id, mutual: true })]);
+    const aList = (await getFollowing(c, a)).following;
+    expect(aList.find((f) => f.id === b.id)).toMatchObject({ mutual: true });
+    expect(aList.find((f) => f.id === solo.id)).toMatchObject({ mutual: false });
+
+    // Unfollowing back ends it.
+    await unfollow(c, b, a.id);
+    expect((await getFollowing(c, a)).following.find((f) => f.id === b.id)).toMatchObject({ mutual: false });
   });
 
   it("gives a friend who has not synced yet zeroes and this week's Sunday", async () => {

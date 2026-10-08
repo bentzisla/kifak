@@ -22,6 +22,7 @@ import type { ProgressRepo } from './types';
 /** `kv` keys. */
 export const CHALLENGE_STATE_KEY = 'challenge_state';
 export const LATENCY_HISTORY_KEY = 'latency_history';
+export const EGG_DISCOVERIES_KEY = 'egg_discoveries';
 
 /** The history keeps this many of the most recent samples (`medianLatenciesByKind` only looks at the last 50 per kind). */
 export const LATENCY_HISTORY_MAX = 300;
@@ -89,4 +90,18 @@ export async function appendLatencyHistory(r: ProgressRepo, added: readonly Late
   const next = [...(await loadLatencyHistory(r)), ...added].slice(-LATENCY_HISTORY_MAX);
   await r.setKv(LATENCY_HISTORY_KEY, JSON.stringify(next));
   return next;
+}
+
+/** How many times the hidden proverb card was found on this device: a device-local count, never synced. Bad data reads as 0. */
+export function parseEggDiscoveries(raw: string | null): number {
+  const n = raw === null ? 0 : Number(raw);
+  return Number.isInteger(n) && n > 0 ? n : 0;
+}
+
+export async function loadEggDiscoveries(r: ProgressRepo): Promise<number> {
+  return parseEggDiscoveries(await r.getKv(EGG_DISCOVERIES_KEY));
+}
+
+export async function saveEggDiscoveries(r: ProgressRepo, count: number): Promise<void> {
+  await r.setKv(EGG_DISCOVERIES_KEY, String(count));
 }

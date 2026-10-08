@@ -1,7 +1,7 @@
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { client, clock, makeApp, meterD1, T0, testEnv } from "./helpers";
-import { person, seedFollows, seedUsers } from "./friendsHelpers";
+import { follow, person, seedFollows, seedUsers } from "./friendsHelpers";
 
 beforeEach(() => {
   clock.ms = T0;
@@ -238,6 +238,29 @@ describe("D1 cost of the friends endpoints (free tier: 5M rows read and 100k row
     expect((await c.send("PATCH", "/v1/me", { handle: "cost_check_h" }, me.bearer)).status).toBe(200);
     console.log("PATCH /v1/me (handle):", JSON.stringify(meter.total));
     expect(meter.total.rowsWritten).toBeLessThanOrEqual(6);
+    expect(meter.total.calls).toBe(2);
+  });
+  it("nudges: a send is a few reads and one row (plus its two index entries) written; the unseen list is an indexed read", async () => {
+    const setup = client();
+    const a = await person(setup);
+    const b = await person(setup);
+    await follow(setup, a, b.id);
+    await follow(setup, b, a.id);
+    const { meter, c } = metered();
+    meter.reset();
+    const res = await c.send("POST", "/v1/nudges", { userId: b.id, template: "wake_up", today: "2026-10-14" }, a.bearer);
+    expect(res.status).toBe(201);
+    console.log("POST /v1/nudges:", JSON.stringify(meter.total));
+    expect(meter.total.rowsRead).toBeLessThanOrEqual(4);
+    expect(meter.total.rowsWritten).toBeLessThanOrEqual(4); // the row and its two indexes (the text primary key is its own entry)
+    expect(meter.total.calls).toBe(4); // the gate, the target, the sender's count, the insert
+
+    meter.reset();
+    const list = await c.send("GET", "/v1/nudges", undefined, b.bearer);
+    expect(list.json<any>().nudges).toHaveLength(1);
+    console.log("GET /v1/nudges:", JSON.stringify(meter.total));
+    expect(meter.total.rowsRead).toBeLessThanOrEqual(4);
+    expect(meter.total.rowsWritten).toBe(0);
     expect(meter.total.calls).toBe(2);
   });
 });

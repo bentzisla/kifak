@@ -43,6 +43,7 @@ function summary(over: Partial<SessionSummary> = {}): SessionSummary {
     itemGrades: [{ itemId: 'w.new', grade: 'good' }],
     graded: 3,
     firstTryCorrect: 3,
+    longestCorrectRun: 0,
     ...over,
   };
 }
@@ -801,5 +802,15 @@ describe('resetProgress', () => {
     await store().init(); // nothing left to baseline
     expect(await repo().countEvents()).toBe(0);
     expect(store().path.nextIndex).toBe(0);
+  });
+});
+
+describe('recordEggDiscovery', () => {
+  it('counts the finds on this device and never writes an event (so nothing syncs)', async () => {
+    await store().init();
+    const first = await store().recordEggDiscovery();
+    expect(await store().recordEggDiscovery()).toBe(first + 1);
+    expect(await store().recordEggDiscovery()).toBe(first + 2);
+    expect(await repo().countEvents()).toBe(0);
   });
 });

@@ -67,6 +67,7 @@ const summary = (over: Partial<SessionSummary> = {}): SessionSummary => ({
   itemGrades: [],
   graded: 3,
   firstTryCorrect: 3,
+  longestCorrectRun: 0,
   ...over,
 });
 

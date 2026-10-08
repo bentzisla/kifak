@@ -146,6 +146,26 @@ describe("friend payloads", () => {
     const locked = { id: ID, displayName: "x", handle: "xyz", relation: "requested", locked: true, private: true };
     expect(UserSummary.parse({ ...locked, activity30: days })).not.toHaveProperty("activity30");
   });
+
+  it("carries the last seven days with XP and session counts, optional, at most 7", () => {
+    const full = { ...friend, relation: "following", locked: false, private: false, streakLongest: 30, totalXp: 4210 };
+    expect(UserSummary.parse(full)).not.toHaveProperty("recentDays"); // an older server leaves it out
+    const recent = [{ d: "2026-10-13", xp: 20, n: 1 }, { d: "2026-10-14", xp: 35, n: 3 }];
+    expect(UserSummary.parse({ ...full, recentDays: recent })).toMatchObject({ recentDays: recent });
+    expect(UserSummary.parse({ ...full, recentDays: [] })).toMatchObject({ recentDays: [] });
+    expect(ok(UserSummary, { ...full, recentDays: [{ d: "2026-10-13", xp: -1, n: 1 }] })).toBe(false);
+    expect(ok(UserSummary, { ...full, recentDays: [{ d: "2026-10-13", xp: 1 }] })).toBe(false);
+    expect(ok(UserSummary, { ...full, recentDays: [{ d: "13/10", xp: 1, n: 1 }] })).toBe(false);
+    expect(ok(UserSummary, { ...full, recentDays: Array.from({ length: 8 }, (_, i) => ({ d: `2026-10-0${i + 1}`, xp: 1, n: 1 })) })).toBe(false);
+    const locked = { id: ID, displayName: "x", handle: "xyz", relation: "requested", locked: true, private: true };
+    expect(UserSummary.parse({ ...locked, recentDays: recent })).not.toHaveProperty("recentDays");
+  });
+
+  it("marks a mutual friend row, optional so an older server still parses", () => {
+    expect(FriendRow.parse(friend)).not.toHaveProperty("mutual");
+    expect(FriendRow.parse({ ...friend, mutual: true })).toMatchObject({ mutual: true });
+    expect(ok(FriendRow, { ...friend, mutual: "yes" })).toBe(false);
+  });
 });
 
 describe("requests", () => {

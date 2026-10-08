@@ -153,7 +153,7 @@ describe('checkpoint gate', () => {
     expect(summary.accuracy).toBe(0);
     expect(summary.graded).toBe(1);
     expect(summary.xp).toBe(10);
-    expect(Object.keys(summary).sort()).toEqual(['accuracy', 'checkpoint', 'firstTryCorrect', 'graded', 'itemGrades', 'newItemsLearned', 'xp']);
+    expect(Object.keys(summary).sort()).toEqual(['accuracy', 'checkpoint', 'firstTryCorrect', 'graded', 'itemGrades', 'longestCorrectRun', 'newItemsLearned', 'xp']);
   });
 });
 

@@ -22,6 +22,7 @@ import {
   lastActiveKind,
   personInitialSource,
   personName,
+  recentDayBars,
   unitInfoOf,
 } from './display';
 import type { FailureKind } from './errors';
@@ -303,6 +304,8 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
     // The 7- and 30-day chart needs the server's list; an older server sends none and the profile keeps the week dots and the note.
     const week7 = full ? activityDays(full, today, 7) : null;
     const month30 = full ? activityDays(full, today, 30) : null;
+    // The 7-day row is bars of XP and sessions when the server sent `recentDays` (ADR 0010), else the squares.
+    const dayBars = full ? recentDayBars(full.recentDays, full.lastActiveDay, today) : null;
     const followsMe = relation === 'follows_you';
     const showPhoto = !!full && relation !== 'none';
 
@@ -394,7 +397,7 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
             </Card>
 
             {week7 && month30 ? (
-              <ActivityChart week={week7} month={month30} />
+              <ActivityChart week={week7} month={month30} bars={dayBars} />
             ) : (
               <AppText variant="heCaption" color="textTertiary" testID="friend-activity-note">
                 {copy.profile.activityNote}
