@@ -93,6 +93,11 @@ export const FriendRow = z.object({
   strengthenedWeek: NonNegInt,
   currentStepId: StepId.nullable(),
   completedLessons: NonNegInt,
+  /**
+   * True when this person follows the caller back (both follows active): the people one may nudge (ADR 0010). Optional so
+   * that an older server (which does not send it) still parses; a reader treats a missing flag as false.
+   */
+  mutual: z.boolean().optional(),
 });
 export type FriendRow = z.infer<typeof FriendRow>;
 
@@ -133,6 +138,13 @@ export type FollowersResponse = z.infer<typeof FollowersResponse>;
 export const BlocksResponse = z.object({ blocked: z.array(PersonRow) });
 export type BlocksResponse = z.infer<typeof BlocksResponse>;
 
+/**
+ * One active day of the friend day chart (ADR 0010): `d` the local day, `xp` the XP of that day, `n` the number of sessions
+ * (every kind) on it. Only on the single-person summary; a list row has no XP.
+ */
+export const RecentDay = z.object({ d: LocalDay, xp: NonNegInt, n: NonNegInt });
+export type RecentDay = z.infer<typeof RecentDay>;
+
 const summaryBase = {
   id: z.string().min(1),
   displayName: z.string(),
@@ -156,6 +168,12 @@ export const FullSummary = FriendRow.extend({
    * to the week dots of `weekDaysMask`.
    */
   activity30: z.array(LocalDay).max(30).optional(),
+  /**
+   * The days with a session among the 7 that end on `lastActiveDay`, oldest first, with each day's XP and session count (days
+   * without a session are absent). Optional for the same reason as `activity30` (an older server does not send it, an older
+   * client ignores it, and a person whose stats were not computed since the column was added has none).
+   */
+  recentDays: z.array(RecentDay).max(7).optional(),
 });
 export type FullSummary = z.infer<typeof FullSummary>;
 
