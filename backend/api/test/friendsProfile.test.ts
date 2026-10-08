@@ -45,6 +45,7 @@ describe("GET /v1/users/:id/summary", () => {
       streakLongest: SECRETS.longest,
       totalXp: SECRETS.xp,
       activity30: [],
+      mutual: false,
     });
     expect(res.text).not.toContain(me.email);
   });
@@ -65,6 +66,29 @@ describe("GET /v1/users/:id/summary", () => {
       totalXp: SECRETS.xp, streakLongest: SECRETS.longest, streakCurrent: SECRETS.streak, completedLessons: SECRETS.lessons, currentStepId: SECRETS.step,
     });
     expect(res.text).not.toContain(b.email);
+  });
+
+  it("carries recentDays from the stored column; a NULL, malformed or invalid column leaves the field out, a locked summary never has it", async () => {
+    const c = client();
+    const owner = await person(c, { name: "Owner", visibility: "private" });
+    const stranger = await person(c);
+    await setStats(owner.id, { lastDay: "2026-10-14" });
+    const setRecent = (json: string | null) => env.DB.prepare("UPDATE user_stats SET recent_days = ? WHERE user_id = ?").bind(json, owner.id).run();
+    const own = async () => (await summaryOf(c, owner, owner.id)).json<any>();
+
+    expect(await own()).not.toHaveProperty("recentDays"); // NULL: not computed yet
+    await setRecent('[{"d":"2026-10-13","xp":20,"n":1},{"d":"2026-10-14","xp":35,"n":3}]');
+    const body = await own();
+    expect(UserSummary.parse(body)).toMatchObject({ locked: false, recentDays: [{ d: "2026-10-13", xp: 20, n: 1 }, { d: "2026-10-14", xp: 35, n: 3 }] });
+    for (const bad of ["not json", '{"d":"2026-10-14"}', '[{"d":"x","xp":1,"n":1}]', '[{"d":"2026-10-14","xp":-1,"n":1}]', JSON.stringify(Array.from({ length: 8 }, (_, i) => ({ d: `2026-10-0${i + 1}`, xp: 1, n: 1 })))]) {
+      await setRecent(bad);
+      expect(await own(), bad).not.toHaveProperty("recentDays");
+    }
+
+    await setRecent('[{"d":"2026-10-14","xp":35,"n":3}]');
+    const locked = await summaryOf(c, stranger, owner.id);
+    expect(locked.json<any>()).toMatchObject({ locked: true });
+    expect(locked.text).not.toContain("recentDays");
   });
 
   it("reads zeroes and this week's Sunday for a person who has not synced yet", async () => {

@@ -221,3 +221,75 @@ describe("clientStats.completedLessons", () => {
     expect(await stats(a.user.id)).toBeNull();
   });
 });
+
+describe("recent_days and the summary's recentDays (the friend day chart, ADR 0010)", () => {
+  const stored = async (userId: string) =>
+    (await env.DB.prepare("SELECT recent_days AS r FROM user_stats WHERE user_id = ?").bind(userId).first<{ r: string | null }>())?.r ?? null;
+  const summary = async (c: ReturnType<typeof client>, viewer: { bearer: string }, id: string) =>
+    (await c.send("GET", `/v1/users/${id}/summary`, undefined, viewer.bearer)).json<any>();
+
+  it("holds the days, XP and session counts of the 7 days that end on the last active day, oldest first", async () => {
+    const c = client();
+    const a = await person(c);
+    expect(await stored(a.id)).toBeNull(); // not computed yet
+    await c.syncOk(a.bearer, {
+      push: [
+        sessionEvent({ localDay: "2026-10-14", xp: 20 }),
+        sessionEvent({ localDay: "2026-10-14", xp: 15 }),
+        sessionEvent({ localDay: "2026-10-14", xp: 5, sessionKind: "review" }),
+        sessionEvent({ localDay: "2026-10-12", xp: 40 }),
+        sessionEvent({ localDay: "2026-10-08", xp: 9 }), // 6 days back: in
+        sessionEvent({ localDay: "2026-10-07", xp: 1 }), // 7 days back: out
+      ],
+    });
+    expect(JSON.parse((await stored(a.id))!)).toEqual([
+      { d: "2026-10-08", xp: 9, n: 1 },
+      { d: "2026-10-12", xp: 40, n: 1 },
+      { d: "2026-10-14", xp: 40, n: 3 },
+    ]);
+  });
+
+  it("is stored as compact JSON of d, xp and n", async () => {
+    const c = client();
+    const a = await person(c);
+    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-14", xp: 35 })] });
+    expect(await stored(a.id)).toBe('[{"d":"2026-10-14","xp":35,"n":1}]');
+  });
+
+  it("updates the entry of an older day that arrives late, and leaves absent days absent", async () => {
+    const c = client();
+    const a = await person(c);
+    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-14", xp: 10 }), sessionEvent({ localDay: "2026-10-12", xp: 7 })] });
+    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-12", xp: 3 }), sessionEvent({ localDay: "2026-10-10", xp: 4 })] });
+    expect(JSON.parse((await stored(a.id))!)).toEqual([
+      { d: "2026-10-10", xp: 4, n: 1 },
+      { d: "2026-10-12", xp: 10, n: 2 },
+      { d: "2026-10-14", xp: 10, n: 1 },
+    ]);
+  });
+
+  it("moves with the newest day, and is not changed by a push without a session", async () => {
+    const c = client();
+    const a = await person(c);
+    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-12", xp: 7 })] });
+    await c.syncOk(a.bearer, { clientStats: { learnedItems: 3, strengthenedWeek: 1, currentStepId: "lesson:u01.l1" } });
+    expect(JSON.parse((await stored(a.id))!)).toEqual([{ d: "2026-10-12", xp: 7, n: 1 }]);
+    clock.ms = Date.parse("2026-10-20T09:00:00.000Z");
+    const later = await c.signInAgain(a);
+    await c.syncOk(later.bearer, { push: [sessionEvent({ localDay: "2026-10-20", xp: 2 })] });
+    expect(JSON.parse((await stored(a.id))!)).toEqual([{ d: "2026-10-20", xp: 2, n: 1 }]); // the 12th is 8 days back: out
+  });
+
+  it("reaches the summary of a follower as recentDays, and never a list", async () => {
+    const c = client();
+    const a = await person(c, { name: "Active" });
+    const viewer = await person(c);
+    await follow(c, viewer, a.id);
+    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-13", xp: 12 }), sessionEvent({ localDay: "2026-10-14", xp: 35 }), sessionEvent({ localDay: "2026-10-14", xp: 1 })] });
+    expect((await summary(c, viewer, a.id)).recentDays).toEqual([
+      { d: "2026-10-13", xp: 12, n: 1 },
+      { d: "2026-10-14", xp: 36, n: 2 },
+    ]);
+    expect(JSON.stringify(await getFollowing(c, viewer))).not.toContain("recentDays");
+  });
+});

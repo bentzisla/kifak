@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
-/** Mirrors migrations/0001_init.sql to 0005_event_limits.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
+/** Mirrors migrations/0001_init.sql to 0007_recent_days_and_nudges.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
 
 export const users = sqliteTable(
   "users",
@@ -102,6 +102,8 @@ export const userStats = sqliteTable("user_stats", {
   weekDaysMask: integer("week_days_mask").notNull().default(0),
   /** Bit i (0 = `lastActiveDay`) set = a session on the day i days before it, i below 30 (the friend profile's activity chart). */
   activityMask: integer("activity_mask").notNull().default(0),
+  /** JSON `[{"d","xp","n"}]`, oldest first: the sessions and XP per day of the 7 days that end on `lastActiveDay` (the friend day chart). NULL = not computed yet. */
+  recentDays: text("recent_days"),
   /** From the client's `clientStats.completedLessons`; friends derive the level label from it. */
   completedLessons: integer("completed_lessons").notNull().default(0),
   updatedAt: text("updated_at").notNull(),
@@ -163,4 +165,27 @@ export const reports = sqliteTable(
     createdAt: text("created_at").notNull(),
   },
   (t) => [index("idx_reports_reporter").on(t.reporterId, t.createdAt), index("idx_reports_target").on(t.targetId)],
+);
+
+/**
+ * A nudge from `fromId` to `toId` (ADR 0010): one of the fixed templates, or `custom` with the sender's own `text`.
+ * `senderDay` is the sender's local day (limits count by it); `seenAt` is set once the recipient's app showed it.
+ */
+export const nudges = sqliteTable(
+  "nudges",
+  {
+    id: text("id").primaryKey(),
+    fromId: text("from_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    toId: text("to_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    template: text("template").notNull(),
+    text: text("text"),
+    senderDay: text("sender_day").notNull(),
+    createdAt: text("created_at").notNull(),
+    seenAt: text("seen_at"),
+  },
+  (t) => [index("idx_nudges_to").on(t.toId, t.seenAt, t.createdAt), index("idx_nudges_from_day").on(t.fromId, t.senderDay)],
 );
