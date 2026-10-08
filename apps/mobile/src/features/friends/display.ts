@@ -3,12 +3,13 @@
  * Pure: the viewer's local day and the course are passed in, nothing here reads a clock or the app's data layer.
  *
  * Days are the FRIEND's local days, the viewer's `today` is the viewer's, so every rule is tolerant by a day.
- * Nothing in here looks at XP: a list is sorted by recent activity only.
+ * Nothing in here ranks by XP: a list is sorted by recent activity only; the one place that reads XP is the day bars of one profile.
  */
-import { addLocalDays, dayDiff, levelEstimate, weekdaySun0, type Level, type LevelSection } from '@app/core';
-import type { FriendRow } from '@app/sync-protocol';
+import { addLocalDays, dayDiff, levelEstimate, weekdaySun0, type Level, type LevelSection, type LocalDay } from '@app/core';
+import type { FriendRow, RecentDay } from '@app/sync-protocol';
 
 import { ltr } from '../account/format';
+import { copy } from './copy';
 
 // ---- Names --------------------------------------------------------------------------------------------------------
 
@@ -43,6 +44,9 @@ export function personInitialSource(p: { displayName: string; handle?: string | 
 
 /** Hebrew weekday letters, Sunday first (the civil week of ProgressHistory). */
 export const HE_WEEKDAY = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'] as const;
+
+/** "יום ראשון" ... "יום שבת", Sunday first, for spoken labels. */
+export const HE_WEEKDAY_NAME = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'יום שבת'] as const;
 
 export type DayState = 'active' | 'missed' | 'future';
 export type WeekDay = { state: DayState; today: boolean };
@@ -106,6 +110,45 @@ export function activityDays(summary: { activity30?: readonly string[] }, today:
 
 /** How many of the days were active. */
 export const activeDayCount = (days: readonly ActivityDay[]): number => days.filter((d) => d.active).length;
+
+/** One column of `DayBars`: the XP and the number of sessions (every kind) of one day. */
+export type DayBar = {
+  day: LocalDay;
+  /** 0 = Sunday, for the weekday letter. */
+  weekday: number;
+  xp: number;
+  sessions: number;
+  today: boolean;
+  /** False for every day when the server sent no `recentDays` (an older server): the numbers are then not zeros but unknown. */
+  known: boolean;
+};
+
+/**
+ * The seven local days that end on the viewer's `today`, oldest first, with the XP and sessions of each (ADR 0010). A day
+ * found in `recentDays` takes its numbers; a day after the friend's `lastActiveDay`, or absent from the list, is 0 (the
+ * server's list holds only days with a session and reaches 6 days back from `lastActiveDay`). `known` is false for all of
+ * them when the server sent no list, so the screen can keep the squares instead of drawing zeros.
+ */
+export function recentDayBars(recentDays: readonly RecentDay[] | undefined, lastActiveDay: LocalDay | null, today: LocalDay): DayBar[] {
+  const byDay = new Map((recentDays ?? []).map((r) => [r.d, r]));
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = addLocalDays(today, i - 6);
+    const found = lastActiveDay !== null && day <= lastActiveDay ? byDay.get(day) : undefined;
+    return { day, weekday: weekdaySun0(day), xp: found?.xp ?? 0, sessions: found?.n ?? 0, today: i === 6, known: recentDays !== undefined };
+  });
+}
+
+/** The spoken label of `DayBars`: the days with activity, oldest first ("יום ראשון: 35 XP, 3 שיעורים; …"), or "אין פעילות". */
+export function dayBarsLabel(bars: readonly DayBar[]): string {
+  const active = bars.filter((b) => b.xp > 0 || b.sessions > 0);
+  return active.length === 0 ? copy.profile.dayBarsNone : active.map((b) => copy.profile.dayBarsDay(HE_WEEKDAY_NAME[b.weekday] ?? '', b.xp, b.sessions)).join('; ');
+}
+
+/** XP and sessions over the seven bars. */
+export const dayBarTotals = (bars: readonly DayBar[]): { xp: number; sessions: number } => ({
+  xp: bars.reduce((n, b) => n + b.xp, 0),
+  sessions: bars.reduce((n, b) => n + b.sessions, 0),
+});
 
 // ---- Last active --------------------------------------------------------------------------------------------------
 

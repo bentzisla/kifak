@@ -132,6 +132,11 @@ export const copy = {
     activityCount: (n: number, of: number) => `${n} מתוך ${of} ימים`,
     activityA11y: (n: number, of: number) => `פעילות ב-${n} מתוך ${of} הימים האחרונים`,
     activityLegend: 'ריבוע מלא הוא יום עם פעילות. הימים הם לפי השעון של החבר.',
+    // ADR 0010: the 7-day row as bars of XP and sessions (DayBars). Sessions count every kind: lessons, reviews, checkpoints, warm-ups.
+    weekTotals: (xp: number, sessions: number) => `${xp} XP · ${sessions === 1 ? 'שיעור אחד' : `${sessions} שיעורים`}`,
+    dayBarsLegend: 'שיעורים כולל תרגולים וחזרות',
+    dayBarsNone: 'אין פעילות',
+    dayBarsDay: (dayName: string, xp: number, sessions: number) => `${dayName}: ${xp} XP, ${sessions === 1 ? 'שיעור אחד' : `${sessions} שיעורים`}`,
     signedOutBody: 'התחברו כדי לראות פרופילים של חברים.',
   },
   add: {
