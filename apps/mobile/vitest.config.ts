@@ -24,6 +24,7 @@ export default defineConfig({
       'src/features/lesson/**/*.test.ts',
       'src/features/profile/**/*.test.ts',
       'src/features/storage/**/*.test.ts',
+      'src/features/words/**/*.test.ts',
     ],
   },
 });
