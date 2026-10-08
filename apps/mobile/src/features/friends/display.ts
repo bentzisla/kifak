@@ -151,10 +151,15 @@ export const dayBarScale = (bars: readonly DayBar[]): number => Math.max(DAY_BAR
 /** The height in dp of a bar of `xp` against `scaleXp`: 0 for a day without XP, at least 4 for any XP, never above the track. */
 export const dayBarHeight = (xp: number, scaleXp: number): number => (xp <= 0 ? 0 : Math.min(DAY_BAR_TRACK, Math.max(DAY_BAR_MIN, Math.round((xp / scaleXp) * DAY_BAR_TRACK))));
 
-/** The spoken label of `DayBars`: the days with activity, oldest first ("יום ראשון: 35 XP, 3 שיעורים; …"), or "אין פעילות". */
-export function dayBarsLabel(bars: readonly DayBar[]): string {
+/**
+ * The spoken label of `DayBars`: the days with activity, oldest first ("יום ראשון: 35 XP, 3 שיעורים; …"), or "אין פעילות".
+ * Without sessions (`withSessions` false: the learner's own profile has no per-day session counts) only the XP is named.
+ */
+export function dayBarsLabel(bars: readonly DayBar[], withSessions = true): string {
   const active = bars.filter((b) => b.xp > 0 || b.sessions > 0);
-  return active.length === 0 ? copy.profile.dayBarsNone : active.map((b) => copy.profile.dayBarsDay(HE_WEEKDAY_NAME[b.weekday] ?? '', b.xp, b.sessions)).join('; ');
+  return active.length === 0 ? copy.profile.dayBarsNone : active
+        .map((b) => (withSessions ? copy.profile.dayBarsDay(HE_WEEKDAY_NAME[b.weekday] ?? '', b.xp, b.sessions) : copy.profile.dayBarsDayXp(HE_WEEKDAY_NAME[b.weekday] ?? '', b.xp)))
+        .join('; ');
 }
 
 /** XP and sessions over the seven bars. */

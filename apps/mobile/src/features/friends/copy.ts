@@ -136,6 +136,7 @@ export const copy = {
     weekTotals: (xp: number, sessions: number) => `${xp} XP · ${sessions === 1 ? 'שיעור אחד' : `${sessions} שיעורים`}`,
     dayBarsLegend: 'שיעורים כולל תרגולים וחזרות',
     dayBarsNone: 'אין פעילות',
+    dayBarsDayXp: (dayName: string, xp: number) => `${dayName}: ${xp} XP`,
     dayBarsDay: (dayName: string, xp: number, sessions: number) => `${dayName}: ${xp} XP, ${sessions === 1 ? 'שיעור אחד' : `${sessions} שיעורים`}`,
     signedOutBody: 'התחברו כדי לראות פרופילים של חברים.',
   },

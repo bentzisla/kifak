@@ -9,7 +9,7 @@ import {
 } from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, ScrollView, View } from 'react-native';
+import { Animated, ScrollView, View, type LayoutRectangle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { lexicon, useAppStore } from '@/data';
@@ -23,8 +23,12 @@ import {
   lessonsMarkedHe,
 } from '@/features/lesson/components/CompleteParts';
 import { e2ePlain } from '@/features/lesson/e2e';
+import { correctHaptic } from '@/features/lesson/haptics';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, ArabicText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
+
+import { Celebration } from './Celebration';
+import { useCountUp } from './useCountUp';
 
 /** Taps on the primary action are ignored for this long after the screen appears (no accidental skip). */
 const ARM_DELAY_MS = 1000;
@@ -40,6 +44,16 @@ export default function LessonCompleteScreen() {
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const gender = useAppStore((s) => s.prefs.addressGender);
+
+  // The XP number counts up from 0 and a burst of stars flies out of its badge, once, when the session went well (not on a
+  // failed checkpoint, unit test or test-out). The success haptic fires with them.
+  const checkpointResult = last && isCheckpointLessonId(last.lessonId) ? (last.outcome?.checkpoint ?? last.summary.checkpoint) : undefined;
+  const celebrate = last !== undefined && !(last.testOut && !last.testOut.passed) && !(checkpointResult && !checkpointResult.passed);
+  const shownXp = useCountUp(last ? (last.outcome?.xp ?? last.summary.xp) : 0);
+  const [xpBox, setXpBox] = useState<LayoutRectangle | null>(null);
+  useEffect(() => {
+    if (celebrate) correctHaptic();
+  }, [celebrate]);
 
   const [armed, setArmed] = useState(false);
   const fade = useRef(new Animated.Value(0.4)).current;
@@ -92,9 +106,9 @@ export default function LessonCompleteScreen() {
       : 'סיימתם את החזרה! כל חזרה מחזקת'
     : pct === 100 ? 'מושלם!' : pct >= 60 ? 'כל הכבוד!' : 'סיימתם! כל חזרה מחזקת';
 
-  const stat = (value: string, label: string, testID: string, color: 'text' | 'streakText' = 'text') => (
-    <View style={{ flex: 1, alignItems: 'center', paddingVertical: theme.space.s4, borderRadius: theme.radius.lg, borderWidth: 2, borderColor: theme.colors.border, backgroundColor: theme.colors.surface }}>
-      <AppText variant="heH1" color={color} testID={testID} style={{ textAlign: 'center' }}>{value}</AppText>
+  const stat = (value: string, label: string, testID: string, color: 'text' | 'streakText' = 'text', extra?: { onLayout?: (box: LayoutRectangle) => void; a11y?: string }) => (
+    <View onLayout={extra?.onLayout ? (e) => extra.onLayout!(e.nativeEvent.layout) : undefined} style={{ flex: 1, alignItems: 'center', paddingVertical: theme.space.s4, borderRadius: theme.radius.lg, borderWidth: 2, borderColor: theme.colors.border, backgroundColor: theme.colors.surface }}>
+      <AppText variant="heH1" color={color} testID={testID} accessibilityLabel={extra?.a11y} style={{ textAlign: 'center', fontVariant: ['tabular-nums'] }}>{value}</AppText>
       <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>{label}</AppText>
     </View>
   );
@@ -113,11 +127,12 @@ export default function LessonCompleteScreen() {
 
   // The longest run of consecutive correct answers, from 3 up (a summary restored without it shows nothing).
   const longestRun = summary.longestCorrectRun ?? 0;
+  // relative + zIndex: the Celebration stars paint above the opaque blocks that follow (goal card, new words).
   const stats = (
-    <View style={{ gap: theme.space.s3 }}>
+    <View style={{ gap: theme.space.s3, position: 'relative', zIndex: 1 }}>
       <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
         {/* LRM keeps the plus sign on the left of the digits in RTL ("+15", not "15+"). */}
-        {stat(`\u200E+${xp}`, 'XP', 'complete-xp')}
+        {stat(`\u200E+${shownXp}`, 'XP', 'complete-xp', 'text', { onLayout: setXpBox, a11y: `${xp} XP` })}
         {checkpoint ? (checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null) : stat(`${pct}%`, 'דיוק', 'complete-accuracy')}
         {stat(String(streak), 'ימי רצף', 'complete-streak', 'streakText')}
       </View>
@@ -129,6 +144,8 @@ export default function LessonCompleteScreen() {
           </AppText>
         </View>
       )}
+      {/* Last child, so the stars paint over the other stats. */}
+      {celebrate ? <Celebration origin={xpBox ? { x: xpBox.x + xpBox.width / 2, y: xpBox.y + xpBox.height / 2 } : null} /> : null}
     </View>
   );
 
