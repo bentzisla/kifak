@@ -8,6 +8,9 @@ import { agoHe } from './ago';
 import {
   activeDayCount,
   activityDays,
+  DAY_BAR_TRACK,
+  dayBarHeight,
+  dayBarScale,
   dayBarsLabel,
   dayBarTotals,
   friendLevel,
@@ -376,5 +379,22 @@ describe('dayBarsLabel: the one spoken label of the day bars', () => {
 
   it('says there was no activity when every day is 0', () => {
     expect(dayBarsLabel(recentDayBars([], null, TODAY))).toBe('אין פעילות');
+  });
+});
+
+describe('the height of a day bar', () => {
+  it('scales against the largest day, but never zooms in below 20 XP', () => {
+    const bars = (xps: number[]) => xps.map((xp, i) => ({ day: `2026-10-0${i + 1}`, weekday: i, xp, sessions: 0, today: false, known: true }));
+    expect(dayBarScale(bars([0, 5, 0, 3, 0, 0, 0]))).toBe(20);
+    expect(dayBarScale(bars([0, 5, 80, 3, 0, 0, 0]))).toBe(80);
+    expect(dayBarHeight(80, 80)).toBe(DAY_BAR_TRACK);
+    expect(dayBarHeight(40, 80)).toBe(DAY_BAR_TRACK / 2);
+    expect(dayBarHeight(5, 20)).toBe(18);
+  });
+
+  it('is 0 without XP, at least 4 dp with any, and never above the track', () => {
+    expect(dayBarHeight(0, 20)).toBe(0);
+    expect(dayBarHeight(1, 400)).toBe(4);
+    expect(dayBarHeight(500, 400)).toBe(DAY_BAR_TRACK);
   });
 });

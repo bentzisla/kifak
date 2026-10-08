@@ -138,6 +138,19 @@ export function recentDayBars(recentDays: readonly RecentDay[] | undefined, last
   });
 }
 
+/** The height of the track every bar grows in, in dp. */
+export const DAY_BAR_TRACK = 72;
+/** A bar with any XP is at least this tall, so a small day never looks like an empty one. */
+const DAY_BAR_MIN = 4;
+/** The scale never zooms in below this many XP: one 3 XP day beside no other must not fill the track. */
+const DAY_BAR_MIN_SCALE_XP = 20;
+
+/** The XP that fills the whole track: the largest day of the seven, but at least 20. */
+export const dayBarScale = (bars: readonly DayBar[]): number => Math.max(DAY_BAR_MIN_SCALE_XP, ...bars.map((b) => b.xp));
+
+/** The height in dp of a bar of `xp` against `scaleXp`: 0 for a day without XP, at least 4 for any XP, never above the track. */
+export const dayBarHeight = (xp: number, scaleXp: number): number => (xp <= 0 ? 0 : Math.min(DAY_BAR_TRACK, Math.max(DAY_BAR_MIN, Math.round((xp / scaleXp) * DAY_BAR_TRACK))));
+
 /** The spoken label of `DayBars`: the days with activity, oldest first ("יום ראשון: 35 XP, 3 שיעורים; …"), or "אין פעילות". */
 export function dayBarsLabel(bars: readonly DayBar[]): string {
   const active = bars.filter((b) => b.xp > 0 || b.sessions > 0);
