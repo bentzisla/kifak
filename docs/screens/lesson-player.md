@@ -324,7 +324,12 @@
 | `lesson.feedback.why` | למה? |
 | `lesson.feedback.retryLater` | עוד ננסה את זה שוב בהמשך |
 | `lesson.feedback.streak3` | שלוש ברצף! |
+| `lesson.feedback.streak5` | חמש ברצף, אש! 🔥 |
+| `lesson.feedback.streak10` | עשר ברצף, אין עליך! |
+| `lesson.feedback.streakN` | {n} ברצף! (15, 20, 25… כל כפולה של 5 מ-10) |
 | `lesson.feedback.dialogueSummary` | {ok} מתוך {total} שורות נכונות |
+
+**חגיגת רצף:** תשובה נכונה שמשלימה רצף של 3, 5 או כל כפולה של 5 מ-10 תשובות נכונות ברצף (`SessionState.correctRun`; טעות מאפסת, "כמעט" משאירה את המונה) מחליפה את כותרת ה-Sheet בכותרת הרצף ומוסיפה `StreakBurst`: תג "🔥 {n}" שקופץ פנימה (scale 0.6→1, spring) ושישה כוכבים קטנים שמתפזרים ונמוגים תוך 600ms, ופטיקה `success` ואחריה `impact medium` אחרי 120ms. בהפחתת תנועה התג סטטי וללא כוכבים. החגיגה לא חוסמת ולא מעכבת את "המשך". ב-`match_pairs` ובדיאלוג הכותרת נשארת כפי שהיא.
 
 ## 9. Accessibility
 - **סדר פוקוס:** ✕ → ProgressBar (value) → הנחיה → [אזור תרגיל, בסדר קריאה RTL] → "בדיקה". אחרי בדיקה הפוקוס עובר לכותרת ה-Sheet; אחרי "המשך" — להנחיית התרגיל החדש.
