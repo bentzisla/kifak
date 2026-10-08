@@ -9,6 +9,7 @@ import { authRoutes } from "./auth";
 import { friendsRoutes } from "./friends";
 import { inviteRoutes } from "./invites";
 import { meRoutes } from "./me";
+import { nudgeRoutes } from "./nudges";
 import { reportRoutes } from "./reports";
 import { syncRoutes } from "./sync";
 import { userRoutes } from "./users";
@@ -44,6 +45,7 @@ export function createV1(deps: AppDeps) {
   v1.route("/users", userRoutes(deps, limiter));
   v1.route("/invites", inviteRoutes(deps, limiter));
   v1.route("/reports", reportRoutes(deps, limiter));
+  v1.route("/nudges", nudgeRoutes(deps)); // ADR 0010
 
   v1.all("*", (c) => apiError(c, 404, "not_found", "No such endpoint."));
   return v1;
