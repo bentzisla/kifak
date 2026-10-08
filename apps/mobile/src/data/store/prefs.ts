@@ -1,6 +1,7 @@
 import type { StateCreator } from 'zustand';
 
 import { buildPath } from '../content';
+import { loadEggDiscoveries, saveEggDiscoveries } from '../deviceState';
 import { newId } from '../ids';
 import { defaultPrefs, type UserPrefs } from '../repo';
 import { prefsEventFor } from '../sync';
@@ -18,6 +19,11 @@ export type PrefsSlice = {
    * gentle keeps the stored accuracy windows, so switching back resumes where the learner was.
    */
   updatePrefs(partial: Partial<UserPrefs>): Promise<void>;
+  /**
+   * Counts one more find of the hidden Profile card and returns how many finds there were before this one (0 = the
+   * first). A device-local number in the key/value store (like the challenge state): it never syncs and needs no migration.
+   */
+  recordEggDiscovery(): Promise<number>;
 };
 
 export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set, get) => ({
@@ -55,5 +61,12 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
     });
     set({ prefs, goalXp: await goalFor(r, prefs.dailyGoalMinutes, new Date()) });
     if (synced) get().scheduleSync();
+  },
+
+  async recordEggDiscovery() {
+    const r = getRepo();
+    const before = await loadEggDiscoveries(r);
+    await saveEggDiscoveries(r, before + 1);
+    return before;
   },
 });
