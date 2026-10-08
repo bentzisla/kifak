@@ -32,6 +32,10 @@ describe('filterWords', () => {
     expect(filterWords(rows, 'מרחבא').map((r) => r.id)).toEqual(['w.1']);
     expect(filterWords(rows, 'צבאח').map((r) => r.id)).toEqual(['w.3']);
   });
+  it('treats the geresh and the ASCII apostrophe as the same mark', () => {
+    expect(filterWords(rows, "אלח'יר").map((r) => r.id)).toEqual(['w.3']);
+    expect(filterWords(rows, 'אלח׳יר').map((r) => r.id)).toEqual(['w.3']);
+  });
   it('returns [] when nothing matches', () => {
     expect(filterWords(rows, 'xyz')).toEqual([]);
   });

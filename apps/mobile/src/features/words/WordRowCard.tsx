@@ -17,10 +17,10 @@ type Props = {
   audioEnabled: boolean;
 };
 
-function ArabicLine({ ar, size = 'arM' }: { ar: string; size?: 'arM' | 'arS' }) {
+function ArabicLine({ ar }: { ar: string }) {
   const { theme } = useTheme();
   const scale = useAppStore((s) => s.prefs.arabicScale);
-  const base = type[size];
+  const base = type.arM;
   return (
     <Text
       style={{
@@ -50,6 +50,7 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
       accessibilityState={{ disabled: !enabled }}
       disabled={!enabled}
       testID={`word-audio-${row.id}`}
+      hitSlop={4}
       style={{
         width: 40,
         height: 40,

@@ -5,7 +5,10 @@ const HEBREW_MARKS = /[֑-ׇ]/g;
 
 export const stripArabicMarks = (s: string) => s.replace(ARABIC_MARKS, '');
 
-const fold = (s: string) => stripArabicMarks(s).replace(HEBREW_MARKS, '').toLowerCase().trim();
+/** Geresh (U+05F3, as in ג׳) and the ASCII apostrophe are the same letter mark for a learner typing on a phone. */
+const GERESH = /[׳'’]/g;
+
+const fold = (s: string) => stripArabicMarks(s).replace(HEBREW_MARKS, '').replace(GERESH, '').toLowerCase().trim();
 
 type Searchable = { he: string; ar: string; heTranslit: string };
 

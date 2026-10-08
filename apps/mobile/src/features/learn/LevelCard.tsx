@@ -1,5 +1,6 @@
 import { heG, LEVELS, PACE_LOOKBACK_DAYS } from '@app/core';
-import { useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
@@ -24,6 +25,8 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
   const doubledMinutes = Math.min(120, Math.round(est.paceMinutesPerDay * 2));
   const doubled = useLevel(doubledMinutes);
   const [expanded, setExpanded] = useState(false);
+  // The Profile tab stays mounted: collapse when the learner leaves, so every entry to the screen starts collapsed.
+  useFocusEffect(useCallback(() => () => setExpanded(false), []));
   const p = Math.max(0, Math.min(4, est.position));
   const ratio = p / 4;
   const next = est.nextLevel;
