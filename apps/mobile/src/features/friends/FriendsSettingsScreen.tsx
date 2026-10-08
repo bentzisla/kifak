@@ -1,7 +1,10 @@
 import { useRouter } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Pressable, View } from 'react-native';
 
+import { useAppStore } from '@/data';
+import { correctHaptic } from '@/features/lesson/haptics';
+import { initialTapState, registerTap, type TapState } from '@/features/profile/egg';
 import { AppText, Button, Card, Screen, useTheme } from '@/ui';
 import { Divider, SectionTitle, SwitchRow } from '@/features/profile/parts';
 
@@ -12,6 +15,7 @@ import { copy } from './copy';
 import { hasPersonName, personInitialSource, personName } from './display';
 import { HandleSheet } from './HandleSheet';
 import { useFriendsAccess, useFriendsSession, useHandleGate } from './hooks';
+import { nudgeCopy } from './nudgeCopy';
 import { StatePanel } from './parts';
 import { useFriendsStore } from './runtime';
 import { SignInPrompt } from './SignInPrompt';
@@ -62,6 +66,20 @@ function Settings({ userId, onBack }: { userId: string; onBack: () => void }) {
   const [meFailed, setMeFailed] = useState(false);
   const [blockedFailed, setBlockedFailed] = useState(false);
   const [unblocking, setUnblocking] = useState<string | null>(null);
+  const nudgesEnabled = useAppStore((s) => s.nudgePrefs.nudgesEnabled);
+  const customUnlocked = useAppStore((s) => s.nudgePrefs.customNudgeUnlocked);
+  const setNudgePrefs = useAppStore((s) => s.setNudgePrefs);
+  const titleTaps = useRef<TapState>(initialTapState);
+
+  // ADR 0010 §2: seven quick taps on the title unlock a free-text nudge on this device. Nothing in the UI says so.
+  const onTitleTap = () => {
+    const { triggered, ...next } = registerTap(titleTaps.current, Date.now());
+    titleTaps.current = next;
+    if (!triggered || useAppStore.getState().nudgePrefs.customNudgeUnlocked) return;
+    correctHaptic();
+    void setNudgePrefs({ customNudgeUnlocked: true });
+    showToast(nudgeCopy.customUnlocked, 'success');
+  };
 
   useEffect(() => {
     let live = true;
@@ -99,9 +117,11 @@ function Settings({ userId, onBack }: { userId: string; onBack: () => void }) {
       <Screen scroll scrollProps={{ keyboardShouldPersistTaps: 'handled' }}>
         <View style={{ gap: theme.space.s5 }}>
           <BackRow onPress={onBack} testID="settings-back" />
-          <AppText variant="heH1" accessibilityRole="header">
-            {copy.settings.title}
-          </AppText>
+          <Pressable testID="settings-title" accessible={false} onPress={onTitleTap}>
+            <AppText variant="heH1" accessibilityRole="header">
+              {copy.settings.title}
+            </AppText>
+          </Pressable>
 
           {!me && meFailed ? (
             <StatePanel icon="cloud" testID="settings-error" title={copy.errorTitle} body={copy.settings.loadError} />
@@ -149,6 +169,28 @@ function Settings({ userId, onBack }: { userId: string; onBack: () => void }) {
               ) : null}
             </>
           ) : null}
+
+          <SectionTitle>{nudgeCopy.settingsSection}</SectionTitle>
+          <Card variant="flat">
+            <SwitchRow
+              testID="settings-nudges"
+              title={nudgeCopy.settingTitle}
+              note={nudgeCopy.settingNote}
+              value={nudgesEnabled}
+              onChange={(v) => void setNudgePrefs({ nudgesEnabled: v })}
+            />
+            {customUnlocked ? (
+              <>
+                <Divider />
+                <SwitchRow
+                  testID="settings-nudge-custom"
+                  title={nudgeCopy.customSettingTitle}
+                  value
+                  onChange={(v) => void setNudgePrefs({ customNudgeUnlocked: v })}
+                />
+              </>
+            ) : null}
+          </Card>
 
           <SectionTitle>{copy.settings.blockedTitle}</SectionTitle>
           <AppText variant="heSmall" color="textSecondary">

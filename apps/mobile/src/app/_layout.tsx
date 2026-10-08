@@ -7,6 +7,7 @@ import { AppState, I18nManager, Platform } from 'react-native';
 import { deviceTimeZone, onNetworkBack, setSyncTransport, useAppStore } from '@/data';
 import { accountAvailable, syncTransport, useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
+import { useNudgeFetching } from '@/features/friends/useNudges';
 import { installErrorHandlers } from '@/features/errors/install';
 import { reportError } from '@/features/errors/report';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
@@ -78,6 +79,9 @@ export default function RootLayout() {
       setSyncTransport(null);
     };
   }, [ready]);
+
+  // Nudges from friends (ADR 0010 §2): fetched for a signed-in learner who has them on; a guest makes no request.
+  useNudgeFetching(ready);
 
   // Accounts are optional: read the saved session once the app is usable (local storage only, never the network;
   // the profile refreshes in the background). A build without a backend settles at 'unavailable' and does nothing.

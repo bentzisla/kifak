@@ -28,6 +28,12 @@ export type FailureKind =
   | 'self'
   /** The person closed a handle sheet instead of choosing a handle. */
   | 'cancelled'
+  /** POST /v1/nudges 409: the friend has studied today already. */
+  | 'already_active'
+  /** POST /v1/nudges 409: the learner already nudged this friend today. */
+  | 'already_nudged'
+  /** POST /v1/nudges 429 `nudge_limit`: the daily cap over all friends. */
+  | 'nudge_limit'
   | 'other';
 
 const BY_CODE: Record<string, FailureKind> = {
@@ -41,6 +47,8 @@ const BY_CODE: Record<string, FailureKind> = {
   self_follow: 'self',
   self_invite: 'self',
   self_block: 'self',
+  already_active: 'already_active',
+  already_nudged: 'already_nudged',
 };
 
 export function failureOf(e: unknown): FailureKind {
@@ -50,6 +58,7 @@ export function failureOf(e: unknown): FailureKind {
     case 'timeout':
       return 'offline';
     case 'server':
+      if (e.status === 429 && e.code === 'nudge_limit') return 'nudge_limit';
       return e.status === 429 ? 'rate' : 'server';
     case 'bad-response':
       return 'server';

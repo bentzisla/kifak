@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createFriendsApi } from './api';
+import { failureOf } from './errors';
 import { friendRow, fullSummary, harness, lockedSummaryOf, meResponse, uid } from './testing/harness';
 
 /** Every wrapper: the method, the path, the body, and that the answer is parsed with the protocol's schema. */
@@ -89,5 +90,53 @@ describe('friends api', () => {
     expect((await friends.me()).visibility).toBe('followers');
     await friends.updateMe({ handle: 'dana_k', visibility: 'private', searchable: false });
     expect(t.server.calls.at(-1)).toMatchObject({ method: 'PATCH', path: '/v1/me', body: { handle: 'dana_k', visibility: 'private', searchable: false } });
+  });
+
+  describe('nudges (ADR 0010)', () => {
+    const nudgeRow = (n: number, over: Record<string, unknown> = {}) => ({
+      id: `nudge-${n}`,
+      from: { id: uid(n), displayName: `Friend ${n}`, handle: null, avatarUrl: null },
+      template: 'wake_up',
+      text: null,
+      createdAt: '2026-10-14T08:00:00.000Z',
+      ...over,
+    });
+
+    it("POST /v1/nudges sends the template and the sender's day, and the text only for custom", async () => {
+      const t = await harness({ handler: () => ({ status: 201, json: { id: 'n1' } }) });
+      const friends = createFriendsApi(t.client.request);
+      expect(await friends.sendNudge(uid(2), 'coffee', undefined, '2026-10-14')).toEqual({ id: 'n1' });
+      await friends.sendNudge(uid(2), 'custom', 'בוא נלמד', '2026-10-14');
+      expect(t.server.calls[0]).toMatchObject({ method: 'POST', path: '/v1/nudges', authorization: 'Bearer access-1', body: { userId: uid(2), template: 'coffee', today: '2026-10-14' } });
+      expect(t.server.calls[0]!.body).not.toHaveProperty('text');
+      expect(t.server.calls[1]!.body).toMatchObject({ template: 'custom', text: 'בוא נלמד' });
+    });
+
+    it('GET /v1/nudges parses the unseen ones, and refuses a row that is not the wire format', async () => {
+      const ok = await api({ nudges: [nudgeRow(2), nudgeRow(3, { template: 'custom', text: 'היי' })] });
+      expect((await ok.friends.listNudges()).map((n) => n.id)).toEqual(['nudge-2', 'nudge-3']);
+      expect(ok.calls[0]).toMatchObject({ method: 'GET', path: '/v1/nudges' });
+      const bad = await api({ nudges: [nudgeRow(2, { template: 'nope' })] });
+      await expect(bad.friends.listNudges()).rejects.toMatchObject({ kind: 'bad-response' });
+    });
+
+    it('POST /v1/nudges/seen sends the ids', async () => {
+      const t = await harness({ handler: () => ({ status: 204 }) });
+      await createFriendsApi(t.client.request).markNudgesSeen(['a', 'b']);
+      expect(t.server.calls[0]).toMatchObject({ method: 'POST', path: '/v1/nudges/seen', body: { ids: ['a', 'b'] } });
+    });
+
+    it("maps the server's answers to typed failures", async () => {
+      const failure = async (status: number, code: string) => {
+        const t = await harness({ handler: () => ({ status, json: { error: { code, message: 'x' } } }) });
+        return failureOf(await createFriendsApi(t.client.request).sendNudge(uid(2), 'coffee', undefined, '2026-10-14').catch((e: unknown) => e));
+      };
+      expect(await failure(409, 'already_active')).toBe('already_active');
+      expect(await failure(409, 'already_nudged')).toBe('already_nudged');
+      expect(await failure(429, 'nudge_limit')).toBe('nudge_limit');
+      expect(await failure(429, 'rate_limited')).toBe('rate');
+      expect(await failure(404, 'not_found')).toBe('not_found');
+      expect(await failure(400, 'bad_local_day')).toBe('other');
+    });
   });
 });

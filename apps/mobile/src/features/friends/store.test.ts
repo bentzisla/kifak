@@ -13,7 +13,7 @@ const following = (rows = [friendRow(1), friendRow(2)], requests = [requestRow(7
 const listHandler = (body: () => unknown = () => following()): Handler => (req) =>
   req.method === 'GET' && req.path === '/v1/following' ? { status: 200, json: body() } : { status: 404, json: { error: { code: 'not_found', message: 'x' } } };
 
-const stored = (userId: string, fetchedAt: number, rows = [friendRow(5)]) => serializeCache({ fetchedAt, following: rows, requests: [], followersCount: 1, summaries: {}, invite: null, handlePromptSeen: false });
+const stored = (userId: string, fetchedAt: number, rows = [friendRow(5)]) => serializeCache({ fetchedAt, following: rows, requests: [], followersCount: 1, summaries: {}, invite: null, handlePromptSeen: false, nudgedToday: {} });
 
 describe('refresh', () => {
   it('fetches the list with the token, sorts it by recent activity and keeps the offline copy', async () => {
@@ -625,5 +625,185 @@ describe('invites and search', () => {
     await t.state().enter(uid(1));
     expect(await t.state().lookupInvite('ABCDEFGHJK')).toMatchObject({ ok: true, value: { inviter: { displayName: 'Dana' }, relation: 'none' } });
     expect(await t.state().lookupInvite('ZZZZZZZZZZ')).toEqual({ ok: false, reason: 'not_found' });
+  });
+});
+
+describe('nudges (ADR 0010)', () => {
+  const nudge = (n: number, from: number, over: Record<string, unknown> = {}) => ({
+    id: `nudge-${n}`,
+    from: { id: uid(from), displayName: `Friend ${from}`, handle: null, avatarUrl: null },
+    template: 'wake_up',
+    text: null,
+    createdAt: '2026-10-14T08:00:00.000Z',
+    ...over,
+  });
+  const json = (body: unknown) => ({ status: 200, json: body });
+  const error = (status: number, code: string) => ({ status, json: { error: { code, message: 'x' } } });
+
+  /** A server that answers the nudge endpoints (and the friends list), with the given overrides. */
+  function server(over: { list?: () => unknown; send?: Handler; seen?: Handler } = {}): Handler {
+    return (req) => {
+      if (req.method === 'GET' && req.path === '/v1/nudges') return json({ nudges: over.list ? over.list() : [nudge(1, 2), nudge(2, 3)] });
+      if (req.method === 'POST' && req.path === '/v1/nudges') return over.send ? over.send(req) : { status: 201, json: { id: 'n1' } };
+      if (req.method === 'POST' && req.path === '/v1/nudges/seen') return over.seen ? over.seen(req) : { status: 204 };
+      if (req.path === '/v1/following') return json(following());
+      return error(404, 'not_found');
+    };
+  }
+
+  describe('fetching', () => {
+    it('keeps the unseen ones newest first in memory only (the offline copy has none)', async () => {
+      const t = await harness({ handler: server() });
+      await t.state().enter(uid(1));
+      await t.state().fetchNudges();
+      expect(t.state().incoming.map((n) => n.id)).toEqual(['nudge-1', 'nudge-2']);
+      expect(t.server.calls[0]).toMatchObject({ method: 'GET', path: '/v1/nudges', authorization: 'Bearer access-1' });
+      await flush();
+      expect(t.cache.map.get(uid(1)) ?? '').not.toContain('nudge-1');
+    });
+
+    it('is throttled by the gap it is given, counted from the last fetch, and one request at a time', async () => {
+      const t = await harness({ handler: server() });
+      await t.state().enter(uid(1));
+      const gap = 10 * 60_000;
+      await Promise.all([t.state().fetchNudges({ minGapMs: gap }), t.state().fetchNudges({ minGapMs: gap }), t.state().fetchNudges()]);
+      expect(t.server.count('/v1/nudges')).toBe(1);
+
+      t.clock.now += gap - 1;
+      await t.state().fetchNudges({ minGapMs: gap });
+      expect(t.server.count('/v1/nudges')).toBe(1);
+
+      t.clock.now += 2;
+      await t.state().fetchNudges({ minGapMs: gap });
+      expect(t.server.count('/v1/nudges')).toBe(2);
+
+      await t.state().fetchNudges(); // a fetch with no gap (after a sync) always goes
+      expect(t.server.count('/v1/nudges')).toBe(3);
+    });
+
+    it('does nothing before the store is entered, and is quiet when the network is down', async () => {
+      const t = await harness({ handler: server() });
+      await t.state().fetchNudges();
+      expect(t.server.calls).toHaveLength(0);
+
+      const down = await harness({ handler: () => 'network-error' });
+      await down.state().enter(uid(1));
+      await expect(down.state().fetchNudges()).resolves.toBeUndefined();
+      expect(down.state().incoming).toEqual([]);
+    });
+
+    it('forgets everything when the account leaves, and drops an answer that arrives after it', async () => {
+      let release!: () => void;
+      const gate = new Promise<void>((r) => (release = r));
+      const t = await harness({ handler: async (req) => (req.path === '/v1/nudges' ? (await gate, json({ nudges: [nudge(1, 2)] })) : error(404, 'not_found')) });
+      await t.state().enter(uid(1));
+      const pending = t.state().fetchNudges();
+      await t.state().leave();
+      release();
+      await pending;
+      expect(t.state().incoming).toEqual([]);
+    });
+  });
+
+  describe('dismissing', () => {
+    it('clears the card at once and tells the server which ones', async () => {
+      const t = await harness({ handler: server() });
+      await t.state().enter(uid(1));
+      await t.state().fetchNudges();
+      const done = t.state().dismissNudges();
+      expect(t.state().incoming).toEqual([]);
+      await done;
+      expect(t.server.calls.at(-1)).toMatchObject({ method: 'POST', path: '/v1/nudges/seen', body: { ids: ['nudge-1', 'nudge-2'] } });
+      await t.state().dismissNudges(); // nothing left: no request
+      expect(t.server.count('/v1/nudges/seen')).toBe(1);
+    });
+
+    it('sends at the next fetch what the server did not hear about, and hides it from the list meanwhile', async () => {
+      let down = true;
+      const t = await harness({ handler: server({ seen: () => (down ? { status: 503, json: { error: { code: 'unavailable', message: 'x' } } } : { status: 204 }) }) });
+      await t.state().enter(uid(1));
+      await t.state().fetchNudges();
+      await t.state().dismissNudges();
+      expect(t.server.count('/v1/nudges/seen')).toBe(1);
+
+      await t.state().fetchNudges(); // still down: the server lists them again, the app keeps them hidden
+      expect(t.state().incoming).toEqual([]);
+
+      down = false;
+      await t.state().fetchNudges();
+      const seen = t.server.calls.filter((c) => c.path === '/v1/nudges/seen');
+      expect(seen.at(-1)!.body).toEqual({ ids: ['nudge-1', 'nudge-2'] });
+      expect(t.state().incoming).toHaveLength(2); // the fake server keeps listing them; a real one has marked them seen
+    });
+  });
+
+  describe('sending', () => {
+    it("posts the template and the learner's day, marks the friend nudged today and keeps the mark in the offline copy", async () => {
+      const t = await harness({ handler: server() });
+      await t.state().enter(uid(1));
+      expect(await t.state().nudge(uid(2), 'coffee')).toEqual({ ok: true, value: undefined });
+      expect(t.server.calls[0]).toMatchObject({ method: 'POST', path: '/v1/nudges', body: { userId: uid(2), template: 'coffee', today: '2026-10-14' } });
+      expect(t.state().nudgedToday).toEqual({ [uid(2)]: '2026-10-14' });
+
+      await flush();
+      expect(JSON.parse(t.cache.map.get(uid(1))!).nudgedToday).toEqual({ [uid(2)]: '2026-10-14' });
+
+      // After a restart the button still reads "sent".
+      const again = await harness({ handler: server(), cache: t.cache });
+      await again.state().enter(uid(1));
+      expect(again.state().nudgedToday).toEqual({ [uid(2)]: '2026-10-14' });
+    });
+
+    it('sends the text of a custom nudge', async () => {
+      const t = await harness({ handler: server() });
+      await t.state().enter(uid(1));
+      await t.state().nudge(uid(2), 'custom', 'יאללה לשיעור');
+      expect(t.server.calls[0]!.body).toEqual({ userId: uid(2), template: 'custom', text: 'יאללה לשיעור', today: '2026-10-14' });
+    });
+
+    it('drops the marks of earlier days when a new one is stored', async () => {
+      const old = serializeCache({ fetchedAt: null, following: [], requests: [], followersCount: 0, summaries: {}, invite: null, handlePromptSeen: false, nudgedToday: { [uid(5)]: '2026-10-13' } });
+      const t = await harness({ handler: server(), cache: memoryCacheStorage({ [uid(1)]: old }) });
+      await t.state().enter(uid(1));
+      expect(t.state().nudgedToday).toEqual({ [uid(5)]: '2026-10-13' });
+      await t.state().nudge(uid(2), 'streak');
+      expect(t.state().nudgedToday).toEqual({ [uid(2)]: '2026-10-14' });
+    });
+
+    it('says already_nudged and marks the friend (another device sent it)', async () => {
+      const t = await harness({ handler: server({ send: () => error(409, 'already_nudged') }) });
+      await t.state().enter(uid(1));
+      expect(await t.state().nudge(uid(2), 'streak')).toEqual({ ok: false, reason: 'already_nudged' });
+      expect(t.state().nudgedToday).toEqual({ [uid(2)]: '2026-10-14' });
+    });
+
+    it('says already_active and refreshes the list, so the button goes', async () => {
+      const t = await harness({ handler: server({ send: () => error(409, 'already_active') }) });
+      await t.state().enter(uid(1));
+      expect(await t.state().nudge(uid(2), 'streak')).toEqual({ ok: false, reason: 'already_active' });
+      await flush();
+      expect(t.server.count('/v1/following')).toBe(1);
+      expect(t.state().nudgedToday).toEqual({});
+    });
+
+    it('says nudge_limit without marking anyone, and offline without a mark', async () => {
+      const limit = await harness({ handler: server({ send: () => error(429, 'nudge_limit') }) });
+      await limit.state().enter(uid(1));
+      expect(await limit.state().nudge(uid(2), 'streak')).toEqual({ ok: false, reason: 'nudge_limit' });
+      expect(limit.state().nudgedToday).toEqual({});
+
+      const off = await harness({ handler: server({ send: () => 'network-error' as never }) });
+      await off.state().enter(uid(1));
+      expect(await off.state().nudge(uid(2), 'streak')).toEqual({ ok: false, reason: 'offline' });
+      expect(off.state().nudgedToday).toEqual({});
+    });
+
+    it('a not-mutual or unknown friend (404) refreshes the list', async () => {
+      const t = await harness({ handler: server({ send: () => error(404, 'not_found') }) });
+      await t.state().enter(uid(1));
+      expect(await t.state().nudge(uid(2), 'streak')).toEqual({ ok: false, reason: 'not_found' });
+      await flush();
+      expect(t.server.count('/v1/following')).toBe(1);
+    });
   });
 });

@@ -12,11 +12,16 @@
  * - Optimistic only where it is safe and undoable: approving or declining a request and the switches of privacy. Following,
  *   unfollowing, blocking and the handle wait for the server.
  * - Nothing here ranks by XP: rows have none, and `sortFriends` orders by recent activity.
+ * - Nudges (ADR 0010 §2): `nudgedToday` (sender side, kept in the offline copy so the button stays "sent" after a restart) and
+ *   `incoming` (the unseen ones, in memory only, fetched on foreground at most every 10 minutes and after a sync).
  */
+import { toLocalDay } from '@app/core';
 import {
   validateHandle,
   type FriendRow,
   type InviteInfoResponse,
+  type NudgeRow,
+  type NudgeTemplate,
   type PersonRow,
   type ReportReason,
   type RequestRow,
@@ -27,7 +32,7 @@ import {
 import { create } from 'zustand';
 
 import type { FriendsApi, MeUser } from './api';
-import { MAX_SUMMARIES, parseCache, serializeCache, type CacheStorage, type InviteInfo, type SummaryEntry } from './cache';
+import { MAX_NUDGE_MARKS, MAX_SUMMARIES, parseCache, serializeCache, type CacheStorage, type InviteInfo, type SummaryEntry } from './cache';
 import { sortFriends } from './display';
 import { failureOf, type FailureKind } from './errors';
 
@@ -35,6 +40,10 @@ import { failureOf, type FailureKind } from './errors';
 export const STALE_MS = 5 * 60_000;
 const BACKOFF_BASE_MS = 60_000;
 const BACKOFF_MAX_MS = 15 * 60_000;
+/** Unseen nudges are fetched on foreground at most this often. */
+export const NUDGE_FETCH_GAP_MS = 10 * 60_000;
+/** After a sync run (which a session or the network coming back can start) at most this often: one indexed read, but no need for more. */
+export const NUDGE_AFTER_SYNC_GAP_MS = 60_000;
 
 export type Res<T = void> = { ok: true; value: T } | { ok: false; reason: FailureKind };
 const ok = <T,>(value: T): Res<T> => ({ ok: true, value });
@@ -74,6 +83,10 @@ export type FriendsState = {
   invite: InviteInfo | null;
   me: MeInfo | null;
   handlePromptSeen: boolean;
+  /** Friends the learner nudged, by the local day they did (the button reads "sent" while it is today). */
+  nudgedToday: Record<string, string>;
+  /** Unseen nudges the learner received, newest first. In memory only. */
+  incoming: NudgeRow[];
 
   enter(userId: string): Promise<void>;
   /**
@@ -118,6 +131,16 @@ export type FriendsState = {
   setPrivate(value: boolean): Promise<Res>;
   setSearchable(value: boolean): Promise<Res>;
   markHandlePromptSeen(): void;
+
+  /**
+   * Fetches the unseen nudges. `minGapMs` (app foreground: 10 minutes): does nothing within that long of the last fetch. Quiet on failure
+   * (the card simply does not appear). Marks first what an earlier dismissal could not send.
+   */
+  fetchNudges(opts?: { minGapMs?: number }): Promise<void>;
+  /** Marks every incoming nudge seen: the card goes at once, the server is told (a failure is retried at the next fetch). */
+  dismissNudges(): Promise<void>;
+  /** Sends a nudge (`text` for `custom` only). `already_nudged` also marks the friend as nudged today; `already_active` and `not_found` refresh the list. */
+  nudge(userId: string, template: NudgeTemplate, text?: string): Promise<Res>;
 };
 
 export type FriendsDeps = {
@@ -127,6 +150,8 @@ export type FriendsDeps = {
   now: () => number;
   /** The profile of the account changed (a new handle): keep the account store in step. */
   onMe?: (me: MeUser) => void;
+  /** The learner's local day (`YYYY-MM-DD`). Default: the UTC day of `now()`. */
+  today?: () => string;
 };
 
 const BLANK = {
@@ -147,6 +172,8 @@ const BLANK = {
   invite: null,
   me: null,
   handlePromptSeen: false,
+  nudgedToday: {},
+  incoming: [],
 } satisfies Partial<FriendsState>;
 
 const meInfoOf = (u: MeUser): MeInfo => ({ handle: u.handle, visibility: u.visibility, searchable: u.searchable });
@@ -165,6 +192,16 @@ export function createFriendsStore(deps: FriendsDeps) {
   let nextAutoAt = 0;
   /** Cache writes and removals run in order, so a late write can never bring back a removed copy. */
   let writes: Promise<void> = Promise.resolve();
+  /** Nudges: when the last fetch started, one at a time, and dismissed ids the server has not heard about yet. */
+  let lastNudgeFetchAt: number | null = null;
+  let nudgeInflight: Promise<void> | null = null;
+  let pendingSeen: string[] = [];
+  const todayOf = () => (deps.today ? deps.today() : toLocalDay(new Date(deps.now()), 'UTC'));
+  const resetNudges = () => {
+    lastNudgeFetchAt = null;
+    nudgeInflight = null;
+    pendingSeen = [];
+  };
 
   const useFriendsStore = create<FriendsState>()((set, get) => {
     const persist = () => {
@@ -179,6 +216,7 @@ export function createFriendsStore(deps: FriendsDeps) {
         summaries: s.summaries,
         invite: s.invite,
         handlePromptSeen: s.handlePromptSeen,
+        nudgedToday: s.nudgedToday,
       });
       writes = writes.then(() => deps.cache.write(uid, text)).catch(() => undefined);
     };
@@ -255,6 +293,7 @@ export function createFriendsStore(deps: FriendsDeps) {
         inflight = null;
         failures = 0;
         nextAutoAt = 0;
+        resetNudges();
         set({ ...BLANK, userId });
         hydrating = (async () => {
           const cached = parseCache(await deps.cache.read(userId).catch(() => null));
@@ -269,6 +308,7 @@ export function createFriendsStore(deps: FriendsDeps) {
               summaries: cached.summaries,
               invite: cached.invite,
               handlePromptSeen: cached.handlePromptSeen,
+              nudgedToday: cached.nudgedToday,
             });
           }
           set({ hydrated: true });
@@ -282,6 +322,7 @@ export function createFriendsStore(deps: FriendsDeps) {
         inflight = null;
         failures = 0;
         nextAutoAt = 0;
+        resetNudges();
         hydrating = Promise.resolve();
         set({ ...BLANK });
         if (opts?.clearCache && uid) {
@@ -539,6 +580,73 @@ export function createFriendsStore(deps: FriendsDeps) {
         if (get().handlePromptSeen) return;
         set({ handlePromptSeen: true });
         persist();
+      },
+
+      fetchNudges(opts) {
+        if (!get().userId) return Promise.resolve();
+        if (nudgeInflight) return nudgeInflight;
+        if (opts?.minGapMs !== undefined && lastNudgeFetchAt !== null && deps.now() - lastNudgeFetchAt < opts.minGapMs) return Promise.resolve();
+        const mine = epoch;
+        lastNudgeFetchAt = deps.now();
+        const run = (async () => {
+          try {
+            if (pendingSeen.length > 0) {
+              const ids = pendingSeen.slice(0, 50);
+              try {
+                await deps.api.markNudgesSeen(ids);
+                if (epoch === mine) pendingSeen = pendingSeen.filter((id) => !ids.includes(id));
+              } catch {
+                // still unsent: kept, and hidden from the list below
+              }
+            }
+            const rows = await deps.api.listNudges();
+            if (epoch !== mine) return;
+            const hidden = new Set(pendingSeen);
+            set({ incoming: rows.filter((n) => !hidden.has(n.id)) });
+          } catch {
+            // Quiet: no card this time. The next foreground or sync tries again.
+          }
+        })();
+        nudgeInflight = run;
+        const clear = () => {
+          if (nudgeInflight === run) nudgeInflight = null;
+        };
+        void run.then(clear, clear);
+        return run;
+      },
+
+      async dismissNudges() {
+        const ids = get().incoming.map((n) => n.id);
+        if (ids.length === 0) return;
+        const mine = epoch;
+        set({ incoming: [] });
+        try {
+          await deps.api.markNudgesSeen(ids.slice(0, 50));
+        } catch (e) {
+          const reason = failureOf(e);
+          if (epoch === mine && (reason === 'offline' || reason === 'server' || reason === 'rate')) pendingSeen = [...pendingSeen, ...ids].slice(-50);
+        }
+      },
+
+      async nudge(userId, template, text) {
+        const mine = epoch;
+        const today = todayOf();
+        const markNudged = () => {
+          if (epoch !== mine) return;
+          // Only today's marks matter (the button compares with today), so older ones are dropped here.
+          const kept = Object.fromEntries(Object.entries(get().nudgedToday).filter(([, day]) => day === today));
+          const entries = Object.entries({ ...kept, [userId]: today }).slice(-MAX_NUDGE_MARKS);
+          set({ nudgedToday: Object.fromEntries(entries) });
+          persist();
+        };
+        const res = await guarded(() => deps.api.sendNudge(userId, template, text, today), markNudged);
+        if (res.ok) return ok(undefined);
+        if (epoch === mine) {
+          if (res.reason === 'already_nudged') markNudged();
+          // The friend studied meanwhile, or is no longer a mutual friend: the list says which.
+          if (res.reason === 'already_active' || res.reason === 'not_found') void get().refresh({ force: true });
+        }
+        return res;
       },
     };
   });

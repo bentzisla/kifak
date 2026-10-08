@@ -14,8 +14,12 @@ import {
   FollowResponse,
   InviteInfoResponse,
   MeResponse,
+  CreateNudgeResponse,
+  NudgesResponse,
   SearchResponse,
   UserSummary,
+  type NudgeRequest,
+  type NudgeTemplate,
   type ReportReason,
   type UpdateMeRequest,
 } from '@app/sync-protocol';
@@ -65,6 +69,20 @@ export function createFriendsApi(request: RequestFn) {
 
     /** POST /v1/reports (204). */
     report: (userId: string, reason: ReportReason) => request('POST', '/v1/reports', { body: { userId, reason } }),
+
+    /**
+     * POST /v1/nudges (ADR 0010 §2): one of the six messages (or `custom` with `text`) to a friend who follows back and has not
+     * studied today. `today` is the sender's local day. 409 `already_active` / `already_nudged`, 429 `nudge_limit`, 404 for
+     * anyone who is not a mutual friend (or is blocked), 400 `bad_local_day`.
+     */
+    sendNudge: (userId: string, template: NudgeTemplate, text: string | undefined, today: string) => {
+      const body: NudgeRequest = text === undefined ? { userId, template, today } : { userId, template, text, today };
+      return request('POST', '/v1/nudges', { body, schema: CreateNudgeResponse });
+    },
+    /** GET /v1/nudges: the unseen nudges, newest first. */
+    listNudges: async () => (await request('GET', '/v1/nudges', { schema: NudgesResponse })).nudges,
+    /** POST /v1/nudges/seen (204): marks the caller's own nudges seen. */
+    markNudgesSeen: (ids: string[]) => request('POST', '/v1/nudges/seen', { body: { ids } }),
 
     /** GET /v1/me, for the handle and the two privacy switches. */
     me: async (): Promise<MeUser> => (await request('GET', '/v1/me', { schema: MeResponse })).user,

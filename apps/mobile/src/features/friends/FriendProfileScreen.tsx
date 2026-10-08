@@ -31,6 +31,10 @@ import { FriendsIcon } from './FriendsIcon';
 import { HandleSheet } from './HandleSheet';
 import { useCourseView, useFriendsAccess, useFriendsSession, useHandleGate, useNow, useToday } from './hooks';
 import { LevelScale, levelText } from './LevelScale';
+import { NudgeButton } from './NudgeButton';
+import { nudgeCopy } from './nudgeCopy';
+import { nudgeState } from './nudgeRules';
+import { NudgeSheet } from './NudgeSheet';
 import { Chip, ConfirmBody, IconButton, Overlay, RetryButton, SheetRow, SkeletonBlock, StatePanel } from './parts';
 import { useFriendsStore } from './runtime';
 import { SignInPrompt } from './SignInPrompt';
@@ -102,6 +106,13 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
   const entry = useFriendsStore((s) => s.summaries[userId]);
   const followers = useFriendsStore((s) => s.followers);
   const data: UserSummary | undefined = entry?.data;
+  // Nudges (ADR 0010): "mutual" is only known from the list row, so the list is read (a cached or fresh one) on entering.
+  const listRow = useFriendsStore((s) => s.following.find((r) => r.id === userId));
+  const nudgedToday = useFriendsStore((s) => s.nudgedToday);
+  const [nudgeOpen, setNudgeOpen] = useState(false);
+  useEffect(() => {
+    void useFriendsStore.getState().enter(viewerId).then(() => useFriendsStore.getState().refresh());
+  }, [viewerId]);
 
   const validId = USER_ID_PATTERN.test(userId);
   const [loading, setLoading] = useState(validId);
@@ -307,6 +318,9 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
     // The 7-day row is bars of XP and sessions when the server sent `recentDays` (ADR 0010), else the squares.
     const dayBars = full ? recentDayBars(full.recentDays, full.lastActiveDay, today) : null;
     const followsMe = relation === 'follows_you';
+    // The friend's latest day of activity: the fresher of the profile and the list row.
+    const latestDay = [full?.lastActiveDay, listRow?.lastActiveDay].filter((d): d is string => typeof d === 'string').sort().pop() ?? null;
+    const nudge = nudgeState(listRow ? { id: userId, mutual: listRow.mutual, lastActiveDay: latestDay } : null, today, nudgedToday);
     const showPhoto = !!full && relation !== 'none';
 
     let button: ReactNode = null;
@@ -346,6 +360,17 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
         {actionsDisabled && button ? (
           <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="friend-offline-actions">
             {copy.offlineActions}
+          </AppText>
+        ) : null}
+
+        {nudge === 'can' || nudge === 'sent' ? (
+          <View style={{ alignItems: 'center' }}>
+            <NudgeButton userId={userId} state={nudge} name={name} onPress={() => setNudgeOpen(true)} />
+          </View>
+        ) : null}
+        {nudge === 'studied' ? (
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="friend-studied-today">
+            {nudgeCopy.studiedToday}
           </AppText>
         ) : null}
 
@@ -506,6 +531,7 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
       </Overlay>
 
       <HandleSheet {...handleGate.sheetProps} />
+      <NudgeSheet visible={nudgeOpen} userId={userId} name={name} onClose={() => setNudgeOpen(false)} />
       <ToastHost />
     </View>
   );
