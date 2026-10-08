@@ -174,8 +174,8 @@ describe('the extended summary fields are opt-in', () => {
   const done = (opts?: SessionOptions, timing?: AnswerTiming) =>
     finishSession(advance(submit(createSession(lesson, open, opts), typedAr('شوي'), ctx, timing).state), lesson);
 
-  it('keeps exactly the v1 fields when createSession gets no opts and submit no timing', () => {
-    expect(Object.keys(done()).sort()).toEqual(['accuracy', 'firstTryCorrect', 'graded', 'itemGrades', 'newItemsLearned', 'xp']);
+  it('keeps exactly the v1 fields (plus longestCorrectRun) when createSession gets no opts and submit no timing', () => {
+    expect(Object.keys(done()).sort()).toEqual(['accuracy', 'firstTryCorrect', 'graded', 'itemGrades', 'longestCorrectRun', 'newItemsLearned', 'xp']);
   });
 
   it('reports skillOutcomes, latencies and productionFirstTryCorrect once opts or timing are given', () => {

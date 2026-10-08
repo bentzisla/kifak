@@ -14,6 +14,7 @@ import {
   createSession,
   current,
   finishSession,
+  isCorrectRunMilestone,
   isFinished,
   isReviewLessonId,
   progress,
@@ -39,7 +40,7 @@ import { LessonHeader } from './components/LessonHeader';
 import { alignStart } from './components/layout';
 import { GlossProvider, WordGlossHint } from './components/WordGloss';
 import { e2ePlain } from './e2e';
-import { almostHaptic, correctHaptic, lightHaptic, wrongHaptic } from './haptics';
+import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { useLastResult } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
@@ -181,7 +182,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() });
       sessionRef.current = state;
       setSession(state);
-      (result.verdict === 'correct' ? correctHaptic : result.verdict === 'almost' ? almostHaptic : wrongHaptic)();
+      // A run milestone (same condition as the feedback sheet's celebration) fires its own pattern instead of the plain one.
+      const kind = current(s)?.exercise.kind;
+      const milestone =
+        result.verdict === 'correct' && !result.skipped && kind !== 'match_pairs' && kind !== 'dialogue' && isCorrectRunMilestone(state.correctRun);
+      (milestone ? streakHaptic : result.verdict === 'correct' ? correctHaptic : result.verdict === 'almost' ? almostHaptic : wrongHaptic)();
       return result;
     },
     [ctx],
@@ -329,6 +334,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             showTranslit={showTranslit}
             attempts={session.attempts}
             requeued={requeued}
+            correctRun={session.correctRun}
             onContinue={goNext}
           />
         ) : cur && !graded ? (

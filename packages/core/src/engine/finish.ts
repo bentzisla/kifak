@@ -23,6 +23,8 @@ export interface SessionSummary {
   itemGrades: { itemId: ItemId; grade: Grade }[];
   graded: number;
   firstTryCorrect: number;
+  /** The longest run of consecutive `correct` answers in the session (retries included); see `SessionState.correctRun`. */
+  longestCorrectRun: number;
   /**
    * One entry per graded first try (a dialogue: one per user line), for `applySkillOutcomes`. The skill is the
    * AUTHORED kind's, so a transformed exercise still counts for the skill it was written for. Present only when the
@@ -127,6 +129,7 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
     itemGrades,
     graded,
     firstTryCorrect,
+    longestCorrectRun: state.longestCorrectRun,
     ...(state.tracking
       ? {
           skillOutcomes: skillOutcomesOf(state),

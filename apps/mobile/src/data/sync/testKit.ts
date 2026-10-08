@@ -54,6 +54,7 @@ export function summary(grades: readonly [string, Grade][], over: Partial<Sessio
     itemGrades: grades.map(([itemId, grade]) => ({ itemId, grade })),
     graded: 4,
     firstTryCorrect: 4,
+    longestCorrectRun: 0,
     ...over,
   };
 }
