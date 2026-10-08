@@ -44,19 +44,20 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
  */
 const JIIM_VOICE = {
   'ar-JO-TaimNeural': 'ar-LB-RamiNeural',
-  'ar-JO-SanaNeural': 'ar-LB-LaylaNeural',
 };
 
 /** Azure's default pause between two sentences of one clip is about 1.1 s; a line of dialogue needs less. */
 const SENTENCE_PAUSE = '<mstts:silence type="Sentenceboundary-exact" value="400ms"/>';
 
+const actualVoice = (voice, text) => (text.includes('ج') ? (JIIM_VOICE[voice] ?? voice) : voice);
+
 function spoken(voice, text) {
-  const v = text.includes('ج') ? (JIIM_VOICE[voice] ?? voice) : voice;
+  const v = actualVoice(voice, text);
   return `<voice name="${v}">${SENTENCE_PAUSE}<prosody rate="-10%">${esc(text)}</prosody></voice>`;
 }
 
 const ssml = (voice, text) =>
-  `<speak version="1.0" xml:lang="ar-JO" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts">${spoken(voice, text)}</speak>`;
+  `<speak version="1.0" xml:lang="${actualVoice(voice, text).slice(0, 5)}" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts">${spoken(voice, text)}</speak>`;
 
 async function synth(row) {
   for (let attempt = 0; ; attempt++) {

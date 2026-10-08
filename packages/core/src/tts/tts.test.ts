@@ -36,6 +36,7 @@ const CASES: Array<[string, string]> = [
   ['אַהְלַן וּסַהְלַן! כִּיפַכּ / כִּיפִכּ?', 'أَهْلَن وَسَهْلَن! كِيفَك؟'], // first alternative, tail punctuation kept
   ['שְוַיּ', 'شِوَيّ'], // final dagesh on י is a geminate (shwayy)
   ['תִּלִפוֹן', 'تِلِفُون'],
+  ['וַאתְסַאפּ', 'وَاتْسَاب'], // פּ = p, written ب
   ['תְשַׁרַּפְנַא', 'تِشَرَّفْنَا'],
   ['שַאחֶן', 'شَاحِن'], // charger: bare final ن (Azure truncates شَاحِنْ)
   ['נֻצּ', 'نُصّ'], // geminate ṣ; bare نُص is read with tanwīn ("nussan")

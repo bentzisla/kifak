@@ -8,7 +8,8 @@
 import { phoneticArabicFromTranslit } from './translitToArabic.ts';
 
 export const TTS_VOICE_MALE = 'ar-JO-TaimNeural';
-export const TTS_VOICE_FEMALE = 'ar-JO-SanaNeural';
+// The Lebanese voice: to a native ear it is the closest Azure voice to Palestinian speech (ar-JO-SanaNeural sounded like MSA).
+export const TTS_VOICE_FEMALE = 'ar-LB-LaylaNeural';
 export type TtsVoice = typeof TTS_VOICE_MALE | typeof TTS_VOICE_FEMALE;
 export type TtsGender = 'm' | 'f';
 

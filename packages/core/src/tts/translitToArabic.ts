@@ -11,7 +11,7 @@
  * Consonants (§4 table)
  *   א -> ء (glottal stop; also the dialect ʔ of ق)      ב/בּ -> ب      ג, ג' -> ج      ד -> د      ד' -> ذ
  *   ה -> ه      ו -> و      ז -> ز      ח -> ح      ח' -> خ      ט -> ط      ט' -> ظ      י -> ي      כ/כּ/ך -> ك
- *   ל -> ل      מ/ם -> م      נ/ן -> ن      ס -> س      ע -> ع      ע' -> غ      פ/ף -> ف      צ/ץ -> ص      צ' -> ض
+ *   ל -> ل      מ/ם -> م      נ/ן -> ن      ס -> س      ע -> ع      ע' -> غ      פ/ף -> ف (פּ -> ب)      צ/ץ -> ص      צ' -> ض
  *   ק -> ق (§4: only for a really pronounced q; unused in the current content)      ר -> ر
  *   ש -> ش (ׂ sin-dot -> س)      ת -> ت      ת' -> ث
  *   A geresh (' or ׳) after a letter is a modifier of that letter (§4: ג' צ' ח' ע' ט' ...), wherever it sits among the niqqud.
@@ -111,6 +111,8 @@ function parseWord(word: string): Cluster[] {
 function letterOf(c: Cluster): string {
   if (c.geresh && GERESH[c.ch]) return GERESH[c.ch]!;
   if (c.ch === 'ש' && c.sinDot) return 'س';
+  // פּ is p (וַאתְסַאפּ). Arabic has no p and writes it ب (واتساب); plain פ is f.
+  if (c.ch === 'פ' && c.dagesh) return 'ب';
   return BASE[c.ch] ?? '';
 }
 
