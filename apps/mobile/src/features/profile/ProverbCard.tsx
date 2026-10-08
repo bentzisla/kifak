@@ -30,26 +30,27 @@ function Sparkle({ x, y, animate }: { x: number; y: number; animate: boolean }) 
   );
 }
 
-/** The hidden proverb card (a surprise: nothing in the app points to it). `proverb` null = closed. */
+/** The hidden proverb card (a surprise: nothing in the app points to it). `proverb` null = closed (the card is unmounted, so its state starts fresh on every open). */
 export function ProverbCard({ proverb, onClose }: { proverb: Proverb | null; onClose: () => void }) {
+  return proverb ? <OpenCard proverb={proverb} onClose={onClose} /> : null;
+}
+
+function OpenCard({ proverb, onClose }: { proverb: Proverb; onClose: () => void }) {
   const { theme } = useTheme();
   // null until the reduce-motion answer is known, so the sparkles never mount in the wrong state and flash.
   const [animate, setAnimate] = useState<boolean | null>(null);
 
   useEffect(() => {
-    if (!proverb) return;
-    setAnimate(null);
     correctHaptic();
     let live = true;
     AccessibilityInfo.isReduceMotionEnabled()
       .then((reduce) => live && setAnimate(!reduce))
-      .catch(() => live && setAnimate(false))
+      .catch(() => live && setAnimate(false));
     return () => {
       live = false;
     };
-  }, [proverb]);
+  }, []);
 
-  if (!proverb) return null;
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: theme.colors.scrim, justifyContent: 'center', padding: theme.space.s7 }}>
