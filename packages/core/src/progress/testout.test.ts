@@ -530,7 +530,7 @@ describe('buildUnitTest (real course)', () => {
       }
       // reviewItems are real lexicon items of the unit's course.
       for (const id of test!.reviewItems) expect(bundle.lexicon[id], id).toBeDefined();
-      expect(test!.reviewItems.length).toBeGreaterThan(0);
+      expect(test!.reviewItems.length, unit.id).toBeGreaterThan(0);
       expect(buildUnitTest(bundle, unit.id, '2026-10-05')).toEqual(test);
     }
   });

@@ -1,7 +1,7 @@
 items:
 - id: w.baas
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: باص
     heTranslit: בַּאס
@@ -46,7 +46,7 @@ items:
   reviewStatus: draft
 - id: w.sayyaara
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: سيّارة
     heTranslit: סַיַּארַה
@@ -91,7 +91,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_arooh
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: بدّي أروح
     heTranslit: בִּדִּי אַרוּח
@@ -122,7 +122,7 @@ items:
   reviewStatus: draft
 - id: w.raayeh
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: رايح / رايحة
     heTranslit: רַאיֵח / רַאיְחַה
@@ -173,7 +173,7 @@ items:
   reviewStatus: draft
 - id: w.jaay
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: جاي / جايّة
     heTranslit: גַ'אי / גַ'איֶּה
@@ -220,7 +220,7 @@ items:
   reviewStatus: draft
 - id: c.ween_raayeh
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: وين رايح؟ / وين رايحة؟
     heTranslit: וֵין רַאיֵח? / וֵין רַאיְחַה?
@@ -332,7 +332,7 @@ items:
   reviewStatus: draft
 - id: w.gharb
   kind: word
-  importance: 3
+  importance: 4
   text:
     ar: غرب
     heTranslit: ע'ַרְבּ
@@ -426,7 +426,7 @@ items:
   reviewStatus: draft
 - id: c.brooh
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بروح
     heTranslit: בְּרוּח
@@ -440,7 +440,7 @@ items:
   reviewStatus: draft
 - id: c.biji
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: بيجي
     heTranslit: בִּיגִ'י
@@ -455,7 +455,7 @@ items:
   reviewStatus: draft
 - id: c.btrooh
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: بتروح / بتروحي
     heTranslit: בִּתְרוּח / בִּתְרוּחִי
@@ -527,7 +527,7 @@ items:
   reviewStatus: draft
 - id: c.yalla_nrooh
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: يلّا نروح
     heTranslit: יַלַּא נְרוּח
@@ -579,7 +579,7 @@ items:
   reviewStatus: draft
 - id: c.byoosal
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: بيوصل
     heTranslit: בִּיוּצַל

@@ -90,7 +90,7 @@ items:
     reviewStatus: draft
   - id: w.addesh
     kind: word
-    importance: 1
+    importance: 2
     text:
       ar: قدّيش
       heTranslit: אַדֵּיש
@@ -132,7 +132,7 @@ items:
     reviewStatus: draft
   - id: w.sitte
     kind: word
-    importance: 4
+    importance: 3
     text:
       ar: ستّة
       heTranslit: סִתֶּה
@@ -358,7 +358,7 @@ items:
     reviewStatus: draft
   - id: w.tlatta3sh
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: ثلطعش
       heTranslit: תְלַטַּעְש
@@ -374,7 +374,7 @@ items:
     reviewStatus: draft
   - id: w.arba3ta3sh
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: أربعطعش
       heTranslit: אַרְבַּעְטַעְש
@@ -390,7 +390,7 @@ items:
     reviewStatus: draft
   - id: w.khamsta3sh
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: خمسطعش
       heTranslit: ח'ַמְסְטַעְש
@@ -406,7 +406,7 @@ items:
     reviewStatus: draft
   - id: w.sitta3sh
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: ستّعش
       heTranslit: סִתַּעְש
@@ -467,7 +467,7 @@ items:
     reviewStatus: draft
   - id: w.tisi3ta3sh
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: تسعطعش
       heTranslit: תִסְעַטַעְש

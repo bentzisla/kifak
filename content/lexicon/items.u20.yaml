@@ -1,0 +1,507 @@
+items:
+- id: c.rah_arooh
+  kind: chunk
+  importance: 1
+  text:
+    ar: رح أروح
+    heTranslit: רַח אַרוּח
+  he:
+  - אני אלך
+  pos: phrase
+  msaContrast:
+    ar: سوف أذهب / سأذهب
+    note: נשמע כמו ספר; אומרים رح أروح
+  hearAlso:
+  - ar: راح أروح
+    heTranslit: רַאח אַרוּח
+    region: וריאנט של הסמן; זה לא העבר ולא התשובה שמלמדים
+  audio: []
+  introducedIn: u20.l1
+  tags:
+  - u20
+  reviewStatus: draft
+- id: f.rah_X
+  kind: frame
+  importance: 2
+  text:
+    ar: رح ___
+    heTranslit: רַח ___
+  he:
+  - אני ___ (עתיד)
+  pos: phrase
+  audio: []
+  introducedIn: u20.l1
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.rah_akol
+  kind: chunk
+  importance: 3
+  text:
+    ar: رح آكل
+    heTranslit: רַח אַאכוֹל
+  he:
+  - אני אוכל (את הארוחה, בעתיד)
+  pos: phrase
+  audio: []
+  introducedIn: u20.l1
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.rah_ashrab
+  kind: chunk
+  importance: 3
+  text:
+    ar: رح أشرب
+    heTranslit: רַח אַשְרַבּ
+  he:
+  - אני אשתה
+  pos: phrase
+  audio: []
+  introducedIn: u20.l1
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.rah_arawweh
+  kind: chunk
+  importance: 1
+  text:
+    ar: رح أروّح
+    heTranslit: רַח אַרַוֵּח
+  he:
+  - אני אלך הביתה
+  pos: phrase
+  audio: []
+  introducedIn: u20.l1
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.rah_asbah
+  kind: chunk
+  importance: 3
+  text:
+    ar: رح أسبح
+    heTranslit: רַח אַסְבַּח
+  he:
+  - אני אשחה
+  pos: phrase
+  audio: []
+  introducedIn: u20.l1
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.shu_rah_ta3mal
+  kind: chunk
+  importance: 3
+  text:
+    ar: شو رح تعمل؟ / شو رح تعملي؟
+    heTranslit: שוּ רַח תִעְמַל? / שוּ רַח תִעְמְלִי?
+    byGender:
+      m:
+        ar: شو رح تعمل؟
+        heTranslit: שוּ רַח תִעְמַל?
+      f:
+        ar: شو رح تعملي؟
+        heTranslit: שוּ רַח תִעְמְלִי?
+  he:
+  - מה תעשה?
+  - מה תעשי?
+  pos: phrase
+  msaContrast:
+    ar: ماذا ستفعل
+    note: נשמע כמו ספר; אומרים شو رح تعمل
+  hearAlso:
+  - ar: شو رح تسوي؟
+    heTranslit: שוּ רַח תְסַוִּי?
+    region: נשמע גם בפירוש "מה תעשה"; אנחנו מלמדים את הנוסח האחר
+  - ar: شو رح تساوي؟
+    heTranslit: שוּ רַח תְסַאוִי?
+    region: נשמע גם בפירוש "מה תעשה"; אנחנו מלמדים את הנוסח האחר
+  audio: []
+  introducedIn: u20.l1
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.rah_trooh
+  kind: chunk
+  importance: 3
+  text:
+    ar: رح تروح / رح تروحي
+    heTranslit: רַח תְרוּח / רַח תְרוּחִי
+    byGender:
+      m:
+        ar: رح تروح
+        heTranslit: רַח תְרוּח
+      f:
+        ar: رح تروحي
+        heTranslit: רַח תְרוּחִי
+  he:
+  - אתה תלך
+  - את תלכי
+  - היא תלך
+  pos: phrase
+  audio: []
+  introducedIn: u20.l2
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.rah_yrooh
+  kind: chunk
+  importance: 3
+  text:
+    ar: رح يروح
+    heTranslit: רַח יְרוּח
+  he:
+  - הוא ילך
+  pos: phrase
+  audio: []
+  introducedIn: u20.l2
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.rah_nrooh
+  kind: chunk
+  importance: 4
+  text:
+    ar: رح نروح
+    heTranslit: רַח נְרוּח
+  he:
+  - אנחנו נלך
+  pos: phrase
+  audio: []
+  introducedIn: u20.l2
+  tags:
+  - u20
+  reviewStatus: draft
+- id: g.future_rah
+  kind: grammar
+  importance: 5
+  text:
+    ar: رح أروح · رح تروح · رح تروحي · رح يروح · رح نروح · مش رح أروح
+    heTranslit: רַח אַרוּח · רַח תְרוּח · רַח תְרוּחִי · רַח יְרוּח · רַח נְרוּח · מִש רַח אַרוּח
+  he:
+  - "עתיד: {ar:رح} לפני צורת הבקשה, בלי ב"
+  audio: []
+  introducedIn: u20.l2
+  tags:
+  - u20
+  reviewStatus: draft
+- id: w.seef
+  kind: word
+  importance: 5
+  text:
+    ar: صيف
+    heTranslit: צֵיף
+  he:
+  - קיץ
+  pos: noun
+  audio: []
+  introducedIn: u20.l2
+  tags:
+  - u20
+  reviewStatus: draft
+- id: w.ba7r
+  kind: word
+  importance: 5
+  text:
+    ar: بحر
+    heTranslit: בַּחְר
+  he:
+  - ים
+  pos: noun
+  audio: []
+  introducedIn: u20.l2
+  tags:
+  - u20
+  reviewStatus: draft
+- id: w.nawi
+  kind: word
+  importance: 4
+  text:
+    ar: ناوي / ناوية
+    heTranslit: נַאוִי / נַאוְיֶה
+    byGender:
+      m:
+        ar: ناوي
+        heTranslit: נַאוִי
+      f:
+        ar: ناوية
+        heTranslit: נַאוְיֶה
+  he:
+  - מתכוון / מתכוונת
+  pos: adj
+  msaContrast:
+    ar: أنوي
+    note: פועל ספרותי; אומרים ناوي
+  audio: []
+  introducedIn: u20.l3
+  tags:
+  - u20
+  reviewStatus: draft
+- id: f.nawi_X
+  kind: frame
+  importance: 3
+  text:
+    ar: ناوي ___ / ناوية ___
+    heTranslit: נַאוִי ___ / נַאוְיֶה ___
+    byGender:
+      m:
+        ar: ناوي ___
+        heTranslit: נַאוִי ___
+      f:
+        ar: ناوية ___
+        heTranslit: נַאוְיֶה ___
+  he:
+  - מתכוון ___
+  - מתכוונת ___
+  pos: phrase
+  audio: []
+  introducedIn: u20.l3
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.nawi_arooh
+  kind: chunk
+  importance: 3
+  text:
+    ar: ناوي أروح / ناوية أروح
+    heTranslit: נַאוִי אַרוּח / נַאוְיֶה אַרוּח
+    byGender:
+      m:
+        ar: ناوي أروح
+        heTranslit: נַאוִי אַרוּח
+      f:
+        ar: ناوية أروح
+        heTranslit: נַאוְיֶה אַרוּח
+  he:
+  - אני מתכוון ללכת
+  - אני מתכוונת ללכת
+  pos: phrase
+  audio: []
+  introducedIn: u20.l3
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.shu_nawi
+  kind: chunk
+  importance: 3
+  text:
+    ar: شو ناوي؟ / شو ناوية؟
+    heTranslit: שוּ נַאוִי? / שוּ נַאוְיֶה?
+    byGender:
+      m:
+        ar: شو ناوي؟
+        heTranslit: שוּ נַאוִי?
+      f:
+        ar: شو ناوية؟
+        heTranslit: שוּ נַאוְיֶה?
+  he:
+  - מה אתה מתכוון לעשות?
+  - מה את מתכוונת לעשות?
+  pos: phrase
+  audio: []
+  introducedIn: u20.l3
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.nawi_asbah
+  kind: chunk
+  importance: 3
+  text:
+    ar: ناوي أسبح / ناوية أسبح
+    heTranslit: נַאוִי אַסְבַּח / נַאוְיֶה אַסְבַּח
+    byGender:
+      m:
+        ar: ناوي أسبح
+        heTranslit: נַאוִי אַסְבַּח
+      f:
+        ar: ناوية أسبح
+        heTranslit: נַאוְיֶה אַסְבַּח
+  he:
+  - אני מתכוון לשחות
+  - אני מתכוונת לשחות
+  pos: phrase
+  audio: []
+  introducedIn: u20.l3
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.mish_nawi
+  kind: chunk
+  importance: 3
+  text:
+    ar: مش ناوي / مش ناوية
+    heTranslit: מִש נַאוִי / מִש נַאוְיֶה
+    byGender:
+      m:
+        ar: مش ناوي
+        heTranslit: מִש נַאוִי
+      f:
+        ar: مش ناوية
+        heTranslit: מִש נַאוְיֶה
+  he:
+  - אני לא מתכוון
+  - אני לא מתכוונת
+  pos: phrase
+  audio: []
+  introducedIn: u20.l3
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.ba3d_bukra
+  kind: chunk
+  importance: 2
+  text:
+    ar: بعد بكرا
+    heTranslit: בַּעְד בֻּכְּרַא
+  he:
+  - מחרתיים
+  pos: phrase
+  msaContrast:
+    ar: بعد غد
+    note: נשמע כמו ספר; אומרים بعد بكرا
+  hearAlso:
+  - ar: بعد بكرة
+    heTranslit: בַּעְד בֻּכְּרַה
+    region: כתיב עם ה בסוף; אצלנו הכתיב עם א
+  audio: []
+  introducedIn: u20.l4
+  tags:
+  - u20
+  reviewStatus: draft
+- id: f.ba3d_bukra_X
+  kind: frame
+  importance: 2
+  text:
+    ar: بعد بكرا ___
+    heTranslit: בַּעְד בֻּכְּרַא ___
+  he:
+  - מחרתיים ___
+  pos: phrase
+  audio: []
+  introducedIn: u20.l4
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.usbu3_eljay
+  kind: chunk
+  importance: 2
+  text:
+    ar: الأسبوع الجاي
+    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי
+  he:
+  - שבוע הבא
+  pos: phrase
+  msaContrast:
+    ar: الأسبوع القادم
+    note: נשמע כמו חדשות; אומרים الأسبوع الجاي
+  audio: []
+  introducedIn: u20.l4
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.inshallah
+  kind: chunk
+  importance: 1
+  text:
+    ar: إن شاء الله
+    heTranslit: אִנְשַאלְלַה
+  he:
+  - אם ירצה השם
+  - בעזרת השם
+  pos: phrase
+  hearAlso:
+  - ar: إن شاء الله
+    heTranslit: אִן שַאא אַלְלַה
+    region: קריאה זהירה של שלוש המילים; ההגייה הרגילה היא מילה אחת
+  audio: []
+  introducedIn: u20.l4
+  tags:
+  - u20
+  reviewStatus: draft
+- id: f.X_inshallah
+  kind: frame
+  importance: 1
+  text:
+    ar: ___، إن شاء الله
+    heTranslit: ___, אִנְשַאלְלַה
+  he:
+  - ___, בעזרת השם
+  pos: phrase
+  audio: []
+  introducedIn: u20.l4
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.boo3dak
+  kind: chunk
+  importance: 3
+  text:
+    ar: بوعدك / بوعدكِ
+    heTranslit: בּוּעְדַכּ / בּוּעְדִכּ
+    byGender:
+      m:
+        ar: بوعدك
+        heTranslit: בּוּעְדַכּ
+      f:
+        ar: بوعدكِ
+        heTranslit: בּוּעְדִכּ
+  he:
+  - אני מבטיח לך
+  - אני מבטיחה לך
+  pos: phrase
+  msaContrast:
+    ar: أعدك
+    note: נשמע כמו נאום; אומרים بوعدك
+  audio: []
+  introducedIn: u20.l4
+  tags:
+  - u20
+  reviewStatus: draft
+- id: w.akeed
+  kind: word
+  importance: 2
+  text:
+    ar: أكيد
+    heTranslit: אַכִּיד
+  he:
+  - בטוח
+  - בטוח שכן
+  pos: adj
+  msaContrast:
+    ar: بالتأكيد
+    note: נשמע כמו ספר; אומרים أكيد
+  audio: []
+  introducedIn: u20.l5
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.mish_akeed
+  kind: chunk
+  importance: 4
+  text:
+    ar: مش أكيد
+    heTranslit: מִש אַכִּיד
+  he:
+  - לא בטוח
+  pos: phrase
+  audio: []
+  introducedIn: u20.l5
+  tags:
+  - u20
+  reviewStatus: draft
+- id: c.yalla_nshoof
+  kind: chunk
+  importance: 4
+  text:
+    ar: يلّا نشوف
+    heTranslit: יַלַּא נְשׁוּף
+  he:
+  - יאללה נראה
+  - נראה (עוד לא סגור)
+  pos: phrase
+  audio: []
+  introducedIn: u20.l5
+  tags:
+  - u20
+  reviewStatus: draft

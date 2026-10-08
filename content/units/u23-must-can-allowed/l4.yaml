@@ -1,0 +1,144 @@
+id: u23.l4
+type: grammar
+newItems:
+- w.mamnoo3
+- f.mamnoo3_X
+- c.mamnoo3_tdakhkhin
+- c.mamnoo3_takol
+- w.mudtarr
+- c.mudtarr_arooh
+- g.modal_neg
+reviewItems:
+- c.waqqif_hon
+- c.biddak_takol
+- c.biddak_tishrab
+- c.bil3ab
+- w.telefon
+- f.bahki_X
+- c.ma_baqdar
+exercises:
+- kind: intro_card
+  item: w.mamnoo3
+- kind: intro_card
+  item: f.mamnoo3_X
+- kind: intro_card
+  item: c.mamnoo3_tdakhkhin
+- kind: intro_card
+  item: c.mamnoo3_takol
+- kind: intro_card
+  item: w.mudtarr
+- kind: intro_card
+  item: c.mudtarr_arooh
+- kind: intro_card
+  item: g.modal_neg
+- kind: tip_card
+  titleHe: שלילה משנה משמעות
+  bodyHe: |-
+    בעברית "לא צריך" ו"אסור" הם שני דברים שונים, ובערבית גם כן.
+    {ar:مش لازم} פירושו "אין צורך".
+    {ar:ما بقدر} פירושו "אני לא יכול".
+    {ar:مش مسموح} פירושו "לא מותר".
+    {ar:ممنوع} פירושו "אסור", בלי שלילה.
+  examples:
+  - ar: مش لازم تاكل
+    heTranslit: מִש לַאזִם תַאכוֹל
+  - ar: ما بقدر آكل
+    heTranslit: מַא בַּאְדַר אַאכוֹל
+  - &a1
+    ar: ممنوع تاكل هون.
+    heTranslit: מַמְנוּע תַאכוֹל הוֹן.
+- kind: tip_card
+  titleHe: לא מצטער
+  bodyHe: |-
+    {ar:مضطرّ} נשמע כמו "מצטער", אבל פירושו "נאלץ".
+    {ar:مضطرّ أروح} פירושו שאני חייב ללכת, ולא בגלל שאני רוצה.
+    "מצטער" בערבית היא מילה אחרת.
+  examples:
+  - ar: مضطرّ أروح
+    heTranslit: מֻצְ'טַר אַרוּח
+- kind: listen_select
+  prompt: w.mamnoo3
+  options:
+  - מותר
+  - אסור
+  - אין צורך
+  - אני לא יכול
+  answer: 1
+- kind: tile_build
+  promptHe: אסור לאכול כאן
+  answer: *a1
+  alsoAccept:
+  - ar: هون ممنوع تاكل.
+    heTranslit: הוֹן מַמְנוּע תַאכוֹל.
+  distractors:
+  - مش
+  - هلّق
+  - بكرا
+- kind: tile_build
+  promptHe: אסור לעצור כאן
+  answer:
+    ar: ممنوع توقّف هون.
+    heTranslit: מַמְנוּע תְוַאְאֵף הוֹן.
+  alsoAccept:
+  - ar: هون ممنوع توقّف.
+    heTranslit: הוֹן מַמְנוּע תְוַאְאֵף.
+  distractors:
+  - مش
+  - هلّق
+  - بكرا
+- kind: fill_gap
+  sentence:
+    ar: "كريم: أنا مضطرّ أروح عند الدكتور."
+    heTranslit: "כַּרִים: אַנַא מֻצְ'טַר אַרוּח עִנְד אִדֹּכְּתוֹר."
+  gapIndex: 2
+  options:
+  - مسموح
+  - ممنوع
+  - مضطرّ
+  answer: 2
+  meaningHe: "כרים אומר: אני נאלץ ללכת לרופא."
+  explainHe: '{ar:مضطرّ} פירושו "נאלץ", ולכן הוא מתאים כאן.'
+- kind: fill_gap
+  sentence:
+    ar: ممنوع توقّف هون.
+    heTranslit: מַמְנוּע תְוַאְאֵף הוֹן.
+  gapIndex: 0
+  options:
+  - لازم
+  - مسموح
+  - ممنوع
+  answer: 2
+  meaningHe: אסור לעצור כאן.
+  explainHe: כשאומרים שאסור, משתמשים ב-{ar:ممنوع}.
+- kind: type_ar
+  promptHe: אסור לעשן כאן
+  answers:
+  - ممنوع تدخّن هون
+  - ممنوع تدخّني هون
+- kind: speak
+  target:
+    ar: مضطرّ أروح / مضطرّة أروح
+    heTranslit: מֻצְ'טַר אַרוּח / מֻצְ'טַרַּה אַרוּח
+    byGender:
+      m:
+        ar: مضطرّ أروح
+        heTranslit: מֻצְ'טַר אַרוּח
+      f:
+        ar: مضطرّة أروح
+        heTranslit: מֻצְ'טַרַּה אַרוּח
+  promptHe: אמרו בקול שאתם {נאלצים|נאלצות} ללכת.
+- kind: listen_type
+  audio: c.mamnoo3_takol
+  answers:
+  - ممنوع تاكل
+- kind: speak_respond
+  questionAudio:
+    ar: ممكن آكل هون؟
+    heTranslit: מֻמְכִּן אַאכוֹל הוֹן?
+  expected:
+  - *a1
+  - ar: لا، ممنوع.
+    heTranslit: לַא, מַמְנוּע.
+  - ar: لا، ممنوع تاكل هون.
+    heTranslit: לַא, מַמְנוּע תַאכוֹל הוֹן.
+  promptHe: שואלים אם אפשר לאכול כאן. ענו בקול שאסור.

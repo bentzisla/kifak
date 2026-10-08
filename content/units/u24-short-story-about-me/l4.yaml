@@ -1,0 +1,113 @@
+id: u24.l4
+type: grammar
+newItems:
+- g.saar_become
+- f.saar_X
+- w.fajaa
+- c.surt_ta3baan
+- c.saarat_sa3a
+- c.shu_saar_ma3ak
+reviewItems:
+- w.ta3baan
+- c.shu_saar
+- w.sa3a
+- w.sitte
+- c.surt
+- c.saaret
+- w.shughol
+- c.ma_kaan_fi
+exercises:
+- kind: intro_card
+  item: g.saar_become
+- kind: intro_card
+  item: f.saar_X
+- kind: intro_card
+  item: w.fajaa
+- kind: intro_card
+  item: c.surt_ta3baan
+- kind: intro_card
+  item: c.saarat_sa3a
+- kind: intro_card
+  item: c.shu_saar_ma3ak
+- kind: tip_card
+  titleHe: נהיה וקרה
+  bodyHe: |-
+    {ar:شو صار؟} פירושו "מה קרה?".
+    אבל {ar:صار} יכול להיות גם "נהיה".
+    {ar:صرت تعبان} פירושו "נהייתי עייף".
+  examples:
+  - ar: صرت تعبان.
+    heTranslit: צִרְת תַּעְבַּאן.
+  - ar: فجأة صارت الساعة ستة!
+    heTranslit: פַגְ'אַה צַארַת אִסַּאעַה סִתֶּה!
+- kind: listen_select
+  prompt: w.fajaa
+  options:
+  - בסוף
+  - כש-
+  - פתאום
+  - להפך
+  answer: 2
+- kind: tile_build
+  promptHe: ופתאום השעה נהייתה שש
+  answer:
+    ar: وفجأة صارت الساعة ستة!
+    heTranslit: וּפַגְ'אַה צַארַת אִסַּאעַה סִתֶּה!
+  distractors:
+  - رح
+  - ما
+  - بكرا
+- kind: tile_build
+  promptHe: "מדברים עם גבר: מה קרה לך?"
+  answer: &a1
+    ar: شو صار معك؟
+    heTranslit: שוּ צַאר מַעַכּ?
+  distractors:
+  - كان
+  - رحت
+  - مبارح
+- kind: fill_gap
+  sentence:
+    ar: وفجأة صارت الساعة ستة!
+    heTranslit: וּפַגְ'אַה צַארַת אִסַּאעַה סִתֶּה!
+  gapIndex: 1
+  options:
+  - صرت
+  - صارت
+  - رحت
+  answer: 1
+  meaningHe: ופתאום השעה נהייתה שש.
+  explainHe: כאן מדברים על השעה, שהיא נקבה, ולכן אומרים {ar:صارت}.
+- kind: fill_gap
+  sentence:
+    ar: أنا صرت تعبان بعد الشغل. / أنا صرت تعبانة بعد الشغل.
+    heTranslit: אַנַא צִרְת תַּעְבַּאן בַּעְד אִשֻּׁע'וֹל. / אַנַא צִרְת תַּעְבַּאנֶה בַּעְד אִשֻּׁע'וֹל.
+    byGender:
+      m:
+        ar: أنا صرت تعبان بعد الشغل.
+        heTranslit: אַנַא צִרְת תַּעְבַּאן בַּעְד אִשֻּׁע'וֹל.
+      f:
+        ar: أنا صرت تعبانة بعد الشغل.
+        heTranslit: אַנַא צִרְת תַּעְבַּאנֶה בַּעְד אִשֻּׁע'וֹל.
+  gapIndex: 1
+  options:
+  - رح
+  - ما
+  - صرت
+  answer: 2
+  meaningHe: נהייתי {עייף|עייפה} אחרי העבודה.
+  explainHe: מי שמספר על עצמו אומר {ar:صرت}.
+- kind: type_ar
+  promptHe: פתאום השעה נהייתה שש
+  answers:
+  - فجأة صارت الساعة ستة
+  - وفجأة صارت الساعة ستة
+  - صارت الساعة ستة فجأة
+  - وصارت الساعة ستة فجأة
+- kind: speak
+  target: *a1
+  promptHe: שאלו גבר מה קרה לו.
+- kind: listen_type
+  audio: c.saarat_sa3a
+  answers:
+  - صارت الساعة

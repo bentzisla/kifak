@@ -46,6 +46,11 @@ const KNOWN_CONTENT_ISSUES: Record<string, string> = {
   // text, so it is a spurious match to a grammar item. Content lane: reword the target, or move/replace the grammar
   // item's example text, or intro the grammar earlier (T2 + native review). Not an ambiguity core can resolve.
   'u06.l1#14|g.number_noun': 'BUG-06: grammar item g.number_noun matched by a lesson-1 speak target before its u06.l4 intro',
+  // fill_gap options are single words ("ما", "رح"); the frame items f.ma_past_X ("ما ___") and f.rah_X ("رح ___") normalize
+  // to the same Arabic once the blank is stripped, and no word item shares it, so the frame is the only match. The content is
+  // legitimate: u08 teaches the frozen chunk "ما فهمت" and u19.l3 teaches "مش رح" before u20 introduces "رح" as a system.
+  'u08.l4#7|f.ma_past_X': 'frame ما ___ matched by the single-word option "ما" of a fill_gap on the chunk ما فهمت (u08), before u19.l1',
+  'u19.l3#10|f.rah_X': 'frame رح ___ matched by the single-word option "رح" of a fill_gap on مش رح (u19.l3), before u20.l1',
 };
 
 /** Lesson index in the course at which `lesson` is played (a checkpoint plays after the last lesson of its unit). */

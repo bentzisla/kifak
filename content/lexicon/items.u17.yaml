@@ -1,0 +1,546 @@
+items:
+- id: f.shu_3milt_X
+  kind: frame
+  importance: 2
+  text:
+    ar: شو عملت مبارح؟ ___ / شو عملتي مبارح؟ ___
+    heTranslit: שוּ עְמִלְת מְבַּארֵח? ___ / שוּ עְמִלְתִי מְבַּארֵח? ___
+    byGender:
+      m:
+        ar: شو عملت مبارح؟ ___
+        heTranslit: שוּ עְמִלְת מְבַּארֵח? ___
+      f:
+        ar: شو عملتي مبارح؟ ___
+        heTranslit: שוּ עְמִלְתִי מְבַּארֵח? ___
+  he:
+  - מה עשית אתמול? ___
+  pos: phrase
+  msaContrast:
+    ar: ماذا فعلت أمس؟
+    note: ماذا ו-أمس ספרותיים; אומרים شو ו-مبارح
+  audio: []
+  introducedIn: u17.l1
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.shu_3milt_mbareh
+  kind: chunk
+  importance: 2
+  text:
+    ar: شو عملت مبارح؟ / شو عملتي مبارح؟
+    heTranslit: שוּ עְמִלְת מְבַּארֵח? / שוּ עְמִלְתִי מְבַּארֵח?
+    byGender:
+      m:
+        ar: شو عملت مبارح؟
+        heTranslit: שוּ עְמִלְת מְבַּארֵח?
+      f:
+        ar: شو عملتي مبارح؟
+        heTranslit: שוּ עְמִלְתִי מְבַּארֵח?
+  he:
+  - מה עשית אתמול? (לגבר / לאישה)
+  pos: phrase
+  audio: []
+  introducedIn: u17.l1
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.3milt
+  kind: chunk
+  importance: 1
+  text:
+    ar: عملت
+    heTranslit: עְמִלְת
+  he:
+  - עשיתי
+  - עשית (לגבר)
+  pos: verb
+  msaContrast:
+    ar: عملتُ
+    note: בספר יש תנועה בסוף; בדיבור עְמִלְת
+  hearAlso:
+  - ar: عملت
+    heTranslit: עַמַלְת
+    region: הגיית a-a; התשובה הנדרשת עְמִלְת
+  audio: []
+  introducedIn: u17.l1
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.akalt
+  kind: chunk
+  importance: 1
+  text:
+    ar: أكلت
+    heTranslit: אַכַלְת
+  he:
+  - אכלתי
+  pos: verb
+  msaContrast:
+    ar: أكلتُ
+    note: בספר יש תנועה בסוף; בדיבור אַכַלְת
+  hearAlso:
+  - ar: كلت
+    heTranslit: כִּלְת
+    region: בלי המזה; התשובה הנדרשת أكلت
+  audio: []
+  introducedIn: u17.l1
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.ishtaghalt
+  kind: chunk
+  importance: 2
+  text:
+    ar: اشتغلت
+    heTranslit: אִשְׁתַעַ'לְת
+  he:
+  - עבדתי
+  pos: verb
+  hearAlso:
+  - ar: اشتغلت
+    heTranslit: אִשְׁתְעֵ'לְת
+    region: אם העבר שומר את ה-e של بشتغل; התשובה הנדרשת אִשְׁתַעַ'לְת
+  audio: []
+  introducedIn: u17.l1
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.ruht
+  kind: chunk
+  importance: 1
+  text:
+    ar: رحت
+    heTranslit: רֻחְת
+  he:
+  - הלכתי
+  pos: verb
+  msaContrast:
+    ar: ذهبتُ
+    note: ספרותי; אומרים رحت
+  hearAlso:
+  - ar: رِحت
+    heTranslit: רִחְת
+    region: וריאנט; התשובה הנדרשת רֻחְת
+  audio: []
+  introducedIn: u17.l1
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.mbareh_issobh
+  kind: chunk
+  importance: 2
+  text:
+    ar: مبارح الصبح
+    heTranslit: מְבַּארֵח אִצֻּבְּח
+  he:
+  - אתמול בבוקר
+  pos: phrase
+  audio: []
+  introducedIn: u17.l1
+  tags:
+  - u17
+  reviewStatus: draft
+- id: f.ana_X_mbareh
+  kind: frame
+  importance: 3
+  text:
+    ar: أنا ___ مبارح
+    heTranslit: אַנַא ___ מְבַּארֵח
+  he:
+  - אני ___ אתמול
+  pos: phrase
+  audio: []
+  introducedIn: u17.l2
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.katabt
+  kind: chunk
+  importance: 3
+  text:
+    ar: كتبت
+    heTranslit: כַּתַבְּת
+  he:
+  - כתבתי
+  - כתבת (לגבר)
+  pos: verb
+  msaContrast:
+    ar: كتبتُ
+    note: בספר יש תנועה בסוף ואני ואתה נפרדים; בדיבור אותה צורה כַּתַבְּת
+  hearAlso:
+  - ar: كتبتُ
+    heTranslit: כַּתַבְּתוּ
+    region: כתבתי של בית הספר; התשובה הנדרשת كتبت כַּתַבְּת
+  audio: []
+  introducedIn: u17.l2
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.darast
+  kind: chunk
+  importance: 3
+  text:
+    ar: درست / درس
+    heTranslit: דַרַסְת / דַרַס
+  he:
+  - למדתי / הוא למד
+  pos: verb
+  audio: []
+  introducedIn: u17.l2
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.tabakht
+  kind: chunk
+  importance: 3
+  text:
+    ar: طبخت
+    heTranslit: טַבַּחְ'ת
+  he:
+  - בישלתי
+  pos: verb
+  audio: []
+  introducedIn: u17.l2
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.li3ibt
+  kind: chunk
+  importance: 3
+  text:
+    ar: لعبت / لعب
+    heTranslit: לְעִבְּת / לִעִבּ
+  he:
+  - שיחקתי / הוא שיחק
+  pos: verb
+  hearAlso:
+  - ar: لعبت
+    heTranslit: לַעַבְּת
+    region: אם لعب הוא a-a ולא i; התשובה הנדרשת לְעִבְּת
+  audio: []
+  introducedIn: u17.l2
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.eljum3a_illi_fatat
+  kind: chunk
+  importance: 2
+  text:
+    ar: الجمعة اللي فاتت
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת
+  he:
+  - יום שישי שעבר
+  pos: phrase
+  msaContrast:
+    ar: الجمعة الماضية
+    note: الماضية ספרית
+  hearAlso:
+  - ar: فاتت
+    heTranslit: פַאתֶת
+    region: אם הסיומת נשמעת e; התשובה הנדרשת פַאתַת
+  audio: []
+  introducedIn: u17.l2
+  tags:
+  - u17
+  reviewStatus: draft
+- id: f.eljum3a_illi_fatat_X
+  kind: frame
+  importance: 2
+  text:
+    ar: الجمعة اللي فاتت ___
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת ___
+  he:
+  - ביום שישי שעבר ___
+  pos: phrase
+  audio: []
+  introducedIn: u17.l2
+  tags:
+  - u17
+  reviewStatus: draft
+- id: g.past_sound
+  kind: grammar
+  importance: 5
+  text:
+    ar: كتبت · كتبتي · كتب · كتبت · كتبنا · كتبوا
+    heTranslit: כַּתַבְּת · כַּתַבְּתִי · כַּתַב · כַּתְבַת · כַּתַבְּנַא · כַּתַבּוּ
+  he:
+  - סיומות עבר על פועל שלם
+  pos: phrase
+  hearAlso:
+  - ar: كتبتو
+    heTranslit: כַּתַבְּתוּ
+    region: כתבתם; לא נדרש
+  audio: []
+  introducedIn: u17.l3
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.katab
+  kind: chunk
+  importance: 3
+  text:
+    ar: كتب
+    heTranslit: כַּתַב
+  he:
+  - הוא כתב
+  pos: verb
+  audio: []
+  introducedIn: u17.l3
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.katbat
+  kind: chunk
+  importance: 3
+  text:
+    ar: كتبت
+    heTranslit: כַּתְבַת
+  he:
+  - היא כתבה
+  pos: verb
+  audio: []
+  introducedIn: u17.l3
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.katabti
+  kind: chunk
+  importance: 4
+  text:
+    ar: كتبتي
+    heTranslit: כַּתַבְּתִי
+  he:
+  - כתבת (לאישה)
+  pos: verb
+  msaContrast:
+    ar: كتبتِ
+    note: בספר בלי תנועת היחסה
+  audio: []
+  introducedIn: u17.l3
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.katabna
+  kind: chunk
+  importance: 4
+  text:
+    ar: كتبنا
+    heTranslit: כַּתַבְּנַא
+  he:
+  - כתבנו
+  pos: verb
+  msaContrast:
+    ar: لقد كتبنا
+    note: لقد ספרותי
+  audio: []
+  introducedIn: u17.l3
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.katabu
+  kind: chunk
+  importance: 3
+  text:
+    ar: كتبوا
+    heTranslit: כַּתַבּוּ
+  he:
+  - כתבו
+  pos: verb
+  audio: []
+  introducedIn: u17.l3
+  tags:
+  - u17
+  reviewStatus: draft
+- id: w.humme
+  kind: word
+  importance: 3
+  text:
+    ar: هم
+    heTranslit: הֻמֶּה
+  he:
+  - הם
+  pos: pron
+  msaContrast:
+    ar: همْ
+    note: ספרותי, עם יחסה
+  audio: []
+  introducedIn: u17.l3
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.3mil
+  kind: chunk
+  importance: 3
+  text:
+    ar: عمل
+    heTranslit: עִמִל
+  he:
+  - הוא עשה
+  pos: verb
+  audio: []
+  introducedIn: u17.l4
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.ishtaghal
+  kind: chunk
+  importance: 1
+  text:
+    ar: اشتغل
+    heTranslit: אִשְׁתַעַ'ל
+  he:
+  - הוא עבד
+  pos: verb
+  audio: []
+  introducedIn: u17.l4
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.akal
+  kind: chunk
+  importance: 1
+  text:
+    ar: أكل
+    heTranslit: אַכַל
+  he:
+  - הוא אכל
+  pos: verb
+  audio: []
+  introducedIn: u17.l4
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.tabakh
+  kind: chunk
+  importance: 3
+  text:
+    ar: طبخ
+    heTranslit: טַבַּח'
+  he:
+  - הוא בישל
+  pos: verb
+  audio: []
+  introducedIn: u17.l4
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.akalna
+  kind: chunk
+  importance: 3
+  text:
+    ar: أكلنا
+    heTranslit: אַכַלְנַא
+  he:
+  - אכלנו
+  pos: verb
+  audio: []
+  introducedIn: u17.l4
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.li3bu
+  kind: chunk
+  importance: 3
+  text:
+    ar: لعبوا
+    heTranslit: לִעְבּוּ
+  he:
+  - הם שיחקו
+  pos: verb
+  audio: []
+  introducedIn: u17.l4
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.abl_shway
+  kind: chunk
+  importance: 3
+  text:
+    ar: قبل شوي
+    heTranslit: אַבְּל שְוַיּ
+  he:
+  - לפני רגע
+  - קצת קודם
+  pos: phrase
+  msaContrast:
+    ar: قبل قليل
+    note: قليل ספרותי
+  audio: []
+  introducedIn: u17.l4
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.fataht
+  kind: chunk
+  importance: 4
+  text:
+    ar: فتحت / فتح
+    heTranslit: פַתַחְת / פַתַח
+  he:
+  - פתחתי / הוא פתח
+  pos: verb
+  audio: []
+  introducedIn: u17.l5
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.sabht
+  kind: chunk
+  importance: 3
+  text:
+    ar: سبحت / سبح
+    heTranslit: סַבַּחְת / סַבַּח
+  he:
+  - שחיתי / הוא שחה
+  pos: verb
+  hearAlso:
+  - ar: سبحت
+    heTranslit: שַׁבַּחְת
+    region: מיפוי שגוי ס→ש; התשובה הנדרשת סַבַּחְת
+  audio: []
+  introducedIn: u17.l5
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.shribt
+  kind: chunk
+  importance: 4
+  text:
+    ar: شربت / شرب
+    heTranslit: שְׁרִבְּת / שִׁרִבּ
+  he:
+  - שתיתי / הוא שתה
+  pos: verb
+  audio: []
+  introducedIn: u17.l5
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.smi3t
+  kind: chunk
+  importance: 4
+  text:
+    ar: سمعت / سمع
+    heTranslit: סְמִעְת / סִמִע
+  he:
+  - שמעתי / הוא שמע
+  pos: verb
+  audio: []
+  introducedIn: u17.l5
+  tags:
+  - u17
+  reviewStatus: draft
+- id: c.3milna
+  kind: chunk
+  importance: 4
+  text:
+    ar: عملنا
+    heTranslit: עְמִלְנַא
+  he:
+  - עשינו
+  pos: verb
+  audio: []
+  introducedIn: u17.l5
+  tags:
+  - u17
+  reviewStatus: draft

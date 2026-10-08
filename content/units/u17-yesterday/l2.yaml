@@ -1,0 +1,127 @@
+id: u17.l2
+type: frame
+newItems:
+- f.ana_X_mbareh
+- c.katabt
+- c.darast
+- c.tabakht
+- c.li3ibt
+- c.eljum3a_illi_fatat
+- f.eljum3a_illi_fatat_X
+reviewItems:
+- w.ana
+- w.imeel
+- w.riyaada
+- w.ghada
+- w.barnamaj
+- w.eljum3a
+exercises:
+- kind: intro_card
+  item: f.ana_X_mbareh
+- kind: intro_card
+  item: c.katabt
+- kind: intro_card
+  item: c.darast
+  explainHe: המשמעות היא למדתי, ולא דרסתי.
+- kind: intro_card
+  item: c.tabakht
+- kind: intro_card
+  item: c.li3ibt
+- kind: intro_card
+  item: c.eljum3a_illi_fatat
+- kind: intro_card
+  item: f.eljum3a_illi_fatat_X
+- kind: tip_card
+  titleHe: למדתי, לא דרסתי
+  bodyHe: |-
+    {ar:درست} פירושו "למדתי", ולא "דרסתי".
+    {ar:كتبت إيميل} פירושו "כתבתי אימייל".
+    {ar:طبخت} פירושו "בישלתי", ו-{ar:لعبت رياضة} פירושו "שיחקתי ספורט".
+  examples:
+  - ar: أنا كتبت إيميل
+    heTranslit: אַנַא כַּתַבְּת אִימֵיל
+  - ar: أنا درست مبارح
+    heTranslit: אַנַא דַרַסְת מְבַּארֵח
+  - ar: الجمعة اللي فاتت لعبت رياضة
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת לְעִבְּת רִיַאצַ'ה
+- kind: tip_card
+  titleHe: יום שישי שעבר
+  bodyHe: |-
+    {ar:الجمعة اللي فاتت} פירושו "יום שישי שעבר".
+    זה ביטוי קבוע, ולכן אומרים אותו תמיד בדיוק כך.
+    אחריו בא פועל בעבר, למשל {ar:الجمعة اللي فاتت اشتغلت}.
+  examples:
+  - ar: الجمعة اللي فاتت اشتغلت
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת אִשְׁתַעַ'לְת
+- kind: tile_build
+  promptHe: אני כתבתי אימייל
+  answer:
+    ar: أنا كتبت إيميل
+    heTranslit: אַנַא כַּתַבְּת אִימֵיל
+  distractors:
+  - أكلت
+  - رحت
+  - غدا
+- kind: tile_build
+  promptHe: אני בישלתי אתמול
+  answer:
+    ar: أنا طبخت مبارح
+    heTranslit: אַנַא טַבַּחְ'ת מְבַּארֵח
+  distractors:
+  - لعبت
+  - درست
+  - رحت
+- kind: tile_build
+  promptHe: ביום שישי שעבר שיחקתי ספורט
+  answer:
+    ar: الجمعة اللي فاتت لعبت رياضة
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת לְעִבְּת רִיַאצַ'ה
+  distractors:
+  - أكلت
+  - كتبت
+  - غدا
+- kind: fill_gap
+  sentence:
+    ar: أنا أكلت حمص
+    heTranslit: אַנַא אַכַלְת חֻמֻּצ
+  gapIndex: 1
+  options:
+  - رحت
+  - أكلت
+  - كتبت
+  answer: 1
+  meaningHe: אני אכלתי חומוס.
+  explainHe: כשאוכלים חומוס אומרים {ar:أكلت}.
+- kind: speak
+  promptHe: אמרו בקול שכתבתם אימייל.
+  target:
+    ar: أنا كتبت إيميل
+    heTranslit: אַנַא כַּתַבְּת אִימֵיל
+- kind: type_translit
+  prompt:
+    ar: أنا درست مبارح
+    heTranslit: אַנַא דַרַסְת מְבַּארֵח
+  answers:
+  - אַנַא דַרַסְת מְבַּארֵח
+  - אנא דרסת מבארח
+- kind: what_would_you_say
+  situationHe: רוצים לומר שביום שישי שעבר למדתם.
+  options:
+  - ar: الجمعة اللي فاتت أكلت
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת אַכַלְת
+  - ar: الجمعة اللي فاتت درست
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת דַרַסְת
+  - ar: أنا درست مبارح
+    heTranslit: אַנַא דַרַסְת מְבַּארֵח
+  - ar: الجمعة اللي فاتت رحت على البيت
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת רֻחְת עַלַא אִלְבֵּית
+  answer: 1
+  explainHe: ליום שישי שעבר אומרים {ar:الجمعة اللي فاتت}, ולאתמול אומרים {ar:مبارح}.
+- kind: listen_select
+  prompt: c.eljum3a_illi_fatat
+  options:
+  - שישי הבא
+  - היום בערב
+  - יום שישי שעבר
+  - אתמול בבוקר
+  answer: 2

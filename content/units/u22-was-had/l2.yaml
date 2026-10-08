@@ -1,0 +1,134 @@
+id: u22.l2
+type: frame
+newItems:
+- f.kaan_endi_X
+- g.kaan_endi_fi
+- c.kaan_endi
+- c.kaan_fi
+- c.ma_kaan_fi
+- c.ma_kaan_endi
+- c.ma_kunt
+reviewItems:
+- f.endi_X
+- f.endak_X
+- w.fi
+- c.ma_fi
+- w.ijtimaa3
+- w.waat
+- w.sayyaara
+- w.baas
+- w.ahwe
+- w.shughol
+- w.mbareh
+- w.issobh
+exercises:
+- kind: intro_card
+  item: f.kaan_endi_X
+- kind: intro_card
+  item: g.kaan_endi_fi
+- kind: intro_card
+  item: c.kaan_endi
+- kind: intro_card
+  item: c.kaan_fi
+- kind: intro_card
+  item: c.ma_kaan_fi
+- kind: intro_card
+  item: c.ma_kaan_endi
+- kind: intro_card
+  item: c.ma_kunt
+- kind: tip_card
+  titleHe: היה לי ולא היה
+  bodyHe: |-
+    בעברית הפועל "היה" משתנה לפי מה שהיה: הייתה לי, היו לי.
+    בערבית שמים {ar:كان} לפני {ar:عندي} או {ar:في}, והוא נשאר אותו דבר.
+    כדי לומר "לא היה" מוסיפים {ar:ما} לפניו.
+  examples:
+  - &a2
+    ar: كان عندي اجتماع الصبح.
+    heTranslit: כַּאן עִנְדִי אִגְ'תִמַאע אִצֻּבְּח.
+  - ar: كان في سيارة هون.
+    heTranslit: כַּאן פִי סַיַּארַה הוֹן.
+  - &a1
+    ar: ما كان في باص.
+    heTranslit: מַא כַּאן פִי בַּאס.
+- kind: listen_select
+  prompt: *a1
+  options:
+  - היה אוטובוס
+  - לא היה לי אוטובוס
+  - לא היה אוטובוס
+  - לא הייתי באוטובוס
+  answer: 2
+- kind: tile_build
+  promptHe: לא היה אוטובוס
+  answer: *a1
+  distractors:
+  - كنت
+  - عندي
+  - مش
+- kind: tile_build
+  promptHe: הייתה לי ישיבה בבוקר
+  answer: *a2
+  alsoAccept:
+  - ar: الصبح كان عندي اجتماع.
+    heTranslit: אִצֻּבְּח כַּאן עִנְדִי אִגְ'תִמַאע.
+  distractors:
+  - كنت
+  - في
+  - وقت
+- kind: fill_gap
+  sentence:
+    ar: كان عندي اجتماع
+    heTranslit: כַּאן עִנְדִי אִגְ'תִמַאע
+  gapIndex: 0
+  options:
+  - كان
+  - كانت
+  - كنت
+  answer: 0
+  meaningHe: הייתה לי ישיבה
+  explainHe: אומרים {ar:كان عندي} גם כשבעברית אומרים "הייתה לי".
+- kind: type_ar
+  promptHe: לא היה לי זמן
+  answers:
+  - ما كان عندي وقت
+- kind: speak
+  target: *a2
+  promptHe: אמרו שהייתה לכם ישיבה בבוקר.
+- kind: speak_respond
+  questionAudio:
+    ar: كان عندك وقت مبارح؟ / كان عندِك وقت مبارح؟
+    heTranslit: כַּאן עִנְדַכּ וַאְת מְבַּארֵח? / כַּאן עִנְדִכּ וַאְת מְבַּארֵח?
+    byGender:
+      m:
+        ar: كان عندك وقت مبارح؟
+        heTranslit: כַּאן עִנְדַכּ וַאְת מְבַּארֵח?
+      f:
+        ar: كان عندِك وقت مبارح؟
+        heTranslit: כַּאן עִנְדִכּ וַאְת מְבַּארֵח?
+  expected:
+  - ar: ما كان عندي وقت.
+    heTranslit: מַא כַּאן עִנְדִי וַאְת.
+  promptHe: שואלים אתכם אם היה לכם זמן אתמול. ענו שלא היה לכם זמן.
+- kind: translate_select
+  promptHe: לא הייתי בעבודה אתמול
+  options:
+  - &a3
+    ar: ما كان في شغل مبارح.
+    heTranslit: מַא כַּאן פִי שֻׁע'וֹל מְבַּארֵח.
+  - ar: ما كنت في الشغل مبارح.
+    heTranslit: מַא כֻּנְת פִי אִשֻּׁע'וֹל מְבַּארֵח.
+  - ar: مبارح الصبح كنت في الشغل.
+    heTranslit: מְבַּארֵח אִצֻּבְּח כֻּנְת פִי אִשֻּׁע'וֹל.
+  - &a4
+    ar: كان عندي شغل كتير مبارح.
+    heTranslit: כַּאן עִנְדִי שֻׁע'וֹל כְּתִיר מְבַּארֵח.
+  answer: 1
+- kind: what_would_you_say
+  situationHe: מספרים שאתמול הייתה לכם הרבה עבודה. מה אומרים?
+  options:
+  - ar: ما كان عندي شغل في عكّا.
+    heTranslit: מַא כַּאן עִנְדִי שֻׁע'וֹל פִי עַכַּא.
+  - *a3
+  - *a4
+  answer: 2

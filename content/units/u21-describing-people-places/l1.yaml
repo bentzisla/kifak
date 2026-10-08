@@ -1,0 +1,142 @@
+id: u21.l1
+type: intro
+newItems:
+- f.huwwe_X
+- w.taweel
+- w.qaseer
+- w.jdeed
+- w.adeem
+- w.sha3r
+- c.shu_shaklo
+reviewItems:
+- w.kbeer
+- w.zghir
+- w.hada
+- w.hay
+- w.bayt
+- w.sayyaara
+- w.helw
+exercises:
+- kind: intro_card
+  item: f.huwwe_X
+- kind: intro_card
+  item: w.taweel
+- kind: intro_card
+  item: w.qaseer
+- kind: intro_card
+  item: w.jdeed
+- kind: intro_card
+  item: w.adeem
+- kind: intro_card
+  item: w.sha3r
+- kind: intro_card
+  item: c.shu_shaklo
+- kind: tip_card
+  titleHe: מתארים בלי להיות
+  bodyHe: |-
+    בערבית לא אומרים "הוא נמצא גבוה", אלא פשוט {ar:هو طويل}, כמו בעברית.
+    לנקבה מוסיפים {ar:ـة}: {ar:هي طويلة}.
+  examples:
+  - ar: هو طويل
+    heTranslit: הֻוֶּה טַוִיל
+  - ar: هي طويلة
+    heTranslit: הִיֶּה טַוִילֶה
+  - ar: شعرو قصير
+    heTranslit: שַעְרוֹ אַצִיר
+- kind: listen_select
+  prompt:
+    ar: هي طويلة.
+    heTranslit: הִיֶּה טַוִילֶה.
+  options:
+  - היא גבוהה
+  - היא נמוכה
+  - הוא גבוה
+  - היא גדולה
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: السيارة قديمة.
+    heTranslit: אִסַּיַּארַה אַדִימֶה.
+  options:
+  - המכונית חדשה
+  - המכונית ישנה
+  - הבית ישן
+  - המכונית גדולה
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: شعرو قصير.
+    heTranslit: שַעְרוֹ אַצִיר.
+  options:
+  - הוא נמוך
+  - השיער שלה קצר
+  - השיער שלו ארוך
+  - השיער שלו קצר
+  answer: 3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: طويل
+      heTranslit: טַוִיל
+    he: גבוה
+  - ar:
+      ar: قصير
+      heTranslit: אַצִיר
+    he: נמוך
+  - ar:
+      ar: جديد
+      heTranslit: ג'דִיד
+    he: חדש
+  - ar:
+      ar: قديم
+      heTranslit: אַדִים
+    he: ישן
+  - ar:
+      ar: شعر
+      heTranslit: שַעְר
+    he: שיער
+- kind: translate_select
+  promptHe: השיער שלה ארוך
+  options:
+  - ar: شعرو طويل
+    heTranslit: שַעְרוֹ טַוִיל
+  - ar: شعرها طويل
+    heTranslit: שַעְרְהַא טַוִיל
+  - ar: شعرها قصير
+    heTranslit: שַעְרְהַא אַצִיר
+  - ar: شعرو قصير
+    heTranslit: שַעְרוֹ אַצִיר
+  answer: 1
+  explainHe: הסיומת {ar:ـها} פירושה "שלה", והסיומת {ar:ـو} פירושה "שלו".
+- kind: tile_build
+  promptHe: השיער שלה ארוך
+  answer:
+    ar: شعرها طويل.
+    heTranslit: שַעְרְהַא טַוִיל.
+  distractors:
+  - قصير
+  - شعرو
+  - جديد
+- kind: tile_build
+  promptHe: הבית הזה ישן, והמכונית הזאת חדשה
+  answer:
+    ar: هاد البيت قديم، وهاي السيارة جديدة.
+    heTranslit: הַאד אִלְבֵּית אַדִים, וְהַאי אִסַּיַּארַה ג'דִידֶה.
+  distractors:
+  - كبير
+  - زغير
+- kind: speak
+  promptHe: שאלו איך הוא נראה (מדברים על גבר).
+  target:
+    ar: شو شكلو؟
+    heTranslit: שוּ שַכְּלוֹ?
+- kind: what_would_you_say
+  situationHe: מספרים שהמכונית ישנה.
+  options:
+  - ar: السيارة جديدة.
+    heTranslit: אִסַּיַּארַה ג'דִידֶה.
+  - ar: السيارة قديمة.
+    heTranslit: אִסַּיַּארַה אַדִימֶה.
+  - ar: السيارة زغيرة.
+    heTranslit: אִסַּיַּארַה זְע'ִירֶה.
+  answer: 1

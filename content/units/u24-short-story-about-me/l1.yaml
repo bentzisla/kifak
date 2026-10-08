@@ -1,0 +1,123 @@
+id: u24.l1
+type: grammar
+newItems:
+- g.connectors
+- c.awwal_shi
+- w.balaakheer
+- c.ba3d_shway
+- c.qabl_ma
+- c.ba3d_ma
+- f.qabl_ma_X
+reviewItems:
+- w.baadeen
+- c.ruht
+- c.akalt
+- c.nimt
+- w.shughol
+- w.ba7r
+- w.shway
+- w.abl
+- w.ba3d
+exercises:
+- kind: intro_card
+  item: g.connectors
+- kind: intro_card
+  item: c.awwal_shi
+- kind: intro_card
+  item: w.balaakheer
+- kind: intro_card
+  item: c.ba3d_shway
+- kind: intro_card
+  item: c.qabl_ma
+- kind: intro_card
+  item: c.ba3d_ma
+- kind: intro_card
+  item: f.qabl_ma_X
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: קודם, אחר כך, בסוף
+  bodyHe: |-
+    כשמספרים מה עשינו, אומרים {ar:أوّل شي}.
+    אחר כך אומרים {ar:وبعدين}.
+    ובסוף אומרים {ar:بالآخر}.
+    המילה {ar:بالآخر} קרובה ל"אחרון" בעברית.
+  examples:
+  - ar: أوّل شي أكلت، وبعدين رحت، وبالآخر نمت.
+    heTranslit: אַוַּל שִי אַכַלְת, וּבַּעְדֵין רֻחְת, וּבִּלְאַאח'ִר נִמְת.
+- kind: listen_select
+  prompt: w.balaakheer
+  options:
+  - קודם כול
+  - ואחר כך
+  - בסוף
+  - עוד מעט
+  answer: 2
+- kind: listen_select
+  prompt: c.ba3d_shway
+  options:
+  - לפני רגע
+  - עוד מעט
+  - בסוף
+  - קודם כול
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أوّل شي
+      heTranslit: אַוַּל שִי
+    he: קודם כול
+  - ar:
+      ar: وبعدين
+      heTranslit: וּבַּעְדֵין
+    he: ואחר כך
+  - ar:
+      ar: بالآخر
+      heTranslit: בִּלְאַאח'ִר
+    he: בסוף
+  - ar:
+      ar: قبل ما
+      heTranslit: אַבְּל מַא
+    he: לפני ש-
+  - ar:
+      ar: بعد ما
+      heTranslit: בַּעְד מַא
+    he: אחרי ש-
+- kind: translate_select
+  promptHe: לפני שאלך, אני רוצה לאכול
+  options:
+  - ar: قبل ما أروح، بدّي آكل.
+    heTranslit: אַבְּל מַא אַרוּח, בִּדִּי אַאכוֹל.
+  - ar: بعد ما أكلت، رحت على البحر.
+    heTranslit: בַּעְד מַא אַכַלְת, רֻחְת עַלַא אִלְבַּחְר.
+  - ar: بعد شوي بدّي أروح.
+    heTranslit: בַּעְד שְוַיּ בִּדִּי אַרוּח.
+  - ar: بالآخر نمت.
+    heTranslit: בִּלְאַאח'ִר נִמְת.
+  answer: 0
+  explainHe: אחרי {ar:قبل ما} בא פועל בצורת בקשה, כמו {ar:أروح}.
+- kind: tile_build
+  promptHe: קודם כול הלכתי לעבודה
+  answer:
+    ar: أوّل شي، رحت على الشغل.
+    heTranslit: אַוַּל שִי, רֻחְת עַלַא אִשֻּׁע'וֹל.
+  distractors:
+  - رح
+  - ما
+  - بكرا
+- kind: tile_build
+  promptHe: אחרי שעבדתי הלכתי לים
+  answer:
+    ar: بعد ما اشتغلت رحت على البحر.
+    heTranslit: בַּעְד מַא אִשְׁתַעַ'לְת רֻחְת עַלַא אִלְבַּחְר.
+  alsoAccept:
+  - ar: رحت على البحر بعد ما اشتغلت.
+    heTranslit: רֻחְת עַלַא אִלְבַּחְר בַּעְד מַא אִשְׁתַעַ'לְת.
+  distractors:
+  - قبل
+  - رح
+  - بيت
+- kind: speak
+  target:
+    ar: أوّل شي أكلت
+    heTranslit: אַוַּל שִי אַכַלְת
+  promptHe: אמרו בקול שקודם כול אכלתם.

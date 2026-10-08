@@ -1,0 +1,139 @@
+id: u22.l4
+type: frame
+newItems:
+- f.zamaan_kaan_X
+- c.kunna
+- c.kaanu
+- w.qarye
+- w.beer
+- w.hmaar
+- w.naas
+reviewItems:
+- w.zghir
+- c.sawa
+- c.areeb_min
+- w.helw
+- w.hallaq
+- w.kteer
+- w.hon
+- w.hunak
+- w.min
+exercises:
+- kind: intro_card
+  item: f.zamaan_kaan_X
+- kind: intro_card
+  item: c.kunna
+- kind: intro_card
+  item: c.kaanu
+- kind: intro_card
+  item: w.qarye
+- kind: intro_card
+  item: w.beer
+- kind: intro_card
+  item: w.hmaar
+- kind: intro_card
+  item: w.naas
+- kind: tip_card
+  titleHe: באר, חמור וקריה
+  bodyHe: |-
+    שלוש מילים חדשות דומות לעברית: {ar:بير} היא "באר", {ar:حمار} היא "חמור", ו-{ar:قرية} היא "קריה", כלומר כפר.
+    שימו לב: {ar:بير} אינה "בירה".
+  examples:
+  - ar: بير
+    heTranslit: בִּיר
+  - ar: قرية
+    heTranslit: אַרְיֶה
+- kind: tip_card
+  titleHe: הוא, היא, אנחנו והם
+  bodyHe: |-
+    כשמספרים על העבר, בוחרים את צורת {ar:كان} לפי מי שמדברים עליו.
+    הוא היה: {ar:كان}. היא הייתה: {ar:كانت}.
+    אנחנו היינו: {ar:كنّا}. הם היו: {ar:كانوا}.
+    למשל {ar:الناس كانوا طيّبين} פירושו "האנשים היו טובי לב".
+  examples:
+  - &a1
+    ar: الناس كانوا طيّبين.
+    heTranslit: אִנַּאס כַּאנוּ טַיְּבִּין.
+- kind: listen_select
+  prompt: &a2
+    ar: زمان كان في بير في القرية.
+    heTranslit: זַמַאן כַּאן פִי בִּיר פִי אִלְאַרְיֶה.
+  options:
+  - פעם הייתה חנות בכפר
+  - פעם הייתה באר בכפר
+  - עכשיו יש באר בכפר
+  - פעם הייתי בכפר
+  answer: 1
+- kind: listen_select
+  prompt: *a1
+  options:
+  - האנשים עבדו הרבה
+  - האנשים לא היו בכפר
+  - האנשים היו טובי לב
+  - האנשים הלכו לבאר
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قرية
+      heTranslit: אַרְיֶה
+    he: כפר
+  - ar:
+      ar: بير
+      heTranslit: בִּיר
+    he: באר
+  - ar:
+      ar: حمار
+      heTranslit: חִמַאר
+    he: חמור
+  - ar:
+      ar: ناس
+      heTranslit: נַאס
+    he: אנשים
+- kind: tile_build
+  promptHe: פעם הייתה באר בכפר
+  answer: *a2
+  alsoAccept:
+  - ar: زمان كان في القرية بير.
+    heTranslit: זַמַאן כַּאן פִי אִלְאַרְיֶה בִּיר.
+  distractors:
+  - كنّا
+  - حمار
+  - هلّق
+- kind: tile_build
+  promptHe: פעם היו כאן הרבה אנשים
+  answer:
+    ar: زمان كان في ناس كتير هون.
+    heTranslit: זַמַאן כַּאן פִי נַאס כְּתִיר הוֹן.
+  alsoAccept:
+  - ar: زمان كان هون في ناس كتير.
+    heTranslit: זַמַאן כַּאן הוֹן פִי נַאס כְּתִיר.
+  distractors:
+  - كانت
+  - بير
+  - ما
+- kind: type_ar
+  promptHe: היינו יחד
+  answers:
+  - كنّا سوا
+  - إحنا كنّا سوا
+- kind: speak
+  target: *a1
+  promptHe: אמרו שהאנשים היו טובי לב.
+- kind: listen_type
+  audio:
+    ar: القرية كانت زغيرة.
+    heTranslit: אִלְאַרְיֶה כַּאנַת זְע'ִירֶה.
+  answers:
+  - القرية كانت زغيرة
+- kind: fill_gap
+  sentence: *a1
+  gapIndex: 1
+  options:
+  - كان
+  - كانت
+  - كانوا
+  - كنّا
+  answer: 2
+  meaningHe: האנשים היו טובי לב
+  explainHe: על קבוצת אנשים אומרים {ar:كانوا}, כמו "הם היו".

@@ -69,7 +69,7 @@ items:
   reviewStatus: draft
 - id: w.dukkan
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: دكّان
     heTranslit: דֻכַּאן
@@ -205,7 +205,7 @@ items:
   reviewStatus: draft
 - id: w.zeitun
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: زيتون
     heTranslit: זֵיתוּן
@@ -288,7 +288,7 @@ items:
   reviewStatus: draft
 - id: c.yalla
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: يلّا
     heTranslit: יַלַּא
@@ -305,7 +305,7 @@ items:
   reviewStatus: draft
 - id: w.tuffah
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: تفاح
     heTranslit: תֻפַּאח

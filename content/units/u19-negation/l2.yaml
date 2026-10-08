@@ -1,0 +1,136 @@
+id: u19.l2
+type: frame
+newItems:
+- f.ma_b_X
+- c.ma_bashtghil
+- c.ma_bahki
+- c.ma_brooh
+- c.ma_byishtghil
+- c.ma_btihki
+- c.ma_mnishtghil
+reviewItems:
+- c.ma_ba3ref
+- f.bashtghil_X
+- f.bahki_X
+- c.brooh
+- c.byishtghil
+- c.btahki
+- c.mnishtghil
+- w.shughol
+- w.elyom
+exercises:
+- kind: intro_card
+  item: f.ma_b_X
+- kind: intro_card
+  item: c.ma_bashtghil
+- kind: intro_card
+  item: c.ma_bahki
+- kind: intro_card
+  item: c.ma_brooh
+- kind: intro_card
+  item: c.ma_byishtghil
+- kind: intro_card
+  item: c.ma_btihki
+- kind: intro_card
+  item: c.ma_mnishtghil
+- kind: tip_card
+  titleHe: לא יודע זה ما
+  bodyHe: |-
+    כבר למדנו {ar:ما بعرف}, שפירושו "אני לא יודע".
+    גם לפני פועל בהווה עם ב שמים {ar:ما}, ולא {ar:مش}.
+    {ar:ما بشتغل} פירושו "אני לא עובד".
+    {ar:ما بحكي} פירושו "אני לא מדבר".
+    {ar:ما بروح} פירושו "אני לא הולך", כהרגל.
+  examples:
+  - ar: ما بعرف
+    heTranslit: מַא בַּעְרֵף
+  - ar: ما بشتغل
+    heTranslit: מַא בַּשְׁתְעֵ'ל
+  - ar: ما بروح
+    heTranslit: מַא בְּרוּח
+- kind: tile_build
+  promptHe: אני לא {עובד|עובדת} היום
+  answer:
+    ar: أنا ما بشتغل اليوم.
+    heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: ما بشتغل اليوم.
+    heTranslit: מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
+  distractors:
+  - بحكي
+  - بروح
+  - بيشتغل
+- kind: tile_build
+  promptHe: אני לא {מדבר|מדברת} אנגלית
+  answer:
+    ar: أنا ما بحكي إنجليزيّ.
+    heTranslit: אַנַא מַא בַּחְכִּי אִנְגְּלִיזִי.
+  alsoAccept:
+  - ar: ما بحكي إنجليزيّ.
+    heTranslit: מַא בַּחְכִּי אִנְגְּלִיזִי.
+  distractors:
+  - بشتغل
+  - بروح
+  - عربيّ
+- kind: tile_build
+  promptHe: כרים לא עובד היום
+  answer:
+    ar: كريم ما بيشتغل اليوم.
+    heTranslit: כַּרִים מַא בִּישְׁתְעֵ'ל אִלְיוֹם.
+  distractors:
+  - منشتغل
+  - بحكي
+  - بروح
+- kind: fill_gap
+  sentence:
+    ar: أنا ما بحكي إنجليزيّ
+    heTranslit: אַנַא מַא בַּחְכִּי אִנְגְּלִיזִי
+  gapIndex: 2
+  options:
+  - بحكي
+  - بروح
+  - بشتغل
+  answer: 0
+  explainHe: 'כך אומרים "אני לא מדבר": {ar:ما بحكي}.'
+  meaningHe: אני לא מדבר אנגלית
+- kind: speak
+  promptHe: אמרו בקול שאתם לא עובדים היום.
+  target:
+    ar: أنا ما بشتغل اليوم.
+    heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
+- kind: type_translit
+  prompt:
+    ar: ما بحكي
+    heTranslit: מַא בַּחְכִּי
+  answers:
+  - מַא בַּחְכִּי
+  - מא בחכי
+- kind: what_would_you_say
+  situationHe: מדברים על כרים. אמרו שהוא לא עובד היום.
+  options:
+  - ar: كريم ما منشتغل اليوم
+    heTranslit: כַּרִים מַא מְנִשְׁתְעֵ'ל אִלְיוֹם
+  - ar: كريم ما بيشتغل اليوم
+    heTranslit: כַּרִים מַא בִּישְׁתְעֵ'ל אִלְיוֹם
+  - ar: أنا ما بشتغل اليوم
+    heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם
+  - ar: كريم ما بحكي اليوم
+    heTranslit: כַּרִים מַא בַּחְכִּי אִלְיוֹם
+  answer: 1
+  explainHe: כשמדברים על "הוא" אומרים {ar:بيشتغل}, וכשמדברים על עצמי אומרים {ar:بشتغل}.
+- kind: listen_select
+  prompt: c.ma_brooh
+  options:
+  - אני לא הולך, כהרגל
+  - אני לא עובד
+  - אני לא מדבר
+  - הוא לא עובד
+  answer: 0
+- kind: listen_select
+  prompt: c.ma_mnishtghil
+  options:
+  - אני לא עובד
+  - אנחנו לא עובדים
+  - הוא לא עובד
+  - אתה לא מדבר
+  answer: 1

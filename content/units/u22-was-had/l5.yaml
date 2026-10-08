@@ -1,0 +1,266 @@
+id: u22.l5
+type: real_life
+newItems:
+- c.keef_kaan
+- c.kaan_endu
+- c.shu_kaan_hon
+reviewItems:
+- c.alhamdulillah
+- c.mashallah
+- w.shukran
+- f.biddi_X
+- c.tfaddal
+- w.akeed
+- w.endu
+- w.endha
+- w.shu
+- w.keef
+- w.zeitun
+- w.matam
+- w.dukkan
+- w.ahwe
+- w.hallaq
+- c.kull_yom
+exercises:
+- kind: intro_card
+  item: c.keef_kaan
+- kind: intro_card
+  item: c.kaan_endu
+- kind: intro_card
+  item: c.shu_kaan_hon
+- kind: tip_card
+  titleHe: היה לו והיה לה
+  bodyHe: |-
+    כדי לומר שלמישהו אחר היה משהו, אומרים {ar:كان عنده} או {ar:كان عندها}.
+    {ar:كان عنده} פירושו "היה לו".
+    {ar:كان عندها} פירושו "היה לה".
+  examples:
+  - ar: كان عنده دكّان زغير.
+    heTranslit: כַּאן עִנְדוֹ דֻכַּאן זְע'ִיר.
+- kind: tile_build
+  promptHe: הייתה לו חנות קטנה
+  answer:
+    ar: كان عنده دكّان زغير.
+    heTranslit: כַּאן עִנְדוֹ דֻכַּאן זְע'ִיר.
+  distractors:
+  - كانت
+  - عندي
+  - كبير
+- kind: tile_build
+  promptHe: לסבא שלי הייתה חנות
+  answer:
+    ar: جدّي كان عنده دكّان.
+    heTranslit: ג'ִדִּי כַּאן עִנְדוֹ דֻכַּאן.
+  distractors:
+  - كانت
+  - عندي
+  - بيت
+- kind: type_ar
+  promptHe: הייתה לה דירה
+  answers:
+  - كان عندها شقة
+  - كانت عندها شقة
+- kind: speak
+  target:
+    ar: كيف كان الشغل؟
+    heTranslit: כִּיף כַּאן אִשֻּׁע'וֹל?
+  promptHe: שאלו איך הייתה העבודה.
+- kind: listen_type
+  audio:
+    ar: كان هون دكّان زغير.
+    heTranslit: כַּאן הוֹן דֻכַּאן זְע'ִיר.
+  answers:
+  - كان هون دكّان زغير
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: أهلين! إنتَ جديد هون؟ / أهلين! إنتِ جديدة هون؟
+      heTranslit: אַהְלֵין! אִנְתַ ג'דִיד הוֹן? / אַהְלֵין! אִנְתִ ג'דִידֶה הוֹן?
+      byGender:
+        m:
+          ar: أهلين! إنتَ جديد هون؟
+          heTranslit: אַהְלֵין! אִנְתַ ג'דִיד הוֹן?
+        f:
+          ar: أهلين! إنتِ جديدة هون؟
+          heTranslit: אַהְלֵין! אִנְתִ ג'דִידֶה הוֹן?
+  - speaker: user
+    text:
+      ar: آه، مبارح كنت في حيفا، وهلّق أنا في عكّا.
+      heTranslit: אַהּ, מְבַּארֵח כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.
+    userTask: speak
+    hintHe: אמרו שכן, שאתמול הייתם בחיפה ועכשיו אתם בעכו
+  - speaker: abu_samir
+    text:
+      ar: أهلا وسهلا! زمان كان هون دكّان زغير، وأنا كنت بشتغل فيه مع أبوي.
+      heTranslit: אַהְלַן וּסַהְלַן! זַמַאן כַּאן הוֹן דֻכַּאן זְע'ִיר, וַאנַא כֻּנְת בַּשְׁתְעֵ'ל פִיה מַע אַבוּי.
+  - speaker: user
+    text:
+      ar: كنت بتشتغل هون كل يوم؟
+      heTranslit: כֻּנְת בְּתִשְׁתְעֵ'ל הוֹן כֻּלּ יוֹם?
+    userTask: tile_build
+    hintHe: שאלו אם הוא עבד כאן כל יום
+    distractors:
+    - كانت
+    - بشتغل
+    - كنّا
+  - speaker: abu_samir
+    text:
+      ar: أكيد! كل يوم. ما كان عندي وقت.
+      heTranslit: אַכִּיד! כֻּלּ יוֹם. מַא כַּאן עִנְדִי וַאְת.
+  - speaker: user
+    text:
+      ar: كيف كان الشغل؟
+      heTranslit: כִּיף כַּאן אִשֻּׁע'וֹל?
+    userTask: speak
+    hintHe: שאלו איך הייתה העבודה
+  - speaker: abu_samir
+    text:
+      ar: كان منيح، الحمد لله. كنت مبسوط.
+      heTranslit: כַּאן מְנִיח, אִלְחַמְדִלְלַה. כֻּנְת מַבְּסוּט.
+  - speaker: user
+    text:
+      ar: حلو! وهلّق وين الدكّان؟
+      heTranslit: חִלוּ! וְהַלַּא וֵין אִדֻּכַּאן?
+    userTask: speak
+    hintHe: אמרו שזה יפה ושאלו איפה החנות עכשיו
+  - speaker: abu_samir
+    text:
+      ar: هلّق ما في دكّان. هون قهوة. تفضّل! / هلّق ما في دكّان. هون قهوة. تفضّلي!
+      heTranslit: הַלַּא מַא פִי דֻכַּאן. הוֹן אַהְוֶה. תְפַצַּ'ל! / הַלַּא מַא פִי דֻכַּאן. הוֹן אַהְוֶה. תְפַצַּ'לִי!
+      byGender:
+        m:
+          ar: هلّق ما في دكّان. هون قهوة. تفضّل!
+          heTranslit: הַלַּא מַא פִי דֻכַּאן. הוֹן אַהְוֶה. תְפַצַּ'ל!
+        f:
+          ar: هلّق ما في دكّان. هون قهوة. تفضّلي!
+          heTranslit: הַלַּא מַא פִי דֻכַּאן. הוֹן אַהְוֶה. תְפַצַּ'לִי!
+  - speaker: user
+    text:
+      ar: شكرا! بدّي قهوة.
+      heTranslit: שֻכְּרַן! בִּדִּי אַהְוֶה.
+    userTask: speak
+    hintHe: תודה, ובקשו קפה
+- kind: dialogue
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: أنا أم سمير. زمان كنت زغيرة.
+      heTranslit: אַנַא אֻמּ סַמִיר. זַמַאן כֻּנְת זְע'ִירֶה.
+  - speaker: umm_samir
+    text:
+      ar: كنت في قرية قريبة من الناصرة.
+      heTranslit: כֻּנְת פִי אַרְיֶה אַרִיבֶה מִן אִנַּאצְרַה.
+  - speaker: umm_samir
+    text:
+      ar: القرية كانت زغيرة وهادية.
+      heTranslit: אִלְאַרְיֶה כַּאנַת זְע'ִירֶה וְהַאדְיֶה.
+  - speaker: umm_samir
+    text:
+      ar: ما كان في سيارة في القرية.
+      heTranslit: מַא כַּאן פִי סַיַּארַה פִי אִלְאַרְיֶה.
+  - speaker: umm_samir
+    text:
+      ar: بس كان في بير قريب من البيت.
+      heTranslit: בַּס כַּאן פִי בִּיר אַרִיב מִן אִלְבֵּית.
+  - speaker: umm_samir
+    text:
+      ar: كل يوم كنت بروح على البير مع أخوي.
+      heTranslit: כֻּלּ יוֹם כֻּנְת בְּרוּח עַלַא אִלְבִּיר מַע אַח'וּי.
+  - speaker: umm_samir
+    text:
+      ar: أبوي كان عنده زيتون، وكان بيشتغل كتير.
+      heTranslit: אַבוּי כַּאן עִנְדוֹ זֵיתוּן, וְכַּאן בִּישְׁתְעֵ'ל כְּתִיר.
+  - speaker: umm_samir
+    text:
+      ar: وكان عنده حمار كمان.
+      heTranslit: וְכַּאן עִנְדוֹ חִמַאר כַּמַאן.
+  - speaker: umm_samir
+    text:
+      ar: وإمّي كانت بتطبخ كل يوم.
+      heTranslit: וְאִמִּי כַּאנַת בְּתִטְבֻּח' כֻּלּ יוֹם.
+  - speaker: umm_samir
+    text:
+      ar: كان في خبز وزيت وزيتون، وكنّا سوا.
+      heTranslit: כַּאן פִי ח'ֻבְּז וְזֵית וְזֵיתוּן, וְכֻּנַּא סַוַא.
+  - speaker: umm_samir
+    text:
+      ar: الناس كانوا طيّبين كتير.
+      heTranslit: אִנַּאס כַּאנוּ טַיְּבִּין כְּתִיר.
+  - speaker: umm_samir
+    text:
+      ar: هلّق أنا في حيفا، والقرية بعيدة شوي.
+      heTranslit: הַלַּא אַנַא פִי חֵיפַא, וְאִלְאַרְיֶה בַּעִידֶה שְוַיּ.
+  - speaker: umm_samir
+    text:
+      ar: بس أنا بحبّ القرية كتير.
+      heTranslit: בַּס אַנַא בַּחִבּ אִלְאַרְיֶה כְּתִיר.
+  - speaker: umm_samir
+    text:
+      ar: وبكرا رح أروح هناك، إن شاء الله.
+      heTranslit: וּבֻּכְּרַא רַח אַרוּח הֻנַאכּ, אִנְשַאלְלַה.
+- kind: translate_select
+  promptHe: כל יום הייתי הולכת לבאר
+  options:
+  - ar: كل يوم رح أروح على البير
+    heTranslit: כֻּלּ יוֹם רַח אַרוּח עַלַא אִלְבִּיר
+  - ar: كل يوم كنت بروح على البير
+    heTranslit: כֻּלּ יוֹם כֻּנְת בְּרוּח עַלַא אִלְבִּיר
+  - ar: مبارح رحت على البير
+    heTranslit: מְבַּארֵח רֻחְת עַלַא אִלְבִּיר
+  - ar: كل يوم ما كنت بروح على البير
+    heTranslit: כֻּלּ יוֹם מַא כֻּנְת בְּרוּח עַלַא אִלְבִּיר
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: الناس كانوا طيّبين كتير.
+    heTranslit: אִנַּאס כַּאנוּ טַיְּבִּין כְּתִיר.
+  options:
+  - האנשים היו הרבה
+  - האנשים לא היו בכפר
+  - האנשים היו טובי לב מאוד
+  - האנשים הלכו לבאר
+  answer: 2
+- kind: listen_select
+  prompt:
+    ar: أبوي كان عنده زيتون، وكان بيشتغل كتير.
+    heTranslit: אַבוּי כַּאן עִנְדוֹ זֵיתוּן, וְכַּאן בִּישְׁתְעֵ'ל כְּתִיר.
+  options:
+  - לאבא לא הייתה עבודה
+  - לאבא היו זיתים והוא עבד הרבה
+  - לאבא הייתה מסעדה
+  - האב עבד בחיפה
+  answer: 1
+- kind: read_select
+  prompt:
+    ar: ما كان في سيارة في القرية.
+    heTranslit: מַא כַּאן פִי סַיַּארַה פִי אִלְאַרְיֶה.
+  options:
+  - הייתה מכונית בכפר
+  - היא לא הייתה בכפר
+  - לא הייתה מכונית בכפר
+  - אני לא הייתי בכפר
+  answer: 2
+- kind: tile_build_he
+  prompt:
+    ar: وإمّي كانت بتطبخ كل يوم.
+    heTranslit: וְאִמִּי כַּאנַת בְּתִטְבֻּח' כֻּלּ יוֹם.
+  answerHe: ואמא שלי בישלה כל יום
+  distractorsHe:
+  - אבא
+  - אתמול
+  - עבדה
+- kind: speak_respond
+  questionAudio:
+    ar: شو كان في القرية؟
+    heTranslit: שוּ כַּאן פִי אִלְאַרְיֶה?
+  expected:
+  - ar: كان في بير قريب من البيت.
+    heTranslit: כַּאן פִי בִּיר אַרִיב מִן אִלְבֵּית.
+  - ar: القرية كانت زغيرة وهادية.
+    heTranslit: אִלְאַרְיֶה כַּאנַת זְע'ִירֶה וְהַאדְיֶה.
+  - ar: ما كان في سيارة.
+    heTranslit: מַא כַּאן פִי סַיַּארַה.
+  - ar: كان في حمار.
+    heTranslit: כַּאן פִי חִמַאר.
+  promptHe: "ספרו מה היה בכפר של אם סמיר: איך הוא היה, ומה היה קרוב לבית."

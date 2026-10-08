@@ -1,0 +1,115 @@
+id: u17.l4
+type: frame
+newItems:
+- c.3mil
+- c.ishtaghal
+- c.akal
+- c.tabakh
+- c.akalna
+- c.li3bu
+- c.abl_shway
+reviewItems:
+- w.hummus
+- w.khubz
+- w.shirke
+- w.haifa
+- w.fi
+- w.akel
+exercises:
+- kind: intro_card
+  item: c.3mil
+- kind: intro_card
+  item: c.ishtaghal
+- kind: intro_card
+  item: c.akal
+  explainHe: כאן {ar:أكل} פירושו הוא אכל. המילה שפירושה אוכל, שכבר למדנו, היא מילה אחרת.
+- kind: intro_card
+  item: c.tabakh
+- kind: intro_card
+  item: c.akalna
+- kind: intro_card
+  item: c.li3bu
+- kind: intro_card
+  item: c.abl_shway
+- kind: tip_card
+  titleHe: הוא עשה
+  bodyHe: |-
+    כדי לשאול מה כרים עשה אומרים {ar:شو عمل كريم؟}.
+    התשובות הן למשל {ar:اشتغل} (הוא עבד), {ar:أكل} (הוא אכל) ו-{ar:طبخ} (הוא בישל).
+    המילה שפירושה "אוכל", שכבר למדנו, נראית כמו {ar:أكل} אבל היא מילה אחרת.
+    על אנחנו אומרים {ar:أكلنا}, ועל הם אומרים {ar:لعبوا}.
+  examples:
+  - ar: شو عمل كريم؟
+    heTranslit: שוּ עִמִל כַּרִים?
+  - ar: كريم أكل حمص
+    heTranslit: כַּרִים אַכַל חֻמֻּצ
+  - ar: إحنا أكلنا حمص
+    heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
+- kind: listen_select
+  prompt: c.akal
+  options:
+  - אוכל
+  - הוא אכל
+  - הוא בישל
+  - הוא עבד
+  answer: 1
+  explainHe: "כשיש אחריו חומוס, זה פועל: הוא אכל."
+- kind: listen_select
+  prompt: c.abl_shway
+  options:
+  - מחר
+  - אתמול בבוקר
+  - בערב
+  - לפני רגע
+  answer: 3
+- kind: listen_type
+  audio:
+    ar: كريم اشتغل في حيفا.
+    heTranslit: כַּרִים אִשְׁתַעַ'ל פִי חֵיפַא.
+  answers:
+  - كريم اشتغل في حيفا.
+  - كريم اشتغل في حيفا
+- kind: tile_build
+  promptHe: אנחנו אכלנו חומוס
+  answer:
+    ar: إحنا أكلنا حمص
+    heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
+  distractors:
+  - أكلت
+  - أكل
+  - خبز
+- kind: tile_build
+  promptHe: הם כתבו, ושיחקו ספורט
+  answer:
+    ar: هم كتبوا، ولعبوا رياضة
+    heTranslit: הֻמֶּה כַּתַבּוּ, וְלִעְבּוּ רִיַאצַ'ה
+  distractors:
+  - كتبنا
+  - لعب
+  - كتب
+- kind: tile_build
+  promptHe: הוא אכל לחם, ובישל צהריים
+  answer:
+    ar: هو أكل خبز، وطبخ غدا
+    heTranslit: הֻוֶּה אַכַל ח'ֻבְּז, וְטַבַּח' ע'ַדַא
+  distractors:
+  - أكلنا
+  - طبخت
+  - حمص
+- kind: speak
+  promptHe: אמרו בקול שכרים אכל חומוס.
+  target:
+    ar: كريم أكل حمص
+    heTranslit: כַּרִים אַכַל חֻמֻּצ
+- kind: speak_respond
+  questionAudio:
+    ar: شو عمل كريم؟
+    heTranslit: שוּ עִמִל כַּרִים?
+  expected:
+  - ar: كريم اشتغل
+    heTranslit: כַּרִים אִשְׁתַעַ'ל
+  - ar: كريم أكل حمص
+    heTranslit: כַּרִים אַכַל חֻמֻּצ
+  - ar: كريم طبخ غدا
+    heTranslit: כַּרִים טַבַּח' ע'ַדַא
+  promptHe: ענו מה כרים עשה. למשל שהוא עבד.

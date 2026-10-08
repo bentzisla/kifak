@@ -1,0 +1,238 @@
+id: u21.l5
+type: real_life
+newItems:
+- w.shaqqa
+- w.balkone
+- w.latif
+- w.abyad
+- f.zayy_X
+- c.bdawwer_3ala
+reviewItems:
+- c.rah_aji
+- c.inshallah
+- w.akeed
+- f.biddi_X
+- f.biddak_X
+- c.maa_issalame
+- c.areeb_min
+- c.fiha
+- w.haifa
+- w.keef
+- c.shuft
+- c.ruht
+- c.aal
+- w.ghurfe
+- w.salon
+- w.matbakh
+- w.ba7r
+- w.hon
+exercises:
+- kind: intro_card
+  item: w.shaqqa
+- kind: intro_card
+  item: w.balkone
+- kind: intro_card
+  item: w.latif
+- kind: intro_card
+  item: w.abyad
+- kind: intro_card
+  item: f.zayy_X
+- kind: intro_card
+  item: c.bdawwer_3ala
+- kind: tip_card
+  titleHe: הדירה הישנה, הדירה ישנה
+  bodyHe: |-
+    כשהשם והתואר שניהם ידועים, שניהם מקבלים {ar:ال}: {ar:الشقة القديمة} היא "הדירה הישנה".
+    בלי {ar:ال} על התואר זה משפט: {ar:الشقة قديمة} פירושו "הדירה ישנה".
+  examples:
+  - ar: بدوّر على شقة
+    heTranslit: בְּדַוֵּר עַלַא שַאַּה
+  - ar: الشقة لطيفة
+    heTranslit: אִשַּׁאַּה לַטִיפֶה
+- kind: tile_build
+  promptHe: אני {מחפש|מחפשת} דירה
+  answer:
+    ar: بدوّر على شقة.
+    heTranslit: בְּדַוֵּר עַלַא שַאַּה.
+  alsoAccept:
+  - ar: أنا بدوّر على شقة.
+    heTranslit: אַנַא בְּדַוֵּר עַלַא שַאַּה.
+  distractors:
+  - بدّي
+  - البيت
+- kind: what_would_you_say
+  situationHe: מספרים שהדירה הזאת כמו הבית של כרים.
+  options:
+  - ar: الشقة لطيفة وهادية.
+    heTranslit: אִשַּׁאַּה לַטִיפֶה וְהַאדְיֶה.
+  - ar: هاي الشقة زيّ بيت كريم.
+    heTranslit: הַאי אִשַּׁאַּה זַיּ בֵּית כַּרִים.
+  - ar: الشقة قريبة من البحر، ولونها أبيض.
+    heTranslit: אִשַּׁאַּה אַרִיבֶה מִן אִלְבַּחְר, וְלוֹנְהַא אַבְיַצ'.
+  answer: 1
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أهلين! بدّك شقة في حيفا؟ / أهلين! بدّكِ شقة في حيفا؟
+      heTranslit: אַהְלֵין! בִּדַּכּ שַאַּה פִי חֵיפַא? / אַהְלֵין! בִּדִּכּ שַאַּה פִי חֵיפַא?
+      byGender:
+        m:
+          ar: أهلين! بدّك شقة في حيفا؟
+          heTranslit: אַהְלֵין! בִּדַּכּ שַאַּה פִי חֵיפַא?
+        f:
+          ar: أهلين! بدّكِ شقة في حيفا؟
+          heTranslit: אַהְלֵין! בִּדִּכּ שַאַּה פִי חֵיפַא?
+  - speaker: user
+    text:
+      ar: أه، بدوّر على شقة. بدّي شقة كبيرة.
+      heTranslit: אַהּ, בְּדַוֵּר עַלַא שַאַּה. בִּדִּי שַאַּה כְּבִירֶה.
+    userTask: speak
+    hintHe: אמרו שכן, שאתם מחפשים דירה, ושאתם רוצים דירה גדולה
+  - speaker: karim
+    text:
+      ar: عندي شقة جديدة. فيها غرفة كبيرة وصالون وبلكونة.
+      heTranslit: עִנְדִי שַאַּה ג'דִידֶה. פִיהַא ע'ֻרְפֶה כְּבִירֶה וְסַאלוֹן וּבַלְכּוֹנֶה.
+  - speaker: user
+    text:
+      ar: شو شكلها؟
+      heTranslit: שוּ שַכְּלְהַא?
+    userTask: speak
+    hintHe: שאלו איך הדירה נראית
+  - speaker: karim
+    text:
+      ar: لطيفة كتير. لونها أبيض، وقريبة من البحر.
+      heTranslit: לַטִיפֶה כְּתִיר. לוֹנְהַא אַבְיַצ', וְאַרִיבֶה מִן אִלְבַּחְר.
+  - speaker: user
+    text:
+      ar: حلوة! هي أحلى من الشقة القديمة.
+      heTranslit: חִלְוֶה! הִיֶּה אַחְלַא מִן אִשַּׁאַּה אִלְאַדִימֶה.
+    userTask: tile_build
+    hintHe: אמרו שהיא יפה, ושהיא יפה יותר מהדירה הישנה
+    distractors:
+    - أحسن
+    - أكبر
+    - الجديدة
+    - بيضا
+  - speaker: karim
+    text:
+      ar: الشقة هون في حيفا. بكرا الصبح؟
+      heTranslit: אִשַּׁאַּה הוֹן פִי חֵיפַא. בֻּכְּרַא אִצֻּבְּח?
+  - speaker: user
+    text:
+      ar: أكيد! بكرا الصبح رح أجي، إن شاء الله.
+      heTranslit: אַכִּיד! בֻּכְּרַא אִצֻּבְּח רַח אַגִ'י, אִנְשַאלְלַה.
+    userTask: speak
+    hintHe: אמרו בטוח, שמחר בבוקר תבואו, בעזרת השם
+  - speaker: karim
+    text:
+      ar: تمام! أنا هون. مع السلامة!
+      heTranslit: תַמַאם! אַנַא הוֹן. מַע אִסַּלַאמֶה!
+  - speaker: user
+    text:
+      ar: مع السلامة!
+      heTranslit: מַע אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: היפרדו
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أنا سميرة. بدوّر على شقة في حيفا.
+      heTranslit: אַנַא סַמִירַה. בְּדַוֵּר עַלַא שַאַּה פִי חֵיפַא.
+  - speaker: samira
+    text:
+      ar: مبارح شفت شقة. هي قديمة وزغيرة.
+      heTranslit: מְבַּארֵח שֻׁפְת שַאַּה. הִיֶּה אַדִימֶה וְזְע'ִירֶה.
+  - speaker: samira
+    text:
+      ar: لونها أخضر، وما فيها بلكونة.
+      heTranslit: לוֹנְהַא אַחְ'צַ'ר, וּמַא פִיהַא בַּלְכּוֹנֶה.
+  - speaker: samira
+    text:
+      ar: "كريم قال: في شقة أحلى."
+      heTranslit: "כַּרִים אַאל: פִי שַאַּה אַחְלַא."
+  - speaker: samira
+    text:
+      ar: اليوم رحت على الشقة الجديدة.
+      heTranslit: אִלְיוֹם רֻחְת עַלַא אִשַּׁאַּה אִלְג'ַדִידֶה.
+  - speaker: samira
+    text:
+      ar: هي كبيرة، ولونها أبيض.
+      heTranslit: הִיֶּה כְּבִירֶה, וְלוֹנְהַא אַבְיַצ'.
+  - speaker: samira
+    text:
+      ar: فيها غرفة كبيرة وصالون وبلكونة.
+      heTranslit: פִיהַא ע'ֻרְפֶה כְּבִירֶה וְסַאלוֹן וּבַלְכּוֹנֶה.
+  - speaker: samira
+    text:
+      ar: البلكونة أكبر من المطبخ.
+      heTranslit: אִלְבַּלְכּוֹנֶה אַכְבַּר מִן אִלְמַטְבַּח'.
+  - speaker: samira
+    text:
+      ar: والشقة قريبة من البحر.
+      heTranslit: וְאִשַּׁאַּה אַרִיבֶה מִן אִלְבַּחְר.
+  - speaker: samira
+    text:
+      ar: كريم طويل وشاطر، وهو طيّب كتير.
+      heTranslit: כַּרִים טַוִיל וְשַאטֵר, וְהֻוֶּה טַיֵּבּ כְּתִיר.
+  - speaker: samira
+    text:
+      ar: بدّي هاي الشقة!
+      heTranslit: בִּדִּי הַאי אִשַּׁאַּה!
+  - speaker: samira
+    text:
+      ar: بكرا رح أجي، إن شاء الله.
+      heTranslit: בֻּכְּרַא רַח אַגִ'י, אִנְשַאלְלַה.
+- kind: read_select
+  prompt:
+    ar: لونها أخضر، وما فيها بلكونة.
+    heTranslit: לוֹנְהַא אַחְ'צַ'ר, וּמַא פִיהַא בַּלְכּוֹנֶה.
+  options:
+  - הצבע שלה לבן, ואין בה מרפסת
+  - הצבע שלה ירוק, ואין בה מרפסת
+  - הצבע שלה ירוק, ויש בה מרפסת
+  - הצבע שלה שחור, ואין בה מרפסת
+  answer: 1
+  explainHe: סמירה סיפרה שהדירה שראתה אתמול ירוקה, ושאין בה מרפסת.
+- kind: listen_select
+  prompt:
+    ar: البلكونة أكبر من المطبخ.
+    heTranslit: אִלְבַּלְכּוֹנֶה אַכְבַּר מִן אִלְמַטְבַּח'.
+  options:
+  - המרפסת קטנה
+  - המרפסת גדולה מהמטבח
+  - המטבח גדול מהמרפסת
+  - אין מרפסת
+  answer: 1
+- kind: tile_build_he
+  prompt:
+    ar: "كريم قال: في شقة أحلى."
+    heTranslit: "כַּרִים אַאל: פִי שַאַּה אַחְלַא."
+  answerHe: כרים אמר שיש דירה יפה יותר
+  distractorsHe:
+  - הלך
+  - אתמול
+  - סמירה
+  - ישנה
+- kind: tile_build_he
+  prompt:
+    ar: كريم طويل وشاطر، وهو طيّب كتير.
+    heTranslit: כַּרִים טַוִיל וְשַאטֵר, וְהֻוֶּה טַיֵּבּ כְּתִיר.
+  answerHe: כרים גבוה וחרוץ והוא טוב לב מאוד
+  distractorsHe:
+  - נמוך
+  - עצלן
+  - שקט
+- kind: speak_respond
+  questionAudio:
+    ar: كيف الشقة الجديدة؟
+    heTranslit: כִּיף אִשַּׁאַּה אִלְג'ַדִידֶה?
+  expected:
+  - ar: هي كبيرة، ولونها أبيض.
+    heTranslit: הִיֶּה כְּבִירֶה, וְלוֹנְהַא אַבְיַצ'.
+  - ar: فيها غرفة كبيرة وصالون وبلكونة.
+    heTranslit: פִיהַא ע'ֻרְפֶה כְּבִירֶה וְסַאלוֹן וּבַלְכּוֹנֶה.
+  - ar: هي قريبة من البحر.
+    heTranslit: הִיֶּה אַרִיבֶה מִן אִלְבַּחְר.
+  promptHe: "ענו במשפט אחד על הדירה החדשה של סמירה: איך היא נראית, מה יש בה או איפה היא."

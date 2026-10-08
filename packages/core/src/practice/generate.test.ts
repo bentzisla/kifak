@@ -256,11 +256,13 @@ describe('distractors', () => {
   });
 
   it('falls back to any learned word/chunk when too few share the kind, and stops below 2', () => {
-    // The only chunk/adv in the course: nothing else shares its kind and pos.
-    const lone = wordsAndChunks.find((i) => i.kind === 'chunk' && i.pos === 'adv' && !hasBlank(i))!;
-    const ids = pickDistractors({ itemId: lone.id, lexicon, learned: allIds, seed: 'f', lessonOrder: order });
+    // A controlled lexicon (independent of the course size): one chunk and plenty of words, so nothing else shares its kind.
+    const lone = wordsAndChunks.find((i) => i.kind === 'chunk' && !hasBlank(i))!;
+    const words = wordsAndChunks.filter((i) => i.kind === 'word' && !hasBlank(i) && !sameMeaning(lone, i) && !sharesArabic(lone, i)).slice(0, 30);
+    const small: Record<string, LexiconItem> = Object.fromEntries([lone, ...words].map((i) => [i.id, i]));
+    const ids = pickDistractors({ itemId: lone.id, lexicon: small, learned: new Set(Object.keys(small)), seed: 'f', lessonOrder: order });
     expect(ids).toHaveLength(3);
-    for (const id of ids) expect(sameClass(lone, lexicon[id]!)).toBe(false);
+    for (const id of ids) expect(sameClass(lone, small[id]!)).toBe(false);
 
     const others = wordsAndChunks.filter((i) => i.id !== 'w.ismi' && !hasBlank(i));
     const base = (n: number) => new Set(['w.ismi', ...others.slice(0, n).map((i) => i.id)]);

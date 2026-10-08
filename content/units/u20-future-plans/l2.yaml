@@ -1,0 +1,140 @@
+id: u20.l2
+type: grammar
+newItems:
+- c.rah_trooh
+- c.rah_yrooh
+- c.rah_nrooh
+- g.future_rah
+- w.seef
+- w.ba7r
+reviewItems:
+- c.brooh
+- c.ruht
+- c.raah
+- c.mish_rah
+- c.mish_raayeh
+- c.rah_aji
+exercises:
+- kind: intro_card
+  item: c.rah_trooh
+- kind: intro_card
+  item: c.rah_yrooh
+- kind: intro_card
+  item: c.rah_nrooh
+- kind: intro_card
+  item: g.future_rah
+- kind: intro_card
+  item: w.seef
+- kind: intro_card
+  item: w.ba7r
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: שטח חדש
+  bodyHe: |-
+    בעברית העתיד נמצא בתוך הפועל.
+    בערבית יש מילה נפרדת לעתיד, {ar:رح}.
+    {ar:بروح} עם ב הוא הרגל ולא עתיד.
+    {ar:رح يروح} פירושו "הוא ילך", ו-{ar:رح نروح} פירושו "אנחנו נלך".
+  examples:
+  - ar: رح يروح
+    heTranslit: רַח יְרוּח
+  - ar: رح نروح
+    heTranslit: רַח נְרוּח
+- kind: tile_build
+  promptHe: "מדברים עם גבר: תלך לעבודה מחר?"
+  answer:
+    ar: رح تروح على الشغل بكرا؟
+    heTranslit: רַח תְרוּח עַלַא אִשֻּׁע'וֹל בֻּכְּרַא?
+  distractors:
+  - رايح
+  - رحت
+  - مبارح
+- kind: tile_build
+  promptHe: אנחנו נלך יחד
+  answer:
+    ar: إحنا رح نروح سوا.
+    heTranslit: אִחְנַא רַח נְרוּח סַוַא.
+  alsoAccept:
+  - ar: رح نروح سوا.
+    heTranslit: רַח נְרוּח סַוַא.
+  distractors:
+  - رحت
+  - مبارح
+  - بكرا
+- kind: tile_build
+  promptHe: בקיץ נלך לים
+  answer:
+    ar: في الصيف رح نروح على البحر.
+    heTranslit: פִי אִצֵּיף רַח נְרוּח עַלַא אִלְבַּחְר.
+  distractors:
+  - رحت
+  - مبارح
+  - الشغل
+- kind: fill_gap
+  sentence:
+    ar: بكرا رح أروح
+    heTranslit: בֻּכְּרַא רַח אַרוּח
+  gapIndex: 1
+  options:
+  - رحت
+  - رح
+  - مش
+  answer: 1
+  meaningHe: מחר אני אלך
+  explainHe: כשמדברים על מחר, שמים {ar:رح} לפני צורת הבקשה.
+- kind: fill_gap
+  sentence:
+    ar: كريم رح يروح بكرا
+    heTranslit: כַּרִים רַח יְרוּח בֻּכְּרַא
+  gapIndex: 2
+  options:
+  - تروح
+  - يروح
+  - نروح
+  answer: 1
+  meaningHe: כרים ילך מחר
+  explainHe: כרים הוא "הוא", ולכן הפועל הוא {ar:يروح}.
+- kind: speak
+  promptHe: אמרו שאתם והחברים תלכו לים.
+  target:
+    ar: رح نروح على البحر
+    heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר
+- kind: type_translit
+  prompt:
+    ar: رح يروح
+    heTranslit: רַח יְרוּח
+  answers:
+  - רח ירוח
+- kind: what_would_you_say
+  situationHe: "מספרים על כרים: מחר הוא ילך."
+  options:
+  - ar: كريم راح
+    heTranslit: כַּרִים רַאח
+  - ar: كريم رح يروح
+    heTranslit: כַּרִים רַח יְרוּח
+  - ar: كريم رح نروح
+    heTranslit: כַּרִים רַח נְרוּח
+  answer: 1
+  explainHe: "{ar:راح} עם א ארוכה הוא עבר, ו-{ar:رح يروح} הוא עתיד."
+- kind: listen_select
+  prompt:
+    ar: رح تروح على الشغل بكرا؟
+    heTranslit: רַח תְרוּח עַלַא אִשֻּׁע'וֹל בֻּכְּרַא?
+  options:
+  - הלכת לעבודה אתמול?
+  - אתה הולך לעבודה עכשיו?
+  - תלך לעבודה מחר?
+  - אני אלך לעבודה מחר
+  answer: 2
+- kind: translate_select
+  promptHe: הוא ילך
+  options:
+  - ar: راح
+    heTranslit: רַאח
+  - ar: رح نروح
+    heTranslit: רַח נְרוּח
+  - ar: رح يروح
+    heTranslit: רַח יְרוּח
+  - ar: رح أروح
+    heTranslit: רַח אַרוּח
+  answer: 2

@@ -1,0 +1,144 @@
+id: u19.l4
+type: frame
+newItems:
+- c.lissa
+- f.lissa_ma_X
+- c.lissa_ma_ruht
+- c.lissa_ma_akalt
+- c.lissa_ma_ija
+- c.lissa_ma_nimt
+reviewItems:
+- c.nimt
+- c.akalt
+- c.ija
+- c.ma_ruht
+- c.ma_akalt
+- c.ma_ija
+- w.baas
+exercises:
+- kind: intro_card
+  item: c.lissa
+- kind: intro_card
+  item: f.lissa_ma_X
+- kind: intro_card
+  item: c.lissa_ma_ruht
+- kind: intro_card
+  item: c.lissa_ma_akalt
+- kind: intro_card
+  item: c.lissa_ma_ija
+- kind: intro_card
+  item: c.lissa_ma_nimt
+- kind: tip_card
+  titleHe: עוד לא זה لسّا
+  bodyHe: |-
+    {ar:لسّا} לבדה, כתשובה, פירושה "עוד לא".
+    במשפט בא אחריה {ar:ما}. בלי {ar:ما} המשמעות משתנה.
+    {ar:لسّا ما أكلت} פירושו "עוד לא אכלתי".
+    {ar:لسّا ما إجا} פירושו "הוא עוד לא בא".
+    {ar:لسّا ما نمت} פירושו "עוד לא ישנתי".
+  examples:
+  - ar: لسّا
+    heTranslit: לִסַּא
+  - &a1
+    ar: لسّا ما أكلت
+    heTranslit: לִסַּא מַא אַכַלְת
+  - ar: لسّا ما نمت
+    heTranslit: לִסַּא מַא נִמְת
+- kind: listen_select
+  prompt: c.lissa
+  options:
+  - עוד לא
+  - כבר
+  - אולי
+  - תמיד
+  answer: 0
+- kind: listen_select
+  prompt: c.lissa_ma_akalt
+  options:
+  - אכלתי
+  - עוד לא ישנתי
+  - עוד לא אכלתי
+  - לא אכלתי
+  answer: 2
+- kind: listen_type
+  audio: *a1
+  answers:
+  - لسّا ما أكلت
+  - لسا ما أكلت
+- kind: tile_build
+  promptHe: אני עוד לא אכלתי
+  answer:
+    ar: أنا لسّا ما أكلت.
+    heTranslit: אַנַא לִסַּא מַא אַכַלְת.
+  alsoAccept:
+  - ar: لسّا ما أكلت.
+    heTranslit: לִסַּא מַא אַכַלְת.
+  - ar: ما أكلت لسّا.
+    heTranslit: מַא אַכַלְת לִסַּא.
+  - ar: أنا ما أكلت لسّا.
+    heTranslit: אַנַא מַא אַכַלְת לִסַּא.
+  distractors:
+  - نمت
+  - رحت
+  - شفت
+- kind: tile_build
+  promptHe: האוטובוס עוד לא בא
+  answer:
+    ar: الباص لسّا ما إجا.
+    heTranslit: אִלְבַּאס לִסַּא מַא אִגַ'א.
+  alsoAccept:
+  - ar: الباص ما إجا لسّا.
+    heTranslit: אִלְבַּאס מַא אִגַ'א לִסַּא.
+  distractors:
+  - راح
+  - أكلت
+  - نمت
+- kind: tile_build
+  promptHe: אני עוד לא ישנתי
+  answer:
+    ar: أنا لسّا ما نمت.
+    heTranslit: אַנַא לִסַּא מַא נִמְת.
+  alsoAccept:
+  - ar: لسّا ما نمت.
+    heTranslit: לִסַּא מַא נִמְת.
+  - ar: ما نمت لسّا.
+    heTranslit: מַא נִמְת לִסַּא.
+  - ar: أنا ما نمت لسّا.
+    heTranslit: אַנַא מַא נִמְת לִסַּא.
+  distractors:
+  - أكلت
+  - رحت
+  - إجا
+- kind: speak
+  promptHe: אמרו בקול שעוד לא אכלתם.
+  target: *a1
+- kind: speak_respond
+  questionAudio:
+    ar: أكلت؟ / أكلتي؟
+    heTranslit: אַכַלְת? / אַכַלְתִי?
+    byGender:
+      m:
+        ar: أكلت؟
+        heTranslit: אַכַלְת?
+      f:
+        ar: أكلتي؟
+        heTranslit: אַכַלְתִי?
+  promptHe: שואלים אתכם אם אכלתם, ועוד לא אכלתם. ענו.
+  expected:
+  - ar: لسّا ما أكلت.
+    heTranslit: לִסַּא מַא אַכַלְת.
+  - ar: لسّا.
+    heTranslit: לִסַּא.
+- kind: what_would_you_say
+  situationHe: שואלים אתכם "ישנת?" ועוד לא ישנתם. ענו במילה אחת.
+  options:
+  - ar: نمت
+    heTranslit: נִמְת
+  - ar: لسّا
+    heTranslit: לִסַּא
+  - ar: مش
+    heTranslit: מִש
+  - ar: أكلت
+    heTranslit: אַכַלְת
+  answer: 1
+  explainHe: כשעונים במילה אחת, {ar:لسّا} פירושה "עוד לא".

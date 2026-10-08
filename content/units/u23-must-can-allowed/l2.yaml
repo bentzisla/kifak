@@ -1,0 +1,143 @@
+id: u23.l2
+type: frame
+newItems:
+- f.baqdar_X
+- c.baqdar
+- c.btiqdar
+- c.ma_baqdar
+- c.baqdar_aji
+- c.baqdar_ahki
+- c.biqdar
+reviewItems:
+- c.rah_aji
+- f.bahki_X
+- w.arabi
+- w.ibri
+- w.mashghool
+- w.bukra
+- c.laazem_arooh
+exercises:
+- kind: intro_card
+  item: f.baqdar_X
+- kind: intro_card
+  item: c.baqdar
+- kind: intro_card
+  item: c.btiqdar
+- kind: intro_card
+  item: c.ma_baqdar
+- kind: intro_card
+  item: c.baqdar_aji
+- kind: intro_card
+  item: c.baqdar_ahki
+- kind: intro_card
+  item: c.biqdar
+- kind: tip_card
+  titleHe: אני יכול
+  bodyHe: |-
+    כדי לומר "אני יכול" אומרים {ar:بقدر}.
+    {ar:بقدر أجي} פירושו שאני יכול לבוא.
+    {ar:ما بقدر أجي} פירושו שאני לא יכול לבוא.
+    הפועל השני בא בלי {ar:ب}.
+  examples:
+  - ar: بقدر أجي
+    heTranslit: בַּאְדַר אַגִ'י
+  - ar: ما بقدر أجي
+    heTranslit: מַא בַּאְדַר אַגִ'י
+- kind: tip_card
+  titleHe: הפועל بقدر משתנה
+  bodyHe: |-
+    {ar:بقدر} פירושו "אני יכול".
+    {ar:بتقدر} פירושו "אתה יכול" או "היא יכולה".
+    {ar:بيقدر} פירושו "הוא יכול".
+  examples:
+  - ar: بتقدر تيجي؟
+    heTranslit: בְּתִאְדַר תִּיגִ'י?
+  - ar: بيقدر يروح
+    heTranslit: בִּיאְדַר יְרוּח
+- kind: listen_select
+  prompt: c.ma_baqdar
+  options:
+  - אני {יכול|יכולה} לבוא
+  - אני לא {יכול|יכולה}
+  - אני לא {צריך|צריכה}
+  - אתה יכול
+  answer: 1
+- kind: tile_build
+  promptHe: אני לא {יכול|יכולה} לבוא היום
+  answer: &a3
+    ar: ما بقدر أجي اليوم.
+    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم ما بقدر أجي.
+    heTranslit: אִלְיוֹם מַא בַּאְדַר אַגִ'י.
+  distractors:
+  - لازم
+  - مشغول
+  - تعبان
+- kind: tile_build
+  promptHe: "מדברים עם גבר: אתה יכול לבוא ביום ראשון?"
+  answer: &a1
+    ar: بتقدر تيجي الحد؟
+    heTranslit: בְּתִאְדַר תִּיגִ'י אִלְחַדּ?
+  distractors:
+  - لازم
+  - أجي
+  - مشغول
+- kind: fill_gap
+  sentence:
+    ar: ما بقدر أجي اليوم، أنا مشغول.
+    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּל.
+    byGender:
+      m:
+        ar: ما بقدر أجي اليوم، أنا مشغول.
+        heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּל.
+      f:
+        ar: ما بقدر أجي اليوم، أنا مشغولة.
+        heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּלֶה.
+  gapIndex: 1
+  options:
+  - بقدر
+  - بتقدر
+  - بيقدر
+  answer: 0
+  meaningHe: אני לא {יכול|יכולה} לבוא היום, אני {עסוק|עסוקה}.
+  explainHe: כשמדברים על עצמנו אומרים {ar:بقدر}.
+- kind: type_ar
+  promptHe: אני {יכול|יכולה} לדבר קצת ערבית
+  answers:
+  - بقدر أحكي عربي شوي
+  - بقدر أحكي شوي عربي
+- kind: speak
+  target: &a2
+    ar: بقدر أجي بكرا.
+    heTranslit: בַּאְדַר אַגִ'י בֻּכְּרַא.
+  promptHe: אמרו בקול שאתם {יכולים|יכולות} לבוא מחר.
+- kind: speak_respond
+  questionAudio:
+    ar: بتقدر تيجي الحد؟ / بتقدري تيجي الحد؟
+    heTranslit: בְּתִאְדַר תִּיגִ'י אִלְחַדּ? / בְּתִאְדְרִי תִּיגִ'י אִלְחַדּ?
+    byGender:
+      m: *a1
+      f:
+        ar: بتقدري تيجي الحد؟
+        heTranslit: בְּתִאְדְרִי תִּיגִ'י אִלְחַדּ?
+  expected:
+  - ar: ما بقدر.
+    heTranslit: מַא בַּאְדַר.
+  - ar: لا، ما بقدر.
+    heTranslit: לַא, מַא בַּאְדַר.
+  - ar: ما بقدر أجي.
+    heTranslit: מַא בַּאְדַר אַגִ'י.
+  promptHe: שואלים אם {אתה יכול|את יכולה} לבוא ביום ראשון. ענו בקול שאתם לא {יכולים|יכולות}.
+- kind: listen_type
+  audio: c.baqdar_ahki
+  answers:
+  - بقدر أحكي
+- kind: what_would_you_say
+  situationHe: רוצים לומר שאתם {יכולים|יכולות} לבוא מחר.
+  options:
+  - *a2
+  - *a3
+  - ar: بقدر أحكي عربي شوي.
+    heTranslit: בַּאְדַר אַחְכִּי עַרַבִּי שְוַיּ.
+  answer: 0

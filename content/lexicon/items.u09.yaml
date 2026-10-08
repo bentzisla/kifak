@@ -33,7 +33,7 @@ items:
   reviewStatus: draft
 - id: w.jawaan
   kind: word
-  importance: 3
+  importance: 4
   text:
     ar: جوعان / جوعانة
     heTranslit: ג'וּעַאן / ג'וּעַאנֶה
@@ -78,7 +78,7 @@ items:
   reviewStatus: draft
 - id: w.khubz
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: خبز
     heTranslit: ח'ֻבְּז
@@ -200,7 +200,7 @@ items:
   reviewStatus: draft
 - id: w.hummus
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: حمّص
     heTranslit: חֻמֻּצ
@@ -245,7 +245,7 @@ items:
   reviewStatus: draft
 - id: w.zaaki
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: زاكي / زاكية
     heTranslit: זַאכִּי / זַאכְיֶה
@@ -270,7 +270,7 @@ items:
   reviewStatus: draft
 - id: w.helw
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: حلو / حلوة
     heTranslit: חִלוּ / חִלְוֶה
@@ -283,6 +283,7 @@ items:
         heTranslit: חִלְוֶה
   he:
   - מתוק / מתוקה
+  - יפה / יפה
   pos: adj
   audio: []
   introducedIn: u09.l3
@@ -557,7 +558,7 @@ items:
   reviewStatus: draft
 - id: w.ghada
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: غدا
     heTranslit: ע'ַדַא

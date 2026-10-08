@@ -98,20 +98,28 @@ sections:
   units:
   - id: u17
     titleHe: מה עשית אתמול?
+    dir: u17-yesterday
   - id: u18
     titleHe: עבר — פעלים חלשים
+    dir: u18-weak-past
   - id: u19
     titleHe: שלילה בכל הזמנים
+    dir: u19-negation
   - id: u20
     titleHe: מה תעשה מחר?
+    dir: u20-future-plans
   - id: u21
     titleHe: לתאר אנשים ומקומות
+    dir: u21-describing-people-places
   - id: u22
     titleHe: הייתי / היה לי
+    dir: u22-was-had
   - id: u23
     titleHe: צריך, יכול, מותר
+    dir: u23-must-can-allowed
   - id: u24
     titleHe: סיפור קצר על עצמי
+    dir: u24-short-story-about-me
   checkpoint:
     id: cp3
     titleHe: 'Checkpoint 3: לספר על סוף השבוע ותוכניות לשבוע הבא (90 שניות)'

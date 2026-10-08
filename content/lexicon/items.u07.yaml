@@ -50,7 +50,7 @@ items:
     reviewStatus: draft
   - id: w.axuuy
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: أخوي
       heTranslit: אַח'וּי
@@ -68,7 +68,7 @@ items:
     reviewStatus: draft
   - id: w.ukhti
     kind: word
-    importance: 3
+    importance: 2
     text:
       ar: أختي
       heTranslit: אֻח'ְתִי
@@ -82,7 +82,7 @@ items:
     reviewStatus: draft
   - id: w.abuuy
     kind: word
-    importance: 4
+    importance: 3
     text:
       ar: أبوي
       heTranslit: אַבוּי
@@ -104,7 +104,7 @@ items:
     reviewStatus: draft
   - id: w.immi
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: إمّي
       heTranslit: אִמִּי
@@ -182,7 +182,7 @@ items:
     reviewStatus: draft
   - id: w.bint
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: بنت
       heTranslit: בִּנְת
@@ -197,7 +197,7 @@ items:
     reviewStatus: draft
   - id: w.eele
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: عيلة
       heTranslit: עֵילֶה
@@ -269,7 +269,7 @@ items:
     reviewStatus: draft
   - id: w.jiddi
     kind: word
-    importance: 4
+    importance: 3
     text:
       ar: جدّي
       heTranslit: ג'ִדִּי
@@ -356,7 +356,7 @@ items:
     reviewStatus: draft
   - id: w.axuuh
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: أخوه
       heTranslit: אַח'וּה
@@ -370,7 +370,7 @@ items:
     reviewStatus: draft
   - id: w.axuuha
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: أخوها
       heTranslit: אַח'וּהַא
@@ -384,7 +384,7 @@ items:
     reviewStatus: draft
   - id: w.mitjawwiz
     kind: word
-    importance: 4
+    importance: 5
     text:
       ar: متجوّز / متجوّزة
       heTranslit: מִתְג'ַוֵּז / מִתְג'ַוְּזֶה
@@ -406,7 +406,7 @@ items:
     reviewStatus: draft
   - id: w.kbeer
     kind: word
-    importance: 3
+    importance: 2
     text:
       ar: كبير / كبيرة
       heTranslit: כְּבִיר / כְּבִירֶה
@@ -429,7 +429,7 @@ items:
     reviewStatus: draft
   - id: w.zghir
     kind: word
-    importance: 4
+    importance: 2
     text:
       ar: زغير / زغيرة
       heTranslit: זְע'ִיר / זְע'ִירֶה

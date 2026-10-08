@@ -1,0 +1,143 @@
+id: u24.l3
+type: frame
+newItems:
+- w.lamma
+- f.lamma_X
+- c.lamma_jiit
+- c.lamma_ruht
+- c.lamma_shuft
+- w.bil3aks
+reviewItems:
+- c.jiit
+- c.ruht
+- c.shuft
+- w.axuuy
+- w.mabsoot
+- c.kaan_fi
+- w.bas
+- c.nimt
+- w.leesh
+exercises:
+- kind: intro_card
+  item: w.lamma
+- kind: intro_card
+  item: f.lamma_X
+- kind: intro_card
+  item: c.lamma_jiit
+- kind: intro_card
+  item: c.lamma_ruht
+- kind: intro_card
+  item: c.lamma_shuft
+- kind: intro_card
+  item: w.bil3aks
+- kind: tip_card
+  titleHe: כש- ולא "למה"
+  bodyHe: |-
+    {ar:لمّا} פירושה "כש", והיא באה לפני משפט בעבר.
+    {ar:لمّا جيت، نمت} פירושו "כשבאתי, ישנתי".
+    "למה" בערבית היא {ar:ليش}.
+  examples:
+  - ar: لمّا جيت، نمت.
+    heTranslit: לַמַּא גִ'ית, נִמְת.
+- kind: listen_select
+  prompt: w.bil3aks
+  options:
+  - אבל
+  - כש-
+  - למה
+  - להפך
+  answer: 3
+- kind: tile_build
+  promptHe: כשהגעתי הביתה, ישנתי
+  answer:
+    ar: لمّا جيت على البيت، نمت.
+    heTranslit: לַמַּא גִ'ית עַלַא אִלְבֵּית, נִמְת.
+  alsoAccept:
+  - ar: نمت لمّا جيت على البيت.
+    heTranslit: נִמְת לַמַּא גִ'ית עַלַא אִלְבֵּית.
+  distractors:
+  - بعد
+  - رح
+  - مبارح
+- kind: tile_build
+  promptHe: כשראיתי את אחי, הלכנו לים
+  answer:
+    ar: لمّا شفت أخوي رحنا على البحر.
+    heTranslit: לַמַּא שֻפְת אַח'וּי רֻחְנַא עַלַא אִלְבַּחְר.
+  alsoAccept:
+  - ar: رحنا على البحر لمّا شفت أخوي.
+    heTranslit: רֻחְנַא עַלַא אִלְבַּחְר לַמַּא שֻפְת אַח'וּי.
+  distractors:
+  - قبل
+  - رح
+  - بكرا
+- kind: fill_gap
+  sentence:
+    ar: لمّا جيت على البيت، نمت.
+    heTranslit: לַמַּא גִ'ית עַלַא אִלְבֵּית, נִמְת.
+  gapIndex: 0
+  options:
+  - عشان
+  - بالعكس
+  - لمّا
+  answer: 2
+  meaningHe: כשהגעתי הביתה, ישנתי.
+  explainHe: כשמספרים מה קרה כשהגעתי, אומרים {ar:لمّا} ואחריה פועל בעבר.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لمّا جيت
+      heTranslit: לַמַּא גִ'ית
+    he: כשבאתי
+  - ar:
+      ar: لمّا رحت
+      heTranslit: לַמַּא רֻחְת
+    he: כשהלכתי
+  - ar:
+      ar: لمّا شفت
+      heTranslit: לַמַּא שֻפְת
+    he: כשראיתי
+  - ar:
+      ar: بالعكس
+      heTranslit: בִּלְעַכְּס
+    he: להפך
+  - ar:
+      ar: بس
+      heTranslit: בַּס
+    he: אבל
+- kind: type_ar
+  promptHe: כשבאתי, ישנתי
+  answers:
+  - لمّا جيت، نمت
+- kind: speak
+  target:
+    ar: لمّا رحت على البحر، سبحت.
+    heTranslit: לַמַּא רֻחְת עַלַא אִלְבַּחְר, סַבַּחְת.
+  promptHe: אמרו בקול שכשהלכתם לים, שחיתם.
+- kind: speak_respond
+  questionAudio:
+    ar: شو عملت لمّا جيت على البيت؟ / شو عملتي لمّا جيتي على البيت؟
+    heTranslit: שוּ עְמִלְת לַמַּא גִ'ית עַלַא אִלְבֵּית? / שוּ עְמִלְתִי לַמַּא גִ'יתִי עַלַא אִלְבֵּית?
+    byGender:
+      m:
+        ar: شو عملت لمّا جيت على البيت؟
+        heTranslit: שוּ עְמִלְת לַמַּא גִ'ית עַלַא אִלְבֵּית?
+      f:
+        ar: شو عملتي لمّا جيتي على البيت؟
+        heTranslit: שוּ עְמִלְתִי לַמַּא גִ'יתִי עַלַא אִלְבֵּית?
+  expected:
+  - ar: نمت.
+    heTranslit: נִמְת.
+  - ar: أكلت.
+    heTranslit: אַכַלְת.
+  - ar: لمّا جيت نمت.
+    heTranslit: לַמַּא גִ'ית נִמְת.
+  - ar: أنا نمت.
+    heTranslit: אַנַא נִמְת.
+  - ar: أكلت وبعدين نمت.
+    heTranslit: אַכַלְת וּבַּעְדֵין נִמְת.
+  promptHe: שואלים אתכם מה עשיתם כשהגעתם הביתה. ענו בקול שישנתם.
+- kind: listen_type
+  audio: c.lamma_jiit
+  answers:
+  - لمّا جيت

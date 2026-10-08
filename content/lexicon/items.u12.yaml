@@ -1,7 +1,7 @@
 items:
 - id: w.shughol
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: شغل
     heTranslit: שֻׁע'וֹל
@@ -20,7 +20,7 @@ items:
   reviewStatus: draft
 - id: c.shu_shughlak
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: شو بتشتغل؟ / شو بتشتغلي؟
     heTranslit: שוּ בְּתִשְׁתְעֵ'ל? / שוּ בְּתִשְׁתַעְ'לִי?
@@ -105,7 +105,7 @@ items:
   reviewStatus: draft
 - id: w.shirke
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: شركة
     heTranslit: שִׁרְכֶּה
@@ -148,7 +148,7 @@ items:
   reviewStatus: draft
 - id: c.kull_yom
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: كلّ يوم
     heTranslit: כֻּלּ יוֹם
@@ -162,7 +162,7 @@ items:
   reviewStatus: draft
 - id: f.bahki_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: بحكي ___
     heTranslit: בַּחְכִּי ___
@@ -201,7 +201,7 @@ items:
   reviewStatus: draft
 - id: w.arabi
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: عربيّ
     heTranslit: עַרַבִּי
@@ -216,7 +216,7 @@ items:
   reviewStatus: draft
 - id: w.ibri
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: عبريّ
     heTranslit: עִבְּרִי
@@ -230,7 +230,7 @@ items:
   reviewStatus: draft
 - id: w.inglizi
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: إنجليزيّ
     heTranslit: אִנְגְּלִיזִי
@@ -269,7 +269,7 @@ items:
   reviewStatus: draft
 - id: c.ma_ba3ref
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: ما بعرف
     heTranslit: מַא בַּעְרֵף
@@ -286,7 +286,7 @@ items:
   reviewStatus: draft
 - id: c.bil3ab
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بلعب
     heTranslit: בִּלְעַב
@@ -356,7 +356,7 @@ items:
   reviewStatus: draft
 - id: w.riyaada
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: رياضة
     heTranslit: רִיַאצַ'ה
@@ -374,7 +374,7 @@ items:
   reviewStatus: draft
 - id: w.aghani
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: أغاني
     heTranslit: אַע'ַאנִי
@@ -408,7 +408,7 @@ items:
   reviewStatus: draft
 - id: w.huwwe
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: هو
     heTranslit: הֻוֶּה
@@ -426,7 +426,7 @@ items:
   reviewStatus: draft
 - id: w.hiyye
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: هي
     heTranslit: הִיֶּה
@@ -444,7 +444,7 @@ items:
   reviewStatus: draft
 - id: w.ihna
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: إحنا
     heTranslit: אִחְנַא
@@ -461,7 +461,7 @@ items:
   reviewStatus: draft
 - id: c.byishtghil
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بيشتغل
     heTranslit: בִּישְׁתְעֵ'ל
@@ -475,7 +475,7 @@ items:
   reviewStatus: draft
 - id: c.mnishtghil
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: منشتغل
     heTranslit: מְנִשְׁתְעֵ'ל
@@ -527,7 +527,7 @@ items:
   reviewStatus: draft
 - id: w.barnamaj
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: برنامج
     heTranslit: בַּרְנַאמַג'
@@ -559,7 +559,7 @@ items:
   reviewStatus: draft
 - id: c.sawa
   kind: chunk
-  importance: 3
+  importance: 1
   text:
     ar: سوا
     heTranslit: סַוַא
@@ -573,7 +573,7 @@ items:
   reviewStatus: draft
 - id: w.imeel
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: إيميل
     heTranslit: אִימֵיל

@@ -1,0 +1,111 @@
+id: u21.l3
+type: frame
+newItems:
+- w.lawn
+- f.lawno_X
+- w.ahmar
+- w.azraq
+- w.akhdar
+- w.aswad
+reviewItems:
+- w.bab
+- w.shubbak
+- w.ghurfe
+- w.sa3a
+- w.mbareh
+- w.sayyaara
+- w.bayt
+exercises:
+- kind: intro_card
+  item: w.lawn
+- kind: intro_card
+  item: f.lawno_X
+- kind: intro_card
+  item: w.ahmar
+- kind: intro_card
+  item: w.azraq
+- kind: intro_card
+  item: w.akhdar
+- kind: intro_card
+  item: w.aswad
+- kind: tip_card
+  titleHe: הצבע בזכר ובנקבה
+  bodyHe: |-
+    המילה {ar:لون} היא זכר, ולכן אחריה בא הצבע בצורת הזכר: {ar:لونو أحمر}.
+    כשאומרים שדבר הוא בצבע מסוים, הצבע מתאים לו: {ar:السيارة حمرا}, כי מכונית היא נקבה.
+  examples:
+  - ar: لونو أحمر
+    heTranslit: לוֹנוֹ אַחְמַר
+  - ar: السيارة حمرا
+    heTranslit: אִסַּיַּארַה חַמְרַא
+- kind: tile_build
+  promptHe: הצבע שלו אדום
+  answer:
+    ar: لونو أحمر.
+    heTranslit: לוֹנוֹ אַחְמַר.
+  distractors:
+  - لونها
+  - أزرق
+- kind: tile_build
+  promptHe: הבית כחול, והדלת שחורה
+  answer:
+    ar: البيت أزرق، والباب أسود.
+    heTranslit: אִלְבֵּית אַזְרַא, וְאִלְבַּאב אַסְוַד.
+  distractors:
+  - أخضر
+  - لونو
+- kind: fill_gap
+  sentence:
+    ar: الباب مش أسود، لونو أخضر
+    heTranslit: אִלְבַּאב מִש אַסְוַד, לוֹנוֹ אַחְ'צַ'ר
+  gapIndex: 4
+  options:
+  - أخضر
+  - خضرا
+  - أسود
+  answer: 0
+  meaningHe: הדלת לא שחורה, הצבע שלה ירוק
+  explainHe: "המילה {ar:لون} היא זכר, ולכן הצבע שאחריה נשאר בזכר: {ar:أخضر}."
+- kind: speak
+  promptHe: אמרו שהמכונית אדומה.
+  target:
+    ar: السيارة حمرا.
+    heTranslit: אִסַּיַּארַה חַמְרַא.
+- kind: tile_build
+  promptHe: המכונית של כרים שחורה
+  answer:
+    ar: سيارة كريم سودا.
+    heTranslit: סַיַּארִת כַּרִים סוּדַא.
+  distractors:
+  - حمرا
+  - البيت
+- kind: speak_respond
+  questionAudio:
+    ar: شو لونها؟
+    heTranslit: שוּ לוֹנְהַא?
+  expected:
+  - ar: لونها أزرق.
+    heTranslit: לוֹנְהַא אַזְרַא.
+  promptHe: שואלים מה הצבע שלה (של המכונית). ענו שהצבע שלה כחול.
+- kind: listen_select
+  prompt:
+    ar: البيت أزرق، والباب أسود.
+    heTranslit: אִלְבֵּית אַזְרַא, וְאִלְבַּאב אַסְוַד.
+  options:
+  - הבית שחור והדלת כחולה
+  - הבית ירוק והדלת שחורה
+  - הבית כחול והדלת שחורה
+  - הבית כחול והדלת אדומה
+  answer: 2
+- kind: translate_select
+  promptHe: מה הצבע שלו? הצבע שלו אדום.
+  options:
+  - ar: شو لونها؟ لونها أزرق.
+    heTranslit: שוּ לוֹנְהַא? לוֹנְהַא אַזְרַא.
+  - ar: شو لونو؟ لونو أحمر.
+    heTranslit: שוּ לוֹנוֹ? לוֹנוֹ אַחְמַר.
+  - ar: السيارة حمرا.
+    heTranslit: אִסַּיַּארַה חַמְרַא.
+  - ar: الباب مش أسود، لونو أخضر.
+    heTranslit: אִלְבַּאב מִש אַסְוַד, לוֹנוֹ אַחְ'צַ'ר.
+  answer: 1
