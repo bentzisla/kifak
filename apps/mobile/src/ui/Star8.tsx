@@ -7,7 +7,7 @@ interface Star8Props {
   /** Optional glyph or content drawn in the middle (e.g. a number). */
   children?: React.ReactNode;
   /** Theme colour token that replaces the default primary tint (fill and outline), e.g. 'xp' for confetti. */
-  tint?: 'xp' | 'streak' | 'success';
+  tint?: 'xp' | 'streak' | 'success' | 'primary' | 'secondary';
 }
 
 /** Decorative 8-point star: two squares, one rotated 45deg. Tokens only, no images. */
