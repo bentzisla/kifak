@@ -65,7 +65,7 @@ export function friendsRoutes(deps: AppDeps) {
 
     const [friends, requests, followers] = await d.batch([
       d
-        .select(friendColumns)
+        .select(friendColumns(me))
         .from(follows)
         .innerJoin(users, eq(users.id, follows.followeeId))
         .leftJoin(userStats, eq(userStats.userId, users.id))

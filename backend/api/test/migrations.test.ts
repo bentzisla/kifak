@@ -16,9 +16,9 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget migrations", () => {
-  it("creates the nine tables", async () => {
-    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "reports", "user_stats", "users"]);
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges migrations", () => {
+  it("creates the ten tables", async () => {
+    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "reports", "user_stats", "users"]);
   });
 
   it("creates the columns the Drizzle schema expects", async () => {
@@ -34,11 +34,12 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     expect(await columns("user_stats")).toEqual([
       "user_id", "total_xp", "week_xp", "week_start", "streak_current", "streak_longest",
       "last_active_day", "current_step_id", "learned_items", "strengthened_week", "updated_at", "event_count", "event_bytes",
-      "week_days_mask", "completed_lessons", "ins_day", "ins_count", "ins_prefs", "baseline_count", "ins_bytes", "activity_mask",
+      "week_days_mask", "completed_lessons", "ins_day", "ins_count", "ins_prefs", "baseline_count", "ins_bytes", "activity_mask", "recent_days",
     ]);
     expect(await columns("follows")).toEqual(["follower_id", "followee_id", "status", "created_at"]);
     expect(await columns("blocks")).toEqual(["blocker_id", "blocked_id", "created_at"]);
     expect(await columns("invite_codes")).toEqual(["code", "user_id", "created_at"]);
+    expect(await columns("nudges")).toEqual(["id", "from_id", "to_id", "template", "text", "sender_day", "created_at", "seen_at"]);
     expect(await columns("reports")).toEqual(["id", "reporter_id", "target_id", "reason", "note", "created_at"]);
   });
 
@@ -46,7 +47,7 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'idx_%' ORDER BY name").all<{ name: string }>();
     expect(results.map((r) => r.name)).toEqual([
       "idx_auth_sessions_prev_refresh", "idx_auth_sessions_user_id", "idx_blocks_blocked", "idx_events_user_day_xp", "idx_events_user_seq",
-      "idx_follows_followee", "idx_reports_reporter", "idx_reports_target", "idx_users_handle_lower",
+      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_reports_reporter", "idx_reports_target", "idx_users_handle_lower",
     ]);
   });
 

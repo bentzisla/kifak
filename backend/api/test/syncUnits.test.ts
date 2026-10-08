@@ -276,10 +276,10 @@ describe("week and streak derivation", () => {
   it("derives streak, week and last day from the session days, newest first", () => {
     const days = ["2026-10-14", "2026-10-12", "2026-10-11", "2026-10-10"];
     const xp = [
-      { day: "2026-10-14", xp: 5 },
-      { day: "2026-10-12", xp: 40 },
-      { day: "2026-10-11", xp: 30 },
-      { day: "2026-10-10", xp: 20 }, // before the week: read by the query, ignored here
+      { day: "2026-10-14", xp: 5, n: 2 },
+      { day: "2026-10-12", xp: 40, n: 1 },
+      { day: "2026-10-11", xp: 30, n: 4 },
+      { day: "2026-10-10", xp: 20, n: 1 }, // before the week: read by the query, ignored by the week's numbers (but in recentDays)
     ];
     expect(deriveStats(days, xp, 0, new Date(T0))).toEqual({
       lastActiveDay: "2026-10-14",
@@ -289,15 +289,36 @@ describe("week and streak derivation", () => {
       streakLongest: 3,
       weekDaysMask: 0b0001011, // Sun 11, Mon 12 and Wed 14 (bits 0, 1, 3); Sat 10 is the week before
       activityMask: 0b11101, // counted back from the 14th: the 14th (bit 0), the 12th (2), the 11th (3) and the 10th (4)
+      recentDays: [
+        { d: "2026-10-10", xp: 20, n: 1 },
+        { d: "2026-10-11", xp: 30, n: 4 },
+        { d: "2026-10-12", xp: 40, n: 1 },
+        { d: "2026-10-14", xp: 5, n: 2 },
+      ],
     });
   });
 
   it("never lowers the stored record, even when only the newest days were read", () => {
-    expect(deriveStats(["2026-10-14"], [{ day: "2026-10-14", xp: 1 }], 120, new Date(T0))).toMatchObject({ streakCurrent: 1, streakLongest: 120 });
+    expect(deriveStats(["2026-10-14"], [{ day: "2026-10-14", xp: 1, n: 1 }], 120, new Date(T0))).toMatchObject({ streakCurrent: 1, streakLongest: 120 });
   });
 
   it("has no last day and an empty week for a learner without sessions", () => {
-    expect(deriveStats([], [], 0, new Date(T0))).toEqual({ lastActiveDay: null, weekStart: "2026-10-11", weekXp: 0, streakCurrent: 0, streakLongest: 0, weekDaysMask: 0, activityMask: 0 });
+    expect(deriveStats([], [], 0, new Date(T0))).toEqual({ lastActiveDay: null, weekStart: "2026-10-11", weekXp: 0, streakCurrent: 0, streakLongest: 0, weekDaysMask: 0, activityMask: 0, recentDays: [] });
+  });
+
+  it("keeps only the 7 days that end on the last active day in recentDays, oldest first, whatever the input order", () => {
+    const rows = [
+      { day: "2026-10-14", xp: 5, n: 1 },
+      { day: "2026-10-08", xp: 9, n: 2 }, // 6 days back: in
+      { day: "2026-10-07", xp: 1, n: 1 }, // 7 days back: out
+      { day: "2026-10-10", xp: 3, n: 3 },
+    ];
+    expect(deriveStats(["2026-10-14", "2026-10-10", "2026-10-08", "2026-10-07"], rows, 0, new Date(T0)).recentDays).toEqual([
+      { d: "2026-10-08", xp: 9, n: 2 },
+      { d: "2026-10-10", xp: 3, n: 3 },
+      { d: "2026-10-14", xp: 5, n: 1 },
+    ]);
+    expect(deriveStats([], [], 0, new Date(T0)).recentDays).toEqual([]);
   });
 
   it("keeps the 30 days that end on the last active day as a mask, and turns it back into days, oldest first", () => {
@@ -318,7 +339,7 @@ describe("week and streak derivation", () => {
 
   it("handles a streak across a month and a year boundary", () => {
     const days = ["2027-01-02", "2027-01-01", "2026-12-31", "2026-12-30"];
-    expect(deriveStats(days, days.map((day) => ({ day, xp: 1 })), 0, new Date(T0))).toMatchObject({
+    expect(deriveStats(days, days.map((day) => ({ day, xp: 1, n: 1 })), 0, new Date(T0))).toMatchObject({
       streakCurrent: 4,
       weekStart: "2026-12-27",
       weekXp: 4,
@@ -356,9 +377,10 @@ describe("readActivity (the stats query)", () => {
     ]);
     const a = await readActivity(db(env), userId, 400);
     expect(a.activeDays).toEqual(["2026-10-14", "2026-10-12", "2026-10-08", "2026-10-07", "2026-09-01"]);
-    expect(Object.fromEntries(a.recentXp.map((r) => [r.day, r.xp]))).toEqual({ "2026-10-14": 11, "2026-10-12": 40, "2026-10-08": 9 });
+    expect(Object.fromEntries(a.recentDays.map((r) => [r.day, r.xp]))).toEqual({ "2026-10-14": 11, "2026-10-12": 40, "2026-10-08": 9 });
+    expect(Object.fromEntries(a.recentDays.map((r) => [r.day, r.n]))).toEqual({ "2026-10-14": 2, "2026-10-12": 1, "2026-10-08": 1 });
     expect(await readActivity(db(env), userId, 2)).toMatchObject({ activeDays: ["2026-10-14", "2026-10-12"] });
-    expect(await readActivity(db(env), await mkUser(), 400)).toEqual({ activeDays: [], recentXp: [] });
+    expect(await readActivity(db(env), await mkUser(), 400)).toEqual({ activeDays: [], recentDays: [] });
   });
 
   it("agrees with a plain DISTINCT query on random data", async () => {
