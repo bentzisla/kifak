@@ -1,10 +1,14 @@
-import { continueAction, continueLabel, type ContinueAction } from '@app/core';
+import { continueAction, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 
-import { course, getLesson, getUnit, sectionRefreshItems, useAppStore } from '@/data';
+import { course, getLesson, sectionRefreshItems, useAppStore } from '@/data';
 import { e2ePlain } from '@/features/lesson/e2e';
-import { AppText, Button, useTheme } from '@/ui';
+import { rowFromRight } from '@/features/lesson/components/layout';
+import { AppText, Button, Card, useTheme } from '@/ui';
+
+import { HERO_CAPTION, heroSubtitle, heroTitle, type HeroStep } from './continueHero';
+import { GoalRing } from './GoalRing';
 
 function unitIdOf(action: ContinueAction): string | undefined {
   if (action.kind === 'lesson') return action.lessonId.split('.')[0];
@@ -49,47 +53,52 @@ export function useReviewFirst(): { kind: 'refresh'; count: number } | null {
   return count > 0 ? { kind: 'refresh', count } : null;
 }
 
-/** Primary Learn CTA: one Continue control plus a caption that names the next path step. */
+/**
+ * Primary Learn CTA, a hero card: the next step (caption, title, unit and minutes), the daily-goal ring at the end, and
+ * one full-width Continue button underneath. `testID="continue-path"` stays on the button the e2e presses.
+ */
 export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const { theme } = useTheme();
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
+  const todayXp = useAppStore((s) => s.todayXp);
+  const goalXp = useAppStore((s) => s.goalXp);
   const action = useContinueAction();
   const unitId = unitIdOf(action);
-  const unit = unitId ? getUnit(unitId) : undefined;
   const lesson = action.kind === 'lesson' ? getLesson(action.lessonId) : undefined;
   const first = useReviewFirst();
-  const label =
-    first
-      ? {
-          caption: 'רענון סוף הסקשן',
-          detail: `${first.count} מילים שלא תרגלתם מזמן`,
-          accessibilityLabel: 'המשך, רענון סוף הסקשן',
-        }
-      : continueLabel(action, {
-          lessonType: lesson?.type,
-          unitTitleHe: unit?.titleHe,
-          unitNumber: unitId ? unitNumberOf(unitId, includeSection0) : undefined,
-        });
 
-  if (!label) return null;
+  // The path is finished and nothing is due: LearnScreen shows the "כל הכבוד" notice instead.
+  if (action.kind === 'finished' && !first) return null;
+
+  const step: HeroStep = first ? 'refresh' : action.kind;
+  const unitNumber = !first && unitId ? unitNumberOf(unitId, includeSection0) : undefined;
+  const title = heroTitle(action, { refresh: first !== null, lessonType: lesson?.type });
+  const subtitle = heroSubtitle(step, { unitNumber, refreshCount: first?.count });
 
   return (
-    <View style={{ gap: theme.space.s2 }} testID="continue-block">
+    <Card variant="raised" style={{ gap: theme.space.s4 }} testID="continue-block">
+      <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: theme.space.s4 }}>
+        <View style={{ flex: 1, gap: theme.space.s1 }}>
+          <AppText variant="heCaption" color="textSecondary">
+            {HERO_CAPTION}
+          </AppText>
+          <AppText variant="heH2" testID="continue-caption">
+            {title}
+          </AppText>
+          <AppText variant="heSmall" color="textSecondary" testID="continue-detail">
+            {subtitle}
+          </AppText>
+        </View>
+        <GoalRing todayXp={todayXp} goalXp={goalXp} />
+      </View>
       <Button
         testID="continue-path"
         title="המשך"
+        size="lg"
         onPress={onContinue}
         fullWidth
-        accessibilityLabel={label.accessibilityLabel}
+        accessibilityLabel={`המשך, ${title}, ${subtitle}`}
       />
-      <AppText variant="heSmall" color="textSecondary" testID="continue-caption" style={{ textAlign: 'center' }}>
-        {label.caption}
-      </AppText>
-      {label.detail ? (
-        <AppText variant="heCaption" color="textTertiary" testID="continue-detail" style={{ textAlign: 'center' }}>
-          {label.detail}
-        </AppText>
-      ) : null}
-    </View>
+    </Card>
   );
 }
