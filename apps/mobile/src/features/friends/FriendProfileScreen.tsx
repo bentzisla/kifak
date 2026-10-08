@@ -363,7 +363,11 @@ function Profile({ viewerId, userId, onBack }: { viewerId: string; userId: strin
           </AppText>
         ) : null}
 
-        {nudge === 'can' || nudge === 'sent' ? <NudgeButton userId={userId} state={nudge} name={name} onPress={() => setNudgeOpen(true)} /> : null}
+        {nudge === 'can' || nudge === 'sent' ? (
+          <View style={{ alignItems: 'center' }}>
+            <NudgeButton userId={userId} state={nudge} name={name} onPress={() => setNudgeOpen(true)} />
+          </View>
+        ) : null}
         {nudge === 'studied' ? (
           <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="friend-studied-today">
             {nudgeCopy.studiedToday}
