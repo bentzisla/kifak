@@ -12,7 +12,6 @@ import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 import { rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
-import { streakHaptic } from '../haptics';
 
 const CORRECT_TITLES = ['נכון!', 'בול!', 'מצוין!', 'יפה מאוד!'];
 const WRONG_TITLES = ['לא בדיוק', 'כמעט שם', 'עוד נתקן את זה'];
@@ -49,7 +48,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   }[tone];
 
   // Only a plain correct answer celebrates; match_pairs and dialogue keep their own titles.
-  const runMilestone = v === 'correct' && !isPairs && !isDialogue && isCorrectRunMilestone(correctRun);
+  const runMilestone = v === 'correct' && !result.skipped && !isPairs && !isDialogue && isCorrectRunMilestone(correctRun);
   const lineResults = result.lines ?? [];
   const okLines = lineResults.filter((l) => l.verdict !== 'wrong').length;
   const title = isPairs
@@ -65,12 +64,6 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         : v === 'almost'
           ? 'כמעט! שימו לב לכתיב'
           : WRONG_TITLES[attempts % WRONG_TITLES.length]!;
-
-  // Once per sheet (it is mounted per feedback phase), never on re-renders.
-  useEffect(() => {
-    if (runMilestone) streakHaptic();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   useEffect(() => {
     try {

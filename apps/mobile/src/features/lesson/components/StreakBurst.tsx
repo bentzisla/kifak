@@ -57,7 +57,7 @@ export function StreakBurst({ n, testID }: { n: number; testID?: string }) {
   useEffect(() => {
     if (motion !== true) return;
     scale.value = 0.6;
-    scale.value = withSpring(1, { damping: 8, stiffness: 220 });
+    scale.value = withSpring(1, { duration: 600, dampingRatio: 0.7 });
     progress.value = 0;
     progress.value = withTiming(1, { duration: BURST_MS });
   }, [motion, scale, progress]);
