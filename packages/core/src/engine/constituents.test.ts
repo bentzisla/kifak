@@ -295,7 +295,7 @@ describe('introduced items', () => {
 
   it('keeps SessionSummary fields', () => {
     const summary = finishSession(createSession(noEvidence, { skipSpeaking: false, skipListening: false }), noEvidence);
-    expect(Object.keys(summary).sort()).toEqual(['accuracy', 'firstTryCorrect', 'graded', 'itemGrades', 'newItemsLearned', 'xp']);
+    expect(Object.keys(summary).sort()).toEqual(['accuracy', 'firstTryCorrect', 'graded', 'itemGrades', 'longestCorrectRun', 'newItemsLearned', 'xp']);
     expect(summary.newItemsLearned).toEqual(['w.shway', 'f.ana_min_X', 'g.no_copula']);
   });
 });
