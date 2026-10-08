@@ -1,12 +1,16 @@
 import type { FriendRow } from "@app/sync-protocol";
-import { userStats, users } from "../db/schema";
+import { sql } from "drizzle-orm";
+import { follows, userStats, users } from "../db/schema";
 import { currentWeekStart } from "../sync/stats";
 
 /**
  * The columns of a friend row, selected from `users` LEFT JOIN `user_stats`. Listed field by field, so a column added to
  * either table later is never exposed by accident, and `totalXp` is not among them: no list can carry XP.
+ *
+ * `mutual` is whether the person follows `me` (the caller) back, actively: an `EXISTS` on the follows primary key, so it
+ * costs one index seek per person and no joined row. Aliased on purpose (see `relationJoins`): D1 rows map by position.
  */
-export const friendColumns = {
+export const friendColumns = (me: string) => ({
   id: users.id,
   displayName: users.displayName,
   handle: users.handle,
@@ -18,7 +22,8 @@ export const friendColumns = {
   strengthenedWeek: userStats.strengthenedWeek,
   currentStepId: userStats.currentStepId,
   completedLessons: userStats.completedLessons,
-};
+  mutual: sql<number>`EXISTS (SELECT 1 FROM ${follows} WHERE ${follows.followerId} = ${users.id} AND ${follows.followeeId} = ${me} AND ${follows.status} = 'active')`.as("mutual"),
+});
 
 type JoinedFriend = {
   id: string;
@@ -33,6 +38,8 @@ type JoinedFriend = {
   strengthenedWeek: number | null;
   currentStepId: string | null;
   completedLessons: number | null;
+  /** 1 / 0 from SQLite (see `friendColumns`). */
+  mutual: number | boolean;
 };
 
 const collator = new Intl.Collator("he");
@@ -65,5 +72,6 @@ export function toFriendRow(r: JoinedFriend, now: Date): FriendRow {
     strengthenedWeek: r.strengthenedWeek ?? 0,
     currentStepId: r.currentStepId,
     completedLessons: r.completedLessons ?? 0,
+    mutual: Boolean(r.mutual),
   };
 }

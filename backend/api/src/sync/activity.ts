@@ -6,8 +6,8 @@ import type { DayXp } from "./stats";
 export type Activity = {
   /** Distinct local days with a session, newest first, at most `lookbackDays`. */
   activeDays: string[];
-  /** XP per day for the days of the newest week of activity (the newest day and the 6 before it). */
-  recentXp: DayXp[];
+  /** XP and session count per day for the newest day and the 6 before it (which contain the newest week). */
+  recentDays: DayXp[];
 };
 
 /**
@@ -17,7 +17,7 @@ export type Activity = {
  * until it has met 400 days, and D1 bills rows read per entry scanned: a learner with 5 sessions a day pays ~2000
  * reads per push. The recursive query below instead jumps from each active day to the next older one with an
  * index seek (`MAX(local_day) WHERE local_day < previous`), so it reads about one entry per active day. The week's
- * XP then comes from a second, narrow range scan: the sessions of the newest day and the six days before it,
+ * XP (and the sessions per day of the friend day chart) then comes from a second, narrow range scan: the sessions of the newest day and the six days before it,
  * which contain the week (weeks start on Sunday) and are at most 7 x 40 rows. Both statements run against the
  * covering index (user_id, local_day, xp), so no table row is read.
  */
@@ -34,7 +34,7 @@ export async function readActivity(d: Db, userId: string, lookbackDays: number):
       )
       SELECT day FROM active WHERE day IS NOT NULL`),
     d
-      .select({ day: events.localDay, xp: sql<number>`sum(${events.xp})` })
+      .select({ day: events.localDay, xp: sql<number>`sum(${events.xp})`, n: sql<number>`count(*)` })
       .from(events)
       .where(
         and(
@@ -46,6 +46,6 @@ export async function readActivity(d: Db, userId: string, lookbackDays: number):
   ]);
   return {
     activeDays: days.flatMap((row) => (row.day === null ? [] : [row.day])),
-    recentXp: recent.flatMap((row) => (row.day === null ? [] : [{ day: row.day, xp: Number(row.xp) }])),
+    recentDays: recent.flatMap((row) => (row.day === null ? [] : [{ day: row.day, xp: Number(row.xp), n: Number(row.n) }])),
   };
 }

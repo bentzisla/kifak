@@ -173,14 +173,14 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
     let derived: DerivedStats | undefined;
     if (inserted.some((e) => e.type === "session")) {
       const activity = await readActivity(d, userId, STREAK_LOOKBACK_DAYS);
-      derived = deriveStats(activity.activeDays, activity.recentXp, stored?.streakLongest ?? 0, now);
+      derived = deriveStats(activity.activeDays, activity.recentDays, stored?.streakLongest ?? 0, now);
     }
 
     // D1 call 4 (only when something changed): the stats upsert. Counters are incremented IN SQL (`x = x + ?`) so
     // two devices syncing at once cannot overwrite each other's increments; streak and week are recomputed from
     // the event log (a stale write by a racing request is corrected by the next push). The quota counters (stored
     // events and bytes, today's new events and bytes, baselines) ride on this one write, so a push still writes one
-    // stats row, and so do the week's and the 30 days' activity masks.
+    // stats row, and so do the week's and the 30 days' activity masks and the 7 days' sessions and XP (`recent_days`).
     // The daily ones restart in SQL when `ins_day` is not today: SET expressions see the old row, whatever the order.
     const client = req.clientStats;
     const clientChanged =
@@ -209,6 +209,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
           completedLessons: client?.completedLessons ?? 0,
           weekDaysMask: derived?.weekDaysMask ?? 0,
           activityMask: derived?.activityMask ?? 0,
+          recentDays: derived ? JSON.stringify(derived.recentDays) : null,
           eventCount: inserted.length,
           eventBytes: newBytes,
           insDay: inserted.length > 0 ? today : null,
@@ -240,6 +241,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
               lastActiveDay: derived.lastActiveDay,
               weekDaysMask: derived.weekDaysMask,
               activityMask: derived.activityMask,
+              recentDays: JSON.stringify(derived.recentDays),
             }),
             ...(client && {
               currentStepId: client.currentStepId,
