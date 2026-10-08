@@ -6,7 +6,7 @@
  * damaged cache must never keep the tab from showing, and a row from an older app version may lack a field).
  * The blob holds what other people chose to show their followers: it is removed on sign-out and on deleting the account.
  */
-import { CreateInviteResponse, FriendRow, RequestRow, UserSummary } from '@app/sync-protocol';
+import { CreateInviteResponse, FriendRow, LocalDay, RequestRow, UserSummary } from '@app/sync-protocol';
 
 export interface CacheStorage {
   /** The stored text for this user, or null. Never throws. */
@@ -29,11 +29,15 @@ export type FriendsCache = {
   invite: InviteInfo | null;
   /** The handle sheet has opened by itself once on /friends/add. */
   handlePromptSeen: boolean;
+  /** Friends the learner sent a nudge to, by the learner's local day of sending (ADR 0010): the button stays "sent" after a restart. */
+  nudgedToday: Record<string, string>;
 };
 
 const VERSION = 1;
 /** Profiles kept for offline viewing: the most recently fetched. */
 export const MAX_SUMMARIES = 40;
+/** Nudge marks kept (a day's worth is at most the Worker's 20 a day; older ones are dropped when a new one is stored). */
+export const MAX_NUDGE_MARKS = 100;
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isTime = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
@@ -74,6 +78,13 @@ export function parseCache(text: string | null): FriendsCache | null {
       if (data.success && data.data.id === key) summaries[key] = { data: data.data, fetchedAt: value['fetchedAt'] };
     }
   }
+  const nudgedToday: Record<string, string> = {};
+  if (isObject(raw['nudgedToday'])) {
+    for (const [key, value] of Object.entries(raw['nudgedToday']).slice(0, MAX_NUDGE_MARKS)) {
+      const day = LocalDay.safeParse(value);
+      if (day.success) nudgedToday[key] = day.data;
+    }
+  }
   const invite = CreateInviteResponse.safeParse(raw['invite']);
   const followersCount = raw['followersCount'];
   return {
@@ -84,6 +95,7 @@ export function parseCache(text: string | null): FriendsCache | null {
     summaries,
     invite: invite.success ? { code: invite.data.code, url: invite.data.url } : null,
     handlePromptSeen: raw['handlePromptSeen'] === true,
+    nudgedToday,
   };
 }
 

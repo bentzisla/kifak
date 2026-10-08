@@ -13,6 +13,7 @@ const base = (over: Partial<FriendsCache> = {}): FriendsCache => ({
   summaries: { [uid(2)]: { data: fullSummary(2), fetchedAt: 900 } },
   invite: { code: 'ABCDEFGHJK', url: 'https://x.example/i/ABCDEFGHJK' },
   handlePromptSeen: true,
+  nudgedToday: { u1: '2026-10-14' },
   ...over,
 });
 
@@ -46,6 +47,14 @@ describe('the offline copy', () => {
     expect(parsed.requests).toHaveLength(1);
     expect(Object.keys(parsed.summaries)).toEqual([uid(2)]);
     expect(parsed.followersCount).toBe(0);
+  });
+
+  it('reads the nudge marks, drops bad days, and reads an old copy without them as none', () => {
+    const raw = JSON.parse(serializeCache(base()));
+    raw.nudgedToday = { good: '2026-10-14', bad: 'yesterday', worse: 5 };
+    expect(parseCache(JSON.stringify(raw))!.nudgedToday).toEqual({ good: '2026-10-14' });
+    delete raw.nudgedToday;
+    expect(parseCache(JSON.stringify(raw))!.nudgedToday).toEqual({});
   });
 
   it('keeps the most recently fetched profiles only', () => {
