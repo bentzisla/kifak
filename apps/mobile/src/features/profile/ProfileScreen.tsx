@@ -8,7 +8,7 @@ import { AppText, Button, Card, Icon, Screen, useTheme, type IconName } from '@/
 
 import { AccountCard } from '@/features/account/AccountCard';
 import { useAccountStore } from '@/features/account';
-import { LevelMap } from '@/features/learn/LevelMap';
+import { LevelCard } from '@/features/learn/LevelCard';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
 import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
 
@@ -230,9 +230,8 @@ export function ProfileScreen() {
 
           <ProgressSummary />
 
-          <LevelMap testID="profile-level-map" />
-
           <SectionTitle>הגדרות</SectionTitle>
+          <LevelCard testID="profile-level-map" />
           <Card style={{ gap: 4 }}>
             <SegmentedRow
               title="מגדר פנייה"

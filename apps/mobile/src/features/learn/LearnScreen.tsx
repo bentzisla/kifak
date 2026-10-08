@@ -11,7 +11,7 @@ import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { e2ePlain } from '@/features/lesson/e2e';
 import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
-import { LevelMap, iso } from './LevelMap';
+import { iso } from './levelFormat';
 import { WhatsNew } from './WhatsNew';
 
 type Item = { step: PathStep; index: number };
@@ -593,8 +593,6 @@ export default function LearnScreen() {
             <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד תוכן בדרך.</AppText>
           </Card>
         )}
-
-        <LevelMap />
 
         {sections.map((section, si) => {
           const states = section.units.map((u) => statusOf(u.items));

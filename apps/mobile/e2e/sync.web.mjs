@@ -159,10 +159,10 @@ async function main() {
     const read = await d.page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[aria-label]')]
       .filter((el) => el.offsetParent !== null).map((el) => /^(\d+) (ימים ברצף|סה״כ XP|שיעורים)$/.exec(el.getAttribute('aria-label')))
       .filter(Boolean).map((m) => [m[2], Number(m[1])])));
-    // The words the learner has learned (Profile > "המילים שלמדת").
+    // The words the learner has learned (Practice > "המילים שלמדת"): the count chip, since the list is virtualized.
+    await d.h.click('tab-practice'); await d.h.pause(600);
     await d.h.click('open-words'); await d.h.pause(900);
-    const words = await d.page.evaluate(() => [...document.querySelectorAll('[data-testid]')]
-      .filter((el) => el.offsetParent !== null && /^word-[wcfg]\./.test(el.getAttribute('data-testid'))).length);
+    const words = Number(((await d.page.locator(sel('words-count')).first().getAttribute('aria-label')) ?? '').replace(/[^0-9]/g, '')) || 0;
     await d.h.click('words-back'); await d.h.pause(500);
     return { streak: read['ימים ברצף'], xp: read['סה״כ XP'], lessons: read['שיעורים'], words };
   }
