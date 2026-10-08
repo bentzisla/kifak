@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, TextInput, View } from 'react-native';
 
 import { heG, type ChallengeMode } from '@app/core';
@@ -15,7 +15,13 @@ import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
+import { lightHaptic } from '@/features/lesson/haptics';
+import { showToast, ToastHost } from '@/features/friends/toast';
+
+import { EGG_HINT_COUNTS, initialTapState, nextProverbIndex, registerTap, type TapState } from './egg';
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
+import { ProverbCard } from './ProverbCard';
+import { proverbs, type Proverb } from './proverbs';
 import { LearningReportCard } from './LearningReportCard';
 import { ProgressHistory } from './ProgressHistory';
 import { ProgressSummary } from './ProgressSummary';
@@ -171,189 +177,216 @@ export function ProfileScreen() {
   };
   const lessons = useAppStore((s) => Object.keys(s.lessonProgress).length);
   const version = appVersion;
+  const recordEggDiscovery = useAppStore((s) => s.recordEggDiscovery);
+  const taps = useRef<TapState>(initialTapState);
+  const [proverb, setProverb] = useState<Proverb | null>(null);
+  const [firstFind, setFirstFind] = useState(false);
+  const onVersionTap = () => {
+    const r = registerTap(taps.current, Date.now());
+    taps.current = { count: r.count, lastAt: r.lastAt };
+    if (EGG_HINT_COUNTS.includes(r.count)) lightHaptic();
+    if (!r.triggered) return;
+    void recordEggDiscovery()
+      .then((before) => {
+        setFirstFind(before === 0);
+        setProverb(proverbs[nextProverbIndex(before, proverbs.length)]!);
+      })
+      .catch(() => undefined);
+  };
+  const closeProverb = () => {
+    setProverb(null);
+    if (firstFind) showToast('מצאת ביצה 🥚', 'success');
+    setFirstFind(false);
+  };
   const router = useRouter();
 
   return (
-    <Screen scroll>
-      <View style={{ gap: 16 }}>
-        <NameField />
+    <View style={{ flex: 1 }}>
+      <Screen scroll>
+        <View style={{ gap: 16 }}>
+          <NameField />
 
-        <AccountCard />
+          <AccountCard />
 
-        <LearningReportCard />
+          <LearningReportCard />
 
-        <Card variant="raised" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
-          <Stat value={streak} label="ימים ברצף" />
-          <Stat value={longest} label="הרצף הארוך ביותר" />
-          <Stat value={totalXp} label="סה״כ XP" />
-          <Stat value={todayXp} label="XP היום" />
-          <Stat value={lessons} label="שיעורים" />
-        </Card>
+          <Card variant="raised" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
+            <Stat value={streak} label="ימים ברצף" />
+            <Stat value={longest} label="הרצף הארוך ביותר" />
+            <Stat value={totalXp} label="סה״כ XP" />
+            <Stat value={todayXp} label="XP היום" />
+            <Stat value={lessons} label="שיעורים" />
+          </Card>
 
-        <ProgressSummary />
+          <ProgressSummary />
 
-        <ProgressHistory />
+          <ProgressHistory />
 
-        <Pressable testID="open-words" accessibilityRole="button" onPress={() => router.push('/words')}>
-          <Card variant="raised" style={{ gap: 4 }}>
-            <AppText variant="heH3">המילים שלמדת</AppText>
+          <Pressable testID="open-words" accessibilityRole="button" onPress={() => router.push('/words')}>
+            <Card variant="raised" style={{ gap: 4 }}>
+              <AppText variant="heH3">המילים שלמדת</AppText>
+              <AppText variant="heSmall" color="textSecondary">
+                עברית וערבית. לחיצה על מילה מראה את התרגום, ומתג מחליף את הסדר.
+              </AppText>
+            </Card>
+          </Pressable>
+
+          <LevelMap testID="profile-level-map" />
+
+          <SectionTitle>הגדרות</SectionTitle>
+          <Card style={{ gap: 4 }}>
+            <SegmentedRow
+              title="מגדר פנייה"
+              value={prefs.addressGender}
+              onChange={(v) => void updatePrefs({ addressGender: v })}
+              options={[
+                { value: 'm', label: 'בלשון זכר', testID: 'settings-gender-m' },
+                { value: 'f', label: 'בלשון נקבה', testID: 'settings-gender-f' },
+              ]}
+            />
+            <Divider />
+            <SegmentedRow<boolean | null>
+              title="תעתיק עברי"
+              value={prefs.translit}
+              onChange={(v) => void updatePrefs({ translit: v })}
+              options={[
+                { value: true, label: 'מופעל', testID: 'settings-translit-on' },
+                { value: false, label: 'כבוי', testID: 'settings-translit-off' },
+                { value: null, label: 'לפי השלב', testID: 'settings-translit-auto' },
+              ]}
+            />
+            <Divider />
+            <SegmentedRow<number>
+              title="יעד יומי (דקות)"
+              value={prefs.dailyGoalMinutes}
+              onChange={(v) => void updatePrefs({ dailyGoalMinutes: v as DailyGoalMinutes })}
+              options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
+            />
+            <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
+              {`היעד מתעדכן לפי קצב הלמידה שלכם בימים האחרונים. היעד היום: ${goalXp} XP`}
+            </AppText>
+            <Divider />
+            <SegmentedRow<ChallengeMode>
+              title="רמת אתגר"
+              value={prefs.challenge}
+              onChange={(v) => void updatePrefs({ challenge: v })}
+              options={[
+                { value: 'adaptive', label: 'מותאמת', testID: 'settings-challenge-adaptive' },
+                { value: 'gentle', label: 'עדינה', testID: 'settings-challenge-gentle' },
+              ]}
+            />
+            <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
+              מותאמת מעלה את הקושי במה שקל לכם; עדינה משאירה את התרגילים כפי שנכתבו.
+            </AppText>
+            <Divider />
+            <SwitchRow
+              testID="settings-audio"
+              title="שמע"
+              value={prefs.audioOn}
+              onChange={(v) => void updatePrefs({ audioOn: v })}
+            />
+            <Divider />
+            <SwitchRow
+              testID="settings-mic"
+              title="תרגילי מיקרופון"
+              value={prefs.micOn}
+              onChange={(v) => void updatePrefs({ micOn: v })}
+            />
+            <Divider />
+            <SwitchRow
+              testID="settings-speech-check"
+              title="בדיקת דיבור אוטומטית"
+              note="משתמשת בזיהוי הדיבור של הטלפון (ייתכן שצריך להוריד את חבילת השפה הערבית). אם לא עובד, אפשר לבדוק בעצמכם."
+              value={prefs.speechCheck}
+              onChange={(v) => void updatePrefs({ speechCheck: v })}
+            />
+            {prefs.speechCheck && Platform.OS !== 'web' && (
+              <AppText testID="speech-status" variant="heSmall" color={speechStatus?.ok ? 'success' : 'textSecondary'}>
+                {speechStatus ? `מצב: ${speechStatus.label}` : 'בודקים את זיהוי הדיבור…'}
+              </AppText>
+            )}
+            {prefs.speechCheck && speechStatus?.canDownload && (
+              <Button
+                title={downloadNote ?? 'הורדת ערבית לזיהוי דיבור'}
+                size="sm"
+                variant="secondary"
+                testID="speech-download"
+                disabled={!!downloadNote}
+                onPress={() =>
+                  void downloadArabicModel().then((r) =>
+                    setDownloadNote(r.startsWith('error') ? 'ההורדה לא הצליחה' : 'ההורדה התחילה. פתחו את האפליקציה מחדש בסיום.'),
+                  )
+                }
+              />
+            )}
+            <Divider />
+            <SegmentedRow<ThemePref>
+              title="מצב תצוגה"
+              value={prefs.theme}
+              onChange={(v) => void updatePrefs({ theme: v })}
+              options={[
+                { value: 'system', label: 'לפי המכשיר', testID: 'settings-theme-system' },
+                { value: 'light', label: 'בהיר', testID: 'settings-theme-light' },
+                { value: 'dark', label: 'כהה', testID: 'settings-theme-dark' },
+              ]}
+            />
+            <Divider />
+            <SegmentedRow<ArabicScale>
+              title="גודל טקסט בערבית"
+              value={prefs.arabicScale}
+              onChange={(v) => void updatePrefs({ arabicScale: v })}
+              options={SCALES.map((n) => ({ value: n, label: SCALE_LABELS[n], testID: `settings-arsize-${n}` }))}
+            />
+            <Divider />
+            <SwitchRow
+              testID="settings-reminder"
+              title="תזכורת יומית"
+              note={reminderDenied ? 'ההתראות חסומות. אפשר לאפשר אותן בהגדרות המכשיר.' : undefined}
+              value={prefs.reminderEnabled}
+              onChange={(v) => void toggleReminder(v)}
+            />
+            {prefs.reminderEnabled ? (
+              <SegmentedRow<string>
+                title="שעת התזכורת"
+                value={prefs.reminderTime}
+                onChange={(v) => void updatePrefs({ reminderTime: v })}
+                options={REMINDER_TIMES.map((t) => ({ value: t, label: t, testID: `settings-reminder-${t.replace(':', '')}` }))}
+              />
+            ) : null}
+            {contentDownloadsEnabled() && (
+              <>
+                <Divider />
+                <Pressable
+                  onPress={() => router.push('/settings/storage')}
+                  accessibilityRole="button"
+                  style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8 }}
+                >
+                  <AppText variant="heBody">אחסון ואופליין</AppText>
+                  <Icon name="chevron" size={20} color="textSecondary" />
+                </Pressable>
+              </>
+            )}
+          </Card>
+
+          <SectionTitle>אודות</SectionTitle>
+          <Card style={{ gap: 8 }}>
+            <Pressable testID="version-line" onPress={onVersionTap}>
+              <AppText variant="heBody">{`גרסה ${version}`}</AppText>
+            </Pressable>
             <AppText variant="heSmall" color="textSecondary">
-              עברית וערבית. לחיצה על מילה מראה את התרגום, ומתג מחליף את הסדר.
+              {signedIn
+                ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
+                : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
             </AppText>
           </Card>
-        </Pressable>
 
-        <LevelMap testID="profile-level-map" />
+          <WhatsNewList />
 
-        <SectionTitle>הגדרות</SectionTitle>
-        <Card style={{ gap: 4 }}>
-          <SegmentedRow
-            title="מגדר פנייה"
-            value={prefs.addressGender}
-            onChange={(v) => void updatePrefs({ addressGender: v })}
-            options={[
-              { value: 'm', label: 'בלשון זכר', testID: 'settings-gender-m' },
-              { value: 'f', label: 'בלשון נקבה', testID: 'settings-gender-f' },
-            ]}
-          />
-          <Divider />
-          <SegmentedRow<boolean | null>
-            title="תעתיק עברי"
-            value={prefs.translit}
-            onChange={(v) => void updatePrefs({ translit: v })}
-            options={[
-              { value: true, label: 'מופעל', testID: 'settings-translit-on' },
-              { value: false, label: 'כבוי', testID: 'settings-translit-off' },
-              { value: null, label: 'לפי השלב', testID: 'settings-translit-auto' },
-            ]}
-          />
-          <Divider />
-          <SegmentedRow<number>
-            title="יעד יומי (דקות)"
-            value={prefs.dailyGoalMinutes}
-            onChange={(v) => void updatePrefs({ dailyGoalMinutes: v as DailyGoalMinutes })}
-            options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
-          />
-          <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
-            {`היעד מתעדכן לפי קצב הלמידה שלכם בימים האחרונים. היעד היום: ${goalXp} XP`}
-          </AppText>
-          <Divider />
-          <SegmentedRow<ChallengeMode>
-            title="רמת אתגר"
-            value={prefs.challenge}
-            onChange={(v) => void updatePrefs({ challenge: v })}
-            options={[
-              { value: 'adaptive', label: 'מותאמת', testID: 'settings-challenge-adaptive' },
-              { value: 'gentle', label: 'עדינה', testID: 'settings-challenge-gentle' },
-            ]}
-          />
-          <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
-            מותאמת מעלה את הקושי במה שקל לכם; עדינה משאירה את התרגילים כפי שנכתבו.
-          </AppText>
-          <Divider />
-          <SwitchRow
-            testID="settings-audio"
-            title="שמע"
-            value={prefs.audioOn}
-            onChange={(v) => void updatePrefs({ audioOn: v })}
-          />
-          <Divider />
-          <SwitchRow
-            testID="settings-mic"
-            title="תרגילי מיקרופון"
-            value={prefs.micOn}
-            onChange={(v) => void updatePrefs({ micOn: v })}
-          />
-          <Divider />
-          <SwitchRow
-            testID="settings-speech-check"
-            title="בדיקת דיבור אוטומטית"
-            note="משתמשת בזיהוי הדיבור של הטלפון (ייתכן שצריך להוריד את חבילת השפה הערבית). אם לא עובד, אפשר לבדוק בעצמכם."
-            value={prefs.speechCheck}
-            onChange={(v) => void updatePrefs({ speechCheck: v })}
-          />
-          {prefs.speechCheck && Platform.OS !== 'web' && (
-            <AppText testID="speech-status" variant="heSmall" color={speechStatus?.ok ? 'success' : 'textSecondary'}>
-              {speechStatus ? `מצב: ${speechStatus.label}` : 'בודקים את זיהוי הדיבור…'}
-            </AppText>
-          )}
-          {prefs.speechCheck && speechStatus?.canDownload && (
-            <Button
-              title={downloadNote ?? 'הורדת ערבית לזיהוי דיבור'}
-              size="sm"
-              variant="secondary"
-              testID="speech-download"
-              disabled={!!downloadNote}
-              onPress={() =>
-                void downloadArabicModel().then((r) =>
-                  setDownloadNote(r.startsWith('error') ? 'ההורדה לא הצליחה' : 'ההורדה התחילה. פתחו את האפליקציה מחדש בסיום.'),
-                )
-              }
-            />
-          )}
-          <Divider />
-          <SegmentedRow<ThemePref>
-            title="מצב תצוגה"
-            value={prefs.theme}
-            onChange={(v) => void updatePrefs({ theme: v })}
-            options={[
-              { value: 'system', label: 'לפי המכשיר', testID: 'settings-theme-system' },
-              { value: 'light', label: 'בהיר', testID: 'settings-theme-light' },
-              { value: 'dark', label: 'כהה', testID: 'settings-theme-dark' },
-            ]}
-          />
-          <Divider />
-          <SegmentedRow<ArabicScale>
-            title="גודל טקסט בערבית"
-            value={prefs.arabicScale}
-            onChange={(v) => void updatePrefs({ arabicScale: v })}
-            options={SCALES.map((n) => ({ value: n, label: SCALE_LABELS[n], testID: `settings-arsize-${n}` }))}
-          />
-          <Divider />
-          <SwitchRow
-            testID="settings-reminder"
-            title="תזכורת יומית"
-            note={reminderDenied ? 'ההתראות חסומות. אפשר לאפשר אותן בהגדרות המכשיר.' : undefined}
-            value={prefs.reminderEnabled}
-            onChange={(v) => void toggleReminder(v)}
-          />
-          {prefs.reminderEnabled ? (
-            <SegmentedRow<string>
-              title="שעת התזכורת"
-              value={prefs.reminderTime}
-              onChange={(v) => void updatePrefs({ reminderTime: v })}
-              options={REMINDER_TIMES.map((t) => ({ value: t, label: t, testID: `settings-reminder-${t.replace(':', '')}` }))}
-            />
-          ) : null}
-          {contentDownloadsEnabled() && (
-            <>
-              <Divider />
-              <Pressable
-                onPress={() => router.push('/settings/storage')}
-                accessibilityRole="button"
-                style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8 }}
-              >
-                <AppText variant="heBody">אחסון ואופליין</AppText>
-                <Icon name="chevron" size={20} color="textSecondary" />
-              </Pressable>
-            </>
-          )}
-        </Card>
-
-        <SectionTitle>אודות</SectionTitle>
-        <Card style={{ gap: 8 }}>
-          <AppText variant="heBody">{`גרסה ${version}`}</AppText>
-          <AppText variant="heSmall" color="textSecondary">
-            {signedIn
-              ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
-              : 'ההתקדמות נשמרת רק במכשיר הזה. החשבון אופציונלי, ולא נאספים נתוני שימוש.'}
-          </AppText>
-        </Card>
-
-        <WhatsNewList />
-
-        <ResetProgress />
-      </View>
-    </Screen>
+          <ResetProgress />
+        </View>
+      </Screen>
+      <ProverbCard proverb={proverb} onClose={closeProverb} />
+      <ToastHost />
+    </View>
   );
 }

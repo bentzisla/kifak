@@ -803,3 +803,13 @@ describe('resetProgress', () => {
     expect(store().path.nextIndex).toBe(0);
   });
 });
+
+describe('recordEggDiscovery', () => {
+  it('counts the finds on this device and never writes an event (so nothing syncs)', async () => {
+    await store().init();
+    const first = await store().recordEggDiscovery();
+    expect(await store().recordEggDiscovery()).toBe(first + 1);
+    expect(await store().recordEggDiscovery()).toBe(first + 2);
+    expect(await repo().countEvents()).toBe(0);
+  });
+});
