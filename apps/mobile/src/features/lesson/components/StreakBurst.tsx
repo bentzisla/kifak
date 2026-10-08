@@ -1,0 +1,88 @@
+import { useEffect, useState } from 'react';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
+
+import { AppText, Star8, space, useTheme } from '@/ui';
+
+const PARTICLES = 6;
+const SPREAD = 44;
+const BURST_MS = 600;
+// Star sizes 10..14, one per particle.
+const SIZES = [12, 10, 14, 11, 13, 10];
+
+/** Fire-and-fade confetti star: flies from the badge centre along `angle` and fades out. */
+function Particle({ index, progress }: { index: number; progress: SharedValue<number> }) {
+  const angle = (index / PARTICLES) * Math.PI * 2 + Math.PI / 6;
+  const style = useAnimatedStyle(() => ({
+    opacity: 1 - progress.value,
+    transform: [
+      { translateX: Math.cos(angle) * SPREAD * progress.value },
+      { translateY: Math.sin(angle) * SPREAD * progress.value },
+      { rotate: `${progress.value * 90}deg` },
+    ],
+  }));
+  return (
+    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.particle, style]}>
+      <Star8 size={SIZES[index % SIZES.length]!} tint="xp" />
+    </Animated.View>
+  );
+}
+
+/**
+ * "🔥 N" badge for a run of correct answers: springs in from 0.6 and throws six stars that fade over 600 ms.
+ * Self-contained (no props beyond the number) and never intercepts touches. With reduce-motion on it is a static badge.
+ */
+export function StreakBurst({ n, testID }: { n: number; testID?: string }) {
+  const { theme } = useTheme();
+  const scale = useSharedValue(1);
+  const progress = useSharedValue(1);
+  // null until the reduce-motion setting is known; the badge stays invisible for that instant so it never pops.
+  const [motion, setMotion] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    const settle = (reduce: boolean) => {
+      if (live) setMotion(!reduce);
+    };
+    try {
+      AccessibilityInfo.isReduceMotionEnabled().then(settle, () => settle(false));
+    } catch {
+      settle(false);
+    }
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (motion !== true) return;
+    scale.value = 0.6;
+    scale.value = withSpring(1, { damping: 8, stiffness: 220 });
+    progress.value = 0;
+    progress.value = withTiming(1, { duration: BURST_MS });
+  }, [motion, scale, progress]);
+
+  const badgeStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+
+  return (
+    <View
+      testID={testID ?? `streak-burst-${n}`}
+      pointerEvents="none"
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+      style={[styles.root, { opacity: motion === null ? 0 : 1 }]}
+    >
+      <Animated.View style={[styles.badge, { backgroundColor: theme.colors.streak }, badgeStyle]}>
+        {/* LRM keeps the flame on the left of the number in RTL. */}
+        <AppText variant="heBodyStrong" color="textInverse" style={{ textAlign: 'center' }}>{`‎🔥 ${n}`}</AppText>
+      </Animated.View>
+      {motion === true && Array.from({ length: PARTICLES }, (_, i) => <Particle key={i} index={i} progress={progress} />)}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { alignItems: 'center', justifyContent: 'center', overflow: 'visible' },
+  badge: { paddingHorizontal: space.s3, paddingVertical: space.s1, borderRadius: 999 },
+  particle: { alignItems: 'center', justifyContent: 'center' },
+});

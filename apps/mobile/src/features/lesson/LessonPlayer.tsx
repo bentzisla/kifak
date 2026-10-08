@@ -329,6 +329,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             showTranslit={showTranslit}
             attempts={session.attempts}
             requeued={requeued}
+            correctRun={session.correctRun}
             onContinue={goNext}
           />
         ) : cur && !graded ? (

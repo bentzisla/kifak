@@ -71,6 +71,7 @@ function summary(over: Partial<SessionSummary> & { grades?: [string, Grade][] } 
     itemGrades: grades.map(([itemId, grade]) => ({ itemId, grade })),
     graded: 4,
     firstTryCorrect: 4,
+    longestCorrectRun: 0,
     ...rest,
   };
 }

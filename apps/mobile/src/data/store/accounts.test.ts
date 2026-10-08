@@ -37,7 +37,7 @@ const day1 = new Date('2026-10-05T08:00:00.000Z');
 const day2 = new Date('2026-10-06T08:00:00.000Z');
 
 function summary(over: Partial<SessionSummary> = {}): SessionSummary {
-  return { accuracy: 1, xp: 15, newItemsLearned: ['w.new'], itemGrades: [{ itemId: 'w.new', grade: 'good' }], graded: 3, firstTryCorrect: 3, ...over };
+  return { accuracy: 1, xp: 15, newItemsLearned: ['w.new'], itemGrades: [{ itemId: 'w.new', grade: 'good' }], graded: 3, firstTryCorrect: 3, longestCorrectRun: 0, ...over };
 }
 
 /** One fake server per account, and the transport of "whoever is signed in", like the real client with its tokens. */

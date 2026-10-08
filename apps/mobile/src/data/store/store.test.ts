@@ -43,6 +43,7 @@ function summary(over: Partial<SessionSummary> = {}): SessionSummary {
     itemGrades: [{ itemId: 'w.new', grade: 'good' }],
     graded: 3,
     firstTryCorrect: 3,
+    longestCorrectRun: 0,
     ...over,
   };
 }

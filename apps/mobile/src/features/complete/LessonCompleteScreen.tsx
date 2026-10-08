@@ -111,12 +111,24 @@ export default function LessonCompleteScreen() {
     </Card>
   );
 
+  // The longest run of consecutive correct answers, from 3 up (a summary restored without it shows nothing).
+  const longestRun = summary.longestCorrectRun ?? 0;
   const stats = (
-    <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
-      {/* LRM keeps the plus sign on the left of the digits in RTL ("+15", not "15+"). */}
-      {stat(`\u200E+${xp}`, 'XP', 'complete-xp')}
-      {checkpoint ? (checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null) : stat(`${pct}%`, 'דיוק', 'complete-accuracy')}
-      {stat(String(streak), 'ימי רצף', 'complete-streak', 'streakText')}
+    <View style={{ gap: theme.space.s3 }}>
+      <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
+        {/* LRM keeps the plus sign on the left of the digits in RTL ("+15", not "15+"). */}
+        {stat(`\u200E+${xp}`, 'XP', 'complete-xp')}
+        {checkpoint ? (checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null) : stat(`${pct}%`, 'דיוק', 'complete-accuracy')}
+        {stat(String(streak), 'ימי רצף', 'complete-streak', 'streakText')}
+      </View>
+      {longestRun >= 3 && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: theme.space.s2 }}>
+          <Icon name="flame" size={18} color="streakText" />
+          <AppText variant="heSmall" color="textSecondary" testID="complete-correct-run" style={{ textAlign: 'center' }}>
+            {`הרצף הכי ארוך בשיעור: ${longestRun} תשובות נכונות ברצף`}
+          </AppText>
+        </View>
+      )}
     </View>
   );
 

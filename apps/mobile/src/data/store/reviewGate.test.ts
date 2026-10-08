@@ -49,7 +49,7 @@ async function playUpToTarget(gapDays: number): Promise<Date> {
     if (st.kind === 'lesson') {
       await store().recordLessonResult({ lessonId: st.lessonId, stepIndex: i, result: play(getLesson(st.lessonId)!), now });
     } else {
-      const result: SessionSummary = { accuracy: 1, xp: 0, newItemsLearned: [], itemGrades: [], graded: 1, firstTryCorrect: 1 };
+      const result: SessionSummary = { accuracy: 1, xp: 0, newItemsLearned: [], itemGrades: [], graded: 1, firstTryCorrect: 1, longestCorrectRun: 0 };
       await store().recordCheckpointResult({ unitId: st.unitId, stepIndex: i, result, now });
     }
   }
