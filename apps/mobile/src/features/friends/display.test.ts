@@ -377,6 +377,11 @@ describe('dayBarsLabel: the one spoken label of the day bars', () => {
     expect(dayBarsLabel(bars)).toBe('יום ראשון: 35 XP, 3 שיעורים; יום שלישי: 5 XP, שיעור אחד');
   });
 
+  it('names only the XP when the sessions are not known (the own profile)', () => {
+    const bars = recentDayBars([{ d: '2026-10-11', xp: 35, n: 3 }], TODAY, TODAY);
+    expect(dayBarsLabel(bars, false)).toBe('יום ראשון: 35 XP');
+  });
+
   it('says there was no activity when every day is 0', () => {
     expect(dayBarsLabel(recentDayBars([], null, TODAY))).toBe('אין פעילות');
   });

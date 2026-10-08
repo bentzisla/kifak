@@ -4,7 +4,7 @@ import { Platform, Pressable, TextInput, View } from 'react-native';
 
 import { heG, type ChallengeMode } from '@app/core';
 import { appVersion, changelog, useAppStore, contentDownloadsEnabled, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
-import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, Screen, useTheme, type IconName } from '@/ui';
 
 import { AccountCard } from '@/features/account/AccountCard';
 import { useAccountStore } from '@/features/account';
@@ -26,6 +26,7 @@ import { LearningReportCard } from './LearningReportCard';
 import { ProgressHistory } from './ProgressHistory';
 import { ProgressSummary } from './ProgressSummary';
 import { ResetProgress } from './ResetProgress';
+import { streakMilestoneLine } from './streakMilestone';
 
 function ChangelogEntry({ version, date, items }: { version: string; date: string; items: string[] }) {
   const [open, toggle] = useSessionOpen(`whats-new-${version}`, true);
@@ -79,10 +80,13 @@ function WhatsNewList() {
   );
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
+function Stat({ value, label, icon, iconColor }: { value: number; label: string; icon: IconName; iconColor: string }) {
   return (
     <View style={{ flex: 1, minWidth: 120, gap: 2 }} accessible accessibilityLabel={`${value} ${label}`}>
-      <AppText variant="heH2">{String(value)}</AppText>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Icon name={icon} size={24} color={iconColor} />
+        <AppText variant="heH2">{String(value)}</AppText>
+      </View>
       <AppText variant="heSmall" color="textSecondary">
         {label}
       </AppText>
@@ -210,17 +214,21 @@ export function ProfileScreen() {
 
           <LearningReportCard />
 
+          {/* The chart comes first: the week at a glance is what the learner opens the profile for. */}
+          <ProgressHistory />
+
           <Card variant="raised" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
-            <Stat value={streak} label="ימים ברצף" />
-            <Stat value={longest} label="הרצף הארוך ביותר" />
-            <Stat value={totalXp} label="סה״כ XP" />
-            <Stat value={todayXp} label="XP היום" />
-            <Stat value={lessons} label="שיעורים" />
+            <Stat value={streak} label="ימים ברצף" icon="flame" iconColor="streak" />
+            <Stat value={longest} label="הרצף הארוך ביותר" icon="trophy" iconColor="streak" />
+            <Stat value={totalXp} label="סה״כ XP" icon="star" iconColor="xp" />
+            <Stat value={todayXp} label="XP היום" icon="target" iconColor="xp" />
+            <Stat value={lessons} label="שיעורים" icon="book" iconColor="primary" />
+            <AppText variant="heSmall" color="textSecondary" testID="streak-milestone" style={{ width: '100%' }}>
+              {streakMilestoneLine(streak)}
+            </AppText>
           </Card>
 
           <ProgressSummary />
-
-          <ProgressHistory />
 
           <Pressable testID="open-words" accessibilityRole="button" onPress={() => router.push('/words')}>
             <Card variant="raised" style={{ gap: 4 }}>
