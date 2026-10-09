@@ -1,0 +1,537 @@
+items:
+- id: g.modal_verb
+  kind: grammar
+  importance: 5
+  text:
+    ar: لازم أروح · لازم تروح · لازم نروح · لازم يروح
+    heTranslit: לַאזִם אַרוּח · לַאזִם תְרוּח · לַאזִם נְרוּח · לַאזִם יְרוּח
+  he:
+  - אני צריך ללכת · אתה צריך ללכת · אנחנו צריכים ללכת · הוא צריך ללכת
+  audio: []
+  introducedIn: u23.l1
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.laazem
+  kind: word
+  importance: 3
+  text:
+    ar: لازم
+    heTranslit: לַאזִם
+  he:
+  - צריך
+  - חייב
+  pos: particle
+  msaContrast:
+    ar: يجب
+    note: נשמע כמו ספר; אומרים لازم
+  audio: []
+  introducedIn: u23.l1
+  tags:
+  - u23
+  reviewStatus: draft
+- id: f.laazem_X
+  kind: frame
+  importance: 3
+  text:
+    ar: لازم ___
+    heTranslit: לַאזִם ___
+  he:
+  - צריך ___
+  audio: []
+  introducedIn: u23.l1
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.laazem_arooh
+  kind: chunk
+  importance: 3
+  text:
+    ar: لازم أروح
+    heTranslit: לַאזִם אַרוּח
+  he:
+  - אני צריך ללכת
+  - אני צריכה ללכת
+  pos: phrase
+  audio: []
+  introducedIn: u23.l1
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.laazem_ashtghil
+  kind: chunk
+  importance: 2
+  text:
+    ar: لازم أشتغل
+    heTranslit: לַאזִם אַשְׁתְעֵ'ל
+  he:
+  - אני צריך לעבוד
+  - אני צריכה לעבוד
+  pos: phrase
+  audio: []
+  introducedIn: u23.l1
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.laazem_tistanna
+  kind: chunk
+  importance: 4
+  text:
+    ar: لازم تستنّى / لازم تستنّي
+    heTranslit: לַאזִם תִסְתַנַּא / לַאזִם תִסְתַנִּי
+    byGender:
+      m:
+        ar: لازم تستنّى
+        heTranslit: לַאזִם תִסְתַנַּא
+      f:
+        ar: لازم تستنّي
+        heTranslit: לַאזִם תִסְתַנִּי
+  he:
+  - אתה צריך לחכות
+  - את צריכה לחכות
+  pos: phrase
+  audio: []
+  introducedIn: u23.l1
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mish_laazem
+  kind: chunk
+  importance: 3
+  text:
+    ar: مش لازم
+    heTranslit: מִש לַאזִם
+  he:
+  - לא חייבים
+  - אין צורך
+  pos: phrase
+  audio: []
+  introducedIn: u23.l1
+  tags:
+  - u23
+  reviewStatus: draft
+- id: f.baqdar_X
+  kind: frame
+  importance: 3
+  text:
+    ar: بقدر ___ / بتقدر ___؟
+    heTranslit: בַּאְדַר ___ / בְּתִאְדַר ___?
+  he:
+  - אני יכול ___
+  - אני יכולה ___
+  - אתה יכול ___?
+  audio: []
+  introducedIn: u23.l2
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.baqdar
+  kind: chunk
+  importance: 3
+  text:
+    ar: بقدر
+    heTranslit: בַּאְדַר
+  he:
+  - אני יכול
+  - אני יכולה
+  pos: phrase
+  msaContrast:
+    ar: أستطيع
+    note: נשמע כמו ספר; אומרים بقدر
+  hearAlso:
+  - ar: بقدر
+    heTranslit: בַּגְדַר
+    region: כפרי/בדואי (ق=g)
+  - ar: بكدر
+    heTranslit: בַּכְדַר
+    region: כפרי (ق=k)
+  audio: []
+  introducedIn: u23.l2
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.btiqdar
+  kind: chunk
+  importance: 3
+  text:
+    ar: بتقدر؟ / بتقدري؟
+    heTranslit: בְּתִאְדַר? / בְּתִאְדְרִי?
+    byGender:
+      m:
+        ar: بتقدر؟
+        heTranslit: בְּתִאְדַר?
+      f:
+        ar: بتقدري؟
+        heTranslit: בְּתִאְדְרִי?
+  he:
+  - אתה יכול?
+  - את יכולה?
+  pos: phrase
+  audio: []
+  introducedIn: u23.l2
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.ma_baqdar
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما بقدر
+    heTranslit: מַא בַּאְדַר
+  he:
+  - אני לא יכול
+  - אני לא יכולה
+  pos: phrase
+  audio: []
+  introducedIn: u23.l2
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.baqdar_aji
+  kind: chunk
+  importance: 4
+  text:
+    ar: بقدر أجي
+    heTranslit: בַּאְדַר אַגִ'י
+  he:
+  - אני יכול לבוא
+  - אני יכולה לבוא
+  pos: phrase
+  audio: []
+  introducedIn: u23.l2
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.baqdar_ahki
+  kind: chunk
+  importance: 4
+  text:
+    ar: بقدر أحكي
+    heTranslit: בַּאְדַר אַחְכִּי
+  he:
+  - אני יכול לדבר
+  - אני יכולה לדבר
+  pos: phrase
+  audio: []
+  introducedIn: u23.l2
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.biqdar
+  kind: chunk
+  importance: 3
+  text:
+    ar: بيقدر / بتقدر
+    heTranslit: בִּיאְדַר / בְּתִאְדַר
+    byGender:
+      m:
+        ar: بيقدر
+        heTranslit: בִּיאְדַר
+      f:
+        ar: بتقدر
+        heTranslit: בְּתִאְדַר
+  he:
+  - הוא יכול
+  - היא יכולה
+  pos: phrase
+  audio: []
+  introducedIn: u23.l2
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.mumkin
+  kind: word
+  importance: 4
+  text:
+    ar: ممكن
+    heTranslit: מֻמְכִּן
+  he:
+  - אפשר
+  - ייתכן
+  pos: particle
+  msaContrast:
+    ar: يمكن
+    note: נשמע כמו חדשות; אומרים ممكن
+  audio: []
+  introducedIn: u23.l3
+  tags:
+  - u23
+  reviewStatus: draft
+- id: f.mumkin_X
+  kind: frame
+  importance: 3
+  text:
+    ar: ممكن ___؟
+    heTranslit: מֻמְכִּן ___?
+  he:
+  - אפשר ___?
+  audio: []
+  introducedIn: u23.l3
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mumkin_aji
+  kind: chunk
+  importance: 3
+  text:
+    ar: ممكن أجي؟
+    heTranslit: מֻמְכִּן אַגִ'י?
+  he:
+  - אפשר שאבוא?
+  pos: phrase
+  audio: []
+  introducedIn: u23.l3
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mumkin_adkhul
+  kind: chunk
+  importance: 4
+  text:
+    ar: ممكن أدخل؟
+    heTranslit: מֻמְכִּן אַדְח'ֻל?
+  he:
+  - אפשר להיכנס?
+  pos: phrase
+  audio: []
+  introducedIn: u23.l3
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.masmooh
+  kind: word
+  importance: 4
+  text:
+    ar: مسموح
+    heTranslit: מַסְמוּח
+  he:
+  - מותר
+  pos: adj
+  audio: []
+  introducedIn: u23.l3
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mish_masmooh
+  kind: chunk
+  importance: 4
+  text:
+    ar: مش مسموح
+    heTranslit: מִש מַסְמוּח
+  he:
+  - לא מותר
+  pos: phrase
+  audio: []
+  introducedIn: u23.l3
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mish_mumkin
+  kind: chunk
+  importance: 4
+  text:
+    ar: مش ممكن
+    heTranslit: מִש מֻמְכִּן
+  he:
+  - אי אפשר
+  - לא אפשרי
+  pos: phrase
+  audio: []
+  introducedIn: u23.l3
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.mamnoo3
+  kind: word
+  importance: 4
+  text:
+    ar: ممنوع
+    heTranslit: מַמְנוּע
+  he:
+  - אסור
+  pos: adj
+  msaContrast:
+    ar: يُمنع
+    note: נשמע כמו שלט כתוב; בפה אומרים ممنوع
+  audio: []
+  introducedIn: u23.l4
+  tags:
+  - u23
+  reviewStatus: draft
+- id: f.mamnoo3_X
+  kind: frame
+  importance: 3
+  text:
+    ar: ممنوع ___
+    heTranslit: מַמְנוּע ___
+  he:
+  - אסור ___
+  audio: []
+  introducedIn: u23.l4
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mamnoo3_tdakhkhin
+  kind: chunk
+  importance: 4
+  text:
+    ar: ممنوع تدخّن
+    heTranslit: מַמְנוּע תְּדַח'ֵּן
+  he:
+  - אסור לעשן
+  pos: phrase
+  audio: []
+  introducedIn: u23.l4
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mamnoo3_takol
+  kind: chunk
+  importance: 3
+  text:
+    ar: ممنوع تاكل
+    heTranslit: מַמְנוּע תַאכוֹל
+  he:
+  - אסור לאכול
+  pos: phrase
+  audio: []
+  introducedIn: u23.l4
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.mudtarr
+  kind: word
+  importance: 4
+  text:
+    ar: مضطرّ / مضطرّة
+    heTranslit: מֻצְ'טַר / מֻצְ'טַרַּה
+    byGender:
+      m:
+        ar: مضطرّ
+        heTranslit: מֻצְ'טַר
+      f:
+        ar: مضطرّة
+        heTranslit: מֻצְ'טַרַּה
+  he:
+  - נאלץ
+  - נאלצת
+  pos: adj
+  audio: []
+  introducedIn: u23.l4
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.mudtarr_arooh
+  kind: chunk
+  importance: 3
+  text:
+    ar: مضطرّ أروح / مضطرّة أروح
+    heTranslit: מֻצְ'טַר אַרוּח / מֻצְ'טַרַּה אַרוּח
+    byGender:
+      m:
+        ar: مضطرّ أروح
+        heTranslit: מֻצְ'טַר אַרוּח
+      f:
+        ar: مضطرّة أروح
+        heTranslit: מֻצְ'טַרַּה אַרוּח
+  he:
+  - אני נאלץ ללכת
+  - אני נאלצת ללכת
+  pos: phrase
+  audio: []
+  introducedIn: u23.l4
+  tags:
+  - u23
+  reviewStatus: draft
+- id: g.modal_neg
+  kind: grammar
+  importance: 5
+  text:
+    ar: ما بقدر · مش لازم · مش مسموح · ممنوع
+    heTranslit: מַא בַּאְדַר · מִש לַאזִם · מִש מַסְמוּח · מַמְנוּע
+  he:
+  - אני לא יכול · לא חייבים · לא מותר · אסור
+  audio: []
+  introducedIn: u23.l4
+  tags:
+  - u23
+  reviewStatus: draft
+- id: w.bakeer
+  kind: word
+  importance: 3
+  text:
+    ar: بكّير
+    heTranslit: בַּכִּיר
+  he:
+  - מוקדם
+  pos: adv
+  audio: []
+  introducedIn: u23.l5
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.biddi_a3mal_maw3ed
+  kind: chunk
+  importance: 4
+  text:
+    ar: بدّي أعمل موعد
+    heTranslit: בִּדִּי אַעְמַל מַוְעֵד
+  he:
+  - אני רוצה לקבוע תור
+  pos: phrase
+  audio: []
+  introducedIn: u23.l5
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.laazem_ta3mal_maw3ed
+  kind: chunk
+  importance: 4
+  text:
+    ar: لازم تعمل موعد / لازم تعملي موعد
+    heTranslit: לַאזִם תִעְמַל מַוְעֵד / לַאזִם תִעְמְלִי מַוְעֵד
+    byGender:
+      m:
+        ar: لازم تعمل موعد
+        heTranslit: לַאזִם תִעְמַל מַוְעֵד
+      f:
+        ar: لازم تعملي موعد
+        heTranslit: לַאזִם תִעְמְלִי מַוְעֵד
+  he:
+  - אתה צריך לקבוע תור
+  - את צריכה לקבוע תור
+  pos: phrase
+  audio: []
+  introducedIn: u23.l5
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.abl_elmaw3ed_bnuss_sa3a
+  kind: chunk
+  importance: 4
+  text:
+    ar: قبل الموعد بنص ساعة
+    heTranslit: אַבְּל אִלְמַוְעֵד בְּנֻצּ סַאעַה
+  he:
+  - חצי שעה לפני התור
+  pos: phrase
+  audio: []
+  introducedIn: u23.l5
+  tags:
+  - u23
+  reviewStatus: draft
+- id: c.shu_laazem_a3mal
+  kind: chunk
+  importance: 4
+  text:
+    ar: شو لازم أعمل؟
+    heTranslit: שוּ לַאזִם אַעְמַל?
+  he:
+  - מה אני צריך לעשות?
+  - מה אני צריכה לעשות?
+  pos: phrase
+  audio: []
+  introducedIn: u23.l5
+  tags:
+  - u23
+  reviewStatus: draft

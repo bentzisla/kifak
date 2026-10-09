@@ -1,0 +1,264 @@
+id: u20.l5
+type: real_life
+newItems:
+- w.akeed
+- c.mish_akeed
+- c.yalla_nshoof
+reviewItems:
+- c.tamam
+- c.maa_issalame
+- w.ahwe
+- c.rah_aji
+- c.mish_rah
+- c.inshallah
+- c.boo3dak
+exercises:
+- kind: intro_card
+  item: w.akeed
+- kind: intro_card
+  item: c.mish_akeed
+- kind: intro_card
+  item: c.yalla_nshoof
+- kind: tip_card
+  titleHe: בטוח או לא בטוח
+  bodyHe: |-
+    {ar:أكيد} פירושו "בטוח", ו-{ar:مش أكيد} פירושו "לא בטוח".
+    {ar:يلّا نشوف} פירושו "נראה", וזו לא הבטחה.
+  examples:
+  - ar: أكيد
+    heTranslit: אַכִּיד
+  - ar: مش أكيد
+    heTranslit: מִש אַכִּיד
+  - ar: يلّا نشوف
+    heTranslit: יַלַּא נְשׁוּף
+- kind: tip_card
+  titleHe: מתי זה באמת כן
+  bodyHe: |-
+    {ar:إن شاء الله} לא תמיד אומר "כן".
+    מי שצריך תשובה סגורה אומר {ar:أكيد}.
+  examples:
+  - ar: إن شاء الله
+    heTranslit: אִנְשַאלְלַה
+  - ar: أكيد
+    heTranslit: אַכִּיד
+- kind: tile_build
+  promptHe: לא בטוח שאשחה
+  answer:
+    ar: مش أكيد رح أسبح.
+    heTranslit: מִש אַכִּיד רַח אַסְבַּח.
+  distractors:
+  - مبارح
+  - رحت
+  - بدّي
+- kind: what_would_you_say
+  situationHe: "שואלים אם {תבוא|תבואי} מחר, ו{אתה עוד לא יודע|את עוד לא יודעת}. לא מבטיחים. אומרים: נראה."
+  options:
+  - ar: أكيد رح أجي.
+    heTranslit: אַכִּיד רַח אַגִ'י.
+  - ar: يلّا نشوف.
+    heTranslit: יַלַּא נְשׁוּף.
+  - ar: مع السلامة.
+    heTranslit: מַע אִסַּלַאמֶה.
+  answer: 1
+- kind: speak
+  promptHe: אמרו שבטוח שתבואו.
+  target:
+    ar: أكيد رح أجي.
+    heTranslit: אַכִּיד רַח אַגִ'י.
+- kind: listen_select
+  prompt:
+    ar: مش أكيد رح أسبح.
+    heTranslit: מִש אַכִּיד רַח אַסְבַּח.
+  options:
+  - בטוח שאשחה
+  - לא אשחה
+  - לא בטוח שאשחה
+  - שחיתי אתמול
+  answer: 2
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلين! شو رح تعمل بكرا؟ / أهلين! شو رح تعملي بكرا؟
+      heTranslit: אַהְלֵין! שוּ רַח תִעְמַל בֻּכְּרַא? / אַהְלֵין! שוּ רַח תִעְמְלִי בֻּכְּרַא?
+      byGender:
+        m:
+          ar: أهلين! شو رح تعمل بكرا؟
+          heTranslit: אַהְלֵין! שוּ רַח תִעְמַל בֻּכְּרַא?
+        f:
+          ar: أهلين! شو رح تعملي بكرا؟
+          heTranslit: אַהְלֵין! שוּ רַח תִעְמְלִי בֻּכְּרַא?
+  - speaker: user
+    text:
+      ar: رح أروح على حيفا. رح أسبح.
+      heTranslit: רַח אַרוּח עַלַא חֵיפַא. רַח אַסְבַּח.
+    userTask: speak
+    hintHe: אמרו שתלכו לחיפה, ושתשחו
+  - speaker: samira
+    text:
+      ar: بعد بكرا؟
+      heTranslit: בַּעְד בֻּכְּרַא?
+  - speaker: user
+    text:
+      ar: بعد بكرا رح أروّح على البيت.
+      heTranslit: בַּעְד בֻּכְּרַא רַח אַרַוֵּח עַלַא אִלְבֵּית.
+    userTask: tile_build
+    hintHe: אמרו שמחרתיים תלכו הביתה
+    distractors:
+    - رايح
+    - مبارح
+    - رحت
+  - speaker: samira
+    text:
+      ar: إن شاء الله. أنا رح أجي على حيفا.
+      heTranslit: אִנְשַאלְלַה. אַנַא רַח אַגִ'י עַלַא חֵיפַא.
+  - speaker: user
+    text:
+      ar: أكيد. بوعدكِ. رح أشرب قهوة معكِ.
+      heTranslit: אַכִּיד. בּוּעְדִכּ. רַח אַשְרַבּ אַהְוֶה מַעִכּ.
+    userTask: speak
+    hintHe: אמרו בטוח, שאתם מבטיחים לה, ושתשתו איתה קפה
+  - speaker: samira
+    text:
+      ar: الأسبوع الجاي في الصيف. شو ناوي؟ / الأسبوع الجاي في الصيف. شو ناوية؟
+      heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי פִי אִצֵּיף. שוּ נַאוִי? / אִלְאֻסְבּוּע אִלְגַ'אי פִי אִצֵּיף. שוּ נַאוְיֶה?
+      byGender:
+        m:
+          ar: الأسبوع الجاي في الصيف. شو ناوي؟
+          heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי פִי אִצֵּיף. שוּ נַאוִי?
+        f:
+          ar: الأسبوع الجاي في الصيف. شو ناوية؟
+          heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי פִי אִצֵּיף. שוּ נַאוְיֶה?
+  - speaker: user
+    text:
+      ar: ناوي أروح على عكّا. مش رح أروح على الشغل. / ناوية أروح على عكّا. مش رح أروح على الشغل.
+      heTranslit: נַאוִי אַרוּח עַלַא עַכַּא. מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל. / נַאוְיֶה אַרוּח עַלַא עַכַּא. מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+      byGender:
+        m:
+          ar: ناوي أروح على عكّا. مش رح أروح على الشغل.
+          heTranslit: נַאוִי אַרוּח עַלַא עַכַּא. מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+        f:
+          ar: ناوية أروح على عكّا. مش رح أروح على الشغل.
+          heTranslit: נַאוְיֶה אַרוּח עַלַא עַכַּא. מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+    userTask: speak
+    hintHe: אמרו שאתם מתכוונים ללכת לעכו, ושלא תלכו לעבודה
+  - speaker: samira
+    text:
+      ar: يلّا نشوف!
+      heTranslit: יַלַּא נְשׁוּף!
+  - speaker: user
+    text:
+      ar: تمام، إن شاء الله. مع السلامة!
+      heTranslit: תַמַאם, אִנְשַאלְלַה. מַע אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: אמרו בסדר, בעזרת השם, והיפרדו
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: في الصيف رح أروح على حيفا.
+      heTranslit: פִי אִצֵּיף רַח אַרוּח עַלַא חֵיפַא.
+  - speaker: samira
+    text:
+      ar: ناوية أسبح على البحر.
+      heTranslit: נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
+  - speaker: samira
+    text:
+      ar: بعد بكرا رح أروح على عكّا كمان.
+      heTranslit: בַּעְד בֻּכְּרַא רַח אַרוּח עַלַא עַכַּא כַּמַאן.
+  - speaker: samira
+    text:
+      ar: "جودي قالت: رح أجي، إن شاء الله."
+      heTranslit: "ג'וּדִי אָאלַת: רַח אַגִ'י, אִנְשַאלְלַה."
+  - speaker: samira
+    text:
+      ar: "أنا قلت: أكيد. بوعدكِ."
+      heTranslit: "אַנַא אֻלְת: אַכִּיד. בּוּעְדִכּ."
+  - speaker: samira
+    text:
+      ar: الأسبوع الجاي في موعد في الناصرة.
+      heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי פִי מַוְעֵד פִי אִנַּאצְרַה.
+  - speaker: samira
+    text:
+      ar: كريم رح يروح على الناصرة.
+      heTranslit: כַּרִים רַח יְרוּח עַלַא אִנַּאצְרַה.
+  - speaker: samira
+    text:
+      ar: أنا مش رح أروح على الشغل.
+      heTranslit: אַנַא מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  - speaker: samira
+    text:
+      ar: بكرا رح أروّح على البيت.
+      heTranslit: בֻּכְּרַא רַח אַרַוֵּח עַלַא אִלְבֵּית.
+  - speaker: samira
+    text:
+      ar: رح آكل هناك، ورح أشرب قهوة.
+      heTranslit: רַח אַאכוֹל הֻנַאכּ, וְרַח אַשְרַבּ אַהְוֶה.
+  - speaker: samira
+    text:
+      ar: اليوم مش ناوية أروح. بدّي أرتاح.
+      heTranslit: אִלְיוֹם מִש נַאוְיֶה אַרוּח. בִּדִּי אַרְתַּאח.
+  - speaker: samira
+    text:
+      ar: يلّا نشوف. إن شاء الله منيح.
+      heTranslit: יַלַּא נְשׁוּף. אִנְשַאלְלַה מְנִיח.
+- kind: read_select
+  prompt:
+    ar: في الصيف رح أروح على حيفا.
+    heTranslit: פִי אִצֵּיף רַח אַרוּח עַלַא חֵיפַא.
+  options:
+  - בקיץ היא תלך לחיפה
+  - בקיץ היא תלך לעבודה
+  - בקיץ היא תלך לתל אביב
+  - בקיץ היא תלך לבית הספר
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: ناوية أسبح على البحر.
+    heTranslit: נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
+  options:
+  - היא הולכת לעבודה
+  - היא מתכוונת לשחות בים
+  - היא לא תשחה
+  - היא נשארת בבית
+  answer: 1
+- kind: read_select
+  prompt:
+    ar: بعد بكرا رح أروح على عكّا كمان.
+    heTranslit: בַּעְד בֻּכְּרַא רַח אַרוּח עַלַא עַכַּא כַּמַאן.
+  options:
+  - אין תוכנית
+  - היא תלך לעבודה
+  - כרים בא היום
+  - היא תלך גם לעכו
+  answer: 3
+- kind: tile_build_he
+  prompt:
+    ar: أنا مش رح أروح على الشغل.
+    heTranslit: אַנַא מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  answerHe: אני לא אלך לעבודה
+  distractorsHe:
+  - הלכתי
+  - אתמול
+  - עכשיו
+- kind: tile_build_he
+  prompt:
+    ar: "جودي قالت: رح أجي، إن شاء الله."
+    heTranslit: "ג'וּדִי אָאלַת: רַח אַגִ'י, אִנְשַאלְלַה."
+  answerHe: "ג'ודי אמרה: אני אבוא, בעזרת השם"
+  distractorsHe:
+  - לא
+  - הלכה
+  - אתמול
+- kind: speak_respond
+  questionAudio:
+    ar: شو رح تعمل سميرة في الصيف؟
+    heTranslit: שוּ רַח תִעְמַל סַמִירַה פִי אִצֵּיף?
+  expected:
+  - ar: رح أروح على حيفا.
+    heTranslit: רַח אַרוּח עַלַא חֵיפַא.
+  - ar: ناوية أسبح على البحر.
+    heTranslit: נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
+  - ar: مش رح أروح على الشغل.
+    heTranslit: מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  promptHe: "ספרו על הקיץ של סמירה: לאן היא תלך, מה היא מתכוונת לעשות בים, ומה היא לא תעשה בעבודה."

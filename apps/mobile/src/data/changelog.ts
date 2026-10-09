@@ -6,6 +6,16 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.5.0',
+    date: '2026-10-09',
+    items: [
+      'סקשן 3 נפתח: "לספר ולתכנן", שמונה יחידות חדשות (17 עד 24)',
+      'עבר (מה עשית אתמול?), שלילה, עתיד (מה תעשה מחר?), תיאור אנשים ומקומות, "הייתי" ו"היה לי", צריך / יכול / מותר, וחיבור משפטים לסיפור',
+      'בסוף הסקשן: שיחת סיכום על סוף השבוע ועל התוכניות לשבוע הבא',
+      'לדמויות הנשיות יש קול חדש, קרוב יותר לדיבור פלסטיני',
+    ],
+  },
+  {
     version: '1.4.1',
     date: '2026-10-09',
     items: [

@@ -15,7 +15,7 @@ items:
   reviewStatus: draft
 - id: w.ghurfe
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: غرفة
     heTranslit: ע'ֻרְפֶה
@@ -83,7 +83,7 @@ items:
   reviewStatus: draft
 - id: w.madrase
   kind: word
-  importance: 3
+  importance: 4
   text:
     ar: مدرسة
     heTranslit: מַדְרַסֶה
@@ -254,7 +254,7 @@ items:
   reviewStatus: draft
 - id: c.ma3ak
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: معك / معكِ
     heTranslit: מַעַכּ / מַעִכּ
@@ -297,7 +297,7 @@ items:
   reviewStatus: draft
 - id: c.ili
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: إلي
     heTranslit: אִלִי
@@ -375,7 +375,7 @@ items:
   reviewStatus: draft
 - id: c.illi
   kind: chunk
-  importance: 3
+  importance: 1
   text:
     ar: اللي
     heTranslit: אִלִּי
@@ -393,7 +393,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_arawweh
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: بدّي أروّح
     heTranslit: בִּדִּי אַרַוֵּח
@@ -428,7 +428,7 @@ items:
   reviewStatus: draft
 - id: w.ijtimaa3
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: اجتماع
     heTranslit: אִגְ'תִמַאע
@@ -470,7 +470,7 @@ items:
   reviewStatus: draft
 - id: w.risale
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: رسالة
     heTranslit: רִסַאלֶה
@@ -502,7 +502,7 @@ items:
   reviewStatus: draft
 - id: c.fiha
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: فيها / فيه
     heTranslit: פִיהַא / פִיה
@@ -517,7 +517,7 @@ items:
   reviewStatus: draft
 - id: c.3aleeh
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: عليه / عليها
     heTranslit: עַלֵיה / עַלֵיהַא

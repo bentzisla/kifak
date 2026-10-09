@@ -1,0 +1,127 @@
+id: u18.l4
+type: frame
+newItems:
+- c.aal
+- c.ult
+- c.aalet
+- c.ulna
+- c.aalu
+- c.hakeet
+- c.haka
+reviewItems:
+- w.arabi
+- w.ibri
+- w.mneeh
+- w.mabsoot
+- w.shway
+- w.baas
+- w.soo
+- c.ruht
+exercises:
+- kind: intro_card
+  item: c.aal
+  explainHe: '{ar:قال} פירושה "הוא אמר". האות ق נשמעת כמו אל"ף ולא כמו ק, ובדרך כלל אחריה בא משפט מצוטט.'
+- kind: intro_card
+  item: c.ult
+- kind: intro_card
+  item: c.aalet
+- kind: intro_card
+  item: c.ulna
+- kind: intro_card
+  item: c.aalu
+- kind: intro_card
+  item: c.hakeet
+  explainHe: '{ar:حكيت} פירושה "דיברתי" או "סיפרתי". התנועה האחרונה ארוכה, כמו ב"בכיתי".'
+- kind: intro_card
+  item: c.haka
+  explainHe: '{ar:حكى} פירושה "הוא סיפר", ו-{ar:حكت} פירושה "היא סיפרה". אצלה היוד נופלת.'
+- kind: tip_card
+  titleHe: איך אומרים "אמרתי"
+  bodyHe: |-
+    {ar:قال} פירושה "הוא אמר". האות ق נשמעת כמו אל"ף, ולא כמו ק.
+    {ar:قلت} פירושה "אמרתי", ו-{ar:قالت} פירושה "היא אמרה".
+    {ar:قلنا} פירושה "אמרנו", ו-{ar:قالوا} פירושה "הם אמרו".
+  examples:
+  - ar: "كريم قال: أنا رحت."
+    heTranslit: "כַּרִים אָאל: אַנַא רֻחְת."
+  - ar: "قال: أنا رحت."
+    heTranslit: "אָאל: אַנַא רֻחְת."
+  - ar: "كريم قال: رحت."
+    heTranslit: "כַּרִים אָאל: רֻחְת."
+  - ar: "أنا قلت: منيح."
+    heTranslit: "אַנַא אֻלְת: מְנִיח."
+- kind: tip_card
+  titleHe: איך אומרים "דיברתי"
+  bodyHe: |-
+    {ar:حكيت} פירושה "דיברתי" או "סיפרתי".
+    {ar:حكى} פירושה "הוא סיפר", ו-{ar:حكت} פירושה "היא סיפרה".
+    אין לבלבל אותה עם "לחכות". שם אומרים {ar:استنّى}.
+  examples:
+  - ar: أنا حكيت عربيّ.
+    heTranslit: אַנַא חַכֵּית עַרַבִּי.
+  - ar: جودي حكت عبريّ.
+    heTranslit: ג'וּדִי חַכַּת עִבְּרִי.
+- kind: listen_select
+  prompt: c.aalet
+  options:
+  - היא אמרה
+  - הוא אמר
+  - אמרתי
+  - אמרו
+  answer: 0
+- kind: listen_select
+  prompt: c.aalu
+  options:
+  - אמרתי
+  - אמרנו
+  - אמרו
+  - הוא אמר
+  answer: 2
+- kind: listen_select
+  prompt: c.ulna
+  options:
+  - אנחנו אמרנו
+  - אני אמרתי
+  - היא אמרה
+  - הם אמרו
+  answer: 0
+- kind: tile_build
+  promptHe: "כרים אמר: אני הלכתי"
+  answer:
+    ar: "كريم قال: أنا رحت"
+    heTranslit: "כַּרִים אָאל: אַנַא רֻחְת"
+  distractors:
+  - جيت
+  - شفت
+  - حكيت
+- kind: tile_build
+  promptHe: ג'ודי דיברה עברית
+  answer:
+    ar: جودي حكت عبريّ
+    heTranslit: ג'וּדִי חַכַּת עִבְּרִי
+  distractors:
+  - حكيت
+  - قالت
+  - عربيّ
+- kind: tile_build
+  promptHe: אני דיברתי ערבית
+  answer:
+    ar: أنا حكيت عربيّ
+    heTranslit: אַנַא חַכֵּית עַרַבִּי
+  distractors:
+  - عبريّ
+  - قلت
+  - شفت
+- kind: speak
+  promptHe: "אמרו בקול: אני אמרתי: בסדר."
+  target:
+    ar: "أنا قلت: منيح"
+    heTranslit: "אַנַא אֻלְת: מְנִיח"
+- kind: speak_respond
+  questionAudio:
+    ar: شو قال كريم؟
+    heTranslit: שוּ אָאל כַּרִים?
+  promptHe: 'סמירה שואלת מה כרים אמר. ענו: כרים אמר: "אני הלכתי".'
+  expected:
+  - ar: "كريم قال: أنا رحت."
+    heTranslit: "כַּרִים אָאל: אַנַא רֻחְת."

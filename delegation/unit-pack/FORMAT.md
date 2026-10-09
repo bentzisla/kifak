@@ -98,6 +98,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   gapIndex: 4                # 0-based word index (أنا=0 اسمي=1 سميرة=2 أنا=3 طالبة=4)
   options: [طالب, طالبة, معلّم]   # the correct word + wrong ones
   answer: 1                  # index of the correct word in options
+  meaningHe: קוראים לי סמירה. אני סטודנטית   # REQUIRED: Hebrew meaning of the full sentence, shown above it so only one option fits
 - kind: what_would_you_say   # situation -> pick the right Arabic
   situationHe: מציעים לך סוכר ו{אתה|את} לא רוצה.
   options: [ArText, ...]
@@ -150,6 +151,9 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
    - Layout is by lines: one sentence per line, written with `|-` and real line breaks. A list of forms is one `- ` line per form (`- {ar:بدّي} = אני רוצה`). Never one long paragraph.
    - Arabic inside Hebrew text is always `{ar:…}`. No raw Arabic in Hebrew prose.
    - If you doubt a card is clear, shorten it and add a concrete example instead of more text.
+   - Never mention internal codes in learner-facing text (`U14`, `L3`, item ids, "שאלה 5"). Say "כבר למדנו" instead.
+   - Write full natural Hebrew sentences, also in `explainHe`: `{ar:تمّ} פירושה "פה", ולא "נגמר".`, not telegraphic `{ar:تمّ} = פה. לא נגמר.`
+   - A story or dialogue has at most two speakers. A character talking about someone else uses the third person.
 3. **Distractors** (`tile_build` etc.): same type of word, already learned, never a valid synonym of the answer and never the other gender form of the answer. 2-4 per exercise.
 4. **Typing/tiles:** put every accepted alternative in `alsoAccept` / `answers`. A sentence with an optional word (a name) must not require it unless the prompt asks for it.
 5. Keep `listen_select` options to 4 short Hebrew options, one clearly correct. Mix the position of the correct `answer`.

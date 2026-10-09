@@ -1,0 +1,139 @@
+id: u18.l1
+type: intro
+newItems:
+- f.ween_ruht
+- f.raah_3ala_X
+- c.raah
+- c.raahet
+- c.ruhti
+- c.ruhna
+- c.raahu
+reviewItems:
+- c.ruht
+- w.raayeh
+- w.3ala
+- w.ween
+- w.haifa
+- w.akka
+- w.bayt
+- w.shughol
+- w.madrase
+- w.baas
+- w.mbareh
+exercises:
+- kind: intro_card
+  item: f.ween_ruht
+- kind: intro_card
+  item: f.raah_3ala_X
+- kind: intro_card
+  item: c.raah
+  explainHe: '{ar:راح} פירושה "הוא הלך". יש בה הברה ארוכה, ולכן היא שונה מהסמן {ar:رح}.'
+- kind: intro_card
+  item: c.raahet
+- kind: intro_card
+  item: c.ruhti
+  explainHe: '{ar:رحتي} פירושה "את הלכת", ופונים בה לאישה. היא לא "הלכתי".'
+- kind: intro_card
+  item: c.ruhna
+- kind: intro_card
+  item: c.raahu
+- kind: tip_card
+  titleHe: איך אומרים "הלכתי"
+  bodyHe: |-
+    כדי לומר "הלכתי" אומרים {ar:أنا رحت}.
+    {ar:رحتي} פירושה "את הלכת", ולא "הלכתי".
+    {ar:هو راح} פירושה "הוא הלך", ו-{ar:هي راحت} פירושה "היא הלכה".
+    {ar:إحنا رحنا} פירושה "הלכנו", ו-{ar:هم راحوا} פירושה "הם הלכו".
+  examples:
+  - ar: هو راح على الشغل.
+    heTranslit: הֻוֶּה רַאח עַלַא אִשֻּׁע'וֹל.
+  - ar: جودي راحت على حيفا.
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא.
+  - ar: إحنا رحنا على حيفا.
+    heTranslit: אִחְנַא רֻחְנַא עַלַא חֵיפַא.
+- kind: listen_select
+  prompt: c.raahet
+  options:
+  - הוא הלך
+  - היא הלכה
+  - אני הלכתי
+  - הלכנו
+  answer: 1
+- kind: listen_select
+  prompt: c.ruhna
+  options:
+  - הלכו
+  - הוא הלך
+  - הלכנו
+  - הלכת לאישה
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: راح
+      heTranslit: רַאח
+    he: הוא הלך
+  - ar:
+      ar: راحت
+      heTranslit: רַאחַת
+    he: היא הלכה
+  - ar:
+      ar: رحنا
+      heTranslit: רֻחְנַא
+    he: הלכנו
+  - ar:
+      ar: راحوا
+      heTranslit: רַאחוּ
+    he: הלכו
+  - ar:
+      ar: رحتي
+      heTranslit: רֻחְתִי
+    he: הלכת (לאישה)
+- kind: translate_select
+  promptHe: הם הלכו
+  options:
+  - ar: راحت
+    heTranslit: רַאחַת
+  - ar: رحنا
+    heTranslit: רֻחְנַא
+  - ar: راحوا
+    heTranslit: רַאחוּ
+  - ar: رحتي
+    heTranslit: רֻחְתִי
+  answer: 2
+- kind: tile_build
+  promptHe: ג'ודי הלכה לחיפה
+  answer:
+    ar: جودي راحت على حيفا
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא
+  distractors:
+  - رحنا
+  - البيت
+  - الشغل
+- kind: tile_build
+  promptHe: הוא הלך לעבודה
+  answer:
+    ar: هو راح على الشغل
+    heTranslit: הֻוֶּה רַאח עַלַא אִשֻּׁע'וֹל
+  distractors:
+  - رحنا
+  - حيفا
+  - عكّا
+- kind: speak
+  promptHe: מדברים עם גבר. אמרו בקול ושאלו אותו לאן הלך.
+  target:
+    ar: وين رحت؟
+    heTranslit: וֵין רֻחְת?
+- kind: what_would_you_say
+  situationHe: שאלו אתכם לאן הלכתם, והלכתם הביתה. מה תגידו?
+  options:
+  - ar: رحت على البيت
+    heTranslit: רֻחְת עַלַא אִלְבֵּית
+  - ar: راح على البيت
+    heTranslit: רַאח עַלַא אִלְבֵּית
+  - ar: رحتي على البيت
+    heTranslit: רֻחְתִי עַלַא אִלְבֵּית
+  - ar: وين رحت؟
+    heTranslit: וֵין רֻחְת?
+  answer: 0
+  explainHe: כשמדברים על עצמי אומרים {ar:رحت}. {ar:راح} פירושה "הוא הלך", ו-{ar:رحتي} פירושה "את הלכת".

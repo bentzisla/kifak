@@ -1,0 +1,133 @@
+id: u23.l1
+type: grammar
+newItems:
+- g.modal_verb
+- w.laazem
+- f.laazem_X
+- c.laazem_arooh
+- c.laazem_ashtghil
+- c.laazem_tistanna
+- c.mish_laazem
+reviewItems:
+- c.rah_arooh
+- c.biddi_artah
+- w.bukra
+- w.elyom
+- c.3ind_doktor
+- c.sawa
+exercises:
+- kind: intro_card
+  item: g.modal_verb
+- kind: intro_card
+  item: w.laazem
+- kind: intro_card
+  item: f.laazem_X
+- kind: intro_card
+  item: c.laazem_arooh
+- kind: intro_card
+  item: c.laazem_ashtghil
+- kind: intro_card
+  item: c.laazem_tistanna
+- kind: intro_card
+  item: c.mish_laazem
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: לא חייבים זה לא אסור
+  bodyHe: |-
+    {ar:مش لازم} פירושו שאין צורך לעשות משהו.
+    אין כאן שום איסור.
+    {ar:مش لازم تستنّى} פירושו שאתה לא חייב לחכות.
+    אם משהו אסור, אומרים {ar:ممنوع}.
+  examples:
+  - ar: مش لازم تستنّى
+    heTranslit: מִש לַאזִם תִסְתַנַּא
+- kind: listen_select
+  prompt: c.laazem_arooh
+  options:
+  - אני {צריך|צריכה} לעבוד
+  - אני {יכול|יכולה} ללכת
+  - אני {צריך|צריכה} ללכת
+  - אני לא {חייב|חייבת} ללכת
+  answer: 2
+- kind: listen_select
+  prompt: c.laazem_ashtghil
+  options:
+  - אני {צריך|צריכה} לעבוד
+  - אני {צריך|צריכה} לחכות
+  - אני לא {חייב|חייבת} לעבוד
+  - אנחנו צריכים ללכת
+  answer: 0
+- kind: listen_select
+  prompt: c.mish_laazem
+  options:
+  - אסור
+  - אין צורך
+  - אני לא יכול
+  - חייבים
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar: &a2
+      ar: لازم أروح.
+      heTranslit: לַאזִם אַרוּח.
+    he: אני {צריך|צריכה} ללכת
+  - ar:
+      ar: لازم تستنّى
+      heTranslit: לַאזִם תִסְתַנַּא
+    he: אתה צריך לחכות
+  - ar: &a3
+      ar: مش لازم
+      heTranslit: מִש לַאזִם
+    he: אין צורך
+  - ar: &a1
+      ar: لازم نروح
+      heTranslit: לַאזִם נְרוּח
+    he: אנחנו צריכים ללכת
+- kind: translate_select
+  promptHe: אני {צריך|צריכה} לעבוד
+  options:
+  - ar: لازم أشتغل
+    heTranslit: לַאזִם אַשְׁתְעֵ'ל
+  - ar: لازم أروح
+    heTranslit: לַאזִם אַרוּח
+  - ar: لازم تستنّى
+    heTranslit: לַאזִם תִסְתַנַּא
+  - *a1
+  answer: 0
+- kind: tile_build
+  promptHe: היום אני {צריך|צריכה} לעבוד
+  answer:
+    ar: لازم أشتغل اليوم.
+    heTranslit: לַאזִם אַשְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم لازم أشتغل.
+    heTranslit: אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.
+  distractors:
+  - مش
+  - أروح
+  - تستنّى
+- kind: tile_build
+  promptHe: מחר אני {צריך|צריכה} ללכת לעבודה
+  answer:
+    ar: لازم أروح على الشغل بكرا.
+    heTranslit: לַאזִם אַרוּח עַלַא אִשֻּׁע'וֹל בֻּכְּרַא.
+  alsoAccept:
+  - ar: بكرا لازم أروح على الشغل.
+    heTranslit: בֻּכְּרַא לַאזִם אַרוּח עַלַא אִשֻּׁע'וֹל.
+  - ar: لازم أروح بكرا على الشغل.
+    heTranslit: לַאזִם אַרוּח בֻּכְּרַא עַלַא אִשֻּׁע'וֹל.
+  distractors:
+  - مش
+  - تروح
+  - هون
+- kind: speak
+  target: *a2
+  promptHe: אמרו בקול שאתם {צריכים|צריכות} ללכת.
+- kind: what_would_you_say
+  situationHe: שואלים אם {אתה צריך|את צריכה} לחכות, ו{אתה|את} רוצה לומר שאין צורך.
+  options:
+  - *a2
+  - *a3
+  - *a1
+  answer: 1
+  explainHe: '{ar:مش لازم} פירושו "אין צורך", ולא "אסור".'

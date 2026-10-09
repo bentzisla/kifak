@@ -241,7 +241,7 @@ items:
   reviewStatus: draft
 - id: w.haleeb
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: حليب
     heTranslit: חַלִיב
@@ -298,7 +298,7 @@ items:
 # TODO(native): بدّك شي كمان؟ — is شي without كمان also complete?
 - id: w.shi
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: شي
     heTranslit: שִי
@@ -555,7 +555,7 @@ items:
 # TODO(native): بدّها — biddha or bidha (single dal)? Spelling with shadda kept.
 - id: w.biddha
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: بدّها
     heTranslit: בִּדְּהַא
@@ -582,7 +582,7 @@ items:
 # TODO(native): ما بدّي — very common (without مش)? Is مش بدّي also heard?
 - id: c.ma_biddi
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: ما بدّي ___
     heTranslit: מַא בִּדִּי ___

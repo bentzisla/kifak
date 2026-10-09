@@ -1,0 +1,117 @@
+id: u24.l2
+type: frame
+newItems:
+- w.3ashaan
+- f.3ashaan_X
+- f.laannu_X
+- c.3ashaan_hek
+- c.3ashaan_shu
+- c.3ashaan_ashoof
+- c.3ashaan_artah
+reviewItems:
+- c.3ind_doktor
+- c.endi_sukhune
+- c.biddi_artah
+- w.hek
+- w.ta3baan
+- c.kunt
+- c.ruht
+- c.laannu
+exercises:
+- kind: intro_card
+  item: w.3ashaan
+- kind: intro_card
+  item: f.3ashaan_X
+- kind: intro_card
+  item: f.laannu_X
+- kind: intro_card
+  item: c.3ashaan_hek
+- kind: intro_card
+  item: c.3ashaan_shu
+- kind: intro_card
+  item: c.3ashaan_ashoof
+- kind: intro_card
+  item: c.3ashaan_artah
+- kind: tip_card
+  titleHe: כי וכדי
+  bodyHe: |-
+    {ar:لأنّو} פירושה "כי", והיא באה לפני משפט שלם.
+    {ar:عشان} פירושה "כדי", והיא באה לפני פועל.
+    {ar:عشان هيك} פירושה "בגלל זה".
+  examples:
+  - ar: رحت عند الدكتور لأنّو عندي سخونة.
+    heTranslit: רֻחְת עִנְד אִדֹּכְּתוֹר לַאַנּוּ עִנְדִי סֻח'וּנֶה.
+  - ar: رحت عشان أشوف الدكتور.
+    heTranslit: רֻחְת עַשַּׁאן אַשׁוּף אִדֹּכְּתוֹר.
+- kind: listen_select
+  prompt: c.3ashaan_hek
+  options:
+  - כי
+  - בשביל מה
+  - בגלל זה
+  - למה
+  answer: 2
+- kind: tile_build
+  promptHe: הלכתי לרופא כי יש לי חום
+  answer:
+    ar: رحت عند الدكتور لأنّو عندي سخونة.
+    heTranslit: רֻחְת עִנְד אִדֹּכְּתוֹר לַאַנּוּ עִנְדִי סֻח'וּנֶה.
+  distractors:
+  - بعد
+  - بكرا
+  - ما
+- kind: tile_build
+  promptHe: הלכתי לים כדי לשחות
+  answer:
+    ar: رحت على البحر عشان أسبح.
+    heTranslit: רֻחְת עַלַא אִלְבַּחְר עַשַּׁאן אַסְבַּח.
+  distractors:
+  - قبل
+  - بكرا
+  - بعد
+- kind: fill_gap
+  sentence:
+    ar: رحت على البيت عشان أرتاح.
+    heTranslit: רֻחְת עַלַא אִלְבֵּית עַשַּׁאן אַרְתַּאח.
+  gapIndex: 3
+  options:
+  - لأنّو
+  - بس
+  - عشان
+  answer: 2
+  meaningHe: הלכתי הביתה כדי לנוח.
+  explainHe: אחרי המילה הזאת בא פועל, ולכן מתאימה {ar:عشان}.
+- kind: type_ar
+  promptHe: הלכתי כדי לנוח
+  answers:
+  - رحت عشان أرتاح
+- kind: speak
+  target:
+    ar: رحت عشان أشوف أخوي.
+    heTranslit: רֻחְת עַשַּׁאן אַשׁוּף אַח'וּי.
+  promptHe: אמרו בקול שהלכתם כדי לראות את אחיכם.
+- kind: speak_respond
+  questionAudio:
+    ar: ليش رحت عند الدكتور؟ / ليش رحتي عند الدكتور؟
+    heTranslit: לֵיש רֻחְת עִנְד אִדֹּכְּתוֹר? / לֵיש רֻחְתִי עִנְד אִדֹּכְּתוֹר?
+    byGender:
+      m:
+        ar: ليش رحت عند الدكتور؟
+        heTranslit: לֵיש רֻחְת עִנְד אִדֹּכְּתוֹר?
+      f:
+        ar: ليش رحتي عند الدكتور؟
+        heTranslit: לֵיש רֻחְתִי עִנְד אִדֹּכְּתוֹר?
+  expected:
+  - ar: لأنّو عندي سخونة.
+    heTranslit: לַאַנּוּ עִנְדִי סֻח'וּנֶה.
+  - ar: عندي سخونة.
+    heTranslit: עִנְדִי סֻח'וּנֶה.
+  - ar: رحت لأنّو عندي سخونة.
+    heTranslit: רֻחְת לַאַנּוּ עִנְדִי סֻח'וּנֶה.
+  - ar: عشان عندي سخونة.
+    heTranslit: עַשַּׁאן עִנְדִי סֻח'וּנֶה.
+  promptHe: שואלים אתכם למה הלכתם לרופא. ענו בקול שיש לכם חום.
+- kind: listen_type
+  audio: c.3ashaan_artah
+  answers:
+  - عشان أرتاح

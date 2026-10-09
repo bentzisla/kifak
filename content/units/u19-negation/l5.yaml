@@ -1,0 +1,269 @@
+id: u19.l5
+type: real_life
+newItems:
+- c.wala_ishi
+- c.ma_fi_wala_ishi
+- c.ma_zabat
+- c.lesh_ma
+reviewItems:
+- c.ma_fi
+- w.laa
+- w.shi
+- w.ta3baan
+- c.ma_fhimt
+- c.ma_ba3ref
+- c.shu_saar
+- c.surt
+- c.maa_issalame
+exercises:
+- kind: intro_card
+  item: c.wala_ishi
+- kind: intro_card
+  item: c.ma_fi_wala_ishi
+- kind: intro_card
+  item: c.ma_zabat
+- kind: intro_card
+  item: c.lesh_ma
+- kind: tip_card
+  titleHe: ولا إشي זה כלום
+  bodyHe: |-
+    {ar:شي} פירושו "משהו", וכבר למדנו אותו.
+    {ar:ولا إشي} פירושו "כלום".
+    {ar:ما في ولا إشي} פירושו "אין כלום".
+    {ar:ما عملت ولا إشي} פירושו "לא עשיתי כלום".
+  examples:
+  - ar: ما في ولا إشي
+    heTranslit: מַא פִי וַלַא אִשִי
+  - ar: ما عملت ولا إشي
+    heTranslit: מַא עְמִלְת וַלַא אִשִי
+- kind: tip_card
+  titleHe: ما زبط ו-ليش ما
+  bodyHe: |-
+    {ar:ما زبط} פירושו "לא הסתדר".
+    {ar:ليش ما رحت؟} פירושו "למה לא הלכת?".
+  examples:
+  - ar: ما زبط
+    heTranslit: מַא זַבַט
+  - ar: ليش ما رحت؟
+    heTranslit: לֵיש מַא רֻחְת?
+- kind: tile_build
+  promptHe: אין כלום
+  answer:
+    ar: ما في ولا إشي.
+    heTranslit: מַא פִי וַלַא אִשִי.
+  distractors:
+  - شو
+  - مش
+  - لأ
+- kind: what_would_you_say
+  situationHe: חבר (גבר) לא הגיע לעבודה. שאלו אותו למה לא הלך.
+  options:
+  - ar: ليش ما رحت؟
+    heTranslit: לֵיש מַא רֻחְת?
+  - ar: ليش ما رحتي؟
+    heTranslit: לֵיש מַא רֻחְתִי?
+  - ar: ليش مش رح أروح؟
+    heTranslit: לֵיש מִש רַח אַרוּח?
+  - ar: ما رحت
+    heTranslit: מַא רֻחְת
+  answer: 0
+  explainHe: לגבר אומרים {ar:ليش ما رحت؟}, ולאישה {ar:ليش ما رحتي؟}.
+- kind: speak
+  promptHe: אמרו בקול ששום דבר לא הסתדר.
+  target:
+    ar: ما زبط ولا إشي.
+    heTranslit: מַא זַבַט וַלַא אִשִי.
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلين! شو صار اليوم؟
+      heTranslit: אַהְלֵין! שוּ צַאר אִלְיוֹם?
+  - speaker: user
+    text:
+      ar: ما رحت على الشغل. الباص ما إجا.
+      heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל. אִלְבַּאס מַא אִגַ'א.
+    userTask: speak
+    hintHe: אמרו שלא הלכתם לעבודה, ושהאוטובוס לא בא
+  - speaker: samira
+    text:
+      ar: ليش ما رحت؟ / ليش ما رحتي؟
+      heTranslit: לֵיש מַא רֻחְת? / לֵיש מַא רֻחְתִי?
+      byGender:
+        m:
+          ar: ليش ما رحت؟
+          heTranslit: לֵיש מַא רֻחְת?
+        f:
+          ar: ليش ما رحتي؟
+          heTranslit: לֵיש מַא רֻחְתִי?
+  - speaker: user
+    text:
+      ar: الباص ما إجا. وأنا لسّا ما أكلت.
+      heTranslit: אִלְבַּאס מַא אִגַ'א. וְאַנַא לִסַּא מַא אַכַלְת.
+    userTask: speak
+    hintHe: אמרו שהאוטובוס לא בא, ושעוד לא אכלתם
+  - speaker: samira
+    text:
+      ar: في أكل؟
+      heTranslit: פִי אַכֶל?
+  - speaker: user
+    text:
+      ar: لأ، ما في ولا إشي.
+      heTranslit: לַאא, מַא פִי וַלַא אִשִי.
+    userTask: tile_build
+    hintHe: אמרו שלא, אין כלום
+    distractors:
+    - مش
+    - رح
+    - شو
+  - speaker: samira
+    text:
+      ar: وين رايح؟ / وين رايحة؟
+      heTranslit: וֵין רַאיֵח? / וֵין רַאיְחַה?
+      byGender:
+        m:
+          ar: وين رايح؟
+          heTranslit: וֵין רַאיֵח?
+        f:
+          ar: وين رايحة؟
+          heTranslit: וֵין רַאיְחַה?
+  - speaker: user
+    text:
+      ar: مش رايح. مش رح أروح هلّق. / مش رايحة. مش رح أروح هلّق.
+      heTranslit: מִש רַאיֵח. מִש רַח אַרוּח הַלַּא. / מִש רַאיְחַה. מִש רַח אַרוּח הַלַּא.
+      byGender:
+        m:
+          ar: مش رايح. مش رح أروح هلّق.
+          heTranslit: מִש רַאיֵח. מִש רַח אַרוּח הַלַּא.
+        f:
+          ar: مش رايحة. مش رح أروح هلّق.
+          heTranslit: מִש רַאיְחַה. מִש רַח אַרוּח הַלַּא.
+    userTask: speak
+    hintHe: אמרו שאתם לא הולכים, ושלא תלכו עכשיו
+  - speaker: samira
+    text:
+      ar: لسّا؟
+      heTranslit: לִסַּא?
+  - speaker: user
+    text:
+      ar: لسّا ما نمت. صرت تعبان. / صرت تعبانة. ما زبط ولا إشي. مع السلامة.
+      heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאן. / צִרְת תַּעְבַּאנֶה. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.
+      byGender:
+        m:
+          ar: لسّا ما نمت. صرت تعبان. ما زبط ولا إشي. مع السلامة.
+          heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאן. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.
+        f:
+          ar: لسّا ما نمت. صرت تعبانة. ما زبط ولا إشي. مع السلامة.
+          heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאנֶה. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.
+    userTask: speak
+    hintHe: אמרו שעוד לא ישנתם, שנהייתם עייפים, ששום דבר לא הסתדר, והיפרדו
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: اليوم ما رحت على الشغل.
+      heTranslit: אִלְיוֹם מַא רֻחְת עַלַא אִשֻּׁע'וֹל.
+  - speaker: karim
+    text:
+      ar: الباص ما إجا.
+      heTranslit: אִלְבַּאס מַא אִגַ'א.
+  - speaker: karim
+    text:
+      ar: "أنا قلت: ما فهمت."
+      heTranslit: "אַנַא אֻלְת: מַא פְהִמְת."
+  - speaker: karim
+    text:
+      ar: "سميرة قالت: ليش ما رحت؟"
+      heTranslit: "סַמִירַה אָאלַת: לֵיש מַא רֻחְת?"
+  - speaker: karim
+    text:
+      ar: "أنا قلت: الباص ما إجا."
+      heTranslit: "אַנַא אֻלְת: אִלְבַּאס מַא אִגַ'א."
+  - speaker: karim
+    text:
+      ar: ما أكلت. ما في أكل.
+      heTranslit: מַא אַכַלְת. מַא פִי אַכֶל.
+  - speaker: karim
+    text:
+      ar: بالبيت ما في ولا إشي.
+      heTranslit: בִּלְבֵּית מַא פִי וַלַא אִשִי.
+  - speaker: karim
+    text:
+      ar: لسّا ما نمت.
+      heTranslit: לִסַּא מַא נִמְת.
+  - speaker: karim
+    text:
+      ar: مش رايح على الشغل. مش رح أروح هلّق.
+      heTranslit: מִש רַאיֵח עַלַא אִשֻּׁע'וֹל. מִש רַח אַרוּח הַלַּא.
+  - speaker: karim
+    text:
+      ar: ما بشتغل اليوم. ما بعرف شو صار.
+      heTranslit: מַא בַּשְׁתְעֵ'ל אִלְיוֹם. מַא בַּעְרֵף שוּ צַאר.
+  - speaker: karim
+    text:
+      ar: ما عملت ولا إشي.
+      heTranslit: מַא עְמִלְת וַלַא אִשִי.
+  - speaker: karim
+    text:
+      ar: ما زبط ولا إشي. صرت تعبان.
+      heTranslit: מַא זַבַט וַלַא אִשִי. צִרְת תַּעְבַּאן.
+- kind: read_select
+  prompt:
+    ar: اليوم ما رحت على الشغل.
+    heTranslit: אִלְיוֹם מַא רֻחְת עַלַא אִשֻּׁע'וֹל.
+  options:
+  - לא הלכתי לעבודה
+  - לא הלכתי לחיפה
+  - לא הלכתי לעכו
+  - לא הלכתי לבית הספר
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: الباص ما إجا.
+    heTranslit: אִלְבַּאס מַא אִגַ'א.
+  options:
+  - האוטובוס לא בא
+  - האוטובוס בא
+  - הוא אכל
+  - הוא הלך לעבודה
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: بالبيت ما في ولا إشي.
+    heTranslit: בִּלְבֵּית מַא פִי וַלַא אִשִי.
+  options:
+  - יש אוכל בבית
+  - סמירה בבית
+  - אין כלום בבית
+  - הוא ישן בבית
+  answer: 2
+- kind: tile_build_he
+  prompt:
+    ar: مش رايح على الشغل. مش رح أروح هلّق.
+    heTranslit: מִש רַאיֵח עַלַא אִשֻּׁע'וֹל. מִש רַח אַרוּח הַלַּא.
+  answerHe: אני לא הולך לעבודה. אני לא אלך עכשיו
+  distractorsHe:
+  - הלכתי
+  - מחר
+  - בא
+- kind: tile_build_he
+  prompt:
+    ar: ما زبط ولا إشي.
+    heTranslit: מַא זַבַט וַלַא אִשִי.
+  answerHe: שום דבר לא הסתדר
+  distractorsHe:
+  - הכול
+  - אוכל
+  - ישן
+- kind: speak_respond
+  questionAudio:
+    ar: شو صار اليوم؟
+    heTranslit: שוּ צַאר אִלְיוֹם?
+  promptHe: "ענו בתור כרים: לאן לא הלכתם היום, מה קרה עם האוטובוס, ומה יצא בסוף."
+  expected:
+  - ar: ما رحت على الشغل.
+    heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל.
+  - ar: الباص ما إجا.
+    heTranslit: אִלְבַּאס מַא אִגַ'א.
+  - ar: ما زبط ولا إشي.
+    heTranslit: מַא זַבַט וַלַא אִשִי.

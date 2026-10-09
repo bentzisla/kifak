@@ -1,0 +1,133 @@
+id: u19.l1
+type: intro
+newItems:
+- f.ma_past_X
+- c.ma_ruht
+- c.ma_akalt
+- c.ma_shuft
+- c.ma_3milt
+- c.ma_raah
+- c.ma_ija
+reviewItems:
+- c.ruht
+- c.akalt
+- c.shuft
+- c.3milt
+- c.raah
+- c.ija
+- c.ma_fhimt
+- w.baas
+- w.shughol
+- w.mbareh
+exercises:
+- kind: intro_card
+  item: f.ma_past_X
+- kind: intro_card
+  item: c.ma_ruht
+- kind: intro_card
+  item: c.ma_akalt
+- kind: intro_card
+  item: c.ma_shuft
+- kind: intro_card
+  item: c.ma_3milt
+- kind: intro_card
+  item: c.ma_raah
+- kind: intro_card
+  item: c.ma_ija
+- kind: tip_card
+  titleHe: לא הלכתי זה ما رحت
+  bodyHe: |-
+    {ar:ما رحت} פירושו "לא הלכתי".
+    כאן {ar:ما} פירושה "לא", ולא "מה". את "מה" אומרים {ar:شو}.
+    {ar:ما راح} פירושו "הוא לא הלך", עם הברה ארוכה.
+    {ar:ما راحت} פירושו "היא לא הלכה".
+    {ar:الباص ما إجا} פירושו "האוטובוס לא בא".
+  examples:
+  - &a1
+    ar: ما رحت
+    heTranslit: מַא רֻחְת
+  - &a3
+    ar: ما راح
+    heTranslit: מַא רַאח
+  - ar: الباص ما إجا
+    heTranslit: אִלְבַּאס מַא אִגַ'א
+- kind: listen_select
+  prompt: c.ma_akalt
+  options:
+  - לא ראיתי
+  - לא הלכתי
+  - לא אכלתי
+  - לא עשיתי
+  answer: 2
+- kind: listen_select
+  prompt: &a2
+    ar: ما إجا
+    heTranslit: מַא אִגַ'א
+  options:
+  - הוא לא הלך
+  - הוא לא בא
+  - לא אכלתי
+  - היא לא באה
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar: *a1
+    he: לא הלכתי
+  - ar: &a4
+      ar: ما أكلت
+      heTranslit: מַא אַכַלְת
+    he: לא אכלתי
+  - ar:
+      ar: ما شفت
+      heTranslit: מַא שֻפְת
+    he: לא ראיתי
+  - ar:
+      ar: ما عملت
+      heTranslit: מַא עְמִלְת
+    he: לא עשיתי
+  - ar: *a2
+    he: הוא לא בא
+- kind: translate_select
+  promptHe: הוא לא הלך
+  options:
+  - *a1
+  - *a3
+  - ar: ما راحت
+    heTranslit: מַא רַאחַת
+  - *a2
+  answer: 1
+  explainHe: '{ar:ما راح} פירושו "הוא לא הלך", ו-{ar:ما رحت} פירושו "אני לא הלכתי".'
+- kind: tile_build
+  promptHe: אני לא הלכתי לעבודה
+  answer:
+    ar: أنا ما رحت على الشغل
+    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  alsoAccept:
+  - ar: ما رحت على الشغل
+    heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  distractors:
+  - أكلت
+  - شفت
+  - عملت
+- kind: tile_build
+  promptHe: סמירה לא הלכה הביתה
+  answer:
+    ar: سميرة ما راحت على البيت
+    heTranslit: סַמִירַה מַא רַאחַת עַלַא אִלְבֵּית
+  distractors:
+  - راح
+  - أكلت
+  - شفت
+- kind: speak
+  promptHe: אמרו בקול שלא הלכתם.
+  target: *a1
+- kind: what_would_you_say
+  situationHe: ממתינים לאוטובוס והוא לא הגיע. אמרו שהאוטובוס לא בא.
+  options:
+  - ar: الباص إجا
+    heTranslit: אִלְבַּאס אִגַ'א
+  - ar: الباص ما إجا.
+    heTranslit: אִלְבַּאס מַא אִגַ'א.
+  - *a1
+  - *a4
+  answer: 1

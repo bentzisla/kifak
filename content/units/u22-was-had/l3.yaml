@@ -1,0 +1,143 @@
+id: u22.l3
+type: grammar
+newItems:
+- g.kaan_b
+- f.kunt_b_X
+- c.kunt_bashtghil
+- c.kunt_brooh
+- c.kaan_byishtghil
+- w.zamaan
+- w.sana
+reviewItems:
+- c.brooh
+- c.bil3ab
+- c.kull_yom
+- w.ba7r
+- w.hallaq
+- c.ruht
+- f.bashtghil_X
+- c.btishtghil
+- c.byishtghil
+- c.batbukh
+- w.abl
+- w.akka
+- w.haifa
+exercises:
+- kind: intro_card
+  item: g.kaan_b
+- kind: intro_card
+  item: f.kunt_b_X
+- kind: intro_card
+  item: c.kunt_bashtghil
+- kind: intro_card
+  item: c.kunt_brooh
+- kind: intro_card
+  item: c.kaan_byishtghil
+- kind: intro_card
+  item: w.zamaan
+- kind: intro_card
+  item: w.sana
+- kind: tip_card
+  titleHe: הייתי עובד
+  bodyHe: |-
+    גם בעברית אומרים "הייתי עובד שם" כשעבדת שם כרגיל.
+    בערבית אומרים {ar:كان} ואחריו הווה עם {ar:ب}, למשל {ar:كنت بشتغل هون}.
+    גם הפועל וגם {ar:كان} מתאימים לאדם שמדברים עליו, למשל {ar:كانت بتشتغل}.
+  examples:
+  - ar: كنت بشتغل هون.
+    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל הוֹן.
+  - ar: كان بيشتغل في شركة.
+    heTranslit: כַּאן בִּישְׁתְעֵ'ל פִי שִׁרְכֶּה.
+- kind: tip_card
+  titleHe: פעם אחת מול הרגל
+  bodyHe: |
+    כשמספרים על דבר שקרה פעם אחת, אומרים {ar:مبارح رحت}, כלומר "אתמול הלכתי".
+    כשמספרים על הרגל, אומרים {ar:كنت بروح كل يوم}, כלומר "הייתי הולך כל יום".
+  examples:
+  - &a1
+    ar: كنت بروح على البحر كل يوم.
+    heTranslit: כֻּנְת בְּרוּח עַלַא אִלְבַּחְר כֻּלּ יוֹם.
+- kind: listen_select
+  prompt: *a1
+  options:
+  - הלכתי לים אתמול
+  - אלך לים מחר
+  - הייתי הולך לים כל יום
+  - אני הולך לים עכשיו
+  answer: 2
+- kind: tile_build
+  promptHe: "{הייתי עובד|הייתי עובדת} בעכו"
+  answer:
+    ar: كنت بشتغل في عكّا.
+    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל פִי עַכַּא.
+  distractors:
+  - كان
+  - بتشتغل
+  - رحت
+- kind: tile_build
+  promptHe: "{הייתי הולך|הייתי הולכת} לים כל יום"
+  answer: *a1
+  alsoAccept:
+  - ar: كل يوم كنت بروح على البحر.
+    heTranslit: כֻּלּ יוֹם כֻּנְת בְּרוּח עַלַא אִלְבַּחְר.
+  distractors:
+  - كانت
+  - رحت
+  - بشتغل
+- kind: type_translit
+  prompt:
+    ar: كنت بشتغل
+    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל
+  answers:
+  - כנת בשתע'ל
+  - כנת בשתעל
+- kind: listen_type
+  audio: c.kunt_bashtghil
+  answers:
+  - كنت بشتغل
+  - كنت أشتغل
+  - كنت اشتغل
+- kind: fill_gap
+  sentence:
+    ar: مبارح رحت على البحر، وزمان كنت بروح كل يوم.
+    heTranslit: מְבַּארֵח רֻחְת עַלַא אִלְבַּחְר, וְזַמַאן כֻּנְת בְּרוּח כֻּלּ יוֹם.
+  gapIndex: 1
+  options:
+  - رحت
+  - بروح
+  - رح
+  answer: 0
+  meaningHe: אתמול הלכתי לים, ופעם הייתי הולך כל יום
+  explainHe: על אירוע של פעם אחת אומרים {ar:رحت}, ועל הרגל מהעבר אומרים {ar:كنت بروح}.
+- kind: speak
+  target:
+    ar: زمان كنت بشتغل هون.
+    heTranslit: זַמַאן כֻּנְת בַּשְׁתְעֵ'ל הוֹן.
+  promptHe: אמרו שפעם הייתם עובדים כאן.
+- kind: speak_respond
+  questionAudio:
+    ar: كنت بتشتغل هون زمان؟ / كنتي بتشتغلي هون زمان؟
+    heTranslit: כֻּנְת בְּתִשְׁתְעֵ'ל הוֹן זַמַאן? / כֻּנְתִי בְּתִשְׁתַעְ'לִי הוֹן זַמַאן?
+    byGender:
+      m:
+        ar: كنت بتشتغل هون زمان؟
+        heTranslit: כֻּנְת בְּתִשְׁתְעֵ'ל הוֹן זַמַאן?
+      f:
+        ar: كنتي بتشتغلي هون زمان؟
+        heTranslit: כֻּנְתִי בְּתִשְׁתַעְ'לִי הוֹן זַמַאן?
+  expected:
+  - ar: آه، كنت بشتغل هون.
+    heTranslit: אַהּ, כֻּנְת בַּשְׁתְעֵ'ל הוֹן.
+  - ar: آه، كنت أشتغل هون.
+    heTranslit: אַהּ, כֻּנְת אַשְׁתְעֵ'ל הוֹן.
+  promptHe: שואלים אתכם אם פעם עבדתם כאן. ענו שכן, שהייתם עובדים כאן.
+- kind: what_would_you_say
+  situationHe: 'רוצים לומר: "עכשיו {אני עובד|אני עובדת} בחיפה, ופעם {הייתי עובד|הייתי עובדת} בעכו". מה אומרים?'
+  options:
+  - ar: كنت بشتغل في حيفا.
+    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל פִי חֵיפַא.
+  - ar: هلّق بشتغل في حيفا، وزمان كنت بشتغل في عكّا.
+    heTranslit: הַלַּא בַּשְׁתְעֵ'ל פִי חֵיפַא, וְזַמַאן כֻּנְת בַּשְׁתְעֵ'ל פִי עַכַּא.
+  - ar: قبل سنة كنت في حيفا، وهلّق أنا في عكّا.
+    heTranslit: אַבְּל סַנֶה כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.
+  answer: 1

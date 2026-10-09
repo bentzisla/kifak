@@ -1,0 +1,508 @@
+items:
+- id: g.kaan_past
+  kind: grammar
+  importance: 5
+  text:
+    ar: كنت · كنتي · كان · كانت · كنّا · كانوا
+    heTranslit: כֻּנְת · כֻּנְתִי · כַּאן · כַּאנַת · כֻּנַּא · כַּאנוּ
+  he:
+  - 'עבר של "להיות": הייתי / היית (ז) · היית (נ) · היה · הייתה · היינו · היו'
+  audio: []
+  introducedIn: u22.l1
+  tags:
+  - u22
+  reviewStatus: draft
+- id: f.kunt_X
+  kind: frame
+  importance: 3
+  text:
+    ar: كنت ___ / كنتي ___
+    heTranslit: כֻּנְת ___ / כֻּנְתִי ___
+    byGender:
+      m:
+        ar: كنت ___
+        heTranslit: כֻּנְת ___
+      f:
+        ar: كنتي ___
+        heTranslit: כֻּנְתִי ___
+  he:
+  - הייתי ___ / היית ___
+  audio: []
+  introducedIn: u22.l1
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kunt
+  kind: chunk
+  importance: 2
+  text:
+    ar: كنت
+    heTranslit: כֻּנְת
+  he:
+  - הייתי
+  - היית (לגבר)
+  pos: phrase
+  msaContrast:
+    ar: كنتُ
+    note: עם תנועה סופית; בפה אומרים كنت
+  audio: []
+  introducedIn: u22.l1
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kunti
+  kind: chunk
+  importance: 3
+  text:
+    ar: كنتي
+    heTranslit: כֻּנְתִי
+  he:
+  - היית (לאישה)
+  pos: phrase
+  audio: []
+  introducedIn: u22.l1
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kaan
+  kind: chunk
+  importance: 2
+  text:
+    ar: كان
+    heTranslit: כַּאן
+  he:
+  - הוא היה
+  - היה
+  pos: phrase
+  audio: []
+  introducedIn: u22.l1
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kaanat
+  kind: chunk
+  importance: 2
+  text:
+    ar: كانت
+    heTranslit: כַּאנַת
+  he:
+  - היא הייתה
+  pos: phrase
+  audio: []
+  introducedIn: u22.l1
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.ween_kunt
+  kind: chunk
+  importance: 4
+  text:
+    ar: وين كنت؟ / وين كنتي؟
+    heTranslit: וֵין כֻּנְת? / וֵין כֻּנְתִי?
+    byGender:
+      m:
+        ar: وين كنت؟
+        heTranslit: וֵין כֻּנְת?
+      f:
+        ar: وين كنتي؟
+        heTranslit: וֵין כֻּנְתִי?
+  he:
+  - איפה היית? (לגבר)
+  - איפה היית? (לאישה)
+  pos: phrase
+  audio: []
+  introducedIn: u22.l1
+  tags:
+  - u22
+  reviewStatus: draft
+- id: f.kaan_endi_X
+  kind: frame
+  importance: 3
+  text:
+    ar: كان عندي ___
+    heTranslit: כַּאן עִנְדִי ___
+  he:
+  - היה לי ___
+  audio: []
+  introducedIn: u22.l2
+  tags:
+  - u22
+  reviewStatus: draft
+- id: g.kaan_endi_fi
+  kind: grammar
+  importance: 5
+  text:
+    ar: كان عندي · كان في · ما كان عندي · ما كان في
+    heTranslit: כַּאן עִנְדִי · כַּאן פִי · מַא כַּאן עִנְדִי · מַא כַּאן פִי
+  he:
+  - 'עבר של "יש לי" ו"יש": היה לי · היה/היו · לא היה לי · לא היה'
+  audio: []
+  introducedIn: u22.l2
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kaan_endi
+  kind: chunk
+  importance: 3
+  text:
+    ar: كان عندي
+    heTranslit: כַּאן עִנְדִי
+  he:
+  - היה לי
+  pos: phrase
+  msaContrast:
+    ar: كان لديّ
+    note: لدى נשמע בחדשות ובספרים; בפה אומרים عند
+  hearAlso:
+  - ar: كانت عندي سيارة
+    heTranslit: כַּאנַת עִנְדִי סַיַּארַה
+    region: נשמע גם כך בדיבור
+  audio: []
+  introducedIn: u22.l2
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kaan_fi
+  kind: chunk
+  importance: 2
+  text:
+    ar: كان في
+    heTranslit: כַּאן פִי
+  he:
+  - היה / היו (יש בעבר)
+  pos: phrase
+  msaContrast:
+    ar: كان هناك / كان يوجد
+    note: يوجد ספרותי; בפה אומרים كان في
+  audio: []
+  introducedIn: u22.l2
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.ma_kaan_fi
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما كان في
+    heTranslit: מַא כַּאן פִי
+  he:
+  - לא היה
+  pos: phrase
+  msaContrast:
+    ar: لم يكن
+    note: ספרותי; בפה אומרים ما كان
+  audio: []
+  introducedIn: u22.l2
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.ma_kaan_endi
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما كان عندي
+    heTranslit: מַא כַּאן עִנְדִי
+  he:
+  - לא היה לי
+  pos: phrase
+  audio: []
+  introducedIn: u22.l2
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.ma_kunt
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما كنت
+    heTranslit: מַא כֻּנְת
+  he:
+  - לא הייתי
+  - לא היית (לגבר)
+  pos: phrase
+  msaContrast:
+    ar: لم أكن
+    note: ספרותי, לא כמו בדיבור
+  audio: []
+  introducedIn: u22.l2
+  tags:
+  - u22
+  reviewStatus: draft
+- id: g.kaan_b
+  kind: grammar
+  importance: 5
+  text:
+    ar: كنت بشتغل · كان بيشتغل · كانت بتشتغل · كنّا منشتغل
+    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל · כַּאן בִּישְׁתְעֵ'ל · כַּאנַת בְּתִשְׁתְעֵ'ל · כֻּנַּא מְנִשְׁתְעֵ'ל
+  he:
+  - 'הרגל בעבר: كان + הווה עם ב = "הייתי עובד"'
+  audio: []
+  introducedIn: u22.l3
+  tags:
+  - u22
+  reviewStatus: draft
+- id: f.kunt_b_X
+  kind: frame
+  importance: 3
+  text:
+    ar: كنت بـ___
+    heTranslit: כֻּנְת בּ־___
+  he:
+  - הייתי ___ (הרגל)
+  audio: []
+  introducedIn: u22.l3
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kunt_bashtghil
+  kind: chunk
+  importance: 3
+  text:
+    ar: كنت بشتغل
+    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל
+  he:
+  - הייתי עובד
+  - עבדתי (בדרך כלל)
+  pos: phrase
+  msaContrast:
+    ar: كنت أعمل
+    note: ספרותי; בפה אומרים كنت بشتغل
+  hearAlso:
+  - ar: كنت أشتغل هناك
+    heTranslit: כֻּנְת אַשְׁתְעֵ'ל הֻנַאכּ
+    region: נשמע גם בלי ב
+  audio: []
+  introducedIn: u22.l3
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kunt_brooh
+  kind: chunk
+  importance: 3
+  text:
+    ar: كنت بروح
+    heTranslit: כֻּנְת בְּרוּח
+  he:
+  - הייתי הולך (הרגל)
+  pos: phrase
+  audio: []
+  introducedIn: u22.l3
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kaan_byishtghil
+  kind: chunk
+  importance: 4
+  text:
+    ar: كان بيشتغل / كانت بتشتغل
+    heTranslit: כַּאן בִּישְׁתְעֵ'ל / כַּאנַת בְּתִשְׁתְעֵ'ל
+    byGender:
+      m:
+        ar: كان بيشتغل
+        heTranslit: כַּאן בִּישְׁתְעֵ'ל
+      f:
+        ar: كانت بتشتغل
+        heTranslit: כַּאנַת בְּתִשְׁתְעֵ'ל
+  he:
+  - הוא היה עובד
+  - היא הייתה עובדת
+  pos: phrase
+  audio: []
+  introducedIn: u22.l3
+  tags:
+  - u22
+  reviewStatus: draft
+- id: w.zamaan
+  kind: word
+  importance: 3
+  text:
+    ar: زمان
+    heTranslit: זַמַאן
+  he:
+  - פעם, לפני הרבה זמן
+  pos: adv
+  msaContrast:
+    ar: قديماً / في الماضي
+    note: בפה אומרים زمان
+  audio: []
+  introducedIn: u22.l3
+  tags:
+  - u22
+  reviewStatus: draft
+- id: w.sana
+  kind: word
+  importance: 5
+  text:
+    ar: سنة
+    heTranslit: סַנֶה
+  he:
+  - שנה
+  pos: noun
+  audio: []
+  introducedIn: u22.l3
+  tags:
+  - u22
+  reviewStatus: draft
+- id: f.zamaan_kaan_X
+  kind: frame
+  importance: 3
+  text:
+    ar: زمان كان ___
+    heTranslit: זַמַאן כַּאן ___
+  he:
+  - פעם היה ___
+  audio: []
+  introducedIn: u22.l4
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kunna
+  kind: chunk
+  importance: 4
+  text:
+    ar: كنّا
+    heTranslit: כֻּנַּא
+  he:
+  - היינו
+  pos: phrase
+  hearAlso:
+  - ar: كنّا
+    heTranslit: כִּנַּא
+    region: נשמע גם כך בכפרים
+  audio: []
+  introducedIn: u22.l4
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kaanu
+  kind: chunk
+  importance: 3
+  text:
+    ar: كانوا
+    heTranslit: כַּאנוּ
+  he:
+  - היו (הם, בני אדם)
+  pos: phrase
+  audio: []
+  introducedIn: u22.l4
+  tags:
+  - u22
+  reviewStatus: draft
+- id: w.qarye
+  kind: word
+  importance: 4
+  text:
+    ar: قرية
+    heTranslit: אַרְיֶה
+  he:
+  - כפר
+  pos: noun
+  hearAlso:
+  - ar: قرية
+    heTranslit: כַּרְיֶה
+    region: נשמע כך בכפרים ובמשולש, עם ק
+  audio: []
+  introducedIn: u22.l4
+  tags:
+  - u22
+  reviewStatus: draft
+- id: w.beer
+  kind: word
+  importance: 4
+  text:
+    ar: بير
+    heTranslit: בִּיר
+  he:
+  - באר
+  pos: noun
+  hearAlso:
+  - ar: بير
+    heTranslit: בֵּיר
+    region: נשמע גם כך בכפרים
+  audio: []
+  introducedIn: u22.l4
+  tags:
+  - u22
+  reviewStatus: draft
+- id: w.hmaar
+  kind: word
+  importance: 4
+  text:
+    ar: حمار
+    heTranslit: חִמַאר
+  he:
+  - חמור (החיה)
+  pos: noun
+  hearAlso:
+  - ar: حمار
+    heTranslit: חְמַאר
+    region: נשמע כך בדיבור מהיר
+  audio: []
+  introducedIn: u22.l4
+  tags:
+  - u22
+  reviewStatus: draft
+- id: w.naas
+  kind: word
+  importance: 5
+  text:
+    ar: ناس
+    heTranslit: נַאס
+  he:
+  - אנשים (קיבוצי)
+  pos: noun
+  audio: []
+  introducedIn: u22.l4
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.keef_kaan
+  kind: chunk
+  importance: 4
+  text:
+    ar: كيف كان؟
+    heTranslit: כִּיף כַּאן?
+  he:
+  - איך היה?
+  pos: phrase
+  audio: []
+  introducedIn: u22.l5
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.kaan_endu
+  kind: chunk
+  importance: 4
+  text:
+    ar: كان عنده / كان عندها
+    heTranslit: כַּאן עִנְדוֹ / כַּאן עִנְדְהַא
+    byGender:
+      m:
+        ar: كان عنده
+        heTranslit: כַּאן עִנְדוֹ
+      f:
+        ar: كان عندها
+        heTranslit: כַּאן עִנְדְהַא
+  he:
+  - היה לו
+  - היה לה
+  pos: phrase
+  audio: []
+  introducedIn: u22.l5
+  tags:
+  - u22
+  reviewStatus: draft
+- id: c.shu_kaan_hon
+  kind: chunk
+  importance: 4
+  text:
+    ar: شو كان هون؟
+    heTranslit: שוּ כַּאן הוֹן?
+  he:
+  - מה היה כאן?
+  pos: phrase
+  audio: []
+  introducedIn: u22.l5
+  tags:
+  - u22
+  reviewStatus: draft

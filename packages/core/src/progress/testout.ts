@@ -1,6 +1,7 @@
 import { lessonOrder, type CourseBundle, type Exercise, type ItemId, type Lesson } from '@app/content-schema';
 import { LATENCY_PRODUCTION_KINDS } from '../challenge/latency';
 import { introducedByLesson, testedItems } from '../engine/answers';
+import { constituentMatches, constituentTexts } from '../engine/constituents';
 import { isUnitTestLessonId, unitIdOfUnitTest, unitTestLessonId } from '../engine/unittest';
 import type { SessionSummary } from '../engine/finish';
 import { hash, rng, shuffle } from '../practice/rng';
@@ -182,7 +183,10 @@ export function buildUnitTest(bundle: CourseBundle, unitId: string, seed: string
   const reviewItems: ItemId[] = [];
   const exercises = shuffle(picked, rand).map((c) => {
     if (!introducedBefore.has(c.lessonId)) introducedBefore.set(c.lessonId, introducedByLesson(bundle.lexicon, order, c.lessonId));
-    for (const item of testedItems(c.exercise, bundle.lexicon, { introducedBefore: introducedBefore.get(c.lessonId) })) {
+    const accepted = introducedBefore.get(c.lessonId)!;
+    // Whole-text matches plus the words / chunks occurring inside the exercise sentences (constituent credit, ADR 0008).
+    const inside = constituentTexts(c.exercise, { lexicon: bundle.lexicon, addressGender: 'm' }).flatMap((t) => [...constituentMatches(t, bundle.lexicon).keys()]);
+    for (const item of [...testedItems(c.exercise, bundle.lexicon, { introducedBefore: accepted }), ...inside.filter(accepted)]) {
       if (!reviewItems.includes(item)) reviewItems.push(item);
     }
     return c.exercise;

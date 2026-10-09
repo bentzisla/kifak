@@ -1,0 +1,219 @@
+id: u20.l3
+type: frame
+newItems:
+- w.nawi
+- f.nawi_X
+- c.nawi_arooh
+- c.shu_nawi
+- c.nawi_asbah
+- c.mish_nawi
+reviewItems:
+- c.rah_arooh
+- c.mish_rah
+- w.raayeh
+- c.rah_asbah
+- c.rah_aji
+exercises:
+- kind: intro_card
+  item: w.nawi
+- kind: intro_card
+  item: f.nawi_X
+- kind: intro_card
+  item: c.nawi_arooh
+- kind: intro_card
+  item: c.shu_nawi
+- kind: intro_card
+  item: c.nawi_asbah
+- kind: intro_card
+  item: c.mish_nawi
+- kind: tip_card
+  titleHe: מתכוון זה ناوي
+  bodyHe: |-
+    {ar:ناوي} פירושו "מתכוון", ו-{ar:ناوية} פירושו "מתכוונת".
+    {ar:ناوي أروح} פירושו "אני מתכוון ללכת".
+    אחרי {ar:ناوي} בא הפועל בלי {ar:ب}, כמו אחרי {ar:بدّي}.
+  examples:
+  - ar: ناوي أروح
+    heTranslit: נַאוִי אַרוּח
+  - ar: ناوية أروح
+    heTranslit: נַאוְיֶה אַרוּח
+- kind: tip_card
+  titleHe: לתכנן או להתכוון
+  bodyHe: |-
+    {ar:رح} אומר מה שיהיה.
+    {ar:ناوي} אומר מה שמתכוונים לעשות.
+    {ar:مش ناوي} פירושו "אני לא מתכוון".
+  examples:
+  - ar: مش ناوي
+    heTranslit: מִש נַאוִי
+- kind: tile_build
+  promptHe: אמרו ש{אתה מתכוון|את מתכוונת} ללכת לחיפה.
+  answer:
+    ar: ناوي أروح على حيفا. / ناوية أروح على حيفا.
+    heTranslit: נַאוִי אַרוּח עַלַא חֵיפַא. / נַאוְיֶה אַרוּח עַלַא חֵיפַא.
+    byGender:
+      m:
+        ar: ناوي أروح على حيفا.
+        heTranslit: נַאוִי אַרוּח עַלַא חֵיפַא.
+      f:
+        ar: ناوية أروح على حيفا.
+        heTranslit: נַאוְיֶה אַרוּח עַלַא חֵיפַא.
+  distractors:
+  - رح
+  - مبارح
+  - بدّي
+- kind: tile_build
+  promptHe: אמרו ש{אתה מתכוון|את מתכוונת} לשחות בים.
+  answer:
+    ar: ناوي أسبح على البحر. / ناوية أسبح على البحر.
+    heTranslit: נַאוִי אַסְבַּח עַלַא אִלְבַּחְר. / נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
+    byGender:
+      m:
+        ar: ناوي أسبح على البحر.
+        heTranslit: נַאוִי אַסְבַּח עַלַא אִלְבַּחְר.
+      f:
+        ar: ناوية أسبح على البحر.
+        heTranslit: נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
+  distractors:
+  - رح
+  - مبارح
+  - بدّي
+- kind: tile_build
+  promptHe: אמרו ש{אתה לא מתכוון|את לא מתכוונת} ללכת לעבודה.
+  answer:
+    ar: مش ناوي أروح على الشغل. / مش ناوية أروح على الشغل.
+    heTranslit: מִש נַאוִי אַרוּח עַלַא אִשֻּׁע'וֹל. / מִש נַאוְיֶה אַרוּח עַלַא אִשֻּׁע'וֹל.
+    byGender:
+      m:
+        ar: مش ناوي أروح على الشغل.
+        heTranslit: מִש נַאוִי אַרוּח עַלַא אִשֻּׁע'וֹל.
+      f:
+        ar: مش ناوية أروح على الشغل.
+        heTranslit: מִש נַאוְיֶה אַרוּח עַלַא אִשֻּׁע'וֹל.
+  distractors:
+  - رح
+  - مبارح
+  - بدّي
+- kind: fill_gap
+  sentence:
+    ar: "سميرة: أنا مش ناوية أروح"
+    heTranslit: "סַמִירַה: אַנַא מִש נַאוְיֶה אַרוּח"
+  gapIndex: 3
+  options:
+  - ناوي
+  - ناوية
+  - رايح
+  answer: 1
+  meaningHe: "סמירה אומרת: אני לא מתכוונת ללכת"
+  explainHe: סמירה היא אישה, ולכן אומרים {ar:ناوية}.
+- kind: speak
+  promptHe: אמרו ש{אתה מתכוון|את מתכוונת} ללכת.
+  target:
+    ar: أنا ناوي أروح. / أنا ناوية أروح.
+    heTranslit: אַנַא נַאוִי אַרוּח. / אַנַא נַאוְיֶה אַרוּח.
+    byGender:
+      m:
+        ar: أنا ناوي أروح.
+        heTranslit: אַנַא נַאוִי אַרוּח.
+      f:
+        ar: أنا ناوية أروح.
+        heTranslit: אַנַא נַאוְיֶה אַרוּח.
+- kind: type_ar
+  promptHe: "{אני מתכוון|אני מתכוונת}"
+  answers:
+  - ناوي
+  - أنا ناوي
+  answersByGender:
+    m:
+    - ناوي
+    - أنا ناوي
+    f:
+    - ناوية
+    - أنا ناوية
+- kind: speak_respond
+  questionAudio:
+    ar: شو ناوي؟ / شو ناوية؟
+    heTranslit: שוּ נַאוִי? / שוּ נַאוְיֶה?
+    byGender:
+      m:
+        ar: شو ناوي؟
+        heTranslit: שוּ נַאוִי?
+      f:
+        ar: شو ناوية؟
+        heTranslit: שוּ נַאוְיֶה?
+  expected:
+  - ar: ناوي أسبح. / ناوية أسبح.
+    heTranslit: נַאוִי אַסְבַּח. / נַאוְיֶה אַסְבַּח.
+    byGender:
+      m:
+        ar: ناوي أسبح.
+        heTranslit: נַאוִי אַסְבַּח.
+      f:
+        ar: ناوية أسبح.
+        heTranslit: נַאוְיֶה אַסְבַּח.
+  promptHe: שואלים אתכם מה אתם מתכוונים לעשות. ענו שאתם מתכוונים לשחות.
+- kind: listen_select
+  prompt:
+    ar: ناوية أسبح على البحر.
+    heTranslit: נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
+  options:
+  - אני הולכת לעבודה
+  - אני מתכוונת לשחות בים
+  - אני לא אשחה
+  - אני נשארת בבית
+  answer: 1
+- kind: what_would_you_say
+  situationHe: "{אתה לא מתכוון|את לא מתכוונת} ללכת לעבודה. מה אומרים?"
+  options:
+  - ar: ناوي أروح على الشغل. / ناوية أروح على الشغل.
+    heTranslit: נַאוִי אַרוּח עַלַא אִשֻּׁע'וֹל. / נַאוְיֶה אַרוּח עַלַא אִשֻּׁע'וֹל.
+    byGender:
+      m:
+        ar: ناوي أروح على الشغل.
+        heTranslit: נַאוִי אַרוּח עַלַא אִשֻּׁע'וֹל.
+      f:
+        ar: ناوية أروح على الشغل.
+        heTranslit: נַאוְיֶה אַרוּח עַלַא אִשֻּׁע'וֹל.
+  - ar: مش ناوي أروح على الشغل. / مش ناوية أروح على الشغل.
+    heTranslit: מִש נַאוִי אַרוּח עַלַא אִשֻּׁע'וֹל. / מִש נַאוְיֶה אַרוּח עַלַא אִשֻּׁע'וֹל.
+    byGender:
+      m:
+        ar: مش ناوي أروح على الشغل.
+        heTranslit: מִש נַאוִי אַרוּח עַלַא אִשֻּׁע'וֹל.
+      f:
+        ar: مش ناوية أروح على الشغل.
+        heTranslit: מִש נַאוְיֶה אַרוּח עַלַא אִשֻּׁע'וֹל.
+  - ar: رح أروح على الشغل.
+    heTranslit: רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  answer: 1
+- kind: translate_select
+  promptHe: "{אני מתכוון|אני מתכוונת} לשחות"
+  options:
+  - ar: ناوي أروح. / ناوية أروح.
+    heTranslit: נַאוִי אַרוּח. / נַאוְיֶה אַרוּח.
+    byGender:
+      m:
+        ar: ناوي أروح.
+        heTranslit: נַאוִי אַרוּח.
+      f:
+        ar: ناوية أروح.
+        heTranslit: נַאוְיֶה אַרוּח.
+  - ar: ناوي آكل. / ناوية آكل.
+    heTranslit: נַאוִי אַאכוֹל. / נַאוְיֶה אַאכוֹל.
+    byGender:
+      m:
+        ar: ناوي آكل.
+        heTranslit: נַאוִי אַאכוֹל.
+      f:
+        ar: ناوية آكل.
+        heTranslit: נַאוְיֶה אַאכוֹל.
+  - ar: ناوي أسبح. / ناوية أسبح.
+    heTranslit: נַאוִי אַסְבַּח. / נַאוְיֶה אַסְבַּח.
+    byGender:
+      m:
+        ar: ناوي أسبح.
+        heTranslit: נַאוִי אַסְבַּח.
+      f:
+        ar: ناوية أسبح.
+        heTranslit: נַאוְיֶה אַסְבַּח.
+  answer: 2

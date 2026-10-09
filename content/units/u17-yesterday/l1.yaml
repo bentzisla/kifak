@@ -1,0 +1,118 @@
+id: u17.l1
+type: intro
+newItems:
+- f.shu_3milt_X
+- c.shu_3milt_mbareh
+- c.3milt
+- c.akalt
+- c.ishtaghalt
+- c.ruht
+- c.mbareh_issobh
+reviewItems:
+- w.mbareh
+- w.issobh
+- w.shu
+- c.shu_bta3mal
+- w.ana
+exercises:
+- kind: intro_card
+  item: f.shu_3milt_X
+- kind: intro_card
+  item: c.shu_3milt_mbareh
+- kind: intro_card
+  item: c.3milt
+- kind: intro_card
+  item: c.akalt
+- kind: intro_card
+  item: c.ishtaghalt
+- kind: intro_card
+  item: c.ruht
+- kind: intro_card
+  item: c.mbareh_issobh
+- kind: tip_card
+  titleHe: אתמול בלי ב
+  bodyHe: |-
+    כשמספרים על אתמול, הפועל בא בלי {ar:ب} לפניו.
+    {ar:شو عملت مبارح؟} פירושו "מה עשית אתמול?".
+    כך עונים: {ar:أنا أكلت} (אני אכלתי), {ar:أنا اشتغلت} (אני עבדתי), {ar:أنا رحت} (אני הלכתי).
+    גבר ואישה אומרים על עצמם בדיוק אותו דבר.
+  examples:
+  - ar: شو عملت مبارح؟
+    heTranslit: שוּ עְמִלְת מְבַּארֵח?
+  - ar: أنا أكلت
+    heTranslit: אַנַא אַכַלְת
+  - ar: أنا رحت
+    heTranslit: אַנַא רֻחְת
+- kind: listen_select
+  prompt: c.akalt
+  options:
+  - עבדתי
+  - הלכתי
+  - אכלתי
+  - כתבתי
+  answer: 2
+  explainHe: "כשמדברים על עצמך, גבר ואישה אומרים אותו דבר: {ar:أكلت}."
+- kind: listen_select
+  prompt: c.ishtaghalt
+  options:
+  - עבדתי
+  - אכלתי
+  - הלכתי
+  - עשיתי
+  answer: 0
+- kind: listen_select
+  prompt: c.mbareh_issobh
+  options:
+  - אתמול בערב
+  - מחר בבוקר
+  - היום בבוקר
+  - אתמול בבוקר
+  answer: 3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أكلت
+      heTranslit: אַכַלְת
+    he: אכלתי
+  - ar:
+      ar: اشتغلت
+      heTranslit: אִשְׁתַעַ'לְת
+    he: עבדתי
+  - ar:
+      ar: رحت
+      heTranslit: רֻחְת
+    he: הלכתי
+  - ar:
+      ar: عملت
+      heTranslit: עְמִלְת
+    he: עשיתי
+  - ar:
+      ar: مبارح الصبح
+      heTranslit: מְבַּארֵח אִצֻּבְּח
+    he: אתמול בבוקר
+- kind: translate_select
+  promptHe: הלכתי
+  options:
+  - ar: أكلت
+    heTranslit: אַכַלְת
+  - ar: رحت
+    heTranslit: רֻחְת
+  - ar: اشتغلت
+    heTranslit: אִשְׁתַעַ'לְת
+  - ar: عملت
+    heTranslit: עְמִלְת
+  answer: 1
+- kind: tile_build
+  promptHe: אני אכלתי
+  answer:
+    ar: أنا أكلت
+    heTranslit: אַנַא אַכַלְת
+  distractors:
+  - اشتغلت
+  - رحت
+  - مبارح
+- kind: speak
+  promptHe: שאלו גבר מה הוא עשה אתמול.
+  target:
+    ar: شو عملت مبارح؟
+    heTranslit: שוּ עְמִלְת מְבַּארֵח?

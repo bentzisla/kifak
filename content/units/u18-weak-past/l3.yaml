@@ -1,0 +1,137 @@
+id: u18.l3
+type: grammar
+newItems:
+- g.past_weak
+- f.shu_shuft
+- c.shaaf
+- c.shuft
+- c.shafat
+- c.shufna
+- c.shaafu
+reviewItems:
+- w.soo
+- w.baas
+- w.haifa
+- w.bayt
+- w.shu
+- w.humme
+- w.ihna
+exercises:
+- kind: intro_card
+  item: g.past_weak
+- kind: intro_card
+  item: f.shu_shuft
+- kind: intro_card
+  item: c.shaaf
+  explainHe: '{ar:شاف} פירושה "הוא ראה". היא שונה מהציווי {ar:شوف}.'
+- kind: intro_card
+  item: c.shuft
+  explainHe: '{ar:شفت} פירושה "ראיתי". התנועה קצרה, והצורה זהה לגבר ולאישה שמדברים על עצמם.'
+- kind: intro_card
+  item: c.shafat
+- kind: intro_card
+  item: c.shufna
+- kind: intro_card
+  item: c.shaafu
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: איך אומרים "ראיתי"
+  bodyHe: |-
+    {ar:شاف} פירושה "הוא ראה", ו-{ar:شافت} פירושה "היא ראתה".
+    {ar:شفت} פירושה "ראיתי", ו-{ar:شفنا} פירושה "ראינו".
+    {ar:شافوا} פירושה "הם ראו".
+    {ar:شفتي} פירושה "את ראית", ולא "ראיתי".
+  examples:
+  - ar: كريم شاف حيفا.
+    heTranslit: כַּרִים שַאף חֵיפַא.
+  - ar: أنا شفت الباص.
+    heTranslit: אַנַא שֻפְת אִלְבַּאס.
+  - ar: إحنا شفنا حيفا.
+    heTranslit: אִחְנַא שֻפְנַא חֵיפַא.
+- kind: fill_gap
+  sentence:
+    ar: كريم شاف حيفا
+    heTranslit: כַּרִים שַאף חֵיפַא
+  meaningHe: כרים ראה את חיפה
+  gapIndex: 1
+  options:
+  - شاف
+  - شفنا
+  - شفت
+  answer: 0
+  explainHe: על "הוא" אומרים {ar:شاف}, עם הברה ארוכה.
+- kind: fill_gap
+  sentence:
+    ar: أنا شفت الباص
+    heTranslit: אַנַא שֻפְת אִלְבַּאס
+  meaningHe: אני ראיתי את האוטובוס
+  gapIndex: 1
+  options:
+  - شاف
+  - شافت
+  - شفت
+  answer: 2
+  explainHe: כשמדברים על עצמי התנועה מתקצרת, ואומרים {ar:شفت}.
+- kind: fill_gap
+  sentence:
+    ar: جودي شافت السوق
+    heTranslit: ג'וּדִי שַאפַת אִסּוּא
+  meaningHe: ג'ודי ראתה את השוק
+  gapIndex: 1
+  options:
+  - شافت
+  - شاف
+  - شفنا
+  answer: 0
+  explainHe: על ג'ודי מדברים בנקבה, ולכן אומרים {ar:شافت}.
+- kind: tile_build
+  promptHe: אנחנו ראינו את חיפה
+  answer:
+    ar: إحنا شفنا حيفا
+    heTranslit: אִחְנַא שֻפְנַא חֵיפַא
+  distractors:
+  - رحنا
+  - السوق
+  - البيت
+- kind: tile_build
+  promptHe: ג'ודי ראתה את השוק
+  answer:
+    ar: جودي شافت السوق
+    heTranslit: ג'וּדִי שַאפַת אִסּוּא
+  distractors:
+  - راحت
+  - الباص
+  - حيفا
+- kind: tile_build
+  promptHe: הם ראו את השוק
+  answer:
+    ar: هم شافوا السوق
+    heTranslit: הֻמֶּה שַאפוּ אִסּוּא
+  distractors:
+  - رحنا
+  - الباص
+  - البيت
+- kind: speak
+  promptHe: "אמרו בקול: אני ראיתי את השוק."
+  target:
+    ar: أنا شفت السوق
+    heTranslit: אַנַא שֻפְת אִסּוּא
+- kind: translate_select
+  promptHe: אני ראיתי את האוטובוס
+  options:
+  - ar: أنا شفت الباص
+    heTranslit: אַנַא שֻפְת אִלְבַּאס
+  - ar: جودي شافت السوق
+    heTranslit: ג'וּדִי שַאפַת אִסּוּא
+  - ar: هو شاف الباص
+    heTranslit: הֻוֶּה שַאף אִלְבַּאס
+  - ar: هم شافوا السوق
+    heTranslit: הֻמֶּה שַאפוּ אִסּוּא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: شفت
+    heTranslit: שֻפְת
+  answers:
+  - שֻפְת
+  - שפת

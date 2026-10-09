@@ -9,7 +9,7 @@ describe('chooseVoice', () => {
     expect(chooseVoice({ speakerGender: 'm' })).toBe(TTS_VOICE_MALE);
     expect(chooseVoice({ speakerGender: 'm', femaleAddressee: true })).toBe(TTS_VOICE_MALE);
   });
-  it('is Taim by default and Sana for a female-addressee variant', () => {
+  it('is the male voice by default and the female voice for a female-addressee variant', () => {
     expect(chooseVoice({})).toBe(TTS_VOICE_MALE);
     expect(chooseVoice({ femaleAddressee: true })).toBe(TTS_VOICE_FEMALE);
   });
@@ -36,7 +36,7 @@ describe('ttsClipFor', () => {
     heTranslit: 'כִּיפַכּ / כִּיפִכּ',
     byGender: { m: { ar: 'كيفَك', heTranslit: 'כִּיפַכּ' }, f: { ar: 'كيفِك', heTranslit: 'כִּיפִכּ' } },
   };
-  it('mirrors resolveGender and picks Sana for the female variant', () => {
+  it('mirrors resolveGender and picks the female voice for the female variant', () => {
     const m = ttsClipFor(how, 'm');
     const f = ttsClipFor(how, 'f');
     expect(m.voice).toBe(TTS_VOICE_MALE);

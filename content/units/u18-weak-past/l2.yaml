@@ -1,0 +1,124 @@
+id: u18.l2
+type: frame
+newItems:
+- f.ija_min_X
+- c.ija
+- c.ijat
+- c.jiit
+- c.jiiti
+- c.jiina
+- c.iju
+reviewItems:
+- w.jaay
+- w.min
+- w.nasra
+- w.haifa
+- w.akka
+- w.bayt
+- w.shughol
+- w.ihna
+- w.humme
+- w.inta
+exercises:
+- kind: intro_card
+  item: f.ija_min_X
+- kind: intro_card
+  item: c.ija
+  explainHe: '{ar:إجا} פירושה "הוא בא". היא מתחילה באל"ף, ושונה מהצורה {ar:أجي}.'
+- kind: intro_card
+  item: c.ijat
+- kind: intro_card
+  item: c.jiit
+  explainHe: '{ar:جيت} פירושה "באתי", בלי אל"ף בהתחלה. היא זהה לגבר ולאישה שמדברים על עצמם.'
+- kind: intro_card
+  item: c.jiiti
+  explainHe: '{ar:جيتي} פירושה "את באת", ופונים בה לאישה. היא לא "באתי".'
+- kind: intro_card
+  item: c.jiina
+- kind: intro_card
+  item: c.iju
+- kind: tip_card
+  titleHe: איך אומרים "באתי"
+  bodyHe: |-
+    {ar:إجا} פירושה "הוא בא", ו-{ar:إجت} פירושה "היא באה".
+    כשמדברים על עצמי אומרים {ar:جيت}, בלי אל"ף.
+    {ar:جيتي} פירושה "את באת", ו-{ar:جينا} פירושה "באנו".
+    {ar:إجوا} פירושה "הם באו".
+  examples:
+  - ar: كريم إجا من الشغل.
+    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל.
+  - ar: جودي إجت من الناصرة.
+    heTranslit: ג'וּדִי אִגַ'ת מִן אִנַּאצְרַה.
+  - ar: أنا جيت من عكّا.
+    heTranslit: אַנַא גִ'ית מִן עַכַּא.
+- kind: tile_build
+  promptHe: ג'ודי באה מנצרת
+  answer:
+    ar: جودي إجت من الناصرة
+    heTranslit: ג'וּדִי אִגַ'ת מִן אִנַּאצְרַה
+  distractors:
+  - راحت
+  - حيفا
+  - البيت
+- kind: tile_build
+  promptHe: כרים בא מהעבודה
+  answer:
+    ar: كريم إجا من الشغل
+    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל
+  distractors:
+  - راح
+  - عكّا
+  - البيت
+- kind: tile_build
+  promptHe: אנחנו באנו מהעבודה
+  answer:
+    ar: إحنا جينا من الشغل
+    heTranslit: אִחְנַא גִ'ינַא מִן אִשֻּׁע'וֹל
+  distractors:
+  - رحنا
+  - حيفا
+  - عكّا
+- kind: fill_gap
+  sentence:
+    ar: كريم إجا من الشغل
+    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל
+  meaningHe: כרים בא מהעבודה
+  gapIndex: 1
+  options:
+  - إجا
+  - إجت
+  - جينا
+  answer: 0
+  explainHe: על כרים אומרים {ar:إجا}. על ג'ודי, בנקבה, אומרים {ar:إجت}.
+- kind: speak
+  promptHe: "אמרו בקול: אני באתי מנצרת."
+  target:
+    ar: أنا جيت من الناصرة
+    heTranslit: אַנַא גִ'ית מִן אִנַּאצְרַה
+- kind: type_translit
+  prompt:
+    ar: جيت
+    heTranslit: גִ'ית
+  answers:
+  - גִ'ית
+  - ג'ית
+- kind: what_would_you_say
+  situationHe: סמירה שואלת מי בא. כרים בא מהעבודה. מה תגידו?
+  options:
+  - ar: كريم إجا من الشغل.
+    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל.
+  - ar: جودي إجت من الناصرة.
+    heTranslit: ג'וּדִי אִגַ'ת מִן אִנַּאצְרַה.
+  - ar: هم إجوا من حيفا.
+    heTranslit: הֻמֶּה אִג'וּ מִן חֵיפַא.
+  - ar: هي إجت من البيت.
+    heTranslit: הִיֶּה אִגַ'ת מִן אִלְבֵּית.
+  answer: 0
+- kind: listen_select
+  prompt: c.jiina
+  options:
+  - באנו
+  - באו
+  - באתי
+  - באת לאישה
+  answer: 0

@@ -1,0 +1,516 @@
+items:
+- id: f.ma_past_X
+  kind: frame
+  importance: 2
+  text:
+    ar: ما ___
+    heTranslit: מַא ___
+  he:
+  - לא ___ (עבר)
+  pos: phrase
+  msaContrast:
+    ar: لم
+    note: נשמע כמו ספר. אומרים ما + עבר
+  audio: []
+  introducedIn: u19.l1
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_ruht
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما رحت
+    heTranslit: מַא רֻחְת
+  he:
+  - לא הלכתי
+  - לא הלכת (לגבר)
+  pos: phrase
+  audio: []
+  introducedIn: u19.l1
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_akalt
+  kind: chunk
+  importance: 2
+  text:
+    ar: ما أكلت
+    heTranslit: מַא אַכַלְת
+  he:
+  - לא אכלתי
+  pos: phrase
+  msaContrast:
+    ar: لم
+    note: נשמע כמו ספר. אומרים ما أكلت
+  audio: []
+  introducedIn: u19.l1
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_shuft
+  kind: chunk
+  importance: 4
+  text:
+    ar: ما شفت
+    heTranslit: מַא שֻפְת
+  he:
+  - לא ראיתי
+  - לא ראית (לגבר)
+  pos: phrase
+  audio: []
+  introducedIn: u19.l1
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_3milt
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما عملت
+    heTranslit: מַא עְמִלְת
+  he:
+  - לא עשיתי
+  - לא עשית (לגבר)
+  pos: phrase
+  audio: []
+  introducedIn: u19.l1
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_raah
+  kind: chunk
+  importance: 4
+  text:
+    ar: ما راح / ما راحت
+    heTranslit: מַא רַאח / מַא רַאחַת
+    byGender:
+      m:
+        ar: ما راح
+        heTranslit: מַא רַאח
+      f:
+        ar: ما راحت
+        heTranslit: מַא רַאחַת
+  he:
+  - הוא לא הלך
+  - היא לא הלכה
+  pos: phrase
+  audio: []
+  introducedIn: u19.l1
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_ija
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما إجا / ما إجت
+    heTranslit: מַא אִגַ'א / מַא אִגַ'ת
+    byGender:
+      m:
+        ar: ما إجا
+        heTranslit: מַא אִגַ'א
+      f:
+        ar: ما إجت
+        heTranslit: מַא אִגַ'ת
+  he:
+  - הוא לא בא
+  - היא לא באה
+  pos: phrase
+  audio: []
+  introducedIn: u19.l1
+  tags:
+  - u19
+  reviewStatus: draft
+- id: f.ma_b_X
+  kind: frame
+  importance: 3
+  text:
+    ar: ما بـ___
+    heTranslit: מַא בּ־___
+  he:
+  - לא ___ (הווה)
+  pos: phrase
+  audio: []
+  introducedIn: u19.l2
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_bashtghil
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما بشتغل
+    heTranslit: מַא בַּשְׁתְעֵ'ל
+  he:
+  - אני לא עובד
+  - אני לא עובדת
+  pos: phrase
+  msaContrast:
+    ar: لا أعمل
+    note: נשמע כמו ספר. אומרים ما بشتغل
+  audio: []
+  introducedIn: u19.l2
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_bahki
+  kind: chunk
+  importance: 4
+  text:
+    ar: ما بحكي
+    heTranslit: מַא בַּחְכִּי
+  he:
+  - אני לא מדבר
+  - אני לא מדברת
+  pos: phrase
+  audio: []
+  introducedIn: u19.l2
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_brooh
+  kind: chunk
+  importance: 3
+  text:
+    ar: ما بروح
+    heTranslit: מַא בְּרוּח
+  he:
+  - אני לא הולך (הרגל)
+  - אני לא הולכת (הרגל)
+  pos: phrase
+  audio: []
+  introducedIn: u19.l2
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_byishtghil
+  kind: chunk
+  importance: 4
+  text:
+    ar: ما بيشتغل
+    heTranslit: מַא בִּישְׁתְעֵ'ל
+  he:
+  - הוא לא עובד
+  pos: phrase
+  audio: []
+  introducedIn: u19.l2
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_btihki
+  kind: chunk
+  importance: 4
+  text:
+    ar: ما بتحكي
+    heTranslit: מַא בְּתִחְכִּי
+  he:
+  - אתה לא מדבר
+  - את לא מדברת
+  pos: phrase
+  audio: []
+  introducedIn: u19.l2
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_mnishtghil
+  kind: chunk
+  importance: 4
+  text:
+    ar: ما منشتغل
+    heTranslit: מַא מְנִשְׁתְעֵ'ל
+  he:
+  - אנחנו לא עובדים
+  pos: phrase
+  audio: []
+  introducedIn: u19.l2
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.mish_rah
+  kind: chunk
+  importance: 3
+  text:
+    ar: مش رح
+    heTranslit: מִש רַח
+  he:
+  - לא א… (שלילה של מה שעוד לא קרה)
+  pos: particle
+  msaContrast:
+    ar: لن
+    note: נשמע כמו ספר. אומרים مش رح
+  hearAlso:
+  - ar: ما رح أروح
+    heTranslit: מַא רַח אַרוּח
+    region: נשמע גם; התשובה הנדרשת مش رح
+  - ar: مش راح أروح
+    heTranslit: מִש רַאח אַרוּח
+    region: וריאנט של הסמן; לא העבר راح ולא תשובה נדרשת
+  audio: []
+  introducedIn: u19.l3
+  tags:
+  - u19
+  reviewStatus: draft
+- id: f.mish_rah_X
+  kind: frame
+  importance: 2
+  text:
+    ar: مش رح ___
+    heTranslit: מִש רַח ___
+  he:
+  - לא ___ (עתיד)
+  pos: phrase
+  audio: []
+  introducedIn: u19.l3
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.mish_raayeh
+  kind: chunk
+  importance: 3
+  text:
+    ar: مش رايح / مش رايحة
+    heTranslit: מִש רַאיֵח / מִש רַאיְחַה
+    byGender:
+      m:
+        ar: مش رايح
+        heTranslit: מִש רַאיֵח
+      f:
+        ar: مش رايحة
+        heTranslit: מִש רַאיְחַה
+  he:
+  - אני לא הולך (עכשיו)
+  - אני לא הולכת (עכשיו)
+  pos: phrase
+  msaContrast:
+    ar: لست
+    note: נשמע כמו ספר. אומרים مش
+  audio: []
+  introducedIn: u19.l3
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.mish_jaay
+  kind: chunk
+  importance: 4
+  text:
+    ar: مش جاي / مش جايّة
+    heTranslit: מִש גַ'אי / מִש גַ'איֶּה
+    byGender:
+      m:
+        ar: مش جاي
+        heTranslit: מִש גַ'אי
+      f:
+        ar: مش جايّة
+        heTranslit: מִש גַ'איֶּה
+  he:
+  - לא בא (עכשיו)
+  - לא באה (עכשיו)
+  pos: phrase
+  audio: []
+  introducedIn: u19.l3
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.mish_mneeh
+  kind: chunk
+  importance: 4
+  text:
+    ar: مش منيح / مش منيحة
+    heTranslit: מִש מְנִיח / מִש מְנִיחַה
+    byGender:
+      m:
+        ar: مش منيح
+        heTranslit: מִש מְנִיח
+      f:
+        ar: مش منيحة
+        heTranslit: מִש מְנִיחַה
+  he:
+  - לא טוב
+  - לא טובה
+  pos: phrase
+  msaContrast:
+    ar: ليس
+    note: נשמע כמו ספר. אומרים مش
+  audio: []
+  introducedIn: u19.l3
+  tags:
+  - u19
+  reviewStatus: draft
+- id: g.negation
+  kind: grammar
+  importance: 5
+  text:
+    ar: ما رحت · ما بعرف · ما بشتغل · مش منيح · مش رايح · مش رح أروح · لسّا ما
+    heTranslit: מַא רֻחְת · מַא בַּעְרֵף · מַא בַּשְׁתְעֵ'ל · מִש מְנִיח · מִש רַאיֵח · מִש רַח אַרוּח · לִסַּא מַא
+  he:
+  - "שלילה: מא לפני פועל ולפני פי, עינדי, בדי. מש לפני שם, תואר ורח"
+  audio: []
+  introducedIn: u19.l3
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.lissa
+  kind: chunk
+  importance: 3
+  text:
+    ar: لسّا
+    heTranslit: לִסַּא
+  he:
+  - עוד לא
+  pos: adv
+  hearAlso:
+  - ar: لسه
+    heTranslit: לִסֶּה
+    region: מצרי / מדיה; התשובה הנדרשת لسّا
+  audio: []
+  introducedIn: u19.l4
+  tags:
+  - u19
+  reviewStatus: draft
+- id: f.lissa_ma_X
+  kind: frame
+  importance: 3
+  text:
+    ar: لسّا ما ___
+    heTranslit: לִסַּא מַא ___
+  he:
+  - עוד לא ___
+  pos: phrase
+  audio: []
+  introducedIn: u19.l4
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.lissa_ma_ruht
+  kind: chunk
+  importance: 4
+  text:
+    ar: لسّا ما رحت
+    heTranslit: לִסַּא מַא רֻחְת
+  he:
+  - עוד לא הלכתי
+  pos: phrase
+  audio: []
+  introducedIn: u19.l4
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.lissa_ma_akalt
+  kind: chunk
+  importance: 3
+  text:
+    ar: لسّا ما أكلت
+    heTranslit: לִסַּא מַא אַכַלְת
+  he:
+  - עוד לא אכלתי
+  pos: phrase
+  audio: []
+  introducedIn: u19.l4
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.lissa_ma_ija
+  kind: chunk
+  importance: 4
+  text:
+    ar: لسّا ما إجا / لسّا ما إجت
+    heTranslit: לִסַּא מַא אִגַ'א / לִסַּא מַא אִגַ'ת
+    byGender:
+      m:
+        ar: لسّا ما إجا
+        heTranslit: לִסַּא מַא אִגַ'א
+      f:
+        ar: لسّا ما إجت
+        heTranslit: לִסַּא מַא אִגַ'ת
+  he:
+  - הוא עוד לא בא
+  - היא עוד לא באה
+  pos: phrase
+  audio: []
+  introducedIn: u19.l4
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.lissa_ma_nimt
+  kind: chunk
+  importance: 3
+  text:
+    ar: لسّا ما نمت
+    heTranslit: לִסַּא מַא נִמְת
+  he:
+  - עוד לא ישנתי
+  pos: phrase
+  audio: []
+  introducedIn: u19.l4
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.wala_ishi
+  kind: chunk
+  importance: 4
+  text:
+    ar: ولا إشي
+    heTranslit: וַלַא אִשִי
+  he:
+  - שום דבר
+  - כלום
+  pos: phrase
+  msaContrast:
+    ar: لا شيء
+    note: נשמע כמו ספר; אומרים ولا إشي
+  hearAlso:
+  - ar: ولا شي
+    heTranslit: וַלַא שִי
+    region: נשמע גם; התשובה הנדרשת ولا إشي
+  audio: []
+  introducedIn: u19.l5
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_fi_wala_ishi
+  kind: chunk
+  importance: 4
+  text:
+    ar: ما في ولا إشي
+    heTranslit: מַא פִי וַלַא אִשִי
+  he:
+  - אין כלום
+  pos: phrase
+  audio: []
+  introducedIn: u19.l5
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.ma_zabat
+  kind: chunk
+  importance: 4
+  text:
+    ar: ما زبط
+    heTranslit: מַא זַבַט
+  he:
+  - לא הסתדר
+  - לא הצליח
+  pos: phrase
+  msaContrast:
+    ar: لم ينجح
+    note: נשמע כמו ספר; אומרים ما زبط
+  audio: []
+  introducedIn: u19.l5
+  tags:
+  - u19
+  reviewStatus: draft
+- id: c.lesh_ma
+  kind: chunk
+  importance: 4
+  text:
+    ar: ليش ما ___؟
+    heTranslit: לֵיש מַא ___?
+  he:
+  - למה לא…?
+  pos: phrase
+  audio: []
+  introducedIn: u19.l5
+  tags:
+  - u19
+  reviewStatus: draft

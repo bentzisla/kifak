@@ -1,0 +1,593 @@
+items:
+- id: f.ween_ruht
+  kind: frame
+  importance: 3
+  text:
+    ar: وين رحت؟ ___ / وين رحتي؟ ___
+    heTranslit: וֵין רֻחְת? ___ / וֵין רֻחְתִי? ___
+    byGender:
+      m:
+        ar: وين رحت؟ ___
+        heTranslit: וֵין רֻחְת? ___
+      f:
+        ar: وين رحتي؟ ___
+        heTranslit: וֵין רֻחְתִי? ___
+  he:
+  - לאן הלכת? ___
+  pos: phrase
+  audio: []
+  introducedIn: u18.l1
+  tags:
+  - u18
+  reviewStatus: draft
+- id: f.raah_3ala_X
+  kind: frame
+  importance: 2
+  text:
+    ar: راح على ___ / راحت على ___
+    heTranslit: רַאח עַלַא ___ / רַאחַת עַלַא ___
+    byGender:
+      m:
+        ar: راح على ___
+        heTranslit: רַאח עַלַא ___
+      f:
+        ar: راحت على ___
+        heTranslit: רַאחַת עַלַא ___
+  he:
+  - הלך ל־___ / הלכה ל־___
+  pos: phrase
+  audio: []
+  introducedIn: u18.l1
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.raah
+  kind: chunk
+  importance: 2
+  text:
+    ar: راح
+    heTranslit: רַאח
+  he:
+  - הוא הלך
+  pos: verb
+  msaContrast:
+    ar: ذهب
+    note: ذهب בבלוק-ליסט; אומרים راح
+  audio: []
+  introducedIn: u18.l1
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.raahet
+  kind: chunk
+  importance: 3
+  text:
+    ar: راحت
+    heTranslit: רַאחַת
+  he:
+  - היא הלכה
+  pos: verb
+  audio: []
+  introducedIn: u18.l1
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.ruhti
+  kind: chunk
+  importance: 2
+  text:
+    ar: رحتي
+    heTranslit: רֻחְתִי
+  he:
+  - הלכת (לאישה)
+  pos: verb
+  hearAlso:
+  - ar: رِحتي
+    heTranslit: רִחְתִי
+    region: נשמע גם כך
+  audio: []
+  introducedIn: u18.l1
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.ruhna
+  kind: chunk
+  importance: 3
+  text:
+    ar: رحنا
+    heTranslit: רֻחְנַא
+  he:
+  - הלכנו
+  pos: verb
+  hearAlso:
+  - ar: رِحنا
+    heTranslit: רִחְנַא
+    region: נשמע גם כך
+  audio: []
+  introducedIn: u18.l1
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.raahu
+  kind: chunk
+  importance: 4
+  text:
+    ar: راحوا
+    heTranslit: רַאחוּ
+  he:
+  - הלכו
+  pos: verb
+  msaContrast:
+    ar: ذهبوا
+    note: אין זוגי ואין נקבה-רבים (ذهبن)
+  audio: []
+  introducedIn: u18.l1
+  tags:
+  - u18
+  reviewStatus: draft
+- id: f.ija_min_X
+  kind: frame
+  importance: 3
+  text:
+    ar: إجا من ___ / إجت من ___
+    heTranslit: אִגַ'א מִן ___ / אִגַ'ת מִן ___
+    byGender:
+      m:
+        ar: إجا من ___
+        heTranslit: אִגַ'א מִן ___
+      f:
+        ar: إجت من ___
+        heTranslit: אִגַ'ת מִן ___
+  he:
+  - בא מ־___ / באה מ־___
+  pos: phrase
+  audio: []
+  introducedIn: u18.l2
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.ija
+  kind: chunk
+  importance: 2
+  text:
+    ar: إجا
+    heTranslit: אִגַ'א
+  he:
+  - הוא בא
+  pos: verb
+  msaContrast:
+    ar: جاء
+    note: جاء בבלוק-ליסט; אומרים إجا
+  hearAlso:
+  - ar: أجا
+    heTranslit: אַגַ'א
+    region: וריאנט a; התשובה הנדרשת إجا
+  audio: []
+  introducedIn: u18.l2
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.ijat
+  kind: chunk
+  importance: 3
+  text:
+    ar: إجت
+    heTranslit: אִגַ'ת
+  he:
+  - היא באה
+  pos: verb
+  hearAlso:
+  - ar: أجت
+    heTranslit: אַגַ'ת
+    region: וריאנט a; התשובה הנדרשת إجت
+  audio: []
+  introducedIn: u18.l2
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.jiit
+  kind: chunk
+  importance: 3
+  text:
+    ar: جيت
+    heTranslit: גִ'ית
+  he:
+  - באתי
+  - באת (לגבר)
+  pos: verb
+  hearAlso:
+  - ar: إجيت
+    heTranslit: אִגִ'ית
+    region: האלף נשאר; התשובה הנדרשת جيت
+  - ar: أجيت
+    heTranslit: אַגִ'ית
+    region: האלף נשאר; התשובה הנדרשת جيت
+  audio: []
+  introducedIn: u18.l2
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.jiiti
+  kind: chunk
+  importance: 3
+  text:
+    ar: جيتي
+    heTranslit: גִ'יתִי
+  he:
+  - באת (לאישה)
+  pos: verb
+  audio: []
+  introducedIn: u18.l2
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.jiina
+  kind: chunk
+  importance: 4
+  text:
+    ar: جينا
+    heTranslit: גִ'ינַא
+  he:
+  - באנו
+  pos: verb
+  audio: []
+  introducedIn: u18.l2
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.iju
+  kind: chunk
+  importance: 4
+  text:
+    ar: إجوا
+    heTranslit: אִג'וּ
+  he:
+  - באו
+  pos: verb
+  acceptedVariants:
+  - إجو
+  msaContrast:
+    ar: جاؤوا
+    note: جاء בבלוק-ליסט; אין זוגי ואין נקבה-רבים
+  hearAlso:
+  - ar: أجوا
+    heTranslit: אַג'וּ
+    region: וריאנט a; התשובה הנדרשת إجوا
+  audio: []
+  introducedIn: u18.l2
+  tags:
+  - u18
+  reviewStatus: draft
+- id: g.past_weak
+  kind: grammar
+  importance: 5
+  text:
+    ar: راح · راحت · رحت · رحتي · رحنا · راحوا · شاف · شفت · شافت · إجا · إجت · جيت · حكى · حكت · حكيت · قال · قلت · نام · نمت · صار · صرت
+    heTranslit: רַאח · רַאחַת · רֻחְת · רֻחְתִי · רֻחְנַא · רַאחוּ · שַאף · שֻפְת · שַאפַת · אִגַ'א · אִגַ'ת · גִ'ית · חַכַּא · חַכַּת · חַכֵּית · אָאל · אֻלְת · נַאם · נִמְת · צַאר · צִרְת
+  he:
+  - "עבר חלש: אצלו התנועה ארוכה, אצלי היא קצרה"
+  audio: []
+  introducedIn: u18.l3
+  tags:
+  - u18
+  reviewStatus: draft
+- id: f.shu_shuft
+  kind: frame
+  importance: 3
+  text:
+    ar: شو شفت؟ ___ / شو شفتي؟ ___
+    heTranslit: שוּ שֻפְת? ___ / שוּ שֻפְתִי? ___
+    byGender:
+      m:
+        ar: شو شفت؟ ___
+        heTranslit: שוּ שֻפְת? ___
+      f:
+        ar: شو شفتي؟ ___
+        heTranslit: שוּ שֻפְתִי? ___
+  he:
+  - מה ראית? ___
+  pos: phrase
+  audio: []
+  introducedIn: u18.l3
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.shaaf
+  kind: chunk
+  importance: 4
+  text:
+    ar: شاف
+    heTranslit: שַאף
+  he:
+  - הוא ראה
+  pos: verb
+  msaContrast:
+    ar: رأى
+    note: رأى בבלוק-ליסט; אומרים شاف
+  audio: []
+  introducedIn: u18.l3
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.shuft
+  kind: chunk
+  importance: 1
+  text:
+    ar: شفت
+    heTranslit: שֻפְת
+  he:
+  - ראיתי
+  - ראית (לגבר)
+  pos: verb
+  hearAlso:
+  - ar: شِفت
+    heTranslit: שִׁפְת
+    region: וריאנט i; התשובה הנדרשת u
+  audio: []
+  introducedIn: u18.l3
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.shafat
+  kind: chunk
+  importance: 3
+  text:
+    ar: شافت
+    heTranslit: שַאפַת
+  he:
+  - היא ראתה
+  pos: verb
+  audio: []
+  introducedIn: u18.l3
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.shufna
+  kind: chunk
+  importance: 3
+  text:
+    ar: شفنا
+    heTranslit: שֻפְנַא
+  he:
+  - ראינו
+  pos: verb
+  hearAlso:
+  - ar: شِفنا
+    heTranslit: שִׁפְנַא
+    region: וריאנט i; התשובה הנדרשת u
+  audio: []
+  introducedIn: u18.l3
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.shaafu
+  kind: chunk
+  importance: 4
+  text:
+    ar: شافوا
+    heTranslit: שַאפוּ
+  he:
+  - ראו
+  pos: verb
+  msaContrast:
+    ar: رأوا
+    note: رأى בבלוק-ליסט; אין זוגי ואין נקבה-רבים
+  audio: []
+  introducedIn: u18.l3
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.aal
+  kind: chunk
+  importance: 2
+  text:
+    ar: قال
+    heTranslit: אָאל
+  he:
+  - הוא אמר
+  pos: verb
+  msaContrast:
+    ar: قالَ
+    note: עם תנועת יחסה בספרותית; אומרים قال בלי תנועה בסוף
+  hearAlso:
+  - ar: قَال
+    heTranslit: קַאל
+    region: ق כפרי = k/q; התשובה הנדרשת אָאל
+  audio: []
+  introducedIn: u18.l4
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.ult
+  kind: chunk
+  importance: 2
+  text:
+    ar: قلت
+    heTranslit: אֻלְת
+  he:
+  - אמרתי
+  - אמרת (לגבר)
+  pos: verb
+  hearAlso:
+  - ar: قُلت
+    heTranslit: קֻלְת
+    region: ق כפרי = k/q; התשובה הנדרשת אֻלְת
+  audio: []
+  introducedIn: u18.l4
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.aalet
+  kind: chunk
+  importance: 1
+  text:
+    ar: قالت
+    heTranslit: אָאלַת
+  he:
+  - היא אמרה
+  pos: verb
+  audio: []
+  introducedIn: u18.l4
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.ulna
+  kind: chunk
+  importance: 4
+  text:
+    ar: قلنا
+    heTranslit: אֻלְנַא
+  he:
+  - אמרנו
+  pos: verb
+  audio: []
+  introducedIn: u18.l4
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.aalu
+  kind: chunk
+  importance: 4
+  text:
+    ar: قالوا
+    heTranslit: אָאלוּ
+  he:
+  - אמרו
+  pos: verb
+  audio: []
+  introducedIn: u18.l4
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.hakeet
+  kind: chunk
+  importance: 4
+  text:
+    ar: حكيت
+    heTranslit: חַכֵּית
+  he:
+  - סיפרתי
+  - דיברתי
+  - סיפרת (לגבר)
+  pos: verb
+  msaContrast:
+    ar: تكلّمت
+    note: تكلّم בבלוק-ליסט; אומרים حكيت
+  hearAlso:
+  - ar: حِكيت
+    heTranslit: חִכֵּית
+    region: נשמע גם כך
+  audio: []
+  introducedIn: u18.l4
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.haka
+  kind: chunk
+  importance: 3
+  text:
+    ar: حكى / حكت
+    heTranslit: חַכַּא / חַכַּת
+  he:
+  - הוא סיפר / היא סיפרה
+  pos: verb
+  audio: []
+  introducedIn: u18.l4
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.nimt
+  kind: chunk
+  importance: 2
+  text:
+    ar: نمت / نام
+    heTranslit: נִמְת / נַאם
+  he:
+  - ישנתי / הוא ישן (בעבר)
+  pos: verb
+  hearAlso:
+  - ar: نُمت
+    heTranslit: נֻמְת
+    region: וריאנט u; התשובה הנדרשת נִמְת
+  audio: []
+  introducedIn: u18.l5
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.naamat
+  kind: chunk
+  importance: 4
+  text:
+    ar: نامت
+    heTranslit: נַאמַת
+  he:
+  - היא ישנה (בעבר)
+  pos: verb
+  audio: []
+  introducedIn: u18.l5
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.nimna
+  kind: chunk
+  importance: 4
+  text:
+    ar: نمنا
+    heTranslit: נִמְנַא
+  he:
+  - אנחנו ישנו
+  pos: verb
+  hearAlso:
+  - ar: نُمنا
+    heTranslit: נֻמְנַא
+    region: וריאנט u; התשובה הנדרשת נִמְנַא
+  audio: []
+  introducedIn: u18.l5
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.surt
+  kind: chunk
+  importance: 2
+  text:
+    ar: صرت / صار
+    heTranslit: צִרְת / צַאר
+  he:
+  - נהייתי / הוא נהיה
+  pos: verb
+  audio: []
+  introducedIn: u18.l5
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.saaret
+  kind: chunk
+  importance: 3
+  text:
+    ar: صارت
+    heTranslit: צַארַת
+  he:
+  - היא נהייתה
+  pos: verb
+  audio: []
+  introducedIn: u18.l5
+  tags:
+  - u18
+  reviewStatus: draft
+- id: c.shu_saar
+  kind: chunk
+  importance: 2
+  text:
+    ar: شو صار؟
+    heTranslit: שוּ צַאר?
+  he:
+  - מה קרה?
+  pos: phrase
+  msaContrast:
+    ar: ماذا حدث
+    note: ماذا בבלוק-ליסט; אומרים شو صار
+  audio: []
+  introducedIn: u18.l5
+  tags:
+  - u18
+  reviewStatus: draft

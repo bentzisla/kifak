@@ -1,0 +1,256 @@
+id: u23.l5
+type: real_life
+newItems:
+- w.bakeer
+- c.biddi_a3mal_maw3ed
+- c.laazem_ta3mal_maw3ed
+- c.abl_elmaw3ed_bnuss_sa3a
+- c.shu_laazem_a3mal
+reviewItems:
+- w.maw3ed
+- c.3ind_doktor
+- w.elhad
+- w.elitnen
+- w.nuss
+- w.sa3a
+- c.tamam
+- w.abl
+- c.mish_laazem
+- c.ma_baqdar
+- w.mumkin
+exercises:
+- kind: intro_card
+  item: w.bakeer
+- kind: intro_card
+  item: c.biddi_a3mal_maw3ed
+- kind: intro_card
+  item: c.laazem_ta3mal_maw3ed
+- kind: intro_card
+  item: c.abl_elmaw3ed_bnuss_sa3a
+- kind: intro_card
+  item: c.shu_laazem_a3mal
+- kind: tip_card
+  titleHe: מוקדם ומחר הם לא אותו דבר
+  bodyHe: |-
+    {ar:بكّير} פירושו "מוקדם", ובעברית יש לו קרובים: בכור, ביכורים.
+    {ar:بكرا} פירושו "מחר".
+    {ar:لازم أنام بكّير} פירושו שאני צריך ללכת לישון מוקדם.
+    {ar:لازم أروح بكرا} פירושו שאני צריך ללכת מחר.
+  examples:
+  - ar: لازم أنام بكّير
+    heTranslit: לַאזִם אַנַאם בַּכִּיר
+  - ar: لازم أروح بكرا
+    heTranslit: לַאזִם אַרוּח בֻּכְּרַא
+- kind: tile_build
+  promptHe: "מדברים עם גבר: אתה צריך לבוא חצי שעה לפני התור"
+  answer:
+    ar: لازم تيجي قبل الموعد بنص ساعة.
+    heTranslit: לַאזִם תִּיגִ'י אַבְּל אִלְמַוְעֵד בְּנֻצּ סַאעַה.
+  distractors:
+  - مش
+  - أجي
+  - بكرا
+- kind: type_ar
+  promptHe: מה אני {צריך|צריכה} לעשות?
+  answers:
+  - شو لازم أعمل
+- kind: speak
+  target:
+    ar: بدّي أعمل موعد.
+    heTranslit: בִּדִּי אַעְמַל מַוְעֵד.
+  promptHe: אמרו בקול שאתם רוצים לקבוע תור.
+- kind: listen_type
+  audio: c.biddi_a3mal_maw3ed
+  answers:
+  - بدّي أعمل موعد
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلين! شو بدّك؟ / شو بدِّك؟
+      heTranslit: אַהְלֵין! שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
+      byGender:
+        m:
+          ar: أهلين! شو بدّك؟
+          heTranslit: אַהְלֵין! שוּ בִּדַּכּ?
+        f:
+          ar: أهلين! شو بدِّك؟
+          heTranslit: אַהְלֵין! שוּ בִּדִּכּ?
+  - speaker: user
+    text:
+      ar: بدّي أعمل موعد عند الدكتور.
+      heTranslit: בִּדִּי אַעְמַל מַוְעֵד עִנְד אִדֹּכְּתוֹר.
+    userTask: speak
+    hintHe: אמרו שאתם רוצים לקבוע תור אצל הרופא
+  - speaker: samira
+    text:
+      ar: تمام. ممكن الحد الصبح؟
+      heTranslit: תַמַאם. מֻמְכִּן אִלְחַדּ אִצֻּבְּח?
+  - speaker: user
+    text:
+      ar: ما بقدر الحد. لازم أشتغل.
+      heTranslit: מַא בַּאְדַר אִלְחַדּ. לַאזִם אַשְׁתְעֵ'ל.
+    userTask: tile_build
+    distractors:
+    - ممنوع
+    - بتقدر
+    - بكرا
+    hintHe: אמרו שאתם לא יכולים ביום ראשון ושאתם צריכים לעבוד
+  - speaker: samira
+    text:
+      ar: ممكن الاثنين بعد الظهر؟
+      heTranslit: מֻמְכִּן אִלְאִתְנֵין בַּעְד אִטּ'ֻהְר?
+  - speaker: user
+    text:
+      ar: آه، منيح. شو لازم أعمل؟
+      heTranslit: אַהּ, מְנִיח. שוּ לַאזִם אַעְמַל?
+    userTask: speak
+    hintHe: אמרו שזה טוב ושאלו מה צריך לעשות
+  - speaker: samira
+    text:
+      ar: لازم تيجي قبل الموعد بنص ساعة.
+      heTranslit: לַאזִם תִּיגִ'י אַבְּל אִלְמַוְעֵד בְּנֻצּ סַאעַה.
+  - speaker: user
+    text:
+      ar: وممكن آكل هون؟
+      heTranslit: וּמֻמְכִּן אַאכוֹל הוֹן?
+    userTask: tile_build
+    distractors:
+    - لازم
+    - ممنوع
+    - بكرا
+    hintHe: שאלו אם אפשר לאכול כאן
+  - speaker: samira
+    text:
+      ar: لا، ممنوع تاكل هون. وممنوع تحكي بالتلفون كمان. / لا، ممنوع تاكلي هون. وممنوع تحكي بالتلفون كمان.
+      heTranslit: לַא, מַמְנוּע תַאכוֹל הוֹן. וּמַמְנוּע תִּחְכִּי בִּתִּלִפוֹן כַּמַאן. / לַא, מַמְנוּע תַאכְלִי הוֹן. וּמַמְנוּע תִּחְכִּי בִּתִּלִפוֹן כַּמַאן.
+      byGender:
+        m:
+          ar: لا، ممنوع تاكل هون. وممنوع تحكي بالتلفون كمان.
+          heTranslit: לַא, מַמְנוּע תַאכוֹל הוֹן. וּמַמְנוּע תִּחְכִּי בִּתִּלִפוֹן כַּמַאן.
+        f:
+          ar: لا، ممنوع تاكلي هون. وممنوع تحكي بالتلفون كمان.
+          heTranslit: לַא, מַמְנוּע תַאכְלִי הוֹן. וּמַמְנוּע תִּחְכִּי בִּתִּלִפוֹן כַּמַאן.
+  - speaker: user
+    text:
+      ar: تمام، شكرا!
+      heTranslit: תַמַאם, שֻכְּרַן!
+    userTask: speak
+    hintHe: אמרו בסדר ותודה
+  - speaker: samira
+    text:
+      ar: العفو! مع السلامة.
+      heTranslit: אִלְעַפוּ! מַע אִסַּלַאמֶה.
+- kind: dialogue
+  lines:
+  - speaker: judy
+    text:
+      ar: أنا جودي. هلّق أنا عند سميرة.
+      heTranslit: אַנַא ג'וּדִי. הַלַּא אַנַא עִנְד סַמִירַה.
+  - speaker: judy
+    text:
+      ar: سميرة عندها شقة زغيرة وحلوة.
+      heTranslit: סַמִירַה עִנְדְהַא שַאַּה זְע'ִירֶה וְחִלְוֶה.
+  - speaker: judy
+    text:
+      ar: عند سميرة لازم أنام بكّير.
+      heTranslit: עִנְד סַמִירַה לַאזִם אַנַאם בַּכִּיר.
+  - speaker: judy
+    text:
+      ar: زمان كنت بلعب بالتلفون بالليل، وهلّق ممنوع.
+      heTranslit: זַמַאן כֻּנְת בִּלְעַב בִּתִּלִפוֹן בִּלֵּיל, וְהַלַּא מַמְנוּע.
+  - speaker: judy
+    text:
+      ar: بس مش لازم أطبخ!
+      heTranslit: בַּס מִש לַאזִם אַטְבֻּח'!
+  - speaker: judy
+    text:
+      ar: مسموح آكل تفاح كل يوم.
+      heTranslit: מַסְמוּח אַאכוֹל תֻפַּאח כֻּלּ יוֹם.
+  - speaker: judy
+    text:
+      ar: بس في الشارع ممنوع ألعب.
+      heTranslit: בַּס פִי אִשַּׁארִע מַמְנוּע אַלְעַב.
+  - speaker: judy
+    text:
+      ar: اليوم أنا تعبانة شوي، وعندي سخونة.
+      heTranslit: אִלְיוֹם אַנַא תַּעְבַּאנֶה שְוַיּ, וְעִנְדִי סֻח'וּנֶה.
+  - speaker: judy
+    text:
+      ar: "سميرة قالت: لازم تروحي عند الدكتور."
+      heTranslit: "סַמִירַה אָאלַת: לַאזִם תְרוּחִי עִנְד אִדֹּכְּתוֹר."
+  - speaker: judy
+    text:
+      ar: أنا مضطرّة أروح، بس ما بدّي.
+      heTranslit: אַנַא מֻצְ'טַרַּה אַרוּח, בַּס מַא בִּדִּי.
+  - speaker: judy
+    text:
+      ar: "سميرة قالت: ممكن أجي معكِ."
+      heTranslit: "סַמִירַה אָאלַת: מֻמְכִּן אַגִ'י מַעִכּ."
+  - speaker: judy
+    text:
+      ar: سميرة مشغولة الصبح، وما بتقدر تيجي.
+      heTranslit: סַמִירַה מַשְׁע'וּלֶה אִצֻּבְּח, וּמַא בְּתִאְדַר תִּיגִ'י.
+  - speaker: judy
+    text:
+      ar: بس بتقدر بعد الظهر، وأنا رح أروح معها، إن شاء الله.
+      heTranslit: בַּס בְּתִאְדַר בַּעְד אִטּ'ֻהְר, וְאַנַא רַח אַרוּח מַעְהַא, אִנְשַאלְלַה.
+  - speaker: judy
+    text:
+      ar: بعد الدكتور بدّي أرتاح في البيت.
+      heTranslit: בַּעְד אִדֹּכְּתוֹר בִּדִּי אַרְתַּאח פִי אִלְבֵּית.
+- kind: listen_select
+  prompt:
+    ar: عند سميرة لازم أنام بكّير.
+    heTranslit: עִנְד סַמִירַה לַאזִם אַנַאם בַּכִּיר.
+  options:
+  - אצל סמירה צריך ללכת לישון מוקדם
+  - אצל סמירה אסור לישון
+  - סמירה הולכת לישון מוקדם
+  - אצל סמירה אפשר לישון מאוחר
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: زمان كنت بلعب بالتلفون بالليل، وهلّق ممنوع.
+    heTranslit: זַמַאן כֻּנְת בִּלְעַב בִּתִּלִפוֹן בִּלֵּיל, וְהַלַּא מַמְנוּע.
+  options:
+  - פעם היה אסור לשחק בטלפון
+  - עכשיו מותר לה לשחק בטלפון בלילה
+  - פעם שיחקה בטלפון בלילה, ועכשיו אסור
+  - היא לא משחקת בטלפון בכלל
+  answer: 2
+- kind: translate_select
+  promptHe: "איך אומרים: מותר לי לאכול תפוח כל יום?"
+  options:
+  - ar: ممنوع آكل تفاح كل يوم
+    heTranslit: מַמְנוּע אַאכוֹל תֻפַּאח כֻּלּ יוֹם
+  - ar: مسموح آكل تفاح كل يوم
+    heTranslit: מַסְמוּח אַאכוֹל תֻפַּאח כֻּלּ יוֹם
+  - ar: مش لازم آكل تفاح كل يوم
+    heTranslit: מִש לַאזִם אַאכוֹל תֻפַּאח כֻּלּ יוֹם
+  - ar: لازم آكل تفاح كل يوم
+    heTranslit: לַאזִם אַאכוֹל תֻפַּאח כֻּלּ יוֹם
+  answer: 1
+- kind: tile_build_he
+  prompt:
+    ar: سميرة مشغولة الصبح، وما بتقدر تيجي.
+    heTranslit: סַמִירַה מַשְׁע'וּלֶה אִצֻּבְּח, וּמַא בְּתִאְדַר תִּיגִ'י.
+  answerHe: סמירה עסוקה בבוקר ולא יכולה לבוא
+  distractorsHe:
+  - אסור
+  - מחר
+  - חייבת
+- kind: speak_respond
+  questionAudio:
+    ar: جودي، شو لازم تعملي عند سميرة؟
+    heTranslit: ג'וּדִי, שוּ לַאזִם תִעְמְלִי עִנְד סַמִירַה?
+  expected:
+  - ar: لازم أنام بكّير.
+    heTranslit: לַאזִם אַנַאם בַּכִּיר.
+  - ar: ممنوع ألعب بالتلفون بالليل.
+    heTranslit: מַמְנוּע אַלְעַב בִּתִּלִפוֹן בִּלֵּיל.
+  - ar: مسموح آكل تفاح كل يوم.
+    heTranslit: מַסְמוּח אַאכוֹל תֻפַּאח כֻּלּ יוֹם.
+  - ar: مش لازم أطبخ.
+    heTranslit: מִש לַאזִם אַטְבֻּח'.
+  promptHe: "ענו בקולה של ג'ודי: אמרו משפט אחד על מה שצריך, מה שאסור או מה שמותר אצל סמירה."

@@ -1,0 +1,285 @@
+id: u18.l5
+type: real_life
+newItems:
+- c.nimt
+- c.naamat
+- c.nimna
+- c.surt
+- c.saaret
+- c.shu_saar
+reviewItems:
+- w.ta3baan
+- w.mabsoot
+- w.ghurfe
+- w.nom
+- w.takht
+- c.eljum3a_illi_fatat
+- w.mbareh
+- w.fi
+- w.elmasa
+- c.sawa
+- w.kaman
+- w.meen
+- w.baadeen
+- c.ahlen
+- c.maa_issalame
+- g.idafa_ta
+exercises:
+- kind: intro_card
+  item: c.nimt
+  explainHe: '{ar:نمت} פירושה "ישנתי" ו-{ar:نام} פירושה "הוא ישן", בעבר. זה פועל, והשם "שינה" הוא {ar:نوم}.'
+- kind: intro_card
+  item: c.naamat
+- kind: intro_card
+  item: c.nimna
+- kind: intro_card
+  item: c.surt
+  explainHe: '{ar:صرت} פירושה "נהייתי" ו-{ar:صار} פירושה "הוא נהיה". {ar:صرت} זהה לגבר ולאישה שמדברים על עצמם, ורק התואר שאחריה משתנה: {ar:صرت تعبان} / {ar:صرت تعبانة}.'
+- kind: intro_card
+  item: c.saaret
+- kind: intro_card
+  item: c.shu_saar
+- kind: tip_card
+  titleHe: איך אומרים "ישנתי"
+  bodyHe: |-
+    {ar:نمت} פירושה "ישנתי", ו-{ar:نام} פירושה "הוא ישן", בעבר.
+    {ar:نامت} פירושה "היא ישנה", בעבר.
+    {ar:نوم} הוא שם העצם "שינה", שכבר למדנו.
+  examples:
+  - ar: أنا نمت.
+    heTranslit: אַנַא נִמְת.
+  - ar: جودي نامت المسا.
+    heTranslit: ג'וּדִי נַאמַת אִלְמַסַא.
+- kind: tip_card
+  titleHe: נהייתי, ומה קרה
+  bodyHe: |-
+    {ar:صرت تعبان} פירושה "נהייתי עייף".
+    {ar:شو صار؟} פירושה "מה קרה?".
+    {ar:راحت} פירושה "היא הלכה". "יום שישי שעבר" נשאר {ar:الجمعة اللي فاتت}.
+  examples:
+  - ar: شو صار؟
+    heTranslit: שוּ צַאר?
+  - ar: جودي صارت مبسوطة.
+    heTranslit: ג'וּדִי צַארַת מַבְּסוּטַה.
+- kind: tile_build
+  promptHe: ג'ודי נהייתה שמחה
+  answer:
+    ar: جودي صارت مبسوطة
+    heTranslit: ג'וּדִי צַארַת מַבְּסוּטַה
+  distractors:
+  - نامت
+  - تعبانة
+  - قالت
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلين! وين رحت مبارح؟ / أهلين! وين رحتي مبارح؟
+      heTranslit: אַהְלֵין! וֵין רֻחְת מְבַּארֵח? / אַהְלֵין! וֵין רֻחְתִי מְבַּארֵח?
+      byGender:
+        m:
+          ar: أهلين! وين رحت مبارح؟
+          heTranslit: אַהְלֵין! וֵין רֻחְת מְבַּארֵח?
+        f:
+          ar: أهلين! وين رحتي مبارح؟
+          heTranslit: אַהְלֵין! וֵין רֻחְתִי מְבַּארֵח?
+  - speaker: user
+    text:
+      ar: رحت على حيفا بالباص. جودي راحت كمان.
+      heTranslit: רֻחְת עַלַא חֵיפַא בִּלְבַּאס. ג'וּדִי רַאחַת כַּמַאן.
+    userTask: speak
+    hintHe: "אמרו: הלכתי לחיפה באוטובוס, וג'ודי הלכה גם"
+  - speaker: samira
+    text:
+      ar: مين إجا؟
+      heTranslit: מִין אִגַ'א?
+  - speaker: user
+    text:
+      ar: كريم إجا من الشغل. إحنا رحنا سوا.
+      heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל. אִחְנַא רֻחְנַא סַוַא.
+    userTask: speak
+    hintHe: "אמרו: כרים בא מהעבודה, והלכנו יחד"
+  - speaker: samira
+    text:
+      ar: شو شفت؟ / شو شفتي؟
+      heTranslit: שוּ שֻפְת? / שוּ שֻפְתִי?
+      byGender:
+        m:
+          ar: شو شفت؟
+          heTranslit: שוּ שֻפְת?
+        f:
+          ar: شو شفتي؟
+          heTranslit: שוּ שֻפְתִי?
+  - speaker: user
+    text:
+      ar: شفت السوق. جودي شافت الباص.
+      heTranslit: שֻפְת אִסּוּא. ג'וּדִי שַאפַת אִלְבַּאס.
+    userTask: speak
+    hintHe: "אמרו: ראיתי את השוק, וג'ודי ראתה את האוטובוס"
+  - speaker: samira
+    text:
+      ar: شو صار؟
+      heTranslit: שוּ צַאר?
+  - speaker: user
+    text:
+      ar: "جودي قالت: أنا مبسوطة. ونامت."
+      heTranslit: "ג'וּדִי אָאלַת: אַנַא מַבְּסוּטַה. וְנַאמַת."
+    userTask: tile_build
+    hintHe: "אמרו: ג'ודי אמרה \"אני שמחה\", ונרדמה"
+    distractors:
+    - رحت
+    - جيت
+    - شفت
+  - speaker: samira
+    text:
+      ar: وإنتَ شو قلت؟ / وإنتِ شو قلتي؟
+      heTranslit: וְאִנְתַ שוּ אֻלְת? / וְאִנְתִ שוּ אֻלְתִי?
+      byGender:
+        m:
+          ar: وإنتَ شو قلت؟
+          heTranslit: וְאִנְתַ שוּ אֻלְת?
+        f:
+          ar: وإنتِ شو قلتي؟
+          heTranslit: וְאִנְתִ שוּ אֻלְתִי?
+  - speaker: user
+    text:
+      ar: "أنا قلت: منيح. وصرت تعبان. مع السلامة. / أنا قلت: منيح. وصرت تعبانة. مع السلامة."
+      heTranslit: "אַנַא אֻלְת: מְנִיח. וּצִרְת תַּעְבַּאן. מַע אִסַּלַאמֶה. / אַנַא אֻלְת: מְנִיח. וּצִרְת תַּעְבַּאנֶה. מַע אִסַּלַאמֶה."
+      byGender:
+        m:
+          ar: "أنا قلت: منيح. وصرت تعبان. مع السلامة."
+          heTranslit: "אַנַא אֻלְת: מְנִיח. וּצִרְת תַּעְבַּאן. מַע אִסַּלַאמֶה."
+        f:
+          ar: "أنا قلت: منيح. وصرت تعبانة. مع السلامة."
+          heTranslit: "אַנַא אֻלְת: מְנִיח. וּצִרְת תַּעְבַּאנֶה. מַע אִסַּלַאמֶה."
+    userTask: speak
+    hintHe: 'אמרו: אמרתי "בסדר", נהייתי {עייף|עייפה}, והיפרדו'
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: شو صار مبارح؟
+      heTranslit: שוּ צַאר מְבַּארֵח?
+  - speaker: samira
+    text:
+      ar: جودي راحت على حيفا.
+      heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא.
+  - speaker: samira
+    text:
+      ar: هي راحت بالباص.
+      heTranslit: הִיֶּה רַאחַת בִּלְבַּאס.
+  - speaker: samira
+    text:
+      ar: أنا رحت كمان. رحنا سوا.
+      heTranslit: אַנַא רֻחְת כַּמַאן. רֻחְנַא סַוַא.
+  - speaker: samira
+    text:
+      ar: كريم إجا من الشغل.
+      heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל.
+  - speaker: samira
+    text:
+      ar: جودي شافت السوق. أنا شفت الباص.
+      heTranslit: ג'וּדִי שַאפַת אִסּוּא. אַנַא שֻפְת אִלְבַּאס.
+  - speaker: samira
+    text:
+      ar: إحنا شفنا حيفا.
+      heTranslit: אִחְנַא שֻפְנַא חֵיפַא.
+  - speaker: samira
+    text:
+      ar: "جودي قالت: أنا مبسوطة."
+      heTranslit: "ג'וּדִי אָאלַת: אַנַא מַבְּסוּטַה."
+  - speaker: samira
+    text:
+      ar: "أنا قلت: السوق منيح."
+      heTranslit: "אַנַא אֻלְת: אִסּוּא מְנִיח."
+  - speaker: samira
+    text:
+      ar: جودي حكت عربيّ شوي.
+      heTranslit: ג'וּדִי חַכַּת עַרַבִּי שְוַיּ.
+  - speaker: samira
+    text:
+      ar: بعدين المسا جودي صارت تعبانة.
+      heTranslit: בַּעְדֵין אִלְמַסַא ג'וּדִי צַארַת תַּעְבַּאנֶה.
+  - speaker: samira
+    text:
+      ar: جودي إجت من حيفا.
+      heTranslit: ג'וּדִי אִגַ'ת מִן חֵיפַא.
+  - speaker: samira
+    text:
+      ar: هي نامت في غرفة النوم.
+      heTranslit: הִיֶּה נַאמַת פִי ע'ֻרְפִת אִנּוֹם.
+  - speaker: samira
+    text:
+      ar: الجمعة اللي فاتت جودي راحت على عكّا.
+      heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת ג'וּדִי רַאחַת עַלַא עַכַּא.
+- kind: translate_select
+  promptHe: לאן ג'ודי הלכה אתמול?
+  options:
+  - ar: جودي راحت على حيفا
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא
+  - ar: جودي راحت على عكّا
+    heTranslit: ג'וּדִי רַאחַת עַלַא עַכַּא
+  - ar: جودي راحت على البيت
+    heTranslit: ג'וּדִי רַאחַת עַלַא אִלְבֵּית
+  - ar: جودي راحت على الشغل
+    heTranslit: ג'וּדִי רַאחַת עַלַא אִשֻּׁע'וֹל
+  answer: 0
+  explainHe: אתמול ג'ודי הלכה לחיפה, ובשישי שעבר היא הלכה לעכו.
+- kind: listen_select
+  prompt:
+    ar: هي راحت بالباص.
+    heTranslit: הִיֶּה רַאחַת בִּלְבַּאס.
+  options:
+  - הלכה באוטובוס
+  - באה מהעבודה
+  - ישנה
+  - אמרה שהיא שמחה
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: كريم إجا من الشغل.
+    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל.
+  options:
+  - ג'ודי באה מהעבודה
+  - סמירה באה מהעבודה
+  - כרים בא מהעבודה
+  - אף אחד לא בא
+  answer: 2
+- kind: tile_build_he
+  prompt:
+    ar: "جودي قالت: أنا مبسوطة."
+    heTranslit: "ג'וּדִי אָאלַת: אַנַא מַבְּסוּטַה."
+  answerHe: "ג'ודי אמרה: אני שמחה"
+  distractorsHe:
+  - הלכתי
+  - מחר
+  - עייפה
+- kind: tile_build_he
+  prompt:
+    ar: الجمعة اللي فاتت جودي راحت على عكّا.
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת ג'וּדִי רַאחַת עַלַא עַכַּא.
+  answerHe: ביום שישי שעבר ג'ודי הלכה לעכו
+  distractorsHe:
+  - אתמול
+  - לחיפה
+  - מחר
+- kind: listen_select
+  prompt: c.nimna
+  options:
+  - אנחנו ישנו
+  - אני ישנתי
+  - היא ישנה
+  - הוא ישן
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: شو صار مبارح؟
+    heTranslit: שוּ צַאר מְבַּארֵח?
+  promptHe: "ספרו מה קרה אתמול בטיול של ג'ודי: לאן הלכה, מה ראתה, ומה היה בערב."
+  expected:
+  - ar: جودي راحت على حيفا.
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא.
+  - ar: شافت السوق. إحنا شفنا حيفا.
+    heTranslit: שַאפַת אִסּוּא. אִחְנַא שֻפְנַא חֵיפַא.
+  - ar: صارت تعبانة، ونامت.
+    heTranslit: צַארַת תַּעְבַּאנֶה, וְנַאמַת.

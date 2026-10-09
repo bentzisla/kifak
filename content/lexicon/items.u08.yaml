@@ -51,7 +51,7 @@ items:
   reviewStatus: draft
 - id: w.meen
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: مين
     heTranslit: מִין
@@ -124,7 +124,7 @@ items:
   reviewStatus: draft
 - id: w.leesh
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: ليش
     heTranslit: לֵיש
@@ -169,7 +169,7 @@ items:
 # TODO(native): لأنّو — la-ʔannu vs liʔannu, spelling لأنو/لأنّو/لانو (spec §11 q4).
 - id: c.laannu
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: لأنّو
     heTranslit: לַאַנּוּ
@@ -191,7 +191,7 @@ items:
   reviewStatus: draft
 - id: w.hek
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: هيك
     heTranslit: הֵיכּ
@@ -260,7 +260,7 @@ items:
   reviewStatus: draft
 - id: w.keef
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: كيف
     heTranslit: כִּיף

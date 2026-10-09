@@ -1,0 +1,127 @@
+id: u23.l3
+type: frame
+newItems:
+- w.mumkin
+- f.mumkin_X
+- c.mumkin_aji
+- c.mumkin_adkhul
+- w.masmooh
+- c.mish_masmooh
+- c.mish_mumkin
+reviewItems:
+- c.rah_aji
+- f.biddi_akol_X
+- w.hon
+- w.elhad
+- w.elitnen
+- w.issobh
+- w.shway
+exercises:
+- kind: intro_card
+  item: w.mumkin
+- kind: intro_card
+  item: f.mumkin_X
+- kind: intro_card
+  item: c.mumkin_aji
+- kind: intro_card
+  item: c.mumkin_adkhul
+- kind: intro_card
+  item: w.masmooh
+- kind: intro_card
+  item: c.mish_masmooh
+- kind: intro_card
+  item: c.mish_mumkin
+- kind: tip_card
+  titleHe: אפשר ומותר
+  bodyHe: |-
+    כשרוצים רשות, אומרים {ar:ممكن} ואחריה מה שרוצים לעשות.
+    {ar:ممكن أدخل؟} שואל אם אפשר להיכנס.
+    {ar:مسموح آكل هون؟} שואל אם מותר לאכול כאן.
+  examples:
+  - &a2
+    ar: ممكن أدخل؟
+    heTranslit: מֻמְכִּן אַדְח'ֻל?
+  - &a3
+    ar: مسموح آكل هون؟
+    heTranslit: מַסְמוּח אַאכוֹל הוֹן?
+- kind: tip_card
+  titleHe: אפשר גם ליום
+  bodyHe: |-
+    אחרי {ar:ممكن} אפשר לומר גם יום, בלי פועל.
+    {ar:ممكن الحد؟} שואל אם אפשר ביום ראשון.
+    {ar:مش ممكن الحد} פירושו שביום ראשון זה לא אפשרי.
+  examples:
+  - ar: ممكن الحد؟
+    heTranslit: מֻמְכִּן אִלְחַדּ?
+  - ar: مش ممكن الحد
+    heTranslit: מִש מֻמְכִּן אִלְחַדּ
+- kind: listen_select
+  prompt: c.mumkin_adkhul
+  options:
+  - אני רוצה להיכנס
+  - אפשר להיכנס
+  - אסור להיכנס
+  - אני צריך להיכנס
+  answer: 1
+- kind: tile_build
+  promptHe: אפשר להיכנס לרופא?
+  answer:
+    ar: ممكن أدخل عند الدكتور؟
+    heTranslit: מֻמְכִּן אַדְח'ֻל עִנְד אִדֹּכְּתוֹר?
+  distractors:
+  - هلّق
+  - هون
+  - بكرا
+- kind: tile_build
+  promptHe: אפשר שאבוא מחר?
+  answer: &a1
+    ar: ممكن أجي بكرا؟
+    heTranslit: מֻמְכִּן אַגִ'י בֻּכְּרַא?
+  alsoAccept:
+  - ar: بكرا ممكن أجي؟
+    heTranslit: בֻּכְּרַא מֻמְכִּן אַגִ'י?
+  distractors:
+  - هون
+  - تيجي
+  - مشغول
+- kind: fill_gap
+  sentence:
+    ar: مش مسموح أدخل هلّق.
+    heTranslit: מִש מַסְמוּח אַדְח'ֻל הַלַּא.
+  gapIndex: 1
+  options:
+  - مسموح
+  - لازم
+  - بقدر
+  answer: 0
+  meaningHe: לא מותר לי להיכנס עכשיו.
+  explainHe: כאן אומרים שלא מותר, ולכן מתאים {ar:مسموح}.
+- kind: type_ar
+  promptHe: מותר לי לאכול כאן?
+  answers:
+  - مسموح آكل هون
+- kind: speak
+  target: *a1
+  promptHe: שאלו אם אפשר שתבואו מחר.
+- kind: speak_respond
+  questionAudio: *a2
+  expected:
+  - ar: مش مسموح هلّق.
+    heTranslit: מִש מַסְמוּח הַלַּא.
+  - ar: هلّق مش مسموح.
+    heTranslit: הַלַּא מִש מַסְמוּח.
+  - ar: لا، مش مسموح هلّق.
+    heTranslit: לַא, מִש מַסְמוּח הַלַּא.
+  promptHe: שואלים אם אפשר להיכנס. ענו בקול שעכשיו לא מותר.
+- kind: listen_type
+  audio: c.mumkin_adkhul
+  answers:
+  - ممكن أدخل
+- kind: what_would_you_say
+  situationHe: רוצים לשאול אם מותר לאכול כאן.
+  options:
+  - *a3
+  - ar: مش مسموح آكل هون.
+    heTranslit: מִש מַסְמוּח אַאכוֹל הוֹן.
+  - *a2
+  answer: 0

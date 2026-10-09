@@ -286,7 +286,7 @@ items:
   reviewStatus: draft
 - id: w.waat
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: وقت
     heTranslit: וַאְת
@@ -454,7 +454,7 @@ items:
 # TODO(native): عنده / عندها — pronounced ʕindo / ʕindha as transliterated, or ʕindu / ʕinda?
 - id: w.endu
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: عنده
     heTranslit: עִנְדוֹ
@@ -480,7 +480,7 @@ items:
   reviewStatus: draft
 - id: w.endha
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: عندها
     heTranslit: עִנְדְהַא

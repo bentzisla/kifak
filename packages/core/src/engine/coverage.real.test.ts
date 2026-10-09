@@ -35,7 +35,9 @@ const checkpoints = bundle.units.flatMap((u) => {
 });
 
 /** Same allowlist as introduced.real.test.ts (a content issue core cannot resolve): `<lessonId>|<itemId>`. */
-const KNOWN_LATE_ITEMS = new Set(['u06.l1|g.number_noun']);
+// u08.l4 / u19.l3: fill_gap options "ما" / "رح" normalize to the same Arabic as the later frames f.ma_past_X / f.rah_X (blank
+// stripped) and no word item shares it; the exercises legitimately use the chunks ما فهمت / مش رح before the frames are introduced.
+const KNOWN_LATE_ITEMS = new Set(['u06.l1|g.number_noun', 'u08.l4|f.ma_past_X', 'u19.l3|f.rah_X']);
 
 function positionOf(lesson: Lesson): number {
   if (lesson.id.startsWith('checkpoint.')) {

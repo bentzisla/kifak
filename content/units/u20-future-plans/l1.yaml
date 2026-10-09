@@ -1,0 +1,152 @@
+id: u20.l1
+type: intro
+newItems:
+- c.rah_arooh
+- f.rah_X
+- c.rah_akol
+- c.rah_ashrab
+- c.rah_arawweh
+- c.rah_asbah
+- c.shu_rah_ta3mal
+reviewItems:
+- c.rah_aji
+- c.biddi_arooh
+- w.bukra
+- c.biddi_arawweh
+- f.biddi_ashrab_X
+exercises:
+- kind: intro_card
+  item: c.rah_arooh
+- kind: intro_card
+  item: f.rah_X
+- kind: intro_card
+  item: c.rah_akol
+- kind: intro_card
+  item: c.rah_ashrab
+- kind: intro_card
+  item: c.rah_arawweh
+- kind: intro_card
+  item: c.rah_asbah
+- kind: intro_card
+  item: c.shu_rah_ta3mal
+- kind: tip_card
+  titleHe: מחר זה رح
+  bodyHe: |-
+    כדי לומר מה תעשו מחר, שמים {ar:رح} לפני הפועל.
+    {ar:رح أروح} פירושו "אני אלך".
+    {ar:رح أجي} כבר למדנו, ופירושו "אני אבוא".
+    אחרי {ar:رح} אין {ar:ب}.
+  examples:
+  - ar: رح أروح
+    heTranslit: רַח אַרוּח
+  - ar: رح أجي
+    heTranslit: רַח אַגִ'י
+- kind: tip_card
+  titleHe: רח קצר ורַאח ארוך
+  bodyHe: |-
+    ב-{ar:رح} של העתיד הפתח קצר.
+    {ar:راح} עם א ארוכה פירושו "הוא הלך", וזה כבר עבר.
+    כדי לשאול "מה תעשה?" אומרים {ar:شو رح تعمل؟}.
+  examples:
+  - ar: شو رح تعمل؟
+    heTranslit: שוּ רַח תִעְמַל?
+- kind: listen_select
+  prompt: c.rah_arooh
+  options:
+  - הלכתי אתמול
+  - אני רוצה ללכת
+  - אני אלך
+  - אני הולך כל יום
+  answer: 2
+- kind: listen_select
+  prompt: c.rah_akol
+  options:
+  - אני אשתה
+  - אני אוכל
+  - אני אשחה
+  - אני אלך הביתה
+  answer: 1
+- kind: listen_select
+  prompt: c.rah_asbah
+  options:
+  - אני אשתה
+  - אני אבוא
+  - אני אשחה
+  - אני אלך הביתה
+  answer: 2
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: رح أروح
+      heTranslit: רַח אַרוּח
+    he: אני אלך
+  - ar:
+      ar: رح آكل
+      heTranslit: רַח אַאכוֹל
+    he: אני אוכל
+  - ar:
+      ar: رح أشرب
+      heTranslit: רַח אַשְרַבּ
+    he: אני אשתה
+  - ar:
+      ar: رح أروّح
+      heTranslit: רַח אַרַוֵּח
+    he: אני אלך הביתה
+  - ar:
+      ar: رح أسبح
+      heTranslit: רַח אַסְבַּח
+    he: אני אשחה
+- kind: translate_select
+  promptHe: אני אשתה
+  options:
+  - ar: رح آكل
+    heTranslit: רַח אַאכוֹל
+  - ar: رح أشرب
+    heTranslit: רַח אַשְרַבּ
+  - ar: رح أسبح
+    heTranslit: רַח אַסְבַּח
+  - ar: رح أروّح
+    heTranslit: רַח אַרַוֵּח
+  answer: 1
+- kind: tile_build
+  promptHe: מחר אני אלך לעבודה
+  answer:
+    ar: رح أروح على الشغل بكرا.
+    heTranslit: רַח אַרוּח עַלַא אִשֻּׁע'וֹל בֻּכְּרַא.
+  alsoAccept:
+  - ar: بكرا رح أروح على الشغل.
+    heTranslit: בֻּכְּרַא רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  distractors:
+  - رايح
+  - مبارح
+  - بدّي
+- kind: tile_build
+  promptHe: מחר אני אשתה קפה
+  answer:
+    ar: رح أشرب قهوة بكرا.
+    heTranslit: רַח אַשְרַבּ אַהְוֶה בֻּכְּרַא.
+  alsoAccept:
+  - ar: بكرا رح أشرب قهوة.
+    heTranslit: בֻּכְּרַא רַח אַשְרַבּ אַהְוֶה.
+  distractors:
+  - آكل
+  - أسبح
+  - مبارح
+- kind: speak
+  promptHe: שאלו גבר מה הוא יעשה מחר.
+  target:
+    ar: شو رح تعمل بكرا؟
+    heTranslit: שוּ רַח תִעְמַל בֻּכְּרַא?
+- kind: what_would_you_say
+  situationHe: "שואלים מה תעשה מחר. התשובה: אלך הביתה."
+  options:
+  - ar: رح أروح
+    heTranslit: רַח אַרוּח
+  - ar: رح آكل
+    heTranslit: רַח אַאכוֹל
+  - ar: رح أروّح
+    heTranslit: רַח אַרַוֵּח
+  - ar: رح أسبح
+    heTranslit: רַח אַסְבַּח
+  answer: 2
+  explainHe: '{ar:أروّح} פירושו "ללכת הביתה", ו-{ar:أروح} פירושו "ללכת למקום".'

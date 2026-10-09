@@ -61,7 +61,7 @@ items:
   reviewStatus: draft
 - id: c.ahlan_wa_sahlan
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: أهلا وسهلا
     arVocalized: أَهْلا وَسَهْلا
@@ -212,7 +212,7 @@ items:
 # TODO(native): 2nd-person suffix and pronoun vowels as taught (-ak/-ik, إنتَ/إنتِ = inta/inti): confirm vs. urban Palestinian -ek / inte.
 - id: c.keefak
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: كيفك؟
     heTranslit: כִּיפַכּ / כִּיפִכּ

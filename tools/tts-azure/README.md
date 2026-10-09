@@ -1,8 +1,8 @@
 # Azure TTS audio (pre-generated, bundled, offline)
 
-All Arabic audio is synthesized once with Azure neural TTS (`ar-JO-TaimNeural` male, `ar-JO-SanaNeural` female) from the
+All Arabic audio is synthesized once with Azure neural TTS (`ar-JO-TaimNeural` male, `ar-LB-LaylaNeural` female) from the
 dialect respelling of `heTranslit`, committed as mp3s, and bundled in the app. The Jordanian voice reads ج as a hard g
-and its phoneme set cannot say j, so a clip containing ج is spoken whole by `ar-LB-RamiNeural` / `ar-LB-LaylaNeural`.
+and its phoneme set cannot say j, so a male clip containing ج is spoken whole by `ar-LB-RamiNeural`. The female voice is Lebanese throughout: a native listener found `ar-JO-SanaNeural` close to MSA.
 A clip is always one voice element: a voice element per word makes Azure read a sentence as a word list, with a
 1.1 s pause after every word. The pause between two sentences of one clip is set to 400 ms (Azure's default is
 about 1.1 s). A missing clip stays silent: the device

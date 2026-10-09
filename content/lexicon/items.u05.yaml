@@ -49,7 +49,7 @@ items:
   reviewStatus: draft
 - id: w.hunak
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: 'هناك'
     heTranslit: 'הֻנַאכּ'
@@ -67,7 +67,7 @@ items:
   reviewStatus: draft
 - id: w.areeb
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: 'قريب'
     heTranslit: 'אַרִיב'
@@ -85,7 +85,7 @@ items:
   reviewStatus: draft
 - id: w.baaeed
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: 'بعيد'
     heTranslit: 'בַּעִיד'
@@ -99,7 +99,7 @@ items:
   reviewStatus: draft
 - id: c.areeb_min
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: 'قريب من ___'
     heTranslit: 'אַרִיב מִן ___'
@@ -323,7 +323,7 @@ items:
   reviewStatus: draft
 - id: c.mish_baeed
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: 'مش بعيد'
     heTranslit: 'מִש בַּעִיד'

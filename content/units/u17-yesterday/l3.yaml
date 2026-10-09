@@ -1,0 +1,133 @@
+id: u17.l3
+type: grammar
+newItems:
+- g.past_sound
+- c.katab
+- c.katbat
+- c.katabti
+- c.katabna
+- c.katabu
+- w.humme
+reviewItems:
+- w.huwwe
+- w.hiyye
+- w.ihna
+- w.imeel
+- w.barnamaj
+exercises:
+- kind: intro_card
+  item: g.past_sound
+- kind: intro_card
+  item: c.katab
+- kind: intro_card
+  item: c.katbat
+  explainHe: "היא נכתבת באותן אותיות כמו {ar:كتبت} של אני, אבל התנועה אחרת: כַּתְבַת מול כַּתַבְּת."
+- kind: intro_card
+  item: c.katabti
+- kind: intro_card
+  item: c.katabna
+- kind: intro_card
+  item: c.katabu
+- kind: intro_card
+  item: w.humme
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: כתבתי בלי י
+  bodyHe: |-
+    "כתבתי" אומרים {ar:كتبت}, בלי י בסוף. המילה {ar:كتبتي} פירושה "כתבת" לאישה.
+    {ar:هي كتبت} פירושו "היא כתבה", ונכתב באותן אותיות עם תנועה אחרת.
+    לכן {ar:أنا كتبت} ו-{ar:إنتَ كتبت} הן אותה מילה, והכינוי מבהיר מי כתב.
+  examples:
+  - ar: هي كتبت
+    heTranslit: הִיֶּה כַּתְבַת
+  - ar: كتبتي إيميل؟
+    heTranslit: כַּתַבְּתִי אִימֵיל?
+  - ar: إحنا كتبنا
+    heTranslit: אִחְנַא כַּתַבְּנַא
+- kind: fill_gap
+  sentence:
+    ar: كريم كتب إيميل
+    heTranslit: כַּרִים כַּתַב אִימֵיל
+  gapIndex: 1
+  options:
+  - كتبت
+  - كتبوا
+  - كتب
+  answer: 2
+  meaningHe: כרים כתב אימייל.
+  explainHe: על כרים, שהוא אדם אחד, אומרים {ar:كتب}.
+- kind: fill_gap
+  sentence:
+    ar: إنتِ كتبتي إيميل؟
+    heTranslit: אִנְתִ כַּתַבְּתִי אִימֵיל?
+  gapIndex: 1
+  options:
+  - كتبنا
+  - كتبتي
+  - كتب
+  answer: 1
+  meaningHe: את כתבת אימייל?
+  explainHe: "אומרים לאישה: {ar:إنتِ كتبتي}."
+- kind: fill_gap
+  sentence:
+    ar: هم كتبوا
+    heTranslit: הֻמֶּה כַּתַבּוּ
+  gapIndex: 1
+  options:
+  - كتبوا
+  - كتبنا
+  - كتب
+  answer: 0
+  meaningHe: הם כתבו.
+  explainHe: על כמה אנשים אומרים {ar:كتبوا}.
+- kind: tile_build
+  promptHe: אנחנו כתבנו מכתב
+  answer:
+    ar: إحنا كتبنا رسالة
+    heTranslit: אִחְנַא כַּתַבְּנַא רִסַאלֶה
+  distractors:
+  - كتبت
+  - كتبوا
+  - إيميل
+- kind: tile_build
+  promptHe: היא כתבה
+  answer:
+    ar: هي كتبت
+    heTranslit: הִיֶּה כַּתְבַת
+  distractors:
+  - هو
+  - كتب
+  - كتبنا
+- kind: tile_build
+  promptHe: סמירה כתבה מכתב
+  answer:
+    ar: سميرة كتبت رسالة
+    heTranslit: סַמִירַה כַּתְבַת רִסַאלֶה
+  distractors:
+  - كتب
+  - إيميل
+  - برنامج
+- kind: speak
+  promptHe: אמרו בקול שהם כתבו.
+  target:
+    ar: هم كتبوا
+    heTranslit: הֻמֶּה כַּתַבּוּ
+- kind: translate_select
+  promptHe: כתבת? (פונים לאישה)
+  options:
+  - ar: كتبت
+    heTranslit: כַּתַבְּת
+  - ar: كتبنا
+    heTranslit: כַּתַבְּנַא
+  - ar: كتبتي
+    heTranslit: כַּתַבְּתִי
+  - ar: كتبوا
+    heTranslit: כַּתַבּוּ
+  answer: 2
+- kind: type_translit
+  prompt:
+    ar: إحنا كتبنا
+    heTranslit: אִחְנַא כַּתַבְּנַא
+  answers:
+  - אִחְנַא כַּתַבְּנַא
+  - אחנא כתבנא

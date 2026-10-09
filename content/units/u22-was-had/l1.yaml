@@ -1,0 +1,148 @@
+id: u22.l1
+type: grammar
+newItems:
+- g.kaan_past
+- f.kunt_X
+- c.kunt
+- c.kunti
+- c.kaan
+- c.kaanat
+- c.ween_kunt
+reviewItems:
+- w.mbareh
+- w.issobh
+- c.mbareh_issobh
+- w.haifa
+- w.akka
+- w.shughol
+- w.ta3baan
+- w.mabsoot
+- w.axuuy
+- w.bayt
+- w.fi
+- w.ween
+- w.huwwe
+- w.hiyye
+exercises:
+- kind: intro_card
+  item: g.kaan_past
+- kind: intro_card
+  item: f.kunt_X
+- kind: intro_card
+  item: c.kunt
+- kind: intro_card
+  item: c.kunti
+- kind: intro_card
+  item: c.kaan
+- kind: intro_card
+  item: c.kaanat
+- kind: intro_card
+  item: c.ween_kunt
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: המילה שנשמעת כמו "כאן"
+  bodyHe: |-
+    המילה {ar:كان} נשמעת כמו "כאן" בעברית, אבל פירושה "היה".
+    אומרים {ar:كنت في البيت} כשרוצים לומר "הייתי בבית".
+    את המילה "כאן" אומרים בערבית {ar:هون}.
+  examples:
+  - &a1
+    ar: مبارح كنت في البيت.
+    heTranslit: מְבַּארֵח כֻּנְת פִי אִלְבֵּית.
+  - &a2
+    ar: كريم كان في الشغل.
+    heTranslit: כַּרִים כַּאן פִי אִשֻּׁע'וֹל.
+- kind: listen_select
+  prompt: *a1
+  options:
+  - אתמול אני בבית
+  - אתמול הלכתי הביתה
+  - אתמול הייתי בבית
+  - מחר אהיה בבית
+  answer: 2
+- kind: listen_select
+  prompt: &a3
+    ar: سميرة كانت في عكّا.
+    heTranslit: סַמִירַה כַּאנַת פִי עַכַּא.
+  options:
+  - סמירה בעכו עכשיו
+  - סמירה הייתה בעכו
+  - סמירה הייתה בחיפה
+  - כרים היה בעכו
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: وين كان كريم؟
+    heTranslit: וֵין כַּאן כַּרִים?
+  options:
+  - איפה כרים עכשיו?
+  - מי היה כרים?
+  - כרים היה כאן
+  - איפה היה כרים?
+  answer: 3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كنت
+      heTranslit: כֻּנְת
+    he: הייתי
+  - ar:
+      ar: كنتي
+      heTranslit: כֻּנְתִי
+    he: היית (לאישה)
+  - ar:
+      ar: كان
+      heTranslit: כַּאן
+    he: הוא היה
+  - ar:
+      ar: كانت
+      heTranslit: כַּאנַת
+    he: היא הייתה
+- kind: translate_select
+  promptHe: הייתי בחיפה
+  options:
+  - *a2
+  - *a3
+  - &a4
+    ar: كنت في حيفا.
+    heTranslit: כֻּנְת פִי חֵיפַא.
+  - ar: مبارح الصبح كنت في الشغل.
+    heTranslit: מְבַּארֵח אִצֻּבְּח כֻּנְת פִי אִשֻּׁע'וֹל.
+  answer: 2
+- kind: tile_build
+  promptHe: אתמול הייתי בבית
+  answer: *a1
+  alsoAccept:
+  - ar: كنت في البيت مبارح.
+    heTranslit: כֻּנְת פִי אִלְבֵּית מְבַּארֵח.
+  distractors:
+  - كانت
+  - رح
+  - وين
+- kind: tile_build
+  promptHe: הייתי עם אחי
+  answer:
+    ar: كنت مع أخوي.
+    heTranslit: כֻּנְת מַע אַח'וּי.
+  distractors:
+  - كانت
+  - حيفا
+  - مبارح
+- kind: speak
+  target: *a4
+  promptHe: אמרו שהייתם בחיפה.
+- kind: what_would_you_say
+  situationHe: 'רוצים לומר: "אתמול {הייתי עייף|הייתי עייפה}". מה אומרים?'
+  options:
+  - ar: كنت تعبان مبارح. / كنت تعبانة مبارح.
+    heTranslit: כֻּנְת תַּעְבַּאן מְבַּארֵח. / כֻּנְת תַּעְבַּאנֶה מְבַּארֵח.
+    byGender:
+      m:
+        ar: كنت تعبان مبارح.
+        heTranslit: כֻּנְת תַּעְבַּאן מְבַּארֵח.
+      f:
+        ar: كنت تعبانة مبارح.
+        heTranslit: כֻּנְת תַּעְבַּאנֶה מְבַּארֵח.
+  - *a1
+  - *a3
+  answer: 0

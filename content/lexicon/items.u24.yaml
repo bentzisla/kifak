@@ -1,0 +1,490 @@
+items:
+- id: g.connectors
+  kind: grammar
+  importance: 5
+  text:
+    ar: أوّل شي · وبعدين · بالآخر · لأنّو · عشان · بس · لمّا
+    heTranslit: אַוַּל שִי · וּבַּעְדֵין · בִּלְאַאח'ִר · לַאַנּוּ · עַשַּׁאן · בַּס · לַמַּא
+  he:
+  - קודם כול · ואחר כך · בסוף · כי · כדי / בגלל · אבל · כש-
+  audio: []
+  introducedIn: u24.l1
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.awwal_shi
+  kind: chunk
+  importance: 3
+  text:
+    ar: أوّل شي
+    heTranslit: אַוַּל שִי
+  he:
+  - קודם כול
+  - קודם
+  pos: phrase
+  hearAlso:
+  - ar: أول إشي
+    heTranslit: אַוַּל אִשִי
+    region: נשמע גם כך; הצורה הנדרשת היא אַוַּל שִי
+  audio: []
+  introducedIn: u24.l1
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.balaakheer
+  kind: word
+  importance: 4
+  text:
+    ar: بالآخر
+    heTranslit: בִּלְאַאח'ִר
+  he:
+  - בסוף
+  pos: adv
+  msaContrast:
+    ar: في النهاية
+    note: נשמע כמו ספר; אומרים بالآخر
+  hearAlso:
+  - ar: آخر شي
+    heTranslit: אַאח'ִר שִי
+    region: נשמע גם במקום بالآخر; לא נדרש
+  audio: []
+  introducedIn: u24.l1
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.ba3d_shway
+  kind: chunk
+  importance: 4
+  text:
+    ar: بعد شوي
+    heTranslit: בַּעְד שְוַיּ
+  he:
+  - עוד מעט
+  - בעוד קצת
+  pos: phrase
+  audio: []
+  introducedIn: u24.l1
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.qabl_ma
+  kind: chunk
+  importance: 4
+  text:
+    ar: قبل ما
+    heTranslit: אַבְּל מַא
+  he:
+  - לפני ש-
+  pos: phrase
+  msaContrast:
+    ar: قبل أن
+    note: נשמע כמו ספר; אומרים قبل ما
+  hearAlso:
+  - ar: قبل ما
+    heTranslit: קַבְּל מַא
+    region: כפרי (ק)
+  audio: []
+  introducedIn: u24.l1
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.ba3d_ma
+  kind: chunk
+  importance: 3
+  text:
+    ar: بعد ما
+    heTranslit: בַּעְד מַא
+  he:
+  - אחרי ש-
+  pos: phrase
+  msaContrast:
+    ar: بعد أن
+    note: נשמע כמו ספר; אומרים بعد ما
+  audio: []
+  introducedIn: u24.l1
+  tags:
+  - u24
+  reviewStatus: draft
+- id: f.qabl_ma_X
+  kind: frame
+  importance: 3
+  text:
+    ar: قبل ما ___ / بعد ما ___
+    heTranslit: אַבְּל מַא ___ / בַּעְד מַא ___
+  he:
+  - לפני ש- ___ / אחרי ש- ___
+  audio: []
+  introducedIn: u24.l1
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.3ashaan
+  kind: word
+  importance: 4
+  text:
+    ar: عشان
+    heTranslit: עַשַּׁאן
+  he:
+  - כדי
+  - בגלל
+  pos: particle
+  msaContrast:
+    ar: لكي
+    note: נשמע כמו ספר; אומרים عشان
+  hearAlso:
+  - ar: علشان
+    heTranslit: עַלַשַּׁאן
+    region: נשמע גם מסרטים מצריים; הצורה הנדרשת היא עַשַּׁאן
+  audio: []
+  introducedIn: u24.l2
+  tags:
+  - u24
+  reviewStatus: draft
+- id: f.3ashaan_X
+  kind: frame
+  importance: 3
+  text:
+    ar: عشان ___
+    heTranslit: עַשַּׁאן ___
+  he:
+  - כדי ___
+  audio: []
+  introducedIn: u24.l2
+  tags:
+  - u24
+  reviewStatus: draft
+- id: f.laannu_X
+  kind: frame
+  importance: 3
+  text:
+    ar: لأنّو ___
+    heTranslit: לַאַנּוּ ___
+  he:
+  - כי ___
+  audio: []
+  introducedIn: u24.l2
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.3ashaan_hek
+  kind: chunk
+  importance: 3
+  text:
+    ar: عشان هيك
+    heTranslit: עַשַּׁאן הֵיכּ
+  he:
+  - בגלל זה
+  - לכן
+  pos: phrase
+  msaContrast:
+    ar: لذلك
+    note: נשמע כמו ספר; אומרים عشان هيك
+  audio: []
+  introducedIn: u24.l2
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.3ashaan_shu
+  kind: chunk
+  importance: 4
+  text:
+    ar: عشان شو؟
+    heTranslit: עַשַּׁאן שוּ?
+  he:
+  - בשביל מה?
+  pos: phrase
+  audio: []
+  introducedIn: u24.l2
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.3ashaan_ashoof
+  kind: chunk
+  importance: 3
+  text:
+    ar: عشان أشوف
+    heTranslit: עַשַּׁאן אַשׁוּף
+  he:
+  - כדי לראות
+  pos: phrase
+  audio: []
+  introducedIn: u24.l2
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.3ashaan_artah
+  kind: chunk
+  importance: 3
+  text:
+    ar: عشان أرتاح
+    heTranslit: עַשַּׁאן אַרְתַּאח
+  he:
+  - כדי לנוח
+  pos: phrase
+  audio: []
+  introducedIn: u24.l2
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.lamma
+  kind: word
+  importance: 4
+  text:
+    ar: لمّا
+    heTranslit: לַמַּא
+  he:
+  - כש-
+  - כאשר
+  pos: particle
+  msaContrast:
+    ar: عندما
+    note: נשמע כמו ספר; אומרים لمّا
+  hearAlso:
+  - ar: لما
+    heTranslit: לַמַּא
+    region: בלי הדגשה בקצב מהיר; הצורה הנדרשת היא לַמַּא
+  audio: []
+  introducedIn: u24.l3
+  tags:
+  - u24
+  reviewStatus: draft
+- id: f.lamma_X
+  kind: frame
+  importance: 3
+  text:
+    ar: لمّا ___
+    heTranslit: לַמַּא ___
+  he:
+  - כש- ___
+  audio: []
+  introducedIn: u24.l3
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.lamma_jiit
+  kind: chunk
+  importance: 4
+  text:
+    ar: لمّا جيت
+    heTranslit: לַמַּא גִ'ית
+  he:
+  - כשבאתי
+  - כשהגעתי
+  pos: phrase
+  audio: []
+  introducedIn: u24.l3
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.lamma_ruht
+  kind: chunk
+  importance: 4
+  text:
+    ar: لمّا رحت
+    heTranslit: לַמַּא רֻחְת
+  he:
+  - כשהלכתי
+  pos: phrase
+  audio: []
+  introducedIn: u24.l3
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.lamma_shuft
+  kind: chunk
+  importance: 4
+  text:
+    ar: لمّا شفت
+    heTranslit: לַמַּא שֻפְת
+  he:
+  - כשראיתי
+  pos: phrase
+  audio: []
+  introducedIn: u24.l3
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.bil3aks
+  kind: word
+  importance: 5
+  text:
+    ar: بالعكس
+    heTranslit: בִּלְעַכְּס
+  he:
+  - להפך
+  pos: adv
+  msaContrast:
+    ar: على العكس
+    note: נשמע כמו ספר; אומרים بالعكس
+  audio: []
+  introducedIn: u24.l3
+  tags:
+  - u24
+  reviewStatus: draft
+- id: g.saar_become
+  kind: grammar
+  importance: 5
+  text:
+    ar: صرت · صار · صارت
+    heTranslit: צִרְת · צַאר · צַארַת
+  he:
+  - "נהייתי · נהיה · נהייתה (גם: קרה)"
+  audio: []
+  introducedIn: u24.l4
+  tags:
+  - u24
+  reviewStatus: draft
+- id: f.saar_X
+  kind: frame
+  importance: 3
+  text:
+    ar: صرت ___ / صار ___
+    heTranslit: צִרְת ___ / צַאר ___
+  he:
+  - נהייתי ___ / נהיה ___
+  audio: []
+  introducedIn: u24.l4
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.fajaa
+  kind: word
+  importance: 4
+  text:
+    ar: فجأة
+    heTranslit: פַגְ'אַה
+  he:
+  - פתאום
+  pos: adv
+  hearAlso:
+  - ar: هيك فجأة
+    heTranslit: הֵיכּ פַגְ'אַה
+    region: נשמע גם כך; הצורה הנדרשת היא פַגְ'אַה
+  audio: []
+  introducedIn: u24.l4
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.surt_ta3baan
+  kind: chunk
+  importance: 3
+  text:
+    ar: صرت تعبان / صرت تعبانة
+    heTranslit: צִרְת תַּעְבַּאן / צִרְת תַּעְבַּאנֶה
+    byGender:
+      m:
+        ar: صرت تعبان
+        heTranslit: צִרְת תַּעְבַּאן
+      f:
+        ar: صرت تعبانة
+        heTranslit: צִרְת תַּעְבַּאנֶה
+  he:
+  - נהייתי עייף
+  - נהייתי עייפה
+  pos: phrase
+  audio: []
+  introducedIn: u24.l4
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.saarat_sa3a
+  kind: chunk
+  importance: 3
+  text:
+    ar: صارت الساعة
+    heTranslit: צַארַת אִסַּאעַה
+  he:
+  - השעה נהייתה
+  - השעה כבר
+  pos: phrase
+  audio: []
+  introducedIn: u24.l4
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.shu_saar_ma3ak
+  kind: chunk
+  importance: 1
+  text:
+    ar: شو صار معك؟ / معكِ؟
+    heTranslit: שוּ צַאר מַעַכּ? / מַעִכּ?
+    byGender:
+      m:
+        ar: شو صار معك؟
+        heTranslit: שוּ צַאר מַעַכּ?
+      f:
+        ar: شو صار معكِ؟
+        heTranslit: שוּ צַאר מַעִכּ?
+  he:
+  - מה קרה לך? (לגבר)
+  - מה קרה לך? (לאישה)
+  pos: phrase
+  audio: []
+  introducedIn: u24.l4
+  tags:
+  - u24
+  reviewStatus: draft
+- id: w.qissa
+  kind: word
+  importance: 5
+  text:
+    ar: قصّة
+    heTranslit: אִצַּה
+  he:
+  - סיפור
+  pos: noun
+  hearAlso:
+  - ar: قصّة
+    heTranslit: גִצַּה
+    region: כפרי/בדואי (ق=g)
+  audio: []
+  introducedIn: u24.l5
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.akher_usbu3
+  kind: chunk
+  importance: 4
+  text:
+    ar: آخر الأسبوع
+    heTranslit: אַאח'ִר אִלְאֻסְבּוּע
+  he:
+  - סוף שבוע
+  pos: phrase
+  msaContrast:
+    ar: نهاية الأسبوع
+    note: נשמע כמו ספר; אומרים آخر الأسبوع
+  audio: []
+  introducedIn: u24.l5
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.rje3t
+  kind: chunk
+  importance: 3
+  text:
+    ar: رجعت
+    heTranslit: רְגִ'עְת
+  he:
+  - חזרתי
+  pos: phrase
+  audio: []
+  introducedIn: u24.l5
+  tags:
+  - u24
+  reviewStatus: draft
+- id: c.ahsan_shi
+  kind: chunk
+  importance: 4
+  text:
+    ar: أحسن شي
+    heTranslit: אַחְסַן שִי
+  he:
+  - הכי טוב
+  - הדבר הכי טוב
+  pos: phrase
+  audio: []
+  introducedIn: u24.l5
+  tags:
+  - u24
+  reviewStatus: draft
