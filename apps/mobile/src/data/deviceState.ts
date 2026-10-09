@@ -23,6 +23,7 @@ import type { ProgressRepo } from './types';
 export const CHALLENGE_STATE_KEY = 'challenge_state';
 export const LATENCY_HISTORY_KEY = 'latency_history';
 export const EGG_DISCOVERIES_KEY = 'egg_discoveries';
+export const NUDGE_PREFS_KEY = 'nudge_prefs';
 
 /** The history keeps this many of the most recent samples (`medianLatenciesByKind` only looks at the last 50 per kind). */
 export const LATENCY_HISTORY_MAX = 300;
@@ -104,4 +105,29 @@ export async function loadEggDiscoveries(r: ProgressRepo): Promise<number> {
 
 export async function saveEggDiscoveries(r: ProgressRepo, count: number): Promise<void> {
   await r.setKv(EGG_DISCOVERIES_KEY, String(count));
+}
+
+/**
+ * The two device-only switches of nudges (ADR 0010 §2), never synced: whether nudges from friends are received and shown
+ * (on by default), and whether this device unlocked the free-text option (off by default; seven taps on the Friends settings
+ * title). Stored as one JSON blob in the key/value store; anything unusable reads as the defaults.
+ */
+export type NudgePrefs = { nudgesEnabled: boolean; customNudgeUnlocked: boolean };
+export const defaultNudgePrefs: NudgePrefs = { nudgesEnabled: true, customNudgeUnlocked: false };
+
+export function parseNudgePrefs(raw: string | null): NudgePrefs {
+  const parsed = parseJson(raw);
+  if (!isRecord(parsed)) return { ...defaultNudgePrefs };
+  return {
+    nudgesEnabled: typeof parsed.nudgesEnabled === 'boolean' ? parsed.nudgesEnabled : defaultNudgePrefs.nudgesEnabled,
+    customNudgeUnlocked: parsed.customNudgeUnlocked === true,
+  };
+}
+
+export async function loadNudgePrefs(r: ProgressRepo): Promise<NudgePrefs> {
+  return parseNudgePrefs(await r.getKv(NUDGE_PREFS_KEY));
+}
+
+export async function saveNudgePrefs(r: ProgressRepo, prefs: NudgePrefs): Promise<void> {
+  await r.setKv(NUDGE_PREFS_KEY, JSON.stringify(prefs));
 }

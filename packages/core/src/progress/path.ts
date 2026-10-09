@@ -20,9 +20,9 @@ export type ContinueAction =
   | { kind: 'finished' };
 
 /** Typical lesson length in the course (12–16 exercises). Used only in Continue copy. */
-export const CONTINUE_LESSON_MINUTES = 4;
+export const CONTINUE_LESSON_MINUTES = 5;
 
-const LESSON_TYPE_HE = {
+export const LESSON_TYPE_HE = {
   intro: 'מילים חדשות',
   frame: 'תבניות',
   listening: 'שמיעה',

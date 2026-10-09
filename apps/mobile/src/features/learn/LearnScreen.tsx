@@ -7,10 +7,11 @@ import { course, finishedSectionId, getUnit, useAppStore, contentDownloadsEnable
 import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
+import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { e2ePlain } from '@/features/lesson/e2e';
 import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
-import { LevelMap, iso } from './LevelMap';
+import { iso } from './levelFormat';
 import { WhatsNew } from './WhatsNew';
 
 type Item = { step: PathStep; index: number };
@@ -583,6 +584,7 @@ export default function LearnScreen() {
       scrollProps={{ onLayout: (e) => { viewportH.current = e.nativeEvent.layout.height; } }}
     >
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
+        <NudgeCard onGo={onContinue} />
         <ContinuePath onContinue={onContinue} />
 
         {continueKind === 'finished' && (
@@ -591,8 +593,6 @@ export default function LearnScreen() {
             <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד תוכן בדרך.</AppText>
           </Card>
         )}
-
-        <LevelMap />
 
         {sections.map((section, si) => {
           const states = section.units.map((u) => statusOf(u.items));

@@ -10,11 +10,14 @@ import { pendingInvite } from '../account/runtime';
 import { useOnline } from '../account/useOnline';
 import { agoHe } from './ago';
 import { copy, followersLabel } from './copy';
+import { personName } from './display';
 import { announce, hapticLight } from './feedback';
 import { FollowersSheet } from './FollowersSheet';
 import { FriendListRow } from './FriendListRow';
 import { FriendsIcon } from './FriendsIcon';
 import { useCourseView, useFriendsAccess, useNow, useToday } from './hooks';
+import { NudgeSheet } from './NudgeSheet';
+import { nudgeState } from './nudgeRules';
 import { FriendsSkeleton, IconButton, RetryButton, StatePanel } from './parts';
 import { RequestsCard } from './RequestsCard';
 import { useFriendsStore } from './runtime';
@@ -70,6 +73,8 @@ function SignedInFriends({ userId }: { userId: string }) {
 
   const [pulling, setPulling] = useState(false);
   const [followersOpen, setFollowersOpen] = useState(false);
+  const nudgedToday = useFriendsStore((s) => s.nudgedToday);
+  const [nudging, setNudging] = useState<{ id: string; name: string } | null>(null);
 
   const hasData = lastFetchedAt !== null;
   const offline = offlineFlag || !online;
@@ -228,13 +233,21 @@ function SignedInFriends({ userId }: { userId: string }) {
           {following.length > 0 ? (
             <View style={{ gap: theme.space.s3 }} testID="friends-list">
               {following.map((row) => (
-                <FriendListRow key={row.id} row={row} today={today} view={view} onPress={() => { hapticLight(); router.push(`/friend/${row.id}`); }} />
+                <FriendListRow
+                  key={row.id}
+                  row={row}
+                  today={today}
+                  view={view}
+                  onPress={() => { hapticLight(); router.push(`/friend/${row.id}`); }}
+                  nudge={{ state: nudgeState(row, today, nudgedToday), onPress: () => setNudging({ id: row.id, name: personName(row) }) }}
+                />
               ))}
             </View>
           ) : null}
         </View>
       </Screen>
       <FollowersSheet visible={followersOpen} onClose={() => setFollowersOpen(false)} disabled={actionsDisabled} />
+      <NudgeSheet visible={nudging !== null} userId={nudging?.id ?? ''} name={nudging?.name ?? ''} onClose={() => setNudging(null)} />
       <ToastHost />
     </View>
   );

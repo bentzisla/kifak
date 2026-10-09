@@ -282,6 +282,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     else router.replace('/');
   };
 
+  // An auto-submit exercise can resolve late: the sheet for the last explanation must not stay open past `answering`.
+  useEffect(() => {
+    if (session.phase !== 'answering') setExplanationOpen(false);
+  }, [session.phase]);
+
   // ---- render ---------------------------------------------------------------------------------------
   const kind = cur?.exercise.kind;
   const graded = kind !== undefined && kind !== 'intro_card' && kind !== 'grammar_tip' && kind !== 'tip_card';
@@ -294,6 +299,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <LessonHeader
           ratio={progress(session, session.phase === 'answering' ? intra : 0)}
+          done={session.completedGraded}
+          total={session.totalGraded}
           onClose={() => setExitOpen(true)}
           onExplanation={lastExplanation && session.phase === 'answering' ? () => setExplanationOpen(true) : undefined}
         />

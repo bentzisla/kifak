@@ -18,10 +18,13 @@ export default defineConfig({
       'src/data/**/*.test.ts',
       'src/features/account/**/*.test.ts',
       'src/features/errors/**/*.test.ts',
+      'src/features/complete/**/*.test.ts',
       'src/features/friends/**/*.test.ts',
+      'src/features/learn/**/*.test.ts',
       'src/features/lesson/**/*.test.ts',
       'src/features/profile/**/*.test.ts',
       'src/features/storage/**/*.test.ts',
+      'src/features/words/**/*.test.ts',
     ],
   },
 });

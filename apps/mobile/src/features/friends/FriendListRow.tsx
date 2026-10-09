@@ -8,6 +8,8 @@ import { PersonAvatar } from '../account/PersonAvatar';
 import { copy, lastActiveLabel, strengthenedLabel, unitLabel } from './copy';
 import { friendLevel, friendStreakNow, friendWeek, hasPersonName, lastActiveKind, personInitialSource, personName, unitInfoOf } from './display';
 import type { CourseView } from './hooks';
+import { NudgeButton } from './NudgeButton';
+import type { NudgeState } from './nudgeRules';
 import { Chip } from './parts';
 import { WeekDots } from './WeekDots';
 
@@ -16,7 +18,20 @@ import { WeekDots } from './WeekDots';
  * strengthened this week, the current unit, the level and when they were last active. No XP anywhere, and nothing
  * here compares the person with the learner. The whole row is one button with one spoken label.
  */
-export function FriendListRow({ row, today, view, onPress }: { row: FriendRow; today: string; view: CourseView; onPress: () => void }) {
+export function FriendListRow({
+  row,
+  today,
+  view,
+  onPress,
+  nudge,
+}: {
+  row: FriendRow;
+  today: string;
+  view: CourseView;
+  onPress: () => void;
+  /** The nudge button (ADR 0010): its state and what it opens. Without it the row has no button. */
+  nudge?: { state: NudgeState; onPress: () => void };
+}) {
   const { theme } = useTheme();
   const week = friendWeek(row, today);
   const streak = friendStreakNow(row, today);
@@ -40,7 +55,7 @@ export function FriendListRow({ row, today, view, onPress }: { row: FriendRow; t
     .filter(Boolean)
     .join('. ');
 
-  return (
+  const card = (
     <Pressable testID={`friend-row-${row.id}`} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
       <Card variant="flat" style={{ minHeight: 112, flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s4 }}>
         <PersonAvatar name={personInitialSource(row)} userId={row.id} size="md" photoUrl={row.avatarUrl} showPhoto />
@@ -81,5 +96,14 @@ export function FriendListRow({ row, today, view, onPress }: { row: FriendRow; t
         </View>
       </Card>
     </Pressable>
+  );
+
+  if (!nudge || (nudge.state !== 'can' && nudge.state !== 'sent')) return card;
+  // The button is a sibling of the row's own button (never nested in it), at the start edge under the card.
+  return (
+    <View style={{ gap: theme.space.s1 }}>
+      {card}
+      <NudgeButton userId={row.id} state={nudge.state} name={name} onPress={nudge.onPress} />
+    </View>
   );
 }

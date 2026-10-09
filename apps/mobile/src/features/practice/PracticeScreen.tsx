@@ -1,9 +1,11 @@
+import { lessonOrder } from '@app/content-schema';
 import { PRACTICE_MAX_ITEMS } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { Pressable, ScrollView, View } from 'react-native';
 
-import { useAppStore } from '@/data';
+import { course, lexicon, useAppStore } from '@/data';
+import { learnedWordCount } from '@/features/words/learned';
 import { AppText, Button, Card, Icon, Screen, Star8, useTheme } from '@/ui';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
@@ -20,6 +22,13 @@ export default function PracticeScreen() {
   const router = useRouter();
   const dueCount = useAppStore((s) => s.dueCount);
   const learned = useAppStore((s) => s.learnedCount);
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const nextIndex = useAppStore((s) => s.path.nextIndex);
+  const wordCount = useMemo(
+    () => learnedWordCount({ lexicon, lessonOrder: lessonOrder(course), nextIndex, gender }),
+    [gender, nextIndex],
+  );
+  const noWords = wordCount === 0;
   const [busy, setBusy] = useState(false);
   const [empty, setEmpty] = useState(false);
 
@@ -91,6 +100,28 @@ export default function PracticeScreen() {
             </AppText>
           )}
         </Card>
+
+        <Pressable
+          testID="open-words"
+          accessibilityRole="button"
+          accessibilityState={{ disabled: noWords }}
+          accessibilityLabel={noWords ? 'המילים שלמדת. המילים יופיעו כאן אחרי השיעור הראשון' : `המילים שלמדת, ${wordCount} מילים וביטויים`}
+          disabled={noWords}
+          onPress={() => router.push('/words')}
+        >
+          <Card variant="raised" style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4 }}>
+            <Icon name="book" size={28} color={noWords ? 'disabledText' : 'primary'} />
+            <View style={{ flex: 1, gap: 2 }}>
+              <AppText variant="heH3" color={noWords ? 'disabledText' : 'text'}>
+                המילים שלמדת
+              </AppText>
+              <AppText variant="heSmall" color={noWords ? 'disabledText' : 'textSecondary'} testID="open-words-note">
+                {noWords ? 'המילים יופיעו כאן אחרי השיעור הראשון' : `${wordCount} מילים וביטויים · חיפוש, האזנה ותרגול עצמי`}
+              </AppText>
+            </View>
+            {noWords ? null : <Icon name="chevron" size={20} color="textTertiary" />}
+          </Card>
+        </Pressable>
 
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 160 }}>
           <Star8 size={140}>

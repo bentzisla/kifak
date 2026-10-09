@@ -16,4 +16,5 @@ export { ProgressBar } from './ProgressBar';
 export { Screen } from './Screen';
 export { Star8 } from './Star8';
 export { Icon } from './Icon';
+export { useReduceMotion } from './useReduceMotion';
 export type { IconName } from './Icon';
