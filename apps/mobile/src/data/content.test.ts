@@ -103,8 +103,11 @@ describe('content source', () => {
 
   it('serves a downloaded lexicon through the `lexicon` export', () => {
     const [id, item] = Object.entries(bundledLexicon)[0]!;
-    applyPacks({ lexicon: { packVersion: 1, lexicon: { [id]: item } }, units: [] });
-    expect(Object.keys(lexicon)).toEqual([id]);
+    const edited = { ...item, he: ['מהשרת'] };
+    applyPacks({ lexicon: { packVersion: 1, lexicon: { [id]: edited } }, units: [] });
+    expect(lexicon[id]).toEqual(edited);
+    // A downloaded lexicon may be older than the app: bundled items it does not have stay available.
+    expect(Object.keys(lexicon).sort()).toEqual(Object.keys(bundledLexicon).sort());
     applyPacks({ units: [] });
     expect(lexicon).toBe(bundledLexicon);
   });
