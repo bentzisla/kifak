@@ -9,7 +9,7 @@ import { parse, parseDocument, stringify } from 'yaml';
 
 const FORMAT = 'unit-pack/1';
 const AR_TEXT_KEYS = ['ar', 'arVocalized', 'heTranslit', 'latTranslit', 'translitOverride', 'byGender'];
-const ITEM_KEYS = ['id', 'kind', 'lesson', 'he', 'pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'audio', 'tags', 'reviewStatus', 'note', ...AR_TEXT_KEYS, 'text'];
+const ITEM_KEYS = ['id', 'kind', 'lesson', 'he', 'pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples', 'audio', 'tags', 'reviewStatus', 'note', ...AR_TEXT_KEYS, 'text'];
 const YAML_OPTS = { lineWidth: 0, indentSeq: false };
 
 const args = process.argv.slice(2);
@@ -64,7 +64,7 @@ function importPack() {
       kind: it.kind,
       text,
       he: Array.isArray(it.he) ? it.he : [it.he],
-      ...pick(it, ['pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso']),
+      ...pick(it, ['pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples']),
       audio: it.audio ?? [],
       introducedIn: `${uid}.${it.lesson}`,
       tags: it.tags ?? [uid],
@@ -176,7 +176,7 @@ function exportPack() {
       lesson: it.introducedIn.split('.')[1],
       ...it.text,
       he: it.he,
-      ...pick(it, ['pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso']),
+      ...pick(it, ['pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples']),
       ...(it.audio?.length ? { audio: it.audio } : {}),
       ...(it.reviewStatus !== 'draft' ? { reviewStatus: it.reviewStatus } : {}),
     };

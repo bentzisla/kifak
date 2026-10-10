@@ -59,3 +59,24 @@ describe("LexiconItem importance (ADR 0008 §2)", () => {
     expect(LexiconItem.safeParse({ ...validItem, importance }).success).toBe(false);
   });
 });
+
+describe("LexiconItem heExamples (per-example Hebrew of a ' · ' list)", () => {
+  const grammar = { ...validItem, id: "g.past", kind: "grammar", text: t("أ · ب", "א · ב") };
+
+  it("is optional, so old content and old downloaded packs still parse", () => {
+    const r = LexiconItem.safeParse(grammar);
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.heExamples).toBeUndefined();
+  });
+
+  it("accepts one Hebrew string per example, gender markup included", () => {
+    const heExamples = ["{הוא|היא} כתב", "אתה/את כתבת"];
+    const r = LexiconItem.safeParse({ ...grammar, heExamples });
+    expect(r.success).toBe(true);
+    if (r.success) expect(r.data.heExamples).toEqual(heExamples);
+  });
+
+  it.each([["a string", "כתבתי"], ["numbers", [1, 2]], ["null entries", [null]]])("rejects %s", (_label, heExamples) => {
+    expect(LexiconItem.safeParse({ ...grammar, heExamples }).success).toBe(false);
+  });
+});

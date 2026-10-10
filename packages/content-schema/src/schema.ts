@@ -34,6 +34,8 @@ export const LexiconItem = z.strictObject({
   kind: z.enum(["word", "chunk", "frame", "grammar"]),
   text: ArText,
   he: z.array(z.string()).min(1),
+  // Grammar items whose Arabic lists several examples ("a · b · c"): the Hebrew meaning of each, same order and count ({m|f} gender markup allowed).
+  heExamples: z.array(z.string()).optional(),
   pos: z.enum(["noun", "verb", "adj", "adv", "prep", "pron", "particle", "phrase"]).optional(),
   root: z.string().optional(),
   frequencyRank: z.number().optional(),

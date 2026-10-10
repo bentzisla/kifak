@@ -41,6 +41,7 @@ interface LexiconItem {
   kind: "word" | "chunk" | "frame" | "grammar";
   text: ArText;
   he: string[];                // accepted Hebrew meanings, first = canonical
+  heExamples?: string[];       // grammar items whose ar lists examples ("a · b · c"): the Hebrew meaning of each one, same order and count; {masc|fem} gender markup allowed
   pos?: "noun" | "verb" | "adj" | "adv" | "prep" | "pron" | "particle" | "phrase";
   root?: string;               // "ن ي ح"
   frequencyRank?: number;
@@ -131,6 +132,7 @@ author/LLM writes YAML ─▶ validate-content (schema + lint + pedagogy rules)
 - Every item in `newItems` has its own `intro_card` in that lesson.
 - No MSA blocklist hit in any `ar` field (except inside `msaContrast`).
 - Every `ar` in lessons is either a lexicon item or composed only of lexicon tokens known at that point, plus character names from `characters.yaml` (`nameAr`, incl. أبو/أم compounds) (token check with clitic splitting: و، ب، ل، ال، ـي، ـك، ـو، ـها، ـنا، ـكم، ـهم).
+- `heExamples` (optional, grammar items and any item whose `ar` lists examples joined by `" · "`): exactly one non-empty Hebrew string per example, in the same order as `text.ar` and as `heTranslit`. When the text has `byGender` variants, every variant must have the same number of examples, so one list serves both. Error: the count differs from any variant's example count, an entry is empty, or the item has no `" · "` list. Warning (exit 0): an item whose `ar` has `" · "` and no `heExamples`. The intro card shows each example with its transliteration and, under it, its `heExamples` entry; without the field (or with a count mismatch) the card shows the single explanation in `he` only.
 - `heTranslit` present for every ArText; matches auto-transliterator output or is marked `translitOverride: true`.
 - `fill_gap` has a non-empty `meaningHe` (error); the Zod mirror keeps it optional so generated practice exercises still parse.
 - Warning (exit 0): a `read_select` / `listen_select` whose Arabic prompt has two or more sentences (`.` `؟` `?` `!` followed by more text) while every Hebrew option is three words or fewer. Such fragments each translate only half of the prompt; write options that are whole utterances shaped like the prompt.

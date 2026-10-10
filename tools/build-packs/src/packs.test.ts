@@ -107,6 +107,12 @@ describe("buildPacks", () => {
     expect(Object.keys(pack.lexicon)).toEqual(Object.keys(courseJson.lexicon));
   });
 
+  it("carries heExamples of grammar items in the lexicon pack", () => {
+    const pack = json(files.get(manifest.lexicon.file));
+    expect(pack.lexicon["g.feel_agree"].heExamples).toEqual(courseJson.lexicon["g.feel_agree"]!.heExamples);
+    expect(pack.lexicon["g.feel_agree"].heExamples.length).toBeGreaterThan(1);
+  });
+
   it("is deterministic: two runs give an identical manifest and identical files", () => {
     const rows: TtsManifestRow[] = [
       { key: K(1), sources: [`lexicon:${itemU01}`] },

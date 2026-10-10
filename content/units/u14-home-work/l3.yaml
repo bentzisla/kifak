@@ -56,8 +56,8 @@ exercises:
   - ar: الشغل عليّ.
     heTranslit: אִשֻּׁע'וֹל עַלַיּ.
 - kind: fill_gap
-  meaningHe: המפתח אצלי
-  explainHe: "{ar:معي} = אצלי עכשיו. {ar:عندي} = יש לי."
+  meaningHe: המפתח אצלי עכשיו (נמצא איתי)
+  explainHe: "{ar:معي} = נמצא איתי עכשיו. {ar:إلي} = שייך לי, שלי."
   sentence:
     ar: المفتاح معي
     heTranslit: אִלְמִפְתַאח מַעִי
@@ -69,8 +69,8 @@ exercises:
   - عليّ
   answer: 0
 - kind: fill_gap
-  meaningHe: המפתח שלי
-  explainHe: "{ar:إلي} פירושה \"שלי\" או \"לי\"."
+  meaningHe: המפתח שלי (שייך לי)
+  explainHe: "{ar:إلي} פירושה \"שלי\" או \"לי\", כלומר שייך לי. {ar:معي} = נמצא איתי עכשיו."
   sentence:
     ar: المفتاح إلي
     heTranslit: אִלְמִפְתַאח אִלִי

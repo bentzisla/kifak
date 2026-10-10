@@ -18,7 +18,7 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
   useAutoPlayOnce(exercise.target);
   return (
     <View style={styles.wrap}>
-      <Prompt>{exercise.promptHe ?? 'אמרו בקול'}</Prompt>
+      <Prompt glossable={exercise.promptHe !== undefined}>{exercise.promptHe ?? 'אמרו בקול'}</Prompt>
       <Card variant="raised" style={styles.card}>
         <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size="XL" glossable />
         {meaning ? (
@@ -46,7 +46,7 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
   const expected = exercise.expected[0]!;
   return (
     <View style={styles.wrap}>
-      <Prompt>{exercise.promptHe}</Prompt>
+      <Prompt glossable>{exercise.promptHe}</Prompt>
       <View style={styles.question}>
         <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(exercise.questionAudio)} testID="audio" />
         <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.questionAudio, { slow: true })} testID="audio-slow" />

@@ -3,6 +3,7 @@ export * from './importance';
 export * from './repo';
 export * from './store';
 export { contentDownloadsEnabled } from './packs/store';
+export { currentContentVersion } from './packs/contentVersion';
 export * from './changelog';
 export { failureKindOfHttp, SyncTransportError } from './sync';
 export type { SyncTransport, SyncReport } from './sync';

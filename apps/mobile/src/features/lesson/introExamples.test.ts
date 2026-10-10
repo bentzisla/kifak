@@ -47,3 +47,41 @@ describe('splitExamples', () => {
     expect(splitExamples(t('أ · ', 'א · '), 'm')).toBeUndefined();
   });
 });
+describe('splitExamples: Hebrew meaning of each example', () => {
+  const text = t('أ · ب · ج', 'א · ב · ג');
+
+  it('returns one Hebrew line per example when the counts match', () => {
+    expect(splitExamples(text, 'm', ['אחד', 'שניים', 'שלושה'])!.he).toEqual(['אחד', 'שניים', 'שלושה']);
+  });
+
+  it('ignores the list silently when the counts do not match', () => {
+    expect(splitExamples(text, 'm', ['אחד', 'שניים'])!.he).toBeUndefined();
+    expect(splitExamples(text, 'm', ['א', 'ב', 'ג', 'ד'])!.he).toBeUndefined();
+    expect(splitExamples(text, 'm', [])!.he).toBeUndefined();
+  });
+
+  it('has no Hebrew when the item has none (rows render as before)', () => {
+    expect(splitExamples(text, 'm')!.he).toBeUndefined();
+    expect(splitExamples(text, 'm', undefined)).toEqual(splitExamples(text, 'm'));
+  });
+
+  it('keeps the Hebrew when the transliteration does not line up', () => {
+    const split = splitExamples(t('أ · ب', 'א'), 'm', ['אחד', 'שניים'])!;
+    expect(split.translitJoined).toBe('א');
+    expect(split.he).toEqual(['אחד', 'שניים']);
+  });
+
+  it('serves both gendered variants with one list of the same length', () => {
+    const gendered = t('x · y', 'x · y', {
+      byGender: { m: t('أنا تعبان · أنا مبسوط', 'א · ב'), f: t('أنا تعبانة · أنا مبسوطة', 'ג · ד') },
+    });
+    const he = ['אני עייף', 'אני שמח'];
+    expect(splitExamples(gendered, 'm', he)!.he).toEqual(he);
+    expect(splitExamples(gendered, 'f', he)!.he).toEqual(he);
+    expect(splitExamples(gendered, 'f', ['אני עייפה'])!.he).toBeUndefined();
+  });
+
+  it('is undefined for a single phrase even with Hebrew examples given', () => {
+    expect(splitExamples(t('مرحبا', 'מרחבא'), 'm', ['שלום'])).toBeUndefined();
+  });
+});
