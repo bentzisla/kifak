@@ -1,6 +1,7 @@
 import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import type { ImportanceOf } from '../srs/importance';
-import { PRACTICE_MAX_ITEMS, pickPracticeItems, type ItemState } from '../srs/practice';
+import { pickWarmupItems } from '../srs/neglect';
+import { PRACTICE_MAX_ITEMS, type ItemState } from '../srs/practice';
 import { buildReviewLesson } from './review';
 
 /** Interleaving (ADR 0008 §3): a lesson opens with at most this many due review exercises. */
@@ -24,24 +25,30 @@ export interface PickWarmupInput {
   max?: number;
   /** Course `enabledExerciseKinds`; when given, only these kinds are used. */
   enabledKinds?: readonly string[];
+  /**
+   * When the learner first completed each lesson (ISO or ms), in any order (ADR 0012 §4): an item never graded since
+   * its introduction joins the warm-up once 3 lessons were completed after it. Omitted = due items only.
+   */
+  lessonCompletedAt?: readonly (string | number)[];
 }
 
 /**
- * Interleaved warm-up for the start of a lesson (ADR 0008 §3): up to `max` exercises that review the most urgent due
- * items. The items are the top `max` due ones by priority (`w x (1 - R(now))`, `pickPracticeItems`); the exercises come
- * from `buildReviewLesson` with one exercise per item, authored ones from the played `lessons` first and a generated
- * single-item exercise (`generateItemExercise`) when an item has none. No intro cards, no leech re-teaching. An exercise
- * that tests several picked items covers them all, so there can be fewer exercises than items. Returns `[]` when nothing
- * is due. Pure and deterministic for a given input.
+ * Interleaved warm-up for the start of a lesson (ADR 0008 §3, ADR 0012 §4): up to `max` exercises that review the
+ * most neglected due items. The items are the top `max` by `pickWarmupItems` (due, or never graded since their intro
+ * and `WARMUP_UNTESTED_AFTER_LESSONS` lessons old; never a mastered one; ranked by the flattened tier weight x
+ * `(1 - R(now))` x the neglect factor); the exercises come from `buildReviewLesson` with one exercise per item,
+ * authored ones from the played `lessons` first and a generated single-item exercise (`generateItemExercise`) when an
+ * item has none. No intro cards, no leech re-teaching. An exercise that tests several picked items covers them all, so
+ * there can be fewer exercises than items. Returns `[]` when nothing is eligible. Pure and deterministic for a given input.
  *
  * Pass the result as `createSession(..., { warmup })`. The app passes NO warm-up for the first lesson of the course
  * (the learner has nothing to review yet; nothing here knows which lesson is first, the caller decides).
  */
 export function pickWarmup(input: PickWarmupInput): Exercise[] {
-  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds } = input;
+  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds, lessonCompletedAt } = input;
   const max = Math.min(Math.floor(input.max ?? WARMUP_MAX_EXERCISES), PRACTICE_MAX_ITEMS);
   if (!(max > 0)) return [];
-  const picked = pickPracticeItems(states, now, max, { importanceOf });
+  const picked = pickWarmupItems(states, now, max, { importanceOf, lessonCompletedAt });
   if (picked.length === 0) return [];
   const stability = new Map(picked.map((s) => [s.itemId, s.card.stability]));
   const review = buildReviewLesson({

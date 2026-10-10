@@ -14,7 +14,7 @@ import {
   submit,
   testedItems,
 } from '../engine';
-import { newCard } from '../srs';
+import { isMastered, newCard } from '../srs';
 import { REVIEW_MAX_EXERCISES, buildReviewLesson, isReviewLessonId, pickExtraPracticeItems } from './index';
 
 const bundle = course as unknown as CourseBundle;
@@ -162,7 +162,8 @@ describe('pickExtraPracticeItems', () => {
 
     it('ranks every learned item by w x (1 - R), not by stability', () => {
       // Stability order is rare < mid < core (weakest first today); with weights the core word comes first.
-      const states = [learned('core', 30, 20), learned('mid', 8, 5), learned('rare', 3, 4)];
+      // (Stability 25: below the 30 days from which a card can be mastered, see the test below.)
+      const states = [learned('core', 25, 20), learned('mid', 8, 5), learned('rare', 3, 4)];
       expect(pickExtraPracticeItems(states, 10).map((s) => s.itemId)).toEqual(['rare', 'mid', 'core']);
       const out = pickExtraPracticeItems(states, 10, { importanceOf, now });
       expect(out.map((s) => s.itemId)).toEqual(['core', 'mid', 'rare']);
@@ -189,6 +190,16 @@ describe('pickExtraPracticeItems', () => {
       const states = [learned('core', 30, 20), learned('mid', 8, 5), learned('rare', 3, 4)];
       expect(pickExtraPracticeItems(states)).toEqual(pickExtraPracticeItems(states, 10, undefined));
       expect(pickExtraPracticeItems(states).map((s) => s.itemId)).toEqual(['rare', 'mid', 'core']);
+    });
+    it('offers mastered items only after every other item (ADR 0012 §5)', () => {
+      // core: stability 30, 20 days ago, reps 4, not due -> mastered; it would otherwise rank first (3 x (1 - 0.92)).
+      const states = [learned('core', 30, 20), learned('mid', 8, 5), learned('rare', 3, 4)];
+      expect(isMastered(states[0]!.card, now)).toBe(true);
+      expect(pickExtraPracticeItems(states, 10, { importanceOf, now }).map((s) => s.itemId)).toEqual(['mid', 'rare', 'core']);
+      expect(pickExtraPracticeItems(states, 2, { importanceOf, now }).map((s) => s.itemId)).toEqual(['mid', 'rare']);
+      // Only the mastered ones left: they are still offered, in priority order.
+      const known = [learned('core', 40, 20), learned('mid', 40, 5)];
+      expect(pickExtraPracticeItems(known, 10, { importanceOf, now }).map((s) => s.itemId)).toEqual(['core', 'mid']);
     });
   });
 });

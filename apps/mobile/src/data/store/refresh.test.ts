@@ -7,10 +7,13 @@ import {
   finishSession,
   introducedByLesson,
   isGraded,
+  isMastered,
   isReviewableItem,
+  MAX_UNSEEN_DAYS,
   newCard,
   review,
   submit,
+  testedItems,
   type CardJson,
   type PathStep,
   type SessionSummary,
@@ -21,6 +24,7 @@ vi.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'UTC' }] 
 
 import { buildPath, course, getLesson, lexicon } from '../content';
 import { loadSectionRefreshes } from '../persist';
+import { buildReview } from './buildReview';
 import { getRepo } from './helpers';
 import { useAppStore } from './index';
 import { finishedSectionId, sectionRefreshItems, sectionRefreshState } from './refresh';
@@ -94,6 +98,39 @@ describe('section refresh (ADR 0009 §3)', () => {
 
   it('never sends a learner who already stands inside the next section back to the boundary', () => {
     expect(sectionRefreshState(state(boundary + 1, 40), in20Days).gate).toEqual({ kind: 'open' });
+  });
+
+  describe('mastered items are not refreshed (ADR 0012 §5)', () => {
+    const DAY = 86_400_000;
+    /** A card the learner surely knows: stable, reviewed 8 times, last at `t0`, not due for months. */
+    const mastered = (): CardJson => ({ ...newCard(t0), state: 2, stability: 60, reps: 8, lapses: 0, last_review: t0.toISOString(), due: new Date(t0.getTime() + 180 * DAY).toISOString() });
+    const knownIds = taughtItems.slice(0, 6);
+    const weakIds = taughtItems.slice(6, 12);
+    const mixed: Record<string, CardJson> = Object.fromEntries([...knownIds.map((id) => [id, mastered()]), ...weakIds.map((id) => [id, learned(t0)])]);
+
+    it('a boundary where every unused item is mastered opens at once', () => {
+      const cards = Object.fromEntries(knownIds.map((id) => [id, mastered()]));
+      for (const id of knownIds) expect(isMastered(cards[id]!, in20Days)).toBe(true);
+      expect(sectionRefreshState({ ...state(boundary, 0), cards }, in20Days)).toEqual({ gate: { kind: 'open' }, items: [] });
+    });
+
+    it('the count the gate shows is exactly the items the refresh session is built around, mastered ones left out', () => {
+      const s = sectionRefreshState({ ...state(boundary, 0), cards: mixed }, in20Days);
+      expect(s.gate).toMatchObject({ kind: 'refresh', count: weakIds.length });
+      expect([...s.items].sort()).toEqual([...weakIds].sort());
+      const lesson = buildReview({ ...state(boundary, 0) }, mixed, s.items, in20Days);
+      expect(lesson.reviewItems).toEqual(s.items);
+      expect(lesson.exercises.length).toBeGreaterThan(0);
+      // Every exercise reviews one of the listed items: nothing is built around a mastered one.
+      for (const e of lesson.exercises) expect(testedItems(e, lexicon).some((id) => s.items.includes(id))).toBe(true);
+    });
+
+    it('a mastered item unseen for 60 days is due, hence refreshable again', () => {
+      const later = new Date(t0.getTime() + MAX_UNSEEN_DAYS * DAY);
+      const items = sectionRefreshItems({ ...state(boundary, 0), cards: mixed }, later);
+      expect(items).toHaveLength(12);
+      for (const id of knownIds) expect(items).toContain(id);
+    });
   });
 });
 

@@ -1,6 +1,7 @@
 import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import { introducedByLesson, testedItems } from '../engine/answers';
 import type { ImportanceOf } from '../srs/importance';
+import { isMastered } from '../srs/mastery';
 import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/practice';
 import { generateItemExercise } from './generate';
 import { hash, rng, shuffle } from './rng';
@@ -243,7 +244,8 @@ export interface ExtraPracticeOptions {
 /**
  * "Extra practice" when nothing is due: the weakest learned items (lowest FSRS stability, then soonest due).
  * With `opts` (ADR 0008 §2) every learned item is ranked by `w x (1 - R(now))` instead, so the everyday words
- * that have faded most come first (ties: earlier due, then itemId).
+ * that have faded most come first (ties: earlier due, then itemId); mastered items (ADR 0012 §5, `isMastered`)
+ * come after every other item in that order, so a well-known word is offered only when nothing weaker is left.
  */
 export function pickExtraPracticeItems(
   states: readonly ItemState[],
@@ -251,7 +253,11 @@ export function pickExtraPracticeItems(
   opts?: ExtraPracticeOptions,
 ): ItemState[] {
   const cap = Math.min(limit, PRACTICE_MAX_ITEMS);
-  if (opts) return rankByPriority(states, opts.now, opts.importanceOf).slice(0, cap);
+  if (opts) {
+    const ranked = rankByPriority(states, opts.now, opts.importanceOf);
+    const mastered = (s: ItemState) => isMastered(s.card, opts.now);
+    return [...ranked.filter((s) => !mastered(s)), ...ranked.filter(mastered)].slice(0, cap);
+  }
   return [...states]
     .sort(
       (a, b) =>
