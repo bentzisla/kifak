@@ -16,9 +16,9 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges migrations", () => {
-  it("creates the ten tables", async () => {
-    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "reports", "user_stats", "users"]);
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports migrations", () => {
+  it("creates the eleven tables", async () => {
+    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_reports", "reports", "user_stats", "users"]);
   });
 
   it("creates the columns the Drizzle schema expects", async () => {
@@ -41,13 +41,17 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     expect(await columns("invite_codes")).toEqual(["code", "user_id", "created_at"]);
     expect(await columns("nudges")).toEqual(["id", "from_id", "to_id", "template", "text", "sender_day", "created_at", "seen_at"]);
     expect(await columns("reports")).toEqual(["id", "reporter_id", "target_id", "reason", "note", "created_at"]);
+    expect(await columns("problem_reports")).toEqual([
+      "user_id", "id", "source", "reason", "note", "reported_at", "app_version", "platform", "content_version", "route",
+      "lesson_id", "exercise_id", "exercise_kind", "prompt", "answer", "verdict", "created_at", "handled_at",
+    ]);
   });
 
   it("creates the lookup indexes", async () => {
     const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'idx_%' ORDER BY name").all<{ name: string }>();
     expect(results.map((r) => r.name)).toEqual([
       "idx_auth_sessions_prev_refresh", "idx_auth_sessions_user_id", "idx_blocks_blocked", "idx_events_user_day_xp", "idx_events_user_seq",
-      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_reports_reporter", "idx_reports_target", "idx_users_handle_lower",
+      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_problem_reports_handled", "idx_problem_reports_user_day", "idx_reports_reporter", "idx_reports_target", "idx_users_handle_lower",
     ]);
   });
 
@@ -94,6 +98,21 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     expect(refresh).toContain("idx_auth_sessions_prev_refresh");
   });
 
+  it("serves the problem report queries from their indexes", async () => {
+    const plan = async (sql: string, ...binds: unknown[]) => {
+      const { results } = await env.DB.prepare(`EXPLAIN QUERY PLAN ${sql}`).bind(...binds).all<{ detail: string }>();
+      return results.map((r) => r.detail).join(" | ");
+    };
+    // The per-day limit: a range of one user's rows by time.
+    expect(await plan("SELECT count(*) FROM problem_reports WHERE user_id = ? AND created_at > ?", "u", "t")).toContain("idx_problem_reports_user_day (user_id=? AND created_at>?)");
+    // Unhandled, newest first (scripts/reports.mjs): the handled_at IS NULL range, in created_at order, no sort.
+    const unhandled = await plan("SELECT * FROM problem_reports WHERE handled_at IS NULL ORDER BY created_at DESC LIMIT 200");
+    expect(unhandled).toContain("idx_problem_reports_handled");
+    expect(unhandled).not.toContain("TEMP B-TREE");
+    // A retry's lookup: the primary key.
+    expect(await plan("SELECT 1 FROM problem_reports WHERE user_id = ? AND id = ?", "u", "i")).toContain("sqlite_autoindex_problem_reports_1");
+  });
+
   it("0006 fills activity_mask from the log of a learner who already has sessions, and only 29 days back from the last active day", async () => {
     const migration = env.TEST_MIGRATIONS.find((m) => m.name.startsWith("0006"));
     const update = migration?.queries.find((q) => q.trim().startsWith("UPDATE"));
@@ -131,9 +150,10 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
       env.DB.prepare("INSERT INTO account_prefs (user_id, json, updated_at) VALUES ('u2', '{}', 'x')"),
       env.DB.prepare("INSERT INTO user_stats (user_id, updated_at) VALUES ('u2', 'x')"),
       env.DB.prepare("INSERT INTO auth_sessions (id, user_id, refresh_hash, created_at, expires_at) VALUES ('s1', 'u2', 'h', 'x', 'y')"),
+      env.DB.prepare("INSERT INTO problem_reports (user_id, id, source, reason, reported_at, app_version, platform, created_at) VALUES ('u2', 'r1', 'screen', 'display', 'x', '1', 'web', 'x')"),
     ]);
     await env.DB.prepare("DELETE FROM users WHERE id = 'u2'").run();
-    for (const t of ["events", "account_prefs", "user_stats", "auth_sessions"]) {
+    for (const t of ["events", "account_prefs", "user_stats", "auth_sessions", "problem_reports"]) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE user_id = 'u2'`).first<{ n: number }>();
       expect(row?.n, t).toBe(0);
     }

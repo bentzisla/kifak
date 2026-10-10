@@ -17,6 +17,7 @@ src/routes/users.ts   /v1/users/search and /v1/users/:id/summary
 src/routes/invites.ts /v1/invites (the caller's code, what a code leads to, accepting it)
 src/routes/reports.ts /v1/reports
 src/routes/nudges.ts  /v1/nudges (send, unseen list, mark seen; ADR 0010)
+src/routes/problemReports.ts /v1/problem-reports (a learner's report of an exercise or a screen; ADR 0011)
 src/routes/invitePage.ts GET /i/:code, the public landing page of a shared invite link
 src/routes/account.ts GET /account/delete (static Hebrew/English page)
 src/routes/clientErrors.ts POST /v1/client-errors (the app's error reports; public, mounted in app.ts before the auth gate, no D1)
@@ -25,6 +26,7 @@ src/sync/             screen.ts (per-event checks), plan.ts (duplicates, caps, q
 src/friends/          relations.ts (relation + block checks), follow.ts and block.ts (the atomic writes), views.ts (friend rows and their order),
                       inviteCode.ts, handleBlocklist.ts (reserved and offensive handles), http.ts (404 and 429 helpers),
                       sweepNudges.ts (the daily deletion of nudges older than 7 days)
+src/problemReports/   sweep.ts (the daily deletion of problem reports handled over 180 days ago or created over 365 days ago)
 src/lib/              rate limiter, bounded body reader, uuidv7, text helpers
 src/http.ts           apiError() and the error handler (never leaks stack traces or personal data)
 src/env.ts            Env: the bindings (DB, ASSETS, GOOGLE_CLIENT_IDS, APP_ORIGIN, JWT_SECRET)
@@ -32,6 +34,7 @@ src/db/schema.ts      Drizzle tables; migrations/*.sql are the hand-written twin
 src/db/client.ts      db(env): the only D1-specific file besides env.ts
 scripts/assemble-public.mjs   builds the static assets dir (see "Static assets" below)
 scripts/quota-check.mjs       the free-tier quota alert (see "Monitoring"); quota.mjs is its pure part, quota.d.mts its types
+scripts/reports.mjs           reads and handles problem reports through wrangler (see "Problem reports"); reportsLib.mjs is its pure part (SQL, Markdown), reportsLib.d.mts its types
 public-placeholder/   the page served at / when there is no web export yet
 dist-public/          the assembled static assets (build artefact, git-ignored)
 ```
@@ -51,6 +54,7 @@ Every non-2xx body is `{"error": {"code", "message"}}` (`ApiError`). Everything 
 | `DELETE /v1/me` | → 204; deletes the user row, the foreign keys cascade to events, sessions, prefs and stats |
 | `POST /v1/sync` | `SyncRequest` (`{deviceId, schemaVersion, cursor, push[≤200], clientStats?}`) → `SyncResponse` (`{accepted, rejected[{id, reason}], pull, cursor, hasMore, stats}`). 409 `upgrade_required`, 413 over 1 MB, 429 beyond 10 sync requests a minute per user |
 | `POST /v1/client-errors` | `ClientErrorReport {appVersion, platform, kind, name, message, stack?, route?, at}` → 204, no sign-in. 400 for a body the strict schema refuses, 413 over 8 KB, 429 beyond 30 reports a minute per isolate (not logged). Written to Workers Logs only, never to D1 (see "Monitoring") |
+| `POST /v1/problem-reports` | `ProblemReport {id, source, reason, note?, at, appVersion, platform, contentVersion?, route?, lessonId?, exerciseId?, exerciseKind?, prompt?, answer?, verdict?}` (strict; ADR 0011) → 200 `{ok: true}`, or `{ok: true, duplicate: true}` when this user already stored that `id` (a retry; nothing is written, also at the daily limit). Signed in only: 401 without a valid access token. 400 for a body the schema refuses (a `reason` that is not in its `source`'s list, an exercise report without `lessonId`, `exerciseKind` or `verdict`, an id, kind or version outside the plain code alphabet), 413 over 4 KB, 429 `rate_limited` beyond 5 a minute per user (before the body is read, so invalid bodies count; `Retry-After`), 429 `report_limit` at 30 stored reports in the last 24 hours. Mounted at `/v1/problem-reports` because `/v1/reports` is the friends feature's report of a handle (below). See "Problem reports" |
 | `GET /account/delete` | static page (Hebrew RTL, with an English part) on how to delete the account; no sign-in |
 | `GET /i/:code` | the landing page of a shared invite link (Hebrew RTL HTML, strict CSP, no sign-in): the inviter's display name and handle, a button to `arabicduolingo://add/<code>` and a link to `/add/<code>`. An unknown or malformed code gets the same page without the inviter. 60 views a minute per IP |
 
@@ -90,6 +94,23 @@ Privacy and relationship rules, all enforced on the server:
 - **Deletion.** Every foreign key is `ON DELETE CASCADE`: deleting an account removes the follows it is on either side of, the blocks it made or received, its invite code and the reports it made or that name it.
 - **Handles** are stored lower-case (Hebrew as it is) and are unique case-insensitively (`users.handle UNIQUE` plus a unique index on `lower(handle)`). The blocklist (`src/friends/handleBlocklist.ts`) holds words that look official ("admin", "support") and a short list of slurs and profanity; long words match anywhere in the handle, short or ambiguous ones only as the whole handle, digits are read both as dropped and as letters ("adm1n"). A few innocent names that contain a long listed word are refused too; the person picks another handle.
 
+### Problem reports (ADR 0011)
+
+A signed-in learner reports an exercise (after a graded answer) or a screen from the app. One row per report in `problem_reports` (migration `0008_problem_reports.sql`): the report's fields, `user_id` (foreign key, `ON DELETE CASCADE`, so deleting the account deletes its reports), `reported_at` (the device's time), `created_at` (the server's time), `handled_at` (NULL until handled). The primary key is `(user_id, id)`: `id` is made by the app (a UUIDv7), so a retry is stored once and one user's id can never collide with another's. The free text (`note`, `prompt`, `answer`) is scrubbed on the device and again in the Worker with `scrubUserText` (Hebrew and Arabic are kept; emails, `@handles`, tokens and runs of 24 or more base64 or hex characters or of 9 or more digits are replaced), the route with `scrubRoute`; ids, kinds and the content version are limited to `A-Za-z0-9._:#/+=-`. Limits: body 4 KB, 5 a minute per user (the in-memory limiter, so per isolate, best effort) and 30 per rolling 24 hours (counted in the database in the INSERT itself, so it holds across isolates). The daily Cron Trigger runs `sweepProblemReports` (`src/problemReports/sweep.ts`): rows handled more than 180 days ago, or created more than 365 days ago, are deleted (a row exactly at a limit is kept), logging `{"type":"problem_report_sweep","deleted":N}`. The `created_at` half of that statement scans the table once a day.
+
+There is no read endpoint. The owner reads the reports with `scripts/reports.mjs`, which runs `wrangler d1 execute` with the owner's own Cloudflare login (`wrangler login`):
+
+```bash
+pnpm --filter @app/api reports list                  # unhandled reports, newest first, grouped by lesson then exercise, as Markdown
+pnpm --filter @app/api reports list --json --all     # as JSON; --all also lists handled ones; --limit N (default 200, at most 5000)
+pnpm --filter @app/api reports handle <id> [<id>...] # sets handled_at on those reports (at most 100 ids; each must be a lowercase UUIDv7)
+# add --local to either to use the local D1 of `wrangler dev` / `pnpm db:migrate:local` instead of the remote one
+```
+
+Each report prints its reason, verdict, prompt, answer, note, platform and app version, device time, content version and id; `handle` takes the ids from that output. The ids are checked against a strict pattern before they are put into SQL, and wrangler is started without a shell, so the SQL is one argument. The SQL and the Markdown are in `scripts/reportsLib.mjs` and are tested in `test/reports.test.ts` (the SQL against a real D1).
+
+**Deploying this needs a remote migration first** (`pnpm --filter @app/api db:migrate:remote`, then `pnpm --filter @app/api deploy`); an app that sends a report to a Worker without the route gets a 404 and keeps the report queued.
+
 ### Sync semantics
 
 - The user id always comes from the token. Events are stored as the validated, re-serialised object (unknown keys are dropped), `INSERT ... ON CONFLICT DO NOTHING`, so a re-push is accepted again and changes nothing (the first copy of an id wins). An id that already belongs to another account is rejected `id_conflict`.
@@ -119,7 +140,7 @@ Privacy and relationship rules, all enforced on the server:
   **Why the lifetime cap is high and the daily budgets are the real limit.** A rejected event is final for the app (it marks the event synced and never sends it again), so a lifetime cap that a real learner can reach means that learner silently stops syncing for good. The cap used to be 10,000 events and 4 MB, about a year of daily use; it is now 100,000 events and 40 MB (decades: 40 MB is 10,000 to 20,000 sessions) and only has to stop pathological growth. What bounds abuse is what an account can add per day, 300 events and 1 MB (about 250 sessions of 4 KB, far above honest use: 40 sessions per local day is already capped and one session is one event), which are **deferred**, not rejected, so nothing is lost on the device, together with the 400 MB global guard below: 100 accounts at the daily budget add at most 100 MB a day and are stopped by the guard long before the 500 MB database is full. The daily budgets exist for an account that spreads back-dated events over many days; a learner whose device syncs a long history for the first time (3,000 sessions of 4 KB, 12 MB) simply takes about 12 days, and `test/syncLimits.test.ts` pushes exactly that.
 
   The size guard reads D1's `meta.size_after`, which every D1 batch returns, in `src/db/client.ts` (the binding is wrapped, Drizzle's `batch` is observed, nothing else changes): the last value this isolate saw is kept in memory, the sync route starts with a batch, so its decision uses the size as of its own first read, and there is no query of its own. An isolate that has not run a batch yet has no value and does not block. Reads, pulls, sign-in, friends and profile writes are never blocked by it.
-- Bodies: 16 KB on auth and profile routes, 1 MB on sync, 8 KB on client error reports (the header and the stream are both checked).
+- Bodies: 16 KB on auth and profile routes, 1 MB on sync, 8 KB on client error reports, 4 KB on problem reports (the header and the stream are both checked).
 - Nothing from a token, an email, a name or a request body is logged or put in an error message. The only log lines are the error handler's (request id, method, route pattern, status, error class) and the client error reports below (Cloudflare's automatic invocation logs are switched off, see "Monitoring").
 
 ### D1 cost (rows read / written, index entries included; measured with the local emulator)
@@ -144,6 +165,7 @@ Privacy and relationship rules, all enforced on the server:
 | `GET /v1/users/:id/summary`, `GET /v1/invites/:code` | ~4 / ~3 | 0 | 2 |
 | send a nudge (`POST /v1/nudges`) | 4 (the gate; the target with both follow rows, blocks and stats in one join; the sender's count of the day) | 4 (the row, its text primary key entry and two indexes) | 4 |
 | `GET /v1/nudges`, 1 unseen | 3 (the gate, then about 1 per nudge: the index entry; the sender's user row) | 0 | 2 |
+| `POST /v1/problem-reports` (stored) | ~3 (the gate; the user's last-24-hours count: an index range of at most 30 entries; estimated, not measured) | 4 (the row, its primary key entry and two indexes) | 2 |
 | follow (new / repeat), accept an invite | ~7 / ~15, ~8 | 2 / 0, 2 | 2 / 3, 3 |
 | unfollow, block, block of an id that is not an account, unblock | ~2, ~7, ~7, ~2 | 1, 2, 0, 1 | 2, 2, 3, 2 |
 | create the invite code (new / existing), `GET /i/:code` | 2 / ≤5, 2 | 2 / 0, 0 | 3 / 2, 1 |
@@ -244,7 +266,7 @@ Migrations are append-only: add `migrations/0002_<name>.sql`, never edit one tha
 
 ## Free tier
 
-Workers: 100,000 requests/day, 5 cron triggers (one is used: the daily sweep of dead sessions and old nudges, under "Security notes"). D1: 100,000 rows written and 5 million rows read per day, 5 GB. Static assets: unlimited requests. Since 2026-09-01 D1 queries fail once a daily free limit is exceeded; the app is offline-first, so sync simply retries later. One finished session costs one `events` row plus one `user_stats` upsert, which D1 bills as about 6 rows written because index entries count (see the cost table above); Workers Free also allows only 10 ms of CPU per request, and validating a maximal push of 200 sessions with 30 reviews each takes about 10 ms, so a client should send at most a few dozen events per request. `/v1/health` touches no binding. See ADR 0007 section 2 for the budget and the portability rule (Hono and Drizzle run on Node, Bun and Deno; no Cloudflare-only API outside `env.ts` and `db/client.ts`).
+Workers: 100,000 requests/day, 5 cron triggers (one is used: the daily sweep of dead sessions, old nudges and old problem reports, under "Security notes" and "Problem reports"). D1: 100,000 rows written and 5 million rows read per day, 5 GB. Static assets: unlimited requests. Since 2026-09-01 D1 queries fail once a daily free limit is exceeded; the app is offline-first, so sync simply retries later. One finished session costs one `events` row plus one `user_stats` upsert, which D1 bills as about 6 rows written because index entries count (see the cost table above); Workers Free also allows only 10 ms of CPU per request, and validating a maximal push of 200 sessions with 30 reviews each takes about 10 ms, so a client should send at most a few dozen events per request. `/v1/health` touches no binding. See ADR 0007 section 2 for the budget and the portability rule (Hono and Drizzle run on Node, Bun and Deno; no Cloudflare-only API outside `env.ts` and `db/client.ts`).
 
 ## Monitoring
 

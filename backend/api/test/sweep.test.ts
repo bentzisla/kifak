@@ -105,13 +105,14 @@ describe("the scheduled handler (the daily Cron Trigger)", () => {
     await run(NOW);
     expect([await exists(dead), await exists(live), await exists(revoked)]).toEqual([false, true, false]);
 
-    // One line per sweep (sessions, then nudges), each with a count only.
+    // One line per sweep (sessions, nudges, problem reports), each with a count only.
     const lines = log.mock.calls.map((args) => String(args[0]));
-    expect(lines).toHaveLength(2);
+    expect(lines).toHaveLength(3);
     const sessionLine = lines.find((l) => JSON.parse(l).type === "session_sweep")!;
     expect(JSON.parse(sessionLine)).toMatchObject({ type: "session_sweep", deleted: expect.any(Number) });
     expect(JSON.parse(sessionLine).deleted).toBeGreaterThanOrEqual(2);
     expect(JSON.parse(lines.find((l) => JSON.parse(l).type === "nudge_sweep")!)).toMatchObject({ type: "nudge_sweep", deleted: expect.any(Number) });
+    expect(JSON.parse(lines.find((l) => JSON.parse(l).type === "problem_report_sweep")!)).toMatchObject({ type: "problem_report_sweep", deleted: expect.any(Number) });
     for (const line of lines) expect(line).not.toContain(u);
 
     // A run scheduled a day later than the session expires sweeps it: the cut-offs follow the schedule, not the wall clock.

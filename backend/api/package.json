@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "deploy": "node scripts/assemble-public.mjs && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply arabic --local",
-    "db:migrate:remote": "wrangler d1 migrations apply arabic --remote"
+    "db:migrate:remote": "wrangler d1 migrations apply arabic --remote",
+    "reports": "node scripts/reports.mjs"
   },
   "dependencies": {
     "@app/core": "workspace:*",
