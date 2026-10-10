@@ -257,6 +257,33 @@ function itemRefs(ex) {
   return refs;
 }
 
+/**
+ * Number of sentences in an Arabic string: breaks are ". ", "؟ ", "? " or "! " followed by more text.
+ * Gendered variants are written "A / B" (masculine / feminine of the same sentence), so only the first counts.
+ */
+function sentenceCount(ar) {
+  return String(ar).split(/\s\/\s/)[0].split(/[.؟?!]+\s+/).filter((part) => part.replace(/[\s.؟?!،,]/g, '') !== '').length;
+}
+const FRAGMENT_MAX_WORDS = 3;
+
+/**
+ * read_select / listen_select whose Arabic prompt is two or more sentences but whose Hebrew options are all
+ * short fragments (at most FRAGMENT_MAX_WORDS words): each fragment then translates only one of the sentences,
+ * so two options are each half right. Every option should be a whole utterance shaped like the prompt. Warning.
+ */
+function warnFragmentOptions(ctx, file, ex, where) {
+  const ar = typeof ex.prompt === 'string' ? ctx.lexicon.get(ex.prompt)?.item?.text?.ar : ex.prompt?.ar;
+  if (!isStr(ar) || sentenceCount(ar) < 2 || !Array.isArray(ex.options) || ex.options.length === 0) return;
+  const words = (o) => String(o).trim().split(/\s+/).filter(Boolean).length;
+  if (ex.options.every((o) => words(o) <= FRAGMENT_MAX_WORDS)) {
+    ctx.report.warn(
+      file,
+      where,
+      `${ex.kind} prompt "${ar}" has ${sentenceCount(ar)} sentences but every option is ${FRAGMENT_MAX_WORDS} words or fewer; each option should translate the whole prompt, not one half of it`,
+    );
+  }
+}
+
 function validateExercise(ctx, file, ex, where) {
   const { report } = ctx;
   if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
@@ -269,8 +296,17 @@ function validateExercise(ctx, file, ex, where) {
     }
   };
   switch (ex.kind) {
-    case 'listen_select': case 'read_select': case 'translate_select': case 'fill_gap': case 'what_would_you_say':
-      needAnswerIdx(ex.options); break;
+    case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say':
+      needAnswerIdx(ex.options);
+      if (ex.kind === 'read_select' || ex.kind === 'listen_select') warnFragmentOptions(ctx, file, ex, where);
+      break;
+    case 'fill_gap':
+      needAnswerIdx(ex.options);
+      // docs/05 §2: meaningHe shows what the full sentence means, so that only one option fits.
+      if (!isStr(ex.meaningHe) || ex.meaningHe.trim() === '') {
+        report.error(file, `${where}.meaningHe`, 'fill_gap needs a non-empty meaningHe (Hebrew meaning of the full sentence) so only one option fits');
+      }
+      break;
     case 'type_ar': {
       const hasAns = Array.isArray(ex.answers) && ex.answers.length > 0;
       const hasByG = isObj(ex.answersByGender) && Object.values(ex.answersByGender).some((l) => Array.isArray(l) && l.length);

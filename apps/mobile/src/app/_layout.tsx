@@ -4,12 +4,13 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
 
-import { deviceTimeZone, onNetworkBack, setSyncTransport, useAppStore } from '@/data';
+import { deviceTimeZone, onNetworkBack, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
 import { accountAvailable, syncTransport, useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
 import { useNudgeFetching } from '@/features/friends/useNudges';
 import { installErrorHandlers } from '@/features/errors/install';
 import { reportError } from '@/features/errors/report';
+import { e2ePlain } from '@/features/lesson/e2e';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
 import { ThemeProvider, useAppFonts } from '@/ui';
 
@@ -19,6 +20,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 export { ErrorBoundary } from '@/features/errors/ErrorBoundary';
 // Uncaught errors and unhandled promise rejections, reported once and then handled as before.
 installErrorHandlers();
+// The web e2e harness plays the authored path only: no section refresh before the next section (ADR 0009 §3).
+setSectionRefreshEnabled(!e2ePlain);
 
 /** Expo's DevLoadingView is a 42×42 #1B1D1E square (fixed, bottom-left, z-index 9999). */
 function hideExpoFastRefreshBadge() {

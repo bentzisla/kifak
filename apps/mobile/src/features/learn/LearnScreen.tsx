@@ -1,15 +1,14 @@
-import { stepStatus, type PathStep } from '@app/core';
+import { stepOpens, stepStatus, type PathStep } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { course, finishedSectionId, getUnit, useAppStore, contentDownloadsEnabled } from '@/data';
+import { course, finishedSectionId, getUnit, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
 import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
-import { e2ePlain } from '@/features/lesson/e2e';
 import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
 import { iso } from './levelFormat';
 import { WhatsNew } from './WhatsNew';
@@ -509,34 +508,37 @@ export default function LearnScreen() {
   );
 
   /**
-   * ADR 0009 §3: the section refresh at the end of a section comes before the next new step. True when it was opened
-   * instead. One that cannot be built (no exercise for the items) must not block the path.
+   * ADR 0009 §3: the section refresh at the end of a section comes before the next new step, and the next section
+   * stays shut until it was played to the end. The gate only closes while a refresh can be built, so a build that still
+   * fails is a bug: it is logged and the step is NOT opened in its place.
    */
-  const reviewFirst = async (): Promise<boolean> => {
-    const opened = e2ePlain ? undefined : await useAppStore.getState().startSectionRefresh(new Date());
-    if (!opened) return false;
-    router.push('/review');
-    return true;
+  const startRefresh = async () => {
+    const opened = await useAppStore.getState().startSectionRefresh(new Date());
+    if (opened) router.push('/review');
+    else console.warn('[refresh] the section refresh is due but no review could be built');
   };
 
-  // Replaying a finished step is always allowed; only the current (new) step waits for the section refresh.
-  const openStep = async (lessonId: string, index: number) => {
-    if (index === useAppStore.getState().path.nextIndex && (await reviewFirst())) return;
-    return open(lessonId, index);
-  };
-  const openStepCheckpoint = async (unitId: string) => {
+  /** Opens the step at `index` through the gate: a finished step replays, the current step waits for the refresh. */
+  const openThroughGate = (index: number, open: () => void) => {
     const state = useAppStore.getState();
-    const current = state.steps[state.path.nextIndex];
-    if (current?.kind === 'checkpoint' && current.unitId === unitId && (await reviewFirst())) return;
-    return openCheckpoint(unitId);
+    const gate = sectionRefreshState(state, new Date()).gate;
+    if (stepOpens(gate, index, state.path.nextIndex)) return open();
+    if (index === state.path.nextIndex) return startRefresh();
+  };
+
+  const openStep = (lessonId: string, index: number) => openThroughGate(index, () => open(lessonId, index));
+  const openStepCheckpoint = (unitId: string) => {
+    const index = useAppStore.getState().steps.findIndex((s) => s.kind === 'checkpoint' && s.unitId === unitId);
+    return openThroughGate(index, () => openCheckpoint(unitId));
   };
 
   const onContinue = async () => {
-    if (await reviewFirst()) return;
     const state = useAppStore.getState();
     const action = state.continueAction();
 
     switch (action.kind) {
+      case 'refresh':
+        return startRefresh();
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
       case 'checkpoint':

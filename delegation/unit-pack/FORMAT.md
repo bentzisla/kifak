@@ -85,7 +85,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   answer: 0                  # index into options
 - kind: read_select          # read Arabic, pick Hebrew
   prompt: {ar: قهوة, heTranslit: אַהְוֶה}
-  options: [...]
+  options: [...]             # if the prompt has 2+ sentences, every option translates ALL of them (whole utterances); 3-word fragments warn
   answer: 0
 - kind: translate_select     # Hebrew -> pick the Arabic
   promptHe: קפה
@@ -98,7 +98,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   gapIndex: 4                # 0-based word index (أنا=0 اسمي=1 سميرة=2 أنا=3 طالبة=4)
   options: [طالب, طالبة, معلّم]   # the correct word + wrong ones
   answer: 1                  # index of the correct word in options
-  meaningHe: קוראים לי סמירה. אני סטודנטית   # REQUIRED: Hebrew meaning of the full sentence, shown above it so only one option fits
+  meaningHe: קוראים לי סמירה. אני סטודנטית   # REQUIRED (validator error if missing or empty): Hebrew meaning of the full sentence, shown above it so only one option fits
 - kind: what_would_you_say   # situation -> pick the right Arabic
   situationHe: מציעים לך סוכר ו{אתה|את} לא רוצה.
   options: [ArText, ...]

@@ -22,6 +22,8 @@ describe('heroTitle', () => {
     expect(heroTitle({ kind: 'checkpoint', unitId: 'u01' }, { refresh: false })).toBe('אתגר דיבור');
     expect(heroTitle({ kind: 'review' }, { refresh: false })).toBe('חזרה קצרה');
     expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { refresh: true })).toBe('רענון סוף הסקשן');
+    // The gate decides in core (ADR 0009 §3): Continue's own action is the refresh.
+    expect(heroTitle({ kind: 'refresh', sectionId: 1, count: 12 })).toBe('רענון סוף הסקשן');
   });
 });
 

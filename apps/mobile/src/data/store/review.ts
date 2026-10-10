@@ -1,26 +1,24 @@
-import { lessonOrder, type Lesson } from '@app/content-schema';
+import type { Lesson } from '@app/content-schema';
 import {
   EXTRA_PRACTICE_ITEMS,
   PRACTICE_MAX_ITEMS,
-  buildReviewLesson,
   isDue,
-  leechItems,
   pickExtraPracticeItems,
   rankByPriority,
   recordActivity,
-  testedItems,
   type CardJson,
   type SessionSummary,
+  type StepId,
 } from '@app/core';
 import type { StateCreator } from 'zustand';
 
-import { course, lexicon } from '../content';
 import { importanceOfId } from '../importance';
 import { newId } from '../ids';
 import { writeSession } from '../persist';
-import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, playedLessons, reviewStatesOf, snapshotOf, statesOf, today } from './helpers';
+import { buildReview, buildReviewOfFirst } from './buildReview';
+import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, reviewStatesOf, snapshotOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
-import { sectionRefreshItems } from './refresh';
+import { sectionRefreshState } from './refresh';
 import type { AppState } from './types';
 
 export type RecordReviewInput = {
@@ -29,12 +27,21 @@ export type RecordReviewInput = {
   now: Date;
 };
 
+/**
+ * Where the review in progress was started from, so the Lesson Complete screen can return there, and what finishing
+ * it records: a Practice-tab review goes back to Practice; a targeted review (after a failed checkpoint) and the
+ * section refresh go back to Learn, and the refresh also records the step that ends its section (ADR 0009 §3).
+ */
+export type ReviewOrigin = { kind: 'practice' } | { kind: 'learn' } | { kind: 'sectionRefresh'; sectionId: number; stepId: StepId };
+
 /** The practice review: building the session and recording its result. */
 export type ReviewSlice = {
   /** The synthetic lesson of the review in progress (set by `startReview` and `startTargetedReview`). */
   reviewLesson?: Lesson;
   /** True when the current review is "extra practice" (nothing was due). */
   reviewIsExtra: boolean;
+  /** Where `reviewLesson` was started from; set with it. */
+  reviewOrigin: ReviewOrigin;
 
   /**
    * Builds the review session (ADR 0008 §2-§3): the due items most worth reviewing first, ranked by importance x how
@@ -51,64 +58,34 @@ export type ReviewSlice = {
    */
   startTargetedReview(itemIds: string[], now: Date): Promise<Lesson | undefined>;
   /**
-   * The section refresh (ADR 0009 §3): at the end of a section, a review of the items not used for 20 lessons or 14 days,
-   * the most important first, at most 15 a session. Sets `reviewLesson` like `startReview`; returns undefined (and clears
-   * `reviewLesson`) when no refresh is required here or no exercise exists.
+   * The section refresh (ADR 0009 §3): while `sectionRefreshState` says the gate is closed, a review of the unused items
+   * it lists, the most important first, at most 15 a session. Sets `reviewLesson` like `startReview` with
+   * `reviewOrigin: sectionRefresh`; returns undefined (and clears `reviewLesson`) when the gate is open or no exercise
+   * exists. Built from the store's own cards, so it agrees with what the Learn screen shows.
    */
   startSectionRefresh(now: Date): Promise<Lesson | undefined>;
   /**
    * FSRS grades (each card scheduled for its importance tier) + review XP v2 (`clamp(round(items graded x accuracy), 2, 20)`)
-   * + streak day. Never advances the path. Returns what the learner earned (`newCards` is always 0).
+   * + streak day. Never advances the path. A section refresh (`reviewOrigin`) is recorded against the step that ends
+   * its section, which opens the next section (`sectionRefreshes`). Returns what the learner earned (`newCards` is always 0).
    */
   recordReviewResult(input: RecordReviewInput): Promise<SessionOutcome>;
 };
-
-
-/**
- * The review lesson for `items` (ids with a card, most urgent first): authored exercises from the lessons the learner
- * has played, a generated one for an item with none (ADR 0008 §3), and a leech's intro card first (ADR 0008 §2).
- */
-function buildReview(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>, cards: Record<string, CardJson>, items: readonly string[], now: Date): Lesson {
-  const learned = new Set(Object.keys(cards));
-  const order = lessonOrder(course);
-  return buildReviewLesson({
-    items,
-    lessons: playedLessons(state.steps, state.path.nextIndex, state.lessonProgress),
-    learned,
-    lexicon,
-    lessonOrder: order,
-    seedOrNow: now,
-    day: today(now),
-    enabledKinds: course.course.enabledExerciseKinds,
-    generate: { learned, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order },
-    leeches: new Set(leechItems(statesOf(cards)).map((s) => s.itemId)),
-  });
-}
-
-/**
- * `buildReview` for the first `PRACTICE_MAX_ITEMS` of `ranked` that get an exercise. An item no exercise can test is
- * passed over, so it never takes the place of one that can be reviewed (and a review is never built around it).
- */
-function buildReviewOfFirst(state: Pick<AppState, 'steps' | 'path' | 'lessonProgress'>, cards: Record<string, CardJson>, ranked: readonly string[], now: Date): Lesson {
-  const wide = buildReview(state, cards, ranked, now);
-  const tested = new Set(wide.exercises.flatMap((e) => testedItems(e, lexicon)));
-  const items = ranked.filter((id) => tested.has(id)).slice(0, PRACTICE_MAX_ITEMS);
-  return items.length === ranked.length ? wide : buildReview(state, cards, items, now);
-}
 
 /**
  * The store update that makes `lesson` the review in progress, with the numbers that come from `cards`; an empty lesson
  * clears the review instead, so a failed build can never replay a stale one.
  */
-function reviewPatch(lesson: Lesson, cards: Record<string, CardJson>, now: Date, extra: boolean): Partial<AppState> {
+function reviewPatch(lesson: Lesson, cards: Record<string, CardJson>, now: Date, extra: boolean, origin: ReviewOrigin): Partial<AppState> {
   if (lesson.exercises.length === 0) return { reviewLesson: undefined };
   const { dueCount, reviewPressure, learnedCount, cardStability } = snapshotOf(cards, now);
-  return { reviewLesson: lesson, reviewIsExtra: extra, dueCount, reviewPressure, learnedCount, cardStability, cards };
+  return { reviewLesson: lesson, reviewIsExtra: extra, reviewOrigin: origin, dueCount, reviewPressure, learnedCount, cardStability, cards };
 }
 
 export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (set, get) => ({
   reviewLesson: undefined,
   reviewIsExtra: false,
+  reviewOrigin: { kind: 'practice' },
 
   async startReview(now) {
     const cards = await getRepo().getCards();
@@ -123,7 +100,7 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
     const lesson = extra
       ? buildReview(get(), cards, pickExtraPracticeItems(states, EXTRA_PRACTICE_ITEMS, { importanceOf: importanceOfId, now }).map((p) => p.itemId), now)
       : buildReviewOfFirst(get(), cards, due.map((p) => p.itemId), now);
-    const patch = reviewPatch(lesson, cards, now, extra);
+    const patch = reviewPatch(lesson, cards, now, extra, { kind: 'practice' });
     set(patch);
     return patch.reviewLesson;
   },
@@ -135,19 +112,20 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       set({ reviewLesson: undefined });
       return undefined;
     }
-    const patch = reviewPatch(buildReview(get(), cards, items, now), cards, now, false);
+    const patch = reviewPatch(buildReview(get(), cards, items, now), cards, now, false, { kind: 'learn' });
     set(patch);
     return patch.reviewLesson;
   },
 
   async startSectionRefresh(now) {
-    const cards = await getRepo().getCards();
-    const items = sectionRefreshItems({ ...get(), cards }, now);
-    if (items.length === 0) {
+    const state = get();
+    const { gate, items } = sectionRefreshState(state, now);
+    if (gate.kind !== 'refresh') {
       set({ reviewLesson: undefined });
       return undefined;
     }
-    const patch = reviewPatch(buildReviewOfFirst(get(), cards, items, now), cards, now, false);
+    const origin: ReviewOrigin = { kind: 'sectionRefresh', sectionId: gate.sectionId, stepId: gate.stepId };
+    const patch = reviewPatch(buildReview(state, state.cards, items.slice(0, PRACTICE_MAX_ITEMS), now), state.cards, now, false, origin);
     set(patch);
     return patch.reviewLesson;
   },
@@ -156,8 +134,10 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
+    const origin = get().reviewOrigin;
+    const refreshOf = origin.kind === 'sectionRefresh' ? origin.stepId : undefined;
     const written = await writeSession(r, {
-      target: { kind: 'review' },
+      target: { kind: 'review', ...(refreshOf ? { sectionRefreshOf: refreshOf } : {}) },
       result,
       now,
       day,
@@ -168,7 +148,11 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       challengeMode: get().prefs.challenge,
     });
     const outcome = outcomeOf(written, get());
-    set({ streak });
+    set((s) => ({
+      streak,
+      // The refresh is finished: the gate of its section opens (the event log says the same after a restart or a sync).
+      ...(refreshOf ? { sectionRefreshes: { ...s.sectionRefreshes, [refreshOf]: s.sectionRefreshes[refreshOf] ?? written.event.createdAt } } : {}),
+    }));
     await get().refreshDue(now);
     const [todayXp, totalXp, recentXpDays, xpHistory, goalXp] = await Promise.all([
       r.xpOnDay(day),

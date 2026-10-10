@@ -254,12 +254,13 @@ export function createRepo(prefix: string = PRIMARY_PREFIX): ProgressRepo {
     async countEvents() {
       return read<StoredEvent[]>('events', []).length;
     },
-    async lastSessionFor(stepId, { since, until, minAccuracy } = {}) {
+    async lastSessionFor(stepId, { since, until, minAccuracy, kind } = {}) {
       const after = since?.toISOString();
       const upTo = until?.toISOString();
       let best: { createdAt: string; id: string; accuracy: number } | undefined;
       for (const { event } of read<StoredEvent[]>('events', [])) {
         if (event.type !== 'session' || event.stepId !== stepId) continue;
+        if (kind !== undefined && event.sessionKind !== kind) continue;
         if (after !== undefined && !(event.createdAt > after)) continue;
         if (upTo !== undefined && !(event.createdAt <= upTo)) continue;
         if (!Number.isFinite(event.accuracy)) continue;

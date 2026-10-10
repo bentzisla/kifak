@@ -102,6 +102,17 @@ describe('path', () => {
     expect(continueAction({ path, state: { nextIndex: 2 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
     expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
   });
+  it('Continue starts the section refresh while its gate is closed, even at the end of the path (ADR 0009 §3)', () => {
+    const closed = { kind: 'refresh', sectionId: 1, stepId: 'checkpoint:u01', count: 3, endOfPath: false } as const;
+    expect(continueAction({ path, state: { nextIndex: 3 }, dueReviewCount: 0, sectionRefresh: closed })).toEqual({ kind: 'refresh', sectionId: 1, count: 3 });
+    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0, sectionRefresh: { ...closed, endOfPath: true } })).toEqual({ kind: 'refresh', sectionId: 1, count: 3 });
+    expect(continueAction({ path, state: { nextIndex: 3 }, dueReviewCount: 0, sectionRefresh: { kind: 'open' } })).toEqual({ kind: 'lesson', lessonId: 'u02.l1' });
+    expect(continueLabel({ kind: 'refresh', sectionId: 1, count: 3 })).toEqual({
+      caption: 'רענון סוף הסקשן',
+      detail: '3 מילים שלא תרגלתם מזמן',
+      accessibilityLabel: 'המשך, רענון סוף הסקשן, 3 מילים שלא תרגלתם מזמן',
+    });
+  });
   it('Continue uses reviewPressure instead of dueReviewCount when given (ADR 0008 §2)', () => {
     const at1 = { path, state: { nextIndex: 1 } };
     // Pressure below the threshold wins over a high due count (many rare words are due).

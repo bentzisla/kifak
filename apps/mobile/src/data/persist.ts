@@ -12,6 +12,7 @@ import {
   checkpointXp,
   derivePath,
   deriveCompletedSteps,
+  deriveSectionRefreshes,
   lessonXpV2,
   lessonRunOf,
   newCard,
@@ -33,6 +34,7 @@ import {
   type PathStep,
   type SessionEvent,
   type SessionSummary,
+  type StepId,
   type StreakState,
 } from '@app/core';
 
@@ -131,8 +133,13 @@ async function appendLessonRun(r: ProgressRepo, run: LessonRun): Promise<LessonR
   return next;
 }
 
-/** What a finished session was: a path lesson, a unit checkpoint, or a practice review (not on the path). */
-export type SessionTarget = PathStep | { kind: 'review' };
+/**
+ * What a finished session was: a path lesson, a unit checkpoint, or a review (not on the path). A review that is the
+ * section refresh (ADR 0009 §3) names the step that ends its section in `sectionRefreshOf`: the event then carries it
+ * as its `stepId` (with `completedStep: false`), which is how `deriveSectionRefreshes` finds the refresh again on every
+ * device. An older client reads such an event as a plain review.
+ */
+export type SessionTarget = PathStep | { kind: 'review'; sectionRefreshOf?: StepId };
 
 /**
  * The checkpoint verdict of a summary: `finishSession` computes it for a checkpoint lesson (`summary.checkpoint`). A
@@ -234,21 +241,22 @@ export type SessionWritten = {
 export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<SessionWritten> {
   const { target, result, now, day } = w;
   const step: PathStep | undefined = target.kind === 'review' ? undefined : target;
-  const stepId = step && stepIdOf(step);
+  // A review completes nothing; a section refresh only records the step that ends its section.
+  const stepId = step ? stepIdOf(step) : target.kind === 'review' ? target.sectionRefreshOf : undefined;
   const checkpoint = target.kind === 'checkpoint' ? checkpointOf(result) : undefined;
 
   return r.transaction(async () => {
     const completed = new Set((await r.getCompletedSteps()).keys());
     const frontier = derivePath(completed, w.steps).nextIndex;
-    const index = stepId === undefined ? -1 : w.steps.findIndex((s) => stepIdOf(s) === stepId);
+    const index = step === undefined ? -1 : w.steps.findIndex((s) => stepIdOf(s) === stepId);
     const completedStep = index >= 0 && index <= frontier && (checkpoint ? checkpoint.passed : true);
 
-    // Decided before this session's own event exists, so it can never match itself.
+    // Decided before this session's own event exists, so it can never match itself (nor a refresh anchored to the step).
     const replayOfRecentPerfect =
       target.kind === 'lesson' &&
       stepId !== undefined &&
       completed.has(stepId) &&
-      (await r.lastSessionFor(stepId, { since: new Date(now.getTime() - REPLAY_WINDOW_MS), until: now, minAccuracy: REPLAY_MIN_ACCURACY })) !== undefined;
+      (await r.lastSessionFor(stepId, { since: new Date(now.getTime() - REPLAY_WINDOW_MS), until: now, minAccuracy: REPLAY_MIN_ACCURACY, kind: 'lesson' })) !== undefined;
 
     // Grade first: a review's XP counts the items that were actually graded.
     const { applied, created } = await gradeItemsDetailed(r, result, now, {
@@ -505,4 +513,12 @@ export async function ensureBaseline(
 /** Where the guided path stands: the frontier of the completed steps, from step ids, never from a stored index. */
 export async function loadNextIndex(r: ProgressRepo, steps: readonly PathStep[]): Promise<number> {
   return derivePath(new Set((await r.getCompletedSteps()).keys()), steps).nextIndex;
+}
+
+/**
+ * The section refreshes the learner has finished (ADR 0009 §3), by the step id that ends each section, with when:
+ * derived from the session events, so they survive a restart and arrive with a sync like every other completion.
+ */
+export async function loadSectionRefreshes(r: ProgressRepo): Promise<Record<StepId, string>> {
+  return Object.fromEntries(deriveSectionRefreshes(await r.listEvents({ types: ['session'] })));
 }

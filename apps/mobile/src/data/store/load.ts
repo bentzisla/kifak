@@ -4,7 +4,7 @@ import { getAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
 import { loadChallengeState, loadLatencyHistory, loadNudgePrefs } from '../deviceState';
 import { newId } from '../ids';
-import { ensureBaseline, loadLessonRuns, loadNextIndex } from '../persist';
+import { ensureBaseline, loadLessonRuns, loadNextIndex, loadSectionRefreshes } from '../persist';
 import type { ProgressRepo, UserPrefs } from '../types';
 import { loadContentState, settlePath } from './contentSync';
 import { goalFor, loadCardSnapshot, loadRecentXpDays, loadXpHistory, today, type CardSnapshot } from './helpers';
@@ -48,7 +48,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
   const baseline = await ensureBaseline(r, steps, now, newId);
   if (baseline.dropped.length > 0) console.warn('[init] baseline left out values the server would reject', baseline.dropped);
   const nextIndex = await loadNextIndex(r, steps);
-  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, content, accountOwner, syncState, numbers, nudgePrefs] = await Promise.all([
+  const [streak, progress, challengeState, latencyHistory, recentLessonRuns, content, accountOwner, syncState, numbers, nudgePrefs, sectionRefreshes] = await Promise.all([
     r.getStreak(),
     r.getLessonProgress(),
     loadChallengeState(r),
@@ -59,6 +59,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     r.getSyncState(),
     loadNumbers(r, now, prefs.dailyGoalMinutes),
     loadNudgePrefs(r),
+    loadSectionRefreshes(r),
   ]);
   return {
     ready: true,
@@ -67,6 +68,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     prefs,
     steps,
     path: { nextIndex },
+    sectionRefreshes,
     streak,
     challengeState,
     latencyHistory,
@@ -77,6 +79,7 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     lastSyncAt: syncState.lastSyncAt,
     reviewLesson: undefined,
     reviewIsExtra: false,
+    reviewOrigin: { kind: 'practice' },
   };
 }
 
@@ -104,17 +107,19 @@ export async function reloadAfterSync(r: ProgressRepo, { set, get }: Api, now: D
   for (const key of ACCOUNT_PREF_KEYS) (prefs as Record<string, unknown>)[key] = loaded[key];
 
   const steps = prefs.includeSection0 === current.includeSection0 ? get().steps : buildPath(prefs.includeSection0);
-  const [nextIndex, streak, progress, numbers] = await Promise.all([
+  const [nextIndex, streak, progress, numbers, sectionRefreshes] = await Promise.all([
     loadNextIndex(r, steps),
     r.getStreak(),
     r.getLessonProgress(),
     loadNumbers(r, now, prefs.dailyGoalMinutes),
+    loadSectionRefreshes(r),
   ]);
   if (!stillActive()) return;
   set({
     prefs,
     steps,
     path: { nextIndex },
+    sectionRefreshes,
     streak,
     lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
     ...numbers,
