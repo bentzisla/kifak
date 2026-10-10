@@ -1,4 +1,4 @@
-import type { CardJson, ChallengeMode, LocalDay, PathState, StepId, StreakState, SyncEvent, XpLogEntry } from '@app/core';
+import type { CardJson, ChallengeMode, LocalDay, PathState, SessionEvent, StepId, StreakState, SyncEvent, XpLogEntry } from '@app/core';
 
 export type DailyGoalMinutes = 5 | 10 | 15 | 20 | 30 | 45 | 60;
 
@@ -80,6 +80,8 @@ export type SessionLookupOptions = {
   until?: Date;
   /** Only events with accuracy >= this (a 1e-9 slack, so exact thresholds like 0.95 never flip on rounding). */
   minAccuracy?: number;
+  /** Only sessions of this kind (a section refresh is a `review` that carries the step id of the step ending its section). */
+  kind?: SessionEvent['sessionKind'];
 };
 
 /**

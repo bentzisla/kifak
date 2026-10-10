@@ -1,6 +1,7 @@
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
 import { isReviewLessonId } from '../practice/review';
 import { isUnitTestLessonId, unitIdOfUnitTest } from '../engine/unittest';
+import type { SectionRefreshGate } from './sectionRefresh';
 
 export type PathStep =
   | { kind: 'lesson'; lessonId: string }
@@ -15,6 +16,8 @@ export const REVIEW_DUE_THRESHOLD = 10;
 
 export type ContinueAction =
   | { kind: 'review' }
+  /** The section refresh that has to be finished before the next step (ADR 0009 §3): `count` items to refresh. */
+  | { kind: 'refresh'; sectionId: number; count: number }
   | { kind: 'lesson'; lessonId: string }
   | { kind: 'checkpoint'; unitId: string }
   | { kind: 'finished' };
@@ -75,6 +78,10 @@ export function continueLabel(
       return null;
     case 'review':
       return { caption: 'חזרה קצרה', accessibilityLabel: 'המשך, חזרה קצרה' };
+    case 'refresh': {
+      const detail = `${action.count} מילים שלא תרגלתם מזמן`;
+      return { caption: 'רענון סוף הסקשן', detail, accessibilityLabel: `המשך, רענון סוף הסקשן, ${detail}` };
+    }
     case 'checkpoint': {
       const detail = unitDetail(meta.unitNumber, meta.unitTitleHe);
       return {
@@ -129,9 +136,16 @@ export function continueAction(input: {
    * `REVIEW_DUE_THRESHOLD` instead of `dueReviewCount`.
    */
   reviewPressure?: number;
+  /**
+   * The section refresh gate (`sectionRefreshGate`, ADR 0009 §3). While it is closed, Continue starts the refresh
+   * instead of the next step (and instead of "finished" at the end of the path). Absent: open.
+   */
+  sectionRefresh?: SectionRefreshGate;
 }): ContinueAction {
   const { path, state, dueReviewCount } = input;
   if ((input.reviewPressure ?? dueReviewCount) >= REVIEW_DUE_THRESHOLD) return { kind: 'review' };
+  const gate = input.sectionRefresh;
+  if (gate && gate.kind === 'refresh') return { kind: 'refresh', sectionId: gate.sectionId, count: gate.count };
   const step = path[state.nextIndex];
   if (!step) return { kind: 'finished' };
   return step.kind === 'lesson'
