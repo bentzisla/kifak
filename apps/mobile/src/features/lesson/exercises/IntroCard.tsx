@@ -8,7 +8,7 @@ import { AppText, Card, space, type, useTheme } from '@/ui';
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { TipBody } from '../components/TipBody';
-import { splitExamples } from '../introExamples';
+import { exampleRowGloss, splitExamples } from '../introExamples';
 import type { ExerciseProps } from '../types';
 
 /** intro_card: shows one new item with audio; no answer, the shell shows "המשך" immediately. */
@@ -47,7 +47,14 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
           <View style={styles.examples} testID="intro-examples">
             {examples.examples.map((example, i) => (
               <View key={i} style={[styles.example, { borderTopColor: c.border }, i === 0 && styles.exampleFirst]}>
-                <ArabicBlock text={example} gender={gender} showTranslit={showTranslit && !examples.translitJoined} size="M" glossable />
+                <ArabicBlock
+                  text={example}
+                  gender={gender}
+                  showTranslit={showTranslit && !examples.translitJoined}
+                  size="M"
+                  glossable
+                  rowGloss={exampleRowGloss(example, examples.he?.[i], gender, exercise.item)}
+                />
                 {!!examples.he?.[i] && (
                   <AppText variant="heBodyStrong" style={{ textAlign: 'center' }} testID="intro-example-he">
                     {examples.he[i]}

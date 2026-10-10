@@ -139,6 +139,52 @@ export function lookupWordGloss(args: {
   return { itemId: hit.id, he: hit.he, heTranslit, ar: hit.ar };
 }
 
+/** At most this many meanings of one spelling are listed in the gloss popup. */
+export const MAX_HOMOGRAPH_GLOSSES = 3;
+
+/**
+ * Homographs: a tapped Arabic word that matches more than one introduced item with a different Hebrew meaning
+ * (`كتبت` is both "I wrote" and "she wrote"). `lookupWordGloss` refuses these; this lists every meaning instead, each
+ * with the transliteration of its own item, ordered by the lesson that introduced it (`lessonOrder`; ties keep lexicon
+ * order) and capped at `MAX_HOMOGRAPH_GLOSSES`. Empty when fewer than two meanings are licensed, so the caller falls
+ * back to `lookupWordGloss`. A concealed meaning (the exercise's expected answer) empties the whole list: a partial
+ * list would read as the complete set of meanings.
+ */
+export function lookupHomographGlosses(args: {
+  token: string;
+  lexicon: Record<string, LexiconItem>;
+  introducedIds: ReadonlySet<string>;
+  lessonOrder?: readonly string[];
+  gender?: Gender;
+  conceal?: GlossConceal;
+}): WordGloss[] {
+  const gender = args.gender ?? 'm';
+  const order = args.lessonOrder ?? [];
+  const rank = (id: string): number => {
+    const at = order.indexOf(args.lexicon[id]?.introducedIn ?? '');
+    return at < 0 ? Number.MAX_SAFE_INTEGER : at;
+  };
+  const hits = hitsFor(args.token, args.lexicon, gender)
+    .filter((h) => args.introducedIds.has(h.id))
+    .map((h, i) => ({ h, i }))
+    .sort((a, b) => rank(a.h.id) - rank(b.h.id) || a.i - b.i)
+    .map((x) => x.h);
+  const byMeaning = new Map<string, Hit>();
+  for (const h of hits) {
+    const key = normalizeGlossHe(h.he);
+    if (key && !byMeaning.has(key)) byMeaning.set(key, h);
+  }
+  if (byMeaning.size < 2) return [];
+  const concealed = new Set((args.conceal?.meanings ?? []).map((m) => normalizeGlossHe(heG(m, gender))));
+  if ([...byMeaning.keys()].some((k) => concealed.has(k))) return [];
+  const hiddenTranslits = (args.conceal?.translits ?? []).map((t) => normalizeTranslit(heG(t, gender))).filter(Boolean);
+  return [...byMeaning.values()].slice(0, MAX_HOMOGRAPH_GLOSSES).map((h) => {
+    const translit = h.heTranslit.trim() ? h.heTranslit : undefined;
+    const hide = translit !== undefined && hiddenTranslits.includes(normalizeTranslit(translit));
+    return { itemId: h.id, he: h.he, heTranslit: hide ? undefined : translit, ar: h.ar };
+  });
+}
+
 /**
  * Tap-to-gloss the other way: a Hebrew word the learner already met, showing its Arabic.
  * Only an exact meaning matches (`he` after gender markup), and only when every match is the

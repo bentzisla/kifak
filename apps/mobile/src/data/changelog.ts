@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.6.3',
+    date: '2026-10-10',
+    items: [
+      'בכרטיסי דקדוק, לחיצה על מילה מציגה את הפירוש של אותה שורה, גם כששתי צורות נכתבות אותו דבר (כמו כתבתי / היא כתבה)',
+      'בלחיצה על מילה מודגשת רק המילה שנלחצה, לא כל מילה זהה במסך',
+      'מילה שיש לה כמה משמעויות שכבר למדתם מציגה את כולן, כל אחת עם התעתיק שלה',
+    ],
+  },
+  {
     version: '1.6.2',
     date: '2026-10-10',
     items: [

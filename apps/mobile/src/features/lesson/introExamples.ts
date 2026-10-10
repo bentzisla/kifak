@@ -1,5 +1,5 @@
 import type { ArText, Gender } from '@app/content-schema';
-import { resolveGender } from '@app/core';
+import { heG, resolveGender, type WordGloss } from '@app/core';
 
 /** Grammar items list several examples in one string, joined by this separator (Arabic and transliteration alike). */
 export const EXAMPLE_SEPARATOR = ' · ';
@@ -40,4 +40,18 @@ export function splitExamples(text: ArText, gender: Gender, heExamples?: readonl
   const split: ExampleSplit = matched ? { examples } : { examples, translitJoined: resolved.heTranslit };
   if (he) split.he = he;
   return split;
+}
+
+/**
+ * The gloss of one example row of an intro card, taken from the row itself instead of the lexicon: its own Arabic, its
+ * own Hebrew (`heExamples[i]`, learner gender resolved) and its own transliteration. A lexicon lookup goes by spelling
+ * and cannot tell `كتبت` "I wrote" from `كتبت` "she wrote". Only a row that is a single word (a slash pair such as
+ * `رايح/رايحة` has no space, so it counts) and has its own Hebrew gets one; a multi-word row keeps its per-word lexicon
+ * glosses, and so does a row without Hebrew. `example` is a row of `splitExamples` (already gender-resolved).
+ */
+export function exampleRowGloss(example: ArText, he: string | undefined, gender: Gender, itemId: string): WordGloss | undefined {
+  const ar = example.ar.trim();
+  const meaning = heG(he ?? '', gender).trim();
+  if (!ar || !meaning || /\s/.test(ar)) return undefined;
+  return { itemId, ar, he: meaning, heTranslit: example.heTranslit.trim() ? example.heTranslit : undefined };
 }
