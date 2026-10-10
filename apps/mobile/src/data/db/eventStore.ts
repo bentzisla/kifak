@@ -142,11 +142,13 @@ export function createEventStore(db: SqlExec, newDeviceId: () => string): EventS
       );
       for (const row of rows) {
         let accuracy: unknown;
+        let sessionKind: unknown;
         try {
-          accuracy = (JSON.parse(row.payload) as { accuracy?: unknown }).accuracy;
+          ({ accuracy, sessionKind } = JSON.parse(row.payload) as { accuracy?: unknown; sessionKind?: unknown });
         } catch {
           continue;
         }
+        if (opts.kind !== undefined && sessionKind !== opts.kind) continue;
         if (typeof accuracy !== 'number' || !Number.isFinite(accuracy)) continue;
         if (opts.minAccuracy !== undefined && accuracy < opts.minAccuracy - ACCURACY_EPSILON) continue;
         return { createdAt: row.created_at, accuracy };

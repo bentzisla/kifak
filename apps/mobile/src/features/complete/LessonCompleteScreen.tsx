@@ -28,6 +28,7 @@ import { useLastResult } from '@/features/lesson/result';
 import { AppText, ArabicText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
 
 import { Celebration } from './Celebration';
+import { completeDestination } from './destination';
 import { useCountUp } from './useCountUp';
 
 /** Taps on the primary action are ignored for this long after the screen appears (no accidental skip). */
@@ -44,6 +45,8 @@ export default function LessonCompleteScreen() {
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const gender = useAppStore((s) => s.prefs.addressGender);
+  // Where a finished review was started from (Practice, or Learn for the section refresh): "סיום" returns there.
+  const reviewOrigin = useAppStore((s) => s.reviewOrigin);
 
   // The XP number counts up from 0 and a burst of stars flies out of its badge, once, when the session went well (not on a
   // failed checkpoint, unit test or test-out). The success haptic fires with them.
@@ -185,8 +188,7 @@ export default function LessonCompleteScreen() {
         disabled={!armed}
         onPress={() => {
           if (!armed) return;
-          if (offerSave) router.replace('/account?from=first-lesson');
-          else router.replace(isReview ? '/practice' : '/learn');
+          router.replace(completeDestination({ isReview, reviewOrigin, offerSave }));
         }}
         fullWidth
       />

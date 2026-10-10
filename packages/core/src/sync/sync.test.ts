@@ -6,7 +6,7 @@ import {
 import { newCard, review, reviewFor, type CardJson, type Grade } from '../srs';
 import {
   deriveCards, deriveCompletedSteps, deriveLessonBest, derivePath, deriveStreak, deriveSummary, deriveXpByDay,
-  mergeEvents, mergePrefs, parseStepId, replayCard, stepIdOf,
+  deriveSectionRefreshes, mergeEvents, mergePrefs, parseStepId, replayCard, stepIdOf,
   type AccountPrefs, type BaselineEvent, type PrefsEvent, type ReviewEntry, type SessionEvent, type SyncEvent,
 } from './index';
 
@@ -287,6 +287,10 @@ describe('deriveCompletedSteps / deriveLessonBest', () => {
     session('s4', at('2026-09-09'), { stepId: 'lesson:u02.l2', completedStep: false, accuracy: 0.6 }),
     session('s5', at('2026-09-10'), { sessionKind: 'review', completedStep: true, accuracy: 1 }),
     session('s6', at('2026-09-11'), { stepId: 'lesson:u01.l1', completedStep: false, accuracy: 0.85 }),
+    // Section refreshes (ADR 0009 §3): reviews anchored to the step that ends the section. Never a lesson play.
+    session('s7', at('2026-09-12'), { sessionKind: 'review', stepId: 'checkpoint:u01', completedStep: false, accuracy: 1 }),
+    session('s8', at('2026-09-13'), { sessionKind: 'review', stepId: 'lesson:u02.l2', completedStep: false, accuracy: 1 }),
+    session('s9', at('2026-09-14'), { sessionKind: 'review', stepId: 'checkpoint:u01', completedStep: false, accuracy: 0.5 }),
   ];
 
   it('unions baseline and session completions: earliest time, highest accuracy', () => {
@@ -312,6 +316,17 @@ describe('deriveCompletedSteps / deriveLessonBest', () => {
   it('is empty without events', () => {
     expect(deriveCompletedSteps([]).size).toBe(0);
     expect(deriveLessonBest([])).toEqual({});
+    expect(deriveSectionRefreshes([]).size).toBe(0);
+  });
+  it('lists the finished section refreshes by the step that ends the section, earliest first, in any input order', () => {
+    const expected = [
+      ['checkpoint:u01', at('2026-09-12')],
+      ['lesson:u02.l2', at('2026-09-13')],
+    ];
+    expect([...deriveSectionRefreshes(events)]).toEqual(expected);
+    expect([...deriveSectionRefreshes([...events].reverse())]).toEqual(expected);
+    // A plain review (no step id) and a lesson play are not refreshes.
+    expect(deriveSectionRefreshes([events[5]!, events[6]!]).size).toBe(0);
   });
 });
 

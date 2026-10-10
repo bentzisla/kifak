@@ -94,6 +94,7 @@ exercises:
           heTranslit: אלסלאמ
         he: peace
   - kind: fill_gap
+    meaningHe: שלום עליכם
     sentence:
       ar: السلام عليكم
       heTranslit: אלסלאמ עלייכום

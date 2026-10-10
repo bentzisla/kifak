@@ -11,6 +11,7 @@ import {
   type PathState,
   type PathStep,
   type SessionSummary,
+  type StepId,
   type StreakState,
 } from '@app/core';
 import type { StateCreator } from 'zustand';
@@ -26,6 +27,7 @@ import { publishStatus, resetContentSync, settlePath } from './contentSync';
 import { getRepo, goalFor, loadCardSnapshot, today } from './helpers';
 import { cardPatch, loadNumbers, loadStoreState } from './load';
 import { outcomeOf, type SessionOutcome } from './outcome';
+import { sectionRefreshState } from './refresh';
 import { syncingAs } from './syncRuntime';
 import type { AppState } from './types';
 
@@ -91,6 +93,12 @@ export type ProgressSlice = {
    */
   cards: Record<string, CardJson>;
   lessonProgress: Record<string, LessonProgress>;
+  /**
+   * The section refreshes the learner has finished (ADR 0009 §3): the step id that ends each refreshed section, with
+   * when. Derived from the event log (`deriveSectionRefreshes`), so it survives a restart and arrives with a sync.
+   * `sectionRefreshState` reads it to keep the next section shut until the refresh is done.
+   */
+  sectionRefreshes: Record<StepId, string>;
 
   init(): Promise<void>;
   /**
@@ -115,7 +123,10 @@ export type ProgressSlice = {
    * the displayed streak follows because `displayedStreak` is read against the clock on every store update.
    */
   refreshDay(now?: Date): Promise<void>;
-  /** The Continue button's destination: the next path step. Due reviews never come first (ADR 0009 §2, withdrawn); they are on the Practice tab. */
+  /**
+   * The Continue button's destination: the section refresh while its gate is closed (ADR 0009 §3), else the next path
+   * step. Due reviews never come first (ADR 0009 §2, withdrawn); they are on the Practice tab.
+   */
   continueAction(now?: Date): ContinueAction;
   /** Streak to display now (0 once a full day was missed). */
   displayedStreak(now?: Date): number;
@@ -139,6 +150,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   cardStability: {},
   cards: {},
   lessonProgress: {},
+  sectionRefreshes: {},
 
   async init() {
     set({ initError: undefined });
@@ -226,9 +238,9 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     set(await loadNumbers(getRepo(), now, get().prefs.dailyGoalMinutes));
   },
 
-  continueAction() {
-    const { steps, path } = get();
-    return coreContinueAction({ path: steps, state: path, dueReviewCount: 0 });
+  continueAction(now = new Date()) {
+    const state = get();
+    return coreContinueAction({ path: state.steps, state: state.path, dueReviewCount: 0, sectionRefresh: sectionRefreshState(state, now).gate });
   },
 
   displayedStreak(now = new Date()) {
@@ -270,7 +282,9 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       recentLessonRuns: [],
       reviewLesson: undefined,
       reviewIsExtra: false,
+      reviewOrigin: { kind: 'practice' },
       lessonProgress: {},
+      sectionRefreshes: {},
     });
     publishStatus();
   },

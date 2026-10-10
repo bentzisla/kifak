@@ -9,7 +9,7 @@ export const REVIEW_MINUTES = 3;
 export const CHECKPOINT_MINUTES = 8;
 
 /** What Continue will start: the path action, or the section refresh that has to come first (ADR 0009 §3). */
-export type HeroStep = ContinueAction['kind'] | 'refresh';
+export type HeroStep = ContinueAction['kind'];
 
 export function heroMinutes(step: HeroStep): number {
   switch (step) {
@@ -26,8 +26,11 @@ export function heroMinutes(step: HeroStep): number {
 /** "השיעור הבא" for the card's small caption. */
 export const HERO_CAPTION = 'השיעור הבא';
 
-/** The card's headline: "שיעור 3 · מילים חדשות", "אתגר דיבור", "חזרה קצרה" or "רענון סוף הסקשן". */
-export function heroTitle(action: ContinueAction, opts: { refresh: boolean; lessonType?: LessonTypeHe }): string {
+/**
+ * The card's headline: "שיעור 3 · מילים חדשות", "אתגר דיבור", "חזרה קצרה" or "רענון סוף הסקשן" (the `refresh` action,
+ * or `opts.refresh` for a caller that decided the refresh comes first itself).
+ */
+export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; lessonType?: LessonTypeHe } = {}): string {
   if (opts.refresh) return 'רענון סוף הסקשן';
   switch (action.kind) {
     case 'lesson': {
@@ -39,6 +42,8 @@ export function heroTitle(action: ContinueAction, opts: { refresh: boolean; less
       return 'אתגר דיבור';
     case 'review':
       return 'חזרה קצרה';
+    case 'refresh':
+      return 'רענון סוף הסקשן';
     case 'finished':
       return '';
   }

@@ -56,6 +56,7 @@ exercises:
           heTranslit: סלאם
         he: peace
   - kind: fill_gap
+    meaningHe: שלום, מה שלומך
     sentence:
       ar: مرحبا كيفك
       heTranslit: מַרְחַבַּא קיפַק

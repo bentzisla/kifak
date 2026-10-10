@@ -91,7 +91,7 @@ type Exercise =
   | { kind: "type_translit"; prompt: ArText; answers: string[] }                                 // type HE transliteration
   | { kind: "listen_type"; audio: ItemId | ArText; answers: string[]; answersTranslit?: string[] } // dictation, AR or HE transliteration
   | { kind: "match_pairs"; pairs: { ar: ArText; he: string }[] }                                 // 4–5 pairs
-  | { kind: "fill_gap"; sentence: ArText; gapIndex: number; options: string[]; answer: number; meaningHe?: string } // meaningHe: Hebrew meaning of the full sentence, shown so only one option fits
+  | { kind: "fill_gap"; sentence: ArText; gapIndex: number; options: string[]; answer: number; meaningHe: string }  // meaningHe (required, non-empty; validator error): Hebrew meaning of the full sentence, shown so only one option fits
   | { kind: "speak"; target: ArText; promptHe?: string }                                         // repeat / say
   | { kind: "speak_respond"; questionAudio: ArText; expected: ArText[]; promptHe: string }      // answer a spoken question
   | { kind: "what_would_you_say"; situationHe: string; options: ArText[]; answer: number }
@@ -132,4 +132,6 @@ author/LLM writes YAML ─▶ validate-content (schema + lint + pedagogy rules)
 - No MSA blocklist hit in any `ar` field (except inside `msaContrast`).
 - Every `ar` in lessons is either a lexicon item or composed only of lexicon tokens known at that point, plus character names from `characters.yaml` (`nameAr`, incl. أبو/أم compounds) (token check with clitic splitting: و، ب، ل، ال، ـي، ـك، ـو، ـها، ـنا، ـكم، ـهم).
 - `heTranslit` present for every ArText; matches auto-transliterator output or is marked `translitOverride: true`.
+- `fill_gap` has a non-empty `meaningHe` (error); the Zod mirror keeps it optional so generated practice exercises still parse.
+- Warning (exit 0): a `read_select` / `listen_select` whose Arabic prompt has two or more sentences (`.` `؟` `?` `!` followed by more text) while every Hebrew option is three words or fewer. Such fragments each translate only half of the prompt; write options that are whole utterances shaped like the prompt.
 - Audio manifest covers every item with `reviewStatus: native_approved` (warning, not error, before recording phase).

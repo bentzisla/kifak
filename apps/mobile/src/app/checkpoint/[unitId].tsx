@@ -1,9 +1,9 @@
 import { checkpointLesson, passesCheckpoint, type SessionSummary } from '@app/core';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { getUnit, useAppStore, type SessionOutcome } from '@/data';
+import { getUnit, sectionRefreshState, useAppStore, type SessionOutcome } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Screen, useTheme } from '@/ui';
@@ -11,7 +11,8 @@ import { AppText, Button, Card, Screen, useTheme } from '@/ui';
 /**
  * `/checkpoint/<unitId>`: intro (prompt + rubric), then the unit's speaking challenge as a synthetic dialogue lesson.
  * With `?testOut=1` (the "jump ahead" offer of Lesson Complete, ADR 0008 §6) the result is recorded as a test-out: passing
- * also marks the unit's remaining lessons completed.
+ * also marks the unit's remaining lessons completed. As the current step it waits for the section refresh like it does
+ * on the Learn screen (ADR 0009 §3), so a link cannot open the next section around it.
  */
 export default function CheckpointRoute() {
   const { unitId, testOut: testOutParam } = useLocalSearchParams<{ unitId: string; testOut?: string }>();
@@ -23,6 +24,7 @@ export default function CheckpointRoute() {
   const unit = unitId ? getUnit(String(unitId)) : undefined;
   const lesson = useMemo(() => (unit ? checkpointLesson(unit) : undefined), [unit]);
   const stepIndex = steps.findIndex((s) => s.kind === 'checkpoint' && s.unitId === unit?.id);
+  const refreshFirst = useAppStore((s) => stepIndex === s.path.nextIndex && sectionRefreshState(s, new Date()).gate.kind === 'refresh');
 
   const onFinish = useCallback(
     async (summary: SessionSummary) => {
@@ -67,6 +69,8 @@ export default function CheckpointRoute() {
       </Screen>
     );
   }
+
+  if (refreshFirst) return <Redirect href="/learn" />;
 
   if (started) return <LessonPlayer key={lesson.id} lesson={lesson} stepIndex={stepIndex} onFinish={onFinish} />;
 

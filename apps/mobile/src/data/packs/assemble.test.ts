@@ -67,6 +67,14 @@ describe('assembleCourse', () => {
     expect(out.lexicon).toBe(bundled.lexicon);
   });
 
+  it('keeps bundled items that an older downloaded lexicon does not have', () => {
+    const older = makeBundle({ units: ['u01'], lexiconNote: 'server' });
+    const newer = { ...bundled, lexicon: { ...bundled.lexicon, 'w.only_in_app': { ...Object.values(bundled.lexicon)[0]!, id: 'w.only_in_app' } } };
+    const out = assembleCourse(newer, { lexicon: lexiconPack(older), units: [] });
+    expect(out.lexicon['w.only_in_app']).toBe(newer.lexicon['w.only_in_app']);
+    for (const [id, item] of Object.entries(older.lexicon)) expect(out.lexicon[id]).toBe(item); // the downloaded item wins where both have it
+  });
+
   it('replaces the lexicon with the downloaded one', () => {
     const server = makeBundle({ units: ['u01', 'u02', 'u03'], lexiconNote: 'new' });
     const out = assembleCourse(bundled, { lexicon: lexiconPack(server), units: [] });
