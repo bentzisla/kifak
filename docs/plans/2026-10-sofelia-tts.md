@@ -19,7 +19,7 @@ Status on 2026-10-10: **experiment, nothing shipped.** The app plays Azure neura
 - Ben's PC has Intel UHD graphics, so it does not run locally. Use Google Colab with a T4 GPU.
 - The MiraTTS package loads the model in `bfloat16` through lmdeploy. On a T4 that returns only token 0 (`!` 1,024 times) and the decoder fails with an ONNX "integer overflow". **Workaround:** load the language model with plain `transformers` in `float32` and use MiraTTS's `TTSCodec` only for `encode` / `format_prompt` / `decode`. The notebook does this.
 - Do not install MiraTTS on the PC: it is code from an individual's GitHub repository, and the PC holds the Azure key. Colab is a throwaway machine.
-- Files (committed): `tools/tts-sofelia/`
+- Files (committed): `tools/tts-sofelia/` (also `apply.mjs`, `wav2mp3.ps1` and `applied/`, see §8)
   - `lines.mjs`: lists every playable utterance of one lesson (plain Arabic, voice gender, Azure clip key) to `tts-samples/sofelia-<lesson>/lines.json`.
   - `sofelia-reliability.ipynb`: the Colab notebook. Uploads `lines.json` and a female and a male reference clip; makes three takes per line; transcribes each with Whisper large-v3; scores it against the text; cuts the clip after its last expected word; downloads `sofelia-reliability.zip`.
   - `reliability-page.mjs`: builds `reliability.html` from the unzipped result (three takes side by side with the Azure clip).
@@ -77,12 +77,58 @@ Bad:
 4. **Pronunciation control is lost.** Today `heTranslit` forces the course's choices (ق as a glottal stop, ة as -e). With plain spelling the model chooses. If a word comes out wrong consistently there is no way to steer it, except falling back to Azure for that line.
 5. **Output is random.** The same text gives a different clip each run. A regenerated course will not be identical, so clips must be committed, not regenerated on demand.
 6. **Clip keys.** The app finds a clip by `fnv1a64(voice|ttsText)` (`packages/core/src/tts/ttsKey.ts`), where `ttsText` is the vowelled respelling. A Sofelia clip can simply replace the mp3 of the same key, which needs no app change. A cleaner design (a key from the plain Arabic, a per-clip record of which engine made it) needs the ADR.
-7. **mp3 encoding.** The notebook writes wav. The app's clip map is built from `*.mp3` only, and Ben's PC has no ffmpeg. Add the wav → mp3 step to the notebook (Colab has ffmpeg) before any in-app trial.
+7. **mp3 encoding.** Solved: the notebook now also writes each trimmed take as mp3 (24 kHz, 48 kbit/s, mono, like the Azure clips). For wav files that already exist, `tools/tts-sofelia/wav2mp3.ps1` converts one file with the encoder built into Windows (no ffmpeg on Ben's PC).
 8. **Scale and cost.** About 2,400 clips for u01-u24; three takes of 49 lines took one Colab session. A full run needs the script to resume after a disconnect and the free T4 quota may not cover it in one go.
 9. **Male voice.** Only judged on one take per line so far.
 10. **Items that are not speech** (the Arabizi card `3=ع · 7=ح`) are skipped by a regex on Latin letters and digits; they have no Azure clip either.
 
-## 8. Related findings from the same session
+## 8. Keeping the Sofelia clips in the next versions (interim)
+
+Ben asked (2026-10-10) that the coming versions carry the new audio for now, while the open points in §7 are still open. This is what that takes.
+
+### What exists today
+
+- Branch `sofelia-u15l5-in-app`: `main` plus one commit that replaces 37 mp3 files in `apps/mobile/assets/audio/tts/`. They are the lines of three words or more of u15.l5, each the best of three takes that passed the check, trimmed. The 12 shorter lines of the lesson keep Azure.
+- The replaced keys are listed in `tools/tts-sofelia/applied/sofelia-u15l5.json` (key, take, score, voice gender, text). That file is the record of which clips are Sofelia.
+- A Sofelia clip replaces the Azure mp3 **of the same key**, so the app, the clip map and the content packs need no change. `pnpm build-content` picks the files up as they are.
+
+### To make every next version carry it
+
+A build only has the Sofelia clips if its checkout has them. Other sessions build from `main`, so as long as the clips are only on the branch, their builds are all Azure, and installing one of them over a trial build puts u15.l5 back on Azure.
+
+- **Merge `sofelia-u15l5-in-app` into `main`.** After that every build from `main`, by any session, has the clips, and so does the Worker's audio pack for u15 at the next deploy. This is the step that has not been taken yet; the branch was pushed as "trial, do not merge" until Ben has listened.
+- Until it is merged, a build that should have the clips must be made from that branch after merging `main` into it (`git merge origin/main` on the branch, then build from the branch).
+
+### What silently puts a line back on Azure
+
+The clip key is `fnv1a64(voice|ttsText)`, and `ttsText` comes from `heTranslit`. So:
+
+- **Editing the `heTranslit` (or the voice) of a replaced line** gives it a new key. `pnpm tts:generate` then makes a fresh **Azure** clip for the new key, and `--prune` deletes the Sofelia file under the old key. The line is back on Azure with no warning. After such an edit, generate the line again in Colab and run `apply.mjs`.
+- **`pnpm tts:generate -- --revoice-jiim`, `--revoice-pauses`, `--revoice-words` or `--revoice-phrases`** re-synthesize existing keys with Azure and overwrite Sofelia clips that match the flag. Do not run them without restoring the Sofelia clips afterwards (`git checkout` the files listed in `tools/tts-sofelia/applied/*.json`).
+- A plain `pnpm tts:generate` (missing clips only) and a plain `--prune` are safe: the replaced keys are still in the manifest and their files exist.
+- Changing `phoneticArabicFromTranslit` changes every key. All Sofelia clips would then be orphaned; redo §"To add a lesson" for each applied folder.
+
+### To add a lesson (or redo one)
+
+1. `pnpm build-content`, then `node --experimental-strip-types --no-warnings tools/tts-sofelia/lines.mjs u16.l1` → `tts-samples/sofelia-u16l1/lines.json`.
+2. In Colab (T4 GPU) run `tools/tts-sofelia/sofelia-reliability.ipynb`; upload `lines.json` and the female and male reference clips. Use the **same reference clips every time**, or the characters change voice between lessons. The stand-ins used so far are in `tts-samples/sofelia-u15l5/ref-female-layla.mp3` and `ref-male-taim.mp3` (gitignored: keep them, or replace them once with real recordings and then redo every applied lesson).
+3. Unzip `sofelia-reliability.zip` into `tts-samples/sofelia-u16l1/`; `node tools/tts-sofelia/reliability-page.mjs tts-samples/sofelia-u16l1` to look at the result.
+4. `node tools/tts-sofelia/apply.mjs tts-samples/sofelia-u16l1 --dry`, then without `--dry`. It copies the chosen mp3s over the Azure clips and writes `tools/tts-sofelia/applied/sofelia-u16l1.json`.
+5. `pnpm build-content` (must still report 0 missing clips), commit the mp3s and the applied list, build.
+
+A clip is shared by every exercise that plays the same text with the same voice, so replacing a lesson's clips also changes those lines wherever else they appear.
+
+### To go back to Azure
+
+Delete the mp3 files listed in `tools/tts-sofelia/applied/<folder>.json` (or `git checkout <commit before> -- ` those paths), run `pnpm tts:manifest && pnpm tts:generate` to make the Azure clips again, `pnpm build-content`, and remove the applied list.
+
+### Known state of the clips that are in
+
+- Not heard by Ben yet (the list in §5), not heard by a native speaker.
+- Both voices are clones of Azure clips, not of real speakers.
+- mp3s made on the PC with `wav2mp3.ps1` are about 128 kbit/s at 48 kHz, larger than the Azure clips (about 50 KB against 15-25 KB per line). The notebook's own mp3s match the Azure format.
+
+## 9. Related findings from the same session
 
 - `translitToArabic`: פּ now maps to ب (`واتساب`, not "watsaf").
 - Lexicon forms `אַבוּי` and `אַרִיב` (u05, u07) have ב without a dagesh, so Azure may say "avuy" / "ariv". Not fixed.
