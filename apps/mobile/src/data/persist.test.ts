@@ -40,6 +40,7 @@ import {
   ensureBaseline,
   gradeItems,
   loadNextIndex,
+  loadSectionRefreshes,
   sessionXp,
   writeSession,
   type SessionTarget,
@@ -377,6 +378,26 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(await repo.countEvents()).toBe(1);
     });
 
+    it('a section refresh (ADR 0009 §3) records the step that ends its section, completes nothing, and is found again from the log', async () => {
+      await play(lesson('u01.l1'), summary({ grades: [['w.a', 'good']] }), at(5, 8));
+      await play(lesson('u01.l2'), summary(), at(5, 9));
+      await play({ kind: 'checkpoint', unitId: 'u01' }, summary({ checkpoint: { score: 1, passed: true, assessed: true, missedItems: [] } }), at(5, 10));
+      const completedBefore = await repo.getCompletedSteps();
+      expect(await loadSectionRefreshes(repo)).toEqual({});
+
+      const { event } = await play({ kind: 'review', sectionRefreshOf: 'checkpoint:u01' }, summary({ grades: [['w.a', 'good']] }), at(6, 8));
+
+      expect(event).toMatchObject({ sessionKind: 'review', stepId: 'checkpoint:u01', completedStep: false, xp: 2 });
+      // The wire format as deployed accepts it: a `review` with a step id, nothing new.
+      expect(SyncEvent.safeParse(event).success).toBe(true);
+      expect(await repo.getCompletedSteps()).toEqual(completedBefore);
+      expect(await loadNextIndex(repo, steps)).toBe(3);
+      expect(await loadSectionRefreshes(repo)).toEqual({ 'checkpoint:u01': at(6, 8).toISOString() });
+      // A refresh anchored to a lesson step is still no play of that lesson.
+      await play({ kind: 'review', sectionRefreshOf: 'lesson:u01.l2' }, summary({ accuracy: 0.1, grades: [['w.a', 'again']] }), at(6, 9));
+      expect(deriveLessonBest(await repo.listEvents())['u01.l2']).toMatchObject({ bestAccuracy: 1 });
+    });
+
     it('pays clamp(round(items graded x accuracy), 2, 20): 10 items at 90% = 9, 30 items at 100% = 20', async () => {
       const cardIds = Array.from({ length: 30 }, (_, i) => `w.r${i}`);
       await play(lesson('u01.l1'), summary({ grades: cardIds.map((id): [string, Grade] => [id, 'good']) }), at(5, 8));
@@ -463,6 +484,8 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       await play(lesson('u01.l1'), summary({ accuracy: 1 }), first);
       await play(lesson('u01.l2'), summary({ accuracy: 0.8 }), plus(HOUR)); // completes l2 but not >= 95%
       await play({ kind: 'review' }, summary({ accuracy: 1 }), plus(2 * HOUR));
+      // A perfect section refresh anchored to the step (ADR 0009 §3) is a review, not a play of the lesson.
+      await play({ kind: 'review', sectionRefreshOf: 'lesson:u01.l2' }, summary({ accuracy: 1 }), plus(2 * HOUR + 1));
 
       expect((await play(lesson('u01.l2'), summary({ accuracy: 1 }), plus(3 * HOUR))).xp).toBe(15);
     });

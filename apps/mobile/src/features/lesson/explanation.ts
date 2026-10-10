@@ -16,7 +16,7 @@ export function showBackChip(cursor: number, lastCursor: number | undefined): bo
   return lastCursor !== undefined && cursor === lastCursor + 1;
 }
 
-/** Chip label: intro cards are "cards", tips and grammar tips are "explanations". */
+/** Chip label: intro cards are "cards", tips and grammar tips are "explanations". The chip reopens it in a sheet, it does not navigate back. */
 export function backChipLabel(kind: Exercise['kind']): string {
-  return kind === 'intro_card' ? '↩ חזרה לכרטיס' : '↩ חזרה להסבר';
+  return kind === 'intro_card' ? 'הכרטיס הקודם' : 'ההסבר הקודם';
 }

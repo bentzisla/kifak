@@ -8,6 +8,7 @@ import { AppText, Card, space, type, useTheme } from '@/ui';
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { TipBody } from '../components/TipBody';
+import { splitExamples } from '../introExamples';
 import type { ExerciseProps } from '../types';
 
 /** intro_card: shows one new item with audio; no answer, the shell shows "המשך" immediately. */
@@ -22,6 +23,8 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
   const spoken = resolveGender(item.text, gender).ar;
   const hasGender = !!item.text.byGender?.m && !!item.text.byGender?.f;
   const grammarHe = item.kind === 'grammar';
+  // A grammar item that lists several examples ("a · b · c"): the explanation first, then one row per example.
+  const examples = splitExamples(item.text, gender);
 
   return (
     <View style={styles.wrap}>
@@ -31,13 +34,27 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
             חדש!
           </AppText>
         </View>
-        <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" glossable />
+        {examples ? null : <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" glossable />}
         {grammarHe ? (
           <TipBody text={item.he.join('\n')} />
         ) : (
           <AppText variant="heBodyStrong" style={{ textAlign: 'center' }}>
             {item.he.join(' / ')}
           </AppText>
+        )}
+        {examples && (
+          <View style={styles.examples} testID="intro-examples">
+            {examples.examples.map((example, i) => (
+              <View key={i} style={[styles.example, { borderTopColor: c.border }, i === 0 && styles.exampleFirst]}>
+                <ArabicBlock text={example} gender={gender} showTranslit={showTranslit && !examples.translitJoined} size="M" glossable />
+              </View>
+            ))}
+            {showTranslit && examples.translitJoined ? (
+              <AppText variant="trM" color="textSecondary" style={{ textAlign: 'center' }}>
+                {examples.translitJoined}
+              </AppText>
+            ) : null}
+          </View>
         )}
         <View style={styles.audioRow}>
           <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(exercise.item)} testID="audio" />
@@ -79,6 +96,9 @@ const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   card: { alignItems: 'center', gap: space.s4, paddingTop: space.s7 },
   chip: { position: 'absolute', top: space.s4, end: space.s4, paddingHorizontal: space.s4, borderRadius: 999 },
+  examples: { alignSelf: 'stretch' },
+  example: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: space.s3, borderTopWidth: 1 },
+  exampleFirst: { borderTopWidth: 0 },
   audioRow: { flexDirection: 'row', alignItems: 'center', gap: space.s5 },
   genderRow: { flexDirection: 'row', gap: space.s6 },
   msa: { alignItems: 'stretch', gap: space.s2, paddingVertical: space.s3 },

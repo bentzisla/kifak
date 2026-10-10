@@ -411,7 +411,7 @@ function BackChip({ label, onPress }: { label: string; onPress: () => void }) {
     <Pressable
       testID="back-to-tip"
       accessibilityRole="button"
-      accessibilityLabel={label.replace('↩ ', '')}
+      accessibilityLabel={label}
       onPress={onPress}
       style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
     >

@@ -5,8 +5,8 @@ import type { ImportanceOf } from './importance';
 export const REFRESH_AFTER_LESSONS = 20;
 /** ... or when it was last reviewed this many days ago, whichever comes first. */
 export const REFRESH_AFTER_DAYS = 14;
-/** A section refresh is only required when at least this many items are unused. */
-export const REFRESH_MIN_ITEMS = 5;
+// There is no minimum number of unused items any more (ADR 0009 §3, amended 2026-10-10): a single unused item is
+// refreshed, and the refresh is skipped only when nothing can be refreshed (`sectionRefreshGate`).
 
 const DAY_MS = 86_400_000;
 

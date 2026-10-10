@@ -55,7 +55,8 @@ export function deriveCompletedSteps(events: readonly SyncEvent[]): Map<StepId, 
 
 /**
  * Best accuracy per lesson id (`'u01.l1'`), covering replays: every session whose `stepId` is a lesson counts,
- * whether or not it completed the step, plus the `lessonBest` of every baseline.
+ * whether or not it completed the step, plus the `lessonBest` of every baseline. A review is never a play of a
+ * lesson, even when it carries a step id (a section refresh, `deriveSectionRefreshes`).
  * `completedAt` is the earliest time any of those plays finished, so it can precede the step's own completion
  * time in `deriveCompletedSteps` when an earlier play fell short of completing it.
  */
@@ -64,7 +65,7 @@ export function deriveLessonBest(events: readonly SyncEvent[]): Record<string, L
   for (const e of canonicalEvents(events)) {
     if (e.type === 'baseline') {
       for (const [lessonId, v] of Object.entries(e.lessonBest ?? {})) fold(acc, lessonId, v.completedAt, v.bestAccuracy);
-    } else if (e.type === 'session' && e.stepId) {
+    } else if (e.type === 'session' && e.stepId && e.sessionKind !== 'review') {
       const parsed = parseStepId(e.stepId);
       if (parsed?.kind === 'lesson') fold(acc, parsed.lessonId, e.createdAt, e.accuracy);
     }
@@ -72,6 +73,23 @@ export function deriveLessonBest(events: readonly SyncEvent[]): Record<string, L
   return Object.fromEntries(
     sortedByKey(acc).map(([lessonId, v]) => [lessonId, { bestAccuracy: v.bestAccuracy, completedAt: v.completedAt }]),
   );
+}
+
+/**
+ * The section refreshes that were finished (ADR 0009 §3): a `review` session that carries a `stepId` is the refresh
+ * of the section that ends with that step, played to the end (an abandoned refresh writes no event). Keyed by that
+ * step id, with the earliest time it was finished. `completedStep` is always false on such a session: the refresh is
+ * not a path step, and an older client reads the event as a plain review.
+ * The map is built in key order, so iteration order is the same on every device.
+ */
+export function deriveSectionRefreshes(events: readonly SyncEvent[]): Map<StepId, string> {
+  const acc = new Map<StepId, string>();
+  for (const e of canonicalEvents(events)) {
+    if (e.type !== 'session' || e.sessionKind !== 'review' || !e.stepId) continue;
+    const cur = acc.get(e.stepId);
+    if (cur === undefined || compareIso(e.createdAt, cur) < 0) acc.set(e.stepId, e.createdAt);
+  }
+  return new Map(sortedByKey(acc));
 }
 
 /**

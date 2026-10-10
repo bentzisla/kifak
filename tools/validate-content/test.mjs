@@ -275,5 +275,47 @@ for (const bad of [0, 6, 2.5, -1, '2', null, true]) {
     r.json.errors.some((e) => /\(w\.marhaba\)/.test(e.path)));
 }
 
+console.log('fill_gap meaningHe is required');
+const gap = (d) => d.exercises.find((e) => e.kind === 'fill_gap');
+const gapErrors = (r) => r.json.errors.filter((e) => /meaningHe/.test(e.path) || /meaningHe/.test(e.message));
+check('valid fixture fill_gap exercises all carry meaningHe', v.code === 0 && gapErrors(v).length === 0);
+for (const [label, value] of [['missing', undefined], ['empty', ''], ['blank', '   ']]) {
+  const r = mutated((edit) => edit(L1, (d) => { if (value === undefined) delete gap(d).meaningHe; else gap(d).meaningHe = value; }));
+  check(`fill_gap with ${label} meaningHe is an error`, r.code === 1 && hasErr(r, /fill_gap needs a non-empty meaningHe/) &&
+    r.json.errors.some((e) => /exercises\[\d+\]\.meaningHe$/.test(e.path)), JSON.stringify(r.json && r.json.errors.slice(0, 2)));
+}
+
+console.log('read_select/listen_select: fragment options for a multi-sentence prompt (warning)');
+const TWO = { ar: 'سلامتك. روحي عند الدكتور', heTranslit: 'סַלַאמְתַכּ. רוּחִי עִנְד אִדֹּכְּתוֹר' };
+const fragWarn = (r) => r.json.warnings.filter((w) => /each option should translate the whole prompt/.test(w.message));
+const twoSentences = (options) => mutated((edit) => edit(L1, (d) => {
+  const ex = d.exercises.find((e) => e.kind === 'read_select');
+  ex.prompt = TWO; ex.options = options; ex.answer = 0;
+}));
+const frag = twoSentences(['get well', 'and go home']);
+check('two-sentence prompt with only short options warns (exit stays 0)', frag.code === 0 && fragWarn(frag).length === 1 && frag.json.errors.length === 0,
+  JSON.stringify([frag.code, frag.json && frag.json.errors.slice(0, 3), frag.json && frag.json.warnings.filter((w) => !/importance/.test(w.message)).slice(0, 3)]));
+check('the warning is on the exercise', fragWarn(frag).every((w) => /^exercises\[\d+\]$/.test(w.path)));
+const whole = twoSentences(['get well. go to the doctor', 'have lunch. close the door']);
+check('whole-utterance options (four words) do not warn', whole.code === 0 && fragWarn(whole).length === 0);
+const oneLong = twoSentences(['get well', 'she is going to the doctor today']);
+check('one option longer than 3 words silences the warning', oneLong.code === 0 && fragWarn(oneLong).length === 0);
+const oneSentence = mutated((edit) => edit(L1, (d) => {
+  const ex = d.exercises.find((e) => e.kind === 'read_select');
+  ex.prompt = { ar: 'سلامتك', heTranslit: 'סַלַאמְתַכּ' }; ex.options = ['get well', 'goodbye']; ex.answer = 0;
+}));
+check('single-sentence prompt with short options does not warn', fragWarn(oneSentence).length === 0);
+const listenFrag = mutated((edit) => edit(L1, (d) => {
+  const i = d.exercises.findIndex((e) => e.kind === 'read_select');
+  d.exercises[i] = { kind: 'listen_select', prompt: TWO, options: ['get well', 'and go home'], answer: 0 };
+}));
+check('listen_select with an ArText two-sentence prompt warns too', listenFrag.code === 0 && fragWarn(listenFrag).length === 1);
+
+const genderedVariants = mutated((edit) => edit(L1, (d) => {
+  const ex = d.exercises.find((e) => e.kind === 'read_select');
+  ex.prompt = { ar: 'شو اسمَك؟ / شو اسمِك؟', heTranslit: 'שוּ אִסְמַכּ? / שוּ אִסְמִכּ?' }; ex.options = ['get well', 'goodbye']; ex.answer = 0;
+}));
+check('"A؟ / B؟" masculine/feminine variants count as one sentence (no warning)', fragWarn(genderedVariants).length === 0);
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

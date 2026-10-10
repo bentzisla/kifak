@@ -2,12 +2,11 @@ import { continueAction, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 
-import { course, getLesson, sectionRefreshItems, useAppStore } from '@/data';
-import { e2ePlain } from '@/features/lesson/e2e';
+import { course, getLesson, sectionRefreshState, useAppStore } from '@/data';
 import { rowFromRight } from '@/features/lesson/components/layout';
 import { AppText, Button, Card, useTheme } from '@/ui';
 
-import { HERO_CAPTION, heroSubtitle, heroTitle, type HeroStep } from './continueHero';
+import { HERO_CAPTION, heroSubtitle, heroTitle } from './continueHero';
 import { GoalRing } from './GoalRing';
 
 function unitIdOf(action: ContinueAction): string | undefined {
@@ -32,25 +31,27 @@ export function unitNumberOf(unitId: string, includeSection0: boolean): number |
   }
 }
 
+/**
+ * The same decision as the store's `continueAction()` (core's `continueAction` over the section refresh gate, ADR 0009
+ * §3), from the store fields it reads, so the caption always names where Continue really goes and the screen follows
+ * every change of them.
+ */
 export function useContinueAction(): ContinueAction {
-  const steps = useAppStore((s) => s.steps);
-  const nextIndex = useAppStore((s) => s.path.nextIndex);
-  // The same inputs as the store's `continueAction()`, so the caption always names where Continue really goes.
-  return continueAction({ path: steps, state: { nextIndex }, dueReviewCount: 0 });
-}
-
-/** The section refresh that has to come before the next new step (ADR 0009 §3), with its number of items, or null. */
-export function useReviewFirst(): { kind: 'refresh'; count: number } | null {
   const steps = useAppStore((s) => s.steps);
   const path = useAppStore((s) => s.path);
   const cards = useAppStore((s) => s.cards);
   const lessonProgress = useAppStore((s) => s.lessonProgress);
-  const count = useMemo(
-    // The e2e harness plays the authored path only (see features/lesson/e2e.ts).
-    () => (e2ePlain ? 0 : sectionRefreshItems({ steps, path, cards, lessonProgress }, new Date()).length),
-    [steps, path, cards, lessonProgress],
+  const sectionRefreshes = useAppStore((s) => s.sectionRefreshes);
+  return useMemo(
+    () => continueAction({ path: steps, state: path, dueReviewCount: 0, sectionRefresh: sectionRefreshState({ steps, path, cards, lessonProgress, sectionRefreshes }, new Date()).gate }),
+    [steps, path, cards, lessonProgress, sectionRefreshes],
   );
-  return count > 0 ? { kind: 'refresh', count } : null;
+}
+
+/** The section refresh that has to come before the next new step (ADR 0009 §3), with its number of items, or null. */
+export function useReviewFirst(): { kind: 'refresh'; count: number } | null {
+  const action = useContinueAction();
+  return action.kind === 'refresh' ? { kind: 'refresh', count: action.count } : null;
 }
 
 /**
@@ -65,15 +66,13 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const action = useContinueAction();
   const unitId = unitIdOf(action);
   const lesson = action.kind === 'lesson' ? getLesson(action.lessonId) : undefined;
-  const first = useReviewFirst();
 
   // The path is finished and nothing is due: LearnScreen shows the "כל הכבוד" notice instead.
-  if (action.kind === 'finished' && !first) return null;
+  if (action.kind === 'finished') return null;
 
-  const step: HeroStep = first ? 'refresh' : action.kind;
-  const unitNumber = !first && unitId ? unitNumberOf(unitId, includeSection0) : undefined;
-  const title = heroTitle(action, { refresh: first !== null, lessonType: lesson?.type });
-  const subtitle = heroSubtitle(step, { unitNumber, refreshCount: first?.count });
+  const unitNumber = unitId ? unitNumberOf(unitId, includeSection0) : undefined;
+  const title = heroTitle(action, { lessonType: lesson?.type });
+  const subtitle = heroSubtitle(action.kind, { unitNumber, refreshCount: action.kind === 'refresh' ? action.count : undefined });
 
   return (
     <Card variant="raised" style={{ gap: theme.space.s4 }} testID="continue-block">
