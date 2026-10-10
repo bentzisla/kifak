@@ -98,6 +98,24 @@ describe('pickWarmup', () => {
     }
   });
 
+  it('ADR 0012 §4: an item never graded since its intro joins once 3 lessons were completed after it; a mastered one never', () => {
+    const [a, b] = generatable as [string, string];
+    const fresh = card(a, { ago: 1, overdue: -2, stability: 3 });
+    fresh.card.reps = 1;
+    const known = card(b, { ago: 5, overdue: -40, stability: 60 });
+    known.card.reps = 8;
+    const lessons = (n: number) => Array.from({ length: n }, (_, i) => new Date(now.getTime() - DAY + (i + 1) * 3_600_000).toISOString());
+    const pick = (n?: number) => pickWarmup(base([fresh, known], { lessons: [], lessonCompletedAt: n === undefined ? undefined : lessons(n) }));
+    expect(pick()).toEqual([]);
+    expect(pick(2)).toEqual([]);
+    const out = pick(3);
+    expect(out).toHaveLength(1);
+    expect(testedItems(out[0]!, lexicon)).toContain(a);
+    // The mastered item is picked again once it is due.
+    const due = { ...known, card: { ...known.card, due: now.toISOString() } };
+    expect(pickWarmup(base([due], { lessons: [] }))).toHaveLength(1);
+  });
+
   it('uses one generated exercise per item when no played lesson tests it', () => {
     const picks = generatable.slice(0, 3);
     const out = pickWarmup(base(picks.map((id) => card(id)), { lessons: [] }));

@@ -35,9 +35,9 @@ export type ChallengeSlice = {
    *  - `lexicon` and `lessonType`: what the challenge transforms read (`real_life` lessons are never transformed);
    *  - `medianLatencyMs`: the learner's median answer time per exercise kind, for the easy / slow FSRS grades;
    *  - a unit test (ADR 0008 §6) gets `{}`: no levels, no warm-up, no medians, the authored exercises as they are;
-   *  - `warmup`: up to 3 due review exercises to play before the lesson (ADR 0008 §3), `[]` for a checkpoint, a review,
-   *    a learner with no card yet (so never in the very first lesson) and when nothing is due. The lesson being started
-   *    is never a source of its own warm-up.
+   *  - `warmup`: up to 3 review exercises to play before the lesson (ADR 0008 §3; the most neglected due or never-graded
+   *    items, never a mastered one, ADR 0012 §4), `[]` for a checkpoint, a review, a learner with no card yet (so never
+   *    in the very first lesson) and when nothing is eligible. The lesson being started is never a source of its own warm-up.
    */
   sessionOptionsFor(lesson: Lesson, now?: Date): SessionOptions;
 };
@@ -64,6 +64,8 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
         lessonOrder: lessonOrder(course),
         seed: `${lesson.id}|${today(now)}`,
         enabledKinds: course.course.enabledExerciseKinds,
+        // ADR 0012 §4: an item never graded since its intro joins the warm-up three completed lessons later.
+        lessonCompletedAt: Object.values(lessonProgress).map((p) => p.completedAt),
       });
     }
 
