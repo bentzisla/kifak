@@ -6,7 +6,7 @@
   - "per-item transliteration fading" → allowed as in §4;
   - "placement test, section tests" → test-out as in §6.
 
-  Amends [ADR 0003](0003-typing-speech-guided-path.md) §3 (Continue priority, checkpoint gate) and docs/05 (`importance` field). Everything else in 0002/0003 still holds.
+  Amends [ADR 0003](0003-typing-speech-guided-path.md) §3 (Continue priority, checkpoint gate) and docs/05 (`importance` field). Everything else in 0002/0003 still holds. §2's extra practice and §3's warm-up picking are amended by [ADR 0012](0012-mastery-aware-repetition.md) (mastered items last / never before due; warm-ups rank by neglect with flattened tier weights).
 - Plan: [docs/plans/2026-10-next-level.md](../plans/2026-10-next-level.md) §4–§5.
 
 ## Context

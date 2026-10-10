@@ -63,7 +63,7 @@ session.submit(answer) → { verdict: correct | almost | wrong, feedback, correc
 session.finish() → { xp, accuracy, newItemsLearned, srsUpdates[], events[] }
 ```
 Guided path (ADR 0003): progress is a single index into the linear lesson order; `Continue` = due review if ≥ 10 items due, else next lesson, else unit checkpoint.
-Practice tab (optional): picks 10–15 due items by `importance weight × (1 − retrievability)` (ADR 0008) and reuses authored exercises from lessons the learner has played; items without one get a generated single-item exercise.
+Practice tab (optional): picks 10–15 due items by `importance weight × (1 − retrievability)` (ADR 0008) and reuses authored exercises from lessons the learner has played; items without one get a generated single-item exercise. Mastered items (ADR 0012, `isMastered`) are skipped by the section refresh, ranked last in extra practice and never warmed up before they are due; warm-ups and the refresh rank by neglect (`rankByNeglect`).
 
 ## 4. Data model
 
