@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { usePathname } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { Platform, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import { AppState, Platform, StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText, Icon, useTheme } from '@/ui';
@@ -30,7 +30,8 @@ const TOAST_MS = 4_000;
  * bubble up from whatever view was touched; they take no part in the responder negotiation (no `onStartShouldSetResponder`,
  * nothing is claimed, captured or cancelled), so a screen below receives every touch exactly as before and no touch is
  * delayed. A gesture handler would need a GestureHandlerRootView at the root (the app has none) and takes part in the
- * native gesture arbitration, which is more than "observe" needs.
+ * native gesture arbitration, which is more than "observe" needs. (On a screen that scrolls, Android's ScrollView takes the
+ * stream and React Native sends a touch cancel; four fingers down at that moment count as the pinch, see `pinch.ts`.)
  */
 export function ReportHost({ children }: { children: ReactNode }) {
   const available = useReportsAvailable();
@@ -59,6 +60,12 @@ export function ReportHost({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [available]);
 
+  const openReport = useCallback(() => {
+    if (useReportSheet.getState().target) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    openScreenReport();
+  }, []);
+
   const onTouch = useCallback(
     (e: GestureResponderEvent) => {
       const { touches, timestamp } = e.nativeEvent;
@@ -70,19 +77,30 @@ export function ReportHost({ children }: { children: ReactNode }) {
         at: typeof timestamp === 'number' && timestamp > 0 ? timestamp : Date.now(),
         points: touches.map((t) => ({ id: t.identifier, x: t.pageX, y: t.pageY })),
       });
-      if (fired && !useReportSheet.getState().target) {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-        openScreenReport();
-      }
+      if (fired) openReport();
     },
-    [detector],
+    [detector, openReport],
+  );
+  // The native side took the touch stream away (Android: a ScrollView under the fingers started to scroll). With four fingers
+  // down that is the pinch on a screen that scrolls. The cancel event's own `touches` is empty or stale: the detector's last
+  // frame decides. A cancel that comes from the app leaving the foreground is not a gesture.
+  const onTouchCancel = useCallback(
+    (e: GestureResponderEvent) => {
+      if (AppState.currentState !== 'active') {
+        detector.reset();
+        return;
+      }
+      const { timestamp } = e.nativeEvent;
+      if (detector.cancel(typeof timestamp === 'number' && timestamp > 0 ? timestamp : Date.now())) openReport();
+    },
+    [detector, openReport],
   );
   const touchProps = useMemo(
     () =>
       Platform.OS !== 'web' && available
-        ? { onTouchStart: onTouch, onTouchMove: onTouch, onTouchEnd: onTouch, onTouchCancel: onTouch }
+        ? { onTouchStart: onTouch, onTouchMove: onTouch, onTouchEnd: onTouch, onTouchCancel }
         : {},
-    [available, onTouch],
+    [available, onTouch, onTouchCancel],
   );
 
   const close = useCallback(() => useReportSheet.getState().close(), []);

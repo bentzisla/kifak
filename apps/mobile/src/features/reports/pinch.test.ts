@@ -122,4 +122,73 @@ describe('createPinchDetector', () => {
     for (let t = 200; t <= 5000; t += 200) d.update(four(t, 100)); // holding still
     expect(d.update(four(5400, 50))).toBe(true);
   });
+  describe('cancel (the native side took the touch stream while four fingers were down)', () => {
+    const three = (at: number, r: number): PinchFrame => ({ at, points: four(at, r).points.slice(0, 3) });
+    const five = (at: number, r: number): PinchFrame => ({ at, points: [...four(at, r).points, { id: 5, x: 200, y: 400 }] });
+
+    it('fires once when four fingers are down and the stream is cancelled within the window', () => {
+      const d = createPinchDetector();
+      d.update(four(0, 100));
+      d.update(four(100, 98));
+      expect(d.cancel(300)).toBe(true);
+      expect(d.cancel(310)).toBe(false);
+    });
+
+    it('fires for a cancel right after the fourth finger landed, with no move frame', () => {
+      const d = createPinchDetector();
+      d.update(four(5000, 100));
+      expect(d.cancel(5001)).toBe(true);
+    });
+
+    it('does not fire with three fingers, five fingers, or none', () => {
+      const a = createPinchDetector();
+      a.update(three(0, 100));
+      expect(a.cancel(200)).toBe(false);
+      const b = createPinchDetector();
+      b.update(five(0, 100));
+      expect(b.cancel(200)).toBe(false);
+      expect(createPinchDetector().cancel(200)).toBe(false);
+    });
+
+    it('does not fire when a finger lifted first (the last frame had three)', () => {
+      const d = createPinchDetector();
+      d.update(four(0, 100));
+      d.update(three(100, 100));
+      expect(d.cancel(200)).toBe(false);
+    });
+
+    it('does not fire when the four-finger phase is older than the window', () => {
+      const d = createPinchDetector();
+      d.update(four(0, 100));
+      d.update(four(1000, 100));
+      expect(d.cancel(1501)).toBe(false);
+      const e = createPinchDetector();
+      e.update(four(0, 100));
+      expect(e.cancel(1500)).toBe(true);
+    });
+
+    it('counts the window from when the fourth finger landed, not from the first finger', () => {
+      const d = createPinchDetector();
+      d.update(three(0, 100));
+      d.update(four(1400, 100));
+      expect(d.cancel(2500)).toBe(true);
+    });
+
+    it('does not fire again after the pinch already fired', () => {
+      const d = createPinchDetector();
+      d.update(four(0, 100));
+      expect(d.update(four(400, 50))).toBe(true);
+      expect(d.cancel(500)).toBe(false);
+    });
+
+    it('resets the detector: nothing carries over to the next gesture', () => {
+      const d = createPinchDetector();
+      d.update(four(0, 100));
+      expect(d.cancel(100)).toBe(true);
+      expect(d.cancel(150)).toBe(false);
+      expect(d.update(four(300, 55))).toBe(false); // a new start at 55, not a pinch from the old 100
+      expect(d.update(four(400, 100))).toBe(false);
+      expect(d.cancel(500)).toBe(true); // a new four-finger gesture can be cancelled into a pinch again
+    });
+  });
 });

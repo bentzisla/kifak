@@ -6,6 +6,10 @@
  * The rule: exactly four fingers down at the same time, and the mean distance of the fingers from their centroid falls to
  * 60% or less of its largest value within the last 1.5 s. Fewer or more fingers, or a different set of fingers, starts
  * over; a gesture fires once and is armed again only after the number of fingers has changed.
+ *
+ * On a screen that scrolls, Android's native ScrollView takes the touch stream away from JS after a few dp of movement and
+ * React Native sends a touch CANCEL, so the spread never gets to fall. `cancel()` covers that: four fingers that were down
+ * (and not yet counted as a pinch) when the stream was taken away are the pinch, because nobody scrolls with four fingers.
  */
 /** `id`: the touch identifier (a string on some platforms, a number on others). */
 export type PinchPoint = { id: number | string; x: number; y: number };
@@ -48,6 +52,8 @@ export function createPinchDetector(options: PinchOptions = {}) {
   let samples: { at: number; spread: number }[] = [];
   let ids = '';
   let fired = false;
+  /** When the current set of four fingers first appeared (the clock of the frames). */
+  let phaseStart = 0;
 
   function reset(): void {
     samples = [];
@@ -68,9 +74,13 @@ export function createPinchDetector(options: PinchOptions = {}) {
     if (key !== ids) {
       reset(); // the fourth finger just landed, or one was replaced: this frame is the start
       ids = key;
+      phaseStart = frame.at;
     }
     const last = samples[samples.length - 1];
-    if (last !== undefined && frame.at < last.at) samples = []; // the clock went backwards: do not trust older samples
+    if (last !== undefined && frame.at < last.at) {
+      samples = []; // the clock went backwards: do not trust older samples
+      phaseStart = frame.at;
+    }
     const spread = meanSpread(frame.points);
     samples.push({ at: frame.at, spread });
     const oldest = frame.at - windowMs;
@@ -85,5 +95,16 @@ export function createPinchDetector(options: PinchOptions = {}) {
     return false;
   }
 
-  return { update, reset };
+  /**
+   * The native side took the touch stream away (a touch CANCEL). True exactly when the last frame had the four fingers, the
+   * four-finger phase began at most `windowMs` ago and this gesture has not fired yet. Always leaves the detector reset.
+   * A finger lifting is not a cancel and goes through `update`/`reset`, so it never fires.
+   */
+  function cancel(at: number): boolean {
+    const completes = ids !== '' && !fired && at - phaseStart <= windowMs;
+    reset();
+    return completes;
+  }
+
+  return { update, reset, cancel };
 }
