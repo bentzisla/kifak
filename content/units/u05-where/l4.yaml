@@ -120,7 +120,7 @@ exercises:
   options:
   - 'לא רחוק'
   - 'רחוק'
-  - 'קרוב'
+  - 'כאן'
   - 'לא קרוב'
   answer: 0
 - kind: listen_select
