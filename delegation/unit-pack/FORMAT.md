@@ -41,6 +41,7 @@ One entry per NEW learnable item (≤ 7 per lesson, 20-35 per unit). Each entry:
   ar: قهوة              # colloquial Arabic, shadda always, no tanween
   heTranslit: אַהְוֶה    # Hebrew letters + partial niqqud (§7)
   he: [קפה]             # Hebrew meaning(s): REQUIRED, short, no explanations
+  heExamples: [..]      # only when ar lists examples joined by " · " (grammar patterns): one short Hebrew meaning per example, same order and count (validator: error on a different count or an empty entry, warning when missing)
   pos: noun             # optional: noun verb adj adv prep pron particle phrase
   byGender:             # only if the text addresses someone (you m / you f): both forms
     m: {ar: بدّك, heTranslit: בִּדַּכּ}
@@ -52,7 +53,7 @@ One entry per NEW learnable item (≤ 7 per lesson, 20-35 per unit). Each entry:
   note: free text for the reviewer                # optional, ignored by the importer
 ```
 - `id`: `kind prefix` + ASCII slug of the pronunciation (`w.kteer`). Unique across the whole course.
-- A `frame` has `___` in `ar` (`بدّي ___`). A `grammar` item is the pattern shown on its intro card (use a concrete example, e.g. `في شاي · عندي شاي` with he `יש תה (סתם קיים) · יש לי תה (אצלי)`, never an abstract formula).
+- A `frame` has `___` in `ar` (`بدّي ___`). A `grammar` item is the pattern shown on its intro card (use a concrete example, e.g. `في شاي · عندي شاي` with he `יש תה (סתם קיים) · יש לי תה (אצלי)`, never an abstract formula). Give every example its own Hebrew meaning: `heExamples: [יש תה, יש לי תה]`.
 - Words you need but are not sure how to say/translate: still write your best form and add it to `openQuestions`.
 
 ## 4. `lessons`

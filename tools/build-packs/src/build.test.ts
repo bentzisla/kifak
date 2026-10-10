@@ -18,4 +18,9 @@ describe("buildBundle (real content)", () => {
   it("every lesson has exercises", () => {
     for (const u of bundle.units) for (const l of u.lessonsData) expect(l.exercises.length).toBeGreaterThan(0);
   });
+
+  it("passes heExamples through (one Hebrew meaning per example)", () => {
+    const item = bundle.lexicon["g.feel_agree"]!;
+    expect(item.heExamples).toHaveLength(item.text.ar.split(" · ").length);
+  });
 });

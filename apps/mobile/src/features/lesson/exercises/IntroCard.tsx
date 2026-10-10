@@ -23,8 +23,9 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
   const spoken = resolveGender(item.text, gender).ar;
   const hasGender = !!item.text.byGender?.m && !!item.text.byGender?.f;
   const grammarHe = item.kind === 'grammar';
-  // A grammar item that lists several examples ("a · b · c"): the explanation first, then one row per example.
-  const examples = splitExamples(item.text, gender);
+  // A grammar item that lists several examples ("a · b · c"): the explanation first, then one row per example
+  // (Arabic, transliteration, and the Hebrew meaning of that example when the item has `heExamples`).
+  const examples = splitExamples(item.text, gender, item.heExamples);
 
   return (
     <View style={styles.wrap}>
@@ -47,6 +48,11 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
             {examples.examples.map((example, i) => (
               <View key={i} style={[styles.example, { borderTopColor: c.border }, i === 0 && styles.exampleFirst]}>
                 <ArabicBlock text={example} gender={gender} showTranslit={showTranslit && !examples.translitJoined} size="M" glossable />
+                {!!examples.he?.[i] && (
+                  <AppText variant="heBodyStrong" style={{ textAlign: 'center' }} testID="intro-example-he">
+                    {examples.he[i]}
+                  </AppText>
+                )}
               </View>
             ))}
             {showTranslit && examples.translitJoined ? (

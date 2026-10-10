@@ -9,15 +9,18 @@ export interface ExampleSplit {
   examples: ArText[];
   /** The whole transliteration line, only when it could not be matched to the examples one to one. */
   translitJoined?: string;
+  /** The Hebrew meaning of each example (`heExamples`), one per entry of `examples`; only when the counts match. */
+  he?: string[];
 }
 
 const parts = (s: string): string[] => s.split(EXAMPLE_SEPARATOR).map((p) => p.trim());
 
 /**
  * Splits an item whose Arabic is a list of examples into one text per example, or undefined when it is a single
- * phrase (no separator), so the caller renders it as before.
+ * phrase (no separator), so the caller renders it as before. `heExamples` is the item's Hebrew meaning per example:
+ * it is attached when it has exactly one entry per example and ignored otherwise.
  */
-export function splitExamples(text: ArText, gender: Gender): ExampleSplit | undefined {
+export function splitExamples(text: ArText, gender: Gender, heExamples?: readonly string[]): ExampleSplit | undefined {
   const resolved = resolveGender(text, gender);
   if (!resolved.ar.includes(EXAMPLE_SEPARATOR)) return undefined;
   const ar = parts(resolved.ar).filter(Boolean);
@@ -33,5 +36,8 @@ export function splitExamples(text: ArText, gender: Gender): ExampleSplit | unde
     if (hasVocal) example.arVocalized = vocal[i]!;
     return example;
   });
-  return matched ? { examples } : { examples, translitJoined: resolved.heTranslit };
+  const he = heExamples && heExamples.length === ar.length ? [...heExamples] : undefined;
+  const split: ExampleSplit = matched ? { examples } : { examples, translitJoined: resolved.heTranslit };
+  if (he) split.he = he;
+  return split;
 }

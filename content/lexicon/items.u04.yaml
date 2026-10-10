@@ -512,6 +512,9 @@ items:
     heTranslit: פִי שַאי · עִנְדִי שַאי
   he:
   - 'יש תה (סתם קיים) · יש לי תה (אצלי)'
+  heExamples:
+  - יש תה
+  - יש לי תה
   audio: []
   introducedIn: u04.l4
   tags:

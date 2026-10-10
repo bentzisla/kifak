@@ -206,7 +206,32 @@ function validateLexiconItem(item, file, idx, ctx) {
   } else if (!Number.isInteger(item.importance) || item.importance < 1 || item.importance > 5) {
     report.error(file, where, `importance must be an integer 1-5 (got ${JSON.stringify(item.importance)})`);
   }
+  checkHeExamples(item, where, file, report);
   checkArTexts(item, where, file, report);
+}
+
+/** An item whose Arabic lists several examples ("a · b · c") carries one Hebrew meaning per example in `heExamples`. */
+const EXAMPLE_SEPARATOR = ' · ';
+function checkHeExamples(item, where, file, report) {
+  if (!isObj(item.text)) return;
+  const variants = [['text.ar', item.text.ar]];
+  for (const g of ['m', 'f']) if (isObj(item.text.byGender) && isObj(item.text.byGender[g])) variants.push([`text.byGender.${g}.ar`, item.text.byGender[g].ar]);
+  const counts = variants.filter(([, ar]) => typeof ar === 'string').map(([label, ar]) => [label, ar.split(EXAMPLE_SEPARATOR).length]);
+  const isList = counts.some(([, n]) => n > 1);
+  const he = item.heExamples;
+  if (he === undefined) {
+    if (isList) report.warn(file, where, `heExamples missing: the Arabic lists ${counts[0]?.[1] ?? 'several'} examples (" · "); add one Hebrew meaning per example`);
+    return;
+  }
+  if (!Array.isArray(he)) return report.error(file, where, 'heExamples must be a list of strings');
+  he.forEach((entry, i) => {
+    if (typeof entry !== 'string') report.error(file, where, `heExamples[${i}] must be a string`);
+    else if (!entry.trim()) report.error(file, where, `heExamples[${i}] is empty`);
+  });
+  if (!isList) return report.error(file, where, 'heExamples is only for an item whose Arabic has no " · " list; remove it (or list the examples in text.ar)');
+  for (const [label, n] of counts) {
+    if (n !== he.length) report.error(file, where, `heExamples has ${he.length} ${he.length === 1 ? 'entry' : 'entries'} but ${label} has ${n} example${n === 1 ? '' : 's'} (" · "-separated)`);
+  }
 }
 
 function validateUnit(ctx, file, unit) {

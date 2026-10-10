@@ -317,5 +317,38 @@ const genderedVariants = mutated((edit) => edit(L1, (d) => {
 }));
 check('"A؟ / B؟" masculine/feminine variants count as one sentence (no warning)', fragWarn(genderedVariants).length === 0);
 
+console.log('heExamples: per-example Hebrew of a " · " list');
+const heItem = (extra = {}, text = { ar: 'أنا هون · أنا هناك', heTranslit: 'אַנַא הוֹן · אַנַא הֻנַאכּ' }) => ({
+  id: 'g.demo_list', kind: 'grammar', importance: 3, text, he: ['x'], reviewStatus: 'draft', introducedIn: 'u01.l1', audio: [], ...extra,
+});
+const withItem = (item) => mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items.push(item); }));
+const heErr = (r) => r.json.errors.filter((e) => /heExamples/.test(e.message));
+const heWarn = (r) => r.json.warnings.filter((w) => /heExamples/.test(w.message));
+check('valid fixture has no heExamples errors or warnings', v.code === 0 && heErr(v).length === 0 && heWarn(v).length === 0);
+const heOk = withItem(heItem({ heExamples: ['אני כאן', 'אני שם'] }));
+check('heExamples matching the example count passes without warning', heOk.code === 0 && heErr(heOk).length === 0 && heWarn(heOk).length === 0, JSON.stringify(heOk.json && heOk.json.errors.slice(0, 2)));
+const heNone = withItem(heItem());
+check('a " · " item without heExamples warns (exit stays 0)', heNone.code === 0 && heWarn(heNone).length === 1 && /\(g\.demo_list\)/.test(heWarn(heNone)[0].path), JSON.stringify(heWarn(heNone)));
+const heShort = withItem(heItem({ heExamples: ['אני כאן'] }));
+check('too few heExamples is an error', heShort.code === 1 && heErr(heShort).length === 1 && /1 entr.* 2 example/.test(heErr(heShort)[0].message), JSON.stringify(heErr(heShort)));
+const heLong = withItem(heItem({ heExamples: ['א', 'ב', 'ג'] }));
+check('too many heExamples is an error', heLong.code === 1 && heErr(heLong).length === 1);
+for (const [label, value] of [['empty', ''], ['blank', '   '], ['non-string', 5]]) {
+  const r = withItem(heItem({ heExamples: ['אני כאן', value] }));
+  check(`${label} heExamples entry is an error`, r.code === 1 && heErr(r).some((e) => /empty|string/.test(e.message)), JSON.stringify(heErr(r)));
+}
+const heNotList = withItem(heItem({ heExamples: 'אני כאן' }));
+check('heExamples that is not a list is an error', heNotList.code === 1 && heErr(heNotList).length === 1);
+const heSingle = withItem(heItem({ heExamples: ['אני כאן'] }, { ar: 'أنا هون', heTranslit: 'אַנַא הוֹן' }));
+check('heExamples on an item whose Arabic has no " · " is an error', heSingle.code === 1 && heErr(heSingle).some((e) => /no " · "/.test(e.message)), JSON.stringify(heErr(heSingle)));
+const heSingleNoWarn = withItem(heItem({}, { ar: 'أنا هون', heTranslit: 'אַנַא הוֹן' }));
+check('a single-phrase item needs no heExamples (no warning)', heWarn(heSingleNoWarn).length === 0);
+const genderM = { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב' };
+const genderF3 = { ar: 'أنا تعبانة · أنا مبسوطة · أنا زعلانة', heTranslit: 'א · ב · ג' };
+const heGender = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: genderF3 } }));
+check('every byGender variant must have the same example count as heExamples', heGender.code === 1 && heErr(heGender).some((e) => /byGender\.f/.test(e.message)), JSON.stringify(heErr(heGender)));
+const heGenderOk = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: { ar: 'أنا تعبانة · أنا مبسوطة', heTranslit: 'א · ב' } } }));
+check('one heExamples list serves both byGender variants of equal length', heGenderOk.code === 0 && heErr(heGenderOk).length === 0 && heWarn(heGenderOk).length === 0, JSON.stringify(heErr(heGenderOk)));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

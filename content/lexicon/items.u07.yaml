@@ -328,6 +328,11 @@ items:
       heTranslit: ـִי · ـַכּ / ـִכּ · ـוֹ · ـְהַא
     he:
       - "סיומות קניין: שלי, שלך, שלו, שלה"
+    heExamples:
+      - שלי
+      - שלך
+      - שלו
+      - שלה
     audio: []
     introducedIn: u07.l4
     tags:
