@@ -2,7 +2,7 @@ import { heG, resolveGender } from '@app/core';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { AppText, space, type, useTheme } from '@/ui';
+import { AppText, Card, space, type, useTheme } from '@/ui';
 
 import { ChoiceList } from '../components/ChoiceList';
 import { rowFromRight } from '../components/layout';
@@ -23,6 +23,14 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
   return (
     <View style={styles.wrap}>
       <Prompt>השלימו את המשפט</Prompt>
+      {/* Plain text, not glossable: a tap on a Hebrew word would open the Arabic and give the answer away. */}
+      {exercise.meaningHe ? (
+        <Card variant="soft" testID="fill-gap-meaning">
+          <AppText variant="heBody" style={{ textAlign: 'auto' }}>
+            {heG(exercise.meaningHe, gender)}
+          </AppText>
+        </Card>
+      ) : null}
       <View style={styles.sentence} accessibilityLabel={sentence.heTranslit}>
         {ws.map((w, i) =>
           i === exercise.gapIndex ? (

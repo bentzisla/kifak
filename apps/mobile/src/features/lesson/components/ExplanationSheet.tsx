@@ -1,7 +1,7 @@
 import type { Gender } from '@app/content-schema';
 import { useEffect, useMemo } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { SlideInDown } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, elevation, space, useTheme } from '@/ui';
 
@@ -22,10 +22,16 @@ const noop = () => {};
 /**
  * The last explanation card, re-rendered read-only in a bottom sheet over the running lesson. Opening and closing
  * it changes nothing in the session. Mount it only while it is open.
+ *
+ * Built like the sheets in `friends/parts` that work on Android: the Modal animates itself (no Reanimated `entering` on a
+ * view holding touchables: on Android it can leave the touch target at its pre-animation position), the scrim is an
+ * absolute sibling, and the confirm button is pinned below the scroll area and above the bottom inset. With edge-to-edge
+ * the Modal draws under the system navigation bar, which would swallow taps on a button that sits at the very bottom.
  */
 export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, onClose }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const insets = useSafeAreaInsets();
 
   // Android back closes the sheet, not the lesson. Registered after the player's own listener, so it runs first.
   useEffect(() => {
@@ -41,14 +47,13 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
   const noGloss = useMemo<GlossApi>(() => ({ lookup: () => undefined, activeToken: null, toggle: noop }), []);
 
   return (
-    <Modal visible transparent animationType="none" onRequestClose={onClose}>
+    <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>
       <View style={[styles.scrim, { backgroundColor: c.scrim }]}>
-        <Pressable style={styles.flex} accessibilityLabel="סגירה" onPress={onClose} />
-        <Animated.View
-          entering={SlideInDown.duration(240)}
+        <Pressable style={StyleSheet.absoluteFill} accessibilityLabel="סגירה" onPress={onClose} />
+        <View
           testID="explanation-sheet"
           accessibilityViewIsModal
-          style={[styles.sheet, { backgroundColor: c.surface }]}
+          style={[styles.sheet, { backgroundColor: c.surface, paddingBottom: space.s5 + insets.bottom }]}
         >
           <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} showsVerticalScrollIndicator={false}>
             <GlossProvider api={noGloss}>
@@ -64,20 +69,18 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
             </GlossProvider>
           </ScrollView>
           <Button title="הבנתי, ממשיכים" fullWidth testID="explanation-close" onPress={onClose} />
-        </Animated.View>
+        </View>
       </View>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
-  scrim: { flex: 1 },
+  scrim: { flex: 1, justifyContent: 'flex-end' },
   sheet: {
     maxHeight: '85%',
     paddingHorizontal: space.gutter,
     paddingTop: space.s5,
-    paddingBottom: space.s5,
     gap: space.s4,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
@@ -87,6 +90,7 @@ const styles = StyleSheet.create({
     shadowRadius: elevation.shadowLg.ios.shadowRadius,
     elevation: elevation.shadowLg.android,
   },
-  body: { flexGrow: 0 },
+  // Shrinks when the card is taller than the sheet; the button below stays in view.
+  body: { flexGrow: 0, flexShrink: 1 },
   bodyContent: { paddingBottom: space.s3 },
 });

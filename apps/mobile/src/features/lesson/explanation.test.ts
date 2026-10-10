@@ -27,9 +27,11 @@ describe('showBackChip', () => {
 });
 
 describe('backChipLabel', () => {
-  it('says card for intro cards and explanation otherwise', () => {
-    expect(backChipLabel('intro_card')).toBe('↩ חזרה לכרטיס');
-    expect(backChipLabel('tip_card')).toBe('↩ חזרה להסבר');
-    expect(backChipLabel('grammar_tip')).toBe('↩ חזרה להסבר');
+  it('says card for intro cards and explanation otherwise, with no back arrow', () => {
+    expect(backChipLabel('intro_card')).toBe('הכרטיס הקודם');
+    expect(backChipLabel('tip_card')).toBe('ההסבר הקודם');
+    expect(backChipLabel('grammar_tip')).toBe('ההסבר הקודם');
+    expect(backChipLabel('intro_card')).not.toContain('↩');
+    expect(backChipLabel('tip_card')).not.toContain('↩');
   });
 });
