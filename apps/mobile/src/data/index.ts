@@ -7,3 +7,6 @@ export * from './changelog';
 export { failureKindOfHttp, SyncTransportError } from './sync';
 export type { SyncTransport, SyncReport } from './sync';
 export { onNetworkBack } from './sync/networkBack';
+export { clearReports, enqueueReport, flushReports, setReportTransport } from './reports/runtime';
+export type { ReportTransport } from './reports/queue';
+export { ReportTransportError } from './reports/queue';

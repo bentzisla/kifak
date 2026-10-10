@@ -16,6 +16,7 @@ import { consumeAuthHandoff } from './handoff';
 import { kv } from './kv';
 import { createPendingInvite } from './pendingInvite';
 import { createAccount } from './store';
+import { createReportTransport } from './reportTransport';
 import { createSyncTransport } from './syncTransport';
 
 export const accountConfig = readAccountConfig(Constants.expoConfig?.extra, Platform.OS);
@@ -92,3 +93,6 @@ export const getAccessToken = (): Promise<string | null> => api.getAccessToken()
 
 /** The sync engine's transport: POST /v1/sync through the API client above. The root layout hands it to the data layer (`setSyncTransport`). */
 export const syncTransport = createSyncTransport(api);
+
+/** POST /v1/problem-reports (ADR 0011) through the same client. The root layout hands it to the data layer (`setReportTransport`). */
+export const reportTransport = createReportTransport(api);

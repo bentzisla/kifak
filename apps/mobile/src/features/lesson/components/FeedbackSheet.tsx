@@ -5,6 +5,7 @@ import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from 'react-nat
 import Animated, { SlideInDown } from 'react-native-reanimated';
 
 import { useArabicAudio } from '@/features/audio';
+import { ReportLink } from '@/features/reports/ReportLink';
 import { AppText, Button, Icon, elevation, space, type, useTheme, type IconName } from '@/ui';
 
 import { hasArabic, lexiconTranslit } from '../text';
@@ -29,10 +30,12 @@ interface Props {
   /** Consecutive correct answers including this one (`SessionState.correctRun`); a milestone swaps the title and adds the burst. */
   correctRun?: number;
   onContinue: () => void;
+  /** Opens the problem report sheet (ADR 0011 §2). Absent for a guest: no link is shown. */
+  onReport?: () => void;
 }
 
 /** Bottom sheet replacing the "בדיקה" button after submit (docs/03 §11.2.2). */
-export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue }: Props) {
+export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue, onReport }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   const isPairs = exercise.kind === 'match_pairs';
@@ -130,7 +133,10 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         )}
       </ScrollView>
 
-      <Button title="המשך" variant={palette.button} fullWidth testID="continue" onPress={onContinue} />
+      <View style={styles.actions}>
+        <Button title="המשך" variant={palette.button} fullWidth testID="continue" onPress={onContinue} />
+        {onReport ? <ReportLink onPress={onReport} color={palette.fg} /> : null}
+      </View>
     </Animated.View>
   );
 }
@@ -262,6 +268,7 @@ const styles = StyleSheet.create({
   iconCircle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   titleRow: { flexDirection: rowFromRight, alignItems: "center", gap: space.s3 },
   body: { maxHeight: 340 },
+  actions: { gap: space.s1 },
   labelCard: { borderWidth: 1, borderStartWidth: 5, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explain: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
