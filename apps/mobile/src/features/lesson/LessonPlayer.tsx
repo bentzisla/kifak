@@ -31,6 +31,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore, type SessionOutcome } from '@/data';
+import { exerciseFacts } from '@/features/reports/facts';
+import { registerLessonContext } from '@/features/reports/registry';
+import { routeTracker } from '@/features/reports/routes';
+import { openExerciseReport } from '@/features/reports/store';
+import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
 import { AppText, Button, Screen, space, useTheme } from '@/ui';
 
 import { ExerciseView } from './exercises';
@@ -96,6 +101,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   sessionRef.current = session;
   const [answer, setAnswer] = useState<Answer | undefined>();
   const answerRef = useRef<Answer | undefined>(undefined);
+  /** The answer that was graded (the draft above is cleared by "לא יודע" and by auto-submitting kinds); for a problem report. */
+  const submittedRef = useRef<Answer | undefined>(undefined);
+  const reportsOn = useReportsAvailable();
   /** Session-level "I can't speak now": speak exercises are answered `self ok` automatically for the rest of the lesson. */
   const [skipSpeaking, setSkipSpeaking] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
@@ -187,6 +195,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       if (!a || s.phase !== 'answering' || !current(s)) return undefined;
       const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() });
       sessionRef.current = state;
+      submittedRef.current = a;
       setSession(state);
       // A run milestone (same condition as the feedback sheet's celebration) fires its own pattern instead of the plain one.
       const kind = current(s)?.exercise.kind;
@@ -240,6 +249,34 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     setAnswer(undefined);
     setSession(next);
   }, []);
+
+  // ---- problem reports (ADR 0011) ---------------------------------------------------------------------
+  // What is on screen as a report would carry it. Read from refs, so the registered function always sees the latest state.
+  const lessonIdRef = useRef(lesson.id);
+  lessonIdRef.current = lesson.id;
+  const genderRef = useRef(gender);
+  genderRef.current = gender;
+  const reportFacts = useCallback(() => {
+    const s = sessionRef.current;
+    const c = current(s);
+    if (!c) return null;
+    const result = s.phase === 'feedback' ? s.lastResult : undefined;
+    return exerciseFacts({
+      lessonId: lessonIdRef.current,
+      authoredIndex: c.authoredIndex,
+      exercise: c.exercise,
+      gender: genderRef.current,
+      lexicon,
+      answer: result ? submittedRef.current : undefined,
+      result,
+    });
+  }, []);
+  // A screen report made inside the lesson (four-finger pinch, Alt+Shift+B) asks the player what exercise is on screen.
+  useEffect(() => registerLessonContext(reportFacts), [reportFacts]);
+  const openReport = useCallback(() => {
+    const facts = reportFacts();
+    if (facts) openExerciseReport({ source: 'exercise', facts, route: routeTracker.current() });
+  }, [reportFacts]);
 
   // ---- finish ---------------------------------------------------------------------------------------
   useEffect(() => {
@@ -357,6 +394,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             requeued={requeued}
             correctRun={session.correctRun}
             onContinue={goNext}
+            onReport={reportsOn && !feedback.skipped ? openReport : undefined}
           />
         ) : cur && !graded ? (
           <View style={styles.bar}>

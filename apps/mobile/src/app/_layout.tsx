@@ -4,14 +4,15 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
 
-import { deviceTimeZone, onNetworkBack, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
-import { accountAvailable, syncTransport, useAccountStore } from '@/features/account';
+import { deviceTimeZone, onNetworkBack, setReportTransport, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
+import { accountAvailable, reportTransport, syncTransport, useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
 import { useNudgeFetching } from '@/features/friends/useNudges';
 import { installErrorHandlers } from '@/features/errors/install';
 import { reportError } from '@/features/errors/report';
 import { e2ePlain } from '@/features/lesson/e2e';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
+import { ReportHost } from '@/features/reports/ReportHost';
 import { ThemeProvider, useAppFonts } from '@/ui';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -72,6 +73,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (!ready || !accountAvailable) return;
     setSyncTransport(syncTransport);
+    setReportTransport(reportTransport); // problem reports (ADR 0011) go through the same API client
     const appState = AppState.addEventListener('change', (state) => {
       if (state === 'active') void useAppStore.getState().syncNow('foreground');
     });
@@ -80,6 +82,7 @@ export default function RootLayout() {
       appState.remove();
       stopNetwork();
       setSyncTransport(null);
+      setReportTransport(null);
     };
   }, [ready]);
 
@@ -176,7 +179,9 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider scheme={themePref === 'system' ? undefined : themePref}>
-      <Stack screenOptions={{ headerShown: false }} />
+      <ReportHost>
+        <Stack screenOptions={{ headerShown: false }} />
+      </ReportHost>
     </ThemeProvider>
   );
 }

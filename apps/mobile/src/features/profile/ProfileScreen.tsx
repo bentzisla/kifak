@@ -17,6 +17,9 @@ import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus 
 
 import { lightHaptic } from '@/features/lesson/haptics';
 import { showToast, ToastHost } from '@/features/friends/toast';
+import { copy as reportCopy } from '@/features/reports/copy';
+import { openSettingsScreenReport } from '@/features/reports/store';
+import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
 
 import { EGG_HINT_COUNTS, initialTapState, nextProverbIndex, registerTap, type TapState } from './egg';
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
@@ -203,6 +206,7 @@ export function ProfileScreen() {
     setFirstFind(false);
   };
   const router = useRouter();
+  const reportsOn = useReportsAvailable();
 
   return (
     <View style={{ flex: 1 }}>
@@ -360,6 +364,26 @@ export function ProfileScreen() {
                   style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8 }}
                 >
                   <AppText variant="heBody">אחסון ואופליין</AppText>
+                  <Icon name="chevron" size={20} color="textSecondary" />
+                </Pressable>
+              </>
+            )}
+            {reportsOn && (
+              <>
+                <Divider />
+                <Pressable
+                  testID="settings-report-problem"
+                  onPress={openSettingsScreenReport}
+                  accessibilityRole="button"
+                  accessibilityHint={reportCopy.settingsNote}
+                  style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8 }}
+                >
+                  <View style={{ flex: 1 }}>
+                    <AppText variant="heBody">{reportCopy.settingsRow}</AppText>
+                    <AppText variant="heSmall" color="textSecondary">
+                      {reportCopy.settingsNote}
+                    </AppText>
+                  </View>
                   <Icon name="chevron" size={20} color="textSecondary" />
                 </Pressable>
               </>

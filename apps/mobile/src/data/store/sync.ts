@@ -3,6 +3,7 @@ import type { UserStats } from '@app/sync-protocol';
 import type { StateCreator } from 'zustand';
 
 import { claimStore, getAccountOwner, releaseStore } from '../accountOwner';
+import { clearReports } from '../reports/runtime';
 import { activateStore, activeStoreId, getRepo, PRIMARY_STORE, repoOfStore, storeIdOf, type StoreId } from '../stores';
 import { publishStatus, resetContentSync } from './contentSync';
 import { loadStoreState } from './load';
@@ -160,6 +161,7 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
     detachAccount: ({ removeLocal = false } = {}) =>
       serial(async () => {
         await stopSyncing();
+        await clearReports(); // unsent problem reports belong to the account that is gone (ADR 0011 §6)
         if (removeLocal) await resetActiveStore();
         else await get().refreshUnsynced();
       }),
@@ -167,6 +169,7 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
     accountDeleted: ({ removeLocal = false } = {}) =>
       serial(async () => {
         await stopSyncing();
+        await clearReports();
         if (removeLocal) {
           await resetActiveStore();
           return;

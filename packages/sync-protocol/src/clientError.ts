@@ -141,6 +141,30 @@ export function scrubText(text: string, max: number = Number.POSITIVE_INFINITY):
   return Number.isFinite(max) ? truncate(s, max) : s;
 }
 
+/** Characters that render as nothing or reorder the text around them: control, zero-width and bidi format characters (ZWNJ and ZWJ, U+200C and U+200D, stay: Persian and others spell with them). */
+const INVISIBLE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u00AD\u061C\u200B\u200E\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
+/** A run of 9 or more digits: a phone or ID number. Shorter runs are numbers a lesson can show (1000000). */
+const LONG_DIGIT_RUN = /[0-9٠-٩۰-۹]{9,}/g;
+
+/**
+ * Like `scrubText`, for text a learner wrote or a lesson showed (a problem report's note, prompt and answer): it keeps Hebrew
+ * and Arabic letters, which are the point of that text, and keeps short numbers and query-like punctuation. It still removes emails,
+ * `@handles` (to `@:handle`), invite codes in paths, JWT-like tokens, bearer strings, any run of 24 or more base64/hex
+ * characters (also UUIDs) and any run of 9 or more digits. Invisible control and format characters are dropped and
+ * whitespace collapses to single spaces. Idempotent; `max` truncates the result.
+ */
+export function scrubUserText(text: string, max: number = Number.POSITIVE_INFINITY): string {
+  let s = Number.isFinite(max) ? bound(text, max * 4) : text;
+  s = s.replace(INVISIBLE, "").replace(/\s+/g, " ").trim();
+  s = s.replace(INVITE_PATH, "$1:param");
+  s = scrubEmails(s);
+  s = scrubHandles(s);
+  s = s.replace(JWT, "[token]").replace(BEARER, "Bearer [token]");
+  s = s.replace(LONG_RUN, "[id]");
+  s = s.replace(LONG_DIGIT_RUN, "[num]");
+  return Number.isFinite(max) ? truncate(s, max) : s;
+}
+
 /** The `:line:column` tail of a stack frame: code positions, not personal data, and what makes a stack readable. */
 const FRAME_LOCATION = /((?::\d{1,9}){2}\)?)$/;
 const V8_FRAME = /^\s*at\s/;

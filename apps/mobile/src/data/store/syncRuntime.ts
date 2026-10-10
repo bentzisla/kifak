@@ -1,5 +1,6 @@
 import { lexicon } from '../content';
 import { loadClientStats, syncNow as runSync, SyncTransportError, type SyncReport, type SyncTransport } from '../sync';
+import { flushReports, setReportUser } from '../reports/runtime';
 import { getRepo } from '../stores';
 import { today } from './helpers';
 import { reloadAfterSync } from './load';
@@ -81,6 +82,7 @@ const runtime = {
 
 /** Test seam: forgets every module-level fact (the app never calls it). */
 export function resetSyncRuntime(): void {
+  setReportUser(null);
   if (runtime.debounce !== undefined) clearTimeout(runtime.debounce);
   if (runtime.retryTimer !== undefined) clearTimeout(runtime.retryTimer);
   Object.assign(runtime, {
@@ -157,6 +159,7 @@ async function cancelAndSettle(): Promise<void> {
 /** From now on this device syncs as `userId` (the store of that account is active and owned by it). */
 export function startSyncing(userId: string): void {
   runtime.user = userId;
+  setReportUser(userId);
   runtime.generation += 1;
   clearRateLimit(); // the other account's pause is not this one's
   if (store().get().syncStatus === 'off') store().set({ syncStatus: 'idle' });
@@ -165,6 +168,7 @@ export function startSyncing(userId: string): void {
 /** The device stops syncing (sign-out, expired session, deleted account). Waits until nothing of the old account is running. */
 export async function stopSyncing(): Promise<void> {
   runtime.user = null;
+  setReportUser(null);
   await cancelAndSettle();
   store().set({ syncStatus: 'off' });
 }
@@ -266,6 +270,7 @@ export function syncNow(reason: SyncReason): Running {
   if (runtime.running === null) {
     const run: Running = syncOnce().finally(() => {
       if (runtime.running === run) runtime.running = null;
+      void flushReports(); // problem reports waiting for a connection go out after every sync run (ADR 0011 §6)
     });
     runtime.running = run;
     return run;

@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
-/** Mirrors migrations/0001_init.sql to 0007_recent_days_and_nudges.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
+/** Mirrors migrations/0001_init.sql to 0008_problem_reports.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
 
 export const users = sqliteTable(
   "users",
@@ -188,4 +188,40 @@ export const nudges = sqliteTable(
     seenAt: text("seen_at"),
   },
   (t) => [index("idx_nudges_to").on(t.toId, t.seenAt, t.createdAt), index("idx_nudges_from_day").on(t.fromId, t.senderDay)],
+);
+
+/**
+ * A problem report (ADR 0011) a signed-in learner sent about an exercise or a screen. The key is (userId, id): `id` is made by
+ * the app, so a retry is stored once and ids of different users cannot collide. `reportedAt` is the device's time, `createdAt`
+ * the server's. `handledAt` is set by scripts/reports.mjs. Deleted with the account.
+ */
+export const problemReports = sqliteTable(
+  "problem_reports",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    id: text("id").notNull(),
+    source: text("source", { enum: ["exercise", "screen"] }).notNull(),
+    reason: text("reason").notNull(),
+    note: text("note"),
+    reportedAt: text("reported_at").notNull(),
+    appVersion: text("app_version").notNull(),
+    platform: text("platform", { enum: ["android", "ios", "web"] }).notNull(),
+    contentVersion: text("content_version"),
+    route: text("route"),
+    lessonId: text("lesson_id"),
+    exerciseId: text("exercise_id"),
+    exerciseKind: text("exercise_kind"),
+    prompt: text("prompt"),
+    answer: text("answer"),
+    verdict: text("verdict", { enum: ["correct", "almost", "wrong"] }),
+    createdAt: text("created_at").notNull(),
+    handledAt: text("handled_at"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.id] }),
+    index("idx_problem_reports_handled").on(t.handledAt, t.createdAt),
+    index("idx_problem_reports_user_day").on(t.userId, t.createdAt),
+  ],
 );
