@@ -74,9 +74,20 @@ function courseOrder(course: CourseBundle['course']): string[] {
 }
 
 /**
+ * The downloaded lexicon, plus every bundled item it does not have. A downloaded lexicon can be OLDER than the
+ * bundle (the app was updated before the server was, or the device has been offline since): lessons that came with
+ * the app would then point at items the downloaded lexicon never had, and the player would show "missing item".
+ * Where both have an item the downloaded one wins, as before.
+ */
+function withBundledItems(downloaded: CourseBundle['lexicon'], bundled: CourseBundle['lexicon']): CourseBundle['lexicon'] {
+  for (const id in bundled) if (!(id in downloaded)) return { ...bundled, ...downloaded };
+  return downloaded;
+}
+
+/**
  * The bundled course with the downloaded packs on top:
  *  - a valid core replaces `course`, `characters` and `version`;
- *  - a valid lexicon replaces the lexicon;
+ *  - a valid lexicon replaces the lexicon, except that bundled items it lacks are kept (`withBundledItems`);
  *  - each valid unit pack replaces the unit with that id or adds it;
  *  - units come out in course order (`course.sections` of the resulting course); units the course does not list
  *    follow in the order they were found.
@@ -146,7 +157,7 @@ export function assembleCourseWithReport(bundled: CourseBundle, packs: LoadedPac
       version: core ? core.version : bundled.version,
       course,
       characters: core ? core.characters : bundled.characters,
-      lexicon: lexicon ? lexicon.lexicon : bundled.lexicon,
+      lexicon: lexicon ? withBundledItems(lexicon.lexicon, bundled.lexicon) : bundled.lexicon,
       units,
     },
     ignored,
