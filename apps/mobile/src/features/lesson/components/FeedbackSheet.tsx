@@ -5,7 +5,7 @@ import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from 'react-nat
 import Animated, { SlideInDown } from 'react-native-reanimated';
 
 import { useArabicAudio } from '@/features/audio';
-import { ReportLink } from '@/features/reports/ReportLink';
+import { ReportButton } from '@/features/reports/ReportButton';
 import { AppText, Button, Icon, elevation, space, type, useTheme, type IconName } from '@/ui';
 
 import { hasArabic, lexiconTranslit } from '../text';
@@ -30,7 +30,7 @@ interface Props {
   /** Consecutive correct answers including this one (`SessionState.correctRun`); a milestone swaps the title and adds the burst. */
   correctRun?: number;
   onContinue: () => void;
-  /** Opens the problem report sheet (ADR 0011 §2). Absent for a guest: no link is shown. */
+  /** Opens the problem report sheet (ADR 0011 §2). Absent for a guest: no report icon is shown. */
   onReport?: () => void;
 }
 
@@ -85,13 +85,16 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     >
       <View testID={runMilestone ? `correct-run-${correctRun}` : undefined}>
         <View testID={`verdict-${v}`} style={styles.titleRow}>
-          <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
-            <Icon name={palette.icon} size={20} color={palette.onAccent} strokeWidth={3} />
+          <View style={styles.verdict}>
+            <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
+              <Icon name={palette.icon} size={20} color={palette.onAccent} strokeWidth={3} />
+            </View>
+            <AppText variant="heH2" testID="feedback-title" style={{ color: palette.fg, flexShrink: 1 }}>
+              {title}
+            </AppText>
+            {runMilestone && <StreakBurst n={correctRun} />}
           </View>
-          <AppText variant="heH2" testID="feedback-title" style={{ color: palette.fg }}>
-            {title}
-          </AppText>
-          {runMilestone && <StreakBurst n={correctRun} />}
+          {onReport ? <ReportButton onPress={onReport} color={palette.fg} /> : null}
         </View>
       </View>
 
@@ -133,10 +136,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         )}
       </ScrollView>
 
-      <View style={styles.actions}>
-        <Button title="המשך" variant={palette.button} fullWidth testID="continue" onPress={onContinue} />
-        {onReport ? <ReportLink onPress={onReport} color={palette.fg} /> : null}
-      </View>
+      <Button title="המשך" variant={palette.button} fullWidth testID="continue" onPress={onContinue} />
     </Animated.View>
   );
 }
@@ -266,9 +266,10 @@ const styles = StyleSheet.create({
     elevation: elevation.shadowLg.android,
   },
   iconCircle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  titleRow: { flexDirection: rowFromRight, alignItems: "center", gap: space.s3 },
+  // Verdict (check + title) at the start edge, the report icon at the opposite corner.
+  titleRow: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
+  verdict: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexShrink: 1 },
   body: { maxHeight: 340 },
-  actions: { gap: space.s1 },
   labelCard: { borderWidth: 1, borderStartWidth: 5, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explain: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },

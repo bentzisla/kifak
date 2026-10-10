@@ -1,5 +1,6 @@
 import { applyPacks } from '../content';
 import type { AssembleReport } from './assemble';
+import { setAppliedContentVersion } from './contentVersion';
 import { loadLocalPacks, removeUnit, updatePacks } from './store';
 import type { UpdateOptions, UpdateSummary } from './types';
 
@@ -29,6 +30,7 @@ export async function bootContent(): Promise<BootResult> {
     // Also with nothing downloaded: after a rollback to the bundled content this puts the bundle back.
     const report = applyPacks(local);
     const applied = report.used.core || report.used.lexicon || report.used.units.length > 0;
+    setAppliedContentVersion(applied ? local.applied?.contentVersion : undefined);
     for (const { pack, reason } of report.ignored) console.warn(`[content] ignoring downloaded ${pack}: ${reason}`);
     return { applied, ignored: report.ignored, problems: local.problems };
   } catch (e) {

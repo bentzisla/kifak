@@ -4,7 +4,7 @@
  */
 import { Platform } from 'react-native';
 
-import { appVersion, course, enqueueReport } from '@/data';
+import { appVersion, currentContentVersion, enqueueReport } from '@/data';
 import { newId } from '@/data/ids';
 
 import { useAccountStore } from '../account';
@@ -19,7 +19,8 @@ function environment(): ReportEnv {
   return {
     appVersion,
     platform: Platform.OS === 'ios' || Platform.OS === 'android' ? Platform.OS : 'web',
-    contentVersion: course.version,
+    // The content hash of the packs the learner has (downloaded or bundled), not the course format version.
+    contentVersion: currentContentVersion(),
   };
 }
 

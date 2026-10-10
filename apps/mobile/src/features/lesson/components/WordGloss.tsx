@@ -6,6 +6,7 @@ import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextS
 import { useAppStore } from '@/data';
 import { AppText, Icon, radius, space, type, useTheme } from '@/ui';
 
+import { hebrewGlossParts } from '../glossParts';
 import { rowFromRight } from './layout';
 
 export interface GlossApi {
@@ -116,21 +117,6 @@ export function GlossWord({
   );
 }
 
-/** Hebrew sentence split into tappable words, keeping the spaces between them. */
-export function hebrewGlossParts(text: string): { token: string; display: string }[] {
-  const out: { token: string; display: string }[] = [];
-  for (const bit of text.split(/(\s+)/)) {
-    if (!bit) continue;
-    if (/^\s+$/.test(bit)) {
-      out.push({ token: '', display: bit });
-      continue;
-    }
-    const token = bit.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
-    out.push({ token, display: bit });
-  }
-  return out;
-}
-
 /** A Hebrew sentence. Known words open the Arabic; anything unresolved stays plain text. Rich `{ar:}` / `{b:}` copy stays as-is. */
 export function GlossableHebrew({
   text,
@@ -138,6 +124,7 @@ export function GlossableHebrew({
   style,
   accessibilityRole,
   asPhrase = false,
+  glossable = true,
 }: {
   text: string;
   variant?: keyof typeof type;
@@ -145,9 +132,11 @@ export function GlossableHebrew({
   accessibilityRole?: 'header';
   /** Look the whole string up as one gloss, so a choice is tappable even when it is several words. */
   asPhrase?: boolean;
+  /** False for system copy (an exercise's fixed instruction line): plain text, no word is tappable. */
+  glossable?: boolean;
 }) {
   const { theme } = useTheme();
-  if (text.includes('{')) {
+  if (!glossable || text.includes('{')) {
     return (
       <AppText variant={variant} style={style} accessibilityRole={accessibilityRole}>
         {text}

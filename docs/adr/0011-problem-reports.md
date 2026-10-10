@@ -10,7 +10,7 @@ Content mistakes (an answer marked wrong that was right, two options that both f
 ## Decision
 
 1. **Who.** Only a **signed-in** learner can report (Ben, 2026-10-10). A guest sees no report entry point anywhere and never sends anything (ADR 0007: guests never touch the network).
-2. **Exercise report.** After every graded answer, the feedback sheet shows a quiet text link "דיווח על בעיה" beside the Continue button. It opens a sheet with one reason to pick and an optional note:
+2. **Exercise report.** After every graded answer, the feedback sheet shows a quiet "דיווח על בעיה" entry point. (2026-10-10: the text link under the Continue button became a small flag icon in the top corner of the sheet, opposite the verdict title, after the owner's report of accidental taps.) It opens a sheet with one reason to pick and an optional note:
    - `marked_wrong` "התשובה שלי נכונה אבל סומנה כשגויה" (offered only after a wrong or "almost" verdict);
    - `several_correct` "יש כמה תשובות נכונות";
    - `none_correct` "אין אף תשובה נכונה";
@@ -28,5 +28,5 @@ Content mistakes (an answer marked wrong that was right, two options that both f
 
 - One migration and one route in the Worker; a deploy is needed before the app can send. An app talking to a Worker without the route gets 404 and keeps the report queued.
 - This is the first learner-written free text, besides the unlocked nudge text, that the Worker stores. It is tied to the account on purpose, so a report can be traced to what that learner saw, and so limits hold per person.
-- The exercise link adds one element to the feedback sheet; it is styled below the Continue button's weight so it does not compete with it.
+- The exercise report adds one element to the feedback sheet: a small muted corner icon, away from the Continue button so it does not compete with it or catch its taps.
 - Reports are not analytics: nothing is sent unless the learner presses send, and nothing is counted or charted.
