@@ -44,7 +44,7 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
   }, [onClose]);
 
   // The card is read-only here: no word glosses (the player's gloss belongs to the exercise underneath).
-  const noGloss = useMemo<GlossApi>(() => ({ lookup: () => undefined, activeToken: null, toggle: noop }), []);
+  const noGloss = useMemo<GlossApi>(() => ({ lookup: () => [], activeId: null, toggle: noop, readOnly: true }), []);
 
   return (
     <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>

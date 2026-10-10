@@ -1,19 +1,24 @@
 import type { ArText } from '@app/content-schema';
 import type { WordGloss } from '@app/core';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useId, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
 import { AppText, Icon, radius, space, type, useTheme } from '@/ui';
 
+import { isGlossActive } from '../glossHint';
 import { hebrewGlossParts } from '../glossParts';
 import { rowFromRight } from './layout';
 
 export interface GlossApi {
-  lookup: (token: string) => WordGloss | undefined;
-  /** Raw token of the gloss currently open, if any. */
-  activeToken: string | null;
-  toggle: (token: string) => void;
+  /** Every meaning licensed for a word: none (plain text), one, or several for a homograph. */
+  lookup: (token: string) => WordGloss[];
+  /** Id of the tapped word whose gloss is open, if any. A word's id is its own, not its text: identical words are distinct. */
+  activeId: string | null;
+  /** `fixed` is a meaning the word carries itself (an intro-card example row); the lexicon is not consulted for it. */
+  toggle: (id: string, token: string, fixed?: WordGloss) => void;
+  /** No word opens a gloss, not even one that carries its own meaning (the read-only card in the explanation sheet). */
+  readOnly?: boolean;
 }
 
 const GlossContext = createContext<GlossApi | null>(null);
@@ -64,20 +69,25 @@ export function GlossWord({
   display,
   style,
   always = false,
+  fixed,
 }: {
   token: string;
   display?: string;
   style: StyleProp<TextStyle>;
+  /** The meaning of this very word (an intro-card example row), taken from the card rather than looked up by spelling. */
+  fixed?: WordGloss;
   /** Draw the gloss affordance even when this token has no meaning, so a choice list cannot mark the answer by leaving it plain. */
   always?: boolean;
 }) {
   const api = useGloss();
+  // One id per rendered word: the open gloss belongs to this word, not to every word spelled the same.
+  const id = useId();
   const longPress = useContext(LongPressGlossContext);
   const { theme } = useTheme();
   const shown = display ?? token;
-  const gloss = api?.lookup(token);
-  if (!api || (!gloss && !always)) return <Text style={style}>{shown}</Text>;
-  const on = !!gloss && api.activeToken === token;
+  const hasGloss = !api?.readOnly && (!!fixed || (api?.lookup(token).length ?? 0) > 0);
+  if (!api || (!hasGloss && !always)) return <Text style={style}>{shown}</Text>;
+  const on = hasGloss && isGlossActive(api.activeId, id);
   // React Native Web has no Text long-press; a right-click / touch-hold (contextmenu) stands in for it there.
   const webLongPress =
     Platform.OS === 'web' && longPress
@@ -85,7 +95,7 @@ export function GlossWord({
           onContextMenu: (e: { preventDefault?: () => void; stopPropagation?: () => void }) => {
             e.preventDefault?.();
             e.stopPropagation?.();
-            api.toggle(token);
+            api.toggle(id, token, fixed);
           },
         }
       : null;
@@ -95,9 +105,9 @@ export function GlossWord({
       onPress={(e) => {
         (e as { stopPropagation?: () => void }).stopPropagation?.();
         if (longPress) longPress.onTap?.();
-        else api.toggle(token);
+        else api.toggle(id, token, fixed);
       }}
-      onLongPress={longPress ? () => api.toggle(token) : undefined}
+      onLongPress={longPress ? () => api.toggle(id, token, fixed) : undefined}
       selectable={false}
       accessibilityRole={longPress ? undefined : 'button'}
       accessibilityLabel={longPress ? undefined : `פירוש למילה ${shown}`}
@@ -179,6 +189,7 @@ export function GlossableArabic({
   color,
   align,
   asPhrase = false,
+  rowGloss,
 }: {
   text: ArText;
   showTranslit: boolean;
@@ -187,6 +198,8 @@ export function GlossableArabic({
   align: 'center' | 'start';
   /** Look the whole phrase up as one gloss, so every choice is tappable the same way. */
   asPhrase?: boolean;
+  /** The meaning of this text as a whole (a one-word intro-card example row); its only word shows it instead of a lexicon lookup. */
+  rowGloss?: WordGloss;
 }) {
   const { theme } = useTheme();
   const scale = useAppStore((s) => s.prefs.arabicScale);
@@ -211,7 +224,13 @@ export function GlossableArabic({
         {tokens.map((p, i) => (
           <Text key={`${p.token}-${i}`}>
             {i > 0 ? ' ' : ''}
-            <GlossWord token={p.token} display={p.display} style={arStyle} always={asPhrase} />
+            <GlossWord
+              token={p.token}
+              display={p.display}
+              style={arStyle}
+              always={asPhrase}
+              fixed={tokens.length === 1 ? rowGloss : undefined}
+            />
           </Text>
         ))}
       </Text>
@@ -228,15 +247,18 @@ export function GlossableArabic({
   );
 }
 
-/** Small bottom hint: one known word and its Hebrew meaning. Tap the word again or the close control to dismiss. */
-export function WordGlossHint({ gloss, onDismiss }: { gloss: WordGloss; onDismiss: () => void }) {
+/**
+ * Small bottom hint: one known word and its Hebrew meaning, or every meaning of a homograph (one block each, in the
+ * order the lessons introduced them). Tap the word again or the close control to dismiss.
+ */
+export function WordGlossHint({ glosses, onDismiss }: { glosses: WordGloss[]; onDismiss: () => void }) {
   const { theme } = useTheme();
   const c = theme.colors;
   return (
     <View
       testID="word-gloss"
       accessibilityLiveRegion="polite"
-      accessibilityLabel={`${gloss.ar}, ${gloss.he}`}
+      accessibilityLabel={glosses.map((g) => `${g.ar}, ${g.he}`).join('. ')}
       style={[styles.hint, { backgroundColor: c.surface, borderColor: c.border }]}
     >
       <View style={styles.head}>
@@ -254,17 +276,21 @@ export function WordGlossHint({ gloss, onDismiss }: { gloss: WordGloss; onDismis
           <Icon name="close" size={22} color="textSecondary" />
         </Pressable>
       </View>
-      <Text style={[styles.ar, { color: c.text }]} accessibilityLanguage="ar">
-        {gloss.ar}
-      </Text>
-      <AppText variant="heBodyStrong" testID="word-gloss-he" style={{ textAlign: 'right' }}>
-        {gloss.he}
-      </AppText>
-      {gloss.heTranslit ? (
-        <AppText variant="trS" color="textTertiary" style={{ textAlign: 'right' }}>
-          {gloss.heTranslit}
-        </AppText>
-      ) : null}
+      {glosses.map((gloss, i) => (
+        <View key={`${gloss.itemId}-${i}`} style={i > 0 ? [styles.more, { borderTopColor: c.border }] : undefined}>
+          <Text style={[styles.ar, { color: c.text }]} accessibilityLanguage="ar">
+            {gloss.ar}
+          </Text>
+          <AppText variant="heBodyStrong" testID="word-gloss-he" style={{ textAlign: 'right' }}>
+            {gloss.he}
+          </AppText>
+          {gloss.heTranslit ? (
+            <AppText variant="trS" color="textTertiary" style={{ textAlign: 'right' }}>
+              {gloss.heTranslit}
+            </AppText>
+          ) : null}
+        </View>
+      ))}
     </View>
   );
 }
@@ -279,6 +305,7 @@ const styles = StyleSheet.create({
     gap: 0,
   },
   head: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', minHeight: 36 },
+  more: { borderTopWidth: 1, marginTop: space.s2, paddingTop: space.s2 },
   close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   ar: {
     fontFamily: type.arS.fontFamily,

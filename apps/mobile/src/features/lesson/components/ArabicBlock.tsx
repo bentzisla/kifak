@@ -1,5 +1,5 @@
 import type { ArText, Gender } from '@app/content-schema';
-import { resolveGender } from '@app/core';
+import { resolveGender, type WordGloss } from '@app/core';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, ArabicText, space } from '@/ui';
@@ -22,6 +22,8 @@ interface Props {
   glossable?: boolean;
   /** Gloss the whole phrase as one tap. Used on choice options so a multi-word answer is tappable too. */
   asPhrase?: boolean;
+  /** The meaning of this text as a whole, when it is one word that carries its own (an intro-card example row). */
+  rowGloss?: WordGloss;
 }
 
 /**
@@ -29,7 +31,7 @@ interface Props {
  * switch is on (T3), clean Arabic otherwise (T0). With the switch on "auto", the transliteration of a well-known word
  * (FSRS stability >= 21 days) is hidden behind a small "הצג תעתיק" tap (ADR 0008 §4, see `useTranslitFade`).
  */
-export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, align = 'center', glossable = false, asPhrase = false }: Props) {
+export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, align = 'center', glossable = false, asPhrase = false, rowGloss }: Props) {
   const resolved = resolveGender(text, gender);
   const fade = useTranslitFade(text, gender, showTranslit);
   const translit = showTranslit && !fade.hidden;
@@ -39,7 +41,7 @@ export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, ali
   return (
     <View style={frame}>
       {glossable ? (
-        <GlossableArabic text={resolved} showTranslit={translit} size={size} color={color} align={align} asPhrase={asPhrase} />
+        <GlossableArabic text={resolved} showTranslit={translit} size={size} color={color} align={align} asPhrase={asPhrase} rowGloss={rowGloss} />
       ) : (
         <ArabicText text={resolved} size={size} tier={translit ? 'T3' : 'T0'} color={color} style={{ textAlign }} />
       )}

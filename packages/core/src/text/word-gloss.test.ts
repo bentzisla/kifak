@@ -1,7 +1,7 @@
 import type { Exercise, LexiconItem } from '@app/content-schema';
 import { describe, expect, it } from 'vitest';
 
-import { choiceAnswerGloss, glossConcealFor, introducedIdsAt, learnedVocabulary, lookupHebrewGloss, lookupWordGloss } from './word-gloss';
+import { choiceAnswerGloss, glossConcealFor, introducedIdsAt, learnedVocabulary, lookupHebrewGloss, lookupHomographGlosses, lookupWordGloss } from './word-gloss';
 
 function item(over: Partial<LexiconItem> & Pick<LexiconItem, 'id' | 'text' | 'he'>): LexiconItem {
   return {
@@ -157,6 +157,67 @@ describe('lookupWordGloss', () => {
       conceal: { meanings: ['אני רוצה קפה'], translits: [] },
     });
     expect(g?.he).toBe('קפה');
+  });
+});
+
+describe('lookupHomographGlosses', () => {
+  const iwrote = item({ id: 'c.katabt', kind: 'chunk', text: { ar: 'كتبت', heTranslit: 'כַּתַבְּת' }, he: ['כתבתי', 'כתבת (לגבר)'], introducedIn: 'u17.l3' });
+  const shewrote = item({ id: 'c.katbat', kind: 'chunk', text: { ar: 'كتبت', heTranslit: 'כַּתְבַה' }, he: ['היא כתבה'], introducedIn: 'u17.l3' });
+  const earlier = item({ id: 'w.katabt2', text: { ar: 'كتبت', heTranslit: 'כֻּתִבְּת' }, he: ['נכתבה'], introducedIn: 'u02.l1' });
+  const fourth = item({ id: 'w.katabt3', text: { ar: 'كَتَبْت', heTranslit: 'קַתַבְּת' }, he: ['רשמתי'], introducedIn: 'u30.l1' });
+  const lex: Record<string, LexiconItem> = { [iwrote.id]: iwrote, [shewrote.id]: shewrote, [earlier.id]: earlier, [fourth.id]: fourth };
+  const order = ['u02.l1', 'u17.l3', 'u30.l1'];
+  const ids = (...x: string[]) => new Set(x);
+
+  it('lists every introduced item with a different meaning, each with its own transliteration', () => {
+    const g = lookupHomographGlosses({ token: 'كتبت', lexicon: lex, introducedIds: ids('c.katabt', 'c.katbat') });
+    expect(g.map((x) => [x.he, x.heTranslit])).toEqual([
+      ['כתבתי', 'כַּתַבְּת'],
+      ['היא כתבה', 'כַּתְבַה'],
+    ]);
+    expect(g.map((x) => x.itemId)).toEqual(['c.katabt', 'c.katbat']);
+  });
+
+  it('is empty when only one meaning is introduced, so the plain lookup answers', () => {
+    expect(lookupHomographGlosses({ token: 'كتبت', lexicon: lex, introducedIds: ids('c.katabt') })).toEqual([]);
+    expect(lookupHomographGlosses({ token: 'سميرة', lexicon: lex, introducedIds: ids('c.katabt', 'c.katbat') })).toEqual([]);
+  });
+
+  it('is empty when the items agree on one meaning', () => {
+    const same = item({ id: 'w.same', text: { ar: 'كتبت', heTranslit: 'כתבת' }, he: ['כתבתי'], introducedIn: 'u17.l3' });
+    expect(lookupHomographGlosses({ token: 'كتبت', lexicon: { ...lex, [same.id]: same }, introducedIds: ids('c.katabt', 'w.same') })).toEqual([]);
+  });
+
+  it('orders by the lesson that introduced them, then by lexicon order, and shows at most three', () => {
+    const all = ids('c.katabt', 'c.katbat', 'w.katabt2', 'w.katabt3');
+    const g = lookupHomographGlosses({ token: 'كتبت', lexicon: lex, introducedIds: all, lessonOrder: order });
+    expect(g.map((x) => x.itemId)).toEqual(['w.katabt2', 'c.katabt', 'c.katbat']);
+  });
+
+  it('leaves the lexicon order when no lesson order is given', () => {
+    const g = lookupHomographGlosses({ token: 'كتبت', lexicon: lex, introducedIds: ids('c.katbat', 'c.katabt') });
+    expect(g.map((x) => x.itemId)).toEqual(['c.katabt', 'c.katbat']);
+  });
+
+  it('never reveals a concealed answer, nor a partial list around it', () => {
+    const conceal = { meanings: ['היא כתבה'], translits: [] };
+    expect(lookupHomographGlosses({ token: 'كتبت', lexicon: lex, introducedIds: ids('c.katabt', 'c.katbat'), conceal })).toEqual([]);
+  });
+
+  it('hides a transliteration the learner must type but keeps every meaning', () => {
+    const conceal = { meanings: [], translits: ['כתבה'] };
+    const g = lookupHomographGlosses({ token: 'كتبت', lexicon: lex, introducedIds: ids('c.katabt', 'c.katbat'), conceal });
+    expect(g.map((x) => [x.he, x.heTranslit])).toEqual([
+      ['כתבתי', 'כַּתַבְּת'],
+      ['היא כתבה', undefined],
+    ]);
+  });
+
+  it('resolves the learner gender in the meaning', () => {
+    const a = item({ id: 'w.a', text: { ar: 'سلام', heTranslit: 'סלאם' }, he: ['{אתה|את} בסדר'] });
+    const b = item({ id: 'w.b', text: { ar: 'سلام', heTranslit: 'סלאם' }, he: ['שלום'] });
+    const g = lookupHomographGlosses({ token: 'سلام', lexicon: { [a.id]: a, [b.id]: b }, introducedIds: ids('w.a', 'w.b'), gender: 'f' });
+    expect(g.map((x) => x.he)).toEqual(['את בסדר', 'שלום']);
   });
 });
 

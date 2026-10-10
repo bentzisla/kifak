@@ -1,7 +1,7 @@
 import type { ArText } from '@app/content-schema';
 import { describe, expect, it } from 'vitest';
 
-import { splitExamples } from './introExamples';
+import { exampleRowGloss, splitExamples } from './introExamples';
 
 const t = (ar: string, heTranslit: string, extra: Partial<ArText> = {}): ArText => ({ ar, heTranslit, ...extra });
 
@@ -83,5 +83,50 @@ describe('splitExamples: Hebrew meaning of each example', () => {
 
   it('is undefined for a single phrase even with Hebrew examples given', () => {
     expect(splitExamples(t('مرحبا', 'מרחבא'), 'm', ['שלום'])).toBeUndefined();
+  });
+});
+
+describe('exampleRowGloss: the popup of a single-word example row', () => {
+  const paradigm = t('كتبت · كتبتي · كتب · كتبت', 'כַּתַבְּת · כַּתַבְּתִי · כַּתַב · כַּתְבַת');
+  const he = ['אני כתבתי / אתה כתבת', 'את כתבת', 'הוא כתב', 'היא כתבה'];
+
+  it('takes the Arabic, the Hebrew and the transliteration from the row itself, so homographs stay apart', () => {
+    const split = splitExamples(paradigm, 'm', he)!;
+    const first = exampleRowGloss(split.examples[0]!, split.he![0], 'm', 'g.past_sound');
+    const fourth = exampleRowGloss(split.examples[3]!, split.he![3], 'm', 'g.past_sound');
+    expect(first).toEqual({ itemId: 'g.past_sound', ar: 'كتبت', he: 'אני כתבתי / אתה כתבת', heTranslit: 'כַּתַבְּת' });
+    expect(fourth).toEqual({ itemId: 'g.past_sound', ar: 'كتبت', he: 'היא כתבה', heTranslit: 'כַּתְבַת' });
+  });
+
+  it('counts a slash pair as one word', () => {
+    const split = splitExamples(t('رايح/رايحة · جاي', 'רַאיִח/רַאיְחַה · גַ\'אי'), 'm', ['הולך/ת', 'בא'])!;
+    expect(exampleRowGloss(split.examples[0]!, split.he![0], 'm', 'g.x')).toMatchObject({ ar: 'رايح/رايحة', he: 'הולך/ת' });
+  });
+
+  it('leaves a multi-word row to the per-word lexicon lookup', () => {
+    const split = splitExamples(t('أنا تعبان · هو مبسوط', 'א · ב'), 'm', ['אני עייף', 'הוא שמח'])!;
+    expect(exampleRowGloss(split.examples[0]!, split.he![0], 'm', 'g.x')).toBeUndefined();
+  });
+
+  it('has no row gloss without a Hebrew line for the row', () => {
+    const split = splitExamples(paradigm, 'm')!;
+    expect(split.he).toBeUndefined();
+    expect(exampleRowGloss(split.examples[0]!, undefined, 'm', 'g.x')).toBeUndefined();
+    expect(exampleRowGloss(split.examples[0]!, '  ', 'm', 'g.x')).toBeUndefined();
+  });
+
+  it('omits the transliteration when it did not line up with the rows', () => {
+    const split = splitExamples(t('أ · ب', 'א'), 'm', ['אחד', 'שניים'])!;
+    expect(exampleRowGloss(split.examples[0]!, split.he![0], 'm', 'g.x')).toEqual({ itemId: 'g.x', ar: 'أ', he: 'אחד', heTranslit: undefined });
+  });
+
+  it('resolves the learner gender in the Hebrew and in the Arabic row', () => {
+    const text = t('x · y', 'x · y', {
+      byGender: { m: t('أنا تعبان · أنا مبسوط', 'תַּעְבַּאן · מַבְּסוּט'), f: t('أنا تعبانة · أنا مبسوطة', 'תַּעְבַּאנֶה · מַבְּסוּטַה') },
+    });
+    const he2 = ['אני {עייף|עייפה}', 'אני {שמח|שמחה}'];
+    const f = splitExamples(text, 'f', he2)!;
+    expect(exampleRowGloss({ ar: 'تعبانة', heTranslit: 'תַּעְבַּאנֶה' }, f.he![0], 'f', 'g.x')).toMatchObject({ he: 'אני עייפה' });
+    expect(exampleRowGloss({ ar: 'تعبان', heTranslit: 'תַּעְבַּאן' }, f.he![0], 'm', 'g.x')).toMatchObject({ he: 'אני עייף' });
   });
 });

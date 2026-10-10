@@ -5,6 +5,7 @@ import {
   choiceAnswerGloss,
   glossConcealFor,
   lookupHebrewGloss,
+  lookupHomographGlosses,
   heG,
   introducedByLesson,
   introducedIdsAt,
@@ -47,6 +48,7 @@ import { alignStart } from './components/layout';
 import { GlossProvider, WordGlossHint } from './components/WordGloss';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
+import { nextGlossHint, type GlossHint } from './glossHint';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { useLastResult } from './result';
 
@@ -153,29 +155,25 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     () => (cur ? glossConcealFor(cur.exercise, gender) : { meanings: [], translits: [] }),
     [cur, gender],
   );
-  const lookupGloss = useCallback(
-    (token: string) =>
+  const order = useMemo(() => lessonOrder(course), []);
+  // The meanings of a tapped spelling: the one unambiguous word, else the exercise's own choice, else every meaning
+  // of a homograph (two introduced items spelled alike), which is never a guess.
+  const lookupGloss = useCallback((token: string): WordGloss[] => {
+    const one =
       lookupWordGloss({ token, lexicon, introducedIds, gender, conceal }) ??
       lookupHebrewGloss({ token, lexicon, introducedIds, gender, conceal }) ??
-      choiceAnswerGloss({ exercise: cur?.exercise, token, lexicon, gender }),
-    [introducedIds, gender, conceal, cur],
-  );
-  const [hint, setHint] = useState<{ token: string; gloss: WordGloss } | null>(null);
+      choiceAnswerGloss({ exercise: cur?.exercise, token, lexicon, gender });
+    if (one) return [one];
+    return lookupHomographGlosses({ token, lexicon, introducedIds, lessonOrder: order, gender, conceal });
+  }, [introducedIds, gender, conceal, cur, order]);
+  const [hint, setHint] = useState<GlossHint | null>(null);
   const hintRef = useRef(hint);
   hintRef.current = hint;
   const toggleGloss = useCallback(
-    (token: string) => {
-      const g = lookupGloss(token);
-      if (!g) {
-        setHint(null);
-        return;
-      }
-      if (hintRef.current?.token === token) {
-        setHint(null);
-        return;
-      }
-      setHint({ token, gloss: g });
-      lightHaptic();
+    (id: string, token: string, fixed?: WordGloss) => {
+      const next = nextGlossHint(hintRef.current, id, fixed ? [fixed] : lookupGloss(token));
+      setHint(next);
+      if (next) lightHaptic();
     },
     [lookupGloss],
   );
@@ -184,7 +182,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     setHint(null);
   }, [session.cursor, session.phase]);
   const glossApi = useMemo(
-    () => ({ lookup: lookupGloss, activeToken: hint?.token ?? null, toggle: toggleGloss }),
+    () => ({ lookup: lookupGloss, activeId: hint?.id ?? null, toggle: toggleGloss }),
     [lookupGloss, hint, toggleGloss],
   );
 
@@ -379,7 +377,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
 
         {session.phase === 'answering' && hint && !explanationOpen ? (
           <View style={styles.hint}>
-            <WordGlossHint gloss={hint.gloss} onDismiss={dismissGloss} />
+            <WordGlossHint glosses={hint.glosses} onDismiss={dismissGloss} />
           </View>
         ) : null}
 
