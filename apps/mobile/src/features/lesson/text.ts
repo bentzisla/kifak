@@ -1,7 +1,9 @@
 import type { ArText, Gender } from '@app/content-schema';
-import { itemsForArabic, resolveGender } from '@app/core';
+import { itemsForArabic } from '@app/core';
 
 import { lexicon } from '@/data';
+
+import { formTranslit } from './formTranslit';
 
 const ARABIC_RE = /[؀-ۿ]/;
 export const hasArabic = (s: string): boolean => ARABIC_RE.test(s);
@@ -35,11 +37,9 @@ export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
 
 export const words = (s: string): string[] => s.split(/\s+/).filter(Boolean);
 
-/** Hebrew transliteration of a single Arabic word/phrase if it is a lexicon form. */
+/** Hebrew transliteration of a single Arabic word/phrase if it is a lexicon form (the shown gender form wins). */
 export function lexiconTranslit(ar: string, gender: Gender): string | undefined {
-  const id = itemsForArabic([ar], lexicon)[0];
-  const item = id ? lexicon[id] : undefined;
-  return item ? resolveGender(item.text, gender).heTranslit : undefined;
+  return formTranslit(ar, gender, lexicon);
 }
 
 /** Hebrew meaning of an Arabic text if it is a lexicon item. */
