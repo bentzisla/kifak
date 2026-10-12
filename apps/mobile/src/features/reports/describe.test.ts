@@ -118,3 +118,23 @@ describe('describeAnswer', () => {
     expect(describeAnswer(EXAMPLES[8]!, { kind: 'typed', text: 'ب'.repeat(400), mode: 'ar' }, 'm').length).toBeLessThanOrEqual(300);
   });
 });
+
+describe('tips in a report', () => {
+  const tip = { titleHe: 'למה {ar:بدي}?', bodyHe: ['שורה ראשונה.', '- פריט אחד', '- פריט {b:שני}'].join('\n') };
+
+  it('a tip_card carries its title and body as plain text', () => {
+    const text = describeExercise({ kind: 'tip_card', titleHe: tip.titleHe, bodyHe: tip.bodyHe }, 'm');
+    expect(text).toBe('tip: למה بدي? - שורה ראשונה. פריט אחד פריט שני');
+  });
+
+  it('a grammar_tip uses the unit tip passed in, and falls back without it', () => {
+    expect(describeExercise({ kind: 'grammar_tip' } as Exercise, 'm', { grammarTip: tip })).toContain('grammar tip: למה بدي?');
+    expect(describeExercise({ kind: 'grammar_tip' } as Exercise, 'm')).toBe('grammar tip');
+  });
+
+  it('cuts a long body to the report limit', () => {
+    const text = describeExercise({ kind: 'tip_card', titleHe: 'כותרת', bodyHe: 'מילה '.repeat(200) }, 'm');
+    expect(text.length).toBeLessThanOrEqual(300);
+    expect(text.endsWith('…')).toBe(true);
+  });
+});

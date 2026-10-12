@@ -10,7 +10,7 @@ import type { Exercise, Gender, LexiconItem } from '@app/content-schema';
 import type { Answer, CheckResult } from '@app/core';
 
 import type { ExerciseFacts } from './build';
-import { describeAnswer, describeExercise } from './describe';
+import { describeAnswer, describeExercise, type TipText } from './describe';
 
 export type FactsInput = {
   lessonId: string;
@@ -19,6 +19,8 @@ export type FactsInput = {
   exercise: Exercise;
   gender: Gender;
   lexicon: Record<string, LexiconItem>;
+  /** The unit's tip, for a `grammar_tip` exercise (it carries no text of its own). */
+  grammarTip?: TipText;
   /** The answer that was submitted, once graded. */
   answer?: Answer;
   result?: CheckResult;
@@ -27,11 +29,18 @@ export type FactsInput = {
 export function exerciseFacts(i: FactsInput): ExerciseFacts {
   const graded = i.result !== undefined && i.answer !== undefined;
   const position = i.authoredIndex < 0 ? `w${-1 - i.authoredIndex}` : String(i.authoredIndex);
+  const tip = i.exercise.kind === 'tip_card' ? i.exercise : i.exercise.kind === 'grammar_tip' ? i.grammarTip : undefined;
   return {
     lessonId: i.lessonId,
     exerciseId: `${i.lessonId}#${position}`,
     exerciseKind: i.exercise.kind,
-    prompt: describeExercise(i.exercise, i.gender, { lexicon: i.lexicon, ...(graded ? { answer: i.answer } : {}) }),
+    prompt: describeExercise(i.exercise, i.gender, {
+      lexicon: i.lexicon,
+      ...(i.grammarTip ? { grammarTip: i.grammarTip } : {}),
+      ...(graded ? { answer: i.answer } : {}),
+    }),
+    // Shown in the report sheet so the learner can point at what is wrong; never sent (assemble() picks the wire fields).
+    ...(tip ? { tip: { titleHe: tip.titleHe, bodyHe: tip.bodyHe } } : {}),
     ...(graded ? { answer: describeAnswer(i.exercise, i.answer!, i.gender) } : {}),
     ...(i.result === undefined ? {} : { verdict: i.result.verdict }),
   };

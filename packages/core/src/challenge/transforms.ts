@@ -6,8 +6,11 @@ import type { Skill } from './skills';
 
 /**
  * Exercise transforms for the challenge controller (ADR 0008 §4). A transform only re-presents an exercise
- * with its own authored answers: no new Arabic or Hebrew is produced. It is a whitelist, deterministic, and
- * leaves an exercise unchanged whenever the correct answer cannot be derived unambiguously.
+ * with its own authored answers: no new Hebrew is produced, and the only new Arabic is one bounded exception:
+ * when the Hebrew prompt opens with a subject pronoun, a typed answer may also carry the matching Levantine
+ * pronoun in front (the subject is explicit in the prompt, so a learner who types it is right). It is a
+ * whitelist, deterministic, and leaves an exercise unchanged whenever the correct answer cannot be derived
+ * unambiguously.
  */
 
 /** Minimum skill level at which each transform applies. Tuning is a one-line change. */
@@ -113,21 +116,93 @@ function withExplain(explainHe: string | undefined): { explainHe?: string } {
   return explainHe === undefined ? {} : { explainHe };
 }
 
+// ---- optional subject pronoun --------------------------------------------------------------------
+
+interface Pronoun {
+  ar: string;
+  translit: string;
+}
+
+const P = {
+  ana: { ar: 'أنا', translit: 'אַנַא' },
+  inta: { ar: 'إنتَ', translit: 'אִנְתַ' },
+  inti: { ar: 'إنتِ', translit: 'אִנְתִ' },
+  huwwe: { ar: 'هو', translit: 'הֻוֶּה' },
+  hiyye: { ar: 'هي', translit: 'הִיֶּה' },
+  ihna: { ar: 'إحنا', translit: 'אִחְנַא' },
+  intu: { ar: 'إنتو', translit: 'אִנְתוּ' },
+  humme: { ar: 'هم', translit: 'הֻמֶּה' },
+} as const satisfies Record<string, Pronoun>;
+
+/** Hebrew subject pronoun -> the Levantine pronouns a typed answer may start with. */
+const PRONOUN_OF: Record<string, Pronoun[]> = {
+  אני: [P.ana],
+  אתה: [P.inta, P.inti],
+  את: [P.inta, P.inti],
+  הוא: [P.huwwe],
+  היא: [P.hiyye],
+  אנחנו: [P.ihna],
+  אתם: [P.intu],
+  אתן: [P.intu],
+  הם: [P.humme],
+  הן: [P.humme],
+};
+
+const NIQQUD = /[֑-ׇ]/g;
+const ALL_PRONOUNS: Pronoun[] = Object.values(P);
+// The MSA forms are not accepted as a prefix; they only stop us from doubling an answer that already starts with one.
+const ARABIC_PRONOUN_WORDS = new Set([...ALL_PRONOUNS.map((p) => normalizeArabic(p.ar)), 'نحن', 'انتم', 'هن']);
+const TRANSLIT_PRONOUN_WORDS = new Set(ALL_PRONOUNS.map((p) => p.translit.replace(NIQQUD, '')));
+
+/** Pronouns the prompt opens with (`{a|b}` gender markup read as its alternatives), or []. */
+function leadingPronouns(promptHe: string): Pronoun[] {
+  const s = promptHe.trimStart();
+  const group = /^\{([^}]*)\}/.exec(s);
+  const candidates = group ? group[1]!.split('|') : [s.split(/[\s,.?!:;]/)[0] ?? ''];
+  return [...new Set(candidates.flatMap((c) => PRONOUN_OF[c.trim()] ?? []))];
+}
+
+/** `xs` plus each entry prefixed with every pronoun, unless the entry already starts with one. */
+function withPronouns(
+  xs: string[],
+  pronouns: Pronoun[],
+  pick: (p: Pronoun) => string,
+  known: Set<string>,
+  norm: (w: string) => string,
+): string[] {
+  if (pronouns.length === 0) return xs;
+  const extra = xs.flatMap((x) => {
+    const first = x.trim().split(/\s+/)[0] ?? '';
+    return known.has(norm(first)) ? [] : pronouns.map((p) => `${pick(p)} ${x}`);
+  });
+  return [...xs, ...extra];
+}
+
 // ---- the transforms ------------------------------------------------------------------------------
 
 /** type_ar from a Hebrew prompt and the Arabic texts that answer it; `undefined` when that is not derivable. */
 function typeArFrom(promptHe: string, texts: ArText[], explainHe: string | undefined): Of<'type_ar'> | undefined {
   const forms = texts.map(formsOf);
   if (!usable(forms)) return undefined;
-  const answers = uniqueArabic(forms.flatMap((f) => f.base));
-  const translit = unique(forms.flatMap((f) => f.translit));
+  const pronouns = leadingPronouns(promptHe);
+  const ar = (xs: string[]) => uniqueArabic(withPronouns(xs, pronouns, (p) => p.ar, ARABIC_PRONOUN_WORDS, normalizeArabic));
+  const answers = ar(forms.flatMap((f) => f.base));
+  const translit = unique(
+    withPronouns(
+      forms.flatMap((f) => f.translit),
+      pronouns,
+      (p) => p.translit,
+      TRANSLIT_PRONOUN_WORDS,
+      (w) => w.replace(NIQQUD, ''),
+    ),
+  );
   return {
     kind: 'type_ar',
     ...withExplain(explainHe),
     promptHe,
     answers,
     ...(forms.some((f) => f.gendered)
-      ? { answersByGender: { m: uniqueArabic(forms.flatMap((f) => f.m)), f: uniqueArabic(forms.flatMap((f) => f.f)) } }
+      ? { answersByGender: { m: ar(forms.flatMap((f) => f.m)), f: ar(forms.flatMap((f) => f.f)) } }
       : {}),
     ...(translit.length > 0 ? { answersTranslit: translit } : {}),
   };

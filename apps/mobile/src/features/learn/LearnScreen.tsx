@@ -1,9 +1,9 @@
-import { stepOpens, stepStatus, type PathStep } from '@app/core';
+import { lessonNameHe, stepOpens, stepStatus, type PathStep } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { course, finishedSectionId, getUnit, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
+import { course, finishedSectionId, getLesson, getUnit, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
 import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
@@ -182,7 +182,8 @@ function PathRow({
 
   const isLesson = step.kind === 'lesson';
   const lessonId = isLesson ? step.lessonId : '';
-  const title = isLesson ? `שיעור ${lessonId.split('.l')[1] ?? ''}` : 'נקודת ביקורת';
+  // A story lesson is named by its type (ADR 0013), never by its number.
+  const title = isLesson ? lessonNameHe(lessonId, getLesson(lessonId)?.type) : 'נקודת ביקורת';
   const tappable = status !== 'locked';
   const stateLabel =
     status === 'done'

@@ -18,6 +18,11 @@ describe('heroTitle', () => {
     expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { refresh: false, lessonType: 'intro' })).toBe('שיעור 3 · מילים חדשות');
     expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { refresh: false })).toBe('שיעור 3');
   });
+  it('names a story lesson "סיפור" by its type, not by its number, and does not repeat it', () => {
+    expect(heroTitle({ kind: 'lesson', lessonId: 'u10.l6' }, { lessonType: 'story' })).toBe('סיפור');
+    // A lesson numbered 6 that is not a story keeps its number.
+    expect(heroTitle({ kind: 'lesson', lessonId: 'u10.l6' }, { lessonType: 'real_life' })).toBe('שיעור 6 · מהחיים');
+  });
   it('names the other steps, and the refresh wins over the path action', () => {
     expect(heroTitle({ kind: 'checkpoint', unitId: 'u01' }, { refresh: false })).toBe('אתגר דיבור');
     expect(heroTitle({ kind: 'review' }, { refresh: false })).toBe('חזרה קצרה');

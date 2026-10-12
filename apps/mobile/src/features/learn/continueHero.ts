@@ -1,4 +1,4 @@
-import { LESSON_TYPE_HE, dailyGoalProgress, lessonOrdinal, type ContinueAction, type LessonTypeHe } from '@app/core';
+import { dailyGoalProgress, lessonNameHe, lessonTypeTagHe, type ContinueAction, type LessonTypeHe } from '@app/core';
 
 /**
  * Minutes shown on the Continue hero. A rough, honest estimate per kind of step, not measured: a lesson is 12-16
@@ -34,9 +34,7 @@ export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; les
   if (opts.refresh) return 'רענון סוף הסקשן';
   switch (action.kind) {
     case 'lesson': {
-      const n = lessonOrdinal(action.lessonId);
-      const typeHe = opts.lessonType ? LESSON_TYPE_HE[opts.lessonType] : undefined;
-      return [n !== undefined ? `שיעור ${n}` : 'השיעור הבא', typeHe].filter(Boolean).join(' · ');
+      return [lessonNameHe(action.lessonId, opts.lessonType), lessonTypeTagHe(opts.lessonType)].filter(Boolean).join(' · ');
     }
     case 'checkpoint':
       return 'אתגר דיבור';

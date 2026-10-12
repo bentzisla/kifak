@@ -18,7 +18,19 @@ export type DescribeOptions = {
   lexicon?: Record<string, LexiconItem>;
   /** The learner's answer: marks their pick in the options of a choice. */
   answer?: Answer;
+  /** The unit's tip, which a `grammar_tip` exercise shows (the exercise itself carries no data). */
+  grammarTip?: TipText;
 };
+
+/** A tip's text as the learner read it. */
+export type TipText = { titleHe: string; bodyHe: string };
+
+/** Title and body as one plain line (markup removed, line breaks and list dashes folded into spaces). */
+export function tipSummary(tip: TipText): string {
+  const body = plainHe(tip.bodyHe).replace(/\s*\n+\s*(?:- )?/g, ' ').replace(/\s+/g, ' ').trim();
+  const title = plainHe(tip.titleHe).replace(/\s+/g, ' ').trim();
+  return body === '' ? title : `${title} - ${body}`;
+}
 
 /** The same cut for every field: whole code points, ending in an ellipsis. */
 export function clip(text: string, max: number = DESCRIBE_MAX): string {
@@ -67,9 +79,9 @@ export function describeExercise(exercise: Exercise, gender: Gender, opts: Descr
     case 'intro_card':
       return clip(`intro: ${itemOrText(exercise.item, gender, opts.lexicon)}`);
     case 'grammar_tip':
-      return 'grammar tip';
+      return opts.grammarTip ? clip(`grammar tip: ${tipSummary(opts.grammarTip)}`) : 'grammar tip';
     case 'tip_card':
-      return clip(`tip: ${he(exercise.titleHe)}`);
+      return clip(`tip: ${tipSummary(exercise)}`);
     case 'listen_select':
       return clip(joined([`listen: ${itemOrText(exercise.prompt, gender, opts.lexicon)}`, numbered(exercise.options, exercise.answer, chosen)]));
     case 'read_select':
