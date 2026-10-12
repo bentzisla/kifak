@@ -447,7 +447,10 @@ describe('transformExercise spot checks', () => {
     const gendered = ofKind('tile_build').find((e) => e.answer.byGender?.f?.ar === 'منيحة، الحمد لله')!;
     const g = transformExercise(gendered, only('production', 2), tctx).exercise;
     if (g.kind !== 'type_ar') throw new Error('expected type_ar');
-    expect(g.answersByGender).toEqual({ m: ['منيح، الحمد لله'], f: ['منيحة، الحمد لله'] });
+    expect(g.answersByGender).toEqual({
+      m: ['منيح، الحمد لله', 'أنا منيح، الحمد لله'],
+      f: ['منيحة، الحمد لله', 'أنا منيحة، الحمد لله'],
+    });
     expect(checkAnswer(g, { kind: 'typed', mode: 'ar', text: 'منيحة، الحمد لله' }, ctxFor('f')).verdict).toBe('correct');
     expect(checkAnswer(g, { kind: 'typed', mode: 'ar', text: 'منيحة، الحمد لله' }, ctxFor('m')).verdict).not.toBe('correct');
   });
@@ -486,5 +489,41 @@ describe('transformExercise spot checks', () => {
 
     const long = { ...listen, prompt: { ar: 'واحد اثنين ثلاثة أربعة خمسة ستة سبعة', heTranslit: 'וַאחֵד' } };
     expect(transformExercise(long, only('listening', 3), tctx).exercise).toBe(long);
+  });
+});
+
+describe('typed answers may add the subject pronoun of the Hebrew prompt', () => {
+  const synth = (promptHe: string, ar: string, heTranslit: string): Exercise =>
+    ({
+      kind: 'translate_select',
+      promptHe,
+      options: [{ ar, heTranslit }, { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' }],
+      answer: 0,
+    }) as unknown as Exercise;
+  const typed = (ex: Exercise) => {
+    const out = transformExercise(ex, only('recognition', 1), tctx).exercise;
+    if (out.kind !== 'type_ar') throw new Error('expected type_ar');
+    return out;
+  };
+
+  it('accepts "انا مش رح اروح" for "אני לא אלך"', () => {
+    const out = typed(synth('אני לא אלך', 'مش رح أروح', 'מִשׁ רַח אַרוּח'));
+    expect(out.answers).toEqual(['مش رح أروح', 'أنا مش رح أروح']);
+    expect(out.answersTranslit).toContain('אַנַא מִשׁ רַח אַרוּח');
+    expect(checkAnswer(out, { kind: 'typed', mode: 'ar', text: 'انا مش رح اروح' }, ctxFor('m')).verdict).toBe('correct');
+    expect(checkAnswer(out, { kind: 'typed', mode: 'ar', text: 'مش رح أروح' }, ctxFor('m')).verdict).toBe('correct');
+    expect(checkAnswer(out, { kind: 'typed', mode: 'ar', text: 'هو مش رح أروح' }, ctxFor('m')).verdict).toBe('wrong');
+  });
+
+  it('does not double a pronoun the answer already has, and ignores prompts without one', () => {
+    expect(typed(synth('אני מורה', 'أنا معلّم', 'אַנַא מְעַלֵּם')).answers).toEqual(['أنا معلّم']);
+    expect(typed(synth('לא אלך', 'مش رح أروح', 'מִשׁ רַח אַרוּח')).answers).toEqual(['مش رح أروح']);
+  });
+
+  it('reads the pronoun inside gender markup and uses Levantine forms only', () => {
+    const out = typed(synth('{אתה|את} לא הולך', 'مش رايح', 'מִשׁ רַאיִח'));
+    expect(out.answers).toEqual(['مش رايح', 'إنتَ مش رايح']);
+    expect(typed(synth('אנחנו הולכים', 'رايحين', 'רַאיחִין')).answers).toEqual(['رايحين', 'إحنا رايحين']);
+    expect(typed(synth('אתם הולכים', 'رايحين', 'רַאיחִין')).answers).toEqual(['رايحين', 'إنتو رايحين']);
   });
 });
