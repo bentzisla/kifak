@@ -8,13 +8,11 @@ import { IntroCard } from './IntroCard';
 import { ListenSelect, ReadSelect } from './ListenSelect';
 import { MatchPairs } from './MatchPairs';
 import { Speak, SpeakRespond } from './Speak';
+import { Story } from './Story';
 import { TileBuild, TileBuildHe } from './TileBuild';
 import { TipCard } from './TipCard';
 import { ListenType, TypeAr, TypeTranslit } from './TypeAnswer';
 import { TranslateSelect, WhatWouldYouSay } from './ArabicChoices';
-
-// PLACEHOLDER (ADR 0014, core half only): the story player is built by a later change; until then a story renders nothing.
-const StoryPlaceholder: ComponentType<ExerciseProps<'story'>> = () => null;
 
 /** One component per exercise kind, all with the same props contract. */
 const REGISTRY: { [K in ExerciseKind]: ComponentType<ExerciseProps<K>> } = {
@@ -35,7 +33,7 @@ const REGISTRY: { [K in ExerciseKind]: ComponentType<ExerciseProps<K>> } = {
   speak_respond: SpeakRespond,
   what_would_you_say: WhatWouldYouSay,
   dialogue: Dialogue,
-  story: StoryPlaceholder,
+  story: Story,
 };
 
 export function ExerciseView(props: ExerciseProps) {
@@ -45,6 +43,6 @@ export function ExerciseView(props: ExerciseProps) {
 }
 
 export {
-  Dialogue, FillGap, GrammarTip, IntroCard, ListenSelect, ListenType, MatchPairs, ReadSelect, Speak, SpeakRespond,
+  Dialogue, FillGap, GrammarTip, IntroCard, ListenSelect, ListenType, MatchPairs, ReadSelect, Speak, SpeakRespond, Story,
   TileBuild, TileBuildHe, TipCard, TranslateSelect, TypeAr, TypeTranslit, WhatWouldYouSay,
 };

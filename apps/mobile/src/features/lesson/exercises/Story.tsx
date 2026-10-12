@@ -1,0 +1,311 @@
+import {
+  checkAnswer,
+  dialogueJiimSpeakers,
+  heG,
+  storyBuildTiles,
+  storyReplyOptions,
+  storyVoiceGender,
+  type SimpleAnswer,
+} from '@app/core';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { course, lexicon } from '@/data';
+import { useArabicAudio } from '@/features/audio';
+import { AppText, Button, space, useTheme } from '@/ui';
+
+import { ArabicBlock } from '../components/ArabicBlock';
+import { CantListenButton } from '../components/CantListenButton';
+import { TileBuilder, type TileSpec } from '../components/TileBuilder';
+import { useExerciseFooter } from '../components/useExerciseFooter';
+import { useGloss } from '../components/WordGloss';
+import { correctHaptic, lightHaptic, wrongHaptic } from '../haptics';
+import {
+  INITIAL_FLOW,
+  answerChecks,
+  askedKind,
+  bottomButton,
+  openCheck,
+  recordFirst,
+  solveOpen,
+  stepForward,
+  storyRatio,
+} from '../storyFlow';
+import { translitByWord } from '../text';
+import type { ExerciseProps } from '../types';
+import { CheckFrame, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
+
+type Line = ExerciseProps<'story'>['exercise']['lines'][number];
+
+/**
+ * story (ADR 0014): a short scene of two characters, read line by line. The bottom bar holds one button: "מתחילים" on the
+ * opening card, then "המשך" (`story-next`), which first stops the clip that is playing and only then shows the next line;
+ * nothing advances by itself. Checks (`meaning` after a line, `reply` before one, `build` on a line that is only heard)
+ * open in place; the first attempt of each is the answer, which is submitted once, after the last line. No feedback sheet.
+ */
+export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraProgress, setFooter, scrollToEnd, skipListening, onCantListen }: ExerciseProps<'story'>) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const { play, stop, playing } = useArabicAudio();
+  const gloss = useGloss();
+  const lines = exercise.lines;
+  /** Sound is off (the preference, or "I can't listen now"): no playback, no replay, no `build` check. */
+  const silent = !!skipListening;
+
+  const [started, setStarted] = useState(false);
+  const [flow, setFlow] = useState(INITIAL_FLOW);
+  const [done, setDone] = useState(false);
+  /** line -> the wrong option indexes picked so far. */
+  const [wrongPicks, setWrongPicks] = useState<Record<number, number[]>>({});
+  /** line -> how its `build` check went. */
+  const [builds, setBuilds] = useState<Record<number, 'right' | 'wrong'>>({});
+  const attempts = useRef<Record<number, SimpleAnswer>>({});
+  const submitted = useRef(false);
+
+  const characterOf = (id: string) => course.characters.find((ch) => ch.id === id);
+  const genderOf = (speaker: string): 'm' | 'f' | undefined => {
+    const g = characterOf(speaker)?.gender;
+    return g === 'm' || g === 'f' ? g : undefined;
+  };
+  const voiceOf = (speaker: string) => storyVoiceGender(lines, speaker, genderOf);
+  const jiimSpeakers = useMemo(() => dialogueJiimSpeakers(lines, voiceOf, gender), [lines, gender]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lineAudio = (speaker: string) => ({ speakerGender: voiceOf(speaker), dialogueJiimVoice: jiimSpeakers.has(speaker) });
+
+  // The two characters, in order of appearance: each has a colour of its own (neither is "you").
+  const cast = useMemo<StoryCast[]>(() => {
+    const ids: string[] = [];
+    for (const l of lines) if (l.speaker !== 'narrator' && !ids.includes(l.speaker)) ids.push(l.speaker);
+    const tints = [c.lapis, c.primary];
+    return ids.slice(0, 2).map((id, i) => {
+      const ch = course.characters.find((x) => x.id === id);
+      return { id, nameHe: ch?.nameHe ?? id, descriptionHe: ch?.descriptionHe ?? '', gender: ch?.gender ?? 'm', tint: tints[i]!, atEnd: i === 1 };
+    });
+  }, [lines, c.lapis, c.primary]);
+  const castOf = (speaker: string) => cast.find((x) => x.id === speaker);
+
+  // ---- stepping ---------------------------------------------------------------------------------------
+  const open = openCheck(lines, flow, silent);
+  const finish = useCallback(() => {
+    if (submitted.current) return;
+    submitted.current = true;
+    setDone(true);
+    onAnswerChange({ kind: 'story', checks: answerChecks(attempts.current) });
+  }, [onAnswerChange]);
+
+  const onContinue = () => {
+    if (!started) {
+      setStarted(true);
+      setFlow(stepForward(lines, INITIAL_FLOW, silent).flow);
+      return;
+    }
+    // A clip that is still playing is stopped first; the next line needs its own press.
+    if (playing) {
+      stop();
+      return;
+    }
+    if (open) return;
+    const next = stepForward(lines, flow, silent);
+    if (next.finished) finish();
+    else setFlow(next.flow);
+  };
+
+  const button = bottomButton(started, !!open);
+  useExerciseFooter(
+    setFooter,
+    done ? null : { label: button.label, disabled: button.disabled, testID: started ? 'story-next' : 'story-start' },
+    onContinue,
+  );
+
+  // A line's clip plays when the line appears (a `reply` line: after the right pick).
+  const playRef = useRef<() => void>(() => undefined);
+  playRef.current = () => {
+    const l = lines[flow.shown - 1];
+    if (l && !silent) play(l.text, lineAudio(l.speaker));
+  };
+  useEffect(() => {
+    if (started && flow.shown > 0) playRef.current();
+  }, [started, flow.shown]);
+
+  // The phrase marked in a line belongs to the line that was current when it was tapped: it goes when the story moves on.
+  useEffect(() => {
+    gloss?.dismiss?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [flow.shown, flow.open]);
+
+  // Scroll only when a line or a check is added.
+  useEffect(() => {
+    if (!started) return;
+    const t = setTimeout(() => scrollToEnd?.(), 80);
+    return () => clearTimeout(t);
+  }, [started, flow.shown, flow.open, scrollToEnd]);
+
+  useEffect(() => {
+    onIntraProgress?.(storyRatio(lines, flow, silent, done));
+  }, [lines, flow, silent, done, onIntraProgress]);
+
+  // ---- checks -----------------------------------------------------------------------------------------
+  const correctIndexOf = (i: number): number => {
+    const ch = lines[i]!.check!;
+    return ch.kind === 'meaning' ? ch.answer : storyReplyOptions(lines[i]!).correct;
+  };
+
+  const pick = (i: number, index: number) => {
+    if (flow.open !== i) return;
+    attempts.current = recordFirst(attempts.current, i, { kind: 'choice', index });
+    if (index === correctIndexOf(i)) {
+      (wrongPicks[i]?.length ? lightHaptic : correctHaptic)();
+      setFlow((f) => solveOpen(lines, f));
+    } else {
+      wrongHaptic();
+      setWrongPicks((w) => ({ ...w, [i]: [...(w[i] ?? []), index] }));
+    }
+  };
+
+  const submitBuild = (i: number, tiles: string[]) => {
+    const answer: SimpleAnswer = { kind: 'tiles', tiles };
+    const res = checkAnswer(exercise, { kind: 'story', checks: [{ line: i, answer }] }, { addressGender: gender, lexicon }).lines![0]!;
+    attempts.current = recordFirst(attempts.current, i, answer);
+    const ok = res.verdict !== 'wrong';
+    (ok ? correctHaptic : wrongHaptic)();
+    setBuilds((b) => ({ ...b, [i]: ok ? 'right' : 'wrong' }));
+    setFlow((f) => solveOpen(lines, f));
+  };
+
+  // ---- phrase translation -----------------------------------------------------------------------------
+  const phraseId = (i: number, p: number) => `story:${i}:${p}`;
+  const activePhraseOf = (i: number): number | null => {
+    const prefix = `story:${i}:`;
+    const id = gloss?.activeId;
+    return id && id.startsWith(prefix) ? Number(id.slice(prefix.length)) : null;
+  };
+  const onPhrase = (i: number, p: number) => {
+    const phrase = lines[i]!.phrases[p]!;
+    gloss?.toggle(phraseId(i, p), phrase.ar, { itemId: 'story.phrase', ar: phrase.ar, he: phrase.he });
+  };
+
+  // ---- render -----------------------------------------------------------------------------------------
+  const nameOf = (speaker: string) => castOf(speaker)?.nameHe ?? speaker;
+
+  const meaningOrReply = (i: number, line: Line) => {
+    const ch = line.check!;
+    const solved = flow.solved.includes(i);
+    const wrong = wrongPicks[i] ?? [];
+    const correct = correctIndexOf(i);
+    const firstTryRight = attempts.current[i]?.kind === 'choice' && attempts.current[i]!.index === correct;
+    const opts = ch.kind === 'meaning' ? ch.optionsHe : storyReplyOptions(line).options;
+    const nodes = opts.map((o, k) =>
+      typeof o === 'string' ? (
+        <AppText key={k} variant="heBody" style={{ textAlign: 'center' }}>
+          {o}
+        </AppText>
+      ) : (
+        <ArabicBlock key={k} text={o} gender={gender} showTranslit={showTranslit} size="S" />
+      ),
+    );
+    const marks: OptionMark[] = opts.map((_, k) => (k === correct && (solved || wrong.length > 0) ? 'right' : wrong.includes(k) ? 'wrong' : undefined));
+    const who = castOf(line.speaker);
+    const prompt =
+      ch.kind === 'meaning'
+        ? (ch.promptHe ?? 'מה נאמר כאן?')
+        : `מה ${nameOf(line.speaker)} ${who?.gender === 'f' ? 'תענה' : 'יענה'}?`;
+    const note = solved
+      ? { text: firstTryRight ? 'נכון!' : 'זו התשובה הנכונה', ok: true }
+      : wrong.length > 0
+        ? { text: heG('לא בדיוק. {בחרו|בחרי} בתשובה הירוקה', gender), ok: false }
+        : undefined;
+    return (
+      <CheckFrame key={`check-${i}`} line={i} prompt={prompt} note={note}>
+        <StoryOptions nodes={nodes} marks={marks} locked={solved} onPick={(k) => pick(i, k)} />
+      </CheckFrame>
+    );
+  };
+
+  const rows: ReactNode[] = [];
+  for (let i = 0; i < flow.shown + (open?.kind === 'reply' && open.line === flow.shown ? 1 : 0); i++) {
+    const line = lines[i]!;
+    const kind = askedKind(line, silent);
+    const shown = i < flow.shown;
+    // A reply check sits in front of its line (it is asked before the line is shown).
+    if (kind === 'reply' && (flow.solved.includes(i) || open?.line === i)) rows.push(meaningOrReply(i, line));
+    if (!shown) continue;
+    const hidden = kind === 'build' && builds[i] === undefined;
+    rows.push(
+      <StoryLineRow
+        key={`line-${i}`}
+        index={i}
+        speaker={line.speaker === 'narrator' ? undefined : castOf(line.speaker)}
+        current={i === flow.shown - 1}
+        text={line.text}
+        phrases={line.phrases}
+        hidden={hidden}
+        mark={kind === 'build' ? builds[i] : undefined}
+        playing={playing && i === flow.shown - 1}
+        showTranslit={showTranslit}
+        activePhrase={activePhraseOf(i)}
+        onPhrase={(p) => onPhrase(i, p)}
+        onReplay={silent ? undefined : () => play(line.text, lineAudio(line.speaker))}
+      />,
+    );
+    if (kind === 'meaning' && (flow.solved.includes(i) || open?.line === i)) rows.push(meaningOrReply(i, line));
+    if (kind === 'build' && open?.line === i) {
+      rows.push(
+        <CheckFrame key={`check-${i}`} line={i} prompt="בנו את מה ששמעתם">
+          <BuildCheck line={line} gender={gender} showTranslit={showTranslit} onSubmit={(tiles) => submitBuild(i, tiles)} onCantListen={onCantListen} />
+        </CheckFrame>,
+      );
+    }
+  }
+
+  return (
+    <View style={styles.wrap}>
+      {started ? (
+        <AppText variant="heH3" testID="story-title" style={{ textAlign: 'right' }}>
+          {exercise.titleHe}
+        </AppText>
+      ) : (
+        <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />
+      )}
+      {started ? (
+        <AppText variant="heSmall" color="textSecondary" testID="story-scene" style={{ textAlign: 'right' }}>
+          {exercise.sceneHe}
+        </AppText>
+      ) : null}
+      {started ? <View style={styles.lines}>{rows}</View> : null}
+    </View>
+  );
+}
+
+/** A `build` check: tiles of the line the learner just heard; "בדיקה" grades the first attempt. */
+function BuildCheck({
+  line,
+  gender,
+  showTranslit,
+  onSubmit,
+  onCantListen,
+}: {
+  line: Line;
+  gender: ExerciseProps['gender'];
+  showTranslit: boolean;
+  onSubmit: (tiles: string[]) => void;
+  onCantListen?: () => void;
+}) {
+  const [placed, setPlaced] = useState<string[] | undefined>();
+  const tiles = useMemo<TileSpec[]>(() => {
+    const check = line.check;
+    const distractors = check?.kind === 'build' ? (check.distractors ?? []) : [];
+    const tr = translitByWord(line.text, gender, distractors);
+    return storyBuildTiles(line).map((text) => ({ text, translit: showTranslit ? tr.get(text) : undefined }));
+  }, [line, gender, showTranslit]);
+  return (
+    <View style={{ gap: space.s4, alignSelf: 'stretch' }}>
+      <TileBuilder tiles={tiles} script="ar" disabled={false} onChange={setPlaced} />
+      <Button title="בדיקה" fullWidth disabled={!placed} testID="story-build-check" onPress={() => placed && onSubmit(placed)} />
+      <CantListenButton onPress={onCantListen} disabled={false} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: space.s4, alignSelf: 'stretch' },
+  lines: { gap: space.s4, alignSelf: 'stretch' },
+});
