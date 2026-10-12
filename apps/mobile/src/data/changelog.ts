@@ -6,6 +6,19 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.7.1',
+    date: '2026-10-12',
+    items: [
+      'בתרגול מאתגר אפשר להקליד גם עם הכינוי (אני…)',
+      'שיעורי הסיפור נקראים עכשיו "סיפור"',
+      'הנחיות ברורות יותר: ההקשר בסוגריים, והטיפים עם תעתיק',
+      'דוח בעיה מציג את הטקסט של הטיפ',
+      'אחרי תשובה אפשר ללחוץ על מילים ולראות תרגום',
+      'חלון המשוב לא נדחף מחוץ למסך באבן דרך של רצף',
+      'הגייה ברורה יותר למילים עם צירופי עיצורים, וקול אחד לכל דמות בדיאלוגים',
+    ],
+  },
+  {
     version: '1.7.0',
     date: '2026-10-12',
     items: [
