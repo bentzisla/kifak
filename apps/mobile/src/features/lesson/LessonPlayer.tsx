@@ -267,6 +267,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       exercise: c.exercise,
       gender: genderRef.current,
       lexicon,
+      grammarTip: c.exercise.kind === 'grammar_tip' ? getUnit(unitIdOfLessonId(lessonIdRef.current) ?? '')?.grammarTip : undefined,
       answer: result ? submittedRef.current : undefined,
       result,
     });

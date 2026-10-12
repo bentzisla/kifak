@@ -7,6 +7,7 @@ import { AppText, Button, elevation, space, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
+import { plainHe } from './describe';
 import { keyboardLift } from './keyboard';
 import { rowFromRight } from '../lesson/components/layout';
 
@@ -49,6 +50,8 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
   const reasons = reasonsOf(target);
   const [reason, setReason] = useState<string | null>(null);
   const [note, setNote] = useState('');
+  const [tipOpen, setTipOpen] = useState(false);
+  const tip = target.facts?.tip;
   const scroll = useRef<ScrollView>(null);
 
   // Android back closes the sheet, not the lesson underneath (registered after the player's own listener, so it runs first).
@@ -91,6 +94,31 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
+            {tip ? (
+              <View testID="report-tip" style={[styles.tip, { borderColor: c.border }]}>
+                <Pressable
+                  testID="report-tip-toggle"
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: tipOpen }}
+                  onPress={() => setTipOpen((o) => !o)}
+                  style={styles.tipHead}
+                >
+                  <AppText variant="heSmall" color="primary" style={{ flex: 1, textAlign: 'auto' }}>
+                    {tipOpen ? copy.tipHide : copy.tipShow}
+                  </AppText>
+                </Pressable>
+                {tipOpen ? (
+                  <View testID="report-tip-text" style={{ gap: space.s2 }}>
+                    <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
+                      {plainHe(tip.titleHe)}
+                    </AppText>
+                    <AppText variant="heSmall" style={{ textAlign: 'auto' }}>
+                      {plainHe(tip.bodyHe)}
+                    </AppText>
+                  </View>
+                ) : null}
+              </View>
+            ) : null}
             <View accessibilityRole="radiogroup" style={{ gap: space.s2 }}>
               {reasons.map((r) => {
                 const selected = reason === r;
@@ -172,6 +200,8 @@ const styles = StyleSheet.create({
   // Shrinks when the sheet is taller than the screen (a small phone, the keyboard); the buttons below stay in view.
   body: { flexGrow: 0, flexShrink: 1 },
   bodyContent: { gap: space.s4, paddingBottom: space.s3 },
+  tip: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
+  tipHead: { minHeight: 32, flexDirection: rowFromRight, alignItems: 'center' },
   reason: {
     minHeight: 48,
     flexDirection: rowFromRight,

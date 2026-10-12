@@ -33,4 +33,15 @@ describe('exerciseFacts', () => {
   it('keeps a review session\'s own id', () => {
     expect(exerciseFacts({ ...base, lessonId: 'review.2026-10-10' }).exerciseId).toBe('review.2026-10-10#4');
   });
+
+
+  it('keeps the text of a tip for the sheet, from the card or from the unit', () => {
+    const card: Exercise = { kind: 'tip_card', titleHe: 'כותרת', bodyHe: 'גוף' };
+    expect(exerciseFacts({ ...base, exercise: card }).tip).toEqual({ titleHe: 'כותרת', bodyHe: 'גוף' });
+    const grammar = { kind: 'grammar_tip' } as Exercise;
+    const f = exerciseFacts({ ...base, exercise: grammar, grammarTip: { titleHe: 'טיפ', bodyHe: 'הסבר' } });
+    expect(f.tip).toEqual({ titleHe: 'טיפ', bodyHe: 'הסבר' });
+    expect(f.prompt).toContain('הסבר');
+    expect(exerciseFacts({ ...base, exercise: grammar }).tip).toBeUndefined();
+  });
 });
