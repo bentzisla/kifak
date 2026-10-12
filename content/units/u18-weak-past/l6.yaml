@@ -1,0 +1,142 @@
+id: u18.l6
+type: story
+newItems: []
+reviewItems:
+- w.ta3baan
+- w.mabsoot
+- w.ghurfe
+- w.nom
+- c.eljum3a_illi_fatat
+- w.mbareh
+- w.fi
+- w.elmasa
+- c.sawa
+- w.kaman
+- w.baadeen
+- g.idafa_ta
+- c.naamat
+- c.surt
+- c.saaret
+- c.shu_saar
+exercises:
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: شو صار مبارح؟
+      heTranslit: שוּ צַאר מְבַּארֵח?
+  - speaker: samira
+    text:
+      ar: جودي راحت على حيفا.
+      heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא.
+  - speaker: samira
+    text:
+      ar: هي راحت بالباص.
+      heTranslit: הִיֶּה רַאחַת בִּלְבַּאס.
+  - speaker: samira
+    text:
+      ar: أنا رحت كمان. رحنا سوا.
+      heTranslit: אַנַא רֻחְת כַּמַאן. רֻחְנַא סַוַא.
+  - speaker: samira
+    text:
+      ar: كريم إجا من الشغل.
+      heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל.
+  - speaker: samira
+    text:
+      ar: جودي شافت السوق. أنا شفت الباص.
+      heTranslit: ג'וּדִי שַאפַת אִסּוּא. אַנַא שֻפְת אִלְבַּאס.
+  - speaker: samira
+    text:
+      ar: إحنا شفنا حيفا.
+      heTranslit: אִחְנַא שֻפְנַא חֵיפַא.
+  - speaker: samira
+    text:
+      ar: "جودي قالت: أنا مبسوطة."
+      heTranslit: "ג'וּדִי אָאלַת: אַנַא מַבְּסוּטַה."
+  - speaker: samira
+    text:
+      ar: "أنا قلت: السوق منيح."
+      heTranslit: "אַנַא אֻלְת: אִסּוּא מְנִיח."
+  - speaker: samira
+    text:
+      ar: جودي حكت عربيّ شوي.
+      heTranslit: ג'וּדִי חַכַּת עַרַבִּי שְוַיּ.
+  - speaker: samira
+    text:
+      ar: بعدين المسا جودي صارت تعبانة.
+      heTranslit: בַּעְדֵין אִלְמַסַא ג'וּדִי צַארַת תַּעְבַּאנֶה.
+  - speaker: samira
+    text:
+      ar: جودي إجت من حيفا.
+      heTranslit: ג'וּדִי אִגַ'ת מִן חֵיפַא.
+  - speaker: samira
+    text:
+      ar: هي نامت في غرفة النوم.
+      heTranslit: הִיֶּה נַאמַת פִי ע'ֻרְפִת אִנּוֹם.
+  - speaker: samira
+    text:
+      ar: الجمعة اللي فاتت جودي راحت على عكّا.
+      heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת ג'וּדִי רַאחַת עַלַא עַכַּא.
+- kind: translate_select
+  promptHe: לאן ג'ודי הלכה אתמול?
+  options:
+  - ar: جودي راحت على حيفا
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא
+  - ar: جودي راحت على عكّا
+    heTranslit: ג'וּדִי רַאחַת עַלַא עַכַּא
+  - ar: جودي راحت على البيت
+    heTranslit: ג'וּדִי רַאחַת עַלַא אִלְבֵּית
+  - ar: جودي راحت على الشغل
+    heTranslit: ג'וּדִי רַאחַת עַלַא אִשֻּׁע'וֹל
+  answer: 0
+  explainHe: אתמול ג'ודי הלכה לחיפה, ובשישי שעבר היא הלכה לעכו.
+- kind: listen_select
+  prompt:
+    ar: هي راحت بالباص.
+    heTranslit: הִיֶּה רַאחַת בִּלְבַּאס.
+  options:
+  - הלכה באוטובוס
+  - באה מהעבודה
+  - ישנה
+  - אמרה שהיא שמחה
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: كريم إجا من الشغل.
+    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל.
+  options:
+  - ג'ודי באה מהעבודה
+  - סמירה באה מהעבודה
+  - כרים בא מהעבודה
+  - אף אחד לא בא
+  answer: 2
+- kind: tile_build_he
+  prompt:
+    ar: "جودي قالت: أنا مبسوطة."
+    heTranslit: "ג'וּדִי אָאלַת: אַנַא מַבְּסוּטַה."
+  answerHe: "ג'ודי אמרה: אני שמחה"
+  distractorsHe:
+  - הלכתי
+  - מחר
+  - עייפה
+- kind: tile_build_he
+  prompt:
+    ar: الجمعة اللي فاتت جودي راحت على عكّا.
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת ג'וּדִי רַאחַת עַלַא עַכַּא.
+  answerHe: ביום שישי שעבר ג'ודי הלכה לעכו
+  distractorsHe:
+  - אתמול
+  - לחיפה
+  - מחר
+- kind: speak_respond
+  questionAudio:
+    ar: شو صار مبارح؟
+    heTranslit: שוּ צַאר מְבַּארֵח?
+  promptHe: "ספרו מה קרה אתמול בטיול של ג'ודי: לאן הלכה, מה ראתה, ומה היה בערב."
+  expected:
+  - ar: جودي راحت على حيفا.
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא.
+  - ar: شافت السوق. إحنا شفنا حيفا.
+    heTranslit: שַאפַת אִסּוּא. אִחְנַא שֻפְנַא חֵיפַא.
+  - ar: صارت تعبانة، ونامت.
+    heTranslit: צַארַת תַּעְבַּאנֶה, וְנַאמַת.

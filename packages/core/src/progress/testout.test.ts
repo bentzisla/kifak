@@ -368,7 +368,7 @@ describe('testOutOffer on the real course', () => {
     expect(lessonIds(u01!.skips)).toEqual(['u01.l3', 'u01.l4', 'u01.l5']);
     const u12 = testOutOffer({ bundle, steps: realSteps, completed: done(lessonStep('u12.l1'), lessonStep('u12.l2')), runs: [run('u12.l1'), run('u12.l2')] });
     expect(u12?.target).toEqual({ kind: 'unittest', unitId: 'u12' });
-    expect(lessonIds(u12!.skips)).toEqual(['u12.l3', 'u12.l4', 'u12.l5']);
+    expect(lessonIds(u12!.skips)).toEqual(['u12.l3', 'u12.l4', 'u12.l5', 'u12.l6']);
   });
 
   it('the path has a checkpoint step exactly for the units whose data has a checkpoint', () => {
@@ -431,7 +431,7 @@ describe('buildUnitTest (synthetic)', () => {
     }
   });
 
-  it('never uses intro cards, tips, dialogues, speaking or the exercises of real_life lessons', () => {
+  it('never uses intro cards, tips, dialogues, speaking or the exercises of real_life or story lessons', () => {
     for (const unitId of ['u01', 'u02', 'u04']) {
       for (const seed of ['a', 'b', 'c', 'd']) {
         const lesson = build(unitId, seed)!;
@@ -471,6 +471,10 @@ describe('buildUnitTest (synthetic)', () => {
     expect(build('u06', 'a', eligible(40))!.exercises).toHaveLength(UNIT_TEST_SIZE);
     // A unit made only of a story has no unit test.
     expect(build('u06', 'a', makeBundle([{ id: 'u06', lessons: [lessonData('u06', 1, { prod: 20, rec: 20, type: 'real_life' })] }]))).toBeNull();
+    expect(build('u06', 'a', makeBundle([{ id: 'u06', lessons: [lessonData('u06', 1, { prod: 20, rec: 20, type: 'story' })] }]))).toBeNull();
+    // A story lesson next to ordinary lessons contributes nothing to the test.
+    const withStory = makeBundle([{ id: 'u06', lessons: [1, 2, 3].map((n) => lessonData('u06', n, { prod: 6, rec: 4 })).concat(lessonData('u06', 6, { prod: 20, rec: 20, type: 'story' })) }]);
+    for (const e of build('u06', 'a', withStory)!.exercises) expect(lessonOfTag(e)).not.toBe('u06.l6');
   });
 
   it('lists the lexicon items the exercises test in reviewItems', () => {
@@ -517,12 +521,13 @@ describe('buildUnitTest (real course)', () => {
         const lesson = authored.get(e);
         expect(lesson, `${unit.id} ${e.kind}`).toBeDefined(); // the very same authored object
         expect(lesson!.type).not.toBe('real_life');
+        expect(lesson!.type).not.toBe('story');
         expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'speak', 'speak_respond']).not.toContain(e.kind);
         expect(bundle.course.enabledExerciseKinds).toContain(e.kind);
       }
       // Every lesson that has production exercises contributes.
       const production = (l: Lesson) => l.exercises.filter((e) => PRODUCTION.includes(e.kind)).length;
-      for (const lesson of unit.lessonsData.filter((l) => l.type !== 'real_life' && production(l) > 0)) {
+      for (const lesson of unit.lessonsData.filter((l) => l.type !== 'real_life' && l.type !== 'story' && production(l) > 0)) {
         expect(
           test!.exercises.some((e) => authored.get(e) === lesson),
           `${unit.id} ${lesson.id} contributes`,
@@ -538,7 +543,7 @@ describe('buildUnitTest (real course)', () => {
   it('puts production first: all 12 are production when the unit has 12 or more', () => {
     for (const unit of noCheckpoint) {
       const production = unit.lessonsData
-        .filter((l) => l.type !== 'real_life')
+        .filter((l) => l.type !== 'real_life' && l.type !== 'story')
         .flatMap((l) => l.exercises)
         .filter((e) => PRODUCTION.includes(e.kind));
       const test = buildUnitTest(bundle, unit.id, 's')!;
@@ -609,7 +614,7 @@ describe('testOutCompletion', () => {
   it('on the real course: the remaining lessons of u12 and their newItems', () => {
     const u12 = bundle.units.find((u) => u.id === 'u12')!;
     const result = testOutCompletion({ bundle, steps: realSteps, completed: done(lessonStep('u12.l1'), lessonStep('u12.l2')), unitId: 'u12' });
-    expect(lessonIds(result.steps)).toEqual(['u12.l3', 'u12.l4', 'u12.l5']);
+    expect(lessonIds(result.steps)).toEqual(['u12.l3', 'u12.l4', 'u12.l5', 'u12.l6']);
     const expected = [...new Set(u12.lessonsData.filter((l) => !['u12.l1', 'u12.l2'].includes(l.id)).flatMap((l) => l.newItems))];
     expect(result.newItems).toEqual(expected);
   });

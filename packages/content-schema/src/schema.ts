@@ -128,7 +128,7 @@ export type ExerciseKind = Exercise["kind"];
 
 export const Lesson = z.strictObject({
   id: z.string(),
-  type: z.enum(["intro", "frame", "listening", "grammar", "real_life"]),
+  type: z.enum(["intro", "frame", "listening", "grammar", "real_life", "story"]),
   newItems: z.array(ItemId),
   reviewItems: z.array(ItemId),
   exercises: z.array(Exercise),

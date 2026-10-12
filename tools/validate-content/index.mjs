@@ -13,7 +13,10 @@ import { checkTranslitTree } from './translit-check.mjs';
 
 const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
 const REVIEW_STATUSES = ['draft', 'model_reviewed', 'native_approved'];
-const LESSON_TYPES = ['intro', 'frame', 'listening', 'grammar', 'real_life'];
+const LESSON_TYPES = ['intro', 'frame', 'listening', 'grammar', 'real_life', 'story'];
+// Counted exercises per lesson type (ADR 0013 §2); counted = everything except grammar_tip/tip_card.
+const LESSON_LENGTH = { real_life: [8, 16], story: [6, 10] };
+const DEFAULT_LENGTH = [12, 16];
 const EXERCISE_KINDS = [
   'intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select',
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
@@ -23,7 +26,7 @@ const PRODUCTION_KINDS = new Set([
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
   'speak', 'speak_respond', 'dialogue',
 ]);
-// Ungraded cards: not counted in the 12-16 exercise rule or the production ratio.
+// Ungraded cards: not counted in the exercise-length rule or the production ratio.
 const UNGRADED_EXTRA = new Set(['grammar_tip', 'tip_card']);
 const USER_TASKS = ['speak', 'select', 'tile_build'];
 const ITEM_ID_RE = /^[a-z]+\.[A-Za-z0-9_]+$/;
@@ -389,8 +392,19 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   }
 
   const counted = exercises.filter((e) => !(isObj(e) && UNGRADED_EXTRA.has(e.kind)));
-  if (counted.length < 12 || counted.length > 16) {
-    report.error(file, 'exercises', `Lesson has ${counted.length} exercises excluding grammar_tip/tip_card (must be 12-16)`);
+  const [minLen, maxLen] = LESSON_LENGTH[lesson.type] || DEFAULT_LENGTH;
+  if (counted.length < minLen || counted.length > maxLen) {
+    report.error(file, 'exercises', `Lesson has ${counted.length} exercises excluding grammar_tip/tip_card (must be ${minLen}-${maxLen})`);
+  }
+
+  if (lesson.type === 'story') {
+    if (newItems.length > 0) report.error(file, 'newItems', 'story lesson must have empty newItems (it introduces nothing)');
+    if (exercises.some((e) => isObj(e) && e.kind === 'intro_card')) report.error(file, 'exercises', 'story lesson must not contain intro_card');
+    const dialogues = exercises.filter((e) => isObj(e) && e.kind === 'dialogue');
+    if (dialogues.length !== 1) report.error(file, 'exercises', `story lesson must have exactly one dialogue (has ${dialogues.length})`);
+    else if (!(isObj(counted[0]) && counted[0].kind === 'dialogue')) report.error(file, 'exercises', 'story lesson: the dialogue must be the first counted exercise (only a tip_card may precede it)');
+    const prodBesides = counted.filter((e) => isObj(e) && e.kind !== 'dialogue' && PRODUCTION_KINDS.has(e.kind)).length;
+    if (prodBesides < 2) report.error(file, 'exercises', `story lesson needs at least 2 production exercises besides the dialogue (has ${prodBesides})`);
   }
 
   if (exercises.some((e) => isObj(e) && e.kind === 'grammar_tip') && !(unit && unit.grammarTip)) {
@@ -433,7 +447,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
   const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
   const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
-  if (num >= 2 && denomList.length > 0) {
+  if (num >= 2 && denomList.length > 0 && lesson.type !== 'story') {
     const prod = denomList.filter((e) => PRODUCTION_KINDS.has(e.kind)).length;
     if (prod / denomList.length < 0.5) {
       report.error(file, 'exercises', `Production exercises are ${prod}/${denomList.length} = ${Math.round((100 * prod) / denomList.length)}% (must be >= 50% from L2 onward)`);

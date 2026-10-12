@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 
 import { course, getUnit, useAppStore } from '@/data';
 
-/** Lessons per unit assumed for units that have no content yet (authored units have 5; Sections 5–9 plan 6). */
+/** Lessons per unit assumed for units that have no content yet (authored units have 5 or 6 lessons; Sections 5–9 plan 6). */
 const DEFAULT_LESSONS_PER_UNIT = 5;
 /** Empty sections (none currently; kept as a fallback). */
 const DEFAULT_EMPTY_SECTION_LESSONS = 20;

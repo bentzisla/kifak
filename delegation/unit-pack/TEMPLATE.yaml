@@ -54,7 +54,7 @@ vocab:                          # EVERY new item: translation + transliteration 
 
 lessons:
 - id: l1
-  type: intro                   # intro | frame | listening | grammar | real_life
+  type: intro                   # intro | frame | listening | grammar | real_life | story
   review: []                    # earlier item ids this lesson re-tests
   exercises:                    # 12-16 (intro_card counts; tip_card/grammar_tip do not)
   - {kind: intro_card, item: f.example_X}

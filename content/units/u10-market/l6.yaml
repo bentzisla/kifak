@@ -1,0 +1,169 @@
+id: u10.l6
+type: story
+newItems: []
+reviewItems:
+- c.ahlen
+- c.tfaddal
+- c.shu_biddak
+- c.law_samaht
+- c.tamam
+- c.mish_ghali
+- w.ashra
+- w.shekel
+- w.ghali
+- c.yislamo
+- w.hek
+- w.keelo
+- c.nuss_keelo
+- w.bandora
+- w.khiyar
+- c.addesh_elkeelo
+- c.fi_arkhas
+- c.bikaffi
+- c.yalla
+- w.kees
+- w.habbe
+- c.ta3al
+- c.istanna
+- w.hon
+- w.akka
+- w.ana
+- w.hallaq
+- w.biddo
+- w.kaman
+- w.laa
+- w.fi
+- w.endu
+- w.bas
+- w.ya
+- w.shu
+- w.hada
+- w.rakhees
+- w.khalas
+- w.battikh
+exercises:
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: هاد دكّان أبو سمير في عكا. أنا هون هلّق.
+      heTranslit: הַאד דֻכַּאן אַבּוּ סַמִיר פִי עַכַּא. אַנַא הוֹן הַלַּא.
+  - speaker: abu_samir
+    text:
+      ar: أهلين يا كريم! شو بدّك؟
+      heTranslit: אַהְלֵין יַא כַּרִים! שוּ בִּדַּכּ?
+  - speaker: karim
+    text:
+      ar: "أعطيني كيلو بندورة. قدّيش الكيلو؟"
+      heTranslit: "אַעְטִינִי כִּילוֹ בַּנְדוֹרַה. אַדֵּיש אִלְכִּילוֹ?"
+  - speaker: abu_samir
+    text:
+      ar: "عشرة شيكل."
+      heTranslit: "עַשְׁרַה שֵיכֶּל."
+  - speaker: karim
+    text:
+      ar: "غالي! في أرخص؟"
+      heTranslit: "ע'ַאלִי! פִי אַרְחַ'צ?"
+  - speaker: abu_samir
+    text:
+      ar: "هاد رخيص يا كريم! يلّا، بكفّي."
+      heTranslit: "הַאד רְח'ִיץ יַא כַּרִים! יַלַּא, בִּכַּפִּי."
+  - speaker: karim
+    text:
+      ar: "لأ. أعطيني نص كيلو. مش كيلو!"
+      heTranslit: "לַאא. אַעְטִינִי נֻצּ כִּילוֹ. מִש כִּילוֹ!"
+  - speaker: abu_samir
+    text:
+      ar: "تمام. بدّك خيار؟"
+      heTranslit: "תַמַאם. בִּדַּכּ חִ'יַאר?"
+  - speaker: karim
+    text:
+      ar: "أعطيني حبّة خيار. حبّة، مش كيلو!"
+      heTranslit: "אַעְטִינִי חַבֵּה חִ'יַאר. חַבֵּה, מִש כִּילוֹ!"
+  - speaker: karim
+    text:
+      ar: "قدّيش البطّيخ؟ غالي! في أرخص؟"
+      heTranslit: "אַדֵּיש אִלְבַּטִּיח'? ע'ַאלִי! פִי אַרְחַ'צ?"
+  - speaker: abu_samir
+    text:
+      ar: "يا كريم، استنّى! بكفّي هيك. هاد مش غالي."
+      heTranslit: "יַא כַּרִים, אִסְתַנַּא! בִּכַּפִּי הֵיכּ. הַאד מִש ע'ַאלִי."
+  - speaker: karim
+    text:
+      ar: "وكيس كمان، لو سمحت."
+      heTranslit: "וְכִּיס כַּמַאן, לַו סַמַחְתּ."
+  - speaker: abu_samir
+    text:
+      ar: "تعال، تفضّل. يلّا، خلص."
+      heTranslit: "תַעַאל, תְפַצַּ'ל. יַלַּא, חַ'לַצ."
+  - speaker: karim
+    text:
+      ar: عندي عشرة شيكل بس. يسلمو!
+      heTranslit: עִנְדִי עַשְׁרַה שֵיכֶּל בַּס. יִסְלַמוּ!
+- kind: translate_select
+  promptHe: מה כרים מבקש בהתחלה?
+  options:
+  - ar: أعطيني كيلو بندورة
+    heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה
+  - ar: أعطيني كيلو لحم
+    heTranslit: אַעְטִינִי כִּילוֹ לַחְם
+  - ar: أعطيني كيس
+    heTranslit: אַעְטִינִי כִּיס
+  - ar: أعطيني حبّة بطّيخ
+    heTranslit: אַעְטִינִי חַבֵּה בַּטִּיח'
+  answer: 0
+- kind: translate_select
+  promptHe: מה כרים לוקח במקום קילו עגבניות?
+  options:
+  - ar: كيلو خيار
+    heTranslit: כִּילוֹ חִ'יַאר
+  - ar: نص كيلو
+    heTranslit: נֻצּ כִּילוֹ
+  - ar: كيلو تفاح
+    heTranslit: כִּילוֹ תֻפַּאח
+  - ar: حبّة ليمون
+    heTranslit: חַבֵּה לֵימוּן
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "غالي! في أرخص؟"
+    heTranslit: "ע'ַאלִי! פִי אַרְחַ'צ?"
+  options:
+  - כרים אומר שהאוכל טעים
+  - כרים מבקש מים
+  - כרים אומר שזה יקר ושואל אם יש יותר זול
+  - כרים מבקש את החשבון
+  answer: 2
+- kind: tile_build_he
+  prompt:
+    ar: "أعطيني حبّة خيار. حبّة، مش كيلو!"
+    heTranslit: "אַעְטִינִי חַבֵּה חִ'יַאר. חַבֵּה, מִש כִּילוֹ!"
+  answerHe: תן לי מלפפון אחד. יחידה, לא קילו
+  distractorsHe:
+  - קילו
+  - עגבניות
+  - שקית
+- kind: translate_select
+  promptHe: כמה כסף יש לכרים בסוף?
+  options:
+  - ar: مية شيكل
+    heTranslit: מִיֶּה שֵיכֶּל
+  - ar: خمسة شيكل
+    heTranslit: ח'ַמְסֶה שֵיכֶּל
+  - ar: عشرة شيكل
+    heTranslit: עַשְׁרַה שֵיכֶּל
+  - ar: عشرين شيكل
+    heTranslit: עִשְׁרִין שֵיכֶּל
+  answer: 2
+- kind: speak_respond
+  questionAudio:
+    ar: شو بدّو كريم؟
+    heTranslit: שוּ בִּדּוֹ כַּרִים?
+  promptHe: ספרו בקצרה מה כרים רוצה במכולת, ומה הוא אומר על המחיר.
+  expected:
+  - ar: كريم بدّو بندورة. غالي! في أرخص.
+    heTranslit: כַּרִים בִּדּוֹ בַּנְדוֹרַה. ע'ַאלִי! פִי אַרְחַ'צ.
+  - ar: أعطيني نص كيلو. مش كيلو.
+    heTranslit: אַעְטִינִי נֻצּ כִּילוֹ. מִש כִּילוֹ.
+  - ar: كريم بدّو حبّة خيار وكيس. عنده عشرة شيكل.
+    heTranslit: כַּרִים בִּדּוֹ חַבֵּה חִ'יַאר וְכִּיס. עִנְדוֹ עַשְׁרַה שֵיכֶּל.
