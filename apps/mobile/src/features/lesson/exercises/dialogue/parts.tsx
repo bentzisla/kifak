@@ -26,15 +26,18 @@ export function Avatar({
   label,
   size = 32,
   talking = false,
+  tint,
 }: {
   id: string;
   label: string;
   size?: number;
   talking?: boolean;
+  /** A colour of its own (a story gives each of its two characters one); defaults to the dialogue's `speakerTint`. */
+  tint?: string;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const bg = speakerTint(id, c);
+  const bg = tint ?? speakerTint(id, c);
   const initial = avatarInitial(id, label);
   return (
     <View

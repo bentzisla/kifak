@@ -18,6 +18,7 @@ import {
   isCorrectRunMilestone,
   isFinished,
   isReviewLessonId,
+  opensNoFeedbackSheet,
   progress,
   submit,
   unitIdOfLessonId,
@@ -40,6 +41,7 @@ import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
 import { AppText, Button, Screen, space, useTheme } from '@/ui';
 
 import { ExerciseView } from './exercises';
+import type { ExerciseFooter } from './types';
 import { ExitDialog } from './components/ExitDialog';
 import { FeedbackSheet } from './components/FeedbackSheet';
 import { ExplanationSheet } from './components/ExplanationSheet';
@@ -53,7 +55,9 @@ import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } f
 import { useLastResult } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
-const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'speak_respond', 'dialogue']);
+const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'speak_respond', 'dialogue', 'story']);
+/** Kinds that pace themselves and own the button in the fixed bottom bar (they report it with `setFooter`). */
+const OWNS_FOOTER = new Set(['dialogue', 'story']);
 /** Kinds that offer "לא יודע" (docs/screens/lesson-player.md §3 E / E2). */
 const DONT_KNOW = new Set(['type_translit', 'type_ar', 'listen_type']);
 
@@ -108,6 +112,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const reportsOn = useReportsAvailable();
   /** Session-level "I can't speak now": speak exercises are answered `self ok` automatically for the rest of the lesson. */
   const [skipSpeaking, setSkipSpeaking] = useState(false);
+  /** Sound is off for the session: the preference, or "I can't listen now" pressed in this lesson. */
+  const [cantListen, setCantListen] = useState(false);
+  const skipListening = !prefs.audioOn || cantListen;
   const [exitOpen, setExitOpen] = useState(false);
   /** The last ungraded card the learner passed; reopened read-only in a sheet (engine state is untouched). */
   const [lastExplanation, setLastExplanation] = useState<LastExplanation | null>(null);
@@ -121,6 +128,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   }
   const finishing = useRef(false);
   const scroll = useRef<ScrollView>(null);
+  const scrollToEnd = useCallback(() => scroll.current?.scrollToEnd({ animated: true }), []);
 
   // Arabic shared by several lexicon items is graded as the one this lesson has already introduced (BUG-06).
   const ctx = useMemo(
@@ -168,6 +176,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     if (one) return [one];
     return lookupHomographGlosses({ token, lexicon, introducedIds, lessonOrder: order, gender, conceal });
   }, [introducedIds, gender, conceal, cur, order]);
+  // The bottom-bar button of a paced exercise (dialogue, story). Keyed by the showing, so a button left over from the
+  // previous exercise is never shown for the next one.
+  const [footerState, setFooterState] = useState<{ showing: string; footer: ExerciseFooter | null }>({ showing: '', footer: null });
+  const setFooter = useCallback((footer: ExerciseFooter | null) => setFooterState({ showing, footer }), [showing]);
+  const footer = footerState.showing === showing ? footerState.footer : null;
   const [hint, setHint] = useState<GlossHint | null>(null);
   const hintRef = useRef(hint);
   hintRef.current = hint;
@@ -184,8 +197,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     setHint(null);
   }, [session.cursor, session.phase]);
   const glossApi = useMemo(
-    () => ({ lookup: lookupGloss, activeId: hint?.id ?? null, toggle: toggleGloss }),
-    [lookupGloss, hint, toggleGloss],
+    () => ({ lookup: lookupGloss, activeId: hint?.id ?? null, toggle: toggleGloss, dismiss: dismissGloss }),
+    [lookupGloss, hint, toggleGloss, dismissGloss],
   );
 
   // ---- engine wiring -------------------------------------------------------------------------------
@@ -198,21 +211,27 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       submittedRef.current = a;
       setSession(state);
       // A run milestone (same condition as the feedback sheet's celebration) fires its own pattern instead of the plain one.
-      const kind = current(s)?.exercise.kind;
-      const milestone =
-        result.verdict === 'correct' && !result.skipped && kind !== 'match_pairs' && kind !== 'dialogue' && isCorrectRunMilestone(state.correctRun);
-      (milestone ? streakHaptic : result.verdict === 'correct' ? correctHaptic : result.verdict === 'almost' ? almostHaptic : wrongHaptic)();
+      const exercise = current(s)!.exercise;
+      const kind = exercise.kind;
+      // A story and a dialogue with no learner line have no verdict to buzz about (a story buzzes per check, inside itself).
+      if (!opensNoFeedbackSheet(exercise)) {
+        const milestone =
+          result.verdict === 'correct' && !result.skipped && kind !== 'match_pairs' && kind !== 'dialogue' && isCorrectRunMilestone(state.correctRun);
+        (milestone ? streakHaptic : result.verdict === 'correct' ? correctHaptic : result.verdict === 'almost' ? almostHaptic : wrongHaptic)();
+      }
       return result;
     },
     [ctx],
   );
 
+  /** `goNext`, for the answers that open no feedback sheet and go straight on (declared before the handler that uses it). */
+  const goNextRef = useRef<() => void>(() => undefined);
   const handleAnswerChange = useCallback(
     (a: Answer | undefined) => {
       answerRef.current = a;
       setAnswer(a);
-      const kind = current(sessionRef.current)?.exercise.kind;
-      if (a && kind && AUTO_SUBMIT.has(kind)) doSubmit(a);
+      const exercise = current(sessionRef.current)?.exercise;
+      if (a && exercise && AUTO_SUBMIT.has(exercise.kind) && doSubmit(a) && opensNoFeedbackSheet(exercise)) goNextRef.current();
     },
     [doSubmit],
   );
@@ -231,6 +250,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     setAnswer(undefined);
     setSession(next);
   }, []);
+  goNextRef.current = goNext;
 
   const handleCantSpeak = useCallback(() => {
     setSkipSpeaking(true);
@@ -243,6 +263,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   }, []);
 
   const handleCantListen = useCallback(() => {
+    setCantListen(true);
     const next = skipListeningFromHere(sessionRef.current);
     sessionRef.current = next;
     answerRef.current = undefined;
@@ -347,7 +368,6 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           style={styles.flex}
           contentContainerStyle={styles.body}
           keyboardShouldPersistTaps="handled"
-          onContentSizeChange={() => kind === 'dialogue' && scroll.current?.scrollToEnd({ animated: true })}
         >
           {cur?.warmup ? <WarmupChip /> : null}
           {lastExplanation && session.phase === 'answering' && showBackChip(session.cursor, lastExplanation.cursor) ? (
@@ -370,6 +390,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               onCantSpeak={handleCantSpeak}
               onCantListen={handleCantListen}
               onIntraProgress={setIntra}
+              setFooter={setFooter}
+              scrollToEnd={scrollToEnd}
+              skipListening={skipListening}
             />
           ) : (
             <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
@@ -401,6 +424,12 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           <View style={styles.bar}>
             <Button title="המשך" fullWidth testID="continue" onPress={goNext} />
           </View>
+        ) : cur && kind && OWNS_FOOTER.has(kind) ? (
+          footer ? (
+            <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>
+              <Button title={footer.label} fullWidth disabled={footer.disabled} testID={footer.testID} onPress={footer.onPress} />
+            </View>
+          ) : null
         ) : cur && !auto ? (
           <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>
             {kind && DONT_KNOW.has(kind) && (
