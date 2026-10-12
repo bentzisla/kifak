@@ -123,7 +123,7 @@ exercises:
     heTranslit: רֻחְת, אִנְשַאלְלַה.
   answer: 1
 - kind: translate_select
-  promptHe: מדברים עם גבר. {אני מבטיח|אני מבטיחה} לו שאבוא.
+  promptHe: "{אני מבטיח|אני מבטיחה} לו שאבוא (מדברים עם גבר)"
   options:
   - ar: رح أجي، إن شاء الله.
     heTranslit: רַח אַגִ'י, אִנְשַאלְלַה.
