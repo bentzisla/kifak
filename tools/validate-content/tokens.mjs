@@ -234,6 +234,11 @@ export function checkLessonTokenComposition(lesson, file, knownStems, warn) {
           if (l && Array.isArray(l.distractors)) list(l.distractors, `${where}.lines[${li}].distractors`);
         });
         break;
+      case 'story':
+        (ex.lines || []).forEach((l, li) => {
+          if (l && l.check && l.check.kind === 'build') list(l.check.distractors, `${where}.lines[${li}].check.distractors`);
+        });
+        break;
       default:
     }
   });

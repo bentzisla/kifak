@@ -20,7 +20,7 @@ const DEFAULT_LENGTH = [12, 16];
 const EXERCISE_KINDS = [
   'intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select',
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
-  'match_pairs', 'fill_gap', 'speak', 'speak_respond', 'what_would_you_say', 'dialogue',
+  'match_pairs', 'fill_gap', 'speak', 'speak_respond', 'what_would_you_say', 'dialogue', 'story',
 ];
 const PRODUCTION_KINDS = new Set([
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
@@ -140,6 +140,9 @@ function lintExerciseStrings(ex, where, file, bl, report) {
     case 'dialogue':
       (ex.lines || []).forEach((l, i) => isObj(l) && lintList(l.distractors, `${where}.lines[${i}].distractors`));
       break;
+    case 'story':
+      (ex.lines || []).forEach((l, i) => isObj(l) && isObj(l.check) && l.check.kind === 'build' && lintList(l.check.distractors, `${where}.lines[${i}].check.distractors`));
+      break;
     default:
   }
 }
@@ -150,7 +153,9 @@ function checkArTexts(node, where, file, report) {
   if (Array.isArray(node)) {
     node.forEach((v, i) => checkArTexts(v, `${where}[${i}]`, file, report));
   } else if (isObj(node)) {
-    if (typeof node.ar === 'string' && !('note' in node && !('heTranslit' in node)) && !isStr(node.heTranslit)) {
+    // A story phrase is {ar, he} (a translation of part of a line), not an ArText.
+    const isPhrase = typeof node.ar === 'string' && typeof node.he === 'string' && !('heTranslit' in node);
+    if (typeof node.ar === 'string' && !isPhrase && !('note' in node && !('heTranslit' in node)) && !isStr(node.heTranslit)) {
       report.error(file, where, `ArText "${node.ar}" missing heTranslit`);
     }
     if ('heTranslit' in node && typeof node.ar !== 'string') report.error(file, where, `ArText missing ar`);
@@ -312,6 +317,84 @@ function warnFragmentOptions(ctx, file, ex, where) {
   }
 }
 
+// ADR 0014 §1.
+const STORY_LINES = [8, 12];
+const STORY_MAX_NARRATOR = 3;
+const STORY_CHECKS = [2, 4];
+const STORY_MIN_NOT_BUILD = 2;
+const STORY_MEANING_OPTIONS = [3, 4];
+const STORY_REPLY_DISTRACTORS = [2, 3];
+const STORY_BUILD_WORDS = [3, 8];
+const STORY_PHRASES = [1, 3];
+const inRange = (n, [lo, hi]) => n >= lo && n <= hi;
+
+function validateStory(ctx, file, ex, where) {
+  const { report } = ctx;
+  for (const key of ['titleHe', 'sceneHe']) {
+    if (!isStr(ex[key])) report.error(file, `${where}.${key}`, `story needs a non-empty ${key}`);
+  }
+  if (!Array.isArray(ex.lines)) return report.error(file, where, 'story needs lines');
+  const n = ex.lines.length;
+  if (!inRange(n, STORY_LINES)) report.error(file, where, `story has ${n} lines (must be ${STORY_LINES[0]}-${STORY_LINES[1]})`);
+  const speakers = [];
+  let narrators = 0;
+  const checks = [];
+  ex.lines.forEach((l, i) => {
+    const lw = `${where}.lines[${i}]`;
+    if (!isObj(l)) return report.error(file, lw, 'Story line is not an object');
+    if (!isStr(l.speaker)) report.error(file, lw, 'Story line missing speaker');
+    else if (l.speaker === 'narrator') narrators++;
+    else {
+      if (!speakers.includes(l.speaker)) speakers.push(l.speaker);
+      if (!ctx.characters.has(l.speaker)) report.error(file, `${lw}.speaker`, `Unknown speaker "${l.speaker}" (not in characters.yaml)`);
+    }
+    if (!isObj(l.text)) report.error(file, lw, 'Story line missing text (ArText)');
+    else if (l.text.byGender !== undefined) report.error(file, `${lw}.text`, 'story line text must not have byGender (nobody addresses the learner)');
+    if (!Array.isArray(l.phrases) || !inRange(l.phrases.length, STORY_PHRASES)) {
+      report.error(file, `${lw}.phrases`, `story line needs ${STORY_PHRASES[0]}-${STORY_PHRASES[1]} phrases (has ${Array.isArray(l.phrases) ? l.phrases.length : 0})`);
+    } else {
+      l.phrases.forEach((p, j) => {
+        if (!isObj(p) || !isStr(p.ar) || !isStr(p.he)) report.error(file, `${lw}.phrases[${j}]`, 'phrase needs non-empty ar and he');
+      });
+      const joined = l.phrases.map((p) => (isObj(p) && typeof p.ar === 'string' ? p.ar : '')).join(' ');
+      if (isObj(l.text) && typeof l.text.ar === 'string' && joined !== l.text.ar) {
+        report.error(file, `${lw}.phrases`, `phrases joined by a space ("${joined}") must equal text.ar ("${l.text.ar}")`);
+      }
+    }
+    if (l.check !== undefined) checks.push({ line: l, i, lw });
+  });
+  if (narrators > STORY_MAX_NARRATOR) report.error(file, where, `story has ${narrators} narrator lines (max ${STORY_MAX_NARRATOR})`);
+  if (speakers.length !== 2) report.error(file, where, `story must have exactly 2 speakers besides narrator (has ${speakers.length}: ${speakers.join(', ') || 'none'})`);
+
+  if (!inRange(checks.length, STORY_CHECKS)) report.error(file, where, `story has ${checks.length} checks (must be ${STORY_CHECKS[0]}-${STORY_CHECKS[1]})`);
+  const notBuild = checks.filter((c) => !(isObj(c.line.check) && c.line.check.kind === 'build')).length;
+  if (checks.length > 0 && notBuild < STORY_MIN_NOT_BUILD) {
+    report.error(file, where, `story needs at least ${STORY_MIN_NOT_BUILD} checks that are not build (has ${notBuild}), so a learner with sound off still has them`);
+  }
+  for (const { line, i, lw } of checks) {
+    const c = line.check;
+    const cw = `${lw}.check`;
+    if (!isObj(c)) { report.error(file, cw, 'check is not an object'); continue; }
+    if (c.kind === 'meaning') {
+      if (!Array.isArray(c.optionsHe) || !inRange(c.optionsHe.length, STORY_MEANING_OPTIONS) || !c.optionsHe.every(isStr)) {
+        report.error(file, cw, `meaning check needs ${STORY_MEANING_OPTIONS[0]}-${STORY_MEANING_OPTIONS[1]} non-empty optionsHe`);
+      } else if (!Number.isInteger(c.answer) || c.answer < 0 || c.answer >= c.optionsHe.length) {
+        report.error(file, `${cw}.answer`, `meaning check answer must be an index in 0..${c.optionsHe.length - 1} (got ${JSON.stringify(c.answer)})`);
+      }
+    } else if (c.kind === 'reply') {
+      if (!Array.isArray(c.distractors) || !inRange(c.distractors.length, STORY_REPLY_DISTRACTORS)) {
+        report.error(file, cw, `reply check needs ${STORY_REPLY_DISTRACTORS[0]}-${STORY_REPLY_DISTRACTORS[1]} distractors (has ${Array.isArray(c.distractors) ? c.distractors.length : 0})`);
+      }
+      if (line.speaker === 'narrator') report.error(file, cw, 'reply check must not be on a narrator line');
+      if (i === 0) report.error(file, cw, 'reply check must not be on the first line');
+    } else if (c.kind === 'build') {
+      const words = isObj(line.text) && typeof line.text.ar === 'string' ? line.text.ar.trim().split(/\s+/).filter(Boolean).length : 0;
+      if (!inRange(words, STORY_BUILD_WORDS)) report.error(file, cw, `build check needs a line of ${STORY_BUILD_WORDS[0]}-${STORY_BUILD_WORDS[1]} words (has ${words})`);
+      if (c.distractors !== undefined && !(Array.isArray(c.distractors) && c.distractors.every(isStr))) report.error(file, `${cw}.distractors`, 'build distractors must be an array of strings');
+    } else report.error(file, `${cw}.kind`, `Unknown story check kind "${c.kind}"`);
+  }
+}
+
 function validateExercise(ctx, file, ex, where) {
   const { report } = ctx;
   if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
@@ -359,6 +442,9 @@ function validateExercise(ctx, file, ex, where) {
     case 'tip_card':
       if (!isStr(ex.titleHe) || !isStr(ex.bodyHe)) report.error(file, where, 'tip_card needs titleHe and bodyHe');
       break;
+    case 'story':
+      validateStory(ctx, file, ex, where);
+      break;
     case 'dialogue':
       if (!Array.isArray(ex.lines) || ex.lines.length === 0) report.error(file, where, 'dialogue needs lines');
       else {
@@ -367,6 +453,18 @@ function validateExercise(ctx, file, ex, where) {
       }
       break;
     default:
+  }
+}
+
+const STORY_QUESTION_KINDS = ['translate_select', 'read_select', 'listen_select'];
+
+/** ADR 0014 §2: [tip_card], story, translate_select | read_select | listen_select, speak_respond. */
+function validateStoryLessonShape(ctx, file, exercises) {
+  const kinds = exercises.map((e) => (isObj(e) ? e.kind : '?'));
+  const body = kinds[0] === 'tip_card' ? kinds.slice(1) : kinds;
+  const ok = body.length === 3 && body[0] === 'story' && STORY_QUESTION_KINDS.includes(body[1]) && body[2] === 'speak_respond';
+  if (!ok) {
+    ctx.report.error(file, 'exercises', `story lesson must hold exactly: [tip_card], story, one of ${STORY_QUESTION_KINDS.join('/')}, speak_respond (has ${kinds.join(', ')})`);
   }
 }
 
@@ -392,19 +490,23 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   }
 
   const counted = exercises.filter((e) => !(isObj(e) && UNGRADED_EXTRA.has(e.kind)));
+  // ADR 0014 §2: a story lesson that holds a `story` exercise has an exact list instead of a length range.
+  const newStoryForm = lesson.type === 'story' && exercises.some((e) => isObj(e) && e.kind === 'story');
   const [minLen, maxLen] = LESSON_LENGTH[lesson.type] || DEFAULT_LENGTH;
-  if (counted.length < minLen || counted.length > maxLen) {
+  if (!newStoryForm && (counted.length < minLen || counted.length > maxLen)) {
     report.error(file, 'exercises', `Lesson has ${counted.length} exercises excluding grammar_tip/tip_card (must be ${minLen}-${maxLen})`);
   }
 
   if (lesson.type === 'story') {
     if (newItems.length > 0) report.error(file, 'newItems', 'story lesson must have empty newItems (it introduces nothing)');
     if (exercises.some((e) => isObj(e) && e.kind === 'intro_card')) report.error(file, 'exercises', 'story lesson must not contain intro_card');
+    if (newStoryForm) validateStoryLessonShape(ctx, file, exercises);
     const dialogues = exercises.filter((e) => isObj(e) && e.kind === 'dialogue');
-    if (dialogues.length !== 1) report.error(file, 'exercises', `story lesson must have exactly one dialogue (has ${dialogues.length})`);
+    if (newStoryForm) { /* the old-form dialogue rules below do not apply */ }
+    else if (dialogues.length !== 1) report.error(file, 'exercises', `story lesson must have exactly one dialogue (has ${dialogues.length})`);
     else if (!(isObj(counted[0]) && counted[0].kind === 'dialogue')) report.error(file, 'exercises', 'story lesson: the dialogue must be the first counted exercise (only a tip_card may precede it)');
     const prodBesides = counted.filter((e) => isObj(e) && e.kind !== 'dialogue' && PRODUCTION_KINDS.has(e.kind)).length;
-    if (prodBesides < 2) report.error(file, 'exercises', `story lesson needs at least 2 production exercises besides the dialogue (has ${prodBesides})`);
+    if (!newStoryForm && prodBesides < 2) report.error(file, 'exercises', `story lesson needs at least 2 production exercises besides the dialogue (has ${prodBesides})`);
   }
 
   if (exercises.some((e) => isObj(e) && e.kind === 'grammar_tip') && !(unit && unit.grammarTip)) {

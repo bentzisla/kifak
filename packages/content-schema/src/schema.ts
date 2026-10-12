@@ -63,6 +63,29 @@ export const DialogueLine = z.strictObject({
 });
 export type DialogueLine = z.infer<typeof DialogueLine>;
 
+// A check inside a story (ADR 0014 §1). `meaning` is asked after its line is shown; `reply` before it (the line's own
+// text is the right option, `distractors` are the wrong ones); `build` plays the line with its text hidden.
+export const StoryCheck = z.discriminatedUnion("kind", [
+  z.strictObject({
+    kind: z.literal("meaning"),
+    promptHe: z.string().optional(),
+    optionsHe: z.array(z.string()),
+    answer: z.number().int().nonnegative(),
+  }),
+  z.strictObject({ kind: z.literal("reply"), distractors: z.array(ArText) }),
+  z.strictObject({ kind: z.literal("build"), distractors: z.array(z.string()).optional() }),
+]);
+export type StoryCheck = z.infer<typeof StoryCheck>;
+
+export const StoryLine = z.strictObject({
+  speaker: z.string(), // a character id, or "narrator"
+  text: ArText, // the whole line; no byGender (nobody addresses the learner)
+  // 1-3 Hebrew phrase translations; the `ar` values joined by one space equal `text.ar`.
+  phrases: z.array(z.strictObject({ ar: z.string(), he: z.string() })),
+  check: StoryCheck.optional(),
+});
+export type StoryLine = z.infer<typeof StoryLine>;
+
 export const SpeakingChallenge = z.strictObject({
   promptHe: z.string(),
   turns: z.array(DialogueLine),
@@ -122,6 +145,7 @@ export const Exercise = z.discriminatedUnion("kind", [
   ex("speak_respond", { questionAudio: ArText, expected: z.array(ArText).min(1), promptHe: z.string() }),
   ex("what_would_you_say", { situationHe: z.string(), options: z.array(ArText), answer: idx }),
   ex("dialogue", { lines: z.array(DialogueLine) }),
+  ex("story", { titleHe: z.string(), sceneHe: z.string(), lines: z.array(StoryLine) }),
 ]);
 export type Exercise = z.infer<typeof Exercise>;
 export type ExerciseKind = Exercise["kind"];
