@@ -5,6 +5,7 @@
 // "answer by the authored list", so the page runs with window.__E2E_PLAIN__ (features/lesson/e2e.ts); the real flow
 // without the flag is what challenge.web.mjs plays.
 import { chromium } from 'playwright';
+import { isNarration, playNarration, playStory } from './lib/story.mjs';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -87,7 +88,11 @@ const tapAll = async (selector) => {
   for (let i = 0; i < n; i++) await l.nth(i).click({ timeout: 3000 }).catch(() => {});
 };
 const tapAudio = () => tapAll('[data-testid="audio"], [data-testid="native-audio"], [data-testid^="option-audio-"], [data-testid="example-audio"], [data-testid^="dialogue-replay-"]');
-const audioProblems = () => p.evaluate(() => (window.__audioTrace || []).filter((e) => e.via !== 'bundled'));
+// Lines of a rewritten story have no mp3 until tools/tts-azure has made them (ADR 0014 §7): they are not a failure here.
+const strip0 = (t) => t.replace(/[ً-ٰٟ،؟?!.,\s]/g, '');
+const pendingStoryClips = new Set(units.flatMap((u) => u.lessonsData).flatMap((l) => l.exercises).filter((e) => e.kind === 'story')
+  .flatMap((e) => e.lines.flatMap((l) => [l.text, ...(l.check?.kind === 'reply' ? l.check.distractors : [])].map((t) => strip0(t.ar)))));
+const audioProblems = async () => (await p.evaluate(() => (window.__audioTrace || []).filter((e) => e.via !== 'bundled'))).filter((e) => !pendingStoryClips.has(strip0(e.text)));
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
@@ -108,7 +113,9 @@ async function playLesson(lesson) {
         }
         case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;
         case 'speak': case 'speak_respond': await click('self-ok'); break;
+        case 'story': await playStory({ p, ex, click, pause, tiles, rg }); continue;
         case 'dialogue':
+          if (isNarration(ex)) { await playNarration({ p }); continue; }
           for (const line of ex.lines) {
             if (!line.userTask) continue;
             await awaitTask(line);

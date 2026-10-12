@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { isNarration, playNarration, playStory } from './story.mjs';
 
 /** A static server over `<here>/../dist-web` (the single-page app falls back to index.html). */
 export function serveDist(here) {
@@ -165,7 +166,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     if (state.warmupSlots[lessonId] > 12) throw new Error('more than 12 warm-up showings in one lesson');
   }
   // Some control of the lesson on screen: only then is the chip (rendered with the exercise) worth looking for.
-  const anySlot = () => p.locator(['continue', 'option-0', 'pair-ar-0', 'self-ok', 'typing-input', 'tile-0', 'dialogue-next'].map(sel).join(', ')).first().waitFor({ timeout: 10000 });
+  const anySlot = () => p.locator(['continue', 'option-0', 'pair-ar-0', 'self-ok', 'typing-input', 'tile-0', 'dialogue-next', 'story-start'].map(sel).join(', ')).first().waitFor({ timeout: 10000 });
   const drainWarmups = async (lessonId) => { await anySlot(); while (await visible('warmup-chip')) { await solveWarmupSlot(lessonId); await anySlot(); } };
 
   // ---- the lesson's own exercises (authored list; a challenge level may have re-presented some of them) --------------
@@ -193,7 +194,9 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
       }
       case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;
       case 'speak': case 'speak_respond': await click('self-ok'); break;
+      case 'story': await playStory({ p, ex, click, pause, tiles, rg }); return;
       case 'dialogue':
+        if (isNarration(ex)) { await playNarration({ p }); return; }
         for (const line of ex.lines) {
           if (!line.userTask) continue;
           await awaitTask(line);
