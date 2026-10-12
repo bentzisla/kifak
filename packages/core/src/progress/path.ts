@@ -31,6 +31,7 @@ export const LESSON_TYPE_HE = {
   listening: 'שמיעה',
   grammar: 'דקדוק',
   real_life: 'מהחיים',
+  story: 'סיפור',
 } as const;
 
 export type LessonTypeHe = keyof typeof LESSON_TYPE_HE;

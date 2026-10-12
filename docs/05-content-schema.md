@@ -74,10 +74,10 @@ interface Unit {
 
 interface Lesson {
   id: string;                  // "u01.l1"
-  type: "intro" | "frame" | "listening" | "grammar" | "real_life";
+  type: "intro" | "frame" | "listening" | "grammar" | "real_life" | "story";
   newItems: ItemId[];          // ≤ 7
   reviewItems: ItemId[];
-  exercises: Exercise[];       // 12–16; app may inject SRS reviews at runtime
+  exercises: Exercise[];       // 12–16 (real_life 8–16, story 6–10, ADR 0013); app may inject SRS reviews at runtime
 }
 
 type Exercise =
@@ -128,7 +128,7 @@ author/LLM writes YAML ─▶ validate-content (schema + lint + pedagogy rules)
 ### Validator rules (all must pass in CI)
 - Schema valid; all `ItemId` references resolve.
 - Every item tested in a lesson appears earlier as `intro_card` or in `introducedIn` ≤ current lesson.
-- `newItems.length ≤ 7`; `exercises.length` in 12..16 (excluding `grammar_tip`); production exercises ≥ 50% from L2 onward, where the denominator excludes `intro_card` and `grammar_tip`.
+- `newItems.length ≤ 7`; `exercises.length` (excluding `grammar_tip` and `tip_card`) in 12..16, for `real_life` 8..16 and for `story` 6..10 (ADR 0013); production exercises ≥ 50% from L2 onward, where the denominator excludes `intro_card` and `grammar_tip`. A `story` lesson has empty `newItems`, no `intro_card`, exactly one `dialogue` that is its first counted exercise, no production ratio, and at least 2 production exercises besides the dialogue.
 - Every item in `newItems` has its own `intro_card` in that lesson.
 - No MSA blocklist hit in any `ar` field (except inside `msaContrast`).
 - Every `ar` in lessons is either a lexicon item or composed only of lexicon tokens known at that point, plus character names from `characters.yaml` (`nameAr`, incl. أبو/أم compounds) (token check with clitic splitting: و، ب، ل، ال، ـي، ـك، ـو، ـها، ـنا، ـكم، ـهم).

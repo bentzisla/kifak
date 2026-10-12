@@ -117,25 +117,29 @@ describe('createSession with challenge levels', () => {
     }
   });
 
-  it('never transforms real_life lessons, checkpoints, reviews or unit tests', () => {
+  it('never transforms real_life or story lessons, checkpoints, reviews or unit tests', () => {
     const untouched = (l: Lesson, opts?: Parameters<typeof createSession>[2]) => {
       const s = createSession(l, open, { levels: uniform(3), lexicon, ...opts });
       expect(s.exercises.map((x) => x.exercise)).toEqual(l.exercises);
       expect(s.exercises.every((x) => x.originalKind === undefined && x.ui === undefined)).toBe(true);
     };
     untouched(lessonOf([translate, tiles, listen], { type: 'real_life' }));
+    untouched(lessonOf([translate, tiles, listen], { type: 'story' }));
     untouched(lessonOf([translate, tiles, listen], { id: 'review.2026-10-05' }));
     untouched(lessonOf([translate, tiles, listen], { id: 'checkpoint.u01', type: 'listening' }));
     // A unit test (ADR 0008 §6) is a synthetic `frame` lesson that tests the authored exercises as they are.
     untouched(lessonOf([translate, tiles, listen], { id: 'unittest.u12', type: 'frame' }));
     // The caller's lessonType wins over the lesson's own.
     untouched(lessonOf([translate, tiles, listen], { type: 'frame' }), { lessonType: 'real_life' });
+    untouched(lessonOf([translate, tiles, listen], { type: 'frame' }), { lessonType: 'story' });
     // ... and a real_life lesson with a different lessonType is transformed.
     const s = createSession(lessonOf([translate], { type: 'real_life' }), open, { levels: uniform(3), lexicon, lessonType: 'frame' });
     expect(s.exercises[0]!.exercise.kind).toBe('type_ar');
+    const st = createSession(lessonOf([translate], { type: 'story' }), open, { levels: uniform(3), lexicon, lessonType: 'frame' });
+    expect(st.exercises[0]!.exercise.kind).toBe('type_ar');
   });
 
-  it('the real course: real_life lessons and checkpoints are untouched, every other lesson stays playable', () => {
+  it('the real course: real_life and story lessons and checkpoints are untouched, every other lesson stays playable', () => {
     const units = bundle.units;
     let transformedSlots = 0;
     let untouchedSlots = 0;
@@ -146,7 +150,7 @@ describe('createSession with challenge levels', () => {
       for (const lesson of lessons) {
         const opts = { levels: uniform(3), lexicon: bundle.lexicon };
         const s = createSession(lesson, open, opts);
-        if (lesson.type === 'real_life') {
+        if (lesson.type === 'real_life' || lesson.type === 'story') {
           expect(s.exercises.map((x) => x.exercise), lesson.id).toEqual(lesson.exercises);
           untouchedSlots += s.exercises.length;
           continue;

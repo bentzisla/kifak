@@ -8,7 +8,7 @@
 - `content/units/u01-greetings/` — exemplar YAML (match style).
 
 ## Rules
-- 12–16 exercises per lesson; each new item gets an `intro_card` before it's tested.
+- 12–16 exercises per lesson (`real_life` 8–16; `story` 6–10: no new items, no `intro_card`, exactly one `dialogue` first, ≥ 2 production exercises besides it; ADR 0013); each new item gets an `intro_card` before it's tested.
 - Use only the kinds in `content/course.yaml` → `enabledExerciseKinds`.
 - From L2 on, ≥ 50% production exercises (`tile_build`, `tile_build_he`, `type_ar`, `type_translit`, `listen_type`, `speak`, `speak_respond`, `dialogue` with speak/tile tasks).
 - A `dialogue` has **at most two unique speakers** (typically `user` + one character). Do not add a third talking person.

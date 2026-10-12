@@ -131,13 +131,13 @@ interface LessonPool {
   recognition: Candidate[];
 }
 
-/** Eligible exercises per lesson of the unit; `real_life` lessons (stories, many valid answers) contribute none. */
+/** Eligible exercises per lesson of the unit; `real_life` and `story` lessons (many valid answers) contribute none. */
 function unitTestPools(bundle: CourseBundle, unitId: string): LessonPool[] {
   const unit = bundle.units.find((u) => u.id === unitId);
   if (!unit) return [];
   const enabled = new Set<string>(bundle.course.enabledExerciseKinds);
   return unit.lessonsData
-    .filter((lesson) => lesson.type !== 'real_life')
+    .filter((lesson) => lesson.type !== 'real_life' && lesson.type !== 'story')
     .map((lesson) => {
       const pool: LessonPool = { production: [], recognition: [] };
       for (const exercise of lesson.exercises) {
@@ -154,7 +154,7 @@ function unitTestPools(bundle: CourseBundle, unitId: string): LessonPool[] {
  * type_translit, listen_type) first, spread round-robin over the lessons that have some, then, when fewer than that
  * exist, recognition exercises (translate_select, listen_select, match_pairs ...) the same way. The picks and the
  * final order are a seeded shuffle, so the same seed gives the same test. Never used: intro cards, tips, dialogues,
- * speaking, exercises of `real_life` lessons, kinds the course does not enable. `null` for an unknown unit or when
+ * speaking, exercises of `real_life` and `story` lessons, kinds the course does not enable. `null` for an unknown unit or when
  * fewer than `UNIT_TEST_MIN_EXERCISES` exercises are eligible. Authored exercises only: no transform is ever applied.
  */
 export function buildUnitTest(bundle: CourseBundle, unitId: string, seed: string | number): Lesson | null {

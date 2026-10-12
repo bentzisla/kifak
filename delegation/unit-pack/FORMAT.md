@@ -59,13 +59,13 @@ One entry per NEW learnable item (≤ 7 per lesson, 20-35 per unit). Each entry:
 ## 4. `lessons`
 ```yaml
 - id: l1
-  type: intro            # intro | frame | listening | grammar | real_life (l5 = real_life)
+  type: intro            # intro | frame | listening | grammar | real_life | story (l5 = real_life; a story lesson is a short l6 with only the story and questions about it)
   review: [w.ahwe, ...]  # earlier items this lesson re-tests (any unit)
-  exercises: [ ... ]     # 12-16 graded exercises (§5)
+  exercises: [ ... ]     # 12-16 graded exercises (§5); real_life 8-16, story 6-10
 ```
 Rules the validator enforces:
 - Every new item has its own `intro_card` in its lesson, **before** it is tested. Items from earlier units need no intro.
-- 12-16 exercises per lesson (`intro_card` counts; `grammar_tip` / `tip_card` do not). From l2 on, ≥ 50% production exercises (kinds marked **P** in §5), denominator excluding `intro_card`, `grammar_tip`, `tip_card`.
+- 12-16 exercises per lesson (`intro_card` counts; `grammar_tip` / `tip_card` do not); `real_life` 8-16; `story` 6-10 (ADR 0013). From l2 on, ≥ 50% production exercises (kinds marked **P** in §5), denominator excluding `intro_card`, `grammar_tip`, `tip_card`.
 - Only items from this unit, earlier units and character names may appear in Arabic. No new Arabic outside `vocab`.
 - Gender: text addressed to the learner uses `byGender`; the learner's gender is unknown.
 - Suggested arc: l1 and l2 introduce items (≤ 7 each); l3 more items or a skill (listening); l4 grammar / contrast; l5 real life: a `dialogue` with 6-10 lines, plus speaking.
@@ -177,7 +177,7 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
 - [ ] File parses as YAML, `format: unit-pack/1`, one file only.
 - [ ] Every `vocab` entry has `ar`, `heTranslit`, `he`, `lesson`; ids are unique and prefixed.
 - [ ] Every new item has an `intro_card` in its lesson, before any other use.
-- [ ] 12-16 exercises per lesson, ≥ 50% production from l2, ≤ 7 new items per lesson.
+- [ ] 12-16 exercises per lesson (`real_life` 8-16, `story` 6-10), ≥ 50% production from l2, ≤ 7 new items per lesson.
 - [ ] No Arabic that is not in `vocab`, earlier units, or character names.
 - [ ] No MSA / tanween; transliteration present everywhere an Arabic text appears.
 - [ ] Every user turn in a dialogue has `hintHe`; every instruction states what to do (§6.1).
