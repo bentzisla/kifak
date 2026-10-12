@@ -58,7 +58,7 @@ exercises:
   - ما
   - بكرا
 - kind: tile_build
-  promptHe: "מדברים עם גבר: מה קרה לך?"
+  promptHe: מה קרה לך? (מדברים עם גבר)
   answer: &a1
     ar: شو صار معك؟
     heTranslit: שוּ צַאר מַעַכּ?
