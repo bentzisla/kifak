@@ -1,5 +1,5 @@
 import type { DialogueLine } from '@app/content-schema';
-import { checkAnswer, heG, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
+import { checkAnswer, dialogueJiimSpeakers, heG, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -46,6 +46,8 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
     const g = characterOf(speaker)?.gender;
     return g === 'm' || g === 'f' ? g : undefined;
   };
+  const jiimSpeakers = useMemo(() => dialogueJiimSpeakers(lines, speakerGenderOf, gender), [lines, gender]);
+  const lineAudio = (speaker: string) => ({ speakerGender: speakerGenderOf(speaker), dialogueJiimVoice: jiimSpeakers.has(speaker) });
   const learnerLabel = heG('{אתה|את}', gender);
   const nameOf = (speaker: string) => (speaker === 'user' ? learnerLabel : (characterOf(speaker)?.nameHe ?? speaker));
 
@@ -72,7 +74,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
       if (shown) return;
       shown = true;
       setPhase('shown');
-      if (line.speaker !== 'user') play(line.text, { speakerGender: speakerGenderOf(line.speaker) });
+      if (line.speaker !== 'user') play(line.text, lineAudio(line.speaker));
     };
     showNow.current = show;
     if (isCharLine) {
@@ -186,7 +188,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
               playing={live}
               result={res}
               colors={c}
-              onReplay={!mine ? () => play(l.text, { speakerGender: speakerGenderOf(l.speaker) }) : undefined}
+              onReplay={!mine ? () => play(l.text, lineAudio(l.speaker)) : undefined}
             />
           );
         })}
