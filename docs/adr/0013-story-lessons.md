@@ -43,11 +43,11 @@ For each of u09–u24, `l5` is divided without writing new Arabic:
 - a `tip_card` moves only if it is about the story;
 - `reviewItems` of each lesson list what that lesson actually uses.
 
-No `ar` or `heTranslit` string is changed by the split, so audio clips keep their keys. A lesson that cannot meet §2 after the division is listed in the pull request instead of being padded.
+No `ar` or `heTranslit` string is changed by the split, so audio clips keep their keys. A lesson that cannot meet §2 after the division stays as it is instead of being padded. **`u13.l5` is the one such lesson:** only four exercises follow its story, so a story lesson would have 5 counted exercises, one under the minimum; it keeps both dialogues until its content is next revised.
 
 ### 4. Learners who already passed the lesson
 
-Nothing is migrated. A learner past `l5` of a unit sees its `l6` as a new lesson behind them (ADR 0007 §3); it does not block Continue. A learner who has completed the old, long `l5` keeps that completion.
+Nothing is migrated. A learner past `l5` of a unit sees its `l6` as a new lesson behind them (ADR 0007 §3); it does not block Continue. A learner who has completed the old, long `l5` keeps that completion. A unit test-out skips the story lesson together with the rest of the unit, as it does `l5`.
 
 ## Consequences
 
