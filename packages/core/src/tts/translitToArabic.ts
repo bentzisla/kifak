@@ -41,9 +41,18 @@
  *   On ת the dagesh doubles only after a short vowel mid-word. Word-final dagesh on ה or ת (אַהּ, סַמַחְתּ) is a mapiq,
  *   not doubling; on any other letter it is a real geminate (נֻצּ → نُصّ, רֻזּ → رُزّ, שְוַיּ → شِوَيّ).
  *
+ * Consonant clusters (verified with Azure speech-to-text on the generated audio)
+ *   Azure runs a word-internal VC1C2C3 (two sukun consonants in a row before a third consonant) together and swallows
+ *   one of them: بَشْتْغِل is heard "bashtel", بِتِشْتْغِل "bitishghel", تِشْرْبِي "tishbi". Palestinian speech breaks the
+ *   triple with a short i after the second consonant (bashtighel, ismiha, tishribi), so the second sukun is written
+ *   as a kasra (إِسْمْهَا -> إِسْمِهَا). Applies to every word, not a word list; pronunciation stays dialectal.
+ *
  * Endings
  *   final -ֶה / -ֵה -> ِه, final -ַה -> َه (the ה is a real written ه, NEVER ة: MSA TTS would read ة as -at / -a).
  *   Final short vowels on other letters are kept (אִנְתַ -> أِنْتَ).
+ *   Final -Ct clusters were also sampled with speech-to-text: in a sentence the ت is kept (9 of 10 clips); a bare word
+ *   sometimes loses it, and a shadda does not fix that reliably (3 of 10), so only the reported words get one
+ *   (dialectSafeTts: فِهِمْت, شِرِبْت), and עַלֵיה (the ه after ِي is inaudible) is spelled َيْ.
  *
  * Text level
  *   Several alternatives "A / B" -> only the first (the caller already chose gender via byGender).
@@ -155,11 +164,13 @@ function convertWord(word: string): string {
   }
   const roles = assignRoles(cl);
   let out = '';
+  let prevSukun = false; // the previous emitted consonant carries a sukun (see "consonant clusters" in the header)
   for (let i = 0; i < n; i++) {
     const c = cl[i]!;
     const role = roles[i]!;
     if (role.kind === 'mater') {
       out += role.ar;
+      prevSukun = false;
       continue;
     }
     const prev = i > 0 ? cl[i - 1]! : undefined;
@@ -196,6 +207,11 @@ function convertWord(word: string): string {
     else if (isFinal) mark = ''; // bare coda (see header): final ה carrier, and Azure-safe final consonants
     else mark = SUKUN;
     if (gem && mark === SUKUN) mark = ''; // a geminate without a vowel (בִּדְּהַא) is just the shadda
+    // Consonant clusters: two sukun consonants in a row before a third consonant (بَشْتْغِل) are run together by the
+    // voice and one is swallowed. Palestinian speakers break such a triple with a short vowel after the second
+    // consonant (bashtighel, ismiha, tishribi), so we write that vowel.
+    if (mark === SUKUN && prevSukun && next && nextRole!.kind === 'cons') mark = KASRA;
+    prevSukun = mark === SUKUN;
     out += ar + (gem ? SHADDA : '') + mark;
   }
   return out;
@@ -253,5 +269,10 @@ function dialectSafeTts(s: string): string {
     .replace(/(^|[^\u0600-\u06FF])نُص(?=$|[^\u0600-\u06FF])/g, '$1نُصّ')
     .replace(/(^|[^\u0600-\u06FF])إِطْنَعْشْ?(?=$|[^\u0600-\u06FF])/g, '$1اِطْنَعْش')
     // فهمت: Azure drops the final ت ("fihm"). A shadda releases it. Other -Ct words (بنت, سبت) stay bare.
-    .replace(/فِهِمْت(?=$|[^\u0600-\u06FF])/g, 'فِهِمْتّ');
+    .replace(/فِهِمْت(?=$|[^\u0600-\u06FF])/g, 'فِهِمْتّ')
+    // شِرِبْت ("I drank"): the ت is dropped ("shirib"; learner report, confirmed by speech-to-text); the same shadda keeps it.
+    .replace(/(^|[^؀-ۿ])شِرِبْت(?=$|[^؀-ۿ])/g, '$1شِرِبْتّ')
+    // עַלֵיה (ʿaleh): the final ه after ِي is inaudible ("ʿali"). The diphthong spelling َيْ is the same Levantine sound
+    // (ʿaleh ~ ʿalayh, not MSA ʿalayhi) and keeps the ه.
+    .replace(/(^|[^؀-ۿ])عَلِيه(?=$|[^؀-ۿ])/g, '$1عَلَيْه');
 }
