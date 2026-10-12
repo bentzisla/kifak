@@ -42,6 +42,15 @@ const CASES: Array<[string, string]> = [
   ['נֻצּ', 'نُصّ'], // geminate ṣ; bare نُص is read with tanwīn ("nussan")
   ['אִטְנַעְש', 'اِطْنَعْش'], // wasl alif, not إِ — else Levantine TTS adds b- ("bitnaʿsh")
   ['רֻזּ', 'رُزّ'],
+  // three consonants in a row (two sukun in a row): Azure swallows one, so a short i follows the second (bashtighel)
+  ["מַא בַּשְׁתְעֵ'ל", 'مَا بَشْتِغِل'],
+  ["מַא בִּישְׁתְעֵ'ל", 'مَا بِيشْتِغِل'],
+  ['אִסְמְהַא', 'إِسْمِهَا'],
+  ['תִּשְׁרְבִי', 'تِشْرِبِي'],
+  ['עִנְדְהַא', 'عِنْدِهَا'],
+  ['אִלְוְלַאד', 'إِلْوِلَاد'],
+  ['שְׁרִבְּת', 'شِرِبْتّ'], // "I drank": the final ت was inaudible without the shadda
+  ['עַלֵיה / עַלֵיהַא', 'عَلَيْه'], // ʿaleh: the ه after ِي was inaudible, َيْ keeps it
 ];
 
 describe('phoneticArabicFromTranslit: real content', () => {

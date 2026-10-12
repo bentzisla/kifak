@@ -10,7 +10,9 @@ import { phoneticArabicFromTranslit } from './translitToArabic.ts';
 export const TTS_VOICE_MALE = 'ar-JO-TaimNeural';
 // The Lebanese voice: to a native ear it is the closest Azure voice to Palestinian speech (ar-JO-SanaNeural sounded like MSA).
 export const TTS_VOICE_FEMALE = 'ar-LB-LaylaNeural';
-export type TtsVoice = typeof TTS_VOICE_MALE | typeof TTS_VOICE_FEMALE;
+/** The Jordanian male voice cannot say ج as j, so a male clip containing ج is synthesized by this voice (tools/tts-azure/generate.mjs). */
+export const TTS_VOICE_MALE_JIIM = 'ar-LB-RamiNeural';
+export type TtsVoice = typeof TTS_VOICE_MALE | typeof TTS_VOICE_FEMALE | typeof TTS_VOICE_MALE_JIIM;
 export type TtsGender = 'm' | 'f';
 
 /** Structural subset of `ArText` (content-schema), so this file needs no imports from it. */
@@ -23,9 +25,12 @@ export interface TtsText {
 /**
  * THE voice rule.
  *  - A dialogue line is spoken by its character: female -> Sana, male -> Taim (`speakerGender`).
+ *  - A male character with a ج line anywhere in the same dialogue speaks ALL his lines with Rami (`dialogueJiimVoice`),
+ *    because Taim cannot say ج: otherwise the learner hears two voices for one character.
  *  - Everything else is Taim, except a female-addressee (`byGender.f`) variant, which is Sana (`femaleAddressee`).
  */
-export function chooseVoice(ctx: { speakerGender?: TtsGender; femaleAddressee?: boolean }): TtsVoice {
+export function chooseVoice(ctx: { speakerGender?: TtsGender; femaleAddressee?: boolean; dialogueJiimVoice?: boolean }): TtsVoice {
+  if (ctx.speakerGender === 'm' && ctx.dialogueJiimVoice) return TTS_VOICE_MALE_JIIM;
   if (ctx.speakerGender) return ctx.speakerGender === 'f' ? TTS_VOICE_FEMALE : TTS_VOICE_MALE;
   return ctx.femaleAddressee ? TTS_VOICE_FEMALE : TTS_VOICE_MALE;
 }
@@ -73,11 +78,54 @@ export interface TtsClip {
  * a `byGender` variant is used when present for that gender, otherwise the base text.
  * `speakerGender` is set for dialogue lines spoken by a character.
  */
-export function ttsClipFor(text: TtsText, learnerGender: TtsGender, speakerGender?: TtsGender): TtsClip {
+export function ttsClipFor(
+  text: TtsText,
+  learnerGender: TtsGender,
+  speakerGender?: TtsGender,
+  dialogueJiimVoice = false,
+): TtsClip {
   const variant = text.byGender?.[learnerGender];
   const ar = variant?.ar ?? text.ar;
   const heTranslit = variant?.heTranslit ?? text.heTranslit;
-  const voice = chooseVoice({ speakerGender, femaleAddressee: learnerGender === 'f' && !!variant });
   const ttsText = ttsInputText(ar, heTranslit);
+  // A line that itself contains ج keeps the male key: the generator already speaks it with Rami (no duplicate clip).
+  const voice = chooseVoice({
+    speakerGender,
+    femaleAddressee: learnerGender === 'f' && !!variant,
+    dialogueJiimVoice: dialogueJiimVoice && !ttsText.includes('ج'),
+  });
   return { key: ttsKey(voice, ttsText), voice, ttsText, heTranslit };
+}
+
+/** Structural subset of a dialogue line. */
+export interface TtsDialogueLine {
+  speaker: string;
+  text: TtsText;
+}
+
+/**
+ * The speakers of one dialogue that must be voiced by Rami for a learner of `learnerGender`: male characters
+ * (`genderOf(speaker) === 'm'`) with at least one line whose spoken text contains ج. All their lines then use Rami.
+ */
+export function dialogueJiimSpeakers(
+  lines: readonly TtsDialogueLine[],
+  genderOf: (speaker: string) => TtsGender | undefined,
+  learnerGender: TtsGender,
+): Set<string> {
+  const out = new Set<string>();
+  for (const l of lines) {
+    if (genderOf(l.speaker) !== 'm' || out.has(l.speaker)) continue;
+    if (ttsClipFor(l.text, learnerGender, 'm').ttsText.includes('ج')) out.add(l.speaker);
+  }
+  return out;
+}
+
+/** Clip of every line of a dialogue (same order), applying the one-voice-per-character rule. */
+export function dialogueClips(
+  lines: readonly TtsDialogueLine[],
+  genderOf: (speaker: string) => TtsGender | undefined,
+  learnerGender: TtsGender,
+): TtsClip[] {
+  const jiim = dialogueJiimSpeakers(lines, genderOf, learnerGender);
+  return lines.map((l) => ttsClipFor(l.text, learnerGender, genderOf(l.speaker), jiim.has(l.speaker)));
 }

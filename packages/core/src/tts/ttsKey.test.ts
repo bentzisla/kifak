@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { phoneticArabicFromTranslit } from './translitToArabic';
-import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, chooseVoice, fnv1a64Hex, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
+import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
 
 describe('chooseVoice', () => {
   it('uses the speaker for dialogue lines', () => {
@@ -57,5 +57,44 @@ describe('ttsClipFor', () => {
   it('falls back to the Arabic text when there is no transliteration', () => {
     expect(ttsInputText('مرحبا', '')).toBe('مرحبا');
     expect(ttsClipFor({ ar: 'مرحبا', heTranslit: '' }, 'm').ttsText).toBe('مرحبا');
+  });
+});
+
+describe('one voice per character inside a dialogue', () => {
+  const t = (ar: string, heTranslit: string): TtsText => ({ ar, heTranslit });
+  const genders: Record<string, 'm' | 'f' | undefined> = { sami: 'm', lina: 'f', user: undefined };
+  const genderOf = (s: string) => genders[s];
+  const plain = t('مرحبا', 'מַרְחַבָּא');
+  const withJiim = t('جيت', "ג'ִית");
+
+  it('gives every line of a male speaker with a ج line the Rami voice', () => {
+    const lines = [
+      { speaker: 'sami', text: plain },
+      { speaker: 'lina', text: plain },
+      { speaker: 'sami', text: withJiim },
+    ];
+    expect(dialogueJiimSpeakers(lines, genderOf, 'm')).toEqual(new Set(['sami']));
+    const clips = dialogueClips(lines, genderOf, 'm');
+    expect(clips[0]!.voice).toBe(TTS_VOICE_MALE_JIIM);
+    expect(clips[1]!.voice).toBe(TTS_VOICE_FEMALE);
+    // the ج line itself keeps the male key (the generator already speaks it with Rami)
+    expect(clips[2]!.voice).toBe(TTS_VOICE_MALE);
+    expect(clips[0]!.key).not.toBe(ttsClipFor(plain, 'm', 'm').key);
+  });
+
+  it('leaves a dialogue without ج, a female speaker with ج, the user and plain clips unchanged', () => {
+    const noJiim = [
+      { speaker: 'sami', text: plain },
+      { speaker: 'user', text: plain },
+    ];
+    expect(dialogueJiimSpeakers(noJiim, genderOf, 'm').size).toBe(0);
+    expect(dialogueClips(noJiim, genderOf, 'f').map((c) => c.key)).toEqual([ttsClipFor(plain, 'f', 'm').key, ttsClipFor(plain, 'f').key]);
+    const femaleJiim = [
+      { speaker: 'lina', text: withJiim },
+      { speaker: 'sami', text: plain },
+    ];
+    expect(dialogueJiimSpeakers(femaleJiim, genderOf, 'm').size).toBe(0);
+    expect(dialogueClips(femaleJiim, genderOf, 'm')[1]!.voice).toBe(TTS_VOICE_MALE);
+    expect(ttsClipFor(plain, 'm').voice).toBe(TTS_VOICE_MALE);
   });
 });

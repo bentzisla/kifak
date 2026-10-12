@@ -29,7 +29,7 @@ exercises:
   item: w.ba7r
 - kind: grammar_tip
 - kind: tip_card
-  titleHe: שטח חדש
+  titleHe: בערבית העתיד הוא מילה נפרדת
   bodyHe: |-
     בעברית העתיד נמצא בתוך הפועל.
     בערבית יש מילה נפרדת לעתיד, {ar:رح}.
@@ -41,7 +41,7 @@ exercises:
   - ar: رح نروح
     heTranslit: רַח נְרוּח
 - kind: tile_build
-  promptHe: "מדברים עם גבר: תלך לעבודה מחר?"
+  promptHe: תלך לעבודה מחר? (מדברים עם גבר)
   answer:
     ar: رح تروح على الشغل بكرا؟
     heTranslit: רַח תְרוּח עַלַא אִשֻּׁע'וֹל בֻּכְּרַא?

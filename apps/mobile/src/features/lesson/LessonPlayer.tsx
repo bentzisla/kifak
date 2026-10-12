@@ -151,9 +151,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       }),
     [lesson, exerciseIndex],
   );
+  // Once the answer is checked nothing is left to give away, so the revealed Arabic and the options gloss freely.
+  // (Before, the answer's own meaning stayed concealed and the hint row was hidden in the feedback phase.)
   const conceal = useMemo(
-    () => (cur ? glossConcealFor(cur.exercise, gender) : { meanings: [], translits: [] }),
-    [cur, gender],
+    () => (cur && !feedback ? glossConcealFor(cur.exercise, gender) : { meanings: [], translits: [] }),
+    [cur, gender, feedback],
   );
   const order = useMemo(() => lessonOrder(course), []);
   // The meanings of a tapped spelling: the one unambiguous word, else the exercise's own choice, else every meaning
@@ -265,6 +267,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       exercise: c.exercise,
       gender: genderRef.current,
       lexicon,
+      grammarTip: c.exercise.kind === 'grammar_tip' ? getUnit(unitIdOfLessonId(lessonIdRef.current) ?? '')?.grammarTip : undefined,
       answer: result ? submittedRef.current : undefined,
       result,
     });
@@ -375,7 +378,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           )}
         </ScrollView>
 
-        {session.phase === 'answering' && hint && !explanationOpen ? (
+        {hint && !explanationOpen ? (
           <View style={styles.hint}>
             <WordGlossHint glosses={hint.glosses} onDismiss={dismissGloss} />
           </View>

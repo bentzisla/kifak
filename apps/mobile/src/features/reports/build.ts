@@ -40,6 +40,8 @@ export type ExerciseFacts = {
   prompt?: string;
   answer?: string;
   verdict?: ProblemReportVerdict;
+  /** A tip exercise's text, for the report sheet only (the wire carries it clipped inside `prompt`). */
+  tip?: { titleHe: string; bodyHe: string };
 };
 
 type Common = { id: string; now: Date; env: ReportEnv; note?: string; route?: string };

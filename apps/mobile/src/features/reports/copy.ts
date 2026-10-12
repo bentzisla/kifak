@@ -14,6 +14,8 @@ export const copy = {
     text: 'טעות בטקסט',
     other: 'משהו אחר',
   } as Record<string, string>,
+  tipShow: 'להציג את הטקסט של הטיפ',
+  tipHide: 'להסתיר את הטקסט של הטיפ',
   noteLabel: 'רוצים להוסיף משהו? (לא חובה)',
   notePlaceholder: 'מה קרה?',
   noteCounter: (n: number, max: number) => `${n}/${max}`,

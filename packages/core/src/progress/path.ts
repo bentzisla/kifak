@@ -45,6 +45,21 @@ export type ContinueLabel = {
   accessibilityLabel: string;
 };
 
+/**
+ * How a lesson is named in a title: "שיעור 3", or "סיפור" for a story lesson (ADR 0013). It goes by the lesson's `type`,
+ * never by its number. Without a number and a type: "השיעור הבא".
+ */
+export function lessonNameHe(lessonId: string, lessonType?: LessonTypeHe): string {
+  if (lessonType === 'story') return LESSON_TYPE_HE.story;
+  const n = lessonOrdinal(lessonId);
+  return n !== undefined ? `שיעור ${n}` : 'השיעור הבא';
+}
+
+/** The type tag that follows the name ("שיעור 3 · מילים חדשות"); none for a story, whose name already says it. */
+export function lessonTypeTagHe(lessonType?: LessonTypeHe): string | undefined {
+  return lessonType && lessonType !== 'story' ? LESSON_TYPE_HE[lessonType] : undefined;
+}
+
 /** Lesson index from ids like `u01.l3` → 3. */
 export function lessonOrdinal(lessonId: string): number | undefined {
   const m = /\.l(\d+)$/i.exec(lessonId);
@@ -92,11 +107,9 @@ export function continueLabel(
       };
     }
     case 'lesson': {
-      const n = lessonOrdinal(action.lessonId);
-      const typeHe = meta.lessonType ? LESSON_TYPE_HE[meta.lessonType] : undefined;
       const parts = [
-        n !== undefined ? `שיעור ${n}` : 'השיעור הבא',
-        typeHe,
+        lessonNameHe(action.lessonId, meta.lessonType),
+        lessonTypeTagHe(meta.lessonType),
         `כ-${CONTINUE_LESSON_MINUTES} דק'`,
       ].filter(Boolean);
       const caption = parts.join(' · ');

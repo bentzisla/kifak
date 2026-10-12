@@ -38,6 +38,8 @@ export interface PlayOptions {
   slow?: boolean;
   /** Gender of the character speaking (dialogue lines): picks that character's Azure voice. Omit for everything else. */
   speakerGender?: 'm' | 'f';
+  /** The character has a line with ج elsewhere in this dialogue: all his lines use the same (Rami) voice. */
+  dialogueJiimVoice?: boolean;
 }
 
 /** Rate of the "slow" button on a bundled clip (the clips are already synthesized at -10%). */
@@ -143,9 +145,10 @@ function playBundled(
   gender: 'm' | 'f',
   slow: boolean,
   speakerGender: 'm' | 'f' | undefined,
+  dialogueJiimVoice: boolean,
   hooks: { onStart: () => void; onEnd: () => void },
 ): 'downloaded' | 'bundled' | undefined {
-  const key = ttsClipFor(source, gender, speakerGender).key;
+  const key = ttsClipFor(source, gender, speakerGender, dialogueJiimVoice).key;
   const candidates: { via: 'downloaded' | 'bundled'; asset: string | number }[] = [];
   const downloaded = localClipUri(key);
   if (downloaded !== undefined) candidates.push({ via: 'downloaded', asset: downloaded });
@@ -178,7 +181,7 @@ function playClip(
 ): void {
   stopSpeech();
   const slow = opts.slow ?? false;
-  const via = playBundled(resolved.source, gender, slow, opts.speakerGender, hooks);
+  const via = playBundled(resolved.source, gender, slow, opts.speakerGender, opts.dialogueJiimVoice ?? false, hooks);
   if (via) return trace(resolved.text, via);
   trace(resolved.text, 'none');
   hooks.onEnd();

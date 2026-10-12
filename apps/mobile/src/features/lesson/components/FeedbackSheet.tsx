@@ -1,13 +1,14 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
 import { correctRunTitle, isCorrectRunMilestone, resolveGender, type Answer, type CheckResult, type DiffSegment } from '@app/core';
 import { useEffect, type ReactNode } from 'react';
-import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { SlideInDown } from 'react-native-reanimated';
 
 import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
 import { AppText, Button, Icon, elevation, space, type, useTheme, type IconName } from '@/ui';
 
+import { feedbackBodyMaxHeight } from '../feedbackLayout';
 import { hasArabic, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
@@ -38,6 +39,7 @@ interface Props {
 export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue, onReport }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const { height: windowHeight } = useWindowDimensions();
   const isPairs = exercise.kind === 'match_pairs';
   const isDialogue = exercise.kind === 'dialogue';
   const v = result.verdict;
@@ -98,7 +100,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         </View>
       </View>
 
-      <ScrollView style={styles.body} contentContainerStyle={{ gap: space.s3 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={[styles.body, { maxHeight: feedbackBodyMaxHeight(windowHeight) }]} contentContainerStyle={{ gap: space.s3 }} showsVerticalScrollIndicator={false}>
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
           <AlmostDiff typed={answer.text} diff={result.diff} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
         )}
@@ -252,6 +254,7 @@ function AlmostDiff({
 
 const styles = StyleSheet.create({
   sheet: {
+    flexShrink: 1,
     paddingHorizontal: space.gutter,
     paddingTop: space.s5,
     paddingBottom: space.s5,
@@ -269,7 +272,7 @@ const styles = StyleSheet.create({
   // Verdict (check + title) at the start edge, the report icon at the opposite corner.
   titleRow: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
   verdict: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexShrink: 1 },
-  body: { maxHeight: 340 },
+  body: { flexShrink: 1 },
   labelCard: { borderWidth: 1, borderStartWidth: 5, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explain: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },

@@ -1,0 +1,58 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { dialogueClips, type TtsGender, type TtsDialogueLine } from "../../../packages/core/src/tts/ttsKey";
+import { buildBundle } from "./build";
+
+const bundle = buildBundle(resolve(__dirname, "../../../content"));
+const mp3Dir = resolve(__dirname, "../../../apps/mobile/assets/audio/tts");
+const gender = new Map(bundle.characters.filter((c) => c.gender === "m" || c.gender === "f").map((c) => [c.id, c.gender as TtsGender]));
+const genderOf = (s: string) => gender.get(s);
+
+/** Every array of dialogue lines anywhere in the course. */
+function dialogues(node: unknown, out: { where: string; lines: TtsDialogueLine[] }[], where: string): void {
+  if (Array.isArray(node)) {
+    const isLine = (o: unknown) => !!o && typeof o === "object" && typeof (o as TtsDialogueLine).speaker === "string" && typeof (o as TtsDialogueLine).text?.ar === "string";
+    if (node.length > 0 && node.every(isLine)) out.push({ where, lines: node as TtsDialogueLine[] });
+    node.forEach((x, i) => dialogues(x, out, `${where}[${i}]`));
+  } else if (node && typeof node === "object") {
+    for (const [k, v] of Object.entries(node)) dialogues(v, out, `${where}.${k}`);
+  }
+}
+
+const all: { where: string; lines: TtsDialogueLine[] }[] = [];
+for (const u of bundle.units) {
+  dialogues(u.checkpoint, all, `${u.id}.checkpoint`);
+  for (const l of Object.values(u.lessonsData ?? {})) dialogues(l.exercises, all, l.id);
+}
+
+describe("dialogue audio of the real course", () => {
+  it("finds dialogues", () => expect(all.length).toBeGreaterThan(40));
+
+  it("every dialogue line resolves to a bundled clip, for both learner genders", () => {
+    const missing: string[] = [];
+    for (const d of all)
+      for (const g of ["m", "f"] as const)
+        dialogueClips(d.lines, genderOf, g).forEach((c, i) => {
+          if (c.ttsText.trim() && !existsSync(resolve(mp3Dir, `${c.key}.mp3`))) missing.push(`${d.where} line ${i} (${g})`);
+        });
+    expect(missing).toEqual([]);
+  });
+
+  it("a male character is always heard with one voice inside a dialogue", () => {
+    const bad: string[] = [];
+    for (const d of all)
+      for (const g of ["m", "f"] as const) {
+        const voices = new Map<string, Set<string>>();
+        dialogueClips(d.lines, genderOf, g).forEach((c, i) => {
+          const sp = d.lines[i]!.speaker;
+          if (genderOf(sp) !== "m") return;
+          // the generator speaks any male clip containing ج with Rami
+          const heard = c.voice === "ar-JO-TaimNeural" && c.ttsText.includes("ج") ? "ar-LB-RamiNeural" : c.voice;
+          (voices.get(sp) ?? voices.set(sp, new Set()).get(sp)!).add(heard);
+        });
+        for (const [sp, v] of voices) if (v.size > 1) bad.push(`${d.where} ${sp} (${g}): ${[...v].join(" + ")}`);
+      }
+    expect(bad).toEqual([]);
+  });
+});

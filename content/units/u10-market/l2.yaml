@@ -40,7 +40,7 @@ exercises:
 - kind: tip_card
   titleHe: ⚠ {ar:كيس} היא שקית, לא כיס
   bodyHe: |-
-    {ar:كيس} נשמעת כמו "כיס", אבל פירושה שקית.
+    {ar:كيس} (כִּיס) נשמעת כמו "כיס", אבל פירושה שקית.
   examples:
   - ar: كيس
     heTranslit: כִּיס
