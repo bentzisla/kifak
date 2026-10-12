@@ -10,6 +10,7 @@ import {
   type Verdict,
 } from '../answer-match';
 import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
+import { storyReplyOptions } from './story';
 
 /**
  * Pure answer checking, one rule set per exercise kind (docs/screens/lesson-player.md §3,
@@ -73,13 +74,21 @@ export type Answer =
    * Verdict: wrong if any user line is wrong, else almost if any is almost, else correct.
    * Per-line results are returned in `CheckResult.lines`.
    */
-  | { kind: 'dialogue'; lines: SimpleAnswer[] };
+  | { kind: 'dialogue'; lines: SimpleAnswer[] }
+  /**
+   * story (ADR 0014): the learner's FIRST attempt at each check that was asked, in line order (`storyAskedChecks`).
+   * Each entry names its line, so a story played with sound off (no `build` checks) is unambiguous. The answer shape
+   * follows the check: `choice` (index into `optionsHe` for `meaning`, into `storyReplyOptions(line).options` for
+   * `reply`), `tiles` for `build`, or `dont_know`. The verdict of the story is always `correct` (it is never re-queued);
+   * the per-check results are in `CheckResult.lines`.
+   */
+  | { kind: 'story'; checks: { line: number; answer: SimpleAnswer }[] };
 
 export interface CheckResult {
   verdict: Verdict;
   correctAnswer: ArText | string;
   diff?: DiffSegment[];
-  /** dialogue only: one result per user task line. */
+  /** dialogue: one result per user task line. story: one result per answered check, in the answer's order. */
   lines?: CheckResult[];
   /**
    * The learner skipped this (speaking) line / exercise (`{ kind: 'skipped' }`): the verdict is `correct` only so that
@@ -263,18 +272,22 @@ export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconI
     case 'dialogue':
       exercise.lines.filter(isUserTaskLine).forEach((l) => add(testedItemsOfDialogueLine(l, lexicon, opts)));
       break;
+    case 'story':
+      exercise.lines.filter((l) => l.check !== undefined).forEach((l) => add(testedItemsOfDialogueLine(l, lexicon, opts)));
+      break;
   }
   return ids;
 }
 
 type Line = Extract<Exercise, { kind: 'dialogue' }>['lines'][number];
+type StoryLine = Extract<Exercise, { kind: 'story' }>['lines'][number];
 
 export function isUserTaskLine(l: Line): boolean {
   return l.speaker === 'user' && l.userTask !== undefined;
 }
 
 export function testedItemsOfDialogueLine(
-  line: Line,
+  line: Pick<Line, 'text'>,
   lexicon: Record<string, LexiconItem>,
   opts?: TestedItemsOptions,
 ): ItemId[] {
@@ -377,6 +390,25 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
   }
 }
 
+/** One check of a story: the same rules as the exercise of that shape (`choice`, `tile_build`), never `almost`. */
+function checkStoryLine(line: StoryLine, a: SimpleAnswer): CheckResult {
+  const check = line.check;
+  if (!check) throw new Error('story line has no check');
+  switch (check.kind) {
+    case 'meaning': {
+      const correct = check.optionsHe[check.answer] ?? '';
+      return a.kind === 'dont_know' ? wrong(correct) : choice(need(a, 'choice').index, check.answer, correct);
+    }
+    case 'reply': {
+      const { correct } = storyReplyOptions(line);
+      return a.kind === 'dont_know' ? wrong(line.text) : choice(need(a, 'choice').index, correct, line.text);
+    }
+    case 'build':
+      if (a.kind === 'dont_know') return wrong(line.text);
+      return { verdict: matchTiles(need(a, 'tiles').tiles, line.text.ar), correctAnswer: line.text };
+  }
+}
+
 /** Grade one answer. Throws for intro_card / grammar_tip (not graded) or a mismatched answer kind. */
 export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerContext): CheckResult {
   const g = ctx.addressGender;
@@ -446,6 +478,16 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
       return speech(answer, [exercise.target], g);
     case 'speak_respond':
       return speech(answer, exercise.expected, g);
+    case 'story': {
+      const s = need(answer, 'story');
+      const lines = s.checks.map((c) => {
+        const line = exercise.lines[c.line];
+        if (!line?.check) throw new Error(`story has no check on line ${c.line}`);
+        return checkStoryLine(line, c.answer);
+      });
+      // A story is never wrong as a whole (it is never re-queued): its checks are graded one by one.
+      return { verdict: 'correct', correctAnswer: '', lines };
+    }
     case 'dialogue': {
       const d = need(answer, 'dialogue', 'dont_know');
       const userLines = exercise.lines.filter(isUserTaskLine);
@@ -514,5 +556,20 @@ export function correctAnswerFor(exercise: Exercise, ctx: AnswerContext): Answer
       return { kind: 'stt', transcript: resolveGender(exercise.expected[0]!, g).ar };
     case 'dialogue':
       return { kind: 'dialogue', lines: exercise.lines.filter(isUserTaskLine).map((l) => simpleCorrectFor(l, ctx)) };
+    case 'story':
+      return {
+        kind: 'story',
+        checks: exercise.lines.flatMap((l, line) => {
+          const c = l.check;
+          if (!c) return [];
+          const answer: SimpleAnswer =
+            c.kind === 'meaning'
+              ? { kind: 'choice', index: c.answer }
+              : c.kind === 'reply'
+                ? { kind: 'choice', index: storyReplyOptions(l).correct }
+                : { kind: 'tiles', tiles: l.text.ar.trim().split(/\s+/) };
+          return [{ line, answer }];
+        }),
+      };
   }
 }

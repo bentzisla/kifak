@@ -210,7 +210,7 @@ const order = lessonOrder(bundle);
 const allIds = new Set(Object.keys(lexicon));
 const wordsAndChunks = Object.values(lexicon).filter((i) => i.kind === 'word' || i.kind === 'chunk');
 const hasBlank = (id: string) => allForms(lexicon[id]!.text).some((f) => f.ar.includes('___'));
-const NOT_REVIEWED = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue']);
+const NOT_REVIEWED = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']);
 /** Test-side copy of the kinds a leech may start with. */
 const EASY = new Set<string>(['listen_select', 'read_select', 'translate_select', 'what_would_you_say', 'fill_gap', 'match_pairs', 'tile_build_he']);
 const isIntro = (e: Exercise) => e.kind === 'intro_card';

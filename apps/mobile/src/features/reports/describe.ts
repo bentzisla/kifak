@@ -120,10 +120,12 @@ export function describeExercise(exercise: Exercise, gender: Gender, opts: Descr
       const lines = exercise.lines.map((l) => `${l.speaker === 'user' ? 'you' : l.speaker}: ${arOf(l.text, gender)}`);
       return clip(`dialogue (${exercise.lines.length} lines) ${lines.join(' / ')}`);
     }
+    case 'story':
+      return clip(`story (${exercise.lines.length} lines): ${he(exercise.titleHe)}`);
   }
 }
 
-function describeSimple(exercise: Exercise, answer: Exclude<Answer, { kind: 'pairs' } | { kind: 'dialogue' }>, gender: Gender): string {
+function describeSimple(exercise: Exercise, answer: Exclude<Answer, { kind: 'pairs' } | { kind: 'dialogue' } | { kind: 'story' }>, gender: Gender): string {
   switch (answer.kind) {
     case 'choice': {
       const options =
@@ -154,5 +156,6 @@ function describeSimple(exercise: Exercise, answer: Exclude<Answer, { kind: 'pai
 export function describeAnswer(exercise: Exercise, answer: Answer, gender: Gender): string {
   if (answer.kind === 'pairs') return `pairs: ${answer.mistakes} mistake${answer.mistakes === 1 ? '' : 's'}`;
   if (answer.kind === 'dialogue') return clip(answer.lines.map((line) => describeSimple(exercise, line, gender)).join(' | '));
+  if (answer.kind === 'story') return clip(answer.checks.map((c) => `line ${c.line + 1}: ${describeSimple(exercise, c.answer, gender)}`).join(' | '));
   return clip(describeSimple(exercise, answer, gender));
 }

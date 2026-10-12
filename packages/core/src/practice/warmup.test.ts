@@ -72,7 +72,7 @@ describe('pickWarmup', () => {
     const picked = pickPracticeItems(states, now, 3, { importanceOf: () => 3 }).map((s) => s.itemId);
     for (const e of out) {
       expect(testedItems(e, lexicon).some((t) => picked.includes(t))).toBe(true);
-      expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue']).not.toContain(e.kind);
+      expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']).not.toContain(e.kind);
     }
   });
 

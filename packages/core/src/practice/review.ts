@@ -6,8 +6,8 @@ import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/pract
 import { generateItemExercise } from './generate';
 import { hash, rng, shuffle } from './rng';
 
-/** Exercises never used in a review: teaching-only cards, and dialogues (too long for a quick review). */
-const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue']);
+/** Exercises never used in a review: teaching-only cards, dialogues and stories (too long for a quick review). */
+const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']);
 /** At most this many exercises per item. */
 export const REVIEW_EXERCISES_PER_ITEM = 2;
 export const REVIEW_MAX_EXERCISES = 15;

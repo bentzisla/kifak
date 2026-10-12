@@ -152,7 +152,10 @@ describe('session rules', () => {
       expect(kinds).not.toContain('speak_respond');
       expect(kinds).not.toContain('listen_select');
       expect(kinds).not.toContain('listen_type');
-      expect(kinds).not.toContain('dialogue'); // a dialogue has a speak line or is a narrated story
+      // a dialogue with a speak line is dropped; a narrated story (no learner line) stays and is read as text (ADR 0014 §6)
+      for (const x of quiet.exercises) {
+        if (x.exercise.kind === 'dialogue') expect(x.exercise.lines.some((ln) => ln.userTask === 'speak')).toBe(false);
+      }
       const { log } = playPerfect(l, 'f', { skipSpeaking: true, skipListening: true });
       expect(log).toEqual([]);
     }
