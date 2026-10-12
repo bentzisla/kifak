@@ -7,6 +7,7 @@
 // The first meaning check of the whole run is answered WRONG first, then right, to exercise the retry path.
 
 let triedWrong = false;
+let triedPhrase = false;
 
 const sel = (id) => `[data-testid="${id}"]:visible`;
 const flat = (s) => s.replace(/[ً-ٰٟ،؟?!.,]/g, '').replace(/\s+/g, '');
@@ -24,7 +25,7 @@ export async function playNarration({ p }) {
   await p.waitForTimeout(500);
 }
 
-export async function playStory({ p, ex, click, pause, tiles, rg }) {
+export async function playStory({ p, ex, click, pause, tiles, rg, shot = async () => {} }) {
   const vis = async (id) => (await p.locator(sel(id)).count()) > 0;
   const clickNext = async () => {
     await p.locator(sel('story-next')).first().click({ timeout: 3000 }).catch(() => {});
@@ -34,9 +35,11 @@ export async function playStory({ p, ex, click, pause, tiles, rg }) {
 
   await p.locator(sel('story-intro')).first().waitFor({ timeout: 8000 });
   const heard = await p.evaluate(() => (window.__audioTrace || []).length);
+  await shot('story-1-intro');
   await click('story-start');
   if ((await p.evaluate(() => (window.__audioTrace || []).length)) < heard) throw new Error('story: audio trace shrank');
 
+  let phraseOpen = false;
   for (const [i, line] of ex.lines.entries()) {
     const check = line.check;
     // Press "המשך" until this line is on screen (a reply check opens in front of its line, and is answered first).
@@ -45,6 +48,9 @@ export async function playStory({ p, ex, click, pause, tiles, rg }) {
       if (check?.kind === 'reply' && (await vis(`story-check-${i}`))) break;
       await clickNext();
     }
+    // A phrase hint opened on an earlier line is gone once the next line has appeared.
+    if (phraseOpen && (await vis('word-gloss'))) throw new Error(`story line ${i}: the phrase hint of line ${i - 1} is still open`);
+    phraseOpen = false;
     if (check?.kind === 'reply') {
       await p.locator(sel(`story-check-${i}`)).first().waitFor({ timeout: 5000 });
       const want = flat(line.text.ar);
@@ -58,10 +64,12 @@ export async function playStory({ p, ex, click, pause, tiles, rg }) {
       await p.locator(sel(`story-line-${i}`)).first().waitFor({ timeout: 5000 });
     } else if (check?.kind === 'meaning') {
       await p.locator(sel(`story-check-${i}`)).first().waitFor({ timeout: 5000 });
+      if (!triedWrong) await shot('story-2-check-open');
       if (!triedWrong) {
         triedWrong = true;
         const wrong = (check.answer + 1) % check.optionsHe.length;
         await inCheck(i, `story-option-${wrong}`).click({ timeout: 5000 }); await pause();
+        await shot('story-3-after-wrong');
         if (!(await vis(`story-check-note-${i}`))) throw new Error(`story line ${i}: no note after a wrong pick`);
         // The button stays disabled until the right option is picked.
         if (await p.locator('[data-testid="story-next"]:not([aria-disabled="true"]):visible').count()) throw new Error(`story line ${i}: "המשך" enabled while the check is open`);
@@ -71,6 +79,18 @@ export async function playStory({ p, ex, click, pause, tiles, rg }) {
       await p.locator(sel(`story-check-${i}`)).first().waitFor({ timeout: 5000 });
       await tiles(rg(line.text).ar);
       await click('story-build-check');
+    }
+    // Tap a word of the first plain line: its whole phrase shows in the hint row; a second tap closes it.
+    if (!triedPhrase && !check && line.speaker !== 'narrator') {
+      triedPhrase = true;
+      await p.locator(`[data-testid="story-line-${i}"] [data-testid="story-word"]`).first().click({ timeout: 5000 }); await pause();
+      const he = await p.locator(sel('word-gloss-he')).first().innerText({ timeout: 3000 }).catch(() => '');
+      if (he.trim() !== line.phrases[0].he) throw new Error(`story line ${i}: the hint says "${he}", expected "${line.phrases[0].he}"`);
+      await p.locator(`[data-testid="story-line-${i}"] [data-testid="story-word"]`).first().click({ timeout: 5000 }); await pause();
+      if (await vis('word-gloss')) throw new Error(`story line ${i}: the hint did not close on a second tap`);
+      await p.locator(`[data-testid="story-line-${i}"] [data-testid="story-word"]`).first().click({ timeout: 5000 }); await pause();
+      phraseOpen = true;
+      await shot('story-4-phrase');
     }
   }
   // After the last line "המשך" ends the story (the first press only stops a clip that is still playing).
