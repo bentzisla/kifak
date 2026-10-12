@@ -172,6 +172,9 @@ describe('path', () => {
       detail: 'יחידה 1 · שלום! מה נשמע?',
       accessibilityLabel: "המשך, שיעור 2 · תבניות · כ-5 דק', יחידה 1 · שלום! מה נשמע?",
     });
+    const story = continueLabel({ kind: 'lesson', lessonId: 'u10.l6' }, { lessonType: 'story', unitNumber: 10 });
+    expect(story.caption).toBe("סיפור · כ-5 דק'");
+    expect(story.accessibilityLabel).toBe("המשך, סיפור · כ-5 דק', יחידה 10");
     expect(continueLabel({ kind: 'checkpoint', unitId: 'u01' }, { unitTitleHe: 'שלום! מה נשמע?', unitNumber: 1 })).toEqual({
       caption: 'אתגר דיבור',
       detail: 'יחידה 1 · שלום! מה נשמע?',
