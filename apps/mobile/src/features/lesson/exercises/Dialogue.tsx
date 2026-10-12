@@ -29,7 +29,7 @@ type Colors = ReturnType<typeof useTheme>['theme']['colors'];
  * until "הבא": nothing moves on by itself, and only the button advances (a tap on a bubble is for reading it).
  * The whole dialogue is graded once at the end.
  */
-export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disabled, skipSpeaking, onIntraProgress }: ExerciseProps<'dialogue'>) {
+export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disabled, skipSpeaking, onCantSpeak, onIntraProgress }: ExerciseProps<'dialogue'>) {
   const { theme } = useTheme();
   const c = theme.colors;
   const { play, playing } = useArabicAudio();
@@ -202,6 +202,7 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
             disabled={disabled}
             onCommit={commit}
             skipSpeaking={!!skipSpeaking}
+            onCantSpeak={onCantSpeak}
           />
         </View>
       )}
@@ -343,10 +344,11 @@ interface TaskProps {
   showTranslit: boolean;
   disabled: boolean;
   skipSpeaking: boolean;
+  onCantSpeak?: () => void;
   onCommit: (a: SimpleAnswer) => void;
 }
 
-function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCommit }: TaskProps) {
+function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSpeak, onCommit }: TaskProps) {
   if (line.userTask === 'select') {
     return (
       <ChoiceList
@@ -367,13 +369,14 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCommit
       nativeAudio={line.text}
       expected={[resolveGender(line.text, gender).ar]}
       disabled={disabled}
+      onCantSpeak={onCantSpeak}
       onSelfOk={() => onCommit({ kind: 'self', ok: true })}
       onStt={(transcript) => onCommit({ kind: 'stt', transcript })}
     />
   );
 }
 
-function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking'>) {
+function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak'>) {
   const target = resolveGender(line.text, gender);
   const distractors = line.distractors ?? [];
   const [placed, setPlaced] = useState<string[] | undefined>();
