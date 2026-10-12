@@ -92,6 +92,7 @@ describe('due reviews and the path', { timeout: 60_000 }, () => {
       await store().recordReviewResult({ lessonId: lesson.id, result, now });
       now = new Date(now.getTime() + 5 * 60_000);
     }
-    expect(store().dueCount).toBeLessThan(15);
+    // Pressure is importance-weighted, so a few low-tier items may stay due; the story lessons of ADR 0013 added a few.
+    expect(store().dueCount).toBeLessThan(20);
   });
 });

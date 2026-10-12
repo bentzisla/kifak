@@ -1,0 +1,143 @@
+id: u15.l6
+type: story
+newItems: []
+reviewItems:
+- c.tamam
+- c.maa_issalame
+- w.biddo
+- w.ana
+- w.haifa
+- w.nasra
+- w.maktab
+- w.issobh
+- w.ijtimaa3
+- w.tnteen
+- c.shoof
+- c.mish_hallaq
+exercises:
+- kind: dialogue
+  explainHe: בשורה על המסך שומעים {ar:بحكيكِ بعدين}. הערביזי b7kiiki ba3den רק לקריאה.
+  lines:
+  - speaker: karim
+    text:
+      ar: الصبح. أنا في المكتب في حيفا.
+      heTranslit: אִצֻּבְּח. אַנַא פִי אִלְמַכְתַבּ פִי חֵיפַא.
+  - speaker: samira
+    text:
+      ar: في رسالة على الواتساب. أنا في الناصرة.
+      heTranslit: פִי רִסַאלֶה עַלַא אִלְוַאתְסַאפּ. אַנַא פִי אִנַּאצְרַה.
+  - speaker: karim
+    text:
+      ar: "ألو؟ مين معي؟"
+      heTranslit: "אַלוֹ? מִין מַעִי?"
+  - speaker: samira
+    text:
+      ar: "معك سميرة. أنا على الخطّ."
+      heTranslit: "מַעַכּ סַמִירַה. אַנַא עַלַא אִלְחַ'טּ."
+  - speaker: karim
+    text:
+      ar: "بتسمعيني؟ في دوشة."
+      heTranslit: "בְּתִסְמַעִינִי? פִי דּוֹשַה."
+  - speaker: samira
+    text:
+      ar: "لأ. ما بسمعك. ما في شبكة."
+      heTranslit: "לַאא. מַא בִּסְמַעַכּ. מַא פִי שַׁבַּכֶּה."
+  - speaker: karim
+    text:
+      ar: "الخطّ مشغول. بحكيكِ بعدين."
+      heTranslit: "אִלְחַ'טּ מַשְׁע'וּל. בַּחְכִּיכִּ בַּעְדֵין."
+  - speaker: samira
+    text:
+      ar: "مش هلّق. أنا مشغولة. لحظة."
+      heTranslit: "מִש הַלַּא. אַנַא מַשְׁע'וּלֶה. לַחְטַ'ה."
+  - speaker: karim
+    text:
+      ar: "ابعتيلي النمرة والصورة والعنوان."
+      heTranslit: "אִבְּעַתִילִי אִנֻּמְרַה וַאִצּוּרַה וַאִלְעֻנְוַאן."
+  - speaker: samira
+    text:
+      ar: "تمام. ببعت الصورة على الواتساب."
+      heTranslit: "תַמַאם. בִּבְּעַת אִצּוּרַה עַלַא אִלְוַאתְסַאפּ."
+  - speaker: karim
+    text:
+      ar: "بحكيكِ بعدين."
+      heTranslit: "בַּחְכִּיכִּ בַּעְדֵין."
+  - speaker: samira
+    text:
+      ar: "يعني بحكيكِ بعدين."
+      heTranslit: "יַעְנִי בַּחְכִּיכִּ בַּעְדֵין."
+  - speaker: karim
+    text:
+      ar: "شوفي الرسالة. رنّي عليّ بعد الاجتماع."
+      heTranslit: "שוּפִי אִרִּסַאלֶה. רִנִּי עַלַיּ בַּעְד אִלְאִגְ'תִמַאע."
+  - speaker: karim
+    text:
+      ar: الاجتماع الساعة ثنتين.
+      heTranslit: אִלְאִגְ'תִמַאע אִסַּאעַה תִנְתֵין.
+  - speaker: samira
+    text:
+      ar: آه. مع السلامة!
+      heTranslit: אַהּ. מַע אִסַּלַאמֶה!
+- kind: read_select
+  prompt:
+    ar: كريم في المكتب في حيفا.
+    heTranslit: כַּרִים פִי אִלְמַכְתַבּ פִי חֵיפַא.
+  options:
+  - במשרד בחיפה
+  - בנצרת
+  - בבית בעכו
+  - בבית הספר
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: في دوشة. ما في شبكة.
+    heTranslit: פִי דּוֹשַה. מַא פִי שַׁבַּכֶּה.
+  options:
+  - יש רעש ואין קליטה
+  - אין לה שם
+  - הישיבה נגמרה
+  - יש קליטה ואין רעש
+  answer: 0
+  explainHe: סמירה לא שומעת כי יש {ar:دوشة} ו-{ar:ما في شبكة}. אין קו זה {ar:ما في خطّ}, לא מה שהיא אומרת.
+- kind: listen_select
+  prompt:
+    ar: ابعتيلي النمرة والصورة والعنوان.
+    heTranslit: אִבְּעַתִילִי אִנֻּמְרַה וַאִצּוּרַה וַאִלְעֻנְוַאן.
+  options:
+  - הוא מבקש מספר, תמונה וכתובת
+  - הוא מבקש קפה
+  - הוא במטבח
+  - אין הודעה
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: b7kiiki ba3den
+    heTranslit: בַּחְכִּיכִּ בַּעְדֵין
+  options:
+  - אדבר איתך אחר כך
+  - שלח לי את המפתח
+  - מה השעה
+  - אין קו
+  answer: 0
+  explainHe: קוראים b7kiiki ba3den. זה {ar:بحكيكِ بعدين}, כי כרים כותב לסמירה. עונים בערבית, לא בערביזי.
+- kind: tile_build_he
+  prompt:
+    ar: الاجتماع الساعة ثنتين.
+    heTranslit: אִלְאִגְ'תִמַאע אִסַּאעַה תִנְתֵין.
+  answerHe: הישיבה בשתיים
+  distractorsHe:
+  - מחר
+  - מכתב
+  - עכו
+- kind: speak_respond
+  questionAudio:
+    ar: مين على الخطّ؟ شو في؟ شو بدّو كريم؟
+    heTranslit: מִין עַלַא אִלְחַ'טּ? שוּ פִי? שוּ בִּדּוֹ כַּרִים?
+  promptHe: ספרו מי על הקו, מה הבעיה, ומה כרים רוצה.
+  expected:
+  - ar: سميرة على الخطّ.
+    heTranslit: סַמִירַה עַלַא אִלְחַ'טּ.
+  - ar: في دوشة، وما في شبكة.
+    heTranslit: פִי דּוֹשַה, וּמַא פִי שַׁבַּכֶּה.
+  - ar: كريم بدّو النمرة والصورة.
+    heTranslit: כַּרִים בִּדּוֹ אִנֻּמְרַה וַאִצּוּרַה.

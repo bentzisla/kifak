@@ -47,7 +47,7 @@ import type { ProgressRepo } from './types';
 
 /*
  * Test-out (ADR 0008 §6) as the data layer writes it: the unit test and the checkpoint reached by the "jump ahead" offer,
- * on the real course path (unit 1 has five lessons and a checkpoint; unit 9 has five lessons and none).
+ * on the real course path (unit 1 has five lessons and a checkpoint; unit 9 has six lessons and none).
  */
 
 const steps: PathStep[] = buildPath(true);

@@ -1,0 +1,122 @@
+id: u21.l6
+type: story
+newItems: []
+reviewItems:
+- c.rah_aji
+- c.inshallah
+- c.fiha
+- w.haifa
+- w.keef
+- c.shuft
+- c.ruht
+- c.aal
+- w.ghurfe
+- w.salon
+- w.matbakh
+- w.ba7r
+- w.shaqqa
+- w.balkone
+- w.abyad
+exercises:
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أنا سميرة. بدوّر على شقة في حيفا.
+      heTranslit: אַנַא סַמִירַה. בְּדַוֵּר עַלַא שַאַּה פִי חֵיפַא.
+  - speaker: samira
+    text:
+      ar: مبارح شفت شقة. هي قديمة وزغيرة.
+      heTranslit: מְבַּארֵח שֻׁפְת שַאַּה. הִיֶּה אַדִימֶה וְזְע'ִירֶה.
+  - speaker: samira
+    text:
+      ar: لونها أخضر، وما فيها بلكونة.
+      heTranslit: לוֹנְהַא אַחְ'צַ'ר, וּמַא פִיהַא בַּלְכּוֹנֶה.
+  - speaker: samira
+    text:
+      ar: "كريم قال: في شقة أحلى."
+      heTranslit: "כַּרִים אַאל: פִי שַאַּה אַחְלַא."
+  - speaker: samira
+    text:
+      ar: اليوم رحت على الشقة الجديدة.
+      heTranslit: אִלְיוֹם רֻחְת עַלַא אִשַּׁאַּה אִלְג'ַדִידֶה.
+  - speaker: samira
+    text:
+      ar: هي كبيرة، ولونها أبيض.
+      heTranslit: הִיֶּה כְּבִירֶה, וְלוֹנְהַא אַבְיַצ'.
+  - speaker: samira
+    text:
+      ar: فيها غرفة كبيرة وصالون وبلكونة.
+      heTranslit: פִיהַא ע'ֻרְפֶה כְּבִירֶה וְסַאלוֹן וּבַלְכּוֹנֶה.
+  - speaker: samira
+    text:
+      ar: البلكونة أكبر من المطبخ.
+      heTranslit: אִלְבַּלְכּוֹנֶה אַכְבַּר מִן אִלְמַטְבַּח'.
+  - speaker: samira
+    text:
+      ar: والشقة قريبة من البحر.
+      heTranslit: וְאִשַּׁאַּה אַרִיבֶה מִן אִלְבַּחְר.
+  - speaker: samira
+    text:
+      ar: كريم طويل وشاطر، وهو طيّب كتير.
+      heTranslit: כַּרִים טַוִיל וְשַאטֵר, וְהֻוֶּה טַיֵּבּ כְּתִיר.
+  - speaker: samira
+    text:
+      ar: بدّي هاي الشقة!
+      heTranslit: בִּדִּי הַאי אִשַּׁאַּה!
+  - speaker: samira
+    text:
+      ar: بكرا رح أجي، إن شاء الله.
+      heTranslit: בֻּכְּרַא רַח אַגִ'י, אִנְשַאלְלַה.
+- kind: read_select
+  prompt:
+    ar: لونها أخضر، وما فيها بلكونة.
+    heTranslit: לוֹנְהַא אַחְ'צַ'ר, וּמַא פִיהַא בַּלְכּוֹנֶה.
+  options:
+  - הצבע שלה לבן, ואין בה מרפסת
+  - הצבע שלה ירוק, ואין בה מרפסת
+  - הצבע שלה ירוק, ויש בה מרפסת
+  - הצבע שלה שחור, ואין בה מרפסת
+  answer: 1
+  explainHe: סמירה סיפרה שהדירה שראתה אתמול ירוקה, ושאין בה מרפסת.
+- kind: listen_select
+  prompt:
+    ar: البلكونة أكبر من المطبخ.
+    heTranslit: אִלְבַּלְכּוֹנֶה אַכְבַּר מִן אִלְמַטְבַּח'.
+  options:
+  - המרפסת קטנה
+  - המרפסת גדולה מהמטבח
+  - המטבח גדול מהמרפסת
+  - אין מרפסת
+  answer: 1
+- kind: tile_build_he
+  prompt:
+    ar: "كريم قال: في شقة أحلى."
+    heTranslit: "כַּרִים אַאל: פִי שַאַּה אַחְלַא."
+  answerHe: כרים אמר שיש דירה יפה יותר
+  distractorsHe:
+  - הלך
+  - אתמול
+  - סמירה
+  - ישנה
+- kind: tile_build_he
+  prompt:
+    ar: كريم طويل وشاطر، وهو طيّب كتير.
+    heTranslit: כַּרִים טַוִיל וְשַאטֵר, וְהֻוֶּה טַיֵּבּ כְּתִיר.
+  answerHe: כרים גבוה וחרוץ והוא טוב לב מאוד
+  distractorsHe:
+  - נמוך
+  - עצלן
+  - שקט
+- kind: speak_respond
+  questionAudio:
+    ar: كيف الشقة الجديدة؟
+    heTranslit: כִּיף אִשַּׁאַּה אִלְג'ַדִידֶה?
+  expected:
+  - ar: هي كبيرة، ولونها أبيض.
+    heTranslit: הִיֶּה כְּבִירֶה, וְלוֹנְהַא אַבְיַצ'.
+  - ar: فيها غرفة كبيرة وصالون وبلكونة.
+    heTranslit: פִיהַא ע'ֻרְפֶה כְּבִירֶה וְסַאלוֹן וּבַלְכּוֹנֶה.
+  - ar: هي قريبة من البحر.
+    heTranslit: הִיֶּה אַרִיבֶה מִן אִלְבַּחְר.
+  promptHe: "ענו במשפט אחד על הדירה החדשה של סמירה: איך היא נראית, מה יש בה או איפה היא."

@@ -368,7 +368,7 @@ describe('testOutOffer on the real course', () => {
     expect(lessonIds(u01!.skips)).toEqual(['u01.l3', 'u01.l4', 'u01.l5']);
     const u12 = testOutOffer({ bundle, steps: realSteps, completed: done(lessonStep('u12.l1'), lessonStep('u12.l2')), runs: [run('u12.l1'), run('u12.l2')] });
     expect(u12?.target).toEqual({ kind: 'unittest', unitId: 'u12' });
-    expect(lessonIds(u12!.skips)).toEqual(['u12.l3', 'u12.l4', 'u12.l5']);
+    expect(lessonIds(u12!.skips)).toEqual(['u12.l3', 'u12.l4', 'u12.l5', 'u12.l6']);
   });
 
   it('the path has a checkpoint step exactly for the units whose data has a checkpoint', () => {
@@ -614,7 +614,7 @@ describe('testOutCompletion', () => {
   it('on the real course: the remaining lessons of u12 and their newItems', () => {
     const u12 = bundle.units.find((u) => u.id === 'u12')!;
     const result = testOutCompletion({ bundle, steps: realSteps, completed: done(lessonStep('u12.l1'), lessonStep('u12.l2')), unitId: 'u12' });
-    expect(lessonIds(result.steps)).toEqual(['u12.l3', 'u12.l4', 'u12.l5']);
+    expect(lessonIds(result.steps)).toEqual(['u12.l3', 'u12.l4', 'u12.l5', 'u12.l6']);
     const expected = [...new Set(u12.lessonsData.filter((l) => !['u12.l1', 'u12.l2'].includes(l.id)).flatMap((l) => l.newItems))];
     expect(result.newItems).toEqual(expected);
   });
