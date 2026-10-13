@@ -4,7 +4,7 @@ import { assembleCourse } from './assemble';
 import { collectGarbage, loadClipKeys, loadLocal, runUpdate } from './update';
 import { audioFile, BASE_URL, buildServer, bundledSlotsOf, fakeClip, makeBundle, serve, unitFile, type BundleSpec } from './testing/fixtures';
 import { MemoryIO, networkError } from './testing/memoryIO';
-import type { AppliedManifest, SlotState, UpdateOptions } from './types';
+import { SUPPORTED_SCHEMA_VERSION, type AppliedManifest, type SlotState, type UpdateOptions } from './types';
 
 /*
  * The whole content-store flow against an in-memory file system and server: what is fetched, what is verified, what
@@ -78,7 +78,7 @@ describe('runUpdate: first update', () => {
     expect(applied(io)).toEqual({
       format: 1,
       packVersion: 1,
-      schemaVersion: 1,
+      schemaVersion: SUPPORTED_SCHEMA_VERSION,
       minAppVersion: '1.0.0',
       contentVersion: m.contentVersion,
       core: m.core,
@@ -238,11 +238,11 @@ describe('runUpdate: failures leave the previous state intact', () => {
     const io = await appliedV2();
     const before = snapshot(io);
     const newer = JSON.parse(JSON.stringify(v3.manifest));
-    newer.schemaVersion = 2;
+    newer.schemaVersion = SUPPORTED_SCHEMA_VERSION + 1;
     io.server.set(url('manifest.json'), new TextEncoder().encode(JSON.stringify(newer)));
     const summary = await run(io);
     expect(summary).toMatchObject({ status: 'failed', error: 'unsupported' });
-    expect(summary.message).toMatch(/schemaVersion 2 is newer than this app understands \(1\)/);
+    expect(summary.message).toContain(`schemaVersion ${SUPPORTED_SCHEMA_VERSION + 1} is newer than this app understands (${SUPPORTED_SCHEMA_VERSION})`);
     expect(io.files).toEqual(before);
   });
 
@@ -381,7 +381,7 @@ describe('loadLocal', () => {
     ['a pack file has the wrong size', (io: MemoryIO) => io.files.set(v2.manifest.core.file, Uint8Array.of(1, 2, 3))],
     ['a pack file is not JSON', (io: MemoryIO) => io.files.set(unitFile(v2, 'u04'), new Uint8Array(v2.manifest.units.u04!.size).fill(0x41))],
     ['the manifest is not JSON', (io: MemoryIO) => io.files.set('manifest.json', new TextEncoder().encode('{nope'))],
-    ['the manifest is from a newer app', (io: MemoryIO) => io.files.set('manifest.json', new TextEncoder().encode(JSON.stringify({ ...applied(io), schemaVersion: 2 })))],
+    ['the manifest is from a newer app', (io: MemoryIO) => io.files.set('manifest.json', new TextEncoder().encode(JSON.stringify({ ...applied(io), schemaVersion: SUPPORTED_SCHEMA_VERSION + 1 })))],
   ])('ignores ALL downloaded packs when %s, and keeps the clips usable', async (_name, damage) => {
     const io = await downloaded();
     expect((await loadLocal(io)).units).toHaveLength(2);

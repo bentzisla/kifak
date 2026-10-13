@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { assembleCourse, assembleCourseWithReport } from './assemble';
 import { makeBundle } from './testing/fixtures';
-import type { CorePack, LexiconPack, UnitPack } from './types';
+import { SUPPORTED_SCHEMA_VERSION, type CorePack, type LexiconPack, type UnitPack } from './types';
 
 const bundled = makeBundle({ version: 'bundled', units: ['u01', 'u02', 'u03'], sections: [['u01', 'u02'], ['u03']], lexiconNote: 'old' });
 
@@ -109,14 +109,14 @@ describe('assembleCourse', () => {
     });
 
     it('ignores every pack when the manifest schemaVersion is newer', () => {
-      const report = assembleCourseWithReport(bundled, { core: corePack(server), lexicon: lexiconPack(server), units: [unitPack(server, 'u04')], schemaVersion: 2 });
+      const report = assembleCourseWithReport(bundled, { core: corePack(server), lexicon: lexiconPack(server), units: [unitPack(server, 'u04')], schemaVersion: SUPPORTED_SCHEMA_VERSION + 1 });
       expect(report.bundle).toBe(bundled);
       expect(report.ignored).toHaveLength(1);
-      expect(report.ignored[0]!.reason).toMatch(/schemaVersion 2 is newer than this app understands \(1\)/);
+      expect(report.ignored[0]!.reason).toContain(`schemaVersion ${SUPPORTED_SCHEMA_VERSION + 1} is newer than this app understands (${SUPPORTED_SCHEMA_VERSION})`);
     });
 
     it('accepts the current schemaVersion', () => {
-      const report = assembleCourseWithReport(bundled, { units: [unitPack(server, 'u01')], schemaVersion: 1 });
+      const report = assembleCourseWithReport(bundled, { units: [unitPack(server, 'u01')], schemaVersion: SUPPORTED_SCHEMA_VERSION });
       expect(report.ignored).toEqual([]);
       expect(lessonNote(report.bundle, 'u01')).toBe('edited');
     });
