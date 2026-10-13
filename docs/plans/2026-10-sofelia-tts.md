@@ -1,6 +1,6 @@
 # Sofelia-TTS trial: what we know and what is still open
 
-Status on 2026-10-10: **experiment, nothing shipped.** The app plays Azure neural-TTS clips. This file records what the trial of a Palestinian open TTS model found, so the work can be picked up later without redoing it. Nothing here is decided; adopting any of it needs an ADR (the audio pipeline is a documented decision in `tools/tts-azure/README.md` and `docs/02-architecture.md`).
+Status on 2026-10-13: **experiment; 20 lines of u15.l5 play Sofelia clips, everything else is Azure, and the trial is not being widened (§10).** This file records what the trial of a Palestinian open TTS model found, so the work can be picked up later without redoing it. Nothing here is decided; adopting any of it needs an ADR (the audio pipeline is a documented decision in `tools/tts-azure/README.md` and `docs/02-architecture.md`).
 
 ## 1. Why we looked
 
@@ -96,7 +96,7 @@ Ben asked (2026-10-10) that the coming versions carry the new audio for now, whi
 
 A build only has the Sofelia clips if its checkout has them. Other sessions build from `main`, so as long as the clips are only on the branch, their builds are all Azure, and installing one of them over a trial build puts u15.l5 back on Azure.
 
-- **Merge `sofelia-u15l5-in-app` into `main`.** After that every build from `main`, by any session, has the clips, and so does the Worker's audio pack for u15 at the next deploy. This is the step that has not been taken yet; the branch was pushed as "trial, do not merge" until Ben has listened.
+- **Merge `sofelia-u15l5-in-app` into `main`.** Done on 2026-10-10 (PR #51, release 1.5.3): every build from `main`, by any session, has the clips, and so does the Worker's audio pack for u15 at the next deploy.
 - Until it is merged, a build that should have the clips must be made from that branch after merging `main` into it (`git merge origin/main` on the branch, then build from the branch).
 
 ### What silently puts a line back on Azure
@@ -133,3 +133,23 @@ Delete the mp3 files listed in `tools/tts-sofelia/applied/<folder>.json` (or `gi
 - `translitToArabic`: פּ now maps to ب (`واتساب`, not "watsaf").
 - Lexicon forms `אַבוּי` and `אַרִיב` (u05, u07) have ב without a dagesh, so Azure may say "avuy" / "ariv". Not fixed.
 - A missing clip is silent in the app: the device voice is never used, because it reads MSA.
+
+## 10. Ben's listening pass (2026-10-13)
+
+Ben heard the 16 clips of §5's list, then all 37 in-app clips next to the Azure clips they replaced.
+
+The Whisper check cannot approve a clip:
+- Two of the four takes with score 1.0 are wrong: `شوفي` sounds like "shaufi"; `تمام. بحكيك بعد الاجتماع. مع السلامة!` has "bi7kiika" and "salaama" (not -e). Whisper writes the intended word when the vowels are wrong, so a higher threshold does not help.
+- The failures it reports are real (the frame, the mangled `كريم بدّو…`), so it is still useful to drop garbage.
+- 0.85 is too lenient: `كريم بدّو النمرة والصورة` at 0.89 is bad.
+- The trim rescued `شوف الصورة.` but clipped the end of `بعدين` and of one female line slightly.
+- `مش هلّق` heard as "هلا" is correct speech; the check is too strict there.
+
+What the model gets wrong repeatedly:
+- **ق is often said as q** where the course wants a glottal stop (§7.4, now confirmed by ear).
+- `الخطّ` at the end of a line comes out as "khatta" in every take, both voices.
+- The female voice is too slow, with long gaps (the reference clip's pacing).
+
+In-app result, 37 lines: 20 stay Sofelia, 12 went back to Azure, 5 are bad in both engines and went back to Azure as the baseline. `tools/tts-sofelia/applied/sofelia-u15l5.json` now lists the 20. Bad in both, to fix in Azure: `ببعت النمرة. وببعت الصورة.`, `شوف الرسالة. النمرة على الواتساب.`, `في دوشة، وما في شبكة.`, `كريم بدّو النمرة والصورة.`, `ابعتلي الصورة على الواتساب.` (all male voice).
+
+Consequence: every Sofelia clip needs a human ear before it ships, so the §6 proposal does not scale to the course as it stands. Not tried yet: real reference voices (§7.1), and feeding the model `ء` where the course reads ق as a glottal stop (`هلّأ` for `هلّق`).
