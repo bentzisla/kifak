@@ -20,6 +20,7 @@ reviewItems:
 - w.fi
 - w.endu
 - w.baaeed
+- w.bayt
 - w.talaate
 - w.addesh
 - w.ashra
@@ -28,13 +29,13 @@ reviewItems:
 - w.wlad
 - w.emta
 - w.yaani
-- w.maa
 - c.alhisaab
 - w.keelo
 - w.dukkan
 - w.bandora
 - c.addesh_elkeelo
 - w.khalas
+- w.sa3a
 - c.u_nuss
 - w.elyom
 - w.bukra
@@ -46,6 +47,11 @@ reviewItems:
 - c.rah_aji
 - w.maw3ed
 - w.abl
+- f.issa3a_X
+- f.yom_X
+- f.rah_aji_X
+- f.endi_X
+- f.biddak_X
 exercises:
 - kind: story
   titleHe: כרים קובע עם אבו סמיר

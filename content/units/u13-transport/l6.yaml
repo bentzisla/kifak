@@ -22,6 +22,9 @@ reviewItems:
 - w.ween
 - w.hon
 - w.baaeed
+- w.bank
+- w.mahatta
+- w.bayt
 - c.mish_baeed
 - w.khamse
 - w.addesh
@@ -31,7 +34,7 @@ reviewItems:
 - w.hada
 - w.hallaq
 - w.jawaan
-- c.alhisaab
+- w.keelo
 - c.addesh_elkeelo
 - w.arkhas
 - c.fi_arkhas
@@ -48,9 +51,12 @@ reviewItems:
 - w.addaam
 - c.waqqif_hon
 - w.mit2akhkher
+- w.dawwar
+- w.tazkara
 - w.sawwaq
 - c.byoosal
 - w.ishaara
+- f.bil_X
 exercises:
 - kind: story
   titleHe: כרים ממהר לתחנה
