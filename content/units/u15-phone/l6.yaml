@@ -1,143 +1,175 @@
+# TODO(native): ألو؟ مين معي؟ בפי סמירה כשהיא עונה למספר לא מזוהה, ואז معك كريم מצד כרים — סדר טבעי?
+# TODO(native): آه، هلّق منيح. احكي شوي شوي — "עכשיו טוב" כשהקו משתפר, טבעי? ו-احكي شوي شوي לגבר כבקשה לדבר לאט.
+# TODO(native): العفو! ألو؟ ألو؟ ما في شبكة — "ألو؟" חוזר כשהקו נופל אחרי שהשיחה כמעט נגמרה, טבעי? ו-العفو כתשובה ל-شكرا בטלפון?
+# TODO(native): ابعتيلي العنوان على الواتساب / ببعت العنوان على الواتساب — טבעיים, או ببعتلك العنوان (לא ביחידה)?
 id: u15.l6
 type: story
 newItems: []
 reviewItems:
-- c.tamam
-- c.maa_issalame
-- w.biddo
-- w.ana
-- w.haifa
-- w.nasra
-- w.maktab
-- w.issobh
-- w.ijtimaa3
-- w.tnteen
-- c.shoof
-- c.mish_hallaq
+  - c.alo
+  - c.meen_ma3i
+  - c.ma3ak
+  - c.btisma3ni
+  - c.ma_bisma3ak
+  - w.dawsha
+  - w.fi
+  - w.baas
+  - w.maktab
+  - w.hallaq
+  - w.mneeh
+  - c.ihki_shway_shway
+  - w.shway
+  - c.ib3atli
+  - w.3unwaan
+  - w.3ala
+  - w.watsab
+  - c.tamam
+  - c.bib3at
+  - w.shukran
+  - w.ya
+  - c.bahkiik_baadeen
+  - c.el_afu
+  - c.ma_fi_shabake
+  - w.laa
+  - w.ana
+  - w.aah
+  - w.nasra
 exercises:
-- kind: dialogue
-  explainHe: בשורה על המסך שומעים {ar:بحكيكِ بعدين}. הערביזי b7kiiki ba3den רק לקריאה.
-  lines:
-  - speaker: karim
-    text:
-      ar: الصبح. أنا في المكتب في حيفا.
-      heTranslit: אִצֻּבְּח. אַנַא פִי אִלְמַכְתַבּ פִי חֵיפַא.
-  - speaker: samira
-    text:
-      ar: في رسالة على الواتساب. أنا في الناصرة.
-      heTranslit: פִי רִסַאלֶה עַלַא אִלְוַאתְסַאפּ. אַנַא פִי אִנַּאצְרַה.
-  - speaker: karim
-    text:
-      ar: "ألو؟ مين معي؟"
-      heTranslit: "אַלוֹ? מִין מַעִי?"
-  - speaker: samira
-    text:
-      ar: "معك سميرة. أنا على الخطّ."
-      heTranslit: "מַעַכּ סַמִירַה. אַנַא עַלַא אִלְחַ'טּ."
-  - speaker: karim
-    text:
-      ar: "بتسمعيني؟ في دوشة."
-      heTranslit: "בְּתִסְמַעִינִי? פִי דּוֹשַה."
-  - speaker: samira
-    text:
-      ar: "لأ. ما بسمعك. ما في شبكة."
-      heTranslit: "לַאא. מַא בִּסְמַעַכּ. מַא פִי שַׁבַּכֶּה."
-  - speaker: karim
-    text:
-      ar: "الخطّ مشغول. بحكيكِ بعدين."
-      heTranslit: "אִלְחַ'טּ מַשְׁע'וּל. בַּחְכִּיכִּ בַּעְדֵין."
-  - speaker: samira
-    text:
-      ar: "مش هلّق. أنا مشغولة. لحظة."
-      heTranslit: "מִש הַלַּא. אַנַא מַשְׁע'וּלֶה. לַחְטַ'ה."
-  - speaker: karim
-    text:
-      ar: "ابعتيلي النمرة والصورة والعنوان."
-      heTranslit: "אִבְּעַתִילִי אִנֻּמְרַה וַאִצּוּרַה וַאִלְעֻנְוַאן."
-  - speaker: samira
-    text:
-      ar: "تمام. ببعت الصورة على الواتساب."
-      heTranslit: "תַמַאם. בִּבְּעַת אִצּוּרַה עַלַא אִלְוַאתְסַאפּ."
-  - speaker: karim
-    text:
-      ar: "بحكيكِ بعدين."
-      heTranslit: "בַּחְכִּיכִּ בַּעְדֵין."
-  - speaker: samira
-    text:
-      ar: "يعني بحكيكِ بعدين."
-      heTranslit: "יַעְנִי בַּחְכִּיכִּ בַּעְדֵין."
-  - speaker: karim
-    text:
-      ar: "شوفي الرسالة. رنّي عليّ بعد الاجتماع."
-      heTranslit: "שוּפִי אִרִּסַאלֶה. רִנִּי עַלַיּ בַּעְד אִלְאִגְ'תִמַאע."
-  - speaker: karim
-    text:
-      ar: الاجتماع الساعة ثنتين.
-      heTranslit: אִלְאִגְ'תִמַאע אִסַּאעַה תִנְתֵין.
-  - speaker: samira
-    text:
-      ar: آه. مع السلامة!
-      heTranslit: אַהּ. מַע אִסַּלַאמֶה!
-- kind: read_select
-  prompt:
-    ar: كريم في المكتب في حيفا.
-    heTranslit: כַּרִים פִי אִלְמַכְתַבּ פִי חֵיפַא.
-  options:
-  - במשרד בחיפה
-  - בנצרת
-  - בבית בעכו
-  - בבית הספר
-  answer: 0
-- kind: read_select
-  prompt:
-    ar: في دوشة. ما في شبكة.
-    heTranslit: פִי דּוֹשַה. מַא פִי שַׁבַּכֶּה.
-  options:
-  - יש רעש ואין קליטה
-  - אין לה שם
-  - הישיבה נגמרה
-  - יש קליטה ואין רעש
-  answer: 0
-  explainHe: סמירה לא שומעת כי יש {ar:دوشة} ו-{ar:ما في شبكة}. אין קו זה {ar:ما في خطّ}, לא מה שהיא אומרת.
-- kind: listen_select
-  prompt:
-    ar: ابعتيلي النمرة والصورة والعنوان.
-    heTranslit: אִבְּעַתִילִי אִנֻּמְרַה וַאִצּוּרַה וַאִלְעֻנְוַאן.
-  options:
-  - הוא מבקש מספר, תמונה וכתובת
-  - הוא מבקש קפה
-  - הוא במטבח
-  - אין הודעה
-  answer: 0
-- kind: read_select
-  prompt:
-    ar: b7kiiki ba3den
-    heTranslit: בַּחְכִּיכִּ בַּעְדֵין
-  options:
-  - אדבר איתך אחר כך
-  - שלח לי את המפתח
-  - מה השעה
-  - אין קו
-  answer: 0
-  explainHe: קוראים b7kiiki ba3den. זה {ar:بحكيكِ بعدين}, כי כרים כותב לסמירה. עונים בערבית, לא בערביזי.
-- kind: tile_build_he
-  prompt:
-    ar: الاجتماع الساعة ثنتين.
-    heTranslit: אִלְאִגְ'תִמַאע אִסַּאעַה תִנְתֵין.
-  answerHe: הישיבה בשתיים
-  distractorsHe:
-  - מחר
-  - מכתב
-  - עכו
-- kind: speak_respond
-  questionAudio:
-    ar: مين على الخطّ؟ شو في؟ شو بدّو كريم؟
-    heTranslit: מִין עַלַא אִלְחַ'טּ? שוּ פִי? שוּ בִּדּוֹ כַּרִים?
-  promptHe: ספרו מי על הקו, מה הבעיה, ומה כרים רוצה.
-  expected:
-  - ar: سميرة على الخطّ.
-    heTranslit: סַמִירַה עַלַא אִלְחַ'טּ.
-  - ar: في دوشة، وما في شبكة.
-    heTranslit: פִי דּוֹשַה, וּמַא פִי שַׁבַּכֶּה.
-  - ar: كريم بدّو النمرة والصورة.
-    heTranslit: כַּרִים בִּדּוֹ אִנֻּמְרַה וַאִצּוּרַה.
+  - kind: story
+    titleHe: שיחה עם רעש בקו
+    sceneHe: כרים נוסע באוטובוס ומתקשר לסמירה במשרד. הוא צריך כתובת, אבל הקו גרוע.
+    lines:
+      - speaker: narrator
+        text:
+          ar: كريم في الباص. سميرة في المكتب.
+          heTranslit: כַּרִים פִי אִלְבַּאס. סַמִירַה פִי אִלְמַכְתַבּ.
+        phrases:
+          - ar: كريم في الباص.
+            he: כרים באוטובוס.
+          - ar: سميرة في المكتب.
+            he: סמירה במשרד.
+      - speaker: samira
+        text:
+          ar: ألو؟ مين معي؟
+          heTranslit: אַלוֹ? מִין מַעִי?
+        phrases:
+          - ar: ألو؟
+            he: הלו?
+          - ar: مين معي؟
+            he: מי על הקו?
+      - speaker: karim
+        text:
+          ar: معك كريم. بتسمعيني؟
+          heTranslit: מַעַכּ כַּרִים. בְּתִסְמַעִינִי?
+        phrases:
+          - ar: معك كريم.
+            he: כרים איתך.
+          - ar: بتسمعيني؟
+            he: את שומעת אותי?
+        check:
+          kind: reply
+          distractors:
+            - ar: معك سميرة.
+              heTranslit: מַעַכּ סַמִירַה.
+            - ar: مش هلّق.
+              heTranslit: מִש הַלַּא.
+      - speaker: samira
+        text:
+          ar: لأ، ما بسمعك. في دوشة!
+          heTranslit: לַאא, מַא בִּסְמַעַכּ. פִי דּוֹשַה!
+        phrases:
+          - ar: لأ، ما بسمعك.
+            he: לא, אני לא שומעת אותך.
+          - ar: في دوشة!
+            he: יש רעש!
+      - speaker: karim
+        text:
+          ar: بتسمعيني هلّق؟ أنا في الباص!
+          heTranslit: בְּתִסְמַעִינִי הַלַּא? אַנַא פִי אִלְבַּאס!
+        phrases:
+          - ar: بتسمعيني هلّق؟
+            he: את שומעת אותי עכשיו?
+          - ar: أنا في الباص!
+            he: אני באוטובוס!
+      - speaker: samira
+        text:
+          ar: آه، هلّق منيح. احكي شوي شوي.
+          heTranslit: אַהּ, הַלַּא מְנִיח. אִחְכִּי שְוַיּ שְוַיּ.
+        phrases:
+          - ar: آه، هلّق منيح.
+            he: כן, עכשיו טוב.
+          - ar: احكي شوي شوي.
+            he: דבר לאט.
+        check:
+          kind: meaning
+          promptHe: מה סמירה מבקשת מכרים?
+          optionsHe:
+            - לדבר לאט
+            - לשלוח תמונה
+            - להתקשר אחר כך
+            - לבוא אליה
+          answer: 0
+      - speaker: karim
+        text:
+          ar: ابعتيلي العنوان على الواتساب.
+          heTranslit: אִבְּעַתִילִי אִלְעֻנְוַאן עַלַא אִלְוַאתְסַאפּ.
+        phrases:
+          - ar: ابعتيلي العنوان
+            he: שלחי לי את הכתובת
+          - ar: على الواتساب.
+            he: בוואטסאפ.
+      - speaker: samira
+        text:
+          ar: تمام. ببعت العنوان على الواتساب.
+          heTranslit: תַמַאם. בִּבְּעַת אִלְעֻנְוַאן עַלַא אִלְוַאתְסַאפּ.
+        phrases:
+          - ar: تمام.
+            he: בסדר.
+          - ar: ببعت العنوان على الواتساب.
+            he: אני שולחת את הכתובת בוואטסאפ.
+        check:
+          kind: build
+      - speaker: karim
+        text:
+          ar: شكرا يا سميرة! بحكيكِ بعدين.
+          heTranslit: שֻכְּרַן יַא סַמִירַה! בַּחְכִּיכִּ בַּעְדֵין.
+        phrases:
+          - ar: شكرا يا سميرة!
+            he: תודה, סמירה!
+          - ar: بحكيكِ بعدين.
+            he: אדבר איתך אחר כך.
+      - speaker: samira
+        text:
+          ar: العفو! ألو؟ ألو؟ ما في شبكة.
+          heTranslit: אִלְעַפוּ! אַלוֹ? אַלוֹ? מַא פִי שַׁבַּכֶּה.
+        phrases:
+          - ar: العفو!
+            he: על לא דבר!
+          - ar: ألو؟ ألو؟
+            he: הלו? הלו?
+          - ar: ما في شبكة.
+            he: אין קליטה.
+  - kind: translate_select
+    promptHe: איך השיחה נגמרת?
+    options:
+      - ar: ما في شبكة.
+        heTranslit: מַא פִי שַׁבַּכֶּה.
+      - ar: الخطّ مشغول.
+        heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
+      - ar: ما في عنوان.
+        heTranslit: מַא פִי עֻנְוַאן.
+      - ar: سميرة بتحكي مع كريم.
+        heTranslit: סַמִירַה בְּתִחְכִּי מַע כַּרִים.
+    answer: 0
+  - kind: speak_respond
+    questionAudio:
+      ar: شو بدّو كريم؟
+      heTranslit: שוּ בִּדּוֹ כַּרִים?
+    promptHe: ספרו בקצרה מה כרים רצה מסמירה ומה היה עם הקו.
+    expected:
+      - ar: كريم بدّو العنوان على الواتساب.
+        heTranslit: כַּרִים בִּדּוֹ אִלְעֻנְוַאן עַלַא אִלְוַאתְסַאפּ.
+      - ar: كريم في الباص. في دوشة. ما في شبكة.
+        heTranslit: כַּרִים פִי אִלְבַּאס. פִי דּוֹשַה. מַא פִי שַׁבַּכֶּה.
+      - ar: كريم بدّو العنوان من سميرة. ما في شبكة.
+        heTranslit: כַּרִים בִּדּוֹ אִלְעֻנְוַאן מִן סַמִירַה. מַא פִי שַׁבַּכֶּה.
