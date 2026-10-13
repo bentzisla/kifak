@@ -138,7 +138,7 @@ const l1NoRatio = mutated((edit) => edit(L1, (d) => {
   d.exercises = d.exercises.map((e) => (e.kind === 'speak' ? { ...e, kind: 'read_select', prompt: e.target, options: ['a', 'b'], answer: 0 } : e));
 }));
 check('L1 is exempt from production ratio', !hasErr(l1NoRatio, /Production exercises/));
-console.log('ADR 0013: lesson length per type and story lessons');
+console.log('ADR 0013/0014: lesson length per type and story lessons');
 const T = { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' };
 const sel = () => ({ kind: 'read_select', prompt: T, options: ['a', 'b'], answer: 0 });
 const spk = () => ({ kind: 'speak', target: T });
@@ -158,28 +158,13 @@ const rl9 = asType('real_life', () => Array.from({ length: 9 }, () => sel()));
 check('real_life keeps the production ratio', hasErr(rl9, /Production exercises/));
 const frame8 = mutated((edit) => edit(L2, (d) => { d.exercises = d.exercises.slice(0, 9); }));
 check('frame with 8 counted exercises still needs 12-16', hasErr(frame8, /(must be 12-16)/));
-const story = (n, build) => asType('story', (dlg) => [dlg, ...Array.from({ length: n - 1 }, (_, i) => (build ? build(i) : (i < 2 ? spk() : sel())))]);
-check('story with 6 counted exercises passes', story(6).code === 0, JSON.stringify(story(6).json.errors));
-check('story with 10 counted exercises passes', story(10).code === 0, JSON.stringify(story(10).json.errors));
-check('story with 5 counted exercises is an error (6-10)', hasErr(story(5), /(must be 6-10)/));
-check('story with 11 counted exercises is an error (6-10)', hasErr(story(11), /(must be 6-10)/));
-check('story is exempt from the 50% production ratio (3/8)', story(8).code === 0 && !hasErr(story(8), /Production exercises/));
-const storyTip = asType('story', (dlg) => [{ kind: 'tip_card', titleHe: 't', bodyHe: 'b' }, dlg, spk(), spk(), sel(), sel(), sel(), sel()]);
-check('story: a tip_card may precede the dialogue and is not counted', !hasErr(storyTip, /first counted|must be 6-10/), JSON.stringify(storyTip.json.errors));
-const storyNew = asType('story', (dlg) => [dlg, spk(), spk(), sel(), sel(), sel()], { newItems: ['w.salam'] });
-check('story with newItems is an error', hasErr(storyNew, /story lesson must have empty newItems/));
-const storyIntro = asType('story', (dlg) => [dlg, { kind: 'intro_card', item: 'w.salam' }, spk(), spk(), sel(), sel(), sel()]);
-check('story with an intro_card is an error', hasErr(storyIntro, /must not contain intro_card/));
-const storyTwo = asType('story', (dlg) => [dlg, dlg, spk(), spk(), sel(), sel()]);
-check('story with two dialogues is an error', hasErr(storyTwo, /exactly one dialogue \(has 2\)/));
-const storyNone = asType('story', () => [spk(), spk(), sel(), sel(), sel(), sel()]);
-check('story with no dialogue is an error', hasErr(storyNone, /exactly one dialogue \(has 0\)/));
-const storyLate = asType('story', (dlg) => [spk(), dlg, spk(), sel(), sel(), sel()]);
-check('story whose dialogue is not first is an error', hasErr(storyLate, /dialogue must be the first counted exercise/));
-const storyOneProd = asType('story', (dlg) => [dlg, spk(), sel(), sel(), sel(), sel()]);
-check('story with 1 production exercise besides the dialogue is an error', hasErr(storyOneProd, /at least 2 production exercises besides the dialogue \(has 1\)/));
-const storyDlgOnly = asType('story', (dlg) => [dlg, sel(), sel(), sel(), sel(), sel()]);
-check('the dialogue itself does not count toward the 2 production exercises', hasErr(storyDlgOnly, /\(has 0\)/));
+// ADR 0014 (2026-10-13): the ADR 0013 form of a story lesson (a dialogue first, 6-10 exercises) is now an error.
+const oldStory = asType('story', (dlg) => [dlg, spk(), spk(), sel(), sel(), sel()]);
+check('a story lesson in the old form (dialogue first) is an error', hasErr(oldStory, /story lesson must hold exactly/), JSON.stringify(oldStory.json.errors));
+const inReal = asType('real_life', () => [
+  { kind: 'story', titleHe: 't', sceneHe: 's', lines: [] }, ...Array.from({ length: 7 }, (_, i) => (i % 2 ? sel() : spk())),
+]);
+check('a story exercise outside a story lesson is an error', hasErr(inReal, /only allowed in a lesson of type story/), JSON.stringify(inReal.json.errors));
 
 const badKind = mutated((edit) => edit(L1, (d) => { d.exercises[2].kind = 'bogus'; }));
 check('unknown exercise kind is an error', hasErr(badKind, /Unknown exercise kind/));
@@ -501,8 +486,7 @@ bad('a story line without heTranslit is an error', (s) => { delete s.lines[3].te
 bad('a story line with byGender is an error', (s) => { s.lines[3].text.byGender = { m: { ar: 'كيفك', heTranslit: 'קיפַק' } }; }, /must not have byGender/);
 bad('a story without sceneHe is an error', (s) => { s.sceneHe = ''; }, /story needs a non-empty sceneHe/);
 
-console.log('ADR 0014: the old story form keeps ADR 0013\'s rules');
-check('a story lesson whose first counted exercise is a dialogue still follows ADR 0013 (6 exercises pass)', story(6).code === 0);
+
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

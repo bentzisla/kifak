@@ -77,7 +77,7 @@ interface Lesson {
   type: "intro" | "frame" | "listening" | "grammar" | "real_life" | "story";
   newItems: ItemId[];          // ≤ 7
   reviewItems: ItemId[];
-  exercises: Exercise[];       // 12–16 (real_life 8–16; story: ADR 0014 §2, or 6–10 in the old form, ADR 0013); app may inject SRS reviews at runtime
+  exercises: Exercise[];       // 12–16 (real_life 8–16; story: the exact list in §3, ADR 0014 §2); app may inject SRS reviews at runtime
 }
 
 type Exercise =
@@ -141,7 +141,7 @@ author/LLM writes YAML ─▶ validate-content (schema + lint + pedagogy rules)
 ### Validator rules (all must pass in CI)
 - Schema valid; all `ItemId` references resolve.
 - Every item tested in a lesson appears earlier as `intro_card` or in `introducedIn` ≤ current lesson.
-- `newItems.length ≤ 7`; `exercises.length` (excluding `grammar_tip` and `tip_card`) in 12..16, for `real_life` 8..16 and for `story` 6..10 (ADR 0013); production exercises ≥ 50% from L2 onward, where the denominator excludes `intro_card` and `grammar_tip`. A `story` lesson has empty `newItems` and no `intro_card`, no production ratio, and either (ADR 0014 §2) holds exactly, in this order, an optional `tip_card`, one `story`, one comprehension question about it (`translate_select`, `read_select` or `listen_select`) and one `speak_respond`; or, until its story is rewritten (the old form, removed from the validator when the last of the sixteen is), its first counted exercise is a `dialogue` and ADR 0013's rules apply: exactly one `dialogue`, 6..10 counted exercises and at least 2 production exercises besides the dialogue.
+- `newItems.length ≤ 7`; `exercises.length` (excluding `grammar_tip` and `tip_card`) in 12..16 and for `real_life` 8..16; production exercises ≥ 50% from L2 onward, where the denominator excludes `intro_card` and `grammar_tip`. A `story` lesson has empty `newItems` and no `intro_card`, no production ratio and no length range; it holds exactly, in this order (ADR 0014 §2), an optional `tip_card`, one `story`, one comprehension question about it (`translate_select`, `read_select` or `listen_select`) and one `speak_respond`. The old form (a `dialogue` first, 6..10 exercises, ADR 0013) is an error since 2026-10-13. A `story` exercise outside a `story` lesson is an error.
 - `story` exercise (ADR 0014 §1): its kind is in `course.yaml` `enabledExerciseKinds`; 8..12 lines; exactly two speakers other than `narrator`, both in `characters.yaml`, and at most 3 `narrator` lines; 2..4 checks, at least 2 of them not `build`; `meaning` has 3..4 `optionsHe` and an `answer` index inside them; `reply` has 2..3 `distractors` and sits on neither a `narrator` line nor the first line; `build` sits on a line of 3..8 words; every line has 1..3 `phrases` whose `ar` values joined by one space equal `text.ar`, and `text` has no `byGender`. Every Arabic in the lines, in `reply` distractors and in `build` distractors passes the rules below (MSA blocklist, `heTranslit`, known tokens).
 - Every item in `newItems` has its own `intro_card` in that lesson.
 - No MSA blocklist hit in any `ar` field (except inside `msaContrast`).

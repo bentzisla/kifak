@@ -15,7 +15,7 @@ const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
 const REVIEW_STATUSES = ['draft', 'model_reviewed', 'native_approved'];
 const LESSON_TYPES = ['intro', 'frame', 'listening', 'grammar', 'real_life', 'story'];
 // Counted exercises per lesson type (ADR 0013 §2); counted = everything except grammar_tip/tip_card.
-const LESSON_LENGTH = { real_life: [8, 16], story: [6, 10] };
+const LESSON_LENGTH = { real_life: [8, 16] };
 const DEFAULT_LENGTH = [12, 16];
 const EXERCISE_KINDS = [
   'intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select',
@@ -490,23 +490,20 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   }
 
   const counted = exercises.filter((e) => !(isObj(e) && UNGRADED_EXTRA.has(e.kind)));
-  // ADR 0014 §2: a story lesson that holds a `story` exercise has an exact list instead of a length range.
-  const newStoryForm = lesson.type === 'story' && exercises.some((e) => isObj(e) && e.kind === 'story');
+  // ADR 0014 §2: a story lesson has an exact list of exercises instead of a length range (the ADR 0013 form is gone).
+  const isStoryLesson = lesson.type === 'story';
   const [minLen, maxLen] = LESSON_LENGTH[lesson.type] || DEFAULT_LENGTH;
-  if (!newStoryForm && (counted.length < minLen || counted.length > maxLen)) {
+  if (!isStoryLesson && (counted.length < minLen || counted.length > maxLen)) {
     report.error(file, 'exercises', `Lesson has ${counted.length} exercises excluding grammar_tip/tip_card (must be ${minLen}-${maxLen})`);
   }
+  if (!isStoryLesson && exercises.some((e) => isObj(e) && e.kind === 'story')) {
+    report.error(file, 'exercises', 'a story exercise is only allowed in a lesson of type story');
+  }
 
-  if (lesson.type === 'story') {
+  if (isStoryLesson) {
     if (newItems.length > 0) report.error(file, 'newItems', 'story lesson must have empty newItems (it introduces nothing)');
     if (exercises.some((e) => isObj(e) && e.kind === 'intro_card')) report.error(file, 'exercises', 'story lesson must not contain intro_card');
-    if (newStoryForm) validateStoryLessonShape(ctx, file, exercises);
-    const dialogues = exercises.filter((e) => isObj(e) && e.kind === 'dialogue');
-    if (newStoryForm) { /* the old-form dialogue rules below do not apply */ }
-    else if (dialogues.length !== 1) report.error(file, 'exercises', `story lesson must have exactly one dialogue (has ${dialogues.length})`);
-    else if (!(isObj(counted[0]) && counted[0].kind === 'dialogue')) report.error(file, 'exercises', 'story lesson: the dialogue must be the first counted exercise (only a tip_card may precede it)');
-    const prodBesides = counted.filter((e) => isObj(e) && e.kind !== 'dialogue' && PRODUCTION_KINDS.has(e.kind)).length;
-    if (!newStoryForm && prodBesides < 2) report.error(file, 'exercises', `story lesson needs at least 2 production exercises besides the dialogue (has ${prodBesides})`);
+    validateStoryLessonShape(ctx, file, exercises);
   }
 
   if (exercises.some((e) => isObj(e) && e.kind === 'grammar_tip') && !(unit && unit.grammarTip)) {

@@ -58,7 +58,7 @@ A `story` lesson has an empty `newItems`, no `intro_card`, and exactly these exe
 
 This replaces the `story` row of ADR 0013 §2 (6–10 counted exercises, 2 production exercises).
 
-**Until its story is rewritten**, a story lesson whose first counted exercise is a `dialogue` is checked by ADR 0013's rules. The validator accepts both forms; the old form is removed from the validator when the last of the sixteen is rewritten.
+*Note, 2026-10-13: the transition ended. All sixteen stories are rewritten, and the validator rejects a story lesson whose first counted exercise is a `dialogue`, and a `story` exercise outside a story lesson.* The engine and the player still support a narration `dialogue` (§6) for content a learner downloaded earlier.
 
 ### 3. What a story is (the content brief)
 
@@ -98,7 +98,7 @@ This replaces the `story` row of ADR 0013 §2 (6–10 counted exercises, 2 produ
 ### 7. Rollout
 
 1. **Pilot** (release 1.8.0): the validator, the engine, the player, and new stories for `u09.l6` and `u10.l6`. Ben plays them on his phone.
-2. After he approves the feel: the other thirteen `l6` stories, and `u13`, whose story leaves `l5` for a new `l6` (the exception in ADR 0013 §3 ends, because a story lesson no longer needs six exercises).
+2. After he approves the feel: the other thirteen `l6` stories, and `u13`, whose story leaves `l5` for a new `l6` (the exception in ADR 0013 §3 ends, because a story lesson no longer needs six exercises). *Done 2026-10-13 (release 1.9.0): all sixteen stories are in the new form and `u13.l6` exists; the u13 exception has ended.*
 
 Nothing is migrated (ADR 0013 §4): a completed `l6` stays completed, and the new story is seen by playing the lesson again from the path. Clips of removed lines are pruned by the audio tool; new lines get clips from `tools/tts-azure` and fall back to the device voice until then.
 
