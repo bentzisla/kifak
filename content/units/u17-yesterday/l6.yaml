@@ -1,132 +1,180 @@
+# TODO(native): مبارح الصبح اشتغلت. كتبت برنامج — ובעבר גוף ראשון עם מקום הזמן בפתיחה, טבעי? ו-وبعدين شو عملت؟ כהמשך שאלה — טבעי?
+# TODO(native): طبخت غدا وأكلت — "ארוחת צהריים" בלי مع/ל- ו-أكلت בלי מושא, טבעי? ו-طبخت رز وبطاطا وبندورة כרשימה.
+# TODO(native): أكلت قبل شوي! — בדיחת סיום ("אכלתי לפני רגע"); ו-تعالي بكرا. بطبخ كمان ("בואי מחר, אני מבשל גם") — بطبخ לעתיד קרוב כהצעה, טבעי?
+# TODO(native): ב-speak_respond: גוף שלישי עבר של طبخ ו-أكل (طبخ, أكل) לפי היחידה; هي/היא לא נדרשת כאן.
 id: u17.l6
 type: story
 newItems: []
 reviewItems:
-- w.bab
-- w.ahwe
-- w.aghani
-- w.bayt
-- w.3ala
-- c.sawa
-- c.fataht
-- c.sabht
-- c.shribt
-- c.smi3t
+  - c.sabah_elkheer
+  - w.ya
+  - c.shu_3milt_mbareh
+  - c.3milt
+  - w.mbareh
+  - w.issobh
+  - c.ishtaghalt
+  - c.katabt
+  - w.barnamaj
+  - w.baadeen
+  - c.tabakht
+  - w.ghada
+  - c.akalt
+  - c.shu_3milt_mbareh
+  - w.ruzz
+  - w.batata
+  - w.bandora
+  - w.ween
+  - w.akel
+  - w.hallaq
+  - c.abl_shway
+  - w.ana
+  - w.jawaan
+  - w.kteer
+  - c.ta3al
+  - w.bukra
+  - c.batbukh
+  - w.kaman
+  - w.maktab
+  - w.fi
+  - c.3mil
+  - c.katab
+  - c.tabakh
+  - c.akal
 exercises:
-- kind: dialogue
-  lines:
-  - speaker: samira
-    text:
+  - kind: story
+    titleHe: מה בישלת אתמול?
+    sceneHe: סמירה וכרים במשרד בבוקר. סמירה שואלת מה כרים עשה אתמול, והיא רעבה.
+    lines:
+      - speaker: narrator
+        text:
+          ar: الصبح. سميرة وكريم في المكتب.
+          heTranslit: אִצֻּבְּח. סַמִירַה וּכַּרִים פִי אִלְמַכְתַבּ.
+        phrases:
+          - ar: الصبح.
+            he: בבוקר.
+          - ar: سميرة وكريم في المكتب.
+            he: סמירה וכרים במשרד.
+      - speaker: samira
+        text:
+          ar: صباح الخير يا كريم! شو عملت مبارح؟
+          heTranslit: צַבַּאח אִלְח'ֵיר יַא כַּרִים! שוּ עְמִלְת מְבַּארֵח?
+        phrases:
+          - ar: صباح الخير يا كريم!
+            he: בוקר טוב, כרים!
+          - ar: شو عملت مبارح؟
+            he: מה עשית אתמול?
+      - speaker: karim
+        text:
+          ar: مبارح الصبح اشتغلت. كتبت برنامج.
+          heTranslit: מְבַּארֵח אִצֻּבְּח אִשְׁתַעַ'לְת. כַּתַבְּת בַּרְנַאמַג'.
+        phrases:
+          - ar: مبارح الصبح اشتغلت.
+            he: אתמול בבוקר עבדתי.
+          - ar: كتبت برنامج.
+            he: כתבתי תוכנה.
+        check:
+          kind: meaning
+          promptHe: מה כרים עשה אתמול בבוקר?
+          optionsHe:
+            - עבד וכתב תוכנה
+            - בישל ארוחת צהריים
+            - שיחק ספורט
+            - הלך לשוק
+          answer: 0
+      - speaker: samira
+        text:
+          ar: وبعدين شو عملت؟
+          heTranslit: וּבַּעְדֵין שוּ עְמִלְת?
+        phrases:
+          - ar: وبعدين شو عملت؟
+            he: ואחר כך מה עשית?
+      - speaker: karim
+        text:
+          ar: طبخت غدا وأكلت.
+          heTranslit: טַבַּחְ'ת ע'ַדַא וְאַכַלְת.
+        phrases:
+          - ar: طبخت غدا
+            he: בישלתי ארוחת צהריים
+          - ar: وأكلت.
+            he: ואכלתי.
+      - speaker: samira
+        text:
+          ar: شو طبخت؟
+          heTranslit: שוּ טַבַּחְ'ת?
+        phrases:
+          - ar: شو طبخت؟
+            he: מה בישלת?
+        check:
+          kind: reply
+          distractors:
+            - ar: شو بدّك؟
+              heTranslit: שוּ בִּדַּכּ?
+            - ar: مبارح الصبح اشتغلت.
+              heTranslit: מְבַּארֵח אִצֻּבְּח אִשְׁתַעַ'לְת.
+      - speaker: karim
+        text:
+          ar: طبخت رز وبطاطا وبندورة.
+          heTranslit: טַבַּחְ'ת רֻזּ וּבַּטַאטַא וּבַּנְדוֹרַה.
+        phrases:
+          - ar: طبخت رز
+            he: בישלתי אורז
+          - ar: وبطاطا وبندورة.
+            he: ותפוחי אדמה ועגבניות.
+      - speaker: samira
+        text:
+          ar: كتير! وين الأكل هلّق؟
+          heTranslit: כְּתִיר! וֵין אִלְאַכֶל הַלַּא?
+        phrases:
+          - ar: كتير!
+            he: הרבה!
+          - ar: وين الأكل هلّق؟
+            he: איפה האוכל עכשיו?
+      - speaker: karim
+        text:
+          ar: أكلت قبل شوي!
+          heTranslit: אַכַלְת אַבְּל שְוַיּ!
+        phrases:
+          - ar: أكلت قبل شوي!
+            he: אכלתי לפני רגע!
+        check:
+          kind: build
+      - speaker: samira
+        text:
+          ar: أنا جوعانة كتير!
+          heTranslit: אַנַא ג'וּעַאנֶה כְּתִיר!
+        phrases:
+          - ar: أنا جوعانة كتير!
+            he: אני רעבה מאוד!
+      - speaker: karim
+        text:
+          ar: تعالي بكرا. بطبخ كمان.
+          heTranslit: תַעַאלִי בֻּכְּרַא. בַּטְבֻּח' כַּמַאן.
+        phrases:
+          - ar: تعالي بكرا.
+            he: בואי מחר.
+          - ar: بطبخ كمان.
+            he: אני אבשל עוד.
+  - kind: translate_select
+    promptHe: למה אין אוכל לסמירה?
+    options:
+      - ar: كريم أكل الأكل قبل شوي.
+        heTranslit: כַּרִים אַכַל אִלְאַכֶל אַבְּל שְוַיּ.
+      - ar: الأكل مش زاكي.
+        heTranslit: אִלְאַכֶל מִש זַאכִּי.
+      - ar: كريم اشتغل مبارح الصبح.
+        heTranslit: כַּרִים אִשְׁתַעַ'ל מְבַּארֵח אִצֻּבְּח.
+      - ar: كريم لعب رياضة مبارح.
+        heTranslit: כַּרִים לִעִבּ רִיַאצַ'ה מְבַּארֵח.
+    answer: 0
+  - kind: speak_respond
+    questionAudio:
       ar: شو عمل كريم مبارح؟
       heTranslit: שוּ עִמִל כַּרִים מְבַּארֵח?
-  - speaker: samira
-    text:
-      ar: مبارح الصبح كريم اشتغل.
-      heTranslit: מְבַּארֵח אִצֻּבְּח כַּרִים אִשְׁתַעַ'ל.
-  - speaker: samira
-    text:
-      ar: هو كتب إيميل وبرنامج.
-      heTranslit: הֻוֶּה כַּתַב אִימֵיל וּבַרְנַאמַג'.
-  - speaker: samira
-    text:
-      ar: بعدين طبخ غدا.
-      heTranslit: בַּעְדֵין טַבַּח' ע'ַדַא.
-  - speaker: samira
-    text:
-      ar: وأكل حمص وخبز.
-      heTranslit: וְאַכַל חֻמֻּצ וְח'ֻבְּז.
-  - speaker: karim
-    text:
-      ar: أنا شربت قهوة.
-      heTranslit: אַנַא שְׁרִבְּת אַהְוֶה.
-  - speaker: samira
-    text:
-      ar: المسا لعب رياضة.
-      heTranslit: אִלְמַסַא לִעִבּ רִיַאצַ'ה.
-  - speaker: samira
-    text:
-      ar: كريم وجودي لعبوا سوا.
-      heTranslit: כַּרִים וּג'וּדִי לִעְבּוּ סַוַא.
-  - speaker: karim
-    text:
-      ar: أنا سمعت أغاني.
-      heTranslit: אַנַא סְמִעְת אַע'ַאנִי.
-  - speaker: samira
-    text:
-      ar: الجمعة اللي فاتت أنا درست.
-      heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת אַנַא דַרַסְת.
-  - speaker: samira
-    text:
-      ar: إحنا أكلنا سوا.
-      heTranslit: אִחְנַא אַכַלְנַא סַוַא.
-  - speaker: samira
-    text:
-      ar: قبل شوي كريم فتح الباب.
-      heTranslit: אַבְּל שְוַיּ כַּרִים פַתַח אִלְבַּאבּ.
-  - speaker: karim
-    text:
-      ar: أنا سبحت، ورحت على البيت.
-      heTranslit: אַנַא סַבַּחְת, וְרֻחְת עַלַא אִלְבֵּית.
-- kind: read_select
-  prompt:
-    ar: مبارح الصبح كريم اشتغل.
-    heTranslit: מְבַּארֵח אִצֻּבְּח כַּרִים אִשְׁתַעַ'ל.
-  options:
-  - כרים עבד אתמול בבוקר
-  - כרים שחה אתמול בבוקר
-  - כרים פתח את הדלת
-  - סמירה למדה
-  answer: 0
-  explainHe: "התרגום: כרים עבד אתמול בבוקר."
-- kind: listen_select
-  prompt:
-    ar: هو كتب إيميل وبرنامج.
-    heTranslit: הֻוֶּה כַּתַב אִימֵיל וּבַרְנַאמַג'.
-  options:
-  - אכל חומוס
-  - הלך הביתה
-  - שיחק ספורט
-  - כתב אימייל ותוכנית
-  answer: 3
-- kind: read_select
-  prompt:
-    ar: الجمعة اللي فاتت أنا درست.
-    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת אַנַא דַרַסְת.
-  options:
-  - כרים שחה
-  - סמירה למדה
-  - כרים פתח את החנות
-  - הם לא אכלו
-  answer: 1
-  explainHe: "התרגום: ביום שישי שעבר סמירה למדה."
-- kind: read_select
-  prompt:
-    ar: كريم وجودي لعبوا سوا.
-    heTranslit: כַּרִים וּג'וּדִי לִעְבּוּ סַוַא.
-  options:
-  - סמירה ואם סמיר שיחקו
-  - רק ג'ודי שיחקה
-  - כרים וג'ודי שיחקו יחד
-  - כרים שיחק לבד בבוקר
-  answer: 2
-  explainHe: "התרגום: כרים וג'ודי שיחקו יחד."
-- kind: tile_build_he
-  prompt:
-    ar: أنا سبحت، ورحت على البيت.
-    heTranslit: אַנַא סַבַּחְת, וְרֻחְת עַלַא אִלְבֵּית.
-  answerHe: אני שחיתי, והלכתי הביתה
-  distractorsHe:
-  - כתבתי
-  - מחר
-- kind: speak_respond
-  questionAudio:
-    ar: شو عمل كريم مبارح؟
-    heTranslit: שוּ עִמִל כַּרִים מְבַּארֵח?
-  expected:
-  - ar: كريم اشتغل، وكتب إيميل.
-    heTranslit: כַּרִים אִשְׁתַעַ'ל, וְכַּתַב אִימֵיל.
-  - ar: طبخ غدا، وأكل حمص.
-    heTranslit: טַבַּח' ע'ַדַא, וְאַכַל חֻמֻּצ.
-  - ar: لعب رياضة. أنا سبحت، ورحت على البيت.
-    heTranslit: לִעִבּ רִיַאצַ'ה. אַנַא סַבַּחְת, וְרֻחְת עַלַא אִלְבֵּית.
-  promptHe: ספרו מה כרים עשה אתמול (עבודה, אוכל, ספורט).
+    promptHe: ספרו בקצרה מה כרים עשה אתמול.
+    expected:
+      - ar: مبارح الصبح كريم اشتغل. كتب برنامج.
+        heTranslit: מְבַּארֵח אִצֻּבְּח כַּרִים אִשְׁתַעַ'ל. כַּתַב בַּרְנַאמַג'.
+      - ar: كريم طبخ غدا وأكل.
+        heTranslit: כַּרִים טַבַּח' ע'ַדַא וְאַכַל.
+      - ar: كريم اشتغل وطبخ. أكل الأكل قبل شوي.
+        heTranslit: כַּרִים אִשְׁתַעַ'ל וְטַבַּח'. אַכַל אִלְאַכֶל אַבְּל שְוַיּ.
