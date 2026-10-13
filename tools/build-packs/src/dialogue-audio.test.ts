@@ -29,7 +29,8 @@ for (const u of bundle.units) {
 }
 
 describe("dialogue audio of the real course", () => {
-  it("finds dialogues", () => expect(all.length).toBeGreaterThan(40));
+  // A sanity bound only. The fourteen stories that used to be dialogues are `story` exercises now (ADR 0014); 34 remain (checkpoints and role-plays).
+  it("finds dialogues", () => expect(all.length).toBeGreaterThan(25));
 
   it("every dialogue line resolves to a bundled clip, for both learner genders", () => {
     const missing: string[] = [];
