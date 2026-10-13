@@ -7,24 +7,30 @@ newItems:
 - w.ishaara
 reviewItems:
 - c.ahlen
-- c.tamam
 - c.yislamo
 - c.maa_issalame
 - w.mneeh
-- w.talib
-- w.hay
 - c.mish_baeed
-- w.maw3ed
 - w.dawwar
-- c.yalla_nrooh
-- w.mit2akhkher
 - w.haifa
 - w.baas
-- c.itla3
 - w.addaam
-- w.jamb
-- w.wara
-- w.gharb
+- w.ana
+- w.min
+- w.nasra
+- c.law_samaht
+- w.fi
+- w.ween
+- w.hon
+- w.baaeed
+- w.yimeen
+- w.dughri
+- w.keef
+- w.raayeh
+- c.ween_raayeh
+- w.3ala
+- c.waqqif_hon
+- c.inzel
 exercises:
 - kind: intro_card
   item: w.tazkara
@@ -149,58 +155,6 @@ exercises:
   - מאחורי הבית
   answer: 0
   explainHe: איפה התחנה? {ar:قدّام البنك}.
-- kind: dialogue
-  lines:
-  - speaker: samira
-    text:
-      ar: أنا سميرة. أنا طالبة من الناصرة.
-      heTranslit: אַנַא סַמִירַה. אַנַא טַאלִבֶה מִן אִנַּאצְרַה.
-  - speaker: samira
-    text:
-      ar: "اليوم أنا رايحة على حيفا. أنا متأخّرة!"
-      heTranslit: "אִלְיוֹם אַנַא רַאיְחַה עַלַא חֵיפַא. אַנַא מִתְאַחַּ'רַה!"
-  - speaker: samira
-    text:
-      ar: "بدّي أروح! وين الباص؟"
-      heTranslit: "בִּדִּי אַרוּח! וֵין אִלְבַּאס?"
-  - speaker: sawwaq
-    text:
-      ar: الباص بيوصل هلّق. التذكرة؟
-      heTranslit: "אִלְבַּאס בִּיוּצַל הַלַּא. אִתַּזְכַּרַה?"
-  - speaker: samira
-    text:
-      ar: "التذكرة في البيت! أنا متأخّرة."
-      heTranslit: "אִתַּזְכַּרַה פִי אִלְבֵּית! אַנַא מִתְאַחַּ'רַה."
-  - speaker: sawwaq
-    text:
-      ar: "اطلعي! الباص رايح."
-      heTranslit: "אִטְלַעִי! אִלְבַּאס רַאיֵח."
-  - speaker: samira
-    text:
-      ar: "أنا في الباص! الباص رايح غرب، على حيفا."
-      heTranslit: "אַנַא פִי אִלְבַּאס! אִלְבַּאס רַאיֵח ע'ַרְבּ, עַלַא חֵיפַא."
-- kind: translate_select
-  promptHe: לאן סמירה הולכת?
-  options:
-  - ar: على حيفا
-    heTranslit: עַלַא חֵיפַא
-  - ar: على عكّا
-    heTranslit: עַלַא עַכַּא
-  - ar: على البيت
-    heTranslit: עַלַא אִלְבֵּית
-  - ar: على الدكّان
-    heTranslit: עַלַא אִדֻּכַּאן
-  answer: 0
-- kind: listen_select
-  prompt:
-    ar: التذكرة في البيت! أنا متأخّرة.
-    heTranslit: אִתַּזְכַּרַה פִי אִלְבֵּית! אַנַא מִתְאַחַּ'רַה.
-  options:
-  - הכרטיס בבית, והיא מאחרת
-  - היא כבר בחיפה
-  - השעה אחת
-  - אין אוטובוס
-  answer: 0
 - kind: tile_build_he
   prompt:
     ar: الباص في المحطّة. الباص رايح على حيفا.
@@ -210,13 +164,3 @@ exercises:
   - מונית
   - מערב
   - כרטיס
-- kind: speak_respond
-  questionAudio:
-    ar: وين رايحة سميرة؟
-    heTranslit: וֵין רַאיְחַה סַמִירַה?
-  promptHe: ספרו לאן סמירה הולכת, ושהיא מאחרת.
-  expected:
-  - ar: سميرة رايحة على حيفا.
-    heTranslit: סַמִירַה רַאיְחַה עַלַא חֵיפַא.
-  - ar: هي متأخّرة.
-    heTranslit: הִיֶּה מִתְאַחַּ'רַה.
