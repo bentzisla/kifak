@@ -28,11 +28,39 @@ const build: Line['check'] = { kind: 'build' };
 const lines = [line('أ ب'), line('ج د', meaning), line('هـ و', reply), line('ز ح ط', build), line('ي')];
 
 describe('stepForward', () => {
-  it('shows a line, opening a meaning check after it', () => {
+  it('shows a line with a meaning check like any other; the check opens on the next press', () => {
     let f = stepForward(lines, INITIAL_FLOW, false).flow;
     expect(f).toMatchObject({ shown: 1, open: null });
     f = stepForward(lines, f, false).flow;
+    expect(f).toMatchObject({ shown: 2, open: null });
+    expect(openCheck(lines, f, false)).toBeNull();
+    f = stepForward(lines, f, false).flow;
     expect(f).toMatchObject({ shown: 2, open: 1 });
+    expect(openCheck(lines, f, false)).toEqual({ line: 1, kind: 'meaning' });
+    f = solveOpen(lines, f);
+    expect(f).toMatchObject({ shown: 2, open: null });
+    expect(stepForward(lines, f, false).flow).toMatchObject({ shown: 2, open: 2 }); // the reply check, one press later
+  });
+
+  it('a reply and a build check never open in the same step as the previous line appears', () => {
+    // line 1 (meaning) answered, line 2 is a reply: the press after the answer opens it, line 1 appeared earlier.
+    const afterAnswer = { shown: 2, open: null, solved: [1] };
+    expect(stepForward(lines, afterAnswer, false).flow).toMatchObject({ shown: 2, open: 2 });
+    // line 3 is a build: its previous line (the reply) was shown by the answer, the build opens on the next press.
+    const replySolved = solveOpen(lines, { shown: 2, open: 2, solved: [1] });
+    expect(replySolved).toMatchObject({ shown: 3, open: null });
+    expect(stepForward(lines, replySolved, false).flow).toMatchObject({ shown: 4, open: 3 });
+  });
+
+  it('a meaning check on the last line opens on a press, then the next press finishes', () => {
+    const last = [line('أ'), line('ب', meaning)];
+    let f = stepForward(last, stepForward(last, INITIAL_FLOW, false).flow, false).flow;
+    expect(f).toMatchObject({ shown: 2, open: null });
+    expect(stepForward(last, f, false).finished).toBe(false);
+    f = stepForward(last, f, false).flow;
+    expect(f).toMatchObject({ shown: 2, open: 1 });
+    f = solveOpen(last, f);
+    expect(stepForward(last, f, false).finished).toBe(true);
   });
 
   it('does not move while a check is open', () => {

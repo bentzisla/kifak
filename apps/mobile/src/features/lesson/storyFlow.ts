@@ -11,6 +11,8 @@ export type StoryCheckKind = 'meaning' | 'reply' | 'build';
 /**
  * Where the story is. `shown` lines are on screen. `open` is the line whose check waits for the learner: a `reply`
  * check is open BEFORE its line is shown (`shown === open`), a `meaning` or `build` check after it (`shown === open + 1`).
+ * A `meaning` check opens on the press after its line appeared (the line is shown with `open` null); a `build` check is
+ * open together with its (hidden) line, which itself appears on a press after the previous line.
  */
 export interface StoryFlow {
   shown: number;
@@ -42,10 +44,12 @@ export function openCheck(lines: readonly Line[], flow: StoryFlow, silent: boole
 export function stepForward(lines: readonly Line[], flow: StoryFlow, silent: boolean): { flow: StoryFlow; finished: boolean } {
   if (openCheck(lines, flow, silent)) return { flow, finished: false };
   const n = flow.shown;
+  // The line before carries a `meaning` check that was not opened yet: this press opens it (the line stays as it is).
+  if (n > 0 && askedKind(lines[n - 1], silent) === 'meaning' && !flow.solved.includes(n - 1)) return { flow: { ...flow, open: n - 1 }, finished: false };
   if (n >= lines.length) return { flow: { ...flow, open: null }, finished: true };
   const kind = askedKind(lines[n], silent);
   if (kind === 'reply' && !flow.solved.includes(n)) return { flow: { ...flow, open: n }, finished: false };
-  return { flow: { ...flow, shown: n + 1, open: kind && kind !== 'reply' ? n : null }, finished: false };
+  return { flow: { ...flow, shown: n + 1, open: kind === 'build' ? n : null }, finished: false };
 }
 
 /** The open check was answered right (or, for a `build`, played to its end): a `reply` shows its line, the others just close. */

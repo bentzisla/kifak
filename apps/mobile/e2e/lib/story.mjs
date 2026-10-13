@@ -63,6 +63,9 @@ export async function playStory({ p, ex, click, pause, tiles, rg, shot = async (
       await inCheck(i, `story-option-${idx}`).click({ timeout: 5000 }); await pause();
       await p.locator(sel(`story-line-${i}`)).first().waitFor({ timeout: 5000 });
     } else if (check?.kind === 'meaning') {
+      // The line appears like any other; the check opens on a later press of "המשך" (the first may only stop the clip).
+      if (await vis(`story-check-${i}`)) throw new Error(`story line ${i}: the meaning check opened together with its line`);
+      for (let k = 0; k < 10 && !(await vis(`story-check-${i}`)); k++) await clickNext();
       await p.locator(sel(`story-check-${i}`)).first().waitFor({ timeout: 5000 });
       if (!triedWrong) await shot('story-2-check-open');
       if (!triedWrong) {

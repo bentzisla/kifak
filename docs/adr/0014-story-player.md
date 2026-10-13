@@ -76,7 +76,7 @@ This replaces the `story` row of ADR 0013 §2 (6–10 counted exercises, 2 produ
 - **Advancing**: one "המשך" button in the fixed bottom bar, where "בדיקה" is. A line's clip plays when the line appears. "המשך" while the clip plays stops the clip; "המשך" after that shows the next line. Nothing advances by itself, and a clip is always stopped before the next one starts.
 - **Earlier lines** stay on screen, smaller and dimmed, each with a replay button. The screen scrolls only when a line or a check is added.
 - **Phrase translation**: a tap on a word of a story line marks the phrase it belongs to and shows that phrase's `he` in the hint row. Stories do not use the per-word gloss.
-- **Checks**: a check appears in place, under the lines. A right answer is confirmed in place and the story goes on. A wrong answer marks the choice, shows the right one, and the learner picks again (for `build`: the right order is shown and the story goes on). The story is never started again and no feedback sheet opens after it.
+- **Checks**: a check appears in place, under the lines. A check opens on the press of "המשך" after its line (for `reply` and `build`: after the previous line), never together with a new line. A right answer is confirmed in place and the story goes on. A wrong answer marks the choice, shows the right one, and the learner picks again (for `build`: the right order is shown and the story goes on). The story is never started again and no feedback sheet opens after it.
 - **Sound off** (`skipListening`, and "I can't listen now" in mid-lesson): the story stays and is read as text with no playback; `build` checks are left out.
 - **Narrator's voice**: the voice of the gender that no character of the story has; when both are taken, the male voice.
 
