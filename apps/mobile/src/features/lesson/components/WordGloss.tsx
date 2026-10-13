@@ -17,6 +17,8 @@ export interface GlossApi {
   activeId: string | null;
   /** `fixed` is a meaning the word carries itself (an intro-card example row); the lexicon is not consulted for it. */
   toggle: (id: string, token: string, fixed?: WordGloss) => void;
+  /** Closes the open gloss (a story clears its phrase when the next line appears). */
+  dismiss?: () => void;
   /** No word opens a gloss, not even one that carries its own meaning (the read-only card in the explanation sheet). */
   readOnly?: boolean;
 }

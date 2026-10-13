@@ -13,6 +13,7 @@ import { alignStart, rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { SpeakFlow } from '../components/SpeakFlow';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
+import { useExerciseFooter } from '../components/useExerciseFooter';
 import { correctHaptic, wrongHaptic } from '../haptics';
 import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
@@ -29,10 +30,27 @@ type Colors = ReturnType<typeof useTheme>['theme']['colors'];
  * until "הבא": nothing moves on by itself, and only the button advances (a tap on a bubble is for reading it).
  * The whole dialogue is graded once at the end.
  */
-export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disabled, skipSpeaking, onCantSpeak, onIntraProgress }: ExerciseProps<'dialogue'>) {
+export function Dialogue({
+  exercise,
+  gender,
+  showTranslit,
+  onAnswerChange,
+  disabled,
+  skipSpeaking,
+  onCantSpeak,
+  onIntraProgress,
+  setFooter,
+  scrollToEnd,
+  skipListening,
+}: ExerciseProps<'dialogue'>) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const { play, playing } = useArabicAudio();
+  const { play: playClip, stop, playing } = useArabicAudio();
+  // Sound off: the dialogue is read as text, with no playback and no replay controls (ADR 0014 §6).
+  const silent = !!skipListening;
+  const play: typeof playClip = (...a) => {
+    if (!silent) playClip(...a);
+  };
   const lines = exercise.lines;
   const [cur, setCur] = useState(0);
   const [phase, setPhase] = useState<'typing' | 'shown'>('typing');
@@ -85,7 +103,18 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur]);
 
-  const advance = () => setCur((x) => x + 1);
+  // The playing clip is stopped before the next line starts (a line without a clip would otherwise talk over it).
+  const advance = () => {
+    stop();
+    setCur((x) => x + 1);
+  };
+
+  // The screen scrolls only when a line is added, not on every change of layout.
+  useEffect(() => {
+    if (cur === 0) return;
+    const t = setTimeout(() => scrollToEnd?.(), 80);
+    return () => clearTimeout(t);
+  }, [cur, scrollToEnd]);
 
   useEffect(() => {
     const ratio = lines.length === 0 ? 1 : Math.min(1, (isDone ? lines.length : cur + 1) / lines.length);
@@ -99,6 +128,9 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
     } else if (phase === 'typing') showNow.current();
     else advance();
   };
+
+  const nextShown = !!line && !isDone && (!isTask || (results[cur] !== undefined && results[cur] !== 'skipped'));
+  useExerciseFooter(setFooter, nextShown ? { label: 'הבא', testID: 'dialogue-next' } : null, onNext);
 
   useEffect(() => {
     if (isDone && !reported.current) {
@@ -188,12 +220,11 @@ export function Dialogue({ exercise, gender, showTranslit, onAnswerChange, disab
               playing={live}
               result={res}
               colors={c}
-              onReplay={!mine ? () => play(l.text, lineAudio(l.speaker)) : undefined}
+              onReplay={!mine && !silent ? () => play(l.text, lineAudio(l.speaker)) : undefined}
             />
           );
         })}
       </View>
-      {line && !isDone && (!isTask || (results[cur] !== undefined && results[cur] !== 'skipped')) && <Button title="הבא" variant="secondary" onPress={onNext} testID="dialogue-next" />}
       {isTask && line && !answered(cur) && (
         <View style={styles.task} testID="dialogue-task">
           <TaskArea

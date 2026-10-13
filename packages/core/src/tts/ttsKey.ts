@@ -129,3 +129,43 @@ export function dialogueClips(
   const jiim = dialogueJiimSpeakers(lines, genderOf, learnerGender);
   return lines.map((l) => ttsClipFor(l.text, learnerGender, genderOf(l.speaker), jiim.has(l.speaker)));
 }
+
+/**
+ * Voice gender of a speaker in a story (ADR 0014 §4): a character keeps its own; the `narrator` takes the gender no
+ * character of the story has, and the male voice when both (or neither) are taken. `genderOf` knows characters only.
+ */
+export function storyVoiceGender(
+  lines: readonly { speaker: string }[],
+  speaker: string,
+  genderOf: (speaker: string) => TtsGender | undefined,
+): TtsGender | undefined {
+  if (speaker !== 'narrator') return genderOf(speaker);
+  const taken = new Set<TtsGender>();
+  for (const l of lines) {
+    const g = l.speaker === 'narrator' ? undefined : genderOf(l.speaker);
+    if (g) taken.add(g);
+  }
+  return taken.has('m') && !taken.has('f') ? 'f' : 'm';
+}
+
+/** Clip of every line of a story (same order): `dialogueClips` with the narrator voiced by `storyVoiceGender`. */
+export function storyClips(
+  lines: readonly TtsDialogueLine[],
+  genderOf: (speaker: string) => TtsGender | undefined,
+  learnerGender: TtsGender,
+): TtsClip[] {
+  return dialogueClips(lines, (sp) => storyVoiceGender(lines, sp, genderOf), learnerGender);
+}
+
+/** Clip of any `text` spoken in `speaker`'s voice inside the story `lines` (a `reply` option is spoken by its line's speaker). */
+export function storyTextClip(
+  lines: readonly TtsDialogueLine[],
+  speaker: string,
+  text: TtsText,
+  genderOf: (speaker: string) => TtsGender | undefined,
+  learnerGender: TtsGender,
+): TtsClip {
+  const voiceOf = (sp: string) => storyVoiceGender(lines, sp, genderOf);
+  const jiim = dialogueJiimSpeakers(lines, voiceOf, learnerGender);
+  return ttsClipFor(text, learnerGender, voiceOf(speaker), jiim.has(speaker));
+}

@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { dialogueClips, type TtsGender, type TtsDialogueLine } from "../../../packages/core/src/tts/ttsKey";
+import { dialogueClips, storyClips, storyTextClip, type TtsGender, type TtsDialogueLine } from "../../../packages/core/src/tts/ttsKey";
 import { buildBundle } from "./build";
 
 const bundle = buildBundle(resolve(__dirname, "../../../content"));
@@ -16,6 +16,8 @@ function dialogues(node: unknown, out: { where: string; lines: TtsDialogueLine[]
     if (node.length > 0 && node.every(isLine)) out.push({ where, lines: node as TtsDialogueLine[] });
     node.forEach((x, i) => dialogues(x, out, `${where}[${i}]`));
   } else if (node && typeof node === "object") {
+    // A story (ADR 0014) has its own voice rule (the narrator) and its clips come from tools/tts-azure; see the story test below.
+    if ((node as { kind?: string }).kind === "story") return;
     for (const [k, v] of Object.entries(node)) dialogues(v, out, `${where}.${k}`);
   }
 }
@@ -54,5 +56,36 @@ describe("dialogue audio of the real course", () => {
         for (const [sp, v] of voices) if (v.size > 1) bad.push(`${d.where} ${sp} (${g}): ${[...v].join(" + ")}`);
       }
     expect(bad).toEqual([]);
+  });
+});
+
+describe("story audio of the real course (ADR 0014)", () => {
+  type StoryLine = TtsDialogueLine & { check?: { kind: string; distractors?: TtsDialogueLine["text"][] } };
+  const stories: { where: string; lines: StoryLine[] }[] = [];
+  for (const u of bundle.units)
+    for (const l of Object.values(u.lessonsData ?? {}))
+      l.exercises.forEach((e, i) => {
+        if (e.kind === "story") stories.push({ where: `${l.id}#${i}`, lines: e.lines as unknown as StoryLine[] });
+      });
+  const manifestKeys = new Set(
+    (JSON.parse(readFileSync(resolve(__dirname, "../../tts-azure/manifest.json"), "utf8")) as { key: string }[]).map((r) => r.key),
+  );
+
+  it("lists every story line and every reply distractor in the audio manifest (run pnpm tts:manifest after editing a story)", () => {
+    const missing: string[] = [];
+    for (const st of stories)
+      for (const g of ["m", "f"] as const) {
+        storyClips(st.lines, genderOf, g).forEach((c, i) => {
+          if (c.ttsText.trim() && !manifestKeys.has(c.key)) missing.push(`${st.where} line ${i} (${g})`);
+        });
+        st.lines.forEach((l, i) => {
+          if (l.check?.kind !== "reply") return;
+          l.check.distractors?.forEach((d, j) => {
+            const c = storyTextClip(st.lines, l.speaker, d, genderOf, g);
+            if (c.ttsText.trim() && !manifestKeys.has(c.key)) missing.push(`${st.where} line ${i} distractor ${j} (${g})`);
+          });
+        });
+      }
+    expect(missing).toEqual([]);
   });
 });

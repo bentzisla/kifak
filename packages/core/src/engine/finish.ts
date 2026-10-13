@@ -26,7 +26,7 @@ export interface SessionSummary {
   /** The longest run of consecutive `correct` answers in the session (retries included); see `SessionState.correctRun`. */
   longestCorrectRun: number;
   /**
-   * One entry per graded first try (a dialogue: one per user line), for `applySkillOutcomes`. The skill is the
+   * One entry per graded first try (a dialogue: one per user line, a story: one per check), for `applySkillOutcomes`. The skill is the
    * AUTHORED kind's, so a transformed exercise still counts for the skill it was written for. Present only when the
    * session was created with `createSession` opts or timing (the app always passes them).
    */
@@ -47,12 +47,14 @@ export interface SessionSummary {
 
 const SPEAK_KINDS = new Set<string>(['speak', 'speak_respond']);
 
-/** Slots that have a first-try verdict, in slot order. */
+/** Slots that have a first-try verdict (or, for a story, first-try checks), in slot order. */
 function answeredSlots(state: SessionState): number[] {
-  return Object.keys(state.firstTry)
-    .map(Number)
-    .sort((a, b) => a - b);
+  const stories = Object.keys(state.firstTryInfo).filter((slot) => state.firstTryInfo[Number(slot)]?.checks !== undefined);
+  return [...new Set([...Object.keys(state.firstTry), ...stories])].map(Number).sort((a, b) => a - b);
 }
+
+/** Skill of each kind of story check: the nearest existing kind (read_select / translate_select -> recognition, tile_build -> production). */
+const STORY_CHECK_SKILL = { meaning: 'recognition', reply: 'recognition', build: 'production' } as const satisfies Record<string, Skill>;
 
 const LINE_SKILL = { speak: 'speaking', select: 'recognition', tile_build: 'production' } as const satisfies Record<string, Skill>;
 
@@ -62,6 +64,10 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
     const slotEx = state.exercises[slot];
     const info = state.firstTryInfo[slot];
     if (!slotEx || !info) continue;
+    if (info.checks) {
+      for (const check of info.checks) out.push({ skill: STORY_CHECK_SKILL[check.check], firstTryCorrect: check.verdict !== 'wrong', weight: 1 });
+      continue;
+    }
     if (info.lines) {
       for (const line of info.lines) {
         if (line.skipped) continue; // a skipped line says nothing about the learner's speaking
@@ -84,7 +90,7 @@ function latenciesOf(state: SessionState): LatencySample[] {
   const out: LatencySample[] = [];
   for (const slot of answeredSlots(state)) {
     const info = state.firstTryInfo[slot];
-    if (!info || info.ms === undefined || info.kind === 'dialogue') continue;
+    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story') continue;
     out.push({ kind: info.kind, ms: info.ms, firstTryCorrect: state.firstTry[slot] !== 'wrong' });
   }
   return out;
@@ -105,7 +111,9 @@ function warmupOnlyItems(sources: NonNullable<SessionState['itemSources']>, less
 
 export function finishSession(state: SessionState, lesson: Lesson): SessionSummary {
   const graded = state.totalGraded;
-  const firstTryCorrect = Object.values(state.firstTry).filter((v) => v !== 'wrong').length;
+  // A story counts one first-try answer per check it asked (`totalGraded` holds the same number).
+  const storyRight = Object.values(state.firstTryInfo).reduce((n, info) => n + (info.checks?.filter((c) => c.verdict !== 'wrong').length ?? 0), 0);
+  const firstTryCorrect = Object.values(state.firstTry).filter((v) => v !== 'wrong').length + storyRight;
   const accuracy = graded === 0 ? 1 : firstTryCorrect / graded;
   // Count only speak exercises that were actually answered (have a firstTry entry).
   // firstTry keys are slot indices into state.exercises.

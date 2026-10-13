@@ -49,10 +49,10 @@ export type LatencyFlag = 'easy' | 'slow';
 /**
  * Which latency flag a FIRST-TRY CORRECT answer of `kind` taking `ms` earns, or `undefined` for none.
  * `median` is the learner's median for that kind; without one (or when it is not > 0) only the choice rule applies.
- * A dialogue is never flagged: its time is dominated by reading and listening to the story.
+ * A dialogue or a story is never flagged: its time is dominated by reading and listening to the story.
  */
 export function latencyFlag(kind: Exercise['kind'], ms: number, median?: number): LatencyFlag | undefined {
-  if (kind === 'dialogue' || !Number.isFinite(ms) || ms < 0) return undefined;
+  if (kind === 'dialogue' || kind === 'story' || !Number.isFinite(ms) || ms < 0) return undefined;
   const hasMedian = median !== undefined && Number.isFinite(median) && median > 0;
   if (hasMedian && ms > HARD_ABOVE_MEDIAN * median) return 'slow';
   if (LATENCY_CHOICE_KINDS.has(kind) && ms > CHOICE_HARD_MS) return 'slow';
@@ -91,7 +91,7 @@ export function medianLatenciesByKind(
   const window = opts.window ?? MEDIAN_WINDOW;
   const byKind = new Map<Exercise['kind'], number[]>();
   for (const s of history) {
-    if (!s.firstTryCorrect || s.kind === 'dialogue') continue;
+    if (!s.firstTryCorrect || s.kind === 'dialogue' || s.kind === 'story') continue;
     (byKind.get(s.kind) ?? byKind.set(s.kind, []).get(s.kind)!).push(s.ms);
   }
   const out: Partial<Record<Exercise['kind'], number>> = {};

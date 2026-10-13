@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { decodeAudioBundle } from "./audio-bundle";
 import { buildBundle } from "./build";
-import { buildPacks, unitOfSource, writePacks, type BuildPacksInput, type PackManifest, type TtsManifestRow } from "./packs";
+import { CONTENT_SCHEMA_VERSION, buildPacks, unitOfSource, writePacks, type BuildPacksInput, type PackManifest, type TtsManifestRow } from "./packs";
 
 const bundle = buildBundle(resolve(__dirname, "../../../content"));
 /** Exactly what `pnpm build-content` writes to generated/content/course.json. */
@@ -58,7 +58,7 @@ describe("buildPacks", () => {
   it("has a manifest in course order with one entry per unit that has content", () => {
     expect(manifest.order).toEqual(bundle.units.map((u) => u.id));
     expect(Object.keys(manifest.units)).toEqual(manifest.order);
-    expect(manifest).toMatchObject({ packVersion: 1, schemaVersion: 1, minAppVersion: "9.8.7" });
+    expect(manifest).toMatchObject({ packVersion: 1, schemaVersion: CONTENT_SCHEMA_VERSION, minAppVersion: "9.8.7" });
     expect(manifest.contentVersion).toMatch(/^[0-9a-f]{16}$/);
   });
 

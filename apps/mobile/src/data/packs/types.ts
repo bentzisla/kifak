@@ -9,7 +9,7 @@ import type { CourseBundle } from '@app/content-schema';
  */
 
 /** The `schemaVersion` of the manifest (shape of the `CourseBundle` inside the packs) this app understands. */
-export const SUPPORTED_SCHEMA_VERSION = 1;
+export const SUPPORTED_SCHEMA_VERSION = 2;
 /** The `packVersion` (pack file wrappers and manifest) this app understands. */
 export const SUPPORTED_PACK_VERSION = 1;
 
@@ -89,6 +89,12 @@ export interface AppliedManifest extends SlotState {
   schemaVersion: number;
   /** `contentVersion` of the remote manifest it was applied from. Informational. */
   contentVersion: string;
+  /**
+   * `minAppVersion` of the remote manifest it was applied from: the app version those packs were built with. Packs
+   * built for an OLDER app than the running one are ignored (`packsOlderThanApp`). Absent in files written before
+   * 1.8.0, which counts as the oldest.
+   */
+  minAppVersion?: string;
 }
 
 /** Why an update did not happen or did not finish. Matches the `lastError` values of docs/screens/offline-storage.md. */
@@ -120,6 +126,8 @@ export interface UpdateSummary {
   serverUnits?: string[];
   /** Files and clips deleted by the garbage collection. */
   removed: number;
+  /** The manifest was built for an older app than this one, so nothing was downloaded from it. */
+  ignoredOlder?: boolean;
 }
 
 /** Everything `loadLocalPacks` returns. */

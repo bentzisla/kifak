@@ -8,6 +8,7 @@ import manifestJson from '../../../../../generated/packs/manifest.json';
  * `bundled` is the manifest written by the same `pnpm build-content` run as the bundled course; `applied` is the
  * `contentVersion` of the remote manifest the downloaded packs were applied from, set by `bootContent` only while
  * downloaded packs are in use.
+ * Packs built for an older app than the running one are not in use (ignored at load), so the bundled version is reported.
  */
 export function selectContentVersion(args: { bundled?: unknown; applied?: unknown }): string | undefined {
   const usable = (v: unknown): v is string => typeof v === 'string' && v !== '';

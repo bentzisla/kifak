@@ -23,6 +23,7 @@ enabledExerciseKinds:
 - speak_respond
 - what_would_you_say
 - dialogue
+- story
 sections:
 - id: 0
   titleHe: צלילים

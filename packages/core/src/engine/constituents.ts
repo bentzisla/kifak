@@ -200,7 +200,7 @@ const arOf = (t: ArText, g: Gender): string => resolveGender(t, g).ar;
 type Line = Extract<Exercise, { kind: 'dialogue' }>['lines'][number];
 type Pair = Extract<Exercise, { kind: 'match_pairs' }>['pairs'][number];
 
-export function constituentTextOfDialogueLine(line: Line, g: Gender): string {
+export function constituentTextOfDialogueLine(line: Pick<Line, 'text'>, g: Gender): string {
   return arOf(line.text, g);
 }
 
@@ -226,6 +226,7 @@ export function constituentTexts(exercise: Exercise, ctx: { lexicon: Record<stri
     case 'grammar_tip':
     case 'tip_card':
     case 'dialogue':
+    case 'story':
     case 'match_pairs':
       return [];
     case 'listen_select':

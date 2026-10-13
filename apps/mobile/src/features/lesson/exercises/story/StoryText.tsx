@@ -1,0 +1,108 @@
+import type { ArText } from '@app/content-schema';
+import { Pressable, Text, View, type TextStyle } from 'react-native';
+
+import { useAppStore } from '@/data';
+import { AppText, space, type, useTheme } from '@/ui';
+
+import { useTranslitFade } from '../../components/useTranslitFade';
+import { alignStart } from '../../components/layout';
+import { glossTokens } from '../../components/WordGloss';
+import { phraseIndexAt } from '../../storyFlow';
+
+type Phrase = { ar: string; he: string };
+
+/**
+ * The Arabic of one story line. A tap on a word marks the whole phrase it belongs to (`phrases`, ADR 0014 §4) and
+ * the shell shows that phrase's Hebrew; the per-word gloss of the lexicon is not used in a story. The transliteration
+ * under the Arabic follows `showTranslit` (and its fade, as in `ArabicBlock`).
+ */
+export function StoryText({
+  text,
+  phrases,
+  showTranslit,
+  size,
+  align,
+  activePhrase,
+  onPhrase,
+  testID,
+}: {
+  text: ArText;
+  phrases: readonly Phrase[];
+  showTranslit: boolean;
+  size: 'S' | 'M';
+  align: 'center' | 'start';
+  activePhrase: number | null;
+  onPhrase: (phraseIndex: number) => void;
+  testID?: string;
+}) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const scale = useAppStore((s) => s.prefs.arabicScale);
+  const fade = useTranslitFade(text, 'm', showTranslit);
+  const translit = showTranslit && !fade.hidden;
+  const base = type[size === 'S' ? 'arS' : 'arM'];
+  const tr = type[size === 'S' ? 'trS' : 'trM'];
+  const arStyle: TextStyle = {
+    fontFamily: base.fontFamily,
+    fontSize: base.fontSize * scale,
+    lineHeight: base.lineHeight * scale,
+    color: c.text,
+    writingDirection: 'rtl',
+  };
+  const tokens = glossTokens(text, translit);
+  const phraseOf = tokens.map((_, i) => phraseIndexAt({ text, phrases: [...phrases], speaker: '' }, i));
+  const textAlign = align === 'center' ? 'center' : 'right';
+  return (
+    <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, gap: space.s1 }} testID={testID}>
+      <Text style={[arStyle, { textAlign, maxWidth: '100%' }]} accessibilityLanguage="ar">
+        {tokens.map((t, i) => {
+          const p = phraseOf[i]!;
+          const on = p >= 0 && p === activePhrase;
+          const joined = i > 0 && p >= 0 && phraseOf[i - 1] === p;
+          return (
+            <Text key={`${t.token}-${i}`}>
+              {i > 0 && !joined ? ' ' : ''}
+              <Text
+                onPress={p >= 0 ? () => onPhrase(p) : undefined}
+                selectable={false}
+                accessibilityRole={p >= 0 ? 'button' : undefined}
+                accessibilityLabel={p >= 0 ? `תרגום: ${phrases[p]!.he}` : undefined}
+                testID="story-word"
+                style={[
+                  arStyle,
+                  {
+                    textDecorationLine: 'underline',
+                    textDecorationStyle: on ? 'solid' : 'dotted',
+                    textDecorationColor: c.primary,
+                    backgroundColor: on ? c.primarySoft : 'transparent',
+                  },
+                ]}
+              >
+                {(joined ? ' ' : '') + t.display}
+              </Text>
+            </Text>
+          );
+        })}
+      </Text>
+      {translit && text.heTranslit ? (
+        <AppText variant={size === 'S' ? 'trS' : 'trM'} color="textSecondary" style={{ textAlign, alignSelf: 'stretch', fontSize: tr.fontSize, lineHeight: tr.lineHeight }}>
+          {text.heTranslit}
+        </AppText>
+      ) : null}
+      {fade.hidden ? (
+        <Pressable
+          testID="translit-reveal"
+          accessibilityRole="button"
+          accessibilityLabel="הצג תעתיק"
+          hitSlop={12}
+          onPress={fade.reveal}
+          style={{ paddingVertical: space.s2, alignSelf: align === 'center' ? 'center' : alignStart }}
+        >
+          <AppText variant="heCaption" color="primary" style={{ textDecorationLine: 'underline' }}>
+            הצג תעתיק
+          </AppText>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}

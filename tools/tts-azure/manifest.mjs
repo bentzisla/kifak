@@ -6,7 +6,7 @@
 //    in packages/core/src/tts/ttsKey.ts directly, so the app and this script compute identical keys. Node >= 22.6.)
 import { readFile, writeFile } from 'node:fs/promises';
 import { coursePath, manifestPath, writeTtsAssets } from './paths.mjs';
-import { dialogueJiimSpeakers, ttsClipFor } from '../../packages/core/src/tts/ttsKey.ts';
+import { dialogueJiimSpeakers, storyVoiceGender, ttsClipFor } from '../../packages/core/src/tts/ttsKey.ts';
 
 let course;
 try {
@@ -38,7 +38,26 @@ function add(text, source) {
  */
 const isDialogueLine = (o) => o && typeof o === 'object' && typeof o.speaker === 'string' && isArText(o.text);
 
+/**
+ * A story (ADR 0014): every line, in its speaker's voice (the narrator takes the gender no character has, see
+ * storyVoiceGender), and every distractor of a `reply` check, in the voice of the line's speaker.
+ */
+function walkStory(story, source) {
+  const voiceOf = (sp) => storyVoiceGender(story.lines, sp, (s) => genderOf.get(s));
+  for (const learner of ['m', 'f']) {
+    const jiim = dialogueJiimSpeakers(story.lines, voiceOf, learner);
+    for (const line of story.lines) {
+      const sp = line.speaker;
+      if (isArText(line.text)) addFor(learner, line.text, source, voiceOf(sp), jiim.has(sp));
+      if (line.check && line.check.kind === 'reply') {
+        for (const d of line.check.distractors ?? []) if (isArText(d)) addFor(learner, d, source, voiceOf(sp), jiim.has(sp));
+      }
+    }
+  }
+}
+
 function walk(node, source) {
+  if (node && typeof node === 'object' && !Array.isArray(node) && node.kind === 'story' && Array.isArray(node.lines)) return walkStory(node, source);
   if (Array.isArray(node)) {
     // One dialogue (an array of lines): a male character with a ج line speaks ALL his lines with Rami, per learner gender.
     if (node.length > 0 && node.every(isDialogueLine)) {

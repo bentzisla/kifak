@@ -4,6 +4,14 @@ import type { Answer, CheckResult } from '@app/core';
 export type ExerciseKind = Exercise['kind'];
 export type ExerciseOf<K extends ExerciseKind> = Extract<Exercise, { kind: K }>;
 
+/** The button an exercise puts in the fixed bottom bar of the lesson screen (dialogue "הבא", story "המשך"). */
+export interface ExerciseFooter {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  testID?: string;
+}
+
 /**
  * Common contract of every exercise component. A component renders the exercise, keeps its own draft state and
  * reports it as a core `Answer` (or `undefined` while there is no valid answer). It never grades anything:
@@ -39,4 +47,13 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
    * so the lesson bar moves on each line.
    */
   onIntraProgress?: (ratio: number) => void;
+  /**
+   * Kinds that pace themselves (dialogue, story) own the bottom bar: they report their button here (null = none for now).
+   * The shell shows it where "בדיקה" lives. Use `useExerciseFooter`.
+   */
+  setFooter?: (footer: ExerciseFooter | null) => void;
+  /** Scrolls the lesson body to its end. Paced exercises call it when a line or a check is added, never on every layout. */
+  scrollToEnd?: () => void;
+  /** Sound is off (the preference, or "I can't listen now"): no playback, no replay controls, nothing that needs listening. */
+  skipListening?: boolean;
 }

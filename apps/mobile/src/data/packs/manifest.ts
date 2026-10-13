@@ -122,6 +122,7 @@ export function parseAppliedManifest(raw: unknown): Parsed<AppliedManifest> {
     packVersion: v.value.packVersion,
     schemaVersion: v.value.schemaVersion,
     contentVersion: raw.contentVersion,
+    minAppVersion: typeof raw.minAppVersion === 'string' ? raw.minAppVersion : '',
     units: {},
     audio: {},
   };

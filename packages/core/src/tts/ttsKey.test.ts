@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { phoneticArabicFromTranslit } from './translitToArabic';
-import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
+import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, storyClips, storyTextClip, storyVoiceGender, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
 
 describe('chooseVoice', () => {
   it('uses the speaker for dialogue lines', () => {
@@ -96,5 +96,35 @@ describe('one voice per character inside a dialogue', () => {
     expect(dialogueJiimSpeakers(femaleJiim, genderOf, 'm').size).toBe(0);
     expect(dialogueClips(femaleJiim, genderOf, 'm')[1]!.voice).toBe(TTS_VOICE_MALE);
     expect(ttsClipFor(plain, 'm').voice).toBe(TTS_VOICE_MALE);
+  });
+});
+
+describe('story voices (ADR 0014 §4)', () => {
+  const genders: Record<string, 'm' | 'f'> = { sami: 'm', lina: 'f', rami: 'm', dana: 'f' };
+  const genderOf = (sp: string) => genders[sp];
+  const t = (ar: string): TtsText => ({ ar, heTranslit: 'א' });
+  it('a character keeps its own voice', () => {
+    expect(storyVoiceGender([{ speaker: 'sami' }, { speaker: 'lina' }], 'sami', genderOf)).toBe('m');
+    expect(storyVoiceGender([{ speaker: 'sami' }, { speaker: 'lina' }], 'lina', genderOf)).toBe('f');
+  });
+  it('the narrator takes the gender that no character has, and the male voice when both are taken', () => {
+    const narrator = (...speakers: string[]) => storyVoiceGender([{ speaker: 'narrator' }, ...speakers.map((speaker) => ({ speaker }))], 'narrator', genderOf);
+    expect(narrator('sami', 'rami')).toBe('f');
+    expect(narrator('lina', 'dana')).toBe('m');
+    expect(narrator('sami', 'lina')).toBe('m');
+  });
+  it('storyClips voices the narrator that way', () => {
+    const lines = [
+      { speaker: 'narrator', text: t('شكرا') },
+      { speaker: 'sami', text: t('شكرا') },
+      { speaker: 'rami', text: t('شكرا') },
+    ];
+    expect(storyClips(lines, genderOf, 'm').map((c) => c.voice)).toEqual([TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE]);
+  });
+  it('a reply option is spoken in the voice of its speaker', () => {
+    const lines = [{ speaker: 'lina', text: t('شكرا') }, { speaker: 'sami', text: t('شكرا') }];
+    expect(storyTextClip(lines, 'lina', t('كيفك'), genderOf, 'm').voice).toBe(TTS_VOICE_FEMALE);
+    expect(storyTextClip(lines, 'sami', t('كيفك'), genderOf, 'm').voice).toBe(TTS_VOICE_MALE);
+    expect(storyTextClip(lines, 'sami', t('كيفك'), genderOf, 'f').key).toBe(ttsClipFor(t('كيفك'), 'f', 'm').key);
   });
 });

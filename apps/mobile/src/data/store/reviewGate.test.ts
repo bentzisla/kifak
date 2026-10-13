@@ -92,7 +92,8 @@ describe('due reviews and the path', { timeout: 60_000 }, () => {
       await store().recordReviewResult({ lessonId: lesson.id, result, now });
       now = new Date(now.getTime() + 5 * 60_000);
     }
-    // Pressure is importance-weighted, so a few low-tier items may stay due; the story lessons of ADR 0013 added a few.
-    expect(store().dueCount).toBeLessThan(20);
+    // Pressure is importance-weighted, so a few low-tier items may stay due (all tier 4-5 here: numbers, rare nouns); the story
+    // lessons of ADR 0013 added a few, and the rewritten pilot stories of ADR 0014 review fewer items than the old ones, so a few more.
+    expect(store().dueCount).toBeLessThan(25);
   });
 });

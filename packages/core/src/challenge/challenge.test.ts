@@ -60,13 +60,14 @@ describe('skillOf', () => {
       grammar_tip: undefined,
       tip_card: undefined,
       dialogue: undefined,
+      story: undefined,
     };
     for (const [kind, skill] of Object.entries(expected)) expect(skillOf(kind as Exercise['kind'])).toBe(skill);
   });
 
-  it('is undefined exactly for the ungraded kinds and dialogue', () => {
+  it('is undefined exactly for the ungraded kinds, dialogue and story', () => {
     const kinds = new Set(exercises.map((e) => e.kind));
-    for (const kind of kinds) expect(skillOf(kind) === undefined).toBe(['intro_card', 'grammar_tip', 'tip_card', 'dialogue'].includes(kind));
+    for (const kind of kinds) expect(skillOf(kind) === undefined).toBe(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story'].includes(kind));
   });
 });
 

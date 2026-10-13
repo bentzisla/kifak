@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { baselineFromManifest, diffSlots, emptySlots, normalizeBaseUrl, packFileName, parseAppliedManifest, parseRemoteManifest, planUpdate } from './manifest';
 import { audioFile, buildServer, bundledSlotsOf, makeBundle, unitFile } from './testing/fixtures';
-import type { AppliedManifest, RemoteManifest, SlotState } from './types';
+import { SUPPORTED_SCHEMA_VERSION, type AppliedManifest, type RemoteManifest, type SlotState } from './types';
 
 const CLIPS = { aaaa000000000001: ['u01'], aaaa000000000002: ['u02'], aaaa000000000003: ['u03'] };
 
@@ -33,7 +33,8 @@ describe('parseRemoteManifest', () => {
   });
 
   it('calls a manifest from a newer build unsupported, whatever else is different in it', () => {
-    for (const patch of [{ schemaVersion: 2 }, { packVersion: 2 }, { schemaVersion: 2, core: 'a different shape', units: null }]) {
+    const newer = SUPPORTED_SCHEMA_VERSION + 1;
+    for (const patch of [{ schemaVersion: newer }, { packVersion: 2 }, { schemaVersion: newer, core: 'a different shape', units: null }]) {
       const parsed = parseRemoteManifest({ ...raw(), ...patch });
       expect(parsed).toMatchObject({ ok: false, code: 'unsupported' });
     }
@@ -83,8 +84,9 @@ describe('parseAppliedManifest', () => {
   const applied: AppliedManifest = {
     format: 1,
     packVersion: 1,
-    schemaVersion: 1,
+    schemaVersion: SUPPORTED_SCHEMA_VERSION,
     contentVersion: 'abc',
+    minAppVersion: '1.0.0',
     units: {},
     audio: {},
   };
@@ -102,7 +104,7 @@ describe('parseAppliedManifest', () => {
   });
   it('rejects other formats, newer versions and bad entries', () => {
     expect(parseAppliedManifest({ ...applied, format: 2 })).toMatchObject({ ok: false, code: 'invalid' });
-    expect(parseAppliedManifest({ ...applied, schemaVersion: 2 })).toMatchObject({ ok: false, code: 'unsupported' });
+    expect(parseAppliedManifest({ ...applied, schemaVersion: SUPPORTED_SCHEMA_VERSION + 1 })).toMatchObject({ ok: false, code: 'unsupported' });
     expect(parseAppliedManifest({ ...applied, units: { u01: { file: 'units/u01.x.json', size: 1, sha256: 'a'.repeat(64) } } })).toMatchObject({ ok: false });
     expect(parseAppliedManifest({ ...applied, units: [] })).toMatchObject({ ok: false });
     expect(parseAppliedManifest(null)).toMatchObject({ ok: false });

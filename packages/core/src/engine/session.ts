@@ -17,6 +17,7 @@ import {
   type Verdict,
 } from './answers';
 import { isCheckpointLessonId } from './checkpoint';
+import { isUngradedNarration, storyAskedChecks } from './story';
 import {
   constituentCredit,
   constituentTextOfDialogueLine,
@@ -31,12 +32,18 @@ import {
  * Rules (docs/screens/lesson-player.md, docs/02-architecture.md §3):
  *  - authored exercises run in order; no SRS injection;
  *  - prefs REMOVE exercises, never substitute: skipSpeaking drops speak / speak_respond (and any dialogue that
- *    has a user `speak` line, since it can't be done without speaking); skipListening drops listen_select / listen_type
- *    and any dialogue with no user line (a narrated story is listening only);
+ *    has a user `speak` line, since it can't be done without speaking); skipListening drops listen_select / listen_type.
+ *    A `story` and a dialogue with no user line (an old story) are never removed: with sound off the player reads them
+ *    as text (ADR 0014 §4, §6), and a story leaves its `build` checks out (`storyAskedChecks`);
  *  - a `wrong` verdict re-queues the exercise at the END of the queue, once per wrong attempt. Exception:
  *    match_pairs is never re-queued (every pair was eventually matched; the mistake only costs accuracy);
  *  - `almost` and `correct` complete the exercise;
  *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict = whole dialogue re-queued;
+ *    a dialogue with no user line (`isUngradedNarration`) is not graded: it is not in `totalGraded`, accuracy or
+ *    `correctRun`, and `progress` treats it like a card (ADR 0014 §6);
+ *  - a `story` (ADR 0014 §5) is one slot, never re-queued, and not an answer by itself: each check that was asked counts as
+ *    ONE graded answer by its first attempt (`totalGraded` / `completedGraded` / accuracy / `correctRun`), `firstTryInfo`
+ *    keeps them in `checks`, and item outcomes come from the check's line text like a dialogue user line;
  *  - `createSession` opts (all optional): `levels` runs every exercise through the challenge transforms (ADR 0008 §4;
  *    never in `real_life`, `story`, checkpoint, review or unit test lessons) and keeps the original kind and UI flags on the slot;
  *    `medianLatencyMs` + the `timing` passed to `submit` turn very fast / slow first-try answers into `easy` / `hard`
@@ -66,6 +73,8 @@ export interface SessionExercise {
   originalKind?: Exercise['kind'];
   /** Presentation flags from the transforms (e.g. hide the slow-audio button). Set together with `originalKind`. */
   ui?: TransformUi;
+  /** A `story` only: how many of its checks are asked under the prefs, which is what the slot adds to `totalGraded`. */
+  storyChecks?: number;
   /** A warm-up exercise (`opts.warmup`), played before the lesson's own; its `authoredIndex` is `-1 - i`. Absent otherwise. */
   warmup?: boolean;
 }
@@ -109,6 +118,16 @@ export interface FirstTryLine {
   skipped?: boolean;
 }
 
+/** One check of a story, as answered on the first attempt. */
+export interface FirstTryCheck {
+  /** Index of the check's line in `story.lines`. */
+  line: number;
+  check: 'meaning' | 'reply' | 'build';
+  verdict: Verdict;
+  /** The items to review if the check is missed, as for a dialogue line (`FirstTryLine.items`). */
+  items: ItemId[];
+}
+
 /** Facts about a slot's first attempt, kept for `finishSession`. */
 export interface FirstTryInfo {
   /** The kind the learner saw (after transforms). */
@@ -119,6 +138,8 @@ export interface FirstTryInfo {
   ms?: number;
   /** dialogue only: one entry per user task line. */
   lines?: FirstTryLine[];
+  /** story only: one entry per check that was asked, in line order. */
+  checks?: FirstTryCheck[];
 }
 
 export interface QueueEntry {
@@ -190,11 +211,18 @@ function removedByPrefs(e: Exercise, prefs: SessionPrefs): boolean {
     if (SPEAK_KINDS.has(e.kind)) return true;
     if (e.kind === 'dialogue' && e.lines.some((l) => isUserTaskLine(l) && l.userTask === 'speak')) return true;
   }
-  if (prefs.skipListening) {
-    if (LISTEN_KINDS.has(e.kind)) return true;
-    if (e.kind === 'dialogue' && !e.lines.some(isUserTaskLine)) return true;
-  }
+  if (prefs.skipListening && LISTEN_KINDS.has(e.kind)) return true;
   return false;
+}
+
+/** Whether the exercise is a graded answer of its own (a story counts per check, a narrated dialogue not at all). */
+function countsAsGraded(e: Exercise): boolean {
+  return isGraded(e) && e.kind !== 'story' && !isUngradedNarration(e);
+}
+
+/** How much the exercise adds to `totalGraded`. */
+function gradedCount(e: Exercise, prefs: SessionPrefs): number {
+  return e.kind === 'story' ? storyAskedChecks(e, prefs).length : countsAsGraded(e) ? 1 : 0;
 }
 
 const REVIEW_LESSON_PREFIX = 'review.';
@@ -229,14 +257,16 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
   const warm: SessionExercise[] = (opts?.warmup ?? [])
     .map((exercise, i): SessionExercise => ({ exercise, authoredIndex: -1 - i, warmup: true }))
     .filter((x) => !removedByPrefs(x.exercise, prefs));
-  const exercises = [...warm, ...own];
+  const exercises = [...warm, ...own].map((x): SessionExercise =>
+    x.exercise.kind === 'story' ? { ...x, storyChecks: storyAskedChecks(x.exercise, prefs).length } : x,
+  );
   return {
     lessonId: lesson.id,
     exercises,
     queue: exercises.map((_, slot) => ({ slot, attempt: 0 })),
     cursor: 0,
     phase: 'answering',
-    totalGraded: exercises.filter((x) => isGraded(x.exercise)).length,
+    totalGraded: exercises.reduce((n, x) => n + gradedCount(x.exercise, prefs), 0),
     completedGraded: 0,
     firstTry: {},
     itemOutcomes: {},
@@ -268,19 +298,27 @@ export function isFinished(state: SessionState): boolean {
 }
 
 /**
- * Lesson progress 0..1. Ungraded cards (intro_card, grammar_tip, tip_card) count once passed, so the bar moves
- * through a run of new-word cards too; graded exercises count once answered without a re-queue.
+ * Lesson progress 0..1. Ungraded cards (intro_card, grammar_tip, tip_card, a narrated dialogue) count once passed, so
+ * the bar moves through a run of new-word cards too; graded exercises count once answered without a re-queue, and
+ * a story counts its checks when it is submitted.
  *
- * `intra` (0..1) is how far the current exercise has gotten before it is submitted. Stories are one `dialogue`,
+ * `intra` (0..1) is how far the current exercise has gotten before it is submitted. A story is one slot,
  * so without this the bar sits still for the whole story. Ignored once the exercise is already in the feedback
  * phase (it is then counted in `completedGraded`, or re-queued and not counted).
  */
 export function progress(state: SessionState, intra = 0): number {
-  const ungraded = state.queue.filter((q) => !isGraded(state.exercises[q.slot]!.exercise));
-  const passed = state.queue.slice(0, state.cursor).filter((q) => !isGraded(state.exercises[q.slot]!.exercise)).length;
+  const isCard = (q: QueueEntry) => {
+    const e = state.exercises[q.slot]!.exercise;
+    return !countsAsGraded(e) && e.kind !== 'story';
+  };
+  const ungraded = state.queue.filter(isCard);
+  const passed = state.queue.slice(0, state.cursor).filter(isCard).length;
   const total = state.totalGraded + ungraded.length;
   if (total === 0) return 1;
-  const partial = state.phase === 'answering' && state.cursor < state.queue.length ? Math.min(1, Math.max(0, intra)) : 0;
+  const entry = state.phase === 'answering' ? state.queue[state.cursor] : undefined;
+  // A story weighs as many as its checks, so the bar moves by that much while it is read.
+  const weight = entry ? (state.exercises[entry.slot]!.storyChecks ?? 1) : 0;
+  const partial = entry ? Math.min(1, Math.max(0, intra)) * weight : 0;
   return Math.min(1, (state.completedGraded + passed + partial) / total);
 }
 
@@ -348,6 +386,17 @@ function recordItems(
 ): Record<ItemId, ItemOutcome> {
   // A skipped line / exercise is not assessed: no item is credited or blamed for it.
   if (result.skipped && exercise.kind !== 'dialogue') return outcomes;
+  if (exercise.kind === 'story') {
+    let out = outcomes;
+    if (answer.kind !== 'story') return out;
+    answer.checks.forEach((c, i) => {
+      const line = exercise.lines[c.line];
+      const checkResult = result.lines?.[i];
+      if (!line || !checkResult) return;
+      out = markExercise(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], checkResult, ctx);
+    });
+    return out;
+  }
   if (exercise.kind === 'dialogue' && result.lines) {
     let out = outcomes;
     exercise.lines.filter(isUserTaskLine).forEach((line, i) => {
@@ -384,6 +433,19 @@ function elapsedMs(timing: AnswerTiming | undefined): number | undefined {
 
 function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult, ctx: AnswerContext, ms: number | undefined): FirstTryInfo {
   const info: FirstTryInfo = { kind: exercise.kind, self: answer.kind === 'self', ...(ms === undefined ? {} : { ms }) };
+  if (exercise.kind === 'story' && answer.kind === 'story' && result.lines) {
+    return {
+      ...info,
+      checks: answer.checks.flatMap((c, i): FirstTryCheck[] => {
+        const line = exercise.lines[c.line];
+        const checkResult = result.lines![i];
+        if (!line?.check || !checkResult) return [];
+        const whole = testedItemsOfDialogueLine(line, ctx.lexicon, ctx);
+        const credit = constituentCredit([constituentTextOfDialogueLine(line, ctx.addressGender)], checkResult, ctx, whole);
+        return [{ line: c.line, check: line.check.kind, verdict: checkResult.verdict, items: [...new Set([...whole, ...credit.wrong, ...credit.weak])] }];
+      }),
+    };
+  }
   if (exercise.kind !== 'dialogue' || !result.lines) return info;
   return {
     ...info,
@@ -430,12 +492,27 @@ export function submit(
   const result = checkAnswer(cur.exercise, answer, ctx);
   const requeue = result.verdict === 'wrong' && cur.exercise.kind !== 'match_pairs';
   const first = cur.attempt === 0;
+  // A story is graded per check and a narrated dialogue not at all: neither has a slot verdict in `firstTry`.
+  const story = cur.exercise.kind === 'story';
+  const narration = isUngradedNarration(cur.exercise);
   // Nothing to assess on the first attempt (all skipped): the exercise is out of the accuracy / progress counts.
   const unassessed = first && result.skipped === true;
-  const firstTry = first && !unassessed ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
+  const firstTry = first && !unassessed && !story && !narration ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
   // A skipped answer assessed nothing, so it neither extends nor breaks the run (`almost` holds it too).
-  const correctRun =
-    result.verdict === 'wrong' ? 0 : result.verdict === 'correct' && !result.skipped ? state.correctRun + 1 : state.correctRun;
+  const stepRun = (run: number, verdict: Verdict, skipped?: boolean) =>
+    verdict === 'wrong' ? 0 : verdict === 'correct' && !skipped ? run + 1 : run;
+  let correctRun = state.correctRun;
+  let longestCorrectRun = state.longestCorrectRun;
+  if (story) {
+    for (const check of result.lines ?? []) {
+      correctRun = stepRun(correctRun, check.verdict);
+      longestCorrectRun = Math.max(longestCorrectRun, correctRun);
+    }
+  } else if (!narration) {
+    correctRun = stepRun(correctRun, result.verdict, result.skipped);
+    longestCorrectRun = Math.max(longestCorrectRun, correctRun);
+  }
+  const asked = story ? (result.lines?.length ?? 0) : 0;
   const ms = elapsedMs(timing);
   const latency =
     first && result.verdict === 'correct' && !result.skipped && ms !== undefined
@@ -448,15 +525,15 @@ export function submit(
       phase: 'feedback',
       lastResult: result,
       queue: requeue ? [...state.queue, { slot: cur.slot, attempt: cur.attempt + 1 }] : state.queue,
-      totalGraded: state.totalGraded - (unassessed ? 1 : 0),
-      completedGraded: state.completedGraded + (requeue || unassessed ? 0 : 1),
+      totalGraded: state.totalGraded - (unassessed ? 1 : 0) + (story ? asked - (cur.storyChecks ?? asked) : 0),
+      completedGraded: state.completedGraded + (story ? asked : requeue || unassessed || narration ? 0 : 1),
       firstTry,
       firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms) } : state.firstTryInfo,
       itemOutcomes: recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency),
       ...(state.itemSources ? { itemSources: sourcesAfter(state.itemSources, cur, answer, result, ctx) } : {}),
       attempts: state.attempts + 1,
       correctRun,
-      longestCorrectRun: Math.max(state.longestCorrectRun, correctRun),
+      longestCorrectRun,
       tracking: state.tracking || ms !== undefined,
     },
   };

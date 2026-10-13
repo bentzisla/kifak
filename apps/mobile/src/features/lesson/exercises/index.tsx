@@ -8,6 +8,7 @@ import { IntroCard } from './IntroCard';
 import { ListenSelect, ReadSelect } from './ListenSelect';
 import { MatchPairs } from './MatchPairs';
 import { Speak, SpeakRespond } from './Speak';
+import { Story } from './Story';
 import { TileBuild, TileBuildHe } from './TileBuild';
 import { TipCard } from './TipCard';
 import { ListenType, TypeAr, TypeTranslit } from './TypeAnswer';
@@ -32,6 +33,7 @@ const REGISTRY: { [K in ExerciseKind]: ComponentType<ExerciseProps<K>> } = {
   speak_respond: SpeakRespond,
   what_would_you_say: WhatWouldYouSay,
   dialogue: Dialogue,
+  story: Story,
 };
 
 export function ExerciseView(props: ExerciseProps) {
@@ -41,6 +43,6 @@ export function ExerciseView(props: ExerciseProps) {
 }
 
 export {
-  Dialogue, FillGap, GrammarTip, IntroCard, ListenSelect, ListenType, MatchPairs, ReadSelect, Speak, SpeakRespond,
+  Dialogue, FillGap, GrammarTip, IntroCard, ListenSelect, ListenType, MatchPairs, ReadSelect, Speak, SpeakRespond, Story,
   TileBuild, TileBuildHe, TipCard, TranslateSelect, TypeAr, TypeTranslit, WhatWouldYouSay,
 };

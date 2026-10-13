@@ -1,4 +1,4 @@
-import type { CourseBundle } from '@app/content-schema';
+import { ExerciseKindSchema, type CourseBundle } from '@app/content-schema';
 
 import {
   SUPPORTED_PACK_VERSION,
@@ -63,7 +63,18 @@ function unitProblem(pack: unknown): string | undefined {
   if (problem) return problem;
   const unit = pack.unit;
   if (!isRecord(unit) || typeof unit.id !== 'string' || unit.id === '') return 'it has no unit with an id';
-  return Array.isArray(unit.lessonsData) ? undefined : 'its unit has no lessonsData';
+  if (!Array.isArray(unit.lessonsData)) return 'its unit has no lessonsData';
+  // Packs built by a newer app can use exercise kinds this app has no player for: the whole unit is left out and the
+  // bundled one is used (a half-playable unit is worse than the older one).
+  for (const lesson of unit.lessonsData as unknown[]) {
+    const exercises = isRecord(lesson) ? lesson.exercises : undefined;
+    if (!Array.isArray(exercises)) continue;
+    for (const ex of exercises as unknown[]) {
+      const kind = isRecord(ex) ? ex.kind : undefined;
+      if (!ExerciseKindSchema.safeParse(kind).success) return `it has an exercise kind this app does not know (${String(kind)})`;
+    }
+  }
+  return undefined;
 }
 
 /** Course order: the unit ids of `course.sections`, each once. */
@@ -91,7 +102,7 @@ function withBundledItems(downloaded: CourseBundle['lexicon'], bundled: CourseBu
  *  - each valid unit pack replaces the unit with that id or adds it;
  *  - units come out in course order (`course.sections` of the resulting course); units the course does not list
  *    follow in the order they were found.
- * A pack that is not usable (a `packVersion` newer than `SUPPORTED_PACK_VERSION`, a wrong shape), or all packs when
+ * A pack that is not usable (a `packVersion` newer than `SUPPORTED_PACK_VERSION`, a wrong shape, a unit with an exercise kind this app does not know), or all packs when
  * `packs.schemaVersion` is newer than `SUPPORTED_SCHEMA_VERSION`, is left out and named in `ignored`.
  * Nothing is mutated; with no usable pack the result is `bundled` itself.
  */

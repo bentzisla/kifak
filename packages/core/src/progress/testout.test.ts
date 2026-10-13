@@ -47,6 +47,7 @@ const ALL_KINDS: Exercise['kind'][] = [
   'speak_respond',
   'what_would_you_say',
   'dialogue',
+  'story',
 ];
 const PRODUCTION: Exercise['kind'][] = ['tile_build', 'type_ar', 'type_translit', 'listen_type'];
 
@@ -65,6 +66,7 @@ const NOISE: Exercise[] = [
   { kind: 'speak', target: ar('sp') },
   { kind: 'speak_respond', questionAudio: ar('q'), expected: [ar('e')], promptHe: 'p' },
   { kind: 'dialogue', lines: [{ speaker: 'user', text: ar('d'), userTask: 'speak' }] },
+  { kind: 'story', titleHe: 't', sceneHe: 's', lines: [{ speaker: 'a', text: ar('st'), phrases: [{ ar: 'st', he: 'x' }], check: { kind: 'meaning', optionsHe: ['a', 'b', 'c'], answer: 0 } }] },
 ];
 
 function tagOf(e: Exercise): string {
@@ -436,7 +438,7 @@ describe('buildUnitTest (synthetic)', () => {
       for (const seed of ['a', 'b', 'c', 'd']) {
         const lesson = build(unitId, seed)!;
         for (const e of lesson.exercises) {
-          expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'speak', 'speak_respond']).not.toContain(e.kind);
+          expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'speak_respond']).not.toContain(e.kind);
           expect(lessonOfTag(e)).not.toBe(`${unitId}.l5`);
         }
       }
@@ -522,7 +524,7 @@ describe('buildUnitTest (real course)', () => {
         expect(lesson, `${unit.id} ${e.kind}`).toBeDefined(); // the very same authored object
         expect(lesson!.type).not.toBe('real_life');
         expect(lesson!.type).not.toBe('story');
-        expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'speak', 'speak_respond']).not.toContain(e.kind);
+        expect(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'speak_respond']).not.toContain(e.kind);
         expect(bundle.course.enabledExerciseKinds).toContain(e.kind);
       }
       // Every lesson that has production exercises contributes.

@@ -393,5 +393,116 @@ check('every byGender variant must have the same example count as heExamples', h
 const heGenderOk = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: { ar: 'أنا تعبانة · أنا مبسوطة', heTranslit: 'א · ב' } } }));
 check('one heExamples list serves both byGender variants of equal length', heGenderOk.code === 0 && heErr(heGenderOk).length === 0 && heWarn(heGenderOk).length === 0, JSON.stringify(heErr(heGenderOk)));
 
+console.log('ADR 0014: the story exercise and the story lesson');
+const ST = (ar, heTranslit = 'אלסלאמ') => ({ ar, heTranslit });
+const sline = (speaker, ar, extra = {}) => ({ speaker, text: ST(ar), phrases: [{ ar, he: 'x' }], ...extra });
+/** A valid story: 9 lines, speakers sara and omar, one narrator line; checks: meaning (1), reply (2), build (5). */
+const validStory = () => ({
+  kind: 'story',
+  titleHe: 'כותרת',
+  sceneHe: 'סצנה',
+  lines: [
+    sline('narrator', 'السلام مرحبا'),
+    sline('sara', 'السلام', { check: { kind: 'meaning', optionsHe: ['a', 'b', 'c'], answer: 1 } }),
+    sline('omar', 'مرحبا', { check: { kind: 'reply', distractors: [ST('كيفك'), ST('بخير')] } }),
+    sline('sara', 'كيفك'),
+    sline('omar', 'بخير'),
+    sline('sara', 'مرحبا السلام مرحبا', { check: { kind: 'build', distractors: ['بخير'] } }),
+    sline('omar', 'السلام'),
+    sline('sara', 'مرحبا'),
+    sline('omar', 'بخير'),
+  ],
+});
+const withOmar = (edit) => edit('characters.yaml', (d) => { d.characters.push({ id: 'omar', name: 'عمر', gender: 'm', voiceIds: ['omar_m'], avatar: 'omar.png' }); });
+/** l2 rewritten as a story lesson [story, translate_select, speak_respond]; `fix(story, lesson)` mutates the fixture. */
+const storyLesson = (fix = () => {}, extraEdit = () => {}) => mutated((edit, tmp) => {
+  withOmar(edit);
+  extraEdit(edit, tmp);
+  edit(L2, (d) => {
+    const q = d.exercises.find((e) => e.kind === 'translate_select');
+    const sr = d.exercises.find((e) => e.kind === 'speak_respond');
+    const story = validStory();
+    d.type = 'story'; d.newItems = []; d.reviewItems = ['w.marhaba'];
+    d.exercises = [story, q, sr];
+    fix(story, d);
+  });
+});
+const okStory = storyLesson();
+check('a valid story lesson passes', okStory.code === 0, JSON.stringify(okStory.json.errors));
+check('a story lesson of 3 counted exercises needs no 6-10 length and no production ratio', !hasErr(okStory, /must be|Production exercises|besides the dialogue/));
+const withTip = storyLesson((s, d) => d.exercises.unshift({ kind: 'tip_card', titleHe: 't', bodyHe: 'b' }));
+check('a tip_card may precede the story', withTip.code === 0, JSON.stringify(withTip.json.errors));
+const lessonShape = (build) => storyLesson((s, d) => { d.exercises = build(s, d); });
+const rs = () => ({ kind: 'read_select', prompt: ST('مرحبا'), options: ['a', 'b'], answer: 0 });
+const sp = () => ({ kind: 'speak_respond', questionAudio: ST('كيفك'), expected: [ST('بخير')], promptHe: 'p' });
+check('story lesson with read_select as the question passes', lessonShape((s) => [s, rs(), sp()]).code === 0);
+check('story lesson without the closing speak_respond is an error', hasErr(lessonShape((s) => [s, rs()]), /story lesson must hold exactly/));
+check('story lesson without the question is an error', hasErr(lessonShape((s) => [s, sp()]), /story lesson must hold exactly/));
+check('story lesson in the wrong order is an error', hasErr(lessonShape((s) => [rs(), s, sp()]), /story lesson must hold exactly/));
+check('story lesson with an extra exercise is an error', hasErr(lessonShape((s) => [s, rs(), rs(), sp()]), /story lesson must hold exactly/));
+check('story lesson with a speak instead of speak_respond is an error', hasErr(lessonShape((s) => [s, rs(), { kind: 'speak', target: ST('مرحبا') }]), /story lesson must hold exactly/));
+check('story lesson with newItems is an error', hasErr(storyLesson((s, d) => { d.newItems = ['w.salam']; }), /story lesson must have empty newItems/));
+check('story lesson with an intro_card is an error', hasErr(storyLesson((s, d) => d.exercises.push({ kind: 'intro_card', item: 'w.salam' })), /must not contain intro_card/));
+check('story exercise is not allowed when course.yaml does not enable it', hasErr(storyLesson(() => {}, (e, tmp) => fs.writeFileSync(path.join(tmp, 'course.yaml'), stringify({ enabledExerciseKinds: ['read_select', 'translate_select', 'speak_respond', 'listen_select', 'tile_build', 'type_ar', 'listen_type', 'intro_card', 'speak', 'dialogue', 'fill_gap', 'match_pairs', 'what_would_you_say', 'tile_build_he', 'type_translit', 'grammar_tip', 'tip_card'] }))), /Exercise kind "story" is not enabled/));
+check('story exercise passes when course.yaml enables it', storyLesson(() => {}, (e, tmp) => fs.writeFileSync(path.join(tmp, 'course.yaml'), stringify({ enabledExerciseKinds: ['story', 'read_select', 'translate_select', 'speak_respond', 'listen_select', 'tile_build', 'type_ar', 'listen_type', 'intro_card', 'speak', 'dialogue', 'fill_gap', 'match_pairs', 'what_would_you_say', 'tile_build_he', 'type_translit', 'grammar_tip', 'tip_card'] }))).code === 0);
+
+
+const errs = (r, re) => (r.json ? r.json.errors.filter((e) => re.test(e.message)) : []);
+const bad = (label, fix, re) => { const r = storyLesson(fix); check(label, hasErr(r, re), JSON.stringify(r.json && r.json.errors)); };
+const good = (label, fix, re) => { const r = storyLesson(fix); check(label, !hasErr(r, re), JSON.stringify(errs(r, re))); };
+const extra = (n, speaker = 'sara') => Array.from({ length: n }, () => sline(speaker, 'مرحبا'));
+
+bad('story with 7 lines is an error (8-12)', (s) => { s.lines.splice(7, 2); }, /story has 7 lines/);
+good('story with 8 lines passes the lines rule', (s) => { s.lines.pop(); }, /story has \d+ lines/);
+good('story with 12 lines passes the lines rule', (s) => { s.lines.push(...extra(3, 'omar')); }, /story has \d+ lines/);
+bad('story with 13 lines is an error (8-12)', (s) => { s.lines.push(...extra(4, 'omar')); }, /story has 13 lines/);
+
+bad('story with a third speaker is an error', (s) => { s.lines[7].speaker = 'sara'; s.lines[8].speaker = 'user'; }, /exactly 2 speakers|Unknown speaker "user"/);
+bad('story with one speaker besides narrator is an error', (s) => { s.lines.forEach((l) => { if (l.speaker === 'omar') l.speaker = 'sara'; }); delete s.lines[2].check; s.lines[3].check = { kind: 'reply', distractors: [ST('كيفك'), ST('بخير')] }; }, /exactly 2 speakers besides narrator \(has 1/);
+bad('story speaker that is not in characters.yaml is an error', (s) => { s.lines[8].speaker = 'nobody'; }, /Unknown speaker "nobody"/);
+good('story with 3 narrator lines passes the narrator rule', (s) => { s.lines[3].speaker = 'narrator'; s.lines[4].speaker = 'narrator'; }, /narrator lines/);
+bad('story with 4 narrator lines is an error (max 3)', (s) => { s.lines[3].speaker = 'narrator'; s.lines[4].speaker = 'narrator'; s.lines[7].speaker = 'narrator'; }, /4 narrator lines/);
+
+bad('story with 1 check is an error (2-4)', (s) => { delete s.lines[5].check; delete s.lines[2].check; }, /story has 1 checks/);
+good('story with 4 checks passes the checks rule', (s) => { s.lines[7].check = { kind: 'meaning', optionsHe: ['a', 'b', 'c'], answer: 0 }; }, /story has \d+ checks/);
+bad('story with 5 checks is an error (2-4)', (s) => { s.lines[7].check = { kind: 'meaning', optionsHe: ['a', 'b', 'c'], answer: 0 }; s.lines[8].check = { kind: 'meaning', optionsHe: ['a', 'b', 'c'], answer: 0 }; }, /story has 5 checks/);
+bad('story with only 1 check that is not build is an error', (s) => { s.lines[2].check = { kind: 'build' }; }, /at least 2 checks that are not build \(has 1\)/);
+good('story with 2 non-build checks and a build passes', () => {}, /not build/);
+
+bad('meaning with 2 options is an error', (s) => { s.lines[1].check.optionsHe = ['a', 'b']; }, /meaning check needs 3-4/);
+good('meaning with 4 options passes', (s) => { s.lines[1].check.optionsHe = ['a', 'b', 'c', 'd']; }, /meaning check/);
+bad('meaning with 5 options is an error', (s) => { s.lines[1].check.optionsHe = ['a', 'b', 'c', 'd', 'e']; }, /meaning check needs 3-4/);
+bad('meaning with an answer out of range is an error', (s) => { s.lines[1].check.answer = 3; }, /meaning check answer must be an index/);
+bad('meaning with an empty option is an error', (s) => { s.lines[1].check.optionsHe = ['a', '', 'c']; }, /meaning check needs 3-4 non-empty/);
+
+bad('reply with 1 distractor is an error', (s) => { s.lines[2].check.distractors = [ST('كيفك')]; }, /reply check needs 2-3 distractors \(has 1\)/);
+good('reply with 3 distractors passes', (s) => { s.lines[2].check.distractors.push(ST('مرحبا')); }, /reply check/);
+bad('reply with 4 distractors is an error', (s) => { s.lines[2].check.distractors.push(ST('مرحبا'), ST('بخير')); }, /reply check needs 2-3 distractors \(has 4\)/);
+bad('reply on a narrator line is an error', (s) => { s.lines[2].speaker = 'narrator'; }, /reply check must not be on a narrator line/);
+bad('reply on the first line is an error', (s) => { s.lines[0].speaker = 'sara'; s.lines[0].check = { kind: 'reply', distractors: [ST('كيفك'), ST('بخير')] }; }, /reply check must not be on the first line/);
+bad('reply distractor without heTranslit is an error', (s) => { delete s.lines[2].check.distractors[0].heTranslit; }, /missing heTranslit/);
+bad('reply distractor with MSA is an error', (s) => { s.lines[2].check.distractors[0].ar = 'ماذا'; }, /MSA blocklist hit: "ماذا"/);
+
+bad('build on a 2-word line is an error', (s) => { s.lines[5].text.ar = 'مرحبا السلام'; s.lines[5].phrases[0].ar = 'مرحبا السلام'; }, /build check needs a line of 3-8 words \(has 2\)/);
+good('build on a 8-word line passes', (s) => { const ar = Array(8).fill('مرحبا').join(' '); s.lines[5].text.ar = ar; s.lines[5].phrases[0].ar = ar; }, /build check/);
+bad('build on a 9-word line is an error', (s) => { const ar = Array(9).fill('مرحبا').join(' '); s.lines[5].text.ar = ar; s.lines[5].phrases[0].ar = ar; }, /build check needs a line of 3-8 words \(has 9\)/);
+bad('build distractor with MSA is an error', (s) => { s.lines[5].check.distractors = ['ماذا']; }, /MSA blocklist hit: "ماذا"/);
+bad('an unknown check kind is an error', (s) => { s.lines[5].check = { kind: 'speak' }; }, /Unknown story check kind/);
+
+bad('phrases that do not rebuild text.ar are an error', (s) => { s.lines[3].phrases = [{ ar: 'كيف', he: 'x' }]; }, /phrases joined by a space/);
+good('phrases that split text.ar by a space pass', (s) => { s.lines[5].phrases = [{ ar: 'مرحبا', he: 'x' }, { ar: 'السلام مرحبا', he: 'y' }]; }, /phrases/);
+bad('a line with 0 phrases is an error', (s) => { s.lines[3].phrases = []; }, /story line needs 1-3 phrases \(has 0\)/);
+bad('a line with 4 phrases is an error', (s) => { s.lines[5].phrases = [1, 2, 3, 4].map(() => ({ ar: 'مرحبا', he: 'x' })); s.lines[5].text.ar = 'مرحبا مرحبا مرحبا مرحبا'; }, /story line needs 1-3 phrases \(has 4\)/);
+bad('a phrase without he is an error', (s) => { s.lines[3].phrases[0].he = ''; }, /phrase needs non-empty ar and he/);
+check('a phrase ({ar, he}) is not reported as an ArText without heTranslit', !hasErr(okStory, /missing heTranslit/));
+
+bad('a story line with MSA is an error', (s) => { s.lines[3].text.ar = 'ليس هنا'; s.lines[3].phrases[0].ar = 'ليس هنا'; }, /pattern hit: laysa/);
+bad('a story line without heTranslit is an error', (s) => { delete s.lines[3].text.heTranslit; }, /missing heTranslit/);
+bad('a story line with byGender is an error', (s) => { s.lines[3].text.byGender = { m: { ar: 'كيفك', heTranslit: 'קיפַק' } }; }, /must not have byGender/);
+bad('a story without sceneHe is an error', (s) => { s.sceneHe = ''; }, /story needs a non-empty sceneHe/);
+
+console.log('ADR 0014: the old story form keeps ADR 0013\'s rules');
+check('a story lesson whose first counted exercise is a dialogue still follows ADR 0013 (6 exercises pass)', story(6).code === 0);
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

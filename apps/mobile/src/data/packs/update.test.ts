@@ -4,7 +4,7 @@ import { assembleCourse } from './assemble';
 import { collectGarbage, loadClipKeys, loadLocal, runUpdate } from './update';
 import { audioFile, BASE_URL, buildServer, bundledSlotsOf, fakeClip, makeBundle, serve, unitFile, type BundleSpec } from './testing/fixtures';
 import { MemoryIO, networkError } from './testing/memoryIO';
-import type { AppliedManifest, SlotState, UpdateOptions } from './types';
+import { SUPPORTED_SCHEMA_VERSION, type AppliedManifest, type SlotState, type UpdateOptions } from './types';
 
 /*
  * The whole content-store flow against an in-memory file system and server: what is fetched, what is verified, what
@@ -78,7 +78,8 @@ describe('runUpdate: first update', () => {
     expect(applied(io)).toEqual({
       format: 1,
       packVersion: 1,
-      schemaVersion: 1,
+      schemaVersion: SUPPORTED_SCHEMA_VERSION,
+      minAppVersion: '1.0.0',
       contentVersion: m.contentVersion,
       core: m.core,
       lexicon: m.lexicon,
@@ -237,11 +238,11 @@ describe('runUpdate: failures leave the previous state intact', () => {
     const io = await appliedV2();
     const before = snapshot(io);
     const newer = JSON.parse(JSON.stringify(v3.manifest));
-    newer.schemaVersion = 2;
+    newer.schemaVersion = SUPPORTED_SCHEMA_VERSION + 1;
     io.server.set(url('manifest.json'), new TextEncoder().encode(JSON.stringify(newer)));
     const summary = await run(io);
     expect(summary).toMatchObject({ status: 'failed', error: 'unsupported' });
-    expect(summary.message).toMatch(/schemaVersion 2 is newer than this app understands \(1\)/);
+    expect(summary.message).toContain(`schemaVersion ${SUPPORTED_SCHEMA_VERSION + 1} is newer than this app understands (${SUPPORTED_SCHEMA_VERSION})`);
     expect(io.files).toEqual(before);
   });
 
@@ -380,7 +381,7 @@ describe('loadLocal', () => {
     ['a pack file has the wrong size', (io: MemoryIO) => io.files.set(v2.manifest.core.file, Uint8Array.of(1, 2, 3))],
     ['a pack file is not JSON', (io: MemoryIO) => io.files.set(unitFile(v2, 'u04'), new Uint8Array(v2.manifest.units.u04!.size).fill(0x41))],
     ['the manifest is not JSON', (io: MemoryIO) => io.files.set('manifest.json', new TextEncoder().encode('{nope'))],
-    ['the manifest is from a newer app', (io: MemoryIO) => io.files.set('manifest.json', new TextEncoder().encode(JSON.stringify({ ...applied(io), schemaVersion: 2 })))],
+    ['the manifest is from a newer app', (io: MemoryIO) => io.files.set('manifest.json', new TextEncoder().encode(JSON.stringify({ ...applied(io), schemaVersion: SUPPORTED_SCHEMA_VERSION + 1 })))],
   ])('ignores ALL downloaded packs when %s, and keeps the clips usable', async (_name, damage) => {
     const io = await downloaded();
     expect((await loadLocal(io)).units).toHaveLength(2);
@@ -400,5 +401,41 @@ describe('loadLocal', () => {
     expect([...(await loadClipKeys(io))].sort()).toEqual([shared, c].sort());
     io.files.set('audio-index.json', new TextEncoder().encode('{nope'));
     expect((await loadClipKeys(io)).size).toBe(0);
+  });
+});
+
+describe('packs built for an older app than the running one (rule A)', () => {
+  // The fixtures' server was built by app 1.0.0.
+  it('downloads nothing from a manifest older than the app', async () => {
+    const io = fresh(v2);
+    const summary = await runUpdate({ io, baseUrl: BASE_URL, baseline, appVersion: '1.1.0' }, {});
+    expect(summary).toMatchObject({ status: 'up-to-date', ignoredOlder: true, downloaded: [] });
+    expect(io.requests).toEqual([url('manifest.json')]);
+    expect(io.files.size).toBe(0);
+  });
+
+  it('downloads as before from a manifest of the same or a newer version', async () => {
+    expect((await runUpdate({ io: fresh(v2), baseUrl: BASE_URL, baseline, appVersion: '1.0.0' }, {})).status).toBe('updated');
+    expect((await runUpdate({ io: fresh(v2), baseUrl: BASE_URL, baseline, appVersion: '0.9.0' }, {})).status).toBe('updated');
+  });
+
+  it('ignores packs already on the device that came from an older manifest, and uses them again for the same version', async () => {
+    const io = fresh(v2);
+    expect((await run(io)).status).toBe('updated');
+    expect(applied(io).minAppVersion).toBe('1.0.0');
+    expect((await loadLocal(io)).units).toHaveLength(1);
+    const stale = await loadLocal(io, '1.1.0');
+    expect(stale).toMatchObject({ units: [], applied: null });
+    expect(stale.problems[0]).toContain('older');
+    expect((await loadLocal(io, '1.0.0')).units).toHaveLength(1);
+  });
+
+  it('treats an applied manifest without minAppVersion (written before) as the oldest', async () => {
+    const io = fresh(v2);
+    await run(io);
+    const { minAppVersion: _drop, ...legacy } = applied(io);
+    io.files.set('manifest.json', new TextEncoder().encode(JSON.stringify(legacy)));
+    expect((await loadLocal(io, '1.8.0')).units).toEqual([]);
+    expect((await loadLocal(io)).units).toHaveLength(1);
   });
 });

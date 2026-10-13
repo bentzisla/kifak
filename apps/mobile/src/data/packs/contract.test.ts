@@ -5,10 +5,11 @@ import type { CourseBundle } from '@app/content-schema';
 import { describe, expect, it } from 'vitest';
 
 import { buildBundle } from '../../../../../tools/build-packs/src/build';
-import { buildPacks, type TtsManifestRow } from '../../../../../tools/build-packs/src/packs';
+import { CONTENT_SCHEMA_VERSION, buildPacks, type TtsManifestRow } from '../../../../../tools/build-packs/src/packs';
 import { assembleCourse } from './assemble';
 import { decodeAudioBundle } from './audioBundle';
 import { emptySlots, parseRemoteManifest } from './manifest';
+import { SUPPORTED_SCHEMA_VERSION } from './types';
 import { BASE_URL, bundledSlotsOf, fakeClip, serve } from './testing/fixtures';
 import { MemoryIO } from './testing/memoryIO';
 import { loadLocal, runUpdate } from './update';
@@ -39,6 +40,11 @@ describe('app code vs. the packs tools/build-packs writes for the real course', 
     if (!parsed.ok) return;
     expect(parsed.value).toEqual(built.manifest);
     expect(parsed.value.order).toEqual(unitIds);
+  });
+
+  it('the schemaVersion the compiler writes is the one the app supports', () => {
+    expect(built.manifest.schemaVersion).toBe(CONTENT_SCHEMA_VERSION);
+    expect(SUPPORTED_SCHEMA_VERSION).toBe(CONTENT_SCHEMA_VERSION);
   });
 
   it('parses the manifest `pnpm build-content` wrote, when it has run', () => {

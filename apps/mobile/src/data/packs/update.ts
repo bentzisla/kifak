@@ -10,6 +10,7 @@ import {
   type ClipIndex,
 } from './audioIndex';
 import { CLIP_KEY, diffSlots, emptySlots, parseAppliedManifest, parseRemoteManifest, planUpdate } from './manifest';
+import { packsOlderThanApp } from './version';
 import type {
   AppliedManifest,
   AudioEntry,
@@ -214,6 +215,8 @@ export interface UpdateContext {
   baseUrl: string;
   /** The bundled content as slots (`baselineFromManifest`). */
   baseline: SlotState;
+  /** The running app's version. A manifest built for an older app is not downloaded from. Unknown: no such check. */
+  appVersion?: string;
 }
 
 const summary = (over: Partial<UpdateSummary> & Pick<UpdateSummary, 'status'>): UpdateSummary => ({
@@ -227,7 +230,8 @@ const summary = (over: Partial<UpdateSummary> & Pick<UpdateSummary, 'status'>): 
 /**
  * Brings the downloaded content up to date with the server. Never throws.
  *
- *  1. fetch `manifest.json` and validate it (versions, file names);
+ *  1. fetch `manifest.json` and validate it (versions, file names); a manifest whose `minAppVersion` (the app version
+ *     the packs were built with) is older than `ctx.appVersion` is not downloaded from: the bundle is newer;
  *  2. diff against what is applied and what is bundled (`planUpdate`): only files whose hash differs are fetched;
  *  3. download each file, check its size and SHA-256, move it into place under its hashed name (an interrupted
  *     earlier run's complete files are reused); audio bundles are decoded and their clips written to `audio/`;
@@ -244,6 +248,10 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
     await clearTmp(io);
     const remote = await fetchRemoteManifest(io, baseUrl);
     contentVersion = remote.contentVersion;
+    // Packs built with an older app than this one are older than the bundle: never download them (rule A, ADR 0007 §4).
+    if (packsOlderThanApp(remote.minAppVersion, ctx.appVersion)) {
+      return summary({ status: 'up-to-date', contentVersion, ignoredOlder: true });
+    }
     const serverUnits = [...new Set([...remote.order, ...Object.keys(remote.units)])].filter((id) => remote.units[id]);
 
     const index = await readClipIndex(io);
@@ -286,6 +294,7 @@ export async function runUpdate(ctx: UpdateContext, options: UpdateOptions = {})
       packVersion: remote.packVersion,
       schemaVersion: remote.schemaVersion,
       contentVersion: remote.contentVersion,
+      minAppVersion: remote.minAppVersion,
       ...plan.next,
     };
     await writeAtomic(io, MANIFEST_FILE, JSON.stringify(manifest));
@@ -372,8 +381,12 @@ export async function loadInventory(io: PackIO): Promise<Record<string, number>>
  * If anything the manifest references is missing, the wrong size or not JSON, ALL downloaded packs are ignored
  * (`problems` says why) and the app runs on the bundled content: a half-applied mix is worse than none. The clips
  * are independent files and stay usable.
+ *
+ * Packs applied from a manifest built for an OLDER app than `appVersion` (a missing `minAppVersion` counts as oldest)
+ * are ignored the same way: the bundle came with the newer app and is newer than they are (rule A, ADR 0007 §4).
+ * Their files stay on disk, harmless; a later update from a manifest that is not older replaces them.
  */
-export async function loadLocal(io: PackIO): Promise<LocalContent> {
+export async function loadLocal(io: PackIO, appVersion?: string): Promise<LocalContent> {
   const problems: string[] = [];
   let clipKeys = new Set<string>();
   try {
@@ -387,6 +400,10 @@ export async function loadLocal(io: PackIO): Promise<LocalContent> {
     const { applied, problem } = await readApplied(io);
     if (problem) problems.push(problem);
     if (!applied) return none();
+    if (packsOlderThanApp(applied.minAppVersion, appVersion)) {
+      problems.push(`the downloaded packs were built for app ${applied.minAppVersion || '(unknown version)'}, older than ${appVersion}: the bundled content is newer`);
+      return { units: [], applied: null, clipKeys: new Set<string>(), problems };
+    }
 
     const load = async (entry: PackFileEntry): Promise<unknown> => {
       if ((await io.size(entry.file)) !== entry.size) throw new Error(`${entry.file} is missing or has the wrong size`);
