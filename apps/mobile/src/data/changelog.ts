@@ -16,6 +16,13 @@ export const changelog: { version: string; date: string; items: string[] }[] = [
     ],
   },
   {
+    version: '1.8.1',
+    date: '2026-10-13',
+    items: [
+      'יחידה 15, שיעור 5: חלק מהמשפטים חזרו לקול הקודם, אחרי בדיקת האזנה',
+    ],
+  },
+  {
     version: '1.8.0',
     date: '2026-10-12',
     items: [
