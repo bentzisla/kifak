@@ -39,7 +39,7 @@ type Line = ExerciseProps<'story'>['exercise']['lines'][number];
 
 /**
  * story (ADR 0014): a short scene of two characters, read line by line. The bottom bar holds one button: "מתחילים" on the
- * opening card, then "המשך" (`story-next`), which first stops the clip that is playing and only then shows the next line;
+ * opening card, then "המשך" (`story-next`), which stops the clip that is playing and shows the next line in the same press;
  * nothing advances by itself. Checks (`meaning` after a line, `reply` before one, `build` on a line that is only heard)
  * open in place; the first attempt of each is the answer, which is submitted once, after the last line. No feedback sheet.
  */
@@ -98,12 +98,9 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
       setFlow(stepForward(lines, INITIAL_FLOW, silent).flow);
       return;
     }
-    // A clip that is still playing is stopped first; the next line needs its own press.
-    if (playing) {
-      stop();
-      return;
-    }
     if (open) return;
+    // One press moves on: the clip that is still playing is stopped, and the next line (or check) appears at once.
+    stop();
     const next = stepForward(lines, flow, silent);
     if (next.finished) finish();
     else setFlow(next.flow);
