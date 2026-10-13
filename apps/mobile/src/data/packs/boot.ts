@@ -12,6 +12,8 @@ import type { UpdateOptions, UpdateSummary } from './types';
  *
  * Neither throws and neither needs a network. Without an `apiBaseUrl`, on web, or with nothing downloaded, the app
  * keeps running on the bundled content exactly as before.
+ * Downloaded packs built for an older app than the running one are not applied (`loadLocal`, version.ts): the bundle is
+ * newer, so `applied` is false and `currentContentVersion()` is the bundle's.
  */
 
 export interface BootResult {

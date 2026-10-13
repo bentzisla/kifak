@@ -63,6 +63,7 @@ Learners lose everything when they change or reset a phone, cannot learn on two 
 
   Each pack is hash-checked and swapped in atomically; on any failure the app falls back to the bundled content. `getLesson`, `getUnit` and `course` keep their signatures.
 - This supersedes ADR 0002's "content and audio are bundled in the app" and its "content packs over a CDN" cut.
+- **Packs never replace a newer bundle (2026-10-13).** The manifest's `minAppVersion` is the app version the packs were built with, and the applied manifest records it. When it is older than the running app's version, the bundle came with a newer app than the packs: the app downloads nothing from that manifest and ignores packs already on the device that came from it (a file without `minAppVersion` counts as oldest), audio included, and `contentVersion` reports the bundle. The files stay on disk until a manifest that is not older replaces them. Equal or newer manifests apply as before; a unit pack with an exercise kind the app does not know is left out and the bundled unit is used. Logic in `apps/mobile/src/data/packs/version.ts`, `update.ts` (`runUpdate`, `loadLocal`) and `assemble.ts`.
 
 ### 5. Web app for iPhone users (for now)
 - The Expo web export is deployed as static assets of the same Worker: one origin, so no CORS.

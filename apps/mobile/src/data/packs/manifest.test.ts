@@ -85,6 +85,7 @@ describe('parseAppliedManifest', () => {
     packVersion: 1,
     schemaVersion: 1,
     contentVersion: 'abc',
+    minAppVersion: '1.0.0',
     units: {},
     audio: {},
   };

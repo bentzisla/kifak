@@ -136,3 +136,22 @@ describe('assembleCourse', () => {
     });
   });
 });
+
+describe('assembleCourseWithReport: exercise kinds the app does not know', () => {
+  it('leaves a unit with a future exercise kind out and keeps the bundled unit', () => {
+    const server = makeBundle({ version: 'bundled', units: ['u01', 'u02', 'u03'], sections: [['u01', 'u02'], ['u03']], edited: ['u02'] });
+    const pack = unitPack(server, 'u02');
+    (pack.unit.lessonsData[0] as unknown as { exercises: unknown[] }).exercises = [{ id: 'x', kind: 'some_future_kind' }];
+    const report = assembleCourseWithReport(bundled, { units: [pack, unitPack(server, 'u03')] });
+    expect(report.ignored).toEqual([{ pack: 'unit:u02', reason: expect.stringContaining('some_future_kind') }]);
+    expect(report.used.units).toEqual(['u03']);
+    expect(report.bundle.units.find((u) => u.id === 'u02')).toBe(bundled.units[1]);
+  });
+
+  it('accepts a unit whose exercises are all known kinds', () => {
+    const server = makeBundle({ version: 'bundled', units: ['u01', 'u02', 'u03'], sections: [['u01', 'u02'], ['u03']], edited: ['u02'] });
+    const pack = unitPack(server, 'u02');
+    (pack.unit.lessonsData[0] as unknown as { exercises: unknown[] }).exercises = [{ id: 'x', kind: 'story' }];
+    expect(assembleCourseWithReport(bundled, { units: [pack] }).used.units).toEqual(['u02']);
+  });
+});

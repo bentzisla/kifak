@@ -79,6 +79,7 @@ describe('runUpdate: first update', () => {
       format: 1,
       packVersion: 1,
       schemaVersion: 1,
+      minAppVersion: '1.0.0',
       contentVersion: m.contentVersion,
       core: m.core,
       lexicon: m.lexicon,
@@ -400,5 +401,41 @@ describe('loadLocal', () => {
     expect([...(await loadClipKeys(io))].sort()).toEqual([shared, c].sort());
     io.files.set('audio-index.json', new TextEncoder().encode('{nope'));
     expect((await loadClipKeys(io)).size).toBe(0);
+  });
+});
+
+describe('packs built for an older app than the running one (rule A)', () => {
+  // The fixtures' server was built by app 1.0.0.
+  it('downloads nothing from a manifest older than the app', async () => {
+    const io = fresh(v2);
+    const summary = await runUpdate({ io, baseUrl: BASE_URL, baseline, appVersion: '1.1.0' }, {});
+    expect(summary).toMatchObject({ status: 'up-to-date', ignoredOlder: true, downloaded: [] });
+    expect(io.requests).toEqual([url('manifest.json')]);
+    expect(io.files.size).toBe(0);
+  });
+
+  it('downloads as before from a manifest of the same or a newer version', async () => {
+    expect((await runUpdate({ io: fresh(v2), baseUrl: BASE_URL, baseline, appVersion: '1.0.0' }, {})).status).toBe('updated');
+    expect((await runUpdate({ io: fresh(v2), baseUrl: BASE_URL, baseline, appVersion: '0.9.0' }, {})).status).toBe('updated');
+  });
+
+  it('ignores packs already on the device that came from an older manifest, and uses them again for the same version', async () => {
+    const io = fresh(v2);
+    expect((await run(io)).status).toBe('updated');
+    expect(applied(io).minAppVersion).toBe('1.0.0');
+    expect((await loadLocal(io)).units).toHaveLength(1);
+    const stale = await loadLocal(io, '1.1.0');
+    expect(stale).toMatchObject({ units: [], applied: null });
+    expect(stale.problems[0]).toContain('older');
+    expect((await loadLocal(io, '1.0.0')).units).toHaveLength(1);
+  });
+
+  it('treats an applied manifest without minAppVersion (written before) as the oldest', async () => {
+    const io = fresh(v2);
+    await run(io);
+    const { minAppVersion: _drop, ...legacy } = applied(io);
+    io.files.set('manifest.json', new TextEncoder().encode(JSON.stringify(legacy)));
+    expect((await loadLocal(io, '1.8.0')).units).toEqual([]);
+    expect((await loadLocal(io)).units).toHaveLength(1);
   });
 });

@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
 
+import { appVersion } from '../changelog';
 import { bundledSlots } from './baseline';
 import { normalizeBaseUrl } from './manifest';
 import { loadClipKeys, loadInventory, loadLocal, PackError, runRemoveUnit, runUpdate, toHex, type PackIO } from './update';
@@ -133,7 +134,7 @@ function warnOnce(key: string, message: string): void {
 export function loadLocalPacks(): Promise<LocalContent> {
   return serial(async () => {
     try {
-      const local = await loadLocal(getIO());
+      const local = await loadLocal(getIO(), appVersion);
       clipKeys = local.clipKeys;
       if (local.problems.length > 0) warnOnce('load', `ignoring the downloaded content: ${local.problems.join('; ')}`);
       return local;
@@ -157,7 +158,7 @@ export function updatePacks(options: UpdateOptions = {}): Promise<UpdateSummary>
       return { status: 'skipped', error: 'disabled', message: 'no apiBaseUrl is configured', downloaded: [], downloadedBytes: 0, units: [], removed: 0 };
     }
     try {
-      const summary = await runUpdate({ io: getIO(), baseUrl, baseline: bundledSlots() }, options);
+      const summary = await runUpdate({ io: getIO(), baseUrl, baseline: bundledSlots(), appVersion }, options);
       if (summary.status === 'updated') clipKeys = await loadClipKeys(getIO());
       return summary;
     } catch (e) {
