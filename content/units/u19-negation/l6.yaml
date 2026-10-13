@@ -1,124 +1,194 @@
+# TODO(native): ليش ما رحت على الشغل؟ — לגבר, ובפי אבו סמיר כשאלה ידידותית בבוקר, טבעי?
+# TODO(native): مش رح أروح هلّق. أنا لسّا ما نمت! — "לא אלך עכשיו" ו"עוד לא ישנתי" ברצף, טבעי?
+# TODO(native): ما في ولا إشي بالبيت / ما في خبز! ما في جبنة! ما في ولا إشي! — "אין כלום" בחנות כבדיחה, טבעי? ו-ليش ما في أكل؟ هاد دكّان! כתגובה, טבעי?
+# TODO(native): بس في قهوة! — "רק יש קפה" כסיום בדיחתי, או שמצופה في قهوة بس?
+# TODO(native): ב-speak_respond: אין ביחידה "לא אכל" בגוף שלישי (لسّا ما أكل), לכן נבחר ما في أكل بالبيت.
 id: u19.l6
 type: story
 newItems: []
 reviewItems:
-- c.ma_fi
-- w.ta3baan
-- c.ma_fhimt
-- c.ma_ba3ref
-- c.shu_saar
-- c.surt
-- c.wala_ishi
-- c.ma_fi_wala_ishi
-- c.ma_zabat
+  - w.dukkan
+  - w.fi
+  - c.sabah_elkheer
+  - w.ya
+  - w.leesh
+  - c.lesh_ma
+  - c.ruht
+  - w.3ala
+  - w.shughol
+  - c.mish_rah
+  - c.lissa_ma_nimt
+  - w.hallaq
+  - w.ana
+  - c.ma_akalt
+  - c.lissa_ma_akalt
+  - c.ma_fi_wala_ishi
+  - c.wala_ishi
+  - w.bayt
+  - w.khubz
+  - w.jibne
+  - c.biddak_takol
+  - c.ta3al
+  - w.hon
+  - w.akel
+  - w.hada
+  - w.ahwe
+  - w.bas
+  - w.ta3baan
+  - w.laa
+  - c.tamam
+  - f.bil_X
+  - w.biddo
+  - c.mish_raayeh
+  - c.ma_raah
+  - w.endu
+  - w.maa
+  - c.shu_saar
+  - f.biddi_X
+  - w.aah
 exercises:
-- kind: dialogue
-  lines:
-  - speaker: karim
-    text:
-      ar: اليوم ما رحت على الشغل.
-      heTranslit: אִלְיוֹם מַא רֻחְת עַלַא אִשֻּׁע'וֹל.
-  - speaker: karim
-    text:
-      ar: الباص ما إجا.
-      heTranslit: אִלְבַּאס מַא אִגַ'א.
-  - speaker: karim
-    text:
-      ar: "أنا قلت: ما فهمت."
-      heTranslit: "אַנַא אֻלְת: מַא פְהִמְת."
-  - speaker: karim
-    text:
-      ar: "سميرة قالت: ليش ما رحت؟"
-      heTranslit: "סַמִירַה אָאלַת: לֵיש מַא רֻחְת?"
-  - speaker: karim
-    text:
-      ar: "أنا قلت: الباص ما إجا."
-      heTranslit: "אַנַא אֻלְת: אִלְבַּאס מַא אִגַ'א."
-  - speaker: karim
-    text:
-      ar: ما أكلت. ما في أكل.
-      heTranslit: מַא אַכַלְת. מַא פִי אַכֶל.
-  - speaker: karim
-    text:
-      ar: بالبيت ما في ولا إشي.
-      heTranslit: בִּלְבֵּית מַא פִי וַלַא אִשִי.
-  - speaker: karim
-    text:
-      ar: لسّا ما نمت.
-      heTranslit: לִסַּא מַא נִמְת.
-  - speaker: karim
-    text:
-      ar: مش رايح على الشغل. مش رح أروح هلّق.
-      heTranslit: מִש רַאיֵח עַלַא אִשֻּׁע'וֹל. מִש רַח אַרוּח הַלַּא.
-  - speaker: karim
-    text:
-      ar: ما بشتغل اليوم. ما بعرف شو صار.
-      heTranslit: מַא בַּשְׁתְעֵ'ל אִלְיוֹם. מַא בַּעְרֵף שוּ צַאר.
-  - speaker: karim
-    text:
-      ar: ما عملت ولا إشي.
-      heTranslit: מַא עְמִלְת וַלַא אִשִי.
-  - speaker: karim
-    text:
-      ar: ما زبط ولا إشي. صرت تعبان.
-      heTranslit: מַא זַבַט וַלַא אִשִי. צִרְת תַּעְבַּאן.
-- kind: read_select
-  prompt:
-    ar: اليوم ما رحت على الشغل.
-    heTranslit: אִלְיוֹם מַא רֻחְת עַלַא אִשֻּׁע'וֹל.
-  options:
-  - לא הלכתי לעבודה
-  - לא הלכתי לחיפה
-  - לא הלכתי לעכו
-  - לא הלכתי לבית הספר
-  answer: 0
-- kind: listen_select
-  prompt:
-    ar: الباص ما إجا.
-    heTranslit: אִלְבַּאס מַא אִגַ'א.
-  options:
-  - האוטובוס לא בא
-  - האוטובוס בא
-  - הוא אכל
-  - הוא הלך לעבודה
-  answer: 0
-- kind: read_select
-  prompt:
-    ar: بالبيت ما في ولا إشي.
-    heTranslit: בִּלְבֵּית מַא פִי וַלַא אִשִי.
-  options:
-  - יש אוכל בבית
-  - סמירה בבית
-  - אין כלום בבית
-  - הוא ישן בבית
-  answer: 2
-- kind: tile_build_he
-  prompt:
-    ar: مش رايح على الشغل. مش رح أروح هلّق.
-    heTranslit: מִש רַאיֵח עַלַא אִשֻּׁע'וֹל. מִש רַח אַרוּח הַלַּא.
-  answerHe: אני לא הולך לעבודה. אני לא אלך עכשיו
-  distractorsHe:
-  - הלכתי
-  - מחר
-  - בא
-- kind: tile_build_he
-  prompt:
-    ar: ما زبط ولا إشي.
-    heTranslit: מַא זַבַט וַלַא אִשִי.
-  answerHe: שום דבר לא הסתדר
-  distractorsHe:
-  - הכול
-  - אוכל
-  - ישן
-- kind: speak_respond
-  questionAudio:
-    ar: شو صار اليوم؟
-    heTranslit: שוּ צַאר אִלְיוֹם?
-  promptHe: "ענו בתור כרים: לאן לא הלכתם היום, מה קרה עם האוטובוס, ומה יצא בסוף."
-  expected:
-  - ar: ما رحت على الشغل.
-    heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל.
-  - ar: الباص ما إجا.
-    heTranslit: אִלְבַּאס מַא אִגַ'א.
-  - ar: ما زبط ولا إشي.
-    heTranslit: מַא זַבַט וַלַא אִשִי.
+  - kind: story
+    titleHe: אין כלום בחנות
+    sceneHe: כרים רעב ועייף ונכנס לחנות של אבו סמיר בבוקר. הוא לא הלך לעבודה.
+    lines:
+      - speaker: narrator
+        text:
+          ar: الصبح في دكّان أبو سمير. كريم تعبان.
+          heTranslit: אִצֻּבְּח פִי דֻכַּאן אַבּוּ סַמִיר. כַּרִים תַּעְבַּאן.
+        phrases:
+          - ar: الصبح في دكّان أبو سمير.
+            he: בבוקר בחנות של אבו סמיר.
+          - ar: كريم تعبان.
+            he: כרים עייף.
+      - speaker: abu_samir
+        text:
+          ar: صباح الخير يا كريم! ليش ما رحت على الشغل؟
+          heTranslit: צַבַּאח אִלְח'ֵיר יַא כַּרִים! לֵיש מַא רֻחְת עַלַא אִשֻּׁע'וֹל?
+        phrases:
+          - ar: صباح الخير يا كريم!
+            he: בוקר טוב, כרים!
+          - ar: ليش ما رحت على الشغل؟
+            he: למה לא הלכת לעבודה?
+      - speaker: karim
+        text:
+          ar: مش رح أروح هلّق. أنا لسّا ما نمت!
+          heTranslit: מִש רַח אַרוּח הַלַּא. אַנַא לִסַּא מַא נִמְת!
+        phrases:
+          - ar: مش رح أروح هلّق.
+            he: אני לא הולך עכשיו.
+          - ar: أنا لسّا ما نمت!
+            he: אני עוד לא ישנתי!
+        check:
+          kind: reply
+          distractors:
+            - ar: الباص ما إجا.
+              heTranslit: אִלְבַּאס מַא אִגַ'א.
+            - ar: أنا رحت على الشغل.
+              heTranslit: אַנַא רֻחְת עַלַא אִשֻּׁע'וֹל.
+      - speaker: abu_samir
+        text:
+          ar: وأكلت؟
+          heTranslit: וְאַכַלְת?
+        phrases:
+          - ar: وأكلت؟
+            he: ואכלת?
+      - speaker: karim
+        text:
+          ar: لسّا ما أكلت. ما في ولا إشي بالبيت.
+          heTranslit: לִסַּא מַא אַכַלְת. מַא פִי וַלַא אִשִי בִּלְבֵּית.
+        phrases:
+          - ar: لسّا ما أكلت.
+            he: עוד לא אכלתי.
+          - ar: ما في ولا إشي بالبيت.
+            he: אין כלום בבית.
+        check:
+          kind: build
+      - speaker: abu_samir
+        text:
+          ar: يا كريم! تعال هون. بدّك تاكل؟
+          heTranslit: יַא כַּרִים! תַעַאל הוֹן. בִּדַּכּ תַאכוֹל?
+        phrases:
+          - ar: يا كريم!
+            he: כרים!
+          - ar: تعال هون.
+            he: בוא הנה.
+          - ar: بدّك تاكل؟
+            he: אתה רוצה לאכול?
+      - speaker: karim
+        text:
+          ar: آه، بدّي خبز وجبنة.
+          heTranslit: אַהּ, בִּדִּי ח'ֻבְּז וְג'ִבְּנֶה.
+        phrases:
+          - ar: آه،
+            he: כן,
+          - ar: بدّي خبز وجبنة.
+            he: אני רוצה לחם וגבינה.
+      - speaker: abu_samir
+        text:
+          ar: ما في خبز! ما في جبنة! ما في ولا إشي!
+          heTranslit: מַא פִי ח'ֻבְּז! מַא פִי ג'ִבְּנֶה! מַא פִי וַלַא אִשִי!
+        phrases:
+          - ar: ما في خبز!
+            he: אין לחם!
+          - ar: ما في جبنة!
+            he: אין גבינה!
+          - ar: ما في ولا إشي!
+            he: אין כלום!
+        check:
+          kind: meaning
+          promptHe: מה יש לאבו סמיר לתת לכרים לאכול?
+          optionsHe:
+            - אין לו כלום לתת
+            - יש לו הרבה אוכל
+            - יש לו לחם אבל אין גבינה
+            - החנות סגורה
+          answer: 0
+      - speaker: karim
+        text:
+          ar: ليش ما في أكل؟ هاد دكّان!
+          heTranslit: לֵיש מַא פִי אַכֶל? הַאד דֻכַּאן!
+        phrases:
+          - ar: ليش ما في أكل؟
+            he: למה אין אוכל?
+          - ar: هاد دكّان!
+            he: זאת חנות!
+      - speaker: abu_samir
+        text:
+          ar: بس في قهوة!
+          heTranslit: בַּס פִי אַהְוֶה!
+        phrases:
+          - ar: بس في قهوة!
+            he: אבל יש קפה!
+      - speaker: karim
+        text:
+          ar: تمام، تمام! بدّي قهوة.
+          heTranslit: תַמַאם, תַמַאם! בִּדִּי אַהְוֶה.
+        phrases:
+          - ar: تمام، تمام!
+            he: בסדר, בסדר!
+          - ar: بدّي قهوة.
+            he: אני רוצה קפה.
+  - kind: translate_select
+    promptHe: מה כן יש בחנות של אבו סמיר?
+    options:
+      - ar: في قهوة بس.
+        heTranslit: פִי אַהְוֶה בַּס.
+      - ar: في خبز وجبنة.
+        heTranslit: פִי ח'ֻבְּז וְג'ִבְּנֶה.
+      - ar: في رز وبطاطا.
+        heTranslit: פִי רֻזּ וּבַּטַאטַא.
+      - ar: ما في ولا إشي.
+        heTranslit: מַא פִי וַלַא אִשִי.
+    answer: 0
+  - kind: speak_respond
+    questionAudio:
+      ar: شو صار مع كريم؟
+      heTranslit: שוּ צַאר מַע כַּרִים?
+    promptHe: ספרו בקצרה למה כרים לא הלך לעבודה ומה היה בחנות של אבו סמיר.
+    expected:
+      - ar: كريم ما راح على الشغل. ما في أكل بالبيت.
+        heTranslit: כַּרִים מַא רַאח עַלַא אִשֻּׁע'וֹל. מַא פִי אַכֶל בִּלְבֵּית.
+      - ar: كريم مش رايح على الشغل. أبو سمير ما عنده خبز. في قهوة بس.
+        heTranslit: כַּרִים מִש רַאיֵח עַלַא אִשֻּׁע'וֹל. אַבּוּ סַמִיר מַא עִנְדוֹ ח'ֻבְּז. פִי אַהְוֶה בַּס.
+      - ar: كريم مش رايح على الشغل. في قهوة بس.
+        heTranslit: כַּרִים מִש רַאיֵח עַלַא אִשֻּׁע'וֹל. פִי אַהְוֶה בַּס.
