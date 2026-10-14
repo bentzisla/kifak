@@ -1,5 +1,8 @@
 // Generates one ElevenLabs (Eleven v3) clip per line of a lines.json made by tools/tts-sofelia/lines.mjs.
-// Usage: node tools/tts-eleven/pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id>
+// Usage: node tools/tts-eleven/pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id> [--model eleven_v3] [--text ar|ttsText]
+// --text ttsText sends the vowelled respelling Azure gets (a lines.json entry needs a ttsText field).
+// --respell <file> (with --text ar) replaces a word by its entry's `send` spelling when the line's heTranslit has the
+// entry's heTranslit word; tools/tts-eleven/respell.json holds the words whose plain spelling is read wrongly.
 // Needs ELEVENLABS_API_KEY with text-to-speech permission. Existing clips are skipped, so a rerun resumes.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,6 +14,21 @@ const opt = (name) => {
 };
 const [linesPath, outDir] = args;
 const voices = { m: opt('m'), f: opt('f') };
+const model = opt('model') ?? 'eleven_v3';
+const field = opt('text') ?? 'ar';
+const respell = opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [];
+const textOf = (line) => {
+  if (field !== 'ar') return line[field];
+  const he = line.heTranslit.split(/\s+/).map((w) => w.replace(/[.,!?·]/g, ''));
+  return line.ar
+    .split(/(\s+)/)
+    .map((w) => {
+      const bare = w.replace(/[.,!?؟،·]/g, '');
+      const r = respell.find((e) => e.ar === bare && he.includes(e.heTranslit));
+      return r ? w.replace(bare, r.send) : w;
+    })
+    .join('');
+};
 const key = process.env.ELEVENLABS_API_KEY;
 if (!linesPath || !outDir || !voices.m || !voices.f) {
   throw new Error('usage: pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id>');
@@ -31,16 +49,16 @@ for (const line of lines) {
     {
       method: 'POST',
       headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
-      body: JSON.stringify({ text: line.ar, model_id: 'eleven_v3' }),
+      body: JSON.stringify({ text: textOf(line), model_id: model }),
     },
   );
   if (!res.ok) {
-    console.error(`${line.key} ${line.ar}: ${res.status} ${(await res.text()).slice(0, 300)}`);
+    console.error(`${line.key} ${textOf(line)}: ${res.status} ${(await res.text()).slice(0, 300)}`);
     process.exit(1);
   }
   writeFileSync(file, Buffer.from(await res.arrayBuffer()));
-  chars += line.ar.length;
+  chars += textOf(line).length;
   made += 1;
-  console.log(`${line.gender} ${line.key} ${line.ar}  (credits header: ${res.headers.get('character-cost') ?? '?'})`);
+  console.log(`${line.gender} ${line.key} ${textOf(line)}  (credits header: ${res.headers.get('character-cost') ?? '?'})`);
 }
 console.log(`made ${made} of ${lines.length} lines, ${chars} characters sent`);

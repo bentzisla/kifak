@@ -1,0 +1,335 @@
+[
+ {
+  "key": "cd66569ce34b7c06",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عملت مبارح؟",
+  "sent": "شو عملت مبارح؟"
+ },
+ {
+  "key": "080c1fb2521a98c9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عملتي مبارح؟",
+  "sent": "شو عملتي مبارح؟"
+ },
+ {
+  "key": "b0232481f792b3d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عملت",
+  "sent": "عملت"
+ },
+ {
+  "key": "61f01ecd94197064",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكلت",
+  "sent": "أكلت"
+ },
+ {
+  "key": "2b3ce662d3f6781c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتغلت",
+  "sent": "اشتغلت"
+ },
+ {
+  "key": "f0b94ebeb9e44b7c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحت",
+  "sent": "رحت"
+ },
+ {
+  "key": "592d7ecbfd855a30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبارح الصبح",
+  "sent": "مبارح الصبح"
+ },
+ {
+  "key": "e00b1333286c9f0b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا أكلت",
+  "sent": "أنا أكلت"
+ },
+ {
+  "key": "47a7ca5e2eba4537",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا رحت",
+  "sent": "أنا رحت"
+ },
+ {
+  "key": "a71d077322aa399a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مبارح",
+  "sent": "أنا مبارح"
+ },
+ {
+  "key": "8d4ee59e394f46da",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتبت",
+  "sent": "كتبت"
+ },
+ {
+  "key": "26565c8bf4548c63",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "درست",
+  "sent": "درست"
+ },
+ {
+  "key": "a720820162fddf73",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طبخت",
+  "sent": "طبخت"
+ },
+ {
+  "key": "cd5ea2a413612392",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لعبت",
+  "sent": "لعبت"
+ },
+ {
+  "key": "4cb2ecaec52bad66",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجمعة اللي فاتت",
+  "sent": "الجمعة اللي فاتت"
+ },
+ {
+  "key": "e9e97d6276696813",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا كتبت إيميل",
+  "sent": "أنا كتبت إيميل"
+ },
+ {
+  "key": "2ab69f7c3196f0c0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا درست مبارح",
+  "sent": "أنا درست مبارح"
+ },
+ {
+  "key": "a8721001c2139185",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجمعة اللي فاتت لعبت رياضة",
+  "sent": "الجمعة اللي فاتت لعبت رياضة"
+ },
+ {
+  "key": "378b6783bc8c9583",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجمعة اللي فاتت اشتغلت",
+  "sent": "الجمعة اللي فاتت اشتغلت"
+ },
+ {
+  "key": "cda0a52da2923bb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا طبخت مبارح",
+  "sent": "أنا طبخت مبارح"
+ },
+ {
+  "key": "9aef8a940f0e8d29",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا أكلت حمص",
+  "sent": "أنا أكلت حمص"
+ },
+ {
+  "key": "5c0c60fbe742309f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجمعة اللي فاتت أكلت",
+  "sent": "الجمعة اللي فاتت أكلت"
+ },
+ {
+  "key": "0b1a829036488ad0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجمعة اللي فاتت درست",
+  "sent": "الجمعة اللي فاتت درست"
+ },
+ {
+  "key": "29284137407bc71e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجمعة اللي فاتت رحت على البيت",
+  "sent": "الجمعة اللي فاتت رحت على البيت"
+ },
+ {
+  "key": "8cf806cfbc791149",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "كتبت · كتبتي · كتب · كتبت · كتبنا · كتبوا",
+  "sent": "كتبت · كتبتي · كتب · كَتْبَت · كتبنا · كتبوا"
+ },
+ {
+  "key": "5ea01ccc1ae85813",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتب",
+  "sent": "كتب"
+ },
+ {
+  "key": "846d13b6959e0d52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتبت",
+  "sent": "كتبت"
+ },
+ {
+  "key": "bc7593bd51584e94",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتبتي",
+  "sent": "كتبتي"
+ },
+ {
+  "key": "ab6483417f4e6e6d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتبنا",
+  "sent": "كتبنا"
+ },
+ {
+  "key": "b534b49e4ef0df12",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتبوا",
+  "sent": "كتبوا"
+ },
+ {
+  "key": "3334f91becf3a53c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t6",
+  "ar": "هم",
+  "sent": "هُمِّه"
+ },
+ {
+  "key": "2c97cd44beb3518b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هي كتبت",
+  "sent": "هي كَتْبَت"
+ },
+ {
+  "key": "ed63a09812e23b7d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتبتي إيميل؟",
+  "sent": "كتبتي إيميل؟"
+ },
+ {
+  "key": "bd2142047a88f5ba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إحنا كتبنا",
+  "sent": "إحنا كتبنا"
+ },
+ {
+  "key": "d3f58da26b3be8af",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم كتب إيميل",
+  "sent": "كريم كتب إيميل"
+ },
+ {
+  "key": "fd428064aab3fe1a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتِ كتبتي إيميل؟",
+  "sent": "إنتِ كتبتي إيميل؟"
+ },
+ {
+  "key": "3171e6aad6ff3907",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إحنا كتبنا رسالة",
+  "sent": "إحنا كتبنا رسالة"
+ }
+]

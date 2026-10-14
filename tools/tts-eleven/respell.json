@@ -1,0 +1,14 @@
+[
+ {
+  "ar": "كتبت",
+  "heTranslit": "כַּתְבַת",
+  "send": "كَتْبَت",
+  "note": "she wrote. Plain spelling is read as katabt or katabat. Worked in 2 of 3 lines (eleven_v4, u17, 2026-10-14); in سميرة كتبت رسالة no spelling worked, so that line kept Azure."
+ },
+ {
+  "ar": "هم",
+  "heTranslit": "הֻמֶּה",
+  "send": "هُمِّه",
+  "note": "they. Plain spelling is read as hum; هُمّه gave hammo, هُمّي humi. هُمِّه worked alone; in هم كتبوا nothing worked, so that line kept Azure."
+ }
+]

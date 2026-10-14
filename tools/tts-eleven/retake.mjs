@@ -1,5 +1,5 @@
 // Generates extra takes of chosen lines, optionally with a different spelling, to <dir>/<key>.t<n>.mp3.
-// Usage: node tools/tts-eleven/retake.mjs <lines.json> <takes.json> <out dir> --m <voice id> --f <voice id>
+// Usage: node tools/tts-eleven/retake.mjs <lines.json> <takes.json> <out dir> --m <voice id> --f <voice id> [--model eleven_v3]
 // takes.json: [{ "key": "...", "text": "optional spelling to send instead of the line's ar", "takes": 2 }, ...]
 // Several entries may name the same key; take numbers continue after the files already there.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
@@ -31,7 +31,7 @@ for (const w of wanted) {
       {
         method: 'POST',
         headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
-        body: JSON.stringify({ text, model_id: 'eleven_v3' }),
+        body: JSON.stringify({ text, model_id: opt('model') ?? 'eleven_v3' }),
       },
     );
     if (!res.ok) {
