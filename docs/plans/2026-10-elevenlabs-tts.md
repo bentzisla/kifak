@@ -47,3 +47,9 @@ Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8): the key is `fnv1
 - **Retakes of the same text in v4 sound almost identical** (Ben: "נשמעים אותו דבר"), unlike v3. A retake helps only with a different spelling.
 - Unit result: 93 of 96 lines play ElevenLabs; 3 keep Azure (`هم كتبوا`, `سميرة كتبت رسالة`, `طبخت غدا. وشربت قهوة.`). Listed in `tools/tts-eleven/applied/eleven-u17.json`. Lines that `tools/tts-sofelia/lines.mjs` lists but the app never plays (no Azure clip, not in the TTS manifest) are skipped.
 - Cost for the unit, all rounds and variants: about 4,000 characters.
+
+## 7. Unit 18 (2026-10-14)
+
+- 110 lines, first takes with the 9-word table: 6 marked (5%). Four were ق said as q or g (`السوق`, `قال`, `قلت`, `قلتي`), one `هم` as "humu", one stress on the wrong syllable (`عربيّ`).
+- One spelling per take: five lines fixed (`هُمِّهْ` with a sukun on the final ه, `عَرَبي`, `أُلْتي`, `آل`, `أُلْت`); `شفنا السوق…` kept Azure (`السوء` and `السوأ` both failed). 109 of 110 play ElevenLabs; table now 13 words.
+- New: `pilot.mjs --qaf` writes ق as أ in any word whose `heTranslit` word at the same position has no ק (only when both sides have the same number of words; table rows win). First used on u19.
