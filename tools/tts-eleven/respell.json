@@ -44,8 +44,8 @@
  {
   "ar": "قهوة",
   "heTranslit": "אַהְוֶה",
-  "send": "أهوة",
-  "note": "coffee; read with q as in MSA (u17.l5)"
+  "send": "أَهْوِه",
+  "note": "coffee; read with q as in MSA (u17.l5) In u19 أهوة was read uhwa; أَهْوِه worked (twice)."
  },
  {
   "ar": "بدّك",
@@ -76,5 +76,11 @@
   "heTranslit": "אָאל",
   "send": "آل",
   "note": "he said; read with q (u18). أال was not chosen."
+ },
+ {
+  "ar": "رحت",
+  "heTranslit": "רֻחְת",
+  "send": "رُحْت",
+  "note": "I went; read as rahat or rehet (u19)"
  }
 ]

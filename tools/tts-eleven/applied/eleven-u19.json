@@ -1,0 +1,848 @@
+[
+ {
+  "key": "209cd5b466e0dfa9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما",
+  "sent": "ما"
+ },
+ {
+  "key": "122dd516f45868f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما رحت",
+  "sent": "ما رحت"
+ },
+ {
+  "key": "6ccfdfb67d5e6eb6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما أكلت",
+  "sent": "ما أكلت"
+ },
+ {
+  "key": "2e9364868ba851e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شفت",
+  "sent": "ما شفت"
+ },
+ {
+  "key": "d050b74a978bd04a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عملت",
+  "sent": "ما عْمِلْت"
+ },
+ {
+  "key": "16bcb503002bd21d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما راح",
+  "sent": "ما راح"
+ },
+ {
+  "key": "8f52f78fa698c34f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما راحت",
+  "sent": "ما راحت"
+ },
+ {
+  "key": "fd1bc264724f40db",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما إجا",
+  "sent": "ما إجا"
+ },
+ {
+  "key": "1126e6ff7ada127b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما إجت",
+  "sent": "ما إجت"
+ },
+ {
+  "key": "c3ec8eb71c4a9cfa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص ما إجا",
+  "sent": "الباص ما إجا"
+ },
+ {
+  "key": "efc51ad603399fd0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما راحت",
+  "sent": "ما راحت"
+ },
+ {
+  "key": "25c0c533150b66e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا ما رحت على الشغل",
+  "sent": "أنا ما رُحْت على الشغل"
+ },
+ {
+  "key": "ed1d296d2fafd0f9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة ما راحت على البيت",
+  "sent": "سميرة ما راحت على البيت"
+ },
+ {
+  "key": "2e7efde3ea4caa86",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص إجا",
+  "sent": "الباص إجا"
+ },
+ {
+  "key": "3593552512c87c3c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص ما إجا.",
+  "sent": "الباص ما إجا."
+ },
+ {
+  "key": "ee9730fbac8bfb53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بـ",
+  "sent": "ما بـ"
+ },
+ {
+  "key": "b5fa18f670ebda66",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بشتغل",
+  "sent": "ما بشتغل"
+ },
+ {
+  "key": "b76fed2ff967e65e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بحكي",
+  "sent": "ما بحكي"
+ },
+ {
+  "key": "b480cead63e1599f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بروح",
+  "sent": "ما بروح"
+ },
+ {
+  "key": "87e87221c4cc874b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بيشتغل",
+  "sent": "ما بيشتغل"
+ },
+ {
+  "key": "bc0837bdd7847f9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بتحكي",
+  "sent": "ما بتحكي"
+ },
+ {
+  "key": "5b4e3492f1c7e058",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما منشتغل",
+  "sent": "ما منشتغل"
+ },
+ {
+  "key": "a8f86a0f1000c3c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بعرف",
+  "sent": "ما بعرف"
+ },
+ {
+  "key": "13530b2fe5efb7a1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ما بشتغل اليوم.",
+  "sent": "أنا ما بشتغل اليوم."
+ },
+ {
+  "key": "e99724f7c3f72508",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ما بحكي إنجليزيّ.",
+  "sent": "أنا ما بحكي إنجليزيّ."
+ },
+ {
+  "key": "aab3cf7e71384e07",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ما بيشتغل اليوم.",
+  "sent": "كريم ما بيشتغل اليوم."
+ },
+ {
+  "key": "106f4fa00dfc72f6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ما بحكي إنجليزيّ",
+  "sent": "أنا ما بحكي إنجليزيّ"
+ },
+ {
+  "key": "98de18bd832fd42a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ما منشتغل اليوم",
+  "sent": "كريم ما منشتغل اليوم"
+ },
+ {
+  "key": "ebae4778ef319073",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ما بيشتغل اليوم",
+  "sent": "كريم ما بيشتغل اليوم"
+ },
+ {
+  "key": "50cecb7083c3ef75",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ما بشتغل اليوم",
+  "sent": "أنا ما بشتغل اليوم"
+ },
+ {
+  "key": "9973cc948a71dbf8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ما بحكي اليوم",
+  "sent": "كريم ما بحكي اليوم"
+ },
+ {
+  "key": "f1742e289b062d51",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش رح",
+  "sent": "مش رح"
+ },
+ {
+  "key": "78dedad47aa2ce56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش رايح",
+  "sent": "مش رايح"
+ },
+ {
+  "key": "a2b0cc23d98cad70",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش رايحة",
+  "sent": "مش رايحة"
+ },
+ {
+  "key": "c9ac1a2ddf0f5763",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش جاي",
+  "sent": "مش جاي"
+ },
+ {
+  "key": "4bd7d2193977b6af",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش جايّة",
+  "sent": "مش جايّة"
+ },
+ {
+  "key": "a47d4016d53e4e1b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش منيح",
+  "sent": "مش منيح"
+ },
+ {
+  "key": "89bae09f852c4adb",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش منيحة",
+  "sent": "مش منيحة"
+ },
+ {
+  "key": "78fee2b9bfa07bdd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما رحت · ما بعرف · ما بشتغل · مش منيح · مش رايح · مش رح أروح · لسّا ما",
+  "sent": "ما رحت · ما بعرف · ما بشتغل · مش منيح · مش رايح · مش رح أروح · لسّا ما"
+ },
+ {
+  "key": "d96b08ae12097178",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش رح أروح",
+  "sent": "مش رح أروح"
+ },
+ {
+  "key": "ebdc2f721d910d53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشغل مش منيح",
+  "sent": "الشغل مش منيح"
+ },
+ {
+  "key": "f34fbc32a3cbb362",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مش رح أروح على الشغل.",
+  "sent": "أنا مش رح أروح على الشغل."
+ },
+ {
+  "key": "1882a88e98fc370b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مش رايح.",
+  "sent": "أنا مش رايح."
+ },
+ {
+  "key": "b14629942465d58b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مش رايحة.",
+  "sent": "أنا مش رايحة."
+ },
+ {
+  "key": "2daebd0e24264de4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص مش جاي.",
+  "sent": "الباص مش جاي."
+ },
+ {
+  "key": "7a5115c8a60b9522",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش رح أروح.",
+  "sent": "مش رح أروح."
+ },
+ {
+  "key": "af1e3c46a66a6648",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا",
+  "sent": "لسّا"
+ },
+ {
+  "key": "e71c221dcc7f8c68",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما",
+  "sent": "لسّا ما"
+ },
+ {
+  "key": "fcc64a0ac278499d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما رحت",
+  "sent": "لسّا ما رحت"
+ },
+ {
+  "key": "95f9c7ca2728a05d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما أكلت",
+  "sent": "لسّا ما أكلت"
+ },
+ {
+  "key": "42041a69987171e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما إجا",
+  "sent": "لسّا ما إجا"
+ },
+ {
+  "key": "d94ecd7343a40ff6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما إجت",
+  "sent": "لسّا ما إجت"
+ },
+ {
+  "key": "731c5cf2a4d2a371",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما نمت",
+  "sent": "لسّا ما نمت"
+ },
+ {
+  "key": "2d9869ef535b9f70",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا لسّا ما أكلت.",
+  "sent": "أنا لسّا ما أكلت."
+ },
+ {
+  "key": "bb167ca286b8226f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص لسّا ما إجا.",
+  "sent": "الباص لسّا ما إجا."
+ },
+ {
+  "key": "8be13fed1acd8dc8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا لسّا ما نمت.",
+  "sent": "أنا لسّا ما نمت."
+ },
+ {
+  "key": "4d7fc07228828c51",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكلت؟",
+  "sent": "أكلت؟"
+ },
+ {
+  "key": "bbcd998d6b4d660a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكلتي؟",
+  "sent": "أكلتي؟"
+ },
+ {
+  "key": "000eef808a08a369",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما أكلت.",
+  "sent": "لسّا ما أكلت."
+ },
+ {
+  "key": "fac6d20cc6cbff52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا.",
+  "sent": "لسّا."
+ },
+ {
+  "key": "5429ccb483f5dc7a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش",
+  "sent": "مش"
+ },
+ {
+  "key": "4fa71a2b9c35fbac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا إشي",
+  "sent": "ولا إشي"
+ },
+ {
+  "key": "2ac988da91134378",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في ولا إشي",
+  "sent": "ما في ولا إشي"
+ },
+ {
+  "key": "0a52fd740f2fab18",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما زبط",
+  "sent": "ما زبط"
+ },
+ {
+  "key": "0d1c2ea9adf183fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش ما ؟",
+  "sent": "ليش ما ؟"
+ },
+ {
+  "key": "87c09fbd6890edad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عملت ولا إشي",
+  "sent": "ما عْمِلْت ولا إشي"
+ },
+ {
+  "key": "80904f3b8765352e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ليش ما رحت؟",
+  "sent": "ليش ما رُحْت؟"
+ },
+ {
+  "key": "c7b6e16483bb6b22",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في ولا إشي.",
+  "sent": "ما في ولا إشي."
+ },
+ {
+  "key": "fbcd0a23dc05e2e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش ما رحتي؟",
+  "sent": "ليش ما رحتي؟"
+ },
+ {
+  "key": "bc81a2c4b1df8e66",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش مش رح أروح؟",
+  "sent": "ليش مش رح أروح؟"
+ },
+ {
+  "key": "761c7fbef88d64d7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما زبط ولا إشي.",
+  "sent": "ما زبط ولا إشي."
+ },
+ {
+  "key": "8e4be59a0c3dccaa",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! شو صار اليوم؟",
+  "sent": "أهلين! شو صار اليوم؟"
+ },
+ {
+  "key": "8c0af67f536dfdba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما رحت على الشغل. الباص ما إجا.",
+  "sent": "ما رحت على الشغل. الباص ما إجا."
+ },
+ {
+  "key": "61623b3be3076827",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ليش ما رحت؟",
+  "sent": "ليش ما رُحْت؟"
+ },
+ {
+  "key": "f66f566329ce3f9d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش ما رحتي؟",
+  "sent": "ليش ما رحتي؟"
+ },
+ {
+  "key": "b59639607123b459",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباص ما إجا. وأنا لسّا ما أكلت.",
+  "sent": "الباص ما إجا. وأنا لسّا ما أكلت."
+ },
+ {
+  "key": "6edd3a93bf6d82cf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "في أكل؟",
+  "sent": "في أكل؟؟"
+ },
+ {
+  "key": "62c4745373d13962",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما في ولا إشي.",
+  "sent": "لأ، ما في ولا إشي."
+ },
+ {
+  "key": "5556db32e4ceb7ed",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين رايح؟",
+  "sent": "وين رايح؟"
+ },
+ {
+  "key": "1e1ce36c4a9955f0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين رايحة؟",
+  "sent": "وين رايحة؟"
+ },
+ {
+  "key": "0c6a2cffec700b39",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش رايح. مش رح أروح هلّق.",
+  "sent": "مش رايح. مش رح أروح هلّأ."
+ },
+ {
+  "key": "429a192adf70ed6b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش رايحة. مش رح أروح هلّق.",
+  "sent": "مش رايحة. مش رح أروح هلّأ."
+ },
+ {
+  "key": "6f68c13f0a9b3130",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا؟",
+  "sent": "لسّا؟"
+ },
+ {
+  "key": "fb5a635a6fed518d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما نمت. صرت تعبان. ما زبط ولا إشي. مع السلامة.",
+  "sent": "لسّا ما نمت. صرت تعبان. ما زبط ولا إشي. مع السلامة."
+ },
+ {
+  "key": "2254b8c72f7a451f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما نمت. صرت تعبانة. ما زبط ولا إشي. مع السلامة.",
+  "sent": "لسّا ما نمت. صرت تعبانة. ما زبط ولا إشي. مع السلامة."
+ },
+ {
+  "key": "c747c9910fc7d69e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، بدّي خبز وجبنة.",
+  "sent": "آه، بدّي خبز وجبنة."
+ },
+ {
+  "key": "be4c890565e4b890",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في خبز! ما في جبنة! ما في ولا إشي!",
+  "sent": "ما في خبز! ما في جبنة! ما في ولا إشي!"
+ },
+ {
+  "key": "b44cf3ec8acbb6e2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "في قهوة بس.",
+  "sent": "في أَهْوِه بس."
+ },
+ {
+  "key": "c19cbd8084479b9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في خبز وجبنة.",
+  "sent": "في خبز وجبنة."
+ },
+ {
+  "key": "e585f6e863a4413d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في رز وبطاطا.",
+  "sent": "في رز وبطاطا."
+ },
+ {
+  "key": "ac792a000b993db1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار مع كريم؟",
+  "sent": "شو صار مع كريم؟"
+ },
+ {
+  "key": "87f4861124895ab7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ما راح على الشغل. ما في أكل بالبيت.",
+  "sent": "كريم ما راح على الشغل. ما في أكل بالبيت."
+ },
+ {
+  "key": "2fd16dc4027af31b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم مش رايح على الشغل. أبو سمير ما عنده خبز. في قهوة بس.",
+  "sent": "كريم مش رايح على الشغل. أبو سمير ما عنده خبز. في أهوة بس."
+ },
+ {
+  "key": "5600d36b5fc62576",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كريم مش رايح على الشغل. في قهوة بس.",
+  "sent": "كريم مش رايح عَلا الشغل. في أَهْوِه بس."
+ }
+]

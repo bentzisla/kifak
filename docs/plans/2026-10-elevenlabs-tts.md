@@ -53,3 +53,10 @@ Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8): the key is `fnv1
 - 110 lines, first takes with the 9-word table: 6 marked (5%). Four were ق said as q or g (`السوق`, `قال`, `قلت`, `قلتي`), one `هم` as "humu", one stress on the wrong syllable (`عربيّ`).
 - One spelling per take: five lines fixed (`هُمِّهْ` with a sukun on the final ه, `عَرَبي`, `أُلْتي`, `آل`, `أُلْت`); `شفنا السوق…` kept Azure (`السوء` and `السوأ` both failed). 109 of 110 play ElevenLabs; table now 13 words.
 - New: `pilot.mjs --qaf` writes ق as أ in any word whose `heTranslit` word at the same position has no ק (only when both sides have the same number of words; table rows win). First used on u19.
+
+## 8. Unit 19 (2026-10-14)
+
+- 94 lines with the 13-word table and `--qaf`: 4 marked bad (4%) plus 2 notes. `رحت` read as "rahat"/"rehet" (3 lines), `قهوة` sent as `أهوة` read as "uhwa", `على` swallowed once, `في أكل؟` without a question's rise.
+- Fixed by one spelling each: `رُحْت`, `أَهْوِه` (both now in the table, 14 words), `عَلا` in that one line, `في أكل؟؟` (a doubled question mark gave the rise). All 94 lines play ElevenLabs.
+- Ben: in this unit a line starting with `أنا` or `كريم` has a noticeable pause after that word, as if after a comma. Not critical; not addressed.
+- Units 21-24 were generated ahead with the 13-word table; the 23 lines containing `رحت` or `قهوة` were remade with the new spellings before Ben heard them.
