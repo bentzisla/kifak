@@ -1,0 +1,57 @@
+// The text pilot.mjs and retake.mjs send for a line: its `field`, or (field ar) its Arabic with the respelling table,
+// --qaf and --imala applied. See pilot.mjs for what each rule does.
+import { readFileSync } from 'node:fs';
+
+const hePunct = /[.,!?:·]/g;
+const arPunct = /[.,!?:؟،·]/g;
+// heTranslit word ending in e: segol or tsere (docs/04 §4), then any other marks (a dagesh in NFC order), then ה.
+const endsInE = /[ֵֶ][ְ-ׇ]*ה$/;
+
+// Words line up by position when both sides have the same number of words and every Arabic word ending in ة sits
+// opposite a heTranslit word ending in ה (-a/-e) or ת (construct): an offset pairing breaks that somewhere.
+const alignedPairs = (arBare, heBare) =>
+  arBare.length === heBare.length && arBare.every((w, i) => !w.endsWith('ة') || /[הת]$/.test(heBare[i]));
+
+// Returns { text, unheard }: unheard lists the respell rows marked "heard": false that the text used, so their clips
+// get a listen first.
+export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, respell = [] }) => (line) => {
+  if (field !== 'ar') return { text: line[field], unheard: [] };
+  const heBare = line.heTranslit.split(/\s+/).map((w) => w.replace(hePunct, ''));
+  // A word may carry the conjunction و (Hebrew ו with its vowel), which the table entries leave out.
+  const he = heBare.flatMap((w) => [w, w.replace(/^ו[ְ-ּ]*/, '')]);
+  const arWords = line.ar.split(/(\s+)/).filter((w) => !/^\s+$/.test(w));
+  const arBare = arWords.map((w) => w.replace(arPunct, ''));
+  const aligned = alignedPairs(arBare, heBare);
+  const unheard = [];
+  let index = -1;
+  const text = line.ar
+    .split(/(\s+)/)
+    .map((w) => {
+      if (/^\s+$/.test(w)) return w;
+      index += 1;
+      const bare = arBare[index];
+      for (const word of [bare, bare.replace(/^و/, '')]) {
+        const r = respell.find((e) => e.ar === word && he.includes(e.heTranslit));
+        if (r) {
+          if (r.heard === false) unheard.push(r.ar);
+          return w.replace(word, r.send);
+        }
+      }
+      if (!aligned) return w;
+      const heWord = heBare[index];
+      let out = w;
+      if (qaf && out.includes('ق') && !heWord.includes('ק')) out = out.replaceAll('ق', 'أ');
+      if (imala && bare.endsWith('ة') && endsInE.test(heWord)) out = out.replace(/ة(?=[.,!?:؟،·]*$)/, 'ِه');
+      return out;
+    })
+    .join('');
+  return { text, unheard };
+};
+
+// The options both scripts take: --text, --qaf, --imala, --respell <file>.
+export const textOptions = (args, opt) => ({
+  field: opt('text') ?? 'ar',
+  qaf: args.includes('--qaf'),
+  imala: args.includes('--imala'),
+  respell: opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [],
+});

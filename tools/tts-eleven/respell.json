@@ -82,5 +82,32 @@
   "heTranslit": "רֻחְת",
   "send": "رُحْت",
   "note": "I went; read as rahat or rehet (u19)"
+ },
+ {
+  "ar": "هو",
+  "heTranslit": "הֻוֶּה",
+  "send": "هُوِّهْ",
+  "note": "he; read as huwwa (u21). هُوِّه alone and هُوِّهْ in a sentence both worked."
+ },
+ {
+  "ar": "هي",
+  "heTranslit": "הִיֶּה",
+  "send": "هِيِّهْ",
+  "note": "she; by analogy with هو and هم, not yet heard (u21)",
+  "heard": false
+ },
+ {
+  "ar": "جديدة",
+  "heTranslit": "ג'דִידֶה",
+  "send": "جْدِيدِه",
+  "note": "new (f); read as gadide (u21); not yet heard",
+  "heard": false
+ },
+ {
+  "ar": "شاطرة",
+  "heTranslit": "שַאטְרֶה",
+  "send": "شاطْرِه",
+  "note": "clever (f); شاطرِه, شاطري, شاطرِة all failed (u21); not yet heard",
+  "heard": false
  }
 ]
