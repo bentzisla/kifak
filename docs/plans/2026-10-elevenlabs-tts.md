@@ -38,3 +38,12 @@ About 2,400 clips, roughly 35,000 characters for one take each.
 ## 5. What silently puts a line back on Azure
 
 Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8): the key is `fnv1a64(voice|ttsText)` from `heTranslit`, so editing a line's `heTranslit` or voice makes a new key that `pnpm tts:generate` fills with Azure, and `--prune` deletes the ElevenLabs file; the `--revoice-*` flags overwrite existing keys with Azure. After such an edit, generate the line again and copy it in.
+
+## 6. Unit 17 with Eleven v4 (2026-10-14)
+
+- Blind test on u17.l1-l3 (39 lines): v3 plain 38% bad, v3 with Azure's full vowelling 59%, v4 with full vowelling 33%, **v4 plain 3%** plus four lines where an ambiguous word took the wrong form. Full vowelling makes both models slow and formal. ADR 0015 now proposes v4 with plain spelling.
+- Words whose plain spelling v4 reads as the wrong form go into `tools/tts-eleven/respell.json` (the word, the `heTranslit` form that triggers it, the spelling to send). `pilot.mjs --model eleven_v4 --text ar --respell tools/tts-eleven/respell.json` applies it; a leading و / ו is handled.
+- u17.l4-l6 (57 lines, made with the first two table rows): 8 bad (14%), mostly short past-tense verbs and two lines heard as MSA. With seven new table rows every retake was right except `طبخت غدا. وشربت قهوة.` (still formal).
+- **Retakes of the same text in v4 sound almost identical** (Ben: "נשמעים אותו דבר"), unlike v3. A retake helps only with a different spelling.
+- Unit result: 93 of 96 lines play ElevenLabs; 3 keep Azure (`هم كتبوا`, `سميرة كتبت رسالة`, `طبخت غدا. وشربت قهوة.`). Listed in `tools/tts-eleven/applied/eleven-u17.json`. Lines that `tools/tts-sofelia/lines.mjs` lists but the app never plays (no Azure clip, not in the TTS manifest) are skipped.
+- Cost for the unit, all rounds and variants: about 4,000 characters.

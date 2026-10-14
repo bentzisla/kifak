@@ -19,13 +19,20 @@ const field = opt('text') ?? 'ar';
 const respell = opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [];
 const textOf = (line) => {
   if (field !== 'ar') return line[field];
-  const he = line.heTranslit.split(/\s+/).map((w) => w.replace(/[.,!?·]/g, ''));
+  // A word may carry the conjunction و (Hebrew ו with its vowel), which the table entries leave out.
+  const he = line.heTranslit
+    .split(/\s+/)
+    .map((w) => w.replace(/[.,!?·]/g, ''))
+    .flatMap((w) => [w, w.replace(/^ו[ְ-ּ]*/, '')]);
   return line.ar
     .split(/(\s+)/)
     .map((w) => {
       const bare = w.replace(/[.,!?؟،·]/g, '');
-      const r = respell.find((e) => e.ar === bare && he.includes(e.heTranslit));
-      return r ? w.replace(bare, r.send) : w;
+      for (const word of [bare, bare.replace(/^و/, '')]) {
+        const r = respell.find((e) => e.ar === word && he.includes(e.heTranslit));
+        if (r) return w.replace(word, r.send);
+      }
+      return w;
     })
     .join('');
 };
