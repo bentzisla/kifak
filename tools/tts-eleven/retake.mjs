@@ -1,0 +1,47 @@
+// Generates extra takes of chosen lines, optionally with a different spelling, to <dir>/<key>.t<n>.mp3.
+// Usage: node tools/tts-eleven/retake.mjs <lines.json> <takes.json> <out dir> --m <voice id> --f <voice id>
+// takes.json: [{ "key": "...", "text": "optional spelling to send instead of the line's ar", "takes": 2 }, ...]
+// Several entries may name the same key; take numbers continue after the files already there.
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+const args = process.argv.slice(2);
+const opt = (name) => {
+  const i = args.indexOf(`--${name}`);
+  return i < 0 ? undefined : args[i + 1];
+};
+const [linesPath, takesPath, outDir] = args;
+const voices = { m: opt('m'), f: opt('f') };
+const key = process.env.ELEVENLABS_API_KEY;
+if (!key) throw new Error('ELEVENLABS_API_KEY is not set');
+
+const lines = new Map(JSON.parse(readFileSync(linesPath, 'utf8')).map((l) => [l.key, l]));
+const wanted = JSON.parse(readFileSync(takesPath, 'utf8'));
+mkdirSync(outDir, { recursive: true });
+const log = [];
+
+for (const w of wanted) {
+  const line = lines.get(w.key);
+  if (!line) throw new Error(`no line ${w.key}`);
+  const text = w.text ?? line.ar;
+  for (let i = 0; i < (w.takes ?? 2); i += 1) {
+    const n = readdirSync(outDir).filter((f) => f.startsWith(`${w.key}.t`) && f.endsWith('.mp3')).length + 1;
+    const res = await fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${voices[line.gender]}?output_format=mp3_44100_64`,
+      {
+        method: 'POST',
+        headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
+        body: JSON.stringify({ text, model_id: 'eleven_v3' }),
+      },
+    );
+    if (!res.ok) {
+      console.error(`${w.key} ${text}: ${res.status} ${(await res.text()).slice(0, 300)}`);
+      process.exit(1);
+    }
+    const file = `${w.key}.t${n}.mp3`;
+    writeFileSync(join(outDir, file), Buffer.from(await res.arrayBuffer()));
+    log.push({ key: w.key, take: n, file, text });
+    console.log(`${file}  ${text}`);
+  }
+}
+writeFileSync(join(outDir, `takes-${Date.now()}.json`), JSON.stringify(log, null, 1));
