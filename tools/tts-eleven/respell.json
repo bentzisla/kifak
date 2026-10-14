@@ -1,0 +1,56 @@
+[
+ {
+  "ar": "كتبت",
+  "heTranslit": "כַּתְבַת",
+  "send": "كَتْبَت",
+  "note": "she wrote. Plain spelling is read as katabt or katabat. Worked in 2 of 3 lines (eleven_v4, u17, 2026-10-14); in سميرة كتبت رسالة no spelling worked, so that line kept Azure."
+ },
+ {
+  "ar": "هم",
+  "heTranslit": "הֻמֶּה",
+  "send": "هُمِّه",
+  "note": "they. Plain spelling is read as hum; هُمّه gave hammo, هُمّي humi. هُمِّه worked alone; in هم كتبوا nothing worked, so that line kept Azure."
+ },
+ {
+  "ar": "عمل",
+  "heTranslit": "עִמִל",
+  "send": "عِمِل",
+  "note": "he did; plain spelling read as amel (eleven_v4, u17.l4)"
+ },
+ {
+  "ar": "طبخ",
+  "heTranslit": "טַבַּח'",
+  "send": "طَبَخْ",
+  "note": "he cooked; plain spelling read as tabkh or tabkhu (u17.l4-l6)"
+ },
+ {
+  "ar": "عملت",
+  "heTranslit": "עְמִלְת",
+  "send": "عْمِلْت",
+  "note": "you (m) did, in a female voice; read as imilti (u17.l5)"
+ },
+ {
+  "ar": "غدا",
+  "heTranslit": "ע'ַדַא",
+  "send": "غدى",
+  "note": "lunch; read with MSA tanwin, ghadan (u17.l5)"
+ },
+ {
+  "ar": "شربت",
+  "heTranslit": "שְׁרִבְּת",
+  "send": "شْرِبْت",
+  "note": "I drank; read as MSA sharibtu (u17.l5)"
+ },
+ {
+  "ar": "قهوة",
+  "heTranslit": "אַהְוֶה",
+  "send": "أهوة",
+  "note": "coffee; read with q as in MSA (u17.l5)"
+ },
+ {
+  "ar": "بدّك",
+  "heTranslit": "בִּדַּכּ",
+  "send": "بِدَّك",
+  "note": "you want; read as baddek (u17.l6)"
+ }
+]
