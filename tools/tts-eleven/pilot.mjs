@@ -3,6 +3,8 @@
 // --text ttsText sends the vowelled respelling Azure gets (a lines.json entry needs a ttsText field).
 // --respell <file> (with --text ar) replaces a word by its entry's `send` spelling when the line's heTranslit has the
 // entry's heTranslit word; tools/tts-eleven/respell.json holds the words whose plain spelling is read wrongly.
+// --qaf (with --text ar) also writes ق as أ in a word whose heTranslit word (same position) has no ק: the course
+// reads ق as a glottal stop, and v4 often says q or g.
 // Needs ELEVENLABS_API_KEY with text-to-speech permission. Existing clips are skipped, so a rerun resumes.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,21 +18,31 @@ const [linesPath, outDir] = args;
 const voices = { m: opt('m'), f: opt('f') };
 const model = opt('model') ?? 'eleven_v4';
 const field = opt('text') ?? 'ar';
+const qaf = args.includes('--qaf');
 const respell = opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [];
 const textOf = (line) => {
   if (field !== 'ar') return line[field];
   // A word may carry the conjunction و (Hebrew ו with its vowel), which the table entries leave out.
   const he = line.heTranslit
     .split(/\s+/)
-    .map((w) => w.replace(/[.,!?·]/g, ''))
+    .map((w) => w.replace(/[.,!?:·]/g, ''))
     .flatMap((w) => [w, w.replace(/^ו[ְ-ּ]*/, '')]);
+  // Words line up by position when both sides have the same number of words.
+  const heWords = line.heTranslit.split(/\s+/);
+  const arCount = line.ar.split(/\s+/).length;
+  let index = -1;
   return line.ar
     .split(/(\s+)/)
     .map((w) => {
-      const bare = w.replace(/[.,!?؟،·]/g, '');
+      if (/^\s+$/.test(w)) return w;
+      index += 1;
+      const bare = w.replace(/[.,!?:؟،·]/g, '');
       for (const word of [bare, bare.replace(/^و/, '')]) {
         const r = respell.find((e) => e.ar === word && he.includes(e.heTranslit));
         if (r) return w.replace(word, r.send);
+      }
+      if (qaf && w.includes('ق') && arCount === heWords.length && !heWords[index].includes('ק')) {
+        return w.replaceAll('ق', 'أ');
       }
       return w;
     })

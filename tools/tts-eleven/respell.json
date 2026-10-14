@@ -8,8 +8,8 @@
  {
   "ar": "هم",
   "heTranslit": "הֻמֶּה",
-  "send": "هُمِّه",
-  "note": "they. Plain spelling is read as hum; هُمّه gave hammo, هُمّي humi. هُمِّه worked alone; in هم كتبوا nothing worked, so that line kept Azure."
+  "send": "هُمِّهْ",
+  "note": "they. Plain spelling is read as hum; هُمّه gave hammo, هُمّي humi. هُمِّه worked alone; in هم كتبوا nothing worked, so that line kept Azure. In u18 هُمِّه gave humu; هُمِّهْ (sukun on the final ه) worked."
  },
  {
   "ar": "عمل",
@@ -52,5 +52,29 @@
   "heTranslit": "בִּדַּכּ",
   "send": "بِدَّك",
   "note": "you want; read as baddek (u17.l6)"
+ },
+ {
+  "ar": "عربيّ",
+  "heTranslit": "עַרַבִּי",
+  "send": "عَرَبي",
+  "note": "Arabic (language); stress fell on the ع (u18)"
+ },
+ {
+  "ar": "قلتي",
+  "heTranslit": "אֻלְתִי",
+  "send": "أُلْتي",
+  "note": "you (f) said; read as ilti (u18)"
+ },
+ {
+  "ar": "قلت",
+  "heTranslit": "אֻלְת",
+  "send": "أُلْت",
+  "note": "I said; read with a g, gult (u18)"
+ },
+ {
+  "ar": "قال",
+  "heTranslit": "אָאל",
+  "send": "آل",
+  "note": "he said; read with q (u18). أال was not chosen."
  }
 ]
