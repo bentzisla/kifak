@@ -1,5 +1,5 @@
 // Generates one ElevenLabs (Eleven v3) clip per line of a lines.json made by tools/tts-sofelia/lines.mjs.
-// Usage: node tools/tts-eleven/pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id> [--model eleven_v3] [--text ar|ttsText]
+// Usage: node tools/tts-eleven/pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id> [--model eleven_v4] [--text ar|ttsText]
 // --text ttsText sends the vowelled respelling Azure gets (a lines.json entry needs a ttsText field).
 // --respell <file> (with --text ar) replaces a word by its entry's `send` spelling when the line's heTranslit has the
 // entry's heTranslit word; tools/tts-eleven/respell.json holds the words whose plain spelling is read wrongly.
@@ -14,7 +14,7 @@ const opt = (name) => {
 };
 const [linesPath, outDir] = args;
 const voices = { m: opt('m'), f: opt('f') };
-const model = opt('model') ?? 'eleven_v3';
+const model = opt('model') ?? 'eleven_v4';
 const field = opt('text') ?? 'ar';
 const respell = opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [];
 const textOf = (line) => {
