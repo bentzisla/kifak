@@ -1,10 +1,10 @@
-# ElevenLabs (Eleven v3) audio: pilot on u15.l5
+# ElevenLabs audio (Eleven v4): pilot and Section 3
 
-Status on 2026-10-14: **pilot shipped for one lesson.** The 30 lines of u15.l5 that still exist on `main` play ElevenLabs clips; the rest of the course is Azure. Switching the course needs an ADR (the audio pipeline is a documented decision in `tools/tts-azure/README.md` and `docs/02-architecture.md`). This follows the Sofelia trial (`2026-10-sofelia-tts.md`), which Ben rejected.
+Status on 2026-10-14: **the model is Eleven v4 with plain spelling** (blind test, §6; ADR 0015, proposed). Unit 17 plays v4 clips; unit 18 is generated and being heard. The 30 lines of u15.l5 still play the first pilot's **v3** clips, until Section 2 is moved. The rest of the course is Azure. This follows the Sofelia trial (`2026-10-sofelia-tts.md`), which Ben rejected. §3 describes the first pilot, which used v3.
 
 ## 1. Setup
 
-- Model `eleven_v3`, plain Arabic spelling (the authored `ar`, not the vowelled respelling Azure gets). Output `mp3_44100_64`: 12-20 KB per line, like the Azure clips.
+- Model `eleven_v4` (the scripts' default), plain Arabic spelling (the authored `ar`, not the vowelled respelling Azure gets), with the respelling table `tools/tts-eleven/respell.json` (§6). Output `mp3_44100_64`: 12-20 KB per line, like the Azure clips. The u15.l5 pilot used `eleven_v3`.
 - Voices from the shared Voice Library, both Levantine (`ar-LB`), same creator, notice period 730 days:
   - male: Hadi N - Calm Customer Care Agent, `IYnFszSKzmym2OstwHS0`
   - female: Salma - Positive, Professional and Warm, `a1KZUXKFVFDOb33I1uqr`
@@ -15,10 +15,10 @@ Status on 2026-10-14: **pilot shipped for one lesson.** The 30 lines of u15.l5 t
 ## 2. Licence (checked 2026-10-13, not legal advice)
 
 - Paid plans include a commercial licence for audio generated during the subscription; apps are named as an allowed use. The licence stays after the subscription ends. Library voices come with a commercial licence for the user.
-- Open: ElevenLabs excludes "Beta Services" from the commercial licence, and v3 launched as alpha. Ask their support whether v3 output on a paid plan may be used commercially in an app before shipping it widely.
+- ElevenLabs excludes Beta Services from the commercial licence. Settled 2026-10-14: v3 left alpha in February 2026 and v4 was released as a general model on 2026-09-28, so neither is a Beta Service.
 - A library voice can be withdrawn by its creator; with a notice period, already-saved users can keep generating until it ends, and generated clips stay usable.
 
-## 3. Result (49 lines, Ben by ear)
+## 3. First pilot: u15.l5 with Eleven v3 (49 lines, Ben by ear)
 
 - Round 1, one take per line: 37 of 49 correct.
 - Problems: ة read as -a (`شبكة` as "shabaka", the course wants -e), `بدّي` as "baddi", `بحكيكِ` with the wrong first vowel, `هلّق` with a q once, an end clipped slightly, a full stop read without a pause.
@@ -26,12 +26,12 @@ Status on 2026-10-14: **pilot shipped for one lesson.** The 30 lines of u15.l5 t
 - Cost: about 1,700 characters for all rounds. Credits charged were below one per character (about 450 for round 1's 1,085 characters).
 - The 19 lines of the old u15 story no longer exist on `main` (stories rewrite), so 30 clips went in. They are listed in `tools/tts-eleven/applied/eleven-u15l5.json` (key, voice, take, authored `ar`, the text actually sent).
 
-## 4. Proposed method for the course (for the ADR)
+## 4. Method per unit (ADR 0015)
 
-1. One take per line in plain spelling, Hadi N / Salma by voice gender.
-2. Ben listens on a page with the Azure clip next to it and marks problems.
-3. 2-4 retakes of marked lines, with respelling where the problem is a vowel or ة (`ه` with kasra on the consonant before it for -e, a vowel mark on a misread first syllable, `أ` for a glottal-stop ق).
-4. Copy the chosen take over the Azure mp3 of the same key and record it in an applied list.
+1. One take per line with `eleven_v4`, plain spelling plus the respelling table, Hadi N / Salma by voice gender.
+2. Ben listens on a page with the Azure clip next to it and marks only the bad lines, naming the wrong word when he can.
+3. Each wrong word becomes a row of the respelling table; the marked lines get 2-3 takes with the new spelling. A retake of the same text is pointless in v4 (it sounds almost the same).
+4. Copy the chosen take over the Azure mp3 of the same key and record it in the unit's applied list. A line no spelling fixes keeps Azure.
 
 About 2,400 clips, roughly 35,000 characters for one take each.
 
