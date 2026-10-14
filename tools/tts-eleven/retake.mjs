@@ -1,9 +1,12 @@
 // Generates extra takes of chosen lines, optionally with a different spelling, to <dir>/<key>.t<n>.mp3.
 // Usage: node tools/tts-eleven/retake.mjs <lines.json> <takes.json> <out dir> --m <voice id> --f <voice id> [--model eleven_v4]
+//   [--respell <file>] [--qaf] [--imala] [--text ar|ttsText]
 // takes.json: [{ "key": "...", "text": "optional spelling to send instead of the line's ar", "takes": 2 }, ...]
+// Without a take's `text`, the line's text is made as pilot.mjs makes it, with the same options.
 // Several entries may name the same key; take numbers continue after the files already there.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { makeTextOf, textOptions } from './text.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -12,6 +15,7 @@ const opt = (name) => {
 };
 const [linesPath, takesPath, outDir] = args;
 const voices = { m: opt('m'), f: opt('f') };
+const textOf = makeTextOf(textOptions(args, opt));
 const key = process.env.ELEVENLABS_API_KEY;
 if (!key) throw new Error('ELEVENLABS_API_KEY is not set');
 
@@ -23,7 +27,7 @@ const log = [];
 for (const w of wanted) {
   const line = lines.get(w.key);
   if (!line) throw new Error(`no line ${w.key}`);
-  const text = w.text ?? line.ar;
+  const text = w.text ?? textOf(line).text;
   for (let i = 0; i < (w.takes ?? 2); i += 1) {
     const n = readdirSync(outDir).filter((f) => f.startsWith(`${w.key}.t`) && f.endsWith('.mp3')).length + 1;
     const res = await fetch(
