@@ -3,6 +3,7 @@ import { env } from "cloudflare:workers";
 import { decodeJwt, jwtVerify, SignJWT } from "jose";
 import { beforeEach, describe, expect, it } from "vitest";
 import { sha256Hex } from "../src/lib/crypto";
+import { REFRESH_GRACE_MS } from "../src/routes/auth";
 import { CLIENT_ID, clock, client, countRows, DAY_MS, googleToken, makeApp, OTHER_CLIENT_ID, sessionEvent, T0, testEnv, unique } from "./helpers";
 
 beforeEach(() => {
@@ -276,17 +277,18 @@ describe("POST /v1/auth/refresh", () => {
     expect((await c.send("GET", "/v1/me", undefined, b.accessToken)).status).toBe(200);
   });
 
-  it("treats a replay of the previous token as theft: the session is revoked, new tokens included", async () => {
+  it("treats a replay of the previous token after the grace window as theft: the session is revoked, new tokens included", async () => {
     const c = client();
     const a = await c.signIn();
     const b = AuthResponse.parse((await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken })).json());
 
+    clock.ms += REFRESH_GRACE_MS + 1;
     const replay = await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken });
     expect(replay.status).toBe(401);
     expect(apiError(replay).error.code).toBe("refresh_reused");
 
     const sid = decodeJwt(a.accessToken)["sid"] as string;
-    expect((await sessionRow(sid))?.["revoked_at"]).toBe(new Date(T0).toISOString());
+    expect((await sessionRow(sid))?.["revoked_at"]).toBe(new Date(T0 + REFRESH_GRACE_MS + 1).toISOString());
     const legit = await c.send("POST", "/v1/auth/refresh", { refreshToken: b.refreshToken });
     expect(legit.status).toBe(401);
     expect(apiError(legit).error.code).toBe("invalid_refresh");
@@ -299,8 +301,59 @@ describe("POST /v1/auth/refresh", () => {
     const phone = await c.signIn();
     const web = await c.signInAgain(phone);
     await c.send("POST", "/v1/auth/refresh", { refreshToken: phone.refreshToken });
+    clock.ms += REFRESH_GRACE_MS + 1;
     await c.send("POST", "/v1/auth/refresh", { refreshToken: phone.refreshToken }); // replay
     expect((await c.send("GET", "/v1/me", undefined, web.bearer)).status).toBe(200);
+  });
+
+  it("answers a retry of the previous token within the grace window with a fresh token (a lost response must not sign the learner out)", async () => {
+    const c = client();
+    const a = await c.signIn();
+    // The refresh succeeded on the server, but the response never reached the device, which still holds `a`.
+    const lost = await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken });
+    expect(lost.status).toBe(200);
+
+    clock.ms += 5_000;
+    const retry = await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken });
+    expect(retry.status).toBe(200);
+    const b = AuthResponse.parse(retry.json());
+    expect(b.refreshToken).not.toBe(a.refreshToken);
+    expect((await c.send("GET", "/v1/me", undefined, b.accessToken)).status).toBe(200);
+    const sid = decodeJwt(a.accessToken)["sid"] as string;
+    expect((await sessionRow(sid))?.["revoked_at"]).toBeNull();
+
+    // A second lost response inside the same window is answered too (the window ends 30 s after the real rotation, not after the retry).
+    clock.ms += 20_000;
+    const again = AuthResponse.parse((await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken })).json());
+    expect(again.refreshToken).not.toBe(b.refreshToken);
+
+    // The newest token is the live one and keeps rotating normally.
+    const next = await c.send("POST", "/v1/auth/refresh", { refreshToken: again.refreshToken });
+    expect(next.status).toBe(200);
+    expect((await sessionRow(sid))?.["revoked_at"]).toBeNull();
+  });
+
+  it("ends the grace window 30 seconds after the rotation, even if a retry came in between", async () => {
+    const c = client();
+    const a = await c.signIn();
+    await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken });
+    clock.ms += REFRESH_GRACE_MS - 1_000;
+    expect((await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken })).status).toBe(200);
+    clock.ms += 2_000;
+    const late = await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken });
+    expect(late.status).toBe(401);
+    expect(apiError(late).error.code).toBe("refresh_reused");
+    const sid = decodeJwt(a.accessToken)["sid"] as string;
+    expect((await sessionRow(sid))?.["revoked_at"]).not.toBeNull();
+  });
+
+  it("does not give a revoked session a grace token", async () => {
+    const c = client();
+    const a = await c.signIn();
+    await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken });
+    const sid = decodeJwt(a.accessToken)["sid"] as string;
+    await env.DB.prepare("UPDATE auth_sessions SET revoked_at = ? WHERE id = ?").bind(new Date(clock.ms).toISOString(), sid).run();
+    expect((await c.send("POST", "/v1/auth/refresh", { refreshToken: a.refreshToken })).status).toBe(401);
   });
 
   it("lets exactly one of two simultaneous refreshes with the same token succeed", async () => {

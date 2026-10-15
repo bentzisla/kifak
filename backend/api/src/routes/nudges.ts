@@ -6,7 +6,7 @@ import {
   type NudgesResponse,
 } from "@app/sync-protocol";
 import { dayDiff } from "@app/core";
-import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNull, or, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { db } from "../db/client";
 import { nudges, userStats, users } from "../db/schema";
@@ -71,14 +71,19 @@ export function nudgeRoutes(deps: AppDeps) {
       .limit(1);
     if (!target || target.mine !== "active" || target.theirs !== "active") return notFound(c);
 
-    if (target.lastActiveDay !== null && target.lastActiveDay >= body.today) {
+    // "Today" is the sender's claim, so it only ever makes the checks STRICTER than the server's own clock: a sender who claims
+    // a later day than the server's UTC date (to nudge a friend who already studied) is held to the server's date, and the
+    // limits below count the sender's nudges by the server's UTC day as well as by the claimed one (B4).
+    const serverDay = deps.now().toISOString().slice(0, 10);
+    const activeSince = body.today < serverDay ? body.today : serverDay;
+    if (target.lastActiveDay !== null && target.lastActiveDay >= activeSince) {
       return apiError(c, 409, "already_active", "They already studied today.");
     }
 
     const [sent] = await d
       .select({ total: sql<number>`count(*)`, toThem: sql<number>`coalesce(sum(${nudges.toId} = ${body.userId}), 0)` })
       .from(nudges)
-      .where(and(eq(nudges.fromId, me), eq(nudges.senderDay, body.today)));
+      .where(and(eq(nudges.fromId, me), or(eq(nudges.senderDay, body.today), gte(nudges.createdAt, `${serverDay}T00:00:00.000Z`))));
     if (Number(sent?.toThem ?? 0) > 0) return apiError(c, 409, "already_nudged", "You already nudged them today.");
     if (Number(sent?.total ?? 0) >= MAX_NUDGES_PER_SENDER_PER_DAY) return apiError(c, 429, "nudge_limit", "You sent as many nudges today as the app allows.");
 

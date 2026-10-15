@@ -1,7 +1,15 @@
 import { sql } from "drizzle-orm";
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
-/** Mirrors migrations/0001_init.sql to 0008_problem_reports.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1. */
+/**
+ * Mirrors migrations/0001_init.sql to 0008_problem_reports.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1.
+ *
+ * Columns, keys and indexes are mirrored; the SQL's CHECK constraints (enum-like `status`, `reason` and `source` columns,
+ * `follower_id <> followee_id`, the size limits of problem reports and so on) are NOT: they live only in the migrations, and
+ * drizzle's `enum` option below is a TypeScript type only. The migrations are what the database enforces.
+ * `users.apple_sub` and the `account_prefs` table are not used by any route yet (kept for a later sign-in method and for
+ * account-wide settings); do not drop them without a migration.
+ */
 
 export const users = sqliteTable(
   "users",

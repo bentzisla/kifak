@@ -7,13 +7,13 @@ import type { AppDeps } from "../deps";
 import type { AppEnv } from "../env";
 import { apiError } from "../http";
 import { blockUser } from "../friends/block";
-import { followUser, MAX_FOLLOWING } from "../friends/follow";
+import { followUser, MAX_FOLLOWING, MAX_PENDING_REQUESTS } from "../friends/follow";
 import { followRefused, notFound } from "../friends/http";
 import { isUserId, notBlockedWith } from "../friends/relations";
 import { byRecentActivity, friendColumns, toFriendRow } from "../friends/views";
 
-/** Incoming follow requests shown on the Friends tab (the newest ones). */
-const MAX_REQUESTS_SHOWN = 50;
+/** Incoming follow requests shown on the Friends tab: all of them, since a target holds at most MAX_PENDING_REQUESTS. */
+const MAX_REQUESTS_SHOWN = MAX_PENDING_REQUESTS;
 /** Rows of the followers and blocked lists. */
 const MAX_LIST_ROWS = 200;
 /** `followersCount` stops counting here, so a very popular account does not make every refresh read thousands of index entries. */
@@ -89,16 +89,33 @@ export function friendsRoutes(deps: AppDeps) {
 
   // ---- Followers ------------------------------------------------------------------------------------------------
 
+  // Active followers, newest first, a page of MAX_LIST_ROWS. `?cursor=` is the `nextCursor` of the previous page
+  // ("<created_at>|<follower id>"); the response has a `nextCursor` only when more follow (an app that never sends one gets page 1).
   r.get("/followers", async (c) => {
     const me = c.get("userId");
+    const raw = c.req.query("cursor");
+    const at = raw === undefined ? null : /^(\d{4}-\d\d-\d\dT[\d:.]+Z)\|([0-9a-f-]{36})$/.exec(raw);
+    if (raw !== undefined && !at) return apiError(c, 400, "bad_request", "Malformed request.");
     const rows = await db(c.env)
-      .select({ id: users.id, displayName: users.displayName, handle: users.handle, avatarUrl: users.avatarUrl })
+      .select({ id: users.id, displayName: users.displayName, handle: users.handle, avatarUrl: users.avatarUrl, createdAt: follows.createdAt })
       .from(follows)
       .innerJoin(users, eq(users.id, follows.followerId))
-      .where(and(eq(follows.followeeId, me), eq(follows.status, "active"), notBlockedWith(me, users.id)))
+      .where(
+        and(
+          eq(follows.followeeId, me),
+          eq(follows.status, "active"),
+          notBlockedWith(me, users.id),
+          at ? sql`(${follows.createdAt}, ${follows.followerId}) < (${at[1]}, ${at[2]})` : undefined,
+        ),
+      )
       .orderBy(desc(follows.createdAt), desc(follows.followerId)) // the order of idx_follows_followee, so no sort step
-      .limit(MAX_LIST_ROWS);
-    return c.json<FollowersResponse>({ followers: rows });
+      .limit(MAX_LIST_ROWS + 1);
+    const page = rows.slice(0, MAX_LIST_ROWS);
+    const last = page[page.length - 1];
+    return c.json<FollowersResponse>({
+      followers: page.map(({ createdAt: _createdAt, ...person }) => person),
+      ...(rows.length > MAX_LIST_ROWS && last ? { nextCursor: `${last.createdAt}|${last.id}` } : {}),
+    });
   });
 
   // Approve a pending request to the caller. Approving an active follower again is fine; there is no request otherwise (404).

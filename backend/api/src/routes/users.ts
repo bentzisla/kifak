@@ -105,6 +105,7 @@ export function userRoutes(deps: AppDeps, limiter: RateLimiter) {
       .select({
         ...friendColumns(me),
         visibility: users.visibility,
+        searchable: users.searchable,
         streakLongest: userStats.streakLongest,
         totalXp: userStats.totalXp,
         activityMask: userStats.activityMask,
@@ -118,6 +119,9 @@ export function userRoutes(deps: AppDeps, limiter: RateLimiter) {
       .where(and(eq(users.id, target), notBlockedWith(me, users.id)))
       .limit(1);
     if (!row) return notFound(c);
+    // A person who is not searchable is not discoverable by id either: the summary is the same 404 as for an unknown id unless the
+    // two are already related (the caller follows them or asked to, or they follow the caller or asked to).
+    if (!row.searchable && target !== me && row.mine === null && row.theirs === null) return notFound(c);
 
     const isPrivate = row.visibility === "private";
     if (target === me || row.mine === "active") {

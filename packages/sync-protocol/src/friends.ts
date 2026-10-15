@@ -122,7 +122,7 @@ export type SearchResponse = z.infer<typeof SearchResponse>;
 export const FollowResponse = z.object({ relation: z.enum(["following", "requested"]) });
 export type FollowResponse = z.infer<typeof FollowResponse>;
 
-/** GET /v1/following. `requests` are the incoming pending follows (the newest 50). `followersCount` counts active followers (capped at 1000). */
+/** GET /v1/following. `requests` are the incoming pending follows (at most 200, the per-account cap). `followersCount` counts active followers (capped at 1000). */
 export const FollowingResponse = z.object({
   following: z.array(FriendRow),
   requests: z.array(RequestRow),
@@ -130,8 +130,11 @@ export const FollowingResponse = z.object({
 });
 export type FollowingResponse = z.infer<typeof FollowingResponse>;
 
-/** GET /v1/followers: active followers, newest first (at most 200). */
-export const FollowersResponse = z.object({ followers: z.array(PersonRow) });
+/**
+ * GET /v1/followers: active followers, newest first, at most 200 a page. `nextCursor` is present only when more follow: pass
+ * it back as `?cursor=` for the next page (an older app ignores it and keeps showing the first 200).
+ */
+export const FollowersResponse = z.object({ followers: z.array(PersonRow), nextCursor: z.string().max(100).optional() });
 export type FollowersResponse = z.infer<typeof FollowersResponse>;
 
 /** GET /v1/blocks: the people the caller blocked (no avatars), newest first (at most 200). */

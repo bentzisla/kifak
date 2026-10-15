@@ -10,6 +10,7 @@ beforeEach(() => {
 });
 
 const TODAY = "2026-10-14";
+const NEAR_MIDNIGHT = Date.parse("2026-10-14T23:30:00.000Z");
 const UNKNOWN = "0199a1b2-c3d4-7e5f-8a6b-1c2d3e4f5a6b";
 type C = ReturnType<typeof client>;
 
@@ -128,7 +129,8 @@ describe("POST /v1/nudges and GET /v1/nudges", () => {
     expect(errorOf(await nudge(c, a, { userId: b.id })).code).toBe("already_active");
   });
 
-  it("allows one nudge per pair per sender day: 409 already_nudged, but another day, another sender and another recipient are fine", async () => {
+  it("allows one nudge per pair per day: 409 already_nudged, but the next (server) day, another sender and another recipient are fine", async () => {
+    clock.ms = NEAR_MIDNIGHT; // 23:30 UTC: 45 minutes later it is the next UTC day, and the 1-hour access tokens still work
     const c = client();
     const { a, b } = await pair(c);
     const other = await person(c, { name: "Other" });
@@ -140,11 +142,15 @@ describe("POST /v1/nudges and GET /v1/nudges", () => {
     expect(errorOf(again)).toMatchObject({ code: "already_nudged" });
     expect((await nudge(c, a, { userId: other.id })).status).toBe(201); // another recipient
     expect((await nudge(c, b, { userId: a.id })).status).toBe(201); // the other direction is its own pair
-    expect((await nudge(c, a, { userId: b.id, today: "2026-10-15" })).status).toBe(201); // the sender's next day
+    // The sender's own claim of a new day does not start over (B4); the server's day changing does.
+    expect((await nudge(c, a, { userId: b.id, today: "2026-10-15" })).status).toBe(409);
+    clock.ms += 45 * 60_000;
+    expect((await nudge(c, a, { userId: b.id, today: "2026-10-15" })).status).toBe(201);
     expect(await countWhere("nudges", "from_id = ? AND to_id = ?", a.id, b.id)).toBe(2);
   });
 
-  it(`allows ${MAX_NUDGES_PER_SENDER_PER_DAY} nudges a sender a day, then 429 nudge_limit; the next day starts over`, async () => {
+  it(`allows ${MAX_NUDGES_PER_SENDER_PER_DAY} nudges a sender a day, then 429 nudge_limit; the next (server) day starts over`, async () => {
+    clock.ms = NEAR_MIDNIGHT;
     const c = client();
     const sender = await person(c, { name: "Busy" });
     const friends = await seedUsers(MAX_NUDGES_PER_SENDER_PER_DAY + 1, { handlePrefix: "nf" });
@@ -154,6 +160,8 @@ describe("POST /v1/nudges and GET /v1/nudges", () => {
     const res = await nudge(c, sender, { userId: last.id });
     expect(res.status).toBe(429);
     expect(errorOf(res)).toMatchObject({ code: "nudge_limit" });
+    expect((await nudge(c, sender, { userId: last.id, today: "2026-10-15" })).status).toBe(429); // claiming a new day gains nothing
+    clock.ms += 45 * 60_000;
     expect((await nudge(c, sender, { userId: last.id, today: "2026-10-15" })).status).toBe(201);
   });
 

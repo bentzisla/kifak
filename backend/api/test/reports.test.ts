@@ -10,6 +10,7 @@ import {
   handleSql,
   isReportId,
   listSql,
+  parseReportRef,
   parseWranglerResult,
   type ReportRow,
 } from "../scripts/reportsLib.mjs";
@@ -90,25 +91,32 @@ describe("listSql", () => {
     expect(Object.keys(unhandled[0]!)).toEqual([...COLUMNS]);
     const everything = (await env.DB.prepare(listSql({ all: true })).all<ReportRow>()).results.filter((r) => r.user_id === user);
     expect(everything.map((r) => r.id)).toEqual([done, open[1], open[0]]);
-    expect(formatMarkdown(unhandled)).toContain(`id \`${open[1]}\``);
+    expect(formatMarkdown(unhandled)).toContain(`id \`${user}:${open[1]}\``);
   });
 });
 
 describe("handleSql", () => {
   const NOW = new Date("2026-10-20T07:00:00.000Z");
 
-  it("updates the unhandled reports with these ids, once each", () => {
-    expect(handleSql([ID_1, ID_2, ID_1], NOW)).toBe(
-      `UPDATE problem_reports SET handled_at = '2026-10-20T07:00:00.000Z' WHERE handled_at IS NULL AND id IN ('${ID_1}', '${ID_2}')`,
+  it("updates the unhandled reports named user_id:id, once each", () => {
+    expect(handleSql([`u1:${ID_1}`, `u2:${ID_2}`, `u1:${ID_1}`], NOW)).toBe(
+      `UPDATE problem_reports SET handled_at = '2026-10-20T07:00:00.000Z' WHERE handled_at IS NULL AND (user_id, id) IN (VALUES ('u1', '${ID_1}'), ('u2', '${ID_2}'))`,
     );
   });
 
-  it("checks every id before building anything, and refuses none, too many or a bad time", () => {
-    expect(() => handleSql([ID_1, `${ID_1}' OR '1'='1`], NOW)).toThrow(/not a report id/);
+  it("checks every reference before building anything, and refuses none, too many, a bare id or a bad time", () => {
+    expect(() => handleSql([`u1:${ID_1}`, `u1:${ID_1}' OR '1'='1`], NOW)).toThrow(/not a report/);
+    expect(() => handleSql([`u1' OR '1'='1:${ID_1}`], NOW)).toThrow(/not a report/);
+    expect(() => handleSql([ID_1], NOW)).toThrow(/user_id:id/); // a bare id could name somebody else's report
     expect(() => handleSql([], NOW)).toThrow();
-    expect(() => handleSql(Array.from({ length: 101 }, () => ID_1), NOW)).toThrow();
-    expect(() => handleSql([ID_1], new Date("nope"))).toThrow();
-    expect(() => handleSql([ID_1], "2026-10-20" as unknown as Date)).toThrow();
+    expect(() => handleSql(Array.from({ length: 101 }, () => `u1:${ID_1}`), NOW)).toThrow();
+    expect(() => handleSql([`u1:${ID_1}`], new Date("nope"))).toThrow();
+    expect(() => handleSql([`u1:${ID_1}`], "2026-10-20" as unknown as Date)).toThrow();
+  });
+
+  it("parses user_id:id", () => {
+    expect(parseReportRef(`u1:${ID_1}`)).toEqual({ userId: "u1", id: ID_1 });
+    for (const bad of [ID_1, `:${ID_1}`, "u1:", `u1:abc`, `a:b:${ID_1}`, 5, null]) expect(parseReportRef(bad), String(bad)).toBeNull();
   });
 
   it("runs on D1 and sets handled_at only on the named, unhandled rows", async () => {
@@ -120,9 +128,16 @@ describe("handleSql", () => {
         "INSERT INTO problem_reports (user_id, id, source, reason, reported_at, app_version, platform, created_at, handled_at) VALUES (?, ?, 'screen', 'display', 'x', '1', 'web', 'x', ?)",
       ).bind(user, id, handled).run();
     }
-    const res = await env.DB.prepare(handleSql([a, already], NOW)).run();
+    // Somebody else's report that carries the same id as `b` (the id is chosen by the sender): `handle user:b` must not touch it.
+    const other = unique("handle-other");
+    await env.DB.prepare("INSERT INTO users (id, email, display_name, created_at) VALUES (?, 'y@example.com', 'Y', 'x')").bind(other).run();
+    await env.DB.prepare(
+      "INSERT INTO problem_reports (user_id, id, source, reason, reported_at, app_version, platform, created_at) VALUES (?, ?, 'screen', 'display', 'x', '1', 'web', 'x')",
+    ).bind(other, a).run();
+    const res = await env.DB.prepare(handleSql([`${user}:${a}`, `${user}:${already}`], NOW)).run();
     expect(res.meta.changes).toBe(1);
-    const handled = async (id: string) => (await env.DB.prepare("SELECT handled_at FROM problem_reports WHERE id = ?").bind(id).first<{ handled_at: string | null }>())?.handled_at;
+    expect((await env.DB.prepare("SELECT handled_at FROM problem_reports WHERE user_id = ? AND id = ?").bind(other, a).first<{ handled_at: string | null }>())?.handled_at).toBeNull();
+    const handled = async (id: string) => (await env.DB.prepare("SELECT handled_at FROM problem_reports WHERE user_id = ? AND id = ?").bind(user, id).first<{ handled_at: string | null }>())?.handled_at;
     expect(await handled(a)).toBe(NOW.toISOString());
     expect(await handled(b)).toBeNull();
     expect(await handled(already)).toBe("2026-10-01T00:00:00.000Z"); // not overwritten
@@ -131,10 +146,12 @@ describe("handleSql", () => {
 
 describe("handledAmongSql", () => {
   it("lists which of the ids are handled, with the same id check", async () => {
-    expect(handledAmongSql([ID_1, ID_2, ID_1])).toBe(`SELECT id FROM problem_reports WHERE handled_at IS NOT NULL AND id IN ('${ID_1}', '${ID_2}')`);
-    expect(() => handledAmongSql([`${ID_1}' OR '1'='1`])).toThrow(/not a report id/);
+    expect(handledAmongSql([`u1:${ID_1}`, `u1:${ID_2}`, `u1:${ID_1}`])).toBe(
+      `SELECT user_id, id FROM problem_reports WHERE handled_at IS NOT NULL AND (user_id, id) IN (VALUES ('u1', '${ID_1}'), ('u1', '${ID_2}'))`,
+    );
+    expect(() => handledAmongSql([`u1:${ID_1}' OR '1'='1`])).toThrow(/not a report/);
     expect(() => handledAmongSql([])).toThrow();
-    const rows = (await env.DB.prepare(handledAmongSql([ID_1])).all()).results;
+    const rows = (await env.DB.prepare(handledAmongSql([`u1:${ID_1}`])).all()).results;
     expect(Array.isArray(rows)).toBe(true);
   });
 });
@@ -189,7 +206,7 @@ describe("groupReports and formatMarkdown", () => {
         "",
         "### Exercise u01.l1.e03 (typeAnswer)",
         "",
-        `- **marked_wrong** · verdict: almost · 2026-10-14T08:59:00.000Z · android 1.6.0 · content 2026-10-10.1 · id \`${ID_1}\``,
+        `- **marked_wrong** · verdict: almost · 2026-10-14T08:59:00.000Z · android 1.6.0 · content 2026-10-10.1 · id \`u1:${ID_1}\``,
         "  - prompt: איך אומרים שלום?",
         "  - answer: مرحبا",
         "  - note: התשובה שלי נכונה 'ממש'",
@@ -198,7 +215,7 @@ describe("groupReports and formatMarkdown", () => {
         "",
         "### Screen /profile",
         "",
-        `- **display** · 2026-10-14T08:59:00.000Z · android 1.6.0 · id \`${ID_2}\``,
+        `- **display** · 2026-10-14T08:59:00.000Z · android 1.6.0 · id \`u1:${ID_2}\``,
         "",
       ].join("\n"),
     );

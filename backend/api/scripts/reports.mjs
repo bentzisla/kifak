@@ -3,10 +3,10 @@
 // with the owner's own Cloudflare login (`wrangler login`), so only the owner can read them.
 //
 //   pnpm --filter @app/api reports list [--json] [--all] [--local] [--limit N]
-//   pnpm --filter @app/api reports handle <id> [<id>...] [--local]
+//   pnpm --filter @app/api reports handle <user_id:id> [<user_id:id>...] [--local]
 //
 // `list` prints the unhandled reports (`--all`: handled ones too), newest first, grouped by lesson then exercise, as Markdown
-// (`--json`: the rows as JSON). `handle` sets `handled_at` on the reports with those ids. `--local` uses the local D1 of
+// (`--json`: the rows as JSON). `handle` sets `handled_at` on the reports named `user_id:id` (as `list` prints them). `--local` uses the local D1 of
 // `wrangler dev` / `pnpm db:migrate:local` instead of the remote one. The SQL and the Markdown are in reportsLib.mjs.
 // Exit codes: 0 ok, 1 wrong usage or a failure.
 import { spawnSync } from "node:child_process";
@@ -24,7 +24,7 @@ function fail(message) {
 
 const USAGE = `Usage:
   reports list [--json] [--all] [--local] [--limit N]
-  reports handle <id> [<id>...] [--local]`;
+  reports handle <user_id:id> [<user_id:id>...] [--local]   (the reference is printed by list as: id \`user_id:id\`)`;
 
 /** Runs one SQL statement through wrangler (no shell: the SQL is one argument) and returns its rows and change count. */
 function execute(sql, local) {
@@ -79,7 +79,7 @@ if (command === "list") {
   execute(sql, local);
   const wanted = [...new Set(positional)];
   const { rows } = execute(handledAmongSql(wanted), local);
-  const handled = new Set(rows.map((r) => r.id));
+  const handled = new Set(rows.map((r) => `${r.user_id}:${r.id}`));
   console.log(`${handled.size} of ${wanted.length} report(s) are handled now`);
   const missing = wanted.filter((id) => !handled.has(id));
   if (missing.length > 0) console.log(`no such report: ${missing.join(" ")}`);

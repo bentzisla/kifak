@@ -81,6 +81,12 @@ const SOURCE_FILE_AFTER = /^(?:\.[\w-]+)*\.(?:m?js|cjs|jsx?|tsx?|hbc|bundle|map)
 const SCRIPT_RUN = /[\u0590-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFF]+/g;
 /** A run of ASCII digits or Arabic-Indic digits (٠-٩, ۰-۹) of at least 6. */
 const DIGIT_RUN = /[0-9٠-٩۰-۹]{6,}/g;
+/** Digit groups joined by `-`, `.` or a space: a phone number written 054-123-4567 or 054 123 4567. Digits are counted over the whole match. */
+const DIGIT_GROUPS = /(?<![0-9٠-٩۰-۹])[0-9٠-٩۰-۹]+(?:[-. ][0-9٠-٩۰-۹]+)+/g;
+/** Groups of digits that total this many or more are a phone or ID number, however they are separated. */
+const PHONE_DIGITS = 9;
+const scrubDigitGroups = (s: string): string =>
+  s.replace(DIGIT_GROUPS, (m) => (m.replace(/[^0-9٠-٩۰-۹]/g, "").length >= PHONE_DIGITS ? "[num]" : m));
 /** Long base64 / base64url / hex runs: tokens, ids, UUIDs, hashes. */
 const LONG_RUN = /[A-Za-z0-9+/=_-]{24,}/g;
 const JWT = /\beyJ[\w-]*(?:\.[\w-]*){0,2}/g;
@@ -123,7 +129,7 @@ function bound(text: string, limit: number): string {
 /**
  * Removes what could identify a person from free text: emails, `@handles` (to `@:handle`), URL query strings, invite
  * codes in paths, home directory names, JWT-like tokens (`eyJ...`), bearer strings, any run of 24 or more base64/hex
- * characters (also UUIDs), any run of 6 or more digits, and every run of Hebrew or Arabic letters (to `:text`: a name
+ * characters (also UUIDs), any run of 6 or more digits, digit groups written with `-`, `.` or spaces that total 9 or more digits (phone numbers), and every run of Hebrew or Arabic letters (to `:text`: a name
  * or an answer typed by the learner can be anything, and code is never in these scripts). Replacements are fixed words
  * that no rule matches again, so the function is idempotent. `max` truncates the result.
  */
@@ -136,6 +142,7 @@ export function scrubText(text: string, max: number = Number.POSITIVE_INFINITY):
   s = scrubHandles(s);
   s = s.replace(JWT, "[token]").replace(BEARER, "Bearer [token]");
   s = s.replace(LONG_RUN, "[id]");
+  s = scrubDigitGroups(s);
   s = s.replace(DIGIT_RUN, "[num]");
   s = s.replace(SCRIPT_RUN, ":text");
   return Number.isFinite(max) ? truncate(s, max) : s;
@@ -150,7 +157,7 @@ const LONG_DIGIT_RUN = /[0-9٠-٩۰-۹]{9,}/g;
  * Like `scrubText`, for text a learner wrote or a lesson showed (a problem report's note, prompt and answer): it keeps Hebrew
  * and Arabic letters, which are the point of that text, and keeps short numbers and query-like punctuation. It still removes emails,
  * `@handles` (to `@:handle`), invite codes in paths, JWT-like tokens, bearer strings, any run of 24 or more base64/hex
- * characters (also UUIDs) and any run of 9 or more digits. Invisible control and format characters are dropped and
+ * characters (also UUIDs), any run of 9 or more digits and digit groups joined by `-`, `.` or spaces that total 9 or more digits. Invisible control and format characters are dropped and
  * whitespace collapses to single spaces. Idempotent; `max` truncates the result.
  */
 export function scrubUserText(text: string, max: number = Number.POSITIVE_INFINITY): string {
@@ -161,6 +168,7 @@ export function scrubUserText(text: string, max: number = Number.POSITIVE_INFINI
   s = scrubHandles(s);
   s = s.replace(JWT, "[token]").replace(BEARER, "Bearer [token]");
   s = s.replace(LONG_RUN, "[id]");
+  s = scrubDigitGroups(s);
   s = s.replace(LONG_DIGIT_RUN, "[num]");
   return Number.isFinite(max) ? truncate(s, max) : s;
 }

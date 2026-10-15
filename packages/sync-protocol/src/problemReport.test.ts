@@ -170,6 +170,17 @@ describe("scrubUserText", () => {
 
   it("leaves numbers a lesson can show alone", () => {
     expect(scrubUserText("1000000 and 250000")).toBe("1000000 and 250000");
+    expect(scrubUserText("2026-10-15 and 1.000.000 and 3 + 4 = 7")).toBe("2026-10-15 and 1.000.000 and 3 + 4 = 7");
+  });
+
+  it("removes phone numbers written with dashes, dots or spaces (9 or more digits in all)", () => {
+    expect(scrubUserText("התקשרו 054-123-4567 עכשיו")).toBe("התקשרו [num] עכשיו");
+    expect(scrubUserText("call 054 123 4567.")).toBe("call [num].");
+    expect(scrubUserText("tel 03.123.45.67 or +972 54-123-4567")).toBe("tel [num] or +[num]");
+    expect(scrubUserText("٠٥٤-١٢٣-٤٥٦٧")).toBe("[num]");
+    expect(scrubUserText("08-1234567 and 054-12345")).toBe("[num] and 054-12345"); // 9 digits vs 8
+    const once = scrubUserText("054-123-4567 / 02-123-4567");
+    expect(scrubUserText(once)).toBe(once);
   });
 
   it("is idempotent and truncates to max without cutting a surrogate pair", () => {
