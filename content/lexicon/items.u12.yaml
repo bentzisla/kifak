@@ -23,14 +23,14 @@ items:
   importance: 3
   text:
     ar: شو بتشتغل؟ / شو بتشتغلي؟
-    heTranslit: שוּ בְּתִשְׁתְעֵ'ל? / שוּ בְּתִשְׁתַעְ'לִי?
+    heTranslit: שוּ בְּתִשְתְע'ֵל? / שוּ בְּתִשְתְע'ִלִי?
     byGender:
       m:
         ar: شو بتشتغل؟
-        heTranslit: שוּ בְּתִשְׁתְעֵ'ל?
+        heTranslit: שוּ בְּתִשְתְע'ֵל?
       f:
         ar: شو بتشتغلي؟
-        heTranslit: שוּ בְּתִשְׁתַעְ'לִי?
+        heTranslit: שוּ בְּתִשְתְע'ִלִי?
   he:
   - במה אתה עובד?
   - במה את עובדת?
@@ -55,7 +55,7 @@ items:
   importance: 2
   text:
     ar: بشتغل ___
-    heTranslit: בַּשְׁתְעֵ'ל ___
+    heTranslit: בַּשְתְע'ֵל ___
   he:
   - אני {עובד|עובדת} כ־___
   - אני {עובד|עובדת} ב־___
@@ -65,7 +65,7 @@ items:
     note: צורת בית הספר ל"אני עובד"
   hearAlso:
   - ar: بنشتغل
-    heTranslit: בִּנִשְׁתְעֵ'ל
+    heTranslit: בִּנִשְתְע'ֵל
     region: לבנון, סוריה, וגם משולש ירושלים ודרום; אצלנו منشتغل
   - ar: بحيفا
     heTranslit: בְּחֵיפַא
@@ -74,7 +74,7 @@ items:
     heTranslit: בִּשִּׁרְכֶּה
     region: ב־ של מקום; במשפטים נדרש في
   - ar: بأشتغل
-    heTranslit: בְּאַשְׁתְעֵ'ל
+    heTranslit: בְּאַשְתְע'ֵל
     region: היפר-תיקון; בדיבור האלף נופלת
   audio: []
   introducedIn: u12.l1
@@ -86,14 +86,14 @@ items:
   importance: 2
   text:
     ar: بتشتغل؟ / بتشتغلي؟
-    heTranslit: בְּתִשְׁתְעֵ'ל? / בְּתִשְׁתַעְ'לִי?
+    heTranslit: בְּתִשְתְע'ֵל? / בְּתִשְתְע'ִלִי?
     byGender:
       m:
         ar: بتشتغل؟
-        heTranslit: בְּתִשְׁתְעֵ'ל?
+        heTranslit: בְּתִשְתְע'ֵל?
       f:
         ar: بتشتغلي؟
-        heTranslit: בְּתִשְׁתַעְ'לִי?
+        heTranslit: בְּתִשְתְע'ִלִי?
   he:
   - אתה עובד?
   - את עובדת?
@@ -122,14 +122,14 @@ items:
   importance: 3
   text:
     ar: دكتور / دكتورة
-    heTranslit: דֹּכְּתוֹר / דֹּכְּתוֹרַה
+    heTranslit: דֹכְּתוֹר / דֹכְּתוֹרַה
     byGender:
       m:
         ar: دكتور
-        heTranslit: דֹּכְּתוֹר
+        heTranslit: דֹכְּתוֹר
       f:
         ar: دكتورة
-        heTranslit: דֹּכְּתוֹרַה
+        heTranslit: דֹכְּתוֹרַה
   he:
   - רופא
   - רופאה
@@ -139,7 +139,7 @@ items:
     note: طبيب שלט וחדשות; אומרים دكتور
   hearAlso:
   - ar: بشتغل دكتور
-    heTranslit: בַּשְׁתְעֵ'ל דֹּכְּתוֹר
+    heTranslit: בַּשְתְע'ֵל דֹכְּתוֹר
     region: נשמע גם כתשובה ל־شو بتشتغل؛ התשובה הנדרשת נשארת أنا دكتور
   audio: []
   introducedIn: u12.l1
@@ -470,7 +470,7 @@ items:
   importance: 2
   text:
     ar: بيشتغل
-    heTranslit: בִּישְׁתְעֵ'ל
+    heTranslit: בִּישְתְע'ֵל
   he:
   - הוא עובד
   pos: verb
@@ -484,7 +484,7 @@ items:
   importance: 2
   text:
     ar: منشتغل
-    heTranslit: מְנִשְׁתְעֵ'ל
+    heTranslit: מְנִשְתְע'ֵל
   he:
   - אנחנו עובדים
   pos: verb
@@ -507,7 +507,7 @@ items:
     note: אין إنّني בדיבור
   hearAlso:
   - ar: عمّال بشتغل
-    heTranslit: עַמַּאל בַּשְׁתְעֵ'ל
+    heTranslit: עַמַּאל בַּשְתְע'ֵל
     region: וריאנט של عم (עכשיו באמצע)
   audio: []
   introducedIn: u12.l4

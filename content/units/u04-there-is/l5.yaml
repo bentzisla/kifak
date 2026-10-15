@@ -102,7 +102,7 @@ exercises:
   promptHe: יש לי טלפון
   answer:
     ar: عندي تلفون
-    heTranslit: עִנְדִי תִּלִפוֹן
+    heTranslit: עִנְדִי תִלִפוֹן
   distractors:
   - جوّال
   - شاحن

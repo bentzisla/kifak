@@ -162,8 +162,6 @@ exercises:
   expected:
   - ar: بدّي قهوة
     heTranslit: בִּדִּי אַהְוֶה
-  - ar: عندي وقت
-    heTranslit: עִנְדִי וַאְת
   promptHe: כרים שואל מה {אתה|את} עושה. ענו שאתם רוצים קפה.
 - kind: dialogue
   lines:
