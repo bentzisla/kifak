@@ -35,7 +35,7 @@ exercises:
 - kind: intro_card
   item: c.ma_ija
 - kind: tip_card
-  titleHe: לא הלכתי זה ما رحت
+  titleHe: לא הלכתי זה {ar:ما رحت}
   bodyHe: |-
     {ar:ما رحت} פירושו "לא הלכתי".
     כאן {ar:ما} פירושה "לא", ולא "מה". את "מה" אומרים {ar:شو}.

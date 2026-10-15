@@ -88,7 +88,7 @@ exercises:
 - kind: listen_select
   prompt:
     ar: هو كبير، وهم كبار.
-    heTranslit: הֻוֶּה כְּבִיר, וְהֻמֶ כְּבַּאר.
+    heTranslit: הֻוֶּה כְּבִיר, וְהֻמֶּה כְּבַּאר.
   options:
   - הוא גדול, והם גדולים
   - הוא גדול, והיא גדולה

@@ -159,18 +159,18 @@ items:
   kind: chunk
   importance: 3
   text:
-    ar: بتقدر؟ / بتقدري؟
-    heTranslit: בְּתִאְדַר? / בְּתִאְדְרִי?
+    ar: بتقدر تيجي؟ / بتقدري تيجي؟
+    heTranslit: בְּתִאְדַר תִּיגִ'י? / בְּתִאְדְרִי תִּיגִ'י?
     byGender:
       m:
-        ar: بتقدر؟
-        heTranslit: בְּתִאְדַר?
+        ar: بتقدر تيجي؟
+        heTranslit: בְּתִאְדַר תִּיגִ'י?
       f:
-        ar: بتقدري؟
-        heTranslit: בְּתִאְדְרִי?
+        ar: بتقدري تيجي؟
+        heTranslit: בְּתִאְדְרִי תִּיגִ'י?
   he:
-  - אתה יכול?
-  - את יכולה?
+  - אתה יכול לבוא?
+  - את יכולה לבוא?
   pos: phrase
   audio: []
   introducedIn: u23.l2

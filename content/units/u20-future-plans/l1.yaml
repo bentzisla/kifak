@@ -30,7 +30,7 @@ exercises:
 - kind: intro_card
   item: c.shu_rah_ta3mal
 - kind: tip_card
-  titleHe: מחר זה رح
+  titleHe: מחר זה {ar:رح}
   bodyHe: |-
     כדי לומר מה תעשו מחר, שמים {ar:رح} לפני הפועל.
     {ar:رح أروح} פירושו "אני אלך".
@@ -42,7 +42,7 @@ exercises:
   - ar: رح أجي
     heTranslit: רַח אַגִ'י
 - kind: tip_card
-  titleHe: רַח (עתיד) קצר, ראַח (עבר) ארוך
+  titleHe: רַח (עתיד) קצר, רַאח (עבר) ארוך
   bodyHe: |-
     ב-{ar:رح} (רַח) של העתיד הפתח קצר.
     {ar:راح} (רַ{b:א}ח) עם א ארוכה פירושו "הוא הלך", וזה כבר עבר.

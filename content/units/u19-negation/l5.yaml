@@ -23,7 +23,7 @@ exercises:
 - kind: intro_card
   item: c.lesh_ma
 - kind: tip_card
-  titleHe: ولا إشي זה כלום
+  titleHe: '{ar:ولا إشي} זה כלום'
   bodyHe: |-
     {ar:شي} פירושו "משהו", וכבר למדנו אותו.
     {ar:ولا إشي} פירושו "כלום".
@@ -35,7 +35,7 @@ exercises:
   - ar: ما عملت ولا إشي
     heTranslit: מַא עְמִלְת וַלַא אִשִי
 - kind: tip_card
-  titleHe: ما زبط ו-ليش ما
+  titleHe: '{ar:ما زبط} ו-{ar:ليش ما}'
   bodyHe: |-
     {ar:ما زبط} פירושו "לא הסתדר".
     {ar:ليش ما رحت؟} פירושו "למה לא הלכת?".

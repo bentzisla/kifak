@@ -29,7 +29,7 @@ exercises:
 - kind: intro_card
   item: c.lissa_ma_nimt
 - kind: tip_card
-  titleHe: עוד לא זה لسّا
+  titleHe: עוד לא זה {ar:لسّا}
   bodyHe: |-
     {ar:لسّا} לבדה, כתשובה, פירושה "עוד לא".
     במשפט בא אחריה {ar:ما}. בלי {ar:ما} המשמעות משתנה.
