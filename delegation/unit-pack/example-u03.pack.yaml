@@ -113,6 +113,7 @@ vocab:
   heTranslit: בִּדִּי ___
   he:
   - אני רוצה ___
+  importance: 2
   msaContrast:
     ar: أريد
     note: נשמע כמו תרגום
@@ -123,6 +124,7 @@ vocab:
   heTranslit: אַהְוֶה
   he:
   - קפה
+  importance: 1
   pos: noun
   acceptedVariants:
   - كهوة
@@ -150,6 +152,7 @@ vocab:
   heTranslit: שַאי
   he:
   - תה
+  importance: 2
   pos: noun
   audio:
   - voiceId: samira
@@ -171,6 +174,7 @@ vocab:
   heTranslit: מַיּ
   he:
   - מים
+  importance: 2
   pos: noun
   msaContrast:
     ar: ماء
@@ -195,6 +199,7 @@ vocab:
   heTranslit: עַצִיר
   he:
   - מיץ
+  importance: 2
   pos: noun
   audio:
   - voiceId: samira
@@ -216,6 +221,7 @@ vocab:
   heTranslit: שֻכְּרַן
   he:
   - תודה
+  importance: 1
   pos: phrase
   hearAlso:
   - ar: مرسي
@@ -248,6 +254,7 @@ vocab:
       heTranslit: בִּדִּכּ ___?
   he:
   - רוצה ___?
+  importance: 2
 - id: c.shu_biddak
   kind: chunk
   lesson: l2
@@ -262,6 +269,7 @@ vocab:
       heTranslit: שוּ בִּדִּכּ?
   he:
   - מה {אתה|את} רוצה?
+  importance: 1
   pos: phrase
   audio:
   - voiceId: samira
@@ -283,6 +291,7 @@ vocab:
   heTranslit: סֻכַּר
   he:
   - סוכר
+  importance: 1
   pos: noun
   audio:
   - voiceId: samira
@@ -304,6 +313,7 @@ vocab:
   heTranslit: חַלִיב
   he:
   - חלב
+  importance: 2
   pos: noun
   audio:
   - voiceId: samira
@@ -325,10 +335,11 @@ vocab:
   heTranslit: שְוַיּ
   he:
   - קצת
+  importance: 1
   pos: adv
   msaContrast:
     ar: قليلاً
-    note: "`قليلاً` נשמע כמו חדשות"
+    note: "{ar:قليلاً} נשמע כמו חדשות"
   audio:
   - voiceId: samira
     file: w.shway.samira.m4a
@@ -350,6 +361,7 @@ vocab:
   he:
   - משהו
   - דבר
+  importance: 1
   pos: noun
   audio:
   - voiceId: samira
@@ -372,10 +384,11 @@ vocab:
   he:
   - רק
   - זה הכל
+  importance: 1
   pos: adv
   msaContrast:
     ar: فقط
-    note: "`فقط` נשמע כמו כתבה כתובה"
+    note: "{ar:فقط} נשמע כמו כתבה כתובה"
   audio:
   - voiceId: samira
     file: w.bas.samira.m4a
@@ -396,6 +409,7 @@ vocab:
   heTranslit: לַאא, שֻכְּרַן
   he:
   - לא, תודה
+  importance: 1
   pos: phrase
   audio:
   - voiceId: samira
@@ -425,6 +439,7 @@ vocab:
   he:
   - בבקשה (בקשה מנומסת)
   - סליחה
+  importance: 1
   pos: phrase
   msaContrast:
     ar: من فضلك
@@ -460,7 +475,8 @@ vocab:
       heTranslit: תְפַצַּ'לִי
   he:
   - בבקשה (הנה, קח)
-  - "{תיכנס|היכנסי}"
+  - "{היכנס|היכנסי}"
+  importance: 1
   pos: phrase
   audio:
   - voiceId: samira
@@ -482,6 +498,7 @@ vocab:
   heTranslit: אִלְעַפוּ
   he:
   - על לא דבר
+  importance: 1
   pos: phrase
   audio:
   - voiceId: samira
@@ -504,6 +521,7 @@ vocab:
   he:
   - הרבה
   - מאוד
+  importance: 1
   pos: adv
   msaContrast:
     ar: كثير
@@ -528,6 +546,12 @@ vocab:
   heTranslit: בִּדִּי · בִּדַּכּ / בִּדִּכּ · בִּדּוֹ · בִּדְּהַא
   he:
   - "بدّ + כינוי: אני / אתה-את / הוא / היא רוצה"
+  importance: 3
+  heExamples:
+  - אני רוצה
+  - אתה / את רוצה
+  - הוא רוצה
+  - היא רוצה
 - id: w.biddo
   kind: word
   lesson: l4
@@ -535,6 +559,7 @@ vocab:
   heTranslit: בִּדּוֹ
   he:
   - הוא רוצה
+  importance: 1
   pos: phrase
   audio:
   - voiceId: samira
@@ -556,6 +581,7 @@ vocab:
   heTranslit: בִּדְּהַא
   he:
   - היא רוצה
+  importance: 2
   pos: phrase
   audio:
   - voiceId: samira
@@ -577,6 +603,7 @@ vocab:
   heTranslit: מַא בִּדִּי ___
   he:
   - אני לא רוצה ___
+  importance: 2
   pos: phrase
   audio:
   - voiceId: samira
@@ -1007,6 +1034,7 @@ lessons:
     item: c.ma_biddi
   - kind: grammar_tip
   - kind: fill_gap
+    meaningHe: ג'ודי רוצה מיץ
     sentence:
       ar: جودي بدّها عصير
       heTranslit: ג'וּדִי בִּדְּהַא עַצִיר
@@ -1018,6 +1046,7 @@ lessons:
     - بدّو
     answer: 1
   - kind: fill_gap
+    meaningHe: כרים רוצה קפה
     sentence:
       ar: كريم بدّو قهوة
       heTranslit: כַּרִים בִּדּוֹ אַהְוֶה
@@ -1029,6 +1058,7 @@ lessons:
     - بدّي
     answer: 1
   - kind: fill_gap
+    meaningHe: כרים, אתה רוצה סוכר?
     sentence:
       ar: يا كريم بدّك سكّر؟
       heTranslit: יַא כַּרִים בִּדַּכּ סֻכַּר?
@@ -1331,7 +1361,6 @@ lessons:
       - شوي
       - كتير
       - بدّها
-    # Judy is mentioned, not a speaker — max two unique speakers.
     - speaker: abu_samir
       text:
         ar: جودي بدّها عصير، وإنتَ بدّك قهوة. تمام! / جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!
