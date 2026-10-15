@@ -19,8 +19,6 @@ export type LearningReport = {
   coreRetention: number | null;
   /** Tier-1 items with a card whose retrievability is below CORE_AT_RISK_R. */
   coreAtRisk: number;
-  /** Share of the week's review entries with skill 'production' among entries that have a skill; null when none have one. */
-  productionShare: number | null;
   /** Mean `accuracy` of the week's sessions whose sessionKind is 'lesson', 'review' or 'checkpoint'; null when none. */
   accuracyWeek: number | null;
   /** below < 0.75 <= target <= 0.85 < above; null when accuracyWeek is null. */
@@ -60,30 +58,16 @@ export function learningReport(input: {
 
   // strengthenedWeek: distinct items graded good or easy in any session of the week
   const strengthened = new Set<string>();
-  let totalSkilled = 0;
-  let totalProduction = 0;
 
   for (const session of weekSessions) {
     for (const review of session.reviews) {
       if (review.grade === 'good' || review.grade === 'easy') {
         strengthened.add(review.itemId);
       }
-      if (review.skill) {
-        totalSkilled += 1;
-        if (review.skill === 'production') {
-          totalProduction += 1;
-        }
-      }
     }
   }
 
   const strengthenedWeek = strengthened.size;
-
-  // productionShare: share of all review entries with skill 'production'
-  let productionShare: number | null = null;
-  if (totalSkilled > 0) {
-    productionShare = totalProduction / totalSkilled;
-  }
 
   // accuracyWeek and band: mean accuracy of lesson/review/checkpoint sessions only
   const countableKinds: Set<string> = new Set(['lesson', 'review', 'checkpoint']);
@@ -108,7 +92,6 @@ export function learningReport(input: {
     coreLearned,
     coreRetention,
     coreAtRisk,
-    productionShare,
     accuracyWeek,
     band,
   };

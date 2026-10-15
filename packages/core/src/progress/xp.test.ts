@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { adaptiveGoalXp, checkpointXp, lessonXp, lessonXpV2, reviewXp, reviewXpV2 } from './xp';
+import { adaptiveGoalXp, checkpointXp, lessonXpV2, reviewXpV2 } from './xp';
 
 describe('adaptiveGoalXp', () => {
   it('keeps the chosen goal without history', () => {
@@ -76,12 +76,5 @@ describe('XP v2', () => {
     expect(checkpointXp(true, true)).toBe(15);
     expect(checkpointXp(false, true)).toBe(5);
     expect(checkpointXp(true, undefined)).toBe(15);
-  });
-
-  it('keeps the v1 functions', () => {
-    expect(lessonXp({ accuracy: 1 })).toBe(15);
-    expect(lessonXp({ accuracy: 0.5 })).toBe(10);
-    expect(lessonXp({ accuracy: 0.9, speakCount: 2 })).toBe(14);
-    expect(reviewXp()).toBe(10);
   });
 });

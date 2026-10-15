@@ -6,9 +6,10 @@ import {
 import { newCard, review, reviewFor, type CardJson, type Grade } from '../srs';
 import {
   deriveCards, deriveCompletedSteps, deriveLessonBest, derivePath, deriveStreak, deriveSummary, deriveXpByDay,
-  deriveSectionRefreshes, mergeEvents, mergePrefs, parseStepId, replayCard, stepIdOf,
+  deriveSectionRefreshes, mergePrefs, parseStepId, replayCard, stepIdOf,
   type AccountPrefs, type BaselineEvent, type PrefsEvent, type ReviewEntry, type SessionEvent, type SyncEvent,
 } from './index';
+import { sortEvents, uniqueEvents } from './order';
 
 // ---- fixed-data builders (no clock: every instant is written out) ----
 
@@ -98,6 +99,10 @@ describe('stepIdOf / parseStepId', () => {
 });
 
 // ---- mergeEvents ----
+
+/** Set union by id, sorted by (createdAt, id): what two devices converge on. The app's sync engine does the same; no production code needs it. */
+const mergeEvents = (a: readonly SyncEvent[], b: readonly SyncEvent[]): SyncEvent[] => sortEvents(uniqueEvents([...a, ...b]));
+
 
 describe('mergeEvents', () => {
   const s1 = session('s1', at('2026-09-01', 8));
@@ -215,6 +220,32 @@ describe('deriveCards', () => {
     // b2 does not mention w.shukran, so b1's card stays the latest one for it.
     expect(cards['w.shukran']).toEqual(onlyEarly);
     expect(deriveCards([b1, b2, ...events])).toEqual(cards);
+  });
+  it('two devices: a later but less advanced baseline keeps the other device card and reviews', () => {
+    // Device A studied the item a lot and uploaded a baseline on 09-05. Device B joined later with a thin card
+    // (one review) and uploaded its baseline on 09-12. Both keep reviewing afterwards.
+    const cardA = cardAt(at('2026-09-01'), ['good', 'good', 'good', 'hard']);
+    const cardB = cardAt(at('2026-09-10'), ['good']);
+    const bA = baseline('bA', t1, { cards: { 'w.ahlan': cardA } });
+    const bB = baseline('bB', t2, { cards: { 'w.ahlan': cardB } });
+    const fromA = rev('w.ahlan', 'good', at('2026-09-08'));
+    const fromB = rev('w.ahlan', 'good', at('2026-09-14'));
+    const events = [
+      session('sA', fromA.at, { reviews: [fromA] }),
+      session('sB', fromB.at, { reviews: [fromB] }),
+    ];
+    const expected = fold(cardA, [fromA, fromB]);
+    expect(deriveCards([bA, bB, ...events])['w.ahlan']).toEqual(expected);
+    expect(deriveCards([...events, bB, bA])['w.ahlan']).toEqual(expected);
+    expect(expected.reps).toBe(cardA.reps + 2);
+  });
+  it('two devices: with equal reps the card reviewed last wins, then the later baseline', () => {
+    const early = cardAt(at('2026-09-01'), ['good']);
+    const late = cardAt(at('2026-09-03'), ['good']);
+    const bEarly = baseline('b1', t2, { cards: { 'w.shi': early } });
+    const bLate = baseline('b2', t1, { cards: { 'w.shi': late } });
+    expect(deriveCards([bEarly, bLate])['w.shi']).toEqual(late);
+    expect(deriveCards([bLate, bEarly])['w.shi']).toEqual(late);
   });
   it('breaks a baseline tie on id', () => {
     const cardA = cardAt(at('2026-09-01'), ['good']);
@@ -345,7 +376,7 @@ describe('derivePath', () => {
   it('finishes when the last step is completed', () => {
     const state = derivePath(done(steps.length), steps);
     expect(state).toEqual({ nextIndex: steps.length, newBefore: [] });
-    expect(continueAction({ path: steps, state, dueReviewCount: 0 })).toEqual({ kind: 'finished' });
+    expect(continueAction({ path: steps, state })).toEqual({ kind: 'finished' });
   });
   it('lists skipped steps behind the frontier as new, without blocking', () => {
     const completed = new Set([stepIdOf(steps[0]!), stepIdOf(steps[1]!), stepIdOf(steps[3]!)]);
@@ -353,7 +384,7 @@ describe('derivePath', () => {
   });
   it('fits PathState and continueAction', () => {
     const state = derivePath(done(2), steps);
-    expect(continueAction({ path: steps, state, dueReviewCount: 0 })).toEqual({ kind: 'lesson', lessonId: 'u01.l3' });
+    expect(continueAction({ path: steps, state })).toEqual({ kind: 'lesson', lessonId: 'u01.l3' });
     expect(stepStatus(state, 1)).toBe('done');
     expect(stepStatus(state, 2)).toBe('current');
     expect(stepStatus(state, 3)).toBe('locked');
@@ -365,7 +396,7 @@ describe('derivePath', () => {
     expect(after.newBefore).toEqual([2]);
     expect(updated[after.nextIndex]).toEqual(steps[before.nextIndex]); // same step, shifted by the insertion
     expect(after.nextIndex).toBe(before.nextIndex + 1);
-    expect(continueAction({ path: updated, state: after, dueReviewCount: 0 })).toEqual({ kind: 'lesson', lessonId: 'u02.l1' });
+    expect(continueAction({ path: updated, state: after })).toEqual({ kind: 'lesson', lessonId: 'u02.l1' });
   });
   it('makes a lesson appended after the end the next step', () => {
     const grown = [...steps, lesson('u02.l3')];

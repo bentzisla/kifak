@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 
 import { defineConfig } from 'vitest/config';
 
-const src = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+const src = (p: string) => fileURLToPath(new URL(p, import.meta.url).href);
 
 /** Unit tests for the PURE modules only (data layer, account logic): no React Native, no expo. */
 export default defineConfig({

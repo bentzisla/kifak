@@ -118,23 +118,17 @@ export function allForms(text: ArText): ArText[] {
 
 // ---- lexicon lookup --------------------------------------------------------------------------
 
-/** Lexicon items having a form (base, or either gender variant) whose normalized Arabic equals `ar`. */
+/** Lexicon items having a form (base, or either gender variant) whose normalized Arabic equals `ar`; one entry per item: its first matching form. */
 function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { item: LexiconItem; form: ArText }[] {
   const target = normalizeArabic(ar);
-  let forms = formsCache.get(lexicon);
-  if (!forms) {
-    forms = Object.values(lexicon).flatMap((item) => allForms(item.text).map((form) => ({ item, form, key: normalizeArabic(form.ar) })));
-    formsCache.set(lexicon, forms);
-  }
   const out: { item: LexiconItem; form: ArText }[] = [];
-  for (const f of forms) {
-    // One entry per item: its first form that matches.
-    if (f.key === target && !out.some((o) => o.item === f.item)) out.push({ item: f.item, form: f.form });
+  for (const id of lexiconIndex(lexicon).get(target) ?? []) {
+    const item = lexicon[id];
+    const form = item && allForms(item.text).find((f) => normalizeArabic(f.ar) === target);
+    if (item && form) out.push({ item, form });
   }
   return out;
 }
-
-const formsCache = new WeakMap<object, { item: LexiconItem; form: ArText; key: string }[]>();
 
 const indexCache = new WeakMap<object, Map<string, ItemId[]>>();
 

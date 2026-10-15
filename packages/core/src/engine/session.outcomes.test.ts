@@ -131,7 +131,7 @@ describe('finishSession skillOutcomes', () => {
   it('only the first try counts: a retry adds nothing', () => {
     const lesson = lessonOf([typeAr('شوي')]);
     const s = play(lesson, [{ answer: typedAr('خطأ'), retry: typedAr('شوي') }], {});
-    expect(finishSession(s, lesson).skillOutcomes).toEqual([{ skill: 'production', firstTryCorrect: false, weight: 1 }]);
+    expect(finishSession(s, lesson).skillOutcomes).toEqual([{ skill: 'production', firstTryCorrect: false, weight: 1, production: true }]);
   });
 
   it('one outcome per graded slot, by the skill of its kind, in lesson order; intro cards are not evidence', () => {
@@ -152,7 +152,7 @@ describe('finishSession skillOutcomes', () => {
     s = advance(submit(s, { kind: 'stt', transcript: 'أنا' }, ctx).state);
     expect(isFinished(s)).toBe(true);
     expect(finishSession(s, lesson).skillOutcomes).toEqual([
-      { skill: 'production', firstTryCorrect: true, weight: 1 },
+      { skill: 'production', firstTryCorrect: true, weight: 1, production: true },
       { skill: 'recognition', firstTryCorrect: false, weight: 1 },
       { skill: 'speaking', firstTryCorrect: true, weight: SELF_GRADED_WEIGHT },
       { skill: 'listening', firstTryCorrect: true, weight: 1 },
@@ -165,7 +165,7 @@ describe('finishSession skillOutcomes', () => {
     let s = createSession(lesson, open, {});
     s = skipSpeakingFromHere(advance(submit(s, typedAr('شوي'), ctx).state));
     expect(isFinished(s)).toBe(true);
-    expect(finishSession(s, lesson).skillOutcomes).toEqual([{ skill: 'production', firstTryCorrect: true, weight: 1 }]);
+    expect(finishSession(s, lesson).skillOutcomes).toEqual([{ skill: 'production', firstTryCorrect: true, weight: 1, production: true }]);
   });
 });
 
@@ -186,11 +186,11 @@ describe('the extended summary fields are opt-in', () => {
     }
   });
 
-  it('does not change the v1 fields', () => {
+  it('does not change the base fields (xp is XP v2: 10 + the production bonus)', () => {
     const { accuracy, xp, itemGrades, graded, firstTryCorrect, newItemsLearned } = done({});
     expect({ accuracy, xp, itemGrades, graded, firstTryCorrect, newItemsLearned }).toEqual({
       accuracy: 1,
-      xp: 15,
+      xp: 16,
       itemGrades: [{ itemId: 'w.shway', grade: 'good' }],
       graded: 1,
       firstTryCorrect: 1,

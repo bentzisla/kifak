@@ -19,7 +19,7 @@ import { loadLocal, runUpdate } from './update';
  * in this folder must accept it, and downloading all of it must rebuild the bundle that course.json holds, exactly.
  */
 
-const bundle = buildBundle(fileURLToPath(new URL('../../../../../content', import.meta.url)));
+const bundle = buildBundle(fileURLToPath(new URL('../../../../../content', import.meta.url).href));
 /** Exactly what `pnpm build-content` writes to generated/content/course.json. */
 const courseJson = JSON.parse(JSON.stringify(bundle)) as CourseBundle;
 const unitIds = courseJson.units.map((u) => u.id);
@@ -48,7 +48,7 @@ describe('app code vs. the packs tools/build-packs writes for the real course', 
   });
 
   it('parses the manifest `pnpm build-content` wrote, when it has run', () => {
-    const file = fileURLToPath(new URL('../../../../../generated/packs/manifest.json', import.meta.url));
+    const file = fileURLToPath(new URL('../../../../../generated/packs/manifest.json', import.meta.url).href);
     if (!existsSync(file)) return;
     expect(parseRemoteManifest(JSON.parse(readFileSync(file, 'utf8')))).toMatchObject({ ok: true });
   });

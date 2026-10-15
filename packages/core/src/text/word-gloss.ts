@@ -4,6 +4,7 @@ import { normalizeTranslit } from '../answer-match/translit';
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
 import { allForms, resolveGender } from '../engine/answers';
 import { heG } from './gendered';
+import { HEBREW_MARKS } from './hebrew';
 
 /**
  * Tap-to-gloss for a single Arabic word the learner is reading.
@@ -38,11 +39,9 @@ export interface GlossConceal {
   arabic?: readonly string[];
 }
 
-const HE_MARKS = /[֑-ֽֿ-ׇ]/g;
-
 /** Hebrew meaning comparison: niqqud and punctuation stripped, spacing collapsed. ק and כ stay distinct. */
 export function normalizeGlossHe(s: string): string {
-  return s.replace(HE_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  return s.replace(HEBREW_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 
 interface Hit {

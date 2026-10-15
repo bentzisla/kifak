@@ -1,3 +1,4 @@
+import { compareText } from '../sync/order';
 import type { CardJson } from './fsrs';
 import { LEECH_LAPSES } from './importance';
 import type { ItemState } from './practice';
@@ -11,5 +12,5 @@ export function isLeech(card: CardJson): boolean {
 export function leechItems(states: readonly ItemState[]): ItemState[] {
   return states
     .filter((s) => isLeech(s.card))
-    .sort((a, b) => b.card.lapses - a.card.lapses || a.itemId.localeCompare(b.itemId));
+    .sort((a, b) => b.card.lapses - a.card.lapses || compareText(a.itemId, b.itemId));
 }

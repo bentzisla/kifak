@@ -1,10 +1,12 @@
 import { lessonOrder, type CourseBundle, type Exercise, type ItemId, type Lesson } from '@app/content-schema';
-import { LATENCY_PRODUCTION_KINDS } from '../challenge/latency';
+import { isProductionKind } from '../challenge/skills';
 import { introducedByLesson, testedItems } from '../engine/answers';
 import { constituentMatches, constituentTexts } from '../engine/constituents';
+import { SPEAK_KINDS } from '../engine/session';
 import { isUnitTestLessonId, unitIdOfUnitTest, unitTestLessonId } from '../engine/unittest';
 import type { SessionSummary } from '../engine/finish';
 import { hash, rng, shuffle } from '../practice/rng';
+import { REVIEW_EXCLUDED_KINDS } from '../practice/review';
 import { stepIdOf } from '../sync/stepId';
 import type { StepId } from '../sync/types';
 import { unitIdOfLessonId, type PathStep } from './path';
@@ -33,9 +35,9 @@ export const UNIT_TEST_MIN_EXERCISES = 8;
 /** One finished lesson play, as the app knows it from the session it just recorded and the event log. */
 export type LessonRun = { lessonId: string; accuracy: number; graded: number; productionGraded: number };
 
-/** Graded production exercises of a finished session: its `skillOutcomes` with skill `production` (0 when it has none). */
+/** Graded production exercises of a finished session: its `skillOutcomes` of a production exercise (`isProductionKind`, so dictation counts; 0 when it has none). */
 export function productionGradedOf(summary: Pick<SessionSummary, 'skillOutcomes'>): number {
-  return summary.skillOutcomes?.filter((o) => o.skill === 'production').length ?? 0;
+  return summary.skillOutcomes?.filter((o) => o.production ?? o.skill === 'production').length ?? 0;
 }
 
 /**
@@ -112,7 +114,7 @@ export function testOutOffer(input: {
 // ---- the unit test --------------------------------------------------------------------------------
 
 /** Kinds a unit test never uses: teaching-only cards, dialogues and stories (as in a review), and speaking (the test is silent). */
-const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'speak_respond']);
+const EXCLUDED_KINDS: ReadonlySet<string> = new Set<string>([...REVIEW_EXCLUDED_KINDS, ...SPEAK_KINDS]);
 
 /** A unit test passes at `UNIT_TEST_PASS_SCORE` first-try accuracy or better. */
 export function passesUnitTest(accuracy: number): boolean {
@@ -142,7 +144,7 @@ function unitTestPools(bundle: CourseBundle, unitId: string): LessonPool[] {
       const pool: LessonPool = { production: [], recognition: [] };
       for (const exercise of lesson.exercises) {
         if (EXCLUDED_KINDS.has(exercise.kind) || !enabled.has(exercise.kind)) continue;
-        (LATENCY_PRODUCTION_KINDS.has(exercise.kind) ? pool.production : pool.recognition).push({ exercise, lessonId: lesson.id });
+        (isProductionKind(exercise.kind) ? pool.production : pool.recognition).push({ exercise, lessonId: lesson.id });
       }
       return pool;
     });

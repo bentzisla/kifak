@@ -240,7 +240,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
 
   continueAction(now = new Date()) {
     const state = get();
-    return coreContinueAction({ path: state.steps, state: state.path, dueReviewCount: 0, sectionRefresh: sectionRefreshState(state, now).gate });
+    return coreContinueAction({ path: state.steps, state: state.path, sectionRefresh: sectionRefreshState(state, now).gate });
   },
 
   displayedStreak(now = new Date()) {
