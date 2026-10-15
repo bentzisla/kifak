@@ -51,6 +51,12 @@ export interface PackManifest {
   packVersion: number;
   schemaVersion: number;
   contentVersion: string;
+  /**
+   * Despite the name, NOT "the oldest app that can read these packs" (that is `schemaVersion`): it is the version of
+   * the app the packs were built WITH (apps/mobile app config `version`). The app compares it with its own version and
+   * ignores packs built for an older app, because its bundled content is newer. Renaming it would break the app's
+   * manifest reader (apps/mobile/src/data/packs/manifest.ts), so the name stays.
+   */
   minAppVersion: string;
   core: PackFileEntry;
   lexicon: PackFileEntry;
@@ -64,6 +70,7 @@ export interface BuildPacksInput {
   ttsRows: TtsManifestRow[];
   /** The mp3 bytes of a clip key, or undefined when there is no such file. */
   readClip: (key: string) => Uint8Array | undefined;
+  /** The app version these packs are built with; written to the manifest as `minAppVersion` (see PackManifest). */
   minAppVersion: string;
 }
 
@@ -196,7 +203,12 @@ export function writePacks(built: BuiltPacks, outDir: string): void {
       if (hadOld) renameSync(old, dir);
       throw e;
     }
-    rmSync(old, { recursive: true, force: true });
+    try {
+      rmSync(old, { recursive: true, force: true });
+    } catch (e) {
+      // The new packs are in place; a leftover directory (a file locked on Windows) must not fail the build.
+      console.warn(`build-packs: could not remove ${old} (${(e as Error).message}); delete it by hand.`);
+    }
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

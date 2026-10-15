@@ -62,18 +62,33 @@ describe('applyImportance', () => {
     expect(added(flat, r.text)).toEqual({ removed: [], inserted: ['  importance: 1', '  importance: 2'] });
   });
 
-  it('handles the indented list style, quoted ids, and updates an existing line in place', () => {
-    const r = applyImportance(nested, tiers);
+  it('handles the indented list style, quoted ids, and with force updates an existing line in place', () => {
+    const r = applyImportance(nested, tiers, { force: true });
     expect(r.seen).toEqual(['w.wahed', 'w.itnen']);
     expect(added(nested, r.text)).toEqual({ removed: ['    importance: 5'], inserted: ['    importance: 4', '    importance: 3'] });
     const lines = r.text.split('\n');
     expect(lines[lines.indexOf("  - id: 'w.itnen'") + 2]).toBe('    importance: 3');
   });
 
+  it('keeps a hand-curated importance line unless forced', () => {
+    const r = applyImportance(nested, tiers);
+    expect(r.changed).toEqual(['w.itnen']);
+    expect(r.kept).toEqual(['w.wahed']);
+    expect(r.text).toContain('    importance: 5');
+    expect(r.text).not.toContain('    importance: 4');
+    expect(added(nested, r.text)).toEqual({ removed: [], inserted: ['    importance: 3'] });
+  });
+
+  it('does not report a kept line when the tier already matches', () => {
+    const r = applyImportance(nested, new Map([['w.wahed', 5]]));
+    expect(r.kept).toEqual([]);
+    expect(r.changed).toEqual([]);
+  });
+
   it('is idempotent', () => {
     for (const src of [flat, nested]) {
-      const once = applyImportance(src, tiers);
-      const twice = applyImportance(once.text, tiers);
+      const once = applyImportance(src, tiers, { force: true });
+      const twice = applyImportance(once.text, tiers, { force: true });
       expect(twice.text).toBe(once.text);
       expect(twice.changed).toEqual([]);
     }
