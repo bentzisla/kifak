@@ -62,7 +62,7 @@
 └──────────────────────────────────────────┘
 ```
 - `Screen scroll`, בלי virtualization (עד כמה עשרות כרטיסים, כמו Learn). היחידות בסדר הקורס, מקובצות לפי סקשן. מוצגות רק יחידות שיש להן חבילה ב-`manifest` (יחידות "בקרוב" לא מופיעות).
-- **גדלים:** `formatBytes` ב-`packages/core/src/text/bytes.ts` (טהור): מתחת ל-1 MB בקילובייט שלם ("850 KB"), עד 10 MB ספרה אחת אחרי הנקודה ("3.2 MB"), מעל זה מספר שלם, מ-1024 MB ב-GB ("1.2 GB"). תמיד עטוף ב-`bidi.ltr`.
+- **גדלים:** `formatBytes` ב-`apps/mobile/src/features/storage/labels.ts` (טהור): מתחת ל-1 MB בקילובייט שלם ("850 KB"), עד 10 MB ספרה אחת אחרי הנקודה ("3.2 MB"), מעל זה מספר שלם, מ-1024 MB ב-GB ("1.2 GB"). תמיד עטוף ב-`bidi.ltr`.
 - **שורה "מובנית":** בלי גודל וללא פעולה (לא ניתנת למחיקה); אם קיימת לה גרסה חדשה שירדה, הגודל שלה נכלל בסיכום, והמחיקה הכללית מסירה אותה וחוזרת לגרסה המצורפת.
 - **`StorageSummary`:** `ProgressBar thin` מוצג רק כשיש מגבלה (`ratio = usage / cap`); בלי מגבלה רק הטקסט. מונה "מובנות" הוא מספר יחידות הבסיס.
 
@@ -222,7 +222,7 @@
 - **Store slice `content`** (חדש; `contentStore` ב-C-03): `{ manifest?: { contentVersion, units: Record<UnitId, { hash, size, audio: { hash, size } }> }, packs: Record<UnitId, PackState>, usageBytes, cap: number | null, cellular: boolean }`, כש-`PackState = { status: 'bundled'|'downloaded'|'downloading'|'queued'|'notDownloaded', progress?: number, version?: string, sizeBytes?: number, queuedReason?: 'wifi'|'network'|'cap'|'turn', lastError?: 'network'|'verify'|'noSpace'|'server', userRemoved?: boolean }`. Actions: `downloadUnit(unitId, { allowCellular? })`, `cancel(unitId)`, `deleteUnit(unitId)`, `deleteAllDownloaded()`, `setCellular(on)`, `setCap(bytes | null)`, `prefetch(reason)`, `checkManifest()`. Selector: `useUnitPackStatus(unitId)` (ל-`UnitPackBadge`).
 - **Endpoints (proposed; קבצים סטטיים, ללא אימות):** `GET /v1/content/manifest` (קטן, מטמון 5 דקות, `{ contentVersion, schemaVersion, minAppVersion, lexicon, units }`); `GET /content/units/uNN.<hash>.json`; `GET /content/audio/uNN.<hash>.bin`; `GET /content/lexicon.<hash>.json`. מבני ה-manifest כפי שב-[plan](../plans/2026-10-next-level.md) §3.4.
 - **מקומי:**
-  - קבצים: `FileSystem.documentDirectory/content/` (חבילות מאומתות, מחליפים אטומית; קבצי `.part` זמניים; קטעי שמע ב-`content/audio/`). **פר מכשיר, לא פר חשבון**: תוכן אינו נתוני משתמש, ולכן לא נמחק בהתנתקות.
+  - קבצים: `FileSystem.documentDirectory/content/` (חבילות מאומתות, מחליפים אטומית; קבצי `.part` זמניים; קטעי שמע בתיקיית המשנה `audio/`). **פר מכשיר, לא פר חשבון**: תוכן אינו נתוני משתמש, ולכן לא נמחק בהתנתקות.
   - טבלת `unit_packs(unit_id PRIMARY KEY, version_hash, status, size_bytes, audio_size_bytes, user_removed, last_error, updated_at)` במסד המכשיר.
   - `device_prefs` (לא מסונכרן, ADR 0007 §3): `contentCellular` (ברירת מחדל `false`), `storageCapBytes` (ברירת מחדל 500 MB; `null` = ללא הגבלה).
 - **Core (טהור, `now` מועבר):** `unitsToKeep(completedStepIds, currentStepId, courseIndex) → { completed, current, next }`; `packStatusView(packState, net)` לתצוגה; `formatBytes`.

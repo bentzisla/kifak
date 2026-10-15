@@ -50,7 +50,7 @@ tools/
   phone-build/            # Android release build + adb install on the owner's PC (prebuild only when the native fingerprint changes)
 docs/
 ```
-There is no `packages/ui`, `packages/speech` or `packages/db`: the design tokens and primitives live in `apps/mobile/src/ui`, speech in `apps/mobile/src/features/speech`, and the local SQLite schema and repo in `apps/mobile/src/data` (`db/`, `repo.*.ts`).
+There are no separate UI, speech or database packages: the design tokens and primitives live in `apps/mobile/src/ui`, speech in `apps/mobile/src/features/speech`, and the local SQLite schema and repo in `apps/mobile/src/data` (`db/`, `repo.*.ts`).
 
 **Rule:** `packages/core` holds all learning logic and is 100% unit-testable without a device. The app is a thin rendering shell over it.
 
