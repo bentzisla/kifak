@@ -62,3 +62,13 @@ Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8, historical): the 
 - Units 21-24 were generated ahead with the 13-word table; the 23 lines containing `رحت` or `قهوة` were remade with the new spellings before Ben heard them.
 
 - **Respelling table, 2026-10-15: 18 rows** (14 after u19). Rows 15-18 came from the u21 batch: `هو` (huwwa) and three guesses marked `"heard": false` (`هي`, `جديدة`, `شاطرة`) that nobody has listened to. There is no applied list for u21-u24, so none of those clips is in the app.
+
+## 9. Unit 21 (2026-10-15)
+
+- Ben stopped at line 29: **every final ة the course reads -e came out -a** (طويلة "tawila"). 66 words in this unit end in ֶה.
+- Single words, three spellings: `ِه` (kasra + ه) right in 4 of 6, `ي` and `ِة` worse. Became `--imala`; 79 lines of u21-u24 were remade.
+- In sentences `ِه` failed: v4 added "-hu" to every such word or said "-i" (`لطيفِه` "latifi"). With a sukun, **`ِهْ`**, 6 of 7 sentences were right; `--imala` now writes `ِهْ` (`text.mjs`, tests updated). 37 lines of u22-u24 were remade again.
+- Arrows in a comparison table were read as the word for arrow; `text.mjs` now sends ← as a comma.
+- Other fixes: `وَلَد` (read "wilid"), `البيتْ … والبابْ` in one line (an added "-u"), `شاطْرِهْ` and `جْدِيدِهْ` in the table. `ولونها` stayed "w-lonuha" in four spellings; that line keeps Azure.
+- A name or `أنا` at the start of a line is often followed by a pause, as if after a comma (u19, u21). Not addressed.
+- Result: 132 of 133 lines play ElevenLabs. Table: 19 rows.

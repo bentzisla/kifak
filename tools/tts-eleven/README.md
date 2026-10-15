@@ -24,7 +24,9 @@ Voices used so far: Hadi N (male) and Salma (female), see the plan, section 1.
 - `--text ar|ttsText`: `ar` (default) sends the authored Arabic; `ttsText` sends the vowelled respelling Azure gets (a `lines.json` entry then needs a `ttsText` field). Plain spelling was far better in v4 (plan, section 6).
 - `--respell <file>` (with `--text ar`): replaces a word by its table row's `send` spelling when the line's `heTranslit` contains the row's `heTranslit` word (a leading و / ו is handled). Use `tools/tts-eleven/respell.json`.
 - `--qaf` (with `--text ar`): writes ق as أ in a word whose `heTranslit` word, at the same position, has no ק. The course reads ق as a glottal stop; v4 often says q or g.
-- `--imala` (with `--text ar`): writes a final ة as ِه when the `heTranslit` word at the same position ends in e (ֶה or ֵה). v4 reads every final ة as -a; the course says -e.
+- `--imala` (with `--text ar`): writes a final ة as ِهْ (kasra, ه, sukun) when the `heTranslit` word at the same position ends in e (ֶה or ֵה). v4 reads every final ة as -a; the course says -e. Without the sukun (ِه) v4 adds -hu or says -i inside a sentence (u21).
+
+An arrow (←, in comparison tables) is always sent as a comma: v4 reads it as the word for arrow.
 
 `--qaf` and `--imala` only touch a line whose words line up with its `heTranslit` (same word count, and every Arabic word ending in ة opposite a word ending in ה or ת); table rows apply to any line.
 

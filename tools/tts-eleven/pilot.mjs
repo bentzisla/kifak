@@ -6,7 +6,7 @@
 // A row with "heard": false is a guess: the run ends by listing the clips that used one.
 // --qaf (with --text ar) also writes ق as أ in a word whose heTranslit word (same position) has no ק: the course
 // reads ق as a glottal stop, and v4 often says q or g.
-// --imala (with --text ar) writes a final ة as ِه (kasra + ه) when the heTranslit word at the same position ends in
+// --imala (with --text ar) writes a final ة as ِهْ (kasra, ه, sukun) when the heTranslit word at the same position ends in
 // e (ֶה or ֵה, a dagesh may sit between): v4 reads every final ة as -a, and the course says -e.
 // --qaf and --imala only touch a line whose words line up (see text.mjs); table rows apply to any line.
 // Needs ELEVENLABS_API_KEY with text-to-speech permission. Existing clips are skipped, so a rerun resumes.
