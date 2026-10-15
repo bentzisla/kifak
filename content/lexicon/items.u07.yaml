@@ -12,7 +12,7 @@ items:
     pos: pron
     msaContrast:
       ar: هذا
-      note: "`هذا` ספרותי; בדיבור: هاد"
+      note: "{ar:هذا} ספרותי; בדיבור: هاد"
     audio: []
     introducedIn: u07.l1
     tags:
@@ -29,7 +29,7 @@ items:
     pos: pron
     msaContrast:
       ar: هذه
-      note: "`هذه` ספרותי; בדיבור: هاي"
+      note: "{ar:هذه} ספרותי; בדיבור: هاي"
     audio: []
     introducedIn: u07.l1
     tags:
@@ -92,7 +92,7 @@ items:
     pos: noun
     msaContrast:
       ar: والدي
-      note: "`والدي` נשמע כמו ביוגרפיה כתובה"
+      note: "{ar:والدي} נשמע כמו ביוגרפיה כתובה"
     hearAlso:
       - ar: بابا
         heTranslit: בַּאבַּא
@@ -114,7 +114,7 @@ items:
     pos: noun
     msaContrast:
       ar: والدتي
-      note: "`والدتي` נשמע כמו ביוגרפיה כתובה"
+      note: "{ar:والدتي} נשמע כמו ביוגרפיה כתובה"
     hearAlso:
       - ar: ماما
         heTranslit: מַאמַא
@@ -206,7 +206,7 @@ items:
     pos: noun
     msaContrast:
       ar: عائلة / أسرة
-      note: "`عائلة` נשמע כמו כתבה; בדיבור: عيلة"
+      note: "{ar:عائلة} נשמע כמו כתבה; בדיבור: عيلة"
     audio: []
     introducedIn: u07.l2
     tags:
@@ -223,7 +223,7 @@ items:
     pos: noun
     msaContrast:
       ar: أولاد / أبناء
-      note: "`أبناء` ספרותי; בדיבור: ولاد"
+      note: "{ar:أبناء} ספרותי; בדיבור: ولاد"
     audio: []
     introducedIn: u07.l3
     tags:
@@ -247,7 +247,7 @@ items:
     pos: phrase
     msaContrast:
       ar: هل لديك أولاد؟
-      note: "`هل لديك` בכתב"
+      note: "{ar:هل لديك} בכתב"
     audio: []
     introducedIn: u07.l3
     tags:
@@ -451,7 +451,7 @@ items:
     pos: adj
     msaContrast:
       ar: صغير
-      note: "`صغير` ספרותי; בדיבור: زغير"
+      note: "{ar:صغير} ספרותי; בדיבור: زغير"
     audio: []
     introducedIn: u07.l5
     tags:
