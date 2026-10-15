@@ -244,6 +244,20 @@ describe('glossConcealFor', () => {
     const speak: Exercise = { kind: 'speak', target: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } };
     expect(glossConcealFor(speak, 'm')).toEqual({ meanings: [], translits: [], arabic: ['مرحبا'] });
   });
+
+  it('conceals every gender form of a typing answer (C8)', () => {
+    const ex: Exercise = {
+      kind: 'type_ar',
+      promptHe: 'מה שלומך?',
+      answers: ['كيفك'],
+      answersByGender: { m: ['كيفك'], f: ['كيفِك', 'شلونك'] },
+    };
+    const arabic = glossConcealFor(ex, 'm').arabic ?? [];
+    expect(arabic).toEqual(expect.arrayContaining(['كيفك', 'كيفِك', 'شلونك']));
+    expect(glossConcealFor(ex, 'f').arabic).toEqual(arabic);
+    const listen: Exercise = { kind: 'listen_type', audio: 'w.x', answers: ['كيفك'] };
+    expect(glossConcealFor(listen, 'm').arabic).toEqual(['كيفك']);
+  });
 });
 
 describe('choiceAnswerGloss', () => {

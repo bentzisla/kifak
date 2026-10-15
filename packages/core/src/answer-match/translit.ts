@@ -40,3 +40,18 @@ export function normalizeTranslit(s: string): string {
 export function stripHebrewForTiles(s: string): string {
   return s.replace(MARKS, '').replace(/[^\p{L}\p{N}]/gu, '');
 }
+
+const MARK_ONE = /[֑-ֽֿ-ׇ]/;
+const GERESH_ONE = /[׳'’`ʼ‘]/;
+
+/** The normalized characters of `s` with their source text (see `arabicUnits`): a letter keeps its niqqud and geresh. */
+export function translitUnits(s: string): { key: string; src: string }[] {
+  const clusters: string[] = [];
+  for (const c of Array.from(s)) {
+    const prev = clusters[clusters.length - 1];
+    const prevIsLetter = prev !== undefined && /[א-ת]/.test(prev);
+    if (prev !== undefined && (MARK_ONE.test(c) || (GERESH_ONE.test(c) && prevIsLetter))) clusters[clusters.length - 1] += c;
+    else clusters.push(c);
+  }
+  return clusters.map((src) => ({ key: normalizeTranslit(src) || ' ', src }));
+}

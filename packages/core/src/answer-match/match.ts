@@ -1,7 +1,7 @@
-import { normalizeArabic, collapseSpaces } from './arabic';
+import { arabicUnits, normalizeArabic, normalizeArabicCarrier } from './arabic';
 import { basOrderVariants, expandBasAnswers } from './bas-order';
-import { normalizeTranslit, stripHebrewForTiles } from './translit';
-import { diffChars, levenshtein, type DiffSegment } from './distance';
+import { normalizeTranslit, stripHebrewForTiles, translitUnits } from './translit';
+import { compactUnits, diffUnits, levenshtein, type DiffSegment } from './distance';
 
 export type Verdict = 'correct' | 'almost' | 'wrong';
 export type InputMode = 'ar' | 'translit';
@@ -18,24 +18,34 @@ export function allowedEdits(normalizedCandidate: string): number {
 }
 
 export function matchTyped(input: string, candidates: string[], mode: InputMode): TypedResult {
-  const norm = mode === 'ar' ? normalizeArabic : normalizeTranslit;
-  const typed = norm(input);
+  // Arabic is compared twice: ء-folded (ؤ ئ -> ء) and carrier-folded (ؤ -> و, ئ -> ي), so a hamza left out of the
+  // spelling (سوال for سؤال) is accepted; the smaller distance counts.
+  const norms = mode === 'ar' ? [normalizeArabic, normalizeArabicCarrier] : [normalizeTranslit];
+  const typedForms = norms.map((n) => n(input));
   let best: { candidate: string; distance: number; allowed: number } | undefined;
   const expanded = candidates.flatMap((c) => expandBasAnswers(c, mode));
   for (const candidate of expanded) {
-    const n = norm(candidate);
-    const distance = levenshtein(typed, n);
+    let distance = Infinity;
+    let allowed = 0;
+    norms.forEach((n, k) => {
+      const c = n(candidate);
+      const d = levenshtein(typedForms[k]!, c);
+      if (d < distance) {
+        distance = d;
+        allowed = allowedEdits(c);
+      }
+    });
     if (distance === 0) return { verdict: 'correct', matched: candidate };
-    const allowed = allowedEdits(n);
     if (distance <= allowed && (!best || distance < best.distance)) {
       best = { candidate, distance, allowed };
     }
   }
   if (best) {
+    const units = mode === 'ar' ? arabicUnits : translitUnits;
     return {
       verdict: 'almost',
       matched: best.candidate,
-      diff: diffChars(collapseSpaces(input), best.candidate),
+      diff: diffUnits(compactUnits(units(input)), compactUnits(units(best.candidate))),
     };
   }
   const first = candidates[0];

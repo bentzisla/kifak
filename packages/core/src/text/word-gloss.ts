@@ -303,7 +303,15 @@ export function glossConcealFor(exercise: Exercise, gender: Gender): GlossConcea
       return { meanings: [], translits: [...exercise.answers] };
     case 'type_ar':
     case 'listen_type':
-      return { meanings: [], translits: [...(exercise.answersTranslit ?? [])], arabic: [...exercise.answers] };
+      return {
+        meanings: [],
+        translits: [...(exercise.answersTranslit ?? [])],
+        // Every accepted form, including the per-gender ones (the learner's own gender picks which one is asked for).
+        arabic: [
+          ...exercise.answers,
+          ...(exercise.kind === 'type_ar' ? [...(exercise.answersByGender?.m ?? []), ...(exercise.answersByGender?.f ?? [])] : []),
+        ],
+      };
     case 'tile_build':
       return { meanings: [], translits: [], arabic: arabicForms(exercise.answer) };
     case 'translate_select':
