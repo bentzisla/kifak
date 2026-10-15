@@ -5,7 +5,7 @@ one the current android/ folder was generated from; otherwise Gradle rebuilds in
 
 Usage (PowerShell, from anywhere):
   powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
-                 [-ForcePrebuild] [-NoInstall] [-Arch arm64-v8a]
+                 [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-Arch arm64-v8a]
 
 versionCode = major*10000 + minor*100 + patch of app.json expo.version (1.9.5 -> 10905). The install is refused when the
 phone already has a higher versionCode; the app is never uninstalled (that wipes local progress).
@@ -17,7 +17,8 @@ param(
   [string]$Arch = 'arm64-v8a',
   [string]$JavaHome = 'C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot',
   [switch]$ForcePrebuild,
-  [switch]$NoInstall
+  [switch]$NoInstall,
+  [switch]$KeepDaemon
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
 $package = 'com.bentzisla.arabicduolingo'
@@ -93,12 +94,18 @@ Write-Host "version $version, versionCode $versionCode"
 
 Step 'gradle' {
   Push-Location $android
-  try { Run '.\gradlew.bat' @('assembleRelease', "-PreactNativeArchitectures=$Arch") } finally { Pop-Location }
+  try {
+    Run '.\gradlew.bat' @('assembleRelease', "-PreactNativeArchitectures=$Arch")
+    # A daemon started by this run holds this script's output pipe open (Windows handle inheritance): a caller that
+    # reads the output, such as an agent, would wait for hours. Stopping it also frees ~3 GB of RAM; the build cache
+    # in ~/.gradle keeps the next build fast.
+    if (-not $KeepDaemon) { & '.\gradlew.bat' --stop | Out-Null }
+  } finally { Pop-Location }
 }
 $apk = Join-Path $android 'app\build\outputs\apk\release\app-release.apk'
 
 if (-not $NoInstall) {
-  Step 'adb install' {
+  Step 'adb' {
     $devices = adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '\tdevice$' }
     if (-not $devices) { throw "No phone on adb (it drops off when it locks: re-enable Wireless debugging). APK: $apk" }
     $installed = adb shell dumpsys package $package | Select-String 'versionCode=(\d+)' | Select-Object -First 1
