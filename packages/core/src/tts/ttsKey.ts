@@ -24,10 +24,10 @@ export interface TtsText {
 
 /**
  * THE voice rule.
- *  - A dialogue line is spoken by its character: female -> Sana, male -> Taim (`speakerGender`).
+ *  - A dialogue line is spoken by its character: female -> Layla, male -> Taim (`speakerGender`).
  *  - A male character with a ج line anywhere in the same dialogue speaks ALL his lines with Rami (`dialogueJiimVoice`),
  *    because Taim cannot say ج: otherwise the learner hears two voices for one character.
- *  - Everything else is Taim, except a female-addressee (`byGender.f`) variant, which is Sana (`femaleAddressee`).
+ *  - Everything else is Taim, except a female-addressee (`byGender.f`) variant, which is Layla (`femaleAddressee`).
  */
 export function chooseVoice(ctx: { speakerGender?: TtsGender; femaleAddressee?: boolean; dialogueJiimVoice?: boolean }): TtsVoice {
   if (ctx.speakerGender === 'm' && ctx.dialogueJiimVoice) return TTS_VOICE_MALE_JIIM;

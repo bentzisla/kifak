@@ -31,7 +31,6 @@ describe('learningReport', () => {
       coreLearned: 0,
       coreRetention: null,
       coreAtRisk: 0,
-      productionShare: null,
       accuracyWeek: null,
       band: null,
     });
@@ -146,38 +145,6 @@ describe('learningReport', () => {
     });
 
     expect(result.strengthenedWeek).toBe(2); // word1 and word2
-  });
-
-  it('calculates production share from sessions with skill tags', () => {
-    const events: SyncEvent[] = [
-      {
-        id: 'sess1',
-        type: 'session',
-        createdAt: '2026-10-04T10:00:00Z',
-        sessionKind: 'lesson',
-        completedStep: true,
-        localDay: '2026-10-04',
-        xp: 20,
-        accuracy: 0.8,
-        reviews: [
-          { itemId: 'w1', grade: 'good', at: '2026-10-04T10:00:00Z', skill: 'production' },
-          { itemId: 'w2', grade: 'good', at: '2026-10-04T10:00:00Z', skill: 'production' },
-          { itemId: 'w3', grade: 'good', at: '2026-10-04T10:00:00Z', skill: 'recognition' },
-          { itemId: 'w4', grade: 'good', at: '2026-10-04T10:00:00Z' }, // No skill
-        ],
-      },
-    ];
-
-    const result = learningReport({
-      cards: {},
-      importanceOf: mockImportanceOf,
-      events,
-      weekFirst,
-      weekLast,
-      now: baselineNow,
-    });
-
-    expect(result.productionShare).toBeCloseTo(2 / 3); // 2 out of 3 with skill tags are production
   });
 
   it('calculates accuracy band for lesson/review/checkpoint sessions', () => {
@@ -350,8 +317,7 @@ describe('learningReport', () => {
 
     // Accuracy should be null (no lesson/review/checkpoint sessions)
     expect(result.accuracyWeek).toBeNull();
-    // But reviews should count for strengthened and production
+    // But reviews should count for strengthened
     expect(result.strengthenedWeek).toBe(2);
-    expect(result.productionShare).toBe(0.5); // 1 production out of 2 with skills
   });
 });

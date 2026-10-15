@@ -13,7 +13,7 @@ import { bundledSlots } from './packs/baseline';
  * course, APP_BUNDLE=section1 only Section 0/1 units). Everything else works off `bundledUnitIds` and the pack loader.
  */
 const read = (name: string): { text: string; course: CourseBundle } => {
-  const text = readFileSync(fileURLToPath(new URL(`../../../../generated/content/${name}`, import.meta.url)), 'utf8');
+  const text = readFileSync(fileURLToPath(new URL(`../../../../generated/content/${name}`, import.meta.url).href), 'utf8');
   return { text, course: JSON.parse(text) as CourseBundle };
 };
 const ids = (c: CourseBundle) => c.units.map((u) => u.id);

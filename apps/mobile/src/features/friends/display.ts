@@ -5,7 +5,7 @@
  * Days are the FRIEND's local days, the viewer's `today` is the viewer's, so every rule is tolerant by a day.
  * Nothing in here ranks by XP: a list is sorted by recent activity only; the one place that reads XP is the day bars of one profile.
  */
-import { addLocalDays, dayDiff, levelEstimate, weekdaySun0, type Level, type LevelSection, type LocalDay } from '@app/core';
+import { addLocalDays, dayDiff, levelEstimate, parseStepId, unitIdOfLessonId, weekdaySun0, type Level, type LevelSection, type LocalDay } from '@app/core';
 import type { FriendRow, RecentDay } from '@app/sync-protocol';
 
 import { ltr } from '../account/format';
@@ -204,9 +204,9 @@ export type CourseIndex = {
 
 /** `lesson:u07.l3`, `checkpoint:u05` and `unittest:u08` all name a unit. */
 export function unitIdOfStep(stepId: string | null): string | null {
-  if (!stepId) return null;
-  const m = /^(?:lesson|checkpoint|unittest):([a-z0-9]+)/.exec(stepId);
-  return m ? m[1]! : null;
+  const parsed = stepId ? parseStepId(stepId) : undefined;
+  if (!parsed) return null;
+  return (parsed.kind === 'lesson' ? unitIdOfLessonId(parsed.lessonId) : parsed.unitId) ?? null;
 }
 
 export type UnitInfo = {

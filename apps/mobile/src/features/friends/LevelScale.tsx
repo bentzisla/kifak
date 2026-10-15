@@ -1,4 +1,4 @@
-import { LEVELS } from '@app/core';
+import { SCALE_LEVELS } from '@app/core';
 import { View } from 'react-native';
 
 import { AppText, Icon, useTheme } from '@/ui';
@@ -11,13 +11,14 @@ export const levelText = (s: string): string => ltr(s);
 
 /**
  * The five-level scale (Pre-A1 to B2) with a marker at `position`, as in the learner's own level map but without the
- * explanations and the time estimate: it only says where this person is. Position 0 to 4.
+ * explanations and the time estimate: it only says where this person is. Position 0 to B2 (4); a learner past B2 sits at the end.
  */
 export function LevelScale({ level, position }: { level: string; position: number }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const p = Math.max(0, Math.min(4, position));
-  const ratio = p / 4;
+  const top = SCALE_LEVELS.length - 1;
+  const p = Math.max(0, Math.min(top, position));
+  const ratio = p / top;
   return (
     <View accessible accessibilityLabel={copy.profile.levelA11y(level)} style={{ gap: theme.space.s3 }} testID="friend-level-scale">
       <View style={{ paddingHorizontal: '10%' }}>
@@ -29,7 +30,7 @@ export function LevelScale({ level, position }: { level: string; position: numbe
         </View>
       </View>
       <View style={{ flexDirection: 'row' }}>
-        {LEVELS.map((lv, i) => {
+        {SCALE_LEVELS.map((lv, i) => {
           const reached = p >= i;
           const isCurrent = lv === level;
           return (

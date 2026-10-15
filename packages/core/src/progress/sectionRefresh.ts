@@ -1,6 +1,6 @@
 import { stepIdOf } from '../sync/stepId';
 import type { StepId } from '../sync/types';
-import type { PathStep } from './path';
+import { unitOfStep, type PathStep } from './path';
 
 /*
  * The section refresh gate (ADR 0009 §3, amended 2026-10-10): at the end of a section the learner refreshes the items
@@ -13,11 +13,6 @@ import type { PathStep } from './path';
 /** The section a unit belongs to (`course.sections[].units`), or undefined for a unit the course does not list. */
 export type SectionOf = (unitId: string) => number | undefined;
 
-/** The unit a path step belongs to: `u05.l3` -> `u05`, a checkpoint -> its unit. */
-export function unitIdOfStep(step: PathStep): string {
-  return step.kind === 'lesson' ? step.lessonId.split('.')[0]! : step.unitId;
-}
-
 /**
  * The boundary the learner stands on: the section whose last step they just completed, when the next step opens a new
  * section (or the path is finished). A finished refresh is recorded against `stepId`, the step that ends the section,
@@ -29,10 +24,12 @@ export type SectionBoundary = { sectionId: number; stepId: StepId; endOfPath: bo
 export function sectionBoundary(steps: readonly PathStep[], nextIndex: number, sectionOf: SectionOf): SectionBoundary | undefined {
   const prev = steps[nextIndex - 1];
   if (!prev) return undefined;
-  const sectionId = sectionOf(unitIdOfStep(prev));
+  const prevUnit = unitOfStep(prev);
+  const sectionId = prevUnit === undefined ? undefined : sectionOf(prevUnit);
   if (sectionId === undefined) return undefined;
   const next = steps[nextIndex];
-  if (next && sectionOf(unitIdOfStep(next)) === sectionId) return undefined;
+  const nextUnit = next ? unitOfStep(next) : undefined;
+  if (next && nextUnit !== undefined && sectionOf(nextUnit) === sectionId) return undefined;
   return { sectionId, stepId: stepIdOf(prev), endOfPath: !next };
 }
 

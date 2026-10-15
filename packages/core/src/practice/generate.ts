@@ -1,6 +1,7 @@
 import type { ArText, Exercise, ItemId, LexiconItem } from '@app/content-schema';
 import { normalizeArabic } from '../answer-match';
 import { allForms } from '../engine/answers';
+import { HEBREW_MARKS } from '../text/hebrew';
 import { hash, rng, shuffle } from './rng';
 
 /**
@@ -58,11 +59,9 @@ interface Pool {
 
 const poolCache = new WeakMap<object, Pool>();
 
-const HE_MARKS = /[֑-ׇ]/g;
-
 /** Hebrew meaning for comparison: niqqud and punctuation (incl. `{m|f}` markup) removed, spaces collapsed. */
 function normalizeHe(s: string): string {
-  return s.replace(HE_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  return s.replace(HEBREW_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
 /**

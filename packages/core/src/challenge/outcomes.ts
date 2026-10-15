@@ -7,6 +7,11 @@ export interface SkillOutcome {
   firstTryCorrect: boolean;
   /** 0.5 for self-graded speaking ("I said it right"), else 1. */
   weight: number;
+  /**
+   * The outcome came from a production exercise (`isProductionKind`), which `skill` alone cannot say: dictation
+   * (`listen_type`) is skill `listening` but still production. Absent (older callers): `skill === 'production'`.
+   */
+  production?: boolean;
 }
 
 /** Fold a lesson's skill outcomes into the challenge state, in order, with `recordOutcome`. */

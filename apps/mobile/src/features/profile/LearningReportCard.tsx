@@ -6,7 +6,7 @@ import { useLearningReport } from './useLearningReport';
 
 /**
  * Weekly learning report card showing metrics for words strengthened,
- * core-word retention, production share, and accuracy band.
+ * core-word retention, and accuracy band.
  */
 export function LearningReportCard() {
   const report = useLearningReport();
@@ -18,7 +18,6 @@ export function LearningReportCard() {
   const hasData =
     report.strengthenedWeek > 0 ||
     report.coreRetention !== null ||
-    report.productionShare !== null ||
     report.accuracyWeek !== null;
 
   return (
@@ -60,19 +59,7 @@ export function LearningReportCard() {
             </View>
           )}
 
-          {/* Row 3: Production Share (if not null) */}
-          {report.productionShare !== null && (
-            <View style={{ minWidth: '40%', gap: 4 }}>
-              <AppText variant="heH2" testID="report-production">
-                {ltr(`${Math.round(report.productionShare * 100)}%`)}
-              </AppText>
-              <AppText variant="heSmall" color="textSecondary">
-                תרגילי הפקה השבוע
-              </AppText>
-            </View>
-          )}
-
-          {/* Row 4: Accuracy (if not null) */}
+          {/* Row 3: Accuracy (if not null) */}
           {report.accuracyWeek !== null && (
             <View style={{ minWidth: '40%', gap: 4 }}>
               <AppText variant="heH2" testID="report-accuracy">

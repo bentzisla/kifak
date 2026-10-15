@@ -2,7 +2,7 @@ import { dailyGoalProgress, lessonNameHe, lessonTypeTagHe, type ContinueAction, 
 
 /**
  * Minutes shown on the Continue hero. A rough, honest estimate per kind of step, not measured: a lesson is 12-16
- * exercises, a review or the end-of-section refresh is a short mixed set, a speaking checkpoint is longer.
+ * exercises, the end-of-section refresh is a short mixed set, a speaking checkpoint is longer.
  */
 export const LESSON_MINUTES = 5;
 export const REVIEW_MINUTES = 3;
@@ -15,7 +15,6 @@ export function heroMinutes(step: HeroStep): number {
   switch (step) {
     case 'checkpoint':
       return CHECKPOINT_MINUTES;
-    case 'review':
     case 'refresh':
       return REVIEW_MINUTES;
     default:
@@ -27,7 +26,7 @@ export function heroMinutes(step: HeroStep): number {
 export const HERO_CAPTION = 'השיעור הבא';
 
 /**
- * The card's headline: "שיעור 3 · מילים חדשות", "אתגר דיבור", "חזרה קצרה" or "רענון סוף הסקשן" (the `refresh` action,
+ * The card's headline: "שיעור 3 · מילים חדשות", "אתגר דיבור" or "רענון סוף הסקשן" (the `refresh` action,
  * or `opts.refresh` for a caller that decided the refresh comes first itself).
  */
 export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; lessonType?: LessonTypeHe } = {}): string {
@@ -38,8 +37,6 @@ export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; les
     }
     case 'checkpoint':
       return 'אתגר דיבור';
-    case 'review':
-      return 'חזרה קצרה';
     case 'refresh':
       return 'רענון סוף הסקשן';
     case 'finished':
@@ -52,7 +49,9 @@ export function heroSubtitle(step: HeroStep, opts: { unitNumber?: number; refres
   const minutes = `כ-${heroMinutes(step)} דק׳`;
   const first =
     step === 'refresh' && opts.refreshCount !== undefined
-      ? `${opts.refreshCount} מילים שלא תרגלתם מזמן`
+      ? opts.refreshCount === 1
+        ? 'מילה אחת שלא תרגלתם מזמן'
+        : `${opts.refreshCount} מילים שלא תרגלתם מזמן`
       : opts.unitNumber !== undefined
         ? `יחידה ${opts.unitNumber}`
         : undefined;

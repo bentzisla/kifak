@@ -1,3 +1,4 @@
+import { compareText } from '../sync/order';
 import { isDue, retrievability, type CardJson } from './fsrs';
 import { PRIORITY_WEIGHT, priorityWeight, type Importance, type ImportanceOf } from './importance';
 import { isMastered } from './mastery';
@@ -49,7 +50,7 @@ export function rankByNeglect(states: readonly ItemState[], now: Date, importanc
         b.score - a.score ||
         gradedReviews(a.s.card) - gradedReviews(b.s.card) ||
         Date.parse(a.s.card.due) - Date.parse(b.s.card.due) ||
-        a.s.itemId.localeCompare(b.s.itemId),
+        compareText(a.s.itemId, b.s.itemId),
     )
     .map((x) => x.s);
 }

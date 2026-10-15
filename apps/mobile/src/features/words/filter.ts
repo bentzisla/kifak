@@ -1,7 +1,7 @@
+import { HEBREW_MARKS } from '@app/core';
+
 /** Arabic harakat (U+064B–U+065F), the dagger alef (U+0670) and tatweel (U+0640). */
 const ARABIC_MARKS = /[ً-ٰٟـ]/g;
-/** Hebrew points and cantillation marks (U+0591–U+05C7), so niqqud never decides a match. */
-const HEBREW_MARKS = /[֑-ׇ]/g;
 
 export const stripArabicMarks = (s: string) => s.replace(ARABIC_MARKS, '');
 
