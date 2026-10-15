@@ -325,7 +325,7 @@ items:
     note: נשמע כמו ברכה בטלוויזיה
   hearAlso:
   - ar: صحّتين وعافية
-    heTranslit: צַחְתֵין וְעַאפְיֶה
+    heTranslit: צַחְתֵין וּעַאפְיֶה
     region: בכל מקום
   audio: []
   introducedIn: u09.l3
@@ -514,15 +514,8 @@ items:
   kind: chunk
   importance: 1
   text:
-    ar: الحساب لو سمحت / لو سمحتِ
-    heTranslit: אִלְחִסַאב, לַו סַמַחְתּ / סַמַחְתִּי
-    byGender:
-      m:
-        ar: الحساب لو سمحت
-        heTranslit: אִלְחִסַאב, לַו סַמַחְתּ
-      f:
-        ar: الحساب لو سمحتِ
-        heTranslit: אִלְחִסַאב, לַו סַמַחְתִּי
+    ar: الحساب لو سمحت
+    heTranslit: אִלְחִסַאב, לַו סַמַחְתּ
   he:
   - החשבון, בבקשה
   pos: phrase

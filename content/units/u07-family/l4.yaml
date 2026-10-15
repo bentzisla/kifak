@@ -121,7 +121,7 @@ exercises:
     promptHe: זה אחי וזאת אחותי
     answer:
       ar: هاد أخوي وهاي أختي
-      heTranslit: הַאד אַח'וּי וְהַאי אֻח'ְתִי
+      heTranslit: הַאד אַח'וּי וּהַאי אֻח'ְתִי
     distractors:
       - أخوك
       - أخوه

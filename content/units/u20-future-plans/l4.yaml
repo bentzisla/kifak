@@ -29,7 +29,7 @@ exercises:
 - kind: intro_card
   item: c.boo3dak
 - kind: tip_card
-  titleHe: מחרתיים זה بعد بكرا
+  titleHe: מחרתיים זה {ar:بعد بكرا}
   bodyHe: |-
     {ar:بكرا} פירושו "מחר", ו-{ar:بعد بكرا} פירושו "מחרתיים".
     {ar:الأسبوع الجاي} פירושו "שבוע הבא".

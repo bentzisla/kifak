@@ -85,6 +85,8 @@ exercises:
   promptHe: הלכתי כדי לנוח
   answers:
   - رحت عشان أرتاح
+  - أنا رحت عشان أرتاح
+  - عشان أرتاح رحت
 - kind: speak
   target:
     ar: رحت عشان أشوف أخوي.

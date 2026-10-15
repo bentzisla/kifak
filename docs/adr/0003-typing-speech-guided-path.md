@@ -1,6 +1,6 @@
 # ADR 0003 · Restore typing and speech recognition, guided path instead of "everything unlocked"
 
-- Status: **accepted** (Ben, 2026-10-01). §3 (Continue priority, checkpoints) is amended by [ADR 0008](0008-retention-and-challenge.md).
+- Status: **accepted** (Ben, 2026-10-01). §2 (the `stt-proxy` path) is replaced by [ADR 0004](0004-on-device-speech-recognition.md) (device recognizer, no backend). §3 (Continue priority) is amended by [ADR 0008](0008-retention-and-challenge.md) and [ADR 0009](0009-refresh-unseen-items.md): Continue is now the section-refresh gate, then the next lesson, then the unit's checkpoint; **there is no due-review step** (withdrawn 2026-10-07).
 - Amends: [ADR 0002](0002-v1-reliability-first.md). The three rows below replace the matching rows there. Everything else in 0002 still holds.
 
 ## 1. Typing exercises are back (`type_ar`, `listen_type`)
@@ -18,7 +18,7 @@
 ## 3. Guided path: the app decides what to learn next
 - The Learn screen is **one fixed, linear path** (sections → units → lessons in curriculum order). Only the **next lesson** is available. Later lessons are locked, and completed lessons can be replayed.
 - A single prominent **"Continue"** button always starts the right next step, in priority order:
-  1. A due SRS review, once 10 or more items are due.
+  1. A due SRS review, once 10 or more items are due. *(Withdrawn: replaced by the section-refresh gate, [ADR 0009](0009-refresh-unseen-items.md) §2–§3.)*
   2. Otherwise the next lesson on the path.
   3. Otherwise, at the end of a unit, its checkpoint.
 

@@ -22,10 +22,10 @@ exercises:
 - kind: intro_card
   item: w.bayd
 - kind: tip_card
-  titleHe: האות {ar:ض} נשמעת כמו צ
+  titleHe: האות {ar:ض} מקבילה ל-צ
   bodyHe: |-
-    האות {ar:ض} נשמעת כמו צ בעברית.
-    {ar:بيض} (בֵּיצ', ביצים) נשמעת כמעט כמו בעברית: ביצ.
+    האות {ar:ض} היא ד "כבדה" (בתעתיק של הקורס: צ').
+    בעברית המקבילה היא צ: {ar:بيض} (בֵּיצ') ↔ ביצים.
   examples:
   - ar: بيض
     heTranslit: בֵּיצ'
@@ -84,7 +84,7 @@ exercises:
   promptHe: אני רוצה לאכול ביצים ולחם
   answer:
     ar: بدّي آكل بيض وخبز
-    heTranslit: בִּדִּי אַאכוֹל בֵּיצ' וְח'ֻבְּז
+    heTranslit: בִּדִּי אַאכוֹל בֵּיצ' וּח'ֻבְּז
   distractors:
   - حمّص
   - مع
@@ -93,11 +93,11 @@ exercises:
   promptHe: אני רוצה לאכול סלט וחומוס
   answer:
     ar: بدّي آكل سلطة وحمّص
-    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וְחֻמֻּצ
+    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ
   distractors:
   - خبز
   - جبنة
-  - أكل
+  - شاي
 - kind: type_translit
   prompt:
     ar: أكل
