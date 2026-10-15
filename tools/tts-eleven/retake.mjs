@@ -6,6 +6,7 @@
 // Several entries may name the same key; take numbers continue after the files already there.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { speak, requireVoices } from './request.mjs';
 import { makeTextOf, textOptions } from './text.mjs';
 
 const args = process.argv.slice(2);
@@ -14,7 +15,11 @@ const opt = (name) => {
   return i < 0 ? undefined : args[i + 1];
 };
 const [linesPath, takesPath, outDir] = args;
-const voices = { m: opt('m'), f: opt('f') };
+const voices = requireVoices({ m: opt('m'), f: opt('f') });
+if (!linesPath || !takesPath || !outDir || [linesPath, takesPath, outDir].some((a) => a.startsWith('--'))) {
+  throw new Error('usage: retake.mjs <lines.json> <takes.json> <out dir> --m <voice id> --f <voice id>');
+}
+const model = opt('model') ?? 'eleven_v4';
 const textOf = makeTextOf(textOptions(args, opt));
 const key = process.env.ELEVENLABS_API_KEY;
 if (!key) throw new Error('ELEVENLABS_API_KEY is not set');
@@ -30,20 +35,15 @@ for (const w of wanted) {
   const text = w.text ?? textOf(line).text;
   for (let i = 0; i < (w.takes ?? 2); i += 1) {
     const n = readdirSync(outDir).filter((f) => f.startsWith(`${w.key}.t`) && f.endsWith('.mp3')).length + 1;
-    const res = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${voices[line.gender]}?output_format=mp3_44100_64`,
-      {
-        method: 'POST',
-        headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
-        body: JSON.stringify({ text, model_id: opt('model') ?? 'eleven_v4' }),
-      },
-    );
-    if (!res.ok) {
-      console.error(`${w.key} ${text}: ${res.status} ${(await res.text()).slice(0, 300)}`);
+    let audio;
+    try {
+      ({ audio } = await speak({ voice: voices[line.gender], text, model, key }));
+    } catch (e) {
+      console.error(`${w.key} ${text}: ${e.message}`);
       process.exit(1);
     }
     const file = `${w.key}.t${n}.mp3`;
-    writeFileSync(join(outDir, file), Buffer.from(await res.arrayBuffer()));
+    writeFileSync(join(outDir, file), audio);
     log.push({ key: w.key, take: n, file, text });
     console.log(`${file}  ${text}`);
   }

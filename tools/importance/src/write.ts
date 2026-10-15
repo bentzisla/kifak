@@ -1,7 +1,7 @@
 /**
  * Minimal text edits of lexicon YAML: an `importance: N` line right after each item's `kind:` line.
  * The files are never parsed and re-serialized, so the diff is one line per item. Running it twice
- * changes nothing.
+ * changes nothing. Existing `importance:` lines (hand-curated tiers) are kept unless `force` is set.
  */
 
 export interface ApplyResult {
@@ -10,16 +10,24 @@ export interface ApplyResult {
   seen: string[];
   /** Ids whose importance line was inserted or changed. */
   changed: string[];
+  /** Ids that already had a different `importance` line and were left alone (not `force`). */
+  kept: string[];
+}
+
+export interface ApplyOptions {
+  /** Overwrite an existing `importance:` line with the drafted tier. Default: only fill items that have none. */
+  force?: boolean;
 }
 
 const ITEM_START = /^(\s*)- id:\s*['"]?([^'"\s#]+)['"]?\s*(?:#.*)?$/;
 
-export function applyImportance(text: string, tiers: ReadonlyMap<string, number>): ApplyResult {
+export function applyImportance(text: string, tiers: ReadonlyMap<string, number>, options: ApplyOptions = {}): ApplyResult {
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
   const lines = text.split(eol);
   const out: string[] = [];
   const seen: string[] = [];
   const changed: string[] = [];
+  const kept: string[] = [];
 
   let i = 0;
   while (i < lines.length) {
@@ -47,8 +55,12 @@ export function applyImportance(text: string, tiers: ReadonlyMap<string, number>
       const existing = block.findIndex((l, j) => j > 0 && l.startsWith(`${keyIndent}importance:`));
       if (existing >= 0) {
         if (block[existing] !== wanted) {
-          block[existing] = wanted;
-          changed.push(id);
+          if (options.force) {
+            block[existing] = wanted;
+            changed.push(id);
+          } else {
+            kept.push(id);
+          }
         }
       } else {
         block.splice(kindAt + 1, 0, wanted);
@@ -58,5 +70,5 @@ export function applyImportance(text: string, tiers: ReadonlyMap<string, number>
     out.push(...block);
     i = end;
   }
-  return { text: out.join(eol), seen, changed };
+  return { text: out.join(eol), seen, changed, kept };
 }
