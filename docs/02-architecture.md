@@ -1,14 +1,14 @@
 # 02 · Technical Architecture
 
-Status: **baseline (2026-10), updated for [ADR 0004](adr/0004-on-device-speech-recognition.md), [ADR 0007](adr/0007-accounts-backend-sync-friends.md), [ADR 0008](adr/0008-retention-and-challenge.md), [ADR 0009](adr/0009-refresh-unseen-items.md) and the audit [plans/2026-10-audit.md](plans/2026-10-audit.md)**. Changes to anything marked 🔒 require an ADR in `docs/adr/`.
+Status: **baseline (2026-10), updated for ADR 0004 and ADRs 0007–0014 ([adr/](adr/)) and the audit [plans/2026-10-audit.md](plans/2026-10-audit.md); checked against the code on 2026-10-15**. Changes to anything marked 🔒 require an ADR in `docs/adr/`.
 
 ## 1. Stack decisions
 
 | Layer | Choice | Why |
 |---|---|---|
-| App 🔒 | **React Native + Expo (latest SDK), TypeScript strict, New Architecture** | One codebase for iOS/Android, EAS Build/Submit for store pipelines, OTA updates for JS; mature RTL support. |
+| App 🔒 | **React Native + Expo (latest SDK), TypeScript strict, New Architecture** | One codebase for iOS/Android; mature RTL support. Android release APKs are built on the owner's PC with Gradle (`tools/phone-build`); EAS Build/Submit and OTA updates (`expo-updates`) are **not set up** (no `eas.json`). |
 | Navigation | Expo Router (file-based) | Deep links, typed routes. |
-| Animation / "juice" | Reanimated 3+, Gesture Handler, expo-haptics; static character illustrations (SVG/PNG). Rive and Skia are **later** (ADR 0002) | Smooth, low-risk feel at 60fps on the UI thread. |
+| Animation / "juice" | Reanimated 4 (with `react-native-worklets`), Gesture Handler, expo-haptics; static character illustrations (SVG/PNG). Rive and Skia are **later** (ADR 0002) | Smooth, low-risk feel at 60fps on the UI thread. |
 | Styling | Design tokens in `apps/mobile/src/ui/tokens.ts` (spec: docs/03) over plain React Native `StyleSheet`, read through `useTheme()` | Dark mode; dynamic type. No Unistyles/NativeWind. |
 | State | Zustand (UI/session), split into slices | Small, testable. Server data (friends) is cached per account. |
 | Local data 🔒 | **expo-sqlite + Drizzle ORM**, one database file per account (+ guest) | Source of truth for the UI. Progress is stored as immutable events (sessions, baseline, prefs); cards, path, streak and XP are derived (ADR 0007 §3). Web: per-account `localStorage` namespaces. |
@@ -17,12 +17,12 @@ Status: **baseline (2026-10), updated for [ADR 0004](adr/0004-on-device-speech-r
 | Accounts 🔒 | **Optional Sign in with Google** (OIDC ID token verified by the Worker; own access + rotating refresh tokens; `expo-secure-store`). Native: `react-native-nitro-google-signin` (Credential Manager); web: Google Identity Services. Apple sign-in before an iOS store build | ADR 0007 §1. |
 | Speech recognition (optional) | Device recognizer via `expo-speech-recognition` (ADR 0004); see §5. User can turn it off; "I said it right" always accepts | Levantine-locale support without ever blocking the learner. |
 | Speaking fallback | **Record & compare** (expo-audio, local playback next to the native recording) when STT is off, offline, errors or times out (3 s) | Works offline. |
-| Audio | Pre-generated clips: Azure neural TTS (`tools/tts-azure`) for everything, with ElevenLabs clips (`tools/tts-eleven`, piloted unit by unit) overwriting the Azure mp3 of the same key. Section 1 bundled, later units in per-unit audio packs; expo-audio, one shared player. **No device-voice fallback**: a missing clip is silent, because the phone's Arabic voice reads script as MSA | Offline after download; app size stays small. `tts:generate --revoice-*` / `--prune` can revert an ElevenLabs clip (see `tools/tts-azure/README.md`). |
-| AI conversation (later) | Edge Function → Claude API, strict dialect system prompt + MSA-guard post-filter | Free practice with characters. |
+| Audio | Pre-generated clips: Azure neural TTS (`tools/tts-azure`) for everything, with ElevenLabs clips (`tools/tts-eleven`, piloted unit by unit) overwriting the Azure mp3 of the same key. What the binary bundles is set by `APP_BUNDLE` at `pnpm build-content`: `full` (the default, used for phone builds) bundles every unit with its audio (APK about 100 MB); `section1` bundles Sections 0–1 and leaves later units to per-unit packs downloaded from the Worker. expo-audio, one shared player. **No device-voice fallback**: a missing clip is silent, because the phone's Arabic voice reads script as MSA | Offline after download; app size stays small. `tts:generate --revoice-*` / `--prune` can revert an ElevenLabs clip (see `tools/tts-azure/README.md`). |
+| AI conversation (later) | A Worker route → Claude API (key only on the server), strict dialect system prompt + MSA-guard post-filter | Free practice with characters. |
 | Analytics | **None in v1** (ADR 0002) | Fewer SDKs and privacy forms. |
 | Crash/perf | Own error reports: the app posts scrubbed reports (no user or device id) to `POST /v1/client-errors`, which only writes Workers Logs; a daily GitHub Actions job alerts at 70% of the D1/Workers free limits | No third-party crash SDK (R-03; privacy, ADR 0007 §7). |
 | Reminders | expo-notifications, **local** scheduled notification only | No push server. |
-| CI/CD | GitHub Actions + EAS Build/Submit/Update; `wrangler deploy` for the Worker (when `vars.CF_DEPLOY == '1'`) | Lint, typecheck, tests, content validation, store builds, backend deploy. |
+| CI/CD | GitHub Actions: `ci.yml` (job `check`: validate-content, build-content, typecheck, test; job `e2e-web`; job `deploy-api` runs `wrangler deploy` when `vars.CF_DEPLOY == '1'`) and `quota.yml` (daily free-tier check). No lint step and no store pipeline. **Actions are currently blocked by the account's billing**, so the merge gate is the local check (its four parts) and the Worker is deployed from the owner's PC | Content validation, typecheck, tests, web e2e, backend deploy. |
 | Web app | Expo web export served by the Worker, installable from Safari (ADR 0007 §5) | iPhone users until an iOS store build exists. |
 
 ## 2. Monorepo layout (pnpm workspaces; no Turborepo)
@@ -30,6 +30,7 @@ Status: **baseline (2026-10), updated for [ADR 0004](adr/0004-on-device-speech-r
 ```
 apps/
   mobile/                 # Expo app (Expo Router: src/app, src/ui tokens + primitives, src/data stores/repo/sync, src/features/*)
+    e2e/                  # Playwright scripts against the web export (*.web.mjs)
 packages/
   core/                   # PURE TS, no RN imports: lesson engine, answer-match, SRS adapter, XP/streak rules
   content-schema/         # Zod schema mirroring docs/05-content-schema.md + generated TS types
@@ -46,6 +47,7 @@ tools/
   unit-pack/              # import/export a whole unit as one .pack.yaml
   tts-azure/              # Azure neural TTS clips -> apps/mobile/assets/audio/tts
   tts-eleven/             # ElevenLabs clips (piloted per unit, overwrite the Azure file of the same key)
+  phone-build/            # Android release build + adb install on the owner's PC (prebuild only when the native fingerprint changes)
 docs/
 ```
 There is no `packages/ui`, `packages/speech` or `packages/db`: the design tokens and primitives live in `apps/mobile/src/ui`, speech in `apps/mobile/src/features/speech`, and the local SQLite schema and repo in `apps/mobile/src/data` (`db/`, `repo.*.ts`).
@@ -55,23 +57,31 @@ There is no `packages/ui`, `packages/speech` or `packages/db`: the design tokens
 ## 3. Lesson engine (packages/core)
 
 ```
-LessonSession = buildSession(lesson, srsState, userPrefs)
-  1. Take authored exercises.
-  2. Apply prefs: "can't speak now" → skip speak* exercises; "can't listen now" → skip listen* exercises. Skipping only, no substitution.
-  (ADR 0008 replaces the old "exactly as authored" rule with three bounded additions: up to 3 interleaved due
-   reviews at the start of a lesson, whitelisted difficulty transforms from the challenge controller, and per-item
-   transliteration fading. Generated exercises are single-item reviews built from lexicon data only.)
-session.submit(answer) → { verdict: correct | almost | wrong, feedback, correctAnswer }
-  - wrong → exercise re-queued at end (Duolingo pattern), item lapse recorded in FSRS.
-session.finish() → { xp, accuracy, newItemsLearned, srsUpdates[], events[] }
+state = createSession(lesson, prefs, opts)          // packages/core/src/engine/session.ts; immutable state
+  1. Take the authored exercises.
+  2. Apply prefs: "can't speak now" → skip speak* exercises; "can't listen now" → skip listen* exercises. Skipping only,
+     no substitution (skipSpeakingFromHere / skipListeningFromHere do the same mid-lesson).
+  (ADR 0008 replaces the old "exactly as authored" rule with three bounded additions: up to 3 warm-up reviews at the
+   start of a lesson (WARMUP_MAX_EXERCISES), whitelisted difficulty transforms from the challenge controller, and
+   per-item transliteration fading. Generated exercises are single-item reviews built from lexicon data only.)
+current(state) → the exercise to show; submit(state, answer) → new state with { verdict: correct | almost | wrong, correctAnswer, diff? }
+  - wrong → exercise re-queued at the end (Duolingo pattern); advance(state) moves on.
+finishSession(state, lesson) → SessionSummary { accuracy, xp, newItemsLearned, itemGrades[] (one FSRS grade per item), graded, … }
+  (packages/core/src/engine/finish.ts; the app records it as a `session` event and pays XP v2 via sessionXp)
 ```
+A `story` lesson (ADR 0013/0014: `story` exercise + one comprehension question + one `speak_respond`) runs through the same engine; the app plays the `story` exercise in its own story player (`apps/mobile/src/features/lesson`, `storyFlow.ts`).
 Guided path (ADR 0003, amended by ADR 0008 and ADR 0009): the path is the fixed linear list of lesson and checkpoint steps and the next step is the first one not yet completed. `Continue` is core's `continueAction` (`packages/core/src/progress/path.ts`), in this order: (1) the **section-refresh gate** (ADR 0009 §3, `sectionRefreshGate` in `packages/core/src/progress/sectionRefresh.ts`): while the finished section has unused items, Continue starts the refresh session and no later step opens by any route; (2) otherwise the next lesson; (3) otherwise the unit's checkpoint; (4) at the end of the path, "finished". There is **no due-review step**: ADR 0009 §2's "a due review comes first" was withdrawn on 2026-10-07; `continueAction` has no review action, and due items come back through lesson warm-ups, the Practice tab and the refresh.
 Practice tab (optional): picks 10–15 due items by `importance weight × (1 − retrievability)` (ADR 0008) and reuses authored exercises from lessons the learner has played; items without one get a generated single-item exercise. Mastered items (ADR 0012, `isMastered`) are skipped by the section refresh, ranked last in extra practice and never warmed up before they are due; warm-ups and the refresh rank by neglect (`rankByNeglect`).
 
 ## 4. Data model
 
-**Local (SQLite)** — the source of truth on the device:
-`item_state(itemId, fsrs_card_json, due)`, `lesson_progress(lessonId, bestAccuracy, completedAt)`, `path(nextLessonIndex, includeSection0)`, `xp_log(id, amount, source, localDay)`, `streak(current, longest, lastDay)`, `user_prefs(name, addressGender, translitOn, …)`. Content is read from the bundled JSON, not SQLite.
+**Local (SQLite, `apps/mobile/src/data/db/migrations.ts`)** — the source of truth on the device:
+- `events(id, type, created_at, local_day, payload, …)`: the immutable event log (below); everything else is derived from it or is device state.
+- Derived caches, rebuilt from the log: `item_state(item_id, fsrs_card_json, due)`, `completed_steps(step_id, completed_at, best_accuracy)`, `lesson_progress(lesson_id, best_accuracy, completed_at)`, `xp_log(amount, source, local_day)`, `streak(current, longest, last_day)`, `user_prefs(name, address_gender, translit_on, …)`.
+- Device state: `sync_state(cursor, last_sync_at, device_id)`, `kv(key, value)` (account owner, flags).
+- `path(next_lesson_index, include_section0)` is the pre-event (ADR 0003) table, still created by the migrations; the path is now `completed_steps`.
+
+Content is read from the bundled JSON and downloaded packs, not SQLite. Web keeps the same records in `localStorage` (`repo.web.ts`).
 
 **Events and sync (ADR 0007 §3):** user progress is written as immutable events with client UUIDv7 ids: `session` (one per finished lesson / review / checkpoint / warm-up, with per-item grades and timestamps), `baseline` (one-time snapshot of a pre-sync install) and `prefs` (account prefs, last writer wins). FSRS cards are a replayed cache; the path is the set of completed step ids (`lesson:u01.l1`, `checkpoint:u05`), never an index; streak and XP history derive from session days. Merging is a set union by event id (pure functions in `packages/core/src/sync`).
 
@@ -81,7 +91,7 @@ Practice tab (optional): picks 10–15 due items by `importance weight × (1 −
 
 **Server (D1):** `users`, `auth_sessions` (hashed refresh tokens), `events` (`seq` cursor per user, `device_id`), `account_prefs`, `user_stats` (for friends and the daily insert budget), the friends tables (`follows`, `blocks`, `invite_codes`, `reports`), `nudges` (ADR 0010) and `problem_reports` (ADR 0011). One finished session = one event row + one stats upsert (free-tier write budget); per-user size, count and daily limits keep one account from filling the free database (docs/plans/2026-10-security-review.md). Account deletion hard-deletes every row (foreign-key cascades).
 
-**Backup (P2):** user-initiated export/import of a single JSON file via the OS share sheet.
+**Backup (P2, not implemented):** user-initiated export/import of a single JSON file via the OS share sheet. Signed-in learners already have their progress on the server.
 
 ## 5. Speaking pipeline
 
@@ -106,7 +116,7 @@ device recognizer (expo-speech-recognition; locale ar-PS, then ar-JO, ar-LB, ar-
 | Cold start | < 2s on mid-range Android (Pixel 6a class) |
 | Lesson load | < 300ms from tap (content is bundled) |
 | Animation | 60fps sustained; no JS-thread animations |
-| App size | < 80MB install with Section 0–1 content and audio bundled |
+| App size | < 80MB install with Section 0–1 content and audio bundled (`APP_BUNDLE=section1`). Today's phone builds use `full` (all 24 units bundled, APK about 100 MB) |
 | Offline | Everything works offline once content is on the device (Section 1 bundled; completed, current and next 2 units kept as packs). Sign-in, sync, friends and pack downloads need the network and never block learning |
 | Accessibility | WCAG 2.2 AA; screen reader labels on every tile (Arabic spoken via `accessibilityLanguage="ar"`); dynamic type up to 200%; reduce-motion respected |
 | Privacy | GDPR + Israeli Privacy Protection Law (Amendment 13). Accounts are optional; server stores only Google `sub`, email, display name, optional avatar URL and learning events; no personal data in logs; in-app and web account deletion; no product analytics |
@@ -114,14 +124,14 @@ device recognizer (expo-speech-recognition; locale ar-PS, then ar-JO, ar-LB, ar-
 
 ## 7. Store readiness checklist (drives Phase 3 in roadmap)
 
-- iOS: `NSMicrophoneUsageDescription` / `NSSpeechRecognitionUsageDescription` in Hebrew, privacy manifest (`PrivacyInfo.xcprivacy`), App Privacy labels (anonymous diagnostics; audio sent for processing, not stored). Account deletion in-app and on the web (ADR 0007); Sign in with Apple required before an iOS store build (guideline 4.8). No purchases (ADR 0001 §1).
+- iOS: `NSMicrophoneUsageDescription` / `NSSpeechRecognitionUsageDescription` in Hebrew, privacy manifest (`PrivacyInfo.xcprivacy`), App Privacy labels (anonymous diagnostics; the app uploads no audio, but the platform speech recognizer may send it to Apple for processing, so declare that). Account deletion in-app and on the web (ADR 0007); Sign in with Apple required before an iOS store build (guideline 4.8). No purchases (ADR 0001 §1).
 - Android: target latest API level required by Play, Data Safety form, `RECORD_AUDIO` runtime permission with rationale screen.
 - Both: age rating (4+/Everyone; not directed at children → no COPPA kid-category), Hebrew + English store listings, screenshots RTL, accessibility statement (Israeli regulation 5568).
 
 ## 8. Testing strategy
 
-- `packages/core`: Vitest, high coverage — lesson engine, answer matching for tiles/selection/transliteration, SRS, streak/XP rules (local-day edge cases). Other Vitest suites: `packages/content-schema`, `packages/sync-protocol`, `tools/*`, the app's pure and data layers (`apps/mobile`, `pnpm --filter @app/mobile test`; no component-rendering tests, no React Native Testing Library) and the Worker (`pnpm --filter @app/api test`, `@cloudflare/vitest-pool-workers` with a local D1).
-- `tools/validate-content`: CI runs `pnpm validate-content`, `pnpm build-content`, `pnpm typecheck`, `pnpm test` on every PR (the four parts of `pnpm check`).
+- `packages/core`: Vitest, high coverage — lesson engine, answer matching for tiles/selection/transliteration, SRS, streak/XP rules (local-day edge cases). Other Vitest suites: `packages/content-schema`, `packages/sync-protocol`, `tools/*` (except `tools/tts-eleven`, which uses `node --test`), the app's pure and data layers (`apps/mobile`, `pnpm --filter @app/mobile test`; no component-rendering tests, no React Native Testing Library) and the Worker (`pnpm --filter @app/api test`, `@cloudflare/vitest-pool-workers` with a local D1).
+- `tools/validate-content`: CI runs `pnpm validate-content`, `pnpm build-content`, `pnpm typecheck`, `pnpm test` on every PR (the four parts of `pnpm check`). While Actions are blocked by billing, run the same four parts locally before merging (on the owner's PC `pnpm check` itself cannot switch pnpm versions).
 - App end-to-end: **Playwright** against the web export in Chromium (`apps/mobile/e2e/*.web.mjs`: `e2e:web` plays every unit and checkpoint for m and f, `e2e:challenge`, `e2e:testout`, `e2e:sync`); the job runs in CI as `pnpm --filter @app/mobile e2e:web` and is slow, so locally only after large changes. No Maestro and no device/emulator tests.
 - Speech: no automated tests of the recognizer itself (it is the device's). `scoreSpeech` and the locale choice are unit-tested; the eval set of learner recordings is the open spike S1.
 
