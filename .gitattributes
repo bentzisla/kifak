@@ -1,0 +1,9 @@
+# Normalise text to LF in the repository and in checkouts; keep binaries untouched.
+* text=auto eol=lf
+
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.otf binary

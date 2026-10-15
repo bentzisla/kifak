@@ -1,4 +1,4 @@
-import { heG, LEVELS, PACE_LOOKBACK_DAYS } from '@app/core';
+import { heG, PACE_LOOKBACK_DAYS, SCALE_LEVELS } from '@app/core';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
@@ -27,8 +27,9 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
   const [expanded, setExpanded] = useState(false);
   // The Profile tab stays mounted: collapse when the learner leaves, so every entry to the screen starts collapsed.
   useFocusEffect(useCallback(() => () => setExpanded(false), []));
-  const p = Math.max(0, Math.min(4, est.position));
-  const ratio = p / 4;
+  const top = SCALE_LEVELS.length - 1;
+  const p = Math.max(0, Math.min(top, est.position));
+  const ratio = p / top;
   const next = est.nextLevel;
   const paceLine =
     est.paceSource === 'history'
@@ -84,7 +85,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
           </View>
         </View>
         <View style={{ flexDirection: 'row' }}>
-          {LEVELS.map((lv, i) => {
+          {SCALE_LEVELS.map((lv, i) => {
             const reached = p >= i;
             const isCurrent = lv === est.level;
             return (

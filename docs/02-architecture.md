@@ -46,7 +46,6 @@ tools/
   unit-pack/              # import/export a whole unit as one .pack.yaml
   tts-azure/              # Azure neural TTS clips -> apps/mobile/assets/audio/tts
   tts-eleven/             # ElevenLabs clips (piloted per unit, overwrite the Azure file of the same key)
-  tts-sofelia/            # lines.json for the TTS trials (the Sofelia voice itself was rejected)
 docs/
 ```
 There is no `packages/ui`, `packages/speech` or `packages/db`: the design tokens and primitives live in `apps/mobile/src/ui`, speech in `apps/mobile/src/features/speech`, and the local SQLite schema and repo in `apps/mobile/src/data` (`db/`, `repo.*.ts`).
@@ -66,7 +65,7 @@ session.submit(answer) → { verdict: correct | almost | wrong, feedback, correc
   - wrong → exercise re-queued at end (Duolingo pattern), item lapse recorded in FSRS.
 session.finish() → { xp, accuracy, newItemsLearned, srsUpdates[], events[] }
 ```
-Guided path (ADR 0003, amended by ADR 0008 and ADR 0009): the path is the fixed linear list of lesson and checkpoint steps and the next step is the first one not yet completed. `Continue` is core's `continueAction` (`packages/core/src/progress/path.ts`), in this order: (1) the **section-refresh gate** (ADR 0009 §3, `sectionRefreshGate` in `packages/core/src/progress/sectionRefresh.ts`): while the finished section has unused items, Continue starts the refresh session and no later step opens by any route; (2) otherwise the next lesson; (3) otherwise the unit's checkpoint; (4) at the end of the path, "finished". There is **no due-review step**: ADR 0009 §2's "a due review comes first" was withdrawn on 2026-10-07, and the app passes `dueReviewCount: 0` (`apps/mobile/src/data/store/progress.ts`, `features/learn/ContinuePath.tsx`); due items come back through lesson warm-ups, the Practice tab and the refresh. `REVIEW_DUE_THRESHOLD` (10) and the `review` action survive in core only as the unused remainder of that older rule.
+Guided path (ADR 0003, amended by ADR 0008 and ADR 0009): the path is the fixed linear list of lesson and checkpoint steps and the next step is the first one not yet completed. `Continue` is core's `continueAction` (`packages/core/src/progress/path.ts`), in this order: (1) the **section-refresh gate** (ADR 0009 §3, `sectionRefreshGate` in `packages/core/src/progress/sectionRefresh.ts`): while the finished section has unused items, Continue starts the refresh session and no later step opens by any route; (2) otherwise the next lesson; (3) otherwise the unit's checkpoint; (4) at the end of the path, "finished". There is **no due-review step**: ADR 0009 §2's "a due review comes first" was withdrawn on 2026-10-07; `continueAction` has no review action, and due items come back through lesson warm-ups, the Practice tab and the refresh.
 Practice tab (optional): picks 10–15 due items by `importance weight × (1 − retrievability)` (ADR 0008) and reuses authored exercises from lessons the learner has played; items without one get a generated single-item exercise. Mastered items (ADR 0012, `isMastered`) are skipped by the section refresh, ranked last in extra practice and never warmed up before they are due; warm-ups and the refresh rank by neglect (`rankByNeglect`).
 
 ## 4. Data model

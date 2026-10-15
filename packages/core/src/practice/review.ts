@@ -1,3 +1,4 @@
+import { compareText } from '../sync/order';
 import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import { introducedByLesson, testedItems } from '../engine/answers';
 import type { ImportanceOf } from '../srs/importance';
@@ -7,7 +8,7 @@ import { generateItemExercise } from './generate';
 import { hash, rng, shuffle } from './rng';
 
 /** Exercises never used in a review: teaching-only cards, dialogues and stories (too long for a quick review). */
-const EXCLUDED_KINDS = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']);
+export const REVIEW_EXCLUDED_KINDS: ReadonlySet<string> = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']);
 /** At most this many exercises per item. */
 export const REVIEW_EXERCISES_PER_ITEM = 2;
 export const REVIEW_MAX_EXERCISES = 15;
@@ -109,7 +110,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
     const homeItems = new Set(lesson.newItems);
     const introducedBefore = lessonOrder ? introducedByLesson(lexicon, lessonOrder, lesson.id) : undefined;
     lesson.exercises.forEach((exercise, i) => {
-      if (EXCLUDED_KINDS.has(exercise.kind) || (enabled && !enabled.has(exercise.kind))) return;
+      if (REVIEW_EXCLUDED_KINDS.has(exercise.kind) || (enabled && !enabled.has(exercise.kind))) return;
       const tested = testedItems(exercise, lexicon, { introducedBefore });
       if (learned && tested.some((t) => !learned.has(t))) return;
       const hits = tested.filter((t) => picked.has(t));
@@ -263,7 +264,7 @@ export function pickExtraPracticeItems(
       (a, b) =>
         a.card.stability - b.card.stability ||
         Date.parse(a.card.due) - Date.parse(b.card.due) ||
-        a.itemId.localeCompare(b.itemId),
+        compareText(a.itemId, b.itemId),
     )
     .slice(0, cap);
 }

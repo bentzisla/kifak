@@ -44,12 +44,29 @@ export function replayCard(input: {
   return card;
 }
 
+/** Total order on baselines of one item: more advanced card first (reps, last_review), then latest (createdAt, id). */
+function compareBaselines(
+  a: { at: string; id: string; card: CardJson },
+  b: { at: string; id: string; card: CardJson },
+): number {
+  const lastReview = (c: CardJson): number => (c.last_review ? timeOf(c.last_review) : Number.NEGATIVE_INFINITY);
+  return (
+    cmpNum(a.card.reps, b.card.reps) ||
+    cmpNum(lastReview(a.card), lastReview(b.card)) ||
+    compareIso(a.at, b.at) ||
+    compareText(a.id, b.id)
+  );
+}
+
 /**
  * FSRS cards of every item, derived from the event log.
  *
- * Per item: the latest baseline that contains it (by baseline `createdAt`, then `id`) plus every session review
- * after that baseline. A baseline is authoritative up to its own `createdAt`: reviews older than the item's latest
- * baseline are assumed to be inside it and are not replayed.
+ * Per item: the most advanced baseline card that contains it (more `reps`, then later `last_review`, then the later
+ * baseline by `createdAt` and `id`) plus every session review after THAT baseline's own `createdAt`. A baseline is
+ * authoritative up to its own `createdAt`: reviews older than the chosen baseline are assumed to be inside it and are
+ * not replayed. With baselines from two devices this keeps the device that knows the item better and still replays
+ * the other device's reviews (they are session events, which survive), instead of letting the later baseline win and
+ * discard the other device's card.
  *
  * `reviewForItem` (e.g. `id => reviewFor(importanceOf(lexicon[id]))`) wins over `review`.
  * With `itemIds`, only those items are computed (replay just the items touched by newly pulled events).
@@ -69,8 +86,8 @@ export function deriveCards(
       for (const [itemId, card] of Object.entries(e.cards)) {
         if (!wanted(itemId)) continue;
         const cur = baselines.get(itemId);
-        // Latest (createdAt, id) wins; the max is the same whatever order the baselines arrive in.
-        if (!cur || (compareIso(cur.at, e.createdAt) || compareText(cur.id, e.id)) < 0) {
+        // The max of a total order, so it is the same whatever order the baselines arrive in.
+        if (!cur || compareBaselines(cur, { at: e.createdAt, id: e.id, card }) < 0) {
           baselines.set(itemId, { at: e.createdAt, id: e.id, card });
         }
       }

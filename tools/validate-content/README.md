@@ -1,48 +1,71 @@
 # validate-content
 
-Validates `content/` against `docs/05-content-schema.md` §2 (types) and §3 (Validator rules).
-Requires Node >= 20. YAML is parsed with the `yaml` npm package.
+Validates `content/` against `docs/05-content-schema.md` §2 (types) and §3 (validator rules). The code in
+`index.mjs` is the authority; this file only describes it. Requires Node >= 20; YAML is parsed with the `yaml` package
+(installed by the workspace `pnpm install`).
 
 ## Commands
 
 ```bash
-# one-time install (from this directory)
-cd tools/validate-content && npm install        # add --no-bin-links on filesystems without symlinks
+# from the repo root
+pnpm validate-content                              # node tools/validate-content/index.mjs content
+node tools/validate-content/index.mjs content --json   # machine-readable, for CI and agents
 
-# validate the real content (from the project root)
-node tools/validate-content/index.mjs content
-
-# machine-readable output for CI / agents
-node tools/validate-content/index.mjs content --json
-
-# or from tools/validate-content
-npm run validate                                # same as: node index.mjs ../../content
-
-# self-tests
-cd tools/validate-content && npm test
+# self-tests (about 230 checks; each one validates a one-defect copy of a fixture)
+pnpm --filter validate-content test                # node tools/validate-content/test.mjs
 ```
 
-`contentDir` defaults to `./content`. Exit codes: `0` no errors (warnings allowed), `1` validation errors, `2` content dir not found.
+`pnpm check` runs the validator first, then `build-content`, `typecheck` and `test`.
 
-`--json` prints only this object to stdout:
+Exit codes: `0` no errors (warnings allowed), `1` validation errors, `2` content dir not found. `--json` prints only:
 
 ```json
 { "ok": false, "errorCount": 1, "warningCount": 0,
-  "errors":   [{ "file": "units/u01-greetings/l3.yaml", "path": "reviewItems[3]", "message": "..." }],
+  "errors":   [{ "file": "units/u01-greetings/l3.yaml", "path": "exercises[3]", "message": "..." }],
   "warnings": [] }
 ```
 
 ## What is checked
 
-- **Lexicon**: every `lexicon/items*.yaml` is globbed and merged; duplicate ids are errors; required fields and enums checked.
-- **References**: every ItemId in unit `frames`/`newItems`, lesson `newItems`/`reviewItems`, `intro_card.item`, and string `prompt`/`audio` resolves; an item tested in a lesson must have an earlier `intro_card` or `introducedIn` <= that lesson.
-- **Lesson rules**: `newItems` <= 7; 12-16 exercises excluding `grammar_tip`; every newItem has its own `intro_card` in that lesson (and is not used before it); from L2 on, production exercises >= 50% where the denominator excludes `intro_card` and `grammar_tip` (error); `grammar_tip` requires `unit.grammarTip` (body <= 40 words).
-- **Exercises**: known kinds only; select-style `answer` indexes in range; `type_ar` accepts `answers` and/or `answersByGender`; dialogue lines: `speaker` must be `user` or an id in `characters.yaml` (also for `checkpoint.turns`), `userTask: select` needs `options` and an in-range `answer`. A `dialogue` (and `checkpoint.turns`) may have at most **two unique speakers** so the learner can follow who is talking (content/player cap; not in docs/05 §2 / Zod).
-- **ArText**: every object with an `ar` string needs `heTranslit` (except `msaContrast`).
-- **MSA lint** (`lint/msa-blocklist.yaml`): every `ar` and `arVocalized` string anywhere in lexicon, unit and lesson files (recursively: byGender, options, dialogue lines, grammarTip examples, checkpoint, ...) is checked, skipping anything under `msaContrast`. Plain Arabic strings in `type_ar`/`listen_type` answers, `tile_build`/dialogue distractors and `fill_gap` options are checked too. Diacritics and tatweel are stripped before whole-word / multi-word-phrase matching; regex patterns run on both raw and stripped text.
-- **Token composition** (§3): every lesson `ar` (and plain Arabic answers/distractors/options) must be a known lexicon stem with `introducedIn` ≤ that lesson, or composed of such stems plus character `nameAr` from `characters.yaml`, after clitic splitting (`و ب ل ال` prefixes; `ي ك و ها نا كم هم` suffixes). Slash alternatives are checked per side; `___` blanks are skipped. **Implemented as a warning** (not an error yet).
-- **Auto-transliterator** (§3): `tools/translit` compares authored `heTranslit` to a rule-based Arabic→Hebrew rendering (docs/04 §4; dialect defaults ق→א, ث→ת, ذ→ד, ج→ג׳), after the same `normalizeTranslit` folding as `packages/core`. Skips `translitOverride: true` and anything under `msaContrast`. **Implemented as a warning** (not an error yet).
+Everything is an error unless it is listed under "Warnings".
 
-## Fixtures
+**Files and structure**
+- `lexicon/items*.yaml` are globbed and merged. Duplicate ids, missing `text`/`he`/`audio`, a bad `kind`, a bad `reviewStatus`, an `introducedIn` that is not `uNN.lN`, an `importance` outside 1-5.
+- `course.yaml`: `enabledExerciseKinds` restricts the exercise kinds. `sections[].units` is compared with `units/`: a listed `dir` must exist, every directory under `units/` must be listed, unit ids and dirs are unique, the dir is `<id>` or `<id>-<name>`, and `unit.yaml` `id` equals the listed id. A listed unit without `dir` is a placeholder. `build-content` also throws on a listed dir that is missing.
+- `characters.yaml` must exist; dialogue, checkpoint and story speakers must be `user` (dialogue only), `narrator` (story only) or a character id.
+- Each unit: `lessons` non-empty, `frames`/`newItems` resolve, `grammarTip` body at most 40 words, a lesson listed in `unit.lessons` must exist, lesson id = `<unit id>.<file key>`.
 
-`fixtures/valid/content` must pass with zero errors. `fixtures/invalid/content` must fail. `test.mjs` also builds many one-defect variants of the valid fixture in a temp dir and asserts each is reported.
+**Lessons**
+- At most 7 `newItems`; 12-16 counted exercises (`grammar_tip` and `tip_card` are not counted; `real_life` 8-16); every `newItem` has its own `intro_card` and is not used before it; an item tested in a lesson was introduced earlier.
+- From L2 on, production exercises are at least 50% of the counted exercises without `intro_card` (production: `tile_build`, `tile_build_he`, `type_ar`, `type_translit`, `listen_type`, `speak`, `speak_respond`, `dialogue`).
+- `introducedIn` and `newItems` agree (T5): the lesson an item names must list it in `newItems`, and a lesson's `newItem` must name that lesson in `introducedIn`. Items in a unit's `frames` are exempt from needing a lesson.
+- Story lessons (ADR 0014): empty `newItems`, no `intro_card`, exactly `[tip_card], story, one of translate_select/read_select/listen_select, speak_respond`. A `story` exercise outside a story lesson is an error. The `story` exercise rules (8-12 lines, two speakers, 2-4 checks, phrases rebuilding the line) are in `validateStory`.
+
+**Exercises**
+- Known kinds only; `*_select`, `what_would_you_say` and `fill_gap` need options and an in-range `answer`; `fill_gap` needs `meaningHe`; `type_ar` needs `answers` or `answersByGender` (keys `m`/`f`); `type_translit`/`listen_type` need `answers`; `tip_card` needs `titleHe` and `bodyHe`; `grammar_tip` needs `unit.grammarTip`.
+- Dialogue lines (and `checkpoint.turns`): known `speaker`, `userTask` in speak/select/tile_build, `select` needs options and an in-range answer; at most two speakers per dialogue (a content cap, not in docs/05).
+- **Tile distractors (T-new-1):** a `tile_build` / `tile_build_he` distractor (also dialogue `tile_build` lines and story `build` checks) that equals a word of the answer after the matcher's normalisation is an error. Arabic uses `normalizeArabic`, Hebrew `stripHebrewForTiles`; both are ports of `packages/core/src/answer-match` in `answer-normalize.mjs`.
+- **Typing in transliteration mode (T-new-2):** a `type_ar` / `listen_type` exercise must be answerable in Hebrew letters for both learner genders: `answersTranslit`, or an answer equal to a lexicon item's Arabic (its `heTranslit` is used), or, for `listen_type`, an audio text with a `heTranslit`. A port of `translitAnswerable` in `packages/core/src/engine/answers.ts`.
+- The kind list in `index.mjs` (`EXERCISE_KINDS`) is copied by hand from the Zod schema; `test.mjs` fails if it, the Zod `Exercise` union and `course.yaml` `enabledExerciseKinds` differ. Required fields per kind beyond the checks above are only enforced by Zod in `pnpm build-content`.
+
+**Arabic text**
+- Every object with an `ar` string needs a `heTranslit` with a Hebrew letter and no Arabic vowel marks (except `msaContrast` and story phrases `{ar, he}`); `ar` and `arVocalized` must not contain Hebrew letters.
+- **MSA lint** (`content/lint/msa-blocklist.yaml`): every `ar` / `arVocalized` string and every lexicon `acceptedVariants` entry (T3), plus plain Arabic answers, distractors and gap options, skipping `msaContrast`. Blocklist entries and text are both folded with `tokens.mjs` (`normalizeStem`): vowel marks, dagger alef and tatweel stripped, أ إ آ ٱ -> ا, ى -> ي (T1), then matched as whole words or word sequences. Regex patterns are written with the same letter folding applied to their source and run on the folded text with tatweel and marks kept, with tatweel removed, and fully stripped (T2), so `sa_prefix_tatweel` and the tanween rule can fire. An invalid regex is an error that names the pattern id.
+
+**Hebrew copy** (lexicon, units, lessons, `course.yaml` titles, `characters.yaml`): « » and half-written or unknown markup are errors (only `{ar:...}` and `{b:...}` exist; no Hebrew inside `{ar:}`); slash-gender forms such as `תוכל/י` are errors (write `{תוכל|תוכלי}`); `ו/או` is allowed. Skipped: `ar`, `arVocalized`, `heTranslit`.
+
+**`heExamples`**: an item whose Arabic lists examples with ` · ` needs one Hebrew meaning per example, in every gender variant (count mismatch, empty entry or no list are errors).
+
+### Warnings (exit 0)
+
+- Token composition (docs/05 §3): a lesson `ar` made of tokens not known at that lesson (clitics split: `و ب ل ال`, `ي ك و ها نا كم هم`).
+- Transliterator comparison (`tools/translit`): authored `heTranslit` differs from the rule-based rendering; skipped with `translitOverride: true`.
+- A lexicon item without `importance` (`pnpm importance` drafts one).
+- `reviewStatus: native_approved` without `reviewedBy` (CLAUDE.md rule 5: only a human native reviewer approves).
+- A lexicon item whose `introducedIn` names a lesson that does not exist and that no lesson lists in `newItems` (not a unit `frames` item).
+- `match_pairs` with fewer than 4 or more than 5 pairs; a `read_select` / `listen_select` fragment prompt (two sentences, every option 3 words or fewer); a grammar item with an examples list and no `heExamples`; a lesson file not listed in `unit.lessons`; a unit `newItem` that is no lesson's `newItem`; a missing `lint/msa-blocklist.yaml` or `units/`.
+- Not implemented: docs/05's "audio manifest covers every `native_approved` item". The clip map is built from the Azure TTS manifest instead (`tools/tts-azure`), and there are no `native_approved` items yet.
+
+## Fixtures and self-tests
+
+`fixtures/valid/content` must pass with zero errors; `fixtures/invalid/content` must fail. `test.mjs` copies the valid fixture to a temp directory, applies one defect (or one allowed variant) and asserts the validator reports it (or stays silent). Every rule above has a failing and a passing case there. Adding a rule means adding both.

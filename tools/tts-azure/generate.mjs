@@ -21,6 +21,10 @@ const revoiceJiim = args.includes('--revoice-jiim');
 const revoicePauses = args.includes('--revoice-pauses');
 const li = args.indexOf('--limit');
 const limit = li >= 0 ? Number(args[li + 1]) : Infinity;
+if (li >= 0 && !(Number.isInteger(limit) && limit > 0)) {
+  console.error(`--limit needs a positive whole number (got ${JSON.stringify(args[li + 1] ?? null)}).`);
+  process.exit(1);
+}
 
 const key = process.env.AZURE_SPEECH_KEY;
 const region = process.env.AZURE_SPEECH_REGION;

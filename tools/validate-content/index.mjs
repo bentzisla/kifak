@@ -7,8 +7,11 @@ import { parse as parseYaml } from 'yaml';
 import {
   characterStems,
   checkLessonTokenComposition,
+  foldArabicLetters,
   lexiconStemsAt,
+  normalizeStem,
 } from './tokens.mjs';
+import { arabicTiles, normalizeArabic, stripHebrewForTiles } from './answer-normalize.mjs';
 import { checkTranslitTree } from './translit-check.mjs';
 
 const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
@@ -17,7 +20,9 @@ const LESSON_TYPES = ['intro', 'frame', 'listening', 'grammar', 'real_life', 'st
 // Counted exercises per lesson type (ADR 0013 §2); counted = everything except grammar_tip/tip_card.
 const LESSON_LENGTH = { real_life: [8, 16] };
 const DEFAULT_LENGTH = [12, 16];
-const EXERCISE_KINDS = [
+// Copied by hand from the Zod `Exercise` union (packages/content-schema) and course.yaml `enabledExerciseKinds`;
+// test.mjs fails when the three drift apart.
+export const EXERCISE_KINDS = [
   'intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select',
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
   'match_pairs', 'fill_gap', 'speak', 'speak_respond', 'what_would_you_say', 'dialogue', 'story',
@@ -50,11 +55,11 @@ function loadYaml(filepath) {
 
 // ---------- MSA lint ----------
 
-function stripArabicDiacritics(text) {
-  return text.replace(/[ً-ْـ]/g, '');
-}
+// Blocklist entries and the checked text go through the same folding (tokens.mjs): marks and tatweel stripped,
+// أ إ آ ٱ -> ا, ى -> ي. So اين / اريد / الان match أين / أريد / الآن however the author spelled them.
+
 function tokenize(text) {
-  return stripArabicDiacritics(text).split(/[\s\p{P}؟،؛]+/u).filter(Boolean);
+  return normalizeStem(text).split(/[\s\p{P}؟،؛]+/u).filter(Boolean);
 }
 function containsSequence(tokens, seq) {
   if (seq.length === 0) return false;
@@ -70,15 +75,27 @@ function prepareBlocklist(raw) {
     .filter((r) => r && isStr(r.msa))
     .map((r) => ({ msa: r.msa, seq: tokenize(r.msa), note: r.colloquial ? `use ${r.colloquial}` : (r.note || '') }));
   const patterns = [];
-  for (const p of bl.patterns || []) {
+  const errors = [];
+  for (const [i, p] of (bl.patterns || []).entries()) {
     if (!p || !p.regex) continue;
+    const id = p.id || p.regex;
+    const source = foldPatternSource(String(p.regex));
     try {
-      patterns.push({ id: p.id || p.regex, re: new RegExp(p.regex, 'u'), description: p.description || '' });
+      patterns.push({ id, re: new RegExp(source, 'u'), description: p.description || '' });
     } catch {
-      try { patterns.push({ id: p.id || p.regex, re: new RegExp(p.regex), description: p.description || '' }); } catch { /* invalid regex: skip */ }
+      try { patterns.push({ id, re: new RegExp(source), description: p.description || '' }); } catch (e) {
+        errors.push(`patterns[${i}] "${id}": invalid regex (${e.message})`);
+      }
     }
   }
-  return { replacements, patterns };
+  return { replacements, patterns, errors };
+}
+
+/** Fold the letters of a pattern's source like the text (also its \\uXXXX spellings); marks stay, some rules need them. */
+function foldPatternSource(src) {
+  return foldArabicLetters(src)
+    .replace(/\\u0*(?:0623|0625|0622|0671)/gi, '\\u0627')
+    .replace(/\\u0*0649/gi, '\\u064A');
 }
 
 function msaHits(text, bl) {
@@ -88,11 +105,12 @@ function msaHits(text, bl) {
   for (const r of bl.replacements) {
     if (containsSequence(tokens, r.seq)) hits.push(`MSA blocklist hit: "${r.msa}"${r.note ? ` (${r.note})` : ''}`);
   }
-  // Patterns run on the raw text (so diacritic rules like tanween can fire) and on the stripped text.
-  const noTatweel = text.replace(/ـ/g, '');
-  const stripped = stripArabicDiacritics(text);
+  // Patterns run on the letter-folded text before any stripping (a tatweel rule needs the tatweel), without tatweel
+  // but with the vowel marks (tanween and shadda rules need them), and fully stripped.
+  const folded = foldArabicLetters(text);
+  const views = new Set([folded, folded.replace(/ـ/g, ''), normalizeStem(text)]);
   for (const p of bl.patterns) {
-    if (p.re.test(noTatweel) || p.re.test(stripped)) hits.push(`MSA pattern hit: ${p.id}`);
+    if ([...views].some((v) => p.re.test(v))) hits.push(`MSA pattern hit: ${p.id}`);
   }
   return hits;
 }
@@ -112,6 +130,12 @@ function lintTree(node, where, file, bl, report) {
       if ((k === 'ar' || k === 'arVocalized') && typeof v === 'string') {
         for (const msg of msaHits(v, bl)) report.error(file, p, `${msg} in "${v}"`);
         if (HEBREW_LETTER_RE.test(v)) report.error(file, p, `Hebrew letters inside Arabic text "${v}"`);
+      } else if (k === 'acceptedVariants' && Array.isArray(v)) {
+        // Lexicon spellings the typing check also accepts: Arabic like any other, so MSA is not allowed in here either.
+        v.forEach((s, i) => {
+          for (const msg of msaHits(s, bl)) report.error(file, `${p}[${i}]`, `${msg} in "${s}"`);
+          if (typeof s === 'string' && HEBREW_LETTER_RE.test(s)) report.error(file, `${p}[${i}]`, `Hebrew letters inside Arabic text "${s}"`);
+        });
       } else {
         lintTree(v, p, file, bl, report);
       }
@@ -208,6 +232,10 @@ function validateLexiconItem(item, file, idx, ctx) {
     report.error(file, where, `introducedIn must look like "u01.l1" (got ${JSON.stringify(item.introducedIn)})`);
   }
   if (!REVIEW_STATUSES.includes(item.reviewStatus)) report.error(file, where, `Invalid reviewStatus "${item.reviewStatus}"`);
+  // CLAUDE.md rule 5: only a human native reviewer approves an item, and says who in `reviewedBy`.
+  if (item.reviewStatus === 'native_approved' && !isStr(item.reviewedBy)) {
+    report.warn(file, where, 'reviewStatus native_approved without reviewedBy: only a human native reviewer sets it (name them in reviewedBy)');
+  }
   // ADR 0008 §2: 1 = everyday core ... 5 = rare. Missing is a warning (counts as 3) until every item has it.
   if (item.importance === undefined) {
     report.warn(file, where, 'importance missing (integer 1-5: 1 = everyday core, 5 = rare; counts as 3; run `pnpm importance` for a draft)');
@@ -280,6 +308,8 @@ function validateDialogueLine(ctx, file, line, where) {
   }
   if (line.userTask === 'tile_build' && line.distractors !== undefined && !Array.isArray(line.distractors)) {
     report.error(file, `${where}.distractors`, 'distractors must be an array');
+  } else if (line.userTask === 'tile_build') {
+    checkTileDistractors(report, file, where, normalizeArabic, arTextWords(line.text), line.distractors);
   }
 }
 
@@ -391,7 +421,73 @@ function validateStory(ctx, file, ex, where) {
       const words = isObj(line.text) && typeof line.text.ar === 'string' ? line.text.ar.trim().split(/\s+/).filter(Boolean).length : 0;
       if (!inRange(words, STORY_BUILD_WORDS)) report.error(file, cw, `build check needs a line of ${STORY_BUILD_WORDS[0]}-${STORY_BUILD_WORDS[1]} words (has ${words})`);
       if (c.distractors !== undefined && !(Array.isArray(c.distractors) && c.distractors.every(isStr))) report.error(file, `${cw}.distractors`, 'build distractors must be an array of strings');
+      else checkTileDistractors(report, file, cw, normalizeArabic, arTextWords(line.text), c.distractors);
     } else report.error(file, `${cw}.kind`, `Unknown story check kind "${c.kind}"`);
+  }
+}
+
+/** Words (tiles) of an ArText's Arabic: the base text and every gender variant. */
+function arTextWords(text) {
+  if (!isObj(text)) return [];
+  const ars = [text.ar, ...['m', 'f'].map((g) => (isObj(text.byGender) && isObj(text.byGender[g]) ? text.byGender[g].ar : undefined))];
+  return ars.filter((s) => typeof s === 'string').flatMap(arabicTiles);
+}
+
+/**
+ * A tile distractor that normalises (the way core's tile matcher folds the learner's tiles) to a word of the answer
+ * is accepted as that word: the learner can build the answer with it, so the exercise has two right tiles
+ * and the "distractor" teaches nothing. docs/05 §3 (T-new-1).
+ */
+function checkTileDistractors(report, file, where, normalize, answerWords, distractors, key = 'distractors') {
+  if (!Array.isArray(distractors)) return;
+  const answerKeys = new Map(answerWords.map((w) => [normalize(w), w]));
+  distractors.forEach((d, i) => {
+    if (typeof d !== 'string') return;
+    const hit = answerKeys.get(normalize(d));
+    if (normalize(d) !== '' && hit !== undefined) {
+      report.error(file, `${where}.${key}[${i}]`, `tile distractor "${d}" equals the answer word "${hit}" after normalisation (it would be accepted as that tile); pick a different distractor`);
+    }
+  });
+}
+
+/**
+ * Typing exercises accept Hebrew letters too (ADR 0003); the transliteration to compare against comes from
+ * `answersTranslit`, else the `heTranslit` of lexicon items whose Arabic equals an answer, else (listen_type) the
+ * `heTranslit` of the audio text. Without any of these the app can only grade the transliteration wrong. This
+ * ports core's `translitAnswerable` (packages/core/src/engine/answers.ts): the learner may be either gender (T-new-2).
+ */
+function lexiconFormIndex(ctx) {
+  if (ctx.formIndex) return ctx.formIndex;
+  const index = new Map(); // normalized Arabic form -> true when some form has a heTranslit
+  for (const { item } of ctx.lexicon.values()) {
+    const text = item && item.text;
+    if (!isObj(text)) continue;
+    for (const form of [text, ...['m', 'f'].map((g) => (isObj(text.byGender) ? { ...text, ...text.byGender[g] } : null))]) {
+      if (form && typeof form.ar === 'string' && isStr(form.heTranslit)) index.set(normalizeArabic(form.ar), true);
+    }
+  }
+  ctx.formIndex = index;
+  return index;
+}
+
+function checkTranslitAnswerable(ctx, file, ex, where) {
+  if (Array.isArray(ex.answersTranslit) && ex.answersTranslit.some(isStr)) return;
+  const forms = lexiconFormIndex(ctx);
+  const failing = ['m', 'f'].filter((g) => {
+    const answers = ex.kind === 'type_ar' && isObj(ex.answersByGender) && Array.isArray(ex.answersByGender[g]) ? ex.answersByGender[g] : ex.answers;
+    if ((Array.isArray(answers) ? answers : []).some((a) => typeof a === 'string' && forms.has(normalizeArabic(a)))) return false;
+    if (ex.kind !== 'listen_type') return true;
+    const audio = typeof ex.audio === 'string' ? ctx.lexicon.get(ex.audio)?.item?.text : ex.audio;
+    if (!isObj(audio)) return true;
+    const resolved = isObj(audio.byGender) && isObj(audio.byGender[g]) ? { ...audio, ...audio.byGender[g] } : audio;
+    return !isStr(resolved.heTranslit);
+  });
+  if (failing.length > 0) {
+    ctx.report.error(
+      file,
+      where,
+      `${ex.kind} cannot be answered in transliteration mode${failing.length < 2 ? ` (${failing[0]} learner)` : ''}: no answersTranslit, and no answer equals a lexicon item's Arabic${ex.kind === 'listen_type' ? ' nor has the audio a heTranslit' : ''}; add answersTranslit (Hebrew letters, one per accepted answer)`,
+    );
   }
 }
 
@@ -429,10 +525,18 @@ function validateExercise(ctx, file, ex, where) {
           if (!Array.isArray(l) || l.length === 0) report.error(file, `${where}.answersByGender.${g}`, 'must be a non-empty array of strings');
         }
       }
+      checkTranslitAnswerable(ctx, file, ex, where);
       break;
     }
     case 'type_translit': case 'listen_type':
       if (!Array.isArray(ex.answers) || ex.answers.length === 0) report.error(file, where, `${ex.kind} needs non-empty answers`);
+      else if (ex.kind === 'listen_type') checkTranslitAnswerable(ctx, file, ex, where);
+      break;
+    case 'tile_build':
+      checkTileDistractors(report, file, where, normalizeArabic, [ex.answer, ...(Array.isArray(ex.alsoAccept) ? ex.alsoAccept : [])].flatMap(arTextWords), ex.distractors);
+      break;
+    case 'tile_build_he':
+      checkTileDistractors(report, file, where, stripHebrewForTiles, typeof ex.answerHe === 'string' ? arabicTiles(ex.answerHe) : [], ex.distractorsHe, 'distractorsHe');
       break;
     case 'match_pairs':
       if (!Array.isArray(ex.pairs) || ex.pairs.length < 4 || ex.pairs.length > 5) {
@@ -586,22 +690,104 @@ function validateCheckpoint(ctx, file, unit) {
   validateSpeakerCap(ctx, file, cp.turns, 'checkpoint.turns');
 }
 
+/**
+ * course.yaml `sections[].units` against the unit directories (T6): a listed dir must exist, every directory under
+ * units/ must be listed, ids and dirs are unique, and unit.yaml `id` equals the listed id (the dir is `<id>-<slug>`).
+ * A listed unit without `dir` is a placeholder for a unit not written yet.
+ */
+function checkCourseUnits(ctx, contentDir, course, unitsDir) {
+  if (!isObj(course) || !Array.isArray(course.sections)) return;
+  const { report } = ctx;
+  const idsSeen = new Map();
+  const dirsSeen = new Map();
+  const listedDirs = new Set();
+  const dirsOnDisk = fs.existsSync(unitsDir) ? fs.readdirSync(unitsDir).filter((d) => fs.statSync(path.join(unitsDir, d)).isDirectory()) : [];
+  course.sections.forEach((section, si) => {
+    const units = isObj(section) && Array.isArray(section.units) ? section.units : [];
+    units.forEach((u, ui) => {
+      const where = `sections[${si}].units[${ui}]`;
+      if (!isObj(u) || !isStr(u.id)) return report.error('course.yaml', where, 'unit entry needs an id');
+      if (idsSeen.has(u.id)) report.error('course.yaml', where, `duplicate unit id ${u.id} (also ${idsSeen.get(u.id)})`);
+      else idsSeen.set(u.id, where);
+      if (!isStr(u.dir)) return;
+      if (dirsSeen.has(u.dir)) report.error('course.yaml', where, `duplicate unit dir ${u.dir} (also ${dirsSeen.get(u.dir)})`);
+      else dirsSeen.set(u.dir, where);
+      listedDirs.add(u.dir);
+      if (!dirsOnDisk.includes(u.dir)) {
+        return report.error('course.yaml', `${where}.dir`, `unit ${u.id} lists dir "${u.dir}" but units/${u.dir} does not exist`);
+      }
+      if (u.dir !== u.id && !u.dir.startsWith(`${u.id}-`)) {
+        report.error('course.yaml', `${where}.dir`, `dir "${u.dir}" does not belong to unit ${u.id} (expected "${u.id}" or "${u.id}-<name>")`);
+      }
+      const onDisk = ctx.unitIds && ctx.unitIds.get(u.dir);
+      if (onDisk !== undefined && onDisk !== u.id) {
+        report.error(`units/${u.dir}/unit.yaml`, 'id', `unit.yaml id "${onDisk}" differs from the id "${u.id}" course.yaml lists for this dir`);
+      }
+    });
+  });
+  for (const d of dirsOnDisk) {
+    if (!listedDirs.has(d)) report.error(`units/${d}`, '', `unit directory "${d}" is not listed in course.yaml sections[].units`);
+  }
+}
+
+/**
+ * `introducedIn` and the lessons' `newItems` must say the same thing (T5). Error: the lesson an item names does not
+ * list it, or a lesson lists an item that names another lesson. Warning: an item that names a lesson that does not
+ * exist and that no lesson introduces. Items in a unit's `frames` (the frame lessons teach them through their words)
+ * need not be a newItem of any lesson.
+ */
+function checkIntroducedIn(ctx, unitLessons) {
+  const { report, lexicon, frameItems } = ctx;
+  const lessonById = new Map(unitLessons.map((l) => [l.id, l]));
+  const listedIn = new Map();
+  for (const l of unitLessons) {
+    for (const id of l.newItems) {
+      if (!listedIn.has(id)) listedIn.set(id, []);
+      listedIn.get(id).push(l.id);
+      const entry = lexicon.get(id);
+      if (entry && entry.item.introducedIn !== l.id) {
+        report.error(l.file, 'newItems', `newItem ${id} is introduced here (${l.id}) but its introducedIn is "${entry.item.introducedIn}" (${entry.file})`);
+      }
+    }
+  }
+  for (const [id, { item, file }] of lexicon) {
+    const intro = item.introducedIn;
+    if (!isStr(intro) || lessonOrder(intro) === null) continue; // already an error
+    const lessons = listedIn.get(id) || [];
+    if (lessons.includes(intro)) continue;
+    const frame = frameItems.has(id);
+    if (lessonById.has(intro)) {
+      if (!(frame && lessons.length === 0)) report.error(file, `items (${id})`, `introducedIn "${intro}" but ${intro} does not list ${id} in newItems`);
+    } else if (lessons.length === 0 && !frame) {
+      report.warn(file, `items (${id})`, `introducedIn "${intro}" names no lesson that exists, and no lesson lists ${id} in newItems`);
+    }
+  }
+}
+
 export function validate(contentDir) {
   const report = new Report();
   const ctx = { report, lexicon: new Map(), characters: new Map() };
+  const hebrewCopy = []; // { file, data }: files whose Hebrew text is linted but that hold no lesson Arabic
 
   // course.yaml: optional enabledExerciseKinds restricts which kinds the current release supports
   const coursePath = path.join(contentDir, 'course.yaml');
+  let course = null;
   if (fs.existsSync(coursePath)) {
     try {
-      const course = loadYaml(coursePath);
+      course = loadYaml(coursePath);
       if (course && Array.isArray(course.enabledExerciseKinds)) ctx.enabledKinds = new Set(course.enabledExerciseKinds);
+      hebrewCopy.push({ file: 'course.yaml', data: course });
     } catch (e) {
       report.error('course.yaml', '', `YAML parse error: ${e.message}`);
     }
   }
   const rel = (p) => path.relative(contentDir, p).split(path.sep).join('/');
   const lintFiles = []; // { file, data }
+  const unitLessons = []; // { id, file, newItems }: every lesson that loaded, by its expected id (unit.id + file key)
+  const unitIds = new Map(); // directory under units/ -> the id in its unit.yaml
+  ctx.unitIds = unitIds;
+  const frameItems = new Set(); // ItemIds listed in some unit's `frames`
+  ctx.frameItems = frameItems;
 
   // Lexicon: glob items*.yaml and merge
   const lexFiles = globLexiconFiles(contentDir);
@@ -618,7 +804,9 @@ export function validate(contentDir) {
   const charsPath = path.join(contentDir, 'characters.yaml');
   if (fs.existsSync(charsPath)) {
     try {
-      listOf(loadYaml(charsPath), 'characters').forEach((c) => { if (c && c.id) ctx.characters.set(c.id, c); });
+      const chars = loadYaml(charsPath);
+      listOf(chars, 'characters').forEach((c) => { if (c && c.id) ctx.characters.set(c.id, c); });
+      hebrewCopy.push({ file: 'characters.yaml', data: chars });
     } catch (e) { report.error('characters.yaml', '', e.message); }
   } else report.error('characters.yaml', '', 'File not found');
 
@@ -626,7 +814,10 @@ export function validate(contentDir) {
   let blocklist = prepareBlocklist({});
   const blPath = path.join(contentDir, 'lint', 'msa-blocklist.yaml');
   if (fs.existsSync(blPath)) {
-    try { blocklist = prepareBlocklist(loadYaml(blPath)); } catch (e) { report.error('lint/msa-blocklist.yaml', '', e.message); }
+    try {
+      blocklist = prepareBlocklist(loadYaml(blPath));
+      for (const msg of blocklist.errors) report.error('lint/msa-blocklist.yaml', '', msg);
+    } catch (e) { report.error('lint/msa-blocklist.yaml', '', e.message); }
   } else report.warn('lint/msa-blocklist.yaml', '', 'File not found; MSA lint skipped');
 
   // Units and lessons
@@ -640,6 +831,8 @@ export function validate(contentDir) {
       let unit;
       try { unit = loadYaml(unitFile); } catch (e) { report.error(rel(unitFile), '', e.message); continue; }
       validateUnit(ctx, rel(unitFile), unit);
+      unitIds.set(unitDir, isObj(unit) ? unit.id : undefined);
+      if (isObj(unit) && Array.isArray(unit.frames)) unit.frames.forEach((id) => frameItems.add(id));
       validateCheckpoint(ctx, rel(unitFile), unit || {});
       checkArTexts(unit, '', rel(unitFile), report);
       lintFiles.push({ file: rel(unitFile), data: unit });
@@ -663,6 +856,9 @@ export function validate(contentDir) {
         try {
           const lesson = loadYaml(lf);
           validateLesson(ctx, rel(lf), lesson, unit, key);
+          if (isObj(unit) && isStr(unit.id) && isObj(lesson)) {
+            unitLessons.push({ id: `${unit.id}.${key}`, file: rel(lf), newItems: Array.isArray(lesson.newItems) ? lesson.newItems : [] });
+          }
           checkArTexts(lesson, '', rel(lf), report);
           lintFiles.push({ file: rel(lf), data: lesson });
         } catch (e) { report.error(rel(lf), '', e.message); }
@@ -682,6 +878,12 @@ export function validate(contentDir) {
       } catch { /* already reported */ }
     }
   } else report.warn('units', '', 'No units directory');
+
+  checkCourseUnits(ctx, contentDir, course, unitsDir);
+  checkIntroducedIn(ctx, unitLessons);
+
+  // Hebrew copy of course.yaml (titles) and characters.yaml (names, descriptions): markup and slash-gender rules.
+  for (const { file, data } of hebrewCopy) lintSlashGender(data, '', file, report);
 
   // MSA lint across every file loaded (lexicon, unit, lessons, story)
   for (const { file, data } of lintFiles) {
@@ -740,9 +942,11 @@ export function validate(contentDir) {
 // "תוכל/י", "את/ה": the app knows the learner's gender, so write {תוכל|תוכלי} instead.
 const BAD_RICH_RE = /[«»]|\{(?:ar|b):[^}]*$|\{(?!ar:|b:)[^{}|]*:[^{}]*\}/;
 const SLASH_GENDER_RE = /[א-ת]+\/[א-ת]{1,2}(?![א-ת])/;
+const AND_OR_RE = /(?<![א-ת])ו\/או(?![א-ת])/g;
 function lintSlashGender(node, where, file, report) {
   if (typeof node === 'string') {
-    const m = SLASH_GENDER_RE.exec(node);
+    // "ו/או" ("and/or") is not a gender pair.
+    const m = SLASH_GENDER_RE.exec(node.replace(AND_OR_RE, ' '));
     if (m && /[א-ת]/.test(node)) report.error(file, where, `Slash-gender Hebrew "${m[0]}": write {masc|fem} (e.g. {תוכל|תוכלי})`);
     // Inline markup is {ar:يا} (Arabic) and {b:שם} (emphasis); French quotes « » and half-written markup are rejected.
     const bad = BAD_RICH_RE.exec(node);

@@ -1,9 +1,9 @@
 import type { ItemId, Lesson } from '@app/content-schema';
 import { SELF_GRADED_WEIGHT } from '../challenge/controller';
-import { LATENCY_PRODUCTION_KINDS, type LatencySample } from '../challenge/latency';
+import { type LatencySample } from '../challenge/latency';
 import type { SkillOutcome } from '../challenge/outcomes';
-import { skillOf, type Skill } from '../challenge/skills';
-import { lessonXp } from '../progress';
+import { isProductionKind, skillOf, type Skill } from '../challenge/skills';
+import { checkpointXp, lessonXpV2 } from '../progress';
 import type { Grade } from '../srs';
 import { isCheckpointLessonId } from './checkpoint';
 import { checkpointResult, type CheckpointResult } from './gate';
@@ -12,6 +12,7 @@ import type { SessionState } from './session';
 export interface SessionSummary {
   /** First-try correct / graded exercises, 0..1; `almost` counts as correct. 1 if nothing was graded. */
   accuracy: number;
+  /** XP v2 without the replay rule (see `finishSession`); the app pays `sessionXp`, not this. */
   xp: number;
   newItemsLearned: ItemId[];
   /**
@@ -45,8 +46,6 @@ export interface SessionSummary {
   warmupItems?: ItemId[];
 }
 
-const SPEAK_KINDS = new Set<string>(['speak', 'speak_respond']);
-
 /** Slots that have a first-try verdict (or, for a story, first-try checks), in slot order. */
 function answeredSlots(state: SessionState): number[] {
   const stories = Object.keys(state.firstTryInfo).filter((slot) => state.firstTryInfo[Number(slot)]?.checks !== undefined);
@@ -79,9 +78,15 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
       }
       continue;
     }
-    const skill = skillOf(slotEx.originalKind ?? slotEx.exercise.kind);
+    const authoredKind = slotEx.originalKind ?? slotEx.exercise.kind;
+    const skill = skillOf(authoredKind);
     if (skill === undefined) continue;
-    out.push({ skill, firstTryCorrect: state.firstTry[slot] !== 'wrong', weight: info.self ? SELF_GRADED_WEIGHT : 1 });
+    out.push({
+      skill,
+      firstTryCorrect: state.firstTry[slot] !== 'wrong',
+      weight: info.self ? SELF_GRADED_WEIGHT : 1,
+      ...(isProductionKind(authoredKind) ? { production: true } : {}),
+    });
   }
   return out;
 }
@@ -99,7 +104,7 @@ function latenciesOf(state: SessionState): LatencySample[] {
 function productionFirstTryCorrectOf(state: SessionState): number {
   return answeredSlots(state).filter((slot) => {
     const info = state.firstTryInfo[slot];
-    return info !== undefined && LATENCY_PRODUCTION_KINDS.has(info.kind) && state.firstTry[slot] !== 'wrong';
+    return info !== undefined && isProductionKind(info.kind) && state.firstTry[slot] !== 'wrong';
   }).length;
 }
 
@@ -115,11 +120,6 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
   const storyRight = Object.values(state.firstTryInfo).reduce((n, info) => n + (info.checks?.filter((c) => c.verdict !== 'wrong').length ?? 0), 0);
   const firstTryCorrect = Object.values(state.firstTry).filter((v) => v !== 'wrong').length + storyRight;
   const accuracy = graded === 0 ? 1 : firstTryCorrect / graded;
-  // Count only speak exercises that were actually answered (have a firstTry entry).
-  // firstTry keys are slot indices into state.exercises.
-  const speakCount = state.exercises.reduce((count, ex, slot) => {
-    return count + (SPEAK_KINDS.has(ex.exercise.kind) && state.firstTry.hasOwnProperty(slot) ? 1 : 0);
-  }, 0);
   const itemGrades = Object.entries(state.itemOutcomes).map(([itemId, o]) => ({
     itemId,
     grade: (o.wrong ? 'again' : o.almost || o.weak || o.slow ? 'hard' : o.easy ? 'easy' : 'good') as Grade,
@@ -130,9 +130,13 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
     hasGrade.add(itemId);
     itemGrades.push({ itemId, grade: 'good' });
   }
+  const productionFirstTryCorrect = state.tracking ? productionFirstTryCorrectOf(state) : undefined;
+  const checkpoint = isCheckpointLessonId(lesson.id) ? checkpointResult(state) : undefined;
   return {
     accuracy,
-    xp: lessonXp({ accuracy, speakCount }),
+    // XP v2 (ADR 0008 §5), without the replay rule (that needs the event log, so the app decides it). The app pays the
+    // number `sessionXp` computes; this one is what the complete screen shows if persisting the result failed.
+    xp: checkpoint ? checkpointXp(checkpoint.passed, checkpoint.assessed) : lessonXpV2({ accuracy, ...(productionFirstTryCorrect !== undefined ? { productionFirstTryCorrect } : {}) }),
     newItemsLearned: [...lesson.newItems],
     itemGrades,
     graded,
@@ -142,10 +146,10 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
       ? {
           skillOutcomes: skillOutcomesOf(state),
           latencies: latenciesOf(state),
-          productionFirstTryCorrect: productionFirstTryCorrectOf(state),
+          productionFirstTryCorrect: productionFirstTryCorrect!,
         }
       : {}),
-    ...(isCheckpointLessonId(lesson.id) ? { checkpoint: checkpointResult(state) } : {}),
+    ...(checkpoint ? { checkpoint } : {}),
     ...(state.itemSources ? { warmupItems: warmupOnlyItems(state.itemSources, lesson) } : {}),
   };
 }
