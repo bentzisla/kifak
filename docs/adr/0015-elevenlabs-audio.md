@@ -1,6 +1,6 @@
 # ADR 0015 · Course audio moves from Azure to ElevenLabs (Eleven v4), one unit at a time, every clip heard before it ships
 
-- Status: **proposed** (Ben, 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
+- Status: **accepted** (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
 - Amends: [docs/02-architecture.md](../02-architecture.md) (the Audio row: Azure neural TTS) and [tools/tts-azure/README.md](../../tools/tts-azure/README.md) (Azure as the only source of clips). **Not** amended: clips are pre-generated, committed and bundled or packed (ADR 0002, ADR 0007 §4); a missing clip stays silent, the device voice is never used; vendor keys never go in the app; the clip key and the app's clip map.
 
 ## Context
@@ -61,6 +61,7 @@ Section 3 first (u17–u24), one unit at a time; Sections 0–2 later if needed 
 
 - Each unit moved is one PR: the mp3s, the unit's applied list, any new rows of the respelling table, a changelog line.
 - `tools/tts-eleven/` grows from the pilot scripts into the unit pipeline: list a unit's lines from the manifest, first takes with the respelling table, listening page, retakes, apply, pending report.
-- `docs/02-architecture.md` (Audio row) and `tools/tts-azure/README.md` are updated when this ADR is accepted.
+- `docs/02-architecture.md` (Audio row) and `tools/tts-azure/README.md` name this ADR (2026-10-15).
+- **Not yet built** (2026-10-15): the pending report of §5 and the two safeguards of §6 (the generate step listing keys of moved units missing from an applied list; `--revoice-*` skipping applied keys). Until they exist, `tools/tts-azure/README.md` says how to restore overwritten clips by hand.
 - The pack and app size stay about the same (12-20 KB per line, as Azure).
 - A native speaker's review (`reviewStatus`) still covers the text, not the audio; the audio is checked by Ben's ear.
