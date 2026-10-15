@@ -51,7 +51,7 @@
   "ar": "بدّك",
   "heTranslit": "בִּדַּכּ",
   "send": "بِدَّك",
-  "note": "you want; read as baddek (u17.l6)"
+  "note": "you want; read as baddek (u17.l6) In u23 بِدَّك was read biddek; trying بِدَّكْ. بِدَّكْ also gave biddek (u23); back to بِدَّك, which worked once."
  },
  {
   "ar": "عربيّ",
@@ -93,8 +93,7 @@
   "ar": "هي",
   "heTranslit": "הִיֶּה",
   "send": "هِيِّهْ",
-  "note": "she; by analogy with هو and هم, not yet heard (u21)",
-  "heard": false
+  "note": "she; by analogy with هو and هم, not yet heard (u21) Heard in u23: pronunciation right, but a long pause after it."
  },
  {
   "ar": "جديدة",
@@ -167,5 +166,36 @@
   "heTranslit": "אַרְיֶה",
   "send": "أَرْيِهْ",
   "note": "village; with --imala (أريِهْ) read as arih. أَرْيِهْ worked in a sentence, أَرْيِة alone (u22)."
+ },
+ {
+  "ar": "أم",
+  "heTranslit": "אֻמּ",
+  "send": "أُمّ",
+  "note": "mother of (in أم سمير); read as am, amm or imm (u23) أُمّ was right in 2 of 8 lines; the others say ummu. Next try: أُمْ.",
+  "heard": false
+ },
+ {
+  "ar": "سخونة",
+  "heTranslit": "סֻח'וּנֶה",
+  "send": "سُخونِهْ",
+  "note": "fever; read as skhune (u23)"
+ },
+ {
+  "ar": "تعمل",
+  "heTranslit": "תִעְמַל",
+  "send": "تِعْمَل",
+  "note": "she / you do; read as ta'mal (u23)"
+ },
+ {
+  "ar": "قبل",
+  "heTranslit": "אַבְּל",
+  "send": "أَبْل",
+  "note": "before; with --qaf (أبل) read like English apple (u23)"
+ },
+ {
+  "ar": "توقّف",
+  "heTranslit": "תְוַאְאֵף",
+  "send": "تْوَأَّف",
+  "note": "to stop (a car); read as tuawwaf (u23)"
  }
 ]
