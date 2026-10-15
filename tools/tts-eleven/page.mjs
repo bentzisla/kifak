@@ -1,0 +1,125 @@
+// Builds a self-contained listening page (audio embedded as data URIs) for Ben to judge ElevenLabs clips.
+//
+//   node tools/tts-eleven/page.mjs mark <lines.json> <clips dir> <out.html> [--title "..."] [--lead "..."]
+//     One clip per line (<clips dir>/<key>.mp3), the app's current clip folded under it for comparison, and a
+//     "בעייתי" toggle; the summary lists only the marked lines.
+//   node tools/tts-eleven/page.mjs pick <lines.json> <takes dir> <out.html> --keys k1,k2,... [--min-take 1] [...]
+//     Several takes per line from <takes dir>/takes-*.json (written by retake.mjs), the text sent next to each;
+//     the listener picks one take or "אף אחד".
+//
+// Every player has a "לאט" button that plays that clip at 0.75 speed (the pitch is kept). The summary at the bottom
+// is what Ben pastes back into the chat. Run from the repo root.
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const args = process.argv.slice(2);
+const opt = (name) => {
+  const i = args.indexOf(`--${name}`);
+  return i < 0 ? undefined : args[i + 1];
+};
+const [mode, linesPath, dir, outPath] = args;
+if (!['mark', 'pick'].includes(mode) || !outPath) {
+  throw new Error('usage: page.mjs mark|pick <lines.json> <dir> <out.html> [--keys ...] [--title ...] [--lead ...]');
+}
+const lines = JSON.parse(readFileSync(linesPath, 'utf8'));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const b64 = (p) => readFileSync(p).toString('base64');
+const player = (path) =>
+  `<span class="player"><audio controls preload="none" src="data:audio/mpeg;base64,${b64(path)}"></audio>` +
+  '<button class="slow" type="button" title="נגן במהירות 0.75">לאט</button></span>';
+const head = (l, n) =>
+  `<div class="top"><span class="num">${n}</span><span class="ar" dir="rtl">${esc(l.ar)}</span></div>
+  <div class="he">${esc(l.heTranslit)} · ${l.gender === 'f' ? 'Salma' : 'Hadi N'}</div>`;
+
+let cards;
+if (mode === 'mark') {
+  cards = lines
+    .filter((l) => existsSync(join(dir, `${l.key}.mp3`)))
+    .map((l, i) => {
+      const app = join('apps/mobile/assets/audio/tts', `${l.key}.mp3`);
+      return `<div class="card" data-n="${i + 1}" data-key="${l.key}">${head(l, i + 1)}
+  <div class="take">${player(join(dir, `${l.key}.mp3`))}<button class="mark">בעייתי</button></div>
+  ${existsSync(app) ? `<details><summary>הקליפ שבאפליקציה עכשיו</summary>${player(app)}</details>` : ''}
+  <input type="text" placeholder="הערה (לא חובה), למשל איזו מילה שגויה">
+</div>`;
+    });
+} else {
+  const keys = (opt('keys') ?? '').split(',').filter(Boolean);
+  const minTake = Number(opt('min-take') ?? 1);
+  const log = readdirSync(dir)
+    .filter((f) => f.startsWith('takes-'))
+    .flatMap((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
+  const byKey = new Map(lines.map((l) => [l.key, l]));
+  cards = keys.map((key, i) => {
+    const l = byKey.get(key);
+    if (!l) throw new Error(`no line ${key}`);
+    const takes = log
+      .filter((t) => t.key === key && t.take >= minTake)
+      .map((t) => `<div class="take"><div class="tl">ניסיון ${t.take}${t.text !== l.ar ? ` · נשלח: <span dir="rtl" class="arsm">${esc(t.text)}</span>` : ''}</div>
+    ${player(join(dir, t.file))}<button class="pick" data-v="${t.file}">זה</button></div>`)
+      .join('');
+    return `<div class="card" data-n="${i + 1}" data-key="${key}">${head(l, i + 1)}${takes}
+  <div class="btns"><button class="pick" data-v="אף אחד">אף אחד טוב</button></div>
+  <input type="text" placeholder="הערה (לא חובה)">
+</div>`;
+  });
+}
+
+const title = opt('title') ?? 'האזנה';
+const lead =
+  opt('lead') ??
+  (mode === 'mark'
+    ? 'לחץ "בעייתי" רק על מה שלא נשמע נכון; כל השאר נחשב תקין. "לאט" מנגן את הקליפ במהירות 0.75. בסוף העתק את הסיכום.'
+    : 'בחר בכל שורה את הניסיון הטוב, או "אף אחד טוב". "לאט" מנגן את הקליפ במהירות 0.75. בסוף העתק את הסיכום.');
+const html = `<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--fg:#1d1d1b;--mute:#6b6a65;--line:#dedcd4;--acc:#1f6f5c;--bad:#a8402f}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--card:#22221f;--fg:#ecebe6;--mute:#a3a29b;--line:#3a3a35;--acc:#5fc2a8;--bad:#e08a78}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:32px 0 2px}.hint,.lead{color:var(--mute);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.top{display:flex;gap:10px;align-items:baseline}.num{font-weight:700;color:var(--acc);min-width:1.6em}
+.ar{font-size:22px}.arsm{font-size:16px}.he{color:var(--mute)}
+.take{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px}.tl{flex-basis:100%;font-size:13px;color:var(--mute)}
+.player{display:flex;gap:6px;align-items:center;flex:1;min-width:220px}audio{flex:1;min-width:0}
+details{margin:8px 0;color:var(--mute);font-size:14px}details .player{margin-top:4px}
+.btns{margin:10px 0 8px}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+button.slow{font-size:14px;padding:6px 10px}button.slow.on{background:var(--fg);color:var(--bg)}
+button.mark.on{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+button.pick.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}button.pick.on[data-v="אף אחד"]{background:var(--bad);border-color:var(--bad)}
+input[type=text]{width:100%;margin-top:8px;font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg)}
+textarea{width:100%;height:220px;font:14px/1.5 ui-monospace,Consolas,monospace;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+#copy{background:var(--acc);border-color:var(--acc);color:var(--bg);margin-top:8px}
+</style></head><body><main>
+<h1>${esc(title)}</h1>
+<p class="lead">${esc(lead)}</p>
+${cards.join('\n')}
+<section><h2>סיכום</h2><p class="hint">מתעדכן לבד.</p><textarea id="out" readonly></textarea><button id="copy">העתק</button></section>
+</main><script>
+const MODE=${JSON.stringify(mode)};
+const out=document.getElementById('out');
+function render(){
+  const rows=[...document.querySelectorAll('.card')].map(c=>{
+    const note=c.querySelector('input').value.trim();
+    let v;
+    if(MODE==='mark'){v=c.querySelector('button.mark.on')?'בעייתי':null;if(!v&&!note)return null;v=v||'-'}
+    else{const b=c.querySelector('button.pick.on');v=b?b.dataset.v:'-'}
+    return c.dataset.n+'. '+v+(note?' | '+note:'')+'  ['+c.dataset.key+']'}).filter(Boolean);
+  out.value=rows.length?rows.join(String.fromCharCode(10)):'הכול תקין'}
+document.querySelectorAll('.player').forEach(p=>{const a=p.querySelector('audio'),b=p.querySelector('button.slow');
+  b.onclick=()=>{const slow=!b.classList.contains('on');b.classList.toggle('on',slow);a.playbackRate=slow?0.75:1;a.preservesPitch=true;if(slow){a.currentTime=0;a.play()}};
+  a.addEventListener('play',()=>{a.playbackRate=b.classList.contains('on')?0.75:1})});
+document.querySelectorAll('.card').forEach(c=>{
+  c.querySelectorAll('button.mark').forEach(b=>b.onclick=()=>{b.classList.toggle('on');render()});
+  const picks=c.querySelectorAll('button.pick');picks.forEach(b=>b.onclick=()=>{const was=b.classList.contains('on');picks.forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on');render()});
+  c.querySelector('input').oninput=render});
+document.getElementById('copy').onclick=()=>{out.select();navigator.clipboard?.writeText(out.value).catch(()=>document.execCommand('copy'))};
+render();
+</script></body></html>`;
+new Function(html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>')));
+writeFileSync(outPath, html);
+console.log(`${cards.length} lines, ${html.length} bytes -> ${outPath}`);
