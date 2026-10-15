@@ -1,0 +1,13 @@
+{
+  "name": "@tools/doc-lint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Documentation checker: links, backticked repo paths, pnpm scripts",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}

@@ -12,6 +12,7 @@ A Duolingo-style mobile app (iOS + Android) teaching **spoken Palestinian/Israel
 pnpm install                 # pnpm workspace: packages/*, tools/*, apps/*, backend/*
 pnpm check                   # everything CI runs: validate-content, build-content, typecheck, test (see "owner's PC" below)
 pnpm validate-content        # content rules (exit 0 ok, 1 errors); add --json via node tools/validate-content/index.mjs content --json
+node tools/doc-lint/index.mjs   # docs: links, backticked repo paths, pnpm scripts exist (also in pnpm test)
 pnpm build-content           # YAML -> generated/content/course.json (Zod-validated; core tests and the app read it)
 pnpm --filter @app/core exec vitest run src/engine   # one area of core
 cd apps/mobile && npx expo start                     # run the app (Expo Go / dev build / web)
