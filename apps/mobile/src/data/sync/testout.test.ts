@@ -6,10 +6,10 @@ vi.mock('expo-sqlite', async () => (await import('../testing/fakeExpoSqlite')).f
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
 import { course } from '../content';
-import { idN } from '../eventLogContract';
+import { idN } from '../testing/eventLogContract';
 import { loadNextIndex, writeTestOut } from '../persist';
-import { FakeServer } from './fakeServer';
-import { at, createDevice, derived, gradesOf, itemsOf, lessonTarget, pairs, snapshot, steps, summary, type Device } from './testKit';
+import { FakeServer } from '../testing/fakeServer';
+import { at, createDevice, derived, gradesOf, itemsOf, lessonTarget, pairs, snapshot, steps, summary, type Device } from '../testing/testKit';
 
 afterEach(() => vi.unstubAllGlobals());
 

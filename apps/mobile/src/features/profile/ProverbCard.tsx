@@ -23,7 +23,7 @@ function Sparkle({ x, y, animate }: { x: number; y: number; animate: boolean }) 
   return (
     <Animated.View
       pointerEvents="none"
-      style={[{ position: 'absolute', left: '50%', top: '50%', marginLeft: x * 120 - 8, marginTop: y * 26 - 8 }, style]}
+      style={[{ position: 'absolute', start: '50%', top: '50%', marginStart: x * 120 - 8, marginTop: y * 26 - 8 }, style]}
     >
       <Star8 size={16} />
     </Animated.View>

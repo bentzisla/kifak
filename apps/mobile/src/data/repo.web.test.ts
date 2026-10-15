@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { defineDeviceStateContract, defineEventLogContract, defineLessonProgressContract, idN, session } from './eventLogContract';
+import { defineDeviceStateContract, defineEventLogContract, defineLessonProgressContract, idN, session } from './testing/eventLogContract';
 import { createAccountRepo, createRepo } from './repo.web';
 
 /** The parts of the DOM Storage API the repo uses; keys are enumerable like in a browser (`Object.keys(localStorage)`). */

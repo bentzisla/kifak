@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ACCOUNT_OWNER_KEY, claimStore, getAccountOwner, releaseStore, StoreOwnedByAnotherAccount } from './accountOwner';
-import { idN, session } from './eventLogContract';
+import { idN, session } from './testing/eventLogContract';
 import { activateStore, activeStoreId, configureStores, getRepo, repoOfStore, restoreActiveStore, type StoreDeps } from './stores';
 import { parseStoreId, PRIMARY_STORE, storeIdOf, storeKeyOf, storeKeyOfId } from './storeKey';
 import { fakeLocalStorage } from './testing/fakeLocalStorage';

@@ -54,7 +54,7 @@ export const nudgeCopy = {
   sentToday: 'נשלח היום ✓',
   studiedToday: 'למדו היום ✓',
   sheetTitle: (name: string) => `לשלוח עידוד ל${name}`,
-  send: 'שלח',
+  send: 'שליחה',
   customPlaceholder: 'הודעה משלך',
   customA11y: 'הודעה משלך',
   sent: (name: string) => `העידוד נשלח ל${name}`,

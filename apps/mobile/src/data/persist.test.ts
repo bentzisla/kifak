@@ -32,7 +32,7 @@ vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'
 
 import { lexicon } from './content';
 import { LATENCY_HISTORY_MAX, loadChallengeState, loadLatencyHistory } from './deviceState';
-import { idN } from './eventLogContract';
+import { idN } from './testing/eventLogContract';
 import {
   REPLAY_MIN_ACCURACY,
   REPLAY_WINDOW_MS,

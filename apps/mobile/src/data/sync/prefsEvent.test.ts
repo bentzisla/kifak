@@ -2,7 +2,7 @@ import { mergePrefs, type AccountPrefs } from '@app/core';
 import { PrefsEvent } from '@app/sync-protocol';
 import { describe, expect, it } from 'vitest';
 
-import { idN } from '../eventLogContract';
+import { idN } from '../testing/eventLogContract';
 import { prefsEventFor } from './prefsEvent';
 import { failureKindOfHttp } from './transport';
 

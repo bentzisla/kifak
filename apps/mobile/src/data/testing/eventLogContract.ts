@@ -7,7 +7,7 @@ import type { BaselineEvent, SessionEvent, SyncEvent } from '@app/core';
 import { SyncEvent as SyncEventSchema } from '@app/sync-protocol';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import type { ProgressRepo } from './types';
+import type { ProgressRepo } from '../types';
 
 export type EventLogRepo = Pick<
   ProgressRepo,

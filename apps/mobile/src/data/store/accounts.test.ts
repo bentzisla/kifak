@@ -6,9 +6,9 @@ vi.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'UTC' }] 
 
 import { getAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
-import { idN, session } from '../eventLogContract';
+import { idN, session } from '../testing/eventLogContract';
 import { activeStoreId, configureStores, getRepo, repoOfStore, storeIdOf } from '../stores';
-import { FakeServer } from '../sync/fakeServer';
+import { FakeServer } from '../testing/fakeServer';
 import { prefsEventFor } from '../sync/prefsEvent';
 import { SyncTransportError, type SyncTransport } from '../sync/transport';
 import { fakeLocalStorage } from '../testing/fakeLocalStorage';

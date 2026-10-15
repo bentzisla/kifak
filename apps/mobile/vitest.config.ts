@@ -14,18 +14,7 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
-    include: [
-      'src/data/**/*.test.ts',
-      'src/features/account/**/*.test.ts',
-      'src/features/errors/**/*.test.ts',
-      'src/features/complete/**/*.test.ts',
-      'src/features/friends/**/*.test.ts',
-      'src/features/learn/**/*.test.ts',
-      'src/features/lesson/**/*.test.ts',
-      'src/features/profile/**/*.test.ts',
-      'src/features/reports/**/*.test.ts',
-      'src/features/storage/**/*.test.ts',
-      'src/features/words/**/*.test.ts',
-    ],
+    // Every test under src/, so a test added in a new folder cannot silently never run.
+    include: ['src/**/*.test.ts'],
   },
 });

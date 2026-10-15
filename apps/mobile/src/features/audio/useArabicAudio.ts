@@ -6,6 +6,7 @@ import { AccessibilityInfo } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { localClipUri } from '@/data/packs/store';
+import { e2ePlain } from '@/features/lesson/e2e';
 
 import { ttsAssets } from './ttsAssets';
 
@@ -48,10 +49,13 @@ const SLOW_RATE = 0.7;
 /**
  * Every playback request and how it was served, for the e2e (`window.__audioTrace` on web): `downloaded` = an Azure
  * clip from a content pack (native only), `bundled` = the Azure clip bundled in the app, `none` = no clip at all
- * (the device voice is never used: it reads Arabic as MSA).
+ * (the device voice is never used: it reads Arabic as MSA). Recorded only in development and under the web e2e
+ * harness (`window.__E2E_PLAIN__`), never in a release build.
  */
 export const audioTrace: { text: string; via: 'downloaded' | 'bundled' | 'device' | 'none' }[] = [];
+const TRACE_ON: boolean = __DEV__ || e2ePlain;
 function trace(text: string, via: 'downloaded' | 'bundled' | 'device' | 'none'): void {
+  if (!TRACE_ON) return;
   if (audioTrace.length < 5000) audioTrace.push({ text, via });
   if (typeof window !== 'undefined') (window as unknown as { __audioTrace?: typeof audioTrace }).__audioTrace = audioTrace;
 }
@@ -91,7 +95,7 @@ function getPlayer(): AudioPlayer {
   if (!sharedPlayer) {
     const p = createAudioPlayer(null);
     audioPlayersCreated++;
-    if (typeof window !== 'undefined') (window as unknown as { __audioPlayers?: number }).__audioPlayers = audioPlayersCreated;
+    if (TRACE_ON && typeof window !== 'undefined') (window as unknown as { __audioPlayers?: number }).__audioPlayers = audioPlayersCreated;
     p.addListener('playbackStatusUpdate', (st) => {
       if (st.didJustFinish) endClip();
     });
@@ -136,6 +140,44 @@ function stopSpeech(): void {
   stopClip();
 }
 
+/** The hooks object of whoever started the clip now playing; a component stops only a clip it started itself. */
+type ClipHooks = { onStart: () => void; onEnd: () => void };
+
+/** Stop the playing clip only when `hooks` started it (an unmounting component must not cut another one's clip). */
+export function stopClipIfOwned(hooks: ClipHooks | null): void {
+  if (hooks && currentHooks === hooks) stopClip();
+}
+
+/**
+ * Put the playback audio mode back (after a mic recording was cut short, e.g. by leaving the exercise): the next clip
+ * sets it again. On iOS `allowsRecording: true` would otherwise leave later clips quiet and on the earpiece.
+ */
+export function restorePlaybackMode(): void {
+  audioModeSet = false;
+  ensurePlaybackMode();
+}
+
+/**
+ * Plays a local file (the learner's own recording) on the ONE shared player, like every clip: a player per press leaks a
+ * native AudioTrack each time. Returns false when it could not start.
+ */
+export function playLocalFile(uri: string, hooks: ClipHooks): boolean {
+  stopClip();
+  ensurePlaybackMode();
+  try {
+    const p = getPlayer();
+    currentHooks = hooks;
+    p.replace(uri);
+    p.setPlaybackRate(1, 'high');
+    hooks.onStart();
+    p.play();
+    return true;
+  } catch {
+    currentHooks = null;
+    return false;
+  }
+}
+
 /**
  * Plays the clip for `source`: a downloaded one if the content store has it, else the one bundled in the app. Returns how
  * it was served, or undefined (nothing started) when there is no clip or the player cannot be used.
@@ -146,7 +188,7 @@ function playBundled(
   slow: boolean,
   speakerGender: 'm' | 'f' | undefined,
   dialogueJiimVoice: boolean,
-  hooks: { onStart: () => void; onEnd: () => void },
+  hooks: ClipHooks,
 ): 'downloaded' | 'bundled' | undefined {
   const key = ttsClipFor(source, gender, speakerGender, dialogueJiimVoice).key;
   const candidates: { via: 'downloaded' | 'bundled'; asset: string | number }[] = [];
@@ -177,7 +219,7 @@ function playClip(
   resolved: { text: string; heTranslit?: string; source: TtsText },
   gender: 'm' | 'f',
   opts: PlayOptions,
-  hooks: { onStart: () => void; onEnd: () => void },
+  hooks: ClipHooks,
 ): void {
   stopSpeech();
   const slow = opts.slow ?? false;
@@ -196,12 +238,14 @@ export function useArabicAudio() {
   const gender = useAppStore((s) => s.prefs.addressGender);
   const [playing, setPlaying] = useState(false);
   const mounted = useRef(true);
+  /** The clip this hook instance started last (see `stopClipIfOwned`). */
+  const own = useRef<ClipHooks | null>(null);
 
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      stopSpeech();
+      stopClipIfOwned(own.current);
     };
   }, []);
 
@@ -211,13 +255,15 @@ export function useArabicAudio() {
       const resolved = resolveTarget(target, gender);
       if (!resolved) return trace(typeof target === 'string' ? target : target.ar, 'none');
       const set = (v: boolean) => mounted.current && setPlaying(v);
-      playClip(resolved, gender, opts ?? {}, { onStart: () => set(true), onEnd: () => set(false) });
+      const hooks: ClipHooks = { onStart: () => set(true), onEnd: () => set(false) };
+      own.current = hooks;
+      playClip(resolved, gender, opts ?? {}, hooks);
     },
     [audioOn, gender],
   );
 
   const stop = useCallback(() => {
-    stopSpeech();
+    stopClipIfOwned(own.current);
     if (mounted.current) setPlaying(false);
   }, []);
 

@@ -29,6 +29,7 @@ export default function OnboardingScreen() {
   const [zero, setZero] = useState<boolean | null>(null);
   const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(10);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const canNext =
     step === 1 ? gender !== null : step === 2 ? zero !== null : true;
@@ -39,6 +40,7 @@ export default function OnboardingScreen() {
   const finish = async () => {
     if (busy) return;
     setBusy(true);
+    setFailed(false);
     try {
       const trimmed = name.trim();
       await completeOnboarding({
@@ -53,6 +55,9 @@ export default function OnboardingScreen() {
         pathname: "/lesson/[id]",
         params: { id: FIRST_LESSON_ID, step: "0" },
       });
+    } catch {
+      // A storage error must not leave the learner stuck: say so, and the same button tries again.
+      setFailed(true);
     } finally {
       setBusy(false);
     }
@@ -191,6 +196,11 @@ export default function OnboardingScreen() {
       </ScrollView>
 
       <View style={{ gap: theme.space.s3, paddingVertical: theme.space.s4 }}>
+        {failed && (
+          <AppText testID="onb-error" variant="heSmall" color="error" style={{ textAlign: "center" }}>
+            לא הצלחנו לשמור את ההגדרות. נסו שוב.
+          </AppText>
+        )}
         <Button
           testID="onb-next"
           title={last ? "יוצאים לדרך" : "המשך"}

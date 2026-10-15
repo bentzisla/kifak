@@ -17,4 +17,5 @@ export { Screen } from './Screen';
 export { Star8 } from './Star8';
 export { Icon } from './Icon';
 export { useReduceMotion } from './useReduceMotion';
+export { useNow } from './useNow';
 export type { IconName } from './Icon';

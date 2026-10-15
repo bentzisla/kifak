@@ -341,7 +341,7 @@ export default function LessonCompleteScreen() {
       >
         {titleNode}
         {isReview && (
-          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>{`חזרה על ${last.summary.itemGrades.length} פריטים`}</AppText>
+          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>{last.summary.itemGrades.length === 1 ? 'חזרה על פריט אחד' : `חזרה על ${last.summary.itemGrades.length} פריטים`}</AppText>
         )}
 
         {stats}
