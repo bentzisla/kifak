@@ -1,6 +1,8 @@
 # Azure TTS audio (pre-generated, bundled, offline)
 
-All Arabic audio is synthesized once with Azure neural TTS (`ar-JO-TaimNeural` male, `ar-LB-LaylaNeural` female) from the
+**Not all clips are Azure's.** ElevenLabs clips (`tools/tts-eleven`, see `docs/plans/2026-10-elevenlabs-tts.md`) are copied over the Azure mp3 of the same key, so some files in `apps/mobile/assets/audio/tts/` are not Azure audio: those listed in `tools/tts-eleven/applied/*.json`. Nothing in the file marks them, and **this tool can silently revert them**: `--revoice-words`, `--revoice-phrases`, `--revoice-jiim` and `--revoice-pauses` re-synthesize every matching key with Azure and overwrite the ElevenLabs file, and `--prune` deletes the file of a key that is no longer in the manifest (after an edit of that line's `heTranslit`, the new key then gets an Azure clip). Run these flags only on a clean working tree; afterwards `git status` shows the overwritten mp3s, and the ones whose key is in an applied list are restored with `git checkout -- <file>`.
+
+All other Arabic audio is synthesized once with Azure neural TTS (`ar-JO-TaimNeural` male, `ar-LB-LaylaNeural` female) from the
 dialect respelling of `heTranslit`, committed as mp3s, and bundled in the app. The Jordanian voice reads ج as a hard g
 and its phoneme set cannot say j, so a male clip containing ج is spoken whole by `ar-LB-RamiNeural`. The female voice is Lebanese throughout: a native listener found `ar-JO-SanaNeural` close to MSA.
 A clip is always one voice element: a voice element per word makes Azure read a sentence as a word list, with a

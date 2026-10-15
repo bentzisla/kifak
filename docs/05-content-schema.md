@@ -1,6 +1,6 @@
 # 05 · Content Schema & Pipeline
 
-Content is **data, not code**. It lives in `content/` as YAML, is validated by `tools/validate-content`, compiled to JSON, and **bundled into the app** in v1 (updates ship via EAS Update or a store release). CDN packs with diff download are a later option (ADR 0002). `course.yaml` → `enabledExerciseKinds` lists the exercise kinds the current release supports; the validator rejects others.
+Content is **data, not code**. It lives in `content/` as YAML, is validated by `tools/validate-content`, compiled by `tools/build-packs` (`pnpm build-content`) into `generated/content/course.json` (what the app bundles) and into hashed, immutable **per-unit packs** (`generated/packs`: `manifest.json`, `core`, `lexicon`, `units/<unitId>`, `audio/<unitId>`) that the Worker serves under `/content/*` for download (ADR 0007 §4, supersedes the "CDN packs are later" of ADR 0002). `APP_BUNDLE=section1` bundles only Sections 0-1 for backend builds. A change that an older app cannot show (a new exercise kind, a new required field) raises `CONTENT_SCHEMA_VERSION` (`tools/build-packs/src/packs.ts`, 2 since the `story` kind) and the app's `SUPPORTED_SCHEMA_VERSION`; content edits do not. `course.yaml` → `enabledExerciseKinds` lists the exercise kinds the current release supports; the validator rejects others.
 
 ## 1. Directory layout
 
@@ -9,17 +9,16 @@ content/
   course.yaml                 # course metadata, sections, unit order
   lexicon/                    # single source of truth for every learnable item
     items*.yaml               # loader globs items*.yaml (items.yaml, items.frames.yaml, items.s2.yaml …)
-  characters.yaml             # recurring cast (id, name, gender, voiceIds, avatar)
+  characters.yaml             # recurring cast (id, nameAr, nameHe, gender m|f|user, voiceId, descriptionHe, avatar)
   lint/
     msa-blocklist.yaml        # MSA → colloquial replacements + regex rules
   units/
     u01-greetings/
       unit.yaml               # unit metadata, frames, grammar tip, culture cards
-      l1.yaml … l5.yaml       # lessons: ordered exercise lists
-      story.yaml              # optional
-  audio/                      # NOT in git — object storage; manifest only
-    manifest.yaml
+      l1.yaml … l5.yaml       # lessons: ordered exercise lists; u09–u24 also l6.yaml (type: story, ADR 0013/0014)
 ```
+
+There is no `story.yaml` (a story is the `story` exercise of an `l6.yaml`) and no `audio/manifest.yaml`: clips are pre-generated mp3s in `apps/mobile/assets/audio/tts/<key>.mp3` by `tools/tts-azure` (and `tools/tts-eleven`), named by a key derived from the voice and the respelled text (`packages/core/src/tts/ttsKey.ts`), listed in `tools/tts-azure/manifest.json`, and bundled or packed by `pnpm build-content`. The `audio: AudioRef[]` field of a lexicon item and the `{itemId}.{voiceId}.m4a` naming below are the original design and are not what the app plays.
 
 ## 2. Types (canonical — the Zod schema in `packages/content-schema` must mirror this)
 
@@ -33,6 +32,7 @@ interface ArText {
   arVocalized?: string;        // full tashkeel version (T3 display)
   heTranslit: string;          // Hebrew transliteration per 04-curriculum §4
   latTranslit?: string;        // optional, for future EN UI / dev debugging
+  translitOverride?: boolean;  // true = the hand-written heTranslit is intentionally not the auto-transliterator's output (see the validator rule on heTranslit)
   byGender?: Partial<Record<Gender, Omit<ArText, "byGender">>>; // addressee-gender forms
 }
 
@@ -63,7 +63,8 @@ interface Unit {
   id: string;                  // "u01"
   section: number;
   titleHe: string;
-  goalHe: string;              // can-do statement: "אחרי היחידה תוכל/י ..."
+  goalHe: string;              // can-do statement: "אחרי היחידה {תוכל|תוכלי} ..."
+  canDoHe?: string[];          // concrete things the learner can say after the unit, shown before it starts (ADR 0004/0005); each with a short Arabic example in {ar:…}
   frames: ItemId[];
   newItems: ItemId[];
   grammarTip?: { titleHe: string; bodyHe: string; examples: ArText[] }; // body ≤ 40 words
@@ -80,9 +81,11 @@ interface Lesson {
   exercises: Exercise[];       // 12–16 (real_life 8–16; story: the exact list in §3, ADR 0014 §2); app may inject SRS reviews at runtime
 }
 
+/** Every exercise kind below also carries `explainHe?: string`: one short Hebrew sentence ("why"), shown in the feedback sheet after answering (ADR 0005). */
 type Exercise =
   | { kind: "intro_card"; item: ItemId }
   | { kind: "grammar_tip" }                                                                     // shows unit.grammarTip; not counted in 12–16 or production ratio
+  | { kind: "tip_card"; titleHe: string; bodyHe: string; examples?: ArText[] }                  // short, skippable explanation card (ADR 0005); ungraded like grammar_tip: not counted in 12–16 or the production ratio; authoring guidance (not validated): ≤ 2 per lesson, bodyHe ≤ 60 words
   | { kind: "listen_select"; prompt: ItemId | ArText; options: string[]; answer: number }       // hear AR → pick HE
   | { kind: "read_select"; prompt: ArText; options: string[]; answer: number }                  // read AR → pick HE
   | { kind: "translate_select"; promptHe: string; options: ArText[]; answer: number }           // HE → pick AR
@@ -103,6 +106,7 @@ interface DialogueLine {
   speaker: string;             // character id or "user"
   text: ArText;
   userTask?: "speak" | "select" | "tile_build";
+  hintHe?: string;             // Hebrew instruction on the learner's pending turn: what to say, in meaning (supports {m|f}, {ar:…}, {b:…}); expected on every user turn, not enforced by the validator
   options?: ArText[];          // when userTask = select
   answer?: number;             // index into options, required when userTask = select
   distractors?: string[];      // when userTask = tile_build
@@ -121,7 +125,16 @@ type StoryCheck =
   | { kind: "build"; distractors?: string[] };                                     // the line is played with its text hidden; build it from word tiles, then it is shown
 
 interface SpeakingChallenge { promptHe: string; turns: DialogueLine[]; rubricHe: string[] }
+
+interface Character {          // content/characters.yaml
+  id: string; nameAr: string; nameHe: string;
+  gender: "m" | "f" | "user";  // "user" = the learner's avatar; the gender is the learner's choice
+  voiceId: string | null;
+  descriptionHe?: string;      // shown on a story's opening card (ADR 0014 §4)
+  avatar?: string;
+}
 ```
+The Zod schema in `packages/content-schema/src/schema.ts` is strict (a misspelt field fails the build) and is the executable form of this section.
 
 ### Answer-matching rules (implemented in `packages/core/answer-match`)
 Arabic input normalization before comparison: strip tashkeel & tatweel; unify أ إ آ → ا; ى → ي (final); ة ↔ ه (final) accepted; ؤ ئ → ء-family tolerant; collapse whitespace; ignore punctuation. Then accept if equal to any `answers[]` / `acceptedVariants`, or within **1 edit per 6 chars** → "almost correct, check spelling" (counts correct, shows diff). Hebrew transliteration: strip niqqud, unify ח'/כ, ק/כ; same edit tolerance.
@@ -135,19 +148,23 @@ Restrictive **بس** ("only"; transliteration **בס**, and the learner spelling
 ```
 author/LLM writes YAML ─▶ validate-content (schema + lint + pedagogy rules)
         ─▶ PR ─▶ model review ─▶ native review ─▶ merge
-        ─▶ CI: compile JSON (unit-uXX.json + lexicon.json + manifest.json) ─▶ bundled into the app build (v1)
+        ─▶ CI: pnpm build-content ─▶ generated/content/course.json (Zod-validated, bundled into the app build)
+                                  ─▶ generated/packs (manifest.json, core/lexicon/units/audio files named by content hash; served by the Worker under /content/*)
 ```
 
 ### Validator rules (all must pass in CI)
 - Schema valid; all `ItemId` references resolve.
 - Every item tested in a lesson appears earlier as `intro_card` or in `introducedIn` ≤ current lesson.
-- `newItems.length ≤ 7`; `exercises.length` (excluding `grammar_tip` and `tip_card`) in 12..16 and for `real_life` 8..16; production exercises ≥ 50% from L2 onward, where the denominator excludes `intro_card` and `grammar_tip`. A `story` lesson has empty `newItems` and no `intro_card`, no production ratio and no length range; it holds exactly, in this order (ADR 0014 §2), an optional `tip_card`, one `story`, one comprehension question about it (`translate_select`, `read_select` or `listen_select`) and one `speak_respond`. The old form (a `dialogue` first, 6..10 exercises, ADR 0013) is an error since 2026-10-13. A `story` exercise outside a `story` lesson is an error.
+- `newItems.length ≤ 7`; `exercises.length` (excluding `grammar_tip` and `tip_card`) in 12..16 and for `real_life` 8..16; production exercises ≥ 50% from L2 onward, where the denominator excludes `intro_card`, `grammar_tip` and `tip_card`, and the production kinds are `tile_build`, `tile_build_he`, `type_ar`, `type_translit`, `listen_type`, `speak`, `speak_respond` and every `dialogue` (whatever its learner tasks). A `story` lesson has empty `newItems` and no `intro_card`, no production ratio and no length range; it holds exactly, in this order (ADR 0014 §2), an optional `tip_card`, one `story`, one comprehension question about it (`translate_select`, `read_select` or `listen_select`) and one `speak_respond`. The old form (a `dialogue` first, 6..10 exercises, ADR 0013) is an error since 2026-10-13. A `story` exercise outside a `story` lesson is an error.
 - `story` exercise (ADR 0014 §1): its kind is in `course.yaml` `enabledExerciseKinds`; 8..12 lines; exactly two speakers other than `narrator`, both in `characters.yaml`, and at most 3 `narrator` lines; 2..4 checks, at least 2 of them not `build`; `meaning` has 3..4 `optionsHe` and an `answer` index inside them; `reply` has 2..3 `distractors` and sits on neither a `narrator` line nor the first line; `build` sits on a line of 3..8 words; every line has 1..3 `phrases` whose `ar` values joined by one space equal `text.ar`, and `text` has no `byGender`. Every Arabic in the lines, in `reply` distractors and in `build` distractors passes the rules below (MSA blocklist, `heTranslit`, known tokens).
 - Every item in `newItems` has its own `intro_card` in that lesson.
 - No MSA blocklist hit in any `ar` field (except inside `msaContrast`).
 - Every `ar` in lessons is either a lexicon item or composed only of lexicon tokens known at that point, plus character names from `characters.yaml` (`nameAr`, incl. أبو/أم compounds) (token check with clitic splitting: و، ب، ل، ال، ـي، ـك، ـو، ـها، ـنا، ـكم، ـهم).
 - `heExamples` (optional, grammar items and any item whose `ar` lists examples joined by `" · "`): exactly one non-empty Hebrew string per example, in the same order as `text.ar` and as `heTranslit`. When the text has `byGender` variants, every variant must have the same number of examples, so one list serves both. Error: the count differs from any variant's example count, an entry is empty, or the item has no `" · "` list. Warning (exit 0): an item whose `ar` has `" · "` and no `heExamples`. The intro card shows each example with its transliteration and, under it, its `heExamples` entry; without the field (or with a count mismatch) the card shows the single explanation in `he` only.
-- `heTranslit` present for every ArText; matches auto-transliterator output or is marked `translitOverride: true`.
+- `heTranslit` present for every ArText; matches the auto-transliterator output or is marked `translitOverride: true` (a mismatch is a warning, not yet an error).
 - `fill_gap` has a non-empty `meaningHe` (error); the Zod mirror keeps it optional so generated practice exercises still parse.
 - Warning (exit 0): a `read_select` / `listen_select` whose Arabic prompt has two or more sentences (`.` `؟` `?` `!` followed by more text) while every Hebrew option is three words or fewer. Such fragments each translate only half of the prompt; write options that are whole utterances shaped like the prompt.
-- Audio manifest covers every item with `reviewStatus: native_approved` (warning, not error, before recording phase).
+- `match_pairs` with fewer than 4 or more than 5 pairs is a **warning** (the Zod schema only requires 2).
+- Audio manifest covers every item with `reviewStatus: native_approved` (warning, not error, before recording phase). Not implemented; the TTS clip map is built from the Azure manifest instead (see §1).
+
+**Errors and warnings.** Everything above is an error except these, which exit 0: the token-composition check (an `ar` made of unknown tokens), the transliterator comparison (`tools/translit`, `heTranslit` mismatch), a `read_select` / `listen_select` fragment warning (above), `match_pairs` size, a lexicon item without `importance` (a draft is made by `pnpm importance`), a grammar item with an examples list and no `heExamples`, a lesson file not listed in `unit.lessons`, a unit `newItem` that is no lesson's `newItem`, a missing `lint/msa-blocklist.yaml` or `units/` directory. The code in `tools/validate-content/index.mjs` is the authority.

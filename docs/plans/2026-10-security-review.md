@@ -1,5 +1,7 @@
 # Security and privacy review (A-12), 2026-10-06
 
+Status on 2026-10-15: **done and applied**; the findings are fixed or accepted (see the decision column). It stays as the record of why the limits exist. Where a number here differs from the code, the code wins: the per-user cap in F1 was later raised from 4 MB / 10k events to **100,000 events and 40 MB** (`backend/api/src/sync/limits.ts`, explained in `backend/api/README.md`).
+
 Scope: the backend (`backend/api`), the sync protocol, friends, and the app's account, store and sync code at `ccr-b4b4f393-v9a57x` 301e731. Reviewer: T1. Method: code reading plus throwaway probe tests against the vitest-pool-workers setup (deleted afterwards).
 
 **Result:** no authentication bypass, IDOR, SQL injection or cross-account data access was found. The real risks are free-tier exhaustion by one or a few accounts, and request URLs in the Workers invocation logs.

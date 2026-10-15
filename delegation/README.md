@@ -53,6 +53,6 @@ The orchestrator (T1) runs them in order per unit, spot-checks specs (≥ 1 in 5
 | [unit-pack/FORMAT.md](unit-pack/FORMAT.md) | Any model: write a WHOLE unit (vocab, translations, transliteration, lessons, dialogue) as one `.pack.yaml`; start from [TEMPLATE.yaml](unit-pack/TEMPLATE.yaml); `node tools/unit-pack/index.mjs import` turns it into `content/` |
 | [templates/screen-spec.md](templates/screen-spec.md) | T1→T2: specify a screen |
 | [templates/t3-task.md](templates/t3-task.md) | T2→T3: leaf task |
-| [templates/code-task.md](templates/code-task.md) | T1/T2→T2/T3: one code work package from `docs/plans/2026-10-next-level.md` (worktree, owned files, acceptance) |
+| [templates/code-task.md](templates/code-task.md) | T1/T2→T2/T3: one code work package from `docs/plans/2026-10-audit.md` (the current fix plan) (worktree, owned files, acceptance) |
 | [templates/code-review-checklist.md](templates/code-review-checklist.md) | T2/T1: review a code WP before it is merged |
 | [templates/review-checklist.md](templates/review-checklist.md) | T2/T1: review output |

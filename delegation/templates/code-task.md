@@ -1,6 +1,6 @@
 # Code task brief: {{WP_ID}} · {{TITLE}}
 
-**Tier:** {{T2|T3}} · **Lane:** {{F|A|C|L|S|W|R}} · **Plan:** `docs/plans/2026-10-next-level.md` §{{section}} · **Bugs / ADR:** {{BUG-xx, ADR 000x §y}}
+**Tier:** {{T2|T3}} · **Lane:** {{F|A|C|L|S|W|R}} · **Plan:** `docs/plans/2026-10-audit.md` §{{section}} (the current fix plan; `2026-10-next-level.md` is historical) · **Bugs / ADR:** {{BUG-xx, ADR 000x §y}}
 
 > Every code brief is self-contained: a cheaper model should not need to explore. List what to read, what to change, and how "done" is checked. One WP is one brief, one worktree and one squash or cherry-pick into the integration branch.
 

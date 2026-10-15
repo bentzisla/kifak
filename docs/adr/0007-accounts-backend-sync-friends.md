@@ -1,6 +1,6 @@
 # ADR 0007 · Optional Google accounts, a free backend, offline-first sync, friends and a web app
 
-- Status: **accepted** (Ben, 2026-10-05)
+- Status: **accepted** (Ben, 2026-10-05). Amended by [ADR 0010](0010-friend-day-chart-and-nudges.md) (§6: friend day chart, nudges), [ADR 0011](0011-problem-reports.md) (§7: problem reports go to the Worker).
 - Supersedes: [ADR 0001](0001-no-business-features.md) §2 (no accounts), §4 (progress local only), §5 (no friends), §6 (minimal backend). ADR 0001 §1 (no payments, ads or IAP), §3 (no usage limits) and §7 (no product analytics) still hold.
 - Amends: [02-architecture.md](../02-architecture.md) 🔒 *Backend* and *Local data*. ADR 0004 (on-device speech) is unchanged.
 - Plan: [docs/plans/2026-10-next-level.md](../plans/2026-10-next-level.md) §3 has the full design; this ADR records the decisions.
@@ -32,7 +32,7 @@ Learners lose everything when they change or reset a phone, cannot learn on two 
   - Google Identity-Aware Proxy: protects internal web apps behind a paid load balancer; it is not a consumer login.
 
 ### 3. Offline-first sync: events, not state
-- The device database stays the source of truth for the UI. Each account has its own local database file (`arabic.<userId>.db`, plus `arabic.guest.db`). Signing out keeps the file by default.
+- The device database stays the source of truth for the UI. Each account has its own local database file (`arabic.<userId>.db`, plus the device's primary file `arabic.db`, where a guest plays and the first account that signs in claims the progress; there is no `arabic.guest.db`). Signing out keeps the file by default.
 - User progress is stored as **immutable events** with client UUIDv7 ids: one `session` event per finished lesson, review, checkpoint or warm-up. It carries the step id, local day, XP, accuracy, the per-item FSRS grades with timestamps, and latencies.
 - Everything else is derived:
 
