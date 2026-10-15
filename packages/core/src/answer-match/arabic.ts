@@ -25,3 +25,35 @@ export function normalizeArabic(s: string): string {
     .replace(WORD_FINAL_ALEF_MAKSURA, 'ي')
     .replace(WORD_FINAL_TA_MARBUTA, 'ه');
 }
+
+/**
+ * Like `normalizeArabic` but ؤ and ئ fold to their carrier letter (و, ي) instead of ء, so a spelling that leaves the
+ * hamza out (سوال for سؤال) matches. Used as a second key in typed matching.
+ */
+export function normalizeArabicCarrier(s: string): string {
+  return normalizeArabic(s.replace(/ؤ/g, 'و').replace(/ئ/g, 'ي'));
+}
+
+/**
+ * The normalized characters of `s` (carrier-folded, see `normalizeArabicCarrier`), each with the source text it came
+ * from: the character plus the tashkeel after it. Punctuation and spaces have a blank key. Used to diff what the
+ * learner typed against the answer without showing ignored marks as differences.
+ */
+export function arabicUnits(s: string): { key: string; src: string }[] {
+  const mark = /[ً-ٰٟـ]/;
+  const clusters: string[] = [];
+  let lead = '';
+  for (const c of Array.from(s)) {
+    if (mark.test(c)) {
+      if (clusters.length > 0) clusters[clusters.length - 1] += c;
+      else lead += c;
+    } else clusters.push(c);
+  }
+  if (clusters.length > 0) clusters[0] = lead + clusters[0];
+  const isWordChar = (c: string | undefined) => c !== undefined && /[\p{L}\p{N}]/u.test(Array.from(c)[0] ?? '');
+  return clusters.map((src, i) => {
+    // A letter is word-final (ى -> ي, ة -> ه) unless a letter or digit follows.
+    const sentinel = isWordChar(clusters[i + 1]) ? 'x' : '';
+    return { key: normalizeArabicCarrier(src + sentinel).replace(/x$/, ''), src };
+  });
+}

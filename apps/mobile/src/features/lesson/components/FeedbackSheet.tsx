@@ -218,7 +218,8 @@ function AlmostDiff({
             .filter((s) => s.type !== skip)
             .map((s, i) =>
               s.type === 'same' ? (
-                <Text key={i}>{s.text}</Text>
+                // On the "what you wrote" line (skip = 'added') a same run shows the learner's own spelling.
+                <Text key={i}>{skip === 'added' ? (s.typed ?? s.text) : s.text}</Text>
               ) : (
                 <Text
                   key={i}
