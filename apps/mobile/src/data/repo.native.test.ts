@@ -7,7 +7,7 @@ vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'
 
 import { claimStore, getAccountOwner, releaseStore } from './accountOwner';
 import { backupDatabaseName, MIGRATIONS, migrate, readVersion, type SqlExec } from './db/migrations';
-import { defineDeviceStateContract, defineEventLogContract, defineLessonProgressContract, session } from './eventLogContract';
+import { defineDeviceStateContract, defineEventLogContract, defineLessonProgressContract, session } from './testing/eventLogContract';
 import { createAccountRepo, createRepo } from './repo.native';
 import { fakeExpoSqliteState, FakeSQLiteDatabase } from './testing/fakeExpoSqlite';
 

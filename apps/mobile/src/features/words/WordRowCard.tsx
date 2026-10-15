@@ -28,7 +28,7 @@ function ArabicLine({ ar }: { ar: string }) {
         fontSize: base.fontSize * scale,
         lineHeight: base.lineHeight * scale,
         color: theme.colors.text,
-        textAlign: 'right',
+        textAlign: 'auto',
         writingDirection: 'rtl',
       }}
     >
@@ -69,13 +69,13 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
 export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, onPlay, audioEnabled }: Props) {
   const { theme } = useTheme();
   const hebrew = (
-    <AppText variant="heBodyStrong" style={{ textAlign: 'right' }}>
+    <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
       {row.he}
     </AppText>
   );
   const arabic = <ArabicLine ar={row.ar} />;
   const translit = row.heTranslit ? (
-    <AppText variant="trS" color="textTertiary" style={{ textAlign: 'right' }}>
+    <AppText variant="trS" color="textTertiary" style={{ textAlign: 'auto' }}>
       {row.heTranslit}
     </AppText>
   ) : null;

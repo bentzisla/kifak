@@ -49,19 +49,52 @@ function createWebStorage(prefix: string): WebStorage {
     return PRIMARY_NAMES.has(name) || name.startsWith('kv.');
   };
 
+  /** Write one value; when localStorage refuses (quota, private window) the in-memory copy holds it and wins on reads. */
   const store = (key: string, raw: string): void => {
     try {
       if (!globalThis.localStorage) throw new Error('no storage');
       globalThis.localStorage.setItem(prefix + key, raw);
+      memory.delete(prefix + key); // stored for real: an older in-memory copy must not shadow it
     } catch {
       memory.set(prefix + key, raw);
     }
   };
 
+  /**
+   * Apply a transaction's writes all-or-nothing: if localStorage refuses one of them, the ones already stored are put
+   * back to their previous values (so a reload sees the consistent old state, never half a transaction) and every write
+   * of the transaction is held in memory, which wins on reads, so the session keeps working.
+   */
+  const storeAll = (writes: Map<string, string>): void => {
+    const done: Array<[string, string | null]> = [];
+    try {
+      const ls = globalThis.localStorage;
+      if (!ls) throw new Error('no storage');
+      for (const [key, raw] of writes) {
+        const before = ls.getItem(prefix + key);
+        ls.setItem(prefix + key, raw);
+        done.push([key, before]);
+      }
+    } catch {
+      try {
+        const ls = globalThis.localStorage;
+        for (const [key, before] of done.reverse()) {
+          if (before === null) ls?.removeItem(prefix + key);
+          else ls?.setItem(prefix + key, before);
+        }
+      } catch {
+        /* storage is failing: the in-memory copy below still serves the session */
+      }
+      for (const [key, raw] of writes) memory.set(prefix + key, raw);
+      return;
+    }
+    for (const key of writes.keys()) memory.delete(prefix + key);
+  };
+
   return {
     read<T>(key: string, fallback: T): T {
       try {
-        const raw = pending?.get(key) ?? globalThis.localStorage?.getItem(prefix + key) ?? memory.get(prefix + key) ?? null;
+        const raw = pending?.get(key) ?? memory.get(prefix + key) ?? globalThis.localStorage?.getItem(prefix + key) ?? null;
         return raw === null ? fallback : (JSON.parse(raw) as T);
       } catch {
         return fallback;
@@ -92,7 +125,7 @@ function createWebStorage(prefix: string): WebStorage {
       commit() {
         const writes = pending;
         pending = null;
-        for (const [key, raw] of writes ?? []) store(key, raw);
+        if (writes && writes.size > 0) storeAll(writes);
       },
       rollback() {
         pending = null;

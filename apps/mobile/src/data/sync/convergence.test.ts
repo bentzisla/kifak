@@ -5,9 +5,9 @@ vi.mock('expo-sqlite', async () => (await import('../testing/fakeExpoSqlite')).f
 // `drizzle-orm/expo-sqlite` also re-exports a live-query module that imports the real expo-sqlite; the repo only needs the driver.
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
-import { FakeServer } from './fakeServer';
+import { FakeServer } from '../testing/fakeServer';
 import { SyncTransportError } from './transport';
-import { at, createDevice, derived, itemsOf, lessonTarget, pairs, snapshot, summary, type Device } from './testKit';
+import { at, createDevice, derived, itemsOf, lessonTarget, pairs, snapshot, summary, type Device } from '../testing/testKit';
 
 afterEach(() => vi.unstubAllGlobals());
 

@@ -11,7 +11,7 @@
  */
 import { SyncEvent as SyncEventSchema, type SyncRequest, type SyncResponse } from '@app/sync-protocol';
 
-import { SyncTransportError, type SyncContext, type SyncTransport } from './transport';
+import { SyncTransportError, type SyncContext, type SyncTransport } from '../sync/transport';
 
 export class FakeServer implements SyncTransport {
   /** Stored events in seq order (seq = index + 1). */

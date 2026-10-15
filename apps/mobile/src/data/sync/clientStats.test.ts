@@ -2,7 +2,7 @@ import type { PathStep, SessionEvent, SyncEvent } from '@app/core';
 import { ClientStats } from '@app/sync-protocol';
 import { describe, expect, it } from 'vitest';
 
-import { idN, session } from '../eventLogContract';
+import { idN, session } from '../testing/eventLogContract';
 import { computeClientStats, weekStartOf } from './clientStats';
 
 const steps: PathStep[] = [

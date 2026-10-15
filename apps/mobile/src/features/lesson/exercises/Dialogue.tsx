@@ -58,6 +58,7 @@ export function Dialogue({
   const [results, setResults] = useState<Record<number, CheckResult | 'skipped'>>({});
   const reported = useRef(false);
   const showNow = useRef<() => void>(() => undefined);
+  const skipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const characterOf = (speaker: string) => course.characters.find((ch) => ch.id === speaker);
   const speakerGenderOf = (speaker: string): 'm' | 'f' | undefined => {
@@ -150,8 +151,19 @@ export function Dialogue({
     setAnswers((a) => [...a, answer]);
     setResults((r) => ({ ...r, [index]: skipped ? 'skipped' : res }));
     if (!skipped) (res.verdict === 'wrong' ? wrongHaptic : correctHaptic)();
-    if (skipped) setTimeout(advance, 300);
+    if (skipped) {
+      if (skipTimer.current) clearTimeout(skipTimer.current);
+      skipTimer.current = setTimeout(advance, 300);
+    }
   };
+
+  // Leaving the exercise cancels a pending advance (it would otherwise run after the next screen's clip started).
+  useEffect(
+    () => () => {
+      if (skipTimer.current) clearTimeout(skipTimer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     if (isTask && line?.userTask === 'speak' && skipSpeaking && results[cur] === undefined) {

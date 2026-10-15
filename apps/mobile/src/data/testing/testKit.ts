@@ -22,16 +22,16 @@ import {
 } from '@app/core';
 
 import { buildPath, getLesson, lexicon } from '../content';
-import { idN } from '../eventLogContract';
+import { idN } from './eventLogContract';
 import { writeSession, type SessionTarget } from '../persist';
 import { createRepo as createNativeRepo } from '../repo.native';
 import { createRepo as createWebRepo } from '../repo.web';
 import type { ProgressRepo, UserPrefs } from '../types';
 import { vi } from 'vitest';
 
-import { prefsEventFor } from './prefsEvent';
-import { computeClientStats } from './clientStats';
-import { syncNow, type SyncReport } from './engine';
+import { prefsEventFor } from '../sync/prefsEvent';
+import { computeClientStats } from '../sync/clientStats';
+import { syncNow, type SyncReport } from '../sync/engine';
 import type { FakeServer } from './fakeServer';
 
 export const steps: PathStep[] = buildPath(true);

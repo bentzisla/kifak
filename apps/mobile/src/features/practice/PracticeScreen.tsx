@@ -140,7 +140,7 @@ export default function PracticeScreen() {
         )}
         <Button
           testID="start-review"
-          title={allDone ? 'תרגול נוסף' : 'התחל חזרה'}
+          title={allDone ? 'תרגול נוסף' : 'להתחיל חזרה'}
           size="lg"
           fullWidth
           disabled={none || busy}

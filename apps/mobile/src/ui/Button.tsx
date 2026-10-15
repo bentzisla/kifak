@@ -48,6 +48,30 @@ const sizeConfig: Record<ButtonSize, { height: number; radius: number; depth: nu
   sm: { height: 48, radius: 16, depth: elevation.depth.button },
 };
 
+// Only what does not depend on props or theme lives here; sizes and colours are applied inline per render.
+const styles = StyleSheet.create({
+  container: { alignSelf: 'flex-start' },
+  containerFull: { alignSelf: 'stretch', width: '100%' },
+  pressable: { position: 'relative', overflow: 'visible' },
+  pressableFull: { position: 'relative', overflow: 'visible', width: '100%' },
+  // Depth at the bottom (§5); face stays in normal flow so non-fullWidth buttons size to their label.
+  depth: { position: 'absolute', bottom: 0, start: 0, end: 0 },
+  faceContainer: {
+    overflow: 'hidden',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: space.s5,
+  },
+  buttonText: {
+    ...type.heButton,
+    textAlign: 'center',
+    writingDirection: 'rtl',
+  },
+  loadingDots: { flexDirection: 'row', gap: space.s1 },
+  dot: { width: 4, height: 4, borderRadius: 2 },
+});
+
 /**
  * Button: 3D pressable component with depth animation (§5).
  * Haptic feedback on press (light for primary variant).
@@ -122,58 +146,12 @@ export function Button({
   const depthColor = disabled ? 'transparent' : theme.colors[colors.depth as keyof typeof theme.colors];
   const textColor = disabled ? theme.colors.disabledText : theme.colors[colors.text as keyof typeof theme.colors];
 
-  const styles = StyleSheet.create({
-    container: {
-      alignSelf: fullWidth ? 'stretch' : 'flex-start',
-      width: fullWidth ? '100%' : undefined,
-    },
-    pressable: {
-      position: 'relative',
-      overflow: 'visible',
-      width: fullWidth ? '100%' : undefined,
-    },
-    // Depth at the bottom (§5); face stays in normal flow so non-fullWidth buttons size to their label.
-    depth: {
-      position: 'absolute',
-      bottom: 0,
-      start: 0,
-      end: 0,
-      height: config.height,
-      borderRadius: config.radius,
-      backgroundColor: depthColor,
-    },
-    faceContainer: {
-      height: config.height,
-      borderRadius: config.radius,
-      backgroundColor: faceColor,
-      overflow: 'hidden',
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: space.s5,
-    },
-    buttonText: {
-      ...type.heButton,
-      color: textColor,
-      textAlign: 'center',
-      writingDirection: 'rtl',
-    },
-    loadingDots: {
-      flexDirection: 'row',
-      gap: space.s1,
-    },
-    dot: {
-      width: 4,
-      height: 4,
-      borderRadius: 2,
-      backgroundColor: textColor,
-    },
-  });
+  const dotStyle = [styles.dot, { backgroundColor: textColor }];
 
   return (
-    <View style={styles.container}>
+    <View style={fullWidth ? styles.containerFull : styles.container}>
       <Pressable
-        style={[styles.pressable, { height: config.height + config.depth }]}
+        style={[fullWidth ? styles.pressableFull : styles.pressable, { height: config.height + config.depth }]}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={handlePress}
@@ -182,18 +160,22 @@ export function Button({
         accessible
         {...props}
       >
-        {!disabled && <View style={styles.depth} />}
+        {!disabled && (
+          <View style={[styles.depth, { height: config.height, borderRadius: config.radius, backgroundColor: depthColor }]} />
+        )}
 
         {/* Face layer (animates down on press) */}
-        <Animated.View style={[styles.faceContainer, animatedFaceStyle]}>
+        <Animated.View
+          style={[styles.faceContainer, { height: config.height, borderRadius: config.radius, backgroundColor: faceColor }, animatedFaceStyle]}
+        >
           {loading ? (
             <View style={styles.loadingDots}>
-              <View style={styles.dot} />
-              <View style={styles.dot} />
-              <View style={styles.dot} />
+              <View style={dotStyle} />
+              <View style={dotStyle} />
+              <View style={dotStyle} />
             </View>
           ) : (
-            <Text style={styles.buttonText} allowFontScaling>
+            <Text style={[styles.buttonText, { color: textColor }]} allowFontScaling>
               {title}
             </Text>
           )}
