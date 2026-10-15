@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CourseBundle } from '@app/content-schema';
@@ -8,9 +8,10 @@ import { EARLY_UNIT_COUNT, draftImportance } from './score';
 import { applyImportance } from './write';
 
 /**
- * usage: tsx src/index.ts [--write] [--course <course.json>] [--content <dir>] [--syllabus <07-syllabus.md>] [--out <report.md>]
+ * usage: tsx src/index.ts [--write [--force]] [--course <course.json>] [--content <dir>] [--syllabus <07-syllabus.md>] [--out <report.md>]
  * Defaults are resolved from the repository root, so the working directory does not matter.
- * Without --write only the report is produced; --write also edits content/lexicon/*.yaml.
+ * Without --write only the report is produced; --write also edits content/lexicon/*.yaml, filling only items that
+ * have no `importance` yet; --force also overwrites hand-curated tiers with the drafted ones.
  */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -35,6 +36,7 @@ if (!existsSync(coursePath)) fail(`${coursePath} not found. Run \`pnpm build-con
 const parsed = CourseBundle.safeParse(JSON.parse(readFileSync(coursePath, 'utf8')));
 if (!parsed.success) fail(`${coursePath} is not a valid course bundle (${parsed.error.issues[0]?.message}). Run \`pnpm build-content\`.`);
 const bundle = parsed.data;
+console.log(`course: ${coursePath} (built ${statSync(coursePath).mtime.toISOString()})`);
 
 let coreFrameIds: Set<string> | undefined;
 let coreInfo: { phrases: number; matchedIds: number; unmatched: string[] } | undefined;
@@ -59,12 +61,21 @@ if (flag('--write')) {
   const tiers = new Map(scores.map((s) => [s.id, s.tier] as const));
   const lexDir = join(contentDir, 'lexicon');
   const files = readdirSync(lexDir).filter((f) => /^items.*\.yaml$/.test(f)).sort();
+  const force = flag('--force');
+  // course.json is the scoring input: refuse to write tiers derived from a build older than the lexicon.
+  const courseTime = statSync(coursePath).mtimeMs;
+  const newer = files.filter((f) => statSync(join(lexDir, f)).mtimeMs > courseTime);
+  if (newer.length) {
+    fail(`${coursePath} is older than ${newer.join(', ')} in content/lexicon. Run \`pnpm build-content\` and retry.`);
+  }
   const edits: { file: string; text: string; changed: number }[] = [];
+  let kept = 0;
   const seen = new Set<string>();
   for (const f of files) {
     const path = join(lexDir, f);
     const before = readFileSync(path, 'utf8');
-    const r = applyImportance(before, tiers);
+    const r = applyImportance(before, tiers, { force });
+    kept += r.kept.length;
     r.seen.forEach((id) => seen.add(id));
     if (r.text !== before) edits.push({ file: path, text: r.text, changed: r.changed.length });
   }
@@ -77,4 +88,5 @@ if (flag('--write')) {
   }
   for (const e of edits) writeFileSync(e.file, e.text);
   console.log(`write: ${edits.reduce((n, e) => n + e.changed, 0)} item(s) changed in ${edits.length} file(s)`);
+  if (kept) console.log(`write: ${kept} item(s) keep their existing importance (use --force to overwrite)`);
 }

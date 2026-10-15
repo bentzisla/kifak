@@ -117,6 +117,9 @@ exercises:
   answers:
   - كنّا سوا
   - إحنا كنّا سوا
+  answersTranslit:
+  - כֻּנַּא סַוַא
+  - אִחְנַא כֻּנַּא סַוַא
 - kind: speak
   target: *a1
   promptHe: אמרו שהאנשים היו חרוצים.

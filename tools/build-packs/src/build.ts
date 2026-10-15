@@ -37,7 +37,7 @@ export function buildBundle(contentDir: string): CourseBundle {
   for (const cu of course.sections.flatMap((s) => s.units)) {
     if (!cu.dir) continue;
     const dir = join(contentDir, "units", cu.dir);
-    if (!existsSync(dir)) continue;
+    if (!existsSync(dir)) throw new Error(`course.yaml lists unit ${cu.id} with dir "${cu.dir}" but ${dir} does not exist`);
     const unit = load(join(dir, "unit.yaml"), Unit);
     const lessonsData = unit.lessons.map((l) => load(join(dir, `${l}.yaml`), Lesson));
     units.push({ ...unit, lessonsData });

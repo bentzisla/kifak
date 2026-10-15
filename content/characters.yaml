@@ -37,7 +37,7 @@ characters:
   descriptionHe: נהג האוטובוס. מופיע בסיפור של יחידת התחבורה.
 - id: user
   nameAr: دانيال / دانيالا
-  nameHe: דניאל/ה
+  nameHe: '{דניאל|דניאלה}'
   gender: user
   voiceId: null
   descriptionHe: ה"אני" של המשתמש — דמות ישראלית שלומדת ערבית; מגדר הדמות לפי בחירת המשתמש. מייצג את המשתמש בדיאלוגים.

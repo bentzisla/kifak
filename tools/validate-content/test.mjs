@@ -5,6 +5,7 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse, stringify } from 'yaml';
+import { validate } from './index.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const indexPath = path.join(here, 'index.mjs');
@@ -18,6 +19,16 @@ function run(dir, extra = []) {
   return { code: r.status, json, stdout: r.stdout, stderr: r.stderr };
 }
 
+/**
+ * Same result shape as `run`, without a process per case (about 300 mutated copies; process start-up dominates).
+ * The CLI itself (exit codes, --json, human output) is covered by `run` on the two fixtures.
+ */
+function runInProcess(dir) {
+  const report = validate(dir);
+  const json = JSON.parse(JSON.stringify({ ok: report.errors.length === 0, errorCount: report.errors.length, warningCount: report.warnings.length, errors: report.errors, warnings: report.warnings }));
+  return { code: report.errors.length ? 1 : 0, json, stdout: '', stderr: '' };
+}
+
 /** Copy the valid fixture to a temp dir, apply `mutate(read, write)`, run the validator. */
 function mutated(mutate) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vc-'));
@@ -29,7 +40,7 @@ function mutated(mutate) {
     fs.writeFileSync(p, stringify(out === undefined ? data : out));
   };
   mutate(edit, tmp);
-  try { return run(tmp); } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  try { return runInProcess(tmp); } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
 let passed = 0, failed = 0;
@@ -347,7 +358,7 @@ check('"A؟ / B؟" masculine/feminine variants count as one sentence (no warning
 
 console.log('heExamples: per-example Hebrew of a " · " list');
 const heItem = (extra = {}, text = { ar: 'أنا هون · أنا هناك', heTranslit: 'אַנַא הוֹן · אַנַא הֻנַאכּ' }) => ({
-  id: 'g.demo_list', kind: 'grammar', importance: 3, text, he: ['x'], reviewStatus: 'draft', introducedIn: 'u01.l1', audio: [], ...extra,
+  id: 'g.demo_list', kind: 'grammar', importance: 3, text, he: ['x'], reviewStatus: 'draft', introducedIn: 'u01.l9', audio: [], ...extra,
 });
 const withItem = (item) => mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items.push(item); }));
 const heErr = (r) => r.json.errors.filter((e) => /heExamples/.test(e.message));
@@ -402,6 +413,8 @@ const withOmar = (edit) => edit('characters.yaml', (d) => { d.characters.push({ 
 /** l2 rewritten as a story lesson [story, translate_select, speak_respond]; `fix(story, lesson)` mutates the fixture. */
 const storyLesson = (fix = () => {}, extraEdit = () => {}) => mutated((edit, tmp) => {
   withOmar(edit);
+  // l2 no longer introduces w.salam, so the item must not name it as its lesson (T5).
+  edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.salam').introducedIn = 'u01.l9'; });
   extraEdit(edit, tmp);
   edit(L2, (d) => {
     const q = d.exercises.find((e) => e.kind === 'translate_select');
@@ -485,8 +498,209 @@ bad('a story line with MSA is an error', (s) => { s.lines[3].text.ar = 'ليس �
 bad('a story line without heTranslit is an error', (s) => { delete s.lines[3].text.heTranslit; }, /missing heTranslit/);
 bad('a story line with byGender is an error', (s) => { s.lines[3].text.byGender = { m: { ar: 'كيفك', heTranslit: 'קיפַק' } }; }, /must not have byGender/);
 bad('a story without sceneHe is an error', (s) => { s.sceneHe = ''; }, /story needs a non-empty sceneHe/);
+bad('a story build distractor equal to a line word after normalisation is an error', (s) => { s.lines[5].check.distractors = ['مَرحبا']; }, /tile distractor "مَرحبا" equals the answer word "مرحبا"/);
+
+// ---------------------------------------------------------------------------------------------------------------
+// WP5 validator hardening (audit T1-T6, T12, T13, T-new-1, T-new-2). Each rule: a failing fixture and a passing one.
+// ---------------------------------------------------------------------------------------------------------------
+{
+const writeYaml = (tmp, rel, data) => fs.writeFileSync(path.join(tmp, rel), stringify(data));
+const BL = 'lint/msa-blocklist.yaml';
+const addBlocklist = (extra) => (edit) => edit(BL, (d) => { d.replacements.push(...(extra.replacements || [])); d.patterns.push(...(extra.patterns || [])); });
+/** Put `ar` in the second option of the translate_select of l1 (the exercise the MSA tests use) after `setup`. */
+const arInOption = (ar, setup = () => {}) => mutated((edit, tmp) => {
+  setup(edit, tmp);
+  edit(L1, (d) => { d.exercises.find((e) => e.kind === 'translate_select').options[1].ar = ar; });
+});
+
+console.log('T1: MSA blocklist folds alef variants, ى and the dagger alef');
+const MSA_WORDS = { replacements: [{ msa: 'أين', colloquial: 'وين' }, { msa: 'أريد', colloquial: 'بدّي' }, { msa: 'الآن', colloquial: 'هلّق' }, { msa: 'متى', colloquial: 'إيمتى' }] };
+for (const [label, ar, hit] of [
+  ['bare alef for أين', 'اين', 'أين'], ['bare alef for أريد', 'اريد', 'أريد'], ['bare alef for الآن (madda)', 'الان', 'الآن'],
+  ['hamza-below spelling', 'إين', 'أين'], ['final ي for ى', 'متي', 'متى'], ['dagger alef inside the word', 'مٰتى', 'متى'],
+  ['tatweel and vowel marks', 'أَيـنَ', 'أين'], ['wasla alef', 'ٱريد', 'أريد'],
+]) {
+  const r = arInOption(ar, addBlocklist(MSA_WORDS));
+  check(`${label}: "${ar}" is an MSA hit`, r.code === 1 && hasErr(r, new RegExp(`MSA blocklist hit: "${hit}"`)), JSON.stringify(r.json && r.json.errors.slice(0, 2)));
+}
+const foldedEntry = arInOption('أين', addBlocklist({ replacements: [{ msa: 'اين', colloquial: 'وين' }] }));
+check('a blocklist entry written without hamza also catches the hamza spelling', hasErr(foldedEntry, /MSA blocklist hit: "اين"/));
+const wholeWord = arInOption('اينما', addBlocklist(MSA_WORDS));
+check('folding keeps whole-word matching (اينما is not أين)', wholeWord.code === 0, JSON.stringify(wholeWord.json && wholeWord.json.errors.slice(0, 2)));
+const colloquial = arInOption('وين', addBlocklist(MSA_WORDS));
+check('the colloquial replacement is not a hit', colloquial.code === 0);
+const foldedPattern = arInOption('اكلا', addBlocklist({ patterns: [{ id: 'dual_akala', regex: '(?<![\\u0621-\\u064A])أكلا(?![\\u0621-\\u064A])' }] }));
+check('a pattern written with hamza catches the bare-alef spelling', hasErr(foldedPattern, /pattern hit: dual_akala/));
+const foldedPatternEscape = arInOption('اكلا', addBlocklist({ patterns: [{ id: 'dual_escape', regex: '\\u0623كلا' }] }));
+check('a pattern that spells the hamza as \\u0623 is folded too', hasErr(foldedPatternEscape, /pattern hit: dual_escape/));
+const tanween = arInOption('شكراً', addBlocklist({ patterns: [{ id: 'tanween', regex: '[\\u064B-\\u064D]' }] }));
+check('a vowel-mark pattern (tanween) still fires on the marked text', hasErr(tanween, /pattern hit: tanween/));
+
+console.log('T2: sa_prefix_tatweel is testable; an invalid regex is an error');
+const realBlocklist = (edit, tmp) => fs.copyFileSync(path.join(here, '..', '..', 'content', 'lint', 'msa-blocklist.yaml'), path.join(tmp, BL));
+const tatweel = arInOption('سـيكتب', realBlocklist);
+check('the real sa_prefix_tatweel pattern fires on سـيكتب', hasErr(tatweel, /pattern hit: sa_prefix_tatweel/), JSON.stringify(tatweel.json && tatweel.json.errors.slice(0, 2)));
+const noTatweel = arInOption('سيارة', realBlocklist);
+check('the real blocklist does not flag سيارة', !hasErr(noTatweel, /MSA/), JSON.stringify(noTatweel.json && noTatweel.json.errors.slice(0, 2)));
+const brokenRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'broken_one', regex: '([' }); }));
+check('an invalid blocklist regex is an error that names the pattern id', brokenRegex.code === 1 && brokenRegex.json.errors.some((e) => e.file === BL && /broken_one/.test(e.message)), JSON.stringify(brokenRegex.json && brokenRegex.json.errors.slice(0, 2)));
+const nonUnicodeRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'legacy_escape', regex: 'a\\-b' }); }));
+check('a regex valid without the u flag only is still accepted', nonUnicodeRegex.code === 0);
+
+console.log('T3: lexicon acceptedVariants are MSA-linted');
+const variantMsa = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].acceptedVariants = ['مرحبا', 'ماذا']; }));
+check('MSA in acceptedVariants is an error naming the entry', variantMsa.code === 1 && hasErr(variantMsa, /MSA blocklist hit: "ماذا"/) && variantMsa.json.errors.some((e) => /acceptedVariants\[1\]/.test(e.path)), JSON.stringify(variantMsa.json && variantMsa.json.errors.slice(0, 2)));
+const variantFolded = mutated((edit) => {
+  edit(BL, (d) => { d.replacements.push({ msa: 'أين', colloquial: 'وين' }); });
+  edit('lexicon/items.yaml', (d) => { d.items[0].acceptedVariants = ['اين']; });
+});
+check('acceptedVariants go through the folding too', hasErr(variantFolded, /MSA blocklist hit: "أين"/));
+const variantHebrew = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].acceptedVariants = ['מרחבא']; }));
+check('Hebrew letters in acceptedVariants are an error', hasErr(variantHebrew, /Hebrew letters inside Arabic text/));
+const variantOk = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].acceptedVariants = ['مرحبا', 'مَرحبا']; }));
+check('clean acceptedVariants pass', variantOk.code === 0);
+
+console.log('T4: native_approved without reviewedBy is a warning');
+const naWarn = (r) => r.json.warnings.filter((w) => /native_approved without reviewedBy/.test(w.message));
+check('the valid fixture (native_approved, no reviewedBy) warns per item and still exits 0', v.code === 0 && naWarn(v).length === 4 && naWarn(v).some((w) => /\(w\.marhaba\)/.test(w.path)), JSON.stringify(naWarn(v).map((w) => w.path)));
+const reviewed = mutated((edit) => {
+  edit('lexicon/items.yaml', (d) => { d.items.forEach((it) => { it.reviewedBy = 'Dana'; }); });
+  edit('lexicon/items.frames.yaml', (d) => { d.items.forEach((it) => { it.reviewedBy = 'Dana'; }); });
+});
+check('reviewedBy silences the warning', reviewed.code === 0 && naWarn(reviewed).length === 0);
+const drafted = mutated((edit) => {
+  edit('lexicon/items.yaml', (d) => { d.items.forEach((it) => { it.reviewStatus = 'draft'; }); });
+  edit('lexicon/items.frames.yaml', (d) => { d.items.forEach((it) => { it.reviewStatus = 'draft'; }); });
+});
+check('draft items never warn', drafted.code === 0 && naWarn(drafted).length === 0);
+const blankReviewer = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].reviewedBy = ''; }));
+check('an empty reviewedBy still warns', naWarn(blankReviewer).some((w) => /\(w\.marhaba\)/.test(w.path)));
+
+console.log('T5: introducedIn and lesson newItems agree');
+check('the valid fixture agrees', v.code === 0 && !hasErr(v, /introducedIn/));
+const introMismatch = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.salam').introducedIn = 'u01.l1'; }));
+check('a lesson newItem whose introducedIn names another lesson is an error', introMismatch.code === 1 && introMismatch.json.errors.some((e) => e.file === L2 && /newItem w\.salam is introduced here \(u01\.l2\) but its introducedIn is "u01\.l1"/.test(e.message)), JSON.stringify(introMismatch.json && introMismatch.json.errors.slice(0, 3)));
+check('the item whose named lesson does not list it is an error too', hasErr(introMismatch, /introducedIn "u01\.l1" but u01\.l1 does not list w\.salam/));
+const unlisted = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.shu').introducedIn = 'u01.l2'; }));
+check('an item naming an existing lesson that does not list it is an error', unlisted.code === 1 && hasErr(unlisted, /introducedIn "u01\.l2" but u01\.l2 does not list w\.shu in newItems/));
+const nowhereWarn = (r) => r.json.warnings.filter((w) => /names no lesson that exists/.test(w.message));
+check('an item that names a lesson that does not exist and is introduced nowhere warns (exit 0)', v.code === 0 && nowhereWarn(v).length === 1 && /\(w\.shu\)/.test(nowhereWarn(v)[0].path), JSON.stringify(nowhereWarn(v)));
+const shuFrame = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.frames.push('w.shu'); }));
+check('an item listed in a unit frames is exempt from the warning', shuFrame.code === 0 && nowhereWarn(shuFrame).length === 0);
+const frameUnlisted = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.frames = []; }));
+check('without the frames listing, f.bidda_speak (introducedIn a lesson that lacks it) is an error', frameUnlisted.code === 1 && hasErr(frameUnlisted, /does not list f\.bidda_speak/));
+check('with it in frames, the valid fixture has no error for f.bidda_speak', !hasErr(v, /f\.bidda_speak/));
+
+console.log('T6: course.yaml units against unit directories');
+const KINDS = ['intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select', 'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type', 'match_pairs', 'fill_gap', 'speak', 'speak_respond', 'what_would_you_say', 'dialogue', 'story'];
+const withCourse = (units, extra = {}) => (edit, tmp) => writeYaml(tmp, 'course.yaml', { id: 'c', titleHe: 'קורס', enabledExerciseKinds: KINDS, sections: [{ id: 1, titleHe: 'א', units }], ...extra });
+const courseOk = mutated(withCourse([{ id: 'u01', titleHe: 'שלום', dir: 'u01-test' }, { id: 'u02', titleHe: 'עתיד' }]));
+check('course.yaml matching the directories passes (a unit without dir is a placeholder)', courseOk.code === 0, JSON.stringify(courseOk.json && courseOk.json.errors.slice(0, 3)));
+const missingDir = mutated(withCourse([{ id: 'u01', titleHe: 'שלום', dir: 'u01-test' }, { id: 'u02', titleHe: 'שני', dir: 'u02-missing' }]));
+check('a listed unit whose directory is missing is an error', missingDir.code === 1 && hasErr(missingDir, /lists dir "u02-missing" but units\/u02-missing does not exist/));
+const unlistedDir = mutated(withCourse([{ id: 'u02', titleHe: 'שני' }]));
+check('a directory that course.yaml does not list is an error', unlistedDir.code === 1 && hasErr(unlistedDir, /unit directory "u01-test" is not listed in course\.yaml/));
+const wrongId = mutated(withCourse([{ id: 'u02', titleHe: 'שני', dir: 'u01-test' }]));
+check('a listed id that is not the dir id or the unit.yaml id is an error', wrongId.code === 1 && hasErr(wrongId, /does not belong to unit u02/) && hasErr(wrongId, /unit\.yaml id "u01" differs from the id "u02"/), JSON.stringify(wrongId.json && wrongId.json.errors.slice(0, 3)));
+const dupId = mutated(withCourse([{ id: 'u01', titleHe: 'שלום', dir: 'u01-test' }, { id: 'u01', titleHe: 'שוב' }]));
+check('a duplicate unit id is an error', dupId.code === 1 && hasErr(dupId, /duplicate unit id u01/));
+const dupDir = mutated(withCourse([{ id: 'u01', titleHe: 'שלום', dir: 'u01-test' }, { id: 'u01', titleHe: 'שוב', dir: 'u01-test' }]));
+check('a duplicate dir is an error', dupDir.code === 1 && hasErr(dupDir, /duplicate unit dir u01-test/));
+const noCourse = mutated(() => {});
+check('without course.yaml the comparison is skipped', noCourse.code === 0);
+
+console.log('T12: Hebrew copy rules (« », slash-gender, markup) and the files they cover');
+const tip = (bodyHe) => mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind: 'tip_card', titleHe: 'טיפ', bodyHe }); }));
+const markupErr = /Use \{ar:…\} for Arabic and \{b:…\} for emphasis/;
+check('« » in Hebrew copy is an error', hasErr(tip('אומרים «שלום»'), markupErr));
+check('{ar:…} markup in Hebrew copy passes', tip('אומרים {ar:مرحبا} ו{b:שלום}').code === 0);
+check('an unterminated {ar: is an error', hasErr(tip('אומרים {ar:مرحبا'), markupErr));
+check('an unterminated {b: is an error', hasErr(tip('אומרים {b:שלום'), markupErr));
+check('an unknown tag {x:…} is an error', hasErr(tip('אומרים {x:שלום}'), markupErr));
+check('a {m|f} pair passes', tip('{תוכל|תוכלי} לומר').code === 0);
+const slash = tip('תוכל/י לומר');
+check('slash-gender Hebrew is an error', hasErr(slash, /Slash-gender Hebrew "תוכל\/י"/));
+check('ו/או ("and/or") is allowed', tip('שלום ו/או להתראות').code === 0);
+check('ו/או does not hide a real slash-gender pair in the same text', hasErr(tip('שלום ו/או תוכל/י לומר'), /Slash-gender Hebrew "תוכל\/י"/));
+const courseTitle = mutated(withCourse([{ id: 'u01', titleHe: 'שלום', dir: 'u01-test' }], { titleHe: 'ערבית «מדוברת»' }));
+check('course.yaml titles are linted (« » in the course title)', courseTitle.json.errors.some((e) => e.file === 'course.yaml' && markupErr.test(e.message)));
+const courseUnitTitle = mutated(withCourse([{ id: 'u01', titleHe: 'מוכנ/ה לדבר', dir: 'u01-test' }]));
+check('course.yaml unit titles are linted (slash-gender)', courseUnitTitle.json.errors.some((e) => e.file === 'course.yaml' && /Slash-gender/.test(e.message)));
+const charDesc = mutated((edit) => edit('characters.yaml', (d) => { d.characters[0].descriptionHe = 'הדמות מבקש/ת'; }));
+check('characters.yaml Hebrew fields are linted (slash-gender)', charDesc.json.errors.some((e) => e.file === 'characters.yaml' && /Slash-gender/.test(e.message)));
+const charName = mutated((edit) => edit('characters.yaml', (d) => { d.characters[0].nameHe = '{דניאל|דניאלה}'; }));
+check('characters.yaml accepts {m|f} markup', charName.code === 0);
+
+console.log('T13: the exercise-kind lists agree (validator, Zod schema, course.yaml)');
+{
+  const { EXERCISE_KINDS } = await import('./index.mjs');
+  const schemaSrc = fs.readFileSync(path.join(here, '..', '..', 'packages', 'content-schema', 'src', 'schema.ts'), 'utf-8');
+  const zodKinds = [...schemaSrc.matchAll(/\bex\("([a-z_]+)"/g)].map((m) => m[1]);
+  const course = parse(fs.readFileSync(path.join(here, '..', '..', 'content', 'course.yaml'), 'utf-8'));
+  const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+  check('the Zod schema defines exercise kinds (the parse found them)', zodKinds.length >= 15, String(zodKinds.length));
+  check('validator EXERCISE_KINDS equals the Zod exercise kinds', same(EXERCISE_KINDS, zodKinds), `validator ${JSON.stringify(EXERCISE_KINDS.filter((k) => !zodKinds.includes(k)))} / zod only ${JSON.stringify(zodKinds.filter((k) => !EXERCISE_KINDS.includes(k)))}`);
+  check('course.yaml enabledExerciseKinds equals the Zod exercise kinds', same(course.enabledExerciseKinds, zodKinds), JSON.stringify(zodKinds.filter((k) => !course.enabledExerciseKinds.includes(k))));
+  check('the test fixture kind list above equals the validator list', same(KINDS, EXERCISE_KINDS));
+}
+
+console.log('T-new-1: a tile distractor that normalises to an answer word');
+const tileMut = (fix) => mutated((edit) => edit(L1, (d) => { fix(d.exercises.find((e) => e.kind === 'tile_build')); }));
+const tileSame = tileMut((ex) => { ex.distractors = ['و', 'مَرحبا']; });
+check('tile_build distractor equal to the answer after folding marks is an error', tileSame.code === 1 && hasErr(tileSame, /tile distractor "مَرحبا" equals the answer word "مرحبا"/) && tileSame.json.errors.some((e) => /distractors\[1\]/.test(e.path)), JSON.stringify(tileSame.json && tileSame.json.errors.slice(0, 2)));
+const tileAlef = tileMut((ex) => { ex.answer = { ar: 'أنا هون', heTranslit: 'אַנַא הוֹן' }; ex.distractors = ['انا']; });
+check('tile_build distractor with the other alef spelling is an error', hasErr(tileAlef, /tile distractor "انا" equals the answer word "أنا"/));
+const tileEnd = tileMut((ex) => { ex.answer = { ar: 'شاطرة', heTranslit: 'שַאטְרַה' }; ex.distractors = ['شاطره']; });
+check('tile_build distractor with ة/ه folded is an error', hasErr(tileEnd, /tile distractor "شاطره"/));
+const tileAlso = tileMut((ex) => { ex.alsoAccept = [{ ar: 'سلام', heTranslit: 'סלאם' }]; ex.distractors = ['سلام']; });
+check('a distractor equal to a word of an alsoAccept answer is an error', hasErr(tileAlso, /tile distractor "سلام"/));
+const tilePunct = tileMut((ex) => { ex.answer = { ar: 'شو؟ مرحبا', heTranslit: 'שוּ? מַרְחַבַּא' }; ex.distractors = ['شو']; });
+check('punctuation is ignored when comparing (شو vs شو؟)', hasErr(tilePunct, /tile distractor "شو"/));
+const tileOk = tileMut((ex) => { ex.answer = { ar: 'أنا هون', heTranslit: 'אַנַא הוֹן' }; ex.distractors = ['هناك', 'و']; });
+check('tile_build with different distractors passes', tileOk.code === 0, JSON.stringify(tileOk.json && tileOk.json.errors.slice(0, 2)));
+const heMut = (fix) => mutated((edit) => edit(L2, (d) => { fix(d.exercises.find((e) => e.kind === 'tile_build_he')); }));
+const heSame = heMut((ex) => { ex.answerHe = 'שלום עליכם'; ex.distractorsHe = ['שָׁלוֹם', 'שלומך']; });
+check('tile_build_he distractor equal to an answer word after niqqud is an error', heSame.code === 1 && hasErr(heSame, /tile distractor "שָׁלוֹם" equals the answer word "שלום"/) && heSame.json.errors.some((e) => /distractorsHe\[0\]/.test(e.path)), JSON.stringify(heSame.json && heSame.json.errors.slice(0, 2)));
+const hePunct = heMut((ex) => { ex.answerHe = 'מה נשמע?'; ex.distractorsHe = ['נשמע!']; });
+check('tile_build_he punctuation is ignored', hasErr(hePunct, /tile distractor "נשמע!"/));
+const heOk = heMut((ex) => { ex.answerHe = 'שלום עליכם'; ex.distractorsHe = ['שלומך']; });
+check('tile_build_he with different distractors passes', heOk.code === 0);
+const dlgTile = mutated((edit) => edit(L2, (d) => {
+  const dlg = d.exercises.find((e) => e.kind === 'dialogue');
+  const line = dlg.lines.find((l) => l.speaker !== 'user' && l.text) || dlg.lines[0];
+  line.userTask = 'tile_build'; line.distractors = [line.text.ar.split(/\s+/)[0]];
+}));
+check('a dialogue tile_build distractor equal to a line word is an error', hasErr(dlgTile, /tile distractor/));
+
+console.log('T-new-2: typing exercises must be answerable in transliteration mode');
+const NOT_ANSWERABLE = /cannot be answered in transliteration mode/;
+const typeMut = (fix) => mutated((edit) => edit(L1, (d) => { fix(d.exercises.find((e) => e.kind === 'type_ar'), d); }));
+const taNo = typeMut((ex) => { ex.answers = ['شلونك']; });
+check('type_ar with no answersTranslit and an answer outside the lexicon is an error', taNo.code === 1 && hasErr(taNo, NOT_ANSWERABLE) && taNo.json.errors.some((e) => /^exercises\[\d+\]$/.test(e.path)), JSON.stringify(taNo.json && taNo.json.errors.slice(0, 2)));
+const taYes = typeMut((ex) => { ex.answers = ['شلونك']; ex.answersTranslit = ['שְלוֹנְכּ']; });
+check('the same exercise with answersTranslit passes', taYes.code === 0, JSON.stringify(taYes.json && taYes.json.errors.slice(0, 2)));
+const taEmpty = typeMut((ex) => { ex.answers = ['شلونك']; ex.answersTranslit = []; });
+check('an empty answersTranslit does not count', hasErr(taEmpty, NOT_ANSWERABLE));
+const taLex = typeMut((ex) => { ex.answers = ['مَرحبا']; });
+check('an answer equal to a lexicon item (marks folded) is answerable from its heTranslit', taLex.code === 0);
+const taGender = typeMut((ex) => { ex.answers = ['السلام']; ex.answersByGender = { m: ['السلام'], f: ['شلونك'] }; });
+check('answersByGender: the answer for one gender can break it (names that learner)', hasErr(taGender, /\(f learner\)/));
+const taGenderOk = typeMut((ex) => { ex.answers = ['السلام']; ex.answersByGender = { m: ['السلام'], f: ['مرحبا'] }; });
+check('answersByGender with lexicon answers for both genders passes', taGenderOk.code === 0);
+const ltMut = (fix) => mutated((edit) => edit(L1, (d) => { fix(d.exercises.find((e) => e.kind === 'listen_type')); }));
+const ltNo = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: '' }; ex.answers = ['شلونك']; });
+check('listen_type with no translit anywhere is an error', hasErr(ltNo, NOT_ANSWERABLE));
+const ltAudio = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: 'שְלוֹנְכּ' }; ex.answers = ['شلونك']; });
+check('listen_type is answerable from the audio heTranslit', ltAudio.code === 0, JSON.stringify(ltAudio.json && ltAudio.json.errors.slice(0, 2)));
+const ltItem = ltMut((ex) => { ex.audio = 'w.marhaba'; ex.answers = ['شلونك']; });
+check('listen_type naming a lexicon item is answerable from its heTranslit', ltItem.code === 0);
+const ltExplicit = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: '' }; ex.answers = ['شلونك']; ex.answersTranslit = ['שְלוֹנְכּ']; });
+check('listen_type with answersTranslit passes', !hasErr(ltExplicit, NOT_ANSWERABLE));
+check('type_translit is never flagged', !hasErr(v, NOT_ANSWERABLE));
 
 
+
+}
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

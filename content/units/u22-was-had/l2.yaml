@@ -92,6 +92,8 @@ exercises:
   promptHe: לא היה לי זמן
   answers:
   - ما كان عندي وقت
+  answersTranslit:
+  - מַא כַּאן עִנְדִי וַאְת
 - kind: speak
   target: *a2
   promptHe: אמרו שהייתה לכם ישיבה בבוקר.

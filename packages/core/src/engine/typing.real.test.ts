@@ -70,15 +70,4 @@ describe('typing in transliteration mode on the real course', () => {
   });
 });
 
-const KNOWN_NOT_ANSWERABLE: string[] = [
-  'u09.l4 #18',
-  'u22.l2 #13',
-  'u22.l4 #15',
-  'u22.l5 #7',
-  'u23.l2 #14',
-  'u23.l3 #14',
-  'u23.l4 #15',
-  'u24.l2 #13',
-  'u24.l3 #13',
-  'u24.l4 #13',
-];
+const KNOWN_NOT_ANSWERABLE: string[] = [];
