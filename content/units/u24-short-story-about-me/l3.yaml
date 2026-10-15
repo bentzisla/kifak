@@ -109,6 +109,8 @@ exercises:
   promptHe: כשבאתי, ישנתי
   answers:
   - لمّا جيت، نمت
+  answersTranslit:
+  - לַמַּא גִ'ית, נִמְת
 - kind: speak
   target:
     ar: لمّا رحت على البحر، سبحت.

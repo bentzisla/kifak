@@ -58,6 +58,9 @@ exercises:
   answers:
   - كان عندها شقة
   - كانت عندها شقة
+  answersTranslit:
+  - כַּאן עִנְדְהַא שַאַּה
+  - כַּאנַת עִנְדְהַא שַאַּה
 - kind: speak
   target:
     ar: كيف كان الشغل؟
