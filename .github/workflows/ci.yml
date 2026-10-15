@@ -5,9 +5,19 @@ on:
   push:
     branches: [main]
 
+# Least privilege: no job writes to the repository. The deploy job authenticates to Cloudflare with its own secrets.
+permissions:
+  contents: read
+
+# A newer push to the same PR cancels the superseded run; runs on main always finish (deploy-api is one of them).
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -23,6 +33,7 @@ jobs:
 
   e2e-web:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -49,9 +60,10 @@ jobs:
   # plus the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see backend/api/README.md).
   # Deploys the Worker with the web app and the content packs as its static assets.
   deploy-api:
-    needs: [check]
+    needs: [check, e2e-web]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CF_DEPLOY == '1'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     concurrency:
       group: deploy-api
       cancel-in-progress: false

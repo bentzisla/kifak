@@ -260,7 +260,7 @@ pnpm --filter @app/api db:migrate:remote    # wrangler d1 migrations apply arabi
 pnpm --filter @app/api run deploy           # assemble, then wrangler deploy (`run`: plain `pnpm deploy` is a pnpm built-in)
 ```
 
-To deploy from GitHub Actions on every push to `main`, add the repository secrets `CLOUDFLARE_API_TOKEN` (a token with Workers and D1 edit permission) and `CLOUDFLARE_ACCOUNT_ID`, then set the repository variable `CF_DEPLOY` to `1`. The `deploy-api` job in `.github/workflows/ci.yml` runs only after `check` passes and only when `CF_DEPLOY` is `1`. In order it installs, runs `pnpm build-content`, exports the web app (`EXPO_OFFLINE=1 pnpm --filter @app/mobile export:web`), assembles `dist-public`, applies the D1 migrations and runs `wrangler deploy`, so every deploy ships the API, the web app and the content packs together.
+To deploy from GitHub Actions on every push to `main`, add the repository secrets `CLOUDFLARE_API_TOKEN` (a token with Workers and D1 edit permission) and `CLOUDFLARE_ACCOUNT_ID`, then set the repository variable `CF_DEPLOY` to `1`. The `deploy-api` job in `.github/workflows/ci.yml` runs only after `check` and `e2e-web` pass and only when `CF_DEPLOY` is `1`. In order it installs, runs `pnpm build-content`, exports the web app (`EXPO_OFFLINE=1 pnpm --filter @app/mobile export:web`), assembles `dist-public`, applies the D1 migrations and runs `wrangler deploy`, so every deploy ships the API, the web app and the content packs together.
 
 Migrations are append-only: add `migrations/0002_<name>.sql`, never edit one that has been applied remotely.
 
