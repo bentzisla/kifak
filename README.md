@@ -10,7 +10,7 @@ A Duolingo-style app (iOS + Android + web) for learning **spoken Israeli/Palesti
 ## Status
 Spec phase is closed. The Expo app plays **Units 1–24** (Sections 1–3, with a story lesson at the end of u09–u24) with checkpoints, a level map, Practice (FSRS, retention and challenge engines), profile/settings and bundled Azure TTS audio (some units use ElevenLabs clips). Units u25+ are in the syllabus and show as "coming soon" on the Learn screen. There is an optional Google account with a Cloudflare Worker backend (offline-first sync, downloadable content packs, friends) and a web app; the app works fully offline and signed out. Lexicon items are still `draft` pending native review.
 
-The current app version is `expo.version` in `apps/mobile/app.json` (1.9.4 on 2026-10-15). What the code is and how to work in it: `CLAUDE.md`; the current fix plan: `docs/plans/2026-10-audit.md`.
+The current app version is `expo.version` in `apps/mobile/app.json` (1.9.7 on 2026-10-15). What the code is and how to work in it: `CLAUDE.md`; the current fix plan: `docs/plans/2026-10-audit.md`.
 
 ## Getting started
 
