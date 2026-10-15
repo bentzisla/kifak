@@ -99,15 +99,19 @@
  {
   "ar": "جديدة",
   "heTranslit": "ג'דִידֶה",
-  "send": "جْدِيدِه",
-  "note": "new (f); read as gadide (u21); not yet heard",
-  "heard": false
+  "send": "جْدِيدِهْ",
+  "note": "new (f); read as gadide (u21); not yet heard جْدِيدِهْ worked in a u21 sentence."
  },
  {
   "ar": "شاطرة",
   "heTranslit": "שַאטְרֶה",
-  "send": "شاطْرِه",
-  "note": "clever (f); شاطرِه, شاطري, شاطرِة all failed (u21); not yet heard",
-  "heard": false
+  "send": "شاطْرِهْ",
+  "note": "clever (f); شاطرِه, شاطري, شاطرِة all failed (u21); not yet heard شاطْرِهْ (sukun on ه) worked in u21 sentences."
+ },
+ {
+  "ar": "ولد",
+  "heTranslit": "וָלַד",
+  "send": "وَلَد",
+  "note": "boy; read as wilid (u21) وَلَد worked (u21)."
  }
 ]

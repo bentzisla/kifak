@@ -41,11 +41,12 @@ export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, respell =
       const heWord = heBare[index];
       let out = w;
       if (qaf && out.includes('ق') && !heWord.includes('ק')) out = out.replaceAll('ق', 'أ');
-      if (imala && bare.endsWith('ة') && endsInE.test(heWord)) out = out.replace(/ة(?=[.,!?:؟،·]*$)/, 'ِه');
+      if (imala && bare.endsWith('ة') && endsInE.test(heWord)) out = out.replace(/ة(?=[.,!?:؟،·]*$)/, 'ِهْ');
       return out;
     })
     .join('');
-  return { text, unheard };
+  // An arrow in a comparison table is read as the word for arrow; a pause is meant.
+  return { text: text.replaceAll('←', '،'), unheard };
 };
 
 // The options both scripts take: --text, --qaf, --imala, --respell <file>.

@@ -1,0 +1,1190 @@
+[
+ {
+  "key": "15d0da586c301b4f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو",
+  "sent": "هُوِّهْ"
+ },
+ {
+  "key": "10bd0d47b4a482e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طويل",
+  "sent": "طويل"
+ },
+ {
+  "key": "d699367ed198b9d9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طويلة",
+  "sent": "طويلِه"
+ },
+ {
+  "key": "b0a022c1619bd721",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قصير",
+  "sent": "أصير"
+ },
+ {
+  "key": "85c04fa4b7ddc559",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قصيرة",
+  "sent": "أصيرِه"
+ },
+ {
+  "key": "4e979fecec93806f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جديد",
+  "sent": "جديد"
+ },
+ {
+  "key": "c347b8030cd6adaf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جديدة",
+  "sent": "جْدِيدِه"
+ },
+ {
+  "key": "ed3eb9d0c8eda912",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قديم",
+  "sent": "أديم"
+ },
+ {
+  "key": "44c80d84b8d391da",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قديمة",
+  "sent": "أديمِه"
+ },
+ {
+  "key": "b9725bff41bb6d59",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شعر",
+  "sent": "شعر"
+ },
+ {
+  "key": "8baf8af7a7b9db0d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو شكلو؟",
+  "sent": "شو شكلو؟"
+ },
+ {
+  "key": "cd402b627072d70c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو شكلها؟",
+  "sent": "شو شكلها؟"
+ },
+ {
+  "key": "0b7dd4a1901917ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو طويل",
+  "sent": "هُوِّهْ طويل"
+ },
+ {
+  "key": "df20af2d5f420289",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هي طويلة",
+  "sent": "هِيِّهْ طويلِه"
+ },
+ {
+  "key": "c966dc63ea16745c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شعرو قصير",
+  "sent": "شعرو أصير"
+ },
+ {
+  "key": "668c5118dd2a81c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هي طويلة.",
+  "sent": "هِيِّهْ طويلِه."
+ },
+ {
+  "key": "528ff95022ce0e9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السيارة قديمة.",
+  "sent": "السيارة أديمِه."
+ },
+ {
+  "key": "503cefc6c427ddb6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شعرو قصير.",
+  "sent": "شعرو أصير."
+ },
+ {
+  "key": "35485ecc94f6fe0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شعرو طويل",
+  "sent": "شعرو طويل"
+ },
+ {
+  "key": "79c3f50913c7568a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شعرها طويل",
+  "sent": "شعرها طويل"
+ },
+ {
+  "key": "43dc35d3eeddc3ca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شعرها قصير",
+  "sent": "شعرها أصير"
+ },
+ {
+  "key": "af50026c9bb838ac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شعرها طويل.",
+  "sent": "شعرها طويل."
+ },
+ {
+  "key": "d80e0693d278fbf4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد البيت قديم، وهاي السيارة جديدة.",
+  "sent": "هاد البيت أديم، وهاي السيارة جْدِيدِه."
+ },
+ {
+  "key": "000f05cf09a41733",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السيارة جديدة.",
+  "sent": "السيارة جْدِيدِه."
+ },
+ {
+  "key": "af7644c9104d4959",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السيارة زغيرة.",
+  "sent": "السيارة زغيرِه."
+ },
+ {
+  "key": "1cb7860260051354",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شاطر",
+  "sent": "شاطر"
+ },
+ {
+  "key": "ea7d07816c661052",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شاطرة",
+  "sent": "شاطْرِه"
+ },
+ {
+  "key": "5fac94f2ba6d0b08",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هادي",
+  "sent": "هادي"
+ },
+ {
+  "key": "b231713ab84f7752",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هادية",
+  "sent": "هاديِه"
+ },
+ {
+  "key": "8c9942b541d04453",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّب",
+  "sent": "طيّب"
+ },
+ {
+  "key": "a499dc2422b2e86a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طيّبة",
+  "sent": "طيّبِه"
+ },
+ {
+  "key": "2777a5f523166d74",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كسلان",
+  "sent": "كسلان"
+ },
+ {
+  "key": "2bd71523e934a29c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كسلانة",
+  "sent": "كسلانِه"
+ },
+ {
+  "key": "1b317facd733af23",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شاطرين",
+  "sent": "شاطرين"
+ },
+ {
+  "key": "3847d7e4666fd6c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كبار",
+  "sent": "كبار"
+ },
+ {
+  "key": "07cab11f34d63ad8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ولد شاطر · بنت شاطرة · ولاد شاطرين · ولاد كبار · البيت الكبير · البيت كبير",
+  "sent": "وَلَد شاطر · بنت شاطْرِهْ · ولاد شاطرين · ولاد كبار · البيت الكبير · البيت كبير"
+ },
+ {
+  "key": "c5cbefd4d3681966",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم شاطر",
+  "sent": "كريم شاطر"
+ },
+ {
+  "key": "e6f0fb191bbb7aea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم طيّب وهادي",
+  "sent": "كريم طيّب وهادي"
+ },
+ {
+  "key": "81a1cea339e2f558",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم شاطر.",
+  "sent": "كريم شاطر."
+ },
+ {
+  "key": "3a30a83362fa0c3f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة شاطرة.",
+  "sent": "سميرة شاطْرِه."
+ },
+ {
+  "key": "8ee78d7acef90c83",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الولاد شاطرين.",
+  "sent": "الولاد شاطرين."
+ },
+ {
+  "key": "ceae267c8de4ae90",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مش كسلان.",
+  "sent": "أنا مش كسلان."
+ },
+ {
+  "key": "935eae30d4ca8ff8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مش كسلانة.",
+  "sent": "أنا مش كسلانِه."
+ },
+ {
+  "key": "6438e34fd4bdb692",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو كبير، وهم كبار.",
+  "sent": "هُوِّهْ كبير، وهم كبار."
+ },
+ {
+  "key": "ea73530d09ee6c59",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ابني شاطر، وأخوي كسلان.",
+  "sent": "ابني شاطر، وأخوي كسلان."
+ },
+ {
+  "key": "26f56faa1f919b0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم طيّب وهادي.",
+  "sent": "كريم طيّب وهادي."
+ },
+ {
+  "key": "7a927d47111b58a0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أختي كسلانة، بس هي طيّبة.",
+  "sent": "أختي كسلانِه، بس هِيِّهْ طيّبِه."
+ },
+ {
+  "key": "824fb0a0438ddaee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جودي طيّبة وشاطرة، بس مش هادية.",
+  "sent": "جودي طيّبِهْ وشاطْرِهْ، بس مش هاديِهْ."
+ },
+ {
+  "key": "02c5efb951b57eaa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي شاطر.",
+  "sent": "جودي شاطر."
+ },
+ {
+  "key": "054780e93689f9bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي شاطرين.",
+  "sent": "جودي شاطرين."
+ },
+ {
+  "key": "7753530c2695fc2b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "جودي شاطرة.",
+  "sent": "جودي شاطْرِهْ."
+ },
+ {
+  "key": "af089d5becce8d6b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "سميرة شاطرة",
+  "sent": "سميرة شاطْرِهْ"
+ },
+ {
+  "key": "4d845913394c64b2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لون",
+  "sent": "لون"
+ },
+ {
+  "key": "bdaaacda14f8a6c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لونو",
+  "sent": "لونو"
+ },
+ {
+  "key": "e9c8ddf99f815856",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لونها",
+  "sent": "لونها"
+ },
+ {
+  "key": "878d50d4c28d23ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحمر",
+  "sent": "أحمر"
+ },
+ {
+  "key": "0645428244d4aed4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حمرا",
+  "sent": "حمرا"
+ },
+ {
+  "key": "09520f3920588da7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أزرق",
+  "sent": "أزرأ"
+ },
+ {
+  "key": "ee60f1b82d0d85b6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زرقا",
+  "sent": "زرأا"
+ },
+ {
+  "key": "d5eaafa8fa940570",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخضر",
+  "sent": "أخضر"
+ },
+ {
+  "key": "d971eb3dc52736b5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خضرا",
+  "sent": "خضرا"
+ },
+ {
+  "key": "c620f69267fdf966",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أسود",
+  "sent": "أسود"
+ },
+ {
+  "key": "84538a3c48421147",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سودا",
+  "sent": "سودا"
+ },
+ {
+  "key": "11211d2310b48afd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لونو أحمر",
+  "sent": "لونو أحمر"
+ },
+ {
+  "key": "550717748357d5d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السيارة حمرا",
+  "sent": "السيارة حمرا"
+ },
+ {
+  "key": "cfcf559562c7e489",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لونو أحمر.",
+  "sent": "لونو أحمر."
+ },
+ {
+  "key": "cc11c280266b38b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "البيت أزرق، والباب أسود.",
+  "sent": "البيتْ أزرأ، والبابْ أسود."
+ },
+ {
+  "key": "7f5bc6baa935dc52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباب مش أسود، لونو أخضر",
+  "sent": "الباب مش أسود، لونو أخضر"
+ },
+ {
+  "key": "d2e2d4fb2e4097ce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السيارة حمرا.",
+  "sent": "السيارة حمرا."
+ },
+ {
+  "key": "407d026ac69b90e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سيارة كريم سودا.",
+  "sent": "سيارة كريم سودا."
+ },
+ {
+  "key": "fca7102cab3ce40b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو لونها؟",
+  "sent": "شو لونها؟"
+ },
+ {
+  "key": "7d2b517ec4d7b527",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لونها أزرق.",
+  "sent": "لونها أزرأ."
+ },
+ {
+  "key": "083b81c595a9e55f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو لونها؟ لونها أزرق.",
+  "sent": "شو لونها؟ لونها أزرأ."
+ },
+ {
+  "key": "3a0b37ec01496505",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو لونو؟ لونو أحمر.",
+  "sent": "شو لونو؟ لونو أحمر."
+ },
+ {
+  "key": "9ecf2b2d8685a6b4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الباب مش أسود، لونو أخضر.",
+  "sent": "الباب مش أسود، لونو أخضر."
+ },
+ {
+  "key": "a59b914b142e0148",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كبير ← أكبر · زغير ← أزغر · طويل ← أطول · حلو ← أحلى · منيح ← أحسن · أكبر من",
+  "sent": "كبير ، أكبر . زغير ، أزغر . طويل ، أطول . حلو ، أحلى . منيح ، أحسن . أكبر من"
+ },
+ {
+  "key": "3f79e3bb3b1c20ac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحلى من",
+  "sent": "أحلى من"
+ },
+ {
+  "key": "5af7f84aff4fc1f8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكبر",
+  "sent": "أكبر"
+ },
+ {
+  "key": "366b7207515bfee0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أزغر",
+  "sent": "أزغر"
+ },
+ {
+  "key": "8f165b6cddf1489e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أطول",
+  "sent": "أطول"
+ },
+ {
+  "key": "59380905b2559de4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحلى",
+  "sent": "أحلى"
+ },
+ {
+  "key": "9f0f75e13c7578c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحسن",
+  "sent": "أحسن"
+ },
+ {
+  "key": "46f6e3a9d1658088",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم أكبر من سميرة",
+  "sent": "كريم أكبر من سميرة"
+ },
+ {
+  "key": "ad119cccd883fd64",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البحر أحلى من الشغل",
+  "sent": "البحر أحلى من الشغل"
+ },
+ {
+  "key": "f6e10570cc13ff28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم أحسن من مبارح",
+  "sent": "اليوم أحسن من مبارح"
+ },
+ {
+  "key": "b73c881bd140d12c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القهوة أحلى من الشاي",
+  "sent": "الأهوِه أحلى من الشاي"
+ },
+ {
+  "key": "168ea8492cb80a8c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي أزغر من سميرة.",
+  "sent": "جودي أزغر من سميرة."
+ },
+ {
+  "key": "bf8ac3231191feee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البيت الجديد أحسن من البيت القديم.",
+  "sent": "البيت الجديد أحسن من البيت الأديم."
+ },
+ {
+  "key": "9cac494491232666",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القهوة أحلى من الشاي.",
+  "sent": "الأهوِه أحلى من الشاي."
+ },
+ {
+  "key": "98eaba13e84764be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البحر أحلى من الشغل.",
+  "sent": "البحر أحلى من الشغل."
+ },
+ {
+  "key": "7b9487f2703ef388",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم أطول من سميرة.",
+  "sent": "كريم أطول من سميرة."
+ },
+ {
+  "key": "666c5f3d540395f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المطبخ أزغر من الصالون.",
+  "sent": "المطبخ أزغر من الصالون."
+ },
+ {
+  "key": "fb057f8ecf799a12",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم أكبر من سميرة.",
+  "sent": "كريم أكبر من سميرة."
+ },
+ {
+  "key": "dd920bdc46439612",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبارح أحسن من اليوم.",
+  "sent": "مبارح أحسن من اليوم."
+ },
+ {
+  "key": "945b44aac5fa5732",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم أحسن من مبارح.",
+  "sent": "اليوم أحسن من مبارح."
+ },
+ {
+  "key": "8aaf2a66d779f2c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم أحلى من الشغل.",
+  "sent": "اليوم أحلى من الشغل."
+ },
+ {
+  "key": "e84267c6a6e69346",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا أكبر من أخوي، وأختي أزغر من أخوي",
+  "sent": "أنا أكبر من أخوي، وأختي أزغر من أخوي"
+ },
+ {
+  "key": "5fc8119a77f3c44e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شقة",
+  "sent": "شأة"
+ },
+ {
+  "key": "3b3002bf3efeb15f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بلكونة",
+  "sent": "بلكونِه"
+ },
+ {
+  "key": "18ce1573906a226a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لطيف",
+  "sent": "لطيف"
+ },
+ {
+  "key": "fedc51f8e98f92b2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لطيفة",
+  "sent": "لطيفِه"
+ },
+ {
+  "key": "11b9ddec95f66ea2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبيض",
+  "sent": "أبيض"
+ },
+ {
+  "key": "89847dac2944d396",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيضا",
+  "sent": "بيضا"
+ },
+ {
+  "key": "63f1b80cb8a2cacd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زيّ",
+  "sent": "زيّ"
+ },
+ {
+  "key": "08931df450e31f12",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدوّر على",
+  "sent": "بدوّر على"
+ },
+ {
+  "key": "112128c764d47fe9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدوّر على شقة",
+  "sent": "بدوّر على شأة"
+ },
+ {
+  "key": "5186e8b6f5f68a9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الشقة لطيفة",
+  "sent": "الشأة لطيفِهْ"
+ },
+ {
+  "key": "efd811d055151f25",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدوّر على شقة.",
+  "sent": "بدوّر على شأة."
+ },
+ {
+  "key": "7e41590844afbffc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشقة لطيفة وهادية.",
+  "sent": "الشأة لطيفِه وهاديِه."
+ },
+ {
+  "key": "c370eb48bd1d1fc1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي الشقة زيّ بيت كريم.",
+  "sent": "هاي الشأة زيّ بيت كريم."
+ },
+ {
+  "key": "a61c7c7961bee9c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أه، بدوّر على شقة. بدّي شقة كبيرة.",
+  "sent": "أه، بدوّر على شأة. بدّي شأة كبيرِه."
+ },
+ {
+  "key": "d7f26eb423b375d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "عندي شقة جديدة. فيها غرفة كبيرة وصالون وبلكونة.",
+  "sent": "عندي شأة جْدِيدِة. فيها غرفِة كبيرِة وصالون وبلكونِة."
+ },
+ {
+  "key": "ec80718d302da79f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو شكلها؟",
+  "sent": "شو شكلها؟"
+ },
+ {
+  "key": "4686660cc2749e8d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلوة! هي أحلى من الشقة القديمة.",
+  "sent": "حلوِه! هِيِّهْ أحلى من الشأة الأديمِه."
+ },
+ {
+  "key": "81a7a6a9a535a235",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! بكرا الصبح رح أجي، إن شاء الله.",
+  "sent": "أكيد! بكرا الصبح رح أجي، إن شاء الله."
+ },
+ {
+  "key": "28ba1cc8ea191846",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مع السلامة!",
+  "sent": "مع السلامِه!"
+ },
+ {
+  "key": "bbc1503cc30769c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة في بيت أم سمير في عكا.",
+  "sent": "سميرة في بيت أم سمير في عكا."
+ },
+ {
+  "key": "5c5918c8348f6e44",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين يا أم سمير! أنا بدوّر على شقة.",
+  "sent": "أهلين يا أم سمير! أنا بدوّر على شأة."
+ },
+ {
+  "key": "1cf5d71730c7756b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في شقة جديدة، قريب من هون.",
+  "sent": "في شأة جْدِيدِه، أريب من هون."
+ },
+ {
+  "key": "b6edeef6a64e98f9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلو! شو شكلها؟",
+  "sent": "حلو! شو شكلها؟"
+ },
+ {
+  "key": "dcaabbddda59d5db",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الشقة زغيرة، والبلكونة كبيرة.",
+  "sent": "الشأة زغيرِهْ، والبلكونِهْ كبيرِهْ."
+ },
+ {
+  "key": "04d0adcb29e6119c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعني البلكونة أكبر من الشقة!",
+  "sent": "يعني البلكونِه أكبر من الشأة!"
+ },
+ {
+  "key": "8ac551c2236d8fbf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! وهي أحلى من الشقة كمان!",
+  "sent": "أكيد! وهي أحلى من الشأة كمان!"
+ },
+ {
+  "key": "1384bcc176e0b948",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! بدّي أشوف الشقة.",
+  "sent": "تمام! بدّي أشوف الشأة."
+ },
+ {
+  "key": "25d139f5ccc911fe",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي! تعالي معي.",
+  "sent": "تفضّلي! تعالي معي."
+ },
+ {
+  "key": "b1214b403ef23c4f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الشقة جديدة وزغيرة، والبلكونة كبيرة.",
+  "sent": "الشأة جْدِيدِهْ وزغيرِهْ، والبلكونِهْ كبيرِهْ."
+ },
+ {
+  "key": "e6b366a6f009067e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الشقة قديمة وكبيرة، والبلكونة زغيرة.",
+  "sent": "الشأة أديمِهْ وكبيرِهْ، والبلكونِهْ زغيرِهْ."
+ },
+ {
+  "key": "b5d8236006a092fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشقة جديدة وكبيرة، وما في بلكونة.",
+  "sent": "الشأة جْدِيدِه وكبيرِه، وما في بلكونِه."
+ },
+ {
+  "key": "42dc06c61411dad5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الشقة قديمة وزغيرة، وما في بلكونة.",
+  "sent": "الشأة أديمِهْ وزغيرِهْ، وما في بلكونِهْ."
+ },
+ {
+  "key": "c0221d21591f2040",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشقة جديدة، والبلكونة كبيرة.",
+  "sent": "الشأة جْدِيدِه، والبلكونِه كبيرِه."
+ },
+ {
+  "key": "dc89a7686f8b9afa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشقة جديدة وزغيرة، والبلكونة أكبر من الشقة.",
+  "sent": "الشأة جْدِيدِه وزغيرِه، والبلكونِه أكبر من الشأة."
+ },
+ {
+  "key": "6ae303203bcabc34",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة بدّها شقة. البلكونة أحلى من الشقة.",
+  "sent": "سميرة بدّها شأة. البلكونِه أحلى من الشأة."
+ }
+]
