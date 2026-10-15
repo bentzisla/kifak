@@ -72,3 +72,9 @@ Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8, historical): the 
 - Other fixes: `وَلَد` (read "wilid"), `البيتْ … والبابْ` in one line (an added "-u"), `شاطْرِهْ` and `جْدِيدِهْ` in the table. `ولونها` stayed "w-lonuha" in four spellings; that line keeps Azure.
 - A name or `أنا` at the start of a line is often followed by a pause, as if after a comma (u19, u21). Not addressed.
 - Result: 132 of 133 lines play ElevenLabs. Table: 19 rows.
+
+## 10. Unit 22 (2026-10-15)
+
+- 99 lines: 5 marked bad and 10 notes (15%), nearly all one frequent word each: `كان` "kana", `كنت` "kuntu", `كل` "kill", `بروح` "baruh", `كيف` "kifa", `القدس` "il-ads" (after `--qaf`), `متأخّر`, `وقت` (as `وأت`) like English "what", `قرية` (as `أريِهْ`) "arih", `الاجتماع` "-hu".
+- Two rounds of one spelling per take: `كانْ`, `كُنتْ`, `كول`, `بْروح`, `كِيفْ`, `الأُدْس`, `مِتْأَخَّر`, `وَءْت`, `أَرْيِهْ` went into the table (28 rows). `الاجتماع` kept the "-hu" in three spellings and its row was dropped; `كان بيشتغل` kept "kana" in three.
+- Result: 97 of 99 lines play ElevenLabs; those two keep Azure.
