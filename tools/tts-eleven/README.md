@@ -33,7 +33,7 @@ An arrow (←, in comparison tables) is always sent as a comma: v4 reads it as t
 
 ## respell.json
 
-A list of rows for words whose plain spelling v4 reads as the wrong form (18 rows on 2026-10-15):
+A list of rows for words whose plain spelling v4 reads as the wrong form (28 rows on 2026-10-15):
 
 | Field | Meaning |
 |---|---|

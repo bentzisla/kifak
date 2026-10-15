@@ -1,25 +1,27 @@
 # Brief: Write Unit Spec `{{UNIT_ID}}` — "{{UNIT_TITLE_HE}}"
 
+> Checked against the code on 2026-10-15 (validator, unit-pack importer, schema).
+
 **Tier:** T2 (Sonnet-class) · **Output:** `docs/curriculum/{{UNIT_ID}}.md` · **Language of the doc:** Hebrew prose, Arabic items, English field names.
 
 ## Read first (required)
 - `docs/04-curriculum.md` — whole file. §2 dialect, §3 MSA Guard, §4 transliteration are binding.
 - `docs/curriculum/u01.md` — the exemplar. Match its structure exactly.
 - The previous unit specs in `docs/curriculum/` — items already taught (you may reuse, not re-introduce).
-- Row for this unit in `docs/04-curriculum.md` §5 — frames and grammar point are fixed.
+- Row for this unit in `docs/04-curriculum.md` §5 (U01–U32) or `docs/07-syllabus.md` §5 (U33 and later; 07 also has sub-topics and the Hebrew bridge for every unit) — frames and grammar point are fixed.
 
 ## Produce
 Exactly the sections of the exemplar:
-1. **Can-do goal** (one sentence, "אחרי היחידה תוכל/י …").
+1. **Can-do goal** (one sentence, "אחרי היחידה {תוכל|תוכלי} …"; the YAML field `goalHe` rejects the slash form `תוכל/י`).
 2. **Frames** (2–4) from §5, each with 3+ slot fillers.
-3. **New items table** — 20–35 items: `id | kind | ar (with shadda) | heTranslit | he | notes`. ID format: `w.` word, `c.` chunk, `f.` frame, `g.` grammar; ASCII slug of the pronunciation.
+3. **New items table** — 20–35 items (30–42 from Section 5): `id | kind | ar (with shadda) | heTranslit | he | notes`. ID format: `w.` word, `c.` chunk, `f.` frame, `g.` grammar; ASCII slug of the pronunciation.
 4. **Recycled items** from earlier units (≥ 8).
 5. **Grammar tip** (Hebrew, ≤ 40 words + 3 examples).
 6. **MSA contrast cards** — only where a learner who studied MSA in school would plausibly produce the MSA form.
 7. **"Hear also" variants** — only common regional variants.
 8. **Culture card(s)** — 0–2.
-9. **Lesson plan** — L1..L5 per §1 lesson structure: new items per lesson (≤ 7), target exercise mix using only `enabledExerciseKinds` from `content/course.yaml`.
-10. **Real-life dialogue** (L5) — 6–10 lines, **exactly two speakers** (the learner and one character from `docs/01-product-spec.md` §7). Other people may be mentioned in the third person, but they do not speak.
+9. **Lesson plan** — L1..L5 per §1 lesson structure (from U09 also L6, a `story` lesson with no new items: [`tip_card`], one `story`, one comprehension question, one `speak_respond`; ADR 0014 §2): new items per lesson (≤ 7), target exercise mix using only `enabledExerciseKinds` from `content/course.yaml`; 12–16 exercises per lesson (`real_life` 8–16; `intro_card` counts, `grammar_tip`/`tip_card` do not), production ≥ 50% from L2.
+10. **Real-life dialogue** (L5) — 6–10 lines in Section 1 (the length per section is in `docs/07-syllabus.md` §4), **exactly two speakers** (the learner and one character from `docs/01-product-spec.md` §7). Other people may be mentioned in the third person, but they do not speak.
 11. **Open questions for native reviewer** — every item you're not sure of.
 
 ## Acceptance

@@ -1,0 +1,123 @@
+<#
+Builds the Android release APK of a git ref in the build worktree and installs it on the phone over adb.
+Runs `expo prebuild --clean` only when the app's native fingerprint (tools/phone-build/fingerprint.mjs) differs from the
+one the current android/ folder was generated from; otherwise Gradle rebuilds incrementally (minutes, not half an hour).
+
+Usage (PowerShell, from anywhere):
+  powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
+                 [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-Arch arm64-v8a]
+
+versionCode = major*10000 + minor*100 + patch of app.json expo.version (1.9.5 -> 10905). The install is refused when the
+phone already has a higher versionCode; the app is never uninstalled (that wipes local progress).
+Build alone: tests, agents or another Gradle build running at the same time make it several times slower.
+#>
+param(
+  [string]$Ref = 'origin/main',
+  [string]$Worktree = 'C:\dev\ArabicLearning-build',
+  [string]$Arch = 'arm64-v8a',
+  [string]$JavaHome = 'C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot',
+  [switch]$ForcePrebuild,
+  [switch]$NoInstall,
+  [switch]$KeepDaemon
+)
+$ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
+$package = 'com.bentzisla.arabicduolingo'
+$clock = [Diagnostics.Stopwatch]::StartNew()
+$times = [ordered]@{}
+function Step([string]$name, [scriptblock]$body) {
+  Write-Host "== $name" -ForegroundColor Cyan
+  $t = [Diagnostics.Stopwatch]::StartNew()
+  & $body
+  $times[$name] = [int]$t.Elapsed.TotalSeconds
+}
+function Run([string]$exe, [string[]]$argv) {
+  & $exe @argv
+  if ($LASTEXITCODE -ne 0) { throw "$exe $($argv -join ' ') failed with exit code $LASTEXITCODE" }
+}
+
+$env:JAVA_HOME = $JavaHome
+$env:npm_config_manage_package_manager_versions = 'false'   # the global pnpm cannot switch to the repo's version here
+$app = Join-Path $Worktree 'apps\mobile'
+$android = Join-Path $app 'android'
+$fpFile = Join-Path $android '.phone-build-fingerprint'
+$lockFile = Join-Path $Worktree 'node_modules\.phone-build-lock-hash'
+
+$freeGb = [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB, 1)
+if ($freeGb -lt 6) { Write-Warning "Only $freeGb GB of RAM free: close other builds, test runs and agents, or expect a slow build." }
+
+Set-Location $Worktree
+Step 'checkout' {
+  # prebuild rewrites apps/mobile/package.json scripts; that local edit is the only one expected here.
+  Run git @('checkout', '--', 'apps/mobile/package.json')
+  $dirty = git status --short --untracked-files=no
+  if ($dirty) { throw "The build worktree has local changes:`n$dirty" }
+  Run git @('fetch', '--quiet', 'origin')
+  Run git @('checkout', '--quiet', '--detach', $Ref)
+  Write-Host (git log --oneline -1)
+}
+
+Step 'install' {
+  $lockHash = (Get-FileHash (Join-Path $Worktree 'pnpm-lock.yaml')).Hash
+  if ((Test-Path $lockFile) -and ((Get-Content $lockFile) -eq $lockHash)) { Write-Host 'lockfile unchanged: skipped' }
+  else { Run pnpm @('install', '--frozen-lockfile'); Set-Content $lockFile $lockHash }
+}
+
+Step 'content' {
+  Push-Location (Join-Path $Worktree 'tools\build-packs')
+  try { Run npx @('tsx', 'src/index.ts', '../../content', '../../generated/content') } finally { Pop-Location }
+}
+
+$fingerprint = (node (Join-Path $Worktree 'tools\phone-build\fingerprint.mjs') $app)
+if ($LASTEXITCODE -ne 0 -or -not $fingerprint) { throw 'fingerprint failed' }
+$previous = if (Test-Path $fpFile) { Get-Content $fpFile } else { '' }
+$prebuild = $ForcePrebuild -or -not (Test-Path (Join-Path $android 'app\build.gradle')) -or ($previous -ne $fingerprint)
+Write-Host "native fingerprint $fingerprint ($(if ($prebuild) { 'prebuild' } else { 'same as android/: no prebuild' }))"
+
+if ($prebuild) {
+  Step 'prebuild' {
+    Push-Location $app
+    try { Run npx @('expo', 'prebuild', '--platform', 'android', '--clean') } finally { Pop-Location }
+    Run git @('checkout', '--', 'apps/mobile/package.json')
+    Set-Content $fpFile $fingerprint
+  }
+}
+
+$version = (Get-Content (Join-Path $app 'app.json') -Raw | ConvertFrom-Json).expo.version
+$parts = $version.Split('.') | ForEach-Object { [int]$_ }
+if ($parts.Count -ne 3 -or $parts[1] -gt 99 -or $parts[2] -gt 99) { throw "expo.version '$version' does not fit major.minor.patch with minor, patch < 100" }
+$versionCode = $parts[0] * 10000 + $parts[1] * 100 + $parts[2]
+$gradleFile = Join-Path $android 'app\build.gradle'
+$gradle = Get-Content $gradleFile -Raw
+$gradle = $gradle -replace 'versionCode \d+', "versionCode $versionCode" -replace 'versionName "[^"]*"', "versionName `"$version`""
+[IO.File]::WriteAllText($gradleFile, $gradle)
+Write-Host "version $version, versionCode $versionCode"
+
+Step 'gradle' {
+  Push-Location $android
+  try {
+    Run '.\gradlew.bat' @('assembleRelease', "-PreactNativeArchitectures=$Arch")
+    # A daemon started by this run holds this script's output pipe open (Windows handle inheritance): a caller that
+    # reads the output, such as an agent, would wait for hours. Stopping it also frees ~3 GB of RAM; the build cache
+    # in ~/.gradle keeps the next build fast.
+    if (-not $KeepDaemon) { & '.\gradlew.bat' --stop | Out-Null }
+  } finally { Pop-Location }
+}
+$apk = Join-Path $android 'app\build\outputs\apk\release\app-release.apk'
+
+if (-not $NoInstall) {
+  Step 'adb' {
+    $devices = adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '\tdevice$' }
+    if (-not $devices) { throw "No phone on adb (it drops off when it locks: re-enable Wireless debugging). APK: $apk" }
+    $installed = adb shell dumpsys package $package | Select-String 'versionCode=(\d+)' | Select-Object -First 1
+    if ($installed -and [int]$installed.Matches[0].Groups[1].Value -gt $versionCode) {
+      throw "The phone has versionCode $($installed.Matches[0].Groups[1].Value) > $versionCode; bump expo.version. Never uninstall. APK: $apk"
+    }
+    Run adb @('install', '-r', $apk)
+    adb shell dumpsys package $package | Select-String 'versionName|versionCode' | Select-Object -First 2 | ForEach-Object { Write-Host $_.Line.Trim() }
+    adb shell monkey -p $package 1 | Out-Null
+  }
+}
+
+Write-Host ''
+foreach ($k in $times.Keys) { Write-Host ("{0,-12} {1,5} s" -f $k, $times[$k]) }
+Write-Host ("{0,-12} {1,5} s   APK: {2}" -f 'total', [int]$clock.Elapsed.TotalSeconds, $apk) -ForegroundColor Green
