@@ -100,5 +100,6 @@ describe.each(pairs)('random offline play and syncs: %s', (_name, makePair) => {
       expect(report).toMatchObject({ status: 'ok', accepted: 0, pulled: 0, rebuilt: null, changed: false });
       expect(await snapshot(d.repo)).toEqual(before);
     }
-  });
+    // The first seed also opens SQLite: past 5 s in a full parallel run on a slow machine.
+  }, 30_000);
 });
