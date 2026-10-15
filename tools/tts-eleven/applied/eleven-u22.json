@@ -1,0 +1,875 @@
+[
+ {
+  "key": "4e351cf251752707",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت · كنتي · كان · كانت · كنّا · كانوا",
+  "sent": "كنت · كنتي · كان · كانت · كنّا · كانوا"
+ },
+ {
+  "key": "7332ecf30c43cd77",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت",
+  "sent": "كنت"
+ },
+ {
+  "key": "ff556c9c7c1e4680",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنتي",
+  "sent": "كنتي"
+ },
+ {
+  "key": "6da5293ba05a466d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنتي",
+  "sent": "كنتي"
+ },
+ {
+  "key": "6d9224fa48f55f28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان",
+  "sent": "كان"
+ },
+ {
+  "key": "a80f2be517781c15",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كانت",
+  "sent": "كانت"
+ },
+ {
+  "key": "959c5572f7dffcb0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين كنت؟",
+  "sent": "وين كنت؟"
+ },
+ {
+  "key": "00a83dee56169efd",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين كنتي؟",
+  "sent": "وين كنتي؟"
+ },
+ {
+  "key": "86eae973efa92d15",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبارح كنت في البيت.",
+  "sent": "مبارح كنت في البيت."
+ },
+ {
+  "key": "0af595609350006e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم كان في الشغل.",
+  "sent": "كريم كان في الشغل."
+ },
+ {
+  "key": "eef9f56e30209007",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة كانت في عكّا.",
+  "sent": "سميرة كانت في عكّا."
+ },
+ {
+  "key": "ce7fe37b31b4ebf7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين كان كريم؟",
+  "sent": "وين كان كريم؟"
+ },
+ {
+  "key": "9b48f06e0f18c284",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت في حيفا.",
+  "sent": "كنت في حيفا."
+ },
+ {
+  "key": "386f76d4d5748f52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبارح الصبح كنت في الشغل.",
+  "sent": "مبارح الصبح كنت في الشغل."
+ },
+ {
+  "key": "73ff98c8caeb406b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت مع أخوي.",
+  "sent": "كنت مع أخوي."
+ },
+ {
+  "key": "ffe63c3a167e4833",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت تعبان مبارح.",
+  "sent": "كنت تعبان مبارح."
+ },
+ {
+  "key": "9c756b49e3931d85",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت تعبانة مبارح.",
+  "sent": "كنت تعبانِهْ مبارح."
+ },
+ {
+  "key": "2d5d233115b98609",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندي",
+  "sent": "كان عندي"
+ },
+ {
+  "key": "52ae833657238393",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندي · كان في · ما كان عندي · ما كان في",
+  "sent": "كان عندي · كان في · ما كان عندي · ما كان في"
+ },
+ {
+  "key": "d432f0624c314400",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كان في",
+  "sent": "كانْ في"
+ },
+ {
+  "key": "b409e666ef912c6a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كان في",
+  "sent": "ما كان في"
+ },
+ {
+  "key": "eec5f61152a53557",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كان عندي",
+  "sent": "ما كان عندي"
+ },
+ {
+  "key": "fdc5b4506ebd2e4d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كنت",
+  "sent": "ما كنت"
+ },
+ {
+  "key": "3ef0529cc5de644d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندي اجتماع الصبح.",
+  "sent": "كان عندي اجتماع الصبح."
+ },
+ {
+  "key": "066278d108ff0ac9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان في سيارة هون.",
+  "sent": "كان في سيارة هون."
+ },
+ {
+  "key": "9b05e57a47296921",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كان في باص.",
+  "sent": "ما كان في باص."
+ },
+ {
+  "key": "618f3e1449a6c31e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندي اجتماع",
+  "sent": "كان عندي اجتماع"
+ },
+ {
+  "key": "a93a4b23468adc77",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندك وقت مبارح؟",
+  "sent": "كان عندك وأت مبارح؟"
+ },
+ {
+  "key": "322cedd1d7ff6302",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "كان عندِك وقت مبارح؟",
+  "sent": "كانْ عندِك وَءْت مبارح؟"
+ },
+ {
+  "key": "5b9a276ec1d2be8b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ما كان عندي وقت.",
+  "sent": "ما كانْ عندي وَءْت."
+ },
+ {
+  "key": "bc0635f3d49fd812",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كان في شغل مبارح.",
+  "sent": "ما كان في شغل مبارح."
+ },
+ {
+  "key": "5fe12ad8aba39aa9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كنت في الشغل مبارح.",
+  "sent": "ما كنت في الشغل مبارح."
+ },
+ {
+  "key": "36a44e874369c31f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندي شغل كتير مبارح.",
+  "sent": "كان عندي شغل كتير مبارح."
+ },
+ {
+  "key": "dbacadc159285371",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كان عندي شغل في عكّا.",
+  "sent": "ما كان عندي شغل في عكّا."
+ },
+ {
+  "key": "26a9824c594c9755",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت بشتغل · كان بيشتغل · كانت بتشتغل · كنّا منشتغل",
+  "sent": "كنت بشتغل · كان بيشتغل · كانت بتشتغل · كنّا منشتغل"
+ },
+ {
+  "key": "ed0f51e81a47208d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت بـ",
+  "sent": "كنت بـ"
+ },
+ {
+  "key": "96b5c9dd45db2a00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت بشتغل",
+  "sent": "كنت بشتغل"
+ },
+ {
+  "key": "093a44c5eb072745",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت بروح",
+  "sent": "كنت بروح"
+ },
+ {
+  "key": "2857b5a7dfdcfdb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان بيشتغل",
+  "sent": "كان بيشتغل"
+ },
+ {
+  "key": "f0945667a72fc704",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كانت بتشتغل",
+  "sent": "كانت بتشتغل"
+ },
+ {
+  "key": "a95d5040abc0d117",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زمان",
+  "sent": "زمان"
+ },
+ {
+  "key": "59ad7fe092cfd6b1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سنة",
+  "sent": "سنِهْ"
+ },
+ {
+  "key": "c165d193a04305bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت بشتغل هون.",
+  "sent": "كنت بشتغل هون."
+ },
+ {
+  "key": "a276c999bcb45ce1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "كنت بروح على البحر كل يوم.",
+  "sent": "كُنتْ بْروح على البحر كُلْ يوم."
+ },
+ {
+  "key": "762c56360a08f998",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت بشتغل في عكّا.",
+  "sent": "كنت بشتغل في عكّا."
+ },
+ {
+  "key": "7643e2ffe3be94b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "مبارح رحت على البحر، وزمان كنت بروح كل يوم.",
+  "sent": "مبارح رُحْت على البحر، وزمان كُنتْ بْروح كول يوم."
+ },
+ {
+  "key": "a6ae637e7db10438",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زمان كنت بشتغل هون.",
+  "sent": "زمان كنت بشتغل هون."
+ },
+ {
+  "key": "2093321322882dec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت بتشتغل هون زمان؟",
+  "sent": "كنت بتشتغل هون زمان؟"
+ },
+ {
+  "key": "5c074c16a8b159ef",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنتي بتشتغلي هون زمان؟",
+  "sent": "كنتي بتشتغلي هون زمان؟"
+ },
+ {
+  "key": "d1da0c6cfc4bcbc4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، كنت بشتغل هون.",
+  "sent": "آه، كنت بشتغل هون."
+ },
+ {
+  "key": "b8b2e7f12a14c201",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، كنت أشتغل هون.",
+  "sent": "آه، كنت أشتغل هون."
+ },
+ {
+  "key": "34f2fbda08865bcd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنت بشتغل في حيفا.",
+  "sent": "كنت بشتغل في حيفا."
+ },
+ {
+  "key": "7977233e173f54f6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق بشتغل في حيفا، وزمان كنت بشتغل في عكّا.",
+  "sent": "هلّأ بشتغل في حيفا، وزمان كنت بشتغل في عكّا."
+ },
+ {
+  "key": "5eae8dd76ab0587d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قبل سنة كنت في حيفا، وهلّق أنا في عكّا.",
+  "sent": "أبل سنِهْ كنت في حيفا، وهلّأ أنا في عكّا."
+ },
+ {
+  "key": "bae13601ae02f87c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زمان كان",
+  "sent": "زمان كان"
+ },
+ {
+  "key": "4d2d27dac63e9602",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كنّا",
+  "sent": "كنّا"
+ },
+ {
+  "key": "9e2404e5117fd25d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كانوا",
+  "sent": "كانوا"
+ },
+ {
+  "key": "d229ac8cf82ec55d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "قرية",
+  "sent": "أَرْيِة"
+ },
+ {
+  "key": "187ab04d83d21998",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بير",
+  "sent": "بير"
+ },
+ {
+  "key": "15aa2260dbac8870",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حمار",
+  "sent": "حمار"
+ },
+ {
+  "key": "11963fe239397719",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ناس",
+  "sent": "ناس"
+ },
+ {
+  "key": "b4df591801a92ed3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الناس كانوا طيّبين.",
+  "sent": "الناس كانوا طيّبين."
+ },
+ {
+  "key": "9948dedfc47c7bc5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زمان كان في بير في القرية.",
+  "sent": "زمان كان في بير في الأريِهْ."
+ },
+ {
+  "key": "b2b710e8121b91e6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زمان كان في ناس كتير هون.",
+  "sent": "زمان كان في ناس كتير هون."
+ },
+ {
+  "key": "aa8637640b553e2e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "القرية كانت زغيرة.",
+  "sent": "الأَرْيِهْ كانت زغيرِهْ."
+ },
+ {
+  "key": "c376760c17143e2f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كيف كان؟",
+  "sent": "كِيفْ كانْ؟"
+ },
+ {
+  "key": "340dc630890d5d02",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عنده",
+  "sent": "كان عنده"
+ },
+ {
+  "key": "35dfcf47482e4b0f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندها",
+  "sent": "كان عندها"
+ },
+ {
+  "key": "1522f0e636bedcb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو كان هون؟",
+  "sent": "شو كان هون؟"
+ },
+ {
+  "key": "65ccbd469e5cd1bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عنده دكّان زغير.",
+  "sent": "كان عنده دكّان زغير."
+ },
+ {
+  "key": "6faa307982510c3a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جدّي كان عنده دكّان.",
+  "sent": "جدّي كان عنده دكّان."
+ },
+ {
+  "key": "b5cf53081c330469",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيف كان الشغل؟",
+  "sent": "كيف كان الشغل؟"
+ },
+ {
+  "key": "7b02f5b958ec422c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان هون دكّان زغير.",
+  "sent": "كان هون دكّان زغير."
+ },
+ {
+  "key": "3cb2a713357e29bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! إنتَ جديد هون؟",
+  "sent": "أهلين! إنتَ جديد هون؟"
+ },
+ {
+  "key": "df715050f3254b42",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! إنتِ جديدة هون؟",
+  "sent": "أهلين! إنتِ جْدِيدِهْ هون؟"
+ },
+ {
+  "key": "3fbade4967a0c903",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، مبارح كنت في حيفا، وهلّق أنا في عكّا.",
+  "sent": "آه، مبارح كنت في حيفا، وهلّأ أنا في عكّا."
+ },
+ {
+  "key": "dba55cd078f17da5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "كنت بتشتغل هون كل يوم؟",
+  "sent": "كُنتْ بتشتغل هون كول يوم؟"
+ },
+ {
+  "key": "99ee0828bbd51d51",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلو! وهلّق وين الدكّان؟",
+  "sent": "حلو! وهلّأ وين الدكّان؟"
+ },
+ {
+  "key": "410f69cc1a717899",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا! بدّي قهوة.",
+  "sent": "شكرا! بدّي أَهْوِه."
+ },
+ {
+  "key": "92375b10fc98130f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "سميرة في المطعم في حيفا. كريم متأخّر.",
+  "sent": "سميرة في المطعم في حيفا. كريم مِتْأَخَّر."
+ },
+ {
+  "key": "4f5b561a39e77fdb",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين كنت؟ أنا هون من ساعتين!",
+  "sent": "وين كنت؟ أنا هون من ساعتين!"
+ },
+ {
+  "key": "6cd4c78ed513df4e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عندي اجتماع في الشغل.",
+  "sent": "كان عندي اجتماع في الشغل."
+ },
+ {
+  "key": "b4236b153d5a05b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، الاجتماع كان ساعة. بعدين ما كان في باص.",
+  "sent": "لأ، الاجتماع كان ساعة. بعدين ما كان في باص."
+ },
+ {
+  "key": "e6f6055f612b2ad1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وكيف جيت؟",
+  "sent": "وكيف جيت؟"
+ },
+ {
+  "key": "da50d018bb4535ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كان في باص واحد، وكان رايح على القدس! جيت بالتكسي.",
+  "sent": "كانْ في باص واحد، وكانْ رايح على الأُدْس! جيت بالتكسي."
+ },
+ {
+  "key": "eebbb1a8b8ec3d2f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيت بالباص، وكان في باص كتير.",
+  "sent": "جيت بالباص، وكان في باص كتير."
+ },
+ {
+  "key": "f07de5804c290284",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "كنت في البيت، وما كان عندي اجتماع.",
+  "sent": "كنت في البيتْ، وما كانْ عندي اجتماع."
+ },
+ {
+  "key": "7df07f3013b01588",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعال! كنت جوعانة كتير.",
+  "sent": "تعال! كنت جوعانِهْ كتير."
+ },
+ {
+  "key": "0ad41160224a5bac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا كمان جوعان كتير!",
+  "sent": "وأنا كمان جوعان كتير!"
+ },
+ {
+  "key": "9aebd0acd18911f3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم إجا بالتكسي.",
+  "sent": "كريم إجا بالتكسي."
+ },
+ {
+  "key": "01013f702846d2e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم إجا بالباص.",
+  "sent": "كريم إجا بالباص."
+ },
+ {
+  "key": "d003c6eda4e3b254",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كريم راح على القدس.",
+  "sent": "كريم راح على الأُدْس."
+ },
+ {
+  "key": "69df1065675040e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ما إجا.",
+  "sent": "كريم ما إجا."
+ },
+ {
+  "key": "e554266ee96641cc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش كريم كان متأخّر؟",
+  "sent": "ليش كريم كان متأخّر؟"
+ },
+ {
+  "key": "cb25cca228ff4693",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم كان عنده اجتماع. ما كان في باص.",
+  "sent": "كريم كان عنده اجتماع. ما كان في باص."
+ },
+ {
+  "key": "04648d380f0035dc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان عنده اجتماع ساعة، وما كان في باص.",
+  "sent": "كان عنده اجتماع ساعة، وما كان في باص."
+ },
+ {
+  "key": "19f61831a923daf7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم إجا بالتكسي لأنّو ما كان في باص.",
+  "sent": "كريم إجا بالتكسي لأنّو ما كان في باص."
+ }
+]
