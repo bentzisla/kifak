@@ -1,5 +1,8 @@
 # Unit pack template. Copy to <unitId>.pack.yaml, replace every "FILL", delete comments you do not need.
 # Full rules: delegation/unit-pack/FORMAT.md. A complete valid example: delegation/unit-pack/example-u03.pack.yaml.
+# Checked 2026-10-15: with every FILL replaced, five lessons of 12-16 exercises (from FORMAT.md section 5) and, from u09 on, a story l6,
+# this file imports (node tools/unit-pack/index.mjs import <file>) and passes node tools/validate-content/index.mjs content with 0 errors.
+# A FILL left in an ar / heTranslit field fails the validator (no Hebrew letter in heTranslit), by design.
 format: unit-pack/1
 
 unit:
@@ -33,6 +36,7 @@ vocab:                          # EVERY new item: translation + transliteration 
   ar: بدّي ___
   heTranslit: בִּדִּי ___
   he: [אני רוצה ___]
+  importance: 1                 # 1 (everyday core) .. 5 (rare); without it the validator warns
 - id: w.example                 # word
   kind: word
   lesson: l1
@@ -40,6 +44,7 @@ vocab:                          # EVERY new item: translation + transliteration 
   heTranslit: אַהְוֶה
   he: [קפה]
   pos: noun
+  importance: 1
 - id: c.example_chunk           # chunk with gender forms
   kind: chunk
   lesson: l2
@@ -50,6 +55,7 @@ vocab:                          # EVERY new item: translation + transliteration 
     f: {ar: شو بدِّك؟, heTranslit: שוּ בִּדִּכּ?}
   he:
   - 'מה {אתה|את} רוצה?'
+  importance: 2
 # ... up to 7 new items per lesson, 20-35 per unit
 
 lessons:
@@ -69,7 +75,7 @@ lessons:
     prompt: w.example
     options: [קפה, תה, מים, מיץ]
     answer: 0
-  - kind: match_pairs
+  - kind: match_pairs       # 4-5 pairs (fewer is a validator warning)
     pairs:
     - {ar: {ar: قهوة, heTranslit: אַהְוֶה}, he: קפה}
     - {ar: {ar: FILL, heTranslit: FILL}, he: FILL}
@@ -82,7 +88,7 @@ lessons:
 - id: l2
   type: frame
   review: []
-  exercises: []                 # FILL (from l2 on, >= 50% production exercises)
+  exercises: []                 # FILL (from l2 on, >= 50% production exercises; type_ar / listen_type need answersTranslit unless an answer is a lexicon item's Arabic)
 
 - id: l3
   type: listening
@@ -107,4 +113,7 @@ lessons:
       userTask: speak
       hintHe: 'אמרו לאבו סמיר שאתם רוצים קפה'
 
+# l6 (u09 and later): type: story, newItems empty (no vocab entry with lesson: l6), no intro_card, exactly:
+#   [tip_card], one story, one translate_select | read_select | listen_select, one speak_respond. See FORMAT.md section 4/5.
+#
 # characters:                   # only for a NEW speaker (id, nameAr, nameHe, gender m|f, voiceId, descriptionHe)
