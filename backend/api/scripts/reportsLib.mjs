@@ -46,26 +46,46 @@ export function listSql({ all = false, limit = DEFAULT_LIMIT } = {}) {
   return `SELECT ${COLUMNS.join(", ")} FROM problem_reports${where} ORDER BY created_at DESC LIMIT ${limit}`;
 }
 
-/** `UPDATE` for `handle`: sets `handled_at` to `now` on the still unhandled reports with these ids. Every id is checked first. */
-export function handleSql(ids, now) {
-  if (!Array.isArray(ids) || ids.length === 0) throw new Error("give at least one report id");
-  if (ids.length > 100) throw new Error("at most 100 ids at a time");
-  for (const id of ids) {
-    if (!isReportId(id)) throw new Error(`not a report id: ${JSON.stringify(String(id).slice(0, 60))}`);
-  }
-  if (!(now instanceof Date) || Number.isNaN(now.getTime())) throw new Error("now must be a valid Date");
-  const list = [...new Set(ids)].map((id) => `'${id}'`).join(", ");
-  return `UPDATE problem_reports SET handled_at = '${now.toISOString()}' WHERE handled_at IS NULL AND id IN (${list})`;
+/** A user id as stored in `users.id` (a UUID; the pattern is wider only so test ids work). Nothing else is ever put into SQL. */
+export const USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
+/**
+ * A report is named by `user_id:id`: the primary key of `problem_reports` is (user_id, id), and a report id is chosen by the
+ * sender, so a bare id could name another person's report that happens to carry the same id. Returns `{ userId, id }`,
+ * or null when the text is not exactly that.
+ */
+export function parseReportRef(value) {
+  if (typeof value !== "string") return null;
+  const at = value.indexOf(":");
+  if (at < 0) return null;
+  const userId = value.slice(0, at);
+  const id = value.slice(at + 1);
+  return USER_ID_PATTERN.test(userId) && isReportId(id) ? { userId, id } : null;
 }
 
-/** `SELECT` for `handle`'s check afterwards: which of these ids are handled now (wrangler's local D1 does not report `meta.changes`). */
-export function handledAmongSql(ids) {
-  if (!Array.isArray(ids) || ids.length === 0) throw new Error("give at least one report id");
-  if (ids.length > 100) throw new Error("at most 100 ids at a time");
-  for (const id of ids) {
-    if (!isReportId(id)) throw new Error(`not a report id: ${JSON.stringify(String(id).slice(0, 60))}`);
-  }
-  return `SELECT id FROM problem_reports WHERE handled_at IS NOT NULL AND id IN (${[...new Set(ids)].map((id) => `'${id}'`).join(", ")})`;
+function parseRefs(refs) {
+  if (!Array.isArray(refs) || refs.length === 0) throw new Error("give at least one report as user_id:id");
+  if (refs.length > 100) throw new Error("at most 100 reports at a time");
+  const parsed = refs.map((ref) => {
+    const p = parseReportRef(ref);
+    if (!p) throw new Error(`not a report (expected user_id:id): ${JSON.stringify(String(ref).slice(0, 80))}`);
+    return p;
+  });
+  return [...new Map(parsed.map((p) => [`${p.userId}:${p.id}`, p])).values()];
+}
+
+const pairs = (refs) => parseRefs(refs).map((p) => `('${p.userId}', '${p.id}')`).join(", ");
+
+/** `UPDATE` for `handle`: sets `handled_at` to `now` on the still unhandled reports named `user_id:id`. Every reference is checked first. */
+export function handleSql(refs, now) {
+  const list = pairs(refs);
+  if (!(now instanceof Date) || Number.isNaN(now.getTime())) throw new Error("now must be a valid Date");
+  return `UPDATE problem_reports SET handled_at = '${now.toISOString()}' WHERE handled_at IS NULL AND (user_id, id) IN (VALUES ${list})`;
+}
+
+/** `SELECT` for `handle`'s check afterwards: which of these reports are handled now (wrangler's local D1 does not report `meta.changes`). */
+export function handledAmongSql(refs) {
+  return `SELECT user_id, id FROM problem_reports WHERE handled_at IS NOT NULL AND (user_id, id) IN (VALUES ${pairs(refs)})`;
 }
 
 /**
@@ -113,7 +133,8 @@ function formatReport(r) {
   head.push(line(r.reported_at ?? r.created_at));
   head.push(`${line(r.platform)} ${line(r.app_version)}`);
   if (r.content_version) head.push(`content ${line(r.content_version)}`);
-  head.push(`id \`${line(r.id)}\``);
+  // `user_id:id` is what `handle` takes: the id alone is not unique (the primary key is user_id + id).
+  head.push(`id \`${line(r.user_id)}:${line(r.id)}\``);
   const lines = [`- ${head.join(" · ")}`];
   if (r.prompt) lines.push(`  - prompt: ${line(r.prompt)}`);
   if (r.answer) lines.push(`  - answer: ${line(r.answer)}`);

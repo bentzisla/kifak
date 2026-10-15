@@ -131,7 +131,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               testID={`pair-he-${i}`}
               accessibilityRole="button"
               accessibilityState={{ selected: selHe === i, disabled: matched.has(i) }}
-              accessibilityLabel={`${exercise.pairs[i]!.he}${matched.has(i) ? ', הותאם' : selHe === i ? ', נבחר' : ''}`}
+              accessibilityLabel={`${heG(exercise.pairs[i]!.he, gender)}${matched.has(i) ? ', הותאם' : selHe === i ? ', נבחר' : ''}`}
               onPress={() => pickHe(i)}
               style={[styles.card, style('he', i)]}
             >

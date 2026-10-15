@@ -1,6 +1,8 @@
 # Code task brief: {{WP_ID}} · {{TITLE}}
 
-**Tier:** {{T2|T3}} · **Lane:** {{F|A|C|L|S|W|R}} · **Plan:** `docs/plans/2026-10-next-level.md` §{{section}} · **Bugs / ADR:** {{BUG-xx, ADR 000x §y}}
+> Checked against the code on 2026-10-15 (validator, unit-pack importer, schema).
+
+**Tier:** {{T2|T3}} · **Lane:** {{F|A|C|L|S|W|R}} · **Plan:** `docs/plans/2026-10-audit.md` §{{section}} (the current fix plan; `2026-10-next-level.md` is historical) · **Bugs / ADR:** {{BUG-xx, ADR 000x §y}}
 
 > Every code brief is self-contained: a cheaper model should not need to explore. List what to read, what to change, and how "done" is checked. One WP is one brief, one worktree and one squash or cherry-pick into the integration branch.
 
@@ -33,7 +35,7 @@ If another file must change, stop and report why. Never touch other lanes' files
 
 ## 6. Done when
 - [ ] `{{command}}` passes (start with the narrowest test command, end with `pnpm check`)
-- [ ] ★ only when the plan marks it: `EXPO_OFFLINE=1 pnpm --filter @app/mobile export:web && CHROMIUM_PATH=/opt/pw-browsers/chromium pnpm --filter @app/mobile e2e:web`
+- [ ] ★ only when the plan marks it (accounts are switched off for e2e): `E2E_NO_ACCOUNTS=1 EXPO_OFFLINE=1 pnpm --filter @app/mobile export:web && CHROMIUM_PATH=/opt/pw-browsers/chromium pnpm --filter @app/mobile e2e:web` (`E2E_UNITS=u01,u02` limits it to a prefix of the course)
 - [ ] `git diff --stat` shows only owned files
 
 ## 7. Hand back

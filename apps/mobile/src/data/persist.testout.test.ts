@@ -28,7 +28,7 @@ vi.mock('expo-sqlite', async () => (await import('./testing/fakeExpoSqlite')).fa
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
 import { buildPath, course, getLesson } from './content';
-import { idN } from './eventLogContract';
+import { idN } from './testing/eventLogContract';
 import { importanceOfId } from './importance';
 import {
   TESTOUT_RUNS_KEPT,

@@ -1,0 +1,201 @@
+[
+ {
+  "ar": "كتبت",
+  "heTranslit": "כַּתְבַת",
+  "send": "كَتْبَت",
+  "note": "she wrote. Plain spelling is read as katabt or katabat. Worked in 2 of 3 lines (eleven_v4, u17, 2026-10-14); in سميرة كتبت رسالة no spelling worked, so that line kept Azure."
+ },
+ {
+  "ar": "هم",
+  "heTranslit": "הֻמֶּה",
+  "send": "هُمِّهْ",
+  "note": "they. Plain spelling is read as hum; هُمّه gave hammo, هُمّي humi. هُمِّه worked alone; in هم كتبوا nothing worked, so that line kept Azure. In u18 هُمِّه gave humu; هُمِّهْ (sukun on the final ه) worked."
+ },
+ {
+  "ar": "عمل",
+  "heTranslit": "עִמִל",
+  "send": "عِمِل",
+  "note": "he did; plain spelling read as amel (eleven_v4, u17.l4)"
+ },
+ {
+  "ar": "طبخ",
+  "heTranslit": "טַבַּח'",
+  "send": "طَبَخْ",
+  "note": "he cooked; plain spelling read as tabkh or tabkhu (u17.l4-l6)"
+ },
+ {
+  "ar": "عملت",
+  "heTranslit": "עְמִלְת",
+  "send": "عْمِلْت",
+  "note": "you (m) did, in a female voice; read as imilti (u17.l5)"
+ },
+ {
+  "ar": "غدا",
+  "heTranslit": "ע'ַדַא",
+  "send": "غدى",
+  "note": "lunch; read with MSA tanwin, ghadan (u17.l5)"
+ },
+ {
+  "ar": "شربت",
+  "heTranslit": "שְׁרִבְּת",
+  "send": "شْرِبْت",
+  "note": "I drank; read as MSA sharibtu (u17.l5)"
+ },
+ {
+  "ar": "قهوة",
+  "heTranslit": "אַהְוֶה",
+  "send": "أَهْوِه",
+  "note": "coffee; read with q as in MSA (u17.l5) In u19 أهوة was read uhwa; أَهْوِه worked (twice)."
+ },
+ {
+  "ar": "بدّك",
+  "heTranslit": "בִּדַּכּ",
+  "send": "بِدَّك",
+  "note": "you want; read as baddek (u17.l6) In u23 بِدَّك was read biddek; trying بِدَّكْ. بِدَّكْ also gave biddek (u23); back to بِدَّك, which worked once."
+ },
+ {
+  "ar": "عربيّ",
+  "heTranslit": "עַרַבִּי",
+  "send": "عَرَبي",
+  "note": "Arabic (language); stress fell on the ع (u18)"
+ },
+ {
+  "ar": "قلتي",
+  "heTranslit": "אֻלְתִי",
+  "send": "أُلْتي",
+  "note": "you (f) said; read as ilti (u18)"
+ },
+ {
+  "ar": "قلت",
+  "heTranslit": "אֻלְת",
+  "send": "أُلْت",
+  "note": "I said; read with a g, gult (u18)"
+ },
+ {
+  "ar": "قال",
+  "heTranslit": "אָאל",
+  "send": "آل",
+  "note": "he said; read with q (u18). أال was not chosen."
+ },
+ {
+  "ar": "رحت",
+  "heTranslit": "רֻחְת",
+  "send": "رُحْت",
+  "note": "I went; read as rahat or rehet (u19)"
+ },
+ {
+  "ar": "هو",
+  "heTranslit": "הֻוֶּה",
+  "send": "هُوِّهْ",
+  "note": "he; read as huwwa (u21). هُوِّه alone and هُوِّهْ in a sentence both worked."
+ },
+ {
+  "ar": "هي",
+  "heTranslit": "הִיֶּה",
+  "send": "هِيِّهْ",
+  "note": "she; by analogy with هو and هم, not yet heard (u21) Heard in u23: pronunciation right, but a long pause after it."
+ },
+ {
+  "ar": "جديدة",
+  "heTranslit": "ג'דִידֶה",
+  "send": "جْدِيدِهْ",
+  "note": "new (f); read as gadide (u21); not yet heard جْدِيدِهْ worked in a u21 sentence."
+ },
+ {
+  "ar": "شاطرة",
+  "heTranslit": "שַאטְרֶה",
+  "send": "شاطْرِهْ",
+  "note": "clever (f); شاطرِه, شاطري, شاطرِة all failed (u21); not yet heard شاطْرِهْ (sukun on ه) worked in u21 sentences."
+ },
+ {
+  "ar": "ولد",
+  "heTranslit": "וָלַד",
+  "send": "وَلَد",
+  "note": "boy; read as wilid (u21) وَلَد worked (u21)."
+ },
+ {
+  "ar": "كان",
+  "heTranslit": "כַּאן",
+  "send": "كانْ",
+  "note": "was; read as kana (u22) Worked in 3 lines; كان بيشتغل kept kana in every spelling."
+ },
+ {
+  "ar": "كنت",
+  "heTranslit": "כֻּנְת",
+  "send": "كُنتْ",
+  "note": "I was; a vowel was added on the t (u22) كُنْت still gave kuntu; كُنتْ (sukun on t) worked (u22)."
+ },
+ {
+  "ar": "كل",
+  "heTranslit": "כֻּלּ",
+  "send": "كول",
+  "note": "every; read as kill (u22) كُلّ and كُلْ mostly still kill; كول worked in 2 of 3 lines (u22)."
+ },
+ {
+  "ar": "بروح",
+  "heTranslit": "בְּרוּח",
+  "send": "بْروح",
+  "note": "I go (habitual); read as baruh (u22)"
+ },
+ {
+  "ar": "كيف",
+  "heTranslit": "כִּיף",
+  "send": "كِيفْ",
+  "note": "how; read as kifa (u22)"
+ },
+ {
+  "ar": "القدس",
+  "heTranslit": "אִלְאֻדְס",
+  "send": "الأُدْس",
+  "note": "Jerusalem; with --qaf read as il-ads (u22)"
+ },
+ {
+  "ar": "متأخّر",
+  "heTranslit": "מִתְאַחַּ'ר",
+  "send": "مِتْأَخَّر",
+  "note": "late; read as mit'akher (u22)"
+ },
+ {
+  "ar": "وقت",
+  "heTranslit": "וַאְת",
+  "send": "وَءْت",
+  "note": "time; with --qaf (وأت) read like English what (u22) وَأْت still sounded like what; وَءْت worked (u22)."
+ },
+ {
+  "ar": "قرية",
+  "heTranslit": "אַרְיֶה",
+  "send": "أَرْيِهْ",
+  "note": "village; with --imala (أريِهْ) read as arih. أَرْيِهْ worked in a sentence, أَرْيِة alone (u22)."
+ },
+ {
+  "ar": "أم",
+  "heTranslit": "אֻמּ",
+  "send": "أُمّ",
+  "note": "mother of (in أم سمير); read as am, amm or imm (u23) أُمّ was right in 2 of 8 lines; the others say ummu. Next try: أُمْ.",
+  "heard": false
+ },
+ {
+  "ar": "سخونة",
+  "heTranslit": "סֻח'וּנֶה",
+  "send": "سُخونِهْ",
+  "note": "fever; read as skhune (u23)"
+ },
+ {
+  "ar": "تعمل",
+  "heTranslit": "תִעְמַל",
+  "send": "تِعْمَل",
+  "note": "she / you do; read as ta'mal (u23)"
+ },
+ {
+  "ar": "قبل",
+  "heTranslit": "אַבְּל",
+  "send": "أَبْل",
+  "note": "before; with --qaf (أبل) read like English apple (u23)"
+ },
+ {
+  "ar": "توقّف",
+  "heTranslit": "תְוַאְאֵף",
+  "send": "تْوَأَّف",
+  "note": "to stop (a car); read as tuawwaf (u23)"
+ }
+]

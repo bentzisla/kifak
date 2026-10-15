@@ -1,6 +1,6 @@
 # Sofelia-TTS trial: what we know and what is still open
 
-Status on 2026-10-14: **ended.** No line plays a Sofelia clip any more: the old u15 story was rewritten and the remaining u15.l5 lines moved to ElevenLabs (`2026-10-elevenlabs-tts.md`). The notes stay for reference. This file records what the trial of a Palestinian open TTS model found, so the work can be picked up later without redoing it. Nothing here is decided; adopting any of it needs an ADR (the audio pipeline is a documented decision in `tools/tts-azure/README.md` and `docs/02-architecture.md`).
+Status on 2026-10-14: **ended.** Sections 3 and 8 are **historical, not instructions**: §8 describes a branch and an applied list (`tools/tts-sofelia/applied/`, gone) for clips that no longer play, and §3 a Colab run for a model that was rejected; `tools/tts-sofelia/` was deleted on 2026-10-15 (its `lines.mjs` moved to `tools/tts-eleven/lines.mjs`; the other scripts, the notebook and `wav2mp3.ps1` are gone), so every `tools/tts-sofelia/...` path below is historical. No line plays a Sofelia clip any more: the old u15 story was rewritten and the remaining u15.l5 lines moved to ElevenLabs (`2026-10-elevenlabs-tts.md`). The notes stay for reference. This file records what the trial of a Palestinian open TTS model found, so the work can be picked up later without redoing it. Nothing here is decided; adopting any of it needs an ADR (the audio pipeline is a documented decision in `tools/tts-azure/README.md` and `docs/02-architecture.md`).
 
 ## 1. Why we looked
 

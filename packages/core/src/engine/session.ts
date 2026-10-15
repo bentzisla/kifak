@@ -203,7 +203,8 @@ export interface SessionState {
   readonly itemSources?: { readonly warmup: readonly ItemId[]; readonly lesson: readonly ItemId[] };
 }
 
-const SPEAK_KINDS = new Set<string>(['speak', 'speak_respond']);
+/** The speaking kinds ("I can't speak now" drops them; a unit test never uses them). */
+export const SPEAK_KINDS: ReadonlySet<string> = new Set<string>(['speak', 'speak_respond']);
 const LISTEN_KINDS = new Set<string>(['listen_select', 'listen_type']);
 
 function removedByPrefs(e: Exercise, prefs: SessionPrefs): boolean {
@@ -563,7 +564,7 @@ export function advance(state: SessionState): SessionState {
   return { ...state, cursor: state.cursor + 1, phase: 'answering', lastResult: undefined };
 }
 
-function dropFromHere(state: SessionState, kinds: Set<string>): SessionState {
+function dropFromHere(state: SessionState, kinds: ReadonlySet<string>): SessionState {
   const keepFrom = state.phase === 'feedback' ? state.cursor + 1 : state.cursor;
   const removedSlots = new Set<number>();
   const rest = state.queue.slice(keepFrom).filter((entry) => {

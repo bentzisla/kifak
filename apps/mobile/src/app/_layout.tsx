@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
 
-import { deviceTimeZone, onNetworkBack, setReportTransport, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
+import { contentDownloadsEnabled, deviceTimeZone, onConnectionChange, onNetworkBack, setReportTransport, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
 import { accountAvailable, reportTransport, syncTransport, useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
 import { useNudgeFetching } from '@/features/friends/useNudges';
@@ -84,6 +84,13 @@ export default function RootLayout() {
       setSyncTransport(null);
       setReportTransport(null);
     };
+  }, [ready]);
+
+  // Content packs (docs/screens/offline-storage.md §5): a download that waited for the network or for Wi-Fi starts
+  // when the connection changes, not only at the next lesson. Nothing listens in a build without downloads (web).
+  useEffect(() => {
+    if (!ready || !contentDownloadsEnabled()) return;
+    return onConnectionChange((connection) => useAppStore.getState().retryWaitingDownloads(connection));
   }, [ready]);
 
   // Nudges from friends (ADR 0010 §2): fetched for a signed-in learner who has them on; a guest makes no request.

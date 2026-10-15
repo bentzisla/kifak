@@ -22,7 +22,8 @@ export type AccountStatus = 'unavailable' | 'signed-out' | 'signing-in' | 'signe
 /** The profile of the signed-in account. `email` is null until GET /v1/me has answered once. */
 export type AccountUser = PublicUser & { email: string | null };
 
-export type SignInFailure = 'cancelled' | 'network' | 'server' | 'google' | 'unavailable';
+/** `unverified`: Google says the account's email is not verified (the Worker's `email_not_verified`). */
+export type SignInFailure = 'cancelled' | 'network' | 'server' | 'google' | 'unverified' | 'unavailable';
 export type SignInResult = { ok: true } | { ok: false; reason: SignInFailure };
 export type DeleteResult = 'ok' | 'network' | 'server' | 'expired' | 'unknown';
 export type UpdateNameResult = 'ok' | 'invalid' | 'network' | 'server' | 'expired';
@@ -165,7 +166,7 @@ export function createAccount(deps: AccountDeps) {
             await dataCall('sign-in', (d) => d.attach(handoff.user.id, { newSession: true }));
             const user = withUser(handoff.user, null);
             await cacheProfile(user);
-            set({ status: 'signed-in', user, initialized: true, justSignedIn: true });
+            set({ status: 'signed-in', user, initialized: true, justSignedIn: true, deletedElsewhere: false });
             void get().refreshMe();
             return;
           }
@@ -196,13 +197,14 @@ export function createAccount(deps: AccountDeps) {
           await dataCall('sign-in', (d) => d.attach(auth.user.id, { newSession: true }));
           const user = withUser(auth.user, null);
           await cacheProfile(user);
-          set({ status: 'signed-in', user, justSignedIn: false });
+          set({ status: 'signed-in', user, justSignedIn: false, deletedElsewhere: false });
           void get().refreshMe();
           return { ok: true };
         } catch (e) {
           set({ status: before });
           const kind = kindOf(e);
           if (kind === 'network' || kind === 'timeout') return { ok: false, reason: 'network' };
+          if (kind === 'unauthorized' && e instanceof ApiRequestError && e.code === 'email_not_verified') return { ok: false, reason: 'unverified' };
           if (kind === 'unauthorized' || kind === 'client') return { ok: false, reason: 'google' };
           return { ok: false, reason: 'server' };
         }

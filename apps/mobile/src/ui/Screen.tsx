@@ -22,6 +22,16 @@ interface ScreenProps extends Omit<ViewProps, 'style'> {
   style?: ViewProps['style'];
 }
 
+const styles = StyleSheet.create({
+  safeArea: { flex: 1 },
+  content: { flex: 1 },
+  gutter: { paddingHorizontal: space.gutter },
+  scrollContent: {
+    paddingTop: space.s7,
+    paddingBottom: space.s11,
+  },
+});
+
 /**
  * Screen: safe-area wrapper with theme background.
  * Supports optional scroll view.
@@ -39,29 +49,14 @@ export function Screen({
 }: ScreenProps) {
   const { theme } = useTheme();
 
-  const styles = StyleSheet.create({
-    safeArea: {
-      flex: 1,
-      backgroundColor: theme.colors.bg,
-    },
-    content: {
-      flex: 1,
-      paddingHorizontal: gutter ? space.gutter : 0,
-    },
-    scrollContent: {
-      paddingTop: space.s7,
-      paddingBottom: space.s11,
-    },
-  });
-
   const content = (
-    <View ref={contentRef} style={[styles.content, style]} {...props}>
+    <View ref={contentRef} style={[styles.content, gutter ? styles.gutter : null, style]} {...props}>
       {children}
     </View>
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.colors.bg }]}>
       {scroll ? (
         <ScrollView
           ref={scrollRef}

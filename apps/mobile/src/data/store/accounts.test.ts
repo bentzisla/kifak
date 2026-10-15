@@ -6,9 +6,9 @@ vi.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'UTC' }] 
 
 import { getAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
-import { idN, session } from '../eventLogContract';
+import { idN, session } from '../testing/eventLogContract';
 import { activeStoreId, configureStores, getRepo, repoOfStore, storeIdOf } from '../stores';
-import { FakeServer } from '../sync/fakeServer';
+import { FakeServer } from '../testing/fakeServer';
 import { prefsEventFor } from '../sync/prefsEvent';
 import { SyncTransportError, type SyncTransport } from '../sync/transport';
 import { fakeLocalStorage } from '../testing/fakeLocalStorage';
@@ -64,7 +64,7 @@ let storage: Storage;
 async function startApp(): Promise<void> {
   configureStores();
   resetSyncRuntime();
-  useAppStore.setState({ ready: false, syncStatus: 'off', lastSyncAt: null, lastSyncStats: undefined, accountOwner: null, unsyncedCount: 0 });
+  useAppStore.setState({ ready: false, syncStatus: 'off', lastSyncAt: null, lastSyncStats: undefined, accountOwner: null, unsyncedCount: 0, accountMerged: false });
   setSyncTransport(accounts.transport);
   await store().init();
 }
@@ -417,6 +417,31 @@ describe('signing in', () => {
     expect(new Set(idsOf(accounts.server(U).events))).toEqual(new Set([...guestEvents, other.id]));
     expect(store().learnedCount).toBe(2); // w.new from the guest, w.salam from the account
     expect(store().totalXp).toBe(30);
+  });
+
+  it('says once that the account had progress the device did not: only after a sign-in whose first sync pulled some', async () => {
+    await playLesson(0, day1);
+    await signIn(U); // a new account: nothing to pull
+    expect(store().accountMerged).toBe(false);
+
+    await signOut();
+    await signIn(U); // the same account again: its log is already here (new device id, full pull, nothing new)
+    expect(store().accountMerged).toBe(false);
+
+    const other = session(1, '2026-10-04T08:00:00.000Z', { stepId: stepIdOf(steps[0]!), localDay: '2026-10-04', xp: 15 });
+    await accounts.server(U).sync({ deviceId: 'other-device', schemaVersion: SYNC_SCHEMA_VERSION, cursor: null, push: [other] });
+    await startApp(); // an app start with the saved session pulls it, but that is not a sign-in
+    await store().attachAccount(U, { newSession: false });
+    await settle();
+    expect(store().accountMerged).toBe(false);
+
+    const more = session(2, '2026-10-04T09:00:00.000Z', { stepId: stepIdOf(steps[1]!), localDay: '2026-10-04', xp: 15 });
+    await accounts.server(U).sync({ deviceId: 'other-device', schemaVersion: SYNC_SCHEMA_VERSION, cursor: null, push: [more] });
+    await signOut();
+    await signIn(U);
+    await vi.waitFor(() => expect(store().accountMerged).toBe(true));
+    store().clearAccountMerged();
+    expect(store().accountMerged).toBe(false);
   });
 
   it('gives the claimed store a new device id when the learner has just signed in, and keeps it when the app starts with the saved session', async () => {

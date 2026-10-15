@@ -11,6 +11,27 @@ export type Skill = 'recognition' | 'production' | 'listening' | 'speaking';
 
 export const SKILLS: readonly Skill[] = ['recognition', 'production', 'listening', 'speaking'];
 
+/**
+ * THE definition of a production exercise: the learner builds or types Arabic. Used by the XP bonus (first-try-correct
+ * production exercises), the latency `easy` grade, the unit test's production pool and the test-out production share.
+ *
+ * `listen_type` (dictation) is in the set: the learner types Arabic. Its challenge SKILL is still `listening`
+ * (`skillOf`): the challenge controller tracks and escalates what the exercise tests first, which is the ear, and
+ * dictation is how a learner who finds listening easy is challenged further. `SkillOutcome.production` carries the
+ * difference to whoever counts production.
+ */
+export const PRODUCTION_KINDS: ReadonlySet<Exercise['kind']> = new Set<Exercise['kind']>([
+  'tile_build',
+  'type_ar',
+  'type_translit',
+  'listen_type',
+]);
+
+/** True for the kinds in `PRODUCTION_KINDS`. */
+export function isProductionKind(kind: Exercise['kind']): boolean {
+  return PRODUCTION_KINDS.has(kind);
+}
+
 const SKILL_OF_KIND = {
   read_select: 'recognition',
   translate_select: 'recognition',

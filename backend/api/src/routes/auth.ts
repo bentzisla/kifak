@@ -21,7 +21,10 @@ import { uuidv7 } from "../lib/uuid";
 /** Signed-in devices kept per account; signing in on one more drops the least recently created session. */
 const MAX_SESSIONS_PER_USER = 20;
 
-const NOT_CONFIGURED = "Sign-in is not available on this server yet.";
+/** How long after a refresh rotation the previous refresh token is still accepted (once per retry, re-issuing a token) before it counts as reuse. */
+export const REFRESH_GRACE_MS = 30_000;
+
+const NOT_CONFIGURED ="Sign-in is not available on this server yet.";
 
 type SignInOutcome =
   | { ok: true; auth: AuthResponse }
@@ -41,9 +44,11 @@ async function signInWithGoogle(
   const now = deps.now();
   const verdict = await verifyGoogleIdToken(idToken, parseClientIds(c.env.GOOGLE_CLIENT_IDS), deps);
   if (!verdict.ok) {
-    return verdict.code === "invalid_token"
-      ? { ok: false, status: 401, code: "invalid_token", message: "The Google sign-in token was not accepted." }
-      : { ok: false, status: 503, code: verdict.code, message: "Sign-in is temporarily unavailable. Try again in a moment." };
+    if (verdict.code === "invalid_token") return { ok: false, status: 401, code: "invalid_token", message: "The Google sign-in token was not accepted." };
+    if (verdict.code === "email_not_verified") {
+      return { ok: false, status: 401, code: "email_not_verified", message: "The email of this Google account is not verified." };
+    }
+    return { ok: false, status: 503, code: verdict.code, message: "Sign-in is temporarily unavailable. Try again in a moment." };
   }
   const { identity } = verdict;
 
@@ -170,15 +175,20 @@ async function handoffPage(c: Context<AppEnv>, auth: AuthResponse) {
   return c.html(html, 200, pageHeaders(`${BASE_CSP}; script-src ${await handoffScriptSource()}`));
 }
 
-/** A failure page: no script, nothing from the request in it, and a way back to the app. */
-function signInFailedPage(c: Context<AppEnv>, status: ContentfulStatusCode) {
+/**
+ * A failure page: no script, nothing from the request in it, and a way back to the app. `unverified`: the Google
+ * account's email is not verified, which the account screen explains (`signInError=unverified`); every other failure
+ * is the generic `signInError=1`.
+ */
+function signInFailedPage(c: Context<AppEnv>, status: ContentfulStatusCode, opts: { unverified?: boolean } = {}) {
+  const back = `/account?signInError=${opts.unverified ? "unverified" : "1"}`;
   const html = `${PAGE_HEAD}
-<meta http-equiv="refresh" content="3;url=/account?signInError=1">
+<meta http-equiv="refresh" content="3;url=${back}">
 <title>ההתחברות לא הושלמה</title>
 </head>
 <body>
-<p>ההתחברות לא הושלמה. <a href="/account?signInError=1">חזרה לאפליקציה</a></p>
-<p dir="ltr" lang="en">Sign-in did not complete. <a href="/account?signInError=1">Back to the app</a></p>
+<p>ההתחברות לא הושלמה. <a href="${back}">חזרה לאפליקציה</a></p>
+<p dir="ltr" lang="en">Sign-in did not complete. <a href="${back}">Back to the app</a></p>
 </body>
 </html>
 `;
@@ -231,7 +241,8 @@ export function authRoutes(deps: AppDeps) {
     if (!parsed.success) return signInFailedPage(c, 400);
 
     const outcome = await signInWithGoogle(c, deps, parsed.data.idToken, parsed.data.deviceLabel);
-    return outcome.ok ? handoffPage(c, outcome.auth) : signInFailedPage(c, outcome.status);
+    if (outcome.ok) return handoffPage(c, outcome.auth);
+    return signInFailedPage(c, outcome.status, { unverified: outcome.code === "email_not_verified" });
   });
 
   r.post("/refresh", async (c) => {
@@ -262,23 +273,37 @@ export function authRoutes(deps: AppDeps) {
       return apiError(c, 401, "refresh_reused", "This sign-in was used twice and has been closed. Sign in again.");
     };
 
-    // The token that was current before the last rotation: whoever holds it either replays an old copy or lost the
-    // race to the rightful client. Either way the session cannot be trusted any more.
-    if (session.refreshHash !== presented) return reused();
+    // The token that was current before the last rotation. Within REFRESH_GRACE_MS of that rotation this is almost always the
+    // rightful client retrying after a response that never arrived (a dropped connection): it is given a fresh token
+    // (below) instead of being signed out. Later, whoever holds it replays an old copy, or lost the race to the rightful
+    // client: either way the session cannot be trusted any more.
+    const previous = session.refreshHash !== presented;
+    if (previous) {
+      const rotatedMs = session.rotatedAt === null ? Number.NaN : Date.parse(session.rotatedAt);
+      const inGrace =
+        Number.isFinite(rotatedMs) && now.getTime() - rotatedMs <= REFRESH_GRACE_MS && session.revokedAt === null && session.expiresAt > nowIso;
+      if (!inGrace) return reused();
+    }
     if (session.revokedAt !== null || session.expiresAt <= nowIso) return apiError(c, 401, "invalid_refresh", "Sign in again.");
 
-    // Rotate with a compare-and-set on the old hash, so two concurrent refreshes with the same token cannot both succeed.
+    // Rotate with a compare-and-set on the hash that is current now, so two concurrent refreshes with the same token cannot
+    // both succeed. A retry inside the grace window keeps `prev_refresh_hash` and `rotated_at` as they were (the window
+    // still ends REFRESH_GRACE_MS after the real rotation, and the same old token can retry again within it); only the
+    // current hash changes, so the token the lost response carried is dead and the one answered now is the live one.
     const next = await newRefreshToken(now);
     const rotated = await d
       .update(authSessions)
       .set({
         refreshHash: next.hash,
-        prevRefreshHash: presented,
-        rotatedAt: nowIso,
+        ...(previous ? {} : { prevRefreshHash: presented, rotatedAt: nowIso }),
         expiresAt: next.expiresAt.toISOString(),
       })
       .where(
-        and(eq(authSessions.id, session.id), eq(authSessions.refreshHash, presented), isNull(authSessions.revokedAt)),
+        and(
+          eq(authSessions.id, session.id),
+          eq(authSessions.refreshHash, session.refreshHash),
+          isNull(authSessions.revokedAt),
+        ),
       )
       .returning({ id: authSessions.id });
     if (rotated.length !== 1) return reused();

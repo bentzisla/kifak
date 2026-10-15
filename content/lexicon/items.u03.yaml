@@ -277,7 +277,7 @@ items:
   pos: adv
   msaContrast:
     ar: قليلاً
-    note: '`قليلاً` נשמע כמו חדשות'
+    note: '{ar:قليلاً} נשמע כמו חדשות'
   audio:
   - voiceId: samira
     file: w.shway.samira.m4a
@@ -335,7 +335,7 @@ items:
   pos: adv
   msaContrast:
     ar: فقط
-    note: '`فقط` נשמע כמו כתבה כתובה'
+    note: '{ar:فقط} נשמע כמו כתבה כתובה'
   audio:
   - voiceId: samira
     file: w.bas.samira.m4a
@@ -437,7 +437,7 @@ items:
         heTranslit: תְפַצַּ'לִי
   he:
   - בבקשה (הנה, קח)
-  - '{תיכנס|היכנסי}'
+  - '{היכנס|היכנסי}'
   pos: phrase
   audio:
   - voiceId: samira

@@ -118,17 +118,14 @@ export function allForms(text: ArText): ArText[] {
 
 // ---- lexicon lookup --------------------------------------------------------------------------
 
-/** Lexicon items having a form (base, or either gender variant) whose normalized Arabic equals `ar`. */
+/** Lexicon items having a form (base, or either gender variant) whose normalized Arabic equals `ar`; one entry per item: its first matching form. */
 function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { item: LexiconItem; form: ArText }[] {
   const target = normalizeArabic(ar);
   const out: { item: LexiconItem; form: ArText }[] = [];
-  for (const item of Object.values(lexicon)) {
-    for (const form of allForms(item.text)) {
-      if (normalizeArabic(form.ar) === target) {
-        out.push({ item, form });
-        break;
-      }
-    }
+  for (const id of lexiconIndex(lexicon).get(target) ?? []) {
+    const item = lexicon[id];
+    const form = item && allForms(item.text).find((f) => normalizeArabic(f.ar) === target);
+    if (item && form) out.push({ item, form });
   }
   return out;
 }
@@ -356,15 +353,46 @@ function arabicAndTranslit(answers: string[], ctx: AnswerContext) {
   return { variants, translits, lexText };
 }
 
+/**
+ * Hebrew transliteration candidates of a `type_ar` / `listen_type` exercise, in order of authority: the authored
+ * `answersTranslit`; else the `heTranslit` of lexicon items whose Arabic equals an answer (gender-resolved answers for
+ * `type_ar`); else, for `listen_type`, the `heTranslit` of the audio text (an ArText, or the lexicon item it names),
+ * resolved for the addressed gender. Empty when none of these exist.
+ */
+function typingTranslits(exercise: Extract<Exercise, { kind: 'type_ar' | 'listen_type' }>, ctx: AnswerContext): string[] {
+  const g = ctx.addressGender;
+  const answers = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[g] ?? exercise.answers) : exercise.answers;
+  if (exercise.answersTranslit && exercise.answersTranslit.length > 0) return exercise.answersTranslit;
+  const lex = arabicAndTranslit(answers, ctx).translits;
+  if (lex.length > 0) return lex;
+  if (exercise.kind === 'listen_type') {
+    const text = typeof exercise.audio === 'string' ? ctx.lexicon[exercise.audio]?.text : exercise.audio;
+    const translit = text ? resolveGender(text, g).heTranslit : '';
+    if (translit.trim() !== '') return [translit];
+  }
+  return [];
+}
+
+/**
+ * Whether the learner can answer this typing exercise in Hebrew letters (transliteration mode). The UI offers the
+ * mode toggle only when this is true; `checkAnswer` would otherwise always grade a transliteration `wrong`.
+ * `type_translit` is always answerable (it is translit-only). Any other kind: false (it has no typing mode).
+ */
+export function translitAnswerable(exercise: Exercise, ctx: AnswerContext): boolean {
+  if (exercise.kind === 'type_translit') return true;
+  if (exercise.kind !== 'type_ar' && exercise.kind !== 'listen_type') return false;
+  return typingTranslits(exercise, ctx).length > 0;
+}
+
 function checkTyping(
-  answers: string[],
-  answersTranslit: string[] | undefined,
+  exercise: Extract<Exercise, { kind: 'type_ar' | 'listen_type' }>,
   a: Answer,
   ctx: AnswerContext,
 ): CheckResult {
+  const answers = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender] ?? exercise.answers) : exercise.answers;
   const lex = arabicAndTranslit(answers, ctx);
   const arCandidates = [...answers, ...lex.variants];
-  const translitCandidates = answersTranslit ?? lex.translits;
+  const translitCandidates = typingTranslits(exercise, ctx);
   const first = answers[0] ?? '';
   const t = need(a, 'typed', 'dont_know');
   if (t.kind === 'dont_know') return wrong(lex.lexText && normalizeArabic(lex.lexText.ar) === normalizeArabic(first) ? lex.lexText : first);
@@ -451,14 +479,9 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
       };
     }
     case 'type_ar':
-      return checkTyping(
-        exercise.answersByGender?.[g] ?? exercise.answers,
-        exercise.answersTranslit,
-        answer,
-        ctx,
-      );
+      return checkTyping(exercise, answer, ctx);
     case 'listen_type':
-      return checkTyping(exercise.answers, exercise.answersTranslit, answer, ctx);
+      return checkTyping(exercise, answer, ctx);
     case 'type_translit': {
       // The task is transliteration, so the mode is always 'translit'. The gender-resolved prompt's own
       // heTranslit is also accepted (the prompt shows that form even when `answers` lists the other one).

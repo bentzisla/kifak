@@ -4,3 +4,8 @@ import type { Connection } from './connection';
 export async function getConnection(): Promise<Connection> {
   return 'unmetered';
 }
+
+/** Web: nothing waits for a connection, so nothing listens. */
+export function onConnectionChange(_callback: (connection: Connection) => void): () => void {
+  return () => undefined;
+}

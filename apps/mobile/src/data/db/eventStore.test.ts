@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 
 import { describe, expect, it } from 'vitest';
 
-import { defineEventLogContract, idN, session, type EventLogRepo } from '../eventLogContract';
+import { defineEventLogContract, idN, session, type EventLogRepo } from '../testing/eventLogContract';
 import { newId } from '../ids';
 import { createEventStore } from './eventStore';
 import { migrate, type SqlExec } from './migrations';

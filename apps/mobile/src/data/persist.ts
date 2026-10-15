@@ -157,7 +157,7 @@ export interface SessionXpContext {
 }
 
 /**
- * XP v2 (ADR 0008 §5) a finished session earns. `result.xp` is not read: it is the v1 number `finishSession` still reports.
+ * XP v2 (ADR 0008 §5) a finished session earns. `result.xp` is not read: `finishSession` reports the same rules minus the replay rule.
  *  - lesson: 10, +5 at 100%, +1 per first-try-correct production exercise (max +5); a replay of a recent perfect lesson earns 2;
  *  - checkpoint: 15 for a pass, 5 for a failed try (and for an unassessed pass, see `checkpointXp`);
  *  - review: `clamp(round(items reviewed x accuracy), 2, 20)`.

@@ -10,10 +10,10 @@
  *     letter (ג׳ ע׳ צ׳ ט׳ ד׳ ז׳ ת׳) is kept, since it changes the sound.
  *  6. All other punctuation removed; whitespace collapsed and trimmed.
  */
+import { HEBREW_MARK, HEBREW_MARKS } from '../text/hebrew';
 import { collapseSpaces } from './arabic';
 
 const GERESH = '׳';
-const MARKS = /[֑-ֽֿ-ׇ]/g;
 const GERESH_VARIANTS = /[׳'’`ʼ‘]/g;
 const FINALS: Record<string, string> = {
   'ך': 'כ',
@@ -26,7 +26,7 @@ const FINALS: Record<string, string> = {
 export function normalizeTranslit(s: string): string {
   let t = s
     .replace(/־/g, ' ')
-    .replace(MARKS, '')
+    .replace(HEBREW_MARKS, '')
     .replace(GERESH_VARIANTS, GERESH)
     .replace(/ח׳/g, 'כ')
     .replace(/ק/g, 'כ')
@@ -38,5 +38,19 @@ export function normalizeTranslit(s: string): string {
 
 /** Hebrew normalization for tile answers: niqqud + punctuation stripped, spacing ignored. */
 export function stripHebrewForTiles(s: string): string {
-  return s.replace(MARKS, '').replace(/[^\p{L}\p{N}]/gu, '');
+  return s.replace(HEBREW_MARKS, '').replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+const GERESH_ONE = /[׳'’`ʼ‘]/;
+
+/** The normalized characters of `s` with their source text (see `arabicUnits`): a letter keeps its niqqud and geresh. */
+export function translitUnits(s: string): { key: string; src: string }[] {
+  const clusters: string[] = [];
+  for (const c of Array.from(s)) {
+    const prev = clusters[clusters.length - 1];
+    const prevIsLetter = prev !== undefined && /[א-ת]/.test(prev);
+    if (prev !== undefined && (HEBREW_MARK.test(c) || (GERESH_ONE.test(c) && prevIsLetter))) clusters[clusters.length - 1] += c;
+    else clusters.push(c);
+  }
+  return clusters.map((src) => ({ key: normalizeTranslit(src) || ' ', src }));
 }

@@ -147,12 +147,12 @@ describe('checkpoint gate', () => {
     expect(finishSession(createSession(normal, open), normal)).not.toHaveProperty('checkpoint');
   });
 
-  it('keeps the v1 summary fields of a checkpoint (accuracy, xp, grades)', () => {
+  it('keeps the summary fields of a checkpoint (accuracy, xp v2 for a failed try, grades)', () => {
     const { s, lesson } = firstTry(10, new Set([0, 1, 2, 3]));
     const summary = finishSession(s, lesson);
     expect(summary.accuracy).toBe(0);
     expect(summary.graded).toBe(1);
-    expect(summary.xp).toBe(10);
+    expect(summary.xp).toBe(5);
     expect(Object.keys(summary).sort()).toEqual(['accuracy', 'checkpoint', 'firstTryCorrect', 'graded', 'itemGrades', 'longestCorrectRun', 'newItemsLearned', 'xp']);
   });
 });

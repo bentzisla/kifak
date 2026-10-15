@@ -31,14 +31,8 @@ interface ArabicTextProps extends Omit<TextProps, 'style'> {
   tier?: Tier;
   /** Gender for byGender selection */
   gender?: 'm' | 'f';
-  /** Layout mode */
-  layout?: 'stacked' | 'inline' | 'wordAligned';
   /** Color token name */
   color?: string;
-  /** Optional audio playback button */
-  playable?: boolean;
-  /** Long-tap on word behavior */
-  wordTap?: 'translate';
   style?: TextProps['style'];
 }
 
@@ -60,6 +54,27 @@ const sizeToTrStyle: Record<ArabicSize, keyof typeof type> = {
   'Hero': 'trL',
 };
 
+// Only what does not depend on the size, scale or theme; those are applied inline per render.
+const styles = StyleSheet.create({
+  arabicText: {
+    writingDirection: 'rtl',
+    includeFontPadding: false,
+    maxWidth: '100%',
+  },
+  translitText: {
+    writingDirection: 'rtl',
+    marginTop: space.s1,
+  },
+  container: {
+    // No `flex: 0` here: on web it means flex-basis 0, which collapsed the box and made the next sibling overlap.
+    // minWidth 0 lets a long line wrap inside a flex row instead of overflowing the screen.
+    alignItems: 'flex-start',
+    alignSelf: 'stretch',
+    maxWidth: '100%',
+    minWidth: 0,
+  },
+});
+
 /**
  * ArabicText: displays Arabic content with optional vocalization and Hebrew transliteration.
  * Handles tier variants (T0: clean ar, T3: arVocalized + heTranslit).
@@ -71,10 +86,7 @@ export function ArabicText({
   size = 'M',
   tier = 'T3',
   gender,
-  layout = 'stacked',
   color = 'text',
-  playable,
-  wordTap,
   style,
   ...props
 }: ArabicTextProps) {
@@ -103,75 +115,43 @@ export function ArabicText({
 
   const paddingVertical = (arStyle.lineHeight - arStyle.fontSize) / 2;
 
-  const styles = StyleSheet.create({
-    arabicText: {
-      fontFamily: arStyle.fontFamily,
-      fontSize: arStyle.fontSize,
-      lineHeight: arStyle.lineHeight,
-      color: textColor,
-      writingDirection: 'rtl',
-      paddingTop: paddingVertical,
-      paddingBottom: paddingVertical,
-      includeFontPadding: false,
-      maxWidth: '100%',
-    },
-    translitText: {
-      fontFamily: trStyle.fontFamily,
-      fontSize: trStyle.fontSize,
-      lineHeight: trStyle.lineHeight,
-      color: theme.colors.textSecondary,
-      writingDirection: 'rtl',
-      marginTop: space.s1,
-    },
-    container: {
-      // No `flex: 0` here: on web it means flex-basis 0, which collapsed the box and made the next sibling overlap.
-      // minWidth 0 lets a long line wrap inside a flex row instead of overflowing the screen.
-      alignItems: 'flex-start',
-      alignSelf: 'stretch',
-      maxWidth: '100%',
-      minWidth: 0,
-    },
-  });
-
-  if (layout === 'stacked' || !showTranslit) {
-    return (
-      <View style={styles.container}>
+  return (
+    <View style={styles.container}>
+      <Text
+        accessibilityLanguage="ar"
+        {...props}
+        style={[
+          styles.arabicText,
+          {
+            fontFamily: arStyle.fontFamily,
+            fontSize: arStyle.fontSize,
+            lineHeight: arStyle.lineHeight,
+            color: textColor,
+            paddingTop: paddingVertical,
+            paddingBottom: paddingVertical,
+          },
+          style,
+        ]}
+        allowFontScaling
+      >
+        {arText}
+      </Text>
+      {showTranslit && text.heTranslit && (
         <Text
-          {...props}
-          style={[styles.arabicText, style]}
+          style={[
+            styles.translitText,
+            {
+              fontFamily: trStyle.fontFamily,
+              fontSize: trStyle.fontSize,
+              lineHeight: trStyle.lineHeight,
+              color: theme.colors.textSecondary,
+            },
+          ]}
           allowFontScaling
         >
-          {arText}
+          {text.heTranslit}
         </Text>
-        {showTranslit && text.heTranslit && (
-          <Text
-            style={styles.translitText}
-            allowFontScaling
-          >
-            {text.heTranslit}
-          </Text>
-        )}
-      </View>
-    );
-  }
-
-  // For inline/wordAligned layouts, render in one text node (§3.3)
-  // In production, this would handle word-by-word stacking
-  return (
-    <Text
-      {...props}
-      style={[styles.arabicText, style]}
-      allowFontScaling
-    >
-      {arText}
-      {showTranslit && text.heTranslit && (
-        <>
-          {'\n'}
-          <Text style={styles.translitText}>
-            {text.heTranslit}
-          </Text>
-        </>
       )}
-    </Text>
+    </View>
   );
 }

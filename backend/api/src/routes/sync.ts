@@ -1,8 +1,8 @@
 import { MAX_PULL_EVENTS, SYNC_SCHEMA_VERSION, SyncRequestEnvelope } from "@app/sync-protocol";
-import { and, asc, eq, gt, isNull, ne, or, sql, type AnyColumn } from "drizzle-orm";
+import { and, asc, eq, gt, isNull, ne, or, sql, type AnyColumn, type SQL } from "drizzle-orm";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { db, lastSeenDbSize } from "../db/client";
+import { db, lastSeenDbSize, type Db } from "../db/client";
 import { events, userStats } from "../db/schema";
 import type { AppDeps } from "../deps";
 import type { AppEnv } from "../env";
@@ -34,6 +34,35 @@ const inJson = (column: AnyColumn, values: readonly string[]) =>
   sql`${column} IN (SELECT value FROM json_each(${JSON.stringify(values)}))`;
 const notInJson = (column: AnyColumn, values: readonly string[]) =>
   sql`${column} NOT IN (SELECT value FROM json_each(${JSON.stringify(values)}))`;
+
+/**
+ * The pull page, with the byte budget applied in SQL. The innermost query is the page of up to MAX_PULL_EVENTS + 1
+ * events (the extra one tells `hasMore`) with each payload's size in BYTES (UTF-8, not UTF-16 length); the middle one adds the
+ * running total; the outer one keeps the events that START inside the budget (the first always does), so at most the budget plus
+ * one event is ever read out of D1 and sent to the Worker, instead of 501 payloads of up to 512 KB each. The loop in the
+ * handler then cuts at the exact budget with the same byte counts.
+ */
+function pullPage(d: Db, userId: string, cursor: number, ownEventsOut: SQL | undefined, pushedIds: readonly string[]) {
+  const bytes = sql<number>`length(CAST(${events.payload} AS BLOB))`;
+  // The window is computed over the rows in index order as they stream, so the LIMIT of this level stops the scan early.
+  const page = d
+    .select({
+      seq: events.seq,
+      payload: events.payload,
+      bytes: bytes.as("bytes"),
+      total: sql<number>`sum(${bytes}) OVER (ORDER BY ${events.seq})`.as("total"),
+    })
+    .from(events)
+    .where(and(eq(events.userId, userId), gt(events.seq, cursor), ownEventsOut, notInJson(events.id, pushedIds)))
+    .orderBy(asc(events.seq))
+    .limit(MAX_PULL_EVENTS + 1)
+    .as("page");
+  return d
+    .select({ seq: page.seq, payload: page.payload, bytes: page.bytes })
+    .from(page)
+    .where(sql`${page.total} - ${page.bytes} < ${PULL_PAGE_BYTE_BUDGET}`)
+    .orderBy(asc(page.seq));
+}
 
 /** Rows per INSERT statement: 8 bound columns each, so 96 of D1's 100 bound parameters per query. */
 const INSERT_ROWS_PER_STATEMENT = 12;
@@ -85,12 +114,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
         .from(events)
         .where(and(eq(events.userId, userId), inJson(events.localDay, days)))
         .groupBy(events.localDay),
-      d
-        .select({ seq: events.seq, payload: events.payload })
-        .from(events)
-        .where(and(eq(events.userId, userId), gt(events.seq, cursor), ownEventsOut, notInJson(events.id, pushedIds)))
-        .orderBy(asc(events.seq))
-        .limit(MAX_PULL_EVENTS + 1),
+      pullPage(d, userId, cursor, ownEventsOut, pushedIds),
       // The newest seq of this user's log, read in the same transaction as the page: when the page reaches the end
       // of the log, the cursor jumps to it (one index row), so the events skipped at the tail are not scanned again.
       d.select({ head: sql<number | null>`max(${events.seq})` }).from(events).where(eq(events.userId, userId)),
@@ -169,9 +193,17 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
     const newPrefs = inserted.filter((e) => e.type === "prefs").length;
     const newBaselines = inserted.filter((e) => e.type === "baseline").length;
 
-    // D1 call 3 (only when a session was inserted): the learner's active days and this week's XP, from the log.
+    // A re-push of events the server already holds is what a retry looks like after a request that stored the events but
+    // failed before (or while) writing the stats row: the retry sees only duplicates, so nothing would ever be added
+    // to the counters. The counters (XP, stored events and bytes, baselines) and the streak are therefore recomputed
+    // from the log whenever a push contains an event we already had. Exact, idempotent, and only on this rare path.
+    const reconcile = plan.duplicates.length > 0;
+    const duplicateIds = new Set(plan.duplicates);
+    const sessionStored = inserted.some((e) => e.type === "session") || (reconcile && candidates.some((e) => e.type === "session" && duplicateIds.has(e.id)));
+
+    // D1 call 3 (only when a session was inserted or re-pushed): the learner's active days and this week's XP, from the log.
     let derived: DerivedStats | undefined;
-    if (inserted.some((e) => e.type === "session")) {
+    if (sessionStored) {
       const activity = await readActivity(d, userId, STREAK_LOOKBACK_DAYS);
       derived = deriveStats(activity.activeDays, activity.recentDays, stored?.streakLongest ?? 0, now);
     }
@@ -191,13 +223,19 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
         stored.currentStepId !== client.currentStepId ||
         (client.completedLessons !== undefined && stored.completedLessons !== client.completedLessons));
 
+    // The counters as the log has them (used instead of the increments on a reconcile). `payload` bytes are UTF-8 bytes.
+    const logXp = sql`(SELECT coalesce(sum(xp), 0) FROM events WHERE user_id = ${userId})`;
+    const logCount = sql`(SELECT count(*) FROM events WHERE user_id = ${userId})`;
+    const logBytes = sql`(SELECT coalesce(sum(length(CAST(payload AS BLOB))), 0) FROM events WHERE user_id = ${userId})`;
+    const logBaselines = sql`(SELECT count(*) FROM events WHERE user_id = ${userId} AND type = 'baseline')`;
+
     let statsRow = stored;
-    if (inserted.length > 0 || clientChanged) {
+    if (inserted.length > 0 || clientChanged || reconcile) {
       const [row] = await d
         .insert(userStats)
         .values({
           userId,
-          totalXp: newXp,
+          totalXp: reconcile ? logXp : newXp,
           weekXp: derived?.weekXp ?? 0,
           weekStart: derived?.weekStart ?? currentWeekStart(now),
           streakCurrent: derived?.streakCurrent ?? 0,
@@ -210,28 +248,31 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
           weekDaysMask: derived?.weekDaysMask ?? 0,
           activityMask: derived?.activityMask ?? 0,
           recentDays: derived ? JSON.stringify(derived.recentDays) : null,
-          eventCount: inserted.length,
-          eventBytes: newBytes,
+          eventCount: reconcile ? logCount : inserted.length,
+          eventBytes: reconcile ? logBytes : newBytes,
           insDay: inserted.length > 0 ? today : null,
           insCount: inserted.length,
           insPrefs: newPrefs,
           insBytes: newBytes,
-          baselineCount: newBaselines,
+          baselineCount: reconcile ? logBaselines : newBaselines,
           updatedAt: nowIso,
         })
         .onConflictDoUpdate({
           target: userStats.userId,
           set: {
             updatedAt: nowIso,
+            ...(reconcile && { totalXp: logXp, eventCount: logCount, eventBytes: logBytes, baselineCount: logBaselines }),
             ...(inserted.length > 0 && {
-              totalXp: sql`${userStats.totalXp} + ${newXp}`,
-              eventCount: sql`${userStats.eventCount} + ${inserted.length}`,
-              eventBytes: sql`${userStats.eventBytes} + ${newBytes}`,
+              ...(!reconcile && {
+                totalXp: sql`${userStats.totalXp} + ${newXp}`,
+                eventCount: sql`${userStats.eventCount} + ${inserted.length}`,
+                eventBytes: sql`${userStats.eventBytes} + ${newBytes}`,
+                baselineCount: sql`${userStats.baselineCount} + ${newBaselines}`,
+              }),
               insDay: today,
               insCount: sql`CASE WHEN ${userStats.insDay} = ${today} THEN ${userStats.insCount} + ${inserted.length} ELSE ${inserted.length} END`,
               insPrefs: sql`CASE WHEN ${userStats.insDay} = ${today} THEN ${userStats.insPrefs} + ${newPrefs} ELSE ${newPrefs} END`,
               insBytes: sql`CASE WHEN ${userStats.insDay} = ${today} THEN ${userStats.insBytes} + ${newBytes} ELSE ${newBytes} END`,
-              baselineCount: sql`${userStats.baselineCount} + ${newBaselines}`,
             }),
             ...(derived && {
               weekXp: derived.weekXp,
@@ -260,7 +301,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
     const page: { seq: number; payload: string }[] = [];
     let pageBytes = 0;
     for (const row of pullRows.slice(0, MAX_PULL_EVENTS)) {
-      pageBytes += row.payload.length;
+      pageBytes += Number(row.bytes);
       if (page.length > 0 && pageBytes > PULL_PAGE_BYTE_BUDGET) break;
       page.push(row);
     }
@@ -268,14 +309,19 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
     // More to come: continue after the last event sent. The end of the log: everything up to the newest seq seen by the
     // read was either sent or left out on purpose (this device's own events), so the cursor goes there, never back.
     const lastSent = page.length > 0 ? page[page.length - 1]!.seq : cursor;
-    const nextCursor = String(hasMore ? lastSent : Math.max(lastSent, Number(headRows[0]?.head ?? 0)));
+    const head = Number(headRows[0]?.head ?? 0);
+    // A cursor ahead of the newest seq is not one this log ever issued (a restored backup, a lost row): the device would
+    // wait for events that never come. Send it back to 0 and say there is more, so its next request pulls the whole log
+    // again (its own events are left out of that pull by the device filter, and what it already holds merges as a set).
+    const cursorAhead = cursor > head;
+    const nextCursor = cursorAhead ? "0" : String(hasMore ? lastSent : Math.max(lastSent, head));
 
     // Stored payloads are our own validated JSON, so they are spliced into the response as they are: no JSON.parse
     // and re-stringify of up to 500 events on a free-tier Worker with a 10 ms CPU budget.
     const acceptedInOrder = candidates.map((e) => e.id).filter((id) => acceptedIds.has(id));
     const body =
       `{"accepted":${JSON.stringify(acceptedInOrder)},"rejected":${JSON.stringify(allRejected)},` +
-      `"pull":[${page.map((p) => p.payload).join(",")}],"cursor":${JSON.stringify(nextCursor)},"hasMore":${hasMore},` +
+      `"pull":[${page.map((p) => p.payload).join(",")}],"cursor":${JSON.stringify(nextCursor)},"hasMore":${hasMore || cursorAhead},` +
       `"stats":${JSON.stringify(toUserStats(statsRow, now))}}`;
     return c.body(body, 200, { "Content-Type": "application/json; charset=UTF-8" });
   });

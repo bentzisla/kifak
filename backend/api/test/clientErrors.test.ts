@@ -3,7 +3,7 @@ import { Hono } from "hono";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import type { AppEnv } from "../src/env";
 import { onError } from "../src/http";
-import { CLIENT_ERRORS_PER_MINUTE } from "../src/routes/clientErrors";
+import { CLIENT_ERRORS_PER_IP_PER_MINUTE, CLIENT_ERRORS_PER_MINUTE } from "../src/routes/clientErrors";
 import { client, clock, makeApp, T0, testEnv } from "./helpers";
 
 const report: Report = {
@@ -200,7 +200,26 @@ describe("POST /v1/client-errors", () => {
     expect(logged()).toHaveLength(CLIENT_ERRORS_PER_MINUTE + 1);
   });
 
-  it("counts every caller together: the limit is per isolate, not per IP", async () => {
+  it("gives each client IP its own budget, so one looping client cannot use up everybody's", async () => {
+    const c = noDbClient();
+    const looper = "203.0.113.7";
+    for (let i = 0; i < CLIENT_ERRORS_PER_IP_PER_MINUTE; i++) {
+      expect((await c.send("POST", "/v1/client-errors", report, undefined, looper)).status, `report ${i + 1}`).toBe(204);
+    }
+    const limited = await c.send("POST", "/v1/client-errors", report, undefined, looper);
+    expect(limited.status).toBe(429);
+    expect(logged()).toHaveLength(CLIENT_ERRORS_PER_IP_PER_MINUTE);
+    // Refused reports do not count against the shared budget: other clients still get through up to the shared limit.
+    for (let i = 0; i < 100; i++) await c.send("POST", "/v1/client-errors", report, undefined, looper);
+    for (let i = 0; i < CLIENT_ERRORS_PER_MINUTE - CLIENT_ERRORS_PER_IP_PER_MINUTE; i++) {
+      expect((await c.send("POST", "/v1/client-errors", report, undefined, `198.51.100.${i}`)).status, `other ${i + 1}`).toBe(204);
+    }
+    // The looper's window passes and it may report again.
+    clock.ms += 61_000;
+    expect((await c.send("POST", "/v1/client-errors", report, undefined, looper)).status).toBe(204);
+  });
+
+  it("counts every caller together too: the shared limit is per isolate", async () => {
     const c = noDbClient();
     for (let i = 0; i < CLIENT_ERRORS_PER_MINUTE; i++) await c.send("POST", "/v1/client-errors", report, undefined, `10.1.1.${i}`);
     expect((await c.send("POST", "/v1/client-errors", report, undefined, "10.2.2.2")).status).toBe(429);

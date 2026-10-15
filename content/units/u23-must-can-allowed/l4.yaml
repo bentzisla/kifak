@@ -9,7 +9,7 @@ newItems:
 - c.mudtarr_arooh
 - g.modal_neg
 reviewItems:
-- c.waqqif_hon
+- w.hon
 - c.biddak_takol
 - c.biddak_tishrab
 - c.bil3ab
@@ -75,13 +75,13 @@ exercises:
   - هلّق
   - بكرا
 - kind: tile_build
-  promptHe: אסור לעצור כאן
+  promptHe: אסור לאכול כאן
   answer:
-    ar: ممنوع توقّف هون.
-    heTranslit: מַמְנוּע תְוַאְאֵף הוֹן.
+    ar: ممنوع تاكل هون.
+    heTranslit: מַמְנוּע תַאכוֹל הוֹן.
   alsoAccept:
-  - ar: هون ممنوع توقّف.
-    heTranslit: הוֹן מַמְנוּע תְוַאְאֵף.
+  - ar: هون ممنوع تاكل.
+    heTranslit: הוֹן מַמְנוּע תַאכוֹל.
   distractors:
   - مش
   - هلّق
@@ -100,21 +100,24 @@ exercises:
   explainHe: '{ar:مضطرّ} פירושו "נאלץ", ולכן הוא מתאים כאן.'
 - kind: fill_gap
   sentence:
-    ar: ممنوع توقّف هون.
-    heTranslit: מַמְנוּע תְוַאְאֵף הוֹן.
+    ar: ممنوع تدخّن هون.
+    heTranslit: מַמְנוּע תְּדַח'ֵּן הוֹן.
   gapIndex: 0
   options:
   - لازم
   - مسموح
   - ممنوع
   answer: 2
-  meaningHe: אסור לעצור כאן.
+  meaningHe: אסור לעשן כאן.
   explainHe: כשאומרים שאסור, משתמשים ב-{ar:ممنوع}.
 - kind: type_ar
   promptHe: אסור לעשן כאן
   answers:
   - ممنوع تدخّن هون
   - ممنوع تدخّني هون
+  answersTranslit:
+  - מַמְנוּע תְּדַח'ֵּן הוֹן
+  - מַמְנוּע תְּדַח'ֵּנִי הוֹן
 - kind: speak
   target:
     ar: مضطرّ أروح / مضطرّة أروح
@@ -137,8 +140,8 @@ exercises:
     heTranslit: מֻמְכִּן אַאכוֹל הוֹן?
   expected:
   - *a1
-  - ar: لا، ممنوع.
-    heTranslit: לַא, מַמְנוּע.
-  - ar: لا، ممنوع تاكل هون.
-    heTranslit: לַא, מַמְנוּע תַאכוֹל הוֹן.
+  - ar: لأ، ممنوع.
+    heTranslit: לַאא, מַמְנוּע.
+  - ar: لأ، ممنوع تاكل هون.
+    heTranslit: לַאא, מַמְנוּע תַאכוֹל הוֹן.
   promptHe: שואלים אם אפשר לאכול כאן. ענו בקול שאסור.

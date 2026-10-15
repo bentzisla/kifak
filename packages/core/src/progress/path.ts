@@ -11,11 +11,7 @@ export type PathStep =
 export type PathState = { nextIndex: number };
 export type StepStatus = 'done' | 'current' | 'locked';
 
-/** ADR 0003: Continue starts a review once this many items are due. The app no longer passes due counts (ADR 0009 §2, withdrawn). */
-export const REVIEW_DUE_THRESHOLD = 10;
-
 export type ContinueAction =
-  | { kind: 'review' }
   /** The section refresh that has to be finished before the next step (ADR 0009 §3): `count` items to refresh. */
   | { kind: 'refresh'; sectionId: number; count: number }
   | { kind: 'lesson'; lessonId: string }
@@ -77,9 +73,14 @@ export function unitIdOfLessonId(lessonId: string): string | undefined {
   return m ? m[1] : undefined;
 }
 
+/** The unit a path step belongs to: `u05.l3` -> `u05`, a checkpoint -> its unit. */
+export function unitOfStep(step: PathStep): string | undefined {
+  return step.kind === 'checkpoint' ? step.unitId : unitIdOfLessonId(step.lessonId);
+}
+
 /**
  * Copy for the single Continue control (ADR 0003). `null` when the path is finished
- * and there is no due review — the button should be hidden.
+ * — the button should be hidden.
  */
 export function continueLabel(
   action: ContinueAction,
@@ -92,10 +93,8 @@ export function continueLabel(
   switch (action.kind) {
     case 'finished':
       return null;
-    case 'review':
-      return { caption: 'חזרה קצרה', accessibilityLabel: 'המשך, חזרה קצרה' };
     case 'refresh': {
-      const detail = `${action.count} מילים שלא תרגלתם מזמן`;
+      const detail = action.count === 1 ? 'מילה אחת שלא תרגלתם מזמן' : `${action.count} מילים שלא תרגלתם מזמן`;
       return { caption: 'רענון סוף הסקשן', detail, accessibilityLabel: `המשך, רענון סוף הסקשן, ${detail}` };
     }
     case 'checkpoint': {
@@ -144,20 +143,13 @@ export function completeStep(state: PathState, index: number, path: readonly Pat
 export function continueAction(input: {
   path: readonly PathStep[];
   state: PathState;
-  dueReviewCount: number;
-  /**
-   * Importance-weighted due count (`reviewPressure` in srs, ADR 0008 §2). When present it is compared with
-   * `REVIEW_DUE_THRESHOLD` instead of `dueReviewCount`.
-   */
-  reviewPressure?: number;
   /**
    * The section refresh gate (`sectionRefreshGate`, ADR 0009 §3). While it is closed, Continue starts the refresh
    * instead of the next step (and instead of "finished" at the end of the path). Absent: open.
    */
   sectionRefresh?: SectionRefreshGate;
 }): ContinueAction {
-  const { path, state, dueReviewCount } = input;
-  if ((input.reviewPressure ?? dueReviewCount) >= REVIEW_DUE_THRESHOLD) return { kind: 'review' };
+  const { path, state } = input;
   const gate = input.sectionRefresh;
   if (gate && gate.kind === 'refresh') return { kind: 'refresh', sectionId: gate.sectionId, count: gate.count };
   const step = path[state.nextIndex];

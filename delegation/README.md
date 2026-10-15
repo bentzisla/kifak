@@ -1,12 +1,14 @@
 # Delegation Protocol (model tiers)
 
+> Checked against the code on 2026-10-15: every command, path and rule below was compared with `tools/validate-content`, `tools/unit-pack`, `package.json` scripts and `.cursor/agents/`. The contents a brief asks for (exercise counts, production ratio, story lesson shape, required fields) are the ones the current validator accepts.
+
 This project is designed so that expensive models make the few decisions that matter and cheap models do the volume.
 
 ## Tiers
 
 | Tier | Models | Owns | Never does |
 |---|---|---|---|
-| **T1 Architect** | Opus-class | `docs/00`, `02`, `04`, `05`, ADRs, templates in this folder, final review of T2 output, resolving conflicts between docs | Bulk content, boilerplate |
+| **T1 Architect** | Opus-class | `docs/00-vision.md`, `02`, `04`, `05`, ADRs, templates in this folder, final review of T2 output, resolving conflicts between docs | Bulk content, boilerplate |
 | **T2 Specifier** | Sonnet-class | Unit specs (`docs/curriculum/uXX.md`), screen/feature specs, design system, lesson YAML for new units, code for non-trivial modules (lesson engine, sync, speech), reviewing T3 output | Changing a 🔒 decision or the curriculum constitution (`04-curriculum.md` §2–4) — escalate instead |
 | **T3 Executor** | Haiku, Gemini Flash, DeepSeek, etc. | Exercise variants & distractors from an approved unit spec, translations/transliterations to check, UI components from a screen spec, tests from a spec, mechanical refactors | Inventing new vocabulary, deciding dialect questions, touching `docs/` |
 
@@ -42,17 +44,17 @@ The orchestrator (T1) runs them in order per unit, spot-checks specs (≥ 1 in 5
 2. **One output per brief.** One unit spec, one screen, one component.
 3. **Cite the constitution, don't paraphrase it.** "Follow `docs/04-curriculum.md` §3 MSA Guard" — never restate rules partially.
 4. **Unknowns are flagged, not guessed.** Any Arabic the model is <90% sure is used in Palestinian speech gets `# TODO(native): …` and `reviewStatus: draft`.
-5. **Machine-checkable acceptance criteria** first (validator passes, tests green), human-judgment criteria second.
+5. **Machine-checkable acceptance criteria** first (`pnpm check`, or at least `node tools/validate-content/index.mjs content` with 0 errors, and its warnings read; tests green), human-judgment criteria second.
 
 ## Templates
 
 | Template | Used by → for |
 |---|---|
-| [templates/unit-spec.md](templates/unit-spec.md) | T1→T2: write a unit spec. Exemplar: [docs/curriculum/u01.md](../docs/curriculum/u01.md) |
+| [templates/unit-spec.md](templates/unit-spec.md) | T1→T2: write a unit spec (`docs/curriculum/uNN.md`; 24 exist, u01–u24). Exemplar: [docs/curriculum/u01.md](../docs/curriculum/u01.md) |
 | [templates/lesson-content.md](templates/lesson-content.md) | T2→T2/T3: turn a unit spec into lesson YAML |
 | [unit-pack/FORMAT.md](unit-pack/FORMAT.md) | Any model: write a WHOLE unit (vocab, translations, transliteration, lessons, dialogue) as one `.pack.yaml`; start from [TEMPLATE.yaml](unit-pack/TEMPLATE.yaml); `node tools/unit-pack/index.mjs import` turns it into `content/` |
 | [templates/screen-spec.md](templates/screen-spec.md) | T1→T2: specify a screen |
 | [templates/t3-task.md](templates/t3-task.md) | T2→T3: leaf task |
-| [templates/code-task.md](templates/code-task.md) | T1/T2→T2/T3: one code work package from `docs/plans/2026-10-next-level.md` (worktree, owned files, acceptance) |
+| [templates/code-task.md](templates/code-task.md) | T1/T2→T2/T3: one code work package from `docs/plans/2026-10-audit.md` (the current fix plan) (worktree, owned files, acceptance) |
 | [templates/code-review-checklist.md](templates/code-review-checklist.md) | T2/T1: review a code WP before it is merged |
 | [templates/review-checklist.md](templates/review-checklist.md) | T2/T1: review output |

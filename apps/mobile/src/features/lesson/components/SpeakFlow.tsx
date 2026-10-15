@@ -34,7 +34,6 @@ interface Props {
 export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, onCantSpeak }: Props) {
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
-  const perm = useMicPermission(micOn);
   const { play, playing, enabled } = useArabicAudio();
   const speech = useSpeechCheck();
   // Set once the speech check errored: record & compare for the rest of this exercise.
@@ -43,6 +42,8 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
     if (speech.state === 'error') setFellBack(true);
   }, [speech.state]);
   const useStt = speech.available && !fellBack;
+  // The expo-audio mic permission is only needed for record & compare: when the recognizer runs it asks for its own.
+  const perm = useMicPermission(micOn && speech.ready && !useStt);
 
   return (
     <View style={styles.wrap}>

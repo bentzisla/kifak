@@ -1,8 +1,8 @@
-import type { InputMode } from '@app/core';
+import { translitAnswerable, type InputMode } from '@app/core';
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { useAppStore } from '@/data';
+import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Card, space, type, useTheme } from '@/ui';
 
@@ -29,7 +29,7 @@ function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmi
   const c = theme.colors;
   const typingInputMode = useAppStore((s) => s.prefs.typingInputMode);
   const updatePrefs = useAppStore((s) => s.updatePrefs);
-  const [mode, setMode] = useState<InputMode>(forcedMode ?? typingInputMode);
+  const [mode, setMode] = useState<InputMode>(forcedMode ?? (allowModes ? typingInputMode : 'ar'));
   const [text, setText] = useState('');
   const [focused, setFocused] = useState(false);
 
@@ -95,21 +95,26 @@ function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmi
   );
 }
 
+/** The mode toggle is offered only when the exercise can be checked in Hebrew letters (otherwise it would always grade wrong). */
+function canTranslit(exercise: ExerciseProps<'type_ar' | 'listen_type'>['exercise'], gender: ExerciseProps['gender']): boolean {
+  return translitAnswerable(exercise, { addressGender: gender, lexicon });
+}
+
 /** type_ar: Hebrew sentence -> type the Arabic (or its transliteration). */
-export function TypeAr({ exercise, onAnswerChange, disabled, onSubmit }: ExerciseProps<'type_ar'>) {
+export function TypeAr({ exercise, gender, onAnswerChange, disabled, onSubmit }: ExerciseProps<'type_ar'>) {
   return (
     <View style={styles.wrap}>
       <Prompt>כתבו בערבית</Prompt>
       <Card variant="soft">
         <GlossableHebrew text={exercise.promptHe} variant="heBody" style={{ textAlign: 'auto' }} />
       </Card>
-      <TypingField allowModes disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
+      <TypingField allowModes={canTranslit(exercise, gender)} disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
     </View>
   );
 }
 
 /** listen_type: hear it, type what you heard (Arabic or transliteration). */
-export function ListenType({ exercise, onAnswerChange, disabled, onSubmit, onCantListen, hideSlowAudio }: ExerciseProps<'listen_type'>) {
+export function ListenType({ exercise, gender, onAnswerChange, disabled, onSubmit, onCantListen, hideSlowAudio }: ExerciseProps<'listen_type'>) {
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.audio);
   return (
@@ -121,7 +126,7 @@ export function ListenType({ exercise, onAnswerChange, disabled, onSubmit, onCan
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
         )}
       </View>
-      <TypingField allowModes disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
+      <TypingField allowModes={canTranslit(exercise, gender)} disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} />
       <CantListenButton onPress={onCantListen} disabled={disabled} />
     </View>
   );

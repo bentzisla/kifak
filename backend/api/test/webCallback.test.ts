@@ -143,12 +143,12 @@ describe("POST /v1/auth/google/web-callback", () => {
 
   it("answers a bad credential with a 401 page that echoes nothing and creates no account", async () => {
     const c = client();
-    for (const make of [
-      () => googleToken({ email_verified: false, email: "secret.person@example.com", name: "Secret Person" }),
-      () => googleToken({ aud: "someone-else.apps.googleusercontent.com" }),
-      () => googleToken({}, { signWith: "attacker" }),
-      async () => "not-a-jwt",
-    ]) {
+    for (const [make, back] of [
+      [() => googleToken({ email_verified: false, email: "secret.person@example.com", name: "Secret Person" }), "/account?signInError=unverified"],
+      [() => googleToken({ aud: "someone-else.apps.googleusercontent.com" }), "/account?signInError=1"],
+      [() => googleToken({}, { signWith: "attacker" }), "/account?signInError=1"],
+      [async () => "not-a-jwt", "/account?signInError=1"],
+    ] as const) {
       const idToken = await make();
       const res = await post(c, { credential: idToken, g_csrf_token: "t" }, { cookie: "g_csrf_token=t" });
       expect(res.status).toBe(401);
@@ -158,7 +158,8 @@ describe("POST /v1/auth/google/web-callback", () => {
       expect(res.text).not.toContain("<script");
       for (const leak of ["secret.person", "Secret Person", idToken.slice(5, 25)]) expect(res.text).not.toContain(leak);
       expect(res.headers.get("content-security-policy")).not.toContain("script-src");
-      expect(res.text).toContain("/account?signInError=1");
+      // The unverified email has its own message in the app; every other failure is the generic one.
+      expect(res.text).toContain(back);
     }
     // The account of the first (unverified) token was never created.
     const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE email = 'secret.person@example.com'").first<{ n: number }>();

@@ -9,7 +9,12 @@ import type { CardJson, Grade } from '../srs/fsrs';
 /** `'lesson:u01.l1'` | `'checkpoint:u05'` | `'unittest:u12'`. Stored instead of an index so content updates cannot move a learner. */
 export type StepId = string;
 
-/** One graded item inside a finished session. `at` is when it was answered (ISO UTC). */
+/**
+ * One graded item inside a finished session. `at` is when it was answered (ISO UTC).
+ * `latencyMs`, `kind` and `skill` are part of the wire format (`@app/sync-protocol`) but the app does not write them:
+ * a session grades an item once, from every exercise that touched it, so there is no single kind, skill or time to
+ * report (audit C6). `replayCard` reads `latencyMs` only to order reviews that share an instant.
+ */
 export type ReviewEntry = {
   itemId: string;
   grade: Grade;

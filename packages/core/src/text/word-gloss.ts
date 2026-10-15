@@ -4,6 +4,7 @@ import { normalizeTranslit } from '../answer-match/translit';
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
 import { allForms, resolveGender } from '../engine/answers';
 import { heG } from './gendered';
+import { HEBREW_MARKS } from './hebrew';
 
 /**
  * Tap-to-gloss for a single Arabic word the learner is reading.
@@ -38,11 +39,9 @@ export interface GlossConceal {
   arabic?: readonly string[];
 }
 
-const HE_MARKS = /[֑-ֽֿ-ׇ]/g;
-
 /** Hebrew meaning comparison: niqqud and punctuation stripped, spacing collapsed. ק and כ stay distinct. */
 export function normalizeGlossHe(s: string): string {
-  return s.replace(HE_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  return s.replace(HEBREW_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 
 interface Hit {
@@ -303,7 +302,15 @@ export function glossConcealFor(exercise: Exercise, gender: Gender): GlossConcea
       return { meanings: [], translits: [...exercise.answers] };
     case 'type_ar':
     case 'listen_type':
-      return { meanings: [], translits: [...(exercise.answersTranslit ?? [])], arabic: [...exercise.answers] };
+      return {
+        meanings: [],
+        translits: [...(exercise.answersTranslit ?? [])],
+        // Every accepted form, including the per-gender ones (the learner's own gender picks which one is asked for).
+        arabic: [
+          ...exercise.answers,
+          ...(exercise.kind === 'type_ar' ? [...(exercise.answersByGender?.m ?? []), ...(exercise.answersByGender?.f ?? [])] : []),
+        ],
+      };
     case 'tile_build':
       return { meanings: [], translits: [], arabic: arabicForms(exercise.answer) };
     case 'translate_select':

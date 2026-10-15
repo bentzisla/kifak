@@ -2,11 +2,13 @@ import type { KeepReason } from '@app/core';
 import type { StateCreator } from 'zustand';
 
 import { onContentChanged } from '../content';
+import type { Connection } from '../packs/connection';
 import {
   bindContentSync,
   handleContentChanged,
   refreshContent,
   removeDownloadedUnit,
+  retryWaitingDownloads,
   scheduleContentRefresh,
   setDownloadOnCellular,
   type RefreshContentOptions,
@@ -61,6 +63,8 @@ export type ContentSlice = {
    * the `record*Result` actions call it; screens do not need to.
    */
   scheduleContentRefresh(now?: Date): void;
+  /** The connection changed (the root layout listens): starts the downloads that waited for the network or for Wi-Fi, if it lets them. */
+  retryWaitingDownloads(connection: Connection): void;
 };
 
 let subscribed = false;
@@ -85,5 +89,6 @@ export const createContentSlice: StateCreator<AppState, [], [], ContentSlice> = 
     removeDownloadedUnit: (unitId) => removeDownloadedUnit(unitId),
     setDownloadOnCellular: (on) => setDownloadOnCellular(on),
     scheduleContentRefresh: (now) => scheduleContentRefresh(now),
+    retryWaitingDownloads: (connection) => retryWaitingDownloads(connection),
   };
 };

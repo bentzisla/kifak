@@ -11,7 +11,7 @@ items:
   pos: particle
   msaContrast:
     ar: يوجد
-    note: '`يوجد` נשמע כמו כתבה/שלט'
+    note: '{ar:يوجد} נשמע כמו כתבה/שלט'
   audio:
   - voiceId: samira
     file: w.fi.samira.m4a
@@ -169,7 +169,7 @@ items:
   - יש לי ___
   msaContrast:
     ar: لدي
-    note: '`لدي` נשמע ספרותי; בדיבור תמיד عند'
+    note: '{ar:لدي} נשמע ספרותי; בדיבור תמיד عند'
   audio: []
   introducedIn: u04.l2
   tags:
@@ -520,13 +520,13 @@ items:
   tags:
   - u04
   reviewStatus: draft
-# Native 2026-10-03: both tilifōn and talafōn are heard. Taught form stays תִּלִפוֹן.
+# Native 2026-10-03: both tilifōn and talafōn are heard. Taught form stays תִלִפוֹן.
 - id: w.telefon
   kind: word
   importance: 3
   text:
     ar: تلفون
-    heTranslit: תִּלִפוֹן
+    heTranslit: תִלִפוֹן
   he:
   - טלפון
   hearAlso:

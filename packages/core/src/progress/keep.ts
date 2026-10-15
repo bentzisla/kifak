@@ -1,6 +1,6 @@
 import { parseStepId } from '../sync/stepId';
 import type { StepId } from '../sync/types';
-import { unitIdOfLessonId, type PathStep } from './path';
+import { unitIdOfLessonId, unitOfStep, type PathStep } from './path';
 
 /*
  * Keep-local policy of the downloaded content packs (ADR 0007 §4, docs/screens/offline-storage.md §5): which units the
@@ -30,11 +30,6 @@ export interface KeepInput {
 export interface KeepEntry {
   unitId: string;
   reason: KeepReason;
-}
-
-/** The unit a path step belongs to. */
-export function unitOfStep(step: PathStep): string | undefined {
-  return step.kind === 'checkpoint' ? step.unitId : unitIdOfLessonId(step.lessonId);
 }
 
 /** Unit ids of the path in course order, each once. */

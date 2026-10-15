@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'UTC' }] }));
 
-import { idN, session } from '../eventLogContract';
+import { idN, session } from '../testing/eventLogContract';
 import { useAppStore } from '../store';
 import {
   MAX_RATE_LIMIT_RETRIES,
@@ -15,7 +15,7 @@ import {
 } from '../store/syncRuntime';
 import { configureStores, getRepo } from '../stores';
 import { fakeLocalStorage } from '../testing/fakeLocalStorage';
-import { FakeServer } from './fakeServer';
+import { FakeServer } from '../testing/fakeServer';
 import { SyncTransportError, type SyncContext, type SyncTransport } from './transport';
 
 /*

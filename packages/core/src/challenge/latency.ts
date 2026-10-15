@@ -1,4 +1,5 @@
 import type { Exercise } from '@app/content-schema';
+import { PRODUCTION_KINDS } from './skills';
 
 /**
  * Latency-aware grading (ADR 0008 §5). The UI passes `shownAt` / `answeredAt` (ms epoch); a first-try correct answer
@@ -13,13 +14,8 @@ export const HARD_ABOVE_MEDIAN = 2.5;
 /** A first-try correct choice answer after more than this many ms -> `hard`, even without a median. */
 export const CHOICE_HARD_MS = 12_000;
 
-/** Kinds where the learner builds or types Arabic: they can be graded `easy` when fast. */
-export const LATENCY_PRODUCTION_KINDS: ReadonlySet<Exercise['kind']> = new Set<Exercise['kind']>([
-  'tile_build',
-  'type_ar',
-  'type_translit',
-  'listen_type',
-]);
+/** Kinds where the learner builds or types Arabic (`PRODUCTION_KINDS`): they can be graded `easy` when fast. */
+export const LATENCY_PRODUCTION_KINDS: ReadonlySet<Exercise['kind']> = PRODUCTION_KINDS;
 
 /** Kinds where the learner picks one option: they are `hard` after `CHOICE_HARD_MS` even without a median. */
 export const LATENCY_CHOICE_KINDS: ReadonlySet<Exercise['kind']> = new Set<Exercise['kind']>([

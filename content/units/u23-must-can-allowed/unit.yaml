@@ -82,7 +82,7 @@ newItems:
 - c.abl_elmaw3ed_bnuss_sa3a
 - c.shu_laazem_a3mal
 grammarTip:
-  titleHe: צריך = لازم
+  titleHe: צריך = {ar:لازم}
   bodyHe: |-
     בעברית אומרים "צריך ללכת" וגם "אני צריך ללכת".
     בערבית {ar:لازم} אינה משתנה. הפועל שאחריה מתאים למי שצריך.

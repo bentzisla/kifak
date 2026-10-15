@@ -6,6 +6,7 @@ import { toLocalDay, type LevelSection } from '@app/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { course, deviceTimeZone, getUnit } from '@/data';
+import { useNow } from '@/ui';
 
 import { useAccountStore } from '../account';
 import { useOnline } from '../account/useOnline';
@@ -35,15 +36,7 @@ export function useFriendsAccess(): { mode: FriendsMode; userId: string | null }
   return { mode: 'signed-out', userId: null };
 }
 
-/** `Date.now()` that re-renders every `everyMs`, for "updated 2 minutes ago" and the day boundary. */
-export function useNow(everyMs = 30_000): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), everyMs);
-    return () => clearInterval(id);
-  }, [everyMs]);
-  return now;
-}
+export { useNow };
 
 /** The viewer's local day (`YYYY-MM-DD`), kept current across midnight. */
 export function useToday(): string {

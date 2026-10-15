@@ -7,21 +7,28 @@
 
 import { XP_PER_GOAL_MINUTE } from './xp';
 
-export const LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2'] as const;
+export const LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Level = (typeof LEVELS)[number];
 
-/** Scale coordinate: Pre-A1 = 0, A1 = 1, A2 = 2, B1 = 3, B2 = 4; fractions are progress toward the next level. */
+/** Scale coordinate: Pre-A1 = 0, A1 = 1, A2 = 2, B1 = 3, B2 = 4, C1 = 5, C2 = 6; fractions are progress toward the next level. */
 export type LevelPosition = number;
 
 /**
  * ROUGH ESTIMATE of cumulative guided-study hours needed to reach each level, for a Hebrew speaker learning
  * spoken Levantine only (Hebrew and Arabic share a lot of roots and sounds, which helps). Pre-A1 = 0h.
- * B2 in particular also needs lots of real conversation beyond any app.
+ * B2 in particular also needs lots of real conversation beyond any app. C1 and C2 (sections 8 and 9 of the syllabus,
+ * ADR 0006) are even rougher guesses: they only keep the position and the level label moving past B2.
  */
-export const CUMULATIVE_HOURS: Record<Level, number> = { 'Pre-A1': 0, A1: 60, A2: 150, B1: 300, B2: 500 };
+export const CUMULATIVE_HOURS: Record<Level, number> = { 'Pre-A1': 0, A1: 60, A2: 150, B1: 300, B2: 500, C1: 800, C2: 1200 };
 
 /** Target level of the estimate. */
 export const TARGET_LEVEL: Level = 'B2';
+
+/**
+ * The levels the app draws as its scale: Pre-A1 up to the target. C1 and C2 exist in `LEVELS` (the position and the
+ * level label keep counting) but the learner's map stops at the goal, where the position clamps.
+ */
+export const SCALE_LEVELS: readonly Level[] = LEVELS.slice(0, LEVELS.indexOf(TARGET_LEVEL) + 1);
 
 /**
  * Calendar days before today used for pace-based time-to-B2 (idle days count as 0 so the estimate
@@ -33,8 +40,10 @@ export const PACE_MIN_ACTIVE_DAYS = 2;
 
 /**
  * Where each course section (docs/04 §5, content/course.yaml `cefr`) starts and ends on the scale.
- * 1 = Pre-A1 -> A1, 2 = A1 -> A2, 3 = A2, 4 = A2 -> B1, 5 = B1. Single-level bands are given a width so
- * progress keeps moving: A2 (section 3) covers 2 -> 2.5, then section 4 covers 2.5 -> 3 and B1 (section 5) 3 -> 3.5.
+ * 1 = Pre-A1 -> A1, 2 = A1 -> A2, 3 = A2, 4 = A2 -> B1, 5 = B1, 6 = B1+, 7 = B2, 8 = C1, 9 = C2 (ADR 0006).
+ * Single-level bands are given a width so progress keeps moving: A2 (section 3) covers 2 -> 2.5, then section 4
+ * covers 2.5 -> 3, B1 (section 5) 3 -> 3.5 and B1+ (section 6) 3.5 -> 4, which is B2 reached. The B2 section then
+ * covers B2 -> C1 (4 -> 5), the C1 section 5 -> 5.5 and the C2 section 5.5 -> 6.
  * Section 0 (sounds) is pre-level and not mapped.
  */
 export const SECTION_BANDS: Record<number, readonly [number, number]> = {
@@ -43,11 +52,15 @@ export const SECTION_BANDS: Record<number, readonly [number, number]> = {
   3: [2, 2.5],
   4: [2.5, 3],
   5: [3, 3.5],
+  6: [3.5, 4],
+  7: [4, 5],
+  8: [5, 5.5],
+  9: [5.5, 6],
 };
 
 export type LevelSection = { id: number; plannedLessons: number };
 
-/** Hours at a scale coordinate, linear between the level anchors (clamped to 0..B2). */
+/** Hours at a scale coordinate, linear between the level anchors (clamped to 0..C2). */
 export function hoursAt(position: LevelPosition): number {
   const p = Math.max(0, Math.min(LEVELS.length - 1, position));
   const lo = Math.floor(p);
@@ -110,13 +123,13 @@ export type LevelEstimate = {
   position: LevelPosition;
   /** The level reached so far (floor of the position). */
   level: Level;
-  /** The next level on the scale, or undefined at B2. */
+  /** The next level on the scale, or undefined at C2. */
   nextLevel?: Level;
   /** 0..1 progress from `level` to `nextLevel`. */
   fractionToNext: number;
   /** Lessons finished on the guided path (inputs echoed for UI). */
   completedLessons: number;
-  /** Planned lessons across mapped sections (path to ~B1+; B2 still needs outside practice). */
+  /** Planned lessons across mapped sections (to C2; B2 and beyond also need outside practice). */
   plannedLessons: number;
   /** 0..1 of cumulative study hours toward B2. */
   fractionToTarget: number;

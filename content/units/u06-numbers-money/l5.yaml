@@ -53,7 +53,7 @@ exercises:
       - speaker: user
         text:
           ar: وقدّيش العصير؟
-          heTranslit: וְאַדֵּיש אִלְעַצִיר?
+          heTranslit: וּאַדֵּיש אִלְעַצִיר?
         userTask: tile_build
         hintHe: 'שאלו: ובכמה המיץ?'
         distractors:
@@ -211,7 +211,7 @@ exercises:
     promptHe: ובכמה המיץ?
     answer:
       ar: وقدّيش العصير؟
-      heTranslit: וְאַדֵּיש אִלְעַצִיר?
+      heTranslit: וּאַדֵּיש אִלְעַצִיר?
     distractors:
       - القهوة
       - شيكل

@@ -1,24 +1,24 @@
-# ElevenLabs (Eleven v3) audio: pilot on u15.l5
+# ElevenLabs audio (Eleven v4): pilot and Section 3
 
-Status on 2026-10-14: **pilot shipped for one lesson.** The 30 lines of u15.l5 that still exist on `main` play ElevenLabs clips; the rest of the course is Azure. Switching the course needs an ADR (the audio pipeline is a documented decision in `tools/tts-azure/README.md` and `docs/02-architecture.md`). This follows the Sofelia trial (`2026-10-sofelia-tts.md`), which Ben rejected.
+Status on 2026-10-15 (end of the Section 3 session): **the model is Eleven v4 with plain spelling** (blind test, §6). ADR 0015 is **proposed and unmerged** (PR #64, branch `adr-0015-elevenlabs`); every citation of it below is to that text. Shipped, with the keys listed in `tools/tts-eleven/applied/`: u15.l5 (30 lines, **v3**, first pilot), u17 (93 of 96, v4, 1.9.2), u18 (109 of 110, 1.9.3), u19 (94 of 94, 1.9.4), u21 (132 of 133, 1.9.6), u22 (97 of 99, 1.9.7) and u23 (99 of 108, 1.9.8): 654 clips; the respelling table has 33 rows. **Where to pick up: §12.** The rest of the course is Azure. This follows the Sofelia trial (`2026-10-sofelia-tts.md`), which Ben rejected. §3 describes the first pilot, which used v3.
 
 ## 1. Setup
 
-- Model `eleven_v3`, plain Arabic spelling (the authored `ar`, not the vowelled respelling Azure gets). Output `mp3_44100_64`: 12-20 KB per line, like the Azure clips.
+- Model `eleven_v4` (the scripts' default), plain Arabic spelling (the authored `ar`, not the vowelled respelling Azure gets), with the respelling table `tools/tts-eleven/respell.json` (§6). Output `mp3_44100_64`: 12-20 KB per line, like the Azure clips. The u15.l5 pilot used `eleven_v3`.
 - Voices from the shared Voice Library, both Levantine (`ar-LB`), same creator, notice period 730 days:
   - male: Hadi N - Calm Customer Care Agent, `IYnFszSKzmym2OstwHS0`
   - female: Salma - Positive, Professional and Warm, `a1KZUXKFVFDOb33I1uqr`
 - Ben's account is on a paid plan. Library voices cannot be used through the API on the free plan (402 `paid_plan_required`), and free-plan audio is non-commercial only.
 - The key is the Windows user variable `ELEVENLABS_API_KEY` on Ben's PC; it needs the text-to-speech and voices-read permissions. Scripts read it from the process environment, so in a shell started before it was set: `$env:ELEVENLABS_API_KEY = [Environment]::GetEnvironmentVariable('ELEVENLABS_API_KEY','User')`. Never in the app or the repo.
-- Tools in `tools/tts-eleven/`: `voices.mjs` (find a voice by name, shows notice period), `pilot.mjs` (one take per line of a `lines.json` from `tools/tts-sofelia/lines.mjs`, resumable), `retake.mjs` (extra takes of chosen lines, optionally with another spelling). The listening pages were one-off scripts; clips and pages live in the gitignored `tts-samples/eleven-u15l5/`.
+- Tools in `tools/tts-eleven/` (README there; `node --test tools/tts-eleven` runs the tests): `voices.mjs` (find a voice by name, shows notice period), `pilot.mjs` (one take per line of a `lines.json` from `tools/tts-eleven/lines.mjs`, resumable), `retake.mjs` (extra takes of chosen lines, optionally with another spelling), `text.mjs` (the text both send: respelling table, `--qaf`, `--imala`; tested by `text.test.mjs`). Options: `--model`, `--text ar|ttsText`, `--respell <file>`, `--qaf`, `--imala`. A `respell.json` row with `"heard": false` is a guess; the run ends by listing the clips that used one. `page.mjs` builds the listening pages (`mark`: one clip per line with the app's clip folded under it; `pick`: several takes per line), each player with a "לאט" button for 0.75 speed. Clips and pages live in the gitignored `tts-samples/eleven-<unit>/` on Ben's PC.
 
 ## 2. Licence (checked 2026-10-13, not legal advice)
 
 - Paid plans include a commercial licence for audio generated during the subscription; apps are named as an allowed use. The licence stays after the subscription ends. Library voices come with a commercial licence for the user.
-- Open: ElevenLabs excludes "Beta Services" from the commercial licence, and v3 launched as alpha. Ask their support whether v3 output on a paid plan may be used commercially in an app before shipping it widely.
+- ElevenLabs excludes Beta Services from the commercial licence. Settled 2026-10-14: v3 left alpha in February 2026 and v4 was released as a general model on 2026-09-28, so neither is a Beta Service.
 - A library voice can be withdrawn by its creator; with a notice period, already-saved users can keep generating until it ends, and generated clips stay usable.
 
-## 3. Result (49 lines, Ben by ear)
+## 3. First pilot: u15.l5 with Eleven v3 (49 lines, Ben by ear)
 
 - Round 1, one take per line: 37 of 49 correct.
 - Problems: ة read as -a (`شبكة` as "shabaka", the course wants -e), `بدّي` as "baddi", `بحكيكِ` with the wrong first vowel, `هلّق` with a q once, an end clipped slightly, a full stop read without a pause.
@@ -26,15 +26,81 @@ Status on 2026-10-14: **pilot shipped for one lesson.** The 30 lines of u15.l5 t
 - Cost: about 1,700 characters for all rounds. Credits charged were below one per character (about 450 for round 1's 1,085 characters).
 - The 19 lines of the old u15 story no longer exist on `main` (stories rewrite), so 30 clips went in. They are listed in `tools/tts-eleven/applied/eleven-u15l5.json` (key, voice, take, authored `ar`, the text actually sent).
 
-## 4. Proposed method for the course (for the ADR)
+## 4. Method per unit (ADR 0015, not yet written)
 
-1. One take per line in plain spelling, Hadi N / Salma by voice gender.
-2. Ben listens on a page with the Azure clip next to it and marks problems.
-3. 2-4 retakes of marked lines, with respelling where the problem is a vowel or ة (`ه` with kasra on the consonant before it for -e, a vowel mark on a misread first syllable, `أ` for a glottal-stop ق).
-4. Copy the chosen take over the Azure mp3 of the same key and record it in an applied list.
+1. One take per line with `eleven_v4`, plain spelling plus the respelling table, Hadi N / Salma by voice gender.
+2. Ben listens on a page with the Azure clip next to it and marks only the bad lines, naming the wrong word when he can.
+3. Each wrong word becomes a row of the respelling table; the marked lines get 2-3 takes with the new spelling. A retake of the same text is pointless in v4 (it sounds almost the same).
+4. Copy the chosen take over the Azure mp3 of the same key and record it in the unit's applied list. A line no spelling fixes keeps Azure.
 
 About 2,400 clips, roughly 35,000 characters for one take each.
 
 ## 5. What silently puts a line back on Azure
 
-Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8): the key is `fnv1a64(voice|ttsText)` from `heTranslit`, so editing a line's `heTranslit` or voice makes a new key that `pnpm tts:generate` fills with Azure, and `--prune` deletes the ElevenLabs file; the `--revoice-*` flags overwrite existing keys with Azure. After such an edit, generate the line again and copy it in.
+Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8, historical): the key is `fnv1a64(voice|ttsText)` from `heTranslit`, so editing a line's `heTranslit` or voice makes a new key that `pnpm tts:generate` fills with Azure, and `--prune` deletes the ElevenLabs file; the `--revoice-*` flags overwrite existing keys with Azure. After such an edit, generate the line again and copy it in.
+
+## 6. Unit 17 with Eleven v4 (2026-10-14)
+
+- Blind test on u17.l1-l3 (39 lines): v3 plain 38% bad, v3 with Azure's full vowelling 59%, v4 with full vowelling 33%, **v4 plain 3%** plus four lines where an ambiguous word took the wrong form. Full vowelling makes both models slow and formal. ADR 0015 (not yet written) is to propose v4 with plain spelling.
+- Words whose plain spelling v4 reads as the wrong form go into `tools/tts-eleven/respell.json` (the word, the `heTranslit` form that triggers it, the spelling to send). `pilot.mjs --model eleven_v4 --text ar --respell tools/tts-eleven/respell.json` applies it; a leading و / ו is handled.
+- u17.l4-l6 (57 lines, made with the first two table rows): 8 bad (14%), mostly short past-tense verbs and two lines heard as MSA. With seven new table rows every retake was right except `طبخت غدا. وشربت قهوة.` (still formal).
+- **Retakes of the same text in v4 sound almost identical** (Ben: "נשמעים אותו דבר"), unlike v3. A retake helps only with a different spelling.
+- Unit result: 93 of 96 lines play ElevenLabs; 3 keep Azure (`هم كتبوا`, `سميرة كتبت رسالة`, `طبخت غدا. وشربت قهوة.`). Listed in `tools/tts-eleven/applied/eleven-u17.json`. Lines that `tools/tts-eleven/lines.mjs` lists but the app never plays (no Azure clip, not in the TTS manifest) are skipped.
+- Cost for the unit, all rounds and variants: about 4,000 characters.
+
+## 7. Unit 18 (2026-10-14)
+
+- 110 lines, first takes with the 9-word table: 6 marked (5%). Four were ق said as q or g (`السوق`, `قال`, `قلت`, `قلتي`), one `هم` as "humu", one stress on the wrong syllable (`عربيّ`).
+- One spelling per take: five lines fixed (`هُمِّهْ` with a sukun on the final ه, `عَرَبي`, `أُلْتي`, `آل`, `أُلْت`); `شفنا السوق…` kept Azure (`السوء` and `السوأ` both failed). 109 of 110 play ElevenLabs; table now 13 words.
+- New: `pilot.mjs --qaf` writes ق as أ in any word whose `heTranslit` word at the same position has no ק (only when both sides have the same number of words; table rows win). First used on u19.
+
+## 8. Unit 19 (2026-10-14)
+
+- 94 lines with the 13-word table and `--qaf`: 4 marked bad (4%) plus 2 notes. `رحت` read as "rahat"/"rehet" (3 lines), `قهوة` sent as `أهوة` read as "uhwa", `على` swallowed once, `في أكل؟` without a question's rise.
+- Fixed by one spelling each: `رُحْت`, `أَهْوِه` (both now in the table, 14 words; 28 rows on 2026-10-15, see §10), `عَلا` in that one line, `في أكل؟؟` (a doubled question mark gave the rise). All 94 lines play ElevenLabs.
+- Ben: in this unit a line starting with `أنا` or `كريم` has a noticeable pause after that word, as if after a comma. Not critical; not addressed.
+- Units 21-24 were generated ahead with the 13-word table; the 23 lines containing `رحت` or `قهوة` were remade with the new spellings before Ben heard them.
+
+- **Respelling table after the first u21 batch: 18 rows** (14 after u19). Rows 15-18 came from that batch: `هو` (huwwa) and three guesses marked `"heard": false` (`هي`, `جديدة`, `شاطرة`) that nobody had listened to yet. u21 and u22 were applied afterwards (§9, §10; 28 rows now); u23-u24 have no applied list, so none of their clips is in the app.
+
+## 9. Unit 21 (2026-10-15)
+
+- Ben stopped at line 29: **every final ة the course reads -e came out -a** (طويلة "tawila"). 66 words in this unit end in ֶה.
+- Single words, three spellings: `ِه` (kasra + ه) right in 4 of 6, `ي` and `ِة` worse. Became `--imala`; 79 lines of u21-u24 were remade.
+- In sentences `ِه` failed: v4 added "-hu" to every such word or said "-i" (`لطيفِه` "latifi"). With a sukun, **`ِهْ`**, 6 of 7 sentences were right; `--imala` now writes `ِهْ` (`text.mjs`, tests updated). 37 lines of u22-u24 were remade again.
+- Arrows in a comparison table were read as the word for arrow; `text.mjs` now sends ← as a comma.
+- Other fixes: `وَلَد` (read "wilid"), `البيتْ … والبابْ` in one line (an added "-u"), `شاطْرِهْ` and `جْدِيدِهْ` in the table. `ولونها` stayed "w-lonuha" in four spellings; that line keeps Azure.
+- A name or `أنا` at the start of a line is often followed by a pause, as if after a comma (u19, u21). Not addressed.
+- Result: 132 of 133 lines play ElevenLabs. Table: 19 rows.
+
+## 10. Unit 22 (2026-10-15)
+
+- 99 lines: 5 marked bad and 10 notes (15%), nearly all one frequent word each: `كان` "kana", `كنت` "kuntu", `كل` "kill", `بروح` "baruh", `كيف` "kifa", `القدس` "il-ads" (after `--qaf`), `متأخّر`, `وقت` (as `وأت`) like English "what", `قرية` (as `أريِهْ`) "arih", `الاجتماع` "-hu".
+- Two rounds of one spelling per take: `كانْ`, `كُنتْ`, `كول`, `بْروح`, `كِيفْ`, `الأُدْس`, `مِتْأَخَّر`, `وَءْت`, `أَرْيِهْ` went into the table (28 rows). `الاجتماع` kept the "-hu" in three spellings and its row was dropped; `كان بيشتغل` kept "kana" in three.
+- Result: 97 of 99 lines play ElevenLabs; those two keep Azure.
+
+## 11. Unit 23 (2026-10-15)
+
+- 108 lines, first takes with the 19-row table: no line marked bad, 16 notes. Frequent: `أم` (in أم سمير) as "am", "amm" or "imm" (8 lines), `بدّك`/`بدِّك` as "biddek", `سخونة` "skhune", `تعمل` "ta'mal", `قبل` (as `أبل`) like English "apple", `توقّف`. Two lines had odd pauses with right pronunciation (kept).
+- One take with new rows: `سُخونِهْ`, `تِعْمَل`, `أَبْل`, `تْوَأَّف` worked; `هِيِّهْ` was right (a long pause after it). `أُمّ` gave "ummu" in 6 of 8 lines; `بِدَّكْ` / `بِدِّكْ` still "biddek".
+- Result: 99 of 108 lines play ElevenLabs; 9 keep Azure (the six `أم سمير` lines that failed, `شو بدّك` m and f, and `أم سمير في البيت. هي تعبانة.`). Table: 33 rows, one unheard guess (`أم`, next try `أُمْ`).
+- `page.mjs` now builds the pages, with a 0.75-speed button per player (Ben, 2026-10-15).
+
+## 12. Where we stopped, and what is next
+
+Ben stopped the run after u23 (2026-10-15): "don't go on to other units for now".
+
+Done: §11 status line. Section 3 is moved except u20 and u24.
+
+Not done, in the order Ben set (Section 3 first, u21-u24, then back):
+
+1. **u24**: generated (93 lines in `tts-samples/eleven-u24/v4-plain/`, made with the table as of u22; one line remade after u22) but **not heard**. Before listening, remake the lines whose text changed with the u23 rows (compare `textOf` with and without them, delete those mp3s, rerun `pilot.mjs`), then `page.mjs mark`.
+2. **u20**: nothing generated. List its lines with `node --experimental-strip-types --no-warnings tools/tts-eleven/lines.mjs u20` (whole unit), skip keys already in `applied/`, run `pilot.mjs ... --text ar --respell tools/tts-eleven/respell.json --qaf --imala`.
+3. **Open lines that kept Azure** (one more spelling each, then give up): `أم` with `أُمْ` (7 lines in u23), `بدّك` / `بدِّك` (u23 l78-79), `كان بيشتغل` (u22), `كان الاجتماع ساعتين؟` (u22, `الاجتماع` "-hu"), `ولونها` (u21), `شفنا السوق…` (u18), the three u17 lines (`هم كتبوا`, `سميرة كتبت رسالة`, `طبخت غدا. وشربت قهوة.`). The keys are the lines of each unit's `lines.json` that are missing from its applied list.
+4. **Re-check u17-u19 for -e endings**: they were made before `--imala` existed, so most final ة the course reads -e were probably said -a and not marked. Remake only the lines whose text changes under the current rules (same diff method as item 1) and give Ben a short `mark` page.
+5. **u15.l5** still plays the v3 pilot clips; redo with v4 when Section 2 is moved.
+6. **ADR 0015** (PR #64): Ben has not yet accepted it. When he does: mark it accepted, merge it, update `docs/02-architecture.md` (Audio row) and `tools/tts-azure/README.md`, and note the step-down rule's numbers so far (first-take marks: u17 3-14%, u18 5%, u19 4%, u21 high until `--imala`, u22 15%, u23 15% notes).
+7. **Sections 0-2** after Section 3, if Ben wants (ADR 0015 §5).
+8. **Known, not addressed**: a pause after a name or `أنا` at the start of a line (u19, u21, u23); question intonation once needed `؟؟`.
+
+How a unit goes (what this session did each time): `lines.mjs <unit>` → `pilot.mjs` → `page.mjs mark` → Ben pastes the marked lines → new table rows (`"heard": false` until a clip with them is accepted) → `retake.mjs` with the options (one take per spelling; v4 retakes of the same text sound the same) → `page.mjs pick` → copy the chosen takes over `apps/mobile/assets/audio/tts/<key>.mp3`, write `applied/eleven-<unit>.json` (key, gender, voice, model, take, `ar`, `sent`), plan section, version bump and changelog line, `build-content` (0 missing clips) and `node --test tools/tts-eleven`, PR, merge.

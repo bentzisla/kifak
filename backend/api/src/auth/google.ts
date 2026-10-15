@@ -15,7 +15,7 @@ export type GoogleIdentity = {
 
 export type GoogleVerdict =
   | { ok: true; identity: GoogleIdentity }
-  | { ok: false; status: 401 | 503; code: "invalid_token" | "auth_not_configured" | "auth_unavailable" };
+  | { ok: false; status: 401 | 503; code: "invalid_token" | "email_not_verified" | "auth_not_configured" | "auth_unavailable" };
 
 /** Google's two documented spellings of the issuer. */
 const GOOGLE_ISSUERS = ["accounts.google.com", "https://accounts.google.com"];
@@ -35,8 +35,11 @@ export function parseClientIds(raw: string | undefined): string[] {
  * Verifies a Google OpenID Connect ID token (ADR 0007 §1): signature against Google's keys (RS256 only), `iss`,
  * `aud` is one of our client ids, `exp` is present and in the future, and the email is verified.
  *
- * `reason` of a failure is deliberately coarse: the caller must not tell a client why a token was refused beyond
- * "invalid", and nothing from the token (claims, email, name) is ever put in an error or a log line.
+ * `code` of a failure is deliberately coarse: a token that fails any check of where it comes from (signature, issuer,
+ * audience, expiry, subject) is only "invalid". One exception: a genuine token of ours whose email Google has not
+ * verified is `email_not_verified`, so the app can tell the learner what to fix; it is decided only after every other
+ * check passed, so it says nothing about a forged token. Nothing from the token (claims, email, name) is ever put in
+ * an error or a log line.
  */
 export async function verifyGoogleIdToken(
   idToken: string,
@@ -54,7 +57,7 @@ export async function verifyGoogleIdToken(
     });
     if (typeof payload.sub !== "string" || !payload.sub || payload.sub.length > 255) return invalid();
     // Strictly boolean true: an unverified address must never create or sign in to an account.
-    if (payload["email_verified"] !== true) return invalid();
+    if (payload["email_verified"] !== true) return { ok: false, status: 401, code: "email_not_verified" };
     const email = payload["email"];
     if (typeof email !== "string" || !email || email.length > 320) return invalid();
     return { ok: true, identity: { sub: payload.sub, email, givenName: payload["given_name"], name: payload["name"], picture: payload["picture"] } };

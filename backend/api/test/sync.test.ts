@@ -399,9 +399,11 @@ describe("a device's own events are not echoed back", () => {
     const c = client();
     const a = await c.signIn();
     await c.syncOk(a.bearer, { deviceId: "phone", push: [prefsEvent()] });
-    const res = await c.syncOk(a.bearer, { deviceId: "phone", cursor: "999999" });
+    // At the head, the cursor stays; one ahead of the head is reset to 0 (see auditFixes.test.ts, B6).
+    const head = String(await headSeq(a.user.id));
+    const res = await c.syncOk(a.bearer, { deviceId: "phone", cursor: head });
     expect(res.pull).toEqual([]);
-    expect(res.cursor).toBe("999999");
+    expect(res.cursor).toBe(head);
   });
 });
 
@@ -560,7 +562,10 @@ describe("D1 cost (free tier: 100k rows written and 5M rows read a day)", () => 
     meter.reset();
     const caught = await c.syncOk(a.bearer, { cursor: null });
     expect(caught.pull).toHaveLength(180);
-    expect(meter.total.rowsRead).toBeLessThanOrEqual(5 + 2 * 180 + 2); // measured 365 = 5 + 2n: the newest-seq read adds nothing visible
+    // Measured 907 = 5 + 5n: 2 per event for the index and table reads, and 3 more for the running byte total that cuts
+    // the page by bytes inside SQL (B13), which D1 bills as reads of its temporary b-tree. That buys never reading more
+    // than the 2 MB budget plus one event into the Worker; a page is 500 events at most, so about 2,500 reads.
+    expect(meter.total.rowsRead).toBeLessThanOrEqual(5 + 5 * 180 + 2);
     expect(meter.total.calls).toBeLessThanOrEqual(2);
 
     // One more finished session: its event row and the stats row. 5 rows for the event (table, id, (user, seq) and

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { newCard, reviewPressure } from '../srs';
 import {
-  REVIEW_DUE_THRESHOLD, completeStep, continueAction, continueLabel, dailyGoalProgress, dailyGoalXp,
-  dayDiff, displayStreak, emptyStreak, lessonOrdinal, lessonXp, recordActivity, reviewXp, stepStatus,
+  completeStep, continueAction, continueLabel, dailyGoalProgress, dailyGoalXp,
+  dayDiff, displayStreak, emptyStreak, lessonOrdinal, recordActivity, stepStatus,
   toLocalDay, unitIdOfLessonId, xpOnDay,
   type PathStep, type StreakState,
 } from './index';
@@ -54,13 +53,6 @@ describe('streak', () => {
 });
 
 describe('xp', () => {
-  it('lesson XP with perfect bonus, never reduced', () => {
-    expect(lessonXp({ accuracy: 1 })).toBe(15);
-    expect(lessonXp({ accuracy: 0.9 })).toBe(10);
-    expect(lessonXp({ accuracy: 0.9, speakCount: 3 })).toBe(16);
-    expect(lessonXp({ accuracy: 0.5 })).toBe(10);
-    expect(reviewXp()).toBe(10);
-  });
   it('xpOnDay and daily goal', () => {
     const log = [
       { amount: 10, source: 'lesson' as const, localDay: '2026-05-01' },
@@ -94,52 +86,20 @@ describe('path', () => {
     expect(completeStep({ nextIndex: 4 }, 4, path)).toEqual({ nextIndex: 4 });
   });
   it('Continue priority', () => {
-    expect(REVIEW_DUE_THRESHOLD).toBe(10);
-    expect(continueAction({ path, state: { nextIndex: 1 }, dueReviewCount: 9 })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
-    expect(continueAction({ path, state: { nextIndex: 1 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
-    expect(continueAction({ path, state: { nextIndex: 2 }, dueReviewCount: 0 })).toEqual({ kind: 'checkpoint', unitId: 'u01' });
-    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0 })).toEqual({ kind: 'finished' });
-    expect(continueAction({ path, state: { nextIndex: 2 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
-    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 10 })).toEqual({ kind: 'review' });
+    expect(continueAction({ path, state: { nextIndex: 1 } })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
+    expect(continueAction({ path, state: { nextIndex: 2 } })).toEqual({ kind: 'checkpoint', unitId: 'u01' });
+    expect(continueAction({ path, state: { nextIndex: 4 } })).toEqual({ kind: 'finished' });
   });
   it('Continue starts the section refresh while its gate is closed, even at the end of the path (ADR 0009 §3)', () => {
     const closed = { kind: 'refresh', sectionId: 1, stepId: 'checkpoint:u01', count: 3, endOfPath: false } as const;
-    expect(continueAction({ path, state: { nextIndex: 3 }, dueReviewCount: 0, sectionRefresh: closed })).toEqual({ kind: 'refresh', sectionId: 1, count: 3 });
-    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0, sectionRefresh: { ...closed, endOfPath: true } })).toEqual({ kind: 'refresh', sectionId: 1, count: 3 });
-    expect(continueAction({ path, state: { nextIndex: 3 }, dueReviewCount: 0, sectionRefresh: { kind: 'open' } })).toEqual({ kind: 'lesson', lessonId: 'u02.l1' });
+    expect(continueAction({ path, state: { nextIndex: 3 }, sectionRefresh: closed })).toEqual({ kind: 'refresh', sectionId: 1, count: 3 });
+    expect(continueAction({ path, state: { nextIndex: 4 }, sectionRefresh: { ...closed, endOfPath: true } })).toEqual({ kind: 'refresh', sectionId: 1, count: 3 });
+    expect(continueAction({ path, state: { nextIndex: 3 }, sectionRefresh: { kind: 'open' } })).toEqual({ kind: 'lesson', lessonId: 'u02.l1' });
     expect(continueLabel({ kind: 'refresh', sectionId: 1, count: 3 })).toEqual({
       caption: 'רענון סוף הסקשן',
       detail: '3 מילים שלא תרגלתם מזמן',
       accessibilityLabel: 'המשך, רענון סוף הסקשן, 3 מילים שלא תרגלתם מזמן',
     });
-  });
-  it('Continue uses reviewPressure instead of dueReviewCount when given (ADR 0008 §2)', () => {
-    const at1 = { path, state: { nextIndex: 1 } };
-    // Pressure below the threshold wins over a high due count (many rare words are due).
-    expect(continueAction({ ...at1, dueReviewCount: 20, reviewPressure: 9.9 })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
-    // Pressure at the threshold wins over a low due count (a few core words are due).
-    expect(continueAction({ ...at1, dueReviewCount: 5, reviewPressure: 10 })).toEqual({ kind: 'review' });
-    expect(continueAction({ ...at1, dueReviewCount: 0, reviewPressure: REVIEW_DUE_THRESHOLD })).toEqual({ kind: 'review' });
-    // A pressure of 0 is a value, not "absent".
-    expect(continueAction({ ...at1, dueReviewCount: 50, reviewPressure: 0 })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
-    // Absent: dueReviewCount as before.
-    expect(continueAction({ ...at1, dueReviewCount: 10, reviewPressure: undefined })).toEqual({ kind: 'review' });
-    expect(continueAction({ ...at1, dueReviewCount: 9, reviewPressure: undefined })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
-    // Finished path + pressure: still a review.
-    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0, reviewPressure: 10 })).toEqual({ kind: 'review' });
-    expect(continueAction({ path, state: { nextIndex: 4 }, dueReviewCount: 0, reviewPressure: 3 })).toEqual({ kind: 'finished' });
-  });
-  it('Continue with real review pressure: 5 core words due start a review, 12 rare ones do not', () => {
-    const now = new Date('2026-06-01T08:00:00Z');
-    const due = (n: number, prefix: string) =>
-      Array.from({ length: n }, (_, i) => ({ itemId: `${prefix}${i}`, card: { ...newCard(now), due: now.toISOString() } }));
-    const core = due(5, 'core');
-    const rare = due(12, 'rare');
-    const importanceOf = (id: string) => (id.startsWith('core') ? 1 : 5);
-    const pressure = (s: typeof core) => reviewPressure(s, now, importanceOf);
-    const at1 = { path, state: { nextIndex: 1 } };
-    expect(continueAction({ ...at1, dueReviewCount: core.length, reviewPressure: pressure(core) })).toEqual({ kind: 'review' });
-    expect(continueAction({ ...at1, dueReviewCount: rare.length, reviewPressure: pressure(rare) })).toEqual({ kind: 'lesson', lessonId: 'u01.l2' });
   });
   it('lessonOrdinal from path ids', () => {
     expect(lessonOrdinal('u01.l1')).toBe(1);
@@ -180,10 +140,7 @@ describe('path', () => {
       detail: 'יחידה 1 · שלום! מה נשמע?',
       accessibilityLabel: 'המשך, אתגר דיבור, יחידה 1 · שלום! מה נשמע?',
     });
-    expect(continueLabel({ kind: 'review' })).toEqual({
-      caption: 'חזרה קצרה',
-      accessibilityLabel: 'המשך, חזרה קצרה',
-    });
+    expect(continueLabel({ kind: 'refresh', sectionId: 1, count: 1 })!.detail).toBe('מילה אחת שלא תרגלתם מזמן');
     expect(continueLabel({ kind: 'finished' })).toBeNull();
   });
 });

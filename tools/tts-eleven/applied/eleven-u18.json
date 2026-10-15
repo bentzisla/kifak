@@ -1,0 +1,983 @@
+[
+ {
+  "key": "680450edf1fa4693",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين رحت؟",
+  "sent": "وين رحت؟"
+ },
+ {
+  "key": "035d3778eff673fa",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين رحتي؟",
+  "sent": "وين رحتي؟"
+ },
+ {
+  "key": "8d02397d1a557e7a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راح على",
+  "sent": "راح على"
+ },
+ {
+  "key": "498db125caf4c0ee",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راحت على",
+  "sent": "راحت على"
+ },
+ {
+  "key": "25ff26d49ccca703",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راح",
+  "sent": "راح"
+ },
+ {
+  "key": "efba3f27462bfa26",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راحت",
+  "sent": "راحت"
+ },
+ {
+  "key": "23c6e5622d829252",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحتي",
+  "sent": "رحتي"
+ },
+ {
+  "key": "2f9844af8a22d38f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحنا",
+  "sent": "رحنا"
+ },
+ {
+  "key": "f9a7b2274c282b02",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راحوا",
+  "sent": "راحوا"
+ },
+ {
+  "key": "4080c2b259d4bdfe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو راح على الشغل.",
+  "sent": "هو راح على الشغل."
+ },
+ {
+  "key": "aa8f995649912370",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي راحت على حيفا.",
+  "sent": "جودي راحت على حيفا."
+ },
+ {
+  "key": "ed01b074b652102a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إحنا رحنا على حيفا.",
+  "sent": "إحنا رحنا على حيفا."
+ },
+ {
+  "key": "1b78d9086ffc36fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي راحت على حيفا",
+  "sent": "جودي راحت على حيفا"
+ },
+ {
+  "key": "ab7a0b9b2fe01f24",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو راح على الشغل",
+  "sent": "هو راح على الشغل"
+ },
+ {
+  "key": "ad4e8acb09ec3eed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحت على البيت",
+  "sent": "رحت على البيت"
+ },
+ {
+  "key": "caf899515cae746e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راح على البيت",
+  "sent": "راح على البيت"
+ },
+ {
+  "key": "124b68da34a4a4a3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحتي على البيت",
+  "sent": "رحتي على البيت"
+ },
+ {
+  "key": "d8d830659e333a6f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجا من",
+  "sent": "إجا من"
+ },
+ {
+  "key": "8b1dc79435ee6ea9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجت من",
+  "sent": "إجت من"
+ },
+ {
+  "key": "14fa9ce2d0962571",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجا",
+  "sent": "إجا"
+ },
+ {
+  "key": "14fa97e2d0961cf2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجت",
+  "sent": "إجت"
+ },
+ {
+  "key": "ef370598dabca885",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيت",
+  "sent": "جيت"
+ },
+ {
+  "key": "5a1284b65b4dc79f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيتي",
+  "sent": "جيتي"
+ },
+ {
+  "key": "d0d2f00bb42563fa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جينا",
+  "sent": "جينا"
+ },
+ {
+  "key": "1fc19ae2d74b333e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجوا",
+  "sent": "إجوا"
+ },
+ {
+  "key": "04434f1038af8b91",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم إجا من الشغل.",
+  "sent": "كريم إجا من الشغل."
+ },
+ {
+  "key": "3213a367e70c655f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي إجت من الناصرة.",
+  "sent": "جودي إجت من الناصرة."
+ },
+ {
+  "key": "9576cde6eaf2f24e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا جيت من عكّا.",
+  "sent": "أنا جيت من عكّا."
+ },
+ {
+  "key": "c6e29ee4943eff8b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي إجت من الناصرة",
+  "sent": "جودي إجت من الناصرة"
+ },
+ {
+  "key": "ddeda528a4e97385",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم إجا من الشغل",
+  "sent": "كريم إجا من الشغل"
+ },
+ {
+  "key": "501b28f5c9d06ae3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إحنا جينا من الشغل",
+  "sent": "إحنا جينا من الشغل"
+ },
+ {
+  "key": "9dc1a18c711d6c9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا جيت من الناصرة",
+  "sent": "أنا جيت من الناصرة"
+ },
+ {
+  "key": "460f0031009d532c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هم إجوا من حيفا.",
+  "sent": "هُمِّهْ إجوا من حيفا."
+ },
+ {
+  "key": "b485f710aefe239f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هي إجت من البيت.",
+  "sent": "هي إجت من البيت."
+ },
+ {
+  "key": "7b7421aebd3ffdfe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راح · راحت · رحت · رحتي · رحنا · راحوا · شاف · شفت · شافت · إجا · إجت · جيت · حكى · حكت · حكيت · قال · قلت · نام · نمت · صار · صرت",
+  "sent": "راح · راحت · رحت · رحتي · رحنا · راحوا · شاف · شفت · شافت · إجا · إجت · جيت · حكى · حكت · حكيت · قال · قلت · نام · نمت · صار · صرت"
+ },
+ {
+  "key": "c43e044e195cef9e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو شفت؟",
+  "sent": "شو شفت؟"
+ },
+ {
+  "key": "a3fa594a2aeb2e73",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو شفتي؟",
+  "sent": "شو شفتي؟"
+ },
+ {
+  "key": "d6154ab0282c20d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شاف",
+  "sent": "شاف"
+ },
+ {
+  "key": "6d74831d22ce2172",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفت",
+  "sent": "شفت"
+ },
+ {
+  "key": "7eb85f2c81fe6074",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شافت",
+  "sent": "شافت"
+ },
+ {
+  "key": "1e52c3f86a807445",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفنا",
+  "sent": "شفنا"
+ },
+ {
+  "key": "838b862c83a39fac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شافوا",
+  "sent": "شافوا"
+ },
+ {
+  "key": "5a33c226015adeb6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم شاف حيفا.",
+  "sent": "كريم شاف حيفا."
+ },
+ {
+  "key": "f54bd9fa4af0e88e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا شفت الباص.",
+  "sent": "أنا شفت الباص."
+ },
+ {
+  "key": "ecf299b7531ef72b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إحنا شفنا حيفا.",
+  "sent": "إحنا شفنا حيفا."
+ },
+ {
+  "key": "d06f6276f72cef5c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم شاف حيفا",
+  "sent": "كريم شاف حيفا"
+ },
+ {
+  "key": "d8ce839ac38e6214",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا شفت الباص",
+  "sent": "أنا شفت الباص"
+ },
+ {
+  "key": "048e19ebbfe3b569",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي شافت السوق",
+  "sent": "جودي شافت السوق"
+ },
+ {
+  "key": "6df908cade0ec887",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إحنا شفنا حيفا",
+  "sent": "إحنا شفنا حيفا"
+ },
+ {
+  "key": "18d5daf37f064256",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هم شافوا السوق",
+  "sent": "هُمِّه شافوا السوق"
+ },
+ {
+  "key": "0958715f31fe65be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا شفت السوق",
+  "sent": "أنا شفت السوق"
+ },
+ {
+  "key": "f61a263f14f44a28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو شاف الباص",
+  "sent": "هو شاف الباص"
+ },
+ {
+  "key": "d06393931df058bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قال",
+  "sent": "قال"
+ },
+ {
+  "key": "340520af74966838",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قلت",
+  "sent": "قلت"
+ },
+ {
+  "key": "764d3bd14326071e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قالت",
+  "sent": "قالت"
+ },
+ {
+  "key": "913f1f4a8d7c0053",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قلنا",
+  "sent": "قلنا"
+ },
+ {
+  "key": "8113eed149da957a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قالوا",
+  "sent": "قالوا"
+ },
+ {
+  "key": "b76c1a2fb42801ed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حكيت",
+  "sent": "حكيت"
+ },
+ {
+  "key": "5c03308153c1f78f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حكى",
+  "sent": "حكى"
+ },
+ {
+  "key": "420d1fdd3c8f10bd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم قال: أنا رحت.",
+  "sent": "كريم قال: أنا رحت."
+ },
+ {
+  "key": "72d8aea8af413453",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قال: أنا رحت.",
+  "sent": "قال: أنا رحت."
+ },
+ {
+  "key": "25df3d8b625eca38",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم قال: رحت.",
+  "sent": "كريم قال: رحت."
+ },
+ {
+  "key": "8bf7ac9cd381f2d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قلت: منيح.",
+  "sent": "أنا قلت: منيح."
+ },
+ {
+  "key": "81709fc711cc6d72",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا حكيت عربيّ.",
+  "sent": "أنا حكيت عربيّ."
+ },
+ {
+  "key": "b73a593771324f86",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي حكت عبريّ.",
+  "sent": "جودي حكت عبريّ."
+ },
+ {
+  "key": "696fd1b1a6190be1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم قال: أنا رحت",
+  "sent": "كريم قال: أنا رحت"
+ },
+ {
+  "key": "3e1533c4b039334c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي حكت عبريّ",
+  "sent": "جودي حكت عبريّ"
+ },
+ {
+  "key": "280a4d01a277efe8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا حكيت عربيّ",
+  "sent": "أنا حكيت عَرَبي"
+ },
+ {
+  "key": "3ad76faf258fe4c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قلت: منيح",
+  "sent": "أنا قلت: منيح"
+ },
+ {
+  "key": "4ccae3e37774601b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو قال كريم؟",
+  "sent": "شو قال كريم؟"
+ },
+ {
+  "key": "565acc39b7f70ba8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نمت",
+  "sent": "نمت"
+ },
+ {
+  "key": "78e4a903369b473f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نامت",
+  "sent": "نامت"
+ },
+ {
+  "key": "1ea0ce1e295714c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نمنا",
+  "sent": "نمنا"
+ },
+ {
+  "key": "9faf024e88980049",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صرت",
+  "sent": "صرت"
+ },
+ {
+  "key": "c9e861975fe287b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صارت",
+  "sent": "صارت"
+ },
+ {
+  "key": "7f67ae64375c7277",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار؟",
+  "sent": "شو صار؟"
+ },
+ {
+  "key": "21f76aabc0a5543f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا نمت.",
+  "sent": "أنا نمت."
+ },
+ {
+  "key": "e5b1fb62c1b187af",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي نامت المسا.",
+  "sent": "جودي نامت المسا."
+ },
+ {
+  "key": "eb4284bb2833dd9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي صارت مبسوطة.",
+  "sent": "جودي صارت مبسوطة."
+ },
+ {
+  "key": "7cd3daab18cf45da",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي صارت مبسوطة",
+  "sent": "جودي صارت مبسوطة"
+ },
+ {
+  "key": "a9069817480f71ca",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! وين رحت مبارح؟",
+  "sent": "أهلين! وين رحت مبارح؟"
+ },
+ {
+  "key": "06ce5f90f3b65de4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! وين رحتي مبارح؟",
+  "sent": "أهلين! وين رحتي مبارح؟"
+ },
+ {
+  "key": "150efc826c709fe5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحت على حيفا بالباص. جودي راحت كمان.",
+  "sent": "رحت على حيفا بالباص. جودي راحت كمان."
+ },
+ {
+  "key": "05594d726241e2f8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مين إجا؟",
+  "sent": "مين إجا؟"
+ },
+ {
+  "key": "c6e6535d3c58e72b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم إجا من الشغل. إحنا رحنا سوا.",
+  "sent": "كريم إجا من الشغل. إحنا رحنا سوا."
+ },
+ {
+  "key": "abc45e7aa25a8149",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو شفت؟",
+  "sent": "شو شفت؟"
+ },
+ {
+  "key": "8e7226f62dc5c2df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شفت السوق. جودي شافت الباص.",
+  "sent": "شفت السوق. جودي شافت الباص."
+ },
+ {
+  "key": "c3de1f8134d5ffe4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار؟",
+  "sent": "شو صار؟"
+ },
+ {
+  "key": "b52d1715763be8d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي قالت: أنا مبسوطة. ونامت.",
+  "sent": "جودي قالت: أنا مبسوطة. ونامت."
+ },
+ {
+  "key": "0c32c2d28cb53ac4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتَ شو قلت؟",
+  "sent": "وإنتَ شو قلت؟"
+ },
+ {
+  "key": "954a7e7538b94020",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وإنتِ شو قلتي؟",
+  "sent": "وإنتِ شو أُلْتي؟"
+ },
+ {
+  "key": "529970f426c72568",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قلت: منيح. وصرت تعبان. مع السلامة.",
+  "sent": "أنا قلت: منيح. وصرت تعبان. مع السلامة."
+ },
+ {
+  "key": "97408e8ac758c47a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قلت: منيح. وصرت تعبانة. مع السلامة.",
+  "sent": "أنا قلت: منيح. وصرت تعبانة. مع السلامة."
+ },
+ {
+  "key": "08876f79926dc7d7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المسا. جودي إجت من حيفا.",
+  "sent": "المسا. جودي إجت من حيفا."
+ },
+ {
+  "key": "24d76e9075097bb5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين يا جودي! وين رحتي؟",
+  "sent": "أهلين يا جودي! وين رحتي؟"
+ },
+ {
+  "key": "3122f351b6331491",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحت على حيفا مع كريم. رحنا بالباص.",
+  "sent": "رحت على حيفا مع كريم. رحنا بالباص."
+ },
+ {
+  "key": "9f551e828d89133e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم نام؟ شو قال؟",
+  "sent": "كريم نام؟ شو قال؟"
+ },
+ {
+  "key": "d500bb60436045f0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "قال: أنا شفت حيفا!",
+  "sent": "آل: أنا شفت حيفا!"
+ },
+ {
+  "key": "558bb1add292eeda",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتِ؟",
+  "sent": "وإنتِ؟"
+ },
+ {
+  "key": "4e3bedc8a57c1377",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا قلت: إنتَ نمت!",
+  "sent": "أنا أُلْت: إنتَ نمت!"
+ },
+ {
+  "key": "ce354d77c54a488b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم نام، وإنتِ شفتي حيفا!",
+  "sent": "كريم نام، وإنتِ شفتي حيفا!"
+ },
+ {
+  "key": "c6fa01b8637aaf7e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتَ نمت!",
+  "sent": "إنتَ نمت!"
+ },
+ {
+  "key": "57c49db983028115",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتَ شفت حيفا!",
+  "sent": "إنتَ شفت حيفا!"
+ },
+ {
+  "key": "dfe16820ebf97cc6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا نمت في الباص.",
+  "sent": "أنا نمت في الباص."
+ },
+ {
+  "key": "67ff8206a992690a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحنا على عكّا.",
+  "sent": "رحنا على عكّا."
+ },
+ {
+  "key": "364b352fea08aefb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين راحت جودي؟",
+  "sent": "وين راحت جودي؟"
+ },
+ {
+  "key": "12b013f8a8de204d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي راحت على حيفا مع كريم بالباص. كريم نام.",
+  "sent": "جودي راحت على حيفا مع كريم بالباص. كريم نام."
+ },
+ {
+  "key": "7ea632d35901c163",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي راحت على حيفا. هي شافت السوق. كريم نام في الباص.",
+  "sent": "جودي راحت على حيفا. هي شافت السوق. كريم نام في الباص."
+ },
+ {
+  "key": "20ed58c724320caa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي شافت حيفا وكريم نام.",
+  "sent": "جودي شافت حيفا وكريم نام."
+ }
+]

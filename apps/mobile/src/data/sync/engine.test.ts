@@ -7,14 +7,14 @@ vi.mock('expo-sqlite', async () => (await import('../testing/fakeExpoSqlite')).f
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
 import { lexicon } from '../content';
-import { idN, session } from '../eventLogContract';
+import { idN, session } from '../testing/eventLogContract';
 import { ensureBaseline } from '../persist';
 import type { ProgressRepo } from '../types';
 import { syncNow, type SyncInput } from './engine';
-import { FakeServer } from './fakeServer';
+import { FakeServer } from '../testing/fakeServer';
 import { hasChanges, rebuildCaches, STALE_KEY } from './rebuild';
 import { loadRejectedEvents, MAX_REJECTED_KEPT, recordRejectedEvents, REJECTED_KEY } from './rejected';
-import { at, createDevice, derived, gradesOf, itemsOf, lessonTarget, pairs, snapshot, steps, summary, type Device } from './testKit';
+import { at, createDevice, derived, gradesOf, itemsOf, lessonTarget, pairs, snapshot, steps, summary, type Device } from '../testing/testKit';
 import { SyncTransportError, type SyncTransport } from './transport';
 
 const NO_STATS: ClientStats = { learnedItems: 0, strengthenedWeek: 0, currentStepId: null };

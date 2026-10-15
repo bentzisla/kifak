@@ -6,6 +6,9 @@ import type { FollowStatus } from "./relations";
 /** Most follows (active and pending) one account can have, so the Friends list stays one bounded query. */
 export const MAX_FOLLOWING = 200;
 
+/** Most pending (not yet answered) incoming requests one account holds, so the request list is fully shown and answerable. */
+export const MAX_PENDING_REQUESTS = 200;
+
 export type FollowResult =
   | { ok: true; relation: "following" | "requested" }
   | { ok: false; error: "self" | "handle_required" | "not_found" | "limit" };
@@ -23,6 +26,10 @@ const relationFor = (status: FollowStatus) => (status === "active" ? "following"
  * normal way two friends connect). A repeat is harmless; a `pending` row whose target has since opened their account, or
  * who is now followed through their invite link, becomes `active`, and an `active` row is never downgraded. Only when
  * nothing was written do further reads work out why, to answer the caller.
+ *
+ * A private account holds at most MAX_PENDING_REQUESTS unanswered requests; past that a new one is refused with the same
+ * answer as an unknown person (`not_found`), which does not tell the caller the account is full. Old requests expire in
+ * the daily sweep (friends/sweepRequests.ts).
  */
 export async function followUser(d: Db, meId: string, targetId: string, nowIso: string, viaInvite = false): Promise<FollowResult> {
   if (meId === targetId) return { ok: false, error: "self" };
@@ -40,6 +47,10 @@ export async function followUser(d: Db, meId: string, targetId: string, nowIso: 
       AND (
         EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = ${meId} AND f.followee_id = ${targetId})
         OR (SELECT count(*) FROM follows f WHERE f.follower_id = ${meId}) < ${MAX_FOLLOWING})
+      AND (
+        (${status}) = 'active'
+        OR EXISTS (SELECT 1 FROM follows f WHERE f.follower_id = ${meId} AND f.followee_id = ${targetId})
+        OR (SELECT count(*) FROM follows f WHERE f.followee_id = ${targetId} AND f.status = 'pending') < ${MAX_PENDING_REQUESTS})
     ON CONFLICT (follower_id, followee_id) DO UPDATE SET status = excluded.status
       WHERE follows.status = 'pending' AND excluded.status = 'active'
     RETURNING status`);

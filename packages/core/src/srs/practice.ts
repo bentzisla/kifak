@@ -1,3 +1,4 @@
+import { compareText } from '../sync/order';
 import { isDue, retrievability, type CardJson } from './fsrs';
 import { DEFAULT_IMPORTANCE, PRESSURE_UNIT_WEIGHT, priorityWeight, type ImportanceOf } from './importance';
 
@@ -19,7 +20,7 @@ export interface PickOptions {
 export function dueItems(states: readonly ItemState[], now: Date): ItemState[] {
   return states
     .filter((s) => isDue(s.card, now))
-    .sort((a, b) => Date.parse(a.card.due) - Date.parse(b.card.due) || a.itemId.localeCompare(b.itemId));
+    .sort((a, b) => Date.parse(a.card.due) - Date.parse(b.card.due) || compareText(a.itemId, b.itemId));
 }
 
 /** How urgently an item needs a review now: its priority weight times the chance it has been forgotten. */
@@ -36,7 +37,7 @@ export function rankByPriority(states: readonly ItemState[], now: Date, importan
     .map((s) => ({ s, score: priorityScore(s, now, importanceOf) }))
     .sort(
       (a, b) =>
-        b.score - a.score || Date.parse(a.s.card.due) - Date.parse(b.s.card.due) || a.s.itemId.localeCompare(b.s.itemId),
+        b.score - a.score || Date.parse(a.s.card.due) - Date.parse(b.s.card.due) || compareText(a.s.itemId, b.s.itemId),
     )
     .map((x) => x.s);
 }
@@ -65,8 +66,7 @@ export function pickPracticeItems(
 
 /**
  * Review pressure (ADR 0008 §2): the sum of `w / 1.5` over the due items. With only tier-3 items it equals the
- * due count, so the ADR 0003 threshold (`REVIEW_DUE_THRESHOLD`) carries over. Without `importanceOf` every item
- * counts as tier 3.
+ * due count. Without `importanceOf` every item counts as tier 3.
  */
 export function reviewPressure(states: readonly ItemState[], now: Date, importanceOf?: ImportanceOf): number {
   let sum = 0;

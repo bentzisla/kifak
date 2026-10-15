@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { sectionBoundary, sectionRefreshGate, stepOpens, unitIdOfStep, type PathStep, type SectionRefreshGate } from './index';
+import { sectionBoundary, sectionRefreshGate, stepOpens, unitOfStep, type PathStep, type SectionRefreshGate } from './index';
 
 /*
  * The section refresh gate (ADR 0009 §3, amended 2026-10-10): the next section does not open until the refresh of
@@ -16,8 +16,8 @@ const none = new Set<string>();
 
 describe('sectionBoundary', () => {
   it('names the unit of a step', () => {
-    expect(unitIdOfStep(lesson('u05.l3'))).toBe('u05');
-    expect(unitIdOfStep(checkpoint('u05'))).toBe('u05');
+    expect(unitOfStep(lesson('u05.l3'))).toBe('u05');
+    expect(unitOfStep(checkpoint('u05'))).toBe('u05');
   });
   it('is set only where the next step opens a new section, and at the end of the path', () => {
     expect(sectionBoundary(steps, 0, sectionOf)).toBeUndefined();

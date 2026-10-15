@@ -1,0 +1,893 @@
+[
+ {
+  "key": "f8f70bc87ec295d6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أروح · لازم تروح · لازم نروح · لازم يروح",
+  "sent": "لازم أروح · لازم تروح · لازم نروح · لازم يروح"
+ },
+ {
+  "key": "a7fd6945d4be2c53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم",
+  "sent": "لازم"
+ },
+ {
+  "key": "b7a530a7fb9594ca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أروح",
+  "sent": "لازم أروح"
+ },
+ {
+  "key": "6cdcbbc6dbf523ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أشتغل",
+  "sent": "لازم أشتغل"
+ },
+ {
+  "key": "1669b4ae69a59e4e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم تستنّى",
+  "sent": "لازم تستنّى"
+ },
+ {
+  "key": "ba368602bb40fe25",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم تستنّي",
+  "sent": "لازم تستنّي"
+ },
+ {
+  "key": "6792eaa2c42f21f0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش لازم",
+  "sent": "مش لازم"
+ },
+ {
+  "key": "69339c495cb3634b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش لازم تستنّى",
+  "sent": "مش لازم تستنّى"
+ },
+ {
+  "key": "a34691707f2bff6c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أروح.",
+  "sent": "لازم أروح."
+ },
+ {
+  "key": "52285ea6eace3a9e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم نروح",
+  "sent": "لازم نروح"
+ },
+ {
+  "key": "819222837dcad607",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أشتغل اليوم.",
+  "sent": "لازم أشتغل اليوم."
+ },
+ {
+  "key": "34a38d6250fd8799",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أروح على الشغل بكرا.",
+  "sent": "لازم أروح على الشغل بكرا."
+ },
+ {
+  "key": "04dc0a9d99e2deac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقدر",
+  "sent": "بقدر"
+ },
+ {
+  "key": "6ad0ef718fe8fb81",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقدر",
+  "sent": "بأدر"
+ },
+ {
+  "key": "823973be20f4935d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدر؟",
+  "sent": "بتأدر؟"
+ },
+ {
+  "key": "e9b90d59f8d9a49c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدري؟",
+  "sent": "بتأدري؟"
+ },
+ {
+  "key": "9c6b771be41e35b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر",
+  "sent": "ما بأدر"
+ },
+ {
+  "key": "1cef85330e53cc87",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقدر أجي",
+  "sent": "بأدر أجي"
+ },
+ {
+  "key": "3e3bf27f42137ebb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقدر أحكي",
+  "sent": "بأدر أحكي"
+ },
+ {
+  "key": "02fdb170f18aad54",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيقدر",
+  "sent": "بيأدر"
+ },
+ {
+  "key": "ea47aabd0595bc55",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدر",
+  "sent": "بتأدر"
+ },
+ {
+  "key": "85de6175385f2ecd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر أجي",
+  "sent": "ما بأدر أجي"
+ },
+ {
+  "key": "5494d4fb38e26f6b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدر تيجي؟",
+  "sent": "بتأدر تيجي؟"
+ },
+ {
+  "key": "3bd3601b15b7894b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيقدر يروح",
+  "sent": "بيأدر يروح"
+ },
+ {
+  "key": "591b487175fe0767",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر أجي اليوم.",
+  "sent": "ما بأدر أجي اليوم."
+ },
+ {
+  "key": "eebd732668670434",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدر تيجي الحد؟",
+  "sent": "بتأدر تيجي الحد؟"
+ },
+ {
+  "key": "f892dd2704e1e71c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر أجي اليوم، أنا مشغول.",
+  "sent": "ما بأدر أجي اليوم، أنا مشغول."
+ },
+ {
+  "key": "7c77a710d56dcd4a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر أجي اليوم، أنا مشغولة.",
+  "sent": "ما بأدر أجي اليوم، أنا مشغولِهْ."
+ },
+ {
+  "key": "d75ea2173e55eb0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقدر أجي بكرا.",
+  "sent": "بأدر أجي بكرا."
+ },
+ {
+  "key": "418b73574fa24391",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدري تيجي الحد؟",
+  "sent": "بتأدري تيجي الحد؟"
+ },
+ {
+  "key": "e8d0fd649f5512fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر.",
+  "sent": "ما بأدر."
+ },
+ {
+  "key": "a842c7a8d6fb357c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، ما بقدر.",
+  "sent": "لا، ما بأدر."
+ },
+ {
+  "key": "d80e7d2ec9bcabb9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر أجي.",
+  "sent": "ما بأدر أجي."
+ },
+ {
+  "key": "d7faf8dd61839983",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقدر أحكي عربي شوي.",
+  "sent": "بأدر أحكي عربي شوي."
+ },
+ {
+  "key": "33cac8b1c755fb3c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن",
+  "sent": "ممكن"
+ },
+ {
+  "key": "e2dcb5e622e968e9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن ؟",
+  "sent": "ممكن ؟"
+ },
+ {
+  "key": "0eb004e265cbe811",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن أجي؟",
+  "sent": "ممكن أجي؟"
+ },
+ {
+  "key": "d7ed336b5dc7488e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن أدخل؟",
+  "sent": "ممكن أدخل؟"
+ },
+ {
+  "key": "2f0447f8ad103c9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسموح",
+  "sent": "مسموح"
+ },
+ {
+  "key": "c8d2202adddcf0b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مسموح",
+  "sent": "مش مسموح"
+ },
+ {
+  "key": "4faeb950ce7a658b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش ممكن",
+  "sent": "مش ممكن"
+ },
+ {
+  "key": "930ded431ec5425c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسموح آكل هون؟",
+  "sent": "مسموح آكل هون؟"
+ },
+ {
+  "key": "2d50903461ca4c1a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن الحد؟",
+  "sent": "ممكن الحد؟"
+ },
+ {
+  "key": "5dfbc921c0413e72",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش ممكن الحد",
+  "sent": "مش ممكن الحد"
+ },
+ {
+  "key": "2e2f3aeaa86dd1e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن أدخل عند الدكتور؟",
+  "sent": "ممكن أدخل عند الدكتور؟"
+ },
+ {
+  "key": "fef71628841073ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن أجي بكرا؟",
+  "sent": "ممكن أجي بكرا؟"
+ },
+ {
+  "key": "2326359276c44460",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مسموح أدخل هلّق.",
+  "sent": "مش مسموح أدخل هلّأ."
+ },
+ {
+  "key": "1132eeffe6d9cd79",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مسموح هلّق.",
+  "sent": "مش مسموح هلّأ."
+ },
+ {
+  "key": "f8608d1f7e25e60d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق مش مسموح.",
+  "sent": "هلّأ مش مسموح."
+ },
+ {
+  "key": "44087eabcdcef350",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، مش مسموح هلّق.",
+  "sent": "لا، مش مسموح هلّأ."
+ },
+ {
+  "key": "fbfe1a1a4d1409bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش مسموح آكل هون.",
+  "sent": "مش مسموح آكل هون."
+ },
+ {
+  "key": "ade136ea0921b4fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممنوع",
+  "sent": "ممنوع"
+ },
+ {
+  "key": "5d34f8113e9fc333",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممنوع تدخّن",
+  "sent": "ممنوع تدخّن"
+ },
+ {
+  "key": "53842709a65af2d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممنوع تاكل",
+  "sent": "ممنوع تاكل"
+ },
+ {
+  "key": "c4aa1e2d397ae7cf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مضطرّ",
+  "sent": "مضطرّ"
+ },
+ {
+  "key": "0ecccd41ed3e912b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مضطرّة",
+  "sent": "مضطرّة"
+ },
+ {
+  "key": "d0e6e3e8d1dd4326",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مضطرّ أروح",
+  "sent": "مضطرّ أروح"
+ },
+ {
+  "key": "08a9d18df0c135f2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مضطرّة أروح",
+  "sent": "مضطرّة أروح"
+ },
+ {
+  "key": "5fa7c81dc124974f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر · مش لازم · مش مسموح · ممنوع",
+  "sent": "ما بأدر · مش لازم · مش مسموح · ممنوع"
+ },
+ {
+  "key": "2a43d091ec77f044",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش لازم تاكل",
+  "sent": "مش لازم تاكل"
+ },
+ {
+  "key": "fdd480ef75a53bf2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر آكل",
+  "sent": "ما بأدر آكل"
+ },
+ {
+  "key": "2563b69237b71504",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممنوع تاكل هون.",
+  "sent": "ممنوع تاكل هون."
+ },
+ {
+  "key": "c772771b35dde41b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ممنوع توقّف هون.",
+  "sent": "ممنوع تْوَأَّف هون."
+ },
+ {
+  "key": "a2d61da625dbbd78",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم: أنا مضطرّ أروح عند الدكتور.",
+  "sent": "كريم: أنا مضطرّ أروح عند الدكتور."
+ },
+ {
+  "key": "76278da2c224f53a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن آكل هون؟",
+  "sent": "ممكن آكل هون؟"
+ },
+ {
+  "key": "f891b015512f3293",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، ممنوع.",
+  "sent": "لا، ممنوع."
+ },
+ {
+  "key": "9417b27104183139",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، ممنوع تاكل هون.",
+  "sent": "لا، ممنوع تاكل هون."
+ },
+ {
+  "key": "21567c7bcac31d4b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكّير",
+  "sent": "بكّير"
+ },
+ {
+  "key": "6e303a357c1ccf9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أعمل موعد",
+  "sent": "بدّي أعمل موعد"
+ },
+ {
+  "key": "607e3fe64a2a9446",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم تعمل موعد",
+  "sent": "لازم تعمل موعد"
+ },
+ {
+  "key": "6e9eeec9418b4093",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم تعملي موعد",
+  "sent": "لازم تعملي موعد"
+ },
+ {
+  "key": "caecdc03919cb7c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "قبل الموعد بنص ساعة",
+  "sent": "أَبْل الموعد بنص ساعة"
+ },
+ {
+  "key": "b5ddc75ed33faa45",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو لازم أعمل؟",
+  "sent": "شو لازم أعمل؟"
+ },
+ {
+  "key": "2cbdc41365e4d3c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أنام بكّير",
+  "sent": "لازم أنام بكّير"
+ },
+ {
+  "key": "789ea5bb9c784a2c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أروح بكرا",
+  "sent": "لازم أروح بكرا"
+ },
+ {
+  "key": "135860a90bd1c8fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم تيجي قبل الموعد بنص ساعة.",
+  "sent": "لازم تيجي أبل الموعد بنص ساعة."
+ },
+ {
+  "key": "58c299e1e4f4e9c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أعمل موعد.",
+  "sent": "بدّي أعمل موعد."
+ },
+ {
+  "key": "42cde65b2a5a45ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أعمل موعد عند الدكتور.",
+  "sent": "بدّي أعمل موعد عند الدكتور."
+ },
+ {
+  "key": "b448cad88959a947",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. ممكن الحد الصبح؟",
+  "sent": "تمام. ممكن الحد الصبح؟"
+ },
+ {
+  "key": "38d8d8ed993b0a54",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر الحد. لازم أشتغل.",
+  "sent": "ما بأدر الحد. لازم أشتغل."
+ },
+ {
+  "key": "92e34dedd9e1bc3d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن الاثنين بعد الظهر؟",
+  "sent": "ممكن الاثنين بعد الظهر؟"
+ },
+ {
+  "key": "27614618ab7bef8e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، منيح. شو لازم أعمل؟",
+  "sent": "آه، منيح. شو لازم أعمل؟"
+ },
+ {
+  "key": "150472878948cae0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم تيجي قبل الموعد بنص ساعة.",
+  "sent": "لازم تيجي أبل الموعد بنص ساعة."
+ },
+ {
+  "key": "10ae14ba04db66c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وممكن آكل هون؟",
+  "sent": "وممكن آكل هون؟"
+ },
+ {
+  "key": "db321593a4205d82",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، ممنوع تاكل هون. وممنوع تحكي بالتلفون كمان.",
+  "sent": "لا، ممنوع تاكل هون. وممنوع تحكي بالتلفون كمان."
+ },
+ {
+  "key": "a67a337bb1d1ecda",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا، ممنوع تاكلي هون. وممنوع تحكي بالتلفون كمان.",
+  "sent": "لا، ممنوع تاكلي هون. وممنوع تحكي بالتلفون كمان."
+ },
+ {
+  "key": "347b0e866acf5e89",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، شكرا!",
+  "sent": "تمام، شكرا!"
+ },
+ {
+  "key": "31112e0eaf3157d8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو! مع السلامة.",
+  "sent": "العفو! مع السلامِهْ."
+ },
+ {
+  "key": "f6f647f98e669d70",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "راسي بوجعني، وعندي سخونة.",
+  "sent": "راسي بوجعني، وعندي سُخونِهْ."
+ },
+ {
+  "key": "ae10cedd0cb76d2b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم تعملي موعد عند الدكتور!",
+  "sent": "لازم تعملي موعد عند الدكتور!"
+ },
+ {
+  "key": "bcd9ae8f962bb15b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم ما بقدر. لازم أشتغل!",
+  "sent": "اليوم ما بأدر. لازم أشتغل!"
+ },
+ {
+  "key": "2d04e64313ce732b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، مش لازم اليوم. بكرا الصبح.",
+  "sent": "تمام، مش لازم اليوم. بكرا الصبح."
+ },
+ {
+  "key": "ca4ff0f8b2f52865",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدري تعملي الموعد؟ أنا مشغولة.",
+  "sent": "بتأدري تعملي الموعد؟ أنا مشغولِهْ."
+ },
+ {
+  "key": "5c4d0b617ae0e99e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! بدّي أعمل موعد قبل الشغل.",
+  "sent": "أكيد! بدّي أعمل موعد أبل الشغل."
+ },
+ {
+  "key": "dff5808324d1bfd1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو يا ممرّضة! مسموح آكل شي؟",
+  "sent": "يسلمو يا ممرّضة! مسموح آكل شي؟"
+ },
+ {
+  "key": "762aa71f56efc1e3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسموح شوي، مش كتير!",
+  "sent": "مسموح شوي، مش كتير!"
+ },
+ {
+  "key": "fc1251a739a1f2cb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "سميرة تعبانة، وأم سمير بدّها تعمل موعد.",
+  "sent": "سميرة تعبانِهْ، وأُمّ سمير بدّها تِعْمَل موعد."
+ },
+ {
+  "key": "47e12c7136adc162",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو لازم تعمل أم سمير؟",
+  "sent": "شو لازم تعمل أم سمير؟"
+ },
+ {
+  "key": "b3498da39a12aff6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أم سمير تعبانة. لازم تعمل موعد عند الدكتور.",
+  "sent": "أُمّ سمير تعبانِهْ. لازم تِعْمَل موعد عند الدكتور."
+ }
+]

@@ -100,6 +100,8 @@ exercises:
   promptHe: מותר לי לאכול כאן?
   answers:
   - مسموح آكل هون
+  answersTranslit:
+  - מַסְמוּח אַאכוֹל הוֹן
 - kind: speak
   target: *a1
   promptHe: שאלו אם אפשר שתבואו מחר.
@@ -110,8 +112,8 @@ exercises:
     heTranslit: מִש מַסְמוּח הַלַּא.
   - ar: هلّق مش مسموح.
     heTranslit: הַלַּא מִש מַסְמוּח.
-  - ar: لا، مش مسموح هلّق.
-    heTranslit: לַא, מִש מַסְמוּח הַלַּא.
+  - ar: لأ، مش مسموح هلّق.
+    heTranslit: לַאא, מִש מַסְמוּח הַלַּא.
   promptHe: שואלים אם אפשר להיכנס. ענו בקול שעכשיו לא מותר.
 - kind: listen_type
   audio: c.mumkin_adkhul

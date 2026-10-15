@@ -2,21 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Card, Icon, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, useNow, useTheme } from '@/ui';
 
 import { copy } from './copy';
 import { pendingText, syncLine } from './syncLine';
 import { useOnline } from './useOnline';
-
-/** The clock of the "synced 3 min ago" line: it moves on while the screen is open. */
-function useNow(everyMs: number): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), everyMs);
-    return () => clearInterval(timer);
-  }, [everyMs]);
-  return now;
-}
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 

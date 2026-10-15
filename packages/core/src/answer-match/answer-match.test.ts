@@ -222,3 +222,41 @@ describe('scoreSpeech', () => {
     expect(scoreSpeech('', ['مرحبا']).score).toBe(0);
   });
 });
+
+describe('hamza carrier spelling (C9)', () => {
+  it('accepts the carrier letter in place of ؤ / ئ', () => {
+    expect(matchTyped('سوال', ['سؤال'], 'ar').verdict).toBe('correct');
+    expect(matchTyped('سؤال', ['سوال'], 'ar').verdict).toBe('correct');
+    expect(matchTyped('شايع', ['شائع'], 'ar').verdict).toBe('correct');
+  });
+  it('still accepts the bare hamza and rejects a different letter', () => {
+    expect(matchTyped('مسءول', ['مسؤول'], 'ar').verdict).toBe('correct');
+    expect(matchTyped('سيال', ['سؤال'], 'ar').verdict).toBe('wrong');
+  });
+});
+
+describe('almost diff ignores marks the normaliser ignores (C2)', () => {
+  const BARE_TASHKEEL = /^[ً-ٰٟ]+$/;
+  it('does not report tashkeel as missing or extra, and keeps the answer spelling', () => {
+    // One real typo (ت for ا); the answer carries tashkeel the learner left out.
+    const r = matchTyped('مرحبتين', ['مَرْحَباتِين'], 'ar');
+    expect(r.verdict).toBe('almost');
+    const marked = r.diff!.filter((s) => s.type !== 'same');
+    expect(marked.length).toBeGreaterThan(0);
+    expect(marked.some((s) => BARE_TASHKEEL.test(s.text))).toBe(false);
+    expect(r.diff!.filter((s) => s.type !== 'removed').map((s) => s.text).join('')).toBe('مَرْحَباتِين');
+    expect(r.diff!.filter((s) => s.type !== 'added').map((s) => s.typed ?? s.text).join('')).toBe('مرحبتين');
+  });
+  it('a typed mark the answer lacks is not an extra either', () => {
+    const r = matchTyped('مَرحبتين', ['مرحباتين'], 'ar');
+    expect(r.verdict).toBe('almost');
+    expect(r.diff!.filter((s) => s.type !== 'same')).toEqual([{ type: 'added', text: 'ا' }]);
+    expect(r.diff!.filter((s) => s.type !== 'added').map((s) => s.typed ?? s.text).join('')).toBe('مَرحبتين');
+  });
+  it('does the same for Hebrew niqqud in transliteration mode', () => {
+    const near = matchTyped('מרחבתים', ['מַרְחַבְּתִין'], 'translit');
+    expect(near.verdict).toBe('almost');
+    expect(near.diff!.some((s) => s.type !== 'same' && /^[ְ-ׇ]+$/.test(s.text))).toBe(false);
+    expect(near.diff!.filter((s) => s.type !== 'removed').map((s) => s.text).join('')).toBe('מַרְחַבְּתִין');
+  });
+});

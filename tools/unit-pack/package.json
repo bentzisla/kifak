@@ -1,0 +1,13 @@
+{
+  "name": "@tools/unit-pack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Import/export a whole unit as one .pack.yaml",
+  "dependencies": {
+    "yaml": "^2.8.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

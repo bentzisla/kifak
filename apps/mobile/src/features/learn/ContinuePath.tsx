@@ -43,7 +43,7 @@ export function useContinueAction(): ContinueAction {
   const lessonProgress = useAppStore((s) => s.lessonProgress);
   const sectionRefreshes = useAppStore((s) => s.sectionRefreshes);
   return useMemo(
-    () => continueAction({ path: steps, state: path, dueReviewCount: 0, sectionRefresh: sectionRefreshState({ steps, path, cards, lessonProgress, sectionRefreshes }, new Date()).gate }),
+    () => continueAction({ path: steps, state: path, sectionRefresh: sectionRefreshState({ steps, path, cards, lessonProgress, sectionRefreshes }, new Date()).gate }),
     [steps, path, cards, lessonProgress, sectionRefreshes],
   );
 }

@@ -9,6 +9,7 @@ import { personInitialSource, personName } from '@/features/friends/display';
 import { FriendsSettingsLink } from '@/features/friends/FriendsSettingsLink';
 
 import { AccountIcon } from './AccountIcon';
+import { AccountNotice } from './AccountNotice';
 import { Benefits, BackRow, InfoCard } from './AccountParts';
 import { copy, g } from './copy';
 import { ltr } from './format';
@@ -23,7 +24,10 @@ import { SignOutModal } from './SignOutModal';
 import { SyncCard } from './SyncCard';
 import { useOnline } from './useOnline';
 
-type SignInError = 'network' | 'server' | 'google';
+type SignInError = 'network' | 'server' | 'google' | 'unverified';
+
+/** `?signInError=` of the web redirect's failure page: `unverified` (the Google email is not verified), else any value is the generic one. */
+const redirectError = (raw: string | undefined): SignInError | null => (raw === 'unverified' ? 'unverified' : raw ? 'google' : null);
 
 const first = (v: unknown): string | undefined => (Array.isArray(v) ? (typeof v[0] === 'string' ? v[0] : undefined) : typeof v === 'string' ? v : undefined);
 
@@ -52,11 +56,7 @@ export function AccountScreen() {
   const params = useLocalSearchParams();
   const rawFrom = first(params['from']);
   const rawReturnTo = first(params['returnTo']);
-  const rawSection = first(params['section']);
-  const entry = useMemo(
-    () => parseAccountEntry({ from: rawFrom, returnTo: rawReturnTo, section: rawSection }),
-    [rawFrom, rawReturnTo, rawSection],
-  );
+  const entry = useMemo(() => parseAccountEntry({ from: rawFrom, returnTo: rawReturnTo }), [rawFrom, rawReturnTo]);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const onboarded = useAppStore((s) => s.prefs.onboarded);
   const status = useAccountStore((s) => s.status);
@@ -64,7 +64,7 @@ export function AccountScreen() {
   const justSignedIn = useAccountStore((s) => s.justSignedIn);
   const online = useOnline();
 
-  const [error, setError] = useState<SignInError | null>(first(params['signInError']) === '1' ? 'google' : null);
+  const [error, setError] = useState<SignInError | null>(redirectError(first(params['signInError'])));
   const [signedInNote, setSignedInNote] = useState(false);
 
   /**
@@ -125,7 +125,7 @@ export function AccountScreen() {
       setError(null);
       const res = await useAccountStore.getState().signInWithIdToken(result.idToken);
       if (!res.ok) {
-        setError(res.reason === 'network' ? 'network' : res.reason === 'server' ? 'server' : 'google');
+        setError(res.reason === 'network' || res.reason === 'server' || res.reason === 'unverified' ? res.reason : 'google');
         return;
       }
       setSignedInNote(true);
@@ -206,6 +206,8 @@ function SignedOutView({
       <InfoCard testID="account-error" title={copy.error.networkTitle} body={copy.error.networkBody} actionTitle={copy.error.retry} onAction={onRetry} />
     ) : error === 'server' ? (
       <InfoCard testID="account-error" title={copy.error.serverTitle} body={copy.error.serverBody} actionTitle={copy.error.retry} onAction={onRetry} />
+    ) : error === 'unverified' ? (
+      <InfoCard testID="account-error" body={copy.error.unverified} actionTitle={copy.error.retry} onAction={onRetry} />
     ) : error === 'google' ? (
       <InfoCard testID="account-error" body={copy.error.googleBody} actionTitle={copy.error.retry} onAction={onRetry} />
     ) : null;
@@ -214,6 +216,8 @@ function SignedOutView({
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }} testID="account-signed-out">
         {firstLesson ? null : <BackRow onPress={onLeave} testID="account-back" />}
+
+        <AccountNotice />
 
         {firstLesson ? (
           <View style={{ alignItems: 'center', gap: theme.space.s4 }}>
@@ -354,6 +358,8 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
         {note ? (
           <InfoCard testID="account-success" icon="checkCircle" body={g(copy.signInSuccess, gender)} />
         ) : null}
+
+        <AccountNotice />
 
         <Card variant="raised" testID="account-card">
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s5 }}>

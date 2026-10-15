@@ -283,11 +283,11 @@ export function WordGlossHint({ glosses, onDismiss }: { glosses: WordGloss[]; on
           <Text style={[styles.ar, { color: c.text }]} accessibilityLanguage="ar">
             {gloss.ar}
           </Text>
-          <AppText variant="heBodyStrong" testID="word-gloss-he" style={{ textAlign: 'right' }}>
+          <AppText variant="heBodyStrong" testID="word-gloss-he" style={{ textAlign: 'auto' }}>
             {gloss.he}
           </AppText>
           {gloss.heTranslit ? (
-            <AppText variant="trS" color="textTertiary" style={{ textAlign: 'right' }}>
+            <AppText variant="trS" color="textTertiary" style={{ textAlign: 'auto' }}>
               {gloss.heTranslit}
             </AppText>
           ) : null}
@@ -314,6 +314,6 @@ const styles = StyleSheet.create({
     fontSize: 22,
     lineHeight: 34,
     writingDirection: 'rtl',
-    textAlign: 'right',
+    textAlign: 'auto',
   },
 });

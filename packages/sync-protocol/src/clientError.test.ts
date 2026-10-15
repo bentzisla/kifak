@@ -184,6 +184,15 @@ describe("scrubText", () => {
     expect(scrubText("USER 0198F0A2-1B3C-7DEF-8123-456789ABCDEF")).toBe("USER [id]");
   });
 
+  it("removes phone numbers written with dashes, dots or spaces when they total 9 or more digits", () => {
+    expect(scrubText("failed for 054-123-4567")).toBe("failed for [num]");
+    expect(scrubText("rang 054 123 4567.")).toBe("rang [num].");
+    expect(scrubText("rang 03.123.45.67 now")).toBe("rang [num] now");
+    expect(scrubText("version 1.2.13 build 2026-10-15 id 12-34")).toBe("version 1.2.13 build 2026-10-15 id 12-34");
+    const once = scrubText("054-123-4567 02 123 4567");
+    expect(scrubText(once)).toBe(once);
+  });
+
   it("removes runs of 6 or more digits (ASCII and Arabic-Indic) and keeps shorter ones", () => {
     expect(scrubText("phone 0501234567 ok")).toBe("phone [num] ok");
     expect(scrubText("123456")).toBe("[num]");
