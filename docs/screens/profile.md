@@ -10,7 +10,7 @@
 להציג את ההתקדמות והרצף של המשתמש בצורה מעודדת, ולתת שליטה בהגדרות (מגדר פנייה, תעתיק, שמע/מיקרופון, תזכורת יומית). כל הנתונים מקומיים במכשיר — אין חשבון ([ADR 0001](../adr/0001-no-business-features.md)).
 
 ## 2. Entry / Exit
-- **כניסה:** טאב שלישי `/(tabs)/profile` (P0). Deep link: `yalla://profile`. נחיתה מ-GoalRing/XP ב-Learn.
+- **כניסה:** טאב שלישי `/(tabs)/profile` (P0). Deep link: `arabicduolingo://profile`. נחיתה מ-GoalRing/XP ב-Learn.
 - **יציאה:** `/settings` (מסך מלא, מקובץ ל-Sections), `/settings/name` (עריכת שם מקומי), `/streak` (Sheet).
 - ב-P0 כפתור ⚙️ בכותרת פותח `/settings`; אין עריכת תמונה; השם (אופציונלי) נשמר במכשיר בלבד.
 
@@ -155,7 +155,7 @@
 ## 8. Data
 - **קורא:** `user_prefs` (כולל `displayName`, `genderForAddress`), `streaks` (current, longest, last_day), סכום `xp_log`, ספירת `item_state` (ללא "culture"), ספירת `lesson_progress` מושלמים, `xp` יומי.
 - **כותב:** `user_prefs` (כל שינוי הגדרה ושם — SQLite מקומי בלבד).
-- אין אירועי analytics ב-v1 (ADR 0002); רק דיווח קריסות (Sentry).
+- אין אירועי analytics ב-v1 (ADR 0002); רק דיווחי שגיאות שהאפליקציה שולחת ל-`POST /v1/client-errors` של ה-Worker (ללא Sentry ובלי SDK חיצוני; [02-architecture §1](../02-architecture.md)).
 - **Zustand:** `prefsStore` (מקור אמת לתצוגה; כותב ל-SQLite), `profileStore {stats}`.
 
 ## 9. Acceptance tests (Maestro)

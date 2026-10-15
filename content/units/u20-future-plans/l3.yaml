@@ -27,7 +27,7 @@ exercises:
 - kind: intro_card
   item: c.mish_nawi
 - kind: tip_card
-  titleHe: מתכוון זה ناوي
+  titleHe: מתכוון זה {ar:ناوي}
   bodyHe: |-
     {ar:ناوي} פירושו "מתכוון", ו-{ar:ناوية} פירושו "מתכוונת".
     {ar:ناوي أروح} פירושו "אני מתכוון ללכת".

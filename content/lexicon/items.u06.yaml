@@ -30,7 +30,7 @@ items:
       - اتنين
     msaContrast:
       ar: اثنان
-      note: "`اثنان` נשמע ספרותי; בדיבור itnēn"
+      note: "{ar:اثنان} נשמע ספרותי; בדיבור itnēn"
     introducedIn: u06.l1
     audio: []
     tags:
@@ -99,7 +99,7 @@ items:
     pos: adv
     msaContrast:
       ar: بكم
-      note: "`كم` בכתב; בדיבור قدّيش"
+      note: "{ar:كم} בכתב; בדיבור قدّيش"
     hearAlso:
       - ar: كدّيش
         heTranslit: כַּדֵּיש
@@ -251,7 +251,7 @@ items:
         region: נפוץ בארץ; فلوس נשאר המילה שמייצרים
     msaContrast:
       ar: نقود
-      note: "`نقود` נשמע כמו חדשות"
+      note: "{ar:نقود} נשמע כמו חדשות"
     introducedIn: u06.l3
     audio: []
     tags:
@@ -300,7 +300,7 @@ items:
     pos: noun
     msaContrast:
       ar: نصف
-      note: "`نصف` ספרותי; בדיבור نص"
+      note: "{ar:نصف} ספרותי; בדיבור نص"
     introducedIn: u06.l3
     audio: []
     tags:
@@ -317,7 +317,7 @@ items:
     pos: noun
     msaContrast:
       ar: مئة
-      note: "`مئة` נכתב עם همزة; בדיבור مية"
+      note: "{ar:مئة} נכתב עם همزة; בדיבור مية"
     introducedIn: u06.l3
     audio: []
     tags:
@@ -507,7 +507,7 @@ items:
     pos: phrase
     msaContrast:
       ar: ليس غاليا
-      note: "`ليس` ספרותי; בדיבור مش"
+      note: "{ar:ليس} ספרותי; בדיבור مش"
     introducedIn: u06.l5
     audio: []
     tags:

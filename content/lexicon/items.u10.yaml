@@ -82,10 +82,10 @@ items:
     note: נשמע כמו שלט
   hearAlso:
   - ar: محل
-    heTranslit: מַחַֽל
+    heTranslit: מַחַל
     region: חלופה ל"חנות"
   - ar: بقالة
-    heTranslit: בַּאַֽאלֶה
+    heTranslit: בַּאַאלֶה
     region: חלופה ל"מכולת"
   audio: []
   introducedIn: u10.l1
@@ -106,7 +106,7 @@ items:
     note: ספרותי/מצרי; פלסטינית بندورة
   hearAlso:
   - ar: طماطم
-    heTranslit: טַמַֽאטֶם
+    heTranslit: טַמַאטֶם
     region: ספרותית/מצרית — עגבנייה; אצלנו بندورة
   audio: []
   introducedIn: u10.l1
@@ -182,7 +182,7 @@ items:
     note: מצרי; פלסטינית بطاطا
   hearAlso:
   - ar: بطاطس
-    heTranslit: בַּטַֽאטֶס
+    heTranslit: בַּטַאטֶס
     region: מצרית — תפו"א; אצלנו بطاطا
   audio: []
   introducedIn: u10.l2
@@ -279,7 +279,7 @@ items:
     note: يكفي כתוב/חדשות
   hearAlso:
   - ar: كفاية
-    heTranslit: כִפַֽאיֶה
+    heTranslit: כִפַאיֶה
     region: '"מספיק" כשם; بكفّي שכיח יותר כתגובה'
   audio: []
   introducedIn: u10.l3

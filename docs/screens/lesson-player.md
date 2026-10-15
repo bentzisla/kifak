@@ -1,6 +1,8 @@
 # Screen Spec · Lesson Player (נגן השיעור)
 
-> **v1 (ADR 0002, מתוקן ב-[ADR 0003](../adr/0003-typing-speech-guided-path.md)):** השיעור רץ בדיוק כפי שנכתב; תשובה שגויה חוזרת בסוף. תרגילי הקלדה (`type_ar`, `listen_type`) חזרו, עם מתג שיטת קלט (ערבית / תעתיק) וסיוע בטעויות הקלדה קטנות. דיבור = בדיקת STT אופציונלית, תמיד עם "אמרתי נכון" ועם נפילה שקטה ל"הקלט והשווה". SRS לא מוזרק לשיעורים (חי רק בטאב Practice).
+> **v1 (ADR 0002, מתוקן ב-[ADR 0003](../adr/0003-typing-speech-guided-path.md)):** השיעור רץ בדיוק כפי שנכתב; תשובה שגויה חוזרת בסוף. תרגילי הקלדה (`type_ar`, `listen_type`) חזרו, עם מתג שיטת קלט (ערבית / תעתיק) וסיוע בטעויות הקלדה קטנות. דיבור = בדיקת STT אופציונלית, תמיד עם "אמרתי נכון" ועם נפילה שקטה ל"הקלט והשווה".
+
+> **סטטוס (2026-10-15):** הפסקה שלמעלה היא ניסוח v1; גוברים עליה [ADR 0004](../adr/0004-on-device-speech-recognition.md) (זיהוי דיבור במכשיר; אין `stt-proxy`), [ADR 0008](../adr/0008-retention-and-challenge.md) (עד 3 חימומי SRS בתחילת שיעור, טרנספורמציות קושי), [ADR 0014](../adr/0014-story-player.md) (תרגיל `story` ונגן סיפור; `dialogue` נשאר לתפקידים) ו-[ADR 0005](../adr/0005-learner-feedback-explanations-levels.md) (`tip_card`, `explainHe`). בדיקות הקבלה בסוף המסמך הן תרחישים לבדיקה ידנית ול-Playwright (`apps/mobile/e2e`); אין Maestro.
 
 **Tier:** T2 · **מקורות:** [ADR 0002](../adr/0002-v1-reliability-first.md), [ADR 0003](../adr/0003-typing-speech-guided-path.md), [01-product-spec §3](../01-product-spec.md), [02-architecture §3, §5](../02-architecture.md), [05-content-schema §2](../05-content-schema.md), [04-curriculum §4](../04-curriculum.md), [03-design-system](../03-design-system.md)
 
@@ -154,13 +156,13 @@
      [ ▶ דובר ילידי ]   [ ▶ השמע הקלטה שלי ]     ← תמיד מוצגים
      [ אמרתי נכון ]  Button success (תמיד)      [ לנסות שוב ]  Button secondary
 ```
-- **תזרים (STT פעיל):** (1) השמעת הדובר הילידי; (2) `MicButton` `idle` ← `recording` (עצירה בלחיצה שנייה או אחרי 8s); (3) **`processing`** — ההקלטה נשלחת ל-`stt-proxy` ([02 §5]); מצב עיבוד עם Spinner בתוך ה-MicButton ו-"בודקים…", **עד 3 שניות** (timeout); (4) **תוצאה:** `SpeechResult` מציג את מילות המשפט כשכל מילה מסומנת **זוהתה** (✓ `success`) או **הוחמצה** (✕ `error`, קו תחתון; הצבע לא לבדו), לפי הציון ב-[02 §5]. ציון מעל הסף = `FeedbackSheet correct` אוטומטי אחרי 600ms (+2 XP דיבור, אפשר לעצור ב"השמע הקלטה שלי"); מתחת לסף — נשארים במסך התוצאה עם הכפתורים.
+- **תזרים (STT פעיל):** (1) השמעת הדובר הילידי; (2) `MicButton` `idle` ← `recording` (עצירה בלחיצה שנייה או אחרי 8s); (3) **`processing`** — המכשיר מזהה את הדיבור במקום (`expo-speech-recognition`, אין שרת; [02 §5](../02-architecture.md)); מצב עיבוד עם Spinner בתוך ה-MicButton ו-"בודקים…", **עד 3 שניות** (timeout); (4) **תוצאה:** `SpeechResult` מציג את מילות המשפט כשכל מילה מסומנת **זוהתה** (✓ `success`) או **הוחמצה** (✕ `error`, קו תחתון; הצבע לא לבדו), לפי הציון ב-[02 §5]. ציון מעל הסף = `FeedbackSheet correct` אוטומטי אחרי 600ms (+2 XP דיבור, אפשר לעצור ב"השמע הקלטה שלי"); מתחת לסף — נשארים במסך התוצאה עם הכפתורים.
 - **תמיד נוכחים בכל מסך תוצאה:** "השמע הקלטה שלי" (`AudioButton recording`) ו-**"אמרתי נכון"**, שמקבל את התשובה כנכונה (`FeedbackSheet correct`, +2 XP) גם כשה-STT סבר אחרת. STT לעולם לא חוסם. "לנסות שוב" מוחק את ההקלטה הקודמת וחוזר ל-`idle` (ללא הגבלת ניסיונות וללא ענישה).
 - **נפילה שקטה ל"הקלט והשווה"** (ללא הודעת שגיאה): אופליין, שגיאת שרת/רשת או timeout של 3s ← אין `processing` מתמשך ואין `SpeechResult`; מוצגים רק "דובר ילידי", "השמע הקלטה שלי", "אמרתי נכון", "לנסות שוב" (השוואה עצמית — כמו כשהמתג כבוי).
 - **אחרי 2 ניסיונות STT כושלים ברצף** (שגיאה/timeout/אופליין, בכל תרגיל speak באותה הפעלה; מתאפס בהצלחה או במעבר מסך) — Sheet קצר: "בדיקת הדיבור נראית לא עובדת. לעבור לבדיקה עצמית?" — "כן, עברו" (מכבה את `user_prefs.speechCheck`) / "לא, נמשיך לנסות". מוצג פעם אחת בהפעלה.
-- **`user_prefs.speechCheck` כבוי** (Settings → "בדיקת דיבור אוטומטית", [profile.md](profile.md)): אין שליחה ל-`stt-proxy`; תזרים "הקלט והשווה" בלבד (שלבים 1–2, ואז השוואה ו"אמרתי נכון"/"לנסות שוב").
+- **`user_prefs.speechCheck` כבוי** (Settings → "בדיקת דיבור אוטומטית", [profile.md](profile.md)): אין זיהוי דיבור אוטומטי; תזרים "הקלט והשווה" בלבד (שלבים 1–2, ואז השוואה ו"אמרתי נכון"/"לנסות שוב").
 - "בדיקה" אינו בשימוש בתרגיל זה. אין `almost` בדיבור.
-- **אין הקלטת אודיו שמורה** — ההקלטה בזיכרון/קובץ זמני בלבד ונמחקת ביציאה מהתרגיל. כשה-STT פעיל האודיו נשלח ל-`stt-proxy` לתמלול בלבד ונמחק שם מיד (Privacy, [ADR 0003](../adr/0003-typing-speech-guided-path.md)).
+- **אין הקלטת אודיו שמורה** — ההקלטה בזיכרון/קובץ זמני בלבד ונמחקת ביציאה מהתרגיל. האפליקציה לא שולחת אודיו לשום שרת: הזיהוי הוא של שירות הדיבור שבמכשיר (Privacy, [ADR 0004](../adr/0004-on-device-speech-recognition.md)).
 - `speak_respond`: אותו תזרים, עם שאלה בשמע (`AudioButton`) ותגובה מוקלטת.
 
 ### H. `dialogue` (תפקידים)
@@ -359,8 +361,8 @@
 - **קורא:** `content_pack` (lesson, lexicon), `item_state` (FSRS), `user_prefs {noMicUntil, noAudioUntil, hapticsOn, sfxOn, genderForAddress, arabicFontScale, translit, typingInputMode, noArabicKbdTipShown, speechCheck}`, `session_snapshot`.
 - **כותב:** `session_snapshot` (אחרי כל "המשך"), `xp_log`, `exercise_attempts` (מקומי), `item_state` (FSRS review: correct=Good, correct בפחות מ-2 שניות=Easy, almost=Hard, wrong=Again; `speak` — "אמרתי נכון"=correct), `lesson_progress` בסיום. אין טבלת ניסיונות דיבור והאודיו לא נשמר. תוצאת STT לא נשמרת מעבר לתרגיל. `user_prefs.typingInputMode` ו-`noArabicKbdTipShown` נכתבים בהחלפת מתג / סגירת הטיפ.
 - **Zustand `lessonSessionStore`:** `{ queue, index, answer, verdict, locked, correctCount, startedAt, sttFailStreak }`.
-- **רשת:** הקריאה היחידה ל-backend היא `stt-proxy` (stateless) בתרגילי דיבור כש-`speechCheck` מופעל; ללא חשבון.
-- אין אירועי analytics ב-v1 (ADR 0002); רק דיווח קריסות (Sentry).
+- **רשת:** אין קריאת רשת מנגן השיעור: התוכן והשמע מצורפים או מורדים כחבילות, ובדיקת הדיבור רצה במכשיר ([ADR 0004](../adr/0004-on-device-speech-recognition.md)). סנכרון התקדמות של חשבון מחובר קורה מחוץ לנגן ([ADR 0007](../adr/0007-accounts-backend-sync-friends.md)).
+- אין אירועי analytics ב-v1 (ADR 0002); רק דיווחי שגיאות שהאפליקציה שולחת ל-`POST /v1/client-errors` של ה-Worker (ללא Sentry ובלי SDK חיצוני; [02-architecture §1](../02-architecture.md)).
 
 ## 11. Acceptance tests (Maestro)
 1. פתיחת שיעור: `assertVisible: ProgressBar`; `intro_card` → `tapOn: "המשך"` מתקדם ללא "בדיקה".

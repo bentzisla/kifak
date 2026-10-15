@@ -55,7 +55,7 @@ exercises:
   answer: 0
 - kind: listen_select
   prompt:
-    ar: السيارة قديمة.
+    ar: السيّارة قديمة.
     heTranslit: אִסַּיַּארַה אַדִימֶה.
   options:
   - המכונית חדשה
@@ -120,7 +120,7 @@ exercises:
 - kind: tile_build
   promptHe: הבית הזה ישן, והמכונית הזאת חדשה
   answer:
-    ar: هاد البيت قديم، وهاي السيارة جديدة.
+    ar: هاد البيت قديم، وهاي السيّارة جديدة.
     heTranslit: הַאד אִלְבֵּית אַדִים, וְהַאי אִסַּיַּארַה ג'דִידֶה.
   distractors:
   - كبير
@@ -133,10 +133,10 @@ exercises:
 - kind: what_would_you_say
   situationHe: מספרים שהמכונית ישנה.
   options:
-  - ar: السيارة جديدة.
+  - ar: السيّارة جديدة.
     heTranslit: אִסַּיַּארַה ג'דִידֶה.
-  - ar: السيارة قديمة.
+  - ar: السيّارة قديمة.
     heTranslit: אִסַּיַּארַה אַדִימֶה.
-  - ar: السيارة زغيرة.
+  - ar: السيّارة زغيرة.
     heTranslit: אִסַּיַּארַה זְע'ִירֶה.
   answer: 1

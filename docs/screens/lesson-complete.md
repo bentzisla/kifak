@@ -44,6 +44,8 @@
 - דמות לפי הקשר: סמירה כברירת מחדל; דמות היחידה (אבו סמיר ביחידת שוק) בשיעורי "מהחיים".
 
 ### 3.1 תוכן לפי ביצוע
+> עמודת ה-XP להלן היא כללי v1. ה-XP שנצבר בפועל נקבע לפי **XP v2** ([ADR 0008](../adr/0008-retention-and-challenge.md) §5; `lessonXpV2` ב-`packages/core/src/progress/xp.ts`): 10, +5 ב-100%, +1 לכל תרגיל הפקה נכון בניסיון ראשון (עד +5), ו-2 על חזרה על שיעור שהושלם לפני פחות מ-24 שעות ב-95% ומעלה. טקסט הקלפים לא השתנה.
+
 | תנאי | כותרת קלף 1 | איור | XP |
 |---|---|---|---|
 | `accuracy ≥ 100%` (perfect) | "מושלם!" | celebrate | 10 + 5 בונוס |
@@ -119,7 +121,7 @@
 ## 8. Data
 - **קורא:** `LessonResult` מה-session; `streaks` (current, longest, last_day); `user_prefs.dailyGoalMin` + XP היומי; `characters.yaml`.
 - **כותב (לפני הצגה, טרנזקציה אחת):** `lesson_progress` (bestAccuracy, completedAt), `item_state` (FSRS), `xp_log` (`{amount, source:'lesson', clientId}` אידמפוטנטי), עדכון `streaks` מקומי (יום מקומי לפי TZ מכשיר), פתיחת השיעור הבא.
-- אין אירועי analytics ב-v1 (ADR 0002); רק דיווח קריסות (Sentry).
+- אין אירועי analytics ב-v1 (ADR 0002); רק דיווחי שגיאות שהאפליקציה שולחת ל-`POST /v1/client-errors` של ה-Worker (ללא Sentry ובלי SDK חיצוני; [02-architecture §1](../02-architecture.md)).
 
 ## 9. Acceptance tests (Maestro)
 1. סיום שיעור עם 100% → `assertVisible: "מושלם!"` ו-"+15" (או 15 XP) ו-"100%".

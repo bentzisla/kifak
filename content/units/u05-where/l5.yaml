@@ -63,7 +63,7 @@ exercises:
   - ar: وين الصيدلية؟
     heTranslit: וֵין אִצַּיְדַלִיֶּה?
   - ar: دغري
-    heTranslit: דְּע'רִי
+    heTranslit: דְע'רִי
   answer: 0
 - kind: what_would_you_say
   situationHe: אתם מחפשים את התחנה ורוצים לשאול איפה היא.
@@ -90,7 +90,7 @@ exercises:
   promptHe: ישר, ואז שמאלה
   answer:
     ar: دغري، وبعدين شمال
-    heTranslit: דְּע'רִי, וּבַּעְדֵין שְמַאל
+    heTranslit: דְע'רִי, וּבַּעְדֵין שְמַאל
   distractors:
   - يمين
   - بعيد
@@ -129,9 +129,9 @@ exercises:
     heTranslit: וֵין אִלְמַטְעַם?
   expected:
   - ar: دغري، وبعدين يمين
-    heTranslit: דְּע'רִי, וּבַּעְדֵין יַמִין
+    heTranslit: דְע'רִי, וּבַּעְדֵין יַמִין
   - ar: دغري
-    heTranslit: דְּע'רִי
+    heTranslit: דְע'רִי
   promptHe: 'שואלים אתכם איפה המסעדה. ענו: ישר, ואז ימינה.'
 - kind: speak_respond
   questionAudio:
@@ -149,7 +149,7 @@ exercises:
     heTranslit: וֵין אִסּוּא?
   expected:
   - ar: دغري، وبعدين شمال
-    heTranslit: דְּע'רִי, וּבַּעְדֵין שְמַאל
+    heTranslit: דְע'רִי, וּבַּעְדֵין שְמַאל
   - ar: هناك
     heTranslit: הֻנַאכּ
   promptHe: 'שואלים אתכם איפה השוק. ענו: ישר, ואז שמאלה.'
@@ -164,7 +164,7 @@ exercises:
   - speaker: karim
     text:
       ar: قريب! دغري، وبعدين يمين.
-      heTranslit: אַרִיב! דְּע'רִי, וּבַּעְדֵין יַמִין.
+      heTranslit: אַרִיב! דְע'רִי, וּבַּעְדֵין יַמִין.
   - speaker: user
     text:
       ar: قريب من هون؟

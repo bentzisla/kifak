@@ -1,5 +1,7 @@
 # Plan · Next level: bug fixes, accounts + backend + offline sync, friends, retention and challenge
 
+> **Status on 2026-10-15: historical, done.** The work packages below were carried out and released (see the version history in `apps/mobile/src/data/changelog.ts`). Where it disagrees with the ADRs it names, or with later ones, the ADRs win: in particular the **Continue review-debt rule (Q6, section 4 item 6, WP L-06) is withdrawn**: a due review is never started by Continue and never comes before the next new step (ADR 0009 §2, 2026-10-07); what Continue does now is the section-refresh gate, then the next lesson, then the checkpoint. The current fix plan is [2026-10-audit.md](2026-10-audit.md).
+
 - Status: **APPROVED** (Ben, 2026-10-05) with the answers recorded under "Decisions". Scope changes are in [ADR 0007](../adr/0007-accounts-backend-sync-friends.md) and [ADR 0008](../adr/0008-retention-and-challenge.md).
 - Date: 2026-10-05 · Base: `main` @ `8784026`
 - Author tier: T1 (architect). Implementation is split into work packages (WPs) for T1/T2/T3 agents (§7).

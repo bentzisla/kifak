@@ -34,7 +34,7 @@ exercises:
 - kind: intro_card
   item: c.ma_mnishtghil
 - kind: tip_card
-  titleHe: לא יודע זה ما
+  titleHe: לא יודע זה {ar:ما}
   bodyHe: |-
     כבר למדנו {ar:ما بعرف}, שפירושו "אני לא יודע".
     גם לפני פועל בהווה עם ב שמים {ar:ما}, ולא {ar:مش}.
