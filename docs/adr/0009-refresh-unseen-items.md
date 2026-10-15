@@ -1,6 +1,6 @@
-# ADR 0009 · Refresh items not seen for a long time; a due review comes before the next new step; a refresh at the end of every section
+# ADR 0009 · Refresh items not seen for a long time; a refresh at the end of every section (a due review before the next new step was proposed here and withdrawn)
 
-- Status: **accepted** (Ben, 2026-10-06: "make sure the user has refresh lessons incorporated so he's forced to refresh words he hasn't used in a long time")
+- Status: **accepted** (Ben, 2026-10-06: "make sure the user has refresh lessons incorporated so he's forced to refresh words he hasn't used in a long time"). §2 ("a due review comes first") was **withdrawn on 2026-10-07**; §1 and §3 are in force.
 - Amends: [ADR 0008](0008-retention-and-challenge.md) §2 (what counts as due; the soft cap). Everything else in 0008 still holds.
 
 ## Context
@@ -22,6 +22,6 @@ ADR 0008 reviews an item when FSRS says it is due. FSRS intervals grow with ever
 
 ## Consequences
 
-- A learner who has finished all 451 items sees each one at least every 60 days: at most about 8 extra items a day, which the 3 warm-up exercises per lesson mostly absorb.
+- A learner who has finished all items (703 in the lexicon on 2026-10-15; 451 when this was written) sees each one at least every 60 days: at most about 8 extra items a day, which the 3 warm-up exercises per lesson mostly absorb.
 - The section refresh can take several sessions for a learner who went through a section fast: a section teaches over 200 items, and those from its first half that later lessons did not use are all unused at its end.
 - 60 days, 20 lessons and 14 days are first values. Change the constants if refreshes feel too frequent or too rare.

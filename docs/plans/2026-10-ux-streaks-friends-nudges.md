@@ -1,5 +1,7 @@
 # Plan · UX polish, back-to-explanation, correct-answer streaks, friend day chart, friend nudges, easter egg
 
+Status on 2026-10-15: **done** (shipped from 1.4.0; the decisions are recorded in [ADR 0010](../adr/0010-friend-day-chart-and-nudges.md)). Kept as history; it is not an open work list.
+
 Status: **approved by Ben, 2026-10-09** ("looks good"; all sessions count as lessons, in-app delivery only for now, UI picks
 U1 U2 U3 U8, easter egg as proposed, messages unchanged; the free-text nudge must not be findable by mistake, see §5.3).
 Target release: **1.4.0** (one version bump at the end, as usual: build + install on the phone).

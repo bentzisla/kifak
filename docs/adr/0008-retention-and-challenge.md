@@ -1,6 +1,6 @@
 # ADR 0008 · Retention engine (everyday words first) and challenge engine (no "playing the app")
 
-- Status: **accepted** (Ben, 2026-10-05)
+- Status: **accepted** (Ben, 2026-10-05). Amended by [ADR 0009](0009-refresh-unseen-items.md) (what counts as due; the due review before Continue is gone, replaced by the section refresh) and [ADR 0012](0012-mastery-aware-repetition.md) (mastered items).
 - Amends: [ADR 0002](0002-v1-reliability-first.md):
   - "SRS reviews injected into lessons, generated exercises" → allowed as specified in §2 and §3;
   - "per-item transliteration fading" → allowed as in §4;
@@ -32,8 +32,8 @@ All rules below are **pure functions in `packages/core`** (time passed in), dete
 | Priority weight `w` | 3 | 2 | 1.5 | 1 | 0.7 |
 
 - **Picking:** due items are ranked by `w × (1 − R(now))`, where R is FSRS retrievability, instead of "most overdue".
-- **Review pressure** = Σ `w/1.5` over due items. With only tier-3 items this equals the due count, so the ADR 0003 threshold carries over. Continue starts a review when review pressure ≥ 10.
-  - This is a **soft cap**: the next lesson can always be opened from the path. (Superseded by [ADR 0009](0009-refresh-unseen-items.md): a due review comes before the next new step, and an item not reviewed for 60 days is due.)
+- **Review pressure** = Σ `w/1.5` over due items. With only tier-3 items this equals the due count, so the ADR 0003 threshold carries over. Continue starts a review when review pressure ≥ 10. **Withdrawn:** Continue never starts a due review any more (ADR 0009 §2, 2026-10-07); review pressure now only ranks and counts due items. What forces repetition instead is the section refresh ([ADR 0009](0009-refresh-unseen-items.md) §3), and an item not reviewed for 60 days is due (ADR 0009 §1).
+  - This was a **soft cap**: the next lesson could always be opened from the path.
 - **Leeches:** an item with ≥ 4 lapses is re-taught. Its intro card is shown again inside the next review, followed by an easier (recognition) exercise.
 
 ### 3. Generated single-item review exercises
@@ -96,6 +96,6 @@ XP and streak stay, but the learning numbers come first.
 
 ## Consequences
 - docs/05 gains `importance`. `packages/content-schema` and `tools/validate-content` mirror it.
-- `packages/core` gains `retention/` and `challenge/`, and the engine accepts `transforms`, `warmup` and timing inputs.
+- `packages/core` gains `srs/` and `practice/` (written here as `retention/`) and `challenge/`, and the engine accepts `transforms`, `warmup` and timing inputs.
 - Personal FSRS parameter optimisation (from the learner's own review log) is a later spike.
 - Native reviewers get a new, short task: confirm the tier-1 core list.

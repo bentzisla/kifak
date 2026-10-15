@@ -13,6 +13,7 @@
 - [ ] Production ≥ 50% from L2; ends with speaking.
 - [ ] Distractors plausible but unambiguous.
 - [ ] Dialogue sounds like a real interaction, not a textbook.
+- [ ] A `story` (ADR 0014): two characters talking to each other (not to the learner), a small goal, something in the way, an ending; lines the learner could say; narration only sets the scene; each `meaning`/`reply` check has exactly one right answer and no other option is also true of the story.
 
 ## Technical (blocking)
 - [ ] Validator / typecheck / tests pass.

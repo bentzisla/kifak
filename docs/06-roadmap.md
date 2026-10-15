@@ -1,5 +1,7 @@
 # 06 · Roadmap
 
+> **Status (2026-10-15):** written before ADR 0003 to 0014 and kept as a plan, not as a description of what exists. Where it disagrees with the ADRs, the ADRs win: [ADR 0004](adr/0004-on-device-speech-recognition.md) (device speech recognizer, no `stt-proxy`), [ADR 0007](adr/0007-accounts-backend-sync-friends.md) (optional accounts, Cloudflare Worker backend, sync, friends, web app; Supabase was rejected), [ADR 0008](adr/0008-retention-and-challenge.md) (SRS warm-ups inside lessons, transliteration fading), [ADR 0006](adr/0006-full-syllabus-to-c2.md) (Sections 3 to 9 content), [ADR 0013](adr/0013-story-lessons.md) and [ADR 0014](adr/0014-story-player.md) (the `story` kind exists). End-to-end tests are Playwright against the web export, not Maestro, and there is no Sentry (the app posts its own error reports to `POST /v1/client-errors`).
+
 | Phase | Scope | Exit criteria |
 |---|---|---|
 | **0 · Foundations** | Spikes S3 (RTL rendering) and S4 (Arabic font); monorepo scaffold; `packages/core` lesson engine + answer matching + FSRS with tests; validator + JSON build in CI; design tokens & core components; recruit native reviewers + 2 voice talents | First lesson playable from YAML in a dev build |
@@ -15,4 +17,4 @@
 5. JSON rebuilt and bundled → internal play-test → EAS Update or store release.
 
 ## Team (minimum)
-1 mobile lead (RN), 1 full-stack (Supabase/infra/speech), 1 product designer (+ illustrator/Rive animator contract), 1 Arabic content lead (native, linguistics background), voice talents (contract), PM/founder. Models do first drafts of specs, content and boilerplate under the delegation protocol.
+1 mobile lead (RN), 1 full-stack (Worker/infra/speech), 1 product designer (+ illustrator/Rive animator contract), 1 Arabic content lead (native, linguistics background), voice talents (contract), PM/founder. Models do first drafts of specs, content and boilerplate under the delegation protocol.

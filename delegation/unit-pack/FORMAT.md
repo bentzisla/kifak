@@ -1,6 +1,6 @@
 # Unit pack format (`unit-pack/1`)
 
-One YAML file = one complete unit: vocabulary with translations and transliteration, explanation cards, five lessons of exercises, a dialogue and a checkpoint. The repo's importer turns it into the real content files (`node tools/unit-pack/index.mjs import pack.yaml`), so **you write only the pack**, never `content/` files.
+One YAML file = one complete unit: vocabulary with translations and transliteration, explanation cards, five lessons of exercises (plus, from u09 on, a short story lesson `l6`), a dialogue and a checkpoint. The repo's importer turns it into the real content files (`node tools/unit-pack/index.mjs import pack.yaml`), so **you write only the pack**, never `content/` files.
 
 You are an authoring model. Hand back **one file**: `<unitId>.pack.yaml`. Start from `TEMPLATE.yaml` (every field, with comments); `example-u03.pack.yaml` is a real, valid, complete unit (exported from the app) to copy style from.
 
@@ -15,7 +15,7 @@ You are an authoring model. Hand back **one file**: `<unitId>.pack.yaml`. Start 
 format: unit-pack/1
 unit:        # §2
 vocab:       # §3: every NEW item, with translation + transliteration
-lessons:     # §4: l1..l5, each with its exercises (§5)
+lessons:     # §4: l1..l5 (and a story l6 from u09 on), each with its exercises (§5)
 characters:  # optional: only if you need a speaker not in content/characters.yaml
 ```
 
@@ -59,16 +59,17 @@ One entry per NEW learnable item (≤ 7 per lesson, 20-35 per unit). Each entry:
 ## 4. `lessons`
 ```yaml
 - id: l1
-  type: intro            # intro | frame | listening | grammar | real_life | story (l5 = real_life; a story lesson is a short l6 with only the story and questions about it)
+  type: intro            # intro | frame | listening | grammar | real_life | story (l5 = real_life; a story lesson is a short l6, see "Story lesson" below)
   review: [w.ahwe, ...]  # earlier items this lesson re-tests (any unit)
-  exercises: [ ... ]     # 12-16 graded exercises (§5); real_life 8-16, story 6-10
+  exercises: [ ... ]     # 12-16 graded exercises (§5); real_life 8-16; story: exactly the 3 counted exercises of the story shape
 ```
 Rules the validator enforces:
 - Every new item has its own `intro_card` in its lesson, **before** it is tested. Items from earlier units need no intro.
-- 12-16 exercises per lesson (`intro_card` counts; `grammar_tip` / `tip_card` do not); `real_life` 8-16; `story` 6-10 (ADR 0013). From l2 on, ≥ 50% production exercises (kinds marked **P** in §5), denominator excluding `intro_card`, `grammar_tip`, `tip_card`.
+- 12-16 exercises per lesson (`intro_card` counts; `grammar_tip` / `tip_card` do not); `real_life` 8-16; a `story` lesson has the exact shape below instead of a length range (ADR 0014). From l2 on, ≥ 50% production exercises (kinds marked **P** in §5), denominator excluding `intro_card`, `grammar_tip`, `tip_card`; not applied to a `story` lesson.
 - Only items from this unit, earlier units and character names may appear in Arabic. No new Arabic outside `vocab`.
 - Gender: text addressed to the learner uses `byGender`; the learner's gender is unknown.
 - Suggested arc: l1 and l2 introduce items (≤ 7 each); l3 more items or a skill (listening); l4 grammar / contrast; l5 real life: a `dialogue` with 6-10 lines, plus speaking.
+- **Story lesson** (`type: story`, the unit's `l6`, ADR 0014 §2): `newItems: []` (no vocab entry points at it), no `intro_card`, and exactly these exercises in this order: optionally one `tip_card`; one `story` (§5); one comprehension question about the story as a whole (`translate_select`, `read_select` or `listen_select`); one `speak_respond` (the learner says in their own words what happened, or what they would say in that situation). The validator rejects any other shape, a story lesson that starts with a `dialogue` (the old ADR 0013 form), and a `story` exercise in any other lesson type. Use only items introduced before the lesson; real example: `content/units/u09-food-drink/l6.yaml`.
 
 ## 5. Exercise kinds (use only these)
 Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…}` for Arabic words and `{b:…}` for bold. `ArText` below = `{ar, heTranslit, byGender?}`.
@@ -138,10 +139,33 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   - speaker: user
     text: ArText
     userTask: speak          # speak | select | tile_build
-    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # REQUIRED on user turns: what to say, in meaning
+    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # expected on every user turn: what to say, in meaning (the validator does not check it; the review does)
     # select:     options: [ArText...], answer: 0 (no text needed beyond the correct one)
     # tile_build: distractors: [word, word]
+# only inside a story lesson (see "Story lesson" in §4); not production (ungraded as one exercise, its checks are graded):
+- kind: story
+  titleHe: סמירה במסעדה של אבו סמיר
+  sceneHe: סמירה רעבה ונכנסת למסעדה של אבו סמיר בעכו.   # one Hebrew sentence: where are we (shown before any Arabic plays)
+  lines:                      # 8-12 lines; exactly two speakers besides `narrator` (both in characters.yaml); at most 3 narrator lines
+  - speaker: narrator         # a character id or `narrator`
+    text: {ar: سميرة في مطعم أبو سمير في عكا., heTranslit: סַמִירַה פִי מַטְעַם אַבּוּ סַמִיר פִי עַכַּא.}   # ArText, never byGender (nobody addresses the learner)
+    phrases:                  # 1-3 per line: {ar, he} translations of parts of the line; the `ar` values joined by ONE space must equal text.ar exactly
+    - {ar: سميرة في مطعم أبو سمير, he: סמירה במסעדה של אבו סמיר}
+    - {ar: في عكا., he: בעכו.}
+  - speaker: abu_samir
+    text: {ar: شو بدِّك؟ في لحم مع رز., heTranslit: שוּ בִּדִּכּ? פִי לַחְם מַע רֻזּ.}
+    phrases:
+    - {ar: شو بدِّك؟, he: מה את רוצה?}
+    - {ar: في لحم مع رز., he: יש בשר עם אורז.}
+    check:                    # optional; 2-4 checks in the whole story, at least 2 of them not `build`
+      kind: meaning           # asked AFTER the line: promptHe? (optional), optionsHe (3-4 Hebrew options), answer (index)
+      promptHe: מה אבו סמיר מציע?
+      optionsHe: [בשר עם אורז, סלט וחומוס, מיץ וקפה]
+      answer: 0
+    # kind: reply     asked BEFORE the line: distractors: [ArText, ArText] (2-3); the line's own text is the right option; not on a narrator line, not on line 0
+    # kind: build     the line is played with its text hidden and built from tiles; the line must have 3-8 words; distractors: [word, ...] optional
 ```
+Story rules in short: two characters who talk **to each other** (not to the learner), a small goal, something in the way, an ending; short lines the learner could say themselves; narration only sets the scene or bridges time. Arabic follows every rule of §7, uses only items introduced earlier, and every doubt goes to `unit.openQuestions`. Characters outside `content/characters.yaml` go in the pack's `characters` list.
 Every exercise may carry `explainHe`: one short sentence shown after answering ("why").
 Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_samir` (f), `karim` (m), `judy` (f) or `user`. Check `content/characters.yaml`. **Max two unique speakers per dialogue** (learner + one character).
 
@@ -154,7 +178,7 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
    - If you doubt a card is clear, shorten it and add a concrete example instead of more text.
    - Never mention internal codes in learner-facing text (`U14`, `L3`, item ids, "שאלה 5"). Say "כבר למדנו" instead.
    - Write full natural Hebrew sentences, also in `explainHe`: `{ar:تمّ} פירושה "פה", ולא "נגמר".`, not telegraphic `{ar:تمّ} = פה. לא נגמר.`
-   - A story or dialogue has at most two speakers. A character talking about someone else uses the third person.
+   - A `dialogue` has at most two speakers (validator error), the learner included; a `story` has exactly two characters besides the narrator. A character talking about someone else uses the third person.
 3. **Distractors** (`tile_build` etc.): same type of word, already learned, never a valid synonym of the answer and never the other gender form of the answer. 2-4 per exercise.
 4. **Typing/tiles:** put every accepted alternative in `alsoAccept` / `answers`. A sentence with an optional word (a name) must not require it unless the prompt asks for it.
 5. Keep `listen_select` options to 4 short Hebrew options, one clearly correct. Mix the position of the correct `answer`.
@@ -177,10 +201,10 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
 - [ ] File parses as YAML, `format: unit-pack/1`, one file only.
 - [ ] Every `vocab` entry has `ar`, `heTranslit`, `he`, `lesson`; ids are unique and prefixed.
 - [ ] Every new item has an `intro_card` in its lesson, before any other use.
-- [ ] 12-16 exercises per lesson (`real_life` 8-16, `story` 6-10), ≥ 50% production from l2, ≤ 7 new items per lesson.
+- [ ] 12-16 exercises per lesson (`real_life` 8-16; a story lesson has the exact story shape of §4), ≥ 50% production from l2, ≤ 7 new items per lesson.
 - [ ] No Arabic that is not in `vocab`, earlier units, or character names.
 - [ ] No MSA / tanween; transliteration present everywhere an Arabic text appears.
-- [ ] Every user turn in a dialogue has `hintHe`; every instruction states what to do (§6.1).
+- [ ] Every user turn in a dialogue has `hintHe`; every story line has 1-3 `phrases` that rebuild `text.ar`; every instruction states what to do (§6.1).
 - [ ] All doubts are in `unit.openQuestions`.
 
 ## 10. After you hand it back (done by the integrator, not by you)
