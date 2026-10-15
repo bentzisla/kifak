@@ -51,7 +51,7 @@ reviewItems:
 exercises:
 - kind: story
   titleHe: איפה המפתח?
-  sceneHe: אבו סמיר ממהר לישיבה בשתיים, ואום סמיר עוזרת לו לחפש את המפתח בבית.
+  sceneHe: אבו סמיר ממהר לישיבה בשתיים. אם סמיר עוזרת לו לחפש את המפתח בבית.
   lines:
   - speaker: narrator
     text:
@@ -68,7 +68,7 @@ exercises:
       heTranslit: יַא אֻמּ סַמִיר! וֵין אִלְמִפְתַאח?
     phrases:
     - ar: يا أم سمير!
-      he: אום סמיר!
+      he: אם סמיר!
     - ar: وين المفتاح؟
       he: איפה המפתח?
   - speaker: umm_samir
@@ -160,7 +160,7 @@ exercises:
     - ar: آه!
       he: אה!
     - ar: يسلمو يا أم سمير.
-      he: תודה, אום סמיר.
+      he: תודה, אם סמיר.
   - speaker: umm_samir
     text:
       ar: الله يسلمك. سكّر الباب!
