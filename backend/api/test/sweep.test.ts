@@ -105,9 +105,10 @@ describe("the scheduled handler (the daily Cron Trigger)", () => {
     await run(NOW);
     expect([await exists(dead), await exists(live), await exists(revoked)]).toEqual([false, true, false]);
 
-    // One line per sweep (sessions, nudges, problem reports), each with a count only.
+    // One line per sweep (sessions, nudges, follow requests, problem reports), each with a count only.
     const lines = log.mock.calls.map((args) => String(args[0]));
-    expect(lines).toHaveLength(3);
+    expect(lines).toHaveLength(4);
+    expect(JSON.parse(lines.find((l) => JSON.parse(l).type === "follow_request_sweep")!)).toMatchObject({ type: "follow_request_sweep", deleted: expect.any(Number) });
     const sessionLine = lines.find((l) => JSON.parse(l).type === "session_sweep")!;
     expect(JSON.parse(sessionLine)).toMatchObject({ type: "session_sweep", deleted: expect.any(Number) });
     expect(JSON.parse(sessionLine).deleted).toBeGreaterThanOrEqual(2);

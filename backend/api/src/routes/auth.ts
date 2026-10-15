@@ -21,7 +21,10 @@ import { uuidv7 } from "../lib/uuid";
 /** Signed-in devices kept per account; signing in on one more drops the least recently created session. */
 const MAX_SESSIONS_PER_USER = 20;
 
-const NOT_CONFIGURED = "Sign-in is not available on this server yet.";
+/** How long after a refresh rotation the previous refresh token is still accepted (once per retry, re-issuing a token) before it counts as reuse. */
+export const REFRESH_GRACE_MS = 30_000;
+
+const NOT_CONFIGURED ="Sign-in is not available on this server yet.";
 
 type SignInOutcome =
   | { ok: true; auth: AuthResponse }
@@ -262,23 +265,37 @@ export function authRoutes(deps: AppDeps) {
       return apiError(c, 401, "refresh_reused", "This sign-in was used twice and has been closed. Sign in again.");
     };
 
-    // The token that was current before the last rotation: whoever holds it either replays an old copy or lost the
-    // race to the rightful client. Either way the session cannot be trusted any more.
-    if (session.refreshHash !== presented) return reused();
+    // The token that was current before the last rotation. Within REFRESH_GRACE_MS of that rotation this is almost always the
+    // rightful client retrying after a response that never arrived (a dropped connection): it is given a fresh token
+    // (below) instead of being signed out. Later, whoever holds it replays an old copy, or lost the race to the rightful
+    // client: either way the session cannot be trusted any more.
+    const previous = session.refreshHash !== presented;
+    if (previous) {
+      const rotatedMs = session.rotatedAt === null ? Number.NaN : Date.parse(session.rotatedAt);
+      const inGrace =
+        Number.isFinite(rotatedMs) && now.getTime() - rotatedMs <= REFRESH_GRACE_MS && session.revokedAt === null && session.expiresAt > nowIso;
+      if (!inGrace) return reused();
+    }
     if (session.revokedAt !== null || session.expiresAt <= nowIso) return apiError(c, 401, "invalid_refresh", "Sign in again.");
 
-    // Rotate with a compare-and-set on the old hash, so two concurrent refreshes with the same token cannot both succeed.
+    // Rotate with a compare-and-set on the hash that is current now, so two concurrent refreshes with the same token cannot
+    // both succeed. A retry inside the grace window keeps `prev_refresh_hash` and `rotated_at` as they were (the window
+    // still ends REFRESH_GRACE_MS after the real rotation, and the same old token can retry again within it); only the
+    // current hash changes, so the token the lost response carried is dead and the one answered now is the live one.
     const next = await newRefreshToken(now);
     const rotated = await d
       .update(authSessions)
       .set({
         refreshHash: next.hash,
-        prevRefreshHash: presented,
-        rotatedAt: nowIso,
+        ...(previous ? {} : { prevRefreshHash: presented, rotatedAt: nowIso }),
         expiresAt: next.expiresAt.toISOString(),
       })
       .where(
-        and(eq(authSessions.id, session.id), eq(authSessions.refreshHash, presented), isNull(authSessions.revokedAt)),
+        and(
+          eq(authSessions.id, session.id),
+          eq(authSessions.refreshHash, session.refreshHash),
+          isNull(authSessions.revokedAt),
+        ),
       )
       .returning({ id: authSessions.id });
     if (rotated.length !== 1) return reused();

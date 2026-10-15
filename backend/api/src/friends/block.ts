@@ -2,8 +2,12 @@ import { and, eq, or, sql } from "drizzle-orm";
 import type { Db } from "../db/client";
 import { blocks, follows } from "../db/schema";
 
-/** Most people one account can block, so GET /v1/blocks stays one bounded query. */
-export const MAX_BLOCKS = 500;
+/**
+ * Most people one account can block, so GET /v1/blocks stays one bounded query. It equals the list's page size
+ * (MAX_LIST_ROWS in routes/friends.ts): the list has no paging, so a larger cap would leave the oldest blocks
+ * unlisted and so impossible to undo.
+ */
+export const MAX_BLOCKS = 200;
 
 export type BlockResult = "ok" | "not_found" | "limit";
 

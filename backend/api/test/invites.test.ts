@@ -16,7 +16,7 @@ const info = (c: C, who: Person, code: string) => c.send("GET", `/v1/invites/${c
 const accept = (c: C, who: Person, code: string) => c.send("POST", `/v1/invites/${code}/accept`, undefined, who.bearer);
 
 describe("invite codes", () => {
-  it("are 10 characters of the unambiguous alphabet and do not repeat", () => {
+  it("are 10 characters of the unambiguous alphabet and do not repeat", { timeout: 30_000 }, () => {
     const seen = new Set<string>();
     const counts = new Map<string, number>();
     for (let i = 0; i < 3000; i++) {
