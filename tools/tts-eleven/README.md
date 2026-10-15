@@ -11,7 +11,8 @@ Needs `ELEVENLABS_API_KEY` in the environment (text-to-speech permission; `voice
 | Script | What it does |
 |---|---|
 | `voices.mjs <name> [...]` | Looks up voices by name in the account and in the shared Voice Library (voice id, notice period, free-plan use). |
-| `pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id>` | One take per line of a `lines.json` (made by `tools/tts-sofelia/lines.mjs <lesson>` after `pnpm build-content`) to `<out dir>/<key>.mp3`. Existing files are skipped, so a rerun resumes. Lines with Latin letters or digits are not speech and are skipped. Ends by listing the clips that used an unheard respelling. |
+| `lines.mjs <lesson or unit id>` | Lists every utterance of a lesson (`u15.l5`) or of a whole unit (`u17`) with its clip key to `tts-samples/eleven-<id>/lines.json`. It uses the same walk as `tools/tts-azure/manifest.mjs` (`tools/tts-azure/walk.mjs`), so the keys are the ones the app plays (male ج dialogue voices and stories included). Run as `node --experimental-strip-types --no-warnings tools/tts-eleven/lines.mjs u17.l1`. |
+| `pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id>` | One take per line of a `lines.json` (made by `tools/tts-eleven/lines.mjs <lesson or unit>` after `pnpm build-content`) to `<out dir>/<key>.mp3`. Existing files are skipped, so a rerun resumes. Lines with Latin letters or digits are not speech and are skipped. Ends by listing the clips that used an unheard respelling. |
 | `retake.mjs <lines.json> <takes.json> <out dir> --m <voice id> --f <voice id>` | Extra takes of chosen lines to `<out dir>/<key>.t<n>.mp3`, optionally with another spelling. `takes.json` is `[{ "key", "text"?, "takes"? }]`; `text` is sent instead of the line's own text. Writes a `takes-<time>.json` log. |
 | `text.mjs` (+ `text.test.mjs`) | Not run directly: the text both scripts send for a line (the respelling table, `--qaf`, `--imala`). |
 
@@ -47,4 +48,4 @@ A new row comes from a bad word Ben names while listening; a retake of the same 
 node --test tools/tts-eleven
 ```
 
-Covers `text.mjs` only (table rows, `--qaf`, `--imala`, `heard: false` reporting). It is not part of `pnpm check`, which runs `pnpm -r test` for packages with a `test` script.
+Covers `text.mjs` (table rows, `--qaf`, `--imala`, `heard: false` reporting) and the argument checks of `pilot.mjs`/`retake.mjs`. The folder is a workspace package (`@tools/tts-eleven`) with a `test` script, so `pnpm test` (and `pnpm check`) runs it.

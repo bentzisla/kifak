@@ -46,7 +46,6 @@ tools/
   unit-pack/              # import/export a whole unit as one .pack.yaml
   tts-azure/              # Azure neural TTS clips -> apps/mobile/assets/audio/tts
   tts-eleven/             # ElevenLabs clips (piloted per unit, overwrite the Azure file of the same key)
-  tts-sofelia/            # lines.json for the TTS trials (the Sofelia voice itself was rejected)
 docs/
 ```
 There is no `packages/ui`, `packages/speech` or `packages/db`: the design tokens and primitives live in `apps/mobile/src/ui`, speech in `apps/mobile/src/features/speech`, and the local SQLite schema and repo in `apps/mobile/src/data` (`db/`, `repo.*.ts`).

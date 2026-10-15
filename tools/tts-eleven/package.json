@@ -1,0 +1,13 @@
+{
+  "name": "@tools/tts-eleven",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ElevenLabs audio pilot tools (lines, pilot, retake)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}

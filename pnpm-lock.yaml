@@ -273,6 +273,16 @@ importers:
 
   tools/translit: {}
 
+  tools/tts-azure: {}
+
+  tools/tts-eleven: {}
+
+  tools/unit-pack:
+    dependencies:
+      yaml:
+        specifier: ^2.8.0
+        version: 2.9.1
+
   tools/validate-content:
     dependencies:
       yaml:

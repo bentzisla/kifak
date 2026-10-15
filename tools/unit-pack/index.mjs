@@ -9,7 +9,8 @@ import { parse, parseDocument, stringify } from 'yaml';
 
 const FORMAT = 'unit-pack/1';
 const AR_TEXT_KEYS = ['ar', 'arVocalized', 'heTranslit', 'latTranslit', 'translitOverride', 'byGender'];
-const ITEM_KEYS = ['id', 'kind', 'lesson', 'he', 'pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples', 'audio', 'tags', 'reviewStatus', 'note', ...AR_TEXT_KEYS, 'text'];
+const ITEM_KEYS = ['id', 'kind', 'lesson', 'importance', 'he', 'pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples', 'audio', 'tags', 'reviewStatus', 'note', ...AR_TEXT_KEYS, 'text'];
+const SLUG = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
 const YAML_OPTS = { lineWidth: 0, indentSeq: false };
 
 const args = process.argv.slice(2);
@@ -35,7 +36,12 @@ function importPack() {
   if (pack.format !== FORMAT) errors.push(`format must be "${FORMAT}"`);
   const u = pack.unit ?? {};
   for (const k of ['id', 'dir', 'section', 'titleHe', 'goalHe']) if (u[k] === undefined) errors.push(`unit.${k} is required`);
+  // dir, unit id and lesson ids become file and folder names: plain slugs only (no separators, dots or '..').
+  for (const [what, v] of [['unit.id', u.id], ['unit.dir', u.dir]]) {
+    if (v !== undefined && !(typeof v === 'string' && SLUG.test(v))) errors.push(`${what} must be a plain slug like "u09-food" (lowercase a-z, 0-9, - or _), got ${JSON.stringify(v)}`);
+  }
   const lessons = pack.lessons ?? [];
+  for (const l of lessons) if (l.id !== undefined && !(typeof l.id === 'string' && SLUG.test(l.id))) errors.push(`lesson id must be a plain slug like "l1", got ${JSON.stringify(l.id)}`);
   const lessonIds = new Set(lessons.map((l) => l.id));
   const vocab = pack.vocab ?? [];
   const seen = new Set();
@@ -64,7 +70,7 @@ function importPack() {
       kind: it.kind,
       text,
       he: Array.isArray(it.he) ? it.he : [it.he],
-      ...pick(it, ['pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples']),
+      ...pick(it, ['importance', 'pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples']),
       audio: it.audio ?? [],
       introducedIn: `${uid}.${it.lesson}`,
       tags: it.tags ?? [uid],
@@ -109,24 +115,70 @@ function importPack() {
     const dup = vocab.filter((i) => taken.has(i.id)).map((i) => i.id);
     if (dup.length) fail(`these ids already exist in the lexicon (reuse them via review/exercises instead of redefining): ${dup.join(', ')}`);
   }
+
+  // With --force, lesson files of the unit that the pack no longer has are removed (everything but unit.yaml and the pack's lessons).
+  const stale = [];
+  if (flag('force')) {
+    const unitDir = path.join(outDir, 'units', u.dir);
+    if (fs.existsSync(unitDir)) {
+      for (const n of fs.readdirSync(unitDir)) {
+        if (/\.yaml$/.test(n) && !files.has(path.join('units', u.dir, n))) stale.push(path.join('units', u.dir, n));
+      }
+    }
+  }
+
+  // Registration is computed first (so a missing section fails before anything is written) and applied last.
+  const registrations = real ? [...planCourse(u), ...planCharacters(pack.characters ?? [])] : [];
+
   if (flag('dry')) {
     console.log([...files.keys()].join('\n'));
+    for (const rel of stale) console.log(`(would remove) ${rel}`);
+    for (const r of registrations) console.log(`(would update) ${path.relative(contentDir, r.file)}`);
     return;
   }
-  for (const [rel, text] of files) {
-    const f = path.join(outDir, rel);
-    fs.mkdirSync(path.dirname(f), { recursive: true });
+
+  // All-or-nothing: every file touched is remembered with its previous content and restored if a write fails.
+  const undo = [];
+  const write = (f, text) => {
+    const existed = fs.existsSync(f);
+    undo.push({ f, before: existed ? fs.readFileSync(f) : null });
+    if (!existed) {
+      let d = path.dirname(f);
+      const made = [];
+      while (!fs.existsSync(d)) {
+        made.push(d);
+        d = path.dirname(d);
+      }
+      undo[undo.length - 1].dirs = made;
+      fs.mkdirSync(path.dirname(f), { recursive: true });
+    }
     fs.writeFileSync(f, text);
+  };
+  try {
+    for (const [rel, text] of files) write(path.join(outDir, rel), text);
+    for (const rel of stale) {
+      const f = path.join(outDir, rel);
+      undo.push({ f, before: fs.readFileSync(f) });
+      fs.rmSync(f);
+    }
+    for (const r of registrations) write(r.file, r.text);
+  } catch (e) {
+    for (const { f, before, dirs } of undo.reverse()) {
+      try {
+        if (before === null) fs.rmSync(f, { force: true });
+        else fs.writeFileSync(f, before);
+        for (const d of dirs ?? []) fs.rmSync(d, { recursive: true, force: true });
+      } catch {}
+    }
+    fail(`import failed and was rolled back: ${e.message}`);
   }
-  if (real) {
-    registerInCourse(u);
-    registerCharacters(pack.characters ?? []);
-  }
+  for (const rel of stale) console.log(`Removed ${rel} (not in the pack)`);
   console.log(`Imported ${uid}: ${vocab.length} items, ${lessons.length} lessons -> ${outDir}`);
   console.log('Next: node tools/validate-content/index.mjs content');
 }
 
-function registerInCourse(u) {
+// Returns [{file, text}] edits to apply (empty when nothing changes); never writes.
+function planCourse(u) {
   const f = path.join(contentDir, 'course.yaml');
   const doc = parseDocument(fs.readFileSync(f, 'utf8'));
   const sections = doc.get('sections');
@@ -135,24 +187,28 @@ function registerInCourse(u) {
   const units = section.get('units');
   const existing = units.items.find((x) => x.get('id') === u.id);
   if (existing) {
-    if (existing.get('dir') !== u.dir) {
-      existing.set('dir', u.dir);
-      fs.writeFileSync(f, doc.toString({ lineWidth: 0, indentSeq: false }));
-    }
-    return;
+    if (existing.get('dir') === u.dir) return [];
+    existing.set('dir', u.dir);
+  } else {
+    units.add(doc.createNode({ id: u.id, titleHe: u.titleHe, dir: u.dir }));
   }
-  units.add(doc.createNode({ id: u.id, titleHe: u.titleHe, dir: u.dir }));
-  fs.writeFileSync(f, doc.toString({ lineWidth: 0, indentSeq: false }));
+  return [{ file: f, text: doc.toString({ lineWidth: 0, indentSeq: false }) }];
 }
 
-function registerCharacters(chars) {
-  if (!chars.length) return;
+function planCharacters(chars) {
+  if (!chars.length) return [];
   const f = path.join(contentDir, 'characters.yaml');
   const doc = parseDocument(fs.readFileSync(f, 'utf8'));
   const list = doc.get('characters');
   const have = new Set(list.items.map((c) => c.get('id')));
-  for (const c of chars) if (!have.has(c.id)) list.add(doc.createNode(c));
-  fs.writeFileSync(f, doc.toString({ lineWidth: 0, indentSeq: false }));
+  let added = 0;
+  for (const c of chars) {
+    if (!have.has(c.id)) {
+      list.add(doc.createNode(c));
+      added++;
+    }
+  }
+  return added ? [{ file: f, text: doc.toString({ lineWidth: 0, indentSeq: false }) }] : [];
 }
 
 function exportPack() {
@@ -167,7 +223,9 @@ function exportPack() {
     for (const it of readYaml(path.join(contentDir, 'lexicon', f))?.items ?? []) lex.set(it.id, it);
   }
   const lessonDocs = unit.lessons.map((l) => readYaml(path.join(unitsDir, dir, `${l}.yaml`)));
-  const vocab = lessonDocs.flatMap((d) => d.newItems).map((id) => {
+  // Frames are usually listed in lessons' newItems, but older units (u01) keep them only in unit.frames.
+  const vocabIds = [...new Set([...lessonDocs.flatMap((d) => d.newItems), ...(unit.frames ?? [])])];
+  const vocab = vocabIds.map((id) => {
     const it = lex.get(id);
     if (!it) fail(`lexicon item ${id} missing`);
     return {
@@ -176,7 +234,8 @@ function exportPack() {
       lesson: it.introducedIn.split('.')[1],
       ...it.text,
       he: it.he,
-      ...pick(it, ['pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples']),
+      ...pick(it, ['importance', 'pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples']),
+      ...(JSON.stringify(it.tags ?? [uid]) !== JSON.stringify([uid]) ? { tags: it.tags } : {}),
       ...(it.audio?.length ? { audio: it.audio } : {}),
       ...(it.reviewStatus !== 'draft' ? { reviewStatus: it.reviewStatus } : {}),
     };
