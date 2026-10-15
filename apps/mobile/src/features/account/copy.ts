@@ -46,6 +46,7 @@ export const copy = {
   },
   optionalNote: 'אפשר להמשיך ללמוד גם בלי חשבון.',
   signInSuccess: '{מחובר|מחוברת}. ההתקדמות נשמרת בחשבון.',
+  signInMerged: 'מצאנו התקדמות בחשבון ואיחדנו אותה עם המכשיר הזה.', // account.signIn.merged
   emailLabel: 'אימייל',
   sync: {
     title: 'סנכרון', // account.sync.title
@@ -110,11 +111,12 @@ export const copy = {
     serverTitle: 'משהו השתבש אצלנו',
     serverBody: 'ההתקדמות שלכם שמורה במכשיר. נסו שוב בעוד כמה דקות.',
     googleBody: 'ההתחברות עם Google לא הושלמה. נסו שוב.',
+    unverified: 'כתובת האימייל בחשבון Google הזה לא מאומתת. אמתו אותה ב-Google ונסו שוב.', // account.error.unverified
     gisLoad: 'לא הצלחנו לטעון את כפתור ההתחברות של Google. בדקו את החיבור ונסו שוב.',
     cancelledA11y: 'ההתחברות בוטלה',
     retry: 'נסו שוב',
   },
-  deletedElsewhere: 'החשבון נמחק. ההתקדמות נשארה במכשיר הזה, ואפשר להמשיך כאורחים.',
+  deletedElsewhere: 'החשבון נמחק. ההתקדמות נשארה במכשיר הזה, ואפשר להמשיך כאורחים.', // account.deletedElsewhere
   // Changing the display name (PATCH /v1/me): what each answer says. 400 `invalid_name` is a name with no letter or digit in it.
   nameError: {
     invalid: 'בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. נסו שם אחר.', // account.name.error.invalid

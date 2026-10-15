@@ -15,7 +15,7 @@
 
 ## 2. Entry / Exit
 - **Routes (Expo Router):** `/account` ו-`/account/remove` (Stack מעל הטאבים; בלי header מובנה: שורת "חזרה" כמו ב-`WordsScreen`). המסך נקרא `remove` ולא `delete` כי ה-Worker עונה בעצמו ב-`/account/delete` בדף הציבורי של מחיקת חשבון (הקישור של Google Play), ולכן מסך באפליקציה בשם הזה לא היה נטען ברענון באתר (סקירת האבטחה, F17).
-- **פרמטרים של `/account`:** `from=first-lesson | profile | friends | invite` (קובע כותרת ויציאה), `returnTo` (נתיב פנימי מתוך רשימה סגורה: `/add/<code>`, `/friends/add`, `/(tabs)/friends`; כל ערך אחר מתעלמים ממנו), `section=privacy` (נקרא ב-`parseAccountEntry` אך אין כרטיס פרטיות ב-`/account`, ולכן אין גלילה — לא מומש).
+- **פרמטרים של `/account`:** `from=first-lesson | profile | friends | invite` (קובע כותרת ויציאה), `returnTo` (נתיב פנימי מתוך רשימה סגורה: `/add/<code>`, `/friends/add`, `/(tabs)/friends`; כל ערך אחר מתעלמים ממנו). כל פרמטר אחר מתעלמים ממנו (גם `section=privacy` הישן: הגדרות הפרטיות נמצאות ב-`/friends/settings`).
 - **כניסה:**
 
 | מאיפה | איך | `from` |
@@ -24,7 +24,7 @@
 | Profile | `AccountCard` בפרופיל (§3.4) | `profile` |
 | טאב חברים | כפתור "התחברות" כשמנותקים ([friends.md](friends.md) §4) | `friends` |
 | קישור הזמנה | נחיתה ב-`/add/<code>` כשמנותקים ([add-friend.md](add-friend.md) §3.3) | `invite` + `returnTo` |
-| Add friend | שורת "פרטיות" ([add-friend.md](add-friend.md)) ← `/friends/settings`, **לא** `/account` (הפרמטר `section=privacy` נקרא אך אינו בשימוש) | — |
+| Add friend | שורת "פרטיות" ([add-friend.md](add-friend.md)) ← `/friends/settings`, **לא** `/account` | — |
 
 - **יציאה:** `first-lesson`: התחברות או "לא עכשיו" ← `router.replace('/learn')`. `returnTo` קיים ← `router.replace(returnTo)`. אחרת "חזרה" ← `router.back()` (ל-Profile). מחיקה מוצלחת ← מסך סיום ← `/learn`.
 - **הצעה חד-פעמית:** `auth.promptSeen = '1'` (דגל מכשיר ב-kv של החשבון) נכתב ברגע שהמסך מוצג (גם אם האפליקציה נסגרה), ולכן הוא לא חוזר. אחרי הדילוג החשבון נשאר זמין **רק** ב-Profile. אין תזכורות נוספות ואין "בואו נשמור" חוזר.
@@ -171,14 +171,16 @@
 | **מנותק** | 3.1 או 3.2. הכפתור תמיד פעיל; בלי רשת: ראו "אופליין". |
 | **מתחבר** | `GoogleSignInButton` במצב `loading` (שלוש נקודות, שומר רוחב), שאר המסך לא פעיל. נמשך עד `POST /v1/auth/google` (בדרך כלל < 2s). |
 | **מיזוג** | אחרי שהטוקנים נשמרו: האירועים של האורח מצטרפים לחשבון (union לפי מזהה אירוע, בלי אובדן; **אין שאלה "איזו התקדמות לשמור"**). לא חוסם: ה-UI ממשיך מיד ו"מסנכרנים…" מופיע בשורת הסנכרון. |
-| **הצלחה** | `InfoCard` `account-success` (אייקון `checkCircle`) "מחובר. ההתקדמות נשמרת בחשבון." (לפי מגדר הפנייה) בראש המסך, הכרזה לקורא מסך ו-haptic הצלחה (לא `Toast`); `first-lesson`/`returnTo`/הזמנה ממתינה ← יציאה לפי §2 (`destinationAfterSignIn`); אחרת נשארים ב-`/account` במצב מחובר. הודעת `account.signIn.merged` ("מצאנו התקדמות בחשבון…") **לא מומשה**. |
+| **הצלחה** | `InfoCard` `account-success` (אייקון `checkCircle`) "מחובר. ההתקדמות נשמרת בחשבון." (לפי מגדר הפנייה) בראש המסך, הכרזה לקורא מסך ו-haptic הצלחה (לא `Toast`); `first-lesson`/`returnTo`/הזמנה ממתינה ← יציאה לפי §2 (`destinationAfterSignIn`); אחרת נשארים ב-`/account` במצב מחובר. |
+| **ההתקדמות מהחשבון אוחדה** (הסנכרון הראשון אחרי התחברות חדשה הביא אירועים שלא היו במכשיר: `report.pulled > 0`, `accountMerged` ב-`useAppStore`) | `AccountNotice` (`InfoCard` `account-notice`, אייקון `checkCircle`) `account.signIn.merged`, פעם אחת, במסך שבפוקוס כשהסנכרון מסתיים (`/account` או Learn): הדגל מתנקה מיד והכרטיס נשאר עד שהמסך מאבד פוקוס. פתיחת האפליקציה עם הסשן השמור, או התחברות מחדש לאותו חשבון שההתקדמות שלו כבר במכשיר, לא מציגות אותו. |
 | **מחובר** | 3.3. |
 | **התחברות פגה** (`status = 'expired'`: ה-refresh נכשל או נשלל) | האפליקציה ממשיכה לעבוד: כל ההתקדמות נכתבת למסד המקומי של החשבון ומסתנכרנת אחרי התחברות מחדש. ב-`AccountCard` ובראש `/account`: `Card soft` עם `Icon info` ו-`account.expired.*` + `GoogleSignInButton`. טאב חברים מציג את מצב ה"מנותק". |
-| **החשבון נמחק ממכשיר אחר** (`GET /v1/me` או refresh מחזיר `account_deleted`) | הטוקנים נמחקים והאפליקציה עוברת למצב אורח עם ההתקדמות שבמכשיר (`deletedElsewhere` נקבע ב-`useAccountStore`). ההודעה `account.deletedElsewhere` מוגדרת ב-`copy.ts` אך **אינה מוצגת באף מסך** (לא מומש). |
+| **החשבון נמחק ממכשיר אחר** (`GET /v1/me` או refresh מחזיר `account_deleted`) | הטוקנים נמחקים והאפליקציה עוברת למצב אורח עם ההתקדמות שבמכשיר (`deletedElsewhere` נקבע ב-`useAccountStore`). `AccountNotice` (`InfoCard` `account-notice`, אייקון `info`) מציג `account.deletedElsewhere` פעם אחת, במסך שבפוקוס (Learn או `/account`), ומנקה את הדגל; הוא קודם להודעת המיזוג. התחברות חדשה מנקה דגל שלא הוצג. |
 | **אופליין** (`useOnline()` שקר, §8) | מנותק: מעל הכפתור שורת `account.error.network.body` ב-`textSecondary` (לא שגיאה אדומה). הכפתור **נשאר פעיל**, ולחיצה עליו מציגה מיד את כרטיס "אין חיבור לאינטרנט" בלי לפתוח את חלון Google. מחובר: הכול מוצג מהמטמון; "סנכרון עכשיו" `disabled` עם `account.sync.offline`; התנתקות זמינה (§3.6 מזהירה אם יש פעילויות לא מסונכרנות); מחיקה: שלב 2 `disabled` עם `account.delete.offline`. |
 | **שגיאה: ההתחברות בוטלה** | חזרה שקטה למצב מנותק. **בלי הודעה** (המשתמש בחר לבטל); מוכרז לקורא מסך בלבד (`account.error.cancelled.a11y`). |
 | **שגיאה: רשת** | `Card soft` + `Icon info`: `account.error.network.*` + `Button secondary sm` "נסו שוב". הלמידה לא נחסמת. |
-| **שגיאה: שרת** (5xx, Google token לא תקף, מכסת D1 יומית) | `Card soft` + `Icon info`: "משהו השתבש אצלנו" (שרת) או "ההתחברות עם Google לא הושלמה. נסו שוב." (Google/אימות, כולל אימייל לא מאומת); "נסו שוב". ההתקדמות המקומית לא נוגעת. אין כיתוב נפרד לאימייל לא מאומת (`account.error.unverified` לא קיים) ואין מצב "popup חסום" (ההתחברות ב-web היא redirect). |
+| **שגיאה: שרת** (5xx, Google token לא תקף, מכסת D1 יומית) | `Card soft` + `Icon info`: "משהו השתבש אצלנו" (שרת) או "ההתחברות עם Google לא הושלמה. נסו שוב." (Google/אימות); "נסו שוב". ההתקדמות המקומית לא נוגעת. אין מצב "popup חסום" (ההתחברות ב-web היא redirect). |
+| **שגיאה: אימייל לא מאומת** (401 `email_not_verified`: הטוקן תקין אבל Google לא אימת את האימייל; ב-web דף הכישלון חוזר ל-`/account?signInError=unverified`) | אותו כרטיס עם `account.error.unverified` ו"נסו שוב". ה-Worker מחזיר את הקוד הזה רק אחרי שכל שאר הבדיקות (חתימה, issuer, audience, תפוגה) עברו; כל טוקן פסול אחר הוא `invalid_token`. |
 | **web: סקריפט Google לא נטען** (אופליין או חסימה) | במקום הכפתור: `Card soft` `account.error.gis.load` + "נסו שוב" (טוען מחדש את הסקריפט). |
 | **התחברות מתבצעת** (`status = 'signing-in'`) | `GoogleSignInButton` במצב `loading` (שלוש נקודות). |
 | **בלי backend** (`status = 'unavailable'`) | `/account` מציג רק כותרת וכרטיס "שמירה בחשבון עדיין לא זמינה בגרסה הזאת." (ה-`AccountCard` בפרופיל מושבת). |
@@ -280,7 +282,9 @@
 | `account.error.gis.load` | לא הצלחנו לטעון את כפתור ההתחברות של Google. בדקו את החיבור ונסו שוב. |
 | `account.error.cancelled.a11y` | ההתחברות בוטלה |
 | `account.error.retry` | נסו שוב |
+| `account.error.unverified` | כתובת האימייל בחשבון Google הזה לא מאומתת. אמתו אותה ב-Google ונסו שוב. |
 | `account.deletedElsewhere` | החשבון נמחק. ההתקדמות נשארה במכשיר הזה, ואפשר להמשיך כאורחים. |
+| `account.signIn.merged` | מצאנו התקדמות בחשבון ואיחדנו אותה עם המכשיר הזה. |
 | `common.ago.now` | עכשיו |
 | `common.ago.minute.one` | לפני דקה |
 | `common.ago.minute.other` | לפני {n} דק' |
@@ -289,7 +293,7 @@
 
 `common.ago.*` ממומש פעמיים: `agoHe(then, now)` ב-`features/account/syncLine.ts` (שורת הסנכרון) וב-`features/friends/ago.ts` (טאב חברים), שניהם טהורים עם `now` מועבר מבחוץ. המשפט הסופי מורכב כ"סונכרן {ago}" או "עודכן {ago}". כש-`now` קטן מ-`then` מציגים "עכשיו".
 
-**מפתחות שהיו במפרט המקורי ואינם קיימים בקוד** (הוסרו מהטבלה): `account.signIn.merged`, `account.error.unverified`, `account.error.popup`, `account.about.*`, `account.name.note`. הטקסטים של שם המשתמש, החשבון הפרטי, החיפוש והחסומים נמצאים ב-`features/friends/copy.ts` תחת `settings`/`handle` ([add-friend.md §3.6](add-friend.md)). הטקסטים של שגיאות עדכון שם (`nameError.*`: "בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. נסו שם אחר." ועוד) קיימים ב-`copy.ts` של החשבון.
+**מפתחות שהיו במפרט המקורי ואינם קיימים בקוד** (הוסרו מהטבלה): `account.error.popup`, `account.about.*`, `account.name.note`. הטקסטים של שם המשתמש, החשבון הפרטי, החיפוש והחסומים נמצאים ב-`features/friends/copy.ts` תחת `settings`/`handle` ([add-friend.md §3.6](add-friend.md)). הטקסטים של שגיאות עדכון שם (`nameError.*`: "בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. נסו שם אחר." ועוד) קיימים ב-`copy.ts` של החשבון.
 
 ## 7. Accessibility
 - סדר פוקוס מנותק: חזרה ← כותרת ← 3 היתרונות (קבוצה אחת: "יתרונות החשבון", שלוש שורות בתוכה) ← כפתור Google ← שורת הפרטיות ← "מדיניות פרטיות" ← הערה. במצב `first-lesson`: ... ← כפתור Google ← "לא עכשיו" (הפוקוס הראשוני נשאר בכותרת, לא על כפתור ההתחברות).
@@ -302,7 +306,7 @@
 - ניגודיות: `textSecondary`/`textTertiary` על `surface` ועל `bg` לפי 03 §2.4. טקסט שורת המחיקה הוא `error` על `bg`: 7.5:1 ב-dark (03 §2.4) ובבהיר כ-5.2:1 (חישוב מ-5.43 של `textInverse` על `error`; לאמת ב-PR). שניהם מעל 4.5.
 
 ## 8. Data
-- **Store `useAccountStore`** (`features/account/store.ts`, zustand): `status: 'unavailable' | 'signed-out' | 'signing-in' | 'signed-in' | 'expired'`, `user` (`PublicUser`: id, displayName, handle, avatarUrl, email מ-`GET /v1/me`), `initialized`, `justSignedIn`, `deletedElsewhere`. Actions: `init()`, `signInWithIdToken(idToken)` ← `{ ok } | { reason: 'network' | 'server' | 'google' }`, `signOut({ removeLocal })`, `deleteAccount({ removeLocal })` ← `'ok' | 'network' | 'server' | 'unknown' | 'expired'`, `updateDisplayName(name)`, `refreshMe()`. הסנכרון והמצב המקומי חיים ב-`useAppStore` (`syncStatus`, `lastSyncAt`, `unsyncedCount`, `syncNow('manual')`).
+- **Store `useAccountStore`** (`features/account/store.ts`, zustand): `status: 'unavailable' | 'signed-out' | 'signing-in' | 'signed-in' | 'expired'`, `user` (`PublicUser`: id, displayName, handle, avatarUrl, email מ-`GET /v1/me`), `initialized`, `justSignedIn`, `deletedElsewhere`. Actions: `init()`, `signInWithIdToken(idToken)` ← `{ ok } | { reason: 'network' | 'server' | 'google' | 'unverified' }`, `signOut({ removeLocal })`, `deleteAccount({ removeLocal })` ← `'ok' | 'network' | 'server' | 'unknown' | 'expired'`, `updateDisplayName(name)`, `refreshMe()`. הסנכרון והמצב המקומי חיים ב-`useAppStore` (`syncStatus`, `lastSyncAt`, `unsyncedCount`, `accountMerged` + `clearAccountMerged()`, `syncNow('manual')`).
 - **Endpoints (קיימים ב-`backend/api/src/routes/`):**
 
 | Endpoint | שימוש במסך |

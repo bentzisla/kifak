@@ -125,6 +125,7 @@ describe('signInWithIdToken', () => {
   it.each<[string, FakeReply, string]>([
     ['offline', 'network-error', 'network'],
     ['Google token refused', { status: 401, json: apiError('invalid_token') }, 'google'],
+    ['the Google email is not verified', { status: 401, json: apiError('email_not_verified') }, 'unverified'],
     ['not configured', { status: 503, json: apiError('auth_not_configured') }, 'server'],
     ['Google keys down', { status: 503, json: apiError('auth_unavailable') }, 'server'],
     ['rate limited', { status: 429, json: apiError('rate_limited') }, 'server'],
@@ -184,6 +185,23 @@ describe('an expired session', () => {
     expect(t.state()).toMatchObject({ deletedElsewhere: true, user: null });
     expect(await t.kv.get(KEYS.profile)).toBeNull();
     t.state().clearDeletedElsewhere();
+    expect(t.state().deletedElsewhere).toBe(false);
+  });
+
+  it('forgets an unshown "deleted elsewhere" note when the learner signs in again', async () => {
+    let deleted = true;
+    const t = setup({
+      stored: { tokens: TOKENS, profile: PROFILE },
+      handler: (req) => {
+        if (deleted) return req.path === '/v1/auth/refresh' ? { status: 401, json: apiError('account_deleted') } : { status: 401, json: apiError('unauthorized') };
+        if (req.path === '/v1/auth/google') return { status: 200, json: authResponse(4) };
+        return { status: 200, json: meOf(authResponse(4)) };
+      },
+    });
+    await t.state().init();
+    await vi.waitFor(() => expect(t.state().deletedElsewhere).toBe(true));
+    deleted = false;
+    expect(await t.state().signInWithIdToken('google-token')).toEqual({ ok: true });
     expect(t.state().deletedElsewhere).toBe(false);
   });
 });

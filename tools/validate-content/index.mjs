@@ -210,6 +210,16 @@ function listOf(data, key) {
   return [];
 }
 
+/**
+ * The `{ <key>: [...] }` list of a lexicon or characters file. build-content (`LexiconFile` / `CharactersFile` in
+ * packages/content-schema) accepts only the wrapped form, so a bare list, or anything else, is an error here too.
+ */
+function wrappedList(data, key, file, report) {
+  if (isObj(data) && Array.isArray(data[key])) return data[key];
+  report.error(file, key, `${file} must be an object with a "${key}" list (a bare list is not accepted by build-content)`);
+  return [];
+}
+
 function lessonOrder(id) {
   const m = /^u(\d+)\.l(\d+)$/.exec(id || '');
   return m ? Number(m[1]) * 1000 + Number(m[2]) : null;
@@ -515,9 +525,9 @@ function validateExercise(ctx, file, ex, where) {
       }
       break;
     case 'type_ar': {
-      const hasAns = Array.isArray(ex.answers) && ex.answers.length > 0;
-      const hasByG = isObj(ex.answersByGender) && Object.values(ex.answersByGender).some((l) => Array.isArray(l) && l.length);
-      if (!hasAns && !hasByG) report.error(file, where, 'type_ar needs answers or answersByGender');
+      // `answers` is required even with `answersByGender` (Zod `answers.min(1)`, docs/05 §2): it is what a learner
+      // whose gender has no list of its own is matched against.
+      if (!Array.isArray(ex.answers) || ex.answers.length === 0) report.error(file, where, 'type_ar needs non-empty answers (answersByGender only adds gender forms)');
       if (ex.answersByGender !== undefined) {
         if (!isObj(ex.answersByGender)) report.error(file, where, 'answersByGender must be an object');
         else for (const [g, l] of Object.entries(ex.answersByGender)) {
@@ -795,7 +805,7 @@ export function validate(contentDir) {
   for (const f of lexFiles) {
     try {
       const data = loadYaml(f);
-      listOf(data, 'items').forEach((item, i) => validateLexiconItem(item, rel(f), i, ctx));
+      wrappedList(data, 'items', rel(f), report).forEach((item, i) => validateLexiconItem(item, rel(f), i, ctx));
       lintFiles.push({ file: rel(f), data });
     } catch (e) { report.error(rel(f), '', e.message); }
   }
@@ -805,7 +815,7 @@ export function validate(contentDir) {
   if (fs.existsSync(charsPath)) {
     try {
       const chars = loadYaml(charsPath);
-      listOf(chars, 'characters').forEach((c) => { if (c && c.id) ctx.characters.set(c.id, c); });
+      wrappedList(chars, 'characters', 'characters.yaml', report).forEach((c) => { if (c && c.id) ctx.characters.set(c.id, c); });
       hebrewCopy.push({ file: 'characters.yaml', data: chars });
     } catch (e) { report.error('characters.yaml', '', e.message); }
   } else report.error('characters.yaml', '', 'File not found');
@@ -841,14 +851,6 @@ export function validate(contentDir) {
       const onDisk = fs.readdirSync(unitPath).filter((f) => /^l\d+\.yaml$/.test(f));
       for (const f of onDisk) {
         if (!listed.includes(f.replace(/\.yaml$/, ''))) report.warn(`units/${unitDir}/${f}`, '', 'Lesson file not listed in unit.lessons');
-      }
-      const extra = ['story.yaml'].filter((f) => fs.existsSync(path.join(unitPath, f)));
-      for (const f of extra) {
-        try {
-          const data = loadYaml(path.join(unitPath, f));
-          lintFiles.push({ file: `units/${unitDir}/${f}`, data });
-          checkArTexts(data, '', `units/${unitDir}/${f}`, report);
-        } catch (e) { report.error(`units/${unitDir}/${f}`, '', e.message); }
       }
       for (const key of listed) {
         const lf = path.join(unitPath, `${key}.yaml`);

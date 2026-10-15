@@ -451,6 +451,60 @@ describe('the network rule', () => {
     });
   });
 
+  it('when the network comes back, what waited for it is downloaded at once, without waiting for the next lesson', async () => {
+    fake.connection = 'offline';
+    await store().init();
+    await whenContentIdle();
+    expect(statusOf(...NOT_ON_DEVICE)).toEqual(queuedFor('network'));
+
+    store().retryWaitingDownloads('offline'); // still offline: nothing to try
+    await whenContentIdle();
+    expect(fake.refreshCalls).toEqual([]);
+
+    fake.connection = 'unmetered';
+    fake.refreshImpl = async () => {
+      fake.inventory = { u25: 2_000_000 };
+      return { status: 'updated', serverUnits: ['u25'] };
+    };
+    store().retryWaitingDownloads('unmetered');
+    await whenContentIdle();
+    expect(fake.refreshCalls).toEqual([{ unitIds: [...NOT_ON_DEVICE, ...ALL_BUNDLED] }]);
+    expect(statusOf('u25')).toEqual({ u25: { state: 'downloaded', bytes: 2_000_000 } });
+
+    store().retryWaitingDownloads('unmetered'); // nothing waits any more
+    await whenContentIdle();
+    expect(fake.refreshCalls).toHaveLength(1);
+  });
+
+  it('what waits for Wi-Fi starts on Wi-Fi, not on mobile data (unless the learner allowed mobile data)', async () => {
+    fake.connection = 'metered';
+    await store().init();
+    await whenContentIdle();
+    expect(statusOf(...NOT_ON_DEVICE)).toEqual(queuedFor('wifi'));
+
+    store().retryWaitingDownloads('metered');
+    await whenContentIdle();
+    expect(fake.refreshCalls).toEqual([]);
+
+    fake.connection = 'unmetered';
+    store().retryWaitingDownloads('unmetered');
+    await whenContentIdle();
+    expect(fake.refreshCalls).toHaveLength(1);
+  });
+
+  it('a unit the learner asked for that waited for Wi-Fi is fetched by the next refresh, even outside the policy', async () => {
+    fake.connection = 'metered';
+    await store().init();
+    await whenContentIdle();
+    await store().refreshContent({ unitIds: ['u30'] });
+    expect(statusOf('u30')).toEqual({ u30: { state: 'queued', reason: 'wifi' } });
+
+    fake.connection = 'unmetered';
+    store().retryWaitingDownloads('unmetered');
+    await whenContentIdle();
+    expect(fake.refreshCalls).toEqual([{ unitIds: [...NOT_ON_DEVICE, ...ALL_BUNDLED, 'u30'] }]);
+  });
+
   it('a failed download is reported per unit with its reason, and cleared by the next success', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     fake.refreshImpl = async () => ({ status: 'failed', error: 'verify', message: 'bad hash' });

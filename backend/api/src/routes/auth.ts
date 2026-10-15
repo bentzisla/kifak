@@ -44,9 +44,11 @@ async function signInWithGoogle(
   const now = deps.now();
   const verdict = await verifyGoogleIdToken(idToken, parseClientIds(c.env.GOOGLE_CLIENT_IDS), deps);
   if (!verdict.ok) {
-    return verdict.code === "invalid_token"
-      ? { ok: false, status: 401, code: "invalid_token", message: "The Google sign-in token was not accepted." }
-      : { ok: false, status: 503, code: verdict.code, message: "Sign-in is temporarily unavailable. Try again in a moment." };
+    if (verdict.code === "invalid_token") return { ok: false, status: 401, code: "invalid_token", message: "The Google sign-in token was not accepted." };
+    if (verdict.code === "email_not_verified") {
+      return { ok: false, status: 401, code: "email_not_verified", message: "The email of this Google account is not verified." };
+    }
+    return { ok: false, status: 503, code: verdict.code, message: "Sign-in is temporarily unavailable. Try again in a moment." };
   }
   const { identity } = verdict;
 
@@ -173,15 +175,20 @@ async function handoffPage(c: Context<AppEnv>, auth: AuthResponse) {
   return c.html(html, 200, pageHeaders(`${BASE_CSP}; script-src ${await handoffScriptSource()}`));
 }
 
-/** A failure page: no script, nothing from the request in it, and a way back to the app. */
-function signInFailedPage(c: Context<AppEnv>, status: ContentfulStatusCode) {
+/**
+ * A failure page: no script, nothing from the request in it, and a way back to the app. `unverified`: the Google
+ * account's email is not verified, which the account screen explains (`signInError=unverified`); every other failure
+ * is the generic `signInError=1`.
+ */
+function signInFailedPage(c: Context<AppEnv>, status: ContentfulStatusCode, opts: { unverified?: boolean } = {}) {
+  const back = `/account?signInError=${opts.unverified ? "unverified" : "1"}`;
   const html = `${PAGE_HEAD}
-<meta http-equiv="refresh" content="3;url=/account?signInError=1">
+<meta http-equiv="refresh" content="3;url=${back}">
 <title>ההתחברות לא הושלמה</title>
 </head>
 <body>
-<p>ההתחברות לא הושלמה. <a href="/account?signInError=1">חזרה לאפליקציה</a></p>
-<p dir="ltr" lang="en">Sign-in did not complete. <a href="/account?signInError=1">Back to the app</a></p>
+<p>ההתחברות לא הושלמה. <a href="${back}">חזרה לאפליקציה</a></p>
+<p dir="ltr" lang="en">Sign-in did not complete. <a href="${back}">Back to the app</a></p>
 </body>
 </html>
 `;
@@ -234,7 +241,8 @@ export function authRoutes(deps: AppDeps) {
     if (!parsed.success) return signInFailedPage(c, 400);
 
     const outcome = await signInWithGoogle(c, deps, parsed.data.idToken, parsed.data.deviceLabel);
-    return outcome.ok ? handoffPage(c, outcome.auth) : signInFailedPage(c, outcome.status);
+    if (outcome.ok) return handoffPage(c, outcome.auth);
+    return signInFailedPage(c, outcome.status, { unverified: outcome.code === "email_not_verified" });
   });
 
   r.post("/refresh", async (c) => {

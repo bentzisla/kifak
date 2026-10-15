@@ -7,6 +7,7 @@ import { course, finishedSectionId, getLesson, getUnit, sectionRefreshState, use
 import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
+import { AccountNotice } from '@/features/account/AccountNotice';
 import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
@@ -587,6 +588,7 @@ export default function LearnScreen() {
       scrollProps={{ onLayout: (e) => { viewportH.current = e.nativeEvent.layout.height; } }}
     >
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
+        <AccountNotice />
         <NudgeCard onGo={onContinue} />
         <ContinuePath onContinue={onContinue} />
 

@@ -159,9 +159,6 @@ describe("POST /v1/auth/google", () => {
     ["missing issuer", () => googleToken({ iss: undefined })],
     ["expired", () => googleToken({ exp: nowSec() - 1 })],
     ["no expiry at all", () => googleToken({ exp: undefined })],
-    ["unverified email", () => googleToken({ email_verified: false })],
-    ["email_verified as a string", () => googleToken({ email_verified: "true" })],
-    ["email_verified missing", () => googleToken({ email_verified: undefined })],
     ["no email", () => googleToken({ email: undefined })],
     ["no subject", () => googleToken({ sub: undefined })],
     ["signed with a key that is not Google's", () => googleToken({}, { signWith: "attacker" })],
@@ -185,6 +182,35 @@ describe("POST /v1/auth/google", () => {
     expect(apiError(res).error.code).toBe("invalid_token");
     expect(res.headers.get("set-cookie")).toBeNull();
     if (sub) expect(await userBySub(sub)).toBeNull(); // nothing was created
+  });
+
+  // A genuine token of ours whose email is not verified (strictly `true` counts) gets its own code, so the app can say
+  // what to fix; it still signs nobody in and creates nothing.
+  const unverified: [string, () => Promise<string>][] = [
+    ["unverified email", () => googleToken({ email_verified: false })],
+    ["email_verified as a string", () => googleToken({ email_verified: "true" })],
+    ["email_verified missing", () => googleToken({ email_verified: undefined })],
+  ];
+  it.each(unverified)("refuses a token with %s as email_not_verified", async (_name, make) => {
+    const c = client();
+    const idToken = await make();
+    const res = await c.send("POST", "/v1/auth/google", { idToken });
+    expect(res.status).toBe(401);
+    expect(apiError(res).error.code).toBe("email_not_verified");
+    expect(res.headers.get("set-cookie")).toBeNull();
+    expect(await userBySub(decodeJwt(idToken).sub!)).toBeNull();
+  });
+
+  it("checks where a token comes from before its email: a forged unverified token is only invalid", async () => {
+    const c = client();
+    for (const idToken of [
+      await googleToken({ email_verified: false }, { signWith: "attacker" }),
+      await googleToken({ email_verified: false, aud: "someone-else.apps.googleusercontent.com" }),
+      await googleToken({ email_verified: false, exp: nowSec() - 1 }),
+    ]) {
+      const res = await c.send("POST", "/v1/auth/google", { idToken });
+      expect(apiError(res).error.code).toBe("invalid_token");
+    }
   });
 
   it("does not echo anything from a rejected token", async () => {

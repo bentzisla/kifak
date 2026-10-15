@@ -2,7 +2,7 @@ import { derivePath, keepPlan, pathWithAbsentUnits, type KeepEntry, type KeepRea
 
 import { buildPath, bundledUnitIds, courseUnitIds } from '../content';
 import { refreshContentInBackground, removeContentUnit } from '../packs/boot';
-import { downloadGate } from '../packs/connection';
+import { downloadGate, type Connection } from '../packs/connection';
 import { getConnection } from '../packs/network';
 import { contentDownloadsEnabled, contentInventory } from '../packs/store';
 import { loadNextIndex } from '../persist';
@@ -193,6 +193,9 @@ async function doRefresh(opts: RefreshContentOptions & { auto?: { at: number } }
     if (removed.length !== get().removedUnits.length) await saveRemovedUnits(removed);
   } else {
     wanted = plan.map((e) => e.unitId);
+    // A unit the learner asked for that is still waiting for the network or for Wi-Fi is wanted too, so a later
+    // refresh (the network coming back, the next lesson) fetches it even when the policy would not.
+    for (const id of waitingForConnection()) if (!wanted.includes(id)) wanted.push(id);
     // Reaching a unit clears the mark; the policy already keeps the current unit whatever the learner removed.
     const current = plan.find((e) => e.reason === 'current')?.unitId;
     if (current !== undefined && get().removedUnits.includes(current)) await saveRemovedUnits(get().removedUnits.filter((u) => u !== current));
@@ -304,6 +307,25 @@ export function removeDownloadedUnit(unitId: string): Promise<void> {
     sync.failed.delete(unitId);
     publishStatus();
   });
+}
+
+/** Units queued because there was no network, or because they wait for Wi-Fi. */
+function waitingForConnection(): string[] {
+  return [...sync.queued].filter(([, reason]) => reason === 'network' || reason === 'wifi').map(([id]) => id);
+}
+
+/**
+ * The device's connection changed (`onConnectionChange`): the downloads that waited for it start now, when this
+ * connection lets them (online for the ones without a network; Wi-Fi, or mobile data the learner allowed, for the
+ * ones waiting for Wi-Fi). Does nothing when nothing waits or the connection still does not allow it. Never rejects.
+ */
+export function retryWaitingDownloads(connection: Connection): void {
+  if (!contentDownloadsEnabled() || !store().get().ready) return;
+  const allowCellular = store().get().downloadOnCellular;
+  const unblocked = [...sync.queued.values()].some(
+    (reason) => (reason === 'network' || reason === 'wifi') && downloadGate(connection, { allowCellular }).ok,
+  );
+  if (unblocked) void refreshContent();
 }
 
 /** Saves the "download on mobile data" device preference; turning it on starts the downloads that wait for Wi-Fi. */
