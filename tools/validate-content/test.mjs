@@ -181,6 +181,16 @@ const badKind = mutated((edit) => edit(L1, (d) => { d.exercises[2].kind = 'bogus
 check('unknown exercise kind is an error', hasErr(badKind, /Unknown exercise kind/));
 const badByGender = mutated((edit) => edit(L2, (d) => { d.exercises.find((e) => e.kind === 'type_ar').answersByGender = { x: [] }; }));
 check('answersByGender validated', hasErr(badByGender, /Invalid gender key/) && hasErr(badByGender, /non-empty array/));
+const byGenderOnly = mutated((edit) => edit(L2, (d) => {
+  const ex = d.exercises.find((e) => e.kind === 'type_ar');
+  ex.answersByGender = { m: ex.answers, f: ex.answers };
+  delete ex.answers;
+}));
+check('type_ar with answersByGender but no answers is an error (Zod answers.min(1))', hasErr(byGenderOnly, /type_ar needs non-empty answers/), JSON.stringify(byGenderOnly.json.errors.slice(0, 3)));
+const bareLexicon = mutated((edit) => edit('lexicon/items.yaml', (d) => d.items));
+check('a lexicon file that is a bare list is an error (build-content needs { items })', hasErr(bareLexicon, /must be an object with a "items" list/));
+const bareCharacters = mutated((edit) => edit('characters.yaml', (d) => d.characters));
+check('a characters file that is a bare list is an error (build-content needs { characters })', hasErr(bareCharacters, /must be an object with a "characters" list/));
 const selectNoAnswer = mutated((edit) => edit(L2, (d) => {
   const line = d.exercises.find((e) => e.kind === 'dialogue').lines.find((l) => l.userTask === 'select');
   delete line.answer;

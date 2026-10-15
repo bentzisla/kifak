@@ -45,10 +45,10 @@ describe('account route parameters', () => {
     }
   });
 
-  it('parses from, returnTo and section, falling back to profile', () => {
+  it('parses from and returnTo, falling back to profile, and ignores anything else', () => {
     expect(parseAccountEntry({ from: 'first-lesson' })).toEqual({ from: 'first-lesson' });
     expect(parseAccountEntry({ from: 'invite', returnTo: '/add/abc' })).toEqual({ from: 'invite', returnTo: '/add/abc' });
-    expect(parseAccountEntry({ from: 'profile', section: 'privacy' })).toEqual({ from: 'profile', section: 'privacy' });
+    expect(parseAccountEntry({ from: 'profile', section: 'privacy' })).toEqual({ from: 'profile' }); // privacy is on /friends/settings
     expect(parseAccountEntry({ from: 'nonsense', returnTo: 'https://x.y' })).toEqual({ from: 'profile' });
     expect(parseAccountEntry({})).toEqual({ from: 'profile' });
     expect(parseAccountEntry({ from: ['friends', 'profile'] })).toEqual({ from: 'friends' });

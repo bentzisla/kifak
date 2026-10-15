@@ -15,16 +15,19 @@ export function safeReturnTo(raw: unknown): string | undefined {
   return RETURN_TO.some((re) => re.test(raw)) ? raw : undefined;
 }
 
-export type AccountEntry = { from: AccountFrom; returnTo?: string; section?: 'privacy' };
+export type AccountEntry = { from: AccountFrom; returnTo?: string };
 
 const first = (v: unknown): string | undefined => (Array.isArray(v) ? (typeof v[0] === 'string' ? v[0] : undefined) : typeof v === 'string' ? v : undefined);
 
-/** Reads the search params of /account; unknown values fall back to `from=profile`. */
+/**
+ * Reads the search params of /account; unknown values fall back to `from=profile`. Anything else is ignored (the old
+ * `section=privacy` too: the privacy settings live on /friends/settings).
+ */
 export function parseAccountEntry(params: Record<string, unknown>): AccountEntry {
   const rawFrom = first(params['from']);
   const from = FROMS.find((f) => f === rawFrom) ?? 'profile';
   const returnTo = safeReturnTo(first(params['returnTo']));
-  return { from, ...(returnTo ? { returnTo } : {}), ...(first(params['section']) === 'privacy' ? { section: 'privacy' as const } : {}) };
+  return { from, ...(returnTo ? { returnTo } : {}) };
 }
 
 /**

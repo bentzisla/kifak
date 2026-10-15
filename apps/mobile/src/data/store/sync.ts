@@ -44,6 +44,11 @@ export type SyncSlice = {
   accountOwner: string | null;
   /** Events the server has not acknowledged yet; fresh after a sync and after `refreshUnsynced()`. */
   unsyncedCount: number;
+  /**
+   * The first sync after the learner signed in brought progress this device did not have (the account's other devices):
+   * the screens say once that it was merged (`account.signIn.merged`), then call `clearAccountMerged()`.
+   */
+  accountMerged: boolean;
 
   /**
    * Syncs now (push what is unsynced, pull what other devices wrote, refresh the store when something changed). Does
@@ -77,6 +82,7 @@ export type SyncSlice = {
   accountDeleted(opts?: { removeLocal?: boolean }): Promise<void>;
   /** The session expired: syncing stops, the store keeps its owner and its progress (the learner signs in again). */
   suspendSync(): void;
+  clearAccountMerged(): void;
 };
 
 /** Attach, detach and delete run one after the other, never interleaved. */
@@ -134,6 +140,7 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
     lastSyncStats: undefined,
     accountOwner: null,
     unsyncedCount: 0,
+    accountMerged: false,
 
     syncNow: (reason = 'manual') => syncNow(reason),
     scheduleSync: () => scheduleSync(),
@@ -153,14 +160,21 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
         const target = await chooseStoreFor(userId);
         if (target !== activeStoreId()) await switchTo(target);
         await claimStore(getRepo(), userId, { renewDevice: newSession });
-        set({ accountOwner: userId });
+        set({ accountOwner: userId, accountMerged: false });
         startSyncing(userId);
-        void get().syncNow('sign-in');
+        const first = get().syncNow('sign-in');
+        // Just signed in, and the account had progress this device did not: say so once.
+        if (newSession) {
+          void first.then((report) => {
+            if (report && report.pulled > 0 && syncingAs() === userId) set({ accountMerged: true });
+          });
+        }
       }),
 
     detachAccount: ({ removeLocal = false } = {}) =>
       serial(async () => {
         await stopSyncing();
+        set({ accountMerged: false });
         await clearReports(); // unsent problem reports belong to the account that is gone (ADR 0011 §6)
         if (removeLocal) await resetActiveStore();
         else await get().refreshUnsynced();
@@ -169,6 +183,7 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
     accountDeleted: ({ removeLocal = false } = {}) =>
       serial(async () => {
         await stopSyncing();
+        set({ accountMerged: false });
         await clearReports();
         if (removeLocal) {
           await resetActiveStore();
@@ -181,6 +196,10 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
 
     suspendSync() {
       void serial(() => stopSyncing());
+    },
+
+    clearAccountMerged() {
+      if (get().accountMerged) set({ accountMerged: false });
     },
   };
 };
