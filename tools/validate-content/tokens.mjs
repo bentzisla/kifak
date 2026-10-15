@@ -7,16 +7,19 @@
 const CLITIC_PREFIXES = ['ال', 'و', 'ب', 'ل']; // longest first for ال
 const CLITIC_SUFFIXES = ['كم', 'هم', 'ها', 'نا', 'ي', 'ك', 'و']; // longest first
 
+/** Marks dropped before any comparison: tashkeel U+064B-0652, dagger alef U+0670, tatweel U+0640. */
 export function stripArabicMarks(s) {
   return String(s || '').replace(/[ً-ْٰـ]/g, '');
 }
 
-/** Normalize Arabic for stem matching: strip marks, unify alef variants lightly. */
+/** Letter folding: أ إ آ ٱ -> ا and ى -> ي. Shared by the token check and the MSA lint (index.mjs). */
+export function foldArabicLetters(s) {
+  return String(s || '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي');
+}
+
+/** Normalize Arabic for stem matching and MSA lint: strip marks, then fold alef variants and ى. */
 export function normalizeStem(s) {
-  return stripArabicMarks(s)
-    .replace(/[أإآٱ]/g, 'ا')
-    .replace(/ى/g, 'ي')
-    .trim();
+  return foldArabicLetters(stripArabicMarks(s)).trim();
 }
 
 /**
