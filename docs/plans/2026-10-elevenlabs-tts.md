@@ -1,6 +1,6 @@
 # ElevenLabs audio (Eleven v4): pilot and Section 3
 
-Status on 2026-10-15 (end of the Section 3 session): **the model is Eleven v4 with plain spelling** (blind test, §6). ADR 0015 is **proposed and unmerged** (PR #64, branch `adr-0015-elevenlabs`); every citation of it below is to that text. Shipped, with the keys listed in `tools/tts-eleven/applied/`: u15.l5 (30 lines, **v3**, first pilot), u17 (93 of 96, v4, 1.9.2), u18 (109 of 110, 1.9.3), u19 (94 of 94, 1.9.4), u21 (132 of 133, 1.9.6), u22 (97 of 99, 1.9.7) and u23 (99 of 108, 1.9.8): 654 clips; the respelling table has 33 rows. **Where to pick up: §12.** The rest of the course is Azure. This follows the Sofelia trial (`2026-10-sofelia-tts.md`), which Ben rejected. §3 describes the first pilot, which used v3.
+Status on 2026-10-15 (end of the Section 3 session): **the model is Eleven v4 with plain spelling** (blind test, §6). ADR 0015 is **accepted** (2026-10-15, `docs/adr/0015-elevenlabs-audio.md`). Shipped, with the keys listed in `tools/tts-eleven/applied/`: u15.l5 (30 lines, **v3**, first pilot), u17 (93 of 96, v4, 1.9.2), u18 (109 of 110, 1.9.3), u19 (94 of 94, 1.9.4), u21 (132 of 133, 1.9.6), u22 (97 of 99, 1.9.7) and u23 (99 of 108, 1.9.8): 654 clips; the respelling table has 33 rows. **Where to pick up: §12.** The rest of the course is Azure. This follows the Sofelia trial (`2026-10-sofelia-tts.md`), which Ben rejected. §3 describes the first pilot, which used v3.
 
 ## 1. Setup
 
@@ -26,7 +26,7 @@ Status on 2026-10-15 (end of the Section 3 session): **the model is Eleven v4 wi
 - Cost: about 1,700 characters for all rounds. Credits charged were below one per character (about 450 for round 1's 1,085 characters).
 - The 19 lines of the old u15 story no longer exist on `main` (stories rewrite), so 30 clips went in. They are listed in `tools/tts-eleven/applied/eleven-u15l5.json` (key, voice, take, authored `ar`, the text actually sent).
 
-## 4. Method per unit (ADR 0015, not yet written)
+## 4. Method per unit (ADR 0015)
 
 1. One take per line with `eleven_v4`, plain spelling plus the respelling table, Hadi N / Salma by voice gender.
 2. Ben listens on a page with the Azure clip next to it and marks only the bad lines, naming the wrong word when he can.
@@ -99,7 +99,7 @@ Not done, in the order Ben set (Section 3 first, u21-u24, then back):
 3. **Open lines that kept Azure** (one more spelling each, then give up): `أم` with `أُمْ` (7 lines in u23), `بدّك` / `بدِّك` (u23 l78-79), `كان بيشتغل` (u22), `كان الاجتماع ساعتين؟` (u22, `الاجتماع` "-hu"), `ولونها` (u21), `شفنا السوق…` (u18), the three u17 lines (`هم كتبوا`, `سميرة كتبت رسالة`, `طبخت غدا. وشربت قهوة.`). The keys are the lines of each unit's `lines.json` that are missing from its applied list.
 4. **Re-check u17-u19 for -e endings**: they were made before `--imala` existed, so most final ة the course reads -e were probably said -a and not marked. Remake only the lines whose text changes under the current rules (same diff method as item 1) and give Ben a short `mark` page.
 5. **u15.l5** still plays the v3 pilot clips; redo with v4 when Section 2 is moved.
-6. **ADR 0015** (PR #64): Ben has not yet accepted it. When he does: mark it accepted, merge it, update `docs/02-architecture.md` (Audio row) and `tools/tts-azure/README.md`, and note the step-down rule's numbers so far (first-take marks: u17 3-14%, u18 5%, u19 4%, u21 high until `--imala`, u22 15%, u23 15% notes).
+6. **ADR 0015**: accepted and merged 2026-10-15. Still to build: its §5 pending report and §6 safeguards (`tts:generate` listing moved-unit keys missing from an applied list; `--revoice-*` skipping applied keys). The step-down rule's numbers so far (first-take marks: u17 3-14%, u18 5%, u19 4%, u21 high until `--imala`, u22 15%, u23 15% notes).
 7. **Sections 0-2** after Section 3, if Ben wants (ADR 0015 §5).
 8. **Known, not addressed**: a pause after a name or `أنا` at the start of a line (u19, u21, u23); question intonation once needed `؟؟`.
 
