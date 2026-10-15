@@ -1,6 +1,6 @@
 # ElevenLabs audio (Eleven v4): pilot and Section 3
 
-Status on 2026-10-15: **the model is Eleven v4 with plain spelling** (blind test, §6; ADR 0015, proposed and **not yet written**: there is no `docs/adr/0015-*`, so every citation of it below is to a decision that so far lives only in this plan). Shipped, with the keys listed in `tools/tts-eleven/applied/`: u15.l5 (30 lines, **v3**, first pilot), u17 (93 of 96, v4, 1.9.2), u18 (109 of 110, 1.9.3) and u19 (94 of 94, 1.9.4). Units 21-24 were generated ahead (§8) but are not applied and not yet heard; u20 has no applied list. The rest of the course is Azure. This follows the Sofelia trial (`2026-10-sofelia-tts.md`), which Ben rejected. §3 describes the first pilot, which used v3.
+Status on 2026-10-15: **the model is Eleven v4 with plain spelling** (blind test, §6; ADR 0015, proposed and **not yet written**: there is no `docs/adr/0015-*`, so every citation of it below is to a decision that so far lives only in this plan). Shipped, with the keys listed in `tools/tts-eleven/applied/`: u15.l5 (30 lines, **v3**, first pilot), u17 (93 of 96, v4, 1.9.2), u18 (109 of 110, 1.9.3), u19 (94 of 94, 1.9.4), u21 (132 of 133, 1.9.6) and u22 (97 of 99, 1.9.7); the respelling table has 28 rows. Units 23-24 were generated ahead (§8) but are not applied and not yet heard; u20 has no applied list. The rest of the course is Azure. This follows the Sofelia trial (`2026-10-sofelia-tts.md`), which Ben rejected. §3 describes the first pilot, which used v3.
 
 ## 1. Setup
 
@@ -57,11 +57,11 @@ Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8, historical): the 
 ## 8. Unit 19 (2026-10-14)
 
 - 94 lines with the 13-word table and `--qaf`: 4 marked bad (4%) plus 2 notes. `رحت` read as "rahat"/"rehet" (3 lines), `قهوة` sent as `أهوة` read as "uhwa", `على` swallowed once, `في أكل؟` without a question's rise.
-- Fixed by one spelling each: `رُحْت`, `أَهْوِه` (both now in the table, 14 words; the table has 18 rows on 2026-10-15, see §8), `عَلا` in that one line, `في أكل؟؟` (a doubled question mark gave the rise). All 94 lines play ElevenLabs.
+- Fixed by one spelling each: `رُحْت`, `أَهْوِه` (both now in the table, 14 words; 28 rows on 2026-10-15, see §10), `عَلا` in that one line, `في أكل؟؟` (a doubled question mark gave the rise). All 94 lines play ElevenLabs.
 - Ben: in this unit a line starting with `أنا` or `كريم` has a noticeable pause after that word, as if after a comma. Not critical; not addressed.
 - Units 21-24 were generated ahead with the 13-word table; the 23 lines containing `رحت` or `قهوة` were remade with the new spellings before Ben heard them.
 
-- **Respelling table, 2026-10-15: 18 rows** (14 after u19). Rows 15-18 came from the u21 batch: `هو` (huwwa) and three guesses marked `"heard": false` (`هي`, `جديدة`, `شاطرة`) that nobody has listened to. There is no applied list for u21-u24, so none of those clips is in the app.
+- **Respelling table after the first u21 batch: 18 rows** (14 after u19). Rows 15-18 came from that batch: `هو` (huwwa) and three guesses marked `"heard": false` (`هي`, `جديدة`, `شاطرة`) that nobody had listened to yet. u21 and u22 were applied afterwards (§9, §10; 28 rows now); u23-u24 have no applied list, so none of their clips is in the app.
 
 ## 9. Unit 21 (2026-10-15)
 
