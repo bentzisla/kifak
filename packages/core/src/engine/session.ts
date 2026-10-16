@@ -96,6 +96,11 @@ export interface SessionOptions {
    * transforms do not. The app passes none for the first lesson of the course.
    */
   warmup?: Exercise[];
+  /**
+   * Play the exercises exactly in the authored order: no moving apart of two neighbours with the same prompt
+   * (`separateRepeats`). The e2e harness answers by the authored list; a unit test is always played as authored.
+   */
+  authoredOrder?: boolean;
 }
 
 /** When the exercise was shown and answered, in ms epoch (the UI's clock; core never reads one). */
@@ -269,7 +274,7 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     x.exercise.kind === 'story' ? { ...x, storyChecks: storyAskedChecks(x.exercise, prefs).length } : x,
   );
   // A unit test is a test of the authored exercises, played exactly as authored: no neighbour separation for it.
-  const promptKeys = isUnitTestLessonId(lesson.id) ? undefined : exercises.map((x) => promptKey(x.exercise, opts?.lexicon));
+  const promptKeys = isUnitTestLessonId(lesson.id) || opts?.authoredOrder ? undefined : exercises.map((x) => promptKey(x.exercise, opts?.lexicon));
   return {
     lessonId: lesson.id,
     exercises,

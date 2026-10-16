@@ -110,12 +110,12 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const gender = prefs.addressGender;
 
   // The challenge engine's inputs (ADR 0008 §3-§5): challenge levels, the warm-up of due reviews, the learner's median
-  // answer times. The e2e harness plays the authored list, so it asks for none of them (see ./e2e).
+  // answer times. The e2e harness plays the authored list, so it asks for none of them and keeps the authored order (see ./e2e).
   const [session, setSession] = useState<SessionState>(() =>
     createSession(
       lesson,
       { skipSpeaking: !prefs.micOn, skipListening: !prefs.audioOn },
-      e2ePlain ? {} : useAppStore.getState().sessionOptionsFor(lesson),
+      e2ePlain ? { authoredOrder: true } : useAppStore.getState().sessionOptionsFor(lesson),
     ),
   );
   const sessionRef = useRef(session);

@@ -63,6 +63,11 @@ describe('createSession and repeated prompts', () => {
     expect(order(s)).toEqual([0, 2, 1, 3]);
   });
 
+  it('keeps the authored order when asked (the e2e harness answers by the authored list)', () => {
+    const lesson = lessonOf([listenSelect('c.lissa_ma_akalt'), listenType(ar('لسّا ما أكلت')), tile('אני עוד לא אכלתי'), tile('האוטובוס עוד לא בא')]);
+    expect(order(createSession(lesson, open, { lexicon, authoredOrder: true }))).toEqual([0, 1, 2, 3]);
+  });
+
   it('plays a unit test exactly as authored, repeats included', () => {
     const lesson = { ...lessonOf([tile('a'), typeAr('a'), tile('b')]), id: 'unittest.u19' };
     expect(order(createSession(lesson, open, { lexicon }))).toEqual([0, 1, 2]);

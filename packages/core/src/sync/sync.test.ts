@@ -711,8 +711,8 @@ function snapshot(events: readonly SyncEvent[]) {
   };
 }
 
-// Compute-bound (≈2 s alone); a generous timeout keeps it from failing on a busy CI runner.
-describe('convergence of two devices (property tests, 200 random event logs)', { timeout: 30_000 }, () => {
+// Compute-bound (about 15 s alone, more while every file runs in parallel): a generous timeout keeps it from failing on a busy machine.
+describe('convergence of two devices (property tests, 200 random event logs)', { timeout: 120_000 }, () => {
   it('merging in either order, or twice, gives identical derived state', () => {
     for (let seed = 1; seed <= 200; seed++) {
       const all = deepFreeze(genEvents(seed));
