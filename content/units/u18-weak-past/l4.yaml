@@ -86,7 +86,7 @@ exercises:
   - הם אמרו
   answer: 0
 - kind: tile_build
-  promptHe: כרים אמר ״אני הלכתי״
+  promptHe: כרים אמר ״אני הלכתי״ (תרגמו את כל המשפט)
   answer:
     ar: "كريم قال: أنا رحت"
     heTranslit: "כַּרִים אָאל: אַנַא רֻחְת"

@@ -8286,15 +8286,6 @@
     ]
   },
   {
-    "key": "5ebed9bd6305f165",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "نَاوْيِه أَسْبَح عَلَا إِلْبَحْر.",
-    "heTranslit": "נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.",
-    "sources": [
-      "u20.l3#15:listen_select"
-    ]
-  },
-  {
     "key": "5f18ca6c9b9700d6",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تُبَاح",
@@ -19503,6 +19494,7 @@
     "ttsText": "نَاوْيِه أَسْبَح عَلَا إِلْبَحْر.",
     "heTranslit": "נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.",
     "sources": [
+      "u20.l3#15:listen_select",
       "u20.l3#9:tile_build"
     ]
   },
@@ -21512,6 +21504,7 @@
     "ttsText": "نَاوِي أَسْبَح عَلَا إِلْبَحْر.",
     "heTranslit": "נַאוִי אַסְבַּח עַלַא אִלְבַּחְר.",
     "sources": [
+      "u20.l3#15:listen_select",
       "u20.l3#9:tile_build"
     ]
   },
