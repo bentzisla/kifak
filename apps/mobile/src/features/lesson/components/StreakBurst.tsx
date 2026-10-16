@@ -4,23 +4,22 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming, typ
 
 import { AppText, Star8, space, useTheme } from '@/ui';
 
-const PARTICLES = 6;
-const SPREAD = 44;
+import { BURST_PARTICLES as PARTICLES, particleOffset } from './burstGeometry';
+
 const BURST_MS = 600;
 // Star sizes 10..14, one per particle.
 const SIZES = [12, 10, 14, 11, 13, 10];
 
-/** Fire-and-fade confetti star: flies from the badge centre along `angle` and fades out. */
+/** Fire-and-fade confetti star: flies sideways from the badge centre (`particleOffset`, kept inside the title row) and fades out. */
 function Particle({ index, progress }: { index: number; progress: SharedValue<number> }) {
-  const angle = (index / PARTICLES) * Math.PI * 2 + Math.PI / 6;
-  const style = useAnimatedStyle(() => ({
-    opacity: 1 - progress.value,
-    transform: [
-      { translateX: Math.cos(angle) * SPREAD * progress.value },
-      { translateY: Math.sin(angle) * SPREAD * progress.value },
-      { rotate: `${progress.value * 90}deg` },
-    ],
-  }));
+  const style = useAnimatedStyle(() => {
+    'worklet';
+    const { x, y } = particleOffset(index, progress.value);
+    return {
+      opacity: 1 - progress.value,
+      transform: [{ translateX: x }, { translateY: y }, { rotate: `${progress.value * 90}deg` }],
+    };
+  });
   return (
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.particle, style]}>
       <Star8 size={SIZES[index % SIZES.length]!} tint="xp" />
