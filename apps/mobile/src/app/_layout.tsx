@@ -12,6 +12,7 @@ import { installErrorHandlers } from '@/features/errors/install';
 import { reportError } from '@/features/errors/report';
 import { e2ePlain } from '@/features/lesson/e2e';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
+import { studiedToday } from '@/features/reminder/reminderLogic';
 import { ReportHost } from '@/features/reports/ReportHost';
 import { ThemeProvider, useAppFonts } from '@/ui';
 
@@ -53,6 +54,8 @@ export default function RootLayout() {
   const themePref = useAppStore((s) => s.prefs.theme);
   const reminderEnabled = useAppStore((s) => s.prefs.reminderEnabled);
   const reminderTime = useAppStore((s) => s.prefs.reminderTime);
+  // Studied today: today's reminder is not sent (re-planned after each session, when this turns true).
+  const studied = useAppStore((s) => studiedToday(s, toLocalDay(new Date(), deviceTimeZone())));
 
   useEffect(() => {
     useAppStore.getState().init().catch((e) => console.warn('[init] failed', e));
@@ -103,13 +106,14 @@ export default function RootLayout() {
     useAccountStore.getState().init().catch((e) => console.warn('[account] init failed', e));
   }, [ready]);
 
-  // Re-sync the local reminder whenever the app is ready or the setting changes (also reschedules on app start).
+  // Re-sync the local reminders whenever the app is ready, the setting changes or the learner has studied today (also
+  // re-plans on app start): today's reminder is dropped once there is nothing left to remind about.
   useEffect(() => {
     if (!ready) return;
-    (reminderEnabled ? scheduleDailyReminder(reminderTime, { requestPermission: false }) : cancelReminder()).catch((e) =>
+    (reminderEnabled ? scheduleDailyReminder(reminderTime, { requestPermission: false, studiedToday: studied }) : cancelReminder()).catch((e) =>
       console.warn('[reminder] sync failed', e),
     );
-  }, [ready, reminderEnabled, reminderTime]);
+  }, [ready, reminderEnabled, reminderTime, studied]);
 
   // Day-dependent state (today's XP, goal, streak, due count) goes stale while the app sits in the background or
   // across midnight: refresh when the app becomes active and when the local day changes while it is active.

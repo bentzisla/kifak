@@ -8,7 +8,7 @@ import { AppText, Button, Card, Icon, Screen, useTheme, type IconName } from '@/
 
 import { ltr } from '@/features/account/format';
 import { Divider, SectionTitle, SwitchRow } from '@/features/profile/parts';
-import { formatBytes, getQueuedReasonLabel, getStatusLabel } from './labels';
+import { formatBytes, getQueuedReasonLabel, getStatusLabel, moreUnitsLine, SOON_LABEL, storageRowMode } from './labels';
 
 const KEEP_LABEL = { completed: 'התחלתם אותה', current: 'היחידה הנוכחית', next: 'מהשתיים הבאות' } as const;
 
@@ -47,15 +47,25 @@ export function StorageScreen() {
   const bundledCount = statuses.filter(([, s]) => s.state === 'bundled').length;
   const deletable = statuses.filter(([, s]) => downloadedBytes(s) > 0).map(([id]) => id);
 
+  // A download that ends with the unit still not on the device, not waiting and not failed (the server has no pack for
+  // it) says so, instead of the button seeming to do nothing.
+  const run = async (unitId: string, opts: { force?: boolean } = {}) => {
+    await refreshContent({ unitIds: [unitId], ...opts });
+    const after = useAppStore.getState().contentStatus[unitId];
+    if (after?.state === 'missing') {
+      Alert.alert('אי אפשר להוריד כרגע', after.reason === 'unpublished' ? 'היחידה הזאת עוד לא זמינה להורדה.' : 'ההורדה לא התחילה. נסו שוב בעוד רגע.');
+    }
+  };
+
   const download = async (unitId: string, bytes: number | undefined) => {
     if (!downloadOnCellular && (await getConnection()) === 'metered') {
       Alert.alert('להוריד בנתונים סלולריים?', bytes ? `ההורדה היא כ-${ltr(formatBytes(bytes))}. אפשר להמתין ל-Wi-Fi.` : 'אפשר להמתין ל-Wi-Fi.', [
         { text: 'להמתין ל-Wi-Fi', style: 'cancel', onPress: () => void refreshContent({ unitIds: [unitId] }) },
-        { text: 'הורדה עכשיו', onPress: () => void refreshContent({ unitIds: [unitId], force: true }) },
+        { text: 'הורדה עכשיו', onPress: () => void run(unitId, { force: true }) },
       ]);
       return;
     }
-    void refreshContent({ unitIds: [unitId] });
+    void run(unitId);
   };
 
   const deleteAll = () => {
@@ -69,13 +79,19 @@ export function StorageScreen() {
     );
   };
 
-  // Units in course order, grouped by section; only units the device has or can get (not "coming soon" ones).
+  // Units in course order, grouped by section. A unit with no content at all (a course placeholder: no `dir`) is not
+  // listed, only counted below; one whose pack the server does not have yet is listed disabled with "בקרוב".
   let unitNumber = 0;
+  let placeholders = 0;
   const sections = course.course.sections.map((section) => ({
     section,
     units: section.units
       .map((u) => ({ ...u, number: section.id === 0 ? undefined : ++unitNumber, status: contentStatus[u.id] }))
-      .filter((u) => u.status && !(u.status.state === 'missing' && u.status.reason === 'unpublished')),
+      .map((u) => ({ ...u, mode: storageRowMode(u, u.status) }))
+      .filter((u) => {
+        if (u.mode === 'hidden' && u.status) placeholders += 1;
+        return u.mode !== 'hidden';
+      }),
   }));
 
   return (
@@ -130,8 +146,9 @@ export function StorageScreen() {
                 const status = unit.status!;
                 const keep = contentKeep[unit.id];
                 const icon = STATUS_ICON[status.state];
+                const soon = unit.mode === 'soon';
                 return (
-                  <Card key={unit.id} testID={`storage-unit-${unit.id}`} style={{ gap: theme.space.s2 }}>
+                  <Card key={unit.id} testID={`storage-unit-${unit.id}`} style={{ gap: theme.space.s2, opacity: soon ? 0.55 : 1 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
                       <View style={{ flex: 1, gap: 2 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
@@ -148,7 +165,11 @@ export function StorageScreen() {
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
                           <Icon name={icon.name} size={16} color={icon.color} />
                           <AppText variant="heSmall" color={status.state === 'failed' ? 'error' : status.state === 'downloaded' ? 'text' : 'textSecondary'}>
-                            {status.state === 'queued' ? `${getStatusLabel(status)} · ${getQueuedReasonLabel(status.reason)}` : getStatusLabel(status)}
+                            {soon
+                              ? 'עוד לא זמינה להורדה'
+                              : status.state === 'queued'
+                                ? `${getStatusLabel(status)} · ${getQueuedReasonLabel(status.reason)}`
+                                : getStatusLabel(status)}
                           </AppText>
                         </View>
                       </View>
@@ -162,6 +183,8 @@ export function StorageScreen() {
                         >
                           <Icon name="trash" size={22} color="textSecondary" />
                         </Pressable>
+                      ) : soon ? (
+                        <Button title={SOON_LABEL} size="sm" variant="secondary" disabled testID={`storage-soon-${unit.id}`} onPress={() => undefined} />
                       ) : status.state === 'missing' || status.state === 'failed' ? (
                         <Button
                           title={status.state === 'failed' ? 'נסו שוב' : 'הורדה'}
@@ -180,6 +203,12 @@ export function StorageScreen() {
             </View>
           ),
         )}
+
+        {placeholders > 0 ? (
+          <AppText variant="heSmall" color="textSecondary" testID="storage-more-units">
+            {moreUnitsLine(placeholders)}
+          </AppText>
+        ) : null}
 
         <Divider />
         <Button

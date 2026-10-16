@@ -169,7 +169,7 @@ export function ProfileScreen() {
     if (on) {
       let ok = false;
       try {
-        ok = await scheduleDailyReminder(prefs.reminderTime);
+        ok = await scheduleDailyReminder(prefs.reminderTime, { studiedToday: todayXp > 0 });
       } catch {
         ok = false;
       }

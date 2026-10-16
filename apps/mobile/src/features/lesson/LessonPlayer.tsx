@@ -30,7 +30,8 @@ import {
 } from '@app/core';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { course, getUnit, lexicon, useAppStore, type SessionOutcome } from '@/data';
 import { exerciseFacts } from '@/features/reports/facts';
@@ -38,7 +39,7 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AppText, Button, Screen, space, useTheme } from '@/ui';
+import { AppText, Button, Screen, space, useKeyboardHeight, useTheme } from '@/ui';
 
 import { ExerciseView } from './exercises';
 import type { ExerciseFooter } from './types';
@@ -52,6 +53,7 @@ import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
 import { nextGlossHint, type GlossHint } from './glossHint';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
+import { lessonKeyboardPadding } from './keyboardPadding';
 import { useLastResult } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
@@ -77,6 +79,19 @@ interface Props {
  */
 export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const { theme } = useTheme();
+  // Keeps the bottom bar and the feedback sheet above the on-screen keyboard (typing exercises), like the report sheet:
+  // iOS lets KeyboardAvoidingView pad; elsewhere the player pads by what the window did not already give back.
+  const keyboardHeight = useKeyboardHeight();
+  const bottomInset = useSafeAreaInsets().bottom;
+  const [bodyHeights, setBodyHeights] = useState({ base: 0, now: 0 });
+  const onBodyLayout = useCallback((e: LayoutChangeEvent) => {
+    const h = e.nativeEvent.layout.height;
+    setBodyHeights((prev) => (prev.now === h && prev.base >= h ? prev : { base: Math.max(prev.base, h), now: h }));
+  }, []);
+  const keyboardPadding =
+    Platform.OS === 'ios' || Platform.OS === 'web'
+      ? 0
+      : lessonKeyboardPadding({ keyboardHeight, baseHeight: bodyHeights.base, height: bodyHeights.now, bottomInset });
   const prefs = useAppStore((s) => s.prefs);
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
@@ -129,6 +144,12 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const finishing = useRef(false);
   const scroll = useRef<ScrollView>(null);
   const scrollToEnd = useCallback(() => scroll.current?.scrollToEnd({ animated: true }), []);
+  // The keyboard just took the lower part of the screen: keep the answer field (the end of the exercise) in view.
+  useEffect(() => {
+    if (keyboardPadding <= 0) return;
+    const t = setTimeout(scrollToEnd, 80);
+    return () => clearTimeout(t);
+  }, [keyboardPadding, scrollToEnd]);
 
   // Arabic shared by several lexicon items is graded as the one this lesson has already introduced (BUG-06).
   const ctx = useMemo(
@@ -355,7 +376,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   return (
     <GlossProvider api={glossApi}>
     <Screen gutter={false}>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView
+        style={[styles.flex, keyboardPadding > 0 ? { paddingBottom: keyboardPadding } : null]}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        onLayout={onBodyLayout}
+      >
         <LessonHeader
           ratio={progress(session, session.phase === 'answering' ? intra : 0)}
           done={session.completedGraded}

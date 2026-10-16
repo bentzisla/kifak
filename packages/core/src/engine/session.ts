@@ -18,6 +18,7 @@ import {
 } from './answers';
 import { isCheckpointLessonId } from './checkpoint';
 import { isUngradedNarration, storyAskedChecks } from './story';
+import { promptKey, separateRepeats } from './repeats';
 import {
   constituentCredit,
   constituentTextOfDialogueLine,
@@ -201,6 +202,12 @@ export interface SessionState {
    * the items ONLY a warm-up graded (`warmupItems`). Skipped answers credit nothing.
    */
   readonly itemSources?: { readonly warmup: readonly ItemId[]; readonly lesson: readonly ItemId[] };
+  /**
+   * `promptKey` of every slot (`exercises` order): the queue is arranged so that no two neighbours share a prompt, and
+   * dropping exercises mid-lesson keeps it so (see `./repeats`). A retry is appended at the end as before, so the one
+   * repeat left is a retry of the very last exercise. Absent in a state built without it.
+   */
+  readonly promptKeys?: readonly (string | undefined)[];
 }
 
 /** The speaking kinds ("I can't speak now" drops them; a unit test never uses them). */
@@ -261,10 +268,18 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
   const exercises = [...warm, ...own].map((x): SessionExercise =>
     x.exercise.kind === 'story' ? { ...x, storyChecks: storyAskedChecks(x.exercise, prefs).length } : x,
   );
+  // A unit test is a test of the authored exercises, played exactly as authored: no neighbour separation for it.
+  const promptKeys = isUnitTestLessonId(lesson.id) ? undefined : exercises.map((x) => promptKey(x.exercise, opts?.lexicon));
   return {
     lessonId: lesson.id,
     exercises,
-    queue: exercises.map((_, slot) => ({ slot, attempt: 0 })),
+    ...(promptKeys ? { promptKeys } : {}),
+    queue: (promptKeys
+      ? separateRepeats(
+          exercises.map((_, slot): QueueEntry => ({ slot, attempt: 0 })),
+          (e) => promptKeys[e.slot],
+        )
+      : exercises.map((_, slot): QueueEntry => ({ slot, attempt: 0 }))) as QueueEntry[],
     cursor: 0,
     phase: 'answering',
     totalGraded: exercises.reduce((n, x) => n + gradedCount(x.exercise, prefs), 0),
@@ -564,6 +579,12 @@ export function advance(state: SessionState): SessionState {
   return { ...state, cursor: state.cursor + 1, phase: 'answering', lastResult: undefined };
 }
 
+/** `separateRepeats` over the part of the queue the learner has not reached yet, from index `from`. */
+function spreadQueue(state: SessionState, queue: readonly QueueEntry[], from: number): readonly QueueEntry[] {
+  const keys = state.promptKeys;
+  return keys ? separateRepeats(queue, (e) => keys[e.slot], from) : queue;
+}
+
 function dropFromHere(state: SessionState, kinds: ReadonlySet<string>): SessionState {
   const keepFrom = state.phase === 'feedback' ? state.cursor + 1 : state.cursor;
   const removedSlots = new Set<number>();
@@ -581,7 +602,7 @@ function dropFromHere(state: SessionState, kinds: ReadonlySet<string>): SessionS
 
   return {
     ...state,
-    queue: [...state.queue.slice(0, keepFrom), ...rest],
+    queue: spreadQueue(state, [...state.queue.slice(0, keepFrom), ...rest], keepFrom),
     totalGraded: state.totalGraded - unansweredRemovedCount,
     completedGraded: state.completedGraded + answeredRemovedCount,
   };
