@@ -450,15 +450,6 @@
   "sent": "آه، كنت بشتغل هون."
  },
  {
-  "key": "b8b2e7f12a14c201",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "آه، كنت أشتغل هون.",
-  "sent": "آه، كنت أشتغل هون."
- },
- {
   "key": "34f2fbda08865bcd",
   "gender": "m",
   "voice": "Hadi N",
@@ -547,15 +538,6 @@
   "take": "t0",
   "ar": "ناس",
   "sent": "ناس"
- },
- {
-  "key": "b4df591801a92ed3",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "الناس كانوا طيّبين.",
-  "sent": "الناس كانوا طيّبين."
  },
  {
   "key": "9948dedfc47c7bc5",
@@ -871,5 +853,62 @@
   "take": "t0",
   "ar": "كريم إجا بالتكسي لأنّو ما كان في باص.",
   "sent": "كريم إجا بالتكسي لأنّو ما كان في باص."
+ },
+ {
+  "key": "8d85fc082cce159f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! زمان كان هون دكّان زغير، وأنا كنت بشتغل فيه مع أبوي."
+ },
+ {
+  "key": "5b48193c17095ed7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! كل يوم. ما كان عندي وقت."
+ },
+ {
+  "key": "1140aa1f99ca3a46",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان منيح، الحمد لله. كنت مبسوط."
+ },
+ {
+  "key": "085880d0c64f7fca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق ما في دكّان. هون قهوة. تفضّل!"
+ },
+ {
+  "key": "205ec2cb9e081ebc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق ما في دكّان. هون قهوة. تفضّلي!"
+ },
+ {
+  "key": "2fdb7494c0c47ea7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "مرحبا يا سميرة!",
+  "sent": "مرحبى يا سميرة!"
+ },
+ {
+  "key": "fe762359c9d78463",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الناس كانوا شاطرين."
  }
 ]
