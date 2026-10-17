@@ -75,6 +75,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | I7 | Report sheet: show the reported tip's text so the learner can point at the wrong part. | report u19.l3 (2026-10-12) |
 | I8 | Missing screen specs: report sheet, story player UI, What's new, boot InitError. | docs pass 2026-10-15 |
 | I9 | Daily reminders are planned 30 days ahead; after 30 days without opening the app they stop. | #101 |
+| I10 | A `speak_respond` answer revealed with "הצגת תשובה" before the attempt could grade `hard` (the engine has no hint concept today; the reveal changes nothing in grading). | report u22.l2 (2026-10-17) |
 
 ## 6. Known gaps and environment
 
