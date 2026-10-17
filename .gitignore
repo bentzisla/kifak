@@ -36,3 +36,6 @@ tts-samples/
 
 # Agent worktrees (Claude Code)
 .claude/worktrees/
+
+# tools/phone-build: one build at a time in the build worktree
+.phone-build.lock

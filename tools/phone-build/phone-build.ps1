@@ -45,6 +45,19 @@ $lockFile = Join-Path $Worktree 'node_modules\.phone-build-lock-hash'
 $freeGb = [math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB, 1)
 if ($freeGb -lt 6) { Write-Warning "Only $freeGb GB of RAM free: close other builds, test runs and agents, or expect a slow build." }
 
+# One build at a time in the build worktree: two sessions building there at once wipe each other's native output and
+# take hours (2026-10-17: 3 h 38 min). The lock names the PID that holds it; a lock left by a dead process is taken over.
+$lock = Join-Path $Worktree '.phone-build.lock'
+if (Test-Path $lock) {
+  $holder = [int](Get-Content $lock -ErrorAction SilentlyContinue | Select-Object -First 1)
+  if ($holder -and (Get-Process -Id $holder -ErrorAction SilentlyContinue)) {
+    throw "Another phone build is running in $Worktree (PID $holder). Wait for it, or stop it, then retry."
+  }
+}
+Set-Content $lock $PID
+$global:phoneBuildLock = $lock
+Register-EngineEvent PowerShell.Exiting -Action { Remove-Item $global:phoneBuildLock -ErrorAction SilentlyContinue } | Out-Null
+
 Set-Location $Worktree
 Step 'checkout' {
   # prebuild rewrites apps/mobile/package.json scripts; that local edit is the only one expected here.
@@ -126,3 +139,4 @@ if (-not $NoInstall) {
 Write-Host ''
 foreach ($k in $times.Keys) { Write-Host ("{0,-12} {1,5} s" -f $k, $times[$k]) }
 Write-Host ("{0,-12} {1,5} s   APK: {2}" -f 'total', [int]$clock.Elapsed.TotalSeconds, $apk) -ForegroundColor Green
+Remove-Item $lock -ErrorAction SilentlyContinue
