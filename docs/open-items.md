@@ -77,6 +77,8 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | I9 | Daily reminders are planned 30 days ahead; after 30 days without opening the app they stop. | #101 |
 | I10 | A `speak_respond` answer revealed with "הצגת תשובה" before the attempt could grade `hard` (the engine has no hint concept today; the reveal changes nothing in grading). | report u22.l2 (2026-10-17) |
 | I11 | Build ADR 0016 (teacher, not game; revised 2026-10-17: add, never remove): language-measures card and practice calendar on Profile, weekly report moved to the top; "you can now say" + "worth another look" + the accuracy band line on Lesson Complete; a line under the goal ring saying what is waiting; practice days on the friend profile; unit recordings kept on the device and played early-vs-recent; unit milestone "you can now…". XP, streak, goal, celebrations and friend numbers stay. One package per area, release per package. | [ADR 0016](adr/0016-teacher-not-game.md) §2–§4 |
+| I12 | Learner-gendered recognition items whose ending marks the addressee were left as they are (display and audio only, the learner never says them): match pairs and distractor options with `لو سمحت/سمحتِ`, `تفضّل/ي`, `عندَك/عندِك`, `بتعمل/ي`, `بتشتغل/ي`, `تعال/ي` (u01.l1, u03.l3, u03.l5, u04.l5, u08.l1, u10.l5, u12.l1). Name a character there too if a learner reports it. | sweep of report classes 2026-10-17 |
+| I13 | u23.l4 has two identical consecutive `tile_build` exercises ("אסור לאכול כאן" → `ممنوع تاكل هون.`). | sweep 2026-10-17 |
 
 ## 6. Known gaps and environment
 

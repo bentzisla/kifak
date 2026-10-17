@@ -100,13 +100,6 @@ exercises:
   - مرحبا
 - kind: speak
   target:
-    ar: من وين إنتَ؟ / من وين إنتِ؟
-    heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
-    byGender:
-      m:
-        ar: من وين إنتَ؟
-        heTranslit: מִן וֵין אִנְתַ?
-      f:
-        ar: من وين إنتِ؟
-        heTranslit: מִן וֵין אִנְתִ?
-  promptHe: 'שאלו: מאיפה אתה? / מאיפה את?'
+    ar: من وين إنتَ؟
+    heTranslit: מִן וֵין אִנְתַ?
+  promptHe: 'שאלו את כרים: מאיפה אתה?'

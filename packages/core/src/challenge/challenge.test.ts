@@ -309,7 +309,25 @@ describe('transformExercise on the whole course', () => {
 
 describe('transformExercise spot checks', () => {
   it('turns translate_select into type_ar from recognition level 1 only', () => {
-    const ex = ofKind('translate_select').find((e) => e.promptHe === 'מה שלומך?')!;
+    // The course no longer has a gendered "how are you" option (the addressee is named in the prompt), so the
+    // case where the two forms differ only by a vowel sign is built here.
+    const parsed = Exercise.parse({
+      kind: 'translate_select',
+      promptHe: 'מה שלומך?',
+      options: [
+        {
+          ar: 'كيفك؟',
+          heTranslit: 'כִּיפַכּ / כִּיפִכּ',
+          byGender: { m: { ar: 'كيفَك؟', heTranslit: 'כִּיפַכּ' }, f: { ar: 'كيفِك؟', heTranslit: 'כִּיפִכּ' } },
+        },
+        { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' },
+        { ar: 'لأ', heTranslit: 'לַאא' },
+        { ar: 'أهلين', heTranslit: 'אַהְלֵין' },
+      ],
+      answer: 0,
+    });
+    if (parsed.kind !== 'translate_select') throw new Error('expected translate_select');
+    const ex = parsed;
     expect(transformExercise(ex, only('recognition', 0), tctx).exercise).toBe(ex);
     for (const skill of ['production', 'listening', 'speaking'] as const) {
       expect(transformExercise(ex, only(skill, 3), tctx).exercise).toBe(ex);

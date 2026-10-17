@@ -33,18 +33,10 @@ exercises:
   - ar: كيفَك يا كريم؟
     heTranslit: כִּיפַכּ יַא כַּרִים?
 - kind: translate_select
-  promptHe: מה שלומך?
+  promptHe: מה שלומך? (פונים לגבר)
   options:
-  - &id001
-    ar: كيفك؟
-    heTranslit: כִּיפַכּ / כִּיפִכּ
-    byGender:
-      m:
-        ar: كيفَك؟
-        heTranslit: כִּיפַכּ
-      f:
-        ar: كيفِك؟
-        heTranslit: כִּיפִכּ
+  - ar: كيفَك؟
+    heTranslit: כִּיפַכּ
   - ar: مرحبا
     arVocalized: مَرْحَبا
     heTranslit: מַרְחַבַּא
@@ -57,8 +49,10 @@ exercises:
     heTranslit: אַהְלֵין
   answer: 0
 - kind: speak
-  target: *id001
-  promptHe: 'שאלו: מה שלומך?'
+  target:
+    ar: كيفِك؟
+    heTranslit: כִּיפִכּ
+  promptHe: 'שאלו את סמירה: מה שלומך? (פונים לאישה)'
 - kind: tile_build
   explainHe: "השם בא אחרי {ar:يا}: {ar:يا سميرة}. וסמירה אישה, לכן {ar:كيفِك} עם ـِك."
   promptHe: מה שלומך, סמירה? (פונים לאישה)

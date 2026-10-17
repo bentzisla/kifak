@@ -119,16 +119,9 @@ exercises:
   answer: 1
 - kind: speak
   target:
-    ar: وإنتَ؟ / وإنتِ؟
-    heTranslit: וּאִנְתַ? / וּאִנְתִ?
-    byGender:
-      m:
-        ar: وإنتَ؟
-        heTranslit: וּאִנְתַ?
-      f:
-        ar: وإنتِ؟
-        heTranslit: וּאִנְתִ?
-  promptHe: 'שאלו: ואתה? / ואת?'
+    ar: وإنتِ؟
+    heTranslit: וּאִנְתִ?
+  promptHe: 'שאלו את ג''ודי: ואת?'
 - kind: tile_build
   promptHe: הכל בסדר, ברוך השם
   answer:

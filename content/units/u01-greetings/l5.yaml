@@ -127,19 +127,12 @@ exercises:
   - *id001
   promptHe: אבו סמיר שואל מה שלומך. ענו.
 - kind: speak_respond
-  explainHe: "עונים למי שהודה: {ar:الله يسلمك}. ـَك לגבר ו־ـِك לאישה."
+  explainHe: "עונים למי שהודה: {ar:الله يسلمك}. ـَك לגבר ו־ـِك לאישה. סמירה אישה, לכן {ar:الله يسلمِك}."
   questionAudio: *id003
   expected:
-  - ar: الله يسلمك
-    arVocalized: الله يِسْلَمَك / يِسْلَمِك
-    heTranslit: אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ
-    byGender:
-      m:
-        ar: الله يسلمَك
-        heTranslit: אַלְלַה יְסַלְמַכּ
-      f:
-        ar: الله يسلمِك
-        heTranslit: אַלְלַה יְסַלְמִכּ
+  - ar: الله يسلمِك
+    arVocalized: الله يِسْلَمِك
+    heTranslit: אַלְלַה יְסַלְמִכּ
   promptHe: סמירה אומרת לך "תודה" (يسلمو). ענו.
 - kind: speak_respond
   questionAudio:
@@ -147,17 +140,10 @@ exercises:
     arVocalized: أَهْلا وَسَهْلا
     heTranslit: אַהְלַן וּסַהְלַן
   expected:
-  - ar: أهلا فيك / فيكِ
-    arVocalized: أَهْلا فيكَ / فيكِ
-    heTranslit: אַהְלַן פִיכּ / פִיכִּי
-    byGender:
-      m:
-        ar: أهلا فيك
-        heTranslit: אַהְלַן פִיכּ
-      f:
-        ar: أهلا فيكِ
-        heTranslit: אַהְלַן פִיכִּי
-  promptHe: מישהו מקבל אותך בברכה "אהלן וסהלן". ענו.
+  - ar: أهلا فيك
+    arVocalized: أَهْلا فيكَ
+    heTranslit: אַהְלַן פִיכּ
+  promptHe: אבו סמיר מקבל אותך בברכה "אהלן וסהלן". ענו.
 - kind: dialogue
   lines:
   - speaker: abu_samir
