@@ -108,6 +108,11 @@ if (-not $NoInstall) {
   Step 'adb' {
     $devices = adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '\tdevice$' }
     if (-not $devices) { throw "No phone on adb (it drops off when it locks: re-enable Wireless debugging). APK: $apk" }
+    # Wireless debugging can list the same phone twice (two mDNS names); adb then refuses to pick one.
+    if (-not $env:ANDROID_SERIAL -and @($devices).Count -gt 1) {
+      $env:ANDROID_SERIAL = (@($devices)[0] -split "`t")[0]
+      Write-Host "several adb devices, using $env:ANDROID_SERIAL (set ANDROID_SERIAL to choose)"
+    }
     $installed = adb shell dumpsys package $package | Select-String 'versionCode=(\d+)' | Select-Object -First 1
     if ($installed -and [int]$installed.Matches[0].Groups[1].Value -gt $versionCode) {
       throw "The phone has versionCode $($installed.Matches[0].Groups[1].Value) > $versionCode; bump expo.version. Never uninstall. APK: $apk"
