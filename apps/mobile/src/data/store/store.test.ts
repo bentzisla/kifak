@@ -567,7 +567,7 @@ describe('startReview: importance, generated exercises and leeches', () => {
 
     expect(lesson).toBeDefined();
     expect(lesson!.exercises.length).toBeGreaterThan(0);
-    expect(lesson!.exercises.every((e) => ['listen_select', 'translate_select', 'type_translit'].includes(e.kind))).toBe(true);
+    expect(lesson!.exercises.every((e) => ['listen_select', 'translate_select', 'type_translit', 'say_he_to_ar'].includes(e.kind))).toBe(true);
     const tested = new Set(lesson!.exercises.flatMap((e) => testedItems(e, lexicon)));
     for (const id of lesson!.reviewItems) expect(tested.has(id)).toBe(true);
     expect(store().reviewLesson).toBe(lesson);
@@ -576,6 +576,22 @@ describe('startReview: importance, generated exercises and leeches', () => {
 
   it('asks a mature item (stability >= 7 days) in production and a weak one by recognition', async () => {
     await store().init();
+    const ids = Object.keys(lexicon).filter(isWord).slice(0, 6);
+    const [mature, ...weak] = ids as [string, ...string[]];
+    await seedCards(weak, t0, 'good');
+    await seedCards([mature], t0, 'easy');
+
+    const lesson = await store().startReview(later);
+
+    const kindOf = (id: string) => lesson!.exercises.find((e) => testedItems(e, lexicon).includes(id))?.kind;
+    // ADR 0017 §7: a strong item is said aloud from its Hebrew meaning.
+    expect(kindOf(mature)).toBe('say_he_to_ar');
+    for (const id of weak) expect(['listen_select', 'translate_select']).toContain(kindOf(id));
+  });
+
+  it('asks a mature item by typing its transliteration instead when the mic is off', async () => {
+    await store().init();
+    await store().updatePrefs({ micOn: false });
     const ids = Object.keys(lexicon).filter(isWord).slice(0, 6);
     const [mature, ...weak] = ids as [string, ...string[]];
     await seedCards(weak, t0, 'good');

@@ -287,7 +287,7 @@ describe('buildReviewLesson with generated exercises', () => {
     expect(buildAll(covered, 'same', { generate: undefined })).toEqual(base);
   });
 
-  it('adds the generated exercise for an item without one (a recognition exercise at stability 1, typing at 30)', () => {
+  it('adds the generated exercise for an item without one (a recognition exercise at stability 1, say_he_to_ar at 30, type_translit with speaking off)', () => {
     const [id] = ids.filter((i) => !authoredCovered.has(i) && !hasBlank(i));
     expect(id).toBeDefined();
     expect(buildAll([id!], 's').exercises).toEqual([]);
@@ -296,7 +296,9 @@ describe('buildReviewLesson with generated exercises', () => {
     expect(['listen_select', 'translate_select']).toContain(weak.exercises[0]!.kind);
     expect(weak.reviewItems).toEqual([id]);
     const strong = buildAll([id!], 's', { generate: generateAll({ stabilityOf: () => 30 }) });
-    expect(strong.exercises.map((e) => e.kind)).toEqual(['type_translit']);
+    expect(strong.exercises.map((e) => e.kind)).toEqual(['say_he_to_ar']);
+    const silent = buildAll([id!], 's', { generate: generateAll({ stabilityOf: () => 30, skipSpeaking: true }) });
+    expect(silent.exercises.map((e) => e.kind)).toEqual(['type_translit']);
     // Unknown stability counts as weak.
     expect(['listen_select', 'translate_select']).toContain(buildAll([id!], 's', { generate: generateAll() }).exercises[0]!.kind);
   });

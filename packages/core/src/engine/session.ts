@@ -19,6 +19,7 @@ import {
 import { isCheckpointLessonId } from './checkpoint';
 import { isUngradedNarration, storyAskedChecks } from './story';
 import { promptKey, separateRepeats } from './repeats';
+import { sayHeToArAsTypeAr } from './say-he-to-ar';
 import {
   constituentCredit,
   constituentTextOfDialogueLine,
@@ -34,6 +35,8 @@ import {
  *  - authored exercises run in order; no SRS injection;
  *  - prefs REMOVE exercises, never substitute: skipSpeaking drops speak / speak_respond (and any dialogue that
  *    has a user `speak` line, since it can't be done without speaking); skipListening drops listen_select / listen_type.
+ *    The one exception is `say_he_to_ar` (ADR 0017 §8): with speaking off it is played as a `type_ar` with the same Hebrew
+ *    and answers (`sayHeToArAsTypeAr`), in `createSession` and in `skipSpeakingFromHere`, so the rest of the engine sees a typing exercise.
  *    A `story` and a dialogue with no user line (an old story) are never removed: with sound off the player reads them
  *    as text (ADR 0014 §4, §6), and a story leaves its `build` checks out (`storyAskedChecks`);
  *  - a `wrong` verdict re-queues the exercise at the END of the queue, once per wrong attempt. Exception:
@@ -253,9 +256,14 @@ function transformsAllowed(lesson: Lesson, lessonType: Lesson['type']): boolean 
   );
 }
 
+/** With speaking off a `say_he_to_ar` is typed instead (ADR 0017); everything else is as authored. */
+function playedWith(e: Exercise, prefs: SessionPrefs): Exercise {
+  return prefs.skipSpeaking && e.kind === 'say_he_to_ar' ? sayHeToArAsTypeAr(e) : e;
+}
+
 export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: SessionOptions): SessionState {
   const authored = lesson.exercises
-    .map((exercise, authoredIndex) => ({ exercise, authoredIndex }))
+    .map((exercise, authoredIndex) => ({ exercise: playedWith(exercise, prefs), authoredIndex }))
     .filter((x) => !removedByPrefs(x.exercise, prefs));
   const levels = opts?.levels;
   const transform = levels !== undefined && transformsAllowed(lesson, opts?.lessonType ?? lesson.type);
@@ -268,7 +276,7 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
   // Warm-up first (ADR 0008 §3): as handed over (no transforms), minus what the prefs remove. The index is the
   // position in `opts.warmup`, so it stays stable when a pref drops an earlier one.
   const warm: SessionExercise[] = (opts?.warmup ?? [])
-    .map((exercise, i): SessionExercise => ({ exercise, authoredIndex: -1 - i, warmup: true }))
+    .map((exercise, i): SessionExercise => ({ exercise: playedWith(exercise, prefs), authoredIndex: -1 - i, warmup: true }))
     .filter((x) => !removedByPrefs(x.exercise, prefs));
   const exercises = [...warm, ...own].map((x): SessionExercise =>
     x.exercise.kind === 'story' ? { ...x, storyChecks: storyAskedChecks(x.exercise, prefs).length } : x,
@@ -442,7 +450,17 @@ function recordItems(
     });
     return out;
   }
-  return markExercise(outcomes, testedItems(exercise, ctx.lexicon, ctx), constituentTexts(exercise, ctx), result, ctx, latency);
+  // `say_he_to_ar` answered "I said it right" (ADR 0017 §3, decision 1): the learner judged after seeing and hearing the
+  // answer, so the items are `hard`, not `good`.
+  const selfJudged = exercise.kind === 'say_he_to_ar' && answer.kind === 'self' && result.verdict === 'correct';
+  return markExercise(
+    outcomes,
+    testedItems(exercise, ctx.lexicon, ctx),
+    constituentTexts(exercise, ctx),
+    selfJudged ? { verdict: 'almost' } : result,
+    ctx,
+    selfJudged ? undefined : latency,
+  );
 }
 
 /** Milliseconds between `shownAt` and `answeredAt`; `undefined` when there is no usable timing. */
@@ -616,10 +634,21 @@ function dropFromHere(state: SessionState, kinds: ReadonlySet<string>): SessionS
 /**
  * "I can't speak now" mid-lesson (lesson-player.md): drops every speak / speak_respond exercise that has not
  * been answered yet, including the current one, so they don't count toward progress or accuracy.
- * Dialogues stay; the player skips their speak lines.
+ * Dialogues stay; the player skips their speak lines. A `say_he_to_ar` that has not been answered yet (or is queued for a
+ * retry) is not dropped but becomes a `type_ar` with the same answers (ADR 0017), the current one included: the
+ * player then shows typing for it, and it keeps counting toward progress and accuracy.
  */
 export function skipSpeakingFromHere(state: SessionState): SessionState {
-  return dropFromHere(state, SPEAK_KINDS);
+  const dropped = dropFromHere(state, SPEAK_KINDS);
+  const keepFrom = dropped.phase === 'feedback' ? dropped.cursor + 1 : dropped.cursor;
+  const slots = new Set(dropped.queue.slice(keepFrom).map((q) => q.slot));
+  if (![...slots].some((slot) => dropped.exercises[slot]!.exercise.kind === 'say_he_to_ar')) return dropped;
+  return {
+    ...dropped,
+    exercises: dropped.exercises.map((x, slot) =>
+      slots.has(slot) && x.exercise.kind === 'say_he_to_ar' ? { ...x, exercise: sayHeToArAsTypeAr(x.exercise) } : x,
+    ),
+  };
 }
 
 /** "I can't listen now" mid-lesson: same as skipSpeakingFromHere for listen_select / listen_type. */

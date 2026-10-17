@@ -11,9 +11,9 @@ import { hash, rng, shuffle } from './rng';
  * Pure and deterministic for a given input (the seed picks the kind, the distractors and the option order).
  */
 
-export type GeneratedKind = 'listen_select' | 'translate_select' | 'type_translit';
+export type GeneratedKind = 'listen_select' | 'translate_select' | 'type_translit' | 'say_he_to_ar';
 
-/** From this FSRS stability (days) an item is asked in production (type the transliteration) instead of recognition. */
+/** From this FSRS stability (days) an item is asked in production (say it from the Hebrew, or type the transliteration) instead of recognition. */
 export const GENERATE_PRODUCTION_STABILITY_DAYS = 7;
 /** Options in a generated select exercise: the right one plus up to 3 distractors. */
 export const GENERATE_OPTIONS = 4;
@@ -34,6 +34,11 @@ export interface GenerateItemExerciseInput {
   lessonOrder?: readonly string[];
   /** Only these exercise kinds may be generated (course `enabledExerciseKinds`). Absent = all three. */
   enabledKinds?: readonly string[];
+  /**
+   * The learner cannot speak (`prefs.skipSpeaking`, i.e. the mic is off): a strong item is then asked as `type_translit`,
+   * not `say_he_to_ar` (ADR 0017 §7). Absent / false = speaking is allowed.
+   */
+  skipSpeaking?: boolean;
   /** Always generate a select (recognition) exercise, whatever the stability: used to re-teach a leech. */
   recognitionOnly?: boolean;
 }
@@ -175,7 +180,7 @@ function kindOrder(input: GenerateItemExerciseInput, canHear: boolean): Generate
   const production = !recognitionOnly && stability !== undefined && stability >= GENERATE_PRODUCTION_STABILITY_DAYS;
   let kinds: GeneratedKind[];
   if (production) {
-    kinds = ['type_translit'];
+    kinds = input.skipSpeaking ? ['type_translit'] : ['say_he_to_ar', 'type_translit'];
   } else if (!canHear) {
     kinds = ['translate_select'];
   } else {
@@ -187,6 +192,32 @@ function kindOrder(input: GenerateItemExerciseInput, canHear: boolean): Generate
 }
 
 /**
+ * What a learner may also say for `say_he_to_ar` (ADR 0017 §7), besides `target` resolved for their gender: both gender forms of the
+ * item itself (a bare Hebrew word does not say whom the learner addresses), and the `text` of every other learned word/chunk whose
+ * Hebrew (`he`, any meaning) includes this item's `he[0]` (two Arabic words for one Hebrew meaning are both right), with its
+ * gender forms. Each as a plain `ArText`, in lexicon order, one per Arabic spelling.
+ */
+function alsoAccepted(target: PoolEntry, input: GenerateItemExerciseInput): ArText[] {
+  const out: ArText[] = [];
+  const seen = new Set<string>();
+  const add = (t: ArText) => {
+    const key = normalizeArabic(t.ar);
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(t);
+    }
+  };
+  if (target.item.text.byGender) allForms(target.item.text).forEach(add);
+  for (const e of poolOf(input.lexicon).entries) {
+    if (e.item.id === target.item.id || !input.learned.has(e.item.id) || !e.heAll.has(target.heKey)) continue;
+    if ([...e.arForms].every((f) => target.arForms.has(f))) continue;
+    if (e.item.text.byGender) allForms(e.item.text).forEach(add);
+    else add(e.item.text);
+  }
+  return out;
+}
+
+/**
  * One exercise for one item, built from lexicon data (ADR 0008 §3), or `undefined` when none can be built:
  * the item is not a word/chunk in the lexicon (frames and grammar are not generated), its Arabic has a blank
  * (`___`), a select exercise would have fewer than 2 distractors, or its kind is not in `enabledKinds`.
@@ -194,8 +225,9 @@ function kindOrder(input: GenerateItemExerciseInput, canHear: boolean): Generate
  * - Stability below 7 days (or unknown): `listen_select` (audio of the item, choose its Hebrew meaning) or
  *   `translate_select` (Hebrew meaning, choose the Arabic), alternating by seed. Four options when there are 3
  *   distractors, else three.
- * - Stability 7 days or more: `type_translit` (the item's text, type its transliteration; every gender variant is
- *   accepted). It needs no distractors.
+ * - Stability 7 days or more: `say_he_to_ar` (ADR 0017 §7: `he[0]` is the prompt, the item's text the target, the
+ *   text of every other learned item with the same Hebrew, and the other gender form, `alsoAccept`; no distractors). With `skipSpeaking` it is
+ *   `type_translit` instead (the item's text, type its transliteration; every gender variant is accepted).
  *
  * The exercise has no `explainHe`.
  */
@@ -207,6 +239,12 @@ export function generateItemExercise(input: GenerateItemExerciseInput): Exercise
   const canHear = item.text.ar.trim() !== '';
 
   for (const kind of kindOrder(input, canHear)) {
+    if (kind === 'say_he_to_ar') {
+      // ADR 0017 §7: the Hebrew meaning (`he[0]`, parentheses kept: they say which meaning is wanted) is the prompt, the
+      // item's text the target; the other gender form and other learned items with the same Hebrew are accepted too.
+      const alsoAccept = alsoAccepted(target, input);
+      return { kind: 'say_he_to_ar', promptHe: item.he[0]!, target: item.text, ...(alsoAccept.length > 0 ? { alsoAccept } : {}) };
+    }
     if (kind === 'type_translit') {
       const translits = [item.text.heTranslit, item.text.byGender?.m?.heTranslit, item.text.byGender?.f?.heTranslit];
       const answers = [...new Set(translits.filter((t): t is string => typeof t === 'string' && t !== ''))];

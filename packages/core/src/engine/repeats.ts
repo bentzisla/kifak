@@ -18,7 +18,7 @@ function arabicKey(text: string): string {
  * The prompt of an exercise as the learner meets it, or undefined when the kind has no repeatable prompt.
  * Arabic prompts (`listen_select`, `listen_type`, `read_select`, `type_translit`) share one namespace (hearing a
  * phrase and then reading the same phrase is the same prompt); Hebrew prompts (`tile_build`, `type_ar`,
- * `translate_select`, `tile_build_he`) another. `speak` is left out on purpose: "listen, then say it" is a legitimate pair.
+ * `say_he_to_ar`, `translate_select`, `tile_build_he`) another. `speak` is left out on purpose: "listen, then say it" is a legitimate pair.
  */
 export function promptKey(exercise: Exercise, lexicon: Record<string, LexiconItem> = {}): string | undefined {
   const itemOrText = (v: string | { ar: string }): string | undefined => {
@@ -38,6 +38,7 @@ export function promptKey(exercise: Exercise, lexicon: Record<string, LexiconIte
       return arabicKey(exercise.prompt.ar);
     case 'tile_build':
     case 'type_ar':
+    case 'say_he_to_ar':
     case 'translate_select':
       return `he:${exercise.promptHe.replace(/\s+/g, ' ').trim()}`;
     case 'tile_build_he':

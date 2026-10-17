@@ -134,6 +134,10 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
 - kind: speak                # P  repeat aloud
   target: ArText
   promptHe: אמרו בקול
+- kind: say_he_to_ar         # P  say the Arabic aloud from the Hebrew meaning (ADR 0017): the learner sees ONLY promptHe
+  promptHe: תודה רבה         # the Hebrew meaning, no "אמרו:" / "שאלו:" prefix (a validator error); {m|f} when the target has byGender
+  target: ArText             # shown, played and scored only AFTER the attempt; every word must be taught >= 1 lesson earlier or by an intro_card >= 3 exercises earlier
+  alsoAccept: [ArText]       # optional: other correct ways to say it (never shown first)
 - kind: speak_respond        # P  answer a spoken question
   questionAudio: ArText
   expected: [ArText]         # accepted answers (the first is shown as "you can answer")

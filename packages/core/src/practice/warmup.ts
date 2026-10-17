@@ -25,6 +25,8 @@ export interface PickWarmupInput {
   max?: number;
   /** Course `enabledExerciseKinds`; when given, only these kinds are used. */
   enabledKinds?: readonly string[];
+  /** The learner cannot speak (`prefs.skipSpeaking`): a generated review of a strong item is typed, not said (ADR 0017 §7). */
+  skipSpeaking?: boolean;
   /**
    * When the learner first completed each lesson (ISO or ms), in any order (ADR 0012 §4): an item never graded since
    * its introduction joins the warm-up once 3 lessons were completed after it. Omitted = due items only.
@@ -45,7 +47,7 @@ export interface PickWarmupInput {
  * (the learner has nothing to review yet; nothing here knows which lesson is first, the caller decides).
  */
 export function pickWarmup(input: PickWarmupInput): Exercise[] {
-  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds, lessonCompletedAt } = input;
+  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds, lessonCompletedAt, skipSpeaking } = input;
   const max = Math.min(Math.floor(input.max ?? WARMUP_MAX_EXERCISES), PRACTICE_MAX_ITEMS);
   if (!(max > 0)) return [];
   const picked = pickWarmupItems(states, now, max, { importanceOf, lessonCompletedAt });
@@ -59,7 +61,7 @@ export function pickWarmup(input: PickWarmupInput): Exercise[] {
     enabledKinds,
     learned,
     lessonOrder,
-    generate: { learned, stabilityOf: (id) => stability.get(id), lessonOrder },
+    generate: { learned, stabilityOf: (id) => stability.get(id), lessonOrder, ...(skipSpeaking ? { skipSpeaking } : {}) },
     exercisesPerItem: 1,
   });
   return review.exercises.filter((e) => e.kind !== 'intro_card').slice(0, max);

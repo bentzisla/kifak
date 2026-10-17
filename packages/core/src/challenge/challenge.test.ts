@@ -55,6 +55,7 @@ describe('skillOf', () => {
       listen_select: 'listening',
       listen_type: 'listening',
       speak: 'speaking',
+      say_he_to_ar: 'speaking',
       speak_respond: 'speaking',
       intro_card: undefined,
       grammar_tip: undefined,

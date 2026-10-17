@@ -64,6 +64,7 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
         lessonOrder: lessonOrder(course),
         seed: `${lesson.id}|${today(now)}`,
         enabledKinds: course.course.enabledExerciseKinds,
+        skipSpeaking: !prefs.micOn,
         // ADR 0012 §4: an item never graded since its intro joins the warm-up three completed lessons later.
         lessonCompletedAt: Object.values(lessonProgress).map((p) => p.completedAt),
       });
