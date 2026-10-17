@@ -19,6 +19,7 @@ The one place for everything that is **not fixed or not decided yet**: owner dec
 | P4 | Google ID tokens are verified without a nonce / `azp` check (matches ADR 0007, leaves a one-hour replay window). | Add a nonce and record it in the ADR. | audit B11 |
 | P5 | iOS Google sign-in registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme. | Set the real iOS client id before any iOS build. | audit M14 |
 | P6 | Dialogue `say` lines: a user turn that shows only `hintHe` (recall inside a conversation). | A separate ADR after the ADR 0017 pilot. | [adr/0017](adr/0017-say-he-to-ar.md) decision 6 |
+| P7 | ADR 0018 (proposed 2026-10-18): learning signals. On the device, for everyone: mistake types (confusion, gender, MSA, order), confusion pairs with contrast drills, remedy cards in the next lesson, "עזר לי / לא הבנתי" on cards. Opt-in for signed-in learners: per-exercise statistics to the Worker and a weekly course-health agent that proposes fixes. | Accept, amend or reject; seven open questions at the end of the ADR (default off, typed-answer text, thresholds, shipping order with ADR 0017). | [adr/0018](adr/0018-learning-signals.md) |
 
 ## 2. Native-speaker checks
 
