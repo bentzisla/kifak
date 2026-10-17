@@ -4648,7 +4648,7 @@
     "ttsText": "كَان عِنْدِك وَأْت مِبَارِح؟",
     "heTranslit": "כַּאן עִנְדִכּ וַאְת מְבַּארֵח?",
     "sources": [
-      "u22.l2#14:speak_respond"
+      "u22.l2#13:speak_respond"
     ]
   },
   {
@@ -5033,8 +5033,8 @@
     "ttsText": "كَان عِنْدِي شُغُول كِتِير مِبَارِح.",
     "heTranslit": "כַּאן עִנְדִי שֻׁע'וֹל כְּתִיר מְבַּארֵח.",
     "sources": [
-      "u22.l2#15:translate_select",
-      "u22.l2#16:what_would_you_say"
+      "u22.l2#14:translate_select",
+      "u22.l2#15:what_would_you_say"
     ]
   },
   {
@@ -5214,7 +5214,7 @@
     "heTranslit": "מְבַּארֵח אִצֻּבְּח כֻּנְת פִי אִשֻּׁע'וֹל.",
     "sources": [
       "u22.l1#13:translate_select",
-      "u22.l2#15:translate_select"
+      "u22.l2#14:translate_select"
     ]
   },
   {
@@ -5748,9 +5748,9 @@
     "ttsText": "كَان عِنْدِي إِجْتِمَاع إِصُّبْح.",
     "heTranslit": "כַּאן עִנְדִי אִגְ'תִמַאע אִצֻּבְּח.",
     "sources": [
-      "u22.l2#10:tile_build",
-      "u22.l2#13:speak",
-      "u22.l2#7:tip_card"
+      "u22.l2#12:speak",
+      "u22.l2#7:tip_card",
+      "u22.l2#9:tile_build"
     ]
   },
   {
@@ -7984,7 +7984,7 @@
     "ttsText": "مَا كَان عِنْدِي وَأْت.",
     "heTranslit": "מַא כַּאן עִנְדִי וַאְת.",
     "sources": [
-      "u22.l2#14:speak_respond"
+      "u22.l2#13:speak_respond"
     ]
   },
   {
@@ -8335,7 +8335,7 @@
     "ttsText": "مَا كُنْت فِي إِشُّغُول مِبَارِح.",
     "heTranslit": "מַא כֻּנְת פִי אִשֻּׁע'וֹל מְבַּארֵח.",
     "sources": [
-      "u22.l2#15:translate_select"
+      "u22.l2#14:translate_select"
     ]
   },
   {
@@ -8460,7 +8460,7 @@
     "ttsText": "كَان عِنْدِي إِجْتِمَاع",
     "heTranslit": "כַּאן עִנְדִי אִגְ'תִמַאע",
     "sources": [
-      "u22.l2#11:fill_gap"
+      "u22.l2#10:fill_gap"
     ]
   },
   {
@@ -11525,7 +11525,8 @@
       "u22.l1#14:tile_build",
       "u22.l1#17:what_would_you_say",
       "u22.l1#8:tip_card",
-      "u22.l1#9:listen_select"
+      "u22.l1#9:listen_select",
+      "u22.l2#16:say_he_to_ar"
     ]
   },
   {
@@ -13171,8 +13172,7 @@
     "heTranslit": "מַא כַּאן פִי בַּאס.",
     "sources": [
       "u22.l2#7:tip_card",
-      "u22.l2#8:listen_select",
-      "u22.l2#9:tile_build"
+      "u22.l2#8:tile_build"
     ]
   },
   {
@@ -14332,7 +14332,7 @@
     "ttsText": "كَان عِنْدَك وَأْت مِبَارِح؟",
     "heTranslit": "כַּאן עִנְדַכּ וַאְת מְבַּארֵח?",
     "sources": [
-      "u22.l2#14:speak_respond"
+      "u22.l2#13:speak_respond"
     ]
   },
   {
@@ -16144,8 +16144,8 @@
     "ttsText": "مَا كَان فِي شُغُول مِبَارِح.",
     "heTranslit": "מַא כַּאן פִי שֻׁע'וֹל מְבַּארֵח.",
     "sources": [
-      "u22.l2#15:translate_select",
-      "u22.l2#16:what_would_you_say"
+      "u22.l2#14:translate_select",
+      "u22.l2#15:what_would_you_say"
     ]
   },
   {
@@ -18868,7 +18868,7 @@
     "ttsText": "مَا كَان عِنْدِي شُغُول فِي عَكَا.",
     "heTranslit": "מַא כַּאן עִנְדִי שֻׁע'וֹל פִי עַכַּא.",
     "sources": [
-      "u22.l2#16:what_would_you_say"
+      "u22.l2#15:what_would_you_say"
     ]
   },
   {
