@@ -126,24 +126,6 @@
   "sent": "بأدر"
  },
  {
-  "key": "823973be20f4935d",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "بتقدر؟",
-  "sent": "بتأدر؟"
- },
- {
-  "key": "e9b90d59f8d9a49c",
-  "gender": "f",
-  "voice": "Salma",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "بتقدري؟",
-  "sent": "بتأدري؟"
- },
- {
   "key": "9c6b771be41e35b7",
   "gender": "m",
   "voice": "Hadi N",
@@ -277,15 +259,6 @@
   "take": "t0",
   "ar": "ما بقدر.",
   "sent": "ما بأدر."
- },
- {
-  "key": "a842c7a8d6fb357c",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "لا، ما بقدر.",
-  "sent": "لا، ما بأدر."
  },
  {
   "key": "d80e7d2ec9bcabb9",
@@ -441,15 +414,6 @@
   "sent": "هلّأ مش مسموح."
  },
  {
-  "key": "44087eabcdcef350",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "لا، مش مسموح هلّق.",
-  "sent": "لا، مش مسموح هلّأ."
- },
- {
   "key": "fbfe1a1a4d1409bc",
   "gender": "m",
   "voice": "Hadi N",
@@ -558,15 +522,6 @@
   "sent": "ممنوع تاكل هون."
  },
  {
-  "key": "c772771b35dde41b",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t1",
-  "ar": "ممنوع توقّف هون.",
-  "sent": "ممنوع تْوَأَّف هون."
- },
- {
   "key": "a2d61da625dbbd78",
   "gender": "m",
   "voice": "Hadi N",
@@ -583,24 +538,6 @@
   "take": "t0",
   "ar": "ممكن آكل هون؟",
   "sent": "ممكن آكل هون؟"
- },
- {
-  "key": "f891b015512f3293",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "لا، ممنوع.",
-  "sent": "لا، ممنوع."
- },
- {
-  "key": "9417b27104183139",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "لا، ممنوع تاكل هون.",
-  "sent": "لا، ممنوع تاكل هون."
  },
  {
   "key": "21567c7bcac31d4b",
@@ -655,15 +592,6 @@
   "take": "t0",
   "ar": "شو لازم أعمل؟",
   "sent": "شو لازم أعمل؟"
- },
- {
-  "key": "2cbdc41365e4d3c2",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "لازم أنام بكّير",
-  "sent": "لازم أنام بكّير"
  },
  {
   "key": "789ea5bb9c784a2c",
@@ -754,24 +682,6 @@
   "take": "t0",
   "ar": "وممكن آكل هون؟",
   "sent": "وممكن آكل هون؟"
- },
- {
-  "key": "db321593a4205d82",
-  "gender": "f",
-  "voice": "Salma",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "لا، ممنوع تاكل هون. وممنوع تحكي بالتلفون كمان.",
-  "sent": "لا، ممنوع تاكل هون. وممنوع تحكي بالتلفون كمان."
- },
- {
-  "key": "a67a337bb1d1ecda",
-  "gender": "f",
-  "voice": "Salma",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "لا، ممنوع تاكلي هون. وممنوع تحكي بالتلفون كمان.",
-  "sent": "لا، ممنوع تاكلي هون. وممنوع تحكي بالتلفون كمان."
  },
  {
   "key": "347b0e866acf5e89",
@@ -889,5 +799,77 @@
   "take": "t1",
   "ar": "أم سمير تعبانة. لازم تعمل موعد عند الدكتور.",
   "sent": "أُمّ سمير تعبانِهْ. لازم تِعْمَل موعد عند الدكتور."
+ },
+ {
+  "key": "fc6da575b23a95d8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدري تيجي؟"
+ },
+ {
+  "key": "c615d2e117be143b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما بقدر."
+ },
+ {
+  "key": "0c233ef5cb4616b9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش مسموح هلّق."
+ },
+ {
+  "key": "bc51a1acc39e9c1b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممنوع تدخّن هون."
+ },
+ {
+  "key": "1461b108e024e696",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ممنوع."
+ },
+ {
+  "key": "3de01d77e2cdcb44",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ممنوع تاكل هون."
+ },
+ {
+  "key": "9ced41c9f80b67d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لازم أروح بكّير"
+ },
+ {
+  "key": "8cf214d936343941",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ممنوع تاكل هون. وممنوع تحكي بالتلفون كمان."
+ },
+ {
+  "key": "cc2a89be8bf59de9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ممنوع تاكلي هون. وممنوع تحكي بالتلفون كمان."
  }
 ]

@@ -835,5 +835,29 @@
   "take": "t0",
   "ar": "كريم اشتغل وطبخ. أكل الأكل قبل شوي.",
   "sent": "كريم اشتغل وطبخ. أكل الأكل قبل شوي."
+ },
+ {
+  "key": "574af40e6b27862d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طبخت رز وبطاطا وبندورة."
+ },
+ {
+  "key": "2dd7295f41e43548",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكلت قبل شوي!"
+ },
+ {
+  "key": "46a51542d23431fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعالي بكرا. بطبخ كمان."
  }
 ]

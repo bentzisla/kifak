@@ -104,3 +104,9 @@ Not done, in the order Ben set (Section 3 first, u21-u24, then back):
 8. **Known, not addressed**: a pause after a name or `أنا` at the start of a line (u19, u21, u23); question intonation once needed `؟؟`.
 
 How a unit goes (what this session did each time): `lines.mjs <unit>` → `pilot.mjs` → `page.mjs mark` → Ben pastes the marked lines → new table rows (`"heard": false` until a clip with them is accepted) → `retake.mjs` with the options (one take per spelling; v4 retakes of the same text sound the same) → `page.mjs pick` → copy the chosen takes over `apps/mobile/assets/audio/tts/<key>.mp3`, write `applied/eleven-<unit>.json` (key, gender, voice, model, take, `ar`, `sent`), plan section, version bump and changelog line, `build-content` (0 missing clips) and `node --test tools/tts-eleven`, PR, merge.
+
+## 13. Karim and the text-fixed lines (2026-10-16/17)
+
+- Another session made 34 v4 takes: the male dialogue speakers (Karim and others) still on Azure Rami in u17, u19, u21, u22 (24 lines; a learner reported Karim as literary next to the natural voice), and 10 u22/u23 lines whose text changed in the content fixes. Ben marked 2 bad and 4 notes.
+- Retakes: `بِدِّك` for `بدّكِ` (the authored final kasra made v4 say "biddaki"), `مرحبى` for `مرحبا` ("marhaban"), `؟؟` for a question without a rise. `طبخت غدا وأكلت.` failed with `غدى` and `طَبَخْت` and keeps Azure. A pause before `أهوة` in two u22 lines was accepted (pronunciation right).
+- Result: 33 of 34 applied; the 12 applied rows whose keys left the course with the text fixes were dropped. Table: 35 rows.
