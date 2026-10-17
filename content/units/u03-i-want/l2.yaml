@@ -104,25 +104,11 @@ exercises:
   - شوي
 - kind: speak
   target:
-    ar: شو بدّك؟ / شو بدِّك؟
-    heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
-    byGender:
-      m:
-        ar: شو بدّك؟
-        heTranslit: שוּ בִּדַּכּ?
-      f:
-        ar: شو بدِّك؟
-        heTranslit: שוּ בִּדִּכּ?
-  promptHe: 'שאלו: מה {אתה|את} רוצה?'
+    ar: شو بدّك؟
+    heTranslit: שוּ בִּדַּכּ?
+  promptHe: 'שאלו את כרים: מה אתה רוצה?'
 - kind: speak
   target:
-    ar: بدّك شي؟ / بدِّك شي؟
-    heTranslit: בִּדַּכּ שִי? / בִּדִּכּ שִי?
-    byGender:
-      m:
-        ar: بدّك شي؟
-        heTranslit: בִּדַּכּ שִי?
-      f:
-        ar: بدِّك شي؟
-        heTranslit: בִּדִּכּ שִי?
-  promptHe: 'שאלו: רוצה משהו?'
+    ar: بدِّك شي؟
+    heTranslit: בִּדִּכּ שִי?
+  promptHe: 'שאלו את סמירה: את רוצה משהו?'

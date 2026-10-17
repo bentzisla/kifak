@@ -69,7 +69,7 @@ exercises:
 - kind: listen_select
   prompt: w.ta3baan
   options:
-  - עייף, גם לא מרגיש טוב
+  - 'עייף (גם: לא מרגיש טוב)'
   - שמח
   - מוטרד
   - מפחד
@@ -84,11 +84,20 @@ exercises:
   answer: 3
 - kind: listen_type
   audio:
-    ar: أنا زعلان.
-    heTranslit: אַנַא זַעְלַאן.
+    ar: أنا زعلان. / أنا زعلانة.
+    heTranslit: אַנַא זַעְלַאן. / אַנַא זַעְלַאנֶה.
+    byGender:
+      m:
+        ar: أنا زعلان.
+        heTranslit: אַנַא זַעְלַאן.
+      f:
+        ar: أنا زعلانة.
+        heTranslit: אַנַא זַעְלַאנֶה.
   answers:
   - أنا زعلان.
   - أنا زعلان
+  - أنا زعلانة.
+  - أنا زعلانة
 - kind: tile_build
   promptHe: אמרו ש{אתה עייף|את עייפה} ולא מרגישים טוב.
   answer:
