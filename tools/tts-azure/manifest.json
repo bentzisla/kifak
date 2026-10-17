@@ -1648,8 +1648,7 @@
     "ttsText": "نَاس",
     "heTranslit": "נַאס",
     "sources": [
-      "lexicon:w.naas",
-      "u22.l4#11:match_pairs"
+      "lexicon:w.naas"
     ]
   },
   {
@@ -1992,8 +1991,7 @@
     "ttsText": "حِمَار",
     "heTranslit": "חִמַאר",
     "sources": [
-      "lexicon:w.hmaar",
-      "u22.l4#11:match_pairs"
+      "lexicon:w.hmaar"
     ]
   },
   {
@@ -2237,7 +2235,6 @@
     "heTranslit": "בִּיר",
     "sources": [
       "lexicon:w.beer",
-      "u22.l4#11:match_pairs",
       "u22.l4#7:tip_card"
     ]
   },
@@ -3108,7 +3105,7 @@
     "ttsText": "كُنْت بِتِشْتِغِل هُون زَمَان؟",
     "heTranslit": "כֻּנְת בְּתִשְׁתְעֵ'ל הוֹן זַמַאן?",
     "sources": [
-      "u22.l3#16:speak_respond"
+      "u22.l3#14:speak_respond"
     ]
   },
   {
@@ -4903,7 +4900,7 @@
     "ttsText": "كُنْت بَشْتِغِل فِي حِيفَا.",
     "heTranslit": "כֻּנְת בַּשְׁתְעֵ'ל פִי חֵיפַא.",
     "sources": [
-      "u22.l3#17:what_would_you_say"
+      "u22.l3#15:what_would_you_say"
     ]
   },
   {
@@ -7984,7 +7981,8 @@
     "ttsText": "مَا كَان عِنْدِي وَأْت.",
     "heTranslit": "מַא כַּאן עִנְדִי וַאְת.",
     "sources": [
-      "u22.l2#13:speak_respond"
+      "u22.l2#13:speak_respond",
+      "u22.l5#12:say_he_to_ar"
     ]
   },
   {
@@ -8062,7 +8060,7 @@
     "ttsText": "كُنْتِي بِتِشْتَغْلِي هُون زَمَان؟",
     "heTranslit": "כֻּנְתִי בְּתִשְׁתַעְ'לִי הוֹן זַמַאן?",
     "sources": [
-      "u22.l3#16:speak_respond"
+      "u22.l3#14:speak_respond"
     ]
   },
   {
@@ -8262,7 +8260,7 @@
     "ttsText": "أَبْل سَنِه كُنْت فِي حِيفَا، وِهَلَّا أَنَا فِي عَكَا.",
     "heTranslit": "אַבְּל סַנֶה כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.",
     "sources": [
-      "u22.l3#17:what_would_you_say"
+      "u22.l3#15:what_would_you_say"
     ]
   },
   {
@@ -10052,7 +10050,8 @@
     "ttsText": "كُنْت مَع أَخُوي.",
     "heTranslit": "כֻּנְת מַע אַח'וּי.",
     "sources": [
-      "u22.l1#15:tile_build"
+      "u22.l1#15:tile_build",
+      "u22.l3#17:say_he_to_ar"
     ]
   },
   {
@@ -10275,7 +10274,8 @@
     "ttsText": "كُنْت بَشْتِغِل فِي عَكَا.",
     "heTranslit": "כֻּנְת בַּשְׁתְעֵ'ל פִי עַכַּא.",
     "sources": [
-      "u22.l3#10:tile_build"
+      "u22.l3#9:tile_build",
+      "u22.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -10293,7 +10293,7 @@
     "ttsText": "مِبَارِح رُحْت عَلَا إِلْبَحْر، وِزَمَان كُنْت بِرُوح كُلّ يُوم.",
     "heTranslit": "מְבַּארֵח רֻחְת עַלַא אִלְבַּחְר, וְזַמַאן כֻּנְת בְּרוּח כֻּלּ יוֹם.",
     "sources": [
-      "u22.l3#14:fill_gap"
+      "u22.l3#12:fill_gap"
     ]
   },
   {
@@ -10543,7 +10543,7 @@
     "ttsText": "هَلَّا بَشْتِغِل فِي حِيفَا، وِزَمَان كُنْت بَشْتِغِل فِي عَكَا.",
     "heTranslit": "הַלַּא בַּשְׁתְעֵ'ל פִי חֵיפַא, וְזַמַאן כֻּנְת בַּשְׁתְעֵ'ל פִי עַכַּא.",
     "sources": [
-      "u22.l3#17:what_would_you_say"
+      "u22.l3#15:what_would_you_say"
     ]
   },
   {
@@ -12888,8 +12888,7 @@
     "ttsText": "كُنْت بَشْتِغِل",
     "heTranslit": "כֻּנְת בַּשְׁתְעֵ'ל",
     "sources": [
-      "lexicon:c.kunt_bashtghil",
-      "u22.l3#12:type_translit"
+      "lexicon:c.kunt_bashtghil"
     ]
   },
   {
@@ -13063,8 +13062,8 @@
     "ttsText": "زَمَان كَان فِي بِير فِي إِلْأَرْيِه.",
     "heTranslit": "זַמַאן כַּאן פִי בִּיר פִי אִלְאַרְיֶה.",
     "sources": [
-      "u22.l4#12:tile_build",
-      "u22.l4#9:listen_select"
+      "u22.l4#10:tile_build",
+      "u22.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -13172,7 +13171,8 @@
     "heTranslit": "מַא כַּאן פִי בַּאס.",
     "sources": [
       "u22.l2#7:tip_card",
-      "u22.l2#8:tile_build"
+      "u22.l2#8:tile_build",
+      "u22.l3#16:say_he_to_ar"
     ]
   },
   {
@@ -13823,9 +13823,9 @@
     "ttsText": "كُنْت بِرُوح عَلَا إِلْبَحْر كُلّ يُوم.",
     "heTranslit": "כֻּנְת בְּרוּח עַלַא אִלְבַּחְר כֻּלּ יוֹם.",
     "sources": [
-      "u22.l3#11:tile_build",
+      "u22.l3#10:tile_build",
       "u22.l3#8:tip_card",
-      "u22.l3#9:listen_select"
+      "u22.l4#17:say_he_to_ar"
     ]
   },
   {
@@ -14099,7 +14099,7 @@
     "ttsText": "زَمَان كُنْت بَشْتِغِل هُون.",
     "heTranslit": "זַמַאן כֻּנְת בַּשְׁתְעֵ'ל הוֹן.",
     "sources": [
-      "u22.l3#15:speak"
+      "u22.l3#13:speak"
     ]
   },
   {
@@ -14414,7 +14414,7 @@
     "ttsText": "إِلْأَرْيِه كَانَت زِغِيرِه.",
     "heTranslit": "אִלְאַרְיֶה כַּאנַת זְע'ִירֶה.",
     "sources": [
-      "u22.l4#16:listen_type"
+      "u22.l4#14:listen_type"
     ]
   },
   {
@@ -15181,7 +15181,8 @@
     "ttsText": "زَمَان كَان فِي نَاس كِتِير هُون.",
     "heTranslit": "זַמַאן כַּאן פִי נַאס כְּתִיר הוֹן.",
     "sources": [
-      "u22.l4#13:tile_build"
+      "u22.l4#11:tile_build",
+      "u22.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -17885,7 +17886,7 @@
     "ttsText": "أَه، كُنْت بَشْتِغِل هُون.",
     "heTranslit": "אַהּ, כֻּנְת בַּשְׁתְעֵ'ל הוֹן.",
     "sources": [
-      "u22.l3#16:speak_respond"
+      "u22.l3#14:speak_respond"
     ]
   },
   {
@@ -17904,7 +17905,6 @@
     "heTranslit": "אַרְיֶה",
     "sources": [
       "lexicon:w.qarye",
-      "u22.l4#11:match_pairs",
       "u22.l4#7:tip_card"
     ]
   },
@@ -21843,10 +21843,10 @@
     "ttsText": "إِنَّاس كَانُو شَاطْرِين.",
     "heTranslit": "אִנַּאס כַּאנוּ שַאטְרִין.",
     "sources": [
-      "u22.l4#10:listen_select",
-      "u22.l4#15:speak",
-      "u22.l4#17:fill_gap",
-      "u22.l4#8:tip_card"
+      "u22.l4#13:speak",
+      "u22.l4#15:fill_gap",
+      "u22.l4#8:tip_card",
+      "u22.l4#9:listen_select"
     ]
   },
   {

@@ -142,3 +142,24 @@ exercises:
       heTranslit: שֻכְּרַן! בִּדִּי אַהְוֶה.
     userTask: speak
     hintHe: תודה, ובקשו קפה
+- kind: say_he_to_ar
+  promptHe: פעם הייתה באר בכפר
+  target:
+    ar: زمان كان في بير في القرية.
+    heTranslit: זַמַאן כַּאן פִי בִּיר פִי אִלְאַרְיֶה.
+  alsoAccept:
+  - ar: زمان كان في القرية بير.
+    heTranslit: זַמַאן כַּאן פִי אִלְאַרְיֶה בִּיר.
+- kind: say_he_to_ar
+  promptHe: פעם היו כאן הרבה אנשים
+  target:
+    ar: زمان كان في ناس كتير هون.
+    heTranslit: זַמַאן כַּאן פִי נַאס כְּתִיר הוֹן.
+  alsoAccept:
+  - ar: زمان كان هون في ناس كتير.
+    heTranslit: זַמַאן כַּאן הוֹן פִי נַאס כְּתִיר.
+- kind: say_he_to_ar
+  promptHe: לא היה לי זמן
+  target:
+    ar: ما كان عندي وقت.
+    heTranslit: מַא כַּאן עִנְדִי וַאְת.
