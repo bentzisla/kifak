@@ -61,6 +61,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | By design today; P3. |
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
 | u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
+| u22.l3 tip_card "הייתי עובד" | Tapping بشتغل in the tip examples glosses it "עובד" (present), not the past habit. The tip text now translates whole sentences; the tap gloss has no sentence context. | Content text fixed; the tap gloss is part of P3. |
 
 ## 5. Proposed improvements (not started)
 
