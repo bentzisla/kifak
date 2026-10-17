@@ -8,7 +8,8 @@ import { AppText, Button, Card, space } from '@/ui';
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { Prompt } from '../components/Prompt';
-import { SpeakFlow } from '../components/SpeakFlow';
+import { RecallFlow, SpeakFlow } from '../components/SpeakFlow';
+import { GlossableHebrew } from '../components/WordGloss';
 import { lexiconMeaning } from '../text';
 import type { ExerciseProps } from '../types';
 
@@ -35,6 +36,45 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
         onCantSpeak={onCantSpeak}
         onSelfOk={() => onAnswerChange({ kind: 'self', ok: true })}
         onStt={(transcript) => onAnswerChange({ kind: 'stt', transcript })}
+      />
+    </View>
+  );
+}
+
+/**
+ * say_he_to_ar (ADR 0017): the learner sees only the Hebrew meaning and says the Arabic from memory. No Arabic, transliteration,
+ * audio or gloss is on screen before an attempt, and nothing plays on its own. Any attempt (a heard answer, a recording, "הצג
+ * תשובה", "לא יודע/ת") reveals the Arabic card; `RecallFlow` plays the model clip once and owns the rest of the flow.
+ * The Hebrew prompt is not glossable: a tap on one of its words would open the Arabic it is asking for.
+ */
+export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak }: ExerciseProps<'say_he_to_ar'>) {
+  const [revealed, setRevealed] = useState(false);
+  const target = resolveGender(exercise.target, gender);
+  const expected = [target.ar, ...(exercise.alsoAccept ?? []).map((t) => resolveGender(t, gender).ar)];
+  return (
+    <View style={styles.wrap}>
+      <Prompt>איך אומרים בערבית?</Prompt>
+      <Card variant="soft" style={styles.promptCard} testID="say-prompt">
+        <GlossableHebrew text={exercise.promptHe} variant="heH2" glossable={false} style={{ textAlign: 'center' }} />
+      </Card>
+      {revealed && (
+        <Card variant="raised" style={styles.card} testID="say-answer">
+          <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size="XL" glossable />
+        </Card>
+      )}
+      <RecallFlow
+        nativeAudio={exercise.target}
+        expected={expected}
+        disabled={disabled}
+        revealed={revealed}
+        onReveal={() => setRevealed(true)}
+        onCantSpeak={onCantSpeak}
+        onStt={(transcript) => onAnswerChange({ kind: 'stt', transcript })}
+        onSelf={(ok) => onAnswerChange({ kind: 'self', ok })}
+        onDontKnow={() => {
+          setRevealed(true);
+          onAnswerChange({ kind: 'dont_know' });
+        }}
       />
     </View>
   );
@@ -97,6 +137,7 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
 const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   card: { alignItems: 'center', gap: space.s3 },
+  promptCard: { alignItems: 'center' },
   questionCard: { alignItems: 'stretch', gap: space.s4 },
   question: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: space.s5 },
 });

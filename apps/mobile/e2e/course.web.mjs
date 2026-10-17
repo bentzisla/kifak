@@ -114,6 +114,9 @@ async function playLesson(lesson) {
         }
         case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;
         case 'speak': case 'speak_respond': await click('self-ok'); break;
+        case 'say_he_to_ar':
+          // ADR 0017: with no mic on the web the answer is revealed ("הצג תשובה"), then judged by the learner ("אמרתי נכון"), as `speak` is.
+          await click('show-answer'); await click('self-ok'); break;
         case 'story': await playStory({ p, ex, click, pause, tiles, rg, shot: (n) => shot(`${lesson.id}-${n}`) }); continue;
         case 'dialogue':
           if (isNarration(ex)) { await playNarration({ p }); continue; }

@@ -60,10 +60,12 @@ export interface BuildReviewInput {
 export interface ReviewGenerateOptions {
   /** Items the learner has been taught: the pool generated distractors are drawn from. */
   learned: ReadonlySet<ItemId>;
-  /** FSRS stability (days) of an item; below 7 or unknown gets a recognition exercise, 7 or more a typing one. */
+  /** FSRS stability (days) of an item; below 7 or unknown gets a recognition exercise, 7 or more a production one (`say_he_to_ar`, or `type_translit` when speaking is off). */
   stabilityOf?: (id: ItemId) => number | undefined;
   /** Course order, to prefer distractors introduced near the item. Defaults to the review's own `lessonOrder`. */
   lessonOrder?: readonly string[];
+  /** The learner cannot speak (`prefs.skipSpeaking`): a strong item is typed (`type_translit`), not said (`say_he_to_ar`, ADR 0017 §7). */
+  skipSpeaking?: boolean;
 }
 
 interface Candidate {
@@ -156,6 +158,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
       lessonOrder: generate.lessonOrder ?? lessonOrder,
       enabledKinds,
       recognitionOnly,
+      ...(generate.skipSpeaking ? { skipSpeaking: true } : {}),
     });
     return exercise && { key: `generated#${id}`, exercise, home: true, tested: [id] };
   };

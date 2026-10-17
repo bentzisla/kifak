@@ -75,15 +75,17 @@ describe('generateItemExercise on the real course (everything learned)', () => {
         for (const { item, ex } of results) {
           if (!ex) continue;
           if (stability >= GENERATE_PRODUCTION_STABILITY_DAYS) {
-            expect(ex.kind).toBe('type_translit');
+            expect(ex.kind).toBe('say_he_to_ar');
           } else {
             expect(['listen_select', 'translate_select']).toContain(ex.kind);
           }
-          if (ex.kind === 'type_translit') {
-            expect(ex.prompt).toEqual(item.text);
-            const translits = [item.text.heTranslit, item.text.byGender?.m?.heTranslit, item.text.byGender?.f?.heTranslit];
-            for (const a of ex.answers) expect(translits).toContain(a);
-            expect(ex.answers[0]).toBe(item.text.heTranslit);
+          if (ex.kind === 'say_he_to_ar') {
+            // ADR 0017 §7: only `he[0]` and `text` values are recombined; alsoAccept are other learned items with the same Hebrew.
+            expect(ex.promptHe).toBe(item.he[0]);
+            expect(ex.target).toBe(item.text);
+            const forms = wordsAndChunks.flatMap((i) => allForms(i.text));
+            for (const a of ex.alsoAccept ?? []) expect(forms).toContainEqual(a);
+            expect(ex.alsoAccept ?? []).not.toContainEqual(item.text);
           } else if (ex.kind === 'listen_select') {
             expect(ex.prompt).toBe(item.id);
             expect(ex.options).toHaveLength(4);
@@ -115,8 +117,42 @@ describe('generateItemExercise on the real course (everything learned)', () => {
   it('treats an unknown stability as weak and 7 days as the production boundary', () => {
     expect(['listen_select', 'translate_select']).toContain(gen('w.ismi')!.kind);
     expect(['listen_select', 'translate_select']).toContain(gen('w.ismi', { stability: 6.99 })!.kind);
-    expect(gen('w.ismi', { stability: GENERATE_PRODUCTION_STABILITY_DAYS })!.kind).toBe('type_translit');
-    expect(gen('w.ismi', { stability: 365 })!.kind).toBe('type_translit');
+    expect(gen('w.ismi', { stability: GENERATE_PRODUCTION_STABILITY_DAYS })!.kind).toBe('say_he_to_ar');
+    expect(gen('w.ismi', { stability: 365 })!.kind).toBe('say_he_to_ar');
+  });
+
+  it('asks a strong item as type_translit, not say_he_to_ar, when speaking is off (ADR 0017 §7)', () => {
+    for (const item of wordsAndChunks.filter((i) => !hasBlank(i)).slice(0, 80)) {
+      const ex = gen(item.id, { stability: 30, skipSpeaking: true })!;
+      expect(ex.kind).toBe('type_translit');
+      if (ex.kind === 'type_translit') expect(ex.prompt).toEqual(item.text);
+      expectChecks(ex);
+      // A weak item is a select either way.
+      expect(['listen_select', 'translate_select']).toContain(gen(item.id, { stability: 1, skipSpeaking: true })!.kind);
+    }
+    // With say_he_to_ar not enabled by the course, a strong item falls back to typing too.
+    expect(gen('w.ismi', { stability: 30, enabledKinds: ['type_translit'] })!.kind).toBe('type_translit');
+  });
+
+  it('say_he_to_ar: he[0] with its parentheses is the prompt, learned items with the same Hebrew are also accepted (ADR 0017 §7)', () => {
+    const lex: Record<string, LexiconItem> = {
+      'w.a': { ...lexicon['w.ismi']!, id: 'w.a', he: ['בבקשה (בקשה מנומסת)'], text: { ar: 'لو سمحت', heTranslit: 'לוּ סַמַחְתּ' } },
+      'w.b': { ...lexicon['w.ismi']!, id: 'w.b', he: ['תודה', 'בבקשה (בקשה מנומסת)'], text: { ar: 'تكرم', heTranslit: 'תִּכְּרַם' } },
+      'w.c': { ...lexicon['w.ismi']!, id: 'w.c', he: ['תודה'], text: { ar: 'شكرا', heTranslit: 'שוּכְּרַן' } },
+    };
+    const ex = generateItemExercise({ itemId: 'w.a', lexicon: lex, learned: new Set(['w.a', 'w.b', 'w.c']), seed: 's', stability: 20 })!;
+    expect(ex).toEqual({
+      kind: 'say_he_to_ar',
+      promptHe: 'בבקשה (בקשה מנומסת)',
+      target: lex['w.a']!.text,
+      alsoAccept: [lex['w.b']!.text],
+    });
+    // An item the learner has not learned is not an accepted answer; with none, there is no alsoAccept at all.
+    const alone = generateItemExercise({ itemId: 'w.a', lexicon: lex, learned: new Set(['w.a']), seed: 's', stability: 20 })!;
+    expect(alone).toEqual({ kind: 'say_he_to_ar', promptHe: 'בבקשה (בקשה מנומסת)', target: lex['w.a']!.text });
+    // The other item's Arabic is a correct spoken answer.
+    const ctx = { addressGender: 'm' as const, lexicon: lex };
+    expect(checkAnswer(ex, { kind: 'stt', transcript: 'تكرم' }, ctx).verdict).toBe('correct');
   });
 
   it('recognitionOnly forces a select exercise whatever the stability', () => {
@@ -146,11 +182,22 @@ describe('generateItemExercise on the real course (everything learned)', () => {
     }
   });
 
-  it('handles gendered chunks: variants accepted when typing, byGender kept in the options', () => {
+  it('handles gendered chunks: both forms accepted when saying it, variants accepted when typing, byGender kept in the options', () => {
     const gendered = wordsAndChunks.filter((i) => i.text.byGender && !hasBlank(i));
     expect(gendered.length).toBeGreaterThan(20);
     for (const item of gendered) {
-      const typing = gen(item.id, { stability: 30 })!;
+      // An item with gender forms is said in either form: the bare Hebrew does not say whom the learner addresses.
+      const saying = gen(item.id, { stability: 30 })!;
+      if (saying.kind !== 'say_he_to_ar') throw new Error('expected say_he_to_ar');
+      expect(saying.target).toEqual(item.text);
+      for (const g of GENDERS) {
+        const ctx = { addressGender: g, lexicon };
+        for (const other of GENDERS) {
+          const form = item.text.byGender![other]!.ar;
+          expect(checkAnswer(saying, { kind: 'stt', transcript: form }, ctx).verdict, `${item.id} ${g} says ${other}`).toBe('correct');
+        }
+      }
+      const typing = gen(item.id, { stability: 30, skipSpeaking: true })!;
       if (typing.kind !== 'type_translit') throw new Error('expected type_translit');
       expect(typing.answers).toEqual(
         [...new Set([item.text.heTranslit, item.text.byGender!.m?.heTranslit, item.text.byGender!.f?.heTranslit])].filter(Boolean),
@@ -272,9 +319,9 @@ describe('distractors', () => {
     const three = generateItemExercise({ itemId: 'w.ismi', lexicon, learned: base(2), seed: 'f', stability: 1 })!;
     expect((three as { options: unknown[] }).options).toHaveLength(3);
     expectChecks(three);
-    // Typing needs no distractors.
+    // Production needs no distractors.
     const typing = generateItemExercise({ itemId: 'w.ismi', lexicon, learned: new Set(), seed: 'f', stability: 30 })!;
-    expect(typing.kind).toBe('type_translit');
+    expect(typing.kind).toBe('say_he_to_ar');
     expectChecks(typing);
   });
 

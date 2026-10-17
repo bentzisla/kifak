@@ -5,7 +5,7 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { parse, stringify } from 'yaml';
-import { validate } from './index.mjs';
+import { validate, EXERCISE_KINDS as ALL_KINDS } from './index.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const indexPath = path.join(here, 'index.mjs');
@@ -23,14 +23,14 @@ function run(dir, extra = []) {
  * Same result shape as `run`, without a process per case (about 300 mutated copies; process start-up dominates).
  * The CLI itself (exit codes, --json, human output) is covered by `run` on the two fixtures.
  */
-function runInProcess(dir) {
-  const report = validate(dir);
+function runInProcess(dir, options) {
+  const report = validate(dir, options);
   const json = JSON.parse(JSON.stringify({ ok: report.errors.length === 0, errorCount: report.errors.length, warningCount: report.warnings.length, errors: report.errors, warnings: report.warnings }));
   return { code: report.errors.length ? 1 : 0, json, stdout: '', stderr: '' };
 }
 
 /** Copy the valid fixture to a temp dir, apply `mutate(read, write)`, run the validator. */
-function mutated(mutate) {
+function mutated(mutate, options) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vc-'));
   fs.cpSync(validDir, tmp, { recursive: true });
   const edit = (rel, fn) => {
@@ -40,7 +40,7 @@ function mutated(mutate) {
     fs.writeFileSync(p, stringify(out === undefined ? data : out));
   };
   mutate(edit, tmp);
-  try { return runInProcess(tmp); } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  try { return runInProcess(tmp, options); } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
 let passed = 0, failed = 0;
@@ -602,7 +602,7 @@ check('without the frames listing, f.bidda_speak (introducedIn a lesson that lac
 check('with it in frames, the valid fixture has no error for f.bidda_speak', !hasErr(v, /f\.bidda_speak/));
 
 console.log('T6: course.yaml units against unit directories');
-const KINDS = ['intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select', 'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type', 'match_pairs', 'fill_gap', 'speak', 'speak_respond', 'what_would_you_say', 'dialogue', 'story'];
+const KINDS = ['intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select', 'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type', 'match_pairs', 'fill_gap', 'speak', 'say_he_to_ar', 'speak_respond', 'what_would_you_say', 'dialogue', 'story'];
 const withCourse = (units, extra = {}) => (edit, tmp) => writeYaml(tmp, 'course.yaml', { id: 'c', titleHe: 'קורס', enabledExerciseKinds: KINDS, sections: [{ id: 1, titleHe: 'א', units }], ...extra });
 const courseOk = mutated(withCourse([{ id: 'u01', titleHe: 'שלום', dir: 'u01-test' }, { id: 'u02', titleHe: 'עתיד' }]));
 check('course.yaml matching the directories passes (a unit without dir is a placeholder)', courseOk.code === 0, JSON.stringify(courseOk.json && courseOk.json.errors.slice(0, 3)));
@@ -711,6 +711,72 @@ check('type_translit is never flagged', !hasErr(v, NOT_ANSWERABLE));
 
 
 }
+
+console.log('ADR 0017: say_he_to_ar');
+const MARHABA = { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' };
+const SALAM = { ar: 'السلام', heTranslit: 'אלסלאמ' };
+const sayEx = (extra = {}) => ({ kind: 'say_he_to_ar', promptHe: 'שלום', target: MARHABA, ...extra });
+/** Replace exercise `at` of lesson `file` with a say_he_to_ar. */
+const sayAt = (file, at, extra, options) => mutated((edit) => edit(file, (d) => { d.exercises[at] = sayEx(extra); }), options);
+const writeY = (tmp, rel, data) => fs.writeFileSync(path.join(tmp, rel), stringify(data));
+const SAY_TAUGHT = /say_he_to_ar recalls/;
+check('a say_he_to_ar on an item of an earlier lesson passes', sayAt(L2, 5, {}).code === 0, JSON.stringify(sayAt(L2, 5, {}).json.errors));
+check('the valid fixture still passes with the kind in the lists', v.code === 0);
+check('say_he_to_ar target is an error when its intro_card is only 2 exercises behind (l2: intro at 0, say at 2)', hasErr(sayAt(L2, 2, { target: SALAM }), SAY_TAUGHT));
+check('... also at 1 exercise behind', hasErr(sayAt(L2, 1, { target: SALAM }), SAY_TAUGHT));
+check('... but at 3 exercises behind it is taught', !hasErr(sayAt(L2, 3, { target: SALAM }), SAY_TAUGHT), JSON.stringify(sayAt(L2, 3, { target: SALAM }).json.errors));
+check('... and later still', sayAt(L2, 6, { target: SALAM }).code === 0);
+check('the same rule in l1 (intro_card of w.marhaba at 1): say at 3 is an error, at 4 passes', hasErr(sayAt(L1, 3, {}), SAY_TAUGHT) && sayAt(L1, 4, {}).code === 0);
+check('a target that is in no lexicon item is an error (not composed of known stems)', hasErr(sayAt(L2, 6, { target: { ar: 'زرقطيس', heTranslit: 'זַרַקְטִיס' } }), SAY_TAUGHT));
+check('the error names the word that is not taught', hasErr(sayAt(L2, 6, { target: { ar: 'مرحبا زرقطيس', heTranslit: 'מַרְחַבַּא זַרַקְטִיס' } }), /\(زرقطيس\)/));
+check('an alsoAccept is held to the same rule', hasErr(sayAt(L2, 6, { alsoAccept: [{ ar: 'زرقطيس', heTranslit: 'זַרַקְטִיס' }] }), SAY_TAUGHT));
+check('a taught alsoAccept passes', sayAt(L2, 6, { alsoAccept: [SALAM] }).code === 0);
+check('a gender form of the target is held to the rule too', hasErr(sayAt(L2, 6, { target: { ...MARHABA, byGender: { f: { ar: 'زرقطيس', heTranslit: 'זַרַקְטִיס' } } }, promptHe: '{תגיד|תגידי} שלום' }), SAY_TAUGHT));
+check('promptHe starting with "אמרו" is an error', hasErr(sayAt(L2, 6, { promptHe: 'אמרו: שלום' }), /must not start with/));
+check('promptHe starting with "שאלו" is an error', hasErr(sayAt(L2, 6, { promptHe: 'שאלו: מה שלומך' }), /must not start with/));
+check('promptHe that merely contains the word later is fine', sayAt(L2, 6, { promptHe: 'איך אמרו שלום' }).code === 0);
+check('an empty promptHe is an error', hasErr(sayAt(L2, 6, { promptHe: '  ' }), /non-empty promptHe/));
+check('a missing promptHe is an error', hasErr(mutated((edit) => edit(L2, (d) => { const e = sayEx(); delete e.promptHe; d.exercises[6] = e; })), /non-empty promptHe/));
+check('a missing target is an error', hasErr(mutated((edit) => edit(L2, (d) => { const e = sayEx(); delete e.target; d.exercises[6] = e; })), /needs a target/));
+check('a target without heTranslit is an error', hasErr(sayAt(L2, 6, { target: { ar: 'مرحبا' } }), /missing heTranslit/));
+check('an alsoAccept without heTranslit is an error', hasErr(sayAt(L2, 6, { alsoAccept: [{ ar: 'السلام' }] }), /missing heTranslit/));
+check('MSA in the target is an error', hasErr(sayAt(L2, 6, { target: { ar: 'ماذا', heTranslit: 'מַאדַא' } }), /MSA blocklist hit: "ماذا"/));
+check('MSA in an alsoAccept is an error', hasErr(sayAt(L2, 6, { alsoAccept: [{ ar: 'ماذا', heTranslit: 'מַאדַא' }] }), /MSA blocklist hit: "ماذا"/));
+const genderedTarget = { ...MARHABA, byGender: { m: MARHABA, f: MARHABA } };
+const genderWarn = (r) => r.json.warnings.filter((w) => /byGender but promptHe has no \{m\|f\} markup/.test(w.message));
+check('a byGender target without {m|f} in promptHe warns (exit 0)', genderWarn(sayAt(L2, 6, { target: genderedTarget })).length === 1 && sayAt(L2, 6, { target: genderedTarget }).code === 0);
+check('a byGender target with {m|f} in promptHe does not warn', genderWarn(sayAt(L2, 6, { target: genderedTarget, promptHe: '{תגיד|תגידי} שלום' })).length === 0);
+check('a plain target does not warn about gender', genderWarn(sayAt(L2, 6, {})).length === 0);
+const storyWithSay = storyLesson((s, d) => { d.exercises.push(sayEx()); });
+check('say_he_to_ar in a story lesson is an error', hasErr(storyWithSay, /say_he_to_ar is not allowed in a story lesson/), JSON.stringify(storyWithSay.json.errors));
+const noSayEnabled = mutated((edit, tmp) => {
+  edit(L2, (d) => { d.exercises[6] = sayEx(); });
+  writeY(tmp, 'course.yaml', { id: 'c', titleHe: 'קורס', enabledExerciseKinds: ALL_KINDS.filter((k) => k !== 'say_he_to_ar'), sections: [{ id: 1, titleHe: 'א', units: [{ id: 'u01', titleHe: 'שלום', dir: 'u01-test' }] }] });
+});
+check('say_he_to_ar is an error when course.yaml does not enable it', hasErr(noSayEnabled, /Exercise kind "say_he_to_ar" is not enabled/));
+// Production ratio: it counts like speak.
+const ratioLesson = (reads, says) => mutated((edit) => edit(L2, (d) => {
+  const read = { kind: 'read_select', prompt: SALAM, options: ['a', 'b'], answer: 0 };
+  d.exercises = [d.exercises[0], ...Array(reads).fill(read), ...Array(says).fill(sayEx())];
+}));
+check('say_he_to_ar counts as a production exercise (6 of 11 passes)', !hasErr(ratioLesson(5, 6), /Production exercises/), JSON.stringify(ratioLesson(5, 6).json.errors));
+check('... and 4 of 11 does not', hasErr(ratioLesson(7, 4), /Production exercises are 4\/11/));
+// Coverage: a warning, off by default (SAY_HE_TO_AR_COVERAGE), on with the option.
+const coverage = (r) => r.json.warnings.filter((w) => /say_he_to_ar \(ADR 0017/.test(w.message));
+check('the coverage warning is off by default (the valid fixture has no say_he_to_ar and no such warning)', coverage(v).length === 0);
+const covOn = mutated(() => {}, { sayHeToArCoverage: true });
+check('with coverage on, l2 with no say_he_to_ar warns (exit 0); l1 is exempt', covOn.code === 0 && coverage(covOn).length === 1 && coverage(covOn)[0].file === L2 && /has 0 say_he_to_ar .* at least 1 from l2/.test(coverage(covOn)[0].message), JSON.stringify(coverage(covOn)));
+check('with coverage on, one say_he_to_ar satisfies l2', coverage(sayAt(L2, 6, {}, { sayHeToArCoverage: true })).length === 0);
+const l3 = (says) => mutated((edit, tmp) => {
+  edit('units/u01-test/unit.yaml', (d) => { d.lessons.push('l3'); });
+  const lesson = {
+    id: 'u01.l3', type: 'frame', newItems: [], reviewItems: ['w.salam'],
+    exercises: Array.from({ length: 12 }, (_, i) => (i < says ? sayEx() : { kind: 'read_select', prompt: SALAM, options: ['a', 'b'], answer: 0 })),
+  };
+  writeY(tmp, 'units/u01-test/l3.yaml', lesson);
+}, { sayHeToArCoverage: true });
+check('with coverage on, l3 needs two: one warns, two pass', coverage(l3(1)).some((w) => /l3\.yaml/.test(w.file) && /at least 2 from l3/.test(w.message)) && !coverage(l3(2)).some((w) => /l3\.yaml/.test(w.file)), JSON.stringify(coverage(l3(1))));
+check('a story lesson is exempt from coverage', coverage(mutated((edit) => edit(L2, (d) => { d.type = 'story'; }), { sayHeToArCoverage: true })).every((w) => w.file !== L2));
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

@@ -47,9 +47,9 @@ export type SimpleAnswer =
   | { kind: 'tiles'; tiles: string[] }
   /** type_ar / listen_type (either mode) and type_translit (mode is forced to 'translit'). */
   | { kind: 'typed'; text: string; mode: InputMode }
-  /** speak, speak_respond, dialogue `speak` line: STT transcript scored per docs/02 §5. */
+  /** speak, say_he_to_ar, speak_respond, dialogue `speak` line: STT transcript scored per docs/02 §5. */
   | { kind: 'stt'; transcript: string }
-  /** speak, speak_respond, dialogue `speak` line: "I said it right" (ok) or a self-assessed miss. */
+  /** speak, say_he_to_ar, speak_respond, dialogue `speak` line: "I said it right" (ok) or a self-assessed miss. */
   | { kind: 'self'; ok: boolean }
   /**
    * speak, speak_respond, dialogue `speak` line: the learner can't speak now (mic off). The line is NOT assessed:
@@ -95,6 +95,12 @@ export interface CheckResult {
    * the flow goes on. On a dialogue result: every user task line was skipped. Absent otherwise.
    */
   skipped?: boolean;
+  /**
+   * `say_he_to_ar` answered by a transcript that was NOT right (ADR 0017 §3): the candidate the transcript was scored
+   * against (normalized, tokens joined by one space) and the indices of its tokens that were not heard. Item grading
+   * uses it to blame the lexicon items those words belong to (`constituentCredit`). Absent for every other kind and answer.
+   */
+  missed?: { text: string; indices: number[] };
 }
 
 export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' } | { kind: 'tip_card' }>;
@@ -256,6 +262,8 @@ export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconI
       break;
     }
     case 'speak':
+    case 'say_he_to_ar':
+      // `say_he_to_ar.alsoAccept` are other ways to say the same thing: only the target is what the learner is graded on.
       ar(exercise.target);
       break;
     case 'speak_respond':
@@ -325,6 +333,28 @@ function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
   // learner can still accept with "I said it right" (a 'self' answer).
   const { verdict } = scoreSpeech(s.transcript, texts.map((t) => t.ar));
   return { verdict: verdict === 'correct' ? 'correct' : 'wrong', correctAnswer };
+}
+
+/**
+ * `say_he_to_ar` (ADR 0017 §3): graded like `speak` against the target and every `alsoAccept` (gender-resolved) plus the
+ * `acceptedVariants` of the lexicon items those texts are. No "almost". A wrong transcript also reports which words of
+ * the best-matching text were not heard (`missed`).
+ */
+function sayHeToAr(exercise: Extract<Exercise, { kind: 'say_he_to_ar' }>, a: Answer, ctx: AnswerContext): CheckResult {
+  const texts = [exercise.target, ...(exercise.alsoAccept ?? [])].map((t) => resolveGender(t, ctx.addressGender));
+  const correctAnswer = texts[0]!;
+  const s = need(a, 'stt', 'self', 'dont_know', 'skipped');
+  if (s.kind === 'dont_know') return wrong(correctAnswer);
+  if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
+  if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
+  const candidates = [...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants];
+  const r = scoreSpeech(s.transcript, candidates);
+  if (r.verdict === 'correct') return { verdict: 'correct', correctAnswer };
+  return {
+    verdict: 'wrong',
+    correctAnswer,
+    ...(r.expectedText !== undefined && r.missedIndices ? { missed: { text: r.expectedText, indices: r.missedIndices } } : {}),
+  };
 }
 
 function typed(
@@ -499,6 +529,8 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
     }
     case 'speak':
       return speech(answer, [exercise.target], g);
+    case 'say_he_to_ar':
+      return sayHeToAr(exercise, answer, ctx);
     case 'speak_respond':
       return speech(answer, exercise.expected, g);
     case 'story': {
@@ -574,6 +606,7 @@ export function correctAnswerFor(exercise: Exercise, ctx: AnswerContext): Answer
     case 'match_pairs':
       return { kind: 'pairs', mistakes: 0 };
     case 'speak':
+    case 'say_he_to_ar':
       return { kind: 'stt', transcript: resolveGender(exercise.target, g).ar };
     case 'speak_respond':
       return { kind: 'stt', transcript: resolveGender(exercise.expected[0]!, g).ar };

@@ -37,8 +37,9 @@ Everything is an error unless it is listed under "Warnings".
 
 **Lessons**
 - At most 7 `newItems`; 12-16 counted exercises (`grammar_tip` and `tip_card` are not counted; `real_life` 8-16); every `newItem` has its own `intro_card` and is not used before it; an item tested in a lesson was introduced earlier.
-- From L2 on, production exercises are at least 50% of the counted exercises without `intro_card` (production: `tile_build`, `tile_build_he`, `type_ar`, `type_translit`, `listen_type`, `speak`, `speak_respond`, `dialogue`).
+- From L2 on, production exercises are at least 50% of the counted exercises without `intro_card` (production: `tile_build`, `tile_build_he`, `type_ar`, `type_translit`, `listen_type`, `speak`, `say_he_to_ar`, `speak_respond`, `dialogue`).
 - `introducedIn` and `newItems` agree (T5): the lesson an item names must list it in `newItems`, and a lesson's `newItem` must name that lesson in `introducedIn`. Items in a unit's `frames` are exempt from needing a lesson.
+- `say_he_to_ar` (ADR 0017 §5): non-empty `promptHe` that does not start with "אמרו" / "שאלו", a `target` (and `alsoAccept`) that pass the MSA and `heTranslit` rules, and every word of them taught: introduced in an earlier lesson or by an `intro_card` at least 3 exercises earlier in the same lesson (**error**); warning when the target has `byGender` but `promptHe` has no `{m|f}`; not allowed in a story lesson. The coverage warning (at least 1 in an `l2`, 2 from `l3`) is behind `SAY_HE_TO_AR_COVERAGE` (off until the units are converted; `validate(dir, { sayHeToArCoverage: true })` turns it on).
 - Story lessons (ADR 0014): empty `newItems`, no `intro_card`, exactly `[tip_card], story, one of translate_select/read_select/listen_select, speak_respond`. A `story` exercise outside a story lesson is an error. The `story` exercise rules (8-12 lines, two speakers, 2-4 checks, phrases rebuilding the line) are in `validateStory`.
 
 **Exercises**

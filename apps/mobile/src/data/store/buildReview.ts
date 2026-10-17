@@ -6,7 +6,7 @@ import { playedLessons, statesOf, today } from './helpers';
 import type { AppState } from './types';
 
 /** What a review build reads from the store: the path, the position on it and the lessons played. */
-export type ReviewBuildState = Pick<AppState, 'steps' | 'path' | 'lessonProgress'>;
+export type ReviewBuildState = Pick<AppState, 'steps' | 'path' | 'lessonProgress'> & { prefs?: Pick<AppState['prefs'], 'micOn'> };
 
 /**
  * The review lesson for `items` (ids with a card, most urgent first): authored exercises from the lessons the learner
@@ -24,7 +24,8 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
     seedOrNow: now,
     day: today(now),
     enabledKinds: course.course.enabledExerciseKinds,
-    generate: { learned, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order },
+    // ADR 0017 §7: a strong item is asked aloud (`say_he_to_ar`) unless the mic is off.
+    generate: { learned, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order, skipSpeaking: state.prefs?.micOn === false },
     leeches: new Set(leechItems(statesOf(cards)).map((s) => s.itemId)),
   });
 }

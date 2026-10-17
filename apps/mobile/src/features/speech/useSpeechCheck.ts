@@ -17,7 +17,12 @@ export interface SpeechCheck {
   available: boolean;
   /** False only while the (cached, once per app session) device probe is still running. */
   ready: boolean;
-  start(expected: string[]): void;
+  /**
+   * Listen and score the answer against `expected`. `hints` (default true) also hands the expected sentences to the
+   * recognizer as phrase hints; `say_he_to_ar` passes false (ADR 0017 decision 7: the answer is recalled, not read, so a
+   * near miss must not be pulled toward the expected sentence).
+   */
+  start(expected: string[], opts?: { hints?: boolean }): void;
   stop(): void;
   /** Back to idle (retry). */
   reset(): void;
@@ -139,7 +144,7 @@ export function useSpeechCheck(): SpeechCheck {
   }, [engine, fail, stop, clearTimers, set]);
 
   const start = useCallback(
-    (expected: string[]) => {
+    (expected: string[], opts?: { hints?: boolean }) => {
       const e = engine;
       if (!e || !enabled || (stateRef.current !== 'idle' && stateRef.current !== 'result' && stateRef.current !== 'error')) return;
       expectedRef.current = expected;
@@ -163,7 +168,8 @@ export function useSpeechCheck(): SpeechCheck {
             maxAlternatives: 5,
             requiresOnDeviceRecognition: e.onDevice,
             androidRecognitionServicePackage: e.service,
-            contextualStrings: expected,
+            // Phrase hints help an accent the recognizer finds hard, and pull a near miss toward the sentence: off for recall.
+            ...(opts?.hints === false ? {} : { contextualStrings: expected }),
           });
           timers.current.max = setTimeout(stop, MAX_LISTEN_MS);
         } catch {

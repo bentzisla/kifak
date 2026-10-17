@@ -1,6 +1,6 @@
 import type { ArText } from '@app/content-schema';
 import { heG, normalizeArabic } from '@app/core';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
@@ -267,6 +267,289 @@ function SelfCheckButtons({ disabled, onSelfOk, onRetry }: { disabled: boolean; 
       {onRetry && (
         <Button title="לנסות שוב" variant="secondary" disabled={disabled || done} testID="self-retry" onPress={onRetry} />
       )}
+    </View>
+  );
+}
+
+// ---- recall (say_he_to_ar, ADR 0017 §2) ---------------------------------------------------------------------------
+
+interface RecallProps {
+  /** The model clip, played once when the answer is revealed (and by the replay buttons). */
+  nativeAudio: ArText;
+  /** Accepted answers (target + alsoAccept, gender-resolved), for scoring and for marking the heard words. */
+  expected: string[];
+  disabled: boolean;
+  /** The answer is on screen (the parent shows the Arabic card). Set by `onReveal`. */
+  revealed: boolean;
+  onReveal: () => void;
+  /** A transcript was heard (it passed, or the learner pressed "המשך" after a miss): the engine grades it. */
+  onStt: (transcript: string) => void;
+  /** "אמרתי נכון" (true) or "לא הצלחתי" (false) after the reveal. */
+  onSelf: (ok: boolean) => void;
+  /** "לא יודע/ת". */
+  onDontKnow: () => void;
+  onCantSpeak?: () => void;
+}
+
+/**
+ * Recall flow of `say_he_to_ar`: the same mic, recognizer, record & compare and self-check as `SpeakFlow`, in the order
+ * that makes the learner recall first. Nothing of the answer is shown or played before an attempt; the reveal (Arabic card in
+ * the parent, model clip once, replay and slow buttons) follows ANY attempt.
+ *  - Recognizer: a pass is submitted after a beat; a miss shows what was heard with the missed words marked, then "אמרתי נכון"
+ *    (the recognizer misheard) or "המשך" (wrong). The recognizer gets no phrase hints (ADR 0017 decision 7).
+ *  - Record & compare: record FIRST, then the reveal, the clip, the learner's own recording, "אמרתי נכון" / "לא הצלחתי".
+ *  - No microphone: "אמרו בקול, ואז הציגו את התשובה", "הצג תשובה", then the same two self-check buttons. Never blocks.
+ */
+export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak }: RecallProps) {
+  const micOn = useAppStore((s) => s.prefs.micOn);
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const { play, playing, enabled } = useArabicAudio();
+  const speech = useSpeechCheck();
+  const [fellBack, setFellBack] = useState(false);
+  useEffect(() => {
+    if (speech.state === 'error') setFellBack(true);
+  }, [speech.state]);
+  const useStt = speech.available && !fellBack;
+  const perm = useMicPermission(micOn && speech.ready && !useStt);
+
+  // The model clip plays once, when the answer is first shown. Replay and slow are the buttons below.
+  const played = useRef(false);
+  useEffect(() => {
+    if (!revealed || played.current) return;
+    played.current = true;
+    play(nativeAudio);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [revealed]);
+
+  return (
+    <View style={styles.wrap}>
+      {revealed && (
+        <View style={styles.audioRow}>
+          <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
+          <AudioButton size="md" slow muted={!enabled} onPress={() => play(nativeAudio, { slow: true })} testID="native-audio-slow" />
+        </View>
+      )}
+
+      {useStt ? (
+        <RecallStt speech={speech} expected={expected} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} />
+      ) : !speech.ready || perm === 'checking' ? (
+        <AppText variant="heSmall" color="textSecondary">
+          בודקים מיקרופון…
+        </AppText>
+      ) : perm === 'granted' ? (
+        <RecallRecorder disabled={disabled} revealed={revealed} onReveal={onReveal} onSelf={onSelf} />
+      ) : (
+        <View style={styles.wrap} testID="recall-no-mic">
+          {!revealed ? (
+            <>
+              <AppText variant="heBody" style={{ textAlign: 'center' }}>
+                אמרו בקול, ואז הציגו את התשובה
+              </AppText>
+              <Button title="הצג תשובה" disabled={disabled} testID="show-answer" onPress={onReveal} />
+            </>
+          ) : (
+            <SelfJudgeButtons disabled={disabled} onSelf={onSelf} />
+          )}
+        </View>
+      )}
+
+      {!revealed && !disabled && (
+        <Button title={heG('לא {יודע|יודעת}', gender)} variant="ghost" size="sm" testID="dont-know" onPress={onDontKnow} />
+      )}
+      {onCantSpeak && !disabled && (
+        <Pressable testID="cant-speak" accessibilityRole="button" onPress={onCantSpeak} style={styles.ghost}>
+          <AppText variant="heSmall" color="primary">
+            {heG('לא {יכול|יכולה} לדבר עכשיו', gender)}
+          </AppText>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+/** Recognizer panel of the recall flow: mic, then the reveal with what was heard; a pass is submitted, a miss waits for the learner. */
+function RecallStt({
+  speech,
+  expected,
+  disabled,
+  onReveal,
+  onSelf,
+  onStt,
+}: {
+  speech: SpeechCheck;
+  expected: string[];
+  disabled: boolean;
+  onReveal: () => void;
+  onSelf: (ok: boolean) => void;
+  onStt: (transcript: string) => void;
+}) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const { state, result, transcript } = speech;
+  const listening = state === 'listening';
+  const processing = state === 'processing';
+  const passed = state === 'result' && result?.verdict === 'correct';
+  const missed = state === 'result' && !passed;
+  const [offer, setOffer] = useState(false);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (state !== 'result' || !result) return;
+    onReveal();
+    const ok = result.verdict === 'correct';
+    if (recordAttempt(ok)) setOffer(true);
+    if (!ok) return;
+    // A beat to read what was heard and see the answer, then the engine grades it.
+    const t = setTimeout(() => onStt(transcript), 900);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, result]);
+
+  const marked = state === 'result' && result ? markWords(expected, result.missedTokens) : [];
+
+  return (
+    <View style={styles.wrap}>
+      {state !== 'result' && (
+        <>
+          <Pressable
+            testID="mic"
+            accessibilityRole="button"
+            accessibilityLabel={listening ? 'מקשיב, לחצו לעצירה' : processing ? 'בודקים' : 'לחצו כדי לדבר'}
+            accessibilityState={{ busy: listening || processing }}
+            disabled={disabled || processing}
+            // No phrase hints: the answer is recalled, not read (ADR 0017 decision 7).
+            onPress={() => (listening ? speech.stop() : speech.start(expected, { hints: false }))}
+            style={[styles.mic, { backgroundColor: listening ? c.error : c.primary, borderColor: listening ? c.errorDepth : c.primaryDepth, opacity: processing ? 0.6 : 1 }]}
+          >
+            <MicGlyph state={listening ? 'stop' : processing ? 'wait' : 'mic'} />
+          </Pressable>
+          <AppText variant="heSmall" color="textSecondary">
+            {listening ? 'מקשיבים' : processing ? 'בודקים…' : 'לחצו, אמרו, לחצו שוב (בדיקה אוטומטית)'}
+          </AppText>
+        </>
+      )}
+      {state === 'result' && (
+        <View style={styles.wrap} testID="speech-result">
+          <AppText variant="heSmall" color="textSecondary">
+            שמענו:
+          </AppText>
+          <AppText variant="heBody" testID="speech-transcript">
+            {transcript}
+          </AppText>
+          <View style={styles.words}>
+            {marked.map((w, i) => (
+              <View key={i} style={styles.wordRow}>
+                <Icon name={w.ok ? 'check' : 'close'} size={16} color={w.ok ? 'success' : 'error'} strokeWidth={3} />
+                <Text style={[styles.word, { color: w.ok ? c.success : c.error, textDecorationLine: w.ok ? 'none' : 'underline' }]}>{w.word}</Text>
+              </View>
+            ))}
+          </View>
+          {missed && (
+            <AppText variant="heBody" testID="speech-miss">
+              לא בדיוק. הנה איך אומרים
+            </AppText>
+          )}
+          {missed && (
+            <View style={styles.selfRow}>
+              <Button
+                title="אמרתי נכון"
+                variant="success"
+                disabled={disabled || done}
+                testID="self-ok"
+                onPress={() => {
+                  setDone(true);
+                  onSelf(true);
+                }}
+              />
+              <Button
+                title="המשך"
+                variant="secondary"
+                disabled={disabled || done}
+                testID="miss-continue"
+                // The heard transcript is the answer: the engine grades it wrong and names the words it missed.
+                onPress={() => {
+                  setDone(true);
+                  onStt(transcript);
+                }}
+              />
+            </View>
+          )}
+        </View>
+      )}
+      {offer && (
+        <View style={[styles.offer, { borderColor: c.border, backgroundColor: c.surface }]} testID="speech-offer">
+          <AppText variant="heSmall">נראה שזיהוי הדיבור מתקשה. לעבור לבדיקה עצמית?</AppText>
+          <View style={styles.selfRow}>
+            <Button
+              title="כן, עברו"
+              size="sm"
+              testID="speech-offer-yes"
+              onPress={() => {
+                setOffer(false);
+                void useAppStore.getState().updatePrefs({ speechCheck: false });
+              }}
+            />
+            <Button title="לא, נמשיך לנסות" size="sm" variant="secondary" testID="speech-offer-no" onPress={() => setOffer(false)} />
+          </View>
+        </View>
+      )}
+    </View>
+  );
+}
+
+/** Record & compare of the recall flow: record first (nothing shown), then the reveal, the learner's recording and the self-check. */
+function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: boolean; revealed: boolean; onReveal: () => void; onSelf: (ok: boolean) => void }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const rec = useMicRecording();
+  const recording = rec.phase === 'recording';
+  const recorded = rec.phase === 'recorded';
+  useEffect(() => {
+    if (recorded && !revealed) onReveal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recorded]);
+
+  return (
+    <View style={styles.wrap}>
+      {!recorded && (
+        <>
+          <Pressable
+            testID="mic"
+            accessibilityRole="button"
+            accessibilityLabel={recording ? 'מקליט, לחצו לעצירה' : 'לחצו כדי להקליט'}
+            accessibilityState={{ busy: recording }}
+            disabled={disabled}
+            onPress={() => void (recording ? rec.stop() : rec.start())}
+            style={[styles.mic, { backgroundColor: recording ? c.error : c.primary, borderColor: recording ? c.errorDepth : c.primaryDepth }]}
+          >
+            <MicGlyph state={recording ? 'stop' : 'mic'} />
+          </Pressable>
+          <AppText variant="heSmall" color="textSecondary">
+            {recording ? 'מקליט' : rec.failed ? 'ההקלטה לא הצליחה. נסו שוב.' : 'לחצו, אמרו, לחצו שוב'}
+          </AppText>
+        </>
+      )}
+      {recorded && (
+        <>
+          <Button title="השמע הקלטה שלי" variant="secondary" size="sm" onPress={rec.playMine} testID="play-mine" />
+          <SelfJudgeButtons disabled={disabled} onSelf={onSelf} />
+        </>
+      )}
+    </View>
+  );
+}
+
+/** "אמרתי נכון" / "לא הצלחתי": the learner judges their own attempt after seeing and hearing the answer. */
+function SelfJudgeButtons({ disabled, onSelf }: { disabled: boolean; onSelf: (ok: boolean) => void }) {
+  const [done, setDone] = useState(false);
+  const press = (ok: boolean) => {
+    setDone(true);
+    onSelf(ok);
+  };
+  return (
+    <View style={styles.selfRow}>
+      <Button title="אמרתי נכון" variant="success" disabled={disabled || done} testID="self-ok" onPress={() => press(true)} />
+      <Button title="לא הצלחתי" variant="secondary" disabled={disabled || done} testID="self-not" onPress={() => press(false)} />
     </View>
   );
 }

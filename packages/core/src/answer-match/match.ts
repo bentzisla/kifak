@@ -132,6 +132,12 @@ export interface SpeechResult {
   score: number;
   verdict: Verdict;
   missedTokens: string[];
+  /**
+   * The candidate the transcript was scored against (normalized, tokens joined by one space) and the indices into its
+   * tokens that were not heard. `missedTokens` is those tokens' text. Lets a caller blame the words of a lexicon item.
+   */
+  expectedText?: string;
+  missedIndices?: number[];
 }
 
 export function scoreSpeech(transcript: string, expected: string[]): SpeechResult {
@@ -146,7 +152,7 @@ export function scoreSpeech(transcript: string, expected: string[]): SpeechResul
     const score = matched / expTokens.length;
     if (!found || score > best.score) {
       const originals = exp.split(' ');
-      best = { score, verdict: verdictForScore(score), missedTokens: missed.map((i) => originals[i] ?? '') };
+      best = { score, verdict: verdictForScore(score), missedTokens: missed.map((i) => originals[i] ?? ''), expectedText: exp, missedIndices: missed };
       found = true;
     }
   }

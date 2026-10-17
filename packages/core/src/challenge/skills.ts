@@ -5,7 +5,7 @@ import type { Exercise } from '@app/content-schema';
  * - recognition: pick or match an option
  * - production: build or type Arabic
  * - listening: listen_* kinds
- * - speaking: speak* kinds (self-graded speaking is recorded at half weight by the caller)
+ * - speaking: speak*, say_he_to_ar (self-graded speaking is recorded at half weight by the caller)
  */
 export type Skill = 'recognition' | 'production' | 'listening' | 'speaking';
 
@@ -25,6 +25,8 @@ export const PRODUCTION_KINDS: ReadonlySet<Exercise['kind']> = new Set<Exercise[
   'type_ar',
   'type_translit',
   'listen_type',
+  // ADR 0017: the learner says Arabic from a Hebrew meaning, the exercise closest to the course's goal. Its skill is `speaking`.
+  'say_he_to_ar',
 ]);
 
 /** True for the kinds in `PRODUCTION_KINDS`. */
@@ -45,6 +47,7 @@ const SKILL_OF_KIND = {
   listen_select: 'listening',
   listen_type: 'listening',
   speak: 'speaking',
+  say_he_to_ar: 'speaking',
   speak_respond: 'speaking',
 } as const satisfies Partial<Record<Exercise['kind'], Skill>>;
 
