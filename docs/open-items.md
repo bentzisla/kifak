@@ -18,6 +18,7 @@ The one place for everything that is **not fixed or not decided yet**: owner dec
 | P3 | Word glosses are off in listen/translate exercises (to not reveal the answer) and never follow the sentence's context. Learner asked for contextual translations. | New feature (contextual phrase glosses) or keep as is. | reports u18.l4, u19.l3 (2026-10-11/12) |
 | P4 | Google ID tokens are verified without a nonce / `azp` check (matches ADR 0007, leaves a one-hour replay window). | Add a nonce and record it in the ADR. | audit B11 |
 | P5 | iOS Google sign-in registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme. | Set the real iOS client id before any iOS build. | audit M14 |
+| P6 | ADR 0017 (proposed 2026-10-16, found uncommitted on 2026-10-17): a `say_he_to_ar` exercise kind — hear/see the Hebrew meaning, say the Arabic from memory. | Accept, amend or reject; its open questions are at the end of the ADR. | [adr/0017](adr/0017-say-he-to-ar.md) |
 
 ## 2. Native-speaker checks
 
