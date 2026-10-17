@@ -33,8 +33,9 @@ const open = { skipSpeaking: false, skipListening: false };
 
 const lessonOf = (exercises: Exercise[]): Lesson => ({ id: 't.l2', type: 'frame', newItems: [], reviewItems: [], exercises });
 const typedAr = (text: string): Answer => ({ kind: 'typed', mode: 'ar', text });
-const typeAr = (...answers: string[]): Exercise => ({ kind: 'type_ar', promptHe: 'x', answers });
-const translate: Exercise = { kind: 'translate_select', promptHe: 'x', options: [ar('شوي'), ar('أنا')], answer: 0 };
+const typeArAs = (promptHe: string, ...answers: string[]): Exercise => ({ kind: 'type_ar', promptHe, answers });
+const typeAr = (...answers: string[]): Exercise => typeArAs('typed prompt', ...answers);
+const translate: Exercise = { kind: 'translate_select', promptHe: 'choice prompt', options: [ar('شوي'), ar('أنا')], answer: 0 };
 const readSelect: Exercise = { kind: 'read_select', prompt: ar('شوي'), options: ['a', 'b'], answer: 0 };
 const takes = (ms: number): AnswerTiming => ({ shownAt: 1_000_000, answeredAt: 1_000_000 + ms });
 
@@ -204,7 +205,7 @@ describe('finishSession latencies', () => {
       kind: 'dialogue',
       lines: [{ speaker: 'user', text: ar('شكرا'), userTask: 'select', options: [ar('شكرا'), ar('شوي')], answer: 0 }],
     };
-    const lesson = lessonOf([typeAr('شوي'), typeAr('شوي'), typeAr('شوي'), dialogue]);
+    const lesson = lessonOf([typeAr('شوي'), typeArAs('second', 'شوي'), typeArAs('third', 'شوي'), dialogue]);
     let s = createSession(lesson, open, MEDIAN);
     s = advance(submit(s, typedAnswer, ctx).state); // no timing
     s = advance(submit(s, typedAnswer, ctx, { shownAt: 5000, answeredAt: 4000 }).state); // goes backwards

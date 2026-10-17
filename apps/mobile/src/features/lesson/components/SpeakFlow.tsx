@@ -21,6 +21,8 @@ interface Props {
   /** Arabic sentence(s) the learner should say (gender-resolved), for scoring and recognizer hints. */
   expected: string[];
   onCantSpeak?: () => void;
+  /** Hide the native-speaker buttons (speak_respond: the clip is the answer, shown only with the hint). */
+  hideNative?: boolean;
 }
 
 /**
@@ -31,7 +33,7 @@ interface Props {
  * When the microphone is denied or unavailable (web, no device, prefs.micOn off) only the self-check buttons
  * are shown, so the exercise is never blocked. The recording is temporary and never stored or sent anywhere.
  */
-export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, onCantSpeak }: Props) {
+export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, onCantSpeak, hideNative }: Props) {
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const { play, playing, enabled } = useArabicAudio();
@@ -47,10 +49,12 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
 
   return (
     <View style={styles.wrap}>
-      <View style={styles.audioRow}>
-        <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
-        <AudioButton size="md" slow muted={!enabled} onPress={() => play(nativeAudio, { slow: true })} testID="native-audio-slow" />
-      </View>
+      {!hideNative && (
+        <View style={styles.audioRow}>
+          <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
+          <AudioButton size="md" slow muted={!enabled} onPress={() => play(nativeAudio, { slow: true })} testID="native-audio-slow" />
+        </View>
+      )}
 
       {useStt ? (
         <SttPanel speech={speech} expected={expected} disabled={disabled} onSelfOk={onSelfOk} onStt={onStt} />

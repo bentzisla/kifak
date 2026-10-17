@@ -91,7 +91,15 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
             <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
               <Icon name={palette.icon} size={20} color={palette.onAccent} strokeWidth={3} />
             </View>
-            <AppText variant="heH2" testID="feedback-title" style={{ color: palette.fg, flexShrink: 1 }}>
+            {/* A milestone title stays on one line (it shrinks to fit beside the badge), so the celebration never makes the sheet taller. */}
+            <AppText
+              variant="heH2"
+              testID="feedback-title"
+              numberOfLines={runMilestone ? 1 : undefined}
+              adjustsFontSizeToFit={runMilestone}
+              minimumFontScale={0.7}
+              style={{ color: palette.fg, flexShrink: 1 }}
+            >
               {title}
             </AppText>
             {runMilestone && <StreakBurst n={correctRun} />}

@@ -1,9 +1,9 @@
 import { PROBLEM_REPORT_LIMITS } from '@app/sync-protocol';
 import { useEffect, useRef, useState } from 'react';
-import { BackHandler, Keyboard, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, type KeyboardEvent, type LayoutChangeEvent } from 'react-native';
+import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, elevation, space, useTheme } from '@/ui';
+import { AppText, Button, elevation, space, useKeyboardHeight, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
@@ -15,21 +15,6 @@ interface Props {
   target: ReportTarget;
   onClose: () => void;
   onSend: (reason: string, note: string) => void;
-}
-
-/** The on-screen keyboard's height while it is open (0 on web, where the browser lays the page out itself). */
-function useKeyboardHeight(): number {
-  const [height, setHeight] = useState(0);
-  useEffect(() => {
-    if (Platform.OS === 'web') return;
-    const show = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillChangeFrame' : 'keyboardDidShow', (e: KeyboardEvent) => setHeight(e.endCoordinates.height));
-    const hide = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setHeight(0));
-    return () => {
-      show.remove();
-      hide.remove();
-    };
-  }, []);
-  return height;
 }
 
 /**

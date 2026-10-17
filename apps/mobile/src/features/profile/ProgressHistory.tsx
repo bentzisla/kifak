@@ -6,6 +6,7 @@ import { deviceTimeZone, useAppStore } from '@/data';
 import { DayBars } from '@/features/friends/DayBars';
 import { AppText, Card, useTheme } from '@/ui';
 
+import { HISTORY_LEGEND, historyA11y, historyPeakLabel, historySummary } from './historyCaption';
 import { ownDayBars } from './ownDayBars';
 import { SegmentedRow } from './parts';
 
@@ -51,7 +52,8 @@ export function ProgressHistory() {
     return Math.max(ZERO_STUB, Math.round((xp / maxXp) * CHART_H));
   };
 
-  const a11y = `XP ב-${range} הימים האחרונים. סה״כ ${total} XP ב-${activeDays} ימים עם פעילות. ימים בלי למידה מוצגים כ־0.`;
+  const a11y = historyA11y(total, activeDays, range);
+  const peak = historyPeakLabel(maxXp);
 
   return (
     <Card variant="flat" style={{ gap: theme.space.s5 }} testID="progress-history">
@@ -75,14 +77,14 @@ export function ProgressHistory() {
           accessibilityLabel={a11y}
           style={{ gap: theme.space.s2 }}
         >
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-            <AppText variant="heCaption" color="textTertiary" style={{ fontVariant: ['tabular-nums'] }}>
-              {maxXp > 0 ? String(maxXp) : '0'}
-            </AppText>
+          <AppText testID="history-legend" variant="heSmall" color="textSecondary">
+            {HISTORY_LEGEND}
+          </AppText>
+          {peak ? (
             <AppText variant="heCaption" color="textTertiary">
-              XP
+              {peak}
             </AppText>
-          </View>
+          ) : null}
 
           <View style={{ height: CHART_H, flexDirection: 'row', alignItems: 'flex-end', gap: 2 }}>
             <View
@@ -130,9 +132,7 @@ export function ProgressHistory() {
       )}
 
       <AppText testID="history-total" variant="heSmall" color="textSecondary">
-        {total === 0
-          ? `עוד אין XP ב-${range} הימים האחרונים. כל יום מוצג כ־0.`
-          : `סה״כ ${total} XP ב-${range} הימים האחרונים · ${activeDays} ימים פעילים`}
+        {historySummary(total, activeDays, range)}
       </AppText>
     </Card>
   );

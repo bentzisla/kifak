@@ -1,6 +1,6 @@
 # ADR 0016 · Teacher, not game: every feature has to earn its place by learning
 
-- Status: **principle accepted** (Ben, 2026-10-16: "Many people criticize Duolingo for being more a game than a language learning app … This app must thrive to be the best digital teacher possible. Anything that's just for the 'game' feel or to make a user stay in the app for the XP, or the long streak and not for really feeling progress should not be there."). **§3–§8 are proposed**: the element-by-element changes and the open questions in §9 wait for Ben.
+- Status: **principle accepted** (Ben, 2026-10-16: "Many people criticize Duolingo for being more a game than a language learning app … This app must thrive to be the best digital teacher possible. Anything that's just for the 'game' feel or to make a user stay in the app for the XP, or the long streak and not for really feeling progress should not be there."). **§3–§8 accepted** (Ben, 2026-10-17: "Accept the recommended answers to the five open questions in ADR 0016 §9, mark §3–§8 accepted"); the answers are recorded in §9. **Not built yet** (1.9.9 still shows XP and the streak): the work is listed in [open-items.md](../open-items.md) I11.
 - Amends: [00-vision.md](../00-vision.md) §3 (new principle 9) and §4 (the "meaningful gamification" line, "one more lesson", the Yossi persona); [01-product-spec.md](../01-product-spec.md) §4 (the gamification table) and §9 (reminder copy); [ADR 0008](0008-retention-and-challenge.md) §5 (XP v2 stays as an internal number, no longer the learner's headline measure); [ADR 0010](0010-friend-day-chart-and-nudges.md) (the friend day chart shows sessions, not XP). **Not** amended: [ADR 0001](0001-no-business-features.md) (still no hearts, limits, leagues, payments or analytics), [ADR 0002](0002-v1-reliability-first.md)'s cuts, which this ADR makes permanent rather than "later" (§7).
 
 ## Context
@@ -42,7 +42,7 @@ The headline measures become **language measures**, all computed from data the a
 
 - **Words and phrases you know**: learned items, and of them the ones that are solid (`isMastered`) versus fading (R < 0.8, the report's "at risk").
 - **What you can do**: the can-do statements of the units and sections completed (the unit goals and [07-syllabus.md](../07-syllabus.md) §7.1), not a lesson count.
-- **What you said aloud**: speaking exercises answered this week, and recordings (§8, open question).
+- **What you said aloud**: speaking exercises answered this week, and the learner's own recordings over time (§9, answer 4).
 - **What needs you today**: items due for review, in words ("12 words are fading"), not as a debt.
 
 XP stays in the data (session events, sync, the Worker's friend rows, `levelEstimate` pace) so nothing has to migrate, but **the learner never sees an XP number**.
@@ -69,11 +69,11 @@ XP stays in the data (session events, sync, the Worker's friend rows, `levelEsti
 
 ### 4. The streak
 
-The day count is replaced on Profile by a **practice calendar**: the last 4–5 weeks as dots, "practised 5 of the last 7 days". It shows regularity (which matters for spacing) without a number that can be lost in one day. `recordActivity` and `StreakState` stay in core and sync (friends and history read them); only the display changes.
+The day count is removed from every screen of the learner (§9, answer 1) and replaced on Profile by a **practice calendar**: the last 4–5 weeks as dots, "practised 5 of the last 7 days". It shows regularity (which matters for spacing) without a number that can be lost in one day. `recordActivity` and `StreakState` stay in core and sync (friends and history read them); only the display changes.
 
 ### 5. The daily goal
 
-The goal stops being XP. Recommended form (§9, question 2): **"today's practice"** = the due review when there is one (up to one review session) + the number of new lessons the learner chose (1, 2 or 3, replacing 5–60 minutes). The ring fills as these are done and says what is left in words ("one review and one new lesson"). The adaptive-goal rule (`adaptiveGoalXp`) goes away with the XP goal.
+The goal stops being XP. Decided form (§9, answer 2): **"today's practice"** = the due review when there is one (up to one review session) + the number of new lessons the learner chose (1, 2 or 3, replacing 5–60 minutes). The ring fills as these are done and says what is left in words ("one review and one new lesson"). The adaptive-goal rule (`adaptiveGoalXp`) goes away with the XP goal.
 
 ### 6. Celebration
 
@@ -101,10 +101,10 @@ Product copy stops using "XP", "streak" (רצף) and milestone language toward t
 - **Keep the streak but add a freeze.** Softens the loss mechanic instead of removing it.
 - **Keep everything and add learning measures beside it.** Two scoreboards; the louder one (XP) wins attention.
 
-## 9. Open questions for Ben
+## 9. Decisions on the open questions (Ben, 2026-10-17)
 
-1. Remove the streak number everywhere (recommended, §4), or keep a quiet day count on Profile only?
-2. Daily goal: "today's practice" in lessons + review (recommended, §5), or keep minutes but measure real practice time?
-3. Friends: show practice days and sessions only (recommended), or keep the streak there because friends asked for it?
-4. Recordings as progress (§2): keep the learner's own recording of each unit's final `speak_respond` on the device so Profile can play week 1 next to week 8? (Privacy: local only, never synced.)
-5. The Yossi persona in vision §2 asks for "a game-like experience and streaks": rewrite his need as "fast, visible progress and slang"?
+1. **The streak number goes from every learner screen**, Lesson Complete, Learn, Profile and the reminder included; the practice calendar (§4) replaces it.
+2. **The daily goal is "today's practice"**: the due review when there is one, plus 1, 2 or 3 new lessons chosen in onboarding and settings (§5). The 5–60 minute choice and the adaptive XP goal go.
+3. **Friends see practice days this week and sessions**, never XP or a streak number. Follow, nudges and the day chart (in sessions) stay.
+4. **The learner's own recordings count as progress**: the recording of each unit's final `speak_respond` is kept **on the device only** (never synced, deleted with "reset progress"), and Profile can play an early one next to a recent one.
+5. **The Yossi persona** ([00-vision.md](../00-vision.md) §2) now needs "fast, visible progress and slang" instead of "a game-like experience and streaks".

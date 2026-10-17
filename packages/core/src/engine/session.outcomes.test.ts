@@ -43,8 +43,10 @@ const lessonOf = (exercises: Exercise[], over: Partial<Lesson> = {}): Lesson => 
 
 const typedAr = (text: string): Answer => ({ kind: 'typed', mode: 'ar', text });
 const choice = (index: number): Answer => ({ kind: 'choice', index });
-const typeAr = (...answers: string[]): Exercise => ({ kind: 'type_ar', promptHe: 'x', answers });
-const select = (): Exercise => ({ kind: 'translate_select', promptHe: 'x', options: [ar('شوي'), ar('أنا')], answer: 0 });
+// Every exercise gets its own prompt: two neighbours with the same prompt are moved apart by `createSession` (./repeats).
+let promptNo = 0;
+const typeAr = (...answers: string[]): Exercise => ({ kind: 'type_ar', promptHe: `p${promptNo++}`, answers });
+const select = (): Exercise => ({ kind: 'translate_select', promptHe: `p${promptNo++}`, options: [ar('شوي'), ar('أنا')], answer: 0 });
 
 interface Step {
   answer: Answer;

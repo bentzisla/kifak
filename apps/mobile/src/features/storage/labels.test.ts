@@ -1,7 +1,34 @@
 import { describe, it, expect } from 'vitest';
 
-import { formatBytes, getStatusLabel, getQueuedReasonLabel, getQueuedReasonShort } from './labels';
+import { formatBytes, getStatusLabel, getQueuedReasonLabel, getQueuedReasonShort, moreUnitsLine, storageRowMode } from './labels';
 import type { UnitContentStatus } from '@/data/store/contentStatus';
+
+describe('storageRowMode', () => {
+  const missing: UnitContentStatus = { state: 'missing' };
+  it('hides a placeholder unit (no dir) that is not on the device, so it has no download button', () => {
+    expect(storageRowMode({}, missing)).toBe('hidden');
+    expect(storageRowMode({}, { state: 'missing', reason: 'removed' })).toBe('hidden');
+    expect(storageRowMode({ dir: 'u17-yesterday' }, undefined)).toBe('hidden');
+  });
+  it('shows a unit the server has no pack for as disabled "soon"', () => {
+    expect(storageRowMode({ dir: 'u17-yesterday' }, { state: 'missing', reason: 'unpublished' })).toBe('soon');
+  });
+  it('keeps downloadable and on-device units normal', () => {
+    expect(storageRowMode({ dir: 'u17-yesterday' }, missing)).toBe('normal');
+    expect(storageRowMode({ dir: 'u17-yesterday' }, { state: 'missing', reason: 'removed' })).toBe('normal');
+    for (const state of ['bundled', 'downloaded', 'downloading', 'queued', 'failed'] as const) {
+      expect(storageRowMode({ dir: 'u01-greetings' }, { state })).toBe('normal');
+    }
+  });
+});
+
+describe('moreUnitsLine', () => {
+  it('counts the units that have no content yet', () => {
+    expect(moreUnitsLine(0)).toBe('');
+    expect(moreUnitsLine(1)).toBe('יחידה נוספת בדרך. היא תופיע כאן כשתהיה מוכנה.');
+    expect(moreUnitsLine(59)).toBe('עוד 59 יחידות בדרך. הן יופיעו כאן כשיהיו מוכנות.');
+  });
+});
 
 describe('formatBytes', () => {
   it('formats bytes < 1 MB as whole KB', () => {

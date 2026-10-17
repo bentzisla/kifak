@@ -1,0 +1,89 @@
+# Open items
+
+The one place for everything that is **not fixed or not decided yet**: owner decisions, native-speaker checks, audio waiting for Ben's ear, learner reports left open, proposed improvements and known gaps. Started 2026-10-17.
+
+**Rules for every session and agent:** when you leave something unfixed or undecided (a skipped finding, a "needs native check", a report you did not handle, a follow-up you noticed), add a row here in the same PR. When you fix or decide one, delete its row in the PR that does it (git history keeps the record). One row per item, newest last in its section; say where it is and what would close it. Details stay in the linked source; this file is the index.
+
+## 1. Owner decisions
+
+| ID | Question | Options / recommendation | Source |
+|---|---|---|---|
+| D1 | FSRS short-term steps: a first `good` makes a card due in 10 min; ADR 0012 assumes days. | Turn short-term steps off (`enable_short_term: false`) and rerun the sims (recommended), or amend ADR 0012. | [audit §3](plans/2026-10-audit.md), C3 |
+| D2 | "`again` for the items the diff blames" (ADR 0008 §1) is not implemented. | Implement (recommended) or amend ADR 0008. | audit §3, C5 |
+| D5 | CLAUDE.md says UI copy has i18n keys; the app hard-codes Hebrew in components. | Amend the sentence now, add i18n when English UI starts (recommended). | audit §3 |
+| D6 | Backdated sessions can fake a streak that friends see. | Accept the risk in an ADR for now (recommended) or reject old `createdAt` on the server. | audit §3, B7 |
+| D7 | Onboarding spec (7 steps, notification step) vs the 4-step screen. | Keep the 4 steps and add one reminder prompt at the end (recommended). | audit §3, [screens/onboarding.md](screens/onboarding.md) |
+| P1 | The onboarding choice "from zero" does nothing: Section 0 has no content and `buildPath` ignores `includeSection0`. | Build Section 0, or drop the choice. | docs pass 2026-10-15, [01-product-spec](01-product-spec.md) |
+| P2 | Only U01–U08, U16 and U24 have a checkpoint. | Add checkpoints to the other units, or document why not. | docs pass 2026-10-15 |
+| P3 | Word glosses are off in listen/translate exercises (to not reveal the answer) and never follow the sentence's context. Learner asked for contextual translations. | New feature (contextual phrase glosses) or keep as is. | reports u18.l4, u19.l3 (2026-10-11/12) |
+| P4 | Google ID tokens are verified without a nonce / `azp` check (matches ADR 0007, leaves a one-hour replay window). | Add a nonce and record it in the ADR. | audit B11 |
+| P5 | iOS Google sign-in registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme. | Set the real iOS client id before any iOS build. | audit M14 |
+
+## 2. Native-speaker checks
+
+Nothing here is `native_approved`; every lexicon item stays `draft` until a native reviewer signs it off (CLAUDE.md rule 5).
+
+| ID | What to check | Where |
+|---|---|---|
+| K8 | Everyday "evening": عشيّة vs المسا; the u01 tip says مسا survives only in the greeting. | u01/l3 tip; audit K8 |
+| K11 | Gloss of ماشي الحال ("so-so" vs "סבבה"). | `content/lexicon/items.yaml` `c.mashi_elhal` |
+| K12 | جوّال vs موبايل / خلوي as the main word for a mobile phone. | u04, `w.jawwal` |
+| K13 | `في` = "in" is used but never taught; is `بـ` the heard form? | u09–u12 |
+| K17 | الاثنين spelling (التنين / الاتنين?); hard g in إنجليزي. | items.u11 `w.elitnen`, items.u12 `w.inglizi` |
+| K19 | `arVocalized` (full niqqud, docs/04 §3.3) is missing on u02–u12 items; u12 conjugation has no plurals though §5 says "full". | lexicon u02–u12; docs/04 |
+| K22 | المحطّة مش بعيد vs مش بعيدة. | u13 l3, l5, l6 |
+| K25 | الأسبوع الجاي في الصيف. شو ناوي؟ reads as nonsense. | u20/l5 |
+| K27 | زعلان glossed "מוטרד"; upset/offended/sad? | items.u16, u16/l3, l5 |
+| K28 | ة after ر/ش as -e or -a (شاطرة, دوشة) and kubutz in دوّار, سوّاق; the ElevenLabs respelling follows the current -e. | items.u13, u15, u21 |
+| K30 | سودا (ū or o), وقف هون translit, بتشتغلي, عليكِ, qamats in قال. | items.u13, u14, u18, u21; u22/l3 |
+| K34 | شقة … قريب agreement; Samira called a nurse though she is a nursing student. | u21/l6; u16/l5, u23/l6 |
+| N1 | Composed `answersTranslit` forms: תְּדַח'ֵּנִי, וּפַגְ'אַה / וּצַארַת. | u23/l4, u24/l4 |
+| N2 | u22.l4 headline became الناس كانوا شاطرين (no room for a new item); bring back طيّبين later? | u22/unit.yaml TODO |
+| N3 | Respelling-table rows marked `"heard": false` (guesses nobody listened to yet). | `tools/tts-eleven/respell.json` |
+
+## 3. Audio waiting for Ben's ear
+
+| ID | What | Where / how to close |
+|---|---|---|
+| A1 | 34 new ElevenLabs takes: the male dialogue speakers still on Azure Rami in u17, u19, u21, u22 (24 lines) and 10 u22/u23 lines whose text changed in the content fixes. Listening page sent 2026-10-16. | Clips in the session worktree `tts-samples/eleven-rami/`; after Ben's summary copy the approved mp3s over `apps/mobile/assets/audio/tts/<key>.mp3`, append them to `tools/tts-eleven/applied/eleven-<unit>.json`, and drop the 12 stale u22/u23 rows (old texts) there. |
+| A2 | u21.l4 `أروح` (in رح أروح) is read as "arwaah". | ElevenLabs retake with a respelling row. |
+| A3 | Lines deliberately left on Azure in the ElevenLabs units (u21 1, u22 2, u23 9 of 108, plus the u21/u22 lines listed in A1's check) and units not started (u20, u24 and Sections 1–2). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md), ADR 0015 |
+
+## 4. Learner reports left open
+
+Pulled with the `triage-reports` skill; a report is marked handled only after its fix ships (or Ben says so).
+
+| Report | Problem | Status |
+|---|---|---|
+| u21.l5 dialogue (×2) | Karim's lines sound literary next to the natural voice. | Fix in A1. |
+| u21.l4 match_pairs (×2) | أروح read as "arwaah". | A2. |
+| u09.l6 warm-up translate_select | The gloss of "הולך" does not fit the sentence. | Watch; part of P3. |
+| u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | By design today; P3. |
+| u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
+| u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
+| u22.l3 tip_card "הייתי עובד" | Tapping بشتغل in the tip examples glosses it "עובד" (present), not the past habit. The tip text now translates whole sentences; the tap gloss has no sentence context. | Content text fixed; the tap gloss is part of P3. |
+
+## 5. Proposed improvements (not started)
+
+| ID | Proposal | Source |
+|---|---|---|
+| I1 | `maxFontSizeMultiplier` and a `minHeight` for buttons: very large system fonts clip fixed-height buttons. | docs/03 pass |
+| I2 | The "almost" sheet button uses `ember`, close to the colour of wrong; spec says `warning`. ProgressBar fills with `primary`, spec says `success`. | docs/03 pass |
+| I3 | Dark mode still draws shadows; spec says use borders / `surfaceRaised`. Visible focus ring (`focusRing` token unused). | docs/03 pass |
+| I4 | App icon and splash are still the Expo template. | docs/03 pass |
+| I5 | Locked path rows: a gentle "finish the current lesson first" message instead of a dead tap. | docs/03 pass |
+| I6 | A contrast unit test over the docs/03 §2.4 colour pairs. | docs/03 pass |
+| I7 | Report sheet: show the reported tip's text so the learner can point at the wrong part. | report u19.l3 (2026-10-12) |
+| I8 | Missing screen specs: report sheet, story player UI, What's new, boot InitError. | docs pass 2026-10-15 |
+| I9 | Daily reminders are planned 30 days ahead; after 30 days without opening the app they stop. | #101 |
+| I10 | A `speak_respond` answer revealed with "הצגת תשובה" before the attempt could grade `hard` (the engine has no hint concept today; the reveal changes nothing in grading). | report u22.l2 (2026-10-17) |
+| I11 | Build ADR 0016 (teacher, not game; accepted 2026-10-17): remove the streak burst, XP count-up, streak flame and milestones; Lesson Complete shows what was learned; daily goal as today's review + 1–3 lessons; Profile: learning measures, practice calendar, weekly report first, own recordings (device only); friends without XP/streak; reminder copy; drop `PERFECT_BONUS_XP`. One package per area, release per package. | [ADR 0016](adr/0016-teacher-not-game.md) §3–§9 |
+
+## 6. Known gaps and environment
+
+| ID | Gap | Note |
+|---|---|---|
+| E1 | GitHub Actions is blocked by the account's billing: CI never runs; the gate is the local four-part check. | `.github/workflows/ci.yml` |
+| E2 | Windows Defender real-time scanning slows builds; exclusions need admin. | memory, tools/phone-build |
+| E3 | `backend/api/test/assets.test.ts` fails on Windows checkouts (CRLF in fixtures). | dev quirks |
+| E4 | Validator warnings: 192 (heTranslit mismatches and unknown stems), never errors. | `node tools/validate-content/index.mjs content` |
