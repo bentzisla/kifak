@@ -45,9 +45,8 @@ Nothing here is `native_approved`; every lexicon item stays `draft` until a nati
 
 | ID | What | Where / how to close |
 |---|---|---|
-| A1 | 34 new ElevenLabs takes: the male dialogue speakers still on Azure Rami in u17, u19, u21, u22 (24 lines) and 10 u22/u23 lines whose text changed in the content fixes. Listening page sent 2026-10-16. | Clips in the session worktree `tts-samples/eleven-rami/`; after Ben's summary copy the approved mp3s over `apps/mobile/assets/audio/tts/<key>.mp3`, append them to `tools/tts-eleven/applied/eleven-<unit>.json`, and drop the 12 stale u22/u23 rows (old texts) there. |
 | A2 | u21.l4 `أروح` (in رح أروح) is read as "arwaah". | ElevenLabs retake with a respelling row. |
-| A3 | Lines deliberately left on Azure in the ElevenLabs units (u21 1, u22 2, u23 9 of 108, plus the u21/u22 lines listed in A1's check) and units not started (u20, u24 and Sections 1–2). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md), ADR 0015 |
+| A3 | Lines deliberately left on Azure in the ElevenLabs units (u17 3, u18 1, u21 1, u22 2, u23 9, plus `طبخت غدا وأكلت.` from the Karim batch) and units not started (u20, u24 and Sections 1–2). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §12, ADR 0015 |
 
 ## 4. Learner reports left open
 
@@ -55,7 +54,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 
 | Report | Problem | Status |
 |---|---|---|
-| u21.l5 dialogue (×2) | Karim's lines sound literary next to the natural voice. | Fix in A1. |
+| u21.l5 dialogue (×2) | Karim's lines sound literary next to the natural voice. | Fixed on 2026-10-17 (Karim's lines are ElevenLabs now); mark handled once that release is on phones. |
 | u21.l4 match_pairs (×2) | أروح read as "arwaah". | A2. |
 | u09.l6 warm-up translate_select | The gloss of "הולך" does not fit the sentence. | Watch; part of P3. |
 | u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | By design today; P3. |

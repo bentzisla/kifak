@@ -844,5 +844,77 @@
   "take": "t1",
   "ar": "كريم مش رايح على الشغل. في قهوة بس.",
   "sent": "كريم مش رايح عَلا الشغل. في أَهْوِه بس."
+ },
+ {
+  "key": "6c17d364e699993c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير يا كريم! ليش ما رحت على الشغل؟"
+ },
+ {
+  "key": "06852eee4d6c1441",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش رح أروح هلّق. أنا لسّا ما نمت!"
+ },
+ {
+  "key": "a88df4ff5e434849",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا رحت على الشغل."
+ },
+ {
+  "key": "16cedcd5a8b6086e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأكلت؟"
+ },
+ {
+  "key": "036b4200478018d0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا ما أكلت. ما في ولا إشي بالبيت."
+ },
+ {
+  "key": "625670783bb0429b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا كريم! تعال هون. بدّك تاكل؟"
+ },
+ {
+  "key": "a836063d199a48e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش ما في أكل؟ هاد دكّان!"
+ },
+ {
+  "key": "9bb7c81495554b68",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس في قهوة!"
+ },
+ {
+  "key": "12d413066f734488",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، تمام! بدّي قهوة."
  }
 ]

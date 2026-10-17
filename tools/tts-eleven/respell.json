@@ -197,5 +197,17 @@
   "heTranslit": "תְוַאְאֵף",
   "send": "تْوَأَّف",
   "note": "to stop (a car); read as tuawwaf (u23)"
+ },
+ {
+  "ar": "مرحبا",
+  "heTranslit": "מַרְחַבַּא",
+  "send": "مرحبى",
+  "note": "hello; read with MSA tanwin, marhaban. مَرْحَبا did not help (u22, Karim's lines, 2026-10-17)."
+ },
+ {
+  "ar": "بدّكِ",
+  "heTranslit": "בִּדִּכּ",
+  "send": "بِدِّك",
+  "note": "you (f) want, as authored with a final kasra; read as biddaki (u21, 2026-10-17)."
  }
 ]
