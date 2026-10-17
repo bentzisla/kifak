@@ -1,6 +1,6 @@
 # ADR 0017 · `say_he_to_ar`: say the Arabic aloud from memory, given the Hebrew meaning
 
-- Status: **proposed** (draft for Ben, 2026-10-16; nothing is implemented). Written after Ben's principle of the same day: the app is the best digital teacher, not a game, and only what produces real, felt progress belongs. The open questions are at the end.
+- Status: **accepted** (2026-10-18; drafted 2026-10-16). Ben answered the eight open questions on 2026-10-18 (section "Decisions on the open questions" at the end); the body below already follows them. Nothing is implemented yet: §9's pilot is next. Written after Ben's principle of 2026-10-16: the app is the best digital teacher, not a game, and only what produces real, felt progress belongs.
 - Amends, once accepted: [docs/05-content-schema.md](../05-content-schema.md) §2 (a 19th exercise kind) and §3 (its validator rules, the production ratio); [ADR 0008](0008-retention-and-challenge.md) §3 (a fourth generated review kind) and §4 (the kind's skill); [ADR 0003](0003-typing-speech-guided-path.md) §2 (the order of record & compare for this kind only). **Not** amended: ADR 0004 (the device recognizer and `scoreSpeech` are reused unchanged), "I said it right" always remains (ADR 0003 §2), prefs remove exercises and never substitute them, the fixed guided path, ≤ 7 new items per lesson.
 
 ## Context
@@ -44,12 +44,12 @@ type Exercise = … | {
 ### 2. The player
 
 1. **Prompt.** "איך אומרים בערבית?" and `promptHe`, large. No Arabic, no transliteration, no audio, no gloss, and nothing plays on its own.
-2. **Attempt.** The mic button (the automatic check, ADR 0004) and a "לא יודע/ת" button (`dont_know`). The recognizer gets the accepted answers as phrase hints, as today.
+2. **Attempt.** The mic button (the automatic check, ADR 0004) and a "לא יודע/ת" button (`dont_know`). The recognizer gets **no phrase hints** for this kind (decision 7): the answer is recalled, not read, so a near miss must not be pulled toward the expected sentence.
 3. **Reveal**, after any attempt: the Arabic of `target` with its transliteration (the learner's transliteration setting decides, as everywhere), and the model clip plays once, with replay and slow buttons. When the recognizer passed: "שמענו" with the transcript and the words marked, as `SpeakFlow` does today.
 4. **After a miss** (the score is below 0.8): the reveal shows what was heard with the missed words marked, and two buttons: "אמרתי נכון" (the recognizer misheard: a `self` answer, correct) and "המשך" (wrong). The learner may say the sentence again after the clip, for practice; that second try is not graded.
 5. **Record & compare** (no recognizer, or it failed, ADR 0003 §2): the order is reversed from `speak`. The learner records **first**, with nothing shown; then the reveal (step 3) plays the model clip and the learner's recording; then "אמרתי נכון" / "לא הצלחתי" (`self` with `ok: false`, wrong).
 6. **No microphone** (denied, web, `micOn` off): "אמרו בקול, ואז הציגו את התשובה" and a "הצג תשובה" button; then the reveal and the same two self-check buttons. The exercise never blocks (ADR 0003).
-7. **"לא {יכול|יכולה} לדבר עכשיו"** stays, as in `speak` (`skipSpeakingFromHere`).
+7. **"לא {יכול|יכולה} לדבר עכשיו"**: with speaking off (the pref, or from here on in a lesson) the exercise is played as a **`type_ar`** with the same `promptHe` and answers (`target` + `alsoAccept`, transliteration accepted as in typing). This is the one allowed substitution (decision 4): recall from the Hebrew stays in the lesson, only the channel changes.
 
 The visual design comes from the existing `Speak` component (`apps/mobile/src/features/lesson/exercises/Speak.tsx`) and `SpeakFlow` (`apps/mobile/src/features/lesson/components/SpeakFlow.tsx`), with a prop that hides the target until the reveal and puts recording before the clip.
 
@@ -57,7 +57,7 @@ The visual design comes from the existing `Speak` component (`apps/mobile/src/fe
 
 - The engine grades it as `speak` (`speech()` in `packages/core/src/engine/answers.ts`), against `target` + `alsoAccept`: a transcript at score ≥ 0.8 is correct; `self` is correct or wrong as the learner says; `dont_know` is wrong; `skipped` is not assessed. Speech has no "almost".
 - A wrong verdict re-queues it at the end of the lesson, by the engine's existing rule. The second time is again from memory (the target is hidden again): this is the successive relearning the kind exists for.
-- **Item outcomes:** a correct answer gives `good` to the tested items and the constituents, as today. A wrong one is a failed recall, so the items whose whole text is the target get `again`; constituents get `again` where the transcript's missed words blame them (`missedTokens` serves as the diff) and `hard` where there is no transcript (`self` wrong, `dont_know`), ADR 0008 §1.
+- **Item outcomes:** a correct answer gives `good` to the tested items and the constituents, as today; a `self` correct ("אמרתי נכון" after the reveal) gives **`hard`** (decision 1), because the learner judged after seeing and hearing the answer. A wrong one is a failed recall, so the items whose whole text is the target get `again`; constituents get `again` where the transcript's missed words blame them (`missedTokens` serves as the diff) and `hard` where there is no transcript (`self` wrong, `dont_know`), ADR 0008 §1.
 - **Latency:** not used for this kind (recognition time is not the learner's time). A correct answer is never graded `easy` from speed.
 - **Skill:** `speaking` (`packages/core/src/challenge/skills.ts`); a `self` answer counts at half weight (ADR 0008 §4).
 
@@ -97,7 +97,7 @@ This keeps ADR 0008 §3's limit: no new Arabic or Hebrew string is produced, onl
 
 ### 8. Engine, schema version, release
 
-- `SPEAK_KINDS` (`packages/core/src/engine/session.ts`) gains the kind: `skipSpeaking` removes it and `skipSpeakingFromHere` skips it, as for `speak`.
+- With `skipSpeaking` (or `skipSpeakingFromHere`) the engine plays the kind as `type_ar` with the same answers instead of removing it (decision 4); it is not added to `SPEAK_KINDS`, which remove.
 - No challenge transform applies to it, and none produces it in this ADR (see the open questions).
 - `testedItems`, `constituentTexts` and `simpleCorrectFor` (`packages/core/src/engine/answers.ts`, `packages/core/src/engine/constituents.ts`) handle it as `speak` with `alsoAccept`.
 - A new kind is something an older app cannot show: `CONTENT_SCHEMA_VERSION` (`tools/build-packs/src/packs.ts`) and `SUPPORTED_SCHEMA_VERSION` (`apps/mobile/src/data/packs/types.ts`) go from 2 to 3. An older app ignores the new packs (`assemble.ts` reports them) and keeps the content it has. Nothing in sync carries exercise kinds except problem reports, whose `exerciseKind` is a free code string.
@@ -113,19 +113,19 @@ Nothing is migrated: a completed lesson stays completed, and generated reviews s
 ## Consequences
 
 - The course gets its first exercise that asks for what the vision measures: Arabic said aloud from a meaning. Retrieval is harder than repetition, so first-try accuracy on speaking will drop; the challenge controller's speaking band (75–85%) eases on its own, and that drop is the point, not a defect.
-- More "I said it right" answers are likely, because recall after a reveal invites self-grading. They count at half weight for the skill, as they do now.
-- The recognizer's weakness on Hebrew-accented Arabic hurts more here, because the learner has no script to read from. The phrase hints help it; "אמרתי נכון" after the reveal keeps the learner from being blocked.
+- More "I said it right" answers are likely, because recall after a reveal invites self-grading. They count at half weight for the skill, as they do now, and grade the items `hard` (decision 1).
+- The recognizer's weakness on Hebrew-accented Arabic hurts more here, because the learner has no script to read from. Phrase hints are off for this kind (decision 7), so it hurts more still; "אמרתי נכון" after the reveal keeps the learner from being blocked.
 - Content work: about 50–70 `speak` conversions and their Hebrew prompts, plus `alsoAccept` where needed. The Arabic does not change.
 - `type_translit` becomes rare in reviews (only with speaking off).
 
 ## Considered and rejected
 
 - **A challenge transform `speak` → `say_he_to_ar` instead of authored conversion.** It would need the Hebrew meaning, and `promptHe` is free text ("אמרו: …", "שאלו: …", sometimes an instruction). ADR 0008 §4 transforms only when the answer can be derived unambiguously; here the prompt cannot. It may come later, once every `speak` that can be recalled is converted and the prompts are clean.
-- **Substituting `type_ar` when speaking is off.** Typing the same Hebrew → Arabic is real recall, but the engine's rule is that prefs remove, never substitute (ADR 0002 as amended). Open question 4.
+- ~~**Substituting `type_ar` when speaking is off.**~~ Adopted after all (decision 4): for this kind only, typing the same Hebrew → Arabic keeps the recall in the lesson. Every other kind keeps "prefs remove, never substitute".
 - **Extending `speak` with a `hideTarget` flag.** One kind with two opposite behaviours (show the answer, hide the answer) is the mistake ADR 0014 undid for `dialogue` and stories. Grading, the validator's "introduced before" rule and the production set all differ.
 - **Grading a recall miss `hard` instead of `again`.** A learner who could not say it did not remember it; `again` is what FSRS means by a lapse.
 
-## Open questions for Ben
+## Open questions for Ben (answered on 2026-10-18: see the next section)
 
 1. **Self-grading weight.** "אמרתי נכון" after the reveal is easy to press. Should a `self` correct answer on this kind give the item `hard` instead of `good` (the learner saw the answer before judging), or stay `good` like `speak`?
 2. **How much to convert.** The recommended rule (§6) keeps first exposures as `speak` and converts from `l3`. Bolder: from `l2`, and every `speak` on an earlier item. Gentler: only the 2-per-lesson minimum.
@@ -135,3 +135,14 @@ Nothing is migrated: a completed lesson stays completed, and generated reviews s
 6. **Dialogue lines.** A dialogue `speak` line shows its text. A `userTask: "say"` that shows only `hintHe` would be recall inside a conversation, the closest thing to the real situation. A follow-up ADR after this pilot?
 7. **Phrase hints.** Feeding the expected answer to the recognizer makes a near miss more likely to be heard as right (a false pass). Keep the hints (recommended: false misses on accented speech are the bigger problem today), or turn them off for this kind?
 8. **Generated reviews from `he[0]`.** A lexicon `he[0]` sometimes carries a gloss in parentheses that tells two items apart ("בבקשה (בקשה מנומסת)" and "בבקשה (הנה, קח)"). Show the parentheses as a hint in the prompt (recommended: they say which "please" is wanted), skip such items, or add an optional `sayHe` to the lexicon item?
+
+## Decisions on the open questions (Ben, 2026-10-18)
+
+1. **Self-grading weight:** a `self` correct answer on this kind gives the items `hard`, not `good` (§3).
+2. **How much to convert:** the recommended rule of §6 (first exposures stay `speak`; from `l3`, a `speak` made only of earlier items becomes `say_he_to_ar`; at least one in every `l2`).
+3. **A hint:** none in the pilot. "לא יודע/ת" and the re-queue cover a learner who is stuck; a "first word" hint can be reconsidered after the pilot.
+4. **Speaking off:** the exercise becomes a `type_ar` with the same answers (§2 step 7, §8). An exception to "prefs remove, never substitute", for this kind only.
+5. **`speak_respond` shows its answer:** already done in 1.9.11 by another route: the answer is hidden behind "הצגת תשובה" for everyone. Kept as it is; whether a revealed answer should grade `hard` stays open (docs/open-items.md I10).
+6. **Dialogue lines:** a `say` user task that shows only `hintHe` comes in a separate ADR after the pilot.
+7. **Phrase hints:** off for this kind (§2 step 2). Speech recognition on Hebrew-accented recall may fail more often; "אמרתי נכון" after the reveal keeps the learner from being blocked, and the pilot will show whether the false misses are acceptable.
+8. **Generated reviews from `he[0]`:** the prompt shows the gloss with its parentheses ("בבקשה (בקשה מנומסת)"): they say which meaning is wanted.

@@ -18,7 +18,7 @@ The one place for everything that is **not fixed or not decided yet**: owner dec
 | P3 | Word glosses are off in listen/translate exercises (to not reveal the answer) and never follow the sentence's context. Learner asked for contextual translations. | New feature (contextual phrase glosses) or keep as is. | reports u18.l4, u19.l3 (2026-10-11/12) |
 | P4 | Google ID tokens are verified without a nonce / `azp` check (matches ADR 0007, leaves a one-hour replay window). | Add a nonce and record it in the ADR. | audit B11 |
 | P5 | iOS Google sign-in registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme. | Set the real iOS client id before any iOS build. | audit M14 |
-| P6 | ADR 0017 (proposed 2026-10-16, found uncommitted on 2026-10-17): a `say_he_to_ar` exercise kind — hear/see the Hebrew meaning, say the Arabic from memory. | Accept, amend or reject; its open questions are at the end of the ADR. | [adr/0017](adr/0017-say-he-to-ar.md) |
+| P6 | Dialogue `say` lines: a user turn that shows only `hintHe` (recall inside a conversation). | A separate ADR after the ADR 0017 pilot. | [adr/0017](adr/0017-say-he-to-ar.md) decision 6 |
 
 ## 2. Native-speaker checks
 
@@ -80,6 +80,8 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | I11 | Build ADR 0016 (teacher, not game; revised 2026-10-17: add, never remove): language-measures card and practice calendar on Profile, weekly report moved to the top; "you can now say" + "worth another look" + the accuracy band line on Lesson Complete; a line under the goal ring saying what is waiting; practice days on the friend profile; unit recordings kept on the device and played early-vs-recent; unit milestone "you can now…". XP, streak, goal, celebrations and friend numbers stay. One package per area, release per package. | [ADR 0016](adr/0016-teacher-not-game.md) §2–§4 |
 | I12 | Learner-gendered recognition items whose ending marks the addressee were left as they are (display and audio only, the learner never says them): match pairs and distractor options with `لو سمحت/سمحتِ`, `تفضّل/ي`, `عندَك/عندِك`, `بتعمل/ي`, `بتشتغل/ي`, `تعال/ي` (u01.l1, u03.l3, u03.l5, u04.l5, u08.l1, u10.l5, u12.l1). Name a character there too if a learner reports it. | sweep of report classes 2026-10-17 |
 | I13 | u23.l4 has two identical consecutive `tile_build` exercises ("אסור לאכול כאן" → `ممنوع تاكل هون.`). | sweep 2026-10-17 |
+
+| I14 | Build ADR 0017 (accepted 2026-10-18): the `say_he_to_ar` pilot — schema v3, validator, engine (`self` → `hard`, speaking off → `type_ar`, no phrase hints), player, generated reviews, and the conversion of one unit Ben is playing. | [adr/0017](adr/0017-say-he-to-ar.md) §9 |
 
 ## 6. Known gaps and environment
 
