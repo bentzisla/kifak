@@ -114,8 +114,7 @@ items:
         ar: وين كنتي؟
         heTranslit: וֵין כֻּנְתִי?
   he:
-  - איפה היית? (לגבר)
-  - איפה היית? (לאישה)
+  - איפה היית?
   pos: phrase
   audio: []
   introducedIn: u22.l1
