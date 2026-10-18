@@ -95,23 +95,25 @@ exercises:
   - كتب
   - إيميل
   - برنامج
-- kind: say_he_to_ar
-  promptHe: אני בישלתי אתמול
-  target:
-    ar: أنا طبخت مبارح
-    heTranslit: אַנַא טַבַּחְ'ת מְבַּארֵח
 - kind: speak
   promptHe: אמרו בקול שהם כתבו.
   target:
     ar: هم كتبوا
     heTranslit: הֻמֶּה כַּתַבּוּ
 - kind: say_he_to_ar
-  promptHe: אחי נשוי
+  promptHe: אני כתבתי אימייל
   target:
-    ar: أخوي متجوّز
-    heTranslit: אַח'וּי מִתְג'ַוֵּז
+    ar: أنا كتبت إيميل
+    heTranslit: אַנַא כַּתַבְּת אִימֵיל
 - kind: say_he_to_ar
   promptHe: ביום שישי שעבר שיחקתי ספורט
   target:
     ar: الجمعة اللي فاتت لعبت رياضة
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת לְעִבְּת רִיַאצַ'ה
+- kind: type_translit
+  prompt:
+    ar: إحنا كتبنا
+    heTranslit: אִחְנַא כַּתַבְּנַא
+  answers:
+  - אִחְנַא כַּתַבְּנַא
+  - אחנא כתבנא

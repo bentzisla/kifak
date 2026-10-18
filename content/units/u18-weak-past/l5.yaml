@@ -64,11 +64,6 @@ exercises:
   - نامت
   - تعبانة
   - قالت
-- kind: say_he_to_ar
-  promptHe: אני דיברתי ערבית
-  target:
-    ar: أنا حكيت عربيّ
-    heTranslit: אַנַא חַכֵּית עַרַבִּי
 - kind: dialogue
   lines:
   - speaker: samira
@@ -154,10 +149,15 @@ exercises:
     userTask: speak
     hintHe: 'אמרו: אמרתי "בסדר", נהייתי {עייף|עייפה}, והיפרדו'
 - kind: say_he_to_ar
-  promptHe: הוא ראה את האוטובוס
+  promptHe: "אני אמרתי: בסדר"
   target:
-    ar: هو شاف الباص
-    heTranslit: הֻוֶּה שַאף אִלְבַּאס
+    ar: "أنا قلت: منيح"
+    heTranslit: "אַנַא אֻלְת: מְנִיח"
+- kind: say_he_to_ar
+  promptHe: אני דיברתי ערבית
+  target:
+    ar: أنا حكيت عربيّ
+    heTranslit: אַנַא חַכֵּית עַרַבִּי
 - kind: listen_select
   prompt: c.nimna
   options:
@@ -166,8 +166,3 @@ exercises:
   - היא ישנה
   - הוא ישן
   answer: 0
-- kind: say_he_to_ar
-  promptHe: יש לבנה במכולת?
-  target:
-    ar: في لبنة في الدكّان؟
-    heTranslit: פִי לַבַּנֶה פִי אִדֻּכַּאן?

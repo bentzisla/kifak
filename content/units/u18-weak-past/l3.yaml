@@ -60,18 +60,6 @@ exercises:
   - شفت
   answer: 0
   explainHe: על "הוא" אומרים {ar:شاف}, עם הברה ארוכה.
-- kind: fill_gap
-  sentence:
-    ar: أنا شفت الباص
-    heTranslit: אַנַא שֻפְת אִלְבַּאס
-  meaningHe: אני ראיתי את האוטובוס
-  gapIndex: 1
-  options:
-  - شاف
-  - شافت
-  - شفت
-  answer: 2
-  explainHe: כשמדברים על עצמי התנועה מתקצרת, ואומרים {ar:شفت}.
 - kind: tile_build
   promptHe: אנחנו ראינו את חיפה
   answer:
@@ -99,23 +87,37 @@ exercises:
   - رحنا
   - الباص
   - البيت
-- kind: say_he_to_ar
-  promptHe: אנחנו באנו מהעבודה
-  target:
-    ar: إحنا جينا من الشغل
-    heTranslit: אִחְנַא גִ'ינַא מִן אִשֻּׁע'וֹל
 - kind: speak
   promptHe: "אמרו בקול: אני ראיתי את השוק."
   target:
     ar: أنا شفت السوق
     heTranslit: אַנַא שֻפְת אִסּוּא
 - kind: say_he_to_ar
-  promptHe: המיץ שישה עשר שקלים
+  promptHe: אני באתי מנצרת
   target:
-    ar: العصير ستّعش شيكل
-    heTranslit: אִלְעַצִיר סִתַּעְש שֵיכֶּל
+    ar: أنا جيت من الناصرة
+    heTranslit: אַנַא גִ'ית מִן אִנַּאצְרַה
 - kind: say_he_to_ar
   promptHe: הוא הלך לעבודה
   target:
     ar: هو راح على الشغل
     heTranslit: הֻוֶּה רַאח עַלַא אִשֻּׁע'וֹל
+- kind: translate_select
+  promptHe: אני ראיתי את האוטובוס
+  options:
+  - ar: أنا شفت الباص
+    heTranslit: אַנַא שֻפְת אִלְבַּאס
+  - ar: جودي شافت السوق
+    heTranslit: ג'וּדִי שַאפַת אִסּוּא
+  - ar: هو شاف الباص
+    heTranslit: הֻוֶּה שַאף אִלְבַּאס
+  - ar: هم شافوا السوق
+    heTranslit: הֻמֶּה שַאפוּ אִסּוּא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: شفت
+    heTranslit: שֻפְת
+  answers:
+  - שֻפְת
+  - שפת

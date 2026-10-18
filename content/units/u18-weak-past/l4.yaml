@@ -62,13 +62,13 @@ exercises:
   - ar: جودي حكت عبريّ.
     heTranslit: ג'וּדִי חַכַּת עִבְּרִי.
 - kind: listen_select
-  prompt: c.aalu
+  prompt: c.aalet
   options:
-  - אמרתי
-  - אמרנו
-  - אמרו
+  - היא אמרה
   - הוא אמר
-  answer: 2
+  - אמרתי
+  - אמרו
+  answer: 0
 - kind: listen_select
   prompt: c.ulna
   options:
@@ -105,21 +105,21 @@ exercises:
   - عبريّ
   - قلت
   - شفت
-- kind: say_he_to_ar
-  promptHe: כרים בא מהעבודה
-  target:
-    ar: كريم إجا من الشغل
-    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל
 - kind: speak
   promptHe: "אמרו בקול: אני אמרתי: בסדר."
   target:
     ar: "أنا قلت: منيح"
     heTranslit: "אַנַא אֻלְת: מְנִיח"
 - kind: say_he_to_ar
-  promptHe: למה לא?
+  promptHe: אני ראיתי את השוק
   target:
-    ar: ليش لأ؟
-    heTranslit: לֵיש לַאא?
+    ar: أنا شفت السوق
+    heTranslit: אַנַא שֻפְת אִסּוּא
+- kind: say_he_to_ar
+  promptHe: אנחנו ראינו את חיפה
+  target:
+    ar: إحنا شفنا حيفا
+    heTranslit: אִחְנַא שֻפְנַא חֵיפַא
 - kind: speak_respond
   questionAudio:
     ar: شو قال كريم؟

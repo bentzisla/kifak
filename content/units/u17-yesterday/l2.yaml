@@ -98,10 +98,17 @@ exercises:
     ar: أنا كتبت إيميل
     heTranslit: אַנַא כַּתַבְּת אִימֵיל
 - kind: say_he_to_ar
-  promptHe: אני אכלתי
+  promptHe: אני אכלתי חומוס
   target:
-    ar: أنا أكلت
-    heTranslit: אַנַא אַכַלְת
+    ar: أنا أكلت حمص
+    heTranslit: אַנַא אַכַלְת חֻמֻּצ
+- kind: type_translit
+  prompt:
+    ar: أنا درست مبارح
+    heTranslit: אַנַא דַרַסְת מְבַּארֵח
+  answers:
+  - אַנַא דַרַסְת מְבַּארֵח
+  - אנא דרסת מבארח
 - kind: what_would_you_say
   situationHe: רוצים לומר שביום שישי שעבר למדתם.
   options:
@@ -115,11 +122,6 @@ exercises:
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת רֻחְת עַלַא אִלְבֵּית
   answer: 1
   explainHe: ליום שישי שעבר אומרים {ar:الجمعة اللي فاتت}, ולאתמול אומרים {ar:مبارح}.
-- kind: say_he_to_ar
-  promptHe: אתמול היה יום חמישי
-  target:
-    ar: مبارح الخميس
-    heTranslit: מְבַּארֵח אִלְח'ַמִיס
 - kind: listen_select
   prompt: c.eljum3a_illi_fatat
   options:

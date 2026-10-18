@@ -46,13 +46,14 @@ exercises:
   - ar: إحنا أكلنا حمص
     heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
 - kind: listen_select
-  prompt: c.abl_shway
+  prompt: c.akal
   options:
-  - מחר
-  - אתמול בבוקר
-  - בערב
-  - לפני רגע
-  answer: 3
+  - אוכל
+  - הוא אכל
+  - הוא בישל
+  - הוא עבד
+  answer: 1
+  explainHe: "כשיש אחריו חומוס, זה פועל: הוא אכל."
 - kind: listen_type
   audio:
     ar: كريم اشتغل في حيفا.
@@ -87,21 +88,24 @@ exercises:
   - أكلنا
   - طبخت
   - حمص
-- kind: say_he_to_ar
-  promptHe: סמירה כתבה מכתב
-  target:
-    ar: سميرة كتبت رسالة
-    heTranslit: סַמִירַה כַּתְבַת רִסַאלֶה
 - kind: speak
   promptHe: אמרו בקול שכרים אכל חומוס.
   target:
     ar: كريم أكل حمص
     heTranslit: כַּרִים אַכַל חֻמֻּצ
 - kind: say_he_to_ar
-  promptHe: אני רוצה ללכת הביתה אחרי ההפסקה
+  promptHe: הם כתבו
   target:
-    ar: بدّي أروّح بعد الاستراحة.
-    heTranslit: בִּדִּי אַרַוֵּח בַּעְד אִלְאִסְתִרַאחַה.
+    ar: هم كتبوا
+    heTranslit: הֻמֶּה כַּתַבּוּ
+  alsoAccept:
+  - ar: كتبوا
+    heTranslit: כַּתַבּוּ
+- kind: say_he_to_ar
+  promptHe: אנחנו כתבנו מכתב
+  target:
+    ar: إحنا كتبنا رسالة
+    heTranslit: אִחְנַא כַּתַבְּנַא רִסַאלֶה
 - kind: speak_respond
   questionAudio:
     ar: شو عمل كريم؟
