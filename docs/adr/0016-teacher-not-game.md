@@ -1,10 +1,11 @@
-# ADR 0016 · Teacher, not game: what is added has to earn its place by learning
+# ADR 0016 · Teacher, not game: fun that teaches, nothing that only keeps you here
 
-- Status: **accepted**, **revised 2026-10-17**.
+- Status: **accepted**, **revised 2026-10-17 and 2026-10-18**.
   - Principle (Ben, 2026-10-16): "Many people criticize Duolingo for being more a game than a language learning app … This app must thrive to be the best digital teacher possible. Anything that's just for the 'game' feel or to make a user stay in the app for the XP, or the long streak and not for really feeling progress should not be there."
   - Revision (Ben, 2026-10-17): "Don't remove anything the app already has. Only take into account additional features to help users learn, or at most you can modify an existing feature." The first accepted version (PR #100) removed XP, the streak and the celebrations from the learner's screens; that is **withdrawn**. Every feature the app has today stays (§3). The principle governs what is **added**, and how an existing feature may be **modified**.
+  - Second revision (Ben, 2026-10-18): "I actually do want to add anything that would making the learning more fun and enjoyable, but without adding anything that is just there to make a user stay longer if it's not directly connected to making the app OBJECTIVELY BETTER as a language learning app." Fun and enjoyment are **welcome** when they make the learning better (§1 goal 4, §5); the blanket "not planned" for ADR 0002's game features is replaced by a case-by-case test (§5).
   - **Not built yet**: the additions are listed in [open-items.md](../open-items.md) I11.
-- Amends: [00-vision.md](../00-vision.md) §3 (new principle 9) and §4 (the gamification line, the Yossi persona); [01-product-spec.md](../01-product-spec.md) §4 (the "later" game features); [ADR 0002](0002-v1-reliability-first.md)'s "later" game features, which become "not planned" (§5). **Not** amended: [ADR 0001](0001-no-business-features.md), [ADR 0008](0008-retention-and-challenge.md) §5 (XP v2), [ADR 0010](0010-friend-day-chart-and-nudges.md) (friends' streak, XP and day chart).
+- Amends: [00-vision.md](../00-vision.md) §3 (new principle 9) and §4 (the gamification line, the Yossi persona); [01-product-spec.md](../01-product-spec.md) §4 (the "later" game features); [ADR 0002](0002-v1-reliability-first.md)'s "later" game features, each decided by the §5 test. **Not** amended: [ADR 0001](0001-no-business-features.md), [ADR 0008](0008-retention-and-challenge.md) §5 (XP v2), [ADR 0010](0010-friend-day-chart-and-nudges.md) (friends' streak, XP and day chart).
 
 ## Context
 
@@ -29,15 +30,18 @@ What already measures learning but is shown little: the weekly learning report (
 
 ### 1. The principle (vision §3, principle 9)
 
-**The app is a teacher, not a game.** Everything **added** to the app from now on (a feature, a screen element, a piece of copy) and every **modification** of an existing feature has to do at least one of these:
+**The app is a teacher, not a game, and a good teacher makes learning enjoyable.** Everything **added** to the app from now on (a feature, a screen element, a piece of copy) and every **modification** of an existing feature has to do at least one of these:
 
 1. make the learner **practise in a way that builds the skill**: retrieval from memory, spaced review, speaking aloud, understanding real speech, getting a correction they can use;
 2. show the learner **an honest picture of what they can now do, or what they are forgetting**, in terms of the language;
-3. help them **come back to practise regularly** (spacing is learning), without pressure or guilt.
+3. help them **come back to practise regularly** (spacing is learning), without pressure or guilt;
+4. make the learning **more fun and enjoyable in a way that makes it better**: the learner practises more of the right thing, pays more attention, remembers better, or feels the progress that is really there (stories, characters, humour, playful exercises, satisfying feedback on a real success).
 
-A new feature whose main effect is time in the app, points or collecting is not built. **Nothing the app already has is removed** on these grounds; an existing feature may be modified so that it also teaches or informs.
+**The test** for anything new: *with time-in-app taken out of the picture, does this make the app objectively better as a language-learning app?* If its only effect is that the learner stays longer, opens the app more, or protects a number, it is not built (§5 lists what fails). Fun is not suspect; fun that is disconnected from the learning is.
 
-Every new ADR and feature brief states in one line which of 1–3 it serves. A reviewer rejects a new feature that cannot name one.
+**Nothing the app already has is removed** on these grounds; an existing feature may be modified so that it also teaches, informs or delights in a way that serves the learning.
+
+Every new ADR and feature brief states in one line which of 1–4 it serves. A reviewer rejects a new feature that cannot name one, or that names 4 without saying what it improves in the learning.
 
 ### 2. Language measures, added beside the existing numbers
 
@@ -69,9 +73,21 @@ New measures, computed from data the app already has (pure functions in `package
 - **Your own voice over time**: the recording of each unit's final `speak_respond` is kept **on the device only** (never synced, deleted with "reset progress"), and Profile can play an early one next to a recent one.
 - **Unit milestone**: finishing a unit or a checkpoint also says what the learner can now do ("you can now order food and ask the price") and plays the unit's best sentence, in addition to what those screens already show.
 
-### 5. New game features are not planned
+### 5. Fun that teaches, and what still fails
 
-From ADR 0002's "later" list, achievements, crowns/legendary levels, timed challenges, streak freeze and repair, and confetti/Rive celebrations move to **not planned**: as new features they fail §1. Leagues and gems were already out (ADR 0001). This removes nothing the app has.
+ADR 0002's "later" game features, and similar ideas, are decided one by one by the §1 test. Each still needs its own brief or ADR before it is built.
+
+| Idea | Decision | Why |
+|---|---|---|
+| Illustrated characters (Samira, Abu Samir, Judy…) in dialogues, stories and feedback; light animation where performance allows | **Welcome** | A cast with faces gives the language a context to hang on and makes stories worth following. ADR 0002's Rive performance caveat stays. |
+| Sound effects on right / wrong / lesson end (optional, off with the audio switch) | **Welcome** | Instant, pleasant confirmation of a real answer; it is information. |
+| Celebrations (confetti, animation) | **Welcome at real learning moments**: finishing a unit, passing a checkpoint, first spoken conversation, a story understood | Marks progress that is there. Not for logging in or protecting a number. |
+| Achievements | **Welcome as ability milestones only** ("first conversation with Abu Samir", "100 words you can say", "a whole story without a mistake") | They name what the learner can do. Badges for days, XP or app opens fail the test. |
+| Timed challenges | **Welcome as fluency drills**: answer fast from memory, no penalty for slowness, tied to the challenge engine's latency grades | Retrieval speed is automaticity, which is what conversation needs. |
+| Crowns / legendary levels | **Welcome only as a mastery challenge**: replay a unit from memory without hints or transliteration | Harder retrieval is better practice; a crown to collect is not. |
+| Playful exercise forms (unscramble a conversation, listening mini-games with minimal pairs, speed listening, a role-play with a character) | **Welcome** | Variety and play that are still retrieval, listening or speaking. |
+| Streak freeze / repair | **Not built** | Its only effect is protecting a number. |
+| Leagues, gems, loot, random rewards, collecting for its own sake, artificial scarcity, guilt or pressure notifications | **Not built** | Retention mechanics; leagues and gems are also excluded by ADR 0001. |
 
 ### 6. Copy
 
@@ -81,6 +97,7 @@ New copy speaks in language terms (what you can say, what is fading). Existing c
 
 - Nothing is removed and nothing migrates. XP, the streak, the daily goal, the celebrations and the friend numbers stay as they are, in the data and on the screens.
 - New pure functions in core (language measures, practice calendar) and new UI blocks on Lesson Complete, the Learn goal ring and Profile; local-only storage for the unit recordings.
+- The §5 "welcome" items are candidates, not commitments: each gets a brief (or an ADR where it changes scope) that names its §1 goal and what it improves.
 - [01-product-spec.md](../01-product-spec.md), [03-design-system.md](../03-design-system.md) and the `docs/screens/` pages for Lesson Complete, Learn and Profile are updated in the PR that builds each addition.
 - Implementation is one package per area (Lesson Complete; Learn and Profile; friends; recordings), each with a version bump and phone install per the release rule.
 
@@ -88,11 +105,13 @@ New copy speaks in language terms (what you can say, what is fading). Existing c
 
 - **Remove XP, the streak and the celebrations from the learner's screens** (the first accepted version, 2026-10-17). Withdrawn by Ben the same day: the app keeps everything it has; learning value is added, not swapped in.
 - **Delete XP and the streak from the data model.** Breaks sync events, the Worker's friend rows and history.
+- **No new game features at all** (the first revision's §5, 2026-10-17). Replaced on 2026-10-18 by the case-by-case test: fun that makes the learning better is wanted.
 
-## 7. Decisions (Ben, 2026-10-17, after the revision)
+## 7. Decisions (Ben, 2026-10-17 and 2026-10-18)
 
 1. **The streak stays on every screen it is on today**; the practice calendar is added beside it on Profile.
 2. **The daily goal stays** (minutes, measured in XP, adaptive); the ring gains a line saying in words what is waiting.
 3. **Friends keep** streak, longest streak, total XP and the XP bars; practice days this week are added.
 4. **The learner's own recordings count as progress**, on the device only (§4).
 5. **The Yossi persona** ([00-vision.md](../00-vision.md) §2) needs "fast, visible progress, streaks and slang".
+6. **Fun is welcome when it makes the learning better** (2026-10-18): §1 goal 4 and the §5 table; anything whose only effect is keeping the learner in the app is not built.
