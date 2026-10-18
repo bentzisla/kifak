@@ -65,18 +65,6 @@ exercises:
   - ar: دغري
     heTranslit: דְע'רִי
   answer: 0
-- kind: what_would_you_say
-  situationHe: אתם מחפשים את התחנה ורוצים לשאול איפה היא.
-  options:
-  - ar: وين المحطّة؟
-    heTranslit: וֵין אִלְמַחַטַּה?
-  - ar: وين البنك؟
-    heTranslit: וֵין אִלְבַּנְכּ?
-  - ar: أنا هون
-    heTranslit: אַנַא הוֹן
-  - ar: وبعدين يمين
-    heTranslit: וּבַּעְדֵין יַמִין
-  answer: 0
 - kind: tile_build
   promptHe: בבקשה, איפה התחנה? (פונים לכרים)
   answer:
@@ -95,6 +83,11 @@ exercises:
   - يمين
   - بعيد
   - هون
+- kind: say_he_to_ar
+  promptHe: תודה רבה
+  target:
+    ar: شكرا كتير
+    heTranslit: שֻכְּרַן כְּתִיר
 - kind: tile_build
   promptHe: המסעדה לא רחוקה
   answer:
@@ -113,6 +106,16 @@ exercises:
   - هون
   - الشارع
   - بعيد
+- kind: say_he_to_ar
+  promptHe: הבית קרוב לשוק
+  target:
+    ar: البيت قريب من السوق
+    heTranslit: אִלְבֵּית אַרִיב מִן אִסּוּא
+- kind: say_he_to_ar
+  promptHe: איפה בית המרקחת?
+  target:
+    ar: وين الصيدلية؟
+    heTranslit: וֵין אִצַּיְדַלִיֶּה?
 - kind: speak_respond
   questionAudio:
     ar: وين البنك؟

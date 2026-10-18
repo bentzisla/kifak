@@ -155,6 +155,11 @@ exercises:
   - أرتاح
   - تخت
   explainHe: "{ar:أشوف} אחרי {ar:بدّي} זה לראות. {ar:شفت} זה עבר."
+- kind: say_he_to_ar
+  promptHe: יש לי תור אצל הרופא
+  target:
+    ar: عندي موعد عند الدكتور
+    heTranslit: עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹר
 - kind: tile_build
   promptHe: אמרו שאתם רוצים לנוח.
   answer:
@@ -164,6 +169,18 @@ exercises:
   - أشوف
   - دكتور
   - سخونة
+- kind: say_he_to_ar
+  promptHe: אני {עייף|עייפה}
+  target:
+    ar: أنا تعبان. / أنا تعبانة.
+    heTranslit: אַנַא תַּעְבַּאן. / אַנַא תַּעְבַּאנֶה.
+    byGender:
+      m:
+        ar: أنا تعبان.
+        heTranslit: אַנַא תַּעְבַּאן.
+      f:
+        ar: أنا تعبانة.
+        heTranslit: אַנַא תַּעְבַּאנֶה.
 - kind: what_would_you_say
   situationHe: אתם עייפים עכשיו, בבית. אמרו שאתם רוצים לנוח.
   options:
@@ -176,3 +193,8 @@ exercises:
   - ar: عندي سخونة
     heTranslit: עִנְדִי סֻח'וּנֶה
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אני אבוא מחר
+  target:
+    ar: رح أجي بكرا
+    heTranslit: רַח אַגִ'י בֻּכְּרַא

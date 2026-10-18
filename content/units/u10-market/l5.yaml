@@ -225,3 +225,18 @@ exercises:
       ar: كيس
       heTranslit: כִּיס
     he: שקית
+- kind: say_he_to_ar
+  promptHe: יש לי עשרים שקלים
+  target:
+    ar: عندي عشرين شيكل
+    heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
+- kind: say_he_to_ar
+  promptHe: כמה עולה הקילו?
+  target:
+    ar: قدّيش الكيلو؟
+    heTranslit: אַדֵּיש אִלְכִּילוֹ?
+- kind: say_he_to_ar
+  promptHe: זה יקר. יש יותר זול?
+  target:
+    ar: هاد غالي. في أرخص؟
+    heTranslit: הַאד ע'ַאלִי. פִי אַרְחַ'צ?

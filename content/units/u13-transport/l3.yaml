@@ -54,22 +54,6 @@ exercises:
     heTranslit: וַאְאֵף הוֹן
   - ar: اطلع على الباص
     heTranslit: אִטְלַע עַלַא אִלְבַּאס
-- kind: listen_select
-  prompt: c.waqqif_hon
-  options:
-  - עצור כאן
-  - עלה
-  - רד
-  - מערב
-  answer: 0
-- kind: listen_select
-  prompt: w.gharb
-  options:
-  - שמאל
-  - ימין
-  - מערב
-  - מאחורי
-  answer: 2
 - kind: listen_type
   audio:
     ar: اطلع على الباص.
@@ -97,6 +81,11 @@ exercises:
   - اطلع
   - سيّارة
   - ورا
+- kind: say_he_to_ar
+  promptHe: קרוב מכאן?
+  target:
+    ar: قريب من هون؟
+    heTranslit: אַרִיב מִן הוֹן?
 - kind: tile_build
   promptHe: כרים נוהג. בקשו ממנו לעצור מול הבנק, בנימוס.
   answer:
@@ -106,11 +95,28 @@ exercises:
   - انزل
   - يمين
   - تكسي
+- kind: say_he_to_ar
+  promptHe: אני {הולך|הולכת} לחיפה
+  target:
+    ar: أنا رايح على حيفا. / أنا رايحة على حيفا.
+    heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא. / אַנַא רַאיְחַה עַלַא חֵיפַא.
+    byGender:
+      m:
+        ar: أنا رايح على حيفا.
+        heTranslit: אַנַא רַאיֵח עַלַא חֵיפַא.
+      f:
+        ar: أنا رايحة على حيفا.
+        heTranslit: אַנַא רַאיְחַה עַלַא חֵיפַא.
 - kind: speak
   promptHe: "אמרו: מערב."
   target:
     ar: غرب
     heTranslit: ע'ַרְבּ
+- kind: say_he_to_ar
+  promptHe: איך מגיעים לתחנה?
+  target:
+    ar: كيف بوصل للمحطّة؟
+    heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
 - kind: speak_respond
   questionAudio:
     ar: بالباص؟ المحطّة مش بعيد.

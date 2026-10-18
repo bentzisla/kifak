@@ -149,3 +149,18 @@ exercises:
   - ar: ما بعرف
     heTranslit: מַא בַּעְרֵף
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אני {מדבר|מדברת} קצת ערבית
+  target:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+- kind: say_he_to_ar
+  promptHe: אני עושה ספורט
+  target:
+    ar: بلعب رياضة
+    heTranslit: בִּלְעַב רִיַאצַ'ה
+- kind: say_he_to_ar
+  promptHe: יש לי טלפון
+  target:
+    ar: عندي تلفون
+    heTranslit: עִנְדִי תִלִפוֹן

@@ -110,21 +110,25 @@ exercises:
   - صيدلية
   - سخونة
   - برد
+- kind: say_he_to_ar
+  promptHe: אני {חולה|חולה}
+  target:
+    ar: أنا مريض. / أنا مريضة.
+    heTranslit: אַנַא מַרִיץ'. / אַנַא מַרִיצַ'ה.
+    byGender:
+      m:
+        ar: أنا مريض.
+        heTranslit: אַנַא מַרִיץ'.
+      f:
+        ar: أنا مريضة.
+        heTranslit: אַנַא מַרִיצַ'ה.
 - kind: speak
   promptHe: אמרו שיש לכם חום.
   target:
     ar: عندي سخونة
     heTranslit: עִנְדִי סֻח'וּנֶה
-- kind: translate_select
-  promptHe: אצל הרופא
-  options:
-  - ar: عند الدكتور
-    heTranslit: עִנְד אִדֹּכְּתוֹר
-  - ar: عند الدكتورة
-    heTranslit: עִנְד אִדֹּכְּתוֹרַה
-  - ar: عندي سخونة
-    heTranslit: עִנְדִי סֻח'וּנֶה
-  - ar: عندي برد
-    heTranslit: עִנְדִי בַּרְד
-  answer: 0
-  explainHe: "הרופא זכר: {ar:عند الدكتور}. אצל רופאה: {ar:عند الدكتورة}."
+- kind: say_he_to_ar
+  promptHe: איפה בית המרקחת?
+  target:
+    ar: وين الصيدلية؟
+    heTranslit: וֵין אִצַּיְדַלִיֶּה?

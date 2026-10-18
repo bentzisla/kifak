@@ -70,13 +70,11 @@ exercises:
   - נייד
   - מקום
   answer: 0
-- kind: type_translit
-  prompt:
-    ar: جوّال
-    heTranslit: ג'ַוַּאל
-  answers:
-  - ג'וואל
-  - ג'ַוַּאל
+- kind: say_he_to_ar
+  promptHe: יש שירותים?
+  target:
+    ar: في حمّام؟
+    heTranslit: פִי חַמַּאם?
 - kind: tile_build
   promptHe: אין לי עודף
   explainHe: 'ما לפני عندي: ما عندي = אין לי. אותו עיקרון כמו ما بدّي.'
@@ -97,6 +95,11 @@ exercises:
   - عندي
   - فكّة
   - جوّال
+- kind: say_he_to_ar
+  promptHe: אני רוצה רק קפה
+  target:
+    ar: بدّي قهوة بس
+    heTranslit: בִּדִּי אַהְוֶה בַּס
 - kind: speak_respond
   questionAudio:
     ar: عندَك وقت؟ / عندِك وقت؟

@@ -88,6 +88,11 @@ exercises:
     arVocalized: لَأ
     heTranslit: לַאא
   answer: 0
+- kind: say_he_to_ar
+  promptHe: ערב טוב
+  target:
+    ar: مسا الخير
+    heTranslit: מַסַא אִלְח'ֵיר
 - kind: what_would_you_say
   explainHe: "נפרדים ב{ar:مع السلامة}. {ar:صباح الخير} ו{ar:أهلين} הן ברכות פתיחה."
   situationHe: "{אתה|את} {עוזב|עוזבת} את בית הקפה."
@@ -103,6 +108,18 @@ exercises:
     arVocalized: آه
     heTranslit: אַהּ
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אהלן גם {לך|לך}
+  target:
+    ar: أهلا فيك / فيكِ
+    heTranslit: אַהְלַן פִיכּ / פִיכִּי
+    byGender:
+      m:
+        ar: أهلا فيك
+        heTranslit: אַהְלַן פִיכּ
+      f:
+        ar: أهلا فيكِ
+        heTranslit: אַהְלַן פִיכִּי
 - kind: speak_respond
   questionAudio:
     ar: كيفك؟
@@ -134,6 +151,11 @@ exercises:
     arVocalized: الله يِسْلَمِك
     heTranslit: אַלְלַה יְסַלְמִכּ
   promptHe: סמירה אומרת לך "תודה" (يسلمو). ענו.
+- kind: say_he_to_ar
+  promptHe: הכל בסדר, ברוך השם
+  target:
+    ar: كلّه تمام، الحمد لله
+    heTranslit: כֻּלּוֹ תַמַאם, אִלְחַמְדִלְלַה
 - kind: speak_respond
   questionAudio:
     ar: أهلا وسهلا

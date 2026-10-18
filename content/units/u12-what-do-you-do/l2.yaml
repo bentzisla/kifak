@@ -106,13 +106,6 @@ exercises:
   target:
     ar: بحكي عربيّ شوي
     heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
-- kind: type_translit
-  prompt:
-    ar: إنجليزيّ
-    heTranslit: אִנְגְּלִיזִי
-  answers:
-  - אִנְגְּלִיזִי
-  - אינגליזי
 - kind: what_would_you_say
   situationHe: שואלים אם {אתה|את} {מדבר|מדברת} ערבית. {אתה|את} {מדבר|מדברת} רק קצת. ענו בכנות.
   explainHe: "התשובה הנכונה כאן היא {ar:بحكي عربيّ شوي} (אני מדבר קצת ערבית), ולא {ar:عربيّة}."
@@ -126,3 +119,13 @@ exercises:
   - ar: شو بتشتغل؟
     heTranslit: שוּ בְּתִשְתְע'ֵל?
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אני {מדבר|מדברת} ערבית
+  target:
+    ar: بحكي عربيّ.
+    heTranslit: בַּחְכִּי עַרַבִּי.
+- kind: say_he_to_ar
+  promptHe: אני מחיפה, ואתה? (פונים לגבר)
+  target:
+    ar: أنا من حيفا، وإنتَ؟
+    heTranslit: אַנַא מִן חֵיפַא, וּאִנְתַ?

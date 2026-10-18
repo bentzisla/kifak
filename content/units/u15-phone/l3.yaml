@@ -44,15 +44,6 @@ exercises:
   - ar: رنّ عليّ.
     heTranslit: רִנּ עַלַיּ.
 - kind: listen_select
-  prompt: w.sura
-  options:
-  - צורה
-  - תמונה
-  - קול
-  - הודעה
-  answer: 1
-  explainHe: "{ar:صورة} = תמונה, לא צורה."
-- kind: listen_select
   prompt: w.watsab
   options:
   - אימייל
@@ -95,11 +86,21 @@ exercises:
   - صورة
   - شبكة
   explainHe: "{ar:ردّ على التلفون} = ענה לטלפון. {ar:جاوب} עונה על שאלה, לא על טלפון."
+- kind: say_he_to_ar
+  promptHe: אדבר איתך אחר כך (פונים לגבר)
+  target:
+    ar: بحكيك بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
 - kind: speak
   promptHe: בקשו מכרים (גבר) לשלוח את התמונה.
   target:
     ar: ابعتلي الصورة.
     heTranslit: אִבְּעַתְלִי אִצּוּרַה.
+- kind: say_he_to_ar
+  promptHe: יש לה נייד
+  target:
+    ar: عندها جوّال
+    heTranslit: עִנְדְהַא ג'ַוַּאל
 - kind: speak_respond
   questionAudio:
     ar: الخطّ مشغول.

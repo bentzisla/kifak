@@ -137,6 +137,11 @@ exercises:
       f:
         ar: أنا رايحة على حيفا.
         heTranslit: אַנַא רַאיְחַה עַלַא חֵיפַא.
+- kind: say_he_to_ar
+  promptHe: אני רוצה לנסוע באוטובוס
+  target:
+    ar: بدّي أروح بالباص.
+    heTranslit: בִּדִּי אַרוּח בִּלְבַּאס.
 - kind: type_translit
   prompt:
     ar: رايح على حيفا
@@ -144,6 +149,11 @@ exercises:
   answers:
   - רַאיֵח עַלַא חֵיפַא
   - ראיח עלא חיפא
+- kind: say_he_to_ar
+  promptHe: איפה התחנה?
+  target:
+    ar: وين المحطّة؟
+    heTranslit: וֵין אִלְמַחַטַּה?
 - kind: what_would_you_say
   situationHe: אתם רוצים לדעת לאן כרים הולך. שאלו אותו. כרים גבר.
   explainHe: לכרים, גבר, אומרים {ar:وين رايح؟}.

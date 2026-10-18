@@ -98,6 +98,11 @@ exercises:
   - بدّك
   - شوي
   - شاي
+- kind: say_he_to_ar
+  promptHe: אני מירושלים
+  target:
+    ar: أنا من القدس
+    heTranslit: אַנַא מִן אִלְאֻדְס
 - kind: tile_build
   promptHe: סמירה רוצה חלב
   answer:
@@ -107,6 +112,11 @@ exercises:
   - بدّو
   - قهوة
   - كمان
+- kind: say_he_to_ar
+  promptHe: תודה רבה
+  target:
+    ar: شكرا كتير
+    heTranslit: שֻכְּרַן כְּתִיר
 - kind: tile_build
   promptHe: אני לא רוצה כלום
   explainHe: 'شي = "משהו", ולכן ما بدّي شي = "אני לא רוצה שום דבר". אין כאן מילה נפרדת ל"כלום".'
@@ -117,6 +127,11 @@ exercises:
   - بدّو
   - شكرا
   - كتير
+- kind: say_he_to_ar
+  promptHe: רוצה סוכר, כרים? (פונים לגבר)
+  target:
+    ar: بدّك سكّر يا كريم؟
+    heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
 - kind: speak
   target:
     ar: بدّي قهوة، ما بدّي سكّر

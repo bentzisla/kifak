@@ -47,22 +47,6 @@ exercises:
     heTranslit: יַלַּא, בִּכַּפִּי
   - ar: في أرخص؟
     heTranslit: פִי אַרְחַ'צ?
-- kind: listen_select
-  prompt: c.fi_arkhas
-  options:
-  - יש יותר זול?
-  - מספיק
-  - יאללה
-  - כמה הקילו?
-  answer: 0
-- kind: listen_select
-  prompt: c.bikaffi
-  options:
-  - יקר
-  - זול
-  - מספיק
-  - יאללה
-  answer: 2
 - kind: tile_build
   promptHe: יאללה, מספיק
   answer:
@@ -95,6 +79,16 @@ exercises:
   answers:
   - في أرخص؟
   - في أرخص
+- kind: say_he_to_ar
+  promptHe: המיץ זול
+  target:
+    ar: العصير رخيص
+    heTranslit: אִלְעַצִיר רְח'ִיץ
+- kind: say_he_to_ar
+  promptHe: "{תן|תני} לי לימון אחד"
+  target:
+    ar: أعطيني حبّة ليمون.
+    heTranslit: אַעְטִינִי חַבֵּה לֵימוּן.
 - kind: speak
   promptHe: "אמרו בקול: יש יותר זול?"
   target:

@@ -63,21 +63,6 @@ exercises:
   - مرحبا
   - منيح
   - لأ
-- kind: type_translit
-  prompt:
-    ar: منيح / منيحة
-    arVocalized: مْنيح / مْنيحة
-    heTranslit: מְנִיח / מְנִיחַה
-    byGender:
-      m:
-        ar: منيح
-        heTranslit: מְנִיח
-      f:
-        ar: منيحة
-        heTranslit: מְנִיחַה
-  answers:
-  - מניח
-  - מְנִיח
 - kind: tile_build
   explainHe: "גבר אומר {ar:منيح} ואישה אומרת {ar:منيحة} — לפי מי שמדבר. בעברית {b:אני בסדר} לא משתנה, בערבית כן."
   promptHe: אני בסדר, ברוך השם
@@ -106,6 +91,11 @@ exercises:
 - kind: speak
   target: *id002
   promptHe: 'ענו: אני בסדר, ברוך השם'
+- kind: say_he_to_ar
+  promptHe: להתראות
+  target:
+    ar: مع السلامة
+    heTranslit: מַע אִסַּלַאמֶה
 - kind: tile_build
   promptHe: מצוין, ברוך השם
   answer:
@@ -136,3 +126,8 @@ exercises:
   - ar: لأ يا سميرة
     heTranslit: לַאא יַא סַמִירַה
   answer: 0
+- kind: say_he_to_ar
+  promptHe: מצוין, ברוך השם
+  target:
+    ar: تمام، الحمد لله
+    heTranslit: תַמַאם, אִלְחַמְדִלְלַה

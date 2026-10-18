@@ -147,6 +147,11 @@ exercises:
   - إيميل
   - تلفون
   - مفتاح
+- kind: say_he_to_ar
+  promptHe: הקו תפוס
+  target:
+    ar: الخطّ مشغول.
+    heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
 - kind: tile_build
   promptHe: בקשו מכרים (גבר) לראות את התמונה.
   answer:
@@ -156,6 +161,11 @@ exercises:
   - رسالة
   - نمرة
   - دوشة
+- kind: say_he_to_ar
+  promptHe: שלח לי את המספר (פונים לגבר)
+  target:
+    ar: ابعتلي النمرة.
+    heTranslit: אִבְּעַתְלִי אִנֻּמְרַה.
 - kind: what_would_you_say
   situationHe: כרים (גבר) רוצה לדבר עכשיו. אמרו שלא עכשיו, ושתדברו איתו אחר כך.
   options:
@@ -168,3 +178,8 @@ exercises:
   - ar: بدّي قهوة.
     heTranslit: בִּדִּי אַהְוֶה.
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אני אבוא בשלוש
+  target:
+    ar: رح أجي الساعة ثلاثة
+    heTranslit: רַח אַגִ'י אִסַּאעַה תַלַאתֶה

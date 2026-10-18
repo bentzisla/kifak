@@ -89,14 +89,11 @@ exercises:
       - اسمها
       - اسمي
       - هاد
-  - kind: type_translit
-    prompt:
-      ar: اسمو سامر
-      heTranslit: אִסְמוֹ סַאמֵר
-    answers:
-      - 'אסמו סאמר'
-      - 'אִסְמוֹ סַאמֵר'
-      - 'אסמו סמר'
+  - kind: say_he_to_ar
+    promptHe: זה אחי
+    target:
+      ar: هاد أخوي
+      heTranslit: הַאד אַח'וּי
   - kind: speak
     target:
       ar: شو اسمو؟
@@ -107,3 +104,15 @@ exercises:
       ar: اسمها ليلى
       heTranslit: אִסְמְהַא לֵילַא
     promptHe: "אמרו: שמה לילא"
+  - kind: say_he_to_ar
+    promptHe: מה {שמך|שמך}?
+    target:
+      ar: شو اسمَك؟ / شو اسمِك؟
+      heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
+      byGender:
+        m:
+          ar: شو اسمَك؟
+          heTranslit: שוּ אִסְמַכּ?
+        f:
+          ar: شو اسمِك؟
+          heTranslit: שוּ אִסְמִכּ?

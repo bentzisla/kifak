@@ -98,6 +98,11 @@ exercises:
   - عكّا
   - طالب
   - اسمي
+- kind: say_he_to_ar
+  promptHe: אני מנצרת
+  target:
+    ar: أنا من الناصرة
+    heTranslit: אַנַא מִן אִנַּאצְרַה
 - kind: tile_build
   explainHe: "גבר: {ar:طالب}, אישה: {ar:طالبة} — הנקבה מקבלת ـة. אין {b:להיות}, לכן {ar:أنا طالب} בלי פועל."
   promptHe: אני {סטודנט|סטודנטית}
@@ -125,6 +130,11 @@ exercises:
   - القدس
   - طالب
   - اسمي
+- kind: say_he_to_ar
+  promptHe: לא רע, ברוך השם
+  target:
+    ar: مش بطّال، الحمد لله
+    heTranslit: מִש בַּטַּאל, אִלְחַמְדִלְלַה
 - kind: speak_respond
   questionAudio:
     ar: من وين إنتَ؟ / من وين إنتِ؟

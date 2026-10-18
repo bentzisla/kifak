@@ -73,6 +73,18 @@ exercises:
   - עכו
   - שלום
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אני {בסדר|בסדר}, ברוך השם
+  target:
+    ar: منيح، الحمد لله
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+    byGender:
+      m:
+        ar: منيح، الحمد لله
+        heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+      f:
+        ar: منيحة، الحمد لله
+        heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
 - kind: type_translit
   prompt:
     ar: عكّا
@@ -85,6 +97,11 @@ exercises:
     ar: أنا من الناصرة
     heTranslit: אַנַא מִן אִנַּאצְרַה
   promptHe: 'אמרו: אני מנצרת'
+- kind: say_he_to_ar
+  promptHe: נעים מאוד
+  target:
+    ar: تشرّفنا
+    heTranslit: תְשַׁרַּפְנַא
 - kind: tile_build
   explainHe: "פונים לאישה ב־{ar:إنتِ} (ـِ), ואחרי השאלה אפשר להוסיף את שמה עם {ar:يا}: {ar:يا سميرة}. גם בלי השם התשובה נכונה."
   promptHe: סמירה הציגה את עצמה. שאלו אותה מאיפה היא
