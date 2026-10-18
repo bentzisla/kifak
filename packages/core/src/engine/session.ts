@@ -198,7 +198,8 @@ export interface QueueEntry {
  * Accumulated per-item outcome across all attempts in this session. `wrong` (again) and `almost` (hard) come from
  * an exercise that is the item's whole text; `weak` (hard) from a sentence the item only occurs in, which was
  * missed or almost right without the diff blaming this item; `slow` (hard) and `easy` come from answer latency.
- * Precedence: wrong > almost / weak / slow > easy > good (no flag).
+ * `recall` / `recognized` say what kind of exercise answered the item right (ADR 0019 §3, `EVIDENCE_OF_KIND`).
+ * Precedence: wrong > almost / weak / slow > easy > recall (good) > recognized only (hard) > neither (good).
  */
 export interface ItemOutcome {
   wrong: boolean;
@@ -208,6 +209,10 @@ export interface ItemOutcome {
   slow: boolean;
   /** A first-try correct production answer much faster than the median: FSRS `easy` when nothing else is flagged. */
   easy: boolean;
+  /** ADR 0019 §3: a recall exercise (tiles, typing, saying it from the Hebrew, dictation, a spoken reply) answered the item right. */
+  recall?: boolean;
+  /** ADR 0019 §3: a recognition exercise (a choice, a match, a gap) answered the item right; `hard` unless recall evidence exists. */
+  recognized?: boolean;
   /** ADR 0018 §2: why the item's first wrong first try was wrong. Absent when it was never wrong on a first try (or no reason could be told). */
   mistake?: Mistake;
   /** ADR 0018 §3: a first-try correct choice whose wrong options held this confusion partner of the item. */
@@ -403,6 +408,33 @@ export function progress(state: SessionState, intra = 0): number {
 
 const NO_OUTCOME: ItemOutcome = { wrong: false, almost: false, weak: false, slow: false, easy: false };
 
+/**
+ * What a correct answer says about an item (ADR 0019 §3). `recall`: the learner produced the Arabic (or its sound) without
+ * seeing it; `recognition`: the learner picked or matched it among options; `repetition`: the answer was on screen
+ * (`speak` shows and plays the Arabic, `type_translit` shows it), so a right answer is no evidence at all. A wrong
+ * answer is evidence in every kind. A kind missing here counts as recall (dialogue lines and story checks go by their task).
+ */
+export type Evidence = 'recall' | 'recognition' | 'repetition';
+export const EVIDENCE_OF_KIND: Partial<Record<Exercise['kind'], Evidence>> = {
+  listen_select: 'recognition',
+  read_select: 'recognition',
+  translate_select: 'recognition',
+  what_would_you_say: 'recognition',
+  fill_gap: 'recognition',
+  match_pairs: 'recognition',
+  tile_build_he: 'recognition',
+  speak: 'repetition',
+  type_translit: 'repetition',
+};
+const LINE_EVIDENCE: Record<string, Evidence> = { select: 'recognition', speak: 'recall', tile_build: 'recall' };
+
+function markEvidence(outcomes: Record<ItemId, ItemOutcome>, ids: readonly ItemId[], evidence: Evidence): Record<ItemId, ItemOutcome> {
+  if (evidence === 'repetition') return outcomes;
+  const next = { ...outcomes };
+  for (const id of ids) next[id] = { ...(next[id] ?? NO_OUTCOME), ...(evidence === 'recall' ? { recall: true } : { recognized: true }) };
+  return next;
+}
+
 function markItems(
   outcomes: Record<ItemId, ItemOutcome>,
   ids: readonly ItemId[],
@@ -441,6 +473,7 @@ function markLatency(
 /**
  * Whole-text items first (their rules are exact), then the items inside the sentence that were not already graded.
  * `latency` (only ever given for a first-try correct answer) flags every item the exercise credited.
+ * `evidence` (ADR 0019 §3): a right answer of a repetition kind credits nothing; recall and recognition mark the items.
  */
 function markExercise(
   outcomes: Record<ItemId, ItemOutcome>,
@@ -449,9 +482,12 @@ function markExercise(
   result: Pick<CheckResult, 'verdict' | 'diff'>,
   ctx: AnswerContext,
   latency?: LatencyFlag,
+  evidence: Evidence = 'recall',
 ): Record<ItemId, ItemOutcome> {
+  if (evidence === 'repetition' && result.verdict !== 'wrong') return outcomes;
   const credit = constituentCredit(texts, result, ctx, whole);
-  const marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
+  let marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
+  if (result.verdict === 'correct') marked = markEvidence(marked, [...whole, ...credit.good], evidence);
   return latency && result.verdict === 'correct' ? markLatency(marked, [...whole, ...credit.good], latency) : marked;
 }
 
@@ -472,7 +508,8 @@ function recordItems(
       const line = exercise.lines[c.line];
       const checkResult = result.lines?.[i];
       if (!line || !checkResult) return;
-      out = markExercise(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], checkResult, ctx);
+      const evidence: Evidence = line.check?.kind === 'build' ? 'recall' : 'recognition';
+      out = markExercise(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], checkResult, ctx, undefined, evidence);
     });
     return out;
   }
@@ -487,6 +524,8 @@ function recordItems(
         [constituentTextOfDialogueLine(line, ctx.addressGender)],
         lineResult.retried ? { verdict: 'almost' } : lineResult,
         ctx,
+        undefined,
+        LINE_EVIDENCE[line.userTask ?? ''] ?? 'recall',
       );
     });
     return out;
@@ -496,7 +535,7 @@ function recordItems(
     let out = outcomes;
     exercise.pairs.forEach((pair, i) => {
       const v: Verdict = result.verdict === 'wrong' && (!missed || missed.includes(i)) ? 'wrong' : 'correct';
-      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx, latency);
+      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx, latency, 'recognition');
     });
     return out;
   }
@@ -511,6 +550,7 @@ function recordItems(
     hardOnly ? { verdict: 'almost' } : result,
     ctx,
     hardOnly ? undefined : latency,
+    EVIDENCE_OF_KIND[exercise.kind] ?? 'recall',
   );
 }
 

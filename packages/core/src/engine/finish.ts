@@ -150,8 +150,19 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
   const storyRight = Object.values(state.firstTryInfo).reduce((n, info) => n + (info.checks?.filter((c) => c.verdict !== 'wrong').length ?? 0), 0);
   const firstTryCorrect = Object.values(state.firstTry).filter((v) => v !== 'wrong').length + storyRight;
   const accuracy = graded === 0 ? 1 : firstTryCorrect / graded;
+  // ADR 0019 §3: an item only recognised (never recalled) in the session is `hard`, except a new item of this lesson,
+  // whose first exposure is its intro card (ADR 0008 §1).
+  const newHere = new Set(lesson.newItems);
   const itemGrades = Object.entries(state.itemOutcomes).map(([itemId, o]): ItemGrade => {
-    const grade: Grade = o.wrong ? 'again' : o.almost || o.weak || o.slow ? 'hard' : o.easy ? 'easy' : 'good';
+    const grade: Grade = o.wrong
+      ? 'again'
+      : o.almost || o.weak || o.slow
+        ? 'hard'
+        : o.easy
+          ? 'easy'
+          : o.recall || !o.recognized || newHere.has(itemId)
+            ? 'good'
+            : 'hard';
     return {
       itemId,
       grade,
