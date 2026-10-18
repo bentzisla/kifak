@@ -9,6 +9,7 @@ import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { Prompt } from '../components/Prompt';
 import { RecallFlow, SpeakFlow } from '../components/SpeakFlow';
+import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
 import { GlossableHebrew } from '../components/WordGloss';
 import { lexiconMeaning } from '../text';
 import type { ExerciseProps } from '../types';
@@ -34,8 +35,8 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
         expected={[target.ar]}
         disabled={disabled}
         onCantSpeak={onCantSpeak}
-        onSelfOk={() => onAnswerChange({ kind: 'self', ok: true })}
-        onStt={(transcript) => onAnswerChange({ kind: 'stt', transcript })}
+        onSelfOk={(priorMisses) => onAnswerChange(selfOkAnswer(priorMisses))}
+        onStt={(transcript, priorMisses) => onAnswerChange(sttAnswer(transcript, priorMisses))}
       />
     </View>
   );
@@ -127,8 +128,8 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
         expected={exercise.expected.map((e) => resolveGender(e, gender).ar)}
         disabled={disabled}
         onCantSpeak={onCantSpeak}
-        onSelfOk={() => onAnswerChange({ kind: 'self', ok: true })}
-        onStt={(transcript) => onAnswerChange({ kind: 'stt', transcript })}
+        onSelfOk={(priorMisses) => onAnswerChange(selfOkAnswer(priorMisses))}
+        onStt={(transcript, priorMisses) => onAnswerChange(sttAnswer(transcript, priorMisses))}
       />
     </View>
   );

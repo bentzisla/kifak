@@ -15,10 +15,13 @@ interface Props {
   /** Native speaker clip to imitate. */
   nativeAudio: ArText | string;
   disabled: boolean;
-  /** "אמרתי נכון": the learner accepts their own attempt. */
-  onSelfOk: () => void;
-  /** Automatic speech check passed: the recognized transcript. */
-  onStt: (transcript: string) => void;
+  /**
+   * "אמרתי נכון": the learner accepts their own attempt. `priorMisses` = recognizer results that missed before it (0 when
+   * none): the answer carries it so the engine records a pass after a miss as not first-try (./speakRetry).
+   */
+  onSelfOk: (priorMisses: number) => void;
+  /** Automatic speech check passed: the recognized transcript, and the recognizer misses before it (as for `onSelfOk`). */
+  onStt: (transcript: string, priorMisses: number) => void;
   /** Arabic sentence(s) the learner should say (gender-resolved), for scoring and recognizer hints. */
   expected: string[];
   onCantSpeak?: () => void;
@@ -47,6 +50,14 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
   const useStt = speech.available && !fellBack;
   // The expo-audio mic permission is only needed for record & compare: when the recognizer runs it asks for its own.
   const perm = useMicPermission(micOn && speech.ready && !useStt);
+  // Recognizer results that missed. A miss is never submitted (the learner may "לנסות שוב"), so the count rides on the answer
+  // that is: a pass after a miss goes on as before, but the engine does not grade it as a first-try answer (./speakRetry).
+  // It lives here, not in `SttPanel`, so it survives a fall back to record & compare.
+  const misses = useRef(0);
+  const countMiss = () => {
+    misses.current += 1;
+  };
+  const selfOk = () => onSelfOk(misses.current);
 
   return (
     <View style={styles.wrap}>
@@ -58,19 +69,26 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
       )}
 
       {useStt ? (
-        <SttPanel speech={speech} expected={expected} disabled={disabled} onSelfOk={onSelfOk} onStt={onStt} />
+        <SttPanel
+          speech={speech}
+          expected={expected}
+          disabled={disabled}
+          onSelfOk={selfOk}
+          onStt={(transcript) => onStt(transcript, misses.current)}
+          onMiss={countMiss}
+        />
       ) : !speech.ready ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
       ) : perm === 'granted' ? (
-        <Recorder disabled={disabled} onSelfOk={onSelfOk} />
+        <Recorder disabled={disabled} onSelfOk={selfOk} />
       ) : perm === 'checking' ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
       ) : (
-        <SelfCheckButtons disabled={disabled} onSelfOk={onSelfOk} onRetry={undefined} />
+        <SelfCheckButtons disabled={disabled} onSelfOk={selfOk} onRetry={undefined} />
       )}
 
       {onCantSpeak && !disabled && (
@@ -109,12 +127,15 @@ function SttPanel({
   disabled,
   onSelfOk,
   onStt,
+  onMiss,
 }: {
   speech: SpeechCheck;
   expected: string[];
   disabled: boolean;
   onSelfOk: () => void;
   onStt: (transcript: string) => void;
+  /** A recognizer result that missed (once per result): the flow counts it for the answer that is finally submitted. */
+  onMiss: () => void;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -130,7 +151,10 @@ function SttPanel({
     if (state !== 'result' || !result) return;
     const ok = result.verdict === 'correct';
     if (recordAttempt(ok)) setOffer(true);
-    if (!ok) return;
+    if (!ok) {
+      onMiss();
+      return;
+    }
     const t = setTimeout(() => onStt(transcript), 600);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps

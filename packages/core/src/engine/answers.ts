@@ -47,10 +47,19 @@ export type SimpleAnswer =
   | { kind: 'tiles'; tiles: string[] }
   /** type_ar / listen_type (either mode) and type_translit (mode is forced to 'translit'). */
   | { kind: 'typed'; text: string; mode: InputMode }
-  /** speak, say_he_to_ar, speak_respond, dialogue `speak` line: STT transcript scored per docs/02 §5. */
-  | { kind: 'stt'; transcript: string }
-  /** speak, say_he_to_ar, speak_respond, dialogue `speak` line: "I said it right" (ok) or a self-assessed miss. */
-  | { kind: 'self'; ok: boolean }
+  /**
+   * speak, say_he_to_ar, speak_respond, dialogue `speak` line: STT transcript scored per docs/02 §5.
+   * `priorMisses` (speak, speak_respond, dialogue `speak` line only): how many recognizer results the learner already got
+   * wrong on this exercise / line before this one (the player never submits a recognizer miss, it offers "לנסות שוב").
+   * A pass after one or more misses is still `correct` (the flow goes on, nothing is re-queued) but is not a first-try
+   * answer: see `CheckResult.retried`. Ignored by `say_he_to_ar`, which grades only its first recognizer result.
+   */
+  | { kind: 'stt'; transcript: string; priorMisses?: number }
+  /**
+   * speak, say_he_to_ar, speak_respond, dialogue `speak` line: "I said it right" (ok) or a self-assessed miss.
+   * `priorMisses` as on `stt`: "I said it right" after a recognizer miss is `retried`, not a first-try pass.
+   */
+  | { kind: 'self'; ok: boolean; priorMisses?: number }
   /**
    * speak, speak_respond, dialogue `speak` line: the learner can't speak now (mic off). The line is NOT assessed:
    * the verdict is `correct` so the flow continues and nothing is re-queued, the result carries `skipped: true`, and the
@@ -95,6 +104,13 @@ export interface CheckResult {
    * the flow goes on. On a dialogue result: every user task line was skipped. Absent otherwise.
    */
   skipped?: boolean;
+  /**
+   * A speaking answer (`speak`, `speak_respond`, dialogue `speak` line) that passed AFTER the learner missed at least one
+   * recognizer result (`priorMisses` > 0). The verdict is `correct` so the learner moves on as after any pass, but the
+   * engine records it as NOT first-try: accuracy and the skill outcome count a miss, the tested items and constituents
+   * get `hard` (never `good`), no latency flag, no checkpoint credit for the line. On a dialogue result: some line was retried.
+   */
+  retried?: true;
   /**
    * `say_he_to_ar` answered by a transcript that was NOT right (ADR 0017 §3): the candidate the transcript was scored
    * against (normalized, tokens joined by one space) and the indices of its tokens that were not heard. Item grading
@@ -328,11 +344,13 @@ function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
   const s = need(a, 'stt', 'self', 'dont_know', 'skipped');
   if (s.kind === 'dont_know') return wrong(correctAnswer);
   if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
-  if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
+  // A pass after a recognizer miss is `retried`: correct for the flow, not a first-try answer.
+  const passed = (): CheckResult => ({ verdict: 'correct', correctAnswer, ...((s.priorMisses ?? 0) > 0 ? { retried: true as const } : {}) });
+  if (s.kind === 'self') return s.ok ? passed() : wrong(correctAnswer);
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
   const { verdict } = scoreSpeech(s.transcript, texts.map((t) => t.ar));
-  return { verdict: verdict === 'correct' ? 'correct' : 'wrong', correctAnswer };
+  return verdict === 'correct' ? passed() : wrong(correctAnswer);
 }
 
 /**
@@ -560,6 +578,7 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
         correctAnswer: userLines.map((l) => resolveGender(l.text, g).ar).join('\n'),
         lines,
         ...(lines.length > 0 && lines.every((l) => l.skipped) ? { skipped: true } : {}),
+        ...(lines.some((l) => l.retried) ? { retried: true as const } : {}),
       };
     }
   }

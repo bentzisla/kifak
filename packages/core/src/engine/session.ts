@@ -118,6 +118,8 @@ export interface FirstTryLine {
   userTask: 'speak' | 'select' | 'tile_build';
   /** The answer was "I said it right" (a `self` answer). */
   self: boolean;
+  /** A pass after a recognizer miss (`CheckResult.retried`): the verdict is `correct`, but the line was not right on the first try. */
+  retried?: boolean;
   /**
    * The items to review if the line is missed: the lexicon items the line's whole text is
    * (`testedItemsOfDialogueLine`) plus the items inside the sentence its verdict puts at risk (constituent credit).
@@ -143,6 +145,11 @@ export interface FirstTryInfo {
   kind: Exercise['kind'];
   /** The answer was "I said it right" (a `self` answer). */
   self: boolean;
+  /**
+   * A pass after a recognizer miss (`CheckResult.retried`; for a dialogue: some line was). `state.firstTry[slot]` holds
+   * `wrong` for it, so accuracy and the skill outcome count a first-try miss while the verdict the learner saw is `correct`.
+   */
+  retried?: boolean;
   /** Time between `shownAt` and `answeredAt`, when the UI passed valid timing. */
   ms?: number;
   /** dialogue only: one entry per user task line. */
@@ -435,7 +442,7 @@ function recordItems(
         out,
         testedItemsOfDialogueLine(line, ctx.lexicon, ctx),
         [constituentTextOfDialogueLine(line, ctx.addressGender)],
-        lineResult,
+        lineResult.retried ? { verdict: 'almost' } : lineResult,
         ctx,
       );
     });
@@ -452,15 +459,25 @@ function recordItems(
   }
   // `say_he_to_ar` answered "I said it right" (ADR 0017 §3, decision 1): the learner judged after seeing and hearing the
   // answer, so the items are `hard`, not `good`.
-  const selfJudged = exercise.kind === 'say_he_to_ar' && answer.kind === 'self' && result.verdict === 'correct';
+  // A speaking pass after a recognizer miss (`retried`, `speak` / `speak_respond`) is `hard` too: not a first-try answer.
+  const hardOnly = hardOutcomeOnly(exercise, answer, result);
   return markExercise(
     outcomes,
     testedItems(exercise, ctx.lexicon, ctx),
     constituentTexts(exercise, ctx),
-    selfJudged ? { verdict: 'almost' } : result,
+    hardOnly ? { verdict: 'almost' } : result,
     ctx,
-    selfJudged ? undefined : latency,
+    hardOnly ? undefined : latency,
   );
+}
+
+/**
+ * True when a correct answer only earns `hard` for the items it tests: `say_he_to_ar` "I said it right" (the learner judged
+ * after seeing and hearing the answer, ADR 0017 decision 1) and a speaking pass after a recognizer miss (`retried`).
+ */
+function hardOutcomeOnly(exercise: Exercise, answer: Answer, result: CheckResult): boolean {
+  if (result.verdict !== 'correct') return false;
+  return result.retried === true || (exercise.kind === 'say_he_to_ar' && answer.kind === 'self');
 }
 
 /** Milliseconds between `shownAt` and `answeredAt`; `undefined` when there is no usable timing. */
@@ -471,7 +488,12 @@ function elapsedMs(timing: AnswerTiming | undefined): number | undefined {
 }
 
 function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult, ctx: AnswerContext, ms: number | undefined): FirstTryInfo {
-  const info: FirstTryInfo = { kind: exercise.kind, self: answer.kind === 'self', ...(ms === undefined ? {} : { ms }) };
+  const info: FirstTryInfo = {
+    kind: exercise.kind,
+    self: answer.kind === 'self',
+    ...(result.retried ? { retried: true } : {}),
+    ...(ms === undefined ? {} : { ms }),
+  };
   if (exercise.kind === 'story' && answer.kind === 'story' && result.lines) {
     return {
       ...info,
@@ -493,11 +515,12 @@ function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult,
       if (lineResult.skipped) return { verdict: 'correct', userTask: line.userTask!, self: false, items: [], skipped: true };
       const whole = testedItemsOfDialogueLine(line, ctx.lexicon, ctx);
       // A sentence is rarely a lexicon item itself: also keep the items inside it that this miss would put at risk.
-      const credit = constituentCredit([constituentTextOfDialogueLine(line, ctx.addressGender)], lineResult, ctx, whole);
+      const credit = constituentCredit([constituentTextOfDialogueLine(line, ctx.addressGender)], lineResult.retried ? { verdict: 'almost' } : lineResult, ctx, whole);
       return {
         verdict: lineResult.verdict,
         userTask: line.userTask!,
         self: answer.kind === 'dialogue' && answer.lines[i]?.kind === 'self',
+        ...(lineResult.retried ? { retried: true } : {}),
         items: [...new Set([...whole, ...credit.wrong, ...credit.weak])],
       };
     }),
@@ -546,7 +569,9 @@ export function submit(
   const narration = isUngradedNarration(cur.exercise);
   // Nothing to assess on the first attempt (all skipped): the exercise is out of the accuracy / progress counts.
   const unassessed = first && result.skipped === true;
-  const firstTry = first && !unassessed && !story && !narration ? { ...state.firstTry, [cur.slot]: result.verdict } : state.firstTry;
+  // A pass after a recognizer miss (`result.retried`) is recorded as a first-try miss: the learner saw success, the engine counts it.
+  const firstTry =
+    first && !unassessed && !story && !narration ? { ...state.firstTry, [cur.slot]: result.retried ? ('wrong' as const) : result.verdict } : state.firstTry;
   // A skipped answer assessed nothing, so it neither extends nor breaks the run (`almost` holds it too).
   const stepRun = (run: number, verdict: Verdict, skipped?: boolean) =>
     verdict === 'wrong' ? 0 : verdict === 'correct' && !skipped ? run + 1 : run;
@@ -558,13 +583,14 @@ export function submit(
       longestCorrectRun = Math.max(longestCorrectRun, correctRun);
     }
   } else if (!narration) {
-    correctRun = stepRun(correctRun, result.verdict, result.skipped);
+    // A retried pass neither extends nor breaks the run (like `almost`): it was a pass, but not a first-try one.
+    correctRun = stepRun(correctRun, result.verdict, result.skipped || result.retried);
     longestCorrectRun = Math.max(longestCorrectRun, correctRun);
   }
   const asked = story ? (result.lines?.length ?? 0) : 0;
   const ms = elapsedMs(timing);
   const latency =
-    first && result.verdict === 'correct' && !result.skipped && ms !== undefined
+    first && result.verdict === 'correct' && !result.skipped && !result.retried && ms !== undefined
       ? latencyFlag(cur.exercise.kind, ms, state.medianLatencyMs?.[cur.exercise.kind])
       : undefined;
   return {
