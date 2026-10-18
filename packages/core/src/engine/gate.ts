@@ -3,7 +3,7 @@ import type { SessionState } from './session';
 
 /**
  * Checkpoint mastery gate (ADR 0008 §5). The score is the share of ASSESSED dialogue user lines that were right on the
- * FIRST attempt of their dialogue (`almost` counts as right, like accuracy); the per-line results are recorded at the
+ * FIRST attempt of their dialogue (`almost` counts as right, like accuracy; a speaking line passed after a recognizer miss, `retried`, does not); the per-line results are recorded at the
  * first submit of the dialogue slot, so a re-queued retry cannot raise it.
  *
  * Skipped speaking lines (`{ kind: 'skipped' }`, the mic is off) are not assessed (ADR 0003 "never block the learner"):
@@ -48,7 +48,7 @@ function lineTally(state: SessionState): { skipped: number; right: number } {
   for (const info of Object.values(state.firstTryInfo)) {
     for (const line of info.lines ?? []) {
       if (line.skipped) skipped++;
-      else if (line.verdict !== 'wrong') right++;
+      else if (line.verdict !== 'wrong' && !line.retried) right++;
     }
   }
   return { skipped, right };
@@ -82,7 +82,7 @@ export function checkpointResult(state: SessionState): CheckpointResult {
   const missed: ItemId[] = [];
   for (const slot of Object.keys(state.firstTryInfo).map(Number).sort((a, b) => a - b)) {
     for (const line of state.firstTryInfo[slot]!.lines ?? []) {
-      if (line.verdict !== 'wrong') continue;
+      if (line.verdict !== 'wrong' && !line.retried) continue;
       for (const id of line.items) if (!missed.includes(id)) missed.push(id);
     }
   }
