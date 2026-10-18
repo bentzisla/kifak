@@ -49,22 +49,26 @@ exercises:
     heTranslit: אִנְשַאלְלַה
   - ar: بوعدك
     heTranslit: בּוּעְדַכּ
-- kind: listen_select
-  prompt: c.ba3d_bukra
-  options:
-  - מחר
-  - אתמול
-  - מחרתיים
-  - שבוע הבא
-  answer: 2
-- kind: listen_select
-  prompt: c.usbu3_eljay
-  options:
-  - מחרתיים
-  - בקיץ
-  - אתמול
-  - שבוע הבא
-  answer: 3
+- kind: say_he_to_ar
+  promptHe: אנחנו נלך יחד
+  target:
+    ar: إحنا رح نروح سوا.
+    heTranslit: אִחְנַא רַח נְרוּח סַוַא.
+  alsoAccept:
+  - ar: رح نروح سوا.
+    heTranslit: רַח נְרוּח סַוַא.
+- kind: say_he_to_ar
+  promptHe: אני {מתכוון|מתכוונת} ללכת לחיפה
+  target:
+    ar: ناوي أروح على حيفا. / ناوية أروح على حيفا.
+    heTranslit: נַאוִי אַרוּח עַלַא חֵיפַא. / נַאוְיֶה אַרוּח עַלַא חֵיפַא.
+    byGender:
+      m:
+        ar: ناوي أروح على حيفا.
+        heTranslit: נַאוִי אַרוּח עַלַא חֵיפַא.
+      f:
+        ar: ناوية أروح على حيفا.
+        heTranslit: נַאוְיֶה אַרוּח עַלַא חֵיפַא.
 - kind: listen_type
   audio:
     ar: بعد بكرا رح أجي.

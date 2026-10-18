@@ -118,14 +118,14 @@ exercises:
     heTranslit: כַּרִים מַא בַּחְכִּי אִלְיוֹם
   answer: 1
   explainHe: כשמדברים על "הוא" אומרים {ar:بيشتغل}, וכשמדברים על עצמי אומרים {ar:بشتغل}.
-- kind: listen_select
-  prompt: c.ma_brooh
-  options:
-  - אני לא הולך (כהרגל)
-  - אני לא עובד
-  - אני לא מדבר
-  - הוא לא עובד
-  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני לא הלכתי לעבודה
+  target:
+    ar: أنا ما رحت على الشغل
+    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  alsoAccept:
+  - ar: ما رحت على الشغل
+    heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל
 - kind: listen_select
   prompt: c.ma_mnishtghil
   options:

@@ -44,14 +44,11 @@ exercises:
     heTranslit: לִסַּא מַא אַכַלְת
   - ar: لسّا ما نمت
     heTranslit: לִסַּא מַא נִמְת
-- kind: listen_select
-  prompt: c.lissa
-  options:
-  - עוד לא
-  - כבר
-  - אולי
-  - תמיד
-  answer: 0
+- kind: say_he_to_ar
+  promptHe: האוטובוס לא בא
+  target:
+    ar: الباص ما إجا.
+    heTranslit: אִלְבַּאס מַא אִגַ'א.
 - kind: listen_select
   prompt: c.lissa_ma_akalt
   options:
@@ -129,6 +126,14 @@ exercises:
     heTranslit: לִסַּא מַא אַכַלְת.
   - ar: لسّا.
     heTranslit: לִסַּא.
+- kind: say_he_to_ar
+  promptHe: אני לא אלך לעבודה
+  target:
+    ar: أنا مش رح أروح على الشغل.
+    heTranslit: אַנַא מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  alsoAccept:
+  - ar: مش رح أروح على الشغل.
+    heTranslit: מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
 - kind: what_would_you_say
   situationHe: שואלים אתכם "ישנת?" ועוד לא ישנתם. ענו במילה אחת.
   options:

@@ -9,4 +9,5 @@ export * from './testout';
 export * from './report';
 export * from './measures';
 export * from './lessonRecap';
+export * from './unitMilestone';
 export * from './voice';

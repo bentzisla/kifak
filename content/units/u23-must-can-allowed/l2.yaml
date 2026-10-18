@@ -54,14 +54,14 @@ exercises:
     heTranslit: בְּתִאְדַר תִּיגִ'י?
   - ar: بيقدر يروح
     heTranslit: בִּיאְדַר יְרוּח
-- kind: listen_select
-  prompt: c.ma_baqdar
-  options:
-  - אני {יכול|יכולה} לבוא
-  - אני לא {יכול|יכולה}
-  - אני לא {צריך|צריכה}
-  - אתה יכול
-  answer: 1
+- kind: say_he_to_ar
+  promptHe: היום אני {צריך|צריכה} לעבוד
+  target:
+    ar: لازم أشتغل اليوم.
+    heTranslit: לַאזִם אַשְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم لازم أشتغل.
+    heTranslit: אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.
 - kind: tile_build
   promptHe: אני לא {יכול|יכולה} לבוא היום
   answer: &a3

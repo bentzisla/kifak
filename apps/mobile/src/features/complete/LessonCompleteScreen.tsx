@@ -32,6 +32,7 @@ import { AppText, ArabicText, Button, Card, Icon, ProgressBar, Screen, Star8, us
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
 import { AccuracyBandLine, SayableCard, WorthAnotherLook } from './RecapBlocks';
+import { UnitMilestone } from './UnitMilestone';
 import { useCountUp } from './useCountUp';
 
 /** Taps on the primary action are ignored for this long after the screen appears (no accidental skip). */
@@ -323,7 +324,12 @@ export default function LessonCompleteScreen() {
   if (isCheckpoint) {
     return (
       <Screen>
-        <View style={{ flex: 1, justifyContent: 'center', gap: theme.space.s7, alignSelf: 'stretch' }}>
+        {/* flexGrow keeps the block centred while it fits; the unit milestone below can make it scroll. */}
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', gap: theme.space.s7, alignItems: 'stretch' }}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
             <Star8 size={128}>
               <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
@@ -336,9 +342,10 @@ export default function LessonCompleteScreen() {
             ) : null}
           </View>
           {stats}
+          <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />
           {goalCard}
           {action}
-        </View>
+        </ScrollView>
       </Screen>
     );
   }
@@ -364,6 +371,7 @@ export default function LessonCompleteScreen() {
         {isReview ? null : <AccuracyBandLine accuracy={summary.accuracy} mode={challengeMode} />}
         {learning}
         {sayable ? <SayableCard sentence={sayable} showTranslit={showTranslit} /> : null}
+        <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />
         {isReview ? null : <WorthAnotherLook items={worthALook} showTranslit={showTranslit} />}
         {offer ? <TestOutOfferCard offer={offer} armed={armed} /> : null}
         {goalCard}
