@@ -1,16 +1,30 @@
-import { UpdateMeRequest, validateHandle, type HandleProblem, type MeResponse } from "@app/sync-protocol";
-import { eq, sql } from "drizzle-orm";
+import {
+  PreviousAccountRequest,
+  UpdateMeRequest,
+  validateHandle,
+  type HandleProblem,
+  type MeResponse,
+  type PreviousAccountResponse,
+} from "@app/sync-protocol";
+import { and, eq, isNotNull, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import { Hono } from "hono";
 import { toMeUser } from "../auth/view";
 import { db } from "../db/client";
-import { deletedRefreshTokens, users } from "../db/schema";
+import { deletedDevices, deletedRefreshTokens, events, users } from "../db/schema";
 import type { AppDeps } from "../deps";
 import type { AppEnv } from "../env";
 import { isBlockedHandle } from "../friends/handleBlocklist";
 import { apiError } from "../http";
 import { readValidated, SMALL_BODY_BYTES } from "../lib/body";
+import { sha256Hex } from "../lib/crypto";
 import { cleanText, hasLetterOrDigit } from "../lib/text";
+
+/** Device ids of a deleted account remembered at most (a new one is made per sign-in; 20 sessions a user). */
+const MAX_DELETED_DEVICES = 200;
+
+const chunks = <T,>(xs: readonly T[], size: number): T[][] =>
+  Array.from({ length: Math.ceil(xs.length / size) }, (_, i) => xs.slice(i * size, (i + 1) * size));
 
 const HANDLE_MESSAGES: Record<HandleProblem, string> = {
   short: "A handle needs at least 3 characters.",
@@ -81,14 +95,23 @@ export function meRoutes(deps: AppDeps) {
   // Hard delete. The foreign keys cascade to events, auth sessions, prefs and stats, so no row of the user is left,
   // and the access token stops working at once because its session row is gone. No response body.
   //
-  // First, in the same transaction, the hashes of the account's still usable refresh tokens (current and previous) go
-  // into deleted_refresh_tokens with their expiry: another signed-in device then gets `account_deleted` from
-  // /v1/auth/refresh and keeps its progress as a guest, instead of "sign in again" making it a new, empty account.
-  // Only hashes and expiry times are copied, nothing that names the person.
+  // First, in the same transaction, two kinds of tombstones, neither naming the person:
+  //  - the hashes of the account's still usable refresh tokens (current and previous) with their expiry: another
+  //    signed-in device then gets `account_deleted` from /v1/auth/refresh and keeps its progress as a guest, instead of
+  //    "sign in again" making it a new, empty account;
+  //  - SHA-256 of "<user id>:<device id>" for every device that synced to the account: a device whose token was already
+  //    dead learns it at its next sign-in (POST /v1/me/previous-account) and adopts its store.
+  // An event pushed between the device read and the delete is deleted with the account; its device id, if new, is missed.
   r.delete("/", async (c) => {
     const d = db(c.env);
     const userId = c.get("userId");
     const nowIso = deps.now().toISOString();
+    const devices = await d
+      .selectDistinct({ deviceId: events.deviceId })
+      .from(events)
+      .where(and(eq(events.userId, userId), isNotNull(events.deviceId)))
+      .limit(MAX_DELETED_DEVICES);
+    const pairs = await Promise.all(devices.map(async ({ deviceId }) => ({ pairHash: await sha256Hex(`${userId}:${deviceId}`), deletedAt: nowIso })));
     await d.batch([
       d
         .insert(deletedRefreshTokens)
@@ -100,9 +123,20 @@ export function meRoutes(deps: AppDeps) {
           ) WHERE h IS NOT NULL AND revoked_at IS NULL AND expires_at > ${nowIso}`,
         )
         .onConflictDoNothing(),
+      // D1 binds at most 100 parameters a statement: two a row.
+      ...chunks(pairs, 40).map((rows) => d.insert(deletedDevices).values(rows).onConflictDoNothing()),
       d.delete(users).where(eq(users.id, userId)),
     ]);
     return c.body(null, 204);
+  });
+
+  // Whether the account that owns a store on the caller's device was deleted while that device synced to it (see
+  // DELETE above). Both ids are needed: an account id alone, which friends see, never tells whether it was deleted.
+  r.post("/previous-account", async (c) => {
+    const body = await readValidated(c, PreviousAccountRequest, SMALL_BODY_BYTES);
+    const pairHash = await sha256Hex(`${body.userId}:${body.deviceId}`);
+    const [row] = await db(c.env).select({ one: sql<number>`1` }).from(deletedDevices).where(eq(deletedDevices.pairHash, pairHash)).limit(1);
+    return c.json<PreviousAccountResponse>({ deleted: row !== undefined });
   });
 
   return r;

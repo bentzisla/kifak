@@ -175,7 +175,7 @@
 | **ההתקדמות מהחשבון אוחדה** (הסנכרון הראשון אחרי התחברות חדשה הביא אירועים שלא היו במכשיר: `report.pulled > 0`, `accountMerged` ב-`useAppStore`) | `AccountNotice` (`InfoCard` `account-notice`, אייקון `checkCircle`) `account.signIn.merged`, פעם אחת, במסך שבפוקוס כשהסנכרון מסתיים (`/account` או Learn): הדגל מתנקה מיד והכרטיס נשאר עד שהמסך מאבד פוקוס. פתיחת האפליקציה עם הסשן השמור, או התחברות מחדש לאותו חשבון שההתקדמות שלו כבר במכשיר, לא מציגות אותו. |
 | **מחובר** | 3.3. |
 | **התחברות פגה** (`status = 'expired'`: ה-refresh נכשל או נשלל) | האפליקציה ממשיכה לעבוד: כל ההתקדמות נכתבת למסד המקומי של החשבון ומסתנכרנת אחרי התחברות מחדש. ב-`AccountCard` ובראש `/account`: `Card soft` עם `Icon info` ו-`account.expired.*` + `GoogleSignInButton`. טאב חברים מציג את מצב ה"מנותק". |
-| **החשבון נמחק ממכשיר אחר** (`GET /v1/me` או refresh מחזיר `account_deleted`) | הטוקנים נמחקים והאפליקציה עוברת למצב אורח עם ההתקדמות שבמכשיר (`deletedElsewhere` נקבע ב-`useAccountStore`). `AccountNotice` (`InfoCard` `account-notice`, אייקון `info`) מציג `account.deletedElsewhere` פעם אחת, במסך שבפוקוס (Learn או `/account`), ומנקה את הדגל; הוא קודם להודעת המיזוג. התחברות חדשה מנקה דגל שלא הוצג. |
+| **החשבון נמחק ממכשיר אחר** (`POST /v1/auth/refresh` מחזיר `account_deleted`; גם `GET /v1/me` מגיע לשם: הוא עונה 401 והרענון שאחריו מחזיר את הקוד) | הטוקנים נמחקים והאפליקציה עוברת למצב אורח עם ההתקדמות שבמכשיר (`deletedElsewhere` נקבע ב-`useAccountStore`). `AccountNotice` (`InfoCard` `account-notice`, אייקון `info`) מציג `account.deletedElsewhere` פעם אחת, במסך שבפוקוס (Learn או `/account`), ומנקה את הדגל; הוא קודם להודעת המיזוג. התחברות חדשה מנקה דגל שלא הוצג. | אם הטוקן של המכשיר כבר פג לפני המחיקה (מוצג "התחברות פגה"), ההתחברות הבאה שואלת `POST /v1/me/previous-account` על בעל המסד המקומי; אם החשבון ההוא נמחק, המסד משתחרר למצב אורח והחשבון החדש מקבל את ההתקדמות (מיזוג רגיל, בלי הודעת "נמחק").
 | **אופליין** (`useOnline()` שקר, §8) | מנותק: מעל הכפתור שורת `account.error.network.body` ב-`textSecondary` (לא שגיאה אדומה). הכפתור **נשאר פעיל**, ולחיצה עליו מציגה מיד את כרטיס "אין חיבור לאינטרנט" בלי לפתוח את חלון Google. מחובר: הכול מוצג מהמטמון; "סנכרון עכשיו" `disabled` עם `account.sync.offline`; התנתקות זמינה (§3.6 מזהירה אם יש פעילויות לא מסונכרנות); מחיקה: שלב 2 `disabled` עם `account.delete.offline`. |
 | **שגיאה: ההתחברות בוטלה** | חזרה שקטה למצב מנותק. **בלי הודעה** (המשתמש בחר לבטל); מוכרז לקורא מסך בלבד (`account.error.cancelled.a11y`). |
 | **שגיאה: רשת** | `Card soft` + `Icon info`: `account.error.network.*` + `Button secondary sm` "נסו שוב". הלמידה לא נחסמת. |
@@ -314,7 +314,8 @@
 | `POST /v1/auth/google {idToken}` ← `{ user, accessToken, refreshToken }` | התחברות (native). 401/403 ← "ההתחברות עם Google לא הושלמה", 5xx ← "משהו השתבש אצלנו" |
 | `POST /v1/auth/google/web-callback` | redirect מ-Google ב-web (טופס עם `credential` ו-`g_csrf_token`) |
 | `POST /v1/auth/refresh`, `POST /v1/auth/logout` | חידוש טוקן; התנתקות (best effort, עם דד-ליין, לא חוסמת) |
-| `GET /v1/me` | רענון פרופיל בפתיחת האפליקציה/המסך; `account_deleted` ← מעבר לאורח |
+| `GET /v1/me` | רענון פרופיל בפתיחת האפליקציה/המסך; 401 ואחריו refresh עם `account_deleted` ← מעבר לאורח |
+| `POST /v1/me/previous-account` `{userId, deviceId}` ← `{deleted}` | בהתחברות חדשה, כשהמסד הפעיל שייך לחשבון אחר: האם החשבון ההוא נמחק בזמן שהמכשיר הזה סנכרן אליו |
 | `PATCH /v1/me {displayName?, handle?, visibility?, searchable?}` | שם, handle ומתגי פרטיות ([add-friend.md §3.6](add-friend.md)) |
 | `DELETE /v1/me` ← 204 | מחיקה: מוחק כל שורה של המשתמש |
 | `POST /v1/sync` | "סנכרון עכשיו" ושורת "סונכרן" |

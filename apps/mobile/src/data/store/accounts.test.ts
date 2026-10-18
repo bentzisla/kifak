@@ -49,10 +49,20 @@ class Accounts {
     if (!s) this.servers.set(user, (s = new FakeServer()));
     return s;
   }
+  /** "<owner>:<deviceId>" pairs the server remembers as deleted (DELETE /v1/me); `previousAccount` is its answer. */
+  readonly deletedDevices = new Set<string>();
+  previousAccount: 'answer' | 'offline' = 'answer';
+  readonly previousAccountAsks: { owner: string; deviceId: string }[] = [];
   readonly transport: SyncTransport = {
     sync: async (req) => {
       if (this.signedInAs === null) throw new SyncTransportError('unauthorized');
       return this.server(this.signedInAs).sync(req);
+    },
+    previousAccountDeleted: async (q) => {
+      this.previousAccountAsks.push(q);
+      if (this.signedInAs === null) throw new SyncTransportError('unauthorized');
+      if (this.previousAccount === 'offline') throw new SyncTransportError('offline');
+      return this.deletedDevices.has(`${q.owner}:${q.deviceId}`);
     },
   };
 }
@@ -796,6 +806,72 @@ describe('a deleted account', () => {
     expect(await getRepo().countEvents()).toBe(0);
     expect(store().accountOwner).toBeNull();
     expect((await getRepo().getSyncState()).deviceId).not.toBe(device);
+  });
+});
+
+describe('an account deleted while this device was signed out or expired', () => {
+  /** U plays and syncs, then the session dies (refused refresh); later U deletes the account on another device. */
+  async function orphanedByU(): Promise<{ events: string[]; deviceId: string }> {
+    await signIn(U);
+    await playLesson(0, day1);
+    await afterDebounce();
+    accounts.signedInAs = null;
+    store().suspendSync();
+    await vi.advanceTimersByTimeAsync(0);
+    const deviceId = (await getRepo().getSyncState()).deviceId;
+    return { events: idsOf(await getRepo().listEvents()), deviceId };
+  }
+
+  it('the next sign-in adopts the store: the new account claims it in place and receives the progress', async () => {
+    const { events, deviceId } = await orphanedByU();
+    accounts.deletedDevices.add(`${U}:${deviceId}`);
+
+    await signIn(W); // the learner signs in again: the deleted account's Google login makes a new user
+
+    expect(accounts.previousAccountAsks).toEqual([{ owner: U, deviceId }]);
+    expect(activeStoreId()).toBe('primary');
+    expect(await getAccountOwner(getRepo())).toBe(W);
+    expect(store().accountOwner).toBe(W);
+    expect(store().totalXp).toBe(15);
+    expect(new Set(idsOf(accounts.server(W).events))).toEqual(new Set(events));
+    expect(await getRepo().listEvents({ unsyncedOnly: true })).toEqual([]);
+  });
+
+  it('a store of an account that still exists, or a device the server does not know, is left alone', async () => {
+    const { deviceId } = await orphanedByU();
+    accounts.deletedDevices.add(`${U}:another-device`);
+
+    await signIn(W);
+
+    expect(accounts.previousAccountAsks).toEqual([{ owner: U, deviceId }]);
+    expect(activeStoreId()).toBe(storeIdOf(W));
+    expect(await getAccountOwner(repoOfStore('primary'))).toBe(U);
+    expect(store().totalXp).toBe(0);
+    expect(accounts.server(W).stored).toHaveLength(0);
+  });
+
+  it('without an answer (offline) nothing is decided: the new account gets a store of its own', async () => {
+    const { deviceId } = await orphanedByU();
+    accounts.deletedDevices.add(`${U}:${deviceId}`);
+    accounts.previousAccount = 'offline';
+
+    await signIn(W);
+
+    expect(activeStoreId()).toBe(storeIdOf(W));
+    expect(await getAccountOwner(repoOfStore('primary'))).toBe(U);
+  });
+
+  it('is asked only at a new sign-in, never at an app start with the saved session', async () => {
+    await orphanedByU();
+    await signIn(W, false);
+    expect(accounts.previousAccountAsks).toEqual([]);
+  });
+
+  it('is never asked about the account that is signing in', async () => {
+    await orphanedByU();
+    await signIn(U); // the same account signs in again: its own store
+    expect(accounts.previousAccountAsks).toEqual([]);
+    expect(activeStoreId()).toBe('primary');
   });
 });
 

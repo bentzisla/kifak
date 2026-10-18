@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 /**
- * Mirrors migrations/0001_init.sql to 0009_deleted_refresh_tokens.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1.
+ * Mirrors migrations/0001_init.sql to 0009_account_tombstones.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1.
  *
  * Columns, keys and indexes are mirrored; the SQL's CHECK constraints (enum-like `status`, `reason` and `source` columns,
  * `follower_id <> followee_id`, the size limits of problem reports and so on) are NOT: they live only in the migrations, and
@@ -57,6 +57,12 @@ export const authSessions = sqliteTable(
 export const deletedRefreshTokens = sqliteTable("deleted_refresh_tokens", {
   refreshHash: text("refresh_hash").primaryKey(),
   expiresAt: text("expires_at").notNull(),
+});
+
+/** SHA-256 of "<user id>:<device id>" for each device that had synced to a deleted account, with the deletion time (migration 0009). */
+export const deletedDevices = sqliteTable("deleted_devices", {
+  pairHash: text("pair_hash").primaryKey(),
+  deletedAt: text("deleted_at").notNull(),
 });
 
 export const events = sqliteTable(

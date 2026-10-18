@@ -56,6 +56,21 @@ export const UpdateMeRequest = z.object({
 });
 export type UpdateMeRequest = z.infer<typeof UpdateMeRequest>;
 
+/**
+ * POST /v1/me/previous-account: the signed-in learner's device holds a local store owned by another account `userId`,
+ * whose sync log used `deviceId`. `deleted` is true when that account was deleted (DELETE /v1/me) while this device id
+ * had synced to it: the store is then the learner's own progress and is adopted as guest progress. Asking needs both ids,
+ * so knowing someone's account id alone never tells whether they deleted it.
+ */
+export const PreviousAccountRequest = z.object({
+  userId: z.string().min(1).max(64),
+  deviceId: z.string().min(1).max(64),
+});
+export type PreviousAccountRequest = z.infer<typeof PreviousAccountRequest>;
+
+export const PreviousAccountResponse = z.object({ deleted: z.boolean() });
+export type PreviousAccountResponse = z.infer<typeof PreviousAccountResponse>;
+
 /** Every non-2xx JSON body from /v1/*; no stack traces, no personal data. */
 export const ApiError = z.object({
   error: z.object({ code: z.string(), message: z.string() }),

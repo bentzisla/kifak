@@ -680,6 +680,36 @@ describe("GET/PATCH/DELETE /v1/me", () => {
     clock.ms = T0 + 181 * DAY_MS;
     expect(await codeOf(rotated.refreshToken)).toBe("invalid_refresh");
   });
+
+  it("tells a device that synced to a deleted account that it was deleted, and nobody who knows only the account id", async () => {
+    const c = client();
+    const old = await c.signIn();
+    await c.sync(old.bearer, { deviceId: "phone-device-1", push: [sessionEvent()] });
+    await c.sync(old.bearer, { deviceId: "web-device-2", push: [sessionEvent({ localDay: "2026-10-13" })] });
+    const friend = await c.signIn();
+    const ask = (bearer: string, userId: string, deviceId: string) => c.send("POST", "/v1/me/previous-account", { userId, deviceId }, bearer);
+
+    // Before the deletion: not deleted, whatever is asked.
+    expect((await ask(friend.bearer, old.user.id, "phone-device-1")).json()).toEqual({ deleted: false });
+
+    expect((await c.send("DELETE", "/v1/me", undefined, old.bearer)).status).toBe(204);
+    const fresh = await c.signIn(); // the same learner, signed in again as a new account
+    for (const deviceId of ["phone-device-1", "web-device-2"]) {
+      const res = await ask(fresh.bearer, old.user.id, deviceId);
+      expect(res.status).toBe(200);
+      expect(res.json()).toEqual({ deleted: true });
+    }
+    // A device id the account never synced from, or the account id with a guess, says nothing.
+    expect((await ask(friend.bearer, old.user.id, "some-other-device")).json()).toEqual({ deleted: false });
+    expect((await ask(friend.bearer, friend.user.id, "phone-device-1")).json()).toEqual({ deleted: false });
+    // Only hashes and a time are kept.
+    const row = await env.DB.prepare("SELECT * FROM deleted_devices WHERE pair_hash = ?").bind(await sha256Hex(`${old.user.id}:phone-device-1`)).first<Record<string, string>>();
+    expect(Object.keys(row!).sort()).toEqual(["deleted_at", "pair_hash"]);
+    expect(JSON.stringify(row)).not.toContain(old.user.id);
+    // It needs a signed-in caller and a valid body.
+    expect((await c.send("POST", "/v1/me/previous-account", { userId: old.user.id, deviceId: "phone-device-1" })).status).toBe(401);
+    expect((await c.send("POST", "/v1/me/previous-account", { userId: old.user.id }, fresh.bearer)).status).toBe(400);
+  });
 });
 
 describe("GET /account/delete", () => {

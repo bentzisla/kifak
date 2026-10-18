@@ -24,6 +24,12 @@ export type SyncContext = {
  */
 export interface SyncTransport {
   sync(req: SyncRequest, ctx?: SyncContext): Promise<SyncResponse>;
+  /**
+   * POST /v1/me/previous-account: was the account `owner` of a store on this device, whose log used `deviceId`, deleted
+   * (on another device, while this store's refresh token was already dead)? Throws when there is no answer; then nothing
+   * is decided. Optional: a stand-in transport (tests, older wiring) without it never adopts a store.
+   */
+  previousAccountDeleted?(q: { owner: string; deviceId: string }, ctx?: SyncContext): Promise<boolean>;
 }
 
 /**
