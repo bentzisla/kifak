@@ -63,14 +63,14 @@ exercises:
       f:
         ar: مضطرّة أروح
         heTranslit: מֻצְ'טַרַּה אַרוּח
-- kind: listen_select
-  prompt: w.mamnoo3
-  options:
-  - מותר
-  - אסור
-  - אין צורך
-  - אני לא יכול
-  answer: 1
+- kind: say_he_to_ar
+  promptHe: אפשר שאבוא מחר?
+  target:
+    ar: ممكن أجي بكرا؟
+    heTranslit: מֻמְכִּן אַגִ'י בֻּכְּרַא?
+  alsoAccept:
+  - ar: بكرا ممكن أجي؟
+    heTranslit: בֻּכְּרַא מֻמְכִּן אַגִ'י?
 - kind: tile_build
   promptHe: אסור לאכול כאן
   answer: *a1
@@ -81,18 +81,11 @@ exercises:
   - مش
   - هلّق
   - بكرا
-- kind: tile_build
-  promptHe: אסור לאכול כאן
-  answer:
-    ar: ممنوع تاكل هون.
-    heTranslit: מַמְנוּע תַאכוֹל הוֹן.
-  alsoAccept:
-  - ar: هون ممنوع تاكل.
-    heTranslit: הוֹן מַמְנוּע תַאכוֹל.
-  distractors:
-  - مش
-  - هلّق
-  - بكرا
+- kind: say_he_to_ar
+  promptHe: מותר לי לאכול כאן?
+  target:
+    ar: مسموح آكل هون؟
+    heTranslit: מַסְמוּח אַאכוֹל הוֹן?
 - kind: fill_gap
   sentence:
     ar: "كريم: أنا مضطرّ أروح عند الدكتور."
