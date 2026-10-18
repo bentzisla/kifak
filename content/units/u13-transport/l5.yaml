@@ -132,6 +132,11 @@ exercises:
   - تذكرة
   - باص
   - رايح
+- kind: say_he_to_ar
+  promptHe: יאללה נלך
+  target:
+    ar: يلّا نروح.
+    heTranslit: יַלַּא נְרוּח.
 - kind: what_would_you_say
   situationHe: כרים נוהג. בקשו ממנו לעצור כאן, בנימוס.
   options:
@@ -155,6 +160,11 @@ exercises:
   - מאחורי הבית
   answer: 0
   explainHe: איפה התחנה? {ar:قدّام البنك}.
+- kind: say_he_to_ar
+  promptHe: היא נוסעת באוטובוס כל יום
+  target:
+    ar: هي بتروح بالباص كلّ يوم.
+    heTranslit: הִיֶּה בִּתְרוּח בִּלְבַּאס כֻּלּ יוֹם.
 - kind: tile_build_he
   prompt:
     ar: الباص في المحطّة. الباص رايح على حيفا.
@@ -164,3 +174,8 @@ exercises:
   - מונית
   - מערב
   - כרטיס
+- kind: say_he_to_ar
+  promptHe: מה השעה?
+  target:
+    ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?

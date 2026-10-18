@@ -38,24 +38,6 @@ exercises:
   - ar: يعني تمام
     heTranslit: יַעְנִי תַמַאם
 - kind: listen_select
-  prompt: w.emta
-  options:
-  - 'מתי'
-  - 'למה'
-  - 'מי'
-  - 'עכשיו'
-  answer: 0
-  explainHe: 'אֵימְתַא = "מתי". זו המילה היומיומית; המילה מבית הספר (מָתָא) נשמעת כמו חדשות.'
-- kind: listen_select
-  prompt: w.hallaq
-  options:
-  - 'עכשיו'
-  - 'מתי'
-  - 'ככה'
-  - 'עם מי'
-  answer: 0
-  explainHe: 'הַלַּא = "עכשיו". כותבים هلّق, אבל האות ق נהגית כמו אל"ף ("הַלַּא").'
-- kind: listen_select
   prompt: c.maa_meen
   options:
   - 'עם מי?'
@@ -93,6 +75,11 @@ exercises:
   - شو
   - إيمتى
   - كيف
+- kind: say_he_to_ar
+  promptHe: אני רוצה קפה עכשיו
+  target:
+    ar: بدّي قهوة هلّق
+    heTranslit: בִּדִּי אַהְוֶה הַלַּא
 - kind: tile_build
   promptHe: מתי? עכשיו!
   answer:
@@ -102,6 +89,11 @@ exercises:
   - كيف
   - مين
   - هيك
+- kind: say_he_to_ar
+  promptHe: עם מי, סמירה?
+  target:
+    ar: مع مين يا سميرة؟
+    heTranslit: מַע מִין יַא סַמִירַה?
 - kind: match_pairs
   pairs:
   - ar:
@@ -124,6 +116,11 @@ exercises:
       ar: يعني
       heTranslit: יַעְנִי
     he: כלומר
+- kind: say_he_to_ar
+  promptHe: אין לי זמן
+  target:
+    ar: ما عندي وقت
+    heTranslit: מַא עִנְדִי וַאְת
 - kind: speak_respond
   questionAudio:
     ar: إيمتى بدّك قهوة؟ / إيمتى بدِّك قهوة؟

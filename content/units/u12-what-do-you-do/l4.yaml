@@ -77,19 +77,6 @@ exercises:
   - بيكتب
   - بكتب
   answer: 0
-- kind: fill_gap
-  meaningHe: אנחנו כותבים
-  explainHe: "{ar:منكتب} (אנחנו כותבים) היא הצורה שלנו כאן. {ar:بنكتب} אפשר לשמוע, אבל היא לא התשובה."
-  sentence:
-    ar: إحنا منكتب
-    heTranslit: אִחְנַא מְנִכְּתֻבּ
-  gapIndex: 1
-  options:
-  - منكتب
-  - بيكتب
-  - بتكتب
-  - بكتب
-  answer: 0
 - kind: tile_build
   promptHe: כרים עובד בחברה
   answer:
@@ -118,21 +105,23 @@ exercises:
   - منكتب
   - بيكتب
   - بتكتبي
+- kind: say_he_to_ar
+  promptHe: כרים רוצה קפה
+  target:
+    ar: كريم بدّو قهوة
+    heTranslit: כַּרִים בִּדּוֹ אַהְוֶה
+- kind: say_he_to_ar
+  promptHe: כרים עובד בחברה
+  target:
+    ar: كريم بيشتغل في الشركة
+    heTranslit: כַּרִים בִּישְתְע'ֵל פִי אִשִּׁרְכֶּה
+- kind: say_he_to_ar
+  promptHe: אני {שומע|שומעת} שירים
+  target:
+    ar: بسمع أغاني
+    heTranslit: בִּסְמַע אַע'ַאנִי
 - kind: speak
   promptHe: "אמרו: הוא כותב"
   target:
     ar: هو بيكتب
     heTranslit: הֻוֶּה בִּיכְּתֻבּ
-- kind: translate_select
-  promptHe: היא כותבת
-  explainHe: "על {ar:هي} (היא) אומרים {ar:بتكتب}, אותה מילה כמו על {ar:إنتَ} (אתה). {ar:بتكتبي} היא רק לאישה שמדברים אליה (את כותבת)."
-  options:
-  - ar: بتكتب
-    heTranslit: בְּתִכְּתֻבּ
-  - ar: بتكتبي
-    heTranslit: בְּתִכְּתְבִי
-  - ar: بيكتب
-    heTranslit: בִּיכְּתֻבּ
-  - ar: منكتب
-    heTranslit: מְנִכְּתֻבּ
-  answer: 0

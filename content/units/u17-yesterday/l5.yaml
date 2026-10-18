@@ -134,6 +134,11 @@ exercises:
   - عملت
   - أكلنا
   - رحت
+- kind: say_he_to_ar
+  promptHe: מה עשית אתמול? (פונים לגבר)
+  target:
+    ar: شو عملت مبارح؟
+    heTranslit: שוּ עְמִלְת מְבַּארֵח?
 - kind: what_would_you_say
   situationHe: רוצים לומר שפתחתם את הדלת.
   options:
@@ -146,3 +151,13 @@ exercises:
   - ar: أنا سمعت أغاني
     heTranslit: אַנַא סְמִעְת אַע'ַאנִי
   answer: 2
+- kind: say_he_to_ar
+  promptHe: אנחנו אכלנו חומוס
+  target:
+    ar: إحنا أكلنا حمص
+    heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
+- kind: say_he_to_ar
+  promptHe: יש לי פגישה ביום חמישי
+  target:
+    ar: عندي موعد يوم الخميس
+    heTranslit: עִנְדִי מַוְעֵד יוֹם אִלְח'ַמִיס

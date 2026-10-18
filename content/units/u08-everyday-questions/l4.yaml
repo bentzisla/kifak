@@ -37,30 +37,6 @@ exercises:
   - ar: شو يعني تمام؟
     heTranslit: שוּ יַעְנִי תַמַאם?
 - kind: fill_gap
-  meaningHe: למה לא?
-  sentence:
-    ar: ___ لأ؟
-    heTranslit: ___ לַאא?
-  gapIndex: 0
-  options:
-  - ليش
-  - شو
-  - مين
-  answer: 0
-  explainHe: 'מילת השאלה פותחת את המשפט: ليش לأ؟ ("למה לא?"), בלי "האם" ובלי היפוך סדר.'
-- kind: fill_gap
-  meaningHe: מה זה?
-  sentence:
-    ar: ___ هاد؟
-    heTranslit: ___ הַאד?
-  gapIndex: 0
-  options:
-  - شو
-  - ليش
-  - إيمتى
-  answer: 0
-  explainHe: 'שוּ הַאד? = "מה זה?". בלי "הוא" באמצע ובלי פועל: מילת השאלה ואחריה המילה שעליה שואלים.'
-- kind: fill_gap
   meaningHe: לא הבנתי
   sentence:
     ar: ___ فهمت
@@ -91,6 +67,11 @@ exercises:
   - مين
   - ليش
   - ما
+- kind: say_he_to_ar
+  promptHe: מי זה?
+  target:
+    ar: مين هاد؟
+    heTranslit: מִין הַאד?
 - kind: tile_build
   promptHe: למה לא? כי אני רוצה קפה
   answer:
@@ -109,6 +90,11 @@ exercises:
   - مين
   - ليش
   - كيف
+- kind: say_he_to_ar
+  promptHe: למה לא?
+  target:
+    ar: ليش لأ؟
+    heTranslit: לֵיש לַאא?
 - kind: tile_build
   promptHe: מי זה, ג'ודי?
   answer:
@@ -118,6 +104,11 @@ exercises:
   - شو
   - ليش
   - إيمتى
+- kind: say_he_to_ar
+  promptHe: מתי? עכשיו!
+  target:
+    ar: إيمتى؟ هلّق!
+    heTranslit: אֵימְתַא? הַלַּא!
 - kind: speak
   target:
     ar: ما فهمت، شو يعني؟

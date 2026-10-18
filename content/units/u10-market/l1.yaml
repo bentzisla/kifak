@@ -116,3 +116,8 @@ exercises:
   target:
     ar: أعطيني خبز.
     heTranslit: אַעְטִינִי ח'ֻבְּז.
+- kind: say_he_to_ar
+  promptHe: כמה עולה הקפה?
+  target:
+    ar: قدّيش القهوة؟
+    heTranslit: אַדֵּיש אִלְאַהְוֶה?

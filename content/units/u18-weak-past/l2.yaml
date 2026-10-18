@@ -95,13 +95,11 @@ exercises:
   target:
     ar: أنا جيت من الناصرة
     heTranslit: אַנַא גִ'ית מִן אִנַּאצְרַה
-- kind: type_translit
-  prompt:
-    ar: جيت
-    heTranslit: גִ'ית
-  answers:
-  - גִ'ית
-  - ג'ית
+- kind: say_he_to_ar
+  promptHe: ג'ודי הלכה לחיפה
+  target:
+    ar: جودي راحت على حيفا
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא
 - kind: what_would_you_say
   situationHe: סמירה שואלת מי בא. כרים בא מהעבודה. מה תגידו?
   options:
@@ -114,6 +112,11 @@ exercises:
   - ar: هي إجت من البيت.
     heTranslit: הִיֶּה אִגַ'ת מִן אִלְבֵּית.
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אני מחיפה
+  target:
+    ar: أنا من حيفا
+    heTranslit: אַנַא מִן חֵיפַא
 - kind: listen_select
   prompt: c.jiina
   options:

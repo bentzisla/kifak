@@ -50,14 +50,6 @@ exercises:
   - ar: بوعدك
     heTranslit: בּוּעְדַכּ
 - kind: listen_select
-  prompt: c.ba3d_bukra
-  options:
-  - מחר
-  - אתמול
-  - מחרתיים
-  - שבוע הבא
-  answer: 2
-- kind: listen_select
   prompt: c.usbu3_eljay
   options:
   - מחרתיים
@@ -98,20 +90,31 @@ exercises:
   - مبارح
   - رحت
   - الأسبوع
+- kind: say_he_to_ar
+  promptHe: אני {מתכוון|מתכוונת} לשחות בים
+  target:
+    ar: ناوي أسبح على البحر. / ناوية أسبح على البحر.
+    heTranslit: נַאוִי אַסְבַּח עַלַא אִלְבַּחְר. / נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
+    byGender:
+      m:
+        ar: ناوي أسبح على البحر.
+        heTranslit: נַאוִי אַסְבַּח עַלַא אִלְבַּחְר.
+      f:
+        ar: ناوية أسبح على البحر.
+        heTranslit: נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
 - kind: speak
   promptHe: אמרו שמחרתיים תבואו.
   target:
     ar: بعد بكرا رح أجي.
     heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
-- kind: type_translit
-  prompt:
-    ar: إن شاء الله
-    heTranslit: אִנְשַאלְלַה
-  answers:
-  - אנשאללה
-  - אנשאלה
-  - אינשאללה
-  - אינשאלה
+- kind: say_he_to_ar
+  promptHe: אנחנו נלך יחד
+  target:
+    ar: إحنا رح نروح سوا.
+    heTranslit: אִחְנַא רַח נְרוּח סַוַא.
+  alsoAccept:
+    - ar: رح نروح سوا.
+      heTranslit: רַח נְרוּח סַוַא.
 - kind: what_would_you_say
   situationHe: "אומרים לך לבוא מחר, ו{אתה|את} רוצה לענות: אבוא, בעזרת השם."
   options:

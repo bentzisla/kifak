@@ -191,3 +191,18 @@ exercises:
   target:
     ar: رح أجي بعد يومين
     heTranslit: רַח אַגִ'י בַּעְד יוֹמֵין
+- kind: say_he_to_ar
+  promptHe: אני אבוא ביום שישי
+  target:
+    ar: رح أجي يوم الجمعة
+    heTranslit: רַח אַגִ'י יוֹם אִלְג'ֻמְעַה
+- kind: say_he_to_ar
+  promptHe: השעה שלוש וחצי
+  target:
+    ar: الساعة ثلاثة و نص
+    heTranslit: אִסַּאעַה תַלַאתֶה וּנֻצּ
+- kind: say_he_to_ar
+  promptHe: יש לי זמן
+  target:
+    ar: عندي وقت
+    heTranslit: עִנְדִי וַאְת

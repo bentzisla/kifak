@@ -74,36 +74,28 @@ exercises:
   - هيك
   - شو
   explainHe: 'אחרי לַאַנּוּ ("כי") בא משפט שלם. כאן: بدّي قهوة, "אני רוצה קפה".'
-- kind: type_translit
-  prompt:
-    ar: هيك
-    heTranslit: הֵיכּ
-  answers:
-  - 'היכ'
-  - 'היכּ'
-  - 'הֵיכּ'
-  - 'היק'
-  explainHe: 'هيك = "ככה". אפשר לענות בה על "ליש?": ليش؟ هيك. כמו "ככה, סתם".'
+- kind: say_he_to_ar
+  promptHe: מה זה?
+  target:
+    ar: شو هاد؟
+    heTranslit: שוּ הַאד?
 - kind: speak
   target:
     ar: ليش لأ؟
     heTranslit: לֵיש לַאא?
   promptHe: 'מישהו מסרב להצעה שלך. שאלו: למה לא?'
+- kind: say_he_to_ar
+  promptHe: לא, תודה
+  target:
+    ar: لأ، شكرا
+    heTranslit: לַאא, שֻכְּרַן
 - kind: speak
   target:
     ar: شو في ما في؟
     heTranslit: שוּ פִי מַא פִי?
   promptHe: 'פוגשים חבר. ברכו אותו בברכה קלילה: מה העניינים?'
-- kind: what_would_you_say
-  situationHe: חברה אומרת לך "לא". {אתה|את} רוצה לדעת למה.
-  options:
-  - ar: ليش لأ؟
-    heTranslit: לֵיש לַאא?
-  - ar: شو هاد؟
-    heTranslit: שוּ הַאד?
-  - ar: مين هاد؟
-    heTranslit: מִין הַאד?
-  - ar: شو الأخبار؟
+- kind: say_he_to_ar
+  promptHe: מה נשמע?
+  target:
+    ar: شو الأخبار؟
     heTranslit: שוּ אִלְאַח'ְבַּאר?
-  answer: 0
-  explainHe: 'ליש = "למה". כדי לשאול "למה לא?" מוסיפים לַאא ("לא") אחריה, בלי שום מילה באמצע.'

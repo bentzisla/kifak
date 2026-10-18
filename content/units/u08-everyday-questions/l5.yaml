@@ -48,19 +48,6 @@ exercises:
   - 'הבנתי'
   answer: 0
 - kind: what_would_you_say
-  situationHe: סמירה אמרה משפט ארוך, ו{אתה|את} לא הבנת אף מילה.
-  options:
-  - ar: ما فهمت
-    heTranslit: מַא פְהִמְת
-  - ar: مع مين؟
-    heTranslit: מַע מִין?
-  - ar: ليش لأ؟
-    heTranslit: לֵיש לַאא?
-  - ar: هلّق
-    heTranslit: הַלַּא
-  answer: 0
-  explainHe: 'ما فهمت = "לא הבנתי", ואז אפשר לבקש עזרה: شو يعني؟.'
-- kind: what_would_you_say
   situationHe: '{אתה|את} רוצה לשאול את סמירה איך אומרים מילה בערבית.'
   options:
   - ar: كيف بتقولي ___ بالعربي؟
@@ -73,19 +60,6 @@ exercises:
     heTranslit: מַע מִין ___?
   answer: 0
   explainHe: 'סמירה היא אישה, ולכן בתוך המשפט הפועל מקבל ـي: بتقولي. כך שואלים כל אישה "איך אומרים".'
-- kind: what_would_you_say
-  situationHe: סמירה אמרה מילה שלא מכירים, ו{אתה|את} רוצה לדעת מה היא אומרת.
-  options:
-  - ar: شو يعني ___؟
-    heTranslit: שוּ יַעְנִי ___?
-  - ar: مين هاد؟
-    heTranslit: מִין הַאד?
-  - ar: ليش لأ؟
-    heTranslit: לֵיש לַאא?
-  - ar: إيمتى؟
-    heTranslit: אֵימְתַא?
-  answer: 0
-  explainHe: 'שוּ יַעְנִי + המילה = "מה זה אומר ___?". שואלים על המילה עצמה, לא על האדם.'
 - kind: tile_build
   promptHe: שלום סמירה! מה נשמע?
   answer:
@@ -104,6 +78,11 @@ exercises:
   - ليش
   - لأنّو
   - مين
+- kind: say_he_to_ar
+  promptHe: ובכמה המיץ?
+  target:
+    ar: وقدّيش العصير؟
+    heTranslit: וּאַדֵּיש אִלְעַצִיר?
 - kind: tile_build
   promptHe: מי זאת, סמירה?
   answer:
@@ -130,6 +109,16 @@ exercises:
   - كمان
   - لأ
   explainHe: 'ג''ודי היא ילדה, ולכן בשאלה אליה: وإنتِ (עם כסרה). צורת منيح / منيحة תלויה בך ולא בה.'
+- kind: say_he_to_ar
+  promptHe: לא הבנתי, מה זה אומר?
+  target:
+    ar: ما فهمت، شو يعني؟
+    heTranslit: מַא פְהִמְת, שוּ יַעְנִי?
+- kind: say_he_to_ar
+  promptHe: גם אני רוצה קפה עכשיו!
+  target:
+    ar: أنا كمان بدّي قهوة هلّق!
+    heTranslit: אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!
 - kind: speak_respond
   questionAudio:
     ar: شو الأخبار؟

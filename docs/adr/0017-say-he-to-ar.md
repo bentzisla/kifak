@@ -108,6 +108,7 @@ This keeps ADR 0008 §3's limit: no new Arabic or Hebrew string is produced, onl
 
 1. **Pilot** (one release): schema, validator, engine, player, generated reviews, and the conversion of one unit Ben is playing now. Ben plays it on his phone and judges whether recalling feels like progress or like a wall.
 2. After he approves the feel: the other units, a section at a time; the coverage warning (§5) becomes an error when all pass.
+   **Amended by [ADR 0019](0019-recall-and-review-capacity.md) §1 (2026-10-18):** every unit at once, with about a third of each unit's exercises recalling earlier units.
 
 Nothing is migrated: a completed lesson stays completed, and generated reviews start using the kind as soon as the app has it.
 

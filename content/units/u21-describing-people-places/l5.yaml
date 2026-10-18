@@ -55,6 +55,11 @@ exercises:
   distractors:
   - بدّي
   - البيت
+- kind: say_he_to_ar
+  promptHe: הבית קרוב לשוק
+  target:
+    ar: البيت قريب من السوق
+    heTranslit: אִלְבֵּית אַרִיב מִן אִסּוּא
 - kind: what_would_you_say
   situationHe: מספרים שהדירה הזאת כמו הבית של כרים.
   options:
@@ -65,6 +70,16 @@ exercises:
   - ar: الشقة قريبة من البحر، ولونها أبيض.
     heTranslit: אִשַּׁאַּה אַרִיבֶה מִן אִלְבַּחְר, וְלוֹנְהַא אַבְיַצ'.
   answer: 1
+- kind: say_he_to_ar
+  promptHe: הצבע שלו אדום
+  target:
+    ar: لونو أحمر.
+    heTranslit: לוֹנוֹ אַחְמַר.
+- kind: say_he_to_ar
+  promptHe: הקפה טעים יותר מהתה
+  target:
+    ar: القهوة أحلى من الشاي.
+    heTranslit: אִלְאַהְוֶה אַחְלַא מִן אִשַּׁאי.
 - kind: dialogue
   lines:
   - speaker: karim

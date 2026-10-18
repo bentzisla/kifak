@@ -43,15 +43,33 @@ exercises:
   - قبل
   - عشان
   - بكرا
+- kind: say_he_to_ar
+  promptHe: קודם כול הלכתי לעבודה
+  target:
+    ar: أوّل شي، رحت على الشغل.
+    heTranslit: אַוַּל שִי, רֻחְת עַלַא אִשֻּׁע'וֹל.
 - kind: speak
   target:
     ar: أحسن شي كان البحر.
     heTranslit: אַחְסַן שִי כַּאן אִלְבַּחְר.
   promptHe: אמרו בקול שהדבר הכי טוב היה הים.
+- kind: say_he_to_ar
+  promptHe: כשהגעתי הביתה, ישנתי
+  target:
+    ar: لمّا جيت على البيت، نمت.
+    heTranslit: לַמַּא גִ'ית עַלַא אִלְבֵּית, נִמְת.
+  alsoAccept:
+  - ar: نمت لمّا جيت على البيت.
+    heTranslit: נִמְת לַמַּא גִ'ית עַלַא אִלְבֵּית.
 - kind: listen_type
   audio: c.akher_usbu3
   answers:
   - آخر الأسبوع
+- kind: say_he_to_ar
+  promptHe: שבוע הבא אלך לחיפה
+  target:
+    ar: الأسبوع الجاي رح أروح على حيفا.
+    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַרוּח עַלַא חֵיפַא.
 - kind: dialogue
   lines:
   - speaker: samira

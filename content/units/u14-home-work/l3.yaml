@@ -56,19 +56,6 @@ exercises:
   - ar: الشغل عليّ.
     heTranslit: אִשֻּׁע'וֹל עַלַיּ.
 - kind: fill_gap
-  meaningHe: המפתח אצלי עכשיו (נמצא איתי)
-  explainHe: "{ar:معي} = נמצא איתי עכשיו. {ar:إلي} = שייך לי, שלי."
-  sentence:
-    ar: المفتاح معي
-    heTranslit: אִלְמִפְתַאח מַעִי
-  gapIndex: 1
-  options:
-  - معي
-  - معك
-  - إلي
-  - عليّ
-  answer: 0
-- kind: fill_gap
   meaningHe: המפתח שלי (שייך לי)
   explainHe: "{ar:إلي} פירושה \"שלי\" או \"לי\", כלומר שייך לי. {ar:معي} = נמצא איתי עכשיו."
   sentence:
@@ -121,11 +108,21 @@ exercises:
   - إلي.
   - باب
   - تخت
+- kind: say_he_to_ar
+  promptHe: איפה המפתח?
+  target:
+    ar: وين المفتاح؟
+    heTranslit: וֵין אִלְמִפְתַאח?
 - kind: speak
   promptHe: אמרו שהמפתח אצלכם עכשיו.
   target:
     ar: المفتاح معي.
     heTranslit: אִלְמִפְתַאח מַעִי.
+- kind: say_he_to_ar
+  promptHe: יש לך מטען? (פונים לגבר)
+  target:
+    ar: عندَك شاحن؟
+    heTranslit: עִנְדַכּ שַאחֶן?
 - kind: listen_select
   prompt: c.3alayy
   options:

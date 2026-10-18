@@ -54,14 +54,6 @@ exercises:
   - יום חמישי
   - יום רביעי
   answer: 1
-- kind: listen_select
-  prompt: w.eltalat
-  options:
-  - יום שלישי
-  - יום ראשון
-  - יום שני
-  - יום חמישי
-  answer: 0
 - kind: listen_type
   audio:
     ar: يوم الخميس
@@ -95,6 +87,16 @@ exercises:
   - اليوم
   - بكرا
   - التلات
+- kind: say_he_to_ar
+  promptHe: יום רביעי
+  target:
+    ar: الأربع
+    heTranslit: אִלְאַרְבַּע
+- kind: say_he_to_ar
+  promptHe: מתי? עכשיו!
+  target:
+    ar: إيمتى؟ هلّق!
+    heTranslit: אֵימְתַא? הַלַּא!
 - kind: speak
   promptHe: "אמרו בקול: יום שלישי"
   target:
@@ -110,10 +112,3 @@ exercises:
     heTranslit: יוֹם אִלְח'ַמִיס
   - ar: الخميس
     heTranslit: אִלְח'ַמִיס
-- kind: type_translit
-  prompt:
-    ar: الأربع
-    heTranslit: אִלְאַרְבַּע
-  answers:
-  - אלארבע
-  - אִלְאַרְבַּע

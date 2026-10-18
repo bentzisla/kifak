@@ -71,6 +71,18 @@ exercises:
   target:
     ar: ما زبط ولا إشي.
     heTranslit: מַא זַבַט וַלַא אִשִי.
+- kind: say_he_to_ar
+  promptHe: אני עוד לא אכלתי
+  target:
+    ar: أنا لسّا ما أكلت.
+    heTranslit: אַנַא לִסַּא מַא אַכַלְת.
+  alsoAccept:
+    - ar: لسّا ما أكلت.
+      heTranslit: לִסַּא מַא אַכַלְת.
+    - ar: ما أكلت لسّا.
+      heTranslit: מַא אַכַלְת לִסַּא.
+    - ar: أنا ما أكلت لسّا.
+      heTranslit: אַנַא מַא אַכַלְת לִסַּא.
 - kind: dialogue
   lines:
   - speaker: samira
@@ -155,3 +167,16 @@ exercises:
           heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאנֶה. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.
     userTask: speak
     hintHe: אמרו שעוד לא ישנתם, שנהייתם עייפים, ששום דבר לא הסתדר, והיפרדו
+- kind: say_he_to_ar
+  promptHe: האוטובוס לא מגיע (עכשיו)
+  target:
+    ar: الباص مش جاي.
+    heTranslit: אִלְבַּאס מִש גַ'אי.
+  alsoAccept:
+    - ar: الباص مش جاي هلّق.
+      heTranslit: אִלְבַּאס מִש גַ'אי הַלַּא.
+- kind: say_he_to_ar
+  promptHe: אין לי מטען
+  target:
+    ar: ما عندي شاحن
+    heTranslit: מַא עִנְדִי שַאחֶן

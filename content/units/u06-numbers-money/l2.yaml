@@ -79,13 +79,11 @@ exercises:
       - "7"
     answer: 0
     explainHe: "ثمانية נכתבת עם ث אבל נהגית עם ת: תְמַאנֶה."
-  - kind: type_translit
-    prompt:
-      ar: عشرة
-      heTranslit: עַשְׁרַה
-    answers:
-      - 'עשרה'
-      - 'עַשְׁרַה'
+  - kind: say_he_to_ar
+    promptHe: אני רוצה קפה
+    target:
+      ar: بدّي قهوة
+      heTranslit: בִּדִּי אַהְוֶה
   - kind: speak
     target:
       ar: العصير سبعة شيكل
@@ -97,3 +95,8 @@ exercises:
       ar: قدّيش الشاي؟
       heTranslit: אַדֵּיש אִשַּׁאי?
     promptHe: שאלו כמה עולה התה
+  - kind: say_he_to_ar
+    promptHe: חמישה שקלים
+    target:
+      ar: خمسة شيكل
+      heTranslit: ח'ַמְסֶה שֵיכֶּל

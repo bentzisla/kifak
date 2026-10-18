@@ -117,26 +117,17 @@ exercises:
   target:
     ar: أنا هون الليل
     heTranslit: אַנַא הוֹן אִלֵּיל
-- kind: type_translit
-  prompt:
-    ar: بكرا
-    heTranslit: בֻּכְּרַא
-  answers:
-  - בכרא
-  - בֻּכְּרַא
 - kind: type_ar
   promptHe: אתמול
   answers:
   - مبارح
-- kind: what_would_you_say
-  situationHe: שואלים מתי תגיעו. אמרו מחר בבוקר.
-  options:
-  - ar: بكرا الصبح
-    heTranslit: בֻּכְּרַא אִצֻּבְּח
-  - ar: مبارح الظهر
-    heTranslit: מְבַּארֵח אִטּ'ֻהְר
-  - ar: اليوم الليل
-    heTranslit: אִלְיוֹם אִלֵּיל
-  - ar: هلّق
-    heTranslit: הַלַּא
-  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני רוצה קפה עכשיו
+  target:
+    ar: بدّي قهوة هلّق
+    heTranslit: בִּדִּי אַהְוֶה הַלַּא
+- kind: say_he_to_ar
+  promptHe: מחר בערב
+  target:
+    ar: بكرا المسا
+    heTranslit: בֻּכְּרַא אִלְמַסַא

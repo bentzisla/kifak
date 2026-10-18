@@ -35,36 +35,6 @@ exercises:
   - מטען
   - מקום
   answer: 0
-- kind: listen_select
-  prompt: w.kursi
-  options:
-  - כיסא
-  - שולחן
-  - מטען
-  - זמן
-  answer: 0
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: طاولة
-      heTranslit: טַאוְלֶה
-    he: שולחן
-  - ar:
-      ar: كرسي
-      heTranslit: כֻּרְסִי
-    he: כיסא
-  - ar:
-      ar: شاحن
-      heTranslit: שַאחֶן
-    he: מטען
-  - ar:
-      ar: مكان
-      heTranslit: מַכַּאן
-    he: מקום
-  - ar:
-      ar: جوّال
-      heTranslit: ג'ַוַּאל
-    he: נייד
 - kind: tile_build
   promptHe: יש שולחן?
   explainHe: 'في + שולחן, עם טון עולה. בלי هل.'
@@ -75,14 +45,6 @@ exercises:
   - كرسي
   - عندي
   - وقت
-- kind: listen_select
-  prompt: w.shahen
-  options:
-  - מטען
-  - שולחן
-  - נייד
-  - כיסא
-  answer: 0
 - kind: tile_build
   promptHe: יש מקום?
   answer:
@@ -105,6 +67,11 @@ exercises:
   - ar: في مكان؟
     heTranslit: פִי מַכַּאן?
   answer: 0
+- kind: say_he_to_ar
+  promptHe: יש חלב?
+  target:
+    ar: في حليب؟
+    heTranslit: פִי חַלִיב?
 - kind: tile_build
   promptHe: אין שולחן
   answer:
@@ -124,6 +91,11 @@ exercises:
   - جوّال
   - وقت
   - في
+- kind: say_he_to_ar
+  promptHe: יש לי זמן
+  target:
+    ar: عندي وقت
+    heTranslit: עִנְדִי וַאְת
 - kind: tile_build
   promptHe: אין מקום
   answer:
@@ -143,6 +115,11 @@ exercises:
   - عندي
   - كرسي
   explainHe: 'משלבים את מה שלמדתם: بدّي + הדבר + لو سمحت. אפשר לשאול في طاولة؟ ("יש שולחן?") ואפשר גם לבקש ישר.'
+- kind: say_he_to_ar
+  promptHe: אין לי עודף
+  target:
+    ar: ما عندي فكّة
+    heTranslit: מַא עִנְדִי פַכֶּה
 - kind: speak_respond
   questionAudio:
     ar: في طاولة؟

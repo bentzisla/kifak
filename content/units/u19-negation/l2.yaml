@@ -81,30 +81,19 @@ exercises:
   - منشتغل
   - بحكي
   - بروح
-- kind: fill_gap
-  sentence:
-    ar: أنا ما بحكي إنجليزيّ
-    heTranslit: אַנַא מַא בַּחְכִּי אִנְגְּלִיזִי
-  gapIndex: 2
-  options:
-  - بحكي
-  - بروح
-  - بشتغل
-  answer: 0
-  explainHe: 'כך אומרים "אני לא מדבר": {ar:ما بحكي}.'
-  meaningHe: אני לא מדבר אנגלית
 - kind: speak
   promptHe: אמרו בקול שאתם לא עובדים היום.
   target:
     ar: أنا ما بشتغل اليوم.
     heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
-- kind: type_translit
-  prompt:
-    ar: ما بحكي
-    heTranslit: מַא בַּחְכִּי
-  answers:
-  - מַא בַּחְכִּי
-  - מא בחכי
+- kind: say_he_to_ar
+  promptHe: אני לא הלכתי לעבודה
+  target:
+    ar: أنا ما رحت على الشغل
+    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  alsoAccept:
+    - ar: ما رحت على الشغل
+      heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל
 - kind: what_would_you_say
   situationHe: מדברים על כרים. אמרו שהוא לא עובד היום.
   options:
@@ -118,6 +107,11 @@ exercises:
     heTranslit: כַּרִים מַא בַּחְכִּי אִלְיוֹם
   answer: 1
   explainHe: כשמדברים על "הוא" אומרים {ar:بيشتغل}, וכשמדברים על עצמי אומרים {ar:بشتغل}.
+- kind: say_he_to_ar
+  promptHe: האוזן לא כואבת לי
+  target:
+    ar: داني ما بتوجعني
+    heTranslit: דַאנִי מַא בְּתוּגַ'עְנִי
 - kind: listen_select
   prompt: c.ma_brooh
   options:

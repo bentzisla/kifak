@@ -71,18 +71,6 @@ exercises:
   - قبل
   - رح
   - بكرا
-- kind: fill_gap
-  sentence:
-    ar: لمّا جيت على البيت، نمت.
-    heTranslit: לַמַּא גִ'ית עַלַא אִלְבֵּית, נִמְת.
-  gapIndex: 0
-  options:
-  - عشان
-  - بالعكس
-  - لمّا
-  answer: 2
-  meaningHe: כשהגעתי הביתה, ישנתי.
-  explainHe: כשמספרים מה קרה כשהגעתי, אומרים {ar:لمّا} ואחריה פועל בעבר.
 - kind: match_pairs
   pairs:
   - ar:
@@ -111,11 +99,21 @@ exercises:
   - لمّا جيت، نمت
   answersTranslit:
   - לַמַּא גִ'ית, נִמְת
+- kind: say_he_to_ar
+  promptHe: הלכתי לים כדי לשחות
+  target:
+    ar: رحت على البحر عشان أسبح.
+    heTranslit: רֻחְת עַלַא אִלְבַּחְר עַשַּׁאן אַסְבַּח.
 - kind: speak
   target:
     ar: لمّا رحت على البحر، سبحت.
     heTranslit: לַמַּא רֻחְת עַלַא אִלְבַּחְר, סַבַּחְת.
   promptHe: אמרו בקול שכשהלכתם לים, שחיתם.
+- kind: say_he_to_ar
+  promptHe: ביום שישי שעבר שיחקתי ספורט
+  target:
+    ar: الجمعة اللي فاتت لعبت رياضة
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת לְעִבְּת רִיַאצַ'ה
 - kind: speak_respond
   questionAudio:
     ar: شو عملت لمّا جيت على البيت؟ / شو عملتي لمّا جيتي على البيت؟

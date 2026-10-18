@@ -111,6 +111,18 @@ exercises:
   - يافا
   - طالب
   - اسمي
+- kind: say_he_to_ar
+  promptHe: אני {מהנדס|מהנדסת} מתל אביב
+  target:
+    ar: أنا مهندس من تل أبيب / أنا مهندسة من تل أبيب
+    heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיב / אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב
+    byGender:
+      m:
+        ar: أنا مهندس من تل أبيب
+        heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיב
+      f:
+        ar: أنا مهندسة من تل أبيب
+        heTranslit: אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב
 - kind: tile_build
   explainHe: "פונים לגבר ב־{ar:إنتَ}, ואחרי השאלה אפשר להוסיף את שמו עם {ar:يا}: {ar:يا كريم}. גם בלי השם התשובה נכונה."
   promptHe: כרים הציג את עצמו. שאלו אותו מאיפה הוא
@@ -124,6 +136,11 @@ exercises:
   - أنا
   - حيفا
   - مرحبا
+- kind: say_he_to_ar
+  promptHe: גם אני מיפו
+  target:
+    ar: وأنا كمان من يافا
+    heTranslit: וּאַנַא כַּמַאן מִן יַאפַא
 - kind: speak_respond
   explainHe: "{ar:أنا اسمي …} ו{ar:اسمي …} שתיהן נכונות; {ar:أنا} אפשר להשמיט."
   questionAudio:
@@ -166,6 +183,18 @@ exercises:
   - ar: أنا من القدس
     heTranslit: אַנַא מִן אִלְאֻדְס
   promptHe: אבו סמיר שואל מאיפה {אתה|את}. ענו.
+- kind: say_he_to_ar
+  promptHe: מה {שלומך|שלומך}?
+  target:
+    ar: كيفك؟
+    heTranslit: כִּיפַכּ / כִּיפִכּ
+    byGender:
+      m:
+        ar: كيفَك؟
+        heTranslit: כִּיפַכּ
+      f:
+        ar: كيفِك؟
+        heTranslit: כִּיפִכּ
 - kind: speak_respond
   questionAudio:
     ar: تشرّفنا

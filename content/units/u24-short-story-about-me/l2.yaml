@@ -96,6 +96,14 @@ exercises:
     ar: رحت عشان أشوف أخوي.
     heTranslit: רֻחְת עַשַּׁאן אַשׁוּף אַח'וּי.
   promptHe: אמרו בקול שהלכתם כדי לראות את אחיכם.
+- kind: say_he_to_ar
+  promptHe: אני לא הלכתי לעבודה
+  target:
+    ar: أنا ما رحت على الشغل
+    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  alsoAccept:
+  - ar: ما رحت على الشغل
+    heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל
 - kind: speak_respond
   questionAudio:
     ar: ليش رحت عند الدكتور؟ / ليش رحتي عند الدكتور؟

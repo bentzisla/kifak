@@ -115,6 +115,11 @@ exercises:
   - טַאלִב
   - אַנַא טַאלִבֶה
   - טַאלִבֶה
+- kind: say_he_to_ar
+  promptHe: אני מירושלים
+  target:
+    ar: أنا من القدس
+    heTranslit: אַנַא מִן אִלְאֻדְס
 - kind: tile_build
   promptHe: אני מורה
   answer:
@@ -147,6 +152,11 @@ exercises:
   - حيفا
   - معلّم
   - كمان
+- kind: say_he_to_ar
+  promptHe: מה שמך? (שואלים אישה)
+  target:
+    ar: شو اسمِك؟
+    heTranslit: שוּ אִסְמִכּ?
 - kind: tile_build
   explainHe: "{ar:ممرّض} לגבר, {ar:ممرّضة} לאישה. ״וגם אני״ = {ar:وأنا كمان}."
   promptHe: וגם אני {אח|אחות}
@@ -164,6 +174,11 @@ exercises:
   - طالب
   - مهندس
   - من
+- kind: say_he_to_ar
+  promptHe: ואתה, כרים?
+  target:
+    ar: وإنتَ يا كريم؟
+    heTranslit: וּאִנְתַ יַא כַּרִים?
 - kind: speak
   target:
     ar: أنا معلّم / أنا معلّمة

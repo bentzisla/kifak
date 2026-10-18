@@ -87,6 +87,11 @@ exercises:
   - ar: لونها أزرق.
     heTranslit: לוֹנְהַא אַזְרַא.
   promptHe: שואלים מה הצבע שלה (של המכונית). ענו שהצבע שלה כחול.
+- kind: say_he_to_ar
+  promptHe: האוכל טעים מאוד!
+  target:
+    ar: الأكل زاكي كتير!
+    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר!
 - kind: listen_select
   prompt:
     ar: البيت أزرق، والباب أسود.
@@ -97,6 +102,11 @@ exercises:
   - הבית כחול והדלת שחורה
   - הבית כחול והדלת אדומה
   answer: 2
+- kind: say_he_to_ar
+  promptHe: סמירה חרוצה
+  target:
+    ar: سميرة شاطرة
+    heTranslit: סַמִירַה שַאטְרֶה
 - kind: translate_select
   promptHe: מה הצבע שלו? הצבע שלו אדום.
   options:

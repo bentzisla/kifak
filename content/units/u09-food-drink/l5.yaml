@@ -184,3 +184,18 @@ exercises:
   - غدا
   - عشا
   - سلطة
+- kind: say_he_to_ar
+  promptHe: בבקשה, יש שולחן?
+  target:
+    ar: لو سمحت، في طاولة؟
+    heTranslit: לַו סַמַחְתּ, פִי טַאוְלֶה?
+- kind: say_he_to_ar
+  promptHe: האוכל טעים מאוד!
+  target:
+    ar: الأكل زاكي كتير!
+    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר!
+- kind: say_he_to_ar
+  promptHe: אני לא {אוהב|אוהבת} בצל
+  target:
+    ar: ما بحبّ البصل
+    heTranslit: מַא בַּחִבּ אִלְבַּצַל

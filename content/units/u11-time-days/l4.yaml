@@ -55,18 +55,6 @@ exercises:
   - ar: رح أجي بكرا
     heTranslit: רַח אַגִ'י בֻּכְּרַא
 - kind: fill_gap
-  meaningHe: השעה אחת
-  explainHe: "בשעון אומרים {ar:وحدة} (אחת), ולא {ar:واحد} כמו בספירה."
-  sentence:
-    ar: الساعة وحدة
-    heTranslit: אִסַּאעַה וַחְדֶה
-  gapIndex: 1
-  options:
-  - وحدة
-  - ثنتين
-  - واحد
-  answer: 0
-- kind: fill_gap
   meaningHe: השעה שתיים
   explainHe: "בשעון אומרים {ar:ثنتين} (שתיים), ולא {ar:اثنين} כמו בספירה."
   sentence:
@@ -110,26 +98,22 @@ exercises:
   target:
     ar: رح أجي الساعة ثلاثة
     heTranslit: רַח אַגִ'י אִסַּאעַה תַלַאתֶה
-- kind: translate_select
-  promptHe: מחר שבת
-  options:
-  - ar: بكرا السبت
-    heTranslit: בֻּכְּרַא אִסַּבְּת
-  - ar: اليوم الجمعة
-    heTranslit: אִלְיוֹם אִלְג'ֻמְעַה
-  - ar: مبارح الخميس
-    heTranslit: מְבַּארֵח אִלְח'ַמִיס
-  - ar: يوم الحد
-    heTranslit: יוֹם אִלְחַדּ
-  answer: 0
 - kind: type_ar
   promptHe: אני אבוא
   answers:
   - رح أجي
-- kind: type_translit
-  prompt:
-    ar: الجمعة
-    heTranslit: אִלְג'ֻמְעַה
-  answers:
-  - אלג'ומעה
-  - אִלְג'ֻמְעַה
+- kind: say_he_to_ar
+  promptHe: מחר שבת
+  target:
+    ar: بكرا السبت
+    heTranslit: בֻּכְּרַא אִסַּבְּת
+- kind: say_he_to_ar
+  promptHe: אני אבוא מחר
+  target:
+    ar: رح أجي بكرا
+    heTranslit: רַח אַגִ'י בֻּכְּרַא
+- kind: say_he_to_ar
+  promptHe: לא הבנתי, מה זה אומר?
+  target:
+    ar: ما فهمت، شو يعني؟
+    heTranslit: מַא פְהִמְת, שוּ יַעְנִי?

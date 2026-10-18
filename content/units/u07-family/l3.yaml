@@ -44,31 +44,12 @@ exercises:
       - ar: ستّي
         heTranslit: סִתִּי
   - kind: listen_select
-    prompt: c.endak_wlad
-    options:
-      - 'יש לך ילדים?'
-      - 'יש לך אחים?'
-      - 'מה שמך?'
-      - 'איפה הילדים?'
-    answer: 0
-    explainHe: عندك = "יש לך". ولاد = "ילדים", וגם בנות נכללות.
-  - kind: listen_select
     prompt: w.jiddi
     options:
       - 'סבי'
       - 'סבתי'
       - 'אבי'
       - 'אחי'
-    answer: 0
-  - kind: listen_select
-    prompt:
-      ar: آه، عندي ولد وبنت
-      heTranslit: אַהּ, עִנְדִי וַלַד וּבִּנְת
-    options:
-      - 'כן, יש לי בן ובת'
-      - 'לא, אין לי ילדים'
-      - 'יש לי רק בת'
-      - 'יש לו בן ובת'
     answer: 0
   - kind: tile_build
     promptHe: יש לי ילדים
@@ -89,6 +70,11 @@ exercises:
       - عندك
       - ما
     explainHe: 'האות ו ("ו") נצמדת למילה שאחריה: وبنت.'
+  - kind: say_he_to_ar
+    promptHe: גם אני מיפו
+    target:
+      ar: وأنا كمان من يافا
+      heTranslit: וּאַנַא כַּמַאן מִן יַאפַא
   - kind: tile_build
     promptHe: זה בני
     answer:
@@ -107,6 +93,11 @@ exercises:
       - هاد
       - جدّي
       - إمّي
+  - kind: say_he_to_ar
+    promptHe: מה שמו?
+    target:
+      ar: شو اسمو؟
+      heTranslit: שוּ אִסְמוֹ?
   - kind: what_would_you_say
     situationHe: אבו סמיר מראה לך תמונה של נכד חמוד. מה אומרים?
     options:

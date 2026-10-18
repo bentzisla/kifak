@@ -52,14 +52,6 @@ exercises:
   - אולי
   - תמיד
   answer: 0
-- kind: listen_select
-  prompt: c.lissa_ma_akalt
-  options:
-  - אכלתי
-  - עוד לא ישנתי
-  - עוד לא אכלתי
-  - לא אכלתי
-  answer: 2
 - kind: listen_type
   audio: *a1
   answers:
@@ -109,9 +101,27 @@ exercises:
   - أكلت
   - رحت
   - إجا
+- kind: say_he_to_ar
+  promptHe: כרים לא עובד היום
+  target:
+    ar: كريم ما بيشتغل اليوم.
+    heTranslit: כַּרִים מַא בִּישְׁתְעֵ'ל אִלְיוֹם.
 - kind: speak
   promptHe: אמרו בקול שעוד לא אכלתם.
   target: *a1
+- kind: what_would_you_say
+  situationHe: שואלים אתכם "ישנת?" ועוד לא ישנתם. ענו במילה אחת.
+  options:
+  - ar: نمت
+    heTranslit: נִמְת
+  - ar: لسّا
+    heTranslit: לִסַּא
+  - ar: مش
+    heTranslit: מִש
+  - ar: أكلت
+    heTranslit: אַכַלְת
+  answer: 1
+  explainHe: כשעונים במילה אחת, {ar:لسّا} פירושה "עוד לא".
 - kind: speak_respond
   questionAudio:
     ar: أكلت؟ / أكلتي؟
@@ -129,16 +139,11 @@ exercises:
     heTranslit: לִסַּא מַא אַכַלְת.
   - ar: لسّا.
     heTranslit: לִסַּא.
-- kind: what_would_you_say
-  situationHe: שואלים אתכם "ישנת?" ועוד לא ישנתם. ענו במילה אחת.
-  options:
-  - ar: نمت
-    heTranslit: נִמְת
-  - ar: لسّا
-    heTranslit: לִסַּא
-  - ar: مش
-    heTranslit: מִש
-  - ar: أكلت
-    heTranslit: אַכַלְת
-  answer: 1
-  explainHe: כשעונים במילה אחת, {ar:لسّا} פירושה "עוד לא".
+- kind: say_he_to_ar
+  promptHe: אני לא אלך לעבודה
+  target:
+    ar: أنا مش رح أروح على الشغل.
+    heTranslit: אַנַא מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  alsoAccept:
+    - ar: مش رح أروح على الشغل.
+      heTranslit: מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
