@@ -54,14 +54,6 @@ exercises:
   - הוא עבד
   answer: 1
   explainHe: "כשיש אחריו חומוס, זה פועל: הוא אכל."
-- kind: listen_select
-  prompt: c.abl_shway
-  options:
-  - מחר
-  - אתמול בבוקר
-  - בערב
-  - לפני רגע
-  answer: 3
 - kind: listen_type
   audio:
     ar: كريم اشتغل في حيفا.
@@ -101,6 +93,19 @@ exercises:
   target:
     ar: كريم أكل حمص
     heTranslit: כַּרִים אַכַל חֻמֻּצ
+- kind: say_he_to_ar
+  promptHe: הם כתבו
+  target:
+    ar: هم كتبوا
+    heTranslit: הֻמֶּה כַּתַבּוּ
+  alsoAccept:
+  - ar: كتبوا
+    heTranslit: כַּתַבּוּ
+- kind: say_he_to_ar
+  promptHe: אנחנו כתבנו מכתב
+  target:
+    ar: إحنا كتبنا رسالة
+    heTranslit: אִחְנַא כַּתַבְּנַא רִסַאלֶה
 - kind: speak_respond
   questionAudio:
     ar: شو عمل كريم؟
