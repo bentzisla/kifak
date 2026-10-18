@@ -143,8 +143,12 @@ describe('BUG-03: every taught item gets a grade', () => {
     expect(late).toEqual([]);
   });
 
-  it('a perfect run grades everything good', () => {
-    const notGood = [...playedM, ...playedF].flatMap((p) => Object.entries(p.grades).filter(([, g]) => g !== 'good').map(([id, g]) => `${p.lesson.id}: ${id} ${g}`));
+  it('a perfect run grades everything good, except an item only recognised in a lesson that does not introduce it (hard, ADR 0019 §3)', () => {
+    const notGood = [...playedM, ...playedF].flatMap((p) =>
+      Object.entries(p.grades)
+        .filter(([id, g]) => g !== 'good' && !(g === 'hard' && !p.lesson.newItems.includes(id)))
+        .map(([id, g]) => `${p.lesson.id}: ${id} ${g}`),
+    );
     expect(notGood).toEqual([]);
   });
 

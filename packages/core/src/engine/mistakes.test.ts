@@ -135,8 +135,8 @@ describe('session item outcomes carry the signals', () => {
   it('a first-try correct choice next to the confusion partner records the contrast', () => {
     const lesson = lessonOf([{ kind: 'translate_select', promptHe: 'בית', options: [ar('بيت'), ar('بنت')], answer: 0 }]);
     const partners = { 'w.bait': ['w.bint'], 'w.bint': ['w.bait'] };
-    expect(play(lesson, [{ kind: 'choice', index: 0 }], { contrastPartners: partners }).itemGrades).toEqual([{ itemId: 'w.bait', grade: 'good', contrast: 'w.bint' }]);
-    expect(play(lesson, [{ kind: 'choice', index: 0 }]).itemGrades).toEqual([{ itemId: 'w.bait', grade: 'good' }]);
+    expect(play(lesson, [{ kind: 'choice', index: 0 }], { contrastPartners: partners }).itemGrades).toEqual([{ itemId: 'w.bait', grade: 'hard', recognitionOnly: true, contrast: 'w.bint' }]); // a choice is recognition (ADR 0019 §3)
+    expect(play(lesson, [{ kind: 'choice', index: 0 }]).itemGrades).toEqual([{ itemId: 'w.bait', grade: 'hard', recognitionOnly: true }]);
   });
 
   it('a remedy card opens the session, before the warm-up, ungraded', () => {

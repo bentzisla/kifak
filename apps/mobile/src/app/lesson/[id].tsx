@@ -1,6 +1,6 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 
-import { getLesson, sectionRefreshState, useAppStore } from '@/data';
+import { getLesson, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { AppText, Button, Screen } from '@/ui';
 
@@ -15,7 +15,10 @@ export default function LessonRoute() {
   const parsed = step === undefined ? NaN : Number.parseInt(String(step), 10);
   const fromPath = steps.findIndex((s) => s.kind === 'lesson' && s.lessonId === lesson?.id);
   const stepIndex = Number.isInteger(parsed) && parsed >= 0 ? parsed : Math.max(fromPath, 0);
-  const refreshFirst = useAppStore((s) => stepIndex === s.path.nextIndex && sectionRefreshState(s, new Date()).gate.kind === 'refresh');
+  // The section refresh (ADR 0009 §3) or a review step inside the unit (ADR 0019 §2) comes before the current step.
+  const refreshFirst = useAppStore(
+    (s) => stepIndex === s.path.nextIndex && (sectionRefreshState(s, new Date()).gate.kind === 'refresh' || reviewStepState(s, new Date()).gate.kind === 'review'),
+  );
 
   if (!lesson) {
     return (

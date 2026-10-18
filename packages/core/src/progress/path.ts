@@ -1,6 +1,7 @@
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
 import { isReviewLessonId } from '../practice/review';
 import { isUnitTestLessonId, unitIdOfUnitTest } from '../engine/unittest';
+import type { ReviewStepGate } from './reviewStep';
 import type { SectionRefreshGate } from './sectionRefresh';
 
 export type PathStep =
@@ -14,6 +15,8 @@ export type StepStatus = 'done' | 'current' | 'locked';
 export type ContinueAction =
   /** The section refresh that has to be finished before the next step (ADR 0009 §3): `count` items to refresh. */
   | { kind: 'refresh'; sectionId: number; count: number }
+  /** A review step inside a unit (ADR 0019 §2): `count` due items, after the lesson `stepId`. */
+  | { kind: 'review'; unitId: string; stepId: string; count: number }
   | { kind: 'lesson'; lessonId: string }
   | { kind: 'checkpoint'; unitId: string }
   | { kind: 'finished' };
@@ -93,6 +96,10 @@ export function continueLabel(
   switch (action.kind) {
     case 'finished':
       return null;
+    case 'review': {
+      const detail = action.count === 1 ? 'מילה אחת שדוהה' : `${action.count} מילים שדוהות`;
+      return { caption: 'חזרה', detail, accessibilityLabel: `המשך, חזרה, ${detail}` };
+    }
     case 'refresh': {
       const detail = action.count === 1 ? 'מילה אחת שלא תרגלתם מזמן' : `${action.count} מילים שלא תרגלתם מזמן`;
       return { caption: 'רענון סוף הסקשן', detail, accessibilityLabel: `המשך, רענון סוף הסקשן, ${detail}` };
@@ -148,10 +155,14 @@ export function continueAction(input: {
    * instead of the next step (and instead of "finished" at the end of the path). Absent: open.
    */
   sectionRefresh?: SectionRefreshGate;
+  /** A review step inside a unit (`reviewStepGate`, ADR 0019 §2): while it stands, Continue starts it. Absent: none. */
+  reviewStep?: ReviewStepGate;
 }): ContinueAction {
   const { path, state } = input;
   const gate = input.sectionRefresh;
   if (gate && gate.kind === 'refresh') return { kind: 'refresh', sectionId: gate.sectionId, count: gate.count };
+  const review = input.reviewStep;
+  if (review && review.kind === 'review') return { kind: 'review', unitId: review.unitId, stepId: review.stepId, count: review.count };
   const step = path[state.nextIndex];
   if (!step) return { kind: 'finished' };
   return step.kind === 'lesson'

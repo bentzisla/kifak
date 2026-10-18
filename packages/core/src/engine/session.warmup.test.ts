@@ -105,11 +105,12 @@ describe('createSession opts.warmup (ADR 0008 §3)', () => {
     let s = createSession(lesson, open, { warmup });
     s = advance(submit(s, pick(0), ctx).state); // w.shukran right
     s = advance(submit(s, typed('خطا'), ctx).state); // w.shway wrong
-    expect(s.itemOutcomes['w.shukran']).toEqual({ wrong: false, almost: false, weak: false, slow: false, easy: false });
+    expect(s.itemOutcomes['w.shukran']).toEqual({ wrong: false, almost: false, weak: false, slow: false, easy: false, recognized: true });
     expect(s.itemOutcomes['w.shway']).toMatchObject({ wrong: true });
     s = play(s, right);
     const grades = Object.fromEntries(finishSession(s, lesson).itemGrades.map((g) => [g.itemId, g.grade]));
-    expect(grades).toEqual({ 'w.shukran': 'good', 'w.shway': 'again', 'w.ana': 'good', 'w.falastin': 'good' });
+    // The warm-up choice is recognition only (ADR 0019 §3): `hard`.
+    expect(grades).toEqual({ 'w.shukran': 'hard', 'w.shway': 'again', 'w.ana': 'good', 'w.falastin': 'good' });
   });
 
   it('applies the prefs to the warm-up (no speaking when speaking is off) and keeps the index stable', () => {

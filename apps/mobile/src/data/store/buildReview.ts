@@ -1,5 +1,5 @@
 import { lessonOrder, type Lesson } from '@app/content-schema';
-import { PRACTICE_MAX_ITEMS, buildReviewLesson, leechItems, partnersOf, testedItems, type CardJson, type ConfusionPair } from '@app/core';
+import { PRACTICE_MAX_ITEMS, buildReviewLesson, isUnlearned, leechItems, partnersOf, testedItems, type CardJson, type ConfusionPair } from '@app/core';
 
 import { course, lexicon } from '../content';
 import { playedLessons, statesOf, today } from './helpers';
@@ -30,7 +30,8 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
     enabledKinds: course.course.enabledExerciseKinds,
     // ADR 0017 §7: a strong item is asked aloud (`say_he_to_ar`) unless the mic is off.
     generate: { learned, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order, skipSpeaking: state.prefs?.micOn === false },
-    leeches: new Set(leechItems(statesOf(cards)).map((s) => s.itemId)),
+    // Leeches are re-taught (ADR 0008 §2), and so is an item never recalled yet (ADR 0019 §4): intro card first.
+    leeches: new Set([...leechItems(statesOf(cards)).map((s) => s.itemId), ...statesOf(cards).filter((s) => isUnlearned(s.card)).map((s) => s.itemId)]),
     ...(state.confusionPairs && state.confusionPairs.length > 0 ? { contrasts: partnersOf(state.confusionPairs) } : {}),
   });
 }

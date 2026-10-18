@@ -3,6 +3,7 @@ import {
   emptyChallengeState,
   isCheckpointLessonId,
   isLeech,
+  isUnlearned,
   isReviewLessonId,
   isUnitTestLessonId,
   medianLatenciesByKind,
@@ -11,8 +12,10 @@ import {
   pickWarmup,
   remedyCardsOf,
   remedySlotOf,
+  reviewPressure,
   stepIdOf,
   unitIdOfLessonId,
+  warmupSizeFor,
   type ChallengeState,
   type LatencySample,
   type RemedyCard,
@@ -46,7 +49,7 @@ export type ChallengeSlice = {
    *  - `lexicon` and `lessonType`: what the challenge transforms read (`real_life` lessons are never transformed);
    *  - `medianLatencyMs`: the learner's median answer time per exercise kind, for the easy / slow FSRS grades;
    *  - a unit test (ADR 0008 §6) gets `{}`: no levels, no warm-up, no medians, the authored exercises as they are;
-   *  - `warmup`: up to 3 review exercises to play before the lesson (ADR 0008 §3; the most neglected due or never-graded
+   *  - `warmup`: 3 to 8 review exercises by review pressure (`warmupSizeFor`, ADR 0019 §2) to play before the lesson (ADR 0008 §3; the most neglected due or never-graded
    *    items, never a mastered one, ADR 0012 §4), `[]` for a checkpoint, a review, a learner with no card yet (so never
    *    in the very first lesson) and when nothing is eligible. The lesson being started is never a source of its own warm-up.
    *  - ADR 0018: `msaForms` and `contrastPartners` (the active confusion pairs) for the learning signals; the warm-up gives
@@ -84,6 +87,9 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
         // ADR 0012 §4: an item never graded since its intro joins the warm-up three completed lessons later.
         lessonCompletedAt: Object.values(lessonProgress).map((p) => p.completedAt),
         contrasts: contrastPartners,
+        // ADR 0019 §2: 3 exercises for a light queue, up to 8 for a heavy one.
+        max: warmupSizeFor(reviewPressure(states, now, importanceOfId)),
+        reintroduce: new Set(states.filter((s) => isUnlearned(s.card)).map((s) => s.itemId)),
       });
     }
     const remedy = pathLesson ? remedyFor(get(), lesson, now) : undefined;

@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
 
-import { contentDownloadsEnabled, deviceTimeZone, onConnectionChange, onNetworkBack, setReportTransport, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
+import { contentDownloadsEnabled, deviceTimeZone, onConnectionChange, onNetworkBack, setReportTransport, setReviewStepsEnabled, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
 import { accountAvailable, reportTransport, syncTransport, useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
 import { useNudgeFetching } from '@/features/friends/useNudges';
@@ -24,6 +24,8 @@ export { ErrorBoundary } from '@/features/errors/ErrorBoundary';
 installErrorHandlers();
 // The web e2e harness plays the authored path only: no section refresh before the next section (ADR 0009 §3).
 setSectionRefreshEnabled(!e2ePlain);
+// ... and no review steps inside a unit (ADR 0019 §2).
+setReviewStepsEnabled(!e2ePlain);
 
 /** Expo's DevLoadingView is a 42×42 #1B1D1E square (fixed, bottom-left, z-index 9999). */
 function hideExpoFastRefreshBadge() {

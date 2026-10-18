@@ -19,6 +19,7 @@ import { buildReview, buildReviewOfFirst } from './buildReview';
 import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, reviewStatesOf, snapshotOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshState } from './refresh';
+import { reviewStepState } from './reviewStep';
 import type { AppState } from './types';
 
 export type RecordReviewInput = {
@@ -32,7 +33,12 @@ export type RecordReviewInput = {
  * it records: a Practice-tab review goes back to Practice; a targeted review (after a failed checkpoint) and the
  * section refresh go back to Learn, and the refresh also records the step that ends its section (ADR 0009 §3).
  */
-export type ReviewOrigin = { kind: 'practice' } | { kind: 'learn' } | { kind: 'sectionRefresh'; sectionId: number; stepId: StepId };
+export type ReviewOrigin =
+  | { kind: 'practice' }
+  | { kind: 'learn' }
+  | { kind: 'sectionRefresh'; sectionId: number; stepId: StepId }
+  /** A review step inside a unit (ADR 0019 §2), recorded against the lesson it follows. */
+  | { kind: 'reviewStep'; unitId: string; stepId: StepId };
 
 /** The practice review: building the session and recording its result. */
 export type ReviewSlice = {
@@ -64,6 +70,12 @@ export type ReviewSlice = {
    * exists. Built from the store's own cards, so it agrees with what the Learn screen shows.
    */
   startSectionRefresh(now: Date): Promise<Lesson | undefined>;
+  /**
+   * A review step inside a unit (ADR 0019 §2): while `reviewStepState` says one stands, a review of the due items it lists,
+   * at most 15. Sets `reviewLesson` with `reviewOrigin: reviewStep`; returns undefined (and clears `reviewLesson`) when no
+   * step stands or no exercise exists.
+   */
+  startReviewStep(now: Date): Promise<Lesson | undefined>;
   /**
    * FSRS grades (each card scheduled for its importance tier) + review XP v2 (`clamp(round(items graded x accuracy), 2, 20)`)
    * + streak day. Never advances the path. A section refresh (`reviewOrigin`) is recorded against the step that ends
@@ -130,12 +142,26 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
     return patch.reviewLesson;
   },
 
+  async startReviewStep(now) {
+    const state = get();
+    const { gate, items } = reviewStepState(state, now);
+    if (gate.kind !== 'review') {
+      set({ reviewLesson: undefined });
+      return undefined;
+    }
+    const origin: ReviewOrigin = { kind: 'reviewStep', unitId: gate.unitId, stepId: gate.stepId };
+    const patch = reviewPatch(buildReview(state, state.cards, items.slice(0, PRACTICE_MAX_ITEMS), now), state.cards, now, false, origin);
+    set(patch);
+    return patch.reviewLesson;
+  },
+
   async recordReviewResult({ result, now }) {
     const r = getRepo();
     const day = today(now);
     const streak = recordActivity(get().streak, day);
     const origin = get().reviewOrigin;
-    const refreshOf = origin.kind === 'sectionRefresh' ? origin.stepId : undefined;
+    // A section refresh and a review step are both recorded against a step (ADR 0009 §3, ADR 0019 §2).
+    const refreshOf = origin.kind === 'sectionRefresh' || origin.kind === 'reviewStep' ? origin.stepId : undefined;
     const written = await writeSession(r, {
       target: { kind: 'review', ...(refreshOf ? { sectionRefreshOf: refreshOf } : {}) },
       result,
