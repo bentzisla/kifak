@@ -144,7 +144,7 @@ describe('skipped lines in a session', () => {
     const s = submit(createSession(lesson, open), { kind: 'dialogue', lines: [skipped, { kind: 'choice', index: 1 }] }, ctx).state;
     expect(Object.keys(s.itemOutcomes)).toEqual(['w.shway']);
     expect(s.itemOutcomes['w.shway']).toMatchObject({ wrong: true });
-    expect(s.queue.at(-1)).toEqual({ slot: 0, attempt: 1 }); // the dialogue is retried; the skipped line is asked again
+    expect(s.queue).toHaveLength(1); // the dialogue is not replayed: the player lets the learner fix the line in place
   });
 
   it('a skipped standalone speak is not re-queued, not graded, not in accuracy or skill outcomes', () => {
@@ -251,12 +251,10 @@ describe('checkpoint with skipped lines (ADR 0003: never block the learner)', ()
     expect(finishSession(s, checkpointOf(speakLines(5))).checkpoint).toMatchObject({ score: 0, passed: false, assessed: true });
   });
 
-  it('a retry of the dialogue cannot turn a skipped line back into an assessed one', () => {
+  it('a skipped line stays unassessed; the dialogue is not replayed after a miss', () => {
     const lines = speakLines(4);
     const lesson = checkpointOf(lines);
-    let s = advance(submit(createSession(lesson, open), { kind: 'dialogue', lines: [skipped, stt(1), wrongStt, wrongStt] }, ctx).state);
-    expect(isFinished(s)).toBe(false);
-    s = advance(submit(s, { kind: 'dialogue', lines: lines.map((_, i) => stt(i)) }, ctx).state);
+    const s = advance(submit(createSession(lesson, open), { kind: 'dialogue', lines: [skipped, stt(1), wrongStt, wrongStt] }, ctx).state);
     expect(isFinished(s)).toBe(true);
     const cp = finishSession(s, lesson).checkpoint!;
     expect(cp.score).toBeCloseTo(1 / 3, 10);

@@ -42,6 +42,8 @@ type Line = ExerciseProps<'story'>['exercise']['lines'][number];
  * opening card, then "המשך" (`story-next`), which stops the clip that is playing and shows the next line in the same press;
  * nothing advances by itself. Checks (`meaning` after a line, `reply` before one, `build` on a line that is only heard)
  * open in place; the first attempt of each is the answer, which is submitted once, after the last line. No feedback sheet.
+ * A wrong answer never restarts the story: the check stays open and is answered again right there (a `build` also offers
+ * "הצגת התשובה"), and the story goes on from that point.
  */
 export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraProgress, setFooter, scrollToEnd, skipListening, onCantListen }: ExerciseProps<'story'>) {
   const { theme } = useTheme();
@@ -59,6 +61,8 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   const [wrongPicks, setWrongPicks] = useState<Record<number, number[]>>({});
   /** line -> how its `build` check went. */
   const [builds, setBuilds] = useState<Record<number, 'right' | 'wrong'>>({});
+  /** line -> how many wrong tile orders were submitted to its `build` check (the check stays open for another try). */
+  const [buildMisses, setBuildMisses] = useState<Record<number, number>>({});
   const attempts = useRef<Record<number, SimpleAnswer>>({});
   const submitted = useRef(false);
 
@@ -129,12 +133,13 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flow.shown, flow.open]);
 
-  // Scroll only when a line or a check is added.
+  // Scroll when a line or a check is added, and when a miss adds its note under a check.
+  const retryMarks = Object.values(wrongPicks).reduce((n, w) => n + w.length, 0) + Object.values(buildMisses).reduce((n, m) => n + m, 0);
   useEffect(() => {
     if (!started) return;
     const t = setTimeout(() => scrollToEnd?.(), 80);
     return () => clearTimeout(t);
-  }, [started, flow.shown, flow.open, scrollToEnd]);
+  }, [started, flow.shown, flow.open, retryMarks, scrollToEnd]);
 
   useEffect(() => {
     onIntraProgress?.(storyRatio(lines, flow, silent, done));
@@ -163,8 +168,21 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const res = checkAnswer(exercise, { kind: 'story', checks: [{ line: i, answer }] }, { addressGender: gender, lexicon }).lines![0]!;
     attempts.current = recordFirst(attempts.current, i, answer);
     const ok = res.verdict !== 'wrong';
-    (ok ? correctHaptic : wrongHaptic)();
-    setBuilds((b) => ({ ...b, [i]: ok ? 'right' : 'wrong' }));
+    if (!ok) {
+      // A miss keeps the check open: the learner builds the line again right here (the first attempt is what is graded).
+      wrongHaptic();
+      setBuildMisses((m) => ({ ...m, [i]: (m[i] ?? 0) + 1 }));
+      return;
+    }
+    const retried = (buildMisses[i] ?? 0) > 0;
+    (retried ? lightHaptic : correctHaptic)();
+    setBuilds((b) => ({ ...b, [i]: retried ? 'wrong' : 'right' }));
+    setFlow((f) => solveOpen(lines, f));
+  };
+
+  /** "הצגת התשובה" after a miss: the line shows as it is and the story goes on; the first attempt (wrong) stays the grade. */
+  const giveUpBuild = (i: number) => {
+    setBuilds((b) => ({ ...b, [i]: 'wrong' }));
     setFlow((f) => solveOpen(lines, f));
   };
 
@@ -246,8 +264,22 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     if (kind === 'meaning' && (flow.solved.includes(i) || open?.line === i)) rows.push(meaningOrReply(i, line));
     if (kind === 'build' && open?.line === i) {
       rows.push(
-        <CheckFrame key={`check-${i}`} line={i} prompt="בנו את מה ששמעתם">
-          <BuildCheck line={line} gender={gender} showTranslit={showTranslit} onSubmit={(tiles) => submitBuild(i, tiles)} onCantListen={onCantListen} />
+        <CheckFrame
+          key={`check-${i}`}
+          line={i}
+          prompt="בנו את מה ששמעתם"
+          note={(buildMisses[i] ?? 0) > 0 ? { text: 'לא בדיוק. נסו שוב', ok: false } : undefined}
+        >
+          <BuildCheck
+            key={`build-${buildMisses[i] ?? 0}`}
+            line={line}
+            gender={gender}
+            showTranslit={showTranslit}
+            missed={(buildMisses[i] ?? 0) > 0}
+            onSubmit={(tiles) => submitBuild(i, tiles)}
+            onGiveUp={() => giveUpBuild(i)}
+            onCantListen={onCantListen}
+          />
         </CheckFrame>,
       );
     }
@@ -277,13 +309,18 @@ function BuildCheck({
   line,
   gender,
   showTranslit,
+  missed,
   onSubmit,
+  onGiveUp,
   onCantListen,
 }: {
   line: Line;
   gender: ExerciseProps['gender'];
   showTranslit: boolean;
+  /** An earlier order was wrong: the tiles are fresh again and "הצגת התשובה" is offered. */
+  missed: boolean;
   onSubmit: (tiles: string[]) => void;
+  onGiveUp: () => void;
   onCantListen?: () => void;
 }) {
   const [placed, setPlaced] = useState<string[] | undefined>();
@@ -297,6 +334,7 @@ function BuildCheck({
     <View style={{ gap: space.s4, alignSelf: 'stretch' }}>
       <TileBuilder tiles={tiles} script="ar" disabled={false} onChange={setPlaced} />
       <Button title="בדיקה" fullWidth disabled={!placed} testID="story-build-check" onPress={() => placed && onSubmit(placed)} />
+      {missed ? <Button title="הצגת התשובה" variant="ghost" size="sm" fullWidth testID="story-build-give-up" onPress={onGiveUp} /> : null}
       <CantListenButton onPress={onCantListen} disabled={false} />
     </View>
   );

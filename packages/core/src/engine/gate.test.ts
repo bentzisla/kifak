@@ -107,12 +107,10 @@ describe('checkpoint gate', () => {
     expect(finishSession(all, lesson).checkpoint!.missedItems).toEqual(['w.shukran', 'w.shway', 'w.ana', 'w.falastin', 'w.marhaba']);
   });
 
-  it('a retry of the dialogue cannot raise the first-try score', () => {
+  it('the dialogue is not replayed after a miss, and the score is the first attempt', () => {
     const lesson = checkpointOf(10);
-    let s = advance(submit(createSession(lesson, open), answers(10, new Set([0, 1, 2, 3])), ctx).state);
-    expect(isFinished(s)).toBe(false); // the whole dialogue is re-queued
-    s = advance(submit(s, answers(10, new Set()), ctx).state);
-    expect(isFinished(s)).toBe(true);
+    const s = advance(submit(createSession(lesson, open), answers(10, new Set([0, 1, 2, 3])), ctx).state);
+    expect(isFinished(s)).toBe(true); // the player lets the learner fix a line in place; nothing is re-queued
     const cp = finishSession(s, lesson).checkpoint!;
     expect(cp.score).toBe(0.6);
     expect(cp.passed).toBe(false);
