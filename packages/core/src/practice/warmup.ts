@@ -25,7 +25,7 @@ export interface PickWarmupInput {
   max?: number;
   /** Course `enabledExerciseKinds`; when given, only these kinds are used. */
   enabledKinds?: readonly string[];
-  /** The learner cannot speak (`prefs.skipSpeaking`): a generated review of a strong item is typed, not said (ADR 0017 §7). */
+  /** The learner cannot speak (`prefs.skipSpeaking`): a generated review of a strong item is typed (`type_ar`), not said (ADR 0017 §7). */
   skipSpeaking?: boolean;
   /**
    * When the learner first completed each lesson (ISO or ms), in any order (ADR 0012 §4): an item never graded since

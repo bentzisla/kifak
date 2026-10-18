@@ -589,7 +589,7 @@ describe('startReview: importance, generated exercises and leeches', () => {
     for (const id of weak) expect(['listen_select', 'translate_select']).toContain(kindOf(id));
   });
 
-  it('asks a mature item by typing its transliteration instead when the mic is off', async () => {
+  it('asks a mature item by typing its Arabic (type_ar) when the mic is off', async () => {
     await store().init();
     await store().updatePrefs({ micOn: false });
     const ids = Object.keys(lexicon).filter(isWord).slice(0, 6);
@@ -600,7 +600,7 @@ describe('startReview: importance, generated exercises and leeches', () => {
     const lesson = await store().startReview(later);
 
     const kindOf = (id: string) => lesson!.exercises.find((e) => testedItems(e, lexicon).includes(id))?.kind;
-    expect(kindOf(mature)).toBe('type_translit');
+    expect(kindOf(mature)).toBe('type_ar');
     for (const id of weak) expect(['listen_select', 'translate_select']).toContain(kindOf(id));
   });
 

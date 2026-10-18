@@ -1,6 +1,7 @@
 import type { ArText, Exercise, ItemId, LexiconItem } from '@app/content-schema';
 import { normalizeArabic } from '../answer-match';
 import { allForms } from '../engine/answers';
+import { sayHeToArAsTypeAr } from '../engine/say-he-to-ar';
 import { HEBREW_MARKS } from '../text/hebrew';
 import { hash, rng, shuffle } from './rng';
 
@@ -35,8 +36,9 @@ export interface GenerateItemExerciseInput {
   /** Only these exercise kinds may be generated (course `enabledExerciseKinds`). Absent = all three. */
   enabledKinds?: readonly string[];
   /**
-   * The learner cannot speak (`prefs.skipSpeaking`, i.e. the mic is off): a strong item is then asked as `type_translit`,
-   * not `say_he_to_ar` (ADR 0017 §7). Absent / false = speaking is allowed.
+   * The learner cannot speak (`prefs.skipSpeaking`, i.e. the mic is off): a strong item is then still recalled, but typed:
+   * the `say_he_to_ar` is converted with `sayHeToArAsTypeAr` into a `type_ar` (Hebrew prompt, type the Arabic or its
+   * transliteration; ADR 0017 §7, Ben 2026-10-18). Absent / false = speaking is allowed.
    */
   skipSpeaking?: boolean;
   /** Always generate a select (recognition) exercise, whatever the stability: used to re-teach a leech. */
@@ -180,7 +182,9 @@ function kindOrder(input: GenerateItemExerciseInput, canHear: boolean): Generate
   const production = !recognitionOnly && stability !== undefined && stability >= GENERATE_PRODUCTION_STABILITY_DAYS;
   let kinds: GeneratedKind[];
   if (production) {
-    kinds = input.skipSpeaking ? ['type_translit'] : ['say_he_to_ar', 'type_translit'];
+    // With speaking off `say_he_to_ar` is still built, then played as `type_ar` (see `generateItemExercise`), which needs `type_ar`
+    // enabled too. `type_translit` (see the Arabic, type its transliteration; not recall) is only the fallback.
+    kinds = ['say_he_to_ar', 'type_translit'];
   } else if (!canHear) {
     kinds = ['translate_select'];
   } else {
@@ -188,7 +192,7 @@ function kindOrder(input: GenerateItemExerciseInput, canHear: boolean): Generate
     kinds = hash(`${seed}|${itemId}|kind`) % 2 === 0 ? ['listen_select', 'translate_select'] : ['translate_select', 'listen_select'];
   }
   const enabled = input.enabledKinds ? new Set(input.enabledKinds) : undefined;
-  return enabled ? kinds.filter((k) => enabled.has(k)) : kinds;
+  return enabled ? kinds.filter((k) => enabled.has(k) && (k !== 'say_he_to_ar' || !input.skipSpeaking || enabled.has('type_ar'))) : kinds;
 }
 
 /**
@@ -226,8 +230,10 @@ function alsoAccepted(target: PoolEntry, input: GenerateItemExerciseInput): ArTe
  *   `translate_select` (Hebrew meaning, choose the Arabic), alternating by seed. Four options when there are 3
  *   distractors, else three.
  * - Stability 7 days or more: `say_he_to_ar` (ADR 0017 §7: `he[0]` is the prompt, the item's text the target, the
- *   text of every other learned item with the same Hebrew, and the other gender form, `alsoAccept`; no distractors). With `skipSpeaking` it is
- *   `type_translit` instead (the item's text, type its transliteration; every gender variant is accepted).
+ *   text of every other learned item with the same Hebrew, and the other gender form, `alsoAccept`; no distractors). With `skipSpeaking` the same exercise is
+ *   converted with `sayHeToArAsTypeAr` into a `type_ar` (Hebrew prompt, type the Arabic; transliteration is accepted too).
+ *   `type_translit` (the item's text, type its transliteration; every gender variant is accepted) is only the fallback when
+ *   `say_he_to_ar` (or, with speaking off, `type_ar`) is not enabled by the course.
  *
  * The exercise has no `explainHe`.
  */
@@ -243,7 +249,9 @@ export function generateItemExercise(input: GenerateItemExerciseInput): Exercise
       // ADR 0017 §7: the Hebrew meaning (`he[0]`, parentheses kept: they say which meaning is wanted) is the prompt, the
       // item's text the target; the other gender form and other learned items with the same Hebrew are accepted too.
       const alsoAccept = alsoAccepted(target, input);
-      return { kind: 'say_he_to_ar', promptHe: item.he[0]!, target: item.text, ...(alsoAccept.length > 0 ? { alsoAccept } : {}) };
+      const say = { kind: 'say_he_to_ar' as const, promptHe: item.he[0]!, target: item.text, ...(alsoAccept.length > 0 ? { alsoAccept } : {}) };
+      // Speaking off: the same recall, typed (the engine does the same for an authored `say_he_to_ar`).
+      return input.skipSpeaking ? sayHeToArAsTypeAr(say) : say;
     }
     if (kind === 'type_translit') {
       const translits = [item.text.heTranslit, item.text.byGender?.m?.heTranslit, item.text.byGender?.f?.heTranslit];
