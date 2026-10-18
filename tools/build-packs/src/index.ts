@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { appBundleSummary, assertBackendConfigured, parseBundleScope, writeAppBundle } from "./app-bundle";
-import { buildBundle } from "./build";
+import { buildBundle, readMsaForms } from "./build";
 import { buildPacks, packsSummary, writePacks } from "./packs";
 import { presentClipKeys, readAppConfig, readTtsRows, ttsDir, ttsManifestFile } from "./repo";
 
@@ -45,6 +45,10 @@ try {
     ttsDir,
   });
   console.log(appBundleSummary(app));
+  // ADR 0018 §2: what the app's mistake classifier looks for as `msa` (apps/mobile/src/data/content.ts imports it).
+  const msaForms = readMsaForms(resolve(contentDir));
+  writeFileSync(join(resolve(outDir), "app-msa-forms.json"), JSON.stringify(msaForms));
+  console.log(`app-msa-forms.json: ${msaForms.length} forms`);
 
   const packsDir = resolve(packsArg ?? join(resolve(outDir), "..", "packs"));
   const built = buildPacks({

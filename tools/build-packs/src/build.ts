@@ -3,6 +3,18 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { CharactersFile, Course, CourseBundle, Lesson, LexiconFile, Unit } from "@app/content-schema";
 
+/**
+ * The `msa` forms of `content/lint/msa-blocklist.yaml` (`replacements[].msa`), for the app's `msa` mistake type
+ * (ADR 0018 §2). The regex `patterns` stay validator-only. Empty when the file is missing.
+ */
+export function readMsaForms(contentDir: string): string[] {
+  const file = join(contentDir, "lint", "msa-blocklist.yaml");
+  if (!existsSync(file)) return [];
+  const raw = parse(readFileSync(file, "utf-8")) as { replacements?: { msa?: unknown }[] } | null;
+  const forms = (raw?.replacements ?? []).map((r) => r?.msa).filter((m): m is string => typeof m === "string" && m.trim() !== "");
+  return [...new Set(forms)];
+}
+
 interface Schema<T> {
   safeParse(data: unknown):
     | { success: true; data: T }
