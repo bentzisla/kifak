@@ -51,6 +51,13 @@ exercises:
   - &a1
     ar: ما كان في باص.
     heTranslit: מַא כַּאן פִי בַּאס.
+  remedyFor:
+    items:
+    - g.kaan_endi_fi
+    - c.kaan_endi
+    - c.kaan_fi
+    - c.ma_kaan_fi
+    - c.ma_kaan_endi
 - kind: tile_build
   promptHe: לא היה אוטובוס
   answer: *a1

@@ -26,6 +26,7 @@ import { restoreActiveStore } from '../stores';
 import { publishStatus, resetContentSync, settlePath } from './contentSync';
 import { getRepo, goalFor, loadCardSnapshot, today } from './helpers';
 import { cardPatch, loadNumbers, loadStoreState } from './load';
+import { loadDerivedSignals } from './signals';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshState } from './refresh';
 import { syncingAs } from './syncRuntime';
@@ -230,7 +231,9 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   },
 
   async refreshDue(now = new Date()) {
-    set(cardPatch(await loadCardSnapshot(getRepo(), now)));
+    const r = getRepo();
+    const [snap, signals] = await Promise.all([loadCardSnapshot(r, now), loadDerivedSignals(r, now)]);
+    set({ ...cardPatch(snap), ...signals });
   },
 
   async refreshDay(now = new Date()) {
@@ -285,6 +288,11 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       reviewOrigin: { kind: 'practice' },
       lessonProgress: {},
       sectionRefreshes: {},
+      mistakes: [],
+      confusionPairs: [],
+      remedyShown: [],
+      remedyRequests: [],
+      cardFeedback: [],
     });
     publishStatus();
   },

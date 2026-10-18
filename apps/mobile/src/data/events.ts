@@ -3,13 +3,13 @@
  * PURE: ids and the clock come in as arguments. The result is the wire format: it parses with `SyncEvent` from
  * `@app/sync-protocol`, which is what gets pushed to the server unchanged.
  */
-import type { Grade, LocalDay, SessionEvent, StepId } from '@app/core';
+import type { Grade, ItemGrade, LocalDay, SessionEvent, StepId } from '@app/core';
 import { MAX_XP_PER_SESSION } from '@app/sync-protocol';
 
 import { clamp01 } from './normalize';
 
-/** An FSRS grade that was actually applied to a card in this session. */
-export type AppliedGrade = { itemId: string; grade: Grade };
+/** An FSRS grade that was actually applied to a card in this session, with its learning signals (ADR 0018 §2-§3). */
+export type AppliedGrade = { itemId: string; grade: Grade } & Pick<ItemGrade, 'mistake' | 'contrast'>;
 
 export type SessionEventInput = {
   /** A new UUIDv7 (`newId()`). */
@@ -53,7 +53,13 @@ export function buildSessionEvent(input: SessionEventInput): SessionEvent {
     localDay: input.localDay,
     xp: eventXp(input.xp),
     accuracy: clamp01(input.accuracy),
-    reviews: input.applied.map(({ itemId, grade }) => ({ itemId, grade, at })),
+    reviews: input.applied.map(({ itemId, grade, mistake, contrast }) => ({
+      itemId,
+      grade,
+      at,
+      ...(mistake ? { mistake: { type: mistake.type, ...(mistake.otherItemId !== undefined ? { otherItemId: mistake.otherItemId } : {}) } } : {}),
+      ...(contrast !== undefined ? { contrast } : {}),
+    })),
     ...(input.newItems && input.newItems.length > 0 ? { newItems: [...input.newItems] } : {}),
   };
 }
