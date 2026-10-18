@@ -3,18 +3,18 @@
  *
  * - `lessonId`: the session's lesson id. A warm-up exercise (a due review played before the lesson) has no source lesson
  *   in the session, so it carries the session's id too, and a review session carries its own `review.<day>`.
- * - `exerciseId`: `<lessonId>#<authored index>` (the content has no exercise ids of its own); a warm-up slot is `#w<i>`.
+ * - `exerciseId`: `<lessonId>#<authored index>` (the content has no exercise ids of its own); a warm-up slot is `#w<i>`, the remedy card that opens a lesson (ADR 0018 §4) `#remedy`.
  * - the answer and the verdict are included once the exercise has been graded (`result`); before that the answer is only a draft.
  */
 import type { Exercise, Gender, LexiconItem } from '@app/content-schema';
-import type { Answer, CheckResult } from '@app/core';
+import { REMEDY_AUTHORED_INDEX, type Answer, type CheckResult } from '@app/core';
 
 import type { ExerciseFacts } from './build';
 import { describeAnswer, describeExercise, type TipText } from './describe';
 
 export type FactsInput = {
   lessonId: string;
-  /** `SessionExercise.authoredIndex`; negative for a warm-up slot. */
+  /** `SessionExercise.authoredIndex`; negative for a warm-up slot, `REMEDY_AUTHORED_INDEX` for the remedy card. */
   authoredIndex: number;
   exercise: Exercise;
   gender: Gender;
@@ -28,7 +28,7 @@ export type FactsInput = {
 
 export function exerciseFacts(i: FactsInput): ExerciseFacts {
   const graded = i.result !== undefined && i.answer !== undefined;
-  const position = i.authoredIndex < 0 ? `w${-1 - i.authoredIndex}` : String(i.authoredIndex);
+  const position = i.authoredIndex === REMEDY_AUTHORED_INDEX ? 'remedy' : i.authoredIndex < 0 ? `w${-1 - i.authoredIndex}` : String(i.authoredIndex);
   const tip = i.exercise.kind === 'tip_card' ? i.exercise : i.exercise.kind === 'grammar_tip' ? i.grammarTip : undefined;
   return {
     lessonId: i.lessonId,

@@ -27,6 +27,25 @@ function input(over: Partial<SessionEventInput> = {}): SessionEventInput {
 }
 
 describe('buildSessionEvent', () => {
+  it('carries the mistake and contrast of a grade (ADR 0018), and the wire format keeps them', () => {
+    const event = buildSessionEvent(
+      input({
+        applied: [
+          { itemId: 'w.bait', grade: 'again', mistake: { type: 'confusion', otherItemId: 'w.bint' } },
+          { itemId: 'w.bint', grade: 'good', contrast: 'w.bait' },
+          { itemId: 'w.kalb', grade: 'again', mistake: { type: 'gender' } },
+        ],
+      }),
+    );
+    const at = '2026-10-05T08:30:00.000Z';
+    expect(event.reviews).toEqual([
+      { itemId: 'w.bait', grade: 'again', at, mistake: { type: 'confusion', otherItemId: 'w.bint' } },
+      { itemId: 'w.bint', grade: 'good', at, contrast: 'w.bait' },
+      { itemId: 'w.kalb', grade: 'again', at, mistake: { type: 'gender' } },
+    ]);
+    expect(SyncEvent.parse(event)).toEqual(event);
+  });
+
   it('builds a lesson event with every field of the wire format', () => {
     const i = input();
     expect(buildSessionEvent(i)).toEqual({

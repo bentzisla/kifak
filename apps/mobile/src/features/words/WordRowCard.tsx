@@ -65,6 +65,42 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
   );
 }
 
+/** Hebrew, Arabic and transliteration of one word, with its play button below (one half of a pair card). */
+function PairHalf({ row, arabicFirst, onPlay, audioEnabled }: { row: WordRow; arabicFirst: boolean; onPlay: () => void; audioEnabled: boolean }) {
+  const hebrew = (
+    <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
+      {row.he}
+    </AppText>
+  );
+  const arabic = <ArabicLine ar={row.ar} />;
+  return (
+    <View testID={`hard-pair-item-${row.id}`} style={{ flex: 1, minWidth: 0, gap: 2, alignItems: 'flex-start' }}>
+      {arabicFirst ? arabic : hebrew}
+      {arabicFirst ? hebrew : arabic}
+      {row.heTranslit ? (
+        <AppText variant="trS" color="textTertiary" style={{ textAlign: 'auto' }}>
+          {row.heTranslit}
+        </AppText>
+      ) : null}
+      <View style={{ paddingTop: 6 }}>
+        <PlayButton row={row} onPlay={onPlay} enabled={audioEnabled} />
+      </View>
+    </View>
+  );
+}
+
+/** Two items the learner keeps mixing up (ADR 0018 §3), side by side, each with its own play button. */
+export function PairRowCard({ a, b, arabicFirst, onPlay, audioEnabled }: { a: WordRow; b: WordRow; arabicFirst: boolean; onPlay: (row: WordRow) => void; audioEnabled: boolean }) {
+  const { theme } = useTheme();
+  return (
+    <Card variant="flat" testID={`hard-pair-${a.id}-${b.id}`} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s3, paddingVertical: theme.space.s4 }}>
+      <PairHalf row={a} arabicFirst={arabicFirst} onPlay={() => onPlay(a)} audioEnabled={audioEnabled} />
+      <View style={{ alignSelf: 'stretch', width: 1, backgroundColor: theme.colors.border }} />
+      <PairHalf row={b} arabicFirst={arabicFirst} onPlay={() => onPlay(b)} audioEnabled={audioEnabled} />
+    </Card>
+  );
+}
+
 /** One learned word: Hebrew, Arabic and transliteration, each on its own line, with a play button. */
 export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, onPlay, audioEnabled }: Props) {
   const { theme } = useTheme();

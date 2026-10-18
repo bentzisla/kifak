@@ -83,7 +83,7 @@ export async function gradeItemsDetailed(
   });
   if (updates.length > 0) await r.upsertCards(updates);
   return {
-    applied: grades.map(({ itemId, grade }) => ({ itemId, grade })),
+    applied: grades.map(({ itemId, grade, mistake, contrast }) => ({ itemId, grade, ...(mistake ? { mistake } : {}), ...(contrast !== undefined ? { contrast } : {}) })),
     created: [...new Set(grades.filter(({ itemId }) => !cards[itemId]).map(({ itemId }) => itemId))],
   };
 }

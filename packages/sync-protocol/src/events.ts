@@ -13,6 +13,14 @@ export type Grade = z.infer<typeof Grade>;
 export const Skill = z.enum(["recognition", "production", "listening", "speaking"]);
 export type Skill = z.infer<typeof Skill>;
 
+/** ADR 0018 §2: mirror of `MistakeType` in packages/core/src/engine/mistakes.ts. */
+export const MistakeType = z.enum(["confusion", "gender", "msa", "order", "other"]);
+export type MistakeType = z.infer<typeof MistakeType>;
+
+/*
+ * `mistake` and `contrast` (ADR 0018 §2-§3) are new optional fields: this object is not strict, so a Worker that does
+ * not know them strips them and the confusion pairs they carry never reach another device. Deploy the Worker first.
+ */
 export const ReviewEntry = z.object({
   itemId: ItemId,
   grade: Grade,
@@ -20,6 +28,8 @@ export const ReviewEntry = z.object({
   latencyMs: NonNegInt.optional(),
   kind: z.string().max(40).optional(),
   skill: Skill.optional(),
+  mistake: z.object({ type: MistakeType, otherItemId: ItemId.optional() }).optional(),
+  contrast: ItemId.optional(),
 });
 export type ReviewEntry = z.infer<typeof ReviewEntry>;
 

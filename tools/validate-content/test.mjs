@@ -778,5 +778,25 @@ const l3 = (says) => mutated((edit, tmp) => {
 check('with coverage on, l3 needs two: one warns, two pass', coverage(l3(1)).some((w) => /l3\.yaml/.test(w.file) && /at least 2 from l3/.test(w.message)) && !coverage(l3(2)).some((w) => /l3\.yaml/.test(w.file)), JSON.stringify(coverage(l3(1))));
 check('a story lesson is exempt from coverage', coverage(mutated((edit) => edit(L2, (d) => { d.type = 'story'; }), { sayHeToArCoverage: true })).every((w) => w.file !== L2));
 
+console.log('ADR 0018 §4: remedyFor on tip_card / grammar_tip');
+const remedy = (remedyFor, kind = 'tip_card') => mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind, titleHe: 'טיפ', bodyHe: 'גוף', remedyFor }); }));
+const okRemedy = remedy({ items: ['w.salam'], mistakes: ['gender', 'order'] });
+check('a valid remedyFor (items + mistakes) passes', okRemedy.code === 0, JSON.stringify(okRemedy.json.errors));
+check('remedyFor with items only passes', remedy({ items: ['w.salam'] }).code === 0);
+check('remedyFor with mistakes only passes', remedy({ mistakes: ['msa'] }).code === 0);
+check('an unknown item id in remedyFor is an error', hasErr(remedy({ items: ['w.nope'] }), /remedyFor references unknown item: w.nope/));
+check('a bad mistake type is an error', hasErr(remedy({ mistakes: ['tense'] }), /remedyFor mistake "tense" must be one of/));
+check('an empty remedyFor is an error', hasErr(remedy({}), /remedyFor needs a non-empty/));
+check('remedyFor with empty lists is an error', hasErr(remedy({ items: [], mistakes: [] }), /remedyFor needs a non-empty/));
+check('an unknown key in remedyFor is an error', hasErr(remedy({ items: ['w.salam'], other: 1 }), /unknown key "other"/));
+check('duplicate items are an error', hasErr(remedy({ items: ['w.salam', 'w.salam'] }), /lists "w.salam" twice/));
+check('duplicate mistakes are an error', hasErr(remedy({ mistakes: ['gender', 'gender'] }), /lists "gender" twice/));
+check('remedyFor must be an object', hasErr(remedy('gender'), /remedyFor must be an object/));
+check('remedyFor on another kind is an error', hasErr(mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'translate_select').remedyFor = { items: ['w.salam'] }; })), /remedyFor is only allowed on tip_card and grammar_tip/));
+const gtRemedy = (remedyFor) => mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind: 'grammar_tip', remedyFor }); }));
+const okGt = gtRemedy({ items: ['w.salam'] });
+check('grammar_tip accepts a valid remedyFor', okGt.code === 0, JSON.stringify(okGt.json.errors));
+check('grammar_tip with an unknown remedyFor item is an error', hasErr(gtRemedy({ items: ['w.nope'] }), /remedyFor references unknown item/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);
