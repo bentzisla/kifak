@@ -1,7 +1,7 @@
 # ADR 0018 · Learning signals: mistake patterns, card feedback and opt-in course statistics
 
-- Status: **proposed** (draft for Ben, 2026-10-18; nothing is implemented). Ben, 2026-10-18: progress, errors and learning speed should reach "an agent that will analyze everything", which adds reinforcement, shows "a card explaining a subject that he might have not understood well", marks words as difficult, and uses everyone's statistics to see "what the app does well, what not, what explanations are good". This ADR covers the parts that need no AI inside the app, plus the data and the weekly agent that the AI parts would later build on (§7). The open questions are at the end.
-- Amends, once accepted: [ADR 0001](0001-no-business-features.md) §7 and [ADR 0007](0007-accounts-backend-sync-friends.md) §7 (a second kind of data the app may send besides progress: opt-in learning statistics, §6); [ADR 0011](0011-problem-reports.md)'s last line stays true for reports (§6 is a separate stream); [ADR 0008](0008-retention-and-challenge.md) §3 (contrast exercises as a generated review, §3); [docs/05-content-schema.md](../05-content-schema.md) §2 (`remedyFor` on `tip_card` and `grammar_tip`, §4); [docs/02-architecture.md](../02-architecture.md) §1 (the Analytics row). **Not** amended: FSRS stays the only scheduler; the fixed guided path and ADR 0009's withdrawal of the forced review before the next lesson; guests never touch the network; no third-party analytics SDK; ADR 0016 (every addition below names which of its goals it serves).
+- Status: **accepted** (2026-10-18; drafted the same day). Ben answered the seven open questions on 2026-10-18 (section "Decisions on the open questions" at the end); the body below already follows them. Nothing is implemented yet. Ben, 2026-10-18: progress, errors and learning speed should reach "an agent that will analyze everything", which adds reinforcement, shows "a card explaining a subject that he might have not understood well", marks words as difficult, and uses everyone's statistics to see "what the app does well, what not, what explanations are good". This ADR covers the parts that need no AI inside the app, plus the data and the weekly agent that the AI parts would later build on (§7).
+- Amends: [ADR 0001](0001-no-business-features.md) §7 and [ADR 0007](0007-accounts-backend-sync-friends.md) §7 (a second kind of data the app may send besides progress: opt-in learning statistics, §6); [ADR 0011](0011-problem-reports.md)'s last line stays true for reports (§6 is a separate stream); [ADR 0008](0008-retention-and-challenge.md) §3 (contrast exercises as a generated review, §3); [docs/05-content-schema.md](../05-content-schema.md) §2 (`remedyFor` on `tip_card` and `grammar_tip`, §4); [docs/02-architecture.md](../02-architecture.md) §1 (the Analytics row). **Not** amended: FSRS stays the only scheduler; the fixed guided path and ADR 0009's withdrawal of the forced review before the next lesson; guests never touch the network; no third-party analytics SDK; ADR 0016 (every addition below names which of its goals it serves).
 
 ## Context
 
@@ -63,12 +63,13 @@ A pure function in `packages/core/src/engine/` classifies every wrong first-try 
   - 3 mistakes of a type listed in `remedyFor.mistakes` within the current section.
 - **Effect.** The card is shown as the **first exercise of the learner's next lesson**: ungraded, skippable with one tap, not counted in the 12–16 rule (as ADR 0005 §1). At most **one** remedy card per lesson; the same card at most twice, at least 7 days apart. When several cards qualify: the one whose trigger has more mistakes, then the course order.
 - **Not a mandatory extra lesson.** ADR 0009's forced review before the next lesson was withdrawn on 2026-10-07; a card inside the next lesson costs about ten seconds and blocks nothing.
-- **Schema version.** `remedyFor` is a new field on a strict exercise schema, so an older app would reject packs that carry it: `CONTENT_SCHEMA_VERSION` and `SUPPORTED_SCHEMA_VERSION` go up by one. If ADR 0017's pilot has not shipped yet, both changes share its step from 2 to 3.
+- **Schema version.** `remedyFor` is a new field on a strict exercise schema, so an older app would reject packs that carry it: `CONTENT_SCHEMA_VERSION` and `SUPPORTED_SCHEMA_VERSION` go up by one: the same step from 2 to 3 as ADR 0017's pilot, which ships with it (§8).
 
 ### 5. Card feedback
 
 - Every `tip_card` and `grammar_tip` gets two quiet buttons under its text: "עזר לי" and "לא הבנתי". The `explainHe` line in the feedback sheet gets the same two as small icons, away from the Continue button (the lesson ADR 0011 learned about the flag icon).
 - **For the learner** (on the device, everyone): "לא הבנתי" makes the card a remedy (§4) for the next lesson, once. Pressing nothing is the normal case and means nothing.
+- **A request for a better explanation** (opted-in learners): "לא הבנתי" is also sent as a rewrite request for that card. One press is a vote, not an order: a learner may simply not have read it, and a learner can press it on purpose. The agent (§6) proposes a rewrite only when the card's requests are high **relative to the learners who saw it** and the before/after measure agrees; otherwise the requests only raise the card in the report. Only a learner's first "לא הבנתי" per card counts (later presses still re-show the card on the device), and a learner's requests count at most 10 a day.
 - **For the course** (§6, opted-in learners only): the counts, plus a **before/after measure** computed by the agent: the first-try error rate on the card's items (its lesson's `newItems`, or `remedyFor.items`) in the 10 graded answers before the card and the 10 after, per learner, then averaged. What learners do counts for more than what they say.
 - A card is identified by lesson id, exercise id and a hash of its Hebrew text, so an edited card starts new counts.
 
@@ -88,9 +89,9 @@ Not sent: no device id, no screen time outside lessons, no location, no notes. N
 
 **Reading.** No read endpoint, as with reports. A script in `backend/api/scripts/` reads D1 through wrangler with the owner's login.
 
-**The weekly course-health agent.** A project skill, like `triage-reports`, run every week by a scheduled task on Ben's PC (wrangler is logged in there), with a cheaper model doing the queries and the drafts (Opus reviews). It writes one ranked report; each row has the evidence (n, rates), a suggested handling, and for content fixes a draft branch that follows the delegation templates:
+**The weekly course-health agent.** A project skill, like `triage-reports`, run every week by a scheduled task on Ben's PC (wrangler is logged in there), with a cheaper model doing the queries and the drafts (Opus reviews). It updates one ranked report, an Artifact page with a fixed link that Ben reads on his phone; each row has the evidence (n, rates), a suggested handling, and for content fixes a draft branch that follows the delegation templates:
 
-1. exercises whose first-try error rate is at least twice their lesson's, with n ≥ 30 learners: probably a bad prompt, two right options or a missing `alsoAccept`;
+1. exercises whose first-try error rate is at least twice their lesson's (sample rule below): probably a bad prompt, two right options or a missing `alsoAccept`;
 2. **trap distractors**: one wrong option takes more than half of an exercise's wrong answers;
 3. frequent wrong typed answers that may be right: candidates for `alsoAccept` or `acceptedVariants`, checked against `marked_wrong` problem reports;
 4. items that become leeches for more than 15% of the learners who met them: a better intro, a tip card, or a later place in the course;
@@ -99,7 +100,9 @@ Not sent: no device id, no screen time outside lessons, no location, no notes. N
 7. cards: "לא הבנתי" share and the before/after delta; the weakest get a rewrite proposal;
 8. lessons outside the 75–85% first-try accuracy band (ADR 0008).
 
-Rows with n < 30 are listed apart as "too few learners to judge". Ben approves, edits or rejects each proposal; nothing merges on the agent's word.
+**Sample rule.** While fewer than 100 learners shared data in the last 30 days, the agent uses **everyone** who shared and sets no minimum: every row shows its n and is marked "few learners, a hint only". From 100 such learners on, a row needs n ≥ 30 learners for that exercise, item or card; rows below it are listed apart as "too few learners to judge".
+
+Ben approves, edits or rejects each proposal; nothing merges on the agent's word. An approved proposal becomes a row in [docs/open-items.md](../open-items.md) (or a branch, for a content fix) and leaves the report.
 
 ### 7. Not in this ADR (each needs its own ADR, and would build on this one)
 
@@ -109,10 +112,9 @@ Rows with n < 30 are listed apart as "too few learners to judge". Ben approves, 
 
 ### 8. Rollout
 
-1. Core: mistake classification, confusion pairs, contrast exercises, remedy cards, the "קשות לך" filter; `remedyFor` in the schema and the validator; one unit's cards linked as a pilot. One release, works for guests.
-2. Card feedback buttons (local effect only).
-3. Worker: the stats route, table, roll-up and deletion; the Settings switch and the one-time ask; the privacy policy updated **before** the release that sends anything.
-4. The agent skill and its weekly schedule. Until about 30 learners have opted in, its statistics mean little: the first reports run on Ben's own data and the problem reports, and say so.
+1. Core: mistake classification, confusion pairs, contrast exercises, remedy cards, the "קשות לך" filter; `remedyFor` in the schema and the validator; card feedback buttons (local effect only); one unit's cards linked as a pilot. **Ships with ADR 0017's pilot**, in the same release and the same schema step (2 → 3). Works for guests.
+2. Worker: the stats route, table, roll-up and deletion; the Settings switch and the one-time ask; the privacy policy updated **before** the release that sends anything.
+3. The agent skill, its Artifact report and its weekly schedule. With few learners the sample rule (§6) applies: the first reports run on everyone who shares (at first mostly Ben) and the problem reports, and say so.
 
 ## Consequences
 
@@ -131,12 +133,12 @@ Rows with n < 30 are listed apart as "too few learners to judge". Ben approves, 
 - **A/B tests of explanations.** Cut by ADR 0002; can be reopened when there are enough learners.
 - **A third-party analytics SDK** (PostHog and the like). ADR 0002 cut it, and the data would leave Cloudflare.
 
-## Open questions for Ben
+## Decisions on the open questions (Ben, 2026-10-18)
 
-1. **Default.** Ask once after the first unit, off until the learner says yes (recommended), or on by default with an opt-out (what ADR 0001 §7 first said)?
-2. **Wrong typed answers.** Send the normalized text, capped at 60 characters (recommended: it is the main source of `alsoAccept` candidates), or only the mistake type?
-3. **Buttons on `explainHe`.** Cards only, or also the feedback sheet's `explainHe` line (recommended: both, the sheet's as small icons)?
-4. **"לא הבנתי".** Only show the card again next lesson (recommended), or also queue a request for a different explanation for the agent?
-5. **Thresholds.** 2 confusions in 30 days for a pair, 3 mistakes of a type per section for a remedy, n ≥ 30 for the agent. Keep, or other numbers?
-6. **Where the weekly report goes.** A Markdown file in `docs/` per week, an Artifact page, or rows in [docs/open-items.md](../open-items.md)?
-7. **Order.** Ship §2–§4 before or after ADR 0017's pilot? They touch the same engine and schema; sharing one schema step favours shipping together.
+1. **Default:** the app asks once, after the first completed unit; off until the learner says yes (§6).
+2. **Wrong typed answers:** the normalized text is sent, capped at 60 characters (§6).
+3. **Buttons on `explainHe`:** on cards and on the feedback sheet's `explainHe` line, the sheet's as small icons (§5).
+4. **"לא הבנתי":** re-shows the card next lesson **and** sends a rewrite request, with Ben's reservation: one learner's press is not a reason to write a new card (they may not have read it, or may press it on purpose). The agent proposes a rewrite only when requests are high relative to the card's viewers and the before/after measure agrees; one counted request per learner per card, at most 10 a day (§5).
+5. **Thresholds:** 2 confusions in 30 days and 3 mistakes of a type per section stay. n ≥ 30 applies only once there are many learners; with few, the agent uses everyone who shares (§6, sample rule: under 100 sharing learners in 30 days, no minimum).
+6. **Weekly report:** an Artifact page with a fixed link; approved proposals become rows in [docs/open-items.md](../open-items.md) (§6).
+7. **Order:** ships together with ADR 0017's pilot, one release and one schema step (§8).
