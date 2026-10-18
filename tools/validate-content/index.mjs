@@ -512,6 +512,32 @@ function checkTranslitAnswerable(ctx, file, ex, where) {
   }
 }
 
+/** ADR 0018 §4: `remedyFor` (tip_card / grammar_tip only): the items and mistake types the card explains. */
+const REMEDY_MISTAKES = ['gender', 'msa', 'order'];
+function validateRemedyFor(ctx, file, ex, where) {
+  const { report } = ctx;
+  const at = `${where}.remedyFor`;
+  if (ex.kind !== 'tip_card' && ex.kind !== 'grammar_tip') return report.error(file, at, `remedyFor is only allowed on tip_card and grammar_tip (not ${ex.kind})`);
+  const r = ex.remedyFor;
+  if (!isObj(r)) return report.error(file, at, 'remedyFor must be an object with items and/or mistakes');
+  for (const key of Object.keys(r)) {
+    if (key !== 'items' && key !== 'mistakes') report.error(file, `${at}.${key}`, `remedyFor has unknown key "${key}" (only items and mistakes)`);
+  }
+  for (const key of ['items', 'mistakes']) {
+    if (r[key] === undefined) continue;
+    if (!Array.isArray(r[key])) { report.error(file, `${at}.${key}`, `remedyFor.${key} must be an array`); continue; }
+    const seen = new Set();
+    for (const v of r[key]) {
+      if (seen.has(v)) report.error(file, `${at}.${key}`, `remedyFor.${key} lists "${v}" twice`);
+      seen.add(v);
+      if (key === 'items' && !(isStr(v) && ctx.lexicon.has(v))) report.error(file, `${at}.items`, `remedyFor references unknown item: ${v}`);
+      if (key === 'mistakes' && !REMEDY_MISTAKES.includes(v)) report.error(file, `${at}.mistakes`, `remedyFor mistake "${v}" must be one of ${REMEDY_MISTAKES.join(', ')}`);
+    }
+  }
+  const has = (k) => Array.isArray(r[k]) && r[k].length > 0;
+  if (!has('items') && !has('mistakes')) report.error(file, at, 'remedyFor needs a non-empty items and/or mistakes list');
+}
+
 function validateExercise(ctx, file, ex, where) {
   const { report } = ctx;
   if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
@@ -523,6 +549,7 @@ function validateExercise(ctx, file, ex, where) {
       report.error(file, `${where}.answer`, `answer must be an index in 0..${opts.length - 1} (got ${JSON.stringify(ex.answer)})`);
     }
   };
+  if (ex.remedyFor !== undefined) validateRemedyFor(ctx, file, ex, where);
   switch (ex.kind) {
     case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say':
       needAnswerIdx(ex.options);

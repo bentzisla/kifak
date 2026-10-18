@@ -4,6 +4,8 @@ import type { Exercise } from '@app/content-schema';
 export interface LastExplanation {
   exercise: Exercise;
   cursor: number;
+  /** The lesson a remedy card comes from (its `grammar_tip` shows that unit's tip); absent = the session's own lesson. */
+  lessonId?: string;
 }
 
 /** Ungraded explanation cards the learner can reopen after continuing (tip, grammar tip, intro card). */

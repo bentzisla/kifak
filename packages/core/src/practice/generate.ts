@@ -1,7 +1,7 @@
 import type { ArText, Exercise, ItemId, LexiconItem } from '@app/content-schema';
 import { normalizeArabic } from '../answer-match';
 import { allForms } from '../engine/answers';
-import { HEBREW_MARKS } from '../text/hebrew';
+import { normalizeHeMeaning } from '../text/hebrew';
 import { hash, rng, shuffle } from './rng';
 
 /**
@@ -64,10 +64,7 @@ interface Pool {
 
 const poolCache = new WeakMap<object, Pool>();
 
-/** Hebrew meaning for comparison: niqqud and punctuation (incl. `{m|f}` markup) removed, spaces collapsed. */
-function normalizeHe(s: string): string {
-  return s.replace(HEBREW_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-}
+const normalizeHe = normalizeHeMeaning;
 
 /**
  * A word or chunk that stands alone: frames, grammar items and chunks with a blank (`___`) cannot be asked as is.
@@ -170,6 +167,47 @@ export function pickDistractors(input: PickDistractorsInput, count = GENERATE_OP
   const window = candidates.slice(0, Math.max(GENERATE_DISTRACTOR_WINDOW, count));
   const picked = shuffle(window, rng(hash(`${seed}|${itemId}|distractors`))).slice(0, Math.max(0, count - forced.length));
   return [...forced, ...picked].map((e) => e.item.id);
+}
+
+// ---- contrast (ADR 0018 §3) ----------------------------------------------------------------------
+
+export interface GenerateContrastInput {
+  itemId: ItemId;
+  /** The item `itemId` is confused with: always one of the distractors. */
+  partnerId: ItemId;
+  lexicon: Record<string, LexiconItem>;
+  learned: ReadonlySet<ItemId>;
+  seed: string;
+  lessonOrder?: readonly string[];
+  /** Course `enabledExerciseKinds`. */
+  enabledKinds?: readonly string[];
+}
+
+/**
+ * A contrast exercise for an active confusion pair (ADR 0018 §3): a `translate_select` or `listen_select` on `itemId`
+ * (alternating by seed, as `generateItemExercise` does) whose distractors are `partnerId` plus up to two more from
+ * `pickDistractors`. Only existing `text` and `he[0]` values are recombined (ADR 0008 §3). `undefined` when either item is
+ * not a generatable word/chunk, the two look alike (same meaning or Arabic), or no select kind is enabled.
+ */
+export function generateContrastExercise(input: GenerateContrastInput): Exercise | undefined {
+  const { itemId, partnerId, lexicon, learned, seed, lessonOrder } = input;
+  const pool = poolOf(lexicon);
+  const target = pool.byId.get(itemId);
+  const partner = pool.byId.get(partnerId);
+  if (!target || !partner || itemId === partnerId || !learned.has(partnerId) || !distinct(target, partner)) return undefined;
+  const more = pickDistractors({ itemId, lexicon, learned, seed, ...(lessonOrder ? { lessonOrder } : {}) }, GENERATE_OPTIONS - 1)
+    .filter((id) => id !== partnerId && distinct(partner, pool.byId.get(id)!))
+    .slice(0, GENERATE_OPTIONS - 2);
+  const ids = [itemId, partnerId, ...more];
+  const order = shuffle(ids, rng(hash(`${seed}|${itemId}|${partnerId}|contrast`)));
+  const answer = order.indexOf(itemId);
+  const kinds: GeneratedKind[] =
+    hash(`${seed}|${itemId}|contrast-kind`) % 2 === 0 ? ['listen_select', 'translate_select'] : ['translate_select', 'listen_select'];
+  const enabled = input.enabledKinds ? new Set(input.enabledKinds) : undefined;
+  const kind = kinds.find((k) => !enabled || enabled.has(k));
+  if (kind === 'listen_select') return { kind: 'listen_select', prompt: itemId, options: order.map((id) => lexicon[id]!.he[0]!), answer };
+  if (kind === 'translate_select') return { kind: 'translate_select', promptHe: target.item.he[0]!, options: order.map((id) => lexicon[id]!.text), answer };
+  return undefined;
 }
 
 // ---- generation ----------------------------------------------------------------------------------

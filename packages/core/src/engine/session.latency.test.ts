@@ -111,7 +111,8 @@ describe('latency grades: production kinds', () => {
     s = advance(submit(s, typedAr('خطأ'), ctx, takes(9000)).state);
     s = advance(submit(s, typedAnswer, ctx, takes(100)).state);
     const summary = finishSession(s, lesson);
-    expect(summary.itemGrades).toEqual([{ itemId: 'w.shway', grade: 'again' }]);
+    // The wrong first try is classified (ADR 0018 §2): not a lexicon item, not MSA, so `other`.
+    expect(summary.itemGrades).toEqual([{ itemId: 'w.shway', grade: 'again', mistake: { type: 'other' } }]);
     expect(summary.latencies).toEqual([{ kind: 'type_ar', ms: 9000, firstTryCorrect: false }]);
   });
 
