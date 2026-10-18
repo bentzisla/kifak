@@ -307,7 +307,7 @@ describe('real course checkpoints with the mic off', () => {
 describe('finishSession spokenAnswers (ADR 0016 §2)', () => {
   /** Plays every exercise: `pick` may answer it, else it gets its correct answer (so nothing is re-queued forever). */
   function play(lesson: Lesson, pick: (kind: Exercise['kind']) => Answer | undefined = () => undefined, prefs = open) {
-    let s = createSession(lesson, prefs);
+    let s = createSession(lesson, prefs, {});
     for (let guard = 0; !isFinished(s) && guard < 50; guard++) {
       const cur = current(s)!;
       if (isGraded(cur.exercise)) s = submit(s, pick(cur.exercise.kind) ?? correctAnswerFor(cur.exercise, ctx), ctx).state;
@@ -340,8 +340,16 @@ describe('finishSession spokenAnswers (ADR 0016 §2)', () => {
   });
 
   it('counts the dialogue speak lines that were said, not the skipped ones', () => {
-    expect(result('rsw').summary.spokenAnswers).toBe(2);
-    expect(result('ss').summary.spokenAnswers).toBe(0);
+    const spokenOf = (spec: string) => {
+      const { lesson, answer } = answered(spec);
+      return finishSession(submit(createSession(lesson, open, {}), answer, ctx).state, lesson).spokenAnswers;
+    };
+    expect(spokenOf('rsw')).toBe(2);
+    expect(spokenOf('ss')).toBe(0);
+  });
+
+  it('is absent when the session tracks nothing (no createSession opts, no timing)', () => {
+    expect(result('rr').summary).not.toHaveProperty('spokenAnswers');
   });
 
   it('counts nothing when speaking is off: say_he_to_ar is typed then', () => {

@@ -39,7 +39,7 @@ export interface SessionSummary {
   /**
    * Speaking answers the learner gave aloud (ADR 0016 §2, "what you said aloud"): first tries whose SHOWN kind is speak,
    * speak_respond or say_he_to_ar, plus the user `speak` lines of dialogues; skipped ones (mic off) do not count, "I said it
-   * right" does. A say_he_to_ar played as type_ar (speaking off) is typed, so it does not count.
+   * right" does. A say_he_to_ar played as type_ar (speaking off) is typed, so it does not count. Same presence rule.
    */
   spokenAnswers?: number;
   /** Checkpoint lessons only (ADR 0008 §5): the first-try score, whether it passes, and the items of the missed lines. */
@@ -161,12 +161,12 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
     graded,
     firstTryCorrect,
     longestCorrectRun: state.longestCorrectRun,
-    spokenAnswers: spokenAnswersOf(state),
     ...(state.tracking
       ? {
           skillOutcomes: skillOutcomesOf(state),
           latencies: latenciesOf(state),
           productionFirstTryCorrect: productionFirstTryCorrect!,
+          spokenAnswers: spokenAnswersOf(state),
         }
       : {}),
     ...(checkpoint ? { checkpoint } : {}),
