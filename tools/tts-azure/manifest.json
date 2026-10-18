@@ -14230,8 +14230,7 @@
     "heTranslit": "ח'ַמְסֶה שֵיכֶּל",
     "sources": [
       "lexicon:g.number_noun",
-      "u06.l1#14:speak",
-      "u06.l2#15:say_he_to_ar"
+      "u06.l1#14:speak"
     ]
   },
   {
@@ -14818,7 +14817,8 @@
     "sources": [
       "u05.l3#10:tile_build",
       "u05.l3#15:speak_respond",
-      "u05.l5#12:speak_respond"
+      "u05.l5#12:speak_respond",
+      "u06.l2#15:say_he_to_ar"
     ]
   },
   {

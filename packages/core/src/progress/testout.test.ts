@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { CourseBundle, Exercise, Gender, Lesson, LexiconItem } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
 import type { ChallengeLevel } from '../challenge/controller';
-import type { Skill } from '../challenge/skills';
+import { isProductionKind, type Skill } from '../challenge/skills';
 import { advance, correctAnswerFor, createSession, current, finishSession, isFinished, isGraded, submit } from '../engine';
 import { stepIdOf } from '../sync/stepId';
 import { unitIdOfLessonId, type PathStep } from './path';
@@ -245,7 +245,7 @@ describe('test-out constants and ids', () => {
     const lesson = bundle.units.find((u) => u.id === 'u02')!.lessonsData.find((l) => l.id === 'u02.l2')!;
     const { s } = playPerfect(lesson, 'm', { levels: uniform(3), lexicon: bundle.lexicon });
     const summary = finishSession(s, lesson);
-    const authoredProduction = lesson.exercises.filter((e) => ['tile_build', 'type_ar', 'type_translit'].includes(e.kind)).length;
+    const authoredProduction = lesson.exercises.filter((e) => isProductionKind(e.kind)).length;
     expect(authoredProduction).toBeGreaterThan(0);
     // Counted by the authored kind, so transforms to type_ar or listen_type do not change it.
     expect(productionGradedOf(summary)).toBe(authoredProduction);

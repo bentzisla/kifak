@@ -96,7 +96,7 @@ exercises:
       heTranslit: אַדֵּיש אִשַּׁאי?
     promptHe: שאלו כמה עולה התה
   - kind: say_he_to_ar
-    promptHe: חמישה שקלים
+    promptHe: ישר, ואחר כך ימינה
     target:
-      ar: خمسة شيكل
-      heTranslit: ח'ַמְסֶה שֵיכֶּל
+      ar: دغري، وبعدين يمين
+      heTranslit: דְע'רִי, וּבַּעְדֵין יַמִין
