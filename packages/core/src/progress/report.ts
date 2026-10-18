@@ -25,6 +25,11 @@ export type LearningReport = {
   band: AccuracyBand | null;
 };
 
+/** below < 0.75 <= target <= 0.85 < above (the lesson recap frames a single lesson's accuracy with the same cut-offs). */
+export function accuracyBandOf(accuracy: number): AccuracyBand {
+  return accuracy < TARGET_BAND.low ? 'below' : accuracy <= TARGET_BAND.high ? 'target' : 'above';
+}
+
 export function learningReport(input: {
   cards: Record<string, CardJson>;
   importanceOf: ImportanceOf;
@@ -78,13 +83,7 @@ export function learningReport(input: {
   if (countableSessions.length > 0) {
     const sum = countableSessions.reduce((a, s) => a + s.accuracy, 0);
     accuracyWeek = sum / countableSessions.length;
-    if (accuracyWeek < TARGET_BAND.low) {
-      band = 'below';
-    } else if (accuracyWeek <= TARGET_BAND.high) {
-      band = 'target';
-    } else {
-      band = 'above';
-    }
+    band = accuracyBandOf(accuracyWeek);
   }
 
   return {
