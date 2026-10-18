@@ -35,6 +35,11 @@ exercises:
   examples:
   - ar: كان عنده دكّان زغير.
     heTranslit: כַּאן עִנְדוֹ דֻכַּאן זְע'ִיר.
+  remedyFor:
+    items:
+    - c.kaan_endu
+    mistakes:
+    - gender
 - kind: tile_build
   promptHe: הייתה לו חנות קטנה
   answer:
