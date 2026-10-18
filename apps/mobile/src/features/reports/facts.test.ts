@@ -1,4 +1,5 @@
 import type { Exercise, LexiconItem } from '@app/content-schema';
+import { REMEDY_AUTHORED_INDEX } from '@app/core';
 import { describe, expect, it } from 'vitest';
 
 import { exerciseFacts } from './facts';
@@ -28,6 +29,10 @@ describe('exerciseFacts', () => {
   it('numbers a warm-up slot apart from the lesson\'s own exercises', () => {
     expect(exerciseFacts({ ...base, authoredIndex: -1 }).exerciseId).toBe('u03.l2#w0');
     expect(exerciseFacts({ ...base, authoredIndex: -3 }).exerciseId).toBe('u03.l2#w2');
+  });
+
+  it('names the remedy slot apart from the warm-ups', () => {
+    expect(exerciseFacts({ ...base, authoredIndex: REMEDY_AUTHORED_INDEX }).exerciseId).toBe('u03.l2#remedy');
   });
 
   it('keeps a review session\'s own id', () => {

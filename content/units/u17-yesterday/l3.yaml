@@ -68,18 +68,6 @@ exercises:
   answer: 1
   meaningHe: את כתבת אימייל?
   explainHe: "אומרים לאישה: {ar:إنتِ كتبتي}."
-- kind: fill_gap
-  sentence:
-    ar: هم كتبوا
-    heTranslit: הֻמֶּה כַּתַבּוּ
-  gapIndex: 1
-  options:
-  - كتبوا
-  - كتبنا
-  - كتب
-  answer: 0
-  meaningHe: הם כתבו.
-  explainHe: על כמה אנשים אומרים {ar:كتبوا}.
 - kind: tile_build
   promptHe: אנחנו כתבנו מכתב
   answer:
@@ -112,18 +100,16 @@ exercises:
   target:
     ar: هم كتبوا
     heTranslit: הֻמֶּה כַּתַבּוּ
-- kind: translate_select
-  promptHe: כתבת? (פונים לאישה)
-  options:
-  - ar: كتبت
-    heTranslit: כַּתַבְּת
-  - ar: كتبنا
-    heTranslit: כַּתַבְּנַא
-  - ar: كتبتي
-    heTranslit: כַּתַבְּתִי
-  - ar: كتبوا
-    heTranslit: כַּתַבּוּ
-  answer: 2
+- kind: say_he_to_ar
+  promptHe: אני כתבתי אימייל
+  target:
+    ar: أنا كتبت إيميل
+    heTranslit: אַנַא כַּתַבְּת אִימֵיל
+- kind: say_he_to_ar
+  promptHe: ביום שישי שעבר שיחקתי ספורט
+  target:
+    ar: الجمعة اللي فاتت لعبت رياضة
+    heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת לְעִבְּת רִיַאצַ'ה
 - kind: type_translit
   prompt:
     ar: إحنا كتبنا

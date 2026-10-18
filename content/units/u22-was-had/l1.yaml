@@ -39,6 +39,12 @@ exercises:
 - kind: intro_card
   item: c.ween_kunt
 - kind: grammar_tip
+  remedyFor:
+    items:
+    - g.kaan_past
+    - c.kunt
+    - c.kaan
+    - c.kaanat
 - kind: tip_card
   titleHe: המילה שנשמעת כמו "כאן"
   bodyHe: |-
@@ -53,6 +59,14 @@ exercises:
   - &a2
     ar: كريم كان في الشغل.
     heTranslit: כַּרִים כַּאן פִי אִשֻּׁע'וֹל.
+  remedyFor:
+    items:
+    - c.kaan
+    - c.kunt
+    - c.kunti
+    - c.ween_kunt
+    mistakes:
+    - gender
 - kind: listen_select
   prompt: *a1
   options:

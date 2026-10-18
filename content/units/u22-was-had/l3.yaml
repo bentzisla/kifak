@@ -49,6 +49,12 @@ exercises:
     heTranslit: כֻּנְת בַּשְׁתְעֵ'ל הוֹן.
   - ar: كان بيشتغل في شركة.
     heTranslit: כַּאן בִּישְׁתְעֵ'ל פִי שִׁרְכֶּה.
+  remedyFor:
+    items:
+    - g.kaan_b
+    - c.kunt_bashtghil
+    - c.kaan_byishtghil
+    - f.kunt_b_X
 - kind: tip_card
   titleHe: פעם אחת מול הרגל
   bodyHe: |
@@ -58,6 +64,11 @@ exercises:
   - &a1
     ar: كنت بروح على البحر كل يوم.
     heTranslit: כֻּנְת בְּרוּח עַלַא אִלְבַּחְר כֻּלּ יוֹם.
+  remedyFor:
+    items:
+    - g.kaan_b
+    - c.kunt_brooh
+    - f.kunt_b_X
 - kind: tile_build
   promptHe: "{הייתי עובד|הייתי עובדת} בעכו"
   answer:
