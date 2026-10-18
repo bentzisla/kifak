@@ -44,6 +44,12 @@ exercises:
   - &a3
     ar: مسموح آكل هون؟
     heTranslit: מַסְמוּח אַאכוֹל הוֹן?
+  remedyFor:
+    items:
+    - w.mumkin
+    - f.mumkin_X
+    - c.mumkin_adkhul
+    - w.masmooh
 - kind: tip_card
   titleHe: אפשר גם ליום
   bodyHe: |-
@@ -55,6 +61,10 @@ exercises:
     heTranslit: מֻמְכִּן אִלְחַדּ?
   - ar: مش ممكن الحد
     heTranslit: מִש מֻמְכִּן אִלְחַדּ
+  remedyFor:
+    items:
+    - w.mumkin
+    - c.mish_mumkin
 - kind: say_he_to_ar
   promptHe: אני לא {יכול|יכולה} לבוא היום
   target:

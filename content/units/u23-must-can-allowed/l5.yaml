@@ -40,6 +40,10 @@ exercises:
     heTranslit: לַאזִם אַרוּח בַּכִּיר
   - ar: لازم أروح بكرا
     heTranslit: לַאזִם אַרוּח בֻּכְּרַא
+  remedyFor:
+    items:
+    - w.bakeer
+    - w.bukra
 - kind: tile_build
   promptHe: אתה צריך לבוא חצי שעה לפני התור (מדברים עם גבר)
   answer:
@@ -53,6 +57,14 @@ exercises:
   promptHe: מה אני {צריך|צריכה} לעשות?
   answers:
   - شو لازم أعمل
+- kind: say_he_to_ar
+  promptHe: אני {יכול|יכולה} לבוא מחר
+  target:
+    ar: بقدر أجي بكرا.
+    heTranslit: בַּאְדַר אַגִ'י בֻּכְּרַא.
+  alsoAccept:
+  - ar: بكرا بقدر أجي.
+    heTranslit: בֻּכְּרַא בַּאְדַר אַגִ'י.
 - kind: speak
   target:
     ar: بدّي أعمل موعد.
