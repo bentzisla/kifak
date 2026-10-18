@@ -63,7 +63,7 @@ A pure function in `packages/core/src/engine/` classifies every wrong first-try 
   - 3 mistakes of a type listed in `remedyFor.mistakes` within the current section.
 - **Effect.** The card is shown as the **first exercise of the learner's next lesson**: ungraded, skippable with one tap, not counted in the 12–16 rule (as ADR 0005 §1). At most **one** remedy card per lesson; the same card at most twice, at least 7 days apart. When several cards qualify: the one whose trigger has more mistakes, then the course order.
 - **Not a mandatory extra lesson.** ADR 0009's forced review before the next lesson was withdrawn on 2026-10-07; a card inside the next lesson costs about ten seconds and blocks nothing.
-- **Schema version.** `remedyFor` is a new field on a strict exercise schema, so an older app would reject packs that carry it: `CONTENT_SCHEMA_VERSION` and `SUPPORTED_SCHEMA_VERSION` go up by one: the same step from 2 to 3 as ADR 0017's pilot, which ships with it (§8).
+- **Schema version.** `remedyFor` is a new field on a strict exercise schema, so an older app would reject packs that carry it: `CONTENT_SCHEMA_VERSION` and `SUPPORTED_SCHEMA_VERSION` go from 3 to 4. (Ben chose to share ADR 0017's step from 2 to 3, but that pilot shipped in 1.9.14 the same day, before this ADR was merged; see decision 7.)
 
 ### 5. Card feedback
 
@@ -112,7 +112,7 @@ Ben approves, edits or rejects each proposal; nothing merges on the agent's word
 
 ### 8. Rollout
 
-1. Core: mistake classification, confusion pairs, contrast exercises, remedy cards, the "קשות לך" filter; `remedyFor` in the schema and the validator; card feedback buttons (local effect only); one unit's cards linked as a pilot. **Ships with ADR 0017's pilot**, in the same release and the same schema step (2 → 3). Works for guests.
+1. Core: mistake classification, confusion pairs, contrast exercises, remedy cards, the "קשות לך" filter; `remedyFor` in the schema and the validator; card feedback buttons (local effect only); one unit's cards linked as a pilot. One release, schema 3 → 4. Works for guests.
 2. Worker: the stats route, table, roll-up and deletion; the Settings switch and the one-time ask; the privacy policy updated **before** the release that sends anything.
 3. The agent skill, its Artifact report and its weekly schedule. With few learners the sample rule (§6) applies: the first reports run on everyone who shares (at first mostly Ben) and the problem reports, and say so.
 
@@ -141,4 +141,4 @@ Ben approves, edits or rejects each proposal; nothing merges on the agent's word
 4. **"לא הבנתי":** re-shows the card next lesson **and** sends a rewrite request, with Ben's reservation: one learner's press is not a reason to write a new card (they may not have read it, or may press it on purpose). The agent proposes a rewrite only when requests are high relative to the card's viewers and the before/after measure agrees; one counted request per learner per card, at most 10 a day (§5).
 5. **Thresholds:** 2 confusions in 30 days and 3 mistakes of a type per section stay. n ≥ 30 applies only once there are many learners; with few, the agent uses everyone who shares (§6, sample rule: under 100 sharing learners in 30 days, no minimum).
 6. **Weekly report:** an Artifact page with a fixed link; approved proposals become rows in [docs/open-items.md](../open-items.md) (§6).
-7. **Order:** ships together with ADR 0017's pilot, one release and one schema step (§8).
+7. **Order:** Ben chose to ship together with ADR 0017's pilot, in one release and one schema step. That pilot shipped in 1.9.14 (schema 3) on 2026-10-18, before this ADR was merged, so step 1 takes its own step from 3 to 4 (§4, §8). Older apps keep the content they have, as with every schema step.

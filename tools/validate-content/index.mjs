@@ -8,8 +8,11 @@ import {
   characterStems,
   checkLessonTokenComposition,
   foldArabicLetters,
+  isComposedOfKnown,
   lexiconStemsAt,
   normalizeStem,
+  tokenizeArabic,
+  tokenKnown,
 } from './tokens.mjs';
 import { arabicTiles, normalizeArabic, stripHebrewForTiles } from './answer-normalize.mjs';
 import { checkTranslitTree } from './translit-check.mjs';
@@ -25,12 +28,21 @@ const DEFAULT_LENGTH = [12, 16];
 export const EXERCISE_KINDS = [
   'intro_card', 'grammar_tip', 'tip_card', 'listen_select', 'read_select', 'translate_select',
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
-  'match_pairs', 'fill_gap', 'speak', 'speak_respond', 'what_would_you_say', 'dialogue', 'story',
+  'match_pairs', 'fill_gap', 'speak', 'say_he_to_ar', 'speak_respond', 'what_would_you_say', 'dialogue', 'story',
 ];
 const PRODUCTION_KINDS = new Set([
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
-  'speak', 'speak_respond', 'dialogue',
+  'speak', 'say_he_to_ar', 'speak_respond', 'dialogue',
 ]);
+
+// ADR 0017 §5: a non-story lesson from l2 on has at least 1 `say_he_to_ar`, from l3 on at least 2. A WARNING, and OFF by
+// default: no unit has been converted yet, so with it on every lesson of the course would warn. TODO(ADR 0017 §9): turn
+// it on (a `validate(dir, { sayHeToArCoverage: true })` option exists for the tests) once the first unit is converted,
+// and make it an error when every unit passes.
+export const SAY_HE_TO_AR_COVERAGE = false;
+const SAY_HE_TO_AR_MIN = [[3, 2], [2, 1]]; // [from lesson number, minimum], checked in order
+// An intro_card must be this many exercises before a recall of its item (ADR 0017 §5).
+const SAY_HE_TO_AR_MIN_GAP = 3;
 // Ungraded cards: not counted in the exercise-length rule or the production ratio.
 const UNGRADED_EXTRA = new Set(['grammar_tip', 'tip_card']);
 const USER_TASKS = ['speak', 'select', 'tile_build'];
@@ -559,6 +571,9 @@ function validateExercise(ctx, file, ex, where) {
     case 'story':
       validateStory(ctx, file, ex, where);
       break;
+    case 'say_he_to_ar':
+      validateSayHeToAr(ctx, file, ex, where);
+      break;
     case 'dialogue':
       if (!Array.isArray(ex.lines) || ex.lines.length === 0) report.error(file, where, 'dialogue needs lines');
       else {
@@ -567,6 +582,58 @@ function validateExercise(ctx, file, ex, where) {
       }
       break;
     default:
+  }
+}
+
+/** ADR 0017 §5, the parts of `say_he_to_ar` that do not depend on its lesson. */
+const SAY_PREFIX_RE = /^\s*(?:אמרו|שאלו)(?![א-ת])/;
+const GENDER_MARKUP_RE = /\{[^{}:|]+\|[^{}]+\}/;
+function validateSayHeToAr(ctx, file, ex, where) {
+  const { report } = ctx;
+  if (!isStr(ex.promptHe) || ex.promptHe.trim() === '') report.error(file, `${where}.promptHe`, 'say_he_to_ar needs a non-empty promptHe (the Hebrew meaning to say)');
+  else if (SAY_PREFIX_RE.test(ex.promptHe)) {
+    report.error(file, `${where}.promptHe`, `say_he_to_ar promptHe must not start with "אמרו" / "שאלו": the player supplies the instruction ("${ex.promptHe}")`);
+  }
+  if (!isObj(ex.target) || !isStr(ex.target.ar)) report.error(file, `${where}.target`, 'say_he_to_ar needs a target (ArText)');
+  if (ex.alsoAccept !== undefined) {
+    if (!Array.isArray(ex.alsoAccept)) report.error(file, `${where}.alsoAccept`, 'alsoAccept must be an array of ArText');
+    else ex.alsoAccept.forEach((t, i) => {
+      if (!isObj(t) || !isStr(t.ar)) report.error(file, `${where}.alsoAccept[${i}]`, 'alsoAccept entries must be ArText');
+    });
+  }
+  if (isObj(ex.target) && isObj(ex.target.byGender) && isStr(ex.promptHe) && !GENDER_MARKUP_RE.test(ex.promptHe)) {
+    report.warn(file, `${where}.promptHe`, 'the target has byGender but promptHe has no {m|f} markup: the Hebrew must ask for the form the learner will be scored on');
+  }
+}
+
+/** The Arabic strings of a `say_he_to_ar`: target and every alsoAccept, base and gender forms. */
+function sayHeToArStrings(ex) {
+  const texts = [ex.target, ...(Array.isArray(ex.alsoAccept) ? ex.alsoAccept : [])].filter(isObj);
+  return texts.flatMap((t) => [t.ar, ...['m', 'f'].map((g) => (isObj(t.byGender) && isObj(t.byGender[g]) ? t.byGender[g].ar : undefined))]).filter(isStr);
+}
+
+/**
+ * ADR 0017 §5, "nothing is recalled before it is taught": every word of the target (and every alsoAccept) is a lexicon stem
+ * introduced in an earlier lesson, or by an intro_card at least SAY_HE_TO_AR_MIN_GAP exercises before this one (the
+ * stem matching of the token-composition check, clitics and character names included). An error, unlike that check.
+ */
+function checkSayHeToArTaught(ctx, file, ex, where, index, introAt, lessonOrd) {
+  if (lessonOrd === null) return; // an unordered lesson id is reported elsewhere
+  ctx.charStemSet ??= characterStems([...ctx.characters.values()]);
+  const taughtHere = new Map();
+  for (const [id, at] of introAt) {
+    const entry = ctx.lexicon.get(id);
+    if (entry && index - at >= SAY_HE_TO_AR_MIN_GAP) taughtHere.set(id, entry);
+  }
+  const known = new Set([...lexiconStemsAt(ctx.lexicon, lessonOrd - 1), ...lexiconStemsAt(taughtHere, null), ...ctx.charStemSet]);
+  for (const ar of sayHeToArStrings(ex)) {
+    if (isComposedOfKnown(ar, known)) continue;
+    const unknown = tokenizeArabic(ar).filter((t) => !tokenKnown(t, known));
+    ctx.report.error(
+      file,
+      where,
+      `say_he_to_ar recalls "${ar}" before it is taught (${unknown.join(' ') || 'not composed of known stems'}): every word must be introduced in an earlier lesson, or by an intro_card at least ${SAY_HE_TO_AR_MIN_GAP} exercises earlier in this lesson`,
+    );
   }
 }
 
@@ -626,6 +693,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
 
   const lessonOrd = lessonOrder(lesson.id) ?? lessonOrder(unit && unit.id ? `${unit.id}.${fileLessonKey}` : '');
   const introed = new Set();
+  const introAt = new Map(); // item id -> index of its intro_card in this lesson
   const allIntros = new Set(exercises.filter((e) => isObj(e) && e.kind === 'intro_card').map((e) => e.item));
 
   exercises.forEach((ex, i) => {
@@ -635,7 +703,12 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     if (ex.kind === 'intro_card') {
       if (!ctx.lexicon.has(ex.item)) report.error(file, where, `intro_card references unknown item: ${ex.item}`);
       introed.add(ex.item);
+      if (!introAt.has(ex.item)) introAt.set(ex.item, i);
       return;
+    }
+    if (ex.kind === 'say_he_to_ar') {
+      if (isStoryLesson) report.error(file, where, 'say_he_to_ar is not allowed in a story lesson (ADR 0014 §2 keeps its list fixed)');
+      checkSayHeToArTaught(ctx, file, ex, where, i, introAt, lessonOrd);
     }
     for (const id of itemRefs(ex)) {
       if (!ITEM_ID_RE.test(id)) continue;
@@ -659,6 +732,12 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
 
   // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
   const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
+  // ADR 0017 §5 coverage (warning, off by default: see SAY_HE_TO_AR_COVERAGE).
+  if (ctx.sayHeToArCoverage && !isStoryLesson) {
+    const have = exercises.filter((e) => isObj(e) && e.kind === 'say_he_to_ar').length;
+    const [, need] = SAY_HE_TO_AR_MIN.find(([from]) => num >= from) || [0, 0];
+    if (have < need) report.warn(file, 'exercises', `lesson ${fileLessonKey} has ${have} say_he_to_ar (ADR 0017 §5: at least ${need} from l${SAY_HE_TO_AR_MIN.find(([from]) => num >= from)[0]} on)`);
+  }
   const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
   if (num >= 2 && denomList.length > 0 && lesson.type !== 'story') {
     const prod = denomList.filter((e) => PRODUCTION_KINDS.has(e.kind)).length;
@@ -774,9 +853,14 @@ function checkIntroducedIn(ctx, unitLessons) {
   }
 }
 
-export function validate(contentDir) {
+export function validate(contentDir, options = {}) {
   const report = new Report();
-  const ctx = { report, lexicon: new Map(), characters: new Map() };
+  const ctx = {
+    report,
+    lexicon: new Map(),
+    characters: new Map(),
+    sayHeToArCoverage: options.sayHeToArCoverage ?? SAY_HE_TO_AR_COVERAGE,
+  };
   const hebrewCopy = []; // { file, data }: files whose Hebrew text is linted but that hold no lesson Arabic
 
   // course.yaml: optional enabledExerciseKinds restricts which kinds the current release supports

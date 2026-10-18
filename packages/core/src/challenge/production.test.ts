@@ -6,17 +6,20 @@ import { productionGradedOf } from '../progress/testout';
 
 /** One definition of "production" (audit C12): every counter reads `PRODUCTION_KINDS`. */
 describe('production kinds', () => {
-  it('are the kinds where the learner builds or types Arabic, dictation included', () => {
-    expect([...PRODUCTION_KINDS].sort()).toEqual(['listen_type', 'tile_build', 'type_ar', 'type_translit']);
-    expect(LATENCY_PRODUCTION_KINDS).toBe(PRODUCTION_KINDS);
+  it('are the kinds where the learner builds, types or says Arabic from a meaning, dictation included', () => {
+    expect([...PRODUCTION_KINDS].sort()).toEqual(['listen_type', 'say_he_to_ar', 'tile_build', 'type_ar', 'type_translit']);
+    // ADR 0017 §3: `say_he_to_ar` is production but never graded by latency (recognition time is not the learner's time).
+    expect([...LATENCY_PRODUCTION_KINDS].sort()).toEqual(['listen_type', 'tile_build', 'type_ar', 'type_translit']);
+    expect(isProductionKind('say_he_to_ar')).toBe(true);
     expect(isProductionKind('type_ar')).toBe(true);
     expect(isProductionKind('listen_select')).toBe(false);
     expect(isProductionKind('speak')).toBe(false);
   });
 
-  it('agree with the challenge skills: production kinds train production, except dictation, which trains listening', () => {
+  it('agree with the challenge skills: production kinds train production, except dictation (listening) and say_he_to_ar (speaking)', () => {
     for (const kind of PRODUCTION_KINDS) {
-      expect(skillOf(kind as Exercise['kind'])).toBe(kind === 'listen_type' ? 'listening' : 'production');
+      const expected = kind === 'listen_type' ? 'listening' : kind === 'say_he_to_ar' ? 'speaking' : 'production';
+      expect(skillOf(kind as Exercise['kind'])).toBe(expected);
     }
     // No other kind trains the production skill.
     const kinds: Exercise['kind'][] = ['read_select', 'translate_select', 'match_pairs', 'what_would_you_say', 'fill_gap', 'tile_build_he', 'listen_select', 'speak', 'speak_respond'];

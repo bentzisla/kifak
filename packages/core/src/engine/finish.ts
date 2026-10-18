@@ -95,7 +95,7 @@ function latenciesOf(state: SessionState): LatencySample[] {
   const out: LatencySample[] = [];
   for (const slot of answeredSlots(state)) {
     const info = state.firstTryInfo[slot];
-    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story') continue;
+    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story' || info.kind === 'say_he_to_ar') continue;
     out.push({ kind: info.kind, ms: info.ms, firstTryCorrect: state.firstTry[slot] !== 'wrong' });
   }
   return out;

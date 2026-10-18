@@ -112,6 +112,8 @@ export function describeExercise(exercise: Exercise, gender: Gender, opts: Descr
       );
     case 'speak':
       return clip(joined([`say: ${arOf(exercise.target, gender)}`, exercise.promptHe === undefined ? undefined : he(exercise.promptHe)]));
+    case 'say_he_to_ar':
+      return clip(joined([he(exercise.promptHe), `say ✓ ${[exercise.target, ...(exercise.alsoAccept ?? [])].map((t) => arOf(t, gender)).join(' / ')}`]));
     case 'speak_respond':
       return clip(joined([`hear: ${arOf(exercise.questionAudio, gender)}`, he(exercise.promptHe), `✓ ${exercise.expected.map((e) => arOf(e, gender)).join(' / ')}`]));
     case 'what_would_you_say':

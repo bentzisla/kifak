@@ -84,6 +84,7 @@ async function playLesson(lesson) {
         }
         case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;
         case 'speak': case 'speak_respond': await click('self-ok'); break;
+        case 'say_he_to_ar': await click('show-answer'); await click('self-ok'); break;
         case 'dialogue':
           for (const line of ex.lines) {
             if (!line.userTask) continue;

@@ -319,6 +319,7 @@ export function glossConcealFor(exercise: Exercise, gender: Gender): GlossConcea
       return { meanings: [], translits: [], arabic: opt ? arabicForms(opt) : [] };
     }
     case 'speak':
+    case 'say_he_to_ar':
       return { meanings: [], translits: [], arabic: arabicForms(exercise.target) };
     default:
       return { meanings: [], translits: [] };

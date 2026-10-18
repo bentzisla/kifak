@@ -57,7 +57,7 @@ import { lessonKeyboardPadding } from './keyboardPadding';
 import { useLastResult } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
-const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'speak_respond', 'dialogue', 'story']);
+const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'say_he_to_ar', 'speak_respond', 'dialogue', 'story']);
 /** Kinds that pace themselves and own the button in the fixed bottom bar (they report it with `setFooter`). */
 const OWNS_FOOTER = new Set(['dialogue', 'story']);
 /** Kinds that offer "לא יודע" (docs/screens/lesson-player.md §3 E / E2). */

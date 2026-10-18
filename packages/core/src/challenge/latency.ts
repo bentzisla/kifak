@@ -15,7 +15,7 @@ export const HARD_ABOVE_MEDIAN = 2.5;
 export const CHOICE_HARD_MS = 12_000;
 
 /** Kinds where the learner builds or types Arabic (`PRODUCTION_KINDS`): they can be graded `easy` when fast. */
-export const LATENCY_PRODUCTION_KINDS: ReadonlySet<Exercise['kind']> = PRODUCTION_KINDS;
+export const LATENCY_PRODUCTION_KINDS: ReadonlySet<Exercise['kind']> = new Set([...PRODUCTION_KINDS].filter((k) => k !== 'say_he_to_ar'));
 
 /** Kinds where the learner picks one option: they are `hard` after `CHOICE_HARD_MS` even without a median. */
 export const LATENCY_CHOICE_KINDS: ReadonlySet<Exercise['kind']> = new Set<Exercise['kind']>([
@@ -48,7 +48,8 @@ export type LatencyFlag = 'easy' | 'slow';
  * A dialogue or a story is never flagged: its time is dominated by reading and listening to the story.
  */
 export function latencyFlag(kind: Exercise['kind'], ms: number, median?: number): LatencyFlag | undefined {
-  if (kind === 'dialogue' || kind === 'story' || !Number.isFinite(ms) || ms < 0) return undefined;
+  // `say_he_to_ar` (ADR 0017 §3) is timed by the recognizer, not by the learner: no latency grade, slow or easy.
+  if (kind === 'dialogue' || kind === 'story' || kind === 'say_he_to_ar' || !Number.isFinite(ms) || ms < 0) return undefined;
   const hasMedian = median !== undefined && Number.isFinite(median) && median > 0;
   if (hasMedian && ms > HARD_ABOVE_MEDIAN * median) return 'slow';
   if (LATENCY_CHOICE_KINDS.has(kind) && ms > CHOICE_HARD_MS) return 'slow';

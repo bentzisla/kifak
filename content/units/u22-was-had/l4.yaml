@@ -55,16 +55,6 @@ exercises:
     ar: الناس كانوا شاطرين.
     heTranslit: אִנַּאס כַּאנוּ שַאטְרִין.
 - kind: listen_select
-  prompt: &a2
-    ar: زمان كان في بير في القرية.
-    heTranslit: זַמַאן כַּאן פִי בִּיר פִי אִלְאַרְיֶה.
-  options:
-  - פעם הייתה חנות בכפר
-  - פעם הייתה באר בכפר
-  - עכשיו יש באר בכפר
-  - פעם הייתי בכפר
-  answer: 1
-- kind: listen_select
   prompt: *a1
   options:
   - האנשים עבדו הרבה
@@ -72,27 +62,11 @@ exercises:
   - האנשים היו חרוצים
   - האנשים הלכו לבאר
   answer: 2
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: قرية
-      heTranslit: אַרְיֶה
-    he: כפר
-  - ar:
-      ar: بير
-      heTranslit: בִּיר
-    he: באר
-  - ar:
-      ar: حمار
-      heTranslit: חִמַאר
-    he: חמור
-  - ar:
-      ar: ناس
-      heTranslit: נַאס
-    he: אנשים
 - kind: tile_build
   promptHe: פעם הייתה באר בכפר
-  answer: *a2
+  answer:
+    ar: زمان كان في بير في القرية.
+    heTranslit: זַמַאן כַּאן פִי בִּיר פִי אִלְאַרְיֶה.
   alsoAccept:
   - ar: زمان كان في القرية بير.
     heTranslit: זַמַאן כַּאן פִי אִלְאַרְיֶה בִּיר.
@@ -140,3 +114,16 @@ exercises:
   answer: 2
   meaningHe: האנשים היו חרוצים
   explainHe: על קבוצת אנשים אומרים {ar:كانوا}, כמו "הם היו".
+- kind: say_he_to_ar
+  promptHe: "{הייתי עובד|הייתי עובדת} בעכו"
+  target:
+    ar: كنت بشتغل في عكّا.
+    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל פִי עַכַּא.
+- kind: say_he_to_ar
+  promptHe: "{הייתי הולך|הייתי הולכת} לים כל יום"
+  target:
+    ar: كنت بروح على البحر كل يوم.
+    heTranslit: כֻּנְת בְּרוּח עַלַא אִלְבַּחְר כֻּלּ יוֹם.
+  alsoAccept:
+  - ar: كل يوم كنت بروح على البحر.
+    heTranslit: כֻּלּ יוֹם כֻּנְת בְּרוּח עַלַא אִלְבַּחְר.

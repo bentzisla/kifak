@@ -6,3 +6,4 @@ export { promptKey, separateRepeats } from './repeats';
 export * from './finish';
 export * from './checkpoint';
 export * from './gate';
+export { sayHeToArAsTypeAr } from './say-he-to-ar';

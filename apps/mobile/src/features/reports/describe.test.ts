@@ -26,6 +26,7 @@ const EXAMPLES: Exercise[] = [
   { kind: 'fill_gap', sentence: ar('انا ___ من فلسطين'), gapIndex: 1, options: ['من', 'في'], answer: 0, meaningHe: 'אני מפלסטין' },
   { kind: 'speak', target: ar('مرحبا'), promptHe: 'אמרו שלום' },
   { kind: 'speak_respond', questionAudio: ar('كيفك'), expected: [ar('منيح')], promptHe: 'ענו' },
+  { kind: 'say_he_to_ar', promptHe: 'איך אומרים שלום?', target: ar('مرحبا'), alsoAccept: [ar('سلام')] },
   { kind: 'what_would_you_say', situationHe: 'פוגשים חבר', options: [ar('مرحبا'), ar('مع السلامة')], answer: 0 },
   {
     kind: 'dialogue',
@@ -62,6 +63,12 @@ describe('describeExercise', () => {
   it('marks both on one option when the learner picked the correct one', () => {
     const text = describeExercise(EXAMPLES[3]!, 'm', { lexicon, answer: { kind: 'choice', index: 0 } });
     expect(text).toContain('1. שלום ✓◀');
+  });
+
+  it('say_he_to_ar: the Hebrew meaning and every accepted Arabic answer', () => {
+    const text = describeExercise({ kind: 'say_he_to_ar', promptHe: 'איך אומרים שלום?', target: ar('مرحبا'), alsoAccept: [ar('سلام')] }, 'm');
+    expect(text).toContain('איך אומרים שלום?');
+    expect(text).toContain('✓ مرحبا / سلام');
   });
 
   it('shows the accepted answers of a typing exercise', () => {

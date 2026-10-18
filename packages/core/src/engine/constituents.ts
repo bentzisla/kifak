@@ -160,12 +160,24 @@ function blamedTokens(diff: readonly DiffSegment[]): { text: string; blamed: Set
 // ---- credit -----------------------------------------------------------------------------------
 
 /**
+ * The blame of a speech answer (`CheckResult.missed`) in the shape `blamedTokens` reads: the heard tokens are `same`, the
+ * missed ones `added` (a missing piece of the correct text).
+ */
+function speechDiff(missed: { text: string; indices: number[] }): DiffSegment[] {
+  const lost = new Set(missed.indices);
+  return missed.text.split(' ').flatMap((token, i): DiffSegment[] => [
+    ...(i > 0 ? [{ type: 'same' as const, text: ' ' }] : []),
+    { type: lost.has(i) ? ('added' as const) : ('same' as const), text: token },
+  ]);
+}
+
+/**
  * Credit for the constituents of `texts` (the Arabic the learner had to produce or understand) given the verdict of
  * the exercise. `skip` = items already graded for this exercise by the whole-text match, which keep their own rules.
  */
 export function constituentCredit(
   texts: readonly string[],
-  result: Pick<CheckResult, 'verdict' | 'diff'>,
+  result: Pick<CheckResult, 'verdict' | 'diff' | 'missed'>,
   ctx: ConstituentContext,
   skip: readonly ItemId[] = [],
 ): ConstituentCredit {
@@ -173,8 +185,9 @@ export function constituentCredit(
   for (const text of texts) for (const id of constituentMatches(text, ctx.lexicon).keys()) found.add(id);
 
   const blamedIds = new Set<ItemId>();
-  if (result.verdict === 'wrong' && result.diff) {
-    const blame = blamedTokens(result.diff);
+  const blameDiff = result.diff ?? (result.missed ? speechDiff(result.missed) : undefined);
+  if (result.verdict === 'wrong' && blameDiff) {
+    const blame = blamedTokens(blameDiff);
     if (blame) {
       for (const [id, indices] of constituentMatches(blame.text, ctx.lexicon)) {
         found.add(id);
@@ -250,6 +263,7 @@ export function constituentTexts(exercise: Exercise, ctx: { lexicon: Record<stri
     case 'fill_gap':
       return [arOf(exercise.sentence, g)];
     case 'speak':
+    case 'say_he_to_ar':
       return [arOf(exercise.target, g)];
     case 'speak_respond':
       return exercise.expected.map((e) => arOf(e, g));

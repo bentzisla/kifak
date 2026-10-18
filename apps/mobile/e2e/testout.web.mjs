@@ -200,7 +200,7 @@ console.log(`Continue -> ${url.replace(base, '/')}`);
 
 // ==== the unit-test route (smoke) ======================================================================================
 await p.goto(base + `unit-test/${nextUnit.id}`); await pause(2500);
-await p.locator(['continue', 'option-0', 'pair-ar-0', 'self-ok', 'typing-input', 'tile-0'].map(sel).join(', ')).first().waitFor({ timeout: 12000 })
+await p.locator(['continue', 'option-0', 'pair-ar-0', 'self-ok', 'show-answer', 'typing-input', 'tile-0'].map(sel).join(', ')).first().waitFor({ timeout: 12000 })
   .catch(async () => { await shot('unit-test-missing'); fail(`/unit-test/${nextUnit.id} did not show a test`); });
 if (await visible('warmup-chip')) fail('the unit test opened with a warm-up');
 if (await visible('testout-offer')) fail('the offer shows inside a unit test');

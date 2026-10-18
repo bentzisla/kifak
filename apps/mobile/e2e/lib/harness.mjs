@@ -145,6 +145,9 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
       for (let i = 0; i < n; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); }
     } else if (await visible('self-ok')) {
       await click('self-ok');
+    } else if (await visible('show-answer')) {
+      // A generated say_he_to_ar (ADR 0017 §7): reveal the answer, then judge it.
+      await click('show-answer'); await click('self-ok');
     } else if (await visible('typing-input')) {
       // A generated type_translit: the Arabic of one lexicon item is shown, type its transliteration.
       const ar = await p.locator('[lang="ar"]:visible').first().innerText();
@@ -166,7 +169,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     if (state.warmupSlots[lessonId] > 12) throw new Error('more than 12 warm-up showings in one lesson');
   }
   // Some control of the lesson on screen: only then is the chip (rendered with the exercise) worth looking for.
-  const anySlot = () => p.locator(['continue', 'option-0', 'pair-ar-0', 'self-ok', 'typing-input', 'tile-0', 'dialogue-next', 'story-start'].map(sel).join(', ')).first().waitFor({ timeout: 10000 });
+  const anySlot = () => p.locator(['continue', 'option-0', 'pair-ar-0', 'self-ok', 'show-answer', 'typing-input', 'tile-0', 'dialogue-next', 'story-start'].map(sel).join(', ')).first().waitFor({ timeout: 10000 });
   const drainWarmups = async (lessonId) => { await anySlot(); while (await visible('warmup-chip')) { await solveWarmupSlot(lessonId); await anySlot(); } };
 
   // ---- the lesson's own exercises (authored list; a challenge level may have re-presented some of them) --------------
@@ -194,6 +197,12 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
       }
       case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;
       case 'speak': case 'speak_respond': await click('self-ok'); break;
+      case 'say_he_to_ar':
+        // ADR 0017: with speaking off (prefs.micOn) the player turns it into a type_ar; otherwise, with no mic on the web,
+        // the answer is revealed ("הצג תשובה") and then judged by the learner ("אמרתי נכון"), as `speak` is.
+        if (await visible('typing-input')) { state.transformed.push(tag + ' -> typing'); await typeArabic(rg(ex.target).ar); }
+        else { await click('show-answer'); await click('self-ok'); }
+        break;
       case 'story': await playStory({ p, ex, click, pause, tiles, rg }); return;
       case 'dialogue':
         if (isNarration(ex)) { await playNarration({ p }); return; }

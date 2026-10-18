@@ -198,7 +198,13 @@ describe('bas order', () => {
 describe('scoreSpeech', () => {
   it('full match is correct', () => {
     const r = scoreSpeech('كيف حالك', ['كيف حالك']);
-    expect(r).toEqual({ score: 1, verdict: 'correct', missedTokens: [] });
+    expect(r).toEqual({ score: 1, verdict: 'correct', missedTokens: [], expectedText: 'كيف حالك', missedIndices: [] });
+  });
+  it('names the words that were not heard, by text and by index of the best-matching candidate (ADR 0017 §3)', () => {
+    const r = scoreSpeech('كيف', ['بدي قهوة', 'كيف حالك']);
+    expect(r.expectedText).toBe('كيف حالك');
+    expect(r.missedIndices).toEqual([1]);
+    expect(r.missedTokens).toEqual(['حالك']);
   });
   it('phonetic folding tolerates ق/ك/ء', () => {
     expect(scoreSpeech('كلب', ['قلب']).verdict).toBe('correct');
