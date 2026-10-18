@@ -47,14 +47,6 @@ exercises:
       - ar: غالي!
         heTranslit: ע'ַאלִי!
   - kind: listen_select
-    prompt: w.ghali
-    options:
-      - 'יקר'
-      - 'זול'
-      - 'חצי'
-      - 'כסף'
-    answer: 0
-  - kind: listen_select
     prompt: w.miyye
     options:
       - "10"
@@ -90,6 +82,11 @@ exercises:
       - فلوس
       - شيكل
     explainHe: 'בערבית אין "הוא". אומרים פשוט המיץ + תואר: العصير رخيص.'
+  - kind: say_he_to_ar
+    promptHe: כמה עולה הקפה?
+    target:
+      ar: قدّيش القهوة؟
+      heTranslit: אַדֵּיש אִלְאַהְוֶה?
   - kind: tile_build
     promptHe: המיץ עשר וחצי
     answer:
@@ -100,6 +97,11 @@ exercises:
       - فلوس
       - ستّة
     explainHe: 'ونص = "וחצי": ה-و נצמדת למילה שאחריה. עשר וחצי = 10.5.'
+  - kind: say_he_to_ar
+    promptHe: אין לי עודף
+    target:
+      ar: ما عندي فكّة
+      heTranslit: מַא עִנְדִי פַכֶּה
   - kind: speak_respond
     questionAudio:
       ar: العصير احدعش شيكل

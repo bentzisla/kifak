@@ -157,6 +157,11 @@ exercises:
   - معي.
   - استراحة
   - باب
+- kind: say_he_to_ar
+  promptHe: אני {עובד|עובדת} בחברה בחיפה
+  target:
+    ar: بشتغل في شركة في حيفا
+    heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא
 - kind: tile_build
   promptHe: אני רוצה ללכת הביתה אחרי ההפסקה.
   answer:
@@ -166,6 +171,11 @@ exercises:
   - اجتماع
   - مفتاح
   - مكتب
+- kind: say_he_to_ar
+  promptHe: סגור את הדלת (פונים לגבר)
+  target:
+    ar: سكّر الباب.
+    heTranslit: סַכֵּר אִלְבַּאבּ.
 - kind: what_would_you_say
   situationHe: המחברת בארון. {ar:خزانة} היא מילה בנקבה. אמרו מה יש בארון.
   options:
@@ -178,3 +188,8 @@ exercises:
   - ar: المفتاح إلو.
     heTranslit: אִלְמִפְתַאח אִלֹו.
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אני רוצה ללכת הביתה עכשיו
+  target:
+    ar: بدّي أروّح هلّق.
+    heTranslit: בִּדִּי אַרַוֵּח הַלַּא.

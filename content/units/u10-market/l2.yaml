@@ -117,22 +117,13 @@ exercises:
   target:
     ar: قدّيش الكيلو؟
     heTranslit: אַדֵּיש אִלְכִּילוֹ?
-- kind: type_translit
-  prompt:
-    ar: كيلو
-    heTranslit: כִּילוֹ
-  answers:
-  - כילו
-  - כִּילוֹ
-- kind: what_would_you_say
-  situationHe: אתם בשוק ורוצים לדעת את מחיר הקילו. שאלו את המוכר.
-  options:
-  - ar: قدّيش الكيلو؟
-    heTranslit: אַדֵּיש אִלְכִּילוֹ?
-  - ar: أعطيني كيلو بندورة.
+- kind: say_he_to_ar
+  promptHe: אני רוצה לאכול סלט וחומוס
+  target:
+    ar: بدّي آكل سلطة وحمّص
+    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ
+- kind: say_he_to_ar
+  promptHe: "{תן|תני} לי קילו עגבניות"
+  target:
+    ar: أعطيني كيلو بندورة.
     heTranslit: אַעְטִינִי כִּילוֹ בַּנְדוֹרַה.
-  - ar: أعطيني كيس، لو سمحت.
-    heTranslit: אַעְטִינִי כִּיס, לַו סַמַחְתּ.
-  - ar: كيلو بطاطا.
-    heTranslit: כִּילוֹ בַּטַאטַא.
-  answer: 0

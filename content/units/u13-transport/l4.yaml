@@ -104,23 +104,21 @@ exercises:
   - جاي
   - تكسي
   - قدّام
+- kind: say_he_to_ar
+  promptHe: סמירה הולכת לנצרת
+  target:
+    ar: سميرة رايحة على الناصرة.
+    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה.
 - kind: speak
   promptHe: אמרו שסמירה מאחרת.
   target:
     ar: سميرة متأخّرة.
     heTranslit: סַמִירַה מִתְאַחַּ'רַה.
-- kind: translate_select
-  promptHe: מזרח
-  options:
-  - ar: شرق
-    heTranslit: שַרְא
-  - ar: غرب
-    heTranslit: ע'ַרְבּ
-  - ar: دوّار
-    heTranslit: דֻוַּאר
-  - ar: قدّام
-    heTranslit: אֻדַּאם
-  answer: 0
+- kind: say_he_to_ar
+  promptHe: עצור מול הבנק, בבקשה
+  target:
+    ar: وقّف قدّام البنك، لو سمحت.
+    heTranslit: וַאְאֵף אֻדַּאם אִלְבַּנְכּ, לַו סַמַחְתּ.
 - kind: listen_type
   audio:
     ar: حيفا غرب الناصرة. الناصرة شرق حيفا. عكّا شمال حيفا.

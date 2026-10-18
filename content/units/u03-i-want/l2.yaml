@@ -41,14 +41,6 @@ exercises:
     heTranslit: בִּדַּכּ אַהְוֶה?
   - ar: بدِّك قهوة؟
     heTranslit: בִּדִּכּ אַהְוֶה?
-- kind: listen_select
-  prompt: c.shu_biddak
-  options:
-  - 'מה {אתה|את} רוצה?'
-  - מה שמך?
-  - מה שלומך?
-  - מאיפה אתה?
-  answer: 0
 - kind: tile_build
   promptHe: רוצה סוכר, כרים? (פונים לגבר)
   explainHe: 'כרים הוא גבר, לכן بدّك עם "אַ" (בִּדַּכּ). את השם מוסיפים בסוף עם يا.'
@@ -82,6 +74,11 @@ exercises:
     arVocalized: الحَمْدُ لِله
     heTranslit: אִלְחַמְדִלְלַה
   answer: 1
+- kind: say_he_to_ar
+  promptHe: בוקר טוב
+  target:
+    ar: صباح الخير
+    heTranslit: צַבַּאח אִלְח'ֵיר
 - kind: tile_build
   promptHe: מה את רוצה, סמירה? (פונים לאישה)
   explainHe: 'סמירה היא אישה, לכן بدِّك עם "אִ" (בִּדִּכּ). שוּ (شو) פותחת את השאלה במקום "מה".'
@@ -102,6 +99,11 @@ exercises:
   - شاي
   - سكّر
   - شوي
+- kind: say_he_to_ar
+  promptHe: אני רוצה מים
+  target:
+    ar: بدّي مي
+    heTranslit: בִּדִּי מַיּ
 - kind: speak
   target:
     ar: شو بدّك؟

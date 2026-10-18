@@ -61,17 +61,6 @@ exercises:
   - تاكل
   - تاكلي
   answer: 0
-- kind: fill_gap
-  meaningHe: אני רוצה לאכול סלט וחומוס
-  sentence:
-    ar: بدّي آكل سلطة وحمّص.
-    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ.
-  gapIndex: 1
-  options:
-  - آكل
-  - تاكل
-  - تاكلي
-  answer: 0
 - kind: listen_select
   prompt: w.basal
   options:
@@ -79,18 +68,6 @@ exercises:
   - שום
   - מלח
   - שמן
-  answer: 0
-- kind: translate_select
-  promptHe: אני {אוהב|אוהבת} קפה
-  options:
-  - ar: بحبّ القهوة
-    heTranslit: בַּחִבּ אִלְאַהְוֶה
-  - ar: ما بحبّ القهوة
-    heTranslit: מַא בַּחִבּ אִלְאַהְוֶה
-  - ar: بدّي قهوة
-    heTranslit: בִּדִּי אַהְוֶה
-  - ar: القهوة زاكية
-    heTranslit: אִלְאַהְוֶה זַאכְיֶה
   answer: 0
 - kind: tile_build
   promptHe: אני לא {אוהב|אוהבת} בצל
@@ -119,6 +96,16 @@ exercises:
   - ملح
   - جبنة
   - بيض
+- kind: say_he_to_ar
+  promptHe: אני רוצה לשתות קפה עם חלב
+  target:
+    ar: بدّي أشرب قهوة مع حليب
+    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיב
+- kind: say_he_to_ar
+  promptHe: אני רוצה קפה ולא רוצה סוכר
+  target:
+    ar: بدّي قهوة، ما بدّي سكّر
+    heTranslit: בִּדִּי אַהְוֶה, מַא בִּדִּי סֻכַּר
 - kind: type_ar
   promptHe: אני לא {אוהב|אוהבת} שום
   answers:

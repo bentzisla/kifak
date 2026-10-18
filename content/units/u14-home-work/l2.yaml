@@ -90,6 +90,11 @@ exercises:
   target:
     ar: وين المفتاح؟
     heTranslit: וֵין אִלְמִפְתַאח?
+- kind: say_he_to_ar
+  promptHe: איפה המטבח?
+  target:
+    ar: وين المطبخ؟
+    heTranslit: וֵין אִלְמַטְבַּח'?
 - kind: type_translit
   prompt:
     ar: دفتر
@@ -97,16 +102,11 @@ exercises:
   answers:
   - דפתר
   - דַפְתַר
-- kind: what_would_you_say
-  situationHe: אתם אחרונים שיוצאים. בקשו מכרים (גבר) לסגור את הדלת.
-  options:
-  - *a1
-  - *a2
-  - ar: وين المفتاح؟
-    heTranslit: וֵין אִלְמִפְתַאח?
-  - ar: المفتاح في الخزانة.
-    heTranslit: אִלְמִפְתַאח פִי אִלְחַ'זַאנֶה.
-  answer: 0
+- kind: say_he_to_ar
+  promptHe: זה אחי וזאת אחותי
+  target:
+    ar: هاد أخوي وهاي أختي
+    heTranslit: הַאד אַח'וּי וּהַאי אֻח'ְתִי
 - kind: listen_select
   prompt: w.shubbak
   options:

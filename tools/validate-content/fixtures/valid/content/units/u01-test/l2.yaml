@@ -116,3 +116,8 @@ exercises:
       heTranslit: אלסלאמ
     answers:
       - אלסלאמ
+  - kind: say_he_to_ar
+    promptHe: שלום
+    target:
+      ar: مرحبا
+      heTranslit: מַרְחַבַּא

@@ -67,14 +67,6 @@ exercises:
         ar: سلامتكِ
         heTranslit: סַלַאמִתִכּ
 - kind: listen_select
-  prompt: w.ta3baan
-  options:
-  - 'עייף (גם: לא מרגיש טוב)'
-  - שמח
-  - מוטרד
-  - מפחד
-  answer: 0
-- kind: listen_select
   prompt: w.khaayef
   options:
   - שמח
@@ -146,6 +138,11 @@ exercises:
   - تعبان
   - مبسوط
   - زعلان
+- kind: say_he_to_ar
+  promptHe: הראש כואב לי
+  target:
+    ar: راسي بوجعني
+    heTranslit: רַאסִי בּוֹגַ'עְנִי
 - kind: speak
   promptHe: אמרו בקול ש{אתה עייף|את עייפה}.
   target:
@@ -158,6 +155,11 @@ exercises:
       f:
         ar: أنا تعبانة.
         heTranslit: אַנַא תַּעְבַּאנֶה.
+- kind: say_he_to_ar
+  promptHe: מה זה אומר "תמאם"?
+  target:
+    ar: شو يعني تمام؟
+    heTranslit: שוּ יַעְנִי תַמַאם?
 - kind: speak_respond
   questionAudio:
     ar: راسي بوجعني.

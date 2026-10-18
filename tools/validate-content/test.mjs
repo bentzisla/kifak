@@ -761,12 +761,13 @@ const ratioLesson = (reads, says) => mutated((edit) => edit(L2, (d) => {
 }));
 check('say_he_to_ar counts as a production exercise (6 of 11 passes)', !hasErr(ratioLesson(5, 6), /Production exercises/), JSON.stringify(ratioLesson(5, 6).json.errors));
 check('... and 4 of 11 does not', hasErr(ratioLesson(7, 4), /Production exercises are 4\/11/));
-// Coverage: a warning, off by default (SAY_HE_TO_AR_COVERAGE), on with the option.
-const coverage = (r) => r.json.warnings.filter((w) => /say_he_to_ar \(ADR 0017/.test(w.message));
-check('the coverage warning is off by default (the valid fixture has no say_he_to_ar and no such warning)', coverage(v).length === 0);
-const covOn = mutated(() => {}, { sayHeToArCoverage: true });
-check('with coverage on, l2 with no say_he_to_ar warns (exit 0); l1 is exempt', covOn.code === 0 && coverage(covOn).length === 1 && coverage(covOn)[0].file === L2 && /has 0 say_he_to_ar .* at least 1 from l2/.test(coverage(covOn)[0].message), JSON.stringify(coverage(covOn)));
-check('with coverage on, one say_he_to_ar satisfies l2', coverage(sayAt(L2, 6, {}, { sayHeToArCoverage: true })).length === 0);
+// Coverage (ADR 0017 §5, ADR 0019 §1): an error, on by default; the valid fixture's l2 has one say_he_to_ar.
+const coverage = (r) => r.json.errors.filter((w) => /say_he_to_ar \(ADR 0017/.test(w.message));
+const dropSay = (d) => { d.exercises = d.exercises.filter((e) => e.kind !== 'say_he_to_ar'); };
+check('the valid fixture passes coverage (its l2 has one say_he_to_ar)', coverage(v).length === 0 && v.code === 0, JSON.stringify(v.json && v.json.errors.slice(0, 3)));
+const noSay = mutated((edit) => edit(L2, dropSay));
+check('l2 with no say_he_to_ar is an error (exit 1); l1 is exempt', noSay.code === 1 && coverage(noSay).length === 1 && coverage(noSay)[0].file === L2 && /has 0 say_he_to_ar .* at least 1 from l2/.test(coverage(noSay)[0].message), JSON.stringify(coverage(noSay)));
+check('coverage can be turned off for a test', coverage(mutated((edit) => edit(L2, dropSay), { sayHeToArCoverage: false })).length === 0);
 const l3 = (says) => mutated((edit, tmp) => {
   edit('units/u01-test/unit.yaml', (d) => { d.lessons.push('l3'); });
   const lesson = {
@@ -774,9 +775,9 @@ const l3 = (says) => mutated((edit, tmp) => {
     exercises: Array.from({ length: 12 }, (_, i) => (i < says ? sayEx() : { kind: 'read_select', prompt: SALAM, options: ['a', 'b'], answer: 0 })),
   };
   writeY(tmp, 'units/u01-test/l3.yaml', lesson);
-}, { sayHeToArCoverage: true });
-check('with coverage on, l3 needs two: one warns, two pass', coverage(l3(1)).some((w) => /l3\.yaml/.test(w.file) && /at least 2 from l3/.test(w.message)) && !coverage(l3(2)).some((w) => /l3\.yaml/.test(w.file)), JSON.stringify(coverage(l3(1))));
-check('a story lesson is exempt from coverage', coverage(mutated((edit) => edit(L2, (d) => { d.type = 'story'; }), { sayHeToArCoverage: true })).every((w) => w.file !== L2));
+});
+check('l3 needs two: one is an error, two pass', coverage(l3(1)).some((w) => /l3\.yaml/.test(w.file) && /at least 2 from l3/.test(w.message)) && !coverage(l3(2)).some((w) => /l3\.yaml/.test(w.file)), JSON.stringify(coverage(l3(1))));
+check('a story lesson is exempt from coverage', coverage(mutated((edit) => edit(L2, (d) => { d.type = 'story'; dropSay(d); }))).every((w) => w.file !== L2));
 
 console.log('ADR 0018 §4: remedyFor on tip_card / grammar_tip');
 const remedy = (remedyFor, kind = 'tip_card') => mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind, titleHe: 'טיפ', bodyHe: 'גוף', remedyFor }); }));
