@@ -78,7 +78,8 @@ Practice tab (optional): picks 10–15 due items by `importance weight × (1 −
 **Local (SQLite, `apps/mobile/src/data/db/migrations.ts`)** — the source of truth on the device:
 - `events(id, type, created_at, local_day, payload, …)`: the immutable event log (below); everything else is derived from it or is device state.
 - Derived caches, rebuilt from the log: `item_state(item_id, fsrs_card_json, due)`, `completed_steps(step_id, completed_at, best_accuracy)`, `lesson_progress(lesson_id, best_accuracy, completed_at)`, `xp_log(amount, source, local_day)`, `streak(current, longest, last_day)`, `user_prefs(name, address_gender, translit_on, …)`.
-- Device state: `sync_state(cursor, last_sync_at, device_id)`, `kv(key, value)` (account owner, flags).
+- Device state: `sync_state(cursor, last_sync_at, device_id)`, `kv(key, value)` (account owner, flags, the speaking counts `spoken_by_day`, the list of the learner's own recordings `voice_recordings`).
+- The learner's own recordings (ADR 0016 §4): the first and the latest recording of each unit's final `speak_respond`, as files in `documentDirectory/voice/<store>/` (web: IndexedDB `arabic-voice`), at most 50 files (a unit's first one is never pruned). Device only: never synced, never in a report or a pack; deleted with the store's `resetAll` (`apps/mobile/src/data/voice`).
 - `path(next_lesson_index, include_section0)` is the pre-event (ADR 0003) table, still created by the migrations; the path is now `completed_steps`.
 
 Content is read from the bundled JSON and downloaded packs, not SQLite. Web keeps the same records in `localStorage` (`repo.web.ts`).
@@ -107,6 +108,8 @@ device recognizer (expo-speech-recognition; locale ar-PS, then ar-JO, ar-LB, ar-
      → score = matched tokens / expected tokens, best over the accepted answers
  → engine/answers.ts: score ≥ 0.8 is correct, anything lower is wrong (no "almost" in speech); the learner can still accept with "I said it right"
 ```
+Only on the unit's final `speak_respond` (`voiceCaptureOf`) the recognizer also writes what it heard to a file (`recordingOptions.persist`, Android 13+ and iOS), which the device keeps for Profile's "your voice" card (ADR 0016 §4); a failure there turns that off for the rest of the app session.
+
 "I can't speak now" (before a lesson, or from here on in the middle of one) drops `speak` / `speak_respond` exercises, with no XP penalty.
 
 ## 6. Non-functional requirements
@@ -120,7 +123,7 @@ device recognizer (expo-speech-recognition; locale ar-PS, then ar-JO, ar-LB, ar-
 | Offline | Everything works offline once content is on the device (Section 1 bundled; completed, current and next 2 units kept as packs). Sign-in, sync, friends and pack downloads need the network and never block learning |
 | Accessibility | WCAG 2.2 AA; screen reader labels on every tile (Arabic spoken via `accessibilityLanguage="ar"`); dynamic type up to 200%; reduce-motion respected |
 | Privacy | GDPR + Israeli Privacy Protection Law (Amendment 13). Accounts are optional; server stores only Google `sub`, email, display name, optional avatar URL and learning events; no personal data in logs; in-app and web account deletion; no product analytics |
-| Security | No vendor keys or secrets in the app (only public Google client ids). The app talks to one backend, the Worker (`/v1/*`, `/content/*`): Google ID token → short-lived access JWT + rotating hashed refresh tokens (`expo-secure-store`), per-user size, count and daily limits, scrubbed client error reports (ADR 0007, `docs/plans/2026-10-security-review.md`). Speech is recognized by the device's own recognizer (ADR 0004): the app never uploads or stores audio (record & compare plays the recording back locally); a platform recognizer may itself use the network. No attestation or `stt-proxy` exists |
+| Security | No vendor keys or secrets in the app (only public Google client ids). The app talks to one backend, the Worker (`/v1/*`, `/content/*`): Google ID token → short-lived access JWT + rotating hashed refresh tokens (`expo-secure-store`), per-user size, count and daily limits, scrubbed client error reports (ADR 0007, `docs/plans/2026-10-security-review.md`). Speech is recognized by the device's own recognizer (ADR 0004): the app never uploads audio (record & compare plays the recording back locally), and the only audio it keeps is the learner's recording of each unit's final `speak_respond`, on the device (ADR 0016 §4); a platform recognizer may itself use the network. No attestation or `stt-proxy` exists |
 
 ## 7. Store readiness checklist (drives Phase 3 in roadmap)
 

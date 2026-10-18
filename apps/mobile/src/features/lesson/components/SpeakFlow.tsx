@@ -27,6 +27,11 @@ interface Props {
   onCantSpeak?: () => void;
   /** Hide the native-speaker buttons (speak_respond: the clip is the answer, shown only with the hint). */
   hideNative?: boolean;
+  /**
+   * The unit's final `speak_respond` (ADR 0016 §4): called with the file of the learner's last attempt when the answer is
+   * submitted, so the device keeps a copy. The recognizer is then asked to keep its audio too, where the device can.
+   */
+  onKeepRecording?: (uri: string) => void;
 }
 
 /**
@@ -35,9 +40,10 @@ interface Props {
  * Record & compare (ADR 0003 fallback flow, docs/screens/lesson-player.md §3 G):
  *  1. play the native speaker, 2. record with expo-audio, 3. play the recording back, 4. "אמרתי נכון" / "לנסות שוב".
  * When the microphone is denied or unavailable (web, no device, prefs.micOn off) only the self-check buttons
- * are shown, so the exercise is never blocked. The recording is temporary and never stored or sent anywhere.
+ * are shown, so the exercise is never blocked. The recording is temporary and never sent anywhere; only with
+ * `onKeepRecording` (the unit's final `speak_respond`) is a copy kept, on the device.
  */
-export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, onCantSpeak, hideNative }: Props) {
+export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, onCantSpeak, hideNative, onKeepRecording }: Props) {
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const { play, playing, enabled } = useArabicAudio();
@@ -76,13 +82,14 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
           onSelfOk={selfOk}
           onStt={(transcript) => onStt(transcript, misses.current)}
           onMiss={countMiss}
+          onKeep={onKeepRecording}
         />
       ) : !speech.ready ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
       ) : perm === 'granted' ? (
-        <Recorder disabled={disabled} onSelfOk={selfOk} />
+        <Recorder disabled={disabled} onSelfOk={selfOk} onKeep={onKeepRecording} />
       ) : perm === 'checking' ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
@@ -128,6 +135,7 @@ function SttPanel({
   onSelfOk,
   onStt,
   onMiss,
+  onKeep,
 }: {
   speech: SpeechCheck;
   expected: string[];
@@ -136,6 +144,8 @@ function SttPanel({
   onStt: (transcript: string) => void;
   /** A recognizer result that missed (once per result): the flow counts it for the answer that is finally submitted. */
   onMiss: () => void;
+  /** Keep the recognizer's audio of the submitted attempt (see `Props.onKeepRecording`). */
+  onKeep?: (uri: string) => void;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -145,6 +155,10 @@ function SttPanel({
   const passed = state === 'result' && result?.verdict === 'correct';
   const missed = state === 'result' && !passed;
   const [offer, setOffer] = useState(false);
+  const keep = () => {
+    const uri = onKeep ? speech.recording() : null;
+    if (uri) onKeep!(uri);
+  };
 
   // Count the attempt once per result (session-level, survives remounts) and submit passes after a beat.
   useEffect(() => {
@@ -155,7 +169,10 @@ function SttPanel({
       onMiss();
       return;
     }
-    const t = setTimeout(() => onStt(transcript), 600);
+    const t = setTimeout(() => {
+      keep();
+      onStt(transcript);
+    }, 600);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, result]);
@@ -172,7 +189,7 @@ function SttPanel({
             accessibilityLabel={listening ? 'מקשיב, לחצו לעצירה' : processing ? 'בודקים' : 'לחצו כדי לדבר'}
             accessibilityState={{ busy: listening || processing }}
             disabled={disabled || processing}
-            onPress={() => (listening ? speech.stop() : speech.start(expected))}
+            onPress={() => (listening ? speech.stop() : speech.start(expected, onKeep ? { keepAudio: true } : undefined))}
             style={[styles.mic, { backgroundColor: listening ? c.error : c.primary, borderColor: listening ? c.errorDepth : c.primaryDepth, opacity: processing ? 0.6 : 1 }]}
           >
             <MicGlyph state={listening ? 'stop' : processing ? 'wait' : 'mic'} />
@@ -206,7 +223,14 @@ function SttPanel({
             </AppText>
           )}
           {missed && (
-            <SelfCheckButtons disabled={disabled} onSelfOk={onSelfOk} onRetry={speech.reset} />
+            <SelfCheckButtons
+              disabled={disabled}
+              onSelfOk={() => {
+                keep();
+                onSelfOk();
+              }}
+              onRetry={speech.reset}
+            />
           )}
         </View>
       )}
@@ -238,7 +262,7 @@ function MicGlyph({ state }: { state: 'mic' | 'stop' | 'wait' }) {
   return <Icon name="mic" size={32} color="#FFFFFF" />;
 }
 
-function Recorder({ disabled, onSelfOk }: { disabled: boolean; onSelfOk: () => void }) {
+function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk: () => void; onKeep?: (uri: string) => void }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const rec = useMicRecording();
@@ -267,7 +291,15 @@ function Recorder({ disabled, onSelfOk }: { disabled: boolean; onSelfOk: () => v
       {rec.phase === 'recorded' && (
         <>
           <Button title="השמע הקלטה שלי" variant="secondary" size="sm" onPress={rec.playMine} testID="play-mine" />
-          <SelfCheckButtons disabled={disabled} onSelfOk={onSelfOk} onRetry={rec.reset} />
+          <SelfCheckButtons
+            disabled={disabled}
+            onSelfOk={() => {
+              const uri = onKeep ? rec.recorded() : null;
+              if (uri) onKeep!(uri);
+              onSelfOk();
+            }}
+            onRetry={rec.reset}
+          />
         </>
       )}
     </View>

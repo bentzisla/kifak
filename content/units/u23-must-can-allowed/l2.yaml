@@ -43,6 +43,12 @@ exercises:
     heTranslit: בַּאְדַר אַגִ'י
   - ar: ما بقدر أجي
     heTranslit: מַא בַּאְדַר אַגִ'י
+  remedyFor:
+    items:
+    - f.baqdar_X
+    - c.baqdar
+    - c.ma_baqdar
+    - c.baqdar_aji
 - kind: tip_card
   titleHe: הפועל {ar:بقدر} משתנה
   bodyHe: |-
@@ -54,6 +60,11 @@ exercises:
     heTranslit: בְּתִאְדַר תִּיגִ'י?
   - ar: بيقدر يروح
     heTranslit: בִּיאְדַר יְרוּח
+  remedyFor:
+    items:
+    - c.baqdar
+    - c.btiqdar
+    - c.biqdar
 - kind: say_he_to_ar
   promptHe: היום אני {צריך|צריכה} לעבוד
   target:
