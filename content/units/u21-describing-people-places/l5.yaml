@@ -65,6 +65,16 @@ exercises:
   - ar: الشقة قريبة من البحر، ولونها أبيض.
     heTranslit: אִשַּׁאַּה אַרִיבֶה מִן אִלְבַּחְר, וְלוֹנְהַא אַבְיַצ'.
   answer: 1
+- kind: say_he_to_ar
+  promptHe: הים יפה יותר מהעבודה
+  target:
+    ar: البحر أحلى من الشغل.
+    heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+- kind: say_he_to_ar
+  promptHe: הצבע שלו אדום
+  target:
+    ar: لونو أحمر.
+    heTranslit: לוֹנוֹ אַחְמַר.
 - kind: dialogue
   lines:
   - speaker: karim

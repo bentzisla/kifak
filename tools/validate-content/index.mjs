@@ -35,11 +35,10 @@ const PRODUCTION_KINDS = new Set([
   'speak', 'say_he_to_ar', 'speak_respond', 'dialogue',
 ]);
 
-// ADR 0017 §5: a non-story lesson from l2 on has at least 1 `say_he_to_ar`, from l3 on at least 2. A WARNING, and OFF by
-// default: no unit has been converted yet, so with it on every lesson of the course would warn. TODO(ADR 0017 §9): turn
-// it on (a `validate(dir, { sayHeToArCoverage: true })` option exists for the tests) once the first unit is converted,
-// and make it an error when every unit passes.
-export const SAY_HE_TO_AR_COVERAGE = false;
+// ADR 0017 §5, ADR 0019 §1: a non-story lesson from l2 on has at least 1 `say_he_to_ar`, from l3 on at least 2. An ERROR
+// since every unit passed it (2026-10-18), so no unit ships without recall from meaning. `validate(dir, { sayHeToArCoverage: false })`
+// turns it off for tests that build lessons without one.
+export const SAY_HE_TO_AR_COVERAGE = true;
 const SAY_HE_TO_AR_MIN = [[3, 2], [2, 1]]; // [from lesson number, minimum], checked in order
 // An intro_card must be this many exercises before a recall of its item (ADR 0017 §5).
 const SAY_HE_TO_AR_MIN_GAP = 3;
@@ -759,11 +758,11 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
 
   // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
   const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
-  // ADR 0017 §5 coverage (warning, off by default: see SAY_HE_TO_AR_COVERAGE).
+  // ADR 0017 §5 / ADR 0019 §1 coverage (an error, see SAY_HE_TO_AR_COVERAGE).
   if (ctx.sayHeToArCoverage && !isStoryLesson) {
     const have = exercises.filter((e) => isObj(e) && e.kind === 'say_he_to_ar').length;
     const [, need] = SAY_HE_TO_AR_MIN.find(([from]) => num >= from) || [0, 0];
-    if (have < need) report.warn(file, 'exercises', `lesson ${fileLessonKey} has ${have} say_he_to_ar (ADR 0017 §5: at least ${need} from l${SAY_HE_TO_AR_MIN.find(([from]) => num >= from)[0]} on)`);
+    if (have < need) report.error(file, 'exercises', `lesson ${fileLessonKey} has ${have} say_he_to_ar (ADR 0017 §5: at least ${need} from l${SAY_HE_TO_AR_MIN.find(([from]) => num >= from)[0]} on)`);
   }
   const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
   if (num >= 2 && denomList.length > 0 && lesson.type !== 'story') {

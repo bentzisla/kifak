@@ -99,13 +99,16 @@ exercises:
   target:
     ar: بحكيك بعدين.
     heTranslit: בַּחְכִּיכּ בַּעְדֵין.
-- kind: type_translit
-  prompt:
-    ar: نمرة
-    heTranslit: נֻמְרַה
-  answers:
-  - נמרה
-  - נֻמְרַה
+- kind: say_he_to_ar
+  promptHe: מי על הקו?
+  target:
+    ar: مين معي؟
+    heTranslit: מִין מַעִי?
+- kind: say_he_to_ar
+  promptHe: אין ויי-פיי
+  target:
+    ar: ما في واي فاي
+    heTranslit: מַא פִי וַאי פַאי
 - kind: what_would_you_say
   situationHe: כרים (גבר) על הקו, והקליטה חלשה. שאלו אותו אם הוא שומע אתכם.
   options:

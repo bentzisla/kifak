@@ -71,6 +71,38 @@ exercises:
   target:
     ar: ما زبط ولا إشي.
     heTranslit: מַא זַבַט וַלַא אִשִי.
+- kind: say_he_to_ar
+  promptHe: אני עוד לא אכלתי
+  target:
+    ar: أنا لسّا ما أكلت.
+    heTranslit: אַנַא לִסַּא מַא אַכַלְת.
+  alsoAccept:
+  - ar: لسّا ما أكلت.
+    heTranslit: לִסַּא מַא אַכַלְת.
+  - ar: أنا ما أكلت لسّا.
+    heTranslit: אַנַא מַא אַכַלְת לִסַּא.
+- kind: say_he_to_ar
+  promptHe: אני לא {הולך|הולכת} (עכשיו, ברגע זה)
+  target:
+    ar: أنا مش رايح. / أنا مش رايحة.
+    heTranslit: אַנַא מִש רַאיֵח. / אַנַא מִש רַאיְחַה.
+    byGender:
+      m:
+        ar: أنا مش رايح.
+        heTranslit: אַנַא מִש רַאיֵח.
+      f:
+        ar: أنا مش رايحة.
+        heTranslit: אַנַא מִש רַאיְחַה.
+  alsoAccept:
+  - ar: مش رايح. / مش رايحة.
+    heTranslit: מִש רַאיֵח. / מִש רַאיְחַה.
+    byGender:
+      m:
+        ar: مش رايح.
+        heTranslit: מִש רַאיֵח.
+      f:
+        ar: مش رايحة.
+        heTranslit: מִש רַאיְחַה.
 - kind: dialogue
   lines:
   - speaker: samira

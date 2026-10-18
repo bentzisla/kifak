@@ -53,51 +53,6 @@ exercises:
   - יש לו
   - יש לה
   answer: 0
-- kind: what_would_you_say
-  situationHe: '{אתה|את} רוצה לשאול אם יש שולחן פנוי.'
-  explainHe: 'כשרוצים לדעת אם קיים משהו במקום: في + הדבר. عندَك היה שואל אם השולחן שייך לאבו סמיר.'
-  options:
-  - ar: في طاولة؟
-    heTranslit: פִי טַאוְלֶה?
-  - ar: عندَك طاولة؟ / عندِك طاولة؟
-    heTranslit: עִנְדַכּ טַאוְלֶה? / עִנְדִכּ טַאוְלֶה?
-    byGender:
-      m:
-        ar: عندَك طاولة؟
-        heTranslit: עִנְדַכּ טַאוְלֶה?
-      f:
-        ar: عندِك طاولة؟
-        heTranslit: עִנְדִכּ טַאוְלֶה?
-  - ar: ما في طاولة
-    heTranslit: מַא פִי טַאוְלֶה
-  - ar: عندي طاولة
-    heTranslit: עִנְדִי טַאוְלֶה
-  answer: 0
-- kind: what_would_you_say
-  situationHe: שואלים אותך אם יש לך מטען, ואין לך.
-  explainHe: 'ما عندي = אין לך (בעלות). في شاحن שואלת אם קיים מטען במקום, לא אם יש לך.'
-  options:
-  - ar: لأ، ما عندي شاحن
-    heTranslit: לַאא, מַא עִנְדִי שַאחֶן
-  - ar: آه، عندي شاحن
-    heTranslit: אַהּ, עִנְדִי שַאחֶן
-  - ar: آه، في شاحن
-    heTranslit: אַהּ, פִי שַאחֶן
-  - ar: ما في
-    heTranslit: מַא פִי
-  answer: 0
-- kind: what_would_you_say
-  situationHe: קיבלת מטען מכרים. מה אומרים?
-  options:
-  - ar: شكرا كتير يا كريم!
-    heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
-  - ar: العفو
-    heTranslit: אִלְעַפוּ
-  - ar: ما عندي شاحن
-    heTranslit: מַא עִנְדִי שַאחֶן
-  - ar: في شاحن؟
-    heTranslit: פִי שַאחֶן?
-  answer: 0
 - kind: tile_build
   promptHe: יש לי טלפון
   answer:
@@ -116,6 +71,11 @@ exercises:
   - عندك
   - كرسي
   - شكرا
+- kind: say_he_to_ar
+  promptHe: אין לי זמן
+  target:
+    ar: ما عندي وقت
+    heTranslit: מַא עִנְדִי וַאְת
 - kind: what_would_you_say
   situationHe: 'אבו סמיר אומר: "ما في طاولة". אתה עדיין רוצה לשבת. מה שואלים?'
   options:
@@ -157,6 +117,11 @@ exercises:
   - في
   - جوّال
   - وقت
+- kind: say_he_to_ar
+  promptHe: יש לה עודף
+  target:
+    ar: عندها فكّة
+    heTranslit: עִנְדְהַא פַכֶּה
 - kind: speak_respond
   questionAudio:
     ar: عندَك جوّال؟ / عندِك جوّال؟
@@ -174,6 +139,11 @@ exercises:
   - ar: لأ، ما عندي جوّال
     heTranslit: לַאא, מַא עִנְדִי ג'ַוַּאל
   promptHe: שואלים אם יש לך נייד. ענו.
+- kind: say_he_to_ar
+  promptHe: הולך, סבבה
+  target:
+    ar: ماشي الحال
+    heTranslit: מַאשִי אִלְחַאל
 - kind: speak_respond
   questionAudio:
     ar: في واي فاي؟

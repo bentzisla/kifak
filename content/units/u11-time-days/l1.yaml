@@ -125,3 +125,8 @@ exercises:
   target:
     ar: قدّيش الساعة؟
     heTranslit: אַדֵּיש אִסַּאעַה?
+- kind: say_he_to_ar
+  promptHe: קרוב לחיפה
+  target:
+    ar: قريب من حيفا
+    heTranslit: אַרִיב מִן חֵיפַא

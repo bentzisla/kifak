@@ -40,14 +40,6 @@ exercises:
     heTranslit: אִסּוּא
   - ar: البنك
     heTranslit: אִלְבַּנְכּ
-- kind: listen_select
-  prompt: w.bank
-  options:
-  - 'בנק'
-  - 'שוק'
-  - 'תחנה'
-  - 'מסעדה'
-  answer: 0
 - kind: tile_build
   promptHe: איפה הבנק?
   answer:
@@ -81,14 +73,11 @@ exercises:
     ar: وين الحمّام؟
     heTranslit: וֵין אִלְחַמַּאם?
   promptHe: 'שאלו: איפה השירותים?'
-- kind: type_translit
-  prompt:
-    ar: سوق
-    heTranslit: סוּא
-  answers:
-  - 'סוא'
-  - 'סוּא'
-  explainHe: 'ה-ق ב-سوق נהגית כעצירה בגרון (א), כמו בכל הערבית הפלסטינית העירונית: סוּא, לא "סוּק".'
+- kind: say_he_to_ar
+  promptHe: יש שירותים?
+  target:
+    ar: في حمّام؟
+    heTranslit: פִי חַמַּאם?
 - kind: tile_build
   promptHe: איפה התחנה?
   answer:
@@ -103,6 +92,11 @@ exercises:
     ar: وين المطعم؟
     heTranslit: וֵין אִלְמַטְעַם?
   promptHe: 'שאלו: איפה המסעדה?'
+- kind: say_he_to_ar
+  promptHe: איפה תל אביב?
+  target:
+    ar: وين تل أبيب؟
+    heTranslit: וֵין תֵּל אַבִּיב?
 - kind: tile_build
   promptHe: איפה השירותים?
   answer:

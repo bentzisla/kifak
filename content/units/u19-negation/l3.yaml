@@ -171,16 +171,16 @@ exercises:
   - אנא מש רח ארוח
   - מא רח ארוח
   - אנא מא רח ארוח
-- kind: translate_select
-  promptHe: אני לא אלך
-  options:
-  - ar: مش رح أروح
-    heTranslit: מִש רַח אַרוּח
-  - ar: مش رايح
-    heTranslit: מִש רַאיֵח
-  - ar: ما رحت
-    heTranslit: מַא רֻחְת
-  - ar: ما بروح
-    heTranslit: מַא בְּרוּח
-  answer: 0
-  explainHe: '{ar:مش رح أروح} פירושו "לא אלך". {ar:مش رايح} פירושו "אני לא הולך עכשיו".'
+- kind: say_he_to_ar
+  promptHe: סמירה לא הלכה הביתה
+  target:
+    ar: سميرة ما راحت على البيت
+    heTranslit: סַמִירַה מַא רַאחַת עַלַא אִלְבֵּית
+- kind: say_he_to_ar
+  promptHe: אני לא {עובד|עובדת} היום
+  target:
+    ar: أنا ما بشتغل اليوم.
+    heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: ما بشتغل اليوم.
+    heTranslit: מַא בַּשְׁתְעֵ'ל אִלְיוֹם.

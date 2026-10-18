@@ -34,7 +34,7 @@ describe('buildReview and the speaking pref', () => {
     expect(new Set(kindsOf({ ...nothingPlayed, prefs: { micOn: true } }))).toEqual(new Set(['say_he_to_ar']));
   });
 
-  it('types the transliteration instead when the mic is off', () => {
-    expect(new Set(kindsOf({ ...nothingPlayed, prefs: { micOn: false } }))).toEqual(new Set(['type_translit']));
+  it('types the Arabic from the Hebrew (type_ar) when the mic is off', () => {
+    expect(new Set(kindsOf({ ...nothingPlayed, prefs: { micOn: false } }))).toEqual(new Set(['type_ar']));
   });
 });
