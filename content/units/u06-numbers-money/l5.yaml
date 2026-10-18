@@ -133,43 +133,6 @@ exercises:
       - ar: عندي عشرين شيكل
         heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
     promptHe: שואלים אם יש לך כסף. ענו שיש לך עשרים שקלים.
-  - kind: what_would_you_say
-    situationHe: "{אתה רוצה|את רוצה} לשאול כמה עולה המיץ."
-    options:
-      - ar: قدّيش العصير؟
-        heTranslit: אַדֵּיש אִלְעַצִיר?
-      - ar: العصير غالي
-        heTranslit: אִלְעַצִיר ע'ַאלִי
-      - ar: عندي عصير
-        heTranslit: עִנְדִי עַצִיר
-      - ar: بدّي عصير
-        heTranslit: בִּדִּי עַצִיר
-    answer: 0
-    explainHe: לשאלת מחיר מתחילים ב-قدّيش.
-  - kind: what_would_you_say
-    situationHe: הקפה עולה תשעה עשר שקלים, ו{אתה חושב|את חושבת} שזה יקר. מה אומרים?
-    options:
-      - ar: غالي!
-        heTranslit: ע'ַאלִי!
-      - ar: رخيص
-        heTranslit: רְח'ִיץ
-      - ar: مش غالي
-        heTranslit: מִש ע'ַאלִי
-      - ar: عندي فلوس
-        heTranslit: עִנְדִי פְלוּס
-    answer: 0
-  - kind: what_would_you_say
-    situationHe: "{אתה רוצה|את רוצה} להגיד שיש לך עשרים שקלים."
-    options:
-      - ar: عندي عشرين شيكل
-        heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
-      - ar: قدّيش عشرين؟
-        heTranslit: אַדֵּיש עִשְׁרִין?
-      - ar: عشرين غالي
-        heTranslit: עִשְׁרִין ע'ַאלִי
-      - ar: ما عندي فلوس
-        heTranslit: מַא עִנְדִי פְלוּס
-    answer: 0
   - kind: tile_build
     promptHe: כמה עולה הקפה?
     answer:
@@ -179,6 +142,11 @@ exercises:
       - العصير
       - غالي
       - عندي
+  - kind: say_he_to_ar
+    promptHe: לא יקר
+    target:
+      ar: مش غالي
+      heTranslit: מִש ע'ַאלִי
   - kind: tile_build
     promptHe: המיץ שבעה שקלים
     answer:
@@ -188,6 +156,11 @@ exercises:
       - القهوة
       - ستّة
       - عشرين
+  - kind: say_he_to_ar
+    promptHe: אני רוצה קפה וקצת חלב
+    target:
+      ar: بدّي قهوة وشوي حليب
+      heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ חַלִיב
   - kind: tile_build
     promptHe: יש לי עשרים שקלים
     answer:
@@ -207,6 +180,11 @@ exercises:
       - تسعة
       - عشرين
       - فلوس
+  - kind: say_he_to_ar
+    promptHe: הקפה חמישה שקלים
+    target:
+      ar: القهوة خمسة شيكل
+      heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל
   - kind: tile_build
     promptHe: ובכמה המיץ?
     answer:

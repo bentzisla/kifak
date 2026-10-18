@@ -41,6 +41,8 @@ export interface PlayOptions {
   speakerGender?: 'm' | 'f';
   /** The character has a line with ج elsewhere in this dialogue: all his lines use the same (Rami) voice. */
   dialogueJiimVoice?: boolean;
+  /** Called once when this clip is over: `finished` false when it was cut off (another clip, a stop), true otherwise (also with no clip). */
+  onEnd?: (finished: boolean) => void;
 }
 
 /** Rate of the "slow" button on a bundled clip (the clips are already synthesized at -10%). */
@@ -89,7 +91,7 @@ function resolveTarget(
  */
 let sharedPlayer: AudioPlayer | null = null;
 let audioPlayersCreated = 0; // e2e asserts this stays 1 (a player per clip leaks native AudioTracks)
-let currentHooks: { onStart: () => void; onEnd: () => void } | null = null;
+let currentHooks: ClipHooks | null = null;
 
 function getPlayer(): AudioPlayer {
   if (!sharedPlayer) {
@@ -107,7 +109,7 @@ function getPlayer(): AudioPlayer {
 function endClip(): void {
   const h = currentHooks;
   currentHooks = null;
-  h?.onEnd();
+  h?.onEnd(true);
 }
 
 /** Once per app run: bundled clips must play with the iPhone silent switch on and after a mic recording. */
@@ -133,15 +135,18 @@ function stopClip(): void {
   } catch {
     // ignore
   }
-  h.onEnd();
+  h.onEnd(false);
 }
 
 function stopSpeech(): void {
   stopClip();
 }
 
-/** The hooks object of whoever started the clip now playing; a component stops only a clip it started itself. */
-type ClipHooks = { onStart: () => void; onEnd: () => void };
+/**
+ * The hooks object of whoever started the clip now playing; a component stops only a clip it started itself. `onEnd` gets
+ * true when the clip played to its end, false when it was cut off.
+ */
+type ClipHooks = { onStart: () => void; onEnd: (finished?: boolean) => void };
 
 /** Stop the playing clip only when `hooks` started it (an unmounting component must not cut another one's clip). */
 export function stopClipIfOwned(hooks: ClipHooks | null): void {
@@ -226,7 +231,7 @@ function playClip(
   const via = playBundled(resolved.source, gender, slow, opts.speakerGender, opts.dialogueJiimVoice ?? false, hooks);
   if (via) return trace(resolved.text, via);
   trace(resolved.text, 'none');
-  hooks.onEnd();
+  hooks.onEnd(true);
 }
 
 /**
@@ -251,11 +256,20 @@ export function useArabicAudio() {
 
   const play = useCallback(
     (target: AudioTarget, opts?: PlayOptions) => {
-      if (!audioOn) return;
+      if (!audioOn) return opts?.onEnd?.(true);
       const resolved = resolveTarget(target, gender);
-      if (!resolved) return trace(typeof target === 'string' ? target : target.ar, 'none');
+      if (!resolved) {
+        trace(typeof target === 'string' ? target : target.ar, 'none');
+        return opts?.onEnd?.(true);
+      }
       const set = (v: boolean) => mounted.current && setPlaying(v);
-      const hooks: ClipHooks = { onStart: () => set(true), onEnd: () => set(false) };
+      const hooks: ClipHooks = {
+        onStart: () => set(true),
+        onEnd: (finished) => {
+          set(false);
+          opts?.onEnd?.(finished ?? true);
+        },
+      };
       own.current = hooks;
       playClip(resolved, gender, opts ?? {}, hooks);
     },

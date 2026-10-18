@@ -76,14 +76,6 @@ exercises:
       arVocalized: ماشي الحال
       heTranslit: מַאשִי אִלְחַאל
     he: הולך, סבבה
-- kind: listen_select
-  prompt: c.sabah_elkheer
-  options:
-  - ערב טוב
-  - בוקר טוב
-  - הולך, סבבה
-  - להתראות
-  answer: 1
 - kind: tile_build
   promptHe: ערב טוב
   answer: *id001
@@ -99,6 +91,18 @@ exercises:
   - שלום, היי
   - מה שלומך?
   answer: 0
+- kind: say_he_to_ar
+  promptHe: אני {בסדר|בסדר}, ברוך השם
+  target:
+    ar: منيح، الحمد لله
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+    byGender:
+      m:
+        ar: منيح، الحمد لله
+        heTranslit: מְנִיח, אִלְחַמְדִלְלַה
+      f:
+        ar: منيحة، الحمد لله
+        heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
 - kind: tile_build
   promptHe: הולך, סבבה
   answer: *id002
@@ -113,6 +117,11 @@ exercises:
   - مسا
   - الخير
   - أهلين
+- kind: say_he_to_ar
+  promptHe: ברוך הבא
+  target:
+    ar: أهلا وسهلا
+    heTranslit: אַהְלַן וּסַהְלַן
 - kind: speak_respond
   explainHe: "עונים לברכה בברכה מוארת יותר: {ar:صباح الخير} ← {ar:صباح النور} (בוקר אור). ככה גם בערב: {ar:مسا النور}."
   questionAudio: *id004

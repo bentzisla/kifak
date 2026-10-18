@@ -34,42 +34,6 @@ exercises:
         heTranslit: אִסְמוֹ
       - ar: أخوه
         heTranslit: אַח'וּה
-  - kind: fill_gap
-    meaningHe: לאחי קוראים סאמר
-    sentence:
-      ar: أخوي اسمو سامر
-      heTranslit: אַח'וּי אִסְמוֹ סַאמֵר
-    gapIndex: 1
-    options:
-      - اسمو
-      - اسمها
-      - اسمي
-    answer: 0
-    explainHe: "מדברים על אח, זכר, לכן ـو: اسمو."
-  - kind: fill_gap
-    meaningHe: לאחותי קוראים לילא
-    sentence:
-      ar: أختي اسمها ليلى
-      heTranslit: אֻח'ְתִי אִסְמְהַא לֵילַא
-    gapIndex: 1
-    options:
-      - اسمو
-      - اسمها
-      - اسمك
-    answer: 1
-    explainHe: "מדברים על אחות, נקבה, לכן ـها: اسمها."
-  - kind: fill_gap
-    meaningHe: מה שם אחיך, כרים?
-    sentence:
-      ar: شو اسم أخوك يا كريم
-      heTranslit: שוּ אִסְם אַח'וּכּ יַא כַּרִים
-    gapIndex: 2
-    options:
-      - أخوي
-      - أخوك
-      - أخوها
-    answer: 1
-    explainHe: שואלים את כרים על האח שלו, "אחיך", ולכן ـك.
   - kind: tile_build
     promptHe: זה אחיה
     answer:
@@ -98,6 +62,11 @@ exercises:
       - أخوي
       - ابني
     explainHe: "يا לפני שם הפונה: يا كريم."
+  - kind: say_he_to_ar
+    promptHe: זה אחיה
+    target:
+      ar: هاد أخوها
+      heTranslit: הַאד אַח'וּהַא
   - kind: type_ar
     promptHe: איך אומרים "אחיו"?
     answers:
@@ -117,6 +86,11 @@ exercises:
       - اسمها
       - اسمي
       - ليلى
+  - kind: say_he_to_ar
+    promptHe: זאת סבתי
+    target:
+      ar: هاي ستّي
+      heTranslit: הַאי סִתִּי
   - kind: tile_build
     promptHe: זה אחי וזאת אחותי
     answer:
@@ -126,6 +100,11 @@ exercises:
       - أخوك
       - أخوه
       - ستّي
+  - kind: say_he_to_ar
+    promptHe: יש לי ילדים
+    target:
+      ar: عندي ولاد
+      heTranslit: עִנְדִי וְלַאד
   - kind: speak
     target:
       ar: شو اسم أخوك؟

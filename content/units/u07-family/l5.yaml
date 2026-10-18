@@ -43,17 +43,6 @@ exercises:
       - 'נשוי'
       - 'טוב'
     answer: 0
-  - kind: listen_select
-    prompt:
-      ar: أختي زغيرة
-      heTranslit: אֻח'ְתִי זְע'ִירֶה
-    options:
-      - 'אחותי קטנה'
-      - 'אחותי גדולה'
-      - 'אחי קטן'
-      - 'אחותי נשואה'
-    answer: 0
-    explainHe: زغيرة עם סיומת הנקבה, כי אחותי נקבה.
   - kind: what_would_you_say
     situationHe: אבו סמיר שואל אם {אתה נשוי|את נשואה}. {ענה|עני} שכן, {שאתה|שאת} {נשוי|נשואה}.
     options:
@@ -74,18 +63,6 @@ exercises:
       - ar: ما شاء الله
         heTranslit: מַאשַאלְלַה
     answer: 0
-  - kind: what_would_you_say
-    situationHe: אבו סמיר מספר שנולד לו נכד. איך מגיבים?
-    options:
-      - ar: ما شاء الله!
-        heTranslit: מַאשַאלְלַה!
-      - ar: ما عندي ولاد
-        heTranslit: מַא עִנְדִי וְלַאד
-      - ar: شو اسمك؟
-        heTranslit: שוּ אִסְמַכּ?
-      - ar: هاي ستّي
-        heTranslit: הַאי סִתִּי
-    answer: 0
   - kind: tile_build
     promptHe: אחי גדול
     answer:
@@ -95,6 +72,11 @@ exercises:
       - أخوك
       - زغير
       - عندي
+  - kind: say_he_to_ar
+    promptHe: זה בני
+    target:
+      ar: هاد ابني
+      heTranslit: הַאד אִבְּנִי
   - kind: tile_build
     promptHe: אחותי קטנה
     answer:
@@ -114,6 +96,16 @@ exercises:
       - متجوّزة
       - أختي
       - كبير
+  - kind: say_he_to_ar
+    promptHe: אחותי קטנה
+    target:
+      ar: أختي زغيرة
+      heTranslit: אֻח'ְתִי זְע'ִירֶה
+  - kind: say_he_to_ar
+    promptHe: המסעדה לא רחוקה
+    target:
+      ar: المطعم مش بعيد
+      heTranslit: אִלְמַטְעַם מִש בַּעִיד
   - kind: speak_respond
     questionAudio:
       ar: عندَك ولاد؟ / عندِك ولاد؟

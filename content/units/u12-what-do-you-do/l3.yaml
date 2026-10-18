@@ -50,14 +50,6 @@ exercises:
   - אני שוחה
   - אני {משחק|משחקת}
   answer: 2
-- kind: listen_select
-  prompt: w.riyaada
-  options:
-  - שירים
-  - עבודה
-  - ספורט
-  - קפה
-  answer: 2
 - kind: listen_type
   audio:
     ar: بدرس كلّ يوم
@@ -91,6 +83,16 @@ exercises:
   - رياضة
   - بدرس
   - الصبح
+- kind: say_he_to_ar
+  promptHe: אני {עובד|עובדת} בחברה בחיפה
+  target:
+    ar: بشتغل في شركة في حيفا
+    heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא
+- kind: say_he_to_ar
+  promptHe: אני מאוד {אוהב|אוהבת} חומוס
+  target:
+    ar: بحبّ الحمّص كتير
+    heTranslit: בַּחִבּ אִלְחֻמֻּצ כְּתִיר
 - kind: speak
   promptHe: אמרו שאתם עושים ספורט
   target:

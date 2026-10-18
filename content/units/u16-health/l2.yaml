@@ -96,13 +96,11 @@ exercises:
   target:
     ar: راسي بوجعني
     heTranslit: רַאסִי בּוֹגַ'עְנִי
-- kind: type_translit
-  prompt:
-    ar: شو مالك؟
-    heTranslit: שוּ מַאלַכּ?
-  answers:
-  - שוּ מַאלַכּ
-  - שו מאלכ
+- kind: say_he_to_ar
+  promptHe: היד כואבת לי
+  target:
+    ar: إيدي بتوجعني
+    heTranslit: אִידִי בְּתוּגַ'עְנִי
 - kind: what_would_you_say
   situationHe: חבר (גבר) שקט. שאלו אותו מה יש לו.
   options:
@@ -116,6 +114,11 @@ exercises:
     heTranslit: הַאד רַאס
   answer: 0
   explainHe: לגבר {ar:شو مالك؟}. לאישה {ar:شو مالكِ؟}.
+- kind: say_he_to_ar
+  promptHe: אני רוצה מים
+  target:
+    ar: بدّي مي
+    heTranslit: בִּדִּי מַיּ
 - kind: listen_select
   prompt: w.halq
   options:

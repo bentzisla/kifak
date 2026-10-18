@@ -60,17 +60,6 @@ exercises:
   - تعال
   - تعالي
   answer: 0
-- kind: fill_gap
-  meaningHe: חכי קצת, סמירה
-  explainHe: "מדברים עם סמירה (אישה): {ar:استنّي} עם י בסוף."
-  sentence:
-    ar: استنّي شوي يا سميرة.
-    heTranslit: אִסְתַנִּי שְוַיּ יַא סַמִירַה.
-  gapIndex: 0
-  options:
-  - استنّى
-  - استنّي
-  answer: 1
 - kind: tile_build
   promptHe: "אמרו לכרים (גבר): בוא לכאן"
   answer:
@@ -112,18 +101,16 @@ exercises:
   target:
     ar: استنّي شوي.
     heTranslit: אִסְתַנִּי שְוַיּ.
-- kind: translate_select
-  promptHe: בוא לכאן (מדברים עם גבר)
-  options:
-  - ar: تعال هون.
-    heTranslit: תַעַאל הוֹן.
-  - ar: تعالي هون.
-    heTranslit: תַעַאלִי הוֹן.
-  - ar: استنّى شوي.
-    heTranslit: אִסְתַנַּא שְוַיּ.
-  - ar: أعطيني كمان واحد.
-    heTranslit: אַעְטִינִי כַּמַאן וַאחֵד.
-  answer: 0
+- kind: say_he_to_ar
+  promptHe: אני {אוהב|אוהבת} לחם עם שמן
+  target:
+    ar: بحبّ الخبز مع الزيت
+    heTranslit: בַּחִבּ אִלְח'ֻבְּז מַע אִזֵּית
+- kind: say_he_to_ar
+  promptHe: יש יותר זול?
+  target:
+    ar: في أرخص؟
+    heTranslit: פִי אַרְחַ'צ?
 - kind: type_ar
   promptHe: משמש
   answers:

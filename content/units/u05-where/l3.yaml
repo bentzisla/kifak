@@ -49,23 +49,6 @@ exercises:
   - 'בית'
   - 'רחוב'
   answer: 0
-- kind: listen_select
-  prompt: w.yimeen
-  options:
-  - 'ימין'
-  - 'שמאל'
-  - 'ישר'
-  - 'אחר כך'
-  answer: 0
-  explainHe: 'يمين = "ימין / ימינה": אותה מילה גם כשהולכים ימינה. לא צריך צורה נפרדת.'
-- kind: listen_select
-  prompt: w.dughri
-  options:
-  - 'ישר'
-  - 'ימין'
-  - 'שמאל'
-  - 'אחר כך'
-  answer: 0
 - kind: tile_build
   promptHe: איפה בית המרקחת?
   answer:
@@ -86,6 +69,11 @@ exercises:
   - هناك
   - البيت
   explainHe: 'وبعدين = و ("ו") + بعدين ("אחר כך"): שני חלקים שנשמעים כמילה אחת.'
+- kind: say_he_to_ar
+  promptHe: איפה הבנק?
+  target:
+    ar: وين البنك؟
+    heTranslit: וֵין אִלְבַּנְכּ?
 - kind: tile_build
   promptHe: הבית שם, משמאל
   answer:
@@ -95,6 +83,16 @@ exercises:
   - يمين
   - الشارع
   - دغري
+- kind: say_he_to_ar
+  promptHe: אין מקום
+  target:
+    ar: ما في مكان
+    heTranslit: מַא פִי מַכַּאן
+- kind: say_he_to_ar
+  promptHe: השוק שם
+  target:
+    ar: السوق هناك
+    heTranslit: אִסּוּא הֻנַאכּ
 - kind: speak_respond
   questionAudio:
     ar: وين الصيدلية؟

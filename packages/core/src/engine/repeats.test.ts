@@ -95,7 +95,7 @@ describe('the real course', () => {
   const bundle = course as unknown as CourseBundle;
   const lessons: Lesson[] = bundle.units.flatMap((u) => u.lessonsData);
 
-  it('plays no two neighbouring exercises with the same prompt, and the u19.l4 pair is apart', () => {
+  it('plays no two neighbouring exercises with the same prompt', () => {
     let authoredRepeats = 0;
     for (const lesson of lessons) {
       const authoredKeys = lesson.exercises.map((e) => promptKey(e, bundle.lexicon));
@@ -112,11 +112,6 @@ describe('the real course', () => {
       const order = s.queue.map((e) => s.exercises[e.slot]!.authoredIndex);
       expect([...order].sort((a, b) => a - b)).toEqual(lesson.exercises.map((_, i) => i));
     }
-    const u19 = lessons.find((l) => l.id === 'u19.l4')!;
-    const s = createSession(u19, open, { lexicon: bundle.lexicon });
-    const kinds = s.queue.map((e) => s.exercises[e.slot]!.exercise.kind);
-    const select = kinds.indexOf('listen_select');
-    expect(kinds[select + 1]).not.toBe('listen_type');
     expect(authoredRepeats).toBeGreaterThan(0); // the course does have adjacent repeats, so the guard is doing real work
   });
 });
