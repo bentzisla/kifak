@@ -51,14 +51,6 @@ exercises:
   - &a1
     ar: ما كان في باص.
     heTranslit: מַא כַּאן פִי בַּאס.
-- kind: listen_select
-  prompt: *a1
-  options:
-  - היה אוטובוס
-  - לא היה לי אוטובוס
-  - לא היה אוטובוס
-  - לא הייתי באוטובוס
-  answer: 2
 - kind: tile_build
   promptHe: לא היה אוטובוס
   answer: *a1
@@ -134,3 +126,11 @@ exercises:
   - *a3
   - *a4
   answer: 2
+- kind: say_he_to_ar
+  promptHe: אתמול הייתי בבית
+  target:
+    ar: مبارح كنت في البيت.
+    heTranslit: מְבַּארֵח כֻּנְת פִי אִלְבֵּית.
+  alsoAccept:
+  - ar: كنت في البيت مبارح.
+    heTranslit: כֻּנְת פִי אִלְבֵּית מְבַּארֵח.

@@ -58,14 +58,6 @@ exercises:
   - &a1
     ar: كنت بروح على البحر كل يوم.
     heTranslit: כֻּנְת בְּרוּח עַלַא אִלְבַּחְר כֻּלּ יוֹם.
-- kind: listen_select
-  prompt: *a1
-  options:
-  - הלכתי לים אתמול
-  - אלך לים מחר
-  - הייתי הולך לים כל יום
-  - אני הולך לים עכשיו
-  answer: 2
 - kind: tile_build
   promptHe: "{הייתי עובד|הייתי עובדת} בעכו"
   answer:
@@ -85,13 +77,6 @@ exercises:
   - كانت
   - رحت
   - بشتغل
-- kind: type_translit
-  prompt:
-    ar: كنت بشتغل
-    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל
-  answers:
-  - כנת בשתע'ל
-  - כנת בשתעל
 - kind: listen_type
   audio: c.kunt_bashtghil
   answers:
@@ -140,3 +125,13 @@ exercises:
   - ar: قبل سنة كنت في حيفا، وهلّق أنا في عكّا.
     heTranslit: אַבְּל סַנֶה כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.
   answer: 1
+- kind: say_he_to_ar
+  promptHe: לא היה אוטובוס
+  target:
+    ar: ما كان في باص.
+    heTranslit: מַא כַּאן פִי בַּאס.
+- kind: say_he_to_ar
+  promptHe: הייתי עם אחי
+  target:
+    ar: كنت مع أخوي.
+    heTranslit: כֻּנְת מַע אַח'וּי.

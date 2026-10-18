@@ -49,7 +49,7 @@ const ALL_KINDS: Exercise['kind'][] = [
   'dialogue',
   'story',
 ];
-const PRODUCTION: Exercise['kind'][] = ['tile_build', 'type_ar', 'type_translit', 'listen_type'];
+const PRODUCTION: Exercise['kind'][] = ['tile_build', 'type_ar', 'type_translit', 'listen_type', 'say_he_to_ar'];
 
 const tile = (tag: string): Exercise => ({ kind: 'tile_build', promptHe: tag, answer: ar(tag), distractors: [] });
 const typed = (tag: string): Exercise => ({ kind: 'type_ar', promptHe: tag, answers: [tag] });
