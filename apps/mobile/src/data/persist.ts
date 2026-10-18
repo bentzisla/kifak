@@ -403,7 +403,7 @@ export async function writeTestOut(r: ProgressRepo, w: TestOutWrite): Promise<Te
         fresh.forEach((id) => taken.add(id));
         const graded = await gradeItemsDetailed(
           r,
-          { accuracy: result.accuracy, xp: 0, newItemsLearned: fresh, itemGrades: fresh.map((itemId) => ({ itemId, grade: 'good' as const })), graded: 0, firstTryCorrect: 0, longestCorrectRun: 0 },
+          { accuracy: result.accuracy, xp: 0, newItemsLearned: fresh, itemGrades: fresh.map((itemId) => ({ itemId, grade: 'again' as const })), graded: 0, firstTryCorrect: 0, longestCorrectRun: 0 },
           now,
           importance,
         );

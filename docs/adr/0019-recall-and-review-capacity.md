@@ -55,18 +55,19 @@ A **correct** answer credits an item (whole-text match or constituent) by the ki
 |---|---|---|
 | **Recall** | `tile_build`, `type_ar`, `say_he_to_ar`, `listen_type`, `speak_respond`; dialogue lines with `userTask` `speak` or `tile_build` | `good` (or `easy` / `hard` from latency, as today) |
 | **Recognition** | `listen_select`, `read_select`, `translate_select`, `what_would_you_say`, `fill_gap`, `match_pairs`, `tile_build_he`; dialogue `select` lines; story checks | `hard`, and only when nothing in the session gave the item recall evidence |
-| **Repetition** (the answer is on screen) | `speak`, `type_translit` | nothing |
+| **Repetition** (the answer is on screen) | `speak`, `type_translit` | nothing for a clean first-try pass; a pass only after a recognizer miss, or a typo (`almost`), grades `hard` as before |
 
 - **Wrong and `almost` answers grade as today** in every kind (`again` for what the diff blames, `hard` otherwise): failing to recognise is strong evidence, recognising is weak evidence.
 - Precedence in a session: wrong (`again`) > almost / weak / slow (`hard`) > fast recall (`easy`) > recall (`good`) > recognition only (`hard`). An item graded by a recall exercise and a recognition exercise of the same lesson gets `good`.
 - A lesson's `newItems` still get a card at completion: `good` when the lesson gave no other evidence (the intro card is the first exposure, ADR 0008 §1), whatever kinds tested them.
-- Warm-ups and reviews follow the same table; generated recognition reviews of weak items (S < 7) therefore grade `hard` when right, which keeps them coming back until they are asked in production.
+- **A recognition-only `hard` applies only to a card in FSRS's review state.** For a new or learning card it is applied as `good` (`settleRecognitionGrade`, when the grade is written): `hard` repeats a learning step, so a weak item asked only in recognition (generated reviews below 7 days of stability are) would never graduate. The event log stores the grade as applied.
+- Warm-ups, reviews, review steps and the section refresh never use `speak` or `type_translit` (`REVIEW_EXCLUDED_KINDS`): a due item reviewed only by a repetition kind would grade nothing and stay due for ever.
 - Consequences: stabilities grow more slowly for items that are only recognised, so they come due sooner, mastery and transliteration fading arrive later and only through recall, and the review load rises. §2 ships before or with this section.
 
 ### 4. Test-out does not invent knowledge
 
 - A passed test-out (ADR 0008 §6) grades the skipped lessons' `newItems` by evidence: an item the unit test or the checkpoint tested gets the grade that evidence gives (as in any session); an item nothing tested gets a card graded **`again`** (due at once, no lapse: it is a new card).
-- An item whose introducing lesson the learner never played (completed by a test-out) is shown with its `intro_card` before its first exercise in a warm-up, a review or the section refresh, the way a leech is re-taught (ADR 0008 §2), until it has one graded review after the test-out.
+- An item whose only grade so far is `again` (`isUnlearned`: one graded review, stability below 1 day) is shown with its `intro_card` before its first exercise in a warm-up, a review, a review step or the section refresh, the way a leech is re-taught (ADR 0008 §2). That covers the untested items of a test-out (never shown) and an item missed in its own lesson (its card comes back once more before it is asked again). The warm-up's intro cards do not count toward its size.
 
 ### 5. Calibration in the course-health report
 

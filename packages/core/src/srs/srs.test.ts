@@ -21,6 +21,7 @@ import {
   type ItemState,
   warmupSizeFor,
   settleRecognitionGrade,
+  isUnlearned,
 } from './index';
 
 const t0 = new Date('2026-05-01T08:00:00Z');
@@ -387,5 +388,15 @@ describe('settleRecognitionGrade (ADR 0019 §3)', () => {
     expect(settleRecognitionGrade('hard', undefined, learning)).toBe('hard');
     expect(settleRecognitionGrade('again', true, known)).toBe('again');
     expect(settleRecognitionGrade('good', true, known)).toBe('good');
+  });
+});
+
+describe('isUnlearned (ADR 0019 §4)', () => {
+  it('is a card whose only grade was again, never a new card or one recalled once', () => {
+    expect(isUnlearned(newCard(t0))).toBe(false);
+    expect(isUnlearned(review(newCard(t0), 'again', t0))).toBe(true);
+    expect(isUnlearned(review(newCard(t0), 'good', t0))).toBe(false);
+    expect(isUnlearned(review(newCard(t0), 'hard', t0))).toBe(false);
+    expect(isUnlearned(review(review(newCard(t0), 'again', t0), 'good', new Date(t0.getTime() + 600_000)))).toBe(false);
   });
 });

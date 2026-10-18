@@ -198,7 +198,8 @@ export function buildUnitTest(bundle: CourseBundle, unitId: string, seed: string
 
 /**
  * What passing (a unit test, or a checkpoint reached by test-out) completes: the unit's lesson steps not yet
- * completed, in path order, and their `newItems` (deduplicated, in that order), which the app grades `good`.
+ * completed, in path order, and their `newItems` (deduplicated, in that order). The app grades the ones the test did not
+ * touch `again` (ADR 0019 §4): they were never shown, so their first review starts with the intro card (`isUnlearned`).
  * The checkpoint step itself is not included: the checkpoint is played, or already done.
  */
 export function testOutCompletion(input: {

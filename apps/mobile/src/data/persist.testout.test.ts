@@ -151,7 +151,8 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
   }
 
   const completedIds = async () => [...(await repo.getCompletedSteps()).keys()].sort();
-  const goodCard = (itemId: string, now: Date) => review(newCard(now), 'good', now, { importance: importance(itemId) });
+  // ADR 0019 §4: an item the test-out did not test gets an `again` card (due at once, its intro card shown on the first review).
+  const untestedCard = (itemId: string, now: Date) => review(newCard(now), 'again', now, { importance: importance(itemId) });
 
   /** Everything a test-out can touch, in a shape `toEqual` compares. */
   async function stateOf(r: ProgressRepo = repo) {
@@ -231,7 +232,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(unitIdOfLessonId((steps[written.nextIndex] as { lessonId: string }).lessonId)).not.toBe('u09');
     });
 
-    it('creates the cards of the skipped lessons\' new items, graded good for the item\'s own tier, at the time of the test', async () => {
+    it('creates the cards of the skipped lessons\' new items, graded again (untested, ADR 0019 §4) for the item\'s own tier, at the time of the test', async () => {
       await reach(2);
       const skippedItems = U1.slice(2).flatMap(newItemsOf);
       for (const id of skippedItems) expect((await repo.getCards([id]))[id]).toBeUndefined();
@@ -239,13 +240,13 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       const written = await testOut('unittest', 'u01', testSummary(0.9), now);
 
       const cards = await repo.getCards(skippedItems);
-      for (const id of skippedItems) expect(cards[id]).toEqual(goodCard(id, now));
+      for (const id of skippedItems) expect(cards[id]).toEqual(untestedCard(id, now));
       expect(written.newCards).toBe(skippedItems.length);
-      // Each lesson event carries its lesson's new items, and one `good` review per item.
+      // Each lesson event carries its lesson's new items, and one `again` review per item.
       for (const [i, lessonId] of U1.slice(2).entries()) {
         const e = written.events[i]!;
         expect(e).toMatchObject({ newItems: newItemsOf(lessonId), accuracy: 0.9, localDay: dayOf(now), createdAt: now.toISOString() });
-        expect(e.type === 'session' && e.reviews).toEqual(newItemsOf(lessonId).map((itemId) => ({ itemId, grade: 'good', at: now.toISOString() })));
+        expect(e.type === 'session' && e.reviews).toEqual(newItemsOf(lessonId).map((itemId) => ({ itemId, grade: 'again', at: now.toISOString() })));
       }
     });
 
@@ -401,7 +402,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       expect(await loadLessonRuns(repo)).toEqual([]);
     });
 
-    it('a checkpoint\'s items keep the checkpoint\'s grade, and the skipped lessons\' other items get good cards', async () => {
+    it('a checkpoint\'s items keep the checkpoint\'s grade, and the skipped lessons\' other items get again cards (ADR 0019 §4)', async () => {
       await reach(2);
       const [first] = newItemsOf('u01.l5');
 
@@ -409,7 +410,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
 
       const cards = await repo.getCards([first!, ...newItemsOf('u01.l3')]);
       expect(cards[first!]).toEqual(review(newCard(now), 'again', now, { importance: importance(first!) }));
-      for (const id of newItemsOf('u01.l3')) expect(cards[id]).toEqual(goodCard(id, now));
+      for (const id of newItemsOf('u01.l3')) expect(cards[id]).toEqual(untestedCard(id, now));
     });
 
     it('a failed try writes only the checkpoint event, earns 5 XP and completes nothing', async () => {
