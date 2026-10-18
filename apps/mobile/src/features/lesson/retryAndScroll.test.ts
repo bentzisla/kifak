@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+
+import { recallButtonsShown, recallResultAction } from './components/recallRetry';
+import { FOLLOW_MS, followUntil, isNearEnd, shouldFollow } from './autoScroll';
+import { judgeLineAttempt } from './dialogueRetry';
+
+describe('a dialogue line is answered until it is right', () => {
+  it('the first attempt is the graded answer', () => {
+    expect(judgeLineAttempt({ hasFirst: false, verdict: 'correct', skipped: false })).toEqual({ recordAsAnswer: true, resolves: true });
+    expect(judgeLineAttempt({ hasFirst: false, verdict: 'wrong', skipped: false })).toEqual({ recordAsAnswer: true, resolves: false });
+  });
+
+  it('a miss leaves the line open; the next attempt is not a new answer', () => {
+    expect(judgeLineAttempt({ hasFirst: true, verdict: 'wrong', skipped: false })).toEqual({ recordAsAnswer: false, resolves: false });
+    expect(judgeLineAttempt({ hasFirst: true, verdict: 'correct', skipped: false })).toEqual({ recordAsAnswer: false, resolves: true });
+  });
+
+  it('almost resolves the line, and a skipped line is done at once', () => {
+    expect(judgeLineAttempt({ hasFirst: false, verdict: 'almost', skipped: false }).resolves).toBe(true);
+    expect(judgeLineAttempt({ hasFirst: false, verdict: 'wrong', skipped: true }).resolves).toBe(true);
+  });
+});
+
+describe('the retry rule of the recall flow (say_he_to_ar)', () => {
+  it('a first-attempt pass is submitted, a first-attempt miss waits for a choice', () => {
+    expect(recallResultAction(0, true)).toBe('submit');
+    expect(recallResultAction(0, false)).toBe('wait');
+  });
+
+  it('a result after "לנסות שוב" is practice: never submitted, even when it passes', () => {
+    expect(recallResultAction(1, true)).toBe('wait');
+    expect(recallResultAction(2, false)).toBe('wait');
+  });
+
+  it('the buttons (אמרתי נכון, לנסות שוב, המשך) follow a miss and every practice result, not a first pass', () => {
+    expect(recallButtonsShown(0, false)).toBe(true);
+    expect(recallButtonsShown(0, true)).toBe(false);
+    expect(recallButtonsShown(1, true)).toBe(true);
+    expect(recallButtonsShown(1, false)).toBe(true);
+  });
+});
+
+describe('following the newest line', () => {
+  it('a request opens a follow window that closes after FOLLOW_MS', () => {
+    const until = followUntil(1000);
+    expect(until).toBe(1000 + FOLLOW_MS);
+    expect(shouldFollow(1000, until)).toBe(true);
+    expect(shouldFollow(1000 + FOLLOW_MS - 1, until)).toBe(true);
+    expect(shouldFollow(1000 + FOLLOW_MS, until)).toBe(false);
+  });
+
+  it('the window outlasts the 700 ms typing row of a dialogue line', () => {
+    expect(FOLLOW_MS).toBeGreaterThan(700 + 80);
+  });
+
+  it('nothing follows before any request', () => {
+    expect(shouldFollow(5000, 0)).toBe(false);
+  });
+
+  it('near the end means the last pixels are visible, within the slack', () => {
+    expect(isNearEnd(1000, 400, 600)).toBe(true); // exactly at the end
+    expect(isNearEnd(1000, 360, 600)).toBe(true); // 40 px short
+    expect(isNearEnd(1000, 300, 600)).toBe(false); // 100 px short
+    expect(isNearEnd(300, 0, 600)).toBe(true); // content shorter than the view
+  });
+});

@@ -505,6 +505,16 @@ function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult,
 }
 
 /**
+ * Whether a wrong verdict puts the exercise back at the end of the queue. `match_pairs` is finished once every pair is
+ * matched; a `dialogue` and a `story` are fixed IN PLACE by the player (a wrong line / check is answered again right there,
+ * ADR 0014 §4, amended 2026-10-18), so replaying them from line 1 would repeat the whole scene for one miss. Their grade
+ * stays the learner's FIRST attempt per line / check.
+ */
+export function requeuesWhenWrong(kind: Exercise['kind']): boolean {
+  return kind !== 'match_pairs' && kind !== 'dialogue' && kind !== 'story';
+}
+
+/**
  * Grade the current exercise. Returns the new state (phase 'feedback', wrong answers appended to the queue)
  * and the result. Throws if there is no current exercise, it is not graded, or it was already answered.
  *
@@ -529,7 +539,7 @@ export function submit(
   if (!isGraded(cur.exercise)) throw new Error(`${cur.exercise.kind} is not graded; call advance()`);
 
   const result = checkAnswer(cur.exercise, answer, ctx);
-  const requeue = result.verdict === 'wrong' && cur.exercise.kind !== 'match_pairs';
+  const requeue = requeuesWhenWrong(cur.exercise.kind) && result.verdict === 'wrong';
   const first = cur.attempt === 0;
   // A story is graded per check and a narrated dialogue not at all: neither has a slot verdict in `firstTry`.
   const story = cur.exercise.kind === 'story';

@@ -20,6 +20,7 @@ import {
   isReviewLessonId,
   opensNoFeedbackSheet,
   progress,
+  requeuesWhenWrong,
   submit,
   unitIdOfLessonId,
   type Answer,
@@ -30,7 +31,18 @@ import {
 } from '@app/core';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import {
+  BackHandler,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { course, getUnit, lexicon, useAppStore, type SessionOutcome } from '@/data';
@@ -52,6 +64,7 @@ import { GlossProvider, WordGlossHint } from './components/WordGloss';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
 import { nextGlossHint, type GlossHint } from './glossHint';
+import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
 import { useLastResult } from './result';
@@ -143,7 +156,26 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   }
   const finishing = useRef(false);
   const scroll = useRef<ScrollView>(null);
-  const scrollToEnd = useCallback(() => scroll.current?.scrollToEnd({ animated: true }), []);
+  // A request to scroll to the end also follows the growth of the content for a moment (see ./autoScroll).
+  const followTo = useRef(0);
+  const scrollToEnd = useCallback(() => {
+    followTo.current = followUntil(Date.now());
+    scroll.current?.scrollToEnd({ animated: true });
+  }, []);
+  // The bottom bar of a paced exercise appears, disappears and changes (dialogue "הבא", story "המשך"): the scroll view then
+  // becomes shorter or taller with no scroll event, so a view that was at the end is put back at the end.
+  const pacedRef = useRef(false);
+  const nearEnd = useRef(true);
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    nearEnd.current = isNearEnd(contentSize.height, contentOffset.y, layoutMeasurement.height);
+  }, []);
+  const onScrollLayout = useCallback(() => {
+    if (pacedRef.current && nearEnd.current) scroll.current?.scrollToEnd({ animated: false });
+  }, []);
+  const onContentSizeChange = useCallback(() => {
+    if (shouldFollow(Date.now(), followTo.current)) scroll.current?.scrollToEnd({ animated: false });
+  }, []);
   // The keyboard just took the lower part of the screen: keep the answer field (the end of the exercise) in view.
   useEffect(() => {
     if (keyboardPadding <= 0) return;
@@ -371,7 +403,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const kind = cur?.exercise.kind;
   const graded = kind !== undefined && kind !== 'intro_card' && kind !== 'grammar_tip' && kind !== 'tip_card';
   const auto = kind !== undefined && AUTO_SUBMIT.has(kind);
-  const requeued = !!feedback && feedback.verdict === 'wrong' && kind !== 'match_pairs';
+  pacedRef.current = !!kind && OWNS_FOOTER.has(kind);
+  const requeued = !!feedback && feedback.verdict === 'wrong' && !!kind && requeuesWhenWrong(kind);
 
   return (
     <GlossProvider api={glossApi}>
@@ -393,6 +426,10 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           style={styles.flex}
           contentContainerStyle={styles.body}
           keyboardShouldPersistTaps="handled"
+          onContentSizeChange={onContentSizeChange}
+          onScroll={onScroll}
+          scrollEventThrottle={32}
+          onLayout={onScrollLayout}
         >
           {cur?.warmup ? <WarmupChip /> : null}
           {lastExplanation && session.phase === 'answering' && showBackChip(session.cursor, lastExplanation.cursor) ? (

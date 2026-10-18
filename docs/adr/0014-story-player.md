@@ -109,6 +109,10 @@ Nothing is migrated (ADR 0013 §4): a completed `l6` stays completed, and the ne
 - `content/course.yaml` → `enabledExerciseKinds` gains `story`; the e2e harness learns to play it.
 - Each story line needs 1–3 Hebrew phrase translations, written by the content author and read by the native reviewer with the Arabic.
 
+## Amendments
+
+- *2026-10-18, after Ben's report that a mistake "starts the whole story again":* the wrong-answer rule of §4 now holds for every paced exercise, and it is stated in the engine, not only in the player. `requeuesWhenWrong(kind)` is false for `story`, `dialogue` and `match_pairs`. A wrong line of a `dialogue` (a role-play, also in a checkpoint) is answered again in place (the wrong option is marked and locked, or the tiles are cleared); the graded answer is the first attempt of each line, so accuracy, item outcomes and the checkpoint score are unchanged, and nothing is replayed from line 1. A wrong `build` check of a story is no longer "the right order is shown and the story goes on": it is built again in place, with a "הצגת התשובה" button that ends the check as a first-attempt miss. The "Considered and rejected" entry below, which names the dialogue's re-queue as the model not to follow, describes the behaviour before this amendment. The dialogue and the story also follow their newest line when it grows (docs/screens/lesson-player.md §3 H).
+
 ## Considered and rejected
 
 - **Keep the texts, change only the player.** The texts are the first complaint.
