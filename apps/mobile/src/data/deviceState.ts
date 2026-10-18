@@ -7,6 +7,7 @@
  * the empty state (or drops the bad entries), so a corrupt row cannot stop the app from starting.
  */
 import {
+  addSpokenAnswers,
   CHALLENGE_WINDOW_SIZE,
   MAX_CHALLENGE_LEVEL,
   SKILLS,
@@ -15,6 +16,7 @@ import {
   type ChallengeSample,
   type ChallengeState,
   type LatencySample,
+  type LocalDay,
 } from '@app/core';
 
 import type { ProgressRepo } from './types';
@@ -24,6 +26,7 @@ export const CHALLENGE_STATE_KEY = 'challenge_state';
 export const LATENCY_HISTORY_KEY = 'latency_history';
 export const EGG_DISCOVERIES_KEY = 'egg_discoveries';
 export const NUDGE_PREFS_KEY = 'nudge_prefs';
+export const SPOKEN_BY_DAY_KEY = 'spoken_by_day';
 
 /** The history keeps this many of the most recent samples (`medianLatenciesByKind` only looks at the last 50 per kind). */
 export const LATENCY_HISTORY_MAX = 300;
@@ -130,4 +133,27 @@ export async function loadNudgePrefs(r: ProgressRepo): Promise<NudgePrefs> {
 
 export async function saveNudgePrefs(r: ProgressRepo, prefs: NudgePrefs): Promise<void> {
   await r.setKv(NUDGE_PREFS_KEY, JSON.stringify(prefs));
+}
+
+/**
+ * Speaking answers said aloud per local day (ADR 0016 §2, "what you said aloud"): device-only, never synced, deleted with
+ * "reset progress" like every `kv` row. Written by `writeSession` / `writeTestOut` from the summary's `spokenAnswers`;
+ * entries that are not a day with a positive whole count are dropped.
+ */
+export function parseSpokenByDay(raw: string | null): Record<LocalDay, number> {
+  const parsed = parseJson(raw);
+  if (!isRecord(parsed)) return {};
+  const out: Record<LocalDay, number> = {};
+  for (const [day, n] of Object.entries(parsed)) if (/^\d{4}-\d{2}-\d{2}$/.test(day) && typeof n === 'number' && Number.isInteger(n) && n > 0) out[day] = n;
+  return out;
+}
+
+export async function loadSpokenByDay(r: ProgressRepo): Promise<Record<LocalDay, number>> {
+  return parseSpokenByDay(await r.getKv(SPOKEN_BY_DAY_KEY));
+}
+
+/** Adds `count` speaking answers to `day` (old days dropped, `addSpokenAnswers`); nothing is written for 0. */
+export async function appendSpokenAnswers(r: ProgressRepo, day: LocalDay, count: number | undefined): Promise<void> {
+  if (!count || count <= 0) return;
+  await r.setKv(SPOKEN_BY_DAY_KEY, JSON.stringify(addSpokenAnswers(await loadSpokenByDay(r), day, count)));
 }
