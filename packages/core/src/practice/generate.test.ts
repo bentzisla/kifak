@@ -4,6 +4,7 @@ import type { CourseBundle, Exercise, Gender, ItemId, LexiconItem } from '@app/c
 import course from '../../../../generated/content/course.json';
 import { normalizeArabic } from '../answer-match';
 import { allForms, checkAnswer, correctAnswerFor, testedItems } from '../engine/answers';
+import { sayHeToArAsTypeAr } from '../engine/say-he-to-ar';
 import {
   GENERATE_DISTRACTOR_WINDOW,
   GENERATE_MIN_DISTRACTORS,
@@ -121,17 +122,28 @@ describe('generateItemExercise on the real course (everything learned)', () => {
     expect(gen('w.ismi', { stability: 365 })!.kind).toBe('say_he_to_ar');
   });
 
-  it('asks a strong item as type_translit, not say_he_to_ar, when speaking is off (ADR 0017 §7)', () => {
+  it('asks a strong item as type_ar (the say_he_to_ar, typed) when speaking is off (ADR 0017 §7)', () => {
     for (const item of wordsAndChunks.filter((i) => !hasBlank(i)).slice(0, 80)) {
       const ex = gen(item.id, { stability: 30, skipSpeaking: true })!;
-      expect(ex.kind).toBe('type_translit');
-      if (ex.kind === 'type_translit') expect(ex.prompt).toEqual(item.text);
+      expect(ex.kind).toBe('type_ar');
+      const say = gen(item.id, { stability: 30 })!;
+      if (say.kind !== 'say_he_to_ar') throw new Error('expected say_he_to_ar');
+      // Exactly what the engine makes of the spoken exercise.
+      expect(ex).toEqual(sayHeToArAsTypeAr(say));
+      if (ex.kind === 'type_ar') {
+        expect(ex.promptHe).toBe(item.he[0]);
+        expect(ex.answers).toContain(item.text.ar);
+      }
       expectChecks(ex);
       // A weak item is a select either way.
       expect(['listen_select', 'translate_select']).toContain(gen(item.id, { stability: 1, skipSpeaking: true })!.kind);
     }
-    // With say_he_to_ar not enabled by the course, a strong item falls back to typing too.
+    // With say_he_to_ar not enabled by the course, a strong item falls back to typing its transliteration, speaking or not.
     expect(gen('w.ismi', { stability: 30, enabledKinds: ['type_translit'] })!.kind).toBe('type_translit');
+    expect(gen('w.ismi', { stability: 30, skipSpeaking: true, enabledKinds: ['type_translit'] })!.kind).toBe('type_translit');
+    // With speaking off, type_ar must be enabled too; otherwise it falls back to type_translit.
+    expect(gen('w.ismi', { stability: 30, skipSpeaking: true, enabledKinds: ['say_he_to_ar', 'type_translit'] })!.kind).toBe('type_translit');
+    expect(gen('w.ismi', { stability: 30, skipSpeaking: true, enabledKinds: ['say_he_to_ar', 'type_ar'] })!.kind).toBe('type_ar');
   });
 
   it('say_he_to_ar: he[0] with its parentheses is the prompt, learned items with the same Hebrew are also accepted (ADR 0017 §7)', () => {
@@ -198,15 +210,13 @@ describe('generateItemExercise on the real course (everything learned)', () => {
         }
       }
       const typing = gen(item.id, { stability: 30, skipSpeaking: true })!;
-      if (typing.kind !== 'type_translit') throw new Error('expected type_translit');
-      expect(typing.answers).toEqual(
-        [...new Set([item.text.heTranslit, item.text.byGender!.m?.heTranslit, item.text.byGender!.f?.heTranslit])].filter(Boolean),
-      );
-      // Typing just one gender's transliteration is also correct.
+      if (typing.kind !== 'type_ar') throw new Error('expected type_ar');
+      // Typing the Arabic of the learner's own gender, or just one gender's transliteration, is correct.
       for (const g of GENDERS) {
         const ctx = { addressGender: g, lexicon };
-        const own = item.text.byGender![g]!.heTranslit;
-        expect(checkAnswer(typing, { kind: 'typed', mode: 'translit', text: own }, ctx).verdict).toBe('correct');
+        const own = item.text.byGender![g]!;
+        expect(checkAnswer(typing, { kind: 'typed', mode: 'ar', text: own.ar }, ctx).verdict, `${item.id} ${g} types ar`).toBe('correct');
+        expect(checkAnswer(typing, { kind: 'typed', mode: 'translit', text: own.heTranslit }, ctx).verdict, `${item.id} ${g} types translit`).toBe('correct');
       }
       const select = gen(item.id, { stability: 1, recognitionOnly: true, seed: 'g' });
       if (select?.kind === 'translate_select') expect(select.options[select.answer]!.byGender).toEqual(item.text.byGender);
