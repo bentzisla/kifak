@@ -6,12 +6,13 @@ import { AppText, Card, Icon, space } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
+import { CardFeedbackButtons } from '../components/CardFeedback';
 import { rowFromRight } from '../components/layout';
 import { markArabic, RLM, TipBody } from '../components/TipBody';
 import type { ExerciseProps } from '../types';
 
 /** grammar_tip carries no data of its own: it shows the unit's `grammarTip` (title, body, examples). */
-export function GrammarTip({ gender, lessonId }: ExerciseProps<'grammar_tip'>) {
+export function GrammarTip({ gender, lessonId, cardRef }: ExerciseProps<'grammar_tip'>) {
   const unit = getUnit((lessonId ?? '').split('.')[0] ?? '');
   const tip = unit?.grammarTip;
   const { play, enabled } = useArabicAudio();
@@ -36,6 +37,7 @@ export function GrammarTip({ gender, lessonId }: ExerciseProps<'grammar_tip'>) {
           </View>
         </Card>
       ))}
+      {cardRef ? <CardFeedbackButtons cardRef={cardRef} /> : null}
     </ScrollView>
   );
 }
