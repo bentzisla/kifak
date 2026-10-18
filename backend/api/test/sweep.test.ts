@@ -77,6 +77,21 @@ describe("sweepAuthSessions", () => {
     expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE id IN (?, ?)").bind(a, b).first()).toEqual({ n: 2 });
   });
 
+  it("deletes the tombstones of deleted accounts' refresh tokens once those tokens have expired", async () => {
+    const tombstone = async (expiresAt: string) => {
+      const hash = unique("tomb");
+      await env.DB.prepare("INSERT INTO deleted_refresh_tokens (refresh_hash, expires_at) VALUES (?, ?)").bind(hash, expiresAt).run();
+      return hash;
+    };
+    const kept = async (hash: string) =>
+      (await env.DB.prepare("SELECT 1 AS one FROM deleted_refresh_tokens WHERE refresh_hash = ?").bind(hash).first()) !== null;
+    const expired = await tombstone(iso(NOW - 1000));
+    const atThisInstant = await tombstone(iso(NOW));
+    const live = await tombstone(iso(NOW + 90 * DAY_MS));
+    expect(await sweepAuthSessions(env, new Date(NOW))).toBeGreaterThanOrEqual(1);
+    expect([await kept(expired), await kept(atThisInstant), await kept(live)]).toEqual([false, true, true]);
+  });
+
   it("does nothing to other tables", async () => {
     const u = await user();
     await env.DB.batch([

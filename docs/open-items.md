@@ -98,3 +98,4 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | E2 | Windows Defender real-time scanning slows builds; exclusions need admin. | memory, tools/phone-build |
 | E3 | `backend/api/test/assets.test.ts` fails on Windows checkouts (CRLF in fixtures). | dev quirks |
 | E4 | Validator warnings: 192 (heTranslit mismatches and unknown stems), never errors. | `node tools/validate-content/index.mjs content` |
+| E5 | A device whose refresh token was already dead when the account was deleted elsewhere (revoked, expired, or offline past its 180 days, so not in `deleted_refresh_tokens`) still gets `invalid_refresh`; signing in again makes a new account and opens a new store, leaving that device's progress in the store of the deleted owner. Rare; a client-side "adopt the orphaned store" path would close it. | `backend/api/src/routes/me.ts`, `apps/mobile/src/data/store/sync.ts` (`chooseStoreFor`) |

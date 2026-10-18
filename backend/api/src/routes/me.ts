@@ -1,10 +1,11 @@
 import { UpdateMeRequest, validateHandle, type HandleProblem, type MeResponse } from "@app/sync-protocol";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import { Hono } from "hono";
 import { toMeUser } from "../auth/view";
 import { db } from "../db/client";
-import { users } from "../db/schema";
+import { deletedRefreshTokens, users } from "../db/schema";
+import type { AppDeps } from "../deps";
 import type { AppEnv } from "../env";
 import { isBlockedHandle } from "../friends/handleBlocklist";
 import { apiError } from "../http";
@@ -27,7 +28,7 @@ function isUniqueViolation(err: unknown): boolean {
 }
 
 /** /v1/me. Every handler acts on `c.get("userId")` (from the token); no id is read from the path or the body. */
-export function meRoutes() {
+export function meRoutes(deps: AppDeps) {
   const r = new Hono<AppEnv>();
 
   // The token's user can be gone if the account was deleted a moment ago from another device.
@@ -79,8 +80,28 @@ export function meRoutes() {
 
   // Hard delete. The foreign keys cascade to events, auth sessions, prefs and stats, so no row of the user is left,
   // and the access token stops working at once because its session row is gone. No response body.
+  //
+  // First, in the same transaction, the hashes of the account's still usable refresh tokens (current and previous) go
+  // into deleted_refresh_tokens with their expiry: another signed-in device then gets `account_deleted` from
+  // /v1/auth/refresh and keeps its progress as a guest, instead of "sign in again" making it a new, empty account.
+  // Only hashes and expiry times are copied, nothing that names the person.
   r.delete("/", async (c) => {
-    await db(c.env).delete(users).where(eq(users.id, c.get("userId")));
+    const d = db(c.env);
+    const userId = c.get("userId");
+    const nowIso = deps.now().toISOString();
+    await d.batch([
+      d
+        .insert(deletedRefreshTokens)
+        .select(
+          sql`SELECT h, expires_at FROM (
+            SELECT refresh_hash AS h, expires_at, revoked_at FROM auth_sessions WHERE user_id = ${userId}
+            UNION ALL
+            SELECT prev_refresh_hash, expires_at, revoked_at FROM auth_sessions WHERE user_id = ${userId}
+          ) WHERE h IS NOT NULL AND revoked_at IS NULL AND expires_at > ${nowIso}`,
+        )
+        .onConflictDoNothing(),
+      d.delete(users).where(eq(users.id, userId)),
+    ]);
     return c.body(null, 204);
   });
 

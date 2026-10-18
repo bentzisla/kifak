@@ -9,7 +9,7 @@ import { jwtSecretConfigured, newRefreshToken, signAccessToken } from "../auth/t
 import { REVOKED_SESSION_KEEP_DAYS } from "../auth/sweep";
 import { authResponse } from "../auth/view";
 import { db } from "../db/client";
-import { authSessions, users } from "../db/schema";
+import { authSessions, deletedRefreshTokens, users } from "../db/schema";
 import type { AppDeps } from "../deps";
 import type { AppEnv } from "../env";
 import { apiError } from "../http";
@@ -260,7 +260,17 @@ export function authRoutes(deps: AppDeps) {
       .innerJoin(users, eq(users.id, authSessions.userId))
       .where(or(eq(authSessions.refreshHash, presented), eq(authSessions.prevRefreshHash, presented)))
       .limit(1);
-    if (!found) return apiError(c, 401, "invalid_refresh", "Sign in again.");
+    if (!found) {
+      // A token of an account deleted on another device (DELETE /v1/me keeps its hash until it would have expired): the
+      // app then keeps this device's progress as a guest rather than offering a sign-in that would make a new account.
+      const [deleted] = await d
+        .select({ one: sql<number>`1` })
+        .from(deletedRefreshTokens)
+        .where(and(eq(deletedRefreshTokens.refreshHash, presented), sql`${deletedRefreshTokens.expiresAt} > ${nowIso}`))
+        .limit(1);
+      if (deleted) return apiError(c, 401, "account_deleted", "This account was deleted.");
+      return apiError(c, 401, "invalid_refresh", "Sign in again.");
+    }
     const { session, user } = found;
 
     const revoke = () =>

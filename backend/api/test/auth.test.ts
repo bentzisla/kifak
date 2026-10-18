@@ -634,7 +634,9 @@ describe("GET/PATCH/DELETE /v1/me", () => {
     // Every token of the account is dead at once, and the refresh tokens with them.
     expect((await c.call("/v1/me", { bearer: phone.bearer })).status).toBe(401);
     expect((await c.call("/v1/me", { bearer: web.bearer })).status).toBe(401);
-    expect((await c.send("POST", "/v1/auth/refresh", { refreshToken: web.refreshToken })).status).toBe(401);
+    const refreshed = await c.send("POST", "/v1/auth/refresh", { refreshToken: web.refreshToken });
+    expect(refreshed.status).toBe(401);
+    expect(refreshed.json<any>().error.code).toBe("account_deleted");
     expect((await c.send("DELETE", "/v1/me", undefined, phone.bearer)).status).toBe(401);
     // Another account is untouched.
     expect(await countRows("events", bystander.user.id)).toBe(1);
@@ -642,6 +644,41 @@ describe("GET/PATCH/DELETE /v1/me", () => {
     // The same Google account can sign up again, as a new user.
     const back = await c.send("POST", "/v1/auth/google", { idToken: await googleToken({ sub: decodeJwt(phone.idToken).sub }) });
     expect(AuthResponse.parse(back.json()).user.id).not.toBe(phone.user.id);
+  });
+
+  it("answers account_deleted to every refresh token the account still had, and invalid_refresh once it would have expired", async () => {
+    const c = client();
+    const phone = await c.signIn();
+    const web = await c.signInAgain(phone);
+    // The web session rotated once: its old token (in the grace window) and its new one are both remembered.
+    const rotated = (await c.send("POST", "/v1/auth/refresh", { refreshToken: web.refreshToken })).json<AuthResponse>();
+    const ended = await c.signInAgain(phone);
+    expect((await c.send("POST", "/v1/auth/logout", undefined, ended.bearer)).status).toBe(204);
+
+    expect((await c.send("DELETE", "/v1/me", undefined, phone.bearer)).status).toBe(204);
+
+    const codeOf = async (refreshToken: string) => (await c.send("POST", "/v1/auth/refresh", { refreshToken })).json<any>().error.code;
+    expect(await codeOf(rotated.refreshToken)).toBe("account_deleted");
+    expect(await codeOf(web.refreshToken)).toBe("account_deleted"); // the previous token, retried after a lost response
+    expect(await codeOf(phone.refreshToken)).toBe("account_deleted");
+    expect(await codeOf(rotated.refreshToken)).toBe("account_deleted"); // answered again: a retry is not "sign in again"
+    // A session that was already signed out is not told anything new, and an unknown token stays invalid.
+    expect(await codeOf(ended.refreshToken)).toBe("invalid_refresh");
+    expect(await codeOf("never-issued-refresh-token-0123456789abcdef")).toBe("invalid_refresh");
+
+    // Only hashes and expiry times are kept: nothing that names the account.
+    const rows = await env.DB.prepare("SELECT * FROM deleted_refresh_tokens WHERE refresh_hash IN (?, ?, ?)")
+      .bind(await sha256Hex(rotated.refreshToken), await sha256Hex(web.refreshToken), await sha256Hex(phone.refreshToken))
+      .all<Record<string, string>>();
+    expect(rows.results).toHaveLength(3);
+    for (const row of rows.results) {
+      expect(Object.keys(row).sort()).toEqual(["expires_at", "refresh_hash"]);
+      expect(JSON.stringify(row)).not.toContain(phone.user.id);
+    }
+
+    // After the token would have expired anyway, it is just an invalid token again.
+    clock.ms = T0 + 181 * DAY_MS;
+    expect(await codeOf(rotated.refreshToken)).toBe("invalid_refresh");
   });
 });
 

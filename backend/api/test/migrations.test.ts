@@ -16,9 +16,9 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports migrations", () => {
-  it("creates the eleven tables", async () => {
-    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_reports", "reports", "user_stats", "users"]);
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_deleted_refresh_tokens migrations", () => {
+  it("creates the twelve tables", async () => {
+    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "deleted_refresh_tokens", "events", "follows", "invite_codes", "nudges", "problem_reports", "reports", "user_stats", "users"]);
   });
 
   it("creates the columns the Drizzle schema expects", async () => {
@@ -40,6 +40,7 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     expect(await columns("blocks")).toEqual(["blocker_id", "blocked_id", "created_at"]);
     expect(await columns("invite_codes")).toEqual(["code", "user_id", "created_at"]);
     expect(await columns("nudges")).toEqual(["id", "from_id", "to_id", "template", "text", "sender_day", "created_at", "seen_at"]);
+    expect(await columns("deleted_refresh_tokens")).toEqual(["refresh_hash", "expires_at"]);
     expect(await columns("reports")).toEqual(["id", "reporter_id", "target_id", "reason", "note", "created_at"]);
     expect(await columns("problem_reports")).toEqual([
       "user_id", "id", "source", "reason", "note", "reported_at", "app_version", "platform", "content_version", "route",
