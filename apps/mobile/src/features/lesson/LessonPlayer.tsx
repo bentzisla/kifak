@@ -23,6 +23,7 @@ import {
   requeuesWhenWrong,
   submit,
   unitIdOfLessonId,
+  voiceCaptureOf,
   type Answer,
   type CheckResult,
   type SessionState,
@@ -219,6 +220,12 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     [cur, gender, feedback],
   );
   const order = useMemo(() => lessonOrder(course), []);
+  // The unit's final speak_respond keeps the learner's recording on the device (ADR 0016 §4); a review or a checkpoint has none.
+  const capture = useMemo(() => {
+    const unit = getUnit(unitIdOfLessonId(lesson.id) ?? '');
+    const c = unit ? voiceCaptureOf(unit) : undefined;
+    return c?.lessonId === lesson.id ? c : undefined;
+  }, [lesson.id]);
   // The meanings of a tapped spelling: the one unambiguous word, else the exercise's own choice, else every meaning
   // of a homograph (two introduced items spelled alike), which is never a guess.
   const lookupGloss = useCallback((token: string): WordGloss[] => {
@@ -448,6 +455,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               result={feedback}
               onSubmit={handleCheck}
               lessonId={lesson.id}
+              voiceUnitId={capture && !cur.warmup && cur.authoredIndex === capture.exerciseIndex ? capture.unitId : undefined}
               skipSpeaking={skipSpeaking}
               onCantSpeak={handleCantSpeak}
               onCantListen={handleCantListen}

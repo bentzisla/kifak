@@ -34,6 +34,8 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
   onSubmit?: () => void;
   /** Lesson id, for exercises that need unit data (grammar_tip). */
   lessonId?: string;
+  /** This is the unit's final `speak_respond` (`voiceCaptureOf`): the learner's recording of it is kept on the device (ADR 0016 §4). */
+  voiceUnitId?: string;
   /** Session-level "I can't speak now": speak lines of a dialogue are answered `{kind:'skipped'}` automatically. */
   skipSpeaking?: boolean;
   /** "לא יכול/ה לדבר עכשיו" was pressed in a speak exercise. */

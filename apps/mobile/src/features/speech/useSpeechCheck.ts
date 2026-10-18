@@ -12,6 +12,14 @@ const RESULT_TIMEOUT_MS = 3000;
 /** Safety net, same as record & compare. */
 const MAX_LISTEN_MS = 8000;
 
+/**
+ * Set once a recognizer run that also kept its audio (`keepAudio`) failed for a reason other than silence or the network:
+ * for the rest of the app session the recognizer runs as before, without keeping audio (the exercise itself already fell
+ * back to record & compare, which keeps its own file). Android keeps audio only from 13 on, through its own microphone source.
+ */
+let keepAudioBroken = false;
+const HARMLESS_ERRORS = new Set(['no-speech', 'speech-timeout', 'network', 'aborted', 'interrupted']);
+
 export interface SpeechCheck {
   /** False on web, with prefs.speechCheck off, without a recognizer or without a supported Arabic locale. */
   available: boolean;
@@ -20,15 +28,18 @@ export interface SpeechCheck {
   /**
    * Listen and score the answer against `expected`. `hints` (default true) also hands the expected sentences to the
    * recognizer as phrase hints; `say_he_to_ar` passes false (ADR 0017 decision 7: the answer is recalled, not read, so a
-   * near miss must not be pulled toward the expected sentence).
+   * near miss must not be pulled toward the expected sentence). `keepAudio` also asks the recognizer for a file of what it
+   * heard (`recording`), where the device can: only the unit's final `speak_respond` asks (ADR 0016 §4).
    */
-  start(expected: string[], opts?: { hints?: boolean }): void;
+  start(expected: string[], opts?: { hints?: boolean; keepAudio?: boolean }): void;
   stop(): void;
   /** Back to idle (retry). */
   reset(): void;
   state: SpeechState;
   transcript: string;
   result?: SpeechResult;
+  /** The audio file of the last run started with `keepAudio`, once the recognizer has finished writing it; else null. */
+  recording(): string | null;
 }
 
 /**
@@ -46,6 +57,9 @@ export function useSpeechCheck(): SpeechCheck {
   const expectedRef = useRef<string[]>([]);
   const timers = useRef<{ max?: ReturnType<typeof setTimeout>; result?: ReturnType<typeof setTimeout> }>({});
   const aborting = useRef(false);
+  /** The current run keeps its audio; `recordingUri` is its file once `audioend` has come. */
+  const keeping = useRef(false);
+  const recordingUri = useRef<string | null>(null);
 
   const set = useCallback((s: SpeechState) => {
     stateRef.current = s;
@@ -122,9 +136,13 @@ export function useSpeechCheck(): SpeechCheck {
       module.addListener('speechend', () => {
         if (stateRef.current === 'listening') stop();
       }),
+      module.addListener('audioend', (e) => {
+        if (keeping.current && e.uri) recordingUri.current = e.uri;
+      }),
       module.addListener('error', (e) => {
         if (aborting.current) return;
         console.warn(`[speech] recognizer error: ${e.error} ${e.message}`);
+        if (keeping.current && !HARMLESS_ERRORS.has(e.error)) keepAudioBroken = true;
         if (e.error === 'language-not-supported') {
           markUnsupported(`${e.error} ${e.message}`);
           setEngine(null);
@@ -144,13 +162,15 @@ export function useSpeechCheck(): SpeechCheck {
   }, [engine, fail, stop, clearTimers, set]);
 
   const start = useCallback(
-    (expected: string[], opts?: { hints?: boolean }) => {
+    (expected: string[], opts?: { hints?: boolean; keepAudio?: boolean }) => {
       const e = engine;
       if (!e || !enabled || (stateRef.current !== 'idle' && stateRef.current !== 'result' && stateRef.current !== 'error')) return;
       expectedRef.current = expected;
       setTranscript('');
       setResult(undefined);
       aborting.current = false;
+      recordingUri.current = null;
+      keeping.current = false;
       set('listening');
       void (async () => {
         try {
@@ -161,6 +181,15 @@ export function useSpeechCheck(): SpeechCheck {
           }
           // The user may have cancelled while the permission dialog was up.
           if (stateRef.current !== 'listening') return;
+          let keep = false;
+          if (opts?.keepAudio && !keepAudioBroken) {
+            try {
+              keep = e.module.supportsRecording();
+            } catch {
+              keep = false;
+            }
+          }
+          keeping.current = keep;
           e.module.start({
             lang: e.locale,
             interimResults: false,
@@ -170,6 +199,11 @@ export function useSpeechCheck(): SpeechCheck {
             androidRecognitionServicePackage: e.service,
             // Phrase hints help an accent the recognizer finds hard, and pull a near miss toward the sentence: off for recall.
             ...(opts?.hints === false ? {} : { contextualStrings: expected }),
+            // One file name, so every attempt overwrites the last one in the cache; the kept one is copied away (data/voice).
+            // 16 kHz 16-bit on iOS too (Android's format), so a recording stays a few hundred KB.
+            ...(keep
+              ? { recordingOptions: { persist: true, outputFileName: 'voice-capture.wav', outputSampleRate: 16000, outputEncoding: 'pcmFormatInt16' as const } }
+              : {}),
           });
           timers.current.max = setTimeout(stop, MAX_LISTEN_MS);
         } catch {
@@ -213,5 +247,6 @@ export function useSpeechCheck(): SpeechCheck {
     state,
     transcript,
     result,
+    recording: () => recordingUri.current,
   };
 }

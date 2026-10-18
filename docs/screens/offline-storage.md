@@ -131,7 +131,7 @@
 ## 8. Data
 - **Store** (`useAppStore`, `data/store/content.ts`): `contentStatus: Record<unitId, UnitContentStatus>` כש-`state` הוא `bundled | downloaded | downloading | queued | missing | failed` (עם `bytes`/`reason`), `contentKeep: Record<unitId, 'completed' | 'current' | 'next'>`, `downloadOnCellular`, `removedUnits`; actions: `refreshContent({ unitIds?, force? })`, `removeDownloadedUnit(unitId)`, `setDownloadOnCellular(on)`.
 - **Endpoints (קיימים, קבצים סטטיים ללא אימות, ב-`/content/*` של ה-Worker):** manifest וחבילות לפי hash (`tools/build-packs` מייצר את `generated/packs`); פרטים ב-[ADR 0007](../adr/0007-accounts-backend-sync-friends.md) §4 וב-`backend/api/README.md`.
-- **מקומי:** חבילות מאומתות בקבצי המכשיר (native; `expo-file-system`), פר מכשיר ולא פר חשבון, ולכן לא נמחקות בהתנתקות. העדפות המכשיר (`download_on_cellular`, `removed_units`) ב-`kv`, לא מסונכרנות.
+- **מקומי:** חבילות מאומתות בקבצי המכשיר (native; `expo-file-system`), פר מכשיר ולא פר חשבון, ולכן לא נמחקות בהתנתקות. העדפות המכשיר (`download_on_cellular`, `removed_units`) ב-`kv`, לא מסונכרנות. ההקלטות של המשתמש ("הקול שלך", ADR 0016 §4) הן לפי מאגר (אורח או חשבון) ולא לפי מכשיר: `documentDirectory/voice/<מאגר>/` (ברשת IndexedDB), לא מסונכרנות, ונמחקות עם המאגר ([profile.md](profile.md) §3).
 - **Core (טהור):** `keepPlan` / `unitsToKeep` ב-`packages/core/src/progress/keep.ts`.
 - **מצב רשת:** סוג החיבור (Wi-Fi/סלולרי/אופליין) דרך `data/packs/network` (`expo-network`).
 - **שגיאות ו-fallback:** `getLesson`, `getUnit` ו-`course` שומרים על החתימות; כל כשל חוזר לגרסה הקודמת או לתוכן המצורף.

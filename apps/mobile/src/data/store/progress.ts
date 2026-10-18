@@ -22,7 +22,8 @@ import { newId } from '../ids';
 import { bootContent } from '../packs/boot';
 import { writeSession } from '../persist';
 import { defaultPrefs, type LessonProgress } from '../repo';
-import { restoreActiveStore } from '../stores';
+import { activeStoreId, restoreActiveStore } from '../stores';
+import { clearVoiceRecordings } from '../voice';
 import { publishStatus, resetContentSync, settlePath } from './contentSync';
 import { getRepo, goalFor, loadCardSnapshot, today } from './helpers';
 import { cardPatch, loadNumbers, loadStoreState } from './load';
@@ -250,6 +251,8 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   async resetProgress() {
     const r = getRepo();
     await r.resetAll();
+    // The learner's own recordings go with the progress (ADR 0016 §4).
+    await clearVoiceRecordings(activeStoreId());
     // `resetAll` also forgot who owns the store. A learner who is signed in stays the owner (the progress is in their
     // account and comes back with the next sync); a guest store, or one whose session expired, is a guest store again.
     const owner = syncingAs();

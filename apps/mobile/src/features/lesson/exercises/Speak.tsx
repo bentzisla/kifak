@@ -2,6 +2,7 @@ import { resolveGender } from '@app/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { voiceStore } from '@/data/voice';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Button, Card, space } from '@/ui';
 
@@ -86,7 +87,7 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
  * play button, then the situation / instruction); the expected answer stays hidden until the learner asks for it
  * ("הצגת תשובה"), so they have to produce it themselves. The native clip of the answer is hidden with it.
  */
-export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak }: ExerciseProps<'speak_respond'>) {
+export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak, voiceUnitId }: ExerciseProps<'speak_respond'>) {
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.questionAudio);
   const [revealed, setRevealed] = useState(false);
@@ -130,6 +131,8 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
         onCantSpeak={onCantSpeak}
         onSelfOk={(priorMisses) => onAnswerChange(selfOkAnswer(priorMisses))}
         onStt={(transcript, priorMisses) => onAnswerChange(sttAnswer(transcript, priorMisses))}
+        // The unit's final speak_respond: the device keeps the learner's recording (ADR 0016 §4).
+        onKeepRecording={voiceUnitId && voiceStore.available() ? (uri) => void voiceStore.keep(voiceUnitId, uri, Date.now()) : undefined}
       />
     </View>
   );
