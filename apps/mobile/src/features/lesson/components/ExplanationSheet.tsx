@@ -64,7 +64,7 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
                 disabled
                 onAnswerChange={noop}
                 onSubmit={noop}
-                lessonId={lessonId}
+                lessonId={explanation.lessonId ?? lessonId}
               />
             </GlossProvider>
           </ScrollView>

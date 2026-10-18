@@ -1,5 +1,6 @@
 import type { LocalDay } from '../progress/localDay';
 import type { CardJson, Grade } from '../srs/fsrs';
+import type { MistakeType } from '../engine/mistakes';
 
 /*
  * Domain types of the offline-first event log (ADR 0007 §3). Plain TS on purpose: `@app/sync-protocol`
@@ -22,6 +23,13 @@ export type ReviewEntry = {
   latencyMs?: number;
   kind?: string;
   skill?: 'recognition' | 'production' | 'listening' | 'speaking';
+  /**
+   * ADR 0018 §2: why the item's first wrong first try in the session was wrong (on an `again` grade only). `otherItemId`
+   * is the item a `confusion` was with. The confusion pairs (ADR 0018 §3) are derived from these.
+   */
+  mistake?: { type: MistakeType; otherItemId?: string };
+  /** ADR 0018 §3: a first-try correct choice in the session put this item next to its confusion partner `contrast`. */
+  contrast?: string;
 };
 
 /** A finished lesson, review, checkpoint, warm-up or unit test. Immutable once written. */

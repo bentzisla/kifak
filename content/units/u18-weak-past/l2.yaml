@@ -95,6 +95,11 @@ exercises:
   target:
     ar: أنا جيت من الناصرة
     heTranslit: אַנַא גִ'ית מִן אִנַּאצְרַה
+- kind: say_he_to_ar
+  promptHe: ג'ודי הלכה לחיפה
+  target:
+    ar: جودي راحت على حيفا
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא
 - kind: type_translit
   prompt:
     ar: جيت

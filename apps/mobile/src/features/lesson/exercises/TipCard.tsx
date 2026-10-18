@@ -5,12 +5,13 @@ import { AppText, Card, Icon, space } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
+import { CardFeedbackButtons } from '../components/CardFeedback';
 import { rowFromRight } from '../components/layout';
 import { markArabic, RLM, TipBody } from '../components/TipBody';
 import type { ExerciseProps } from '../types';
 
 /** A short "why is it said like this" card (ADR 0004). Ungraded: "המשך" moves on, so it is always skippable. */
-export function TipCard({ exercise, gender }: ExerciseProps<'tip_card'>) {
+export function TipCard({ exercise, gender, cardRef }: ExerciseProps<'tip_card'>) {
   const { play, enabled } = useArabicAudio();
   return (
     <ScrollView contentContainerStyle={styles.wrap} testID="tip-card">
@@ -34,6 +35,7 @@ export function TipCard({ exercise, gender }: ExerciseProps<'tip_card'>) {
           </View>
         </Card>
       ))}
+      {cardRef ? <CardFeedbackButtons cardRef={cardRef} /> : null}
     </ScrollView>
   );
 }
