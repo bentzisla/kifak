@@ -12,6 +12,7 @@ import { ChoiceList } from '../components/ChoiceList';
 import { alignStart, rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { SpeakFlow } from '../components/SpeakFlow';
+import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { useExerciseFooter } from '../components/useExerciseFooter';
 import { judgeLineAttempt } from '../dialogueRetry';
@@ -477,8 +478,8 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
       expected={[resolveGender(line.text, gender).ar]}
       disabled={disabled}
       onCantSpeak={onCantSpeak}
-      onSelfOk={() => onCommit({ kind: 'self', ok: true })}
-      onStt={(transcript) => onCommit({ kind: 'stt', transcript })}
+      onSelfOk={(priorMisses) => onCommit(selfOkAnswer(priorMisses))}
+      onStt={(transcript, priorMisses) => onCommit(sttAnswer(transcript, priorMisses))}
     />
   );
 }
