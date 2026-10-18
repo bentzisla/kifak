@@ -25,11 +25,14 @@ import { EGG_HINT_COUNTS, initialTapState, nextProverbIndex, registerTap, type T
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
 import { ProverbCard } from './ProverbCard';
 import { proverbs, type Proverb } from './proverbs';
+import { KnowledgeCard } from './KnowledgeCard';
 import { LearningReportCard } from './LearningReportCard';
+import { PracticeCalendar } from './PracticeCalendar';
 import { ProgressHistory } from './ProgressHistory';
 import { ProgressSummary } from './ProgressSummary';
 import { ResetProgress } from './ResetProgress';
 import { streakMilestoneLine } from './streakMilestone';
+import { useProfileMeasures } from './useProfileMeasures';
 
 function ChangelogEntry({ version, date, items }: { version: string; date: string; items: string[] }) {
   const [open, toggle] = useSessionOpen(`whats-new-${version}`, true);
@@ -207,6 +210,7 @@ export function ProfileScreen() {
   };
   const router = useRouter();
   const reportsOn = useReportsAvailable();
+  const measures = useProfileMeasures();
 
   return (
     <View style={{ flex: 1 }}>
@@ -214,11 +218,13 @@ export function ProfileScreen() {
         <View style={{ gap: 16 }}>
           <NameField />
 
-          <AccountCard />
-
+          {/* Language measures first (ADR 0016 §3): the weekly report, then what the learner knows and can do. */}
           <LearningReportCard />
 
-          {/* The chart comes first: the week at a glance is what the learner opens the profile for. */}
+          <KnowledgeCard data={measures} />
+
+          <AccountCard />
+
           <ProgressHistory />
 
           <Card variant="raised" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16 }}>
@@ -231,6 +237,9 @@ export function ProfileScreen() {
               {streakMilestoneLine(streak)}
             </AppText>
           </Card>
+
+          {/* Beside the streak: on which days the learner practised (ADR 0016 §4). */}
+          <PracticeCalendar data={measures} />
 
           <ProgressSummary />
 

@@ -303,3 +303,48 @@ describe('real course checkpoints with the mic off', () => {
     }
   });
 });
+
+describe('finishSession spokenAnswers (ADR 0016 §2)', () => {
+  /** Plays every exercise: `pick` may answer it, else it gets its correct answer (so nothing is re-queued forever). */
+  function play(lesson: Lesson, pick: (kind: Exercise['kind']) => Answer | undefined = () => undefined, prefs = open) {
+    let s = createSession(lesson, prefs);
+    for (let guard = 0; !isFinished(s) && guard < 50; guard++) {
+      const cur = current(s)!;
+      if (isGraded(cur.exercise)) s = submit(s, pick(cur.exercise.kind) ?? correctAnswerFor(cur.exercise, ctx), ctx).state;
+      s = advance(s);
+    }
+    expect(isFinished(s)).toBe(true);
+    return finishSession(s, lesson);
+  }
+
+  const lesson = lessonOf([
+    { kind: 'speak', target: ar('شكرا') },
+    { kind: 'speak', target: ar('شوي') },
+    { kind: 'say_he_to_ar', promptHe: 'x', target: ar('أنا') },
+    { kind: 'type_ar', promptHe: 'x', answers: ['فلسطين'] },
+  ]);
+
+  it('counts the speaking exercises that were said, "I said it right" included', () => {
+    expect(play(lesson).spokenAnswers).toBe(3);
+    expect(play(lesson, (k) => (k === 'type_ar' ? undefined : { kind: 'self', ok: true })).spokenAnswers).toBe(3);
+  });
+
+  it('leaves out a skipped speaking exercise', () => {
+    let first = true;
+    const skipOne = (k: Exercise['kind']): Answer | undefined => {
+      if (k !== 'speak' || !first) return undefined;
+      first = false;
+      return skipped;
+    };
+    expect(play(lesson, skipOne).spokenAnswers).toBe(2);
+  });
+
+  it('counts the dialogue speak lines that were said, not the skipped ones', () => {
+    expect(result('rsw').summary.spokenAnswers).toBe(2);
+    expect(result('ss').summary.spokenAnswers).toBe(0);
+  });
+
+  it('counts nothing when speaking is off: say_he_to_ar is typed then', () => {
+    expect(play(lesson, undefined, micOff).spokenAnswers).toBe(0);
+  });
+});

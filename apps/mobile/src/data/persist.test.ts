@@ -31,7 +31,7 @@ vi.mock('expo-sqlite', async () => (await import('./testing/fakeExpoSqlite')).fa
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
 import { lexicon } from './content';
-import { LATENCY_HISTORY_MAX, loadChallengeState, loadLatencyHistory } from './deviceState';
+import { LATENCY_HISTORY_MAX, loadChallengeState, loadLatencyHistory, loadSpokenByDay } from './deviceState';
 import { idN } from './testing/eventLogContract';
 import {
   REPLAY_MIN_ACCURACY,
@@ -131,6 +131,19 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     steps: [...(await repo.getCompletedSteps())],
     challenge: await repo.getKv('challenge_state'),
     latency: await repo.getKv('latency_history'),
+  });
+
+  describe('writeSession: speaking answers per day (ADR 0016 §2)', () => {
+    it('adds the spokenAnswers of the summary to the day of every kind of session, device-only', async () => {
+      await play(lesson('u01.l1'), summary({ spokenAnswers: 3 }), at(5, 8));
+      await play({ kind: 'review' }, summary({ spokenAnswers: 2 }), at(5, 9));
+      await play(lesson('u01.l2'), summary({ spokenAnswers: 0 }), at(6, 8));
+      await play(lesson('u01.l2'), summary(), at(6, 9));
+      await play({ kind: 'checkpoint', unitId: 'u01' }, summary({ spokenAnswers: 4 }), at(6, 10));
+      expect(await loadSpokenByDay(repo)).toEqual({ [dayOf(at(5, 8))]: 5, [dayOf(at(6, 8))]: 4 });
+      // Nothing about it reaches the event log.
+      for (const e of await repo.listEvents()) expect(JSON.stringify(e)).not.toContain('spoken');
+    });
   });
 
   describe('writeSession: a lesson', () => {
