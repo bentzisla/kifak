@@ -9,6 +9,7 @@ The automatic speech check in `speak` / `speak_respond` (and dialogue speak line
 - Locale: try `ar-PS`, then other Levantine locales the device offers (`ar-JO`, `ar-LB`, `ar-SY`, `ar-IL`), then generic `ar`. On-device recognition is preferred when the device supports it; otherwise the system service decides (it may use the network).
 - Phrase hints: the expected sentence and its accepted variants, where the platform supports contextual strings.
 - Scoring is unchanged: the transcript goes through `scoreSpeech` in `packages/core` (02 §5), with no "almost" in speech.
+- Amended 2026-10-18 (Ben): a retry is free for the flow but not for the grade. In `speak`, `speak_respond` and dialogue speak lines a recognizer miss is never submitted, and a pass (or "I said it right") after one or more misses is shown as success but graded as NOT first-try: accuracy counts a miss and the items get `hard` (`CheckResult.retried`, docs/screens/lesson-player.md §3 G). `say_he_to_ar` keeps its own rule (ADR 0017 §2 step 4).
 - Everything in ADR 0003 §2 that protects the learner still applies: "I said it right" always accepts, any failure (no recognizer, no Arabic model, permission denied, error, 3 s without a result) falls back silently to record & compare, and Settings → "Automatic speech check" turns it off.
 
 ## Why

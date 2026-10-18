@@ -3,6 +3,19 @@ import { describe, expect, it } from 'vitest';
 import { recallButtonsShown, recallResultAction } from './components/recallRetry';
 import { FOLLOW_MS, followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { judgeLineAttempt } from './dialogueRetry';
+import { selfOkAnswer, sttAnswer } from './components/speakRetry';
+
+describe('the answers of the speak flow carry the recognizer misses (speak, speak_respond, dialogue speak lines)', () => {
+  it('no miss: the plain answer, as before', () => {
+    expect(sttAnswer('شكرا', 0)).toEqual({ kind: 'stt', transcript: 'شكرا' });
+    expect(selfOkAnswer(0)).toEqual({ kind: 'self', ok: true });
+  });
+
+  it('a pass or "אמרתי נכון" after misses names how many, so the engine records it as not first-try', () => {
+    expect(sttAnswer('شكرا', 2)).toEqual({ kind: 'stt', transcript: 'شكرا', priorMisses: 2 });
+    expect(selfOkAnswer(1)).toEqual({ kind: 'self', ok: true, priorMisses: 1 });
+  });
+});
 
 describe('a dialogue line is answered until it is right', () => {
   it('the first attempt is the graded answer', () => {

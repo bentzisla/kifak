@@ -78,7 +78,7 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
         if (line.skipped) continue; // a skipped line says nothing about the learner's speaking
         out.push({
           skill: LINE_SKILL[line.userTask],
-          firstTryCorrect: line.verdict !== 'wrong',
+          firstTryCorrect: line.verdict !== 'wrong' && !line.retried,
           weight: line.self ? SELF_GRADED_WEIGHT : 1,
         });
       }
@@ -114,7 +114,7 @@ function latenciesOf(state: SessionState): LatencySample[] {
   const out: LatencySample[] = [];
   for (const slot of answeredSlots(state)) {
     const info = state.firstTryInfo[slot];
-    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story' || info.kind === 'say_he_to_ar') continue;
+    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story' || info.kind === 'say_he_to_ar' || info.retried) continue;
     out.push({ kind: info.kind, ms: info.ms, firstTryCorrect: state.firstTry[slot] !== 'wrong' });
   }
   return out;

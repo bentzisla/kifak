@@ -4,15 +4,17 @@ import {
   dailyGoalProgress,
   isCheckpointLessonId,
   isReviewLessonId,
+  sayableSentence,
   unitIdOfLessonId,
+  worthAnotherLook,
   type TestOutOffer,
 } from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, ScrollView, View, type LayoutRectangle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { lexicon, useAppStore } from '@/data';
+import { getLesson, getUnit, lexicon, useAppStore } from '@/data';
 import { useSaveProgressOffer } from '@/features/account/useSaveProgressOffer';
 import {
   CheckpointRetryButtons,
@@ -29,6 +31,7 @@ import { AppText, ArabicText, Button, Card, Icon, ProgressBar, Screen, Star8, us
 
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
+import { AccuracyBandLine, SayableCard, WorthAnotherLook } from './RecapBlocks';
 import { useCountUp } from './useCountUp';
 
 /** Taps on the primary action are ignored for this long after the screen appears (no accidental skip). */
@@ -45,6 +48,8 @@ export default function LessonCompleteScreen() {
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const gender = useAppStore((s) => s.prefs.addressGender);
+  const translitPref = useAppStore((s) => s.prefs.translit);
+  const challengeMode = useAppStore((s) => s.prefs.challenge);
   // Where a finished review was started from (Practice, or Learn for the section refresh): "סיום" returns there.
   const reviewOrigin = useAppStore((s) => s.reviewOrigin);
 
@@ -57,6 +62,14 @@ export default function LessonCompleteScreen() {
   useEffect(() => {
     if (celebrate) correctHaptic();
   }, [celebrate]);
+
+  // ADR 0016 §3: the sentence the lesson's last speaking exercise had the learner say (a path lesson only, not a review).
+  const lessonId = last?.lessonId;
+  const sayable = useMemo(() => {
+    if (lessonId === undefined || isReviewLessonId(lessonId) || isCheckpointLessonId(lessonId)) return null;
+    const lesson = getLesson(lessonId);
+    return lesson ? sayableSentence(lesson, lexicon, gender) : null;
+  }, [lessonId, gender]);
 
   const [armed, setArmed] = useState(false);
   const fade = useRef(new Animated.Value(0.4)).current;
@@ -101,6 +114,9 @@ export default function LessonCompleteScreen() {
   const goal = dailyGoalProgress(todayXp, goalXp);
   const goalDone = Math.min(goal.done, goal.goal);
   const words = summary.newItemsLearned.map((id) => lexicon[id]).filter((x) => x !== undefined);
+  // ADR 0016 §3: what to look at again (items answered wrong at least once), and the global transliteration setting as the player resolves it.
+  const worthALook = worthAnotherLook(summary.itemGrades, lexicon);
+  const showTranslit = translitPref ?? (getUnit(unitIdOfLessonId(last.lessonId) ?? '')?.section ?? 1) <= 2;
   const title = isCheckpoint
     ? 'עברת את נקודת הביקורת!'
     : isReview
@@ -345,7 +361,10 @@ export default function LessonCompleteScreen() {
         )}
 
         {stats}
+        {isReview ? null : <AccuracyBandLine accuracy={summary.accuracy} mode={challengeMode} />}
         {learning}
+        {sayable ? <SayableCard sentence={sayable} showTranslit={showTranslit} /> : null}
+        {isReview ? null : <WorthAnotherLook items={worthALook} showTranslit={showTranslit} />}
         {offer ? <TestOutOfferCard offer={offer} armed={armed} /> : null}
         {goalCard}
         {action}
