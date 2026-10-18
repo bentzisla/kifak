@@ -55,8 +55,10 @@ describe.each([
     expect(result.retried).toBeUndefined();
     expect(state.firstTry[0]).toBe('correct');
     expect(summary.accuracy).toBe(1);
-    expect(gradeOf(summary, 'c.shukran_katir')).toBe('good');
-    expect(gradeOf(summary, 'w.shukran')).toBe('good');
+    // ADR 0019 §3: `speak` shows the Arabic, so a clean pass grades nothing; `speak_respond` is recall.
+    const clean = exercise.kind === 'speak' ? undefined : 'good';
+    expect(gradeOf(summary, 'c.shukran_katir')).toBe(clean);
+    expect(gradeOf(summary, 'w.shukran')).toBe(clean);
   });
 
   it('priorMisses 0 or absent is the same as no miss', () => {
@@ -84,7 +86,7 @@ describe.each([
     const { result, summary } = play(exercise, self(true));
     expect(result.retried).toBeUndefined();
     expect(summary.accuracy).toBe(1);
-    expect(gradeOf(summary, 'c.shukran_katir')).toBe('good');
+    expect(gradeOf(summary, 'c.shukran_katir')).toBe(exercise.kind === 'speak' ? undefined : 'good');
   });
 
   it('"I said it right" after a miss: not first-try, hard', () => {

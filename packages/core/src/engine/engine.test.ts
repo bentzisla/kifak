@@ -52,7 +52,9 @@ describe('real course content (every unit)', () => {
         const fin = finishSession(s, lesson);
         expect(fin.accuracy).toBe(1);
         expect(fin.xp).toBeGreaterThanOrEqual(15);
-        expect(fin.itemGrades.every((x) => x.grade === 'good')).toBe(true);
+        // ADR 0019 §3: a perfect run grades `good`, except an item the lesson only let the learner recognise (not new here): `hard`.
+        expect(fin.itemGrades.every((x) => x.grade === 'good' || (x.grade === 'hard' && !lesson.newItems.includes(x.itemId)))).toBe(true);
+        expect(fin.itemGrades.filter((x) => lesson.newItems.includes(x.itemId)).every((x) => x.grade === 'good')).toBe(true);
         expect(fin.newItemsLearned).toEqual(lesson.newItems);
         expect(progress(s)).toBe(1);
       });

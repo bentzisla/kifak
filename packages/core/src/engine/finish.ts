@@ -29,6 +29,8 @@ export interface SessionSummary {
    * (`lesson.newItems`): wrong at least once -> again, else almost, weak or slow (latency) at least once -> hard,
    * else easy (a fast first-try correct production answer) when flagged, else good.
    * A new item with no in-lesson evidence is good: its intro card was its first exposure.
+   * ADR 0019 §3: an item answered right only by recognition kinds (never by a recall kind) is hard, unless it is new in this
+   * lesson; a clean pass of a repetition kind (`speak`, `type_translit`) credits nothing (`EVIDENCE_OF_KIND`).
    * `mistake` (ADR 0018 §2) is on an `again` grade whose wrong first try could be classified; `contrast` (ADR 0018 §3)
    * on any other grade when a first-try correct choice held the item's confusion partner.
    */

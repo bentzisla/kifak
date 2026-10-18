@@ -197,7 +197,8 @@ describe('pickWarmup', () => {
       expect(summary.accuracy).toBe(1);
       expect(summary.warmupItems).toBeDefined();
       const grades = new Map(summary.itemGrades.map((x) => [x.itemId, x.grade]));
-      for (const id of summary.warmupItems!) expect(grades.get(id)).toBe('good');
+      // A right warm-up answer grades `good` (recall) or `hard` (recognition only, ADR 0019 §3), never `again` or nothing.
+      for (const id of summary.warmupItems!) expect(['good', 'hard']).toContain(grades.get(id));
     });
   }
 });

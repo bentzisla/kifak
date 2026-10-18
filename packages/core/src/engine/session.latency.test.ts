@@ -132,16 +132,17 @@ describe('latency grades: production kinds', () => {
     expect(gradesAfter([dictation], [{ answer: typedAr('شكرا'), ms: 1000 }], opts).grades['w.shukran']).toBe('easy');
   });
 
-  it('type_translit is production too', () => {
+  it('type_translit shows the Arabic: a clean pass grades nothing, however fast (ADR 0019 §3)', () => {
     const e: Exercise = { kind: 'type_translit', prompt: ar('شوي'), answers: ['شوي'] };
     const opts = { medianLatencyMs: { type_translit: 4000 } };
-    expect(gradesAfter([e], [{ answer: { kind: 'typed', mode: 'translit', text: 'شوي' }, ms: 1000 }], opts).grades['w.shway']).toBe('easy');
+    expect(gradesAfter([e], [{ answer: { kind: 'typed', mode: 'translit', text: 'شوي' }, ms: 1000 }], opts).grades['w.shway']).toBeUndefined();
   });
 });
 
 describe('latency grades: choice kinds', () => {
+  // A right choice is recognition and grades `hard` anyway (ADR 0019 §3), so the latency rule is read off the `slow` flag.
   const gradeOf = (e: Exercise, ms: number | undefined, opts?: SessionOptions | null) =>
-    gradesAfter([e], [{ answer: { kind: 'choice', index: 0 }, ms }], opts).grades['w.shway'];
+    gradesAfter([e], [{ answer: { kind: 'choice', index: 0 }, ms }], opts).s.itemOutcomes['w.shway']?.slow ? 'hard' : 'good';
 
   it('a first-try correct choice after more than 12 s is hard even without a median', () => {
     for (const e of [translate, readSelect]) {
@@ -214,6 +215,6 @@ describe('finishSession latencies', () => {
     s = advance(submit(s, { kind: 'dialogue', lines: [{ kind: 'choice', index: 0 }] }, ctx, takes(30_000)).state);
     const summary = finishSession(s, lesson);
     expect(summary.latencies).toEqual([]);
-    expect(summary.itemGrades.every((g) => g.grade === 'good')).toBe(true);
+    expect(summary.itemGrades.find((g) => g.itemId === 'w.shway')?.grade).toBe('good');
   });
 });

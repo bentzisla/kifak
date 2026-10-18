@@ -135,7 +135,7 @@ describe('skipped lines in a session', () => {
     expect(r.result.verdict).toBe('correct');
     expect(Object.keys(r.state.itemOutcomes)).toEqual(['w.shway']);
     const summary = finishSession(r.state, lesson);
-    expect(summary.itemGrades).toEqual([{ itemId: 'w.shway', grade: 'good' }]);
+    expect(summary.itemGrades).toEqual([{ itemId: 'w.shway', grade: 'hard' }]); // a select line is recognition (ADR 0019 §3)
     expect(summary.accuracy).toBe(1);
   });
 

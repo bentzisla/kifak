@@ -411,8 +411,8 @@ const NO_OUTCOME: ItemOutcome = { wrong: false, almost: false, weak: false, slow
 /**
  * What a correct answer says about an item (ADR 0019 §3). `recall`: the learner produced the Arabic (or its sound) without
  * seeing it; `recognition`: the learner picked or matched it among options; `repetition`: the answer was on screen
- * (`speak` shows and plays the Arabic, `type_translit` shows it), so a right answer is no evidence at all. A wrong
- * answer is evidence in every kind. A kind missing here counts as recall (dialogue lines and story checks go by their task).
+ * (`speak` shows and plays the Arabic, `type_translit` shows it), so a clean pass is no evidence at all. A wrong or `almost`
+ * answer (a pass only after a recognizer miss, a typo) is evidence in every kind. A kind missing here counts as recall (dialogue lines and story checks go by their task).
  */
 export type Evidence = 'recall' | 'recognition' | 'repetition';
 export const EVIDENCE_OF_KIND: Partial<Record<Exercise['kind'], Evidence>> = {
@@ -473,7 +473,7 @@ function markLatency(
 /**
  * Whole-text items first (their rules are exact), then the items inside the sentence that were not already graded.
  * `latency` (only ever given for a first-try correct answer) flags every item the exercise credited.
- * `evidence` (ADR 0019 §3): a right answer of a repetition kind credits nothing; recall and recognition mark the items.
+ * `evidence` (ADR 0019 §3): a first-try pass of a repetition kind credits nothing; recall and recognition mark the items.
  */
 function markExercise(
   outcomes: Record<ItemId, ItemOutcome>,
@@ -484,7 +484,8 @@ function markExercise(
   latency?: LatencyFlag,
   evidence: Evidence = 'recall',
 ): Record<ItemId, ItemOutcome> {
-  if (evidence === 'repetition' && result.verdict !== 'wrong') return outcomes;
+  // A clean pass of a repetition kind proves nothing; `almost` (a pass only after a recognizer miss, a typo) still grades `hard`.
+  if (evidence === 'repetition' && result.verdict === 'correct') return outcomes;
   const credit = constituentCredit(texts, result, ctx, whole);
   let marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
   if (result.verdict === 'correct') marked = markEvidence(marked, [...whole, ...credit.good], evidence);
