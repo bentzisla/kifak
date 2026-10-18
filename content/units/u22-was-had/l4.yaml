@@ -43,6 +43,11 @@ exercises:
     heTranslit: בִּיר
   - ar: قرية
     heTranslit: אַרְיֶה
+  remedyFor:
+    items:
+    - w.beer
+    - w.hmaar
+    - w.qarye
 - kind: tip_card
   titleHe: הוא, היא, אנחנו והם
   bodyHe: |-
@@ -54,6 +59,14 @@ exercises:
   - &a1
     ar: الناس كانوا شاطرين.
     heTranslit: אִנַּאס כַּאנוּ שַאטְרִין.
+  remedyFor:
+    items:
+    - c.kaan
+    - c.kaanat
+    - c.kunna
+    - c.kaanu
+    mistakes:
+    - gender
 - kind: listen_select
   prompt: *a1
   options:
