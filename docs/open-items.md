@@ -88,6 +88,8 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | I18 | `say_he_to_ar` grades only the target's items (`testedItems`), not its `alsoAccept` texts: a learner who says the alternative is credited as if they said the target, and a miss blames the target only. Close enough for the pilot; revisit if `alsoAccept` gets common. | I14 |
 | I19 | A gendered `say_he_to_ar` played as typing (`sayHeToArAsTypeAr`) has one flat `answersTranslit` list, so transliteration of either gender's form is accepted and the first form is shown as "the correct answer" whatever the learner's gender (the same limit authored `type_ar` has). | I14 |
 
+| I20 | The full web e2e (`E2E_UNITS` u01–u22, 2026-10-18) passed u01–u12, then at u13.l6 found the lesson-complete screen where the speak_respond should be; every u13–u22 lesson passes when opened directly (`E2E_LESSONS`). Find what state the long run carries into u13.l6. | e2e course.web.mjs |
+
 ## 6. Known gaps and environment
 
 | ID | Gap | Note |
