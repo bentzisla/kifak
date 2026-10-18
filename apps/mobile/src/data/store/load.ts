@@ -8,6 +8,7 @@ import { ensureBaseline, loadLessonRuns, loadNextIndex, loadSectionRefreshes } f
 import type { ProgressRepo, UserPrefs } from '../types';
 import { loadContentState, settlePath } from './contentSync';
 import { goalFor, loadCardSnapshot, loadRecentXpDays, loadXpHistory, today, type CardSnapshot } from './helpers';
+import { loadDerivedSignals, loadSignals } from './signals';
 import type { AppState } from './types';
 
 /*
@@ -23,15 +24,17 @@ export function cardPatch(snap: CardSnapshot): Pick<AppState, 'cards' | 'dueCoun
 
 /** The numbers every finished session re-reads from the repo (and `init` / `refreshDay` too). */
 export async function loadNumbers(r: ProgressRepo, now: Date, dailyGoalMinutes: UserPrefs['dailyGoalMinutes']) {
-  const [todayXp, totalXp, recentXpDays, xpHistory, goalXp, snap] = await Promise.all([
+  const [todayXp, totalXp, recentXpDays, xpHistory, goalXp, snap, signals] = await Promise.all([
     r.xpOnDay(today(now)),
     r.totalXp(),
     loadRecentXpDays(r, now),
     loadXpHistory(r, now),
     goalFor(r, dailyGoalMinutes, now),
     loadCardSnapshot(r, now),
+    // ADR 0018: the mistakes and confusion pairs come from the same event log as the cards, so they are re-read with them.
+    loadDerivedSignals(r, now),
   ]);
-  return { todayXp, totalXp, recentXpDays, xpHistory, goalXp, ...cardPatch(snap) };
+  return { todayXp, totalXp, recentXpDays, xpHistory, goalXp, ...cardPatch(snap), ...signals };
 }
 
 /**
@@ -61,8 +64,10 @@ export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partia
     loadNudgePrefs(r),
     loadSectionRefreshes(r),
   ]);
+  const signals = await loadSignals(r, now);
   return {
     ready: true,
+    ...signals,
     nudgePrefs,
     ...numbers,
     prefs,

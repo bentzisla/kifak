@@ -60,30 +60,6 @@ exercises:
   - شفت
   answer: 0
   explainHe: על "הוא" אומרים {ar:شاف}, עם הברה ארוכה.
-- kind: fill_gap
-  sentence:
-    ar: أنا شفت الباص
-    heTranslit: אַנַא שֻפְת אִלְבַּאס
-  meaningHe: אני ראיתי את האוטובוס
-  gapIndex: 1
-  options:
-  - شاف
-  - شافت
-  - شفت
-  answer: 2
-  explainHe: כשמדברים על עצמי התנועה מתקצרת, ואומרים {ar:شفت}.
-- kind: fill_gap
-  sentence:
-    ar: جودي شافت السوق
-    heTranslit: ג'וּדִי שַאפַת אִסּוּא
-  meaningHe: ג'ודי ראתה את השוק
-  gapIndex: 1
-  options:
-  - شافت
-  - شاف
-  - شفنا
-  answer: 0
-  explainHe: על ג'ודי מדברים בנקבה, ולכן אומרים {ar:شافت}.
 - kind: tile_build
   promptHe: אנחנו ראינו את חיפה
   answer:
@@ -116,6 +92,16 @@ exercises:
   target:
     ar: أنا شفت السوق
     heTranslit: אַנַא שֻפְת אִסּוּא
+- kind: say_he_to_ar
+  promptHe: אני באתי מנצרת
+  target:
+    ar: أنا جيت من الناصرة
+    heTranslit: אַנַא גִ'ית מִן אִנַּאצְרַה
+- kind: say_he_to_ar
+  promptHe: הוא הלך לעבודה
+  target:
+    ar: هو راح على الشغل
+    heTranslit: הֻוֶּה רַאח עַלַא אִשֻּׁע'וֹל
 - kind: translate_select
   promptHe: אני ראיתי את האוטובוס
   options:

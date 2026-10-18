@@ -134,6 +134,16 @@ exercises:
   - عملت
   - أكلنا
   - رحت
+- kind: say_he_to_ar
+  promptHe: אנחנו אכלנו חומוס
+  target:
+    ar: إحنا أكلنا حمص
+    heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
+- kind: say_he_to_ar
+  promptHe: כרים אכל חומוס
+  target:
+    ar: كريم أكل حمص
+    heTranslit: כַּרִים אַכַל חֻמֻּצ
 - kind: what_would_you_say
   situationHe: רוצים לומר שפתחתם את הדלת.
   options:

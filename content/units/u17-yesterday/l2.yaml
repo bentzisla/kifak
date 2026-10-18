@@ -97,6 +97,11 @@ exercises:
   target:
     ar: أنا كتبت إيميل
     heTranslit: אַנַא כַּתַבְּת אִימֵיל
+- kind: say_he_to_ar
+  promptHe: אני אכלתי חומוס
+  target:
+    ar: أنا أكلت حمص
+    heTranslit: אַנַא אַכַלְת חֻמֻּצ
 - kind: type_translit
   prompt:
     ar: أنا درست مبارح
