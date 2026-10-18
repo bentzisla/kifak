@@ -6,7 +6,7 @@ import { course, getLesson, sectionRefreshState, useAppStore } from '@/data';
 import { rowFromRight } from '@/features/lesson/components/layout';
 import { AppText, Button, Card, useTheme } from '@/ui';
 
-import { HERO_CAPTION, heroSubtitle, heroTitle } from './continueHero';
+import { HERO_CAPTION, heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { GoalRing } from './GoalRing';
 
 function unitIdOf(action: ContinueAction): string | undefined {
@@ -55,14 +55,15 @@ export function useReviewFirst(): { kind: 'refresh'; count: number } | null {
 }
 
 /**
- * Primary Learn CTA, a hero card: the next step (caption, title, unit and minutes), the daily-goal ring at the end, and
- * one full-width Continue button underneath. `testID="continue-path"` stays on the button the e2e presses.
+ * Primary Learn CTA, a hero card: the next step (caption, title, unit and minutes), the daily-goal ring at the end, a
+ * line that says what is waiting (`waitingLine`), and one full-width Continue button underneath. `testID="continue-path"` stays on the button the e2e presses.
  */
 export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const { theme } = useTheme();
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
+  const dueCount = useAppStore((s) => s.dueCount);
   const action = useContinueAction();
   const unitId = unitIdOf(action);
   const lesson = action.kind === 'lesson' ? getLesson(action.lessonId) : undefined;
@@ -73,6 +74,7 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const unitNumber = unitId ? unitNumberOf(unitId, includeSection0) : undefined;
   const title = heroTitle(action, { lessonType: lesson?.type });
   const subtitle = heroSubtitle(action.kind, { unitNumber, refreshCount: action.kind === 'refresh' ? action.count : undefined });
+  const waiting = waitingLine(action.kind, dueCount);
 
   return (
     <Card variant="raised" style={{ gap: theme.space.s4 }} testID="continue-block">
@@ -90,6 +92,12 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
         </View>
         <GoalRing todayXp={todayXp} goalXp={goalXp} />
       </View>
+      {/* What is waiting, in words (ADR 0016 §3): the due reviews, then the step Continue starts. */}
+      {waiting ? (
+        <AppText variant="heSmall" color="textSecondary" testID="continue-waiting">
+          {waiting}
+        </AppText>
+      ) : null}
       <Button
         testID="continue-path"
         title="המשך"

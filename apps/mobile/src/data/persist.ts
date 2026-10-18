@@ -39,7 +39,7 @@ import {
 } from '@app/core';
 
 import { baselineFromLegacy, hasLegacyData } from './baseline';
-import { appendLatencyHistory, loadChallengeState, saveChallengeState } from './deviceState';
+import { appendLatencyHistory, appendSpokenAnswers, loadChallengeState, saveChallengeState } from './deviceState';
 import { buildSessionEvent, type AppliedGrade } from './events';
 import { importanceOfId } from './importance';
 import type { ProgressRepo } from './types';
@@ -269,6 +269,7 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
     if (target.kind === 'lesson') await r.recordLessonCompletion({ lessonId: target.lessonId, accuracy: result.accuracy, now });
     await r.appendXp({ amount: xp, source: target.kind === 'review' ? 'review' : 'lesson', localDay: day });
     await r.setStreak(w.streak);
+    await appendSpokenAnswers(r, day, result.spokenAnswers);
 
     let challenge: SessionWritten['challenge'];
     let latencyHistory: SessionWritten['latencyHistory'];
@@ -436,6 +437,7 @@ export async function writeTestOut(r: ProgressRepo, w: TestOutWrite): Promise<Te
     const xp = checkpoint ? sessionXp(checkpointStep, result) : checkpointXp(passed, true);
     await r.appendXp({ amount: xp, source: 'lesson', localDay: day });
     await r.setStreak(w.streak);
+    await appendSpokenAnswers(r, day, result.spokenAnswers);
 
     const event = buildSessionEvent({
       id: w.newEventId(),

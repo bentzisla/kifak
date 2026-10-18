@@ -10,6 +10,7 @@ import { getQueuedReasonShort } from '@/features/storage/labels';
 import { AccountNotice } from '@/features/account/AccountNotice';
 import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
+import { canDoShort } from './canDo';
 import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
 import { iso } from './levelFormat';
 import { WhatsNew } from './WhatsNew';
@@ -91,22 +92,6 @@ type UnitState = 'done' | 'current' | 'locked' | 'soon';
 
 /** "What you will know" shows at most this many lines, each with one example. */
 const CAN_DO_SHOWN = 3;
-
-/**
- * A `canDoHe` line is "the ability: examples, glosses, variants" (or with a dash). The unit card shows the ability and
- * its first example only, so the list stays short.
- */
-export function canDoShort(line: string): string {
-  const sep = /: | — /.exec(line);
-  if (!sep) return line;
-  const head = line.slice(0, sep.index).trim();
-  const rest = line.slice(sep.index + sep[0].length).trim();
-  const end = rest.search(/ \(|,| \/| ·| — /);
-  const example = (end < 0 ? rest : rest.slice(0, end)).trim();
-  // Never cut inside a {ar:...} / {a|b} mark.
-  const balanced = example.split('{').length === example.split('}').length;
-  return example && balanced ? `${head}: ${example}` : head;
-}
 
 /** A culture note of the unit: only its title until it is tapped. */
 function CultureNote({ title, body, testID }: { title: string; body: string; testID: string }) {

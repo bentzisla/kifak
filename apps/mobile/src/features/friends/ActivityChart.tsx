@@ -55,16 +55,21 @@ function Square({ day, size, testID }: { day: ActivityDay; size: number; testID?
  * stats card and next to the dots of the current week, which stay. `week` and `month` come from `activityDays`, oldest
  * first and ending today. Each chart is one element for a screen reader, with its count. `bars` (from `recentDayBars`,
  * ADR 0010) turns the 7-day row into bars of XP and sessions; without it (an older server) the row stays squares.
+ * `title` and `legend` replace the friend wording: the learner's own practice calendar on Profile (ADR 0016 §4) uses them.
  */
 export function ActivityChart({
   week,
   month,
   bars,
+  title = copy.profile.activityTitle,
+  legend = copy.profile.activityLegend,
   testID = 'friend-activity',
 }: {
   week: readonly ActivityDay[];
   month: readonly ActivityDay[];
   bars?: readonly DayBar[] | null;
+  title?: string;
+  legend?: string;
   testID?: string;
 }) {
   const { theme } = useTheme();
@@ -77,7 +82,7 @@ export function ActivityChart({
   return (
     <Card variant="flat" style={{ gap: theme.space.s5 }} testID={testID}>
       <AppText variant="heCaption" color="textSecondary" accessibilityRole="header">
-        {copy.profile.activityTitle}
+        {title}
       </AppText>
 
       <View style={{ gap: theme.space.s3 }}>
@@ -139,7 +144,7 @@ export function ActivityChart({
       </View>
 
       <AppText variant="heCaption" color="textTertiary">
-        {copy.profile.activityLegend}
+        {legend}
       </AppText>
     </Card>
   );

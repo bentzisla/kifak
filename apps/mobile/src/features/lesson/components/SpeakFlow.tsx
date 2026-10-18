@@ -9,15 +9,19 @@ import { recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/spee
 import { AppText, Button, Icon, space, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
+import { recallButtonsShown, recallResultAction } from './recallRetry';
 
 interface Props {
   /** Native speaker clip to imitate. */
   nativeAudio: ArText | string;
   disabled: boolean;
-  /** "אמרתי נכון": the learner accepts their own attempt. */
-  onSelfOk: () => void;
-  /** Automatic speech check passed: the recognized transcript. */
-  onStt: (transcript: string) => void;
+  /**
+   * "אמרתי נכון": the learner accepts their own attempt. `priorMisses` = recognizer results that missed before it (0 when
+   * none): the answer carries it so the engine records a pass after a miss as not first-try (./speakRetry).
+   */
+  onSelfOk: (priorMisses: number) => void;
+  /** Automatic speech check passed: the recognized transcript, and the recognizer misses before it (as for `onSelfOk`). */
+  onStt: (transcript: string, priorMisses: number) => void;
   /** Arabic sentence(s) the learner should say (gender-resolved), for scoring and recognizer hints. */
   expected: string[];
   onCantSpeak?: () => void;
@@ -46,6 +50,14 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
   const useStt = speech.available && !fellBack;
   // The expo-audio mic permission is only needed for record & compare: when the recognizer runs it asks for its own.
   const perm = useMicPermission(micOn && speech.ready && !useStt);
+  // Recognizer results that missed. A miss is never submitted (the learner may "לנסות שוב"), so the count rides on the answer
+  // that is: a pass after a miss goes on as before, but the engine does not grade it as a first-try answer (./speakRetry).
+  // It lives here, not in `SttPanel`, so it survives a fall back to record & compare.
+  const misses = useRef(0);
+  const countMiss = () => {
+    misses.current += 1;
+  };
+  const selfOk = () => onSelfOk(misses.current);
 
   return (
     <View style={styles.wrap}>
@@ -57,19 +69,26 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
       )}
 
       {useStt ? (
-        <SttPanel speech={speech} expected={expected} disabled={disabled} onSelfOk={onSelfOk} onStt={onStt} />
+        <SttPanel
+          speech={speech}
+          expected={expected}
+          disabled={disabled}
+          onSelfOk={selfOk}
+          onStt={(transcript) => onStt(transcript, misses.current)}
+          onMiss={countMiss}
+        />
       ) : !speech.ready ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
       ) : perm === 'granted' ? (
-        <Recorder disabled={disabled} onSelfOk={onSelfOk} />
+        <Recorder disabled={disabled} onSelfOk={selfOk} />
       ) : perm === 'checking' ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
         </AppText>
       ) : (
-        <SelfCheckButtons disabled={disabled} onSelfOk={onSelfOk} onRetry={undefined} />
+        <SelfCheckButtons disabled={disabled} onSelfOk={selfOk} onRetry={undefined} />
       )}
 
       {onCantSpeak && !disabled && (
@@ -108,12 +127,15 @@ function SttPanel({
   disabled,
   onSelfOk,
   onStt,
+  onMiss,
 }: {
   speech: SpeechCheck;
   expected: string[];
   disabled: boolean;
   onSelfOk: () => void;
   onStt: (transcript: string) => void;
+  /** A recognizer result that missed (once per result): the flow counts it for the answer that is finally submitted. */
+  onMiss: () => void;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -129,7 +151,10 @@ function SttPanel({
     if (state !== 'result' || !result) return;
     const ok = result.verdict === 'correct';
     if (recordAttempt(ok)) setOffer(true);
-    if (!ok) return;
+    if (!ok) {
+      onMiss();
+      return;
+    }
     const t = setTimeout(() => onStt(transcript), 600);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -296,8 +321,10 @@ interface RecallProps {
  * that makes the learner recall first. Nothing of the answer is shown or played before an attempt; the reveal (Arabic card in
  * the parent, model clip once, replay and slow buttons) follows ANY attempt.
  *  - Recognizer: a pass is submitted after a beat; a miss shows what was heard with the missed words marked, then "אמרתי נכון"
- *    (the recognizer misheard) or "המשך" (wrong). The recognizer gets no phrase hints (ADR 0017 decision 7).
- *  - Record & compare: record FIRST, then the reveal, the clip, the learner's own recording, "אמרתי נכון" / "לא הצלחתי".
+ *    (the recognizer misheard), "לנסות שוב" (practice: not graded, see ./recallRetry) or "המשך" (wrong). The recognizer gets
+ *    no phrase hints (ADR 0017 decision 7).
+ *  - Record & compare: record FIRST, then the reveal, the clip, the learner's own recording, "אמרתי נכון" / "לנסות שוב" /
+ *    "לא הצלחתי".
  *  - No microphone: "אמרו בקול, ואז הציגו את התשובה", "הצג תשובה", then the same two self-check buttons. Never blocks.
  */
 export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak }: RecallProps) {
@@ -389,21 +416,28 @@ function RecallStt({
   const listening = state === 'listening';
   const processing = state === 'processing';
   const passed = state === 'result' && result?.verdict === 'correct';
-  const missed = state === 'result' && !passed;
   const [offer, setOffer] = useState(false);
   const [done, setDone] = useState(false);
+  // The first result is the attempt the engine grades; the results after "לנסות שוב" are practice (see ./recallRetry).
+  const heard = useRef(0);
+  const firstTranscript = useRef('');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (state !== 'result' || !result) return;
     onReveal();
+    const index = heard.current++;
+    setAttempt(index);
     const ok = result.verdict === 'correct';
+    if (index === 0) firstTranscript.current = transcript;
     if (recordAttempt(ok)) setOffer(true);
-    if (!ok) return;
+    if (recallResultAction(index, ok) !== 'submit') return;
     // A beat to read what was heard and see the answer, then the engine grades it.
     const t = setTimeout(() => onStt(transcript), 900);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, result]);
+  const buttons = state === 'result' && recallButtonsShown(attempt, passed);
 
   const marked = state === 'result' && result ? markWords(expected, result.missedTokens) : [];
 
@@ -444,12 +478,12 @@ function RecallStt({
               </View>
             ))}
           </View>
-          {missed && (
+          {buttons && (
             <AppText variant="heBody" testID="speech-miss">
-              לא בדיוק. הנה איך אומרים
+              {attempt === 0 ? 'לא בדיוק. הנה איך אומרים' : passed ? 'יפה, ככה אומרים. זה היה תרגול, הציון לפי הניסיון הראשון' : 'עדיין לא בדיוק. אפשר לנסות שוב'}
             </AppText>
           )}
-          {missed && (
+          {buttons && (
             <View style={styles.selfRow}>
               <Button
                 title="אמרתי נכון"
@@ -461,15 +495,16 @@ function RecallStt({
                   onSelf(true);
                 }}
               />
+              <Button title="לנסות שוב" variant="secondary" disabled={disabled || done} testID="self-retry" onPress={speech.reset} />
               <Button
                 title="המשך"
                 variant="secondary"
                 disabled={disabled || done}
                 testID="miss-continue"
-                // The heard transcript is the answer: the engine grades it wrong and names the words it missed.
+                // The transcript of the FIRST attempt is the answer: the engine grades it wrong and names the words it missed.
                 onPress={() => {
                   setDone(true);
-                  onStt(transcript);
+                  onStt(firstTranscript.current);
                 }}
               />
             </View>
@@ -532,15 +567,18 @@ function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: bo
       {recorded && (
         <>
           <Button title="השמע הקלטה שלי" variant="secondary" size="sm" onPress={rec.playMine} testID="play-mine" />
-          <SelfJudgeButtons disabled={disabled} onSelf={onSelf} />
+          <SelfJudgeButtons disabled={disabled} onSelf={onSelf} onRetry={rec.reset} />
         </>
       )}
     </View>
   );
 }
 
-/** "אמרתי נכון" / "לא הצלחתי": the learner judges their own attempt after seeing and hearing the answer. */
-function SelfJudgeButtons({ disabled, onSelf }: { disabled: boolean; onSelf: (ok: boolean) => void }) {
+/**
+ * "אמרתי נכון" / "לא הצלחתי": the learner judges their own attempt after seeing and hearing the answer. With a recording to
+ * redo, "לנסות שוב" records again (the answer stays on screen; only the final judgement is submitted).
+ */
+function SelfJudgeButtons({ disabled, onSelf, onRetry }: { disabled: boolean; onSelf: (ok: boolean) => void; onRetry?: () => void }) {
   const [done, setDone] = useState(false);
   const press = (ok: boolean) => {
     setDone(true);
@@ -549,6 +587,7 @@ function SelfJudgeButtons({ disabled, onSelf }: { disabled: boolean; onSelf: (ok
   return (
     <View style={styles.selfRow}>
       <Button title="אמרתי נכון" variant="success" disabled={disabled || done} testID="self-ok" onPress={() => press(true)} />
+      {onRetry && <Button title="לנסות שוב" variant="secondary" disabled={disabled || done} testID="self-retry" onPress={onRetry} />}
       <Button title="לא הצלחתי" variant="secondary" disabled={disabled || done} testID="self-not" onPress={() => press(false)} />
     </View>
   );

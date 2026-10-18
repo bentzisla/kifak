@@ -12,9 +12,11 @@ import { ChoiceList } from '../components/ChoiceList';
 import { alignStart, rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { SpeakFlow } from '../components/SpeakFlow';
+import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { useExerciseFooter } from '../components/useExerciseFooter';
-import { correctHaptic, wrongHaptic } from '../haptics';
+import { judgeLineAttempt } from '../dialogueRetry';
+import { correctHaptic, lightHaptic, wrongHaptic } from '../haptics';
 import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
 import { Avatar, SceneHeader, speakerTint, type CharacterLike } from './dialogue/parts';
@@ -56,6 +58,12 @@ export function Dialogue({
   const [phase, setPhase] = useState<'typing' | 'shown'>('typing');
   const [answers, setAnswers] = useState<SimpleAnswer[]>([]);
   const [results, setResults] = useState<Record<number, CheckResult | 'skipped'>>({});
+  /** line -> the result of its first attempt (what the engine grades), kept while the learner tries again. */
+  const firstResults = useRef<Record<number, CheckResult>>({});
+  /** line -> the option indexes picked wrong so far (`select` lines). */
+  const [wrongPicks, setWrongPicks] = useState<Record<number, number[]>>({});
+  /** line -> how many wrong tile orders were submitted (`tile_build` lines; also remounts the builder). */
+  const [misses, setMisses] = useState<Record<number, number>>({});
   const reported = useRef(false);
   const showNow = useRef<() => void>(() => undefined);
   const skipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -110,12 +118,15 @@ export function Dialogue({
     setCur((x) => x + 1);
   };
 
-  // The screen scrolls only when a line is added, not on every change of layout.
+  // The screen follows the newest line: when a line is added, when it turns from "typing" into the full bubble (taller), when
+  // the learner's answer or a retry note is added under it. The shell keeps following while the content settles.
+  const answeredCount = Object.keys(results).length;
+  const retryCount = Object.values(wrongPicks).reduce((n, w) => n + w.length, 0) + Object.values(misses).reduce((n, m) => n + m, 0);
   useEffect(() => {
-    if (cur === 0) return;
+    if (cur === 0 && phase === 'typing') return;
     const t = setTimeout(() => scrollToEnd?.(), 80);
     return () => clearTimeout(t);
-  }, [cur, scrollToEnd]);
+  }, [cur, phase, answeredCount, retryCount, scrollToEnd]);
 
   useEffect(() => {
     const ratio = lines.length === 0 ? 1 : Math.min(1, (isDone ? lines.length : cur + 1) / lines.length);
@@ -140,6 +151,11 @@ export function Dialogue({
     }
   }, [isDone, answers, onAnswerChange]);
 
+  /**
+   * A learner line is answered until it is right: a miss keeps the line open (the wrong option is marked, the tiles are
+   * cleared) and the dialogue is never replayed. The engine grades the FIRST attempt of each line (`firstResults`), which is
+   * also what the bubble reports once the line is done.
+   */
   const commit = (answer: SimpleAnswer, skipped = false) => {
     if (!line) return;
     const index = cur;
@@ -148,13 +164,30 @@ export function Dialogue({
       { kind: 'dialogue', lines: [answer] },
       { addressGender: gender, lexicon },
     ).lines![0]!;
-    setAnswers((a) => [...a, answer]);
-    setResults((r) => ({ ...r, [index]: skipped ? 'skipped' : res }));
-    if (!skipped) (res.verdict === 'wrong' ? wrongHaptic : correctHaptic)();
+    const step = judgeLineAttempt({ hasFirst: firstResults.current[index] !== undefined, verdict: res.verdict, skipped });
+    if (step.recordAsAnswer) {
+      firstResults.current[index] = res;
+      setAnswers((a) => [...a, answer]);
+    }
+    if (!step.resolves) {
+      wrongHaptic();
+      if (answer.kind === 'choice') setWrongPicks((w) => ({ ...w, [index]: [...(w[index] ?? []), answer.index] }));
+      else setMisses((m) => ({ ...m, [index]: (m[index] ?? 0) + 1 }));
+      return;
+    }
+    const retried = firstResults.current[index] !== res;
+    setResults((r) => ({ ...r, [index]: skipped ? 'skipped' : firstResults.current[index]! }));
+    if (!skipped) (retried ? lightHaptic : res.verdict === 'wrong' ? wrongHaptic : correctHaptic)();
     if (skipped) {
       if (skipTimer.current) clearTimeout(skipTimer.current);
       skipTimer.current = setTimeout(advance, 300);
     }
+  };
+  /** "הצגת התשובה" after a miss: the line is done as the first attempt graded it, and the correct answer shows in its bubble. */
+  const giveUp = () => {
+    const index = cur;
+    const first = firstResults.current[index];
+    if (first) setResults((r) => ({ ...r, [index]: first }));
   };
 
   // Leaving the exercise cancels a pending advance (it would otherwise run after the next screen's clip started).
@@ -248,6 +281,9 @@ export function Dialogue({
             onCommit={commit}
             skipSpeaking={!!skipSpeaking}
             onCantSpeak={onCantSpeak}
+            wrongPicks={wrongPicks[cur] ?? []}
+            misses={misses[cur] ?? 0}
+            onGiveUp={giveUp}
           />
         </View>
       )}
@@ -391,23 +427,50 @@ interface TaskProps {
   skipSpeaking: boolean;
   onCantSpeak?: () => void;
   onCommit: (a: SimpleAnswer) => void;
+  /** Options of a `select` line picked wrong so far. */
+  wrongPicks: readonly number[];
+  /** Wrong tile orders of a `tile_build` line so far. */
+  misses: number;
+  onGiveUp: () => void;
 }
 
-function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSpeak, onCommit }: TaskProps) {
+/** Shown while a missed line is open again. Gender-neutral. */
+function RetryNote() {
+  const { theme } = useTheme();
+  return (
+    <AppText variant="heSmall" testID="dialogue-retry-note" style={{ color: theme.colors.error, textAlign: 'right' }}>
+      לא בדיוק. נסו שוב
+    </AppText>
+  );
+}
+
+function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSpeak, onCommit, wrongPicks, misses, onGiveUp }: TaskProps) {
   if (line.userTask === 'select') {
     return (
-      <ChoiceList
-        items={(line.options ?? []).map((o, i) => ({
-          key: String(i),
-          audio: o,
-          node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size="S" />,
-        }))}
-        disabled={disabled}
-        onChange={(index) => onCommit({ kind: 'choice', index })}
-      />
+      <View style={{ gap: space.s3, alignSelf: 'stretch' }}>
+        {wrongPicks.length > 0 ? <RetryNote /> : null}
+        <ChoiceList
+          items={(line.options ?? []).map((o, i) => ({
+            key: String(i),
+            audio: o,
+            node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size="S" />,
+          }))}
+          disabled={disabled}
+          wrongIndexes={wrongPicks.length > 0 ? wrongPicks : undefined}
+          onChange={(index) => onCommit({ kind: 'choice', index })}
+        />
+      </View>
     );
   }
-  if (line.userTask === 'tile_build') return <LineTiles line={line} gender={gender} showTranslit={showTranslit} disabled={disabled} onCommit={onCommit} />;
+  if (line.userTask === 'tile_build') {
+    return (
+      <View style={{ gap: space.s3, alignSelf: 'stretch' }}>
+        {misses > 0 ? <RetryNote /> : null}
+        <LineTiles key={`tiles-${misses}`} line={line} gender={gender} showTranslit={showTranslit} disabled={disabled} onCommit={onCommit} />
+        {misses > 0 ? <Button title="הצגת התשובה" variant="ghost" size="sm" fullWidth disabled={disabled} testID="line-give-up" onPress={onGiveUp} /> : null}
+      </View>
+    );
+  }
   if (skipSpeaking) return null;
   return (
     <SpeakFlow
@@ -415,13 +478,13 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
       expected={[resolveGender(line.text, gender).ar]}
       disabled={disabled}
       onCantSpeak={onCantSpeak}
-      onSelfOk={() => onCommit({ kind: 'self', ok: true })}
-      onStt={(transcript) => onCommit({ kind: 'stt', transcript })}
+      onSelfOk={(priorMisses) => onCommit(selfOkAnswer(priorMisses))}
+      onStt={(transcript, priorMisses) => onCommit(sttAnswer(transcript, priorMisses))}
     />
   );
 }
 
-function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak'>) {
+function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak' | 'wrongPicks' | 'misses' | 'onGiveUp'>) {
   const target = resolveGender(line.text, gender);
   const distractors = line.distractors ?? [];
   const [placed, setPlaced] = useState<string[] | undefined>();

@@ -23,13 +23,15 @@ interface Props {
   onChange: (index: number) => void;
   /** Set only after submit: marks the correct card green and a wrong pick red. */
   correctIndex?: number;
+  /** Options already picked wrong while the question is still open (a dialogue line is answered again in place): red and locked. */
+  wrongIndexes?: readonly number[];
 }
 
 /**
  * Column of selectable OptionCards (radio semantics). testIDs `option-<index>`. A tap anywhere on a card selects it;
  * glossable words inside open their gloss on long-press only (GlossOnLongPress).
  */
-export function ChoiceList({ items, disabled, onChange, correctIndex }: Props) {
+export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndexes }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   const [selected, setSelected] = useState<number | undefined>();
@@ -45,7 +47,9 @@ export function ChoiceList({ items, disabled, onChange, correctIndex }: Props) {
         const revealed = correctIndex !== undefined;
         const isSel = selected === i;
         const isCorrect = revealed && i === correctIndex;
-        const isWrongPick = revealed && isSel && i !== correctIndex;
+        const missed = !!wrongIndexes?.includes(i);
+        const isWrongPick = missed || (revealed && isSel && i !== correctIndex);
+        const locked = disabled || missed;
         const bg = isCorrect ? c.successSoft : isWrongPick ? c.errorSoft : isSel ? c.primarySoft : c.surface;
         const border = isCorrect ? c.success : isWrongPick ? c.error : isSel ? c.primary : c.border;
         return (
@@ -53,13 +57,13 @@ export function ChoiceList({ items, disabled, onChange, correctIndex }: Props) {
             <Pressable
               testID={`option-${i}`}
               accessibilityRole="radio"
-              accessibilityState={{ selected: isSel, disabled }}
+              accessibilityState={{ selected: isSel, disabled: locked }}
               accessibilityLabel={item.a11y}
-              disabled={disabled}
+              disabled={locked}
               onPress={() => choose(i)}
               style={[styles.card, { backgroundColor: bg, borderColor: border }]}
             >
-              <GlossOnLongPress onTap={disabled ? undefined : () => choose(i)}>{item.node}</GlossOnLongPress>
+              <GlossOnLongPress onTap={locked ? undefined : () => choose(i)}>{item.node}</GlossOnLongPress>
             </Pressable>
             {item.audio !== undefined && (
               <AudioButton size="md" muted={!enabled} onPress={() => play(item.audio!)} testID={`option-audio-${i}`} />

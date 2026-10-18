@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CHECKPOINT_MINUTES, LESSON_MINUTES, REVIEW_MINUTES, heroMinutes, heroSubtitle, heroTitle, ringState } from './continueHero';
+import { CHECKPOINT_MINUTES, LESSON_MINUTES, REVIEW_MINUTES, heroMinutes, heroSubtitle, heroTitle, ringState, waitingLine } from './continueHero';
 
 describe('heroMinutes', () => {
   it('estimates 5 for a lesson, 3 for a refresh, 8 for a checkpoint', () => {
@@ -47,5 +47,20 @@ describe('ringState', () => {
   it('fills by today XP over the goal, capped at 1', () => {
     expect(ringState(10, 40)).toMatchObject({ fraction: 0.25, reached: false, done: 10, goal: 40 });
     expect(ringState(90, 40)).toMatchObject({ fraction: 1, reached: true });
+  });
+});
+
+describe('waitingLine (ADR 0016 §3)', () => {
+  it('names the due items, then the step Continue starts', () => {
+    expect(waitingLine('lesson', 12)).toBe('12 מילים לחזרה בתרגול, ואז השיעור הבא');
+    expect(waitingLine('lesson', 1)).toBe('מילה אחת לחזרה בתרגול, ואז השיעור הבא');
+    expect(waitingLine('checkpoint', 3)).toBe('3 מילים לחזרה בתרגול, ואז אתגר הדיבור');
+    expect(waitingLine('refresh', 2)).toBe('2 מילים לחזרה בתרגול, ואז רענון סוף הסקשן');
+  });
+
+  it('with nothing due names only the next step, and nothing when the path is finished', () => {
+    expect(waitingLine('lesson', 0)).toBe('אין מילים לחזרה, ממשיכים לשיעור הבא');
+    expect(waitingLine('checkpoint', 0)).toBe('אין מילים לחזרה, ממשיכים לאתגר הדיבור');
+    expect(waitingLine('finished', 5)).toBeNull();
   });
 });

@@ -144,7 +144,7 @@ describe('skipped lines in a session', () => {
     const s = submit(createSession(lesson, open), { kind: 'dialogue', lines: [skipped, { kind: 'choice', index: 1 }] }, ctx).state;
     expect(Object.keys(s.itemOutcomes)).toEqual(['w.shway']);
     expect(s.itemOutcomes['w.shway']).toMatchObject({ wrong: true });
-    expect(s.queue.at(-1)).toEqual({ slot: 0, attempt: 1 }); // the dialogue is retried; the skipped line is asked again
+    expect(s.queue).toHaveLength(1); // the dialogue is not replayed: the player lets the learner fix the line in place
   });
 
   it('a skipped standalone speak is not re-queued, not graded, not in accuracy or skill outcomes', () => {
@@ -251,12 +251,10 @@ describe('checkpoint with skipped lines (ADR 0003: never block the learner)', ()
     expect(finishSession(s, checkpointOf(speakLines(5))).checkpoint).toMatchObject({ score: 0, passed: false, assessed: true });
   });
 
-  it('a retry of the dialogue cannot turn a skipped line back into an assessed one', () => {
+  it('a skipped line stays unassessed; the dialogue is not replayed after a miss', () => {
     const lines = speakLines(4);
     const lesson = checkpointOf(lines);
-    let s = advance(submit(createSession(lesson, open), { kind: 'dialogue', lines: [skipped, stt(1), wrongStt, wrongStt] }, ctx).state);
-    expect(isFinished(s)).toBe(false);
-    s = advance(submit(s, { kind: 'dialogue', lines: lines.map((_, i) => stt(i)) }, ctx).state);
+    const s = advance(submit(createSession(lesson, open), { kind: 'dialogue', lines: [skipped, stt(1), wrongStt, wrongStt] }, ctx).state);
     expect(isFinished(s)).toBe(true);
     const cp = finishSession(s, lesson).checkpoint!;
     expect(cp.score).toBeCloseTo(1 / 3, 10);
@@ -303,5 +301,58 @@ describe('real course checkpoints with the mic off', () => {
       const assessed = userLines.some((l) => l.userTask !== 'speak');
       expect(finishSession(s, lesson).checkpoint, unit.id).toEqual({ score: 1, passed: true, assessed, missedItems: [] });
     }
+  });
+});
+
+describe('finishSession spokenAnswers (ADR 0016 §2)', () => {
+  /** Plays every exercise: `pick` may answer it, else it gets its correct answer (so nothing is re-queued forever). */
+  function play(lesson: Lesson, pick: (kind: Exercise['kind']) => Answer | undefined = () => undefined, prefs = open) {
+    let s = createSession(lesson, prefs, {});
+    for (let guard = 0; !isFinished(s) && guard < 50; guard++) {
+      const cur = current(s)!;
+      if (isGraded(cur.exercise)) s = submit(s, pick(cur.exercise.kind) ?? correctAnswerFor(cur.exercise, ctx), ctx).state;
+      s = advance(s);
+    }
+    expect(isFinished(s)).toBe(true);
+    return finishSession(s, lesson);
+  }
+
+  const lesson = lessonOf([
+    { kind: 'speak', target: ar('شكرا') },
+    { kind: 'speak', target: ar('شوي') },
+    { kind: 'say_he_to_ar', promptHe: 'x', target: ar('أنا') },
+    { kind: 'type_ar', promptHe: 'x', answers: ['فلسطين'] },
+  ]);
+
+  it('counts the speaking exercises that were said, "I said it right" included', () => {
+    expect(play(lesson).spokenAnswers).toBe(3);
+    expect(play(lesson, (k) => (k === 'type_ar' ? undefined : { kind: 'self', ok: true })).spokenAnswers).toBe(3);
+  });
+
+  it('leaves out a skipped speaking exercise', () => {
+    let first = true;
+    const skipOne = (k: Exercise['kind']): Answer | undefined => {
+      if (k !== 'speak' || !first) return undefined;
+      first = false;
+      return skipped;
+    };
+    expect(play(lesson, skipOne).spokenAnswers).toBe(2);
+  });
+
+  it('counts the dialogue speak lines that were said, not the skipped ones', () => {
+    const spokenOf = (spec: string) => {
+      const { lesson, answer } = answered(spec);
+      return finishSession(submit(createSession(lesson, open, {}), answer, ctx).state, lesson).spokenAnswers;
+    };
+    expect(spokenOf('rsw')).toBe(2);
+    expect(spokenOf('ss')).toBe(0);
+  });
+
+  it('is absent when the session tracks nothing (no createSession opts, no timing)', () => {
+    expect(result('rr').summary).not.toHaveProperty('spokenAnswers');
+  });
+
+  it('counts nothing when speaking is off: say_he_to_ar is typed then', () => {
+    expect(play(lesson, undefined, micOff).spokenAnswers).toBe(0);
   });
 });

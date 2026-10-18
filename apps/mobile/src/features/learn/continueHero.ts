@@ -58,6 +58,26 @@ export function heroSubtitle(step: HeroStep, opts: { unitNumber?: number; refres
   return first ? `${first} · ${minutes}` : minutes;
 }
 
+/** What Continue starts, as the end of the waiting line ("ואז השיעור הבא") and after "ממשיכים" ("ממשיכים לשיעור הבא"). */
+const NEXT_STEP_HE: Record<Exclude<HeroStep, 'finished'>, { then: string; to: string }> = {
+  lesson: { then: 'השיעור הבא', to: 'לשיעור הבא' },
+  checkpoint: { then: 'אתגר הדיבור', to: 'לאתגר הדיבור' },
+  refresh: { then: 'רענון סוף הסקשן', to: 'לרענון סוף הסקשן' },
+};
+
+/**
+ * The line under the goal ring that says in words what is waiting (ADR 0016 §3): the items due for review (the store's
+ * `dueCount`, reviewed in Practice) and then the step Continue starts. "12 מילים לחזרה בתרגול, ואז השיעור הבא";
+ * nothing due: "אין מילים לחזרה, ממשיכים לשיעור הבא". Null when the path is finished (the card is not shown).
+ */
+export function waitingLine(step: HeroStep, dueCount: number): string | null {
+  if (step === 'finished') return null;
+  const next = NEXT_STEP_HE[step];
+  if (dueCount <= 0) return `אין מילים לחזרה, ממשיכים ${next.to}`;
+  const due = dueCount === 1 ? 'מילה אחת לחזרה בתרגול' : `${dueCount} מילים לחזרה בתרגול`;
+  return `${due}, ואז ${next.then}`;
+}
+
 /** The goal ring: the filled share (0..1) and whether the goal is reached. */
 export function ringState(todayXp: number, goalXp: number): { fraction: number; reached: boolean; done: number; goal: number } {
   const g = dailyGoalProgress(todayXp, goalXp);

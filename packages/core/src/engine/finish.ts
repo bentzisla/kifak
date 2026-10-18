@@ -47,6 +47,12 @@ export interface SessionSummary {
   latencies?: LatencySample[];
   /** Graded slots answered right on the first try whose shown kind is tile_build / type_ar / type_translit / listen_type. Same presence rule. */
   productionFirstTryCorrect?: number;
+  /**
+   * Speaking answers the learner gave aloud (ADR 0016 §2, "what you said aloud"): first tries whose SHOWN kind is speak,
+   * speak_respond or say_he_to_ar, plus the user `speak` lines of dialogues; skipped ones (mic off) do not count, "I said it
+   * right" does. A say_he_to_ar played as type_ar (speaking off) is typed, so it does not count. Same presence rule.
+   */
+  spokenAnswers?: number;
   /** Checkpoint lessons only (ADR 0008 §5): the first-try score, whether it passes, and the items of the missed lines. */
   checkpoint?: CheckpointResult;
   /**
@@ -83,7 +89,7 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
         if (line.skipped) continue; // a skipped line says nothing about the learner's speaking
         out.push({
           skill: LINE_SKILL[line.userTask],
-          firstTryCorrect: line.verdict !== 'wrong',
+          firstTryCorrect: line.verdict !== 'wrong' && !line.retried,
           weight: line.self ? SELF_GRADED_WEIGHT : 1,
         });
       }
@@ -102,11 +108,24 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
   return out;
 }
 
+const SPOKEN_KINDS: ReadonlySet<string> = new Set(['speak', 'speak_respond', 'say_he_to_ar']);
+
+function spokenAnswersOf(state: SessionState): number {
+  let n = 0;
+  for (const slot of answeredSlots(state)) {
+    const info = state.firstTryInfo[slot];
+    if (!info) continue;
+    if (info.lines) n += info.lines.filter((l) => l.userTask === 'speak' && !l.skipped).length;
+    else if (SPOKEN_KINDS.has(info.kind)) n += 1;
+  }
+  return n;
+}
+
 function latenciesOf(state: SessionState): LatencySample[] {
   const out: LatencySample[] = [];
   for (const slot of answeredSlots(state)) {
     const info = state.firstTryInfo[slot];
-    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story' || info.kind === 'say_he_to_ar') continue;
+    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story' || info.kind === 'say_he_to_ar' || info.retried) continue;
     out.push({ kind: info.kind, ms: info.ms, firstTryCorrect: state.firstTry[slot] !== 'wrong' });
   }
   return out;
@@ -163,6 +182,7 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
           skillOutcomes: skillOutcomesOf(state),
           latencies: latenciesOf(state),
           productionFirstTryCorrect: productionFirstTryCorrect!,
+          spokenAnswers: spokenAnswersOf(state),
         }
       : {}),
     ...(checkpoint ? { checkpoint } : {}),

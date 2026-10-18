@@ -59,7 +59,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   // Only a plain correct answer celebrates; match_pairs and dialogue keep their own titles.
   const runMilestone = v === 'correct' && !result.skipped && !isPairs && !isDialogue && isCorrectRunMilestone(correctRun);
   const lineResults = result.lines ?? [];
-  const okLines = lineResults.filter((l) => l.verdict !== 'wrong').length;
+  // A speaking line passed after a recognizer miss (`retried`) is not a first-try line: it is not in the count.
+  const okLines = lineResults.filter((l) => l.verdict !== 'wrong' && !l.retried).length;
   const title = isPairs
     ? v === 'correct'
       ? 'כל הזוגות נכונים!'
