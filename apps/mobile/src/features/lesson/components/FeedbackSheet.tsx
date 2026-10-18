@@ -8,10 +8,12 @@ import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
 import { AppText, Button, Icon, elevation, space, type, useTheme, type IconName } from '@/ui';
 
+import type { CardRef } from '@/data';
 import { feedbackBodyMaxHeight } from '../feedbackLayout';
 import { hasArabic, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
+import { ExplainFeedbackIcons } from './CardFeedback';
 import { rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
 
@@ -33,10 +35,12 @@ interface Props {
   onContinue: () => void;
   /** Opens the problem report sheet (ADR 0011 §2). Absent for a guest: no report icon is shown. */
   onReport?: () => void;
+  /** The `explainHe` note as a card (ADR 0018 §5): present when the slot is an authored lesson exercise, which shows "עזר לי" / "לא הבנתי" icons on the note. */
+  explainRef?: CardRef;
 }
 
 /** Bottom sheet replacing the "בדיקה" button after submit (docs/03 §11.2.2). */
-export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue, onReport }: Props) {
+export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue, onReport, explainRef }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   const { height: windowHeight } = useWindowDimensions();
@@ -130,9 +134,10 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
           <View testID="feedback-explain" style={[styles.explain, { backgroundColor: c.surface, borderColor: c.border }]}>
             <View style={styles.explainHead}>
               <Icon name="lightbulb" size={18} color="primary" />
-              <AppText variant="heSmall" color="primary">
+              <AppText variant="heSmall" color="primary" style={{ flex: 1 }}>
                 למה?
               </AppText>
+              {explainRef ? <ExplainFeedbackIcons cardRef={explainRef} /> : null}
             </View>
             <AppText variant="heSmall" style={{ textAlign: 'auto' }}>
               {exercise.explainHe}
