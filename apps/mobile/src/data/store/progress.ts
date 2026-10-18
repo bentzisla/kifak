@@ -29,6 +29,7 @@ import { cardPatch, loadNumbers, loadStoreState } from './load';
 import { loadDerivedSignals } from './signals';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshState } from './refresh';
+import { reviewStepState } from './reviewStep';
 import { syncingAs } from './syncRuntime';
 import type { AppState } from './types';
 
@@ -243,7 +244,12 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
 
   continueAction(now = new Date()) {
     const state = get();
-    return coreContinueAction({ path: state.steps, state: state.path, sectionRefresh: sectionRefreshState(state, now).gate });
+    return coreContinueAction({
+      path: state.steps,
+      state: state.path,
+      sectionRefresh: sectionRefreshState(state, now).gate,
+      reviewStep: reviewStepState(state, now).gate,
+    });
   },
 
   displayedStreak(now = new Date()) {

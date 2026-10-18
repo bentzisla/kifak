@@ -16,6 +16,11 @@ export interface ItemGrade {
   grade: Grade;
   mistake?: Mistake;
   contrast?: ItemId;
+  /**
+   * ADR 0019 §3: the `hard` comes only from recognition (no recall in the session). Whoever applies the grade turns it into
+   * `good` for a card FSRS is still learning (`settleRecognitionGrade`): `hard` would keep it in its learning steps for ever.
+   */
+  recognitionOnly?: true;
 }
 
 export interface SessionSummary {
@@ -165,9 +170,11 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
           : o.recall || !o.recognized || newHere.has(itemId)
             ? 'good'
             : 'hard';
+    const recognitionOnly = grade === 'hard' && !o.almost && !o.weak && !o.slow;
     return {
       itemId,
       grade,
+      ...(recognitionOnly ? { recognitionOnly: true as const } : {}),
       ...(grade === 'again' && o.mistake ? { mistake: o.mistake } : {}),
       ...(grade !== 'again' && o.contrast ? { contrast: o.contrast } : {}),
     };

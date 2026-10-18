@@ -7,8 +7,12 @@ import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/pract
 import { generateContrastExercise, generateItemExercise } from './generate';
 import { hash, rng, shuffle } from './rng';
 
-/** Exercises never used in a review: teaching-only cards, dialogues and stories (too long for a quick review). */
-export const REVIEW_EXCLUDED_KINDS: ReadonlySet<string> = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']);
+/**
+ * Exercises never used in a review: teaching-only cards, dialogues and stories (too long for a quick review), and the
+ * repetition kinds whose answer is on screen (`speak`, `type_translit`): a clean pass of those grades nothing (ADR 0019 §3),
+ * so a due item reviewed only by one would stay due for ever.
+ */
+export const REVIEW_EXCLUDED_KINDS: ReadonlySet<string> = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'type_translit']);
 /** At most this many exercises per item. */
 export const REVIEW_EXERCISES_PER_ITEM = 2;
 export const REVIEW_MAX_EXERCISES = 15;

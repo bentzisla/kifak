@@ -16,6 +16,7 @@ export type { AppState } from './types';
 export type { RecordCheckpointInput, RecordLessonInput } from './progress';
 export type { RecordReviewInput, ReviewOrigin } from './review';
 export { finishedSectionId, sectionRefreshItems, sectionRefreshState, setSectionRefreshEnabled } from './refresh';
+export { reviewStepState, setReviewStepsEnabled } from './reviewStep';
 export type { SectionRefreshState } from './refresh';
 export type { RecordTestOutInput, TestOutOutcome, TestOutSlice } from './testout';
 export { cardKeyOf, requestedCard } from './signals';

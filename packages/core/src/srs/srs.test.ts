@@ -20,6 +20,7 @@ import {
   type Importance,
   type ItemState,
   warmupSizeFor,
+  settleRecognitionGrade,
 } from './index';
 
 const t0 = new Date('2026-05-01T08:00:00Z');
@@ -371,5 +372,20 @@ describe('warmupSizeFor (ADR 0019 §2)', () => {
   it('treats a bad pressure as none', () => {
     expect(warmupSizeFor(Number.NaN)).toBe(3);
     expect(warmupSizeFor(-5)).toBe(3);
+  });
+});
+
+describe('settleRecognitionGrade (ADR 0019 §3)', () => {
+  const learning = newCard(t0);
+  const known: CardJson = { ...newCard(t0), state: 2, stability: 20, reps: 4, last_review: t0.toISOString() };
+  it('keeps a recognition-only hard for a card in review, and makes it good for a new or learning card', () => {
+    expect(settleRecognitionGrade('hard', true, known)).toBe('hard');
+    expect(settleRecognitionGrade('hard', true, learning)).toBe('good');
+    expect(settleRecognitionGrade('hard', true, undefined)).toBe('good');
+  });
+  it('leaves every other grade alone', () => {
+    expect(settleRecognitionGrade('hard', undefined, learning)).toBe('hard');
+    expect(settleRecognitionGrade('again', true, known)).toBe('again');
+    expect(settleRecognitionGrade('good', true, known)).toBe('good');
   });
 });

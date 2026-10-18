@@ -210,7 +210,8 @@ const order = lessonOrder(bundle);
 const allIds = new Set(Object.keys(lexicon));
 const wordsAndChunks = Object.values(lexicon).filter((i) => i.kind === 'word' || i.kind === 'chunk');
 const hasBlank = (id: string) => allForms(lexicon[id]!.text).some((f) => f.ar.includes('___'));
-const NOT_REVIEWED = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']);
+// Test-side copy of REVIEW_EXCLUDED_KINDS: teaching cards, long kinds, and the repetition kinds (ADR 0019 §3).
+const NOT_REVIEWED = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'type_translit']);
 /** Test-side copy of the kinds a leech may start with. */
 const EASY = new Set<string>(['listen_select', 'read_select', 'translate_select', 'what_would_you_say', 'fill_gap', 'match_pairs', 'tile_build_he']);
 const isIntro = (e: Exercise) => e.kind === 'intro_card';
@@ -456,7 +457,7 @@ describe('buildReviewLesson with leeches', () => {
     };
 
     it('swaps a production exercise that only tests the leech for a generated recognition exercise', () => {
-      const prod = reviewable.find((e) => ['tile_build', 'type_ar', 'type_translit', 'listen_type', 'speak'].includes(e.kind) && single(e))!;
+      const prod = reviewable.find((e) => ['tile_build', 'type_ar', 'listen_type'].includes(e.kind) && single(e))!;
       expect(prod).toBeDefined();
       const id = single(prod)!;
       const lesson = run([prod], [id], [id]);
