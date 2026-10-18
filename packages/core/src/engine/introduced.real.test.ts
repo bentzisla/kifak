@@ -50,6 +50,7 @@ const KNOWN_CONTENT_ISSUES: Record<string, string> = {
   // to the same Arabic once the blank is stripped, and no word item shares it, so the frame is the only match. The content is
   // legitimate: u08 teaches the frozen chunk "ما فهمت" and u19.l3 teaches "مش رح" before u20 introduces "رح" as a system.
   'u08.l4#5|f.ma_past_X': 'frame ما ___ matched by the single-word option "ما" of a fill_gap on the chunk ما فهمت (u08), before u19.l1',
+  'u19.l3#10|f.rah_X': 'frame رح ___ matched by the single-word option "رح" of a fill_gap on مش رح (u19.l3), before u20.l1',
 };
 
 /** Lesson index in the course at which `lesson` is played (a checkpoint plays after the last lesson of its unit). */

@@ -54,6 +54,14 @@ exercises:
     heTranslit: בְּתִאְדַר תִּיגִ'י?
   - ar: بيقدر يروح
     heTranslit: בִּיאְדַר יְרוּח
+- kind: say_he_to_ar
+  promptHe: היום אני {צריך|צריכה} לעבוד
+  target:
+    ar: لازم أشتغل اليوم.
+    heTranslit: לַאזִם אַשְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم لازم أشتغل.
+    heTranslit: אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.
 - kind: tile_build
   promptHe: אני לא {יכול|יכולה} לבוא היום
   answer: &a3
@@ -75,9 +83,8 @@ exercises:
   - لازم
   - أجي
   - مشغول
-- kind: say_he_to_ar
-  promptHe: אני לא {יכול|יכולה} לבוא היום, אני {עסוק|עסוקה}
-  target:
+- kind: fill_gap
+  sentence:
     ar: ما بقدر أجي اليوم، أنا مشغول.
     heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּל.
     byGender:
@@ -87,6 +94,14 @@ exercises:
       f:
         ar: ما بقدر أجي اليوم، أنا مشغولة.
         heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּלֶה.
+  gapIndex: 1
+  options:
+  - بقدر
+  - بتقدر
+  - بيقدر
+  answer: 0
+  meaningHe: אני לא {יכול|יכולה} לבוא היום, אני {עסוק|עסוקה}.
+  explainHe: כשמדברים על עצמנו אומרים {ar:بقدر}.
 - kind: type_ar
   promptHe: אני {יכול|יכולה} לדבר קצת ערבית
   answers:
@@ -104,11 +119,6 @@ exercises:
     ar: بقدر أجي بكرا.
     heTranslit: בַּאְדַר אַגִ'י בֻּכְּרַא.
   promptHe: אמרו בקול שאתם {יכולים|יכולות} לבוא מחר.
-- kind: say_he_to_ar
-  promptHe: אני לא {יודע|יודעת} הרבה
-  target:
-    ar: ما بعرف كتير
-    heTranslit: מַא בַּעְרֵף כְּתִיר
 - kind: speak_respond
   questionAudio:
     ar: بتقدر تيجي الحد؟ / بتقدري تيجي الحد؟

@@ -60,6 +60,30 @@ exercises:
   answer: 0
   explainHe: לפני תואר שמים {ar:مش}, ו-{ar:ما} באה לפני פועל.
   meaningHe: העבודה לא טובה
+- kind: fill_gap
+  sentence:
+    ar: أنا ما رحت على الشغل
+    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  gapIndex: 1
+  options:
+  - ما
+  - مش
+  - رح
+  answer: 0
+  explainHe: לפני פועל בעבר שמים {ar:ما}.
+  meaningHe: אני לא הלכתי לעבודה
+- kind: fill_gap
+  sentence:
+    ar: مش رح أروح
+    heTranslit: מִש רַח אַרוּח
+  gapIndex: 1
+  options:
+  - رح
+  - رحت
+  - ما
+  answer: 0
+  explainHe: '{ar:مش رح} פירושו "לא אלך", והמילה {ar:رح} קצרה, בלי י.'
+  meaningHe: אני לא אלך
 - kind: tile_build
   promptHe: אני לא אלך לעבודה
   answer:
@@ -130,24 +154,11 @@ exercises:
   - رح
   - أروح
   explainHe: לפני בינוני כמו {ar:جاي} או {ar:رايح} שמים {ar:مش}, לא {ar:ما}. {ar:هلّق} ("עכשיו") אפשר להוסיף בסוף.
-- kind: say_he_to_ar
-  promptHe: סמירה לא הלכה הביתה
-  target:
-    ar: سميرة ما راحت على البيت
-    heTranslit: סַמִירַה מַא רַאחַת עַלַא אִלְבֵּית
 - kind: speak
   promptHe: אמרו בקול שלא תלכו.
   target:
     ar: مش رح أروح.
     heTranslit: מִש רַח אַרוּח.
-- kind: say_he_to_ar
-  promptHe: אני לא {מדבר|מדברת} אנגלית
-  target:
-    ar: أنا ما بحكي إنجليزيّ
-    heTranslit: אַנַא מַא בַּחְכִּי אִנְגְּלִיזִי
-  alsoAccept:
-    - ar: ما بحكي إنجليزيّ.
-      heTranslit: מַא בַּחְכִּי אִנְגְּלִיזִי.
 - kind: type_ar
   promptHe: אני לא אלך
   answers:
@@ -161,7 +172,15 @@ exercises:
   - מא רח ארוח
   - אנא מא רח ארוח
 - kind: say_he_to_ar
-  promptHe: יש כאן מחשב
+  promptHe: סמירה לא הלכה הביתה
   target:
-    ar: في كمبيوتر هون
-    heTranslit: פִי כּוֹמְפְּיוּטֶר הוֹן
+    ar: سميرة ما راحت على البيت
+    heTranslit: סַמִירַה מַא רַאחַת עַלַא אִלְבֵּית
+- kind: say_he_to_ar
+  promptHe: אני לא {עובד|עובדת} היום
+  target:
+    ar: أنا ما بشتغل اليوم.
+    heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: ما بشتغل اليوم.
+    heTranslit: מַא בַּשְׁתְעֵ'ל אִלְיוֹם.

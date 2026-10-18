@@ -63,6 +63,14 @@ exercises:
       f:
         ar: مضطرّة أروح
         heTranslit: מֻצְ'טַרַּה אַרוּח
+- kind: say_he_to_ar
+  promptHe: אפשר שאבוא מחר?
+  target:
+    ar: ممكن أجي بكرا؟
+    heTranslit: מֻמְכִּן אַגִ'י בֻּכְּרַא?
+  alsoAccept:
+  - ar: بكرا ممكن أجي؟
+    heTranslit: בֻּכְּרַא מֻמְכִּן אַגִ'י?
 - kind: tile_build
   promptHe: אסור לאכול כאן
   answer: *a1
@@ -74,15 +82,10 @@ exercises:
   - هلّق
   - بكرا
 - kind: say_he_to_ar
-  promptHe: מחר אני {צריך|צריכה} ללכת לעבודה
+  promptHe: מותר לי לאכול כאן?
   target:
-    ar: لازم أروح على الشغل بكرا.
-    heTranslit: לַאזִם אַרוּח עַלַא אִשֻּׁע'וֹל בֻּכְּרַא.
-  alsoAccept:
-  - ar: بكرا لازم أروح على الشغل.
-    heTranslit: בֻּכְּרַא לַאזִם אַרוּח עַלַא אִשֻּׁע'וֹל.
-  - ar: لازم أروح بكرا على الشغل.
-    heTranslit: לַאזִם אַרוּח בֻּכְּרַא עַלַא אִשֻּׁע'וֹל.
+    ar: مسموح آكل هون؟
+    heTranslit: מַסְמוּח אַאכוֹל הוֹן?
 - kind: fill_gap
   sentence:
     ar: "كريم: أنا مضطرّ أروح عند الدكتور."
@@ -95,14 +98,26 @@ exercises:
   answer: 2
   meaningHe: "כרים אומר: אני נאלץ ללכת לרופא."
   explainHe: '{ar:مضطرّ} פירושו "נאלץ", ולכן הוא מתאים כאן.'
-- kind: say_he_to_ar
-  promptHe: אסור לעשן כאן
-  target:
+- kind: fill_gap
+  sentence:
     ar: ممنوع تدخّن هون.
     heTranslit: מַמְנוּע תְּדַח'ֵּן הוֹן.
-  alsoAccept:
-  - ar: ممنوع تدخّني هون.
-    heTranslit: מַמְנוּע תְּדַח'ֵּנִי הוֹן.
+  gapIndex: 0
+  options:
+  - لازم
+  - مسموح
+  - ممنوع
+  answer: 2
+  meaningHe: אסור לעשן כאן.
+  explainHe: כשאומרים שאסור, משתמשים ב-{ar:ممنوع}.
+- kind: type_ar
+  promptHe: אסור לעשן כאן
+  answers:
+  - ممنوع تدخّن هون
+  - ممنوع تدخّني هون
+  answersTranslit:
+  - מַמְנוּע תְּדַח'ֵּן הוֹן
+  - מַמְנוּע תְּדַח'ֵּנִי הוֹן
 - kind: speak
   target:
     ar: مضطرّ أروح / مضطرّة أروح
@@ -115,20 +130,10 @@ exercises:
         ar: مضطرّة أروح
         heTranslit: מֻצְ'טַרַּה אַרוּח
   promptHe: אמרו בקול שאתם {נאלצים|נאלצות} ללכת.
-- kind: say_he_to_ar
-  promptHe: אני רוצה ללכת הביתה עכשיו
-  target:
-    ar: بدّي أروّح هلّق.
-    heTranslit: בִּדִּי אַרַוֵּח הַלַּא.
 - kind: listen_type
   audio: c.mamnoo3_takol
   answers:
   - ممنوع تاكل
-- kind: say_he_to_ar
-  promptHe: אפשר להיכנס לרופא?
-  target:
-    ar: ممكن أدخل عند الدكتور؟
-    heTranslit: מֻמְכִּן אַדְח'ֻל עִנְד אִדֹּכְּתוֹר?
 - kind: speak_respond
   questionAudio:
     ar: ممكن آكل هون؟

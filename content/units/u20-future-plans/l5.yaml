@@ -50,11 +50,6 @@ exercises:
   - مبارح
   - رحت
   - بدّي
-- kind: say_he_to_ar
-  promptHe: שבוע הבא אלך לחיפה
-  target:
-    ar: الأسبوع الجاي رح أروح على حيفا.
-    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַרוּח עַלַא חֵיפַא.
 - kind: what_would_you_say
   situationHe: "שואלים אם {תבוא|תבואי} מחר, ו{אתה עוד לא יודע|את עוד לא יודעת}. לא מבטיחים. אומרים: נראה."
   options:
@@ -70,11 +65,6 @@ exercises:
   target:
     ar: أكيد رح أجي.
     heTranslit: אַכִּיד רַח אַגִ'י.
-- kind: say_he_to_ar
-  promptHe: תלך לעבודה מחר? (מדברים עם גבר)
-  target:
-    ar: رح تروح على الشغل بكرا؟
-    heTranslit: רַח תְרוּח עַלַא אִשֻּׁע'וֹל בֻּכְּרַא?
 - kind: listen_select
   prompt:
     ar: مش أكيد رح أسبح.
@@ -85,6 +75,23 @@ exercises:
   - לא בטוח שאשחה
   - שחיתי אתמול
   answer: 2
+- kind: say_he_to_ar
+  promptHe: שבוע הבא אלך לחיפה
+  target:
+    ar: الأسبوع الجاي رح أروح على حيفا.
+    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַרוּח עַלַא חֵיפַא.
+- kind: say_he_to_ar
+  promptHe: אני {מתכוון|מתכוונת} לשחות בים
+  target:
+    ar: ناوي أسبح على البحر. / ناوية أسبح على البحر.
+    heTranslit: נַאוִי אַסְבַּח עַלַא אִלְבַּחְר. / נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
+    byGender:
+      m:
+        ar: ناوي أسبح على البحر.
+        heTranslit: נַאוִי אַסְבַּח עַלַא אִלְבַּחְר.
+      f:
+        ar: ناوية أسبح على البحر.
+        heTranslit: נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.
 - kind: dialogue
   lines:
   - speaker: samira
@@ -162,8 +169,3 @@ exercises:
       heTranslit: תַמַאם, אִנְשַאלְלַה. מַע אִסַּלַאמֶה!
     userTask: speak
     hintHe: אמרו בסדר, בעזרת השם, והיפרדו
-- kind: say_he_to_ar
-  promptHe: אני אבוא בעוד יומיים
-  target:
-    ar: رح أجي بعد يومين
-    heTranslit: רַח אַגִ'י בַּעְד יוֹמֵין

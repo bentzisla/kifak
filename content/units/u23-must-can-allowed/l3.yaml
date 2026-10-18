@@ -55,6 +55,14 @@ exercises:
     heTranslit: מֻמְכִּן אִלְחַדּ?
   - ar: مش ممكن الحد
     heTranslit: מִש מֻמְכִּן אִלְחַדּ
+- kind: say_he_to_ar
+  promptHe: אני לא {יכול|יכולה} לבוא היום
+  target:
+    ar: ما بقدر أجي اليوم.
+    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم ما بقدر أجي.
+    heTranslit: אִלְיוֹם מַא בַּאְדַר אַגִ'י.
 - kind: tile_build
   promptHe: אפשר להיכנס לרופא?
   answer:
@@ -90,11 +98,6 @@ exercises:
 - kind: speak
   target: *a1
   promptHe: שאלו אם אפשר שתבואו מחר.
-- kind: say_he_to_ar
-  promptHe: יש לי תור אצל הרופא
-  target:
-    ar: عندي موعد عند الدكتور
-    heTranslit: עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹר
 - kind: speak_respond
   questionAudio: *a2
   expected:

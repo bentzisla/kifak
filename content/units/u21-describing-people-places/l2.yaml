@@ -43,6 +43,8 @@ exercises:
     heTranslit: כַּרִים שַאטֵר
   - ar: كريم طيّب وهادي
     heTranslit: כַּרִים טַיֵּבּ וְהַאדִי
+  - ar: سميرة شاطرة
+    heTranslit: סַמִירַה שַאטְרֶה
 - kind: tile_build
   promptHe: כרים חרוץ
   answer:
@@ -79,11 +81,12 @@ exercises:
       f:
         ar: أنا مش كسلانة.
         heTranslit: אַנַא מִש כַּסְלַאנֶה.
-- kind: say_he_to_ar
-  promptHe: השיער שלה ארוך
-  target:
-    ar: شعرها طويل.
-    heTranslit: שַעְרְהַא טַוִיל.
+- kind: type_translit
+  prompt:
+    ar: شاطرين
+    heTranslit: שַאטְרִין
+  answers:
+  - שאטרין
 - kind: listen_select
   prompt:
     ar: هو كبير، وهم كبار.
@@ -118,7 +121,7 @@ exercises:
   answer: 2
   explainHe: ג'ודי היא ילדה, ולכן התואר מקבל {ar:ـة} ונהיה {ar:شاطرة}. {ar:شاطر} הוא לזכר, ו{ar:شاطرين} הוא לרבים.
 - kind: say_he_to_ar
-  promptHe: אחי גדול
+  promptHe: השיער שלה ארוך
   target:
-    ar: أخوي كبير
-    heTranslit: אַח'וּי כְּבִיר
+    ar: شعرها طويل.
+    heTranslit: שַעְרְהַא טַוִיל.

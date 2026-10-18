@@ -49,11 +49,6 @@ exercises:
   - مش
   - أجي
   - بكرا
-- kind: say_he_to_ar
-  promptHe: אחרי שלוש
-  target:
-    ar: بعد الساعة ثلاثة
-    heTranslit: בַּעְד אִסַּאעַה תַלַאתֶה
 - kind: type_ar
   promptHe: מה אני {צריך|צריכה} לעשות?
   answers:
@@ -64,18 +59,6 @@ exercises:
     heTranslit: בִּדִּי אַעְמַל מַוְעֵד.
   promptHe: אמרו בקול שאתם רוצים לקבוע תור.
 - kind: say_he_to_ar
-  promptHe: אפשר שאבוא מחר?
-  target:
-    ar: ممكن أجي بكرا؟
-    heTranslit: מֻמְכִּן אַגִ'י בֻּכְּרַא?
-  alsoAccept:
-  - ar: بكرا ممكن أجي؟
-    heTranslit: בֻּכְּרַא מֻמְכִּן אַגִ'י?
-- kind: listen_type
-  audio: c.biddi_a3mal_maw3ed
-  answers:
-  - بدّي أعمل موعد
-- kind: say_he_to_ar
   promptHe: אני לא {יכול|יכולה} לבוא היום
   target:
     ar: ما بقدر أجي اليوم.
@@ -83,6 +66,22 @@ exercises:
   alsoAccept:
   - ar: اليوم ما بقدر أجي.
     heTranslit: אִלְיוֹם מַא בַּאְדַר אַגִ'י.
+- kind: say_he_to_ar
+  promptHe: אני {נאלץ|נאלצת} ללכת
+  target:
+    ar: مضطرّ أروح / مضطرّة أروح
+    heTranslit: מֻצְ'טַר אַרוּח / מֻצְ'טַרַּה אַרוּח
+    byGender:
+      m:
+        ar: مضطرّ أروح
+        heTranslit: מֻצְ'טַר אַרוּח
+      f:
+        ar: مضطرّة أروح
+        heTranslit: מֻצְ'טַרַּה אַרוּח
+- kind: listen_type
+  audio: c.biddi_a3mal_maw3ed
+  answers:
+  - بدّي أعمل موعد
 - kind: dialogue
   lines:
   - speaker: samira

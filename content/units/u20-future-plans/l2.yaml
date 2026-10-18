@@ -99,11 +99,12 @@ exercises:
   target:
     ar: رح نروح على البحر
     heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר
-- kind: say_he_to_ar
-  promptHe: מחר אני אשתה קפה
-  target:
-    ar: رح أشرب قهوة بكرا.
-    heTranslit: רַח אַשְרַבּ אַהְוֶה בֻּכְּרַא.
+- kind: type_translit
+  prompt:
+    ar: رح يروح
+    heTranslit: רַח יְרוּח
+  answers:
+  - רח ירוח
 - kind: what_would_you_say
   situationHe: "מספרים על כרים: מחר הוא ילך."
   options:
@@ -115,11 +116,6 @@ exercises:
     heTranslit: כַּרִים רַח נְרוּח
   answer: 1
   explainHe: "{ar:راح} עם א ארוכה הוא עבר, ו-{ar:رح يروح} הוא עתיד."
-- kind: say_he_to_ar
-  promptHe: אנחנו עובדים יחד
-  target:
-    ar: إحنا منشتغل سوا
-    heTranslit: אִחְנַא מְנִשְתְע'ֵל סַוַא
 - kind: listen_select
   prompt:
     ar: رح تروح على الشغل بكرا؟
@@ -130,3 +126,11 @@ exercises:
   - תלך לעבודה מחר?
   - אני אלך לעבודה מחר
   answer: 2
+- kind: say_he_to_ar
+  promptHe: מחר אני אשתה קפה
+  target:
+    ar: رح أشرب قهوة بكرا.
+    heTranslit: רַח אַשְרַבּ אַהְוֶה בֻּכְּרַא.
+  alsoAccept:
+  - ar: بكرا رح أشرب قهوة.
+    heTranslit: בֻּכְּרַא רַח אַשְרַבּ אַהְוֶה.
