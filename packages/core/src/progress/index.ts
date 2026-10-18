@@ -3,6 +3,7 @@ export * from './xp';
 export * from './streak';
 export * from './path';
 export * from './sectionRefresh';
+export * from './reviewStep';
 export * from './level';
 export * from './keep';
 export * from './testout';

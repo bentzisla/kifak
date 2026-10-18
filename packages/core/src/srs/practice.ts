@@ -76,3 +76,18 @@ export function reviewPressure(states: readonly ItemState[], now: Date, importan
   // Round away float noise (0.7 is not exact) so a threshold such as `>= 10` is hit exactly.
   return Math.round((sum / PRESSURE_UNIT_WEIGHT) * 1e9) / 1e9;
 }
+
+/** ADR 0019 §2: the warm-up is `WARMUP_BASE_SIZE` exercises plus one per `WARMUP_PRESSURE_PER_EXTRA` of review pressure ... */
+export const WARMUP_BASE_SIZE = 3;
+export const WARMUP_PRESSURE_PER_EXTRA = 15;
+/** ... and never more than this. */
+export const WARMUP_MAX_SIZE = 8;
+
+/**
+ * How many warm-up exercises a lesson opens with (ADR 0019 §2): `clamp(3 + round(pressure / 15), 3, 8)`, where `pressure`
+ * is `reviewPressure` at the start of the lesson. A heavy queue gets a longer warm-up, a light one the usual three.
+ */
+export function warmupSizeFor(pressure: number): number {
+  const extra = Number.isFinite(pressure) && pressure > 0 ? Math.round(pressure / WARMUP_PRESSURE_PER_EXTRA) : 0;
+  return Math.min(WARMUP_MAX_SIZE, Math.max(WARMUP_BASE_SIZE, WARMUP_BASE_SIZE + extra));
+}
