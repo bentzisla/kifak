@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.15',
+    date: '2026-10-18',
+    items: [
+      'בדיאלוג ובסיפור: טעות מתקנים במקום ומנסים שוב, בלי שהדיאלוג חוזר מההתחלה בסוף השיעור',
+      '"איך אומרים בערבית?": אחרי שהבדיקה לא שמעה נכון יש גם "לנסות שוב"',
+      'השורה האחרונה בדיאלוג ובסיפור נגללת עכשיו עד הסוף ולא נשארת מוסתרת מתחת לכפתור',
+    ],
+  },
+  {
     version: '1.9.14',
     date: '2026-10-18',
     items: [
