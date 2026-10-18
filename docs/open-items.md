@@ -92,6 +92,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | I24 | ADR 0019 §5: predicted R on ADR 0018's learning statistics and a calibration line in the course-health report; with ADR 0018 steps 2–3. | [adr/0019](adr/0019-recall-and-review-capacity.md) §5 |
 | I25 | Tier 2 stays furthest below its retention target in every simulated scenario (39–74% below 0.93): its target is close to tier 1's while its warm-up weight is flattened. Re-check after I23 ships. | review of 2026-10-18 |
 | I26 | Several lessons have no listening exercise at all (before and after the say_he_to_ar rollout), e.g. u06.l4–l5, u07.l4, u08.l4, u10.l4, u11.l4, u12.l4, u14.l5, u15.l4–l5, u16.l4–l5, u17.l3, u18.l3, u19.l3, u19.l5, u21.l5. Consider a rule (at least one `listen_*` per lesson). | say_he_to_ar rollout 2026-10-18 |
+| I27 | ADR 0016 package 4 ("הקול שלך"): with the speech recognizer on, the unit's final `speak_respond` asks it to keep its audio (`recordingOptions.persist`, which on Android 13+ feeds the recognizer from the app's own microphone source). Not tried on a phone yet: check on the phone that recognition there still works as before and that the card plays the kept recording; a failure falls back to record & compare and turns keeping off for the app session. | `features/speech/useSpeechCheck.ts`, [profile.md](screens/profile.md) §3 |
 
 ## 6. Known gaps and environment
 

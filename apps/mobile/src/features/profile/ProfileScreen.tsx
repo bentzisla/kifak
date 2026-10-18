@@ -33,6 +33,7 @@ import { ProgressSummary } from './ProgressSummary';
 import { ResetProgress } from './ResetProgress';
 import { streakMilestoneLine } from './streakMilestone';
 import { useProfileMeasures } from './useProfileMeasures';
+import { VoiceCard } from './VoiceCard';
 
 function ChangelogEntry({ version, date, items }: { version: string; date: string; items: string[] }) {
   const [open, toggle] = useSessionOpen(`whats-new-${version}`, true);
@@ -240,6 +241,7 @@ export function ProfileScreen() {
 
           {/* Beside the streak: on which days the learner practised (ADR 0016 §4). */}
           <PracticeCalendar data={measures} />
+          <VoiceCard />
 
           <ProgressSummary />
 
