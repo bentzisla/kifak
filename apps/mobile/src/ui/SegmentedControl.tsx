@@ -73,7 +73,7 @@ export function SegmentedControl<T extends string | number | boolean | null>({
             <AppText
               variant={selected ? 'heBodyStrong' : 'heBody'}
               color={selected ? (colorScheme === 'dark' ? 'onPrimaryFill' : 'primary') : 'textSecondary'}
-              numberOfLines={1}
+              style={{ textAlign: 'center' }}
             >
               {o.label}
             </AppText>

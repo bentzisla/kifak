@@ -47,12 +47,11 @@ export function ArabicFaceSetting() {
       <AppText variant="heBody" accessibilityRole="header">
         גופן ערבי (השוואה)
       </AppText>
-      <View style={{ flexDirection: 'row', gap: 8 }}>
+      <View style={{ gap: 8 }}>
         {ARABIC_FACES.map((face) => (
           <View
             key={face}
             style={{
-              flex: 1,
               alignItems: 'center',
               paddingVertical: 4,
               borderRadius: theme.radius.md,
