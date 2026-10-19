@@ -15,7 +15,10 @@ interface Props {
 
 const SIZES = { xl: 96, lg: 64, md: 48, sm: 40 } as const;
 
-/** Round speaker / turtle (slow) button. Hit area is at least 48dp (the `sm` visual is padded by hitSlop). */
+/**
+ * Round speaker / snail (slow) button: a soft sea disc with a sea icon, a deep sea fill while playing
+ * (docs/plans/2026-10-ui-redesign.md §6). Hit area is at least 48dp (the `sm` visual is padded by hitSlop).
+ */
 export function AudioButton({ onPress, size = 'lg', slow, playing, muted, testID, label }: Props) {
   const { theme } = useTheme();
   const d = SIZES[size];
@@ -27,23 +30,23 @@ export function AudioButton({ onPress, size = 'lg', slow, playing, muted, testID
       accessibilityRole="button"
       accessibilityLabel={label ?? (slow ? 'השמעה איטית' : 'השמעה')}
       hitSlop={size === 'sm' ? 8 : 0}
-      style={[
+      style={({ pressed }) => [
         styles.base,
         {
           width: d,
           height: d,
           borderRadius: d / 2,
-          backgroundColor: playing ? c.primary : c.primarySoft,
-          borderColor: c.primary,
+          backgroundColor: playing ? c.primaryFill : c.primarySoft,
           opacity: muted ? 0.45 : 1,
+          transform: [{ scale: pressed && !muted ? 0.95 : 1 }],
         },
       ]}
     >
-      <Icon name={muted ? 'muted' : slow ? 'slow' : 'speaker'} size={Math.round(d * 0.5)} color={playing ? 'textInverse' : 'primary'} />
+      <Icon name={muted ? 'muted' : slow ? 'slow' : 'speaker'} size={Math.round(d * 0.48)} color={playing ? 'onPrimaryFill' : 'primary'} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  base: { alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
+  base: { alignItems: 'center', justifyContent: 'center' },
 });

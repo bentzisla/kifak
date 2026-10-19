@@ -74,6 +74,7 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
     minWidth: 0,
   },
+  centered: { alignItems: 'center' },
 });
 
 /**
@@ -115,9 +116,11 @@ export function ArabicText({
   }
 
   const paddingVertical = (arStyle.lineHeight - arStyle.fontSize) / 2;
+  const centered = StyleSheet.flatten(style)?.textAlign === 'center';
 
   return (
-    <View style={styles.container}>
+    // `textAlign: 'center'` on the Arabic line centres the whole stack (the line shrinks to its text inside the column).
+    <View style={[styles.container, centered && styles.centered]}>
       <Text
         accessibilityLanguage="ar"
         {...props}
@@ -141,6 +144,7 @@ export function ArabicText({
         <Text
           style={[
             styles.translitText,
+            centered && { textAlign: 'center' },
             {
               fontFamily: trStyle.fontFamily,
               fontSize: trStyle.fontSize,

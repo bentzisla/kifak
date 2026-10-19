@@ -88,7 +88,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
     return {
       backgroundColor: state === 'done' ? c.successSoft : state === 'bad' ? c.errorSoft : state === 'current' ? c.primarySoft : c.surface,
       borderColor: state === 'done' ? c.success : state === 'bad' ? c.error : state === 'current' ? c.primary : c.border,
-      opacity: state === 'done' ? 0.55 : 1,
+      opacity: state === 'done' ? 0.7 : 1,
     };
   };
   const badge = (side: 'ar' | 'he', i: number) => {
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   cols: { flexDirection: rowFromRight, gap: space.s5 },
   col: { flex: 1, gap: space.s3 },
   // Same fixed height and width for every tile in both columns (fits Arabic S + transliteration).
-  card: { height: 92, alignSelf: 'stretch', borderWidth: 3, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  card: { height: 92, alignSelf: 'stretch', borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   badge: { position: 'absolute', top: 4, end: 6 },
   currentBar: { position: 'absolute', start: 0, top: 10, bottom: 10, width: 6, borderRadius: 3 },
 });

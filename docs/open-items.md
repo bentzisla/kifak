@@ -74,7 +74,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | ID | Proposal | Source |
 |---|---|---|
 | I1 | `maxFontSizeMultiplier` and a `minHeight` for buttons: very large system fonts clip fixed-height buttons. | docs/03 pass |
-| I3 | Since 1.9.25 cards draw no shadow in dark and `Button` has a keyboard focus ring; the feedback and explanation sheets still draw `shadowLg` in dark, and other pressables (options, tiles, rows) have no focus ring. | UI redesign R2/R3 |
+| I3 | Since 1.9.28 cards and the feedback sheet draw no shadow in dark and `Button` has a keyboard focus ring; the explanation sheet still draws `shadowLg` in dark, and other pressables (options, tiles, rows) have no focus ring. | UI redesign R7/R8 |
 | I4 | App icon and splash are still the Expo template. | docs/03 pass |
 | I5 | Locked path rows: a gentle "finish the current lesson first" message instead of a dead tap. | docs/03 pass |
 | I7 | Report sheet: show the reported tip's text so the learner can point at the wrong part. | report u19.l3 (2026-10-12) |
@@ -95,6 +95,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | I25 | Tier 2 stays furthest below its retention target in every simulated scenario (39–74% below 0.93): its target is close to tier 1's while its warm-up weight is flattened. Re-check a few weeks after 1.9.22 (ADR 0019 §2–§4) ships. | review of 2026-10-18 |
 | I26 | Several lessons have no listening exercise at all (before and after the say_he_to_ar rollout), e.g. u06.l4–l5, u07.l4, u08.l4, u10.l4, u11.l4, u12.l4, u14.l5, u15.l4–l5, u16.l4–l5, u17.l3, u18.l3, u19.l3, u19.l5, u21.l5. Consider a rule (at least one `listen_*` per lesson). | say_he_to_ar rollout 2026-10-18 |
 | I27 | ADR 0016 package 4 ("הקול שלך"): with the speech recognizer on, the unit's final `speak_respond` asks it to keep its audio (`recordingOptions.persist`, which on Android 13+ feeds the recognizer from the app's own microphone source). Not tried on a phone yet: check on the phone that recognition there still works as before and that the card plays the kept recording; a failure falls back to record & compare and turns keeping off for the app session. | `features/speech/useSpeechCheck.ts`, [profile.md](screens/profile.md) §3 |
+| I28 | The lesson header counts graded exercises ("0/7") while its bar also counts intro and tip cards, so after a run of new-word cards the bar is half full at "0/7". Fix: a core helper (next to `progress()` in `packages/core/src/engine/session.ts`, owned by the engine work) that returns the same done/total the bar uses, shown by `LessonHeader`. | UI redesign audit (plan §7) |
 
 ## 6. Known gaps and environment
 
