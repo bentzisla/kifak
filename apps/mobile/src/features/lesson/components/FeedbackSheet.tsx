@@ -52,7 +52,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   const tone: 'correct' | 'almost' | 'wrong' = isPairs && v === 'wrong' ? 'almost' : v;
   const palette = {
     correct: { bg: c.successSoft, fg: c.onSuccessSoft, accent: c.success, onAccent: c.textInverse, button: 'success' as const, icon: 'check' as IconName },
-    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, button: 'ember' as const, icon: 'info' as IconName },
+    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, button: 'amber' as const, icon: 'info' as IconName },
     wrong: { bg: c.errorSoft, fg: c.onErrorSoft, accent: c.error, onAccent: c.textInverse, button: 'danger' as const, icon: 'close' as IconName },
   }[tone];
 

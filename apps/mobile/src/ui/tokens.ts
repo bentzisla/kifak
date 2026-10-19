@@ -1,85 +1,105 @@
-import { TextStyle } from 'react-native';
+// Colour tokens, "quiet page, bright thread" (docs/plans/2026-10-ui-redesign.md §4.1, docs/03 §2.2–2.4).
+// Every text pair is checked by `tokens.contrast.test.ts`. Large fills (buttons, the hero card, the current path node)
+// use the `*Fill` / `on*Fill` pairs: in dark they are deep colours with light text, never the bright text colours.
 
 // Light mode color tokens (§2.2)
 export const light = {
-  bg: '#FFF9F0',
-  bgSunken: '#F6EEDF',
+  bg: '#FAF5EC',
+  bgSunken: '#F2EADC',
   surface: '#FFFFFF',
   surfaceRaised: '#FFFFFF',
-  border: '#E6DAC5',
-  outline: '#968469',
-  text: '#2B2118',
-  textSecondary: '#6B5B4B',
-  textTertiary: '#7D6B59',
+  border: '#E8DDCA',
+  outline: '#93826D',
+  text: '#221A13',
+  textSecondary: '#64554A',
+  textTertiary: '#7A6A5A',
   textInverse: '#FFFFFF',
-  primary: '#0B7A8A',
-  primaryDepth: '#075866',
-  primarySoft: '#D9F0F2',
-  onPrimarySoft: '#075866',
-  secondary: '#C2410C',
-  secondaryDepth: '#8F2E07',
-  success: '#4E7F1A',
-  successDepth: '#3A6212',
-  successSoft: '#E4F2D0',
-  onSuccessSoft: '#2F5A0E',
-  error: '#C62F3B',
-  errorDepth: '#9B2230',
-  errorSoft: '#FCE0E2',
-  onErrorSoft: '#8E1A25',
-  warning: '#F2A900',
-  warningSoft: '#FFF0C7',
-  onWarningSoft: '#6B4000',
-  onWarning: '#2B2118',
-  xp: '#FFC21A',
-  onXp: '#2B2118',
-  streak: '#E8590C',
-  streakText: '#B84A00',
+  primary: '#0D6E7A',
+  primaryFill: '#0D6E7A',
+  onPrimaryFill: '#FFFFFF',
+  primaryDepth: '#08505A',
+  primarySoft: '#DCEEEE',
+  onPrimarySoft: '#0A5560',
+  secondary: '#B8460F',
+  secondaryDepth: '#8A330A',
+  success: '#3B7525',
+  successFill: '#3B7525',
+  onSuccessFill: '#FFFFFF',
+  successDepth: '#2A561A',
+  successSoft: '#E5EFD9',
+  onSuccessSoft: '#2C5A1B',
+  // "Clay": a calm red for "not yet" (decision 5).
+  error: '#A9473F',
+  errorFill: '#A9473F',
+  onErrorFill: '#FFFFFF',
+  errorDepth: '#7F332D',
+  errorSoft: '#F6E4DF',
+  onErrorSoft: '#7E2F29',
+  // "Amber": the whole "almost" state in one hue (sheet, icon, button).
+  warning: '#8A5A08',
+  warningDepth: '#664206',
+  warningSoft: '#F8ECD2',
+  onWarningSoft: '#6A4708',
+  onWarning: '#FFFFFF',
+  xp: '#E5B53E',
+  xpText: '#7A5A0E',
+  onXp: '#221A13',
+  streak: '#E26A2C',
+  streakText: '#B8460F',
   lapis: '#2F52C4',
   disabledFace: '#EDE3D2',
-  disabledText: '#9A8A76',
-  scrim: 'rgba(33,24,16,0.55)',
-  focusRing: '#0B7A8A',
+  disabledText: '#8F7F6C',
+  scrim: 'rgba(34,26,19,0.55)',
+  focusRing: '#0D6E7A',
 } as const;
 
-// Dark mode color tokens (§2.3)
+// Dark mode color tokens (§2.3): warm night, elevation by lighter surfaces, no neon fills.
 export const dark = {
-  bg: '#14110E',
-  bgSunken: '#0E0C0A',
-  surface: '#211C17',
-  surfaceRaised: '#2B251F',
-  border: '#3A322A',
-  outline: '#7F7060',
-  text: '#F6EEDF',
-  textSecondary: '#BDAE9B',
-  textTertiary: '#9C8D7A',
-  textInverse: '#14110E',
-  primary: '#4FC3D1',
-  primaryDepth: '#2D8996',
-  primarySoft: '#0E3A40',
-  onPrimarySoft: '#BFEFF5',
-  secondary: '#FF8A3D',
-  secondaryDepth: '#C25A14',
-  success: '#8CC63F',
-  successDepth: '#5E8F22',
-  successSoft: '#24361A',
-  onSuccessSoft: '#CDEBA3',
-  error: '#FF7A85',
-  errorDepth: '#C24A55',
-  errorSoft: '#411A1F',
-  onErrorSoft: '#FFC2C7',
-  warning: '#FFC94D',
-  warningSoft: '#3D2E0A',
-  onWarningSoft: '#FFE3A0',
-  onWarning: '#14110E',
-  xp: '#FFD54A',
-  onXp: '#14110E',
-  streak: '#FF8A3D',
-  streakText: '#FF8A3D',
+  bg: '#15110D',
+  bgSunken: '#110E0B',
+  surface: '#1F1A15',
+  surfaceRaised: '#29221C',
+  border: '#352D25',
+  outline: '#7D6F60',
+  text: '#F2E9DA',
+  textSecondary: '#BBAD9B',
+  textTertiary: '#9D8F7E',
+  textInverse: '#15110D',
+  primary: '#6EC1C8',
+  primaryFill: '#1E6C74',
+  onPrimaryFill: '#F2E9DA',
+  primaryDepth: '#124A50',
+  primarySoft: '#173B3E',
+  onPrimarySoft: '#A8DDE1',
+  secondary: '#F08A4B',
+  secondaryDepth: '#B05A24',
+  success: '#93C276',
+  successFill: '#3D6B2A',
+  onSuccessFill: '#F2E9DA',
+  successDepth: '#2A4A1D',
+  successSoft: '#1E2D18',
+  onSuccessSoft: '#C3E0AE',
+  error: '#E79A90',
+  errorFill: '#8E3D36',
+  onErrorFill: '#F2E9DA',
+  errorDepth: '#642A25',
+  errorSoft: '#35201C',
+  onErrorSoft: '#F3C4BD',
+  warning: '#E7B964',
+  warningDepth: '#A8823C',
+  warningSoft: '#33280F',
+  onWarningSoft: '#F0D79F',
+  onWarning: '#15110D',
+  xp: '#E5B53E',
+  xpText: '#E5B53E',
+  onXp: '#15110D',
+  streak: '#F08A4B',
+  streakText: '#F08A4B',
   lapis: '#8FA8FF',
-  disabledFace: '#2B251F',
-  disabledText: '#7F7060',
+  disabledFace: '#29221C',
+  disabledText: '#8C7D6C',
   scrim: 'rgba(0,0,0,0.65)',
-  focusRing: '#4FC3D1',
+  focusRing: '#6EC1C8',
 } as const;
 
 // Spacing tokens (§4.1, base 4dp)
@@ -107,47 +127,60 @@ export const radius = {
   xs: 8,
   sm: 12,
   md: 16,
-  lg: 20,
+  lg: 22,
   xl: 28,
+  tile: 14,
   pill: 999,
-  arch: 'full' as const, // top-only, handled in component context
+  arch: 'full' as const, // top-only, handled in component context (`ArchFrame`)
 } as const;
 
-// Elevation/depth tokens (§4.3)
+// Elevation/depth tokens (§4.3). Two languages: press depth for primary buttons and tiles, a soft surface shadow for
+// cards and sheets. Shadows are drawn in light mode only; dark mode separates surfaces by colour (`surface`,
+// `surfaceRaised`) and a 1 dp `border` hairline (see `Card`, `surfaceShadow`).
 export const elevation = {
   depth: {
-    button: 4,
+    button: 3,
     tile: 3,
     card: 2,
   },
   shadowSm: {
     ios: {
-      shadowColor: '#2B2118',
-      shadowOpacity: 0.1,
+      shadowColor: '#221A13',
+      shadowOpacity: 0.08,
       shadowOffset: { width: 0, height: 1 },
       shadowRadius: 3,
     },
-    android: 2,
+    android: 1,
   },
+  // Cards (`Card` flat/raised).
   shadowMd: {
     ios: {
-      shadowColor: '#2B2118',
-      shadowOpacity: 0.14,
+      shadowColor: '#221A13',
+      shadowOpacity: 0.08,
       shadowOffset: { width: 0, height: 4 },
-      shadowRadius: 12,
+      shadowRadius: 14,
     },
-    android: 6,
+    android: 2,
   },
+  // Bottom sheets (feedback, explanation).
   shadowLg: {
     ios: {
-      shadowColor: '#2B2118',
-      shadowOpacity: 0.18,
-      shadowOffset: { width: 0, height: -6 },
-      shadowRadius: 24,
+      shadowColor: '#221A13',
+      shadowOpacity: 0.14,
+      shadowOffset: { width: 0, height: -8 },
+      shadowRadius: 28,
     },
     android: 12,
   },
 } as const;
+
+type Shadow = (typeof elevation)['shadowSm' | 'shadowMd' | 'shadowLg'];
+
+/** The style for a shadow token in the given scheme: the iOS/web shadow plus Android elevation in light, nothing in dark. */
+export function surfaceShadow(shadow: Shadow, scheme: 'light' | 'dark') {
+  if (scheme === 'dark') return {};
+  return { ...shadow.ios, elevation: shadow.android };
+}
 
 // Typography type scale (§3.2)
 type TypeStyle = {
@@ -157,27 +190,30 @@ type TypeStyle = {
   fontWeight?: '400' | '500' | '600' | '700' | '800';
 };
 
+// One Hebrew family (Rubik, 400/500/600/700): hierarchy from size and weight, no ExtraBold (plan §4.2).
+// Arabic uses the alias families `ArabicUI_500` / `ArabicUI_700`, which `useAppFonts` maps to the face the device
+// chose (Noto Naskh Arabic by default, Scheherazade New during the comparison, see `fonts.ts`).
 export const type = {
   // Hebrew UI styles
   heDisplay: {
-    fontFamily: 'Rubik_800ExtraBold',
-    fontSize: 32,
-    lineHeight: 40,
+    fontFamily: 'Rubik_700Bold',
+    fontSize: 34,
+    lineHeight: 42,
   },
   heH1: {
-    fontFamily: 'Rubik_800ExtraBold',
+    fontFamily: 'Rubik_700Bold',
     fontSize: 26,
-    lineHeight: 34,
+    lineHeight: 32,
   },
   heH2: {
-    fontFamily: 'Rubik_700Bold',
-    fontSize: 21,
-    lineHeight: 28,
+    fontFamily: 'Rubik_600SemiBold',
+    fontSize: 20,
+    lineHeight: 26,
   },
   heH3: {
-    fontFamily: 'Rubik_700Bold',
-    fontSize: 18,
-    lineHeight: 26,
+    fontFamily: 'Rubik_600SemiBold',
+    fontSize: 17,
+    lineHeight: 24,
   },
   heBody: {
     fontFamily: 'Rubik_400Regular',
@@ -185,13 +221,13 @@ export const type = {
     lineHeight: 26,
   },
   heBodyStrong: {
-    fontFamily: 'Rubik_700Bold',
+    fontFamily: 'Rubik_600SemiBold',
     fontSize: 16,
     lineHeight: 26,
   },
   heButton: {
-    fontFamily: 'Rubik_800ExtraBold',
-    fontSize: 17,
+    fontFamily: 'Rubik_700Bold',
+    fontSize: 18,
     lineHeight: 22,
   },
   heSmall: {
@@ -202,34 +238,46 @@ export const type = {
   heCaption: {
     fontFamily: 'Rubik_500Medium',
     fontSize: 12,
-    lineHeight: 18,
+    lineHeight: 16,
   },
-
-  // Arabic content styles (§3.2)
-  arS: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 20,
+  // Stat numbers (Lesson Complete, Profile); add `fontVariant: ['tabular-nums']` where digits must align.
+  heNumber: {
+    fontFamily: 'Rubik_600SemiBold',
+    fontSize: 32,
     lineHeight: 38,
   },
+  // The Hebrew prompt of an exercise.
+  hePrompt: {
+    fontFamily: 'Rubik_600SemiBold',
+    fontSize: 21,
+    lineHeight: 30,
+  },
+
+  // Arabic content styles (§3.2), one step larger than before; line height stays ≥ 1.8× for vowelled text.
+  arS: {
+    fontFamily: 'ArabicUI_500',
+    fontSize: 22,
+    lineHeight: 40,
+  },
   arM: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 25,
-    lineHeight: 48,
+    fontFamily: 'ArabicUI_500',
+    fontSize: 27,
+    lineHeight: 50,
   },
   arL: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 32,
-    lineHeight: 60,
+    fontFamily: 'ArabicUI_500',
+    fontSize: 36,
+    lineHeight: 66,
   },
   arXL: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 44,
-    lineHeight: 80,
+    fontFamily: 'ArabicUI_500',
+    fontSize: 48,
+    lineHeight: 88,
   },
   arHero: {
-    fontFamily: 'NotoNaskhArabic_500Medium',
-    fontSize: 56,
-    lineHeight: 96,
+    fontFamily: 'ArabicUI_500',
+    fontSize: 68,
+    lineHeight: 120,
   },
 
   // Transliteration styles (stacked below Arabic)
@@ -250,18 +298,17 @@ export const type = {
   },
 } as const;
 
-// Font families (§3.1)
-// Names match expo-google-fonts export format: Rubik_500Medium, NotoNaskhArabic_700Bold
+// Font families (§3.1). Rubik names match the expo-google-fonts exports; the Arabic names are the aliases above.
 export const fonts = {
   fontUi: {
     400: 'Rubik_400Regular',
     500: 'Rubik_500Medium',
+    600: 'Rubik_600SemiBold',
     700: 'Rubik_700Bold',
-    800: 'Rubik_800ExtraBold',
   } as const,
   fontAr: {
-    500: 'NotoNaskhArabic_500Medium',
-    700: 'NotoNaskhArabic_700Bold',
+    500: 'ArabicUI_500',
+    700: 'ArabicUI_700',
   } as const,
 } as const;
 
@@ -334,8 +381,17 @@ export const touch = {
 } as const;
 
 // Theme union type (allows both light and dark colors)
+export type ThemeColors = typeof light | typeof dark;
+export type ColorToken = keyof typeof light;
+
+// Both schemes define every colour token (a token added to one scheme only fails to compile here).
+const _darkHasAll: Record<keyof typeof light, string> = dark;
+const _lightHasAll: Record<keyof typeof dark, string> = light;
+void _darkHasAll;
+void _lightHasAll;
+
 export type Theme = {
-  colors: typeof light | typeof dark;
+  colors: ThemeColors;
   space: typeof space;
   radius: typeof radius;
   elevation: typeof elevation;

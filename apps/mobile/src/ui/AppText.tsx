@@ -1,8 +1,9 @@
 import React from 'react';
 import { Text, TextProps, StyleSheet } from 'react-native';
 import { splitRich } from '@app/core';
+import { arabicFaceScale } from './fonts';
 import { useTheme } from './theme';
-import { type } from './tokens';
+import { fonts, type } from './tokens';
 
 type TypeVariant = keyof typeof type;
 
@@ -58,11 +59,11 @@ function renderRich(s: string, fontSize: number): React.ReactNode {
   if (parts.length === 1 && parts[0]!.type === 'text') return s;
   return parts.map((p, i) =>
     p.type === 'ar' ? (
-      <Text key={i} style={{ fontFamily: type.arS.fontFamily, fontSize: fontSize + 3 }}>
+      <Text key={i} style={{ fontFamily: type.arS.fontFamily, fontSize: (fontSize + 3) * arabicFaceScale() }}>
         {p.text}
       </Text>
     ) : p.type === 'b' ? (
-      <Text key={i} style={{ fontWeight: '800' }}>
+      <Text key={i} style={{ fontFamily: fonts.fontUi[700] }}>
         {p.text}
       </Text>
     ) : (

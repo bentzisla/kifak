@@ -69,11 +69,9 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | ID | Proposal | Source |
 |---|---|---|
 | I1 | `maxFontSizeMultiplier` and a `minHeight` for buttons: very large system fonts clip fixed-height buttons. | docs/03 pass |
-| I2 | The "almost" sheet button uses `ember`, close to the colour of wrong; spec says `warning`. ProgressBar fills with `primary`, spec says `success`. | docs/03 pass |
-| I3 | Dark mode still draws shadows; spec says use borders / `surfaceRaised`. Visible focus ring (`focusRing` token unused). | docs/03 pass |
+| I3 | Since 1.9.25 cards draw no shadow in dark and `Button` has a keyboard focus ring; the feedback and explanation sheets still draw `shadowLg` in dark, and other pressables (options, tiles, rows) have no focus ring. | UI redesign R2/R3 |
 | I4 | App icon and splash are still the Expo template. | docs/03 pass |
 | I5 | Locked path rows: a gentle "finish the current lesson first" message instead of a dead tap. | docs/03 pass |
-| I6 | A contrast unit test over the docs/03 §2.4 colour pairs. | docs/03 pass |
 | I7 | Report sheet: show the reported tip's text so the learner can point at the wrong part. | report u19.l3 (2026-10-12) |
 | I8 | Missing screen specs: report sheet, story player UI, What's new, boot InitError. | docs pass 2026-10-15 |
 | I9 | Daily reminders are planned 30 days ahead; after 30 days without opening the app they stop. | #101 |

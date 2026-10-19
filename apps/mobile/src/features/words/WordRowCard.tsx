@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, useTheme, type } from '@/ui';
+import { AppText, Card, Icon, arabicFaceScale, useTheme, type } from '@/ui';
 
 import type { WordRow } from './learned';
 
@@ -19,7 +19,7 @@ type Props = {
 
 function ArabicLine({ ar }: { ar: string }) {
   const { theme } = useTheme();
-  const scale = useAppStore((s) => s.prefs.arabicScale);
+  const scale = useAppStore((s) => s.prefs.arabicScale) * arabicFaceScale();
   const base = type.arM;
   return (
     <Text

@@ -6,7 +6,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useTheme } from './theme';
-import { radius, motion, space } from './tokens';
+import { radius, motion } from './tokens';
 
 type ProgressVariant = 'lesson' | 'thin';
 
@@ -16,15 +16,14 @@ interface ProgressBarProps {
 }
 
 // Height and styling per variant
-const variantConfig: Record<ProgressVariant, { height: number; withTexture: boolean }> = {
-  lesson: { height: 16, withTexture: true },
-  thin: { height: 6, withTexture: false },
+const variantConfig: Record<ProgressVariant, { height: number }> = {
+  lesson: { height: 12 },
+  thin: { height: 6 },
 };
 
 /**
- * ProgressBar: animated progress indicator.
- * Lesson variant (16dp) includes stitch-border texture pattern.
- * Animates width changes with Reanimated withTiming.
+ * ProgressBar: animated progress indicator on a sunken track with a hairline edge.
+ * Lesson variant 12 dp, thin 6 dp. Animates width changes with Reanimated withTiming.
  * RTL-safe: fills from start (right in RTL).
  */
 export function ProgressBar({
@@ -51,7 +50,9 @@ export function ProgressBar({
   const styles = StyleSheet.create({
     container: {
       height: config.height,
-      backgroundColor: theme.colors.border,
+      backgroundColor: theme.colors.bgSunken,
+      borderWidth: 1,
+      borderColor: theme.colors.border,
       borderRadius: radius.pill,
       overflow: 'hidden',
     },

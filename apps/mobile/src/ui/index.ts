@@ -1,17 +1,24 @@
 // Tokens and theme
-export { light, dark, space, radius, elevation, type, fonts, motion, touch } from './tokens';
-export type { Theme } from './tokens';
+export { light, dark, space, radius, elevation, type, fonts, motion, touch, surfaceShadow } from './tokens';
+export type { Theme, ThemeColors, ColorToken } from './tokens';
 export { ThemeProvider, useTheme } from './theme';
 
-// Font loading
-export { useAppFonts } from './fonts';
+// Font loading and the Arabic face comparison (open-items D8)
+export { useAppFonts, currentArabicFace, arabicFaceScale, ARABIC_SAMPLE_FAMILY } from './fonts';
+export { arabicFaceStore } from './arabicFace';
+export { ARABIC_FACES, ARABIC_FACE_LABELS, type ArabicFace } from './arabicFaceCore';
 
 // Components
 export { AppText } from './AppText';
 export { ArabicText } from './ArabicText';
 export type { ArTextLike } from './ArabicText';
+export { ArchFrame } from './ArchFrame';
 export { Button } from './Button';
 export { Card } from './Card';
+export { ListRow } from './ListRow';
+export { SectionHeader } from './SectionHeader';
+export { SegmentedControl, type SegmentOption } from './SegmentedControl';
+export { StatRow, type Stat } from './StatRow';
 export { ProgressBar } from './ProgressBar';
 export { Screen } from './Screen';
 export { Star8 } from './Star8';

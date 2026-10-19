@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Pressable,
   PressableProps,
@@ -18,7 +18,7 @@ import * as Haptics from 'expo-haptics';
 import { useTheme } from './theme';
 import { type, space, motion, elevation } from './tokens';
 
-type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'ember' | 'ghost';
+type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'ember' | 'amber' | 'ghost';
 type ButtonSize = 'lg' | 'sm';
 
 interface ButtonProps extends Omit<PressableProps, 'style' | 'onPress'> {
@@ -32,13 +32,15 @@ interface ButtonProps extends Omit<PressableProps, 'style' | 'onPress'> {
   accessibilityLabel?: string;
 }
 
-// Map variants to colors (§5)
+// Map variants to colors (§5). Filled variants use the `*Fill` / `on*Fill` pairs, so dark mode gets deep faces with
+// light text instead of bright faces.
 const variantColors: Record<ButtonVariant, { face: string; depth: string; text: string }> = {
-  primary: { face: 'primary', depth: 'primaryDepth', text: 'textInverse' },
+  primary: { face: 'primaryFill', depth: 'primaryDepth', text: 'onPrimaryFill' },
   secondary: { face: 'surface', depth: 'outline', text: 'primary' },
-  success: { face: 'success', depth: 'successDepth', text: 'textInverse' },
-  danger: { face: 'error', depth: 'errorDepth', text: 'textInverse' },
+  success: { face: 'successFill', depth: 'successDepth', text: 'onSuccessFill' },
+  danger: { face: 'errorFill', depth: 'errorDepth', text: 'onErrorFill' },
   ember: { face: 'secondary', depth: 'secondaryDepth', text: 'textInverse' },
+  amber: { face: 'warning', depth: 'warningDepth', text: 'onWarning' },
   ghost: { face: 'transparent', depth: 'transparent', text: 'primary' },
 };
 
@@ -68,6 +70,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     writingDirection: 'rtl',
   },
+  // Keyboard focus (web, hardware keyboards): a 3 dp ring 2 dp outside the face (docs/03 §2.2 `focusRing`).
+  focusRing: { position: 'absolute', top: -5, bottom: -5, start: -5, end: -5, borderWidth: 3 },
   loadingDots: { flexDirection: 'row', gap: space.s1 },
   dot: { width: 4, height: 4, borderRadius: 2 },
 });
@@ -93,6 +97,7 @@ export function Button({
   const colors = variantColors[variant];
   const pressedRef = useRef(false);
   const debounceRef = useRef(false);
+  const [focused, setFocused] = useState(false);
 
   // Reanimated shared values for depth animation
   const translateY = useSharedValue(0);
@@ -106,6 +111,8 @@ export function Button({
   const handlePressIn = () => {
     if (isDisabled) return;
     pressedRef.current = true;
+    // A tap also focuses the button on web; the ring is for keyboard focus only.
+    setFocused(false);
     // Animate face down to match depth
     translateY.value = withTiming(config.depth, {
       duration: motion.duration.instant,
@@ -159,7 +166,21 @@ export function Button({
         accessibilityLabel={accessibilityLabel || title}
         accessible
         {...props}
+        onFocus={(e) => {
+          setFocused(true);
+          props.onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          props.onBlur?.(e);
+        }}
       >
+        {focused && !isDisabled && (
+          <View
+            pointerEvents="none"
+            style={[styles.focusRing, { borderRadius: config.radius + 5, borderColor: theme.colors.focusRing }]}
+          />
+        )}
         {!disabled && (
           <View style={[styles.depth, { height: config.height, borderRadius: config.radius, backgroundColor: depthColor }]} />
         )}

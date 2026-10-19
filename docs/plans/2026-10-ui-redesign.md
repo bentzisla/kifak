@@ -339,7 +339,16 @@ Opus/Fable, simple work to Sonnet/Haiku; Opus reviews every PR.
 Order: R0 and R1 first (R0 can run in parallel), then R2+R3 together (same player), R4, R5, R6, R7, R8; R9 when art
 arrives; R10 and R11 last. Each finished package ships as a version and goes on Ben's phone (release-per-feature rule).
 Blocks that parallel sessions add meanwhile (unit milestone, your voice) are restyled in R5/R6.
-The packages also close these [open-items](../open-items.md) rows: I3 and I6 (R1), I2 (R3), I4 (R11).
+The packages also close these [open-items](../open-items.md) rows: I6 and I2 (closed by R1 in 1.9.25: contrast test,
+amber "almost" button), I3 (cards done in R1; sheets and other focus rings in R2/R3), I4 (R11).
+
+**R0/R1 done in 1.9.25** (2026-10-19): tokens v2 (§4.1–4.3, with `*Fill`/`on*Fill` pairs for large fills), Rubik
+400/500/600/700 without 800, Arabic one step larger behind the `ArabicUI_*` alias families, the device-only Arabic face
+switch with a side-by-side sample in Settings (Noto Naskh / Scheherazade New ×1.15), `Card` without borders (no shadows
+in dark), `Button` 3 dp with fill tokens, an `amber` variant and a keyboard focus ring, `ProgressBar` 12 dp, the new
+primitives `ArchFrame`, `ListRow`, `SectionHeader`, `SegmentedControl` (used by the Settings rows) and `StatRow`, and the
+contrast test. Screens themselves are unchanged in layout; they pick up the new tokens. R0 (the font comparison) is the
+Settings switch rather than a throwaway screen. Next: Ben looks at 1.9.25 on the phone, then R2+R3.
 
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
