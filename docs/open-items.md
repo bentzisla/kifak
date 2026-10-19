@@ -57,13 +57,11 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 
 | Report | Problem | Status |
 |---|---|---|
-| u21.l5 dialogue (×2) | Karim's lines sound literary next to the natural voice. | Fixed on 2026-10-17 (Karim's lines are ElevenLabs now); mark handled once that release is on phones. |
 | u21.l4 match_pairs (×2) | أروح read as "arwaah". | A2. |
 | u09.l6 warm-up translate_select | The gloss of "הולך" does not fit the sentence. | Watch; part of P3. |
 | u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | By design today; P3. |
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
 | u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
-| u22.l3 tip_card "הייתי עובד" | Tapping بشتغل in the tip examples glosses it "עובד" (present), not the past habit. The tip text now translates whole sentences; the tap gloss has no sentence context. | Content text fixed; the tap gloss is part of P3. |
 | review type_translit دفتر / type_ar (×2, 1.9.18 Android) | The feedback sheet and the check button stuck mid-screen; "המשך" could not be pressed. | Fixed in 1.9.27 (the sheet's Reanimated `SlideInDown` replaced, as the explanation sheet in f790b1f7; checking closes the keyboard; no keyboard lift during feedback or without a focused field). Mark handled once 1.9.27 is on phones. |
 | /lesson-complete (1.9.24) | "סיום" far below, had to scroll. | Fixed in 1.9.27 (fixed bottom bar on every result variant). Mark handled once on phones. |
 | /lesson-complete words list (1.9.18) | Huge white space in the first row of the new words. | Fixed in 1.9.27 (a grammar paradigm took the row's whole width; Arabic now at most 60% and wraps). Mark handled once on phones. |
