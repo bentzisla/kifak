@@ -19,7 +19,7 @@ The one place for everything that is **not fixed or not decided yet**: owner dec
 | P4 | Google ID tokens are verified without a nonce / `azp` check (matches ADR 0007, leaves a one-hour replay window). | Add a nonce and record it in the ADR. | audit B11 |
 | P5 | iOS Google sign-in registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme. | Set the real iOS client id before any iOS build. | audit M14 |
 | P6 | Dialogue `say` lines: a user turn that shows only `hintHe` (recall inside a conversation). | A separate ADR after the ADR 0017 pilot. | [adr/0017](adr/0017-say-he-to-ar.md) decision 6 |
-| D8 | UI redesign direction ("quiet page, bright thread"): approve it, and choose (1) Learn option A or B, (2) keep Noto Naskh Arabic or spike Scheherazade New, (3) Settings on their own screen, (4) commission character art now or later, (5) calm clay instead of red for wrong answers. One Hebrew font family (Rubik) is already settled. | Recommended: approve; A; spike; yes; commission now; clay. | [plans/2026-10-ui-redesign.md](plans/2026-10-ui-redesign.md) §9, [mockups](https://claude.ai/artifact/9omnqaPpLMkmC3oiL7Jx17) |
+| D8 | UI redesign (approved 2026-10-19), two items still open: (1) Arabic face, Noto Naskh vs Scheherazade New, chosen by Ben on the phone with the R1 switch; (2) AI character art, generated with the §5.1 prompts (Recraft proposed; needs Ben's account or key) and approved character by character. | Close (1) by removing the losing font; close (2) when each character is approved and shipped (initials in arch frames until then). | [plans/2026-10-ui-redesign.md](plans/2026-10-ui-redesign.md) §5.1, §9 |
 
 ## 2. Native-speaker checks
 

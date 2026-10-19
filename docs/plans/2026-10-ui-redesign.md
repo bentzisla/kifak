@@ -1,8 +1,9 @@
 # Plan · UI redesign: "quiet page, bright thread"
 
-Status on 2026-10-18: **proposal, waiting for Ben's approval** (phase 1: direction and mockups only, no app code).
+Status on 2026-10-19: **direction approved by Ben** (decisions in §9). Building starts with R0/R1; the screen packages
+follow after Ben has seen R1 on the phone.
 Mockups (before/after, light and dark, phone size): [Yalla UI redesign](https://claude.ai/artifact/9omnqaPpLMkmC3oiL7Jx17) (private Artifact).
-Open decisions: [open-items.md](../open-items.md) D8.
+Still open: [open-items.md](../open-items.md) D8 (the Arabic font comparison on the phone, the character art).
 
 Ben's brief: the UI is "not bad, just not good enough". Take design *concepts* (not elements) from strong apps, understand
 what is appealing, and redesign. The redesign follows [ADR 0016](../adr/0016-teacher-not-game.md): the app is a teacher, fun
@@ -221,13 +222,51 @@ speakers (`xs`/`sm` portraits replacing the letter circles), Lesson Complete (`m
 the wrong sheet is optional (decide after testing), onboarding welcome (`lg`), empty and error states (`md`), unit banner
 on Learn option B (`sm`).
 
-**Production.** Recommended: commission one human illustrator (brief = this section + the Artifact sketch), deliver SVG
-per character and state, checked by a native reviewer for cultural fit. Integration: optimise with SVGO and render with
+**Production.** AI-generated (decision 4, §5.1): one SVG per character and state, approved by Ben, checked by a native
+reviewer for cultural fit. Integration: optimise with SVGO and render with
 `react-native-svg` (already a dependency, used by `GoalRing` and `GoogleMark`) as one `CharacterArt` component, so art stays sharp and
 small (target ≤ 15 KB per state); PNG/WebP at 2×/3× (≤ 60 KB, docs/03 §11.2.4) is the fallback if an SVG is too complex.
-AI image generators are not recommended for the final art (consistency across 30+ poses, licensing); they are fine for
-exploring poses before the brief. Until art exists every slot renders the arch frame with the character's initial, so
-the redesign does not wait for art.
+Until art exists every slot renders the arch frame with the character's initial, so the redesign does not wait for art.
+
+### 5.1 AI-generated art (decision 4)
+
+**Tool.** Recommended: **Recraft** (V3 or newer). It generates flat vector illustration, exports **SVG** (our pipeline
+above), keeps a custom style built from a few reference images, and its licence grants commercial use of the output on
+paid plans. Ben can run it in the web app without any key in this repo; if generation should be scripted later, Ben
+creates an API key and keeps it out of the repo (`tools/` script reads it from the environment, like the TTS tools).
+Fallback: OpenAI `gpt-image-1` or Google Imagen with a reference image for consistency, exported as PNG and traced or used
+as WebP (≤ 60 KB). Midjourney is not proposed (no API, weaker control of a character across poses).
+
+**Workflow.** (1) Make the style reference: Samira `idle` from the prompt below, iterate until Ben likes it. (2) Save it as
+the Recraft custom style (plus 2–3 frames of the sketch board). (3) Generate the other characters in that style, `idle`
+first; Ben approves each character. (4) Generate the four other states per approved character with the same seed/style.
+(5) Clean the SVG (SVGO, ≤ 15 KB per state, palette snapped to the tokens below), name `<id>_<state>.svg`, add to
+`apps/mobile/assets/characters/`. (6) A native speaker checks cultural fit before the first release with art.
+
+**Style guide for every prompt** (prefix):
+
+> Flat paper-cut vector illustration, warm and calm, for a language-learning app. Rounded geometric shapes, no outlines,
+> two tones per colour plus one soft highlight, no gradients, no texture. Large dot eyes, expressive eyebrows, small
+> simple mouth; head about 40% of body height; half-body portrait, facing slightly toward the viewer. Exactly one
+> cross-stitch (tatreez) embroidery band on the clothing. Palette only: sea teal #0D6E7A, mist #DCEEEE, olive #8C8A55,
+> ember #E26A2C, sun #E5B53E, clay #A9473F, limestone #FAF5EC, umber #3A2418, plus natural Levantine skin tones. Plain
+> transparent background, centred, room above the head for an arch frame. No text, no letters, no logos, no religious or
+> political symbols, no keffiyeh, no caricature.
+
+**Per character** (append to the prefix; state words: `idle` relaxed smile, `happy` big smile, `empathetic` raised brows
+and gentle head tilt, `talking` mouth open mid-word, `celebrate` arms up, joyful):
+
+| Id | Prompt |
+|---|---|
+| `samira` | A 23-year-old Palestinian nursing student from Nazareth, energetic and warm. High ponytail, dark brown hair, small hoop earrings, sea-teal cardigan over a cream top with a cross-stitch band on the cardigan pocket, a small name badge. |
+| `abu_samir` | A 60-year-old grocer and café owner from Acre, jolly and kind. Full grey moustache, short grey hair, round belly, olive apron with an embroidered band, holding a small Arabic coffee cup. One eyebrow raised when he laughs. |
+| `umm_samir` | His wife, about 58, a warm host who loves cooking. Grey-brown hair gathered back, a light neck scarf with a tatreez border, holding a ladle, offering a plate. (Head covering: leave out until the native review decides, docs/03 §12.2.) |
+| `karim` | A 30-year-old software developer from Haifa, relaxed. Round glasses, short black hair, grey hoodie with a small embroidered band at the cuff, headphones around his neck, a phone in one hand. |
+| `judy` | A 9-year-old girl, Samira's niece, curious and funny. Short braids, a gap in her front teeth, a sun-yellow coat with a clay-red tatreez band, holding a ball, head tilted as if asking "why?". |
+| `sawwaq` | A friendly bus driver in his forties, short beard, sea-teal uniform shirt with an embroidered band on the sleeve, driver's cap, one hand raised in greeting. |
+
+The learner (Daniel/Daniela) stays an initial in an arch until a later phase. Each approved character is listed with its
+approval date in an art manifest beside the SVGs (R9 decides the file).
 
 ## 6. Screen by screen
 
@@ -293,7 +332,7 @@ Opus/Fable, simple work to Sonnet/Haiku; Opus reviews every PR.
 | R6 | Profile + Settings | Layout §6; Settings screen if §9 decision 3 is yes (route + moving existing components, no logic change); "your voice" card restyle. | Medium | Sonnet |
 | R7 | Intro, tip, speak, type, dialogue, story | Restyle with the new primitives; portraits slot (`CharacterArt` with initial fallback). e2e. | Medium | Sonnet (Opus review) |
 | R8 | Practice, Words, Friends, Account, Onboarding, modals | Mechanical restyle with list rows and the new cards. | Low | Haiku for the mechanical parts, Sonnet for Words and Onboarding |
-| R9 | Character art integration | `CharacterArt` component (SVG, states, sizes, a11y labels), placements of §5; art delivered by the illustrator. | Medium | Opus (component), Sonnet (placements) |
+| R9 | Character art integration | `CharacterArt` component (SVG, states, sizes, a11y labels), placements of §5; AI art approved by Ben (§5.1). | Medium | Opus (component), Sonnet (placements) |
 | R10 | Motion polish | §4.4 map, reduce-motion paths, a low-end Android check (frame drops on tile flight and sheet). | Medium | Opus |
 | R11 | App icon and splash | docs/03 §13 (sea-gradient star with the speech bubble), adaptive icon, splash colour. Art + config. | Low | Haiku (config) |
 
@@ -319,15 +358,18 @@ over the masculine transliteration only (R2; check the data path before changing
   low-end Android before each player release.
 - **Nothing removed:** each PR lists the elements of the screen before and after; a reviewer checks the lists match.
 
-## 9. Decisions for Ben
+## 9. Decisions (Ben, 2026-10-19)
 
-1. **Learn layout:** option A (next-lesson hero + calm path) or option B (stitched star path with a callout)? (Recommended:
-   A, calmer and closer to "teacher"; B has more character.)
-2. **Arabic face:** keep Noto Naskh Arabic, or run the R0 spike with Scheherazade New and choose on the phone?
-3. **Settings:** move from the bottom of Profile to their own screen behind a gear (nothing removed, one tap further)?
-4. **Character art:** commission an illustrator now (recommended), or ship the redesign with initials in arch frames
-   first and add art later?
-5. **Wrong-answer colour:** calm clay for "not yet" instead of the alarm red (recommended), or keep red?
+1. **Learn layout: option A** (next-lesson hero + calm path). Ben had no preference; A was the recommendation. R4 builds
+   it as a restyle only: the Learn/Continue logic belongs to the learning-engine work and is not touched.
+2. **Arabic face: try Scheherazade New on the phone first.** R0/R1 ship a side-by-side switch (Noto Naskh / Scheherazade
+   New) so Ben compares by eye; the loser is removed after his choice.
+3. **Settings: their own screen** behind a gear on Profile; every setting stays (R6).
+4. **Character art: AI-generated**, each character approved by Ben before it ships; initials in arch frames stay as the
+   fallback until then. Style guide, tool and prompts: §5.1.
+5. **Wrong answers: calm clay** (WCAG AA, §4.1).
+
+Also settled (2026-10-18): one Hebrew font family (Rubik), no serif headline face.
 
 ## 10. Sources
 
