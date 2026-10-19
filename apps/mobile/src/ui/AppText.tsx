@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, TextProps, StyleSheet } from 'react-native';
 import { splitRich } from '@app/core';
 import { arabicFaceScale } from './fonts';
+import { hasInlineArabic, inlineArabicFontSize, lineHeightWithInlineArabic } from './inlineArabic';
 import { useTheme } from './theme';
 import { fonts, type } from './tokens';
 
@@ -41,25 +42,32 @@ export function AppText({
     },
   });
 
+  // A caller may resize the text through `style`; inline Arabic follows the size actually drawn.
+  const flat = StyleSheet.flatten(style) ?? {};
+  const fontSize = typeof flat.fontSize === 'number' ? flat.fontSize : typeStyle.fontSize;
+  const lineHeight = typeof flat.lineHeight === 'number' ? flat.lineHeight : typeStyle.lineHeight;
+  const rich = typeof children === 'string' && hasInlineArabic(children);
+  const scale = arabicFaceScale();
+
   return (
     <Text
       {...props}
-      style={[styles.text, style]}
+      style={[styles.text, style, rich && { lineHeight: lineHeightWithInlineArabic(fontSize, lineHeight, scale) }]}
       allowFontScaling
     >
-      {typeof children === 'string' ? renderRich(children, typeStyle.fontSize) : children}
+      {typeof children === 'string' ? renderRich(children, inlineArabicFontSize(fontSize, scale)) : children}
     </Text>
   );
 }
 
 /** `{ar:…}` -> Arabic face (own bidi run, so the letters never flip), `{b:…}` -> bold; plain strings pass through. */
-function renderRich(s: string, fontSize: number): React.ReactNode {
+function renderRich(s: string, arabicSize: number): React.ReactNode {
   if (!s.includes('{')) return s;
   const parts = splitRich(s);
   if (parts.length === 1 && parts[0]!.type === 'text') return s;
   return parts.map((p, i) =>
     p.type === 'ar' ? (
-      <Text key={i} style={{ fontFamily: type.arS.fontFamily, fontSize: (fontSize + 3) * arabicFaceScale() }}>
+      <Text key={i} style={{ fontFamily: type.arS.fontFamily, fontSize: arabicSize }}>
         {p.text}
       </Text>
     ) : p.type === 'b' ? (

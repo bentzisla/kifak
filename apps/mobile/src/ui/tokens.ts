@@ -17,6 +17,8 @@ export const light = {
   primary: '#0D6E7A',
   primaryFill: '#0D6E7A',
   onPrimaryFill: '#FFFFFF',
+  // Secondary text on a primary fill (the Learn hero's caption and details).
+  onPrimaryFillMuted: '#CFE7E9',
   primaryDepth: '#08505A',
   primarySoft: '#DCEEEE',
   onPrimarySoft: '#0A5560',
@@ -68,6 +70,7 @@ export const dark = {
   primary: '#6EC1C8',
   primaryFill: '#1E6C74',
   onPrimaryFill: '#F2E9DA',
+  onPrimaryFillMuted: '#CDE3E5',
   primaryDepth: '#124A50',
   primarySoft: '#173B3E',
   onPrimarySoft: '#A8DDE1',

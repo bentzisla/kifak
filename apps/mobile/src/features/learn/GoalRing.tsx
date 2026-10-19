@@ -23,8 +23,19 @@ let lastFraction = 0;
  * inside when the goal is reached, else "done/goal". Animates from the previous value over 400 ms; static under
  * reduce-motion.
  */
-export function GoalRing({ todayXp, goalXp, testID = 'goal-ring' }: { todayXp: number; goalXp: number; testID?: string }) {
-  const { theme } = useTheme();
+export function GoalRing({
+  todayXp,
+  goalXp,
+  testID = 'goal-ring',
+  onFill = false,
+}: {
+  todayXp: number;
+  goalXp: number;
+  testID?: string;
+  /** Drawn on the Learn hero's primary fill: a translucent track and light label instead of the sunken track. */
+  onFill?: boolean;
+}) {
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const { fraction, reached, done, goal } = ringState(todayXp, goalXp);
   const reduce = useReduceMotion();
@@ -48,7 +59,7 @@ export function GoalRing({ todayXp, goalXp, testID = 'goal-ring' }: { todayXp: n
       style={{ width: SIZE, height: SIZE, alignItems: 'center', justifyContent: 'center' }}
     >
       <Svg width={SIZE} height={SIZE} style={{ position: 'absolute' }}>
-        <Circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} stroke={c.bgSunken} strokeWidth={STROKE} fill="none" />
+        <Circle cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} stroke={onFill ? (colorScheme === 'dark' ? 'rgba(0,0,0,0.28)' : 'rgba(255,255,255,0.28)') : c.bgSunken} strokeWidth={STROKE} fill="none" />
         <AnimatedCircle
           cx={SIZE / 2}
           cy={SIZE / 2}
@@ -63,10 +74,11 @@ export function GoalRing({ todayXp, goalXp, testID = 'goal-ring' }: { todayXp: n
         />
       </Svg>
       {reached ? (
-        <Icon name="check" size={24} color="success" strokeWidth={3} />
+        <Icon name="check" size={24} color={onFill ? 'onPrimaryFill' : 'success'} strokeWidth={3} />
       ) : (
         <AppText
           variant="heCaption"
+          color={onFill ? 'onPrimaryFill' : 'text'}
           testID={`${testID}-label`}
           numberOfLines={1}
           adjustsFontSizeToFit
