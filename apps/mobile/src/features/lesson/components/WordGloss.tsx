@@ -4,7 +4,7 @@ import { createContext, useContext, useId, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Icon, arabicFaceScale, radius, space, type, useTheme } from '@/ui';
+import { AppText, Button, Icon, arabicFaceScale, fonts, radius, space, type, useTheme } from '@/ui';
 
 import { isGlossActive, type GlossPlace } from '../glossHint';
 import { hebrewGlossParts } from '../glossParts';
@@ -37,6 +37,8 @@ export interface GlossApi {
   dismiss?: () => void;
   /** No word opens a gloss, not even one that carries its own meaning (the read-only card in the explanation sheet). */
   readOnly?: boolean;
+  /** True for an Arabic word the current lesson teaches: drawn in the `newWord` colour, Arabic 700 (never inside an answer choice). */
+  isNew?: (token: string) => boolean;
 }
 
 const GlossContext = createContext<GlossApi | null>(null);
@@ -107,9 +109,13 @@ export function GlossWord({
   const longPress = useContext(LongPressGlossContext);
   const { theme } = useTheme();
   const shown = display ?? token;
+  // A new word keeps its colour wherever the learner reads it, but not inside an answer choice: there it would point at the
+  // answer (the distractors are usually older words). Choices are the controls that set `GlossOnLongPress`.
+  const fresh = !longPress && where?.lang !== 'he' && !!api?.isNew?.(token);
+  const freshStyle = fresh ? { color: theme.colors.newWord, fontFamily: fonts.fontAr[700] } : null;
   const inContext = !!where && !!api?.tapGloss && !fixed;
   const hasGloss = !api?.readOnly && (!!fixed || (inContext ? !!api?.tapGloss?.(token, where!) : (api?.lookup(token).length ?? 0) > 0));
-  if (!api || (!hasGloss && !always)) return <Text style={style}>{shown}</Text>;
+  if (!api || (!hasGloss && !always)) return <Text style={[style, freshStyle]}>{shown}</Text>;
   const on = hasGloss && (isGlossActive(api.activeId, id) || (!!where && !!api.inSpan?.(where)));
   const open = () => api.toggle(id, token, fixed, inContext ? where : undefined);
   // React Native Web has no Text long-press; a right-click / touch-hold (contextmenu) stands in for it there.
@@ -134,10 +140,11 @@ export function GlossWord({
       onLongPress={longPress ? open : undefined}
       selectable={false}
       accessibilityRole={longPress ? undefined : 'button'}
-      accessibilityLabel={longPress ? undefined : `פירוש למילה ${shown}`}
+      accessibilityLabel={longPress ? undefined : `פירוש למילה ${shown}${fresh ? ', מילה חדשה' : ''}`}
       testID="gloss-word"
       style={[
         style,
+        freshStyle,
         {
           textDecorationLine: 'underline',
           textDecorationStyle: on ? 'solid' : 'dotted',

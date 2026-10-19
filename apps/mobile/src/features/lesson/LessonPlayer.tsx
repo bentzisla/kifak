@@ -67,6 +67,7 @@ import { ExplanationSheet } from './components/ExplanationSheet';
 import { LessonHeader } from './components/LessonHeader';
 import { alignStart } from './components/layout';
 import { GlossProvider, WordGlossHint, type GlossWhere } from './components/WordGloss';
+import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
 import { inGlossSpan, nextGlossHint, type GlossHint, type GlossPlace } from './glossHint';
@@ -287,9 +288,16 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     setHint(null);
   }, [session.cursor, session.phase]);
   const inSpan = useCallback((place: GlossPlace) => inGlossSpan(hint, hinted, place), [hint, hinted]);
+  // The words this lesson teaches keep the "new word" colour in the lesson (not in reviews or a warm-up from earlier lessons).
+  const newKeys = useMemo(
+    () => (isReviewLessonId(lesson.id) ? new Set<string>() : newWordKeys(lesson.newItems.flatMap((id) => (lexicon[id] ? [lexicon[id]!] : [])))),
+    [lesson],
+  );
+  const warmupNow = !!cur?.warmup;
+  const isNew = useCallback((token: string) => !warmupNow && isNewWord(newKeys, token), [warmupNow, newKeys]);
   const glossApi = useMemo(
-    () => ({ lookup: lookupGloss, tapGloss, activeId: hint?.id ?? null, inSpan, toggle: toggleGloss, dismiss: dismissGloss, hinted, takeHint }),
-    [lookupGloss, tapGloss, hint, inSpan, toggleGloss, dismissGloss, hinted, takeHint],
+    () => ({ lookup: lookupGloss, tapGloss, activeId: hint?.id ?? null, inSpan, toggle: toggleGloss, dismiss: dismissGloss, hinted, takeHint, isNew }),
+    [lookupGloss, tapGloss, hint, inSpan, toggleGloss, dismissGloss, hinted, takeHint, isNew],
   );
 
   // ---- engine wiring -------------------------------------------------------------------------------
