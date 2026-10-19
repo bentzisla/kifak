@@ -6,6 +6,16 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.27',
+    date: '2026-10-19',
+    items: [
+      'אחרי תשובה בהקלדה המקלדת נסגרת, וחלון התשובה נשאר בתחתית המסך: הוא כבר לא נתקע באמצע ו"המשך" תמיד עובד',
+      'בסוף שיעור, חזרה או נקודת ביקורת כפתור הסיום קבוע בתחתית, והסיכום גולל מעליו',
+      'ברשימות המילים בסוף שיעור, הסבר דקדוק ארוך כבר לא דוחק את העברית לטור צר',
+      'בסיפורים ובדיאלוגים הטקסט מיושר לימין באנדרואיד',
+    ],
+  },
+  {
     version: '1.9.26',
     date: '2026-10-19',
     items: [

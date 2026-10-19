@@ -25,5 +25,5 @@ export { Star8 } from './Star8';
 export { Icon } from './Icon';
 export { useReduceMotion } from './useReduceMotion';
 export { useNow } from './useNow';
-export { useKeyboardHeight } from './useKeyboardHeight';
+export { dismissKeyboard, useKeyboardHeight, useKeyboardInput } from './useKeyboardHeight';
 export type { IconName } from './Icon';

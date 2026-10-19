@@ -1,5 +1,6 @@
 import { accuracyBandLineHe, accuracyBandOf, heG, type ChallengeMode, type SayableSentence } from '@app/core';
 import type { LexiconItem } from '@app/content-schema';
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { useAppStore } from '@/data';
@@ -63,26 +64,62 @@ export function WorthAnotherLook({ items, showTranslit }: { items: readonly Lexi
     <View testID="complete-worth-a-look" style={{ gap: theme.space.s3 }}>
       <AppText variant="heH3" accessibilityRole="header">שווה עוד מבט</AppText>
       {items.map((w) => (
-        <View
+        <WordPairRow
           key={w.id}
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: theme.space.s4,
-            paddingHorizontal: theme.space.s4,
-            paddingVertical: theme.space.s2,
-            borderRadius: theme.radius.md,
-            borderWidth: 2,
-            borderColor: theme.colors.border,
-            backgroundColor: theme.colors.surface,
-          }}
-        >
-          <AudioButton size="sm" testID={`worth-audio-${w.id}`} label="השמעה" muted={!enabled} onPress={() => play(w.id)} />
-          <AppText variant="heBody" color="textSecondary" style={{ flex: 1 }}>{w.he.map((h) => heG(h, gender)).join(' / ')}</AppText>
-          <ArabicText text={w.text} size="S" tier={showTranslit ? 'T3' : 'T0'} gender={gender} />
-        </View>
+          he={w.he.map((h) => heG(h, gender)).join(' / ')}
+          item={w}
+          tier={showTranslit ? 'T3' : 'T0'}
+          gender={gender}
+          leading={<AudioButton size="sm" testID={`worth-audio-${w.id}`} label="השמעה" muted={!enabled} onPress={() => play(w.id)} />}
+        />
       ))}
+    </View>
+  );
+}
+
+/**
+ * One word row of the Lesson Complete lists ("מילים חדשות", "שווה עוד מבט"): the Hebrew meaning on the start side, the
+ * Arabic on the other. The Arabic may take at most 60% of the row and wraps there: a grammar item's Arabic is a whole
+ * paradigm (up to ~130 letters) and used to take the full width, squeezing the Hebrew into a sliver one word per line (a
+ * learner report: "a huge amount of white space" in the first row, where a lesson's grammar item usually comes).
+ */
+export function WordPairRow({
+  he,
+  item,
+  tier,
+  gender,
+  leading,
+  testID,
+}: {
+  he: string;
+  item: Pick<LexiconItem, 'text'>;
+  tier: 'T0' | 'T3';
+  gender: 'm' | 'f';
+  leading?: ReactNode;
+  testID?: string;
+}) {
+  const { theme } = useTheme();
+  return (
+    <View
+      testID={testID}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: theme.space.s4,
+        paddingHorizontal: theme.space.s4,
+        paddingVertical: theme.space.s2,
+        borderRadius: theme.radius.md,
+        borderWidth: 2,
+        borderColor: theme.colors.border,
+        backgroundColor: theme.colors.surface,
+      }}
+    >
+      {leading}
+      <AppText variant="heBody" color="textSecondary" style={{ flex: 1, minWidth: 0 }}>{he}</AppText>
+      <View style={{ flexShrink: 1, minWidth: 0, maxWidth: '60%' }}>
+        <ArabicText text={item.text} size="S" tier={tier} gender={gender} />
+      </View>
     </View>
   );
 }

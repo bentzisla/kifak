@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, elevation, space, useKeyboardHeight, useTheme } from '@/ui';
+import { AppText, Button, elevation, space, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
@@ -50,6 +50,7 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
   }, [onClose]);
 
   const keyboardHeight = useKeyboardHeight();
+  const noteKeyboard = useKeyboardInput();
   const [heights, setHeights] = useState({ base: 0, now: 0 });
   const onLayout = (e: LayoutChangeEvent) => {
     const h = e.nativeEvent.layout.height;
@@ -134,7 +135,11 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
                 testID="report-note"
                 value={note}
                 onChangeText={setNote}
-                onFocus={() => setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 150)}
+                onFocus={() => {
+                  noteKeyboard.onFocus();
+                  setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 150);
+                }}
+                onBlur={noteKeyboard.onBlur}
                 multiline
                 maxLength={max}
                 placeholder={copy.notePlaceholder}

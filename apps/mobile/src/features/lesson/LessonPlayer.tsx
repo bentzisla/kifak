@@ -52,7 +52,7 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AppText, Button, Screen, space, useKeyboardHeight, useTheme } from '@/ui';
+import { AppText, Button, Screen, dismissKeyboard, space, useKeyboardHeight, useTheme } from '@/ui';
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
@@ -103,10 +103,6 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     const h = e.nativeEvent.layout.height;
     setBodyHeights((prev) => (prev.now === h && prev.base >= h ? prev : { base: Math.max(prev.base, h), now: h }));
   }, []);
-  const keyboardPadding =
-    Platform.OS === 'ios' || Platform.OS === 'web'
-      ? 0
-      : lessonKeyboardPadding({ keyboardHeight, baseHeight: bodyHeights.base, height: bodyHeights.now, bottomInset });
   const prefs = useAppStore((s) => s.prefs);
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
@@ -133,6 +129,16 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       e2ePlain ? { authoredOrder: true } : useAppStore.getState().sessionOptionsFor(lesson),
     ),
   );
+  const keyboardPadding =
+    Platform.OS === 'ios' || Platform.OS === 'web'
+      ? 0
+      : lessonKeyboardPadding({
+          keyboardHeight,
+          baseHeight: bodyHeights.base,
+          height: bodyHeights.now,
+          bottomInset,
+          answering: session.phase === 'answering',
+        });
   const sessionRef = useRef(session);
   sessionRef.current = session;
   const [answer, setAnswer] = useState<Answer | undefined>();
@@ -267,6 +273,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     (a: Answer | undefined): CheckResult | undefined => {
       const s = sessionRef.current;
       if (!a || s.phase !== 'answering' || !current(s)) return undefined;
+      // The keyboard closes with the check (the "Done" key, "בדיקה", "לא יודע"): the feedback sheet sits at the bottom.
+      dismissKeyboard();
       const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() });
       sessionRef.current = state;
       submittedRef.current = a;
