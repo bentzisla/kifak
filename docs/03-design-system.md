@@ -506,7 +506,7 @@
 | **UnitHeader** | כרטיס יחידה ב-`LearnScreen.tsx` | כרטיס יחידה עם שורות "מה תדעו" (`canDoHe`, עד 3) והערות תרבות מתקפלות; אין StitchBorder |
 | **CharacterAvatar** | לא קיים; `Avatar` ב-`dialogue/parts.tsx` | עיגול צבעוני עם אות ראשונה של שם הדמות (צבע דובר מ-`speakerTint`; `talking` = מסגרת `focusRing`). אין איורים (§11.2.4) |
 | **SpeechBubble** | בועה בתוך `Dialogue.tsx` / `story/StoryParts.tsx` | `Card`-דמוי עם `radius.md`, מסגרת 2dp (פס עבה 4dp בצד הדובר בצבע הדובר), רקע `primarySoft` לבועת הלומד ולדובר הפעיל, מסגרת מקווקמת לתור שממתין ללומד; אין זנב |
-| **GoalRing** | `features/learn/GoalRing.tsx` | טבעת 56dp (עובי 6) עם קשת `xp` על `bgSunken`; בפנים "done/goal" או ✓; בלי וריאנט `bar` |
+| **GoalRing** | `features/learn/GoalRing.tsx` | טבעת 56dp (עובי 6) עם קשת `xp` על `bgSunken`; בפנים "done/goal" או ✓; `onFill` (בכרטיס "המשך" על `primaryFill`): מסילה שקופה למחצה ותווית/✓ `onPrimaryFill`; בלי וריאנט `bar` |
 | **TabBar** | `app/(tabs)/_layout.tsx` (expo-router `Tabs`) | **ארבעה** טאבים: למידה, תרגול, חברים (רק כשחשבונות זמינים בבנייה), פרופיל; אייקוני Lucide (פעיל = קו עבה 2.75, לא מלא), צבע פעיל `primary`, לא-פעיל `textTertiary`, גובה 64 + safe-area, מסגרת עליונה 2dp; אין כתם `primarySoft` ו-badge-dot |
 | **Stat** | `Stat` ב-`ProfileScreen.tsx` | מספר + תווית + אייקון (מקומי לפרופיל) |
 | **EmptyState / ErrorState** | `StatePanel` + `RetryButton` ב-`features/friends/parts.tsx` | `Star8` עם אייקון, כותרת `heH2`, גוף, פעולות; משותף לריק ולשגיאה/offline של החברים |
@@ -549,10 +549,10 @@
 המסלול ליניארי: **רק הצעד הבא פתוח**, השאר נעולים, והושלמו ניתנים לתרגול חוזר. כל צעד (שיעור או נקודת ביקורת) הוא `PathRow` ב-`LearnScreen.tsx` ולא `Card` בגובה 64:
 | מצב | מראה | אייקון | התנהגות |
 |---|---|---|---|
-| `locked` | שורה שקופה ב-60% אטימות, כותרת `text`, משנה "נעול" | מנעול (`textTertiary`) | **לא לחיץ** (`disabled`) — אין Toast ואין פטיקה |
-| `current` | גוף מלא ב-`primary` (גובה 76, `radius.lg`), טקסט `textInverse`, משנה "השיעור הבא" / "אתגר דיבור" / "קודם רענון סוף הסקשן", ו-pill לבן "התחילו" / "לרענון" | `play` | בדיוק אחד במסלול; auto-scroll אליו |
-| `done` | שורה שקופה, משנה "הושלם · דיוק N%" | `checkCircle` בצבע `success` | לחיצה = תרגול חוזר |
-| נקודת ביקורת | כמו לעיל | `flag` | אתגר דיבור בסוף יחידה; נפתחת אחרי שיעורי היחידה |
+| `locked` | שורה שקופה, כותרת `textSecondary`, משנה "נעול" (בלי שקיפות, מאז 1.9.30) | מנעול `textTertiary` בעיגול 32dp שקוע (`bgSunken` + קו שיער) | **לא לחיץ** (`disabled`) — אין Toast ואין פטיקה |
+| `current` | שורה רכה `primarySoft` (גובה ≥ 64, `radius.lg`), טקסט `text`, משנה "השיעור הבא" / "אתגר דיבור" / "קודם רענון סוף הסקשן", ו-pill עם מסגרת `primary` "התחילו" / "לרענון" | `play` `primary` בעיגול `surface` עם טבעת 2dp `primary` | בדיוק אחד במסלול; auto-scroll אליו |
+| `done` | שורה שקופה, משנה "הושלם · דיוק N%" | ✓ `onSuccessFill` בעיגול מלא `successFill` | לחיצה = תרגול חוזר |
+| נקודת ביקורת | כמו לעיל | `flag` בעיגול של המצב | אתגר דיבור בסוף יחידה; נפתחת אחרי שיעורי היחידה |
 הסטטוס מועבר גם בטקסט (המשנה), לא בצבע בלבד; `accessibilityState={{ disabled }}`. (בנוסף יש `SectionRefreshRow` לרענון סוף סקשן, [ADR 0009](adr/0009-refresh-unseen-items.md); שיעור `story` נקרא לפי סוגו ולא לפי מספר, [ADR 0013](adr/0013-story-lessons.md).) המפרט המקורי (כרטיס עם אייקון 40dp, כוכב-שמונה בשורה הנוכחית, Toast "השלם/י קודם…" לשורה נעולה) לא מומש.
 
 #### 11.2.4 CharacterAvatar — איורים סטטיים (לא מומש)

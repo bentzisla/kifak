@@ -1,10 +1,10 @@
-import { continueAction, type ContinueAction } from '@app/core';
+import { continueAction, resolveGender, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { course, getLesson, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
+import { course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { rowFromRight } from '@/features/lesson/components/layout';
-import { AppText, Button, Card, useTheme } from '@/ui';
+import { AppText, Button, arabicFaceScale, useTheme } from '@/ui';
 
 import { HERO_CAPTION, heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { GoalRing } from './GoalRing';
@@ -68,7 +68,11 @@ export function useReviewFirst(): { kind: 'refresh'; count: number } | { kind: '
  * line that says what is waiting (`waitingLine`), and one full-width Continue button underneath. `testID="continue-path"` stays on the button the e2e presses.
  */
 export function ContinuePath({ onContinue }: { onContinue: () => void }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const translitPref = useAppStore((s) => s.prefs.translit);
+  // The hero follows the transliteration switch; "by stage" (null) shows it, as the early sections do.
+  const showTranslit = translitPref !== false;
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
@@ -85,36 +89,68 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const subtitle = heroSubtitle(action.kind, { unitNumber, refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
   const waiting = waitingLine(action.kind, dueCount);
 
+  // The lesson's new phrases in Arabic (docs/plans/2026-10-ui-redesign.md §3 C2: Arabic is the hero of every main screen).
+  const preview = (lesson?.newItems ?? [])
+    .map((id) => lexicon[id])
+    .filter((item): item is NonNullable<typeof item> => !!item)
+    .slice(0, 3)
+    .map((item) => resolveGender(item.text, gender));
+  const c = theme.colors;
+  const arSize = Math.round(22 * arabicFaceScale());
+
   return (
-    <Card variant="raised" style={{ gap: theme.space.s4 }} testID="continue-block">
-      <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: theme.space.s4 }}>
+    <View
+      testID="continue-block"
+      style={{ backgroundColor: c.primaryFill, borderRadius: theme.radius.xl, padding: theme.space.s6, gap: theme.space.s4 }}
+    >
+      <View style={{ flexDirection: rowFromRight, alignItems: 'flex-start', gap: theme.space.s4 }}>
         <View style={{ flex: 1, gap: theme.space.s1 }}>
-          <AppText variant="heCaption" color="textSecondary">
-            {HERO_CAPTION}
+          <AppText variant="heSmall" color="onPrimaryFillMuted" testID="continue-detail">
+            {`${HERO_CAPTION} · ${subtitle}`}
           </AppText>
-          <AppText variant="heH2" testID="continue-caption">
+          <AppText variant="heH1" color="onPrimaryFill" testID="continue-caption">
             {title}
           </AppText>
-          <AppText variant="heSmall" color="textSecondary" testID="continue-detail">
-            {subtitle}
-          </AppText>
         </View>
-        <GoalRing todayXp={todayXp} goalXp={goalXp} />
+        <GoalRing todayXp={todayXp} goalXp={goalXp} onFill />
       </View>
+      {preview.length > 0 ? (
+        <View style={{ gap: theme.space.s2 }} testID="continue-preview">
+          <AppText variant="heSmall" color="onPrimaryFillMuted">בשיעור הזה:</AppText>
+          <View style={{ flexDirection: rowFromRight, flexWrap: 'wrap', gap: theme.space.s3 }}>
+            {preview.map((t) => (
+              <View
+                key={t.ar}
+                style={{ backgroundColor: colorScheme === 'dark' ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.14)', borderRadius: theme.radius.md, paddingHorizontal: theme.space.s4, paddingBottom: theme.space.s2, alignItems: 'center' }}
+              >
+                <Text accessibilityLanguage="ar" style={{ fontFamily: theme.type.arS.fontFamily, fontSize: arSize, lineHeight: Math.round(arSize * 1.8), color: c.onPrimaryFill, writingDirection: 'rtl' }}>
+                  {t.ar}
+                </Text>
+                {showTranslit ? (
+                  <AppText variant="trS" color="onPrimaryFillMuted" style={{ marginTop: -4 }}>
+                    {t.heTranslit}
+                  </AppText>
+                ) : null}
+              </View>
+            ))}
+          </View>
+        </View>
+      ) : null}
       {/* What is waiting, in words (ADR 0016 §3): the due reviews, then the step Continue starts. */}
       {waiting ? (
-        <AppText variant="heSmall" color="textSecondary" testID="continue-waiting">
+        <AppText variant="heSmall" color="onPrimaryFillMuted" testID="continue-waiting">
           {waiting}
         </AppText>
       ) : null}
       <Button
         testID="continue-path"
         title="המשך"
+        variant="secondary"
         size="lg"
         onPress={onContinue}
         fullWidth
         accessibilityLabel={`המשך, ${title}, ${subtitle}`}
       />
-    </Card>
+    </View>
   );
 }
