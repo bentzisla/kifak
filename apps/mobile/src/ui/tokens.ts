@@ -45,6 +45,8 @@ export const light = {
   onWarning: '#FFFFFF',
   xp: '#E5B53E',
   xpText: '#7A5A0E',
+  // A word in the lesson that teaches it (the gold of the intro card's "חדש!" chip), with Arabic 700.
+  newWord: '#7A5A0E',
   onXp: '#221A13',
   streak: '#E26A2C',
   streakText: '#B8460F',
@@ -95,6 +97,7 @@ export const dark = {
   onWarning: '#15110D',
   xp: '#E5B53E',
   xpText: '#E5B53E',
+  newWord: '#E5B53E',
   onXp: '#15110D',
   streak: '#F08A4B',
   streakText: '#F08A4B',
