@@ -6,7 +6,7 @@ import {
 import { newCard, review, reviewFor, type CardJson, type Grade } from '../srs';
 import {
   deriveCards, deriveCompletedSteps, deriveLessonBest, derivePath, deriveStreak, deriveSummary, deriveXpByDay,
-  deriveSectionRefreshes, mergePrefs, parseStepId, replayCard, stepIdOf,
+  deriveIntroduced, deriveSectionRefreshes, isTestOutCompletion, mergePrefs, parseStepId, replayCard, stepIdOf,
   type AccountPrefs, type BaselineEvent, type PrefsEvent, type ReviewEntry, type SessionEvent, type SyncEvent,
 } from './index';
 import { sortEvents, uniqueEvents } from './order';
@@ -817,5 +817,23 @@ describe('deriveCards with per-item scheduling', () => {
     const tiered = deriveCards([session], { reviewForItem: (id) => reviewFor(id === 'w.a' ? 1 : 5) });
     expect(tiered['w.a']).toEqual(review(newCard(new Date(at)), 'good', new Date(at), { importance: 1 }));
     expect(tiered['w.b']).toEqual(review(newCard(new Date(at)), 'good', new Date(at), { importance: 5 }));
+  });
+});
+
+describe('deriveIntroduced (ADR 0019 §4)', () => {
+  const day = '2026-05-01';
+  it('collects the new items of played lessons and of reviews that re-introduced them, and baseline cards', () => {
+    const events: SyncEvent[] = [
+      baseline('b', at(day, 7), { cards: { 'w.old': newCard(new Date(at(day, 7))) } }),
+      session('l1', at(day, 9), { completedStep: true, newItems: ['w.a', 'w.b'] }),
+      session('r1', at(day, 10), { sessionKind: 'review', xp: 4, newItems: ['w.c'] }),
+    ];
+    expect([...deriveIntroduced(events)].sort()).toEqual(['w.a', 'w.b', 'w.c', 'w.old']);
+  });
+  it('leaves out the lessons a test-out completed (zero XP): their intro cards were never shown', () => {
+    const skipped = session('t1', at(day, 11), { completedStep: true, xp: 0, newItems: ['w.skipped'] });
+    expect(isTestOutCompletion(skipped)).toBe(true);
+    expect(isTestOutCompletion(session('l2', at(day, 12), { completedStep: true, xp: 2, newItems: ['w.x'] }))).toBe(false);
+    expect(deriveIntroduced([skipped, session('u', at(day, 11), { sessionKind: 'unittest', xp: 15, newItems: [] })]).has('w.skipped')).toBe(false);
   });
 });

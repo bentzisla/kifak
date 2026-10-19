@@ -66,7 +66,7 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
   sessionOptionsFor(lesson, now = new Date()) {
     // A unit test (ADR 0008 §6) plays the authored exercises as they are: no warm-up, no levels, no transforms, no latency grades.
     if (isUnitTestLessonId(lesson.id)) return {};
-    const { prefs, challengeState, latencyHistory, cards, steps, path, lessonProgress, confusionPairs } = get();
+    const { prefs, challengeState, latencyHistory, cards, steps, path, lessonProgress, introduced, confusionPairs } = get();
     const states = reviewStatesOf(cards);
     const contrastPartners = partnersOf(confusionPairs);
     const pathLesson = !isCheckpointLessonId(lesson.id) && !isReviewLessonId(lesson.id);
@@ -74,7 +74,8 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
     let warmup: Exercise[] = [];
     if (states.length > 0 && !isCheckpointLessonId(lesson.id) && !isReviewLessonId(lesson.id)) {
       warmup = pickWarmup({
-        states,
+        // ADR 0019 §4: an item whose intro card was never shown is not warmed up (its first review shows the card).
+        states: states.filter((s) => introduced.has(s.itemId)),
         now,
         importanceOf: importanceOfId,
         lessons: playedLessons(steps, path.nextIndex, lessonProgress).filter((l) => l.id !== lesson.id),
