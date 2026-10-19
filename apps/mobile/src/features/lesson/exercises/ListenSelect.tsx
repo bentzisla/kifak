@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { lexicon } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { space } from '@/ui';
+import { AppText, space } from '@/ui';
 
-import { GlossableHebrew } from '../components/WordGloss';
+import { GlossableHebrew, HINT_COST_HE, useGloss } from '../components/WordGloss';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
@@ -18,6 +18,9 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.prompt);
   const promptText = typeof exercise.prompt === 'string' ? lexicon[exercise.prompt]?.text : exercise.prompt;
+  // ADR 0020 §2: the text of what was said is a hint before the answer (its words can then be tapped); after it, it is shown.
+  const gloss = useGloss();
+  const textShown = !!promptText && (!!result || !!gloss?.hinted);
   return (
     <View style={styles.wrap}>
       <Prompt>מה שמעתם?</Prompt>
@@ -26,7 +29,26 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
         {hideSlowAudio ? null : (
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.prompt, { slow: true })} testID="audio-slow" />
         )}
-        {result && promptText ? <ArabicBlock text={promptText} gender={gender} showTranslit={showTranslit} size="M" glossable /> : null}
+        {textShown ? <ArabicBlock text={promptText!} gender={gender} showTranslit={showTranslit} size="M" glossable /> : null}
+        {!textShown && promptText && gloss?.takeHint && !disabled ? (
+          <Pressable
+            onPress={gloss.takeHint}
+            accessibilityRole="button"
+            accessibilityLabel={`רמז: הצגת הטקסט. ${HINT_COST_HE}`}
+            testID="listen-show-text"
+            hitSlop={8}
+            style={styles.hint}
+          >
+            <AppText variant="heCaption" color="primary" style={{ textDecorationLine: 'underline' }}>
+              רמז: הצגת הטקסט
+            </AppText>
+          </Pressable>
+        ) : null}
+        {gloss?.hinted && !result ? (
+          <AppText variant="heCaption" color="textSecondary" style={{ textAlign: 'center' }}>
+            {HINT_COST_HE}
+          </AppText>
+        ) : null}
       </View>
       <ChoiceList
         items={exercise.options.map((o, i) => ({
@@ -60,4 +82,5 @@ export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, dis
 const styles = StyleSheet.create({
   wrap: { gap: space.s6, alignSelf: 'stretch' },
   audio: { alignItems: 'center', gap: space.s3 },
+  hint: { paddingVertical: space.s2, paddingHorizontal: space.s3 },
 });

@@ -104,6 +104,9 @@ exercises:
     text:
       ar: كنت بتشتغل هون كل يوم؟
       heTranslit: כֻּנְת בְּתִשְׁתְעֵ'ל הוֹן כֻּלּ יוֹם?
+      glosses:
+      - ar: كنت بتشتغل
+        he: היית עובד (כרגיל)
     userTask: tile_build
     hintHe: שאלו אם הוא עבד כאן כל יום
     distractors:

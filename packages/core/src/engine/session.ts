@@ -141,6 +141,15 @@ export interface AnswerTiming {
   answeredAt: number;
 }
 
+/** Facts about how the answer was found, from the player. */
+export interface SubmitOptions {
+  /**
+   * The learner opened a hint before answering (ADR 0020 §2: a gloss that gave the answer or a phrase away). A correct
+   * answer then grades its items `hard`, records no latency, holds the correct run and is no first-try success.
+   */
+  hinted?: boolean;
+}
+
 /** One user line of a dialogue, as answered on the first attempt. */
 export interface FirstTryLine {
   verdict: Verdict;
@@ -181,6 +190,8 @@ export interface FirstTryInfo {
   retried?: boolean;
   /** Time between `shownAt` and `answeredAt`, when the UI passed valid timing. */
   ms?: number;
+  /** A correct answer found with a hint (ADR 0020 §3): counted like `retried` by the skill outcomes, not as a first-try success. */
+  hinted?: boolean;
   /** dialogue only: one entry per user task line. */
   lines?: FirstTryLine[];
   /** story only: one entry per check that was asked, in line order. */
@@ -499,6 +510,7 @@ function recordItems(
   result: CheckResult,
   ctx: AnswerContext,
   latency?: LatencyFlag,
+  hinted = false,
 ): Record<ItemId, ItemOutcome> {
   // A skipped line / exercise is not assessed: no item is credited or blamed for it.
   if (result.skipped && exercise.kind !== 'dialogue') return outcomes;
@@ -543,7 +555,8 @@ function recordItems(
   // `say_he_to_ar` answered "I said it right" (ADR 0017 §3, decision 1): the learner judged after seeing and hearing the
   // answer, so the items are `hard`, not `good`.
   // A speaking pass after a recognizer miss (`retried`, `speak` / `speak_respond`) is `hard` too: not a first-try answer.
-  const hardOnly = hardOutcomeOnly(exercise, answer, result);
+  // So is a correct answer found with a hint (ADR 0020 §3).
+  const hardOnly = hardOutcomeOnly(exercise, answer, result, hinted);
   return markExercise(
     outcomes,
     testedItems(exercise, ctx.lexicon, ctx),
@@ -662,9 +675,9 @@ function recordSignals(
  * True when a correct answer only earns `hard` for the items it tests: `say_he_to_ar` "I said it right" (the learner judged
  * after seeing and hearing the answer, ADR 0017 decision 1) and a speaking pass after a recognizer miss (`retried`).
  */
-function hardOutcomeOnly(exercise: Exercise, answer: Answer, result: CheckResult): boolean {
+function hardOutcomeOnly(exercise: Exercise, answer: Answer, result: CheckResult, hinted = false): boolean {
   if (result.verdict !== 'correct') return false;
-  return result.retried === true || (exercise.kind === 'say_he_to_ar' && answer.kind === 'self');
+  return hinted || result.retried === true || (exercise.kind === 'say_he_to_ar' && answer.kind === 'self');
 }
 
 /** Milliseconds between `shownAt` and `answeredAt`; `undefined` when there is no usable timing. */
@@ -674,11 +687,12 @@ function elapsedMs(timing: AnswerTiming | undefined): number | undefined {
   return Number.isFinite(ms) && ms >= 0 ? ms : undefined;
 }
 
-function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult, ctx: AnswerContext, ms: number | undefined): FirstTryInfo {
+function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult, ctx: AnswerContext, ms: number | undefined, hinted = false): FirstTryInfo {
   const info: FirstTryInfo = {
     kind: exercise.kind,
     self: answer.kind === 'self',
     ...(result.retried ? { retried: true } : {}),
+    ...(hinted ? { hinted: true } : {}),
     ...(ms === undefined ? {} : { ms }),
   };
   if (exercise.kind === 'story' && answer.kind === 'story' && result.lines) {
@@ -742,6 +756,7 @@ export function submit(
   answer: Answer,
   ctx: AnswerContext,
   timing?: AnswerTiming,
+  opts?: SubmitOptions,
 ): { state: SessionState; result: CheckResult } {
   const cur = current(state);
   if (!cur) throw new Error('Session is finished');
@@ -756,6 +771,8 @@ export function submit(
   const narration = isUngradedNarration(cur.exercise);
   // Nothing to assess on the first attempt (all skipped): the exercise is out of the accuracy / progress counts.
   const unassessed = first && result.skipped === true;
+  // A hint matters only for a correct, assessed answer of a single-verdict exercise (ADR 0020 §3).
+  const hinted = opts?.hinted === true && result.verdict === 'correct' && !result.skipped && !story && !narration;
   // A pass after a recognizer miss (`result.retried`) is recorded as a first-try miss: the learner saw success, the engine counts it.
   const firstTry =
     first && !unassessed && !story && !narration ? { ...state.firstTry, [cur.slot]: result.retried ? ('wrong' as const) : result.verdict } : state.firstTry;
@@ -771,13 +788,13 @@ export function submit(
     }
   } else if (!narration) {
     // A retried pass neither extends nor breaks the run (like `almost`): it was a pass, but not a first-try one.
-    correctRun = stepRun(correctRun, result.verdict, result.skipped || result.retried);
+    correctRun = stepRun(correctRun, result.verdict, result.skipped || result.retried || hinted);
     longestCorrectRun = Math.max(longestCorrectRun, correctRun);
   }
   const asked = story ? (result.lines?.length ?? 0) : 0;
   const ms = elapsedMs(timing);
   const latency =
-    first && result.verdict === 'correct' && !result.skipped && !result.retried && ms !== undefined
+    first && result.verdict === 'correct' && !result.skipped && !result.retried && !hinted && ms !== undefined
       ? latencyFlag(cur.exercise.kind, ms, state.medianLatencyMs?.[cur.exercise.kind])
       : undefined;
   return {
@@ -790,10 +807,10 @@ export function submit(
       totalGraded: state.totalGraded - (unassessed ? 1 : 0) + (story ? asked - (cur.storyChecks ?? asked) : 0),
       completedGraded: state.completedGraded + (story ? asked : requeue || unassessed || narration ? 0 : 1),
       firstTry,
-      firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms) } : state.firstTryInfo,
+      firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms, hinted) } : state.firstTryInfo,
       itemOutcomes: first
-        ? recordSignals(recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency), cur.exercise, answer, result, { ...ctx, msaForms: state.msaForms }, state.contrastPartners)
-        : recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency),
+        ? recordSignals(recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted), cur.exercise, answer, result, { ...ctx, msaForms: state.msaForms }, state.contrastPartners)
+        : recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted),
       ...(state.itemSources ? { itemSources: sourcesAfter(state.itemSources, cur, answer, result, ctx) } : {}),
       attempts: state.attempts + 1,
       correctRun,
