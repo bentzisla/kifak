@@ -5,8 +5,10 @@ import type { Skill } from '../challenge/skills';
 import { transformExercise, type TransformUi } from '../challenge/transforms';
 import { isUnitTestLessonId } from './unittest';
 import {
+  allForms,
   checkAnswer,
   isGraded,
+  itemsForArabic,
   isUserTaskLine,
   testedItems,
   testedItemsOfDialogueLine,
@@ -17,6 +19,7 @@ import {
   type Verdict,
 } from './answers';
 import { isCheckpointLessonId } from './checkpoint';
+import { normalizeHeMeaning } from '../text/hebrew';
 import { isUngradedNarration, storyAskedChecks } from './story';
 import { promptKey, separateRepeats } from './repeats';
 import { sayHeToArAsTypeAr } from './say-he-to-ar';
@@ -27,6 +30,7 @@ import {
   constituentTexts,
   type ConstituentCredit,
 } from './constituents';
+import { classifyLineMistake, classifyMistake, classifyStoryCheckMistake, type ClassifiedMistake, type Mistake } from './mistakes';
 
 /**
  * Lesson session as an immutable state + pure reducer functions (state lives in Zustand in the app).
@@ -60,7 +64,12 @@ import {
  *    skipped does not count toward accuracy or progress either (like `skipSpeakingFromHere`);
  *  - item outcomes (FSRS grades) come from `testedItems` (whole-text match) and, for the items inside a sentence, from
  *    `constituentCredit` (token match, see constituents.ts); pass `ctx.introducedBefore` (`introducedByLesson`) so Arabic
- *    shared with a later item is credited to the item the lesson has introduced, and no item is credited early.
+ *    shared with a later item is credited to the item the lesson has introduced, and no item is credited early;
+ *  - a wrong FIRST try also records why (ADR 0018 §2, `classifyMistake`) on the items it blamed, the first mistake of an
+ *    item in the session wins; a first-try correct choice whose options held the item's confusion partner
+ *    (`opts.contrastPartners`, ADR 0018 §3) records that partner as `contrast`. Neither changes a grade;
+ *  - `createSession` opts `remedy` (ADR 0018 §4): one `tip_card` / `grammar_tip` played before everything else (even the
+ *    warm-up), ungraded, never removed by prefs, marked `remedy` on its slot.
  */
 
 export interface SessionPrefs {
@@ -81,6 +90,20 @@ export interface SessionExercise {
   storyChecks?: number;
   /** A warm-up exercise (`opts.warmup`), played before the lesson's own; its `authoredIndex` is `-1 - i`. Absent otherwise. */
   warmup?: boolean;
+  /** The remedy card (`opts.remedy`, ADR 0018 §4): where it comes from. Its `authoredIndex` is `REMEDY_AUTHORED_INDEX`. */
+  remedy?: { key: string; lessonId: string };
+}
+
+/** `authoredIndex` of the remedy slot (warm-up slots are -1, -2, ...). */
+export const REMEDY_AUTHORED_INDEX = -1000;
+
+/** A card to open the lesson with (ADR 0018 §4): a `tip_card` or `grammar_tip` from a lesson the learner has played. */
+export interface RemedySlot {
+  exercise: Exercise;
+  /** The card's key (`remedyCardKey`). */
+  key: string;
+  /** The lesson the card belongs to (a `grammar_tip` shows that lesson's unit tip). */
+  lessonId: string;
 }
 
 /** Options of `createSession`. Every field is optional. */
@@ -104,6 +127,12 @@ export interface SessionOptions {
    * (`separateRepeats`). The e2e harness answers by the authored list; a unit test is always played as authored.
    */
   authoredOrder?: boolean;
+  /** The `msa` forms of the MSA blocklist, for the `msa` mistake type (ADR 0018 §2). Absent = never `msa`. */
+  msaForms?: readonly string[];
+  /** Active confusion pairs (`partnersOf(activePairs)`, ADR 0018 §3): item -> the items it is confused with. */
+  contrastPartners?: Readonly<Record<ItemId, readonly ItemId[]>>;
+  /** A remedy card to open the lesson with (ADR 0018 §4, `pickRemedy`). Ignored unless it is a `tip_card` or `grammar_tip`. */
+  remedy?: RemedySlot;
 }
 
 /** When the exercise was shown and answered, in ms epoch (the UI's clock; core never reads one). */
@@ -169,7 +198,8 @@ export interface QueueEntry {
  * Accumulated per-item outcome across all attempts in this session. `wrong` (again) and `almost` (hard) come from
  * an exercise that is the item's whole text; `weak` (hard) from a sentence the item only occurs in, which was
  * missed or almost right without the diff blaming this item; `slow` (hard) and `easy` come from answer latency.
- * Precedence: wrong > almost / weak / slow > easy > good (no flag).
+ * `recall` / `recognized` say what kind of exercise answered the item right (ADR 0019 §3, `EVIDENCE_OF_KIND`).
+ * Precedence: wrong > almost / weak / slow > easy > recall (good) > recognized only (hard) > neither (good).
  */
 export interface ItemOutcome {
   wrong: boolean;
@@ -179,6 +209,14 @@ export interface ItemOutcome {
   slow: boolean;
   /** A first-try correct production answer much faster than the median: FSRS `easy` when nothing else is flagged. */
   easy: boolean;
+  /** ADR 0019 §3: a recall exercise (tiles, typing, saying it from the Hebrew, dictation, a spoken reply) answered the item right. */
+  recall?: boolean;
+  /** ADR 0019 §3: a recognition exercise (a choice, a match, a gap) answered the item right; `hard` unless recall evidence exists. */
+  recognized?: boolean;
+  /** ADR 0018 §2: why the item's first wrong first try was wrong. Absent when it was never wrong on a first try (or no reason could be told). */
+  mistake?: Mistake;
+  /** ADR 0018 §3: a first-try correct choice whose wrong options held this confusion partner of the item. */
+  contrast?: ItemId;
 }
 
 export interface SessionState {
@@ -223,6 +261,10 @@ export interface SessionState {
    * repeat left is a retry of the very last exercise. Absent in a state built without it.
    */
   readonly promptKeys?: readonly (string | undefined)[];
+  /** `opts.msaForms`. */
+  readonly msaForms?: readonly string[];
+  /** `opts.contrastPartners`. */
+  readonly contrastPartners?: Readonly<Record<ItemId, readonly ItemId[]>>;
 }
 
 /** The speaking kinds ("I can't speak now" drops them; a unit test never uses them). */
@@ -285,7 +327,11 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
   const warm: SessionExercise[] = (opts?.warmup ?? [])
     .map((exercise, i): SessionExercise => ({ exercise: playedWith(exercise, prefs), authoredIndex: -1 - i, warmup: true }))
     .filter((x) => !removedByPrefs(x.exercise, prefs));
-  const exercises = [...warm, ...own].map((x): SessionExercise =>
+  const remedy: SessionExercise[] =
+    opts?.remedy && (opts.remedy.exercise.kind === 'tip_card' || opts.remedy.exercise.kind === 'grammar_tip')
+      ? [{ exercise: opts.remedy.exercise, authoredIndex: REMEDY_AUTHORED_INDEX, remedy: { key: opts.remedy.key, lessonId: opts.remedy.lessonId } }]
+      : [];
+  const exercises = [...remedy, ...warm, ...own].map((x): SessionExercise =>
     x.exercise.kind === 'story' ? { ...x, storyChecks: storyAskedChecks(x.exercise, prefs).length } : x,
   );
   // A unit test is a test of the authored exercises, played exactly as authored: no neighbour separation for it.
@@ -313,6 +359,8 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     ...(opts?.medianLatencyMs ? { medianLatencyMs: opts.medianLatencyMs } : {}),
     tracking: opts !== undefined,
     ...(warm.length > 0 ? { itemSources: { warmup: [], lesson: [] } } : {}),
+    ...(opts?.msaForms ? { msaForms: opts.msaForms } : {}),
+    ...(opts?.contrastPartners ? { contrastPartners: opts.contrastPartners } : {}),
   };
 }
 
@@ -360,6 +408,33 @@ export function progress(state: SessionState, intra = 0): number {
 
 const NO_OUTCOME: ItemOutcome = { wrong: false, almost: false, weak: false, slow: false, easy: false };
 
+/**
+ * What a correct answer says about an item (ADR 0019 §3). `recall`: the learner produced the Arabic (or its sound) without
+ * seeing it; `recognition`: the learner picked or matched it among options; `repetition`: the answer was on screen
+ * (`speak` shows and plays the Arabic, `type_translit` shows it), so a clean pass is no evidence at all. A wrong or `almost`
+ * answer (a pass only after a recognizer miss, a typo) is evidence in every kind. A kind missing here counts as recall (dialogue lines and story checks go by their task).
+ */
+export type Evidence = 'recall' | 'recognition' | 'repetition';
+export const EVIDENCE_OF_KIND: Partial<Record<Exercise['kind'], Evidence>> = {
+  listen_select: 'recognition',
+  read_select: 'recognition',
+  translate_select: 'recognition',
+  what_would_you_say: 'recognition',
+  fill_gap: 'recognition',
+  match_pairs: 'recognition',
+  tile_build_he: 'recognition',
+  speak: 'repetition',
+  type_translit: 'repetition',
+};
+const LINE_EVIDENCE: Record<string, Evidence> = { select: 'recognition', speak: 'recall', tile_build: 'recall' };
+
+function markEvidence(outcomes: Record<ItemId, ItemOutcome>, ids: readonly ItemId[], evidence: Evidence): Record<ItemId, ItemOutcome> {
+  if (evidence === 'repetition') return outcomes;
+  const next = { ...outcomes };
+  for (const id of ids) next[id] = { ...(next[id] ?? NO_OUTCOME), ...(evidence === 'recall' ? { recall: true } : { recognized: true }) };
+  return next;
+}
+
 function markItems(
   outcomes: Record<ItemId, ItemOutcome>,
   ids: readonly ItemId[],
@@ -398,6 +473,7 @@ function markLatency(
 /**
  * Whole-text items first (their rules are exact), then the items inside the sentence that were not already graded.
  * `latency` (only ever given for a first-try correct answer) flags every item the exercise credited.
+ * `evidence` (ADR 0019 §3): a first-try pass of a repetition kind credits nothing; recall and recognition mark the items.
  */
 function markExercise(
   outcomes: Record<ItemId, ItemOutcome>,
@@ -406,9 +482,13 @@ function markExercise(
   result: Pick<CheckResult, 'verdict' | 'diff'>,
   ctx: AnswerContext,
   latency?: LatencyFlag,
+  evidence: Evidence = 'recall',
 ): Record<ItemId, ItemOutcome> {
+  // A clean pass of a repetition kind proves nothing; `almost` (a pass only after a recognizer miss, a typo) still grades `hard`.
+  if (evidence === 'repetition' && result.verdict === 'correct') return outcomes;
   const credit = constituentCredit(texts, result, ctx, whole);
-  const marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
+  let marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
+  if (result.verdict === 'correct') marked = markEvidence(marked, [...whole, ...credit.good], evidence);
   return latency && result.verdict === 'correct' ? markLatency(marked, [...whole, ...credit.good], latency) : marked;
 }
 
@@ -429,7 +509,8 @@ function recordItems(
       const line = exercise.lines[c.line];
       const checkResult = result.lines?.[i];
       if (!line || !checkResult) return;
-      out = markExercise(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], checkResult, ctx);
+      const evidence: Evidence = line.check?.kind === 'build' ? 'recall' : 'recognition';
+      out = markExercise(out, testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], checkResult, ctx, undefined, evidence);
     });
     return out;
   }
@@ -444,6 +525,8 @@ function recordItems(
         [constituentTextOfDialogueLine(line, ctx.addressGender)],
         lineResult.retried ? { verdict: 'almost' } : lineResult,
         ctx,
+        undefined,
+        LINE_EVIDENCE[line.userTask ?? ''] ?? 'recall',
       );
     });
     return out;
@@ -453,7 +536,7 @@ function recordItems(
     let out = outcomes;
     exercise.pairs.forEach((pair, i) => {
       const v: Verdict = result.verdict === 'wrong' && (!missed || missed.includes(i)) ? 'wrong' : 'correct';
-      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx, latency);
+      out = markExercise(out, testedItemsOfPair(pair, ctx.lexicon, ctx), [constituentTextOfPair(pair, ctx.addressGender)], { verdict: v }, ctx, latency, 'recognition');
     });
     return out;
   }
@@ -468,7 +551,111 @@ function recordItems(
     hardOnly ? { verdict: 'almost' } : result,
     ctx,
     hardOnly ? undefined : latency,
+    EVIDENCE_OF_KIND[exercise.kind] ?? 'recall',
   );
+}
+
+// ---- learning signals (ADR 0018 §2-§3) ------------------------------------------------------------
+
+/** The items one answer marks wrong: its whole-text items when it is wrong, plus the sentence items the diff blames. */
+function blamedBy(whole: readonly ItemId[], texts: readonly string[], result: Pick<CheckResult, 'verdict' | 'diff'>, ctx: AnswerContext): ItemId[] {
+  const credit = constituentCredit(texts, result, ctx, whole);
+  return [...new Set([...(result.verdict === 'wrong' ? whole : []), ...credit.wrong])];
+}
+
+/** Puts `m` on the blamed items that have no mistake yet; only the confused item keeps `otherItemId`, the rest are `other`. */
+function markMistake(outcomes: Record<ItemId, ItemOutcome>, blamed: readonly ItemId[], m: ClassifiedMistake | undefined): Record<ItemId, ItemOutcome> {
+  if (!m) return outcomes;
+  for (const id of blamed) {
+    const prev = outcomes[id];
+    if (!prev || prev.mistake) continue;
+    const mistake: Mistake =
+      m.type !== 'confusion' ? { type: m.type } : id === m.itemId && m.otherItemId ? { type: 'confusion', otherItemId: m.otherItemId } : { type: 'other' };
+    outcomes[id] = { ...prev, mistake };
+  }
+  return outcomes;
+}
+
+/** Item ids of the WRONG options of a choice exercise (Arabic options by their text, Hebrew options by meaning). */
+function wrongOptionItems(exercise: Exercise, ctx: AnswerContext): ItemId[] {
+  const heItems = (he: string) => {
+    const key = normalizeHeMeaning(he);
+    return key === '' ? [] : Object.values(ctx.lexicon).filter((i) => i.he.some((h) => normalizeHeMeaning(h) === key)).map((i) => i.id);
+  };
+  switch (exercise.kind) {
+    case 'translate_select':
+    case 'what_would_you_say':
+      return exercise.options.flatMap((o, i) => (i === exercise.answer ? [] : itemsForArabic(allForms(o).map((f) => f.ar), ctx.lexicon)));
+    case 'fill_gap':
+      return exercise.options.flatMap((o, i) => (i === exercise.answer ? [] : itemsForArabic([o], ctx.lexicon)));
+    case 'listen_select':
+    case 'read_select':
+      return exercise.options.flatMap((o, i) => (i === exercise.answer ? [] : heItems(o)));
+    default:
+      return [];
+  }
+}
+
+/** A first-try correct choice that put an item next to its confusion partner: the partner is recorded as `contrast`. */
+function markContrast(
+  outcomes: Record<ItemId, ItemOutcome>,
+  exercise: Exercise,
+  result: CheckResult,
+  ctx: AnswerContext,
+  partners: Readonly<Record<ItemId, readonly ItemId[]>> | undefined,
+): Record<ItemId, ItemOutcome> {
+  if (!partners || result.verdict !== 'correct') return outcomes;
+  const tested = testedItems(exercise, ctx.lexicon, ctx).filter((id) => Object.hasOwn(partners, id));
+  if (tested.length === 0) return outcomes;
+  const options = new Set(wrongOptionItems(exercise, ctx));
+  for (const id of tested) {
+    const partner = partners[id]!.find((p) => options.has(p));
+    const prev = outcomes[id];
+    if (partner && prev) outcomes[id] = { ...prev, contrast: partner };
+  }
+  return outcomes;
+}
+
+type SignalContext = AnswerContext & { msaForms?: readonly string[] | undefined };
+
+/** The first-try signals of one answer on top of its item outcomes: mistake types and contrast credit. */
+function recordSignals(
+  outcomes: Record<ItemId, ItemOutcome>,
+  exercise: Exercise,
+  answer: Answer,
+  result: CheckResult,
+  signalCtx: SignalContext,
+  partners: Readonly<Record<ItemId, readonly ItemId[]>> | undefined,
+): Record<ItemId, ItemOutcome> {
+  const { msaForms, ...ctx } = signalCtx;
+  const mctx = msaForms ? { ...ctx, msaForms } : ctx;
+  if (result.skipped && exercise.kind !== 'dialogue') return outcomes;
+  if (exercise.kind === 'story') {
+    if (answer.kind !== 'story') return outcomes;
+    answer.checks.forEach((c, i) => {
+      const line = exercise.lines[c.line];
+      const r = result.lines?.[i];
+      if (!line || !r || r.verdict !== 'wrong') return;
+      const blamed = blamedBy(testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], r, ctx);
+      markMistake(outcomes, blamed, classifyStoryCheckMistake(line, c.answer, r, blamed, mctx));
+    });
+    return outcomes;
+  }
+  if (exercise.kind === 'dialogue') {
+    if (answer.kind !== 'dialogue' || !result.lines) return outcomes;
+    exercise.lines.filter(isUserTaskLine).forEach((line, i) => {
+      const r = result.lines![i];
+      const a = answer.lines[i];
+      if (!r || !a || r.verdict !== 'wrong' || r.skipped) return;
+      const blamed = blamedBy(testedItemsOfDialogueLine(line, ctx.lexicon, ctx), [constituentTextOfDialogueLine(line, ctx.addressGender)], r, ctx);
+      markMistake(outcomes, blamed, classifyLineMistake(line, a, r, blamed, mctx));
+    });
+    return outcomes;
+  }
+  if (exercise.kind === 'match_pairs') return outcomes;
+  if (result.verdict !== 'wrong') return markContrast(outcomes, exercise, result, ctx, partners);
+  const blamed = blamedBy(testedItems(exercise, ctx.lexicon, ctx), constituentTexts(exercise, ctx), result, ctx);
+  return markMistake(outcomes, blamed, classifyMistake(exercise, answer, result, blamed, mctx));
 }
 
 /**
@@ -604,7 +791,9 @@ export function submit(
       completedGraded: state.completedGraded + (story ? asked : requeue || unassessed || narration ? 0 : 1),
       firstTry,
       firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms) } : state.firstTryInfo,
-      itemOutcomes: recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency),
+      itemOutcomes: first
+        ? recordSignals(recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency), cur.exercise, answer, result, { ...ctx, msaForms: state.msaForms }, state.contrastPartners)
+        : recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency),
       ...(state.itemSources ? { itemSources: sourcesAfter(state.itemSources, cur, answer, result, ctx) } : {}),
       attempts: state.attempts + 1,
       correctRun,

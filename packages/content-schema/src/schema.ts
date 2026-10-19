@@ -116,11 +116,19 @@ const ex = <K extends string, S extends z.ZodRawShape>(kind: K, shape: S) =>
 
 const ItemOrText = z.union([ItemId, ArText]);
 
+// ADR 0018 §4: what a card explains. It opens the learner's next lesson when a listed item becomes a leech or is in an
+// active confusion pair, or after 3 mistakes of a listed type in the section.
+export const RemedyFor = z.strictObject({
+  items: z.array(ItemId).optional(),
+  mistakes: z.array(z.enum(["gender", "msa", "order"])).optional(),
+});
+export type RemedyFor = z.infer<typeof RemedyFor>;
+
 export const Exercise = z.discriminatedUnion("kind", [
   ex("intro_card", { item: ItemId }),
-  ex("grammar_tip", {}),
+  ex("grammar_tip", { remedyFor: RemedyFor.optional() }),
   // Short, skippable intuition card (ADR 0004). Ungraded, like grammar_tip.
-  ex("tip_card", { titleHe: z.string(), bodyHe: z.string(), examples: z.array(ArText).optional() }),
+  ex("tip_card", { titleHe: z.string(), bodyHe: z.string(), examples: z.array(ArText).optional(), remedyFor: RemedyFor.optional() }),
   ex("listen_select", { prompt: ItemOrText, options: z.array(z.string()), answer: idx }),
   ex("read_select", { prompt: ArText, options: z.array(z.string()), answer: idx }),
   ex("translate_select", { promptHe: z.string(), options: z.array(ArText), answer: idx }),

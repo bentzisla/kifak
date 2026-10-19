@@ -61,10 +61,10 @@ export function sectionRefreshGate(input: SectionRefreshGateInput): SectionRefre
 
 /**
  * Whether the step at `index` may be played: a finished step always (replays never cross the gate), a locked step
- * never, and the current step only while the gate is open.
+ * never, and the current step only while the gate is open (and every further gate passed, e.g. a review step, ADR 0019 §2).
  */
-export function stepOpens(gate: SectionRefreshGate, index: number, nextIndex: number): boolean {
+export function stepOpens(gate: { kind: string }, index: number, nextIndex: number, ...more: readonly { kind: string }[]): boolean {
   if (index < nextIndex) return true;
   if (index > nextIndex) return false;
-  return gate.kind === 'open';
+  return gate.kind === 'open' && more.every((g) => g.kind === 'open');
 }

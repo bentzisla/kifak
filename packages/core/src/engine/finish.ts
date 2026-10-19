@@ -7,7 +7,21 @@ import { checkpointXp, lessonXpV2 } from '../progress';
 import type { Grade } from '../srs';
 import { isCheckpointLessonId } from './checkpoint';
 import { checkpointResult, type CheckpointResult } from './gate';
+import type { Mistake } from './mistakes';
 import type { SessionState } from './session';
+
+/** One item's grade from a session, with the learning signals of its first tries (ADR 0018 §2-§3). */
+export interface ItemGrade {
+  itemId: ItemId;
+  grade: Grade;
+  mistake?: Mistake;
+  contrast?: ItemId;
+  /**
+   * ADR 0019 §3: the `hard` comes only from recognition (no recall in the session). Whoever applies the grade turns it into
+   * `good` for a card FSRS is still learning (`settleRecognitionGrade`): `hard` would keep it in its learning steps for ever.
+   */
+  recognitionOnly?: true;
+}
 
 export interface SessionSummary {
   /** First-try correct / graded exercises, 0..1; `almost` counts as correct. 1 if nothing was graded. */
@@ -20,8 +34,12 @@ export interface SessionSummary {
    * (`lesson.newItems`): wrong at least once -> again, else almost, weak or slow (latency) at least once -> hard,
    * else easy (a fast first-try correct production answer) when flagged, else good.
    * A new item with no in-lesson evidence is good: its intro card was its first exposure.
+   * ADR 0019 §3: an item answered right only by recognition kinds (never by a recall kind) is hard, unless it is new in this
+   * lesson; a clean pass of a repetition kind (`speak`, `type_translit`) credits nothing (`EVIDENCE_OF_KIND`).
+   * `mistake` (ADR 0018 §2) is on an `again` grade whose wrong first try could be classified; `contrast` (ADR 0018 §3)
+   * on any other grade when a first-try correct choice held the item's confusion partner.
    */
-  itemGrades: { itemId: ItemId; grade: Grade }[];
+  itemGrades: ItemGrade[];
   graded: number;
   firstTryCorrect: number;
   /** The longest run of consecutive `correct` answers in the session (retries included); see `SessionState.correctRun`. */
@@ -139,10 +157,28 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
   const storyRight = Object.values(state.firstTryInfo).reduce((n, info) => n + (info.checks?.filter((c) => c.verdict !== 'wrong').length ?? 0), 0);
   const firstTryCorrect = Object.values(state.firstTry).filter((v) => v !== 'wrong').length + storyRight;
   const accuracy = graded === 0 ? 1 : firstTryCorrect / graded;
-  const itemGrades = Object.entries(state.itemOutcomes).map(([itemId, o]) => ({
-    itemId,
-    grade: (o.wrong ? 'again' : o.almost || o.weak || o.slow ? 'hard' : o.easy ? 'easy' : 'good') as Grade,
-  }));
+  // ADR 0019 §3: an item only recognised (never recalled) in the session is `hard`, except a new item of this lesson,
+  // whose first exposure is its intro card (ADR 0008 §1).
+  const newHere = new Set(lesson.newItems);
+  const itemGrades = Object.entries(state.itemOutcomes).map(([itemId, o]): ItemGrade => {
+    const grade: Grade = o.wrong
+      ? 'again'
+      : o.almost || o.weak || o.slow
+        ? 'hard'
+        : o.easy
+          ? 'easy'
+          : o.recall || !o.recognized || newHere.has(itemId)
+            ? 'good'
+            : 'hard';
+    const recognitionOnly = grade === 'hard' && !o.almost && !o.weak && !o.slow;
+    return {
+      itemId,
+      grade,
+      ...(recognitionOnly ? { recognitionOnly: true as const } : {}),
+      ...(grade === 'again' && o.mistake ? { mistake: o.mistake } : {}),
+      ...(grade !== 'again' && o.contrast ? { contrast: o.contrast } : {}),
+    };
+  });
   const hasGrade = new Set(itemGrades.map((g) => g.itemId));
   for (const itemId of lesson.newItems) {
     if (hasGrade.has(itemId)) continue;

@@ -44,22 +44,6 @@ exercises:
     heTranslit: בִּדִּי אַאכוֹל לַחְם
   - ar: بدّي آكل خبز
     heTranslit: בִּדִּי אַאכוֹל ח'ֻבְּז
-- kind: listen_select
-  prompt: w.zaaki
-  options:
-  - טעים
-  - מתוק
-  - מלוח
-  - חם
-  answer: 0
-- kind: listen_select
-  prompt: w.lahm
-  options:
-  - לחם
-  - בשר
-  - חלב
-  - גבינה
-  answer: 1
 - kind: match_pairs
   pairs:
   - ar:
@@ -121,6 +105,16 @@ exercises:
   answers:
   - صحّتين
   - صحتين
+- kind: say_he_to_ar
+  promptHe: אני רוצה לאכול ביצים ולחם
+  target:
+    ar: بدّي آكل بيض وخبز
+    heTranslit: בִּדִּי אַאכוֹל בֵּיצ' וּח'ֻבְּז
+- kind: say_he_to_ar
+  promptHe: אין חלב. אני רוצה רק קפה
+  target:
+    ar: ما في حليب. بدّي قهوة بس
+    heTranslit: מַא פִי חַלִיב. בִּדִּי אַהְוֶה בַּס
 - kind: speak
   promptHe: "אמרו בקול: הענבים מתוקים, וגם הרימון מתוק"
   target:

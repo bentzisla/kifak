@@ -2,7 +2,7 @@ import { continueAction, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 
-import { course, getLesson, sectionRefreshState, useAppStore } from '@/data';
+import { course, getLesson, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { rowFromRight } from '@/features/lesson/components/layout';
 import { AppText, Button, Card, useTheme } from '@/ui';
 
@@ -11,7 +11,7 @@ import { GoalRing } from './GoalRing';
 
 function unitIdOf(action: ContinueAction): string | undefined {
   if (action.kind === 'lesson') return action.lessonId.split('.')[0];
-  if (action.kind === 'checkpoint') return action.unitId;
+  if (action.kind === 'checkpoint' || action.kind === 'review') return action.unitId;
   return undefined;
 }
 
@@ -43,15 +43,24 @@ export function useContinueAction(): ContinueAction {
   const lessonProgress = useAppStore((s) => s.lessonProgress);
   const sectionRefreshes = useAppStore((s) => s.sectionRefreshes);
   return useMemo(
-    () => continueAction({ path: steps, state: path, sectionRefresh: sectionRefreshState({ steps, path, cards, lessonProgress, sectionRefreshes }, new Date()).gate }),
+    () => {
+      const input = { steps, path, cards, lessonProgress, sectionRefreshes };
+      const now = new Date();
+      return continueAction({ path: steps, state: path, sectionRefresh: sectionRefreshState(input, now).gate, reviewStep: reviewStepState(input, now).gate });
+    },
     [steps, path, cards, lessonProgress, sectionRefreshes],
   );
 }
 
-/** The section refresh that has to come before the next new step (ADR 0009 §3), with its number of items, or null. */
-export function useReviewFirst(): { kind: 'refresh'; count: number } | null {
+/**
+ * What has to come before the next new step, with its number of items, or null: the section refresh (ADR 0009 §3) or a
+ * review step inside the unit (ADR 0019 §2, with the step id of the lesson it follows).
+ */
+export function useReviewFirst(): { kind: 'refresh'; count: number } | { kind: 'review'; count: number; stepId: string } | null {
   const action = useContinueAction();
-  return action.kind === 'refresh' ? { kind: 'refresh', count: action.count } : null;
+  if (action.kind === 'refresh') return { kind: 'refresh', count: action.count };
+  if (action.kind === 'review') return { kind: 'review', count: action.count, stepId: action.stepId };
+  return null;
 }
 
 /**
@@ -73,7 +82,7 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
 
   const unitNumber = unitId ? unitNumberOf(unitId, includeSection0) : undefined;
   const title = heroTitle(action, { lessonType: lesson?.type });
-  const subtitle = heroSubtitle(action.kind, { unitNumber, refreshCount: action.kind === 'refresh' ? action.count : undefined });
+  const subtitle = heroSubtitle(action.kind, { unitNumber, refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
   const waiting = waitingLine(action.kind, dueCount);
 
   return (

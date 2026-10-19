@@ -12,3 +12,8 @@ export const HEBREW_MARKS = new RegExp(HEBREW_MARK.source, 'g');
 export function stripHebrewMarks(s: string): string {
   return s.replace(HEBREW_MARKS, '');
 }
+
+/** A Hebrew meaning for comparison: niqqud and punctuation (incl. `{m|f}` markup) removed, spaces collapsed, lower case. */
+export function normalizeHeMeaning(s: string): string {
+  return s.replace(HEBREW_MARKS, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}

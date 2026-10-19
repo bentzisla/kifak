@@ -148,6 +148,16 @@ exercises:
           heTranslit: "אַנַא אֻלְת: מְנִיח. וּצִרְת תַּעְבַּאנֶה. מַע אִסַּלַאמֶה."
     userTask: speak
     hintHe: 'אמרו: אמרתי "בסדר", נהייתי {עייף|עייפה}, והיפרדו'
+- kind: say_he_to_ar
+  promptHe: "אני אמרתי: בסדר"
+  target:
+    ar: "أنا قلت: منيح"
+    heTranslit: "אַנַא אֻלְת: מְנִיח"
+- kind: say_he_to_ar
+  promptHe: אני דיברתי ערבית
+  target:
+    ar: أنا حكيت عربيّ
+    heTranslit: אַנַא חַכֵּית עַרַבִּי
 - kind: listen_select
   prompt: c.nimna
   options:

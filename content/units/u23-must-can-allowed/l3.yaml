@@ -44,6 +44,12 @@ exercises:
   - &a3
     ar: مسموح آكل هون؟
     heTranslit: מַסְמוּח אַאכוֹל הוֹן?
+  remedyFor:
+    items:
+    - w.mumkin
+    - f.mumkin_X
+    - c.mumkin_adkhul
+    - w.masmooh
 - kind: tip_card
   titleHe: אפשר גם ליום
   bodyHe: |-
@@ -55,14 +61,18 @@ exercises:
     heTranslit: מֻמְכִּן אִלְחַדּ?
   - ar: مش ممكن الحد
     heTranslit: מִש מֻמְכִּן אִלְחַדּ
-- kind: listen_select
-  prompt: c.mumkin_adkhul
-  options:
-  - אני רוצה להיכנס
-  - אפשר להיכנס
-  - אסור להיכנס
-  - אני צריך להיכנס
-  answer: 1
+  remedyFor:
+    items:
+    - w.mumkin
+    - c.mish_mumkin
+- kind: say_he_to_ar
+  promptHe: אני לא {יכול|יכולה} לבוא היום
+  target:
+    ar: ما بقدر أجي اليوم.
+    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم ما بقدر أجي.
+    heTranslit: אִלְיוֹם מַא בַּאְדַר אַגִ'י.
 - kind: tile_build
   promptHe: אפשר להיכנס לרופא?
   answer:
@@ -84,18 +94,11 @@ exercises:
   - هون
   - تيجي
   - مشغول
-- kind: fill_gap
-  sentence:
+- kind: say_he_to_ar
+  promptHe: לא מותר לי להיכנס עכשיו
+  target:
     ar: مش مسموح أدخل هلّق.
     heTranslit: מִש מַסְמוּח אַדְח'ֻל הַלַּא.
-  gapIndex: 1
-  options:
-  - مسموح
-  - لازم
-  - بقدر
-  answer: 0
-  meaningHe: לא מותר לי להיכנס עכשיו.
-  explainHe: כאן אומרים שלא מותר, ולכן מתאים {ar:مسموح}.
 - kind: type_ar
   promptHe: מותר לי לאכול כאן?
   answers:

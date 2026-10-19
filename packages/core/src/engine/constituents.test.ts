@@ -258,7 +258,8 @@ describe('constituent credit in a lesson session', () => {
       ],
     } as unknown as Exercise;
     const g = gradesOf(pairs, { kind: 'pairs', mistakes: 1, missedPairs: [1] });
-    expect(g['w.talib']).toBe('good');
+    // A matched pair is recognition evidence only (ADR 0019 §3): `hard`, like the missed pair's items.
+    expect(g['w.talib']).toBe('hard');
     expect(g['c.ma_biddi']).toBe('hard');
     expect(g['w.shway']).toBe('hard');
   });

@@ -4,11 +4,15 @@ import { introducedByLesson, testedItems } from '../engine/answers';
 import type { ImportanceOf } from '../srs/importance';
 import { isMastered } from '../srs/mastery';
 import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/practice';
-import { generateItemExercise } from './generate';
+import { generateContrastExercise, generateItemExercise } from './generate';
 import { hash, rng, shuffle } from './rng';
 
-/** Exercises never used in a review: teaching-only cards, dialogues and stories (too long for a quick review). */
-export const REVIEW_EXCLUDED_KINDS: ReadonlySet<string> = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']);
+/**
+ * Exercises never used in a review: teaching-only cards, dialogues and stories (too long for a quick review), and the
+ * repetition kinds whose answer is on screen (`speak`, `type_translit`): a clean pass of those grades nothing (ADR 0019 §3),
+ * so a due item reviewed only by one would stay due for ever.
+ */
+export const REVIEW_EXCLUDED_KINDS: ReadonlySet<string> = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'type_translit']);
 /** At most this many exercises per item. */
 export const REVIEW_EXERCISES_PER_ITEM = 2;
 export const REVIEW_MAX_EXERCISES = 15;
@@ -55,16 +59,22 @@ export interface BuildReviewInput {
    * one exercise (a multi-item exercise still covers several): the interleaved warm-up (`pickWarmup`) uses it.
    */
   exercisesPerItem?: number;
+  /**
+   * Active confusion pairs (ADR 0018 §3, `partnersOf`): a picked item in a pair gets one generated contrast exercise
+   * (`generateContrastExercise`, its partner among the distractors) before any other, once per pair. Needs `generate`
+   * (its `learned` pool); it counts toward `REVIEW_MAX_EXERCISES` and as one of the item's exercises.
+   */
+  contrasts?: Readonly<Record<ItemId, readonly ItemId[]>>;
 }
 
 export interface ReviewGenerateOptions {
   /** Items the learner has been taught: the pool generated distractors are drawn from. */
   learned: ReadonlySet<ItemId>;
-  /** FSRS stability (days) of an item; below 7 or unknown gets a recognition exercise, 7 or more a production one (`say_he_to_ar`, or `type_translit` when speaking is off). */
+  /** FSRS stability (days) of an item; below 7 or unknown gets a recognition exercise, 7 or more a production one (`say_he_to_ar`, typed as `type_ar` when speaking is off). */
   stabilityOf?: (id: ItemId) => number | undefined;
   /** Course order, to prefer distractors introduced near the item. Defaults to the review's own `lessonOrder`. */
   lessonOrder?: readonly string[];
-  /** The learner cannot speak (`prefs.skipSpeaking`): a strong item is typed (`type_translit`), not said (`say_he_to_ar`, ADR 0017 §7). */
+  /** The learner cannot speak (`prefs.skipSpeaking`): a strong item is typed (`type_ar`, from the Hebrew), not said (`say_he_to_ar`, ADR 0017 §7). */
   skipSpeaking?: boolean;
 }
 
@@ -162,6 +172,35 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
     });
     return exercise && { key: `generated#${id}`, exercise, home: true, tested: [id] };
   };
+
+  // Contrast first (ADR 0018 §3): one per active pair among the picked items, in priority order.
+  if (generate && input.contrasts) {
+    const donePairs = new Set<string>();
+    for (const id of items) {
+      if (chosen.length >= REVIEW_MAX_EXERCISES) break;
+      const partners = Object.hasOwn(input.contrasts, id) ? input.contrasts[id]! : [];
+      for (const partner of partners) {
+        const pair = id < partner ? `${id}|${partner}` : `${partner}|${id}`;
+        if (donePairs.has(pair)) continue;
+        const exercise = generateContrastExercise({
+          itemId: id,
+          partnerId: partner,
+          lexicon,
+          learned: generate.learned,
+          seed: seedStr,
+          ...((generate.lessonOrder ?? lessonOrder) ? { lessonOrder: generate.lessonOrder ?? lessonOrder } : {}),
+          ...(enabledKinds ? { enabledKinds } : {}),
+        });
+        if (!exercise) continue;
+        donePairs.add(pair);
+        const key = `contrast#${pair}`;
+        chosen.push({ key, exercise, home: true, tested: [id] });
+        chosenKeys.add(key);
+        count.set(id, (count.get(id) ?? 0) + 1);
+        break;
+      }
+    }
+  }
 
   // Round 1: every item not yet covered gets one authored exercise. Then every item still without any gets a
   // generated one, before rounds 2+ top up to 2 per item, so a second authored exercise never crowds out the

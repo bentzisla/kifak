@@ -59,8 +59,8 @@ export function useMicPermission(enabled: boolean): MicPermission {
 export type MicPhase = 'idle' | 'recording' | 'recorded';
 
 /**
- * Record-and-compare: record the learner, play the recording back. The file is temporary and never uploaded
- * or stored. Call only from a component that is mounted once permission is 'granted' (the recorder hook is
+ * Record-and-compare: record the learner, play the recording back. The file is temporary and never uploaded; only the
+ * unit's final `speak_respond` keeps a copy, on the device (`recorded()`, data/voice, ADR 0016 §4). Call only from a component that is mounted once permission is 'granted' (the recorder hook is
  * created unconditionally).
  */
 export function useMicRecording() {
@@ -153,5 +153,8 @@ export function useMicRecording() {
     [releasePlayer],
   );
 
-  return { phase, start, stop, playMine, playingMine, reset, failed };
+  /** The file of the current recording ('recorded'), or null. */
+  const recorded = useCallback(() => uri.current, []);
+
+  return { phase, start, stop, playMine, playingMine, reset, failed, recorded };
 }

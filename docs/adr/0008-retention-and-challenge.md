@@ -1,6 +1,6 @@
 # ADR 0008 · Retention engine (everyday words first) and challenge engine (no "playing the app")
 
-- Status: **accepted** (Ben, 2026-10-05). Amended by [ADR 0009](0009-refresh-unseen-items.md) (what counts as due; the due review before Continue is gone, replaced by the section refresh) and [ADR 0012](0012-mastery-aware-repetition.md) (mastered items).
+- Status: **accepted** (Ben, 2026-10-05). Amended by [ADR 0009](0009-refresh-unseen-items.md) (what counts as due; the due review before Continue is gone, replaced by the section refresh) [ADR 0012](0012-mastery-aware-repetition.md) (mastered items) and [ADR 0019](0019-recall-and-review-capacity.md) (grades by kind of evidence, warm-up size by review pressure, test-out cards by evidence).
 - Amends: [ADR 0002](0002-v1-reliability-first.md):
   - "SRS reviews injected into lessons, generated exercises" → allowed as specified in §2 and §3;
   - "per-item transliteration fading" → allowed as in §4;

@@ -68,18 +68,6 @@ exercises:
   - عندي
   answer: 1
   explainHe: 'המטען שייך לך ("אצלי"), לכן عندي. أنا רק מדגישה — אפשר גם בלעדיה.'
-- kind: fill_gap
-  meaningHe: לסמירה יש נייד
-  sentence:
-    ar: سميرة عندها جوّال
-    heTranslit: סַמִירַה עִנְדְהַא ג'ַוַּאל
-  gapIndex: 1
-  options:
-  - عندها
-  - عنده
-  - عندي
-  answer: 0
-  explainHe: 'סמירה היא "היא", לכן ـها: عندها = יש לה. ـو (عنده) היה מתאים לגבר.'
 - kind: tile_build
   promptHe: לכרים יש מטען
   explainHe: 'כרים הוא "הוא", לכן عنده (ـو) ולא عندها.'
@@ -115,6 +103,11 @@ exercises:
   - في
   - فكّة
   - جوّال
+- kind: say_he_to_ar
+  promptHe: 'אני רוצה מים, בבקשה (מדברים עם גבר: אבו סמיר)'
+  target:
+    ar: بدّي مي، لو سمحت
+    heTranslit: בִּדִּי מַיּ, לַו סַמַחְתּ
 - kind: tile_build
   promptHe: אין ויי-פיי
   explainHe: 'ויי-פיי לא שייך לאדם, לכן ما في (אין במקום) ולא ما عندي.'
@@ -134,6 +127,11 @@ exercises:
   - كريم
   - وقت
   - في
+- kind: say_he_to_ar
+  promptHe: אין מקום
+  target:
+    ar: ما في مكان
+    heTranslit: מַא פִי מַכַּאן
 - kind: tile_build
   promptHe: 'אין חלב. אני רוצה רק קפה'
   answer:

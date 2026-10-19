@@ -43,6 +43,8 @@ exercises:
     heTranslit: כַּרִים שַאטֵר
   - ar: كريم طيّب وهادي
     heTranslit: כַּרִים טַיֵּבּ וְהַאדִי
+  - ar: سميرة شاطرة
+    heTranslit: סַמִירַה שַאטְרֶה
 - kind: tile_build
   promptHe: כרים חרוץ
   answer:
@@ -118,15 +120,8 @@ exercises:
     heTranslit: ג'וּדִי שַאטְרֶה.
   answer: 2
   explainHe: ג'ודי היא ילדה, ולכן התואר מקבל {ar:ـة} ונהיה {ar:شاطرة}. {ar:شاطر} הוא לזכר, ו{ar:شاطرين} הוא לרבים.
-- kind: fill_gap
-  sentence:
-    ar: سميرة شاطرة
-    heTranslit: סַמִירַה שַאטְרֶה
-  gapIndex: 1
-  options:
-  - شاطر
-  - شاطرة
-  - شاطرين
-  answer: 1
-  meaningHe: סמירה חרוצה
-  explainHe: סמירה היא אישה, ולכן התואר מקבל {ar:ـة} ונהיה {ar:شاطرة}.
+- kind: say_he_to_ar
+  promptHe: השיער שלה ארוך
+  target:
+    ar: شعرها طويل.
+    heTranslit: שַעְרְהַא טַוִיל.

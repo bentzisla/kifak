@@ -81,20 +81,6 @@ exercises:
         ar: تفضّلي
         heTranslit: תְפַצַּ'לִי
   answer: 1
-- kind: what_would_you_say
-  situationHe: קיבלת קפה מאבו סמיר. מה אומרים?
-  explainHe: 'العفو היא התשובה של מי שנתן, לא של מי שקיבל. מי שקיבל אומר شكرا, ובחום: شكرا كتير.'
-  options:
-  - ar: شكرا كتير!
-    heTranslit: שֻכְּרַן כְּתִיר!
-  - ar: بدّي قهوة
-    heTranslit: בִּדִּי אַהְוֶה
-  - ar: ما بدّي شي
-    heTranslit: מַא בִּדִּי שִי
-  - ar: لأ
-    arVocalized: لَأ
-    heTranslit: לַאא
-  answer: 0
 - kind: tile_build
   promptHe: רוצה קפה, סמירה? (פונים לאישה)
   answer:
@@ -123,6 +109,11 @@ exercises:
   - بدّو
   - كتير
   - قهوة
+- kind: say_he_to_ar
+  promptHe: נעים מאוד
+  target:
+    ar: تشرّفنا
+    heTranslit: תְשַׁרַּפְנַא
 - kind: tile_build
   promptHe: אני רוצה קפה וקצת חלב
   answer:
@@ -132,6 +123,11 @@ exercises:
   - شاي
   - بس
   - سكّر
+- kind: say_he_to_ar
+  promptHe: סמירה רוצה חלב
+  target:
+    ar: سميرة بدّها حليب
+    heTranslit: סַמִירַה בִּדְּהַא חַלִיב
 - kind: speak_respond
   questionAudio:
     ar: شو بدّك؟ / شو بدِّك؟
@@ -176,6 +172,11 @@ exercises:
   - ar: العفو
     heTranslit: אִלְעַפוּ
   promptHe: מודים לך. ענו.
+- kind: say_he_to_ar
+  promptHe: אני לא רוצה סוכר
+  target:
+    ar: ما بدّي سكّر
+    heTranslit: מַא בִּדִּי סֻכַּר
 - kind: speak_respond
   questionAudio:
     ar: تفضّل! / تفضّلي!

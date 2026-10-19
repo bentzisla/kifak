@@ -1,3 +1,4 @@
+import { State } from 'ts-fsrs';
 import { compareText } from '../sync/order';
 import type { CardJson } from './fsrs';
 import { LEECH_LAPSES } from './importance';
@@ -13,4 +14,14 @@ export function leechItems(states: readonly ItemState[]): ItemState[] {
   return states
     .filter((s) => isLeech(s.card))
     .sort((a, b) => b.card.lapses - a.card.lapses || compareText(a.itemId, b.itemId));
+}
+
+/**
+ * ADR 0019 §4: an item whose only grade so far was `again` (one graded review, FSRS's first-`again` stability of about 0.2 days):
+ * never recalled yet, for example a word a test-out skipped past without testing. Its first review or warm-up shows its intro
+ * card again, the way a leech is re-taught. A card that was never graded (stability 0) is not one.
+ */
+export const UNLEARNED_MAX_STABILITY = 1;
+export function isUnlearned(card: CardJson): boolean {
+  return card.state !== State.Review && card.reps <= 1 && card.stability > 0 && card.stability < UNLEARNED_MAX_STABILITY;
 }

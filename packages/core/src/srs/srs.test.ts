@@ -19,6 +19,9 @@ import {
   type Grade,
   type Importance,
   type ItemState,
+  warmupSizeFor,
+  settleRecognitionGrade,
+  isUnlearned,
 } from './index';
 
 const t0 = new Date('2026-05-01T08:00:00Z');
@@ -355,5 +358,45 @@ describe('review when the clock moved back', () => {
     const next = review(card, 'good', twoDaysEarlier);
     expect(Date.parse(next.last_review!)).toBe(t0.getTime());
     expect(next.reps).toBe(card.reps + 1);
+  });
+});
+
+describe('warmupSizeFor (ADR 0019 §2)', () => {
+  it('is 3 for a light queue and grows one exercise per 15 of review pressure, up to 8', () => {
+    expect(warmupSizeFor(0)).toBe(3);
+    expect(warmupSizeFor(7)).toBe(3);
+    expect(warmupSizeFor(8)).toBe(4);
+    expect(warmupSizeFor(30)).toBe(5);
+    expect(warmupSizeFor(75)).toBe(8);
+    expect(warmupSizeFor(400)).toBe(8);
+  });
+  it('treats a bad pressure as none', () => {
+    expect(warmupSizeFor(Number.NaN)).toBe(3);
+    expect(warmupSizeFor(-5)).toBe(3);
+  });
+});
+
+describe('settleRecognitionGrade (ADR 0019 §3)', () => {
+  const learning = newCard(t0);
+  const known: CardJson = { ...newCard(t0), state: 2, stability: 20, reps: 4, last_review: t0.toISOString() };
+  it('keeps a recognition-only hard for a card in review, and makes it good for a new or learning card', () => {
+    expect(settleRecognitionGrade('hard', true, known)).toBe('hard');
+    expect(settleRecognitionGrade('hard', true, learning)).toBe('good');
+    expect(settleRecognitionGrade('hard', true, undefined)).toBe('good');
+  });
+  it('leaves every other grade alone', () => {
+    expect(settleRecognitionGrade('hard', undefined, learning)).toBe('hard');
+    expect(settleRecognitionGrade('again', true, known)).toBe('again');
+    expect(settleRecognitionGrade('good', true, known)).toBe('good');
+  });
+});
+
+describe('isUnlearned (ADR 0019 §4)', () => {
+  it('is a card whose only grade was again, never a new card or one recalled once', () => {
+    expect(isUnlearned(newCard(t0))).toBe(false);
+    expect(isUnlearned(review(newCard(t0), 'again', t0))).toBe(true);
+    expect(isUnlearned(review(newCard(t0), 'good', t0))).toBe(false);
+    expect(isUnlearned(review(newCard(t0), 'hard', t0))).toBe(false);
+    expect(isUnlearned(review(review(newCard(t0), 'again', t0), 'good', new Date(t0.getTime() + 600_000)))).toBe(false);
   });
 });

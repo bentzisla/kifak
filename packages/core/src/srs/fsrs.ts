@@ -119,3 +119,13 @@ export function retrievability(card: CardJson, now: Date): number {
   const elapsedDays = Math.max((now.getTime() - last) / DAY_MS, 0);
   return scheduler.forgetting_curve(elapsedDays, card.stability);
 }
+
+/**
+ * ADR 0019 §3: a grade that is `hard` only because the item was recognised (never recalled) applies as `hard` to a card in
+ * FSRS's review state, and as `good` to a new or learning card: `hard` repeats a learning step, so a weak item that is only
+ * ever asked in recognition (generated reviews below 7 days of stability are) would never graduate.
+ */
+export function settleRecognitionGrade(grade: Grade, recognitionOnly: boolean | undefined, card: CardJson | undefined): Grade {
+  if (!recognitionOnly || grade !== 'hard') return grade;
+  return card && card.state === State.Review ? 'hard' : 'good';
+}

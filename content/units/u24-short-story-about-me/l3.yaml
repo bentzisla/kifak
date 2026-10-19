@@ -39,14 +39,11 @@ exercises:
   examples:
   - ar: لمّا جيت، نمت.
     heTranslit: לַמַּא גִ'ית, נִמְת.
-- kind: listen_select
-  prompt: w.bil3aks
-  options:
-  - אבל
-  - כש-
-  - למה
-  - להפך
-  answer: 3
+- kind: say_he_to_ar
+  promptHe: לפני שאלך, אני רוצה לאכול
+  target:
+    ar: قبل ما أروح، بدّي آكل.
+    heTranslit: אַבְּל מַא אַרוּח, בִּדִּי אַאכוֹל.
 - kind: tile_build
   promptHe: כשהגעתי הביתה, ישנתי
   answer:
@@ -111,6 +108,11 @@ exercises:
   - لمّا جيت، نمت
   answersTranslit:
   - לַמַּא גִ'ית, נִמְת
+- kind: say_he_to_ar
+  promptHe: הלכתי לרופא כי יש לי חום
+  target:
+    ar: رحت عند الدكتور لأنّو عندي سخونة.
+    heTranslit: רֻחְת עִנְד אִדֹּכְּתוֹר לַאַנּוּ עִנְדִי סֻח'וּנֶה.
 - kind: speak
   target:
     ar: لمّا رحت على البحر، سبحت.

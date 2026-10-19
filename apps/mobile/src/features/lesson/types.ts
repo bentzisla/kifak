@@ -1,6 +1,8 @@
 import type { Exercise, Gender } from '@app/content-schema';
 import type { Answer, CheckResult } from '@app/core';
 
+import type { CardRef } from '@/data';
+
 export type ExerciseKind = Exercise['kind'];
 export type ExerciseOf<K extends ExerciseKind> = Extract<Exercise, { kind: K }>;
 
@@ -32,8 +34,12 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
   result?: CheckResult;
   /** Enter on a text field: ask the shell to press "בדיקה". */
   onSubmit?: () => void;
-  /** Lesson id, for exercises that need unit data (grammar_tip). */
+  /** Lesson id, for exercises that need unit data (grammar_tip). A remedy card carries the id of ITS lesson. */
   lessonId?: string;
+  /** This is the unit's final `speak_respond` (`voiceCaptureOf`): the learner's recording of it is kept on the device (ADR 0016 §4). */
+  voiceUnitId?: string;
+  /** The card or exercise a "עזר לי" / "לא הבנתי" press is about (ADR 0018 §5). Absent (a review, a warm-up): no buttons. */
+  cardRef?: CardRef;
   /** Session-level "I can't speak now": speak lines of a dialogue are answered `{kind:'skipped'}` automatically. */
   skipSpeaking?: boolean;
   /** "לא יכול/ה לדבר עכשיו" was pressed in a speak exercise. */

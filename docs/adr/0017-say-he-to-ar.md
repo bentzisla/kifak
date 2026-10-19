@@ -90,8 +90,9 @@ At most 48 `speak` in `l3`–`l5` are candidates, plus one or two per `l2`; the 
 
 `generateItemExercise` (`packages/core/src/practice/generate.ts`) today gives an item with FSRS stability ≥ 7 days a `type_translit`: the learner sees the Arabic and types its transliteration, which is not recall. The rule becomes:
 
-- Stability ≥ 7 days, a `word` or `chunk` with no blank (`___`), and speaking allowed (`skipSpeaking` off): **`say_he_to_ar`** with `promptHe` = `he[0]` and `target` = the item's `text`. `alsoAccept` = the `text` of every other learned item that lists the same Hebrew in its `he` (two Arabic words for one Hebrew meaning are both right). An item with `byGender` accepts both forms (a bare Hebrew word does not say whom the learner addresses).
-- Otherwise `type_translit`, as today.
+- Stability ≥ 7 days, a `word` or `chunk` with no blank (`___`): **`say_he_to_ar`** with `promptHe` = `he[0]` and `target` = the item's `text`. `alsoAccept` = the `text` of every other learned item that lists the same Hebrew in its `he` (two Arabic words for one Hebrew meaning are both right). An item with `byGender` accepts both forms (a bare Hebrew word does not say whom the learner addresses).
+- **Speaking off (amended, Ben 2026-10-18, after the pilot):** the same `say_he_to_ar` is built and converted with `sayHeToArAsTypeAr` into a `type_ar` (Hebrew prompt, type the Arabic or its transliteration), so practice, warm-ups and the section refresh keep a recall exercise instead of `type_translit`.
+- Otherwise (`say_he_to_ar`, or `type_ar` with speaking off, not enabled by the course) `type_translit`, as today.
 - Below 7 days: unchanged (`listen_select` / `translate_select`).
 
 This keeps ADR 0008 §3's limit: no new Arabic or Hebrew string is produced, only `text` and `he[0]` are recombined. Speaking is a pref, so this is a choice made when the exercise is generated, not a substitution of an authored exercise.
@@ -108,6 +109,7 @@ This keeps ADR 0008 §3's limit: no new Arabic or Hebrew string is produced, onl
 
 1. **Pilot** (one release): schema, validator, engine, player, generated reviews, and the conversion of one unit Ben is playing now. Ben plays it on his phone and judges whether recalling feels like progress or like a wall.
 2. After he approves the feel: the other units, a section at a time; the coverage warning (§5) becomes an error when all pass.
+   **Amended by [ADR 0019](0019-recall-and-review-capacity.md) §1 (2026-10-18):** every unit at once, with about a third of each unit's exercises recalling earlier units.
 
 Nothing is migrated: a completed lesson stays completed, and generated reviews start using the kind as soon as the app has it.
 

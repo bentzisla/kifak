@@ -67,11 +67,18 @@ beforeEach(async () => {
 
 // Each test plays 60 lessons through the engine first.
 describe('due reviews and the path', { timeout: 60_000 }, () => {
-  it('a long backlog never comes before the next step: reviews are on the Practice tab', async () => {
-    await playUpToTarget(90);
+  it('a long backlog puts a review step inside the unit before the next lesson, and it goes away once played (ADR 0019 §2)', async () => {
+    const now = await playUpToTarget(90);
 
-    expect(store().reviewPressure).toBeGreaterThanOrEqual(10);
-    expect(store().continueAction()).toEqual({ kind: 'lesson', lessonId: 'u13.l5' });
+    expect(store().reviewPressure).toBeGreaterThanOrEqual(15);
+    const action = store().continueAction(now);
+    expect(action).toMatchObject({ kind: 'review', unitId: 'u13', stepId: 'lesson:u13.l4' });
+    const lesson = (await store().startReviewStep(now))!;
+    expect(lesson.exercises.length).toBeGreaterThan(0);
+    await store().recordReviewResult({ lessonId: lesson.id, result: play(lesson), now });
+    // Recorded against the lesson it follows: that review step is done, and the next lesson opens.
+    expect(store().sectionRefreshes['lesson:u13.l4']).toBeDefined();
+    expect(store().continueAction(now)).toEqual({ kind: 'lesson', lessonId: 'u13.l5' });
   });
 
   it('every review tests the items it picked, so reviews alone clear the backlog', async () => {

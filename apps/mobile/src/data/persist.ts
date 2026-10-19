@@ -18,7 +18,7 @@ import {
   newCard,
   passesCheckpoint,
   passesUnitTest,
-  review,
+  review, settleRecognitionGrade,
   reviewXpV2,
   stepIdOf,
   testOutCompletion,
@@ -76,14 +76,17 @@ export async function gradeItemsDetailed(
   if (result.itemGrades.length === 0) return { applied: [], created: [] };
   const cards = await r.getCards([...new Set(result.itemGrades.map((g) => g.itemId))]);
   const warmupOnly = new Set(result.warmupItems ?? []);
-  const grades = result.itemGrades.filter(({ itemId }) => cards[itemId] || !(existingOnly || warmupOnly.has(itemId)));
+  // ADR 0019 §3: a recognition-only `hard` is `good` for a card still in its learning steps (`settleRecognitionGrade`).
+  const grades = result.itemGrades
+    .filter(({ itemId }) => cards[itemId] || !(existingOnly || warmupOnly.has(itemId)))
+    .map((g) => ({ ...g, grade: settleRecognitionGrade(g.grade, g.recognitionOnly, cards[g.itemId]) }));
   const updates = grades.map(({ itemId, grade }) => {
     const base: CardJson = cards[itemId] ?? newCard(now);
     return { itemId, card: review(base, grade, now, { importance: importanceOf(itemId) }) };
   });
   if (updates.length > 0) await r.upsertCards(updates);
   return {
-    applied: grades.map(({ itemId, grade }) => ({ itemId, grade })),
+    applied: grades.map(({ itemId, grade, mistake, contrast }) => ({ itemId, grade, ...(mistake ? { mistake } : {}), ...(contrast !== undefined ? { contrast } : {}) })),
     created: [...new Set(grades.filter(({ itemId }) => !cards[itemId]).map(({ itemId }) => itemId))],
   };
 }
@@ -400,7 +403,7 @@ export async function writeTestOut(r: ProgressRepo, w: TestOutWrite): Promise<Te
         fresh.forEach((id) => taken.add(id));
         const graded = await gradeItemsDetailed(
           r,
-          { accuracy: result.accuracy, xp: 0, newItemsLearned: fresh, itemGrades: fresh.map((itemId) => ({ itemId, grade: 'good' as const })), graded: 0, firstTryCorrect: 0, longestCorrectRun: 0 },
+          { accuracy: result.accuracy, xp: 0, newItemsLearned: fresh, itemGrades: fresh.map((itemId) => ({ itemId, grade: 'again' as const })), graded: 0, firstTryCorrect: 0, longestCorrectRun: 0 },
           now,
           importance,
         );

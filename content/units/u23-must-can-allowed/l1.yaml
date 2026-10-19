@@ -31,6 +31,14 @@ exercises:
 - kind: intro_card
   item: c.mish_laazem
 - kind: grammar_tip
+  remedyFor:
+    items:
+    - g.modal_verb
+    - w.laazem
+    - f.laazem_X
+    - c.laazem_arooh
+    - c.laazem_ashtghil
+    - c.laazem_tistanna
 - kind: tip_card
   titleHe: לא חייבים זה לא אסור
   bodyHe: |-
@@ -41,6 +49,10 @@ exercises:
   examples:
   - ar: مش لازم تستنّى
     heTranslit: מִש לַאזִם תִסְתַנַּא
+  remedyFor:
+    items:
+    - c.mish_laazem
+    - c.laazem_tistanna
 - kind: listen_select
   prompt: c.laazem_arooh
   options:

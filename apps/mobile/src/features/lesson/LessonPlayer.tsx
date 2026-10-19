@@ -23,6 +23,7 @@ import {
   requeuesWhenWrong,
   submit,
   unitIdOfLessonId,
+  voiceCaptureOf,
   type Answer,
   type CheckResult,
   type SessionState,
@@ -53,6 +54,7 @@ import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
 import { AppText, Button, Screen, space, useKeyboardHeight, useTheme } from '@/ui';
 
+import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
 import type { ExerciseFooter } from './types';
 import { ExitDialog } from './components/ExitDialog';
@@ -219,6 +221,12 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     [cur, gender, feedback],
   );
   const order = useMemo(() => lessonOrder(course), []);
+  // The unit's final speak_respond keeps the learner's recording on the device (ADR 0016 §4); a review or a checkpoint has none.
+  const capture = useMemo(() => {
+    const unit = getUnit(unitIdOfLessonId(lesson.id) ?? '');
+    const c = unit ? voiceCaptureOf(unit) : undefined;
+    return c?.lessonId === lesson.id ? c : undefined;
+  }, [lesson.id]);
   // The meanings of a tapped spelling: the one unambiguous word, else the exercise's own choice, else every meaning
   // of a homograph (two introduced items spelled alike), which is never a guess.
   const lookupGloss = useCallback((token: string): WordGloss[] => {
@@ -294,8 +302,14 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
 
   const goNext = useCallback(() => {
     const leaving = current(sessionRef.current);
+    // The learner passed the remedy card (ADR 0018 §4): it counts as shown, and a "לא הבנתי" request it answers is done.
+    if (leaving?.remedy) void useAppStore.getState().markRemedyShown(leaving.remedy.key);
     if (leaving && explanationToRemember(leaving.exercise.kind)) {
-      setLastExplanation({ exercise: leaving.exercise, cursor: sessionRef.current.cursor });
+      setLastExplanation({
+        exercise: leaving.exercise,
+        cursor: sessionRef.current.cursor,
+        ...(leaving.remedy ? { lessonId: leaving.remedy.lessonId } : {}),
+      });
     }
     const next = advance(sessionRef.current);
     sessionRef.current = next;
@@ -328,6 +342,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   // What is on screen as a report would carry it. Read from refs, so the registered function always sees the latest state.
   const lessonIdRef = useRef(lesson.id);
   lessonIdRef.current = lesson.id;
+  // A remedy grammar_tip belongs to another lesson's unit: that lesson's id is the one its tip is read from.
+  const tipLessonIdRef = useRef(lesson.id);
+  tipLessonIdRef.current = cur?.remedy?.lessonId ?? lesson.id;
   const genderRef = useRef(gender);
   genderRef.current = gender;
   const reportFacts = useCallback(() => {
@@ -341,7 +358,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       exercise: c.exercise,
       gender: genderRef.current,
       lexicon,
-      grammarTip: c.exercise.kind === 'grammar_tip' ? getUnit(unitIdOfLessonId(lessonIdRef.current) ?? '')?.grammarTip : undefined,
+      grammarTip: c.exercise.kind === 'grammar_tip' ? getUnit(unitIdOfLessonId(tipLessonIdRef.current) ?? '')?.grammarTip : undefined,
       answer: result ? submittedRef.current : undefined,
       result,
     });
@@ -432,6 +449,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           onLayout={onScrollLayout}
         >
           {cur?.warmup ? <WarmupChip /> : null}
+          {cur?.remedy ? <RemedyChip /> : null}
           {lastExplanation && session.phase === 'answering' && showBackChip(session.cursor, lastExplanation.cursor) ? (
             <BackChip label={backChipLabel(lastExplanation.exercise.kind)} onPress={() => setExplanationOpen(true)} />
           ) : null}
@@ -447,7 +465,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               disabled={session.phase === 'feedback'}
               result={feedback}
               onSubmit={handleCheck}
-              lessonId={lesson.id}
+              lessonId={cur.remedy?.lessonId ?? lesson.id}
+              cardRef={cardRefOf(cur, lesson.id)}
+              voiceUnitId={capture && !cur.warmup && cur.authoredIndex === capture.exerciseIndex ? capture.unitId : undefined}
               skipSpeaking={skipSpeaking}
               onCantSpeak={handleCantSpeak}
               onCantListen={handleCantListen}
@@ -481,6 +501,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             correctRun={session.correctRun}
             onContinue={goNext}
             onReport={reportsOn && !feedback.skipped ? openReport : undefined}
+            explainRef={explainRefOf(cur, lesson.id)}
           />
         ) : cur && !graded ? (
           <View style={styles.bar}>
@@ -528,6 +549,23 @@ function WarmupChip() {
     >
       <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
         חזרה קצרה
+      </AppText>
+    </View>
+  );
+}
+
+/** Marks the card that opens a lesson because an earlier mistake or "לא הבנתי" asked for it (ADR 0018 §4). */
+function RemedyChip() {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View
+      testID="remedy-chip"
+      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
+      accessibilityLabel="חוזרים על הסבר"
+    >
+      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
+        חוזרים על הסבר
       </AppText>
     </View>
   );

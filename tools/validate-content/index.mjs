@@ -35,11 +35,10 @@ const PRODUCTION_KINDS = new Set([
   'speak', 'say_he_to_ar', 'speak_respond', 'dialogue',
 ]);
 
-// ADR 0017 §5: a non-story lesson from l2 on has at least 1 `say_he_to_ar`, from l3 on at least 2. A WARNING, and OFF by
-// default: no unit has been converted yet, so with it on every lesson of the course would warn. TODO(ADR 0017 §9): turn
-// it on (a `validate(dir, { sayHeToArCoverage: true })` option exists for the tests) once the first unit is converted,
-// and make it an error when every unit passes.
-export const SAY_HE_TO_AR_COVERAGE = false;
+// ADR 0017 §5, ADR 0019 §1: a non-story lesson from l2 on has at least 1 `say_he_to_ar`, from l3 on at least 2. An ERROR
+// since every unit passed it (2026-10-18), so no unit ships without recall from meaning. `validate(dir, { sayHeToArCoverage: false })`
+// turns it off for tests that build lessons without one.
+export const SAY_HE_TO_AR_COVERAGE = true;
 const SAY_HE_TO_AR_MIN = [[3, 2], [2, 1]]; // [from lesson number, minimum], checked in order
 // An intro_card must be this many exercises before a recall of its item (ADR 0017 §5).
 const SAY_HE_TO_AR_MIN_GAP = 3;
@@ -513,6 +512,32 @@ function checkTranslitAnswerable(ctx, file, ex, where) {
   }
 }
 
+/** ADR 0018 §4: `remedyFor` (tip_card / grammar_tip only): the items and mistake types the card explains. */
+const REMEDY_MISTAKES = ['gender', 'msa', 'order'];
+function validateRemedyFor(ctx, file, ex, where) {
+  const { report } = ctx;
+  const at = `${where}.remedyFor`;
+  if (ex.kind !== 'tip_card' && ex.kind !== 'grammar_tip') return report.error(file, at, `remedyFor is only allowed on tip_card and grammar_tip (not ${ex.kind})`);
+  const r = ex.remedyFor;
+  if (!isObj(r)) return report.error(file, at, 'remedyFor must be an object with items and/or mistakes');
+  for (const key of Object.keys(r)) {
+    if (key !== 'items' && key !== 'mistakes') report.error(file, `${at}.${key}`, `remedyFor has unknown key "${key}" (only items and mistakes)`);
+  }
+  for (const key of ['items', 'mistakes']) {
+    if (r[key] === undefined) continue;
+    if (!Array.isArray(r[key])) { report.error(file, `${at}.${key}`, `remedyFor.${key} must be an array`); continue; }
+    const seen = new Set();
+    for (const v of r[key]) {
+      if (seen.has(v)) report.error(file, `${at}.${key}`, `remedyFor.${key} lists "${v}" twice`);
+      seen.add(v);
+      if (key === 'items' && !(isStr(v) && ctx.lexicon.has(v))) report.error(file, `${at}.items`, `remedyFor references unknown item: ${v}`);
+      if (key === 'mistakes' && !REMEDY_MISTAKES.includes(v)) report.error(file, `${at}.mistakes`, `remedyFor mistake "${v}" must be one of ${REMEDY_MISTAKES.join(', ')}`);
+    }
+  }
+  const has = (k) => Array.isArray(r[k]) && r[k].length > 0;
+  if (!has('items') && !has('mistakes')) report.error(file, at, 'remedyFor needs a non-empty items and/or mistakes list');
+}
+
 function validateExercise(ctx, file, ex, where) {
   const { report } = ctx;
   if (!isObj(ex)) return report.error(file, where, 'Exercise is not an object');
@@ -524,6 +549,7 @@ function validateExercise(ctx, file, ex, where) {
       report.error(file, `${where}.answer`, `answer must be an index in 0..${opts.length - 1} (got ${JSON.stringify(ex.answer)})`);
     }
   };
+  if (ex.remedyFor !== undefined) validateRemedyFor(ctx, file, ex, where);
   switch (ex.kind) {
     case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say':
       needAnswerIdx(ex.options);
@@ -732,11 +758,11 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
 
   // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
   const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
-  // ADR 0017 §5 coverage (warning, off by default: see SAY_HE_TO_AR_COVERAGE).
+  // ADR 0017 §5 / ADR 0019 §1 coverage (an error, see SAY_HE_TO_AR_COVERAGE).
   if (ctx.sayHeToArCoverage && !isStoryLesson) {
     const have = exercises.filter((e) => isObj(e) && e.kind === 'say_he_to_ar').length;
     const [, need] = SAY_HE_TO_AR_MIN.find(([from]) => num >= from) || [0, 0];
-    if (have < need) report.warn(file, 'exercises', `lesson ${fileLessonKey} has ${have} say_he_to_ar (ADR 0017 §5: at least ${need} from l${SAY_HE_TO_AR_MIN.find(([from]) => num >= from)[0]} on)`);
+    if (have < need) report.error(file, 'exercises', `lesson ${fileLessonKey} has ${have} say_he_to_ar (ADR 0017 §5: at least ${need} from l${SAY_HE_TO_AR_MIN.find(([from]) => num >= from)[0]} on)`);
   }
   const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
   if (num >= 2 && denomList.length > 0 && lesson.type !== 'story') {

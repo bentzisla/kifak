@@ -2,20 +2,34 @@ import { lessonOrder, type Exercise, type Lesson } from '@app/content-schema';
 import {
   emptyChallengeState,
   isCheckpointLessonId,
+  isLeech,
+  isUnlearned,
   isReviewLessonId,
   isUnitTestLessonId,
   medianLatenciesByKind,
+  partnersOf,
+  pickRemedy,
   pickWarmup,
+  remedyCardsOf,
+  remedySlotOf,
+  reviewPressure,
+  stepIdOf,
+  unitIdOfLessonId,
+  warmupSizeFor,
   type ChallengeState,
   type LatencySample,
+  type RemedyCard,
+  type RemedySlot,
   type SessionOptions,
 } from '@app/core';
 import type { StateCreator } from 'zustand';
 
-import { course, lexicon } from '../content';
+import { course, lexicon, msaForms } from '../content';
 import { importanceOfId } from '../importance';
 import { playedLessons, reviewStatesOf, today } from './helpers';
 import { effectiveLevels } from './outcome';
+import { sectionOfUnit } from './refresh';
+import { requestedCard } from './signals';
 import type { AppState } from './types';
 
 /** The challenge engine's device state (ADR 0008 §4-§5) and what the lesson player needs from it. */
@@ -35,9 +49,12 @@ export type ChallengeSlice = {
    *  - `lexicon` and `lessonType`: what the challenge transforms read (`real_life` lessons are never transformed);
    *  - `medianLatencyMs`: the learner's median answer time per exercise kind, for the easy / slow FSRS grades;
    *  - a unit test (ADR 0008 §6) gets `{}`: no levels, no warm-up, no medians, the authored exercises as they are;
-   *  - `warmup`: up to 3 review exercises to play before the lesson (ADR 0008 §3; the most neglected due or never-graded
+   *  - `warmup`: 3 to 8 review exercises by review pressure (`warmupSizeFor`, ADR 0019 §2) to play before the lesson (ADR 0008 §3; the most neglected due or never-graded
    *    items, never a mastered one, ADR 0012 §4), `[]` for a checkpoint, a review, a learner with no card yet (so never
    *    in the very first lesson) and when nothing is eligible. The lesson being started is never a source of its own warm-up.
+   *  - ADR 0018: `msaForms` and `contrastPartners` (the active confusion pairs) for the learning signals; the warm-up gives
+   *    a picked item in a pair its contrast exercise; `remedy`: the card to open a path lesson with (`pickRemedy`: a
+   *    "לא הבנתי" request, else a linked card whose trigger fires), never in a checkpoint, review or unit test.
    */
   sessionOptionsFor(lesson: Lesson, now?: Date): SessionOptions;
 };
@@ -49,8 +66,10 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
   sessionOptionsFor(lesson, now = new Date()) {
     // A unit test (ADR 0008 §6) plays the authored exercises as they are: no warm-up, no levels, no transforms, no latency grades.
     if (isUnitTestLessonId(lesson.id)) return {};
-    const { prefs, challengeState, latencyHistory, cards, steps, path, lessonProgress } = get();
+    const { prefs, challengeState, latencyHistory, cards, steps, path, lessonProgress, confusionPairs } = get();
     const states = reviewStatesOf(cards);
+    const contrastPartners = partnersOf(confusionPairs);
+    const pathLesson = !isCheckpointLessonId(lesson.id) && !isReviewLessonId(lesson.id);
 
     let warmup: Exercise[] = [];
     if (states.length > 0 && !isCheckpointLessonId(lesson.id) && !isReviewLessonId(lesson.id)) {
@@ -67,8 +86,13 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
         skipSpeaking: !prefs.micOn,
         // ADR 0012 §4: an item never graded since its intro joins the warm-up three completed lessons later.
         lessonCompletedAt: Object.values(lessonProgress).map((p) => p.completedAt),
+        contrasts: contrastPartners,
+        // ADR 0019 §2: 3 exercises for a light queue, up to 8 for a heavy one.
+        max: warmupSizeFor(reviewPressure(states, now, importanceOfId)),
+        reintroduce: new Set(states.filter((s) => isUnlearned(s.card)).map((s) => s.itemId)),
       });
     }
+    const remedy = pathLesson ? remedyFor(get(), lesson, now) : undefined;
 
     return {
       levels: effectiveLevels(challengeState, prefs.challenge),
@@ -76,6 +100,34 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
       lessonType: lesson.type,
       medianLatencyMs: medianLatenciesByKind(latencyHistory),
       warmup,
+      msaForms,
+      contrastPartners,
+      ...(remedy ? { remedy } : {}),
     };
   },
 });
+
+/** The step ids of the section `lessonId` is in (ADR 0018 §4: "3 mistakes of a type within the current section"). */
+function sectionStepIds(state: Pick<AppState, 'steps'>, lessonId: string): Set<string> {
+  const section = sectionOfUnit(unitIdOfLessonId(lessonId) ?? '');
+  if (section === undefined) return new Set();
+  const unitOf = (s: AppState['steps'][number]) => (s.kind === 'lesson' ? unitIdOfLessonId(s.lessonId) : s.unitId);
+  return new Set(state.steps.filter((s) => sectionOfUnit(unitOf(s) ?? '') === section).map(stepIdOf));
+}
+
+/** The remedy card to open `lesson` with (ADR 0018 §4-§5), from the played lessons' linked cards and the learner's signals. */
+function remedyFor(state: AppState, lesson: Lesson, now: Date): RemedySlot | undefined {
+  const played = playedLessons(state.steps, state.path.nextIndex, state.lessonProgress);
+  const picked = pickRemedy({
+    cards: remedyCardsOf(played),
+    requested: state.remedyRequests.map(requestedCard).filter((c): c is RemedyCard => c !== undefined),
+    leeches: new Set(Object.entries(state.cards).filter(([, c]) => isLeech(c)).map(([id]) => id)),
+    pairs: state.confusionPairs,
+    mistakes: state.mistakes,
+    sectionSteps: sectionStepIds(state, lesson.id),
+    shown: state.remedyShown,
+    now,
+    lessonId: lesson.id,
+  });
+  return picked ? remedySlotOf(picked) : undefined;
+}

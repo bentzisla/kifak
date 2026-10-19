@@ -78,7 +78,8 @@
     "ttsText": "رَح أَرُوح عَلَا إِشُّغُول بُكْرَا.",
     "heTranslit": "רַח אַרוּח עַלַא אִשֻּׁע'וֹל בֻּכְּרַא.",
     "sources": [
-      "u20.l1#14:tile_build"
+      "u20.l1#14:tile_build",
+      "u20.l3#17:say_he_to_ar"
     ]
   },
   {
@@ -87,7 +88,8 @@
     "ttsText": "نَاوِي أَرُوح عَلَا حِيفَا.",
     "heTranslit": "נַאוִי אַרוּח עַלַא חֵיפַא.",
     "sources": [
-      "u20.l3#8:tile_build"
+      "u20.l3#8:tile_build",
+      "u20.l4#9:say_he_to_ar"
     ]
   },
   {
@@ -125,7 +127,8 @@
     "ttsText": "أَنَا صِرْت تَعْبَان بَعْد إِشُّغُول.",
     "heTranslit": "אַנַא צִרְת תַּעְבַּאן בַּעְד אִשֻּׁע'וֹל.",
     "sources": [
-      "u24.l4#11:fill_gap"
+      "u24.l4#11:fill_gap",
+      "u24.l5#8:say_he_to_ar"
     ]
   },
   {
@@ -143,7 +146,6 @@
     "ttsText": "عِنْدِي إِجْتِمَاع إِسَّاعَه تِنْتِين.",
     "heTranslit": "עִנְדִי אִגְ'תִמַאע אִסַּאעַה תִנְתֵין.",
     "sources": [
-      "u14.l4#16:what_would_you_say",
       "u14.l5#6:dialogue"
     ]
   },
@@ -157,21 +159,12 @@
     ]
   },
   {
-    "key": "024905a1bac5b746",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "بُكْرَا إِصُّبْح",
-    "heTranslit": "בֻּכְּרַא אִצֻּבְּח",
-    "sources": [
-      "u11.l2#17:what_would_you_say"
-    ]
-  },
-  {
     "key": "02515f463b26aa6b",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَحْكِي عَرَبِي مِنِيح",
     "heTranslit": "בַּחְכִּי עַרַבִּי מְנִיח",
     "sources": [
-      "u12.l2#15:what_would_you_say"
+      "u12.l2#14:what_would_you_say"
     ]
   },
   {
@@ -234,7 +227,7 @@
     "ttsText": "رَايِح عَلَا حِيفَا",
     "heTranslit": "רַאיֵח עַלַא חֵיפַא",
     "sources": [
-      "u13.l2#14:type_translit",
+      "u13.l2#15:type_translit",
       "u13.l2#8:tip_card"
     ]
   },
@@ -290,7 +283,6 @@
     "ttsText": "بِتِكْتِبِي",
     "heTranslit": "בְּתִכְּתְבִי",
     "sources": [
-      "u12.l4#17:translate_select",
       "u12.l4#9:tip_card"
     ]
   },
@@ -309,7 +301,7 @@
     "ttsText": "كَرِيم إِجَا مِن إِشُّغُول.",
     "heTranslit": "כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל.",
     "sources": [
-      "u18.l2#14:what_would_you_say",
+      "u18.l2#15:what_would_you_say",
       "u18.l2#7:tip_card"
     ]
   },
@@ -337,8 +329,7 @@
     "ttsText": "جُودِي شَافَت إِسُّوأ",
     "heTranslit": "ג'וּדִי שַאפַת אִסּוּא",
     "sources": [
-      "u18.l3#11:fill_gap",
-      "u18.l3#13:tile_build",
+      "u18.l3#11:tile_build",
       "u18.l3#16:translate_select"
     ]
   },
@@ -441,7 +432,6 @@
     "ttsText": "مِنِكْتُب",
     "heTranslit": "מְנִכְּתֻבּ",
     "sources": [
-      "u12.l4#17:translate_select",
       "u12.l4#9:tip_card"
     ]
   },
@@ -452,8 +442,7 @@
     "heTranslit": "בְּתִסְמַעְנִי?",
     "sources": [
       "lexicon:c.btisma3ni",
-      "u15.l2#15:what_would_you_say",
-      "u15.l4#16:translate_select",
+      "u15.l2#16:what_would_you_say",
       "u15:grammarTip"
     ]
   },
@@ -517,9 +506,10 @@
     "ttsText": "إِبْعَتْلِي إِصُّورَه.",
     "heTranslit": "אִבְּעַתְלִי אִצּוּרַה.",
     "sources": [
-      "u15.l3#11:listen_type",
+      "u15.l3#10:listen_type",
       "u15.l3#15:speak",
-      "u15.l3#8:tip_card"
+      "u15.l3#8:tip_card",
+      "u15.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -564,7 +554,7 @@
     "ttsText": "إِلْخَزَانِه فِيهَا دَفْتَر.",
     "heTranslit": "אִלְחַ'זַאנֶה פִיהַא דַפְתַר.",
     "sources": [
-      "u14.l5#10:what_would_you_say"
+      "u14.l5#12:what_would_you_say"
     ]
   },
   {
@@ -573,7 +563,8 @@
     "ttsText": "عِنْدِي وِلَاد",
     "heTranslit": "עִנְדִי וְלַאד",
     "sources": [
-      "u07.l3#10:tile_build"
+      "u07.l3#8:tile_build",
+      "u07.l4#14:say_he_to_ar"
     ]
   },
   {
@@ -618,9 +609,9 @@
     "ttsText": "أُخْتِي زِغِيرِه",
     "heTranslit": "אֻח'ְתִי זְע'ִירֶה",
     "sources": [
+      "u07.l5#10:say_he_to_ar",
       "u07.l5#3:tip_card",
-      "u07.l5#5:listen_select",
-      "u07.l5#9:tile_build"
+      "u07.l5#8:tile_build"
     ]
   },
   {
@@ -648,7 +639,7 @@
     "ttsText": "إِلْبِيت هُنَاك، شِمَال",
     "heTranslit": "אִלְבֵּית הֻנַאכּ, שְמַאל",
     "sources": [
-      "u05.l3#13:tile_build"
+      "u05.l3#12:tile_build"
     ]
   },
   {
@@ -686,7 +677,7 @@
     "ttsText": "شُو لُونْهَا؟ لُونْهَا أَزْرَا.",
     "heTranslit": "שוּ לוֹנְהַא? לוֹנְהַא אַזְרַא.",
     "sources": [
-      "u21.l3#14:translate_select"
+      "u21.l3#6:tip_card"
     ]
   },
   {
@@ -706,8 +697,7 @@
     "sources": [
       "lexicon:w.gharb",
       "u13.l3#15:speak",
-      "u13.l3#8:tip_card",
-      "u13.l4#14:translate_select"
+      "u13.l3#8:tip_card"
     ]
   },
   {
@@ -743,7 +733,7 @@
     "ttsText": "هُوِّه بِيكْتُب",
     "heTranslit": "הֻוֶּה בִּיכְּתֻבּ",
     "sources": [
-      "u12.l4#16:speak"
+      "u12.l4#18:speak"
     ]
   },
   {
@@ -754,7 +744,8 @@
     "sources": [
       "lexicon:c.mudtarr_arooh",
       "u23.l4#15:speak",
-      "u23.l4#8:tip_card"
+      "u23.l4#8:tip_card",
+      "u23.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -773,7 +764,7 @@
     "ttsText": "كَرِيم إِشْتَغَل فِي حِيفَا.",
     "heTranslit": "כַּרִים אִשְׁתַעַ'ל פִי חֵיפַא.",
     "sources": [
-      "u17.l4#10:listen_type"
+      "u17.l4#9:listen_type"
     ]
   },
   {
@@ -847,7 +838,8 @@
     "ttsText": "أَنَا شُفْت إِسُّوأ",
     "heTranslit": "אַנַא שֻפְת אִסּוּא",
     "sources": [
-      "u18.l3#15:speak"
+      "u18.l3#13:speak",
+      "u18.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -866,8 +858,9 @@
     "ttsText": "أَنَا كَمَان بِدِّي أَهْوِه هَلَّا!",
     "heTranslit": "אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!",
     "sources": [
-      "u08.l5#13:dialogue",
-      "u08.l5#7:tile_build"
+      "u08.l5#10:say_he_to_ar",
+      "u08.l5#14:dialogue",
+      "u08.l5#5:tile_build"
     ]
   },
   {
@@ -876,7 +869,7 @@
     "ttsText": "لِيش لَاأ؟ لَأَنُّو بِدِّي أَهْوِه",
     "heTranslit": "לֵיש לַאא? לַאַנּוּ בִּדִּי אַהְוֶה",
     "sources": [
-      "u08.l4#10:tile_build"
+      "u08.l4#9:tile_build"
     ]
   },
   {
@@ -896,6 +889,7 @@
     "sources": [
       "u13.l2#13:speak",
       "u13.l2#9:tile_build",
+      "u13.l3#14:say_he_to_ar",
       "u13:grammarTip"
     ]
   },
@@ -933,7 +927,7 @@
     "ttsText": "وَأَنَا كَمَان مِمَرِّض",
     "heTranslit": "וּאַנַא כַּמַאן מְמַרֵּצ'",
     "sources": [
-      "u02.l4#13:tile_build"
+      "u02.l4#15:tile_build"
     ]
   },
   {
@@ -953,7 +947,7 @@
     "ttsText": "إِلْجُمْعَه إِلِّي فَاتَت دَرَسْت",
     "heTranslit": "אִלְג'ֻמְעַה אִלִּי פַאתַת דַרַסְת",
     "sources": [
-      "u17.l2#15:what_would_you_say"
+      "u17.l2#16:what_would_you_say"
     ]
   },
   {
@@ -962,7 +956,8 @@
     "ttsText": "سَمِيرَه بِدّهَا حَلِيب",
     "heTranslit": "סַמִירַה בִּדְּהַא חַלִיב",
     "sources": [
-      "u03.l4#12:tile_build"
+      "u03.l4#13:tile_build",
+      "u03.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -998,7 +993,7 @@
     "ttsText": "شُو إِسْم أَخُوك يَا كَرِيم؟",
     "heTranslit": "שוּ אִסְם אַח'וּכּ יַא כַּרִים?",
     "sources": [
-      "u07.l4#11:tile_build"
+      "u07.l4#8:tile_build"
     ]
   },
   {
@@ -1007,7 +1002,7 @@
     "ttsText": "يَلَّا، مَع إِسَّلَامِه!",
     "heTranslit": "יַלַּא, מַע אִסַּלַאמֶה!",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -1087,7 +1082,8 @@
     "ttsText": "إِلْأَكِل زَاكِي كِتِير!",
     "heTranslit": "אִלְאַכֶל זַאכִּי כְּתִיר!",
     "sources": [
-      "u09.l3#11:tile_build"
+      "u09.l3#9:tile_build",
+      "u09.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -1114,7 +1110,7 @@
     "ttsText": "مِش رَايِح. مِش رَح أَرُوح هَلَّا.",
     "heTranslit": "מִש רַאיֵח. מִש רַח אַרוּח הַלַּא.",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -1144,15 +1140,6 @@
     "heTranslit": "בִּבְּעַת אִנֻּמְרַה. וּבִּבְּעַת אִצּוּרַה.",
     "sources": [
       "u15.l5#5:dialogue"
-    ]
-  },
-  {
-    "key": "0d1469d9eeb0cca2",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "تَعَالِي هُون.",
-    "heTranslit": "תַעַאלִי הוֹן.",
-    "sources": [
-      "u10.l4#16:translate_select"
     ]
   },
   {
@@ -1231,15 +1218,6 @@
     ]
   },
   {
-    "key": "0de6402ca961b435",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِلْيُوم إِلِّيل",
-    "heTranslit": "אִלְיוֹם אִלֵּיל",
-    "sources": [
-      "u11.l2#17:what_would_you_say"
-    ]
-  },
-  {
     "key": "0deb475a9ee91345",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وِين إِلْمَدْرَسِه؟",
@@ -1254,7 +1232,8 @@
     "ttsText": "بَحِب إِلْخُبْز مَع إِزِّيت",
     "heTranslit": "בַּחִבּ אִלְח'ֻבְּז מַע אִזֵּית",
     "sources": [
-      "u09.l4#16:tile_build"
+      "u09.l4#14:tile_build",
+      "u10.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -1300,7 +1279,7 @@
     "ttsText": "وِين إِسُّوأ؟",
     "heTranslit": "וֵין אִסּוּא?",
     "sources": [
-      "u05.l5#12:speak_respond"
+      "u05.l5#14:speak_respond"
     ]
   },
   {
@@ -1313,7 +1292,7 @@
       "u02.l1#14:what_would_you_say",
       "u02.l1#6:tip_card",
       "u02.l1#9:match_pairs",
-      "u02.l5#11:speak_respond",
+      "u02.l5#14:speak_respond",
       "u02.l5#3:what_would_you_say"
     ]
   },
@@ -1323,7 +1302,7 @@
     "ttsText": "تِفَضَّلِي!",
     "heTranslit": "תְפַצַּ'לִי!",
     "sources": [
-      "u03.l5#12:speak_respond"
+      "u03.l5#14:speak_respond"
     ]
   },
   {
@@ -1341,7 +1320,7 @@
     "ttsText": "تَمَام، كُلُّو تَمَام.",
     "heTranslit": "תַמַאם, כֻּלּוֹ תַמַאם.",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -1350,7 +1329,7 @@
     "ttsText": "فِي لَبَنِه فِي إِدُّكَان؟",
     "heTranslit": "פִי לַבַּנֶה פִי אִדֻּכַּאן?",
     "sources": [
-      "u10.l4#12:tile_build"
+      "u10.l4#11:tile_build"
     ]
   },
   {
@@ -1399,6 +1378,8 @@
       "u04.l1#11:translate_select",
       "u04.l1#12:what_would_you_say",
       "u04.l1#16:speak",
+      "u04.l2#11:say_he_to_ar",
+      "u05.l2#11:say_he_to_ar",
       "u05.l5#2:what_would_you_say"
     ]
   },
@@ -1418,7 +1399,7 @@
     "ttsText": "بِكَبِي هِيك.",
     "heTranslit": "בִּכַּפִּי הֵיכּ.",
     "sources": [
-      "u10.l3#11:tile_build"
+      "u10.l3#9:tile_build"
     ]
   },
   {
@@ -1437,8 +1418,7 @@
     "heTranslit": "נֻמְרַה",
     "sources": [
       "lexicon:w.numra",
-      "u15.l1#13:match_pairs",
-      "u15.l2#14:type_translit"
+      "u15.l1#13:match_pairs"
     ]
   },
   {
@@ -1451,9 +1431,11 @@
       "u02.l1#15:speak",
       "u02.l1#6:tip_card",
       "u02.l1#9:match_pairs",
-      "u02.l5#11:speak_respond",
+      "u02.l2#14:say_he_to_ar",
+      "u02.l5#14:speak_respond",
       "u02.l5#3:what_would_you_say",
-      "u02.l5#4:what_would_you_say"
+      "u02.l5#4:what_would_you_say",
+      "u03.l5#7:say_he_to_ar"
     ]
   },
   {
@@ -1509,7 +1491,7 @@
     "ttsText": "إِلْمِفْتَاح إِلِي",
     "heTranslit": "אִלְמִפְתַאח אִלִי",
     "sources": [
-      "u14.l3#11:fill_gap"
+      "u14.l3#10:fill_gap"
     ]
   },
   {
@@ -1518,7 +1500,7 @@
     "ttsText": "أَنَا مِن تِل أَبِيب. وَإِنْتِ؟",
     "heTranslit": "אַנַא מִן תֵּל אַבִּיב. וּאִנְתִ?",
     "sources": [
-      "u02.l5#12:dialogue",
+      "u02.l5#15:dialogue",
       "u02:checkpoint"
     ]
   },
@@ -1537,7 +1519,7 @@
     "ttsText": "وَمُمْكِن أَاكُول هُون؟",
     "heTranslit": "וּמֻמְכִּן אַאכוֹל הוֹן?",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -1556,9 +1538,10 @@
     "ttsText": "مِش بَطَّال، إِلْحَمْدِلَّه",
     "heTranslit": "מִש בַּטַּאל, אִלְחַמְדִלְלַה",
     "sources": [
-      "u01.l5#10:speak_respond",
+      "u01.l5#12:speak_respond",
       "u01.l5#6:tile_build",
-      "u01.l5#8:what_would_you_say"
+      "u01.l5#8:what_would_you_say",
+      "u02.l3#15:say_he_to_ar"
     ]
   },
   {
@@ -1630,7 +1613,7 @@
     "ttsText": "أَنَا هُون لَأَنُّو بِدِّي أَهْوِه. وَإِنْتَ؟ شُو بِتِعْمَل؟",
     "heTranslit": "אַנַא הוֹן לַאַנּוּ בִּדִּי אַהְוֶה. וּאִנְתַ? שוּ בְתִעְמַל?",
     "sources": [
-      "u08.l5#13:dialogue"
+      "u08.l5#14:dialogue"
     ]
   },
   {
@@ -1708,7 +1691,6 @@
       "u19.l1#14:speak",
       "u19.l1#15:what_would_you_say",
       "u19.l1#7:tip_card",
-      "u19.l3#16:translate_select",
       "u19.l5#7:what_would_you_say"
     ]
   },
@@ -1736,17 +1718,7 @@
     "ttsText": "كُرْسِي",
     "heTranslit": "כֻּרְסִי",
     "sources": [
-      "lexicon:w.kursi",
-      "u04.l3#6:match_pairs"
-    ]
-  },
-  {
-    "key": "1293bcb722f59dd6",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "لَاأ؟",
-    "heTranslit": "___ לַאא?",
-    "sources": [
-      "u08.l4#5:fill_gap"
+      "lexicon:w.kursi"
     ]
   },
   {
@@ -1774,7 +1746,7 @@
     "heTranslit": "אַהְלֵין! שוּ עְמִלְת מְבַּארֵח?",
     "sources": [
       "u17.l5#6:dialogue",
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -1783,7 +1755,7 @@
     "ttsText": "أَلَّه يِسَلْمِك",
     "heTranslit": "אַלְלַה יְסַלְמִכּ (לאישה)",
     "sources": [
-      "u01.l5#11:speak_respond",
+      "u01.l5#13:speak_respond",
       "u01:grammarTip"
     ]
   },
@@ -1794,9 +1766,9 @@
     "heTranslit": "אִלְחַמְדִלְלַה",
     "sources": [
       "lexicon:c.alhamdulillah",
-      "u01.l2#11:type_translit",
-      "u03.l2#11:what_would_you_say",
-      "u08.l5#10:speak_respond"
+      "u01.l2#10:type_translit",
+      "u03.l2#10:what_would_you_say",
+      "u08.l5#11:speak_respond"
     ]
   },
   {
@@ -1826,7 +1798,8 @@
     "heTranslit": "אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.",
     "sources": [
       "u19.l2#12:speak",
-      "u19.l2#8:tile_build"
+      "u19.l2#8:tile_build",
+      "u19.l3#17:say_he_to_ar"
     ]
   },
   {
@@ -1891,7 +1864,9 @@
     "ttsText": "مَا عِنْدِي وَأْت",
     "heTranslit": "מַא עִנְדִי וַאְת",
     "sources": [
-      "u04.l4#11:tile_build"
+      "u04.l4#10:tile_build",
+      "u04.l5#6:say_he_to_ar",
+      "u08.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -1945,7 +1920,7 @@
     "ttsText": "لَازِم تِيجِي أَبْل إِلْمَوْعِد بِنُصّ سَاعَه.",
     "heTranslit": "לַאזִם תִּיגִ'י אַבְּל אִלְמַוְעֵד בְּנֻצּ סַאעַה.",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -1972,7 +1947,8 @@
     "ttsText": "أَنَا مِن حِيفَا، وَإِنْتَ؟",
     "heTranslit": "אַנַא מִן חֵיפַא, וּאִנְתַ?",
     "sources": [
-      "u02.l3#11:tile_build"
+      "u02.l3#11:tile_build",
+      "u12.l2#16:say_he_to_ar"
     ]
   },
   {
@@ -2000,7 +1976,8 @@
     "ttsText": "أَنَا صِرْت تَعْبَانِه بَعْد إِشُّغُول.",
     "heTranslit": "אַנַא צִרְת תַּעְבַּאנֶה בַּעְד אִשֻּׁע'וֹל.",
     "sources": [
-      "u24.l4#11:fill_gap"
+      "u24.l4#11:fill_gap",
+      "u24.l5#8:say_he_to_ar"
     ]
   },
   {
@@ -2047,8 +2024,8 @@
     "ttsText": "تَمَام!",
     "heTranslit": "תַמַאם!",
     "sources": [
-      "u02.l5#12:dialogue",
-      "u08.l5#13:dialogue"
+      "u02.l5#15:dialogue",
+      "u08.l5#14:dialogue"
     ]
   },
   {
@@ -2086,7 +2063,7 @@
     "ttsText": "جُودِي أَزْغَر مِن سَمِيرَه.",
     "heTranslit": "ג'וּדִי אַזְע'ַר מִן סַמִירַה.",
     "sources": [
-      "u21.l4#9:listen_select"
+      "u21.l4#7:tip_card"
     ]
   },
   {
@@ -2134,7 +2111,7 @@
     "ttsText": "مِن وِين إِنْتَ يَا كَرِيم؟",
     "heTranslit": "מִן וֵין אִנְתַ יַא כַּרִים?",
     "sources": [
-      "u02.l5#8:tile_build"
+      "u02.l5#9:tile_build"
     ]
   },
   {
@@ -2154,7 +2131,6 @@
     "sources": [
       "lexicon:c.endi_bard",
       "u16.l4#14:tile_build",
-      "u16.l4#17:translate_select",
       "u16.l4#9:tip_card"
     ]
   },
@@ -2173,8 +2149,7 @@
     "ttsText": "تَعَال هُون.",
     "heTranslit": "תַעַאל הוֹן.",
     "sources": [
-      "u10.l4#11:tile_build",
-      "u10.l4#16:translate_select",
+      "u10.l4#10:tile_build",
       "u10.l5#6:what_would_you_say"
     ]
   },
@@ -2203,7 +2178,7 @@
     "ttsText": "أَرِيب! دِغْرِي، وَبَعْدِين يَمِين.",
     "heTranslit": "אַרִיב! דְע'רִי, וּבַּעְדֵין יַמִין.",
     "sources": [
-      "u05.l5#13:dialogue",
+      "u05.l5#15:dialogue",
       "u05:checkpoint"
     ]
   },
@@ -2216,7 +2191,8 @@
       "u07.l1#12:translate_select",
       "u07.l1#14:match_pairs",
       "u07.l1#15:speak",
-      "u07.l1#7:tip_card"
+      "u07.l1#7:tip_card",
+      "u07.l2#12:say_he_to_ar"
     ]
   },
   {
@@ -2264,7 +2240,8 @@
     "ttsText": "أَنَا مِش رَايِح.",
     "heTranslit": "אַנַא מִש רַאיֵח.",
     "sources": [
-      "u19.l3#12:tile_build"
+      "u19.l3#12:tile_build",
+      "u19.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -2282,7 +2259,7 @@
     "ttsText": "إِلْعَصِير سِتَّعْش شِيكِل",
     "heTranslit": "אִלְעַצִיר סִתַּעְש שֵיכֶּל",
     "sources": [
-      "u06.l4#12:tile_build"
+      "u06.l4#11:tile_build"
     ]
   },
   {
@@ -2300,7 +2277,7 @@
     "ttsText": "إِحْنَا مِنِشْتِغِل",
     "heTranslit": "אִחְנַא מְנִשְתְע'ֵל",
     "sources": [
-      "u12.l4#14:tile_build"
+      "u12.l4#13:tile_build"
     ]
   },
   {
@@ -2327,7 +2304,7 @@
     "ttsText": "هُمِّه شَافُو إِسُّوأ",
     "heTranslit": "הֻמֶּה שַאפוּ אִסּוּא",
     "sources": [
-      "u18.l3#14:tile_build",
+      "u18.l3#12:tile_build",
       "u18.l3#16:translate_select"
     ]
   },
@@ -2365,7 +2342,7 @@
     "ttsText": "مَا فِي كُرْسِي",
     "heTranslit": "מַא פִי כֻּרְסִי",
     "sources": [
-      "u04.l3#10:translate_select"
+      "u04.l3#7:translate_select"
     ]
   },
   {
@@ -2429,7 +2406,7 @@
     "ttsText": "عِنْدَك وِلَاد يَا أَبُو سَمِير؟",
     "heTranslit": "עִנְדַכּ וְלַאד יַא אַבּוּ סַמִיר?",
     "sources": [
-      "u07.l5#14:dialogue"
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -2447,7 +2424,8 @@
     "ttsText": "هَاد أَخُوهَا",
     "heTranslit": "הַאד אַח'וּהַא",
     "sources": [
-      "u07.l4#9:tile_build"
+      "u07.l4#6:tile_build",
+      "u07.l4#9:say_he_to_ar"
     ]
   },
   {
@@ -2466,7 +2444,8 @@
     "ttsText": "كُلُّو تَمَام، إِلْحَمْدِلَّه",
     "heTranslit": "כֻּלּוֹ תַמַאם, אִלְחַמְדִלְלַה",
     "sources": [
-      "u01.l4#14:tile_build"
+      "u01.l4#15:tile_build",
+      "u01.l5#14:say_he_to_ar"
     ]
   },
   {
@@ -2476,7 +2455,8 @@
     "heTranslit": "רֻחְת עִנְד אִדֹּכְּתוֹר לַאַנּוּ עִנְדִי סֻח'וּנֶה.",
     "sources": [
       "u24.l2#7:tip_card",
-      "u24.l2#9:tile_build"
+      "u24.l2#9:tile_build",
+      "u24.l3#13:say_he_to_ar"
     ]
   },
   {
@@ -2485,7 +2465,8 @@
     "ttsText": "سَمِيرَه رَايْحَه عَلَا إِنَّاصْرَه.",
     "heTranslit": "סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה.",
     "sources": [
-      "u13.l2#10:tile_build"
+      "u13.l2#10:tile_build",
+      "u13.l4#13:say_he_to_ar"
     ]
   },
   {
@@ -2503,9 +2484,9 @@
     "ttsText": "دِغْرِي، وَبَعْدِين شِمَال",
     "heTranslit": "דְע'רִי, וּבַּעְדֵין שְמַאל",
     "sources": [
-      "u05.l3#14:speak_respond",
-      "u05.l5#12:speak_respond",
-      "u05.l5#6:tile_build"
+      "u05.l3#15:speak_respond",
+      "u05.l5#14:speak_respond",
+      "u05.l5#5:tile_build"
     ]
   },
   {
@@ -2551,8 +2532,8 @@
     "ttsText": "هَاي سِتِّي",
     "heTranslit": "הַאי סִתִּי",
     "sources": [
-      "u07.l3#13:tile_build",
-      "u07.l5#7:what_would_you_say"
+      "u07.l3#12:tile_build",
+      "u07.l4#12:say_he_to_ar"
     ]
   },
   {
@@ -2561,7 +2542,7 @@
     "ttsText": "بَس أَنَا فَجْأَه صِرْت تَعْبَانِه هَلَّا!",
     "heTranslit": "בַּס אַנַא פַגְ'אַה צִרְת תַּעְבַּאנֶה הַלַּא!",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -2570,7 +2551,8 @@
     "ttsText": "جُودِي رَاحَت عَلَا حِيفَا",
     "heTranslit": "ג'וּדִי רַאחַת עַלַא חֵיפַא",
     "sources": [
-      "u18.l1#12:tile_build"
+      "u18.l1#12:tile_build",
+      "u18.l2#13:say_he_to_ar"
     ]
   },
   {
@@ -2579,7 +2561,7 @@
     "ttsText": "بِدِّي أَهْوِه وَشِوَيّ سُكَر",
     "heTranslit": "בִּדִּי אַהְוֶה וּשְוַיּ סֻכַּר",
     "sources": [
-      "u03.l2#11:what_would_you_say"
+      "u03.l2#10:what_would_you_say"
     ]
   },
   {
@@ -2617,7 +2599,8 @@
     "sources": [
       "u07.l2#11:tile_build",
       "u07.l2#13:speak",
-      "u07.l2#9:translate_select"
+      "u07.l2#9:translate_select",
+      "u07.l3#13:say_he_to_ar"
     ]
   },
   {
@@ -2627,7 +2610,7 @@
     "heTranslit": "רוּח עִנְד אִדֹּכְּתוֹר",
     "sources": [
       "lexicon:c.ruh_doktor",
-      "u16.l5#9:what_would_you_say"
+      "u16.l5#11:what_would_you_say"
     ]
   },
   {
@@ -2655,8 +2638,8 @@
     "heTranslit": "שוּ אִסְם אַח'וּכּ?",
     "sources": [
       "u07.l4#15:speak",
-      "u07.l5#12:speak_respond",
-      "u07.l5#14:dialogue"
+      "u07.l5#13:speak_respond",
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -2674,9 +2657,9 @@
     "ttsText": "فِي مَكَان؟",
     "heTranslit": "פִי מַכַּאן?",
     "sources": [
-      "u04.l3#10:translate_select",
-      "u04.l3#9:tile_build",
-      "u04.l5#9:what_would_you_say"
+      "u04.l3#6:tile_build",
+      "u04.l3#7:translate_select",
+      "u04.l5#7:what_would_you_say"
     ]
   },
   {
@@ -2686,8 +2669,9 @@
     "heTranslit": "לַו סַמַחְתּ, פִי טַאוְלֶה?",
     "sources": [
       "u04.l5#16:dialogue",
-      "u04.l5#8:tile_build",
-      "u04:checkpoint"
+      "u04.l5#5:tile_build",
+      "u04:checkpoint",
+      "u09.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -2769,7 +2753,7 @@
     "ttsText": "أَنَا فَتَحْت إِلْبَاب",
     "heTranslit": "אַנַא פַתַחְת אִלְבַּאבּ",
     "sources": [
-      "u17.l5#9:what_would_you_say"
+      "u17.l5#11:what_would_you_say"
     ]
   },
   {
@@ -2796,7 +2780,7 @@
     "ttsText": "أَهْلِين! إِلْحَمْدِلَّه. شُو بِتِعْمِلِي هُون يَا سَمِيرَه؟",
     "heTranslit": "אַהְלֵין! אִלְחַמְדִלְלַה. שוּ בְתִעְמְלִי הוֹן יַא סַמִירַה?",
     "sources": [
-      "u08.l5#13:dialogue"
+      "u08.l5#14:dialogue"
     ]
   },
   {
@@ -2815,9 +2799,11 @@
     "ttsText": "وِين إِصَّيْدَلِيِّه؟",
     "heTranslit": "וֵין אִצַּיְדַלִיֶּה?",
     "sources": [
-      "u05.l3#11:tile_build",
-      "u05.l3#14:speak_respond",
-      "u05.l5#3:what_would_you_say"
+      "u05.l3#15:speak_respond",
+      "u05.l3#9:tile_build",
+      "u05.l5#10:say_he_to_ar",
+      "u05.l5#3:what_would_you_say",
+      "u16.l4#18:say_he_to_ar"
     ]
   },
   {
@@ -2837,7 +2823,7 @@
     "heTranslit": "וֵין רַאיְחַה?",
     "sources": [
       "lexicon:c.ween_raayeh",
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -2846,7 +2832,8 @@
     "ttsText": "أَعْطِينِي حَبِه لِيمُون.",
     "heTranslit": "אַעְטִינִי חַבֵּה לֵימוּן.",
     "sources": [
-      "u10.l2#11:tile_build"
+      "u10.l2#11:tile_build",
+      "u10.l3#13:say_he_to_ar"
     ]
   },
   {
@@ -2948,10 +2935,12 @@
     "heTranslit": "צַבַּאח אִלְח'ֵיר",
     "sources": [
       "lexicon:c.sabah_elkheer",
-      "u01.l3#14:speak_respond",
+      "u01.l3#15:speak_respond",
       "u01.l3#5:tip_card",
       "u01.l3#8:match_pairs",
-      "u01.l5#9:what_would_you_say"
+      "u01.l4#13:say_he_to_ar",
+      "u01.l5#10:what_would_you_say",
+      "u03.l2#11:say_he_to_ar"
     ]
   },
   {
@@ -3032,7 +3021,7 @@
     "ttsText": "أَهْلَن فِيك. مِنِيح، إِلْحَمْدِلَّه. وَإِنْتَ؟",
     "heTranslit": "אַהְלַן פִיכּ. מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתַ?",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -3069,7 +3058,7 @@
     "ttsText": "وَأَنَا كَمَان طَالِب.",
     "heTranslit": "וּאַנַא כַּמַאן טַאלִב.",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -3179,7 +3168,7 @@
     "ttsText": "أَنَا إِسْمِي دَنْيَال",
     "heTranslit": "אַנַא אִסְמִי דַּנְיַאל",
     "sources": [
-      "u02.l5#9:speak_respond",
+      "u02.l5#11:speak_respond",
       "u02:checkpoint"
     ]
   },
@@ -3235,7 +3224,7 @@
     "heTranslit": "אַנַא נִמְת.",
     "sources": [
       "u18.l5#6:tip_card",
-      "u24.l3#14:speak_respond"
+      "u24.l3#15:speak_respond"
     ]
   },
   {
@@ -3262,7 +3251,8 @@
     "ttsText": "بِدَّك سُكَر يَا كَرِيم؟",
     "heTranslit": "בִּדַּכּ סֻכַּר יַא כַּרִים?",
     "sources": [
-      "u03.l2#9:tile_build"
+      "u03.l2#8:tile_build",
+      "u03.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -3271,7 +3261,7 @@
     "ttsText": "لِسَّا مَا نِمْت. صِرْت تَعْبَانِه. مَا زَبَط وَلَا إِشِي. مَع إِسَّلَامِه.",
     "heTranslit": "לִסַּא מַא נִמְת. צִרְת תַּעְבַּאנֶה. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -3281,7 +3271,7 @@
     "heTranslit": "וּאִנְתִ?",
     "sources": [
       "u01.l4#12:translate_select",
-      "u01.l4#13:speak",
+      "u01.l4#14:speak",
       "u01.l4#5:tip_card"
     ]
   },
@@ -3324,21 +3314,12 @@
     ]
   },
   {
-    "key": "22f320f21ead3210",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "شُو إِسْم أَخُوك يَا كَرِيم",
-    "heTranslit": "שוּ אִסְם אַח'וּכּ יַא כַּרִים",
-    "sources": [
-      "u07.l4#8:fill_gap"
-    ]
-  },
-  {
     "key": "2326359276c44460",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِش مَسْمُوح أَدْخُل هَلَّا.",
     "heTranslit": "מִש מַסְמוּח אַדְח'ֻל הַלַּא.",
     "sources": [
-      "u23.l3#12:fill_gap"
+      "u23.l3#12:say_he_to_ar"
     ]
   },
   {
@@ -3380,15 +3361,6 @@
     ]
   },
   {
-    "key": "242e04ef652b5985",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "عِشْرِين غَالِي",
-    "heTranslit": "עִשְׁרִין ע'ַאלִי",
-    "sources": [
-      "u06.l5#10:what_would_you_say"
-    ]
-  },
-  {
     "key": "24ad437bddf5ab14",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَعْطِينِي كِيلُو بَنْدُورَه. أَدِّيش إِلْكِيلُو؟",
@@ -3404,7 +3376,7 @@
     "heTranslit": "כִּיף בַּוְצַל לַחֵיפַא?",
     "sources": [
       "u13.l1#8:tip_card",
-      "u13.l2#15:what_would_you_say"
+      "u13.l2#17:what_would_you_say"
     ]
   },
   {
@@ -3413,7 +3385,7 @@
     "ttsText": "أَهْلِين! شُو رَح تِعْمِلِي بُكْرَا؟",
     "heTranslit": "אַהְלֵין! שוּ רַח תִעְמְלִי בֻּכְּרַא?",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -3468,7 +3440,6 @@
     "heTranslit": "מַמְנוּע תַאכוֹל הוֹן.",
     "sources": [
       "u23.l4#10:tile_build",
-      "u23.l4#11:tile_build",
       "u23.l4#17:speak_respond",
       "u23.l4#7:tip_card"
     ]
@@ -3479,7 +3450,8 @@
     "ttsText": "هِيِّه بِتْرُوح بِلْبَاس كُلّ يُوم.",
     "heTranslit": "הִיֶּה בִּתְרוּח בִּלְבַּאס כֻּלּ יוֹם.",
     "sources": [
-      "u13.l4#12:tile_build"
+      "u13.l4#12:tile_build",
+      "u13.l5#13:say_he_to_ar"
     ]
   },
   {
@@ -3507,6 +3479,7 @@
     "heTranslit": "אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל",
     "sources": [
       "u19.l1#12:tile_build",
+      "u19.l2#15:say_he_to_ar",
       "u19.l3#9:fill_gap"
     ]
   },
@@ -3574,8 +3547,7 @@
     "heTranslit": "רַאח",
     "sources": [
       "lexicon:c.raah",
-      "u18.l1#10:match_pairs",
-      "u20.l2#17:translate_select"
+      "u18.l1#10:match_pairs"
     ]
   },
   {
@@ -3603,7 +3575,8 @@
     "heTranslit": "לַמַּא גִ'ית עַלַא אִלְבֵּית, נִמְת.",
     "sources": [
       "u24.l3#10:fill_gap",
-      "u24.l3#8:tile_build"
+      "u24.l3#8:tile_build",
+      "u24.l4#13:say_he_to_ar"
     ]
   },
   {
@@ -3624,7 +3597,8 @@
       "lexicon:c.addesh_issa3a",
       "u11.l1#12:translate_select",
       "u11.l1#14:speak",
-      "u11.l1#7:tip_card"
+      "u11.l1#7:tip_card",
+      "u13.l5#15:say_he_to_ar"
     ]
   },
   {
@@ -3661,7 +3635,7 @@
     "ttsText": "تَمَام، مَع إِسَّلَامِه!",
     "heTranslit": "תַמַאם, מַע אִסַּלַאמֶה!",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -3670,8 +3644,7 @@
     "ttsText": "مَكَان",
     "heTranslit": "מַכַּאן",
     "sources": [
-      "lexicon:w.makaan",
-      "u04.l3#6:match_pairs"
+      "lexicon:w.makaan"
     ]
   },
   {
@@ -3699,7 +3672,7 @@
     "ttsText": "رَح أَرُوح عَلَا إِشُّغُول.",
     "heTranslit": "רַח אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
-      "u20.l3#16:what_would_you_say"
+      "u20.l3#15:what_would_you_say"
     ]
   },
   {
@@ -3717,7 +3690,7 @@
     "ttsText": "أَه، مِنِيح. شُو لَازِم أَعْمَل؟",
     "heTranslit": "אַהּ, מְנִיח. שוּ לַאזִם אַעְמַל?",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -3774,7 +3747,8 @@
     "ttsText": "أَنَا حَكِيت عَرَبِي",
     "heTranslit": "אַנַא חַכֵּית עַרַבִּי",
     "sources": [
-      "u18.l4#14:tile_build"
+      "u18.l4#13:tile_build",
+      "u18.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -3829,7 +3803,7 @@
     "heTranslit": "מַע אִסַּלַאמֶה!",
     "sources": [
       "u10.l5#3:dialogue",
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -3884,7 +3858,7 @@
     "ttsText": "إِلْجُمْعَه إِلِّي فَاتَت رُحْت عَلَا إِلْبِيت",
     "heTranslit": "אִלְג'ֻמְעַה אִלִּי פַאתַת רֻחְת עַלַא אִלְבֵּית",
     "sources": [
-      "u17.l2#15:what_would_you_say"
+      "u17.l2#16:what_would_you_say"
     ]
   },
   {
@@ -3929,7 +3903,7 @@
     "ttsText": "أَنَا سَبَحْت",
     "heTranslit": "אַנַא סַבַּחְת",
     "sources": [
-      "u17.l5#9:what_would_you_say"
+      "u17.l5#11:what_would_you_say"
     ]
   },
   {
@@ -3983,8 +3957,8 @@
     "ttsText": "أَنَا دَرَسْت مِبَارِح",
     "heTranslit": "אַנַא דַרַסְת מְבַּארֵח",
     "sources": [
-      "u17.l2#14:type_translit",
-      "u17.l2#15:what_would_you_say",
+      "u17.l2#15:type_translit",
+      "u17.l2#16:what_would_you_say",
       "u17.l2#7:tip_card"
     ]
   },
@@ -4061,7 +4035,7 @@
     "ttsText": "إِنْشَالَّه. أَنَا رَح أَجِي عَلَا حِيفَا.",
     "heTranslit": "אִנְשַאלְלַה. אַנַא רַח אַגִ'י עַלַא חֵיפַא.",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -4111,7 +4085,6 @@
       "u04.l1#6:tip_card",
       "u04.l1#9:match_pairs",
       "u04.l5#1:tip_card",
-      "u04.l5#5:what_would_you_say",
       "u05.l4#3:tip_card"
     ]
   },
@@ -4121,8 +4094,7 @@
     "ttsText": "كِيلُو بَطَاطَا.",
     "heTranslit": "כִּילוֹ בַּטַאטַא.",
     "sources": [
-      "u10.l2#10:tile_build",
-      "u10.l2#16:what_would_you_say"
+      "u10.l2#10:tile_build"
     ]
   },
   {
@@ -4140,7 +4112,7 @@
     "ttsText": "لَاأ، مَا عِنْدِي جَوَّال",
     "heTranslit": "לַאא, מַא עִנְדִי ג'ַוַּאל",
     "sources": [
-      "u04.l5#13:speak_respond"
+      "u04.l5#12:speak_respond"
     ]
   },
   {
@@ -4149,7 +4121,7 @@
     "ttsText": "هِيِّه كَتْبَت",
     "heTranslit": "הִיֶּה כַּתְבַת",
     "sources": [
-      "u17.l3#13:tile_build",
+      "u17.l3#12:tile_build",
       "u17.l3#8:tip_card"
     ]
   },
@@ -4224,7 +4196,7 @@
     "ttsText": "إِنْتَ مِتْجَوِّز؟",
     "heTranslit": "אִנְתַ מִתְג'ַוֵּז?",
     "sources": [
-      "u07.l5#13:speak_respond"
+      "u07.l5#14:speak_respond"
     ]
   },
   {
@@ -4233,7 +4205,8 @@
     "ttsText": "أَنَا لِسَّا مَا أَكَلْت.",
     "heTranslit": "אַנַא לִסַּא מַא אַכַלְת.",
     "sources": [
-      "u19.l4#10:tile_build"
+      "u19.l4#10:tile_build",
+      "u19.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -4260,7 +4233,8 @@
     "ttsText": "فِي إِصِّيف رَح نِرُوح عَلَا إِلْبَحْر.",
     "heTranslit": "פִי אִצֵּיף רַח נְרוּח עַלַא אִלְבַּחְר.",
     "sources": [
-      "u20.l2#10:tile_build"
+      "u20.l2#10:tile_build",
+      "u20.l3#16:say_he_to_ar"
     ]
   },
   {
@@ -4307,7 +4281,6 @@
     "heTranslit": "שוּ מַאלַכּ?",
     "sources": [
       "lexicon:c.shu_maalak",
-      "u16.l2#13:type_translit",
       "u16.l2#14:what_would_you_say",
       "u16.l2#7:tip_card"
     ]
@@ -4345,7 +4318,7 @@
     "ttsText": "أَه، أَنَا مِتْجَوِّز. عِنْدِي وَلَد وَبِنْت. هَاد إِبْنِي سَمِير.",
     "heTranslit": "אַהּ, אַנַא מִתְג'ַוֵּז. עִנְדִי וַלַד וּבִּנְת. הַאד אִבְּנִי סַמִיר.",
     "sources": [
-      "u07.l5#14:dialogue"
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -4392,8 +4365,8 @@
     "ttsText": "أَنَا مِعَلِّمِه",
     "heTranslit": "אַנַא מְעַלֵּמֶה",
     "sources": [
-      "u02.l4#11:tile_build",
-      "u02.l4#14:speak",
+      "u02.l4#12:tile_build",
+      "u02.l4#17:speak",
       "u02.l4#9:translate_select"
     ]
   },
@@ -4467,7 +4440,7 @@
     "ttsText": "وِين إِلْعُنْوَان؟",
     "heTranslit": "וֵין אִלְעֻנְוַאן?",
     "sources": [
-      "u15.l5#8:what_would_you_say"
+      "u15.l5#10:what_would_you_say"
     ]
   },
   {
@@ -4485,7 +4458,8 @@
     "ttsText": "عِنْدِهَا جَوَّال",
     "heTranslit": "עִנְדְהַא ג'ַוַּאל",
     "sources": [
-      "u04.l4#16:speak"
+      "u04.l4#17:speak",
+      "u15.l3#16:say_he_to_ar"
     ]
   },
   {
@@ -4494,8 +4468,9 @@
     "ttsText": "هَاد غَالِي. فِي أَرْخَص؟",
     "heTranslit": "הַאד ע'ַאלִי. פִי אַרְחַ'צ?",
     "sources": [
-      "u10.l3#12:tile_build",
-      "u10.l3#15:speak_respond"
+      "u10.l3#10:tile_build",
+      "u10.l3#15:speak_respond",
+      "u10.l5#12:say_he_to_ar"
     ]
   },
   {
@@ -4523,7 +4498,7 @@
     "ttsText": "جُودِي بِدّهَا عَصِير، وَإِنْتَ بِدَّك أَهْوِه. تَمَام!",
     "heTranslit": "ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתַ בִּדַּכּ אַהְוֶה. תַמַאם!",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -4532,7 +4507,7 @@
     "ttsText": "إِلْعَفُو! مَع إِسَّلَامِه.",
     "heTranslit": "אִלְעַפוּ! מַע אִסַּלַאמֶה.",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -4550,7 +4525,7 @@
     "ttsText": "أَهْلَن فِيك. مِنِيحَه، إِلْحَمْدِلَّه. وَإِنْتَ؟",
     "heTranslit": "אַהְלַן פִיכּ. מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתַ?",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -4559,8 +4534,8 @@
     "ttsText": "بِدِّي شَاي",
     "heTranslit": "בִּדִּי שַאי",
     "sources": [
-      "u03.l5#9:speak_respond",
-      "u04.l4#15:speak_respond"
+      "u03.l5#10:speak_respond",
+      "u04.l4#16:speak_respond"
     ]
   },
   {
@@ -4569,7 +4544,8 @@
     "ttsText": "إِحْنَا كَتَبْنَا رِسَالِه",
     "heTranslit": "אִחְנַא כַּתַבְּנַא רִסַאלֶה",
     "sources": [
-      "u17.l3#12:tile_build"
+      "u17.l3#11:tile_build",
+      "u17.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -4579,8 +4555,10 @@
     "heTranslit": "כִּיפִכּ",
     "sources": [
       "lexicon:c.keefak",
-      "u01.l3#15:speak_respond",
-      "u01.l5#10:speak_respond"
+      "u01.l3#16:speak_respond",
+      "u01.l4#16:say_he_to_ar",
+      "u01.l5#12:speak_respond",
+      "u02.l5#13:say_he_to_ar"
     ]
   },
   {
@@ -4589,7 +4567,7 @@
     "ttsText": "إِلْعَفُو يَا كَرِيم!",
     "heTranslit": "אִלְעַפוּ יַא כַּרִים!",
     "sources": [
-      "u05.l5#13:dialogue"
+      "u05.l5#15:dialogue"
     ]
   },
   {
@@ -4599,6 +4577,7 @@
     "heTranslit": "אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל",
     "sources": [
       "u06.l2#9:tile_build",
+      "u06.l5#14:say_he_to_ar",
       "u06:grammarTip"
     ]
   },
@@ -4626,7 +4605,7 @@
     "ttsText": "جُودِي إِجَت مِن إِنَّاصْرَه.",
     "heTranslit": "ג'וּדִי אִגַ'ת מִן אִנַּאצְרַה.",
     "sources": [
-      "u18.l2#14:what_would_you_say",
+      "u18.l2#15:what_would_you_say",
       "u18.l2#7:tip_card"
     ]
   },
@@ -4654,7 +4633,7 @@
     "ttsText": "أَهْلِين! بِدَّك شَأَّه فِي حِيفَا؟",
     "heTranslit": "אַהְלֵין! בִּדַּכּ שַאַּה פִי חֵיפַא?",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -4691,7 +4670,8 @@
     "ttsText": "بَحِب إِلْحُمُّص كِتِير",
     "heTranslit": "בַּחִבּ אִלְחֻמֻּצ כְּתִיר",
     "sources": [
-      "u09.l4#18:speak"
+      "u09.l4#18:speak",
+      "u12.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -4718,7 +4698,8 @@
     "ttsText": "وَأْإِف أُدَّام إِلْبَنْك، لَوْ سَمَحْت.",
     "heTranslit": "וַאְאֵף אֻדַּאם אִלְבַּנְכּ, לַו סַמַחְתּ.",
     "sources": [
-      "u13.l3#14:tile_build"
+      "u13.l3#13:tile_build",
+      "u13.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -4760,15 +4741,6 @@
     ]
   },
   {
-    "key": "33e8a76ea36784fa",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "نَاوْيِه أَاكُول.",
-    "heTranslit": "נַאוְיֶה אַאכוֹל.",
-    "sources": [
-      "u20.l3#17:translate_select"
-    ]
-  },
-  {
     "key": "33e98d4510fb5639",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَعْطِينِي كِيلُو بَنْدُورَه، لَوْ سَمَحْت.",
@@ -4783,11 +4755,10 @@
     "ttsText": "وِين إِلْبَنْك؟",
     "heTranslit": "וֵין אִלְבַּנְכּ?",
     "sources": [
-      "u05.l2#8:tile_build",
-      "u05.l4#4:fill_gap",
-      "u05.l5#13:dialogue",
-      "u05.l5#4:what_would_you_say",
-      "u05.l5#9:speak_respond",
+      "u05.l2#7:tile_build",
+      "u05.l3#11:say_he_to_ar",
+      "u05.l5#11:speak_respond",
+      "u05.l5#15:dialogue",
       "u05:grammarTip"
     ]
   },
@@ -4835,7 +4806,7 @@
     "ttsText": "أَنَا مِن إِنَّاصْرَه. أَنَا طَالِبِه.",
     "heTranslit": "אַנַא מִן אִנַּאצְרַה. אַנַא טַאלִבֶה.",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -4844,8 +4815,8 @@
     "ttsText": "بِدِّي شَاي، لَوْ سَمَحْت",
     "heTranslit": "בִּדִּי שַאי, לַו סַמַחְתּ",
     "sources": [
-      "u03.l5#6:tile_build",
-      "u04.l4#15:speak_respond"
+      "u03.l5#5:tile_build",
+      "u04.l4#16:speak_respond"
     ]
   },
   {
@@ -4854,7 +4825,7 @@
     "ttsText": "تَمَام، شُكْرَن!",
     "heTranslit": "תַמַאם, שֻכְּרַן!",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -4863,7 +4834,7 @@
     "ttsText": "بَدْرُس كُلّ يُوم",
     "heTranslit": "בַּדְרֻס כֻּלּ יוֹם",
     "sources": [
-      "u12.l3#10:listen_type"
+      "u12.l3#9:listen_type"
     ]
   },
   {
@@ -4955,7 +4926,7 @@
     "ttsText": "صَبَاح إِلْخِير! شُو بِدِّك؟",
     "heTranslit": "צַבַּאח אִלְח'ֵיר! שוּ בִּדִּכּ?",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -4965,6 +4936,7 @@
     "heTranslit": "אִלְבַּאס מַא אִגַ'א.",
     "sources": [
       "u19.l1#15:what_would_you_say",
+      "u19.l4#7:say_he_to_ar",
       "u19.l6#0:story"
     ]
   },
@@ -4992,7 +4964,6 @@
     "ttsText": "مِبَارِح إِظُّهْر",
     "heTranslit": "מְבַּארֵח אִטּ'ֻהְר",
     "sources": [
-      "u11.l2#17:what_would_you_say",
       "u11.l5#8:what_would_you_say"
     ]
   },
@@ -5040,7 +5011,7 @@
     "ttsText": "شُو عِمِلْت لَمَّا جِيت عَلَا إِلْبِيت؟",
     "heTranslit": "שוּ עְמִלְת לַמַּא גִ'ית עַלַא אִלְבֵּית?",
     "sources": [
-      "u24.l3#14:speak_respond"
+      "u24.l3#15:speak_respond"
     ]
   },
   {
@@ -5076,7 +5047,7 @@
     "ttsText": "شُو بِدَّك يَا أَبُو سَمِير؟",
     "heTranslit": "שוּ בִּדַּכּ יַא אַבּוּ סַמִיר?",
     "sources": [
-      "u03.l2#11:what_would_you_say"
+      "u03.l2#10:what_would_you_say"
     ]
   },
   {
@@ -5085,7 +5056,7 @@
     "ttsText": "أَلَّه يِسَلْمِك!",
     "heTranslit": "אַלְלַה יְסַלְמִכּ!",
     "sources": [
-      "u01.l5#13:dialogue",
+      "u01.l5#16:dialogue",
       "u01:checkpoint"
     ]
   },
@@ -5095,7 +5066,7 @@
     "ttsText": "سَلَامِتَك.",
     "heTranslit": "סַלַאמִתַכּ.",
     "sources": [
-      "u16.l3#16:speak_respond"
+      "u16.l3#17:speak_respond"
     ]
   },
   {
@@ -5131,7 +5102,8 @@
     "ttsText": "كَرِيم بِيشْتِغِل فِي إِشِّرْكِه",
     "heTranslit": "כַּרִים בִּישְתְע'ֵל פִי אִשִּׁרְכֶּה",
     "sources": [
-      "u12.l4#13:tile_build"
+      "u12.l4#12:tile_build",
+      "u12.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -5141,7 +5113,7 @@
     "heTranslit": "וֵין אִלְחַמַּאם?",
     "sources": [
       "lexicon:c.ween_elhammam",
-      "u05.l2#11:speak",
+      "u05.l2#10:speak",
       "u05.l2#15:tile_build",
       "u05.l5#2:what_would_you_say",
       "u10.l5#3:dialogue"
@@ -5162,7 +5134,7 @@
     "ttsText": "بِلْبَاس؟ إِلْمَحَطَّه مِش بَعِيد.",
     "heTranslit": "בִּלְבַּאס? אִלְמַחַטַּה מִש בַּעִיד.",
     "sources": [
-      "u13.l3#16:speak_respond",
+      "u13.l3#17:speak_respond",
       "u13.l5#8:dialogue"
     ]
   },
@@ -5172,7 +5144,7 @@
     "ttsText": "لَمَّا رُحْت عَلَا إِلْبَحْر، سَبَحْت.",
     "heTranslit": "לַמַּא רֻחְת עַלַא אִלְבַּחְר, סַבַּחְת.",
     "sources": [
-      "u24.l3#13:speak"
+      "u24.l3#14:speak"
     ]
   },
   {
@@ -5181,9 +5153,9 @@
     "ttsText": "يُوم إِلْخَمِيس",
     "heTranslit": "יוֹם אִלְח'ַמִיס",
     "sources": [
-      "u11.l3#10:listen_type",
-      "u11.l3#15:speak_respond",
-      "u11.l3#7:tip_card"
+      "u11.l3#16:speak_respond",
+      "u11.l3#7:tip_card",
+      "u11.l3#9:listen_type"
     ]
   },
   {
@@ -5238,7 +5210,7 @@
     "ttsText": "مَا بَأْدَر إِلْحَدّ. لَازِم أَشْتِغِل.",
     "heTranslit": "מַא בַּאְדַר אִלְחַדּ. לַאזִם אַשְׁתְעֵ'ל.",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -5256,7 +5228,7 @@
     "ttsText": "مِنِيحَه، إِلْحَمْدِلَّه. وَإِنْتِ يَا جُودِي؟",
     "heTranslit": "מְנִיחַה, אִלְחַמְדִלְלַה. וּאִנְתִ יַא ג'וּדִי?",
     "sources": [
-      "u08.l5#9:tile_build"
+      "u08.l5#8:tile_build"
     ]
   },
   {
@@ -5267,9 +5239,10 @@
     "sources": [
       "u02.l2#8:tile_build",
       "u02.l2#9:translate_select",
-      "u02.l3#14:speak_respond",
-      "u02.l5#10:speak_respond",
-      "u02:grammarTip"
+      "u02.l3#16:speak_respond",
+      "u02.l5#12:speak_respond",
+      "u02:grammarTip",
+      "u05.l4#10:say_he_to_ar"
     ]
   },
   {
@@ -5289,7 +5262,7 @@
     "heTranslit": "שוּ צַאר מַעַכּ?",
     "sources": [
       "lexicon:c.shu_saar_ma3ak",
-      "u24.l4#13:speak",
+      "u24.l4#15:speak",
       "u24.l4#9:tile_build"
     ]
   },
@@ -5300,7 +5273,9 @@
     "heTranslit": "בִּדִּי אַהְוֶה בַּס",
     "sources": [
       "u03.l2#13:tile_build",
+      "u03.l3#14:say_he_to_ar",
       "u04.l1#15:what_would_you_say",
+      "u04.l2#14:say_he_to_ar",
       "u04.l5#1:tip_card"
     ]
   },
@@ -5329,7 +5304,7 @@
     "ttsText": "عَشَّان عِنْدِي سُخُونِه.",
     "heTranslit": "עַשַּׁאן עִנְדִי סֻח'וּנֶה.",
     "sources": [
-      "u24.l2#14:speak_respond"
+      "u24.l2#15:speak_respond"
     ]
   },
   {
@@ -5347,7 +5322,7 @@
     "ttsText": "شُو لُونُو؟ لُونُو أَحْمَر.",
     "heTranslit": "שוּ לוֹנוֹ? לוֹנוֹ אַחְמַר.",
     "sources": [
-      "u21.l3#14:translate_select"
+      "u21.l3#6:tip_card"
     ]
   },
   {
@@ -5383,7 +5358,8 @@
     "ttsText": "أَنَا أُلْت مِنِيح",
     "heTranslit": "אַנַא אֻלְת: מְנִיח",
     "sources": [
-      "u18.l4#15:speak"
+      "u18.l4#14:speak",
+      "u18.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -5393,7 +5369,7 @@
     "heTranslit": "אִלְאַרְבַּע",
     "sources": [
       "lexicon:w.elarba3",
-      "u11.l3#16:type_translit"
+      "u11.l3#13:say_he_to_ar"
     ]
   },
   {
@@ -5447,7 +5423,8 @@
     "ttsText": "أَنَا مَرِيضَه.",
     "heTranslit": "אַנַא מַרִיצַ'ה.",
     "sources": [
-      "u16.l3#14:tile_build"
+      "u16.l3#13:tile_build",
+      "u16.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -5456,7 +5433,7 @@
     "ttsText": "عِنْدَك شَاحِن يَا كَرِيم؟",
     "heTranslit": "עִנְדַכּ שַאחֶן יַא כַּרִים?",
     "sources": [
-      "u04.l5#12:tile_build"
+      "u04.l5#10:tile_build"
     ]
   },
   {
@@ -5474,7 +5451,7 @@
     "ttsText": "هُمِّه كَتَبُو، وِلِعْبُو رِيَاضَه",
     "heTranslit": "הֻמֶּה כַּתַבּוּ, וְלִעְבּוּ רִיַאצַ'ה",
     "sources": [
-      "u17.l4#12:tile_build"
+      "u17.l4#11:tile_build"
     ]
   },
   {
@@ -5493,7 +5470,9 @@
     "heTranslit": "מַא בִּדִּי סֻכַּר",
     "sources": [
       "u03.l4#10:tip_card",
-      "u03.l4#11:tile_build"
+      "u03.l4#11:tile_build",
+      "u03.l5#13:say_he_to_ar",
+      "u09.l2#14:say_he_to_ar"
     ]
   },
   {
@@ -5502,7 +5481,8 @@
     "ttsText": "رَح أَشْرَب أَهْوِه بُكْرَا.",
     "heTranslit": "רַח אַשְרַבּ אַהְוֶה בֻּכְּרַא.",
     "sources": [
-      "u20.l1#15:tile_build"
+      "u20.l1#15:tile_build",
+      "u20.l2#17:say_he_to_ar"
     ]
   },
   {
@@ -5557,8 +5537,8 @@
     "heTranslit": "לַאא, מַא עִנְדִי וְלַאד",
     "sources": [
       "u07.l3#15:speak_respond",
-      "u07.l5#11:speak_respond",
-      "u07.l5#6:what_would_you_say"
+      "u07.l5#12:speak_respond",
+      "u07.l5#5:what_would_you_say"
     ]
   },
   {
@@ -5632,8 +5612,8 @@
     "ttsText": "أَه، أَنَا مِتْجَوِّز",
     "heTranslit": "אַהּ, אַנַא מִתְג'ַוֵּז",
     "sources": [
-      "u07.l5#13:speak_respond",
-      "u07.l5#6:what_would_you_say"
+      "u07.l5#14:speak_respond",
+      "u07.l5#5:what_would_you_say"
     ]
   },
   {
@@ -5651,7 +5631,7 @@
     "ttsText": "صَبَاح إِلْخِير! شُو بِدَّك؟",
     "heTranslit": "צַבַּאח אִלְח'ֵיר! שוּ בִּדַּכּ?",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -5660,7 +5640,7 @@
     "ttsText": "وَأَنَا كَمَان طَالِبِه.",
     "heTranslit": "וּאַנַא כַּמַאן טַאלִבֶה.",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -5670,7 +5650,7 @@
     "heTranslit": "עַכַּא",
     "sources": [
       "lexicon:w.akka",
-      "u02.l2#11:type_translit",
+      "u02.l2#12:type_translit",
       "u02.l3#8:match_pairs"
     ]
   },
@@ -5680,7 +5660,7 @@
     "ttsText": "جُودِي حَكَت عِبْرِي",
     "heTranslit": "ג'וּדִי חַכַּת עִבְּרִי",
     "sources": [
-      "u18.l4#13:tile_build"
+      "u18.l4#12:tile_build"
     ]
   },
   {
@@ -5709,7 +5689,7 @@
     "sources": [
       "lexicon:c.endak_wlad",
       "u07.l3#15:speak_respond",
-      "u07.l5#11:speak_respond"
+      "u07.l5#12:speak_respond"
     ]
   },
   {
@@ -5718,7 +5698,8 @@
     "ttsText": "أَوَّل شِي، رُحْت عَلَا إِشُّغُول.",
     "heTranslit": "אַוַּל שִי, רֻחְת עַלַא אִשֻּׁע'וֹל.",
     "sources": [
-      "u24.l1#13:tile_build"
+      "u24.l1#13:tile_build",
+      "u24.l2#13:say_he_to_ar"
     ]
   },
   {
@@ -5736,7 +5717,7 @@
     "ttsText": "سَمِيرَه كَتْبَت رِسَالِه",
     "heTranslit": "סַמִירַה כַּתְבַת רִסַאלֶה",
     "sources": [
-      "u17.l3#14:tile_build"
+      "u17.l3#13:tile_build"
     ]
   },
   {
@@ -5840,7 +5821,7 @@
     "ttsText": "وِين رَايْحَه؟",
     "heTranslit": "וֵין רַאיְחַה?",
     "sources": [
-      "u13.l2#15:what_would_you_say"
+      "u13.l2#17:what_would_you_say"
     ]
   },
   {
@@ -5849,7 +5830,8 @@
     "ttsText": "مَا بَحِب إِلْبَصَل",
     "heTranslit": "מַא בַּחִבּ אִלְבַּצַל",
     "sources": [
-      "u09.l4#14:tile_build"
+      "u09.l4#12:tile_build",
+      "u09.l5#12:say_he_to_ar"
     ]
   },
   {
@@ -5876,7 +5858,7 @@
     "ttsText": "يُوم إِلْإِتْنِين",
     "heTranslit": "יוֹם אִלְאִתְנֵין",
     "sources": [
-      "u11.l3#12:tile_build"
+      "u11.l3#11:tile_build"
     ]
   },
   {
@@ -5939,6 +5921,7 @@
     "ttsText": "بَحْكِي عَرَبِي.",
     "heTranslit": "בַּחְכִּי עַרַבִּי.",
     "sources": [
+      "u12.l2#15:say_he_to_ar",
       "u12.l2#8:tile_build"
     ]
   },
@@ -5969,7 +5952,7 @@
     "ttsText": "كَرِيم أَال أَنَا رُحْت.",
     "heTranslit": "כַּרִים אָאל: אַנַא רֻחְת.",
     "sources": [
-      "u18.l4#16:speak_respond",
+      "u18.l4#17:speak_respond",
       "u18.l4#7:tip_card"
     ]
   },
@@ -6007,7 +5990,7 @@
     "ttsText": "فِهِمْتّ",
     "heTranslit": "___ פְהִמְת",
     "sources": [
-      "u08.l4#7:fill_gap"
+      "u08.l4#5:fill_gap"
     ]
   },
   {
@@ -6025,7 +6008,7 @@
     "ttsText": "مِش رَايْحَه. مِش رَح أَرُوح هَلَّا.",
     "heTranslit": "מִש רַאיְחַה. מִש רַח אַרוּח הַלַּא.",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -6034,7 +6017,7 @@
     "ttsText": "بِدِّي أَعْمَل مَوْعِد عِنْد إِدُّكْتُور.",
     "heTranslit": "בִּדִּי אַעְמַל מַוְעֵד עִנְד אִדֹּכְּתוֹר.",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -6047,21 +6030,12 @@
     ]
   },
   {
-    "key": "4320b35657b56d17",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "عِنْد إِدُّكْتُورَه",
-    "heTranslit": "עִנְד אִדֹּכְּתוֹרַה",
-    "sources": [
-      "u16.l4#17:translate_select"
-    ]
-  },
-  {
     "key": "433e586369a90c19",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شُو صَار؟ لَازِم تِرُوحِي عِنْد إِدُّكْتُور!",
     "heTranslit": "שוּ צַאר? לַאזִם תְרוּחִי עִנְד אִדֹּכְּתוֹר!",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -6070,7 +6044,7 @@
     "ttsText": "إِلْمَحَطَّه أُدَّام إِلْبَنْك",
     "heTranslit": "אִלְמַחַטַּה אֻדַּאם אִלְבַּנְכּ",
     "sources": [
-      "u13.l5#11:read_select"
+      "u13.l5#12:read_select"
     ]
   },
   {
@@ -6090,7 +6064,9 @@
     "ttsText": "إِيمْتَا؟ هَلَّا!",
     "heTranslit": "אֵימְתַא? הַלַּא!",
     "sources": [
-      "u08.l3#12:tile_build"
+      "u08.l3#11:tile_build",
+      "u08.l4#13:say_he_to_ar",
+      "u11.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -6171,7 +6147,7 @@
     "ttsText": "هُوِّه أَكَل خُبْز، وِطَبَخ غَدَا",
     "heTranslit": "הֻוֶּה אַכַל ח'ֻבְּז, וְטַבַּח' ע'ַדַא",
     "sources": [
-      "u17.l4#13:tile_build"
+      "u17.l4#12:tile_build"
     ]
   },
   {
@@ -6209,7 +6185,7 @@
     "ttsText": "هُمِّه إِجُو مِن حِيفَا.",
     "heTranslit": "הֻמֶּה אִג'וּ מִן חֵיפַא.",
     "sources": [
-      "u18.l2#14:what_would_you_say"
+      "u18.l2#15:what_would_you_say"
     ]
   },
   {
@@ -6264,7 +6240,7 @@
     "ttsText": "مَا فِهِمْتّ. شُو يَعْنِي؟",
     "heTranslit": "מַא פְהִמְת. שוּ יַעְנִי?",
     "sources": [
-      "u08.l4#8:tile_build"
+      "u08.l4#6:tile_build"
     ]
   },
   {
@@ -6292,7 +6268,7 @@
     "ttsText": "حِلْوِه! هِيِّه أَحْلَا مِن إِشَّأَّه إِلْأَدِيمِه.",
     "heTranslit": "חִלְוֶה! הִיֶּה אַחְלַא מִן אִשַּׁאַּה אִלְאַדִימֶה.",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -6346,7 +6322,7 @@
     "ttsText": "أَوَّل شِي رُحْت عَلَا إِشُّغُول، وَبَعْدِين رُحْت عِنْد إِدُّكْتُور.",
     "heTranslit": "אַוַּל שִי רֻחְת עַלַא אִשֻּׁע'וֹל, וּבַּעְדֵין רֻחְת עִנְד אִדֹּכְּתוֹר.",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -6421,6 +6397,7 @@
     "heTranslit": "אַבְּל מַא אַרוּח, בִּדִּי אַאכוֹל.",
     "sources": [
       "u24.l1#12:translate_select",
+      "u24.l3#7:say_he_to_ar",
       "u24:grammarTip"
     ]
   },
@@ -6495,9 +6472,9 @@
     "ttsText": "عِنْدِي عِشْرِين شِيكِل",
     "heTranslit": "עִנְדִי עִשְׁרִין שֵיכֶּל",
     "sources": [
-      "u06.l5#10:what_would_you_say",
-      "u06.l5#13:tile_build",
-      "u06.l5#7:speak_respond"
+      "u06.l5#12:tile_build",
+      "u06.l5#7:speak_respond",
+      "u10.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -6533,7 +6510,8 @@
     "ttsText": "مَع مِين يَا سَمِيرَه؟",
     "heTranslit": "מַע מִין יַא סַמִירַה?",
     "sources": [
-      "u08.l3#11:tile_build"
+      "u08.l3#12:say_he_to_ar",
+      "u08.l3#9:tile_build"
     ]
   },
   {
@@ -6571,8 +6549,8 @@
     "sources": [
       "lexicon:w.hunak",
       "u05.l1#11:match_pairs",
-      "u05.l5#12:speak_respond",
-      "u05.l5#9:speak_respond"
+      "u05.l5#11:speak_respond",
+      "u05.l5#14:speak_respond"
     ]
   },
   {
@@ -6618,8 +6596,8 @@
     "ttsText": "بِدِّي أَهْوِه.",
     "heTranslit": "בִּדִּי אַהְוֶה.",
     "sources": [
-      "u15.l5#5:dialogue",
-      "u15.l5#8:what_would_you_say"
+      "u15.l5#10:what_would_you_say",
+      "u15.l5#5:dialogue"
     ]
   },
   {
@@ -6673,7 +6651,7 @@
     "ttsText": "شُو عِمِل كَرِيم؟",
     "heTranslit": "שוּ עִמִל כַּרִים?",
     "sources": [
-      "u17.l4#15:speak_respond",
+      "u17.l4#16:speak_respond",
       "u17.l4#7:tip_card"
     ]
   },
@@ -6694,7 +6672,7 @@
     "ttsText": "إِلْبِيت إِلْجِدِيد أَحْسَن مِن إِلْبِيت إِلْأَدِيم.",
     "heTranslit": "אִלְבֵּית אִלְג'דִיד אַחְסַן מִן אִלְבֵּית אִלְאַדִים.",
     "sources": [
-      "u21.l4#10:listen_select"
+      "u21.l4#7:tip_card"
     ]
   },
   {
@@ -6704,15 +6682,6 @@
     "heTranslit": "צִרְת · צַאר · צַארַת",
     "sources": [
       "lexicon:g.saar_become"
-    ]
-  },
-  {
-    "key": "4c9bc5c13153c85b",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "مَا بَحِب إِلْأَهْوِه",
-    "heTranslit": "מַא בַּחִבּ אִלְאַהְוֶה",
-    "sources": [
-      "u09.l4#13:translate_select"
     ]
   },
   {
@@ -6740,7 +6709,7 @@
     "ttsText": "شُو أَال كَرِيم؟",
     "heTranslit": "שוּ אָאל כַּרִים?",
     "sources": [
-      "u18.l4#16:speak_respond"
+      "u18.l4#17:speak_respond"
     ]
   },
   {
@@ -6768,7 +6737,6 @@
     "ttsText": "أَرِيب مِن هُون",
     "heTranslit": "אַרִיב מִן הוֹן",
     "sources": [
-      "u05.l4#5:fill_gap",
       "u05.l5#2:what_would_you_say"
     ]
   },
@@ -6861,7 +6829,7 @@
     "ttsText": "رُدّ عَلَا إِتِّلِفُون.",
     "heTranslit": "רֻדּ עַלַא אִתִּלִפוֹן.",
     "sources": [
-      "u15.l3#14:tile_build"
+      "u15.l3#13:tile_build"
     ]
   },
   {
@@ -6917,8 +6885,8 @@
     "heTranslit": "מִן וֵין אִנְתִ?",
     "sources": [
       "lexicon:c.min_ween_inta",
-      "u02.l3#14:speak_respond",
-      "u02.l5#10:speak_respond",
+      "u02.l3#16:speak_respond",
+      "u02.l5#12:speak_respond",
       "u02:checkpoint"
     ]
   },
@@ -6928,7 +6896,7 @@
     "ttsText": "شُو إِلْأَخْبَار يَا سَمِيرَه؟",
     "heTranslit": "שוּ אִלְאַח'ְבַּאר יַא סַמִירַה?",
     "sources": [
-      "u08.l4#11:tile_build"
+      "u08.l4#10:tile_build"
     ]
   },
   {
@@ -6937,7 +6905,8 @@
     "ttsText": "بِدِّي أَهْوِه وَشِوَيّ حَلِيب",
     "heTranslit": "בִּדִּי אַהְוֶה וּשְוַיּ חַלִיב",
     "sources": [
-      "u03.l5#8:tile_build"
+      "u03.l5#8:tile_build",
+      "u06.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -6992,8 +6961,7 @@
     "ttsText": "بِدِّي عَصِير",
     "heTranslit": "בִּדִּי עַצִיר",
     "sources": [
-      "u03.l5#9:speak_respond",
-      "u06.l5#8:what_would_you_say"
+      "u03.l5#10:speak_respond"
     ]
   },
   {
@@ -7029,8 +6997,7 @@
     "ttsText": "عِنْد إِدُّكْتُور",
     "heTranslit": "עִנְד אִדֹּכְּתוֹר / עִנְד אִדֹּכְּתוֹרַה",
     "sources": [
-      "lexicon:c.3ind_doktor",
-      "u16.l4#17:translate_select"
+      "lexicon:c.3ind_doktor"
     ]
   },
   {
@@ -7040,7 +7007,7 @@
     "heTranslit": "אַהּ, עִנְדִי וְלַאד",
     "sources": [
       "u07.l3#15:speak_respond",
-      "u07.l5#11:speak_respond"
+      "u07.l5#12:speak_respond"
     ]
   },
   {
@@ -7049,7 +7016,7 @@
     "ttsText": "كَرِيم إِشْتَغَل",
     "heTranslit": "כַּרִים אִשְׁתַעַ'ל",
     "sources": [
-      "u17.l4#15:speak_respond"
+      "u17.l4#16:speak_respond"
     ]
   },
   {
@@ -7076,7 +7043,7 @@
     "ttsText": "إِشُّغُول عَلَيْه.",
     "heTranslit": "אִשֻּׁע'וֹל עַלֵיה.",
     "sources": [
-      "u14.l5#10:what_would_you_say"
+      "u14.l5#12:what_would_you_say"
     ]
   },
   {
@@ -7165,7 +7132,7 @@
     "ttsText": "مَاشَالَّه!",
     "heTranslit": "מַאשַאלְלַה!",
     "sources": [
-      "u07.l5#14:dialogue"
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -7277,7 +7244,8 @@
     "ttsText": "مَا فِي حَلِيب. بِدِّي أَهْوِه بَس",
     "heTranslit": "מַא פִי חַלִיב. בִּדִּי אַהְוֶה בַּס",
     "sources": [
-      "u04.l4#14:tile_build"
+      "u04.l4#15:tile_build",
+      "u09.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -7295,7 +7263,7 @@
     "ttsText": "مِش",
     "heTranslit": "מִש",
     "sources": [
-      "u19.l4#15:what_would_you_say"
+      "u19.l4#16:what_would_you_say"
     ]
   },
   {
@@ -7370,7 +7338,7 @@
     "heTranslit": "מַאשַאלְלַה",
     "sources": [
       "lexicon:c.mashallah",
-      "u07.l5#6:what_would_you_say"
+      "u07.l5#5:what_would_you_say"
     ]
   },
   {
@@ -7400,7 +7368,7 @@
     "ttsText": "وِين رَايِح؟",
     "heTranslit": "וֵין רַאיֵח?",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -7428,7 +7396,7 @@
     "ttsText": "عِنْدِك جَوَّال؟",
     "heTranslit": "עִנְדִכּ ג'ַוַּאל?",
     "sources": [
-      "u04.l5#13:speak_respond"
+      "u04.l5#12:speak_respond"
     ]
   },
   {
@@ -7456,7 +7424,7 @@
     "heTranslit": "כֻּלּוֹ תַמַאם",
     "sources": [
       "lexicon:c.kullo_tamam",
-      "u01.l4#15:speak"
+      "u01.l4#17:speak"
     ]
   },
   {
@@ -7465,7 +7433,7 @@
     "ttsText": "إِسْمُو سَامِر. أَخُوي كِبِير. وَأَخُوك؟ شُو إِسْمُو؟",
     "heTranslit": "אִסְמוֹ סַאמֵר. אַח'וּי כְּבִיר. וּאַח'וּכּ? שוּ אִסְמוֹ?",
     "sources": [
-      "u07.l5#14:dialogue"
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -7474,7 +7442,8 @@
     "ttsText": "إِلْبِيت أَرِيب مِن إِسُّوأ",
     "heTranslit": "אִלְבֵּית אַרִיב מִן אִסּוּא",
     "sources": [
-      "u05.l4#9:tile_build"
+      "u05.l4#7:tile_build",
+      "u05.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -7493,8 +7462,7 @@
     "ttsText": "أُدَّام",
     "heTranslit": "אֻדַּאם",
     "sources": [
-      "lexicon:w.addaam",
-      "u13.l4#14:translate_select"
+      "lexicon:w.addaam"
     ]
   },
   {
@@ -7504,7 +7472,7 @@
     "heTranslit": "נִמְת / נַאם",
     "sources": [
       "lexicon:c.nimt",
-      "u19.l4#15:what_would_you_say"
+      "u19.l4#16:what_would_you_say"
     ]
   },
   {
@@ -7552,8 +7520,8 @@
     "heTranslit": "אִלְעַצִיר סַבְעַה שֵיכֶּל",
     "sources": [
       "u06.l2#13:speak",
-      "u06.l4#10:fill_gap",
-      "u06.l5#12:tile_build"
+      "u06.l4#15:say_he_to_ar",
+      "u06.l5#10:tile_build"
     ]
   },
   {
@@ -7571,7 +7539,7 @@
     "ttsText": "لَاأ، مَا عِنْدِي وَأْت",
     "heTranslit": "לַאא, מַא עִנְדִי וַאְת",
     "sources": [
-      "u04.l2#14:speak_respond"
+      "u04.l2#15:speak_respond"
     ]
   },
   {
@@ -7580,7 +7548,7 @@
     "ttsText": "هُنَاك، شِمَال.",
     "heTranslit": "הֻנַאכּ, שְמַאל.",
     "sources": [
-      "u05.l5#13:dialogue"
+      "u05.l5#15:dialogue"
     ]
   },
   {
@@ -7599,7 +7567,7 @@
     "ttsText": "مَرْحَبَا يَا سَمِيرَه! شُو إِلْأَخْبَار؟",
     "heTranslit": "מַרְחַבַּא יַא סַמִירַה! שוּ אִלְאַח'ְבַּאר?",
     "sources": [
-      "u08.l5#6:tile_build",
+      "u08.l5#4:tile_build",
       "u08:checkpoint"
     ]
   },
@@ -7618,8 +7586,8 @@
     "ttsText": "وِين إِلْمَطْعَم؟",
     "heTranslit": "וֵין אִלְמַטְעַם?",
     "sources": [
-      "u05.l2#14:speak",
-      "u05.l5#10:speak_respond"
+      "u05.l2#13:speak",
+      "u05.l5#12:speak_respond"
     ]
   },
   {
@@ -7629,13 +7597,12 @@
     "heTranslit": "אִלְעַפוּ",
     "sources": [
       "lexicon:c.el_afu",
-      "u03.l3#14:speak_respond",
+      "u03.l3#16:speak_respond",
       "u03.l3#8:match_pairs",
-      "u03.l5#11:speak_respond",
+      "u03.l5#12:speak_respond",
       "u03.l5#2:what_would_you_say",
       "u03.l5#3:what_would_you_say",
-      "u04.l1#15:what_would_you_say",
-      "u04.l5#6:what_would_you_say"
+      "u04.l1#15:what_would_you_say"
     ]
   },
   {
@@ -7644,7 +7611,8 @@
     "ttsText": "بِدِّي مَيّ، لَوْ سَمَحْت",
     "heTranslit": "בִּדִּי מַיּ, לַו סַמַחְתּ",
     "sources": [
-      "u03.l3#12:tile_build"
+      "u03.l3#13:tile_build",
+      "u04.l4#11:say_he_to_ar"
     ]
   },
   {
@@ -7699,7 +7667,7 @@
     "heTranslit": "דַפְתַר",
     "sources": [
       "lexicon:w.daftar",
-      "u14.l2#13:type_translit"
+      "u14.l2#14:type_translit"
     ]
   },
   {
@@ -7722,22 +7690,13 @@
     ]
   },
   {
-    "key": "587bca72ebbee940",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "أَه، فِي شَاحِن",
-    "heTranslit": "אַהּ, פִי שַאחֶן",
-    "sources": [
-      "u04.l5#5:what_would_you_say"
-    ]
-  },
-  {
     "key": "58920defe9aefeca",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَا فِي شَبَكِه.",
     "heTranslit": "מַא פִי שַׁבַּכֶּה.",
     "sources": [
       "u15.l2#7:tip_card",
-      "u15.l5#8:what_would_you_say",
+      "u15.l5#10:what_would_you_say",
       "u15.l6#1:translate_select"
     ]
   },
@@ -7747,7 +7706,7 @@
     "ttsText": "بِدِّي أَعْمَل مَوْعِد.",
     "heTranslit": "בִּדִּי אַעְמַל מַוְעֵד.",
     "sources": [
-      "u23.l5#8:speak"
+      "u23.l5#9:speak"
     ]
   },
   {
@@ -7766,7 +7725,9 @@
     "heTranslit": "מַא בַּאְדַר אַגִ'י אִלְיוֹם.",
     "sources": [
       "u23.l2#10:tile_build",
-      "u23.l2#17:what_would_you_say"
+      "u23.l2#17:what_would_you_say",
+      "u23.l3#9:say_he_to_ar",
+      "u23.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -7812,7 +7773,8 @@
     "ttsText": "عِنْدِي مَوْعِد عِنْد إِدُّكْتُور",
     "heTranslit": "עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹר",
     "sources": [
-      "u16.l4#15:tile_build"
+      "u16.l4#15:tile_build",
+      "u16.l5#8:say_he_to_ar"
     ]
   },
   {
@@ -7849,9 +7811,7 @@
     "ttsText": "جَوَّال",
     "heTranslit": "ג'ַוַּאל",
     "sources": [
-      "lexicon:w.jawwal",
-      "u04.l2#11:type_translit",
-      "u04.l3#6:match_pairs"
+      "lexicon:w.jawwal"
     ]
   },
   {
@@ -7897,7 +7857,7 @@
     "heTranslit": "רֻמַּאן",
     "sources": [
       "lexicon:w.rumman",
-      "u09.l3#10:match_pairs"
+      "u09.l3#8:match_pairs"
     ]
   },
   {
@@ -7906,8 +7866,7 @@
     "ttsText": "عِنْدِي طَاوْلِه",
     "heTranslit": "עִנְדִי טַאוְלֶה",
     "sources": [
-      "u04.l5#4:what_would_you_say",
-      "u04.l5#9:what_would_you_say"
+      "u04.l5#7:what_would_you_say"
     ]
   },
   {
@@ -7971,8 +7930,7 @@
     "ttsText": "عَشْرَه",
     "heTranslit": "עַשְׁרַה",
     "sources": [
-      "lexicon:w.ashra",
-      "u06.l2#12:type_translit"
+      "lexicon:w.ashra"
     ]
   },
   {
@@ -7991,7 +7949,7 @@
     "ttsText": "حِيفَا غَرْب إِنَّاصْرَه. إِنَّاصْرَه شَرْأ حِيفَا. عَكَا شِمَال حِيفَا.",
     "heTranslit": "חֵיפַא ע'ַרְבּ אִנַּאצְרַה. אִנַּאצְרַה שַרְא חֵיפַא. עַכַּא שְמַאל חֵיפַא.",
     "sources": [
-      "u13.l4#15:listen_type"
+      "u13.l4#16:listen_type"
     ]
   },
   {
@@ -8002,10 +7960,9 @@
     "sources": [
       "lexicon:c.endi_sukhune",
       "u16.l4#13:tile_build",
-      "u16.l4#16:speak",
-      "u16.l4#17:translate_select",
+      "u16.l4#17:speak",
       "u16.l4#9:tip_card",
-      "u16.l5#9:what_would_you_say"
+      "u16.l5#11:what_would_you_say"
     ]
   },
   {
@@ -8032,7 +7989,7 @@
     "ttsText": "أَه، مِش بَعِيد",
     "heTranslit": "אַהּ, מִש בַּעִיד",
     "sources": [
-      "u05.l5#11:speak_respond"
+      "u05.l5#13:speak_respond"
     ]
   },
   {
@@ -8041,8 +7998,8 @@
     "ttsText": "مِين هَاي يَا سَمِيرَه؟",
     "heTranslit": "מִין הַאי יַא סַמִירַה?",
     "sources": [
-      "u08.l5#13:dialogue",
-      "u08.l5#8:tile_build"
+      "u08.l5#14:dialogue",
+      "u08.l5#7:tile_build"
     ]
   },
   {
@@ -8069,7 +8026,7 @@
     "ttsText": "إِلْجُمْعَه إِلِّي فَاتَت أَكَلْت",
     "heTranslit": "אִלְג'ֻמְעַה אִלִּי פַאתַת אַכַלְת",
     "sources": [
-      "u17.l2#15:what_would_you_say"
+      "u17.l2#16:what_would_you_say"
     ]
   },
   {
@@ -8114,7 +8071,7 @@
     "ttsText": "إِسْمِهَا لِيلَا. بِنْتِي زِغِيرِه، وَإِبْنِي كِبِير.",
     "heTranslit": "אִסְמְהַא לֵילַא. בִּנְתִי זְע'ִירֶה, וּאִבְּנִי כְּבִיר.",
     "sources": [
-      "u07.l5#14:dialogue"
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -8132,7 +8089,7 @@
     "ttsText": "رِنّ عَلَيّ.",
     "heTranslit": "רִנּ עַלַיּ.",
     "sources": [
-      "u15.l3#16:speak_respond",
+      "u15.l3#17:speak_respond",
       "u15.l3#8:tip_card"
     ]
   },
@@ -8187,7 +8144,7 @@
     "ttsText": "تِفَضَّل!",
     "heTranslit": "תְפַצַּ'ל!",
     "sources": [
-      "u03.l5#12:speak_respond"
+      "u03.l5#14:speak_respond"
     ]
   },
   {
@@ -8196,7 +8153,7 @@
     "ttsText": "لَوْ سَمَحْت يَا كَرِيم، وِين إِلْمَحَطَّه؟",
     "heTranslit": "לַו סַמַחְתּ יַא כַּרִים, וֵין אִלְמַחַטַּה?",
     "sources": [
-      "u05.l5#5:tile_build"
+      "u05.l5#4:tile_build"
     ]
   },
   {
@@ -8232,7 +8189,7 @@
     "ttsText": "أَلَّه يِسَلْمَك!",
     "heTranslit": "אַלְלַה יְסַלְמַכּ!",
     "sources": [
-      "u01.l5#13:dialogue",
+      "u01.l5#16:dialogue",
       "u01:checkpoint"
     ]
   },
@@ -8271,15 +8228,6 @@
     "sources": [
       "lexicon:w.tuffah",
       "u10.l3#16:match_pairs"
-    ]
-  },
-  {
-    "key": "5f3fbfb44d7925dd",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "أَعْطِينِي كِيس، لَوْ سَمَحْت.",
-    "heTranslit": "אַעְטִינִי כִּיס, לַו סַמַחְתּ.",
-    "sources": [
-      "u10.l2#16:what_would_you_say"
     ]
   },
   {
@@ -8351,7 +8299,7 @@
     "ttsText": "عِنْدِك فَكِه؟",
     "heTranslit": "עִנְדִכּ פַכֶּה?",
     "sources": [
-      "u04.l2#15:speak_respond"
+      "u04.l2#16:speak_respond"
     ]
   },
   {
@@ -8360,7 +8308,7 @@
     "ttsText": "شُو إِسْم أَخُوكِي؟",
     "heTranslit": "שוּ אִסְם אַח'וּכִּי?",
     "sources": [
-      "u07.l5#12:speak_respond"
+      "u07.l5#13:speak_respond"
     ]
   },
   {
@@ -8389,8 +8337,8 @@
     "ttsText": "أَنَا مِن تِل أَبِيب",
     "heTranslit": "אַנַא מִן תֵּל אַבִּיב",
     "sources": [
-      "u02.l3#14:speak_respond",
-      "u02.l5#10:speak_respond",
+      "u02.l3#16:speak_respond",
+      "u02.l5#12:speak_respond",
       "u02.l5#4:what_would_you_say",
       "u05.l1#13:translate_select"
     ]
@@ -8430,8 +8378,7 @@
     "ttsText": "شَرْأ",
     "heTranslit": "שַרְא",
     "sources": [
-      "lexicon:w.sharq",
-      "u13.l4#14:translate_select"
+      "lexicon:w.sharq"
     ]
   },
   {
@@ -8440,7 +8387,7 @@
     "ttsText": "لِيش مَا رُحْت؟",
     "heTranslit": "לֵיש מַא רֻחְת?",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -8449,7 +8396,7 @@
     "ttsText": "كِيف بِتْأُولِي بِلْعَرَبِي؟",
     "heTranslit": "כִּיף בְּתְאוּלִי ___ בִּלְעַרַבִּי?",
     "sources": [
-      "u08.l5#4:what_would_you_say"
+      "u08.l5#3:what_would_you_say"
     ]
   },
   {
@@ -8468,7 +8415,8 @@
     "heTranslit": "אַנַא רַאיְחַה עַלַא חֵיפַא.",
     "sources": [
       "u13.l2#13:speak",
-      "u13.l2#9:tile_build"
+      "u13.l2#9:tile_build",
+      "u13.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -8489,7 +8437,7 @@
       "lexicon:c.akalt",
       "u17.l1#11:match_pairs",
       "u17.l1#12:translate_select",
-      "u19.l4#15:what_would_you_say"
+      "u19.l4#16:what_would_you_say"
     ]
   },
   {
@@ -8498,7 +8446,7 @@
     "ttsText": "أَهْلِين! أَنَا إِسْمِي دَنْيَالَه. تِشَرَّفْنَا.",
     "heTranslit": "אַהְלֵין! אַנַא אִסְמִי דַּנְיַאלַה. תְשַׁרַּפְנַא.",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -8544,7 +8492,7 @@
     "ttsText": "هَاد شَاي",
     "heTranslit": "הַאד שַאי",
     "sources": [
-      "u08.l5#11:speak_respond"
+      "u08.l5#12:speak_respond"
     ]
   },
   {
@@ -8562,7 +8510,7 @@
     "ttsText": "لَاأ، مَا فِي وَلَا إِشِي.",
     "heTranslit": "לַאא, מַא פִי וַלַא אִשִי.",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -8571,7 +8519,7 @@
     "ttsText": "صَبَاح إِلْخِير!",
     "heTranslit": "צַבַּאח אִלְח'ֵיר!",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -8612,8 +8560,8 @@
       "lexicon:c.shu_bta3mal",
       "u08.l1#12:match_pairs",
       "u08.l1#13:translate_select",
-      "u08.l5#12:speak_respond",
-      "u12.l3#15:speak_respond"
+      "u08.l5#13:speak_respond",
+      "u12.l3#16:speak_respond"
     ]
   },
   {
@@ -8622,8 +8570,8 @@
     "ttsText": "هُمِّه كَتَبُو",
     "heTranslit": "הֻמֶּה כַּתַבּוּ",
     "sources": [
-      "u17.l3#11:fill_gap",
-      "u17.l3#15:speak",
+      "u17.l3#14:speak",
+      "u17.l4#14:say_he_to_ar",
       "u17:grammarTip"
     ]
   },
@@ -8664,15 +8612,6 @@
     ]
   },
   {
-    "key": "646e238707891fdc",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "مَا عِنْدِي فِلُوس",
-    "heTranslit": "מַא עִנְדִי פְלוּס",
-    "sources": [
-      "u06.l5#10:what_would_you_say"
-    ]
-  },
-  {
     "key": "6476888d3fa12dd5",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بِل",
@@ -8706,7 +8645,7 @@
     "ttsText": "نَاوِي أَرُوح عَلَا إِشُّغُول.",
     "heTranslit": "נַאוִי אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
-      "u20.l3#16:what_would_you_say"
+      "u20.l3#15:what_would_you_say"
     ]
   },
   {
@@ -8752,7 +8691,7 @@
     "ttsText": "مَرْحَبَا! أَنَا إِسْمِي سَمِيرَه. شُو إِسْمَك؟",
     "heTranslit": "מַרְחַבַּא! אַנַא אִסְמִי סַמִירַה. שוּ אִסְמַכּ?",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -8762,15 +8701,6 @@
     "heTranslit": "לַאא. לַחְטַ'ה. מַא פִי שַׁבַּכֶּה.",
     "sources": [
       "u15.l5#5:dialogue"
-    ]
-  },
-  {
-    "key": "65b5f9ccf5732285",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِلْأَهْوِه زَاكْيِه",
-    "heTranslit": "אִלְאַהְוֶה זַאכְיֶה",
-    "sources": [
-      "u09.l4#13:translate_select"
     ]
   },
   {
@@ -8843,7 +8773,8 @@
     "ttsText": "أَنَا مَرِيض.",
     "heTranslit": "אַנַא מַרִיץ'.",
     "sources": [
-      "u16.l3#14:tile_build"
+      "u16.l3#13:tile_build",
+      "u16.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -8861,7 +8792,7 @@
     "ttsText": "بِدِّي أَرَوِّح بَعْد إِلْإِسْتِرَاحَه.",
     "heTranslit": "בִּדִּי אַרַוֵּח בַּעְד אִלְאִסְתִרַאחַה.",
     "sources": [
-      "u14.l5#9:tile_build"
+      "u14.l5#10:tile_build"
     ]
   },
   {
@@ -8880,7 +8811,7 @@
     "ttsText": "تِفَضَّل. بِدَّك سُكَر؟",
     "heTranslit": "תְפַצַּ'ל. בִּדַּכּ סֻכַּר?",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -8929,10 +8860,10 @@
     "ttsText": "إِلْمِفْتَاح مَعِي.",
     "heTranslit": "אִלְמִפְתַאח מַעִי.",
     "sources": [
-      "u14.l3#13:tile_build",
+      "u14.l3#12:tile_build",
       "u14.l3#16:speak",
       "u14.l3#9:tip_card",
-      "u14.l4#16:what_would_you_say",
+      "u14.l4#15:say_he_to_ar",
       "u14.l5#6:dialogue",
       "u14:grammarTip"
     ]
@@ -8956,7 +8887,7 @@
       "u12.l1#11:match_pairs",
       "u12.l1#14:speak",
       "u12.l1#7:tip_card",
-      "u12.l2#15:what_would_you_say",
+      "u12.l2#14:what_would_you_say",
       "u12.l5#5:dialogue"
     ]
   },
@@ -8997,8 +8928,9 @@
     "ttsText": "إِحْنَا أَكَلْنَا حُمُّص",
     "heTranslit": "אִחְנַא אַכַלְנַא חֻמֻּצ",
     "sources": [
-      "u17.l4#11:tile_build",
-      "u17.l4#7:tip_card"
+      "u17.l4#10:tile_build",
+      "u17.l4#7:tip_card",
+      "u17.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -9011,7 +8943,7 @@
       "u01.l1#10:match_pairs",
       "u01.l1#12:translate_select",
       "u01.l1#13:match_pairs",
-      "u01.l5#9:what_would_you_say",
+      "u01.l5#10:what_would_you_say",
       "u02.l1#13:match_pairs",
       "u03.l1#13:match_pairs"
     ]
@@ -9051,7 +8983,7 @@
     "heTranslit": "אִלְח'ַמִיס",
     "sources": [
       "lexicon:w.elkhamis",
-      "u11.l3#15:speak_respond"
+      "u11.l3#16:speak_respond"
     ]
   },
   {
@@ -9080,8 +9012,7 @@
     "heTranslit": "אַהּ, עִנְדִי וַלַד וּבִּנְת",
     "sources": [
       "u07.l3#15:speak_respond",
-      "u07.l3#9:listen_select",
-      "u07.l5#11:speak_respond"
+      "u07.l5#12:speak_respond"
     ]
   },
   {
@@ -9109,7 +9040,7 @@
     "heTranslit": "אִלְעַפוּ!",
     "sources": [
       "u03:checkpoint",
-      "u05.l5#13:dialogue",
+      "u05.l5#15:dialogue",
       "u05.l5#3:what_would_you_say",
       "u05:checkpoint"
     ]
@@ -9138,7 +9069,7 @@
     "ttsText": "كَرِيم أَال أَنَا رُحْت",
     "heTranslit": "כַּרִים אָאל: אַנַא רֻחְת",
     "sources": [
-      "u18.l4#12:tile_build"
+      "u18.l4#11:tile_build"
     ]
   },
   {
@@ -9183,7 +9114,7 @@
     "ttsText": "لَوْ سَمَحْت يَا كَرِيم، وِين إِصَّيْدَلِيِّه؟",
     "heTranslit": "לַו סַמַחְתּ יַא כַּרִים, וֵין אִצַּיְדַלִיֶּה?",
     "sources": [
-      "u05.l5#13:dialogue",
+      "u05.l5#15:dialogue",
       "u05:checkpoint"
     ]
   },
@@ -9193,8 +9124,7 @@
     "ttsText": "إِيمْتَا؟",
     "heTranslit": "אֵימְתַא?",
     "sources": [
-      "u08.l5#5:what_would_you_say",
-      "u11.l3#15:speak_respond"
+      "u11.l3#16:speak_respond"
     ]
   },
   {
@@ -9213,7 +9143,7 @@
     "ttsText": "أَنَا هُون لَأَنُّو بِدِّي أَهْوِه. وَإِنْتِ؟ شُو بِتِعْمِلِي؟",
     "heTranslit": "אַנַא הוֹן לַאַנּוּ בִּדִּי אַהְוֶה. וּאִנְתִ? שוּ בְתִעְמְלִי?",
     "sources": [
-      "u08.l5#13:dialogue"
+      "u08.l5#14:dialogue"
     ]
   },
   {
@@ -9222,9 +9152,8 @@
     "ttsText": "يُوم إِلْحَدّ",
     "heTranslit": "יוֹם אִלְחַדּ",
     "sources": [
-      "u11.l3#11:tile_build",
-      "u11.l3#7:tip_card",
-      "u11.l4#16:translate_select"
+      "u11.l3#10:tile_build",
+      "u11.l3#7:tip_card"
     ]
   },
   {
@@ -9314,8 +9243,8 @@
       "u08.l1#11:match_pairs",
       "u08.l1#12:match_pairs",
       "u08.l1#13:translate_select",
-      "u08.l2#14:what_would_you_say",
-      "u08.l5#10:speak_respond"
+      "u08.l2#15:say_he_to_ar",
+      "u08.l5#11:speak_respond"
     ]
   },
   {
@@ -9335,7 +9264,7 @@
     "sources": [
       "u10.l1#12:translate_select",
       "u10.l1#13:tile_build",
-      "u10.l2#16:what_would_you_say"
+      "u10.l2#16:say_he_to_ar"
     ]
   },
   {
@@ -9353,7 +9282,7 @@
     "ttsText": "رَاسِي بُوجَعْنِي.",
     "heTranslit": "רַאסִי בּוֹגַ'עְנִי.",
     "sources": [
-      "u16.l3#16:speak_respond"
+      "u16.l3#17:speak_respond"
     ]
   },
   {
@@ -9431,7 +9360,7 @@
     "ttsText": "بِدِّي أَرَوِّح.",
     "heTranslit": "בִּדִּי אַרַוֵּח.",
     "sources": [
-      "u14.l4#15:speak"
+      "u14.l4#16:speak"
     ]
   },
   {
@@ -9532,8 +9461,8 @@
       "lexicon:c.shu_hada",
       "u08.l1#11:match_pairs",
       "u08.l1#13:translate_select",
-      "u08.l2#14:what_would_you_say",
-      "u08.l5#11:speak_respond"
+      "u08.l2#11:say_he_to_ar",
+      "u08.l5#12:speak_respond"
     ]
   },
   {
@@ -9608,7 +9537,8 @@
     "ttsText": "إِحْنَا شُفْنَا حِيفَا",
     "heTranslit": "אִחְנַא שֻפְנַא חֵיפַא",
     "sources": [
-      "u18.l3#12:tile_build"
+      "u18.l3#10:tile_build",
+      "u18.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -9653,7 +9583,7 @@
     "ttsText": "فِي أَكِل؟",
     "heTranslit": "פִי אַכֶל?",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -9681,7 +9611,8 @@
     "heTranslit": "אִלְחַ'טּ מַשְׁע'וּל.",
     "sources": [
       "u15.l2#10:tile_build",
-      "u15.l3#16:speak_respond",
+      "u15.l3#17:speak_respond",
+      "u15.l5#7:say_he_to_ar",
       "u15.l6#1:translate_select"
     ]
   },
@@ -9691,7 +9622,7 @@
     "ttsText": "لِسَّا؟",
     "heTranslit": "לִסַּא?",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -9702,7 +9633,8 @@
     "sources": [
       "u06.l5#15:tile_build",
       "u06.l5#4:dialogue",
-      "u06:checkpoint"
+      "u06:checkpoint",
+      "u08.l5#6:say_he_to_ar"
     ]
   },
   {
@@ -9747,7 +9679,7 @@
     "ttsText": "إِسْمِهَا جُودِي!",
     "heTranslit": "אִסְמְהַא ג'וּדִי!",
     "sources": [
-      "u08.l5#13:dialogue"
+      "u08.l5#14:dialogue"
     ]
   },
   {
@@ -9757,7 +9689,7 @@
     "heTranslit": "שוּ נֻמְרִתַכּ?",
     "sources": [
       "lexicon:c.shu_numratak",
-      "u15.l2#15:what_would_you_say"
+      "u15.l2#16:what_would_you_say"
     ]
   },
   {
@@ -9766,8 +9698,7 @@
     "ttsText": "إِلْجُمْعَه",
     "heTranslit": "אִלְג'ֻמְעַה",
     "sources": [
-      "lexicon:w.eljum3a",
-      "u11.l4#18:type_translit"
+      "lexicon:w.eljum3a"
     ]
   },
   {
@@ -9795,7 +9726,7 @@
     "ttsText": "رَح أَرُوح عَلَا حِيفَا. رَح أَسْبَح.",
     "heTranslit": "רַח אַרוּח עַלַא חֵיפַא. רַח אַסְבַּח.",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -9805,7 +9736,8 @@
     "heTranslit": "אִסַּאעַה תַלַאתֶה וּנֻצּ",
     "sources": [
       "u11.l1#10:listen_select",
-      "u11.l1#13:tile_build"
+      "u11.l1#13:tile_build",
+      "u11.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -9814,7 +9746,7 @@
     "ttsText": "أَخُوي كِبِير. إِسْمُو دَانِي.",
     "heTranslit": "אַח'וּי כְּבִיר. אִסְמוֹ דַּאנִי.",
     "sources": [
-      "u07.l5#14:dialogue"
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -9845,15 +9777,6 @@
     ]
   },
   {
-    "key": "71211f5cc2ee032a",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "عِنْدِي عَصِير",
-    "heTranslit": "עִנְדִי עַצִיר",
-    "sources": [
-      "u06.l5#8:what_would_you_say"
-    ]
-  },
-  {
     "key": "718ca7372bd5fa7a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كِيف بَوْصَل لَصَّيْدَلِيِّه؟",
@@ -9877,16 +9800,7 @@
     "ttsText": "أَعْطِينِي كَمَان وَاحِد، لَوْ سَمَحْت.",
     "heTranslit": "אַעְטִינִי כַּמַאן וַאחֵד, לַו סַמַחְתּ.",
     "sources": [
-      "u10.l4#14:tile_build"
-    ]
-  },
-  {
-    "key": "721c681c599beffe",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِلْعَصِير غَالِي",
-    "heTranslit": "אִלְעַצִיר ע'ַאלִי",
-    "sources": [
-      "u06.l5#8:what_would_you_say"
+      "u10.l4#13:tile_build"
     ]
   },
   {
@@ -9907,7 +9821,7 @@
     "ttsText": "إِنْتِ مِتْجَوّزِه؟",
     "heTranslit": "אִנְתִ מִתְג'ַוְּזֶה?",
     "sources": [
-      "u07.l5#13:speak_respond"
+      "u07.l5#14:speak_respond"
     ]
   },
   {
@@ -9971,8 +9885,8 @@
     "ttsText": "أَه، أَنَا مِتْجَوّزِه",
     "heTranslit": "אַהּ, אַנַא מִתְג'ַוְּזֶה",
     "sources": [
-      "u07.l5#13:speak_respond",
-      "u07.l5#6:what_would_you_say"
+      "u07.l5#14:speak_respond",
+      "u07.l5#5:what_would_you_say"
     ]
   },
   {
@@ -10001,16 +9915,17 @@
     "ttsText": "هَاد أَخُوي وَهَاي أُخْتِي",
     "heTranslit": "הַאד אַח'וּי וּהַאי אֻח'ְתִי",
     "sources": [
-      "u07.l4#14:tile_build"
+      "u07.l4#13:tile_build",
+      "u14.l2#15:say_he_to_ar"
     ]
   },
   {
     "key": "739f2f6e8550a326",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بُكْرَا إِسَّبْت",
-    "heTranslit": "בֻּכְּרַא אִסַּבְּת",
+    "heTranslit": "בֻּכְּרַא אִסַּבְּת",
     "sources": [
-      "u11.l4#16:translate_select"
+      "u11.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -10038,8 +9953,8 @@
     "heTranslit": "שוּ בִּדַּכּ?",
     "sources": [
       "lexicon:c.shu_biddak",
-      "u03.l2#14:speak",
-      "u03.l5#9:speak_respond",
+      "u03.l2#15:speak",
+      "u03.l5#10:speak_respond",
       "u08.l1#7:tip_card",
       "u09.l1#12:translate_select"
     ]
@@ -10060,7 +9975,7 @@
     "ttsText": "أَنَا مَبْسُوطَه.",
     "heTranslit": "אַנַא מַבְּסוּטַה.",
     "sources": [
-      "u16.l3#13:tile_build",
+      "u16.l3#12:tile_build",
       "u16.l3#8:tip_card"
     ]
   },
@@ -10081,7 +9996,7 @@
     "sources": [
       "lexicon:c.sabah_ennoor",
       "u01.l3#13:tile_build",
-      "u01.l3#14:speak_respond",
+      "u01.l3#15:speak_respond",
       "u01.l3#5:tip_card",
       "u01.l3#8:match_pairs"
     ]
@@ -10093,15 +10008,6 @@
     "heTranslit": "בִּדְּהַא אַהְוֶה, עִנְדְהַא ג'ַוַּאל",
     "sources": [
       "u04.l4#3:tip_card"
-    ]
-  },
-  {
-    "key": "74f86385c9d56734",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "سَمِيرَه عِنْدِهَا جَوَّال",
-    "heTranslit": "סַמִירַה עִנְדְהַא ג'ַוַּאל",
-    "sources": [
-      "u04.l4#7:fill_gap"
     ]
   },
   {
@@ -10128,7 +10034,7 @@
     "ttsText": "أَهْلِين! أَنَا إِسْمِي دَنْيَال. تِشَرَّفْنَا.",
     "heTranslit": "אַהְלֵין! אַנַא אִסְמִי דַּנְיַאל. תְשַׁרַּפְנַא.",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -10146,8 +10052,7 @@
     "ttsText": "مِنِيحَه",
     "heTranslit": "מְנִיחַה",
     "sources": [
-      "lexicon:w.mneeh",
-      "u01.l2#9:type_translit"
+      "lexicon:w.mneeh"
     ]
   },
   {
@@ -10156,8 +10061,10 @@
     "ttsText": "مَا فِي مَكَان",
     "heTranslit": "מַא פִי מַכַּאן",
     "sources": [
-      "u04.l3#13:tile_build",
-      "u04.l5#9:what_would_you_say"
+      "u04.l3#12:tile_build",
+      "u04.l4#14:say_he_to_ar",
+      "u04.l5#7:what_would_you_say",
+      "u05.l3#13:say_he_to_ar"
     ]
   },
   {
@@ -10223,10 +10130,9 @@
     "ttsText": "شُكْرَن كِتِير!",
     "heTranslit": "שֻכְּרַן כְּתִיר!",
     "sources": [
-      "u03.l3#14:speak_respond",
-      "u03.l5#11:speak_respond",
-      "u03.l5#13:dialogue",
-      "u03.l5#4:what_would_you_say",
+      "u03.l3#16:speak_respond",
+      "u03.l5#12:speak_respond",
+      "u03.l5#15:dialogue",
       "u03:checkpoint",
       "u05.l5#3:what_would_you_say",
       "u09.l3#16:speak_respond"
@@ -10284,7 +10190,8 @@
     "ttsText": "بِدِّي أَرُوح بِلْبَاس.",
     "heTranslit": "בִּדִּי אַרוּח בִּלְבַּאס.",
     "sources": [
-      "u13.l1#14:tile_build"
+      "u13.l1#14:tile_build",
+      "u13.l2#14:say_he_to_ar"
     ]
   },
   {
@@ -10311,7 +10218,8 @@
     "ttsText": "رَح أَجِي إِسَّاعَه تَلَاتِه",
     "heTranslit": "רַח אַגִ'י אִסַּאעַה תַלַאתֶה",
     "sources": [
-      "u11.l4#15:speak"
+      "u11.l4#14:speak",
+      "u15.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -10367,8 +10275,8 @@
     "heTranslit": "בִּדִּי אַרַוֵּח הַלַּא.",
     "sources": [
       "u14.l4#12:tile_build",
-      "u14.l4#16:what_would_you_say",
-      "u14.l4#8:tip_card"
+      "u14.l4#8:tip_card",
+      "u14.l5#13:say_he_to_ar"
     ]
   },
   {
@@ -10386,8 +10294,7 @@
     "ttsText": "شُكْرَن كِتِير يَا كَرِيم!",
     "heTranslit": "שֻכְּרַן כְּתִיר יַא כַּרִים!",
     "sources": [
-      "u04.l5#6:what_would_you_say",
-      "u05.l5#13:dialogue",
+      "u05.l5#15:dialogue",
       "u05:checkpoint"
     ]
   },
@@ -10424,7 +10331,7 @@
     "ttsText": "هَلَّا عَم بَشْتِغِل",
     "heTranslit": "הַלַּא עַם בַּשְתְע'ֵל",
     "sources": [
-      "u12.l4#15:tile_build"
+      "u12.l4#14:tile_build"
     ]
   },
   {
@@ -10433,7 +10340,7 @@
     "ttsText": "لِيش رُحْت عِنْد إِدُّكْتُور؟",
     "heTranslit": "לֵיש רֻחְת עִנְד אִדֹּכְּתוֹר?",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -10455,22 +10362,12 @@
     ]
   },
   {
-    "key": "78d235098475d0a7",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "هَاد؟",
-    "heTranslit": "___ הַאד?",
-    "sources": [
-      "u08.l4#6:fill_gap"
-    ]
-  },
-  {
     "key": "78dedad47aa2ce56",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مِش رَايِح",
     "heTranslit": "מִש רַאיֵח",
     "sources": [
       "lexicon:c.mish_raayeh",
-      "u19.l3#16:translate_select",
       "u19.l3#7:tip_card"
     ]
   },
@@ -10511,15 +10408,6 @@
     ]
   },
   {
-    "key": "793cb5d063e612a7",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "أَه، عِنْدِي شَاحِن",
-    "heTranslit": "אַהּ, עִנְדִי שַאחֶן",
-    "sources": [
-      "u04.l5#5:what_would_you_say"
-    ]
-  },
-  {
     "key": "7954619033399103",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تِفَضَّل! إِلْمَحَطَّه مِش بَعِيد.",
@@ -10534,7 +10422,9 @@
     "ttsText": "مَا فِهِمْت، شُو يَعْنِي؟",
     "heTranslit": "מַא פְהִמְת, שוּ יַעְנִי?",
     "sources": [
-      "u08.l4#13:speak"
+      "u08.l4#14:speak",
+      "u08.l5#9:say_he_to_ar",
+      "u11.l4#18:say_he_to_ar"
     ]
   },
   {
@@ -10570,7 +10460,8 @@
     "ttsText": "وِين إِلْمَطْبَخ؟",
     "heTranslit": "וֵין אִלְמַטְבַּח'?",
     "sources": [
-      "u14.l1#14:tile_build"
+      "u14.l1#14:tile_build",
+      "u14.l2#13:say_he_to_ar"
     ]
   },
   {
@@ -10582,8 +10473,7 @@
       "lexicon:c.meen_hada",
       "u08.l1#11:match_pairs",
       "u08.l1#13:translate_select",
-      "u08.l2#14:what_would_you_say",
-      "u08.l5#5:what_would_you_say"
+      "u08.l4#8:say_he_to_ar"
     ]
   },
   {
@@ -10610,7 +10500,8 @@
     "ttsText": "لَمَّا شُفْت أَخُوي رُحْنَا عَلَا إِلْبَحْر.",
     "heTranslit": "לַמַּא שֻפְת אַח'וּי רֻחְנַא עַלַא אִלְבַּחְר.",
     "sources": [
-      "u24.l3#9:tile_build"
+      "u24.l3#9:tile_build",
+      "u24.l5#7:say_he_to_ar"
     ]
   },
   {
@@ -10684,7 +10575,7 @@
     "ttsText": "أَلَّه يِسَلْمِك!",
     "heTranslit": "אַלְלַה יְסַלְמִכּ!",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -10786,8 +10677,8 @@
     "ttsText": "أَنَا مِعَلِّم",
     "heTranslit": "אַנַא מְעַלֵּם",
     "sources": [
-      "u02.l4#11:tile_build",
-      "u02.l4#14:speak",
+      "u02.l4#12:tile_build",
+      "u02.l4#17:speak",
       "u02.l4#9:translate_select"
     ]
   },
@@ -10797,7 +10688,7 @@
     "ttsText": "نَاوْيِه أَرُوح عَلَا إِشُّغُول.",
     "heTranslit": "נַאוְיֶה אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
-      "u20.l3#16:what_would_you_say"
+      "u20.l3#15:what_would_you_say"
     ]
   },
   {
@@ -10816,9 +10707,9 @@
     "heTranslit": "מִן וֵין אִנְתַ?",
     "sources": [
       "lexicon:c.min_ween_inta",
-      "u02.l2#14:speak",
-      "u02.l3#14:speak_respond",
-      "u02.l5#10:speak_respond"
+      "u02.l2#16:speak",
+      "u02.l3#16:speak_respond",
+      "u02.l5#12:speak_respond"
     ]
   },
   {
@@ -10928,8 +10819,7 @@
     "ttsText": "أَدِّيش إِلْعَصِير؟",
     "heTranslit": "אַדֵּיש אִלְעַצִיר?",
     "sources": [
-      "u06.l2#7:tip_card",
-      "u06.l5#8:what_would_you_say"
+      "u06.l2#7:tip_card"
     ]
   },
   {
@@ -10965,7 +10855,9 @@
     "ttsText": "أَنَا مِهَنْدِس مِن تِل أَبِيب",
     "heTranslit": "אַנַא מְהַנְדֶס מִן תֵּל אַבִּיב",
     "sources": [
-      "u02.l4#12:tile_build"
+      "u02.l4#13:tile_build",
+      "u02.l5#8:say_he_to_ar",
+      "u12.l1#15:say_he_to_ar"
     ]
   },
   {
@@ -10994,7 +10886,7 @@
     "sources": [
       "lexicon:c.endak_wlad",
       "u07.l3#15:speak_respond",
-      "u07.l5#11:speak_respond"
+      "u07.l5#12:speak_respond"
     ]
   },
   {
@@ -11012,7 +10904,6 @@
     "ttsText": "إِفْتَحِي إِشُّبَاك.",
     "heTranslit": "אִפְתַּחִי אִשֻּׁבַּאכּ.",
     "sources": [
-      "u14.l2#14:what_would_you_say",
       "u14.l2#9:tile_build"
     ]
   },
@@ -11022,7 +10913,7 @@
     "ttsText": "إِلْمَكْتَب فِيه كُومْبِيُوطِر.",
     "heTranslit": "אִלְמַכְתַבּ פִיה כּוֹמְפְּיוּטֶר.",
     "sources": [
-      "u14.l5#10:what_would_you_say",
+      "u14.l5#12:what_would_you_say",
       "u14.l5#5:tip_card"
     ]
   },
@@ -11034,7 +10925,9 @@
     "sources": [
       "u03.l1#12:tile_build",
       "u03.l1#6:tip_card",
-      "u03.l5#9:speak_respond"
+      "u03.l2#14:say_he_to_ar",
+      "u03.l5#10:speak_respond",
+      "u16.l2#15:say_he_to_ar"
     ]
   },
   {
@@ -11043,7 +10936,7 @@
     "ttsText": "أَهْلِين! كِيفَك يَا أَبُو سَمِير؟",
     "heTranslit": "אַהְלֵין! כִּיפַכּ יַא אַבּוּ סַמִיר?",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -11071,7 +10964,7 @@
     "ttsText": "إِشَّارِع هُنَاك",
     "heTranslit": "אִשְׁשַארִע הֻנַאכּ",
     "sources": [
-      "u05.l4#11:tile_build"
+      "u05.l4#9:tile_build"
     ]
   },
   {
@@ -11080,7 +10973,7 @@
     "ttsText": "لَاأ، شُكْرَن. مَا بِدِّي سُكَر",
     "heTranslit": "לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר",
     "sources": [
-      "u03.l5#10:speak_respond",
+      "u03.l5#11:speak_respond",
       "u03:checkpoint"
     ]
   },
@@ -11092,18 +10985,7 @@
     "sources": [
       "lexicon:w.hallaq",
       "u08.l3#13:match_pairs",
-      "u08.l3#14:speak_respond",
-      "u08.l5#3:what_would_you_say",
-      "u11.l2#17:what_would_you_say"
-    ]
-  },
-  {
-    "key": "7fe62996f0ed17d6",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "بِيكْتُب",
-    "heTranslit": "בִּיכְּתֻבּ",
-    "sources": [
-      "u12.l4#17:translate_select"
+      "u08.l3#15:speak_respond"
     ]
   },
   {
@@ -11121,7 +11003,7 @@
     "ttsText": "كَرِيم فَتَح إِلْبَاب",
     "heTranslit": "כַּרִים פַתַח אִלְבַּאבּ",
     "sources": [
-      "u17.l5#9:what_would_you_say"
+      "u17.l5#11:what_would_you_say"
     ]
   },
   {
@@ -11149,8 +11031,7 @@
     "ttsText": "هِيك",
     "heTranslit": "הֵיכּ",
     "sources": [
-      "lexicon:w.hek",
-      "u08.l2#11:type_translit"
+      "lexicon:w.hek"
     ]
   },
   {
@@ -11186,7 +11067,8 @@
     "ttsText": "لَازِم أَشْتِغِل إِلْيُوم.",
     "heTranslit": "לַאזִם אַשְׁתְעֵ'ל אִלְיוֹם.",
     "sources": [
-      "u23.l1#14:tile_build"
+      "u23.l1#14:tile_build",
+      "u23.l2#9:say_he_to_ar"
     ]
   },
   {
@@ -11204,7 +11086,7 @@
     "ttsText": "أَكِيد! بُكْرَا إِصُّبْح رَح أَجِي، إِنْشَالَّه.",
     "heTranslit": "אַכִּיד! בֻּכְּרַא אִצֻּבְּח רַח אַגִ'י, אִנְשַאלְלַה.",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -11223,7 +11105,6 @@
     "heTranslit": "דֻוַּאר",
     "sources": [
       "lexicon:w.dawwar",
-      "u13.l4#14:translate_select",
       "u13.l5#5:tip_card"
     ]
   },
@@ -11243,15 +11124,6 @@
     "heTranslit": "גַ'איֶּה מִן אִנַּאצְרַה",
     "sources": [
       "u13.l2#8:tip_card"
-    ]
-  },
-  {
-    "key": "82e42fd6af408176",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "عِنْدِك طَاوْلِه؟",
-    "heTranslit": "עִנְדִכּ טַאוְלֶה?",
-    "sources": [
-      "u04.l5#4:what_would_you_say"
     ]
   },
   {
@@ -11343,7 +11215,7 @@
     "ttsText": "أَكَلْت.",
     "heTranslit": "אַכַלְת.",
     "sources": [
-      "u24.l3#14:speak_respond"
+      "u24.l3#15:speak_respond"
     ]
   },
   {
@@ -11379,7 +11251,8 @@
     "ttsText": "بُكْرَا إِلْمَسَا",
     "heTranslit": "בֻּכְּרַא אִלְמַסַא",
     "sources": [
-      "u11.l2#10:tile_build"
+      "u11.l2#10:tile_build",
+      "u11.l2#17:say_he_to_ar"
     ]
   },
   {
@@ -11456,7 +11329,8 @@
     "sources": [
       "lexicon:c.shu_ismak",
       "u02.l1#9:match_pairs",
-      "u02.l5#9:speak_respond"
+      "u02.l5#11:speak_respond",
+      "u07.l2#15:say_he_to_ar"
     ]
   },
   {
@@ -11581,7 +11455,7 @@
     "ttsText": "أَهْلَن وَسَهْلَن! كِيفِك؟",
     "heTranslit": "אַהְלַן וּסַהְלַן! כִּיפִכּ?",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -11590,7 +11464,7 @@
     "ttsText": "يِسْلَمُو. مَع إِسَّلَامِه!",
     "heTranslit": "יִסְלַמוּ. מַע אִסַּלַאמֶה!",
     "sources": [
-      "u01.l5#13:dialogue",
+      "u01.l5#16:dialogue",
       "u10.l5#3:dialogue",
       "u13.l5#8:dialogue"
     ]
@@ -11605,15 +11479,6 @@
     ]
   },
   {
-    "key": "875275bf9f52ee24",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "نَاوِي أَرُوح.",
-    "heTranslit": "נַאוִי אַרוּח.",
-    "sources": [
-      "u20.l3#17:translate_select"
-    ]
-  },
-  {
     "key": "878a964a74f13ec8",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِسَّاعَه وَحْدِه",
@@ -11621,7 +11486,6 @@
     "sources": [
       "u11.l1#12:translate_select",
       "u11.l1#7:tip_card",
-      "u11.l4#10:fill_gap",
       "u11.l5#8:what_would_you_say",
       "u11:grammarTip"
     ]
@@ -11731,7 +11595,7 @@
     "ttsText": "إِلْفِلْفِل زَاكِي. أَعْطِينِي فِلْفِل.",
     "heTranslit": "אִלְפִלְפִל זַאכִּי. אַעְטִינִי פִלְפִל.",
     "sources": [
-      "u10.l4#13:tile_build"
+      "u10.l4#12:tile_build"
     ]
   },
   {
@@ -11795,7 +11659,7 @@
     "heTranslit": "מִש נַאוְיֶה אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
       "u20.l3#10:tile_build",
-      "u20.l3#16:what_would_you_say"
+      "u20.l3#15:what_would_you_say"
     ]
   },
   {
@@ -11815,8 +11679,7 @@
     "ttsText": "مِنِيح",
     "heTranslit": "מְנִיח",
     "sources": [
-      "lexicon:w.mneeh",
-      "u01.l2#9:type_translit"
+      "lexicon:w.mneeh"
     ]
   },
   {
@@ -11834,8 +11697,10 @@
     "ttsText": "بِدِّي أَهْوِه هَلَّا",
     "heTranslit": "בִּדִּי אַהְוֶה הַלַּא",
     "sources": [
-      "u08.l3#10:tile_build",
-      "u08.l3#14:speak_respond"
+      "u08.l3#10:say_he_to_ar",
+      "u08.l3#15:speak_respond",
+      "u08.l3#8:tile_build",
+      "u11.l2#16:say_he_to_ar"
     ]
   },
   {
@@ -11871,7 +11736,8 @@
     "ttsText": "أَنَا جُوعَان. بِدِّي أَاكُول!",
     "heTranslit": "אַנַא ג'וּעַאן. בִּדִּי אַאכוֹל!",
     "sources": [
-      "u09.l1#13:tile_build"
+      "u09.l1#13:tile_build",
+      "u09.l2#15:say_he_to_ar"
     ]
   },
   {
@@ -11917,7 +11783,8 @@
     "ttsText": "بِدِّي أَشْرَب أَهْوِه مَع حَلِيب",
     "heTranslit": "בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיב",
     "sources": [
-      "u09.l2#14:speak"
+      "u09.l2#16:speak",
+      "u09.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -11974,9 +11841,10 @@
     "ttsText": "كَرِيم أَكَل حُمُّص",
     "heTranslit": "כַּרִים אַכַל חֻמֻּצ",
     "sources": [
-      "u17.l4#14:speak",
-      "u17.l4#15:speak_respond",
-      "u17.l4#7:tip_card"
+      "u17.l4#13:speak",
+      "u17.l4#16:speak_respond",
+      "u17.l4#7:tip_card",
+      "u17.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -11994,7 +11862,7 @@
     "ttsText": "مَا رُحْت عَلَا إِشُّغُول. إِلْبَاس مَا إِجَا.",
     "heTranslit": "מַא רֻחְת עַלַא אִשֻּׁע'וֹל. אִלְבַּאס מַא אִגַ'א.",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -12022,8 +11890,8 @@
     "heTranslit": "אַהּ, עִנְדִי",
     "sources": [
       "lexicon:c.ah_endi",
-      "u04.l2#14:speak_respond",
       "u04.l2#15:speak_respond",
+      "u04.l2#16:speak_respond",
       "u04.l5#15:speak_respond"
     ]
   },
@@ -12036,8 +11904,7 @@
       "lexicon:c.rah_arooh",
       "u20.l1#12:match_pairs",
       "u20.l1#17:what_would_you_say",
-      "u20.l1#7:tip_card",
-      "u20.l2#17:translate_select"
+      "u20.l1#7:tip_card"
     ]
   },
   {
@@ -12074,7 +11941,7 @@
     "ttsText": "جُودِي بِدّهَا عَصِير، وَإِنْتِ بِدِّك أَهْوِه. تَمَام!",
     "heTranslit": "ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתִ בִּדִּכּ אַהְוֶה. תַמַאם!",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -12083,7 +11950,7 @@
     "ttsText": "لَاأ، مَمْنُوع تَاكُول هُون. وَمَمْنُوع تِحْكِي بِتِّلِفُون كَمَان.",
     "heTranslit": "לַאא, מַמְנוּע תַאכוֹל הוֹן. וּמַמְנוּע תִּחְכִּי בִּתִּלִפוֹן כַּמַאן.",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -12110,8 +11977,7 @@
     "ttsText": "كَتَبْت",
     "heTranslit": "כַּתַבְּת",
     "sources": [
-      "lexicon:c.katabt",
-      "u17.l3#16:translate_select"
+      "lexicon:c.katabt"
     ]
   },
   {
@@ -12120,7 +11986,7 @@
     "ttsText": "رِنّ عَلَيّ بَعْدِين.",
     "heTranslit": "רִנּ עַלַיּ בַּעְדֵין.",
     "sources": [
-      "u15.l3#16:speak_respond"
+      "u15.l3#17:speak_respond"
     ]
   },
   {
@@ -12147,7 +12013,7 @@
     "ttsText": "غَالِي كِتِير!",
     "heTranslit": "ע'ַאלִי כְּתִיר!",
     "sources": [
-      "u06.l3#14:speak_respond",
+      "u06.l3#15:speak_respond",
       "u06.l5#5:speak_respond"
     ]
   },
@@ -12163,21 +12029,12 @@
     ]
   },
   {
-    "key": "8de981e10dd7d23a",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "أُخْتِي إِسْمِهَا لِيلَا",
-    "heTranslit": "אֻח'ְתִי אִסְמְהַא לֵילַא",
-    "sources": [
-      "u07.l4#7:fill_gap"
-    ]
-  },
-  {
     "key": "8e4be59a0c3dccaa",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "أَهْلِين! شُو صَار إِلْيُوم؟",
     "heTranslit": "אַהְלֵין! שוּ צַאר אִלְיוֹם?",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -12186,7 +12043,7 @@
     "ttsText": "أَه، مِش بَعِيد.",
     "heTranslit": "אַהּ, מִש בַּעִיד.",
     "sources": [
-      "u05.l5#13:dialogue",
+      "u05.l5#15:dialogue",
       "u05:checkpoint"
     ]
   },
@@ -12242,7 +12099,8 @@
     "ttsText": "إِلْوِلَاد شَاطْرِين.",
     "heTranslit": "אִלְוְלַאד שַאטְרִין.",
     "sources": [
-      "u21.l2#11:tile_build"
+      "u21.l2#11:tile_build",
+      "u21.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -12252,8 +12110,7 @@
     "heTranslit": "פִי טַאוְלֶה?",
     "sources": [
       "u04.l3#15:speak_respond",
-      "u04.l3#7:tile_build",
-      "u04.l5#4:what_would_you_say"
+      "u04.l3#5:tile_build"
     ]
   },
   {
@@ -12355,7 +12212,9 @@
     "ttsText": "إِلْعَصِير رِخِيص",
     "heTranslit": "אִלְעַצִיר רְח'ִיץ",
     "sources": [
-      "u06.l3#12:tile_build"
+      "u06.l3#11:tile_build",
+      "u06.l4#10:say_he_to_ar",
+      "u10.l3#12:say_he_to_ar"
     ]
   },
   {
@@ -12422,7 +12281,7 @@
     "ttsText": "سَمِيرَه مِتْأَخَّرَه.",
     "heTranslit": "סַמִירַה מִתְאַחַּ'רַה.",
     "sources": [
-      "u13.l4#13:speak"
+      "u13.l4#14:speak"
     ]
   },
   {
@@ -12431,8 +12290,8 @@
     "ttsText": "لِيش رُحْتِي عِنْد إِدُّكْتُور؟",
     "heTranslit": "לֵיש רֻחְתִי עִנְד אִדֹּכְּתוֹר?",
     "sources": [
-      "u24.l2#14:speak_respond",
-      "u24.l5#8:dialogue"
+      "u24.l2#15:speak_respond",
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -12495,7 +12354,7 @@
     "ttsText": "إِلْمِفْتَاح إِلُو.",
     "heTranslit": "אִלְמִפְתַאח אִלֹו.",
     "sources": [
-      "u14.l5#10:what_would_you_say"
+      "u14.l5#12:what_would_you_say"
     ]
   },
   {
@@ -12505,6 +12364,7 @@
     "heTranslit": "אִידִי בְּתוּגַ'עְנִי",
     "sources": [
       "u16.l2#11:fill_gap",
+      "u16.l2#13:say_he_to_ar",
       "u16.l2#7:tip_card",
       "u16.l2#9:tile_build",
       "u16:grammarTip"
@@ -12534,16 +12394,7 @@
     "ttsText": "أَخُوي مِتْجَوِّز",
     "heTranslit": "אַח'וּי מִתְג'ַוֵּז",
     "sources": [
-      "u07.l5#10:tile_build"
-    ]
-  },
-  {
-    "key": "92d9f1056646833f",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "مَا بِتِسْمَعْنِي.",
-    "heTranslit": "מַא בְּתִסְמַעְנִי.",
-    "sources": [
-      "u15.l4#16:translate_select"
+      "u07.l5#9:tile_build"
     ]
   },
   {
@@ -12561,7 +12412,7 @@
     "ttsText": "مُمْكِن إِلْإِتْنِين بَعْد إِظُّهْر؟",
     "heTranslit": "מֻמְכִּן אִלְאִתְנֵין בַּעְד אִטּ'ֻהְר?",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -12570,7 +12421,7 @@
     "ttsText": "تَمَام! أَنَا هُون. مَع إِسَّلَامِه!",
     "heTranslit": "תַמַאם! אַנַא הוֹן. מַע אִסַּלַאמֶה!",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -12580,7 +12431,8 @@
     "heTranslit": "מַסְמוּח אַאכוֹל הוֹן?",
     "sources": [
       "u23.l3#17:what_would_you_say",
-      "u23.l3#7:tip_card"
+      "u23.l3#7:tip_card",
+      "u23.l4#11:say_he_to_ar"
     ]
   },
   {
@@ -12589,7 +12441,7 @@
     "ttsText": "عِنْدَك وَأْت؟",
     "heTranslit": "עִנְדַכּ וַאְת?",
     "sources": [
-      "u04.l2#14:speak_respond"
+      "u04.l2#15:speak_respond"
     ]
   },
   {
@@ -12598,7 +12450,8 @@
     "ttsText": "أَنَا مِش كَسْلَانِه.",
     "heTranslit": "אַנַא מִש כַּסְלַאנֶה.",
     "sources": [
-      "u21.l2#12:speak"
+      "u21.l2#12:speak",
+      "u21.l4#9:say_he_to_ar"
     ]
   },
   {
@@ -12638,6 +12491,7 @@
       "u10.l3#14:speak",
       "u10.l3#15:speak_respond",
       "u10.l3#7:tip_card",
+      "u10.l4#16:say_he_to_ar",
       "u10.l5#6:what_would_you_say"
     ]
   },
@@ -12687,11 +12541,9 @@
     "sources": [
       "lexicon:c.leesh_la",
       "u08.l2#12:speak",
-      "u08.l2#14:what_would_you_say",
       "u08.l2#6:tip_card",
       "u08.l2#9:tile_build",
-      "u08.l5#3:what_would_you_say",
-      "u08.l5#5:what_would_you_say",
+      "u08.l4#11:say_he_to_ar",
       "u08:grammarTip"
     ]
   },
@@ -12710,7 +12562,7 @@
     "ttsText": "إِنْزَل مِن إِلْبَاس.",
     "heTranslit": "אִנְזַל מִן אִלְבַּאס.",
     "sources": [
-      "u13.l5#10:what_would_you_say"
+      "u13.l5#11:what_would_you_say"
     ]
   },
   {
@@ -12728,8 +12580,10 @@
     "ttsText": "وَأَنَا كَمَان مِن يَافَا",
     "heTranslit": "וּאַנַא כַּמַאן מִן יַאפַא",
     "sources": [
-      "u02.l3#13:tile_build",
-      "u02.l3#5:tip_card"
+      "u02.l3#14:tile_build",
+      "u02.l3#5:tip_card",
+      "u02.l5#10:say_he_to_ar",
+      "u07.l3#10:say_he_to_ar"
     ]
   },
   {
@@ -12750,15 +12604,6 @@
     "heTranslit": "עִנְדוֹ מַוְעֵד אִסַּאעַה תַלַאתֶה",
     "sources": [
       "u11.l6#1:translate_select"
-    ]
-  },
-  {
-    "key": "9537e0028ca60d7d",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "فِي شَاحِن؟",
-    "heTranslit": "פִי שַאחֶן?",
-    "sources": [
-      "u04.l5#6:what_would_you_say"
     ]
   },
   {
@@ -12897,7 +12742,7 @@
     "ttsText": "وَأَنَا كَمَان مِمَرِّضَه",
     "heTranslit": "וּאַנַא כַּמַאן מְמַרֵּצ'ַה",
     "sources": [
-      "u02.l4#13:tile_build"
+      "u02.l4#15:tile_build"
     ]
   },
   {
@@ -12933,7 +12778,7 @@
     "ttsText": "إِيمْتَا بِدِّك أَهْوِه يَا سَمِيرَه؟",
     "heTranslit": "אֵימְתַא בִּדִּכּ אַהְוֶה יַא סַמִירַה?",
     "sources": [
-      "u08.l3#9:tile_build"
+      "u08.l3#7:tile_build"
     ]
   },
   {
@@ -12991,10 +12836,10 @@
     "sources": [
       "lexicon:c.shu_ismak",
       "u02.l1#9:match_pairs",
-      "u02.l5#9:speak_respond",
+      "u02.l5#11:speak_respond",
+      "u07.l2#15:say_he_to_ar",
       "u07.l2#9:translate_select",
-      "u07.l3#14:what_would_you_say",
-      "u07.l5#7:what_would_you_say"
+      "u07.l3#14:what_would_you_say"
     ]
   },
   {
@@ -13003,7 +12848,7 @@
     "ttsText": "إِشَّرَف إِلْنَا! مِن وِين إِنْتِ؟",
     "heTranslit": "אִשַּׁרַף אִלְנַא! מִן וֵין אִנְתִ?",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -13034,7 +12879,8 @@
     "ttsText": "إِلْبَحْر أَحْلَا مِن إِشُّغُول.",
     "heTranslit": "אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.",
     "sources": [
-      "u21.l4#12:tile_build"
+      "u21.l4#12:tile_build",
+      "u21.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -13121,10 +12967,10 @@
       "lexicon:c.shu_bta3mal",
       "u08.l1#12:match_pairs",
       "u08.l1#13:translate_select",
-      "u08.l5#12:speak_respond",
+      "u08.l5#13:speak_respond",
       "u08:grammarTip",
       "u12.l1#12:translate_select",
-      "u12.l3#15:speak_respond",
+      "u12.l3#16:speak_respond",
       "u12.l5#9:what_would_you_say"
     ]
   },
@@ -13134,7 +12980,7 @@
     "ttsText": "بَعْد بُكْرَا رَح أَرَوِّح عَلَا إِلْبِيت.",
     "heTranslit": "בַּעְד בֻּכְּרַא רַח אַרַוֵּח עַלַא אִלְבֵּית.",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -13143,7 +12989,7 @@
     "ttsText": "أَنَا إِسْمِي سَمِيرَه!",
     "heTranslit": "אַנַא אִסְמִי סַמִירַה!",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -13161,7 +13007,8 @@
     "ttsText": "أَنَا أَكَلْت حُمُّص",
     "heTranslit": "אַנַא אַכַלְת חֻמֻּצ",
     "sources": [
-      "u17.l2#12:fill_gap"
+      "u17.l2#12:fill_gap",
+      "u17.l2#14:say_he_to_ar"
     ]
   },
   {
@@ -13201,7 +13048,8 @@
     "ttsText": "يَلَّا نِرُوح.",
     "heTranslit": "יַלַּא נְרוּח.",
     "sources": [
-      "u13.l4#11:tile_build"
+      "u13.l4#11:tile_build",
+      "u13.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -13231,9 +13079,8 @@
     "ttsText": "مَا عِنْدِي شَاحِن",
     "heTranslit": "מַא עִנְדִי שַאחֶן",
     "sources": [
-      "u04.l5#11:tile_build",
       "u04.l5#16:dialogue",
-      "u04.l5#6:what_would_you_say"
+      "u04.l5#9:tile_build"
     ]
   },
   {
@@ -13243,7 +13090,9 @@
     "heTranslit": "מַא עִנְדִי פַכֶּה",
     "sources": [
       "u04.l2#12:tile_build",
-      "u04.l2#7:tip_card"
+      "u04.l2#7:tip_card",
+      "u04.l3#14:say_he_to_ar",
+      "u06.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -13282,7 +13131,7 @@
     "ttsText": "بِدِّي طَاوْلِه، لَوْ سَمَحْت",
     "heTranslit": "בִּדִּי טַאוְלֶה, לַו סַמַחְתּ",
     "sources": [
-      "u04.l3#14:tile_build"
+      "u04.l3#13:tile_build"
     ]
   },
   {
@@ -13300,7 +13149,8 @@
     "ttsText": "رَح أَجِي يُوم إِلْجُمْعَه",
     "heTranslit": "רַח אַגִ'י יוֹם אִלְג'ֻמְעַה",
     "sources": [
-      "u11.l4#13:tile_build"
+      "u11.l4#12:tile_build",
+      "u11.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -13329,7 +13179,7 @@
     "sources": [
       "lexicon:c.addesh_elkeelo",
       "u10.l2#14:speak",
-      "u10.l2#16:what_would_you_say"
+      "u10.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -13356,7 +13206,7 @@
     "ttsText": "أَه، عِنْدِي جَوَّال",
     "heTranslit": "אַהּ, עִנְדִי ג'ַוַּאל",
     "sources": [
-      "u04.l5#13:speak_respond"
+      "u04.l5#12:speak_respond"
     ]
   },
   {
@@ -13374,7 +13224,7 @@
     "ttsText": "عِنْدِي تِسْعَطَعْش شِيكِل",
     "heTranslit": "עִנְדִי תִסְעַטַעְש שֵיכֶּל",
     "sources": [
-      "u06.l5#14:tile_build"
+      "u06.l5#13:tile_build"
     ]
   },
   {
@@ -13410,8 +13260,7 @@
     "ttsText": "إِسْمُو سَامِر",
     "heTranslit": "אִסְמוֹ סַאמֵר",
     "sources": [
-      "u07.l2#12:type_translit",
-      "u07.l4#13:tile_build"
+      "u07.l4#11:tile_build"
     ]
   },
   {
@@ -13457,7 +13306,8 @@
     "ttsText": "أَنَا جِيت مِن إِنَّاصْرَه",
     "heTranslit": "אַנַא גִ'ית מִן אִנַּאצְרַה",
     "sources": [
-      "u18.l2#12:speak"
+      "u18.l2#12:speak",
+      "u18.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -13475,7 +13325,7 @@
     "ttsText": "بِدَّك سُكَر؟",
     "heTranslit": "בִּדַּכּ סֻכַּר?",
     "sources": [
-      "u03.l5#10:speak_respond"
+      "u03.l5#11:speak_respond"
     ]
   },
   {
@@ -13512,7 +13362,7 @@
     "ttsText": "هُنَاك، شِمَال",
     "heTranslit": "הֻנַאכּ, שְמַאל",
     "sources": [
-      "u05.l5#9:speak_respond"
+      "u05.l5#11:speak_respond"
     ]
   },
   {
@@ -13531,7 +13381,7 @@
     "heTranslit": "אַהְלֵין! שוּ עְמִלְתִי מְבַּארֵח?",
     "sources": [
       "u17.l5#6:dialogue",
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -13558,16 +13408,7 @@
     "ttsText": "إِلْبَاب مِش أَسْوَد، لُونُو أَخْضَر.",
     "heTranslit": "אִלְבַּאבּ מִש אַסְוַד, לוֹנוֹ אַחְ'צַ'ר.",
     "sources": [
-      "u21.l3#14:translate_select"
-    ]
-  },
-  {
-    "key": "9ef10633036f1881",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "أَعْطِينِي كَمَان وَاحِد.",
-    "heTranslit": "אַעְטִינִי כַּמַאן וַאחֵד.",
-    "sources": [
-      "u10.l4#16:translate_select"
+      "u21.l3#6:tip_card"
     ]
   },
   {
@@ -13576,7 +13417,7 @@
     "ttsText": "عِنْدَك جَوَّال؟",
     "heTranslit": "עִנְדַכּ ג'ַוַּאל?",
     "sources": [
-      "u04.l5#13:speak_respond"
+      "u04.l5#12:speak_respond"
     ]
   },
   {
@@ -13652,7 +13493,7 @@
     "ttsText": "أَه، هَاد أَخُوي",
     "heTranslit": "אַהּ, הַאד אַח'וּי",
     "sources": [
-      "u07.l5#6:what_would_you_say"
+      "u07.l5#5:what_would_you_say"
     ]
   },
   {
@@ -13671,7 +13512,7 @@
     "heTranslit": "וֵין רַאיֵח?",
     "sources": [
       "lexicon:c.ween_raayeh",
-      "u13.l2#15:what_would_you_say",
+      "u13.l2#17:what_would_you_say",
       "u13.l2#8:tip_card"
     ]
   },
@@ -13756,10 +13597,10 @@
     "sources": [
       "lexicon:c.bahkiik_baadeen",
       "u15.l2#13:speak",
-      "u15.l2#15:what_would_you_say",
+      "u15.l2#16:what_would_you_say",
       "u15.l2#7:tip_card",
       "u15.l2#9:tile_build",
-      "u15.l4#16:translate_select",
+      "u15.l3#14:say_he_to_ar",
       "u15:grammarTip"
     ]
   },
@@ -13769,7 +13610,7 @@
     "ttsText": "مَع إِسَّلَامِه. تَمَام، أَهْلِين.",
     "heTranslit": "מַע אִסַּלַאמֶה. תַמַאם, אַהְלֵין.",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -13834,7 +13675,7 @@
     "ttsText": "تَمَام، إِنْشَالَّه. مَع إِسَّلَامِه!",
     "heTranslit": "תַמַאם, אִנְשַאלְלַה. מַע אִסַּלַאמֶה!",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -13853,7 +13694,7 @@
     "ttsText": "رُحْت لَأَنُّو عِنْدِي سُخُونِه.",
     "heTranslit": "רֻחְת לַאַנּוּ עִנְדִי סֻח'וּנֶה.",
     "sources": [
-      "u24.l2#14:speak_respond"
+      "u24.l2#15:speak_respond"
     ]
   },
   {
@@ -13923,7 +13764,7 @@
     "ttsText": "صَبَاح إِنُّور!",
     "heTranslit": "צַבַּאח אִנּוּר!",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -13932,7 +13773,7 @@
     "ttsText": "جَاي مِن حِيفَا.",
     "heTranslit": "גַ'אי מִן חֵיפַא.",
     "sources": [
-      "u13.l2#15:what_would_you_say"
+      "u13.l2#17:what_would_you_say"
     ]
   },
   {
@@ -14005,8 +13846,7 @@
     "ttsText": "طَاوْلِه",
     "heTranslit": "טַאוְלֶה",
     "sources": [
-      "lexicon:w.tawle",
-      "u04.l3#6:match_pairs"
+      "lexicon:w.tawle"
     ]
   },
   {
@@ -14025,7 +13865,7 @@
     "heTranslit": "שַבְעַאן",
     "sources": [
       "lexicon:w.shbaan",
-      "u09.l3#10:match_pairs"
+      "u09.l3#8:match_pairs"
     ]
   },
   {
@@ -14070,7 +13910,7 @@
     "ttsText": "أَه، بِدَوِّر عَلَا شَأَّه. بِدِّي شَأَّه كِبِيرِه.",
     "heTranslit": "אַהּ, בְּדַוֵּר עַלַא שַאַּה. בִּדִּי שַאַּה כְּבִירֶה.",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -14079,7 +13919,7 @@
     "ttsText": "مِن وِين إِنْتِ يَا سَمِيرَه؟",
     "heTranslit": "מִן וֵין אִנְתִ יַא סַמִירַה?",
     "sources": [
-      "u02.l2#13:tile_build"
+      "u02.l2#15:tile_build"
     ]
   },
   {
@@ -14111,7 +13951,8 @@
       "lexicon:c.ahlan_feek",
       "u01.l1#13:match_pairs",
       "u01.l4#10:translate_select",
-      "u01.l5#12:speak_respond"
+      "u01.l5#11:say_he_to_ar",
+      "u01.l5#15:speak_respond"
     ]
   },
   {
@@ -14150,9 +13991,9 @@
       "lexicon:c.mish_baeed",
       "u05.l4#14:speak",
       "u05.l4#3:tip_card",
-      "u05.l4#6:fill_gap",
-      "u05.l4#7:tile_build",
-      "u05.l5#11:speak_respond"
+      "u05.l4#4:fill_gap",
+      "u05.l4#5:tile_build",
+      "u05.l5#13:speak_respond"
     ]
   },
   {
@@ -14181,7 +14022,7 @@
     "sources": [
       "lexicon:w.dughri",
       "u05.l3#7:tip_card",
-      "u05.l5#10:speak_respond",
+      "u05.l5#12:speak_respond",
       "u05.l5#3:what_would_you_say"
     ]
   },
@@ -14193,15 +14034,6 @@
     "sources": [
       "lexicon:f.laazem_X",
       "lexicon:w.laazem"
-    ]
-  },
-  {
-    "key": "a80159c98418e336",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "بِدِّي أَاكُول سَلَطَه وَحُمُّص.",
-    "heTranslit": "בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ.",
-    "sources": [
-      "u09.l4#11:fill_gap"
     ]
   },
   {
@@ -14235,22 +14067,14 @@
     ]
   },
   {
-    "key": "a84098ca7f2f4000",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "نَاوِي أَاكُول.",
-    "heTranslit": "נַאוִי אַאכוֹל.",
-    "sources": [
-      "u20.l3#17:translate_select"
-    ]
-  },
-  {
     "key": "a8721001c2139185",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْجُمْعَه إِلِّي فَاتَت لِعِبْت رِيَاضَه",
     "heTranslit": "אִלְג'ֻמְעַה אִלִּי פַאתַת לְעִבְּת רִיַאצַ'ה",
     "sources": [
       "u17.l2#11:tile_build",
-      "u17.l2#7:tip_card"
+      "u17.l2#7:tip_card",
+      "u17.l3#16:say_he_to_ar"
     ]
   },
   {
@@ -14297,9 +14121,10 @@
     "heTranslit": "בַּחְכִּי עַרַבִּי שְוַיּ",
     "sources": [
       "u12.l2#13:speak",
-      "u12.l2#15:what_would_you_say",
+      "u12.l2#14:what_would_you_say",
       "u12.l2#7:tip_card",
-      "u12.l2#9:tile_build"
+      "u12.l2#9:tile_build",
+      "u12.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -14310,7 +14135,7 @@
     "sources": [
       "lexicon:c.ma_ba3ref",
       "u12.l2#12:match_pairs",
-      "u12.l2#15:what_would_you_say",
+      "u12.l2#14:what_would_you_say",
       "u12.l2#7:tip_card",
       "u12.l5#5:dialogue",
       "u12.l5#9:what_would_you_say",
@@ -14387,7 +14212,8 @@
     "ttsText": "إِسُّوأ هُنَاك",
     "heTranslit": "אִסּוּא הֻנַאכּ",
     "sources": [
-      "u05.l2#10:tile_build"
+      "u05.l2#9:tile_build",
+      "u05.l3#14:say_he_to_ar"
     ]
   },
   {
@@ -14479,7 +14305,7 @@
     "ttsText": "أَنَا زَعْلَانِه.",
     "heTranslit": "אַנַא זַעְלַאנֶה.",
     "sources": [
-      "u16.l3#11:listen_type"
+      "u16.l3#10:listen_type"
     ]
   },
   {
@@ -14515,8 +14341,7 @@
     "ttsText": "كَتَبْنَا",
     "heTranslit": "כַּתַבְּנַא",
     "sources": [
-      "lexicon:c.katabna",
-      "u17.l3#16:translate_select"
+      "lexicon:c.katabna"
     ]
   },
   {
@@ -14526,8 +14351,7 @@
     "heTranslit": "מַא פְהִמְת",
     "sources": [
       "lexicon:c.ma_fhimt",
-      "u08.l4#4:tip_card",
-      "u08.l5#3:what_would_you_say"
+      "u08.l4#4:tip_card"
     ]
   },
   {
@@ -14536,7 +14360,8 @@
     "ttsText": "هُوِّه رَاح عَلَا إِشُّغُول",
     "heTranslit": "הֻוֶּה רַאח עַלַא אִשֻּׁע'וֹל",
     "sources": [
-      "u18.l1#13:tile_build"
+      "u18.l1#13:tile_build",
+      "u18.l3#15:say_he_to_ar"
     ]
   },
   {
@@ -14564,7 +14389,7 @@
     "heTranslit": "מִש נַאוִי אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
       "u20.l3#10:tile_build",
-      "u20.l3#16:what_would_you_say"
+      "u20.l3#15:what_would_you_say"
     ]
   },
   {
@@ -14591,7 +14416,7 @@
     "ttsText": "وِشُو أَال إِدُّكْتُور؟",
     "heTranslit": "וְשוּ אָאל אִדֹּכְּתוֹר?",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -14643,8 +14468,7 @@
     "ttsText": "رِخِيص",
     "heTranslit": "רְח'ִיץ",
     "sources": [
-      "lexicon:w.rakhees",
-      "u06.l5#9:what_would_you_say"
+      "lexicon:w.rakhees"
     ]
   },
   {
@@ -14703,7 +14527,8 @@
     "heTranslit": "כַּרִים בִּדּוֹ אַהְוֶה",
     "sources": [
       "u03.l4#6:fill_gap",
-      "u03.l4#8:tile_build"
+      "u03.l4#8:tile_build",
+      "u12.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -14821,7 +14646,7 @@
     "ttsText": "بِدِّك شِي؟",
     "heTranslit": "בִּדִּכּ שִי?",
     "sources": [
-      "u03.l2#15:speak"
+      "u03.l2#16:speak"
     ]
   },
   {
@@ -14830,7 +14655,7 @@
     "ttsText": "لَمَّا جِيت نِمْت.",
     "heTranslit": "לַמַּא גִ'ית נִמְת.",
     "sources": [
-      "u24.l3#14:speak_respond"
+      "u24.l3#15:speak_respond"
     ]
   },
   {
@@ -14875,7 +14700,7 @@
     "ttsText": "أَنَا شَبْعَانِه. إِلْأَكِل زَاكِي كِتِير!",
     "heTranslit": "אַנַא שַבְעַאנֶה. אִלְאַכֶל זַאכִּי כְּתִיר!",
     "sources": [
-      "u09.l3#13:tile_build"
+      "u09.l3#11:tile_build"
     ]
   },
   {
@@ -14893,7 +14718,7 @@
     "ttsText": "سَمِيرَه شَاطْرِه",
     "heTranslit": "סַמִירַה שַאטְרֶה",
     "sources": [
-      "u21.l2#17:fill_gap"
+      "u21.l2#8:tip_card"
     ]
   },
   {
@@ -14912,7 +14737,7 @@
     "heTranslit": "לִסַּא",
     "sources": [
       "lexicon:c.lissa",
-      "u19.l4#15:what_would_you_say",
+      "u19.l4#16:what_would_you_say",
       "u19.l4#6:tip_card"
     ]
   },
@@ -14932,7 +14757,8 @@
     "ttsText": "شَعْرِهَا طَوِيل.",
     "heTranslit": "שַעְרְהַא טַוִיל.",
     "sources": [
-      "u21.l1#13:tile_build"
+      "u21.l1#13:tile_build",
+      "u21.l2#17:say_he_to_ar"
     ]
   },
   {
@@ -14982,7 +14808,7 @@
       "lexicon:c.ah_fi",
       "u04.l1#12:what_would_you_say",
       "u04.l3#15:speak_respond",
-      "u04.l5#9:what_would_you_say"
+      "u04.l5#7:what_would_you_say"
     ]
   },
   {
@@ -14991,7 +14817,7 @@
     "ttsText": "إِلْأُسْبُوع إِلْجَاي فِي إِصِّيف. شُو نَاوِي؟",
     "heTranslit": "אִלְאֻסְבּוּע אִלְגַ'אי פִי אִצֵּיף. שוּ נַאוִי?",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -15019,9 +14845,10 @@
     "ttsText": "دِغْرِي، وَبَعْدِين يَمِين",
     "heTranslit": "דְע'רִי, וּבַּעְדֵין יַמִין",
     "sources": [
-      "u05.l3#12:tile_build",
-      "u05.l3#14:speak_respond",
-      "u05.l5#10:speak_respond"
+      "u05.l3#10:tile_build",
+      "u05.l3#15:speak_respond",
+      "u05.l5#12:speak_respond",
+      "u06.l2#15:say_he_to_ar"
     ]
   },
   {
@@ -15066,7 +14893,8 @@
     "ttsText": "أَنَا مِش رَايْحَه.",
     "heTranslit": "אַנַא מִש רַאיְחַה.",
     "sources": [
-      "u19.l3#12:tile_build"
+      "u19.l3#12:tile_build",
+      "u19.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -15093,7 +14921,7 @@
     "ttsText": "أَهْلَن وَسَهْلَن! كِيفَك؟",
     "heTranslit": "אַהְלַן וּסַהְלַן! כִּיפַכּ?",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -15102,7 +14930,7 @@
     "ttsText": "إِنْزِلِي مِن إِلْبَاس.",
     "heTranslit": "אִנְזְלִי מִן אִלְבַּאס.",
     "sources": [
-      "u13.l3#13:tile_build"
+      "u13.l3#11:tile_build"
     ]
   },
   {
@@ -15112,8 +14940,7 @@
     "heTranslit": "מַא בִּסְמַעַכּ.",
     "sources": [
       "u15.l4#12:tile_build",
-      "u15.l4#15:speak",
-      "u15.l4#16:translate_select",
+      "u15.l4#16:speak",
       "u15.l4#8:tip_card"
     ]
   },
@@ -15141,10 +14968,11 @@
     "ttsText": "بِلْعَب رِيَاضَه",
     "heTranslit": "בִּלְעַב רִיַאצַ'ה",
     "sources": [
-      "u12.l3#11:tile_build",
-      "u12.l3#14:speak",
-      "u12.l3#15:speak_respond",
+      "u12.l3#10:tile_build",
+      "u12.l3#15:speak",
+      "u12.l3#16:speak_respond",
       "u12.l3#7:tip_card",
+      "u12.l5#11:say_he_to_ar",
       "u12.l5#9:what_would_you_say"
     ]
   },
@@ -15154,7 +14982,7 @@
     "ttsText": "أَهْلِين! شُو بِدَّك؟",
     "heTranslit": "אַהְלֵין! שוּ בִּדַּכּ?",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -15214,6 +15042,7 @@
       "u16.l2#14:what_would_you_say",
       "u16.l2#7:tip_card",
       "u16.l2#8:tile_build",
+      "u16.l3#14:say_he_to_ar",
       "u16.l4#10:fill_gap",
       "u16.l4#9:tip_card",
       "u16:grammarTip"
@@ -15243,7 +15072,7 @@
     "ttsText": "نِمْت.",
     "heTranslit": "נִמְת.",
     "sources": [
-      "u24.l3#14:speak_respond"
+      "u24.l3#15:speak_respond"
     ]
   },
   {
@@ -15281,8 +15110,7 @@
     "heTranslit": "אִנְגְּלִיזִי",
     "sources": [
       "lexicon:w.inglizi",
-      "u12.l2#12:match_pairs",
-      "u12.l2#14:type_translit"
+      "u12.l2#12:match_pairs"
     ]
   },
   {
@@ -15328,7 +15156,7 @@
     "ttsText": "تَمَام. مُمْكِن إِلْحَدّ إِصُّبْح؟",
     "heTranslit": "תַמַאם. מֻמְכִּן אִלְחַדּ אִצֻּבְּח?",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -15375,7 +15203,6 @@
     "heTranslit": "רַח נְרוּח",
     "sources": [
       "lexicon:c.rah_nrooh",
-      "u20.l2#17:translate_select",
       "u20.l2#7:tip_card"
     ]
   },
@@ -15386,8 +15213,7 @@
     "heTranslit": "מַא בְּרוּח",
     "sources": [
       "lexicon:c.ma_brooh",
-      "u19.l2#7:tip_card",
-      "u19.l3#16:translate_select"
+      "u19.l2#7:tip_card"
     ]
   },
   {
@@ -15396,7 +15222,7 @@
     "ttsText": "هِيِّه إِجَت مِن إِلْبِيت.",
     "heTranslit": "הִיֶּה אִגַ'ת מִן אִלְבֵּית.",
     "sources": [
-      "u18.l2#14:what_would_you_say"
+      "u18.l2#15:what_would_you_say"
     ]
   },
   {
@@ -15406,7 +15232,7 @@
     "heTranslit": "אִסַּאעַה תִנְתֵין",
     "sources": [
       "u11.l1#12:translate_select",
-      "u11.l4#11:fill_gap"
+      "u11.l4#10:fill_gap"
     ]
   },
   {
@@ -15430,9 +15256,10 @@
     "ttsText": "أَنَا تَعْبَان.",
     "heTranslit": "אַנַא תַּעְבַּאן.",
     "sources": [
-      "u16.l3#12:tile_build",
+      "u16.l3#11:tile_build",
       "u16.l3#15:speak",
       "u16.l3#8:tip_card",
+      "u16.l5#10:say_he_to_ar",
       "u16:grammarTip"
     ]
   },
@@ -15482,8 +15309,8 @@
     "heTranslit": "סַכֵּר אִלְבַּאבּ.",
     "sources": [
       "u14.l2#11:fill_gap",
-      "u14.l2#14:what_would_you_say",
-      "u14.l2#8:tile_build"
+      "u14.l2#8:tile_build",
+      "u14.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -15505,22 +15332,12 @@
     ]
   },
   {
-    "key": "b533e02497c0eba1",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "أَخُوي إِسْمُو سَامِر",
-    "heTranslit": "אַח'וּי אִסְמוֹ סַאמֵר",
-    "sources": [
-      "u07.l4#6:fill_gap"
-    ]
-  },
-  {
     "key": "b534b49e4ef0df12",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "كَتَبُو",
     "heTranslit": "כַּתַבּוּ",
     "sources": [
-      "lexicon:c.katabu",
-      "u17.l3#16:translate_select"
+      "lexicon:c.katabu"
     ]
   },
   {
@@ -15565,7 +15382,7 @@
     "ttsText": "إِلْبَاس مَا إِجَا. وِأَنَا لِسَّا مَا أَكَلْت.",
     "heTranslit": "אִלְבַּאס מַא אִגַ'א. וְאַנַא לִסַּא מַא אַכַלְת.",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -15574,7 +15391,7 @@
     "ttsText": "أَنَا شَبْعَان. إِلْأَكِل زَاكِي كِتِير!",
     "heTranslit": "אַנַא שַבְעַאן. אִלְאַכֶל זַאכִּי כְּתִיר!",
     "sources": [
-      "u09.l3#13:tile_build"
+      "u09.l3#11:tile_build"
     ]
   },
   {
@@ -15670,21 +15487,12 @@
     ]
   },
   {
-    "key": "b71d5c97f8c58072",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "بِتِكْتُب",
-    "heTranslit": "בְּתִכְּתֻבּ",
-    "sources": [
-      "u12.l4#17:translate_select"
-    ]
-  },
-  {
     "key": "b7216c14d4c5d7b2",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "عِنْدَك فَكِه؟",
     "heTranslit": "עִנְדַכּ פַכֶּה?",
     "sources": [
-      "u04.l2#15:speak_respond"
+      "u04.l2#16:speak_respond"
     ]
   },
   {
@@ -15775,7 +15583,7 @@
     "ttsText": "أَهْلِين! بِدِّك شَأَّه فِي حِيفَا؟",
     "heTranslit": "אַהְלֵין! בִּדִּכּ שַאַּה פִי חֵיפַא?",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -15794,7 +15602,8 @@
     "ttsText": "لَاأ، شُكْرَن. مَا بِدِّي شِي",
     "heTranslit": "לַאא, שֻכְּרַן. מַא בִּדִּי שִי",
     "sources": [
-      "u03.l5#7:tile_build"
+      "u03.l5#6:tile_build",
+      "u09.l1#15:say_he_to_ar"
     ]
   },
   {
@@ -15813,8 +15622,8 @@
     "ttsText": "عِنْدِي فِلُوس",
     "heTranslit": "עִנְדִי פְלוּס",
     "sources": [
-      "u06.l3#11:tile_build",
-      "u06.l5#9:what_would_you_say"
+      "u06.l3#10:tile_build",
+      "u06.l4#13:say_he_to_ar"
     ]
   },
   {
@@ -15832,7 +15641,7 @@
     "ttsText": "إِيمْتَا بِدِّك أَهْوِه؟",
     "heTranslit": "אֵימְתַא בִּדִּכּ אַהְוֶה?",
     "sources": [
-      "u08.l3#14:speak_respond"
+      "u08.l3#15:speak_respond"
     ]
   },
   {
@@ -15841,8 +15650,9 @@
     "ttsText": "أَنَا مِن إِنَّاصْرَه",
     "heTranslit": "אַנַא מִן אִנַּאצְרַה",
     "sources": [
-      "u02.l2#12:speak",
-      "u02.l2#9:translate_select"
+      "u02.l2#13:speak",
+      "u02.l2#9:translate_select",
+      "u02.l3#12:say_he_to_ar"
     ]
   },
   {
@@ -15871,7 +15681,9 @@
     "sources": [
       "u03.l3#11:tile_build",
       "u03.l3#5:tip_card",
-      "u03.l5#12:speak_respond"
+      "u03.l4#14:say_he_to_ar",
+      "u03.l5#14:speak_respond",
+      "u05.l5#6:say_he_to_ar"
     ]
   },
   {
@@ -15954,8 +15766,7 @@
     "ttsText": "إِلْمِفْتَاح فِي إِلْخَزَانِه.",
     "heTranslit": "אִלְמִפְתַאח פִי אִלְחַ'זַאנֶה.",
     "sources": [
-      "u14.l2#10:tile_build",
-      "u14.l2#14:what_would_you_say"
+      "u14.l2#10:tile_build"
     ]
   },
   {
@@ -15968,15 +15779,6 @@
     ]
   },
   {
-    "key": "ba84971a19dc2f44",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "أَدِّيش عِشْرِين؟",
-    "heTranslit": "אַדֵּיש עִשְׁרִין?",
-    "sources": [
-      "u06.l5#10:what_would_you_say"
-    ]
-  },
-  {
     "key": "ba92a8f873e6af9a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَدِّيش إِلْأَهْوِه؟",
@@ -15984,11 +15786,12 @@
     "sources": [
       "u06.l2#7:tip_card",
       "u06.l2#8:tile_build",
-      "u06.l4#9:fill_gap",
-      "u06.l5#11:tile_build",
+      "u06.l3#12:say_he_to_ar",
       "u06.l5#4:dialogue",
+      "u06.l5#8:tile_build",
       "u06:checkpoint",
-      "u06:grammarTip"
+      "u06:grammarTip",
+      "u10.l1#15:say_he_to_ar"
     ]
   },
   {
@@ -16191,7 +15994,7 @@
     "ttsText": "أَنَا إِسْمِي دَنْيَالَه",
     "heTranslit": "אַנַא אִסְמִי דַּנְיַאלַה",
     "sources": [
-      "u02.l5#9:speak_respond",
+      "u02.l5#11:speak_respond",
       "u02:checkpoint"
     ]
   },
@@ -16211,8 +16014,7 @@
     "ttsText": "كَتَبْتِي",
     "heTranslit": "כַּתַבְּתִי",
     "sources": [
-      "lexicon:c.katabti",
-      "u17.l3#16:translate_select"
+      "lexicon:c.katabti"
     ]
   },
   {
@@ -16287,7 +16089,7 @@
     "ttsText": "إِلْجَوَّال مَعِك؟",
     "heTranslit": "אִלְגַ'וַּאל מַעִכּ?",
     "sources": [
-      "u14.l3#15:tile_build"
+      "u14.l3#14:tile_build"
     ]
   },
   {
@@ -16323,8 +16125,7 @@
       "u01.l5#8:what_would_you_say",
       "u02.l1#14:what_would_you_say",
       "u02.l5#3:what_would_you_say",
-      "u03.l1#13:match_pairs",
-      "u03.l5#4:what_would_you_say"
+      "u03.l1#13:match_pairs"
     ]
   },
   {
@@ -16342,16 +16143,8 @@
     "ttsText": "أَنَا جُوعَانِه. بِدِّي أَاكُول!",
     "heTranslit": "אַנַא ג'וּעַאנֶה. בִּדִּי אַאכוֹל!",
     "sources": [
-      "u09.l1#13:tile_build"
-    ]
-  },
-  {
-    "key": "be1b6335bb0538d1",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "بَحِب إِلْأَهْوِه",
-    "heTranslit": "בַּחִבּ אִלְאַהְוֶה",
-    "sources": [
-      "u09.l4#13:translate_select"
+      "u09.l1#13:tile_build",
+      "u09.l2#15:say_he_to_ar"
     ]
   },
   {
@@ -16379,8 +16172,7 @@
     "heTranslit": "שוּ יַעְנִי ___?",
     "sources": [
       "lexicon:c.shu_yaani",
-      "u08.l5#4:what_would_you_say",
-      "u08.l5#5:what_would_you_say"
+      "u08.l5#3:what_would_you_say"
     ]
   },
   {
@@ -16398,7 +16190,7 @@
     "ttsText": "لِيش رُحْت عِنْد إِدُّكْتُور؟",
     "heTranslit": "לֵיש רֻחְת עִנְד אִדֹּכְּתוֹר?",
     "sources": [
-      "u24.l2#14:speak_respond"
+      "u24.l2#15:speak_respond"
     ]
   },
   {
@@ -16408,7 +16200,7 @@
     "heTranslit": "לֵיש ___?",
     "sources": [
       "lexicon:f.leesh_X",
-      "u08.l5#4:what_would_you_say"
+      "u08.l5#3:what_would_you_say"
     ]
   },
   {
@@ -16508,7 +16300,7 @@
     "ttsText": "مَع إِسَّلَامِه يَا سَمِيرَه!",
     "heTranslit": "מַע אִסַּלַאמֶה יַא סַמִירַה!",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -16564,7 +16356,7 @@
     "ttsText": "بَحِب إِلَّحْم مَع إِتُّوم",
     "heTranslit": "בַּחִבּ אִלַּחְם מַע אִתּוּם",
     "sources": [
-      "u09.l4#15:tile_build"
+      "u09.l4#13:tile_build"
     ]
   },
   {
@@ -16586,21 +16378,12 @@
     ]
   },
   {
-    "key": "c0a165f4c31e29be",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِلْيُوم إِلْجُمْعَه",
-    "heTranslit": "אִלְיוֹם אִלְג'ֻמְעַה",
-    "sources": [
-      "u11.l4#16:translate_select"
-    ]
-  },
-  {
     "key": "c0c817aba1abc8ca",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِشُّغُول عَلَيّ",
     "heTranslit": "אִשֻּׁע'וֹל עַלַיּ",
     "sources": [
-      "u14.l3#12:fill_gap"
+      "u14.l3#11:fill_gap"
     ]
   },
   {
@@ -16609,7 +16392,7 @@
     "ttsText": "رُحْت عَشَّان أَشُوف أَخُوي.",
     "heTranslit": "רֻחְת עַשַּׁאן אַשׁוּף אַח'וּי.",
     "sources": [
-      "u24.l2#13:speak"
+      "u24.l2#14:speak"
     ]
   },
   {
@@ -16672,9 +16455,10 @@
     "ttsText": "أَنَا تَعْبَانِه.",
     "heTranslit": "אַנַא תַּעְבַּאנֶה.",
     "sources": [
-      "u16.l3#12:tile_build",
+      "u16.l3#11:tile_build",
       "u16.l3#15:speak",
       "u16.l3#8:tip_card",
+      "u16.l5#10:say_he_to_ar",
       "u16:grammarTip"
     ]
   },
@@ -16685,7 +16469,8 @@
     "heTranslit": "תַמַאם, אִלְחַמְדִלְלַה",
     "sources": [
       "u01.l2#13:tile_build",
-      "u08.l5#10:speak_respond"
+      "u01.l2#16:say_he_to_ar",
+      "u08.l5#11:speak_respond"
     ]
   },
   {
@@ -16694,7 +16479,7 @@
     "ttsText": "إِبْعَتْلِي إِرِّسَالِه.",
     "heTranslit": "אִבְּעַתְלִי אִרִּסַאלֶה.",
     "sources": [
-      "u15.l3#13:tile_build"
+      "u15.l3#12:tile_build"
     ]
   },
   {
@@ -16703,9 +16488,8 @@
     "ttsText": "مَا فِي طَاوْلِه",
     "heTranslit": "מַא פִי טַאוְלֶה",
     "sources": [
-      "u04.l3#10:translate_select",
-      "u04.l3#11:tile_build",
-      "u04.l5#4:what_would_you_say"
+      "u04.l3#7:translate_select",
+      "u04.l3#9:tile_build"
     ]
   },
   {
@@ -16742,6 +16526,7 @@
     "heTranslit": "שוּ אִסְמִכּ?",
     "sources": [
       "u02.l1#12:tile_build",
+      "u02.l4#14:say_he_to_ar",
       "u02.l5#5:what_would_you_say",
       "u08.l1#7:tip_card"
     ]
@@ -16834,7 +16619,8 @@
     "ttsText": "بِدِّي شَاحِن، لَوْ سَمَحْت",
     "heTranslit": "בִּדִּי שַאחֶן, לַו סַמַחְתּ",
     "sources": [
-      "u04.l5#10:tile_build"
+      "u04.l5#8:tile_build",
+      "u15.l4#17:say_he_to_ar"
     ]
   },
   {
@@ -16870,7 +16656,8 @@
     "ttsText": "هَاد إِبْنِي",
     "heTranslit": "הַאד אִבְּנִי",
     "sources": [
-      "u07.l3#12:tile_build"
+      "u07.l3#11:tile_build",
+      "u07.l5#7:say_he_to_ar"
     ]
   },
   {
@@ -16898,7 +16685,8 @@
     "ttsText": "إِحْنَا رَح نِرُوح سَوَا.",
     "heTranslit": "אִחְנַא רַח נְרוּח סַוַא.",
     "sources": [
-      "u20.l2#9:tile_build"
+      "u20.l2#9:tile_build",
+      "u20.l4#8:say_he_to_ar"
     ]
   },
   {
@@ -16907,7 +16695,7 @@
     "ttsText": "أَلَّه يِسَلْمَك!",
     "heTranslit": "אַלְלַה יְסַלְמַכּ!",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -16946,7 +16734,6 @@
       "lexicon:f.keelo_X",
       "lexicon:w.keelo",
       "u10.l1#11:match_pairs",
-      "u10.l2#15:type_translit",
       "u10.l2#7:tip_card"
     ]
   },
@@ -16956,7 +16743,8 @@
     "ttsText": "عِنْدِي تِلِفُون",
     "heTranslit": "עִנְדִי תִלִפוֹן",
     "sources": [
-      "u04.l5#7:tile_build"
+      "u04.l5#4:tile_build",
+      "u12.l5#12:say_he_to_ar"
     ]
   },
   {
@@ -16965,8 +16753,8 @@
     "ttsText": "وَأْإِف هُون، لَوْ سَمَحْت.",
     "heTranslit": "וַאְאֵף הוֹן, לַו סַמַחְתּ.",
     "sources": [
-      "u13.l3#16:speak_respond",
-      "u13.l5#10:what_would_you_say"
+      "u13.l3#17:speak_respond",
+      "u13.l5#11:what_would_you_say"
     ]
   },
   {
@@ -17162,7 +16950,7 @@
     "ttsText": "لَاأ، مَا عِنْدِي فَكِه",
     "heTranslit": "לַאא, מַא עִנְדִי פַכֶּה",
     "sources": [
-      "u04.l2#15:speak_respond"
+      "u04.l2#16:speak_respond"
     ]
   },
   {
@@ -17192,8 +16980,7 @@
     "ttsText": "نَاوْيِه أَسْبَح.",
     "heTranslit": "נַאוְיֶה אַסְבַּח.",
     "sources": [
-      "u20.l3#14:speak_respond",
-      "u20.l3#17:translate_select"
+      "u20.l3#14:speak_respond"
     ]
   },
   {
@@ -17211,7 +16998,7 @@
     "ttsText": "مَرْحَبَا! أَنَا إِسْمِي سَمِيرَه. شُو إِسْمِك؟",
     "heTranslit": "מַרְחַבַּא! אַנַא אִסְמִי סַמִירַה. שוּ אִסְמִכּ?",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -17221,8 +17008,9 @@
     "heTranslit": "מַסַא אִלְח'ֵיר",
     "sources": [
       "lexicon:c.masa_elkheer",
-      "u01.l3#10:tile_build",
-      "u01.l3#8:match_pairs"
+      "u01.l3#8:match_pairs",
+      "u01.l3#9:tile_build",
+      "u01.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -17231,11 +17019,12 @@
     "ttsText": "أَرِيب مِن هُون؟",
     "heTranslit": "אַרִיב מִן הוֹן?",
     "sources": [
-      "u05.l4#15:speak",
-      "u05.l4#8:tile_build",
-      "u05.l5#11:speak_respond",
-      "u05.l5#13:dialogue",
-      "u05:checkpoint"
+      "u05.l4#15:say_he_to_ar",
+      "u05.l4#6:tile_build",
+      "u05.l5#13:speak_respond",
+      "u05.l5#15:dialogue",
+      "u05:checkpoint",
+      "u13.l3#12:say_he_to_ar"
     ]
   },
   {
@@ -17255,7 +17044,7 @@
     "heTranslit": "עִנַבּ",
     "sources": [
       "lexicon:w.enab",
-      "u09.l3#10:match_pairs"
+      "u09.l3#8:match_pairs"
     ]
   },
   {
@@ -17264,7 +17053,7 @@
     "ttsText": "أَنَا طَالِبِه",
     "heTranslit": "אַנַא טַאלִבֶה",
     "sources": [
-      "u02.l3#12:tile_build",
+      "u02.l3#13:tile_build",
       "u02.l5#4:what_would_you_say"
     ]
   },
@@ -17286,7 +17075,8 @@
       "lexicon:c.meen_ma3i",
       "u15.l1#14:translate_select",
       "u15.l1#16:tile_build",
-      "u15.l2#15:what_would_you_say"
+      "u15.l2#14:say_he_to_ar",
+      "u15.l2#16:what_would_you_say"
     ]
   },
   {
@@ -17322,7 +17112,8 @@
     "ttsText": "وَإِنْتَ يَا كَرِيم؟",
     "heTranslit": "וּאִנְתַ יַא כַּרִים?",
     "sources": [
-      "u01.l4#11:tile_build"
+      "u01.l4#11:tile_build",
+      "u02.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -17405,7 +17196,8 @@
     "heTranslit": "מַא פִי וַאי פַאי",
     "sources": [
       "u04.l1#11:translate_select",
-      "u04.l4#12:tile_build"
+      "u04.l4#12:tile_build",
+      "u15.l2#15:say_he_to_ar"
     ]
   },
   {
@@ -17414,7 +17206,8 @@
     "ttsText": "بِدِّي أَاكُول سَلَطَه وَحُمُّص",
     "heTranslit": "בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ",
     "sources": [
-      "u09.l2#12:tile_build"
+      "u09.l2#12:tile_build",
+      "u10.l2#15:say_he_to_ar"
     ]
   },
   {
@@ -17433,7 +17226,8 @@
     "heTranslit": "אִלְבֵּית אַזְרַא, וְאִלְבַּאבּ אַסְוַד.",
     "sources": [
       "u21.l3#13:listen_select",
-      "u21.l3#8:tile_build"
+      "u21.l3#8:tile_build",
+      "u21.l4#10:say_he_to_ar"
     ]
   },
   {
@@ -17451,7 +17245,7 @@
     "ttsText": "لَاأ، مَمْنُوع تَاكْلِي هُون. وَمَمْنُوع تِحْكِي بِتِّلِفُون كَمَان.",
     "heTranslit": "לַאא, מַמְנוּע תַאכְלִי הוֹן. וּמַמְנוּע תִּחְכִּי בִּתִּלִפוֹן כַּמַאן.",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -17487,7 +17281,7 @@
     "ttsText": "وَأْإِف هُون.",
     "heTranslit": "וַאְאֵף הוֹן.",
     "sources": [
-      "u13.l3#16:speak_respond"
+      "u13.l3#17:speak_respond"
     ]
   },
   {
@@ -17496,9 +17290,11 @@
     "ttsText": "أَنَا مِن إِلْأُدْس",
     "heTranslit": "אַנַא מִן אִלְאֻדְס",
     "sources": [
-      "u02.l3#14:speak_respond",
+      "u02.l3#16:speak_respond",
       "u02.l3#9:tile_build",
-      "u02.l5#10:speak_respond"
+      "u02.l4#11:say_he_to_ar",
+      "u02.l5#12:speak_respond",
+      "u03.l4#12:say_he_to_ar"
     ]
   },
   {
@@ -17516,7 +17312,7 @@
     "ttsText": "يَلَّا، بِكَبِي.",
     "heTranslit": "יַלַּא, בִּכַּפִּי.",
     "sources": [
-      "u10.l3#10:tile_build"
+      "u10.l3#8:tile_build"
     ]
   },
   {
@@ -17611,8 +17407,8 @@
     "ttsText": "لَأَنُّو عِنْدِي سُخُونِه.",
     "heTranslit": "לַאַנּוּ עִנְדִי סֻח'וּנֶה.",
     "sources": [
-      "u24.l2#14:speak_respond",
-      "u24.l5#8:dialogue"
+      "u24.l2#15:speak_respond",
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -17621,7 +17417,7 @@
     "ttsText": "أَال لَازِم أَرْتَاح. وَبَعْد مَا رِجِعْت عَلَا إِلْبِيت نِمْت.",
     "heTranslit": "אָאל לַאזִם אַרְתַּאח. וּבַּעְד מַא רְגִ'עְת עַלַא אִלְבֵּית נִמְת.",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -17649,10 +17445,10 @@
     "heTranslit": "יִסְלַמוּ",
     "sources": [
       "lexicon:c.yislamo",
-      "u01.l5#11:speak_respond",
+      "u01.l5#13:speak_respond",
       "u01.l5#3:tip_card",
       "u01.l5#8:what_would_you_say",
-      "u03.l5#12:speak_respond"
+      "u03.l5#14:speak_respond"
     ]
   },
   {
@@ -17670,7 +17466,7 @@
     "ttsText": "شُو عِمِلْتِي لَمَّا جِيتِي عَلَا إِلْبِيت؟",
     "heTranslit": "שוּ עְמִלְתִי לַמַּא גִ'יתִי עַלַא אִלְבֵּית?",
     "sources": [
-      "u24.l3#14:speak_respond"
+      "u24.l3#15:speak_respond"
     ]
   },
   {
@@ -17706,7 +17502,8 @@
     "ttsText": "أَنَا مِش كَسْلَان.",
     "heTranslit": "אַנַא מִש כַּסְלַאן.",
     "sources": [
-      "u21.l2#12:speak"
+      "u21.l2#12:speak",
+      "u21.l4#9:say_he_to_ar"
     ]
   },
   {
@@ -17715,7 +17512,7 @@
     "ttsText": "بِدِّي أَاكُول رُزّ وَلَحْم",
     "heTranslit": "בִּדִּי אַאכוֹל רֻזּ וּלַחְם",
     "sources": [
-      "u09.l3#12:tile_build"
+      "u09.l3#10:tile_build"
     ]
   },
   {
@@ -17736,7 +17533,8 @@
     "ttsText": "لُونُو أَحْمَر.",
     "heTranslit": "לוֹנוֹ אַחְמַר.",
     "sources": [
-      "u21.l3#7:tile_build"
+      "u21.l3#7:tile_build",
+      "u21.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -17782,7 +17580,7 @@
     "ttsText": "نَاوِي أَرُوح عَلَا عَكَا. مِش رَح أَرُوح عَلَا إِشُّغُول.",
     "heTranslit": "נַאוִי אַרוּח עַלַא עַכַּא. מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -17849,7 +17647,8 @@
     "sources": [
       "lexicon:c.mudtarr_arooh",
       "u23.l4#15:speak",
-      "u23.l4#8:tip_card"
+      "u23.l4#8:tip_card",
+      "u23.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -17877,7 +17676,9 @@
     "ttsText": "أَنَا مِهَنْدِسِه مِن تِل أَبِيب",
     "heTranslit": "אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב",
     "sources": [
-      "u02.l4#12:tile_build"
+      "u02.l4#13:tile_build",
+      "u02.l5#8:say_he_to_ar",
+      "u12.l1#15:say_he_to_ar"
     ]
   },
   {
@@ -17930,30 +17731,12 @@
     ]
   },
   {
-    "key": "d241bcc42bb31407",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "وَبَعْدِين يَمِين",
-    "heTranslit": "וּבַּעְדֵין יַמִין",
-    "sources": [
-      "u05.l5#4:what_would_you_say"
-    ]
-  },
-  {
     "key": "d25fdf75d8a3e50a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "شُوف إِصُّورَه.",
     "heTranslit": "שוּף אִצּוּרַה.",
     "sources": [
-      "u15.l5#7:tile_build"
-    ]
-  },
-  {
-    "key": "d2603e20f3ae2a17",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِسْتَنَّا شِوَيّ.",
-    "heTranslit": "אִסְתַנַּא שְוַיּ.",
-    "sources": [
-      "u10.l4#16:translate_select"
+      "u15.l5#8:tile_build"
     ]
   },
   {
@@ -17962,8 +17745,7 @@
     "ttsText": "لَاأ، مَا عِنْدِي شَاحِن",
     "heTranslit": "לַאא, מַא עִנְדִי שַאחֶן",
     "sources": [
-      "u04.l5#15:speak_respond",
-      "u04.l5#5:what_would_you_say"
+      "u04.l5#15:speak_respond"
     ]
   },
   {
@@ -17981,8 +17763,7 @@
     "ttsText": "إِسَّيَّارَه حَمْرَا.",
     "heTranslit": "אִסַּיַּארַה חַמְרַא.",
     "sources": [
-      "u21.l3#10:speak",
-      "u21.l3#14:translate_select"
+      "u21.l3#10:speak"
     ]
   },
   {
@@ -18011,7 +17792,7 @@
     "ttsText": "يَلَّا نِشُوف!",
     "heTranslit": "יַלַּא נְשׁוּף!",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -18029,7 +17810,7 @@
     "ttsText": "أَهْلِين! شُو بِدِّك؟",
     "heTranslit": "אַהְלֵין! שוּ בִּדִּכּ?",
     "sources": [
-      "u23.l5#10:dialogue"
+      "u23.l5#13:dialogue"
     ]
   },
   {
@@ -18038,7 +17819,8 @@
     "ttsText": "رُحْت عَلَا إِلْبَحْر عَشَّان أَسْبَح.",
     "heTranslit": "רֻחְת עַלַא אִלְבַּחְר עַשַּׁאן אַסְבַּח.",
     "sources": [
-      "u24.l2#10:tile_build"
+      "u24.l2#10:tile_build",
+      "u24.l4#14:say_he_to_ar"
     ]
   },
   {
@@ -18047,7 +17829,7 @@
     "ttsText": "فِي كُرْسِي؟",
     "heTranslit": "פִי כֻּרְסִי?",
     "sources": [
-      "u04.l3#10:translate_select"
+      "u04.l3#7:translate_select"
     ]
   },
   {
@@ -18137,10 +17919,11 @@
     "ttsText": "عِنْدَك شَاحِن؟",
     "heTranslit": "עִנְדַכּ שַאחֶן?",
     "sources": [
-      "u04.l4#10:tile_build",
+      "u04.l4#9:tile_build",
       "u04.l5#15:speak_respond",
       "u04.l5#16:dialogue",
-      "u04:checkpoint"
+      "u04:checkpoint",
+      "u14.l3#17:say_he_to_ar"
     ]
   },
   {
@@ -18149,7 +17932,7 @@
     "ttsText": "أَنَا طَالِب",
     "heTranslit": "אַנַא טַאלִב",
     "sources": [
-      "u02.l3#12:tile_build",
+      "u02.l3#13:tile_build",
       "u02.l5#4:what_would_you_say",
       "u02:grammarTip"
     ]
@@ -18199,12 +17982,11 @@
       "u03.l1#11:tile_build",
       "u03.l1#14:speak",
       "u03.l1#6:tip_card",
-      "u03.l5#4:what_would_you_say",
-      "u03.l5#9:speak_respond",
+      "u03.l5#10:speak_respond",
       "u03:grammarTip",
       "u04.l1#12:what_would_you_say",
-      "u08.l5#12:speak_respond",
-      "u09.l4#13:translate_select"
+      "u06.l2#12:say_he_to_ar",
+      "u08.l5#13:speak_respond"
     ]
   },
   {
@@ -18232,7 +18014,7 @@
     "ttsText": "إِيمْتَا بِدَّك أَهْوِه؟",
     "heTranslit": "אֵימְתַא בִּדַּכּ אַהְוֶה?",
     "sources": [
-      "u08.l3#14:speak_respond"
+      "u08.l3#15:speak_respond"
     ]
   },
   {
@@ -18260,7 +18042,7 @@
     "heTranslit": "חִלוּ",
     "sources": [
       "lexicon:w.helw",
-      "u09.l3#10:match_pairs"
+      "u09.l3#8:match_pairs"
     ]
   },
   {
@@ -18326,7 +18108,8 @@
     "heTranslit": "בַּאְדַר אַגִ'י בֻּכְּרַא.",
     "sources": [
       "u23.l2#14:speak",
-      "u23.l2#17:what_would_you_say"
+      "u23.l2#17:what_would_you_say",
+      "u23.l5#8:say_he_to_ar"
     ]
   },
   {
@@ -18335,7 +18118,7 @@
     "ttsText": "نَاوْيِه أَرُوح عَلَا عَكَا. مِش رَح أَرُوح عَلَا إِشُّغُول.",
     "heTranslit": "נַאוְיֶה אַרוּח עַלַא עַכַּא. מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -18354,7 +18137,7 @@
     "ttsText": "عِنْدِي شَاحِن",
     "heTranslit": "עִנְדִי שַאחֶן",
     "sources": [
-      "u04.l3#12:tile_build"
+      "u04.l3#10:tile_build"
     ]
   },
   {
@@ -18363,7 +18146,8 @@
     "ttsText": "إِبْعَتْلِي إِنُّمْرَه.",
     "heTranslit": "אִבְּעַתְלִי אִנֻּמְרַה.",
     "sources": [
-      "u15.l3#12:tile_build",
+      "u15.l3#11:tile_build",
+      "u15.l5#9:say_he_to_ar",
       "u15:grammarTip"
     ]
   },
@@ -18373,7 +18157,7 @@
     "ttsText": "عِنْدِي وَلَد وَبِنْت",
     "heTranslit": "עִנְדִי וַלַד וּבִּנְת",
     "sources": [
-      "u07.l3#11:tile_build"
+      "u07.l3#9:tile_build"
     ]
   },
   {
@@ -18394,7 +18178,7 @@
     "ttsText": "عِنْدِي شَأَّه جدِيدِه. فِيهَا غُرْفِه كِبِيرِه وِسَالُون وَبَلْكُونِه.",
     "heTranslit": "עִנְדִי שַאַּה ג'דִידֶה. פִיהַא ע'ֻרְפֶה כְּבִירֶה וְסַאלוֹן וּבַלְכּוֹנֶה.",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -18412,8 +18196,7 @@
     "ttsText": "شَاحِن",
     "heTranslit": "שַאחֶן",
     "sources": [
-      "lexicon:w.shahen",
-      "u04.l3#6:match_pairs"
+      "lexicon:w.shahen"
     ]
   },
   {
@@ -18426,21 +18209,13 @@
     ]
   },
   {
-    "key": "d807d9d60f62721e",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِحْنَا مِنِكْتُب",
-    "heTranslit": "אִחְנַא מְנִכְּתֻבּ",
-    "sources": [
-      "u12.l4#12:fill_gap"
-    ]
-  },
-  {
     "key": "d80e0693d278fbf4",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "هَاد إِلْبِيت أَدِيم، وِهَاي إِسَّيَّارَه جدِيدِه.",
     "heTranslit": "הַאד אִלְבֵּית אַדִים, וְהַאי אִסַּיַּארַה ג'דִידֶה.",
     "sources": [
-      "u21.l1#14:tile_build"
+      "u21.l1#14:tile_build",
+      "u21.l3#15:say_he_to_ar"
     ]
   },
   {
@@ -18469,7 +18244,7 @@
     "ttsText": "لَاأ. مَرْحَبَا. وَإِنْتَ؟",
     "heTranslit": "לַאא. מַרְחַבַּא. וּאִנְתַ?",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -18478,7 +18253,7 @@
     "ttsText": "إِسْمُو سَامِر. أَخُوي كِبِير. وَأَخُوكِي؟ شُو إِسْمُو؟",
     "heTranslit": "אִסְמוֹ סַאמֵר. אַח'וּי כְּבִיר. וּאַח'וּכִּי? שוּ אִסְמוֹ?",
     "sources": [
-      "u07.l5#14:dialogue"
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -18490,27 +18265,19 @@
       "lexicon:c.maa_issalame",
       "u01.l1#10:match_pairs",
       "u01.l1#12:translate_select",
+      "u01.l2#12:say_he_to_ar",
       "u01.l2#14:what_would_you_say",
       "u01.l4#10:translate_select",
+      "u01.l5#10:what_would_you_say",
       "u01.l5#3:tip_card",
       "u01.l5#8:what_would_you_say",
-      "u01.l5#9:what_would_you_say",
       "u01:checkpoint",
       "u02.l1#13:match_pairs",
       "u02.l1#14:what_would_you_say",
       "u02.l5#3:what_would_you_say",
       "u02.l5#4:what_would_you_say",
-      "u03.l2#11:what_would_you_say",
+      "u03.l2#10:what_would_you_say",
       "u03.l5#2:what_would_you_say"
-    ]
-  },
-  {
-    "key": "d879ba9d1e90db18",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِلْمِفْتَاح مَعِي",
-    "heTranslit": "אִלְמִפְתַאח מַעִי",
-    "sources": [
-      "u14.l3#10:fill_gap"
     ]
   },
   {
@@ -18519,7 +18286,7 @@
     "ttsText": "مَاشَالَّه! شُو إِسْم بِنْتَك؟",
     "heTranslit": "מַאשַאלְלַה! שוּ אִסְם בִּנְתַכּ?",
     "sources": [
-      "u07.l5#14:dialogue"
+      "u07.l5#15:dialogue"
     ]
   },
   {
@@ -18532,21 +18299,11 @@
     ]
   },
   {
-    "key": "d8b8d0d7abecdd4c",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِسْتَنِّي شِوَيّ يَا سَمِيرَه.",
-    "heTranslit": "אִסְתַנִּי שְוַיּ יַא סַמִירַה.",
-    "sources": [
-      "u10.l4#10:fill_gap"
-    ]
-  },
-  {
     "key": "d8ce839ac38e6214",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَنَا شُفْت إِلْبَاس",
     "heTranslit": "אַנַא שֻפְת אִלְבַּאס",
     "sources": [
-      "u18.l3#10:fill_gap",
       "u18.l3#16:translate_select"
     ]
   },
@@ -18571,7 +18328,8 @@
       "u01.l1#13:match_pairs",
       "u01.l1#7:tip_card",
       "u01.l2#14:what_would_you_say",
-      "u01.l5#12:speak_respond"
+      "u01.l3#14:say_he_to_ar",
+      "u01.l5#15:speak_respond"
     ]
   },
   {
@@ -18598,7 +18356,7 @@
     "ttsText": "بِدِّي تَزْكَرَه.",
     "heTranslit": "בִּדִּי תַזְכַּרַה.",
     "sources": [
-      "u13.l5#10:what_would_you_say"
+      "u13.l5#11:what_would_you_say"
     ]
   },
   {
@@ -18616,7 +18374,8 @@
     "ttsText": "عِنْدِهَا فَكِه",
     "heTranslit": "עִנְדְהַא פַכֶּה",
     "sources": [
-      "u04.l4#13:tile_build"
+      "u04.l4#13:tile_build",
+      "u04.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -18625,7 +18384,7 @@
     "ttsText": "بَعْد بُكْرَا؟",
     "heTranslit": "בַּעְד בֻּכְּרַא?",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -18653,7 +18412,6 @@
     "heTranslit": "מִש רַח אַרוּח",
     "sources": [
       "u19.l3#10:fill_gap",
-      "u19.l3#16:translate_select",
       "u19.l3#7:tip_card"
     ]
   },
@@ -18673,7 +18431,8 @@
     "heTranslit": "אַהְלַן פִיכִּי",
     "sources": [
       "lexicon:c.ahlan_feek",
-      "u01.l1#13:match_pairs"
+      "u01.l1#13:match_pairs",
+      "u01.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -18757,7 +18516,7 @@
     "ttsText": "كَرِيم طَبَخ غَدَا",
     "heTranslit": "כַּרִים טַבַּח' ע'ַדַא",
     "sources": [
-      "u17.l4#15:speak_respond"
+      "u17.l4#16:speak_respond"
     ]
   },
   {
@@ -18775,7 +18534,7 @@
     "ttsText": "إِلْبَاس فِي إِلْمَحَطَّه. إِلْبَاس رَايِح عَلَا حِيفَا.",
     "heTranslit": "אִלְבַּאס פִי אִלְמַחַטַּה. אִלְבַּאס רַאיֵח עַלַא חֵיפַא.",
     "sources": [
-      "u13.l5#12:tile_build_he"
+      "u13.l5#14:tile_build_he"
     ]
   },
   {
@@ -18804,7 +18563,8 @@
     "sources": [
       "u05.l1#13:translate_select",
       "u05.l1#14:what_would_you_say",
-      "u05.l1#16:speak"
+      "u05.l1#16:speak",
+      "u05.l2#14:say_he_to_ar"
     ]
   },
   {
@@ -18822,7 +18582,7 @@
     "ttsText": "إِسْتَنِّي شِوَيّ.",
     "heTranslit": "אִסְתַנִּי שְוַיּ.",
     "sources": [
-      "u10.l4#15:speak"
+      "u10.l4#14:speak"
     ]
   },
   {
@@ -18840,8 +18600,7 @@
     "ttsText": "أَنَا هُون",
     "heTranslit": "אַנַא הוֹן",
     "sources": [
-      "u05.l1#14:what_would_you_say",
-      "u05.l5#4:what_would_you_say"
+      "u05.l1#14:what_would_you_say"
     ]
   },
   {
@@ -18859,7 +18618,7 @@
     "ttsText": "إِشَّرَف إِلْنَا! مِن وِين إِنْتَ؟",
     "heTranslit": "אִשַּׁרַף אִלְנַא! מִן וֵין אִנְתַ?",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -18887,7 +18646,7 @@
     "heTranslit": "זַאכִּי",
     "sources": [
       "lexicon:w.zaaki",
-      "u09.l3#10:match_pairs"
+      "u09.l3#8:match_pairs"
     ]
   },
   {
@@ -18896,7 +18655,8 @@
     "ttsText": "بِدِّي أَهْوِه، مَا بِدِّي سُكَر",
     "heTranslit": "בִּדִּי אַהְוֶה, מַא בִּדִּי סֻכַּר",
     "sources": [
-      "u03.l4#14:speak"
+      "u03.l4#17:speak",
+      "u09.l4#16:say_he_to_ar"
     ]
   },
   {
@@ -18905,7 +18665,8 @@
     "ttsText": "بِدِّي أَاكُول بِيض وَخُبْز",
     "heTranslit": "בִּדִּי אַאכוֹל בֵּיצ' וּח'ֻבְּז",
     "sources": [
-      "u09.l2#11:tile_build"
+      "u09.l2#11:tile_build",
+      "u09.l3#13:say_he_to_ar"
     ]
   },
   {
@@ -18933,7 +18694,7 @@
     "heTranslit": "שוּ בִּדִּכּ?",
     "sources": [
       "lexicon:c.shu_biddak",
-      "u03.l5#9:speak_respond"
+      "u03.l5#10:speak_respond"
     ]
   },
   {
@@ -18942,7 +18703,8 @@
     "ttsText": "أَرِيب مِن حِيفَا",
     "heTranslit": "אַרִיב מִן חֵיפַא",
     "sources": [
-      "u05.l1#15:tile_build"
+      "u05.l1#15:tile_build",
+      "u11.l1#15:say_he_to_ar"
     ]
   },
   {
@@ -18952,9 +18714,9 @@
     "heTranslit": "בִּדִּי אַרְתַּאח",
     "sources": [
       "lexicon:c.biddi_artah",
+      "u16.l5#11:what_would_you_say",
       "u16.l5#5:tip_card",
-      "u16.l5#8:tile_build",
-      "u16.l5#9:what_would_you_say"
+      "u16.l5#9:tile_build"
     ]
   },
   {
@@ -18963,7 +18725,7 @@
     "ttsText": "صَبَاح إِنُّور! بِدِّي أَهْوِه، لَوْ سَمَحْت.",
     "heTranslit": "צַבַּאח אִנּוּר! בִּדִּי אַהְוֶה, לַו סַמַחְתּ.",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -19028,9 +18790,9 @@
     "heTranslit": "בִּדִּי אַשׁוּף דֹּכְּתוֹר",
     "sources": [
       "lexicon:c.biddi_ashoof_doktor",
+      "u16.l5#11:what_would_you_say",
       "u16.l5#5:tip_card",
-      "u16.l5#7:tile_build",
-      "u16.l5#9:what_would_you_say"
+      "u16.l5#7:tile_build"
     ]
   },
   {
@@ -19077,7 +18839,8 @@
     "heTranslit": "עִנְדִי מַוְעֵד יוֹם אִלְח'ַמִיס",
     "sources": [
       "u11.l5#4:tip_card",
-      "u11.l5#6:tile_build"
+      "u11.l5#6:tile_build",
+      "u14.l4#17:say_he_to_ar"
     ]
   },
   {
@@ -19086,7 +18849,7 @@
     "ttsText": "أَنَا زَعْلَان.",
     "heTranslit": "אַנַא זַעְלַאן.",
     "sources": [
-      "u16.l3#11:listen_type"
+      "u16.l3#10:listen_type"
     ]
   },
   {
@@ -19124,7 +18887,7 @@
     "ttsText": "مِنِيح، إِلْحَمْدِلَّه. وَإِنْتِ يَا جُودِي؟",
     "heTranslit": "מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתִ יַא ג'וּדִי?",
     "sources": [
-      "u08.l5#9:tile_build"
+      "u08.l5#8:tile_build"
     ]
   },
   {
@@ -19151,7 +18914,7 @@
     "ttsText": "سَاعْتِين؟ لَاأ، إِسَّاعَه تَلَاتِه",
     "heTranslit": "סַאעְתֵין? לַאא, אִסַּאעַה תַלַאתֶה",
     "sources": [
-      "u11.l4#14:tile_build"
+      "u11.l4#13:tile_build"
     ]
   },
   {
@@ -19206,7 +18969,7 @@
     "ttsText": "وِين إِلْبَنْك؟ مِش بَعِيد",
     "heTranslit": "וֵין אִלְבַּנְכּ? מִש בַּעִיד",
     "sources": [
-      "u05.l4#10:tile_build"
+      "u05.l4#8:tile_build"
     ]
   },
   {
@@ -19269,7 +19032,7 @@
     "ttsText": "بِدِّك أَهْوِه يَا سَمِيرَه؟",
     "heTranslit": "בִּדִּכּ אַהְוֶה יַא סַמִירַה?",
     "sources": [
-      "u03.l5#5:tile_build"
+      "u03.l5#4:tile_build"
     ]
   },
   {
@@ -19306,7 +19069,7 @@
     "ttsText": "عِنْدِي سُخُونِه.",
     "heTranslit": "עִנְדִי סֻח'וּנֶה.",
     "sources": [
-      "u24.l2#14:speak_respond"
+      "u24.l2#15:speak_respond"
     ]
   },
   {
@@ -19315,8 +19078,7 @@
     "ttsText": "نَاوِي أَسْبَح.",
     "heTranslit": "נַאוִי אַסְבַּח.",
     "sources": [
-      "u20.l3#14:speak_respond",
-      "u20.l3#17:translate_select"
+      "u20.l3#14:speak_respond"
     ]
   },
   {
@@ -19325,7 +19087,8 @@
     "ttsText": "وَأَنَا كَمَان مِن عَكَا",
     "heTranslit": "וּאַנַא כַּמַאן מִן עַכַּא",
     "sources": [
-      "u02.l5#7:tile_build"
+      "u02.l5#7:tile_build",
+      "u03.l3#12:say_he_to_ar"
     ]
   },
   {
@@ -19343,7 +19106,7 @@
     "ttsText": "أَخُوي كِبِير. إِسْمُو دَانِي",
     "heTranslit": "אַח'וּי כְּבִיר. אִסְמוֹ דַּאנִי",
     "sources": [
-      "u07.l5#12:speak_respond"
+      "u07.l5#13:speak_respond"
     ]
   },
   {
@@ -19362,7 +19125,7 @@
     "ttsText": "عِنْدِي أَرْبَعْطَعْش شِيكِل",
     "heTranslit": "עִנְדִי אַרְבַּעְטַעְש שֵיכֶּל",
     "sources": [
-      "u06.l4#11:tile_build"
+      "u06.l4#9:tile_build"
     ]
   },
   {
@@ -19398,7 +19161,7 @@
     "ttsText": "إِلْأُسْبُوع إِلْجَاي فِي إِصِّيف. شُو نَاوْيِه؟",
     "heTranslit": "אִלְאֻסְבּוּע אִלְגַ'אי פִי אִצֵּיף. שוּ נַאוְיֶה?",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -19425,7 +19188,7 @@
     "ttsText": "مَرْحَبَا! شُو إِلْأَخْبَار؟",
     "heTranslit": "מַרְחַבַּא! שוּ אִלְאַח'ְבַּאר?",
     "sources": [
-      "u08.l5#13:dialogue"
+      "u08.l5#14:dialogue"
     ]
   },
   {
@@ -19437,7 +19200,7 @@
       "lexicon:c.mish_ghali",
       "u06.l5#4:dialogue",
       "u06.l5#6:speak_respond",
-      "u06.l5#9:what_would_you_say"
+      "u06.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -19465,8 +19228,10 @@
     "ttsText": "رَح أَجِي بُكْرَا",
     "heTranslit": "רַח אַגִ'י בֻּכְּרַא",
     "sources": [
-      "u11.l4#12:tile_build",
-      "u11.l4#9:tip_card"
+      "u11.l4#11:tile_build",
+      "u11.l4#17:say_he_to_ar",
+      "u11.l4#9:tip_card",
+      "u16.l5#12:say_he_to_ar"
     ]
   },
   {
@@ -19505,7 +19270,7 @@
     "sources": [
       "lexicon:c.ahlen",
       "u01.l2#6:translate_select",
-      "u01.l5#9:what_would_you_say",
+      "u01.l5#10:what_would_you_say",
       "u02.l1#14:what_would_you_say",
       "u02.l5#5:what_would_you_say"
     ]
@@ -19525,8 +19290,8 @@
     "ttsText": "نَاوْيِه أَسْبَح عَلَا إِلْبَحْر.",
     "heTranslit": "נַאוְיֶה אַסְבַּח עַלַא אִלְבַּחְר.",
     "sources": [
-      "u20.l3#15:listen_select",
-      "u20.l3#9:tile_build"
+      "u20.l3#9:tile_build",
+      "u20.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -19546,8 +19311,10 @@
     "sources": [
       "lexicon:c.keefak",
       "u01.l2#6:translate_select",
-      "u01.l3#15:speak_respond",
-      "u01.l5#10:speak_respond"
+      "u01.l3#16:speak_respond",
+      "u01.l4#16:say_he_to_ar",
+      "u01.l5#12:speak_respond",
+      "u02.l5#13:say_he_to_ar"
     ]
   },
   {
@@ -19583,7 +19350,7 @@
     "ttsText": "بَطْبُخ كُلّ يُوم. إِلْأَكِل زَاكِي",
     "heTranslit": "בַּטְבֻּח' כֻּלּ יוֹם. אִלְאַכֶל זַאכִּי",
     "sources": [
-      "u12.l3#12:tile_build"
+      "u12.l3#11:tile_build"
     ]
   },
   {
@@ -19601,7 +19368,7 @@
     "ttsText": "إِشَّأَّه هُون فِي حِيفَا. بُكْرَا إِصُّبْح؟",
     "heTranslit": "אִשַּׁאַּה הוֹן פִי חֵיפַא. בֻּכְּרַא אִצֻּבְּח?",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -19620,9 +19387,8 @@
     "heTranslit": "מַא בִּדִּי שִי",
     "sources": [
       "u03.l4#10:tip_card",
-      "u03.l4#13:tile_build",
-      "u03.l5#2:what_would_you_say",
-      "u03.l5#4:what_would_you_say"
+      "u03.l4#15:tile_build",
+      "u03.l5#2:what_would_you_say"
     ]
   },
   {
@@ -19640,7 +19406,7 @@
     "ttsText": "أَكِيد. بُوعْدِك. رَح أَشْرَب أَهْوِه مَعِك.",
     "heTranslit": "אַכִּיד. בּוּעְדִכּ. רַח אַשְרַבּ אַהְוֶה מַעִכּ.",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -19649,7 +19415,7 @@
     "ttsText": "كَرِيم عِنْدُو شَاحِن",
     "heTranslit": "כַּרִים עִנְדוֹ שַאחֶן",
     "sources": [
-      "u04.l4#8:tile_build"
+      "u04.l4#7:tile_build"
     ]
   },
   {
@@ -19703,8 +19469,7 @@
     "ttsText": "مِبَارِح إِلْخَمِيس",
     "heTranslit": "מְבַּארֵח אִלְח'ַמִיס",
     "sources": [
-      "u11.l3#13:tile_build",
-      "u11.l4#16:translate_select"
+      "u11.l3#12:tile_build"
     ]
   },
   {
@@ -19714,15 +19479,6 @@
     "heTranslit": "ג'וּדִי נַאמַת אִלְמַסַא.",
     "sources": [
       "u18.l5#6:tip_card"
-    ]
-  },
-  {
-    "key": "e5c3db9439701dd3",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "عِنْدَك طَاوْلِه؟",
-    "heTranslit": "עִנְדַכּ טַאוְלֶה?",
-    "sources": [
-      "u04.l5#4:what_would_you_say"
     ]
   },
   {
@@ -19760,7 +19516,7 @@
     "heTranslit": "אַח'וּי כְּבִיר",
     "sources": [
       "u07.l5#3:tip_card",
-      "u07.l5#8:tile_build"
+      "u07.l5#6:tile_build"
     ]
   },
   {
@@ -19842,8 +19598,7 @@
     "ttsText": "سُوأ",
     "heTranslit": "סוּא",
     "sources": [
-      "lexicon:w.soo",
-      "u05.l2#12:type_translit"
+      "lexicon:w.soo"
     ]
   },
   {
@@ -19862,7 +19617,7 @@
     "ttsText": "مَا فِي أَهْوِه، فِي شَاي",
     "heTranslit": "מַא פִי אַהְוֶה, פִי שַאי",
     "sources": [
-      "u04.l4#15:speak_respond"
+      "u04.l4#16:speak_respond"
     ]
   },
   {
@@ -19907,7 +19662,7 @@
     "ttsText": "عِنْدِي سَبَعْطَعْش شِيكِل",
     "heTranslit": "עִנְדִי סַבַעְטַעְש שֵיכֶּל",
     "sources": [
-      "u06.l4#13:tile_build"
+      "u06.l4#12:tile_build"
     ]
   },
   {
@@ -19916,7 +19671,7 @@
     "ttsText": "هَاي أُخْتُو",
     "heTranslit": "הַאי אֻח'ְתוֹ",
     "sources": [
-      "u07.l4#10:tile_build"
+      "u07.l4#7:tile_build"
     ]
   },
   {
@@ -19992,7 +19747,6 @@
     "sources": [
       "lexicon:w.bukra",
       "u11.l2#13:match_pairs",
-      "u11.l2#15:type_translit",
       "u11.l2#8:tip_card"
     ]
   },
@@ -20020,7 +19774,7 @@
     "ttsText": "تِفَضَّلِي. بِدِّك سُكَر؟",
     "heTranslit": "תְפַצַּ'לִי. בִּדִּכּ סֻכַּר?",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -20068,6 +19822,7 @@
       "u17.l2#13:speak",
       "u17.l2#7:tip_card",
       "u17.l2#9:tile_build",
+      "u17.l3#15:say_he_to_ar",
       "u17:grammarTip"
     ]
   },
@@ -20079,7 +19834,8 @@
     "sources": [
       "lexicon:c.mashi_elhal",
       "u01.l3#12:tile_build",
-      "u01.l3#8:match_pairs"
+      "u01.l3#8:match_pairs",
+      "u04.l5#13:say_he_to_ar"
     ]
   },
   {
@@ -20161,7 +19917,7 @@
     "heTranslit": "שוּ פִי מַא פִי?",
     "sources": [
       "lexicon:c.shu_fi_ma_fi",
-      "u08.l2#13:speak"
+      "u08.l2#14:speak"
     ]
   },
   {
@@ -20171,8 +19927,7 @@
     "heTranslit": "וֵין אִלְמִפְתַאח?",
     "sources": [
       "u14.l2#12:speak",
-      "u14.l2#14:what_would_you_say",
-      "u14.l4#16:what_would_you_say",
+      "u14.l3#15:say_he_to_ar",
       "u14.l5#6:dialogue",
       "u14.l6#2:speak_respond",
       "u15.l5#5:dialogue",
@@ -20225,15 +19980,6 @@
     ]
   },
   {
-    "key": "eb71288aeea8d186",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "نَاوْيِه أَرُوح.",
-    "heTranslit": "נַאוְיֶה אַרוּח.",
-    "sources": [
-      "u20.l3#17:translate_select"
-    ]
-  },
-  {
     "key": "eb778a81f3dba542",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تِسْعَطَعْش",
@@ -20249,7 +19995,6 @@
     "heTranslit": "מַאשַאלְלַה!",
     "sources": [
       "u07.l3#14:what_would_you_say",
-      "u07.l5#7:what_would_you_say",
       "u07:checkpoint"
     ]
   },
@@ -20286,7 +20031,7 @@
     "ttsText": "مِش هَلَّا. بَحْكِيك بَعْدِين.",
     "heTranslit": "מִש הַלַּא. בַּחְכִּיכּ בַּעְדֵין.",
     "sources": [
-      "u15.l5#8:what_would_you_say"
+      "u15.l5#10:what_would_you_say"
     ]
   },
   {
@@ -20295,7 +20040,7 @@
     "ttsText": "شُو شَكْلِهَا؟",
     "heTranslit": "שוּ שַכְּלְהַא?",
     "sources": [
-      "u21.l5#9:dialogue",
+      "u21.l5#11:dialogue",
       "u21.l6#2:speak_respond"
     ]
   },
@@ -20369,7 +20114,7 @@
     "ttsText": "أَنَا سِمِعْت أَغَانِي",
     "heTranslit": "אַנַא סְמִעְת אַע'ַאנִי",
     "sources": [
-      "u17.l5#9:what_would_you_say"
+      "u17.l5#11:what_would_you_say"
     ]
   },
   {
@@ -20378,7 +20123,8 @@
     "ttsText": "سَمِيرَه مَا رَاحَت عَلَا إِلْبِيت",
     "heTranslit": "סַמִירַה מַא רַאחַת עַלַא אִלְבֵּית",
     "sources": [
-      "u19.l1#13:tile_build"
+      "u19.l1#13:tile_build",
+      "u19.l3#16:say_he_to_ar"
     ]
   },
   {
@@ -20516,7 +20262,8 @@
     "ttsText": "إِلْأُسْبُوع إِلْجَاي رَح أَرُوح عَلَا حِيفَا.",
     "heTranslit": "אִלְאֻסְבּוּע אִלְגַ'אי רַח אַרוּח עַלַא חֵיפַא.",
     "sources": [
-      "u20.l4#12:tile_build"
+      "u20.l4#12:tile_build",
+      "u20.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -20556,7 +20303,7 @@
     "heTranslit": "גִ'ית",
     "sources": [
       "lexicon:c.jiit",
-      "u18.l2#13:type_translit"
+      "u18.l2#14:type_translit"
     ]
   },
   {
@@ -20574,7 +20321,7 @@
     "ttsText": "أَكَلْت وَبَعْدِين نِمْت.",
     "heTranslit": "אַכַלְת וּבַּעְדֵין נִמְת.",
     "sources": [
-      "u24.l3#14:speak_respond"
+      "u24.l3#15:speak_respond"
     ]
   },
   {
@@ -20639,7 +20386,7 @@
     "ttsText": "لَطِيفِه كِتِير. لُونْهَا أَبْيَض، وِأَرِيبِه مِن إِلْبَحْر.",
     "heTranslit": "לַטִיפֶה כְּתִיר. לוֹנְהַא אַבְיַצ', וְאַרִיבֶה מִן אִלְבַּחְר.",
     "sources": [
-      "u21.l5#9:dialogue"
+      "u21.l5#11:dialogue"
     ]
   },
   {
@@ -20694,7 +20441,7 @@
     "ttsText": "تِشَرَّفْنَا يَا سَمِيرَه!",
     "heTranslit": "תְשַׁרַּפְנַא יַא סַמִירַה!",
     "sources": [
-      "u02.l5#12:dialogue"
+      "u02.l5#15:dialogue"
     ]
   },
   {
@@ -20703,7 +20450,7 @@
     "ttsText": "أَنَا مَبْسُوط.",
     "heTranslit": "אַנַא מַבְּסוּט.",
     "sources": [
-      "u16.l3#13:tile_build",
+      "u16.l3#12:tile_build",
       "u16.l3#8:tip_card",
       "u16.l5#6:dialogue"
     ]
@@ -20811,7 +20558,8 @@
     "ttsText": "إِلْمَطْعَم مِش بَعِيد",
     "heTranslit": "אִלְמַטְעַם מִש בַּעִיד",
     "sources": [
-      "u05.l5#7:tile_build"
+      "u05.l5#7:tile_build",
+      "u07.l5#11:say_he_to_ar"
     ]
   },
   {
@@ -20841,7 +20589,6 @@
     "sources": [
       "lexicon:c.rah_yrooh",
       "u20.l2#14:type_translit",
-      "u20.l2#17:translate_select",
       "u20.l2#7:tip_card"
     ]
   },
@@ -20860,8 +20607,8 @@
     "ttsText": "إِطْلَع عَلَا إِلْبَاس.",
     "heTranslit": "אִטְלַע עַלַא אִלְבַּאס.",
     "sources": [
-      "u13.l3#11:listen_type",
-      "u13.l3#12:tile_build"
+      "u13.l3#10:tile_build",
+      "u13.l3#9:listen_type"
     ]
   },
   {
@@ -20897,7 +20644,9 @@
     "ttsText": "بَشْتِغِل فِي شِرْكِه فِي حِيفَا",
     "heTranslit": "בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא",
     "sources": [
-      "u12.l1#13:tile_build"
+      "u12.l1#13:tile_build",
+      "u12.l3#13:say_he_to_ar",
+      "u14.l5#9:say_he_to_ar"
     ]
   },
   {
@@ -20925,7 +20674,8 @@
     "ttsText": "أَنَا مِش رَح أَرُوح عَلَا إِشُّغُول.",
     "heTranslit": "אַנַא מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.",
     "sources": [
-      "u19.l3#11:tile_build"
+      "u19.l3#11:tile_build",
+      "u19.l4#15:say_he_to_ar"
     ]
   },
   {
@@ -20934,8 +20684,9 @@
     "ttsText": "بِسْمَع أَغَانِي",
     "heTranslit": "בִּסְמַע אַע'ַאנִי",
     "sources": [
-      "u12.l3#13:tile_build",
-      "u12.l3#7:tip_card"
+      "u12.l3#12:tile_build",
+      "u12.l3#7:tip_card",
+      "u12.l4#17:say_he_to_ar"
     ]
   },
   {
@@ -20953,8 +20704,9 @@
     "ttsText": "وِين إِلْمَحَطَّه؟",
     "heTranslit": "וֵין אִלְמַחַטַּה?",
     "sources": [
-      "u05.l2#13:tile_build",
-      "u05.l5#4:what_would_you_say"
+      "u05.l2#12:tile_build",
+      "u05.l4#13:say_he_to_ar",
+      "u13.l2#16:say_he_to_ar"
     ]
   },
   {
@@ -20963,11 +20715,10 @@
     "ttsText": "غَالِي!",
     "heTranslit": "ע'ַאלִי!",
     "sources": [
-      "u06.l3#14:speak_respond",
+      "u06.l3#15:speak_respond",
       "u06.l3#7:tip_card",
       "u06.l5#4:dialogue",
       "u06.l5#5:speak_respond",
-      "u06.l5#9:what_would_you_say",
       "u06:checkpoint"
     ]
   },
@@ -20995,7 +20746,7 @@
     "ttsText": "مَاشِي إِلْحَال، إِلْحَمْدِلَّه",
     "heTranslit": "מַאשִי אִלְחַאל, אִלְחַמְדִלְלַה",
     "sources": [
-      "u01.l3#15:speak_respond"
+      "u01.l3#16:speak_respond"
     ]
   },
   {
@@ -21004,13 +20755,15 @@
     "ttsText": "مِنِيح، إِلْحَمْدِلَّه",
     "heTranslit": "מְנִיח, אִלְחַמְדִלְלַה",
     "sources": [
-      "u01.l2#10:tile_build",
-      "u01.l2#12:speak",
+      "u01.l2#11:speak",
       "u01.l2#14:what_would_you_say",
-      "u01.l3#15:speak_respond",
+      "u01.l2#9:tile_build",
+      "u01.l3#11:say_he_to_ar",
+      "u01.l3#16:speak_respond",
       "u01.l4#10:translate_select",
-      "u01.l5#10:speak_respond",
-      "u01:checkpoint"
+      "u01.l5#12:speak_respond",
+      "u01:checkpoint",
+      "u02.l2#11:say_he_to_ar"
     ]
   },
   {
@@ -21028,7 +20781,7 @@
     "ttsText": "أَهْلِين! شُو رَح تِعْمَل بُكْرَا؟",
     "heTranslit": "אַהְלֵין! שוּ רַח תִעְמַל בֻּכְּרַא?",
     "sources": [
-      "u20.l5#9:dialogue"
+      "u20.l5#11:dialogue"
     ]
   },
   {
@@ -21121,7 +20874,7 @@
     "ttsText": "وَإِلْبَنْك؟ وِين إِلْبَنْك؟",
     "heTranslit": "וּאִלְבַּנְכּ? וֵין אִלְבַּנְכּ?",
     "sources": [
-      "u05.l5#13:dialogue"
+      "u05.l5#15:dialogue"
     ]
   },
   {
@@ -21148,7 +20901,7 @@
     "ttsText": "لِيش مَا رُحْتِي؟",
     "heTranslit": "לֵיש מַא רֻחְתִי?",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -21260,7 +21013,8 @@
     "sources": [
       "u13.l1#13:translate_select",
       "u13.l1#15:speak",
-      "u13.l5#10:what_would_you_say",
+      "u13.l3#16:say_he_to_ar",
+      "u13.l5#11:what_would_you_say",
       "u13.l5#8:dialogue"
     ]
   },
@@ -21280,7 +21034,7 @@
     "ttsText": "بِدِّك سُكَر؟",
     "heTranslit": "בִּדִּכּ סֻכַּר?",
     "sources": [
-      "u03.l5#10:speak_respond"
+      "u03.l5#11:speak_respond"
     ]
   },
   {
@@ -21362,7 +21116,7 @@
     "ttsText": "لَاأ، شُكْرَن. مَا بِدِّي سُكَر.",
     "heTranslit": "לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר.",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -21382,7 +21136,7 @@
     "ttsText": "إِلْعَفُو!",
     "heTranslit": "אִלְעַפוּ!",
     "sources": [
-      "u03.l5#13:dialogue"
+      "u03.l5#15:dialogue"
     ]
   },
   {
@@ -21440,8 +21194,7 @@
     "sources": [
       "lexicon:c.maa_meen",
       "u08.l3#13:match_pairs",
-      "u08.l5#3:what_would_you_say",
-      "u08.l5#4:what_would_you_say"
+      "u08.l5#3:what_would_you_say"
     ]
   },
   {
@@ -21472,7 +21225,8 @@
     "heTranslit": "שוּ יַעְנִי תַמַאם?",
     "sources": [
       "u08.l4#4:tip_card",
-      "u08.l4#9:tile_build"
+      "u08.l4#7:tile_build",
+      "u16.l3#16:say_he_to_ar"
     ]
   },
   {
@@ -21481,7 +21235,7 @@
     "ttsText": "أَكِيد! عَشَّان هِيك رَح أَنَام بَكِير.",
     "heTranslit": "אַכִּיד! עַשַּׁאן הֵיכּ רַח אַנַאם בַּכִּיר.",
     "sources": [
-      "u24.l5#8:dialogue"
+      "u24.l5#10:dialogue"
     ]
   },
   {
@@ -21495,7 +21249,8 @@
       "u03.l3#9:tile_build",
       "u03.l5#3:what_would_you_say",
       "u03:checkpoint",
-      "u07.l3#14:what_would_you_say"
+      "u07.l3#14:what_would_you_say",
+      "u08.l2#13:say_he_to_ar"
     ]
   },
   {
@@ -21515,7 +21270,9 @@
     "sources": [
       "u04.l2#7:tip_card",
       "u04.l2#9:tile_build",
-      "u04:grammarTip"
+      "u04.l3#11:say_he_to_ar",
+      "u04:grammarTip",
+      "u11.l5#12:say_he_to_ar"
     ]
   },
   {
@@ -21533,8 +21290,8 @@
     "ttsText": "نَاوِي أَسْبَح عَلَا إِلْبَحْر.",
     "heTranslit": "נַאוִי אַסְבַּח עַלַא אִלְבַּחְר.",
     "sources": [
-      "u20.l3#15:listen_select",
-      "u20.l3#9:tile_build"
+      "u20.l3#9:tile_build",
+      "u20.l5#10:say_he_to_ar"
     ]
   },
   {
@@ -21543,7 +21300,7 @@
     "ttsText": "لِسَّا مَا نِمْت. صِرْت تَعْبَان. مَا زَبَط وَلَا إِشِي. مَع إِسَّلَامِه.",
     "heTranslit": "לִסַּא מַא נִמְת. צִרְת תַּעְבַּאן. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.",
     "sources": [
-      "u19.l5#9:dialogue"
+      "u19.l5#11:dialogue"
     ]
   },
   {
@@ -21606,7 +21363,7 @@
     "ttsText": "إِلْعَصِير حِدَعْش شِيكِل",
     "heTranslit": "אִלְעַצִיר חְדַעְש שֵיכֶּל",
     "sources": [
-      "u06.l3#14:speak_respond"
+      "u06.l3#15:speak_respond"
     ]
   },
   {
@@ -21633,13 +21390,15 @@
     "ttsText": "مِنِيحَه، إِلْحَمْدِلَّه",
     "heTranslit": "מְנִיחַה, אִלְחַמְדִלְלַה",
     "sources": [
-      "u01.l2#10:tile_build",
-      "u01.l2#12:speak",
+      "u01.l2#11:speak",
       "u01.l2#14:what_would_you_say",
-      "u01.l3#15:speak_respond",
+      "u01.l2#9:tile_build",
+      "u01.l3#11:say_he_to_ar",
+      "u01.l3#16:speak_respond",
       "u01.l4#10:translate_select",
-      "u01.l5#10:speak_respond",
-      "u01:checkpoint"
+      "u01.l5#12:speak_respond",
+      "u01:checkpoint",
+      "u02.l2#11:say_he_to_ar"
     ]
   },
   {
@@ -21685,7 +21444,7 @@
     "ttsText": "بِدِّي عَصِير، لَوْ سَمَحْتِي",
     "heTranslit": "בִּדִּי עַצִיר, לַו סַמַחְתִּי",
     "sources": [
-      "u03.l3#13:tile_build"
+      "u03.l3#15:tile_build"
     ]
   },
   {
@@ -21703,7 +21462,8 @@
     "ttsText": "نَاوْيِه أَرُوح عَلَا حِيفَا.",
     "heTranslit": "נַאוְיֶה אַרוּח עַלַא חֵיפַא.",
     "sources": [
-      "u20.l3#8:tile_build"
+      "u20.l3#8:tile_build",
+      "u20.l4#9:say_he_to_ar"
     ]
   },
   {
@@ -21748,7 +21508,7 @@
     "ttsText": "عِنْدِك وَأْت؟",
     "heTranslit": "עִנְדִכּ וַאְת?",
     "sources": [
-      "u04.l2#14:speak_respond"
+      "u04.l2#15:speak_respond"
     ]
   },
   {
@@ -21789,6 +21549,7 @@
     "sources": [
       "u04.l1#14:tile_build",
       "u04.l1#15:what_would_you_say",
+      "u04.l3#8:say_he_to_ar",
       "u04.l5#1:tip_card"
     ]
   },
@@ -21816,7 +21577,7 @@
     "ttsText": "مِش بَطَّال، إِلْحَمْدِلَّه.",
     "heTranslit": "מִש בַּטַּאל, אִלְחַמְדִלְלַה.",
     "sources": [
-      "u01.l5#13:dialogue"
+      "u01.l5#16:dialogue"
     ]
   },
   {
@@ -21892,7 +21653,8 @@
     "heTranslit": "מֻמְכִּן אַגִ'י בֻּכְּרַא?",
     "sources": [
       "u23.l3#11:tile_build",
-      "u23.l3#14:speak"
+      "u23.l3#14:speak",
+      "u23.l4#9:say_he_to_ar"
     ]
   },
   {
@@ -21901,7 +21663,7 @@
     "ttsText": "يُوم إِتّلَات",
     "heTranslit": "יוֹם אִתְּלַאת",
     "sources": [
-      "u11.l3#14:speak",
+      "u11.l3#15:speak",
       "u11.l3#7:tip_card"
     ]
   },
@@ -21920,8 +21682,7 @@
     "ttsText": "مَا عِنْدِي وِلَاد",
     "heTranslit": "מַא עִנְדִי וְלַאד",
     "sources": [
-      "u07.l3#14:what_would_you_say",
-      "u07.l5#7:what_would_you_say"
+      "u07.l3#14:what_would_you_say"
     ]
   },
   {
@@ -21939,7 +21700,7 @@
     "ttsText": "إِدَّفْتَر إِلَك.",
     "heTranslit": "אִדַּפְתַר אִלַכּ.",
     "sources": [
-      "u14.l3#14:tile_build",
+      "u14.l3#13:tile_build",
       "u14:grammarTip"
     ]
   },

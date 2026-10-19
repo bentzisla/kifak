@@ -25,13 +25,17 @@ export interface PickWarmupInput {
   max?: number;
   /** Course `enabledExerciseKinds`; when given, only these kinds are used. */
   enabledKinds?: readonly string[];
-  /** The learner cannot speak (`prefs.skipSpeaking`): a generated review of a strong item is typed, not said (ADR 0017 §7). */
+  /** The learner cannot speak (`prefs.skipSpeaking`): a generated review of a strong item is typed (`type_ar`), not said (ADR 0017 §7). */
   skipSpeaking?: boolean;
   /**
    * When the learner first completed each lesson (ISO or ms), in any order (ADR 0012 §4): an item never graded since
    * its introduction joins the warm-up once 3 lessons were completed after it. Omitted = due items only.
    */
   lessonCompletedAt?: readonly (string | number)[];
+  /** Active confusion pairs (`partnersOf`, ADR 0018 §3): a picked item in one gets its contrast exercise. */
+  contrasts?: Readonly<Record<ItemId, readonly ItemId[]>>;
+  /** ADR 0019 §4: items never recalled yet (`isUnlearned`): a picked one is shown with its intro card first (not counted in `max`). */
+  reintroduce?: ReadonlySet<ItemId>;
 }
 
 /**
@@ -47,7 +51,7 @@ export interface PickWarmupInput {
  * (the learner has nothing to review yet; nothing here knows which lesson is first, the caller decides).
  */
 export function pickWarmup(input: PickWarmupInput): Exercise[] {
-  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds, lessonCompletedAt, skipSpeaking } = input;
+  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds, lessonCompletedAt, skipSpeaking, contrasts, reintroduce } = input;
   const max = Math.min(Math.floor(input.max ?? WARMUP_MAX_EXERCISES), PRACTICE_MAX_ITEMS);
   if (!(max > 0)) return [];
   const picked = pickWarmupItems(states, now, max, { importanceOf, lessonCompletedAt });
@@ -63,6 +67,22 @@ export function pickWarmup(input: PickWarmupInput): Exercise[] {
     lessonOrder,
     generate: { learned, stabilityOf: (id) => stability.get(id), lessonOrder, ...(skipSpeaking ? { skipSpeaking } : {}) },
     exercisesPerItem: 1,
+    ...(contrasts ? { contrasts } : {}),
+    ...(reintroduce && reintroduce.size > 0 ? { leeches: new Set(picked.map((s) => s.itemId).filter((id) => reintroduce.has(id))) } : {}),
   });
-  return review.exercises.filter((e) => e.kind !== 'intro_card').slice(0, max);
+  // Intro cards stay only for an item being re-introduced (ADR 0019 §4); they do not count toward `max`.
+  const out: Exercise[] = [];
+  let real = 0;
+  for (const e of review.exercises) {
+    if (e.kind === 'intro_card') {
+      if (reintroduce?.has(e.item)) out.push(e);
+      continue;
+    }
+    if (real >= max) break;
+    out.push(e);
+    real++;
+  }
+  // An intro card left at the end (its exercise fell past `max`) is dropped.
+  while (out.length > 0 && out[out.length - 1]!.kind === 'intro_card') out.pop();
+  return out;
 }

@@ -43,6 +43,12 @@ exercises:
     heTranslit: בַּאְדַר אַגִ'י
   - ar: ما بقدر أجي
     heTranslit: מַא בַּאְדַר אַגִ'י
+  remedyFor:
+    items:
+    - f.baqdar_X
+    - c.baqdar
+    - c.ma_baqdar
+    - c.baqdar_aji
 - kind: tip_card
   titleHe: הפועל {ar:بقدر} משתנה
   bodyHe: |-
@@ -54,14 +60,19 @@ exercises:
     heTranslit: בְּתִאְדַר תִּיגִ'י?
   - ar: بيقدر يروح
     heTranslit: בִּיאְדַר יְרוּח
-- kind: listen_select
-  prompt: c.ma_baqdar
-  options:
-  - אני {יכול|יכולה} לבוא
-  - אני לא {יכול|יכולה}
-  - אני לא {צריך|צריכה}
-  - אתה יכול
-  answer: 1
+  remedyFor:
+    items:
+    - c.baqdar
+    - c.btiqdar
+    - c.biqdar
+- kind: say_he_to_ar
+  promptHe: היום אני {צריך|צריכה} לעבוד
+  target:
+    ar: لازم أشتغل اليوم.
+    heTranslit: לַאזִם אַשְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم لازم أشتغل.
+    heTranslit: אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.
 - kind: tile_build
   promptHe: אני לא {יכול|יכולה} לבוא היום
   answer: &a3

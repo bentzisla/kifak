@@ -117,6 +117,11 @@ exercises:
   - ar: كيفك؟
     heTranslit: כִּיפַכּ?
   answer: 1
+- kind: say_he_to_ar
+  promptHe: בוקר טוב
+  target:
+    ar: صباح الخير
+    heTranslit: צַבַּאח אִלְח'ֵיר
 - kind: speak
   target:
     ar: وإنتِ؟
@@ -131,6 +136,18 @@ exercises:
   - لأ
   - أنا
   - يا
+- kind: say_he_to_ar
+  promptHe: מה {שלומך|שלומך}?
+  target:
+    ar: كيفك؟
+    heTranslit: כִּיפַכּ / כִּיפִכּ
+    byGender:
+      m:
+        ar: كيفَك؟
+        heTranslit: כִּיפַכּ
+      f:
+        ar: كيفِك؟
+        heTranslit: כִּיפִכּ
 - kind: speak
   target:
     ar: كلّه تمام

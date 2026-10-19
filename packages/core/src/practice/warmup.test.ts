@@ -125,6 +125,16 @@ describe('pickWarmup', () => {
     for (const id of picks) expect(covered, id).toContain(id);
   });
 
+  it('ADR 0017 §7: a strong generated warm-up is said, or typed as type_ar (recall, not type_translit) when speaking is off', () => {
+    const states = generatable.slice(0, 3).map((id) => card(id, { stability: 30, overdue: 5 }));
+    const spoken = pickWarmup(base(states, { lessons: [] }));
+    expect(spoken.length).toBeGreaterThan(0);
+    for (const e of spoken) expect(e.kind).toBe('say_he_to_ar');
+    const silent = pickWarmup(base(states, { lessons: [], skipSpeaking: true }));
+    expect(silent.length).toBe(spoken.length);
+    for (const e of silent) expect(e.kind).toBe('type_ar');
+  });
+
   it('draws authored exercises from the played lessons only, falling back to generated ones', () => {
     const playedExercises = new Set<unknown>(played.flatMap((l) => l.exercises));
     const states = generatable.slice(0, 3).map((id) => card(id));
@@ -187,7 +197,8 @@ describe('pickWarmup', () => {
       expect(summary.accuracy).toBe(1);
       expect(summary.warmupItems).toBeDefined();
       const grades = new Map(summary.itemGrades.map((x) => [x.itemId, x.grade]));
-      for (const id of summary.warmupItems!) expect(grades.get(id)).toBe('good');
+      // A right warm-up answer grades `good` (recall) or `hard` (recognition only, ADR 0019 §3), never `again` or nothing.
+      for (const id of summary.warmupItems!) expect(['good', 'hard']).toContain(grades.get(id));
     });
   }
 });

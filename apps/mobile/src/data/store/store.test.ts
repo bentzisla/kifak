@@ -10,6 +10,7 @@ import {
   testedItems,
   type CheckpointResult,
   type SkillOutcome,
+  type SessionEvent,
   type SessionSummary,
 } from '@app/core';
 import { SyncEvent } from '@app/sync-protocol';
@@ -17,7 +18,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'UTC' }] }));
 
-import { buildPath, getLesson, getUnit, lexicon } from '../content';
+import { buildPath, getLesson, getUnit, lexicon, msaForms } from '../content';
 import { importanceOfId } from '../importance';
 import { useAppStore } from './index';
 import { getRepo } from './helpers';
@@ -492,7 +493,7 @@ describe('sessionOptionsFor', () => {
 
     const opts = store().sessionOptionsFor(l0, day1);
 
-    expect(opts).toEqual({ levels: zeroLevels, lexicon, lessonType: l0.type, medianLatencyMs: {}, warmup: [] });
+    expect(opts).toEqual({ levels: zeroLevels, lexicon, lessonType: l0.type, medianLatencyMs: {}, warmup: [], msaForms, contrastPartners: {} });
   });
 
   it('warms up with up to 3 due review exercises once the learner has cards, and the same lesson on the same day gets the same ones', async () => {
@@ -538,6 +539,63 @@ describe('sessionOptionsFor', () => {
     expect(store().sessionOptionsFor(lesson, day1).levels).toEqual({ ...zeroLevels, recognition: 3 });
     await store().updatePrefs({ challenge: 'gentle' });
     expect(store().sessionOptionsFor(lesson, day1).levels).toEqual(zeroLevels);
+  });
+});
+
+describe('learning signals (ADR 0018)', () => {
+  /** The first path lesson with a tip card, and the index of that card. */
+  const tipAt = (() => {
+    for (let i = 0; i < steps.length; i++) {
+      const step = steps[i]!;
+      if (step.kind !== 'lesson') continue;
+      const index = getLesson(step.lessonId)!.exercises.findIndex((e) => e.kind === 'tip_card');
+      if (index >= 0) return { step: i, lessonId: step.lessonId, index };
+    }
+    throw new Error('no tip card on the path');
+  })();
+  const nextLessonAfter = (i: number) => steps.findIndex((s, k) => k > i && s.kind === 'lesson');
+
+  it('writes the mistake and contrast of an item grade onto the event, and two confusions make an active pair', async () => {
+    await store().init();
+    const confusion = { type: 'confusion' as const, otherItemId: 'w.b' };
+    await record(0, { itemGrades: [{ itemId: 'w.a', grade: 'again', mistake: confusion }] }, day1);
+    await record(0, { itemGrades: [{ itemId: 'w.b', grade: 'again', mistake: { type: 'confusion', otherItemId: 'w.a' } }] }, day2);
+
+    const events = (await repo().listEvents({ types: ['session'] })) as SessionEvent[];
+    expect(events.flatMap((e) => e.reviews).find((r) => r.itemId === 'w.a')).toMatchObject({ grade: 'again', mistake: confusion });
+    expect(store().mistakes.map((m) => m.itemId)).toEqual(['w.a', 'w.b']);
+    expect(store().confusionPairs).toMatchObject([{ a: 'w.a', b: 'w.b', confusions: 2 }]);
+    expect(store().sessionOptionsFor(getLesson(lessonAt(1))!, day2).contrastPartners).toEqual({ 'w.a': ['w.b'], 'w.b': ['w.a'] });
+  });
+
+  it('"לא הבנתי" on a card opens the next lesson with it once; "עזר לי" asks for nothing', async () => {
+    await store().init();
+    for (let i = 0; i <= tipAt.step; i++) if (steps[i]!.kind === 'lesson') await record(i);
+    const next = getLesson(lessonAt(nextLessonAfter(tipAt.step)))!;
+    const ref = { lessonId: tipAt.lessonId, index: tipAt.index };
+
+    await store().rateCard(ref, 'helped', day1);
+    expect(store().sessionOptionsFor(next, day1).remedy).toBeUndefined();
+
+    await store().rateCard(ref, 'unclear', day1);
+    await store().rateCard(ref, 'unclear', day1); // a second press while it waits changes nothing
+    expect(store().remedyRequests).toHaveLength(1);
+    const remedy = store().sessionOptionsFor(next, day1).remedy!;
+    expect(remedy).toMatchObject({ key: `${tipAt.lessonId}#${tipAt.index}`, lessonId: tipAt.lessonId, exercise: { kind: 'tip_card' } });
+    // Never the lesson's own card: the learner is about to see it there.
+    expect(store().sessionOptionsFor(getLesson(tipAt.lessonId)!, day1).remedy).toBeUndefined();
+
+    await store().markRemedyShown(remedy.key, day1);
+    expect(store().remedyRequests).toEqual([]);
+    expect(store().remedyShown).toEqual([{ key: remedy.key, at: day1.toISOString(), requested: true }]);
+    expect(store().sessionOptionsFor(next, day1).remedy).toBeUndefined();
+    expect(store().cardFeedback.map((f) => f.kind)).toEqual(['helped', 'unclear', 'unclear']);
+
+    // Device-local, but kept per store across a restart.
+    useAppStore.setState({ remedyShown: [], cardFeedback: [] });
+    await store().init();
+    expect(store().remedyShown).toHaveLength(1);
+    expect(store().cardFeedback).toHaveLength(3);
   });
 });
 
@@ -589,7 +647,7 @@ describe('startReview: importance, generated exercises and leeches', () => {
     for (const id of weak) expect(['listen_select', 'translate_select']).toContain(kindOf(id));
   });
 
-  it('asks a mature item by typing its transliteration instead when the mic is off', async () => {
+  it('asks a mature item by typing its Arabic (type_ar) when the mic is off', async () => {
     await store().init();
     await store().updatePrefs({ micOn: false });
     const ids = Object.keys(lexicon).filter(isWord).slice(0, 6);
@@ -600,7 +658,7 @@ describe('startReview: importance, generated exercises and leeches', () => {
     const lesson = await store().startReview(later);
 
     const kindOf = (id: string) => lesson!.exercises.find((e) => testedItems(e, lexicon).includes(id))?.kind;
-    expect(kindOf(mature)).toBe('type_translit');
+    expect(kindOf(mature)).toBe('type_ar');
     for (const id of weak) expect(['listen_select', 'translate_select']).toContain(kindOf(id));
   });
 

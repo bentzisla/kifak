@@ -16,6 +16,7 @@ export function heroMinutes(step: HeroStep): number {
     case 'checkpoint':
       return CHECKPOINT_MINUTES;
     case 'refresh':
+    case 'review':
       return REVIEW_MINUTES;
     default:
       return LESSON_MINUTES;
@@ -39,6 +40,8 @@ export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; les
       return 'אתגר דיבור';
     case 'refresh':
       return 'רענון סוף הסקשן';
+    case 'review':
+      return 'חזרה';
     case 'finished':
       return '';
   }
@@ -48,7 +51,11 @@ export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; les
 export function heroSubtitle(step: HeroStep, opts: { unitNumber?: number; refreshCount?: number }): string {
   const minutes = `כ-${heroMinutes(step)} דק׳`;
   const first =
-    step === 'refresh' && opts.refreshCount !== undefined
+    step === 'review' && opts.refreshCount !== undefined
+      ? opts.refreshCount === 1
+        ? 'מילה אחת שדוהה'
+        : `${opts.refreshCount} מילים שדוהות`
+      : step === 'refresh' && opts.refreshCount !== undefined
       ? opts.refreshCount === 1
         ? 'מילה אחת שלא תרגלתם מזמן'
         : `${opts.refreshCount} מילים שלא תרגלתם מזמן`
@@ -63,6 +70,7 @@ const NEXT_STEP_HE: Record<Exclude<HeroStep, 'finished'>, { then: string; to: st
   lesson: { then: 'השיעור הבא', to: 'לשיעור הבא' },
   checkpoint: { then: 'אתגר הדיבור', to: 'לאתגר הדיבור' },
   refresh: { then: 'רענון סוף הסקשן', to: 'לרענון סוף הסקשן' },
+  review: { then: 'חזרה קצרה', to: 'לחזרה קצרה' },
 };
 
 /**

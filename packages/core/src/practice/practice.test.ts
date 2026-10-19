@@ -210,7 +210,8 @@ const order = lessonOrder(bundle);
 const allIds = new Set(Object.keys(lexicon));
 const wordsAndChunks = Object.values(lexicon).filter((i) => i.kind === 'word' || i.kind === 'chunk');
 const hasBlank = (id: string) => allForms(lexicon[id]!.text).some((f) => f.ar.includes('___'));
-const NOT_REVIEWED = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story']);
+// Test-side copy of REVIEW_EXCLUDED_KINDS: teaching cards, long kinds, and the repetition kinds (ADR 0019 §3).
+const NOT_REVIEWED = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'type_translit']);
 /** Test-side copy of the kinds a leech may start with. */
 const EASY = new Set<string>(['listen_select', 'read_select', 'translate_select', 'what_would_you_say', 'fill_gap', 'match_pairs', 'tile_build_he']);
 const isIntro = (e: Exercise) => e.kind === 'intro_card';
@@ -287,7 +288,7 @@ describe('buildReviewLesson with generated exercises', () => {
     expect(buildAll(covered, 'same', { generate: undefined })).toEqual(base);
   });
 
-  it('adds the generated exercise for an item without one (a recognition exercise at stability 1, say_he_to_ar at 30, type_translit with speaking off)', () => {
+  it('adds the generated exercise for an item without one (a recognition exercise at stability 1, say_he_to_ar at 30, type_ar with speaking off)', () => {
     const [id] = ids.filter((i) => !authoredCovered.has(i) && !hasBlank(i));
     expect(id).toBeDefined();
     expect(buildAll([id!], 's').exercises).toEqual([]);
@@ -298,7 +299,7 @@ describe('buildReviewLesson with generated exercises', () => {
     const strong = buildAll([id!], 's', { generate: generateAll({ stabilityOf: () => 30 }) });
     expect(strong.exercises.map((e) => e.kind)).toEqual(['say_he_to_ar']);
     const silent = buildAll([id!], 's', { generate: generateAll({ stabilityOf: () => 30, skipSpeaking: true }) });
-    expect(silent.exercises.map((e) => e.kind)).toEqual(['type_translit']);
+    expect(silent.exercises.map((e) => e.kind)).toEqual(['type_ar']);
     // Unknown stability counts as weak.
     expect(['listen_select', 'translate_select']).toContain(buildAll([id!], 's', { generate: generateAll() }).exercises[0]!.kind);
   });
@@ -456,7 +457,7 @@ describe('buildReviewLesson with leeches', () => {
     };
 
     it('swaps a production exercise that only tests the leech for a generated recognition exercise', () => {
-      const prod = reviewable.find((e) => ['tile_build', 'type_ar', 'type_translit', 'listen_type', 'speak'].includes(e.kind) && single(e))!;
+      const prod = reviewable.find((e) => ['tile_build', 'type_ar', 'listen_type'].includes(e.kind) && single(e))!;
       expect(prod).toBeDefined();
       const id = single(prod)!;
       const lesson = run([prod], [id], [id]);

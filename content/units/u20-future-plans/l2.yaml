@@ -126,15 +126,11 @@ exercises:
   - תלך לעבודה מחר?
   - אני אלך לעבודה מחר
   answer: 2
-- kind: translate_select
-  promptHe: הוא ילך
-  options:
-  - ar: راح
-    heTranslit: רַאח
-  - ar: رح نروح
-    heTranslit: רַח נְרוּח
-  - ar: رح يروح
-    heTranslit: רַח יְרוּח
-  - ar: رح أروح
-    heTranslit: רַח אַרוּח
-  answer: 2
+- kind: say_he_to_ar
+  promptHe: מחר אני אשתה קפה
+  target:
+    ar: رح أشرب قهوة بكرا.
+    heTranslit: רַח אַשְרַבּ אַהְוֶה בֻּכְּרַא.
+  alsoAccept:
+  - ar: بكرا رح أشرب قهوة.
+    heTranslit: בֻּכְּרַא רַח אַשְרַבּ אַהְוֶה.

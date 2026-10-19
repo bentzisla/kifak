@@ -22,12 +22,15 @@ import { newId } from '../ids';
 import { bootContent } from '../packs/boot';
 import { writeSession } from '../persist';
 import { defaultPrefs, type LessonProgress } from '../repo';
-import { restoreActiveStore } from '../stores';
+import { activeStoreId, restoreActiveStore } from '../stores';
+import { clearVoiceRecordings } from '../voice';
 import { publishStatus, resetContentSync, settlePath } from './contentSync';
 import { getRepo, goalFor, loadCardSnapshot, today } from './helpers';
 import { cardPatch, loadNumbers, loadStoreState } from './load';
+import { loadDerivedSignals } from './signals';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshState } from './refresh';
+import { reviewStepState } from './reviewStep';
 import { syncingAs } from './syncRuntime';
 import type { AppState } from './types';
 
@@ -230,7 +233,9 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   },
 
   async refreshDue(now = new Date()) {
-    set(cardPatch(await loadCardSnapshot(getRepo(), now)));
+    const r = getRepo();
+    const [snap, signals] = await Promise.all([loadCardSnapshot(r, now), loadDerivedSignals(r, now)]);
+    set({ ...cardPatch(snap), ...signals });
   },
 
   async refreshDay(now = new Date()) {
@@ -240,7 +245,12 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
 
   continueAction(now = new Date()) {
     const state = get();
-    return coreContinueAction({ path: state.steps, state: state.path, sectionRefresh: sectionRefreshState(state, now).gate });
+    return coreContinueAction({
+      path: state.steps,
+      state: state.path,
+      sectionRefresh: sectionRefreshState(state, now).gate,
+      reviewStep: reviewStepState(state, now).gate,
+    });
   },
 
   displayedStreak(now = new Date()) {
@@ -250,6 +260,8 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
   async resetProgress() {
     const r = getRepo();
     await r.resetAll();
+    // The learner's own recordings go with the progress (ADR 0016 §4).
+    await clearVoiceRecordings(activeStoreId());
     // `resetAll` also forgot who owns the store. A learner who is signed in stays the owner (the progress is in their
     // account and comes back with the next sync); a guest store, or one whose session expired, is a guest store again.
     const owner = syncingAs();
@@ -285,6 +297,11 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       reviewOrigin: { kind: 'practice' },
       lessonProgress: {},
       sectionRefreshes: {},
+      mistakes: [],
+      confusionPairs: [],
+      remedyShown: [],
+      remedyRequests: [],
+      cardFeedback: [],
     });
     publishStatus();
   },

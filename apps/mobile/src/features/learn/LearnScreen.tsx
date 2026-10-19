@@ -1,9 +1,9 @@
-import { lessonNameHe, stepOpens, stepStatus, type PathStep } from '@app/core';
+import { doneReviewSteps, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { course, finishedSectionId, getLesson, getUnit, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
+import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
 import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
@@ -178,7 +178,9 @@ function PathRow({
         : 'הושלם'
       : status === 'current'
         ? reviewFirst
-          ? 'קודם רענון סוף הסקשן'
+          ? first?.kind === 'review'
+            ? 'קודם חזרה קצרה'
+            : 'קודם רענון סוף הסקשן'
           : isLesson
             ? 'השיעור הבא'
             : 'אתגר דיבור'
@@ -223,9 +225,44 @@ function PathRow({
             paddingVertical: theme.space.s2,
           }}
         >
-          <AppText variant="heSmall" color="primary">{reviewFirst ? 'לרענון' : 'התחילו'}</AppText>
+          <AppText variant="heSmall" color="primary">{reviewFirst ? (first?.kind === 'review' ? 'לחזרה' : 'לרענון') : 'התחילו'}</AppText>
         </View>
       ) : null}
+    </Pressable>
+  );
+}
+
+/** A review step inside a unit (ADR 0019 §2): due words, between two lessons, only while the review queue is heavy. */
+function ReviewStepRow({ state, count, onOpen }: { state: 'current' | 'done'; count: number; onOpen: () => void }) {
+  const { theme } = useTheme();
+  const current = state === 'current';
+  return (
+    <Pressable
+      testID={current ? 'review-step' : 'review-step-done'}
+      disabled={!current}
+      onPress={onOpen}
+      accessibilityRole={current ? 'button' : undefined}
+      accessibilityState={{ disabled: !current }}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: theme.space.s4,
+        minHeight: current ? 64 : 44,
+        paddingHorizontal: theme.space.s4,
+        paddingVertical: current ? theme.space.s3 : 0,
+        borderRadius: theme.radius.lg,
+        borderWidth: current ? 2 : 0,
+        borderColor: theme.colors.primary,
+        backgroundColor: current ? theme.colors.primary : 'transparent',
+      }}
+    >
+      <Icon name={current ? 'repeat' : 'checkCircle'} size={18} color={current ? 'textInverse' : 'success'} />
+      <View style={{ flex: 1 }}>
+        <AppText variant="heBodyStrong" color={current ? 'textInverse' : 'text'}>חזרה</AppText>
+        <AppText variant="heSmall" color={current ? 'textInverse' : 'textSecondary'}>
+          {current ? (count === 1 ? 'מילה אחת שדוהה' : `${count} מילים שדוהות`) : 'הושלם'}
+        </AppText>
+      </View>
     </Pressable>
   );
 }
@@ -280,6 +317,7 @@ function UnitCard({
   onOpen,
   onOpenCheckpoint,
   anchorRef,
+  onReviewStep,
 }: {
   unitId: string;
   number: number;
@@ -290,10 +328,17 @@ function UnitCard({
   onOpen: (lessonId: string, i: number) => void;
   onOpenCheckpoint: (unitId: string) => void;
   anchorRef: RefObject<View | null>;
+  onReviewStep: () => void;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const unit = getUnit(unitId);
+  // ADR 0019 §2: finished review steps stay on the path; the one that stands now is the current row.
+  const steps = useAppStore((s) => s.steps);
+  const sectionRefreshes = useAppStore((s) => s.sectionRefreshes);
+  const doneReviews = useMemo(() => new Set(doneReviewSteps(steps, new Set(Object.keys(sectionRefreshes)))), [steps, sectionRefreshes]);
+  const first = useReviewFirst();
+  const standingAfter = first?.kind === 'review' ? first.stepId : undefined;
   const soon = state === 'soon';
   const [override, setOverride] = useState<boolean | undefined>(undefined);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -400,14 +445,11 @@ function UnitCard({
             <ProgressBar ratio={items.length ? doneCount / items.length : 0} variant="thin" />
             <View style={{ gap: theme.space.s2 }}>
               {items.map(({ step, index }) => (
-                <PathRow
-                  key={index}
-                  step={step}
-                  index={index}
-                  onOpen={onOpen}
-                  onOpenCheckpoint={onOpenCheckpoint}
-                  anchorRef={anchorRef}
-                />
+                <View key={index} style={{ gap: theme.space.s2 }}>
+                  <PathRow step={step} index={index} onOpen={onOpen} onOpenCheckpoint={onOpenCheckpoint} anchorRef={anchorRef} />
+                  {doneReviews.has(index) ? <ReviewStepRow state="done" count={0} onOpen={onReviewStep} /> : null}
+                  {standingAfter === stepIdOf(step) ? <ReviewStepRow state="current" count={first?.count ?? 0} onOpen={onReviewStep} /> : null}
+                </View>
               ))}
             </View>
             {(canDo.length > 0 || (unit?.cultureCards?.length ?? 0) > 0) && (
@@ -505,12 +547,22 @@ export default function LearnScreen() {
     else console.warn('[refresh] the section refresh is due but no review could be built');
   };
 
-  /** Opens the step at `index` through the gate: a finished step replays, the current step waits for the refresh. */
+  /** ADR 0019 §2: a review step inside the unit, while the review queue is heavy. Built only when one stands. */
+  const startReviewStep = async () => {
+    const opened = await useAppStore.getState().startReviewStep(new Date());
+    if (opened) router.push('/review');
+    else console.warn('[review step] a review step stands but no review could be built');
+  };
+
+  /** Opens the step at `index` through the gates: a finished step replays, the current step waits for the refresh or review step. */
   const openThroughGate = (index: number, open: () => void) => {
     const state = useAppStore.getState();
-    const gate = sectionRefreshState(state, new Date()).gate;
-    if (stepOpens(gate, index, state.path.nextIndex)) return open();
-    if (index === state.path.nextIndex) return startRefresh();
+    const now = new Date();
+    const gate = sectionRefreshState(state, now).gate;
+    const review = reviewStepState(state, now).gate;
+    if (stepOpens(gate, index, state.path.nextIndex, review)) return open();
+    if (index !== state.path.nextIndex) return;
+    return gate.kind === 'refresh' ? startRefresh() : startReviewStep();
   };
 
   const openStep = (lessonId: string, index: number) => openThroughGate(index, () => open(lessonId, index));
@@ -526,6 +578,8 @@ export default function LearnScreen() {
     switch (action.kind) {
       case 'refresh':
         return startRefresh();
+      case 'review':
+        return startReviewStep();
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
       case 'checkpoint':
@@ -612,6 +666,7 @@ export default function LearnScreen() {
                       onOpen={openStep}
                       onOpenCheckpoint={openStepCheckpoint}
                       anchorRef={nextRowRef}
+                      onReviewStep={onContinue}
                     />
                   );
                 })}
@@ -619,7 +674,7 @@ export default function LearnScreen() {
               {section.units.some((u) => u.items.length > 0) ? (
                 <SectionRefreshRow
                   state={
-                    first !== null && finishedSection === section.id
+                    first?.kind === 'refresh' && finishedSection === section.id
                       ? 'current'
                       : section.units.every((u) => u.items.every((i) => i.index < nextIndex))
                         ? 'done'
