@@ -299,6 +299,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       sectionRefreshes: {},
       mistakes: [],
       confusionPairs: [],
+      introduced: new Set<string>(),
       remedyShown: [],
       remedyRequests: [],
       cardFeedback: [],

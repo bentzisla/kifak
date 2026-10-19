@@ -18,6 +18,13 @@ export const changelog: { version: string; date: string; items: string[] }[] = [
     ],
   },
   {
+    version: '1.9.28',
+    date: '2026-10-19',
+    items: [
+      'תיקון: חזרה כבר לא שואלת על מילה מהשיעורים שדילגו עליהם בקפיצה קדימה לפני שמוצג כרטיס ההיכרות שלה',
+    ],
+  },
+  {
     version: '1.9.27',
     date: '2026-10-19',
     items: [

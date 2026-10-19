@@ -115,3 +115,28 @@ export function derivePath(
   for (let i = 0; i < frontier; i++) if (!completed.has(stepIdOf(steps[i]!))) newBefore.push(i);
   return { nextIndex: frontier + 1, newBefore };
 }
+
+/**
+ * The items whose intro card the learner has seen: the `newItems` of every session that showed them (a lesson played, or a
+ * review that re-introduced them, ADR 0019 §4), and every card of a baseline (an install from before the event log). The
+ * zero-XP `lesson` events a test-out writes for the lessons it completes (ADR 0008 §6) do NOT count: those lessons were
+ * skipped, their intro cards never shown. A card outside this set is reviewed only after its intro card (and never warmed
+ * up or used as a distractor), so no exercise tests an item the learner was never taught.
+ */
+export function deriveIntroduced(events: readonly SyncEvent[]): Set<string> {
+  const out = new Set<string>();
+  for (const e of canonicalEvents(events)) {
+    if (e.type === 'baseline') {
+      for (const id of Object.keys(e.cards)) out.add(id);
+    } else if (e.type === 'session') {
+      if (isTestOutCompletion(e)) continue;
+      for (const id of e.newItems ?? []) out.add(id);
+    }
+  }
+  return out;
+}
+
+/** A lesson completed by a test-out: written with no XP (a played lesson always earns some, ADR 0008 §5). */
+export function isTestOutCompletion(e: Extract<SyncEvent, { type: 'session' }>): boolean {
+  return e.sessionKind === 'lesson' && e.completedStep && e.xp === 0;
+}
