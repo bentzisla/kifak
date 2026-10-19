@@ -358,6 +358,12 @@ sheet without the colour stripe, no shadow in dark, white inset answer cards wit
 still sit mid-screen in speak/listen ("אמרתי נכון", "לא יכול להקשיב עכשיו") move to the bottom bar in R7; the lesson
 counter vs bar mismatch needs a core helper (open-items I28). Next: R4 (Learn option A, restyle only).
 
+**R4 done in 1.9.30** (2026-10-19): Learn option A as a restyle (no path or Continue logic touched): a "למידה" title with
+a streak chip; the Continue hero on `primaryFill` with the goal ring (`onFill`), the lesson's first new phrases in Arabic
+with transliteration, and a light "המשך" button; section headers as plain type with the CEFR tag; unit cards without
+borders; path rows with a state disc and the current lesson as a soft sea row with an outlined "התחילו" pill, so the
+screen has one primary button. Next: R5 (Lesson Complete), R6 (Profile + Settings screen).
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)

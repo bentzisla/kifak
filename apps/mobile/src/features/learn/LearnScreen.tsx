@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
-import { AppText, Card, Icon, ProgressBar, Screen, useTheme, type Theme } from '@/ui';
+import { AppText, Card, Icon, ProgressBar, Screen, elevation, surfaceShadow, useTheme, type Theme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
@@ -57,20 +57,16 @@ function SectionBanner({
   const total = section.units.length;
   const soon = total === 0;
   return (
-    <View
-      testID={`section-header-${section.id}`}
-      style={{ backgroundColor: tone.bg, borderRadius: theme.radius.xl, padding: theme.space.s6, gap: theme.space.s3 }}
-    >
+    <View testID={`section-header-${section.id}`} style={{ gap: theme.space.s2, paddingTop: theme.space.s3 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <AppText variant="heCaption" style={{ color: tone.fg }}>
+        <AppText variant="heSmall" color="textSecondary">
           {section.id === 0 ? 'פתיחה' : `סקשן ${section.id}`}
         </AppText>
         {section.cefr && section.cefr !== '—' ? (
           <View
             style={{
               borderRadius: theme.radius.pill,
-              borderWidth: 1,
-              borderColor: tone.fg,
+              backgroundColor: tone.bg,
               paddingHorizontal: theme.space.s4,
               paddingVertical: 2,
             }}
@@ -79,8 +75,8 @@ function SectionBanner({
           </View>
         ) : null}
       </View>
-      <AppText variant="heH1" style={{ color: tone.fg }}>{section.titleHe}</AppText>
-      <AppText variant="heSmall" style={{ color: tone.fg }}>
+      <AppText variant="heH1" accessibilityRole="header">{section.titleHe}</AppText>
+      <AppText variant="heSmall" color="textSecondary">
         {soon ? 'היחידות יתפרסמו בהמשך' : `${total} יחידות · ${doneUnits} הושלמו`}
       </AppText>
       {!soon && <ProgressBar ratio={fraction} variant="thin" />}
@@ -118,14 +114,14 @@ function CultureNote({ title, body, testID }: { title: string; body: string; tes
 function Node({ state }: { state: UnitState }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const bg = state === 'done' ? c.success : state === 'current' ? c.primary : c.surface;
-  const border = state === 'done' ? c.success : state === 'current' ? c.primary : c.border;
+  const bg = state === 'done' ? c.successFill : state === 'current' ? c.primaryFill : c.bgSunken;
+  const border = state === 'done' ? c.successFill : state === 'current' ? c.primaryFill : c.border;
   return (
     <View
       style={{
-        width: 26,
-        height: 26,
-        borderRadius: 13,
+        width: 28,
+        height: 28,
+        borderRadius: 14,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: bg,
@@ -134,12 +130,75 @@ function Node({ state }: { state: UnitState }) {
       }}
     >
       {state === 'done' ? (
-        <Icon name="check" size={14} color="textInverse" strokeWidth={3} />
+        <Icon name="check" size={14} color="onSuccessFill" strokeWidth={3} />
       ) : state === 'current' ? (
-        <Icon name="play" size={12} color="textInverse" strokeWidth={3} />
+        <Icon name="play" size={12} color="onPrimaryFill" strokeWidth={3} />
       ) : state === 'locked' ? (
         <Icon name="lock" size={12} color="disabledText" />
       ) : null}
+    </View>
+  );
+}
+
+/** The top of Learn: the tab's title (as on Practice and Friends) and the streak as a small chip, the same number as Profile's "ימים ברצף". */
+function LearnHeader() {
+  const { theme } = useTheme();
+  const streak = useAppStore((s) => s.displayedStreak());
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s4 }}>
+      <AppText variant="heH1" accessibilityRole="header" style={{ flex: 1 }}>
+        למידה
+      </AppText>
+      <View
+        testID="learn-streak"
+        accessible
+        accessibilityLabel={`רצף: ${streak} ימים`}
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: theme.space.s2,
+          height: 36,
+          paddingHorizontal: theme.space.s4,
+          borderRadius: theme.radius.pill,
+          backgroundColor: theme.colors.surface,
+          borderWidth: 1,
+          borderColor: theme.colors.border,
+        }}
+      >
+        <Icon name="flame" size={18} color="streak" />
+        <AppText variant="heBodyStrong" color="streakText" style={{ fontVariant: ['tabular-nums'] }}>
+          {String(streak)}
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
+/** The disc in front of a lesson or checkpoint row: a filled check when done, an outlined ring now, a sunken lock later. */
+function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: 'done' | 'current' | 'locked' }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const done = status === 'done';
+  const current = status === 'current';
+  return (
+    <View
+      style={{
+        width: 32,
+        height: 32,
+        borderRadius: 16,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: done ? c.successFill : current ? c.surface : c.bgSunken,
+        borderWidth: current ? 2 : done ? 0 : 1,
+        borderColor: current ? c.primary : c.border,
+      }}
+    >
+      <Icon
+        name={done ? 'check' : kind === 'checkpoint' ? 'flag' : current ? 'play' : 'lock'}
+        size={done ? 16 : 14}
+        color={done ? 'onSuccessFill' : current ? 'primary' : 'textTertiary'}
+        strokeWidth={done ? 3 : 2.25}
+      />
     </View>
   );
 }
@@ -199,30 +258,26 @@ function PathRow({
         flexDirection: 'row',
         alignItems: 'center',
         gap: theme.space.s4,
-        minHeight: status === 'current' ? 76 : 52,
-        paddingHorizontal: theme.space.s4,
+        minHeight: status === 'current' ? 64 : 52,
+        paddingHorizontal: theme.space.s3,
         paddingVertical: status === 'current' ? theme.space.s3 : 0,
-        borderRadius: status === 'current' ? theme.radius.lg : theme.radius.md,
-        backgroundColor: status === 'current' ? c.primary : 'transparent',
-        opacity: status === 'locked' ? 0.6 : 1,
+        borderRadius: theme.radius.lg,
+        backgroundColor: status === 'current' ? c.primarySoft : 'transparent',
       }}
     >
-      <Icon
-        name={isLesson ? (status === 'done' ? 'checkCircle' : status === 'current' ? 'play' : 'lock') : 'flag'}
-        size={status === 'current' ? 22 : 18}
-        color={status === 'done' ? 'success' : status === 'current' ? 'textInverse' : 'textTertiary'}
-      />
+      <StepNode kind={isLesson ? 'lesson' : 'checkpoint'} status={status} />
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={status === 'current' ? 'textInverse' : 'text'}>{title}</AppText>
-        <AppText variant="heSmall" color={status === 'current' ? 'textInverse' : 'textSecondary'}>{stateLabel}</AppText>
+        <AppText variant="heBodyStrong" color={status === 'locked' ? 'textSecondary' : 'text'}>{title}</AppText>
+        <AppText variant="heSmall" color="textSecondary">{stateLabel}</AppText>
       </View>
       {status === 'current' ? (
         <View
           style={{
             borderRadius: theme.radius.pill,
-            backgroundColor: c.surface,
+            borderWidth: 2,
+            borderColor: c.primary,
             paddingHorizontal: theme.space.s4,
-            paddingVertical: theme.space.s2,
+            paddingVertical: theme.space.s1,
           }}
         >
           <AppText variant="heSmall" color="primary">{reviewFirst ? (first?.kind === 'review' ? 'לחזרה' : 'לרענון') : 'התחילו'}</AppText>
@@ -251,15 +306,13 @@ function ReviewStepRow({ state, count, onOpen }: { state: 'current' | 'done'; co
         paddingHorizontal: theme.space.s4,
         paddingVertical: current ? theme.space.s3 : 0,
         borderRadius: theme.radius.lg,
-        borderWidth: current ? 2 : 0,
-        borderColor: theme.colors.primary,
-        backgroundColor: current ? theme.colors.primary : 'transparent',
+        backgroundColor: current ? theme.colors.primarySoft : 'transparent',
       }}
     >
-      <Icon name={current ? 'repeat' : 'checkCircle'} size={18} color={current ? 'textInverse' : 'success'} />
+      <Icon name={current ? 'repeat' : 'checkCircle'} size={18} color={current ? 'primary' : 'success'} />
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={current ? 'textInverse' : 'text'}>חזרה</AppText>
-        <AppText variant="heSmall" color={current ? 'textInverse' : 'textSecondary'}>
+        <AppText variant="heBodyStrong">חזרה</AppText>
+        <AppText variant="heSmall" color="textSecondary">
           {current ? (count === 1 ? 'מילה אחת שדוהה' : `${count} מילים שדוהות`) : 'הושלם'}
         </AppText>
       </View>
@@ -286,20 +339,19 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
         paddingHorizontal: theme.space.s5,
         paddingVertical: theme.space.s3,
         borderRadius: theme.radius.lg,
-        borderWidth: 2,
-        borderColor: current ? theme.colors.primary : theme.colors.border,
-        backgroundColor: current ? theme.colors.primary : theme.colors.surface,
-        opacity: state === 'locked' ? 0.6 : 1,
+        borderWidth: current ? 0 : 1,
+        borderColor: theme.colors.border,
+        backgroundColor: current ? theme.colors.primarySoft : theme.colors.surface,
       }}
     >
       <Icon
         name={state === 'done' ? 'checkCircle' : state === 'current' ? 'repeat' : 'lock'}
         size={20}
-        color={state === 'done' ? 'success' : current ? 'textInverse' : 'textTertiary'}
+        color={state === 'done' ? 'success' : current ? 'primary' : 'textTertiary'}
       />
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={current ? 'textInverse' : 'text'}>רענון סוף הסקשן</AppText>
-        <AppText variant="heSmall" color={current ? 'textInverse' : 'textSecondary'}>
+        <AppText variant="heBodyStrong" color={state === 'locked' ? 'textSecondary' : 'text'}>רענון סוף הסקשן</AppText>
+        <AppText variant="heSmall" color="textSecondary">
           {current ? `${count} מילים שלא תרגלתם מזמן` : state === 'done' ? 'הושלם' : 'מילים שלא תרגלתם מזמן · נפתח בסוף הסקשן'}
         </AppText>
       </View>
@@ -330,7 +382,7 @@ function UnitCard({
   anchorRef: RefObject<View | null>;
   onReviewStep: () => void;
 }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const unit = getUnit(unitId);
   // ADR 0019 §2: finished review steps stay on the path; the one that stands now is the current row.
@@ -371,11 +423,8 @@ function UnitCard({
           flex: 1,
           marginBottom: theme.space.s5,
           borderRadius: theme.radius.lg,
-          borderWidth: state === 'current' ? 2 : 1,
-          borderColor: state === 'current' ? c.primary : c.border,
           backgroundColor: soon ? c.bgSunken : c.surface,
-          opacity: soon ? 0.75 : 1,
-          overflow: 'hidden',
+          ...(soon ? {} : colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowMd, colorScheme)),
         }}
       >
         <Pressable
@@ -388,7 +437,7 @@ function UnitCard({
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <View style={{ flex: 1, gap: 2 }}>
               <AppText variant="heCaption" color="textSecondary">{`יחידה ${number}`}</AppText>
-              <AppText variant="heH3" color={soon ? 'textSecondary' : 'text'}>{title}</AppText>
+              <AppText variant="heH2" color={soon ? 'textSecondary' : 'text'}>{title}</AppText>
               {showDownloadBadge && contentStatus && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
                   {contentStatus.state === 'downloading' && (
@@ -627,6 +676,7 @@ export default function LearnScreen() {
       scrollProps={{ onLayout: (e) => { viewportH.current = e.nativeEvent.layout.height; } }}
     >
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
+        <LearnHeader />
         <AccountNotice />
         <NudgeCard onGo={onContinue} />
         <ContinuePath onContinue={onContinue} />

@@ -42,6 +42,7 @@ const PAIRS: Array<[Key, Key, number]> = [
   ['primary', 'primarySoft', TEXT],
   ['onPrimarySoft', 'primarySoft', TEXT],
   ['onPrimaryFill', 'primaryFill', TEXT],
+  ['onPrimaryFillMuted', 'primaryFill', TEXT],
   ['onSuccessFill', 'successFill', TEXT],
   ['onSuccessSoft', 'successSoft', TEXT],
   ['onErrorFill', 'errorFill', TEXT],
