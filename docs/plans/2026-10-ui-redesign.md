@@ -350,7 +350,7 @@ primitives `ArchFrame`, `ListRow`, `SectionHeader`, `SegmentedControl` (used by 
 contrast test. Screens themselves are unchanged in layout; they pick up the new tokens. R0 (the font comparison) is the
 Settings switch rather than a throwaway screen. Ben saw 1.9.25 on the phone ("seems good", 2026-10-19).
 
-**R2/R3 done in 1.9.28** (2026-10-19): exercise prompts at `hePrompt`; options with ✓/✕ on the card after checking and a
+**R2/R3 done in 1.9.29** (2026-10-19): exercise prompts at `hePrompt`; options with ✓/✕ on the card after checking and a
 press scale; Arabic truly centred wherever `textAlign: 'center'` is asked (match cards, answers); the tile answer on a
 notebook line; tiles with a hairline and 3 dp edge; audio buttons as soft discs (deep fill while playing); the feedback
 sheet without the colour stripe, no shadow in dark, white inset answer cards with a ✓/✕ label, ≈ for "almost", and no

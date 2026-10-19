@@ -74,7 +74,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | ID | Proposal | Source |
 |---|---|---|
 | I1 | `maxFontSizeMultiplier` and a `minHeight` for buttons: very large system fonts clip fixed-height buttons. | docs/03 pass |
-| I3 | Since 1.9.28 cards and the feedback sheet draw no shadow in dark and `Button` has a keyboard focus ring; the explanation sheet still draws `shadowLg` in dark, and other pressables (options, tiles, rows) have no focus ring. | UI redesign R7/R8 |
+| I3 | Since 1.9.29 cards and the feedback sheet draw no shadow in dark and `Button` has a keyboard focus ring; the explanation sheet still draws `shadowLg` in dark, and other pressables (options, tiles, rows) have no focus ring. | UI redesign R7/R8 |
 | I4 | App icon and splash are still the Expo template. | docs/03 pass |
 | I5 | Locked path rows: a gentle "finish the current lesson first" message instead of a dead tap. | docs/03 pass |
 | I7 | Report sheet: show the reported tip's text so the learner can point at the wrong part. | report u19.l3 (2026-10-12) |

@@ -1,5 +1,5 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
-import { correctRunTitle, isCorrectRunMilestone, resolveGender, type Answer, type CheckResult, type DiffSegment } from '@app/core';
+import { correctRunTitle, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment } from '@app/core';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
@@ -9,7 +9,7 @@ import { AppText, Button, Icon, elevation, space, surfaceShadow, type, useReduce
 
 import type { CardRef } from '@/data';
 import { feedbackBodyMaxHeight } from '../feedbackLayout';
-import { hasArabic, lexiconTranslit } from '../text';
+import { isArabicAnswer, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 import { ExplainFeedbackIcons } from './CardFeedback';
@@ -205,7 +205,8 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
       </View>
     );
   }
-  if (hasArabic(value)) {
+  // Only an Arabic answer goes to the Arabic face; a Hebrew option or gloss (it may quote Arabic as {ar:…}) is AppText.
+  if (isArabicAnswer(value)) {
     const tr = showTranslit ? lexiconTranslit(value, gender) : undefined;
     return (
       <View style={styles.answerRow}>
@@ -218,7 +219,7 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
     );
   }
   return (
-    <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
+    <AppText variant="hePrompt" testID="feedback-answer-he" style={{ textAlign: 'auto' }}>
       {value}
     </AppText>
   );
@@ -243,10 +244,11 @@ function AlmostDiff({
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const correctText = typeof correct === 'string' ? correct : resolveGender(correct, gender).ar;
-  const tr = showTranslit && hasArabic(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
+  // The diff lines are plain Text: a Hebrew answer that quotes Arabic shows its words, not its {ar:…} markup.
+  const correctText = stripRich(typeof correct === 'string' ? correct : resolveGender(correct, gender).ar);
+  const tr = showTranslit && isArabicAnswer(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
   const line = (skip: DiffSegment['type'], fallback: string, bg: string, fg: string, accent: string) => (
-    <Text style={[hasArabic(fallback) ? styles.arL : styles.heL, { color: c.text }]}>
+    <Text style={[isArabicAnswer(fallback) ? styles.arL : styles.heL, { color: c.text }]}>
       {diff
         ? diff
             .filter((s) => s.type !== skip)
