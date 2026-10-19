@@ -10,7 +10,7 @@ import {
   type TestOutOffer,
 } from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, ScrollView, View, type LayoutRectangle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -27,11 +27,11 @@ import {
 import { e2ePlain } from '@/features/lesson/e2e';
 import { correctHaptic } from '@/features/lesson/haptics';
 import { useLastResult } from '@/features/lesson/result';
-import { AppText, ArabicText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
 
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
-import { AccuracyBandLine, SayableCard, WorthAnotherLook } from './RecapBlocks';
+import { AccuracyBandLine, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
 import { UnitMilestone } from './UnitMilestone';
 import { useCountUp } from './useCountUp';
 
@@ -187,222 +187,198 @@ export default function LessonCompleteScreen() {
     </AppText>
   );
 
-  // Deliberately NOT bottom-pinned: the in-lesson "המשך"/"בדיקה" button lives at the bottom, so the summary's
-  // action sits mid-screen under the stats, and ignores taps until the screen has settled.
   const action = (
-    <Animated.View
-      style={{
-        opacity: fade,
-        alignSelf: 'stretch',
-        width: '100%',
-        paddingTop: theme.space.s3,
-        paddingBottom: Math.max(theme.space.s3, insets.bottom),
+    <Button
+      testID="complete-continue"
+      title="סיום"
+      disabled={!armed}
+      onPress={() => {
+        if (!armed) return;
+        router.replace(completeDestination({ isReview, reviewOrigin, offerSave }));
       }}
-    >
-      <Button
-        testID="complete-continue"
-        title="סיום"
-        disabled={!armed}
-        onPress={() => {
-          if (!armed) return;
-          router.replace(completeDestination({ isReview, reviewOrigin, offerSave }));
-        }}
-        fullWidth
-      />
-    </Animated.View>
+      fullWidth
+    />
   );
 
-  // A test-out that passed (ADR 0008 §6): the unit's remaining lessons are marked completed.
-  if (testOut?.passed) {
-    return (
-      <Screen>
-        <View style={{ flex: 1, justifyContent: 'center', gap: theme.space.s7, alignSelf: 'stretch' }}>
-          <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
-            <Star8 size={128}>
-              <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
-            </Star8>
-            <View testID="testout-passed" style={{ alignItems: 'center', gap: theme.space.s3 }}>
-              <AppText variant="heDisplay" style={{ textAlign: 'center' }}>
-                עברת!
-              </AppText>
-              {testOut.completedLessons > 0 ? (
-                <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="testout-lessons">
-                  {lessonsMarkedHe(testOut.completedLessons)}
-                </AppText>
-              ) : null}
-            </View>
-            {checkpoint && !checkpoint.assessed ? (
-              <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="complete-checkpoint-unassessed">
-                בלי בדיקת דיבור הפעם
-              </AppText>
-            ) : null}
-          </View>
-          {stats}
-          {goalCard}
-          {action}
-        </View>
-      </Screen>
-    );
-  }
-
-  // A unit test below the pass mark (ADR 0008 §6): the path stays, and trying again is free.
-  if (testOut && !testOut.passed && testOut.kind === 'unittest') {
-    return (
-      <Screen scroll>
-        <View style={{ gap: theme.space.s6, paddingTop: theme.space.s7, paddingBottom: theme.space.s5, alignSelf: 'stretch' }}>
-          <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
-            <Star8 size={128}>
-              <Icon name="repeat" size={56} color="onPrimarySoft" strokeWidth={3} />
-            </Star8>
-            <AppText variant="heDisplay" style={{ textAlign: 'center' }} testID="testout-failed">
-              {`עוד לא. צריך ${Math.round(UNIT_TEST_PASS_SCORE * 100)}%`}
-            </AppText>
-            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
-              אפשר לנסות שוב, או להמשיך במסלול כרגיל.
-            </AppText>
-          </View>
-          {stats}
-          {goalCard}
-          <Animated.View style={{ opacity: fade, alignSelf: 'stretch', paddingBottom: Math.max(theme.space.s3, insets.bottom) }}>
-            <TestOutRetryButtons unitId={testOut.unitId} armed={armed} />
-          </Animated.View>
-        </View>
-      </Screen>
-    );
-  }
-
-  // A test-out checkpoint that passed without its speaking being checked (mic off): nothing is skipped (persist.ts).
-  if (testOut && !testOut.passed && checkpoint && checkpoint.passed && !checkpoint.assessed) {
-    return (
-      <Screen>
-        <View style={{ flex: 1, justifyContent: 'center', gap: theme.space.s7, alignSelf: 'stretch' }}>
-          <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
-            <Star8 size={128}>
-              <Icon name="repeat" size={56} color="onPrimarySoft" strokeWidth={3} />
-            </Star8>
-            <AppText variant="heDisplay" style={{ textAlign: 'center' }} testID="testout-unassessed">
-              כדי לקפוץ קדימה צריך בדיקת דיבור
-            </AppText>
-            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
-              הפעם לא נבדק דיבור, ולכן השיעורים לא דולגו. אפשר להמשיך בשיעורים כרגיל, או להפעיל את המיקרופון ולנסות שוב.
-            </AppText>
-          </View>
-          {stats}
-          {goalCard}
-          {action}
-        </View>
-      </Screen>
-    );
-  }
-
-  // A checkpoint below the pass mark (ADR 0008 §5): the path stays, retries are unlimited, a targeted review is offered.
-  if (checkpoint && !checkpoint.passed) {
-    return (
-      <Screen scroll>
-        <View style={{ gap: theme.space.s6, paddingTop: theme.space.s7, paddingBottom: theme.space.s5, alignSelf: 'stretch' }}>
-          <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
-            <Star8 size={128}>
-              <Icon name="repeat" size={56} color="onPrimarySoft" strokeWidth={3} />
-            </Star8>
-            <AppText variant="heDisplay" style={{ textAlign: 'center' }} testID="complete-checkpoint-failed">
-              {`עוד לא עברת… צריך ${Math.round(CHECKPOINT_PASS_SCORE * 100)}%`}
-            </AppText>
-            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
-              אפשר לחזור על מה שפספסתם ולנסות שוב, בלי הגבלה.
-            </AppText>
-          </View>
-          {stats}
-          {goalCard}
-          <Animated.View style={{ opacity: fade, alignSelf: 'stretch', paddingBottom: Math.max(theme.space.s3, insets.bottom) }}>
-            <CheckpointRetryButtons unitId={unitIdOfLessonId(last.lessonId)} missedItems={checkpoint.missedItems} armed={armed} testOut={testOut !== undefined} />
-          </Animated.View>
-        </View>
-      </Screen>
-    );
-  }
-
-  if (isCheckpoint) {
-    return (
-      <Screen>
-        {/* flexGrow keeps the block centred while it fits; the unit milestone below can make it scroll. */}
-        <ScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', gap: theme.space.s7, alignItems: 'stretch' }}
-          showsVerticalScrollIndicator={false}
-        >
-          <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
-            <Star8 size={128}>
-              <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
-            </Star8>
-            {titleNode}
-            {checkpoint && !checkpoint.assessed ? (
-              <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="complete-checkpoint-unassessed">
-                בלי בדיקת דיבור הפעם
-              </AppText>
-            ) : null}
-          </View>
-          {stats}
-          <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />
-          {goalCard}
-          {action}
-        </ScrollView>
-      </Screen>
-    );
-  }
-
-  return (
+  // Every variant keeps its action in a fixed bar at the bottom, the recap scrolling above it (a learner report: the recap
+  // blocks and the unit milestone pushed "סיום" below the fold). The action ignores taps until the screen has settled, so a
+  // tap carried over from the lesson's own bottom button does not skip the summary.
+  const layout = (body: ReactNode, footer: ReactNode, o: { gap: number; centered?: boolean }) => (
     <Screen>
+      {/* flexGrow keeps a centred block centred while it fits; a longer recap scrolls. */}
       <ScrollView
         style={{ flex: 1 }}
         contentContainerStyle={{
-          gap: theme.space.s5,
+          flexGrow: 1,
+          justifyContent: o.centered ? 'center' : 'flex-start',
+          gap: o.gap,
           paddingTop: theme.space.s7,
           paddingBottom: theme.space.s5,
           alignItems: 'stretch',
         }}
         showsVerticalScrollIndicator={false}
       >
-        {titleNode}
-        {isReview && (
-          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>{last.summary.itemGrades.length === 1 ? 'חזרה על פריט אחד' : `חזרה על ${last.summary.itemGrades.length} פריטים`}</AppText>
-        )}
-
-        {stats}
-        {isReview ? null : <AccuracyBandLine accuracy={summary.accuracy} mode={challengeMode} />}
-        {learning}
-        {sayable ? <SayableCard sentence={sayable} showTranslit={showTranslit} /> : null}
-        <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />
-        {isReview ? null : <WorthAnotherLook items={worthALook} showTranslit={showTranslit} />}
-        {offer ? <TestOutOfferCard offer={offer} armed={armed} /> : null}
-        {goalCard}
-        {action}
-
-        {words.length > 0 && (
-          <View style={{ gap: theme.space.s3 }}>
-            <AppText variant="heH3">מילים חדשות ({words.length})</AppText>
-            {words.map((w) => (
-              <View
-                key={w.id}
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: theme.space.s4,
-                  paddingHorizontal: theme.space.s4,
-                  paddingVertical: theme.space.s2,
-                  borderRadius: theme.radius.md,
-                  borderWidth: 2,
-                  borderColor: theme.colors.border,
-                  backgroundColor: theme.colors.surface,
-                }}
-              >
-                <AppText variant="heBody" color="textSecondary" style={{ flex: 1 }}>{w.he.join(' / ')}</AppText>
-                <ArabicText text={w.text} size="S" gender={gender} />
-              </View>
-            ))}
-          </View>
-        )}
+        {body}
       </ScrollView>
+      <Animated.View
+        testID="complete-footer"
+        style={{ opacity: fade, alignSelf: 'stretch', paddingTop: theme.space.s3, paddingBottom: Math.max(theme.space.s3, insets.bottom) }}
+      >
+        {footer}
+      </Animated.View>
     </Screen>
+  );
+
+  // A test-out that passed (ADR 0008 §6): the unit's remaining lessons are marked completed.
+  if (testOut?.passed) {
+    return layout(
+      <>
+        <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
+          <Star8 size={128}>
+            <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
+          </Star8>
+          <View testID="testout-passed" style={{ alignItems: 'center', gap: theme.space.s3 }}>
+            <AppText variant="heDisplay" style={{ textAlign: 'center' }}>
+              עברת!
+            </AppText>
+            {testOut.completedLessons > 0 ? (
+              <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="testout-lessons">
+                {lessonsMarkedHe(testOut.completedLessons)}
+              </AppText>
+            ) : null}
+          </View>
+          {checkpoint && !checkpoint.assessed ? (
+            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="complete-checkpoint-unassessed">
+              בלי בדיקת דיבור הפעם
+            </AppText>
+          ) : null}
+        </View>
+        {stats}
+        {goalCard}
+      </>,
+      action,
+      { gap: theme.space.s7, centered: true },
+    );
+  }
+
+  // A unit test below the pass mark (ADR 0008 §6): the path stays, and trying again is free.
+  if (testOut && !testOut.passed && testOut.kind === 'unittest') {
+    return layout(
+      <>
+        <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
+          <Star8 size={128}>
+            <Icon name="repeat" size={56} color="onPrimarySoft" strokeWidth={3} />
+          </Star8>
+          <AppText variant="heDisplay" style={{ textAlign: 'center' }} testID="testout-failed">
+            {`עוד לא. צריך ${Math.round(UNIT_TEST_PASS_SCORE * 100)}%`}
+          </AppText>
+          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
+            אפשר לנסות שוב, או להמשיך במסלול כרגיל.
+          </AppText>
+        </View>
+        {stats}
+        {goalCard}
+      </>,
+      <TestOutRetryButtons unitId={testOut.unitId} armed={armed} />,
+      { gap: theme.space.s6 },
+    );
+  }
+
+  // A test-out checkpoint that passed without its speaking being checked (mic off): nothing is skipped (persist.ts).
+  if (testOut && !testOut.passed && checkpoint && checkpoint.passed && !checkpoint.assessed) {
+    return layout(
+      <>
+        <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
+          <Star8 size={128}>
+            <Icon name="repeat" size={56} color="onPrimarySoft" strokeWidth={3} />
+          </Star8>
+          <AppText variant="heDisplay" style={{ textAlign: 'center' }} testID="testout-unassessed">
+            כדי לקפוץ קדימה צריך בדיקת דיבור
+          </AppText>
+          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
+            הפעם לא נבדק דיבור, ולכן השיעורים לא דולגו. אפשר להמשיך בשיעורים כרגיל, או להפעיל את המיקרופון ולנסות שוב.
+          </AppText>
+        </View>
+        {stats}
+        {goalCard}
+      </>,
+      action,
+      { gap: theme.space.s7, centered: true },
+    );
+  }
+
+  // A checkpoint below the pass mark (ADR 0008 §5): the path stays, retries are unlimited, a targeted review is offered.
+  if (checkpoint && !checkpoint.passed) {
+    return layout(
+      <>
+        <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
+          <Star8 size={128}>
+            <Icon name="repeat" size={56} color="onPrimarySoft" strokeWidth={3} />
+          </Star8>
+          <AppText variant="heDisplay" style={{ textAlign: 'center' }} testID="complete-checkpoint-failed">
+            {`עוד לא עברת… צריך ${Math.round(CHECKPOINT_PASS_SCORE * 100)}%`}
+          </AppText>
+          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
+            אפשר לחזור על מה שפספסתם ולנסות שוב, בלי הגבלה.
+          </AppText>
+        </View>
+        {stats}
+        {goalCard}
+      </>,
+      <CheckpointRetryButtons unitId={unitIdOfLessonId(last.lessonId)} missedItems={checkpoint.missedItems} armed={armed} testOut={testOut !== undefined} />,
+      { gap: theme.space.s6 },
+    );
+  }
+
+  if (isCheckpoint) {
+    return layout(
+      <>
+        <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
+          <Star8 size={128}>
+            <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
+          </Star8>
+          {titleNode}
+          {checkpoint && !checkpoint.assessed ? (
+            <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="complete-checkpoint-unassessed">
+              בלי בדיקת דיבור הפעם
+            </AppText>
+          ) : null}
+        </View>
+        {stats}
+        <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />
+        {goalCard}
+      </>,
+      action,
+      { gap: theme.space.s7, centered: true },
+    );
+  }
+
+  return layout(
+    <>
+      {titleNode}
+      {isReview && (
+        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>{last.summary.itemGrades.length === 1 ? 'חזרה על פריט אחד' : `חזרה על ${last.summary.itemGrades.length} פריטים`}</AppText>
+      )}
+
+      {stats}
+      {isReview ? null : <AccuracyBandLine accuracy={summary.accuracy} mode={challengeMode} />}
+      {learning}
+      {sayable ? <SayableCard sentence={sayable} showTranslit={showTranslit} /> : null}
+      <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />
+      {isReview ? null : <WorthAnotherLook items={worthALook} showTranslit={showTranslit} />}
+      {offer ? <TestOutOfferCard offer={offer} armed={armed} /> : null}
+      {goalCard}
+
+      {words.length > 0 && (
+        <View style={{ gap: theme.space.s3 }}>
+          <AppText variant="heH3">מילים חדשות ({words.length})</AppText>
+          {words.map((w) => (
+            <WordPairRow key={w.id} he={w.he.join(' / ')} item={w} tier="T3" gender={gender} />
+          ))}
+        </View>
+      )}
+    </>,
+    action,
+    { gap: theme.space.s5 },
   );
 }

@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, ArabicText, space } from '@/ui';
 
-import { alignStart } from './layout';
+import { alignStart, textAlignStart } from './layout';
 import { useTranslitFade } from './useTranslitFade';
 import { GlossableArabic } from './WordGloss';
 
@@ -36,7 +36,7 @@ export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, ali
   const fade = useTranslitFade(text, gender, showTranslit);
   const translit = showTranslit && !fade.hidden;
   // Chat bubbles (`start`) keep Arabic RTL-right-aligned; prompts stay centered.
-  const textAlign = align === 'center' ? 'center' : 'right';
+  const textAlign = align === 'center' ? 'center' : textAlignStart;
   const frame = align === 'center' ? styles.center : styles.start;
   return (
     <View style={frame}>

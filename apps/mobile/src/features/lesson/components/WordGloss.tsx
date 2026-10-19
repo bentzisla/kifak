@@ -8,7 +8,7 @@ import { AppText, Icon, arabicFaceScale, radius, space, type, useTheme } from '@
 
 import { isGlossActive } from '../glossHint';
 import { hebrewGlossParts } from '../glossParts';
-import { rowFromRight } from './layout';
+import { rowFromRight, textAlignStart } from './layout';
 
 export interface GlossApi {
   /** Every meaning licensed for a word: none (plain text), one, or several for a homograph. */
@@ -222,7 +222,7 @@ export function GlossableArabic({
   const tr = type[trKey[size]];
   return (
     <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, alignItems: align === 'center' ? 'center' : 'stretch' }}>
-      <Text style={[arStyle, { textAlign: align === 'center' ? 'center' : 'right', maxWidth: '100%' }]} accessibilityLanguage="ar">
+      <Text style={[arStyle, { textAlign: align === 'center' ? 'center' : textAlignStart, maxWidth: '100%' }]} accessibilityLanguage="ar">
         {tokens.map((p, i) => (
           <Text key={`${p.token}-${i}`}>
             {i > 0 ? ' ' : ''}
@@ -240,7 +240,7 @@ export function GlossableArabic({
         <AppText
           variant={trKey[size]}
           color="textSecondary"
-          style={{ textAlign: align === 'center' ? 'center' : 'right', alignSelf: 'stretch', fontSize: tr.fontSize, lineHeight: tr.lineHeight }}
+          style={{ textAlign: align === 'center' ? 'center' : textAlignStart, alignSelf: 'stretch', fontSize: tr.fontSize, lineHeight: tr.lineHeight }}
         >
           {text.heTranslit}
         </AppText>

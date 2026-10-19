@@ -1,12 +1,11 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
 import { correctRunTitle, isCorrectRunMilestone, resolveGender, type Answer, type CheckResult, type DiffSegment } from '@app/core';
-import { useEffect, type ReactNode } from 'react';
-import { AccessibilityInfo, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import Animated, { SlideInDown } from 'react-native-reanimated';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { AccessibilityInfo, Animated, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
-import { AppText, Button, Icon, elevation, space, type, useTheme, type IconName } from '@/ui';
+import { AppText, Button, Icon, elevation, space, type, useReduceMotion, useTheme, type IconName } from '@/ui';
 
 import type { CardRef } from '@/data';
 import { feedbackBodyMaxHeight } from '../feedbackLayout';
@@ -83,12 +82,23 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     }
   }, [title]);
 
+  // The sheet rises a little and fades in with React Native's own Animated, never a Reanimated `entering` animation: on
+  // Android that can leave the sheet drawn mid-screen with its "המשך" touch target elsewhere (learner reports from a review:
+  // the sheet stuck in the middle and could not be dismissed), as it did to the explanation sheet before (f790b1f7). The
+  // motion ends at the sheet's own layout position, so a layout change while it runs (the keyboard closing) cannot strand it.
+  const reduceMotion = useReduceMotion();
+  const enter = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (reduceMotion) enter.setValue(1);
+    else Animated.timing(enter, { toValue: 1, duration: 240, useNativeDriver: true }).start();
+  }, [enter, reduceMotion]);
+  const enterStyle = { opacity: enter, transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }] };
+
   return (
     <Animated.View
-      entering={SlideInDown.duration(240)}
       testID="feedback-sheet"
       accessibilityLiveRegion="assertive"
-      style={[styles.sheet, { backgroundColor: palette.bg, borderTopColor: palette.accent }]}
+      style={[styles.sheet, { backgroundColor: palette.bg, borderTopColor: palette.accent }, enterStyle]}
     >
       <View testID={runMilestone ? `correct-run-${correctRun}` : undefined}>
         <View testID={`verdict-${v}`} style={styles.titleRow}>

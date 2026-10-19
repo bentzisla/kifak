@@ -327,7 +327,7 @@
 | אירוע | אנימציה בפועל | משך |
 |---|---|---|
 | לחיצה על `Button` | face יורד ל-`depth.button` ועולה ב-`withSpring(press)` (§5) | 80 + קפיצה |
-| FeedbackSheet (כל שלושת המצבים) | `SlideInDown.duration(240)` (Reanimated layout animation), בלי קפיצת `sheet` ובלי אווטאר/"+1 XP" | 240 |
+| FeedbackSheet (כל שלושת המצבים) | `Animated.timing` של React Native: שקיפות 0→1 והחלקה 24→0dp (לא `entering` של Reanimated על תצוגה עם כפתורים: באנדרואיד יעד המגע נתקע), בלי קפיצת `sheet` ובלי אווטאר/"+1 XP" | 240 |
 | מילוי ProgressBar | `withTiming` ל-ratio החדש (`motion.duration.base`), בלי shimmer ובלי הבזק זהב בהשלמה | 240 |
 | טבעת יעד יומי (`GoalRing`, 56dp) | קשת `xp` מתמלאת מהערך הקודם (`withTiming`); סטטית ב-reduce-motion | 400 |
 | רצף תשובות נכונות (milestone) | `StreakBurst`: תג "🔥 N" קופץ מ-0.6 ל-1 (`withSpring`) + 6 כוכבי `Star8` מתפזרים ונמוגים; בנוסף `streakHaptic` | 600 |
@@ -337,7 +337,7 @@
 **מפרט שלא מומש** (אין קוד): Tile שעף לשורת התשובה ובחזרה (`settle`; בפועל קפיצה מיידית), shake של שורת התשובה בשגוי, החלפת `CharacterAvatar`, מעבר תרגיל בהחלקה, shimmer ב-ProgressBar, `StreakFlame` מונפש (להבה ב-`Icon` סטטי), Toast נכנס מלמעלה (בפועל `ToastHost` של החברים מופיע ונעלם אחרי 4000ms בלי אנימציה, ולא 3000ms).
 
 ### 6.6 Reduce Motion (`AccessibilityInfo.isReduceMotionEnabled`)
-ה-hook `useReduceMotion()` (`ui/useReduceMotion.ts`) מחזיר `null` עד שהערך ידוע, אחר כך `true`/`false` (כשל = `false`), כדי שתנועה דקורטיבית לא תתחיל ותיעצר. **אין הגדרה פנימית "הפחת אנימציות"**: רק העדפת המערכת. בפועל: `GoalRing` (ללא אנימציה), `useCountUp` (המספר הסופי מיד), `Celebration` (לא מצייר), `LevelCard` (בלי `FadeIn`) ו-`StreakBurst` (תג סטטי; בודק את `AccessibilityInfo` בעצמו) מכבדים אותה. ה-`Button` וה-`FeedbackSheet` אינם משתנים (3D press נשמר במפורש; `SlideInDown` של ה-Sheet נשאר).
+ה-hook `useReduceMotion()` (`ui/useReduceMotion.ts`) מחזיר `null` עד שהערך ידוע, אחר כך `true`/`false` (כשל = `false`), כדי שתנועה דקורטיבית לא תתחיל ותיעצר. **אין הגדרה פנימית "הפחת אנימציות"**: רק העדפת המערכת. בפועל: `GoalRing` (ללא אנימציה), `useCountUp` (המספר הסופי מיד), `Celebration` (לא מצייר), `LevelCard` (בלי `FadeIn`) ו-`StreakBurst` (תג סטטי; בודק את `AccessibilityInfo` בעצמו) מכבדים אותה. ה-`Button` אינו משתנה (3D press נשמר במפורש); ה-`FeedbackSheet` מופיע במקומו בלי תנועה.
 המפרט המלא להלן הוא כיוון לעתיד — כשמופעל, **מחליפים תנועה בשינוי מצב מיידי או crossfade 150ms:**
 | רגיל | Reduce Motion |
 |---|---|
@@ -526,7 +526,7 @@
 אין "החזק כדי לדבר" (נגישות מוטורית): לחיצה = התחל, לחיצה = סיים.
 
 #### 11.2.2 FeedbackSheet — מבנה
-תחתון, מעל תוכן התרגיל, רדיוס עליון 28 (`xl`), פס עליון 3dp בצבע המצב, צל `shadowLg`, ריפוד `gutter` 20 בצדדים ו-16 מלמעלה/למטה (`shadowLg` מוגדר גם בכהה); אין גובה מינימלי של 148dp. נכנס ב-`SlideInDown.duration(240)` ונשאר עד "המשך". גוף התוכן גולל כשהמסך נמוך (`feedbackBodyMaxHeight`).
+תחתון, מעל תוכן התרגיל, רדיוס עליון 28 (`xl`), פס עליון 3dp בצבע המצב, צל `shadowLg`, ריפוד `gutter` 20 בצדדים ו-16 מלמעלה/למטה (`shadowLg` מוגדר גם בכהה); אין גובה מינימלי של 148dp. נכנס בעלייה ודהייה של 240ms (`Animated` של React Native) ונשאר עד "המשך". גוף התוכן גולל כשהמסך נמוך (`feedbackBodyMaxHeight`).
 ```
 ┌───────────────────────────────────────────┐
 │ (●✓)  נכון!  / מצוין! / בול!       [דיווח]│  ← heH2 + עיגול 32dp (+StreakBurst במילסטון; אייקון דיווח למחובר)

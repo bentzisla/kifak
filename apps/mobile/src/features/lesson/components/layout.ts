@@ -10,3 +10,10 @@ const isRtl = Platform.OS === 'web' ? true : I18nManager.isRTL;
 export const rowFromRight: 'row' | 'row-reverse' = isRtl ? 'row' : 'row-reverse';
 /** `alignItems` value that aligns to the start (right) edge. */
 export const alignStart: 'flex-start' | 'flex-end' = isRtl ? 'flex-start' : 'flex-end';
+/**
+ * `textAlign` for text that starts at the RIGHT edge. React Native swaps `left` and `right` under an RTL layout, so once
+ * `forceRTL` is active `'right'` is drawn at the LEFT edge on Android (a learner report: the u22 story text hugged the
+ * left). There the natural alignment (`auto`: right for Hebrew and Arabic) is used; the web, and a first launch before
+ * `forceRTL` takes effect (an LTR layout), keep a plain `'right'`.
+ */
+export const textAlignStart: 'auto' | 'right' = Platform.OS !== 'web' && I18nManager.isRTL ? 'auto' : 'right';

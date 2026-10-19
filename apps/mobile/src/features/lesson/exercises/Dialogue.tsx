@@ -9,7 +9,7 @@ import { AppText, Button, Icon, ProgressBar, radius, space, useTheme } from '@/u
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { ChoiceList } from '../components/ChoiceList';
-import { alignStart, rowFromRight } from '../components/layout';
+import { alignStart, rowFromRight, textAlignStart } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { SpeakFlow } from '../components/SpeakFlow';
 import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
@@ -438,7 +438,7 @@ interface TaskProps {
 function RetryNote() {
   const { theme } = useTheme();
   return (
-    <AppText variant="heSmall" testID="dialogue-retry-note" style={{ color: theme.colors.error, textAlign: 'right' }}>
+    <AppText variant="heSmall" testID="dialogue-retry-note" style={{ color: theme.colors.error, textAlign: textAlignStart }}>
       לא בדיוק. נסו שוב
     </AppText>
   );
