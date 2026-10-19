@@ -16,8 +16,14 @@ const ArTextBase = z.strictObject({
   translitOverride: z.boolean().optional(),
 });
 
+/** What a run of whole words of one sentence means in that sentence (ADR 0020 §4); `he` may use {m|f} markup. */
+export const GlossSpan = z.strictObject({ ar: z.string().min(1), he: z.string().min(1) });
+export type GlossSpan = z.infer<typeof GlossSpan>;
+
 export const ArText = ArTextBase.extend({
   byGender: z.strictObject({ m: ArTextBase.optional(), f: ArTextBase.optional() }).optional(),
+  // Tap-to-gloss in context: spans whose lexicon meaning is wrong or missing in this sentence (ADR 0020 §4).
+  glosses: z.array(GlossSpan).optional(),
 });
 export type ArText = z.infer<typeof ArText>;
 

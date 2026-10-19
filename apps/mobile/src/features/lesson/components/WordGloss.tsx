@@ -1,22 +1,38 @@
-import type { ArText } from '@app/content-schema';
-import type { WordGloss } from '@app/core';
+import type { ArText, GlossSpan } from '@app/content-schema';
+import type { PhraseGloss, TapGloss, WordGloss } from '@app/core';
 import { createContext, useContext, useId, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Icon, arabicFaceScale, radius, space, type, useTheme } from '@/ui';
+import { AppText, Button, Icon, arabicFaceScale, radius, space, type, useTheme } from '@/ui';
 
-import { isGlossActive } from '../glossHint';
+import { isGlossActive, type GlossPlace } from '../glossHint';
 import { hebrewGlossParts } from '../glossParts';
 import { rowFromRight, textAlignStart } from './layout';
+
+/** A word inside a sentence: the sentence's words (Arabic as on screen, or Hebrew stripped of punctuation) and where the tap is (ADR 0020). */
+export interface GlossWhere extends GlossPlace {
+  lang: 'ar' | 'he';
+  words: readonly string[];
+  /** Authored meanings of word runs of this Arabic sentence (`ArText.glosses`). */
+  spans?: readonly GlossSpan[];
+}
 
 export interface GlossApi {
   /** Every meaning licensed for a word: none (plain text), one, or several for a homograph. */
   lookup: (token: string) => WordGloss[];
+  /** The gloss of a word in its sentence (phrase, own meaning, hint flag). Without it, `lookup` decides. */
+  tapGloss?: (token: string, where: GlossWhere) => TapGloss | undefined;
   /** Id of the tapped word whose gloss is open, if any. A word's id is its own, not its text: identical words are distinct. */
   activeId: string | null;
+  /** True for a word inside the phrase of the open gloss (marked together with the tapped word). */
+  inSpan?: (place: GlossPlace) => boolean;
   /** `fixed` is a meaning the word carries itself (an intro-card example row); the lexicon is not consulted for it. */
-  toggle: (id: string, token: string, fixed?: WordGloss) => void;
+  toggle: (id: string, token: string, fixed?: WordGloss, where?: GlossWhere) => void;
+  /** A hint was taken in this exercise (ADR 0020 §2): further hints open at once. */
+  hinted?: boolean;
+  /** Takes a hint in this exercise: the answer will grade `hard`. */
+  takeHint?: () => void;
   /** Closes the open gloss (a story clears its phrase when the next line appears). */
   dismiss?: () => void;
   /** No word opens a gloss, not even one that carries its own meaning (the read-only card in the explanation sheet). */
@@ -72,10 +88,13 @@ export function GlossWord({
   style,
   always = false,
   fixed,
+  where,
 }: {
   token: string;
   display?: string;
   style: StyleProp<TextStyle>;
+  /** The word's sentence and place in it: the gloss follows the sentence (ADR 0020 §1). */
+  where?: GlossWhere;
   /** The meaning of this very word (an intro-card example row), taken from the card rather than looked up by spelling. */
   fixed?: WordGloss;
   /** Draw the gloss affordance even when this token has no meaning, so a choice list cannot mark the answer by leaving it plain. */
@@ -83,13 +102,16 @@ export function GlossWord({
 }) {
   const api = useGloss();
   // One id per rendered word: the open gloss belongs to this word, not to every word spelled the same.
-  const id = useId();
+  const ownId = useId();
+  const id = where ? `${where.group}:${where.index}` : ownId;
   const longPress = useContext(LongPressGlossContext);
   const { theme } = useTheme();
   const shown = display ?? token;
-  const hasGloss = !api?.readOnly && (!!fixed || (api?.lookup(token).length ?? 0) > 0);
+  const inContext = !!where && !!api?.tapGloss && !fixed;
+  const hasGloss = !api?.readOnly && (!!fixed || (inContext ? !!api?.tapGloss?.(token, where!) : (api?.lookup(token).length ?? 0) > 0));
   if (!api || (!hasGloss && !always)) return <Text style={style}>{shown}</Text>;
-  const on = hasGloss && isGlossActive(api.activeId, id);
+  const on = hasGloss && (isGlossActive(api.activeId, id) || (!!where && !!api.inSpan?.(where)));
+  const open = () => api.toggle(id, token, fixed, inContext ? where : undefined);
   // React Native Web has no Text long-press; a right-click / touch-hold (contextmenu) stands in for it there.
   const webLongPress =
     Platform.OS === 'web' && longPress
@@ -97,7 +119,7 @@ export function GlossWord({
           onContextMenu: (e: { preventDefault?: () => void; stopPropagation?: () => void }) => {
             e.preventDefault?.();
             e.stopPropagation?.();
-            api.toggle(id, token, fixed);
+            open();
           },
         }
       : null;
@@ -107,9 +129,9 @@ export function GlossWord({
       onPress={(e) => {
         (e as { stopPropagation?: () => void }).stopPropagation?.();
         if (longPress) longPress.onTap?.();
-        else api.toggle(id, token, fixed);
+        else open();
       }}
-      onLongPress={longPress ? () => api.toggle(id, token, fixed) : undefined}
+      onLongPress={longPress ? open : undefined}
       selectable={false}
       accessibilityRole={longPress ? undefined : 'button'}
       accessibilityLabel={longPress ? undefined : `פירוש למילה ${shown}`}
@@ -148,6 +170,7 @@ export function GlossableHebrew({
   glossable?: boolean;
 }) {
   const { theme } = useTheme();
+  const group = useId();
   if (!glossable || text.includes('{')) {
     return (
       <AppText variant={variant} style={style} accessibilityRole={accessibilityRole}>
@@ -170,15 +193,26 @@ export function GlossableHebrew({
       </Text>
     );
   }
+  // The sentence's words (whitespace left out, punctuation-only words kept as '') so a tap knows its neighbours.
+  const parts = hebrewGlossParts(text);
+  const words = parts.filter((p) => !/^\s+$/.test(p.display)).map((p) => p.token);
+  let at = -1;
   return (
     <Text style={[textStyle, style]} accessibilityLanguage="he" accessibilityRole={accessibilityRole}>
-      {hebrewGlossParts(text).map((p, i) =>
-        p.token ? (
-          <GlossWord key={`${p.token}-${i}`} token={p.token} display={p.display} style={textStyle} />
+      {parts.map((p, i) => {
+        if (!/^\s+$/.test(p.display)) at++;
+        return p.token ? (
+          <GlossWord
+            key={`${p.token}-${i}`}
+            token={p.token}
+            display={p.display}
+            style={textStyle}
+            where={{ lang: 'he', group, words, index: at }}
+          />
         ) : (
           p.display
-        ),
-      )}
+        );
+      })}
     </Text>
   );
 }
@@ -204,6 +238,7 @@ export function GlossableArabic({
   rowGloss?: WordGloss;
 }) {
   const { theme } = useTheme();
+  const group = useId();
   const scale = useAppStore((s) => s.prefs.arabicScale) * arabicFaceScale();
   const base = type[sizeKey[size]];
   const fontSize = base.fontSize * scale;
@@ -220,6 +255,7 @@ export function GlossableArabic({
     ? [{ token: text.ar, display: showTranslit && text.arVocalized ? text.arVocalized : text.ar }]
     : glossTokens(text, showTranslit);
   const tr = type[trKey[size]];
+  const words = tokens.map((p) => p.token);
   return (
     <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, alignItems: align === 'center' ? 'center' : 'stretch' }}>
       <Text style={[arStyle, { textAlign: align === 'center' ? 'center' : textAlignStart, maxWidth: '100%' }]} accessibilityLanguage="ar">
@@ -232,6 +268,7 @@ export function GlossableArabic({
               style={arStyle}
               always={asPhrase}
               fixed={tokens.length === 1 ? rowGloss : undefined}
+              where={asPhrase ? undefined : { lang: 'ar', group, words, index: i, spans: text.glosses }}
             />
           </Text>
         ))}
@@ -249,24 +286,76 @@ export function GlossableArabic({
   );
 }
 
+/** The cost of a hint, said where it is offered (ADR 0020 §2). */
+export const HINT_COST_HE = 'התשובה תיחשב כקשה, והמילים יחזרו לתרגול מוקדם יותר.';
+
+function GlossBlock({ gloss, strong = true, testID }: { gloss: { ar: string; he: string; heTranslit?: string }; strong?: boolean; testID?: string }) {
+  const { theme } = useTheme();
+  return (
+    <>
+      <Text style={[strong ? styles.ar : styles.arSmall, { color: theme.colors.text }]} accessibilityLanguage="ar">
+        {gloss.ar}
+      </Text>
+      <AppText variant={strong ? 'heBodyStrong' : 'heBody'} testID={testID} style={{ textAlign: 'auto' }}>
+        {gloss.he}
+      </AppText>
+      {gloss.heTranslit ? (
+        <AppText variant="trS" color="textTertiary" style={{ textAlign: 'auto' }}>
+          {gloss.heTranslit}
+        </AppText>
+      ) : null}
+    </>
+  );
+}
+
 /**
- * Small bottom hint: one known word and its Hebrew meaning, or every meaning of a homograph (one block each, in the
- * order the lessons introduced them). Tap the word again or the close control to dismiss.
+ * Small bottom hint: the phrase the word belongs to in this sentence and what it means here (ADR 0020 §1), then the
+ * word's own meaning, or every meaning of a homograph (one block each, in the order the lessons introduced them).
+ * A hint not yet taken (ADR 0020 §2) first says so and what it costs; "הצגת הרמז" shows it. Tap the word again or the
+ * close control to dismiss.
  */
-export function WordGlossHint({ glosses, onDismiss }: { glosses: WordGloss[]; onDismiss: () => void }) {
+export function WordGlossHint({
+  glosses,
+  phrase,
+  hint = false,
+  revealed = true,
+  onReveal,
+  onDismiss,
+}: {
+  glosses: WordGloss[];
+  phrase?: PhraseGloss;
+  /** The gloss is a hint (shown before the check, it gives the answer or a phrase away). */
+  hint?: boolean;
+  /** A hint was taken in this exercise: show it at once. */
+  revealed?: boolean;
+  onReveal?: () => void;
+  onDismiss: () => void;
+}) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const locked = hint && !revealed;
+  const label = locked
+    ? `רמז. ${HINT_COST_HE}`
+    : [phrase ? `${phrase.ar}, ${phrase.he}` : '', ...glosses.map((g) => `${g.ar}, ${g.he}`)].filter(Boolean).join('. ');
   return (
     <View
       testID="word-gloss"
       accessibilityLiveRegion="polite"
-      accessibilityLabel={glosses.map((g) => `${g.ar}, ${g.he}`).join('. ')}
+      accessibilityLabel={label}
       style={[styles.hint, { backgroundColor: c.surface, borderColor: c.border }]}
     >
       <View style={styles.head}>
-        <AppText variant="heCaption" color="textSecondary">
-          פירוש
-        </AppText>
+        {hint ? (
+          <View testID="word-gloss-hint-chip" style={[styles.chip, { backgroundColor: c.primarySoft }]}>
+            <AppText variant="heCaption" color="primary">
+              רמז
+            </AppText>
+          </View>
+        ) : (
+          <AppText variant="heCaption" color="textSecondary">
+            פירוש
+          </AppText>
+        )}
         <Pressable
           onPress={onDismiss}
           accessibilityRole="button"
@@ -278,21 +367,28 @@ export function WordGlossHint({ glosses, onDismiss }: { glosses: WordGloss[]; on
           <Icon name="close" size={22} color="textSecondary" />
         </Pressable>
       </View>
-      {glosses.map((gloss, i) => (
-        <View key={`${gloss.itemId}-${i}`} style={i > 0 ? [styles.more, { borderTopColor: c.border }] : undefined}>
-          <Text style={[styles.ar, { color: c.text }]} accessibilityLanguage="ar">
-            {gloss.ar}
-          </Text>
-          <AppText variant="heBodyStrong" testID="word-gloss-he" style={{ textAlign: 'auto' }}>
-            {gloss.he}
+      {locked ? (
+        <View style={{ gap: space.s3 }}>
+          <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'auto' }}>
+            {HINT_COST_HE}
           </AppText>
-          {gloss.heTranslit ? (
-            <AppText variant="trS" color="textTertiary" style={{ textAlign: 'auto' }}>
-              {gloss.heTranslit}
+          <Button title="הצגת הרמז" variant="secondary" size="sm" fullWidth testID="word-gloss-reveal" onPress={onReveal} />
+        </View>
+      ) : (
+        <>
+          {phrase ? <GlossBlock gloss={phrase} testID="word-gloss-he" /> : null}
+          {phrase && glosses.length > 0 ? (
+            <AppText variant="heCaption" color="textSecondary" style={[styles.wordAlone, { borderTopColor: c.border }]}>
+              המילה לבד
             </AppText>
           ) : null}
-        </View>
-      ))}
+          {glosses.map((gloss, i) => (
+            <View key={`${gloss.itemId}-${i}`} style={i > 0 ? [styles.more, { borderTopColor: c.border }] : undefined}>
+              <GlossBlock gloss={gloss} strong={!phrase} testID={phrase ? 'word-gloss-word' : 'word-gloss-he'} />
+            </View>
+          ))}
+        </>
+      )}
     </View>
   );
 }
@@ -309,6 +405,15 @@ const styles = StyleSheet.create({
   head: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', minHeight: 36 },
   more: { borderTopWidth: 1, marginTop: space.s2, paddingTop: space.s2 },
   close: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  chip: { borderRadius: radius.pill, paddingHorizontal: space.s3, paddingVertical: 2 },
+  wordAlone: { borderTopWidth: 1, marginTop: space.s2, paddingTop: space.s2, textAlign: 'auto' },
+  arSmall: {
+    fontFamily: type.arS.fontFamily,
+    fontSize: 18,
+    lineHeight: 28,
+    writingDirection: 'rtl',
+    textAlign: 'auto',
+  },
   ar: {
     fontFamily: type.arS.fontFamily,
     fontSize: 22,

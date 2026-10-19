@@ -41,6 +41,7 @@ interface ArText {
   latTranslit?: string;        // optional, for future EN UI / dev debugging
   translitOverride?: boolean;  // true = the hand-written heTranslit is intentionally not the auto-transliterator's output (see the validator rule on heTranslit)
   byGender?: { m?: ArTextBase; f?: ArTextBase }; // addressee-gender forms; ArTextBase = ArText without byGender (strict: only the keys m and f)
+  glosses?: { ar: string; he: string }[]; // ADR 0020 §4: what a run of whole words means IN THIS sentence, shown on a tap; only where the lexicon chunk is wrong or missing (كان + بـ-present). Older apps ignore it
 }
 
 interface LexiconItem {
@@ -203,6 +204,7 @@ author/LLM writes YAML ─▶ validate-content (hand-written structure + lint + 
 - A `tile_build` / `tile_build_he` distractor (also a dialogue `tile_build` line or story `build` check) that equals a word of the answer after the tile matcher's normalisation is an error. A `type_ar` / `listen_type` exercise must be answerable in transliteration mode for both learner genders: `answersTranslit` (any non-empty entry), or an answer equal to a lexicon item's Arabic (base or gender form with a `heTranslit`), or for `listen_type` an audio text with `heTranslit`. This ports `translitAnswerable` in `packages/core/src/engine/answers.ts`.
 
 **Arabic and Hebrew text**
+- `glosses` (ADR 0020 §4): a non-empty list of `{ar, he}` (no other keys), both non-empty; each `ar` is a run of whole words of `ar` or of a `byGender` form (marks and punctuation ignored).
 - `heTranslit` present for every ArText (an object with `ar`, except a story phrase `{ar, he}`), with at least one Hebrew letter and none of the Arabic vowel marks; `ar` / `arVocalized` contain no Hebrew letters. It matches the auto-transliterator output or is marked `translitOverride: true` (a mismatch is a warning, not yet an error).
 - No MSA blocklist hit in any `ar` / `arVocalized` string, in lexicon `acceptedVariants`, nor in plain Arabic answers, distractors and gap options of exercises (except inside `msaContrast`). Blocklist entries and the text are folded the same way (marks and tatweel stripped, أ إ آ ٱ → ا, ى → ي); an invalid regex in the blocklist is an error.
 - Hebrew copy (lexicon, units, lessons, `course.yaml` titles, `characters.yaml`; not `ar`, `arVocalized`, `heTranslit`): « » and half-written or unknown `{…:…}` markup are errors (only `{ar:…}` for Arabic and `{b:…}` for emphasis exist; `{m|f}` is the gender choice); Hebrew letters inside `{ar:…}` are an error; slash-gender forms such as `תוכל/י` are errors (write `{תוכל|תוכלי}`; `ו/או` is allowed).

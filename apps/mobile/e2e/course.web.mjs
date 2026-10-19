@@ -75,6 +75,7 @@ await click('gender-' + G); await click('onb-next');
 await click('start-letters'); await click('onb-next');
 await click('goal-10'); await click('onb-next'); await pause(1500);
 let stepNo = 0;
+let hintChecked = false;
 // Open a step from the Learn map rather than "continue": once >= 10 items are due, Continue starts a review instead.
 async function openRow(id) {
   const close = p.locator('[data-testid="whats-new-close"]:visible').first();
@@ -102,6 +103,15 @@ async function playLesson(lesson) {
       switch (ex.kind) {
         case 'intro_card': case 'grammar_tip': case 'tip_card': await click('continue'); continue;
         case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say': case 'fill_gap':
+          // ADR 0020: once per run, the listen_select hint shows the text of what was said, with the "רמז" cost line.
+          if (ex.kind === 'listen_select' && !hintChecked && (await p.locator('[data-testid="listen-show-text"]:visible').count())) {
+            await click('listen-show-text');
+            await pause();
+            if (!(await p.getByText('התשובה תיחשב כקשה', { exact: false }).first().isVisible().catch(() => false))) {
+              throw new Error('listen_select hint did not show the text');
+            }
+            hintChecked = true;
+          }
           await click('option-' + ex.answer); await click('check'); break;
         case 'tile_build': await tiles(rg(ex.answer).ar); await click('check'); break;
         case 'tile_build_he': await tiles(ex.answerHe); await click('check'); break;
