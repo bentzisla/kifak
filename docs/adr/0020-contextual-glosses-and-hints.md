@@ -23,13 +23,13 @@ A tap on a word of an Arabic sentence anywhere the word is glossable shows, in t
 
 When a phrase is shown, the word's own meaning is shown under it as "המילה לבד", when it has one: the learner sees both {ar:بشتغل} "אני עובד" and {ar:كنت بشتغل} "הייתי עובד", which is the lesson. The words of the phrase are marked together in the sentence, as in a story.
 
-A tap on a word of a **Hebrew prompt** whose Arabic the exercise knows (the answer of `translate_select`, `what_would_you_say`, `tile_build`, `type_ar`, `say_he_to_ar`) shows the item **of that Arabic** whose meaning contains the word (`אני {שולח|שולחת}` for "שולח"), preferring the item whose whole Hebrew occurs around the tapped word; the Arabic is the spelling in the sentence. An item that does not occur in the Arabic is never shown, so "הולך" can no longer open a different word. A Hebrew text with no Arabic counterpart (an option) keeps today's exact-meaning lookup. Anything ambiguous shows nothing; nothing is guessed.
+A tap on a word of a **Hebrew prompt** whose Arabic the exercise knows (`hebrewPromptArabic`: the answer of `translate_select`, `what_would_you_say`, `tile_build`, `type_ar`; the target of `speak`) shows the item **of that Arabic** whose meaning contains the word (`אני {שולח|שולחת}` for "שולח"), preferring the item whose whole Hebrew occurs around the tapped word; the Arabic is the spelling in the sentence. An item that does not occur in the Arabic is never shown, so "הולך" can no longer open a different word. A Hebrew text with no Arabic counterpart (an option) keeps today's exact-meaning lookup. Anything ambiguous shows nothing; nothing is guessed.
 
 Stories keep their authored `phrases` (ADR 0014); the lexicon phrase is not used there.
 
 ### 2. A gloss that gives the answer away is a hint
 
-In the exercises that test what a sentence means or how it is said (`listen_select`, `read_select`, `translate_select`, `what_would_you_say`, `tile_build`, `tile_build_he`, `type_ar`, `say_he_to_ar`), before the answer is checked, a gloss is a **hint** when it shows
+In the exercises that test what a sentence means or how it is said (`HINT_KINDS`: `listen_select`, `read_select`, `translate_select`, `what_would_you_say`, `tile_build`, `tile_build_he`, `type_ar`; `say_he_to_ar` keeps its Hebrew prompt untappable, its "I said it right" already grades `hard`), before the answer is checked, a gloss is a **hint** when it shows
 
 - what used to be concealed (the full expected answer: `glossConcealFor`), or
 - a phrase (§1 steps 1–2, or a Hebrew tap that opens Arabic of two or more words).

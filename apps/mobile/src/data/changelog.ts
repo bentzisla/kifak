@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.29',
+    date: '2026-10-19',
+    items: [
+      'לחיצה על מילה מראה גם את הצירוף שהיא חלק ממנו ומה הוא אומר במשפט הזה (למשל {ar:كنت بشتغل}: "הייתי עובד"), ומתחת את המילה לבדה',
+      'מילה בעברית בשאלה פותחת רק את הערבית שבאמת נמצאת בתשובה',
+      'בתרגילי בחירה ובבניית משפט אפשר לבקש רמז: הוא מסומן "רמז", והתשובה נחשבת אז כקשה והמילים חוזרות לתרגול מוקדם יותר. בתרגיל שמיעה אפשר להציג את הטקסט כרמז',
+    ],
+  },
+  {
     version: '1.9.28',
     date: '2026-10-19',
     items: [

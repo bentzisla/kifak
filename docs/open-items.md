@@ -15,7 +15,6 @@ The one place for everything that is **not fixed or not decided yet**: owner dec
 | D7 | Onboarding spec (7 steps, notification step) vs the 4-step screen. | Keep the 4 steps and add one reminder prompt at the end (recommended). | audit §3, [screens/onboarding.md](screens/onboarding.md) |
 | P1 | The onboarding choice "from zero" does nothing: Section 0 has no content and `buildPath` ignores `includeSection0`. | Build Section 0, or drop the choice. | docs pass 2026-10-15, [01-product-spec](01-product-spec.md) |
 | P2 | Only U01–U08, U16 and U24 have a checkpoint. | Add checkpoints to the other units, or document why not. | docs pass 2026-10-15 |
-| P3 | Word glosses are off in listen/translate exercises (to not reveal the answer) and never follow the sentence's context. Learner asked for contextual translations. | New feature (contextual phrase glosses) or keep as is. | reports u18.l4, u19.l3 (2026-10-11/12) |
 | P4 | Google ID tokens are verified without a nonce / `azp` check (matches ADR 0007, leaves a one-hour replay window). | Add a nonce and record it in the ADR. | audit B11 |
 | P5 | iOS Google sign-in registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme. | Set the real iOS client id before any iOS build. | audit M14 |
 | P6 | Dialogue `say` lines: a user turn that shows only `hintHe` (recall inside a conversation). | A separate ADR after the ADR 0017 pilot. | [adr/0017](adr/0017-say-he-to-ar.md) decision 6 |
@@ -58,8 +57,8 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | Report | Problem | Status |
 |---|---|---|
 | u21.l4 match_pairs (×2) | أروح read as "arwaah". | A2. |
-| u09.l6 warm-up translate_select | The gloss of "הולך" does not fit the sentence. | Watch; part of P3. |
-| u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | By design today; P3. |
+| u09.l6 warm-up translate_select | The gloss of "הולך" does not fit the sentence. | Fixed in 1.9.29 (ADR 0020: a Hebrew prompt word opens only Arabic of the exercise's own answer). Mark handled once on phones. |
+| u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | Fixed in 1.9.29 (ADR 0020: an offered "רמז" that grades `hard`; listen_select can show its text). Mark handled once on phones. |
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
 | u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
 | review type_translit دفتر / type_ar (×2, 1.9.18 Android) | The feedback sheet and the check button stuck mid-screen; "המשך" could not be pressed. | Fixed in 1.9.27 (the sheet's Reanimated `SlideInDown` replaced, as the explanation sheet in f790b1f7; checking closes the keyboard; no keyboard lift during feedback or without a focused field). Mark handled once 1.9.27 is on phones. |
