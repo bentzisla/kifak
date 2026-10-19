@@ -9,7 +9,7 @@ export function Prompt({ children, glossable = false }: { children: string; glos
   return (
     <GlossableHebrew
       text={children}
-      variant="heH3"
+      variant="hePrompt"
       accessibilityRole="header"
       glossable={glossable}
       style={{ textAlign: 'auto', alignSelf: 'stretch' }}

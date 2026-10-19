@@ -5,8 +5,7 @@ import { lexicon } from '@/data';
 
 import { formTranslit } from './formTranslit';
 
-const ARABIC_RE = /[؀-ۿ]/;
-export const hasArabic = (s: string): boolean => ARABIC_RE.test(s);
+export { hasArabic, isArabicAnswer } from './arabicAnswer';
 
 /** Deterministic PRNG (mulberry32) seeded by a string, so tile order is stable across re-renders. */
 function rng(seed: string): () => number {

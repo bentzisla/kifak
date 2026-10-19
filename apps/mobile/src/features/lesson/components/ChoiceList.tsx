@@ -3,7 +3,7 @@ import { ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { space, useTheme } from '@/ui';
+import { Icon, radius, space, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { rowFromRight } from './layout';
@@ -52,6 +52,8 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
         const locked = disabled || missed;
         const bg = isCorrect ? c.successSoft : isWrongPick ? c.errorSoft : isSel ? c.primarySoft : c.surface;
         const border = isCorrect ? c.success : isWrongPick ? c.error : isSel ? c.primary : c.border;
+        // State is never colour alone (docs/03 §2.5): a revealed card also carries its ✓ / ✕.
+        const mark = isCorrect ? 'check' : isWrongPick ? 'close' : undefined;
         return (
           <View key={item.key} style={styles.row}>
             <Pressable
@@ -61,9 +63,17 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
               accessibilityLabel={item.a11y}
               disabled={locked}
               onPress={() => choose(i)}
-              style={[styles.card, { backgroundColor: bg, borderColor: border }]}
+              style={({ pressed }) => [
+                styles.card,
+                { backgroundColor: bg, borderColor: border, transform: [{ scale: pressed && !locked ? 0.98 : 1 }] },
+              ]}
             >
               <GlossOnLongPress onTap={locked ? undefined : () => choose(i)}>{item.node}</GlossOnLongPress>
+              {mark ? (
+                <View style={styles.mark} pointerEvents="none">
+                  <Icon name={mark} size={18} color={isCorrect ? 'success' : 'error'} strokeWidth={3} />
+                </View>
+              ) : null}
             </Pressable>
             {item.audio !== undefined && (
               <AudioButton size="md" muted={!enabled} onPress={() => play(item.audio!)} testID={`option-audio-${i}`} />
@@ -81,12 +91,14 @@ const styles = StyleSheet.create({
   card: {
     flex: 1,
     minWidth: 0,
-    minHeight: 52,
+    minHeight: 54,
     borderWidth: 2,
-    borderRadius: 16,
-    paddingHorizontal: space.s4,
+    borderRadius: radius.md,
+    paddingHorizontal: space.s8,
     paddingVertical: space.s1,
     justifyContent: 'center',
     alignItems: 'center',
   },
+  // At the end (left) edge, clear of the centred text.
+  mark: { position: 'absolute', end: space.s4, top: 0, bottom: 0, justifyContent: 'center' },
 });

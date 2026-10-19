@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { space, type, useTheme } from '@/ui';
+import { radius, space, type, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 
@@ -49,11 +49,14 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
       {t.translit ? <Text style={[styles.tr, { color: c.textSecondary }]}>{t.translit}</Text> : null}
     </View>
   );
+  // The answer is written on a notebook line (docs/plans/2026-10-ui-redesign.md §6): a rule under the row, tinted with
+  // the verdict after "בדיקה"; a second, fainter rule below shows where a long answer continues.
+  const rule = verdict === 'correct' ? c.success : verdict === 'wrong' ? c.error : verdict === 'almost' ? c.warning : c.outline;
 
   return (
     <View style={styles.wrap}>
       <View
-        style={[styles.answerRow, { borderColor: c.border, backgroundColor: rowTint }]}
+        style={[styles.answerRow, { borderBottomColor: rule, backgroundColor: rowTint }]}
         accessibilityLabel={`תשובה: ${placed.map((i) => tiles[i]!.text).join(' ')}`}
         testID="answer-row"
       >
@@ -70,6 +73,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
           </Pressable>
         ))}
       </View>
+      <View style={[styles.secondRule, { backgroundColor: c.border }]} />
       <View style={[styles.bank, { backgroundColor: c.bgSunken }]}>
         {tiles.map((t, i) => {
           const used = placedSet.has(i);
@@ -94,19 +98,23 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignSelf: 'stretch', gap: space.s5 },
+  wrap: { alignSelf: 'stretch' },
   answerRow: {
     flexDirection: rowFromRight,
     flexWrap: 'wrap',
     gap: space.tileGapH,
     rowGap: space.tileGapV,
-    minHeight: 76,
-    padding: space.s3,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    alignContent: 'flex-start',
+    minHeight: 80,
+    paddingHorizontal: space.s2,
+    paddingTop: space.s3,
+    paddingBottom: space.s3,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    borderBottomWidth: 2,
+    alignContent: 'flex-end',
+    alignItems: 'flex-end',
   },
+  secondRule: { height: 1, marginTop: 34, marginBottom: space.s6, opacity: 0.9 },
   bank: {
     flexDirection: rowFromRight,
     flexWrap: 'wrap',
@@ -121,15 +129,15 @@ const styles = StyleSheet.create({
     minWidth: 56,
     paddingHorizontal: space.s4,
     paddingVertical: space.s2,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderBottomWidth: 4,
+    borderRadius: radius.tile,
+    borderWidth: 1,
+    borderBottomWidth: 3,
     alignItems: 'center',
     justifyContent: 'center',
   },
   ghost: { opacity: 0.4 },
-  slot: { borderWidth: 2, borderStyle: 'dashed', borderRadius: 14 },
-  ar: { fontFamily: type.arS.fontFamily, fontSize: 24, lineHeight: 40, writingDirection: 'rtl' },
+  slot: { borderWidth: 1, borderStyle: 'dashed', borderRadius: radius.tile },
+  ar: { fontFamily: type.arS.fontFamily, fontSize: 26, lineHeight: 44, writingDirection: 'rtl' },
   he: { fontFamily: type.heBody.fontFamily, fontSize: 18, lineHeight: 26, writingDirection: 'rtl' },
   tr: { fontFamily: type.trS.fontFamily, fontSize: 12, lineHeight: 16, writingDirection: 'rtl' },
 });

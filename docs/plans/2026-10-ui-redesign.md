@@ -348,7 +348,15 @@ switch with a side-by-side sample in Settings (Noto Naskh / Scheherazade New ×1
 in dark), `Button` 3 dp with fill tokens, an `amber` variant and a keyboard focus ring, `ProgressBar` 12 dp, the new
 primitives `ArchFrame`, `ListRow`, `SectionHeader`, `SegmentedControl` (used by the Settings rows) and `StatRow`, and the
 contrast test. Screens themselves are unchanged in layout; they pick up the new tokens. R0 (the font comparison) is the
-Settings switch rather than a throwaway screen. Next: Ben looks at 1.9.25 on the phone, then R2+R3.
+Settings switch rather than a throwaway screen. Ben saw 1.9.25 on the phone ("seems good", 2026-10-19).
+
+**R2/R3 done in 1.9.29** (2026-10-19): exercise prompts at `hePrompt`; options with ✓/✕ on the card after checking and a
+press scale; Arabic truly centred wherever `textAlign: 'center'` is asked (match cards, answers); the tile answer on a
+notebook line; tiles with a hairline and 3 dp edge; audio buttons as soft discs (deep fill while playing); the feedback
+sheet without the colour stripe, no shadow in dark, white inset answer cards with a ✓/✕ label, ≈ for "almost", and no
+"כמעט שם" among the wrong titles. Not done here: Samira in the prompt bubble (waits for art, R9); footer actions that
+still sit mid-screen in speak/listen ("אמרתי נכון", "לא יכול להקשיב עכשיו") move to the bottom bar in R7; the lesson
+counter vs bar mismatch needs a core helper (open-items I28). Next: R4 (Learn option A, restyle only).
 
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
