@@ -22,6 +22,7 @@ import { openSettingsScreenReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
 
 import { EGG_HINT_COUNTS, initialTapState, nextProverbIndex, registerTap, type TapState } from './egg';
+import { ArabicFaceSetting } from './ArabicFaceSetting';
 import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
 import { ProverbCard } from './ProverbCard';
 import { proverbs, type Proverb } from './proverbs';
@@ -350,6 +351,8 @@ export function ProfileScreen() {
               onChange={(v) => void updatePrefs({ arabicScale: v })}
               options={SCALES.map((n) => ({ value: n, label: SCALE_LABELS[n], testID: `settings-arsize-${n}` }))}
             />
+            <Divider />
+            <ArabicFaceSetting />
             <Divider />
             <SwitchRow
               testID="settings-reminder"

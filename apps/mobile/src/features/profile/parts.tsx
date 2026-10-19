@@ -1,6 +1,6 @@
-import { Pressable, Switch, View } from 'react-native';
+import { Switch, View } from 'react-native';
 
-import { AppText, useTheme } from '@/ui';
+import { AppText, SegmentedControl, useTheme } from '@/ui';
 
 export function SectionTitle({ children }: { children: string }) {
   return (
@@ -65,41 +65,12 @@ export function SegmentedRow<T extends string | number | boolean | null>({
   value: T;
   onChange: (v: T) => void;
 }) {
-  const { theme } = useTheme();
   return (
     <View style={{ paddingVertical: 8, gap: 8 }}>
       <AppText variant="heBody" accessibilityRole="header">
         {title}
       </AppText>
-      <View style={{ flexDirection: 'row', gap: 8 }}>
-        {options.map((o) => {
-          const selected = o.value === value;
-          return (
-            <Pressable
-              key={String(o.value)}
-              testID={o.testID}
-              accessibilityRole="radio"
-              accessibilityState={{ selected }}
-              accessibilityLabel={`${title}: ${o.label}`}
-              onPress={() => onChange(o.value)}
-              style={{
-                flex: 1,
-                minHeight: 48,
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: 12,
-                borderWidth: 2,
-                borderColor: selected ? theme.colors.primary : theme.colors.border,
-                backgroundColor: selected ? theme.colors.primarySoft : theme.colors.surface,
-              }}
-            >
-              <AppText variant="heBodyStrong" color={selected ? 'onPrimarySoft' : 'text'}>
-                {o.label}
-              </AppText>
-            </Pressable>
-          );
-        })}
-      </View>
+      <SegmentedControl<T> label={title} options={options} value={value} onChange={onChange} />
     </View>
   );
 }

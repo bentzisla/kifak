@@ -6,6 +6,16 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.25',
+    date: '2026-10-19',
+    items: [
+      'מראה חדש, צעד ראשון: צבעים רגועים יותר, כרטיסים בלי מסגרות, כותרות פחות כבדות וערבית גדולה יותר',
+      'במצב כהה הכפתורים בטורקיז עמוק במקום טורקיז זוהר',
+      'תשובה שגויה מסומנת בגוון חימר רגוע במקום אדום, ו"כמעט" בצבע אחד',
+      'בהגדרות אפשר להשוות בין שני גופנים לערבית ולבחור (הבחירה חלה אחרי פתיחה מחדש)',
+    ],
+  },
+  {
     version: '1.9.24',
     date: '2026-10-19',
     items: [

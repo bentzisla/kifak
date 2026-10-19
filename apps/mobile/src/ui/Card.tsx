@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, ViewProps, StyleSheet, Pressable, GestureResponderEvent } from 'react-native';
+import { View, ViewProps, Pressable, GestureResponderEvent } from 'react-native';
 import { useTheme } from './theme';
-import { elevation, space, radius } from './tokens';
+import { elevation, space, radius, surfaceShadow } from './tokens';
 
-type CardVariant = 'flat' | 'raised' | 'soft' | 'tip' | 'pressable';
+type CardVariant = 'flat' | 'raised' | 'outlined' | 'soft' | 'tip' | 'pressable';
 
 interface CardProps extends Omit<ViewProps, 'style' | 'onPress'> {
   variant?: CardVariant;
@@ -14,8 +14,11 @@ interface CardProps extends Omit<ViewProps, 'style' | 'onPress'> {
 }
 
 /**
- * Card: container component with variants.
- * Supports flat (border), raised (depth), soft (sunken bg), pressable.
+ * Card: container with variants ("fewer boxes, more air", docs/plans/2026-10-ui-redesign.md §4.3).
+ * - `flat` / `raised`: a surface without a border; a soft shadow in light, a 1 dp hairline in dark (no shadows in dark).
+ * - `outlined`: a 1 dp hairline and no shadow, for lists of things to tap.
+ * - `soft`: sunken background.
+ * - `pressable` (+ `selected`): primarySoft with a 2 dp primary edge when selected.
  * RTL-safe: logical properties.
  */
 export function Card({
@@ -26,64 +29,49 @@ export function Card({
   style,
   ...props
 }: CardProps) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
+  const c = theme.colors;
 
-  const baseStyle: any = {
+  const base = {
     borderRadius: radius.lg,
-    backgroundColor: theme.colors.surface,
+    backgroundColor: c.surface,
     paddingHorizontal: space.s5,
     paddingVertical: space.s5,
   };
 
-  let cardStyle: any = { ...baseStyle };
-
+  let variantStyle: object;
   switch (variant) {
     case 'flat':
-      cardStyle.borderWidth = 2;
-      cardStyle.borderColor = theme.colors.border;
-      break;
     case 'raised':
-      cardStyle.elevation = elevation.shadowMd.android;
-      cardStyle.shadowColor = elevation.shadowMd.ios.shadowColor;
-      cardStyle.shadowOpacity = elevation.shadowMd.ios.shadowOpacity;
-      cardStyle.shadowOffset = elevation.shadowMd.ios.shadowOffset;
-      cardStyle.shadowRadius = elevation.shadowMd.ios.shadowRadius;
+    case 'tip':
+      variantStyle =
+        colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowMd, colorScheme);
+      break;
+    case 'outlined':
+      variantStyle = { borderWidth: 1, borderColor: c.border };
       break;
     case 'soft':
-      cardStyle.backgroundColor = theme.colors.bgSunken;
+      variantStyle = { backgroundColor: c.bgSunken };
       break;
     case 'pressable':
-      cardStyle.backgroundColor = theme.colors.surface;
-      if (selected) {
-        cardStyle.backgroundColor = theme.colors.primarySoft;
-        cardStyle.borderWidth = 2;
-        cardStyle.borderColor = theme.colors.primary;
-      }
+      variantStyle = selected
+        ? { backgroundColor: c.primarySoft, borderWidth: 2, borderColor: c.primary }
+        : { borderWidth: 1, borderColor: c.border };
       break;
   }
 
-  const styles = StyleSheet.create({
-    card: cardStyle,
-  });
-
-  // If pressable, wrap in a Pressable
-  if (onPress) {
-    return (
-      <Pressable
-        onPress={onPress}
-        accessible
-        accessibilityRole="button"
-      >
-        <View style={[styles.card, style]} {...props}>
-          {children}
-        </View>
-      </Pressable>
-    );
-  }
-
-  return (
-    <View style={[styles.card, style]} {...props}>
+  const content = (
+    <View style={[base, variantStyle, style]} {...props}>
       {children}
     </View>
   );
+
+  if (onPress) {
+    return (
+      <Pressable onPress={onPress} accessible accessibilityRole="button">
+        {content}
+      </Pressable>
+    );
+  }
+  return content;
 }
