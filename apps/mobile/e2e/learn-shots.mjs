@@ -1,4 +1,4 @@
-// Learn screen screenshots in light and dark after onboarding (UI review of the Learn restyle).
+// Learn, Profile and Settings screenshots in light and dark after onboarding (UI review of the restyle packages).
 // Usage: node e2e/learn-shots.mjs  (SHOTS_DIR to choose the folder; CHROMIUM_PATH to use an installed browser).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -41,9 +41,15 @@ for (const scheme of ['light', 'dark']) {
   await p.evaluate(() => { for (const el of document.querySelectorAll('*')) if (el.scrollHeight > el.clientHeight + 20 && getComputedStyle(el).overflowY !== 'visible') el.scrollTop = 0; });
   await p.waitForTimeout(400);
   await p.screenshot({ path: `${out}/learn-${scheme}-top.png` });
+  // Profile and Settings scroll inside the page; a tall viewport shows each in one picture.
+  await p.setViewportSize({ width: 393, height: 2400 });
+  await click('tab-profile'); await p.waitForTimeout(1200);
+  await p.screenshot({ path: `${out}/profile-${scheme}.png` });
+  await click('profile-settings'); await p.waitForTimeout(1200);
+  await p.screenshot({ path: `${out}/settings-${scheme}.png` });
   await p.close();
 }
 await b.close();
 server.close();
 if (errs.length) { console.log('page errors:', errs.slice(0, 5)); process.exit(1); }
-console.log('Learn shots in', out);
+console.log('Learn, Profile and Settings shots in', out);
