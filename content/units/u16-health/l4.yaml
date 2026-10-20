@@ -123,7 +123,7 @@ exercises:
         ar: أنا مريضة.
         heTranslit: אַנַא מַרִיצַ'ה.
 - kind: speak
-  promptHe: אמרו שיש לכם חום.
+  promptHe: "אמרו בקול: יש לי חום."
   target:
     ar: عندي سخونة
     heTranslit: עִנְדִי סֻח'וּנֶה

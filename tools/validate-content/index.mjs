@@ -629,6 +629,13 @@ function validateExercise(ctx, file, ex, where) {
     case 'story':
       validateStory(ctx, file, ex, where);
       break;
+    case 'speak':
+      // The learner repeats the Arabic on the screen, so the prompt says the instruction and then what that sentence means
+      // ("אמרו בקול: יש לי חום"), never a task in reported speech ("אמרו שיש לכם חום") that reads as if another answer were wanted.
+      if (ex.promptHe !== undefined && (!isStr(ex.promptHe) || !/^[^:]+: \S/.test(ex.promptHe))) {
+        report.error(file, `${where}.promptHe`, 'speak promptHe must be "<instruction>: <the Hebrew meaning of the shown sentence>" (e.g. "אמרו בקול: יש לי חום")');
+      }
+      break;
     case 'say_he_to_ar':
       validateSayHeToAr(ctx, file, ex, where);
       break;

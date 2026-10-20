@@ -100,7 +100,7 @@ exercises:
   target:
     ar: رحت عشان أشوف أخوي.
     heTranslit: רֻחְת עַשַּׁאן אַשׁוּף אַח'וּי.
-  promptHe: אמרו בקול שהלכתם כדי לראות את אחיכם.
+  promptHe: "אמרו בקול: הלכתי כדי לראות את אחי."
 - kind: speak_respond
   questionAudio:
     ar: ليش رحت عند الدكتور؟ / ليش رحتي عند الدكتور؟

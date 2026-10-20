@@ -119,7 +119,7 @@ exercises:
   - أكلت
   - شفت
 - kind: speak
-  promptHe: אמרו בקול שלא הלכתם.
+  promptHe: "אמרו בקול: לא הלכתי."
   target: *a1
 - kind: what_would_you_say
   situationHe: ממתינים לאוטובוס והוא לא הגיע. אמרו שהאוטובוס לא בא.

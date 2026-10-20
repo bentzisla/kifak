@@ -94,7 +94,7 @@ exercises:
     target:
       ar: قدّيش الشاي؟
       heTranslit: אַדֵּיש אִשַּׁאי?
-    promptHe: שאלו כמה עולה התה
+    promptHe: "שאלו בקול: כמה עולה התה?"
   - kind: say_he_to_ar
     promptHe: ישר, ואחר כך ימינה
     target:

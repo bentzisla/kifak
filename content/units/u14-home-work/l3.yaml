@@ -114,7 +114,7 @@ exercises:
     ar: وين المفتاح؟
     heTranslit: וֵין אִלְמִפְתַאח?
 - kind: speak
-  promptHe: אמרו שהמפתח אצלכם עכשיו.
+  promptHe: "אמרו בקול: המפתח אצלי."
   target:
     ar: المفتاح معي.
     heTranslit: אִלְמִפְתַאח מַעִי.

@@ -4,7 +4,10 @@ import {
   matchTiles,
   matchTyped,
   normalizeArabic,
+  normalizeTranslit,
   scoreSpeech,
+  slashAlternatives,
+  subjectDrop,
   type DiffSegment,
   type InputMode,
   type Verdict,
@@ -365,7 +368,8 @@ function sayHeToAr(exercise: Extract<Exercise, { kind: 'say_he_to_ar' }>, a: Ans
   if (s.kind === 'dont_know') return wrong(correctAnswer);
   if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
   if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
-  const candidates = [...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants];
+  const base = withAlternatives([...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants]);
+  const candidates = [...base, ...subjectDropped(base)];
   const r = scoreSpeech(s.transcript, candidates);
   if (r.verdict === 'correct') return { verdict: 'correct', correctAnswer };
   return {
@@ -432,6 +436,46 @@ export function translitAnswerable(exercise: Exercise, ctx: AnswerContext): bool
   return typingTranslits(exercise, ctx).length > 0;
 }
 
+/** Translation answers written as "A / B" (`slashAlternatives`) also accept A or B alone. */
+function withAlternatives(candidates: string[]): string[] {
+  const parts = candidates.flatMap(slashAlternatives).filter((p) => !candidates.includes(p));
+  return [...candidates, ...new Set(parts)];
+}
+
+/**
+ * Translation answers also match without the subject pronoun a marked verb makes redundant (`subjectDrop`): these extra
+ * candidates. A typed answer must match one exactly (no typo tolerance), so صارت for صرت stays wrong.
+ */
+function subjectDropped(candidates: string[]): string[] {
+  return candidates.map(subjectDrop).filter((c): c is string => c !== undefined && !candidates.includes(c));
+}
+
+/**
+ * The same for transliterations: a transliteration that opens with the dropped pronoun (as the lexicon writes it, e.g.
+ * אַנַא) is also accepted without that word, when it has as many words as an Arabic answer whose pronoun can go.
+ */
+function translitSubjectDropped(answers: string[], translits: string[], ctx: AnswerContext): string[] {
+  const wordCount = (t: string) => t.trim().split(/\s+/).length;
+  const dropping = answers.filter((a) => subjectDrop(a) !== undefined);
+  if (dropping.length === 0) return [];
+  const counts = new Set(dropping.map(wordCount));
+  const pronouns = new Set(
+    dropping.flatMap((a) => {
+      const first = normalizeArabic(a.trim().split(/\s+/)[0]!);
+      return (lexiconIndex(ctx.lexicon).get(first) ?? []).flatMap((id) =>
+        allForms(ctx.lexicon[id]!.text)
+          .filter((f) => normalizeArabic(f.ar) === first)
+          .map((f) => normalizeTranslit(f.heTranslit)),
+      );
+    }),
+  );
+  const dropped = translits.flatMap((t) => {
+    const tw = t.trim().split(/\s+/);
+    return counts.has(tw.length) && tw.length > 1 && pronouns.has(normalizeTranslit(tw[0]!)) ? [tw.slice(1).join(' ')] : [];
+  });
+  return dropped.filter((d) => !translits.includes(d));
+}
+
 function checkTyping(
   exercise: Extract<Exercise, { kind: 'type_ar' | 'listen_type' }>,
   a: Answer,
@@ -439,13 +483,19 @@ function checkTyping(
 ): CheckResult {
   const answers = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender] ?? exercise.answers) : exercise.answers;
   const lex = arabicAndTranslit(answers, ctx);
-  const arCandidates = [...answers, ...lex.variants];
-  const translitCandidates = typingTranslits(exercise, ctx);
+  const translation = exercise.kind === 'type_ar';
+  const arCandidates = translation ? withAlternatives([...answers, ...lex.variants]) : [...answers, ...lex.variants];
+  const translitCandidates = translation ? withAlternatives(typingTranslits(exercise, ctx)) : typingTranslits(exercise, ctx);
   const first = answers[0] ?? '';
   const t = need(a, 'typed', 'dont_know');
   if (t.kind === 'dont_know') return wrong(lex.lexText && normalizeArabic(lex.lexText.ar) === normalizeArabic(first) ? lex.lexText : first);
   const correctAnswer: ArText | string =
     t.mode === 'ar' ? first : (translitCandidates[0] ?? first);
+  // A translation (not a dictation) is also right, exactly, without a redundant subject pronoun.
+  if (translation) {
+    const dropped = t.mode === 'ar' ? subjectDropped(arCandidates) : translitSubjectDropped(answers, translitCandidates, ctx);
+    if (dropped.length > 0 && matchTyped(t.text, dropped, t.mode).verdict === 'correct') return { verdict: 'correct', correctAnswer };
+  }
   return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer);
 }
 

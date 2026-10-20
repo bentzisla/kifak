@@ -70,7 +70,7 @@ exercises:
   target:
     ar: كيف كان الشغل؟
     heTranslit: כִּיף כַּאן אִשֻּׁע'וֹל?
-  promptHe: שאלו איך הייתה העבודה.
+  promptHe: "שאלו בקול: איך הייתה העבודה?"
 - kind: listen_type
   audio:
     ar: كان هون دكّان زغير.

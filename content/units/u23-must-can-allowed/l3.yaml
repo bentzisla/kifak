@@ -105,7 +105,7 @@ exercises:
   - מַסְמוּח אַאכוֹל הוֹן
 - kind: speak
   target: *a1
-  promptHe: שאלו אם אפשר שתבואו מחר.
+  promptHe: "שאלו בקול: אפשר שאבוא מחר?"
 - kind: speak_respond
   questionAudio: *a2
   expected:
