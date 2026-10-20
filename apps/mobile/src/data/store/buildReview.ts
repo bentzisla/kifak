@@ -21,10 +21,9 @@ export type ReviewBuildState = Pick<AppState, 'steps' | 'path' | 'lessonProgress
 export function buildReview(state: ReviewBuildState, cards: Record<string, CardJson>, items: readonly string[], now: Date): Lesson {
   const learned = new Set(Object.keys(cards));
   // An item with a card whose intro card the learner never saw (its lesson was skipped by a test-out): its intro card comes
-  // first, the way a leech is re-taught, and it is never a distractor (ADR 0019 §4).
+  // first when it is picked, the way a leech is re-taught; otherwise nothing tests it; it is never a distractor (ADR 0019 §4).
   const introduced = state.introduced;
   const notIntroduced = new Set(introduced ? [...learned].filter((id) => !introduced.has(id)) : []);
-  const taught = notIntroduced.size > 0 ? new Set([...learned].filter((id) => !notIntroduced.has(id))) : learned;
   const order = lessonOrder(course);
   const lesson = buildReviewLesson({
     items,
@@ -36,9 +35,10 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
     day: today(now),
     enabledKinds: course.course.enabledExerciseKinds,
     // ADR 0017 §7: a strong item is asked aloud (`say_he_to_ar`) unless the mic is off.
-    generate: { learned: taught, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order, skipSpeaking: state.prefs?.micOn === false },
+    generate: { learned, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order, skipSpeaking: state.prefs?.micOn === false },
     // Leeches are re-taught (ADR 0008 §2), and so is an item never recalled yet (ADR 0019 §4): intro card first.
-    leeches: new Set([...leechItems(statesOf(cards)).map((s) => s.itemId), ...statesOf(cards).filter((s) => isUnlearned(s.card)).map((s) => s.itemId), ...notIntroduced]),
+    leeches: new Set([...leechItems(statesOf(cards)).map((s) => s.itemId), ...statesOf(cards).filter((s) => isUnlearned(s.card)).map((s) => s.itemId)]),
+    notIntroduced,
     ...(state.confusionPairs && state.confusionPairs.length > 0 ? { contrasts: partnersOf(state.confusionPairs) } : {}),
   });
   // The items this review introduces (their intro card is in it): recorded as the session's new items, so they count as introduced.

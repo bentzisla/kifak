@@ -1,0 +1,1271 @@
+[
+ {
+  "key": "b29c32fdc217c2c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيك العافية",
+  "sent": "يعطيك العافيِهْ"
+ },
+ {
+  "key": "c7a16a1a64c291cc",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "يعطيكِ العافية",
+  "sent": "يعطيكي لعافيِهْ"
+ },
+ {
+  "key": "38245245b75cbbd6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعافيك",
+  "sent": "الله يعافيك"
+ },
+ {
+  "key": "20d8c39b774abebc",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعافيكِ",
+  "sent": "الله يعافيكِ"
+ },
+ {
+  "key": "ffbcdde6e881b549",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زميل",
+  "sent": "زميل"
+ },
+ {
+  "key": "b9949c4caec818f1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زميلة",
+  "sent": "زميلِهْ"
+ },
+ {
+  "key": "f4ec3cb42e35885b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مدير",
+  "sent": "مدير"
+ },
+ {
+  "key": "583c42cd8c967229",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مديرة",
+  "sent": "مديرة"
+ },
+ {
+  "key": "d0749fd52d9b114a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دوام",
+  "sent": "دوام"
+ },
+ {
+  "key": "84b838757578a74e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل يوم",
+  "sent": "أوّل يوم"
+ },
+ {
+  "key": "322218463334d030",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بالتوفيق",
+  "sent": "بالتوفيأ"
+ },
+ {
+  "key": "a3c5151ba9e38309",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيك العافية! الله يعافيك!",
+  "sent": "يعطيك العافيِهْ! الله يعافيك!"
+ },
+ {
+  "key": "c273c376929364b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعافيك!",
+  "sent": "الله يعافيك!"
+ },
+ {
+  "key": "a431d75107ff086c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح النور!",
+  "sent": "صباح النور!"
+ },
+ {
+  "key": "5d670849a37416d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، شكرا.",
+  "sent": "لأ، شكرا."
+ },
+ {
+  "key": "cd6f4cb3ee31605e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مكتب",
+  "sent": "مكتب"
+ },
+ {
+  "key": "2767af90d4e174df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شغل",
+  "sent": "شغل"
+ },
+ {
+  "key": "d5a430401fba9d79",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم أوّل يوم في الشغل الجديد.",
+  "sent": "اليوم أوّل يوم في الشغل الجديد."
+ },
+ {
+  "key": "8b5965ef32e22d97",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم ما رحت على الشغل.",
+  "sent": "اليوم ما رُحْت على الشغل."
+ },
+ {
+  "key": "c2b71ed473c718b4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا رح أروح على الشغل.",
+  "sent": "بكرا رح أروح على الشغل."
+ },
+ {
+  "key": "f1076afdeafad528",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم في دوام طويل.",
+  "sent": "اليوم في دوام طويل."
+ },
+ {
+  "key": "e1c39d03ccd96344",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! بالتوفيق اليوم!",
+  "sent": "صباح الخير! بالتوفيأ اليوم!"
+ },
+ {
+  "key": "972d8a30ce602b1f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيك العافية!",
+  "sent": "يعطيك العافيِهْ!"
+ },
+ {
+  "key": "a5e1eb207f096fc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحّة",
+  "sent": "صحّة"
+ },
+ {
+  "key": "a01fdbfe809714e5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "على قلبك",
+  "sent": "على ألبَك"
+ },
+ {
+  "key": "e378d1da44b63ca0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "على قلبكِ",
+  "sent": "على ألبِك"
+ },
+ {
+  "key": "e50eabd4482cae03",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تسلم إيدك",
+  "sent": "تسلم إيدك"
+ },
+ {
+  "key": "e3ca9d58b2b48ec2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "تسلم إيدكِ",
+  "sent": "تسلم إيدِيك"
+ },
+ {
+  "key": "87d98ab9dfba3030",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تسلم إيد",
+  "sent": "تسلم إيد"
+ },
+ {
+  "key": "2dc669c021ded1e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سفرة دايمة",
+  "sent": "سفرة دايمِهْ"
+ },
+ {
+  "key": "7f85ce2b8cdde11f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولو",
+  "sent": "ولو"
+ },
+ {
+  "key": "07ff537e8305c383",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تكرم",
+  "sent": "تِكْرَم"
+ },
+ {
+  "key": "0bc24a328cc89804",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تكرمي",
+  "sent": "تكرمي"
+ },
+ {
+  "key": "6c16026ae41df66a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحتين! على قلبك!",
+  "sent": "صحتين! على ألبك!"
+ },
+ {
+  "key": "70dc4c73e2f6cc30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "تسلم إيدكِ!",
+  "sent": "تسلم إيدِيك!"
+ },
+ {
+  "key": "b38f7e6ef8715e85",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحتين!",
+  "sent": "صحتين!"
+ },
+ {
+  "key": "64bf504902bd8ce3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بالتوفيق!",
+  "sent": "بالتَّوفيءْ!"
+ },
+ {
+  "key": "bbebc18dcffbbbd1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تسلم إيد أم سمير! الأكل زاكي كتير.",
+  "sent": "تسلم إيد أُمْ سمير! الأكل زاكي كتير."
+ },
+ {
+  "key": "4cc94e905cebf412",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحّة! على قلبك.",
+  "sent": "صحّة! على ألبك."
+ },
+ {
+  "key": "a6f773798d9e6ca6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سفرة دايمة!",
+  "sent": "سفرة دايمِهْ!"
+ },
+ {
+  "key": "3bfd9d2df5139540",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أشرب قهوة بكرا.",
+  "sent": "رح أشرب أَهْوِه بكرا."
+ },
+ {
+  "key": "ad37957480b8490c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على قلبك!",
+  "sent": "على ألبك!"
+ },
+ {
+  "key": "e54997e11609bf09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على قلبك يا أبو سمير!",
+  "sent": "على ألبك يا أبو سمير!"
+ },
+ {
+  "key": "fbfe6ed629e84a8f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله على السلامة",
+  "sent": "الحمد لله على السلامة"
+ },
+ {
+  "key": "ef3a0d3c1d2d4a32",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إجازة",
+  "sent": "إجازِهْ"
+ },
+ {
+  "key": "767c3868fa8d3793",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مستشفى",
+  "sent": "مستشفى"
+ },
+ {
+  "key": "1852aa6266719fb1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سافرت",
+  "sent": "سافرت"
+ },
+ {
+  "key": "e5897e915a52126d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رجع",
+  "sent": "رِجِع"
+ },
+ {
+  "key": "c869dea23d7fa790",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يشفيك",
+  "sent": "الله يشفيك"
+ },
+ {
+  "key": "f8e5c996a0cd3636",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يشفيكِ",
+  "sent": "الله يشفيكِ"
+ },
+ {
+  "key": "c74c76834d51a03f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله",
+  "sent": "الله"
+ },
+ {
+  "key": "2fa70e8f28f1c8e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله على السلامة! الله يسلمك.",
+  "sent": "الحمد لله على السلامة! الله يسلمك."
+ },
+ {
+  "key": "4faa4b79b1620112",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم رجع من الإجازة مبارح.",
+  "sent": "كريم رجع من الإجازِهْ مبارح."
+ },
+ {
+  "key": "19a103e935b6e5aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله على السلامة!",
+  "sent": "الحمد لله على السلامة!"
+ },
+ {
+  "key": "e8526a37dd091d06",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحّة!",
+  "sent": "صحّة!"
+ },
+ {
+  "key": "1a70b31e37741b20",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحت عند الدكتور لأنّو عندي سخونة.",
+  "sent": "رُحْت عند الدكتور لأنّو عندي سُخونِهْ."
+ },
+ {
+  "key": "a6d9e8cd65888130",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مريض. كنت في المستشفى.",
+  "sent": "أنا مريض. كُنتْ في المستشفى."
+ },
+ {
+  "key": "a2c3c858957736fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتك! الله يشفيك.",
+  "sent": "سلامتك! الله يشفيك."
+ },
+ {
+  "key": "3738473df5518cd5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتك!",
+  "sent": "سلامتك!"
+ },
+ {
+  "key": "0b8cfeae7fe9f1c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يشفيك!",
+  "sent": "الله يشفيك!"
+ },
+ {
+  "key": "853dc8d37a7bee48",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الحمد لله على السلامة! كيف كانت الإجازة؟",
+  "sent": "الحَمْدِلّه على السلامة! كِيفْ كانت الإجازة؟"
+ },
+ {
+  "key": "c54ab5a1f1d5aace",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! رجعت من الإجازة مبارح.",
+  "sent": "صباح الخير! رجعت من الإجازِهْ مبارح."
+ },
+ {
+  "key": "ed9f78a12be87840",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح النور يا كريم! الحمد لله على السلامة!",
+  "sent": "صباح النور يا كريم! الحمد لله على السلامة!"
+ },
+ {
+  "key": "c714fede077a5ba4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمَك! وإنتَ، كيف الشغل؟",
+  "sent": "الله يسلمَك! وإنتَ، كِيفْ الشغل؟"
+ },
+ {
+  "key": "93430c479c51ba4c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك! وإنتِ، كيف الشغل؟",
+  "sent": "الله يسلمِك! وإنتِ، كِيفْ الشغل؟"
+ },
+ {
+  "key": "423aba0a96c44444",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشغل منيح، بس في شغل كتير.",
+  "sent": "الشغل منيح، بس في شغل كتير."
+ },
+ {
+  "key": "75eaa2c2ed687774",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيك العافية!",
+  "sent": "يعطيك العافيِهْ!"
+ },
+ {
+  "key": "67794135ff990355",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "يعطيكِ العافية!",
+  "sent": "يعطيكي لعافيِهْ!"
+ },
+ {
+  "key": "e69accd88c24b3d7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بالتوفيق اليوم!",
+  "sent": "يلّا، بالتوفيأ اليوم!"
+ },
+ {
+  "key": "5dc2e6d89004d156",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو يا كريم!",
+  "sent": "يسلمو يا كريم!"
+ },
+ {
+  "key": "061ac83bb161d890",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيك العافية، الله يعافيك · صحّة، على قلبك · نعيما، الله ينعم عليك · الحمد لله على السلامة، الله يسلمك",
+  "sent": "يعطيك العافية، الله يعافيك · صحّة، على قلبك · نعيما، الله ينعم عليك · الحمد لله على السلامة، الله يسلمك"
+ },
+ {
+  "key": "d1b4fe9bee69100a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نعيما",
+  "sent": "نعيما"
+ },
+ {
+  "key": "5d80590dcc977132",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله ينعم عليك",
+  "sent": "الله ينعم عليك"
+ },
+ {
+  "key": "85092e1063dc987e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله ينعم عليكِ",
+  "sent": "الله ينعم عليكِ"
+ },
+ {
+  "key": "7088cb26cc831552",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تحمّمت",
+  "sent": "تحمّمت"
+ },
+ {
+  "key": "cc03849d20b1cf8c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قصّيت شعري",
+  "sent": "أصّيت شعري"
+ },
+ {
+  "key": "5822105e09413764",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تصبح على خير",
+  "sent": "تصبح على خير"
+ },
+ {
+  "key": "1d24a64b20e05ad9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تصبحي على خير",
+  "sent": "تصبحي على خير"
+ },
+ {
+  "key": "9e3547f3714373b1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتَ من أهلو",
+  "sent": "وإنتَ من أهلو"
+ },
+ {
+  "key": "736554a4414fac06",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتِ من أهلو",
+  "sent": "وإنتِ من أهلو"
+ },
+ {
+  "key": "6be7d2d2d76fedb4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "قصّيت شعري. نعيما!",
+  "sent": "أصّيتْ شعري. نعيما!"
+ },
+ {
+  "key": "d1260177ed229286",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "نعيما! الله ينعم عليك.",
+  "sent": "نعيما! اللهْ يِنْعِم عليك."
+ },
+ {
+  "key": "3d2fc302aa33532d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تحمّمت، وهلّق بدّي أرتاح.",
+  "sent": "تحمّمت، وهلّأ بدّي أرتاح."
+ },
+ {
+  "key": "9a8f00b783812a8e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتِ من أهلو!",
+  "sent": "وإنتِ من أهلو!"
+ },
+ {
+  "key": "b1188fa564806bd6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله ينعم عليكِ!",
+  "sent": "الله ينعم عليكِ!"
+ },
+ {
+  "key": "234f04fda43d6e6a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "على قلبكِ!",
+  "sent": "على ألبِك!"
+ },
+ {
+  "key": "687b4669e263172e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قصّيت شعري اليوم.",
+  "sent": "أصّيت شعري اليوم."
+ },
+ {
+  "key": "bf9ccdf61c867911",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نعيما!",
+  "sent": "نعيما!"
+ },
+ {
+  "key": "78886572a5552349",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله ينعم عليك!",
+  "sent": "الله ينعم عليك!"
+ },
+ {
+  "key": "01b52bcbf0566a28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله ينعم عليك يا كريم!",
+  "sent": "الله ينعم عليك يا كريم!"
+ },
+ {
+  "key": "2c73e133d1caf5a7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كيف صحّتك؟",
+  "sent": "كِيفْ صَحْتَك؟"
+ },
+ {
+  "key": "ea8795f0f9e72386",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "كيف صحّتكِ؟",
+  "sent": "كِيفْ صَحْتِكْ؟"
+ },
+ {
+  "key": "5c2cbbfa70c96ea3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيك",
+  "sent": "الله يخلّيك"
+ },
+ {
+  "key": "f15779032165c561",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيكِ",
+  "sent": "الله يخلّيكِ"
+ },
+ {
+  "key": "8b214869bb55770a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من عيوني",
+  "sent": "من عيوني"
+ },
+ {
+  "key": "9323304c2d686e94",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن قهوة، الله يخلّيك؟ من عيوني!",
+  "sent": "ممكن أَهْوِه، الله يخلّيك؟ من عيوني!"
+ },
+ {
+  "key": "73a261740f965608",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن الحساب، الله يخلّيك؟",
+  "sent": "ممكن الحساب، الله يخلّيك؟"
+ },
+ {
+  "key": "1ff6331e94b7cf2a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله على السلامة! كيف صحّتك هلّق؟",
+  "sent": "الحمد لله على السلامة! كِيفْ صحّتك هلّق؟"
+ },
+ {
+  "key": "37d90f047d5cb06a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم ما بقدر. لازم أشتغل!",
+  "sent": "اليوم ما بأدر. لازم أشتغل!"
+ },
+ {
+  "key": "77b6e1c90a7f78c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رجع من الإجازة مبارح.",
+  "sent": "رجع من الإجازِهْ مبارح."
+ },
+ {
+  "key": "ade09c76da2c1040",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أهلا وسهلا!",
+  "sent": "أهلين! أهلا وسهلا!"
+ },
+ {
+  "key": "60491f3703f6418d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين يا أبو سمير! الحمد لله على السلامة!",
+  "sent": "أهلين يا أبو سمير! الحمد لله على السلامة!"
+ },
+ {
+  "key": "3f7a0b4adeff5a5e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمَك! كنت في المستشفى أسبوع.",
+  "sent": "الله يسلمَك! كُنتْ في المستشفى أسبوع."
+ },
+ {
+  "key": "33447078ae530b0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك! كنت في المستشفى أسبوع.",
+  "sent": "الله يسلمِك! كُنتْ في المستشفى أسبوع."
+ },
+ {
+  "key": "b8f9add66695244f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سلامتك! كيف صحّتك هلّق؟",
+  "sent": "سلامتك! كِيفْ صحّتك هلّأ؟"
+ },
+ {
+  "key": "53c46bf6774973ee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله، صرت أحسن. شو بدّك تاكل؟",
+  "sent": "الحمد لله، صرت أحسن. شو بِدَّك تاكل؟"
+ },
+ {
+  "key": "036b5dfcc3ccbcf4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله، صرت أحسن. شو بدِّك تاكلي؟",
+  "sent": "الحمد لله، صرت أحسن. شو بِدِّك تاكلي؟"
+ },
+ {
+  "key": "862d7ba94cf55413",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي حمّص وسلطة، الله يخلّيك.",
+  "sent": "بدّي حمّص وسلطة، الله يخلّيك."
+ },
+ {
+  "key": "aef3b3f1ed65d430",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "من عيوني! وهاي سلطة أم سمير. صحتين!",
+  "sent": "من عيوني! وهاي سَلَطِةْ أُمْ سمير. صحتين!"
+ },
+ {
+  "key": "ae7f354c37534cf4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على قلبك! تسلم إيد أم سمير!",
+  "sent": "على أَلْبَك! تسلم إيد أُمْ سمير!"
+ },
+ {
+  "key": "7118e7a58a66152d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله ينعم عليك! تصبح على خير!",
+  "sent": "الله ينعم عليك! تصبح على خير!"
+ },
+ {
+  "key": "0d58c3f3b0e84808",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتَ من أهلو! بالتوفيق!",
+  "sent": "وإنتَ من أهلو! بالتوفيأ!"
+ },
+ {
+  "key": "2fb2ad516be96c5f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمَك. بدّك شاي؟",
+  "sent": "الله يسلمَك. بِدَّك شاي؟"
+ },
+ {
+  "key": "cf0097983835559f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك. بدِّك شاي؟",
+  "sent": "الله يسلمِك. بِدِّك شاي؟"
+ },
+ {
+  "key": "f87f7533f7fa86bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، شكرا. سفرة دايمة!",
+  "sent": "لأ، شكرا. سفرة دايمِهْ!"
+ },
+ {
+  "key": "7611680985d336b4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا كتير!",
+  "sent": "شكرا كتير!"
+ },
+ {
+  "key": "8e3e92005d05bc5a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولو!",
+  "sent": "ولو!"
+ },
+ {
+  "key": "6969419311949cb5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو!",
+  "sent": "العفو!"
+ },
+ {
+  "key": "92592ab88f03ac7d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولو، العفو!",
+  "sent": "ولو، العفو!"
+ },
+ {
+  "key": "06d52bfed0eaa8fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة ممرّضة جديدة في المستشفى. اليوم أوّل يوم شغل.",
+  "sent": "سميرة ممرّضة جْدِيدِهْ في المستشفى. اليوم أوّل يوم شغل."
+ },
+ {
+  "key": "43c180eefc7fe982",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير يا سميرة! أهلا وسهلا. بالتوفيق اليوم!",
+  "sent": "صباح الخير يا سميرة! أهلا وسهلا. بالتوفيأ اليوم!"
+ },
+ {
+  "key": "5cbc7cf07781922d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح النور يا دكتورة! يسلمو، أنا مبسوطة كتير.",
+  "sent": "صباح النور يا دكتورة! يسلمو، أنا مبسوطة كتير."
+ },
+ {
+  "key": "66a419505e144f9c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا رجعت اليوم من الإجازة.",
+  "sent": "وأنا رجعت اليوم من الإجازِهْ."
+ },
+ {
+  "key": "70a0650b7968ba21",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله على السلامة!",
+  "sent": "الحمد لله على السلامة!"
+ },
+ {
+  "key": "0a287e5f6a0518ea",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحتين!",
+  "sent": "صحتين!"
+ },
+ {
+  "key": "a57ba63d21d84d3e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نعيما!",
+  "sent": "نعيما!"
+ },
+ {
+  "key": "463a2b3f9f79ddf6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك. يلّا، في شغل كتير اليوم.",
+  "sent": "الله يسلمِك. يلّا، في شغل كتير اليوم."
+ },
+ {
+  "key": "1dd15c83b92cc00f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الساعة وحدة. سميرة تعبانة وجوعانة.",
+  "sent": "الساعة وحدِهْ. سميرة تعبانِهْ وجوعانِهْ."
+ },
+ {
+  "key": "0fb80d1440f5a255",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيكِ العافية يا سميرة! تعالي، في أكل.",
+  "sent": "يعطيكِ العافيِهْ يا سميرة! تعالي، في أكل."
+ },
+ {
+  "key": "bc82a6531f1b2749",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعافيكِ يا دكتورة!",
+  "sent": "الله يعافيكِ يا دكتورة!"
+ },
+ {
+  "key": "c29b271473d21f5f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحتين! هاد أكل إمّي.",
+  "sent": "صحتين! هاد أكل إمّي."
+ },
+ {
+  "key": "56ca4d8ea33ee8fe",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "على قلبكِ! زاكي كتير. تسلم إيد إمّكِ!",
+  "sent": "على أَلْبِك! زاكي كتير. تسلم إيد إمِّك!"
+ },
+ {
+  "key": "e7b351c30437f21e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك. هاد مش أكل المستشفى، هاد أحسن!",
+  "sent": "الله يسلمِك. هاد مش أكل المستشفى، هاد أحسن!"
+ },
+ {
+  "key": "e49c7561649737e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل شي سميرة اشتغلت كتير، وبعدين أكلت أكل زاكي.",
+  "sent": "أوّل شي سميرة اشتغلت كتير، وبعدين أكلت أكل زاكي."
+ },
+ {
+  "key": "cee3d70418b1477d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل شي سميرة أكلت، وبعدين اشتغلت كتير.",
+  "sent": "أوّل شي سميرة أكلت، وبعدين اشتغلت كتير."
+ },
+ {
+  "key": "eea530de735a2de9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أوّل شي سميرة راحت على البحر، وبعدين نامت.",
+  "sent": "أوّل شي سميرة راحت على البحر، وبعدين نامت."
+ },
+ {
+  "key": "95529c8ecbe30f7e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة ما اشتغلت، وراحت على البيت.",
+  "sent": "سميرة ما اشتغلت، وراحت على البيت."
+ },
+ {
+  "key": "f9d937d9369df5b7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "يعطيكِ العافية!",
+  "sent": "يعطيكي لعافيِهْ!"
+ },
+ {
+  "key": "61edbc188455fee2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعافيكِ!",
+  "sent": "الله يعافيكِ!"
+ },
+ {
+  "key": "a3d1ab913b0d8d58",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يعافيكِ يا دكتورة!",
+  "sent": "الله يعافيكِ يا دكتورة!"
+ },
+ {
+  "key": "4cc951905cebf92b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "صحّة! على قلبك!",
+  "sent": "صحّة! على أَلْبَك!"
+ }
+]

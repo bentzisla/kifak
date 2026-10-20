@@ -1,0 +1,139 @@
+id: u25.l2
+type: frame
+newItems:
+- c.sahha
+- c.3ala_albak
+- c.tislam_iidak
+- f.tislam_iid_X
+- c.sufra_dayme
+- w.walaw
+- c.tikram
+reviewItems:
+- c.sahhteen
+- c.allah_ysalmak
+- w.akel
+- w.zaaki
+- c.el_afu
+- w.shukran
+- w.ahwe
+- c.yislamo
+- w.kteer
+- c.rah_ashrab
+- w.bukra
+exercises:
+- kind: intro_card
+  item: c.sahha
+- kind: intro_card
+  item: c.3ala_albak
+- kind: tip_card
+  titleHe: בתיאבון, לבריאות, ועל הלב שלך
+  bodyHe: |-
+    למי שאוכל אומרים {ar:صحتين}, כמו שכבר למדנו.
+    למי ששתה או סיים לאכול אומרים {ar:صحّة}: "לבריאות".
+    התשובה לשתיהן היא {ar:على قلبك}: "על הלב שלך", כלומר "שיהיה גם לך".
+    לאישה עונים {ar:على قلبكِ}.
+  examples:
+  - ar: صحتين! على قلبك!
+    heTranslit: צַחְתֵין! עַלַא אַלְבַּכּ!
+- kind: listen_select
+  prompt: c.3ala_albak
+  options:
+  - בתיאבון
+  - יישר כוח
+  - תודה, גם לך (תשובה ל"בתיאבון")
+  - על לא דבר
+  answer: 2
+- kind: intro_card
+  item: c.tislam_iidak
+- kind: intro_card
+  item: f.tislam_iid_X
+- kind: intro_card
+  item: c.sufra_dayme
+- kind: what_would_you_say
+  situationHe: אכלת אצל אם סמיר, והיא בישלה את הכול. מה {תגיד|תגידי} לה?
+  options:
+  - ar: تسلم إيدكِ!
+    heTranslit: תִסְלַם אִידִכּ!
+  - ar: صحتين!
+    heTranslit: צַחְתֵין!
+  - ar: الله يعافيك!
+    heTranslit: אַלְלַה יְעַאפִיכּ!
+  - ar: بالتوفيق!
+    heTranslit: בִּתַּוְפִיא!
+  answer: 0
+  explainHe: 'למי שבישל אומרים {ar:تسلم إيدك}, ולאישה {ar:تسلم إيدكِ}: "שתישמר היד שלך".'
+- kind: intro_card
+  item: w.walaw
+- kind: intro_card
+  item: c.tikram
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صحّة
+      heTranslit: צַחַּה
+    he: לבריאות!
+  - ar:
+      ar: على قلبك
+      heTranslit: עַלַא אַלְבַּכּ
+    he: תודה, גם לך
+  - ar:
+      ar: تسلم إيدك
+      heTranslit: תִסְלַם אִידַכּ
+    he: תודה על האוכל
+  - ar:
+      ar: ولو
+      heTranslit: וַלַו
+    he: אין בעד מה
+  - ar:
+      ar: تكرم
+      heTranslit: תִכְרַם
+    he: בשמחה
+- kind: tile_build
+  promptHe: תודה לאם סמיר על האוכל! האוכל טעים מאוד.
+  answer:
+    ar: تسلم إيد أم سمير! الأكل زاكي كتير.
+    heTranslit: תִסְלַם אִיד אֻמּ סַמִיר! אִלְאַכֶל זַאכִּי כְּתִיר.
+  distractors:
+  - قلبك
+  - صحّة
+- kind: fill_gap
+  sentence:
+    ar: صحّة! على قلبك.
+    heTranslit: צַחַּה! עַלַא אַלְבַּכּ.
+  gapIndex: 2
+  options:
+  - إيدك
+  - قلبك
+  - راسي
+  answer: 1
+  meaningHe: לבריאות! – תודה, על הלב שלך (גם לך).
+  explainHe: על {ar:صحّة} ועל {ar:صحتين} עונים {ar:على قلبك}.
+- kind: type_ar
+  promptHe: תודה על האוכל (לגבר שבישל)
+  answers:
+  - تسلم إيدك
+  answersTranslit:
+  - תִסְלַם אִידַכּ
+- kind: say_he_to_ar
+  promptHe: תודה על הארוחה (אחרי שאכלת אצל מישהו)
+  target:
+    ar: سفرة دايمة!
+    heTranslit: סֻפְרַה דַאיְמֶה!
+- kind: say_he_to_ar
+  promptHe: אני אשתה קפה מחר.
+  target:
+    ar: رح أشرب قهوة بكرا.
+    heTranslit: רַח אַשְרַבּ אַהְוֶה בֻּכְּרַא.
+  alsoAccept:
+  - ar: بكرا رح أشرب قهوة.
+    heTranslit: בֻּכְּרַא רַח אַשְרַבּ אַהְוֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: صحتين!
+    heTranslit: צַחְתֵין!
+  expected:
+  - ar: على قلبك!
+    heTranslit: עַלַא אַלְבַּכּ!
+  - ar: على قلبك يا أبو سمير!
+    heTranslit: עַלַא אַלְבַּכּ יַא אַבּוּ סַמִיר!
+  promptHe: אבו סמיר מגיש לך אוכל ואומר {ar:صحتين}. ענו לו בקול (מדברים עם גבר).

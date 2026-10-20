@@ -6,6 +6,14 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.40',
+    date: '2026-10-20',
+    items: [
+      'יחידה חדשה, הראשונה של סקשן 4: ברכות ונימוסים. זוגות קבועים של ברכה ותשובה ({ar:يعطيك العافية} ועונים {ar:الله يعافيك}, {ar:صحتين} ועונים {ar:على قلبك}, {ar:تسلم إيدك}, {ar:نعيما}, {ar:الحمد لله على السلامة}), שתי שיחות וסיפור על היום הראשון של סמירה בבית החולים',
+      'כל השמע ביחידה החדשה מוקלט בקול ה-AI החדש, בלי אף קליפ מהקול הישן',
+    ],
+  },
+  {
     version: '1.9.39',
     date: '2026-10-20',
     items: [
