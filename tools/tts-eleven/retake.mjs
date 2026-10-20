@@ -44,7 +44,7 @@ for (const w of wanted) {
     }
     const file = `${w.key}.t${n}.mp3`;
     writeFileSync(join(outDir, file), audio);
-    log.push({ key: w.key, take: n, file, text });
+    log.push({ key: w.key, take: n, file, text, model, voice: voices[line.gender] });
     console.log(`${file}  ${text}`);
   }
 }

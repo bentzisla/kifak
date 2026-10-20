@@ -71,6 +71,6 @@ Ben, 2026-10-20, when Section 4 was started: "שים לב, 0 שמע מ-Azure, ר
 - Each unit moved is one PR: the mp3s, the unit's applied list, any new rows of the respelling table, a changelog line.
 - `tools/tts-eleven/` grows from the pilot scripts into the unit pipeline: list a unit's lines from the manifest, first takes with the respelling table, listening page, retakes, apply, pending report.
 - `docs/02-architecture.md` (Audio row) and `tools/tts-azure/README.md` name this ADR (2026-10-15).
-- **Not yet built** (2026-10-15): the pending report of §5 and the two safeguards of §6 (the generate step listing keys of moved units missing from an applied list; `--revoice-*` skipping applied keys). Until they exist, `tools/tts-azure/README.md` says how to restore overwritten clips by hand.
+- **Built 2026-10-20** (`tools/tts-azure/eleven-only.mjs`): the pending report of §5 and the safeguards of §6. `pnpm tts:generate` lists the keys of moved units (a whole-unit applied list, or u25+) missing from an applied list; `--revoice-*` skips applied keys and `--prune` never deletes one; rows of u25 and later are never made with Azure. `tools/tts-eleven/apply.mjs` copies accepted takes and writes the applied list, and `node --test tools/tts-eleven` fails while a clip of u25+ has no mp3 or is in no applied list.
 - The pack and app size stay about the same (12-20 KB per line, as Azure).
 - A native speaker's review (`reviewStatus`) still covers the text, not the audio; the audio is checked by Ben's ear.

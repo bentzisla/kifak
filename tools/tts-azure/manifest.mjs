@@ -6,8 +6,7 @@
 //    in packages/core/src/tts/ttsKey.ts directly, so the app and this script compute identical keys. Node >= 22.6.)
 import { readFile, writeFile } from 'node:fs/promises';
 import { coursePath, manifestPath, writeTtsAssets } from './paths.mjs';
-import { ttsClipFor } from '../../packages/core/src/tts/ttsKey.ts';
-import { createWalker } from './walk.mjs';
+import { buildManifest } from './walk.mjs';
 
 let course;
 try {
@@ -17,19 +16,7 @@ try {
   process.exit(1);
 }
 
-/** key -> manifest row */
-const rows = new Map();
-createWalker(course, (learner, text, source, speakerGender, dialogueJiim) => {
-  const clip = ttsClipFor(text, learner, speakerGender, dialogueJiim);
-  if (!clip.ttsText.trim()) return;
-  let row = rows.get(clip.key);
-  if (!row) rows.set(clip.key, (row = { key: clip.key, voice: clip.voice, ttsText: clip.ttsText, heTranslit: clip.heTranslit, sources: new Set() }));
-  row.sources.add(source);
-}).course();
-
-const manifest = [...rows.values()]
-  .map((r) => ({ ...r, sources: [...r.sources].sort() }))
-  .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+const manifest = buildManifest(course);
 
 await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 const byVoice = {};

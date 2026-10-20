@@ -8,6 +8,8 @@ export const repoRoot = join(here, '..', '..');
 export const manifestPath = join(here, 'manifest.json');
 export const coursePath = join(repoRoot, 'generated', 'content', 'course.json');
 export const mp3Dir = join(repoRoot, 'apps', 'mobile', 'assets', 'audio', 'tts');
+/** The ElevenLabs applied lists (ADR 0015 §2): a key listed there has an ElevenLabs mp3, not an Azure one. */
+export const appliedDir = join(repoRoot, 'tools', 'tts-eleven', 'applied');
 
 /** Keys of the mp3 files actually present, sorted. */
 export async function presentKeys() {

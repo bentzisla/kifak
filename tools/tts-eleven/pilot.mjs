@@ -10,6 +10,7 @@
 // e (ֶה or ֵה, a dagesh may sit between): v4 reads every final ة as -a, and the course says -e.
 // --qaf and --imala only touch a line whose words line up (see text.mjs); table rows apply to any line.
 // Needs ELEVENLABS_API_KEY with text-to-speech permission. Existing clips are skipped, so a rerun resumes.
+// <out dir>/sent.json records per key the text sent, the model and the voice id (apply.mjs copies them into applied/).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { speak, requireVoices } from './request.mjs';
@@ -34,6 +35,8 @@ if (!key) throw new Error('ELEVENLABS_API_KEY is not set');
 // Lines that are not speech (the Arabizi card) have Latin letters or digits.
 const lines = JSON.parse(readFileSync(linesPath, 'utf8')).filter((l) => !/[A-Za-z0-9]/.test(l.ar));
 mkdirSync(outDir, { recursive: true });
+const sentPath = join(outDir, 'sent.json');
+const sent = existsSync(sentPath) ? JSON.parse(readFileSync(sentPath, 'utf8')) : {};
 
 let chars = 0;
 let made = 0;
@@ -51,6 +54,8 @@ for (const line of lines) {
     process.exit(1);
   }
   writeFileSync(file, audio);
+  sent[line.key] = { text, model, voice: voices[line.gender] };
+  writeFileSync(sentPath, JSON.stringify(sent, null, 1) + '\n');
   chars += text.length;
   made += 1;
   if (unheard.length) unheardKeys.push(`${line.key} (${unheard.join(', ')})`);
