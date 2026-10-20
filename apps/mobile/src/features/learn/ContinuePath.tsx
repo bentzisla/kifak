@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 
 import { course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { rowFromRight } from '@/features/lesson/components/layout';
-import { AppText, Button, arabicFaceScale, useTheme } from '@/ui';
+import { AppText, Button, useTheme } from '@/ui';
 
 import { HERO_CAPTION, heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { GoalRing } from './GoalRing';
@@ -96,7 +96,7 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
     .slice(0, 3)
     .map((item) => resolveGender(item.text, gender));
   const c = theme.colors;
-  const arSize = Math.round(22 * arabicFaceScale());
+  const arSize = 22;
 
   return (
     <View

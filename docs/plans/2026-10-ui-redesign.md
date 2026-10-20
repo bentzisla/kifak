@@ -385,8 +385,12 @@ over the masculine transliteration only (R2; check the data path before changing
 
 1. **Learn layout: option A** (next-lesson hero + calm path). Ben had no preference; A was the recommendation. R4 builds
    it as a restyle only: the Learn/Continue logic belongs to the learning-engine work and is not touched.
-2. **Arabic face: try Scheherazade New on the phone first.** R0/R1 ship a side-by-side switch (Noto Naskh / Scheherazade
-   New) so Ben compares by eye; the loser is removed after his choice.
+2. **Arabic face: Noto Naskh Arabic** (2026-10-20). Ben compared both on the phone with the R1 switch and kept the old
+   one: "הגופן הערבי החדש עושה בעיות, עדיף את הישן". He did not say which problems; the likely ones are the comparison's
+   own limits: Scheherazade New was drawn 15% larger only where `prefs.arabicScale` applies, so tiles, the feedback
+   sheet and other fixed-size Arabic stayed small next to the larger text, and its taller marks had less room in those
+   fixed line heights. 1.9.34 removes the switch, the Scheherazade font and the per-face scale; a phone that had
+   picked Scheherazade simply loads Noto Naskh (the stored choice is no longer read).
 3. **Settings: their own screen** behind a gear on Profile; every setting stays (R6).
 4. **Character art: AI-generated**, each character approved by Ben before it ships; initials in arch frames stay as the
    fallback until then. Style guide, tool and prompts: §5.1.

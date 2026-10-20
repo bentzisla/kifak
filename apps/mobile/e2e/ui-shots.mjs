@@ -25,8 +25,6 @@ const checkpointLesson = (unit) => ({ id: 'checkpoint.' + unit.id, exercises: [{
 const G = process.env.G || 'm';
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const p = await b.newPage({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 1, colorScheme: SCHEME });
-// ARABIC_FACE=scheherazade shoots the screens with the comparison face (the device setting is one localStorage key on web).
-if (process.env.ARABIC_FACE) await p.addInitScript((f) => localStorage.setItem('device.arabic_face', f), process.env.ARABIC_FACE);
 const seen = new Set();
 const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 let badVerdicts = 0;
