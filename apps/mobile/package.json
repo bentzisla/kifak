@@ -8,7 +8,6 @@
     "@app/sync-protocol": "workspace:*",
     "@expo-google-fonts/noto-naskh-arabic": "^0.4.5",
     "@expo-google-fonts/rubik": "^0.4.2",
-    "@expo-google-fonts/scheherazade-new": "0.4.3",
     "drizzle-orm": "^0.45.3",
     "expo": "~57.0.26",
     "expo-audio": "~57.0.5",

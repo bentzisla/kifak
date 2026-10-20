@@ -1,7 +1,6 @@
 import React from 'react';
 import { Text, TextProps, StyleSheet } from 'react-native';
 import { splitRich } from '@app/core';
-import { arabicFaceScale } from './fonts';
 import { hasInlineArabic, inlineArabicFontSize, lineHeightWithInlineArabic } from './inlineArabic';
 import { useTheme } from './theme';
 import { fonts, type } from './tokens';
@@ -47,15 +46,14 @@ export function AppText({
   const fontSize = typeof flat.fontSize === 'number' ? flat.fontSize : typeStyle.fontSize;
   const lineHeight = typeof flat.lineHeight === 'number' ? flat.lineHeight : typeStyle.lineHeight;
   const rich = typeof children === 'string' && hasInlineArabic(children);
-  const scale = arabicFaceScale();
 
   return (
     <Text
       {...props}
-      style={[styles.text, style, rich && { lineHeight: lineHeightWithInlineArabic(fontSize, lineHeight, scale) }]}
+      style={[styles.text, style, rich && { lineHeight: lineHeightWithInlineArabic(fontSize, lineHeight) }]}
       allowFontScaling
     >
-      {typeof children === 'string' ? renderRich(children, inlineArabicFontSize(fontSize, scale)) : children}
+      {typeof children === 'string' ? renderRich(children, inlineArabicFontSize(fontSize)) : children}
     </Text>
   );
 }

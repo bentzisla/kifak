@@ -1,7 +1,7 @@
 import { splitRich } from '@app/core';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { AppText, arabicFaceScale, fonts, inlineArabicFontSize, lineHeightWithInlineArabic, space, type, useTheme } from '@/ui';
+import { AppText, fonts, inlineArabicFontSize, lineHeightWithInlineArabic, space, type, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 import { GlossWord } from './WordGloss';
@@ -38,9 +38,8 @@ function RichLine({ line, variant, color }: { line: string; variant: 'heBody' | 
   const textColor = (color && theme.colors[color as keyof typeof theme.colors]) || theme.colors.text;
   const parts = splitRich(line);
   // Inline Arabic follows the shared rule (`ui/inlineArabic.ts`): its own size, and room for it in the line.
-  const scale = arabicFaceScale();
-  const arSize = inlineArabicFontSize(ui.fontSize, scale);
-  const lineHeight = parts.some((p) => p.type === 'ar') ? lineHeightWithInlineArabic(ui.fontSize, ui.lineHeight, scale) : ui.lineHeight;
+  const arSize = inlineArabicFontSize(ui.fontSize);
+  const lineHeight = parts.some((p) => p.type === 'ar') ? lineHeightWithInlineArabic(ui.fontSize, ui.lineHeight) : ui.lineHeight;
   return (
     <Text style={[styles.text, { fontFamily: ui.fontFamily, fontSize: ui.fontSize, lineHeight, color: textColor, writingDirection: 'rtl' }]}>
       {parts.map((p, i) => {

@@ -2,7 +2,7 @@ import type { ArText } from '@app/content-schema';
 import { Pressable, Text, View, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, arabicFaceScale, space, type, useTheme } from '@/ui';
+import { AppText, space, type, useTheme } from '@/ui';
 
 import { useTranslitFade } from '../../components/useTranslitFade';
 import { alignStart, textAlignStart } from '../../components/layout';
@@ -37,7 +37,7 @@ export function StoryText({
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const scale = useAppStore((s) => s.prefs.arabicScale) * arabicFaceScale();
+  const scale = useAppStore((s) => s.prefs.arabicScale);
   const fade = useTranslitFade(text, 'm', showTranslit);
   const translit = showTranslit && !fade.hidden;
   const base = type[size === 'S' ? 'arS' : 'arM'];

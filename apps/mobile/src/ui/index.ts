@@ -3,11 +3,9 @@ export { light, dark, space, radius, elevation, type, fonts, motion, touch, surf
 export type { Theme, ThemeColors, ColorToken } from './tokens';
 export { ThemeProvider, useTheme } from './theme';
 
-// Font loading and the Arabic face comparison (open-items D8)
-export { useAppFonts, currentArabicFace, arabicFaceScale, ARABIC_SAMPLE_FAMILY } from './fonts';
+// Font loading and inline Arabic in Hebrew lines
+export { useAppFonts } from './fonts';
 export { hasInlineArabic, inlineArabicFontSize, lineHeightWithInlineArabic } from './inlineArabic';
-export { arabicFaceStore } from './arabicFace';
-export { ARABIC_FACES, ARABIC_FACE_LABELS, type ArabicFace } from './arabicFaceCore';
 
 // Components
 export { AppText } from './AppText';

@@ -6,6 +6,13 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.34',
+    date: '2026-10-20',
+    items: [
+      'הגופן הערבי נשאר נוטו נסח: ההשוואה עם הגופן השני הוסרה מההגדרות, ומי שבחר בו חוזר לגופן הרגיל',
+    ],
+  },
+  {
     version: '1.9.33',
     date: '2026-10-20',
     items: ['יחידה 23: עשר שורות אחרונות, ובהן סיפור הפתיחה של אום סמיר, עברו לקול הטבעי החדש'],

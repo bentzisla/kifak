@@ -197,8 +197,7 @@ type TypeStyle = {
 };
 
 // One Hebrew family (Rubik, 400/500/600/700): hierarchy from size and weight, no ExtraBold (plan §4.2).
-// Arabic uses the alias families `ArabicUI_500` / `ArabicUI_700`, which `useAppFonts` maps to the face the device
-// chose (Noto Naskh Arabic by default, Scheherazade New during the comparison, see `fonts.ts`).
+// Arabic is Noto Naskh Arabic only (Ben, 2026-10-20: Scheherazade New was tried and dropped).
 export const type = {
   // Hebrew UI styles
   heDisplay: {
@@ -261,27 +260,27 @@ export const type = {
 
   // Arabic content styles (§3.2), one step larger than before; line height stays ≥ 1.8× for vowelled text.
   arS: {
-    fontFamily: 'ArabicUI_500',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 22,
     lineHeight: 40,
   },
   arM: {
-    fontFamily: 'ArabicUI_500',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 27,
     lineHeight: 50,
   },
   arL: {
-    fontFamily: 'ArabicUI_500',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 36,
     lineHeight: 66,
   },
   arXL: {
-    fontFamily: 'ArabicUI_500',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 48,
     lineHeight: 88,
   },
   arHero: {
-    fontFamily: 'ArabicUI_500',
+    fontFamily: 'NotoNaskhArabic_500Medium',
     fontSize: 68,
     lineHeight: 120,
   },
@@ -304,7 +303,7 @@ export const type = {
   },
 } as const;
 
-// Font families (§3.1). Rubik names match the expo-google-fonts exports; the Arabic names are the aliases above.
+// Font families (§3.1). Names match the expo-google-fonts exports.
 export const fonts = {
   fontUi: {
     400: 'Rubik_400Regular',
@@ -313,8 +312,8 @@ export const fonts = {
     700: 'Rubik_700Bold',
   } as const,
   fontAr: {
-    500: 'ArabicUI_500',
-    700: 'ArabicUI_700',
+    500: 'NotoNaskhArabic_500Medium',
+    700: 'NotoNaskhArabic_700Bold',
   } as const,
 } as const;
 
