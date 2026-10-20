@@ -1,6 +1,6 @@
 import type { ArText } from '@app/content-schema';
 import { heG, normalizeArabic } from '@app/core';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
@@ -9,6 +9,7 @@ import { recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/spee
 import { AppText, Button, Icon, space, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
+import { BarSlot, BarSlotLink } from './BottomBar';
 import { recallButtonsShown, recallResultAction } from './recallRetry';
 
 interface Props {
@@ -69,7 +70,7 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
     <View style={styles.wrap}>
       {!hideNative && (
         <View style={styles.audioRow}>
-          <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
+          <AudioButton size="lg" strong muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(nativeAudio, { slow: true })} testID="native-audio-slow" />
         </View>
       )}
@@ -99,11 +100,7 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
       )}
 
       {onCantSpeak && !disabled && (
-        <Pressable testID="cant-speak" accessibilityRole="button" onPress={onCantSpeak} style={styles.ghost}>
-          <AppText variant="heSmall" color="primary">
-            {heG('לא {יכול|יכולה} לדבר עכשיו', gender)}
-          </AppText>
-        </Pressable>
+        <BarSlotLink label={heG('לא {יכול|יכולה} לדבר עכשיו', gender)} testID="cant-speak" onPress={onCantSpeak} />
       )}
     </View>
   );
@@ -310,21 +307,21 @@ function SelfCheckButtons({ disabled, onSelfOk, onRetry }: { disabled: boolean; 
   // Local guard so a double tap cannot submit twice.
   const [done, setDone] = useState(false);
   return (
-    <View style={styles.selfRow}>
-      <Button
-        title="אמרתי נכון"
-        variant="success"
-        disabled={disabled || done}
-        testID="self-ok"
-        onPress={() => {
-          setDone(true);
-          onSelfOk();
-        }}
-      />
-      {onRetry && (
-        <Button title="לנסות שוב" variant="secondary" disabled={disabled || done} testID="self-retry" onPress={onRetry} />
-      )}
-    </View>
+    <BarButtons
+      primary={
+        <Button
+          title="אמרתי נכון"
+          fullWidth
+          disabled={disabled || done}
+          testID="self-ok"
+          onPress={() => {
+            setDone(true);
+            onSelfOk();
+          }}
+        />
+      }
+      secondary={onRetry ? [<Button key="retry" title="לנסות שוב" variant="secondary" fullWidth disabled={disabled || done} testID="self-retry" onPress={onRetry} />] : []}
+    />
   );
 }
 
@@ -384,7 +381,7 @@ export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal
     <View style={styles.wrap}>
       {revealed && (
         <View style={styles.audioRow}>
-          <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
+          <AudioButton size="lg" strong muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(nativeAudio, { slow: true })} testID="native-audio-slow" />
         </View>
       )}
@@ -404,7 +401,9 @@ export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal
               <AppText variant="heBody" style={{ textAlign: 'center' }}>
                 אמרו בקול, ואז הציגו את התשובה
               </AppText>
-              <Button title="הצג תשובה" disabled={disabled} testID="show-answer" onPress={onReveal} />
+              <BarSlot>
+                <Button title="הצג תשובה" fullWidth disabled={disabled} testID="show-answer" onPress={onReveal} />
+              </BarSlot>
             </>
           ) : (
             <SelfJudgeButtons disabled={disabled} onSelf={onSelf} />
@@ -413,14 +412,10 @@ export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal
       )}
 
       {!revealed && !disabled && (
-        <Button title={heG('לא {יודע|יודעת}', gender)} variant="ghost" size="sm" testID="dont-know" onPress={onDontKnow} />
+        <BarSlotLink label={heG('לא {יודע|יודעת}', gender)} testID="dont-know" onPress={onDontKnow} />
       )}
       {onCantSpeak && !disabled && (
-        <Pressable testID="cant-speak" accessibilityRole="button" onPress={onCantSpeak} style={styles.ghost}>
-          <AppText variant="heSmall" color="primary">
-            {heG('לא {יכול|יכולה} לדבר עכשיו', gender)}
-          </AppText>
-        </Pressable>
+        <BarSlotLink label={heG('לא {יכול|יכולה} לדבר עכשיו', gender)} testID="cant-speak" onPress={onCantSpeak} />
       )}
     </View>
   );
@@ -516,30 +511,36 @@ function RecallStt({
             </AppText>
           )}
           {buttons && (
-            <View style={styles.selfRow}>
-              <Button
-                title="אמרתי נכון"
-                variant="success"
-                disabled={disabled || done}
-                testID="self-ok"
-                onPress={() => {
-                  setDone(true);
-                  onSelf(true);
-                }}
-              />
-              <Button title="לנסות שוב" variant="secondary" disabled={disabled || done} testID="self-retry" onPress={speech.reset} />
-              <Button
-                title="המשך"
-                variant="secondary"
-                disabled={disabled || done}
-                testID="miss-continue"
-                // The transcript of the FIRST attempt is the answer: the engine grades it wrong and names the words it missed.
-                onPress={() => {
-                  setDone(true);
-                  onStt(firstTranscript.current);
-                }}
-              />
-            </View>
+            <BarButtons
+              primary={
+                <Button
+                  title="אמרתי נכון"
+                  fullWidth
+                  disabled={disabled || done}
+                  testID="self-ok"
+                  onPress={() => {
+                    setDone(true);
+                    onSelf(true);
+                  }}
+                />
+              }
+              secondary={[
+                <Button key="retry" title="לנסות שוב" variant="secondary" fullWidth disabled={disabled || done} testID="self-retry" onPress={speech.reset} />,
+                <Button
+                  key="continue"
+                  title="המשך"
+                  variant="secondary"
+                  fullWidth
+                  disabled={disabled || done}
+                  testID="miss-continue"
+                  // The transcript of the FIRST attempt is the answer: the engine grades it wrong and names the words it missed.
+                  onPress={() => {
+                    setDone(true);
+                    onStt(firstTranscript.current);
+                  }}
+                />,
+              ]}
+            />
           )}
         </View>
       )}
@@ -617,11 +618,33 @@ function SelfJudgeButtons({ disabled, onSelf, onRetry }: { disabled: boolean; on
     onSelf(ok);
   };
   return (
-    <View style={styles.selfRow}>
-      <Button title="אמרתי נכון" variant="success" disabled={disabled || done} testID="self-ok" onPress={() => press(true)} />
-      {onRetry && <Button title="לנסות שוב" variant="secondary" disabled={disabled || done} testID="self-retry" onPress={onRetry} />}
-      <Button title="לא הצלחתי" variant="secondary" disabled={disabled || done} testID="self-not" onPress={() => press(false)} />
-    </View>
+    <BarButtons
+      primary={<Button title="אמרתי נכון" fullWidth disabled={disabled || done} testID="self-ok" onPress={() => press(true)} />}
+      secondary={[
+        ...(onRetry ? [<Button key="retry" title="לנסות שוב" variant="secondary" fullWidth disabled={disabled || done} testID="self-retry" onPress={onRetry} />] : []),
+        <Button key="not" title="לא הצלחתי" variant="secondary" fullWidth disabled={disabled || done} testID="self-not" onPress={() => press(false)} />,
+      ]}
+    />
+  );
+}
+
+/** The self-check actions in the lesson's bottom bar (R7): the main one full width, the others side by side under it. */
+function BarButtons({ primary, secondary }: { primary: ReactNode; secondary: ReactNode[] }) {
+  return (
+    <BarSlot>
+      <View style={styles.barButtons}>
+        {primary}
+        {secondary.length > 0 ? (
+          <View style={styles.barRow}>
+            {secondary.map((b, i) => (
+              <View key={i} style={styles.barCell}>
+                {b}
+              </View>
+            ))}
+          </View>
+        ) : null}
+      </View>
+    </BarSlot>
   );
 }
 
@@ -635,5 +658,7 @@ const styles = StyleSheet.create({
   words: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s3 },
   word: { fontSize: 20, fontWeight: '600' },
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },
-  ghost: { minHeight: 48, justifyContent: 'center', paddingHorizontal: space.s5 },
+  barButtons: { gap: space.s3 },
+  barRow: { flexDirection: 'row', gap: space.s3 },
+  barCell: { flex: 1 },
 });

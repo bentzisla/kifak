@@ -30,8 +30,8 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
   return (
     <View style={styles.wrap}>
       <Card variant="raised" style={styles.card}>
-        <View style={[styles.chip, { backgroundColor: c.xp }]}>
-          <AppText variant="heCaption" style={{ color: c.onXp }}>
+        <View style={[styles.chip, { backgroundColor: c.warningSoft }]}>
+          <AppText variant="heCaption" style={{ color: c.onWarningSoft }}>
             חדש!
           </AppText>
         </View>
@@ -70,7 +70,7 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
           </View>
         )}
         <View style={styles.audioRow}>
-          <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(exercise.item)} testID="audio" />
+          <AudioButton size="lg" strong muted={!enabled} playing={playing} onPress={() => play(exercise.item)} testID="audio" />
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.item, { slow: true })} testID="audio-slow" />
         </View>
         {hasGender && (

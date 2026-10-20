@@ -376,6 +376,19 @@ opens with the learner's initial in the stone arch next to the name, the five nu
 outlined card, and the level map stays on Profile (it is progress, not a setting). The "1 ימים פעילים" line had already
 been fixed by then.
 
+**1.9.41** (2026-10-20, Ben's phone report): the new-word colour is lapis instead of gold (gold was XP and sat next to
+the "almost" amber); an open gloss is marked by colour and a solid underline, never a background (Android paints a nested
+Text's background over the whole Arabic line box: tall blocks); the intro "חדש!" chip is in the flow.
+
+**R7 done in 1.9.43** (2026-10-21): every exercise action sits in the fixed bottom bar (`BarSlot`, a slot store of its
+own so only the bar re-renders): "אמרתי נכון" full width with "לנסות שוב" / "לא הצלחתי" / "המשך" side by side under it,
+"הצג תשובה" in `say_he_to_ar`, and the quiet links ("לא יודע/ת", "לא יכול/ה לדבר/להקשיב עכשיו") in one style side by
+side under the main button; the check buttons inside dialogue and story stay in the flow (the bar there is "הבא" /
+"המשך"). The main audio of a card is a filled sea disc (`AudioButton strong`); the intro chip is amber-soft; a tip's
+examples are hairline rows in one card (`ExampleRows`); dialogue and story bubbles have a hairline edge, colour only for
+a state, no side bar and a sharp "tail" corner at the portrait; the portrait is a small arch with the initial in the
+speaker's colour (art waits for R9).
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)
