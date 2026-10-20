@@ -7,7 +7,7 @@ import { useEffect, type ReactNode } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, Star8, useTheme } from '@/ui';
+import { AppText, ArchFrame, Button, SheetGrabber, useTheme } from '@/ui';
 
 import { AccountIcon } from '../account/AccountIcon';
 import { ToastHost } from './toast';
@@ -72,7 +72,7 @@ export function FriendsSkeleton() {
       {[0, 1, 2, 3].map((i) => (
         <View
           key={i}
-          style={{ minHeight: 112, flexDirection: 'row', gap: theme.space.s4, padding: theme.space.s5, borderRadius: theme.radius.lg, borderWidth: 2, borderColor: theme.colors.border, backgroundColor: theme.colors.surface }}
+          style={{ minHeight: 112, flexDirection: 'row', gap: theme.space.s4, padding: theme.space.s5, borderRadius: theme.radius.lg, borderWidth: 1, borderColor: theme.colors.border, backgroundColor: theme.colors.surface }}
         >
           <SkeletonBlock width={56} height={56} round />
           <View style={{ flex: 1, gap: theme.space.s3 }}>
@@ -86,7 +86,7 @@ export function FriendsSkeleton() {
   );
 }
 
-/** An empty or error state: the star with an icon, a title, a body and up to two actions. */
+/** An empty or error state: a stone arch with an icon (a character's place, R9), a title, a body and up to two actions. */
 export function StatePanel({
   icon = 'friends',
   title,
@@ -103,9 +103,12 @@ export function StatePanel({
   const { theme } = useTheme();
   return (
     <View testID={testID} style={{ alignItems: 'center', gap: theme.space.s5, paddingTop: theme.space.s5 }}>
-      <Star8 size={120}>
-        <AccountIcon name={icon} size={48} color="onPrimarySoft" />
-      </Star8>
+      {/* The stone arch where a character will greet (R9); until the art is approved, the state's icon. */}
+      <ArchFrame width={104}>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <AccountIcon name={icon} size={44} color="onPrimarySoft" />
+        </View>
+      </ArchFrame>
       <AppText variant="heH2" style={{ textAlign: 'center' }} accessibilityRole="header">
         {title}
       </AppText>
@@ -184,9 +187,9 @@ export function Overlay({
           style={
             placement === 'bottom'
               ? {
-                  backgroundColor: theme.colors.surface,
-                  borderTopLeftRadius: 24,
-                  borderTopRightRadius: 24,
+                  backgroundColor: theme.colors.surfaceRaised,
+                  borderTopLeftRadius: theme.radius.xl,
+                  borderTopRightRadius: theme.radius.xl,
                   padding: theme.space.s6,
                   paddingBottom: theme.space.s6 + insets.bottom,
                   maxHeight: '85%',
@@ -194,9 +197,10 @@ export function Overlay({
                   maxWidth: 560,
                   alignSelf: 'center',
                 }
-              : { backgroundColor: theme.colors.surface, borderRadius: 20, padding: theme.space.s6, maxHeight: '85%', width: '100%', maxWidth: 480, alignSelf: 'center' }
+              : { backgroundColor: theme.colors.surfaceRaised, borderRadius: theme.radius.xl, padding: theme.space.s6, maxHeight: '85%', width: '100%', maxWidth: 480, alignSelf: 'center' }
           }
         >
+          {placement === 'bottom' ? <SheetGrabber /> : null}
           {body}
         </View>
         {/* The screen's own host is hidden behind the modal, so a toast shown while a sheet is open needs one here. */}

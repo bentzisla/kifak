@@ -389,6 +389,14 @@ examples are hairline rows in one card (`ExampleRows`); dialogue and story bubbl
 a state, no side bar and a sharp "tail" corner at the portrait; the portrait is a small arch with the initial in the
 speaker's colour (art waits for R9).
 
+**R8 done in 1.9.45–1.9.47** (2026-10-21): Practice (1.9.45): the count large inside the "חזרה חכמה" hero (`primaryFill`
+while something waits) with the start button in it, "המילים שלמדת" as a list row, no decorative star. Words: a row of
+`FilterChip`s instead of a card of switches and segmented rows, and compact two-line rows with hairlines (6–7 words per
+screen). Onboarding (1.9.46): step dots, choices as list rows with a radio, the welcome star in a 120dp stone arch
+(Samira's place until R9). Friends and sheets (1.9.47): one card of hairline rows for the people you follow, empty and
+error states in a stone arch, every bottom sheet and dialog at `xl` radius on `surfaceRaised` with a grabber on the
+sheets (`SheetGrabber`); the native Google button with a hairline edge and depth 3.
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)

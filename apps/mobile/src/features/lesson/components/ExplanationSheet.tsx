@@ -3,7 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, elevation, space, useTheme } from '@/ui';
+import { Button, SheetGrabber, elevation, space, useTheme } from '@/ui';
 
 import { ExerciseView } from '../exercises';
 import type { LastExplanation } from '../explanation';
@@ -53,8 +53,9 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
         <View
           testID="explanation-sheet"
           accessibilityViewIsModal
-          style={[styles.sheet, { backgroundColor: c.surface, paddingBottom: space.s5 + insets.bottom }]}
+          style={[styles.sheet, { backgroundColor: c.surfaceRaised, paddingBottom: space.s5 + insets.bottom }]}
         >
+          <SheetGrabber />
           <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} showsVerticalScrollIndicator={false}>
             <GlossProvider api={noGloss}>
               <ExerciseView

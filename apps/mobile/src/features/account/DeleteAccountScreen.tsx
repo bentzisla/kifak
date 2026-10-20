@@ -160,7 +160,7 @@ export function DeleteAccountScreen() {
 
       <Modal visible={confirming} transparent animationType="fade" onRequestClose={busy ? undefined : () => setConfirming(false)}>
         <View style={{ flex: 1, backgroundColor: theme.colors.scrim, justifyContent: 'center', padding: theme.space.s7 }}>
-          <View style={{ backgroundColor: theme.colors.surface, borderRadius: 20, padding: theme.space.s6, gap: theme.space.s4 }} accessibilityViewIsModal>
+          <View style={{ backgroundColor: theme.colors.surfaceRaised, borderRadius: theme.radius.xl, padding: theme.space.s6, gap: theme.space.s4 }} accessibilityViewIsModal>
             <AppText variant="heH3" accessibilityRole="header" testID="delete-confirm-title">
               {copy.delete.confirmTitle}
             </AppText>

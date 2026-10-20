@@ -40,7 +40,7 @@ export function WhatsNew() {
       <View style={{ flex: 1, backgroundColor: theme.colors.scrim, justifyContent: 'center', padding: theme.space.s7 }}>
         <View
           testID="whats-new"
-          style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl, padding: theme.space.s7, gap: theme.space.s4 }}
+          style={{ backgroundColor: theme.colors.surfaceRaised, borderRadius: theme.radius.xl, padding: theme.space.s7, gap: theme.space.s4 }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <Icon name="sparkles" size={22} color="primary" />

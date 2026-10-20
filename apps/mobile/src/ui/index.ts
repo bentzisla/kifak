@@ -21,6 +21,7 @@ export { SegmentedControl, type SegmentOption } from './SegmentedControl';
 export { StatRow, type Stat } from './StatRow';
 export { ProgressBar } from './ProgressBar';
 export { Screen } from './Screen';
+export { SheetGrabber } from './SheetGrabber';
 export { Star8 } from './Star8';
 export { Icon } from './Icon';
 export { useReduceMotion } from './useReduceMotion';

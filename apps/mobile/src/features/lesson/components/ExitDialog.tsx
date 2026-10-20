@@ -2,7 +2,7 @@ import { heG } from '@app/core';
 import { Modal, StyleSheet, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, space, useTheme } from '@/ui';
+import { AppText, Button, radius, space, useTheme } from '@/ui';
 
 interface Props {
   visible: boolean;
@@ -20,7 +20,7 @@ export function ExitDialog({ visible, hasProgress, onStay, onLeave }: Props) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onStay}>
       <View style={[styles.scrim, { backgroundColor: c.scrim }]}>
-        <View testID="exit-dialog" accessibilityViewIsModal style={[styles.card, { backgroundColor: c.surface }]}>
+        <View testID="exit-dialog" accessibilityViewIsModal style={[styles.card, { backgroundColor: c.surfaceRaised }]}>
           <AppText variant="heH2" accessibilityRole="header" style={{ textAlign: 'auto' }}>
             לצאת מהשיעור?
           </AppText>
@@ -38,5 +38,5 @@ export function ExitDialog({ visible, hasProgress, onStay, onLeave }: Props) {
 
 const styles = StyleSheet.create({
   scrim: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: space.gutter },
-  card: { width: '100%', maxWidth: 420, borderRadius: 24, padding: space.s7, gap: space.s5 },
+  card: { width: '100%', maxWidth: 420, borderRadius: radius.xl, padding: space.s7, gap: space.s5 },
 });

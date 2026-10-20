@@ -241,7 +241,7 @@
 
 ### 4.2 `radius`
 `xs=8 · sm=12 · md=16 · lg=22 · xl=28 · tile=14 · pill=999 · arch=top-full` (קשת: `borderTopStartRadius/EndRadius = width/2`, ב-`ArchFrame`)
-- Button: `md` (16). Card: `lg` (22). `FeedbackSheet`: 28 (`xl`) למעלה בלבד. ProgressBar: `pill`. Tile: `tile` (14). בפועל: `ChoiceList`/Choice 16/20; דיאלוג היציאה 24 ושכבת Modal בחברים 20 (יתוקנו בחבילות המסכים).
+- Button: `md` (16). Card: `lg` (22). `FeedbackSheet`: 28 (`xl`) למעלה בלבד. ProgressBar: `pill`. Tile: `tile` (14). בפועל: `ChoiceList`/Choice 16/20. מ-1.9.47 כל הגיליונות והדיאלוגים ב-`xl` (28): גיליון תחתון למעלה בלבד עם ידית (`SheetGrabber`), דיאלוג במרכז בכל הפינות, ושניהם על `surfaceRaised` (בכהה גוון מורם מעל הרקע הכהה של המסך).
 
 ### 4.3 `elevation` — שתי שפות, לכל אחת תפקיד אחד
 1. **עומק 3D** (כפתור ראשי ו-Tile בלבד): `depth` = `face` + קצה מוצק, ללא צל. `depth.button=3`, `depth.tile=3` (בפועל ה-Tile עדיין `borderBottomWidth: 4` בצבע `outline` עד חבילה R2).
@@ -478,6 +478,7 @@
 | **SectionHeader** | `ui/SectionHeader.tsx` | כותרת אזור בטיפוגרפיה (eyebrow, `heH2`, ערך בקצה) במקום קופסה צבועה |
 | **SegmentedControl** | `ui/SegmentedControl.tsx` | מסילה אחת (`bgSunken` + קו שיער) שהאפשרות הנבחרת בה מורמת על `surface` (בכהה `primaryFill`); `radiogroup`/`radio` עם `aria-checked` לנבחרת (ה-e2e בודק אותו, לא צבע), ≥ 44dp. `SegmentedRow` בהגדרות משתמש בו |
 | **FilterChip** | `ui/FilterChip.tsx` | (מ-1.9.45) שבב סינון או מתג בשורת שבבים (מסך המילים): נבחר = `primaryFill` עם ✓ ו-`onPrimaryFill`, לא נבחר = `surface` עם קו שיער; גובה 40 (48 עם hitSlop), Rubik 600; `role` `checkbox` למתג או `radio` לבחירה אחת, עם `aria-checked` |
+| **SheetGrabber** | `ui/SheetGrabber.tsx` | (מ-1.9.47) ידית 36×4 בראש גיליון תחתון (`outline` בשקיפות 50%), דקורטיבית: גיליון ההסבר, גיליון הדיווח וגיליונות החברים (`Overlay` תחתון) |
 | **StatRow** | `ui/StatRow.tsx` | 2–4 מספרים בעמודות שוות עם קווי שיער, `heNumber` + תווית `heSmall`, צבע ואייקון לכל מספר |
 | **Toast** | `features/friends/toast.tsx` | `info`/`success`/`error` (אין `warning`), רקע `*Soft`, אייקון + טקסט `heBodyStrong`, בתחתית המסך (`ToastHost`, `bottom` 16), 4000ms, בלי אנימציה ובלי swipe; קיים רק במסכי החברים; live region `polite` + `announceForAccessibility` |
 | **Modal** | `features/friends/parts.tsx` (`Overlay`), `ExitDialog`, `SignOutModal`, `WhatsNew`, `ExplanationSheet`, `ReportSheet` | `Modal` של RN עם `scrim`; `Overlay` תומך `bottom`/`center`, כפתור Back וסגירה בלחיצה על ה-scrim (אלא אם `dismissable=false`); אין focus-trap מפורש. דיאלוג היציאה אינו נסגר בלחיצה על scrim |

@@ -1,7 +1,7 @@
 import type { FriendRow } from '@app/sync-protocol';
 import { Pressable, View } from 'react-native';
 
-import { AppText, Card, Icon, useTheme } from '@/ui';
+import { AppText, Icon, useTheme } from '@/ui';
 
 import { ltr } from '../account/format';
 import { PersonAvatar } from '../account/PersonAvatar';
@@ -57,7 +57,7 @@ export function FriendListRow({
 
   const card = (
     <Pressable testID={`friend-row-${row.id}`} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
-      <Card variant="flat" style={{ minHeight: 112, flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s4 }}>
+      <View style={{ minHeight: 112, flexDirection: 'row', alignItems: 'flex-start', gap: theme.space.s4, paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s4 }}>
         <PersonAvatar name={personInitialSource(row)} userId={row.id} size="md" photoUrl={row.avatarUrl} showPhoto />
         <View style={{ flex: 1, gap: theme.space.s2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
@@ -94,16 +94,18 @@ export function FriendListRow({
             </AppText>
           </View>
         </View>
-      </Card>
+      </View>
     </Pressable>
   );
 
   if (!nudge || (nudge.state !== 'can' && nudge.state !== 'sent')) return card;
   // The button is a sibling of the row's own button (never nested in it), at the start edge under the card.
   return (
-    <View style={{ gap: theme.space.s1 }}>
+    <View style={{ gap: theme.space.s1, paddingBottom: theme.space.s3 }}>
       {card}
-      <NudgeButton userId={row.id} state={nudge.state} name={name} onPress={nudge.onPress} />
+      <View style={{ paddingHorizontal: theme.space.s5 }}>
+        <NudgeButton userId={row.id} state={nudge.state} name={name} onPress={nudge.onPress} />
+      </View>
     </View>
   );
 }
