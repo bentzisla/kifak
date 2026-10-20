@@ -150,12 +150,15 @@ export function GlossWord({
       style={[
         style,
         freshStyle,
+        // The open word (and its phrase) and a hint are marked by colour, never by a background: Android paints a nested
+        // Text's background over the whole line box, which at Arabic line heights is a tall block. Android also ignores the
+        // decoration colour and style, so the underline takes the text colour there.
         {
           textDecorationLine: 'underline',
           textDecorationStyle: on || hinted ? 'solid' : 'dotted',
-          textDecorationColor: hinted ? theme.colors.warning : theme.colors.primary,
-          backgroundColor: on ? theme.colors.primarySoft : hinted ? theme.colors.warningSoft : 'transparent',
+          textDecorationColor: hinted ? theme.colors.warning : on ? theme.colors.primary : fresh ? theme.colors.newWord : theme.colors.primary,
         },
+        on ? { color: theme.colors.primary } : hinted ? { color: theme.colors.warning } : null,
       ]}
     >
       {shown}
