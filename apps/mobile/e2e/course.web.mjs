@@ -207,6 +207,14 @@ for (const unit of onlyLessons.length ? [] : units) {
   }
 }
 await shot('learn-end');
+// END_SHOTS=1: Practice and Words after the run, with the data it learned (UI review).
+if (process.env.END_SHOTS) {
+  await click('tab-practice'); await pause(1000); await shot('end-practice');
+  await click('open-words'); await pause(1200); await shot('end-words');
+  await click('words-selftest'); await pause(600); await shot('end-words-selftest');
+  await click('words-direction'); await pause(600); await shot('end-words-arabic-first');
+  await click('words-view-hard'); await pause(800); await shot('end-words-hard');
+}
 const traced = await p.evaluate(() => (window.__audioTrace || []).length);
 const noClip = await audioProblems();
 const players = await p.evaluate(() => window.__audioPlayers || 0);
