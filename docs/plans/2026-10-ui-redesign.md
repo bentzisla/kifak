@@ -397,6 +397,11 @@ screen). Onboarding (1.9.46): step dots, choices as list rows with a radio, the 
 error states in a stone arch, every bottom sheet and dialog at `xl` radius on `surfaceRaised` with a grabber on the
 sheets (`SheetGrabber`); the native Google button with a hairline edge and depth 3.
 
+**R11 done in 1.9.48** (2026-10-21): the Expo template icon is replaced (docs/03 §13): `apps/mobile/scripts/make-icon.mjs`
+draws the icon, the Android adaptive layers, the splash mark and the favicon from SVG (sea gradient, cream two-square
+tatreez star with a running-stitch line, ember speech bubble). Splash and adaptive background `#0B7A8A`; iOS uses
+`icon.png` (the Expo Icon Composer bundle is removed). Native config changed: the next phone build runs `prebuild --clean`.
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)
