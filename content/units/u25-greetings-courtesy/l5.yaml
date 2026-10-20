@@ -1,0 +1,185 @@
+id: u25.l5
+type: real_life
+newItems:
+- c.keef_sahhtak
+- c.allah_ykhalleek
+- c.min_3yooni
+reviewItems:
+- c.ahlen
+- c.ahlan_wa_sahlan
+- c.hamdilla_3assalame
+- w.mustashfa
+- c.salamtak
+- c.surt
+- w.ahsan
+- c.biddak_takol
+- w.hummus
+- w.salata
+- c.alhisaab
+- w.mumkin
+- c.ma_baqdar
+- c.laazem_ashtghil
+- c.rije3
+- w.ijaaze
+- c.sahhteen
+- c.3ala_albak
+- f.tislam_iid_X
+- c.sufra_dayme
+- w.walaw
+- c.el_afu
+- c.la_shukran
+- w.shay
+exercises:
+- kind: intro_card
+  item: c.keef_sahhtak
+- kind: intro_card
+  item: c.allah_ykhalleek
+- kind: intro_card
+  item: c.min_3yooni
+- kind: tip_card
+  titleHe: לבקש ולענות בחום
+  bodyHe: |-
+    {ar:الله يخلّيك} פירושו "שאלוהים ישמור אותך".
+    אומרים אותו כשמבקשים משהו ("בבקשה") וגם כשמודים.
+    מי שמבקשים ממנו עונה {ar:من عيوني} ("מהעיניים שלי"), כלומר "בשמחה".
+  examples:
+  - ar: ممكن قهوة، الله يخلّيك؟ من عيوني!
+    heTranslit: מֻמְכִּן אַהְוֶה, אַלְלַה יְח'ַלִּיכּ? מִן עְיוּנִי!
+- kind: listen_select
+  prompt: c.min_3yooni
+  options:
+  - לילה טוב
+  - בשמחה (כשמבקשים ממך)
+  - בתיאבון
+  - בהצלחה
+  answer: 1
+- kind: tile_build
+  promptHe: אפשר את החשבון, בבקשה? (מדברים עם גבר, בחום)
+  answer:
+    ar: ممكن الحساب، الله يخلّيك؟
+    heTranslit: מֻמְכִּן אִלְחִסַאב, אַלְלַה יְח'ַלִּיכּ?
+  distractors:
+  - قلبك
+  - بالتوفيق
+- kind: say_he_to_ar
+  promptHe: טוב שחזרת בשלום! איך הבריאות שלך עכשיו? (מדברים עם גבר)
+  target:
+    ar: الحمد لله على السلامة! كيف صحّتك هلّق؟
+    heTranslit: אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה! כִּיף צַחְתַכּ הַלַּא?
+- kind: say_he_to_ar
+  promptHe: היום אני לא {יכול|יכולה}. אני {צריך|צריכה} לעבוד!
+  target:
+    ar: اليوم ما بقدر. لازم أشتغل!
+    heTranslit: אִלְיוֹם מַא בַּאְדַר. לַאזִם אַשְׁתְעֵ'ל!
+- kind: say_he_to_ar
+  promptHe: הוא חזר מהחופשה אתמול.
+  target:
+    ar: رجع من الإجازة مبارح.
+    heTranslit: רִגִ'ע מִן אִלְאִגַ'אזֶה מְבַּארֵח.
+  alsoAccept:
+  - ar: مبارح رجع من الإجازة.
+    heTranslit: מְבַּארֵח רִגִ'ע מִן אִלְאִגַ'אזֶה.
+- kind: listen_type
+  audio:
+    ar: الله يخلّيك
+    heTranslit: אַלְלַה יְח'ַלִּיכּ
+  answers:
+  - الله يخلّيك
+  answersTranslit:
+  - אַלְלַה יְח'ַלִּיכּ
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: أهلين! أهلا وسهلا!
+      heTranslit: אַהְלֵין! אַהְלַן וּסַהְלַן!
+  - speaker: user
+    text:
+      ar: أهلين يا أبو سمير! الحمد لله على السلامة!
+      heTranslit: אַהְלֵין יַא אַבּוּ סַמִיר! אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: אבו סמיר חזר השבוע מבית החולים. אמרו לו שלום, ושטוב שחזר בשלום
+  - speaker: abu_samir
+    text:
+      ar: الله يسلمَك! كنت في المستشفى أسبوع. / الله يسلمِك! كنت في المستشفى أسبوع.
+      heTranslit: אַלְלַה יְסַלְמַכּ! כֻּנְת פִי אִלְמֻסְתַשְׁפַא אֻסְבּוּע. / אַלְלַה יְסַלְמִכּ! כֻּנְת פִי אִלְמֻסְתַשְׁפַא אֻסְבּוּע.
+      byGender:
+        m:
+          ar: الله يسلمَك! كنت في المستشفى أسبوع.
+          heTranslit: אַלְלַה יְסַלְמַכּ! כֻּנְת פִי אִלְמֻסְתַשְׁפַא אֻסְבּוּע.
+        f:
+          ar: الله يسلمِك! كنت في المستشفى أسبوع.
+          heTranslit: אַלְלַה יְסַלְמִכּ! כֻּנְת פִי אִלְמֻסְתַשְׁפַא אֻסְבּוּע.
+  - speaker: user
+    text:
+      ar: سلامتك! كيف صحّتك هلّق؟
+      heTranslit: סַלַאמִתַכּ! כִּיף צַחְתַכּ הַלַּא?
+    userTask: tile_build
+    distractors:
+    - قلبك
+    - مبارح
+    hintHe: "{אחל|אחלי} לו רפואה שלמה, ושאלו איך הבריאות שלו עכשיו"
+  - speaker: abu_samir
+    text:
+      ar: الحمد لله، صرت أحسن. شو بدّك تاكل؟ / الحمد لله، صرت أحسن. شو بدِّك تاكلي؟
+      heTranslit: אִלְחַמְדִלְלַה, צִרְת אַחְסַן. שוּ בִּדַּכּ תַאכוֹל? / אִלְחַמְדִלְלַה, צִרְת אַחְסַן. שוּ בִּדִּכּ תַאכְלִי?
+      byGender:
+        m:
+          ar: الحمد لله، صرت أحسن. شو بدّك تاكل؟
+          heTranslit: אִלְחַמְדִלְלַה, צִרְת אַחְסַן. שוּ בִּדַּכּ תַאכוֹל?
+        f:
+          ar: الحمد لله، صرت أحسن. شو بدِّك تاكلي؟
+          heTranslit: אִלְחַמְדִלְלַה, צִרְת אַחְסַן. שוּ בִּדִּכּ תַאכְלִי?
+  - speaker: user
+    text:
+      ar: بدّي حمّص وسلطة، الله يخلّيك.
+      heTranslit: בִּדִּי חֻמֻּצ וְסַלַטַה, אַלְלַה יְח'ַלִּיכּ.
+    userTask: speak
+    hintHe: בקשו חומוס וסלט, ואמרו "בבקשה" בצורה החמה
+  - speaker: abu_samir
+    text:
+      ar: من عيوني! وهاي سلطة أم سمير. صحتين!
+      heTranslit: מִן עְיוּנִי! וְהַאי סַלַטַת אֻמּ סַמִיר. צַחְתֵין!
+  - speaker: user
+    text:
+      ar: على قلبك! تسلم إيد أم سمير!
+      heTranslit: עַלַא אַלְבַּכּ! תִסְלַם אִיד אֻמּ סַמִיר!
+    userTask: select
+    hintHe: ענו לאבו סמיר על "בתיאבון", ותודו לאם סמיר שהכינה את הסלט
+    options:
+    - ar: على قلبك! تسلم إيد أم سمير!
+      heTranslit: עַלַא אַלְבַּכּ! תִסְלַם אִיד אֻמּ סַמִיר!
+    - ar: الله ينعم عليك! تصبح على خير!
+      heTranslit: אַלְלַה יִנְעִם עַלֵיכּ! תִצְבַּח עַלַא ח'ֵיר!
+    - ar: وإنتَ من أهلو! بالتوفيق!
+      heTranslit: וּאִנְתַ מִן אַהְלוֹ! בִּתַּוְפִיא!
+    answer: 0
+  - speaker: abu_samir
+    text:
+      ar: الله يسلمَك. بدّك شاي؟ / الله يسلمِك. بدِّك شاي؟
+      heTranslit: אַלְלַה יְסַלְמַכּ. בִּדַּכּ שַאי? / אַלְלַה יְסַלְמִכּ. בִּדִּכּ שַאי?
+      byGender:
+        m:
+          ar: الله يسلمَك. بدّك شاي؟
+          heTranslit: אַלְלַה יְסַלְמַכּ. בִּדַּכּ שַאי?
+        f:
+          ar: الله يسلمِك. بدِّك شاي؟
+          heTranslit: אַלְלַה יְסַלְמִכּ. בִּדִּכּ שַאי?
+  - speaker: user
+    text:
+      ar: لأ، شكرا. سفرة دايمة!
+      heTranslit: לַאא, שֻכְּרַן. סֻפְרַה דַאיְמֶה!
+    userTask: speak
+    hintHe: סרבו בנימוס לתה, והודו על הארוחה
+- kind: speak_respond
+  questionAudio:
+    ar: شكرا كتير!
+    heTranslit: שֻכְּרַן כְּתִיר!
+  expected:
+  - ar: ولو!
+    heTranslit: וַלַו!
+  - ar: العفو!
+    heTranslit: אִלְעַפוּ!
+  - ar: ولو، العفو!
+    heTranslit: וַלַו, אִלְעַפוּ!
+  promptHe: אבו סמיר אומר לך תודה רבה. ענו לו שאין בעד מה.

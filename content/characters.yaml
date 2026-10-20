@@ -41,3 +41,9 @@ characters:
   gender: user
   voiceId: null
   descriptionHe: ה"אני" של המשתמש — דמות ישראלית שלומדת ערבית; מגדר הדמות לפי בחירת המשתמש. מייצג את המשתמש בדיאלוגים.
+- id: dr_nadia
+  nameAr: نادية
+  nameHe: ד״ר נאדיה
+  gender: f
+  voiceId: dr_nadia
+  descriptionHe: רופאה בבית חולים בחיפה, בת 45, רגועה וחמה. בריאות, עבודה ונימוס.
