@@ -2,13 +2,13 @@ id: u31.l3
 type: listening
 newItems:
 - w.mumtaz
-- c.brafo_3aleek
 - w.mulahazat
 - c.bidha_ta3deel
 - w.safha
 - c.zabbit
 - c.mish_zaabet
 reviewItems:
+- c.brafo_3aleek
 - w.mneeh
 - w.kteer
 - c.ya3teek_el3afye
@@ -24,8 +24,6 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: w.mumtaz
-- kind: intro_card
-  item: c.brafo_3aleek
 - kind: tip_card
   titleHe: "משוב: מילים טובות"
   bodyHe: |-

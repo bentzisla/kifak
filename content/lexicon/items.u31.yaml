@@ -222,28 +222,6 @@ items:
   tags:
   - u31
   reviewStatus: draft
-- id: c.brafo_3aleek
-  kind: chunk
-  text:
-    ar: برافو عليك / برافو عليكِ
-    heTranslit: בְּרַאפוֹ עַלֵיכּ / בְּרַאפוֹ עַלֵיכִּ
-    translitOverride: true
-    byGender:
-      m:
-        ar: برافو عليك
-        heTranslit: בְּרַאפוֹ עַלֵיכּ
-      f:
-        ar: برافو عليكِ
-        heTranslit: בְּרַאפוֹ עַלֵיכִּ
-  he:
-  - כל הכבוד לך
-  importance: 2
-  pos: phrase
-  audio: []
-  introducedIn: u31.l3
-  tags:
-  - u31
-  reviewStatus: draft
 - id: w.mulahazat
   kind: word
   text:
