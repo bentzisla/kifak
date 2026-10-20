@@ -1,7 +1,7 @@
 import type { Exercise, LexiconItem } from '@app/content-schema';
 import { describe, expect, it } from 'vitest';
 
-import { arabicTapGloss, glossHintable, hebrewPromptArabic, hebrewTapGloss } from './context-gloss';
+import { arabicTapGloss, glossHintable, glossHintMode, hebrewPromptArabic, hebrewTapGloss, revealedItems } from './context-gloss';
 import { glossConcealFor } from './word-gloss';
 
 function item(over: Partial<LexiconItem> & Pick<LexiconItem, 'id' | 'text' | 'he'>): LexiconItem {
@@ -86,7 +86,8 @@ describe('hints (ADR 0020 §2)', () => {
     expect(glossHintable('read_select', false)).toBe(true);
     expect(glossHintable('read_select', true)).toBe(false);
     expect(glossHintable('intro_card', false)).toBe(false);
-    expect(glossHintable('dialogue', false)).toBe(false);
+    expect(glossHintable('story', false)).toBe(false);
+    expect(glossHintable('speak', false)).toBe(false);
   });
 
   it('a phrase in a recognition exercise is a hint; a single word that is not the answer is not', () => {
@@ -137,5 +138,42 @@ describe('hebrewTapGloss (ADR 0020 §1)', () => {
 
   it('without an Arabic counterpart the exact-meaning lookup is used', () => {
     expect(hebrewTapGloss({ words: ['הודעה'], index: 0, lexicon, introducedIds: all, answerArabic: [] })?.words[0]?.ar).toBe('رسالة');
+  });
+});
+
+describe('production hints (ADR 0020 §5)', () => {
+  const fajaa = item({ id: 'w.fajaa', text: { ar: 'فجأة', heTranslit: 'פַגְ\'אַה' }, he: ['פתאום'] });
+  const saarat = item({ id: 'c.saarat_sa3a', kind: 'chunk', text: { ar: 'صارت الساعة', heTranslit: 'x' }, he: ['השעה נהייתה'] });
+  const sitte = item({ id: 'w.sitte', text: { ar: 'ستّة', heTranslit: 'סִתֶּה' }, he: ['שש (6)'] });
+  const lex2: Record<string, LexiconItem> = { ...lexicon, [fajaa.id]: fajaa, [saarat.id]: saarat, [sitte.id]: sitte };
+  const ids2 = new Set(Object.keys(lex2));
+  const answer = ['وفجأة صارت الساعة ستّة!'];
+  const prompt = ['ופתאום', 'השעה', 'נהייתה', 'שש'];
+  const tap = (index: number) => hebrewTapGloss({ words: prompt, index, lexicon: lex2, introducedIds: ids2, answerArabic: answer, hintMode: 'items' });
+
+  it('Hebrew prefixes and Arabic clitics still match (u24.l4)', () => {
+    expect(tap(0)?.words[0]).toMatchObject({ ar: 'وفجأة', he: 'פתאום' });
+    expect(tap(1)).toMatchObject({ words: [{ ar: 'صارت الساعة' }], span: { from: 1, to: 2 } });
+    expect(tap(3)?.words[0]?.ar).toBe('ستّة');
+  });
+
+  it('in a production exercise every Arabic shown is a hint, even one word', () => {
+    expect(tap(0)?.hint).toBe(true);
+    expect(tap(3)?.hint).toBe(true);
+    expect(glossHintMode('type_ar', false)).toBe('items');
+    expect(glossHintMode('read_select', false)).toBe('exercise');
+    expect(glossHintMode('type_ar', true)).toBe('none');
+  });
+
+  it('a word with a clitic glosses as its stem when tapped in Arabic', () => {
+    expect(arabicTapGloss({ words: ['وفجأة'], index: 0, lexicon: lex2, introducedIds: ids2 })?.words[0]).toMatchObject({ he: 'פתאום', ar: 'وفجأة' });
+  });
+
+  it('revealedItems: the items of the answer a hint showed', () => {
+    const one = revealedItems({ texts: answer, revealed: [{ ar: 'وفجأة', itemId: 'w.fajaa' }], lexicon: lex2 });
+    expect(one).toEqual(['w.fajaa']);
+    const phrase = revealedItems({ texts: answer, revealed: [{ ar: 'صارت الساعة' }], lexicon: lex2 });
+    expect(phrase).toContain('c.saarat_sa3a');
+    expect(phrase).not.toContain('w.sitte');
   });
 });

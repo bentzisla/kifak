@@ -1,11 +1,15 @@
-import type { Lesson } from '@app/content-schema';
+import type { Exercise, Lesson } from '@app/content-schema';
 import { lessonOrder } from '@app/content-schema';
 import {
   advance,
   arabicTapGloss,
   choiceAnswerGloss,
   glossConcealFor,
-  glossHintable,
+  constituentTextOfDialogueLine,
+  constituentTexts,
+  glossHintMode,
+  isUserTaskLine,
+  revealedItems,
   hebrewPromptArabic,
   hebrewTapGloss,
   lookupHebrewGloss,
@@ -32,6 +36,7 @@ import {
   type CheckResult,
   type SessionState,
   type SessionSummary,
+  type SubmitOptions,
   type WordGloss,
 } from '@app/core';
 import { router } from 'expo-router';
@@ -70,7 +75,7 @@ import { GlossProvider, WordGlossHint, type GlossWhere } from './components/Word
 import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
-import { inGlossSpan, nextGlossHint, type GlossHint, type GlossPlace } from './glossHint';
+import { inGlossSpan, isRevealedAt, nextGlossHint, revealedOf, withRevealed, type GlossHint, type GlossPlace, type RevealedHint } from './glossHint';
 import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
@@ -249,22 +254,41 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     return lookupHomographGlosses({ token, lexicon, introducedIds, lessonOrder: order, gender, conceal });
   }, [introducedIds, gender, conceal, cur, order]);
   // In context (ADR 0020): the phrase a tapped word belongs to; a Hebrew prompt word opens only Arabic of the answer.
-  // Before the check, a gloss that gives the answer away is a hint (`hintable`).
-  const hintable = glossHintable(cur?.exercise.kind, !!feedback);
+  // Before the check, a gloss that gives the answer away is a hint: for the whole exercise in recognition (`exercise`),
+  // per item a Hebrew tap shows in production (`items`, ADR 0020 §5).
+  const hintMode = glossHintMode(cur?.exercise.kind, !!feedback);
+  const hintable = hintMode !== 'none';
   const answerArabic = useMemo(() => (cur ? hebrewPromptArabic(cur.exercise, gender) : []), [cur, gender]);
   const tapGloss = useCallback(
     (_token: string, where: GlossWhere) => {
-      const common = { lexicon, introducedIds, gender, lessonOrder: order, conceal, hintable, words: where.words, index: where.index };
-      return where.lang === 'ar' ? arabicTapGloss({ ...common, spans: where.spans }) : hebrewTapGloss({ ...common, answerArabic });
+      const common = { lexicon, introducedIds, gender, lessonOrder: order, conceal, words: where.words, index: where.index };
+      return where.lang === 'ar'
+        ? arabicTapGloss({ ...common, spans: where.spans, hintable: hintMode === 'exercise' })
+        : hebrewTapGloss({ ...common, answerArabic: where.arabic ?? answerArabic, hintMode });
     },
-    [introducedIds, gender, order, conceal, hintable, answerArabic],
+    [introducedIds, gender, order, conceal, hintMode, answerArabic],
   );
   // A hint taken in this showing (ADR 0020 §2): the answer grades `hard`. Keyed by the showing, so it never carries over.
   const [hintedAt, setHintedAt] = useState<string | null>(null);
   const hinted = hintedAt === showing;
   const hintedRef = useRef(hinted);
   hintedRef.current = hinted;
-  const takeHint = useCallback(() => setHintedAt(showing), [showing]);
+  // The production hints shown in this showing (ADR 0020 §5): their words keep a mark, the feedback lists them, and the
+  // items they showed grade `hard`.
+  const [revealedState, setRevealedState] = useState<{ showing: string; list: RevealedHint[] }>({ showing: '', list: [] });
+  const revealed = revealedState.showing === showing ? revealedState.list : [];
+  const revealedRef = useRef(revealed);
+  revealedRef.current = revealed;
+  const hintModeRef = useRef(hintMode);
+  hintModeRef.current = hintMode;
+  const recordReveal = useCallback(
+    (h: GlossHint | null) => {
+      if (hintModeRef.current !== 'items') return;
+      const r = revealedOf(h);
+      if (r) setRevealedState({ showing, list: withRevealed(revealedRef.current, r) });
+    },
+    [showing],
+  );
   // The bottom-bar button of a paced exercise (dialogue, story). Keyed by the showing, so a button left over from the
   // previous exercise is never shown for the next one.
   const [footerState, setFooterState] = useState<{ showing: string; footer: ExerciseFooter | null }>({ showing: '', footer: null });
@@ -280,9 +304,16 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       const next = nextGlossHint(hintRef.current, id, glosses, tap, where);
       setHint(next);
       if (next) lightHaptic();
+      // After the first hint of an exercise, further hints open at once: each one shown is recorded.
+      if (next && hintedRef.current) recordReveal(next);
     },
-    [lookupGloss, tapGloss],
+    [lookupGloss, tapGloss, recordReveal],
   );
+  const takeHint = useCallback(() => {
+    setHintedAt(showing);
+    recordReveal(hintRef.current);
+  }, [showing, recordReveal]);
+  const isRevealed = useCallback((place: GlossPlace) => isRevealedAt(revealed, place), [revealed]);
   const dismissGloss = useCallback(() => setHint(null), []);
   useEffect(() => {
     setHint(null);
@@ -296,18 +327,33 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const warmupNow = !!cur?.warmup;
   const isNew = useCallback((token: string) => !warmupNow && isNewWord(newKeys, token), [warmupNow, newKeys]);
   const glossApi = useMemo(
-    () => ({ lookup: lookupGloss, tapGloss, activeId: hint?.id ?? null, inSpan, toggle: toggleGloss, dismiss: dismissGloss, hinted, takeHint, isNew }),
-    [lookupGloss, tapGloss, hint, inSpan, toggleGloss, dismissGloss, hinted, takeHint, isNew],
+    () => ({ lookup: lookupGloss, tapGloss, activeId: hint?.id ?? null, inSpan, isRevealed, toggle: toggleGloss, dismiss: dismissGloss, hinted, takeHint, isNew }),
+    [lookupGloss, tapGloss, hint, inSpan, isRevealed, toggleGloss, dismissGloss, hinted, takeHint, isNew],
   );
 
   // ---- engine wiring -------------------------------------------------------------------------------
+  // What the hints of this showing cost (ADR 0020 §3, §5): a recognition hint grades the exercise `hard`; production hints
+  // grade the items they showed `hard`.
+  const hintOptions = useCallback(
+    (exercise: Exercise): SubmitOptions => {
+      const mode = glossHintMode(exercise.kind, false);
+      if (mode === 'exercise') return { hinted: hintedRef.current };
+      if (mode !== 'items' || revealedRef.current.length === 0) return {};
+      const texts =
+        exercise.kind === 'dialogue'
+          ? exercise.lines.filter(isUserTaskLine).map((line) => constituentTextOfDialogueLine(line, gender))
+          : constituentTexts(exercise, ctx);
+      return { hintedItems: revealedItems({ texts, revealed: revealedRef.current, lexicon }) };
+    },
+    [ctx, gender],
+  );
   const doSubmit = useCallback(
     (a: Answer | undefined): CheckResult | undefined => {
       const s = sessionRef.current;
       if (!a || s.phase !== 'answering' || !current(s)) return undefined;
       // The keyboard closes with the check (the "Done" key, "בדיקה", "לא יודע"): the feedback sheet sits at the bottom.
       dismissKeyboard();
-      const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() }, { hinted: hintedRef.current });
+      const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() }, hintOptions(current(s)!.exercise));
       sessionRef.current = state;
       submittedRef.current = a;
       setSession(state);
@@ -322,7 +368,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       }
       return result;
     },
-    [ctx],
+    [ctx, hintOptions],
   );
 
   /** `goNext`, for the answers that open no feedback sheet and go straight on (declared before the handler that uses it). */
@@ -528,7 +574,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             <WordGlossHint
               glosses={hint.glosses}
               phrase={hint.phrase}
-              hint={hint.hint && hintable}
+              hint={!!hint.hint && hintable}
               revealed={hinted}
               onReveal={takeHint}
               onDismiss={dismissGloss}
@@ -549,6 +595,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             onContinue={goNext}
             onReport={reportsOn && !feedback.skipped ? openReport : undefined}
             explainRef={explainRefOf(cur, lesson.id)}
+            hints={revealed.length > 0 ? revealed.map((r) => ({ ar: r.ar, he: r.he })) : undefined}
           />
         ) : cur && !graded ? (
           <View style={styles.bar}>

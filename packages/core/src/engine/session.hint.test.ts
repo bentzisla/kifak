@@ -61,3 +61,42 @@ describe.each([
     expect(state.firstTryInfo[0]!.hinted).toBeUndefined();
   });
 });
+
+describe('production hints cost the items they showed (ADR 0020 §5)', () => {
+  const lex: Record<string, LexiconItem> = {
+    ...lexicon,
+    'w.bidd': item({ id: 'w.bidd', text: ar('بدّي'), he: ['אני רוצה'] }),
+  };
+  const c: AnswerContext = { addressGender: 'm', lexicon: lex };
+  const sentence: Exercise = { kind: 'type_ar', promptHe: 'אני רוצה קפה', answers: ['بدّي قهوة'] };
+  const right = { kind: 'typed', text: 'بدّي قهوة', mode: 'ar' } as Answer;
+  function run(hintedItems?: string[]) {
+    const lesson = lessonOf([sentence]);
+    const r = submit(createSession(lesson, prefs, {}), right, c, timing, hintedItems ? { hintedItems } : undefined);
+    return { ...r, summary: finishSession(advance(r.state), lesson) };
+  }
+
+  it('the revealed item is hard, the item produced unaided keeps good', () => {
+    const { summary, state } = run(['w.ahwe']);
+    expect(gradeOf(summary, 'w.ahwe')).toBe('hard');
+    expect(gradeOf(summary, 'w.bidd')).toBe('good');
+    expect(state.firstTryInfo[0]!.hinted).toBe(true);
+    expect(state.correctRun).toBe(0);
+    expect(summary.hinted).toBe(true);
+  });
+
+  it('revealing everything is copying: every item hard, none with recall', () => {
+    const { summary } = run(['w.ahwe', 'w.bidd']);
+    expect(gradeOf(summary, 'w.ahwe')).toBe('hard');
+    expect(gradeOf(summary, 'w.bidd')).toBe('hard');
+    expect(summary.itemGrades.every((g) => !g.recognitionOnly)).toBe(true);
+  });
+
+  it('a hint costs the +5 for 100%, and the production +1; accuracy stays 1', () => {
+    const plain = run().summary;
+    const hinted = run(['w.ahwe']).summary;
+    expect(plain.accuracy).toBe(1);
+    expect(hinted.accuracy).toBe(1);
+    expect(plain.xp - hinted.xp).toBe(5 + 1);
+  });
+});

@@ -1,7 +1,7 @@
 import type { WordGloss } from '@app/core';
 import { describe, expect, it } from 'vitest';
 
-import { inGlossSpan, isGlossActive, nextGlossHint, type GlossHint } from './glossHint';
+import { inGlossSpan, isGlossActive, isRevealedAt, nextGlossHint, revealedOf, withRevealed, type GlossHint } from './glossHint';
 
 const g = (he: string): WordGloss => ({ itemId: 'c.x', ar: 'كتبت', he });
 
@@ -46,7 +46,7 @@ describe('phrases and hints in the popup (ADR 0020)', () => {
 
   it('a phrase alone opens the popup, and its words are marked together', () => {
     const hint = nextGlossHint(null, 's1:1', [], { phrase, span: { from: 0, to: 1 }, hint: false }, place);
-    expect(hint).toEqual({ id: 's1:1', glosses: [], phrase, span: { group: 's1', from: 0, to: 1 } });
+    expect(hint).toEqual({ id: 's1:1', glosses: [], phrase, span: { group: 's1', from: 0, to: 1 }, place });
     expect(inGlossSpan(hint, false, { group: 's1', index: 0 })).toBe(true);
     expect(inGlossSpan(hint, false, { group: 's1', index: 2 })).toBe(false);
     expect(inGlossSpan(hint, false, { group: 's2', index: 0 })).toBe(false);
@@ -57,5 +57,28 @@ describe('phrases and hints in the popup (ADR 0020)', () => {
     expect(hint?.hint).toBe(true);
     expect(inGlossSpan(hint, false, { group: 's1', index: 0 })).toBe(false);
     expect(inGlossSpan(hint, true, { group: 's1', index: 0 })).toBe(true);
+  });
+});
+
+describe('production hints shown (ADR 0020 §5)', () => {
+  const place = { group: 'p', index: 0 };
+
+  it('a hint tapped on one word covers that word; a phrase covers its words', () => {
+    const word = nextGlossHint(null, 'p:0', [{ itemId: 'w.fajaa', ar: 'وفجأة', he: 'פתאום' }], { hint: true }, place);
+    expect(revealedOf(word)).toEqual({ ar: 'وفجأة', he: 'פתאום', itemId: 'w.fajaa', group: 'p', from: 0, to: 0 });
+    const phrase = nextGlossHint(null, 'p:1', [{ itemId: 'c.x', ar: 'صارت الساعة', he: 'השעה נהייתה' }], { hint: true, span: { from: 1, to: 2 } }, { group: 'p', index: 1 });
+    expect(revealedOf(phrase)).toMatchObject({ from: 1, to: 2 });
+  });
+
+  it('a gloss that is no hint is not recorded', () => {
+    expect(revealedOf(nextGlossHint(null, 'p:0', [g('x')], { hint: false }, place))).toBeUndefined();
+  });
+
+  it('the same hint twice is one entry, and its words stay marked', () => {
+    const r = revealedOf(nextGlossHint(null, 'p:0', [g('x')], { hint: true }, place));
+    const list = withRevealed(withRevealed([], r), r);
+    expect(list).toHaveLength(1);
+    expect(isRevealedAt(list, { group: 'p', index: 0 })).toBe(true);
+    expect(isRevealedAt(list, { group: 'p', index: 1 })).toBe(false);
   });
 });

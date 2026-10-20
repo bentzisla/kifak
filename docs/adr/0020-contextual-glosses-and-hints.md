@@ -1,7 +1,8 @@
 # ADR 0020 · Glosses that follow the sentence, and an honest hint in recognition exercises
 
-- Status: **accepted** (Ben, 2026-10-19, open item P3: "contextual glosses everywhere, and a hint in recognition exercises that costs a grade").
+- Status: **accepted** (Ben, 2026-10-19, open item P3: "contextual glosses everywhere, and a hint in recognition exercises that costs a grade"). **Amended 2026-10-20** (§5, Ben on u24.l4 "ופתאום השעה נהייתה שש": "דברים כאלו הם ברמת קושי גבוהה מדי… עדיף שתהיה אפשרות ללחוץ על מילים לתרגום ושזה ישפיע על סיווג זכירת המילים של המשתמש ואולי גם יוריד לו ניקוד"): production exercises get hints that cost per item.
 - Amends: [ADR 0014](0014-story-player.md) §4 "Phrase translation" (the phrase gloss of a story becomes the model for every exercise; stories keep their authored `phrases`); [ADR 0005](0005-learner-feedback-explanations-levels.md) (tip-card and intro-card examples gloss in context); [ADR 0019](0019-recall-and-review-capacity.md) §3 (one more case that grades `hard`: a hinted answer). **Not** amended: FSRS as the only scheduler, the grade of an unhinted answer, ADR 0018's mistake types.
+- Also amends (§5): [ADR 0008](0008-retention-and-challenge.md) §5 (XP v2: no +5 for 100% in a lesson with a hint); [ADR 0016](0016-teacher-not-game.md) §3, which keeps the +5 at 100% (a modification Ben asked for: the bonus now needs a hint-free lesson, nothing is removed); [ADR 0017](0017-say-he-to-ar.md) (the Hebrew prompt of `say_he_to_ar` is tappable, as a hint).
 - ADR 0016: §1 and §2 serve goal 1 (usable correction: the learner learns what the words mean *here*, and a learner who is stuck gets help instead of a blind guess); §3 serves goal 2 (an honest picture: an answer found with help is not graded as known).
 
 ## Context
@@ -29,12 +30,12 @@ Stories keep their authored `phrases` (ADR 0014); the lexicon phrase is not used
 
 ### 2. A gloss that gives the answer away is a hint
 
-In the exercises that test what a sentence means or how it is said (`HINT_KINDS`: `listen_select`, `read_select`, `translate_select`, `what_would_you_say`, `tile_build`, `tile_build_he`, `type_ar`; `say_he_to_ar` keeps its Hebrew prompt untappable, its "I said it right" already grades `hard`), before the answer is checked, a gloss is a **hint** when it shows
+In the recognition exercises (`listen_select`, `read_select`, `translate_select`, `what_would_you_say`, `tile_build_he`; `glossHintMode` = `exercise`), before the answer is checked, a gloss is a **hint** when it shows
 
 - what used to be concealed (the full expected answer: `glossConcealFor`), or
 - a phrase (§1 steps 1–2, or a Hebrew tap that opens Arabic of two or more words).
 
-A single word that is not the answer stays free, as before. After the check, and in every ungraded card (intro, tip, grammar tip) and in dialogues and stories, nothing is a hint.
+A single word that is not the answer stays free, as before. After the check, in every ungraded card (intro, tip, grammar tip), in stories and on the Arabic of a dialogue, nothing is a hint. Production exercises follow §5.
 
 A hint is offered, not forced: the popup first says "רמז" and what it costs ("התשובה תיחשב כקשה"), and only "הצגת הרמז" shows it. In `listen_select` the hint is "הצגת הטקסט": the Arabic of what was said appears, and its words can then be tapped. After one hint in an exercise, further hints in it open at once and the "רמז" marker stays on the popup.
 
@@ -52,8 +53,22 @@ Optional, on any `ArText` in lessons and the lexicon. Each `ar` is a run of whol
 
 An app that does not know the field ignores it (downloaded packs are shape-checked, not parsed against the schema), so `CONTENT_SCHEMA_VERSION` stays 4.
 
+### 5. Hints in production exercises (amendment, 2026-10-20)
+
+Some production prompts ask for many words from memory at once (u24.l4: a `tile_build` shown as `type_ar` by the challenge transform). A learner who is stuck on one word should be able to get that word, pay for it, and still produce the rest.
+
+1. **Where:** `tile_build`, `type_ar`, `say_he_to_ar`, `fill_gap` (its `meaningHe`) and a dialogue line's `hintHe` (`glossHintMode` = `items`). A tap on a word of the Hebrew prompt shows its Arabic in this sentence (§1, the line's own Arabic for a dialogue). Every Arabic shown this way is a hint, even a single word. The first one of an exercise is offered as in §2 ("הצגת הרמז"); the next open at once.
+2. **What it costs:** the items the hints showed (`revealedItems`: the answer's lexicon items with a revealed word, and the item the gloss named) grade **`hard`** in a correct answer, with no recall evidence and no latency. The `hard` is recorded as `almost`, so it never carries `recognitionOnly` (ADR 0019 §3) and stays `hard` on a learning card too; this is intended (§2's whole-exercise hint works the same way), not a gap to fix. The items the learner produced unaided keep their grade and their recall evidence. Revealing every word is copying: every item is then `hard` and none has recall evidence. A wrong answer is graded as before. The engine takes them as `submit(…, { hintedItems })`.
+3. **The slot:** any hint makes it `hinted` (§3): no first-try success, so no production +1; no latency sample; the run is held.
+4. **XP (amends ADR 0008 §5):** a lesson in which any hint was taken (§2 or §5) is not paid the +5 for 100%. That is the whole penalty: accuracy, the base 10 and the verdicts are unchanged.
+5. **Matching:** a Hebrew prompt word matches a meaning with or without its prefix letters (ו ה ב ל מ ש כ: ופתאום, השעה), and an Arabic word matches its lexicon item with or without a leading و / ف / ال (وفجأة).
+6. **Shown clearly:** a revealed prompt word keeps a "רמז" mark (a warm underline and background) until the exercise ends, and the feedback sheet lists the hints taken ("רמזים שקיבלתם (יחזרו לתרגול מוקדם יותר)").
+
+Not done here: a word bank for long prompts. Ben decides it from the count in the 2026-10-20 report (17 `say_he_to_ar` and 29 `tile_build` ask for more than 5 words or more than 3 lexicon items).
+
 ## Consequences
 
 - `packages/core/src/text/context-gloss.ts` (phrase lookup, Hebrew-in-context lookup, hint rule), `engine/session.ts` and `finish.ts` (hinted grade), the gloss popup and the `listen_select` "show the text" hint in the player, `ArText.glosses` in the schema, validator and docs/05.
 - A learner who taps more often sees `hard` grades and so reviews those items sooner: this is the intended cost.
 - Open item P3 is closed.
+- §5: `glossHintMode` and `revealedItems` in context-gloss.ts; `SubmitOptions.hintedItems` and `SessionSummary.hinted` in the engine; `lessonXpV2({ hinted })`; the "רמז" mark, the feedback hint list and tappable prompts in `say_he_to_ar`, `fill_gap` and dialogue hints in the player.

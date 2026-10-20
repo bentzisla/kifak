@@ -24,7 +24,7 @@ export const CHECKPOINT_PASS_XP = 15;
 export const CHECKPOINT_FAIL_XP = 5;
 
 /**
- * Lesson XP v2: 10, +5 at 100% accuracy, +1 per first-try-correct production exercise (at most +5). A replay of a
+ * Lesson XP v2: 10, +5 at 100% accuracy without a hint, +1 per first-try-correct production exercise (at most +5). A replay of a
  * lesson completed less than 24 h ago with at least 95% (`replayOfRecentPerfect`, decided by the app) earns exactly 2.
  * `accuracy` is a fraction 0..1. XP is never reduced for mistakes.
  */
@@ -32,12 +32,14 @@ export function lessonXpV2(input: {
   accuracy: number;
   productionFirstTryCorrect?: number;
   replayOfRecentPerfect?: boolean;
+  /** ADR 0020 §5: a hint was taken in the lesson; the +5 for 100% is not paid (nothing else changes). */
+  hinted?: boolean;
 }): number {
   if (input.replayOfRecentPerfect) return REPLAY_XP;
   const production = Number.isFinite(input.productionFirstTryCorrect) ? Math.floor(input.productionFirstTryCorrect!) : 0;
   return (
     LESSON_XP +
-    (input.accuracy >= 1 ? PERFECT_BONUS_XP : 0) +
+    (input.accuracy >= 1 && !input.hinted ? PERFECT_BONUS_XP : 0) +
     Math.min(PRODUCTION_BONUS_MAX_XP, Math.max(0, production))
   );
 }

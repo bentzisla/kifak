@@ -37,10 +37,12 @@ interface Props {
   onReport?: () => void;
   /** The `explainHe` note as a card (ADR 0018 §5): present when the slot is an authored lesson exercise, which shows "עזר לי" / "לא הבנתי" icons on the note. */
   explainRef?: CardRef;
+  /** The production hints the learner took in this exercise (ADR 0020 §5): listed so the cost is clear. */
+  hints?: readonly { ar: string; he: string }[];
 }
 
 /** Bottom sheet replacing the "בדיקה" button after submit (docs/03 §11.2.2). */
-export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue, onReport, explainRef }: Props) {
+export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue, onReport, explainRef, hints }: Props) {
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const { height: windowHeight } = useWindowDimensions();
@@ -148,6 +150,23 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
               </LabelCard>
             ) : null,
           )}
+        {hints && hints.length > 0 ? (
+          <View testID="feedback-hints" style={[styles.explain, { backgroundColor: c.surface }]}>
+            <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
+              {hints.length === 1 ? 'רמז שקיבלתם' : 'רמזים שקיבלתם'} (יחזרו לתרגול מוקדם יותר)
+            </AppText>
+            {hints.map((h, i) => (
+              <View key={`${h.ar}-${i}`} style={styles.hintRow}>
+                <Text style={[styles.hintAr, { color: c.text }]} accessibilityLanguage="ar">
+                  {h.ar}
+                </Text>
+                <AppText variant="heSmall" style={{ flexShrink: 1, textAlign: 'auto' }}>
+                  {h.he}
+                </AppText>
+              </View>
+            ))}
+          </View>
+        ) : null}
         {!!exercise.explainHe && (
           <View testID="feedback-explain" style={[styles.explain, { backgroundColor: c.surface }]}>
             <View style={styles.explainHead}>
@@ -308,6 +327,8 @@ const styles = StyleSheet.create({
   labelHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
   explain: { borderRadius: 18, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
+  hintRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexWrap: 'wrap' },
+  hintAr: { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight, writingDirection: 'rtl' },
   arL: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize + 6, lineHeight: type.arM.lineHeight + 10, writingDirection: 'rtl', textAlign: 'auto' },
   heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'auto' },
   answerRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: space.s3 },
