@@ -9,6 +9,7 @@ newItems:
 - c.ma3ak_ha2
 - w.sahh
 reviewItems:
+- c.tislam_iidak
 - w.helw
 - w.zaaki
 - w.mneeh
@@ -121,10 +122,13 @@ exercises:
   answer: 2
   explainHe: "{ar:فكرة} היא נקבה, ולכן {ar:هاي فكرة حلوة}."
 - kind: say_he_to_ar
-  promptHe: האוכל טעים מאוד
+  promptHe: תודה על האוכל! הוא טעים מאוד (אומרים לאישה שבישלה)
   target:
-    ar: الأكل زاكي كتير.
-    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר.
+    ar: تسلم إيدكِ! الأكل زاكي كتير.
+    heTranslit: תִסְלַם אִידִכּ! אִלְאַכֶל זַאכִּי כְּתִיר.
+  alsoAccept:
+  - ar: الأكل زاكي كتير، تسلم إيدكِ!
+    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר, תִסְלַם אִידִכּ!
 - kind: speak
   target:
     ar: برأيي، الفيلم حلو كتير.

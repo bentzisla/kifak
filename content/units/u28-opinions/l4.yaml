@@ -25,9 +25,7 @@ reviewItems:
 - w.jaay
 - w.baaeed
 - w.matam
-- w.zamaan
-- c.kaan_fi
-- w.qarye
+- c.itjawwaz
 - c.hakeet
 - w.elyom
 exercises:
@@ -138,13 +136,10 @@ exercises:
   - ar: نسيت إنّو اليوم عندي اجتماع.
     heTranslit: נְסִית אִנּוּ אִלְיוֹם עִנְדִי אִגְ'תִמַאע.
 - kind: say_he_to_ar
-  promptHe: פעם היה כאן כפר
+  promptHe: שמעתי שכרים התחתן
   target:
-    ar: زمان كان في قرية هون.
-    heTranslit: זַמַאן כַּאן פִי אַרְיֶה הוֹן.
-  alsoAccept:
-  - ar: زمان كان في هون قرية.
-    heTranslit: זַמַאן כַּאן פִי הוֹן אַרְיֶה.
+    ar: سمعت إنّو كريم اتجوّز.
+    heTranslit: סְמִעְת אִנּוּ כַּרִים אִתְג'ַוַּז.
 - kind: speak_respond
   questionAudio:
     ar: شو قال المدير؟

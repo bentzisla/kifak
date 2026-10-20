@@ -9,6 +9,7 @@ newItems:
 - c.illi_faat_maat
 - c.kull_ta2kheera
 reviewItems:
+- c.bra2yi
 - c.alo
 - c.baqdar_ahki
 - c.ma3ak
@@ -161,10 +162,13 @@ exercises:
   - האוטובוס לא הגיע? נמאס לי, אני הולך הביתה!
   answer: 0
 - kind: say_he_to_ar
-  promptHe: אני לא {יכול|יכולה} לבוא היום
+  promptHe: לדעתי, זה רעיון מצוין!
   target:
-    ar: ما بقدر أجي اليوم.
-    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם.
+    ar: برأيي، هاي فكرة ممتازة!
+    heTranslit: בְּרַאְיִי, הַאי פִכְּרַה מֻמְתַאזֶה!
+  alsoAccept:
+  - ar: برأيي، فكرة ممتازة!
+    heTranslit: בְּרַאְיִי, פִכְּרַה מֻמְתַאזֶה!
 - kind: say_he_to_ar
   promptHe: איך שנוח לך, אין בעיה (מדברים עם סמירה)
   target:

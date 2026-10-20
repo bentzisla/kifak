@@ -11,6 +11,7 @@ import {
   isComposedOfKnown,
   lexiconStemsAt,
   normalizeStem,
+  stripArabicMarks,
   tokenizeArabic,
   tokenKnown,
 } from './tokens.mjs';
@@ -72,6 +73,10 @@ function loadYaml(filepath) {
 function tokenize(text) {
   return normalizeStem(text).split(/[\s\p{P}؟،؛]+/u).filter(Boolean);
 }
+/** Like tokenize, but ى stays ى: for an entry with `foldYa: false` (رأى "saw" must not match رأي "opinion"). */
+function tokenizeKeepYa(text) {
+  return stripArabicMarks(text).replace(/[أإآٱ]/g, 'ا').trim().split(/[\s\p{P}؟،؛]+/u).filter(Boolean);
+}
 function containsSequence(tokens, seq) {
   if (seq.length === 0) return false;
   for (let i = 0; i + seq.length <= tokens.length; i++) {
@@ -84,7 +89,12 @@ function prepareBlocklist(raw) {
   const bl = isObj(raw) ? raw : {};
   const replacements = (bl.replacements || [])
     .filter((r) => r && isStr(r.msa))
-    .map((r) => ({ msa: r.msa, seq: tokenize(r.msa), note: r.colloquial ? `use ${r.colloquial}` : (r.note || '') }));
+    .map((r) => ({
+      msa: r.msa,
+      keepYa: r.foldYa === false,
+      seq: r.foldYa === false ? tokenizeKeepYa(r.msa) : tokenize(r.msa),
+      note: r.colloquial ? `use ${r.colloquial}` : (r.note || ''),
+    }));
   const patterns = [];
   const errors = [];
   for (const [i, p] of (bl.patterns || []).entries()) {
@@ -113,8 +123,9 @@ function msaHits(text, bl) {
   if (!isStr(text)) return [];
   const hits = [];
   const tokens = tokenize(text);
+  const tokensKeepYa = tokenizeKeepYa(text);
   for (const r of bl.replacements) {
-    if (containsSequence(tokens, r.seq)) hits.push(`MSA blocklist hit: "${r.msa}"${r.note ? ` (${r.note})` : ''}`);
+    if (containsSequence(r.keepYa ? tokensKeepYa : tokens, r.seq)) hits.push(`MSA blocklist hit: "${r.msa}"${r.note ? ` (${r.note})` : ''}`);
   }
   // Patterns run on the letter-folded text before any stripping (a tatweel rule needs the tatweel), without tatweel
   // but with the vowel marks (tanween and shadda rules need them), and fully stripped.

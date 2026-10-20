@@ -208,20 +208,6 @@ items:
   tags:
   - u31
   reviewStatus: draft
-- id: w.mumtaz
-  kind: word
-  text:
-    ar: ممتاز
-    heTranslit: מֻמְתַאז
-  he:
-  - מצוין
-  importance: 2
-  pos: adj
-  audio: []
-  introducedIn: u31.l3
-  tags:
-  - u31
-  reviewStatus: draft
 - id: w.mulahazat
   kind: word
   text:

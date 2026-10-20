@@ -22,6 +22,7 @@ reviewItems:
 - c.shu_fi
 - w.kteer
 - c.law_samaht
+- c.bisaraha
 exercises:
 - kind: intro_card
   item: c.bi3tazer
@@ -107,14 +108,14 @@ exercises:
       heTranslit: דּוֹשַה? מִן עִנְדִי?
   - speaker: user
     text:
-      ar: آه. ممكن توطّي الصوت، لو سمحتِ؟
-      heTranslit: אַהּ. מֻמְכִּן תְוַטִּי אִצַּוְתּ, לַו סַמַחְתִּי?
+      ar: بصراحة، آه. ممكن توطّي الصوت، لو سمحتِ؟
+      heTranslit: בְּצַרַאחַה, אַהּ. מֻמְכִּן תְוַטִּי אִצַּוְתּ, לַו סַמַחְתִּי?
     userTask: tile_build
     distractors:
     - بكرا
     - رحت
     - هون
-    hintHe: אמרו כן, ובקשו ממנה בנימוס להנמיך את הקול (מדברים עם אישה)
+    hintHe: אמרו בכנות שכן, ובקשו ממנה בנימוס להנמיך את הקול (מדברים עם אישה)
   - speaker: samira
     text:
       ar: آسفة كتير! سامحني، مش قصدي. / آسفة كتير! سامحيني، مش قصدي.

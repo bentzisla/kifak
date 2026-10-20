@@ -2,6 +2,7 @@ id: u30.l6
 type: story
 newItems: []
 reviewItems:
+- c.bi3tazer
 - w.watsab
 - w.elsabt
 - c.rah_nrooh
@@ -131,9 +132,11 @@ exercises:
       he: איפה את, סמירה?
   - speaker: samira
     text:
-      ar: الباص ما إجا! صرت متأخّرة.
-      heTranslit: אִלְבַּאס מַא אִגַ'א! צִרְת מִתְאַחַּ'רַה.
+      ar: بعتذر، الباص ما إجا! صرت متأخّرة.
+      heTranslit: בַּעְתַזֵר, אִלְבַּאס מַא אִגַ'א! צִרְת מִתְאַחַּ'רַה.
     phrases:
+    - ar: بعتذر،
+      he: סליחה,
     - ar: الباص ما إجا!
       he: האוטובוס לא הגיע!
     - ar: صرت متأخّرة.

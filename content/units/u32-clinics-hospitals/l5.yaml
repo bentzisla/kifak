@@ -110,6 +110,10 @@ exercises:
   - مبارح
   - رحت
   - مش
+- kind: listen_type
+  audio: w.sharaab
+  answers:
+  - شراب
 - kind: say_he_to_ar
   promptHe: צריך זריקה?
   target:
@@ -241,8 +245,8 @@ exercises:
     hintHe: ענו לאיחול שלה כמו שצריך (מדברים עם אישה)
 - kind: speak_respond
   questionAudio:
-    ar: شو قالت الدكتورة؟
-    heTranslit: שוּ אָאלַת אִדֹּכְּתוֹרַה?
+    ar: شو قالت الممرّضة؟
+    heTranslit: שוּ אָאלַת אִלְמְמַרְּצַ'ה?
   expected:
   - ar: قالت لازم أرتاح، وأشرب مي كتير.
     heTranslit: אָאלַת לַאזִם אַרְתַּאח, וְאַשְרַבּ מַיּ כְּתִיר.
@@ -250,8 +254,4 @@ exercises:
     heTranslit: לַאזִם אַרְתַּאח, וְאַשְרַבּ מַיּ כְּתִיר.
   - ar: لازم أرتاح.
     heTranslit: לַאזִם אַרְתַּאח.
-  promptHe: חבר שואל מה הרופאה אמרה. {ספר|ספרי} בקול שצריך לנוח ולשתות הרבה מים.
-- kind: listen_type
-  audio: w.sharaab
-  answers:
-  - شراب
+  promptHe: חבר שואל מה האחות אמרה לך. {ספר|ספרי} בקול שצריך לנוח ולשתות הרבה מים.

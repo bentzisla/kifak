@@ -27,6 +27,7 @@ reviewItems:
 - c.sabah_ennoor
 - c.keefak
 - c.alhamdulillah
+- f.shaklo_X
 exercises:
 - kind: intro_card
   item: w.fanni
@@ -82,6 +83,14 @@ exercises:
     heTranslit: שוּ אִלְמֻשְכְּלֶה?
   answer: 0
   explainHe: '{ar:قدّيش} פירושו "כמה (עולה)", ו-{ar:التصليح} הוא התיקון.'
+- kind: listen_type
+  audio:
+    ar: المي مقطوعة من الصبح.
+    heTranslit: אִלְמַיּ מַאְטוּעַה מִן אִצֻּבְּח.
+  answers:
+  - المي مقطوعة من الصبح
+  answersTranslit:
+  - אלמי מאטועה מן אצובח
 - kind: dialogue
   lines:
   - speaker: karim
@@ -117,8 +126,8 @@ exercises:
     hintHe: אמרו שזה לא ייאמן, ושאלו מתי הטכנאי יבוא
   - speaker: karim
     text:
-      ar: ما بعرف. المدير مشغول.
-      heTranslit: מַא בַּעְרֵף. אִלְמֻדִיר מַשְׁע'וּל.
+      ar: ما بعرف. شكلو المدير مشغول.
+      heTranslit: מַא בַּעְרֵף. שַכְּלוֹ אִלְמֻדִיר מַשְׁע'וּל.
   - speaker: user
     text:
       ar: ممكن تحكي مع المدير، لو سمحت؟ ضروري!
@@ -128,7 +137,7 @@ exercises:
   - speaker: karim
     text:
       ar: تمام، حكيت معو. الفنّي رح ييجي الساعة وحدة.
-      heTranslit: תַמַאם, חַכֵּית מַעֹו. אִלְפַנִּי רַח יִיגִ'י אִסַּאעַה וַחְדֶה.
+      heTranslit: תַמַאם, חַכֵּית מַעוֹ. אִלְפַנִּי רַח יִיגִ'י אִסַּאעַה וַחְדֶה.
   - speaker: user
     text:
       ar: الحمد لله! شكرا على المساعدة.
@@ -187,11 +196,3 @@ exercises:
   - ar: في مشكلة بالمكيّف.
     heTranslit: פִי מֻשְכְּלֶה בִּלְמְכַיֵּף.
   promptHe: הטכנאי הגיע ושואל מה הבעיה. {ספר|ספרי} לו שהמזגן לא עובד, ובקשו שיתקן היום.
-- kind: listen_type
-  audio:
-    ar: المي مقطوعة من الصبح.
-    heTranslit: אִלְמַיּ מַאְטוּעַה מִן אִצֻּבְּח.
-  answers:
-  - المي مقطوعة من الصبح
-  answersTranslit:
-  - אלמי מאטועה מן אצובח

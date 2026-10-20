@@ -134,14 +134,14 @@ items:
   kind: chunk
   text:
     ar: برافو عليك / برافو عليكِ
-    heTranslit: בְּרַאפוֹ עַלֵיכּ / בְּרַאפוֹ עַלֵיכִּי
+    heTranslit: בְּרַאפוֹ עַלֵיכּ / בְּרַאפוֹ עַלֵיכִּ
     byGender:
       m:
         ar: برافو عليك
         heTranslit: בְּרַאפוֹ עַלֵיכּ
       f:
         ar: برافو عليكِ
-        heTranslit: בְּרַאפוֹ עַלֵיכִּי
+        heTranslit: בְּרַאפוֹ עַלֵיכִּ
   he:
   - כל הכבוד!
   importance: 2

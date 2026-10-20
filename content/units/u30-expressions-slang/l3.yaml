@@ -9,6 +9,8 @@ newItems:
 - c.shu_biddna_na3mal
 - c.hek_iddinye
 reviewItems:
+- c.mish_ma3ool
+- c.saarli_sa3a_bastanna
 - c.ma_zabat
 - c.wala_ishi
 - c.shu_saar
@@ -75,7 +77,7 @@ exercises:
   - ar: يا سلام! سلامتكِ.
     heTranslit: יַא סַלַאם! סַלַאמִתִכּ.
   - ar: برافو عليكِ!
-    heTranslit: בְּרַאפוֹ עַלֵיכִּי!
+    heTranslit: בְּרַאפוֹ עַלֵיכִּ!
   answer: 0
   explainHe: "{ar:يا حرام} היא השתתפות בצער; {ar:يا سلام} היא התלהבות, והיא לא מתאימה כאן."
 - kind: intro_card
@@ -169,22 +171,22 @@ exercises:
     heTranslit: יַא סַלַאם, מַרַּה תַאנְיֶה!
   answer: 0
   explainHe: 'למי שמתנצל עונים {ar:ولا يهمّك}: "אין בעיה, אל תדאג".'
+- kind: listen_type
+  audio: c.mish_mushkile
+  answers:
+  - مش مشكلة
 - kind: say_he_to_ar
-  promptHe: האוטובוס לא בא
+  promptHe: לא ייאמן! אני מחכה כבר שעה.
   target:
-    ar: الباص ما إجا.
-    heTranslit: אִלְבַּאס מַא אִגַ'א.
+    ar: مش معقول! صارلي ساعة بستنّى.
+    heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא.
 - kind: say_he_to_ar
   promptHe: באמת? ברצינות?
   target:
     ar: والله؟ عن جدّ؟
-    heTranslit: וַלְלַה? עַן גַ'דּ?
+    heTranslit: וַלְלַה? עַן גַ'ד?
 - kind: say_he_to_ar
   promptHe: הלוואי! אבל אני לא {יכול|יכולה} היום
   target:
     ar: يا ريت! بس ما بقدر اليوم.
     heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
-- kind: listen_type
-  audio: c.mish_mushkile
-  answers:
-  - مش مشكلة

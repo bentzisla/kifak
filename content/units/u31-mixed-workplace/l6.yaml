@@ -30,7 +30,6 @@ reviewItems:
 - w.safha
 - c.bidha_ta3deel
 - c.khallast
-- c.wala_yhimmak
 - f.laazem_nsallim_X
 - c.3al_waat
 - f.mumkin_n2ajjil_X
@@ -40,7 +39,8 @@ reviewItems:
 - c.bittawfeeq
 - c.khallis
 - c.shuft
-- w.mumtaz
+- w.mumtaaz
+- c.mish_mushkile
 - c.brafo_3aleek
 exercises:
 - kind: story
@@ -132,10 +132,10 @@ exercises:
       he: ועוד לא סיימתי.
   - speaker: rana
     text:
-      ar: ولا يهمّك. بس لازم نسلّم ع الوقت.
-      heTranslit: וַלַא יְהִמַּכּ. בַּס לַאזִם נְסַלֵּם עַ לְוַאְת.
+      ar: مش مشكلة. بس لازم نسلّم ع الوقت.
+      heTranslit: מִש מֻשְכְּלֶה. בַּס לַאזִם נְסַלֵּם עַ לְוַאְת.
     phrases:
-    - ar: ولا يهمّك.
+    - ar: مش مشكلة.
       he: לא נורא.
     - ar: بس لازم نسلّم ع الوقت.
       he: אבל אנחנו חייבים להגיש בזמן.

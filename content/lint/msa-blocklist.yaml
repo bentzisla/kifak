@@ -77,6 +77,8 @@ replacements:
 - msa: رأى
   colloquial: شاف
   note: שאף
+  # foldYa false: matches only the spelling with ى, so رأي "opinion" (شو رأيك؟, برأيي) is not a hit.
+  foldYa: false
 - msa: تكلم
   colloquial: حكى
   note: חכא

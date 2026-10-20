@@ -128,6 +128,10 @@ exercises:
   - بكرا
   - رح
   - شو
+- kind: listen_type
+  audio: w.ahha
+  answers:
+  - قحّة
 - kind: say_he_to_ar
   promptHe: יש לי כאב ראש, ואני {מסוחרר|מסוחררת}
   target:
@@ -178,7 +182,3 @@ exercises:
   - ar: الله يسلمِك. من مبارح.
     heTranslit: אַלְלַה יְסַלְמִכּ. מִן מְבַּארֵח.
   promptHe: הרופאה מאחלת לך רפואה שלמה ושואלת ממתי {אתה חולה|את חולה}. {ענה|עני} לאיחול, ואמרו שזה כבר יומיים.
-- kind: listen_type
-  audio: w.ahha
-  answers:
-  - قحّة

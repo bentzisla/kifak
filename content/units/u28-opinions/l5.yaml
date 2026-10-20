@@ -82,6 +82,10 @@ exercises:
   - مبارح
   - ثنتين
   - رحنا
+- kind: listen_type
+  audio: c.ittafa2na
+  answers:
+  - اتّفقنا
 - kind: say_he_to_ar
   promptHe: בכנות, אני לא {משוכנע|משוכנעת}
   target:
@@ -206,7 +210,3 @@ exercises:
   - ar: مش متأكّدة، بس يلّا نشوف.
     heTranslit: מִש מִתְאַכְּדֶה, בַּס יַלַּא נְשׁוּף.
   promptHe: "מציעים לך ללכת למסעדה החדשה. {ענה|עני} בקול: {הסכם|הסכימי}, או {אמור|אמרי} שאינך {בטוח|בטוחה}."
-- kind: listen_type
-  audio: c.ittafa2na
-  answers:
-  - اتّفقنا

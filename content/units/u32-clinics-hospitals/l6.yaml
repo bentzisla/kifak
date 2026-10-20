@@ -27,7 +27,8 @@ reviewItems:
 - w.khateer
 - w.bas
 - w.laazem
-- c.ma_baqdar
+- c.mish_ma3ool
+- w.maashi
 - w.meen
 - c.rah_yrooh
 - c.ma_bsir
@@ -140,11 +141,11 @@ exercises:
       answer: 0
   - speaker: abu_samir
     text:
-      ar: أسبوع؟ ما بقدر! مين رح يشتغل بالدكّان؟
-      heTranslit: אֻסְבּוּע? מַא בַּאְדַר! מִין רַח יִשְתְע'ֵל בִּדֻּכַּאן?
+      ar: أسبوع؟ مش معقول! مين رح يشتغل بالدكّان؟
+      heTranslit: אֻסְבּוּע? מִש מַעְאוּל! מִין רַח יִשְתְע'ֵל בִּדֻּכַּאן?
     phrases:
-    - ar: أسبوع؟ ما بقدر!
-      he: שבוע? אני לא יכול!
+    - ar: أسبوع؟ مش معقول!
+      he: שבוע? לא ייאמן!
     - ar: مين رح يشتغل بالدكّان؟
       he: מי יעבוד בחנות?
   - speaker: dr_nadia
@@ -160,12 +161,12 @@ exercises:
       he: ותנוח.
   - speaker: abu_samir
     text:
-      ar: ما بحبّ الدوا، بس تمام.
-      heTranslit: מַא בַּחִבּ אִדַּוַא, בַּס תַמַאם.
+      ar: ما بحبّ الدوا، بس ماشي.
+      heTranslit: מַא בַּחִבּ אִדַּוַא, בַּס מַאשִי.
     phrases:
     - ar: ما بحبّ الدوا،
       he: אני לא אוהב תרופות,
-    - ar: بس تمام.
+    - ar: بس ماشي.
       he: אבל בסדר.
     check:
       kind: build

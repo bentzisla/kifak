@@ -25,7 +25,8 @@ reviewItems:
 - w.istiqbal
 - w.mneeh
 - c.wala_ishi
-- c.biddi_ashoof_doktor
+- f.bfakker_innu_X
+- g.innu
 - w.bukra
 - w.issobh
 - c.alhamdulillah
@@ -214,17 +215,20 @@ exercises:
   target:
     ar: ما في إشي خطير.
     heTranslit: מַא פִי אִשִי ח'ַטִיר.
+- kind: listen_type
+  audio: w.tahaleel
+  answers:
+  - تحاليل
 - kind: say_he_to_ar
-  promptHe: אני רוצה לראות רופא
+  promptHe: אני {חושב|חושבת} שזה לא רציני
   target:
-    ar: بدّي أشوف دكتور
-    heTranslit: בִּדִּי אַשׁוּף דֹּכְּתוֹר
+    ar: بفكّر إنّو مش خطير.
+    heTranslit: בְּפַכֵּר אִנּוּ מִש ח'ַטִיר.
+  alsoAccept:
+  - ar: بفكّر إنّو ما في إشي خطير.
+    heTranslit: בְּפַכֵּר אִנּוּ מַא פִי אִשִי ח'ַטִיר.
 - kind: say_he_to_ar
   promptHe: איפה כואב לך? (מדברים עם גבר)
   target:
     ar: وين بوجعك؟
     heTranslit: וֵין בּוֹגַ'עַכּ?
-- kind: listen_type
-  audio: w.tahaleel
-  answers:
-  - تحاليل

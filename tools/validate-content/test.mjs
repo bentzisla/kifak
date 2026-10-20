@@ -557,6 +557,13 @@ const foldedPattern = arInOption('اكلا', addBlocklist({ patterns: [{ id: 'du
 check('a pattern written with hamza catches the bare-alef spelling', hasErr(foldedPattern, /pattern hit: dual_akala/));
 const foldedPatternEscape = arInOption('اكلا', addBlocklist({ patterns: [{ id: 'dual_escape', regex: '\\u0623كلا' }] }));
 check('a pattern that spells the hamza as \\u0623 is folded too', hasErr(foldedPatternEscape, /pattern hit: dual_escape/));
+const KEEP_YA = { replacements: [{ msa: 'رأى', colloquial: 'شاف', foldYa: false }] };
+const keepYaHit = arInOption('رأى', addBlocklist(KEEP_YA));
+check('a foldYa:false entry still catches the ى spelling (رأى)', hasErr(keepYaHit, /MSA blocklist hit: "رأى"/), JSON.stringify(keepYaHit.json && keepYaHit.json.errors.slice(0, 2)));
+const keepYaOpinion = arInOption('هاد رأي', addBlocklist(KEEP_YA));
+check('a foldYa:false entry does not catch رأي "opinion"', !hasErr(keepYaOpinion, /MSA/), JSON.stringify(keepYaOpinion.json && keepYaOpinion.json.errors.slice(0, 2)));
+const realOpinion = arInOption('كلّ واحد إلو رأي', (edit, tmp) => fs.copyFileSync(path.join(here, '..', '..', 'content', 'lint', 'msa-blocklist.yaml'), path.join(tmp, BL)));
+check('the real blocklist does not flag رأي "opinion"', !hasErr(realOpinion, /MSA/), JSON.stringify(realOpinion.json && realOpinion.json.errors.slice(0, 2)));
 const tanween = arInOption('شكراً', addBlocklist({ patterns: [{ id: 'tanween', regex: '[\\u064B-\\u064D]' }] }));
 check('a vowel-mark pattern (tanween) still fires on the marked text', hasErr(tanween, /pattern hit: tanween/));
 
