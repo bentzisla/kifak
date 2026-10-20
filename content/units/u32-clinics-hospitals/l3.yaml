@@ -1,0 +1,230 @@
+id: u32.l3
+type: listening
+newItems:
+- w.fahs
+- c.khood
+- w.nafas
+- w.daght
+- w.tahaleel
+- w.khateer
+reviewItems:
+- c.ween_booja3ak
+- c.min_emta
+- f.min_X
+- w.harara
+- f.booja3ni_X
+- w.batn
+- c.iftah
+- w.tumm
+- c.salamtak
+- c.allah_ysalmak
+- w.laazem
+- f.laazem_X
+- c.ya3teek_el3afye
+- c.allah_y3afeek
+- w.istiqbal
+- w.mneeh
+- c.wala_ishi
+- c.biddi_ashoof_doktor
+- w.bukra
+- w.issobh
+- c.alhamdulillah
+exercises:
+- kind: intro_card
+  item: w.fahs
+- kind: intro_card
+  item: c.khood
+- kind: intro_card
+  item: w.nafas
+- kind: tip_card
+  titleHe: "בבדיקה: קח, פתח, שב"
+  bodyHe: |-
+    בבדיקה ({ar:فحص}) הרופאה נותנת הוראות קצרות, ולאישה מוסיפים {ar:ـي}:
+    - {ar:خود نفس} / {ar:خدي نفس} = קח / קחי נשימה
+    - {ar:افتح تمّك} / {ar:افتحي تمّكِ} = פתח / פתחי את הפה
+    - {ar:تفضّل اقعد} / {ar:تفضّلي اقعدي} = בבקשה, שב / שבי
+  examples:
+  - ar: خود نفس. / خدي نفس.
+    heTranslit: ח'וּד נַפַס. / ח'ֻדִי נַפַס.
+    byGender:
+      m:
+        ar: خود نفس.
+        heTranslit: ח'וּד נַפַס.
+      f:
+        ar: خدي نفس.
+        heTranslit: ח'ֻדִי נַפַס.
+- kind: listen_select
+  prompt:
+    ar: خدي نفس، لو سمحتِ.
+    heTranslit: ח'ֻדִי נַפַס, לַו סַמַחְתִּי.
+  options:
+  - קחי נשימה, בבקשה.
+  - פתחי את הפה, בבקשה.
+  - שבי, בבקשה.
+  - קחי את התרופה, בבקשה.
+  answer: 0
+- kind: intro_card
+  item: w.daght
+- kind: intro_card
+  item: w.tahaleel
+- kind: intro_card
+  item: w.khateer
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: فحص
+      heTranslit: פַחְץ
+    he: בדיקה אצל הרופא
+  - ar:
+      ar: تحاليل
+      heTranslit: תַחַאלִיל
+    he: בדיקות דם
+  - ar:
+      ar: نفس
+      heTranslit: נַפַס
+    he: נשימה
+  - ar:
+      ar: ضغط
+      heTranslit: צַ'עְ'ט
+    he: לחץ דם
+  - ar:
+      ar: خطير
+      heTranslit: ח'ַטִיר
+    he: רציני
+- kind: read_select
+  prompt:
+    ar: الضغط منيح، وما في إشي خطير.
+    heTranslit: אִצַּ'עְ'ט מְנִיח, וּמַא פִי אִשִי ח'ַטִיר.
+  options:
+  - לחץ הדם תקין, ואין שום דבר רציני.
+  - לחץ הדם גבוה, וזה רציני.
+  - החום ירד, ואין צורך בבדיקות.
+  - הכול כואב, וצריך בדיקות.
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: dr_nadia
+    text:
+      ar: أهلا وسهلا! تفضّل اقعد. وين بوجعك؟ / أهلا وسهلا! تفضّلي اقعدي. وين بوجعِك؟
+      heTranslit: אַהְלַן וּסַהְלַן! תְפַצַּ'ל אֻאְעֹד. וֵין בּוֹגַ'עַכּ? / אַהְלַן וּסַהְלַן! תְפַצַּ'לִי אֻאְעֹדִי. וֵין בּוֹגַ'עִכּ?
+      byGender:
+        m:
+          ar: أهلا وسهلا! تفضّل اقعد. وين بوجعك؟
+          heTranslit: אַהְלַן וּסַהְלַן! תְפַצַּ'ל אֻאְעֹד. וֵין בּוֹגַ'עַכּ?
+        f:
+          ar: أهلا وسهلا! تفضّلي اقعدي. وين بوجعِك؟
+          heTranslit: אַהְלַן וּסַהְלַן! תְפַצַּ'לִי אֻאְעֹדִי. וֵין בּוֹגַ'עִכּ?
+  - speaker: user
+    text:
+      ar: بطني بوجعني، وعندي حرارة.
+      heTranslit: בַּטְנִי בּוֹגַ'עְנִי, וְעִנְדִי חַרַארַה.
+    userTask: speak
+    hintHe: אמרו לרופאה שהבטן כואבת לכם, ושיש לכם חום
+  - speaker: dr_nadia
+    text:
+      ar: سلامتك! من إيمتى؟ / سلامتكِ! من إيمتى؟
+      heTranslit: סַלַאמִתַכּ! מִן אֵימְתַא? / סַלַאמִתִכּ! מִן אֵימְתַא?
+      byGender:
+        m:
+          ar: سلامتك! من إيمتى؟
+          heTranslit: סַלַאמִתַכּ! מִן אֵימְתַא?
+        f:
+          ar: سلامتكِ! من إيمتى؟
+          heTranslit: סַלַאמִתִכּ! מִן אֵימְתַא?
+  - speaker: user
+    text:
+      ar: الله يسلمِك. من يومين.
+      heTranslit: אַלְלַה יְסַלְמִכּ. מִן יוֹמֵין.
+    userTask: select
+    options:
+    - ar: الله يسلمِك. من يومين.
+      heTranslit: אַלְלַה יְסַלְמִכּ. מִן יוֹמֵין.
+    - ar: على قلبك. من يومين.
+      heTranslit: עַלַא אַלְבַּכּ. מִן יוֹמֵין.
+    - ar: الله يسلمِك. بعد يومين.
+      heTranslit: אַלְלַה יְסַלְמִכּ. בַּעְד יוֹמֵין.
+    answer: 0
+    hintHe: ענו לאיחול שלה כמו שצריך (מדברים עם אישה), ואמרו שזה כבר יומיים
+  - speaker: dr_nadia
+    text:
+      ar: خود نفس. تمام، الضغط منيح، وما في إشي خطير. / خدي نفس. تمام، الضغط منيح، وما في إشي خطير.
+      heTranslit: ח'וּד נַפַס. תַמַאם, אִצַּ'עְ'ט מְנִיח, וּמַא פִי אִשִי ח'ַטִיר. / ח'ֻדִי נַפַס. תַמַאם, אִצַּ'עְ'ט מְנִיח, וּמַא פִי אִשִי ח'ַטִיר.
+      byGender:
+        m:
+          ar: خود نفس. تمام، الضغط منيح، وما في إشي خطير.
+          heTranslit: ח'וּד נַפַס. תַמַאם, אִצַּ'עְ'ט מְנִיח, וּמַא פִי אִשִי ח'ַטִיר.
+        f:
+          ar: خدي نفس. تمام، الضغط منيح، وما في إشي خطير.
+          heTranslit: ח'ֻדִי נַפַס. תַמַאם, אִצַּ'עְ'ט מְנִיח, וּמַא פִי אִשִי ח'ַטִיר.
+  - speaker: user
+    text:
+      ar: الحمد لله! لازم أعمل تحاليل؟
+      heTranslit: אִלְחַמְדִלְלַה! לַאזִם אַעְמַל תַחַאלִיל?
+    userTask: tile_build
+    distractors:
+    - مبارح
+    - رحت
+    - هون
+    hintHe: אמרו "ברוך השם!", ושאלו אם אתם צריכים לעשות בדיקות דם
+  - speaker: dr_nadia
+    text:
+      ar: آه، لازم تعمل تحاليل بكرا الصبح. / آه، لازم تعملي تحاليل بكرا الصبح.
+      heTranslit: אַה, לַאזִם תִעְמַל תַחַאלִיל בֻּכְּרַא אִצֻּבְּח. / אַה, לַאזִם תִעְמְלִי תַחַאלִיל בֻּכְּרַא אִצֻּבְּח.
+      byGender:
+        m:
+          ar: آه، لازم تعمل تحاليل بكرا الصبح.
+          heTranslit: אַה, לַאזִם תִעְמַל תַחַאלִיל בֻּכְּרַא אִצֻּבְּח.
+        f:
+          ar: آه، لازم تعملي تحاليل بكرا الصبح.
+          heTranslit: אַה, לַאזִם תִעְמְלִי תַחַאלִיל בֻּכְּרַא אִצֻּבְּח.
+  - speaker: user
+    text:
+      ar: تمام. شكرا يا دكتورة، يعطيكِ العافية!
+      heTranslit: תַמַאם. שֻכְּרַן יַא דֹכְּתוֹרַה, יַעְטִיכִּ אִלְעַאפְיֶה!
+    userTask: speak
+    hintHe: הסכימו, הודו לרופאה ואמרו לה "יישר כוח" (מדברים עם אישה)
+  - speaker: dr_nadia
+    text:
+      ar: الله يعافيك! سلامتك. / الله يعافيكِ! سلامتكِ.
+      heTranslit: אַלְלַה יְעַאפִיכּ! סַלַאמִתַכּ. / אַלְלַה יְעַאפִיכִּ! סַלַאמִתִכּ.
+      byGender:
+        m:
+          ar: الله يعافيك! سلامتك.
+          heTranslit: אַלְלַה יְעַאפִיכּ! סַלַאמִתַכּ.
+        f:
+          ar: الله يعافيكِ! سلامتكِ.
+          heTranslit: אַלְלַה יְעַאפִיכִּ! סַלַאמִתִכּ.
+  - speaker: user
+    text:
+      ar: الله يسلمِك.
+      heTranslit: אַלְלַה יְסַלְמִכּ.
+    userTask: speak
+    hintHe: ענו לאיחול שלה (מדברים עם אישה)
+- kind: tile_build
+  promptHe: לחץ הדם תקין, אבל אתה צריך לעשות בדיקות דם (מדברים עם גבר)
+  answer:
+    ar: الضغط منيح، بس لازم تعمل تحاليل.
+    heTranslit: אִצַּ'עְ'ט מְנִיח, בַּס לַאזִם תִעְמַל תַחַאלִיל.
+  distractors:
+  - مبارح
+  - رحت
+  - هون
+- kind: say_he_to_ar
+  promptHe: אין שום דבר רציני
+  target:
+    ar: ما في إشي خطير.
+    heTranslit: מַא פִי אִשִי ח'ַטִיר.
+- kind: say_he_to_ar
+  promptHe: אני רוצה לראות רופא
+  target:
+    ar: بدّي أشوف دكتور
+    heTranslit: בִּדִּי אַשׁוּף דֹּכְּתוֹר
+- kind: say_he_to_ar
+  promptHe: איפה כואב לך? (מדברים עם גבר)
+  target:
+    ar: وين بوجعك؟
+    heTranslit: וֵין בּוֹגַ'עַכּ?
+- kind: listen_type
+  audio: w.tahaleel
+  answers:
+  - تحاليل

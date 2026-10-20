@@ -1,0 +1,184 @@
+id: u32.l2
+type: frame
+newItems:
+- c.ween_booja3ak
+- c.min_emta
+- f.min_X
+- w.waja3
+- w.harara
+- w.ahha
+- w.dayikh
+reviewItems:
+- f.booja3ni_X
+- c.booja3ni
+- c.btuuja3ni
+- w.raas
+- w.batn
+- w.dahr
+- w.halq
+- c.shu_maalak
+- c.salamtak
+- c.allah_ysalmak
+- w.sukhune
+- c.endi_sukhune
+- w.yomeen
+- w.usbu3
+- w.mbareh
+- w.issobh
+- w.ta3baan
+- w.emta
+exercises:
+- kind: intro_card
+  item: c.ween_booja3ak
+- kind: intro_card
+  item: c.min_emta
+- kind: intro_card
+  item: f.min_X
+- kind: tip_card
+  titleHe: ממתי? {ar:من إيمتى؟}
+  bodyHe: |-
+    הרופאה שואלת {ar:وين بوجعك؟} ("איפה כואב לך?") ו-{ar:من إيمتى؟} ("ממתי?").
+    בעברית עונים "כבר יומיים". בערבית אומרים {ar:من} ואחריה הזמן:
+    - {ar:من يومين} = כבר יומיים
+    - {ar:من أسبوع} = כבר שבוע
+    - {ar:من مبارح} = מאתמול
+  examples:
+  - ar: راسي بوجعني من يومين.
+    heTranslit: רַאסִי בּוֹגַ'עְנִי מִן יוֹמֵין.
+  - ar: من مبارح.
+    heTranslit: מִן מְבַּארֵח.
+- kind: listen_select
+  prompt: c.min_emta
+  options:
+  - ממתי?
+  - איפה?
+  - למה?
+  - עם מי?
+  answer: 0
+- kind: fill_gap
+  sentence:
+    ar: راسي بوجعني من يومين.
+    heTranslit: רַאסִי בּוֹגַ'עְנִי מִן יוֹמֵין.
+  gapIndex: 2
+  options:
+  - مع
+  - من
+  - على
+  answer: 1
+  meaningHe: הראש כואב לי כבר יומיים.
+  explainHe: כדי לומר "כבר יומיים" אומרים {ar:من يومين}.
+- kind: intro_card
+  item: w.waja3
+- kind: intro_card
+  item: w.harara
+- kind: intro_card
+  item: w.ahha
+- kind: intro_card
+  item: w.dayikh
+- kind: tip_card
+  titleHe: כאב, חום ושיעול
+  bodyHe: |-
+    {ar:وجع} הוא "כאב": {ar:عندي وجع راس} = יש לי כאב ראש.
+    {ar:حرارة} ו-{ar:سخونة} שתיהן "חום". במרפאה שומעים יותר {ar:حرارة}.
+    {ar:قحّة} היא שיעול, ו-{ar:دايخ} הוא "מסוחרר" (לאישה {ar:دايخة}).
+  examples:
+  - ar: عندي وجع راس.
+    heTranslit: עִנְדִי וַגַ'ע רַאס.
+  - ar: عندي حرارة وقحّة.
+    heTranslit: עִנְדִי חַרַארַה וְאַחַּה.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: وجع
+      heTranslit: וַגַ'ע
+    he: כאב
+  - ar:
+      ar: حرارة
+      heTranslit: חַרַארַה
+    he: חום
+  - ar:
+      ar: قحّة
+      heTranslit: אַחַּה
+    he: שיעול
+  - ar:
+      ar: دايخ
+      heTranslit: דַאיִח'
+    he: מסוחרר
+  - ar:
+      ar: من إيمتى؟
+      heTranslit: מִן אֵימְתַא?
+    he: ממתי?
+- kind: what_would_you_say
+  situationHe: ד״ר נאדיה שואלת איפה כואב לך. הגב כואב לך. מה {תענה|תעני}?
+  options:
+  - ar: راسي بوجعني.
+    heTranslit: רַאסִי בּוֹגַ'עְנִי.
+  - ar: ضهري بوجعني.
+    heTranslit: צַ'הְרִי בּוֹגַ'עְנִי.
+  - ar: عندي حرارة.
+    heTranslit: עִנְדִי חַרַארַה.
+  answer: 1
+  explainHe: הגב הוא {ar:ضهر}, ולכן אומרים {ar:ضهري بوجعني}.
+- kind: tile_build
+  promptHe: יש לי חום ושיעול כבר יומיים
+  answer:
+    ar: عندي حرارة وقحّة من يومين.
+    heTranslit: עִנְדִי חַרַארַה וְאַחַּה מִן יוֹמֵין.
+  distractors:
+  - بكرا
+  - رح
+  - شو
+- kind: say_he_to_ar
+  promptHe: יש לי כאב ראש, ואני {מסוחרר|מסוחררת}
+  target:
+    ar: عندي وجع راس، وأنا دايخ. / عندي وجع راس، وأنا دايخة.
+    heTranslit: עִנְדִי וַגַ'ע רַאס, וְאַנַא דַאיִח'. / עִנְדִי וַגַ'ע רַאס, וְאַנַא דַאיְח'ַה.
+    byGender:
+      m:
+        ar: عندي وجع راس، وأنا دايخ.
+        heTranslit: עִנְדִי וַגַ'ע רַאס, וְאַנַא דַאיִח'.
+      f:
+        ar: عندي وجع راس، وأنا دايخة.
+        heTranslit: עִנְדִי וַגַ'ע רַאס, וְאַנַא דַאיְח'ַה.
+- kind: say_he_to_ar
+  promptHe: הראש כואב לי. יש לי חום. אני {עייף|עייפה}.
+  target:
+    ar: راسي بوجعني. عندي سخونة. أنا تعبان. / راسي بوجعني. عندي سخونة. أنا تعبانة.
+    heTranslit: רַאסִי בּוֹגַ'עְנִי. עִנְדִי סֻח'וּנֶה. אַנַא תַּעְבַּאן. / רַאסִי בּוֹגַ'עְנִי. עִנְדִי סֻח'וּנֶה. אַנַא תַּעְבַּאנֶה.
+    byGender:
+      m:
+        ar: راسي بوجعني. عندي سخونة. أنا تعبان.
+        heTranslit: רַאסִי בּוֹגַ'עְנִי. עִנְדִי סֻח'וּנֶה. אַנַא תַּעְבַּאן.
+      f:
+        ar: راسي بوجعني. عندي سخونة. أنا تعبانة.
+        heTranslit: רַאסִי בּוֹגַ'עְנִי. עִנְדִי סֻח'וּנֶה. אַנַא תַּעְבַּאנֶה.
+  alsoAccept:
+  - ar: راسي بوجعني. عندي حرارة. أنا تعبان.
+    heTranslit: רַאסִי בּוֹגַ'עְנִי. עִנְדִי חַרַארַה. אַנַא תַּעְבַּאן.
+  - ar: راسي بوجعني. عندي حرارة. أنا تعبانة.
+    heTranslit: רַאסִי בּוֹגַ'עְנִי. עִנְדִי חַרַארַה. אַנַא תַּעְבַּאנֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: سلامتك! من إيمتى؟ / سلامتكِ! من إيمتى؟
+    heTranslit: סַלַאמִתַכּ! מִן אֵימְתַא? / סַלַאמִתִכּ! מִן אֵימְתַא?
+    byGender:
+      m:
+        ar: سلامتك! من إيمتى؟
+        heTranslit: סַלַאמִתַכּ! מִן אֵימְתַא?
+      f:
+        ar: سلامتكِ! من إيمتى؟
+        heTranslit: סַלַאמִתִכּ! מִן אֵימְתַא?
+  expected:
+  - ar: الله يسلمِك. من يومين.
+    heTranslit: אַלְלַה יְסַלְמִכּ. מִן יוֹמֵין.
+  - ar: الله يسلمَك. من يومين.
+    heTranslit: אַלְלַה יְסַלְמַכּ. מִן יוֹמֵין.
+  - ar: من يومين.
+    heTranslit: מִן יוֹמֵין.
+  - ar: الله يسلمِك. من مبارح.
+    heTranslit: אַלְלַה יְסַלְמִכּ. מִן מְבַּארֵח.
+  promptHe: הרופאה מאחלת לך רפואה שלמה ושואלת ממתי {אתה חולה|את חולה}. {ענה|עני} לאיחול, ואמרו שזה כבר יומיים.
+- kind: listen_type
+  audio: w.ahha
+  answers:
+  - قحّة
