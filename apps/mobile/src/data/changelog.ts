@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.33',
+    date: '2026-10-20',
+    items: [
+      'בתרגילים שבהם כותבים, בונים או אומרים משפט בערבית, אפשר ללחוץ על מילה בעברית ולקבל את הערבית שלה כרמז. רק המילה שקיבלתם כרמז נחשבת קשה וחוזרת לתרגול מוקדם יותר, והשאר נחשב כרגיל',
+      'מילה שקיבלתם כרמז נשארת מסומנת, וחלון התשובה מראה אילו רמזים קיבלתם. בשיעור עם רמז אין את בונוס ה־100%',
+      'לחיצה על מילה מוצאת אותה גם עם ו׳ או ה׳ בתחילתה (ופתאום, השעה), וגם מילה ערבית עם {ar:و} בתחילתה',
+    ],
+  },
+  {
     version: '1.9.32',
     date: '2026-10-20',
     items: [

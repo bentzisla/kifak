@@ -49,20 +49,54 @@ export interface TapGloss {
   hint: boolean;
 }
 
-/** The exercises in which a gloss that gives the answer away is offered as a hint (ADR 0020 §2). */
-export const HINT_KINDS: ReadonlySet<Exercise['kind']> = new Set([
-  'listen_select',
-  'read_select',
-  'translate_select',
-  'what_would_you_say',
-  'tile_build',
-  'tile_build_he',
-  'type_ar',
-]);
+/**
+ * How a gloss can be a hint in an exercise (ADR 0020 §2, §5), before the answer is checked:
+ *  - `exercise`: recognition. A gloss that gives the answer or a phrase away is a hint for the whole exercise.
+ *  - `items`: production. Every Arabic a tap on the Hebrew prompt shows is a hint that costs the items it showed.
+ *  - `none`: nothing is a hint (cards, stories, speaking a shown text, and everything after the check).
+ */
+export type GlossHintMode = 'none' | 'exercise' | 'items';
 
-/** True when a gloss in `kind` can be a hint now: one of `HINT_KINDS`, and the answer is not checked yet. */
+const EXERCISE_HINT_KINDS: ReadonlySet<Exercise['kind']> = new Set(['listen_select', 'read_select', 'translate_select', 'what_would_you_say', 'tile_build_he']);
+const ITEM_HINT_KINDS: ReadonlySet<Exercise['kind']> = new Set(['tile_build', 'type_ar', 'say_he_to_ar', 'fill_gap', 'dialogue']);
+
+/** The exercises in which a gloss can be a hint (either mode). */
+export const HINT_KINDS: ReadonlySet<Exercise['kind']> = new Set([...EXERCISE_HINT_KINDS, ...ITEM_HINT_KINDS]);
+
+export function glossHintMode(kind: Exercise['kind'] | undefined, answered: boolean): GlossHintMode {
+  if (answered || kind === undefined) return 'none';
+  return EXERCISE_HINT_KINDS.has(kind) ? 'exercise' : ITEM_HINT_KINDS.has(kind) ? 'items' : 'none';
+}
+
+/** True when a gloss in `kind` can be a hint now (`glossHintMode` is not `none`). */
 export function glossHintable(kind: Exercise['kind'] | undefined, answered: boolean): boolean {
-  return !answered && kind !== undefined && HINT_KINDS.has(kind);
+  return glossHintMode(kind, answered) !== 'none';
+}
+
+/** Hebrew letters a word may carry in front (ו ה ב ל מ ש כ): "ופתאום" is "פתאום" after ו, "השעה" is "שעה" after ה. */
+const HE_PREFIX = /^[והבלמשכ]/;
+
+/** The tapped Hebrew word, then the word with one or two prefix letters taken off (at least 3 letters left), in that order. */
+function hebrewVariants(word: string): string[] {
+  const out = [word];
+  let w = word;
+  for (let k = 0; k < 2 && HE_PREFIX.test(w) && w.length - 1 >= 3; k++) {
+    w = w.slice(1);
+    out.push(w);
+  }
+  return out;
+}
+
+/** An Arabic word (normalized), then without a leading و / ف ("and"), then also without ال, for a word written with a clitic. */
+function arabicVariants(word: string): string[] {
+  const out = [word];
+  const add = (w: string) => {
+    if (w.length >= 2 && !out.includes(w)) out.push(w);
+  };
+  const noAnd = /^[وف]/.test(word) ? word.slice(1) : word;
+  add(noAnd);
+  if (noAnd.startsWith('ال')) add(noAnd.slice(2));
+  return out;
 }
 
 interface Common {
@@ -104,9 +138,15 @@ function withoutConcealedTranslit<T extends { heTranslit?: string }>(g: T, conce
 /** The meanings of one tapped Arabic word: the unambiguous one, else every meaning of a homograph. */
 function wordMeanings(token: string, args: Common, conceal: GlossConceal): WordGloss[] {
   const gender = args.gender ?? 'm';
-  const one = lookupWordGloss({ token, lexicon: args.lexicon, introducedIds: args.introducedIds, gender, conceal });
-  if (one) return [one];
-  return lookupHomographGlosses({ token, lexicon: args.lexicon, introducedIds: args.introducedIds, lessonOrder: args.lessonOrder, gender, conceal });
+  // The word as written, then its stem without و / ف / ال (وفجأة is فجأة after "and"), shown as written in the sentence.
+  const asWritten = normWord(token);
+  for (const variant of arabicVariants(asWritten)) {
+    const one = lookupWordGloss({ token: variant, lexicon: args.lexicon, introducedIds: args.introducedIds, gender, conceal });
+    if (one) return [variant === asWritten ? one : { ...one, ar: token.replace(/[.,!?؟،]+$/u, '') }];
+    const many = lookupHomographGlosses({ token: variant, lexicon: args.lexicon, introducedIds: args.introducedIds, lessonOrder: args.lessonOrder, gender, conceal });
+    if (many.length > 0) return many;
+  }
+  return [];
 }
 
 const normWord = (w: string): string => normalizeArabic(w).trim();
@@ -159,9 +199,12 @@ function lexiconRuns(words: readonly string[], args: Common, kinds: ReadonlySet<
   // about one word, so every word and chunk spelled as a whole word counts here.
   const single = singleWordIndex(args.lexicon);
   words.forEach((w, i) => {
-    for (const item of single.get(normWord(w)) ?? []) {
-      if (!kinds.has(item.kind) || !args.introducedIds.has(item.id)) continue;
-      if (!out.some((r) => r.item.id === item.id && r.from === i && r.to === i)) out.push({ item, from: i, to: i });
+    // The spelling as written first; a word with a clitic (وفجأة) falls back to its stem only when that finds nothing.
+    for (const variant of arabicVariants(normWord(w))) {
+      const items = (single.get(variant) ?? []).filter((item) => kinds.has(item.kind) && args.introducedIds.has(item.id));
+      if (items.length === 0) continue;
+      for (const item of items) if (!out.some((r) => r.item.id === item.id && r.from === i && r.to === i)) out.push({ item, from: i, to: i });
+      break;
     }
   });
   return out;
@@ -255,19 +298,32 @@ export function arabicTapGloss(args: Common & { words: readonly string[]; index:
  * the exercise knows (`answerArabic`). Only items occurring in that Arabic are candidates; the one whose Hebrew occurs
  * around the tapped word wins. Without `answerArabic` the exact-meaning lookup of the whole lexicon is used.
  */
-export function hebrewTapGloss(args: Common & { words: readonly string[]; index: number; answerArabic: readonly string[] }): TapGloss | undefined {
+export function hebrewTapGloss(
+  args: Common & {
+    words: readonly string[];
+    index: number;
+    answerArabic: readonly string[];
+    /** `items` (production, ADR 0020 §5): every Arabic shown is a hint. When given, it decides instead of `hintable`. */
+    hintMode?: GlossHintMode;
+  },
+): TapGloss | undefined {
   const gender = args.gender ?? 'm';
   const token = args.words[args.index] ?? '';
   const key = normalizeGlossHe(token);
   if (!key) return undefined;
   const conceal = args.conceal ?? EMPTY;
-  const hintable = args.hintable === true;
+  const itemsMode = args.hintMode === 'items';
+  const hintable = args.hintMode === undefined ? args.hintable === true : args.hintMode !== 'none';
   if (args.answerArabic.length === 0) {
     const one = lookupHebrewGloss({ token, lexicon: args.lexicon, introducedIds: args.introducedIds, gender, conceal: hintable ? EMPTY : conceal });
     if (!one) return undefined;
     return { words: [one], hint: hintable && reveals(one, conceal, gender) };
   }
   const prompt = args.words.map((w) => normalizeGlossHe(w));
+  // A prompt word equals a form word as written or after its prefix letters (ופתאום ~ פתאום); an exact match scores higher.
+  const same = (promptWord: string | undefined, formWord: string | undefined): boolean =>
+    promptWord !== undefined && formWord !== undefined && hebrewVariants(promptWord).includes(formWord);
+  const keys = hebrewVariants(key);
   type Cand = { item: LexiconItem; ar: string; arWords: number; score: number; from: number; to: number };
   const cands: Cand[] = [];
   for (const answer of args.answerArabic) {
@@ -277,13 +333,13 @@ export function hebrewTapGloss(args: Common & { words: readonly string[]; index:
       for (const h of run.item.he) {
         const form = normalizeGlossHe(heG(h, gender)).split(' ').filter(Boolean);
         form.forEach((w, k) => {
-          if (w !== key) return;
+          if (!keys.includes(w)) return;
           // The run of form words that lines up with the prompt around the tapped word.
           let left = 0;
-          while (k - left - 1 >= 0 && prompt[args.index - left - 1] === form[k - left - 1]) left++;
+          while (k - left - 1 >= 0 && same(prompt[args.index - left - 1], form[k - left - 1])) left++;
           let right = 0;
-          while (k + right + 1 < form.length && prompt[args.index + right + 1] === form[k + right + 1]) right++;
-          const score = left + right + 1;
+          while (k + right + 1 < form.length && same(prompt[args.index + right + 1], form[k + right + 1])) right++;
+          const score = 2 * (left + right + 1) + (w === key ? 1 : 0);
           if (!best || score > best.score) best = { score, from: args.index - left, to: args.index + right };
         });
       }
@@ -306,7 +362,7 @@ export function hebrewTapGloss(args: Common & { words: readonly string[]; index:
   if (!hintable && concealed) return undefined;
   const shown = hintable ? gloss : withoutConcealedTranslit(gloss, conceal, gender);
   const span = pick.to > pick.from ? { from: pick.from, to: pick.to } : undefined;
-  return { words: [shown], ...(span ? { span } : {}), hint: hintable && (isPhrase || concealed) };
+  return { words: [shown], ...(span ? { span } : {}), hint: itemsMode || (hintable && (isPhrase || concealed)) };
 }
 
 /**
@@ -327,7 +383,48 @@ export function hebrewPromptArabic(exercise: Exercise, gender: Gender): string[]
     case 'say_he_to_ar':
     case 'speak':
       return [resolveGender(exercise.target, gender).ar];
+    case 'fill_gap':
+      return [resolveGender(exercise.sentence, gender).ar];
     default:
       return [];
   }
+}
+
+/**
+ * The items a production hint showed (ADR 0020 §5): the lexicon items of the answer `texts` with a word among the
+ * Arabic the hints revealed, plus the items the glosses named. The engine grades them `hard` (`SubmitOptions.hintedItems`).
+ */
+export function revealedItems(args: {
+  texts: readonly string[];
+  revealed: readonly { ar: string; itemId?: string }[];
+  lexicon: Record<string, LexiconItem>;
+}): string[] {
+  const out = new Set<string>();
+  const shown = new Set<string>();
+  for (const r of args.revealed) {
+    if (r.itemId && args.lexicon[r.itemId]) out.add(r.itemId);
+    for (const w of r.ar.split(/\s+/)) for (const v of arabicVariants(normWord(w))) if (v) shown.add(v);
+  }
+  if (shown.size === 0) return [...out];
+  const single = singleWordIndex(args.lexicon);
+  for (const text of args.texts) {
+    const words = text.split(/\s+/).filter(Boolean);
+    const { wordOf } = tokenWordIndex(words);
+    const hit = new Set<number>();
+    words.forEach((w, i) => {
+      if (arabicVariants(normWord(w)).some((v) => shown.has(v))) hit.add(i);
+    });
+    for (const [id, tokens] of constituentMatches(text, args.lexicon)) {
+      if ([...tokens].some((k) => hit.has(wordOf[k]!))) out.add(id);
+    }
+    // One-word items (constituent matching leaves out one-word chunks) on a revealed word.
+    for (const i of hit) {
+      for (const v of arabicVariants(normWord(words[i]!))) {
+        const items = single.get(v) ?? [];
+        items.forEach((item) => out.add(item.id));
+        if (items.length > 0) break;
+      }
+    }
+  }
+  return [...out];
 }

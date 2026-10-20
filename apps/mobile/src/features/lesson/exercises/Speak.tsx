@@ -47,7 +47,7 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
  * say_he_to_ar (ADR 0017): the learner sees only the Hebrew meaning and says the Arabic from memory. No Arabic, transliteration,
  * audio or gloss is on screen before an attempt, and nothing plays on its own. Any attempt (a heard answer, a recording, "הצג
  * תשובה", "לא יודע/ת") reveals the Arabic card; `RecallFlow` plays the model clip once and owns the rest of the flow.
- * The Hebrew prompt is not glossable: a tap on one of its words would open the Arabic it is asking for.
+ * A word of the Hebrew prompt opens its Arabic only as a hint that costs that item (ADR 0020 §5).
  */
 export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak }: ExerciseProps<'say_he_to_ar'>) {
   const [revealed, setRevealed] = useState(false);
@@ -57,7 +57,7 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
     <View style={styles.wrap}>
       <Prompt>איך אומרים בערבית?</Prompt>
       <Card variant="soft" style={styles.promptCard} testID="say-prompt">
-        <GlossableHebrew text={exercise.promptHe} variant="heH2" glossable={false} style={{ textAlign: 'center' }} />
+        <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'center' }} />
       </Card>
       {revealed && (
         <Card variant="raised" style={styles.card} testID="say-answer">

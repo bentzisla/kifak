@@ -9,6 +9,7 @@ import { AppText, Button, Icon, ProgressBar, radius, space, useTheme } from '@/u
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { ChoiceList } from '../components/ChoiceList';
+import { GlossableHebrew } from '../components/WordGloss';
 import { alignStart, rowFromRight, textAlignStart } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { SpeakFlow } from '../components/SpeakFlow';
@@ -371,9 +372,10 @@ function Turn({
             התור שלכם…
           </AppText>
           {hintHe ? (
-            <AppText variant="heBody" testID={`dialogue-hint-${index}`}>
-              {heG(hintHe, gender)}
-            </AppText>
+            // ADR 0020 §5: a word of the hint opens its Arabic in this line, as a hint that costs that item.
+            <View testID={`dialogue-hint-${index}`}>
+              <GlossableHebrew text={heG(hintHe, gender)} variant="heBody" style={{ textAlign: 'auto' }} arabic={[resolveGender(text, gender).ar]} />
+            </View>
           ) : null}
         </View>
       ) : (

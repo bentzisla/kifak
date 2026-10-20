@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { CourseBundle, Exercise } from '@app/content-schema';
 import { lessonOrder } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
-import { arabicTapGloss, glossHintable, hebrewPromptArabic, hebrewTapGloss } from './context-gloss';
+import { arabicTapGloss, glossHintable, glossHintMode, hebrewPromptArabic, hebrewTapGloss, revealedItems } from './context-gloss';
 import { glossConcealFor, introducedIdsAt } from './word-gloss';
 
 // The learner reports behind ADR 0020, on the real course.
@@ -60,5 +60,22 @@ describe('contextual glosses on the real course (ADR 0020)', () => {
     const ex = { kind: 'tile_build', promptHe: 'אני הולך', answer: { ar: 'أنا رايح', heTranslit: 'אַנַא רַאיֵח' }, distractors: [] } as unknown as Exercise;
     const g = hebrewTapGloss({ words: ['אני', 'הולך'], index: 1, lexicon, introducedIds: introducedIn('u13.l3', 0), answerArabic: hebrewPromptArabic(ex, 'm') });
     expect(g?.words.map((w) => w.ar)).not.toContain('ماشي الحال');
+  });
+
+  it('u24.l4 (Ben, 2026-10-20): every word of "ופתאום השעה נהייתה שש" opens its Arabic as a production hint', () => {
+    const lesson = lessonById('u24.l4');
+    const at = lesson.exercises.findIndex((e) => e.kind === 'tile_build' && e.promptHe === 'ופתאום השעה נהייתה שש');
+    const ex = lesson.exercises[at]!;
+    const answerArabic = hebrewPromptArabic(ex, 'm');
+    const introducedIds = introducedIn('u24.l4', at);
+    const prompt = ['ופתאום', 'השעה', 'נהייתה', 'שש'];
+    const taps = prompt.map((_, index) =>
+      hebrewTapGloss({ words: prompt, index, lexicon, introducedIds, answerArabic, conceal: glossConcealFor(ex, 'm'), hintMode: glossHintMode(ex.kind, false) }),
+    );
+    expect(taps.map((t) => t?.words[0]?.ar)).toEqual(['وفجأة', 'صارت الساعة', 'صارت الساعة', 'ستّة']);
+    expect(taps.every((t) => t?.hint)).toBe(true);
+    const items = revealedItems({ texts: answerArabic, revealed: [{ ar: taps[0]!.words[0]!.ar, itemId: taps[0]!.words[0]!.itemId }], lexicon });
+    expect(items).toContain('w.fajaa');
+    expect(items).not.toContain('w.sitte');
   });
 });

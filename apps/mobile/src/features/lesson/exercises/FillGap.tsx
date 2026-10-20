@@ -7,7 +7,7 @@ import { AppText, Card, space, type, useTheme } from '@/ui';
 import { ChoiceList } from '../components/ChoiceList';
 import { rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
-import { GlossWord } from '../components/WordGloss';
+import { GlossableHebrew, GlossWord } from '../components/WordGloss';
 import { lexiconTranslit, words } from '../text';
 import type { ExerciseProps } from '../types';
 
@@ -23,12 +23,10 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
   return (
     <View style={styles.wrap}>
       <Prompt>השלימו את המשפט</Prompt>
-      {/* Plain text, not glossable: a tap on a Hebrew word would open the Arabic and give the answer away. */}
+      {/* A Hebrew word opens its Arabic in this sentence only as a hint that costs that item (ADR 0020 §5). */}
       {exercise.meaningHe ? (
         <Card variant="soft" testID="fill-gap-meaning">
-          <AppText variant="heBody" style={{ textAlign: 'auto' }}>
-            {heG(exercise.meaningHe, gender)}
-          </AppText>
+          <GlossableHebrew text={heG(exercise.meaningHe, gender)} variant="heBody" style={{ textAlign: 'auto' }} />
         </Card>
       ) : null}
       <View style={styles.sentence} accessibilityLabel={sentence.heTranslit}>

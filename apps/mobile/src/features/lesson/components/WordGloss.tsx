@@ -16,6 +16,8 @@ export interface GlossWhere extends GlossPlace {
   words: readonly string[];
   /** Authored meanings of word runs of this Arabic sentence (`ArText.glosses`). */
   spans?: readonly GlossSpan[];
+  /** A Hebrew text's own Arabic (a dialogue line's hint), instead of the exercise's answer. */
+  arabic?: readonly string[];
 }
 
 export interface GlossApi {
@@ -27,6 +29,8 @@ export interface GlossApi {
   activeId: string | null;
   /** True for a word inside the phrase of the open gloss (marked together with the tapped word). */
   inSpan?: (place: GlossPlace) => boolean;
+  /** True for a word whose Arabic a production hint showed in this exercise (ADR 0020 §5): it keeps a "רמז" mark. */
+  isRevealed?: (place: GlossPlace) => boolean;
   /** `fixed` is a meaning the word carries itself (an intro-card example row); the lexicon is not consulted for it. */
   toggle: (id: string, token: string, fixed?: WordGloss, where?: GlossWhere) => void;
   /** A hint was taken in this exercise (ADR 0020 §2): further hints open at once. */
@@ -117,6 +121,7 @@ export function GlossWord({
   const hasGloss = !api?.readOnly && (!!fixed || (inContext ? !!api?.tapGloss?.(token, where!) : (api?.lookup(token).length ?? 0) > 0));
   if (!api || (!hasGloss && !always)) return <Text style={[style, freshStyle]}>{shown}</Text>;
   const on = hasGloss && (isGlossActive(api.activeId, id) || (!!where && !!api.inSpan?.(where)));
+  const hinted = hasGloss && !!where && !!api.isRevealed?.(where);
   const open = () => api.toggle(id, token, fixed, inContext ? where : undefined);
   // React Native Web has no Text long-press; a right-click / touch-hold (contextmenu) stands in for it there.
   const webLongPress =
@@ -140,16 +145,16 @@ export function GlossWord({
       onLongPress={longPress ? open : undefined}
       selectable={false}
       accessibilityRole={longPress ? undefined : 'button'}
-      accessibilityLabel={longPress ? undefined : `פירוש למילה ${shown}${fresh ? ', מילה חדשה' : ''}`}
+      accessibilityLabel={longPress ? undefined : `פירוש למילה ${shown}${fresh ? ', מילה חדשה' : ''}${hinted ? ', רמז' : ''}`}
       testID="gloss-word"
       style={[
         style,
         freshStyle,
         {
           textDecorationLine: 'underline',
-          textDecorationStyle: on ? 'solid' : 'dotted',
-          textDecorationColor: theme.colors.primary,
-          backgroundColor: on ? theme.colors.primarySoft : 'transparent',
+          textDecorationStyle: on || hinted ? 'solid' : 'dotted',
+          textDecorationColor: hinted ? theme.colors.warning : theme.colors.primary,
+          backgroundColor: on ? theme.colors.primarySoft : hinted ? theme.colors.warningSoft : 'transparent',
         },
       ]}
     >
@@ -166,6 +171,7 @@ export function GlossableHebrew({
   accessibilityRole,
   asPhrase = false,
   glossable = true,
+  arabic,
 }: {
   text: string;
   variant?: keyof typeof type;
@@ -175,6 +181,8 @@ export function GlossableHebrew({
   asPhrase?: boolean;
   /** False for system copy (an exercise's fixed instruction line): plain text, no word is tappable. */
   glossable?: boolean;
+  /** The Arabic this Hebrew stands for, when it is not the exercise's answer (a dialogue line's hint). */
+  arabic?: readonly string[];
 }) {
   const { theme } = useTheme();
   const group = useId();
@@ -214,7 +222,7 @@ export function GlossableHebrew({
             token={p.token}
             display={p.display}
             style={textStyle}
-            where={{ lang: 'he', group, words, index: at }}
+            where={{ lang: 'he', group, words, index: at, ...(arabic ? { arabic } : {}) }}
           />
         ) : (
           p.display

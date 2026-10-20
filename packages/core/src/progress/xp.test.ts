@@ -34,6 +34,12 @@ describe('XP v2', () => {
     }
   });
 
+  it('lessonXpV2: a lesson with a hint is not paid the +5 for 100% (ADR 0020 §5)', () => {
+    expect(lessonXpV2({ accuracy: 1, productionFirstTryCorrect: 2, hinted: true })).toBe(12);
+    expect(lessonXpV2({ accuracy: 1, productionFirstTryCorrect: 2, hinted: false })).toBe(17);
+    expect(lessonXpV2({ accuracy: 0.9, hinted: true })).toBe(10);
+  });
+
   it('lessonXpV2: a replay of a recent perfect lesson earns exactly 2', () => {
     for (const [accuracy, production] of [[1, 5], [1, 0], [0.96, 3], [0, 0]] as const) {
       expect(lessonXpV2({ accuracy, productionFirstTryCorrect: production, replayOfRecentPerfect: true })).toBe(2);
