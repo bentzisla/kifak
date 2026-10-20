@@ -6,7 +6,7 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
-    version: '1.9.39',
+    version: '1.9.40',
     date: '2026-10-20',
     items: [
       'בשיחה, אחרי שבחרתם שאי אפשר לדבר עכשיו, השורה שלכם כבר לא קופצת לבד להודעה הבאה: היא נשארת על המסך עד שלוחצים "הבא"',
@@ -15,6 +15,14 @@ export const changelog: { version: string; date: string; items: string[] }[] = [
       'בהשלמת משפט, התעתיק שמתחת למשפט כבר לא מגלה את המילה החסרה',
       'בתרגום לערבית מתקבלת גם תשובה בלי {ar:أنا} או כינוי אחר לפני פועל שכבר אומר מי עושה ({ar:صرت تعبان} כמו {ar:أنا صرت تعبان})',
       'ביטוי שיש לו שתי צורות (כמו {ar:ما بوجعني} ו־{ar:ما بتوجعني}) מתקבל כשאומרים צורה אחת מהן',
+    ],
+  },
+  {
+    version: '1.9.39',
+    date: '2026-10-20',
+    items: [
+      'ההגדרות עברו למסך משלהן: גלגל השיניים בראש הפרופיל פותח אותן, וכל ההגדרות נשארו, מסודרות בקבוצות',
+      'הפרופיל במראה חדש: האות הראשונה של השם בקשת, והמספרים בשתי שורות שקטות',
     ],
   },
   {

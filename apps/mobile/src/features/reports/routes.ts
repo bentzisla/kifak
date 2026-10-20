@@ -3,7 +3,7 @@
  * reports on the screen the learner came from, not on the settings list (ADR 0011 §3). Pure; `ReportHost` feeds it.
  */
 
-/** Profile is the settings list; `/settings/*` are its sub-screens. Paths come from expo-router's `usePathname` (groups are not in it). */
+/** Profile and the settings screen (`/settings`, behind Profile's gear) with its sub-screens. Paths come from expo-router's `usePathname` (groups are not in it). */
 export function isSettingsRoute(pathname: string): boolean {
   return /^\/(?:profile|settings)(?:\/|$)/.test(pathname);
 }
