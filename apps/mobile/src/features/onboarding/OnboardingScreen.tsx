@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ScrollView, TextInput, View } from "react-native";
 
 import { appVersion, useAppStore, type UserPrefs } from "@/data";
-import { AppText, Button, ProgressBar, Screen, Star8, useTheme } from "@/ui";
+import { AppText, ArchFrame, Button, Screen, Star8, useTheme } from "@/ui";
 
 import { Choice } from "./Choice";
 
@@ -78,10 +78,18 @@ export default function OnboardingScreen() {
           paddingBottom: theme.space.s5,
         }}
       >
-        <ProgressBar ratio={(step + 1) / STEP_COUNT} variant="thin" />
+        <StepDots step={step} count={STEP_COUNT} />
 
         {step === 0 && (
           <View style={{ gap: theme.space.s4 }}>
+            {/* The welcome in a stone arch: the tatreez star until Samira's art is approved (R9). */}
+            <View style={{ alignItems: "center", paddingVertical: theme.space.s2 }}>
+              <ArchFrame width={120} testID="onb-arch">
+                <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+                  <Star8 size={84} />
+                </View>
+              </ArchFrame>
+            </View>
             <AppText variant="heH1">יאללה, בואו נדבר ערבית</AppText>
             <AppText color="textSecondary">
               ערבית מדוברת, כמו שמדברים בגליל ובעיר. כמה שאלות קצרות ואנחנו כבר
@@ -100,7 +108,7 @@ export default function OnboardingScreen() {
               style={{
                 minHeight: 56,
                 borderRadius: theme.radius.lg,
-                borderWidth: 2,
+                borderWidth: 1,
                 borderColor: theme.colors.border,
                 backgroundColor: theme.colors.surface,
                 color: theme.colors.text,
@@ -181,18 +189,6 @@ export default function OnboardingScreen() {
           </View>
         )}
 
-        {step !== 1 && step !== 3 && (
-          <View
-            style={{
-              flex: 1,
-              alignItems: "center",
-              justifyContent: "center",
-              minHeight: 140,
-            }}
-          >
-            <Star8 size={step === 0 ? 160 : 120} />
-          </View>
-        )}
       </ScrollView>
 
       <View style={{ gap: theme.space.s3, paddingVertical: theme.space.s4 }}>
@@ -220,5 +216,31 @@ export default function OnboardingScreen() {
         )}
       </View>
     </Screen>
+  );
+}
+
+/** Step dots instead of a thin bar (R8): the current step is a wide sea pill, done steps sea dots, later ones hairline dots. */
+function StepDots({ step, count }: { step: number; count: number }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View
+      testID="onb-steps"
+      accessible
+      accessibilityLabel={`שלב ${step + 1} מתוך ${count}`}
+      style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: theme.space.s2 }}
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <View
+          key={i}
+          style={{
+            width: i === step ? 24 : 8,
+            height: 8,
+            borderRadius: 4,
+            backgroundColor: i <= step ? c.primary : c.border,
+          }}
+        />
+      ))}
+    </View>
   );
 }
