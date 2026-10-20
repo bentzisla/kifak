@@ -1,6 +1,6 @@
 // A dialogue never moves on by itself (learner report u24.l5, 2026-10-20): after "I can't speak now" on a learner speak
 // line, that line and every later speak line show their text marked as skipped and wait for "הבא" (`dialogue-next`).
-// Plays the u24 checkpoint dialogue. Usage: pnpm --filter @app/mobile e2e:dialogue-skip (after export:web).
+// Plays the last checkpoint dialogue with speak lines (u24 today). Usage: pnpm --filter @app/mobile e2e:dialogue-skip (after export:web).
 import { chromium } from 'playwright';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +8,7 @@ import { collectErrors, createHarness, loadCourse, serveDist } from './lib/harne
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const course = loadCourse(here);
-const unit = course.units.at(-1);
+const unit = course.units.findLast((u) => u.checkpoint?.turns.some((l) => l.userTask === 'speak'));
 const { server, base } = serveDist(here);
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const p = await b.newPage({ viewport: { width: 400, height: 860 } });
