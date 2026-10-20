@@ -202,3 +202,35 @@ describe('pickWarmup', () => {
     });
   }
 });
+
+describe('pickWarmup with never-introduced items (ADR 0019 §4)', () => {
+  // The items of the last played lesson have cards but no intro card (a test-out skipped it): the warm-up shows no intro
+  // card, so it never tests one (not even inside another item's authored match_pairs) and never offers one as an option.
+  const notIntroduced = new Set<ItemId>(
+    played[played.length - 1]!.newItems.filter((id) => !played.slice(0, -1).some((l) => l.newItems.includes(id))),
+  );
+  const states = learnedIds.map((id, i) => card(id, { overdue: 1 + (i % 7) }));
+  const isText = (id: ItemId, t: string) => lexicon[id]!.text.ar === t || lexicon[id]!.he[0] === t;
+  // A text that an introduced item also has does not count (two items can share one Arabic text or meaning).
+  const shared = (t: string) => learnedIds.some((o) => !notIntroduced.has(o) && isText(o, t));
+
+  it('has the setup', () => {
+    expect(notIntroduced.size).toBeGreaterThan(0);
+  });
+
+  for (const seed of ['a', 'b', 'c', 'd']) {
+    it(`never tests or shows one (seed ${seed})`, () => {
+      const out = pickWarmup(base(states, { notIntroduced, max: 8, seed }));
+      expect(out.length).toBeGreaterThan(0);
+      for (const e of out) {
+        expect(e.kind).not.toBe('intro_card');
+        expect(testedItems(e, lexicon).filter((id) => notIntroduced.has(id))).toEqual([]);
+        if (e.kind !== 'translate_select' && e.kind !== 'listen_select') continue;
+        // An authored exercise of a played lesson may show any option it wrote; only generated ones are checked.
+        if (played.some((l) => l.exercises.some((x) => JSON.stringify(x) === JSON.stringify(e)))) continue;
+        const texts: string[] = e.kind === 'translate_select' ? e.options.map((o) => o.ar) : e.options;
+        for (const id of notIntroduced) expect(texts.filter((t) => isText(id, t) && !shared(t)), `${id} offered as an option`).toEqual([]);
+      }
+    });
+  }
+});
