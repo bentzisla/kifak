@@ -38,7 +38,7 @@ export function ResetProgress() {
         <View
           style={{ flex: 1, backgroundColor: theme.colors.scrim, justifyContent: 'center', padding: 24 }}
         >
-          <View style={{ backgroundColor: theme.colors.surface, borderRadius: 20, padding: 20, gap: 12 }}>
+          <View style={{ backgroundColor: theme.colors.surfaceRaised, borderRadius: theme.radius.xl, padding: theme.space.s6, gap: theme.space.s4 }}>
             {signedIn ? (
               <>
                 <AppText variant="heH3" accessibilityRole="header">

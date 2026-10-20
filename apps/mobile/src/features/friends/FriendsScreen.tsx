@@ -231,18 +231,21 @@ function SignedInFriends({ userId }: { userId: string }) {
           ) : null}
 
           {following.length > 0 ? (
-            <View style={{ gap: theme.space.s3 }} testID="friends-list">
-              {following.map((row) => (
-                <FriendListRow
-                  key={row.id}
-                  row={row}
-                  today={today}
-                  view={view}
-                  onPress={() => { hapticLight(); router.push(`/friend/${row.id}`); }}
-                  nudge={{ state: nudgeState(row, today, nudgedToday), onPress: () => setNudging({ id: row.id, name: personName(row) }) }}
-                />
+            // One card of rows with hairlines between them instead of a card per person (R8).
+            <Card variant="flat" style={{ paddingHorizontal: 0, paddingVertical: 0, gap: 0, overflow: 'hidden' }} testID="friends-list">
+              {following.map((row, i) => (
+                <View key={row.id}>
+                  {i > 0 ? <View style={{ height: 1, backgroundColor: theme.colors.border, marginHorizontal: theme.space.s5 }} /> : null}
+                  <FriendListRow
+                    row={row}
+                    today={today}
+                    view={view}
+                    onPress={() => { hapticLight(); router.push(`/friend/${row.id}`); }}
+                    nudge={{ state: nudgeState(row, today, nudgedToday), onPress: () => setNudging({ id: row.id, name: personName(row) }) }}
+                  />
+                </View>
               ))}
-            </View>
+            </Card>
           ) : null}
         </View>
       </Screen>
