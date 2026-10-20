@@ -21,14 +21,10 @@ export function StrengthenedStat({ count }: { count: number }) {
     <View
       style={{
         alignItems: 'center',
-        paddingVertical: theme.space.s4,
-        borderRadius: theme.radius.lg,
-        borderWidth: 2,
-        borderColor: theme.colors.border,
-        backgroundColor: theme.colors.surface,
+        paddingVertical: theme.space.s2,
       }}
     >
-      <AppText variant="heH1" testID="complete-strengthened" style={{ textAlign: 'center' }}>
+      <AppText variant="heNumber" color="primary" testID="complete-strengthened" style={{ textAlign: 'center' }}>
         {String(count)}
       </AppText>
       <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>

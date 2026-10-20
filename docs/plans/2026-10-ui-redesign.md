@@ -364,6 +364,11 @@ with transliteration, and a light "המשך" button; section headers as plain ty
 borders; path rows with a state disc and the current lesson as a soft sea row with an outlined "התחילו" pill, so the
 screen has one primary button. Next: R5 (Lesson Complete), R6 (Profile + Settings screen).
 
+**R5 done in 1.9.38** (2026-10-20): Lesson Complete restyled without changing what it shows: a quiet row of numbers
+(XP in gold, accuracy, streak) with hairline dividers instead of three bordered boxes, the tatreez-star mark above the
+title on a path lesson and a review too, the "עכשיו אפשר להגיד:" sentence at XL, "מילים שהתחזקו" as a plain number,
+hairline word rows, section headings at . The character above the title waits for the art (R9).
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)
