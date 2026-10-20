@@ -37,7 +37,7 @@ About 2,400 clips, roughly 35,000 characters for one take each.
 
 ## 5. What silently puts a line back on Azure
 
-Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8, historical): the key is `fnv1a64(voice|ttsText)` from `heTranslit`, so editing a line's `heTranslit` or voice makes a new key that `pnpm tts:generate` fills with Azure, and `--prune` deletes the ElevenLabs file; the `--revoice-*` flags overwrite existing keys with Azure. After such an edit, generate the line again and copy it in.
+Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8, historical): the key is `fnv1a64(voice|ttsText)` from `heTranslit`, so editing a line's `heTranslit` or voice makes a new key that `pnpm tts:generate` fills with Azure (before u25; from u25 on it stays silent and the test gate fails). Since 2026-10-20 `--prune` and the `--revoice-*` flags leave applied keys alone, and the run lists the keys of moved units that are in no applied list. After such an edit, generate the line again and copy it in.
 
 ## 6. Unit 17 with Eleven v4 (2026-10-14)
 
@@ -99,7 +99,7 @@ Not done, in the order Ben set (Section 3 first, u21-u24, then back):
 3. **Open lines that kept Azure** (one more spelling each, then give up): `أم` with `أُمْ` (7 lines in u23), `بدّك` / `بدِّك` (u23 l78-79), `كان بيشتغل` (u22), `كان الاجتماع ساعتين؟` (u22, `الاجتماع` "-hu"), `ولونها` (u21), `شفنا السوق…` (u18), the three u17 lines (`هم كتبوا`, `سميرة كتبت رسالة`, `طبخت غدا. وشربت قهوة.`). The keys are the lines of each unit's `lines.json` that are missing from its applied list.
 4. **Re-check u17-u19 for -e endings**: they were made before `--imala` existed, so most final ة the course reads -e were probably said -a and not marked. Remake only the lines whose text changes under the current rules (same diff method as item 1) and give Ben a short `mark` page.
 5. **u15.l5** still plays the v3 pilot clips; redo with v4 when Section 2 is moved.
-6. **ADR 0015**: accepted and merged 2026-10-15. Still to build: its §5 pending report and §6 safeguards (`tts:generate` listing moved-unit keys missing from an applied list; `--revoice-*` skipping applied keys). The step-down rule's numbers so far (first-take marks: u17 3-14%, u18 5%, u19 4%, u21 high until `--imala`, u22 15%, u23 15% notes).
+6. **ADR 0015**: accepted and merged 2026-10-15. Its §5 pending report and §6 safeguards were built on 2026-10-20 with `apply.mjs` and the u25+ ElevenLabs-only rule (`tools/tts-eleven/README.md`). The step-down rule's numbers so far (first-take marks: u17 3-14%, u18 5%, u19 4%, u21 high until `--imala`, u22 15%, u23 15% notes).
 7. **Sections 0-2** after Section 3, if Ben wants (ADR 0015 §5).
 8. **Known, not addressed**: a pause after a name or `أنا` at the start of a line (u19, u21, u23); question intonation once needed `؟؟`.
 
@@ -117,3 +117,10 @@ How a unit goes (what this session did each time): `lines.mjs <unit>` → `pilot
 - Ben by ear: `أُمّ` still gave "ummu" in 5 of 7 lines; **`أُمْ` was right** in both lines he heard (and `أُمّْ`, `أُم` in one each). `أم` row now sends `أُمْ`. `بدِّك` (f) got a row `بِدِّك` (plain: "badek"; `بِدِّكِ`: "bidiki"). `سكّر` read "sakker": `سُكَّر` accepted (the three spellings tried were all fine).
 - Applied: 10 of 11 (`applied/eleven-u23.json`, 108 rows). `شو بدّك` (m, key `b24fb701c14da8cb`) keeps Azure: the first take was not marked but both retakes were, so Ben hears it again on the next page. Ben's u23 rule on the same page: a retake of the same text can differ from the first take.
 - Same session, not yet applied: u20 and u24 (listening page), A2 (`رح أروح`: Ben marked none of the three takes; the plain take is used), and a new sound rule, "على + ال" read `עַאלְ…` by v4; picks in `tts-samples/eleven-retake1/`: `عَلا إِلْ…` (3 of 4 picks) or `على إِلْ…`. See the open items.
+
+## 15. Section 4 is ElevenLabs only; u25 (2026-10-20)
+
+- ADR 0015 §5a (Ben, 2026-10-20): from u25 on no line gets Azure, not even a first clip. `generate.mjs` skips those rows; `tools/tts-eleven/eleven-only.test.mjs` fails while a u25+ clip is missing or in no applied list; `apply.mjs` copies the chosen takes and writes the applied list.
+- u25, 143 lines, first takes with the 36-row table: 20 marked (14%), almost all one word each. Round 1 (two spellings per line) fixed 14: `أَلْبَك` / `ألبِك` (على قلبك m/f), `تِكْرَم`, `بالتَّوفيءْ`, `رِجِع`, `الحَمْدِلّه`, `أصّيتْ`, `صَحْتَك`, `سَلَطِةْ` (8 table rows). Round 2 fixed the other 6: `يعطيكي لعافيِهْ` (the f form lost its -i before the article in every other spelling), `تسلم إيدِيك` (f; `إيدِك` gave "idek"), `اللهْ يِنْعِم` (`الله` gave "allahu"), `كِيفْ صَحْتِكْ؟` (f).
+- Applied: 141 clips (`applied/eleven-u25.json`); 2 keys keep their u21/u22 ElevenLabs clips. A final kasra on a 2fs suffix (`ـكِ`) keeps making v4 add a vowel: send it without the kasra (`ألبِك`, `إيدِيك`).
+- u26-u32: first takes made (`tts-samples/eleven-u26` … `u32`), pages in `tts-samples/section4/`, waiting for Ben.

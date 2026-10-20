@@ -36,6 +36,12 @@ export interface PickWarmupInput {
   contrasts?: Readonly<Record<ItemId, readonly ItemId[]>>;
   /** ADR 0019 §4: items never recalled yet (`isUnlearned`): a picked one is shown with its intro card first (not counted in `max`). */
   reintroduce?: ReadonlySet<ItemId>;
+  /**
+   * ADR 0019 §4: items with a card whose intro card the learner has never seen (`BuildReviewInput.notIntroduced`). The
+   * warm-up shows no intro card for them, so it never tests one (not even inside another item's `match_pairs`) and never
+   * offers one as a distractor.
+   */
+  notIntroduced?: ReadonlySet<ItemId>;
 }
 
 /**
@@ -51,10 +57,12 @@ export interface PickWarmupInput {
  * (the learner has nothing to review yet; nothing here knows which lesson is first, the caller decides).
  */
 export function pickWarmup(input: PickWarmupInput): Exercise[] {
-  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds, lessonCompletedAt, skipSpeaking, contrasts, reintroduce } = input;
+  const { states, now, importanceOf, lessons, lexicon, learned, lessonOrder, seed, enabledKinds, lessonCompletedAt, skipSpeaking, contrasts, reintroduce, notIntroduced } = input;
   const max = Math.min(Math.floor(input.max ?? WARMUP_MAX_EXERCISES), PRACTICE_MAX_ITEMS);
   if (!(max > 0)) return [];
-  const picked = pickWarmupItems(states, now, max, { importanceOf, lessonCompletedAt });
+  // A never-introduced item is not warmed up (its first review shows its intro card, ADR 0019 §4).
+  const eligible = notIntroduced && notIntroduced.size > 0 ? states.filter((s) => !notIntroduced.has(s.itemId)) : states;
+  const picked = pickWarmupItems(eligible, now, max, { importanceOf, lessonCompletedAt });
   if (picked.length === 0) return [];
   const stability = new Map(picked.map((s) => [s.itemId, s.card.stability]));
   const review = buildReviewLesson({
@@ -68,6 +76,7 @@ export function pickWarmup(input: PickWarmupInput): Exercise[] {
     generate: { learned, stabilityOf: (id) => stability.get(id), lessonOrder, ...(skipSpeaking ? { skipSpeaking } : {}) },
     exercisesPerItem: 1,
     ...(contrasts ? { contrasts } : {}),
+    ...(notIntroduced && notIntroduced.size > 0 ? { notIntroduced } : {}),
     ...(reintroduce && reintroduce.size > 0 ? { leeches: new Set(picked.map((s) => s.itemId).filter((id) => reintroduce.has(id))) } : {}),
   });
   // Intro cards stay only for an item being re-introduced (ADR 0019 §4); they do not count toward `max`.

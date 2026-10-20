@@ -74,8 +74,10 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
     let warmup: Exercise[] = [];
     if (states.length > 0 && !isCheckpointLessonId(lesson.id) && !isReviewLessonId(lesson.id)) {
       warmup = pickWarmup({
-        // ADR 0019 §4: an item whose intro card was never shown is not warmed up (its first review shows the card).
-        states: states.filter((s) => introduced.has(s.itemId)),
+        // ADR 0019 §4: an item whose intro card was never shown is not warmed up (its first review shows the card),
+        // not tested inside another item's exercise and not a distractor.
+        states,
+        notIntroduced: new Set(states.filter((s) => !introduced.has(s.itemId)).map((s) => s.itemId)),
         now,
         importanceOf: importanceOfId,
         lessons: playedLessons(steps, path.nextIndex, lessonProgress).filter((l) => l.id !== lesson.id),

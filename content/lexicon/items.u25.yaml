@@ -1,0 +1,552 @@
+items:
+- id: c.ya3teek_el3afye
+  kind: chunk
+  text:
+    ar: يعطيك العافية / يعطيكِ العافية
+    heTranslit: יַעְטִיכּ אִלְעַאפְיֶה / יַעְטִיכִּ אִלְעַאפְיֶה
+    byGender:
+      m:
+        ar: يعطيك العافية
+        heTranslit: יַעְטִיכּ אִלְעַאפְיֶה
+      f:
+        ar: يعطيكِ العافية
+        heTranslit: יַעְטִיכִּ אִלְעַאפְיֶה
+  he:
+  - יישר כוח (למי שעובד)
+  - כל הכבוד על העבודה
+  importance: 1
+  pos: phrase
+  hearAlso:
+  - ar: الله يعطيك العافية
+    heTranslit: אַלְלַה יַעְטִיכּ אִלְעַאפְיֶה
+    region: בכל מקום; צורה מלאה
+  audio: []
+  introducedIn: u25.l1
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.allah_y3afeek
+  kind: chunk
+  text:
+    ar: الله يعافيك / الله يعافيكِ
+    heTranslit: אַלְלַה יְעַאפִיכּ / אַלְלַה יְעַאפִיכִּ
+    byGender:
+      m:
+        ar: الله يعافيك
+        heTranslit: אַלְלַה יְעַאפִיכּ
+      f:
+        ar: الله يعافيكِ
+        heTranslit: אַלְלַה יְעַאפִיכִּ
+  he:
+  - תודה (תשובה ל"יישר כוח")
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u25.l1
+  tags:
+  - u25
+  reviewStatus: draft
+- id: w.zameel
+  kind: word
+  text:
+    ar: زميل / زميلة
+    heTranslit: זַמִיל / זַמִילֶה
+    byGender:
+      m:
+        ar: زميل
+        heTranslit: זַמִיל
+      f:
+        ar: زميلة
+        heTranslit: זַמִילֶה
+  he:
+  - עמית לעבודה / עמיתה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u25.l1
+  tags:
+  - u25
+  reviewStatus: draft
+- id: w.mudeer
+  kind: word
+  text:
+    ar: مدير / مديرة
+    heTranslit: מֻדִיר / מֻדִירַה
+    byGender:
+      m:
+        ar: مدير
+        heTranslit: מֻדִיר
+      f:
+        ar: مديرة
+        heTranslit: מֻדִירַה
+  he:
+  - מנהל / מנהלת
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u25.l1
+  tags:
+  - u25
+  reviewStatus: draft
+- id: w.dawaam
+  kind: word
+  text:
+    ar: دوام
+    heTranslit: דַוַאם
+  he:
+  - שעות העבודה
+  - משמרת
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u25.l1
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.awwal_yom
+  kind: chunk
+  text:
+    ar: أوّل يوم
+    heTranslit: אַוַּל יוֹם
+  he:
+  - היום הראשון
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l1
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.bittawfeeq
+  kind: chunk
+  text:
+    ar: بالتوفيق
+    heTranslit: בִּתַּוְפִיא
+  he:
+  - בהצלחה
+  importance: 2
+  pos: phrase
+  msaContrast:
+    ar: حظّ سعيد
+    note: תרגום מילולי של "בהצלחה"; אומרים بالتوفيق
+  audio: []
+  introducedIn: u25.l1
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.sahha
+  kind: chunk
+  text:
+    ar: صحّة
+    heTranslit: צַחַּה
+  he:
+  - לבריאות! (למי ששתה או אכל)
+  importance: 2
+  pos: phrase
+  hearAlso:
+  - ar: صحّة وعافية
+    heTranslit: צַחַּה וּעַאפְיֶה
+    region: בכל מקום
+  audio: []
+  introducedIn: u25.l2
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.3ala_albak
+  kind: chunk
+  text:
+    ar: على قلبك / على قلبكِ
+    heTranslit: עַלַא אַלְבַּכּ / עַלַא אַלְבִּכּ
+    byGender:
+      m:
+        ar: على قلبك
+        heTranslit: עַלַא אַלְבַּכּ
+      f:
+        ar: على قلبكِ
+        heTranslit: עַלַא אַלְבִּכּ
+  he:
+  - תודה, גם לך (תשובה ל"לבריאות" ול"בתיאבון")
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u25.l2
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.tislam_iidak
+  kind: chunk
+  text:
+    ar: تسلم إيدك / تسلم إيدكِ
+    heTranslit: תִסְלַם אִידַכּ / תִסְלַם אִידִכּ
+    byGender:
+      m:
+        ar: تسلم إيدك
+        heTranslit: תִסְלַם אִידַכּ
+      f:
+        ar: تسلم إيدكِ
+        heTranslit: תִסְלַם אִידִכּ
+  he:
+  - תודה על האוכל (למי שבישל)
+  importance: 2
+  pos: phrase
+  hearAlso:
+  - ar: يسلمو إيديك
+    heTranslit: יִסְלַמוּ אִידֵיכּ
+    region: נשמע גם כך; הצורה הנדרשת היא תִסְלַם אִידַכּ
+  audio: []
+  introducedIn: u25.l2
+  tags:
+  - u25
+  reviewStatus: draft
+- id: f.tislam_iid_X
+  kind: frame
+  text:
+    ar: تسلم إيد ___
+    heTranslit: תִסְלַם אִיד ___
+  he:
+  - תודה ל___ על האוכל
+  importance: 3
+  audio: []
+  introducedIn: u25.l2
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.sufra_dayme
+  kind: chunk
+  text:
+    ar: سفرة دايمة
+    heTranslit: סֻפְרַה דַאיְמֶה
+  he:
+  - תודה על הארוחה (שהשולחן תמיד יהיה ערוך)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l2
+  tags:
+  - u25
+  reviewStatus: draft
+- id: w.walaw
+  kind: word
+  text:
+    ar: ولو
+    heTranslit: וַלַו
+  he:
+  - אין בעד מה
+  - ברור!
+  importance: 2
+  pos: particle
+  audio: []
+  introducedIn: u25.l2
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.tikram
+  kind: chunk
+  text:
+    ar: تكرم / تكرمي
+    heTranslit: תִכְרַם / תִכְרַמִי
+    byGender:
+      m:
+        ar: تكرم
+        heTranslit: תִכְרַם
+      f:
+        ar: تكرمي
+        heTranslit: תִכְרַמִי
+  he:
+  - בשמחה (כשמבקשים ממך משהו)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u25.l2
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.hamdilla_3assalame
+  kind: chunk
+  text:
+    ar: الحمد لله على السلامة
+    heTranslit: אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה
+  he:
+  - טוב שחזרת בשלום
+  - ברוך שובך
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u25.l3
+  tags:
+  - u25
+  reviewStatus: draft
+- id: w.ijaaze
+  kind: word
+  text:
+    ar: إجازة
+    heTranslit: אִגַ'אזֶה
+  he:
+  - חופשה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u25.l3
+  tags:
+  - u25
+  reviewStatus: draft
+- id: w.mustashfa
+  kind: word
+  text:
+    ar: مستشفى
+    heTranslit: מֻסְתַשְׁפַא
+  he:
+  - בית חולים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u25.l3
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.saafart
+  kind: chunk
+  text:
+    ar: سافرت
+    heTranslit: סַאפַרְת
+  he:
+  - נסעתי (לחו"ל, לטיול)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l3
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.rije3
+  kind: chunk
+  text:
+    ar: رجع
+    heTranslit: רִגִ'ע
+  he:
+  - הוא חזר
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l3
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.allah_yishfeek
+  kind: chunk
+  text:
+    ar: الله يشفيك / الله يشفيكِ
+    heTranslit: אַלְלַה יִשְׁפִיכּ / אַלְלַה יִשְׁפִיכִּ
+    byGender:
+      m:
+        ar: الله يشفيك
+        heTranslit: אַלְלַה יִשְׁפִיכּ
+      f:
+        ar: الله يشفيكِ
+        heTranslit: אַלְלַה יִשְׁפִיכִּ
+  he:
+  - רפואה שלמה (שאלוהים ירפא אותך)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l3
+  tags:
+  - u25
+  reviewStatus: draft
+- id: f.allah_X
+  kind: frame
+  text:
+    ar: الله ___
+    heTranslit: אַלְלַה ___
+  he:
+  - שאלוהים ___ אותך (תשובה קבועה)
+  importance: 2
+  audio: []
+  introducedIn: u25.l3
+  tags:
+  - u25
+  reviewStatus: draft
+- id: g.fixed_pairs
+  kind: grammar
+  text:
+    ar: يعطيك العافية، الله يعافيك · صحّة، على قلبك · نعيما، الله ينعم عليك · الحمد لله على السلامة، الله يسلمك
+    heTranslit: יַעְטִיכּ אִלְעַאפְיֶה, אַלְלַה יְעַאפִיכּ · צַחַּה, עַלַא אַלְבַּכּ · נַעִימַן, אַלְלַה יִנְעִם עַלֵיכּ · אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה, אַלְלַה יְסַלְמַכּ
+  he:
+  - ברכה ותשובה קבועה
+  importance: 4
+  heExamples:
+  - יישר כוח! – תודה
+  - לבריאות! – תודה, גם לך
+  - שיהיה לך נעים! – תודה
+  - ברוך שובך! – תודה
+  audio: []
+  introducedIn: u25.l4
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.na3eeman
+  kind: chunk
+  text:
+    ar: نعيما
+    heTranslit: נַעִימַן
+    translitOverride: true
+  he:
+  - שיהיה לך נעים (אחרי מקלחת או תספורת)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l4
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.allah_yin3im_3aleek
+  kind: chunk
+  text:
+    ar: الله ينعم عليك / الله ينعم عليكِ
+    heTranslit: אַלְלַה יִנְעִם עַלֵיכּ / אַלְלַה יִנְעִם עַלֵיכִּ
+    byGender:
+      m:
+        ar: الله ينعم عليك
+        heTranslit: אַלְלַה יִנְעִם עַלֵיכּ
+      f:
+        ar: الله ينعم عليكِ
+        heTranslit: אַלְלַה יִנְעִם עַלֵיכִּ
+  he:
+  - תודה (תשובה ל"שיהיה לך נעים")
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l4
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.t7ammamt
+  kind: chunk
+  text:
+    ar: تحمّمت
+    heTranslit: תְחַמַּמְת
+  he:
+  - התקלחתי
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l4
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.assayt_sha3ri
+  kind: chunk
+  text:
+    ar: قصّيت شعري
+    heTranslit: אַצֵּית שַעְרִי
+  he:
+  - הסתפרתי
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u25.l4
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.tisbah_3ala_kheer
+  kind: chunk
+  text:
+    ar: تصبح على خير / تصبحي على خير
+    heTranslit: תִצְבַּח עַלַא ח'ֵיר / תִצְבְּחִי עַלַא ח'ֵיר
+    byGender:
+      m:
+        ar: تصبح على خير
+        heTranslit: תִצְבַּח עַלַא ח'ֵיר
+      f:
+        ar: تصبحي على خير
+        heTranslit: תִצְבְּחִי עַלַא ח'ֵיר
+  he:
+  - לילה טוב
+  importance: 1
+  pos: phrase
+  msaContrast:
+    ar: ليلة سعيدة
+    note: תרגום של "לילה טוב"; אומרים تصبح على خير
+  audio: []
+  introducedIn: u25.l4
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.w_inta_min_ahlo
+  kind: chunk
+  text:
+    ar: وإنتَ من أهلو / وإنتِ من أهلو
+    heTranslit: וּאִנְתַ מִן אַהְלוֹ / וּאִנְתִ מִן אַהְלוֹ
+    byGender:
+      m:
+        ar: وإنتَ من أهلو
+        heTranslit: וּאִנְתַ מִן אַהְלוֹ
+      f:
+        ar: وإنتِ من أهلو
+        heTranslit: וּאִנְתִ מִן אַהְלוֹ
+  he:
+  - גם לך (תשובה ל"לילה טוב")
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u25.l4
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.keef_sahhtak
+  kind: chunk
+  text:
+    ar: كيف صحّتك؟ / كيف صحّتكِ؟
+    heTranslit: כִּיף צַחְתַכּ? / כִּיף צַחְתִכּ?
+    byGender:
+      m:
+        ar: كيف صحّتك؟
+        heTranslit: כִּיף צַחְתַכּ?
+      f:
+        ar: كيف صحّتكِ؟
+        heTranslit: כִּיף צַחְתִכּ?
+  he:
+  - איך הבריאות שלך?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u25.l5
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.allah_ykhalleek
+  kind: chunk
+  text:
+    ar: الله يخلّيك / الله يخلّيكِ
+    heTranslit: אַלְלַה יְח'ַלִּיכּ / אַלְלַה יְח'ַלִּיכִּ
+    byGender:
+      m:
+        ar: الله يخلّيك
+        heTranslit: אַלְלַה יְח'ַלִּיכּ
+      f:
+        ar: الله يخلّيكِ
+        heTranslit: אַלְלַה יְח'ַלִּיכִּ
+  he:
+  - בבקשה (בחום)
+  - תודה רבה (בחום)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u25.l5
+  tags:
+  - u25
+  reviewStatus: draft
+- id: c.min_3yooni
+  kind: chunk
+  text:
+    ar: من عيوني
+    heTranslit: מִן עְיוּנִי
+  he:
+  - בשמחה (כשמבקשים ממך משהו)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u25.l5
+  tags:
+  - u25
+  reviewStatus: draft

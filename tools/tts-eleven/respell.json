@@ -214,5 +214,65 @@
   "heTranslit": "בִּדִּכּ",
   "send": "بِدِّك",
   "note": "bidd-ik (f addressee); plain gave \"badek\" (u23.l5, 2026-10-20). بِدِّك accepted; بِدِّكِ gave \"bidiki\"."
+ },
+ {
+  "ar": "قلبك",
+  "heTranslit": "אַלְבַּכּ",
+  "send": "أَلْبَك",
+  "note": "your (m) heart, in على قلبك; plain gave albek (u25, 2026-10-20). ألبَك also accepted."
+ },
+ {
+  "ar": "قلبكِ",
+  "heTranslit": "אַלְבִּכּ",
+  "send": "ألبِك",
+  "note": "your (f) heart, authored with a final kasra; read albaki / albiki (u25, 2026-10-20). أَلْبِك also accepted."
+ },
+ {
+  "ar": "تكرم",
+  "heTranslit": "תִכְרַם",
+  "send": "تِكْرَم",
+  "note": "with pleasure (m); plain gave takram (u25, 2026-10-20)."
+ },
+ {
+  "ar": "بالتوفيق",
+  "heTranslit": "בִּתַּוְפִיא",
+  "send": "بالتَّوفيءْ",
+  "note": "good luck; with --qaf (بالتوفيأ) an -a was added at the end (u25, 2026-10-20)."
+ },
+ {
+  "ar": "رجع",
+  "heTranslit": "רִגִ'ע",
+  "send": "رِجِع",
+  "note": "he came back; plain gave rija (u25, 2026-10-20)."
+ },
+ {
+  "ar": "قصّيت",
+  "heTranslit": "אַצֵּית",
+  "send": "أصّيتْ",
+  "note": "I cut (hair); with --qaf an -u was added, aṣṣētu (u25, 2026-10-20). أَصّيتْ also fine."
+ },
+ {
+  "ar": "صحّتك",
+  "heTranslit": "צַחְתַכּ",
+  "send": "صَحْتَك",
+  "note": "your (m) health; plain gave ṣaḥatak (u25, 2026-10-20)."
+ },
+ {
+  "ar": "سلطة",
+  "heTranslit": "סַלַטַת",
+  "send": "سَلَطِةْ",
+  "note": "salad, construct (salad of Umm Samir); plain gave salṭat (u25, 2026-10-20)."
+ },
+ {
+  "ar": "إيدكِ",
+  "heTranslit": "אִידִכּ",
+  "send": "إيدِيك",
+  "note": "your (f) hand, in تسلم إيدكِ; plain and إيدِك gave idek or idaki (u25, 2026-10-20)."
+ },
+ {
+  "ar": "صحّتكِ",
+  "heTranslit": "צַחְתִכּ",
+  "send": "صَحْتِكْ",
+  "note": "your (f) health; plain and صَحْتِك gave the m form ṣaḥtak (u25, 2026-10-20)."
  }
 ]
