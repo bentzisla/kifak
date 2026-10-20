@@ -43,6 +43,9 @@ await setClock(T0);
 // A SegmentedRow option is a radio (`SegmentedControl`): the selected one carries aria-checked, independent of its colours.
 const selected = async (id) =>
   (await p.locator(sel(id)).first().evaluate((el) => el.getAttribute('aria-checked') === 'true' || el.getAttribute('aria-selected') === 'true'));
+// Settings live on their own screen behind the gear on Profile (UI redesign R6).
+const openSettings = async () => { await click('tab-profile'); await pause(800); await click('profile-settings'); await p.locator(sel('app-settings-screen')).first().waitFor({ timeout: 8000 }); await pause(500); };
+const closeSettings = async () => { await click('app-settings-back'); await pause(800); };
 const toggleMic = async () => { await p.locator(`[data-testid="settings-mic"]:visible input, [data-testid="settings-mic"]:visible`).first().click({ force: true }); await pause(500); };
 
 // ==== the scenario ===================================================================================================
@@ -74,9 +77,10 @@ for (const unit of units) {
   if (unit.checkpoint) {
     const last = unit === units[units.length - 1];
     if (last) { // mic off: the speaking checkpoint cannot be assessed
-      await click('tab-profile'); await pause(800);
+      await openSettings();
       await p.locator(sel('settings-mic')).first().scrollIntoViewIfNeeded();
       await toggleMic();
+      await closeSettings();
       await click('tab-learn'); await pause(800);
     }
     await openRow('checkpoint-' + unit.id);
@@ -102,14 +106,15 @@ for (const unit of units) {
 }
 
 // ---- Settings: the challenge row ----------------------------------------------------------------------------------
-await click('tab-profile'); await pause(800);
+await openSettings();
 await p.locator(sel('settings-challenge-gentle')).first().scrollIntoViewIfNeeded();
 if (!(await selected('settings-challenge-adaptive'))) fail('challenge level is not "מותאמת" by default');
 await click('settings-challenge-gentle');
 if (!(await selected('settings-challenge-gentle'))) fail('"עדינה" was not selected');
 await pause(500);
+await closeSettings();
 await p.reload(); await pause(2500);
-await click('tab-profile'); await pause(800);
+await openSettings();
 await p.locator(sel('settings-challenge-gentle')).first().scrollIntoViewIfNeeded();
 if (!(await selected('settings-challenge-gentle'))) fail('"עדינה" did not survive a reload');
 await shot('profile-challenge');

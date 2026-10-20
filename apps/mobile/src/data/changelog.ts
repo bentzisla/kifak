@@ -6,6 +6,14 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.39',
+    date: '2026-10-20',
+    items: [
+      'ההגדרות עברו למסך משלהן: גלגל השיניים בראש הפרופיל פותח אותן, וכל ההגדרות נשארו, מסודרות בקבוצות',
+      'הפרופיל במראה חדש: האות הראשונה של השם בקשת, והמספרים בשתי שורות שקטות',
+    ],
+  },
+  {
     version: '1.9.38',
     date: '2026-10-20',
     items: [

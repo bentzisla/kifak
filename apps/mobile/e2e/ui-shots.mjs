@@ -127,6 +127,8 @@ await click('tab-practice'); await pause(800); await full('practice');
 await click('start-review'); await pause(1200); await shot('review-first');
 await p.goBack(); await pause(800);
 await click('tab-profile'); await pause(800); await full('profile');
+await click('profile-settings'); await pause(1000); await full('settings');
+await click('app-settings-back'); await pause(800);
 await click('tab-learn'); await pause(800); await full('learn-full');
 await b.close(); server.close();
 if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); process.exit(1); }
