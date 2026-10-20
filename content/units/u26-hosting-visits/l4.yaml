@@ -1,0 +1,133 @@
+id: u26.l4
+type: grammar
+newItems:
+- c.la_tghallib_halak
+- c.balash_t3azzib_halak
+- c.ma_fi_da3i
+- c.ma_bsir
+- f.wallah_laazem_X
+- c.wala_yhimmak
+- c.shbi3t
+reviewItems:
+- w.shbaan
+- c.la_shukran
+- w.laazem
+- c.biddak_takol
+- c.biddak_tishrab
+- w.bas
+- w.shway
+- c.ma_biddi
+- w.shi
+- c.alhamdulillah
+- c.marra_tanye
+- c.ma_bahibb
+exercises:
+- kind: intro_card
+  item: c.la_tghallib_halak
+- kind: intro_card
+  item: c.balash_t3azzib_halak
+- kind: grammar_tip
+- kind: intro_card
+  item: c.ma_fi_da3i
+- kind: listen_select
+  prompt: c.ma_fi_da3i
+  options:
+  - אין צורך
+  - אין בעיה
+  - אין כלום
+  - אין קפה
+  answer: 0
+- kind: intro_card
+  item: c.ma_bsir
+- kind: intro_card
+  item: f.wallah_laazem_X
+- kind: intro_card
+  item: c.wala_yhimmak
+- kind: intro_card
+  item: c.shbi3t
+- kind: tip_card
+  titleHe: מסרבים, מתעקשים ומסכימים
+  bodyHe: |-
+    האורחת מסרבת קודם בנימוס: {ar:لا تغلّبي حالِك}.
+    המארח מתעקש: {ar:ما بصير! والله لازم تشربي}.
+    אחרי סירוב אחד או שניים מסכימים: {ar:تمام، بس شوي}.
+    מי שבאמת שבע אומר בחיוך {ar:شبعت، الحمد لله}.
+    ו-{ar:ولا يهمّك} פירושו "אין בעיה, לא נורא".
+  examples:
+  - ar: ما بصير! والله لازم تشربي قهوة.
+    heTranslit: מַא בְּצִיר! וַלְלַה לַאזִם תִשְרְבִי אַהְוֶה.
+  - ar: تمام، بس شوي.
+    heTranslit: תַמַאם, בַּס שְוַיּ.
+- kind: what_would_you_say
+  situationHe: אם סמיר קמה להכין לך קפה, ו{אתה|את} לא רוצה שהיא תטרח. מה {תגיד|תגידי} לה?
+  options:
+  - ar: لا تغلّبي حالِك.
+    heTranslit: לַא תְע'ַלְּבִי חַאלִכּ.
+  - ar: لا تغلّب حالك.
+    heTranslit: לַא תְע'ַלִּבּ חַאלַכּ.
+  - ar: ولا يهمّك.
+    heTranslit: וַלַא יְהִמַּכּ.
+  - ar: منوّر بأهله.
+    heTranslit: מְנַוַּר בְּאַהְלוֹ.
+  answer: 0
+  explainHe: מדברים עם אישה, ולכן אומרים {ar:لا تغلّبي حالِك}.
+- kind: tile_build
+  promptHe: אל תטרחי, אני לא רוצה כלום (מדברים עם אם סמיר)
+  answer:
+    ar: لا تغلّبي حالِك، ما بدّي شي.
+    heTranslit: לַא תְע'ַלְּבִי חַאלִכּ, מַא בִּדִּי שִי.
+  distractors:
+  - بكرا
+  - رحت
+  - هون
+- kind: tile_build
+  promptHe: לא, אי אפשר ככה! באמת שאתה חייב לאכול (מדברים עם כרים)
+  answer:
+    ar: لأ، ما بصير! والله لازم تاكل.
+    heTranslit: לַאא, מַא בְּצִיר! וַלְלַה לַאזִם תַאכוֹל.
+  distractors:
+  - مش
+  - رح
+  - مبارح
+- kind: say_he_to_ar
+  promptHe: קפה בלי סוכר, בבקשה (מדברים עם גבר)
+  target:
+    ar: قهوة سادة، لو سمحت.
+    heTranslit: אַהְוֶה סַאדֶה, לַו סַמַחְתּ.
+  alsoAccept:
+  - ar: سادة، لو سمحت.
+    heTranslit: סַאדֶה, לַו סַמַחְתּ.
+- kind: say_he_to_ar
+  promptHe: אני לא {אוהב|אוהבת} בצל
+  target:
+    ar: ما بحبّ البصل
+    heTranslit: מַא בַּחִבּ אִלְבַּצַל
+- kind: say_he_to_ar
+  promptHe: שבעתי, ברוך השם
+  target:
+    ar: شبعت، الحمد لله.
+    heTranslit: שְבִעְת, אִלְחַמְדִלְלַה.
+- kind: speak
+  target:
+    ar: ولا يهمّك، مرّة ثانية!
+    heTranslit: וַלַא יְהִמַּכּ, מַרַּה תַאנְיֶה!
+  promptHe: "כרים אומר שהוא לא יכול לבוא היום. אמרו לו בקול: אין בעיה, פעם אחרת!"
+- kind: speak_respond
+  questionAudio:
+    ar: بدّك تاكل؟ / بدِّك تاكلي؟
+    heTranslit: בִּדַּכּ תַאכוֹל? / בִּדִּכּ תַאכְלִי?
+    byGender:
+      m:
+        ar: بدّك تاكل؟
+        heTranslit: בִּדַּכּ תַאכוֹל?
+      f:
+        ar: بدِّك تاكلي؟
+        heTranslit: בִּדִּכּ תַאכְלִי?
+  expected:
+  - ar: لأ، شكرا. شبعت، الحمد لله.
+    heTranslit: לַאא, שֻכְּרַן. שְבִעְת, אִלְחַמְדִלְלַה.
+  - ar: شبعت، الحمد لله.
+    heTranslit: שְבִעְת, אִלְחַמְדִלְלַה.
+  - ar: شكرا، شبعت.
+    heTranslit: שֻכְּרַן, שְבִעְת.
+  promptHe: מציעים לך אוכל. סרבו בנימוס ואמרו בקול ששבעתם.

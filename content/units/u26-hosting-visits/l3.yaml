@@ -1,0 +1,206 @@
+id: u26.l3
+type: frame
+newItems:
+- c.shu_btishrab
+- w.walla
+- f.ahwe_X
+- w.saade
+- c.3a_rriha
+- w.wasat
+reviewItems:
+- w.ahwe
+- w.shay
+- w.sukkar
+- w.helw
+- w.finjan
+- w.haleeb
+- c.law_samaht
+- c.tfaddal
+- c.allah_ykhallik
+- c.hay_ilkum
+exercises:
+- kind: intro_card
+  item: c.shu_btishrab
+- kind: intro_card
+  item: w.walla
+- kind: listen_select
+  prompt:
+    ar: قهوة ولّا شاي؟
+    heTranslit: אַהְוֶה וַלַּא שַאי?
+  options:
+  - קפה או תה?
+  - קפה עם תה?
+  - רק קפה.
+  - בלי קפה ובלי תה.
+  answer: 0
+- kind: intro_card
+  item: f.ahwe_X
+- kind: intro_card
+  item: w.saade
+- kind: intro_card
+  item: c.3a_rriha
+- kind: intro_card
+  item: w.wasat
+- kind: tip_card
+  titleHe: כמה סוכר בקפה?
+  bodyHe: |-
+    בבית מגישים קפה שחור קטן, ושואלים כמה סוכר:
+    - {ar:قهوة سادة} = בלי סוכר
+    - {ar:قهوة ع الريحة} = עם טיפת סוכר ("על הריח")
+    - {ar:قهوة وسط} = סוכר בינוני
+    - {ar:قهوة حلوة} = מתוקה
+    {ar:ولّا} פירושה "או" בשאלה: {ar:قهوة ولّا شاي؟}
+  examples:
+  - ar: قهوة سادة، لو سمحت.
+    heTranslit: אַהְוֶה סַאדֶה, לַו סַמַחְתּ.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: سادة
+      heTranslit: סַאדֶה
+    he: בלי סוכר
+  - ar:
+      ar: ع الريحة
+      heTranslit: עַ רִּיחַה
+    he: עם טיפת סוכר
+  - ar:
+      ar: وسط
+      heTranslit: וַסַט
+    he: סוכר בינוני
+  - ar:
+      ar: حلوة
+      heTranslit: חִלְוֶה
+    he: מתוקה
+  - ar:
+      ar: ولّا
+      heTranslit: וַלַּא
+    he: או
+- kind: fill_gap
+  sentence:
+    ar: قهوة ولّا شاي؟
+    heTranslit: אַהְוֶה וַלַּא שַאי?
+  gapIndex: 1
+  options:
+  - مع
+  - ولّا
+  - بلا
+  answer: 1
+  meaningHe: קפה או תה?
+  explainHe: בשאלה "זה או זה?" אומרים {ar:ولّا}.
+- kind: tile_build
+  promptHe: קפה בלי סוכר, בבקשה (מדברים עם גבר)
+  answer:
+    ar: قهوة سادة، لو سمحت.
+    heTranslit: אַהְוֶה סַאדֶה, לַו סַמַחְתּ.
+  distractors:
+  - سكّر
+  - حليب
+  - مي
+- kind: say_he_to_ar
+  promptHe: בבקשה, שבי (מדברים עם סמירה)
+  target:
+    ar: تفضّلي اقعدي.
+    heTranslit: תְפַצַּ'לִי אֻאְעֹדִי.
+- kind: say_he_to_ar
+  promptHe: תרגיש בבית (מדברים עם כרים)
+  target:
+    ar: البيت بيتك.
+    heTranslit: אִלְבֵּית בֵּיתַכּ.
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: مرحبا! كيفك؟ / مرحبا! كيفكِ؟
+      heTranslit: מַרְחַבַּא! כִּיפַכּ? / מַרְחַבַּא! כִּיפִכּ?
+      byGender:
+        m:
+          ar: مرحبا! كيفك؟
+          heTranslit: מַרְחַבַּא! כִּיפַכּ?
+        f:
+          ar: مرحبا! كيفكِ؟
+          heTranslit: מַרְחַבַּא! כִּיפִכּ?
+  - speaker: user
+    text:
+      ar: أهلا وسهلا يا كريم! تفضّل ادخل.
+      heTranslit: אַהְלַן וּסַהְלַן יַא כַּרִים! תְפַצַּ'ל אֻדְח'ֻל.
+    userTask: speak
+    hintHe: קבלו את כרים בברכה, והזמינו אותו להיכנס
+  - speaker: karim
+    text:
+      ar: الله يخلّيك. هاي إلكم. / الله يخلّيكِ. هاي إلكم.
+      heTranslit: אַלְלַה יְח'ַלִּיכּ. הַאי אִלְכֻּם. / אַלְלַה יְח'ַלִּיכִּי. הַאי אִלְכֻּם.
+      byGender:
+        m:
+          ar: الله يخلّيك. هاي إلكم.
+          heTranslit: אַלְלַה יְח'ַלִּיכּ. הַאי אִלְכֻּם.
+        f:
+          ar: الله يخلّيكِ. هاي إلكم.
+          heTranslit: אַלְלַה יְח'ַלִּיכִּי. הַאי אִלְכֻּם.
+  - speaker: user
+    text:
+      ar: الله يخلّيك! تفضّل اقعد، البيت بيتك.
+      heTranslit: אַלְלַה יְח'ַלִּיכּ! תְפַצַּ'ל אֻאְעֹד, אִלְבֵּית בֵּיתַכּ.
+    userTask: tile_build
+    distractors:
+    - رحت
+    - بكرا
+    - مش
+    hintHe: הודו לו בחום, הזמינו אותו לשבת ואמרו לו להרגיש בבית
+  - speaker: karim
+    text:
+      ar: شكرا. البيت حلو كتير!
+      heTranslit: שֻכְּרַן. אִלְבֵּית חִלוּ כְּתִיר!
+  - speaker: user
+    text:
+      ar: شو بتشرب؟ قهوة ولّا شاي؟
+      heTranslit: שוּ בְּתִשְרַבּ? אַהְוֶה וַלַּא שַאי?
+    userTask: select
+    options:
+    - ar: شو بتشرب؟ قهوة ولّا شاي؟
+      heTranslit: שוּ בְּתִשְרַבּ? אַהְוֶה וַלַּא שַאי?
+    - ar: شو بتشربي؟ قهوة ولّا شاي؟
+      heTranslit: שוּ בְּתִשְרְבִי? אַהְוֶה וַלַּא שַאי?
+    - ar: شو عملت مبارح؟
+      heTranslit: שוּ עְמִלְת מְבַּארֵח?
+    answer: 0
+    hintHe: שאלו את כרים מה הוא ישתה, קפה או תה (מדברים עם גבר)
+  - speaker: karim
+    text:
+      ar: قهوة، الله يخلّيك. / قهوة، الله يخلّيكِ.
+      heTranslit: אַהְוֶה, אַלְלַה יְח'ַלִּיכּ. / אַהְוֶה, אַלְלַה יְח'ַלִּיכִּי.
+      byGender:
+        m:
+          ar: قهوة، الله يخلّيك.
+          heTranslit: אַהְוֶה, אַלְלַה יְח'ַלִּיכּ.
+        f:
+          ar: قهوة، الله يخلّيكِ.
+          heTranslit: אַהְוֶה, אַלְלַה יְח'ַלִּיכִּי.
+  - speaker: user
+    text:
+      ar: كيف بدّك القهوة؟ سادة؟
+      heTranslit: כִּיף בִּדַּכּ אִלְאַהְוֶה? סַאדֶה?
+    userTask: tile_build
+    distractors:
+    - وين
+    - ليش
+    - شاي
+    hintHe: שאלו אותו איך הוא רוצה את הקפה, ואם בלי סוכר
+  - speaker: karim
+    text:
+      ar: لأ، ع الريحة. شكرا!
+      heTranslit: לַאא, עַ רִּיחַה. שֻכְּרַן!
+  - speaker: user
+    text:
+      ar: تمام! فنجان قهوة ع الريحة.
+      heTranslit: תַמַאם! פִנְג'ַאן אַהְוֶה עַ רִּיחַה.
+    userTask: speak
+    hintHe: 'אמרו "בסדר!", וחזרו על ההזמנה: ספל קפה עם טיפת סוכר'
+- kind: say_he_to_ar
+  promptHe: אני רוצה לשתות קפה עם חלב
+  target:
+    ar: بدّي أشرب قهوة مع حليب
+    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיב
+- kind: listen_type
+  audio: c.3a_rriha
+  answers:
+  - ع الريحة
