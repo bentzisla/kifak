@@ -37,7 +37,7 @@ About 2,400 clips, roughly 35,000 characters for one take each.
 
 ## 5. What silently puts a line back on Azure
 
-Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8, historical): the key is `fnv1a64(voice|ttsText)` from `heTranslit`, so editing a line's `heTranslit` or voice makes a new key that `pnpm tts:generate` fills with Azure, and `--prune` deletes the ElevenLabs file; the `--revoice-*` flags overwrite existing keys with Azure. After such an edit, generate the line again and copy it in.
+Same rules as the Sofelia clips (`2026-10-sofelia-tts.md` §8, historical): the key is `fnv1a64(voice|ttsText)` from `heTranslit`, so editing a line's `heTranslit` or voice makes a new key that `pnpm tts:generate` fills with Azure (before u25; from u25 on it stays silent and the test gate fails). Since 2026-10-20 `--prune` and the `--revoice-*` flags leave applied keys alone, and the run lists the keys of moved units that are in no applied list. After such an edit, generate the line again and copy it in.
 
 ## 6. Unit 17 with Eleven v4 (2026-10-14)
 
@@ -99,7 +99,7 @@ Not done, in the order Ben set (Section 3 first, u21-u24, then back):
 3. **Open lines that kept Azure** (one more spelling each, then give up): `أم` with `أُمْ` (7 lines in u23), `بدّك` / `بدِّك` (u23 l78-79), `كان بيشتغل` (u22), `كان الاجتماع ساعتين؟` (u22, `الاجتماع` "-hu"), `ولونها` (u21), `شفنا السوق…` (u18), the three u17 lines (`هم كتبوا`, `سميرة كتبت رسالة`, `طبخت غدا. وشربت قهوة.`). The keys are the lines of each unit's `lines.json` that are missing from its applied list.
 4. **Re-check u17-u19 for -e endings**: they were made before `--imala` existed, so most final ة the course reads -e were probably said -a and not marked. Remake only the lines whose text changes under the current rules (same diff method as item 1) and give Ben a short `mark` page.
 5. **u15.l5** still plays the v3 pilot clips; redo with v4 when Section 2 is moved.
-6. **ADR 0015**: accepted and merged 2026-10-15. Still to build: its §5 pending report and §6 safeguards (`tts:generate` listing moved-unit keys missing from an applied list; `--revoice-*` skipping applied keys). The step-down rule's numbers so far (first-take marks: u17 3-14%, u18 5%, u19 4%, u21 high until `--imala`, u22 15%, u23 15% notes).
+6. **ADR 0015**: accepted and merged 2026-10-15. Its §5 pending report and §6 safeguards were built on 2026-10-20 with `apply.mjs` and the u25+ ElevenLabs-only rule (`tools/tts-eleven/README.md`). The step-down rule's numbers so far (first-take marks: u17 3-14%, u18 5%, u19 4%, u21 high until `--imala`, u22 15%, u23 15% notes).
 7. **Sections 0-2** after Section 3, if Ben wants (ADR 0015 §5).
 8. **Known, not addressed**: a pause after a name or `أنا` at the start of a line (u19, u21, u23); question intonation once needed `؟؟`.
 
