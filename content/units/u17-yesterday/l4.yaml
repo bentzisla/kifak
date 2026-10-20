@@ -89,7 +89,7 @@ exercises:
   - طبخت
   - حمص
 - kind: speak
-  promptHe: אמרו בקול שכרים אכל חומוס.
+  promptHe: "אמרו בקול: כרים אכל חומוס."
   target:
     ar: كريم أكل حمص
     heTranslit: כַּרִים אַכַל חֻמֻּצ

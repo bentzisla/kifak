@@ -112,7 +112,7 @@ exercises:
   - رحت
   - مبارح
 - kind: speak
-  promptHe: שאלו גבר מה הוא עשה אתמול.
+  promptHe: "שאלו גבר: מה עשית אתמול?"
   target:
     ar: شو عملت مبارح؟
     heTranslit: שוּ עְמִלְת מְבַּארֵח?

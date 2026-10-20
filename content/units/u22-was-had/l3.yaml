@@ -109,7 +109,7 @@ exercises:
   target:
     ar: زمان كنت بشتغل هون.
     heTranslit: זַמַאן כֻּנְת בַּשְׁתְעֵ'ל הוֹן.
-  promptHe: אמרו שפעם הייתם עובדים כאן.
+  promptHe: "אמרו בקול: פעם הייתי {עובד|עובדת} כאן."
 - kind: speak_respond
   questionAudio:
     ar: كنت بتشتغل هون زمان؟ / كنتي بتشتغلي هون زمان؟

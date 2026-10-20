@@ -127,7 +127,7 @@ exercises:
   - كبير
   - زغير
 - kind: speak
-  promptHe: שאלו איך הוא נראה (מדברים על גבר).
+  promptHe: "שאלו בקול (על גבר): איך הוא נראה?"
   target:
     ar: شو شكلو؟
     heTranslit: שוּ שַכְּלוֹ?

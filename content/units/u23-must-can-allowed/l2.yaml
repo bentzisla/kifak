@@ -126,7 +126,7 @@ exercises:
   target: &a2
     ar: بقدر أجي بكرا.
     heTranslit: בַּאְדַר אַגִ'י בֻּכְּרַא.
-  promptHe: אמרו בקול שאתם {יכולים|יכולות} לבוא מחר.
+  promptHe: "אמרו בקול: אני {יכול|יכולה} לבוא מחר."
 - kind: speak_respond
   questionAudio:
     ar: بتقدر تيجي الحد؟ / بتقدري تيجي الحد؟

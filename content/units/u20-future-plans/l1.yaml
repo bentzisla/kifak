@@ -133,7 +133,7 @@ exercises:
   - أسبح
   - مبارح
 - kind: speak
-  promptHe: שאלו גבר מה הוא יעשה מחר.
+  promptHe: "שאלו גבר: מה תעשה מחר?"
   target:
     ar: شو رح تعمل بكرا؟
     heTranslit: שוּ רַח תִעְמַל בֻּכְּרַא?

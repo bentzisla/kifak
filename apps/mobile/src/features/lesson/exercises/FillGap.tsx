@@ -8,6 +8,7 @@ import { ChoiceList } from '../components/ChoiceList';
 import { rowFromRight } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { GlossableHebrew, GlossWord } from '../components/WordGloss';
+import { gapTranslit } from '../gapTranslit';
 import { lexiconTranslit, words } from '../text';
 import type { ExerciseProps } from '../types';
 
@@ -19,6 +20,7 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
   const sentence = resolveGender(exercise.sentence, gender);
   const ws = words(sentence.ar);
   const pickedText = picked !== undefined ? exercise.options[picked] : undefined;
+  const translit = showTranslit ? gapTranslit(sentence.ar, sentence.heTranslit, exercise.gapIndex) : undefined;
 
   return (
     <View style={styles.wrap}>
@@ -44,9 +46,9 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
           ),
         )}
       </View>
-      {showTranslit && (
-        <AppText variant="trM" color="textSecondary" style={{ textAlign: 'center' }}>
-          {sentence.heTranslit}
+      {translit !== undefined && (
+        <AppText variant="trM" color="textSecondary" style={{ textAlign: 'center' }} testID="fill-gap-translit">
+          {translit}
         </AppText>
       )}
       <ChoiceList

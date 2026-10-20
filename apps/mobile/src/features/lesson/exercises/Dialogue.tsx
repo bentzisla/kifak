@@ -30,7 +30,8 @@ type Colors = ReturnType<typeof useTheme>['theme']['colors'];
  * dialogue: a chat. Each speaker has a name and avatar; successive characters sit on opposite sides so a
  * story is not one person the whole way. Character lines type, then play, and stay until "הבא" (`dialogue-next`).
  * Learner `userTask` lines wait for select / tiles / speak. Each user line gets in-bubble ✓/✗ and also stays
- * until "הבא": nothing moves on by itself, and only the button advances (a tap on a bubble is for reading it).
+ * until "הבא": nothing moves on by itself, and only the button advances (a tap on a bubble is for reading it). A speak line
+ * skipped because the learner cannot speak now shows its text and waits for "הבא" like any other line.
  * The whole dialogue is graded once at the end.
  */
 export function Dialogue({
@@ -67,7 +68,6 @@ export function Dialogue({
   const [misses, setMisses] = useState<Record<number, number>>({});
   const reported = useRef(false);
   const showNow = useRef<() => void>(() => undefined);
-  const skipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const characterOf = (speaker: string) => course.characters.find((ch) => ch.id === speaker);
   const speakerGenderOf = (speaker: string): 'm' | 'f' | undefined => {
@@ -137,12 +137,12 @@ export function Dialogue({
   const onNext = () => {
     if (!line) return;
     if (isTask) {
-      if (results[cur] !== undefined && results[cur] !== 'skipped') advance();
+      if (results[cur] !== undefined) advance();
     } else if (phase === 'typing') showNow.current();
     else advance();
   };
 
-  const nextShown = !!line && !isDone && (!isTask || (results[cur] !== undefined && results[cur] !== 'skipped'));
+  const nextShown = !!line && !isDone && (!isTask || results[cur] !== undefined);
   useExerciseFooter(setFooter, nextShown ? { label: 'הבא', testID: 'dialogue-next' } : null, onNext);
 
   useEffect(() => {
@@ -179,10 +179,6 @@ export function Dialogue({
     const retried = firstResults.current[index] !== res;
     setResults((r) => ({ ...r, [index]: skipped ? 'skipped' : firstResults.current[index]! }));
     if (!skipped) (retried ? lightHaptic : res.verdict === 'wrong' ? wrongHaptic : correctHaptic)();
-    if (skipped) {
-      if (skipTimer.current) clearTimeout(skipTimer.current);
-      skipTimer.current = setTimeout(advance, 300);
-    }
   };
   /** "הצגת התשובה" after a miss: the line is done as the first attempt graded it, and the correct answer shows in its bubble. */
   const giveUp = () => {
@@ -190,14 +186,6 @@ export function Dialogue({
     const first = firstResults.current[index];
     if (first) setResults((r) => ({ ...r, [index]: first }));
   };
-
-  // Leaving the exercise cancels a pending advance (it would otherwise run after the next screen's clip started).
-  useEffect(
-    () => () => {
-      if (skipTimer.current) clearTimeout(skipTimer.current);
-    },
-    [],
-  );
 
   useEffect(() => {
     if (isTask && line?.userTask === 'speak' && skipSpeaking && results[cur] === undefined) {
@@ -401,6 +389,11 @@ function Turn({
       {verdict && (
         <AppText variant="heSmall" style={{ color: verdict === 'wrong' ? colors.error : colors.success }}>
           {verdict === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
+        </AppText>
+      )}
+      {result === 'skipped' && (
+        <AppText variant="heSmall" color="textSecondary" testID={`dialogue-skipped-${index}`}>
+          דילגתם על הדיבור
         </AppText>
       )}
     </View>

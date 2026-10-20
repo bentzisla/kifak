@@ -96,7 +96,7 @@ exercises:
   - إيميل
   - برنامج
 - kind: speak
-  promptHe: אמרו בקול שהם כתבו.
+  promptHe: "אמרו בקול: הם כתבו."
   target:
     ar: هم كتبوا
     heTranslit: הֻמֶּה כַּתַבּוּ

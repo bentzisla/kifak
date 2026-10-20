@@ -120,7 +120,7 @@ exercises:
   - حيفا
   - عكّا
 - kind: speak
-  promptHe: מדברים עם גבר. אמרו בקול ושאלו אותו לאן הלך.
+  promptHe: "שאלו גבר: לאן הלכת?"
   target:
     ar: وين رحت؟
     heTranslit: וֵין רֻחְת?

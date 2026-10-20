@@ -105,7 +105,7 @@ exercises:
   - رحت
   - إجا
 - kind: speak
-  promptHe: אמרו בקול שעוד לא אכלתם.
+  promptHe: "אמרו בקול: עוד לא אכלתי."
   target: *a1
 - kind: speak_respond
   questionAudio:

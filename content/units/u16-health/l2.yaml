@@ -92,7 +92,7 @@ exercises:
   answer: 1
   explainHe: "יד נקבה: {ar:بتوجعني}. ראש זכר: {ar:بوجعني}."
 - kind: speak
-  promptHe: אמרו שהראש כואב לכם.
+  promptHe: "אמרו בקול: הראש כואב לי."
   target:
     ar: راسي بوجعني
     heTranslit: רַאסִי בּוֹגַ'עְנִי

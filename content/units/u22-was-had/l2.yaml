@@ -95,7 +95,7 @@ exercises:
   - מַא כַּאן עִנְדִי וַאְת
 - kind: speak
   target: *a2
-  promptHe: אמרו שהייתה לכם ישיבה בבוקר.
+  promptHe: "אמרו בקול: הייתה לי ישיבה בבוקר."
 - kind: speak_respond
   questionAudio:
     ar: كان عندك وقت مبارح؟ / كان عندِك وقت مبارح؟

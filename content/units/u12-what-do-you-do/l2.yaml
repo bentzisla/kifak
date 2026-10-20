@@ -102,7 +102,7 @@ exercises:
       heTranslit: מַא בַּעְרֵף
     he: אני לא יודע
 - kind: speak
-  promptHe: אמרו שאתם מדברים קצת ערבית
+  promptHe: "אמרו בקול: אני {מדבר|מדברת} קצת ערבית."
   target:
     ar: بحكي عربيّ شوي
     heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ

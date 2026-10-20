@@ -94,7 +94,7 @@ exercises:
     ar: بحبّ الحمّص كتير
     heTranslit: בַּחִבּ אִלְחֻמֻּצ כְּתִיר
 - kind: speak
-  promptHe: אמרו שאתם עושים ספורט
+  promptHe: "אמרו בקול: אני עושה ספורט."
   target:
     ar: بلعب رياضة
     heTranslit: בִּלְעַב רִיַאצַ'ה
