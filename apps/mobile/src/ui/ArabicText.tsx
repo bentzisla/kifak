@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, TextProps, StyleSheet } from 'react-native';
 import { useAppStore } from '@/data';
-import { arabicFaceScale } from './fonts';
 import { useTheme } from './theme';
 import { type, space } from './tokens';
 
@@ -93,7 +92,7 @@ export function ArabicText({
   ...props
 }: ArabicTextProps) {
   const { theme } = useTheme();
-  const scale = useAppStore((s) => s.prefs.arabicScale) * arabicFaceScale();
+  const scale = useAppStore((s) => s.prefs.arabicScale);
 
   // Select text based on gender
   let text = inputText;

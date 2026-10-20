@@ -4,7 +4,7 @@ import { createContext, useContext, useId, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Button, Icon, arabicFaceScale, fonts, radius, space, type, useTheme } from '@/ui';
+import { AppText, Button, Icon, fonts, radius, space, type, useTheme } from '@/ui';
 
 import { isGlossActive, type GlossPlace } from '../glossHint';
 import { hebrewGlossParts } from '../glossParts';
@@ -246,7 +246,7 @@ export function GlossableArabic({
 }) {
   const { theme } = useTheme();
   const group = useId();
-  const scale = useAppStore((s) => s.prefs.arabicScale) * arabicFaceScale();
+  const scale = useAppStore((s) => s.prefs.arabicScale);
   const base = type[sizeKey[size]];
   const fontSize = base.fontSize * scale;
   const lineHeight = base.lineHeight * scale;
