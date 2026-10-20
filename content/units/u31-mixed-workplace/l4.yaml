@@ -1,0 +1,138 @@
+id: u31.l4
+type: grammar
+newItems:
+- g.bidd_need
+- c.maw3ed_eltasleem
+- w.la7add
+- f.laazem_nsallim_X
+- c.mit2akhkhreen
+- f.mumkin_n2ajjil_X
+- c.3al_waat
+reviewItems:
+- w.biddo
+- w.biddha
+- f.biddi_X
+- w.waat
+- w.elkhamis
+- w.bukra
+- w.laazem
+- w.mumkin
+- c.wala_yhimmak
+- w.ijtimaa3
+- w.taqreer
+- w.bisur3a
+- w.emta
+- w.shway
+exercises:
+- kind: intro_card
+  item: g.bidd_need
+- kind: grammar_tip
+- kind: fill_gap
+  sentence:
+    ar: التقرير بدّو وقت.
+    heTranslit: אִתַּאְרִיר בִּדּוֹ וַאְת.
+  gapIndex: 1
+  options:
+  - بدّها
+  - بدّو
+  - بدّي
+  answer: 1
+  meaningHe: הדוח צריך זמן.
+  explainHe: "{ar:تقرير} הוא זכר, ולכן אומרים {ar:بدّو}. על עמוד ({ar:صفحة}) אומרים {ar:بدّها}."
+- kind: intro_card
+  item: c.maw3ed_eltasleem
+- kind: intro_card
+  item: w.la7add
+- kind: intro_card
+  item: f.laazem_nsallim_X
+- kind: tip_card
+  titleHe: מועד ההגשה
+  bodyHe: |-
+    {ar:موعد التسليم} = מועד ההגשה. בעבודה מעורבת שומעים גם {b:דדליין}.
+    {ar:لحدّ} = עד: {ar:لحدّ يوم الخميس} = עד יום חמישי.
+    {ar:لازم نسلّم} = אנחנו צריכים להגיש.
+  examples:
+  - ar: لازم نسلّم التقرير لحدّ يوم الخميس.
+    heTranslit: לַאזִם נְסַלֵּם אִתַּאְרִיר לַחַדּ יוֹם אִלְח'ַמִיס.
+- kind: listen_select
+  prompt:
+    ar: موعد التسليم يوم الخميس.
+    heTranslit: מַוְעֵד אִתַּסְלִים יוֹם אִלְח'ַמִיס.
+  options:
+  - מועד ההגשה ביום חמישי.
+  - הישיבה ביום חמישי.
+  - ההגשה הייתה ביום חמישי.
+  - ביום חמישי אין עבודה.
+  answer: 0
+- kind: intro_card
+  item: c.mit2akhkhreen
+- kind: intro_card
+  item: f.mumkin_n2ajjil_X
+- kind: intro_card
+  item: c.3al_waat
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: موعد التسليم
+      heTranslit: מַוְעֵד אִתַּסְלִים
+    he: מועד ההגשה
+  - ar:
+      ar: لحدّ
+      heTranslit: לַחַדּ
+    he: עד
+  - ar:
+      ar: متأخّرين
+      heTranslit: מִתְאַחְּ'רִין
+    he: מאחרים
+  - ar:
+      ar: ع الوقت
+      heTranslit: עַ לְוַאְת
+    he: בזמן
+  - ar:
+      ar: بسرعة
+      heTranslit: בְּסֻרְעַה
+    he: מהר
+- kind: tile_build
+  promptHe: אנחנו קצת מאחרים. אפשר לדחות את ההגשה?
+  answer:
+    ar: إحنا متأخّرين شوي. ممكن نأجّل التسليم؟
+    heTranslit: אִחְנַא מִתְאַחְּ'רִין שְוַיּ. מֻמְכִּן נְאַגֵּ'ל אִתַּסְלִים?
+  distractors:
+  - مبارح
+  - جاهز
+  - ولّا
+- kind: type_ar
+  promptHe: עד יום חמישי
+  answers:
+  - لحدّ يوم الخميس
+  - لحدّ الخميس
+  answersTranslit:
+  - לַחַדּ יוֹם אִלְח'ַמִיס
+  - לַחַדּ אִלְח'ַמִיס
+- kind: say_he_to_ar
+  promptHe: אנחנו צריכים להגיש את הדוח עד יום חמישי
+  target:
+    ar: لازم نسلّم التقرير لحدّ يوم الخميس.
+    heTranslit: לַאזִם נְסַלֵּם אִתַּאְרִיר לַחַדּ יוֹם אִלְח'ַמִיס.
+- kind: say_he_to_ar
+  promptHe: אנחנו צריכים להגיש בזמן
+  target:
+    ar: لازم نسلّم ع الوقت.
+    heTranslit: לַאזִם נְסַלֵּם עַ לְוַאְת.
+- kind: say_he_to_ar
+  promptHe: היום {אני צריך|אני צריכה} לעבוד
+  target:
+    ar: اليوم لازم أشتغل.
+    heTranslit: אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى موعد التسليم؟
+    heTranslit: אֵימְתַא מַוְעֵד אִתַּסְלִים?
+  expected:
+  - ar: لحدّ يوم الخميس.
+    heTranslit: לַחַדּ יוֹם אִלְח'ַמִיס.
+  - ar: يوم الخميس.
+    heTranslit: יוֹם אִלְח'ַמִיס.
+  - ar: موعد التسليم يوم الخميس.
+    heTranslit: מַוְעֵד אִתַּסְלִים יוֹם אִלְח'ַמִיס.
+  promptHe: "שואלים אותך מתי מועד ההגשה. {ענה|עני} בקול: עד יום חמישי."

@@ -145,6 +145,7 @@ sections:
     titleHe: ביטויים וסלנג נפוץ
   - id: u31
     titleHe: מקום עבודה מעורב
+    dir: u31-mixed-workplace
   - id: u32
     titleHe: בתי חולים ומרפאות
 - id: 5
