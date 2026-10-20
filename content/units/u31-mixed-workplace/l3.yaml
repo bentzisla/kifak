@@ -1,0 +1,167 @@
+id: u31.l3
+type: listening
+newItems:
+- w.mumtaz
+- c.brafo_3aleek
+- w.mulahazat
+- c.bidha_ta3deel
+- w.safha
+- c.zabbit
+- c.mish_zaabet
+reviewItems:
+- w.mneeh
+- w.kteer
+- c.ya3teek_el3afye
+- c.allah_y3afeek
+- w.taqreer
+- c.awwal_shi
+- c.shuft
+- c.yislamo
+- w.taweel
+- w.imeel
+- c.katabt
+- w.bas
+exercises:
+- kind: intro_card
+  item: w.mumtaz
+- kind: intro_card
+  item: c.brafo_3aleek
+- kind: tip_card
+  titleHe: "משוב: מילים טובות"
+  bodyHe: |-
+    על עבודה טובה אומרים:
+    - {ar:منيح كتير} = טוב מאוד
+    - {ar:ممتاز} = מצוין
+    - {ar:برافو عليك} = כל הכבוד לך, ולאישה {ar:برافو عليكِ}
+    "בראבו" כמו בעברית!
+    ולמי שעבד קשה, כמו שכבר למדנו: {ar:يعطيك العافية}.
+  examples:
+  - ar: ممتاز! برافو عليك.
+    heTranslit: מֻמְתַאז! בְּרַאפוֹ עַלֵיכּ.
+- kind: listen_select
+  prompt: w.mumtaz
+  options:
+  - מצוין
+  - לא בסדר
+  - עוד לא
+  - מהר
+  answer: 0
+- kind: intro_card
+  item: w.mulahazat
+- kind: intro_card
+  item: c.bidha_ta3deel
+- kind: intro_card
+  item: w.safha
+- kind: tip_card
+  titleHe: הערה בנימוס
+  bodyHe: |-
+    קודם אומרים משהו טוב, ורק אחר כך את ההערה:
+    {ar:التقرير منيح كتير، بس عندي ملاحظات.}
+    {ar:بدّها تعديل} פירושו "צריך לתקן אותה", מילולית "היא רוצה תיקון".
+    {ar:أوّل صفحة بدّها تعديل} = העמוד הראשון צריך תיקון.
+  examples:
+  - ar: التقرير منيح كتير، بس عندي ملاحظات.
+    heTranslit: אִתַּאְרִיר מְנִיח כְּתִיר, בַּס עִנְדִי מֻלַאחַטַ'את.
+- kind: listen_select
+  prompt:
+    ar: التقرير منيح كتير، بس عندي ملاحظات.
+    heTranslit: אִתַּאְרִיר מְנִיח כְּתִיר, בַּס עִנְדִי מֻלַאחַטַ'את.
+  options:
+  - הדוח טוב מאוד, אבל יש לי הערות.
+  - הדוח לא טוב, ואין לי הערות.
+  - הדוח מוכן, ואין צורך לתקן.
+  - עוד לא כתבתי את הדוח.
+  answer: 0
+- kind: intro_card
+  item: c.zabbit
+- kind: intro_card
+  item: c.mish_zaabet
+- kind: tile_build
+  promptHe: העמוד הראשון צריך תיקון.
+  answer:
+    ar: أوّل صفحة بدّها تعديل.
+    heTranslit: אַוַּל צַפְחַה בִּדְּהַא תַעְדִיל.
+  distractors:
+  - جاهز
+  - مبارح
+  - ولّا
+- kind: listen_type
+  audio: c.bidha_ta3deel
+  answers:
+  - بدّها تعديل
+- kind: say_he_to_ar
+  promptHe: מצוין! כל הכבוד לך (מדברים עם כרים)
+  target:
+    ar: ممتاز! برافو عليك.
+    heTranslit: מֻמְתַאז! בְּרַאפוֹ עַלֵיכּ.
+- kind: say_he_to_ar
+  promptHe: יש לי הערות על הדוח
+  target:
+    ar: عندي ملاحظات على التقرير.
+    heTranslit: עִנְדִי מֻלַאחַטַ'את עַלַא אִתַּאְרִיר.
+- kind: say_he_to_ar
+  promptHe: אני כתבתי אימייל
+  target:
+    ar: أنا كتبت إيميل
+    heTranslit: אַנַא כַּתַבְּת אִימֵיל
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: مرحبا! شفت التقرير؟ / مرحبا! شفتي التقرير؟
+      heTranslit: מַרְחַבַּא! שֻפְת אִתַּאְרִיר? / מַרְחַבַּא! שֻפְתִי אִתַּאְרִיר?
+      byGender:
+        m:
+          ar: مرحبا! شفت التقرير؟
+          heTranslit: מַרְחַבַּא! שֻפְת אִתַּאְרִיר?
+        f:
+          ar: مرحبا! شفتي التقرير؟
+          heTranslit: מַרְחַבַּא! שֻפְתִי אִתַּאְרִיר?
+  - speaker: user
+    text:
+      ar: آه، شفت التقرير. منيح كتير!
+      heTranslit: אַהּ, שֻפְת אִתַּאְרִיר. מְנִיח כְּתִיר!
+    userTask: speak
+    hintHe: אמרו שראיתם את הדוח, ושהוא טוב מאוד
+  - speaker: karim
+    text:
+      ar: يسلمو! في ملاحظات؟
+      heTranslit: יִסְלַמוּ! פִי מֻלַאחַטַ'את?
+  - speaker: user
+    text:
+      ar: آه، أوّل صفحة بدّها تعديل.
+      heTranslit: אַהּ, אַוַּל צַפְחַה בִּדְּהַא תַעְדִיל.
+    userTask: tile_build
+    distractors:
+    - جاهز
+    - مبارح
+    - ممتاز
+    hintHe: "אמרו שכן: העמוד הראשון צריך תיקון"
+  - speaker: karim
+    text:
+      ar: ليش؟ شو مش زابط؟
+      heTranslit: לֵיש? שוּ מִש זַאבֵּט?
+  - speaker: user
+    text:
+      ar: الصفحة طويلة كتير.
+      heTranslit: אִצַּפְחַה טַוִילֶה כְּתִיר.
+    userTask: select
+    options:
+    - ar: الصفحة طويلة كتير.
+      heTranslit: אִצַּפְחַה טַוִילֶה כְּתִיר.
+    - ar: التقرير ممتاز.
+      heTranslit: אִתַּאְרִיר מֻמְתַאז.
+    - ar: ما في ملاحظات.
+      heTranslit: מַא פִי מֻלַאחַטַ'את.
+    answer: 0
+    hintHe: הסבירו לכרים שהעמוד ארוך מדי
+  - speaker: karim
+    text:
+      ar: تمام، بزبّط الصفحة هلّق.
+      heTranslit: תַמַאם, בְּזַבֵּט אִצַּפְחַה הַלַּא.
+  - speaker: user
+    text:
+      ar: يعطيك العافية يا كريم!
+      heTranslit: יַעְטִיכּ אִלְעַאפְיֶה יַא כַּרִים!
+    userTask: speak
+    hintHe: אמרו לכרים יישר כוח על העבודה

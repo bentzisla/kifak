@@ -53,3 +53,9 @@ characters:
   gender: m
   voiceId: majd
   descriptionHe: נער בן 17 מנצרת, בן הדוד של סמירה. סלנג, רשתות וים.
+- id: rana
+  nameAr: رنا
+  nameHe: רנא
+  gender: f
+  voiceId: rana
+  descriptionHe: מנהלת הצוות של כרים בחברת ההייטק בחיפה, בת 38, ישירה ומעודדת. עבודה, ישיבות ומשוב.
