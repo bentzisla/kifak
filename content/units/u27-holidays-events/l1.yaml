@@ -1,0 +1,121 @@
+id: u27.l1
+type: intro
+newItems:
+- w.3eed
+- c.kull_3aam_w_intu_bkheer
+- w.intu
+- c.w_inta_bkheer
+- c.3eed_sa3eed
+- w.jiraan
+- w.hdiyye
+reviewItems:
+- w.sana
+- c.hay_ilkum
+- c.yislamo
+- c.allah_ysalmak
+- w.bayt
+- w.ya
+- c.kull_yom
+- w.kteer
+exercises:
+- kind: intro_card
+  item: w.3eed
+- kind: intro_card
+  item: c.kull_3aam_w_intu_bkheer
+- kind: intro_card
+  item: w.intu
+- kind: tip_card
+  titleHe: "חג שמח: {ar:كلّ عام وإنتو بخير}"
+  bodyHe: |-
+    בעברית אומרים "חג שמח".
+    בערבית יש גם {ar:عيد سعيد}, אבל בדיבור שומעים בעיקר {ar:كلّ عام وإنتو بخير}: "כל שנה ואתם בטוב".
+    {ar:إنتو} = אתם או אתן.
+    זו ברכה לכל חג: עיד, חג המולד, יום הולדת, וגם החגים שלך.
+    עונים {ar:وإنتَ بخير}, ולאישה {ar:وإنتِ بخير}.
+  examples:
+  - ar: كلّ عام وإنتو بخير! وإنتَ بخير!
+    heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר! וּאִנְתַ בִּח'ֵיר!
+- kind: intro_card
+  item: c.w_inta_bkheer
+- kind: listen_select
+  prompt: c.kull_3aam_w_intu_bkheer
+  options:
+  - מזל טוב
+  - חג שמח (לכל חג)
+  - בהצלחה
+  - לילה טוב
+  answer: 1
+- kind: what_would_you_say
+  situationHe: לפני ראש השנה כרים, שעובד איתך, אומר לך {ar:كلّ عام وإنتو بخير}. מה {תענה|תעני} לו?
+  options:
+  - ar: صباح النور!
+    heTranslit: צַבַּאח אִנּוּר!
+  - ar: على قلبك!
+    heTranslit: עַלַא אַלְבַּכּ!
+  - ar: وإنتَ بخير!
+    heTranslit: וּאִנְתַ בִּח'ֵיר!
+  - ar: الله يعافيك!
+    heTranslit: אַלְלַה יְעַאפִיכּ!
+  answer: 2
+  explainHe: על {ar:كلّ عام وإنتو بخير} עונים {ar:وإنتَ بخير}, ולאישה {ar:وإنتِ بخير}. הברכה מתאימה גם לחגים שלך.
+- kind: intro_card
+  item: c.3eed_sa3eed
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عيد
+      heTranslit: עִיד
+    he: חג
+  - ar:
+      ar: إنتو
+      heTranslit: אִנְתוּ
+    he: אתם
+  - ar:
+      ar: عيد سعيد
+      heTranslit: עִיד סַעִיד
+    he: חג שמח
+  - ar:
+      ar: وإنتَ بخير
+      heTranslit: וּאִנְתַ בִּח'ֵיר
+    he: גם לך (תשובה)
+  - ar:
+      ar: سنة
+      heTranslit: סַנֶה
+    he: שנה
+- kind: intro_card
+  item: w.jiraan
+- kind: intro_card
+  item: w.hdiyye
+- kind: translate_select
+  promptHe: יש לי מתנה לשכנים.
+  options:
+  - ar: الجيران في البيت.
+    heTranslit: אִלְגִ'ירַאן פִי אִלְבֵּית.
+  - ar: ما عندي هديّة للجيران.
+    heTranslit: מַא עִנְדִי הַדִיֶּה לַלְגִ'ירַאן.
+  - ar: عندي هديّة للجيران.
+    heTranslit: עִנְדִי הַדִיֶּה לַלְגִ'ירַאן.
+  - ar: عندي هديّة لأخوي.
+    heTranslit: עִנְדִי הַדִיֶּה לַאַח'וּי.
+  answer: 2
+- kind: tile_build
+  promptHe: זה בשבילכם. חג שמח!
+  answer:
+    ar: هاي إلكم. كلّ عام وإنتو بخير!
+    heTranslit: הַאי אִלְכֻּם. כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר!
+  distractors:
+  - مبارح
+  - عندي
+- kind: listen_type
+  audio:
+    ar: وإنتِ بخير
+    heTranslit: וּאִנְתִ בִּח'ֵיר
+  answers:
+  - وإنتِ بخير
+  answersTranslit:
+  - וּאִנְתִ בִּח'ֵיר
+- kind: speak
+  target:
+    ar: كلّ عام وإنتو بخير!
+    heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר!
+  promptHe: "אמרו בקול לשכנים שלכם: חג שמח!"

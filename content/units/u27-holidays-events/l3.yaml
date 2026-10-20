@@ -1,0 +1,142 @@
+id: u27.l3
+type: listening
+newItems:
+- c.3eed_elmilad
+- c.3eed_milad
+- c.3eed_elfis7
+- w.kneese
+- w.jaame3
+- c.3eed_eladha
+- w.ma3mool
+reviewItems:
+- w.nasra
+- w.naas
+- w.kteer
+- w.jamb
+- c.kunt
+- w.axuuy
+- c.kull_3aam_w_intu_bkheer
+- c.3eed_sa3eed
+- c.3eed_mbaarak
+- c.allah_ybaarik_feek
+- c.3eed_elfitr
+- w.jiraan
+- w.hdiyye
+- w.elyom
+exercises:
+- kind: intro_card
+  item: c.3eed_elmilad
+- kind: intro_card
+  item: c.3eed_milad
+- kind: tip_card
+  titleHe: חג המולד ויום הולדת
+  bodyHe: |-
+    {ar:ميلاد} = לידה, כמו "מולד" ו"ילד" בעברית.
+    - {ar:عيد الميلاد} = חג המולד
+    - {ar:عيد ميلاد} = יום הולדת
+    - {ar:عيد ميلادي} = יום ההולדת שלי
+    ביום הולדת מאחלים {ar:عيد ميلاد سعيد} או {ar:كلّ عام وإنتو بخير}.
+  examples:
+  - ar: اليوم عيد ميلادي!
+    heTranslit: אִלְיוֹם עִיד מִילַאדִי!
+- kind: listen_select
+  prompt:
+    ar: اليوم عيد ميلادي!
+    heTranslit: אִלְיוֹם עִיד מִילַאדִי!
+  options:
+  - היום חג המולד!
+  - היום יום ההולדת שלי!
+  - מחר יום ההולדת שלי!
+  - היום עיד!
+  answer: 1
+- kind: intro_card
+  item: c.3eed_elfis7
+- kind: intro_card
+  item: w.kneese
+- kind: intro_card
+  item: w.jaame3
+- kind: listen_select
+  prompt:
+    ar: في عيد الميلاد في ناس كتير في الكنيسة.
+    heTranslit: פִי עִיד אִלְמִילַאד פִי נַאס כְּתִיר פִי אִלְכְּנִיסֶה.
+  options:
+  - ביום ההולדת יש הרבה אנשים בבית
+  - בעיד יש הרבה אנשים במסגד
+  - בחג המולד יש הרבה אנשים בכנסייה
+  - בחג המולד אין אנשים בכנסייה
+  answer: 2
+- kind: intro_card
+  item: c.3eed_eladha
+- kind: intro_card
+  item: w.ma3mool
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عيد الفطر
+      heTranslit: עִיד אִלְפִטְר
+    he: החג בסוף רמדאן
+  - ar:
+      ar: عيد الأضحى
+      heTranslit: עִיד אִלְאַצְ'חַא
+    he: חג הקורבן
+  - ar:
+      ar: عيد الميلاد
+      heTranslit: עִיד אִלְמִילַאד
+    he: חג המולד
+  - ar:
+      ar: عيد الفصح
+      heTranslit: עִיד אִלְפִצְח
+    he: פסחא
+  - ar:
+      ar: عيد ميلاد
+      heTranslit: עִיד מִילַאד
+    he: יום הולדת
+  explainHe: '{ar:فصح} הוא אותו שורש כמו "פסח": גם פסח היהודי נקרא בערבית {ar:عيد الفصح}.'
+- kind: listen_type
+  audio:
+    ar: عيد ميلاد سعيد!
+    heTranslit: עִיד מִילַאד סַעִיד!
+  answers:
+  - عيد ميلاد سعيد
+  answersTranslit:
+  - עִיד מִילַאד סַעִיד
+- kind: say_he_to_ar
+  promptHe: בחג יש הרבה מעמול.
+  target:
+    ar: في العيد في معمول كتير.
+    heTranslit: פִי אִלְעִיד פִי מַעְמוּל כְּתִיר.
+- kind: what_would_you_say
+  situationHe: בעיד אל-אדחא השכן שלך נותן לך מעמול ואומר {ar:عيد مبارك}. מה {תענה|תעני} לו?
+  options:
+  - ar: الله أكرم!
+    heTranslit: אַלְלַה אַכְרַם!
+  - ar: الله يبارك فيك!
+    heTranslit: אַלְלַה יְבַּארִכּ פִיכּ!
+  - ar: عيد ميلاد سعيد!
+    heTranslit: עִיד מִילַאד סַעִיד!
+  - ar: سفرة دايمة!
+    heTranslit: סֻפְרַה דַאיְמֶה!
+  answer: 1
+  explainHe: על {ar:عيد مبارك} עונים {ar:الله يبارك فيك}. {ar:الله أكرم} היא התשובה ל{ar:رمضان كريم}.
+- kind: say_he_to_ar
+  promptHe: הכנסייה ליד המסגד.
+  target:
+    ar: الكنيسة جنب الجامع.
+    heTranslit: אִלְכְּנִיסֶה גַ'נְבּ אִלְגַ'אמֵע.
+- kind: say_he_to_ar
+  promptHe: הייתי עם אחי.
+  target:
+    ar: كنت مع أخوي.
+    heTranslit: כֻּנְת מַע אַח'וּי.
+- kind: speak_respond
+  questionAudio:
+    ar: اليوم عيد ميلادي!
+    heTranslit: אִלְיוֹם עִיד מִילַאדִי!
+  expected:
+  - ar: عيد ميلاد سعيد!
+    heTranslit: עִיד מִילַאד סַעִיד!
+  - ar: عيد ميلاد سعيد يا جودي!
+    heTranslit: עִיד מִילַאד סַעִיד יַא ג'וּדִי!
+  - ar: كلّ عام وإنتِ بخير!
+    heTranslit: כֻּלּ עַאם וּאִנְתִ בִּח'ֵיר!
+  promptHe: ג'ודי אומרת לך שהיום יום ההולדת שלה. {אחל|אחלי} לה יום הולדת שמח (מדברים עם ילדה).

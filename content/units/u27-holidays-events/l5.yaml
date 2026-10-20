@@ -1,0 +1,199 @@
+id: u27.l5
+type: real_life
+newItems:
+- c.itwaffa
+- c.elbaqiyye_b7ayatak
+- c.7ayaatak_elbaaqye
+- c.allah_yir7amo
+- w.3aza
+reviewItems:
+- w.jiddi
+- w.sitti
+- w.immi
+- w.mbareh
+- c.alo
+- c.ma_baqdar
+- c.rah_aji
+- c.rah_arooh
+- w.bukra
+- w.mumkin
+- w.akka
+- w.tayyeb
+- c.yislamo
+- c.allah_ykhalleek
+- f.biddak_X
+- c.wala_ishi
+- c.la_shukran
+- c.yalla
+- c.maa_issalame
+- w.saade
+- f.ahwe_X
+- w.sana
+- c.eljum3a_illi_fatat
+- c.mabrook
+- c.3u2baal_3indak
+- c.kull_3aam_w_intu_bkheer
+exercises:
+- kind: intro_card
+  item: c.itwaffa
+- kind: intro_card
+  item: c.elbaqiyye_b7ayatak
+- kind: intro_card
+  item: c.7ayaatak_elbaaqye
+- kind: tip_card
+  titleHe: "משתתף בצערך: {ar:البقيّة بحياتك}"
+  bodyHe: |-
+    כשמישהו מספר שאדם קרוב לו נפטר, אומרים לו {ar:البقيّة بحياتك}.
+    מילולית: "מה שנשאר מחייו, שיתווסף לחייך".
+    הוא עונה {ar:حياتك الباقية}: "שהחיים יישארו לך".
+    לאישה אומרים {ar:البقيّة بحياتِك}.
+  examples:
+  - ar: البقيّة بحياتك. حياتك الباقية.
+    heTranslit: אִלְבַּאִיֶּה בְּחַיַאתַכּ. חַיַאתַכּ אִלְבַּאאְיֶה.
+- kind: listen_select
+  prompt: c.elbaqiyye_b7ayatak
+  options:
+  - מזל טוב
+  - חג שמח
+  - משתתף בצערך
+  - רפואה שלמה
+  answer: 2
+- kind: intro_card
+  item: c.allah_yir7amo
+- kind: intro_card
+  item: w.3aza
+- kind: tip_card
+  titleHe: "בבית האבלים: {ar:العزا}"
+  bodyHe: |-
+    {ar:العزا} דומה לשבעה: המשפחה יושבת בבית, ובאים לנחם.
+    בדרך כלל יושבים שלושה ימים, אצל מוסלמים ואצל נוצרים.
+    מגישים {ar:قهوة سادة}: קפה מר, בלי סוכר.
+    נכנסים, אומרים {ar:البقيّة بحياتك}, יושבים קצת, שותים קפה והולכים.
+  examples:
+  - ar: البقيّة بحياتك. الله يرحمو.
+    heTranslit: אִלְבַּאִיֶּה בְּחַיַאתַכּ. אַלְלַה יִרְחַמוֹ.
+- kind: what_would_you_say
+  situationHe: "כרים מספר לך: {ar:جدّي توفّى مبارح}. מה {תגיד|תגידי} לו?"
+  options:
+  - ar: مبروك! عقبال عندك.
+    heTranslit: מַבְּרוּכּ! עֻאְבַּאל עִנְדַכּ.
+  - ar: البقيّة بحياتك. الله يرحمو.
+    heTranslit: אִלְבַּאִיֶּה בְּחַיַאתַכּ. אַלְלַה יִרְחַמוֹ.
+  - ar: البقيّة بحياتك. الله يرحمها.
+    heTranslit: אִלְבַּאִיֶּה בְּחַיַאתַכּ. אַלְלַה יִרְחַמְהַא.
+  - ar: كلّ عام وإنتو بخير.
+    heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר.
+  answer: 1
+  explainHe: על גבר שנפטר אומרים {ar:الله يرحمو}, ועל אישה {ar:الله يرحمها}.
+- kind: tile_build
+  promptHe: סבתא שלי נפטרה, זיכרונה לברכה.
+  answer:
+    ar: ستّي توفّت، الله يرحمها.
+    heTranslit: סִתִּי תְוַפַּת, אַלְלַה יִרְחַמְהַא.
+  distractors:
+  - مبروك
+  - عيد
+- kind: say_he_to_ar
+  promptHe: "{משתתף|משתתפת} בצערך. זיכרונה לברכה. (מדברים עם אישה, על אישה)"
+  target:
+    ar: البقيّة بحياتِك. الله يرحمها.
+    heTranslit: אִלְבַּאִיֶּה בְּחַיַאתִכּ. אַלְלַה יִרְחַמְהַא.
+  alsoAccept:
+  - ar: الله يرحمها. البقيّة بحياتِك.
+    heTranslit: אַלְלַה יִרְחַמְהַא. אִלְבַּאִיֶּה בְּחַיַאתִכּ.
+- kind: say_he_to_ar
+  promptHe: אפשר שאבוא מחר?
+  target:
+    ar: ممكن أجي بكرا؟
+    heTranslit: מֻמְכִּן אַגִ'י בֻּכְּרַא?
+- kind: say_he_to_ar
+  promptHe: מחר אלך לבית האבלים.
+  target:
+    ar: بكرا رح أروح على العزا.
+    heTranslit: בֻּכְּרַא רַח אַרוּח עַלַא אִלְעַזַא.
+  alsoAccept:
+  - ar: رح أروح على العزا بكرا.
+    heTranslit: רַח אַרוּח עַלַא אִלְעַזַא בֻּכְּרַא.
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: ألو؟ اليوم ما بقدر أجي. جدّي توفّى مبارح.
+      heTranslit: אַלוֹ? אִלְיוֹם מַא בַּאְדַר אַגִ'י. ג'ִדִּי תְוַפַּא מְבַּארֵח.
+  - speaker: user
+    text:
+      ar: البقيّة بحياتك. الله يرحمو.
+      heTranslit: אִלְבַּאִיֶּה בְּחַיַאתַכּ. אַלְלַה יִרְחַמוֹ.
+    userTask: speak
+    hintHe: הביעו השתתפות בצער ואמרו "זיכרונו לברכה" (מדברים עם גבר, על גבר)
+  - speaker: karim
+    text:
+      ar: حياتك الباقية. العزا في البيت، في عكّا. / حياتِك الباقية. العزا في البيت، في عكّا.
+      heTranslit: חַיַאתַכּ אִלְבַּאאְיֶה. אִלְעַזַא פִי אִלְבֵּית, פִי עַכַּא. / חַיַאתִכּ אִלְבַּאאְיֶה. אִלְעַזַא פִי אִלְבֵּית, פִי עַכַּא.
+      byGender:
+        m:
+          ar: حياتك الباقية. العزا في البيت، في عكّا.
+          heTranslit: חַיַאתַכּ אִלְבַּאאְיֶה. אִלְעַזַא פִי אִלְבֵּית, פִי עַכַּא.
+        f:
+          ar: حياتِك الباقية. العزا في البيت، في عكّا.
+          heTranslit: חַיַאתִכּ אִלְבַּאאְיֶה. אִלְעַזַא פִי אִלְבֵּית, פִי עַכַּא.
+  - speaker: user
+    text:
+      ar: رح أجي على العزا بكرا.
+      heTranslit: רַח אַגִ'י עַלַא אִלְעַזַא בֻּכְּרַא.
+    userTask: tile_build
+    distractors:
+    - مبارح
+    - مبروك
+    hintHe: אמרו לכרים שתבואו מחר לבית האבלים
+  - speaker: karim
+    text:
+      ar: يسلمو. جدّي كان طيّب كتير.
+      heTranslit: יִסְלַמוּ. ג'ִדִּי כַּאן טַיֵּבּ כְּתִיר.
+  - speaker: user
+    text:
+      ar: الله يرحمو.
+      heTranslit: אַלְלַה יִרְחַמוֹ.
+    userTask: select
+    hintHe: "ענו לכרים: זיכרונו לברכה (על גבר)"
+    options:
+    - ar: الله يرحمو.
+      heTranslit: אַלְלַה יִרְחַמוֹ.
+    - ar: الله يرحمها.
+      heTranslit: אַלְלַה יִרְחַמְהַא.
+    - ar: مبروك!
+      heTranslit: מַבְּרוּכּ!
+    answer: 0
+  - speaker: karim
+    text:
+      ar: الله يخلّيك. / الله يخلّيكِ.
+      heTranslit: אַלְלַה יְח'ַלִּיכּ. / אַלְלַה יְח'ַלִּיכִּ.
+      byGender:
+        m:
+          ar: الله يخلّيك.
+          heTranslit: אַלְלַה יְח'ַלִּיכּ.
+        f:
+          ar: الله يخلّيكِ.
+          heTranslit: אַלְלַה יְח'ַלִּיכִּ.
+  - speaker: user
+    text:
+      ar: بدّك إشي؟
+      heTranslit: בִּדַּכּ אִשִי?
+    userTask: speak
+    hintHe: שאלו את כרים אם הוא צריך משהו (מדברים עם גבר)
+  - speaker: karim
+    text:
+      ar: لأ، شكرا. يلّا، مع السلامة.
+      heTranslit: לַאא, שֻכְּרַן. יַלַּא, מַע אִסַּלַאמֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: إمّي توفّت السنة اللي فاتت.
+    heTranslit: אִמִּי תְוַפַּת אִסַּנֶה אִלִּי פַאתַת.
+  expected:
+  - ar: الله يرحمها.
+    heTranslit: אַלְלַה יִרְחַמְהַא.
+  - ar: الله يرحمها. البقيّة بحياتِك.
+    heTranslit: אַלְלַה יִרְחַמְהַא. אִלְבַּאִיֶּה בְּחַיַאתִכּ.
+  - ar: البقيّة بحياتِك. الله يرحمها.
+    heTranslit: אִלְבַּאִיֶּה בְּחַיַאתִכּ. אַלְלַה יִרְחַמְהַא.
+  promptHe: "אם סמיר מספרת לך שאמא שלה נפטרה בשנה שעברה. ענו לה: זיכרונה לברכה (מדברים עם אישה, על אישה)."

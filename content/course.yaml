@@ -137,6 +137,7 @@ sections:
     dir: u26-hosting-visits
   - id: u27
     titleHe: חגים ואירועים
+    dir: u27-holidays-events
   - id: u28
     titleHe: הבעת דעה והסכמה / אי-הסכמה
     dir: u28-opinions
