@@ -1,0 +1,150 @@
+id: u26.l1
+type: intro
+newItems:
+- c.ta3al_zurna
+- w.3inna
+- f.ta3al_3inna_X
+- c.allah_ykhallik
+- w.ziyara
+- w.finjan
+- c.marra_tanye
+reviewItems:
+- c.btiqdar
+- c.rah_aji
+- c.ma_baqdar
+- c.inshallah
+- w.ghada
+- w.asha
+- w.elsabt
+- w.yom
+- w.ahwe
+- w.mashghool
+exercises:
+- kind: intro_card
+  item: c.ta3al_zurna
+- kind: intro_card
+  item: w.3inna
+- kind: intro_card
+  item: f.ta3al_3inna_X
+- kind: intro_card
+  item: c.allah_ykhallik
+- kind: tip_card
+  titleHe: בוא אלינו!
+  bodyHe: |-
+    {ar:تعال زورنا} פירושו "בוא לבקר אותנו", ולאישה {ar:تعالي زورينا}.
+    {ar:عنّا} פירושו "אצלנו": {ar:تعال عنّا على الغدا} הוא "בוא אלינו לצהריים".
+    הזמנה כזאת נאמרת הרבה, ובחום.
+    עונים {ar:الله يخلّيك} ("תודה רבה") ו-{ar:إن شاء الله}.
+  examples:
+  - ar: تعال عنّا على الغدا.
+    heTranslit: תַעַאל עִנַּא עַלַא אִלְע'ַדַא.
+  - ar: الله يخلّيك، إن شاء الله.
+    heTranslit: אַלְלַה יְח'ַלִּיכּ, אִנְשַאלְלַה.
+- kind: listen_select
+  prompt: w.3inna
+  options:
+  - אצלנו
+  - אצלכם
+  - איתי
+  - כאן
+  answer: 0
+- kind: what_would_you_say
+  situationHe: אבו סמיר מזמין אותך לבקר אצלו בבית. {אתה שמח|את שמחה} להזמנה. מה {תענה|תעני}?
+  options:
+  - ar: مع السلامة!
+    heTranslit: מַע אִסַּלַאמֶה!
+  - ar: الله يخلّيك، إن شاء الله.
+    heTranslit: אַלְלַה יְח'ַלִּיכּ, אִנְשַאלְלַה.
+  - ar: ما فهمت.
+    heTranslit: מַא פְהִמְת.
+  answer: 1
+  explainHe: 'על הזמנה עונים בחום: {ar:الله يخلّيك} ("תודה רבה") ו-{ar:إن شاء الله}.'
+- kind: tile_build
+  promptHe: בוא אלינו לארוחת צהריים (מדברים עם כרים)
+  answer:
+    ar: تعال عنّا على الغدا.
+    heTranslit: תַעַאל עִנַּא עַלַא אִלְע'ַדַא.
+  distractors:
+  - رح
+  - مبارح
+  - ما
+- kind: intro_card
+  item: w.ziyara
+- kind: intro_card
+  item: w.finjan
+- kind: tip_card
+  titleHe: פינג'אן, מילה שהעברית שינתה
+  bodyHe: |-
+    בעברית "פינג'אן" הוא הקנקן הקטן שמבשלים בו קפה.
+    בערבית {ar:فنجان} הוא דווקא הספל הקטן שממנו שותים.
+    {ar:فنجان قهوة} פירושו "ספל קפה".
+    הזמנה רגילה לביקור: {ar:تعال عنّا على فنجان قهوة}.
+  examples:
+  - ar: تعال عنّا على فنجان قهوة.
+    heTranslit: תַעַאל עִנַּא עַלַא פִנְג'ַאן אַהְוֶה.
+- kind: intro_card
+  item: c.marra_tanye
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عنّا
+      heTranslit: עִנַּא
+    he: אצלנו
+  - ar:
+      ar: زيارة
+      heTranslit: זִיַארַה
+    he: ביקור
+  - ar:
+      ar: فنجان
+      heTranslit: פִנְג'ַאן
+    he: ספל קפה קטן
+  - ar:
+      ar: مرّة ثانية
+      heTranslit: מַרַּה תַאנְיֶה
+    he: פעם אחרת
+  - ar:
+      ar: إن شاء الله
+      heTranslit: אִנְשַאלְלַה
+    he: בעזרת השם
+- kind: translate_select
+  promptHe: אני לא {יכול|יכולה} היום. פעם אחרת, בעזרת השם.
+  options:
+  - ar: ما بقدر اليوم. مرّة ثانية، إن شاء الله.
+    heTranslit: מַא בַּאְדַר אִלְיוֹם. מַרַּה תַאנְיֶה, אִנְשַאלְלַה.
+  - ar: رح أجي اليوم، إن شاء الله.
+    heTranslit: רַח אַגִ'י אִלְיוֹם, אִנְשַאלְלַה.
+  - ar: تعال عنّا مرّة ثانية.
+    heTranslit: תַעַאל עִנַּא מַרַּה תַאנְיֶה.
+  - ar: ما بقدر. تعال زورنا.
+    heTranslit: מַא בַּאְדַר. תַעַאל זוּרְנַא.
+  answer: 0
+  explainHe: 'כך מסרבים להזמנה בנימוס: {ar:مرّة ثانية} פירושו "פעם אחרת".'
+- kind: tile_build
+  promptHe: בואי לבקר אותנו בשבת (מדברים עם סמירה)
+  answer:
+    ar: تعالي زورينا يوم السبت.
+    heTranslit: תַעַאלִי זוּרִינַא יוֹם אִסַּבְּת.
+  alsoAccept:
+  - ar: يوم السبت تعالي زورينا.
+    heTranslit: יוֹם אִסַּבְּת תַעַאלִי זוּרִינַא.
+  distractors:
+  - بكرا
+  - رحت
+  - مش
+- kind: say_he_to_ar
+  promptHe: אני לא {יכול|יכולה} לבוא היום, אני {עסוק|עסוקה}
+  target:
+    ar: ما بقدر أجي اليوم، أنا مشغول. / ما بقدر أجي اليوم، أنا مشغولة.
+    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּל. / מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּלֶה.
+    byGender:
+      m:
+        ar: ما بقدر أجي اليوم، أنا مشغول.
+        heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּל.
+      f:
+        ar: ما بقدر أجي اليوم، أنا مشغولة.
+        heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם, אַנַא מַשְׁע'וּלֶה.
+- kind: speak
+  target:
+    ar: الله يخلّيك! رح أجي يوم السبت.
+    heTranslit: אַלְלַה יְח'ַלִּיכּ! רַח אַגִ'י יוֹם אִסַּבְּת.
+  promptHe: "אמרו בקול לאבו סמיר: תודה רבה, אבוא בשבת."
