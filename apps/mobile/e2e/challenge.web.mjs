@@ -40,9 +40,9 @@ const setClock = async (ms) => { clockNow = ms; await p.clock.setFixedTime(clock
 await setClock(T0);
 
 // ---- Settings helpers ---------------------------------------------------------------------------------------------
-// A SegmentedRow option has no aria state on the web: the selected one is drawn with the primary colour border.
-const PRIMARY = 'rgb(11, 122, 138)'; // light theme (Playwright's default colour scheme)
-const selected = async (id) => (await p.locator(sel(id)).first().evaluate((el) => getComputedStyle(el).borderTopColor)) === PRIMARY;
+// A SegmentedRow option is a radio (`SegmentedControl`): the selected one carries aria-checked, independent of its colours.
+const selected = async (id) =>
+  (await p.locator(sel(id)).first().evaluate((el) => el.getAttribute('aria-checked') === 'true' || el.getAttribute('aria-selected') === 'true'));
 const toggleMic = async () => { await p.locator(`[data-testid="settings-mic"]:visible input, [data-testid="settings-mic"]:visible`).first().click({ force: true }); await pause(500); };
 
 // ==== the scenario ===================================================================================================

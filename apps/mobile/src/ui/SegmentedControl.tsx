@@ -48,7 +48,9 @@ export function SegmentedControl<T extends string | number | boolean | null>({
             key={String(o.value)}
             testID={o.testID}
             accessibilityRole="radio"
-            accessibilityState={{ selected }}
+            // The radio state as aria props: React Native Web drops `accessibilityState` here, and native reads both.
+            aria-checked={selected}
+            aria-selected={selected}
             accessibilityLabel={`${label}: ${o.label}`}
             onPress={() => onChange(o.value)}
             style={[

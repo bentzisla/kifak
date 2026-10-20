@@ -476,7 +476,7 @@
 | **ArchFrame** | `ui/ArchFrame.tsx` | חלון קשת אבן (גובה 1.2 × רוחב, ראש חצי-עיגול) על `primarySoft`: לדיוקן דמות, או לאות ראשונה (`initial`) עד שיאושרו איורים |
 | **ListRow** | `ui/ListRow.tsx` | שורת רשימה מקובצת (אייקון, כותרת, תת-כותרת, ערך או chevron, `divider`), גובה ≥ 56; בתוך `Card` בלי ריפוד במקום קופסה לכל פריט |
 | **SectionHeader** | `ui/SectionHeader.tsx` | כותרת אזור בטיפוגרפיה (eyebrow, `heH2`, ערך בקצה) במקום קופסה צבועה |
-| **SegmentedControl** | `ui/SegmentedControl.tsx` | מסילה אחת (`bgSunken` + קו שיער) שהאפשרות הנבחרת בה מורמת על `surface` (בכהה `primaryFill`); `radiogroup`/`radio`, ≥ 44dp. `SegmentedRow` בהגדרות משתמש בו |
+| **SegmentedControl** | `ui/SegmentedControl.tsx` | מסילה אחת (`bgSunken` + קו שיער) שהאפשרות הנבחרת בה מורמת על `surface` (בכהה `primaryFill`); `radiogroup`/`radio` עם `aria-checked` לנבחרת (ה-e2e בודק אותו, לא צבע), ≥ 44dp. `SegmentedRow` בהגדרות משתמש בו |
 | **StatRow** | `ui/StatRow.tsx` | 2–4 מספרים בעמודות שוות עם קווי שיער, `heNumber` + תווית `heSmall`, צבע ואייקון לכל מספר |
 | **Toast** | `features/friends/toast.tsx` | `info`/`success`/`error` (אין `warning`), רקע `*Soft`, אייקון + טקסט `heBodyStrong`, בתחתית המסך (`ToastHost`, `bottom` 16), 4000ms, בלי אנימציה ובלי swipe; קיים רק במסכי החברים; live region `polite` + `announceForAccessibility` |
 | **Modal** | `features/friends/parts.tsx` (`Overlay`), `ExitDialog`, `SignOutModal`, `WhatsNew`, `ExplanationSheet`, `ReportSheet` | `Modal` של RN עם `scrim`; `Overlay` תומך `bottom`/`center`, כפתור Back וסגירה בלחיצה על ה-scrim (אלא אם `dismissable=false`); אין focus-trap מפורש. דיאלוג היציאה אינו נסגר בלחיצה על scrim |
