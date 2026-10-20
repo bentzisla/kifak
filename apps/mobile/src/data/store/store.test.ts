@@ -297,8 +297,11 @@ const record = (index: number, over: Partial<SessionSummary> = {}, now = day1) =
   store().recordLessonResult({ lessonId: lessonAt(index), stepIndex: index, result: lessonSummary(lessonAt(index), over), now });
 
 /** Cards for `ids`, as if each had been learned (a 'good' first answer) at `at`. */
-const seedCards = (ids: readonly string[], at: Date, grade: 'good' | 'easy' = 'good') =>
-  repo().upsertCards(ids.map((itemId) => ({ itemId, card: review(newCard(at), grade, at) })));
+/** Cards as if their lessons had been played: they count as introduced too (ADR 0019 §4), as a played lesson's new items do. */
+const seedCards = async (ids: readonly string[], at: Date, grade: 'good' | 'easy' = 'good') => {
+  await repo().upsertCards(ids.map((itemId) => ({ itemId, card: review(newCard(at), grade, at) })));
+  useAppStore.setState((s) => ({ introduced: new Set([...s.introduced, ...ids]) }));
+};
 
 describe('recordLessonResult: what the learner earned', () => {
   it('returns XP v2, the items strengthened, the new cards and the (unchanged) challenge levels', async () => {

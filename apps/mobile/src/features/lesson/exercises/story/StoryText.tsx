@@ -5,7 +5,7 @@ import { useAppStore } from '@/data';
 import { AppText, arabicFaceScale, space, type, useTheme } from '@/ui';
 
 import { useTranslitFade } from '../../components/useTranslitFade';
-import { alignStart } from '../../components/layout';
+import { alignStart, textAlignStart } from '../../components/layout';
 import { glossTokens } from '../../components/WordGloss';
 import { phraseIndexAt } from '../../storyFlow';
 
@@ -51,7 +51,7 @@ export function StoryText({
   };
   const tokens = glossTokens(text, translit);
   const phraseOf = tokens.map((_, i) => phraseIndexAt({ text, phrases: [...phrases], speaker: '' }, i));
-  const textAlign = align === 'center' ? 'center' : 'right';
+  const textAlign = align === 'center' ? 'center' : textAlignStart;
   return (
     <View style={{ alignSelf: 'stretch', maxWidth: '100%', minWidth: 0, gap: space.s1 }} testID={testID}>
       <Text style={[arStyle, { textAlign, maxWidth: '100%' }]} accessibilityLanguage="ar">

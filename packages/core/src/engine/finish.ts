@@ -107,7 +107,8 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
     if (skill === undefined) continue;
     out.push({
       skill,
-      firstTryCorrect: state.firstTry[slot] !== 'wrong',
+      // A hinted answer (ADR 0020 §3) is no first-try success, like a retried one.
+      firstTryCorrect: state.firstTry[slot] !== 'wrong' && !info.hinted,
       weight: info.self ? SELF_GRADED_WEIGHT : 1,
       ...(isProductionKind(authoredKind) ? { production: true } : {}),
     });
@@ -132,7 +133,7 @@ function latenciesOf(state: SessionState): LatencySample[] {
   const out: LatencySample[] = [];
   for (const slot of answeredSlots(state)) {
     const info = state.firstTryInfo[slot];
-    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story' || info.kind === 'say_he_to_ar' || info.retried) continue;
+    if (!info || info.ms === undefined || info.kind === 'dialogue' || info.kind === 'story' || info.kind === 'say_he_to_ar' || info.retried || info.hinted) continue;
     out.push({ kind: info.kind, ms: info.ms, firstTryCorrect: state.firstTry[slot] !== 'wrong' });
   }
   return out;
@@ -141,7 +142,7 @@ function latenciesOf(state: SessionState): LatencySample[] {
 function productionFirstTryCorrectOf(state: SessionState): number {
   return answeredSlots(state).filter((slot) => {
     const info = state.firstTryInfo[slot];
-    return info !== undefined && isProductionKind(info.kind) && state.firstTry[slot] !== 'wrong';
+    return info !== undefined && isProductionKind(info.kind) && state.firstTry[slot] !== 'wrong' && !info.hinted;
   }).length;
 }
 

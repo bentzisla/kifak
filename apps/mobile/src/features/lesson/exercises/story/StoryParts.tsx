@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, Icon, radius, space, useTheme } from '@/ui';
 
-import { alignStart, rowFromRight } from '../../components/layout';
+import { alignStart, rowFromRight, textAlignStart } from '../../components/layout';
 import { Avatar } from '../dialogue/parts';
 import { StoryText } from './StoryText';
 
@@ -32,10 +32,10 @@ export function StoryIntro({ titleHe, sceneHe, cast }: { titleHe: string; sceneH
   const c = theme.colors;
   return (
     <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]} testID="story-intro">
-      <AppText variant="heH2" testID="story-title" style={{ textAlign: 'right' }}>
+      <AppText variant="heH2" testID="story-title" style={{ textAlign: textAlignStart }}>
         {titleHe}
       </AppText>
-      <AppText variant="heBody" color="textSecondary" testID="story-scene" style={{ textAlign: 'right' }}>
+      <AppText variant="heBody" color="textSecondary" testID="story-scene" style={{ textAlign: textAlignStart }}>
         {sceneHe}
       </AppText>
       <View style={styles.cast}>
@@ -211,12 +211,12 @@ export function CheckFrame({ line, prompt, children, note }: { line: number; pro
   const c = theme.colors;
   return (
     <View style={[styles.check, { backgroundColor: c.bgSunken, borderColor: c.border }]} testID={`story-check-${line}`}>
-      <AppText variant="heBodyStrong" testID={`story-check-prompt-${line}`} style={{ textAlign: 'right' }}>
+      <AppText variant="heBodyStrong" testID={`story-check-prompt-${line}`} style={{ textAlign: textAlignStart }}>
         {prompt}
       </AppText>
       {children}
       {note ? (
-        <AppText variant="heSmall" testID={`story-check-note-${line}`} style={{ color: note.ok ? c.success : c.error, textAlign: 'right' }}>
+        <AppText variant="heSmall" testID={`story-check-note-${line}`} style={{ color: note.ok ? c.success : c.error, textAlign: textAlignStart }}>
           {note.text}
         </AppText>
       ) : null}

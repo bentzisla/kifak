@@ -16,6 +16,7 @@ import { AppText, Button, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { CantListenButton } from '../components/CantListenButton';
+import { textAlignStart } from '../components/layout';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { useExerciseFooter } from '../components/useExerciseFooter';
 import { useGloss } from '../components/WordGloss';
@@ -288,14 +289,14 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   return (
     <View style={styles.wrap}>
       {started ? (
-        <AppText variant="heH3" testID="story-title" style={{ textAlign: 'right' }}>
+        <AppText variant="heH3" testID="story-title" style={{ textAlign: textAlignStart }}>
           {exercise.titleHe}
         </AppText>
       ) : (
         <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />
       )}
       {started ? (
-        <AppText variant="heSmall" color="textSecondary" testID="story-scene" style={{ textAlign: 'right' }}>
+        <AppText variant="heSmall" color="textSecondary" testID="story-scene" style={{ textAlign: textAlignStart }}>
           {exercise.sceneHe}
         </AppText>
       ) : null}

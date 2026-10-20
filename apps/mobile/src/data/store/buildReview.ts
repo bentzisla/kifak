@@ -10,6 +10,8 @@ export type ReviewBuildState = Pick<AppState, 'steps' | 'path' | 'lessonProgress
   prefs?: Pick<AppState['prefs'], 'micOn'>;
   /** Active confusion pairs (ADR 0018 §3): a picked item in one opens with its contrast exercise. */
   confusionPairs?: readonly ConfusionPair[];
+  /** Items whose intro card the learner has seen (`deriveIntroduced`). Absent = every card counts as introduced. */
+  introduced?: ReadonlySet<string>;
 };
 
 /**
@@ -18,8 +20,13 @@ export type ReviewBuildState = Pick<AppState, 'steps' | 'path' | 'lessonProgress
  */
 export function buildReview(state: ReviewBuildState, cards: Record<string, CardJson>, items: readonly string[], now: Date): Lesson {
   const learned = new Set(Object.keys(cards));
+  // An item with a card whose intro card the learner never saw (its lesson was skipped by a test-out): its intro card comes
+  // first, the way a leech is re-taught, and it is never a distractor (ADR 0019 §4).
+  const introduced = state.introduced;
+  const notIntroduced = new Set(introduced ? [...learned].filter((id) => !introduced.has(id)) : []);
+  const taught = notIntroduced.size > 0 ? new Set([...learned].filter((id) => !notIntroduced.has(id))) : learned;
   const order = lessonOrder(course);
-  return buildReviewLesson({
+  const lesson = buildReviewLesson({
     items,
     lessons: playedLessons(state.steps, state.path.nextIndex, state.lessonProgress),
     learned,
@@ -29,11 +36,14 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
     day: today(now),
     enabledKinds: course.course.enabledExerciseKinds,
     // ADR 0017 §7: a strong item is asked aloud (`say_he_to_ar`) unless the mic is off.
-    generate: { learned, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order, skipSpeaking: state.prefs?.micOn === false },
+    generate: { learned: taught, stabilityOf: (id) => cards[id]?.stability, lessonOrder: order, skipSpeaking: state.prefs?.micOn === false },
     // Leeches are re-taught (ADR 0008 §2), and so is an item never recalled yet (ADR 0019 §4): intro card first.
-    leeches: new Set([...leechItems(statesOf(cards)).map((s) => s.itemId), ...statesOf(cards).filter((s) => isUnlearned(s.card)).map((s) => s.itemId)]),
+    leeches: new Set([...leechItems(statesOf(cards)).map((s) => s.itemId), ...statesOf(cards).filter((s) => isUnlearned(s.card)).map((s) => s.itemId), ...notIntroduced]),
     ...(state.confusionPairs && state.confusionPairs.length > 0 ? { contrasts: partnersOf(state.confusionPairs) } : {}),
   });
+  // The items this review introduces (their intro card is in it): recorded as the session's new items, so they count as introduced.
+  const introducing = lesson.exercises.flatMap((e) => (e.kind === 'intro_card' && notIntroduced.has(e.item) ? [e.item] : []));
+  return introducing.length > 0 ? { ...lesson, newItems: [...new Set(introducing)] } : lesson;
 }
 
 /**

@@ -1,7 +1,7 @@
 import type { WordGloss } from '@app/core';
 import { describe, expect, it } from 'vitest';
 
-import { isGlossActive, nextGlossHint, type GlossHint } from './glossHint';
+import { inGlossSpan, isGlossActive, nextGlossHint, type GlossHint } from './glossHint';
 
 const g = (he: string): WordGloss => ({ itemId: 'c.x', ar: 'كتبت', he });
 
@@ -37,5 +37,25 @@ describe('isGlossActive: one tapped word is active, not every word with the same
 
   it('is false when nothing is open', () => {
     expect(isGlossActive(null, 'row1')).toBe(false);
+  });
+});
+
+describe('phrases and hints in the popup (ADR 0020)', () => {
+  const phrase = { ar: 'كنت بشتغل', he: 'הייתי עובד', itemId: 'c.kunt_bashtghil' };
+  const place = { group: 's1', index: 1 };
+
+  it('a phrase alone opens the popup, and its words are marked together', () => {
+    const hint = nextGlossHint(null, 's1:1', [], { phrase, span: { from: 0, to: 1 }, hint: false }, place);
+    expect(hint).toEqual({ id: 's1:1', glosses: [], phrase, span: { group: 's1', from: 0, to: 1 } });
+    expect(inGlossSpan(hint, false, { group: 's1', index: 0 })).toBe(true);
+    expect(inGlossSpan(hint, false, { group: 's1', index: 2 })).toBe(false);
+    expect(inGlossSpan(hint, false, { group: 's2', index: 0 })).toBe(false);
+  });
+
+  it('a hint not yet taken marks only the tapped word', () => {
+    const hint = nextGlossHint(null, 's1:1', [g('אני עובד')], { phrase, span: { from: 0, to: 1 }, hint: true }, place);
+    expect(hint?.hint).toBe(true);
+    expect(inGlossSpan(hint, false, { group: 's1', index: 0 })).toBe(false);
+    expect(inGlossSpan(hint, true, { group: 's1', index: 0 })).toBe(true);
   });
 });

@@ -9,6 +9,7 @@ export * from './tts/ttsKey';
 export * from './text/gendered';
 export * from './text/rich';
 export * from './text/word-gloss';
+export * from './text/context-gloss';
 export * from './sync';
 export * from './signals';
 export * from './text/hebrew';

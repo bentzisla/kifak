@@ -15,7 +15,6 @@ The one place for everything that is **not fixed or not decided yet**: owner dec
 | D7 | Onboarding spec (7 steps, notification step) vs the 4-step screen. | Keep the 4 steps and add one reminder prompt at the end (recommended). | audit §3, [screens/onboarding.md](screens/onboarding.md) |
 | P1 | The onboarding choice "from zero" does nothing: Section 0 has no content and `buildPath` ignores `includeSection0`. | Build Section 0, or drop the choice. | docs pass 2026-10-15, [01-product-spec](01-product-spec.md) |
 | P2 | Only U01–U08, U16 and U24 have a checkpoint. | Add checkpoints to the other units, or document why not. | docs pass 2026-10-15 |
-| P3 | Word glosses are off in listen/translate exercises (to not reveal the answer) and never follow the sentence's context. Learner asked for contextual translations. | New feature (contextual phrase glosses) or keep as is. | reports u18.l4, u19.l3 (2026-10-11/12) |
 | P4 | Google ID tokens are verified without a nonce / `azp` check (matches ADR 0007, leaves a one-hour replay window). | Add a nonce and record it in the ADR. | audit B11 |
 | P5 | iOS Google sign-in registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme. | Set the real iOS client id before any iOS build. | audit M14 |
 | P6 | Dialogue `say` lines: a user turn that shows only `hintHe` (recall inside a conversation). | A separate ADR after the ADR 0017 pilot. | [adr/0017](adr/0017-say-he-to-ar.md) decision 6 |
@@ -42,6 +41,7 @@ Nothing here is `native_approved`; every lexicon item stays `draft` until a nati
 | N1 | Composed `answersTranslit` forms: תְּדַח'ֵּנִי, וּפַגְ'אַה / וּצַארַת. | u23/l4, u24/l4 |
 | N2 | u22.l4 headline became الناس كانوا شاطرين (no room for a new item); bring back طيّبين later? | u22/unit.yaml TODO |
 | N3 | Respelling-table rows marked `"heard": false` (guesses nobody listened to yet). | `tools/tts-eleven/respell.json` |
+| N4 | Word order `زمان كان في هون ناس كتير` ("there were many people here once"), typed by a learner (report 2026-10-19, then a `type_ar`). Accepted today: `…في ناس كتير هون` and `…هون في ناس كتير`. Is `في هون ناس كتير` natural too? If so, add it to `alsoAccept`. | u22/l5, exercise 11 (now `say_he_to_ar`) |
 
 ## 3. Audio waiting for Ben's ear
 
@@ -56,20 +56,22 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 
 | Report | Problem | Status |
 |---|---|---|
-| u21.l5 dialogue (×2) | Karim's lines sound literary next to the natural voice. | Fixed on 2026-10-17 (Karim's lines are ElevenLabs now); mark handled once that release is on phones. |
 | u21.l4 match_pairs (×2) | أروح read as "arwaah". | A2. |
-| u09.l6 warm-up translate_select | The gloss of "הולך" does not fit the sentence. | Watch; part of P3. |
-| u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | By design today; P3. |
+| u09.l6 warm-up translate_select | The gloss of "הולך" does not fit the sentence. | Fixed in 1.9.31 (ADR 0020: a Hebrew prompt word opens only Arabic of the exercise's own answer). Mark handled once on phones. |
+| u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | Fixed in 1.9.31 (ADR 0020: an offered "רמז" that grades `hard`; listen_select can show its text). Mark handled once on phones. |
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
 | u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
-| u22.l3 tip_card "הייתי עובד" | Tapping بشتغل in the tip examples glosses it "עובד" (present), not the past habit. The tip text now translates whole sentences; the tap gloss has no sentence context. | Content text fixed; the tap gloss is part of P3. |
+| review type_translit دفتر / type_ar (×2, 1.9.18 Android) | The feedback sheet and the check button stuck mid-screen; "המשך" could not be pressed. | Fixed in 1.9.27 (the sheet's Reanimated `SlideInDown` replaced, as the explanation sheet in f790b1f7; checking closes the keyboard; no keyboard lift during feedback or without a focused field). Mark handled once 1.9.27 is on phones. |
+| /lesson-complete (1.9.24) | "סיום" far below, had to scroll. | Fixed in 1.9.27 (fixed bottom bar on every result variant). Mark handled once on phones. |
+| /lesson-complete words list (1.9.18) | Huge white space in the first row of the new words. | Fixed in 1.9.27 (a grammar paradigm took the row's whole width; Arabic now at most 60% and wraps). Mark handled once on phones. |
+| u22.l6 story (1.9.16 Android) | Story text aligned left. | Fixed in 1.9.27 (`textAlign: 'right'` is drawn left under RTL on Android; `textAlignStart` in story, dialogue, ArabicBlock, WordGloss). Mark handled once on phones. |
 
 ## 5. Proposed improvements (not started)
 
 | ID | Proposal | Source |
 |---|---|---|
 | I1 | `maxFontSizeMultiplier` and a `minHeight` for buttons: very large system fonts clip fixed-height buttons. | docs/03 pass |
-| I3 | Since 1.9.25 cards draw no shadow in dark and `Button` has a keyboard focus ring; the feedback and explanation sheets still draw `shadowLg` in dark, and other pressables (options, tiles, rows) have no focus ring. | UI redesign R2/R3 |
+| I3 | Since 1.9.29 cards and the feedback sheet draw no shadow in dark and `Button` has a keyboard focus ring; the explanation sheet still draws `shadowLg` in dark, and other pressables (options, tiles, rows) have no focus ring. | UI redesign R7/R8 |
 | I4 | App icon and splash are still the Expo template. | docs/03 pass |
 | I5 | Locked path rows: a gentle "finish the current lesson first" message instead of a dead tap. | docs/03 pass |
 | I7 | Report sheet: show the reported tip's text so the learner can point at the wrong part. | report u19.l3 (2026-10-12) |
@@ -90,6 +92,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | I25 | Tier 2 stays furthest below its retention target in every simulated scenario (39–74% below 0.93): its target is close to tier 1's while its warm-up weight is flattened. Re-check a few weeks after 1.9.22 (ADR 0019 §2–§4) ships. | review of 2026-10-18 |
 | I26 | Several lessons have no listening exercise at all (before and after the say_he_to_ar rollout), e.g. u06.l4–l5, u07.l4, u08.l4, u10.l4, u11.l4, u12.l4, u14.l5, u15.l4–l5, u16.l4–l5, u17.l3, u18.l3, u19.l3, u19.l5, u21.l5. Consider a rule (at least one `listen_*` per lesson). | say_he_to_ar rollout 2026-10-18 |
 | I27 | ADR 0016 package 4 ("הקול שלך"): with the speech recognizer on, the unit's final `speak_respond` asks it to keep its audio (`recordingOptions.persist`, which on Android 13+ feeds the recognizer from the app's own microphone source). Not tried on a phone yet: check on the phone that recognition there still works as before and that the card plays the kept recording; a failure falls back to record & compare and turns keeping off for the app session. | `features/speech/useSpeechCheck.ts`, [profile.md](screens/profile.md) §3 |
+| I28 | The lesson header counts graded exercises ("0/7") while its bar also counts intro and tip cards, so after a run of new-word cards the bar is half full at "0/7". Fix: a core helper (next to `progress()` in `packages/core/src/engine/session.ts`, owned by the engine work) that returns the same done/total the bar uses, shown by `LessonHeader`. | UI redesign audit (plan §7) |
 
 ## 6. Known gaps and environment
 

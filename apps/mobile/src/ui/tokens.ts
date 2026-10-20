@@ -17,6 +17,8 @@ export const light = {
   primary: '#0D6E7A',
   primaryFill: '#0D6E7A',
   onPrimaryFill: '#FFFFFF',
+  // Secondary text on a primary fill (the Learn hero's caption and details).
+  onPrimaryFillMuted: '#CFE7E9',
   primaryDepth: '#08505A',
   primarySoft: '#DCEEEE',
   onPrimarySoft: '#0A5560',
@@ -43,6 +45,8 @@ export const light = {
   onWarning: '#FFFFFF',
   xp: '#E5B53E',
   xpText: '#7A5A0E',
+  // A word in the lesson that teaches it (the gold of the intro card's "חדש!" chip), with Arabic 700.
+  newWord: '#7A5A0E',
   onXp: '#221A13',
   streak: '#E26A2C',
   streakText: '#B8460F',
@@ -68,6 +72,7 @@ export const dark = {
   primary: '#6EC1C8',
   primaryFill: '#1E6C74',
   onPrimaryFill: '#F2E9DA',
+  onPrimaryFillMuted: '#CDE3E5',
   primaryDepth: '#124A50',
   primarySoft: '#173B3E',
   onPrimarySoft: '#A8DDE1',
@@ -92,6 +97,7 @@ export const dark = {
   onWarning: '#15110D',
   xp: '#E5B53E',
   xpText: '#E5B53E',
+  newWord: '#E5B53E',
   onXp: '#15110D',
   streak: '#F08A4B',
   streakText: '#F08A4B',

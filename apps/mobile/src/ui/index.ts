@@ -5,6 +5,7 @@ export { ThemeProvider, useTheme } from './theme';
 
 // Font loading and the Arabic face comparison (open-items D8)
 export { useAppFonts, currentArabicFace, arabicFaceScale, ARABIC_SAMPLE_FAMILY } from './fonts';
+export { hasInlineArabic, inlineArabicFontSize, lineHeightWithInlineArabic } from './inlineArabic';
 export { arabicFaceStore } from './arabicFace';
 export { ARABIC_FACES, ARABIC_FACE_LABELS, type ArabicFace } from './arabicFaceCore';
 
@@ -25,5 +26,5 @@ export { Star8 } from './Star8';
 export { Icon } from './Icon';
 export { useReduceMotion } from './useReduceMotion';
 export { useNow } from './useNow';
-export { useKeyboardHeight } from './useKeyboardHeight';
+export { dismissKeyboard, useKeyboardHeight, useKeyboardInput } from './useKeyboardHeight';
 export type { IconName } from './Icon';

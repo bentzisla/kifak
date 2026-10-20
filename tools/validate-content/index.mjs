@@ -200,11 +200,43 @@ function checkArTexts(node, where, file, report) {
     if (typeof node.heTranslit === 'string' && ARABIC_DIACRITICS_RE.test(node.heTranslit)) {
       report.error(file, where, `heTranslit "${node.heTranslit}" must not contain Arabic diacritics (shadda, kasra, fatha, damma, sukun)`);
     }
+    if ('glosses' in node && typeof node.ar === 'string') checkGlossSpans(node, where, file, report);
     for (const [k, v] of Object.entries(node)) {
       if (k === 'msaContrast') continue;
       checkArTexts(v, where ? `${where}.${k}` : k, file, report);
     }
   }
+}
+
+/** Words of Arabic text for span matching: marks, tatweel and punctuation stripped. */
+function spanWords(ar) {
+  return ar
+    .replace(/[ً-ْٰـ]/g, '')
+    .replace(/[.,!?؟،:;"'()\-–—]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/**
+ * `ArText.glosses` (ADR 0020 §4): a list of `{ar, he}`, each `ar` a run of whole words of the text (`ar` or a
+ * `byGender` form), `he` non-empty.
+ */
+function checkGlossSpans(node, where, file, report) {
+  const w = where ? `${where}.glosses` : 'glosses';
+  if (!Array.isArray(node.glosses) || node.glosses.length === 0) {
+    report.error(file, w, 'glosses must be a non-empty list of {ar, he}');
+    return;
+  }
+  const forms = [node.ar, node.byGender?.m?.ar, node.byGender?.f?.ar].filter((a) => typeof a === 'string').map(spanWords);
+  node.glosses.forEach((g, i) => {
+    if (!isObj(g) || !isStr(g.ar) || !isStr(g.he) || Object.keys(g).some((k) => k !== 'ar' && k !== 'he')) {
+      report.error(file, `${w}[${i}]`, 'a gloss span is {ar, he}, both non-empty');
+      return;
+    }
+    const target = spanWords(g.ar);
+    const found = forms.some((words) => words.some((_, from) => target.length > 0 && target.every((t, k) => words[from + k] === t)));
+    if (!found) report.error(file, `${w}[${i}]`, `gloss span "${g.ar}" is not a run of whole words of "${node.ar}"`);
+  });
 }
 
 // ---------- Loading ----------

@@ -1,16 +1,15 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
-import { correctRunTitle, isCorrectRunMilestone, resolveGender, type Answer, type CheckResult, type DiffSegment } from '@app/core';
-import { useEffect, type ReactNode } from 'react';
-import { AccessibilityInfo, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import Animated, { SlideInDown } from 'react-native-reanimated';
+import { correctRunTitle, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment } from '@app/core';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { AccessibilityInfo, Animated, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
-import { AppText, Button, Icon, elevation, space, type, useTheme, type IconName } from '@/ui';
+import { AppText, Button, Icon, elevation, space, surfaceShadow, type, useReduceMotion, useTheme, type IconName } from '@/ui';
 
 import type { CardRef } from '@/data';
 import { feedbackBodyMaxHeight } from '../feedbackLayout';
-import { hasArabic, lexiconTranslit } from '../text';
+import { isArabicAnswer, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 import { ExplainFeedbackIcons } from './CardFeedback';
@@ -18,7 +17,8 @@ import { rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
 
 const CORRECT_TITLES = ['נכון!', 'בול!', 'מצוין!', 'יפה מאוד!'];
-const WRONG_TITLES = ['לא בדיוק', 'כמעט שם', 'עוד נתקן את זה'];
+// Never "כמעט…" here: that word belongs to the amber "almost" verdict (docs/plans/2026-10-ui-redesign.md §6).
+const WRONG_TITLES = ['לא בדיוק', 'עוד לא', 'עוד נתקן את זה'];
 
 interface Props {
   exercise: Exercise;
@@ -41,7 +41,7 @@ interface Props {
 
 /** Bottom sheet replacing the "בדיקה" button after submit (docs/03 §11.2.2). */
 export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, attempts, requeued, correctRun = 0, onContinue, onReport, explainRef }: Props) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const { height: windowHeight } = useWindowDimensions();
   const isPairs = exercise.kind === 'match_pairs';
@@ -52,7 +52,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   const tone: 'correct' | 'almost' | 'wrong' = isPairs && v === 'wrong' ? 'almost' : v;
   const palette = {
     correct: { bg: c.successSoft, fg: c.onSuccessSoft, accent: c.success, onAccent: c.textInverse, button: 'success' as const, icon: 'check' as IconName },
-    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, button: 'amber' as const, icon: 'info' as IconName },
+    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, button: 'amber' as const, icon: 'almost' as IconName },
     wrong: { bg: c.errorSoft, fg: c.onErrorSoft, accent: c.error, onAccent: c.textInverse, button: 'danger' as const, icon: 'close' as IconName },
   }[tone];
 
@@ -83,18 +83,35 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
     }
   }, [title]);
 
+  // The sheet rises a little and fades in with React Native's own Animated, never a Reanimated `entering` animation: on
+  // Android that can leave the sheet drawn mid-screen with its "המשך" touch target elsewhere (learner reports from a review:
+  // the sheet stuck in the middle and could not be dismissed), as it did to the explanation sheet before (f790b1f7). The
+  // motion ends at the sheet's own layout position, so a layout change while it runs (the keyboard closing) cannot strand it.
+  const reduceMotion = useReduceMotion();
+  const enter = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (reduceMotion) enter.setValue(1);
+    else Animated.timing(enter, { toValue: 1, duration: 240, useNativeDriver: true }).start();
+  }, [enter, reduceMotion]);
+  const enterStyle = { opacity: enter, transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }] };
+
   return (
     <Animated.View
-      entering={SlideInDown.duration(240)}
       testID="feedback-sheet"
       accessibilityLiveRegion="assertive"
-      style={[styles.sheet, { backgroundColor: palette.bg, borderTopColor: palette.accent }]}
+      style={[
+        styles.sheet,
+        { backgroundColor: palette.bg },
+        // Light: a soft upward shadow; dark: no shadow, a hairline where the sheet meets the exercise (docs/03 §4.3).
+        colorScheme === 'dark' ? { borderTopWidth: 1, borderTopColor: c.border } : surfaceShadow(elevation.shadowLg, colorScheme),
+        enterStyle,
+      ]}
     >
       <View testID={runMilestone ? `correct-run-${correctRun}` : undefined}>
         <View testID={`verdict-${v}`} style={styles.titleRow}>
           <View style={styles.verdict}>
             <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
-              <Icon name={palette.icon} size={20} color={palette.onAccent} strokeWidth={3} />
+              <Icon name={palette.icon} size={19} color={palette.onAccent} strokeWidth={3} />
             </View>
             {/* A milestone title stays on one line (it shrinks to fit beside the badge), so the celebration never makes the sheet taller. */}
             <AppText
@@ -132,7 +149,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
             ) : null,
           )}
         {!!exercise.explainHe && (
-          <View testID="feedback-explain" style={[styles.explain, { backgroundColor: c.surface, borderColor: c.border }]}>
+          <View testID="feedback-explain" style={[styles.explain, { backgroundColor: c.surface }]}>
             <View style={styles.explainHead}>
               <Icon name="lightbulb" size={18} color="primary" />
               <AppText variant="heSmall" color="primary" style={{ flex: 1 }}>
@@ -157,15 +174,18 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   );
 }
 
-/** A soft card with a small label above its content. */
+/** A white inset card on the tinted sheet with a small label above its content; the label carries the tone's colour. */
 function LabelCard({ label, tone, children }: { label: string; tone: 'good' | 'bad'; children: ReactNode }) {
   const { theme } = useTheme();
   const c = theme.colors;
   return (
-    <View style={[styles.labelCard, { backgroundColor: c.surface, borderColor: c.border, borderStartColor: tone === 'good' ? c.success : c.error }]}>
-      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
-        {label}
-      </AppText>
+    <View style={[styles.labelCard, { backgroundColor: c.surface }]}>
+      <View style={styles.labelHead}>
+        <Icon name={tone === 'good' ? 'check' : 'close'} size={14} color={tone === 'good' ? 'success' : 'error'} strokeWidth={3} />
+        <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
+          {label}
+        </AppText>
+      </View>
       {children}
     </View>
   );
@@ -185,7 +205,8 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
       </View>
     );
   }
-  if (hasArabic(value)) {
+  // Only an Arabic answer goes to the Arabic face; a Hebrew option or gloss (it may quote Arabic as {ar:…}) is AppText.
+  if (isArabicAnswer(value)) {
     const tr = showTranslit ? lexiconTranslit(value, gender) : undefined;
     return (
       <View style={styles.answerRow}>
@@ -198,7 +219,7 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
     );
   }
   return (
-    <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
+    <AppText variant="hePrompt" testID="feedback-answer-he" style={{ textAlign: 'auto' }}>
       {value}
     </AppText>
   );
@@ -223,10 +244,11 @@ function AlmostDiff({
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const correctText = typeof correct === 'string' ? correct : resolveGender(correct, gender).ar;
-  const tr = showTranslit && hasArabic(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
+  // The diff lines are plain Text: a Hebrew answer that quotes Arabic shows its words, not its {ar:…} markup.
+  const correctText = stripRich(typeof correct === 'string' ? correct : resolveGender(correct, gender).ar);
+  const tr = showTranslit && isArabicAnswer(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
   const line = (skip: DiffSegment['type'], fallback: string, bg: string, fg: string, accent: string) => (
-    <Text style={[hasArabic(fallback) ? styles.arL : styles.heL, { color: c.text }]}>
+    <Text style={[isArabicAnswer(fallback) ? styles.arL : styles.heL, { color: c.text }]}>
       {diff
         ? diff
             .filter((s) => s.type !== skip)
@@ -276,20 +298,15 @@ const styles = StyleSheet.create({
     gap: space.s4,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    borderTopWidth: 3,
-    shadowColor: elevation.shadowLg.ios.shadowColor,
-    shadowOpacity: elevation.shadowLg.ios.shadowOpacity,
-    shadowOffset: elevation.shadowLg.ios.shadowOffset,
-    shadowRadius: elevation.shadowLg.ios.shadowRadius,
-    elevation: elevation.shadowLg.android,
   },
-  iconCircle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  iconCircle: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   // Verdict (check + title) at the start edge, the report icon at the opposite corner.
   titleRow: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
   verdict: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexShrink: 1 },
   body: { flexShrink: 1 },
-  labelCard: { borderWidth: 1, borderStartWidth: 5, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
-  explain: { borderWidth: 1, borderRadius: 16, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
+  labelCard: { borderRadius: 18, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
+  labelHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
+  explain: { borderRadius: 18, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
   arL: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize + 6, lineHeight: type.arM.lineHeight + 10, writingDirection: 'rtl', textAlign: 'auto' },
   heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'auto' },

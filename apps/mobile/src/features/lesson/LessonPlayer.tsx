@@ -2,8 +2,12 @@ import type { Lesson } from '@app/content-schema';
 import { lessonOrder } from '@app/content-schema';
 import {
   advance,
+  arabicTapGloss,
   choiceAnswerGloss,
   glossConcealFor,
+  glossHintable,
+  hebrewPromptArabic,
+  hebrewTapGloss,
   lookupHebrewGloss,
   lookupHomographGlosses,
   heG,
@@ -52,7 +56,7 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AppText, Button, Screen, space, useKeyboardHeight, useTheme } from '@/ui';
+import { AppText, Button, Screen, dismissKeyboard, space, useKeyboardHeight, useTheme } from '@/ui';
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
@@ -62,10 +66,11 @@ import { FeedbackSheet } from './components/FeedbackSheet';
 import { ExplanationSheet } from './components/ExplanationSheet';
 import { LessonHeader } from './components/LessonHeader';
 import { alignStart } from './components/layout';
-import { GlossProvider, WordGlossHint } from './components/WordGloss';
+import { GlossProvider, WordGlossHint, type GlossWhere } from './components/WordGloss';
+import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
-import { nextGlossHint, type GlossHint } from './glossHint';
+import { inGlossSpan, nextGlossHint, type GlossHint, type GlossPlace } from './glossHint';
 import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
@@ -103,10 +108,6 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     const h = e.nativeEvent.layout.height;
     setBodyHeights((prev) => (prev.now === h && prev.base >= h ? prev : { base: Math.max(prev.base, h), now: h }));
   }, []);
-  const keyboardPadding =
-    Platform.OS === 'ios' || Platform.OS === 'web'
-      ? 0
-      : lessonKeyboardPadding({ keyboardHeight, baseHeight: bodyHeights.base, height: bodyHeights.now, bottomInset });
   const prefs = useAppStore((s) => s.prefs);
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
@@ -133,6 +134,16 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       e2ePlain ? { authoredOrder: true } : useAppStore.getState().sessionOptionsFor(lesson),
     ),
   );
+  const keyboardPadding =
+    Platform.OS === 'ios' || Platform.OS === 'web'
+      ? 0
+      : lessonKeyboardPadding({
+          keyboardHeight,
+          baseHeight: bodyHeights.base,
+          height: bodyHeights.now,
+          bottomInset,
+          answering: session.phase === 'answering',
+        });
   const sessionRef = useRef(session);
   sessionRef.current = session;
   const [answer, setAnswer] = useState<Answer | undefined>();
@@ -237,6 +248,23 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     if (one) return [one];
     return lookupHomographGlosses({ token, lexicon, introducedIds, lessonOrder: order, gender, conceal });
   }, [introducedIds, gender, conceal, cur, order]);
+  // In context (ADR 0020): the phrase a tapped word belongs to; a Hebrew prompt word opens only Arabic of the answer.
+  // Before the check, a gloss that gives the answer away is a hint (`hintable`).
+  const hintable = glossHintable(cur?.exercise.kind, !!feedback);
+  const answerArabic = useMemo(() => (cur ? hebrewPromptArabic(cur.exercise, gender) : []), [cur, gender]);
+  const tapGloss = useCallback(
+    (_token: string, where: GlossWhere) => {
+      const common = { lexicon, introducedIds, gender, lessonOrder: order, conceal, hintable, words: where.words, index: where.index };
+      return where.lang === 'ar' ? arabicTapGloss({ ...common, spans: where.spans }) : hebrewTapGloss({ ...common, answerArabic });
+    },
+    [introducedIds, gender, order, conceal, hintable, answerArabic],
+  );
+  // A hint taken in this showing (ADR 0020 §2): the answer grades `hard`. Keyed by the showing, so it never carries over.
+  const [hintedAt, setHintedAt] = useState<string | null>(null);
+  const hinted = hintedAt === showing;
+  const hintedRef = useRef(hinted);
+  hintedRef.current = hinted;
+  const takeHint = useCallback(() => setHintedAt(showing), [showing]);
   // The bottom-bar button of a paced exercise (dialogue, story). Keyed by the showing, so a button left over from the
   // previous exercise is never shown for the next one.
   const [footerState, setFooterState] = useState<{ showing: string; footer: ExerciseFooter | null }>({ showing: '', footer: null });
@@ -246,20 +274,30 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const hintRef = useRef(hint);
   hintRef.current = hint;
   const toggleGloss = useCallback(
-    (id: string, token: string, fixed?: WordGloss) => {
-      const next = nextGlossHint(hintRef.current, id, fixed ? [fixed] : lookupGloss(token));
+    (id: string, token: string, fixed?: WordGloss, where?: GlossWhere) => {
+      const tap = !fixed && where ? tapGloss(token, where) : undefined;
+      const glosses = fixed ? [fixed] : where ? (tap?.words ?? []) : lookupGloss(token);
+      const next = nextGlossHint(hintRef.current, id, glosses, tap, where);
       setHint(next);
       if (next) lightHaptic();
     },
-    [lookupGloss],
+    [lookupGloss, tapGloss],
   );
   const dismissGloss = useCallback(() => setHint(null), []);
   useEffect(() => {
     setHint(null);
   }, [session.cursor, session.phase]);
+  const inSpan = useCallback((place: GlossPlace) => inGlossSpan(hint, hinted, place), [hint, hinted]);
+  // The words this lesson teaches keep the "new word" colour in the lesson (not in reviews or a warm-up from earlier lessons).
+  const newKeys = useMemo(
+    () => (isReviewLessonId(lesson.id) ? new Set<string>() : newWordKeys(lesson.newItems.flatMap((id) => (lexicon[id] ? [lexicon[id]!] : [])))),
+    [lesson],
+  );
+  const warmupNow = !!cur?.warmup;
+  const isNew = useCallback((token: string) => !warmupNow && isNewWord(newKeys, token), [warmupNow, newKeys]);
   const glossApi = useMemo(
-    () => ({ lookup: lookupGloss, activeId: hint?.id ?? null, toggle: toggleGloss, dismiss: dismissGloss }),
-    [lookupGloss, hint, toggleGloss, dismissGloss],
+    () => ({ lookup: lookupGloss, tapGloss, activeId: hint?.id ?? null, inSpan, toggle: toggleGloss, dismiss: dismissGloss, hinted, takeHint, isNew }),
+    [lookupGloss, tapGloss, hint, inSpan, toggleGloss, dismissGloss, hinted, takeHint, isNew],
   );
 
   // ---- engine wiring -------------------------------------------------------------------------------
@@ -267,7 +305,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     (a: Answer | undefined): CheckResult | undefined => {
       const s = sessionRef.current;
       if (!a || s.phase !== 'answering' || !current(s)) return undefined;
-      const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() });
+      // The keyboard closes with the check (the "Done" key, "בדיקה", "לא יודע"): the feedback sheet sits at the bottom.
+      dismissKeyboard();
+      const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() }, { hinted: hintedRef.current });
       sessionRef.current = state;
       submittedRef.current = a;
       setSession(state);
@@ -485,7 +525,14 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
 
         {hint && !explanationOpen ? (
           <View style={styles.hint}>
-            <WordGlossHint glosses={hint.glosses} onDismiss={dismissGloss} />
+            <WordGlossHint
+              glosses={hint.glosses}
+              phrase={hint.phrase}
+              hint={hint.hint && hintable}
+              revealed={hinted}
+              onReveal={takeHint}
+              onDismiss={dismissGloss}
+            />
           </View>
         ) : null}
 

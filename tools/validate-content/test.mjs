@@ -117,6 +117,20 @@ check('MSA in type_ar answers is caught', hasErr(msaAnswer, /"ماذا"/));
 // the valid fixture contains ماذا inside msaContrast and must not be flagged (covered by valid passing)
 check('msaContrast is exempt (valid fixture passes)', v.code === 0);
 
+const glossOk = mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'read_select').prompt.glosses = [{ ar: d.exercises.find((e) => e.kind === 'read_select').prompt.ar.split(' ')[0], he: 'שלום' }];
+}));
+check('a gloss span that is a word run of the text passes (ADR 0020)', glossOk.code === 0);
+const glossBad = mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'read_select').prompt.glosses = [{ ar: 'كنت بشتغل', he: 'הייתי עובד' }];
+}));
+check('a gloss span not in the text is caught', hasErr(glossBad, /gloss span "كنت بشتغل" is not a run of whole words/));
+const glossNoHe = mutated((edit) => edit(L1, (d) => {
+  const p = d.exercises.find((e) => e.kind === 'read_select').prompt;
+  p.glosses = [{ ar: p.ar.split(' ')[0], he: '' }];
+}));
+check('a gloss span without he is caught', hasErr(glossNoHe, /a gloss span is \{ar, he\}/));
+
 console.log('item 4: counts, ratio, kinds, answers');
 const noTip = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { delete d.grammarTip; }));
 check('grammar_tip without unit.grammarTip is an error', hasErr(noTip, /grammar_tip exercise but/));

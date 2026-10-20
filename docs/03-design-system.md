@@ -89,6 +89,7 @@
 | `warningSoft` / `onWarningSoft` | `#F8ECD2` / `#6A4708` | גיליון "כמעט" (7.12:1) |
 | `xp` / `onXp` | `#E5B53E` / `#221A13` | "שמש": מילוי בלבד (טבעת יעד, פס XP; 8.99:1) |
 | `xpText` | `#7A5A0E` | מספרי XP כטקסט |
+| `newWord` | `#7A5A0E` | מילה חדשה בשיעור שמלמד אותה (זהב כמו תג "חדש!"), ערבית 700; נבדק על `bg`/`surface`/`surfaceRaised`/`bgSunken` |
 | `streak` | `#E26A2C` | להבה (אייקון בלבד; לבן עליו 3.3:1 — לא לטקסט) |
 | `streakText` | `#B8460F` | מספר הרצף כטקסט (4.93:1) |
 | `lapis` | `#2F52C4` | צבע דובר בסיפורים |
@@ -131,6 +132,7 @@
 | `warningDepth` | `#A8823C` |
 | `warningSoft` / `onWarningSoft` | `#33280F` / `#F0D79F` |
 | `xp` / `xpText` / `onXp` | `#E5B53E` / `#E5B53E` / `#15110D` |
+| `newWord` | `#E5B53E` |
 | `streak` / `streakText` | `#F08A4B` / `#F08A4B` |
 | `lapis` | `#8FA8FF` |
 | `disabledFace` / `disabledText` | `#29221C` / `#8C7D6C` |
@@ -154,7 +156,7 @@
 | נבחר (לא נבדק) | `primary` | נקודה/סימון ◉ | מסגרת עבה 2dp + רקע `primarySoft` | — |
 בדיקה: כל מסך משוב חייב לעבור סימולציית Deuteranopia/Protanopia/Tritanopia (Xcode Accessibility Inspector / Android Studio) — במשוב נשארים ✓/✕ ברורים.
 
-**בפועל (`FeedbackSheet`, `ChoiceList`, `MatchPairs`):** נכון = ✓ (`check`) ב-`success`; שגוי = ✕ (`close`) ב-`error`; כמעט = אייקון `info` (לא ≈) ב-`warning` — ללא מסגרת תפר-רץ ובלי מסגרת כפולה לשגוי. ל-Sheet פס עליון 3dp בצבע המצב וכותרת טקסט בכל מצב. בבחירה (`ChoiceList`) נבחר = מסגרת `primary` + רקע `primarySoft`; אחרי בדיקה נכון = `success`/`successSoft`, שגוי = `error`/`errorSoft` (בלי אייקון על הכרטיס עצמו; האייקון והטקסט ב-Sheet). ב-`MatchPairs` לכל כרטיס סימון אייקון (✓/מטרה/✕).
+**בפועל (`FeedbackSheet`, `ChoiceList`, `MatchPairs`, מאז 1.9.29):** נכון = ✓ (`check`) ב-`success`; שגוי = ✕ (`close`) ב-`error`; כמעט = ≈ (`almost`, Lucide `EqualApproximately`) ב-`warning` — ללא מסגרת תפר-רץ ובלי מסגרת כפולה לשגוי. ל-Sheet אין פס צבעוני: המצב נישא ברקע הרך, בעיגול האייקון ובכותרת. בבחירה (`ChoiceList`) נבחר = מסגרת `primary` + רקע `primarySoft`; אחרי בדיקה נכון = `success`/`successSoft` עם ✓, שגוי = `error`/`errorSoft` עם ✕ — על הכרטיס עצמו, בקצה השמאלי. ב-`MatchPairs` לכל כרטיס סימון אייקון (✓/מטרה/✕).
 
 ---
 
@@ -189,7 +191,7 @@
 | `heNumber` | 32 | 38 | 600 | ספרות סטטיסטיקה (`StatRow`) |
 | `hePrompt` | 21 | 30 | 600 | ההנחיה העברית של תרגיל (בשימוש מחבילת R2) |
 
-הנחיית תרגיל ("תרגמו את המשפט") = `heH3`. אין טקסט עברי מתחת ל-12dp. הדגשה `{b:…}` ב-`AppText` = Rubik 700 (משפחה אמיתית, לא `fontWeight` סינתטי).
+הנחיית תרגיל ("תרגמו לערבית", "מה שמעתם?") = `hePrompt` (21/30, 600; דרך `Prompt`). אין טקסט עברי מתחת ל-12dp. הדגשה `{b:…}` ב-`AppText` = Rubik 700 (משפחה אמיתית, לא `fontWeight` סינתטי).
 
 **ערבית (תוכן לימודי)** — צעד אחד גדול יותר מ-1.9.24; line-height גבוה כדי להכיל ניקוד (פתחה מעל, כסרה מתחת, שדה+תנועה):
 | טוקן | size | lineHeight | יחס | שימוש |
@@ -206,7 +208,7 @@
 3. אסור letterSpacing ≠ 0 על ערבית (שובר חיבור אותיות). אסור `textTransform`.
 4. אסור לחתוך (`numberOfLines`) טקסט ערבי לימודי. עוטפים בשורות; Tile לא נחתך אלא גדל.
 5. `textAlign: 'center'` ב-Tile; בכל שאר המקומות `start` (= ימין ב-RTL). בפועל: `writingDirection: 'rtl'` מוגדר בכל טקסט ערבי ועברי, ויישור הטקסט נקבע במקום (`'auto'` / `'right'` / `'center'`), לא דרך `start`.
-6. משקל 500 ברירת מחדל; 700 להדגשת מילה חדשה (ורק היא).
+6. משקל 500 ברירת מחדל; 700 להדגשת מילה חדשה (ורק היא). **מילה חדשה** (מאז 1.9.32, בקשת בן): בשיעור שמלמד אותה, כל מילה ערבית שהיא אחת מצורות ה-`newItems` של השיעור (כתיב רגיל ומנוקד, שתי צורות המגדר; השוואה אחרי `normalizeArabic`, מילה-מילה כמו פירושי המילים) מצוירת בצבע `newWord` ובמשקל 700, דרך `GlossWord` (`isNew` ב-`GlossApi`, `features/lesson/newWords.ts`). **לא** בתוך אפשרות תשובה (`GlossOnLongPress`: ChoiceList) ולא ב-Tile — שם הצבע היה מסגיר את התשובה, כי המסיחים הם בדרך כלל מילים ישנות; לא בחזרה ולא בתרגיל חימום משיעורים קודמים. קורא-מסך שומע "מילה חדשה" בתווית המילה.
 7. הגדרת משתמש "גודל טקסט בערבית" (`prefs.arabicScale`, פרופיל): 3 צעדים — `×1.0` "רגיל" (ברירת מחדל), `×1.15` "גדול", `×1.3` "גדול מאוד" — מוכפלים בגודל ובגובה השורה של סולם `ar*`, בנוסף ל-dynamic type של המערכת (§14). אין צעד `×0.9`.
 
 **תעתיק עברי (מוערם מתחת לערבית):**
@@ -288,7 +290,7 @@
 | `disabled` | `disabledFace` | — | `disabledText` |
 
 **Tile (WordTile)**: face `surface`, border 2dp `border`, depth 3dp `outline`. בחירה: face `primarySoft`, border 2dp `primary`, depth `primary`. נכון: `successSoft`/`success`. שגוי: `errorSoft`/`error`. (+ אייקון כמצוין ב-§2.5)
-**בפועל** (`features/lesson/components/TileBuilder.tsx`): ה-Tile הוא `Pressable` מקומי ולא רכיב 3D מונפש: face `surface`, border 2dp `border`, קצה תחתון 4dp בצבע `outline` (במקום depth 3dp), רדיוס 14, `minHeight`/`minWidth` 56; אין מצבי נבחר/נכון/שגוי לכל Tile (Tile נבחר עובר לשורת התשובה ומשאיר חריץ מקווקו ב-bank); אחרי בדיקה רק צבע שורת התשובה משתנה (`successSoft`/`warningSoft`/`errorSoft`).
+**בפועל** (`features/lesson/components/TileBuilder.tsx`): ה-Tile הוא `Pressable` מקומי ולא רכיב 3D מונפש: face `surface`, קו שיער 1dp `border`, קצה תחתון 3dp בצבע `outline`, רדיוס `tile` (14), `minHeight`/`minWidth` 56, ערבית 26/44; אין מצבי נבחר/נכון/שגוי לכל Tile (Tile נבחר עובר לשורת התשובה ומשאיר חריץ מקווקו ב-bank). שורת התשובה היא **שורת מחברת**: קו תחתון 2dp (`outline`) וקו שני חלש מתחתיו; אחרי בדיקה הקו בצבע המצב והשורה ברקע הרך שלו (`successSoft`/`warningSoft`/`errorSoft`).
 
 **הצל על הרצפה:** מתחת לכל קבוצת Tiles אין צל. העומק הוא הצל.
 
@@ -327,7 +329,7 @@
 | אירוע | אנימציה בפועל | משך |
 |---|---|---|
 | לחיצה על `Button` | face יורד ל-`depth.button` ועולה ב-`withSpring(press)` (§5) | 80 + קפיצה |
-| FeedbackSheet (כל שלושת המצבים) | `SlideInDown.duration(240)` (Reanimated layout animation), בלי קפיצת `sheet` ובלי אווטאר/"+1 XP" | 240 |
+| FeedbackSheet (כל שלושת המצבים) | `Animated.timing` של React Native: שקיפות 0→1 והחלקה 24→0dp (לא `entering` של Reanimated על תצוגה עם כפתורים: באנדרואיד יעד המגע נתקע), בלי קפיצת `sheet` ובלי אווטאר/"+1 XP" | 240 |
 | מילוי ProgressBar | `withTiming` ל-ratio החדש (`motion.duration.base`), בלי shimmer ובלי הבזק זהב בהשלמה | 240 |
 | טבעת יעד יומי (`GoalRing`, 56dp) | קשת `xp` מתמלאת מהערך הקודם (`withTiming`); סטטית ב-reduce-motion | 400 |
 | רצף תשובות נכונות (milestone) | `StreakBurst`: תג "🔥 N" קופץ מ-0.6 ל-1 (`withSpring`) + 6 כוכבי `Star8` מתפזרים ונמוגים; בנוסף `streakHaptic` | 600 |
@@ -337,7 +339,7 @@
 **מפרט שלא מומש** (אין קוד): Tile שעף לשורת התשובה ובחזרה (`settle`; בפועל קפיצה מיידית), shake של שורת התשובה בשגוי, החלפת `CharacterAvatar`, מעבר תרגיל בהחלקה, shimmer ב-ProgressBar, `StreakFlame` מונפש (להבה ב-`Icon` סטטי), Toast נכנס מלמעלה (בפועל `ToastHost` של החברים מופיע ונעלם אחרי 4000ms בלי אנימציה, ולא 3000ms).
 
 ### 6.6 Reduce Motion (`AccessibilityInfo.isReduceMotionEnabled`)
-ה-hook `useReduceMotion()` (`ui/useReduceMotion.ts`) מחזיר `null` עד שהערך ידוע, אחר כך `true`/`false` (כשל = `false`), כדי שתנועה דקורטיבית לא תתחיל ותיעצר. **אין הגדרה פנימית "הפחת אנימציות"**: רק העדפת המערכת. בפועל: `GoalRing` (ללא אנימציה), `useCountUp` (המספר הסופי מיד), `Celebration` (לא מצייר), `LevelCard` (בלי `FadeIn`) ו-`StreakBurst` (תג סטטי; בודק את `AccessibilityInfo` בעצמו) מכבדים אותה. ה-`Button` וה-`FeedbackSheet` אינם משתנים (3D press נשמר במפורש; `SlideInDown` של ה-Sheet נשאר).
+ה-hook `useReduceMotion()` (`ui/useReduceMotion.ts`) מחזיר `null` עד שהערך ידוע, אחר כך `true`/`false` (כשל = `false`), כדי שתנועה דקורטיבית לא תתחיל ותיעצר. **אין הגדרה פנימית "הפחת אנימציות"**: רק העדפת המערכת. בפועל: `GoalRing` (ללא אנימציה), `useCountUp` (המספר הסופי מיד), `Celebration` (לא מצייר), `LevelCard` (בלי `FadeIn`) ו-`StreakBurst` (תג סטטי; בודק את `AccessibilityInfo` בעצמו) מכבדים אותה. ה-`Button` אינו משתנה (3D press נשמר במפורש); ה-`FeedbackSheet` מופיע במקומו בלי תנועה.
 המפרט המלא להלן הוא כיוון לעתיד — כשמופעל, **מחליפים תנועה בשינוי מצב מיידי או crossfade 150ms:**
 | רגיל | Reduce Motion |
 |---|---|
@@ -402,7 +404,7 @@
 5. **פיסוק סוגר** (. ? ! , :) בסוף משפט ערבי: שייך לריצת הערבית (`؟` ערבית, `،` ערבית) — תמיד מוצג ב-`ArabicText` ולא מושאר "לצד" הטקסט העברי. בטקסט עברי — פיסוק עברי רגיל.
 
 ### 9.2 בידוד Bidi
-**בפועל:** אין מודול `bidi` ואין עטיפת FSI/PDI לערבית. כשערבית משובצת בתוך משפט עברי ("הביטוי **كيفك** פירושו…") כותבים בטקסט `{ar:كيفك}`; `AppText` מפרק את המחרוזת (`splitRich` מ-`@app/core`) ומרנדר את הריצה הערבית כ-`<Text>` מקונן בגופן `arS` בגודל הטקסט + 3dp (ריצת bidi נפרדת, כך שהאותיות לא מתהפכות), ו-`{b:…}` כמודגש (800). מספרים/טקסט LTR נעטפים ב-`ltr()` או ב-LRM (§9.1 סעיף 4). `accessibilityLabel` בנויים מטקסט נקי (אין תוויות עם תווי בקרה, ראו §14).
+**בפועל:** אין מודול `bidi` ואין עטיפת FSI/PDI לערבית. כשערבית משובצת בתוך משפט עברי ("הביטוי **كيفك** פירושו…") כותבים בטקסט `{ar:كيفك}`; `AppText` מפרק את המחרוזת (`splitRich` מ-`@app/core`) ומרנדר את הריצה הערבית כ-`<Text>` מקונן בגופן `arS` (ריצת bidi נפרדת, כך שהאותיות לא מתהפכות). **כלל אחד לכל ערבית משובצת** (`ui/inlineArabic.ts`, גם בשורות הטיפ של `TipBody`): גודל הערבית = (גודל העברית + 2) × קנה המידה של הגופן הערבי, ושורה שמכילה ריצה ערבית מקבלת גובה שורה של לפחות 1.8 × גודל הערבית — אחרת הערבית נחתכת באנדרואיד (דיווח 1.9.27). טקסט עברי שמצטט ערבית (פירוש, אפשרות בחירה) הוא תמיד `AppText` ולעולם לא רכיב ערבי: `isArabicAnswer` (`features/lesson/arabicAnswer.ts`) מחליט, וטקסט עם אות עברית או סימון `{…}` אינו "תשובה ערבית", ו-`{b:…}` כמודגש (800). מספרים/טקסט LTR נעטפים ב-`ltr()` או ב-LRM (§9.1 סעיף 4). `accessibilityLabel` בנויים מטקסט נקי (אין תוויות עם תווי בקרה, ראו §14).
 כללים שנשארים בתוקף:
 - שילוב של שלוש כתיבות באותה שורה (ערבית + תעתיק עברי + מספר) **אסור**: כל אחת בשורה/רכיב משלה.
 - **מפרט שלא מומש** (אם יתגלו שגיאות bidi שה-nested `Text` לא פותר): `bidi.isolate(ar)` שעוטף ב-FSI (U+2068) … PDI (U+2069), ו-`<ArabicText inline>`.
@@ -492,13 +494,13 @@
 | רכיב | מימוש | בפועל (הבדלים מהמפרט המקורי) |
 |---|---|---|
 | **ArabicText** | `ui/ArabicText.tsx`, עטיפה `ArabicBlock` | ראו §10. אין מצב `playing` על הטקסט (ההשמעה מסומנת רק בכפתור) |
-| **AudioButton** | `features/lesson/components/AudioButton.tsx` | עיגול בגדלים `xl` 96 / `lg` 64 / `md` 48 / `sm` 40; פנים `primarySoft` + מסגרת 2dp `primary` (`primary` מלא בזמן השמעה); אייקונים Lucide — רמקול, חילזון להשמעה איטית (`slow`), רמקול מושתק (`muted`, אטימות 0.45 ובלי פעולה). אין מצבי `loading`/`error`, גלי-קול מונפשים או וריאנט `recording` (ההקלטה העצמית מנוגנת בכפתור `Button` "השמע הקלטה שלי") |
+| **AudioButton** | `features/lesson/components/AudioButton.tsx` | עיגול בגדלים `xl` 96 / `lg` 64 / `md` 48 / `sm` 40; פנים `primarySoft` בלי מסגרת, אייקון `primary` (`primaryFill` + `onPrimaryFill` בזמן השמעה), הקטנה ל-0.95 בלחיצה; אייקונים Lucide — רמקול, חילזון להשמעה איטית (`slow`), רמקול מושתק (`muted`, אטימות 0.45 ובלי פעולה). אין מצבי `loading`/`error`, גלי-קול מונפשים או וריאנט `recording` (ההקלטה העצמית מנוגנת בכפתור `Button` "השמע הקלטה שלי") |
 | **MicButton** | `Pressable` בתוך `SpeakFlow` | ראו §11.2.1; לא רכיב נפרד |
 | **SpeechResult** | בתוך `SttPanel` (`SpeakFlow`) | "שמענו:" + התמלול + רשימת מילות המשפט, כל אחת עם ✓ (`success`) או ✕ (`error`, קו תחתון). לא `successSoft`/`errorSoft` |
 | **InputModeToggle** | בתוך `TypingField` (`TypeAnswer.tsx`) | לחצן יחיד בגובה 48dp בשני חצאים "ערבית / תעתיק"; החצי הנבחר ברקע `primary` + טקסט `textInverse` (לא `primarySoft` + ✓). `accessibilityRole="button"` (לא `tablist`/`tab`). נזכר ב-`prefs.typingInputMode`; מופיע רק כשאפשר לבדוק גם בתעתיק (`translitAnswerable`) |
 | **AnswerDiff** | `AlmostDiff` בתוך `FeedbackSheet` | שני כרטיסים מתויגים ("מה שכתבת" / "התשובה הנכונה"), האותיות השונות במשקל 800, בצבע `onErrorSoft`/`onSuccessSoft` על רקע `errorSoft`/`successSoft` עם קו תחתון מקווקו, ושורת רמז "החסר: … · המיותר: …". לא `warning` |
-| **WordTile / TileBank / AnswerRow** | `TileBuilder.tsx` | ראו §5 ("בפועל") ו-§9.3. שורת תשובה במסגרת מקווקמת 2dp (`minHeight` 76), bank על `bgSunken`; Tile מכיל תעתיק קטן (12dp) מתחת לערבית כשהתעתיק מופעל; הצבה והסרה בהקשה, ללא אנימציה וללא גרירה |
-| **OptionCard** | `ChoiceList.tsx` (`radiogroup`) | כרטיס `minHeight` 52, מסגרת 2dp, רדיוס 16; כפתור שמע `md` לצד האפשרות כשיש; `accessibilityRole="radio"`. אין מקשי 1–4 ואין וריאנט `image` |
+| **WordTile / TileBank / AnswerRow** | `TileBuilder.tsx` | ראו §5 ("בפועל") ו-§9.3. שורת תשובה כשורת מחברת (`minHeight` 80, קו תחתון 2dp), bank על `bgSunken`; Tile מכיל תעתיק קטן (12dp) מתחת לערבית כשהתעתיק מופעל; הצבה והסרה בהקשה, ללא אנימציה וללא גרירה |
+| **OptionCard** | `ChoiceList.tsx` (`radiogroup`) | כרטיס `minHeight` 54, מסגרת 2dp (`border` כשאינו נבחר), רדיוס `md`, הקטנה ל-0.98 בלחיצה, ✓/✕ על הכרטיס אחרי בדיקה; כפתור שמע `md` לצד האפשרות כשיש; `accessibilityRole="radio"`. אין מקשי 1–4 ואין וריאנט `image` |
 | **FeedbackSheet** | `FeedbackSheet.tsx` | §11.2.2 |
 | **StreakFlame** | לא קיים | להבה = אייקון Lucide `flame` (מסך הסיום, כרטיס הפרופיל) ו-`StreakBurst` (תג "🔥 N" עם כוכבים, §6.5) על רצף תשובות נכונות; אין רכיב מצבים `active-today`/`at-risk`/`lost` |
 | **XPBadge** | לא קיים | XP מוצג כטקסט (`stat` במסך הסיום, `Stat` בפרופיל) ו-chip "חדש!" בצבע `xp` ב-`IntroCard`; אין `chip`/`counter`/`big` |
@@ -506,7 +508,7 @@
 | **UnitHeader** | כרטיס יחידה ב-`LearnScreen.tsx` | כרטיס יחידה עם שורות "מה תדעו" (`canDoHe`, עד 3) והערות תרבות מתקפלות; אין StitchBorder |
 | **CharacterAvatar** | לא קיים; `Avatar` ב-`dialogue/parts.tsx` | עיגול צבעוני עם אות ראשונה של שם הדמות (צבע דובר מ-`speakerTint`; `talking` = מסגרת `focusRing`). אין איורים (§11.2.4) |
 | **SpeechBubble** | בועה בתוך `Dialogue.tsx` / `story/StoryParts.tsx` | `Card`-דמוי עם `radius.md`, מסגרת 2dp (פס עבה 4dp בצד הדובר בצבע הדובר), רקע `primarySoft` לבועת הלומד ולדובר הפעיל, מסגרת מקווקמת לתור שממתין ללומד; אין זנב |
-| **GoalRing** | `features/learn/GoalRing.tsx` | טבעת 56dp (עובי 6) עם קשת `xp` על `bgSunken`; בפנים "done/goal" או ✓; בלי וריאנט `bar` |
+| **GoalRing** | `features/learn/GoalRing.tsx` | טבעת 56dp (עובי 6) עם קשת `xp` על `bgSunken`; בפנים "done/goal" או ✓; `onFill` (בכרטיס "המשך" על `primaryFill`): מסילה שקופה למחצה ותווית/✓ `onPrimaryFill`; בלי וריאנט `bar` |
 | **TabBar** | `app/(tabs)/_layout.tsx` (expo-router `Tabs`) | **ארבעה** טאבים: למידה, תרגול, חברים (רק כשחשבונות זמינים בבנייה), פרופיל; אייקוני Lucide (פעיל = קו עבה 2.75, לא מלא), צבע פעיל `primary`, לא-פעיל `textTertiary`, גובה 64 + safe-area, מסגרת עליונה 2dp; אין כתם `primarySoft` ו-badge-dot |
 | **Stat** | `Stat` ב-`ProfileScreen.tsx` | מספר + תווית + אייקון (מקומי לפרופיל) |
 | **EmptyState / ErrorState** | `StatePanel` + `RetryButton` ב-`features/friends/parts.tsx` | `Star8` עם אייקון, כותרת `heH2`, גוף, פעולות; משותף לריק ולשגיאה/offline של החברים |
@@ -526,7 +528,7 @@
 אין "החזק כדי לדבר" (נגישות מוטורית): לחיצה = התחל, לחיצה = סיים.
 
 #### 11.2.2 FeedbackSheet — מבנה
-תחתון, מעל תוכן התרגיל, רדיוס עליון 28 (`xl`), פס עליון 3dp בצבע המצב, צל `shadowLg`, ריפוד `gutter` 20 בצדדים ו-16 מלמעלה/למטה (`shadowLg` מוגדר גם בכהה); אין גובה מינימלי של 148dp. נכנס ב-`SlideInDown.duration(240)` ונשאר עד "המשך". גוף התוכן גולל כשהמסך נמוך (`feedbackBodyMaxHeight`).
+תחתון, מעל תוכן התרגיל, רדיוס עליון 28 (`xl`), בלי פס צבעוני; בבהיר צל `shadowLg` כלפי מעלה, בכהה בלי צל ועם קו שיער 1dp `border` למעלה; ריפוד `gutter` 20 בצדדים ו-16 מלמעלה/למטה; אין גובה מינימלי של 148dp. נכנס בעלייה ודהייה של 240ms (`Animated` של React Native — לא Reanimated, ראו התקלה של גיליון שנתקע באנדרואיד) ונשאר עד "המשך". גוף התוכן גולל כשהמסך נמוך (`feedbackBodyMaxHeight`). כרטיסי "התשובה הנכונה" / "מה שכתבת" ו"למה?" הם כרטיסים לבנים (`surface`, רדיוס 18) בלי מסגרת; התווית של כרטיס תשובה מלווה ב-✓ או ✕ קטן.
 ```
 ┌───────────────────────────────────────────┐
 │ (●✓)  נכון!  / מצוין! / בול!       [דיווח]│  ← heH2 + עיגול 32dp (+StreakBurst במילסטון; אייקון דיווח למחובר)
@@ -539,8 +541,8 @@
 | וריאנט | רקע | אייקון | כפתור | כותרת |
 |---|---|---|---|---|
 | `correct` | `successSoft` | ✓ בעיגול `success` | `success` "המשך" | מסתובבת: "נכון!", "בול!", "מצוין!", "יפה מאוד!"; במילסטון רצף — `correctRunTitle(n)` + `StreakBurst` |
-| `almost` (תרגילי הקלדה) | `warningSoft` | `info` בעיגול `warning` (טקסט/אייקון `onWarning`) | **`ember`** (פני `secondary`) "המשך"; לא פני `warning` | "כמעט! שימו לב לכתיב" (קבוע) + `AlmostDiff` (§11.2) |
-| `wrong` | `errorSoft` | ✕ בעיגול `error` | `danger` "המשך" | מסתובבת: "לא בדיוק", "כמעט שם", "עוד נתקן את זה" (ללא אשמה; **אסור** "טעות!") + כרטיס "התשובה הנכונה" |
+| `almost` (תרגילי הקלדה) | `warningSoft` | ≈ (`almost`) בעיגול `warning` (אייקון `onWarning`) | **`amber`** (פני `warning`) "המשך" — אותו גוון כמו הגיליון | "כמעט! שימו לב לכתיב" (קבוע) + `AlmostDiff` (§11.2) |
+| `wrong` | `errorSoft` ("חימר") | ✕ בעיגול `error` | `danger` (`errorFill`) "המשך" | מסתובבת: "לא בדיוק", "עוד לא", "עוד נתקן את זה" (ללא אשמה; **אסור** "טעות!", ואין "כמעט…" — שמור ל-`almost`) + כרטיס "התשובה הנכונה" |
 וריאנטים של סוגי תרגיל: `match_pairs` — "כל הזוגות נכונים!" / "סיימנו!" (בלי תשובה נכונה; אחרי טעויות נצבע כ-`almost`); `dialogue` — "N מתוך M שורות נכונות" ולכל שורה שגויה כרטיס "שורה i, התשובה הנכונה". כשהתרגיל נכנס לתור חוזר מתווספת שורה "עוד ננסה את זה שוב בהמשך".
 הצגת תשובה נכונה: `ArabicBlock` `arM` לפי מתג התעתיק + כפתור שמע `sm`; מחרוזת ערבית בלבד מוצגת ב-`arM`+6. ב-`almost`: "מה שכתבת" ו"התשובה הנכונה" זה מעל זה, הפרש מודגש (משקל 800, צבע ורקע רך וקו תחתון מקווקו — **ולא** רק צבע), זהה בשיטת קלט ערבית ובשיטת תעתיק.
 נגישות: `accessibilityLiveRegion="assertive"` ו-`announceForAccessibility(title)`. הפוקוס לא מועבר לכותרת, וכפתור "המשך" אינו מסומן כ-default action למקלדת חומרה (המפרט המקורי; לא מומש).
@@ -549,10 +551,10 @@
 המסלול ליניארי: **רק הצעד הבא פתוח**, השאר נעולים, והושלמו ניתנים לתרגול חוזר. כל צעד (שיעור או נקודת ביקורת) הוא `PathRow` ב-`LearnScreen.tsx` ולא `Card` בגובה 64:
 | מצב | מראה | אייקון | התנהגות |
 |---|---|---|---|
-| `locked` | שורה שקופה ב-60% אטימות, כותרת `text`, משנה "נעול" | מנעול (`textTertiary`) | **לא לחיץ** (`disabled`) — אין Toast ואין פטיקה |
-| `current` | גוף מלא ב-`primary` (גובה 76, `radius.lg`), טקסט `textInverse`, משנה "השיעור הבא" / "אתגר דיבור" / "קודם רענון סוף הסקשן", ו-pill לבן "התחילו" / "לרענון" | `play` | בדיוק אחד במסלול; auto-scroll אליו |
-| `done` | שורה שקופה, משנה "הושלם · דיוק N%" | `checkCircle` בצבע `success` | לחיצה = תרגול חוזר |
-| נקודת ביקורת | כמו לעיל | `flag` | אתגר דיבור בסוף יחידה; נפתחת אחרי שיעורי היחידה |
+| `locked` | שורה שקופה, כותרת `textSecondary`, משנה "נעול" (בלי שקיפות, מאז 1.9.30) | מנעול `textTertiary` בעיגול 32dp שקוע (`bgSunken` + קו שיער) | **לא לחיץ** (`disabled`) — אין Toast ואין פטיקה |
+| `current` | שורה רכה `primarySoft` (גובה ≥ 64, `radius.lg`), טקסט `text`, משנה "השיעור הבא" / "אתגר דיבור" / "קודם רענון סוף הסקשן", ו-pill עם מסגרת `primary` "התחילו" / "לרענון" | `play` `primary` בעיגול `surface` עם טבעת 2dp `primary` | בדיוק אחד במסלול; auto-scroll אליו |
+| `done` | שורה שקופה, משנה "הושלם · דיוק N%" | ✓ `onSuccessFill` בעיגול מלא `successFill` | לחיצה = תרגול חוזר |
+| נקודת ביקורת | כמו לעיל | `flag` בעיגול של המצב | אתגר דיבור בסוף יחידה; נפתחת אחרי שיעורי היחידה |
 הסטטוס מועבר גם בטקסט (המשנה), לא בצבע בלבד; `accessibilityState={{ disabled }}`. (בנוסף יש `SectionRefreshRow` לרענון סוף סקשן, [ADR 0009](adr/0009-refresh-unseen-items.md); שיעור `story` נקרא לפי סוגו ולא לפי מספר, [ADR 0013](adr/0013-story-lessons.md).) המפרט המקורי (כרטיס עם אייקון 40dp, כוכב-שמונה בשורה הנוכחית, Toast "השלם/י קודם…" לשורה נעולה) לא מומש.
 
 #### 11.2.4 CharacterAvatar — איורים סטטיים (לא מומש)

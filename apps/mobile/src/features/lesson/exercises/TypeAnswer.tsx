@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Card, space, type, useTheme } from '@/ui';
+import { AppText, Card, space, type, useKeyboardInput, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { GlossableHebrew } from '../components/WordGloss';
@@ -32,6 +32,8 @@ function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmi
   const [mode, setMode] = useState<InputMode>(forcedMode ?? (allowModes ? typingInputMode : 'ar'));
   const [text, setText] = useState('');
   const [focused, setFocused] = useState(false);
+  // The player lifts its bottom bar above the keyboard only while this field is focused (see ui/keyboardState).
+  const keyboard = useKeyboardInput();
 
   const emit = (t: string, m: InputMode) => onAnswerChange(t.trim() ? { kind: 'typed', text: t, mode: m } : undefined);
 
@@ -39,6 +41,8 @@ function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmi
     const next: InputMode = mode === 'ar' ? 'translit' : 'ar';
     void updatePrefs({ typingInputMode: next });
     setMode(next);
+    // The field re-mounts (see its key) and the old one may not report its blur.
+    keyboard.onBlur();
     setText('');
     onAnswerChange(undefined);
     lightHaptic();
@@ -74,8 +78,14 @@ function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmi
           setText(t);
           emit(t, mode);
         }}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
+        onFocus={() => {
+          setFocused(true);
+          keyboard.onFocus();
+        }}
+        onBlur={() => {
+          setFocused(false);
+          keyboard.onBlur();
+        }}
         onSubmitEditing={onSubmit}
         placeholder={mode === 'ar' ? 'כתבו בערבית' : 'כתבו בתעתיק עברי'}
         placeholderTextColor={c.textTertiary}
