@@ -217,6 +217,11 @@ check('dialogue select answer out of range is an error', hasErr(selectOob, /requ
 const badAnswer = mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'read_select').answer = 9; }));
 check('read_select answer out of range is an error', hasErr(badAnswer, /answer must be an index/));
 
+const indirectSpeak = mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'speak').promptHe = 'אמרו שאתם מברכים'; }));
+check('a speak promptHe in reported speech is an error', hasErr(indirectSpeak, /speak promptHe must be/));
+const directSpeak = mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'speak').promptHe = 'אמרו בקול: שלום'; }));
+check('a speak promptHe "<instruction>: <meaning>" passes', !hasErr(directSpeak, /speak promptHe must be/));
+
 console.log('item 5: intro_card per newItem');
 const noIntro = mutated((edit) => edit(L2, (d) => {
   d.exercises = d.exercises.filter((e) => e.kind !== 'intro_card');

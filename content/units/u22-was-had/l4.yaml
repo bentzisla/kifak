@@ -108,7 +108,7 @@ exercises:
   - אִחְנַא כֻּנַּא סַוַא
 - kind: speak
   target: *a1
-  promptHe: אמרו שהאנשים היו חרוצים.
+  promptHe: "אמרו בקול: האנשים היו חרוצים."
 - kind: listen_type
   audio:
     ar: القرية كانت زغيرة.

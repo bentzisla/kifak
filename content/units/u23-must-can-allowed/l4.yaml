@@ -140,7 +140,7 @@ exercises:
       f:
         ar: مضطرّة أروح
         heTranslit: מֻצְ'טַרַּה אַרוּח
-  promptHe: אמרו בקול שאתם {נאלצים|נאלצות} ללכת.
+  promptHe: "אמרו בקול: אני {נאלץ|נאלצת} ללכת."
 - kind: listen_type
   audio: c.mamnoo3_takol
   answers:

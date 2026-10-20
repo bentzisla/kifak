@@ -47,7 +47,7 @@ exercises:
   target:
     ar: أحسن شي كان البحر.
     heTranslit: אַחְסַן שִי כַּאן אִלְבַּחְר.
-  promptHe: אמרו בקול שהדבר הכי טוב היה הים.
+  promptHe: "אמרו בקול: הדבר הכי טוב היה הים."
 - kind: say_he_to_ar
   promptHe: כשראיתי את אחי, הלכנו לים
   target:

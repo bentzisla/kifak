@@ -61,7 +61,7 @@ exercises:
     heTranslit: מַע אִסַּלַאמֶה.
   answer: 1
 - kind: speak
-  promptHe: אמרו שבטוח שתבואו.
+  promptHe: "אמרו בקול: בטח שאבוא."
   target:
     ar: أكيد رح أجي.
     heTranslit: אַכִּיד רַח אַגִ'י.

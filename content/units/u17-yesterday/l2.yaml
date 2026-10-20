@@ -93,7 +93,7 @@ exercises:
   meaningHe: אני אכלתי חומוס.
   explainHe: כשאוכלים חומוס אומרים {ar:أكلت}.
 - kind: speak
-  promptHe: אמרו בקול שכתבתם אימייל.
+  promptHe: "אמרו בקול: כתבתי אימייל."
   target:
     ar: أنا كتبت إيميل
     heTranslit: אַנַא כַּתַבְּת אִימֵיל

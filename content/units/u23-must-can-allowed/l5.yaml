@@ -67,7 +67,7 @@ exercises:
   target:
     ar: بدّي أعمل موعد.
     heTranslit: בִּדִּי אַעְמַל מַוְעֵד.
-  promptHe: אמרו בקול שאתם רוצים לקבוע תור.
+  promptHe: "אמרו בקול: אני רוצה לקבוע תור."
 - kind: say_he_to_ar
   promptHe: אני לא {יכול|יכולה} לבוא היום
   target:

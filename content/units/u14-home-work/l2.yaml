@@ -86,7 +86,7 @@ exercises:
   - دفتر
   answer: 0
 - kind: speak
-  promptHe: שאלו איפה המפתח.
+  promptHe: "שאלו בקול: איפה המפתח?"
   target:
     ar: وين المفتاح؟
     heTranslit: וֵין אִלְמִפְתַאח?

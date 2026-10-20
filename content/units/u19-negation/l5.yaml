@@ -67,7 +67,7 @@ exercises:
   answer: 0
   explainHe: לגבר אומרים {ar:ليش ما رحت؟}, ולאישה {ar:ليش ما رحتي؟}.
 - kind: speak
-  promptHe: אמרו בקול ששום דבר לא הסתדר.
+  promptHe: "אמרו בקול: שום דבר לא הסתדר."
   target:
     ar: ما زبط ولا إشي.
     heTranslit: מַא זַבַט וַלַא אִשִי.

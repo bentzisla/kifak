@@ -133,7 +133,7 @@ exercises:
   - هون
 - kind: speak
   target: *a2
-  promptHe: אמרו בקול שאתם {צריכים|צריכות} ללכת.
+  promptHe: "אמרו בקול: אני {צריך|צריכה} ללכת."
 - kind: what_would_you_say
   situationHe: שואלים אם {אתה צריך|את צריכה} לחכות, ו{אתה|את} רוצה לומר שאין צורך.
   options:

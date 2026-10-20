@@ -1,0 +1,53 @@
+// A dialogue never moves on by itself (learner report u24.l5, 2026-10-20): after "I can't speak now" on a learner speak
+// line, that line and every later speak line show their text marked as skipped and wait for "הבא" (`dialogue-next`).
+// Plays the last checkpoint dialogue with speak lines (u24 today). Usage: pnpm --filter @app/mobile e2e:dialogue-skip (after export:web).
+import { chromium } from 'playwright';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { collectErrors, createHarness, loadCourse, serveDist } from './lib/harness.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const course = loadCourse(here);
+const unit = course.units.findLast((u) => u.checkpoint?.turns.some((l) => l.userTask === 'speak'));
+const { server, base } = serveDist(here);
+const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+const p = await b.newPage({ viewport: { width: 400, height: 860 } });
+await p.addInitScript(() => { window.__E2E_PLAIN__ = true; });
+const errs = collectErrors(p);
+const problems = [];
+const die = (msg) => { problems.push(msg); };
+const h = createHarness({ page: p, course, G: 'm', shotsDir: path.resolve(here, '../e2e-shots'), shotPrefix: 'dialogue-skip', die });
+const count = (sel) => p.locator(sel).count();
+const visible = (id) => count(`[data-testid="${id}"]:visible`);
+
+await p.goto(base); await p.waitForTimeout(2500);
+await h.onboard();
+await p.goto(base + 'checkpoint/' + unit.id); await p.waitForTimeout(2500);
+await p.locator('[data-testid="checkpoint-start"]:visible').first().click(); await p.waitForTimeout(800);
+
+const lines = unit.checkpoint.turns;
+const speakAt = lines.map((l, i) => (l.userTask === 'speak' ? i : -1)).filter((i) => i >= 0);
+const checked = new Set();
+for (let step = 0; step < 200; step++) {
+  if (await visible('cant-speak')) { await p.locator('[data-testid="cant-speak"]:visible').first().click(); await p.waitForTimeout(300); }
+  const shown = await count('[data-testid^="dialogue-turn-"]');
+  const i = shown - 1;
+  if (speakAt.includes(i) && !checked.has(i) && (await count(`[data-testid="dialogue-skipped-${i}"]`))) {
+    // The skipped line must still be the last one after a pause: nothing typed or added while "הבא" is not pressed.
+    await p.waitForTimeout(1500);
+    if ((await count('[data-testid^="dialogue-turn-"]')) !== shown || (await count('[data-testid="dialogue-typing"]'))) die(`line ${i} moved on without "הבא"`);
+    if (!(await visible('dialogue-next'))) die(`line ${i}: no "הבא" after the skip`);
+    checked.add(i);
+  }
+  if (await count('[data-testid^="verdict-"]:visible')) break;
+  if (await visible('option-0')) { await p.locator('[data-testid^="option-"]:visible').first().click(); continue; }
+  const next = p.locator('[data-testid="dialogue-next"]:visible').first();
+  if (await next.count()) await next.click({ timeout: 2000 }).catch(() => {});
+  else if (await visible('line-check')) { await h.tiles(h.rg(lines[i].text).ar); await h.click('line-check'); }
+  await p.waitForTimeout(300);
+}
+if (checked.size < speakAt.length) die(`only ${checked.size} of ${speakAt.length} speak lines were seen skipped`);
+if (errs.length) die('console errors: ' + errs.slice(0, 3).join(' | '));
+console.log(problems.length ? 'FAIL\n' + problems.join('\n') : `OK: ${checked.size} skipped speak line(s) waited for "הבא"`);
+await b.close(); server.close();
+process.exit(problems.length ? 1 : 0);
