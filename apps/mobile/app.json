@@ -2,7 +2,7 @@
   "expo": {
     "name": "ערבית מדוברת",
     "slug": "arabic-duolingo",
-    "version": "1.9.41",
+    "version": "1.9.42",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "arabicduolingo",

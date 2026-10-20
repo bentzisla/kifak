@@ -94,15 +94,26 @@ export function WordsScreen() {
 
   const renderHard = (entry: HardEntry) => {
     if (entry.kind === 'pair') {
-      return <PairRowCard a={entry.a} b={entry.b} arabicFirst={arabicFirst} onPlay={(row) => play(row.audio)} audioEnabled={enabled} />;
+      return (
+        <PairRowCard
+          a={entry.a}
+          b={entry.b}
+          arabicFirst={arabicFirst}
+          onPlay={(row) => play(row.audio)}
+          audioEnabled={enabled}
+          selfTest={selfTest}
+          revealed={(id) => revealed.has(id)}
+          onToggle={toggle}
+        />
+      );
     }
     return (
       <WordRowCard
         row={entry.row}
         arabicFirst={arabicFirst}
-        selfTest={false}
-        revealed
-        onToggle={() => undefined}
+        selfTest={selfTest}
+        revealed={revealed.has(entry.row.id)}
+        onToggle={() => toggle(entry.row.id)}
         onPlay={() => play(entry.row.audio)}
         audioEnabled={enabled}
       />
