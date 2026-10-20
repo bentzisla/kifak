@@ -64,7 +64,7 @@ Some production prompts ask for many words from memory at once (u24.l4: a `tile_
 5. **Matching:** a Hebrew prompt word matches a meaning with or without its prefix letters (ו ה ב ל מ ש כ: ופתאום, השעה), and an Arabic word matches its lexicon item with or without a leading و / ف / ال (وفجأة).
 6. **Shown clearly:** a revealed prompt word keeps a "רמז" mark (a warm underline and background) until the exercise ends, and the feedback sheet lists the hints taken ("רמזים שקיבלתם (יחזרו לתרגול מוקדם יותר)").
 
-Not done here: a word bank for long prompts. Ben decides it from the count in the 2026-10-20 report (17 `say_he_to_ar` and 29 `tile_build` ask for more than 5 words or more than 3 lexicon items).
+Long prompts: Ben chose (2026-10-20, option B) that a long exercise never loses its tiles; see [ADR 0008](0008-retention-and-challenge.md) §4, "A long answer keeps its support".
 
 ## Consequences
 

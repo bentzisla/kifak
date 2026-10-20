@@ -1,6 +1,7 @@
 import type { ArText, Exercise, LexiconItem } from '@app/content-schema';
 import { normalizeArabic } from '../answer-match';
 import { resolveGender } from '../engine/answers';
+import { constituentMatches } from '../engine/constituents';
 import type { ChallengeLevel } from './controller';
 import type { Skill } from './skills';
 
@@ -29,6 +30,14 @@ export const TRANSFORM_LEVELS = {
 
 /** Dictating a sentence longer than this many words is too hard, so listen_select stays a choice. */
 export const LISTEN_TYPE_MAX_WORDS = 6;
+
+/**
+ * A long answer keeps its support (Ben, 2026-10-20; ADR 0008 §4): an answer with more than `words` words or more than
+ * `items` lexicon items is never turned into typing from memory, so a long `tile_build` keeps its tiles and a long
+ * `translate_select` its options. Items are the lexicon items the answer is made of, each word counted once (a matched
+ * chunk or frame covers its words; grammar items are not counted; see `recallItems`).
+ */
+export const LONG_ANSWER = { words: 5, items: 3 } as const;
 
 export interface TransformContext {
   lexicon: Record<string, LexiconItem>;
@@ -110,6 +119,37 @@ function usable(forms: Forms[]): boolean {
 
 function wordCount(s: string): number {
   return s.split(/\s+/).filter((w) => w !== '').length;
+}
+
+/** Words of an answer, punctuation not counted as a word. */
+function answerWords(s: string): number {
+  return s.replace(/[.,!?؟،:;"()\-–—]/g, ' ').split(/\s+/).filter((w) => w !== '').length;
+}
+
+/**
+ * How many lexicon items the learner has to recall to produce `ar`: the matched items (grammar left out) laid over the
+ * answer longest first, each taken only when none of its words is already covered. A chunk counts once, its words not again.
+ */
+function recallItems(ar: string, lexicon: Record<string, LexiconItem>): number {
+  const matched = [...constituentMatches(ar, lexicon)]
+    .filter(([id]) => lexicon[id]?.kind !== 'grammar')
+    .map(([, tokens]) => tokens)
+    .sort((a, b) => b.size - a.size);
+  const covered = new Set<number>();
+  let n = 0;
+  for (const tokens of matched) {
+    if ([...tokens].some((k) => covered.has(k))) continue;
+    tokens.forEach((k) => covered.add(k));
+    n++;
+  }
+  return n;
+}
+
+/** True when any form of `texts` (alternatives, both genders) is a long answer (`LONG_ANSWER`). */
+export function isLongAnswer(texts: readonly ArText[], lexicon: Record<string, LexiconItem>): boolean {
+  return texts
+    .flatMap((t) => formsOf(t).all)
+    .some((ar) => answerWords(ar) > LONG_ANSWER.words || recallItems(ar, lexicon) > LONG_ANSWER.items);
 }
 
 function withExplain(explainHe: string | undefined): { explainHe?: string } {
@@ -208,13 +248,16 @@ function typeArFrom(promptHe: string, texts: ArText[], explainHe: string | undef
   };
 }
 
-function translateSelectToTypeAr(ex: Of<'translate_select'>): Exercise | undefined {
+function translateSelectToTypeAr(ex: Of<'translate_select'>, ctx: TransformContext): Exercise | undefined {
   const correct = ex.options[ex.answer];
-  return correct ? typeArFrom(ex.promptHe, [correct], ex.explainHe) : undefined;
+  if (!correct || isLongAnswer([correct], ctx.lexicon)) return undefined;
+  return typeArFrom(ex.promptHe, [correct], ex.explainHe);
 }
 
-function tileBuildToTypeAr(ex: Of<'tile_build'>): Exercise | undefined {
-  return typeArFrom(ex.promptHe, [ex.answer, ...(ex.alsoAccept ?? [])], ex.explainHe);
+function tileBuildToTypeAr(ex: Of<'tile_build'>, ctx: TransformContext): Exercise | undefined {
+  const texts = [ex.answer, ...(ex.alsoAccept ?? [])];
+  if (isLongAnswer(texts, ctx.lexicon)) return undefined;
+  return typeArFrom(ex.promptHe, texts, ex.explainHe);
 }
 
 function listenSelectToListenType(ex: Of<'listen_select'>, ctx: TransformContext): Exercise | undefined {
@@ -239,12 +282,12 @@ function halveDistractors(ex: Of<'tile_build'>): Exercise {
 function transformKind(ex: Exercise, levels: Record<Skill, ChallengeLevel>, ctx: TransformContext): Exercise {
   switch (ex.kind) {
     case 'translate_select':
-      return levels.recognition >= TRANSFORM_LEVELS.translateToTyping ? (translateSelectToTypeAr(ex) ?? ex) : ex;
+      return levels.recognition >= TRANSFORM_LEVELS.translateToTyping ? (translateSelectToTypeAr(ex, ctx) ?? ex) : ex;
     case 'listen_select':
       return levels.listening >= TRANSFORM_LEVELS.listenToDictation ? (listenSelectToListenType(ex, ctx) ?? ex) : ex;
     case 'tile_build': {
       if (levels.production >= TRANSFORM_LEVELS.tileToTyping) {
-        const typed = tileBuildToTypeAr(ex);
+        const typed = tileBuildToTypeAr(ex, ctx);
         if (typed) return typed;
       }
       return levels.production >= TRANSFORM_LEVELS.halveDistractors ? halveDistractors(ex) : ex;
