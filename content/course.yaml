@@ -150,6 +150,10 @@ sections:
     dir: u31-mixed-workplace
   - id: u32
     titleHe: בתי חולים ומרפאות
+    dir: u32-clinics-hospitals
+  checkpoint:
+    id: cp4
+    titleHe: 'Checkpoint 4: ביקור במרפאה + הבעת דעה (2–3 דקות)'
 - id: 5
   titleHe: לדבר על הכול
   cefr: B1
