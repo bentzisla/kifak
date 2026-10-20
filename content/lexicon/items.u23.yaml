@@ -254,9 +254,6 @@ items:
   - אפשר
   - ייתכן
   pos: particle
-  msaContrast:
-    ar: يمكن
-    note: נשמע כמו חדשות; אומרים ممكن
   audio: []
   introducedIn: u23.l3
   tags:

@@ -2,12 +2,12 @@ id: u30.l1
 type: intro
 newItems:
 - w.wallah
-- c.3an_jadd
 - w.tayyeb_ok
 - w.maashi
 - c.ya_zalame
 - c.habibi
 reviewItems:
+- c.3an_jadd
 - w.yaani
 - c.yalla
 - w.khalas
@@ -21,8 +21,6 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: w.wallah
-- kind: intro_card
-  item: c.3an_jadd
 - kind: tip_card
   titleHe: וואלה? כמו בעברית, ועוד
   bodyHe: |-

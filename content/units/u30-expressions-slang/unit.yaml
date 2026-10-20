@@ -32,7 +32,6 @@ canDoHe:
 frames: []
 newItems:
 - w.wallah
-- c.3an_jadd
 - w.tayyeb_ok
 - w.maashi
 - c.ya_zalame
@@ -42,7 +41,6 @@ newItems:
 - w.mumtaaz
 - c.brafo_3aleek
 - c.ya_reet
-- w.fikra
 - c.mish_mushkile
 - w.3aadi
 - c.baseeta

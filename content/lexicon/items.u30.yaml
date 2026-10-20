@@ -15,21 +15,6 @@ items:
   tags:
   - u30
   reviewStatus: draft
-- id: c.3an_jadd
-  kind: chunk
-  text:
-    ar: عن جدّ
-    heTranslit: עַן גַ'דּ
-  he:
-  - ברצינות
-  - באמת
-  importance: 2
-  pos: phrase
-  audio: []
-  introducedIn: u30.l1
-  tags:
-  - u30
-  reviewStatus: draft
 - id: w.tayyeb_ok
   kind: word
   text:
@@ -176,20 +161,6 @@ items:
   - הייתי שמח!
   importance: 2
   pos: phrase
-  audio: []
-  introducedIn: u30.l2
-  tags:
-  - u30
-  reviewStatus: draft
-- id: w.fikra
-  kind: word
-  text:
-    ar: فكرة
-    heTranslit: פִכְּרַה
-  he:
-  - רעיון
-  importance: 2
-  pos: noun
   audio: []
   introducedIn: u30.l2
   tags:
