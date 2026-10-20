@@ -174,6 +174,9 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
 
   // ---- the lesson's own exercises (authored list; a challenge level may have re-presented some of them) --------------
   const promptText = (prompt) => (typeof prompt === 'string' ? course.lexicon[prompt].text : prompt);
+  // ADR 0008 §4 (2026-10-20): a long answer (here: more than 5 words, the word half of LONG_ANSWER) is never turned into typing.
+  const answerWords = (ar) => ar.replace(/[.,!?؟،:;"()\-–—]/g, ' ').split(/\s+/).filter(Boolean).length;
+  const mustKeepSupport = (tag, ar) => { if (answerWords(ar) > 5) throw new Error(`${tag}: a long answer was turned into typing`); };
   async function playExercise(lesson, ei, ex) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
     await noteReveal();
@@ -182,11 +185,12 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
       case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say': case 'fill_gap':
         if (await visible('typing-input')) { // translate_select -> type_ar, listen_select -> listen_type
           state.transformed.push(tag + ' -> typing');
+          if (ex.kind === 'translate_select') mustKeepSupport(tag, rg(ex.options[ex.answer]).ar);
           await typeArabic(rg(ex.kind === 'translate_select' ? ex.options[ex.answer] : promptText(ex.prompt)).ar);
         } else { await click('option-' + ex.answer); await click('check'); }
         break;
       case 'tile_build':
-        if (await visible('typing-input')) { state.transformed.push(tag + ' -> typing'); await typeArabic(rg(ex.answer).ar); }
+        if (await visible('typing-input')) { mustKeepSupport(tag, rg(ex.answer).ar); state.transformed.push(tag + ' -> typing'); await typeArabic(rg(ex.answer).ar); }
         else { await tiles(rg(ex.answer).ar); await click('check'); }
         break;
       case 'tile_build_he': await tiles(ex.answerHe); await click('check'); break;

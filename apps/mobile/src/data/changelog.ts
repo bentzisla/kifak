@@ -6,6 +6,13 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.36',
+    date: '2026-10-20',
+    items: [
+      'משפט ארוך (יותר מחמש מילים או יותר משלושה פריטים לשלוף) כבר לא הופך לתרגיל הקלדה גם כשהתרגילים מתקשים: בבניית משפט נשארות המילים לבחירה, ובתרגום נשארות האפשרויות',
+    ],
+  },
+  {
     version: '1.9.35',
     date: '2026-10-20',
     items: [

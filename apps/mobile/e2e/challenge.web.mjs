@@ -126,7 +126,7 @@ if (transformed.length === 0) fail('no exercise came back as a typing exercise a
 if (errs.length) fail('console errors: ' + JSON.stringify(errs.slice(0, 6)));
 console.log(`warm-up showings: ${JSON.stringify(warmupSlots)} (wrong: ${wrongWarmups})`);
 console.log(`challenge level-ups: ${[...levelUps].join(', ') || 'none'}`);
-console.log(`re-presented as typing: ${transformed.length} (${transformed.slice(0, 4).join('; ')})`);
+console.log(`re-presented as typing: ${transformed.length} (${transformed.join('; ')})`);
 console.log(`lessons: ${Object.entries(completed).map(([id, c]) => `${id} +${c.xp}XP/${c.strengthened}w`).join(' ')}`);
 if (h.problems.length) { console.log(`${h.problems.length} problem(s)`); process.exit(1); }
 console.log(`Challenge flow played end to end (${units.map((u) => u.id).join(',')}, address ${G}, ${Math.round((Date.now() - t0) / 1000)}s)`);

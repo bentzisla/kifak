@@ -57,11 +57,12 @@ All rules below are **pure functions in `packages/core`** (time passed in), dete
   |---|---|
   | ≥ 1 | `translate_select` → `type_ar` (answers = the correct option's `ar`, its `heTranslit` as `answersTranslit`, `byGender` as `answersByGender`). `type_translit` would show the answer, so it is not used |
   | ≥ 1 | `listen_select` → `listen_type` when the prompt is an item with an Arabic `text` |
-  | ≥ 2 | `tile_build` → `type_ar` (answers = answer.ar and alsoAccept) |
+  | ≥ 2 | `tile_build` → `type_ar` (answers = answer.ar and alsoAccept), except a long answer (below) |
   | ≥ 1 (production) | word-bank distractors halved (first half kept) |
   | ≥ 3 | slow-audio button hidden until the first wrong answer |
 
   Easing reverses them, and adds the item's intro card before a re-queued exercise.
+- **A long answer keeps its support** (Ben, 2026-10-20, option B, after the u24.l4 report): `tile_build` → `type_ar` and `translate_select` → `type_ar` are skipped when any form of the answer has more than 5 words or more than 3 lexicon items (`LONG_ANSWER` in `packages/core/src/challenge/transforms.ts`; items are counted once per word: matched items laid over the answer longest first, grammar items not counted). A long `tile_build` keeps its tiles (the distractors are still halved), a long `translate_select` stays a choice. On the 2026-10-20 course that is 23 of 307 `tile_build` and 5 of 49 `translate_select`. `listen_select` → `listen_type` keeps its own limit (`LISTEN_TYPE_MAX_WORDS`).
 - Exercises in `real_life` (story) lessons are never transformed: their `translate_select` questions are comprehension questions with many valid answers, not translations.
 - **Transliteration fading:** when the global transliteration setting is "auto" (null), an item's transliteration is hidden once its FSRS stability is ≥ 21 days. A tap reveals it. An explicit on or off setting always wins.
 - **Settings → "challenge":** adaptive (default) or gentle (never above level 0).
