@@ -1,0 +1,121 @@
+id: u25.l1
+type: intro
+newItems:
+- c.ya3teek_el3afye
+- c.allah_y3afeek
+- w.zameel
+- w.mudeer
+- w.dawaam
+- c.awwal_yom
+- c.bittawfeeq
+reviewItems:
+- c.sabah_elkheer
+- c.sabah_ennoor
+- w.shughol
+- c.yislamo
+- w.maktab
+- w.elyom
+- w.jdeed
+- c.maa_issalame
+exercises:
+- kind: intro_card
+  item: c.ya3teek_el3afye
+- kind: intro_card
+  item: c.allah_y3afeek
+- kind: tip_card
+  titleHe: "שטח חדש: ברכה עם תשובה קבועה"
+  bodyHe: |-
+    בעברית אומרים "כל הכבוד", ועונים מה שרוצים.
+    בערבית לברכות רבות יש תשובה קבועה, וכמעט תמיד עונים בה.
+    למי שעובד אומרים {ar:يعطيك العافية}: "שאלוהים ייתן לך כוח".
+    והוא עונה {ar:الله يعافيك}: "שאלוהים ייתן גם לך".
+    "תודה" במקום הזה נשמעת מוזר.
+  examples:
+  - ar: يعطيك العافية! الله يعافيك!
+    heTranslit: יַעְטִיכּ אִלְעַאפְיֶה! אַלְלַה יְעַאפִיכּ!
+- kind: listen_select
+  prompt: c.ya3teek_el3afye
+  options:
+  - יישר כוח (למי שעובד)
+  - בתיאבון
+  - רפואה שלמה
+  - בוקר טוב
+  answer: 0
+- kind: what_would_you_say
+  situationHe: עבדת קשה כל הבוקר, וכרים אומר לך {ar:يعطيك العافية}. מה {תענה|תעני} לו?
+  options:
+  - ar: الله يعافيك!
+    heTranslit: אַלְלַה יְעַאפִיכּ!
+  - ar: صباح النور!
+    heTranslit: צַבַּאח אִנּוּר!
+  - ar: مع السلامة!
+    heTranslit: מַע אִסַּלַאמֶה!
+  - ar: لأ، شكرا.
+    heTranslit: לַאא, שֻכְּרַן.
+  answer: 0
+  explainHe: על {ar:يعطيك العافية} עונים תמיד {ar:الله يعافيك}, ולא "תודה".
+- kind: intro_card
+  item: w.zameel
+- kind: intro_card
+  item: w.mudeer
+- kind: intro_card
+  item: w.dawaam
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: زميل
+      heTranslit: זַמִיל
+    he: עמית לעבודה
+  - ar:
+      ar: مدير
+      heTranslit: מֻדִיר
+    he: מנהל
+  - ar:
+      ar: دوام
+      heTranslit: דַוַאם
+    he: שעות העבודה
+  - ar:
+      ar: مكتب
+      heTranslit: מַכְתַבּ
+    he: משרד
+  - ar:
+      ar: شغل
+      heTranslit: שֻׁע'וֹל
+    he: עבודה
+- kind: intro_card
+  item: c.awwal_yom
+- kind: intro_card
+  item: c.bittawfeeq
+- kind: translate_select
+  promptHe: היום זה היום הראשון בעבודה החדשה.
+  options:
+  - ar: اليوم أوّل يوم في الشغل الجديد.
+    heTranslit: אִלְיוֹם אַוַּל יוֹם פִי אִשֻּׁע'וֹל אִלְג'דִיד.
+  - ar: اليوم ما رحت على الشغل.
+    heTranslit: אִלְיוֹם מַא רֻחְת עַלַא אִשֻּׁע'וֹל.
+  - ar: بكرا رح أروح على الشغل.
+    heTranslit: בֻּכְּרַא רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  - ar: اليوم في دوام طويل.
+    heTranslit: אִלְיוֹם פִי דַוַאם טַוִיל.
+  answer: 0
+- kind: tile_build
+  promptHe: בוקר טוב! בהצלחה היום!
+  answer:
+    ar: صباح الخير! بالتوفيق اليوم!
+    heTranslit: צַבַּאח אִלְח'ֵיר! בִּתַּוְפִיא אִלְיוֹם!
+  distractors:
+  - مبارح
+  - مسا
+- kind: speak
+  target:
+    ar: يعطيك العافية!
+    heTranslit: יַעְטִיכּ אִלְעַאפְיֶה!
+  promptHe: "אמרו בקול לכרים, שעובד קשה: יישר כוח!"
+- kind: listen_type
+  audio:
+    ar: الله يعافيك
+    heTranslit: אַלְלַה יְעַאפִיכּ
+  answers:
+  - الله يعافيك
+  answersTranslit:
+  - אַלְלַה יְעַאפִיכּ
