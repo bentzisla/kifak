@@ -59,28 +59,6 @@ items:
   tags:
   - u26
   reviewStatus: draft
-- id: c.allah_ykhallik
-  kind: chunk
-  text:
-    ar: الله يخلّيك / الله يخلّيكِ
-    heTranslit: אַלְלַה יְח'ַלִּיכּ / אַלְלַה יְח'ַלִּיכִּי
-    byGender:
-      m:
-        ar: الله يخلّيك
-        heTranslit: אַלְלַה יְח'ַלִּיכּ
-      f:
-        ar: الله يخلّيكِ
-        heTranslit: אַלְלַה יְח'ַלִּיכִּי
-  he:
-  - תודה רבה (תשובה חמה)
-  - שאלוהים ישמור עליך
-  importance: 2
-  pos: phrase
-  audio: []
-  introducedIn: u26.l1
-  tags:
-  - u26
-  reviewStatus: draft
 - id: w.ziyara
   kind: word
   text:
@@ -515,14 +493,14 @@ items:
   kind: chunk
   text:
     ar: خلّيك شوي / خلّيكِ شوي
-    heTranslit: ח'ַלִּיכּ שְוַיּ / ח'ַלִּיכִּי שְוַיּ
+    heTranslit: ח'ַלִּיכּ שְוַיּ / ח'ַלִּיכִּ שְוַיּ
     byGender:
       m:
         ar: خلّيك شوي
         heTranslit: ח'ַלִּיכּ שְוַיּ
       f:
         ar: خلّيكِ شوي
-        heTranslit: ח'ַלִּיכִּי שְוַיּ
+        heTranslit: ח'ַלִּיכִּ שְוַיּ
   he:
   - "{תישאר|תישארי} עוד קצת"
   importance: 3

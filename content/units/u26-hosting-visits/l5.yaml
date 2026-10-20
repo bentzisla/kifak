@@ -9,7 +9,7 @@ newItems:
 reviewItems:
 - c.laazem_arooh
 - c.yalla
-- c.allah_ykhallik
+- c.allah_ykhalleek
 - c.elsharaf_ilna
 - c.inshallah
 - w.bakeer
@@ -170,18 +170,18 @@ exercises:
   - speaker: umm_samir
     text:
       ar: لسّا بكّير! خلّيك شوي. / لسّا بكّير! خلّيكِ شوي.
-      heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכּ שְוַיּ. / לִסַּא בַּכִּיר! ח'ַלִּיכִּי שְוַיּ.
+      heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכּ שְוַיּ. / לִסַּא בַּכִּיר! ח'ַלִּיכִּ שְוַיּ.
       byGender:
         m:
           ar: لسّا بكّير! خلّيك شوي.
           heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכּ שְוַיּ.
         f:
           ar: لسّا بكّير! خلّيكِ شوي.
-          heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכִּי שְוַיּ.
+          heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכִּ שְוַיּ.
   - speaker: user
     text:
       ar: الله يخلّيكِ، بس بدّي أروح. منشوفكم!
-      heTranslit: אַלְלַה יְח'ַלִּיכִּי, בַּס בִּדִּי אַרוּח. מִנְשׁוּפְכֻּם!
+      heTranslit: אַלְלַה יְח'ַלִּיכִּ, בַּס בִּדִּי אַרוּח. מִנְשׁוּפְכֻּם!
     userTask: speak
     hintHe: הודו לה בחום, אמרו שאתם בכל זאת רוצים ללכת, ושתתראו (מדברים עם אישה)
 - kind: speak_respond
@@ -199,7 +199,7 @@ exercises:
   - ar: الله يخلّيك.
     heTranslit: אַלְלַה יְח'ַלִּיכּ.
   - ar: الله يخلّيكِ.
-    heTranslit: אַלְלַה יְח'ַלִּיכִּי.
+    heTranslit: אַלְלַה יְח'ַלִּיכִּ.
   - ar: الشرف إلنا.
     heTranslit: אִשַּׁרַף אִלְנַא.
   - ar: الله يخلّيك. منشوفكم!

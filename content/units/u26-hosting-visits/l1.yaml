@@ -4,11 +4,11 @@ newItems:
 - c.ta3al_zurna
 - w.3inna
 - f.ta3al_3inna_X
-- c.allah_ykhallik
 - w.ziyara
 - w.finjan
 - c.marra_tanye
 reviewItems:
+- c.allah_ykhalleek
 - c.btiqdar
 - c.rah_aji
 - c.ma_baqdar
@@ -26,8 +26,6 @@ exercises:
   item: w.3inna
 - kind: intro_card
   item: f.ta3al_3inna_X
-- kind: intro_card
-  item: c.allah_ykhallik
 - kind: tip_card
   titleHe: בוא אלינו!
   bodyHe: |-
