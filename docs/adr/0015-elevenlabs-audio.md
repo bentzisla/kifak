@@ -44,6 +44,15 @@ Ben hears every ElevenLabs clip before it goes in, unit by unit, on a page with 
 
 Section 3 first (u17–u24), one unit at a time; Sections 0–2 later if needed (Ben, 2026-10-14). Until then the course is mixed, and a word that recurs across units plays one clip everywhere (a clip is shared by key). A new or edited line first gets an Azure clip as today, so it is never silent, and is listed as pending until it gets an ElevenLabs take.
 
+### 5a. From Section 4 on: ElevenLabs only (amendment, 2026-10-20)
+
+Ben, 2026-10-20, when Section 4 was started: "שים לב, 0 שמע מ-Azure, רק שמע מ-Elevenlabs v4". For every unit from u25 on (Section 4 and later) this replaces the "first an Azure clip" rule of §5 and the "keeps its Azure clip" fallback of §3:
+
+- No line of these units is ever synthesized with Azure, not even as a first clip. `tools/tts-azure/generate.mjs` skips their manifest rows and reports them as waiting for ElevenLabs.
+- A key such a unit shares with an earlier unit (same text and voice) is ElevenLabs-only too: it gets an ElevenLabs take, which then also plays in the earlier unit.
+- A unit is merged only when every clip it plays is an ElevenLabs take listed in an applied list; a test fails otherwise. A line that no spelling gets right is rewritten (another wording of the same meaning), never left on Azure and never silent.
+- §4 (Ben hears every clip, marking only the bad ones) still applies.
+
 ### 6. What must not silently undo it
 
 - Editing a line's `heTranslit` or voice makes a new key: `pnpm tts:generate` gives it Azure, `--prune` deletes the ElevenLabs file. The generate step reports keys of moved units that are not in an applied list, so they go back on the listening list.
