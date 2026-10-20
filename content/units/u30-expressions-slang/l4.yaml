@@ -1,0 +1,148 @@
+id: u30.l4
+type: grammar
+newItems:
+- w.saahbi
+- w.fadeeha
+- c.3ala_keefak
+- w.majnoon
+- c.yalla_bay
+- c.ma_fi_ishi
+reviewItems:
+- w.mabsoot
+- w.ahla
+- w.keef
+- c.keefak
+- w.khalas
+- c.yalla
+- w.wallah
+- w.miskeen
+- w.mumtaaz
+- c.bijannin
+- w.ba7r
+- w.leel
+- c.raah
+- c.biddi_arawweh
+- w.ukhti
+- c.mish_mushkile
+- w.3aadi
+- c.ya_salaam
+- c.baseeta
+exercises:
+- kind: grammar_tip
+- kind: intro_card
+  item: w.saahbi
+- kind: intro_card
+  item: w.fadeeha
+- kind: intro_card
+  item: c.3ala_keefak
+- kind: tip_card
+  titleHe: אותה מילה, משמעות אחרת
+  bodyHe: |-
+    חלק מהסלנג העברי בא מערבית, אבל שינה משמעות:
+    - "סחבק" (אני) בא מ-{ar:صاحبك}: "החבר שלך". {ar:صاحبي} = החבר שלי.
+    - "כיף" בא מ-{ar:كيف} במובן "מצב רוח": {ar:على كيفك} = איך שנוח לך.
+    - "אחלה" באה מ-{ar:أحلى}: "יפה יותר". "אחלה!" בערבית: {ar:ممتاز!}
+    - "פדיחה" באה מ-{ar:فضيحة}, ובערבית זו שערורייה של ממש.
+  examples:
+  - ar: هاد صاحبي.
+    heTranslit: הַאד צַאחְבִּי.
+  - ar: على كيفك.
+    heTranslit: עַלַא כֵּיפַכּ.
+- kind: listen_select
+  prompt:
+    ar: هاد صاحبي.
+    heTranslit: הַאד צַאחְבִּי.
+  options:
+  - זה החבר שלי.
+  - זה אני.
+  - זה אחי.
+  - זה החבר שלך.
+  answer: 0
+  explainHe: בעברית "סחבק" זה "אני", אבל {ar:صاحبي} פירושו "החבר שלי".
+- kind: intro_card
+  item: w.majnoon
+- kind: intro_card
+  item: c.yalla_bay
+- kind: intro_card
+  item: c.ma_fi_ishi
+- kind: tip_card
+  titleHe: מילים שעברו לעברית כמו שהן
+  bodyHe: |-
+    את המילים האלה {אתה כבר מכיר|את כבר מכירה} מהעברית:
+    - {ar:يلّا} = יאללה, ו-{ar:يلّا باي} = יאללה ביי
+    - {ar:خلص} = חלאס, וגם "סגרנו": {ar:خلص، بكرا}
+    - {ar:مجنون} = מג'נון, משוגע
+    - {ar:مبسوط} = מבסוט, ובערבית פשוט "שמח"
+  examples:
+  - ar: يلّا باي!
+    heTranslit: יַלַּא בַּאי!
+  - ar: خلص، بكرا.
+    heTranslit: חַ'לַצ, בֻּכְּרַא.
+- kind: what_would_you_say
+  situationHe: סמירה מתנצלת שהיא איחרה בכמה דקות. {הרגע|הרגיעי} אותה.
+  options:
+  - ar: ما في إشي، عادي!
+    heTranslit: מַא פִי אִשִי, עַאדִי!
+  - ar: يا سلام!
+    heTranslit: יַא סַלַאם!
+  - ar: فضيحة!
+    heTranslit: פַצִ'יחַה!
+  answer: 0
+  explainHe: '{ar:ما في إشي} פירושו "לא קרה כלום, הכול בסדר".'
+- kind: tile_build
+  promptHe: איך שנוח לך, אין בעיה (מדברים עם סמירה)
+  answer:
+    ar: على كيفِك، مش مشكلة.
+    heTranslit: עַלַא כֵּיפִכּ, מִש מֻשְכְּלֶה.
+  distractors:
+  - مبارح
+  - هون
+  - رحت
+- kind: fill_gap
+  sentence:
+    ar: سميرة صاحبتي.
+    heTranslit: סַמִירַה צַאחְבְּתִי.
+  gapIndex: 1
+  options:
+  - صاحبي
+  - صاحبتي
+  - أختي
+  answer: 1
+  meaningHe: סמירה החברה שלי.
+  explainHe: על חברה אומרים {ar:صاحبتي}, ועל חבר {ar:صاحبي}.
+- kind: tile_build_he
+  prompt:
+    ar: صاحبي مجنون! راح على البحر في الليل.
+    heTranslit: צַאחְבִּי מַגְ'נוּן! רַאח עַלַא אִלְבַּחְר פִי אִלֵּיל.
+  answerHe: החבר שלי משוגע! הוא הלך לים בלילה.
+  distractorsHe:
+  - אחי
+  - בבוקר
+- kind: say_he_to_ar
+  promptHe: הלכתי לים כדי לשחות
+  target:
+    ar: رحت على البحر عشان أسبح.
+    heTranslit: רֻחְת עַלַא אִלְבַּחְר עַשַּׁאן אַסְבַּח.
+- kind: say_he_to_ar
+  promptHe: לא נורא, זה עניין קטן
+  target:
+    ar: مش مشكلة، بسيطة.
+    heTranslit: מִש מֻשְכְּלֶה, בַּסִיטַה.
+  alsoAccept:
+  - ar: بسيطة، مش مشكلة.
+    heTranslit: בַּסִיטַה, מִש מֻשְכְּלֶה.
+- kind: say_he_to_ar
+  promptHe: וואו! הים מדהים!
+  target:
+    ar: يا سلام! البحر بجنّن!
+    heTranslit: יַא סַלַאם! אִלְבַּחְר בִּגַ'נִּן!
+- kind: speak_respond
+  questionAudio:
+    ar: يلّا، بدّي أروّح. باي!
+    heTranslit: יַלַּא, בִּדִּי אַרַוֵּח. בַּאי!
+  expected:
+  - ar: يلّا باي!
+    heTranslit: יַלַּא בַּאי!
+  - ar: ماشي، يلّا باي!
+    heTranslit: מַאשִי, יַלַּא בַּאי!
+  promptHe: חבר אומר שהוא הולך הביתה. {היפרד|היפרדי} ממנו בקול, כמו חברים.

@@ -1,0 +1,165 @@
+id: u30.l2
+type: frame
+newItems:
+- c.ya_salaam
+- c.bijannin
+- w.mumtaaz
+- c.brafo_3aleek
+- c.ya_reet
+- w.fikra
+reviewItems:
+- w.helw
+- w.kteer
+- w.zaaki
+- w.akel
+- w.ba7r
+- w.ahwe
+- w.wallah
+- w.maashi
+- c.ma_baqdar
+- c.rah_nrooh
+- c.allah_ykhalleek
+- w.mabsoot
+- f.ahla_min_X
+exercises:
+- kind: intro_card
+  item: c.ya_salaam
+- kind: intro_card
+  item: c.bijannin
+- kind: intro_card
+  item: w.mumtaaz
+- kind: tip_card
+  titleHe: וואו! מטורף!
+  bodyHe: |-
+    בעברית אומרים "מטורף!" על משהו טוב מאוד. גם בערבית:
+    - {ar:يا سلام!} = וואו! איזה יופי!
+    - {ar:بجنّن} = מטורף, מדהים (מילולית "משגע")
+    - {ar:ممتاز} = מצוין
+    על משהו בלשון נקבה אומרים {ar:بتجنّن}: {ar:القهوة بتجنّن!}
+  examples:
+  - ar: يا سلام! الأكل بجنّن!
+    heTranslit: יַא סַלַאם! אִלְאַכֶל בִּגַ'נִּן!
+  - ar: القهوة بتجنّن!
+    heTranslit: אִלְאַהְוֶה בִּתְגַ'נִּן!
+- kind: listen_select
+  prompt:
+    ar: يا سلام! الأكل بجنّن!
+    heTranslit: יַא סַלַאם! אִלְאַכֶל בִּגַ'נִּן!
+  options:
+  - וואו! האוכל מטורף!
+  - אוי, האוכל לא טעים.
+  - שלום! יש אוכל?
+  - האוכל יקר מאוד.
+  answer: 0
+- kind: intro_card
+  item: c.brafo_3aleek
+- kind: intro_card
+  item: c.ya_reet
+- kind: intro_card
+  item: w.fikra
+- kind: tip_card
+  titleHe: הלוואי! = {ar:يا ريت}
+  bodyHe: |-
+    {ar:يا ريت!} פירושו "הלוואי!", או "הייתי שמח!".
+    כשמזמינים אותך ו{אתה רוצה|את רוצה} מאוד, עונים {ar:يا ريت!}.
+    ואם אי אפשר: {ar:يا ريت! بس ما بقدر اليوم}.
+    ועל הצעה טובה אומרים {ar:فكرة حلوة!}: "רעיון טוב!".
+  examples:
+  - ar: يا ريت! بس ما بقدر اليوم.
+    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+  - ar: فكرة حلوة!
+    heTranslit: פִכְּרַה חִלְוֶה!
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: يا سلام
+      heTranslit: יַא סַלַאם
+    he: וואו!
+  - ar:
+      ar: ممتاز
+      heTranslit: מֻמְתַאז
+    he: מצוין
+  - ar:
+      ar: يا ريت
+      heTranslit: יַא רֵית
+    he: הלוואי
+  - ar:
+      ar: فكرة
+      heTranslit: פִכְּרַה
+    he: רעיון
+  - ar:
+      ar: برافو عليك
+      heTranslit: בְּרַאפוֹ עַלֵיכּ
+    he: כל הכבוד
+- kind: what_would_you_say
+  situationHe: ג'ודי מראה לך ציור יפה שהיא ציירה. {שבח|שבחי} אותה.
+  options:
+  - ar: برافو عليكِ يا جودي! حلو كتير.
+    heTranslit: בְּרַאפוֹ עַלֵיכִּי יַא ג'וּדִי! חִלוּ כְּתִיר.
+  - ar: برافو عليك يا جودي! حلو كتير.
+    heTranslit: בְּרַאפוֹ עַלֵיכּ יַא ג'וּדִי! חִלוּ כְּתִיר.
+  - ar: ما بعرف يا جودي.
+    heTranslit: מַא בַּעְרֵף יַא ג'וּדִי.
+  answer: 0
+  explainHe: מדברים עם ילדה, ולכן אומרים {ar:برافو عليكِ}.
+- kind: tile_build
+  promptHe: וואו! הים מדהים!
+  answer:
+    ar: يا سلام! البحر بجنّن!
+    heTranslit: יַא סַלַאם! אִלְבַּחְר בִּגַ'נִּן!
+  distractors:
+  - مبارح
+  - ما
+  - رحت
+- kind: fill_gap
+  sentence:
+    ar: القهوة بتجنّن!
+    heTranslit: אִלְאַהְוֶה בִּתְגַ'נִּן!
+  gapIndex: 1
+  options:
+  - بجنّن
+  - بتجنّن
+  - مبسوط
+  answer: 1
+  meaningHe: הקפה מדהים!
+  explainHe: "{ar:قهوة} היא בלשון נקבה, ולכן {ar:بتجنّن}."
+- kind: tile_build
+  promptHe: הלוואי! אבל אני לא {יכול|יכולה} היום.
+  answer:
+    ar: يا ريت! بس ما بقدر اليوم.
+    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.
+  distractors:
+  - بكرا
+  - رحت
+  - هون
+- kind: say_he_to_ar
+  promptHe: הים יפה יותר מהעבודה
+  target:
+    ar: البحر أحلى من الشغل.
+    heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+- kind: say_he_to_ar
+  promptHe: באמת שאני לא {יודע|יודעת}
+  target:
+    ar: والله ما بعرف.
+    heTranslit: וַלְלַה מַא בַּעְרֵף.
+- kind: speak_respond
+  questionAudio:
+    ar: رح نروح على البحر بكرا. بدّك تيجي؟ / رح نروح على البحر بكرا. بدِّك تيجي؟
+    heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדַּכּ תִּיגִ'י? / רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדִּכּ תִּיגִ'י?
+    byGender:
+      m:
+        ar: رح نروح على البحر بكرا. بدّك تيجي؟
+        heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדַּכּ תִּיגִ'י?
+      f:
+        ar: رح نروح على البحر بكرا. بدِّك تيجي؟
+        heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר בֻּכְּרַא. בִּדִּכּ תִּיגִ'י?
+  expected:
+  - ar: يا ريت! فكرة حلوة.
+    heTranslit: יַא רֵית! פִכְּרַה חִלְוֶה.
+  - ar: يا ريت!
+    heTranslit: יַא רֵית!
+  - ar: ماشي، فكرة حلوة!
+    heTranslit: מַאשִי, פִכְּרַה חִלְוֶה!
+  - ar: يا ريت! الله يخلّيك.
+    heTranslit: יַא רֵית! אַלְלַה יְח'ַלִּיכּ.
+  promptHe: חברים מזמינים אותך לים מחר, ו{אתה רוצה|את רוצה} מאוד. {ענה|עני} בקול, בהתלהבות.

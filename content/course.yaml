@@ -143,6 +143,7 @@ sections:
     titleHe: בקשות ותלונות בנימוס
   - id: u30
     titleHe: ביטויים וסלנג נפוץ
+    dir: u30-expressions-slang
   - id: u31
     titleHe: מקום עבודה מעורב
   - id: u32

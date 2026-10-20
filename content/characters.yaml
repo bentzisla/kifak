@@ -47,3 +47,9 @@ characters:
   gender: f
   voiceId: dr_nadia
   descriptionHe: רופאה בבית חולים בחיפה, בת 45, רגועה וחמה. בריאות, עבודה ונימוס.
+- id: majd
+  nameAr: مجد
+  nameHe: מג'ד
+  gender: m
+  voiceId: majd
+  descriptionHe: נער בן 17 מנצרת, בן הדוד של סמירה. סלנג, רשתות וים.

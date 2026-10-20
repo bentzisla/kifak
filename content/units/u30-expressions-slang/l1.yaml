@@ -1,0 +1,152 @@
+id: u30.l1
+type: intro
+newItems:
+- w.wallah
+- c.3an_jadd
+- w.tayyeb_ok
+- w.maashi
+- c.ya_zalame
+- c.habibi
+reviewItems:
+- w.yaani
+- c.yalla
+- w.khalas
+- c.yalla_nrooh
+- c.ma_ba3ref
+- c.rah_aji
+- c.mish_rah
+- c.btiqdar
+- f.wallah_laazem_X
+- c.lissa_ma_akalt
+exercises:
+- kind: intro_card
+  item: w.wallah
+- kind: intro_card
+  item: c.3an_jadd
+- kind: tip_card
+  titleHe: וואלה? כמו בעברית, ועוד
+  bodyHe: |-
+    בעברית "וואלה?" פירושו "באמת?".
+    גם בערבית {ar:والله؟} היא "באמת?", ו-{ar:عن جدّ؟} היא "ברצינות?".
+    בתוך משפט {ar:والله} מחזקת אותו, כמו "באמת" או "בכנות":
+    - {ar:والله ما بعرف} = באמת שאני לא יודע
+    - {ar:والله لازم تيجي} = באמת שאתה חייב לבוא
+  examples:
+  - ar: والله؟ عن جدّ؟
+    heTranslit: וַלְלַה? עַן גַ'דּ?
+  - ar: والله ما بعرف.
+    heTranslit: וַלְלַה מַא בַּעְרֵף.
+- kind: listen_select
+  prompt:
+    ar: والله؟ عن جدّ؟
+    heTranslit: וַלְלַה? עַן גַ'דּ?
+  options:
+  - באמת? אתה מדבר ברצינות?
+  - נו? יאללה, בוא כבר!
+  - אני לא יודע. אולי מחר.
+  - בסדר. סגור, נתראה.
+  answer: 0
+- kind: intro_card
+  item: w.tayyeb_ok
+- kind: intro_card
+  item: w.maashi
+- kind: tip_card
+  titleHe: מילים קטנות שמחזיקות שיחה
+  bodyHe: |-
+    בשיחה אמיתית יש מילים קטנות שנותנות זמן לחשוב:
+    - {ar:يعني} = כאילו, אממ (כשמחפשים מילה)
+    - {ar:طيّب} = טוב, אז… (כשממשיכים הלאה)
+    - {ar:ماشي} = בסדר, סגור (כשמסכימים)
+    את {ar:يعني} כבר למדנו במובן "כלומר". בדיבור היא גם "אממ".
+  examples:
+  - ar: طيّب، يلّا نروح.
+    heTranslit: טַיֵּבּ, יַלַּא נְרוּח.
+  - ar: ماشي، بكرا.
+    heTranslit: מַאשִי, בֻּכְּרַא.
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عن جدّ
+      heTranslit: עַן גַ'דּ
+    he: ברצינות
+  - ar:
+      ar: طيّب
+      heTranslit: טַיֵּבּ
+    he: טוב, אז…
+  - ar:
+      ar: ماشي
+      heTranslit: מַאשִי
+    he: בסדר, סגור
+  - ar:
+      ar: يلّا
+      heTranslit: יַלַּא
+    he: יאללה, קדימה
+  - ar:
+      ar: خلص
+      heTranslit: חַ'לַצ
+    he: זהו, נגמר
+- kind: intro_card
+  item: c.ya_zalame
+- kind: intro_card
+  item: c.habibi
+- kind: what_would_you_say
+  situationHe: כרים אומר שהוא הולך לים מחר בבוקר, ושואל אם {אתה בא|את באה} איתו. {אתה רוצה|את רוצה} לבוא. מה {תענה|תעני}?
+  options:
+  - ar: ماشي، رح أجي!
+    heTranslit: מַאשִי, רַח אַגִ'י!
+  - ar: عن جدّ؟ ما بعرف.
+    heTranslit: עַן גַ'דּ? מַא בַּעְרֵף.
+  - ar: لأ، مش رح أجي.
+    heTranslit: לַאא, מִש רַח אַגִ'י.
+  answer: 0
+  explainHe: '{ar:ماشي} פירושה "בסדר, סגור", והיא הדרך הקצרה להסכים.'
+- kind: tile_build
+  promptHe: באמת שאני לא {יודע|יודעת}
+  answer:
+    ar: والله ما بعرف.
+    heTranslit: וַלְלַה מַא בַּעְרֵף.
+  distractors:
+  - مبارح
+  - هون
+  - كتير
+- kind: read_select
+  prompt:
+    ar: يا زلمة، يلّا نروح!
+    heTranslit: יַא זַלַמֶה, יַלַּא נְרוּח!
+  options:
+  - נו באמת, אחי, בוא נלך!
+  - אחי, אני הולך הביתה.
+  - אחי, איפה אתה?
+  - נו, מה קרה?
+  answer: 0
+  explainHe: '{ar:يا زلمة} נאמר לגבר, בין חברים: "אחי", "נו באמת". לחבר או לחברה קרובים אומרים גם {ar:حبيبي} או {ar:حبيبتي}.'
+- kind: translate_select
+  promptHe: באמת שאתה חייב לבוא! (מדברים עם כרים)
+  options:
+  - ar: والله لازم تيجي!
+    heTranslit: וַלְלַה לַאזִם תִּיגִ'י!
+  - ar: والله ما بعرف!
+    heTranslit: וַלְלַה מַא בַּעְרֵף!
+  - ar: عن جدّ؟ ما بقدر.
+    heTranslit: עַן גַ'דּ? מַא בַּאְדַר.
+  answer: 0
+  explainHe: כאן {ar:والله} מחזקת את ההזמנה, כמו שלמדנו ב-{ar:والله لازم تشرب}.
+- kind: tile_build
+  promptHe: טוב יקירי, יאללה נלך! (מדברים עם כרים)
+  answer:
+    ar: طيّب حبيبي، يلّا نروح!
+    heTranslit: טַיֵּבּ חַבִּיבִּי, יַלַּא נְרוּח!
+  distractors:
+  - مبارح
+  - ما
+  - هون
+- kind: say_he_to_ar
+  promptHe: אני עוד לא אכלתי
+  target:
+    ar: أنا لسّا ما أكلت.
+    heTranslit: אַנַא לִסַּא מַא אַכַלְת.
+- kind: speak
+  target:
+    ar: والله؟ عن جدّ؟
+    heTranslit: וַלְלַה? עַן גַ'דּ?
+  promptHe: "חבר מספר לך משהו מפתיע. אמרו בקול: באמת? ברצינות?"
