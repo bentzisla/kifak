@@ -1,0 +1,199 @@
+id: u29.l3
+type: listening
+newItems:
+- c.bi3tazer
+- w.aasef
+- c.ma3lesh
+- c.samehni
+- c.mish_qasdi
+- c.mumkin_twatti_elsawt
+reviewItems:
+- w.dawsha
+- w.sawt
+- c.wala_yhimmak
+- c.min_3yooni
+- c.masa_elkheer
+- c.masa_ennoor
+- c.tisbah_3ala_kheer
+- c.w_inta_min_ahlo
+- c.ma_bisma3ak
+- w.jaar
+- w.mushkle
+- c.shu_fi
+- w.kteer
+- c.law_samaht
+exercises:
+- kind: intro_card
+  item: c.bi3tazer
+- kind: intro_card
+  item: w.aasef
+- kind: intro_card
+  item: c.ma3lesh
+- kind: tip_card
+  titleHe: שלוש דרכים להגיד סליחה
+  bodyHe: |-
+    - {ar:بعتذر} = אני {מתנצל|מתנצלת}. מנומס וחם.
+    - {ar:آسف} = סליחה, אני מצטער. אישה אומרת {ar:آسفة}.
+    - {ar:معلش} = סליחה קטנה: כשנתקלים במישהו או מאחרים קצת.
+    {ar:مش قصدي} פירושו "לא התכוונתי".
+  examples:
+  - ar: بعتذر، مش قصدي.
+    heTranslit: בַּעְתַזֵר, מִש אַצְדִי.
+  - ar: آسفة كتير!
+    heTranslit: אַסְפֶה כְּתִיר!
+- kind: listen_select
+  prompt:
+    ar: آسفة كتير!
+    heTranslit: אַסְפֶה כְּתִיר!
+  options:
+  - אני מאוד עייפה!
+  - אני מאוד ממהרת!
+  - אני מאוד מצטערת!
+  - תודה רבה!
+  answer: 2
+- kind: intro_card
+  item: c.samehni
+- kind: intro_card
+  item: c.mish_qasdi
+- kind: tip_card
+  titleHe: מקבלים התנצלות
+  bodyHe: |-
+    מישהו אומר לך {ar:بعتذر} או {ar:آسف}? אפשר לענות:
+    - {ar:معلش} = לא נורא
+    - {ar:ولا يهمّك} = אל תדאג, שכבר למדנו
+    הכי טבעי לחבר את שתיהן: {ar:معلش، ولا يهمّك}.
+    התנצלות חזקה יותר: {ar:سامحني} ("סלח לי"), לאישה {ar:سامحيني}.
+  examples:
+  - ar: معلش، ولا يهمّك.
+    heTranslit: מַעְלֵש, וַלַא יְהִמַּכּ.
+- kind: what_would_you_say
+  situationHe: 'השכן נתקל בך ברחוב ואומר: "סליחה, לא התכוונתי!". {ענה|עני} לו שזה לא נורא.'
+  options:
+  - ar: مش قصدي.
+    heTranslit: מִש אַצְדִי.
+  - ar: معلش، ولا يهمّك.
+    heTranslit: מַעְלֵש, וַלַא יְהִמַּכּ.
+  - ar: ممكن تساعدني؟
+    heTranslit: מֻמְכִּן תְסַאעִדְנִי?
+  answer: 1
+  explainHe: על התנצלות עונים {ar:معلش} ("לא נורא") ו-{ar:ولا يهمّك} ("אל תדאג").
+- kind: intro_card
+  item: c.mumkin_twatti_elsawt
+- kind: listen_select
+  prompt:
+    ar: في دوشة كتير. ممكن توطّي الصوت؟
+    heTranslit: פִי דּוֹשַה כְּתִיר. מֻמְכִּן תְוַטִּי אִצַּוְתּ?
+  options:
+  - יש הרבה רעש. אפשר להנמיך את הקול?
+  - אין רעש. אפשר להגביר את הקול?
+  - יש הרבה רעש. אני לא שומע אותך.
+  - יש בעיה עם הטלפון. אפשר עזרה?
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: مسا الخير! شو في؟
+      heTranslit: מַסַא אִלְח'ֵיר! שוּ פִי?
+  - speaker: user
+    text:
+      ar: مسا النور. بعتذر، بس في دوشة كتير.
+      heTranslit: מַסַא אִנּוּר. בַּעְתַזֵר, בַּס פִי דּוֹשַה כְּתִיר.
+    userTask: speak
+    hintHe: ענו לברכת הערב, התנצלו, ואמרו לה שיש הרבה רעש
+  - speaker: samira
+    text:
+      ar: دوشة؟ من عندي؟
+      heTranslit: דּוֹשַה? מִן עִנְדִי?
+  - speaker: user
+    text:
+      ar: آه. ممكن توطّي الصوت، لو سمحتِ؟
+      heTranslit: אַהּ. מֻמְכִּן תְוַטִּי אִצַּוְתּ, לַו סַמַחְתִּי?
+    userTask: tile_build
+    distractors:
+    - بكرا
+    - رحت
+    - هون
+    hintHe: אמרו כן, ובקשו ממנה בנימוס להנמיך את הקול (מדברים עם אישה)
+  - speaker: samira
+    text:
+      ar: آسفة كتير! سامحني، مش قصدي. / آسفة كتير! سامحيني، مش قصدي.
+      heTranslit: אַסְפֶה כְּתִיר! סַאמְחְנִי, מִש אַצְדִי. / אַסְפֶה כְּתִיר! סַאמְחִינִי, מִש אַצְדִי.
+      byGender:
+        m:
+          ar: آسفة كتير! سامحني، مش قصدي.
+          heTranslit: אַסְפֶה כְּתִיר! סַאמְחְנִי, מִש אַצְדִי.
+        f:
+          ar: آسفة كتير! سامحيني، مش قصدي.
+          heTranslit: אַסְפֶה כְּתִיר! סַאמְחִינִי, מִש אַצְדִי.
+  - speaker: user
+    text:
+      ar: معلش، ولا يهمِّك.
+      heTranslit: מַעְלֵש, וַלַא יְהִמִּכּ.
+    userTask: select
+    options:
+    - ar: شو المشكلة؟
+      heTranslit: שוּ אִלְמֻשְכְּלֶה?
+    - ar: معلش، ولا يهمِّك.
+      heTranslit: מַעְלֵש, וַלַא יְהִמִּכּ.
+    - ar: مش قصدي.
+      heTranslit: מִש אַצְדִי.
+    answer: 1
+    hintHe: קבלו את ההתנצלות שלה בנימוס (מדברים עם אישה)
+  - speaker: samira
+    text:
+      ar: من عيوني، هلّق.
+      heTranslit: מִן עְיוּנִי, הַלַּא.
+  - speaker: user
+    text:
+      ar: شكرا كتير! تصبحي على خير.
+      heTranslit: שֻכְּרַן כְּתִיר! תִצְבְּחִי עַלַא ח'ֵיר.
+    userTask: speak
+    hintHe: הודו לה מאוד, ואחלו לה לילה טוב (מדברים עם אישה)
+  - speaker: samira
+    text:
+      ar: وإنتَ من أهلو! / وإنتِ من أهلو!
+      heTranslit: וּאִנְתַ מִן אַהְלוֹ! / וּאִנְתִ מִן אַהְלוֹ!
+      byGender:
+        m:
+          ar: وإنتَ من أهلو!
+          heTranslit: וּאִנְתַ מִן אַהְלוֹ!
+        f:
+          ar: وإنتِ من أهلو!
+          heTranslit: וּאִנְתִ מִן אַהְלוֹ!
+- kind: say_he_to_ar
+  promptHe: לא, אני לא {שומע|שומעת} אותך. יש רעש! (מדברים עם גבר)
+  target:
+    ar: لأ، ما بسمعك. في دوشة!
+    heTranslit: לַאא, מַא בִּסְמַעַכּ. פִי דּוֹשַה!
+- kind: say_he_to_ar
+  promptHe: סליחה, אני {מצטער|מצטערת}, לא התכוונתי
+  target:
+    ar: آسف، مش قصدي. / آسفة، مش قصدي.
+    heTranslit: אַסֵף, מִש אַצְדִי. / אַסְפֶה, מִש אַצְדִי.
+    byGender:
+      m:
+        ar: آسف، مش قصدي.
+        heTranslit: אַסֵף, מִש אַצְדִי.
+      f:
+        ar: آسفة، مش قصدي.
+        heTranslit: אַסְפֶה, מִש אַצְדִי.
+  alsoAccept:
+  - ar: بعتذر، مش قصدي.
+    heTranslit: בַּעְתַזֵר, מִש אַצְדִי.
+- kind: listen_type
+  audio: c.ma3lesh
+  answers:
+  - معلش
+- kind: speak_respond
+  questionAudio:
+    ar: آسف، مش قصدي!
+    heTranslit: אַסֵף, מִש אַצְדִי!
+  expected:
+  - ar: معلش، ولا يهمّك.
+    heTranslit: מַעְלֵש, וַלַא יְהִמַּכּ.
+  - ar: ولا يهمّك.
+    heTranslit: וַלַא יְהִמַּכּ.
+  - ar: معلش.
+    heTranslit: מַעְלֵש.
+  promptHe: גבר מתנצל בפניך. {קבל|קבלי} את ההתנצלות בנימוס.
