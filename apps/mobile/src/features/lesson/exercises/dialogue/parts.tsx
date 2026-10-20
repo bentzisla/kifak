@@ -1,7 +1,7 @@
 import type { Character } from '@app/content-schema';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, radius, space, useTheme } from '@/ui';
+import { AppText, fonts, radius, space, useTheme } from '@/ui';
 
 import { rowFromRight } from '../../components/layout';
 
@@ -37,8 +37,11 @@ export function Avatar({
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const bg = tint ?? speakerTint(id, c);
+  const fg = tint ?? speakerTint(id, c);
   const initial = avatarInitial(id, label);
+  // The portrait slot (docs/plans/2026-10-ui-redesign.md §5): a small stone arch with the speaker's initial in their colour,
+  // until the character art is approved (R9). The arch is symmetric, so it needs no direction.
+  const height = Math.round(size * 1.2);
   return (
     <View
       accessibilityRole="image"
@@ -47,9 +50,12 @@ export function Avatar({
         styles.avatar,
         {
           width: size,
-          height: size,
-          borderRadius: size / 2,
-          backgroundColor: bg,
+          height,
+          borderTopLeftRadius: size / 2,
+          borderTopRightRadius: size / 2,
+          borderBottomLeftRadius: radius.sm / 2,
+          borderBottomRightRadius: radius.sm / 2,
+          backgroundColor: c.primarySoft,
           borderWidth: talking ? 2 : 0,
           borderColor: talking ? c.focusRing : 'transparent',
         },
@@ -58,10 +64,11 @@ export function Avatar({
       <AppText
         variant="heCaption"
         style={{
-          color: c.textInverse,
-          fontWeight: '700',
-          fontSize: size * 0.42,
+          color: fg,
+          fontFamily: fonts.fontUi[700],
+          fontSize: size * 0.44,
           lineHeight: size * 0.62,
+          marginTop: size * 0.12,
         }}
       >
         {initial}
@@ -168,7 +175,7 @@ const styles = StyleSheet.create({
     flexDirection: rowFromRight,
     alignItems: 'center',
     gap: space.s3,
-    borderWidth: 2,
+    borderWidth: 1,
     borderRadius: radius.sm,
     paddingHorizontal: space.s3,
     paddingVertical: space.s2,

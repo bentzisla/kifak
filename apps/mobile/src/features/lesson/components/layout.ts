@@ -17,3 +17,13 @@ export const alignStart: 'flex-start' | 'flex-end' = isRtl ? 'flex-start' : 'fle
  * `forceRTL` takes effect (an LTR layout), keep a plain `'right'`.
  */
 export const textAlignStart: 'auto' | 'right' = Platform.OS !== 'web' && I18nManager.isRTL ? 'auto' : 'right';
+
+/**
+ * The style key of a bubble's bottom corner on a PHYSICAL side (the "tail" corner next to the speaker's portrait). Android
+ * swaps left and right under `forceRTL`, so there the logical start/end key is used (start = right); the web and an LTR
+ * first launch draw left and right as written.
+ */
+export function bottomCorner(side: 'right' | 'left'): 'borderBottomRightRadius' | 'borderBottomLeftRadius' | 'borderBottomStartRadius' | 'borderBottomEndRadius' {
+  if (Platform.OS !== 'web' && I18nManager.isRTL) return side === 'right' ? 'borderBottomStartRadius' : 'borderBottomEndRadius';
+  return side === 'right' ? 'borderBottomRightRadius' : 'borderBottomLeftRadius';
+}

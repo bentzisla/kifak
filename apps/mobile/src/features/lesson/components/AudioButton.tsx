@@ -11,6 +11,8 @@ interface Props {
   muted?: boolean;
   testID?: string;
   label?: string;
+  /** The main (normal speed) clip of a card: a filled sea disc, beside the soft slow one (R7). */
+  strong?: boolean;
 }
 
 const SIZES = { xl: 96, lg: 64, md: 48, sm: 40 } as const;
@@ -19,7 +21,7 @@ const SIZES = { xl: 96, lg: 64, md: 48, sm: 40 } as const;
  * Round speaker / snail (slow) button: a soft sea disc with a sea icon, a deep sea fill while playing
  * (docs/plans/2026-10-ui-redesign.md §6). Hit area is at least 48dp (the `sm` visual is padded by hitSlop).
  */
-export function AudioButton({ onPress, size = 'lg', slow, playing, muted, testID, label }: Props) {
+export function AudioButton({ onPress, size = 'lg', slow, playing, muted, testID, label, strong }: Props) {
   const { theme } = useTheme();
   const d = SIZES[size];
   const c = theme.colors;
@@ -36,13 +38,13 @@ export function AudioButton({ onPress, size = 'lg', slow, playing, muted, testID
           width: d,
           height: d,
           borderRadius: d / 2,
-          backgroundColor: playing ? c.primaryFill : c.primarySoft,
+          backgroundColor: strong ? (playing ? c.primaryDepth : c.primaryFill) : playing ? c.primaryFill : c.primarySoft,
           opacity: muted ? 0.45 : 1,
           transform: [{ scale: pressed && !muted ? 0.95 : 1 }],
         },
       ]}
     >
-      <Icon name={muted ? 'muted' : slow ? 'slow' : 'speaker'} size={Math.round(d * 0.48)} color={playing ? 'onPrimaryFill' : 'primary'} />
+      <Icon name={muted ? 'muted' : slow ? 'slow' : 'speaker'} size={Math.round(d * 0.48)} color={strong || playing ? 'onPrimaryFill' : 'primary'} />
     </Pressable>
   );
 }

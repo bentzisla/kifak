@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, Icon, radius, space, useTheme } from '@/ui';
 
-import { alignStart, rowFromRight, textAlignStart } from '../../components/layout';
+import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../../components/layout';
 import { Avatar } from '../dialogue/parts';
 import { StoryText } from './StoryText';
 
@@ -122,13 +122,14 @@ export function StoryLineRow({
     );
   }
 
-  const border = mark === 'wrong' ? c.error : mark === 'right' ? c.success : playing ? c.primary : speaker.tint;
+  // A hairline edge, coloured only for a state; the corner next to the portrait is the tail (R7: no coloured side bar).
+  const border = mark === 'wrong' ? c.error : mark === 'right' ? c.success : playing ? c.primary : c.border;
   const avatar = <Avatar id={speaker.id} label={speaker.nameHe} size={current ? 36 : 28} tint={speaker.tint} talking={playing} />;
   const bubble = (
     <View
       style={[
         styles.bubble,
-        { backgroundColor: playing ? c.primarySoft : c.surface, borderColor: border, borderStartWidth: speaker.atEnd ? 2 : 4, borderEndWidth: speaker.atEnd ? 4 : 2 },
+        { backgroundColor: playing ? c.primarySoft : c.surface, borderColor: border, borderWidth: mark || playing ? 1.5 : 1, [bottomCorner(speaker.atEnd ? 'left' : 'right')]: radius.sm / 2 },
       ]}
     >
       <AppText variant="heCaption" style={{ color: speaker.tint, fontWeight: '700' }}>
@@ -235,7 +236,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderWidth: 2,
+    borderWidth: 1,
     borderRadius: radius.md,
     paddingHorizontal: space.s4,
     paddingVertical: space.s3,

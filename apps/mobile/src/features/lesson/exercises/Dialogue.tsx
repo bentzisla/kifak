@@ -10,7 +10,7 @@ import { AppText, Button, Icon, ProgressBar, radius, space, useTheme } from '@/u
 import { ArabicBlock } from '../components/ArabicBlock';
 import { ChoiceList } from '../components/ChoiceList';
 import { GlossableHebrew } from '../components/WordGloss';
-import { alignStart, rowFromRight, textAlignStart } from '../components/layout';
+import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../components/layout';
 import { Prompt } from '../components/Prompt';
 import { SpeakFlow } from '../components/SpeakFlow';
 import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
@@ -347,9 +347,11 @@ function Turn({
   const tint = speakerTint(speakerId, colors);
   const side = atEnd ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
   const verdict = result && result !== 'skipped' ? result.verdict : undefined;
+  // A hairline edge; colour only for a state (verdict, the learner's pending turn, the line being played). The corner next to
+  // the portrait is the bubble's tail (R7: no coloured side bar).
   const border =
-    verdict === 'wrong' ? colors.error : verdict === 'correct' ? colors.success : pending ? colors.outline : playing ? colors.primary : tint;
-  const bg = mine ? colors.primarySoft : playing ? colors.primarySoft : colors.surface;
+    verdict === 'wrong' ? colors.error : verdict === 'correct' ? colors.success : pending ? colors.outline : playing ? colors.primary : colors.border;
+  const bg = mine ? colors.primarySoft : colors.surface;
   const inner = (
     <View
       style={[
@@ -358,8 +360,8 @@ function Turn({
           backgroundColor: bg,
           borderColor: border,
           borderStyle: pending ? 'dashed' : 'solid',
-          borderStartWidth: mine ? 2 : 4,
-          borderEndWidth: mine ? 4 : 2,
+          borderWidth: verdict || pending || playing ? 1.5 : 1,
+          [bottomCorner(atEnd ? 'left' : 'right')]: radius.sm / 2,
         },
       ]}
     >
@@ -513,7 +515,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderWidth: 2,
+    borderWidth: 1,
     borderRadius: radius.md,
     paddingHorizontal: space.s4,
     paddingVertical: space.s3,

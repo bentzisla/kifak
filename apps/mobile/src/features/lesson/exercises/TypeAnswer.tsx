@@ -131,7 +131,7 @@ export function ListenType({ exercise, gender, onAnswerChange, disabled, onSubmi
     <View style={styles.wrap}>
       <Prompt>מה שמעתם? כתבו</Prompt>
       <View style={styles.audio}>
-        <AudioButton size="xl" muted={!enabled} playing={playing} onPress={() => play(exercise.audio)} testID="audio" />
+        <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.audio)} testID="audio" />
         {hideSlowAudio ? null : (
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
         )}

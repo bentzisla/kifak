@@ -6,6 +6,16 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.43',
+    date: '2026-10-21',
+    items: [
+      'בתרגילי דיבור, הכפתורים "אמרתי נכון", "לנסות שוב" ו"לא {יכול|יכולה} לדבר עכשיו" עברו לפס התחתון, תמיד באותו מקום',
+      'כפתור השמע הראשי מלא, ליד כפתור האיטי',
+      'בועות השיחה והסיפור במראה רגוע יותר, עם קשת קטנה ובה האות של הדובר',
+      'הדוגמאות בכרטיס טיפ בכרטיס אחד, שורה מתחת לשורה',
+    ],
+  },
+  {
     version: '1.9.42',
     date: '2026-10-20',
     items: [
