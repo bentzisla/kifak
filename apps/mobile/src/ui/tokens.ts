@@ -45,8 +45,9 @@ export const light = {
   onWarning: '#FFFFFF',
   xp: '#E5B53E',
   xpText: '#7A5A0E',
-  // A word in the lesson that teaches it (the gold of the intro card's "חדש!" chip), with Arabic 700.
-  newWord: '#7A5A0E',
+  // A word in the lesson that teaches it, with Arabic 700: lapis, the blue of the old city's tiles. Not gold: gold is XP,
+  // the "almost" amber is next to it, and the two read as one (Ben, 2026-10-20).
+  newWord: '#2F52C4',
   onXp: '#221A13',
   streak: '#E26A2C',
   streakText: '#B8460F',
@@ -97,7 +98,7 @@ export const dark = {
   onWarning: '#15110D',
   xp: '#E5B53E',
   xpText: '#E5B53E',
-  newWord: '#E5B53E',
+  newWord: '#8FA8FF',
   onXp: '#15110D',
   streak: '#F08A4B',
   streakText: '#F08A4B',
