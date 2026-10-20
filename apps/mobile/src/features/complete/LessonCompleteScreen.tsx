@@ -126,9 +126,10 @@ export default function LessonCompleteScreen() {
       : 'סיימתם את החזרה! כל חזרה מחזקת'
     : pct === 100 ? 'מושלם!' : pct >= 60 ? 'כל הכבוד!' : 'סיימתם! כל חזרה מחזקת';
 
-  const stat = (value: string, label: string, testID: string, color: 'text' | 'streakText' = 'text', extra?: { onLayout?: (box: LayoutRectangle) => void; a11y?: string }) => (
-    <View onLayout={extra?.onLayout ? (e) => extra.onLayout!(e.nativeEvent.layout) : undefined} style={{ flex: 1, alignItems: 'center', paddingVertical: theme.space.s4, borderRadius: theme.radius.lg, borderWidth: 2, borderColor: theme.colors.border, backgroundColor: theme.colors.surface }}>
-      <AppText variant="heH1" color={color} testID={testID} accessibilityLabel={extra?.a11y} style={{ textAlign: 'center', fontVariant: ['tabular-nums'] }}>{value}</AppText>
+  // One column of the quiet row of numbers (hairline dividers between columns are separate views: web does not flip borderStart).
+  const stat = (value: string, label: string, testID: string, color: 'text' | 'streakText' | 'xpText' = 'text', extra?: { onLayout?: (box: LayoutRectangle) => void; a11y?: string }) => (
+    <View onLayout={extra?.onLayout ? (e) => extra.onLayout!(e.nativeEvent.layout) : undefined} style={{ flex: 1, alignItems: 'center', paddingVertical: theme.space.s2 }}>
+      <AppText variant="heNumber" color={color} testID={testID} accessibilityLabel={extra?.a11y} style={{ textAlign: 'center', fontVariant: ['tabular-nums'] }}>{value}</AppText>
       <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>{label}</AppText>
     </View>
   );
@@ -145,15 +146,19 @@ export default function LessonCompleteScreen() {
     </Card>
   );
 
+  const divider = <View style={{ width: 1, alignSelf: 'stretch', marginVertical: theme.space.s2, backgroundColor: theme.colors.border }} />;
+
   // The longest run of consecutive correct answers, from 3 up (a summary restored without it shows nothing).
   const longestRun = summary.longestCorrectRun ?? 0;
   // relative + zIndex: the Celebration stars paint above the opaque blocks that follow (goal card, new words).
   const stats = (
     <View style={{ gap: theme.space.s3, position: 'relative', zIndex: 1 }}>
-      <View style={{ flexDirection: 'row', gap: theme.space.s3 }}>
+      <View style={{ flexDirection: 'row' }}>
         {/* LRM keeps the plus sign on the left of the digits in RTL ("+15", not "15+"). */}
-        {stat(`\u200E+${shownXp}`, 'XP', 'complete-xp', 'text', { onLayout: setXpBox, a11y: `${xp} XP` })}
+        {stat(`\u200E+${shownXp}`, 'XP', 'complete-xp', 'xpText', { onLayout: setXpBox, a11y: `${xp} XP` })}
+        {checkpoint && !checkpoint.assessed ? null : divider}
         {checkpoint ? (checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null) : stat(`${pct}%`, 'דיוק', 'complete-accuracy')}
+        {divider}
         {stat(String(streak), 'ימי רצף', 'complete-streak', 'streakText')}
       </View>
       {longestRun >= 3 && (
@@ -355,7 +360,12 @@ export default function LessonCompleteScreen() {
 
   return layout(
     <>
-      {titleNode}
+      <View style={{ alignItems: 'center', gap: theme.space.s4 }}>
+        <Star8 size={88}>
+          <Icon name={isReview ? 'repeat' : 'check'} size={44} color="onPrimarySoft" strokeWidth={3} />
+        </Star8>
+        {titleNode}
+      </View>
       {isReview && (
         <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>{last.summary.itemGrades.length === 1 ? 'חזרה על פריט אחד' : `חזרה על ${last.summary.itemGrades.length} פריטים`}</AppText>
       )}
@@ -371,7 +381,7 @@ export default function LessonCompleteScreen() {
 
       {words.length > 0 && (
         <View style={{ gap: theme.space.s3 }}>
-          <AppText variant="heH3">מילים חדשות ({words.length})</AppText>
+          <AppText variant="heH2" accessibilityRole="header">מילים חדשות ({words.length})</AppText>
           {words.map((w) => (
             <WordPairRow key={w.id} he={w.he.join(' / ')} item={w} tier="T3" gender={gender} />
           ))}
