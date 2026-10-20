@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, useTheme, type } from '@/ui';
+import { AppText, Card, Icon, fonts, useTheme, type } from '@/ui';
 
 import type { WordRow } from './learned';
 
@@ -17,14 +17,14 @@ type Props = {
   audioEnabled: boolean;
 };
 
-function ArabicLine({ ar }: { ar: string }) {
+function ArabicLine({ ar, small }: { ar: string; small?: boolean }) {
   const { theme } = useTheme();
   const scale = useAppStore((s) => s.prefs.arabicScale);
-  const base = type.arM;
+  const base = small ? type.arS : type.arM;
   return (
     <Text
       style={{
-        fontFamily: type.arM.fontFamily,
+        fontFamily: base.fontFamily,
         fontSize: base.fontSize * scale,
         lineHeight: base.lineHeight * scale,
         color: theme.colors.text,
@@ -125,11 +125,16 @@ export function PairRowCard({ a, b, arabicFirst, onPlay, audioEnabled, ...test }
   );
 }
 
-/** One learned word: Hebrew, Arabic and transliteration, each on its own line, with a play button. */
+/** One learned word as a compact two-line row (first language, then the other one and the transliteration), with a play button. */
 export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, onPlay, audioEnabled }: Props) {
   const { theme } = useTheme();
   const hebrew = (
     <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
+      {row.he}
+    </AppText>
+  );
+  const hebrewSmall = (
+    <AppText variant="heSmall" style={{ textAlign: 'auto', fontFamily: fonts.fontUi[600] }}>
       {row.he}
     </AppText>
   );
@@ -140,19 +145,34 @@ export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, on
     </AppText>
   ) : null;
 
-  if (!selfTest) {
-    return (
-      <Card variant="flat" testID={`word-${row.id}`} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3, paddingVertical: theme.space.s4 }}>
-        <View style={{ flex: 1, gap: 2 }}>
-          {arabicFirst ? arabic : hebrew}
-          {arabicFirst ? hebrew : arabic}
-          {translit}
-        </View>
-        <PlayButton row={row} onPlay={onPlay} enabled={audioEnabled} />
-      </Card>
-    );
-  }
-
+  // A compact two-line row with a hairline under it (R8): the first language large, the other one and the
+  // transliteration on the second line, so six or seven words fit on a screen.
+  const second = (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: theme.space.s3 }}>
+      {arabicFirst ? hebrewSmall : <ArabicLine ar={row.ar} small />}
+      {translit}
+    </View>
+  );
+  const shown = !selfTest || revealed;
+  const body = (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: theme.space.s3,
+        paddingVertical: theme.space.s3,
+        borderBottomWidth: 1,
+        borderBottomColor: theme.colors.border,
+      }}
+    >
+      <View style={{ flex: 1, gap: 0 }}>
+        {arabicFirst ? arabic : hebrew}
+        {shown ? <View testID={selfTest ? `word-gloss-${row.id}` : undefined}>{second}</View> : null}
+      </View>
+      <PlayButton row={row} onPlay={onPlay} enabled={audioEnabled} />
+    </View>
+  );
+  if (!selfTest) return <View testID={`word-${row.id}`}>{body}</View>;
   return (
     <Pressable
       testID={`word-${row.id}`}
@@ -161,27 +181,7 @@ export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, on
       accessibilityHint={revealed ? undefined : 'לחיצה מגלה את התרגום'}
       onPress={onToggle}
     >
-      <Card
-        variant="flat"
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: theme.space.s3,
-          paddingVertical: theme.space.s4,
-          borderColor: revealed ? theme.colors.primary : theme.colors.border,
-        }}
-      >
-        <View style={{ flex: 1, gap: 2 }}>
-          {arabicFirst ? arabic : hebrew}
-          {revealed ? (
-            <View testID={`word-gloss-${row.id}`} style={{ gap: 2 }}>
-              {arabicFirst ? hebrew : arabic}
-              {translit}
-            </View>
-          ) : null}
-        </View>
-        <PlayButton row={row} onPlay={onPlay} enabled={audioEnabled} />
-      </Card>
+      {body}
     </Pressable>
   );
 }

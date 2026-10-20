@@ -14,6 +14,7 @@ export type { ArTextLike } from './ArabicText';
 export { ArchFrame } from './ArchFrame';
 export { Button } from './Button';
 export { Card } from './Card';
+export { FilterChip } from './FilterChip';
 export { ListRow } from './ListRow';
 export { SectionHeader } from './SectionHeader';
 export { SegmentedControl, type SegmentOption } from './SegmentedControl';

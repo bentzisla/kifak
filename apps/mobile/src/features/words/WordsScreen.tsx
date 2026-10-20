@@ -6,8 +6,7 @@ import { FlatList, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { Divider, SegmentedRow, SwitchRow } from '@/features/profile/parts';
-import { AppText, Card, Screen, useTheme } from '@/ui';
+import { AppText, Card, FilterChip, Screen, useTheme } from '@/ui';
 
 import { filterWords } from './filter';
 import { groupWords, unitNumber, type GroupMode } from './group';
@@ -122,45 +121,28 @@ export function WordsScreen() {
 
   const empty = rows.length === 0;
 
+  // One row of chips instead of a card of switches and segmented rows (R8): the first screen is the words, not the filters.
   const controls = (
-    <View style={{ gap: theme.space.s4, paddingBottom: theme.space.s3 }}>
-      <Card variant="flat" style={{ gap: 4 }}>
-        <SwitchRow
-          title="תרגול עצמי: להסתיר את התרגום"
-          note="לחיצה על מילה מגלה את שאר השפות"
-          value={selfTest}
-          onChange={onSelfTest}
-          testID="words-selftest"
-        />
-        <Divider />
-        <SwitchRow
-          title="הצגה בערבית"
-          note={arabicFirst ? 'הערבית למעלה' : 'העברית למעלה'}
-          value={arabicFirst}
-          onChange={setArabicFirst}
-          testID="words-direction"
-        />
-        <Divider />
-        <SegmentedRow<WordsView>
-          title="סינון"
-          value={view}
-          onChange={setView}
-          options={[
-            { value: 'all', label: 'הכול', testID: 'words-view-all' },
-            { value: 'hard', label: 'קשות לך', testID: 'words-view-hard' },
-          ]}
-        />
-        <Divider />
-        <SegmentedRow<GroupMode>
-          title="סידור הרשימה"
-          value={group}
-          onChange={setGroup}
-          options={[
-            { value: 'unit', label: 'לפי יחידה', testID: 'words-group-unit' },
-            { value: 'abc', label: 'א-ב', testID: 'words-group-abc' },
-          ]}
-        />
-      </Card>
+    <View style={{ gap: theme.space.s2, paddingBottom: theme.space.s3 }} testID="words-filters">
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.space.s2 }}>
+        <FilterChip role="checkbox" label="תרגול עצמי" selected={selfTest} onPress={() => onSelfTest(!selfTest)} testID="words-selftest" />
+        <FilterChip role="checkbox" label="ערבית למעלה" selected={arabicFirst} onPress={() => setArabicFirst(!arabicFirst)} testID="words-direction" />
+        <View style={{ width: 1, alignSelf: 'stretch', marginVertical: theme.space.s2, backgroundColor: theme.colors.border }} />
+        <FilterChip label="הכול" selected={view === 'all'} onPress={() => setView('all')} testID="words-view-all" />
+        <FilterChip label="קשות לך" selected={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
+        {view === 'all' ? (
+          <>
+            <View style={{ width: 1, alignSelf: 'stretch', marginVertical: theme.space.s2, backgroundColor: theme.colors.border }} />
+            <FilterChip label="לפי יחידה" selected={group === 'unit'} onPress={() => setGroup('unit')} testID="words-group-unit" />
+            <FilterChip label="א-ב" selected={group === 'abc'} onPress={() => setGroup('abc')} testID="words-group-abc" />
+          </>
+        ) : null}
+      </View>
+      {selfTest ? (
+        <AppText variant="heSmall" color="textSecondary">
+          לחיצה על מילה מגלה את שאר השפות
+        </AppText>
+      ) : null}
     </View>
   );
 
@@ -215,7 +197,7 @@ export function WordsScreen() {
                 {renderHard(item.entry)}
               </View>
             ) : (
-              <View style={{ paddingBottom: theme.space.s2 }}>
+              <View>
                 <WordRowCard
                   row={item.row}
                   arabicFirst={arabicFirst}
