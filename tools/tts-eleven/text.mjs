@@ -14,7 +14,7 @@ const alignedPairs = (arBare, heBare) =>
 
 // Returns { text, unheard }: unheard lists the respell rows marked "heard": false that the text used, so their clips
 // get a listen first.
-export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, respell = [] }) => (line) => {
+export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, wasl = false, respell = [] }) => (line) => {
   if (field !== 'ar') return { text: line[field], unheard: [] };
   const heBare = line.heTranslit.split(/\s+/).map((w) => w.replace(hePunct, ''));
   // A word may carry the conjunction و (Hebrew ו with its vowel), which the table entries leave out.
@@ -46,13 +46,17 @@ export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, respell =
     })
     .join('');
   // An arrow in a comparison table is read as the word for arrow; a pause is meant.
-  return { text: text.replaceAll('←', '،'), unheard };
+  let out = text.replaceAll('←', '،');
+  // v4 runs على + ال together ("al-beit"); the course says עַלַא אִלְ (Ben, u24, 2026-10-20: عَلا إِل… in 3 of 4 lines).
+  if (wasl) out = out.replace(/(^|[\s،,.؟!:])على\s+ال/gu, '$1عَلا إِل');
+  return { text: out, unheard };
 };
 
-// The options both scripts take: --text, --qaf, --imala, --respell <file>.
+// The options both scripts take: --text, --qaf, --imala, --wasl, --respell <file>.
 export const textOptions = (args, opt) => ({
   field: opt('text') ?? 'ar',
   qaf: args.includes('--qaf'),
   imala: args.includes('--imala'),
+  wasl: args.includes('--wasl'),
   respell: opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [],
 });

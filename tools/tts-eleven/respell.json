@@ -214,5 +214,35 @@
   "heTranslit": "בִּדִּכּ",
   "send": "بِدِّك",
   "note": "bidd-ik (f addressee); plain gave \"badek\" (u23.l5, 2026-10-20). بِدِّك accepted; بِدِّكِ gave \"bidiki\"."
+ },
+ {
+  "ar": "قصّة",
+  "heTranslit": "אִצַּה",
+  "send": "إِصَّة",
+  "note": "ʾiṣṣa; plain gave \"aṣa\" without the gemination (u24, Ben 2026-10-20)"
+ },
+ {
+  "ar": "رجعت",
+  "heTranslit": "רְגִ'עְת",
+  "send": "رْجِعْت",
+  "note": "rjiʿt; plain gave \"rigaʿt\" (u24, Ben 2026-10-20)"
+ },
+ {
+  "ar": "جيتي",
+  "heTranslit": "גִ'יתִי",
+  "send": "جِيتِي",
+  "note": "jīti; plain was not heard as that word (u24, Ben 2026-10-20)"
+ },
+ {
+  "ar": "معكِ",
+  "heTranslit": "מַעִכּ",
+  "send": "مَعِكْ",
+  "note": "maʿik; plain gave \"maʿki\" (u24, Ben 2026-10-20)"
+ },
+ {
+  "ar": "اشتغلت",
+  "heTranslit": "אִשְׁתַעַ'לְת",
+  "send": "إِشْتَغَلْت",
+  "note": "the hamzat wasl after ما was dropped, \"maštaγalt\" (u24, Ben 2026-10-20)"
  }
 ]

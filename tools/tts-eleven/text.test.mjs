@@ -45,3 +45,10 @@ test('another field is sent as is', () => {
 test('an arrow is sent as a comma', () => {
   assert.equal(text('كبير ← أكبر', 'כְּבִיר ← אַכְבַּר'), 'كبير ، أكبر');
 });
+
+test('wasl writes على + ال as عَلا إِل, and only with the option', () => {
+  const line = { ar: 'رحت على البيت، وبعدين على الشغل.', heTranslit: 'רֻחְת עַלַא אִלְבֵּית, וּבַּעְדֵין עַלַא אִשֻּׁע\'וֹל.' };
+  assert.equal(makeTextOf({ wasl: true })(line).text, 'رحت عَلا إِلبيت، وبعدين عَلا إِلشغل.');
+  assert.equal(makeTextOf({})(line).text, line.ar);
+  assert.equal(makeTextOf({ wasl: true })({ ar: 'على', heTranslit: 'עַלַא' }).text, 'على');
+});
