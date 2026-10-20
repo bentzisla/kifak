@@ -1,0 +1,511 @@
+items:
+- id: c.shu_ra2yak
+  kind: chunk
+  text:
+    ar: شو رأيك؟ / شو رأيكِ؟
+    heTranslit: שוּ רַאְיַכּ? / שוּ רַאְיִכּ?
+    byGender:
+      m:
+        ar: شو رأيك؟
+        heTranslit: שוּ רַאְיַכּ?
+      f:
+        ar: شو رأيكِ؟
+        heTranslit: שוּ רַאְיִכּ?
+  he:
+  - מה דעתך?
+  importance: 1
+  pos: phrase
+  msaContrast:
+    ar: ما رأيك؟
+    note: נשמע כמו ראיון בטלוויזיה; בדיבור شو رأيك
+  audio: []
+  introducedIn: u28.l1
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.bra2yi
+  kind: chunk
+  text:
+    ar: برأيي
+    heTranslit: בְּרַאְיִי
+  he:
+  - לדעתי
+  importance: 2
+  pos: phrase
+  hearAlso:
+  - ar: حسب رأيي
+    heTranslit: חַסַבּ רַאְיִי
+    region: נשמע גם כך
+  audio: []
+  introducedIn: u28.l1
+  tags:
+  - u28
+  reviewStatus: draft
+- id: f.bfakker_innu_X
+  kind: frame
+  text:
+    ar: بفكّر إنّو ___
+    heTranslit: בְּפַכֵּר אִנּוּ ___
+  he:
+  - אני {חושב|חושבת} ש___
+  importance: 1
+  msaContrast:
+    ar: أعتقد أنّ
+    note: ספרותי; בדיבור بفكّر إنّو
+  audio: []
+  introducedIn: u28.l1
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.fikra
+  kind: word
+  text:
+    ar: فكرة
+    heTranslit: פִכְּרַה
+  he:
+  - רעיון
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u28.l1
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.film
+  kind: word
+  text:
+    ar: فيلم
+    heTranslit: פִילְם
+  he:
+  - סרט
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u28.l1
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.ma3ak_ha2
+  kind: chunk
+  text:
+    ar: معك حق / معكِ حق
+    heTranslit: מַעַכּ חַא / מַעִכּ חַא
+    byGender:
+      m:
+        ar: معك حق
+        heTranslit: מַעַכּ חַא
+      f:
+        ar: معكِ حق
+        heTranslit: מַעִכּ חַא
+  he:
+  - "{אתה צודק|את צודקת}"
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u28.l1
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.sahh
+  kind: word
+  text:
+    ar: صح
+    heTranslit: צַח
+  he:
+  - נכון
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u28.l1
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.ghalat
+  kind: word
+  text:
+    ar: غلط
+    heTranslit: ע'ַלַט
+  he:
+  - לא נכון
+  - טעות
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u28.l2
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.la_mish_hek
+  kind: chunk
+  text:
+    ar: لأ، مش هيك
+    heTranslit: לַאא, מִש הֵיכּ
+  he:
+  - לא, זה לא ככה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u28.l2
+  tags:
+  - u28
+  reviewStatus: draft
+- id: f.sahh_bas_X
+  kind: frame
+  text:
+    ar: صح، بس ___
+    heTranslit: צַח, בַּס ___
+  he:
+  - נכון, אבל ___
+  importance: 2
+  audio: []
+  introducedIn: u28.l2
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.ana_ma3ak
+  kind: chunk
+  text:
+    ar: أنا معك / أنا معكِ
+    heTranslit: אַנַא מַעַכּ / אַנַא מַעִכּ
+    byGender:
+      m:
+        ar: أنا معك
+        heTranslit: אַנַא מַעַכּ
+      f:
+        ar: أنا معكِ
+        heTranslit: אַנַא מַעִכּ
+  he:
+  - אני {מסכים|מסכימה} איתך (מילולית "אני איתך")
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u28.l2
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.miyye_bilmiyye
+  kind: chunk
+  text:
+    ar: مية بالمية
+    heTranslit: מִיֶּה בִּלְמִיֶּה
+  he:
+  - במאה אחוז
+  - לגמרי
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u28.l2
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.tab3an
+  kind: word
+  text:
+    ar: طبعا
+    heTranslit: טַבְּעַן
+    translitOverride: true
+  he:
+  - כמובן
+  - בטח
+  importance: 1
+  pos: adv
+  audio: []
+  introducedIn: u28.l2
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.bisaraha
+  kind: chunk
+  text:
+    ar: بصراحة
+    heTranslit: בְּצַרַאחַה
+  he:
+  - בכנות
+  - האמת היא
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u28.l2
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.yimkin
+  kind: word
+  text:
+    ar: يمكن
+    heTranslit: יִמְכִּן
+  he:
+  - אולי
+  importance: 1
+  pos: adv
+  msaContrast:
+    ar: ربّما
+    note: ספרותי; בדיבור يمكن
+  audio: []
+  introducedIn: u28.l3
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.mish_mit2akked
+  kind: chunk
+  text:
+    ar: مش متأكّد / مش متأكّدة
+    heTranslit: מִש מִתְאַכֵּד / מִש מִתְאַכְּדֶה
+    byGender:
+      m:
+        ar: مش متأكّد
+        heTranslit: מִש מִתְאַכֵּד
+      f:
+        ar: مش متأكّدة
+        heTranslit: מִש מִתְאַכְּדֶה
+  he:
+  - אני לא {בטוח|בטוחה}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u28.l3
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.3an_jadd
+  kind: chunk
+  text:
+    ar: عن جدّ؟
+    heTranslit: עַן גַ'ד?
+  he:
+  - באמת? ברצינות?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u28.l3
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.mish_daroori
+  kind: chunk
+  text:
+    ar: مش ضروري
+    heTranslit: מִש צַ'רוּרִי
+  he:
+  - לא בהכרח
+  - לא חייבים
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u28.l3
+  tags:
+  - u28
+  reviewStatus: draft
+- id: f.btfakker_innu_X
+  kind: frame
+  text:
+    ar: بتفكّر إنّو ___؟ / بتفكّري إنّو ___؟
+    heTranslit: בִּתְפַכֵּר אִנּוּ ___? / בִּתְפַכְּרִי אִנּוּ ___?
+    byGender:
+      m:
+        ar: بتفكّر إنّو ___؟
+        heTranslit: בִּתְפַכֵּר אִנּוּ ___?
+      f:
+        ar: بتفكّري إنّو ___؟
+        heTranslit: בִּתְפַכְּרִי אִנּוּ ___?
+  he:
+  - "{אתה חושב|את חושבת} ש___?"
+  importance: 2
+  audio: []
+  introducedIn: u28.l3
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.ma_bfakker_hek
+  kind: chunk
+  text:
+    ar: ما بفكّر هيك
+    heTranslit: מַא בְּפַכֵּר הֵיכּ
+  he:
+  - אני לא {חושב|חושבת} כך
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u28.l3
+  tags:
+  - u28
+  reviewStatus: draft
+- id: g.innu
+  kind: grammar
+  text:
+    ar: بفكّر إنّو منيح · بعرف إنّو بعيد · قال إنّو جاي · سمعت إنّو غالي
+    heTranslit: בְּפַכֵּר אִנּוּ מְנִיח · בַּעְרֵף אִנּוּ בַּעִיד · אָאל אִנּוּ גַ'אי · סְמִעְת אִנּוּ ע'ַאלִי
+  he:
+  - ש- (אחרי חושב, יודע, אמר, שמע)
+  importance: 1
+  msaContrast:
+    ar: أنّ
+    note: ספרותי; בדיבור إنّو
+  heExamples:
+  - אני חושב שזה טוב
+  - אני יודע שזה רחוק
+  - הוא אמר שהוא בא
+  - שמעתי שזה יקר
+  audio: []
+  introducedIn: u28.l4
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.fakkart
+  kind: chunk
+  text:
+    ar: فكّرت
+    heTranslit: פַכַּרְת
+  he:
+  - חשבתי (וטעיתי)
+  importance: 2
+  pos: verb
+  msaContrast:
+    ar: ظننت
+    note: ספרותי; בדיבור فكّرت
+  audio: []
+  introducedIn: u28.l4
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.ma_kunt_ba3ref
+  kind: chunk
+  text:
+    ar: ما كنت بعرف
+    heTranslit: מַא כֻּנְת בַּעְרֵף
+  he:
+  - לא ידעתי
+  importance: 2
+  pos: phrase
+  msaContrast:
+    ar: لم أكن أعرف
+    note: ספרותי (لم); בדיבור ما كنت بعرف
+  audio: []
+  introducedIn: u28.l4
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.nseet
+  kind: chunk
+  text:
+    ar: نسيت
+    heTranslit: נְסִית
+  he:
+  - שכחתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u28.l4
+  tags:
+  - u28
+  reviewStatus: draft
+- id: f.shaklo_X
+  kind: frame
+  text:
+    ar: شكلو ___
+    heTranslit: שַכְּלוֹ ___
+  he:
+  - נראה ש___ (מילולית "הצורה שלו")
+  importance: 2
+  audio: []
+  introducedIn: u28.l4
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.hada_ra2yi
+  kind: chunk
+  text:
+    ar: هاد رأيي
+    heTranslit: הַאד רַאְיִי
+  he:
+  - זאת הדעה שלי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u28.l4
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.hara
+  kind: word
+  text:
+    ar: حارة
+    heTranslit: חַארַה
+  he:
+  - שכונה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u28.l5
+  tags:
+  - u28
+  reviewStatus: draft
+- id: w.mi2tine3
+  kind: word
+  text:
+    ar: مقتنع / مقتنعة
+    heTranslit: מִאְתִנֵע / מִאְתִנְעַה
+    byGender:
+      m:
+        ar: مقتنع
+        heTranslit: מִאְתִנֵע
+      f:
+        ar: مقتنعة
+        heTranslit: מִאְתִנְעַה
+  he:
+  - משוכנע
+  - משוכנעת
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u28.l5
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.3ala_kull_hal
+  kind: chunk
+  text:
+    ar: على كلّ حال
+    heTranslit: עַלַא כֻּלּ חַאל
+  he:
+  - בכל מקרה
+  importance: 2
+  pos: phrase
+  msaContrast:
+    ar: على أيّ حال
+    note: נשמע כמו ספר; בדיבור على كلّ حال
+  audio: []
+  introducedIn: u28.l5
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.kull_wahad_ilo_ra2yo
+  kind: chunk
+  text:
+    ar: كلّ واحد إلو رأيو
+    heTranslit: כֻּלּ וַאחַד אִלוֹ רַאְיוֹ
+  he:
+  - לכל אחד דעה משלו
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u28.l5
+  tags:
+  - u28
+  reviewStatus: draft
+- id: c.ittafa2na
+  kind: chunk
+  text:
+    ar: اتّفقنا
+    heTranslit: אִתַּפַאְנַא
+  he:
+  - סגרנו
+  - מוסכם
+  - הסכמנו
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u28.l5
+  tags:
+  - u28
+  reviewStatus: draft

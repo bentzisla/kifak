@@ -1,0 +1,167 @@
+id: u28.l2
+type: frame
+newItems:
+- w.ghalat
+- c.la_mish_hek
+- f.sahh_bas_X
+- c.ana_ma3ak
+- c.miyye_bilmiyye
+- w.tab3an
+- c.bisaraha
+reviewItems:
+- w.bil3aks
+- w.akeed
+- c.ma3ak_ha2
+- w.sahh
+- c.bra2yi
+- c.shu_ra2yak
+- w.film
+- w.ghali
+- c.mish_ghali
+- w.matam
+- w.zaaki
+- w.hon
+- w.mneeh
+- w.aah
+exercises:
+- kind: intro_card
+  item: w.ghalat
+- kind: intro_card
+  item: c.la_mish_hek
+- kind: intro_card
+  item: f.sahh_bas_X
+- kind: intro_card
+  item: c.ana_ma3ak
+- kind: intro_card
+  item: c.miyye_bilmiyye
+- kind: tip_card
+  titleHe: מ"במאה אחוז" עד "להפך"
+  bodyHe: |-
+    מהסכמה מלאה ועד אי-הסכמה:
+    - {ar:مية بالمية!} = במאה אחוז! (כמו בעברית)
+    - {ar:معك حق} = אתה צודק
+    - {ar:صح، بس…} = נכון, אבל…
+    - {ar:لأ، مش هيك} = לא, זה לא ככה
+    - {ar:بالعكس!} = להפך!
+    {ar:صح، بس…} היא הדרך המנומסת לא להסכים.
+  examples:
+  - ar: صح، بس غالي كتير.
+    heTranslit: צַח, בַּס ע'ַאלִי כְּתִיר.
+- kind: intro_card
+  item: w.tab3an
+- kind: intro_card
+  item: c.bisaraha
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صح
+      heTranslit: צַח
+    he: נכון
+  - ar:
+      ar: غلط
+      heTranslit: ע'ַלַט
+    he: לא נכון
+  - ar:
+      ar: طبعا
+      heTranslit: טַבְּעַן
+    he: כמובן
+  - ar:
+      ar: بصراحة
+      heTranslit: בְּצַרַאחַה
+    he: בכנות
+  - ar:
+      ar: مية بالمية
+      heTranslit: מִיֶּה בִּלְמִיֶּה
+    he: במאה אחוז
+  explainHe: '{ar:طبعا} קרובה ל"טבעי" בעברית: "באופן טבעי", כלומר כמובן.'
+- kind: what_would_you_say
+  situationHe: סמירה אומרת שהסרט החדש ממש טוב. {אתה מסכים|את מסכימה} איתה לגמרי. מה {תגיד|תגידי} לה?
+  options:
+  - ar: بالعكس!
+    heTranslit: בִּלְעַכְּס!
+  - ar: أنا معك مية بالمية!
+    heTranslit: אַנַא מַעַכּ מִיֶּה בִּלְמִיֶּה!
+  - ar: أنا معكِ مية بالمية!
+    heTranslit: אַנַא מַעִכּ מִיֶּה בִּלְמִיֶּה!
+  - ar: لأ، مش هيك.
+    heTranslit: לַאא, מִש הֵיכּ.
+  answer: 2
+  explainHe: מדברים עם אישה, ולכן {ar:أنا معكِ}. {ar:مية بالمية} פירושו "במאה אחוז".
+- kind: fill_gap
+  sentence:
+    ar: صح، بس غالي كتير.
+    heTranslit: צַח, בַּס ע'ַאלִי כְּתִיר.
+  gapIndex: 1
+  options:
+  - لأنّو
+  - بس
+  - مع
+  answer: 1
+  meaningHe: נכון, אבל זה יקר מאוד.
+  explainHe: '{ar:صح، بس…} היא אי-הסכמה מנומסת: קודם מסכימים קצת, ואז אומרים "אבל".'
+- kind: tile_build
+  promptHe: בכנות, הסרט לא טוב
+  answer:
+    ar: بصراحة، الفيلم مش منيح.
+    heTranslit: בְּצַרַאחַה, אִלְפִילְם מִש מְנִיח.
+  distractors:
+  - مبارح
+  - رح
+  - كتير
+- kind: tile_build
+  promptHe: נכון, אבל המסעדה יקרה מאוד
+  answer:
+    ar: صح، بس المطعم غالي كتير.
+    heTranslit: צַח, בַּס אִלְמַטְעַם ע'ַאלִי כְּתִיר.
+  alsoAccept:
+  - ar: صح، بس المطعم كتير غالي.
+    heTranslit: צַח, בַּס אִלְמַטְעַם כְּתִיר ע'ַאלִי.
+  distractors:
+  - بالعكس
+  - رخيص
+  - مع
+- kind: say_he_to_ar
+  promptHe: להפך! זה לא יקר
+  target:
+    ar: بالعكس! مش غالي.
+    heTranslit: בִּלְעַכְּס! מִש ע'ַאלִי.
+- kind: say_he_to_ar
+  promptHe: "{אתה צודק|את צודקת} במאה אחוז"
+  target:
+    ar: معك حق مية بالمية. / معكِ حق مية بالمية.
+    heTranslit: מַעַכּ חַא מִיֶּה בִּלְמִיֶּה. / מַעִכּ חַא מִיֶּה בִּלְמִיֶּה.
+    byGender:
+      m:
+        ar: معك حق مية بالمية.
+        heTranslit: מַעַכּ חַא מִיֶּה בִּלְמִיֶּה.
+      f:
+        ar: معكِ حق مية بالمية.
+        heTranslit: מַעִכּ חַא מִיֶּה בִּלְמִיֶּה.
+- kind: speak
+  target:
+    ar: لأ، مش هيك! بالعكس، الأكل هون زاكي كتير.
+    heTranslit: לַאא, מִש הֵיכּ! בִּלְעַכְּס, אִלְאַכֶל הוֹן זַאכִּי כְּתִיר.
+  promptHe: "אמרו בקול: לא, זה לא ככה! להפך, האוכל כאן טעים מאוד."
+- kind: speak_respond
+  questionAudio:
+    ar: شو رأيك؟ المطعم غالي؟ / شو رأيكِ؟ المطعم غالي؟
+    heTranslit: שוּ רַאְיַכּ? אִלְמַטְעַם ע'ַאלִי? / שוּ רַאְיִכּ? אִלְמַטְעַם ע'ַאלִי?
+    byGender:
+      m:
+        ar: شو رأيك؟ المطعم غالي؟
+        heTranslit: שוּ רַאְיַכּ? אִלְמַטְעַם ע'ַאלִי?
+      f:
+        ar: شو رأيكِ؟ المطعم غالي؟
+        heTranslit: שוּ רַאְיִכּ? אִלְמַטְעַם ע'ַאלִי?
+  expected:
+  - ar: بصراحة، آه. غالي كتير.
+    heTranslit: בְּצַרַאחַה, אַהּ. ע'ַאלִי כְּתִיר.
+  - ar: لأ، غلط. مش غالي.
+    heTranslit: לַאא, ע'ַלַט. מִש ע'ַאלִי.
+  - ar: لأ، مش هيك. مش غالي.
+    heTranslit: לַאא, מִש הֵיכּ. מִש ע'ַאלִי.
+  - ar: صح، بس الأكل زاكي.
+    heTranslit: צַח, בַּס אִלְאַכֶל זַאכִּי.
+  - ar: طبعا، غالي كتير.
+    heTranslit: טַבְּעַן, ע'ַאלִי כְּתִיר.
+  promptHe: "שואלים לדעתך על המסעדה: היא יקרה? {ענה|עני} בקול מה {אתה חושב|את חושבת}."
