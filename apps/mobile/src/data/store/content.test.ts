@@ -49,7 +49,7 @@ vi.mock('../packs/network', () => ({
   },
 }));
 
-import { applyPacks, buildPath, getUnit } from '../content';
+import { applyPacks, buildPath, courseUnitIds, getUnit } from '../content';
 import type { UnitPack } from '../packs/types';
 import { AUTO_REFRESH_MIN_GAP_MS, whenContentIdle } from './contentSync';
 import { getRepo } from './helpers';
@@ -88,13 +88,21 @@ function u01WithExtraFirstLesson(): UnitPack {
   return { packVersion: 1, unit: { ...unit, lessonsData: [{ ...unit.lessonsData[0]!, id: 'u01.l0' }, ...unit.lessonsData] } };
 }
 
-/** An install that finished every bundled unit: the policy then wants u25 (not on the device) and the two after it. */
+/** An install that finished every bundled unit: the policy then wants ABSENT1 (not on the device) and the two after it. */
 async function finishedTheBundle(): Promise<void> {
   await repo().appendXp({ amount: 5, source: 'lesson', localDay: '2026-10-01' }); // legacy data: the baseline marks the path done
   await repo().setPath({ nextIndex: steps.length, includeSection0: true });
 }
-const NOT_ON_DEVICE = ['u25', 'u26', 'u27'];
-const ALL_BUNDLED = [...new Set(steps.map((s) => unitOfStep(s)!))]; // u01..u24 in path order
+// Derived from the course, so adding units to the bundle does not break these tests.
+const ALL_BUNDLED = [...new Set(steps.map((s) => unitOfStep(s)!))]; // every unit of the bundle, in path order
+const LAST_BUNDLED = ALL_BUNDLED[ALL_BUNDLED.length - 1]!;
+/** The course's units after the last bundled one, in course order (listed in course.yaml, no content on the device). */
+const AFTER_BUNDLE = courseUnitIds().slice(courseUnitIds().indexOf(LAST_BUNDLED) + 1);
+/** What the policy wants once the bundle is finished: the next unit after the last bundled one and the two after it. */
+const NOT_ON_DEVICE = AFTER_BUNDLE.slice(0, 3);
+const [ABSENT1, ABSENT2, ABSENT3] = NOT_ON_DEVICE as [string, string, string];
+/** A unit the course lists that is not on the device and that the policy does not keep (three past the policy's three). */
+const OUTSIDE_POLICY = AFTER_BUNDLE[5]!;
 
 beforeEach(async () => {
   vi.stubGlobal('localStorage', undefined);
@@ -231,12 +239,15 @@ describe('the automatic refresh asks for the units the policy keeps', () => {
   });
 
   it('wants the units past the end of what is on the device: the next unit after the last bundled one', async () => {
+    // The course lists units past the bundle (titles only), enough for the policy's three and one outside it.
+    expect(AFTER_BUNDLE.length).toBeGreaterThanOrEqual(6);
+    for (const u of AFTER_BUNDLE) expect(ALL_BUNDLED).not.toContain(u);
     await finishedTheBundle();
     await store().init();
     await whenContentIdle();
     expect(store().path.nextIndex).toBe(steps.length);
     expect(fake.refreshCalls).toEqual([{ unitIds: [...NOT_ON_DEVICE, ...ALL_BUNDLED] }]);
-    expect(store().contentKeep.u25).toBe('current');
+    expect(store().contentKeep[ABSENT1]).toBe('current');
   });
 
   it('is not started again while the units it would ask for are the same', async () => {
@@ -319,8 +330,8 @@ describe('without an apiBaseUrl (downloading disabled) and on web', () => {
     fake.enabled = false;
     await store().init();
     await play(0, 3);
-    await store().refreshContent({ force: true, unitIds: ['u25'] });
-    await store().removeDownloadedUnit('u25');
+    await store().refreshContent({ force: true, unitIds: [ABSENT1] });
+    await store().removeDownloadedUnit(ABSENT1);
     await whenContentIdle();
 
     expect(fake.refreshCalls).toEqual([]);
@@ -329,8 +340,8 @@ describe('without an apiBaseUrl (downloading disabled) and on web', () => {
     expect(store().contentUpdating).toBe(false);
     expect(store().contentKeep).toEqual({});
     expect(store().contentStatus.u01).toEqual({ state: 'bundled' });
-    expect(store().contentStatus.u24).toEqual({ state: 'bundled' });
-    expect(store().contentStatus.u25).toEqual({ state: 'missing' });
+    expect(store().contentStatus[LAST_BUNDLED]).toEqual({ state: 'bundled' });
+    expect(store().contentStatus[ABSENT1]).toEqual({ state: 'missing' });
   });
 });
 
@@ -344,8 +355,8 @@ describe('the network rule', () => {
   it('Wi-Fi or ethernet: downloads (the units that are not on the device are downloading meanwhile)', async () => {
     let during: unknown;
     fake.refreshImpl = async () => {
-      during = { updating: store().contentUpdating, status: statusOf('u25', 'u26', 'u27', 'u01') };
-      return { status: 'up-to-date', serverUnits: ['u25', 'u26'] };
+      during = { updating: store().contentUpdating, status: statusOf(ABSENT1, ABSENT2, ABSENT3, 'u01') };
+      return { status: 'up-to-date', serverUnits: [ABSENT1, ABSENT2] };
     };
     await store().init();
     await whenContentIdle();
@@ -353,11 +364,11 @@ describe('the network rule', () => {
     expect(fake.refreshCalls).toHaveLength(1);
     expect(during).toEqual({
       updating: true,
-      status: { u25: { state: 'downloading' }, u26: { state: 'downloading' }, u27: { state: 'downloading' }, u01: { state: 'bundled' } },
+      status: { [ABSENT1]: { state: 'downloading' }, [ABSENT2]: { state: 'downloading' }, [ABSENT3]: { state: 'downloading' }, u01: { state: 'bundled' } },
     });
     expect(store().contentUpdating).toBe(false);
-    // the server has u25 and u26 but they did not arrive; u27 does not exist there
-    expect(statusOf('u25', 'u26', 'u27')).toEqual({ u25: { state: 'missing' }, u26: { state: 'missing' }, u27: { state: 'missing', reason: 'unpublished' } });
+    // the server has ABSENT1 and ABSENT2 but they did not arrive; ABSENT3 does not exist there
+    expect(statusOf(ABSENT1, ABSENT2, ABSENT3)).toEqual({ [ABSENT1]: { state: 'missing' }, [ABSENT2]: { state: 'missing' }, [ABSENT3]: { state: 'missing', reason: 'unpublished' } });
   });
 
   it('mobile data with the preference off: nothing is downloaded, the units wait for Wi-Fi', async () => {
@@ -374,7 +385,7 @@ describe('the network rule', () => {
     fake.connection = 'offline';
     await store().init();
     await store().refreshContent({ force: true });
-    await store().refreshContent({ unitIds: ['u25'], force: true });
+    await store().refreshContent({ unitIds: [ABSENT1], force: true });
     await whenContentIdle();
     expect(fake.refreshCalls).toEqual([]);
     expect(statusOf(...NOT_ON_DEVICE)).toEqual(queuedFor('network'));
@@ -414,13 +425,13 @@ describe('the network rule', () => {
     await whenContentIdle();
     expect(fake.refreshCalls).toEqual([]);
 
-    await store().refreshContent({ unitIds: ['u25'], force: true });
-    expect(fake.refreshCalls).toEqual([{ unitIds: ['u25'] }]);
+    await store().refreshContent({ unitIds: [ABSENT1], force: true });
+    expect(fake.refreshCalls).toEqual([{ unitIds: [ABSENT1] }]);
     expect(store().downloadOnCellular).toBe(false);
 
-    await store().refreshContent({ unitIds: ['u26'] }); // not forced: still waits
+    await store().refreshContent({ unitIds: [ABSENT2] }); // not forced: still waits
     expect(fake.refreshCalls).toHaveLength(1);
-    expect(statusOf('u26')).toEqual({ u26: { state: 'queued', reason: 'wifi' } });
+    expect(statusOf(ABSENT2)).toEqual({ [ABSENT2]: { state: 'queued', reason: 'wifi' } });
   });
 
   it('an unreadable connection counts as mobile data, so it never spends the learner\'s data', async () => {
@@ -434,20 +445,20 @@ describe('the network rule', () => {
     fake.connection = 'offline';
     await store().init();
     await whenContentIdle();
-    expect(statusOf('u25')).toEqual({ u25: { state: 'queued', reason: 'network' } });
+    expect(statusOf(ABSENT1)).toEqual({ [ABSENT1]: { state: 'queued', reason: 'network' } });
 
     fake.connection = 'unmetered';
     fake.refreshImpl = async () => {
-      fake.inventory = { u25: 2_000_000, u26: 1_500_000 };
-      return { status: 'updated', serverUnits: ['u25', 'u26'] };
+      fake.inventory = { [ABSENT1]: 2_000_000, [ABSENT2]: 1_500_000 };
+      return { status: 'updated', serverUnits: [ABSENT1, ABSENT2] };
     };
     await store().refreshContent();
 
     expect(fake.refreshCalls).toHaveLength(1);
-    expect(statusOf('u25', 'u26', 'u27')).toEqual({
-      u25: { state: 'downloaded', bytes: 2_000_000 },
-      u26: { state: 'downloaded', bytes: 1_500_000 },
-      u27: { state: 'missing', reason: 'unpublished' },
+    expect(statusOf(ABSENT1, ABSENT2, ABSENT3)).toEqual({
+      [ABSENT1]: { state: 'downloaded', bytes: 2_000_000 },
+      [ABSENT2]: { state: 'downloaded', bytes: 1_500_000 },
+      [ABSENT3]: { state: 'missing', reason: 'unpublished' },
     });
   });
 
@@ -463,13 +474,13 @@ describe('the network rule', () => {
 
     fake.connection = 'unmetered';
     fake.refreshImpl = async () => {
-      fake.inventory = { u25: 2_000_000 };
-      return { status: 'updated', serverUnits: ['u25'] };
+      fake.inventory = { [ABSENT1]: 2_000_000 };
+      return { status: 'updated', serverUnits: [ABSENT1] };
     };
     store().retryWaitingDownloads('unmetered');
     await whenContentIdle();
     expect(fake.refreshCalls).toEqual([{ unitIds: [...NOT_ON_DEVICE, ...ALL_BUNDLED] }]);
-    expect(statusOf('u25')).toEqual({ u25: { state: 'downloaded', bytes: 2_000_000 } });
+    expect(statusOf(ABSENT1)).toEqual({ [ABSENT1]: { state: 'downloaded', bytes: 2_000_000 } });
 
     store().retryWaitingDownloads('unmetered'); // nothing waits any more
     await whenContentIdle();
@@ -496,13 +507,13 @@ describe('the network rule', () => {
     fake.connection = 'metered';
     await store().init();
     await whenContentIdle();
-    await store().refreshContent({ unitIds: ['u30'] });
-    expect(statusOf('u30')).toEqual({ u30: { state: 'queued', reason: 'wifi' } });
+    await store().refreshContent({ unitIds: [OUTSIDE_POLICY] });
+    expect(statusOf(OUTSIDE_POLICY)).toEqual({ [OUTSIDE_POLICY]: { state: 'queued', reason: 'wifi' } });
 
     fake.connection = 'unmetered';
     store().retryWaitingDownloads('unmetered');
     await whenContentIdle();
-    expect(fake.refreshCalls).toEqual([{ unitIds: [...NOT_ON_DEVICE, ...ALL_BUNDLED, 'u30'] }]);
+    expect(fake.refreshCalls).toEqual([{ unitIds: [...NOT_ON_DEVICE, ...ALL_BUNDLED, OUTSIDE_POLICY] }]);
   });
 
   it('a failed download is reported per unit with its reason, and cleared by the next success', async () => {
@@ -513,7 +524,7 @@ describe('the network rule', () => {
     expect(statusOf(...NOT_ON_DEVICE)).toEqual(Object.fromEntries(NOT_ON_DEVICE.map((u) => [u, { state: 'failed', reason: 'verify' }])));
     expect(statusOf('u01')).toEqual({ u01: { state: 'bundled' } });
 
-    fake.refreshImpl = async () => ({ status: 'up-to-date', serverUnits: ['u25', 'u26', 'u27'] });
+    fake.refreshImpl = async () => ({ status: 'up-to-date', serverUnits: [ABSENT1, ABSENT2, ABSENT3] });
     await store().refreshContent();
     expect(statusOf(...NOT_ON_DEVICE)).toEqual(Object.fromEntries(NOT_ON_DEVICE.map((u) => [u, { state: 'missing' }])));
     warn.mockRestore();
@@ -548,9 +559,9 @@ describe('contentStatus', () => {
   });
 
   it('reports the size of a downloaded unit, and of a newer download of a bundled one', async () => {
-    fake.inventory = { u25: 3_200_000, u02: 700_000 };
+    fake.inventory = { [ABSENT1]: 3_200_000, u02: 700_000 };
     await store().init();
-    expect(store().contentStatus.u25).toEqual({ state: 'downloaded', bytes: 3_200_000 });
+    expect(store().contentStatus[ABSENT1]).toEqual({ state: 'downloaded', bytes: 3_200_000 });
     expect(store().contentStatus.u02).toEqual({ state: 'bundled', bytes: 700_000 });
     expect(store().contentStatus.u03).toEqual({ state: 'bundled' });
   });
@@ -559,7 +570,7 @@ describe('contentStatus', () => {
 describe('removeDownloadedUnit', () => {
   it('deletes a downloaded unit, saves the mark, and the refresh no longer asks for it', async () => {
     await finishedTheBundle();
-    fake.inventory = { u25: 3_200_000, u03: 700_000 };
+    fake.inventory = { [ABSENT1]: 3_200_000, u03: 700_000 };
     fake.removeImpl = async (unitId) => {
       delete fake.inventory[unitId];
       return true;
@@ -598,54 +609,54 @@ describe('removeDownloadedUnit', () => {
     fake.connection = 'metered';
     await store().init();
     await whenContentIdle();
-    expect(store().contentStatus.u26).toEqual({ state: 'queued', reason: 'wifi' });
+    expect(store().contentStatus[ABSENT2]).toEqual({ state: 'queued', reason: 'wifi' });
 
-    await store().removeDownloadedUnit('u26');
+    await store().removeDownloadedUnit(ABSENT2);
 
     expect(fake.removed).toEqual([]); // there were no files
-    expect(store().removedUnits).toEqual(['u26']);
-    expect(store().contentStatus.u26).toEqual({ state: 'missing', reason: 'removed' });
+    expect(store().removedUnits).toEqual([ABSENT2]);
+    expect(store().contentStatus[ABSENT2]).toEqual({ state: 'missing', reason: 'removed' });
     await store().refreshContent();
-    expect(store().contentStatus.u26).toEqual({ state: 'missing', reason: 'removed' }); // not queued again
-    expect(store().contentStatus.u25).toEqual({ state: 'queued', reason: 'wifi' });
+    expect(store().contentStatus[ABSENT2]).toEqual({ state: 'missing', reason: 'removed' }); // not queued again
+    expect(store().contentStatus[ABSENT1]).toEqual({ state: 'queued', reason: 'wifi' });
   });
 
   it('a manual download of the unit clears the mark', async () => {
     await finishedTheBundle();
     await store().init();
-    await store().removeDownloadedUnit('u26');
-    expect(store().removedUnits).toEqual(['u26']);
+    await store().removeDownloadedUnit(ABSENT2);
+    expect(store().removedUnits).toEqual([ABSENT2]);
 
-    await store().refreshContent({ unitIds: ['u26'] });
+    await store().refreshContent({ unitIds: [ABSENT2] });
 
     expect(store().removedUnits).toEqual([]);
     expect(await repo().getKv('removed_units')).toBe('[]');
-    expect(fake.refreshCalls.at(-1)).toEqual({ unitIds: ['u26'] });
+    expect(fake.refreshCalls.at(-1)).toEqual({ unitIds: [ABSENT2] });
   });
 
   it('the current unit is deleted when asked, comes back with the next refresh, and reaching it cleared the mark', async () => {
     await finishedTheBundle();
     await store().init();
     await whenContentIdle();
-    expect(store().contentKeep.u25).toBe('current');
+    expect(store().contentKeep[ABSENT1]).toBe('current');
 
-    await store().removeDownloadedUnit('u25');
-    expect(store().removedUnits).toEqual(['u25']);
+    await store().removeDownloadedUnit(ABSENT1);
+    expect(store().removedUnits).toEqual([ABSENT1]);
 
     await store().refreshContent();
-    expect(fake.refreshCalls.at(-1)!.unitIds).toContain('u25'); // never removable from the set
+    expect(fake.refreshCalls.at(-1)!.unitIds).toContain(ABSENT1); // never removable from the set
     expect(store().removedUnits).toEqual([]);
   });
 
   it('the marks survive a restart', async () => {
     await finishedTheBundle();
     await store().init();
-    await store().removeDownloadedUnit('u26');
+    await store().removeDownloadedUnit(ABSENT2);
     useAppStore.setState({ ready: false, removedUnits: [] });
     await store().init();
-    expect(store().removedUnits).toEqual(['u26']);
+    expect(store().removedUnits).toEqual([ABSENT2]);
     await store().refreshContent();
-    expect(fake.refreshCalls.at(-1)!.unitIds).not.toContain('u26');
+    expect(fake.refreshCalls.at(-1)!.unitIds).not.toContain(ABSENT2);
   });
 
   it('a damaged saved value reads as nothing removed', async () => {
@@ -657,7 +668,7 @@ describe('removeDownloadedUnit', () => {
   it('resetting the progress forgets the marks and the cellular choice', async () => {
     await repo().setKv('download_on_cellular', 'true');
     await store().init();
-    await store().removeDownloadedUnit('u26');
+    await store().removeDownloadedUnit(ABSENT2);
     expect(store().downloadOnCellular).toBe(true);
 
     await store().resetProgress();
