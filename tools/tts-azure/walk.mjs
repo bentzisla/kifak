@@ -2,7 +2,7 @@
 // Shared by tools/tts-azure/manifest.mjs (the whole course) and tools/tts-eleven/lines.mjs (one lesson), so both
 // compute the same clip keys as the app (packages/core/src/tts/ttsKey.ts). Import with
 // `node --experimental-strip-types` (Node >= 22.6).
-import { dialogueJiimSpeakers, storyVoiceGender } from '../../packages/core/src/tts/ttsKey.ts';
+import { dialogueJiimSpeakers, storyVoiceGender, ttsClipFor } from '../../packages/core/src/tts/ttsKey.ts';
 
 export const isArText = (o) => o && typeof o === 'object' && typeof o.ar === 'string' && typeof o.heTranslit === 'string';
 const isDialogueLine = (o) => o && typeof o === 'object' && typeof o.speaker === 'string' && isArText(o.text);
@@ -86,4 +86,22 @@ export function createWalker(course, emit) {
       }
     },
   };
+}
+
+/**
+ * The rows of tools/tts-azure/manifest.json for a compiled course: one per clip key, `{ key, voice, ttsText, heTranslit,
+ * sources }` sorted by key, `sources` sorted. manifest.mjs writes them; the ElevenLabs gate test recomputes them.
+ */
+export function buildManifest(course) {
+  const rows = new Map();
+  createWalker(course, (learner, text, source, speakerGender, dialogueJiim) => {
+    const clip = ttsClipFor(text, learner, speakerGender, dialogueJiim);
+    if (!clip.ttsText.trim()) return;
+    let row = rows.get(clip.key);
+    if (!row) rows.set(clip.key, (row = { key: clip.key, voice: clip.voice, ttsText: clip.ttsText, heTranslit: clip.heTranslit, sources: new Set() }));
+    row.sources.add(source);
+  }).course();
+  return [...rows.values()]
+    .map((r) => ({ ...r, sources: [...r.sources].sort() }))
+    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 }

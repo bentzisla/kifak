@@ -35,7 +35,9 @@ if (unknownUnits.length || units.some((u, i) => u.id !== course.units[i].id)) {
   process.exit(2);
 }
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-const p = await b.newPage({ viewport: { width: 400, height: 860 } });
+// SCHEME=dark plays the course in dark mode; SHOT_KINDS=intro_card,speak,… shoots the first exercise of each listed kind (UI review).
+const p = await b.newPage({ viewport: { width: 400, height: 860 }, colorScheme: process.env.SCHEME === 'dark' ? 'dark' : 'light' });
+const shotKinds = new Set((process.env.SHOT_KINDS || '').split(',').map((x) => x.trim()).filter(Boolean));
 await p.addInitScript(() => { window.__E2E_PLAIN__ = true; });
 const errs = []; p.on('pageerror', e => { if (!/AbortError: The play\(\) request was interrupted/.test(String(e))) errs.push(String(e)); }); p.on('console', m => { if (m.type() === 'error' && !/AbortError: The play\(\) request was interrupted/.test(m.text())) errs.push(m.text()); });  // browser noise when a new clip replaces one that was still starting
 let badVerdicts = 0;
@@ -101,6 +103,7 @@ async function playLesson(lesson) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
     try {
       await tapAudio();
+      if (shotKinds.delete(ex.kind)) { await pause(600); await shot('kind-' + ex.kind); }
       switch (ex.kind) {
         case 'intro_card': case 'grammar_tip': case 'tip_card': await click('continue'); continue;
         case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say': case 'fill_gap':

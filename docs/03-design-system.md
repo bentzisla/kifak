@@ -89,7 +89,7 @@
 | `warningSoft` / `onWarningSoft` | `#F8ECD2` / `#6A4708` | גיליון "כמעט" (7.12:1) |
 | `xp` / `onXp` | `#E5B53E` / `#221A13` | "שמש": מילוי בלבד (טבעת יעד, פס XP; 8.99:1) |
 | `xpText` | `#7A5A0E` | מספרי XP כטקסט |
-| `newWord` | `#7A5A0E` | מילה חדשה בשיעור שמלמד אותה (זהב כמו תג "חדש!"), ערבית 700; נבדק על `bg`/`surface`/`surfaceRaised`/`bgSunken` |
+| `newWord` | `#2F52C4` | מילה חדשה בשיעור שמלמד אותה (לזורד, הכחול של אריחי העיר העתיקה; מ-1.9.41, במקום הזהב שהתבלבל עם XP ועם "כמעט"), ערבית 700; נבדק על `bg`/`surface`/`surfaceRaised`/`bgSunken` |
 | `streak` | `#E26A2C` | להבה (אייקון בלבד; לבן עליו 3.3:1 — לא לטקסט) |
 | `streakText` | `#B8460F` | מספר הרצף כטקסט (4.93:1) |
 | `lapis` | `#2F52C4` | צבע דובר בסיפורים |
@@ -132,7 +132,7 @@
 | `warningDepth` | `#A8823C` |
 | `warningSoft` / `onWarningSoft` | `#33280F` / `#F0D79F` |
 | `xp` / `xpText` / `onXp` | `#E5B53E` / `#E5B53E` / `#15110D` |
-| `newWord` | `#E5B53E` |
+| `newWord` | `#8FA8FF` |
 | `streak` / `streakText` | `#F08A4B` / `#F08A4B` |
 | `lapis` | `#8FA8FF` |
 | `disabledFace` / `disabledText` | `#29221C` / `#8C7D6C` |
@@ -207,7 +207,7 @@
 3. אסור letterSpacing ≠ 0 על ערבית (שובר חיבור אותיות). אסור `textTransform`.
 4. אסור לחתוך (`numberOfLines`) טקסט ערבי לימודי. עוטפים בשורות; Tile לא נחתך אלא גדל.
 5. `textAlign: 'center'` ב-Tile; בכל שאר המקומות `start` (= ימין ב-RTL). בפועל: `writingDirection: 'rtl'` מוגדר בכל טקסט ערבי ועברי, ויישור הטקסט נקבע במקום (`'auto'` / `'right'` / `'center'`), לא דרך `start`.
-6. משקל 500 ברירת מחדל; 700 להדגשת מילה חדשה (ורק היא). **מילה חדשה** (מאז 1.9.32, בקשת בן): בשיעור שמלמד אותה, כל מילה ערבית שהיא אחת מצורות ה-`newItems` של השיעור (כתיב רגיל ומנוקד, שתי צורות המגדר; השוואה אחרי `normalizeArabic`, מילה-מילה כמו פירושי המילים) מצוירת בצבע `newWord` ובמשקל 700, דרך `GlossWord` (`isNew` ב-`GlossApi`, `features/lesson/newWords.ts`). **לא** בתוך אפשרות תשובה (`GlossOnLongPress`: ChoiceList) ולא ב-Tile — שם הצבע היה מסגיר את התשובה, כי המסיחים הם בדרך כלל מילים ישנות; לא בחזרה ולא בתרגיל חימום משיעורים קודמים. קורא-מסך שומע "מילה חדשה" בתווית המילה.
+6. משקל 500 ברירת מחדל; 700 להדגשת מילה חדשה (ורק היא). **מילה חדשה** (מאז 1.9.32, בקשת בן): בשיעור שמלמד אותה, כל מילה ערבית שהיא אחת מצורות ה-`newItems` של השיעור (כתיב רגיל ומנוקד, שתי צורות המגדר; השוואה אחרי `normalizeArabic`, מילה-מילה כמו פירושי המילים) מצוירת בצבע `newWord` ובמשקל 700, דרך `GlossWord` (`isNew` ב-`GlossApi`, `features/lesson/newWords.ts`). **לא** בתוך אפשרות תשובה (`GlossOnLongPress`: ChoiceList) ולא ב-Tile — שם הצבע היה מסגיר את התשובה, כי המסיחים הם בדרך כלל מילים ישנות; לא בחזרה ולא בתרגיל חימום משיעורים קודמים. קורא-מסך שומע "מילה חדשה" בתווית המילה. מילה פתוחה (והביטוי שלה) מסומנת בצבע `primary` וקו תחתון מלא, ורמז בצבע `warning`, **בלי רקע** (מ-1.9.41): באנדרואיד רקע של Text מקונן ממלא את כל גובה השורה, ובערבית זה בלוק גבוה; אנדרואיד גם מתעלם מצבע וסגנון הקו, ולכן הקו בצבע הטקסט. תג "חדש!" בכרטיס ההיכרות בתוך הזרימה (לא absolute), כדי שלא יעלה על השורה הערבית.
 7. הגדרת משתמש "גודל טקסט בערבית" (`prefs.arabicScale`, מסך ההגדרות): 3 צעדים — `×1.0` "רגיל" (ברירת מחדל), `×1.15` "גדול", `×1.3` "גדול מאוד" — מוכפלים בגודל ובגובה השורה של סולם `ar*`, בנוסף ל-dynamic type של המערכת (§14). אין צעד `×0.9`.
 
 **תעתיק עברי (מוערם מתחת לערבית):**
@@ -493,7 +493,8 @@
 | רכיב | מימוש | בפועל (הבדלים מהמפרט המקורי) |
 |---|---|---|
 | **ArabicText** | `ui/ArabicText.tsx`, עטיפה `ArabicBlock` | ראו §10. אין מצב `playing` על הטקסט (ההשמעה מסומנת רק בכפתור) |
-| **AudioButton** | `features/lesson/components/AudioButton.tsx` | עיגול בגדלים `xl` 96 / `lg` 64 / `md` 48 / `sm` 40; פנים `primarySoft` בלי מסגרת, אייקון `primary` (`primaryFill` + `onPrimaryFill` בזמן השמעה), הקטנה ל-0.95 בלחיצה; אייקונים Lucide — רמקול, חילזון להשמעה איטית (`slow`), רמקול מושתק (`muted`, אטימות 0.45 ובלי פעולה). אין מצבי `loading`/`error`, גלי-קול מונפשים או וריאנט `recording` (ההקלטה העצמית מנוגנת בכפתור `Button` "השמע הקלטה שלי") |
+| **AudioButton** | `features/lesson/components/AudioButton.tsx` | עיגול בגדלים `xl` 96 / `lg` 64 / `md` 48 / `sm` 40; פנים `primarySoft` בלי מסגרת, אייקון `primary` (`primaryFill` + `onPrimaryFill` בזמן השמעה), הקטנה ל-0.95 בלחיצה; אייקונים Lucide — רמקול, חילזון להשמעה איטית (`slow`), רמקול מושתק (`muted`, אטימות 0.45 ובלי פעולה). אין מצבי `loading`/`error`, גלי-קול מונפשים או וריאנט `recording` (ההקלטה העצמית מנוגנת בכפתור `Button` "השמע הקלטה שלי"); `strong` (מ-1.9.43): השמע הראשי בקצב רגיל של כרטיס (היכרות, האזנה, דיבור) כעיגול `primaryFill` מלא עם `onPrimaryFill`, ליד האיטי הרך |
+| **BarSlot / BarHost** | `features/lesson/components/BottomBar.tsx` | (מ-1.9.43) הפס התחתון של השיעור כחריץ: תרגיל מצייר את הפעולות שלו בתוך `<BarSlot>` והנגן מציג אותן בפס הקבוע, אף פעם לא באמצע המסך. `order` 0 = הפעולות הראשיות (מעל כפתור הנגן), 1 = הקישורים השקטים ("לא יכול/ה לדבר/להקשיב עכשיו", מתחתיו). מאגר קטן משלו, כך שרק `BarHost` מתרנדר כשהחריץ משתנה |
 | **MicButton** | `Pressable` בתוך `SpeakFlow` | ראו §11.2.1; לא רכיב נפרד |
 | **SpeechResult** | בתוך `SttPanel` (`SpeakFlow`) | "שמענו:" + התמלול + רשימת מילות המשפט, כל אחת עם ✓ (`success`) או ✕ (`error`, קו תחתון). לא `successSoft`/`errorSoft` |
 | **InputModeToggle** | בתוך `TypingField` (`TypeAnswer.tsx`) | לחצן יחיד בגובה 48dp בשני חצאים "ערבית / תעתיק"; החצי הנבחר ברקע `primary` + טקסט `textInverse` (לא `primarySoft` + ✓). `accessibilityRole="button"` (לא `tablist`/`tab`). נזכר ב-`prefs.typingInputMode`; מופיע רק כשאפשר לבדוק גם בתעתיק (`translitAnswerable`) |
@@ -505,8 +506,8 @@
 | **XPBadge** | לא קיים | XP מוצג כטקסט (`StatRow` במסך הסיום ובפרופיל) ו-chip "חדש!" בצבע `xp` ב-`IntroCard`; אין `chip`/`counter`/`big` |
 | **LessonRow** | `PathRow` ב-`LearnScreen.tsx` | §11.2.3 |
 | **UnitHeader** | כרטיס יחידה ב-`LearnScreen.tsx` | כרטיס יחידה עם שורות "מה תדעו" (`canDoHe`, עד 3) והערות תרבות מתקפלות; אין StitchBorder |
-| **CharacterAvatar** | לא קיים; `Avatar` ב-`dialogue/parts.tsx` | עיגול צבעוני עם אות ראשונה של שם הדמות (צבע דובר מ-`speakerTint`; `talking` = מסגרת `focusRing`). אין איורים (§11.2.4) |
-| **SpeechBubble** | בועה בתוך `Dialogue.tsx` / `story/StoryParts.tsx` | `Card`-דמוי עם `radius.md`, מסגרת 2dp (פס עבה 4dp בצד הדובר בצבע הדובר), רקע `primarySoft` לבועת הלומד ולדובר הפעיל, מסגרת מקווקמת לתור שממתין ללומד; אין זנב |
+| **CharacterAvatar** | לא קיים; `Avatar` ב-`dialogue/parts.tsx` | מ-1.9.43: קשת אבן קטנה (רוחב `size`, גובה ×1.2, ראש חצי עיגול) ברקע `primarySoft` עם האות הראשונה של שם הדמות בצבע הדובר (`speakerTint` / צבע הדמות בסיפור); `talking` = מסגרת `focusRing`. מקום הדיוקן עד שתאושר אמנות (R9, §11.2.4) |
+| **SpeechBubble** | בועה בתוך `Dialogue.tsx` / `story/StoryParts.tsx` | מ-1.9.43: `radius.md` עם פינה תחתונה חדה (`radius.sm/2`) בצד הדיוקן כ"זנב" (`bottomCorner` ב-`components/layout.ts`: באנדרואיד RTL מפתח לוגי, ברשת פיזי); קו שיער `border`, וצבע (1.5dp) רק למצב: `success`/`error` אחרי תשובה, `outline` מקווקו לתור של הלומד, `primary` לשורה שמתנגנת; רקע `surface`, לבועת הלומד `primarySoft`. בלי פס צבע בצד |
 | **GoalRing** | `features/learn/GoalRing.tsx` | טבעת 56dp (עובי 6) עם קשת `xp` על `bgSunken`; בפנים "done/goal" או ✓; `onFill` (בכרטיס "המשך" על `primaryFill`): מסילה שקופה למחצה ותווית/✓ `onPrimaryFill`; בלי וריאנט `bar` |
 | **TabBar** | `app/(tabs)/_layout.tsx` (expo-router `Tabs`) | **ארבעה** טאבים: למידה, תרגול, חברים (רק כשחשבונות זמינים בבנייה), פרופיל; אייקוני Lucide (פעיל = קו עבה 2.75, לא מלא), צבע פעיל `primary`, לא-פעיל `textTertiary`, גובה 64 + safe-area, מסגרת עליונה 2dp; אין כתם `primarySoft` ו-badge-dot |
 | **Stat** | `StatRow` (`ui/StatRow.tsx`) | מספרים בעמודות עם קווי שיער: מסך הסיום וכרטיס הסטטיסטיקות בפרופיל (שתי שורות, מ-1.9.39) |

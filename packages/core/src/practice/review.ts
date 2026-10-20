@@ -65,6 +65,14 @@ export interface BuildReviewInput {
    * (its `learned` pool); it counts toward `REVIEW_MAX_EXERCISES` and as one of the item's exercises.
    */
   contrasts?: Readonly<Record<ItemId, readonly ItemId[]>>;
+  /**
+   * ADR 0019 §4: items with a card whose intro card the learner has never seen (their lesson was skipped by a test-out).
+   * A picked one is re-taught like a leech (its intro card right before its first exercise). One that is not picked gets
+   * no intro card, so no exercise may test it: an authored exercise that tests it (a `match_pairs` of a skipped lesson
+   * chosen for another item) is skipped. None of them is ever a generated distractor or a contrast partner, picked or
+   * not. With `intro_card` not among `enabledKinds`, no exercise tests any of them.
+   */
+  notIntroduced?: ReadonlySet<ItemId>;
 }
 
 export interface ReviewGenerateOptions {
@@ -108,13 +116,24 @@ const EASY_KINDS = new Set<string>([
  * (intro cards are not counted). Pure and deterministic for a given input.
  */
 export function buildReviewLesson(input: BuildReviewInput): Lesson {
-  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder, generate, leeches } = input;
+  const { items, lessons, lexicon, seedOrNow, day, enabledKinds, learned, lessonOrder } = input;
   const perItem = input.exercisesPerItem ?? REVIEW_EXERCISES_PER_ITEM;
   const picked = new Set(items);
   const seedStr = seedOrNow instanceof Date ? seedOrNow.toISOString().slice(0, 10) : String(seedOrNow);
   const dayStr = day ?? (seedOrNow instanceof Date ? seedStr : seedStr.slice(0, 10));
   const rand = rng(hash(`${seedStr}|${items.join(',')}`));
   const enabled = enabledKinds ? new Set(enabledKinds) : undefined;
+  // ADR 0019 §4: a never-introduced item may be tested only when this review shows its intro card (it is picked and intro
+  // cards are enabled); every other one is blocked. None is ever offered as a distractor.
+  const notIntroduced = input.notIntroduced ?? new Set<ItemId>();
+  const introCards = !enabled || enabled.has('intro_card');
+  const blocked = new Set([...notIntroduced].filter((id) => !(introCards && picked.has(id))));
+  const leeches =
+    notIntroduced.size > 0 ? new Set([...(input.leeches ?? []), ...[...notIntroduced].filter((id) => !blocked.has(id))]) : input.leeches;
+  const generate: ReviewGenerateOptions | undefined =
+    input.generate && notIntroduced.size > 0
+      ? { ...input.generate, learned: new Set([...input.generate.learned].filter((id) => !notIntroduced.has(id))) }
+      : input.generate;
 
   const byItem = new Map<ItemId, Candidate[]>();
   const seen = new Set<string>();
@@ -125,6 +144,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
       if (REVIEW_EXCLUDED_KINDS.has(exercise.kind) || (enabled && !enabled.has(exercise.kind))) return;
       const tested = testedItems(exercise, lexicon, { introducedBefore });
       if (learned && tested.some((t) => !learned.has(t))) return;
+      if (tested.some((t) => blocked.has(t))) return;
       const hits = tested.filter((t) => picked.has(t));
       if (hits.length === 0) return;
       const key = `${lesson.id}#${i}`;
@@ -158,7 +178,7 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
 
   /** One generated exercise for `id` (ADR 0008 §3), or undefined when `generate` is off or none can be built. */
   const generated = (id: ItemId, recognitionOnly = false): Candidate | undefined => {
-    if (!generate) return undefined;
+    if (!generate || blocked.has(id)) return undefined;
     const exercise = generateItemExercise({
       itemId: id,
       lexicon,
@@ -178,10 +198,10 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
     const donePairs = new Set<string>();
     for (const id of items) {
       if (chosen.length >= REVIEW_MAX_EXERCISES) break;
-      const partners = Object.hasOwn(input.contrasts, id) ? input.contrasts[id]! : [];
+      const partners = Object.hasOwn(input.contrasts, id) && !blocked.has(id) ? input.contrasts[id]! : [];
       for (const partner of partners) {
         const pair = id < partner ? `${id}|${partner}` : `${partner}|${id}`;
-        if (donePairs.has(pair)) continue;
+        if (donePairs.has(pair) || notIntroduced.has(partner)) continue;
         const exercise = generateContrastExercise({
           itemId: id,
           partnerId: partner,

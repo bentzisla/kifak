@@ -44,6 +44,15 @@ Ben hears every ElevenLabs clip before it goes in, unit by unit, on a page with 
 
 Section 3 first (u17–u24), one unit at a time; Sections 0–2 later if needed (Ben, 2026-10-14). Until then the course is mixed, and a word that recurs across units plays one clip everywhere (a clip is shared by key). A new or edited line first gets an Azure clip as today, so it is never silent, and is listed as pending until it gets an ElevenLabs take.
 
+### 5a. From Section 4 on: ElevenLabs only (amendment, 2026-10-20)
+
+Ben, 2026-10-20, when Section 4 was started: "שים לב, 0 שמע מ-Azure, רק שמע מ-Elevenlabs v4". For every unit from u25 on (Section 4 and later) this replaces the "first an Azure clip" rule of §5 and the "keeps its Azure clip" fallback of §3:
+
+- No line of these units is ever synthesized with Azure, not even as a first clip. `tools/tts-azure/generate.mjs` skips their manifest rows and reports them as waiting for ElevenLabs.
+- A key such a unit shares with an earlier unit (same text and voice) is ElevenLabs-only too: it gets an ElevenLabs take, which then also plays in the earlier unit.
+- A unit is merged only when every clip it plays is an ElevenLabs take listed in an applied list; a test fails otherwise. A line that no spelling gets right is rewritten (another wording of the same meaning), never left on Azure and never silent.
+- §4 (Ben hears every clip, marking only the bad ones) still applies.
+
 ### 6. What must not silently undo it
 
 - Editing a line's `heTranslit` or voice makes a new key: `pnpm tts:generate` gives it Azure, `--prune` deletes the ElevenLabs file. The generate step reports keys of moved units that are not in an applied list, so they go back on the listening list.
@@ -62,6 +71,6 @@ Section 3 first (u17–u24), one unit at a time; Sections 0–2 later if needed 
 - Each unit moved is one PR: the mp3s, the unit's applied list, any new rows of the respelling table, a changelog line.
 - `tools/tts-eleven/` grows from the pilot scripts into the unit pipeline: list a unit's lines from the manifest, first takes with the respelling table, listening page, retakes, apply, pending report.
 - `docs/02-architecture.md` (Audio row) and `tools/tts-azure/README.md` name this ADR (2026-10-15).
-- **Not yet built** (2026-10-15): the pending report of §5 and the two safeguards of §6 (the generate step listing keys of moved units missing from an applied list; `--revoice-*` skipping applied keys). Until they exist, `tools/tts-azure/README.md` says how to restore overwritten clips by hand.
+- **Built 2026-10-20** (`tools/tts-azure/eleven-only.mjs`): the pending report of §5 and the safeguards of §6. `pnpm tts:generate` lists the keys of moved units (a whole-unit applied list, or u25+) missing from an applied list; `--revoice-*` skips applied keys and `--prune` never deletes one; rows of u25 and later are never made with Azure. `tools/tts-eleven/apply.mjs` copies accepted takes and writes the applied list, and `node --test tools/tts-eleven` fails while a clip of u25+ has no mp3 or is in no applied list.
 - The pack and app size stay about the same (12-20 KB per line, as Azure).
 - A native speaker's review (`reviewStatus`) still covers the text, not the audio; the audio is checked by Ben's ear.

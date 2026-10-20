@@ -99,7 +99,7 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
           מה שמעתם? שואלים אתכם
         </AppText>
         <View style={styles.question}>
-          <AudioButton size="xl" muted={!enabled} playing={playing} onPress={() => play(exercise.questionAudio)} testID="audio" label="השמעת השאלה" />
+          <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.questionAudio)} testID="audio" label="השמעת השאלה" />
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.questionAudio, { slow: true })} testID="audio-slow" />
         </View>
         <Prompt glossable>{exercise.promptHe}</Prompt>

@@ -1,0 +1,176 @@
+id: u25.l3
+type: listening
+newItems:
+- c.hamdilla_3assalame
+- w.ijaaze
+- w.mustashfa
+- c.saafart
+- c.rije3
+- c.allah_yishfeek
+- f.allah_X
+reviewItems:
+- c.alhamdulillah
+- c.allah_ysalmak
+- c.salamtak
+- c.rje3t
+- w.mareed
+- w.usbu3
+- c.kaanat
+- w.keef
+- w.mbareh
+- c.sabah_elkheer
+- c.sabah_ennoor
+- c.bittawfeeq
+- c.ya3teek_el3afye
+- c.allah_y3afeek
+- c.laannu
+- c.endi_sukhune
+- c.3ind_doktor
+exercises:
+- kind: intro_card
+  item: c.hamdilla_3assalame
+- kind: intro_card
+  item: w.ijaaze
+- kind: intro_card
+  item: w.mustashfa
+- kind: tip_card
+  titleHe: טוב שחזרת בשלום
+  bodyHe: |-
+    {ar:الحمد لله على السلامة} אומרים למי שחזר: מחופשה, מטיסה, מבית חולים, ממילואים.
+    מילולית: "תודה לאל שחזרת בשלום".
+    עונים {ar:الله يسلمك}, כמו שכבר למדנו בתשובה ל{ar:يسلمو}.
+    בדיבור מהיר שומעים {b:עַסַּלַאמֶה}.
+  examples:
+  - ar: الحمد لله على السلامة! الله يسلمك.
+    heTranslit: אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה! אַלְלַה יְסַלְמַכּ.
+- kind: listen_select
+  prompt: w.ijaaze
+  options:
+  - חופשה
+  - בית חולים
+  - עבודה
+  - שבוע
+  answer: 0
+- kind: intro_card
+  item: c.saafart
+- kind: intro_card
+  item: c.rije3
+- kind: listen_select
+  prompt:
+    ar: كريم رجع من الإجازة مبارح.
+    heTranslit: כַּרִים רִגִ'ע מִן אִלְאִגַ'אזֶה מְבַּארֵח.
+  options:
+  - כרים חזר מהחופשה אתמול
+  - כרים ייסע לחופשה מחר
+  - כרים היה בבית חולים
+  - כרים חזר מהעבודה הביתה
+  answer: 0
+- kind: intro_card
+  item: c.allah_yishfeek
+- kind: intro_card
+  item: f.allah_X
+- kind: what_would_you_say
+  situationHe: סמירה חזרה היום מבית החולים. מה {תגיד|תגידי} לה?
+  options:
+  - ar: الحمد لله على السلامة!
+    heTranslit: אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה!
+  - ar: بالتوفيق!
+    heTranslit: בִּתַּוְפִיא!
+  - ar: صحّة!
+    heTranslit: צַחַּה!
+  - ar: سفرة دايمة!
+    heTranslit: סֻפְרַה דַאיְמֶה!
+  answer: 0
+- kind: listen_type
+  audio: c.hamdilla_3assalame
+  answers:
+  - الحمد لله على السلامة
+- kind: say_he_to_ar
+  promptHe: הלכתי לרופא כי יש לי חום.
+  target:
+    ar: رحت عند الدكتور لأنّو عندي سخونة.
+    heTranslit: רֻחְת עִנְד אִדֹּכְּתוֹר לַאַנּוּ עִנְדִי סֻח'וּנֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: أنا مريض. كنت في المستشفى.
+    heTranslit: אַנַא מַרִיץ'. כֻּנְת פִי אִלְמֻסְתַשְׁפַא.
+  expected:
+  - ar: سلامتك! الله يشفيك.
+    heTranslit: סַלַאמִתַכּ! אַלְלַה יִשְׁפִיכּ.
+  - ar: سلامتك!
+    heTranslit: סַלַאמִתַכּ!
+  - ar: الله يشفيك!
+    heTranslit: אַלְלַה יִשְׁפִיכּ!
+  promptHe: אבו סמיר מספר שהוא חולה ושהיה בבית חולים. {אחל|אחלי} לו רפואה שלמה (מדברים עם גבר).
+- kind: say_he_to_ar
+  promptHe: טוב שחזרת בשלום! איך הייתה החופשה?
+  target:
+    ar: الحمد لله على السلامة! كيف كانت الإجازة؟
+    heTranslit: אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה! כִּיף כַּאנַת אִלְאִגַ'אזֶה?
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: صباح الخير! رجعت من الإجازة مبارح.
+      heTranslit: צַבַּאח אִלְח'ֵיר! רְגִ'עְת מִן אִלְאִגַ'אזֶה מְבַּארֵח.
+  - speaker: user
+    text:
+      ar: صباح النور يا كريم! الحمد لله على السلامة!
+      heTranslit: צַבַּאח אִנּוּר יַא כַּרִים! אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: ענו לכרים "בוקר אור", ואמרו לו שטוב שחזר בשלום
+  - speaker: karim
+    text:
+      ar: الله يسلمَك! وإنتَ، كيف الشغل؟ / الله يسلمِك! وإنتِ، كيف الشغل؟
+      heTranslit: אַלְלַה יְסַלְמַכּ! וּאִנְתַ, כִּיף אִשֻּׁע'וֹל? / אַלְלַה יְסַלְמִכּ! וּאִנְתִ, כִּיף אִשֻּׁע'וֹל?
+      byGender:
+        m:
+          ar: الله يسلمَك! وإنتَ، كيف الشغل؟
+          heTranslit: אַלְלַה יְסַלְמַכּ! וּאִנְתַ, כִּיף אִשֻּׁע'וֹל?
+        f:
+          ar: الله يسلمِك! وإنتِ، كيف الشغل؟
+          heTranslit: אַלְלַה יְסַלְמִכּ! וּאִנְתִ, כִּיף אִשֻּׁע'וֹל?
+  - speaker: user
+    text:
+      ar: الشغل منيح، بس في شغل كتير.
+      heTranslit: אִשֻּׁע'וֹל מְנִיח, בַּס פִי שֻׁע'וֹל כְּתִיר.
+    userTask: tile_build
+    distractors:
+    - مبارح
+    - رح
+    hintHe: אמרו שהעבודה טובה, אבל יש הרבה עבודה
+  - speaker: karim
+    text:
+      ar: يعطيك العافية! / يعطيكِ العافية!
+      heTranslit: יַעְטִיכּ אִלְעַאפְיֶה! / יַעְטִיכִּ אִלְעַאפְיֶה!
+      byGender:
+        m:
+          ar: يعطيك العافية!
+          heTranslit: יַעְטִיכּ אִלְעַאפְיֶה!
+        f:
+          ar: يعطيكِ العافية!
+          heTranslit: יַעְטִיכִּ אִלְעַאפְיֶה!
+  - speaker: user
+    text:
+      ar: الله يعافيك!
+      heTranslit: אַלְלַה יְעַאפִיכּ!
+    userTask: select
+    hintHe: ענו לכרים על הברכה בתשובה הקבועה (מדברים עם גבר)
+    options:
+    - ar: الله يعافيك!
+      heTranslit: אַלְלַה יְעַאפִיכּ!
+    - ar: على قلبك!
+      heTranslit: עַלַא אַלְבַּכּ!
+    - ar: صباح النور!
+      heTranslit: צַבַּאח אִנּוּר!
+    answer: 0
+  - speaker: karim
+    text:
+      ar: يلّا، بالتوفيق اليوم!
+      heTranslit: יַלַּא, בִּתַּוְפִיא אִלְיוֹם!
+  - speaker: user
+    text:
+      ar: يسلمو يا كريم!
+      heTranslit: יִסְלַמוּ יַא כַּרִים!
+    userTask: speak
+    hintHe: "הודו לכרים: תודה, כרים!"

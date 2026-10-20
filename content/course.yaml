@@ -131,6 +131,7 @@ sections:
   units:
   - id: u25
     titleHe: ברכות ונימוסים
+    dir: u25-greetings-courtesy
   - id: u26
     titleHe: אירוח וביקורים
   - id: u27

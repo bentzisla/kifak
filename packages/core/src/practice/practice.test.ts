@@ -530,3 +530,77 @@ describe('buildReviewLesson with leeches', () => {
     });
   });
 });
+
+// ---- never-introduced items (ADR 0019 §4) -------------------------------------------------------------------------
+
+describe('buildReviewLesson with never-introduced items (more of them than a review has places)', () => {
+  // A test-out skipped the lesson of a real `match_pairs`: every item it matches has a card but no intro card yet. Only the
+  // first of them is among the 15 picked items; the others are pushed out by 14 more never-introduced items.
+  const testedOf = (e: Exercise) => testedItems(e, lexicon);
+  const reviewableIds = new Set(wordsAndChunks.filter((i) => !hasBlank(i.id)).map((i) => i.id));
+  const pairs = lessons
+    .flatMap((l) => l.exercises)
+    .find((e) => e.kind === 'match_pairs' && testedOf(e).length >= 4 && testedOf(e).every((t) => reviewableIds.has(t)))!;
+  const [first, ...partners] = testedOf(pairs);
+  const others = [...reviewableIds].filter((id) => !testedOf(pairs).includes(id)).slice(0, 14);
+  const notIntroduced = new Set<ItemId>([first!, ...others, ...partners]);
+  const items = [...notIntroduced].slice(0, 15);
+  const skipped: Lesson = { id: 'x.l3', type: 'frame', newItems: [...testedOf(pairs)], reviewItems: [], exercises: [pairs] };
+  const run = (extra: Partial<ReviewInput>, seed = 'n') =>
+    buildReviewLesson({ items, lessons: [skipped], lexicon, seedOrNow: seed, learned: allIds, lessonOrder: order, generate: generateAll(), ...extra });
+
+  it('has the setup: more than 15 never-introduced items, and the match_pairs partners are not picked', () => {
+    expect(notIntroduced.size).toBeGreaterThan(15);
+    expect(items).toContain(first);
+    for (const p of partners) expect(items).not.toContain(p);
+  });
+
+  it('reproduces the bug without `notIntroduced`: treating them only as leeches lets the match_pairs test unpicked partners', () => {
+    const taught = new Set([...allIds].filter((id) => !notIntroduced.has(id)));
+    const lesson = run({ leeches: notIntroduced, generate: generateAll({ learned: taught }) });
+    expect(lesson.exercises).toContainEqual(pairs);
+  });
+
+  /** The never-introduced items a generated choice shows as an option (the Arabic of a translate_select, the meaning of a listen_select). */
+  const shownOf = (e: Exercise): ItemId[] => {
+    const texts = e.kind === 'translate_select' ? e.options.map((o) => o.ar) : e.kind === 'listen_select' ? e.options : [];
+    const is = (id: ItemId, t: string) => lexicon[id]!.text.ar === t || lexicon[id]!.he[0] === t;
+    // A text that an introduced item also has does not count (two items can share one Arabic text or meaning).
+    const shared = (t: string) => [...allIds].some((id) => !notIntroduced.has(id) && is(id, t));
+    return [...notIntroduced].filter((id) => texts.some((t) => !shared(t) && is(id, t)));
+  };
+
+  for (const seed of ['n', 'n2', 'n3']) {
+    it(`no exercise tests or shows a never-introduced item before its intro card (seed ${seed})`, () => {
+      const lesson = run({ notIntroduced }, seed);
+      expect(lesson.exercises).not.toContainEqual(pairs);
+      const introducedHere = new Set<ItemId>();
+      for (const e of lesson.exercises) {
+        if (isIntro(e)) {
+          expect(items).toContain(introItem(e));
+          introducedHere.add(introItem(e));
+          continue;
+        }
+        const tested = testedOf(e);
+        for (const id of tested) if (notIntroduced.has(id)) expect(introducedHere.has(id), `${id} tested before its intro card (${e.kind})`).toBe(true);
+        expect(shownOf(e).filter((id) => !tested.includes(id)), `never-introduced distractor in ${e.kind}`).toEqual([]);
+      }
+      // Every picked item still gets an exercise (a generated one when its only authored one is blocked).
+      for (const id of items) expect(covers(lesson, id), id).toBe(true);
+    });
+  }
+
+  it('with intro cards disabled, none of them is tested', () => {
+    const enabledKinds = bundle.course.enabledExerciseKinds.filter((k) => k !== 'intro_card');
+    const lesson = run({ notIntroduced, enabledKinds });
+    for (const e of lesson.exercises) expect(testedOf(e).filter((id) => notIntroduced.has(id))).toEqual([]);
+  });
+
+  it('the match_pairs is usable again when all of its items are picked: each one is introduced before it', () => {
+    const lesson = buildReviewLesson({ items: testedOf(pairs), lessons: [skipped], lexicon, seedOrNow: 'p', learned: allIds, lessonOrder: order, notIntroduced });
+    const k = lesson.exercises.findIndex((e) => JSON.stringify(e) === JSON.stringify(pairs));
+    expect(k).toBeGreaterThan(0);
+    const before = new Set(lesson.exercises.slice(0, k).filter(isIntro).map(introItem));
+    for (const id of testedOf(pairs)) expect(before.has(id)).toBe(true);
+  });
+});

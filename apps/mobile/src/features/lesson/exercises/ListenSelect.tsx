@@ -25,7 +25,7 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
     <View style={styles.wrap}>
       <Prompt>מה שמעתם?</Prompt>
       <View style={styles.audio}>
-        <AudioButton size="xl" muted={!enabled} playing={playing} onPress={() => play(exercise.prompt)} testID="audio" />
+        <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.prompt)} testID="audio" />
         {hideSlowAudio ? null : (
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.prompt, { slow: true })} testID="audio-slow" />
         )}

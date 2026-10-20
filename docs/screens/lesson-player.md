@@ -4,6 +4,8 @@
 
 > **נבדק מול הקוד ב-2026-10-15** (`apps/mobile/src/features/lesson/*`, `src/features/speech/*`, `src/app/lesson/[id].tsx`, `packages/core/src/engine/session.ts`). הקוד הוא המקור. הפסקה שלמעלה היא ניסוח v1; גוברים עליה [ADR 0004](../adr/0004-on-device-speech-recognition.md) (זיהוי דיבור במכשיר; אין `stt-proxy`), [ADR 0008](../adr/0008-retention-and-challenge.md) (עד 3 חימומי SRS בתחילת שיעור, טרנספורמציות קושי), [ADR 0014](../adr/0014-story-player.md) (תרגיל `story` ונגן סיפור; `dialogue` נשאר לתפקידים) ו-[ADR 0005](../adr/0005-learner-feedback-explanations-levels.md) (`tip_card`, `explainHe`). בדיקות הקבלה בסוף המסמך הן תרחישים לבדיקה ידנית ול-Playwright (`apps/mobile/e2e`); אין Maestro. מה שתוכנן ולא נבנה מסומן "(לא מומש)" ומרוכז ב-§12.
 
+> **עיצוב R7 (1.9.43, [תוכנית העיצוב](../plans/2026-10-ui-redesign.md)):** כל פעולות התרגיל יושבות בפס התחתון הקבוע ולא באמצע המסך: "אמרתי נכון" (כפתור ראשי ברוחב מלא), "לנסות שוב" / "לא הצלחתי" / "המשך" (אחרי החמצה) זה לצד זה מתחתיו, "הצג תשובה" ו"לא יודע/ת" ב-`say_he_to_ar`, והקישורים "לא יכול/ה לדבר עכשיו" ו"לא יכול/ה להקשיב עכשיו" מתחת לכפתור הראשי (`BarSlot` ב-`features/lesson/components/BottomBar.tsx`; ה-testIDs לא השתנו). כפתור הבדיקה בתוך דיאלוג וסיפור (`line-check`, `story-build-check`) נשאר בזרימה, כי הפס שם שייך ל"הבא"/"המשך". כפתור השמע הראשי (מהירות רגילה) הוא עיגול ים מלא (`AudioButton strong`) ליד האיטי הרך; תג "חדש!" בכרטיס ההיכרות בענבר רך (`warningSoft`); הדוגמאות של כרטיס טיפ בכרטיס אחד עם קווי שיער (`ExampleRows`); בועות דיאלוג וסיפור עם קו שיער (צבע רק למצב: נכון, שגוי, התור שלכם, מתנגן), בלי פס צבע בצד, ופינה חדה ליד הדיוקן כ"זנב"; הדיוקן הוא קשת קטנה עם האות הראשונה בצבע הדובר עד שתאושר אמנות הדמויות (R9).
+
 **Tier:** T2 · **מקורות:** [ADR 0002](../adr/0002-v1-reliability-first.md), [ADR 0003](../adr/0003-typing-speech-guided-path.md), [01-product-spec §3](../01-product-spec.md), [02-architecture §3, §5](../02-architecture.md), [05-content-schema §2](../05-content-schema.md), [04-curriculum §4](../04-curriculum.md), [03-design-system](../03-design-system.md)
 
 ## 1. Purpose
@@ -50,7 +52,7 @@
 ### A. `intro_card`
 ```
    ┌───────────── Card raised ─────────────┐
-   │   (תג "חדש!" בצבע xp — פינה end)       │
+   │   (תג "חדש!" בענבר רך — פינה end)       │
    │            كيفك؟            ← arXL     │
    │          כִּיפַכּ؟          ← trL      │  (מוצג כשמתג התעתיק מופעל)
    │          מה שלומך?         ← heBodyStrong
