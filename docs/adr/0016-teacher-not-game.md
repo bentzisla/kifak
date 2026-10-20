@@ -64,7 +64,7 @@ New measures, computed from data the app already has (pure functions in `package
 | Level estimate | **Stays**. |
 | Reminder | **Stays** as is. |
 | Friends: streak, longest streak, total XP, XP bars, nudges | **Stay**. **Added**: practice days this week on the friend profile. |
-| XP rules, including +5 at 100% | **Stay**. |
+| XP rules, including +5 at 100% | **Stay**. Modified 2026-10-20 at Ben's request ([ADR 0020](0020-contextual-glosses-and-hints.md) §5): the +5 needs a lesson with no hint taken. |
 | Haptics, green/red feedback bar, "almost!" | **Stay**. |
 
 ### 4. Additions

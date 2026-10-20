@@ -16,7 +16,7 @@ export type Stat = {
 };
 
 /**
- * StatRow: two to four numbers in equal columns with hairline dividers, large digits and small labels (the "quiet row
+ * StatRow: two to four numbers in equal columns with hairline dividers (separate views: web does not flip borderStart), large digits and small labels (the "quiet row
  * of numbers" of Lesson Complete and Profile, docs/plans/2026-10-ui-redesign.md §3 C1). Numbers stay left-to-right.
  */
 export function StatRow({ stats }: { stats: Stat[] }) {
@@ -24,8 +24,9 @@ export function StatRow({ stats }: { stats: Stat[] }) {
   return (
     <View style={{ flexDirection: 'row', paddingVertical: space.s3 }}>
       {stats.map((s, i) => (
+        <React.Fragment key={s.label}>
+        {i > 0 ? <View style={{ width: 1, alignSelf: 'stretch', marginVertical: space.s2, backgroundColor: theme.colors.border }} /> : null}
         <View
-          key={s.label}
           testID={s.testID}
           accessible
           accessibilityLabel={`${s.value} ${s.label}`}
@@ -33,8 +34,6 @@ export function StatRow({ stats }: { stats: Stat[] }) {
             flex: 1,
             alignItems: 'center',
             gap: 2,
-            borderStartWidth: i === 0 ? 0 : 1,
-            borderStartColor: theme.colors.border,
           }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
@@ -47,6 +46,7 @@ export function StatRow({ stats }: { stats: Stat[] }) {
             {s.label}
           </AppText>
         </View>
+        </React.Fragment>
       ))}
     </View>
   );

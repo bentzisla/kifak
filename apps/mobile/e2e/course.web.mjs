@@ -76,6 +76,7 @@ await click('start-letters'); await click('onb-next');
 await click('goal-10'); await click('onb-next'); await pause(1500);
 let stepNo = 0;
 let hintChecked = false;
+let itemHintChecked = false;
 // Open a step from the Learn map rather than "continue": once >= 10 items are due, Continue starts a review instead.
 async function openRow(id) {
   const close = p.locator('[data-testid="whats-new-close"]:visible').first();
@@ -113,7 +114,29 @@ async function playLesson(lesson) {
             hintChecked = true;
           }
           await click('option-' + ex.answer); await click('check'); break;
-        case 'tile_build': await tiles(rg(ex.answer).ar); await click('check'); break;
+        case 'tile_build': {
+          // ADR 0020 §5: once per run, a Hebrew prompt word gives its Arabic as a hint, keeps a mark, and the feedback lists it.
+          let itemHint = false;
+          const word = p.locator('[data-testid="gloss-word"]:visible').first();
+          if (!itemHintChecked && (await word.count())) {
+            await word.click({ timeout: 3000 });
+            const reveal = p.locator('[data-testid="word-gloss-reveal"]:visible');
+            if (await reveal.count()) {
+              await reveal.first().click();
+              await pause();
+              if (!(await p.locator('[data-testid="word-gloss-hint-chip"]:visible').count())) throw new Error('production hint shows no "רמז" chip');
+              await click('word-gloss-dismiss');
+              itemHint = true;
+            } else if (await p.locator('[data-testid="word-gloss-dismiss"]:visible').count()) await click('word-gloss-dismiss');
+          }
+          await tiles(rg(ex.answer).ar); await click('check');
+          if (itemHint) {
+            await pause();
+            if (!(await p.locator('[data-testid="feedback-hints"]:visible').count())) throw new Error('feedback does not list the hint taken');
+            itemHintChecked = true;
+          }
+          break;
+        }
         case 'tile_build_he': await tiles(ex.answerHe); await click('check'); break;
         case 'type_translit': await p.getByTestId('typing-input').fill(ex.answers[0]); await pause(); await click('check'); break;
         case 'type_ar': case 'listen_type': {
@@ -202,5 +225,6 @@ if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct
 if (onlyLessons.length) errs.splice(0, errs.length, ...errs.filter((e) => !/NotAllowedError: play\(\) failed/.test(e)));
 if (errs.length) { console.log('console errors:', errs.slice(0, 8)); failed = true; }
 if (failed) process.exit(1);
+console.log(`Hints exercised (ADR 0020): listen_select text ${hintChecked ? 'yes' : 'no'}, production word ${itemHintChecked ? 'yes' : 'no'}`);
 console.log(`Audio: ${traced} requests, all bundled clips`);
 console.log(onlyLessons.length ? `Lessons ${onlyLessons.join(', ')} played (address ${G}): every exercise correct` : `All ${units.length} units + checkpoints played end to end (address ${G}, ${Math.round((Date.now() - t0) / 1000)}s): every exercise correct`);

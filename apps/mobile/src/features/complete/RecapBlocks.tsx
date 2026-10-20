@@ -33,9 +33,9 @@ export function SayableCard({ sentence, showTranslit }: { sentence: SayableSente
   const meaning = sentence.he ?? (sentence.situationHe ? `המצב: ${sentence.situationHe}` : undefined);
   return (
     <View testID="complete-sayable" style={{ gap: theme.space.s3 }}>
-      <AppText variant="heH3" accessibilityRole="header">עכשיו אפשר להגיד:</AppText>
+      <AppText variant="heH2" accessibilityRole="header">עכשיו אפשר להגיד:</AppText>
       <Card variant="raised" style={{ gap: theme.space.s3, alignItems: 'center' }}>
-        <ArabicBlock text={sentence.source} gender={gender} showTranslit={showTranslit} size="L" />
+        <ArabicBlock text={sentence.source} gender={gender} showTranslit={showTranslit} size="XL" />
         {meaning ? (
           <AppText variant="heSmall" color="textSecondary" testID="complete-sayable-he" style={{ textAlign: 'center' }}>
             {meaning}
@@ -62,7 +62,7 @@ export function WorthAnotherLook({ items, showTranslit }: { items: readonly Lexi
   if (items.length === 0) return null;
   return (
     <View testID="complete-worth-a-look" style={{ gap: theme.space.s3 }}>
-      <AppText variant="heH3" accessibilityRole="header">שווה עוד מבט</AppText>
+      <AppText variant="heH2" accessibilityRole="header">שווה עוד מבט</AppText>
       {items.map((w) => (
         <WordPairRow
           key={w.id}
@@ -110,7 +110,7 @@ export function WordPairRow({
         paddingHorizontal: theme.space.s4,
         paddingVertical: theme.space.s2,
         borderRadius: theme.radius.md,
-        borderWidth: 2,
+        borderWidth: 1,
         borderColor: theme.colors.border,
         backgroundColor: theme.colors.surface,
       }}

@@ -148,6 +148,12 @@ export interface SubmitOptions {
    * answer then grades its items `hard`, records no latency, holds the correct run and is no first-try success.
    */
   hinted?: boolean;
+  /**
+   * Production exercises (ADR 0020 §5): the items whose Arabic a hint showed (`revealedItems`). In a correct answer they
+   * grade `hard` with no evidence; the items the learner produced unaided keep their grade. Any of them also makes the
+   * slot `hinted` (no first-try success, no latency, run held, no perfect bonus).
+   */
+  hintedItems?: readonly ItemId[];
 }
 
 /** One user line of a dialogue, as answered on the first attempt. */
@@ -418,6 +424,7 @@ export function progress(state: SessionState, intra = 0): number {
 }
 
 const NO_OUTCOME: ItemOutcome = { wrong: false, almost: false, weak: false, slow: false, easy: false };
+const NONE_REVEALED: ReadonlySet<ItemId> = new Set();
 
 /**
  * What a correct answer says about an item (ADR 0019 §3). `recall`: the learner produced the Arabic (or its sound) without
@@ -494,14 +501,22 @@ function markExercise(
   ctx: AnswerContext,
   latency?: LatencyFlag,
   evidence: Evidence = 'recall',
+  revealed: ReadonlySet<ItemId> = NONE_REVEALED,
 ): Record<ItemId, ItemOutcome> {
   // A clean pass of a repetition kind proves nothing; `almost` (a pass only after a recognizer miss, a typo) still grades `hard`.
   if (evidence === 'repetition' && result.verdict === 'correct') return outcomes;
   const credit = constituentCredit(texts, result, ctx, whole);
   let marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
-  if (result.verdict === 'correct') marked = markEvidence(marked, [...whole, ...credit.good], evidence);
-  return latency && result.verdict === 'correct' ? markLatency(marked, [...whole, ...credit.good], latency) : marked;
+  if (result.verdict !== 'correct') return marked;
+  // ADR 0020 §5: an item a hint showed was not produced from memory: `hard`, no evidence, no latency.
+  const credited = [...whole, ...credit.good];
+  const shown = credited.filter((id) => revealed.has(id));
+  const own = shown.length > 0 ? credited.filter((id) => !revealed.has(id)) : credited;
+  if (shown.length > 0) marked = markItems(marked, shown, 'almost');
+  marked = markEvidence(marked, own, evidence);
+  return latency ? markLatency(marked, own, latency) : marked;
 }
+
 
 function recordItems(
   outcomes: Record<ItemId, ItemOutcome>,
@@ -511,6 +526,7 @@ function recordItems(
   ctx: AnswerContext,
   latency?: LatencyFlag,
   hinted = false,
+  revealed: ReadonlySet<ItemId> = NONE_REVEALED,
 ): Record<ItemId, ItemOutcome> {
   // A skipped line / exercise is not assessed: no item is credited or blamed for it.
   if (result.skipped && exercise.kind !== 'dialogue') return outcomes;
@@ -539,6 +555,7 @@ function recordItems(
         ctx,
         undefined,
         LINE_EVIDENCE[line.userTask ?? ''] ?? 'recall',
+        revealed,
       );
     });
     return out;
@@ -565,6 +582,7 @@ function recordItems(
     ctx,
     hardOnly ? undefined : latency,
     EVIDENCE_OF_KIND[exercise.kind] ?? 'recall',
+    revealed,
   );
 }
 
@@ -773,6 +791,9 @@ export function submit(
   const unassessed = first && result.skipped === true;
   // A hint matters only for a correct, assessed answer of a single-verdict exercise (ADR 0020 §3).
   const hinted = opts?.hinted === true && result.verdict === 'correct' && !result.skipped && !story && !narration;
+  // ADR 0020 §5: the items a hint showed in a production exercise (a dialogue applies them line by line).
+  const revealed: ReadonlySet<ItemId> = !story && !narration && !result.skipped ? new Set(opts?.hintedItems ?? []) : NONE_REVEALED;
+  const usedHint = hinted || (revealed.size > 0 && result.verdict !== 'wrong');
   // A pass after a recognizer miss (`result.retried`) is recorded as a first-try miss: the learner saw success, the engine counts it.
   const firstTry =
     first && !unassessed && !story && !narration ? { ...state.firstTry, [cur.slot]: result.retried ? ('wrong' as const) : result.verdict } : state.firstTry;
@@ -788,13 +809,13 @@ export function submit(
     }
   } else if (!narration) {
     // A retried pass neither extends nor breaks the run (like `almost`): it was a pass, but not a first-try one.
-    correctRun = stepRun(correctRun, result.verdict, result.skipped || result.retried || hinted);
+    correctRun = stepRun(correctRun, result.verdict, result.skipped || result.retried || usedHint);
     longestCorrectRun = Math.max(longestCorrectRun, correctRun);
   }
   const asked = story ? (result.lines?.length ?? 0) : 0;
   const ms = elapsedMs(timing);
   const latency =
-    first && result.verdict === 'correct' && !result.skipped && !result.retried && !hinted && ms !== undefined
+    first && result.verdict === 'correct' && !result.skipped && !result.retried && !usedHint && ms !== undefined
       ? latencyFlag(cur.exercise.kind, ms, state.medianLatencyMs?.[cur.exercise.kind])
       : undefined;
   return {
@@ -807,10 +828,10 @@ export function submit(
       totalGraded: state.totalGraded - (unassessed ? 1 : 0) + (story ? asked - (cur.storyChecks ?? asked) : 0),
       completedGraded: state.completedGraded + (story ? asked : requeue || unassessed || narration ? 0 : 1),
       firstTry,
-      firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms, hinted) } : state.firstTryInfo,
+      firstTryInfo: first ? { ...state.firstTryInfo, [cur.slot]: firstTryInfoOf(cur.exercise, answer, result, ctx, ms, usedHint) } : state.firstTryInfo,
       itemOutcomes: first
-        ? recordSignals(recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted), cur.exercise, answer, result, { ...ctx, msaForms: state.msaForms }, state.contrastPartners)
-        : recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted),
+        ? recordSignals(recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted, revealed), cur.exercise, answer, result, { ...ctx, msaForms: state.msaForms }, state.contrastPartners)
+        : recordItems({ ...state.itemOutcomes }, cur.exercise, answer, result, ctx, latency, hinted, revealed),
       ...(state.itemSources ? { itemSources: sourcesAfter(state.itemSources, cur, answer, result, ctx) } : {}),
       attempts: state.attempts + 1,
       correctRun,

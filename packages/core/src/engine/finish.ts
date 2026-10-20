@@ -28,6 +28,8 @@ export interface SessionSummary {
   accuracy: number;
   /** XP v2 without the replay rule (see `finishSession`); the app pays `sessionXp`, not this. */
   xp: number;
+  /** ADR 0020 §5: some exercise was answered with a hint (the lesson's +5 for 100% is not paid). */
+  hinted?: true;
   newItemsLearned: ItemId[];
   /**
    * One FSRS grade per item the lesson graded (a whole-text match, or an item inside a sentence) or introduced
@@ -139,6 +141,11 @@ function latenciesOf(state: SessionState): LatencySample[] {
   return out;
 }
 
+/** ADR 0020 §5: a hint was taken in some exercise of the session (no perfect bonus). */
+function anyHinted(state: SessionState): boolean {
+  return Object.values(state.firstTryInfo).some((info) => info?.hinted === true);
+}
+
 function productionFirstTryCorrectOf(state: SessionState): number {
   return answeredSlots(state).filter((slot) => {
     const info = state.firstTryInfo[slot];
@@ -187,17 +194,19 @@ export function finishSession(state: SessionState, lesson: Lesson): SessionSumma
     itemGrades.push({ itemId, grade: 'good' });
   }
   const productionFirstTryCorrect = state.tracking ? productionFirstTryCorrectOf(state) : undefined;
+  const hinted = anyHinted(state);
   const checkpoint = isCheckpointLessonId(lesson.id) ? checkpointResult(state) : undefined;
   return {
     accuracy,
     // XP v2 (ADR 0008 §5), without the replay rule (that needs the event log, so the app decides it). The app pays the
     // number `sessionXp` computes; this one is what the complete screen shows if persisting the result failed.
-    xp: checkpoint ? checkpointXp(checkpoint.passed, checkpoint.assessed) : lessonXpV2({ accuracy, ...(productionFirstTryCorrect !== undefined ? { productionFirstTryCorrect } : {}) }),
+    xp: checkpoint ? checkpointXp(checkpoint.passed, checkpoint.assessed) : lessonXpV2({ accuracy, ...(productionFirstTryCorrect !== undefined ? { productionFirstTryCorrect } : {}), hinted }),
     newItemsLearned: [...lesson.newItems],
     itemGrades,
     graded,
     firstTryCorrect,
     longestCorrectRun: state.longestCorrectRun,
+    ...(hinted ? { hinted: true as const } : {}),
     ...(state.tracking
       ? {
           skillOutcomes: skillOutcomesOf(state),

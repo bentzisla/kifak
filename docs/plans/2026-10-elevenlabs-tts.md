@@ -117,3 +117,10 @@ How a unit goes (what this session did each time): `lines.mjs <unit>` → `pilot
 - Ben by ear: `أُمّ` still gave "ummu" in 5 of 7 lines; **`أُمْ` was right** in both lines he heard (and `أُمّْ`, `أُم` in one each). `أم` row now sends `أُمْ`. `بدِّك` (f) got a row `بِدِّك` (plain: "badek"; `بِدِّكِ`: "bidiki"). `سكّر` read "sakker": `سُكَّر` accepted (the three spellings tried were all fine).
 - Applied: 10 of 11 (`applied/eleven-u23.json`, 108 rows). `شو بدّك` (m, key `b24fb701c14da8cb`) keeps Azure: the first take was not marked but both retakes were, so Ben hears it again on the next page. Ben's u23 rule on the same page: a retake of the same text can differ from the first take.
 - Same session, not yet applied: u20 and u24 (listening page), A2 (`رح أروح`: Ben marked none of the three takes; the plain take is used), and a new sound rule, "على + ال" read `עַאלְ…` by v4; picks in `tts-samples/eleven-retake1/`: `عَلا إِلْ…` (3 of 4 picks) or `على إِلْ…`. See the open items.
+
+## 15. Section 4 is ElevenLabs only; u25 (2026-10-20)
+
+- ADR 0015 §5a (Ben, 2026-10-20): from u25 on no line gets Azure, not even a first clip. `generate.mjs` skips those rows; `tools/tts-eleven/eleven-only.test.mjs` fails while a u25+ clip is missing or in no applied list; `apply.mjs` copies the chosen takes and writes the applied list.
+- u25, 143 lines, first takes with the 36-row table: 20 marked (14%), almost all one word each. Round 1 (two spellings per line) fixed 14: `أَلْبَك` / `ألبِك` (على قلبك m/f), `تِكْرَم`, `بالتَّوفيءْ`, `رِجِع`, `الحَمْدِلّه`, `أصّيتْ`, `صَحْتَك`, `سَلَطِةْ` (8 table rows). Round 2 fixed the other 6: `يعطيكي لعافيِهْ` (the f form lost its -i before the article in every other spelling), `تسلم إيدِيك` (f; `إيدِك` gave "idek"), `اللهْ يِنْعِم` (`الله` gave "allahu"), `كِيفْ صَحْتِكْ؟` (f).
+- Applied: 141 clips (`applied/eleven-u25.json`); 2 keys keep their u21/u22 ElevenLabs clips. A final kasra on a 2fs suffix (`ـكِ`) keeps making v4 add a vowel: send it without the kasra (`ألبِك`, `إيدِيك`).
+- u26-u32: first takes made (`tts-samples/eleven-u26` … `u32`), pages in `tts-samples/section4/`, waiting for Ben.

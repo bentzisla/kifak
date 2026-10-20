@@ -364,11 +364,23 @@ with transliteration, and a light "המשך" button; section headers as plain ty
 borders; path rows with a state disc and the current lesson as a soft sea row with an outlined "התחילו" pill, so the
 screen has one primary button. Next: R5 (Lesson Complete), R6 (Profile + Settings screen).
 
+**R5 done in 1.9.38** (2026-10-20): Lesson Complete restyled without changing what it shows: a quiet row of numbers
+(XP in gold, accuracy, streak) with hairline dividers instead of three bordered boxes, the tatreez-star mark above the
+title on a path lesson and a review too, the "עכשיו אפשר להגיד:" sentence at XL, "מילים שהתחזקו" as a plain number,
+hairline word rows, section headings at `heH2`. The character above the title waits for the art (R9).
+
+**R6 done in 1.9.39** (2026-10-20): Settings moved to their own screen (`/settings`, §9 decision 3) behind a gear at the
+top of Profile, plus a "הגדרות" row at the bottom; every setting, the report row, storage, About (with the version egg),
+What's new and the reset moved unchanged, grouped in cards (learning, audio and speech, display and reminder). Profile
+opens with the learner's initial in the stone arch next to the name, the five numbers are two `StatRow`s in one
+outlined card, and the level map stays on Profile (it is progress, not a setting). The "1 ימים פעילים" line had already
+been fixed by then.
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)
 over the masculine transliteration only (R2; check the data path before changing content); the Profile line "1 ימים
-פעילים" needs a singular form (R6).
+פעילים" needs a singular form (R6; already fixed: `historyCaption.ts` says "ביום אחד של לימוד").
 
 ## 8. Guardrails
 

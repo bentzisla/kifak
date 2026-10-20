@@ -11,6 +11,7 @@ import {
   SKILLS,
   TRANSLIT_FADE_STABILITY_DAYS,
   emptyChallengeState,
+  isLongAnswer,
   levelsOf,
   recordOutcome,
   shouldHideTranslit,
@@ -385,15 +386,17 @@ describe('transformExercise spot checks', () => {
     }
   });
 
-  it('turns every tile_build of the course into type_ar at production 2', () => {
+  it('turns every tile_build of the course into type_ar at production 2, except a long answer (it keeps its tiles)', () => {
     for (const ex of ofKind('tile_build')) {
-      expect(transformExercise(ex, only('production', 2), tctx).exercise.kind).toBe('type_ar');
+      const long = isLongAnswer([ex.answer, ...(ex.alsoAccept ?? [])], bundle.lexicon);
+      expect(transformExercise(ex, only('production', 2), tctx).exercise.kind).toBe(long ? 'tile_build' : 'type_ar');
     }
   });
 
-  it('turns every translate_select of the course into type_ar at recognition 1', () => {
+  it('turns every translate_select of the course into type_ar at recognition 1, except a long answer (it stays a choice)', () => {
     for (const ex of ofKind('translate_select')) {
-      expect(transformExercise(ex, only('recognition', 1), tctx).exercise.kind).toBe('type_ar');
+      const long = isLongAnswer([ex.options[ex.answer]!], bundle.lexicon);
+      expect(transformExercise(ex, only('recognition', 1), tctx).exercise.kind).toBe(long ? 'translate_select' : 'type_ar');
     }
   });
 
