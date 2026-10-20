@@ -110,3 +110,10 @@ How a unit goes (what this session did each time): `lines.mjs <unit>` → `pilot
 - Another session made 34 v4 takes: the male dialogue speakers (Karim and others) still on Azure Rami in u17, u19, u21, u22 (24 lines; a learner reported Karim as literary next to the natural voice), and 10 u22/u23 lines whose text changed in the content fixes. Ben marked 2 bad and 4 notes.
 - Retakes: `بِدِّك` for `بدّكِ` (the authored final kasra made v4 say "biddaki"), `مرحبى` for `مرحبا` ("marhaban"), `؟؟` for a question without a rise. `طبخت غدا وأكلت.` failed with `غدى` and `طَبَخْت` and keeps Azure. A pause before `أهوة` in two u22 lines was accepted (pronunciation right).
 - Result: 33 of 34 applied; the 12 applied rows whose keys left the course with the text fixes were dropped. Table: 35 rows.
+
+## 14. u23 leftovers (2026-10-20)
+
+- A learner report (u23.l6 story opens in MSA-sounding audio) matched the 11 keys of u23 still on Azure: the six `أم سمير` lines of the story and its questions, the two `شو بدّك` of l5 and two lines that got new keys with the text fixes.
+- Ben by ear: `أُمّ` still gave "ummu" in 5 of 7 lines; **`أُمْ` was right** in both lines he heard (and `أُمّْ`, `أُم` in one each). `أم` row now sends `أُمْ`. `بدِّك` (f) got a row `بِدِّك` (plain: "badek"; `بِدِّكِ`: "bidiki"). `سكّر` read "sakker": `سُكَّر` accepted (the three spellings tried were all fine).
+- Applied: 10 of 11 (`applied/eleven-u23.json`, 108 rows). `شو بدّك` (m, key `b24fb701c14da8cb`) keeps Azure: the first take was not marked but both retakes were, so Ben hears it again on the next page. Ben's u23 rule on the same page: a retake of the same text can differ from the first take.
+- Same session, not yet applied: u20 and u24 (listening page), A2 (`رح أروح`: Ben marked none of the three takes; the plain take is used), and a new sound rule, "على + ال" read `עַאלְ…` by v4; picks in `tts-samples/eleven-retake1/`: `عَلا إِلْ…` (3 of 4 picks) or `على إِلْ…`. See the open items.

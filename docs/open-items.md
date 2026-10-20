@@ -48,7 +48,7 @@ Nothing here is `native_approved`; every lexicon item stays `draft` until a nati
 | ID | What | Where / how to close |
 |---|---|---|
 | A2 | u21.l4 `أروح` (in رح أروح) is read as "arwaah". | ElevenLabs retake with a respelling row. |
-| A3 | Lines deliberately left on Azure in the ElevenLabs units (u17 3, u18 1, u21 1, u22 2, u23 9, plus `طبخت غدا وأكلت.` from the Karim batch) and units not started (u20, u24 and Sections 1–2). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §12, ADR 0015 |
+| A3 | Lines deliberately left on Azure in the ElevenLabs units (u17 3, u18 1, u21 1, u22 2, u23 8 (`شو بدّك` m is a doubt, plan §14), plus `طبخت غدا وأكلت.` from the Karim batch) and units not started (u20, u24 and Sections 1–2). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §12, ADR 0015 |
 
 ## 4. Learner reports left open
 

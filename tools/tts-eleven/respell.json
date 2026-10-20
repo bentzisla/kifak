@@ -170,9 +170,8 @@
  {
   "ar": "أم",
   "heTranslit": "אֻמּ",
-  "send": "أُمّ",
-  "note": "mother of (in أم سمير); read as am, amm or imm (u23) أُمّ was right in 2 of 8 lines; the others say ummu. Next try: أُمْ.",
-  "heard": false
+  "send": "أُمْ",
+  "note": "mother of (in أم سمير); plain gave am/amm/imm, أُمّ gave \"ummu\" in 6 of 8 lines (u23). أُمْ right in both lines Ben heard (u23 leftovers, 2026-10-20)."
  },
  {
   "ar": "سخونة",
@@ -209,5 +208,11 @@
   "heTranslit": "בִּדִּכּ",
   "send": "بِدِّك",
   "note": "you (f) want, as authored with a final kasra; read as biddaki (u21, 2026-10-17)."
+ },
+ {
+  "ar": "بدِّك",
+  "heTranslit": "בִּדִּכּ",
+  "send": "بِدِّك",
+  "note": "bidd-ik (f addressee); plain gave \"badek\" (u23.l5, 2026-10-20). بِدِّك accepted; بِدِّكِ gave \"bidiki\"."
  }
 ]

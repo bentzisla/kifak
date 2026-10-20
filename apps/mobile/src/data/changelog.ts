@@ -13,6 +13,11 @@ export const changelog: { version: string; date: string; items: string[] }[] = [
     ],
   },
   {
+    version: '1.9.33',
+    date: '2026-10-20',
+    items: ['יחידה 23: עשר שורות אחרונות, ובהן סיפור הפתיחה של אום סמיר, עברו לקול הטבעי החדש'],
+  },
+  {
     version: '1.9.32',
     date: '2026-10-20',
     items: [
