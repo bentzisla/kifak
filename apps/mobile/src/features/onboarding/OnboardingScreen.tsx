@@ -4,7 +4,8 @@ import { useState } from "react";
 import { ScrollView, TextInput, View } from "react-native";
 
 import { appVersion, useAppStore, type UserPrefs } from "@/data";
-import { AppText, ArchFrame, Button, Screen, Star8, useTheme } from "@/ui";
+import { AppText, Button, Screen, useTheme } from "@/ui";
+import { CharacterArt } from "@/features/characters/CharacterArt";
 
 import { Choice } from "./Choice";
 
@@ -82,13 +83,9 @@ export default function OnboardingScreen() {
 
         {step === 0 && (
           <View style={{ gap: theme.space.s4 }}>
-            {/* The welcome in a stone arch: the tatreez star until Samira's art is approved (R9). */}
+            {/* Samira, the guide, welcomes the learner in a stone arch (R9). */}
             <View style={{ alignItems: "center", paddingVertical: theme.space.s2 }}>
-              <ArchFrame width={120} testID="onb-arch">
-                <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-                  <Star8 size={84} />
-                </View>
-              </ArchFrame>
+              <CharacterArt id="samira" width={120} initial="ס" testID="onb-arch" />
             </View>
             <AppText variant="heH1">יאללה, בואו נדבר ערבית</AppText>
             <AppText color="textSecondary">

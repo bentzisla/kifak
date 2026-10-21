@@ -411,6 +411,13 @@ reduce motion), and a tile gives a little (0.96) under the finger. Already there
 burst and XP count-up, the feedback sheet's rise, the progress bar ease. Left in open-items I29: the tile flight and the
 low-end Android check.
 
+**R9 in 1.9.51** (2026-10-21): Ben generated the cast with Gemini (Samira as the style reference) and approved it. `tools/char-art`
+cuts each JPG out of its white or cream background into `apps/mobile/assets/characters/<id>_<state>.webp` plus a head crop,
+and writes `features/characters/art.generated.ts`. `CharacterArt` shows a character in the stone arch (full figure or head);
+Samira welcomes on onboarding and stands above the Lesson Complete title (happy, celebrate on a passed checkpoint, her idle
+until those exist); every dialogue and story portrait with art shows the head crop, `talking` while the line plays.
+Open (D8): Samira's moods, "talking" for the others, the native check.
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)
