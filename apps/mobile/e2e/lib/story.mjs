@@ -8,6 +8,7 @@
 
 let triedWrong = false;
 let triedPhrase = false;
+let shotBuild = false;
 
 const sel = (id) => `[data-testid="${id}"]:visible`;
 const flat = (s) => s.replace(/[ً-ٰٟ،؟?!.,]/g, '').replace(/\s+/g, '');
@@ -80,6 +81,7 @@ export async function playStory({ p, ex, click, pause, tiles, rg, shot = async (
       await inCheck(i, `story-option-${check.answer}`).click({ timeout: 5000 }); await pause();
     } else if (check?.kind === 'build') {
       await p.locator(sel(`story-check-${i}`)).first().waitFor({ timeout: 5000 });
+      if (!shotBuild) { shotBuild = true; await shot('story-5-build'); }
       await tiles(rg(line.text).ar);
       await click('story-build-check');
     }
