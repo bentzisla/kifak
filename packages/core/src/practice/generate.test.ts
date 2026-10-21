@@ -272,17 +272,40 @@ describe('items written as two forms "A / B" (open item N5)', () => {
       // The clip says only the first form, so the target plays the clip the item already has.
       for (const g of GENDERS) expect(ttsClipFor(ex.target, g).key, item.id).toBe(ttsClipFor(item.text, g).key);
       expect(stt(ex, first!), item.id).toBe('correct');
-      // "נהייתי / הוא נהיה": the second form is another person. "לא כואב לי" / "לא כואבת לי": the second form is still accepted.
-      // (Checked on the expected texts: speech scoring is fuzzy, so درس can pass for درست either way.)
-      const otherPerson = item.he[0]!.includes(' / ');
-      const expected = [ex.target, ...(ex.alsoAccept ?? [])].map((t) => t.ar);
-      expect(expected.includes(second!), item.id).toBe(!otherPerson);
-      if (!otherPerson) expect(stt(ex, second!), item.id).toBe('correct');
+      // The second form has another meaning ("הוא נהיה", "עליה"): only the item's `acceptedVariants` make it right. Typed, so the
+      // check is exact (speech scoring is fuzzy: درس can pass for درست, عليها for عليه).
+      expect([ex.target, ...(ex.alsoAccept ?? [])].map((t) => t.ar), item.id).not.toContain(second);
+      const lenient = (item.acceptedVariants ?? []).includes(second!);
+      const typed = gen(item.id, { stability: 30, skipSpeaking: true })!;
+      const ctx = { addressGender: 'm' as const, lexicon };
+      expect(checkAnswer(typed, { kind: 'typed', mode: 'ar', text: first! }, ctx).verdict, item.id).toBe('correct');
+      // (One letter off is "almost" by the typo rule: عند الدكتورة for عند الدكتور.)
+      const verdict = checkAnswer(typed, { kind: 'typed', mode: 'ar', text: second! }, ctx).verdict;
+      if (lenient) expect(verdict, item.id).toBe('correct');
+      else expect(['wrong', 'almost'], item.id).toContain(verdict);
+      if (lenient) expect(stt(ex, second!), item.id).toBe('correct');
     }
+    // Ben, 2026-10-21 (N5): the generic "מה זה?", "מי זה?", "לא כואב לי" accept the feminine form too; "עליו", "בתוכה",
+    // "אצל הרופא" and the u17-u18 verbs do not.
+    expect(items.filter((i) => (i.acceptedVariants ?? []).includes(parts(i.text.ar)[1]!)).map((i) => i.id).sort()).toEqual([
+      'c.ma_booja3ni',
+      'c.meen_hada',
+      'c.shu_hada',
+    ]);
     const surt = gen('c.surt', { stability: 30 })!;
     expect(surt).toMatchObject({ promptHe: 'נהייתי', target: { ar: 'صرت', heTranslit: 'צִרְת' } });
     const hurts = gen('c.ma_booja3ni', { stability: 30 })!;
-    expect(hurts).toMatchObject({ promptHe: 'לא כואב לי', target: { ar: 'ما بوجعني' }, alsoAccept: [{ ar: 'ما بتوجعني' }] });
+    expect(hurts).toMatchObject({ promptHe: 'לא כואב לי', target: { ar: 'ما بوجعني' } });
+    expect(stt(gen('c.3aleeh', { stability: 30 })!, 'عليه')).toBe('correct');
+  });
+
+  it('an authored answer that is one form of such a chunk takes its acceptedVariants (u08: "מה זה?" → شو هاد؟ or شو هاي؟)', () => {
+    const ctx = { addressGender: 'f' as const, lexicon };
+    const say: Exercise = { kind: 'say_he_to_ar', promptHe: 'מה זה?', target: { ar: 'شو هاد؟', heTranslit: 'שוּ הַאד?' } };
+    expect(checkAnswer(say, { kind: 'stt', transcript: 'شو هاي' }, ctx).verdict).toBe('correct');
+    const typed = sayHeToArAsTypeAr(say);
+    expect(checkAnswer(typed, { kind: 'typed', mode: 'ar', text: 'شو هاي؟' }, ctx).verdict).toBe('correct');
+    expect(checkAnswer(typed, { kind: 'typed', mode: 'translit', text: 'שוּ הַאד?' }, ctx).verdict).toBe('correct');
   });
 
   it('every other generated kind shows one form and its Hebrew', () => {

@@ -61,7 +61,7 @@ export interface AskedForm {
   he: string;
   /** The item's other forms ("A / B" items only), each with its own Hebrew when the lexicon pairs one. */
   others: readonly Form[];
-  /** The other forms are right answers too (`say_he_to_ar`). */
+  /** The other forms are right answers too (`say_he_to_ar`): only when the lexicon gives them no Hebrew of their own. */
   othersAccepted: boolean;
 }
 
@@ -69,9 +69,10 @@ export interface AskedForm {
  * What a generated exercise asks for `item` (open item N5). An item written as two forms joined by " / " with no `byGender`
  * (صرت / صار, ما بوجعني / ما بتوجعني) is asked in its first form, the one its clip says (`ttsInputText` and tools/tts-eleven
  * speak only the first alternative, so the clip key stays the item's own), with that form's Hebrew:
- * - `he[0]` split the same way ("נהייתי / הוא נהיה"): its first part. The other form is another person and is not accepted.
- * - otherwise `he[0]`, which names the first form ("לא כואב לי"; `he[1]` "לא כואבת לי" is the second). The other form is
- *   still accepted, as since 1.9.44 (whether ما بتوجعني is right for "לא כואב לי" is native check N5).
+ * - `he[0]` split the same way ("נהייתי / הוא נהיה"): its first part; the other form is another person.
+ * - otherwise `he[0]`, which names the first form ("עליו"; `he[1]` "עליה" is the second).
+ * The other form is a different meaning and is not accepted, unless the item lists it in `acceptedVariants` (شو هاي؟ for
+ * "מה זה?", ما بتوجعني for "לא כואב לי": Ben, 2026-10-21) or the lexicon gives it no Hebrew of its own.
  * Any other item (one form, or `byGender`), and one with a form that is another item's Arabic (إلو of إلو / إلها is ألو؟
  * once normalized, so the review could not tell which item was answered): its text and `he[0]`.
  */
@@ -91,7 +92,7 @@ export function askedForm(item: LexiconItem, lexicon: Record<string, LexiconItem
     return { text: texts[0]!, he: heParts[0]!, others, othersAccepted: false };
   }
   const others = texts.slice(1).map((text, i) => (item.he[i + 1] ? { text, he: item.he[i + 1]! } : { text }));
-  return { text: texts[0]!, he: he0, others, othersAccepted: true };
+  return { text: texts[0]!, he: he0, others, othersAccepted: others.every((o) => o.he === undefined) };
 }
 
 // ---- the item pool -------------------------------------------------------------------------------

@@ -143,13 +143,27 @@ export function allForms(text: ArText): ArText[] {
 
 // ---- lexicon lookup --------------------------------------------------------------------------
 
-/** Lexicon items having a form (base, or either gender variant) whose normalized Arabic equals `ar`; one entry per item: its first matching form. */
+/**
+ * Each form of a word or chunk written as two forms ("صرت / صار", "צִרְת / צַאר"; no `byGender`) with its own transliteration;
+ * [] for any other item.
+ */
+function slashForms(item: LexiconItem): ArText[] {
+  if ((item.kind !== 'word' && item.kind !== 'chunk') || item.text.byGender) return [];
+  const ars = slashAlternatives(item.text.ar);
+  const translits = slashAlternatives(item.text.heTranslit);
+  return translits.length === ars.length ? ars.map((ar, i) => ({ ar, heTranslit: translits[i]! })) : [];
+}
+
+/**
+ * Lexicon items having a form (base, either gender variant, or one form of an "A / B" text that `lexiconIndex` keeps) whose
+ * normalized Arabic equals `ar`; one entry per item: its first matching form.
+ */
 function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { item: LexiconItem; form: ArText }[] {
   const target = normalizeArabic(ar);
   const out: { item: LexiconItem; form: ArText }[] = [];
   for (const id of lexiconIndex(lexicon).get(target) ?? []) {
     const item = lexicon[id];
-    const form = item && allForms(item.text).find((f) => normalizeArabic(f.ar) === target);
+    const form = item && [...allForms(item.text), ...slashForms(item)].find((f) => normalizeArabic(f.ar) === target);
     if (item && form) out.push({ item, form });
   }
   return out;
@@ -175,10 +189,7 @@ function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[
     const items = Object.values(lexicon);
     for (const item of items) for (const form of allForms(item.text)) add(form.ar, item.id);
     const taken = new Set(index.keys());
-    for (const item of items) {
-      if ((item.kind !== 'word' && item.kind !== 'chunk') || item.text.byGender) continue;
-      for (const ar of slashAlternatives(item.text.ar)) if (!taken.has(normalizeArabic(ar))) add(ar, item.id);
-    }
+    for (const item of items) for (const { ar } of slashForms(item)) if (!taken.has(normalizeArabic(ar))) add(ar, item.id);
     idx = index;
     indexCache.set(lexicon, idx);
   }
