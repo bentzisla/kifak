@@ -53,8 +53,7 @@ export function LevelUpChips({ changes }: { changes: readonly LevelChange[] }) {
             paddingHorizontal: theme.space.s4,
             paddingVertical: theme.space.s2,
             borderRadius: theme.radius.pill,
-            borderWidth: 1,
-            borderColor: c.primary,
+            // A label: soft fill, no outline (outlines are for buttons).
             backgroundColor: c.primarySoft,
           }}
         >

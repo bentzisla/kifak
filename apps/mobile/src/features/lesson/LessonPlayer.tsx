@@ -61,7 +61,7 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AppText, Button, Screen, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
+import { AppText, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
@@ -648,62 +648,28 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   );
 }
 
-/** Marks an interleaved review exercise that plays before the lesson's own (ADR 0008 §3). */
+/** Marks an interleaved review exercise that plays before the lesson's own (ADR 0008 §3). A label: `Tag`, never a button look. */
 function WarmupChip() {
-  const { theme } = useTheme();
-  const c = theme.colors;
-  return (
-    <View
-      testID="warmup-chip"
-      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
-      accessibilityLabel="חזרה קצרה"
-    >
-      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
-        חזרה קצרה
-      </AppText>
-    </View>
-  );
+  return <Tag testID="warmup-chip" icon="repeat" label="חזרה קצרה" style={styles.chip} />;
 }
 
-/** Marks the card that opens a lesson because an earlier mistake or "לא הבנתי" asked for it (ADR 0018 §4). */
+/** Marks the card that opens a lesson because an earlier mistake or "לא הבנתי" asked for it (ADR 0018 §4). A label. */
 function RemedyChip() {
-  const { theme } = useTheme();
-  const c = theme.colors;
-  return (
-    <View
-      testID="remedy-chip"
-      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
-      accessibilityLabel="חוזרים על הסבר"
-    >
-      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
-        חוזרים על הסבר
-      </AppText>
-    </View>
-  );
+  return <Tag testID="remedy-chip" icon="lightbulb" label="חוזרים על הסבר" style={styles.chip} />;
 }
 
-/** Reopens the explanation card the learner just passed (shown on the exercise right after it). */
+/** Reopens the explanation card the learner just passed (shown on the exercise right after it). A button: `PillButton`. */
 function BackChip({ label, onPress }: { label: string; onPress: () => void }) {
-  const { theme } = useTheme();
-  const c = theme.colors;
   return (
-    <Pressable
-      testID="back-to-tip"
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
-    >
-      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
-        {label}
-      </AppText>
-    </Pressable>
+    <View style={styles.chip}>
+      <PillButton testID="back-to-tip" icon="back" label={label} onPress={onPress} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  chip: { alignSelf: alignStart, borderWidth: 1, borderRadius: 999, paddingHorizontal: space.s4, paddingVertical: space.s1, marginBottom: space.s4 },
+  chip: { alignSelf: alignStart, marginBottom: space.s4 },
   body: { flexGrow: 1, paddingHorizontal: space.gutter, paddingTop: space.s5, paddingBottom: space.s7 },
   bar: { paddingHorizontal: space.gutter, paddingTop: space.s3, paddingBottom: space.s5, gap: space.s2 },
   hint: { paddingHorizontal: space.gutter, paddingBottom: space.s2 },

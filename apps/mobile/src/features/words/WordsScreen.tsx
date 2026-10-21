@@ -6,7 +6,8 @@ import { FlatList, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Card, FilterChip, Screen, useTheme } from '@/ui';
+import { AppText, Card, Screen, SegmentedControl, fonts, useTheme } from '@/ui';
+import { Divider, SwitchRow } from '@/features/profile/parts';
 
 import { filterWords } from './filter';
 import { groupWords, unitNumber, type GroupMode } from './group';
@@ -121,28 +122,62 @@ export function WordsScreen() {
 
   const empty = rows.length === 0;
 
-  // One row of chips instead of a card of switches and segmented rows (R8): the first screen is the words, not the filters.
+  // Each control says what it does (Ben's report 2026-10-21: the chip row "is not clear"): which words, their order, then
+  // the two display switches. One compact card; the order row hides under "קשות לך", which is not grouped.
+  const filterRow = (title: string, control: React.ReactNode) => (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, minHeight: 52 }}>
+      <AppText variant="heSmall" color="textSecondary" style={{ width: 52, fontFamily: fonts.fontUi[600] }}>
+        {title}
+      </AppText>
+      <View style={{ flex: 1 }}>{control}</View>
+    </View>
+  );
   const controls = (
-    <View style={{ gap: theme.space.s2, paddingBottom: theme.space.s3 }} testID="words-filters">
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.space.s2 }}>
-        <FilterChip role="checkbox" label="תרגול עצמי" selected={selfTest} onPress={() => onSelfTest(!selfTest)} testID="words-selftest" />
-        <FilterChip role="checkbox" label="ערבית למעלה" selected={arabicFirst} onPress={() => setArabicFirst(!arabicFirst)} testID="words-direction" />
-        <View style={{ width: 1, alignSelf: 'stretch', marginVertical: theme.space.s2, backgroundColor: theme.colors.border }} />
-        <FilterChip label="הכול" selected={view === 'all'} onPress={() => setView('all')} testID="words-view-all" />
-        <FilterChip label="קשות לך" selected={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
-        {view === 'all' ? (
-          <>
-            <View style={{ width: 1, alignSelf: 'stretch', marginVertical: theme.space.s2, backgroundColor: theme.colors.border }} />
-            <FilterChip label="לפי יחידה" selected={group === 'unit'} onPress={() => setGroup('unit')} testID="words-group-unit" />
-            <FilterChip label="א-ב" selected={group === 'abc'} onPress={() => setGroup('abc')} testID="words-group-abc" />
-          </>
-        ) : null}
-      </View>
-      {selfTest ? (
-        <AppText variant="heSmall" color="textSecondary">
-          לחיצה על מילה מגלה את שאר השפות
-        </AppText>
-      ) : null}
+    <View style={{ paddingBottom: theme.space.s3 }}>
+      <Card variant="flat" style={{ gap: 2 }} testID="words-filters">
+        {filterRow(
+          'מילים',
+          <SegmentedControl<WordsView>
+            label="אילו מילים"
+            value={view}
+            onChange={setView}
+            options={[
+              { value: 'all', label: 'כל המילים', testID: 'words-view-all' },
+              { value: 'hard', label: 'קשות לך', testID: 'words-view-hard' },
+            ]}
+          />,
+        )}
+        {view === 'all'
+          ? filterRow(
+              'סדר',
+              <SegmentedControl<GroupMode>
+                label="סדר הרשימה"
+                value={group}
+                onChange={setGroup}
+                options={[
+                  { value: 'unit', label: 'לפי יחידה', testID: 'words-group-unit' },
+                  { value: 'abc', label: 'א-ב', testID: 'words-group-abc' },
+                ]}
+              />,
+            )
+          : null}
+        <Divider />
+        <SwitchRow
+          title="תרגול עצמי"
+          note={selfTest ? 'התרגום מוסתר. לחיצה על מילה מגלה אותו' : 'הסתרת התרגום, כדי לנסות להיזכר'}
+          value={selfTest}
+          onChange={onSelfTest}
+          testID="words-selftest"
+        />
+        <Divider />
+        <SwitchRow
+          title="ערבית למעלה"
+          note={arabicFirst ? 'הערבית בשורה הראשונה' : 'העברית בשורה הראשונה'}
+          value={arabicFirst}
+          onChange={setArabicFirst}
+          testID="words-direction"
+        />
+      </Card>
     </View>
   );
 
