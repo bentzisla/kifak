@@ -28,6 +28,7 @@ import { e2ePlain } from '@/features/lesson/e2e';
 import { correctHaptic } from '@/features/lesson/haptics';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
+import { CharacterArt } from '@/features/characters/CharacterArt';
 
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
@@ -339,9 +340,7 @@ export default function LessonCompleteScreen() {
     return layout(
       <>
         <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
-          <Star8 size={128}>
-            <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
-          </Star8>
+          <CharacterArt id="samira" state="celebrate" width={112} initial="ס" testID="complete-character" />
           {titleNode}
           {checkpoint && !checkpoint.assessed ? (
             <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="complete-checkpoint-unassessed">
@@ -361,9 +360,8 @@ export default function LessonCompleteScreen() {
   return layout(
     <>
       <View style={{ alignItems: 'center', gap: theme.space.s4 }}>
-        <Star8 size={88}>
-          <Icon name={isReview ? 'repeat' : 'check'} size={44} color="onPrimarySoft" strokeWidth={3} />
-        </Star8>
+        {/* Samira, pleased (her happy pose when it exists; R9). */}
+        <CharacterArt id="samira" state="happy" width={96} initial="ס" testID="complete-character" />
         {titleNode}
       </View>
       {isReview && (

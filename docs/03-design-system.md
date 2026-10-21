@@ -510,7 +510,7 @@
 | **XPBadge** | לא קיים | XP מוצג כטקסט (`StatRow` במסך הסיום ובפרופיל) ו-chip "חדש!" בצבע `xp` ב-`IntroCard`; אין `chip`/`counter`/`big` |
 | **LessonRow** | `PathRow` ב-`LearnScreen.tsx` | §11.2.3 |
 | **UnitHeader** | כרטיס יחידה ב-`LearnScreen.tsx` | כרטיס יחידה עם שורות "מה תדעו" (`canDoHe`, עד 3) והערות תרבות מתקפלות; אין StitchBorder |
-| **CharacterAvatar** | לא קיים; `Avatar` ב-`dialogue/parts.tsx` | מ-1.9.43: קשת אבן קטנה (רוחב `size`, גובה ×1.2, ראש חצי עיגול) ברקע `primarySoft` עם האות הראשונה של שם הדמות בצבע הדובר (`speakerTint` / צבע הדמות בסיפור); `talking` = מסגרת `focusRing`. מקום הדיוקן עד שתאושר אמנות (R9, §11.2.4) |
+| **CharacterAvatar** | `features/characters/CharacterArt.tsx`; `Avatar` ב-`dialogue/parts.tsx` | מ-1.9.51 (R9): איורי הדמויות שבן אישר (Gemini, נחתכים מהרקע ב-`tools/char-art`) בתוך קשת האבן: `CharacterArt` מציג את חצי הגוף (`crop="full"`: פתיחה, סיום שיעור) או חיתוך ראש (`crop="head"`), ו-`Avatar` בדיאלוג ובסיפור מציג את חיתוך הראש, במצב `talking` כשהדמות מדברת (אם יש לה כזה). state חסר נופל ל-`idle`; דמות בלי איור (והלומד תמיד) נשארת עם האות הראשונה בצבע הדובר |
 | **SpeechBubble** | בועה בתוך `Dialogue.tsx` / `story/StoryParts.tsx` | מ-1.9.43: `radius.md` עם פינה תחתונה חדה (`radius.sm/2`) בצד הדיוקן כ"זנב" (`bottomCorner` ב-`components/layout.ts`: באנדרואיד RTL מפתח לוגי, ברשת פיזי); קו שיער `border`, וצבע (1.5dp) רק למצב: `success`/`error` אחרי תשובה, `outline` מקווקו לתור של הלומד, `primary` לשורה שמתנגנת; רקע `surface`, לבועת הלומד `primarySoft`. בלי פס צבע בצד |
 | **GoalRing** | `features/learn/GoalRing.tsx` | טבעת 56dp (עובי 6) עם קשת `xp` על `bgSunken`; בפנים "done/goal" או ✓; `onFill` (בכרטיס "המשך" על `primaryFill`): מסילה שקופה למחצה ותווית/✓ `onPrimaryFill`; בלי וריאנט `bar` |
 | **TabBar** | `app/(tabs)/_layout.tsx` (expo-router `Tabs`) | **ארבעה** טאבים: למידה, תרגול, חברים (רק כשחשבונות זמינים בבנייה), פרופיל; אייקוני Lucide (פעיל = קו עבה 2.75, לא מלא), צבע פעיל `primary`, לא-פעיל `textTertiary`, גובה 64 + safe-area, מסגרת עליונה 2dp; אין כתם `primarySoft` ו-badge-dot |
@@ -561,7 +561,8 @@
 | נקודת ביקורת | כמו לעיל | `flag` בעיגול של המצב | אתגר דיבור בסוף יחידה; נפתחת אחרי שיעורי היחידה |
 הסטטוס מועבר גם בטקסט (המשנה), לא בצבע בלבד; `accessibilityState={{ disabled }}`. (בנוסף יש `SectionRefreshRow` לרענון סוף סקשן, [ADR 0009](adr/0009-refresh-unseen-items.md); שיעור `story` נקרא לפי סוגו ולא לפי מספר, [ADR 0013](adr/0013-story-lessons.md).) המפרט המקורי (כרטיס עם אייקון 40dp, כוכב-שמונה בשורה הנוכחית, Toast "השלם/י קודם…" לשורה נעולה) לא מומש.
 
-#### 11.2.4 CharacterAvatar — איורים סטטיים (לא מומש)
+#### 11.2.4 CharacterAvatar — איורים סטטיים
+> **מומש ב-1.9.51 (R9):** תשע דמויות במצב `idle` (סמירה, אבו סמיר, אם סמיר, כרים, ג'ודי, הנהג, ד"ר נאדיה, שיר, גלעד), ולאבו סמיר ולד"ר נאדיה גם ארבעת המצבים האחרים. הקבצים `apps/mobile/assets/characters/<id>_<state>.webp` (עד 60KB) ו-`<id>_<state>_head.webp`, הרשימה `features/characters/art.generated.ts` (נוצרת). ה-state `sad` נקרא `empathetic`. מה שמתחת הוא המפרט המקורי; מעברים בין מצבים עדיין לא מומשו.
 הדמויות (`content/characters.yaml`: `samira`, `abu_samir` ועוד) קיימות כנתונים בלבד; **אין להן איורים באפליקציה**. בדיאלוג ובסיפור הן מוצגות כעיגול צבעוני עם האות הראשונה של השם (`Avatar`, §11.2). ב-v1 מתוכננים איורים סטטיים (WebP/PNG 2x–3x, שקוף) ללא Rive ([ADR 0002](adr/0002-v1-reliability-first.md)); זה המפרט למימוש עתידי:
 - קובץ לכל דמות ולכל state: `<name>_<state>.png`; states: `idle`, `happy`, `sad`, `talking`, `celebrate`.
 - **מעברים (אופציונלי):** החלפת state = crossfade 150ms; כניסה = `pop` (scale 0.9→1) או fade/slide קצר — Reanimated בלבד, לא חובה ולא חוסם. אין לולאות, מצמוץ או לפ-סינק.
