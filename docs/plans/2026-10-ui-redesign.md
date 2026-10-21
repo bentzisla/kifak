@@ -402,6 +402,12 @@ draws the icon, the Android adaptive layers, the splash mark and the favicon fro
 tatreez star with a running-stitch line, ember speech bubble). Splash and adaptive background `#0B7A8A`; iOS uses
 `icon.png` (the Expo Icon Composer bundle is removed). Native config changed: the next phone build runs `prebuild --clean`.
 
+**R10 in 1.9.49** (2026-10-21), the parts that need no device check: the next exercise comes in with a 150 ms fade and
+an 8 dp slide from the right edge (`ExerciseEnter`, React Native Animated on the native driver; a fade only under
+reduce motion), and a tile gives a little (0.96) under the finger. Already there: the goal-ring arc, the Lesson Complete
+burst and XP count-up, the feedback sheet's rise, the progress bar ease. Left in open-items I29: the tile flight and the
+low-end Android check.
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)

@@ -61,12 +61,13 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AppText, Button, Screen, dismissKeyboard, space, useKeyboardHeight, useTheme } from '@/ui';
+import { AppText, Button, Screen, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
 import type { ExerciseFooter } from './types';
 import { BarHost, BarLink, BarProvider, createBarStore } from './components/BottomBar';
+import { ExerciseEnter } from './components/ExerciseEnter';
 import { ExitDialog } from './components/ExitDialog';
 import { FeedbackSheet } from './components/FeedbackSheet';
 import { ExplanationSheet } from './components/ExplanationSheet';
@@ -294,6 +295,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   // previous exercise is never shown for the next one.
   // The exercise's own actions in the bottom bar (`BarSlot`), so they never float mid-screen (R7).
   const barStore = useMemo(() => createBarStore(), []);
+  // Known after the first moment: until then the first exercise just appears (motion never starts and then stops).
+  const reduceMotion = useReduceMotion();
   const [footerState, setFooterState] = useState<{ showing: string; footer: ExerciseFooter | null }>({ showing: '', footer: null });
   const setFooter = useCallback((footer: ExerciseFooter | null) => setFooterState({ showing, footer }), [showing]);
   const footer = footerState.showing === showing ? footerState.footer : null;
@@ -544,8 +547,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             <BackChip label={backChipLabel(lastExplanation.exercise.kind)} onPress={() => setExplanationOpen(true)} />
           ) : null}
           {cur ? (
+            <ExerciseEnter key={showing} animate={reduceMotion !== null} reduceMotion={reduceMotion === true}>
             <ExerciseView
-              key={showing}
               exercise={cur.exercise}
               gender={gender}
               showTranslit={showTranslit}
@@ -566,6 +569,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               scrollToEnd={scrollToEnd}
               skipListening={skipListening}
             />
+            </ExerciseEnter>
           ) : (
             <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
               שומרים…

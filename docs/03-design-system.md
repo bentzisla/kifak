@@ -334,8 +334,10 @@
 | רצף תשובות נכונות (milestone) | `StreakBurst`: תג "🔥 N" קופץ מ-0.6 ל-1 (`withSpring`) + 6 כוכבי `Star8` מתפזרים ונמוגים; בנוסף `streakHaptic` | 600 |
 | סיום שיעור | `Celebration`: 12 כוכבי `Star8` יוצאים ממונה ה-XP; מונה XP סופר מ-0 (`useCountUp`); אזור הכפתורים התחתון מתבהר (0.4→1) ב-250ms, שנייה אחרי הכניסה (RN `Animated`) | 700 |
 | `LevelCard`, כרטיס הפתגם במסך ההגדרות (`ProverbCard`) | `FadeIn` / ניצוץ (scale 0.3→1 + opacity) | 200 / 600 |
+| מעבר לתרגיל הבא (מ-1.9.49) | `ExerciseEnter`: `Animated.timing` של React Native על ה-native driver, שקיפות 0→1 והחלקה 8→0dp מהקצה הימני (תחילת השורה), `easing` יציאה; ב-reduce-motion שקיפות בלבד; התרגיל הראשון מופיע בלי תנועה כל עוד העדפת המערכת לא ידועה | 150 |
+| לחיצה על Tile (מ-1.9.49) | התכווצות ל-0.96 בזמן הלחיצה (בבנק ובשורת התשובה), בלי אנימציה נוספת | — |
 
-**מפרט שלא מומש** (אין קוד): Tile שעף לשורת התשובה ובחזרה (`settle`; בפועל קפיצה מיידית), shake של שורת התשובה בשגוי, החלפת `CharacterAvatar`, מעבר תרגיל בהחלקה, shimmer ב-ProgressBar, `StreakFlame` מונפש (להבה ב-`Icon` סטטי), Toast נכנס מלמעלה (בפועל `ToastHost` של החברים מופיע ונעלם אחרי 4000ms בלי אנימציה, ולא 3000ms).
+**מפרט שלא מומש** (אין קוד; open-items I29): Tile שעף לשורת התשובה ובחזרה (`settle`; בפועל קפיצה מיידית, עם התכווצות בלחיצה), shake של שורת התשובה בשגוי, החלפת `CharacterAvatar`, מעבר תרגיל בהחלקה, shimmer ב-ProgressBar, `StreakFlame` מונפש (להבה ב-`Icon` סטטי), Toast נכנס מלמעלה (בפועל `ToastHost` של החברים מופיע ונעלם אחרי 4000ms בלי אנימציה, ולא 3000ms).
 
 ### 6.6 Reduce Motion (`AccessibilityInfo.isReduceMotionEnabled`)
 ה-hook `useReduceMotion()` (`ui/useReduceMotion.ts`) מחזיר `null` עד שהערך ידוע, אחר כך `true`/`false` (כשל = `false`), כדי שתנועה דקורטיבית לא תתחיל ותיעצר. **אין הגדרה פנימית "הפחת אנימציות"**: רק העדפת המערכת. בפועל: `GoalRing` (ללא אנימציה), `useCountUp` (המספר הסופי מיד), `Celebration` (לא מצייר), `LevelCard` (בלי `FadeIn`) ו-`StreakBurst` (תג סטטי; בודק את `AccessibilityInfo` בעצמו) מכבדים אותה. ה-`Button` אינו משתנה (3D press נשמר במפורש); ה-`FeedbackSheet` מופיע במקומו בלי תנועה.
