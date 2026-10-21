@@ -160,9 +160,8 @@ function LearnHeader() {
           height: 36,
           paddingHorizontal: theme.space.s4,
           borderRadius: theme.radius.pill,
-          backgroundColor: theme.colors.surface,
-          borderWidth: 1,
-          borderColor: theme.colors.border,
+          // A label (no border): only buttons carry an outline (Ben's report 2026-10-21).
+          backgroundColor: theme.colors.bgSunken,
         }}
       >
         <Icon name="flame" size={18} color="streak" />
