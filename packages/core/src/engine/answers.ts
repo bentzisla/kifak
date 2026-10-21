@@ -11,6 +11,7 @@ import {
   type DiffSegment,
   type InputMode,
   type Verdict,
+  withOptionalYom,
 } from '../answer-match';
 import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
 import { storyReplyOptions } from './story';
@@ -373,7 +374,7 @@ function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
   if (s.kind === 'self') return s.ok ? passed() : wrong(correctAnswer);
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
-  const { verdict } = scoreSpeech(s.transcript, texts.map((t) => t.ar));
+  const { verdict } = scoreSpeech(s.transcript, withOptionalYom(texts.map((t) => t.ar), 'ar'));
   return verdict === 'correct' ? passed() : wrong(correctAnswer);
 }
 
@@ -389,7 +390,7 @@ function sayHeToAr(exercise: Extract<Exercise, { kind: 'say_he_to_ar' }>, a: Ans
   if (s.kind === 'dont_know') return wrong(correctAnswer);
   if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
   if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
-  const base = withAlternatives([...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants]);
+  const base = withOptionalYom(withAlternatives([...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants]), 'ar');
   const candidates = [...base, ...subjectDropped(base)];
   const r = scoreSpeech(s.transcript, candidates);
   if (r.verdict === 'correct') return { verdict: 'correct', correctAnswer };
@@ -505,8 +506,8 @@ function checkTyping(
   const answers = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender] ?? exercise.answers) : exercise.answers;
   const lex = arabicAndTranslit(answers, ctx);
   const translation = exercise.kind === 'type_ar';
-  const arCandidates = translation ? withAlternatives([...answers, ...lex.variants]) : [...answers, ...lex.variants];
-  const translitCandidates = translation ? withAlternatives(typingTranslits(exercise, ctx)) : typingTranslits(exercise, ctx);
+  const arCandidates = withOptionalYom(translation ? withAlternatives([...answers, ...lex.variants]) : [...answers, ...lex.variants], 'ar');
+  const translitCandidates = withOptionalYom(translation ? withAlternatives(typingTranslits(exercise, ctx)) : typingTranslits(exercise, ctx), 'translit');
   const first = answers[0] ?? '';
   const t = need(a, 'typed', 'dont_know');
   if (t.kind === 'dont_know') return wrong(lex.lexText && normalizeArabic(lex.lexText.ar) === normalizeArabic(first) ? lex.lexText : first);
