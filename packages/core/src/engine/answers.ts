@@ -157,19 +157,29 @@ function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { it
 
 const indexCache = new WeakMap<object, Map<string, ItemId[]>>();
 
-/** normalized Arabic form -> item ids (cached per lexicon object). */
+/**
+ * normalized Arabic form -> item ids (cached per lexicon object). A word or chunk written as two forms ("صرت / صار", no
+ * `byGender`) is found by either form alone too, unless that form is another item's Arabic (إلو of إلو / إلها is ألو؟
+ * once normalized): a generated review asks for one of them (open item N5).
+ */
 function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[]> {
   let idx = indexCache.get(lexicon);
   if (!idx) {
-    idx = new Map();
-    for (const item of Object.values(lexicon)) {
-      for (const form of allForms(item.text)) {
-        const key = normalizeArabic(form.ar);
-        const ids = idx.get(key) ?? [];
-        if (!ids.includes(item.id)) ids.push(item.id);
-        idx.set(key, ids);
-      }
+    const index = new Map<string, ItemId[]>();
+    const add = (ar: string, id: ItemId) => {
+      const key = normalizeArabic(ar);
+      const ids = index.get(key) ?? [];
+      if (!ids.includes(id)) ids.push(id);
+      index.set(key, ids);
+    };
+    const items = Object.values(lexicon);
+    for (const item of items) for (const form of allForms(item.text)) add(form.ar, item.id);
+    const taken = new Set(index.keys());
+    for (const item of items) {
+      if ((item.kind !== 'word' && item.kind !== 'chunk') || item.text.byGender) continue;
+      for (const ar of slashAlternatives(item.text.ar)) if (!taken.has(normalizeArabic(ar))) add(ar, item.id);
     }
+    idx = index;
     indexCache.set(lexicon, idx);
   }
   return idx;

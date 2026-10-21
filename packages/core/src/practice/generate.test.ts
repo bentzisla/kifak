@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { Exercise as ExerciseSchema, lessonOrder } from '@app/content-schema';
-import type { CourseBundle, Exercise, Gender, ItemId, LexiconItem } from '@app/content-schema';
+import type { ArText, CourseBundle, Exercise, Gender, ItemId, LexiconItem } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
 import { normalizeArabic } from '../answer-match';
 import { allForms, checkAnswer, correctAnswerFor, testedItems } from '../engine/answers';
 import { sayHeToArAsTypeAr } from '../engine/say-he-to-ar';
+import { ttsClipFor } from '../tts/ttsKey';
 import {
   GENERATE_DISTRACTOR_WINDOW,
   GENERATE_MIN_DISTRACTORS,
@@ -24,6 +25,19 @@ const hasBlank = (i: LexiconItem) => allForms(i.text).some((f) => f.ar.includes(
 const undefinedWhenAllLearned = (i: LexiconItem) => hasBlank(i);
 
 const GENDERS: Gender[] = ['m', 'f'];
+
+/**
+ * Test-side copy of what a generated exercise asks of an item (open item N5): an item written as two forms "A / B" (no
+ * `byGender`) is asked in its first form, with the first part of an "A / B" `he[0]`, else `he[0]`; any other item as is.
+ * c.ilo (إلو / إلها) keeps both: إلو is c.alo's ألو؟ once normalized, so an answer could not be told apart.
+ */
+const parts = (s: string) => s.split(' / ');
+const CLASHING = new Set(['c.ilo']);
+const twoForms = (i: LexiconItem) => !i.text.byGender && !hasBlank(i) && parts(i.text.ar).length > 1;
+const askedOf = (i: LexiconItem): { text: ArText; he: string } =>
+  twoForms(i) && !CLASHING.has(i.id)
+    ? { text: { ar: parts(i.text.ar)[0]!, heTranslit: parts(i.text.heTranslit)[0]! }, he: parts(i.he[0]!)[0]! }
+    : { text: i.text, he: i.he[0]! };
 
 /** Test-side copies of the distinctness rules, written independently of generate.ts. */
 const heNorm = (s: string) => s.replace(/[֑-ׇ]/g, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
@@ -80,25 +94,29 @@ describe('generateItemExercise on the real course (everything learned)', () => {
           } else {
             expect(['listen_select', 'translate_select']).toContain(ex.kind);
           }
+          const asked = askedOf(item);
           if (ex.kind === 'say_he_to_ar') {
             // ADR 0017 §7: only `he[0]` and `text` values are recombined; alsoAccept are other learned items with the same Hebrew.
-            expect(ex.promptHe).toBe(item.he[0]);
-            expect(ex.target).toBe(item.text);
-            const forms = wordsAndChunks.flatMap((i) => allForms(i.text));
+            expect(ex.promptHe).toBe(asked.he);
+            expect(ex.target).toEqual(asked.text);
+            const forms = wordsAndChunks.flatMap((i) => [
+              ...allForms(i.text),
+              ...(twoForms(i) ? parts(i.text.ar).map((ar, k) => ({ ar, heTranslit: parts(i.text.heTranslit)[k]! })) : []),
+            ]);
             for (const a of ex.alsoAccept ?? []) expect(forms).toContainEqual(a);
-            expect(ex.alsoAccept ?? []).not.toContainEqual(item.text);
+            expect(ex.alsoAccept ?? []).not.toContainEqual(asked.text);
           } else if (ex.kind === 'listen_select') {
             expect(ex.prompt).toBe(item.id);
             expect(ex.options).toHaveLength(4);
-            expect(ex.options[ex.answer]).toBe(item.he[0]);
-            const he0s = new Set(wordsAndChunks.map((i) => i.he[0]));
+            expect(ex.options[ex.answer]).toBe(asked.he);
+            const he0s = new Set(wordsAndChunks.map((i) => askedOf(i).he));
             for (const o of ex.options) expect(he0s.has(o)).toBe(true);
             expect(new Set(ex.options).size).toBe(4);
           } else if (ex.kind === 'translate_select') {
-            expect(ex.promptHe).toBe(item.he[0]);
+            expect(ex.promptHe).toBe(asked.he);
             expect(ex.options).toHaveLength(4);
-            expect(ex.options[ex.answer]).toEqual(item.text);
-            const texts = wordsAndChunks.map((i) => i.text);
+            expect(ex.options[ex.answer]).toEqual(asked.text);
+            const texts = wordsAndChunks.map((i) => askedOf(i).text);
             for (const o of ex.options) expect(texts).toContainEqual(o);
           }
         }
@@ -131,8 +149,8 @@ describe('generateItemExercise on the real course (everything learned)', () => {
       // Exactly what the engine makes of the spoken exercise.
       expect(ex).toEqual(sayHeToArAsTypeAr(say));
       if (ex.kind === 'type_ar') {
-        expect(ex.promptHe).toBe(item.he[0]);
-        expect(ex.answers).toContain(item.text.ar);
+        expect(ex.promptHe).toBe(askedOf(item).he);
+        expect(ex.answers).toContain(askedOf(item).text.ar);
       }
       expectChecks(ex);
       // A weak item is a select either way.
@@ -220,6 +238,72 @@ describe('generateItemExercise on the real course (everything learned)', () => {
       }
       const select = gen(item.id, { stability: 1, recognitionOnly: true, seed: 'g' });
       if (select?.kind === 'translate_select') expect(select.options[select.answer]!.byGender).toEqual(item.text.byGender);
+    }
+  });
+});
+
+describe('items written as two forms "A / B" (open item N5)', () => {
+  const items = wordsAndChunks.filter((i) => twoForms(i) && !CLASHING.has(i.id));
+  const stt = (ex: Exercise, transcript: string) => checkAnswer(ex, { kind: 'stt', transcript }, { addressGender: 'm', lexicon }).verdict;
+
+  it('are the 16 chunks of u08, u14, u16, u17 and u18', () => {
+    expect(wordsAndChunks.filter(twoForms).map((i) => i.id).sort()).toEqual(
+      ['c.3aleeh', 'c.3ind_doktor', 'c.darast', 'c.fataht', 'c.fiha', 'c.haka', 'c.ilo', 'c.li3ibt', 'c.ma_booja3ni', 'c.meen_hada', 'c.nimt', 'c.sabht', 'c.shribt', 'c.shu_hada', 'c.smi3t', 'c.surt'].sort(),
+    );
+  });
+
+  it('a form that is another item\'s Arabic keeps the whole text: إلو / إلها (إلو is ألو؟ once normalized)', () => {
+    const ex = gen('c.ilo', { stability: 30 })!;
+    expect(ex).toEqual({ kind: 'say_he_to_ar', promptHe: 'שלו', target: lexicon['c.ilo']!.text });
+    expect(testedItems(ex, lexicon)).toEqual(['c.ilo']);
+    expect(stt(ex, 'إلو')).toBe('correct');
+    // An authored ألو؟ still credits only c.alo.
+    expect(testedItems({ kind: 'speak', target: lexicon['c.alo']!.text }, lexicon)).toEqual(['c.alo']);
+  });
+
+  it('say_he_to_ar asks for the first form with its own Hebrew, credits the item and keeps the item clip', () => {
+    for (const item of items) {
+      const ex = gen(item.id, { stability: 30 })!;
+      if (ex.kind !== 'say_he_to_ar') throw new Error('expected say_he_to_ar');
+      const [first, second] = parts(item.text.ar);
+      expect(ex.promptHe, item.id).not.toContain(' / ');
+      expect(ex.target.ar, item.id).toBe(first);
+      expect(testedItems(ex, lexicon), item.id).toEqual([item.id]);
+      // The clip says only the first form, so the target plays the clip the item already has.
+      for (const g of GENDERS) expect(ttsClipFor(ex.target, g).key, item.id).toBe(ttsClipFor(item.text, g).key);
+      expect(stt(ex, first!), item.id).toBe('correct');
+      // "נהייתי / הוא נהיה": the second form is another person. "לא כואב לי" / "לא כואבת לי": the second form is still accepted.
+      // (Checked on the expected texts: speech scoring is fuzzy, so درس can pass for درست either way.)
+      const otherPerson = item.he[0]!.includes(' / ');
+      const expected = [ex.target, ...(ex.alsoAccept ?? [])].map((t) => t.ar);
+      expect(expected.includes(second!), item.id).toBe(!otherPerson);
+      if (!otherPerson) expect(stt(ex, second!), item.id).toBe('correct');
+    }
+    const surt = gen('c.surt', { stability: 30 })!;
+    expect(surt).toMatchObject({ promptHe: 'נהייתי', target: { ar: 'صرت', heTranslit: 'צִרְת' } });
+    const hurts = gen('c.ma_booja3ni', { stability: 30 })!;
+    expect(hurts).toMatchObject({ promptHe: 'לא כואב לי', target: { ar: 'ما بوجعني' }, alsoAccept: [{ ar: 'ما بتوجعني' }] });
+  });
+
+  it('every other generated kind shows one form and its Hebrew', () => {
+    for (const item of items) {
+      const typed = gen(item.id, { stability: 30, skipSpeaking: true })!;
+      if (typed.kind !== 'type_ar') throw new Error('expected type_ar');
+      expect(typed.promptHe).not.toContain(' / ');
+      for (const a of typed.answers) expect(a).not.toContain(' / ');
+      const translit = gen(item.id, { stability: 30, enabledKinds: ['type_translit'] })!;
+      expect(translit).toMatchObject({ kind: 'type_translit', prompt: askedOf(item).text, answers: [askedOf(item).text.heTranslit] });
+      for (let s = 0; s < 6; s++) {
+        const ex = gen(item.id, { stability: 1, seed: `s${s}`, lessonOrder: order })!;
+        if (ex.kind === 'listen_select') expect(ex.options[ex.answer]).toBe(askedOf(item).he);
+        else if (ex.kind === 'translate_select') {
+          expect(ex.promptHe).toBe(askedOf(item).he);
+          // (a gendered option is shown in the learner's form, so only a plain one is checked)
+          for (const o of ex.options) if (!o.byGender) expect(o.ar).not.toContain(' / ');
+        } else throw new Error(`unexpected ${ex.kind}`);
+        expect(testedItems(ex, lexicon), item.id).toContain(item.id);
+        expectChecks(ex);
+      }
     }
   });
 });
