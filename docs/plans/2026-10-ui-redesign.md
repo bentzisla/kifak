@@ -264,8 +264,11 @@ and gentle head tilt, `talking` mouth open mid-word, `celebrate` arms up, joyful
 | `karim` | A 30-year-old software developer from Haifa, relaxed. Round glasses, short black hair, grey hoodie with a small embroidered band at the cuff, headphones around his neck, a phone in one hand. |
 | `judy` | A 9-year-old girl, Samira's niece, curious and funny. Short braids, a gap in her front teeth, a sun-yellow coat with a clay-red tatreez band, holding a ball, head tilted as if asking "why?". |
 | `sawwaq` | A friendly bus driver in his forties, short beard, sea-teal uniform shirt with an embroidered band on the sleeve, driver's cap, one hand raised in greeting. |
+| `dr_nadia` | A 45-year-old Arab doctor at a Haifa hospital, calm and warm. Shoulder-length dark hair with a few grey streaks, reading glasses on a cord, a white doctor's coat over a clay-red top with a cross-stitch band at the collar, a stethoscope. (Head covering: as for Umm Samir, the native review decides.) |
+| `shir` | A 24-year-old Israeli nursing student from Haifa, Samira's classmate, cheerful and curious. Shoulder-length wavy light-brown hair held by a clip, a few freckles, a sun-yellow sweater over a white collar, a stethoscope around her neck, holding a notebook. Instead of the tatreez band: one small geometric embroidered patch on the sleeve. |
+| `gilad` | A 35-year-old Israeli software developer from Haifa, Karim's colleague, friendly and a little nerdy. Short curly brown hair, light stubble, an olive t-shirt under an open sea-teal overshirt, a lanyard badge, holding a coffee mug. Instead of the tatreez band: one small geometric embroidered patch on the overshirt pocket. |
 
-The learner (Daniel/Daniela) stays an initial in an arch until a later phase. Each approved character is listed with its
+Shir and Gilad (added 2026-10-21) are Jewish Israeli characters for later units (holidays and customs on both sides, work, neighbours); the tatreez band is Palestinian heritage, so their prompts ask for a neutral geometric embroidered patch instead, which keeps the one-embroidery motif of the cast. Every prompt now also asks for a plain solid background, no arch (the app draws the arch). The learner (Daniel/Daniela) stays an initial in an arch until a later phase. Each approved character is listed with its
 approval date in an art manifest beside the SVGs (R9 decides the file).
 
 ## 6. Screen by screen
