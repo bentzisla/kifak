@@ -176,7 +176,7 @@ Restrictive **بس** ("only"; transliteration **בס**, and the learner spelling
 
 **Optional subject pronoun** (`answer-match/subject-drop.ts`): a translation answer (`type_ar`, also `say_he_to_ar` typed or spoken) that opens with a subject pronoun is also right without it when the next word (after ما / مش / لسّا, or a bare verb after رح / لازم) is a verb marked for that person: صرت تعبان بعد الشغل for أنا صرت تعبان بعد الشغل, ما بشتغل for أنا ما بشتغل, بتشتغل for هي بتشتغل. A typed answer must then match exactly (no typo tolerance). Nominal sentences (أنا تعبان, أنا مش كسلان) and هو before a bare past keep the pronoun; dictation (`listen_type`) never drops a word.
 
-**Alternatives** (`answer-match/alternatives.ts`): a translation answer written as `A / B` without `byGender` (a lexicon chunk such as ما بوجعني / ما بتوجعني or شو هاد؟ / شو هاي؟ asked by a generated review) accepts A or B alone, typed or spoken.
+**Alternatives** (`answer-match/alternatives.ts`): a translation answer written as `A / B` without `byGender` accepts A or B alone, typed or spoken. A lexicon word or chunk written that way (ما بوجعني / ما بتوجعني, صرت / صار) is asked by a generated review in its first form, the one its clip says, with that form's Hebrew (`askedForm` in `practice/generate.ts`: the first part of an `A / B` `he[0]`, else `he[0]`). The other form has another meaning and is accepted only through the item's `acceptedVariants` (شو هاي؟ for "מה זה?"). Each form alone also finds its item, for crediting and for `acceptedVariants`, unless that form is another item's Arabic (إلو is ألو؟ once normalized, so c.ilo is asked whole).
 
 ## 3. Pipeline
 

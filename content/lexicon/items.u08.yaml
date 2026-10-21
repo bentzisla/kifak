@@ -44,6 +44,9 @@ items:
     - מה זה?
     - מה זאת?
   pos: phrase
+  # Accepted for the generic Hebrew ("מה זה?" is also said of a feminine noun): Ben, 2026-10-21, open item N5.
+  acceptedVariants:
+    - شو هاي؟
   audio: []
   introducedIn: u08.l1
   tags:
@@ -76,6 +79,9 @@ items:
     - מי זה?
     - מי זאת?
   pos: phrase
+  # Accepted for the generic Hebrew ("מי זה?" is also said of a woman): Ben, 2026-10-21, open item N5.
+  acceptedVariants:
+    - مين هاي؟
   audio: []
   introducedIn: u08.l1
   tags:

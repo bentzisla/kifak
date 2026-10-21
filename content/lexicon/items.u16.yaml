@@ -249,6 +249,9 @@ items:
   - לא כואב לי
   - לא כואבת לי
   pos: phrase
+  # Accepted for the generic Hebrew ("לא כואב לי" is also said of a feminine noun): Ben, 2026-10-21, open item N5.
+  acceptedVariants:
+  - ما بتوجعني
   audio: []
   introducedIn: u16.l2
   tags:
