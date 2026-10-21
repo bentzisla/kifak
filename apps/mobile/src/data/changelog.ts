@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.52',
+    date: '2026-10-21',
+    items: [
+      'ביום בשבוע אפשר לומר או להקליד עם {ar:يوم} או בלעדיו: {ar:يوم الأربع} וגם {ar:الأربع} נכונים',
+      'כשהתרגום של ביטוי קבוע הוא מילה במילה, הוא מסומן "מילולית:" ובא אחרי המשמעות האמיתית',
+      '{ar:يسلمو إيديك} ו{ar:يسلمو} מתקבלים גם הם כתודה למי שבישל',
+    ],
+  },
+  {
     version: '1.9.51',
     date: '2026-10-21',
     items: [
