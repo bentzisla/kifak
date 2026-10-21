@@ -418,6 +418,10 @@ Samira welcomes on onboarding and stands above the Lesson Complete title (happy,
 until those exist); every dialogue and story portrait with art shows the head crop, `talking` while the line plays.
 Open (D8): Samira's moods, "talking" for the others, the native check.
 
+**Story as a chat, 1.9.54** (2026-10-21): Ben disliked the story screen. Options A–E and edge cases are on the canvas, and he
+chose E2: the story reads like a messaging app in the app's own look (white and sea bubbles, both faces and names at the
+start of a run, the newest line's play and slow buttons, checks as a white card). See screens/lesson-player.md §J.
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)
