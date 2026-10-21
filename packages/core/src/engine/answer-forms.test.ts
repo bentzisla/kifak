@@ -61,3 +61,39 @@ describe('an answer written as "A / B" alternatives', () => {
     expect(checkAnswer(say, { kind: 'stt', transcript: 'راسي بوجعني' }, ctx).verdict).toBe('wrong');
   });
 });
+
+// Learner report (2026-10-21): "יום רביעי" asked for الأربع and يوم الأربع was marked wrong. يوم before a weekday is optional.
+describe('an optional يوم before a weekday', () => {
+  const wed = ar('الأربع', 'אִלְאַרְבַּע');
+  const item: LexiconItem = { id: 'w.elarba3', kind: 'word', text: wed, he: ['יום רביעי'], audio: [], introducedIn: 'u11.l3', reviewStatus: 'draft' };
+  const lctx: AnswerContext = { addressGender: 'm', lexicon: { [item.id]: item } };
+  const say: Extract<Exercise, { kind: 'say_he_to_ar' }> = { kind: 'say_he_to_ar', promptHe: 'יום רביעי', target: wed };
+
+  it('a typed translation is right with or without يوم', () => {
+    const ex = sayHeToArAsTypeAr(say);
+    expect(checkAnswer(ex, typed('الأربع'), lctx).verdict).toBe('correct');
+    expect(checkAnswer(ex, typed('يوم الأربع'), lctx).verdict).toBe('correct');
+    expect(checkAnswer(ex, typed('يوم الخميس'), lctx).verdict).toBe('wrong');
+    expect(checkAnswer(ex, typed('אלארבע', 'translit'), lctx).verdict).toBe('correct');
+    expect(checkAnswer(ex, typed('יום אלארבע', 'translit'), lctx).verdict).toBe('correct');
+  });
+
+  it('the same when the authored answer has يوم', () => {
+    const ex: Exercise = { kind: 'type_ar', promptHe: 'ביום שישי', answers: ['رح أجي يوم الجمعة'] };
+    expect(checkAnswer(ex, typed('رح أجي يوم الجمعة'), lctx).verdict).toBe('correct');
+    expect(checkAnswer(ex, typed('رح أجي الجمعة'), lctx).verdict).toBe('correct');
+    expect(checkAnswer(ex, typed('رح أجي يومين'), lctx).verdict).toBe('wrong');
+  });
+
+  it('spoken answers, say_he_to_ar and speak_respond', () => {
+    expect(checkAnswer(say, { kind: 'stt', transcript: 'يوم الأربع' }, lctx).verdict).toBe('correct');
+    expect(checkAnswer(say, { kind: 'stt', transcript: 'الأربع' }, lctx).verdict).toBe('correct');
+    const withYom: Exercise = { kind: 'speak_respond', questionAudio: ar('متى؟', 'מַתַא؟'), promptHe: 'x', expected: [ar('رح أجي يوم السبت', 'רַח אַגִי יוֹם אִסַּבְּת')] };
+    expect(checkAnswer(withYom, { kind: 'stt', transcript: 'رح أجي السبت' }, lctx).verdict).toBe('correct');
+  });
+
+  it('dictation accepts it too', () => {
+    const ex: Exercise = { kind: 'listen_type', audio: ar('يوم الخميس', 'יוֹם אִלְח\'ַמִיס'), answers: ['يوم الخميس'] };
+    expect(checkAnswer(ex, typed('الخميس'), lctx).verdict).toBe('correct');
+  });
+});
