@@ -8,7 +8,7 @@ import type { LastActive, UnitInfo } from './display';
 import type { FailureKind } from './errors';
 
 export const copy = {
-  back: 'חזרה',
+  back: 'אחורה',
   title: 'חברים', // friends.title
   addA11y: 'הוספת חבר', // friends.add.a11y
   settingsA11y: 'חברים ופרטיות',
@@ -16,25 +16,25 @@ export const copy = {
   offlineBanner: (ago: string) => `אין חיבור. עודכן ${ago}`, // friends.offline.banner
   offlineActions: 'פעולות עקיבה דורשות חיבור לאינטרנט.', // friends.offline.actions
   offlineEmptyTitle: 'אין חיבור', // friends.offline.empty.title
-  offlineEmptyBody: 'כשהחיבור יחזור נציג את החברים שלכם.', // friends.offline.empty.body
+  offlineEmptyBody: 'כשהחיבור יחזור נציג את החברים שלך.', // friends.offline.empty.body
   refreshFailed: 'לא הצלחנו לרענן עכשיו. מציגים את המידע האחרון.', // friends.refresh.failed
   errorTitle: 'לא הצלחנו לטעון את החברים', // friends.error.title
-  retry: 'נסו שוב', // friends.error.retry
-  actionError: 'הפעולה לא הצליחה. נסו שוב.', // friends.action.error
-  tooMany: 'ביקשתם הרבה פעולות בזמן קצר. נסו שוב בעוד רגע.', // friend.error.tooMany
-  followingLimit: 'הגעתם למספר המקסימלי של חברים שאפשר לעקוב אחריהם.',
-  nameInvalid: 'בשם צריך להיות לפחות אות או ספרה אחת. נסו שם אחר.', // PATCH /v1/me: 400 invalid_name
-  expired: 'ההתחברות פגה. התחברו שוב כדי לראות חברים.', // friends.expired
+  retry: '{נסה|נסי} שוב', // friends.error.retry
+  actionError: 'הפעולה לא הצליחה. {נסה|נסי} שוב.', // friends.action.error
+  tooMany: 'היו הרבה פעולות בזמן קצר. {נסה|נסי} שוב בעוד רגע.', // friend.error.tooMany
+  followingLimit: 'הגעת למספר המקסימלי של חברים שאפשר לעקוב אחריהם.',
+  nameInvalid: 'בשם צריך להיות לפחות אות או ספרה אחת. {נסה|נסי} שם אחר.', // PATCH /v1/me: 400 invalid_name
+  expired: 'ההתחברות פגה. {התחבר|התחברי} שוב כדי לראות חברים.', // friends.expired
   unavailable: 'חברים עדיין לא זמינים בגרסה הזאת. הלמידה עצמה לא דורשת חשבון.',
   signedOut: {
     title: 'חברים לומדים יחד', // friends.signedOut.title
-    body: "התחברו כדי לעקוב אחרי חברים ולראות את הרצף וההתקדמות שלהם. אין צ'אט ואין דירוגים.", // friends.signedOut.body
+    body: "{התחבר|התחברי} כדי לעקוב אחרי חברים ולראות את הרצף וההתקדמות שלהם.", // friends.signedOut.body
     cta: 'התחברות', // friends.signedOut.cta
     note: 'הלמידה עצמה לא דורשת חשבון.', // friends.signedOut.note
   },
   empty: {
     title: 'עוד אין חברים כאן', // friends.empty.title
-    body: 'הזמינו חבר, או חפשו אותו לפי שם משתמש. כל אחד לומד בקצב שלו.', // friends.empty.body
+    body: '{הזמן|הזמיני} חבר, או {חפש|חפשי} אותו לפי שם משתמש.', // friends.empty.body
     invite: 'שיתוף קישור הזמנה', // friends.empty.invite
     add: 'חיפוש לפי שם משתמש', // friends.empty.add
   },
@@ -42,12 +42,12 @@ export const copy = {
     title: 'עוקבים', // friends.followers.title
     empty: 'עוד אין עוקבים.', // friends.followers.empty
     offline: 'אין חיבור. כשהחיבור יחזור נציג את העוקבים.',
-    loadFailed: 'לא הצלחנו לטעון את העוקבים. נסו שוב.',
+    loadFailed: 'לא הצלחנו לטעון את העוקבים. {נסה|נסי} שוב.',
     remove: 'הסרה מהעוקבים', // friends.followers.remove
     block: 'חסימה',
     more: (name: string) => `עוד פעולות על ${name}`,
     removeTitle: (name: string) => `להסיר את ${name} מהעוקבים?`, // friends.followers.remove.title
-    removeBody: (name: string) => `הפעילות שלכם לא תוצג יותר ל-${name}. אפשר לבקש לעקוב שוב.`, // friends.followers.remove.body
+    removeBody: (name: string) => `הפעילות שלך לא תוצג יותר ל-${name}. אפשר לבקש לעקוב שוב.`, // friends.followers.remove.body
     removeConfirm: 'הסרה', // friends.followers.remove.confirm
     removed: 'הוסר מהעוקבים', // friends.followers.removed
     cancel: 'ביטול',
@@ -66,26 +66,26 @@ export const copy = {
     weekA11y: (n: number) => `השבוע: ${n} ימי פעילות מתוך 7`, // friends.row.week.a11y
     unitNone: 'בתחילת הדרך', // friends.row.unit.none
     levelA11y: (level: string) => `רמה ${level}`, // friends.row.level.a11y
-    open: 'לחצו לפתיחת הפרופיל',
+    open: 'פתיחת הפרופיל',
     handleA11y: (handle: string) => `שם משתמש ${handle}`,
     noActivity: 'עוד אין פעילות', // friends.row.last.none
   },
   profile: {
-    followsMe: 'מהעוקבים שלכם', // friend.followsMe
-    follow: 'עקבו', // friend.follow
+    followsMe: 'מהעוקבים שלך', // friend.followsMe
+    follow: 'מעקב', // friend.follow
     followPrivate: 'בקשת מעקב', // friend.follow.private
     following: 'עוקבים', // friend.following
     requested: 'הבקשה נשלחה', // friend.requested
-    requestedHint: 'ממתינים לאישור. הקישו כדי לבטל.', // friend.requested.hint
-    followDone: (name: string) => `אתם עוקבים עכשיו אחרי ${name}`, // friend.follow.done
+    requestedHint: 'ממתינים לאישור. הקשה מבטלת.', // friend.requested.hint
+    followDone: (name: string) => `{אתה עוקב|את עוקבת} עכשיו אחרי ${name}`, // friend.follow.done
     followRequested: (name: string) => `הבקשה נשלחה ל-${name}`, // friend.follow.requested
     requestCancelled: 'הבקשה בוטלה', // friend.requested.cancelled
-    followA11y: (name: string) => `עקבו אחרי ${name}`,
-    followingA11y: (name: string) => `עוקבים אחרי ${name}. הקישו להפסקת מעקב`,
-    requestedA11y: 'הבקשה נשלחה. הקישו לביטול',
+    followA11y: (name: string) => `מעקב אחרי ${name}`,
+    followingA11y: (name: string) => `עוקבים אחרי ${name}. הקשה מפסיקה את המעקב`,
+    requestedA11y: 'הבקשה נשלחה. הקשה מבטלת',
     unfollowTitle: (name: string) => `להפסיק לעקוב אחרי ${name}?`, // friend.unfollow.title
-    unfollowBodyPublic: (name: string) => `${name} ייעלם מרשימת החברים שלכם. אפשר לעקוב שוב בכל רגע.`, // friend.unfollow.body.public
-    unfollowBodyPrivate: 'החשבון הזה פרטי, ולכן תצטרכו לבקש אישור מחדש.', // friend.unfollow.body.private
+    unfollowBodyPublic: (name: string) => `${name} ייעלם מרשימת החברים שלך. אפשר לעקוב שוב בכל רגע.`, // friend.unfollow.body.public
+    unfollowBodyPrivate: 'החשבון הזה פרטי, ולכן {תצטרך|תצטרכי} לבקש אישור מחדש.', // friend.unfollow.body.private
     unfollowConfirm: 'הפסקת מעקב', // friend.unfollow.confirm
     cancel: 'ביטול', // friend.unfollow.cancel
     statStreak: 'ימים ברצף', // friend.stats.streak
@@ -100,11 +100,11 @@ export const copy = {
     lessonsOne: 'שיעור אחד הושלם',
     lessonsOther: (n: number) => `${n} שיעורים הושלמו`,
     weekTitle: 'פעילות השבוע',
-    lockedPublic: 'עקבו כדי לראות את הרצף וההתקדמות.', // friend.locked.public
+    lockedPublic: 'אחרי מעקב יופיעו כאן הרצף וההתקדמות.', // friend.locked.public
     privateTitle: 'חשבון פרטי', // friend.private.title
     privateBody: 'כדי לראות את הפעילות צריך לעקוב ולקבל אישור.', // friend.private.body
-    blockedTitle: 'חסמתם את המשתמש הזה', // friend.blocked.title
-    blockedBody: 'אתם לא רואים אחד את השני. אפשר לבטל את החסימה בכל רגע.', // friend.blocked.body
+    blockedTitle: 'חסמת את המשתמש הזה', // friend.blocked.title
+    blockedBody: 'אפשר לבטל את החסימה בכל רגע.', // friend.blocked.body
     unblock: 'ביטול חסימה', // friend.blocked.unblock
     unblocked: 'החסימה בוטלה',
     moreA11y: 'עוד פעולות', // friend.more.a11y
@@ -112,7 +112,7 @@ export const copy = {
     moreBlock: 'חסימה', // friend.more.block
     moreReport: 'דיווח', // friend.more.report
     blockTitle: (name: string) => `לחסום את ${name}?`, // friend.block.title
-    blockBody: (name: string) => `החסימה מסירה את המעקב בין שניכם ומסתירה אתכם מהחיפוש של ${name}. אפשר לבטל אותה בכל רגע במסך חברים ופרטיות.`, // friend.block.body
+    blockBody: (name: string) => `החסימה מסירה את המעקב בין שניכם ומסתירה אותך מהחיפוש של ${name}. אפשר לבטל אותה בכל רגע במסך חברים ופרטיות.`, // friend.block.body
     blockConfirm: 'חסימה', // friend.block.confirm
     blockDone: 'נחסם', // friend.block.done
     reportTitle: 'דיווח', // friend.report.title
@@ -138,36 +138,36 @@ export const copy = {
     dayBarsNone: 'אין פעילות',
     dayBarsDayXp: (dayName: string, xp: number) => `${dayName}: ${xp} XP`,
     dayBarsDay: (dayName: string, xp: number, sessions: number) => `${dayName}: ${xp} XP, ${sessions === 1 ? 'שיעור אחד' : `${sessions} שיעורים`}`,
-    signedOutBody: 'התחברו כדי לראות פרופילים של חברים.',
+    signedOutBody: '{התחבר|התחברי} כדי לראות פרופילים של חברים.',
   },
   add: {
     title: 'הוספת חבר', // addFriend.title
     searchTitle: 'חיפוש לפי שם משתמש', // addFriend.search.title
     placeholder: 'שם משתמש', // addFriend.search.placeholder
     // The server finds the exact handle from 3 characters and lists handles that start with the text only from 5 (F8).
-    hint: 'הקלידו את שם המשתמש של החבר, לפחות 3 תווים.', // addFriend.search.hint
-    hintExact: 'עם 3 או 4 תווים נמצא רק שם משתמש זהה בדיוק. מ-5 תווים נציג גם שמות שמתחילים כך.', // addFriend.search.hint.exact
-    empty: 'לא מצאנו אף אחד עם שם משתמש כזה. בדקו את האיות, או שלחו קישור הזמנה.', // addFriend.search.empty
-    emptyExact: 'לא מצאנו שם משתמש זהה בדיוק. עם 3 או 4 תווים נמצא רק שם מלא, אז הקלידו את כולו, או שלחו קישור הזמנה.', // addFriend.search.empty.exact
+    hint: 'שם המשתמש של החבר, לפחות 3 תווים.', // addFriend.search.hint
+    hintExact: 'מ-5 תווים מופיעים גם שמות שמתחילים כך.', // addFriend.search.hint.exact
+    empty: 'לא מצאנו אף אחד עם שם משתמש כזה. אפשר לשלוח קישור הזמנה.', // addFriend.search.empty
+    emptyExact: 'לא מצאנו שם משתמש זהה. {הקלד|הקלידי} את השם המלא, או {שלח|שלחי} קישור הזמנה.', // addFriend.search.empty.exact
     offline: 'חיפוש דורש חיבור לאינטרנט.', // addFriend.search.offline
-    error: 'החיפוש לא הצליח. נסו שוב.', // addFriend.search.error
-    slow: 'בדקו שוב בעוד רגע.', // addFriend.search.slow
+    error: 'החיפוש לא הצליח. {נסה|נסי} שוב.', // addFriend.search.error
+    slow: '{נסה|נסי} שוב בעוד רגע.', // addFriend.search.slow
     clear: 'ניקוי החיפוש', // addFriend.search.clear
     resultsA11y: (n: number) => (n === 0 ? 'לא נמצאו תוצאות' : n === 1 ? 'נמצאה תוצאה אחת' : `נמצאו ${n} תוצאות`),
-    follow: 'עקבו', // addFriend.result.follow
+    follow: 'מעקב', // addFriend.result.follow
     followPrivate: 'בקשת מעקב', // addFriend.result.follow.private
     following: 'עוקבים', // addFriend.result.following
     requested: 'הבקשה נשלחה', // addFriend.result.requested
-    followA11y: (name: string) => `עקבו אחרי ${name}`,
+    followA11y: (name: string) => `מעקב אחרי ${name}`,
     openA11y: (name: string, handle: string) => `פתיחת הפרופיל של ${name}, שם משתמש ${handle}`,
     inviteTitle: 'הזמנת חבר', // addFriend.invite.title
-    inviteBody: 'שלחו קישור אישי. מי שיפתח אותו יוכל לעקוב אחריכם.', // addFriend.invite.body
+    inviteBody: 'קישור אישי: מי שיפתח אותו יוכל לעקוב {אחריך|אחרייך}.', // addFriend.invite.body
     inviteShare: 'שיתוף קישור הזמנה', // addFriend.invite.share
     inviteCopy: 'העתקת הקישור', // addFriend.invite.copy
     inviteCopied: 'הקישור הועתק', // addFriend.invite.copied
     inviteMessage: (url: string) => `בואו ללמוד ערבית מדוברת יחד! ${url}`, // addFriend.invite.message
     inviteOffline: 'יצירת הקישור הראשונה דורשת חיבור לאינטרנט.', // addFriend.invite.offline
-    inviteError: 'לא הצלחנו ליצור קישור. נסו שוב.', // addFriend.invite.error
+    inviteError: 'לא הצלחנו ליצור קישור. {נסה|נסי} שוב.', // addFriend.invite.error
     // Rotating the link (F10): the old one stops working, people who already follow stay.
     inviteRotate: 'קישור חדש', // addFriend.invite.rotate
     inviteRotateTitle: 'ליצור קישור הזמנה חדש?', // addFriend.invite.rotate.title
@@ -176,15 +176,15 @@ export const copy = {
     inviteRotateCancel: 'ביטול', // addFriend.invite.rotate.cancel
     inviteRotateOffline: 'יצירת קישור חדש דורשת חיבור לאינטרנט.', // addFriend.invite.rotate.offline
     inviteRotated: 'נוצר קישור חדש. הקישור הקודם הפסיק לעבוד.', // addFriend.invite.rotated
-    inviteRotateError: 'לא הצלחנו ליצור קישור חדש. הקישור הקודם נשאר כמו שהיה. נסו שוב.', // addFriend.invite.rotate.error
-    inviteRotateErrorDropped: 'הקישור הקודם הפסיק לעבוד, אבל לא הצלחנו ליצור קישור חדש. הקישו על שיתוף כדי ליצור אותו.', // addFriend.invite.rotate.error.dropped
-    handleCardTitle: 'בחרו שם משתמש', // addFriend.handle.card.title
-    handleCardBody: 'כדי שחברים ימצאו אתכם, ולפני שאפשר לעקוב אחרי מישהו.', // addFriend.handle.card.body
+    inviteRotateError: 'לא הצלחנו ליצור קישור חדש. הקישור הקודם נשאר כמו שהיה. {נסה|נסי} שוב.', // addFriend.invite.rotate.error
+    inviteRotateErrorDropped: 'הקישור הקודם הפסיק לעבוד, אבל לא הצלחנו ליצור קישור חדש. שיתוף ייצור אותו.', // addFriend.invite.rotate.error.dropped
+    handleCardTitle: 'בחירת שם משתמש', // addFriend.handle.card.title
+    handleCardBody: 'כדי שחברים ימצאו אותך, ולפני שאפשר לעקוב אחרי מישהו.', // addFriend.handle.card.body
     handleCardCta: 'בחירה', // addFriend.handle.card.cta
     privacyTitle: 'פרטיות', // addFriend.privacy.title
-    privacyOpen: 'החשבון פתוח · אפשר למצוא אתכם', // addFriend.privacy.summary.open
-    privacyHidden: 'החשבון פתוח · לא מופיעים בחיפוש', // addFriend.privacy.summary.hidden
-    privacyPrivate: 'חשבון פרטי · בקשות מעקב מחכות לאישור שלכם', // addFriend.privacy.summary.private
+    privacyOpen: 'החשבון פתוח, אפשר למצוא אותך', // addFriend.privacy.summary.open
+    privacyHidden: 'החשבון פתוח, בלי חיפוש', // addFriend.privacy.summary.hidden
+    privacyPrivate: 'חשבון פרטי, בקשות מעקב מחכות לאישור שלך', // addFriend.privacy.summary.private
   },
   handle: {
     title: 'בחירת שם משתמש', // addFriend.handle.title
@@ -195,9 +195,9 @@ export const copy = {
     long: 'עד 20 תווים.', // addFriend.handle.error.long
     chars: 'אפשר רק אותיות לטיניות, ספרות וקו תחתון, או אותיות בעברית.', // addFriend.handle.error.chars
     mixed: 'אי אפשר לערבב עברית ולטינית.', // addFriend.handle.error.mixed
-    taken: 'השם הזה תפוס. נסו שם אחר.', // addFriend.handle.error.taken
-    invalid: 'השם הזה לא מתאים. נסו שם אחר.', // addFriend.handle.error.blocked
-    network: 'אין חיבור לאינטרנט. נסו שוב כשיחזור.', // addFriend.handle.error.network
+    taken: 'השם הזה תפוס. {נסה|נסי} שם אחר.', // addFriend.handle.error.taken
+    invalid: 'השם הזה לא מתאים. {נסה|נסי} שם אחר.', // addFriend.handle.error.blocked
+    network: 'אין חיבור לאינטרנט. {נסה|נסי} שוב כשיחזור.', // addFriend.handle.error.network
     save: 'שמירה', // addFriend.handle.save
     cancel: 'ביטול', // addFriend.handle.cancel
     saved: 'שם המשתמש נשמר', // addFriend.handle.saved
@@ -206,20 +206,20 @@ export const copy = {
   landing: {
     title: (name: string) => `הזמנה מ-${name}`, // addFriend.landing.title
     titleAnonymous: 'הזמנה מחבר',
-    body: (name: string) => `כשתעקבו תראו את הרצף וההתקדמות של ${name}.`, // addFriend.landing.body
-    follow: (name: string) => `עקבו אחרי ${name}`, // addFriend.landing.follow
-    followPrivate: 'שלחו בקשת מעקב', // addFriend.landing.follow.private
+    body: (name: string) => `אחרי מעקב יופיעו הרצף וההתקדמות של ${name}.`, // addFriend.landing.body
+    follow: (name: string) => `מעקב אחרי ${name}`, // addFriend.landing.follow
+    followPrivate: 'שליחת בקשת מעקב', // addFriend.landing.follow.private
     notNow: 'לא עכשיו', // addFriend.landing.notNow
     signedOutBody: 'כדי לעקוב צריך חשבון. הלמידה עצמה לא דורשת חשבון.', // addFriend.landing.signedOut.body
     signedOutCta: 'התחברות', // addFriend.landing.signedOut.cta
-    already: (name: string) => `אתם כבר עוקבים אחרי ${name}.`, // addFriend.landing.already
-    alreadyRequested: (name: string) => `כבר שלחתם בקשת מעקב ל-${name}. ממתינים לאישור.`,
+    already: (name: string) => `{אתה כבר עוקב|את כבר עוקבת} אחרי ${name}.`, // addFriend.landing.already
+    alreadyRequested: (name: string) => `כבר שלחת בקשת מעקב ל-${name}. ממתינים לאישור.`,
     viewProfile: 'לפרופיל', // addFriend.landing.viewProfile
-    self: 'זה הקישור שלכם. שלחו אותו לחברים.', // addFriend.landing.self
+    self: 'זה הקישור שלך, לשליחה לחברים.', // addFriend.landing.self
     invalidTitle: 'הקישור לא תקף', // addFriend.landing.invalid.title
     invalidBody: 'הקישור פג או הוסר. אפשר לבקש קישור חדש מהחבר.', // addFriend.landing.invalid.body
     offline: 'אישור הזמנה דורש חיבור לאינטרנט. אפשר לנסות שוב כשיחזור.', // addFriend.landing.offline
-    success: (name: string) => `אתם עוקבים עכשיו אחרי ${name}`, // addFriend.landing.success
+    success: (name: string) => `{אתה עוקב|את עוקבת} עכשיו אחרי ${name}`, // addFriend.landing.success
     successPrivate: (name: string) => `הבקשה נשלחה ל-${name}`, // addFriend.landing.success.private
   },
   settings: {
@@ -231,17 +231,17 @@ export const copy = {
     handleChoose: 'בחירה',
     handleChange: 'שינוי',
     privateTitle: 'חשבון פרטי',
-    privateNote: 'מי שרוצה לעקוב צריך אישור שלכם. מי שכבר עוקב ממשיך לעקוב.',
+    privateNote: 'מי שרוצה לעקוב צריך אישור שלך. מי שכבר עוקב ממשיך לעקוב.',
     searchableTitle: 'אפשר למצוא אותי בחיפוש',
-    searchableNote: 'אנשים מוצאים אתכם לפי שם המשתמש בלבד. לעולם לא לפי אימייל או שם.',
+    searchableNote: 'החיפוש הוא לפי שם משתמש בלבד, לא לפי אימייל או שם.',
     offlineNote: 'שינוי ההגדרות דורש חיבור לאינטרנט.',
     blockedTitle: 'משתמשים חסומים',
     blockedEmpty: 'אין משתמשים חסומים.',
-    blockedNote: 'חסימה מסתירה אתכם זה מזה, ומסירה כל מעקב ביניכם.',
+    blockedNote: 'חסימה מסתירה את שני החשבונות זה מזה, ומסירה כל מעקב ביניהם.',
     unblock: 'ביטול חסימה',
     unblockA11y: (name: string) => `ביטול החסימה של ${name}`,
-    loadError: 'לא הצלחנו לטעון את ההגדרות. נסו שוב.',
-    saveError: 'השינוי לא נשמר. נסו שוב.',
+    loadError: 'לא הצלחנו לטעון את ההגדרות. {נסה|נסי} שוב.',
+    saveError: 'השינוי לא נשמר. {נסה|נסי} שוב.',
   },
 } as const;
 

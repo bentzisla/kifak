@@ -1,5 +1,6 @@
 id: u17.l2
 type: frame
+titleHe: "כתבתי ולמדתי"
 newItems:
 - f.ana_X_mbareh
 - c.katabt
@@ -93,7 +94,7 @@ exercises:
   meaningHe: אני אכלתי חומוס.
   explainHe: כשאוכלים חומוס אומרים {ar:أكلت}.
 - kind: speak
-  promptHe: "אמרו בקול: כתבתי אימייל."
+  promptHe: "{אמור|אמרי} בקול: כתבתי אימייל."
   target:
     ar: أنا كتبت إيميل
     heTranslit: אַנַא כַּתַבְּת אִימֵיל
@@ -110,7 +111,7 @@ exercises:
   - אַנַא דַרַסְת מְבַּארֵח
   - אנא דרסת מבארח
 - kind: what_would_you_say
-  situationHe: רוצים לומר שביום שישי שעבר למדתם.
+  situationHe: "{אתה|את} רוצה לומר שביום שישי שעבר למדת."
   options:
   - ar: الجمعة اللي فاتت أكلت
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת אַכַלְת

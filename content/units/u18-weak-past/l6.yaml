@@ -5,6 +5,7 @@
 # TODO(native): وإنتِ؟ כשורה של מילה אחת בפי סמירה — מספיק טבעי?
 id: u18.l6
 type: story
+titleHe: "כרים ישן באוטובוס"
 newItems: []
 reviewItems:
   - w.areeb
@@ -172,7 +173,7 @@ exercises:
     questionAudio:
       ar: وين راحت جودي؟
       heTranslit: וֵין רַאחַת ג'וּדִי?
-    promptHe: "ענו במשפט אחד: לאן ג'ודי הלכה? (ג'ודי הלכה ל…)"
+    promptHe: "{ענה|עני} במשפט אחד: לאן ג'ודי הלכה? (ג'ודי הלכה ל…)"
     expected:
       - ar: جودي راحت على حيفا.
         heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא.

@@ -1,4 +1,4 @@
-import { dailyGoalProgress, lessonNameHe, lessonTypeTagHe, type ContinueAction, type LessonTypeHe } from '@app/core';
+import { dailyGoalProgress, lessonNameHe, type ContinueAction, type LessonTypeHe } from '@app/core';
 
 /**
  * Minutes shown on the Continue hero. A rough, honest estimate per kind of step, not measured: a lesson is 12-16
@@ -23,67 +23,45 @@ export function heroMinutes(step: HeroStep): number {
   }
 }
 
-/** "השיעור הבא" for the card's small caption. */
-export const HERO_CAPTION = 'השיעור הבא';
-
 /**
- * The card's headline: "שיעור 3 · מילים חדשות", "אתגר דיבור" or "רענון סוף הסקשן" (the `refresh` action,
- * or `opts.refresh` for a caller that decided the refresh comes first itself).
+ * The card's headline: the lesson's own name ("בבית הקפה", else "שיעור 3", a story "סיפור"), "נקודת ביקורת",
+ * "רענון סוף החלק" (the `refresh` action, or `opts.refresh` for a caller that decided the refresh comes first itself)
+ * or "חזרה קצרה".
  */
-export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; lessonType?: LessonTypeHe } = {}): string {
-  if (opts.refresh) return 'רענון סוף הסקשן';
+export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; lessonType?: LessonTypeHe; lessonTitle?: string } = {}): string {
+  if (opts.refresh) return 'רענון סוף החלק';
   switch (action.kind) {
-    case 'lesson': {
-      return [lessonNameHe(action.lessonId, opts.lessonType), lessonTypeTagHe(opts.lessonType)].filter(Boolean).join(' · ');
-    }
+    case 'lesson':
+      return opts.lessonTitle?.trim() || lessonNameHe(action.lessonId, opts.lessonType);
     case 'checkpoint':
-      return 'אתגר דיבור';
+      return 'נקודת ביקורת';
     case 'refresh':
-      return 'רענון סוף הסקשן';
+      return 'רענון סוף החלק';
     case 'review':
-      return 'חזרה';
+      return 'חזרה קצרה';
     case 'finished':
       return '';
   }
 }
 
-/** The line under the headline: "יחידה 2 · כ-5 דק׳" (a refresh names its word count instead of a unit). */
-export function heroSubtitle(step: HeroStep, opts: { unitNumber?: number; refreshCount?: number }): string {
-  const minutes = `כ-${heroMinutes(step)} דק׳`;
-  const first =
-    step === 'review' && opts.refreshCount !== undefined
-      ? opts.refreshCount === 1
-        ? 'מילה אחת שדוהה'
-        : `${opts.refreshCount} מילים שדוהות`
-      : step === 'refresh' && opts.refreshCount !== undefined
-      ? opts.refreshCount === 1
-        ? 'מילה אחת שלא תרגלתם מזמן'
-        : `${opts.refreshCount} מילים שלא תרגלתם מזמן`
-      : opts.unitNumber !== undefined
-        ? `יחידה ${opts.unitNumber}`
-        : undefined;
-  return first ? `${first} · ${minutes}` : minutes;
+/** The small line above the headline, one plain phrase: "השיעור הבא, כ-5 דקות", "12 מילים לרענון, כ-3 דקות". */
+export function heroSubtitle(step: HeroStep, opts: { refreshCount?: number }): string {
+  const minutes = `כ-${heroMinutes(step)} דקות`;
+  if ((step === 'review' || step === 'refresh') && opts.refreshCount !== undefined) {
+    const words = opts.refreshCount === 1 ? 'מילה אחת לרענון' : `${opts.refreshCount} מילים לרענון`;
+    return `${words}, ${minutes}`;
+  }
+  const what = step === 'checkpoint' ? 'סוף היחידה' : step === 'lesson' ? 'השיעור הבא' : undefined;
+  return what ? `${what}, ${minutes}` : minutes;
 }
 
-/** What Continue starts, as the end of the waiting line ("ואז השיעור הבא") and after "ממשיכים" ("ממשיכים לשיעור הבא"). */
-const NEXT_STEP_HE: Record<Exclude<HeroStep, 'finished'>, { then: string; to: string }> = {
-  lesson: { then: 'השיעור הבא', to: 'לשיעור הבא' },
-  checkpoint: { then: 'אתגר הדיבור', to: 'לאתגר הדיבור' },
-  refresh: { then: 'רענון סוף הסקשן', to: 'לרענון סוף הסקשן' },
-  review: { then: 'חזרה קצרה', to: 'לחזרה קצרה' },
-};
-
 /**
- * The line under the goal ring that says in words what is waiting (ADR 0016 §3): the items due for review (the store's
- * `dueCount`, reviewed in Practice) and then the step Continue starts. "12 מילים לחזרה בתרגול, ואז השיעור הבא";
- * nothing due: "אין מילים לחזרה, ממשיכים לשיעור הבא". Null when the path is finished (the card is not shown).
+ * The line under the headline that says what is waiting in Practice (ADR 0016 §3): "12 מילים מחכות לחזרה בתרגול".
+ * Null when nothing is due or the path is finished (the card then says nothing about it).
  */
 export function waitingLine(step: HeroStep, dueCount: number): string | null {
-  if (step === 'finished') return null;
-  const next = NEXT_STEP_HE[step];
-  if (dueCount <= 0) return `אין מילים לחזרה, ממשיכים ${next.to}`;
-  const due = dueCount === 1 ? 'מילה אחת לחזרה בתרגול' : `${dueCount} מילים לחזרה בתרגול`;
-  return `${due}, ואז ${next.then}`;
+  if (step === 'finished' || dueCount <= 0) return null;
+  return dueCount === 1 ? 'מילה אחת מחכה לחזרה בתרגול' : `${dueCount} מילים מחכות לחזרה בתרגול`;
 }
 
 /** The goal ring: the filled share (0..1) and whether the goal is reached. */

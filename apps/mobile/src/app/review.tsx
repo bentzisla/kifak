@@ -39,7 +39,7 @@ export default function ReviewRoute() {
         <AppText variant="heH2" style={{ textAlign: 'center', marginTop: 80 }}>
           אין מה לחזור עליו כרגע
         </AppText>
-        <Button title="חזרה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+        <Button title="אחורה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
       </Screen>
     );
   }

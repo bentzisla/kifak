@@ -1,5 +1,6 @@
 id: u12.l3
 type: listening
+titleHe: "תחביבים וספורט"
 newItems:
 - c.bil3ab
 - c.batbukh
@@ -94,12 +95,12 @@ exercises:
     ar: بحبّ الحمّص كتير
     heTranslit: בַּחִבּ אִלְחֻמֻּצ כְּתִיר
 - kind: speak
-  promptHe: "אמרו בקול: אני עושה ספורט."
+  promptHe: "{אמור|אמרי} בקול: אני עושה ספורט."
   target:
     ar: بلعب رياضة
     heTranslit: בִּלְעַב רִיַאצַ'ה
 - kind: speak_respond
-  promptHe: ענו ש{אתה|את} עושה ספורט.
+  promptHe: "{ענה|עני} ש{אתה|את} עושה ספורט."
   questionAudio:
     ar: شو بتعمل؟ / شو بتعملي؟
     heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?

@@ -1,5 +1,6 @@
 id: u02.l1
 type: intro
+titleHe: "מה שמך"
 newItems:
 - w.ismi
 - f.ana_ismi_X
@@ -155,4 +156,4 @@ exercises:
   target:
     ar: تشرّفنا
     heTranslit: תְשַׁרַּפְנַא
-  promptHe: 'אמרו: נעים מאוד'
+  promptHe: '{אמור|אמרי}: נעים מאוד'

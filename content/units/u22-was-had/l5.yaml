@@ -1,5 +1,6 @@
 id: u22.l5
 type: real_life
+titleHe: "איך היה ומה היה"
 newItems:
 - c.keef_kaan
 - c.kaan_endu
@@ -70,7 +71,7 @@ exercises:
   target:
     ar: كيف كان الشغل؟
     heTranslit: כִּיף כַּאן אִשֻּׁע'וֹל?
-  promptHe: "שאלו בקול: איך הייתה העבודה?"
+  promptHe: "{שאל|שאלי} בקול: איך הייתה העבודה?"
 - kind: listen_type
   audio:
     ar: كان هون دكّان زغير.
@@ -95,7 +96,7 @@ exercises:
       ar: آه، مبارح كنت في حيفا، وهلّق أنا في عكّا.
       heTranslit: אַהּ, מְבַּארֵח כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.
     userTask: speak
-    hintHe: אמרו שכן, שאתמול הייתם בחיפה ועכשיו אתם בעכו
+    hintHe: "{אמור|אמרי} שכן, שאתמול היית בחיפה ועכשיו {אתה|את} בעכו"
   - speaker: abu_samir
     text:
       ar: أهلا وسهلا! زمان كان هون دكّان زغير، وأنا كنت بشتغل فيه مع أبوي.
@@ -108,7 +109,7 @@ exercises:
       - ar: كنت بتشتغل
         he: היית עובד (כרגיל)
     userTask: tile_build
-    hintHe: שאלו אם הוא עבד כאן כל יום
+    hintHe: "{שאל|שאלי} אם הוא עבד כאן כל יום"
     distractors:
     - كانت
     - بشتغل
@@ -122,7 +123,7 @@ exercises:
       ar: كيف كان الشغل؟
       heTranslit: כִּיף כַּאן אִשֻּׁע'וֹל?
     userTask: speak
-    hintHe: שאלו איך הייתה העבודה
+    hintHe: "{שאל|שאלי} איך הייתה העבודה"
   - speaker: abu_samir
     text:
       ar: كان منيح، الحمد لله. كنت مبسوط.
@@ -132,7 +133,7 @@ exercises:
       ar: حلو! وهلّق وين الدكّان؟
       heTranslit: חִלוּ! וְהַלַּא וֵין אִדֻּכַּאן?
     userTask: speak
-    hintHe: אמרו שזה יפה ושאלו איפה החנות עכשיו
+    hintHe: "{אמור|אמרי} שזה יפה ו{שאל|שאלי} איפה החנות עכשיו"
   - speaker: abu_samir
     text:
       ar: هلّق ما في دكّان. هون قهوة. تفضّل! / هلّق ما في دكّان. هون قهوة. تفضّلي!
@@ -149,7 +150,7 @@ exercises:
       ar: شكرا! بدّي قهوة.
       heTranslit: שֻכְּרַן! בִּדִּי אַהְוֶה.
     userTask: speak
-    hintHe: תודה, ובקשו קפה
+    hintHe: תודה, ו{בקש|בקשי} קפה
 - kind: say_he_to_ar
   promptHe: פעם הייתה באר בכפר
   target:

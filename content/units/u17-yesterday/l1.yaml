@@ -1,5 +1,6 @@
 id: u17.l1
 type: intro
+titleHe: "אכלתי והלכתי"
 newItems:
 - f.shu_3milt_X
 - c.shu_3milt_mbareh
@@ -112,7 +113,7 @@ exercises:
   - رحت
   - مبارح
 - kind: speak
-  promptHe: "שאלו גבר: מה עשית אתמול?"
+  promptHe: "{שאל|שאלי} גבר: מה עשית אתמול?"
   target:
     ar: شو عملت مبارح؟
     heTranslit: שוּ עְמִלְת מְבַּארֵח?

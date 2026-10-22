@@ -63,6 +63,15 @@ describe('sayableSentence', () => {
     expect(s.situationHe).toBe('סמירה אומרת לך "תודה".');
   });
 
+  it('reads the singular, gendered prompts too (raw {m|f} or already resolved)', () => {
+    const raw = lesson([{ kind: 'speak', target: ar('نعيم'), promptHe: '{אמור|אמרי}: נעים מאוד' }]);
+    expect(sayableSentence(raw, {}, 'f')!.he).toBe('נעים מאוד');
+    const asked = lesson([{ kind: 'speak', target: ar('وين'), promptHe: 'שאלי את כרים: מאיפה אתה?' }]);
+    expect(sayableSentence(asked, {}, 'f')!.he).toBe('מאיפה אתה?');
+    const respond = lesson([{ kind: 'speak_respond', questionAudio: ar('س'), expected: [ar('جواب')], promptHe: 'סמירה אומרת לך "תודה". {ענה|עני}.' }]);
+    expect(sayableSentence(respond, {}, 'm')!.situationHe).toBe('סמירה אומרת לך "תודה".');
+  });
+
   it('never throws on a malformed lesson', () => {
     expect(sayableSentence({} as Lesson, {}, 'm')).toBeNull();
     expect(sayableSentence(lesson([{ kind: 'speak_respond', expected: [] } as never]), {}, 'm')).toBeNull();

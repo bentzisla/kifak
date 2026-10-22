@@ -1,6 +1,7 @@
 # TODO(native): "غالي كتير!" as an exclamation; "تمام" as a reply to a price; "وقدّيش" (و + قدّيش) spelled as one word.
 id: u06.l5
 type: real_life
+titleHe: "עשרים שקל"
 newItems:
   - w.tisi3ta3sh
   - w.ishreen
@@ -34,7 +35,7 @@ exercises:
     item: c.mish_ghali
   - kind: tip_card
     titleHe: "تفضّلي: פונים לשומעת, לא לדובר"
-    bodyHe: אבו סמיר הוא גבר, אבל הוא אומר לג'ודי تفضّلي, בנקבה, כי הפנייה מתאימה למי שהוא מדבר איתה ולא למי שמדבר. כשאתם פונים לגבר או לאישה, גם אתם בוחרים לפי המאזין.
+    bodyHe: אבו סמיר הוא גבר, אבל הוא אומר לג'ודי تفضّلي, בנקבה, כי הפנייה מתאימה למי שהוא מדבר איתה ולא למי שמדבר. כש{אתה|את} פונה לגבר או לאישה, גם {אתה בוחר|את בוחרת} לפי המאזין.
     examples:
       - ar: تفضّلي يا جودي
         heTranslit: תְפַצַּ'לִי יַא ג'וּדִי
@@ -45,7 +46,7 @@ exercises:
           ar: قدّيش القهوة؟
           heTranslit: אַדֵּיש אִלְאַהְוֶה?
         userTask: speak
-        hintHe: 'שאלו כמה עולה הקפה'
+        hintHe: '{שאל|שאלי} כמה עולה הקפה'
       - speaker: abu_samir
         text:
           ar: القهوة خمسة شيكل.
@@ -55,7 +56,7 @@ exercises:
           ar: وقدّيش العصير؟
           heTranslit: וּאַדֵּיש אִלְעַצִיר?
         userTask: tile_build
-        hintHe: 'שאלו: ובכמה המיץ?'
+        hintHe: '{שאל|שאלי}: ובכמה המיץ?'
         distractors:
           - القهوة
           - شيكل
@@ -69,7 +70,7 @@ exercises:
           ar: غالي!
           heTranslit: ע'ַאלִי!
         userTask: speak
-        hintHe: 'הגיבו שזה יקר'
+        hintHe: '{הגב|הגיבי} שזה יקר'
       - speaker: abu_samir
         text:
           ar: لأ، مش غالي! تفضّل. / لأ، مش غالي! تفضّلي.
@@ -86,7 +87,7 @@ exercises:
           ar: شكرا كتير.
           heTranslit: שֻכְּרַן כְּתִיר.
         userTask: select
-        hintHe: 'הודו: תודה רבה'
+        hintHe: '{הודה|הודי}: תודה רבה'
         options:
           - ar: شكرا كتير.
             heTranslit: שֻכְּרַן כְּתִיר.
@@ -104,7 +105,7 @@ exercises:
         heTranslit: ע'ַאלִי!
       - ar: غالي كتير!
         heTranslit: ע'ַאלִי כְּתִיר!
-    promptHe: המוכר אומר שהמיץ עולה שמונה עשר שקלים. הגיבו שזה יקר.
+    promptHe: המוכר אומר שהמיץ עולה שמונה עשר שקלים. {הגב|הגיבי} שזה יקר.
   - kind: speak_respond
     questionAudio:
       ar: القهوة خمسة شيكل.
@@ -114,7 +115,7 @@ exercises:
         heTranslit: מִש ע'ַאלִי
       - ar: تمام
         heTranslit: תַמַאם
-    promptHe: הקפה עולה חמישה שקלים. הגיבו שזה לא יקר.
+    promptHe: הקפה עולה חמישה שקלים. {הגב|הגיבי} שזה לא יקר.
     explainHe: 'מש + תואר = שלילה: مش غالي = "לא יקר".'
   - kind: speak_respond
     questionAudio:
@@ -132,7 +133,7 @@ exercises:
         heTranslit: אַהּ, עִנְדִי עִשְׁרִין שֵיכֶּל
       - ar: عندي عشرين شيكل
         heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
-    promptHe: שואלים אם יש לך כסף. ענו שיש לך עשרים שקלים.
+    promptHe: שואלים אם יש לך כסף. {ענה|עני} שיש לך עשרים שקלים.
   - kind: tile_build
     promptHe: כמה עולה הקפה?
     answer:

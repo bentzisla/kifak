@@ -1,5 +1,6 @@
 id: u24.l2
 type: frame
+titleHe: "למה ובשביל מה"
 newItems:
 - w.3ashaan
 - f.3ashaan_X
@@ -100,7 +101,7 @@ exercises:
   target:
     ar: رحت عشان أشوف أخوي.
     heTranslit: רֻחְת עַשַּׁאן אַשׁוּף אַח'וּי.
-  promptHe: "אמרו בקול: הלכתי כדי לראות את אחי."
+  promptHe: "{אמור|אמרי} בקול: הלכתי כדי לראות את אחי."
 - kind: speak_respond
   questionAudio:
     ar: ليش رحت عند الدكتور؟ / ليش رحتي عند الدكتور؟
@@ -121,7 +122,7 @@ exercises:
     heTranslit: רֻחְת לַאַנּוּ עִנְדִי סֻח'וּנֶה.
   - ar: عشان عندي سخونة.
     heTranslit: עַשַּׁאן עִנְדִי סֻח'וּנֶה.
-  promptHe: שואלים אתכם למה הלכתם לרופא. ענו בקול שיש לכם חום.
+  promptHe: שואלים אותך למה הלכת לרופא. {ענה|עני} בקול שיש לך חום.
 - kind: listen_type
   audio: c.3ashaan_artah
   answers:

@@ -102,7 +102,7 @@ describe('isCorrectRunMilestone', () => {
 describe('correctRunTitle', () => {
   it('has fixed titles for 3, 5 and 10 and a generic one after', () => {
     expect(correctRunTitle(3)).toBe('שלוש ברצף!');
-    expect(correctRunTitle(5)).toBe('חמש ברצף, אש! 🔥');
+    expect(correctRunTitle(5)).toBe('חמש ברצף!');
     expect(correctRunTitle(10)).toBe('עשר ברצף, אין עליך!');
     expect(correctRunTitle(15)).toBe('15 ברצף!');
     expect(correctRunTitle(20)).toBe('20 ברצף!');

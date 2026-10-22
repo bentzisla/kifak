@@ -9,7 +9,7 @@ describe('failureOf', () => {
     const e = new ApiRequestError('client', 400, 'invalid_name');
     expect(failureOf(e)).toBe('name_invalid');
     expect(actionErrorText('name_invalid')).toBe(copy.nameInvalid);
-    expect(copy.nameInvalid).toBe('בשם צריך להיות לפחות אות או ספרה אחת. נסו שם אחר.');
+    expect(copy.nameInvalid).toBe('בשם צריך להיות לפחות אות או ספרה אחת. {נסה|נסי} שם אחר.');
   });
 
   it('keeps the other client codes as they were', () => {

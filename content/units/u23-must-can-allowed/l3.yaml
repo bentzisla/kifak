@@ -1,5 +1,6 @@
 id: u23.l3
 type: frame
+titleHe: "אפשר להיכנס"
 newItems:
 - w.mumkin
 - f.mumkin_X
@@ -105,7 +106,7 @@ exercises:
   - מַסְמוּח אַאכוֹל הוֹן
 - kind: speak
   target: *a1
-  promptHe: "שאלו בקול: אפשר שאבוא מחר?"
+  promptHe: "{שאל|שאלי} בקול: אפשר שאבוא מחר?"
 - kind: speak_respond
   questionAudio: *a2
   expected:
@@ -115,13 +116,13 @@ exercises:
     heTranslit: הַלַּא מִש מַסְמוּח.
   - ar: لأ، مش مسموح هلّق.
     heTranslit: לַאא, מִש מַסְמוּח הַלַּא.
-  promptHe: שואלים אם אפשר להיכנס. ענו בקול שעכשיו לא מותר.
+  promptHe: שואלים אם אפשר להיכנס. {ענה|עני} בקול שעכשיו לא מותר.
 - kind: listen_type
   audio: c.mumkin_adkhul
   answers:
   - ممكن أدخل
 - kind: what_would_you_say
-  situationHe: רוצים לשאול אם מותר לאכול כאן.
+  situationHe: "{אתה|את} רוצה לשאול אם מותר לאכול כאן."
   options:
   - *a3
   - ar: مش مسموح آكل هون.

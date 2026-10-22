@@ -1,5 +1,6 @@
 id: u15.l1
 type: intro
+titleHe: "עונים לטלפון"
 newItems:
 - c.alo
 - c.meen_ma3i
@@ -130,7 +131,7 @@ exercises:
   answer: 0
   explainHe: "{ar:المفتاح معي} = המפתח אצלי. {ar:مين معي؟} היא השאלה, לא התשובה."
 - kind: tile_build
-  promptHe: "שאלו בטלפון: מי על הקו?"
+  promptHe: "{שאל|שאלי} בטלפון: מי על הקו?"
   answer:
     ar: مين معي؟
     heTranslit: מִין מַעִי?
@@ -139,7 +140,7 @@ exercises:
   - لحظة
   - نمرة
 - kind: speak
-  promptHe: "ענו לטלפון: הלו?"
+  promptHe: "{ענה|עני} לטלפון: הלו?"
   target:
     ar: ألو؟
     heTranslit: אַלוֹ?

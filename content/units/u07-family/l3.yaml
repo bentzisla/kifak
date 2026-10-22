@@ -1,6 +1,7 @@
 # TODO(native): ولاد = "children" including girls (spec Q3); ابني spelling/pronunciation ibni.
 id: u07.l3
 type: listening
+titleHe: "ילדים וסבים"
 newItems:
   - w.wlad
   - c.endak_wlad
@@ -129,4 +130,4 @@ exercises:
         heTranslit: אַהּ, עִנְדִי וְלַאד
       - ar: لأ، ما عندي ولاد
         heTranslit: לַאא, מַא עִנְדִי וְלַאד
-    promptHe: אבו סמיר שואל אם יש לך ילדים. ענו (כן או לא).
+    promptHe: אבו סמיר שואל אם יש לך ילדים. {ענה|עני} (כן או לא).

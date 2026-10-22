@@ -16,7 +16,7 @@ export const copy = {
   } as Record<string, string>,
   tipShow: 'להציג את הטקסט של הטיפ',
   tipHide: 'להסתיר את הטקסט של הטיפ',
-  noteLabel: 'רוצים להוסיף משהו? (לא חובה)',
+  noteLabel: 'עוד משהו? (לא חובה)',
   notePlaceholder: 'מה קרה?',
   noteCounter: (n: number, max: number) => `${n}/${max}`,
   sentExercise: 'יישלחו: השאלה, התשובה שלך, מספר הגרסה והזמן',
@@ -28,5 +28,5 @@ export const copy = {
   later: 'הדיווח יישלח כשיהיה חיבור',
   failed: 'לא הצלחנו לשמור את הדיווח',
   settingsRow: 'דיווח על בעיה',
-  settingsNote: 'הדיווח הוא על המסך שהייתם בו לפני שנכנסתם לפרופיל.',
+  settingsNote: 'הדיווח הוא על המסך שהיית בו לפני הפרופיל.',
 };

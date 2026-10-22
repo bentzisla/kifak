@@ -367,7 +367,7 @@ describe('updateDisplayName', () => {
       expect(nameErrorText(result)).toMatch(/[֐-׿]/); // Hebrew
       expect(nameErrorText(result)).not.toMatch(/«|»/); // no « »
     }
-    expect(nameErrorText('invalid')).toBe('בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. נסו שם אחר.');
+    expect(nameErrorText('invalid')).toBe('בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. {נסה|נסי} שם אחר.');
     expect(nameErrorText('ok')).toBeNull();
     for (const r of ['network', 'server', 'expired'] as const) expect(nameErrorText(r)).toBeTruthy();
   });

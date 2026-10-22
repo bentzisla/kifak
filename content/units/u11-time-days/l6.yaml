@@ -6,6 +6,7 @@
 # TODO(native): בסיכום (speak_respond) אין "بيجي" (הוא בא), כי לא נלמד עד u13: הסיכום נאמר עם "الموعد" ו"عنده" — מספיק טבעי?
 id: u11.l6
 type: story
+titleHe: "קפה מחר בשלוש"
 newItems: []
 reviewItems:
 - c.ahlen
@@ -187,7 +188,7 @@ exercises:
   questionAudio:
     ar: إيمتى الموعد؟
     heTranslit: אֵימְתַא אִלְמַוְעֵד?
-  promptHe: "ענו במשפט אחד: מתי הפגישה? (הפגישה ביום…)"
+  promptHe: "{ענה|עני} במשפט אחד: מתי הפגישה? (הפגישה ביום…)"
   expected:
   - ar: الموعد يوم السبت.
     heTranslit: אִלְמַוְעֵד יוֹם אִסַּבְּת.

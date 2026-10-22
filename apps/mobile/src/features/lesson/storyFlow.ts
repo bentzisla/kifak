@@ -61,9 +61,9 @@ export function solveOpen(lines: readonly Line[], flow: StoryFlow): StoryFlow {
   return { shown: reply ? Math.max(flow.shown, line + 1) : flow.shown, open: null, solved };
 }
 
-/** The fixed bottom button: "מתחילים" on the opening card, disabled while a check is open, "המשך" otherwise. */
+/** The fixed bottom button: "התחלה" on the opening card, disabled while a check is open, "המשך" otherwise. */
 export function bottomButton(started: boolean, open: boolean): { label: string; disabled: boolean } {
-  if (!started) return { label: 'מתחילים', disabled: false };
+  if (!started) return { label: 'התחלה', disabled: false };
   return { label: 'המשך', disabled: open };
 }
 

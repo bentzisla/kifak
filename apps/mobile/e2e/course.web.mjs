@@ -112,7 +112,7 @@ async function playLesson(lesson) {
           if (ex.kind === 'listen_select' && !hintChecked && (await p.locator('[data-testid="listen-show-text"]:visible').count())) {
             await click('listen-show-text');
             await pause();
-            if (!(await p.getByText('התשובה תיחשב כקשה', { exact: false }).first().isVisible().catch(() => false))) {
+            if (!(await p.getByText('המילים יחזרו מוקדם יותר', { exact: false }).first().isVisible().catch(() => false))) {
               throw new Error('listen_select hint did not show the text');
             }
             hintChecked = true;
@@ -146,7 +146,7 @@ async function playLesson(lesson) {
         case 'type_ar': case 'listen_type': {
           const ans = ex.kind === 'type_ar' && ex.answersByGender?.[G] ? ex.answersByGender[G][0] : ex.answers[0];
           const inp = p.getByTestId('typing-input');
-          if ((await inp.getAttribute('placeholder')) !== 'כתבו בערבית') { await click('mode-toggle'); }
+          if ((await inp.getAttribute('placeholder')) !== 'הקלדה בערבית') { await click('mode-toggle'); }
           await p.getByTestId('typing-input').fill(ans); await pause(); await click('check'); break;
         }
         case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;

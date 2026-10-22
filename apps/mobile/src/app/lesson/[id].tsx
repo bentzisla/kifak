@@ -26,7 +26,7 @@ export default function LessonRoute() {
         <AppText variant="heH2" style={{ textAlign: 'center', marginTop: 80 }}>
           השיעור לא נמצא
         </AppText>
-        <Button title="חזרה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
+        <Button title="אחורה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
       </Screen>
     );
   }

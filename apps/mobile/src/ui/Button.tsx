@@ -7,6 +7,8 @@ import {
   View,
   GestureResponderEvent,
 } from 'react-native';
+import { heG } from '@app/core';
+import { useAppStore } from '@/data';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -93,6 +95,8 @@ export function Button({
   ...props
 }: ButtonProps) {
   const { theme } = useTheme();
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  if (title.includes('|')) title = heG(title, gender ?? 'm');
   const config = sizeConfig[size];
   const colors = variantColors[variant];
   const pressedRef = useRef(false);

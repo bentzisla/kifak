@@ -5,6 +5,7 @@
 # TODO(native): ב-speak_respond: אין ביחידה "לא אכל" בגוף שלישי (لسّا ما أكل), לכן נבחר ما في أكل بالبيت.
 id: u19.l6
 type: story
+titleHe: "אין כלום בחנות"
 newItems: []
 reviewItems:
   - w.dukkan
@@ -184,7 +185,7 @@ exercises:
     questionAudio:
       ar: شو صار مع كريم؟
       heTranslit: שוּ צַאר מַע כַּרִים?
-    promptHe: "ענו במשפט אחד: מה קרה עם כרים? (כרים לא…)"
+    promptHe: "{ענה|עני} במשפט אחד: מה קרה עם כרים? (כרים לא…)"
     expected:
       - ar: كريم ما راح على الشغل.
         heTranslit: כַּרִים מַא רַאח עַלַא אִשֻּׁע'וֹל.

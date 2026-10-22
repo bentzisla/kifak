@@ -1,6 +1,7 @@
 # TODO(native): "كريم عنده شاحن" / "سميرة عندها جوّال" — word order (name + عند-pronoun) natural? Fill-gap uses the same pattern.
 id: u04.l4
 type: grammar
+titleHe: "אצלו ואצלה"
 newItems:
 - w.endu
 - w.endha
@@ -151,9 +152,9 @@ exercises:
     heTranslit: בִּדִּי שַאי, לַו סַמַחְתּ
   - ar: بدّي شاي
     heTranslit: בִּדִּי שַאי
-  promptHe: 'ביקשת קפה, ואבו סמיר אומר: "ما في قهوة، في شاي". בקשו תה.'
+  promptHe: 'ביקשת קפה, ואבו סמיר אומר: "ما في قهوة، في شاي". {בקש|בקשי} תה.'
 - kind: speak
   target:
     ar: عندها جوّال
     heTranslit: עִנְדְהַא ג'ַוַּאל
-  promptHe: 'אמרו: יש לה נייד'
+  promptHe: '{אמור|אמרי}: יש לה נייד'

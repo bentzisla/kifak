@@ -194,7 +194,7 @@ export function SettingsScreen() {
               options={GOALS.map((n) => ({ value: n, label: String(n), testID: `settings-goal-${n}` }))}
             />
             <AppText testID="settings-goal-today" variant="heSmall" color="textSecondary">
-              {`היעד מתעדכן לפי קצב הלמידה שלכם בימים האחרונים. היעד היום: ${goalXp} XP`}
+              {`היעד מתעדכן לפי הקצב שלך בימים האחרונים. היום: ${goalXp} XP`}
             </AppText>
             <Divider />
             <SegmentedRow<ChallengeMode>
@@ -230,7 +230,7 @@ export function SettingsScreen() {
             <SwitchRow
               testID="settings-speech-check"
               title="בדיקת דיבור אוטומטית"
-              note="משתמשת בזיהוי הדיבור של הטלפון (ייתכן שצריך להוריד את חבילת השפה הערבית). אם לא עובד, אפשר לבדוק בעצמכם."
+              note="בזיהוי הדיבור של הטלפון. אם הוא לא עובד, אפשר לבדוק לבד."
               value={prefs.speechCheck}
               onChange={(v) => void updatePrefs({ speechCheck: v })}
             />
@@ -248,7 +248,7 @@ export function SettingsScreen() {
                 disabled={!!downloadNote}
                 onPress={() =>
                   void downloadArabicModel().then((r) =>
-                    setDownloadNote(r.startsWith('error') ? 'ההורדה לא הצליחה' : 'ההורדה התחילה. פתחו את האפליקציה מחדש בסיום.'),
+                    setDownloadNote(r.startsWith('error') ? 'ההורדה לא הצליחה' : 'ההורדה התחילה. {פתח|פתחי} את האפליקציה מחדש בסיום.'),
                   )
                 }
               />

@@ -1,5 +1,6 @@
 id: u03.l2
 type: frame
+titleHe: "עם סוכר וחלב"
 newItems:
 - f.biddak_X
 - c.shu_biddak
@@ -108,9 +109,9 @@ exercises:
   target:
     ar: شو بدّك؟
     heTranslit: שוּ בִּדַּכּ?
-  promptHe: 'שאלו את כרים: מה אתה רוצה?'
+  promptHe: '{שאל|שאלי} את כרים: מה אתה רוצה?'
 - kind: speak
   target:
     ar: بدِّك شي؟
     heTranslit: בִּדִּכּ שִי?
-  promptHe: 'שאלו את סמירה: את רוצה משהו?'
+  promptHe: '{שאל|שאלי} את סמירה: את רוצה משהו?'

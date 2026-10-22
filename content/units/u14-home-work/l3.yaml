@@ -1,5 +1,6 @@
 id: u14.l3
 type: grammar
+titleHe: "אצלי, איתי ועליי"
 newItems:
 - c.ma3i
 - c.ma3ak
@@ -91,7 +92,7 @@ exercises:
   - دفتر.
   - باب
 - kind: tile_build
-  promptHe: 'אמרו לכרים (גבר): המחברת שלך.'
+  promptHe: '{אמור|אמרי} לכרים (גבר): המחברת שלך.'
   answer:
     ar: الدفتر إلك.
     heTranslit: אִדַּפְתַר אִלַכּ.
@@ -100,7 +101,7 @@ exercises:
   - عليّ.
   - باب
 - kind: tile_build
-  promptHe: 'שאלו את סמירה (אישה): הנייד אצלך?'
+  promptHe: '{שאל|שאלי} את סמירה (אישה): הנייד אצלך?'
   answer:
     ar: الجوال معكِ؟
     heTranslit: אִלְגַ'וַּאל מַעִכּ?
@@ -114,7 +115,7 @@ exercises:
     ar: وين المفتاح؟
     heTranslit: וֵין אִלְמִפְתַאח?
 - kind: speak
-  promptHe: "אמרו בקול: המפתח אצלי."
+  promptHe: "{אמור|אמרי} בקול: המפתח אצלי."
   target:
     ar: المفتاح معي.
     heTranslit: אִלְמִפְתַאח מַעִי.

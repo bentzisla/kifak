@@ -69,7 +69,7 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
               />
             </GlossProvider>
           </ScrollView>
-          <Button title="הבנתי, ממשיכים" fullWidth testID="explanation-close" onPress={onClose} />
+          <Button title="המשך" fullWidth testID="explanation-close" onPress={onClose} />
         </View>
       </View>
     </Modal>

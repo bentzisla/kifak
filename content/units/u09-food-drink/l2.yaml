@@ -1,5 +1,6 @@
 id: u09.l2
 type: frame
+titleHe: "גבינה, אורז וחומוס"
 newItems:
 - w.jibne
 - w.bayd
@@ -124,7 +125,7 @@ exercises:
         ar: أنا جوعانة. بدّي آكل!
         heTranslit: אַנַא ג'וּעַאנֶה. בִּדִּי אַאכוֹל!
 - kind: speak
-  promptHe: "אמרו בקול: אני רוצה לשתות קפה עם חלב"
+  promptHe: "{אמור|אמרי} בקול: אני רוצה לשתות קפה עם חלב"
   target:
     ar: بدّي أشرب قهوة مع حليب
     heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיב

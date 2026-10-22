@@ -10,7 +10,7 @@ export const knowledgeTitle = (gender: Gender): string => heG('מה {אתה יו
 
 export const LEARNED_LABEL = 'מילים וביטויים שלמדת';
 export const SOLID_LABEL = 'יציבות בזיכרון';
-export const FADING_LABEL = 'מתחילות להישכח';
+export const FADING_LABEL = 'כדאי לרענן';
 
 /** Shown instead of the numbers before the first lesson. */
 export const NOTHING_LEARNED = 'אחרי השיעור הראשון יופיע כאן מה למדת.';
@@ -18,7 +18,7 @@ export const NOTHING_LEARNED = 'אחרי השיעור הראשון יופיע כ
 /** The hint under the numbers when something is fading: where to strengthen it. */
 export function fadingHint(fading: number): string | null {
   if (fading <= 0) return null;
-  return fading === 1 ? 'מילה אחת מתחילה להישכח: חזרה קצרה בתרגול תחזק אותה.' : `${fading} מילים מתחילות להישכח: חזרה קצרה בתרגול תחזק אותן.`;
+  return fading === 1 ? 'מילה אחת כדאי לרענן בתרגול.' : `${fading} מילים כדאי לרענן בתרגול.`;
 }
 
 /** "What you said aloud" over the last seven days. */
@@ -35,4 +35,4 @@ export function canDoCount(units: number): string {
 }
 
 export const PRACTICE_CALENDAR_TITLE = 'ימי תרגול';
-export const PRACTICE_CALENDAR_LEGEND = 'ריבוע מלא הוא יום שתרגלת בו. כמה דקות ברוב הימים עובדות טוב יותר מהרבה זמן ביום אחד.';
+export const PRACTICE_CALENDAR_LEGEND = 'ריבוע כהה יותר: יותר XP באותו יום.';

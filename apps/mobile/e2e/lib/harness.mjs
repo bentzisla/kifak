@@ -94,7 +94,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
 
   async function typeArabic(ans) {
     const inp = p.getByTestId('typing-input');
-    if ((await inp.getAttribute('placeholder')) !== 'כתבו בערבית') await click('mode-toggle');
+    if ((await inp.getAttribute('placeholder')) !== 'הקלדה בערבית') await click('mode-toggle');
     await p.getByTestId('typing-input').fill(ans); await pause(); await click('check');
   }
   async function tiles(text) {

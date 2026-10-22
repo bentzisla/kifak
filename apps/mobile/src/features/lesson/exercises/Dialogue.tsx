@@ -420,7 +420,7 @@ function Turn({
       ) : null}
       {result === 'skipped' ? (
         <AppText variant="heSmall" testID={`dialogue-skipped-${index}`} style={{ color: filled ? colors.onPrimaryFillMuted : colors.textSecondary }}>
-          דילגתם על הדיבור
+          {'דילגת על הדיבור'}
         </AppText>
       ) : null}
       {onReplay && !current ? (
@@ -487,7 +487,7 @@ function RetryNote() {
   const { theme } = useTheme();
   return (
     <AppText variant="heSmall" testID="dialogue-retry-note" style={{ color: theme.colors.error, textAlign: textAlignStart }}>
-      לא בדיוק. נסו שוב
+      {'לא בדיוק. {נסה|נסי} שוב'}
     </AppText>
   );
 }

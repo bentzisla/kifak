@@ -1,5 +1,6 @@
 id: u24.l1
 type: grammar
+titleHe: "קודם כול ובסוף"
 newItems:
 - g.connectors
 - c.awwal_shi
@@ -119,4 +120,4 @@ exercises:
   target:
     ar: أوّل شي أكلت
     heTranslit: אַוַּל שִי אַכַלְת
-  promptHe: "אמרו בקול: קודם כול אכלתי."
+  promptHe: "{אמור|אמרי} בקול: קודם כול אכלתי."

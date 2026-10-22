@@ -1,6 +1,7 @@
 # TODO(native): Dialogue: "أنا أبو سمير" as self-introduction with a kunya — natural, or should it be "أنا أبو سمير، صاحب المحل"-style? Kept as in spec.
 id: u02.l5
 type: real_life
+titleHe: "פגישה ראשונה"
 newItems:
 - w.mubarmij
 reviewItems:
@@ -79,7 +80,7 @@ exercises:
     heTranslit: מַע אִסַּלַאמֶה
   answer: 0
 - kind: what_would_you_say
-  situationHe: פוגשים אישה שאתם לא מכירים. שאלו אותה איך קוראים לה.
+  situationHe: "{אתה פוגש|את פוגשת} אישה ש{אתה לא מכיר|את לא מכירה}. {שאל|שאלי} אותה איך קוראים לה."
   explainHe: "שואלים אישה ב־ـِك: {ar:شو اسمِك؟}. אם כבר יודעים את שמה — אין צורך לשאול."
   options:
   - ar: أنا اسمي سميرة
@@ -125,7 +126,7 @@ exercises:
         heTranslit: אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב
 - kind: tile_build
   explainHe: "פונים לגבר ב־{ar:إنتَ}, ואחרי השאלה אפשר להוסיף את שמו עם {ar:يا}: {ar:يا كريم}. גם בלי השם התשובה נכונה."
-  promptHe: כרים הציג את עצמו. שאלו אותו מאיפה הוא
+  promptHe: כרים הציג את עצמו. {שאל|שאלי} אותו מאיפה הוא
   answer:
     ar: من وين إنتَ يا كريم؟
     heTranslit: מִן וֵין אִנְתַ יַא כַּרִים?
@@ -163,7 +164,7 @@ exercises:
       f:
         ar: أنا اسمي دانيالا
         heTranslit: אַנַא אִסְמִי דַּנְיַאלַה
-  promptHe: 'סמירה שואלת איך קוראים לך. ענו: קוראים לי ... (אפשר עם השם שלך)'
+  promptHe: 'סמירה שואלת איך קוראים לך. {ענה|עני}: קוראים לי ... (אפשר עם השם שלך)'
 - kind: speak_respond
   questionAudio:
     ar: من وين إنتَ؟ / من وين إنتِ؟
@@ -182,7 +183,7 @@ exercises:
     heTranslit: אַנַא מִן חֵיפַא
   - ar: أنا من القدس
     heTranslit: אַנַא מִן אִלְאֻדְס
-  promptHe: אבו סמיר שואל מאיפה {אתה|את}. ענו.
+  promptHe: אבו סמיר שואל מאיפה {אתה|את}. {ענה|עני}.
 - kind: say_he_to_ar
   promptHe: מה {שלומך|שלומך}?
   target:
@@ -202,7 +203,7 @@ exercises:
   expected:
   - ar: الشرف إلنا
     heTranslit: אִשַּׁרַף אִלְנַא
-  promptHe: מישהו אומר לך "תשרפנא". ענו.
+  promptHe: מישהו אומר לך "תשרפנא". {ענה|עני}.
 - kind: dialogue
   lines:
   - speaker: samira
@@ -228,7 +229,7 @@ exercises:
           ar: أهلين! أنا اسمي دانيالا. تشرّفنا.
           heTranslit: אַהְלֵין! אַנַא אִסְמִי דַּנְיַאלַה. תְשַׁרַּפְנַא.
     userTask: speak
-    hintHe: 'אמרו לסמירה שקוראים לכם {דניאל|דניאלה}, ושנעים לכם להכיר'
+    hintHe: '{אמור|אמרי} לסמירה שקוראים לך {דניאל|דניאלה}, ושנעים לך להכיר'
   - speaker: samira
     text:
       ar: الشرف إلنا! من وين إنتَ؟ / الشرف إلنا! من وين إنتِ؟
@@ -245,7 +246,7 @@ exercises:
       ar: أنا من تل أبيب. وإنتِ؟
       heTranslit: אַנַא מִן תֵּל אַבִּיב. וּאִנְתִ?
     userTask: tile_build
-    hintHe: 'אמרו שאתם מתל אביב, ושאלו אותה: ואת?'
+    hintHe: '{אמור|אמרי} ש{אתה|את} מתל אביב, ו{שאל|שאלי} אותה: ואת?'
     distractors:
     - القدس
     - حيفا
@@ -266,7 +267,7 @@ exercises:
           ar: وأنا كمان طالبة.
           heTranslit: וּאַנַא כַּמַאן טַאלִבֶה.
     userTask: speak
-    hintHe: 'אמרו שגם אתם {סטודנט|סטודנטית}'
+    hintHe: '{אמור|אמרי} שגם {אתה|את} {סטודנט|סטודנטית}'
   - speaker: samira
     text:
       ar: تمام!
@@ -276,7 +277,7 @@ exercises:
       ar: تشرّفنا يا سميرة!
       heTranslit: תְשַׁרַּפְנַא יַא סַמִירַה!
     userTask: select
-    hintHe: 'ענו לסמירה שנעים לכם להכיר'
+    hintHe: '{ענה|עני} לסמירה שנעים לך להכיר'
     options:
     - ar: مع السلامة يا سميرة!
       heTranslit: מַע אִסַּלַאמֶה יַא סַמִירַה!

@@ -96,8 +96,8 @@ describe('Continue with a review step', () => {
     expect(continueAction({ path: steps, state: { nextIndex: 1 }, sectionRefresh: refresh, reviewStep: review }).kind).toBe('refresh');
   });
   it('labels it in words', () => {
-    expect(continueLabel({ kind: 'review', unitId: 'u01', stepId: 'lesson:u01.l1', count: 12 })?.detail).toBe('12 מילים שדוהות');
-    expect(continueLabel({ kind: 'review', unitId: 'u01', stepId: 'lesson:u01.l1', count: 1 })?.detail).toBe('מילה אחת שדוהה');
+    expect(continueLabel({ kind: 'review', unitId: 'u01', stepId: 'lesson:u01.l1', count: 12 })?.detail).toBe('12 מילים לרענון');
+    expect(continueLabel({ kind: 'review', unitId: 'u01', stepId: 'lesson:u01.l1', count: 1 })?.detail).toBe('מילה אחת לרענון');
   });
   it('locks the current step while it stands, and never a replay', () => {
     expect(stepOpens({ kind: 'open' }, 1, 1, review)).toBe(false);

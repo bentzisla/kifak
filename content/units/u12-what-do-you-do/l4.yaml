@@ -1,5 +1,6 @@
 id: u12.l4
 type: grammar
+titleHe: "מה עושים עכשיו"
 newItems:
 - g.present_b
 - w.huwwe
@@ -121,7 +122,7 @@ exercises:
     ar: بسمع أغاني
     heTranslit: בִּסְמַע אַע'ַאנִי
 - kind: speak
-  promptHe: "אמרו: הוא כותב"
+  promptHe: "{אמור|אמרי}: הוא כותב"
   target:
     ar: هو بيكتب
     heTranslit: הֻוֶּה בִּיכְּתֻבּ

@@ -1,5 +1,6 @@
 id: u17.l3
 type: grammar
+titleHe: "כתב, כתבה וכתבנו"
 newItems:
 - g.past_sound
 - c.katab
@@ -96,7 +97,7 @@ exercises:
   - إيميل
   - برنامج
 - kind: speak
-  promptHe: "אמרו בקול: הם כתבו."
+  promptHe: "{אמור|אמרי} בקול: הם כתבו."
   target:
     ar: هم كتبوا
     heTranslit: הֻמֶּה כַּתַבּוּ

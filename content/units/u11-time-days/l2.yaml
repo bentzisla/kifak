@@ -1,5 +1,6 @@
 id: u11.l2
 type: frame
+titleHe: "היום, מחר ואתמול"
 newItems:
 - w.elyom
 - w.bukra
@@ -113,7 +114,7 @@ exercises:
       heTranslit: אִטּ'ֻהְר
     he: בצהריים
 - kind: speak
-  promptHe: "אמרו בקול: אני כאן בלילה"
+  promptHe: "{אמור|אמרי} בקול: אני כאן בלילה"
   target:
     ar: أنا هون الليل
     heTranslit: אַנַא הוֹן אִלֵּיל

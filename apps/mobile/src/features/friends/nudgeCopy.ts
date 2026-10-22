@@ -69,7 +69,7 @@ export const nudgeCopy = {
   // Friends settings.
   settingsSection: 'עידודים',
   settingTitle: 'לקבל עידודים מחברים',
-  settingNote: 'עידוד הוא הודעה קצרה מחבר שעוקב אחריכם בחזרה, כשעוד לא למדתם היום.',
+  settingNote: 'הודעה קצרה מחבר, ביום שעוד לא למדת בו.',
   customSettingTitle: 'הודעה משלך בעידוד',
   customUnlocked: 'אפשר לכתוב הודעה משלך',
 } as const;

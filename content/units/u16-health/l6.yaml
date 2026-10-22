@@ -4,6 +4,7 @@
 # TODO(native): بعد المدرسة! — תשובה קצרה של סמירה ("אחרי בית הספר!") טבעית, או נדרש משפט שלם?
 id: u16.l6
 type: story
+titleHe: "סמירה בודקת"
 newItems: []
 reviewItems:
   - w.fi
@@ -37,7 +38,7 @@ reviewItems:
   - w.laa
 exercises:
   - kind: story
-    titleHe: ג'ודי חולה? בואו נראה
+    titleHe: ג'ודי חולה? {בוא|בואי} נראה
     sceneHe: ג'ודי נשארת בחדר שלה ואומרת שהיא חולה. סמירה, הסטודנטית לסיעוד, בודקת אותה.
     lines:
       - speaker: narrator
@@ -162,7 +163,7 @@ exercises:
     questionAudio:
       ar: جودي مريضة؟
       heTranslit: ג'וּדִי מַרִיצַ'ה?
-    promptHe: "ענו במשפט אחד: ג'ודי חולה? (ג'ודי לא…)"
+    promptHe: "{ענה|עני} במשפט אחד: ג'ודי חולה? (ג'ודי לא…)"
     expected:
       - ar: جودي مش مريضة.
         heTranslit: ג'וּדִי מִש מַרִיצַ'ה.

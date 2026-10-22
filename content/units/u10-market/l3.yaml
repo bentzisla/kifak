@@ -1,5 +1,6 @@
 id: u10.l3
 type: listening
+titleHe: "להתמקח על מחיר"
 newItems:
 - w.arkhas
 - c.fi_arkhas
@@ -90,7 +91,7 @@ exercises:
     ar: أعطيني حبّة ليمون.
     heTranslit: אַעְטִינִי חַבֵּה לֵימוּן.
 - kind: speak
-  promptHe: "אמרו בקול: יש יותר זול?"
+  promptHe: "{אמור|אמרי} בקול: יש יותר זול?"
   target:
     ar: في أرخص؟
     heTranslit: פִי אַרְחַ'צ?
@@ -98,7 +99,7 @@ exercises:
   questionAudio:
     ar: الخيار عشرة شيكل.
     heTranslit: אִלְחִ'יַאר עַשְׁרַה שֵיכֶּל.
-  promptHe: שמעתם מחיר. אמרו שזה יקר ושאלו אם יש יותר זול.
+  promptHe: שמעת מחיר. {אמור|אמרי} שזה יקר ו{שאל|שאלי} אם יש יותר זול.
   expected:
   - ar: غالي! في أرخص؟
     heTranslit: ע'ַאלִי! פִי אַרְחַ'צ?

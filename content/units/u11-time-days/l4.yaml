@@ -1,5 +1,6 @@
 id: u11.l4
 type: grammar
+titleHe: "שישי ושבת"
 newItems:
 - w.eljum3a
 - w.elsabt
@@ -94,7 +95,7 @@ exercises:
   - وحدة
   - الجمعة
 - kind: speak
-  promptHe: "אמרו בקול: אני אבוא בשלוש"
+  promptHe: "{אמור|אמרי} בקול: אני אבוא בשלוש"
   target:
     ar: رح أجي الساعة ثلاثة
     heTranslit: רַח אַגִ'י אִסַּאעַה תַלַאתֶה

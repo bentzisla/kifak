@@ -1,5 +1,6 @@
 id: u11.l3
 type: listening
+titleHe: "ימי השבוע"
 newItems:
 - w.yom
 - f.yom_X
@@ -98,7 +99,7 @@ exercises:
     ar: إيمتى؟ هلّق!
     heTranslit: אֵימְתַא? הַלַּא!
 - kind: speak
-  promptHe: "אמרו בקול: יום שלישי"
+  promptHe: "{אמור|אמרי} בקול: יום שלישי"
   target:
     ar: يوم التلات
     heTranslit: יוֹם אִתְּלַאת
@@ -106,7 +107,7 @@ exercises:
   questionAudio:
     ar: إيمتى؟
     heTranslit: אֵימְתַא?
-  promptHe: "ענו: יום חמישי"
+  promptHe: "{ענה|עני}: יום חמישי"
   expected:
   - ar: يوم الخميس
     heTranslit: יוֹם אִלְח'ַמִיס

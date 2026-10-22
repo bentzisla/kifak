@@ -4,6 +4,7 @@
 # TODO(native): ב-speak_respond: גוף שלישי עבר של طبخ ו-أكل (طبخ, أكل) לפי היחידה; هي/היא לא נדרשת כאן.
 id: u17.l6
 type: story
+titleHe: "סמירה רעבה במשרד"
 newItems: []
 reviewItems:
   - c.sabah_elkheer
@@ -170,7 +171,7 @@ exercises:
     questionAudio:
       ar: شو عمل كريم مبارح؟
       heTranslit: שוּ עִמִל כַּרִים מְבַּארֵח?
-    promptHe: "ענו במשפט אחד: מה כרים עשה אתמול? (כרים…)"
+    promptHe: "{ענה|עני} במשפט אחד: מה כרים עשה אתמול? (כרים…)"
     expected:
       - ar: كريم اشتغل وطبخ.
         heTranslit: כַּרִים אִשְׁתַעַ'ל וְטַבַּח'.

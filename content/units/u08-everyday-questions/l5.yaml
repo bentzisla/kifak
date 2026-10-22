@@ -2,6 +2,7 @@
 # Note: the dialogue uses هون (U05) and اسمو / اسمها (U07) as plain text, as written in the unit spec; they are not referenced as lexicon items here.
 id: u08.l5
 type: real_life
+titleHe: "איך אומרים בערבית"
 newItems:
 - c.keef_btool
 reviewItems:
@@ -128,7 +129,7 @@ exercises:
     heTranslit: תַמַאם, אִלְחַמְדִלְלַה
   - ar: الحمد لله
     heTranslit: אִלְחַמְדִלְלַה
-  promptHe: סמירה שואלת מה נשמע. ענו בקצרה.
+  promptHe: סמירה שואלת מה נשמע. {ענה|עני} בקצרה.
 - kind: speak_respond
   questionAudio:
     ar: شو هاد؟
@@ -136,7 +137,7 @@ exercises:
   expected:
   - ar: هاد شاي
     heTranslit: הַאד שַאי
-  promptHe: ג'ודי מצביעה על הכוס שלך ושואלת מה זה. ענו שזה תה.
+  promptHe: ג'ודי מצביעה על הכוס שלך ושואלת מה זה. {ענה|עני} שזה תה.
 - kind: speak_respond
   questionAudio:
     ar: شو بتعمل؟ / شو بتعملي؟
@@ -151,7 +152,7 @@ exercises:
   expected:
   - ar: بدّي قهوة
     heTranslit: בִּדִּי אַהְוֶה
-  promptHe: כרים שואל מה {אתה|את} עושה. ענו שאתם רוצים קפה.
+  promptHe: כרים שואל מה {אתה|את} עושה. {ענה|עני} ש{אתה|את} רוצה קפה.
 - kind: dialogue
   lines:
   - speaker: samira
@@ -163,7 +164,7 @@ exercises:
       ar: أهلين! الحمد لله. شو بتعملي هون يا سميرة؟
       heTranslit: אַהְלֵין! אִלְחַמְדִלְלַה. שוּ בְתִעְמְלִי הוֹן יַא סַמִירַה?
     userTask: speak
-    hintHe: 'ענו לסמירה שאתם בסדר, ברוך השם, ושאלו מה היא עושה כאן'
+    hintHe: '{ענה|עני} לסמירה ש{אתה|את} בסדר, ברוך השם, ו{שאל|שאלי} מה היא עושה כאן'
   - speaker: samira
     text:
       ar: أنا هون لأنّو بدّي قهوة. وإنتَ؟ شو بتعمل؟ / أنا هون لأنّو بدّي قهوة. وإنتِ؟ شو بتعملي؟
@@ -180,7 +181,7 @@ exercises:
       ar: أنا كمان بدّي قهوة هلّق!
       heTranslit: אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!
     userTask: tile_build
-    hintHe: 'אמרו שגם אתם רוצים קפה עכשיו'
+    hintHe: '{אמור|אמרי} שגם {אתה|את} רוצה קפה עכשיו'
     distractors:
     - ليش
     - مين
@@ -195,7 +196,7 @@ exercises:
       ar: مين هاي يا سميرة؟
       heTranslit: מִין הַאי יַא סַמִירַה?
     userTask: speak
-    hintHe: 'שאלו את סמירה מי זאת (ג׳ודי ליד השולחן)'
+    hintHe: '{שאל|שאלי} את סמירה מי זאת (ג׳ודי ליד השולחן)'
   - speaker: samira
     text:
       ar: اسمها جودي!

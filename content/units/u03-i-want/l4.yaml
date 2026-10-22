@@ -1,5 +1,6 @@
 id: u03.l4
 type: grammar
+titleHe: "מי רוצה מה"
 newItems:
 - g.bidd_pronoun
 - w.biddo
@@ -136,4 +137,4 @@ exercises:
   target:
     ar: بدّي قهوة، ما بدّي سكّر
     heTranslit: בִּדִּי אַהְוֶה, מַא בִּדִּי סֻכַּר
-  promptHe: 'אמרו: אני רוצה קפה ולא רוצה סוכר'
+  promptHe: '{אמור|אמרי}: אני רוצה קפה ולא רוצה סוכר'

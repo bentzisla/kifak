@@ -2,6 +2,7 @@
 # TODO(native): arVocalized الخَيْر keeps the diphthong ay; spoken form is xēr (translit ח'ֵיר). Confirm how the vocalized form should be shown.
 id: u01.l3
 type: listening
+titleHe: "בוקר טוב וערב טוב"
 newItems:
 - c.sabah_elkheer
 - c.sabah_ennoor
@@ -127,7 +128,7 @@ exercises:
   questionAudio: *id004
   expected:
   - *id003
-  promptHe: מישהו אומר לך "בוקר טוב". ענו.
+  promptHe: מישהו אומר לך "בוקר טוב". {ענה|עני}.
 - kind: speak_respond
   questionAudio:
     ar: كيفك؟
@@ -151,4 +152,4 @@ exercises:
       f:
         ar: منيحة، الحمد لله
         heTranslit: מְנִיחַה, אִלְחַמְדִלְלַה
-  promptHe: שואלים אתכם מה שלומכם. ענו.
+  promptHe: שואלים אותך מה שלומך. {ענה|עני}.

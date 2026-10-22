@@ -1,5 +1,6 @@
 id: u13.l5
 type: real_life
+titleHe: "לבקש מהנהג"
 newItems:
 - w.tazkara
 - w.sawwaq
@@ -98,7 +99,7 @@ exercises:
           ar: أنا رايحة على الناصرة.
           heTranslit: אַנַא רַאיְחַה עַלַא אִנַּאצְרַה.
     userTask: speak
-    hintHe: אמרו שאתם הולכים לנצרת
+    hintHe: "{אמור|אמרי} ש{אתה הולך|את הולכת} לנצרת"
   - speaker: karim
     text:
       ar: بالباص؟ المحطّة مش بعيد.
@@ -108,7 +109,7 @@ exercises:
       ar: كيف بوصل للمحطّة؟
       heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
     userTask: tile_build
-    hintHe: שאלו איך מגיעים לתחנה
+    hintHe: "{שאל|שאלי} איך מגיעים לתחנה"
     distractors:
     - وين رايح
     - حافلة
@@ -122,7 +123,7 @@ exercises:
       ar: يسلمو. مع السلامة!
       heTranslit: יִסְלַמוּ. מַע אִסַּלַאמֶה!
     userTask: speak
-    hintHe: הודו והיפרדו
+    hintHe: "{הודה|הודי} ו{היפרד|היפרדי}"
 - kind: tile_build
   promptHe: נהג המונית בסדר.
   answer:
@@ -138,7 +139,7 @@ exercises:
     ar: يلّا نروح.
     heTranslit: יַלַּא נְרוּח.
 - kind: what_would_you_say
-  situationHe: כרים נוהג. בקשו ממנו לעצור כאן, בנימוס.
+  situationHe: כרים נוהג. {בקש|בקשי} ממנו לעצור כאן, בנימוס.
   options:
   - ar: وقّف هون، لو سمحت.
     heTranslit: וַאְאֵף הוֹן, לַו סַמַחְתּ.

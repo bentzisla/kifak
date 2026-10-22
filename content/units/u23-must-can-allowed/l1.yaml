@@ -1,5 +1,6 @@
 id: u23.l1
 type: grammar
+titleHe: "צריך ללכת"
 newItems:
 - g.modal_verb
 - w.laazem
@@ -133,7 +134,7 @@ exercises:
   - هون
 - kind: speak
   target: *a2
-  promptHe: "אמרו בקול: אני {צריך|צריכה} ללכת."
+  promptHe: "{אמור|אמרי} בקול: אני {צריך|צריכה} ללכת."
 - kind: what_would_you_say
   situationHe: שואלים אם {אתה צריך|את צריכה} לחכות, ו{אתה|את} רוצה לומר שאין צורך.
   options:

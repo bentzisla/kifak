@@ -1,5 +1,6 @@
 id: u19.l4
 type: frame
+titleHe: "עוד לא הלכתי"
 newItems:
 - c.lissa
 - f.lissa_ma_X
@@ -105,7 +106,7 @@ exercises:
   - رحت
   - إجا
 - kind: speak
-  promptHe: "אמרו בקול: עוד לא אכלתי."
+  promptHe: "{אמור|אמרי} בקול: עוד לא אכלתי."
   target: *a1
 - kind: speak_respond
   questionAudio:
@@ -118,7 +119,7 @@ exercises:
       f:
         ar: أكلتي؟
         heTranslit: אַכַלְתִי?
-  promptHe: שואלים אתכם אם אכלתם, ועוד לא אכלתם. ענו.
+  promptHe: שואלים אותך אם אכלת, ועוד לא אכלת. {ענה|עני}.
   expected:
   - ar: لسّا ما أكلت.
     heTranslit: לִסַּא מַא אַכַלְת.
@@ -133,7 +134,7 @@ exercises:
   - ar: مش رح أروح على الشغل.
     heTranslit: מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
 - kind: what_would_you_say
-  situationHe: שואלים אתכם "ישנת?" ועוד לא ישנתם. ענו במילה אחת.
+  situationHe: שואלים אותך "ישנת?" ועוד לא ישנת. {ענה|עני} במילה אחת.
   options:
   - ar: نمت
     heTranslit: נִמְת

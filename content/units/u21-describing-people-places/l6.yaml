@@ -4,6 +4,7 @@
 # TODO(native): شو شكلها؟ על דירה — טבעי, או מצופה كيف هي?
 id: u21.l6
 type: story
+titleHe: "דירה עם מרפסת"
 newItems: []
 reviewItems:
 - c.ahlen
@@ -157,7 +158,7 @@ exercises:
   questionAudio:
     ar: شو شكلها؟
     heTranslit: שוּ שַכְּלְהַא?
-  promptHe: "ענו במשפט אחד: איך הדירה נראית? (הדירה…)"
+  promptHe: "{ענה|עני} במשפט אחד: איך הדירה נראית? (הדירה…)"
   expected:
   - ar: الشقة جديدة.
     heTranslit: אִשַּׁאַּה ג'דִידֶה.

@@ -6,6 +6,7 @@
 # TODO(native): סיפור בהווה בלבד, בלי עבר ("وصلت") — נשמע טבעי?
 id: u13.l6
 type: story
+titleHe: "כרים ממהר לתחנה"
 newItems: []
 reviewItems:
 - c.ahlen
@@ -201,7 +202,7 @@ exercises:
   questionAudio:
     ar: وين رايح كريم؟
     heTranslit: וֵין רַאיֵח כַּרִים?
-  promptHe: "ענו במשפט אחד: לאן כרים נוסע? (כרים נוסע ל…)"
+  promptHe: "{ענה|עני} במשפט אחד: לאן כרים נוסע? (כרים נוסע ל…)"
   expected:
   - ar: كريم رايح على المحطّة.
     heTranslit: כַּרִים רַאיֵח עַלַא אִלְמַחַטַּה.

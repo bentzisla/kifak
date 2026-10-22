@@ -1,5 +1,6 @@
 id: u24.l3
 type: frame
+titleHe: "כשבאתי, כשהלכתי"
 newItems:
 - w.lamma
 - f.lamma_X
@@ -117,7 +118,7 @@ exercises:
   target:
     ar: لمّا رحت على البحر، سبحت.
     heTranslit: לַמַּא רֻחְת עַלַא אִלְבַּחְר, סַבַּחְת.
-  promptHe: "אמרו בקול: כשהלכתי לים, שחיתי."
+  promptHe: "{אמור|אמרי} בקול: כשהלכתי לים, שחיתי."
 - kind: speak_respond
   questionAudio:
     ar: شو عملت لمّا جيت على البيت؟ / شو عملتي لمّا جيتي على البيت؟
@@ -140,7 +141,7 @@ exercises:
     heTranslit: אַנַא נִמְת.
   - ar: أكلت وبعدين نمت.
     heTranslit: אַכַלְת וּבַּעְדֵין נִמְת.
-  promptHe: שואלים אתכם מה עשיתם כשהגעתם הביתה. ענו בקול שישנתם.
+  promptHe: שואלים אותך מה עשית כשהגעת הביתה. {ענה|עני} בקול שישנת.
 - kind: listen_type
   audio: c.lamma_jiit
   answers:

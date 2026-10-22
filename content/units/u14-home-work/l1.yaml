@@ -1,5 +1,6 @@
 id: u14.l1
 type: intro
+titleHe: "חדרים בבית"
 newItems:
 - w.matbakh
 - w.ghurfe
@@ -112,7 +113,7 @@ exercises:
   - صالون
   - باب
 - kind: speak
-  promptHe: "אמרו בקול: איפה בית הספר?"
+  promptHe: "{אמור|אמרי} בקול: איפה בית הספר?"
   target:
     ar: وين المدرسة؟
     heTranslit: וֵין אִלְמַדְרַסֶה?
