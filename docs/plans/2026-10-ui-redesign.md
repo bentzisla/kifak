@@ -422,6 +422,10 @@ Open (D8): Samira's moods, "talking" for the others, the native check.
 chose E2: the story reads like a messaging app in the app's own look (white and sea bubbles, both faces and names at the
 start of a run, the newest line's play and slow buttons, checks as a white card). See screens/lesson-player.md §J.
 
+**Dialogue as a chat, 1.9.56** (2026-10-22): the same chat for the dialogue exercise, approved on the canvas: you on the other side
+in the sea bubble with no face (as in any chat), the characters with face and name, your turn as a dashed bubble with the hint
+and its tool in a card, "… מקליד" in the header and as a bubble. See screens/lesson-player.md §H.
+
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes
 "כמעט שם", which reads as "almost" (R3); a gendered `match_pairs` card shows both Arabic forms (`أَهْلا فيكَ / فيكِ`)
