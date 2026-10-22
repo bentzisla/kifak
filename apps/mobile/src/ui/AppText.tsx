@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, TextProps, StyleSheet } from 'react-native';
-import { splitRich } from '@app/core';
+import { heG, splitRich } from '@app/core';
+import { useAppStore } from '@/data';
 import { hasInlineArabic, inlineArabicFontSize, lineHeightWithInlineArabic } from './inlineArabic';
 import { useTheme } from './theme';
 import { fonts, type } from './tokens';
@@ -28,6 +29,9 @@ export function AppText({
   ...props
 }: AppTextProps) {
   const { theme } = useTheme();
+  // Learner-gendered copy (`{תוכל|תוכלי}`) resolves here, so every screen can write it inline.
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  if (typeof children === 'string' && children.includes('|')) children = heG(children, gender ?? 'm');
   const typeStyle = type[variant as TypeVariant];
   const textColor = theme.colors[color as keyof typeof theme.colors] ?? theme.colors.text;
 

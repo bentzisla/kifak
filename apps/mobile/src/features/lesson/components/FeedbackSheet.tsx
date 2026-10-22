@@ -74,7 +74,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
           ? correctRunTitle(correctRun)
           : CORRECT_TITLES[attempts % CORRECT_TITLES.length]!
         : v === 'almost'
-          ? 'כמעט! שימו לב לכתיב'
+          ? 'כמעט. {שים|שימי} לב לכתיב'
           : WRONG_TITLES[attempts % WRONG_TITLES.length]!;
 
   useEffect(() => {
@@ -153,7 +153,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         {hints && hints.length > 0 ? (
           <View testID="feedback-hints" style={[styles.explain, { backgroundColor: c.surface }]}>
             <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
-              {hints.length === 1 ? 'רמז שקיבלתם' : 'רמזים שקיבלתם'} (יחזרו לתרגול מוקדם יותר)
+              {hints.length === 1 ? 'רמז שקיבלת' : 'רמזים שקיבלת'} (יחזרו לתרגול מוקדם יותר)
             </AppText>
             {hints.map((h, i) => (
               <View key={`${h.ar}-${i}`} style={styles.hintRow}>

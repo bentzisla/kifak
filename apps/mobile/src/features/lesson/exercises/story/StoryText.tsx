@@ -98,13 +98,13 @@ export function StoryText({
         <Pressable
           testID="translit-reveal"
           accessibilityRole="button"
-          accessibilityLabel="הצג תעתיק"
+          accessibilityLabel="הצגת התעתיק"
           hitSlop={12}
           onPress={fade.reveal}
           style={{ paddingVertical: space.s2, alignSelf: align === 'center' ? 'center' : alignStart }}
         >
           <AppText variant="heCaption" color={onFill ? 'onPrimaryFill' : 'primary'} style={{ textDecorationLine: 'underline' }}>
-            הצג תעתיק
+            הצגת התעתיק
           </AppText>
         </Pressable>
       ) : null}

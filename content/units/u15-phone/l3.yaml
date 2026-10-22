@@ -1,5 +1,6 @@
 id: u15.l3
 type: listening
+titleHe: "שולחים בוואטסאפ"
 newItems:
 - c.ib3atli
 - f.ib3atli_X
@@ -59,7 +60,7 @@ exercises:
   - ابعتلي الصورة.
   - ابعتلي الصورة
 - kind: tile_build
-  promptHe: בקשו מכרים (גבר) לשלוח את המספר.
+  promptHe: "{בקש|בקשי} מכרים (גבר) לשלוח את המספר."
   answer:
     ar: ابعتلي النمرة.
     heTranslit: אִבְּעַתְלִי אִנֻּמְרַה.
@@ -68,7 +69,7 @@ exercises:
   - صوت
   - رسالة
 - kind: tile_build
-  promptHe: בקשו מכרים (גבר) לשלוח את ההודעה.
+  promptHe: "{בקש|בקשי} מכרים (גבר) לשלוח את ההודעה."
   answer:
     ar: ابعتلي الرسالة.
     heTranslit: אִבְּעַתְלִי אִרִּסַאלֶה.
@@ -77,7 +78,7 @@ exercises:
   - صورة
   - صوت
 - kind: tile_build
-  promptHe: בקשו מכרים (גבר) לענות לטלפון.
+  promptHe: "{בקש|בקשי} מכרים (גבר) לענות לטלפון."
   answer:
     ar: ردّ على التلفون.
     heTranslit: רֻדּ עַלַא אִתִּלִפוֹן.
@@ -92,7 +93,7 @@ exercises:
     ar: بحكيك بعدين.
     heTranslit: בַּחְכִּיכּ בַּעְדֵין.
 - kind: speak
-  promptHe: "בקשו מכרים (גבר): תשלח לי את התמונה."
+  promptHe: "{בקש|בקשי} מכרים (גבר): תשלח לי את התמונה."
   target:
     ar: ابعتلي الصورة.
     heTranslit: אִבְּעַתְלִי אִצּוּרַה.
@@ -105,7 +106,7 @@ exercises:
   questionAudio:
     ar: الخطّ مشغول.
     heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
-  promptHe: הקו תפוס. בקשו מכרים (גבר) להתקשר אליכם.
+  promptHe: הקו תפוס. {בקש|בקשי} מכרים (גבר) להתקשר אליך.
   expected:
   - ar: رنّ عليّ.
     heTranslit: רִנּ עַלַיּ.

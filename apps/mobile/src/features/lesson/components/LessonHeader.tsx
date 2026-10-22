@@ -1,12 +1,13 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Icon, ProgressBar, space } from '@/ui';
+import { Icon, ProgressBar, space } from '@/ui';
 
 import { rowFromRight } from './layout';
 
 /**
- * Top bar: close icon at the start (right) edge, an optional "last explanation" lightbulb, lesson ProgressBar filling the
- * rest, and at the end the count of graded exercises done ("3/14"; hidden when the lesson has none).
+ * Top bar: close icon at the start (right) edge, an optional "last explanation" lightbulb, and the lesson ProgressBar
+ * filling the rest. No "3/14" counter: it counted graded exercises while the bar counts every card, so the two disagreed
+ * (vibe-coded audit, finding 12; open-items I28). `done`/`total` stay as the screen reader's value.
  */
 export function LessonHeader({
   ratio,
@@ -31,15 +32,13 @@ export function LessonHeader({
           <Icon name="lightbulb" size={26} color="textSecondary" />
         </Pressable>
       ) : null}
-      <View style={styles.bar} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(ratio * 100) }}>
+      <View
+        style={styles.bar}
+        accessibilityRole="progressbar"
+        accessibilityValue={total > 0 ? { min: 0, max: total, now: done, text: `${done} \u05DE\u05EA\u05D5\u05DA ${total}` } : { min: 0, max: 100, now: Math.round(ratio * 100) }}
+      >
         <ProgressBar ratio={ratio} variant="lesson" />
       </View>
-      {/* LRM on both sides keeps "3/14" in this order inside the RTL row. */}
-      {total > 0 ? (
-        <AppText variant="heCaption" color="textSecondary" testID="lesson-counter" style={styles.counter}>
-          {`\u200E${done}/${total}\u200E`}
-        </AppText>
-      ) : null}
     </View>
   );
 }
@@ -47,6 +46,5 @@ export function LessonHeader({
 const styles = StyleSheet.create({
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, height: 56, paddingHorizontal: space.gutter },
   close: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  bar: { flex: 1 },
-  counter: { minWidth: 40, textAlign: 'center', fontVariant: ['tabular-nums'] },
+  bar: { flex: 1, marginEnd: space.s2 },
 });

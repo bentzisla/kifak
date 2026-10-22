@@ -191,12 +191,12 @@ export default function OnboardingScreen() {
       <View style={{ gap: theme.space.s3, paddingVertical: theme.space.s4 }}>
         {failed && (
           <AppText testID="onb-error" variant="heSmall" color="error" style={{ textAlign: "center" }}>
-            לא הצלחנו לשמור את ההגדרות. נסו שוב.
+            {'לא הצלחנו לשמור את ההגדרות. {נסה|נסי} שוב.'}
           </AppText>
         )}
         <Button
           testID="onb-next"
-          title={last ? "יוצאים לדרך" : "המשך"}
+          title={last ? "התחלה" : "המשך"}
           onPress={next}
           disabled={!canNext}
           loading={busy}
@@ -205,7 +205,7 @@ export default function OnboardingScreen() {
         {step > 0 && (
           <Button
             testID="onb-back"
-            title="חזרה"
+            title="אחורה"
             variant="ghost"
             onPress={() => setStep((s) => s - 1)}
             fullWidth

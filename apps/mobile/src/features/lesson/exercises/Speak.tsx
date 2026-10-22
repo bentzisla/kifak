@@ -22,7 +22,7 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
   useAutoPlayOnce(exercise.target);
   return (
     <View style={styles.wrap}>
-      <Prompt glossable={exercise.promptHe !== undefined}>{exercise.promptHe ?? 'אמרו בקול'}</Prompt>
+      <Prompt glossable={exercise.promptHe !== undefined}>{exercise.promptHe ?? '{אמור|אמרי} בקול'}</Prompt>
       <Card variant="raised" style={styles.card}>
         <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size="XL" glossable />
         {meaning ? (
@@ -96,7 +96,7 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
     <View style={styles.wrap}>
       <Card variant="raised" style={styles.questionCard} testID="question-card">
         <AppText variant="heCaption" color="textSecondary" accessibilityRole="header">
-          מה שמעתם? שואלים אתכם
+          {'מה שמעת? שואלים אותך'}
         </AppText>
         <View style={styles.question}>
           <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.questionAudio)} testID="audio" label="השמעת השאלה" />
@@ -114,11 +114,11 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
       ) : (
         !disabled && (
           <Button
-            title="הצגת תשובה"
+            title="הצגת התשובה"
             variant="secondary"
             size="sm"
             testID="show-answer"
-            accessibilityHint="מציג את התשובה המוצעת. עדיף קודם לנסות לענות בעצמכם"
+            accessibilityHint="מציג את התשובה המוצעת"
             onPress={() => setRevealed(true)}
           />
         )

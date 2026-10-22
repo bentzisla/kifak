@@ -65,7 +65,7 @@ export default function CheckpointRoute() {
         <AppText variant="heH2" style={{ textAlign: 'center', marginTop: 80 }}>
           נקודת הביקורת לא נמצאה
         </AppText>
-        <Button title="חזרה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn'))} />
+        <Button title="אחורה" onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn'))} />
       </Screen>
     );
   }
@@ -80,21 +80,28 @@ export default function CheckpointRoute() {
         <AppText variant="heH1" testID="checkpoint-title">{`נקודת ביקורת: ${unit.titleHe}`}</AppText>
         {testOut ? (
           <AppText variant="heBody" color="textSecondary" testID="checkpoint-testout-note">
-            מי שעובר, השיעורים שנשארו ביחידה מסומנים כהושלמו.
+            {'{אם תעבור|אם תעברי}, השיעורים שנשארו ביחידה יסומנו כהושלמו.'}
           </AppText>
         ) : null}
         <Card variant="soft" style={{ gap: theme.space.s2 }}>
           <AppText variant="heBody" testID="checkpoint-prompt">{unit.checkpoint.promptHe}</AppText>
         </Card>
-        <View style={{ gap: theme.space.s3 }} testID="checkpoint-rubric">
-          <AppText variant="heH3">מה בודקים</AppText>
+        {/* Plain rows with hairlines: a typed "☐" looked like a box to tick (vibe-coded audit, finding 13). */}
+        <View testID="checkpoint-rubric">
+          <AppText variant="heH3" style={{ marginBottom: theme.space.s2 }}>{'מה {תצטרך|תצטרכי} להגיד'}</AppText>
           {unit.checkpoint.rubricHe.map((r, i) => (
-            <AppText key={i} variant="heBody">{`☐ ${r}`}</AppText>
+            <AppText
+              key={i}
+              variant="heBody"
+              style={{ paddingVertical: theme.space.s3, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: theme.colors.border }}
+            >
+              {r}
+            </AppText>
           ))}
         </View>
-        <Button testID="checkpoint-start" title="מתחילים" onPress={() => setStarted(true)} fullWidth />
+        <Button testID="checkpoint-start" title="התחלה" onPress={() => setStarted(true)} fullWidth />
         <Button
-          title="חזרה"
+          title="אחורה"
           variant="secondary"
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn'))}
           fullWidth

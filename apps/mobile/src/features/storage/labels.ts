@@ -43,7 +43,7 @@ export function getStatusLabel(status: UnitContentStatus): string {
     return size ? `לא במכשיר · ${size}` : 'לא במכשיר';
   }
   if (status.state === 'failed') {
-    return status.reason === 'verify' ? 'הקובץ שירד לא עבר בדיקה, ולכן לא השתמשנו בו. נסו שוב.' : 'ההורדה נכשלה. נסו שוב.';
+    return status.reason === 'verify' ? 'הקובץ שירד לא עבר בדיקה. {נסה|נסי} שוב.' : 'ההורדה נכשלה. {נסה|נסי} שוב.';
   }
   return '';
 }

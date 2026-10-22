@@ -1,5 +1,6 @@
 id: u21.l3
 type: frame
+titleHe: "אדום, כחול וירוק"
 newItems:
 - w.lawn
 - f.lawno_X
@@ -73,7 +74,7 @@ exercises:
   meaningHe: הדלת לא שחורה, הצבע שלה ירוק
   explainHe: "המילה {ar:لون} היא זכר, ולכן הצבע שאחריה נשאר בזכר: {ar:أخضر}."
 - kind: speak
-  promptHe: "אמרו בקול: המכונית אדומה."
+  promptHe: "{אמור|אמרי} בקול: המכונית אדומה."
   target:
     ar: السيّارة حمرا.
     heTranslit: אִסַּיַּארַה חַמְרַא.
@@ -92,7 +93,7 @@ exercises:
   expected:
   - ar: لونها أزرق.
     heTranslit: לוֹנְהַא אַזְרַא.
-  promptHe: שואלים מה הצבע שלה (של המכונית). ענו שהצבע שלה כחול.
+  promptHe: שואלים מה הצבע שלה (של המכונית). {ענה|עני} שהצבע שלה כחול.
 - kind: listen_select
   prompt:
     ar: البيت أزرق، والباب أسود.

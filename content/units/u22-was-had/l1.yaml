@@ -1,5 +1,6 @@
 id: u22.l1
 type: grammar
+titleHe: "הוא היה, היא הייתה"
 newItems:
 - g.kaan_past
 - f.kunt_X
@@ -145,9 +146,9 @@ exercises:
   - مبارح
 - kind: speak
   target: *a4
-  promptHe: "אמרו בקול: הייתי בחיפה."
+  promptHe: "{אמור|אמרי} בקול: הייתי בחיפה."
 - kind: what_would_you_say
-  situationHe: 'רוצים לומר: "אתמול {הייתי עייף|הייתי עייפה}". מה אומרים?'
+  situationHe: '{אתה|את} רוצה לומר: "אתמול {הייתי עייף|הייתי עייפה}". מה אומרים?'
   options:
   - ar: كنت تعبان مبارح. / كنت تعبانة مبارح.
     heTranslit: כֻּנְת תַּעְבַּאן מְבַּארֵח. / כֻּנְת תַּעְבַּאנֶה מְבַּארֵח.

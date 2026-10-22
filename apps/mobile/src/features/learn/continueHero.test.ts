@@ -14,32 +14,28 @@ describe('heroMinutes', () => {
 });
 
 describe('heroTitle', () => {
-  it('names a lesson by its number and type', () => {
-    expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { refresh: false, lessonType: 'intro' })).toBe('שיעור 3 · מילים חדשות');
-    expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { refresh: false })).toBe('שיעור 3');
-  });
-  it('names a story lesson "סיפור" by its type, not by its number, and does not repeat it', () => {
+  it('names a lesson by its own title, else by its number', () => {
+    expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { lessonType: 'intro', lessonTitle: 'בבית הקפה' })).toBe('בבית הקפה');
+    expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { refresh: false, lessonType: 'intro' })).toBe('שיעור 3');
     expect(heroTitle({ kind: 'lesson', lessonId: 'u10.l6' }, { lessonType: 'story' })).toBe('סיפור');
-    // A lesson numbered 6 that is not a story keeps its number.
-    expect(heroTitle({ kind: 'lesson', lessonId: 'u10.l6' }, { lessonType: 'real_life' })).toBe('שיעור 6 · מהחיים');
   });
   it('names the other steps, and the refresh wins over the path action', () => {
-    expect(heroTitle({ kind: 'checkpoint', unitId: 'u01' }, { refresh: false })).toBe('אתגר דיבור');
-    expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { refresh: true })).toBe('רענון סוף הסקשן');
+    expect(heroTitle({ kind: 'checkpoint', unitId: 'u01' }, { refresh: false })).toBe('נקודת ביקורת');
+    expect(heroTitle({ kind: 'lesson', lessonId: 'u01.l3' }, { refresh: true })).toBe('רענון סוף החלק');
     // The gate decides in core (ADR 0009 §3): Continue's own action is the refresh.
-    expect(heroTitle({ kind: 'refresh', sectionId: 1, count: 12 })).toBe('רענון סוף הסקשן');
+    expect(heroTitle({ kind: 'refresh', sectionId: 1, count: 12 })).toBe('רענון סוף החלק');
   });
 });
 
 describe('heroSubtitle', () => {
-  it('joins the unit and the minutes', () => {
-    expect(heroSubtitle('lesson', { unitNumber: 2 })).toBe('יחידה 2 · כ-5 דק׳');
-    expect(heroSubtitle('checkpoint', { unitNumber: 2 })).toBe('יחידה 2 · כ-8 דק׳');
+  it('says what comes and how long it takes, in one phrase', () => {
+    expect(heroSubtitle('lesson', {})).toBe('השיעור הבא, כ-5 דקות');
+    expect(heroSubtitle('checkpoint', {})).toBe('סוף היחידה, כ-8 דקות');
   });
-  it('is just the minutes without a unit, and a refresh shows its word count', () => {
-    expect(heroSubtitle('refresh', {})).toBe('כ-3 דק׳');
-    expect(heroSubtitle('refresh', { refreshCount: 1 })).toBe('מילה אחת שלא תרגלתם מזמן · כ-3 דק׳');
-    expect(heroSubtitle('refresh', { refreshCount: 12 })).toBe('12 מילים שלא תרגלתם מזמן · כ-3 דק׳');
+  it('a refresh names its word count', () => {
+    expect(heroSubtitle('refresh', {})).toBe('כ-3 דקות');
+    expect(heroSubtitle('refresh', { refreshCount: 1 })).toBe('מילה אחת לרענון, כ-3 דקות');
+    expect(heroSubtitle('refresh', { refreshCount: 12 })).toBe('12 מילים לרענון, כ-3 דקות');
   });
 });
 
@@ -51,16 +47,13 @@ describe('ringState', () => {
 });
 
 describe('waitingLine (ADR 0016 §3)', () => {
-  it('names the due items, then the step Continue starts', () => {
-    expect(waitingLine('lesson', 12)).toBe('12 מילים לחזרה בתרגול, ואז השיעור הבא');
-    expect(waitingLine('lesson', 1)).toBe('מילה אחת לחזרה בתרגול, ואז השיעור הבא');
-    expect(waitingLine('checkpoint', 3)).toBe('3 מילים לחזרה בתרגול, ואז אתגר הדיבור');
-    expect(waitingLine('refresh', 2)).toBe('2 מילים לחזרה בתרגול, ואז רענון סוף הסקשן');
+  it('names the items waiting in Practice', () => {
+    expect(waitingLine('lesson', 12)).toBe('12 מילים מחכות לחזרה בתרגול');
+    expect(waitingLine('checkpoint', 1)).toBe('מילה אחת מחכה לחזרה בתרגול');
   });
 
-  it('with nothing due names only the next step, and nothing when the path is finished', () => {
-    expect(waitingLine('lesson', 0)).toBe('אין מילים לחזרה, ממשיכים לשיעור הבא');
-    expect(waitingLine('checkpoint', 0)).toBe('אין מילים לחזרה, ממשיכים לאתגר הדיבור');
+  it('says nothing when nothing is due or the path is finished', () => {
+    expect(waitingLine('lesson', 0)).toBeNull();
     expect(waitingLine('finished', 5)).toBeNull();
   });
 });

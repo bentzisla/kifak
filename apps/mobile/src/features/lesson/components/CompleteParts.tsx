@@ -8,31 +8,11 @@ import { AppText, Button, Card, Icon, useTheme } from '@/ui';
 
 /** The four challenge skills in the learner's words (ADR 0008 §4). */
 export const SKILL_LABEL_HE: Record<Skill, string> = {
-  recognition: 'זיהוי',
-  production: 'הפקה',
-  listening: 'הקשבה',
-  speaking: 'דיבור',
+  recognition: 'להבין',
+  production: 'להגיד',
+  listening: 'לשמוע',
+  speaking: 'לדבר',
 };
-
-/** "מילים שהתחזקו": the words this session graded good or easy (ADR 0008 §7), the first of the honest learning numbers. */
-export function StrengthenedStat({ count }: { count: number }) {
-  const { theme } = useTheme();
-  return (
-    <View
-      style={{
-        alignItems: 'center',
-        paddingVertical: theme.space.s2,
-      }}
-    >
-      <AppText variant="heNumber" color="primary" testID="complete-strengthened" style={{ textAlign: 'center' }}>
-        {String(count)}
-      </AppText>
-      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
-        מילים שהתחזקו
-      </AppText>
-    </View>
-  );
-}
 
 /** One "האתגר עלה: <skill>" chip for every skill whose challenge level went up this session (levels going down stay quiet). */
 export function LevelUpChips({ changes }: { changes: readonly LevelChange[] }) {
@@ -59,7 +39,7 @@ export function LevelUpChips({ changes }: { changes: readonly LevelChange[] }) {
         >
           <Icon name="fast" size={16} color="onPrimarySoft" />
           <AppText variant="heSmall" style={{ color: c.onPrimarySoft }}>
-            {`האתגר עלה: ${SKILL_LABEL_HE[ch.skill]}`}
+            {`תרגילים קשים יותר: ${SKILL_LABEL_HE[ch.skill]}`}
           </AppText>
         </View>
       ))}
@@ -106,7 +86,7 @@ export function CheckpointRetryButtons({
 
   return (
     <View style={{ gap: 12, alignSelf: 'stretch' }}>
-      {canReview ? <Button testID="checkpoint-review" title="חזרה ממוקדת" fullWidth disabled={!armed || busy} onPress={() => void startReview()} /> : null}
+      {canReview ? <Button testID="checkpoint-review" title="חזרה" fullWidth disabled={!armed || busy} onPress={() => void startReview()} /> : null}
       {unitId ? (
         <Button
           testID={testOut ? 'testout-retry' : 'checkpoint-retry'}
@@ -133,7 +113,7 @@ export function CheckpointRetryButtons({
 export function testOutTargetHe(target: TestOutOffer['target']): string {
   return target.kind === 'checkpoint'
     ? 'לנקודת הביקורת של היחידה'
-    : `למבחן קצר של היחידה (${UNIT_TEST_SIZE} תרגילים, צריך ${Math.round(UNIT_TEST_PASS_SCORE * 100)}%)`;
+    : 'למבחן קצר של היחידה';
 }
 
 /** "N שיעורים סומנו כהושלמו", with the Hebrew singular for one. */
@@ -159,7 +139,7 @@ export function TestOutOfferCard({ offer, armed }: { offer: TestOutOffer; armed:
         היחידה הזאת נראית קלה
       </AppText>
       <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="testout-offer-body">
-        {`אפשר לקפוץ קדימה: ${testOutTargetHe(offer.target)}. מי שעובר, השיעורים שנשארו ביחידה מסומנים כהושלמו.`}
+        {`אפשר לקפוץ קדימה: ${testOutTargetHe(offer.target)}.`}
       </AppText>
       <Button testID="testout-accept" title="לקפוץ קדימה" fullWidth disabled={!armed} onPress={accept} />
     </Card>

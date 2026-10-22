@@ -65,7 +65,7 @@ export function ResetProgress() {
               </>
             ) : (
               <>
-                <AppText variant="heH3">בטוחים לגמרי?</AppText>
+                <AppText variant="heH3">{'{בטוח|בטוחה} לגמרי?'}</AppText>
                 <AppText color="textSecondary">אי אפשר לשחזר את ההתקדמות אחרי האיפוס.</AppText>
                 <Button
                   testID="reset-confirm"

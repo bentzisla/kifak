@@ -1,5 +1,6 @@
 id: u17.l5
 type: real_life
+titleHe: "שחיתי ושתיתי"
 newItems:
 - c.fataht
 - c.sabht
@@ -57,7 +58,7 @@ exercises:
       ar: مبارح الصبح اشتغلت. وأكلت حمص.
       heTranslit: מְבַּארֵח אִצֻּבְּח אִשְׁתַעַ'לְת. וְאַכַלְת חֻמֻּצ.
     userTask: speak
-    hintHe: אמרו שאתמול בבוקר עבדתם, ואכלתם חומוס
+    hintHe: "{אמור|אמרי} שאתמול בבוקר עבדת, ואכלת חומוס"
   - speaker: samira
     text:
       ar: منيح! الجمعة اللي فاتت شو عملت؟ / منيح! الجمعة اللي فاتت شو عملتي؟
@@ -74,7 +75,7 @@ exercises:
       ar: رحت على البيت. وكتبت إيميل.
       heTranslit: רֻחְת עַלַא אִלְבֵּית. וּכַּתַבְּת אִימֵיל.
     userTask: speak
-    hintHe: אמרו שהלכתם הביתה, וכתבתם אימייל
+    hintHe: "{אמור|אמרי} שהלכת הביתה, וכתבת אימייל"
   - speaker: samira
     text:
       ar: شو طبخت؟ / شو طبختي؟
@@ -91,7 +92,7 @@ exercises:
       ar: طبخت غدا. وشربت قهوة.
       heTranslit: טַבַּחְ'ת ע'ַדַא. וְשְׁרִבְּת אַהְוֶה.
     userTask: speak
-    hintHe: אמרו שבישלתם צהריים, ושתיתם קפה
+    hintHe: "{אמור|אמרי} שבישלת צהריים, ושתית קפה"
   - speaker: samira
     text:
       ar: تمام. إحنا أكلنا سوا.
@@ -101,7 +102,7 @@ exercises:
       ar: قبل شوي لعبت رياضة. وسمعت أغاني.
       heTranslit: אַבְּל שְוַיּ לְעִבְּת רִיַאצַ'ה. וְסְמִעְת אַע'ַאנִי.
     userTask: tile_build
-    hintHe: אמרו שלפני רגע שיחקתם ספורט, ושמעתם שירים
+    hintHe: "{אמור|אמרי} שלפני רגע שיחקת ספורט, ושמעת שירים"
     distractors:
     - أكلت
     - كتبت
@@ -115,7 +116,7 @@ exercises:
       ar: يسلمو! مع السلامة.
       heTranslit: יִסְלַמוּ! מַע אִסַּלַאמֶה.
     userTask: speak
-    hintHe: הודו והיפרדו
+    hintHe: "{הודה|הודי} ו{היפרד|היפרדי}"
 - kind: tile_build
   promptHe: לפני רגע שתיתי קפה
   answer:
@@ -145,7 +146,7 @@ exercises:
     ar: كريم أكل حمص
     heTranslit: כַּרִים אַכַל חֻמֻּצ
 - kind: what_would_you_say
-  situationHe: רוצים לומר שפתחתם את הדלת.
+  situationHe: "{אתה|את} רוצה לומר שפתחת את הדלת."
   options:
   - ar: كريم فتح الباب
     heTranslit: כַּרִים פַתַח אִלְבַּאבּ

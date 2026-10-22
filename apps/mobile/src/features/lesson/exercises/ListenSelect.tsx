@@ -23,7 +23,7 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
   const textShown = !!promptText && (!!result || !!gloss?.hinted);
   return (
     <View style={styles.wrap}>
-      <Prompt>מה שמעתם?</Prompt>
+      <Prompt>מה שמעת?</Prompt>
       <View style={styles.audio}>
         <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.prompt)} testID="audio" />
         {hideSlowAudio ? null : (

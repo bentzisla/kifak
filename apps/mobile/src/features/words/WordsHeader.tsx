@@ -2,21 +2,21 @@ import { Pressable, TextInput, View } from 'react-native';
 
 import { AppText, Icon, useTheme } from '@/ui';
 
-/** "‹ חזרה" link at the top of the words screen. */
+/** "‹ אחורה" link at the top of the words screen. */
 export function BackLink({ onPress, testID = 'words-back' }: { onPress: () => void; testID?: string }) {
   const { theme } = useTheme();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel="חזרה"
+      accessibilityLabel="אחורה"
       testID={testID}
       style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2, minHeight: 44 }}
     >
       <View style={{ transform: [{ rotate: '-90deg' }] }}>
         <Icon name="chevronDown" size={22} color="primary" />
       </View>
-      <AppText variant="heBodyStrong" color="primary">חזרה</AppText>
+      <AppText variant="heBodyStrong" color="primary">אחורה</AppText>
     </Pressable>
   );
 }

@@ -4,9 +4,11 @@ import { View } from 'react-native';
 import { useAppStore } from '@/data';
 import { AppText, Card, Icon, ProgressBar, useTheme } from '@/ui';
 
+import { streakMilestoneLine } from './streakMilestone';
+
 /**
- * Daily-goal progress summary: streak, today's XP against the goal, and a thin bar.
- * Lives on the profile screen only.
+ * The "today" block on Profile: the streak with the days to its next milestone, today's XP (the real number, never capped
+ * at the goal) and the daily goal bar. The one place on Profile for these numbers (vibe-coded audit, finding 5).
  */
 export function ProgressSummary() {
   const { theme } = useTheme();
@@ -14,32 +16,26 @@ export function ProgressSummary() {
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const goal = dailyGoalProgress(todayXp, goalXp);
-  const shown = Math.min(goal.done, goal.goal);
-  const remaining = goal.reached ? 'היעד היומי הושלם!' : `עוד ${goal.left} XP ליעד היומי`;
   return (
     <Card variant="flat" style={{ gap: theme.space.s3 }} testID="profile-progress">
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          columnGap: theme.space.s4,
-          rowGap: theme.space.s2,
-        }}
-      >
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: theme.space.s4, rowGap: theme.space.s2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
           <Icon name="flame" size={20} color="streak" />
-          <AppText variant="heBodyStrong" color="streakText" testID="streak-value">{`רצף: ${streak}`}</AppText>
+          <AppText variant="heBodyStrong" color="streakText" testID="streak-value" accessibilityLabel={`${streak} ימים ברצף`}>{`${streak} ימים ברצף`}</AppText>
         </View>
-        <AppText variant="heBodyStrong" testID="xp-value" style={{ flexShrink: 1 }}>
-          {`${shown}/${goal.goal} XP היום`}
+        <AppText variant="heBodyStrong" color="xpText" testID="xp-value" style={{ flexShrink: 1 }}>
+          {`${todayXp} XP היום`}
         </AppText>
       </View>
       <ProgressBar ratio={goal.fraction} variant="thin" />
-      <AppText variant="heBody" color="textSecondary">
-        {remaining}
-      </AppText>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: theme.space.s4 }}>
+        <AppText variant="heSmall" color="textSecondary">
+          {goal.reached ? 'היעד היומי הושלם' : `עוד ${goal.left} XP ליעד היומי`}
+        </AppText>
+        <AppText variant="heSmall" color="textSecondary" testID="streak-milestone">
+          {streakMilestoneLine(streak)}
+        </AppText>
+      </View>
     </Card>
   );
 }

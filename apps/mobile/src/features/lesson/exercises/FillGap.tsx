@@ -24,7 +24,7 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
 
   return (
     <View style={styles.wrap}>
-      <Prompt>השלימו את המשפט</Prompt>
+      <Prompt>{'{השלם|השלימי} את המשפט'}</Prompt>
       {/* A Hebrew word opens its Arabic in this sentence only as a hint that costs that item (ADR 0020 §5). */}
       {exercise.meaningHe ? (
         <Card variant="soft" testID="fill-gap-meaning">

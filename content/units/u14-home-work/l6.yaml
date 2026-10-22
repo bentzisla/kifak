@@ -7,6 +7,7 @@
 # TODO(native): الله يسلمك. سكّر الباب! — צירוף "בבקשה" ואז בקשה לסגור את הדלת טבעי? סיפור בהווה בלבד.
 id: u14.l6
 type: story
+titleHe: "איפה המפתח"
 newItems: []
 reviewItems:
 - c.maa_issalame
@@ -186,7 +187,7 @@ exercises:
   questionAudio:
     ar: وين المفتاح؟
     heTranslit: וֵין אִלְמִפְתַאח?
-  promptHe: "ענו במשפט אחד: איפה המפתח? (המפתח…)"
+  promptHe: "{ענה|עני} במשפט אחד: איפה המפתח? (המפתח…)"
   expected:
   - ar: المفتاح على الباب.
     heTranslit: אִלְמִפְתַאח עַלַא אִלְבַּאבּ.

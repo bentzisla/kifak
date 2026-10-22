@@ -1,6 +1,7 @@
 # TODO(native): Dialogue: جودي بدّها عصير، وإنتَ بدّك قهوة — word order / وإنتَ after a comma natural?
 id: u03.l5
 type: real_life
+titleHe: "בבית הקפה"
 newItems: []
 reviewItems:
 - f.biddi_X
@@ -101,7 +102,7 @@ exercises:
   - شكرا
 - kind: tile_build
   promptHe: לא, תודה. אני לא רוצה כלום
-  explainHe: 'ما بدّي شي = "אני לא רוצה כלום". שימו לב ל-ما לפני بدّي.'
+  explainHe: 'ما بدّي شي = "אני לא רוצה כלום". {שים|שימי} לב ל-ما לפני بدّي.'
   answer:
     ar: لأ، شكرا. ما بدّي شي
     heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי שִי
@@ -148,7 +149,7 @@ exercises:
     heTranslit: בִּדִּי עַצִיר
   - ar: بدّي مي
     heTranslit: בִּדִּי מַיּ
-  promptHe: 'אבו סמיר שואל מה {אתה|את} רוצה. ענו.'
+  promptHe: 'אבו סמיר שואל מה {אתה|את} רוצה. {ענה|עני}.'
 - kind: speak_respond
   questionAudio:
     ar: بدّك سكّر؟ / بدِّك سكّر؟
@@ -163,7 +164,7 @@ exercises:
   expected:
   - ar: لأ، شكرا. ما بدّي سكّر
     heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר
-  promptHe: 'מציעים לך סוכר ו{אתה|את} לא רוצה. סרבו בנימוס.'
+  promptHe: 'מציעים לך סוכר ו{אתה|את} לא רוצה. {סרב|סרבי} בנימוס.'
 - kind: speak_respond
   questionAudio:
     ar: شكرا كتير!
@@ -171,7 +172,7 @@ exercises:
   expected:
   - ar: العفو
     heTranslit: אִלְעַפוּ
-  promptHe: מודים לך. ענו.
+  promptHe: מודים לך. {ענה|עני}.
 - kind: say_he_to_ar
   promptHe: אני לא רוצה סוכר
   target:
@@ -194,7 +195,7 @@ exercises:
   - ar: يسلمو
     arVocalized: يِسْلَمو
     heTranslit: יִסְלַמוּ
-  promptHe: 'מגישים לך קפה: "تفضّل". ענו.'
+  promptHe: 'מגישים לך קפה: "تفضّل". {ענה|עני}.'
 - kind: dialogue
   lines:
   - speaker: abu_samir
@@ -213,7 +214,7 @@ exercises:
       ar: صباح النور! بدّي قهوة، لو سمحت.
       heTranslit: צַבַּאח אִנּוּר! בִּדִּי אַהְוֶה, לַו סַמַחְתּ.
     userTask: speak
-    hintHe: 'אמרו לאבו סמיר שאתם רוצים קפה, בבקשה'
+    hintHe: '{אמור|אמרי} לאבו סמיר ש{אתה|את} רוצה קפה, בבקשה'
   - speaker: abu_samir
     text:
       ar: تفضّل. بدّك سكّر؟ / تفضّلي. بدِّك سكّر؟
@@ -230,7 +231,7 @@ exercises:
       ar: لأ، شكرا. ما بدّي سكّر.
       heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר.
     userTask: tile_build
-    hintHe: 'סרבו להצעת הסוכר: לא, תודה, אני לא רוצה סוכר'
+    hintHe: '{סרב|סרבי} להצעת הסוכר: לא, תודה, אני לא רוצה סוכר'
     distractors:
     - شوي
     - كتير
@@ -252,7 +253,7 @@ exercises:
       ar: شكرا كتير!
       heTranslit: שֻכְּרַן כְּתִיר!
     userTask: speak
-    hintHe: 'הודו לאבו סמיר: תודה רבה'
+    hintHe: '{הודה|הודי} לאבו סמיר: תודה רבה'
   - speaker: abu_samir
     text:
       ar: العفو!

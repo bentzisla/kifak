@@ -49,11 +49,11 @@ export function LearningReportCard() {
                 </AppText>
               </View>
               <AppText variant="heSmall" color="textSecondary">
-                זכירת מילות הליבה
+                מהמילים החשובות בזיכרון
               </AppText>
               {report.coreAtRisk > 0 && (
                 <AppText variant="heSmall" color="warning" testID="report-core-at-risk">
-                  {ltr(`${report.coreAtRisk}`)} בסיכון לשכחה
+                  {ltr(`${report.coreAtRisk}`)} כדאי לרענן
                 </AppText>
               )}
             </View>
@@ -70,9 +70,9 @@ export function LearningReportCard() {
               </AppText>
               {report.band && (
                 <AppText variant="heSmall" color="textSecondary">
-                  {report.band === 'below' && `מתחת לטווח המאתגר (${ltr('75–85%')})`}
-                  {report.band === 'target' && `בטווח המאתגר (${ltr('75–85%')})`}
-                  {report.band === 'above' && `מעל הטווח המאתגר (${ltr('75–85%')})`}
+                  {report.band === 'below' && 'קצת קשה מדי'}
+                  {report.band === 'target' && 'קושי טוב ללמידה'}
+                  {report.band === 'above' && 'קצת קל מדי'}
                 </AppText>
               )}
             </View>

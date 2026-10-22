@@ -1,5 +1,6 @@
 id: u18.l3
 type: grammar
+titleHe: "ראיתי וראינו"
 newItems:
 - g.past_weak
 - f.shu_shuft
@@ -88,7 +89,7 @@ exercises:
   - الباص
   - البيت
 - kind: speak
-  promptHe: "אמרו בקול: אני ראיתי את השוק."
+  promptHe: "{אמור|אמרי} בקול: אני ראיתי את השוק."
   target:
     ar: أنا شفت السوق
     heTranslit: אַנַא שֻפְת אִסּוּא

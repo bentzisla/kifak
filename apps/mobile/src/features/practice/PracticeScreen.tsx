@@ -56,7 +56,7 @@ export default function PracticeScreen() {
   const allDone = !none && dueCount === 0;
   const session = Math.min(dueCount, PRACTICE_MAX_ITEMS);
   const countText =
-    dueCount === 1 ? 'פריט אחד מחכה לחזרה' : `${dueCount} פריטים מחכים לחזרה`;
+    dueCount === 1 ? 'מילה אחת מחכה לחזרה' : `${dueCount} מילים מחכות לחזרה`;
 
   // The hero carries the count and the start button (docs/plans/2026-10-ui-redesign.md §6, R8): on the deep sea fill while
   // something waits, a quiet card when everything is done or nothing is learned yet. The decorative star is gone.
@@ -85,22 +85,22 @@ export default function PracticeScreen() {
           }}
         >
           <AppText variant="heSmall" color={muted}>
-            חזרה חכמה
+            חזרה
           </AppText>
           {none ? (
             <AppText variant="heBody" color="textSecondary" testID="practice-empty">
-              עוד אין מה לתרגל. סיימו שיעור ראשון ונתחיל לחזור על מה שלמדתם.
+              עוד אין מה לתרגל. אחרי השיעור הראשון נתחיל לחזור על מה שלמדת.
             </AppText>
           ) : allDone ? (
             <View style={{ gap: theme.space.s2 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
                 <Icon name="checkCircle" size={28} color="success" />
                 <AppText variant="heH2" testID="practice-done" style={{ flex: 1 }}>
-                  הכול מעודכן! חזרו מחר לחזרה הבאה.
+                  אין מילים לחזרה היום.
                 </AppText>
               </View>
               <AppText variant="heBody" color="textSecondary">
-                רוצים עוד תרגול? נחזור על המילים שהכי קשה לכם לזכור.
+                אפשר לתרגל את המילים הקשות לך.
               </AppText>
             </View>
           ) : (
@@ -113,7 +113,7 @@ export default function PracticeScreen() {
               </AppText>
               <AppText variant="heSmall" color={muted}>
                 {dueCount > PRACTICE_MAX_ITEMS
-                  ? `נתרגל ${session} מתוך ${dueCount} · כ-${minutesFor(session)} דקות`
+                  ? `${session} מתוך ${dueCount}, כ-${minutesFor(session)} דקות`
                   : `כ-${minutesFor(session)} דקות`}
               </AppText>
             </View>
@@ -128,7 +128,7 @@ export default function PracticeScreen() {
           ) : null}
           <Button
             testID="start-review"
-            title={allDone ? 'תרגול נוסף' : 'להתחיל חזרה'}
+            title={allDone ? 'תרגול נוסף' : 'התחלת החזרה'}
             size="lg"
             variant={filled ? 'secondary' : 'primary'}
             fullWidth
@@ -153,7 +153,7 @@ export default function PracticeScreen() {
                 המילים שלמדת
               </AppText>
               <AppText variant="heSmall" color={noWords ? 'disabledText' : 'textSecondary'} testID="open-words-note">
-                {noWords ? 'המילים יופיעו כאן אחרי השיעור הראשון' : `${wordCount} מילים וביטויים · חיפוש, האזנה ותרגול עצמי`}
+                {noWords ? 'המילים יופיעו כאן אחרי השיעור הראשון' : `${wordCount} מילים וביטויים`}
               </AppText>
             </View>
             {noWords ? null : <Icon name="chevron" size={18} color="textTertiary" />}

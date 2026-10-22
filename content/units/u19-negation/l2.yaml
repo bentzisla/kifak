@@ -1,5 +1,6 @@
 id: u19.l2
 type: frame
+titleHe: "לא עובד ולא מדבר"
 newItems:
 - f.ma_b_X
 - c.ma_bashtghil
@@ -94,7 +95,7 @@ exercises:
   explainHe: 'כך אומרים "אני לא מדבר": {ar:ما بحكي}.'
   meaningHe: אני לא מדבר אנגלית
 - kind: speak
-  promptHe: "אמרו בקול: אני לא {עובד|עובדת} היום."
+  promptHe: "{אמור|אמרי} בקול: אני לא {עובד|עובדת} היום."
   target:
     ar: أنا ما بشتغل اليوم.
     heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
@@ -106,7 +107,7 @@ exercises:
   - מַא בַּחְכִּי
   - מא בחכי
 - kind: what_would_you_say
-  situationHe: מדברים על כרים. אמרו שהוא לא עובד היום.
+  situationHe: מדברים על כרים. {אמור|אמרי} שהוא לא עובד היום.
   options:
   - ar: كريم ما منشتغل اليوم
     heTranslit: כַּרִים מַא מְנִשְׁתְעֵ'ל אִלְיוֹם

@@ -6,6 +6,7 @@
 # TODO(native): בסיכום (speak_respond) רק "بيشتغل" ו"مبرمج", כי "بيحكي" (הוא מדבר) לא נלמד — מספיק?
 id: u12.l6
 type: story
+titleHe: "במה כרים עובד"
 newItems: []
 reviewItems:
 - c.ahlen
@@ -192,7 +193,7 @@ exercises:
   questionAudio:
     ar: شو بيشتغل كريم؟
     heTranslit: שוּ בִּישְתְע'ֵל כַּרִים?
-  promptHe: "ענו במשפט אחד: במה כרים עובד? (כרים…)"
+  promptHe: "{ענה|עני} במשפט אחד: במה כרים עובד? (כרים…)"
   expected:
   - ar: كريم مبرمج في حيفا.
     heTranslit: כַּרִים מְבַרְמֶג' פִי חֵיפַא.

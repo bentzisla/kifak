@@ -226,7 +226,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const note = solved
       ? { text: firstTryRight ? 'נכון!' : 'זו התשובה הנכונה', ok: true }
       : wrong.length > 0
-        ? { text: heG('לא בדיוק. {בחרו|בחרי} בתשובה הירוקה', gender), ok: false }
+        ? { text: heG('לא בדיוק. {בחר|בחרי} בתשובה הירוקה', gender), ok: false }
         : undefined;
     return (
       <CheckFrame key={`check-${i}`} line={i} prompt={prompt} note={note}>
@@ -273,8 +273,8 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
         <CheckFrame
           key={`check-${i}`}
           line={i}
-          prompt="בנו את מה ששמעתם"
-          note={(buildMisses[i] ?? 0) > 0 ? { text: 'לא בדיוק. נסו שוב', ok: false } : undefined}
+          prompt="{בנה|בני} את מה ששמעת"
+          note={(buildMisses[i] ?? 0) > 0 ? { text: 'לא בדיוק. {נסה|נסי} שוב', ok: false } : undefined}
         >
           <BuildCheck
             key={`build-${buildMisses[i] ?? 0}`}

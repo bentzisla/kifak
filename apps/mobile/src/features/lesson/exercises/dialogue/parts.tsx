@@ -167,7 +167,7 @@ function PersonChip({
         </AppText>
         {active || detail ? (
           <AppText variant="heCaption" color={active ? 'onPrimarySoft' : 'textSecondary'} numberOfLines={1}>
-            {active ? (id === 'user' ? 'התור שלכם' : nowLabel) : detail}
+            {active ? (id === 'user' ? 'התור שלך' : nowLabel) : detail}
           </AppText>
         ) : null}
       </View>

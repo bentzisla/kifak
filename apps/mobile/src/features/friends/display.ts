@@ -90,7 +90,15 @@ export function friendStreakNow(row: Pick<FriendRow, 'streakCurrent' | 'lastActi
 
 // ---- The activity chart (7 and 30 days) ---------------------------------------------------------------------------
 
-export type ActivityDay = { day: string; active: boolean; today: boolean; /** 0 = Sunday, for the weekday letter. */ weekday: number };
+export type ActivityDay = {
+  day: string;
+  active: boolean;
+  today: boolean;
+  /** 0 = Sunday, for the weekday letter. */
+  weekday: number;
+  /** 0..1, how full an active day was (the learner's own XP); a friend's days carry none and draw at full strength. */
+  level?: number;
+};
 
 /**
  * The last `count` days that end on the viewer's `today`, oldest first, each marked active when the friend had a session

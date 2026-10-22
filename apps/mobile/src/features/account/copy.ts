@@ -9,24 +9,24 @@ import type { UpdateNameResult } from './store';
 
 export const copy = {
   title: 'חשבון', // account.title
-  back: 'חזרה', // account.back
+  back: 'אחורה', // account.back
   card: {
     unavailableBody: 'שמירה בחשבון עדיין לא זמינה בגרסה הזאת.',
-    signedOutBody: 'שמרו את ההתקדמות והוסיפו חברים.', // account.card.signedOut.body
+    signedOutBody: '{שמור|שמרי} את ההתקדמות {והוסף|והוסיפי} חברים.', // account.card.signedOut.body
     signedInStatus: '{מחובר|מחוברת} עם Google', // account.card.signedIn.status
     expiredTitle: 'ההתחברות פגה', // account.card.expired.title
-    expiredBody: 'התחברו שוב כדי להמשיך לסנכרן.',
+    expiredBody: '{התחבר|התחברי} שוב כדי להמשיך לסנכרן.',
   },
   expired: {
-    body: 'התחברו שוב כדי להמשיך לסנכרן. ההתקדמות שלכם ממשיכה להישמר במכשיר.', // account.expired.body
+    body: '{התחבר|התחברי} שוב כדי להמשיך לסנכרן. ההתקדמות שלך ממשיכה להישמר במכשיר.', // account.expired.body
   },
   signedOut: {
-    title: 'שמרו את ההתקדמות', // account.signedOut.title
+    title: '{שמור|שמרי} את ההתקדמות', // account.signedOut.title
     body: 'עם חשבון Google ההתקדמות נשמרת גם אם מחליפים טלפון, ואפשר להמשיך ממכשיר אחר.',
   },
   firstLesson: {
     title: 'שומרים את ההתקדמות?',
-    body: 'סיימתם את השיעור הראשון! התחברות עם Google תשמור אותו גם אם תחליפו טלפון.',
+    body: 'סיימת את השיעור הראשון. התחברות עם Google תשמור אותו גם {אם תחליף|אם תחליפי} טלפון.',
     skip: 'לא עכשיו',
     skipNote: 'אפשר להתחבר בכל רגע מהפרופיל.',
   },
@@ -36,12 +36,12 @@ export const copy = {
     devicesTitle: 'כמה מכשירים',
     devicesBody: 'ממשיכים מאותה נקודה בטלפון ובדפדפן.',
     friendsTitle: 'חברים',
-    friendsBody: "עוקבים אחרי חברים ורואים את הרצף וההתקדמות שלהם. בלי צ'אט ובלי דירוגים.",
+    friendsBody: "עוקבים אחרי חברים ורואים את הרצף וההתקדמות שלהם.",
     group: 'יתרונות החשבון',
   },
   google: { cta: 'המשך עם Google' },
   privacy: {
-    line: 'נשמור את ההתקדמות שלכם ואת השם, האימייל והתמונה מחשבון Google. בלי פרסומות ובלי מעקב. אפשר למחוק הכול בכל רגע.',
+    line: 'נשמור את ההתקדמות שלך ואת השם, האימייל והתמונה מחשבון Google. בלי פרסומות ובלי מעקב. אפשר למחוק הכול בכל רגע.',
     link: 'מדיניות פרטיות',
   },
   optionalNote: 'אפשר להמשיך ללמוד גם בלי חשבון.',
@@ -63,12 +63,12 @@ export const copy = {
   signOut: {
     cta: 'התנתקות',
     title: 'להתנתק?',
-    body: 'ההתקדמות נשמרת בחשבון, ותחזרו אליה כשתתחברו שוב.',
+    body: 'ההתקדמות נשמרת בחשבון, {ותחזור|ותחזרי} אליה {כשתתחבר|כשתתחברי} שוב.',
     keepTitle: 'להשאיר את ההתקדמות במכשיר הזה',
-    keepNote: 'אפשר להמשיך ללמוד כאורחים.',
+    keepNote: 'אפשר להמשיך ללמוד {כאורח|כאורחת}.',
     removeTitle: 'להסיר את ההתקדמות מהמכשיר הזה',
     removeNote: 'המכשיר יחזור למצב התחלתי. החשבון נשאר כמו שהוא.',
-    unsynced: 'יש התקדמות שעוד לא נשמרה בחשבון. אם תסירו אותה עכשיו, היא תאבד.',
+    unsynced: 'יש התקדמות שעוד לא נשמרה בחשבון. {אם תסיר|אם תסירי} אותה עכשיו, היא תאבד.',
     confirm: 'התנתקות',
     removeConfirm: 'הסרה והתנתקות',
     cancel: 'ביטול',
@@ -83,9 +83,9 @@ export const copy = {
     itemSocial: 'העוקבים, מי שעוקבים אחריהם, בקשות וחסימות',
     itemInvites: 'קישורי ההזמנה',
     staysTitle: 'מה לא יימחק',
-    staysBody: 'חשבון Google שלכם לא נפגע. ההתקדמות שבמכשיר הזה נשארת, אלא אם תבחרו להסיר אותה.',
+    staysBody: 'חשבון Google שלך לא נפגע. ההתקדמות שבמכשיר הזה נשארת, אלא {אם תבחר|אם תבחרי} להסיר אותה.',
     deviceTitle: 'ומה עם המכשיר הזה?',
-    deviceKeep: 'להשאיר את ההתקדמות כאן, כאורחים',
+    deviceKeep: 'להשאיר את ההתקדמות כאן, {כאורח|כאורחת}',
     deviceRemove: 'להסיר גם מהמכשיר הזה',
     next: 'המשך',
     notSignedIn: 'כדי למחוק חשבון צריך להתחבר אליו קודם.',
@@ -98,31 +98,31 @@ export const copy = {
     offline: 'מחיקת חשבון דורשת חיבור לאינטרנט, כדי שנוכל לוודא שהיא הושלמה.',
     progress: 'מוחקים…',
     doneTitle: 'החשבון נמחק',
-    doneBody: 'כל הנתונים שלכם נמחקו מהשרת.',
+    doneBody: 'כל הנתונים שלך נמחקו מהשרת.',
     doneCta: 'חזרה ללמידה',
-    errorNetwork: 'לא הצלחנו להגיע לשרת. בדקו את החיבור ונסו שוב.',
-    errorServer: 'משהו השתבש והחשבון עדיין לא נמחק. נסו שוב בעוד כמה דקות.',
-    errorUnknown: 'לא הצלחנו לוודא אם החשבון נמחק. נסו שוב, ואם הוא כבר נמחק נאשר זאת.',
-    errorExpired: 'ההתחברות פגה, ולכן לא ניתן היה לוודא את המחיקה. התחברו שוב עם Google ואז מחקו את החשבון.',
+    errorNetwork: 'לא הצלחנו להגיע לשרת. {בדוק|בדקי} את החיבור {ונסה|ונסי} שוב.',
+    errorServer: 'משהו השתבש והחשבון עדיין לא נמחק. {נסה|נסי} שוב בעוד כמה דקות.',
+    errorUnknown: 'לא הצלחנו לוודא אם החשבון נמחק. {נסה|נסי} שוב, ואם הוא כבר נמחק נאשר זאת.',
+    errorExpired: 'ההתחברות פגה, ולכן לא ניתן היה לוודא את המחיקה. {התחבר|התחברי} שוב עם Google ואז {מחק|מחקי} את החשבון.',
   },
   error: {
     networkTitle: 'אין חיבור לאינטרנט',
     networkBody: 'ההתחברות צריכה רשת. אפשר להמשיך ללמוד ולנסות שוב אחר כך.',
     serverTitle: 'משהו השתבש אצלנו',
-    serverBody: 'ההתקדמות שלכם שמורה במכשיר. נסו שוב בעוד כמה דקות.',
-    googleBody: 'ההתחברות עם Google לא הושלמה. נסו שוב.',
-    unverified: 'כתובת האימייל בחשבון Google הזה לא מאומתת. אמתו אותה ב-Google ונסו שוב.', // account.error.unverified
-    gisLoad: 'לא הצלחנו לטעון את כפתור ההתחברות של Google. בדקו את החיבור ונסו שוב.',
+    serverBody: 'ההתקדמות שלך שמורה במכשיר. {נסה|נסי} שוב בעוד כמה דקות.',
+    googleBody: 'ההתחברות עם Google לא הושלמה. {נסה|נסי} שוב.',
+    unverified: 'כתובת האימייל בחשבון Google הזה לא מאומתת. {אמת|אמתי} אותה ב-Google {ונסה|ונסי} שוב.', // account.error.unverified
+    gisLoad: 'לא הצלחנו לטעון את כפתור ההתחברות של Google. {בדוק|בדקי} את החיבור {ונסה|ונסי} שוב.',
     cancelledA11y: 'ההתחברות בוטלה',
-    retry: 'נסו שוב',
+    retry: '{נסה|נסי} שוב',
   },
-  deletedElsewhere: 'החשבון נמחק. ההתקדמות נשארה במכשיר הזה, ואפשר להמשיך כאורחים.', // account.deletedElsewhere
+  deletedElsewhere: 'החשבון נמחק. ההתקדמות נשארה במכשיר הזה, ואפשר להמשיך {כאורח|כאורחת}.', // account.deletedElsewhere
   // Changing the display name (PATCH /v1/me): what each answer says. 400 `invalid_name` is a name with no letter or digit in it.
   nameError: {
-    invalid: 'בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. נסו שם אחר.', // account.name.error.invalid
-    network: 'אין חיבור לאינטרנט. נסו שוב כשיחזור.', // account.name.error.network
-    server: 'השם לא נשמר. נסו שוב בעוד כמה דקות.', // account.name.error.server
-    expired: 'ההתחברות פגה. התחברו שוב ונסו שוב.', // account.name.error.expired
+    invalid: 'בשם צריך להיות לפחות אות או ספרה אחת, ולא יותר מ-40 תווים. {נסה|נסי} שם אחר.', // account.name.error.invalid
+    network: 'אין חיבור לאינטרנט. {נסה|נסי} שוב כשיחזור.', // account.name.error.network
+    server: 'השם לא נשמר. {נסה|נסי} שוב בעוד כמה דקות.', // account.name.error.server
+    expired: 'ההתחברות פגה. {התחבר|התחברי} שוב.', // account.name.error.expired
   },
 } as const;
 

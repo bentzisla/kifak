@@ -66,7 +66,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
             testID={`answer-tile-${n}`}
             disabled={disabled}
             accessibilityRole="button"
-            accessibilityHint="לחצו פעמיים להסרה"
+            accessibilityHint="הקשה כפולה מסירה"
             onPress={() => emit(placed.filter((p) => p !== idx))}
             style={({ pressed }) => (pressed && !disabled ? styles.pressed : null)}
           >
@@ -84,7 +84,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
               testID={`tile-${i}`}
               disabled={disabled || used}
               accessibilityRole="button"
-              accessibilityHint="לחצו פעמיים להוספה לתשובה"
+              accessibilityHint="הקשה כפולה מוסיפה לתשובה"
               accessibilityState={{ disabled: used }}
               onPress={() => emit([...placed, i])}
               // A tile gives a little under the finger (R10, docs/plans/2026-10-ui-redesign.md §4.4).

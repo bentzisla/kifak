@@ -1,5 +1,6 @@
 id: u23.l2
 type: frame
+titleHe: "יכול או לא יכול"
 newItems:
 - f.baqdar_X
 - c.baqdar
@@ -126,7 +127,7 @@ exercises:
   target: &a2
     ar: بقدر أجي بكرا.
     heTranslit: בַּאְדַר אַגִ'י בֻּכְּרַא.
-  promptHe: "אמרו בקול: אני {יכול|יכולה} לבוא מחר."
+  promptHe: "{אמור|אמרי} בקול: אני {יכול|יכולה} לבוא מחר."
 - kind: speak_respond
   questionAudio:
     ar: بتقدر تيجي الحد؟ / بتقدري تيجي الحد؟
@@ -143,13 +144,13 @@ exercises:
     heTranslit: לַאא, מַא בַּאְדַר.
   - ar: ما بقدر أجي.
     heTranslit: מַא בַּאְדַר אַגִ'י.
-  promptHe: שואלים אם {אתה יכול|את יכולה} לבוא ביום ראשון. ענו בקול שאתם לא {יכולים|יכולות}.
+  promptHe: שואלים אם {אתה יכול|את יכולה} לבוא ביום ראשון. {ענה|עני} בקול ש{אתה לא יכול|את לא יכולה}.
 - kind: listen_type
   audio: c.baqdar_ahki
   answers:
   - بقدر أحكي
 - kind: what_would_you_say
-  situationHe: רוצים לומר שאתם {יכולים|יכולות} לבוא מחר.
+  situationHe: "{אתה|את} רוצה לומר ש{אתה יכול|את יכולה} לבוא מחר."
   options:
   - *a2
   - *a3

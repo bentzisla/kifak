@@ -95,6 +95,7 @@ export function GlossWord({
   always = false,
   fixed,
   where,
+  quiet = false,
 }: {
   token: string;
   display?: string;
@@ -105,6 +106,8 @@ export function GlossWord({
   fixed?: WordGloss;
   /** Draw the gloss affordance even when this token has no meaning, so a choice list cannot mark the answer by leaving it plain. */
   always?: boolean;
+  /** No dotted underline at rest (Arabic inside an explanation); the word still opens on a tap. */
+  quiet?: boolean;
 }) {
   const api = useGloss();
   // One id per rendered word: the open gloss belongs to this word, not to every word spelled the same.
@@ -123,6 +126,9 @@ export function GlossWord({
   const on = hasGloss && (isGlossActive(api.activeId, id) || (!!where && !!api.inSpan?.(where)));
   const hinted = hasGloss && !!where && !!api.isRevealed?.(where);
   const open = () => api.toggle(id, token, fixed, inContext ? where : undefined);
+  // The dotted underline at rest marks only Arabic the learner reads in a prompt, dialogue or story: never Hebrew, never
+  // an answer choice, never an explanation (vibe-coded audit, finding 4). Every glossable word still opens on a tap.
+  const idleMark = !quiet && !longPress && where?.lang !== 'he';
   // React Native Web has no Text long-press; a right-click / touch-hold (contextmenu) stands in for it there.
   const webLongPress =
     Platform.OS === 'web' && longPress
@@ -154,7 +160,7 @@ export function GlossWord({
         // Text's background over the whole line box, which at Arabic line heights is a tall block. Android also ignores the
         // decoration colour and style, so the underline takes the text colour there.
         {
-          textDecorationLine: 'underline',
+          textDecorationLine: on || hinted || idleMark ? 'underline' : 'none',
           textDecorationStyle: on || hinted ? 'solid' : 'dotted',
           textDecorationColor: hinted ? theme.colors.warning : on ? theme.colors.primary : fresh ? theme.colors.newWord : theme.colors.primary,
         },
@@ -305,7 +311,7 @@ export function GlossableArabic({
 }
 
 /** The cost of a hint, said where it is offered (ADR 0020 §2). */
-export const HINT_COST_HE = 'התשובה תיחשב כקשה, והמילים יחזרו לתרגול מוקדם יותר.';
+export const HINT_COST_HE = 'עם רמז, המילים יחזרו מוקדם יותר.';
 
 function GlossBlock({ gloss, strong = true, testID }: { gloss: { ar: string; he: string; heTranslit?: string }; strong?: boolean; testID?: string }) {
   const { theme } = useTheme();

@@ -1,5 +1,6 @@
 id: u25.l1
 type: intro
+titleHe: "יישר כוח בעבודה"
 newItems:
 - c.ya3teek_el3afye
 - c.allah_y3afeek
@@ -110,7 +111,7 @@ exercises:
   target:
     ar: يعطيك العافية!
     heTranslit: יַעְטִיכּ אִלְעַאפְיֶה!
-  promptHe: "אמרו בקול לכרים, שעובד קשה: יישר כוח!"
+  promptHe: "{אמור|אמרי} בקול לכרים, שעובד קשה: יישר כוח!"
 - kind: listen_type
   audio:
     ar: الله يعافيك

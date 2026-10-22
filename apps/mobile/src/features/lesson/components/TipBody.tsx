@@ -57,6 +57,7 @@ function RichLine({ line, variant, color }: { line: string; variant: 'heBody' | 
             {j > 0 ? ' ' : ''}
             <GlossWord
               token={w}
+              quiet
               style={{ fontFamily: type.arS.fontFamily, fontSize: arSize, lineHeight, color: textColor, writingDirection: 'rtl' }}
             />
           </Text>

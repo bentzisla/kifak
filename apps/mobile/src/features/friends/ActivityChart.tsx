@@ -42,6 +42,8 @@ function Square({ day, size, testID }: { day: ActivityDay; size: number; testID?
           height: size - 2 * RING,
           borderRadius: 4,
           backgroundColor: day.active ? c.primary : c.bgSunken,
+          // A fuller day is a darker square; never fainter than 40%, so "active" still reads as filled.
+          opacity: day.active && day.level !== undefined ? 0.4 + 0.6 * Math.max(0, Math.min(1, day.level)) : 1,
           borderWidth: day.active ? 0 : 1.5,
           borderColor: c.outline,
         }}
@@ -64,6 +66,7 @@ export function ActivityChart({
   title = copy.profile.activityTitle,
   legend = copy.profile.activityLegend,
   testID = 'friend-activity',
+  showSessions = true,
 }: {
   week: readonly ActivityDay[];
   month: readonly ActivityDay[];
@@ -71,6 +74,8 @@ export function ActivityChart({
   title?: string;
   legend?: string;
   testID?: string;
+  /** False on the learner's own profile: the store keeps no sessions per day, so the bars show XP only. */
+  showSessions?: boolean;
 }) {
   const { theme } = useTheme();
   const weekActive = activeDayCount(week);
@@ -89,15 +94,17 @@ export function ActivityChart({
         <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: theme.space.s3 }}>
           <AppText variant="heBodyStrong">{copy.profile.activity7Title}</AppText>
           <AppText variant="heSmall" color="textSecondary" testID={`${testID}-7-count`}>
-            {totals ? copy.profile.weekTotals(totals.xp, totals.sessions) : copy.profile.activityCount(weekActive, week.length)}
+            {totals ? (showSessions ? copy.profile.weekTotals(totals.xp, totals.sessions) : `${totals.xp} XP`) : copy.profile.activityCount(weekActive, week.length)}
           </AppText>
         </View>
         {showBars ? (
           <>
-            <DayBars days={bars} testID={`${testID}-7`} />
-            <AppText variant="heCaption" color="textTertiary" testID={`${testID}-7-legend`}>
-              {copy.profile.dayBarsLegend}
-            </AppText>
+            <DayBars days={bars} testID={`${testID}-7`} showSessions={showSessions} />
+            {showSessions ? (
+              <AppText variant="heCaption" color="textTertiary" testID={`${testID}-7-legend`}>
+                {copy.profile.dayBarsLegend}
+              </AppText>
+            ) : null}
           </>
         ) : (
           <View

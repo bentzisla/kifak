@@ -1,5 +1,6 @@
 id: u12.l1
 type: intro
+titleHe: "במה עובדים"
 newItems:
 - w.shughol
 - c.shu_shughlak
@@ -134,7 +135,7 @@ exercises:
   - دكتور
   - يوم
 - kind: speak
-  promptHe: "שאלו את כרים: במה אתה עובד?"
+  promptHe: "{שאל|שאלי} את כרים: במה אתה עובד?"
   target:
     ar: شو بتشتغل؟
     heTranslit: שוּ בְּתִשְתְע'ֵל?

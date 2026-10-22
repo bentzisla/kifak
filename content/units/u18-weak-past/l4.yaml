@@ -1,5 +1,6 @@
 id: u18.l4
 type: frame
+titleHe: "אמרתי וסיפרתי"
 newItems:
 - c.aal
 - c.ult
@@ -78,7 +79,7 @@ exercises:
   - הם אמרו
   answer: 0
 - kind: tile_build
-  promptHe: כרים אמר ״אני הלכתי״ (תרגמו את כל המשפט)
+  promptHe: כרים אמר ״אני הלכתי״ ({תרגם|תרגמי} את כל המשפט)
   answer:
     ar: "كريم قال: أنا رحت"
     heTranslit: "כַּרִים אָאל: אַנַא רֻחְת"
@@ -106,7 +107,7 @@ exercises:
   - قلت
   - شفت
 - kind: speak
-  promptHe: "אמרו בקול: אני אמרתי: בסדר."
+  promptHe: "{אמור|אמרי} בקול: אני אמרתי: בסדר."
   target:
     ar: "أنا قلت: منيح"
     heTranslit: "אַנַא אֻלְת: מְנִיח"
@@ -124,7 +125,7 @@ exercises:
   questionAudio:
     ar: شو قال كريم؟
     heTranslit: שוּ אָאל כַּרִים?
-  promptHe: 'סמירה שואלת מה כרים אמר. ענו: כרים אמר: "אני הלכתי".'
+  promptHe: 'סמירה שואלת מה כרים אמר. {ענה|עני}: כרים אמר: "אני הלכתי".'
   expected:
   - ar: "كريم قال: أنا رحت."
     heTranslit: "כַּרִים אָאל: אַנַא רֻחְת."

@@ -1,4 +1,4 @@
-import { heG, PACE_LOOKBACK_DAYS, SCALE_LEVELS } from '@app/core';
+import { heG, SCALE_LEVELS } from '@app/core';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
@@ -20,7 +20,6 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
   const c = theme.colors;
   const reduceMotion = useReduceMotion();
   const gender = useAppStore((s) => s.prefs.addressGender);
-  const goalMinutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
   const est = useLevel();
   const doubledMinutes = Math.min(120, Math.round(est.paceMinutesPerDay * 2));
   const doubled = useLevel(doubledMinutes);
@@ -33,8 +32,8 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
   const next = est.nextLevel;
   const paceLine =
     est.paceSource === 'history'
-      ? `בקצב שלך (ממוצע ${formatPaceMinutes(est.paceMinutesPerDay)} ביום ב-${PACE_LOOKBACK_DAYS} הימים האחרונים, ${est.paceActiveDays} ימי לימוד) — בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`
-      : `עדיין אין מספיק היסטוריה, אז לפי היעד היומי (${goalMinutes} דקות) — בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`;
+      ? `בקצב שלך: בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`
+      : `לפי היעד היומי: בערך ${formatMonths(est.monthsToTarget)} ל-${iso('B2')}.`;
 
   return (
     <Card variant="flat" style={{ gap: theme.space.s5 }} testID={testID}>
@@ -131,11 +130,11 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
             </View>
             <ProgressBar ratio={est.fractionToTarget} variant="thin" />
             <AppText variant="heSmall" color="textSecondary" testID="level-lessons">
-              {`${est.completedLessons} מתוך ${est.plannedLessons} שיעורים במסלול · כ-${Math.round(est.hoursDone)} מתוך ${Math.round(est.hoursDone + est.hoursToTarget)} שעות לימוד מודרך`}
+              {`${est.completedLessons} מתוך ${est.plannedLessons} שיעורים`}
             </AppText>
             {next ? (
               <AppText variant="heCaption" color="textTertiary">
-                {`עד ${iso(next)}: עוד כ-${Math.round(est.hoursToNext)} שעות (${percentHe(est.fractionToNext)} בתוך הרמה הנוכחית).`}
+                {`עד ${iso(next)}: עוד כ-${Math.round(est.hoursToNext)} שעות לימוד.`}
               </AppText>
             ) : null}
           </View>
@@ -156,7 +155,7 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
               </AppText>
             ) : null}
             <AppText variant="heCaption" color="textTertiary">
-              זו הערכה גסה לפי זמן לימוד באפליקציה, לא מדידה. כדי להגיע ל-B2 צריך גם הרבה שיחה אמיתית עם דוברי ערבית מחוץ לאפליקציה.
+              הערכה גסה. ל-B2 צריך גם הרבה שיחה אמיתית מחוץ לאפליקציה.
             </AppText>
             <AppText variant="heCaption" color="textTertiary">
               הסולם הוא לפי CEFR לדיבור יומיומי (לא לקריאה ולכתיבה בערבית ספרותית).

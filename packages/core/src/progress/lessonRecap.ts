@@ -62,10 +62,11 @@ export function sayableSentence(lesson: Lesson, lexicon: Record<string, LexiconI
     )[0]!;
     const text = resolveGender(best.source, gender);
     const id = itemsForArabic([text.ar], lexicon)[0];
-    // A speak prompt reads "אמרו: נעים מאוד": the part after the colon is the meaning.
-    const prompted = best.kind === 'speak' ? /^(?:אמרו|שאלו|ענו)[^:]*:\s*(.+)$/.exec(best.promptHe ?? '')?.[1] : best.kind === 'say_he_to_ar' ? best.promptHe : undefined;
+    // A speak prompt reads "{אמור|אמרי}: נעים מאוד" (older content: "אמרו: …"): the part after the colon is the meaning.
+    const promptHe = best.promptHe === undefined ? undefined : heG(best.promptHe, gender);
+    const prompted = best.kind === 'speak' ? /^(?:אמרו|אמור|אמרי|שאלו|שאל|שאלי|ענו|ענה|עני)[^:]*:\s*(.+)$/.exec(promptHe ?? '')?.[1] : best.kind === 'say_he_to_ar' ? promptHe : undefined;
     const meaning = (id ? lexicon[id]?.he[0] : undefined) ?? prompted;
-    const situation = best.kind === 'speak_respond' && !meaning ? best.promptHe?.replace(/\s*ענו[.:]?$/, '').trim() : undefined;
+    const situation = best.kind === 'speak_respond' && !meaning ? promptHe?.replace(/\s*(?:ענו|ענה|עני)[.:]?$/, '').trim() : undefined;
     return {
       exerciseIndex: best.exerciseIndex,
       kind: best.kind,

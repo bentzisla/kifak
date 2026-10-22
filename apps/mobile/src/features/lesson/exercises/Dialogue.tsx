@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { course, lexicon } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, Icon, ProgressBar, radius, space, useTheme } from '@/ui';
+import { AppText, Button, Icon, radius, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { ChoiceList } from '../components/ChoiceList';
@@ -211,12 +211,6 @@ export function Dialogue({
   return (
     <View style={styles.wrap}>
       <Prompt>{title}</Prompt>
-      <View style={styles.progress} testID="dialogue-progress">
-        <ProgressBar ratio={lines.length === 0 ? 1 : Math.min(1, (isDone ? lines.length : cur + 1) / lines.length)} variant="thin" />
-        <AppText variant="heCaption" color="textSecondary">
-          {`${Math.min(lines.length, isDone ? lines.length : cur + 1)} מתוך ${lines.length}`}
-        </AppText>
-      </View>
       <SceneHeader cast={cast} learnerLabel={learnerLabel} currentSpeaker={currentSpeaker} />
       <View style={styles.chat}>
         {lines.slice(0, shownCount).map((l, i) => {
@@ -359,7 +353,7 @@ function Turn({
       {pending ? (
         <View style={{ gap: space.s2 }}>
           <AppText variant="heSmall" color="textSecondary">
-            התור שלכם…
+            התור שלך…
           </AppText>
           {hintHe ? (
             // ADR 0020 §5: a word of the hint opens its Arabic in this line, as a hint that costs that item.
@@ -395,7 +389,7 @@ function Turn({
       )}
       {result === 'skipped' && (
         <AppText variant="heSmall" color="textSecondary" testID={`dialogue-skipped-${index}`}>
-          דילגתם על הדיבור
+          {'דילגת על הדיבור'}
         </AppText>
       )}
     </View>
@@ -405,7 +399,7 @@ function Turn({
     <View
       style={[styles.turn, { alignSelf: side }]}
       testID={`dialogue-turn-${index}`}
-      accessibilityLabel={`${name}${pending ? ', התור שלכם' : ''}`}
+      accessibilityLabel={`${name}${pending ? ', התור שלך' : ''}`}
     >
       <View style={atEnd ? styles.userRow : styles.charRow}>
         {!atEnd && <Avatar id={speakerId} label={name} size={36} talking={playing || (mine && pending)} />}
@@ -436,7 +430,7 @@ function RetryNote() {
   const { theme } = useTheme();
   return (
     <AppText variant="heSmall" testID="dialogue-retry-note" style={{ color: theme.colors.error, textAlign: textAlignStart }}>
-      לא בדיוק. נסו שוב
+      {'לא בדיוק. {נסה|נסי} שוב'}
     </AppText>
   );
 }
@@ -499,7 +493,6 @@ function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<Task
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4, alignSelf: 'stretch' },
-  progress: { gap: space.s2, alignSelf: 'stretch' },
   chat: { gap: space.s4, alignSelf: 'stretch' },
   turn: { maxWidth: '92%', minWidth: 0, gap: space.s2 },
   charRow: { flexDirection: rowFromRight, alignItems: 'flex-end', gap: space.s2, maxWidth: '100%', minWidth: 0 },

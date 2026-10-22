@@ -1,5 +1,6 @@
 id: u17.l4
 type: frame
+titleHe: "מה הוא עשה"
 newItems:
 - c.3mil
 - c.ishtaghal
@@ -89,7 +90,7 @@ exercises:
   - طبخت
   - حمص
 - kind: speak
-  promptHe: "אמרו בקול: כרים אכל חומוס."
+  promptHe: "{אמור|אמרי} בקול: כרים אכל חומוס."
   target:
     ar: كريم أكل حمص
     heTranslit: כַּרִים אַכַל חֻמֻּצ
@@ -117,4 +118,4 @@ exercises:
     heTranslit: כַּרִים אַכַל חֻמֻּצ
   - ar: كريم طبخ غدا
     heTranslit: כַּרִים טַבַּח' ע'ַדַא
-  promptHe: ענו מה כרים עשה. למשל שהוא עבד.
+  promptHe: "{ענה|עני} מה כרים עשה. למשל שהוא עבד."

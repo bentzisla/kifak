@@ -96,9 +96,9 @@ describe('path', () => {
     expect(continueAction({ path, state: { nextIndex: 4 }, sectionRefresh: { ...closed, endOfPath: true } })).toEqual({ kind: 'refresh', sectionId: 1, count: 3 });
     expect(continueAction({ path, state: { nextIndex: 3 }, sectionRefresh: { kind: 'open' } })).toEqual({ kind: 'lesson', lessonId: 'u02.l1' });
     expect(continueLabel({ kind: 'refresh', sectionId: 1, count: 3 })).toEqual({
-      caption: 'רענון סוף הסקשן',
-      detail: '3 מילים שלא תרגלתם מזמן',
-      accessibilityLabel: 'המשך, רענון סוף הסקשן, 3 מילים שלא תרגלתם מזמן',
+      caption: 'רענון סוף החלק',
+      detail: '3 מילים לרענון',
+      accessibilityLabel: 'המשך, רענון סוף החלק, 3 מילים לרענון',
     });
   });
   it('lessonOrdinal from path ids', () => {
@@ -136,11 +136,11 @@ describe('path', () => {
     expect(story!.caption).toBe("סיפור · כ-5 דק'");
     expect(story!.accessibilityLabel).toBe("המשך, סיפור · כ-5 דק', יחידה 10");
     expect(continueLabel({ kind: 'checkpoint', unitId: 'u01' }, { unitTitleHe: 'שלום! מה נשמע?', unitNumber: 1 })).toEqual({
-      caption: 'אתגר דיבור',
+      caption: 'נקודת ביקורת',
       detail: 'יחידה 1 · שלום! מה נשמע?',
-      accessibilityLabel: 'המשך, אתגר דיבור, יחידה 1 · שלום! מה נשמע?',
+      accessibilityLabel: 'המשך, נקודת ביקורת, יחידה 1 · שלום! מה נשמע?',
     });
-    expect(continueLabel({ kind: 'refresh', sectionId: 1, count: 1 })!.detail).toBe('מילה אחת שלא תרגלתם מזמן');
+    expect(continueLabel({ kind: 'refresh', sectionId: 1, count: 1 })!.detail).toBe('מילה אחת לרענון');
     expect(continueLabel({ kind: 'finished' })).toBeNull();
   });
 });

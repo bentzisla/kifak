@@ -1,5 +1,6 @@
 id: u05.l2
 type: frame
+titleHe: "בנק, שוק ותחנה"
 newItems:
 - g.al_article
 - w.bank
@@ -72,7 +73,7 @@ exercises:
   target:
     ar: وين الحمّام؟
     heTranslit: וֵין אִלְחַמַּאם?
-  promptHe: 'שאלו: איפה השירותים?'
+  promptHe: '{שאל|שאלי}: איפה השירותים?'
 - kind: say_he_to_ar
   promptHe: יש שירותים?
   target:
@@ -91,7 +92,7 @@ exercises:
   target:
     ar: وين المطعم؟
     heTranslit: וֵין אִלְמַטְעַם?
-  promptHe: 'שאלו: איפה המסעדה?'
+  promptHe: '{שאל|שאלי}: איפה המסעדה?'
 - kind: say_he_to_ar
   promptHe: איפה תל אביב?
   target:

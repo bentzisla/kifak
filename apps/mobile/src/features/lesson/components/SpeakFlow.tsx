@@ -183,7 +183,7 @@ function SttPanel({
           <Pressable
             testID="mic"
             accessibilityRole="button"
-            accessibilityLabel={listening ? 'מקשיב, לחצו לעצירה' : processing ? 'בודקים' : 'לחצו כדי לדבר'}
+            accessibilityLabel={listening ? 'מקשיב, הקשה עוצרת' : processing ? 'בודקים' : 'הקשה להתחלת דיבור'}
             accessibilityState={{ busy: listening || processing }}
             disabled={disabled || processing}
             onPress={() => (listening ? speech.stop() : speech.start(expected, onKeep ? { keepAudio: true } : undefined))}
@@ -192,7 +192,7 @@ function SttPanel({
             <MicGlyph state={listening ? 'stop' : processing ? 'wait' : 'mic'} />
           </Pressable>
           <AppText variant="heSmall" color="textSecondary">
-            {listening ? 'מקשיבים' : processing ? 'בודקים…' : 'לחצו, אמרו, לחצו שוב (בדיקה אוטומטית)'}
+            {listening ? 'מקשיבים' : processing ? 'בודקים…' : '{לחץ|לחצי}, {אמור|אמרי}, {לחץ|לחצי} שוב'}
           </AppText>
         </>
       )}
@@ -216,7 +216,7 @@ function SttPanel({
           </View>
           {missed && (
             <AppText variant="heBody" testID="speech-miss">
-              לא בדיוק, נסו שוב
+              {'לא בדיוק, {נסה|נסי} שוב'}
             </AppText>
           )}
           {missed && (
@@ -236,7 +236,7 @@ function SttPanel({
           <AppText variant="heSmall">נראה שזיהוי הדיבור מתקשה. לעבור לבדיקה עצמית?</AppText>
           <View style={styles.selfRow}>
             <Button
-              title="כן, עברו"
+              title="כן, {עבור|עברי}"
               size="sm"
               testID="speech-offer-yes"
               onPress={() => {
@@ -272,7 +272,7 @@ function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk:
           <Pressable
             testID="mic"
             accessibilityRole="button"
-            accessibilityLabel={recording ? 'מקליט, לחצו לעצירה' : 'לחצו כדי להקליט'}
+            accessibilityLabel={recording ? 'מקליט, הקשה עוצרת' : 'הקשה להתחלת הקלטה'}
             accessibilityState={{ busy: recording }}
             disabled={disabled}
             onPress={() => void (recording ? rec.stop() : rec.start())}
@@ -281,13 +281,13 @@ function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk:
             <MicGlyph state={recording ? 'stop' : 'mic'} />
           </Pressable>
           <AppText variant="heSmall" color="textSecondary">
-            {recording ? 'מקליט' : rec.failed ? 'ההקלטה לא הצליחה. נסו שוב.' : 'לחצו, אמרו, לחצו שוב'}
+            {recording ? 'מקליט' : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : '{לחץ|לחצי}, {אמור|אמרי}, {לחץ|לחצי} שוב'}
           </AppText>
         </>
       )}
       {rec.phase === 'recorded' && (
         <>
-          <Button title="השמע הקלטה שלי" variant="secondary" size="sm" onPress={rec.playMine} testID="play-mine" />
+          <Button title="השמעת ההקלטה שלי" variant="secondary" size="sm" onPress={rec.playMine} testID="play-mine" />
           <SelfCheckButtons
             disabled={disabled}
             onSelfOk={() => {
@@ -399,10 +399,10 @@ export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal
           {!revealed ? (
             <>
               <AppText variant="heBody" style={{ textAlign: 'center' }}>
-                אמרו בקול, ואז הציגו את התשובה
+                {'{אמור|אמרי} בקול, ואז {הצג|הציגי} את התשובה'}
               </AppText>
               <BarSlot>
-                <Button title="הצג תשובה" fullWidth disabled={disabled} testID="show-answer" onPress={onReveal} />
+                <Button title="הצגת התשובה" fullWidth disabled={disabled} testID="show-answer" onPress={onReveal} />
               </BarSlot>
             </>
           ) : (
@@ -475,7 +475,7 @@ function RecallStt({
           <Pressable
             testID="mic"
             accessibilityRole="button"
-            accessibilityLabel={listening ? 'מקשיב, לחצו לעצירה' : processing ? 'בודקים' : 'לחצו כדי לדבר'}
+            accessibilityLabel={listening ? 'מקשיב, הקשה עוצרת' : processing ? 'בודקים' : 'הקשה להתחלת דיבור'}
             accessibilityState={{ busy: listening || processing }}
             disabled={disabled || processing}
             // No phrase hints: the answer is recalled, not read (ADR 0017 decision 7).
@@ -485,7 +485,7 @@ function RecallStt({
             <MicGlyph state={listening ? 'stop' : processing ? 'wait' : 'mic'} />
           </Pressable>
           <AppText variant="heSmall" color="textSecondary">
-            {listening ? 'מקשיבים' : processing ? 'בודקים…' : 'לחצו, אמרו, לחצו שוב (בדיקה אוטומטית)'}
+            {listening ? 'מקשיבים' : processing ? 'בודקים…' : '{לחץ|לחצי}, {אמור|אמרי}, {לחץ|לחצי} שוב'}
           </AppText>
         </>
       )}
@@ -507,7 +507,7 @@ function RecallStt({
           </View>
           {buttons && (
             <AppText variant="heBody" testID="speech-miss">
-              {attempt === 0 ? 'לא בדיוק. הנה איך אומרים' : passed ? 'יפה, ככה אומרים. זה היה תרגול, הציון לפי הניסיון הראשון' : 'עדיין לא בדיוק. אפשר לנסות שוב'}
+              {attempt === 0 ? 'לא בדיוק. הנה איך אומרים' : passed ? 'יפה, ככה אומרים' : 'עדיין לא בדיוק. אפשר לנסות שוב'}
             </AppText>
           )}
           {buttons && (
@@ -549,7 +549,7 @@ function RecallStt({
           <AppText variant="heSmall">נראה שזיהוי הדיבור מתקשה. לעבור לבדיקה עצמית?</AppText>
           <View style={styles.selfRow}>
             <Button
-              title="כן, עברו"
+              title="כן, {עבור|עברי}"
               size="sm"
               testID="speech-offer-yes"
               onPress={() => {
@@ -584,7 +584,7 @@ function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: bo
           <Pressable
             testID="mic"
             accessibilityRole="button"
-            accessibilityLabel={recording ? 'מקליט, לחצו לעצירה' : 'לחצו כדי להקליט'}
+            accessibilityLabel={recording ? 'מקליט, הקשה עוצרת' : 'הקשה להתחלת הקלטה'}
             accessibilityState={{ busy: recording }}
             disabled={disabled}
             onPress={() => void (recording ? rec.stop() : rec.start())}
@@ -593,13 +593,13 @@ function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: bo
             <MicGlyph state={recording ? 'stop' : 'mic'} />
           </Pressable>
           <AppText variant="heSmall" color="textSecondary">
-            {recording ? 'מקליט' : rec.failed ? 'ההקלטה לא הצליחה. נסו שוב.' : 'לחצו, אמרו, לחצו שוב'}
+            {recording ? 'מקליט' : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : '{לחץ|לחצי}, {אמור|אמרי}, {לחץ|לחצי} שוב'}
           </AppText>
         </>
       )}
       {recorded && (
         <>
-          <Button title="השמע הקלטה שלי" variant="secondary" size="sm" onPress={rec.playMine} testID="play-mine" />
+          <Button title="השמעת ההקלטה שלי" variant="secondary" size="sm" onPress={rec.playMine} testID="play-mine" />
           <SelfJudgeButtons disabled={disabled} onSelf={onSelf} onRetry={rec.reset} />
         </>
       )}

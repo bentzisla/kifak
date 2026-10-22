@@ -1,5 +1,6 @@
 id: u19.l3
 type: grammar
+titleHe: "לא אלך ולא אעשה"
 newItems:
 - c.mish_rah
 - f.mish_rah_X
@@ -155,7 +156,7 @@ exercises:
   - أروح
   explainHe: לפני בינוני כמו {ar:جاي} או {ar:رايح} שמים {ar:مش}, לא {ar:ما}. {ar:هلّق} ("עכשיו") אפשר להוסיף בסוף.
 - kind: speak
-  promptHe: "אמרו בקול: אני לא אלך."
+  promptHe: "{אמור|אמרי} בקול: אני לא אלך."
   target:
     ar: مش رح أروح.
     heTranslit: מִש רַח אַרוּח.

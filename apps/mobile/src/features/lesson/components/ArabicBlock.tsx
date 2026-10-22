@@ -29,7 +29,7 @@ interface Props {
 /**
  * The player's single way to show Arabic: gender-resolved, vocalized + transliteration when the global
  * switch is on (T3), clean Arabic otherwise (T0). With the switch on "auto", the transliteration of a well-known word
- * (FSRS stability >= 21 days) is hidden behind a small "הצג תעתיק" tap (ADR 0008 §4, see `useTranslitFade`).
+ * (FSRS stability >= 21 days) is hidden behind a small "הצגת התעתיק" tap (ADR 0008 §4, see `useTranslitFade`).
  */
 export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, align = 'center', glossable = false, asPhrase = false, rowGloss }: Props) {
   const resolved = resolveGender(text, gender);
@@ -49,7 +49,7 @@ export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, ali
         <Pressable
           testID="translit-reveal"
           accessibilityRole="button"
-          accessibilityLabel="הצג תעתיק"
+          accessibilityLabel="הצגת התעתיק"
           hitSlop={12}
           onPress={(e) => {
             // Inside an answer card the tap is the card's own; this one only reveals.
@@ -59,7 +59,7 @@ export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, ali
           style={[styles.reveal, { alignSelf: align === 'center' ? 'center' : alignStart }]}
         >
           <AppText variant="heCaption" color="primary" style={{ textDecorationLine: 'underline' }}>
-            הצג תעתיק
+            הצגת התעתיק
           </AppText>
         </Pressable>
       ) : null}
