@@ -38,6 +38,7 @@ const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: pr
 // SCHEME=dark plays the course in dark mode; SHOT_KINDS=intro_card,speak,… shoots the first exercise of each listed kind (UI review).
 const p = await b.newPage({ viewport: { width: 400, height: 860 }, colorScheme: process.env.SCHEME === 'dark' ? 'dark' : 'light' });
 const shotKinds = new Set((process.env.SHOT_KINDS || '').split(',').map((x) => x.trim()).filter(Boolean));
+const shotTurns = new Set(shotKinds.has('dialogue') ? ['speak', 'select', 'tile_build'] : []);
 await p.addInitScript(() => { window.__E2E_PLAIN__ = true; });
 const errs = []; p.on('pageerror', e => { if (!/AbortError: The play\(\) request was interrupted/.test(String(e))) errs.push(String(e)); }); p.on('console', m => { if (m.type() === 'error' && !/AbortError: The play\(\) request was interrupted/.test(m.text())) errs.push(m.text()); });  // browser noise when a new clip replaces one that was still starting
 let badVerdicts = 0;
@@ -159,6 +160,8 @@ async function playLesson(lesson) {
           for (const line of ex.lines) {
             if (!line.userTask) continue;
             await awaitTask(line);
+            // UI review: the first turn of each kind, mid-conversation.
+            if (shotTurns.delete(line.userTask)) { await pause(400); await shot('turn-' + line.userTask); }
             if (line.userTask === 'speak') await click('self-ok');
             else if (line.userTask === 'select') await click('option-' + line.answer);
             else { await tiles(rg(line.text).ar); await click('line-check'); }
