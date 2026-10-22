@@ -416,7 +416,7 @@ cuts each JPG out of its white or cream background into `apps/mobile/assets/char
 and writes `features/characters/art.generated.ts`. `CharacterArt` shows a character in the stone arch (full figure or head);
 Samira welcomes on onboarding and stands above the Lesson Complete title (happy, celebrate on a passed checkpoint, her idle
 until those exist); every dialogue and story portrait with art shows the head crop, `talking` while the line plays.
-Open (D8): Samira's moods, "talking" for the others, the native check.
+Open (D8): Samira's moods, "talking" for the others, the native check. **1.9.57**: every character has all five states (moods sheets as 2×2 grids or rows of four; hair gaps between braids removed); open (D8): the native check.
 
 **Story as a chat, 1.9.54** (2026-10-21): Ben disliked the story screen. Options A–E and edge cases are on the canvas, and he
 chose E2: the story reads like a messaging app in the app's own look (white and sea bubbles, both faces and names at the

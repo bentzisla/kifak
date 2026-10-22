@@ -18,7 +18,7 @@ The one place for everything that is **not fixed or not decided yet**: owner dec
 | P4 | Google ID tokens are verified without a nonce / `azp` check (matches ADR 0007, leaves a one-hour replay window). | Add a nonce and record it in the ADR. | audit B11 |
 | P5 | iOS Google sign-in registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme. | Set the real iOS client id before any iOS build. | audit M14 |
 | P6 | Dialogue `say` lines: a user turn that shows only `hintHe` (recall inside a conversation). | A separate ADR after the ADR 0017 pilot. | [adr/0017](adr/0017-say-he-to-ar.md) decision 6 |
-| D8 | UI redesign character art (R9): nine characters are in the app since 1.9.51 (idle; Abu Samir and Dr. Nadia also happy, empathetic, talking, celebrate), from Ben's Gemini images cut out with `tools/char-art`. Still open: Samira's four moods (happy and celebrate show on Lesson Complete; until then her idle), "talking" for the others, and a native speaker's check of cultural fit (Umm Samir's and Dr. Nadia's head covering left out until then). | Close when the remaining images are in and a native speaker has looked at the cast. | [plans/2026-10-ui-redesign.md](plans/2026-10-ui-redesign.md) §5.1 |
+| D8 | UI redesign character art (R9): nine characters are in the app since 1.9.51, all with five states (idle, happy, empathetic, talking, celebrate) since 1.9.57, from Ben's Gemini images cut out with `tools/char-art`. Still open: a native speaker's check of cultural fit (Umm Samir's and Dr. Nadia's head covering left out until then). | Close when a native speaker has looked at the cast. | [plans/2026-10-ui-redesign.md](plans/2026-10-ui-redesign.md) §5.1 |
 
 ## 2. Native-speaker checks
 

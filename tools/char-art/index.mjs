@@ -28,6 +28,8 @@ fs.mkdirSync(out, { recursive: true });
 const ID = { 'Abu Samir': 'abu_samir', 'Umm Samir': 'umm_samir', 'Dr Nadia': 'dr_nadia', Gilad: 'gilad', Judy: 'judy', Karim: 'karim', Samira: 'samira', Shir: 'shir', 'The bus driver': 'sawwaq' };
 const STATE = { main: 'idle', idle: 'idle', happy: 'happy', empathetic: 'empathetic', talking: 'talking', celebrate: 'celebrate' };
 const SHEET_STATES = ['happy', 'empathetic', 'talking', 'celebrate'];
+/** Images whose enclosed background gaps are removed too (Umm Samir's hand and ladle); see pass 2 in `cut`. */
+const GAPS = new Set(['umm_samir_idle']);
 
 /** Head crop: a box around the head, found from the alpha of the figure's top rows (above any raised arms' width). */
 async function headCrop(png) {
@@ -80,17 +82,50 @@ async function cut(buf, name, opts = {}) {
   for (let x = 0; x < W; x++) edges.push(x);
   for (let y = 0; y < H - 1; y++) edges.push(y * W, y * W + W - 1);
   fill(edges, S_OUT);
-  // 2. Enclosed gaps (between a hand and a ladle): unreached areas of pure background colour, 300 px or more.
+  // 2. Enclosed gaps: unreached areas of pure background colour, 60 px or more, that are background seen through the figure
+  //    (between Judy's braids, Umm Samir's hand and ladle). The test is what lies 3-5 px outside a gap: at least 10% HAIR
+  //    (dark, colourless) means a gap in the hair. Eye whites (0.02-0.06) and teeth (0) are bordered by skin, iris and lips, and
+  //    a teeth-shaped gap (wider than 1.8x its height) always stays, even under a dark beard. The images in GAPS lose every
+  //    enclosed gap but teeth (Umm Samir's ladle is bordered by her hand). Measured on Judy's and Umm Samir's images.
   const lab = new Uint8Array(N);
   const gapSeeds = [];
+  const hairLike = (k) => {
+    const i = k * 3; const r = data[i], g = data[i + 1], b = data[i + 2];
+    return r + g + b < 270 && Math.abs(r - g) < 30 && Math.abs(g - b) < 30;
+  };
+  const seen = new Uint8Array(N);
   for (let k0 = 0; k0 < N; k0++) {
     if (bg[k0] || lab[k0] || d[k0] >= 5) continue;
     const comp = [k0]; lab[k0] = 1;
+    let x0 = W, x1 = 0, y0 = H, y1 = 0;
     for (let i = 0; i < comp.length; i++) {
-      const k = comp[i]; const x = k % W;
+      const k = comp[i]; const x = k % W; const y = (k - x) / W;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
       for (const n of [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, k - W, k + W]) if (n >= 0 && n < N && !bg[n] && !lab[n] && d[n] < 5) { lab[n] = 1; comp.push(n); }
     }
-    if (comp.length >= 300) gapSeeds.push(...comp);
+    if (comp.length < 60 || x1 - x0 + 1 > 1.8 * (y1 - y0 + 1)) continue;
+    let remove = GAPS.has(name);
+    if (!remove) {
+      // The ring 3-5 px outside the gap: grow it five steps and count the last three.
+      const touched = [...comp];
+      for (const k of comp) seen[k] = 1;
+      let front = comp, ring = 0, hair = 0;
+      for (let s = 1; s <= 5; s++) {
+        const next = [];
+        for (const k of front) {
+          const x = k % W;
+          for (const n of [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, k - W, k + W]) {
+            if (n < 0 || n >= N || seen[n]) continue;
+            seen[n] = 1; touched.push(n); next.push(n);
+            if (s >= 3 && !bg[n]) { ring++; if (hairLike(n)) hair++; }
+          }
+        }
+        front = next;
+      }
+      for (const k of touched) seen[k] = 0;
+      remove = hair >= ring * 0.1;
+    }
+    if (remove) gapSeeds.push(...comp);
   }
   fill(gapSeeds, S_OUT);
   // 3. White page: the JPEG halo around hair and arms is looser than the strict fill, so take pixels up to T_OUT, but
@@ -132,22 +167,36 @@ async function cut(buf, name, opts = {}) {
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) m = Math.min(m, a0[(y + dy) * W + x + dx]);
     rgba[(y * W + x) * 4 + 3] = m;
   }
-  // Drop specks: opaque islands smaller than 1% of the largest one (the figure).
+  // Keep the figure: its largest opaque island, plus islands of at least 1% of it whose centre lies inside its outline box
+  // (earrings, a ladle). Specks go, and so do a sheet's printed mood names above the head and a neighbour's arm cut off at
+  // the edge of the crop.
   const comp = new Int32Array(N).fill(-1);
   const sizes = [];
+  const boxes = [];
   for (let k0 = 0; k0 < N; k0++) {
     if (comp[k0] >= 0 || rgba[k0 * 4 + 3] <= 24) continue;
     const id = sizes.length; const q = [k0]; comp[k0] = id;
+    const b = { x0: W, y0: H, x1: 0, y1: 0 };
     for (let i = 0; i < q.length; i++) {
-      const k = q[i]; const x = k % W;
+      const k = q[i]; const x = k % W; const y = (k - x) / W;
+      if (x < b.x0) b.x0 = x; if (x > b.x1) b.x1 = x; if (y < b.y0) b.y0 = y; if (y > b.y1) b.y1 = y;
       for (const n of [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, k - W, k + W]) if (n >= 0 && n < N && comp[n] < 0 && rgba[n * 4 + 3] > 24) { comp[n] = id; q.push(n); }
     }
     sizes.push(q.length);
+    boxes.push(b);
   }
-  const keepMin = Math.max(...sizes) * 0.01;
+  const main = sizes.indexOf(Math.max(...sizes));
+  const mb = boxes[main];
+  const keep = sizes.map((sz, id) => {
+    if (id === main) return true;
+    const b = boxes[id]; const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+    // A piece touching the crop's side is a neighbour's (in a sheet), never the figure's own detail.
+    const atSide = b.x0 <= 1 || b.x1 >= W - 2;
+    return !atSide && sz >= sizes[main] * 0.01 && cx >= mb.x0 && cx <= mb.x1 && cy >= mb.y0 && cy <= mb.y1;
+  });
   let minX = W, minY = H, maxX = 0, maxY = 0;
   for (let k = 0; k < N; k++) {
-    if (comp[k] >= 0 && sizes[comp[k]] < keepMin) rgba[k * 4 + 3] = 0;
+    if (comp[k] >= 0 && !keep[comp[k]]) rgba[k * 4 + 3] = 0;
     if (rgba[k * 4 + 3] > 40) { const x = k % W, y = (k - x) / W; minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
   }
   const pad = 8;
@@ -161,6 +210,32 @@ async function cut(buf, name, opts = {}) {
   return { name, white, kb: Math.round(fs.statSync(path.join(out, `${name}.webp`)).size / 1024) };
 }
 
+/** For each fraction in `near`, the x (within ±8% of the width) whose pixel column has the fewest figure pixels. */
+async function gapsNear(src, W, H, near) {
+  const { data } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const bgc = [data[0], data[1], data[2]];
+  const count = new Array(W).fill(0);
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 3;
+    if (Math.hypot(data[i] - bgc[0], data[i + 1] - bgc[1], data[i + 2] - bgc[2]) > 30) count[x]++;
+  }
+  return near.map((f) => {
+    let best = Math.round(W * f);
+    for (let x = Math.round(W * (f - 0.08)); x <= Math.round(W * (f + 0.08)); x++) if (count[x] < count[best]) best = x;
+    return best;
+  });
+}
+
+/** True when a narrow vertical band at `at` (a fraction of the width) is mostly plain background. */
+async function emptyVerticalBand(src, W, H, at) {
+  const band = await sharp(src).removeAlpha().extract({ left: Math.round(W * (at - 0.01)), top: 0, width: Math.round(W * 0.02), height: H }).raw().toBuffer();
+  const corner = await sharp(src).removeAlpha().extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
+  let figure = 0;
+  for (let i = 0; i < band.length; i += 3) if (Math.hypot(band[i] - corner[0], band[i + 1] - corner[1], band[i + 2] - corner[2]) > 30) figure++;
+  // Measured on the sheets so far: about 0.8 of the line is figure on a 2x2 grid, under 0.3 on a row of four.
+  return figure / (band.length / 3) < 0.5;
+}
+
 const results = [];
 for (const f of fs.readdirSync(srcDir).filter((x) => /\.jpe?g$/i.test(x)).sort()) {
   const base = f.replace(/\.jpe?g$/i, '');
@@ -170,11 +245,23 @@ for (const f of fs.readdirSync(srcDir).filter((x) => /\.jpe?g$/i.test(x)).sort()
   const src = fs.readFileSync(path.join(srcDir, f));
   if (suffix === 'moods') {
     const m = await sharp(src).metadata();
-    const hw = Math.floor(m.width / 2), hh = Math.floor(m.height / 2);
+    // A sheet is a 2x2 grid or one row of four (in the reading order of SHEET_STATES either way). A row of four has an empty
+    // gap a quarter of the way across, between its first two pictures; a grid has its first column's figures there. (The
+    // middle row line is no test: a grid's top figures are cut off right at it.)
+    const row = await emptyVerticalBand(src, m.width, m.height, 0.25);
+    const cols = row ? 4 : 2, rows = row ? 1 : 2;
+    const ch = Math.floor(m.height / rows);
+    // Column edges: a grid splits in the middle; a row of four splits where the figures are farthest apart (the emptiest
+    // column near each quarter), so a raised arm is not cut off.
+    const xs = row ? [0, ...(await gapsNear(src, m.width, m.height, [0.25, 0.5, 0.75])), m.width] : [0, Math.floor(m.width / 2), m.width];
     for (const [i, st] of SHEET_STATES.entries()) {
-      // Inset 3%: the sheet has thin divider lines between its pictures.
-      const ix = Math.round(hw * 0.03), iy = Math.round(hh * 0.03);
-      const q = await sharp(src).extract({ left: (i % 2) * hw + ix, top: Math.floor(i / 2) * hh + iy, width: hw - 2 * ix, height: hh - iy - (i < 2 ? iy : 0) }).toBuffer();
+      const c = i % cols, r = Math.floor(i / cols);
+      const cw = xs[c + 1] - xs[c];
+      // Inset 3% (of a grid cell) from every side: sheets may have thin divider lines between their pictures. Printed mood
+      // names and a neighbour's arm are separate shapes, which the figure filter drops.
+      const ix = row ? 0 : Math.round(cw * 0.03), iy = Math.round(ch * 0.03);
+      const left = xs[c] + ix, top = r * ch + iy;
+      const q = await sharp(src).extract({ left, top, width: cw - 2 * ix, height: Math.min(ch - 2 * iy, m.height - top) }).toBuffer();
       results.push(await cut(q, `${ID[charName]}_${st}`));
     }
   } else if (STATE[suffix]) {
