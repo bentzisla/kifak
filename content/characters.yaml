@@ -4,13 +4,13 @@ characters:
   nameHe: סמירה
   gender: f
   voiceId: samira
-  descriptionHe: סטודנטית לסיעוד מנצרת, בת 23, אנרגטית. המדריכה הראשית; מופיעה באונבורדינג.
+  descriptionHe: סטודנטית לסיעוד מנצרת, בת 23. המדריכה הראשית; מופיעה באונבורדינג.
 - id: abu_samir
   nameAr: أبو سمير
   nameHe: אבו סמיר
   gender: m
   voiceId: abu_samir
-  descriptionHe: בעל מכולת ובית קפה בעכו, בן 60, חם ומצחיק. שוק, אוכל, ברכות ואירוח.
+  descriptionHe: בעל מכולת ובית קפה בעכו, בן 60. שוק, אוכל, ברכות ואירוח.
 - id: umm_samir
   nameAr: أم سمير
   nameHe: אם סמיר
@@ -46,7 +46,7 @@ characters:
   nameHe: גלעד
   gender: m
   voiceId: gilad
-  descriptionHe: עובד עם כרים בחברת ההיי-טק בחיפה, בן 35, חברותי וקצת חנון. ישראלי יהודי שלמד ערבית מדוברת כמבוגר; עבודה, שכנות, ספורט ואוכל.
+  descriptionHe: עובד עם כרים בחברת ההיי-טק בחיפה, בן 35. ישראלי יהודי שלמד ערבית מדוברת כמבוגר; עבודה, שכנות, ספורט ואוכל.
 - id: user
   nameAr: دانيال / دانيالا
   nameHe: '{דניאל|דניאלה}'
@@ -58,4 +58,4 @@ characters:
   nameHe: ד״ר נאדיה
   gender: f
   voiceId: dr_nadia
-  descriptionHe: רופאה בבית חולים בחיפה, בת 45, רגועה וחמה. בריאות, עבודה ונימוס.
+  descriptionHe: רופאה בבית חולים בחיפה, בת 45. בריאות, עבודה ונימוס.
