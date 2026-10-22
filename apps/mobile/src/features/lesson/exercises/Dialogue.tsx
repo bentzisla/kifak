@@ -5,13 +5,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { course, lexicon } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, Icon, ProgressBar, radius, space, useTheme } from '@/ui';
+import { AppText, Button, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
+import { AudioButton } from '../components/AudioButton';
 import { ChoiceList } from '../components/ChoiceList';
 import { GlossableHebrew } from '../components/WordGloss';
 import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../components/layout';
-import { Prompt } from '../components/Prompt';
 import { SpeakFlow } from '../components/SpeakFlow';
 import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
@@ -20,7 +20,7 @@ import { judgeLineAttempt } from '../dialogueRetry';
 import { correctHaptic, lightHaptic, wrongHaptic } from '../haptics';
 import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
-import { Avatar, SceneHeader, speakerTint, type CharacterLike } from './dialogue/parts';
+import { Avatar, speakerTint, type CharacterLike } from './dialogue/parts';
 
 const TYPING_MS = 700;
 
@@ -47,8 +47,9 @@ export function Dialogue({
   scrollToEnd,
   skipListening,
 }: ExerciseProps<'dialogue'>) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
+  const taskEdge = colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowSm, colorScheme);
   const { play: playClip, stop, playing } = useArabicAudio();
   // Sound off: the dialogue is read as text, with no playback and no replay controls (ADR 0014 §6).
   const silent = !!skipListening;
@@ -202,36 +203,34 @@ export function Dialogue({
   const title = names.length <= 1 ? `שיחה עם ${names[0] ?? 'דמות'}` : `שיחה: ${names.join(', ')}`;
   const charPlaying = !!isCharLine && phase === 'shown' && playing;
   const learnerSide = alignStart === 'flex-end' ? 'flex-start' : 'flex-end';
+  // A chat: the learner on the other side; the characters on the start side, like a group chat. A scene with no learner line
+  // (narration) puts its second character on the other side, as the story chat does.
+  const hasUser = lines.some((l) => l.speaker === 'user');
   const sideOf = (speaker: string): 'flex-start' | 'flex-end' => {
     if (speaker === 'user') return learnerSide;
+    if (hasUser) return alignStart;
     const idx = cast.findIndex((ch) => ch.id === speaker);
     return (idx < 0 ? 0 : idx) % 2 === 0 ? alignStart : learnerSide;
   };
+  const counter = `שורה ${Math.min(lines.length, isDone ? lines.length : cur + 1)} מתוך ${lines.length}`;
+  const status =
+    typingNow && line
+      ? `${nameOf(line.speaker)} ${speakerGenderOf(line.speaker) === 'f' ? 'מקלידה…' : 'מקליד…'}`
+      : isTask && !answered(cur)
+        ? 'התור שלך'
+        : names.join(' ו');
+  // A run of lines by one speaker shows the name and face once, at its first line.
+  const firstOfRun = lines.slice(0, shownCount).map((l, i) => i === 0 || lines[i - 1]!.speaker !== l.speaker);
 
   return (
     <View style={styles.wrap}>
-      <Prompt>{title}</Prompt>
-      <View style={styles.progress} testID="dialogue-progress">
-        <ProgressBar ratio={lines.length === 0 ? 1 : Math.min(1, (isDone ? lines.length : cur + 1) / lines.length)} variant="thin" />
-        <AppText variant="heCaption" color="textSecondary">
-          {`${Math.min(lines.length, isDone ? lines.length : cur + 1)} מתוך ${lines.length}`}
-        </AppText>
-      </View>
-      <SceneHeader cast={cast} learnerLabel={learnerLabel} currentSpeaker={currentSpeaker} />
+      <ChatHeader cast={cast} title={title} status={status} counter={counter} />
       <View style={styles.chat}>
         {lines.slice(0, shownCount).map((l, i) => {
           const mine = l.speaker === 'user';
           const isLast = i === cur;
           if (isLast && typingNow) {
-            return (
-              <TypingRow
-                key={i}
-                id={l.speaker}
-                name={nameOf(l.speaker)}
-                gender={speakerGenderOf(l.speaker)}
-                colors={c}
-              />
-            );
+            return <TypingRow key={i} id={l.speaker} name={nameOf(l.speaker)} first={firstOfRun[i]!} colors={c} />;
           }
           const pendingTask = mine && l.userTask !== undefined && !answered(i);
           const res = results[i];
@@ -243,6 +242,8 @@ export function Dialogue({
               index={i}
               mine={mine}
               atEnd={sideOf(l.speaker) !== alignStart}
+              first={firstOfRun[i]!}
+              current={isLast}
               name={nameOf(l.speaker)}
               speakerId={l.speaker}
               pending={pendingTask}
@@ -250,17 +251,18 @@ export function Dialogue({
               gender={gender}
               showTranslit={showTranslit}
               text={shownText}
-              compact={!isLast}
               playing={live}
               result={res}
               colors={c}
               onReplay={!mine && !silent ? () => play(l.text, lineAudio(l.speaker)) : undefined}
+              onReplaySlow={!mine && !silent ? () => play(l.text, { ...lineAudio(l.speaker), slow: true }) : undefined}
             />
           );
         })}
       </View>
       {isTask && line && !answered(cur) && (
-        <View style={styles.task} testID="dialogue-task">
+        // Your turn's tool, in a card under the chat (where a chat app has its input).
+        <View style={[styles.task, { backgroundColor: c.surface }, taskEdge]} testID="dialogue-task">
           <TaskArea
             key={cur}
             line={line}
@@ -280,29 +282,65 @@ export function Dialogue({
   );
 }
 
-function TypingRow({ id, name, gender, colors }: { id: string; name: string; gender?: 'm' | 'f'; colors: Colors }) {
-  const typing = gender === 'f' ? 'מקלידה…' : 'מקליד…';
+/** The chat's header: the faces of the characters, the conversation's name, what is happening now, and the line count. */
+function ChatHeader({ cast, title, status, counter }: { cast: CharacterLike[]; title: string; status: string; counter: string }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
   return (
-    <View style={[styles.turn, { alignSelf: alignStart }]} testID="dialogue-typing">
+    <View style={[styles.header, { borderBottomColor: c.border }]} testID="dialogue-scene">
+      <View style={{ flexDirection: rowFromRight }}>
+        {cast.slice(0, 3).map((ch, i) => (
+          <View key={ch.id} style={i > 0 ? { marginStart: -8 } : undefined}>
+            <Avatar id={ch.id} label={ch.nameHe} size={36} />
+          </View>
+        ))}
+      </View>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <AppText variant="heBodyStrong" style={{ textAlign: textAlignStart }}>
+          {title}
+        </AppText>
+        <AppText variant="heSmall" color="textSecondary" testID="dialogue-status" style={{ textAlign: textAlignStart }}>
+          {status}
+        </AppText>
+      </View>
+      <AppText variant="heCaption" color="textTertiary" testID="dialogue-progress">
+        {counter}
+      </AppText>
+    </View>
+  );
+}
+
+function TypingRow({ id, name, first, colors }: { id: string; name: string; first: boolean; colors: Colors }) {
+  return (
+    <View style={[styles.turn, { alignSelf: alignStart, marginTop: first ? space.s3 : 0 }]} testID="dialogue-typing" accessibilityLabel={`${name}, מקליד`}>
+      {first ? (
+        <AppText variant="heCaption" style={[styles.name, { color: speakerTint(id, colors), textAlign: textAlignStart, marginHorizontal: 40 }]}>
+          {name}
+        </AppText>
+      ) : null}
       <View style={styles.charRow}>
-        <Avatar id={id} label={name} size={36} talking />
-        <View style={[styles.bubble, styles.typingBubble, { backgroundColor: colors.bgSunken, borderColor: colors.border }]}>
-          <AppText variant="heCaption" style={{ color: speakerTint(id, colors), fontWeight: '700' }}>
-            {name}
-          </AppText>
-          <AppText variant="heCaption" color="textSecondary">
-            {typing}
-          </AppText>
+        {first ? <Avatar id={id} label={name} size={32} talking /> : <View style={{ width: 32 }} />}
+        <View style={[styles.bubble, { backgroundColor: colors.surface, flexDirection: rowFromRight, gap: 5, paddingVertical: space.s4 }]}>
+          {[0, 1, 2].map((k) => (
+            <View key={k} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.textTertiary, opacity: 0.7 }} />
+          ))}
         </View>
       </View>
     </View>
   );
 }
 
+/**
+ * One line of the dialogue as a chat message: a character on the start side in a white card, with their face and name at the
+ * start of a run; the learner ("you") on the other side in a deep sea bubble, with no face (as in any chat). Your open turn is
+ * a dashed bubble with the hint. The newest character line gets the play and slow buttons; older ones a small replay icon.
+ */
 function Turn({
   index,
   mine,
   atEnd,
+  first,
+  current,
   name,
   speakerId,
   pending,
@@ -310,15 +348,17 @@ function Turn({
   gender,
   showTranslit,
   text,
-  compact,
   playing,
   result,
   colors,
   onReplay,
+  onReplaySlow,
 }: {
   index: number;
   mine: boolean;
   atEnd: boolean;
+  first: boolean;
+  current: boolean;
   name: string;
   speakerId: string;
   pending: boolean;
@@ -326,92 +366,103 @@ function Turn({
   gender: ExerciseProps['gender'];
   showTranslit: boolean;
   text: DialogueLine['text'];
-  compact: boolean;
   playing: boolean;
   result: CheckResult | 'skipped' | undefined;
   colors: Colors;
   onReplay?: () => void;
+  onReplaySlow?: () => void;
 }) {
-  const tint = speakerTint(speakerId, colors);
+  const { colorScheme } = useTheme();
   const side = atEnd ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
   const verdict = result && result !== 'skipped' ? result.verdict : undefined;
-  // A hairline edge; colour only for a state (verdict, the learner's pending turn, the line being played). The corner next to
-  // the portrait is the bubble's tail (R7: no coloured side bar).
-  const border =
-    verdict === 'wrong' ? colors.error : verdict === 'correct' ? colors.success : pending ? colors.outline : playing ? colors.primary : colors.border;
-  const bg = mine ? colors.primarySoft : colors.surface;
-  const inner = (
-    <View
-      style={[
-        styles.bubble,
-        {
-          backgroundColor: bg,
-          borderColor: border,
-          borderStyle: pending ? 'dashed' : 'solid',
-          borderWidth: verdict || pending || playing ? 1.5 : 1,
-          [bottomCorner(atEnd ? 'left' : 'right')]: radius.sm / 2,
-        },
-      ]}
-    >
-      <AppText variant="heCaption" testID={`dialogue-speaker-${index}`} style={{ color: tint, fontWeight: '700' }}>
-        {name}
-      </AppText>
-      {pending ? (
-        <View style={{ gap: space.s2 }}>
-          <AppText variant="heSmall" color="textSecondary">
-            התור שלכם…
-          </AppText>
-          {hintHe ? (
-            // ADR 0020 §5: a word of the hint opens its Arabic in this line, as a hint that costs that item.
-            <View testID={`dialogue-hint-${index}`}>
-              <GlossableHebrew text={heG(hintHe, gender)} variant="heBody" style={{ textAlign: 'auto' }} arabic={[resolveGender(text, gender).ar]} />
-            </View>
-          ) : null}
+  // The learner's own lines (and a second speaker of a narrated scene) sit on the other side, in the deep sea bubble.
+  const filled = atEnd && !pending;
+  const corner = { [bottomCorner(atEnd ? 'left' : 'right')]: radius.sm / 2 };
+  const label = mine && pending ? 'התור שלך' : name;
+  const bubble = pending ? (
+    <View style={[styles.bubble, styles.pending, { borderColor: colors.primary }, corner]}>
+      {hintHe ? (
+        // ADR 0020 §5: a word of the hint opens its Arabic in this line, as a hint that costs that item.
+        <View testID={`dialogue-hint-${index}`}>
+          <GlossableHebrew text={heG(hintHe, gender)} variant="heBodyStrong" style={{ textAlign: 'auto' }} arabic={[resolveGender(text, gender).ar]} />
         </View>
       ) : (
-        <View style={{ gap: space.s2 }}>
-          <ArabicBlock text={text} gender={gender} showTranslit={showTranslit} size={compact ? 'S' : 'M'} align="start" glossable />
-          {onReplay ? (
-            <Pressable
-              onPress={onReplay}
-              accessibilityRole="button"
-              accessibilityLabel={`השמעה, ${name}`}
-              hitSlop={10}
-              testID={`dialogue-replay-${index}`}
-              style={styles.replay}
-            >
-              <Icon name="speaker" size={22} color={playing ? 'primary' : tint} />
-              <AppText variant="heCaption" color="textSecondary">
-                השמעה
-              </AppText>
-            </Pressable>
-          ) : null}
-        </View>
-      )}
-      {verdict && (
-        <AppText variant="heSmall" style={{ color: verdict === 'wrong' ? colors.error : colors.success }}>
-          {verdict === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
-        </AppText>
-      )}
-      {result === 'skipped' && (
-        <AppText variant="heSmall" color="textSecondary" testID={`dialogue-skipped-${index}`}>
-          דילגתם על הדיבור
+        <AppText variant="heBodyStrong" color="primary">
+          התור שלך…
         </AppText>
       )}
     </View>
+  ) : (
+    <View
+      style={[
+        styles.bubble,
+        filled
+          ? { backgroundColor: colors.primaryFill }
+          : { backgroundColor: colors.surface, ...(colorScheme === 'dark' ? { borderWidth: 1, borderColor: colors.border } : surfaceShadow(elevation.shadowSm, colorScheme)) },
+        corner,
+      ]}
+    >
+      <ArabicBlock
+        text={text}
+        gender={gender}
+        showTranslit={showTranslit}
+        size="S"
+        align="start"
+        // Your own line is not glossed (you just said it); on the sea fill its text is light.
+        glossable={!filled}
+        color={filled ? 'onPrimaryFill' : undefined}
+        translitColor={filled ? 'onPrimaryFillMuted' : undefined}
+      />
+      {verdict ? (
+        <AppText variant="heSmall" style={{ color: filled ? colors.onPrimaryFill : verdict === 'wrong' ? colors.error : colors.success, fontFamily: fonts.fontUi[600] }}>
+          {verdict === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
+        </AppText>
+      ) : null}
+      {result === 'skipped' ? (
+        <AppText variant="heSmall" testID={`dialogue-skipped-${index}`} style={{ color: filled ? colors.onPrimaryFillMuted : colors.textSecondary }}>
+          דילגתם על הדיבור
+        </AppText>
+      ) : null}
+      {onReplay && !current ? (
+        <Pressable
+          onPress={onReplay}
+          accessibilityRole="button"
+          accessibilityLabel={`השמעה, ${name}`}
+          hitSlop={12}
+          testID={`dialogue-replay-${index}`}
+          style={{ alignSelf: 'flex-start', paddingTop: space.s1 }}
+        >
+          <Icon name="speaker" size={16} color={filled ? 'onPrimaryFillMuted' : 'textTertiary'} />
+        </Pressable>
+      ) : null}
+    </View>
   );
-
+  const face = mine ? null : first ? <Avatar id={speakerId} label={name} size={32} talking={playing} /> : <View style={{ width: 32 }} />;
   return (
     <View
-      style={[styles.turn, { alignSelf: side }]}
+      style={[styles.turn, { alignSelf: side, marginTop: first ? space.s3 : 0 }]}
       testID={`dialogue-turn-${index}`}
-      accessibilityLabel={`${name}${pending ? ', התור שלכם' : ''}`}
+      accessibilityLabel={`${name}${pending ? ', התור שלך' : ''}`}
     >
-      <View style={atEnd ? styles.userRow : styles.charRow}>
-        {!atEnd && <Avatar id={speakerId} label={name} size={36} talking={playing || (mine && pending)} />}
-        {inner}
-        {atEnd && <Avatar id={speakerId} label={name} size={36} talking={playing || (mine && pending)} />}
+      {first || pending ? (
+        <AppText
+          variant="heCaption"
+          testID={`dialogue-speaker-${index}`}
+          style={[styles.name, { color: mine ? colors.primary : speakerTint(speakerId, colors), textAlign: atEnd ? 'left' : textAlignStart, marginHorizontal: mine ? 4 : 40 }]}
+        >
+          {label}
+        </AppText>
+      ) : null}
+      <View style={[styles.charRow, atEnd ? { flexDirection: rowFromRight === 'row' ? 'row-reverse' : 'row' } : null]}>
+        {face}
+        {bubble}
       </View>
+      {onReplay && current ? (
+        <View style={{ flexDirection: rowFromRight, gap: space.s3, alignSelf: side, marginHorizontal: mine ? 0 : 40, marginTop: space.s2 }}>
+          <AudioButton size="sm" strong playing={playing} onPress={onReplay} testID={`dialogue-replay-${index}`} label={`השמעה, ${name}`} />
+          {onReplaySlow ? <AudioButton size="sm" slow onPress={onReplaySlow} testID={`dialogue-replay-slow-${index}`} /> : null}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -498,23 +549,21 @@ function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<Task
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: space.s4, alignSelf: 'stretch' },
-  progress: { gap: space.s2, alignSelf: 'stretch' },
-  chat: { gap: space.s4, alignSelf: 'stretch' },
-  turn: { maxWidth: '92%', minWidth: 0, gap: space.s2 },
+  wrap: { gap: space.s3, alignSelf: 'stretch' },
+  header: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, paddingBottom: space.s3, borderBottomWidth: 1, alignSelf: 'stretch' },
+  chat: { gap: space.s2, alignSelf: 'stretch' },
+  turn: { maxWidth: '88%', minWidth: 0, gap: 3 },
+  name: { fontFamily: fonts.fontUi[700] },
   charRow: { flexDirection: rowFromRight, alignItems: 'flex-end', gap: space.s2, maxWidth: '100%', minWidth: 0 },
-  userRow: { flexDirection: rowFromRight, alignItems: 'flex-end', gap: space.s2, maxWidth: '100%', minWidth: 0 },
   bubble: {
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderWidth: 1,
-    borderRadius: radius.md,
+    borderRadius: 20,
     paddingHorizontal: space.s4,
     paddingVertical: space.s3,
-    gap: space.s2,
+    gap: space.s1,
   },
-  typingBubble: { minWidth: 96 },
-  replay: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2, alignSelf: 'flex-start', minHeight: 48 },
-  task: { gap: space.s3, alignSelf: 'stretch' },
+  pending: { borderWidth: 2, borderStyle: 'dashed', backgroundColor: 'transparent' },
+  task: { gap: space.s3, alignSelf: 'stretch', borderRadius: 20, padding: space.s4, marginTop: space.s3 },
 });
