@@ -23,8 +23,15 @@ export type CardJson = {
  */
 export type Grade = 'again' | 'hard' | 'good' | 'easy';
 
+/**
+ * Decision D1 (audit C3, 2026-10-23): no short-term learning steps. With ts-fsrs's default `enable_short_term: true` a
+ * first `good` made a card due in 10 minutes (and `again` in 1), which inflated due counts and review pressure and let a
+ * warm-up take an item met minutes ago; ADR 0012 assumes the first interval is days. Every grade now schedules in whole
+ * days and every reviewed card is in the review state (a lapse stays in it too, with lower stability).
+ */
+const SHORT_TERM = { enable_short_term: false } as const;
 /** Stock scheduler (request_retention 0.9 = tier 3); used when no importance is given and for retrievability. */
-const scheduler = fsrs();
+const scheduler = fsrs(generatorParameters(SHORT_TERM));
 /** One scheduler per importance tier (ADR 0008 §2), built on first use. Tier 3 is the stock scheduler. */
 const tierSchedulers = new Map<Importance, FSRS>([[DEFAULT_IMPORTANCE, scheduler]]);
 const RATINGS = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
@@ -61,7 +68,7 @@ function schedulerFor(importance: number | undefined): FSRS {
   const tier = importanceOf({ importance });
   let s = tierSchedulers.get(tier);
   if (!s) {
-    s = fsrs(generatorParameters({ request_retention: TARGET_RETENTION[tier] }));
+    s = fsrs(generatorParameters({ ...SHORT_TERM, request_retention: TARGET_RETENTION[tier] }));
     tierSchedulers.set(tier, s);
   }
   return s;
@@ -124,6 +131,8 @@ export function retrievability(card: CardJson, now: Date): number {
  * ADR 0019 §3: a grade that is `hard` only because the item was recognised (never recalled) applies as `hard` to a card in
  * FSRS's review state, and as `good` to a new or learning card: `hard` repeats a learning step, so a weak item that is only
  * ever asked in recognition (generated reviews below 7 days of stability are) would never graduate.
+ * Since decision D1 (no short-term steps) every reviewed card is in the review state, so in practice only a new card turns
+ * `hard` into `good` (`hard` no longer repeats a step, so the reason above is gone; the rule stays for cards stored earlier).
  */
 export function settleRecognitionGrade(grade: Grade, recognitionOnly: boolean | undefined, card: CardJson | undefined): Grade {
   if (!recognitionOnly || grade !== 'hard') return grade;

@@ -17,6 +17,8 @@ const prefs = { skipSpeaking: false, skipListening: false };
 
 const readSelect: Exercise = { kind: 'read_select', prompt: ar('هون'), options: ['פה', 'שם'], answer: 0 };
 const typeAr: Exercise = { kind: 'type_ar', promptHe: 'קפה', answers: ['قهوة'] };
+// I10: speak_respond's "הצגת התשובה" before the attempt is submitted as `{ hinted: true }`.
+const speakRespond: Exercise = { kind: 'speak_respond', questionAudio: ar('شو بدك'), promptHe: 'מה תרצה?', expected: [ar('قهوة')] };
 const lessonOf = (exercises: Exercise[]): Lesson => ({ id: 't.l1', type: 'frame', newItems: [], reviewItems: [], exercises });
 const timing = { shownAt: 0, answeredAt: 2_000 };
 
@@ -35,6 +37,7 @@ const passOf = (summary: ReturnType<typeof finishSession>, id: string) => {
 describe.each([
   ['read_select', readSelect, { kind: 'choice', index: 0 } as Answer, 'w.hon', { kind: 'choice', index: 1 } as Answer],
   ['type_ar', typeAr, { kind: 'typed', text: 'قهوة' } as Answer, 'w.ahwe', { kind: 'typed', text: 'شاي' } as Answer],
+  ['speak_respond', speakRespond, { kind: 'stt', transcript: 'قهوة' } as Answer, 'w.ahwe', { kind: 'self', ok: false } as Answer],
 ] as const)('%s with a hint', (_name, exercise, right, id, wrong) => {
   it('without a hint the item grades good', () => {
     const { summary, state } = play(exercise, right, false);
@@ -59,6 +62,15 @@ describe.each([
     const { summary, state } = play(exercise, wrong, true);
     expect(gradeOf(summary, id)).toBe('again');
     expect(state.firstTryInfo[0]!.hinted).toBeUndefined();
+  });
+});
+
+describe('speak_respond with the answer shown (I10)', () => {
+  it('"I said it right" after the answer was shown is hard too, and no first-try success', () => {
+    const { summary, state } = play(speakRespond, { kind: 'self', ok: true }, true);
+    expect(gradeOf(summary, 'w.ahwe')).toBe('hard');
+    expect(state.firstTryInfo[0]!.hinted).toBe(true);
+    expect(summary.skillOutcomes?.every((o) => !o.firstTryCorrect)).toBe(true);
   });
 });
 
