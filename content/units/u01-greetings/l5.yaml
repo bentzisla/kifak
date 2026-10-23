@@ -110,7 +110,7 @@ exercises:
     heTranslit: אַהּ
   answer: 0
 - kind: say_he_to_ar
-  promptHe: אהלן גם {לך|לך}
+  promptHe: אהלן גם {לְךָ|לָךְ}
   target:
     ar: أهلا فيك / فيكِ
     heTranslit: אַהְלַן פִיכּ / פִיכִּי
