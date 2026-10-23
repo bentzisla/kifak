@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('expo-localization', () => ({ getCalendars: () => [{ timeZone: 'UTC' }] }));
 
-import { catchUpGateState } from './catchUp';
+import { catchUpGateState, wordCatchUpLessons } from './catchUp';
 import { allLessons, playedLessons } from './helpers';
 
 // Real course lessons: pretend u01.l2 was added behind a learner who is at u01.l4 (ADR 0023).
@@ -29,5 +29,15 @@ describe('catch-up lessons in the store (ADR 0023)', () => {
     expect(gate).toEqual({ kind: 'catchUp', lessonId: ids[1] });
     const all = new Set(allLessons().flatMap((l) => l.newItems));
     expect(catchUpGateState({ steps, path: { nextIndex: 3, newBefore: [1] }, introduced: all })).toEqual({ kind: 'open' });
+  });
+});
+
+describe('word catch-up lessons (Ben, 2026-10-24)', () => {
+  it('leave out a lesson behind the learner that teaches no words (a story lesson added later)', () => {
+    const story = allLessons().find((l) => l.type === 'story' && l.newItems.length === 0)!;
+    const teaching = allLessons().find((l) => l.newItems.length > 0 && l.id !== story.id)!;
+    const s: PathStep[] = [{ kind: 'lesson', lessonId: teaching.id }, { kind: 'lesson', lessonId: story.id }, { kind: 'lesson', lessonId: 'u29.l1' }];
+    expect(wordCatchUpLessons(s, { nextIndex: 3, newBefore: [0, 1] })).toEqual([teaching.id]);
+    expect(wordCatchUpLessons(s, { nextIndex: 3, newBefore: [1] })).toEqual([]);
   });
 });

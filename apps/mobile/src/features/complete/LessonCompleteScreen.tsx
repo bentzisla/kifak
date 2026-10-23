@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, ScrollView, View, type LayoutRectangle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { getLesson, getUnit, lexicon, useAppStore } from '@/data';
+import { getLesson, getUnit, lexicon, useAppStore, wordCatchUpLessons } from '@/data';
 import { useSaveProgressOffer } from '@/features/account/useSaveProgressOffer';
 import {
   CheckpointRetryButtons,
@@ -101,6 +101,19 @@ export default function LessonCompleteScreen() {
       live = false;
     };
   }, [offerAllowed, last]);
+
+  // ADR 0023: after a catch-up lesson (one behind the frontier, which a played path lesson is not: completing it moved the
+  // frontier just past it), the next catch-up lesson that teaches words comes first, with "סיום" under it (Ben, 2026-10-24).
+  const steps = useAppStore((s) => s.steps);
+  const path = useAppStore((s) => s.path);
+  const nextCatchUp = useMemo(() => {
+    if (lessonId === undefined || isReviewLessonId(lessonId) || isCheckpointLessonId(lessonId)) return undefined;
+    const at = steps.findIndex((st) => st.kind === 'lesson' && st.lessonId === lessonId);
+    if (at < 0 || at >= path.nextIndex - 1) return undefined;
+    const next = wordCatchUpLessons(steps, path).find((id) => id !== lessonId);
+    if (next === undefined) return undefined;
+    return { lessonId: next, index: steps.findIndex((st) => st.kind === 'lesson' && st.lessonId === next) };
+  }, [lessonId, steps, path]);
 
   if (!last) return <Redirect href="/learn" />;
 
@@ -197,10 +210,11 @@ export default function LessonCompleteScreen() {
     </AppText>
   );
 
-  const action = (
+  const finish = (
     <Button
       testID="complete-continue"
       title="סיום"
+      variant={nextCatchUp && !offerSave ? 'ghost' : 'primary'}
       disabled={!armed}
       onPress={() => {
         if (!armed) return;
@@ -209,6 +223,24 @@ export default function LessonCompleteScreen() {
       fullWidth
     />
   );
+  const action =
+    nextCatchUp && !offerSave ? (
+      <View style={{ gap: theme.space.s2 }}>
+        <Button
+          testID="complete-next-catch-up"
+          title="לשיעור ההשלמה הבא"
+          disabled={!armed}
+          onPress={() => {
+            if (!armed) return;
+            router.replace({ pathname: '/lesson/[id]', params: { id: nextCatchUp.lessonId, step: String(nextCatchUp.index) } });
+          }}
+          fullWidth
+        />
+        {finish}
+      </View>
+    ) : (
+      finish
+    );
 
   // Every variant keeps its action in a fixed bar at the bottom, the recap scrolling above it (a learner report: the recap
   // blocks and the unit milestone pushed "סיום" below the fold). The action ignores taps until the screen has settled, so a
