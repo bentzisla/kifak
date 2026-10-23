@@ -859,5 +859,32 @@
   "model": "eleven_v4",
   "take": "t0",
   "ar": "تعالي بكرا. بطبخ كمان."
+ },
+ {
+  "key": "d0a1bd4ef4dffa1e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "هنّي",
+  "sent": "هُنّي"
+ },
+ {
+  "key": "348860d21bc2ded5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هنّي كتبوا",
+  "sent": "هُنِّي كتبوا"
+ },
+ {
+  "key": "fc2009ccb1dc1e60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "هنّي كتبوا، ولعبوا رياضة",
+  "sent": "هُنِّي كتبوا، ولعبوا رياضة"
  }
 ]

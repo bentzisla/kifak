@@ -961,5 +961,59 @@
   "take": "t1",
   "ar": "بدّي قهوة وشوي سكّر.",
   "sent": "بدّي أَهْوِه وشوي سُكَّر."
+ },
+ {
+  "key": "06955064d3ddcb0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدر تيجي الأحد؟",
+  "sent": "بتأدر تيجي الأحد؟"
+ },
+ {
+  "key": "b39cc3168f9d83d1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتقدري تيجي الأحد؟",
+  "sent": "بتأدري تيجي الأحد؟"
+ },
+ {
+  "key": "58d0c6d228cb080a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن الأحد؟",
+  "sent": "ممكن الأحد؟"
+ },
+ {
+  "key": "4949aa9b2c26023a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش ممكن الأحد",
+  "sent": "مش ممكن الأحد"
+ },
+ {
+  "key": "c7f3f8c9e536d6df",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. ممكن الأحد الصبح؟",
+  "sent": "تمام. ممكن الأحد الصبح؟"
+ },
+ {
+  "key": "a37de6b014865204",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر الأحد. لازم أشتغل.",
+  "sent": "ما بأدر الأحد. لازم أشتغل."
  }
 ]

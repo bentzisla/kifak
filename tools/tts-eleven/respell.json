@@ -279,7 +279,18 @@
   "ar": "سنة",
   "heTranslit": "סִנֶה",
   "send": "سِنِهْ",
-  "note": "year, sine (teacher 2026-10-23). Plain سنة with --imala went out as سنِهْ, no vowel on the س (u22).",
-  "heard": false
+  "note": "year, sine (teacher 2026-10-23). Plain سنة with --imala went out as سنِهْ; سِنِهْ heard and accepted by Ben (u22, 2026-10-23)."
+ },
+ {
+  "ar": "هنّي",
+  "heTranslit": "הֻנִּי",
+  "send": "هُنِّي",
+  "note": "they, hunni (teacher 2026-10-23). Plain هنّي is read as hini; هُنِّي accepted in 3 lines, هُنّي alone (u17, u18, 2026-10-23). In هنّي شافوا السوق and هو كبير، وهنّي كبار no take worked yet."
+ },
+ {
+  "ar": "دوشة",
+  "heTranslit": "דּוֹשֶה",
+  "send": "دوْشِهْ",
+  "note": "noise, dōshe. Plain دوشِهْ (--imala) is read as dusha; دوْشِهْ accepted, دَوْشِهْ and دوشِه not chosen (u15.l5, 2026-10-23)."
  }
 ]
