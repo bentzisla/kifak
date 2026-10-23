@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { phoneticArabicFromTranslit } from './translitToArabic';
-import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, storyClips, storyTextClip, storyVoiceGender, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
+import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, lineVoices, storyClips, storyTextClip, storyVoiceGender, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
 
 describe('chooseVoice', () => {
   it('uses the speaker for dialogue lines', () => {
@@ -126,5 +126,69 @@ describe('story voices (ADR 0014 §4)', () => {
     expect(storyTextClip(lines, 'lina', t('كيفك'), genderOf, 'm').voice).toBe(TTS_VOICE_FEMALE);
     expect(storyTextClip(lines, 'sami', t('كيفك'), genderOf, 'm').voice).toBe(TTS_VOICE_MALE);
     expect(storyTextClip(lines, 'sami', t('كيفك'), genderOf, 'f').key).toBe(ttsClipFor(t('كيفك'), 'f', 'm').key);
+  });
+});
+
+describe('character voices (ADR 0015 §1a)', () => {
+  const genders: Record<string, 'm' | 'f'> = { samira: 'f', judy: 'f', karim: 'm', abu_samir: 'm' };
+  const genderOf = (sp: string) => genders[sp];
+  const t = (ar: string, heTranslit = 'שֻׁכְּרַן'): TtsText => ({ ar, heTranslit });
+  const same = t('شكرا');
+  const women = [
+    { speaker: 'samira', text: same },
+    { speaker: 'judy', text: same },
+    { speaker: 'user', text: same },
+  ];
+  const men = [
+    { speaker: 'karim', text: t('جيت', "ג'ִית") },
+    { speaker: 'abu_samir', text: same },
+  ];
+
+  it('two characters of the same gender saying the same text get two clips', () => {
+    for (const g of ['m', 'f'] as const) {
+      const [a, b] = dialogueClips(women, genderOf, g, { characterVoices: true });
+      expect(a!.voice).toBe('char:samira');
+      expect(b!.voice).toBe('char:judy');
+      expect(a!.key).not.toBe(b!.key);
+      expect(a!.key).toBe(ttsKey('char:samira', a!.ttsText));
+      const [k, s] = dialogueClips(men, genderOf, g, { characterVoices: true });
+      expect([k!.voice, s!.voice]).toEqual(['char:karim', 'char:abu_samir']);
+    }
+  });
+
+  it('the learner keeps the gender rule, and without the flag nothing changes', () => {
+    expect(dialogueClips(women, genderOf, 'f', { characterVoices: true })[2]!.key).toBe(ttsClipFor(same, 'f').key);
+    expect(dialogueClips(women, genderOf, 'm')).toEqual(dialogueClips(women, genderOf, 'm', { characterVoices: false }));
+    expect(dialogueClips(women, genderOf, 'm').map((c) => c.voice)).toEqual([TTS_VOICE_FEMALE, TTS_VOICE_FEMALE, TTS_VOICE_MALE]);
+    // without the flag the ج rule still applies (karim's ج line keeps the male key, his other lines would be Rami)
+    expect(dialogueClips(men, genderOf, 'm').map((c) => c.voice)).toEqual([TTS_VOICE_MALE, TTS_VOICE_MALE]);
+    expect(lineVoices(men, genderOf, 'm')('karim')).toEqual({ speakerGender: 'm', dialogueJiimVoice: true });
+  });
+
+  it('a story narrator is char:narrator with a female fallback gender; reply options follow their speaker', () => {
+    const story = [
+      { speaker: 'narrator', text: same },
+      { speaker: 'karim', text: same },
+      { speaker: 'abu_samir', text: same },
+    ];
+    expect(storyClips(story, genderOf, 'm', { characterVoices: true }).map((c) => c.voice)).toEqual(['char:narrator', 'char:karim', 'char:abu_samir']);
+    expect(lineVoices(story, genderOf, 'm', { story: true, characterVoices: true })('narrator')).toEqual({
+      speakerGender: 'f',
+      dialogueJiimVoice: false,
+      characterId: 'narrator',
+    });
+    expect(storyTextClip(story, 'abu_samir', t('لأ'), genderOf, 'f', { characterVoices: true }).voice).toBe('char:abu_samir');
+    // without the flag the narrator still takes the gender no character has (ADR 0014 §4)
+    expect(storyClips(story, genderOf, 'm').map((c) => c.voice)).toEqual([TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE]);
+    // `narrator` is a voice of its own only in a story
+    expect(dialogueClips([{ speaker: 'narrator', text: same }], genderOf, 'm', { characterVoices: true })[0]!.voice).toBe(TTS_VOICE_MALE);
+  });
+
+  it('a byGender line of a character varies by learner gender, in the character voice', () => {
+    const toYou: TtsText = { ar: 'كيفك', heTranslit: 'כִּיפַכּ', byGender: { f: { ar: 'كيفك', heTranslit: 'כִּיפִכּ' } } };
+    const [m] = dialogueClips([{ speaker: 'samira', text: toYou }], genderOf, 'm', { characterVoices: true });
+    const [f] = dialogueClips([{ speaker: 'samira', text: toYou }], genderOf, 'f', { characterVoices: true });
+    expect([m!.voice, f!.voice]).toEqual(['char:samira', 'char:samira']);
+    expect(m!.key).not.toBe(f!.key);
   });
 });

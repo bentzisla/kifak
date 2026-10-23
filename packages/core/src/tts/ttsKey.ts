@@ -12,7 +12,14 @@ export const TTS_VOICE_MALE = 'ar-JO-TaimNeural';
 export const TTS_VOICE_FEMALE = 'ar-LB-LaylaNeural';
 /** The Jordanian male voice cannot say ج as j, so a male clip containing ج is synthesized by this voice (tools/tts-azure/generate.mjs). */
 export const TTS_VOICE_MALE_JIIM = 'ar-LB-RamiNeural';
-export type TtsVoice = typeof TTS_VOICE_MALE | typeof TTS_VOICE_FEMALE | typeof TTS_VOICE_MALE_JIIM;
+/**
+ * Character voices (ADR 0015 §1a): in a unit with `characterVoices`, a line spoken by a character (or a story's narrator)
+ * is keyed by `char:<characterId>` instead of a gender voice, so two characters of the same gender get two clips.
+ * The ElevenLabs voice of each id is in tools/tts-eleven/voices.json. Azure never makes these clips (u27+, §5a).
+ */
+export const TTS_CHARACTER_VOICE_PREFIX = 'char:';
+export type TtsCharacterVoice = `char:${string}`;
+export type TtsVoice = typeof TTS_VOICE_MALE | typeof TTS_VOICE_FEMALE | typeof TTS_VOICE_MALE_JIIM | TtsCharacterVoice;
 export type TtsGender = 'm' | 'f';
 
 /** Structural subset of `ArText` (content-schema), so this file needs no imports from it. */
@@ -28,8 +35,16 @@ export interface TtsText {
  *  - A male character with a ج line anywhere in the same dialogue speaks ALL his lines with Rami (`dialogueJiimVoice`),
  *    because Taim cannot say ج: otherwise the learner hears two voices for one character.
  *  - Everything else is Taim, except a female-addressee (`byGender.f`) variant, which is Layla (`femaleAddressee`).
+ *  - In a `characterVoices` unit (ADR 0015 §1a) a character's or a story narrator's line is `char:<id>` (`characterId`,
+ *    set only by `lineVoices`), whatever the rules above say.
  */
-export function chooseVoice(ctx: { speakerGender?: TtsGender; femaleAddressee?: boolean; dialogueJiimVoice?: boolean }): TtsVoice {
+export function chooseVoice(ctx: {
+  speakerGender?: TtsGender;
+  femaleAddressee?: boolean;
+  dialogueJiimVoice?: boolean;
+  characterId?: string;
+}): TtsVoice {
+  if (ctx.characterId) return `${TTS_CHARACTER_VOICE_PREFIX}${ctx.characterId}`;
   if (ctx.speakerGender === 'm' && ctx.dialogueJiimVoice) return TTS_VOICE_MALE_JIIM;
   if (ctx.speakerGender) return ctx.speakerGender === 'f' ? TTS_VOICE_FEMALE : TTS_VOICE_MALE;
   return ctx.femaleAddressee ? TTS_VOICE_FEMALE : TTS_VOICE_MALE;
@@ -76,13 +91,15 @@ export interface TtsClip {
 /**
  * The clip the app plays for `text` as shown to a learner of `learnerGender`, mirroring `resolveGender`:
  * a `byGender` variant is used when present for that gender, otherwise the base text.
- * `speakerGender` is set for dialogue lines spoken by a character.
+ * `speakerGender` is set for dialogue lines spoken by a character; `characterId` only in a `characterVoices` unit
+ * (ADR 0015 §1a, given by `lineVoices`), and the voice is then that character's.
  */
 export function ttsClipFor(
   text: TtsText,
   learnerGender: TtsGender,
   speakerGender?: TtsGender,
   dialogueJiimVoice = false,
+  characterId?: string,
 ): TtsClip {
   const variant = text.byGender?.[learnerGender];
   const ar = variant?.ar ?? text.ar;
@@ -93,6 +110,7 @@ export function ttsClipFor(
     speakerGender,
     femaleAddressee: learnerGender === 'f' && !!variant,
     dialogueJiimVoice: dialogueJiimVoice && !ttsText.includes('ج'),
+    characterId,
   });
   return { key: ttsKey(voice, ttsText), voice, ttsText, heTranslit };
 }
@@ -101,6 +119,20 @@ export function ttsClipFor(
 export interface TtsDialogueLine {
   speaker: string;
   text: TtsText;
+}
+
+/** How a dialogue or story is voiced: `characterVoices` is its unit's flag (ADR 0015 §1a), `story` marks a `story` (ADR 0014 §4). */
+export interface TtsLinesOptions {
+  characterVoices?: boolean;
+  story?: boolean;
+}
+
+/** The voice of one speaker's lines: the arguments of `ttsClipFor` after the learner gender (and the app's play options). */
+export interface TtsLineVoice {
+  speakerGender?: TtsGender;
+  dialogueJiimVoice: boolean;
+  /** Only in a `characterVoices` unit: a character's id, or `narrator` in a story. */
+  characterId?: string;
 }
 
 /**
@@ -118,16 +150,6 @@ export function dialogueJiimSpeakers(
     if (ttsClipFor(l.text, learnerGender, 'm').ttsText.includes('ج')) out.add(l.speaker);
   }
   return out;
-}
-
-/** Clip of every line of a dialogue (same order), applying the one-voice-per-character rule. */
-export function dialogueClips(
-  lines: readonly TtsDialogueLine[],
-  genderOf: (speaker: string) => TtsGender | undefined,
-  learnerGender: TtsGender,
-): TtsClip[] {
-  const jiim = dialogueJiimSpeakers(lines, genderOf, learnerGender);
-  return lines.map((l) => ttsClipFor(l.text, learnerGender, genderOf(l.speaker), jiim.has(l.speaker)));
 }
 
 /**
@@ -148,13 +170,56 @@ export function storyVoiceGender(
   return taken.has('m') && !taken.has('f') ? 'f' : 'm';
 }
 
-/** Clip of every line of a story (same order): `dialogueClips` with the narrator voiced by `storyVoiceGender`. */
+/**
+ * THE voice of each speaker of one dialogue or story, shared by the app (Dialogue, Story) and tools/tts-azure/walk.mjs.
+ *  - Default: the speaker's gender voice with the ج rule (`dialogueJiimSpeakers`); in a story the narrator's gender is
+ *    `storyVoiceGender`.
+ *  - `characterVoices` (ADR 0015 §1a): a character (a speaker `genderOf` knows) gets `characterId` = its id, so its key is
+ *    `char:<id>|ttsText`; a story's `narrator` is `char:narrator`, one female voice for every story (Ben, 2026-10-23).
+ *    The learner's own `user` lines and unknown speakers keep the default rule.
+ * `genderOf` knows characters only (never `user` or `narrator`).
+ */
+export function lineVoices(
+  lines: readonly TtsDialogueLine[],
+  genderOf: (speaker: string) => TtsGender | undefined,
+  learnerGender: TtsGender,
+  opts: TtsLinesOptions = {},
+): (speaker: string) => TtsLineVoice {
+  const cv = !!opts.characterVoices;
+  const voiceOf = (sp: string): TtsGender | undefined =>
+    !opts.story ? genderOf(sp) : cv && sp === 'narrator' ? 'f' : storyVoiceGender(lines, sp, genderOf);
+  const jiim = dialogueJiimSpeakers(lines, voiceOf, learnerGender);
+  return (speaker) => {
+    const own = cv && (genderOf(speaker) !== undefined || (!!opts.story && speaker === 'narrator'));
+    return { speakerGender: voiceOf(speaker), dialogueJiimVoice: jiim.has(speaker), ...(own ? { characterId: speaker } : {}) };
+  };
+}
+
+/** `ttsClipFor` of `text` in a voice `lineVoices` gave. */
+export function lineClip(text: TtsText, learnerGender: TtsGender, voice: TtsLineVoice): TtsClip {
+  return ttsClipFor(text, learnerGender, voice.speakerGender, voice.dialogueJiimVoice, voice.characterId);
+}
+
+/** Clip of every line of a dialogue (same order), applying the one-voice-per-character rule. */
+export function dialogueClips(
+  lines: readonly TtsDialogueLine[],
+  genderOf: (speaker: string) => TtsGender | undefined,
+  learnerGender: TtsGender,
+  opts: Omit<TtsLinesOptions, 'story'> = {},
+): TtsClip[] {
+  const voice = lineVoices(lines, genderOf, learnerGender, opts);
+  return lines.map((l) => lineClip(l.text, learnerGender, voice(l.speaker)));
+}
+
+/** Clip of every line of a story (same order): `dialogueClips` with the narrator voiced by `lineVoices`' story rule. */
 export function storyClips(
   lines: readonly TtsDialogueLine[],
   genderOf: (speaker: string) => TtsGender | undefined,
   learnerGender: TtsGender,
+  opts: Omit<TtsLinesOptions, 'story'> = {},
 ): TtsClip[] {
-  return dialogueClips(lines, (sp) => storyVoiceGender(lines, sp, genderOf), learnerGender);
+  const voice = lineVoices(lines, genderOf, learnerGender, { ...opts, story: true });
+  return lines.map((l) => lineClip(l.text, learnerGender, voice(l.speaker)));
 }
 
 /** Clip of any `text` spoken in `speaker`'s voice inside the story `lines` (a `reply` option is spoken by its line's speaker). */
@@ -164,8 +229,7 @@ export function storyTextClip(
   text: TtsText,
   genderOf: (speaker: string) => TtsGender | undefined,
   learnerGender: TtsGender,
+  opts: Omit<TtsLinesOptions, 'story'> = {},
 ): TtsClip {
-  const voiceOf = (sp: string) => storyVoiceGender(lines, sp, genderOf);
-  const jiim = dialogueJiimSpeakers(lines, voiceOf, learnerGender);
-  return ttsClipFor(text, learnerGender, voiceOf(speaker), jiim.has(speaker));
+  return lineClip(text, learnerGender, lineVoices(lines, genderOf, learnerGender, { ...opts, story: true })(speaker));
 }

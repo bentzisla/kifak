@@ -8,9 +8,11 @@
 //     the listener picks one take or "אף אחד".
 //
 // Every player has a "לאט" button that plays that clip at 0.75 speed (the pitch is kept). The summary at the bottom
-// is what Ben pastes back into the chat. Run from the repo root.
+// is what Ben pastes back into the chat. Each line names the voice its clip was made with (and, for a character-voice
+// line, the speaker; "קול זמני" while that speaker's voice is pending in voices.json). Run from the repo root.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { loadVoiceMap, voiceForLine, voiceName } from './voice-map.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -27,9 +29,19 @@ const b64 = (p) => readFileSync(p).toString('base64');
 const player = (path) =>
   `<span class="player"><audio controls preload="none" src="data:audio/mpeg;base64,${b64(path)}"></audio>` +
   '<button class="slow" type="button" title="נגן במהירות 0.75">לאט</button></span>';
+// The voice shown per line: the one the clip was made with (sent.json / takes-*.json), else the one voices.json gives it;
+// a character line also names its speaker (ADR 0015 §1a).
+const voiceMap = loadVoiceMap(opt('voices'));
+const sentPath = join(dir, 'sent.json');
+const sent = existsSync(sentPath) ? JSON.parse(readFileSync(sentPath, 'utf8')) : {};
+const voiceLabel = (l, usedId) => {
+  const want = voiceForLine(l, voiceMap);
+  const name = usedId ? voiceName(usedId, voiceMap) : want.name;
+  return `${l.speaker ? `${l.speaker}: ` : ''}${name}${want.pending ? ' (קול זמני)' : ''}`;
+};
 const head = (l, n) =>
   `<div class="top"><span class="num">${n}</span><span class="ar" dir="rtl">${esc(l.ar)}</span></div>
-  <div class="he">${esc(l.heTranslit)} · ${l.gender === 'f' ? 'Salma' : 'Hadi N'}</div>`;
+  <div class="he">${esc(l.heTranslit)} · ${esc(voiceLabel(l, sent[l.key]?.voice))}</div>`;
 
 let cards;
 if (mode === 'mark') {
@@ -55,7 +67,7 @@ if (mode === 'mark') {
     if (!l) throw new Error(`no line ${key}`);
     const takes = log
       .filter((t) => t.key === key && t.take >= minTake)
-      .map((t) => `<div class="take"><div class="tl">ניסיון ${t.take}${t.text !== l.ar ? ` · נשלח: <span dir="rtl" class="arsm">${esc(t.text)}</span>` : ''}</div>
+      .map((t) => `<div class="take"><div class="tl">ניסיון ${t.take}${t.voice ? ` · ${esc(voiceName(t.voice, voiceMap))}` : ''}${t.text !== l.ar ? ` · נשלח: <span dir="rtl" class="arsm">${esc(t.text)}</span>` : ''}</div>
     ${player(join(dir, t.file))}<button class="pick" data-v="${t.file}">זה</button></div>`)
       .join('');
     return `<div class="card" data-n="${i + 1}" data-key="${key}">${head(l, i + 1)}${takes}

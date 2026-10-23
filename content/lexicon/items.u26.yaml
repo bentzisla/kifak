@@ -1,0 +1,555 @@
+items:
+- id: c.ta3al_zurna
+  kind: chunk
+  text:
+    ar: تعال زورنا / تعالي زورينا
+    heTranslit: תַעַאל זוּרְנַא / תַעַאלִי זוּרִינַא
+    byGender:
+      m:
+        ar: تعال زورنا
+        heTranslit: תַעַאל זוּרְנַא
+      f:
+        ar: تعالي زورينا
+        heTranslit: תַעַאלִי זוּרִינַא
+  he:
+  - "{בוא|בואי} לבקר אותנו"
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u26.l1
+  tags:
+  - u26
+  reviewStatus: draft
+- id: w.3inna
+  kind: word
+  text:
+    ar: عنّا
+    heTranslit: עִנַּא
+  he:
+  - אצלנו
+  - יש לנו
+  importance: 2
+  pos: prep
+  hearAlso:
+  - ar: عندنا
+    heTranslit: עִנְדְנַא
+    region: נשמע גם כך; הצורה הנדרשת היא עִנַּא
+  audio: []
+  introducedIn: u26.l1
+  tags:
+  - u26
+  reviewStatus: draft
+- id: f.ta3al_3inna_X
+  kind: frame
+  text:
+    ar: تعال عنّا ___ / تعالي عنّا ___
+    heTranslit: תַעַאל עִנַּא ___ / תַעַאלִי עִנַּא ___
+    byGender:
+      m:
+        ar: تعال عنّا ___
+        heTranslit: תַעַאל עִנַּא ___
+      f:
+        ar: تعالي عنّا ___
+        heTranslit: תַעַאלִי עִנַּא ___
+  he:
+  - "{בוא|בואי} אלינו ___"
+  importance: 3
+  audio: []
+  introducedIn: u26.l1
+  tags:
+  - u26
+  reviewStatus: draft
+- id: w.ziyara
+  kind: word
+  text:
+    ar: زيارة
+    heTranslit: זִיַארַה
+  he:
+  - ביקור
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u26.l1
+  tags:
+  - u26
+  reviewStatus: draft
+- id: w.finjan
+  kind: word
+  text:
+    ar: فنجان
+    heTranslit: פִנְג'ַאן
+  he:
+  - ספל קפה קטן
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u26.l1
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.marra_tanye
+  kind: chunk
+  text:
+    ar: مرّة ثانية
+    heTranslit: מַרַּה תַאנְיֶה
+  he:
+  - פעם אחרת
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u26.l1
+  tags:
+  - u26
+  reviewStatus: draft
+- id: f.tfaddal_X
+  kind: frame
+  text:
+    ar: تفضّل ___ / تفضّلي ___
+    heTranslit: תְפַצַּ'ל ___ / תְפַצַּ'לִי ___
+    byGender:
+      m:
+        ar: تفضّل ___
+        heTranslit: תְפַצַּ'ל ___
+      f:
+        ar: تفضّلي ___
+        heTranslit: תְפַצַּ'לִי ___
+  he:
+  - בבקשה, ___ (הזמנה של מארח)
+  importance: 2
+  audio: []
+  introducedIn: u26.l2
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.udkhul
+  kind: chunk
+  text:
+    ar: ادخل / ادخلي
+    heTranslit: אֻדְח'ֻל / אֻדְח'ְלִי
+    byGender:
+      m:
+        ar: ادخل
+        heTranslit: אֻדְח'ֻל
+      f:
+        ar: ادخلي
+        heTranslit: אֻדְח'ְלִי
+  he:
+  - "{היכנס|היכנסי}"
+  importance: 3
+  pos: verb
+  hearAlso:
+  - ar: فوت
+    heTranslit: פוּת
+    region: נפוץ מאוד בצפון; גם נכון
+  audio: []
+  introducedIn: u26.l2
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.uq3od
+  kind: chunk
+  text:
+    ar: اقعد / اقعدي
+    heTranslit: אֻאְעֹד / אֻאְעֹדִי
+    translitOverride: true
+    byGender:
+      m:
+        ar: اقعد
+        heTranslit: אֻאְעֹד
+      f:
+        ar: اقعدي
+        heTranslit: אֻאְעֹדִי
+  he:
+  - "{שב|שבי}"
+  importance: 2
+  pos: verb
+  msaContrast:
+    ar: اجلس
+    note: נשמע כמו ספר; אומרים اقعد
+  audio: []
+  introducedIn: u26.l2
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.elbeit_beitak
+  kind: chunk
+  text:
+    ar: البيت بيتك / البيت بيتِك
+    heTranslit: אִלְבֵּית בֵּיתַכּ / אִלְבֵּית בֵּיתִכּ
+    byGender:
+      m:
+        ar: البيت بيتك
+        heTranslit: אִלְבֵּית בֵּיתַכּ
+      f:
+        ar: البيت بيتِك
+        heTranslit: אִלְבֵּית בֵּיתִכּ
+  he:
+  - "{תרגיש|תרגישי} בבית"
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u26.l2
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.nawwart
+  kind: chunk
+  text:
+    ar: نوّرت / نوّرتي
+    heTranslit: נַוַּרְת / נַוַּרְתִי
+    byGender:
+      m:
+        ar: نوّرت
+        heTranslit: נַוַּרְת
+      f:
+        ar: نوّرتي
+        heTranslit: נַוַּרְתִי
+  he:
+  - כמה טוב שבאת (מילולית "הארת את הבית")
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u26.l2
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.mnawwar_bahlo
+  kind: chunk
+  text:
+    ar: منوّر بأهله
+    heTranslit: מְנַוַּר בְּאַהְלוֹ
+    translitOverride: true
+  he:
+  - הבית מואר בבעליו (התשובה למארח)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u26.l2
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.hay_ilkum
+  kind: chunk
+  text:
+    ar: هاي إلكم
+    heTranslit: הַאי אִלְכֻּם
+  he:
+  - זה בשבילכם (כשנותנים מתנה)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u26.l2
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.shu_btishrab
+  kind: chunk
+  text:
+    ar: شو بتشرب؟ / شو بتشربي؟
+    heTranslit: שוּ בְּתִשְרַבּ? / שוּ בְּתִשְרְבִי?
+    byGender:
+      m:
+        ar: شو بتشرب؟
+        heTranslit: שוּ בְּתִשְרַבּ?
+      f:
+        ar: شو بتشربي؟
+        heTranslit: שוּ בְּתִשְרְבִי?
+  he:
+  - מה {תשתה|תשתי}?
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u26.l3
+  tags:
+  - u26
+  reviewStatus: draft
+- id: w.walla
+  kind: word
+  text:
+    ar: ولّا
+    heTranslit: וַלַּא
+  he:
+  - או (בשאלה)
+  importance: 1
+  pos: particle
+  hearAlso:
+  - ar: ولّا
+    heTranslit: וִלַּא
+    region: נשמע גם כך
+  audio: []
+  introducedIn: u26.l3
+  tags:
+  - u26
+  reviewStatus: draft
+- id: f.ahwe_X
+  kind: frame
+  text:
+    ar: قهوة ___
+    heTranslit: אַהְוֶה ___
+  he:
+  - קפה ___
+  importance: 3
+  audio: []
+  introducedIn: u26.l3
+  tags:
+  - u26
+  reviewStatus: draft
+- id: w.saade
+  kind: word
+  text:
+    ar: سادة
+    heTranslit: סַאדֶה
+  he:
+  - בלי סוכר (קפה)
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u26.l3
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.3a_rriha
+  kind: chunk
+  text:
+    ar: ع الريحة
+    heTranslit: עַ רִּיחַה
+    translitOverride: true
+  he:
+  - עם טיפת סוכר (מילולית "על הריח")
+  importance: 4
+  pos: phrase
+  audio: []
+  introducedIn: u26.l3
+  tags:
+  - u26
+  reviewStatus: draft
+- id: w.wasat
+  kind: word
+  text:
+    ar: وسط
+    heTranslit: וַסַט
+  he:
+  - בינוני (סוכר)
+  - אמצע
+  importance: 4
+  pos: adj
+  audio: []
+  introducedIn: u26.l3
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.la_tghallib_halak
+  kind: chunk
+  text:
+    ar: لا تغلّب حالك / لا تغلّبي حالِك
+    heTranslit: לַא תְע'ַלִּבּ חַאלַכּ / לַא תְע'ַלְּבִי חַאלִכּ
+    byGender:
+      m:
+        ar: لا تغلّب حالك
+        heTranslit: לַא תְע'ַלִּבּ חַאלַכּ
+      f:
+        ar: لا تغلّبي حالِك
+        heTranslit: לַא תְע'ַלְּבִי חַאלִכּ
+  he:
+  - אל {תטרח|תטרחי}
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u26.l4
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.balash_t3azzib_halak
+  kind: chunk
+  text:
+    ar: بلاش تعذّب حالك / بلاش تعذّبي حالِك
+    heTranslit: בַּלַאש תְעַדִּבּ חַאלַכּ / בַּלַאש תְעַדְּבִי חַאלִכּ
+    byGender:
+      m:
+        ar: بلاش تعذّب حالك
+        heTranslit: בַּלַאש תְעַדִּבּ חַאלַכּ
+      f:
+        ar: بلاش تعذّبي حالِك
+        heTranslit: בַּלַאש תְעַדְּבִי חַאלִכּ
+  he:
+  - חבל {שתטרח|שתטרחי}
+  - אל {תטרח|תטרחי}
+  importance: 4
+  pos: phrase
+  audio: []
+  introducedIn: u26.l4
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.ma_fi_da3i
+  kind: chunk
+  text:
+    ar: ما في داعي
+    heTranslit: מַא פִי דַאעִי
+  he:
+  - אין צורך
+  - לא היה צריך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u26.l4
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.ma_bsir
+  kind: chunk
+  text:
+    ar: ما بصير
+    heTranslit: מַא בְּצִיר
+  he:
+  - אי אפשר ככה; זה לא בסדר
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u26.l4
+  tags:
+  - u26
+  reviewStatus: draft
+- id: f.wallah_laazem_X
+  kind: frame
+  text:
+    ar: والله لازم ___
+    heTranslit: וַלְלַה לַאזִם ___
+    translitOverride: true
+  he:
+  - באמת שחייבים ___ (התעקשות)
+  importance: 3
+  audio: []
+  introducedIn: u26.l4
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.wala_yhimmak
+  kind: chunk
+  text:
+    ar: ولا يهمّك / ولا يهمِّك
+    heTranslit: וַלַא יְהִמַּכּ / וַלַא יְהִמִּכּ
+    byGender:
+      m:
+        ar: ولا يهمّك
+        heTranslit: וַלַא יְהִמַּכּ
+      f:
+        ar: ولا يهمِّك
+        heTranslit: וַלַא יְהִמִּכּ
+  he:
+  - אין בעיה
+  - אל {תדאג|תדאגי}
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u26.l4
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.shbi3t
+  kind: chunk
+  text:
+    ar: شبعت
+    heTranslit: שְבִעְת
+  he:
+  - שבעתי
+  importance: 2
+  pos: verb
+  audio: []
+  introducedIn: u26.l4
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.biddna_nrooh
+  kind: chunk
+  text:
+    ar: بدّنا نروح
+    heTranslit: בִּדְּנַא נְרוּח
+  he:
+  - אנחנו צריכים ללכת
+  - הגיע הזמן שנלך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u26.l5
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.lissa_bakeer
+  kind: chunk
+  text:
+    ar: لسّا بكّير
+    heTranslit: לִסַּא בַּכִּיר
+  he:
+  - עוד מוקדם (תישארו עוד)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u26.l5
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.khallik_shway
+  kind: chunk
+  text:
+    ar: خلّيك شوي / خلّيكِ شوي
+    heTranslit: ח'ַלִּיכּ שְוַיּ / ח'ַלִּיכִּ שְוַיּ
+    byGender:
+      m:
+        ar: خلّيك شوي
+        heTranslit: ח'ַלִּיכּ שְוַיּ
+      f:
+        ar: خلّيكِ شوي
+        heTranslit: ח'ַלִּיכִּ שְוַיּ
+  he:
+  - "{תישאר|תישארי} עוד קצת"
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u26.l5
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.sharraftna
+  kind: chunk
+  text:
+    ar: شرّفتنا / شرّفتينا
+    heTranslit: שַׁרַּפְתְנַא / שַׁרַּפְתִינַא
+    byGender:
+      m:
+        ar: شرّفتنا
+        heTranslit: שַׁרַּפְתְנַא
+      f:
+        ar: شرّفتينا
+        heTranslit: שַׁרַּפְתִינַא
+  he:
+  - תודה שבאת (מילולית "כיבדת אותנו")
+  importance: 3
+  pos: phrase
+  hearAlso:
+  - ar: شرّفتونا
+    heTranslit: שַׁרַּפְתוּנַא
+    region: לכמה אורחים
+  audio: []
+  introducedIn: u26.l5
+  tags:
+  - u26
+  reviewStatus: draft
+- id: c.mnshoofkum
+  kind: chunk
+  text:
+    ar: منشوفكم
+    heTranslit: מִנְשׁוּפְכֻּם
+  he:
+  - נתראה (אתכם)
+  importance: 2
+  pos: phrase
+  hearAlso:
+  - ar: بنشوفكم
+    heTranslit: בְּנְשׁוּפְכֻּם
+    region: נשמע גם כך, בעיקר במרכז
+  audio: []
+  introducedIn: u26.l5
+  tags:
+  - u26
+  reviewStatus: draft

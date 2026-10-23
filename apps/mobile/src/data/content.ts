@@ -1,5 +1,5 @@
 import type { CourseBundle, Gender, Lesson, LexiconItem } from '@app/content-schema';
-import { heG, type PathStep } from '@app/core';
+import { heG, unitIdOfLessonId, type PathStep } from '@app/core';
 
 import courseJson from '../../../../generated/content/app-course.json';
 import msaFormsJson from '../../../../generated/content/app-msa-forms.json';
@@ -122,6 +122,15 @@ export function getLesson(id: string): Lesson | undefined {
 
 export function getUnit(id: string): CourseUnit | undefined {
   return unitsById.get(id);
+}
+
+/**
+ * Whether the dialogues and stories of this lesson (`u27.l3`, `checkpoint.u27`, `unittest.u27`) give each character its own
+ * voice (`Unit.characterVoices`, ADR 0015 §1a): their clip keys are then `char:<id>|…` (core `lineVoices`).
+ */
+export function characterVoicesOf(lessonId: string | undefined): boolean {
+  const unitId = lessonId === undefined ? undefined : unitIdOfLessonId(lessonId);
+  return !!(unitId && getUnit(unitId)?.characterVoices);
 }
 
 /**

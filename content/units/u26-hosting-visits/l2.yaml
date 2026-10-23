@@ -1,0 +1,160 @@
+id: u26.l2
+type: frame
+newItems:
+- f.tfaddal_X
+- c.udkhul
+- c.uq3od
+- c.elbeit_beitak
+- c.nawwart
+- c.mnawwar_bahlo
+- c.hay_ilkum
+reviewItems:
+- c.tfaddal
+- c.ahlan_wa_sahlan
+- c.ahlen
+- c.mumkin_adkhul
+- w.bayt
+- c.allah_ykhalleek
+- w.3inna
+- f.ta3al_3inna_X
+exercises:
+- kind: intro_card
+  item: f.tfaddal_X
+- kind: intro_card
+  item: c.udkhul
+- kind: intro_card
+  item: c.uq3od
+- kind: tip_card
+  titleHe: תפדאל, כמו בעברית ועוד
+  bodyHe: |-
+    גם בעברית אומרים "תפדאל": "בבקשה, קח".
+    בערבית המארח אומר {ar:تفضّل} בכל צעד: בדלת, ליד הכיסא ועם הקפה.
+    לאישה אומרים {ar:تفضّلي}.
+    - {ar:تفضّل ادخل} = בבקשה, היכנס
+    - {ar:تفضّلي اقعدي} = בבקשה, שבי
+  examples:
+  - ar: تفضّل ادخل.
+    heTranslit: תְפַצַּ'ל אֻדְח'ֻל.
+  - ar: تفضّلي اقعدي.
+    heTranslit: תְפַצַּ'לִי אֻאְעֹדִי.
+- kind: listen_select
+  prompt:
+    ar: تفضّل اقعد.
+    heTranslit: תְפַצַּ'ל אֻאְעֹד.
+  options:
+  - בבקשה, שב.
+  - בבקשה, היכנס.
+  - בבקשה, קח קפה.
+  - בוא לבקר אותנו.
+  answer: 0
+- kind: intro_card
+  item: c.elbeit_beitak
+- kind: intro_card
+  item: c.nawwart
+- kind: intro_card
+  item: c.mnawwar_bahlo
+- kind: tip_card
+  titleHe: הארת את הבית
+  bodyHe: |-
+    כשאורח נכנס, המארח אומר {ar:نوّرت!} ("הארת את הבית!"), ולאישה {ar:نوّرتي!}.
+    האורח עונה {ar:منوّر بأهله}: "הבית מואר בזכות בעליו".
+    עוד משפט חם של מארח הוא {ar:البيت بيتك}, כלומר "תרגיש בבית".
+  examples:
+  - ar: نوّرت! / نوّرتي!
+    heTranslit: נַוַּרְת! / נַוַּרְתִי!
+    byGender:
+      m:
+        ar: نوّرت!
+        heTranslit: נַוַּרְת!
+      f:
+        ar: نوّرتي!
+        heTranslit: נַוַּרְתִי!
+  - ar: منوّر بأهله.
+    heTranslit: מְנַוַּר בְּאַהְלוֹ.
+- kind: intro_card
+  item: c.hay_ilkum
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: تفضّل ادخل
+      heTranslit: תְפַצַּ'ל אֻדְח'ֻל
+    he: בבקשה, היכנס
+  - ar:
+      ar: تفضّل اقعد
+      heTranslit: תְפַצַּ'ל אֻאְעֹד
+    he: בבקשה, שב
+  - ar:
+      ar: البيت بيتك
+      heTranslit: אִלְבֵּית בֵּיתַכּ
+    he: תרגיש בבית
+  - ar:
+      ar: منوّر بأهله
+      heTranslit: מְנַוַּר בְּאַהְלוֹ
+    he: הבית מואר בבעליו
+  - ar:
+      ar: هاي إلكم
+      heTranslit: הַאי אִלְכֻּם
+    he: זה בשבילכם
+- kind: what_would_you_say
+  situationHe: 'אם סמיר פותחת לך את הדלת ואומרת: "הארת את הבית!". מה {תענה|תעני}?'
+  options:
+  - ar: منوّر بأهله.
+    heTranslit: מְנַוַּר בְּאַהְלוֹ.
+  - ar: تفضّلي اقعدي.
+    heTranslit: תְפַצַּ'לִי אֻאְעֹדִי.
+  - ar: مع السلامة!
+    heTranslit: מַע אִסַּלַאמֶה!
+  answer: 0
+  explainHe: "על {ar:نوّرت} עונים {ar:منوّر بأهله}: הבית מואר בזכות בעליו."
+- kind: tile_build
+  promptHe: בבקשה, היכנס! תרגיש בבית (מדברים עם כרים)
+  answer:
+    ar: تفضّل ادخل، البيت بيتك.
+    heTranslit: תְפַצַּ'ל אֻדְח'ֻל, אִלְבֵּית בֵּיתַכּ.
+  distractors:
+  - رحت
+  - بكرا
+  - ما
+- kind: tile_build
+  promptHe: היי! זה בשבילכם
+  answer:
+    ar: أهلين! هاي إلكم.
+    heTranslit: אַהְלֵין! הַאי אִלְכֻּם.
+  distractors:
+  - إلي
+  - بكرا
+  - ما
+- kind: say_he_to_ar
+  promptHe: אפשר להיכנס?
+  target:
+    ar: ممكن أدخل؟
+    heTranslit: מֻמְכִּן אַדְח'ֻל?
+- kind: say_he_to_ar
+  promptHe: בוא אלינו לארוחת ערב (מדברים עם כרים)
+  target:
+    ar: تعال عنّا على العشا.
+    heTranslit: תַעַאל עִנַּא עַלַא אִלְעַשַא.
+- kind: speak
+  target:
+    ar: منوّر بأهله.
+    heTranslit: מְנַוַּר בְּאַהְלוֹ.
+  promptHe: "אמרו בקול את התשובה הקבועה: הבית מואר בבעליו."
+- kind: speak_respond
+  questionAudio:
+    ar: أهلا وسهلا! نوّرت! / أهلا وسهلا! نوّرتي!
+    heTranslit: אַהְלַן וּסַהְלַן! נַוַּרְת! / אַהְלַן וּסַהְלַן! נַוַּרְתִי!
+    byGender:
+      m:
+        ar: أهلا وسهلا! نوّرت!
+        heTranslit: אַהְלַן וּסַהְלַן! נַוַּרְת!
+      f:
+        ar: أهلا وسهلا! نوّرتي!
+        heTranslit: אַהְלַן וּסַהְלַן! נַוַּרְתִי!
+  expected:
+  - ar: منوّر بأهله.
+    heTranslit: מְנַוַּר בְּאַהְלוֹ.
+  - ar: أهلين! منوّر بأهله.
+    heTranslit: אַהְלֵין! מְנַוַּר בְּאַהְלוֹ.
+  - ar: منوّر بأهله. هاي إلكم.
+    heTranslit: מְנַוַּר בְּאַהְלוֹ. הַאי אִלְכֻּם.
+  promptHe: מקבלים אותך בפתח הבית ואומרים לך "הארת את הבית!". {ענה|עני} בקול.

@@ -2,36 +2,47 @@
 // Shared by tools/tts-azure/manifest.mjs (the whole course) and tools/tts-eleven/lines.mjs (one lesson), so both
 // compute the same clip keys as the app (packages/core/src/tts/ttsKey.ts). Import with
 // `node --experimental-strip-types` (Node >= 22.6).
-import { dialogueJiimSpeakers, storyVoiceGender, ttsClipFor } from '../../packages/core/src/tts/ttsKey.ts';
+import { lineClip, lineVoices } from '../../packages/core/src/tts/ttsKey.ts';
 
 export const isArText = (o) => o && typeof o === 'object' && typeof o.ar === 'string' && typeof o.heTranslit === 'string';
 const isDialogueLine = (o) => o && typeof o === 'object' && typeof o.speaker === 'string' && isArText(o.text);
 
+/** The voice of a text no character speaks (intro cards, prompts, options): the learner-gender rule of `ttsClipFor`. */
+const NO_SPEAKER = Object.freeze({ dialogueJiimVoice: false });
+
 /**
  * @param course compiled course.json
- * @param emit (learner: 'm'|'f', text: ArText, source: string, speakerGender: 'm'|'f'|undefined, dialogueJiim: boolean) => void
+ * @param emit (learner: 'm'|'f', text: ArText, source: string, voice: TtsLineVoice, speaker?: string) => void
+ *   `voice` is what `lineClip` takes ({ speakerGender?, dialogueJiimVoice, characterId? }); `speaker` is the speaker id
+ *   (a character, `narrator` or `user`) of a dialogue or story line.
  * @returns {{ walk(node, source), lexiconItem(id, item), lesson(lesson), course() }}
+ *
+ * A unit with `characterVoices` (ADR 0015 §1a) voices its characters and story narrators by id: the dialogues and
+ * stories under a source of such a unit (`u27.l3#4:dialogue`, `u27:checkpoint`) are walked with that option;
+ * `lexicon:` sources never are.
  */
 export function createWalker(course, emit) {
-  const genderOf = new Map(course.characters.filter((c) => c.gender === 'm' || c.gender === 'f').map((c) => [c.id, c.gender]));
+  const genderMap = new Map(course.characters.filter((c) => c.gender === 'm' || c.gender === 'f').map((c) => [c.id, c.gender]));
+  const genderOf = (s) => genderMap.get(s);
+  const characterVoiceUnits = new Set(course.units.filter((u) => u.characterVoices).map((u) => u.id));
+  const characterVoices = (source) => characterVoiceUnits.has(/^(u\d+)[.:]/.exec(source)?.[1]);
 
   function add(text, source) {
-    for (const learner of ['m', 'f']) emit(learner, text, source, undefined, false);
+    for (const learner of ['m', 'f']) emit(learner, text, source, NO_SPEAKER);
   }
 
   /**
-   * A story (ADR 0014): every line, in its speaker's voice (the narrator takes the gender no character has, see
-   * storyVoiceGender), and every distractor of a `reply` check, in the voice of the line's speaker.
+   * A story (ADR 0014): every line, in its speaker's voice (`lineVoices`: the narrator by storyVoiceGender, or
+   * `char:narrator`), and every distractor of a `reply` check, in the voice of the line's speaker.
    */
   function walkStory(story, source) {
-    const voiceOf = (sp) => storyVoiceGender(story.lines, sp, (s) => genderOf.get(s));
     for (const learner of ['m', 'f']) {
-      const jiim = dialogueJiimSpeakers(story.lines, voiceOf, learner);
+      const voice = lineVoices(story.lines, genderOf, learner, { story: true, characterVoices: characterVoices(source) });
       for (const line of story.lines) {
         const sp = line.speaker;
-        if (isArText(line.text)) emit(learner, line.text, source, voiceOf(sp), jiim.has(sp));
+        if (isArText(line.text)) emit(learner, line.text, source, voice(sp), sp);
         if (line.check && line.check.kind === 'reply') {
-          for (const d of line.check.distractors ?? []) if (isArText(d)) emit(learner, d, source, voiceOf(sp), jiim.has(sp));
+          for (const d of line.check.distractors ?? []) if (isArText(d)) emit(learner, d, source, voice(sp), sp);
         }
       }
     }
@@ -46,13 +57,10 @@ export function createWalker(course, emit) {
     if (Array.isArray(node)) {
       // One dialogue (an array of lines): a male character with a ج line speaks ALL his lines with Rami, per learner gender.
       if (node.length > 0 && node.every(isDialogueLine)) {
-        const jiim = {};
-        for (const learner of ['m', 'f']) jiim[learner] = dialogueJiimSpeakers(node, (sp) => genderOf.get(sp), learner);
+        const voice = {};
+        for (const learner of ['m', 'f']) voice[learner] = lineVoices(node, genderOf, learner, { characterVoices: characterVoices(source) });
         for (const line of node) {
-          for (const learner of ['m', 'f']) {
-            const sp = line.speaker;
-            emit(learner, line.text, source, genderOf.get(sp), jiim[learner].has(sp));
-          }
+          for (const learner of ['m', 'f']) emit(learner, line.text, source, voice[learner](line.speaker), line.speaker);
           for (const [k, v] of Object.entries(line)) if (k !== 'text' && k !== 'speaker') walk(v, source);
         }
         return;
@@ -62,7 +70,9 @@ export function createWalker(course, emit) {
     if (!node || typeof node !== 'object') return;
     if (isArText(node)) return add(node, source);
     if (typeof node.speaker === 'string' && isArText(node.text)) {
-      for (const learner of ['m', 'f']) emit(learner, node.text, source, genderOf.get(node.speaker), false); // lone line outside a dialogue array
+      // A lone line outside a dialogue array (none in the course today): its speaker's gender voice.
+      const voice = { speakerGender: genderOf(node.speaker), dialogueJiimVoice: false };
+      for (const learner of ['m', 'f']) emit(learner, node.text, source, voice, node.speaker);
       for (const [k, v] of Object.entries(node)) if (k !== 'text' && k !== 'speaker') walk(v, source);
       return;
     }
@@ -90,15 +100,22 @@ export function createWalker(course, emit) {
 
 /**
  * The rows of tools/tts-azure/manifest.json for a compiled course: one per clip key, `{ key, voice, ttsText, heTranslit,
- * sources }` sorted by key, `sources` sorted. manifest.mjs writes them; the ElevenLabs gate test recomputes them.
+ * sources }` sorted by key, `sources` sorted. A character-voice row (`voice` = `char:<id>`, ADR 0015 §1a) also carries
+ * `speaker` (the id: tools/tts-eleven/voices.json picks its ElevenLabs voice) and `gender` (the gender voice to fall
+ * back on). manifest.mjs writes them; the ElevenLabs gate test recomputes them.
  */
 export function buildManifest(course) {
   const rows = new Map();
-  createWalker(course, (learner, text, source, speakerGender, dialogueJiim) => {
-    const clip = ttsClipFor(text, learner, speakerGender, dialogueJiim);
+  createWalker(course, (learner, text, source, voice) => {
+    const clip = lineClip(text, learner, voice);
     if (!clip.ttsText.trim()) return;
     let row = rows.get(clip.key);
-    if (!row) rows.set(clip.key, (row = { key: clip.key, voice: clip.voice, ttsText: clip.ttsText, heTranslit: clip.heTranslit, sources: new Set() }));
+    if (!row) {
+      row = { key: clip.key, voice: clip.voice, ttsText: clip.ttsText, heTranslit: clip.heTranslit };
+      if (voice.characterId) Object.assign(row, { speaker: voice.characterId, gender: voice.speakerGender ?? 'm' });
+      row.sources = new Set();
+      rows.set(clip.key, row);
+    }
     row.sources.add(source);
   }).course();
   return [...rows.values()]

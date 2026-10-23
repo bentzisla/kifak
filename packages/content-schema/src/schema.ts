@@ -112,6 +112,8 @@ export const Unit = z.strictObject({
   cultureCards: z.array(z.strictObject({ titleHe: z.string(), bodyHe: z.string() })).optional(),
   lessons: z.array(z.string()),
   checkpoint: SpeakingChallenge.optional(),
+  // ADR 0015 §1a: each character (and a story's narrator) speaks with its own voice; clip keys `char:<id>|…` (schema 5).
+  characterVoices: z.boolean().optional(),
 });
 export type Unit = z.infer<typeof Unit>;
 

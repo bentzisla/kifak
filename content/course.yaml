@@ -134,6 +134,7 @@ sections:
     dir: u25-greetings-courtesy
   - id: u26
     titleHe: אירוח וביקורים
+    dir: u26-hosting-visits
   - id: u27
     titleHe: חגים ואירועים
   - id: u28

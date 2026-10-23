@@ -1,0 +1,211 @@
+id: u26.l5
+type: real_life
+newItems:
+- c.biddna_nrooh
+- c.lissa_bakeer
+- c.khallik_shway
+- c.sharraftna
+- c.mnshoofkum
+reviewItems:
+- c.laazem_arooh
+- c.yalla
+- c.allah_ykhalleek
+- c.elsharaf_ilna
+- c.inshallah
+- w.bakeer
+- c.lissa
+- c.la_tghallib_halak
+- c.ta3al_zurna
+- c.nawwart
+- c.mnawwar_bahlo
+- c.ma_bsir
+- w.zaaki
+exercises:
+- kind: intro_card
+  item: c.biddna_nrooh
+- kind: intro_card
+  item: c.lissa_bakeer
+- kind: intro_card
+  item: c.khallik_shway
+- kind: tip_card
+  titleHe: יוצאים מביקור
+  bodyHe: |-
+    כשרוצים ללכת אומרים {ar:يلّا، بدّنا نروح}.
+    המארחים מוחים: {ar:لسّا بكّير! خلّيك شوي}. זה נימוס, ולא חובה להישאר.
+    בדלת הם אומרים {ar:شرّفتنا} ("כיבדת אותנו").
+    עונים {ar:الله يخلّيك} ונפרדים ב-{ar:منشوفكم}.
+  examples:
+  - ar: يلّا، بدّنا نروح.
+    heTranslit: יַלַּא, בִּדְּנַא נְרוּח.
+  - ar: لسّا بكّير! خلّيك شوي.
+    heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכּ שְוַיּ.
+- kind: intro_card
+  item: c.sharraftna
+- kind: intro_card
+  item: c.mnshoofkum
+- kind: listen_select
+  prompt: c.lissa_bakeer
+  options:
+  - עוד מוקדם
+  - כבר מאוחר
+  - עוד לא אכלתי
+  - מחר בבוקר
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: لسّا بكّير يا كريم! خلّيك شوي.
+    heTranslit: לִסַּא בַּכִּיר יַא כַּרִים! ח'ַלִּיכּ שְוַיּ.
+  options:
+  - עוד מוקדם, כרים! תישאר עוד קצת.
+  - כבר מאוחר, כרים! לך הביתה.
+  - עוד לא אכלת, כרים! תאכל עוד קצת.
+  - כרים, בוא מחר מוקדם.
+  answer: 0
+- kind: tile_build
+  promptHe: יאללה, אנחנו צריכים ללכת. נתראה!
+  answer:
+    ar: يلّا، بدّنا نروح. منشوفكم!
+    heTranslit: יַלַּא, בִּדְּנַא נְרוּח. מִנְשׁוּפְכֻּם!
+  distractors:
+  - رحنا
+  - بكرا
+  - مش
+- kind: say_he_to_ar
+  promptHe: "{אני צריך|אני צריכה} ללכת"
+  target:
+    ar: لازم أروح.
+    heTranslit: לַאזִם אַרוּח.
+- kind: say_he_to_ar
+  promptHe: אל תטרחי (מדברים עם אם סמיר)
+  target:
+    ar: لا تغلّبي حالِك.
+    heTranslit: לַא תְע'ַלְּבִי חַאלִכּ.
+- kind: say_he_to_ar
+  promptHe: בוא לבקר אותנו! (מדברים עם כרים)
+  target:
+    ar: تعال زورنا!
+    heTranslit: תַעַאל זוּרְנַא!
+- kind: dialogue
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: أهلا وسهلا! نوّرت! / أهلا وسهلا! نوّرتي!
+      heTranslit: אַהְלַן וּסַהְלַן! נַוַּרְת! / אַהְלַן וּסַהְלַן! נַוַּרְתִי!
+      byGender:
+        m:
+          ar: أهلا وسهلا! نوّرت!
+          heTranslit: אַהְלַן וּסַהְלַן! נַוַּרְת!
+        f:
+          ar: أهلا وسهلا! نوّرتي!
+          heTranslit: אַהְלַן וּסַהְלַן! נַוַּרְתִי!
+  - speaker: user
+    text:
+      ar: منوّر بأهله. هاي إلكم.
+      heTranslit: מְנַוַּר בְּאַהְלוֹ. הַאי אִלְכֻּם.
+    userTask: speak
+    hintHe: ענו לברכה שלה, ותנו לה את המתנה
+  - speaker: umm_samir
+    text:
+      ar: ما في داعي! تفضّل اقعد. شو بتشرب؟ / ما في داعي! تفضّلي اقعدي. شو بتشربي؟
+      heTranslit: מַא פִי דַאעִי! תְפַצַּ'ל אֻאְעֹד. שוּ בְּתִשְרַבּ? / מַא פִי דַאעִי! תְפַצַּ'לִי אֻאְעֹדִי. שוּ בְּתִשְרְבִי?
+      byGender:
+        m:
+          ar: ما في داعي! تفضّل اقعد. شو بتشرب؟
+          heTranslit: מַא פִי דַאעִי! תְפַצַּ'ל אֻאְעֹד. שוּ בְּתִשְרַבּ?
+        f:
+          ar: ما في داعي! تفضّلي اقعدي. شو بتشربي؟
+          heTranslit: מַא פִי דַאעִי! תְפַצַּ'לִי אֻאְעֹדִי. שוּ בְּתִשְרְבִי?
+  - speaker: user
+    text:
+      ar: لا تغلّبي حالِك.
+      heTranslit: לַא תְע'ַלְּבִי חַאלִכּ.
+    userTask: tile_build
+    distractors:
+    - بكرا
+    - رحت
+    - هون
+    hintHe: סרבו בנימוס, ואמרו לה לא לטרוח (מדברים עם אישה)
+  - speaker: umm_samir
+    text:
+      ar: ما بصير! والله لازم تشرب قهوة. / ما بصير! والله لازم تشربي قهوة.
+      heTranslit: מַא בְּצִיר! וַלְלַה לַאזִם תִשְרַבּ אַהְוֶה. / מַא בְּצִיר! וַלְלַה לַאזִם תִשְרְבִי אַהְוֶה.
+      byGender:
+        m:
+          ar: ما بصير! والله لازم تشرب قهوة.
+          heTranslit: מַא בְּצִיר! וַלְלַה לַאזִם תִשְרַבּ אַהְוֶה.
+        f:
+          ar: ما بصير! والله لازم تشربي قهوة.
+          heTranslit: מַא בְּצִיר! וַלְלַה לַאזִם תִשְרְבִי אַהְוֶה.
+  - speaker: user
+    text:
+      ar: تمام، بس شوي. قهوة سادة، لو سمحتِ.
+      heTranslit: תַמַאם, בַּס שְוַיּ. אַהְוֶה סַאדֶה, לַו סַמַחְתִּי.
+    userTask: speak
+    hintHe: "הסכימו: רק קצת, קפה בלי סוכר, בבקשה (מדברים עם אישה)"
+  - speaker: umm_samir
+    text:
+      ar: تفضّل، صحتين! / تفضّلي، صحتين!
+      heTranslit: תְפַצַּ'ל, צַחְתֵין! / תְפַצַּ'לִי, צַחְתֵין!
+      byGender:
+        m:
+          ar: تفضّل، صحتين!
+          heTranslit: תְפַצַּ'ל, צַחְתֵין!
+        f:
+          ar: تفضّلي، صحتين!
+          heTranslit: תְפַצַּ'לִי, צַחְתֵין!
+  - speaker: user
+    text:
+      ar: شكرا! القهوة زاكية كتير.
+      heTranslit: שֻכְּרַן! אִלְאַהְוֶה זַאכְיֶה כְּתִיר.
+    userTask: select
+    options:
+    - ar: شكرا! القهوة زاكية كتير.
+      heTranslit: שֻכְּרַן! אִלְאַהְוֶה זַאכְיֶה כְּתִיר.
+    - ar: شكرا! القهوة مش زاكية.
+      heTranslit: שֻכְּרַן! אִלְאַהְוֶה מִש זַאכְיֶה.
+    - ar: لسّا بكّير!
+      heTranslit: לִסַּא בַּכִּיר!
+    answer: 0
+    hintHe: הודו לה, ואמרו שהקפה טעים מאוד
+  - speaker: umm_samir
+    text:
+      ar: لسّا بكّير! خلّيك شوي. / لسّا بكّير! خلّيكِ شوي.
+      heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכּ שְוַיּ. / לִסַּא בַּכִּיר! ח'ַלִּיכִּ שְוַיּ.
+      byGender:
+        m:
+          ar: لسّا بكّير! خلّيك شوي.
+          heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכּ שְוַיּ.
+        f:
+          ar: لسّا بكّير! خلّيكِ شوي.
+          heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכִּ שְוַיּ.
+  - speaker: user
+    text:
+      ar: الله يخلّيكِ، بس بدّي أروح. منشوفكم!
+      heTranslit: אַלְלַה יְח'ַלִּיכִּ, בַּס בִּדִּי אַרוּח. מִנְשׁוּפְכֻּם!
+    userTask: speak
+    hintHe: הודו לה בחום, אמרו שאתם בכל זאת רוצים ללכת, ושתתראו (מדברים עם אישה)
+- kind: speak_respond
+  questionAudio:
+    ar: شرّفتنا! / شرّفتينا!
+    heTranslit: שַׁרַּפְתְנַא! / שַׁרַּפְתִינַא!
+    byGender:
+      m:
+        ar: شرّفتنا!
+        heTranslit: שַׁרַּפְתְנַא!
+      f:
+        ar: شرّفتينا!
+        heTranslit: שַׁרַּפְתִינַא!
+  expected:
+  - ar: الله يخلّيك.
+    heTranslit: אַלְלַה יְח'ַלִּיכּ.
+  - ar: الله يخلّيكِ.
+    heTranslit: אַלְלַה יְח'ַלִּיכִּ.
+  - ar: الشرف إلنا.
+    heTranslit: אִשַּׁרַף אִלְנַא.
+  - ar: الله يخلّيك. منشوفكم!
+    heTranslit: אַלְלַה יְח'ַלִּיכּ. מִנְשׁוּפְכֻּם!
+  promptHe: "{אתה יוצא|את יוצאת} מביקור, והמארחים אומרים לך תודה שבאת. {ענה|עני} בקול, בחום."
+- kind: listen_type
+  audio: c.mnshoofkum
+  answers:
+  - منشوفكم

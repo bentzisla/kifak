@@ -1,0 +1,216 @@
+id: u26.l6
+type: story
+newItems: []
+reviewItems:
+- w.qarye
+- w.bayt
+- c.awwal_shi
+- w.ziyara
+- c.ahlan_wa_sahlan
+- w.ya
+- c.nawwart
+- c.mnawwar_bahlo
+- c.hay_ilkum
+- c.ma_fi_da3i
+- f.tfaddal_X
+- c.uq3od
+- c.shu_btishrab
+- c.la_tghallib_halak
+- c.ma_biddi
+- w.shi
+- c.ma_bsir
+- f.wallah_laazem_X
+- w.ahwe
+- c.tamam
+- w.finjan
+- w.saade
+- c.tfaddal
+- w.fi
+- w.kaman
+- w.akel
+- w.3ala
+- w.tawle
+- c.shbi3t
+- c.alhamdulillah
+- w.zaaki
+- w.kteer
+- w.ba3d
+- w.sa3a
+- w.biddo
+- c.lissa_bakeer
+- w.bas
+- c.sharraftna
+- c.allah_ykhalleek
+- c.mnshoofkum
+- c.inshallah
+exercises:
+- kind: story
+  titleHe: ביקור ראשון בבית בכפר
+  sceneHe: כרים מגיע בפעם הראשונה לבית של אם סמיר, בכפר ליד עכו.
+  lines:
+  - speaker: narrator
+    text:
+      ar: كريم في القرية، في بيت أم سمير. هاي أوّل زيارة.
+      heTranslit: כַּרִים פִי אִלְאַרְיֶה, פִי בֵּית אֻמּ סַמִיר. הַאי אַוַּל זִיַארַה.
+    phrases:
+    - ar: كريم في القرية،
+      he: כרים בכפר,
+    - ar: في بيت أم سمير.
+      he: בבית של אם סמיר.
+    - ar: هاي أوّل زيارة.
+      he: זה הביקור הראשון.
+  - speaker: umm_samir
+    text:
+      ar: أهلا وسهلا يا كريم! نوّرت!
+      heTranslit: אַהְלַן וּסַהְלַן יַא כַּרִים! נַוַּרְת!
+    phrases:
+    - ar: أهلا وسهلا يا كريم!
+      he: ברוך הבא, כרים!
+    - ar: نوّرت!
+      he: כמה טוב שבאת!
+  - speaker: karim
+    text:
+      ar: منوّر بأهله. هاي إلكم.
+      heTranslit: מְנַוַּר בְּאַהְלוֹ. הַאי אִלְכֻּם.
+    phrases:
+    - ar: منوّر بأهله.
+      he: הבית מואר בבעליו.
+    - ar: هاي إلكم.
+      he: זה בשבילכם.
+    check:
+      kind: meaning
+      promptHe: מה כרים עושה כשהוא נכנס?
+      optionsHe:
+      - נותן מתנה לבני הבית
+      - מבקש כוס קפה
+      - אומר שהוא צריך ללכת
+      - שואל איפה השירותים
+      answer: 0
+  - speaker: umm_samir
+    text:
+      ar: ما في داعي! تفضّل اقعد. شو بتشرب؟
+      heTranslit: מַא פִי דַאעִי! תְפַצַּ'ל אֻאְעֹד. שוּ בְּתִשְרַבּ?
+    phrases:
+    - ar: ما في داعي!
+      he: לא היה צריך!
+    - ar: تفضّل اقعد.
+      he: בבקשה, שב.
+    - ar: شو بتشرب؟
+      he: מה תשתה?
+  - speaker: karim
+    text:
+      ar: لا تغلّبي حالِك، ما بدّي شي.
+      heTranslit: לַא תְע'ַלְּבִי חַאלִכּ, מַא בִּדִּי שִי.
+    phrases:
+    - ar: لا تغلّبي حالِك،
+      he: אל תטרחי,
+    - ar: ما بدّي شي.
+      he: אני לא רוצה כלום.
+    check:
+      kind: reply
+      distractors:
+      - ar: منوّر بأهله.
+        heTranslit: מְנַוַּר בְּאַהְלוֹ.
+      - ar: لسّا بكّير!
+        heTranslit: לִסַּא בַּכִּיר!
+  - speaker: umm_samir
+    text:
+      ar: ما بصير! والله لازم تشرب قهوة.
+      heTranslit: מַא בְּצִיר! וַלְלַה לַאזִם תִשְרַבּ אַהְוֶה.
+    phrases:
+    - ar: ما بصير!
+      he: אי אפשר ככה!
+    - ar: والله لازم تشرب قهوة.
+      he: באמת, אתה חייב לשתות קפה.
+    check:
+      kind: meaning
+      promptHe: מה אם סמיר עונה לו?
+      optionsHe:
+      - היא מתעקשת שהוא ישתה קפה
+      - היא אומרת שאין קפה בבית
+      - היא מבקשת שהוא ילך
+      - היא שואלת אם הוא רעב
+      answer: 0
+  - speaker: karim
+    text:
+      ar: تمام، فنجان قهوة سادة.
+      heTranslit: תַמַאם, פִנְג'ַאן אַהְוֶה סַאדֶה.
+    phrases:
+    - ar: تمام،
+      he: בסדר,
+    - ar: فنجان قهوة سادة.
+      he: ספל קפה בלי סוכר.
+    check:
+      kind: build
+      distractors:
+      - شاي
+      - حليب
+  - speaker: umm_samir
+    text:
+      ar: تفضّل! وفي كمان أكل على الطاولة.
+      heTranslit: תְפַצַּ'ל! וּפִי כַּמַאן אַכֶל עַלַא אִטַּאוְלֶה.
+    phrases:
+    - ar: تفضّل!
+      he: בבקשה!
+    - ar: وفي كمان أكل على الطاولة.
+      he: ויש גם אוכל על השולחן.
+  - speaker: karim
+    text:
+      ar: شبعت، الحمد لله. القهوة زاكية كتير!
+      heTranslit: שְבִעְת, אִלְחַמְדִלְלַה. אִלְאַהְוֶה זַאכְיֶה כְּתִיר!
+    phrases:
+    - ar: شبعت، الحمد لله.
+      he: שבעתי, תודה.
+    - ar: القهوة زاكية كتير!
+      he: הקפה טעים מאוד!
+  - speaker: narrator
+    text:
+      ar: بعد ساعة، كريم بدّو يروح.
+      heTranslit: בַּעְד סַאעַה, כַּרִים בִּדּוֹ יְרוּח.
+    phrases:
+    - ar: بعد ساعة،
+      he: אחרי שעה,
+    - ar: كريم بدّو يروح.
+      he: כרים רוצה ללכת.
+  - speaker: umm_samir
+    text:
+      ar: لسّا بكّير! بس تمام، شرّفتنا يا كريم.
+      heTranslit: לִסַּא בַּכִּיר! בַּס תַמַאם, שַׁרַּפְתְנַא יַא כַּרִים.
+    phrases:
+    - ar: لسّا بكّير!
+      he: עוד מוקדם!
+    - ar: بس تمام، شرّفتنا يا كريم.
+      he: אבל בסדר. תודה שבאת, כרים.
+  - speaker: karim
+    text:
+      ar: الله يخلّيكِ. منشوفكم، إن شاء الله!
+      heTranslit: אַלְלַה יְח'ַלִּיכִּ. מִנְשׁוּפְכֻּם, אִנְשַאלְלַה!
+    phrases:
+    - ar: الله يخلّيكِ.
+      he: תודה רבה.
+    - ar: منشوفكم، إن شاء الله!
+      he: נתראה, בעזרת השם!
+- kind: translate_select
+  promptHe: מה כרים שתה אצל אם סמיר?
+  options:
+  - ar: فنجان قهوة سادة.
+    heTranslit: פִנְג'ַאן אַהְוֶה סַאדֶה.
+  - ar: فنجان قهوة حلوة.
+    heTranslit: פִנְג'ַאן אַהְוֶה חִלְוֶה.
+  - ar: شاي مع سكّر.
+    heTranslit: שַאי מַע סֻכַּר.
+  - ar: ما شرب شي.
+    heTranslit: מַא שִׁרִבּ שִי.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: شو عمل كريم عند أم سمير؟
+    heTranslit: שוּ עִמִל כַּרִים עִנְד אֻמּ סַמִיר?
+  promptHe: ספרו בקצרה מה כרים עשה אצל אם סמיר.
+  expected:
+  - ar: كريم شرب فنجان قهوة سادة، وبعدين راح.
+    heTranslit: כַּרִים שִׁרִבּ פִנְג'ַאן אַהְוֶה סַאדֶה, וּבַעְדֵין רַאח.
+  - ar: شرب قهوة سادة.
+    heTranslit: שִׁרִבּ אַהְוֶה סַאדֶה.
+  - ar: كريم راح على بيت أم سمير وشرب قهوة.
+    heTranslit: כַּרִים רַאח עַלַא בֵּית אֻמּ סַמִיר וְשִׁרִבּ אַהְוֶה.

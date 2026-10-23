@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { CourseBundle } from '@app/content-schema';
 
-import { applyPacks, buildPath, bundledUnitIds, course, getLesson, getUnit, lexicon, onContentChanged, setContentGender } from './content';
+import { applyPacks, buildPath, bundledUnitIds, characterVoicesOf, course, getLesson, getUnit, lexicon, onContentChanged, setContentGender } from './content';
 import type { CorePack, UnitPack } from './packs/types';
 
 /** content.ts is the one place the app reads the course from: downloaded packs must show up through its unchanged API. */
@@ -36,6 +36,18 @@ describe('content source', () => {
     expect(getUnit(firstId)).toBe(course.units[0]);
     expect(applyPacks({ units: [] }).ignored).toEqual([]);
     expect(course).toBe(bundledCourse);
+  });
+
+  it('characterVoicesOf reads the unit flag of a lesson, checkpoint or unit test (ADR 0015 §1a)', () => {
+    expect(characterVoicesOf(`${firstId}.l1`)).toBe(false);
+    expect(characterVoicesOf(undefined)).toBe(false);
+    expect(characterVoicesOf('review.2026-10-23')).toBe(false);
+    applyPacks({ units: [newUnit(firstId, { characterVoices: true })] });
+    expect(characterVoicesOf(`${firstId}.l1`)).toBe(true);
+    expect(characterVoicesOf(`checkpoint.${firstId}`)).toBe(true);
+    expect(characterVoicesOf(`unittest.${firstId}`)).toBe(true);
+    const flagged = course.units.filter((u) => u.characterVoices).map((u) => u.id);
+    expect(flagged.every((id) => id === firstId || Number(id.slice(1)) >= 27)).toBe(true);
   });
 
   it('serves a downloaded unit through getUnit, getLesson, course and buildPath, and tells the listeners', () => {
