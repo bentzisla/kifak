@@ -1,19 +1,21 @@
 import { scoreSpeech, type SpeechResult } from '@app/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Platform } from 'react-native';
+import { Animated, Platform } from 'react-native';
 
 import { useAppStore } from '@/data';
 import { cueBeforeListening, cueListenEnd, cueListening } from '@/features/audio/listenCues';
 import {
   LISTEN_TICK_MS,
   LISTEN_TIMING,
-  RECOGNIZER_GATE,
+  RECOGNIZER_LEVELS,
   RECOGNIZER_LEVEL_MS,
-  gateLevel,
+  feedLevel,
   listenStop,
-  markSpeech,
+  markProgress,
+  markSpeechStart,
+  newTracker,
   openWindow,
-  type GateState,
+  type LevelTracker,
   type ListenWindow,
 } from '@/features/audio/listenWindow';
 
@@ -37,7 +39,7 @@ const NOTHING_BEFORE_FALLBACK = 2;
  * Silence extras for a single-utterance run (Android 12 and older, or after a continuous run failed). Best effort: Google's
  * recognizers mostly ignore them, which is why the app listens in continuous mode wherever it can.
  */
-const SINGLE_RUN_SILENCE_MS = 2200;
+const SINGLE_RUN_SILENCE_MS = 1800;
 
 /**
  * Set once a recognizer run that also kept its audio (`keepAudio`) failed for a reason other than silence or the network:
@@ -88,12 +90,14 @@ export interface SpeechCheck {
   result?: SpeechResult;
   /** The audio file of the last run started with `keepAudio`, once the recognizer has finished writing it; else null. */
   recording(): string | null;
+  /** The input level while listening, 0 (the room) .. 1, for the mic button's animation; stays 0 without level events. */
+  level: Animated.Value;
 }
 
 /**
  * Automatic speech check through the device recognizer (ADR 0004). Never throws: every failure ends in
  * state 'error', and the caller falls back to record & compare. The app decides when listening ends (continuous mode and
- * the listen window: 8 s to start, 2.2 s of silence after speech, 15 s at most), and gives its own start and end cues.
+ * the listen window: 8 s to start, 1.8 s without new recognized text, 15 s at most), and gives its own start and end cues.
  */
 export function useSpeechCheck(): SpeechCheck {
   const enabled = useAppStore((s) => s.prefs.speechCheck);
@@ -114,11 +118,14 @@ export function useSpeechCheck(): SpeechCheck {
   /** The current run keeps its audio; `recordingUri` is its file once `audioend` has come. */
   const keeping = useRef(false);
   const recordingUri = useRef<string | null>(null);
-  /** What the current run heard, its listen window and level gate. */
+  /** What the current run heard, its listen window and level tracker. */
   const heard = useRef<Heard>(emptyHeard());
   const listenWin = useRef<ListenWindow | null>(null);
-  const gate = useRef<GateState>({ floor: null });
-  /** The level meter saw speech in this run (a continuous run that then returns no text at all is suspect). */
+  const tracker = useRef<LevelTracker>(newTracker(0));
+  /** The best whole-run text so far: a change is progress (the listen window), the same text again is not. */
+  const lastText = useRef('');
+  const level = useRef(new Animated.Value(0)).current;
+  /** The level saw speech start in this run (a continuous run that then returns no text at all is suspect). */
   const levelSpeech = useRef(false);
   /** The start cue was given and the end cue is still owed. */
   const micOpen = useRef(false);
@@ -132,10 +139,14 @@ export function useSpeechCheck(): SpeechCheck {
   /** Bumped by every `start`, so a cancelled attempt still waiting for the permission or the earcon never starts the recognizer. */
   const attempt = useRef(0);
 
-  const set = useCallback((s: SpeechState) => {
-    stateRef.current = s;
-    setState(s);
-  }, []);
+  const set = useCallback(
+    (s: SpeechState) => {
+      stateRef.current = s;
+      if (s !== 'listening') level.setValue(0);
+      setState(s);
+    },
+    [level],
+  );
 
   const active = () => stateRef.current === 'starting' || stateRef.current === 'listening' || stateRef.current === 'processing';
 
@@ -239,6 +250,7 @@ export function useSpeechCheck(): SpeechCheck {
     if (stateRef.current !== 'starting') return;
     clearTimeout(timers.current.start);
     listenWin.current = openWindow(Date.now());
+    tracker.current = newTracker(Date.now());
     if (!micOpen.current) {
       micOpen.current = true;
       cueListening();
@@ -251,9 +263,19 @@ export function useSpeechCheck(): SpeechCheck {
     }, LISTEN_TICK_MS);
   }, [set, stop]);
 
-  const speechHeard = useCallback(() => {
+  /** A first sign of speech (speech start, or the level rising above the room): more time for words, never more after them. */
+  const speechStarted = useCallback(() => {
     if (stateRef.current === 'starting') openMic();
-    if (listenWin.current) listenWin.current = markSpeech(listenWin.current, Date.now());
+    if (listenWin.current) listenWin.current = markSpeechStart(listenWin.current, Date.now());
+  }, [openMic]);
+
+  /** The recognized text changed: the only thing that keeps the microphone open once words have come. */
+  const textChanged = useCallback(() => {
+    const text = candidates(heard.current)[0] ?? '';
+    if (text === lastText.current) return;
+    lastText.current = text;
+    if (stateRef.current === 'starting') openMic();
+    if (listenWin.current) listenWin.current = markProgress(listenWin.current, Date.now());
   }, [openMic]);
 
   /** Starts one recognizer run with the options of the current attempt. */
@@ -262,8 +284,10 @@ export function useSpeechCheck(): SpeechCheck {
       const { hints, keep } = runOpts.current;
       runContinuous.current = continuous;
       heard.current = emptyHeard();
-      gate.current = { floor: null };
+      tracker.current = newTracker(Date.now());
+      lastText.current = '';
       levelSpeech.current = false;
+      level.setValue(0);
       moduleStarted.current = true;
       e.module.start({
         lang: e.locale,
@@ -293,7 +317,7 @@ export function useSpeechCheck(): SpeechCheck {
       clearTimeout(timers.current.start);
       timers.current.start = setTimeout(openMic, START_TIMEOUT_MS);
     },
-    [openMic],
+    [openMic, level],
   );
 
   // Native events.
@@ -303,15 +327,16 @@ export function useSpeechCheck(): SpeechCheck {
     const subs = [
       module.addListener('start', () => openMic()),
       module.addListener('speechstart', () => {
-        if (active()) speechHeard();
+        if (active()) speechStarted();
       }),
       module.addListener('volumechange', (e) => {
         if (stateRef.current !== 'listening') return;
-        const r = gateLevel(RECOGNIZER_GATE, gate.current, e.value);
-        gate.current = r.state;
-        if (r.speech) {
+        const r = feedLevel(RECOGNIZER_LEVELS, tracker.current, e.value, Date.now());
+        tracker.current = r.tracker;
+        Animated.timing(level, { toValue: r.meter, duration: RECOGNIZER_LEVEL_MS, useNativeDriver: Platform.OS !== 'web' }).start();
+        if (r.started) {
           levelSpeech.current = true;
-          speechHeard();
+          speechStarted();
         }
       }),
       module.addListener('result', (e) => {
@@ -321,7 +346,7 @@ export function useSpeechCheck(): SpeechCheck {
           e.results.map((r) => r.transcript),
           e.isFinal,
         );
-        if (e.results.some((r) => r.transcript.trim().length > 0)) speechHeard();
+        textChanged();
       }),
       module.addListener('audioend', (e) => {
         if (keeping.current && e.uri) recordingUri.current = e.uri;
@@ -370,7 +395,7 @@ export function useSpeechCheck(): SpeechCheck {
       }),
     ];
     return () => subs.forEach((s) => s.remove());
-  }, [engine, fail, finish, openMic, speechHeard, runRecognizer, closeMic, set]);
+  }, [engine, fail, finish, openMic, speechStarted, textChanged, runRecognizer, closeMic, set, level]);
 
   const start = useCallback(
     (expected: string[], opts?: { hints?: boolean; keepAudio?: boolean }) => {
@@ -462,5 +487,6 @@ export function useSpeechCheck(): SpeechCheck {
     transcript,
     result,
     recording: () => recordingUri.current,
+    level,
   };
 }
