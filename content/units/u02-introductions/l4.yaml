@@ -179,7 +179,7 @@ exercises:
   promptHe: ואתה, כרים?
   target:
     ar: وإنتَ يا كريم؟
-    heTranslit: וּאִנְתַ יַא כַּרִים?
+    heTranslit: וּאִנְתֶה יַא כַּרִים?
 - kind: speak
   target:
     ar: أنا معلّم / أنا معلّمة

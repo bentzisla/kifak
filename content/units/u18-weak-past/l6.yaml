@@ -142,7 +142,7 @@ exercises:
       - speaker: judy
         text:
           ar: 'أنا قلت: إنتَ نمت!'
-          heTranslit: 'אַנַא אֻלְת: אִנְתַ נִמְת!'
+          heTranslit: 'אַנַא אֻלְת: אִנְתֶה נִמְת!'
         phrases:
           - ar: 'أنا قلت:'
             he: 'אני אמרתי:'
@@ -161,9 +161,9 @@ exercises:
     promptHe: מה ג'ודי אמרה לכרים?
     options:
       - ar: إنتَ نمت!
-        heTranslit: אִנְתַ נִמְת!
+        heTranslit: אִנְתֶה נִמְת!
       - ar: إنتَ شفت حيفا!
-        heTranslit: אִנְתַ שֻפְת חֵיפַא!
+        heTranslit: אִנְתֶה שֻפְת חֵיפַא!
       - ar: أنا نمت في الباص.
         heTranslit: אַנַא נִמְת פִי אִלְבַּאס.
       - ar: رحنا على عكّا.

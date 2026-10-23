@@ -28,7 +28,7 @@ exercises:
   bodyHe: "{ar:و} היא ה־{b:ו'} של {b:ו...}: {ar:وإنتَ؟} = {b:ואתה?}, {ar:وأنا} = {b:ואני}. היא נכתבת צמודה למילה שאחריה ונשמעת צמודה אליה. זו הדרך הקצרה להחזיר שאלה."
   examples:
   - ar: وإنتَ؟
-    heTranslit: וּאִנְתַ?
+    heTranslit: וּאִנְתֶה?
   - ar: وإنتِ؟
     heTranslit: וּאִנְתִ?
 - kind: fill_gap
@@ -103,7 +103,7 @@ exercises:
   promptHe: ואתה, כרים?
   answer:
     ar: وإنتَ يا كريم؟
-    heTranslit: וּאִנְתַ יַא כַּרִים?
+    heTranslit: וּאִנְתֶה יַא כַּרִים?
   distractors:
   - أنا
   - كيفك
@@ -112,7 +112,7 @@ exercises:
   promptHe: ואת? (שואלים אישה)
   options:
   - ar: وإنتَ؟
-    heTranslit: וּאִנְתַ?
+    heTranslit: וּאִנְתֶה?
   - ar: وإنتِ؟
     heTranslit: וּאִנְתִ?
   - ar: كيفك؟

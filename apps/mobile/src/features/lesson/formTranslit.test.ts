@@ -25,20 +25,20 @@ describe('lexiconTranslit follows the shown form, not the learner gender', () =>
 
   it('diacritics decide إنتَ / إنتِ', () => {
     for (const g of ['m', 'f'] as const) {
-      expect(formTranslit('إنتَ', g, lexicon)).toBe('אִנְתַ');
+      expect(formTranslit('إنتَ', g, lexicon)).toBe('אִנְתֶה');
       expect(formTranslit('إنتِ', g, lexicon)).toBe('אִנְתִ');
     }
   });
 
   it('the prefixed وإنتَ / وإنتِ (u01 l4 fill_gap options) resolve to their own gender', () => {
     for (const g of ['m', 'f'] as const) {
-      expect(formTranslit('وإنتَ', g, lexicon)).toBe('וּאִנְתַ?');
+      expect(formTranslit('وإنتَ', g, lexicon)).toBe('וּאִנְתֶה?');
       expect(formTranslit('وإنتِ', g, lexicon)).toBe('וּאִנְתִ?');
     }
   });
 
   it('an unvowelled spelling falls back to the learner gender', () => {
-    expect(formTranslit('انت', 'm', lexicon)).toBe('אִנְתַ');
+    expect(formTranslit('انت', 'm', lexicon)).toBe('אִנְתֶה');
     expect(formTranslit('انت', 'f', lexicon)).toBe('אִנְתִ');
   });
 });

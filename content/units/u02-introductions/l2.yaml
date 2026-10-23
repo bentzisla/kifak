@@ -119,5 +119,5 @@ exercises:
 - kind: speak
   target:
     ar: من وين إنتَ؟
-    heTranslit: מִן וֵין אִנְתַ?
+    heTranslit: מִן וֵין אִנְתֶה?
   promptHe: '{שאל|שאלי} את כרים: מאיפה אתה?'

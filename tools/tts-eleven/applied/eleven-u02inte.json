@@ -1,0 +1,47 @@
+[
+ {
+  "key": "ccf8fbc73bf4b171",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من وين إنتَ؟",
+  "sent": "من وين إنْتِهْ؟"
+ },
+ {
+  "key": "ab221c934c76eaa7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من حيفا، وإنتَ؟",
+  "sent": "أنا من حيفا، وإنْتِهْ؟"
+ },
+ {
+  "key": "714844838ffe756a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من وين إنتَ يا كريم؟",
+  "sent": "من وين إنْتِهْ يا كريم؟"
+ },
+ {
+  "key": "f52e6dc9fb159c4f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشرف إلنا! من وين إنتَ؟",
+  "sent": "الشرف إلنا! من وين إنْتِهْ؟"
+ },
+ {
+  "key": "230b6bf68759ae6c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "من وين إنتَ؟",
+  "sent": "من وين إنتِه؟"
+ }
+]

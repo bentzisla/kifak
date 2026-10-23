@@ -165,7 +165,7 @@ interface Pronoun {
 
 const P = {
   ana: { ar: 'أنا', translit: 'אַנַא' },
-  inta: { ar: 'إنتَ', translit: 'אִנְתַ' },
+  inta: { ar: 'إنتَ', translit: 'אִנְתֶה' },
   inti: { ar: 'إنتِ', translit: 'אִנְתִ' },
   huwwe: { ar: 'هو', translit: 'הֻוֶּה' },
   hiyye: { ar: 'هي', translit: 'הִיֶּה' },

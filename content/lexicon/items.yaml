@@ -209,7 +209,7 @@ items:
   tags:
   - u01
   reviewStatus: draft
-# TODO(native): 2nd-person suffix and pronoun vowels as taught (-ak/-ik, إنتَ/إنتِ = inta/inti): confirm vs. urban Palestinian -ek / inte.
+# TODO(native): 2nd-person suffix and pronoun vowels as taught (-ak/-ik): confirm vs. urban Palestinian -ek.
 - id: c.keefak
   kind: chunk
   importance: 1
@@ -539,23 +539,30 @@ items:
   tags:
   - u01
   reviewStatus: draft
-# TODO(native): masculine pronoun إنتَ spoken inta or inte in urban Palestinian? (kept inta per spec)
+# Native 2026-10-23: the masculine pronoun is said inte (אִנְתֶה), spelled إنتَ; Ben's teacher (Galilee) says inti to a man too, and inta is common elsewhere (hearAlso). Ben 2026-10-23: inte for a man, inti for a woman only.
 - id: w.inta
   kind: word
   importance: 1
   text:
     ar: إنتَ / إنتِ
-    heTranslit: אִנְתַ / אִנְתִ
+    heTranslit: אִנְתֶה / אִנְתִ
     byGender:
       m:
         ar: إنتَ
-        heTranslit: אִנְתַ
+        heTranslit: אִנְתֶה
       f:
         ar: إنتِ
         heTranslit: אִנְתִ
   he:
   - אתה / את
   pos: pron
+  hearAlso:
+  - ar: إنتَ
+    heTranslit: אִנְתַ
+    region: בהרבה מקומות, לגבר
+  - ar: إنتِ
+    heTranslit: אִנְתִ
+    region: גליל, גם לגבר
   audio:
   - voiceId: samira
     file: w.inta.samira.m4a
@@ -578,11 +585,11 @@ items:
   importance: 1
   text:
     ar: وإنتَ؟ / وإنتِ؟
-    heTranslit: וּאִנְתַ? / וּאִנְתִ?
+    heTranslit: וּאִנְתֶה? / וּאִנְתִ?
     byGender:
       m:
         ar: وإنتَ؟
-        heTranslit: וּאִנְתַ?
+        heTranslit: וּאִנְתֶה?
       f:
         ar: وإنتِ؟
         heTranslit: וּאִנְתִ?

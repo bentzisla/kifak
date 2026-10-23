@@ -128,11 +128,11 @@ exercises:
   - speaker: samira
     text:
       ar: وإنتَ شو قلت؟ / وإنتِ شو قلتي؟
-      heTranslit: וְאִנְתַ שוּ אֻלְת? / וְאִנְתִ שוּ אֻלְתִי?
+      heTranslit: וְאִנְתֶה שוּ אֻלְת? / וְאִנְתִ שוּ אֻלְתִי?
       byGender:
         m:
           ar: وإنتَ شو قلت؟
-          heTranslit: וְאִנְתַ שוּ אֻלְת?
+          heTranslit: וְאִנְתֶה שוּ אֻלְת?
         f:
           ar: وإنتِ شو قلتي؟
           heTranslit: וְאִנְתִ שוּ אֻלְתִי?
