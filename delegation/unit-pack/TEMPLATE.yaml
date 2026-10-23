@@ -60,6 +60,7 @@ vocab:                          # EVERY new item: translation + transliteration 
 
 lessons:
 - id: l1
+  titleHe: FILL                 # the lesson's name on the Learn screen: 2-4 Hebrew words, <= 24 chars, no "!"; every lesson needs one
   type: intro                   # intro | frame | listening | grammar | real_life | story
   review: []                    # earlier item ids this lesson re-tests
   exercises:                    # 12-16 (intro_card counts; tip_card/grammar_tip do not)
@@ -86,21 +87,25 @@ lessons:
   # ... more exercises, see FORMAT.md §5 for every kind
 
 - id: l2
+  titleHe: FILL
   type: frame
   review: []
   exercises: []                 # FILL (from l2 on, >= 50% production exercises; type_ar / listen_type need answersTranslit unless an answer is a lexicon item's Arabic)
 
 - id: l3
+  titleHe: FILL
   type: listening
   review: []
   exercises: []                 # FILL
 
 - id: l4
+  titleHe: FILL
   type: grammar
   review: []
   exercises: []                 # FILL
 
 - id: l5
+  titleHe: FILL
   type: real_life
   review: []
   exercises:                    # FILL: ends with a 6-10 line dialogue

@@ -58,6 +58,7 @@ function importPack() {
   }
   for (const l of lessons) {
     if (!l.id || !l.type) errors.push(`lesson ${l.id ?? '?'}: id and type are required`);
+    if (typeof l.titleHe !== 'string' || !l.titleHe.trim()) errors.push(`lesson ${l.id ?? '?'}: titleHe (a short Hebrew name for Learn, 2-4 words) is required`);
     if (!Array.isArray(l.exercises)) errors.push(`lesson ${l.id}: exercises must be a list`);
   }
   if (errors.length) fail(`pack is not valid:\n  - ${errors.join('\n  - ')}`);
@@ -93,6 +94,7 @@ function importPack() {
   const lessonDocs = lessons.map((l) => ({
     id: `${uid}.${l.id}`,
     type: l.type,
+    titleHe: l.titleHe,
     newItems: vocab.filter((i) => i.lesson === l.id).map((i) => i.id),
     reviewItems: l.review ?? [],
     exercises: l.exercises,
@@ -240,7 +242,7 @@ function exportPack() {
       ...(it.reviewStatus !== 'draft' ? { reviewStatus: it.reviewStatus } : {}),
     };
   });
-  const lessons = unit.lessons.map((l, i) => ({ id: l, type: lessonDocs[i].type, review: lessonDocs[i].reviewItems, exercises: lessonDocs[i].exercises }));
+  const lessons = unit.lessons.map((l, i) => ({ id: l, type: lessonDocs[i].type, ...(lessonDocs[i].titleHe ? { titleHe: lessonDocs[i].titleHe } : {}), review: lessonDocs[i].reviewItems, exercises: lessonDocs[i].exercises }));
   const { lessons: _l, newItems: _n, id, section, titleHe, goalHe, ...rest } = unit;
   const pack = { format: FORMAT, unit: { id, dir, section, titleHe, goalHe, ...rest }, vocab, lessons };
   process.stdout.write(stringify(pack, YAML_OPTS));
