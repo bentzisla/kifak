@@ -22,11 +22,15 @@ function dialogues(node: unknown, out: { where: string; lines: TtsDialogueLine[]
   }
 }
 
-const all: { where: string; lines: TtsDialogueLine[] }[] = [];
+/** `characterVoices`: the unit's flag (ADR 0015 §1a), so the keys are the ones the app plays there. */
+const all: { where: string; lines: TtsDialogueLine[]; characterVoices?: boolean }[] = [];
 for (const u of bundle.units) {
+  const start = all.length;
   dialogues(u.checkpoint, all, `${u.id}.checkpoint`);
   for (const l of Object.values(u.lessonsData ?? {})) dialogues(l.exercises, all, l.id);
+  for (const d of all.slice(start)) d.characterVoices = !!u.characterVoices;
 }
+const optsOf = (d: { characterVoices?: boolean }) => ({ characterVoices: d.characterVoices });
 
 describe("dialogue audio of the real course", () => {
   // A sanity bound only. The fourteen stories that used to be dialogues are `story` exercises now (ADR 0014); 34 remain (checkpoints and role-plays).
@@ -36,7 +40,7 @@ describe("dialogue audio of the real course", () => {
     const missing: string[] = [];
     for (const d of all)
       for (const g of ["m", "f"] as const)
-        dialogueClips(d.lines, genderOf, g).forEach((c, i) => {
+        dialogueClips(d.lines, genderOf, g, optsOf(d)).forEach((c, i) => {
           if (c.ttsText.trim() && !existsSync(resolve(mp3Dir, `${c.key}.mp3`))) missing.push(`${d.where} line ${i} (${g})`);
         });
     expect(missing).toEqual([]);
@@ -47,7 +51,7 @@ describe("dialogue audio of the real course", () => {
     for (const d of all)
       for (const g of ["m", "f"] as const) {
         const voices = new Map<string, Set<string>>();
-        dialogueClips(d.lines, genderOf, g).forEach((c, i) => {
+        dialogueClips(d.lines, genderOf, g, optsOf(d)).forEach((c, i) => {
           const sp = d.lines[i]!.speaker;
           if (genderOf(sp) !== "m") return;
           // the generator speaks any male clip containing ج with Rami
@@ -62,11 +66,11 @@ describe("dialogue audio of the real course", () => {
 
 describe("story audio of the real course (ADR 0014)", () => {
   type StoryLine = TtsDialogueLine & { check?: { kind: string; distractors?: TtsDialogueLine["text"][] } };
-  const stories: { where: string; lines: StoryLine[] }[] = [];
+  const stories: { where: string; lines: StoryLine[]; characterVoices?: boolean }[] = [];
   for (const u of bundle.units)
     for (const l of Object.values(u.lessonsData ?? {}))
       l.exercises.forEach((e, i) => {
-        if (e.kind === "story") stories.push({ where: `${l.id}#${i}`, lines: e.lines as unknown as StoryLine[] });
+        if (e.kind === "story") stories.push({ where: `${l.id}#${i}`, lines: e.lines as unknown as StoryLine[], characterVoices: !!u.characterVoices });
       });
   const manifestKeys = new Set(
     (JSON.parse(readFileSync(resolve(__dirname, "../../tts-azure/manifest.json"), "utf8")) as { key: string }[]).map((r) => r.key),
@@ -76,13 +80,13 @@ describe("story audio of the real course (ADR 0014)", () => {
     const missing: string[] = [];
     for (const st of stories)
       for (const g of ["m", "f"] as const) {
-        storyClips(st.lines, genderOf, g).forEach((c, i) => {
+        storyClips(st.lines, genderOf, g, optsOf(st)).forEach((c, i) => {
           if (c.ttsText.trim() && !manifestKeys.has(c.key)) missing.push(`${st.where} line ${i} (${g})`);
         });
         st.lines.forEach((l, i) => {
           if (l.check?.kind !== "reply") return;
           l.check.distractors?.forEach((d, j) => {
-            const c = storyTextClip(st.lines, l.speaker, d, genderOf, g);
+            const c = storyTextClip(st.lines, l.speaker, d, genderOf, g, optsOf(st));
             if (c.ttsText.trim() && !manifestKeys.has(c.key)) missing.push(`${st.where} line ${i} distractor ${j} (${g})`);
           });
         });

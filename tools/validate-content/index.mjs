@@ -346,6 +346,16 @@ function validateUnit(ctx, file, unit) {
     });
   }
   if (!Array.isArray(unit.lessons) || unit.lessons.length === 0) report.error(file, 'lessons', 'Unit.lessons must be a non-empty array');
+  // ADR 0015 §1a: per-character voices are ElevenLabs only (char:<id> keys), so only a unit from u25 on (§5a) may opt in,
+  // and every unit from u27 on (the first new units after Ben's request) must.
+  const unitNo = Number(/^u(\d+)$/.exec(String(unit.id))?.[1]);
+  if (unit.characterVoices !== undefined && typeof unit.characterVoices !== 'boolean') {
+    report.error(file, 'characterVoices', 'Unit.characterVoices must be true or false');
+  } else if (unit.characterVoices && !(unitNo >= 25)) {
+    report.error(file, 'characterVoices', 'characterVoices is only for units from u25 on (ADR 0015 §1a, §5a: their audio is ElevenLabs only)');
+  } else if (!unit.characterVoices && unitNo >= 27) {
+    report.error(file, 'characterVoices', 'a unit from u27 on sets characterVoices: true (ADR 0015 §1a: each character has its own voice)');
+  }
   if (unit.grammarTip) {
     const words = String(unit.grammarTip.bodyHe || '').trim().split(/\s+/).filter(Boolean).length;
     if (words > 40) report.error(file, 'grammarTip.bodyHe', `grammarTip body has ${words} words (max 40)`);

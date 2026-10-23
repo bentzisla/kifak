@@ -1,9 +1,9 @@
 import type { DialogueLine } from '@app/content-schema';
-import { checkAnswer, dialogueJiimSpeakers, heG, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
+import { checkAnswer, heG, lineVoices, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { course, lexicon } from '@/data';
+import { characterVoicesOf, course, lexicon } from '@/data';
 import { useArabicAudio } from '@/features/audio';
 import { AppText, Button, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
 
@@ -46,6 +46,7 @@ export function Dialogue({
   setFooter,
   scrollToEnd,
   skipListening,
+  lessonId,
 }: ExerciseProps<'dialogue'>) {
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
@@ -75,8 +76,13 @@ export function Dialogue({
     const g = characterOf(speaker)?.gender;
     return g === 'm' || g === 'f' ? g : undefined;
   };
-  const jiimSpeakers = useMemo(() => dialogueJiimSpeakers(lines, speakerGenderOf, gender), [lines, gender]);
-  const lineAudio = (speaker: string) => ({ speakerGender: speakerGenderOf(speaker), dialogueJiimVoice: jiimSpeakers.has(speaker) });
+  // The voice of each speaker (core `lineVoices`, the same rule as the audio manifest): its own voice in a `characterVoices` unit.
+  const characterVoices = characterVoicesOf(lessonId);
+  const lineAudio = useMemo(
+    () => lineVoices(lines, speakerGenderOf, gender, { characterVoices }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lines, gender, characterVoices],
+  );
   const learnerLabel = heG('{אתה|את}', gender);
   const nameOf = (speaker: string) => (speaker === 'user' ? learnerLabel : (characterOf(speaker)?.nameHe ?? speaker));
 

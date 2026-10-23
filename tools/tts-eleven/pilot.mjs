@@ -1,5 +1,10 @@
 // Generates one ElevenLabs (default model eleven_v4) clip per line of a lines.json made by tools/tts-eleven/lines.mjs.
-// Usage: node tools/tts-eleven/pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id> [--model eleven_v4] [--text ar|ttsText]
+// Usage: node tools/tts-eleven/pilot.mjs <lines.json> <out dir> [--m <voice id>] [--f <voice id>] [--model eleven_v4]
+//   [--text ar|ttsText] [--voices <voices.json>] [--allow-pending]
+// The voice of each line comes from tools/tts-eleven/voices.json (voice-map.mjs): a line with `speaker` (a character
+// voice, ADR 0015 §1a) uses that character's voice; every other line the gender voice, --m / --f or the map's defaults
+// (Hadi N / Salma). A line whose speaker's voice is still pending is skipped and listed, unless --allow-pending (then
+// it is made with the gender voice, for trying out only: apply.mjs leaves it out too unless --allow-pending).
 // --text ttsText sends the vowelled respelling Azure gets (a lines.json entry needs a ttsText field).
 // --respell <file> (with --text ar) replaces a word by its entry's `send` spelling when the line's heTranslit has the
 // entry's heTranslit word; tools/tts-eleven/respell.json holds the words whose plain spelling is read wrongly.
@@ -15,6 +20,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { speak, requireVoices } from './request.mjs';
 import { makeTextOf, textOptions } from './text.mjs';
+import { loadVoiceMap, splitPending, voiceForLine } from './voice-map.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -22,18 +28,20 @@ const opt = (name) => {
   return i < 0 ? undefined : args[i + 1];
 };
 const [linesPath, outDir] = args;
-const voices = { m: opt('m'), f: opt('f') };
+const map = loadVoiceMap(opt('voices'));
+const cli = requireVoices({ m: opt('m') ?? map.defaults.m.id, f: opt('f') ?? map.defaults.f.id });
+const allowPending = args.includes('--allow-pending');
 const model = opt('model') ?? 'eleven_v4';
 const textOf = makeTextOf(textOptions(args, opt));
 const key = process.env.ELEVENLABS_API_KEY;
 if (!linesPath || !outDir || linesPath.startsWith('--') || outDir.startsWith('--')) {
-  throw new Error('usage: pilot.mjs <lines.json> <out dir> --m <voice id> --f <voice id>');
+  throw new Error('usage: pilot.mjs <lines.json> <out dir> [--m <voice id>] [--f <voice id>]');
 }
-requireVoices(voices);
 if (!key) throw new Error('ELEVENLABS_API_KEY is not set');
 
 // Lines that are not speech (the Arabizi card) have Latin letters or digits.
-const lines = JSON.parse(readFileSync(linesPath, 'utf8')).filter((l) => !/[A-Za-z0-9]/.test(l.ar));
+const all = JSON.parse(readFileSync(linesPath, 'utf8')).filter((l) => !/[A-Za-z0-9]/.test(l.ar));
+const { ready: lines, pending } = splitPending(all, map, allowPending);
 mkdirSync(outDir, { recursive: true });
 const sentPath = join(outDir, 'sent.json');
 const sent = existsSync(sentPath) ? JSON.parse(readFileSync(sentPath, 'utf8')) : {};
@@ -45,21 +53,29 @@ for (const line of lines) {
   const file = join(outDir, `${line.key}.mp3`);
   if (existsSync(file)) continue;
   const { text, unheard } = textOf(line);
+  const voice = voiceForLine(line, map, cli);
   let audio;
   let cost;
   try {
-    ({ audio, cost } = await speak({ voice: voices[line.gender], text, model, key }));
+    ({ audio, cost } = await speak({ voice: voice.id, text, model, key }));
   } catch (e) {
     console.error(`${line.key} ${text}: ${e.message}`);
     process.exit(1);
   }
   writeFileSync(file, audio);
-  sent[line.key] = { text, model, voice: voices[line.gender] };
+  sent[line.key] = { text, model, voice: voice.id, ...(voice.pending ? { pending: true } : {}) };
   writeFileSync(sentPath, JSON.stringify(sent, null, 1) + '\n');
   chars += text.length;
   made += 1;
   if (unheard.length) unheardKeys.push(`${line.key} (${unheard.join(', ')})`);
-  console.log(`${line.gender} ${line.key} ${text}  (credits header: ${cost ?? '?'})`);
+  console.log(`${voice.name}${voice.pending ? ' (PENDING)' : ''} ${line.key} ${text}  (credits header: ${cost ?? '?'})`);
 }
 console.log(`made ${made} of ${lines.length} lines, ${chars} characters sent`);
 if (unheardKeys.length) console.log(`listen first, these use respellings not yet heard:\n  ${unheardKeys.join('\n  ')}`);
+if (pending.length) {
+  const who = [...new Set(pending.map((l) => l.speaker))].join(', ');
+  console.log(
+    `${allowPending ? 'made with the gender voice (try-out only, voice pending)' : 'NOT made, voice pending'} for ${who} ` +
+      `(tools/tts-eleven/voices.json): ${pending.map((l) => l.key).join(' ')}`,
+  );
+}

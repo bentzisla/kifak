@@ -17,6 +17,7 @@
 # TODO(native): {ar:جامع} למסגד (ולא {ar:مسجد}) ו{ar:كنيسة} כְּנִיסֶה: נכון?
 id: u27
 section: 4
+characterVoices: true  # ADR 0015 §1a: every character (and the story narrator) has its own voice
 titleHe: חגים ואירועים
 goalHe: אחרי היחידה {תוכל|תוכלי} לאחל חג שמח לשכנים ולעמיתים מוסלמים ונוצרים ולענות לברכה, לברך ברמדאן ובעיד, לאחל מזל טוב בשמחות ולענות, ולנחם במילים הנכונות כשמישהו נפטר.
 canDoHe:

@@ -71,6 +71,16 @@ const dupe = mutated((edit) => edit('lexicon/items.frames.yaml', (d) => { d.item
 check('duplicate ids across lexicon files are errors', hasErr(dupe, /Duplicate item id/));
 const unknownFrame = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.frames = ['f.nope']; }));
 check('unknown frame is an error', hasErr(unknownFrame, /unknown frame: f\.nope/));
+const cvEarly = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.characterVoices = true; }));
+check('characterVoices before u25 is an error (ADR 0015 §1a)', hasErr(cvEarly, /characterVoices is only for units from u25/));
+const cvNotBool = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.characterVoices = 'yes'; }));
+check('characterVoices must be a boolean', hasErr(cvNotBool, /characterVoices must be true or false/));
+const cvMissing = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.id = 'u27'; }));
+check('a unit from u27 on without characterVoices is an error', hasErr(cvMissing, /from u27 on sets characterVoices: true/));
+const cvLate = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.id = 'u27'; d.characterVoices = true; }));
+check('characterVoices on u27 is accepted', !hasErr(cvLate, /characterVoices/));
+const cvOff = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { d.characterVoices = false; }));
+check('characterVoices: false is fine anywhere', cvOff.code === 0, JSON.stringify(cvOff.json?.errors));
 const noFrames = mutated((edit, tmp) => fs.unlinkSync(path.join(tmp, 'lexicon/items.frames.yaml')));
 check('removing items.frames.yaml makes frame unknown', hasErr(noFrames, /unknown frame/));
 

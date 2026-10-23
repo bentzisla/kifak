@@ -20,7 +20,8 @@ import { encodeAudioBundle } from "./audio-bundle";
 /** Version of the pack file wrappers (the `packVersion` field of the core, lexicon and unit packs) and of the manifest. */
 export const PACK_VERSION = 1;
 /** Version of the `CourseBundle` shape inside the packs. Bump when an app that knows N cannot read N+1. */
-export const CONTENT_SCHEMA_VERSION = 4;
+// 5: `Unit.characterVoices` (ADR 0015 §1a): an older app would key those lines by gender and play nothing.
+export const CONTENT_SCHEMA_VERSION = 5;
 
 /** The part of a tools/tts-azure/manifest.json row this build needs. */
 export interface TtsManifestRow {

@@ -3,6 +3,9 @@
 // tools/tts-eleven/applied/eleven-<unit>.json (same key = row replaced in place, new keys appended). Idempotent.
 // Usage: node tools/tts-eleven/apply.mjs <unit> <lines.json> <clips dir> [--takes <dir>] [--take key=t2,key=t1]
 //          [--exclude key,key] [--model eleven_v4] [--text ar] [--respell <file>] [--qaf] [--imala] [--dry-run]
+//          [--voices <voices.json>] [--allow-pending]
+//   A character-voice line (`speaker`, ADR 0015 §1a) is applied only if its take used that character's voice in
+//   voices.json, and never while that voice is pending (unless --allow-pending).
 //   <clips dir>  the first takes of pilot.mjs (<key>.mp3, take t0); its sent.json gives the text sent per key
 //   --take       use retake n of a key instead (<takes dir>/<key>.t<n>.mp3, text from that dir's takes-*.json)
 //   --takes      the retake.mjs output dir (default: <clips dir>)
@@ -16,10 +19,10 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { appliedDir as defaultAppliedDir, mp3Dir as defaultMp3Dir } from '../tts-azure/paths.mjs';
 import { makeTextOf, textOptions } from './text.mjs';
+import { loadVoiceMap, voiceForLine, voiceName } from './voice-map.mjs';
 
-/** Voice ids of ADR 0015 §1 -> the names the applied lists use. */
+/** Voice ids of ADR 0015 §1 -> the names the applied lists use (other ids are named by voices.json, voice-map.mjs). */
 export const VOICE_NAMES = { IYnFszSKzmym2OstwHS0: 'Hadi N', a1KZUXKFVFDOb33I1uqr: 'Salma' };
-const DEFAULT_VOICE = { m: 'Hadi N', f: 'Salma' };
 
 const readJson = (path, fallback) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : fallback);
 
@@ -35,7 +38,10 @@ export function parseTakes(spec = '') {
 }
 
 /**
- * @returns {{ file, rows, noClip, elsewhere, excluded, recomputed }} rows = the rows written for this run
+ * A character-voice line (`speaker`, ADR 0015 §1a) is applied only when its take was made with that character's voice
+ * from voices.json: a pending speaker (`pending`) or a take in another voice (`wrongVoice`, e.g. the map changed since)
+ * is left out unless `allowPending`. The applied row records the name of the voice actually used, and the speaker.
+ * @returns {{ file, rows, noClip, elsewhere, excluded, recomputed, pending, wrongVoice }} rows = the rows written for this run
  */
 export function applyTakes({
   unit,
@@ -48,6 +54,8 @@ export function applyTakes({
   textOf = makeTextOf({}),
   appliedDir = defaultAppliedDir,
   mp3Dir = defaultMp3Dir,
+  voiceMap = loadVoiceMap(),
+  allowPending = false,
   dryRun = false,
 }) {
   const name = `eleven-${unit.replace('.', '')}.json`;
@@ -71,9 +79,16 @@ export function applyTakes({
   const elsewhere = [];
   const excluded = [];
   const recomputed = [];
+  const pending = [];
+  const wrongVoice = [];
   for (const line of speech) {
     if (exclude.has(line.key)) {
       excluded.push(line.key);
+      continue;
+    }
+    const want = voiceForLine(line, voiceMap);
+    if (want.pending && !allowPending) {
+      pending.push(`${line.key} (${line.speaker})`);
       continue;
     }
     const n = takes.get(line.key);
@@ -100,10 +115,17 @@ export function applyTakes({
         recomputed.push(line.key);
       }
     }
+    if (line.speaker && !want.pending && log.voice !== undefined && log.voice !== want.id && !allowPending) {
+      wrongVoice.push(`${line.key} (${line.speaker}: made with ${voiceName(log.voice, voiceMap)}, wants ${want.name})`);
+      continue;
+    }
+    // Takes logged before sent.json recorded a voice were made with the voice voices.json gives (the gender voices then).
+    const usedId = log.voice ?? want.id;
     rows.push({
       key: line.key,
       gender: line.gender,
-      voice: VOICE_NAMES[log.voice] ?? log.voice ?? DEFAULT_VOICE[line.gender],
+      ...(line.speaker ? { speaker: line.speaker } : {}),
+      voice: VOICE_NAMES[usedId] ?? voiceName(usedId, voiceMap),
       model: log.model ?? model,
       take: `t${n ?? 0}`,
       ar: line.ar,
@@ -123,7 +145,7 @@ export function applyTakes({
     for (const [from, to] of copies) copyFileSync(from, to);
     if (rows.length) writeFileSync(path, JSON.stringify(merged, null, 1) + '\n');
   }
-  return { file: path, rows, noClip, elsewhere, excluded, recomputed };
+  return { file: path, rows, noClip, elsewhere, excluded, recomputed, pending, wrongVoice };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -145,8 +167,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     exclude: new Set((opt('exclude') ?? '').split(',').filter(Boolean)),
     model: opt('model') ?? 'eleven_v4',
     textOf: makeTextOf(textOptions(args, opt)),
+    voiceMap: loadVoiceMap(opt('voices')),
+    allowPending: args.includes('--allow-pending'),
     dryRun: args.includes('--dry-run'),
   });
+  if (r.pending.length) console.log(`NOT applied, the speaker's voice is pending in voices.json: ${r.pending.join(' ')}`);
+  if (r.wrongVoice.length) console.log(`NOT applied, take made in another voice than voices.json names (make a new take):\n  ${r.wrongVoice.join('\n  ')}`);
   console.log(`${args.includes('--dry-run') ? 'would apply' : 'applied'} ${r.rows.length} clips -> ${r.file}`);
   if (r.excluded.length) console.log(`excluded (keep Azure): ${r.excluded.join(' ')}`);
   if (r.elsewhere.length) console.log(`already ElevenLabs in another list (kept; name them with --take to replace):\n  ${r.elsewhere.join('\n  ')}`);

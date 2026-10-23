@@ -2,7 +2,7 @@
 
 > Checked against the code on 2026-10-15: `packages/content-schema/src/schema.ts` and `bundle.ts`, `tools/validate-content/index.mjs` (+ `tokens.mjs`, `README.md`), `packages/core/src/answer-match/*`, `packages/core/src/engine/answers.ts`, `tools/build-packs`, `tools/unit-pack`. Where this document and the code differ, the code wins and this document is the bug.
 
-Content is **data, not code**. It lives in `content/` as YAML, is validated by `tools/validate-content`, compiled by `tools/build-packs` (`pnpm build-content`) into `generated/content/course.json` (what the app bundles) and into hashed, immutable **per-unit packs** (`generated/packs`: `manifest.json`, `core`, `lexicon`, `units/<unitId>`, `audio/<unitId>`) that the Worker serves under `/content/*` for download (ADR 0007 §4, supersedes the "CDN packs are later" of ADR 0002). `APP_BUNDLE=section1` bundles only Sections 0-1 for backend builds. A change that an older app cannot show (a new exercise kind, a new required field) raises `CONTENT_SCHEMA_VERSION` (`tools/build-packs/src/packs.ts`, 4 since `remedyFor`, ADR 0018; 3 was `say_he_to_ar`, ADR 0017; 2 the `story` kind) and the app's `SUPPORTED_SCHEMA_VERSION`; content edits do not. `course.yaml` → `enabledExerciseKinds` lists the exercise kinds the current release supports (all 19 today); the validator rejects others.
+Content is **data, not code**. It lives in `content/` as YAML, is validated by `tools/validate-content`, compiled by `tools/build-packs` (`pnpm build-content`) into `generated/content/course.json` (what the app bundles) and into hashed, immutable **per-unit packs** (`generated/packs`: `manifest.json`, `core`, `lexicon`, `units/<unitId>`, `audio/<unitId>`) that the Worker serves under `/content/*` for download (ADR 0007 §4, supersedes the "CDN packs are later" of ADR 0002). `APP_BUNDLE=section1` bundles only Sections 0-1 for backend builds. A change that an older app cannot show (a new exercise kind, a new required field) raises `CONTENT_SCHEMA_VERSION` (`tools/build-packs/src/packs.ts`, 5 since `Unit.characterVoices`, ADR 0015 §1a; 4 was `remedyFor`, ADR 0018; 3 was `say_he_to_ar`, ADR 0017; 2 the `story` kind) and the app's `SUPPORTED_SCHEMA_VERSION`; content edits do not. `course.yaml` → `enabledExerciseKinds` lists the exercise kinds the current release supports (all 19 today); the validator rejects others.
 
 ## 1. Directory layout
 
@@ -79,6 +79,7 @@ interface Unit {               // content/units/<dir>/unit.yaml
   cultureCards?: { titleHe: string; bodyHe: string }[];
   lessons: string[];           // ["l1", …]; non-empty; every listed file must exist; a lesson file not listed is a validator warning
   checkpoint?: SpeakingChallenge;
+  characterVoices?: boolean;   // ADR 0015 §1a: each character (and a story's narrator) speaks with its own voice: clip key `char:<id>|ttsText`; allowed from u25, required from u27 (validator); schema 5
 }
 
 interface Lesson {             // content/units/<dir>/<key>.yaml
@@ -196,7 +197,7 @@ author/LLM writes YAML ─▶ validate-content (hand-written structure + lint + 
 - Every item tested in a lesson (through `intro_card.item` and an item-id `prompt` / `audio`) is `introducedIn` that lesson or an earlier one, and a `newItem` is not used before its own `intro_card`.
 - `introducedIn` and the lessons' `newItems` agree: the lesson an item names lists it in `newItems`, and a lesson's `newItem` names that lesson (items in a unit's `frames` need no lesson).
 - `course.yaml` `sections[].units` and the directories under `units/` agree: every listed `dir` exists and is `<id>` or `<id>-<name>`, every directory is listed, ids and dirs are unique, and `unit.yaml` `id` equals the listed id. A listed unit without `dir` is a placeholder. `enabledExerciseKinds`, when present, restricts the kinds an exercise may have; an unknown kind is always an error.
-- Unit: a non-empty `lessons` list whose files all exist, lesson `id` = `<unit id>.<file key>`, a valid lesson `type`, `grammarTip.bodyHe` ≤ 40 words, a `grammar_tip` exercise only in a unit that has a `grammarTip`.
+- Unit: a non-empty `lessons` list whose files all exist, lesson `id` = `<unit id>.<file key>`, a valid lesson `type`, `grammarTip.bodyHe` ≤ 40 words, a `grammar_tip` exercise only in a unit that has a `grammarTip`, `characterVoices` a boolean, only from u25 and set to true from u27 (ADR 0015 §1a).
 
 **Lesson shape**
 - `newItems.length ≤ 7`; `exercises.length` (excluding `grammar_tip` and `tip_card`; `intro_card` counts) in 12..16 and for `real_life` 8..16; production exercises ≥ 50% from L2 onward (the lesson file key `l2`, `l3`, …), where the denominator excludes `intro_card`, `grammar_tip` and `tip_card`, and the production kinds are `tile_build`, `tile_build_he`, `type_ar`, `type_translit`, `listen_type`, `speak`, `say_he_to_ar`, `speak_respond` and every `dialogue` (whatever its learner tasks).

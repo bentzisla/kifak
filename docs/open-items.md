@@ -58,6 +58,7 @@ Nothing here is `native_approved`; every lexicon item stays `draft` until a nati
 | A5 | New story-answer lines (1.9.44, u09–u24 `l6` `speak_respond`, played by "הצגת תשובה") have Azure clips only; u20 and u24 lines join A3, u17–u19 and u21–u23 need ElevenLabs takes. | `tools/tts-eleven/lines.mjs` for those units |
 | A6 | Two lines changed by the teacher review of 2026-10-23 (1.9.59) still play Azure: `هنّي شافوا السوق` (u18.l3; السوق came out as is-sawwa) and `هو كبير، وهنّي كبار.` (u21.l2). Ben heard and rejected every take so far; the other 14 lines are ElevenLabs. | [notes](curriculum/audit/native-teacher-2026-10-23.md); retake with `tools/tts-eleven/retake.mjs` |
 | A4 | Section 4 (ADR 0015 §5a, ElevenLabs only): u26-u32 are written and reviewed on the `section4` branch with first takes ready (`tts-samples/section4/u26-mark.html` … `u32-mark.html`); each unit ships after Ben hears it (the gate test blocks a unit with a missing or unapplied clip). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §15 |
+| A7 | Character voices (ADR 0015 §1a, 2026-10-23): in u27–u32 every character and narrator line has a new `char:<id>` key (174 clips), so the first takes of those lines in `tts-samples/section4` (gender voices) no longer apply: rerun `lines.mjs` + `pilot.mjs` per unit with `voices.json` (every voice chosen on 2026-10-23; Rana's Layla is provisional). | `tools/tts-eleven/voices.json`, README "Character voices" |
 
 ## 4. Learner reports left open
 

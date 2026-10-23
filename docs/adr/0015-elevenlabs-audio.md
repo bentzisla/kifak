@@ -1,6 +1,6 @@
 # ADR 0015 · Course audio moves from Azure to ElevenLabs (Eleven v4), one unit at a time, every clip heard before it ships
 
-- Status: **accepted** (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
+- Status: **accepted**, amended 2026-10-20 (§5a) and 2026-10-23 (§1a, character voices) (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
 - Amends: [docs/02-architecture.md](../02-architecture.md) (the Audio row: Azure neural TTS) and [tools/tts-azure/README.md](../../tools/tts-azure/README.md) (Azure as the only source of clips). **Not** amended: clips are pre-generated, committed and bundled or packed (ADR 0002, ADR 0007 §4); a missing clip stays silent, the device voice is never used; vendor keys never go in the app; the clip key and the app's clip map.
 
 ## Context
@@ -27,6 +27,15 @@ Full vowelling makes the models slow, formal and sometimes cut off; v4 with plai
 ### 1. Engine and voices
 
 All course audio is generated with ElevenLabs **`eleven_v4`** from the authored plain Arabic (`ar`, the `byGender` form for the line's voice), output `mp3_44100_64`. Male lines use **Hadi N** (`IYnFszSKzmym2OstwHS0`), female lines **Salma** (`a1KZUXKFVFDOb33I1uqr`), both Levantine library voices. Which lines are male or female does not change (the manifest's voice per line). The u15.l5 clips made with v3 stay until that unit is moved.
+
+### 1a. Character voices from u27 (amendment, 2026-10-23)
+
+Ben, 2026-10-23, after hearing Section 4: "שיחה בין שתי נשים או שני גברים יהיו עם צלילים מתאימים". With two voices by gender, a story of two women (u27: Samira and Judy) or two men (u29: Karim and Abu Samir) sounds like one person talking to herself. Units already released or recorded keep their audio: they are not re-recorded and get no new key.
+
+- **Opt-in per unit.** `characterVoices: true` in `unit.yaml` (docs/05 §2), set on u27–u32; the validator allows it only from u25 on (§5a: a character voice exists only in ElevenLabs) and requires it from u27 on, so every new unit has it.
+- **Keys.** In such a unit a line spoken by a character in a `dialogue`, a `story` (its `reply` options included) or the checkpoint is keyed `fnv1a64(char:<characterId>|ttsText)`, a story's narrator line `char:narrator`. Everything else keeps its key and stays shared (intro cards, prompts, options, the learner's own `user` lines in the learner's gender). One function in core (`lineVoices`, `packages/core/src/tts/ttsKey.ts`) decides it for the app (Dialogue, Story; the unit comes from the lesson id) and for `tools/tts-azure/walk.mjs` (manifest and `tools/tts-eleven/lines.mjs`); a manifest or lines row of such a line carries `speaker`. The ج rule (Rami) does not apply to a character voice.
+- **Schema.** An older app would key these lines by gender and play nothing, so `CONTENT_SCHEMA_VERSION` and `SUPPORTED_SCHEMA_VERSION` go to 5 (ADR 0007 §4): an older app keeps the packs it has and downloads none until it updates.
+- **Voices** (`tools/tts-eleven/voices.json`, Ben's choices of 2026-10-23): samira Salma, karim Hadi N, shir Sara, dr_nadia Haneen, gilad Faris, sawwaq Daoud, majd Bilal A, rana Layla (provisional), abu_samir and umm_samir voices Ben designed himself, judy Leila (ElevenLabs would not design a child's voice), the narrator Ghaida (one female narrator for every story, whatever its characters). A character added later is marked `pending` until Ben chooses its voice: `pilot.mjs`, `retake.mjs` and `apply.mjs` skip a pending speaker's lines unless `--allow-pending`, so none ships by accident. Every other line keeps Hadi N / Salma.
 
 ### 2. Clips keep their keys
 
