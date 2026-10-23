@@ -116,7 +116,9 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
       <View style={styles.cols}>
         <View style={styles.col}>
           {exercise.pairs.map((p, i) => (
-            <FocusPressable ringRadius={16} ringInset={-2}
+            <FocusPressable
+              ringRadius={16}
+              ringInset={-2}
               key={`ar-${i}`}
               testID={`pair-ar-${i}`}
               accessibilityRole="button"
@@ -135,7 +137,9 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
         </View>
         <View style={styles.col}>
           {heOrder.map((i) => (
-            <FocusPressable ringRadius={16} ringInset={-2}
+            <FocusPressable
+              ringRadius={16}
+              ringInset={-2}
               key={`he-${i}`}
               testID={`pair-he-${i}`}
               accessibilityRole="button"
