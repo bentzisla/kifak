@@ -1,0 +1,128 @@
+[
+ {
+  "key": "1878754d83d13280",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بين",
+  "sent": "بين"
+ },
+ {
+  "key": "072530b746193c9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مكتبة",
+  "sent": "مكتبِهْ"
+ },
+ {
+  "key": "f004866104bd162c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بالنصّ",
+  "sent": "بالنصّ"
+ },
+ {
+  "key": "600ba379f20281c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بين البنك والمطعم",
+  "sent": "بين البنك والمطعم"
+ },
+ {
+  "key": "18f95cd13cd3574c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البنك بين المطعم والصيدلية",
+  "sent": "البنك بين المطعم والصيدليِهْ"
+ },
+ {
+  "key": "be14b39cd1edbaf6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المكتبة فوق البنك",
+  "sent": "المكتبِهْ فوأ البنك"
+ },
+ {
+  "key": "c92acee11834b13f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البوسطة بالنصّ، بين البنك والمكتبة",
+  "sent": "البوسطة بالنصّ، بين البنك والمكتبِهْ"
+ },
+ {
+  "key": "ec2ef8b0d0e46242",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحت، وين البوسطة؟",
+  "sent": "لو سمحت، وين البوسطة؟"
+ },
+ {
+  "key": "1e4529bce4d5104b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البوسطة هناك، بين البنك والصيدلية.",
+  "sent": "البوسطة هناك، بين البنك والصيدليِهْ."
+ },
+ {
+  "key": "a6c06832a058fcd0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والمكتبة؟",
+  "sent": "والمكتبِهْ؟"
+ },
+ {
+  "key": "0f5c8350e7c1d246",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المكتبة فوق البوسطة.",
+  "sent": "المكتبِهْ فوأ البوسطة."
+ },
+ {
+  "key": "888bc3c17980075c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيتي بالنصّ",
+  "sent": "بيتي بالنصّ"
+ },
+ {
+  "key": "8bd73b025f62d93c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين المكتبة؟",
+  "sent": "وين المكتبِهْ؟"
+ },
+ {
+  "key": "e485228f1fa14e0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين البوسطة؟",
+  "sent": "وين البوسطة؟"
+ }
+]

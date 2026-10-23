@@ -424,5 +424,33 @@
   "heTranslit": "צַחְתֵין",
   "send": "صَحْتين",
   "note": "bon appetit; plain gave ṣaḥatēn (u29, 2026-10-23)."
+ },
+ {
+  "ar": "ساكنة",
+  "heTranslit": "סַאכְּנֶה",
+  "send": "ساكْنِهْ",
+  "note": "living (f); ساكنِهْ gave saakine (u02 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "تعرّفت",
+  "heTranslit": "תְעַרַּפְת",
+  "send": "تْعَرَّفْتْ",
+  "note": "I met / got to know; Ben marked both u02 catch-up lines (2026-10-24), cause not named: full vowels, untested.",
+  "heard": false
+ },
+ {
+  "ar": "فوق",
+  "heTranslit": "פוֹא",
+  "send": "فوءْ",
+  "note": "above; --qaf gave فوأ, read fuʔa (u05 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "بوسطة",
+  "heTranslit": "בּוֹסְטַה",
+  "send": "بوسْطَة",
+  "note": "post office; Ben marked the plain take (u05 catch-up, 2026-10-24), cause not named.",
+  "heard": false
  }
 ]
