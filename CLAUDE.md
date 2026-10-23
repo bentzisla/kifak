@@ -80,4 +80,4 @@ Unit specs follow `delegation/templates/unit-spec.md` with `docs/curriculum/u01.
 
 ## Language conventions
 
-Product/curriculum docs are in Hebrew; technical docs, schema, code and this file are in English. UI copy is Hebrew (RTL) with i18n keys; English UI is a later phase.
+Product/curriculum docs are in Hebrew; technical docs, schema, code and this file are in English. UI copy is Hebrew (RTL), written directly in the components (no i18n keys yet); i18n comes with the English UI, a later phase.
