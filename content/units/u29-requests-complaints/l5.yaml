@@ -1,0 +1,198 @@
+id: u29.l5
+type: real_life
+newItems:
+- w.fanni
+- c.rah_yiji
+- f.emta_rah_X
+- w.taslee7
+- f.mumkin_tsalleh_X
+- w.maqtoo3
+reviewItems:
+- w.mukayyef
+- w.3atlaan
+- c.mish_ma3ool
+- w.shob
+- w.daruuri
+- c.iza_biddak
+- w.mudeer
+- c.hakeet
+- w.bukra
+- w.issobh
+- w.wahde
+- f.issa3a_X
+- c.ya3teek_el3afye
+- c.shu_laazem_a3mal
+- w.addesh
+- c.sabah_elkheer
+- c.sabah_ennoor
+- c.keefak
+- c.alhamdulillah
+- f.shaklo_X
+exercises:
+- kind: intro_card
+  item: w.fanni
+- kind: intro_card
+  item: c.rah_yiji
+- kind: intro_card
+  item: f.emta_rah_X
+- kind: tip_card
+  titleHe: מתי זה יסודר?
+  bodyHe: |-
+    שואלים מתי עם {ar:إيمتى رح…؟}: {ar:إيمتى رح ييجي الفنّي؟}
+    {ar:رح} כבר למדנו: הוא אומר שזה יקרה בעתיד.
+    עונים עם זמן: {ar:بكرا الصبح}, {ar:الساعة وحدة} או {ar:بعد شوي}.
+  examples:
+  - ar: إيمتى رح ييجي الفنّي؟
+    heTranslit: אֵימְתַא רַח יִיגִ'י אִלְפַנִּי?
+  - ar: الفنّي رح ييجي بكرا الصبح.
+    heTranslit: אִלְפַנִּי רַח יִיגִ'י בֻּכְּרַא אִצֻּבְּח.
+- kind: listen_select
+  prompt:
+    ar: الفنّي رح ييجي بكرا الصبح.
+    heTranslit: אִלְפַנִּי רַח יִיגִ'י בֻּכְּרַא אִצֻּבְּח.
+  options:
+  - הטכנאי בא אתמול בבוקר.
+  - הטכנאי יבוא מחר בבוקר.
+  - הטכנאי לא יבוא מחר.
+  - המנהל יבוא מחר בבוקר.
+  answer: 1
+- kind: intro_card
+  item: w.taslee7
+- kind: intro_card
+  item: f.mumkin_tsalleh_X
+- kind: intro_card
+  item: w.maqtoo3
+- kind: read_select
+  prompt:
+    ar: ممكن تصلّح المكيّف اليوم؟ ضروري!
+    heTranslit: מֻמְכִּן תְצַלֵּח אִלְמְכַיֵּף אִלְיוֹם? צַ'רוּרִי!
+  options:
+  - תוכל לסגור את המזגן? זה דחוף!
+  - תוכל לתקן את המזגן היום? זה דחוף!
+  - המזגן תוקן היום. זה לא דחוף.
+  - אתה יכול לבוא מחר? זה לא דחוף.
+  answer: 1
+- kind: what_would_you_say
+  situationHe: הטכנאי גמר לתקן את המזגן. {אתה רוצה|את רוצה} לדעת כמה זה עולה. מה {תשאל|תשאלי}?
+  options:
+  - ar: قدّيش التصليح؟
+    heTranslit: אַדֵּיש אִתַּצְלִיח?
+  - ar: إيمتى رح ييجي الفنّي؟
+    heTranslit: אֵימְתַא רַח יִיגִ'י אִלְפַנִּי?
+  - ar: شو المشكلة؟
+    heTranslit: שוּ אִלְמֻשְכְּלֶה?
+  answer: 0
+  explainHe: '{ar:قدّيش} פירושו "כמה (עולה)", ו-{ar:التصليح} הוא התיקון.'
+- kind: listen_type
+  audio:
+    ar: المي مقطوعة من الصبح.
+    heTranslit: אִלְמַיּ מַאְטוּעַה מִן אִצֻּבְּח.
+  answers:
+  - المي مقطوعة من الصبح
+  answersTranslit:
+  - אלמי מאטועה מן אצובח
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: صباح الخير! كيفك؟ / صباح الخير! كيفكِ؟
+      heTranslit: צַבַּאח אִלְח'ֵיר! כִּיפַכּ? / צַבַּאח אִלְח'ֵיר! כִּיפִכּ?
+      byGender:
+        m:
+          ar: صباح الخير! كيفك؟
+          heTranslit: צַבַּאח אִלְח'ֵיר! כִּיפַכּ?
+        f:
+          ar: صباح الخير! كيفكِ؟
+          heTranslit: צַבַּאח אִלְח'ֵיר! כִּיפִכּ?
+  - speaker: user
+    text:
+      ar: صباح النور. شوب كتير هون! في مشكلة بالمكيّف؟
+      heTranslit: צַבַּאח אִנּוּר. שוֹבּ כְּתִיר הוֹן! פִי מֻשְכְּלֶה בִּלְמְכַיֵּף?
+    userTask: speak
+    hintHe: ענו לברכת הבוקר, אמרו שחם מאוד כאן, ושאלו אם יש בעיה עם המזגן
+  - speaker: karim
+    text:
+      ar: آه، المكيّف عطلان من مبارح.
+      heTranslit: אַהּ, אִלְמְכַיֵּף עַטְלַאן מִן מְבַּארֵח.
+  - speaker: user
+    text:
+      ar: مش معقول! إيمتى رح ييجي الفنّي؟
+      heTranslit: מִש מַעְאוּל! אֵימְתַא רַח יִיגִ'י אִלְפַנִּי?
+    userTask: tile_build
+    distractors:
+    - مبارح
+    - كان
+    - هون
+    hintHe: אמרו שזה לא ייאמן, ושאלו מתי הטכנאי יבוא
+  - speaker: karim
+    text:
+      ar: ما بعرف. شكلو المدير مشغول.
+      heTranslit: מַא בַּעְרֵף. שַכְּלוֹ אִלְמֻדִיר מַשְׁע'וּל.
+  - speaker: user
+    text:
+      ar: ممكن تحكي مع المدير، لو سمحت؟ ضروري!
+      heTranslit: מֻמְכִּן תִחְכִּי מַע אִלְמֻדִיר, לַו סַמַחְתּ? צַ'רוּרִי!
+    userTask: speak
+    hintHe: בקשו מכרים בנימוס לדבר עם המנהל, ואמרו שזה דחוף
+  - speaker: karim
+    text:
+      ar: تمام، حكيت معو. الفنّي رح ييجي الساعة وحدة.
+      heTranslit: תַמַאם, חַכֵּית מַעוֹ. אִלְפַנִּי רַח יִיגִ'י אִסַּאעַה וַחְדֶה.
+  - speaker: user
+    text:
+      ar: الحمد لله! شكرا على المساعدة.
+      heTranslit: אִלְחַמְדִלְלַה! שֻכְּרַן עַלַא אִלְמֻסַאעַדֶה.
+    userTask: select
+    options:
+    - ar: مش معقول! ما بقدر أشتغل هيك.
+      heTranslit: מִש מַעְאוּל! מַא בַּאְדַר אַשְׁתְעֵ'ל הֵיכּ.
+    - ar: الحمد لله! شكرا على المساعدة.
+      heTranslit: אִלְחַמְדִלְלַה! שֻכְּרַן עַלַא אִלְמֻסַאעַדֶה.
+    - ar: بعتذر، مش قصدي.
+      heTranslit: בַּעְתַזֵר, מִש אַצְדִי.
+    answer: 1
+    hintHe: שמחו, והודו לו על העזרה
+  - speaker: karim
+    text:
+      ar: ولا يهمّك! وإذا بدّك، افتح الشبّاك. / ولا يهمِّك! وإذا بدِّك، افتحي الشبّاك.
+      heTranslit: וַלַא יְהִמַּכּ! וּאִזַא בִּדַּכּ, אִפְתַּח אִשֻּׁבַּאכּ. / וַלַא יְהִמִּכּ! וּאִזַא בִּדִּכּ, אִפְתַּחִי אִשֻּׁבַּאכּ.
+      byGender:
+        m:
+          ar: ولا يهمّك! وإذا بدّك، افتح الشبّاك.
+          heTranslit: וַלַא יְהִמַּכּ! וּאִזַא בִּדַּכּ, אִפְתַּח אִשֻּׁבַּאכּ.
+        f:
+          ar: ولا يهمِّك! وإذا بدِّك، افتحي الشبّاك.
+          heTranslit: וַלַא יְהִמִּכּ! וּאִזַא בִּדִּכּ, אִפְתַּחִי אִשֻּׁבַּאכּ.
+  - speaker: user
+    text:
+      ar: تمام. الله يخلّيك!
+      heTranslit: תַמַאם. אַלְלַה יְח'ַלִּיכּ!
+    userTask: speak
+    hintHe: הסכימו, והודו לו בחום (מדברים עם גבר)
+- kind: say_he_to_ar
+  promptHe: יישר כוח! (אומרים לטכנאי שגמר לעבוד)
+  target:
+    ar: يعطيك العافية!
+    heTranslit: יַעְטִיכּ אִלְעַאפְיֶה!
+- kind: say_he_to_ar
+  promptHe: מתי הטכנאי יבוא?
+  target:
+    ar: إيمتى رح ييجي الفنّي؟
+    heTranslit: אֵימְתַא רַח יִיגִ'י אִלְפַנִּי?
+- kind: say_he_to_ar
+  promptHe: מה אני {צריך|צריכה} לעשות?
+  target:
+    ar: شو لازم أعمل؟
+    heTranslit: שוּ לַאזִם אַעְמַל?
+- kind: speak_respond
+  questionAudio:
+    ar: مرحبا، أنا الفنّي. شو المشكلة؟
+    heTranslit: מַרְחַבַּא, אַנַא אִלְפַנִּי. שוּ אִלְמֻשְכְּלֶה?
+  expected:
+  - ar: المكيّف مش شغّال. ممكن تصلّح المكيّف اليوم؟
+    heTranslit: אִלְמְכַיֵּף מִש שַע'ַּאל. מֻמְכִּן תְצַלֵּח אִלְמְכַיֵּף אִלְיוֹם?
+  - ar: المكيّف عطلان. ممكن اليوم، لو سمحت؟
+    heTranslit: אִלְמְכַיֵּף עַטְלַאן. מֻמְכִּן אִלְיוֹם, לַו סַמַחְתּ?
+  - ar: في مشكلة بالمكيّف.
+    heTranslit: פִי מֻשְכְּלֶה בִּלְמְכַיֵּף.
+  promptHe: הטכנאי הגיע ושואל מה הבעיה. {ספר|ספרי} לו שהמזגן לא עובד, ובקשו שיתקן היום.
