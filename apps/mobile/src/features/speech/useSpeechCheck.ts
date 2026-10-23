@@ -1,16 +1,43 @@
 import { scoreSpeech, type SpeechResult } from '@app/core';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Platform } from 'react-native';
 
 import { useAppStore } from '@/data';
+import { cueBeforeListening, cueListenEnd, cueListening } from '@/features/audio/listenCues';
+import {
+  LISTEN_TICK_MS,
+  LISTEN_TIMING,
+  RECOGNIZER_GATE,
+  RECOGNIZER_LEVEL_MS,
+  gateLevel,
+  listenStop,
+  markSpeech,
+  openWindow,
+  type GateState,
+  type ListenWindow,
+} from '@/features/audio/listenWindow';
 
 import { markUnsupported, peekEngine, resolveEngine, type Engine } from './engine';
+import { addResult, candidates, emptyHeard, heardAnything, type Heard } from './transcript';
 
-export type SpeechState = 'idle' | 'listening' | 'processing' | 'result' | 'error';
+/**
+ * - starting: the start earcon plays and the recognizer opens the microphone (nothing is heard yet);
+ * - listening: the microphone is open (start cue given), the listen window runs (features/audio/listenWindow);
+ * - processing: listening stopped, waiting for the recognizer's last result.
+ */
+export type SpeechState = 'idle' | 'starting' | 'listening' | 'processing' | 'result' | 'error';
 
-/** 3 s without a final result (counted from the moment listening stops) is an error: silent fallback. */
+/** After the app stops the recognizer: wait this long for its last result, then score what was heard so far. */
 const RESULT_TIMEOUT_MS = 3000;
-/** Safety net, same as record & compare. */
-const MAX_LISTEN_MS = 8000;
+/** The recognizer reports the open microphone ('start') well within this; without it the listen window opens anyway. */
+const START_TIMEOUT_MS = 2500;
+/** Runs in a row that heard nothing before the exercise falls back to record & compare. */
+const NOTHING_BEFORE_FALLBACK = 2;
+/**
+ * Silence extras for a single-utterance run (Android 12 and older, or after a continuous run failed). Best effort: Google's
+ * recognizers mostly ignore them, which is why the app listens in continuous mode wherever it can.
+ */
+const SINGLE_RUN_SILENCE_MS = 2200;
 
 /**
  * Set once a recognizer run that also kept its audio (`keepAudio`) failed for a reason other than silence or the network:
@@ -18,7 +45,25 @@ const MAX_LISTEN_MS = 8000;
  * back to record & compare, which keeps its own file). Android keeps audio only from 13 on, through its own microphone source.
  */
 let keepAudioBroken = false;
+/**
+ * Set once a continuous run failed in a way that points at the recognition service (an error other than silence or the
+ * network before anything was heard, or speech in the level meter but no text at all): single-utterance runs for the rest
+ * of the app session. The failed run restarts at once as a single-utterance run.
+ */
+let continuousBroken = false;
 const HARMLESS_ERRORS = new Set(['no-speech', 'speech-timeout', 'network', 'aborted', 'interrupted']);
+const SILENT_ERRORS = new Set(['no-speech', 'speech-timeout']);
+
+/**
+ * Continuous mode keeps the microphone open until the app stops it (the listen window decides). Android supports it from 13
+ * (API 33): the module then feeds the recognizer from its own microphone source, which also means the system beep never
+ * plays, so the app plays its own cues (features/audio/listenCues). iOS supports it everywhere.
+ */
+function continuousSupported(): boolean {
+  if (continuousBroken) return false;
+  if (Platform.OS === 'ios') return true;
+  return Platform.OS === 'android' && typeof Platform.Version === 'number' && Platform.Version >= 33;
+}
 
 export interface SpeechCheck {
   /** False on web, with prefs.speechCheck off, without a recognizer or without a supported Arabic locale. */
@@ -32,10 +77,13 @@ export interface SpeechCheck {
    * heard (`recording`), where the device can: only the unit's final `speak_respond` asks (ADR 0016 §4).
    */
   start(expected: string[], opts?: { hints?: boolean; keepAudio?: boolean }): void;
+  /** Stop listening now (the mic tap): what was heard is scored. While starting, cancels. */
   stop(): void;
   /** Back to idle (retry). */
   reset(): void;
   state: SpeechState;
+  /** The last run heard nothing (state is back to 'idle'): the panel asks the learner to try again. */
+  heardNothing: boolean;
   transcript: string;
   result?: SpeechResult;
   /** The audio file of the last run started with `keepAudio`, once the recognizer has finished writing it; else null. */
@@ -44,7 +92,8 @@ export interface SpeechCheck {
 
 /**
  * Automatic speech check through the device recognizer (ADR 0004). Never throws: every failure ends in
- * state 'error', and the caller falls back to record & compare.
+ * state 'error', and the caller falls back to record & compare. The app decides when listening ends (continuous mode and
+ * the listen window: 8 s to start, 2.2 s of silence after speech, 15 s at most), and gives its own start and end cues.
  */
 export function useSpeechCheck(): SpeechCheck {
   const enabled = useAppStore((s) => s.prefs.speechCheck);
@@ -52,24 +101,56 @@ export function useSpeechCheck(): SpeechCheck {
   const [state, setState] = useState<SpeechState>('idle');
   const [transcript, setTranscript] = useState('');
   const [result, setResult] = useState<SpeechResult | undefined>();
+  const [heardNothing, setHeardNothing] = useState(false);
 
   const stateRef = useRef<SpeechState>('idle');
   const expectedRef = useRef<string[]>([]);
-  const timers = useRef<{ max?: ReturnType<typeof setTimeout>; result?: ReturnType<typeof setTimeout> }>({});
+  const timers = useRef<{
+    tick?: ReturnType<typeof setInterval>;
+    result?: ReturnType<typeof setTimeout>;
+    start?: ReturnType<typeof setTimeout>;
+  }>({});
   const aborting = useRef(false);
   /** The current run keeps its audio; `recordingUri` is its file once `audioend` has come. */
   const keeping = useRef(false);
   const recordingUri = useRef<string | null>(null);
+  /** What the current run heard, its listen window and level gate. */
+  const heard = useRef<Heard>(emptyHeard());
+  const listenWin = useRef<ListenWindow | null>(null);
+  const gate = useRef<GateState>({ floor: null });
+  /** The level meter saw speech in this run (a continuous run that then returns no text at all is suspect). */
+  const levelSpeech = useRef(false);
+  /** The start cue was given and the end cue is still owed. */
+  const micOpen = useRef(false);
+  /** The recognizer was asked to start in this run (so a cancel must abort it). */
+  const moduleStarted = useRef(false);
+  /** The current recognizer run is continuous; a failed one restarts as a single-utterance run on its 'end'. */
+  const runContinuous = useRef(false);
+  const restartPending = useRef(false);
+  const runOpts = useRef<{ hints: boolean; keep: boolean }>({ hints: true, keep: false });
+  const nothingRuns = useRef(0);
+  /** Bumped by every `start`, so a cancelled attempt still waiting for the permission or the earcon never starts the recognizer. */
+  const attempt = useRef(0);
 
   const set = useCallback((s: SpeechState) => {
     stateRef.current = s;
     setState(s);
   }, []);
 
+  const active = () => stateRef.current === 'starting' || stateRef.current === 'listening' || stateRef.current === 'processing';
+
   const clearTimers = useCallback(() => {
-    clearTimeout(timers.current.max);
+    clearInterval(timers.current.tick);
     clearTimeout(timers.current.result);
+    clearTimeout(timers.current.start);
     timers.current = {};
+  }, []);
+
+  /** The microphone has closed: the end cue, once per opened microphone. */
+  const closeMic = useCallback(() => {
+    if (!micOpen.current) return;
+    micOpen.current = false;
+    cueListenEnd();
   }, []);
 
   useEffect(() => {
@@ -92,49 +173,155 @@ export function useSpeechCheck(): SpeechCheck {
 
   const fail = useCallback(() => {
     clearTimers();
-    if (stateRef.current === 'listening' || stateRef.current === 'processing') abort();
+    closeMic();
+    if (active() && moduleStarted.current) abort();
     set('error');
-  }, [abort, clearTimers, set]);
+  }, [abort, clearTimers, closeMic, set]);
+
+  /** The run is over: score the best whole-run transcript, or report that nothing was heard. */
+  const finish = useCallback(() => {
+    clearTimers();
+    closeMic();
+    const texts = candidates(heard.current);
+    if (texts.length === 0) {
+      // Speech in the level meter but no text at all from a continuous run: the service does not do continuous runs well.
+      if (runContinuous.current && levelSpeech.current) continuousBroken = true;
+      else nothingRuns.current += 1;
+      if (nothingRuns.current >= NOTHING_BEFORE_FALLBACK) {
+        set('error');
+        return;
+      }
+      setHeardNothing(true);
+      set('idle');
+      return;
+    }
+    nothingRuns.current = 0;
+    // Best of the alternatives (the recognizer's first guess is not always the closest to the sentence).
+    let best = { text: texts[0]!, scored: scoreSpeech(texts[0]!, expectedRef.current) };
+    for (const t of texts.slice(1)) {
+      const scored = scoreSpeech(t, expectedRef.current);
+      if (scored.score > best.scored.score) best = { text: t, scored };
+    }
+    setTranscript(best.text);
+    setResult(best.scored);
+    set('result');
+  }, [clearTimers, closeMic, set]);
 
   const stop = useCallback(() => {
-    if (stateRef.current !== 'listening') return;
-    clearTimeout(timers.current.max);
+    const s = stateRef.current;
+    if (s === 'starting') {
+      // A tap before the microphone opened: cancel the run.
+      attempt.current += 1;
+      clearTimers();
+      if (moduleStarted.current) abort();
+      set('idle');
+      return;
+    }
+    if (s !== 'listening') return;
+    clearInterval(timers.current.tick);
     set('processing');
     try {
       engine?.module.stop();
     } catch {
-      fail();
+      finish();
       return;
     }
     clearTimeout(timers.current.result);
-    timers.current.result = setTimeout(fail, RESULT_TIMEOUT_MS);
-  }, [engine, fail, set]);
+    timers.current.result = setTimeout(() => {
+      // No 'end' from the recognizer: close it and score what came so far.
+      abort();
+      finish();
+    }, RESULT_TIMEOUT_MS);
+  }, [abort, clearTimers, engine, finish, set]);
+
+  /** The microphone is open: start cue, listen window, and the check that ends it. */
+  const openMic = useCallback(() => {
+    if (stateRef.current !== 'starting') return;
+    clearTimeout(timers.current.start);
+    listenWin.current = openWindow(Date.now());
+    if (!micOpen.current) {
+      micOpen.current = true;
+      cueListening();
+    }
+    set('listening');
+    clearInterval(timers.current.tick);
+    timers.current.tick = setInterval(() => {
+      const w = listenWin.current;
+      if (stateRef.current === 'listening' && w && listenStop(w, Date.now(), LISTEN_TIMING)) stop();
+    }, LISTEN_TICK_MS);
+  }, [set, stop]);
+
+  const speechHeard = useCallback(() => {
+    if (stateRef.current === 'starting') openMic();
+    if (listenWin.current) listenWin.current = markSpeech(listenWin.current, Date.now());
+  }, [openMic]);
+
+  /** Starts one recognizer run with the options of the current attempt. */
+  const runRecognizer = useCallback(
+    (e: Engine, continuous: boolean) => {
+      const { hints, keep } = runOpts.current;
+      runContinuous.current = continuous;
+      heard.current = emptyHeard();
+      gate.current = { floor: null };
+      levelSpeech.current = false;
+      moduleStarted.current = true;
+      e.module.start({
+        lang: e.locale,
+        // Interim results show that the learner is still speaking (and are the transcript if the run ends before a final one).
+        interimResults: true,
+        continuous,
+        maxAlternatives: 5,
+        requiresOnDeviceRecognition: e.onDevice,
+        androidRecognitionServicePackage: e.service,
+        // Phrase hints help an accent the recognizer finds hard, and pull a near miss toward the sentence: off for recall.
+        ...(hints ? { contextualStrings: expectedRef.current } : {}),
+        volumeChangeEventOptions: { enabled: true, intervalMillis: RECOGNIZER_LEVEL_MS },
+        ...(continuous
+          ? {}
+          : {
+              androidIntentOptions: {
+                EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS: SINGLE_RUN_SILENCE_MS,
+                EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS: SINGLE_RUN_SILENCE_MS,
+              },
+            }),
+        // One file name, so every attempt overwrites the last one in the cache; the kept one is copied away (data/voice).
+        // 16 kHz 16-bit on iOS too (Android's format), so a recording stays a few hundred KB.
+        ...(keep
+          ? { recordingOptions: { persist: true, outputFileName: 'voice-capture.wav', outputSampleRate: 16000, outputEncoding: 'pcmFormatInt16' as const } }
+          : {}),
+      });
+      clearTimeout(timers.current.start);
+      timers.current.start = setTimeout(openMic, START_TIMEOUT_MS);
+    },
+    [openMic],
+  );
 
   // Native events.
   useEffect(() => {
     const module = engine?.module;
-    if (!module) return;
+    if (!module || !engine) return;
     const subs = [
-      module.addListener('result', (e) => {
-        if (!e.isFinal || (stateRef.current !== 'listening' && stateRef.current !== 'processing')) return;
-        const heard = e.results.map((r) => r.transcript).filter((t) => t.trim().length > 0);
-        if (heard.length === 0) {
-          fail();
-          return;
-        }
-        clearTimers();
-        // Best of the alternatives (the recognizer's first guess is not always the closest to the sentence).
-        let best = { text: heard[0]!, scored: scoreSpeech(heard[0]!, expectedRef.current) };
-        for (const h of heard.slice(1)) {
-          const scored = scoreSpeech(h, expectedRef.current);
-          if (scored.score > best.scored.score) best = { text: h, scored };
-        }
-        setTranscript(best.text);
-        setResult(best.scored);
-        set('result');
+      module.addListener('start', () => openMic()),
+      module.addListener('speechstart', () => {
+        if (active()) speechHeard();
       }),
-      module.addListener('speechend', () => {
-        if (stateRef.current === 'listening') stop();
+      module.addListener('volumechange', (e) => {
+        if (stateRef.current !== 'listening') return;
+        const r = gateLevel(RECOGNIZER_GATE, gate.current, e.value);
+        gate.current = r.state;
+        if (r.speech) {
+          levelSpeech.current = true;
+          speechHeard();
+        }
+      }),
+      module.addListener('result', (e) => {
+        if (!active()) return;
+        heard.current = addResult(
+          heard.current,
+          e.results.map((r) => r.transcript),
+          e.isFinal,
+        );
+        if (e.results.some((r) => r.transcript.trim().length > 0)) speechHeard();
       }),
       module.addListener('audioend', (e) => {
         if (keeping.current && e.uri) recordingUri.current = e.uri;
@@ -146,41 +333,73 @@ export function useSpeechCheck(): SpeechCheck {
         if (e.error === 'language-not-supported') {
           markUnsupported(`${e.error} ${e.message}`);
           setEngine(null);
+          if (active()) fail();
+          return;
         }
-        if (stateRef.current === 'listening' || stateRef.current === 'processing') fail();
+        if (!active()) return;
+        // A continuous run the service cannot do: run again at once as a single utterance (on its 'end').
+        if (runContinuous.current && !keeping.current && !HARMLESS_ERRORS.has(e.error) && !heardAnything(heard.current)) {
+          continuousBroken = true;
+          restartPending.current = true;
+          return;
+        }
+        if (heardAnything(heard.current) || SILENT_ERRORS.has(e.error)) finish();
+        else fail();
       }),
       module.addListener('end', () => {
         if (aborting.current) {
           aborting.current = false;
           return;
         }
-        // Ended without a final result: nothing to score.
-        if (stateRef.current === 'listening' || stateRef.current === 'processing') fail();
+        if (restartPending.current) {
+          restartPending.current = false;
+          if (!active()) return;
+          clearInterval(timers.current.tick);
+          listenWin.current = null;
+          set('starting');
+          try {
+            runRecognizer(engine, false);
+          } catch {
+            fail();
+          }
+          return;
+        }
+        // The run is over (stopped by the app, or ended by the recognizer itself in a single-utterance run).
+        if (active()) finish();
+        else closeMic();
       }),
     ];
     return () => subs.forEach((s) => s.remove());
-  }, [engine, fail, stop, clearTimers, set]);
+  }, [engine, fail, finish, openMic, speechHeard, runRecognizer, closeMic, set]);
 
   const start = useCallback(
     (expected: string[], opts?: { hints?: boolean; keepAudio?: boolean }) => {
       const e = engine;
       if (!e || !enabled || (stateRef.current !== 'idle' && stateRef.current !== 'result' && stateRef.current !== 'error')) return;
       expectedRef.current = expected;
+      runOpts.current = { hints: opts?.hints !== false, keep: false };
       setTranscript('');
       setResult(undefined);
+      setHeardNothing(false);
       aborting.current = false;
+      restartPending.current = false;
+      moduleStarted.current = false;
+      micOpen.current = false;
+      listenWin.current = null;
       recordingUri.current = null;
       keeping.current = false;
-      set('listening');
+      const mine = ++attempt.current;
+      const live = () => attempt.current === mine && stateRef.current === 'starting';
+      set('starting');
       void (async () => {
         try {
           const perm = await e.module.requestPermissionsAsync();
           if (!perm.granted) {
-            fail();
+            if (live()) fail();
             return;
           }
           // The user may have cancelled while the permission dialog was up.
-          if (stateRef.current !== 'listening') return;
+          if (!live()) return;
           let keep = false;
           if (opts?.keepAudio && !keepAudioBroken) {
             try {
@@ -190,44 +409,38 @@ export function useSpeechCheck(): SpeechCheck {
             }
           }
           keeping.current = keep;
-          e.module.start({
-            lang: e.locale,
-            interimResults: false,
-            continuous: false,
-            maxAlternatives: 5,
-            requiresOnDeviceRecognition: e.onDevice,
-            androidRecognitionServicePackage: e.service,
-            // Phrase hints help an accent the recognizer finds hard, and pull a near miss toward the sentence: off for recall.
-            ...(opts?.hints === false ? {} : { contextualStrings: expected }),
-            // One file name, so every attempt overwrites the last one in the cache; the kept one is copied away (data/voice).
-            // 16 kHz 16-bit on iOS too (Android's format), so a recording stays a few hundred KB.
-            ...(keep
-              ? { recordingOptions: { persist: true, outputFileName: 'voice-capture.wav', outputSampleRate: 16000, outputEncoding: 'pcmFormatInt16' as const } }
-              : {}),
-          });
-          timers.current.max = setTimeout(stop, MAX_LISTEN_MS);
+          runOpts.current.keep = keep;
+          // The start earcon plays to its end BEFORE the microphone opens, so it is never in the recording.
+          await cueBeforeListening();
+          if (!live()) return;
+          runRecognizer(e, continuousSupported());
         } catch {
-          fail();
+          if (attempt.current === mine) fail();
         }
       })();
     },
-    [engine, enabled, fail, set, stop],
+    [engine, enabled, fail, runRecognizer, set],
   );
 
   const reset = useCallback(() => {
+    attempt.current += 1;
     clearTimers();
-    if (stateRef.current === 'listening' || stateRef.current === 'processing') abort();
+    micOpen.current = false;
+    if (active() && moduleStarted.current) abort();
     setTranscript('');
     setResult(undefined);
+    setHeardNothing(false);
     set('idle');
   }, [abort, clearTimers, set]);
 
-  // Leaving the exercise: stop listening, drop timers.
+  // Leaving the exercise: stop listening, drop timers (no end cue: the learner moved on).
   useEffect(
     () => () => {
-      clearTimeout(timers.current.max);
+      clearInterval(timers.current.tick);
       clearTimeout(timers.current.result);
-      if (stateRef.current === 'listening' || stateRef.current === 'processing') {
+      clearTimeout(timers.current.start);
+      micOpen.current = false;
+      if (active() && moduleStarted.current) {
         try {
           engine?.module.abort();
         } catch {
@@ -245,6 +458,7 @@ export function useSpeechCheck(): SpeechCheck {
     stop,
     reset,
     state,
+    heardNothing,
     transcript,
     result,
     recording: () => recordingUri.current,

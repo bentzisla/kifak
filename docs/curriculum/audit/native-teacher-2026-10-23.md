@@ -24,6 +24,8 @@ Source: the teacher's Google Doc of lesson notes (8 tabs, lessons from 2025-08 t
 
 Audio (Ben, no Azure): every changed line got an ElevenLabs take he picked. Two lines were reworded because no spelling worked: u11.l5 Samira now says في كمان موعد يوم الأربعا الساعة خمسة (no pause after كمان), and the u21.l2 listen_select became هنّي كبار، وهو زغير. (وهنّي after a comma was always heard as vehinni).
 
+Later the same day (Ben, 2026-10-23), after a word-by-word comparison: she says هذا as "had", the same as the course's هاد (spelling and audio unchanged); עברית becomes **عبراني** (u12, u18; عبريّ stays hear-also and accepted). Her توكل ("you eat") vs the course's تاكل is open item D10, and the remaining differences are D11.
+
 She also confirmed, with no change: الأسبوع الجاي, اللي فات, آخر الأسبوع (نهاية الأسبوع is literary), صحتين / صحة → على قلبك, يعطيك العافية → الله يعافيك (for anyone who did work for you), يسلمو alone as "thanks", ساعة = hour and clock, بعد الظهر, الظهر with ظ, سلامتك only to someone who is ill, ق as א in most of the country.
 
 Not changed: she writes ض as ד' / צ'; the course keeps צ' (docs/04 §4, Ben 2026-10-23). Her doc has one slip: اليابان for اليونان.

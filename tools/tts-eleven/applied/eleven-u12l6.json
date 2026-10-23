@@ -1,0 +1,38 @@
+[
+ {
+  "key": "f6d42fd9761d8ee8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بتحكي عبراني في الشركة؟",
+  "sent": "بتحكي عبراني في الشركِهْ؟"
+ },
+ {
+  "key": "aa33fb4b088255dc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آه، بحكي عربيّ وعبراني وإنجليزيّ.",
+  "sent": "آه، بحكي عَرَبي وعبراني وإنجليزيّ."
+ },
+ {
+  "key": "15c5902419930ba3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عربيّ وعبراني وإنجليزيّ",
+  "sent": "عَرَبي وعبراني وإنجليزيّ"
+ },
+ {
+  "key": "1df6a36a2e780bba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عبراني بس",
+  "sent": "عبراني بس"
+ }
+]

@@ -188,6 +188,48 @@ export function playLocalFile(uri: string, hooks: ClipHooks): boolean {
   }
 }
 
+/** The listening earcons (docs/03-design-system.md §8 sfx.micOn / sfx.micOff; written by tools/sfx/earcons.mjs). */
+const EARCONS = {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  on: require('../../../assets/sfx/mic-on.wav') as number,
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  off: require('../../../assets/sfx/mic-off.wav') as number,
+};
+/** An earcon lasts 180 ms; this caps the wait for its end (a player that never reports it must not hold up the microphone). */
+const EARCON_WAIT_MS = 600;
+
+/**
+ * Plays a listening earcon on the ONE shared player (it stops a clip still playing: the microphone must not record it).
+ * Resolves when it has finished, at once with `prefs.audioOn` off. Never rejects.
+ */
+export function playEarcon(kind: 'on' | 'off'): Promise<void> {
+  return new Promise((resolve) => {
+    if (!useAppStore.getState().prefs.audioOn) return resolve();
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(cap);
+      resolve();
+    };
+    const cap = setTimeout(finish, EARCON_WAIT_MS);
+    stopClip();
+    // After listening, iOS may still be in the recording session (quiet, earpiece): put playback back first.
+    if (kind === 'off') restorePlaybackMode();
+    else ensurePlaybackMode();
+    try {
+      const p = getPlayer();
+      currentHooks = { onStart: () => {}, onEnd: finish };
+      p.replace(EARCONS[kind]);
+      p.setPlaybackRate(1, 'high');
+      p.play();
+    } catch {
+      currentHooks = null;
+      finish();
+    }
+  });
+}
+
 /**
  * Plays the clip for `source`: a downloaded one if the content store has it, else the one bundled in the app. Returns how
  * it was served, or undefined (nothing started) when there is no clip or the player cannot be used.

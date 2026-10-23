@@ -2,6 +2,8 @@ import { RecordingPresets, getRecordingPermissionsAsync, requestRecordingPermiss
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
+import { cueBeforeListening, cueListenEnd, cueListening } from './listenCues';
+import { LISTEN_TICK_MS, LISTEN_TIMING, RECORDER_GATE, gateLevel, listenStop, markSpeech, openWindow, type GateState, type ListenWindow } from './listenWindow';
 import { playLocalFile, restorePlaybackMode, stopClipIfOwned } from './useArabicAudio';
 
 export type MicPermission = 'checking' | 'granted' | 'unavailable';
@@ -11,7 +13,8 @@ export type MicPermission = 'checking' | 'granted' | 'unavailable';
  * learner may read for as long as they like, so there it is only a long backstop; a late grant is accepted either way.
  */
 const PERMISSION_TIMEOUT_MS = Platform.OS === 'web' ? 2500 : 60000;
-const MAX_RECORDING_MS = 8000;
+/** The recorder with its input level, for the listen window (./listenWindow). */
+const RECORDING_OPTIONS = { ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true };
 
 /**
  * Asks for microphone permission once `enabled` is true. 'unavailable' covers denied, unsupported (web without
@@ -62,16 +65,22 @@ export type MicPhase = 'idle' | 'recording' | 'recorded';
  * Record-and-compare: record the learner, play the recording back. The file is temporary and never uploaded; only the
  * unit's final `speak_respond` keeps a copy, on the device (`recorded()`, data/voice, ADR 0016 §4). Call only from a component that is mounted once permission is 'granted' (the recorder hook is
  * created unconditionally).
+ * Listening ends like the recognizer's (./listenWindow): a tap, 2.2 s of silence after speech, 8 s without speech, 15 s at
+ * most; with the same start and end cues (./listenCues). A recorder that reports no level stops only at the maximum.
  */
 export function useMicRecording() {
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorder = useAudioRecorder(RECORDING_OPTIONS);
   const [phase, setPhase] = useState<MicPhase>('idle');
   const [playingMine, setPlayingMine] = useState(false);
   const [failed, setFailed] = useState(false);
   /** The clip hooks of "play my recording" (the shared player, see `playLocalFile`). */
   const clip = useRef<{ onStart: () => void; onEnd: () => void } | null>(null);
-  const autoStop = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoStop = useRef<ReturnType<typeof setInterval> | null>(null);
   const uri = useRef<string | null>(null);
+  const listenWin = useRef<ListenWindow | null>(null);
+  const gate = useRef<GateState>({ floor: null });
+  /** The recorder has reported an input level in this recording. */
+  const levelKnown = useRef(false);
 
   const releasePlayer = useCallback(() => {
     stopClipIfOwned(clip.current);
@@ -80,8 +89,9 @@ export function useMicRecording() {
   }, []);
 
   const stop = useCallback(async () => {
-    if (autoStop.current) clearTimeout(autoStop.current);
+    if (autoStop.current) clearInterval(autoStop.current);
     autoStop.current = null;
+    if (!armed.current) return;
     armed.current = false;
     try {
       await recorder.stop();
@@ -97,19 +107,51 @@ export function useMicRecording() {
     } catch {
       // ignore
     }
+    if (open.current) {
+      open.current = false;
+      cueListenEnd();
+    }
   }, [recorder]);
 
   const start = useCallback(async () => {
     setFailed(false);
     releasePlayer();
+    if (armed.current) return;
     armed.current = true;
     try {
+      // The start earcon plays to its end before recording, so it is never in the learner's recording.
+      await cueBeforeListening();
+      if (!armed.current) return;
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
       await recorder.prepareToRecordAsync();
+      if (!armed.current) return;
       recorder.record();
       setPhase('recording');
-      autoStop.current = setTimeout(() => void stop(), MAX_RECORDING_MS);
+      open.current = true;
+      cueListening();
+      listenWin.current = openWindow(Date.now());
+      gate.current = { floor: null };
+      levelKnown.current = false;
+      autoStop.current = setInterval(() => {
+        const w = listenWin.current;
+        if (!w) return;
+        let level: number | undefined;
+        try {
+          level = recorderRef.current.getStatus().metering;
+        } catch {
+          level = undefined;
+        }
+        const now = Date.now();
+        if (typeof level === 'number' && Number.isFinite(level)) {
+          levelKnown.current = true;
+          const r = gateLevel(RECORDER_GATE, gate.current, level);
+          gate.current = r.state;
+          if (r.speech) listenWin.current = markSpeech(w, now);
+        }
+        if (listenStop(listenWin.current!, now, LISTEN_TIMING, levelKnown.current)) void stop();
+      }, LISTEN_TICK_MS);
     } catch {
+      armed.current = false;
       setPhase('idle');
       setFailed(true);
     }
@@ -131,13 +173,16 @@ export function useMicRecording() {
     setPhase('idle');
   }, [releasePlayer]);
 
-  /** True from the moment `start` switches the audio mode to recording until `stop` has put it back. */
+  /** True from the moment `start` is pressed until `stop` (or the unmount) has put the playback mode back. */
   const armed = useRef(false);
+  /** The start cue was given and the end cue is still owed. */
+  const open = useRef(false);
   const recorderRef = useRef(recorder);
   recorderRef.current = recorder;
   useEffect(
     () => () => {
-      if (autoStop.current) clearTimeout(autoStop.current);
+      if (autoStop.current) clearInterval(autoStop.current);
+      open.current = false;
       releasePlayer();
       // Left the exercise while recording: stop the recorder and put the playback audio mode back (iOS would keep
       // the earpiece route and quiet clips otherwise).
@@ -148,6 +193,8 @@ export function useMicRecording() {
           // ignore
         }
         restorePlaybackMode();
+        // A start still waiting for its earcon or the recorder must not record after the exercise is gone.
+        armed.current = false;
       }
     },
     [releasePlayer],
