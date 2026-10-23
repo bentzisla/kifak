@@ -303,6 +303,34 @@ describe('choiceAnswerGloss', () => {
     expect(choiceAnswerGloss({ exercise: ex, token: 'مرحبا', lexicon, gender: 'm' })?.he).toBe('שלום');
     expect(choiceAnswerGloss({ exercise: ex, token: 'لأ', lexicon, gender: 'm' })).toBeUndefined();
   });
+
+  it('glosses the correct option shown with both gender forms (open item I12)', () => {
+    const ex: Exercise = { kind: 'translate_select', promptHe: 'מה שלומך?', options: [keefak.text, marhaba.text], answer: 0 };
+    const g = choiceAnswerGloss({ exercise: ex, token: 'كيفَك؟ / كيفِك؟', lexicon, gender: 'f' });
+    expect(g).toEqual({ itemId: '', he: 'מה שלומך?', ar: 'كيفَك؟ / كيفِك؟', heTranslit: 'כִּיפַכּ / כִּיפִכּ' });
+    expect(choiceAnswerGloss({ exercise: ex, token: 'كيفِك؟', lexicon, gender: 'f' })?.ar).toBe('كيفِك؟');
+  });
+});
+
+describe('lookupWordGloss on a "masc / fem" choice', () => {
+  it('glosses both forms of one item as that item, with both forms', () => {
+    expect(lookupWordGloss({ token: 'منيح / منيحة', lexicon, introducedIds: allIds, gender: 'f' })).toEqual({
+      itemId: 'w.mneeh',
+      he: 'טוב',
+      ar: 'منيح / منيحة',
+      heTranslit: 'מְנִיח / מְנִיחַה',
+    });
+  });
+
+  it('yields nothing when the forms belong to different items or one is unknown', () => {
+    expect(lookupWordGloss({ token: 'منيح / مرحبا', lexicon, introducedIds: allIds })).toBeUndefined();
+    expect(lookupWordGloss({ token: 'منيح / شي', lexicon, introducedIds: allIds })).toBeUndefined();
+  });
+
+  it('withholds a concealed transliteration', () => {
+    const conceal = { meanings: [], translits: ['מְנִיח'] };
+    expect(lookupWordGloss({ token: 'منيح / منيحة', lexicon, introducedIds: allIds, conceal })?.heTranslit).toBeUndefined();
+  });
 });
 
 describe('lookupHebrewGloss', () => {

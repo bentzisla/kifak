@@ -63,6 +63,18 @@ export function studiedToday(state: { todayXp: number; streak: { lastDay: string
   return state.streak.lastDay === today || state.todayXp > 0;
 }
 
+/** What to do with the scheduled reminders: cancel them, or replace them with a fresh window of `REMINDER_DAYS` days. */
+export type ReminderSync = { action: 'cancel' } | { action: 'schedule'; time: string; studiedToday: boolean };
+
+/**
+ * The sync to run when the app opens (cold start or back to the foreground), the setting changes or a session ends.
+ * The window always counts from `now`, so every opening pushes the end of the reminders 30 days out: an active learner
+ * never runs out, and a learner who has not opened the app for a month gets no more (the intended stop). Pure.
+ */
+export function reminderSync(opts: { enabled: boolean; time: string; studiedToday: boolean }): ReminderSync {
+  return opts.enabled ? { action: 'schedule', time: opts.time, studiedToday: opts.studiedToday } : { action: 'cancel' };
+}
+
 /** The times offered for the daily reminder (Settings and the last onboarding step). */
 export const REMINDER_TIMES = ['08:00', '13:00', '18:00', '20:00', '22:00'];
 

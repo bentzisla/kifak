@@ -2,7 +2,8 @@ import type { Exercise, Gender, LexiconItem } from '@app/content-schema';
 import { normalizeArabic } from '../answer-match/arabic';
 import { normalizeTranslit } from '../answer-match/translit';
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
-import { allForms, resolveGender } from '../engine/answers';
+import { allForms, bothGenders, resolveGender } from '../engine/answers';
+import { slashAlternatives } from '../answer-match/alternatives';
 import { heG } from './gendered';
 import { HEBREW_MARKS } from './hebrew';
 
@@ -118,7 +119,7 @@ export function lookupWordGloss(args: {
 }): WordGloss | undefined {
   const gender = args.gender ?? 'm';
   const hits = hitsFor(args.token, args.lexicon, gender).filter((h) => args.introducedIds.has(h.id));
-  if (hits.length === 0) return undefined;
+  if (hits.length === 0) return bothFormsGloss(args);
   const meanings = new Set(hits.map((h) => normalizeGlossHe(h.he)));
   if (meanings.size !== 1) return undefined;
   const heNorm = [...meanings][0]!;
@@ -136,6 +137,24 @@ export function lookupWordGloss(args: {
     if (hide) heTranslit = undefined;
   }
   return { itemId: hit.id, he: hit.he, heTranslit, ar: hit.ar };
+}
+
+/**
+ * A recognition choice shows both gender forms as one phrase, "masc / fem" (`bothGenders`), which no lexicon text spells
+ * that way. Each form is looked up on its own; when every form glosses as the same item, that gloss is returned with
+ * the item's two forms (`bothGenders`) as its Arabic and transliteration. Anything else yields nothing.
+ */
+function bothFormsGloss(args: Parameters<typeof lookupWordGloss>[0]): WordGloss | undefined {
+  const parts = slashAlternatives(args.token);
+  if (parts.length < 2) return undefined;
+  const glosses = parts.map((token) => lookupWordGloss({ ...args, token }));
+  const first = glosses[0];
+  if (!first || glosses.some((g) => !g || g.itemId !== first.itemId)) return undefined;
+  const text = args.lexicon[first.itemId]?.text;
+  const both = text?.byGender ? bothGenders(text) : undefined;
+  // A transliteration withheld for one form (the typed answer) is withheld for both.
+  const heTranslit = glosses.some((g) => g!.heTranslit === undefined) ? undefined : (both?.heTranslit ?? first.heTranslit);
+  return { itemId: first.itemId, he: first.he, ar: both?.ar ?? args.token, ...(heTranslit ? { heTranslit } : {}) };
 }
 
 /** At most this many meanings of one spelling are listed in the gloss popup. */
@@ -252,8 +271,10 @@ export function choiceAnswerGloss(args: {
   if (exercise.kind === 'translate_select') {
     const opt = exercise.options[exercise.answer];
     if (!opt) return undefined;
-    const resolved = resolveGender(opt, gender);
-    if (!resolved.ar || normalizeArabic(resolved.ar) !== normalizeArabic(args.token)) return undefined;
+    // The option is shown with both gender forms (`bothGenders`, open item I12); the learner's one form still matches.
+    const shown = [resolveGender(opt, gender), bothGenders(opt)];
+    const resolved = shown.find((t) => !!t.ar && normalizeArabic(t.ar) === normalizeArabic(args.token));
+    if (!resolved) return undefined;
     return {
       itemId: '',
       he: heG(exercise.promptHe, gender),

@@ -48,7 +48,8 @@ import { classifyLineMistake, classifyMistake, classifyStoryCheckMistake, type C
  *  - a `wrong` verdict re-queues the exercise at the END of the queue, once per wrong attempt. Exception:
  *    match_pairs is never re-queued (every pair was eventually matched; the mistake only costs accuracy);
  *  - `almost` and `correct` complete the exercise;
- *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict = whole dialogue re-queued;
+ *  - dialogue is ONE exercise (see Answer in answers.ts): any wrong user line = wrong verdict, but the dialogue is never
+ *    re-queued (wrong lines are fixed in place, a missed `say` line is graded and not replayed: `requeuesWhenWrong`);
  *    a dialogue with no user line (`isUngradedNarration`) is not graded: it is not in `totalGraded`, accuracy or
  *    `correctRun`, and `progress` treats it like a card (ADR 0014 §6);
  *  - a `story` (ADR 0014 §5) is one slot, never re-queued, and not an answer by itself: each check that was asked counts as
@@ -773,23 +774,12 @@ function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult,
  * Whether a wrong verdict puts the exercise back at the end of the queue. `match_pairs` is finished once every pair is
  * matched; a `dialogue` and a `story` are fixed IN PLACE by the player (a wrong line / check is answered again right there,
  * ADR 0014 §4, amended 2026-10-18), so replaying them from line 1 would repeat the whole scene for one miss. Their grade
- * stays the learner's FIRST attempt per line / check.
+ * stays the learner's FIRST attempt per line / check. A missed dialogue `say` line (ADR 0021) does not re-queue the dialogue
+ * either (§3, amended 2026-10-23: the replay was long and tiring); its items are graded `again`, so FSRS brings them back
+ * in warm-ups and reviews.
  */
 export function requeuesWhenWrong(kind: Exercise['kind']): boolean {
   return kind !== 'match_pairs' && kind !== 'dialogue' && kind !== 'story';
-}
-
-/**
- * Whether this answer puts the exercise back at the end of the queue: a wrong verdict of a kind that re-queues
- * (`requeuesWhenWrong`), or a dialogue whose `say` line was missed (ADR 0021 §3): a recall is not fixed in place (the answer
- * was revealed in the bubble), so the dialogue comes back at the end of the lesson with its `say` lines hidden again.
- */
-export function requeuesAfter(exercise: Exercise, result: Pick<CheckResult, 'verdict' | 'lines'>): boolean {
-  if (exercise.kind === 'dialogue') {
-    const lines = exercise.lines.filter(isUserTaskLine);
-    return lines.some((line, i) => isSayLine(line) && result.lines?.[i]?.verdict === 'wrong');
-  }
-  return requeuesWhenWrong(exercise.kind) && result.verdict === 'wrong';
 }
 
 /**
@@ -818,7 +808,7 @@ export function submit(
   if (!isGraded(cur.exercise)) throw new Error(`${cur.exercise.kind} is not graded; call advance()`);
 
   const result = checkAnswer(cur.exercise, answer, ctx);
-  const requeue = requeuesAfter(cur.exercise, result);
+  const requeue = requeuesWhenWrong(cur.exercise.kind) && result.verdict === 'wrong';
   const first = cur.attempt === 0;
   // A story is graded per check and a narrated dialogue not at all: neither has a slot verdict in `firstTry`.
   const story = cur.exercise.kind === 'story';

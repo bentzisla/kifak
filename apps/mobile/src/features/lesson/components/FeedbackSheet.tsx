@@ -48,6 +48,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   const { height: windowHeight } = useWindowDimensions();
   const isPairs = exercise.kind === 'match_pairs';
   const isDialogue = exercise.kind === 'dialogue';
+  // translate_select showed its options with both gender forms (open item I12); its correct answer does too.
+  const bothForms = exercise.kind === 'translate_select';
   const v = result.verdict;
 
   // match_pairs "wrong" = pairs were matched after mistakes: a gentle "done" sheet without the answer.
@@ -139,7 +141,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         {((v === 'wrong' && !isPairs && !isDialogue) ||
           (v === 'almost' && !isPairs && !isDialogue && answer?.kind !== 'typed')) && (
           <LabelCard label="התשובה הנכונה" tone="good">
-            <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
+            <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} bothForms={bothForms} />
           </LabelCard>
         )}
         {isDialogue &&
@@ -210,7 +212,7 @@ function LabelCard({ label, tone, children }: { label: string; tone: 'good' | 'b
   );
 }
 
-function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string; gender: Gender; showTranslit: boolean }) {
+function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { value: ArText | string; gender: Gender; showTranslit: boolean; bothForms?: boolean }) {
   const { play, enabled } = useArabicAudio();
   const { theme } = useTheme();
   const fg = theme.colors.text;
@@ -219,7 +221,7 @@ function CorrectAnswer({ value, gender, showTranslit }: { value: ArText | string
       <View style={styles.answerRow}>
         <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" />
         <View style={styles.answerText}>
-          <ArabicBlock text={value} gender={gender} showTranslit={showTranslit} size="M" />
+          <ArabicBlock text={value} gender={gender} showTranslit={showTranslit} size="M" bothForms={bothForms} />
         </View>
       </View>
     );

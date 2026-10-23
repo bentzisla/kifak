@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSerialQueue, parseTime, planReminders, REMINDER_DAYS, REMINDER_TIMES, reminderPrefsAfterAsk, studiedToday } from './reminderLogic';
+import { createSerialQueue, parseTime, planReminders, REMINDER_DAYS, REMINDER_TIMES, reminderPrefsAfterAsk, reminderSync, studiedToday } from './reminderLogic';
 
 describe('parseTime', () => {
   it('reads HH:MM', () => {
@@ -81,6 +81,40 @@ describe('planReminders', () => {
   it('a time exactly now is not scheduled', () => {
     const plan = planReminders({ now: at(2026, 10, 16, 20, 0), time: '20:00', studiedToday: false, days: 2 });
     expect(plan.map((p) => p.id)).toEqual(['daily-reminder-2026-10-17']);
+  });
+});
+
+describe('the 30-day window moves with each opening', () => {
+  const at = (y: number, mo: number, d: number, h = 0, mi = 0) => new Date(y, mo - 1, d, h, mi, 0, 0);
+  const lastId = (now: Date) => planReminders({ now, time: '20:00', studiedToday: false }).at(-1)!.id;
+
+  it('plans the full window again from every opening, so the end keeps moving out', () => {
+    expect(lastId(at(2026, 10, 1, 9, 0))).toBe('daily-reminder-2026-10-30');
+    // Opened again 20 days later: the reminders now reach day 20 + 29, not the old end.
+    expect(lastId(at(2026, 10, 21, 9, 0))).toBe('daily-reminder-2026-11-19');
+    expect(planReminders({ now: at(2026, 10, 21, 9, 0), time: '20:00', studiedToday: false })).toHaveLength(REMINDER_DAYS);
+  });
+
+  it('gives nothing beyond a month without opening (the intended stop): the last plan simply ends', () => {
+    const lastOpened = at(2026, 10, 1, 9, 0);
+    const plan = planReminders({ now: lastOpened, time: '20:00', studiedToday: false });
+    expect(plan.every((p) => p.at.getTime() < at(2026, 10, 31, 0, 0).getTime())).toBe(true);
+  });
+
+  it('replanning on the same day replaces by id instead of duplicating', () => {
+    const a = planReminders({ now: at(2026, 10, 1, 9, 0), time: '20:00', studiedToday: false });
+    const b = planReminders({ now: at(2026, 10, 1, 15, 0), time: '20:00', studiedToday: false });
+    expect(b.map((p) => p.id)).toEqual(a.map((p) => p.id));
+  });
+});
+
+describe('reminderSync', () => {
+  it('schedules a fresh window when the reminder is on', () => {
+    expect(reminderSync({ enabled: true, time: '18:00', studiedToday: false })).toEqual({ action: 'schedule', time: '18:00', studiedToday: false });
+    expect(reminderSync({ enabled: true, time: '18:00', studiedToday: true })).toEqual({ action: 'schedule', time: '18:00', studiedToday: true });
+  });
+  it('cancels everything when the reminder is off', () => {
+    expect(reminderSync({ enabled: false, time: '18:00', studiedToday: false })).toEqual({ action: 'cancel' });
   });
 });
 

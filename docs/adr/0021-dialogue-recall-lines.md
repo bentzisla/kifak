@@ -1,6 +1,6 @@
 # ADR 0021 · Dialogue recall lines: the learner's turn shows only the Hebrew meaning
 
-- Status: **accepted** (2026-10-23, Ben). Closes open item P6, the follow-up ADR 0017 decision 6 promised. Ben rejected postponing it (2026-10-23) and asked for the ADR and the build now. **Built 2026-10-23:** schema 6 (the version was already 5 for `Unit.characterVoices`, so §6's "4 → 5" became 5 → 6), core `requeuesAfter`, the player's say bubble, 41 lines converted (at most two per dialogue, see §5).
+- Status: **accepted** (2026-10-23, Ben). Closes open item P6, the follow-up ADR 0017 decision 6 promised. Ben rejected postponing it (2026-10-23) and asked for the ADR and the build now. **Built 2026-10-23:** schema 6 (the version was already 5 for `Unit.characterVoices`, so §6's "4 → 5" became 5 → 6), the player's say bubble, 41 lines converted (at most two per dialogue, see §5); 12 more on 2026-10-23 in u02.l5, u25.l3 and u26–u29 (53 in all; only u01, which keeps its read-aloud lines, still has an eligible lesson without one).
 - Amends, once accepted: [docs/05-content-schema.md](../05-content-schema.md) §2 (`DialogueLine.userTask` gains `"say"`) and §3 (its validator rules); [ADR 0014](0014-story-player.md) only in that a dialogue may now hide a learner line. **Not** amended: ADR 0017's grading of `say_he_to_ar` (reused as it is), ADR 0004 (the device recognizer), ADR 0003 §2 ("I said it right" always remains), ≤ 7 new items per lesson, the 2-speaker cap of a dialogue.
 
 ## Context
@@ -37,7 +37,7 @@ Inside the dialogue's chat (1.9.56) the learner's pending bubble shows `hintHe` 
 
 ### 3. Grading
 
-Each `say` line is graded as a `say_he_to_ar` answer (ADR 0017 §3, ADR 0019 §3): a recognizer pass grades the line's items `good` (recall evidence); "אמרתי נכון" after the reveal grades them `hard`; a miss, "לא יודע/ת" or a wrong typed answer grades them `again` (constituents by the transcript or typing diff, as ADR 0008 §1 and D2 of 2026-10-23); a hinted item `hard`. The dialogue stays one exercise with one result per user line (docs/05 §2): a wrong `say` line makes the dialogue wrong and re-queues it at the end of the lesson, where the `say` lines are hidden again. Skill: `speaking` (typed: `writing`), a `self` answer at half weight. `say` counts as production.
+Each `say` line is graded as a `say_he_to_ar` answer (ADR 0017 §3, ADR 0019 §3): a recognizer pass grades the line's items `good` (recall evidence); "אמרתי נכון" after the reveal grades them `hard`; a miss, "לא יודע/ת" or a wrong typed answer grades them `again` (constituents by the transcript or typing diff, as ADR 0008 §1 and D2 of 2026-10-23); a hinted item `hard`. The dialogue stays one exercise with one result per user line (docs/05 §2): a wrong `say` line makes the dialogue wrong. ~~It re-queues it at the end of the lesson, where the `say` lines are hidden again.~~ **Amended 2026-10-23 (Ben):** a missed `say` line does not re-queue the dialogue (replaying the whole conversation was "long and exhausting"); the dialogue behaves like any other dialogue (no replay), and the missed line's items are graded `again`, so FSRS brings them back in warm-ups and reviews. The core `requeuesAfter` built for the re-queue was removed. Skill: `speaking` (typed: `writing`), a `self` answer at half weight. `say` counts as production.
 
 ### 4. Validator
 
@@ -65,7 +65,7 @@ The rule follows ADR 0017 §6:
 ## Consequences
 
 - Dialogues become the course's closest thing to a real conversation: the partner speaks, the learner answers from memory.
-- First-try accuracy on dialogues drops, and more dialogues re-queue; that is the retrieval the course exists for. A dialogue with two `say` lines is the most a learner faces in one turn of the lesson.
+- First-try accuracy on dialogues drops; that is the retrieval the course exists for. (A missed line no longer re-queues the dialogue, §3 as amended 2026-10-23; its items come back through FSRS.) A dialogue with two `say` lines is the most a learner faces in one turn of the lesson.
 - The recognizer's weakness on Hebrew-accented recall (ADR 0017, consequences) now also affects dialogues; "אמרתי נכון" keeps the learner moving.
 - Content work: rewriting `hintHe` of the converted lines (roughly 40–60) as direct meaning.
 

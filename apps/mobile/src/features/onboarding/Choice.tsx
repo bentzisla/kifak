@@ -1,6 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { AppText, useTheme } from '@/ui';
+import { AppText, FocusPressable, useTheme } from '@/ui';
 
 type Props = {
   testID: string;
@@ -18,7 +18,8 @@ export function Choice({ testID, title, subtitle, selected, onPress }: Props) {
   const { theme } = useTheme();
   const c = theme.colors;
   return (
-    <Pressable
+    <FocusPressable
+      ringRadius={theme.radius.lg}
       testID={testID}
       onPress={onPress}
       accessibilityRole="radio"
@@ -62,6 +63,6 @@ export function Choice({ testID, title, subtitle, selected, onPress }: Props) {
           </AppText>
         ) : null}
       </View>
-    </Pressable>
+    </FocusPressable>
   );
 }

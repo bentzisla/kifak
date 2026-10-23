@@ -29,7 +29,7 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
         {hideSlowAudio ? null : (
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.prompt, { slow: true })} testID="audio-slow" />
         )}
-        {textShown ? <ArabicBlock text={promptText!} gender={gender} showTranslit={showTranslit} size="M" glossable /> : null}
+        {textShown ? <ArabicBlock text={promptText!} gender={gender} showTranslit={showTranslit} size="M" glossable bothForms /> : null}
         {!textShown && promptText && gloss?.takeHint && !disabled ? (
           <Pressable
             onPress={gloss.takeHint}
@@ -68,7 +68,7 @@ export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, dis
   return (
     <View style={styles.wrap}>
       <Prompt>מה זה אומר?</Prompt>
-      <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable />
+      <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable bothForms />
       <ChoiceList
         items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} asPhrase /> }))}
         disabled={disabled}

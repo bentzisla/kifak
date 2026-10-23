@@ -110,7 +110,7 @@ exercises:
   - جوّال
   - تلفون
 - kind: tile_build
-  promptHe: יש לך מטען, כרים? (פונים לגבר)
+  promptHe: יש לך מטען, כרים?
   answer:
     ar: عندَك شاحن يا كريم؟
     heTranslit: עִנְדַכּ שַאחֶן יַא כַּרִים?

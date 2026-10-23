@@ -3,7 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, SheetGrabber, elevation, space, useTheme } from '@/ui';
+import { Button, SheetGrabber, elevation, space, surfaceShadow, useTheme } from '@/ui';
 
 import { ExerciseView } from '../exercises';
 import type { LastExplanation } from '../explanation';
@@ -29,7 +29,7 @@ const noop = () => {};
  * the Modal draws under the system navigation bar, which would swallow taps on a button that sits at the very bottom.
  */
 export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, onClose }: Props) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
 
@@ -53,7 +53,12 @@ export function ExplanationSheet({ explanation, gender, showTranslit, lessonId, 
         <View
           testID="explanation-sheet"
           accessibilityViewIsModal
-          style={[styles.sheet, { backgroundColor: c.surfaceRaised, paddingBottom: space.s5 + insets.bottom }]}
+          style={[
+            styles.sheet,
+            // Dark: a hairline instead of the shadow, like the cards and the feedback sheet.
+            colorScheme === 'dark' ? { borderTopWidth: 1, borderTopColor: c.border } : surfaceShadow(elevation.shadowLg, colorScheme),
+            { backgroundColor: c.surfaceRaised, paddingBottom: space.s5 + insets.bottom },
+          ]}
         >
           <SheetGrabber />
           <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} showsVerticalScrollIndicator={false}>
@@ -85,11 +90,6 @@ const styles = StyleSheet.create({
     gap: space.s4,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    shadowColor: elevation.shadowLg.ios.shadowColor,
-    shadowOpacity: elevation.shadowLg.ios.shadowOpacity,
-    shadowOffset: elevation.shadowLg.ios.shadowOffset,
-    shadowRadius: elevation.shadowLg.ios.shadowRadius,
-    elevation: elevation.shadowLg.android,
   },
   // Shrinks when the card is taller than the sheet; the button below stays in view.
   body: { flexGrow: 0, flexShrink: 1 },
