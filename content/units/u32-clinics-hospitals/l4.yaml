@@ -1,5 +1,6 @@
 id: u32.l4
 type: grammar
+titleHe: "תרופה פעמיים ביום"
 newItems:
 - w.dawa
 - w.wasfe
