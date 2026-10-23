@@ -39,6 +39,8 @@ const CHECKPOINT_U1 = indexOf({ kind: 'checkpoint', unitId: 'u01' });
 
 const day1 = new Date('2026-10-05T08:00:00.000Z');
 const day2 = new Date('2026-10-06T08:00:00.000Z');
+/** Four days on: every card a first `good` made is due (no FSRS short-term steps, decision D1). */
+const day4 = new Date('2026-10-09T08:00:00.000Z');
 const hour = (base: Date, h: number) => new Date(base.getTime() + h * 3_600_000);
 
 const PRODUCTION: SkillOutcome = { skill: 'production', firstTryCorrect: true, weight: 1 };
@@ -289,9 +291,9 @@ describe('sessionOptionsFor a unit test', () => {
     const test = buildUnitTest(course, 'u01', 'seed')!;
     expect(test.id).toBe(unitTestLessonId('u01'));
 
-    expect(store().sessionOptionsFor(test, day2)).toEqual({});
+    expect(store().sessionOptionsFor(test, day4)).toEqual({});
     // The same cards and levels do shape an ordinary lesson.
-    const ordinary = store().sessionOptionsFor(getLesson(U1[1]!)!, day2);
+    const ordinary = store().sessionOptionsFor(getLesson(U1[1]!)!, day4);
     expect(ordinary.warmup!.length).toBeGreaterThan(0);
     expect(ordinary.levels).toMatchObject({ recognition: 3 });
   });

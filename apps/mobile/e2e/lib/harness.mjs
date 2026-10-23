@@ -113,7 +113,8 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
   }
   // Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
   const awaitTask = async (line) => {
-    const id = line.userTask === 'speak' ? 'self-ok' : line.userTask === 'select' ? 'option-' + line.answer : 'line-check';
+    // A `say` line (ADR 0021) offers "לא יודע/ת" before its attempt, spoken or typed.
+    const id = line.userTask === 'speak' ? 'self-ok' : line.userTask === 'select' ? 'option-' + line.answer : line.userTask === 'say' ? 'dont-know' : 'line-check';
     for (let i = 0; i < 60; i++) {
       if (await visible(id)) break;
       const next = p.locator(sel('dialogue-next')).first();
@@ -215,6 +216,11 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
           await awaitTask(line);
           if (line.userTask === 'speak') await click('self-ok');
           else if (line.userTask === 'select') await click('option-' + line.answer);
+          else if (line.userTask === 'say') {
+            // ADR 0021: typed with speaking off (the Arabic), else no mic on the web: reveal, then "אמרתי נכון", as say_he_to_ar.
+            if (await p.locator('[data-testid="line-say-typed"]:visible').count()) { const inp = p.getByTestId('typing-input'); if ((await inp.getAttribute('placeholder')) !== 'הקלדה בערבית') await click('mode-toggle'); await p.getByTestId('typing-input').fill(rg(line.text).ar); await pause(); await click('line-check'); }
+            else { await click('show-answer'); await click('self-ok'); }
+          }
           else { await tiles(rg(line.text).ar); await click('line-check'); }
         }
         // Character lines after the last learner turn still wait for "הבא" before the dialogue is done.
@@ -274,8 +280,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
   async function onboard(name = 'בן') {
     await p.getByTestId('name-input').fill(name); await click('onb-next');
     await click('gender-' + G); await click('onb-next');
-    await click('start-letters'); await click('onb-next');
-    await click('goal-10'); await click('onb-next'); await pause(1500);
+    await click('goal-10'); await click('onb-next'); await click('onb-skip-reminder'); await pause(1500);
   }
 
   return { problems, fail, pause, shot, sel, visible, click, rg, strip, digits, state, typeArabic, tiles, verdictOf, playLesson, readComplete, openRow, onboard };

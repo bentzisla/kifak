@@ -1,7 +1,7 @@
 import type { WordGloss } from '@app/core';
 import { describe, expect, it } from 'vitest';
 
-import { inGlossSpan, isGlossActive, isRevealedAt, nextGlossHint, revealedOf, withRevealed, type GlossHint } from './glossHint';
+import { inGlossSpan, isGlossActive, isRevealedAt, nextGlossHint, revealedOf, submitHintMode, withRevealed, type GlossHint } from './glossHint';
 
 const g = (he: string): WordGloss => ({ itemId: 'c.x', ar: 'كتبت', he });
 
@@ -80,5 +80,18 @@ describe('production hints shown (ADR 0020 §5)', () => {
     expect(list).toHaveLength(1);
     expect(isRevealedAt(list, { group: 'p', index: 0 })).toBe(true);
     expect(isRevealedAt(list, { group: 'p', index: 1 })).toBe(false);
+  });
+});
+
+describe('submitHintMode', () => {
+  it('makes the "show the answer" button of speak_respond a hint for the whole exercise (I10)', () => {
+    expect(submitHintMode('speak_respond')).toBe('exercise');
+  });
+
+  it('follows the gloss rules for every other kind', () => {
+    expect(submitHintMode('listen_select')).toBe('exercise');
+    expect(submitHintMode('type_ar')).toBe('items');
+    expect(submitHintMode('speak')).toBe('none');
+    expect(submitHintMode('story')).toBe('none');
   });
 });

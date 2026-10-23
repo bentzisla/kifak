@@ -163,8 +163,8 @@ exercises:
     text:
       ar: لو سمحت يا كريم، وين الصيدلية؟
       heTranslit: לַו סַמַחְתּ יַא כַּרִים, וֵין אִצַּיְדַלִיֶּה?
-    userTask: speak
-    hintHe: '{שאל|שאלי} את כרים איפה בית המרקחת, בבקשה'
+    userTask: say
+    hintHe: 'סליחה, כרים, איפה בית המרקחת?'
   - speaker: karim
     text:
       ar: قريب! دغري، وبعدين يمين.
@@ -187,8 +187,8 @@ exercises:
     text:
       ar: والبنك؟ وين البنك؟
       heTranslit: וּאִלְבַּנְכּ? וֵין אִלְבַּנְכּ?
-    userTask: speak
-    hintHe: '{שאל|שאלי} איפה הבנק'
+    userTask: say
+    hintHe: 'והבנק? איפה הבנק?'
   - speaker: karim
     text:
       ar: هناك، شمال.

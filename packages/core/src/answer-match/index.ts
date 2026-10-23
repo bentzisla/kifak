@@ -7,6 +7,7 @@ export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
 export {
   matchTyped,
+  blameTypedWords,
   matchTiles,
   matchHeTiles,
   scoreSpeech,
@@ -15,5 +16,6 @@ export {
   type Verdict,
   type InputMode,
   type TypedResult,
+  type WordBlame,
   type SpeechResult,
 } from './match';

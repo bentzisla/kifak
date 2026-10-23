@@ -48,6 +48,9 @@ export async function googleToken(overrides: GoogleOverrides = {}, opts: { signW
     picture: "https://lh3.googleusercontent.com/a/test-avatar",
     iat,
     exp: iat + 3600,
+    // Google's tokens carry a unique jti; without it two tokens for one account minted in the same second are the same string,
+    // and the Worker accepts a token string only once (audit B11).
+    jti: unique("jti"),
     ...overrides,
   };
   for (const [k, v] of Object.entries(claims)) if (v === undefined) delete claims[k];

@@ -18,6 +18,7 @@ import {
   SYNC_REQUESTS_PER_MINUTE,
 } from "../sync/limits";
 import { readActivity } from "../sync/activity";
+import { countsForFriends } from "../sync/counting";
 import { planInserts } from "../sync/plan";
 import { screenPush } from "../sync/screen";
 import { currentWeekStart, deriveStats, toUserStats, type DerivedStats } from "../sync/stats";
@@ -64,8 +65,8 @@ function pullPage(d: Db, userId: string, cursor: number, ownEventsOut: SQL | und
     .orderBy(asc(page.seq));
 }
 
-/** Rows per INSERT statement: 8 bound columns each, so 96 of D1's 100 bound parameters per query. */
-const INSERT_ROWS_PER_STATEMENT = 12;
+/** Rows per INSERT statement: 9 bound columns each (`counted` is an SQL literal), so 99 of D1's 100 bound parameters per query. */
+const INSERT_ROWS_PER_STATEMENT = 11;
 
 /** POST /v1/sync (ADR 0007 §3): push events, pull what this device has not seen, and get the learner's stats. */
 export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
@@ -112,7 +113,9 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
       d
         .select({ day: events.localDay, n: sql<number>`count(*)` })
         .from(events)
-        .where(and(eq(events.userId, userId), inJson(events.localDay, days)))
+        // `counted IN (0, 1)`: the per-day cap counts every session, and this lets the index (user_id, counted, local_day, xp) serve it.
+        // With no session in the push the constant 0 ends the query before it reads anything (an empty IN list still costs D1 a few reads).
+        .where(and(eq(events.userId, userId), days.length > 0 ? sql`${events.counted} IN (0, 1)` : sql`0`, inJson(events.localDay, days)))
         .groupBy(events.localDay),
       pullPage(d, userId, cursor, ownEventsOut, pushedIds),
       // The newest seq of this user's log, read in the same transaction as the page: when the page reaches the end
@@ -145,7 +148,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
     const acceptedIds = new Set(plan.duplicates);
     const allRejected = [...rejected, ...plan.rejected];
 
-    // D1 call 2: insert the new events, 12 rows per statement, all statements in one batch (one transaction, so a
+    // D1 call 2: insert the new events, 11 rows per statement, all statements in one batch (one transaction, so a
     // failure writes nothing). `ON CONFLICT DO NOTHING ... RETURNING id` returns a row only for an event really
     // inserted, so a lost race on the unique id is seen.
     let insertedIds = new Set<string>();
@@ -159,6 +162,8 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
               id: e.id,
               userId,
               deviceId: req.deviceId,
+              receivedAt: nowIso,
+              counted: countsForFriends(e.localDay, today) ? sql`1` : sql`0`, // a literal: one bound parameter less per row
               type: e.type,
               createdAt: e.createdAt,
               localDay: e.localDay,
@@ -188,7 +193,8 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
     }
 
     const inserted = plan.toInsert.filter((e) => insertedIds.has(e.id));
-    const newXp = inserted.reduce((sum, e) => sum + (e.xp ?? 0), 0);
+    // The XP total friends see counts only sessions that count (audit B7); the lifetime counters below count every event.
+    const newXp = inserted.reduce((sum, e) => sum + (countsForFriends(e.localDay, today) ? (e.xp ?? 0) : 0), 0);
     const newBytes = inserted.reduce((sum, e) => sum + e.bytes, 0);
     const newPrefs = inserted.filter((e) => e.type === "prefs").length;
     const newBaselines = inserted.filter((e) => e.type === "baseline").length;
@@ -224,7 +230,7 @@ export function syncRoutes(deps: AppDeps, limiter: RateLimiter) {
         (client.completedLessons !== undefined && stored.completedLessons !== client.completedLessons));
 
     // The counters as the log has them (used instead of the increments on a reconcile). `payload` bytes are UTF-8 bytes.
-    const logXp = sql`(SELECT coalesce(sum(xp), 0) FROM events WHERE user_id = ${userId})`;
+    const logXp = sql`(SELECT coalesce(sum(xp), 0) FROM events WHERE user_id = ${userId} AND counted = 1)`;
     const logCount = sql`(SELECT count(*) FROM events WHERE user_id = ${userId})`;
     const logBytes = sql`(SELECT coalesce(sum(length(CAST(payload AS BLOB))), 0) FROM events WHERE user_id = ${userId})`;
     const logBaselines = sql`(SELECT count(*) FROM events WHERE user_id = ${userId} AND type = 'baseline')`;

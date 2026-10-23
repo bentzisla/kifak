@@ -32,17 +32,26 @@ export function StatRow({ stats }: { stats: Stat[] }) {
           accessibilityLabel={`${s.value} ${s.label}`}
           style={{
             flex: 1,
+            minWidth: 0,
             alignItems: 'center',
+            paddingHorizontal: space.s2,
             gap: 2,
           }}
         >
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            {s.icon ? <Icon name={s.icon} size={20} color={s.color ?? 'text'} /> : null}
-            <AppText variant="heNumber" color={s.color ?? 'text'} style={{ fontVariant: ['tabular-nums'] }}>
-              {`⁦${s.value}⁩`}
-            </AppText>
-          </View>
-          <AppText variant="heSmall" color="textSecondary">
+          {/* The icon sits above the number, so a four-digit number plus its icon never outgrows a third of the card. */}
+          {s.icon ? <Icon name={s.icon} size={18} color={s.color ?? 'text'} /> : null}
+          <AppText
+            variant="heNumber"
+            color={s.color ?? 'text'}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.6}
+            maxFontSizeMultiplier={1.2}
+            style={{ fontVariant: ['tabular-nums'], textAlign: 'center' }}
+          >
+            {`⁦${s.value}⁩`}
+          </AppText>
+          <AppText variant="heSmall" color="textSecondary" numberOfLines={2} style={{ textAlign: 'center' }}>
             {s.label}
           </AppText>
         </View>

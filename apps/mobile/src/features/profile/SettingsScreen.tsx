@@ -12,6 +12,7 @@ import { useSessionOpen } from '@/features/whatsNew/sessionOpen';
 import { BackLink } from '@/features/words/WordsHeader';
 
 import { scheduleDailyReminder } from '@/features/reminder/reminder';
+import { REMINDER_TIMES } from '@/features/reminder/reminderLogic';
 import { downloadArabicModel, getSpeechStatus, resolveEngine, type SpeechStatus } from '@/features/speech';
 
 import { lightHaptic } from '@/features/lesson/haptics';
@@ -87,7 +88,6 @@ function WhatsNewList() {
 const GOALS: DailyGoalMinutes[] = [5, 10, 15, 20, 30, 45, 60];
 const SCALES: ArabicScale[] = [1, 1.15, 1.3];
 const SCALE_LABELS: Record<ArabicScale, string> = { 1: 'רגיל', 1.15: 'גדול', 1.3: 'גדול מאוד' };
-const REMINDER_TIMES = ['08:00', '13:00', '18:00', '20:00', '22:00'];
 
 /** The device speech recognizer's status, probed once per app session. */
 function useSpeechStatus(enabled: boolean): SpeechStatus | undefined {

@@ -17,8 +17,10 @@ import { resolveGender, type AnswerContext, type CheckResult, type TestedItemsOp
  *  - an item the caller's `introducedBefore` rejects is never credited.
  *
  * Outcome of one exercise (`constituentCredit`): correct = the constituents are good; almost = hard; wrong = the
- * constituents the answer diff blames are wrong (again) and the rest hard. With no diff nobody can be blamed, so all
- * are hard, not again.
+ * constituents the answer blames are wrong (again) and the rest hard. A wrong answer blames words through the words a
+ * transcript missed (`CheckResult.missed`, spoken `say_he_to_ar`) or, for a typed answer, through its word diff against the
+ * nearest accepted answer when that diff is clear (`CheckResult.blamed`, decision D2). With no blame nobody can be blamed,
+ * so all are hard, not again.
  */
 
 /** A chunk or frame needs at least this many fixed (non-`___`) tokens to be credited through its tokens. */
@@ -160,10 +162,10 @@ function blamedTokens(diff: readonly DiffSegment[]): { text: string; blamed: Set
 // ---- credit -----------------------------------------------------------------------------------
 
 /**
- * The blame of a speech answer (`CheckResult.missed`) in the shape `blamedTokens` reads: the heard tokens are `same`, the
- * missed ones `added` (a missing piece of the correct text).
+ * Word blame (`CheckResult.missed` of a speech answer, `CheckResult.blamed` of a typed one) in the shape `blamedTokens`
+ * reads: the other tokens are `same`, the blamed ones `added` (a missing piece of the correct text).
  */
-function speechDiff(missed: { text: string; indices: number[] }): DiffSegment[] {
+function wordsDiff(missed: { text: string; indices: number[] }): DiffSegment[] {
   const lost = new Set(missed.indices);
   return missed.text.split(' ').flatMap((token, i): DiffSegment[] => [
     ...(i > 0 ? [{ type: 'same' as const, text: ' ' }] : []),
@@ -177,7 +179,7 @@ function speechDiff(missed: { text: string; indices: number[] }): DiffSegment[] 
  */
 export function constituentCredit(
   texts: readonly string[],
-  result: Pick<CheckResult, 'verdict' | 'diff' | 'missed'>,
+  result: Pick<CheckResult, 'verdict' | 'diff' | 'missed' | 'blamed'>,
   ctx: ConstituentContext,
   skip: readonly ItemId[] = [],
 ): ConstituentCredit {
@@ -185,7 +187,8 @@ export function constituentCredit(
   for (const text of texts) for (const id of constituentMatches(text, ctx.lexicon).keys()) found.add(id);
 
   const blamedIds = new Set<ItemId>();
-  const blameDiff = result.diff ?? (result.missed ? speechDiff(result.missed) : undefined);
+  const words = result.missed ?? result.blamed;
+  const blameDiff = result.diff ?? (words ? wordsDiff(words) : undefined);
   if (result.verdict === 'wrong' && blameDiff) {
     const blame = blamedTokens(blameDiff);
     if (blame) {

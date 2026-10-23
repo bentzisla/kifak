@@ -130,6 +130,9 @@ exercises:
   target:
     ar: زمان كنت بشتغل هون.
     heTranslit: זַמַאן כֻּנְת בַּשְׁתְעֵ'ל הוֹן.
+  alsoAccept:
+  - ar: زمان اشتغلت هون.
+    heTranslit: זַמַאן אִשְׁתַעַ'לְת הוֹן.
 - kind: speak_respond
   questionAudio:
     ar: نعيما!

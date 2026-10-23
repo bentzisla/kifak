@@ -32,7 +32,8 @@ const pause = (ms = 350) => p.waitForTimeout(ms);
 const click = async (id) => { await p.locator(`[data-testid="${id}"]:visible`).first().click({ timeout: 8000 }); await pause(); };
 // Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
 const awaitTask = async (line) => {
-  const id = line.userTask === "speak" ? "self-ok" : line.userTask === "select" ? "option-" + line.answer : "line-check";
+  // A `say` line (ADR 0021) offers "לא יודע/ת" before its attempt, spoken or typed.
+  const id = line.userTask === "speak" ? "self-ok" : line.userTask === "select" ? "option-" + line.answer : line.userTask === "say" ? "dont-know" : "line-check";
   for (let i = 0; i < 60; i++) {
     if (await p.locator(`[data-testid="${id}"]:visible`).count()) break;
     const next = p.locator("[data-testid=\"dialogue-next\"]:visible").first();
@@ -61,8 +62,7 @@ async function tiles(text) {
 await p.goto(base); await pause(2500);
 await shot('onb-1'); await p.getByTestId('name-input').fill('בן'); await click('onb-next');
 await click('gender-' + G); await shot('onb-2'); await click('onb-next');
-await click('start-letters'); await shot('onb-3'); await click('onb-next');
-await click('goal-10'); await shot('onb-4'); await click('onb-next'); await pause(1500);
+await click('goal-10'); await shot('onb-3'); await click('onb-next'); await shot('onb-4'); await click('onb-skip-reminder'); await pause(1500);
 let stepNo = 0;
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {
@@ -91,6 +91,11 @@ async function playLesson(lesson) {
             await awaitTask(line);
             if (line.userTask === 'speak') await click('self-ok');
             else if (line.userTask === 'select') await click('option-' + line.answer);
+            else if (line.userTask === 'say') {
+              // ADR 0021: typed with speaking off (the Arabic), else no mic on the web: reveal, then "אמרתי נכון", as say_he_to_ar.
+              if (await p.locator('[data-testid="line-say-typed"]:visible').count()) { const inp = p.getByTestId('typing-input'); if ((await inp.getAttribute('placeholder')) !== 'הקלדה בערבית') await click('mode-toggle'); await p.getByTestId('typing-input').fill(rg(line.text).ar); await pause(); await click('line-check'); }
+              else { await click('show-answer'); await click('self-ok'); }
+            }
             else { await tiles(rg(line.text).ar); await click('line-check'); }
           }
           await pause(2500); break;

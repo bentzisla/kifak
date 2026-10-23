@@ -20,15 +20,19 @@ export type Activity = {
  * XP (and the sessions per day of the friend day chart) then comes from a second, narrow range scan: the sessions of the newest day and the six days before it,
  * which contain the week (weeks start on Sunday) and are at most 7 x 40 rows. Both statements run against the
  * covering index (user_id, local_day, xp), so no table row is read.
+ *
+ * Only COUNTED sessions are read (`counted = 1`, audit B7: a session received more than FRIEND_COUNT_GRACE_DAYS after its
+ * local day is stored but does not feed the friend numbers). The index idx_events_user_counted_day_xp
+ * (migration 0009) leads with `counted`, so uncounted rows are never scanned.
  */
 export async function readActivity(d: Db, userId: string, lookbackDays: number): Promise<Activity> {
   // Two statements side by side: Drizzle cannot put a raw `sql` statement into a D1 batch, and they do not depend on each other.
   const [days, recent] = await Promise.all([
     d.all<{ day: string | null }>(sql`
       WITH RECURSIVE active(day) AS (
-        SELECT MAX(local_day) FROM events WHERE user_id = ${userId} AND local_day IS NOT NULL
+        SELECT MAX(local_day) FROM events WHERE user_id = ${userId} AND counted = 1 AND local_day IS NOT NULL
         UNION ALL
-        SELECT (SELECT MAX(local_day) FROM events WHERE user_id = ${userId} AND local_day < active.day)
+        SELECT (SELECT MAX(local_day) FROM events WHERE user_id = ${userId} AND counted = 1 AND local_day < active.day)
         FROM active WHERE active.day IS NOT NULL
         LIMIT ${lookbackDays}
       )
@@ -39,7 +43,8 @@ export async function readActivity(d: Db, userId: string, lookbackDays: number):
       .where(
         and(
           eq(events.userId, userId),
-          sql`${events.localDay} >= date((SELECT MAX(local_day) FROM events WHERE user_id = ${userId} AND local_day IS NOT NULL), '-6 days')`,
+          eq(events.counted, 1),
+          sql`${events.localDay} >= date((SELECT MAX(local_day) FROM events WHERE user_id = ${userId} AND counted = 1 AND local_day IS NOT NULL), '-6 days')`,
         ),
       )
       .groupBy(events.localDay),

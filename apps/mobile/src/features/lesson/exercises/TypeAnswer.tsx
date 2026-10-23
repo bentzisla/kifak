@@ -23,8 +23,8 @@ interface FieldProps {
   onSubmit?: () => void;
 }
 
-/** Text field + (optional) mode toggle producing `{kind:'typed', text, mode}`. */
-function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmit }: FieldProps) {
+/** Text field + (optional) mode toggle producing `{kind:'typed', text, mode}`. Also the typed `say` line of a dialogue (ADR 0021). */
+export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmit }: FieldProps) {
   const { theme } = useTheme();
   const c = theme.colors;
   const typingInputMode = useAppStore((s) => s.prefs.typingInputMode);

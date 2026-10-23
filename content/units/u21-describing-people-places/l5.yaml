@@ -71,6 +71,15 @@ exercises:
   target:
     ar: البحر أحلى من الشغل.
     heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+- kind: listen_select
+  prompt:
+    ar: البحر أحلى من الشغل.
+    heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+  options:
+    - הצבע שלו אדום
+    - הדירה קרובה לים
+    - הים יפה יותר מהעבודה
+  answer: 2
 - kind: say_he_to_ar
   promptHe: הצבע שלו אדום
   target:
@@ -103,8 +112,8 @@ exercises:
     text:
       ar: شو شكلها؟
       heTranslit: שוּ שַכְּלְהַא?
-    userTask: speak
-    hintHe: "{שאל|שאלי} איך הדירה נראית"
+    userTask: say
+    hintHe: 'איך היא נראית?'
   - speaker: karim
     text:
       ar: لطيفة كتير. لونها أبيض، وقريبة من البحر.
@@ -128,8 +137,8 @@ exercises:
     text:
       ar: أكيد! بكرا الصبح رح أجي، إن شاء الله.
       heTranslit: אַכִּיד! בֻּכְּרַא אִצֻּבְּח רַח אַגִ'י, אִנְשַאלְלַה.
-    userTask: speak
-    hintHe: "{אמור|אמרי} בטוח, שמחר בבוקר {תבוא|תבואי}, בעזרת השם"
+    userTask: say
+    hintHe: 'בטח! מחר בבוקר אני אבוא, בעזרת השם.'
   - speaker: karim
     text:
       ar: تمام! أنا هون. مع السلامة!

@@ -11,7 +11,7 @@ import { AudioButton } from '../components/AudioButton';
 import { Prompt } from '../components/Prompt';
 import { RecallFlow, SpeakFlow } from '../components/SpeakFlow';
 import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
-import { GlossableHebrew } from '../components/WordGloss';
+import { GlossableHebrew, HINT_COST_HE, useGloss } from '../components/WordGloss';
 import { lexiconMeaning } from '../text';
 import type { ExerciseProps } from '../types';
 
@@ -86,11 +86,13 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
  * speak_respond: hear a question, think of the answer, say it. The question is the focus (a labelled card with a big
  * play button, then the situation / instruction); the expected answer stays hidden until the learner asks for it
  * ("הצגת תשובה"), so they have to produce it themselves. The native clip of the answer is hidden with it.
+ * Showing it before the check is a hint (I10, ADR 0020 §3): the answer then grades `hard` and is no first-try success.
  */
 export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, disabled, onCantSpeak, voiceUnitId }: ExerciseProps<'speak_respond'>) {
   const { play, playing, enabled } = useArabicAudio();
   useAutoPlayOnce(exercise.questionAudio);
   const [revealed, setRevealed] = useState(false);
+  const gloss = useGloss();
   const expected = exercise.expected[0]!;
   return (
     <View style={styles.wrap}>
@@ -110,6 +112,11 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
             אפשר לענות:
           </AppText>
           <ArabicBlock text={expected} gender={gender} showTranslit={showTranslit} size="L" glossable />
+          {gloss?.hinted && !disabled ? (
+            <AppText variant="heCaption" color="textSecondary" style={{ textAlign: 'center' }}>
+              {HINT_COST_HE}
+            </AppText>
+          ) : null}
         </Card>
       ) : (
         !disabled && (
@@ -118,8 +125,11 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
             variant="secondary"
             size="sm"
             testID="show-answer"
-            accessibilityHint="מציג את התשובה המוצעת"
-            onPress={() => setRevealed(true)}
+            accessibilityHint={`מציג את התשובה המוצעת. ${HINT_COST_HE}`}
+            onPress={() => {
+              setRevealed(true);
+              gloss?.takeHint?.();
+            }}
           />
         )
       )}

@@ -142,7 +142,7 @@ describe("daily byte budget: 1 MB of new payload per user per UTC day", () => {
     expect(day!["ins_bytes"] + each).toBeGreaterThan(1024 * 1024); // the next one really did not fit
     expect(day!["ins_count"]).toBe(fit);
     expect(day!["event_bytes"]).toBe(day!["ins_bytes"]);
-    expect(r2.stats.totalXp).toBe(fit); // the deferred ones are not in the stats either
+    expect(r2.stats.totalXp).toBe(0); // these sessions are months old, so none counts for friends (friendCounting.test.ts); the deferred ones are not stored at all
 
     // Re-sending: what is stored is accepted again (a duplicate costs nothing), the rest stays deferred.
     const r3 = await c.syncOk(a.bearer, { push: all.slice(100) });
@@ -342,7 +342,7 @@ describe("daily budget: 300 new events per user per UTC day", () => {
     expect(r2.accepted).not.toContain(all[300]!.id);
     expect(await countRows("events", a.user.id)).toBe(300);
     expect(await stats(a.user.id)).toMatchObject({ ins_day: "2026-10-14", ins_count: 300, event_count: 300 });
-    expect(r2.stats.totalXp).toBe(300); // the deferred 20 are not in the stats either
+    expect(r2.stats.totalXp).toBe(0); // these sessions are back-dated by days, so none counts for friends (friendCounting.test.ts); the deferred 20 are not stored
 
     // Re-sending: the 100 stored are accepted again (a duplicate costs nothing), the 20 stay deferred.
     const r3 = await c.syncOk(a.bearer, { push: all.slice(200) });

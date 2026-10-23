@@ -48,10 +48,10 @@ describe("week_days_mask", () => {
     // Saturday evening in Jerusalem terms (still 2026-10-17 in UTC), so a session of Sunday the 18th is at most a day ahead.
     clock.ms = Date.parse("2026-10-17T20:00:00.000Z");
     const first = await c.signIn();
-    await c.syncOk(first.bearer, { push: [sessionEvent({ localDay: "2026-10-12" }), sessionEvent({ localDay: "2026-10-17" })] });
-    expect(await stats(first.user.id)).toMatchObject({ week_start: "2026-10-11", week_days_mask: bits(1, 6), last_active_day: "2026-10-17" });
+    await c.syncOk(first.bearer, { push: [sessionEvent({ localDay: "2026-10-15" }), sessionEvent({ localDay: "2026-10-17" })] });
+    expect(await stats(first.user.id)).toMatchObject({ week_start: "2026-10-11", week_days_mask: bits(4, 6), last_active_day: "2026-10-17" });
 
-    // Sunday opens the next week: only Sunday is set, last week's Monday and Saturday are gone.
+    // Sunday opens the next week: only Sunday is set, last week's Thursday and Saturday are gone.
     await c.syncOk(first.bearer, { push: [sessionEvent({ localDay: "2026-10-18" })] });
     expect(await stats(first.user.id)).toMatchObject({ week_start: "2026-10-18", week_days_mask: bits(0), last_active_day: "2026-10-18" });
 
@@ -104,10 +104,26 @@ describe("activity_mask and the summary's activity30 (the 7- and 30-day chart)",
     expect(await mask(a.id)).toBe(0b101);
     expect((await summary(c, viewer, a.id)).activity30).toEqual(["2026-10-12", "2026-10-14"]);
 
-    // An older day arrives late (an offline device), another from before the window, and a day 29 days back.
-    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-13" }), sessionEvent({ localDay: "2026-09-15" }), sessionEvent({ localDay: "2026-09-14" })] });
-    expect((await summary(c, viewer, a.id)).activity30).toEqual(["2026-09-15", "2026-10-12", "2026-10-13", "2026-10-14"]);
-    expect(await mask(a.id)).toBe(1 | (1 << 1) | (1 << 2) | (1 << 29));
+    // An older day arrives late (an offline device): it sets its own bit.
+    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-13" })] });
+    expect((await summary(c, viewer, a.id)).activity30).toEqual(["2026-10-12", "2026-10-13", "2026-10-14"]);
+    expect(await mask(a.id)).toBe(1 | (1 << 1) | (1 << 2));
+  });
+
+  it("covers 30 days: a day 29 days back is in, a day 30 days back is out", async () => {
+    const c = client();
+    const a = await person(c, { name: "Active" });
+    const viewer = await person(c);
+    await follow(c, viewer, a.id);
+    // Both days are received inside the friend grace window (the clock is on 2026-09-16), then the learner plays on the 14th of October.
+    clock.ms = Date.parse("2026-09-16T09:00:00.000Z");
+    const early = await c.signInAgain(a);
+    await c.syncOk(early.bearer, { push: [sessionEvent({ localDay: "2026-09-15" }), sessionEvent({ localDay: "2026-09-14" })] });
+    clock.ms = T0;
+    const now = await c.signInAgain(a);
+    await c.syncOk(now.bearer, { push: [sessionEvent({ localDay: "2026-10-14" })] });
+    expect((await summary(c, await c.signInAgain(viewer), a.id)).activity30).toEqual(["2026-09-15", "2026-10-14"]);
+    expect(await mask(a.id)).toBe(1 | (1 << 29));
   });
 
   it("moves with the newest day: the window slides forward and drops what falls out of it", async () => {
@@ -115,8 +131,13 @@ describe("activity_mask and the summary's activity30 (the 7- and 30-day chart)",
     const a = await person(c);
     const viewer = await person(c);
     await follow(c, viewer, a.id);
-    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-09-20" }), sessionEvent({ localDay: "2026-10-13" })] });
-    expect((await summary(c, viewer, a.id)).activity30).toEqual(["2026-09-20", "2026-10-13"]);
+    clock.ms = Date.parse("2026-09-21T09:00:00.000Z");
+    const early = await c.signInAgain(a);
+    await c.syncOk(early.bearer, { push: [sessionEvent({ localDay: "2026-09-20" })] });
+    clock.ms = T0;
+    const mid = await c.signInAgain(a);
+    await c.syncOk(mid.bearer, { push: [sessionEvent({ localDay: "2026-10-13" })] });
+    expect((await summary(c, await c.signInAgain(viewer), a.id)).activity30).toEqual(["2026-09-20", "2026-10-13"]);
     clock.ms = Date.parse("2026-10-25T09:00:00.000Z");
     const later = await c.signInAgain(a);
     await c.syncOk(later.bearer, { push: [sessionEvent({ localDay: "2026-10-25" })] });
@@ -232,16 +253,21 @@ describe("recent_days and the summary's recentDays (the friend day chart, ADR 00
     const c = client();
     const a = await person(c);
     expect(await stored(a.id)).toBeNull(); // not computed yet
-    await c.syncOk(a.bearer, {
+    // The two oldest days are received inside the friend grace window (clock on 2026-10-10), the rest on the 14th.
+    clock.ms = Date.parse("2026-10-10T09:00:00.000Z");
+    const early = await c.signInAgain(a);
+    await c.syncOk(early.bearer, { push: [sessionEvent({ localDay: "2026-10-08", xp: 9 }), sessionEvent({ localDay: "2026-10-07", xp: 1 })] });
+    clock.ms = T0;
+    const now = await c.signInAgain(a);
+    await c.syncOk(now.bearer, {
       push: [
         sessionEvent({ localDay: "2026-10-14", xp: 20 }),
         sessionEvent({ localDay: "2026-10-14", xp: 15 }),
         sessionEvent({ localDay: "2026-10-14", xp: 5, sessionKind: "review" }),
         sessionEvent({ localDay: "2026-10-12", xp: 40 }),
-        sessionEvent({ localDay: "2026-10-08", xp: 9 }), // 6 days back: in
-        sessionEvent({ localDay: "2026-10-07", xp: 1 }), // 7 days back: out
       ],
     });
+    // 2026-10-08 is 6 days back: in. 2026-10-07 is 7 days back: out.
     expect(JSON.parse((await stored(a.id))!)).toEqual([
       { d: "2026-10-08", xp: 9, n: 1 },
       { d: "2026-10-12", xp: 40, n: 1 },
@@ -260,9 +286,9 @@ describe("recent_days and the summary's recentDays (the friend day chart, ADR 00
     const c = client();
     const a = await person(c);
     await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-14", xp: 10 }), sessionEvent({ localDay: "2026-10-12", xp: 7 })] });
-    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-12", xp: 3 }), sessionEvent({ localDay: "2026-10-10", xp: 4 })] });
+    await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-12", xp: 3 }), sessionEvent({ localDay: "2026-10-11", xp: 4 })] });
     expect(JSON.parse((await stored(a.id))!)).toEqual([
-      { d: "2026-10-10", xp: 4, n: 1 },
+      { d: "2026-10-11", xp: 4, n: 1 },
       { d: "2026-10-12", xp: 10, n: 2 },
       { d: "2026-10-14", xp: 10, n: 1 },
     ]);

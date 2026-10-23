@@ -69,21 +69,21 @@ describe('isMastered (ADR 0012 §1)', () => {
     expect(isMastered(cards[8]!, at(8))).toBe(true);
   });
 
-  it('an everyday word reviewed when due is mastered after its 3rd review (day 12), an ordinary one after its 3rd (day 40)', () => {
+  it('an everyday word reviewed when due is mastered after its 3rd review (day 24), an ordinary one after its 3rd (day 74)', () => {
     const tier1 = whenDue(1, 4);
-    expect(tier1.days.slice(0, 3)).toEqual([1, 4, 12]);
-    expect(isMastered(tier1.cards[2]!, at(4))).toBe(false); // 2 graded reviews: reps 3
-    expect(isMastered(tier1.cards[3]!, at(12))).toBe(true);
+    expect(tier1.days.slice(0, 3)).toEqual([3, 9, 24]);
+    expect(isMastered(tier1.cards[2]!, at(9))).toBe(false); // 2 graded reviews: reps 3
+    expect(isMastered(tier1.cards[3]!, at(24))).toBe(true);
     // Between reviews it stays mastered while R holds, and stops being mastered the moment it is due.
-    expect(isMastered(tier1.cards[3]!, at(20))).toBe(true);
+    expect(isMastered(tier1.cards[3]!, at(40))).toBe(true);
     expect(isDue(tier1.cards[3]!, at(tier1.days[3]!))).toBe(true);
     expect(isMastered(tier1.cards[3]!, at(tier1.days[3]!))).toBe(false);
 
     const tier3 = whenDue(3, 4);
-    expect(tier3.days.slice(0, 3)).toEqual([1, 8, 40]);
-    expect(tier3.cards[2]!.stability).toBeGreaterThanOrEqual(MASTERY_MIN_STABILITY_DAYS); // 31.7 days ...
-    expect(isMastered(tier3.cards[2]!, at(20))).toBe(false); // ... but only 2 graded reviews
-    expect(isMastered(tier3.cards[3]!, at(40))).toBe(true);
+    expect(tier3.days.slice(0, 3)).toEqual([3, 17, 74]);
+    expect(tier3.cards[2]!.stability).toBeGreaterThanOrEqual(MASTERY_MIN_STABILITY_DAYS); // 57 days ...
+    expect(isMastered(tier3.cards[2]!, at(40))).toBe(false); // ... but only 2 graded reviews
+    expect(isMastered(tier3.cards[3]!, at(74))).toBe(true);
   });
 
   it('is never reached after two answers, whatever the grades', () => {

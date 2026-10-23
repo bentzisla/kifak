@@ -1,6 +1,6 @@
 import { heG, resolveGender } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { type LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
 import { AppText, Icon, space, useTheme } from '@/ui';
@@ -38,6 +38,13 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms));
+  // Every tile in both columns keeps one height so the rows line up; it grows to the tallest content (a long phrase
+  // that wraps to two lines of Arabic plus its transliteration was clipped at a fixed 92).
+  const [cardHeight, setCardHeight] = useState(CARD_MIN_HEIGHT);
+  const fit = (e: LayoutChangeEvent) => {
+    const needed = Math.ceil(e.nativeEvent.layout.height) + CARD_CHROME;
+    setCardHeight((h) => (needed > h ? needed : h));
+  };
 
   const resolve = (ai: number, hi: number) => {
     if (ai === hi) {
@@ -116,10 +123,12 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               accessibilityState={{ selected: selAr === i, disabled: matched.has(i) }}
               accessibilityLabel={`${resolveGender(p.ar, gender).heTranslit}, ערבית${matched.has(i) ? ', הותאם' : selAr === i ? ', נבחר' : ''}`}
               onPress={() => pickAr(i)}
-              style={[styles.card, style('ar', i)]}
+              style={[styles.card, { height: cardHeight }, style('ar', i)]}
             >
               {stateOf('ar', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
-              <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" />
+              <View onLayout={fit} style={styles.content}>
+                <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" />
+              </View>
               {badge('ar', i)}
             </Pressable>
           ))}
@@ -133,10 +142,12 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               accessibilityState={{ selected: selHe === i, disabled: matched.has(i) }}
               accessibilityLabel={`${heG(exercise.pairs[i]!.he, gender)}${matched.has(i) ? ', הותאם' : selHe === i ? ', נבחר' : ''}`}
               onPress={() => pickHe(i)}
-              style={[styles.card, style('he', i)]}
+              style={[styles.card, { height: cardHeight }, style('he', i)]}
             >
               {stateOf('he', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
-              <AppText variant="heBody" style={{ textAlign: 'center' }}>{heG(exercise.pairs[i]!.he, gender)}</AppText>
+              <View onLayout={fit} style={styles.content}>
+                <AppText variant="heBody" style={{ textAlign: 'center' }}>{heG(exercise.pairs[i]!.he, gender)}</AppText>
+              </View>
               {badge('he', i)}
             </Pressable>
           ))}
@@ -146,12 +157,18 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
   );
 }
 
+/** The tile height when everything fits (Arabic S + transliteration on one line each). */
+const CARD_MIN_HEIGHT = 92;
+/** What a tile adds around its content: vertical padding and the 2px border on both sides. */
+const CARD_CHROME = space.s2 * 2 + 4;
+
 const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   cols: { flexDirection: rowFromRight, gap: space.s5 },
   col: { flex: 1, gap: space.s3 },
-  // Same fixed height and width for every tile in both columns (fits Arabic S + transliteration).
-  card: { height: 92, alignSelf: 'stretch', borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  // Same height (cardHeight) and width for every tile in both columns.
+  card: { alignSelf: 'stretch', borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s3, paddingVertical: space.s2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  content: { alignSelf: 'stretch', alignItems: 'center' },
   badge: { position: 'absolute', top: 4, end: 6 },
   currentBar: { position: 'absolute', start: 0, top: 10, bottom: 10, width: 6, borderRadius: 3 },
 });

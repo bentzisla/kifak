@@ -70,15 +70,12 @@ exercises:
   - تعالي
   - استنّى
   - ثاني
-- kind: tile_build
-  promptHe: יש לבנה במכולת?
-  answer:
+- kind: listen_type
+  audio:
     ar: في لبنة في الدكّان؟
     heTranslit: פִי לַבַּנֶה פִי אִדֻּכַּאן?
-  distractors:
-  - فلفل
-  - مشمش
-  - ثاني
+  answers:
+    - في لبنة في الدكّان؟
 - kind: tile_build
   promptHe: הפלפל טעים. {תן|תני} לי פלפל
   answer:
