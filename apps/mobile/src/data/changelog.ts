@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.68',
+    date: '2026-10-24',
+    items: [
+      'שיעורים שנוספו ליחידות שכבר עברתם מופיעים עכשיו כ"שיעורי השלמה": כרטיס בדף הלמידה מוביל אליהם, ובמסלול הם מסומנים כחדשים',
+      'אם שיעור חדש משתמש במילה משיעור השלמה שעוד לא עשיתם, "המשך" מוביל קודם לשיעור ההשלמה',
+      'הרמה בפרופיל מחכה לשיעורי ההשלמה שמלמדים מילים של אותה רמה',
+    ],
+  },
+  {
     version: '1.9.67',
     date: '2026-10-23',
     items: [
