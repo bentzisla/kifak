@@ -2,9 +2,23 @@ import type { ArText, Exercise } from '@app/content-schema';
 import { allForms } from './answers';
 
 type SayHeToAr = Extract<Exercise, { kind: 'say_he_to_ar' }>;
+type DialogueLine = Extract<Exercise, { kind: 'dialogue' }>['lines'][number];
 type TypeAr = Extract<Exercise, { kind: 'type_ar' }>;
 
 const unique = (xs: readonly string[]): string[] => [...new Set(xs.filter((x) => x.trim() !== ''))];
+
+/**
+ * A dialogue `say` line (ADR 0021) as the `say_he_to_ar` it is graded like: `hintHe` is the Hebrew meaning, `text` the target,
+ * `alsoAccept` the other answers. The engine checks, types (speaking off) and blames a `say` line through this exercise.
+ */
+export function sayLineExercise(line: Pick<DialogueLine, 'text' | 'hintHe' | 'alsoAccept'>): SayHeToAr {
+  return {
+    kind: 'say_he_to_ar',
+    promptHe: line.hintHe ?? '',
+    target: line.text,
+    ...(line.alsoAccept && line.alsoAccept.length > 0 ? { alsoAccept: line.alsoAccept } : {}),
+  };
+}
 
 /**
  * `say_he_to_ar` played as typing (ADR 0017 §2 step 7, §8): speaking is off (the pref, or "I can't speak now"), so the

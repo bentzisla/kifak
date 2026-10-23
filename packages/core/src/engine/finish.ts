@@ -58,8 +58,8 @@ export interface SessionSummary {
   productionFirstTryCorrect?: number;
   /**
    * Speaking answers the learner gave aloud (ADR 0016 §2, "what you said aloud"): first tries whose SHOWN kind is speak,
-   * speak_respond or say_he_to_ar, plus the user `speak` lines of dialogues; skipped ones (mic off) do not count, "I said it
-   * right" does. A say_he_to_ar played as type_ar (speaking off) is typed, so it does not count. Same presence rule.
+   * speak_respond or say_he_to_ar, plus the user `speak` and `say` lines of dialogues; skipped ones (mic off) do not count, "I said it
+   * right" does. A say_he_to_ar played as type_ar (speaking off) is typed, so it does not count, nor does a typed `say` line. Same presence rule.
    */
   spokenAnswers?: number;
   /** Checkpoint lessons only (ADR 0008 §5): the first-try score, whether it passes, and the items of the missed lines. */
@@ -81,6 +81,7 @@ function answeredSlots(state: SessionState): number[] {
 /** Skill of each kind of story check: the nearest existing kind (read_select / translate_select -> recognition, tile_build -> production). */
 const STORY_CHECK_SKILL = { meaning: 'recognition', reply: 'recognition', build: 'production' } as const satisfies Record<string, Skill>;
 
+// A `say` line (ADR 0021 §3) trains speaking; typed with speaking off it is production, as a `say_he_to_ar` played as `type_ar`.
 const LINE_SKILL = { speak: 'speaking', select: 'recognition', tile_build: 'production', say: 'speaking' } as const satisfies Record<string, Skill>;
 
 function skillOutcomesOf(state: SessionState): SkillOutcome[] {
@@ -97,9 +98,11 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
       for (const line of info.lines) {
         if (line.skipped) continue; // a skipped line says nothing about the learner's speaking
         out.push({
-          skill: LINE_SKILL[line.userTask],
+          skill: line.typed ? 'production' : LINE_SKILL[line.userTask],
           firstTryCorrect: line.verdict !== 'wrong' && !line.retried,
           weight: line.self ? SELF_GRADED_WEIGHT : 1,
+          // ADR 0021 §3: a `say` line is production, like the `say_he_to_ar` it is graded as.
+          ...(line.userTask === 'say' ? { production: true } : {}),
         });
       }
       continue;
@@ -125,7 +128,7 @@ function spokenAnswersOf(state: SessionState): number {
   for (const slot of answeredSlots(state)) {
     const info = state.firstTryInfo[slot];
     if (!info) continue;
-    if (info.lines) n += info.lines.filter((l) => l.userTask === 'speak' && !l.skipped).length;
+    if (info.lines) n += info.lines.filter((l) => (l.userTask === 'speak' || l.userTask === 'say') && !l.skipped && !l.typed).length;
     else if (SPOKEN_KINDS.has(info.kind)) n += 1;
   }
   return n;

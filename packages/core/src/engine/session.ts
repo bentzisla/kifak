@@ -9,6 +9,7 @@ import {
   checkAnswer,
   isGraded,
   itemsForArabic,
+  isSayLine,
   isUserTaskLine,
   testedItems,
   testedItemsOfDialogueLine,
@@ -16,6 +17,7 @@ import {
   type Answer,
   type AnswerContext,
   type CheckResult,
+  type SimpleAnswer,
   type Verdict,
 } from './answers';
 import { isCheckpointLessonId } from './checkpoint';
@@ -162,6 +164,8 @@ export interface FirstTryLine {
   userTask: 'speak' | 'select' | 'tile_build' | 'say';
   /** The answer was "I said it right" (a `self` answer). */
   self: boolean;
+  /** A `say` line answered by typing (speaking off, ADR 0021 §2 step 4): its skill is production, and it was not said aloud. */
+  typed?: boolean;
   /** A pass after a recognizer miss (`CheckResult.retried`): the verdict is `correct`, but the line was not right on the first try. */
   retried?: boolean;
   /**
@@ -291,7 +295,8 @@ const LISTEN_KINDS = new Set<string>(['listen_select', 'listen_type']);
 function removedByPrefs(e: Exercise, prefs: SessionPrefs): boolean {
   if (prefs.skipSpeaking) {
     if (SPEAK_KINDS.has(e.kind)) return true;
-    if (e.kind === 'dialogue' && e.lines.some((l) => isUserTaskLine(l) && l.userTask === 'speak')) return true;
+    // A dialogue with a `say` line stays (ADR 0021 §2 step 4): that line is typed and the player skips its `speak` lines.
+    if (e.kind === 'dialogue' && e.lines.some((l) => isUserTaskLine(l) && l.userTask === 'speak') && !e.lines.some(isSayLine)) return true;
   }
   if (prefs.skipListening && LISTEN_KINDS.has(e.kind)) return true;
   return false;
@@ -444,7 +449,17 @@ export const EVIDENCE_OF_KIND: Partial<Record<Exercise['kind'], Evidence>> = {
   speak: 'repetition',
   type_translit: 'repetition',
 };
-const LINE_EVIDENCE: Record<string, Evidence> = { select: 'recognition', speak: 'recall', tile_build: 'recall' };
+const LINE_EVIDENCE: Record<string, Evidence> = { select: 'recognition', speak: 'recall', tile_build: 'recall', say: 'recall' };
+
+/**
+ * A dialogue line whose correct answer only earns `hard`: a pass after a recognizer miss (`retried`), and a `say` line answered
+ * "I said it right" after the reveal (ADR 0021 §3, as `say_he_to_ar`).
+ */
+function lineHardOnly(line: DialogueLineOf, answer: SimpleAnswer | undefined, result: CheckResult): boolean {
+  if (result.verdict !== 'correct') return false;
+  return result.retried === true || (isSayLine(line) && answer?.kind === 'self');
+}
+type DialogueLineOf = Extract<Exercise, { kind: 'dialogue' }>['lines'][number];
 
 function markEvidence(outcomes: Record<ItemId, ItemOutcome>, ids: readonly ItemId[], evidence: Evidence): Record<ItemId, ItemOutcome> {
   if (evidence === 'repetition') return outcomes;
@@ -552,11 +567,12 @@ function recordItems(
     exercise.lines.filter(isUserTaskLine).forEach((line, i) => {
       const lineResult = result.lines![i] ?? result;
       if (lineResult.skipped) return;
+      const lineAnswer = answer.kind === 'dialogue' ? answer.lines[i] : undefined;
       out = markExercise(
         out,
         testedItemsOfDialogueLine(line, ctx.lexicon, ctx),
         [constituentTextOfDialogueLine(line, ctx.addressGender)],
-        lineResult.retried ? { verdict: 'almost' } : lineResult,
+        lineHardOnly(line, lineAnswer, lineResult) ? { verdict: 'almost' } : lineResult,
         ctx,
         undefined,
         LINE_EVIDENCE[line.userTask ?? ''] ?? 'recall',
@@ -738,12 +754,14 @@ function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult,
       const lineResult = result.lines![i] ?? result;
       if (lineResult.skipped) return { verdict: 'correct', userTask: line.userTask!, self: false, items: [], skipped: true };
       const whole = testedItemsOfDialogueLine(line, ctx.lexicon, ctx);
+      const lineAnswer = answer.kind === 'dialogue' ? answer.lines[i] : undefined;
       // A sentence is rarely a lexicon item itself: also keep the items inside it that this miss would put at risk.
-      const credit = constituentCredit([constituentTextOfDialogueLine(line, ctx.addressGender)], lineResult.retried ? { verdict: 'almost' } : lineResult, ctx, whole);
+      const credit = constituentCredit([constituentTextOfDialogueLine(line, ctx.addressGender)], lineHardOnly(line, lineAnswer, lineResult) ? { verdict: 'almost' } : lineResult, ctx, whole);
       return {
         verdict: lineResult.verdict,
         userTask: line.userTask!,
-        self: answer.kind === 'dialogue' && answer.lines[i]?.kind === 'self',
+        self: lineAnswer?.kind === 'self',
+        ...(isSayLine(line) && lineAnswer?.kind === 'typed' ? { typed: true } : {}),
         ...(lineResult.retried ? { retried: true } : {}),
         items: [...new Set([...whole, ...credit.wrong, ...credit.weak])],
       };
@@ -759,6 +777,19 @@ function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult,
  */
 export function requeuesWhenWrong(kind: Exercise['kind']): boolean {
   return kind !== 'match_pairs' && kind !== 'dialogue' && kind !== 'story';
+}
+
+/**
+ * Whether this answer puts the exercise back at the end of the queue: a wrong verdict of a kind that re-queues
+ * (`requeuesWhenWrong`), or a dialogue whose `say` line was missed (ADR 0021 §3): a recall is not fixed in place (the answer
+ * was revealed in the bubble), so the dialogue comes back at the end of the lesson with its `say` lines hidden again.
+ */
+export function requeuesAfter(exercise: Exercise, result: Pick<CheckResult, 'verdict' | 'lines'>): boolean {
+  if (exercise.kind === 'dialogue') {
+    const lines = exercise.lines.filter(isUserTaskLine);
+    return lines.some((line, i) => isSayLine(line) && result.lines?.[i]?.verdict === 'wrong');
+  }
+  return requeuesWhenWrong(exercise.kind) && result.verdict === 'wrong';
 }
 
 /**
@@ -787,7 +818,7 @@ export function submit(
   if (!isGraded(cur.exercise)) throw new Error(`${cur.exercise.kind} is not graded; call advance()`);
 
   const result = checkAnswer(cur.exercise, answer, ctx);
-  const requeue = requeuesWhenWrong(cur.exercise.kind) && result.verdict === 'wrong';
+  const requeue = requeuesAfter(cur.exercise, result);
   const first = cur.attempt === 0;
   // A story is graded per check and a narrated dialogue not at all: neither has a slot verdict in `firstTry`.
   const story = cur.exercise.kind === 'story';
