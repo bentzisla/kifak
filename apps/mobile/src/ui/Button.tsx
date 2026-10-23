@@ -59,6 +59,8 @@ const styles = StyleSheet.create({
   pressable: { position: 'relative', overflow: 'visible' },
   pressableFull: { position: 'relative', overflow: 'visible', width: '100%' },
   // Depth at the bottom (§5); face stays in normal flow so non-fullWidth buttons size to their label.
+  // The pressable reserves the depth edge as bottom padding, so the depth layer fills the rest and follows the face
+  // when a large system font makes the face grow past its minimum height.
   depth: { position: 'absolute', bottom: 0, start: 0, end: 0 },
   faceContainer: {
     overflow: 'hidden',
@@ -66,6 +68,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: space.s5,
+    paddingVertical: space.s2,
   },
   buttonText: {
     ...type.heButton,
@@ -162,7 +165,7 @@ export function Button({
   return (
     <View style={fullWidth ? styles.containerFull : styles.container}>
       <Pressable
-        style={[fullWidth ? styles.pressableFull : styles.pressable, { height: config.height + config.depth }]}
+        style={[fullWidth ? styles.pressableFull : styles.pressable, { paddingBottom: config.depth }]}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={handlePress}
@@ -186,12 +189,12 @@ export function Button({
           />
         )}
         {!disabled && (
-          <View style={[styles.depth, { height: config.height, borderRadius: config.radius, backgroundColor: depthColor }]} />
+          <View style={[styles.depth, { top: config.depth, borderRadius: config.radius, backgroundColor: depthColor }]} />
         )}
 
         {/* Face layer (animates down on press) */}
         <Animated.View
-          style={[styles.faceContainer, { height: config.height, borderRadius: config.radius, backgroundColor: faceColor }, animatedFaceStyle]}
+          style={[styles.faceContainer, { minHeight: config.height, borderRadius: config.radius, backgroundColor: faceColor }, animatedFaceStyle]}
         >
           {loading ? (
             <View style={styles.loadingDots}>
@@ -200,7 +203,7 @@ export function Button({
               <View style={dotStyle} />
             </View>
           ) : (
-            <Text style={[styles.buttonText, { color: textColor }]} allowFontScaling>
+            <Text style={[styles.buttonText, { color: textColor }]} allowFontScaling maxFontSizeMultiplier={1.4}>
               {title}
             </Text>
           )}

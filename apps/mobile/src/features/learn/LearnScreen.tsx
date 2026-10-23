@@ -129,7 +129,7 @@ function LearnHeader() {
           flexDirection: 'row',
           alignItems: 'center',
           gap: theme.space.s2,
-          height: 36,
+          minHeight: 36,
           paddingHorizontal: theme.space.s4,
           borderRadius: theme.radius.pill,
           // A label (no border): only buttons carry an outline (Ben's report 2026-10-21).
@@ -137,7 +137,7 @@ function LearnHeader() {
         }}
       >
         <Icon name="flame" size={18} color="streak" />
-        <AppText variant="heBodyStrong" color="streakText" style={{ fontVariant: ['tabular-nums'] }}>
+        <AppText variant="heBodyStrong" color="streakText" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'] }}>
           {String(streak)}
         </AppText>
       </View>

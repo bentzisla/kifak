@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import type { ColorValue } from 'react-native';
+import { Text, type ColorValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { accountAvailable } from '@/features/account';
 import { AccountIcon } from '@/features/account/AccountIcon';
@@ -15,6 +15,13 @@ const icon = (name: IconName) => ({ color, focused }: { color: ColorValue; focus
 // The Lucide "users" icon is not in the app's icon set yet; the account screens' icon set has it.
 const friendsIcon = ({ color, focused }: { color: ColorValue; focused: boolean }) => (
   <AccountIcon name="friends" size={24} color={String(color)} strokeWidth={focused ? 2.75 : 2} />
+);
+
+// The bar has a fixed height, so the label stops growing at 1.2x the system font size (larger text would be clipped).
+const tabLabel = ({ color, children }: { color: ColorValue; children: string }) => (
+  <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ color: String(color),fontFamily: 'Rubik_500Medium', fontSize: 13, textAlign: 'center' }}>
+    {children}
+  </Text>
 );
 
 export default function TabsLayout() {
@@ -36,7 +43,7 @@ export default function TabsLayout() {
           height: 64 + insets.bottom,
         },
         tabBarLabelPosition: 'below-icon',
-        tabBarLabelStyle: { fontFamily: 'Rubik_500Medium', fontSize: 13 },
+        tabBarLabel: tabLabel,
       }}
     >
       <Tabs.Screen name="learn" options={{ title: 'למידה', tabBarIcon: icon('route'), tabBarButtonTestID: 'tab-learn' }} />
