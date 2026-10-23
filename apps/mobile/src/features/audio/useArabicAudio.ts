@@ -195,7 +195,7 @@ const EARCONS = {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   off: require('../../../assets/sfx/mic-off.wav') as number,
 };
-/** An earcon lasts 180 ms; this caps the wait for its end (a player that never reports it must not hold up the microphone). */
+/** An earcon lasts 110 ms; this caps the wait for its end (a player that never reports it must not hold up the microphone). */
 const EARCON_WAIT_MS = 600;
 
 /**

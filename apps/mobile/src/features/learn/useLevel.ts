@@ -1,9 +1,7 @@
 import { cappedCompletedLessons, catchUpLessons, catchUpLevelCap, levelEstimate, studyPace, type LevelEstimate } from '@app/core';
 import { useMemo } from 'react';
 
-import { getLesson, plannedSections, useAppStore } from '@/data';
-
-const teachesWords = (lessonId: string) => (getLesson(lessonId)?.newItems.length ?? 0) > 0;
+import { plannedSections, useAppStore, wordCatchUpLessons } from '@/data';
 
 /** The level estimate, and how many catch-up lessons that teach words (ADR 0023) are still unplayed. */
 export type LearnerLevel = LevelEstimate & { openCatchUp: number };
@@ -19,7 +17,9 @@ export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
   const path = useAppStore((s) => s.path);
   const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
   const recentXpDays = useAppStore((s) => s.recentXpDays);
+  // Every catch-up lesson is left out of the completed count; only those that teach words hold the level back.
   const open = useMemo(() => catchUpLessons(steps, path.newBefore), [steps, path]);
+  const teaching = useMemo(() => wordCatchUpLessons(steps, path), [steps, path]);
   const completedLessons = useMemo(
     () => steps.slice(0, path.nextIndex).filter((st) => st.kind === 'lesson').length - open.length,
     [steps, path, open],
@@ -33,16 +33,15 @@ export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
     () => ({
       ...levelEstimate({
         sections,
-        // Only a catch-up lesson that teaches words holds the level back (a story lesson added later teaches none).
-        completedLessons: cappedCompletedLessons(sections, completedLessons, catchUpLevelCap(open.filter(teachesWords))),
+        completedLessons: cappedCompletedLessons(sections, completedLessons, catchUpLevelCap(teaching)),
         dailyGoalMinutes: minutes,
         paceMinutesPerDay: paceOverrideMinutes ?? pace.minutesPerDay,
         paceSource: pace.fromHistory ? 'history' : 'goal',
         paceActiveDays: pace.activeDays,
       }),
       completedLessons,
-      openCatchUp: open.filter(teachesWords).length,
+      openCatchUp: teaching.length,
     }),
-    [sections, completedLessons, open, minutes, pace, paceOverrideMinutes],
+    [sections, completedLessons, teaching, minutes, pace, paceOverrideMinutes],
   );
 }

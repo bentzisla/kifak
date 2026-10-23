@@ -43,3 +43,12 @@ export async function catchUpHiddenOn(now: Date): Promise<boolean> {
 export async function hideCatchUpToday(now: Date): Promise<void> {
   await getRepo().setKv(HIDDEN_DAY_KEY, today(now));
 }
+
+/**
+ * The catch-up lessons the Learn card, the "next catch-up lesson" offer and the level count use: those that teach words
+ * (`newItems`), in path order. A lesson added behind the learner that teaches none (the story lessons ADR 0013 added to
+ * U09–U24) stays marked new on the path but is not pushed: the card promises words (Ben, 2026-10-24).
+ */
+export function wordCatchUpLessons(steps: readonly PathStep[], path: PathState): string[] {
+  return catchUpLessons(steps, path.newBefore).filter((id) => (getLesson(id)?.newItems.length ?? 0) > 0);
+}

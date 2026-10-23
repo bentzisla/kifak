@@ -1,8 +1,8 @@
-import { catchUpLessons } from '@app/core';
+import { lessonNameHe, unitIdOfLessonId } from '@app/core';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
-import { catchUpHiddenOn, hideCatchUpToday, useAppStore } from '@/data';
+import { catchUpHiddenOn, getLesson, getUnit, hideCatchUpToday, useAppStore, wordCatchUpLessons } from '@/data';
 import { AppText, Button, Card, Icon, useTheme } from '@/ui';
 
 /** "נוספו 3 שיעורי השלמה": the count in words for one and two, digits from three. */
@@ -12,9 +12,19 @@ export function catchUpHeadline(n: number): string {
   return `נוספו ${n} שיעורי השלמה ליחידות שכבר עברת`;
 }
 
+/** The line under the headline: which lesson the button opens ("הבא: יחידה 7 · ההוא, ההיא ואלה"). */
+export function catchUpNextLine(lessonId: string): string {
+  const unitId = unitIdOfLessonId(lessonId) ?? '';
+  const n = Number(unitId.slice(1));
+  const lesson = getLesson(lessonId);
+  const name = lesson?.titleHe?.trim() || lessonNameHe(lessonId, lesson?.type);
+  return Number.isFinite(n) && n > 0 ? `הבא: יחידה ${n} · ${name}` : `הבא: ${name}`;
+}
+
 /**
- * The catch-up card above Continue (ADR 0023 §3): lessons a content update added behind the learner (`path.newBefore`),
- * played oldest first, one lesson per tap. Never blocks Continue; "לא היום" hides it until tomorrow.
+ * The catch-up card above Continue (ADR 0023 §3): lessons a content update added behind the learner that teach words
+ * (`wordCatchUpLessons`), played in path order, one lesson per tap. Never blocks Continue; "לא היום" hides it until
+ * tomorrow. The end of a catch-up lesson offers the next one (LessonCompleteScreen).
  */
 export function CatchUpCard({ onOpen }: { onOpen: (lessonId: string, index: number) => void }) {
   const { theme } = useTheme();
@@ -22,7 +32,7 @@ export function CatchUpCard({ onOpen }: { onOpen: (lessonId: string, index: numb
   const path = useAppStore((s) => s.path);
   const [hidden, setHidden] = useState<boolean | undefined>(undefined);
 
-  const ids = catchUpLessons(steps, path.newBefore);
+  const ids = wordCatchUpLessons(steps, path);
   useEffect(() => {
     let live = true;
     void catchUpHiddenOn(new Date()).then((h) => live && setHidden(h), () => live && setHidden(false));
@@ -32,8 +42,9 @@ export function CatchUpCard({ onOpen }: { onOpen: (lessonId: string, index: numb
   }, []);
 
   if (ids.length === 0 || hidden !== false) return null;
-  const first = ids[0]!;
-  const index = steps.findIndex((s) => s.kind === 'lesson' && s.lessonId === first);
+  const next = ids[0]!;
+  const index = steps.findIndex((s) => s.kind === 'lesson' && s.lessonId === next);
+  const unitTitle = getUnit(unitIdOfLessonId(next) ?? '')?.titleHe;
 
   const hide = () => {
     setHidden(true);
@@ -47,12 +58,16 @@ export function CatchUpCard({ onOpen }: { onOpen: (lessonId: string, index: numb
         <View style={{ flex: 1, gap: theme.space.s1 }}>
           <AppText variant="heBodyStrong">{catchUpHeadline(ids.length)}</AppText>
           <AppText variant="heSmall" color="textSecondary">
-            שיעורים שנוספו לקורס אחרי שעברת את היחידות האלה, כדי שבכל רמה יהיו לך כל המילים שלה. כל שיעור כ-5 דקות.
+            מילים בסיסיות שהוספנו לקורס, כדי שבכל רמה יהיו לך כל המילים שלה. כל שיעור כ-5 דקות.
+          </AppText>
+          <AppText variant="heSmall" color="text" testID="catch-up-next">
+            {catchUpNextLine(next)}
+            {unitTitle ? ` (${unitTitle})` : ''}
           </AppText>
         </View>
       </View>
       <View style={{ gap: theme.space.s2 }}>
-        <Button testID="catch-up-go" title={ids.length === 1 ? 'לשיעור ההשלמה' : 'לשיעור ההשלמה הראשון'} fullWidth onPress={() => onOpen(first, index)} />
+        <Button testID="catch-up-go" title={ids.length === 1 ? 'לשיעור ההשלמה' : 'לשיעור ההשלמה הבא'} fullWidth onPress={() => onOpen(next, index)} />
         <Button testID="catch-up-later" title="לא היום" variant="ghost" size="sm" fullWidth onPress={hide} />
       </View>
     </Card>
