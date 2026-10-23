@@ -179,8 +179,8 @@ exercises:
     text:
       ar: بدّك إشي؟
       heTranslit: בִּדַּכּ אִשִי?
-    userTask: speak
-    hintHe: שאלו את כרים אם הוא צריך משהו (מדברים עם גבר)
+    userTask: say
+    hintHe: 'אתה צריך משהו?'
   - speaker: karim
     text:
       ar: لأ، شكرا. يلّا، مع السلامة.
