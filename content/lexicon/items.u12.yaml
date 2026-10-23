@@ -218,11 +218,18 @@ items:
   kind: word
   importance: 3
   text:
-    ar: عبريّ
-    heTranslit: עִבְּרִי
+    ar: عبراني
+    heTranslit: עִבְּרַאנִי
   he:
   - עברית
   pos: noun
+  acceptedVariants:
+  - عبريّ
+  - عبري
+  hearAlso:
+  - ar: عبريّ
+    heTranslit: עִבְּרִי
+    region: נשמע גם
   audio: []
   introducedIn: u12.l2
   tags:

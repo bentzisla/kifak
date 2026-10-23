@@ -34,13 +34,13 @@ exercises:
   titleHe: שמות של שפות
   bodyHe: |-
     {ar:عربيّ} פירושה ערבי, וגם השפה ערבית.
-    {ar:عبريّ} (עברי) ו-{ar:إنجليزيّ} (אנגלית) בנויות אותו דבר.
+    {ar:عبراني} (עברית) ו-{ar:إنجليزيّ} (אנגלית) נגמרות גם הן ב-י.
     {ar:بحكي عربيّ شوي} (אני {מדבר|מדברת} קצת ערבית)
   examples:
   - ar: بحكي عربيّ شوي
     heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
-  - ar: بتحكي عبريّ؟
-    heTranslit: בְּתִחְכִּי עִבְּרִי?
+  - ar: بتحكي عبراني؟
+    heTranslit: בְּתִחְכִּי עִבְּרַאנִי?
   - ar: ما بعرف
     heTranslit: מַא בַּעְרֵף
 - kind: tile_build
@@ -49,7 +49,7 @@ exercises:
     ar: بحكي عربيّ.
     heTranslit: בַּחְכִּי עַרַבִּי.
   distractors:
-  - عبريّ
+  - عبراني
   - إنجليزيّ
   - شوي
 - kind: tile_build
@@ -60,7 +60,7 @@ exercises:
   distractors:
   - منيح
   - كتير
-  - عبريّ
+  - عبراني
 - kind: tile_build
   promptHe: אני לא {יודע|יודעת} הרבה
   answer:
@@ -87,8 +87,8 @@ exercises:
       heTranslit: עַרַבִּי
     he: ערבית
   - ar:
-      ar: عبريّ
-      heTranslit: עִבְּרִי
+      ar: عبراني
+      heTranslit: עִבְּרַאנִי
     he: עברית
   - ar:
       ar: إنجليزيّ

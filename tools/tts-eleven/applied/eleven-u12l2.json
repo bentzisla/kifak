@@ -1,0 +1,20 @@
+[
+ {
+  "key": "48c3f4d87e1e3128",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عبراني",
+  "sent": "عبراني"
+ },
+ {
+  "key": "64d391a5ffbf81bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بتحكي عبراني؟",
+  "sent": "بتحكي عبراني؟"
+ }
+]
