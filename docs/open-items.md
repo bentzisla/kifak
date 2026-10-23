@@ -55,20 +55,20 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | Report | Problem | Status |
 |---|---|---|
 | u21.l4 match_pairs (×2) | أروح read as "arwaah". | A2. |
-| u09.l6 warm-up translate_select | The gloss of "הולך" does not fit the sentence. | Fixed in 1.9.31 (ADR 0020: a Hebrew prompt word opens only Arabic of the exercise's own answer). Mark handled once on phones. |
-| u19.l3 / u18.l4 warm-ups (×2) | No gloss on tap in translate/listen exercises. | Fixed in 1.9.31 (ADR 0020: an offered "רמז" that grades `hard`; listen_select can show its text). Mark handled once on phones. |
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
 | u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
-| review type_translit دفتر / type_ar (×2, 1.9.18 Android) | The feedback sheet and the check button stuck mid-screen; "המשך" could not be pressed. | Fixed in 1.9.27 (the sheet's Reanimated `SlideInDown` replaced, as the explanation sheet in f790b1f7; checking closes the keyboard; no keyboard lift during feedback or without a focused field). Mark handled once 1.9.27 is on phones. |
-| /lesson-complete (1.9.24) | "סיום" far below, had to scroll. | Fixed in 1.9.27 (fixed bottom bar on every result variant). Mark handled once on phones. |
-| /lesson-complete words list (1.9.18) | Huge white space in the first row of the new words. | Fixed in 1.9.27 (a grammar paradigm took the row's whole width; Arabic now at most 60% and wraps). Mark handled once on phones. |
-| u22.l6 story (1.9.16 Android) | Story text aligned left. | Fixed in 1.9.27 (`textAlign: 'right'` is drawn left under RTL on Android; `textAlignStart` in story, dialogue, ArabicBlock, WordGloss). Mark handled once on phones. |
-| u24.l5 dialogue (1.9.29, stuck) | "What I say jumps to the next message without waiting for me to press continue." | Fixed in 1.9.44: after "I can't speak now" a learner speak line moved on by itself after 300 ms (and every later one in that dialogue); it now shows its text marked "דילגתם על הדיבור" and waits for "הבא" (`e2e:dialogue-skip`). Mark handled once on phones. |
-| u24.l4 speak (1.9.29) | "Why is something written, and why is it not what I have to say?" ("שאלו גבר מה קרה לו" over شو صار معك؟). | Fixed in 1.9.44: every `speak` prompt in reported speech (50) now reads "<instruction>: <the shown sentence's meaning>" ("שאלו גבר: מה קרה לך?"); a validator error keeps it so. Mark handled once on phones. |
-| u23.l6 speak_respond (1.9.29) | No way to start the answer to the closing question without looking. | Fixed in 1.9.44: all 16 story questions (u09–u24) ask one direct question with the start of the answer in Hebrew ("ענו במשפט אחד: למה כרים איחר? (כי…)") and expect one short sentence. Native check N6, audio A5. Mark handled once on phones. |
-| u24.l1 warm-up fill_gap (u21.l4, several_correct) | أزغر / أكبر / أحلى for "…وأختي ___ من أخوي". | The meaning ("…ואחותי קטנה מאחי") is shown in warm-ups too and allows only أزغر. Found and fixed in 1.9.44: with transliteration on, every fill_gap printed the whole sentence's transliteration, answer included; the gap is now blank there too. Ask Ben what read as a second answer if it recurs. |
-| u24.l5 type_ar (1.9.29) | صارت تعبان بعد الشغل marked wrong. | Right to be wrong (صارت is "she became"). Class fixed in 1.9.44: a translation without a redundant subject pronoun before a marked verb (صرت تعبان بعد الشغل) is now accepted, exactly. Mark handled once on phones. |
-| u24.l4 warm-up say_he_to_ar (1.9.29, none_correct) | "לא כואב לי" with ما بوجعني / ما بتوجعني. | Found and fixed in 1.9.44: the generated review expected both forms of the chunk ("ما بوجعني / ما بتوجعني", 4 words), so either right answer alone was wrong; an answer written "A / B" now accepts A or B (16 such chunks: c.shu_hada, c.meen_hada, c.fiha, c.3aleeh, c.ilo, c.ma_booja3ni, c.3ind_doktor, c.darast, c.li3ibt, c.fataht, c.sabht, c.shribt, c.smi3t, c.haka, c.nimt, c.surt). In 1.9.50 generated reviews of these chunks ask for one form with its own Hebrew ("נהייתי" → صرت, not "נהייתי / הוא נהיה"). Which forms to accept: native check N5. Mark handled once on phones. |
+| review speak_respond (1.9.58, unclear) | No note; the question was أنا مريض. كنت في المستشفى. | Not triaged yet. |
+| u25.l5 tile_build #5 (×2, 1.9.55, unclear) | No note; "אפשר את החשבון, בבקשה? (מדברים עם גבר…)". | Not triaged yet. |
+| u25.l5 listen_type #9 (1.9.55, marked_wrong) | الله يخلّيك typed and marked wrong. | Not triaged yet. |
+| u25.l4 type_ar #16 (1.9.52) | "Why is زمان اشتغلت هون not accepted?" for "פעם עבדתי כאן". | Not triaged yet. |
+| u25.l2 what_would_you_say #7 (1.9.49) | Suggestion: prefix a literal translation with "מילולית:". | Not triaged yet. |
+| u25.l1 warm-up translate_select (1.9.40, display) | The "short review" and "previous card" labels look the same. | Not triaged yet. |
+| /words (1.9.49, display) | The filters are not clear. | Not triaged yet. |
+| u24.l5 dialogue #10 (1.9.29) | The text says شو قال but the clip ends with الدكتور. | Not triaged yet. |
+| u24.l2 tip_card (1.9.29) | Suggestion: new words in another colour. | Not triaged yet. |
+| review type_ar (1.9.18, marked_wrong) | رح أجي for "אני אבוא" marked wrong. | Not triaged yet. |
+| u23.l1 warm-up listen_select (1.9.18, audio) | ناوي أروح sounds MSA. | Not triaged yet; with A2 (أروح). |
+| u22.l5 type_ar #11 (1.9.16, marked_wrong) | The learner's word order for "פעם היו כאן הרבה אנשים". | Native check N4. |
 
 ## 5. Proposed improvements (not started)
 
