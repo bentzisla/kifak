@@ -112,11 +112,11 @@ items:
   importance: 2
   text:
     ar: من وين إنتَ؟ / من وين إنتِ؟
-    heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
+    heTranslit: מִן וֵין אִנְתֶה? / מִן וֵין אִנְתִ?
     byGender:
       m:
         ar: من وين إنتَ؟
-        heTranslit: מִן וֵין אִנְתַ?
+        heTranslit: מִן וֵין אִנְתֶה?
       f:
         ar: من وين إنتِ؟
         heTranslit: מִן וֵין אִנְתִ?
@@ -128,7 +128,7 @@ items:
     note: בעיתונים ובכתב
   hearAlso:
   - ar: منين إنتَ؟
-    heTranslit: מִנֵּין אִנְתַ?
+    heTranslit: מִנֵּין אִנְתֶה?
     region: צפון/גליל, לבנון — "מאיפה אתה?"
   audio:
   - voiceId: samira

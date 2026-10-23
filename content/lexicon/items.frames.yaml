@@ -50,11 +50,11 @@ items:
   importance: 1
   text:
     ar: ___، وإنتَ؟ / وإنتِ؟
-    heTranslit: ___, וּאִנְתַ? / וּאִנְתִ?
+    heTranslit: ___, וּאִנְתֶה? / וּאִנְתִ?
     byGender:
       m:
         ar: ___، وإنتَ؟
-        heTranslit: ___, וּאִנְתַ?
+        heTranslit: ___, וּאִנְתֶה?
       f:
         ar: ___، وإنتِ؟
         heTranslit: ___, וּאִנְתִ?
