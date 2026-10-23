@@ -6,6 +6,8 @@ const hePunct = /[.,!?:·]/g;
 const arPunct = /[.,!?:؟،·]/g;
 // heTranslit word ending in e: segol or tsere (docs/04 §4), then any other marks (a dagesh in NFC order), then ה.
 const endsInE = /[ֵֶ][ְ-ׇ]*ה$/;
+const endsInIk = /ִּ?כּ?$|ִּכּ?$/;
+const harakat = /[ً-ْ]/g;
 
 // Words line up by position when both sides have the same number of words and every Arabic word ending in ة sits
 // opposite a heTranslit word ending in ה (-a/-e) or ת (construct): an offset pairing breaks that somewhere.
@@ -42,6 +44,13 @@ export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, respell =
       let out = w;
       if (qaf && out.includes('ق') && !heWord.includes('ק')) out = out.replaceAll('ق', 'أ');
       if (imala && bare.endsWith('ة') && endsInE.test(heWord)) out = out.replace(/ة(?=[.,!?:؟،·]*$)/, 'ِهْ');
+      // -ik, the 2nd person feminine after a consonant (heTranslit ends in hiriq + kaf with no vowel of its own: מַעִכּ):
+      // v4 reads a final كِ as -aki and a bare ك as -ak, so send the kasra on the letter before the ك and none on the ك
+      // (معكِ → معِك, رأيكِ → رأيِك, أكلك → أكلِك). -ki after a long vowel (يعطيكِ, יַעְטִיכִּ) has the hiriq after the kaf.
+      if (bare.replace(harakat, '').endsWith('ك') && endsInIk.test(heWord)) {
+        out = out.replace(/([^\sً-ْ])([ً-ْ]*)كِ?(?=[.,!?:؟،·]*$)/, (m, c, marks) =>
+          marks.includes('ِ') ? `${c}${marks}ك` : `${c}${marks.replace(/[َُْ]/g, '')}ِك`);
+      }
       return out;
     })
     .join('');

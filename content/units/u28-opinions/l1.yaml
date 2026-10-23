@@ -1,0 +1,136 @@
+id: u28.l1
+type: intro
+newItems:
+- c.shu_ra2yak
+- c.bra2yi
+- f.bfakker_innu_X
+- w.fikra
+- w.film
+- c.ma3ak_ha2
+- w.sahh
+reviewItems:
+- c.tislam_iidak
+- w.helw
+- w.zaaki
+- w.mneeh
+- w.akel
+- w.matam
+- w.ghali
+- w.rakhees
+- w.kteer
+- c.mish_ghali
+exercises:
+- kind: intro_card
+  item: c.shu_ra2yak
+- kind: intro_card
+  item: c.bra2yi
+- kind: tip_card
+  titleHe: מה דעתך?
+  bodyHe: |-
+    כששואלים לדעתך אומרים {ar:شو رأيك؟} ("מה דעתך?"), ולאישה {ar:شو رأيكِ؟}.
+    עונים ב-{ar:برأيي} ("לדעתי").
+    {ar:برأيي، الفيلم حلو} פירושו "לדעתי, הסרט טוב".
+  examples:
+  - ar: شو رأيك؟
+    heTranslit: שוּ רַאְיַכּ?
+  - ar: برأيي، الأكل زاكي كتير.
+    heTranslit: בְּרַאְיִי, אִלְאַכֶל זַאכִּי כְּתִיר.
+- kind: listen_select
+  prompt: c.bra2yi
+  options:
+  - אולי
+  - לדעתי
+  - בבקשה
+  - לדעתך
+  answer: 1
+- kind: intro_card
+  item: f.bfakker_innu_X
+- kind: tip_card
+  titleHe: ש- = {ar:إنّو}
+  bodyHe: |-
+    בעברית אומרים "אני חושב ש...".
+    בערבית אומרים {ar:بفكّر إنّو...}
+    {ar:إنّو} היא ה"ש-", והיא מילה נפרדת.
+    גם אישה אומרת {ar:بفكّر}: צורת ה"אני" לא משתנה.
+  examples:
+  - ar: بفكّر إنّو الفيلم حلو.
+    heTranslit: בְּפַכֵּר אִנּוּ אִלְפִילְם חִלוּ.
+- kind: intro_card
+  item: w.fikra
+- kind: intro_card
+  item: w.film
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: شو رأيك؟
+      heTranslit: שוּ רַאְיַכּ?
+    he: מה דעתך?
+  - ar:
+      ar: برأيي
+      heTranslit: בְּרַאְיִי
+    he: לדעתי
+  - ar:
+      ar: فكرة
+      heTranslit: פִכְּרַה
+    he: רעיון
+  - ar:
+      ar: فيلم
+      heTranslit: פִילְם
+    he: סרט
+  - ar:
+      ar: بفكّر إنّو
+      heTranslit: בְּפַכֵּר אִנּוּ
+    he: אני חושב ש־
+- kind: tile_build
+  promptHe: אני {חושב|חושבת} שהסרט טוב מאוד
+  answer:
+    ar: بفكّر إنّو الفيلم منيح كتير.
+    heTranslit: בְּפַכֵּר אִנּוּ אִלְפִילְם מְנִיח כְּתִיר.
+  alsoAccept:
+  - ar: بفكّر إنّو الفيلم كتير منيح.
+    heTranslit: בְּפַכֵּר אִנּוּ אִלְפִילְם כְּתִיר מְנִיח.
+  distractors:
+  - مش
+  - رح
+  - مبارح
+- kind: intro_card
+  item: c.ma3ak_ha2
+- kind: intro_card
+  item: w.sahh
+- kind: what_would_you_say
+  situationHe: כרים אומר שהקפה במסעדה יקר מאוד. {אתה מסכים|את מסכימה} איתו. מה {תגיד|תגידי} לו?
+  options:
+  - ar: صح، معكِ حق.
+    heTranslit: צַח, מַעִכּ חַא.
+  - ar: صح، معك حق.
+    heTranslit: צַח, מַעַכּ חַא.
+  - ar: برأيي، رخيص.
+    heTranslit: בְּרַאְיִי, רְח'ִיץ.
+  answer: 1
+  explainHe: מדברים עם גבר, ולכן אומרים {ar:معك حق}. לאישה אומרים {ar:معكِ حق}.
+- kind: translate_select
+  promptHe: לדעתי, זה רעיון טוב.
+  options:
+  - ar: شو رأيك؟ فكرة حلوة؟
+    heTranslit: שוּ רַאְיַכּ? פִכְּרַה חִלְוֶה?
+  - ar: برأيي، الفيلم مش حلو.
+    heTranslit: בְּרַאְיִי, אִלְפִילְם מִש חִלוּ.
+  - ar: برأيي، هاي فكرة حلوة.
+    heTranslit: בְּרַאְיִי, הַאי פִכְּרַה חִלְוֶה.
+  - ar: بفكّر إنّو الأكل زاكي.
+    heTranslit: בְּפַכֵּר אִנּוּ אִלְאַכֶל זַאכִּי.
+  answer: 2
+  explainHe: "{ar:فكرة} היא נקבה, ולכן {ar:هاي فكرة حلوة}."
+- kind: say_he_to_ar
+  promptHe: תודה על האוכל! הוא טעים מאוד (אומרים לאישה שבישלה)
+  target:
+    ar: يسلمو إيديكِ! الأكل زاكي كتير.
+    heTranslit: יִסְלַמוּ אִידֵיכִּ! אִלְאַכֶל זַאכִּי כְּתִיר.
+  alsoAccept:
+  - ar: الأكل زاكي كتير، يسلمو إيديكِ!
+    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר, יִסְלַמוּ אִידֵיכִּ!
+- kind: speak
+  target:
+    ar: برأيي، الفيلم حلو كتير.
+    heTranslit: בְּרַאְיִי, אִלְפִילְם חִלוּ כְּתִיר.
+  promptHe: "אמרו בקול: לדעתי, הסרט ממש טוב."

@@ -45,3 +45,15 @@ test('another field is sent as is', () => {
 test('an arrow is sent as a comma', () => {
   assert.equal(text('كبير ← أكبر', 'כְּבִיר ← אַכְבַּר'), 'كبير ، أكبر');
 });
+
+test('-ik after a consonant moves the kasra before the ك (u28, Ben 2026-10-23)', () => {
+  assert.equal(text('معكِ حق', 'מַעִכּ חַא'), 'معِك حأ');
+  assert.equal(text('شو رأيكِ؟', 'שוּ רַאְיִכּ?'), 'شو رأيِك؟');
+  assert.equal(text('أكلك أحلى أكل!', 'אַכְּלִכּ אַחְלַא אַכֶל!'), 'أكلِك أحلى أكل!');
+  assert.equal(text('ولا يهمِّك.', 'וַלַא יְהִמִּכּ.'), 'ولا يهمِّك.');
+});
+
+test('-ik leaves -ki after a long vowel and the masculine -ak alone', () => {
+  assert.equal(text('يعطيكِ العافية', 'יַעְטִיכִּ אִלְעַאפְיֶה'), 'يعطيكِ العافيِهْ');
+  assert.equal(text('معك حق', 'מַעַכּ חַא'), 'معك حأ');
+});
