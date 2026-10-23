@@ -88,8 +88,8 @@ exercises:
           ar: تفضّلي. بدِّك شي كمان؟
           heTranslit: תְפַצַּ'לִי. בִּדִּכּ שִי כַּמַאן?
   - speaker: user
-    userTask: speak
-    hintHe: "{בקש|בקשי} חצי קילו מלפפונים ו{שאל|שאלי} כמה הקילו"
+    userTask: say
+    hintHe: 'חצי קילו מלפפונים. כמה הקילו?'
     text:
       ar: نص كيلو خيار. قدّيش الكيلو؟
       heTranslit: נֻצּ כִּילוֹ חִ'יַאר. אַדֵּיש אִלְכִּילוֹ?
@@ -98,8 +98,8 @@ exercises:
       ar: الخيار عشرة شيكل.
       heTranslit: אִלְחִ'יַאר עַשְׁרַה שֵיכֶּל.
   - speaker: user
-    userTask: speak
-    hintHe: "{אמור|אמרי} שזה יקר ו{שאל|שאלי} אם יש יותר זול"
+    userTask: say
+    hintHe: 'יקר! יש יותר זול?'
     text:
       ar: غالي! في أرخص؟
       heTranslit: ע'ַאלִי! פִי אַרְחַ'צ?

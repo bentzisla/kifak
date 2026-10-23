@@ -826,6 +826,50 @@ const l3 = (says) => mutated((edit, tmp) => {
 check('l3 needs two: one is an error, two pass', coverage(l3(1)).some((w) => /l3\.yaml/.test(w.file) && /at least 2 from l3/.test(w.message)) && !coverage(l3(2)).some((w) => /l3\.yaml/.test(w.file)), JSON.stringify(coverage(l3(1))));
 check('a story lesson is exempt from coverage', coverage(mutated((edit) => edit(L2, (d) => { d.type = 'story'; dropSay(d); }))).every((w) => w.file !== L2));
 
+console.log('ADR 0021: dialogue say lines');
+const DLG_AT = 9; // the dialogue of the fixture's l2
+const sayLine = (extra = {}) => ({ speaker: 'user', text: MARHABA, userTask: 'say', hintHe: 'שלום!', ...extra });
+/** Replace the learner speak line of l2's dialogue (line 1) with a say line; `at` moves the dialogue in the lesson. */
+const sayLineAt = (extra, at = DLG_AT, fix = () => {}) => mutated((edit) => edit(L2, (d) => {
+  const dlg = d.exercises[DLG_AT];
+  dlg.lines[1] = sayLine(extra);
+  fix(dlg);
+  if (at !== DLG_AT) { d.exercises.splice(DLG_AT, 1); d.exercises.splice(at, 0, dlg); }
+}));
+const LINE_TAUGHT = /a dialogue "say" line recalls/;
+const okLine = sayLineAt({});
+check('a say line on an item of an earlier lesson passes', okLine.code === 0, JSON.stringify(okLine.json.errors));
+check('a missing hintHe is an error', hasErr(sayLineAt({ hintHe: undefined }), /a "say" line needs a non-empty hintHe/));
+check('an empty hintHe is an error', hasErr(sayLineAt({ hintHe: ' ' }), /a "say" line needs a non-empty hintHe/));
+for (const word of ['אמרו', 'שאלו', 'ענו', 'תגידו']) check(`hintHe starting with "${word}" is an error`, hasErr(sayLineAt({ hintHe: `${word}: שלום` }), /must not start with/));
+check('hintHe that only contains such a word later passes', sayLineAt({ hintHe: 'מה ענו לך?' }).code === 0);
+check('a word that is not taught is an error', hasErr(sayLineAt({ text: { ar: 'زرقطيس', heTranslit: 'זַרַקְטִיס' } }), LINE_TAUGHT));
+check('an item of this lesson whose intro_card is 2 exercises behind is an error', hasErr(sayLineAt({ text: SALAM }, 2), LINE_TAUGHT));
+check('... at 3 exercises behind it is taught', !hasErr(sayLineAt({ text: SALAM }, 3), LINE_TAUGHT), JSON.stringify(sayLineAt({ text: SALAM }, 3).json.errors));
+check('an alsoAccept is held to the same rule', hasErr(sayLineAt({ alsoAccept: [{ ar: 'زرقطيس', heTranslit: 'זַרַקְטִיס' }] }), LINE_TAUGHT));
+check('a taught alsoAccept passes', sayLineAt({ alsoAccept: [SALAM] }).code === 0);
+check('an alsoAccept without heTranslit is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'السلام' }] }), /missing heTranslit/));
+check('MSA in an alsoAccept is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'ماذا', heTranslit: 'מַאדַא' }] }), /MSA blocklist hit: "ماذا"/));
+check('alsoAccept on a speak line is an error', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })), /alsoAccept is only for a userTask "say" line/));
+check('a say task on a character line is an error', hasErr(sayLineAt({ speaker: 'sara' }), /only for a learner line/));
+const lineGenderWarn = (r) => r.json.warnings.filter((w) => /line has byGender but hintHe has no \{m\|f\} markup/.test(w.message));
+check('byGender text without {m|f} in hintHe warns (exit 0)', lineGenderWarn(sayLineAt({ text: genderedTarget })).length === 1 && sayLineAt({ text: genderedTarget }).code === 0);
+check('byGender text with {m|f} in hintHe does not warn', lineGenderWarn(sayLineAt({ text: genderedTarget, hintHe: '{תגיד|תגידי} שלום' })).length === 0);
+const cpSay = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => {
+  d.checkpoint = { promptHe: 'שיחה', rubricHe: ['א'], turns: [{ speaker: 'sara', text: SALAM }, sayLine()] };
+}));
+check('a say line in a checkpoint is an error', hasErr(cpSay, /not allowed in a checkpoint/), JSON.stringify(cpSay.json.errors));
+const lineCoverage = (r) => r.json.warnings.filter((w) => /ADR 0021 §4/.test(w.message));
+const l3dlg = (userTask, extra = {}) => mutated((edit, tmp) => {
+  edit('units/u01-test/unit.yaml', (d) => { d.lessons.push('l3'); });
+  const exercises = Array.from({ length: 11 }, (_, i) => (i < 2 ? sayEx() : { kind: 'read_select', prompt: SALAM, options: ['a', 'b'], answer: 0 }));
+  exercises.push({ kind: 'dialogue', lines: [{ speaker: 'sara', text: SALAM }, { speaker: 'user', text: MARHABA, userTask, ...extra }] });
+  writeY(tmp, 'units/u01-test/l3.yaml', { id: 'u01.l3', type: 'frame', newItems: [], reviewItems: ['w.salam'], exercises });
+});
+check('coverage: an l3 dialogue speak line made of earlier items and no say line warns', lineCoverage(l3dlg('speak')).length === 1 && lineCoverage(l3dlg('speak'))[0].file.endsWith('l3.yaml'), JSON.stringify(lineCoverage(l3dlg('speak'))));
+check('coverage: the same lesson with a say line does not warn', lineCoverage(l3dlg('say', { hintHe: 'שלום!' })).length === 0 && !hasErr(l3dlg('say', { hintHe: 'שלום!' }), /"say"/), JSON.stringify(l3dlg('say', { hintHe: 'שלום!' }).json.errors));
+check('coverage: l2 never warns', lineCoverage(v).length === 0);
+
 console.log('ADR 0018 §4: remedyFor on tip_card / grammar_tip');
 const remedy = (remedyFor, kind = 'tip_card') => mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind, titleHe: 'טיפ', bodyHe: 'גוף', remedyFor }); }));
 const okRemedy = remedy({ items: ['w.salam'], mistakes: ['gender', 'order'] });

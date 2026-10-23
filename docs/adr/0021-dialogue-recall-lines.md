@@ -1,6 +1,6 @@
 # ADR 0021 · Dialogue recall lines: the learner's turn shows only the Hebrew meaning
 
-- Status: **accepted** (2026-10-23, Ben). Closes open item P6, the follow-up ADR 0017 decision 6 promised. Ben rejected postponing it (2026-10-23) and asked for the ADR and the build now.
+- Status: **accepted** (2026-10-23, Ben). Closes open item P6, the follow-up ADR 0017 decision 6 promised. Ben rejected postponing it (2026-10-23) and asked for the ADR and the build now. **Built 2026-10-23:** schema 6 (the version was already 5 for `Unit.characterVoices`, so §6's "4 → 5" became 5 → 6), core `requeuesAfter`, the player's say bubble, 41 lines converted (at most two per dialogue, see §5).
 - Amends, once accepted: [docs/05-content-schema.md](../05-content-schema.md) §2 (`DialogueLine.userTask` gains `"say"`) and §3 (its validator rules); [ADR 0014](0014-story-player.md) only in that a dialogue may now hide a learner line. **Not** amended: ADR 0017's grading of `say_he_to_ar` (reused as it is), ADR 0004 (the device recognizer), ADR 0003 §2 ("I said it right" always remains), ≤ 7 new items per lesson, the 2-speaker cap of a dialogue.
 
 ## Context

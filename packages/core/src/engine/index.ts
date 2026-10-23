@@ -7,4 +7,4 @@ export * from './finish';
 export * from './checkpoint';
 export * from './gate';
 export * from './mistakes';
-export { sayHeToArAsTypeAr } from './say-he-to-ar';
+export { sayHeToArAsTypeAr, sayLineExercise } from './say-he-to-ar';

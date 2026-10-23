@@ -28,6 +28,11 @@ describe('a dialogue line is answered until it is right', () => {
     expect(judgeLineAttempt({ hasFirst: true, verdict: 'correct', skipped: false })).toEqual({ recordAsAnswer: false, resolves: true });
   });
 
+  it('a say line (recall) is done after its one answer, even a wrong one (ADR 0021)', () => {
+    expect(judgeLineAttempt({ hasFirst: false, verdict: 'wrong', skipped: false, recall: true })).toEqual({ recordAsAnswer: true, resolves: true });
+    expect(judgeLineAttempt({ hasFirst: false, verdict: 'correct', skipped: false, recall: true })).toEqual({ recordAsAnswer: true, resolves: true });
+  });
+
   it('almost resolves the line, and a skipped line is done at once', () => {
     expect(judgeLineAttempt({ hasFirst: false, verdict: 'almost', skipped: false }).resolves).toBe(true);
     expect(judgeLineAttempt({ hasFirst: false, verdict: 'wrong', skipped: true }).resolves).toBe(true);
