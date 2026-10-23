@@ -114,7 +114,7 @@ export function ProfileScreen() {
             stats={[
               { value: String(lessons), label: 'שיעורים', icon: 'book' },
               { value: String(totalXp), label: 'סה״כ XP', icon: 'star', color: 'xpText' },
-              { value: String(longest), label: 'הרצף הארוך ביותר', icon: 'trophy', color: 'streakText' },
+              { value: String(longest), label: 'שיא רצף', icon: 'trophy', color: 'streakText' },
             ]}
           />
         </Card>
