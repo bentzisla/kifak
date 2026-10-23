@@ -60,8 +60,8 @@ exercises:
   examples:
   - ar: أنا حكيت عربيّ.
     heTranslit: אַנַא חַכֵּית עַרַבִּי.
-  - ar: جودي حكت عبريّ.
-    heTranslit: ג'וּדִי חַכַּת עִבְּרִי.
+  - ar: جودي حكت عبراني.
+    heTranslit: ג'וּדִי חַכַּת עִבְּרַאנִי.
 - kind: listen_select
   prompt: c.aalet
   options:
@@ -91,8 +91,8 @@ exercises:
 - kind: tile_build
   promptHe: ג'ודי דיברה עברית
   answer:
-    ar: جودي حكت عبريّ
-    heTranslit: ג'וּדִי חַכַּת עִבְּרִי
+    ar: جودي حكت عبراني
+    heTranslit: ג'וּדִי חַכַּת עִבְּרַאנִי
   distractors:
   - حكيت
   - قالت
@@ -103,7 +103,7 @@ exercises:
     ar: أنا حكيت عربيّ
     heTranslit: אַנַא חַכֵּית עַרַבִּי
   distractors:
-  - عبريّ
+  - عبراني
   - قلت
   - شفت
 - kind: speak
