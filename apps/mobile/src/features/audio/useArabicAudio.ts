@@ -37,10 +37,15 @@ export type AudioTarget = ArText | string;
 
 export interface PlayOptions {
   slow?: boolean;
-  /** Gender of the character speaking (dialogue lines): picks that character's Azure voice. Omit for everything else. */
+  /**
+   * Gender of the character speaking (dialogue lines): picks that character's voice. Omit for everything else. Dialogues
+   * and stories pass what core `lineVoices` gives a speaker (this, `dialogueJiimVoice`, `characterId`).
+   */
   speakerGender?: 'm' | 'f';
   /** The character has a line with ج elsewhere in this dialogue: all his lines use the same (Rami) voice. */
   dialogueJiimVoice?: boolean;
+  /** In a `characterVoices` unit (ADR 0015 §1a): the speaker's id, so the clip is that character's own (`char:<id>` key). */
+  characterId?: string;
   /** Called once when this clip is over: `finished` false when it was cut off (another clip, a stop), true otherwise (also with no clip). */
   onEnd?: (finished: boolean) => void;
 }
@@ -193,9 +198,10 @@ function playBundled(
   slow: boolean,
   speakerGender: 'm' | 'f' | undefined,
   dialogueJiimVoice: boolean,
+  characterId: string | undefined,
   hooks: ClipHooks,
 ): 'downloaded' | 'bundled' | undefined {
-  const key = ttsClipFor(source, gender, speakerGender, dialogueJiimVoice).key;
+  const key = ttsClipFor(source, gender, speakerGender, dialogueJiimVoice, characterId).key;
   const candidates: { via: 'downloaded' | 'bundled'; asset: string | number }[] = [];
   const downloaded = localClipUri(key);
   if (downloaded !== undefined) candidates.push({ via: 'downloaded', asset: downloaded });
@@ -228,7 +234,7 @@ function playClip(
 ): void {
   stopSpeech();
   const slow = opts.slow ?? false;
-  const via = playBundled(resolved.source, gender, slow, opts.speakerGender, opts.dialogueJiimVoice ?? false, hooks);
+  const via = playBundled(resolved.source, gender, slow, opts.speakerGender, opts.dialogueJiimVoice ?? false, opts.characterId, hooks);
   if (via) return trace(resolved.text, via);
   trace(resolved.text, 'none');
   hooks.onEnd(true);

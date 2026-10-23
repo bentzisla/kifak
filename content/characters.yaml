@@ -59,3 +59,15 @@ characters:
   gender: f
   voiceId: dr_nadia
   descriptionHe: רופאה בבית חולים בחיפה, בת 45. בריאות, עבודה ונימוס.
+- id: majd
+  nameAr: مجد
+  nameHe: מג'ד
+  gender: m
+  voiceId: majd
+  descriptionHe: נער בן 17 מנצרת, בן הדוד של סמירה. סלנג, רשתות וים.
+- id: rana
+  nameAr: رنا
+  nameHe: רנא
+  gender: f
+  voiceId: rana
+  descriptionHe: מנהלת הצוות של כרים בחברת ההייטק בחיפה, בת 38. עבודה, ישיבות ומשוב.

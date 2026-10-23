@@ -30,7 +30,7 @@ Not changed: she writes ض as ד' / צ'; the course keeps צ' (docs/04 §4, Ben 
 
 **"You" to a man (1.9.60).** She writes and says إنتِ (inti) for אתה as well as את; this is not a slip, but she lives in the Galilee, and the merger is reported only there (grammars of Palestinian give inta / inte for a man and inti for a woman, inte in the cities and the West Bank). Ben 2026-10-23: if inti for both is Galilean only, a man gets inte and a woman inti. So the course keeps the spelling إنتَ for a man (the e of inte is the a of inta), transliterated **אִנְתֶה** (was אִנְתַ) in every u01-u25 line, with ElevenLabs takes Ben picked; `w.inta` lists inta (אִנְתַ) and inti for a man (Galilee) as hear-also, and every answer list still accepts both. `tools/translit` reads إنتَ / وإنتَ as אנתה (`SPOKEN_FORMS_VOWELLED`), and `tools/tts-eleven/respell.json` sends إنتَ as إنْتِهْ.
 
-Still open: for open-items N7 (تسلم إيدك or يسلمو إيديك), she gives **يسلمو إيديك / يسلمو إيديكِ** (also يسلّم إيديك) and never تسلم إيدك.
+Decided (Ben, 2026-10-23, formerly open item N7): the course teaches **يسلمو إيديك / يسلمو إيديكِ** (frame يسلمو إيدين ___), as she says; تسلم إيدك stays accepted and hear-also.
 
 ## New material for later units (not in u01-u25)
 

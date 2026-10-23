@@ -9,7 +9,7 @@ import type { CourseBundle } from '@app/content-schema';
  */
 
 /** The `schemaVersion` of the manifest (shape of the `CourseBundle` inside the packs) this app understands. */
-export const SUPPORTED_SCHEMA_VERSION = 4;
+export const SUPPORTED_SCHEMA_VERSION = 5; // 5: Unit.characterVoices (ADR 0015 §1a)
 /** The `packVersion` (pack file wrappers and manifest) this app understands. */
 export const SUPPORTED_PACK_VERSION = 1;
 

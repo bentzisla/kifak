@@ -1,16 +1,15 @@
 import {
   checkAnswer,
-  dialogueJiimSpeakers,
   heG,
+  lineVoices,
   storyBuildTiles,
   storyReplyOptions,
-  storyVoiceGender,
   type SimpleAnswer,
 } from '@app/core';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { course, lexicon } from '@/data';
+import { characterVoicesOf, course, lexicon } from '@/data';
 import { useArabicAudio } from '@/features/audio';
 import { AppText, Button, space, useTheme } from '@/ui';
 
@@ -45,7 +44,7 @@ type Line = ExerciseProps<'story'>['exercise']['lines'][number];
  * A wrong answer never restarts the story: the check stays open and is answered again right there (a `build` also offers
  * "הצגת התשובה"), and the story goes on from that point.
  */
-export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraProgress, setFooter, scrollToEnd, skipListening, onCantListen }: ExerciseProps<'story'>) {
+export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraProgress, setFooter, scrollToEnd, skipListening, onCantListen, lessonId }: ExerciseProps<'story'>) {
   const { theme } = useTheme();
   const c = theme.colors;
   const { play, stop, playing } = useArabicAudio();
@@ -71,9 +70,14 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const g = characterOf(speaker)?.gender;
     return g === 'm' || g === 'f' ? g : undefined;
   };
-  const voiceOf = (speaker: string) => storyVoiceGender(lines, speaker, genderOf);
-  const jiimSpeakers = useMemo(() => dialogueJiimSpeakers(lines, voiceOf, gender), [lines, gender]); // eslint-disable-line react-hooks/exhaustive-deps
-  const lineAudio = (speaker: string) => ({ speakerGender: voiceOf(speaker), dialogueJiimVoice: jiimSpeakers.has(speaker) });
+  // The voice of each speaker (core `lineVoices`, the same rule as the audio manifest): the narrator by ADR 0014 §4, or each
+  // character and the narrator with its own voice in a `characterVoices` unit (ADR 0015 §1a).
+  const characterVoices = characterVoicesOf(lessonId);
+  const lineAudio = useMemo(
+    () => lineVoices(lines, genderOf, gender, { story: true, characterVoices }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lines, gender, characterVoices],
+  );
 
   // The two characters, in order of appearance: each has a colour of its own (neither is "you").
   const cast = useMemo<StoryCast[]>(() => {
