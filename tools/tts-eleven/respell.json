@@ -274,5 +274,12 @@
   "heTranslit": "צַחְתִכּ",
   "send": "صَحْتِكْ",
   "note": "your (f) health; plain and صَحْتِك gave the m form ṣaḥtak (u25, 2026-10-20)."
+ },
+ {
+  "ar": "سنة",
+  "heTranslit": "סִנֶה",
+  "send": "سِنِهْ",
+  "note": "year, sine (teacher 2026-10-23). Plain سنة with --imala went out as سنِهْ, no vowel on the س (u22).",
+  "heard": false
  }
 ]
