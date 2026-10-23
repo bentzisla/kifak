@@ -144,11 +144,11 @@ exercises:
   - kind: speak_respond
     questionAudio:
       ar: إنتَ متجوّز؟ / إنتِ متجوّزة؟
-      heTranslit: אִנְתַ מִתְג'ַוֵּז? / אִנְתִ מִתְג'ַוְּזֶה?
+      heTranslit: אִנְתֶה מִתְג'ַוֵּז? / אִנְתִ מִתְג'ַוְּזֶה?
       byGender:
         m:
           ar: إنتَ متجوّز؟
-          heTranslit: אִנְתַ מִתְג'ַוֵּז?
+          heTranslit: אִנְתֶה מִתְג'ַוֵּז?
         f:
           ar: إنتِ متجوّزة؟
           heTranslit: אִנְתִ מִתְג'ַוְּזֶה?

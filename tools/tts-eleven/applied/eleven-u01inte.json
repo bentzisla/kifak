@@ -1,0 +1,74 @@
+[
+ {
+  "key": "b89228c0751b237c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتَ",
+  "sent": "إنْتِهْ"
+ },
+ {
+  "key": "0d52809ffa7c6ba3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتَ؟",
+  "sent": "وإنْتِهْ؟"
+ },
+ {
+  "key": "964250775fcadd09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "، وإنتَ؟",
+  "sent": "، وإنْتِهْ؟"
+ },
+ {
+  "key": "88ed278523a67094",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتَ يا كريم؟",
+  "sent": "وإنْتِهْ يا كريم؟"
+ },
+ {
+  "key": "33823430375f48d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا فيك. منيح، الحمد لله. وإنتَ؟",
+  "sent": "أهلا فيك. منيح، الحمد لله. وإنْتِهْ؟"
+ },
+ {
+  "key": "5d24bf94285df071",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا فيك. منيحة، الحمد لله. وإنتَ؟",
+  "sent": "أهلا فيك. منيحة، الحمد لله. وإنْتِهْ؟"
+ },
+ {
+  "key": "3e3cef17229ba412",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ. مرحبا. وإنتَ؟",
+  "sent": "لأ. مرحبى. وإنْتِهْ؟"
+ },
+ {
+  "key": "16ae37bbd824fb96",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش بطّال، الحمد لله. وإنتَ؟",
+  "sent": "مش بطّال، الحمد لله. وإنْتِهْ؟"
+ }
+]

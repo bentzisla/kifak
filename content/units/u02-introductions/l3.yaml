@@ -94,7 +94,7 @@ exercises:
   promptHe: אני מחיפה, ואתה? (פונים לגבר)
   answer:
     ar: أنا من حيفا، وإنتَ؟
-    heTranslit: אַנַא מִן חֵיפַא, וּאִנְתַ?
+    heTranslit: אַנַא מִן חֵיפַא, וּאִנְתֶה?
   distractors:
   - عكّا
   - طالب
@@ -139,11 +139,11 @@ exercises:
 - kind: speak_respond
   questionAudio:
     ar: من وين إنتَ؟ / من وين إنتِ؟
-    heTranslit: מִן וֵין אִנְתַ? / מִן וֵין אִנְתִ?
+    heTranslit: מִן וֵין אִנְתֶה? / מִן וֵין אִנְתִ?
     byGender:
       m:
         ar: من وين إنتَ؟
-        heTranslit: מִן וֵין אִנְתַ?
+        heTranslit: מִן וֵין אִנְתֶה?
       f:
         ar: من وين إنتِ؟
         heTranslit: מִן וֵין אִנְתִ?

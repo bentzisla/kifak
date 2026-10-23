@@ -127,6 +127,15 @@ export const SPOKEN_FORMS = {
   'إنجليزي': 'אנגליזי', // ʔingliizi (loan: g)
 };
 
+/**
+ * Like SPOKEN_FORMS, but keyed by the word WITH its harakat: for words whose two
+ * gender forms differ only in a mark and are spoken differently.
+ */
+export const SPOKEN_FORMS_VOWELLED = {
+  'إنتَ': 'אנתה', // inte (to a man; إنتِ inti is to a woman), Ben 2026-10-23
+  'وإنتَ': 'ואנתה',
+};
+
 const isMark = (c) => isHarakat(c) || c === 'ـ' || c === 'ٰ';
 const bare = (s) => [...s].filter((c) => !isMark(c)).join('');
 
@@ -200,7 +209,7 @@ function translitWord(word) {
   const { lead, core, trail } = splitCore(word);
   if (!core) return translitStem(word);
 
-  const spoken = SPOKEN_FORMS[bare(core)];
+  const spoken = SPOKEN_FORMS_VOWELLED[core] ?? SPOKEN_FORMS[bare(core)];
   if (spoken) return lead + spoken + trail;
 
   const art = splitArticle(core);

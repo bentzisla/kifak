@@ -1,0 +1,20 @@
+[
+ {
+  "key": "28327ecc2288bfb0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتَ متجوّز؟",
+  "sent": "إنْتِهْ متجوّز؟"
+ },
+ {
+  "key": "4ebde28e581c4bf3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اسمها ليلى. وإنتَ؟ عندَك ولاد؟",
+  "sent": "اسمها ليلى. وإنْتِهْ؟ عندَك ولاد؟"
+ }
+]

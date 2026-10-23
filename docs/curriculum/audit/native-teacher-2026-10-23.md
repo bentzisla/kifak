@@ -26,9 +26,11 @@ Audio (Ben, no Azure): every changed line got an ElevenLabs take he picked. Two 
 
 She also confirmed, with no change: الأسبوع الجاي, اللي فات, آخر الأسبوع (نهاية الأسبوع is literary), صحتين / صحة → على قلبك, يعطيك العافية → الله يعافيك (for anyone who did work for you), يسلمو alone as "thanks", ساعة = hour and clock, بعد الظهر, الظهر with ظ, سلامتك only to someone who is ill, ق as א in most of the country.
 
-Not changed: she writes ض as ד' / צ'; the course keeps צ' (docs/04 §4, Ben 2026-10-23). Her doc has one slip: اليابان for اليونان (אתה = إنتِ is her real usage, see below).
+Not changed: she writes ض as ד' / צ'; the course keeps צ' (docs/04 §4, Ben 2026-10-23). Her doc has one slip: اليابان for اليونان.
 
-Decided (Ben, 2026-10-23, formerly open item N7): the course teaches **يسلمو إيديك / يسلمو إيديكِ** (frame يسلمو إيدين ___), as she says; تسلم إيدك stays accepted and hear-also. Her إنتِ for a man is not a slip: Ben confirmed she says إنتِ (inti) to men and women (2026-10-23).
+**"You" to a man (1.9.60).** She writes and says إنتِ (inti) for אתה as well as את; this is not a slip, but she lives in the Galilee, and the merger is reported only there (grammars of Palestinian give inta / inte for a man and inti for a woman, inte in the cities and the West Bank). Ben 2026-10-23: if inti for both is Galilean only, a man gets inte and a woman inti. So the course keeps the spelling إنتَ for a man (the e of inte is the a of inta), transliterated **אִנְתֶה** (was אִנְתַ) in every u01-u25 line, with ElevenLabs takes Ben picked; `w.inta` lists inta (אִנְתַ) and inti for a man (Galilee) as hear-also, and every answer list still accepts both. `tools/translit` reads إنتَ / وإنتَ as אנתה (`SPOKEN_FORMS_VOWELLED`), and `tools/tts-eleven/respell.json` sends إنتَ as إنْتِهْ.
+
+Decided (Ben, 2026-10-23, formerly open item N7): the course teaches **يسلمو إيديك / يسلمو إيديكِ** (frame يسلمو إيدين ___), as she says; تسلم إيدك stays accepted and hear-also.
 
 ## New material for later units (not in u01-u25)
 
