@@ -292,6 +292,13 @@ function validateLexiconItem(item, file, idx, ctx) {
   if (!LEXICON_KINDS.includes(item.kind)) report.error(file, where, `Invalid kind "${item.kind}"`);
   if (!isObj(item.text)) report.error(file, where, 'Missing text (ArText)');
   if (!Array.isArray(item.he) || item.he.length === 0) report.error(file, where, 'he must be a non-empty array');
+  // Generated reviews show a word's or chunk's `he` as the question (translate_select, say_he_to_ar), so Arabic there
+  // gives the answer away (c.mish_rah, 1.9.70: "לא אעשה (שלילת העתיד: مش رح לפני פועל)"). Grammar items are never asked.
+  else if (item.kind !== 'grammar') {
+    item.he.forEach((h, i) => {
+      if (typeof h === 'string' && /[؀-ۿ]/.test(h)) report.error(file, where, `he[${i}] contains Arabic; a review shows it as the question, so it would give the answer away`);
+    });
+  }
   if (!Array.isArray(item.audio)) report.error(file, where, 'audio must be an array');
   if (!isStr(item.introducedIn) || lessonOrder(item.introducedIn) === null) {
     report.error(file, where, `introducedIn must look like "u01.l1" (got ${JSON.stringify(item.introducedIn)})`);

@@ -604,6 +604,12 @@ check('an invalid blocklist regex is an error that names the pattern id', broken
 const nonUnicodeRegex = arInOption('مرحبا', (edit) => edit(BL, (d) => { d.patterns.push({ id: 'legacy_escape', regex: 'a\\-b' }); }));
 check('a regex valid without the u flag only is still accepted', nonUnicodeRegex.code === 0);
 
+console.log('lexicon he: no Arabic in a gloss a review shows as the question');
+const heArabic = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].he = ['שלום ({ar:مرحبا})']; }));
+check('Arabic in a word/chunk he is an error', hasErr(heArabic, /contains Arabic/));
+const heHebrew = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].he = ['שלום (בברכה)']; }));
+check('a Hebrew-only he is not flagged', !hasErr(heHebrew, /contains Arabic/));
+
 console.log('T3: lexicon acceptedVariants are MSA-linted');
 const variantMsa = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].acceptedVariants = ['مرحبا', 'ماذا']; }));
 check('MSA in acceptedVariants is an error naming the entry', variantMsa.code === 1 && hasErr(variantMsa, /MSA blocklist hit: "ماذا"/) && variantMsa.json.errors.some((e) => /acceptedVariants\[1\]/.test(e.path)), JSON.stringify(variantMsa.json && variantMsa.json.errors.slice(0, 2)));
