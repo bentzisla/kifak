@@ -140,6 +140,7 @@ sections:
     dir: u27-holidays-events
   - id: u28
     titleHe: הבעת דעה והסכמה / אי-הסכמה
+    dir: u28-opinions
   - id: u29
     titleHe: בקשות ותלונות בנימוס
   - id: u30

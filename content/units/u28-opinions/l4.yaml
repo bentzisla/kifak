@@ -1,0 +1,156 @@
+id: u28.l4
+type: grammar
+newItems:
+- g.innu
+- c.fakkart
+- c.ma_kunt_ba3ref
+- c.nseet
+- f.shaklo_X
+- c.hada_ra2yi
+reviewItems:
+- c.aal
+- c.aalet
+- c.smi3t
+- f.ba3ref_X
+- c.ma_ba3ref
+- c.rah_yrooh
+- c.kunt
+- c.illi
+- w.lamma
+- w.mudeer
+- w.zameel
+- c.rije3
+- w.ijtimaa3
+- w.mashghool
+- w.jaay
+- w.baaeed
+- w.matam
+- c.itjawwaz
+- c.hakeet
+- w.elyom
+exercises:
+- kind: intro_card
+  item: g.innu
+- kind: grammar_tip
+- kind: intro_card
+  item: c.fakkart
+- kind: intro_card
+  item: c.ma_kunt_ba3ref
+- kind: tip_card
+  titleHe: שני סוגים של "ש-"
+  bodyHe: |-
+    בעברית יש "ש-" אחת, ובערבית שתיים:
+    - {ar:اللي} מתארת שם: {ar:البيت اللي في حيفا} = הבית שבחיפה
+    - {ar:إنّو} פותחת תוכן: {ar:قال إنّو جاي} = אמר שהוא בא
+    עוד שני פעלים טובים לפני {ar:إنّو}:
+    - {ar:فكّرت إنّو…} = חשבתי ש… (וטעיתי)
+    - {ar:ما كنت بعرف إنّو…} = לא ידעתי ש…
+  examples:
+  - ar: فكّرت إنّو المطعم بعيد.
+    heTranslit: פַכַּרְת אִנּוּ אִלְמַטְעַם בַּעִיד.
+  - ar: ما كنت بعرف إنّو كريم رجع.
+    heTranslit: מַא כֻּנְת בַּעְרֵף אִנּוּ כַּרִים רִגִ'ע.
+- kind: fill_gap
+  sentence:
+    ar: قال إنّو رح يروح بكرا.
+    heTranslit: אָאל אִנּוּ רַח יְרוּח בֻּכְּרַא.
+  gapIndex: 1
+  options:
+  - اللي
+  - إنّو
+  - لمّا
+  answer: 1
+  meaningHe: הוא אמר שהוא ילך מחר.
+  explainHe: אחרי "אמר" באה {ar:إنّو}. את {ar:اللي} שמים אחרי שם, כמו "הבית ש...".
+- kind: intro_card
+  item: c.nseet
+- kind: intro_card
+  item: f.shaklo_X
+- kind: intro_card
+  item: c.hada_ra2yi
+- kind: read_select
+  prompt:
+    ar: سمعت إنّو المدير مش جاي اليوم.
+    heTranslit: סְמִעְת אִנּוּ אִלְמֻדִיר מִש גַ'אי אִלְיוֹם.
+  options:
+  - שמעתי שהמנהל לא בא היום.
+  - המנהל שמע שאני לא בא היום.
+  - שמעתי שהמנהל בא היום.
+  - שמעתי את המנהל היום.
+  answer: 0
+- kind: translate_select
+  promptHe: נראה שהוא עסוק היום.
+  options:
+  - ar: قال إنّو مشغول اليوم.
+    heTranslit: אָאל אִנּוּ מַשְׁע'וּל אִלְיוֹם.
+  - ar: شكلو مشغول اليوم.
+    heTranslit: שַכְּלוֹ מַשְׁע'וּל אִלְיוֹם.
+  - ar: ما كنت بعرف إنّو مشغول.
+    heTranslit: מַא כֻּנְת בַּעְרֵף אִנּוּ מַשְׁע'וּל.
+  - ar: شكلو مش مشغول اليوم.
+    heTranslit: שַכְּלוֹ מִש מַשְׁע'וּל אִלְיוֹם.
+  answer: 1
+  explainHe: '{ar:شكلو} פירושו "נראה ש", כשמנחשים לפי מה שרואים.'
+- kind: listen_select
+  prompt:
+    ar: هاد رأيي، بس المدير مش متأكّد.
+    heTranslit: הַאד רַאְיִי, בַּס אִלְמֻדִיר מִש מִתְאַכֵּד.
+  options:
+  - זאת הדעה של המנהל, ואני לא בטוח.
+  - המנהל צודק, ואני לא בטוח.
+  - זאת הדעה שלי, אבל המנהל לא בטוח.
+  - אני לא יודע מה המנהל חושב.
+  answer: 2
+- kind: tile_build
+  promptHe: חשבתי שהמסעדה רחוקה
+  answer:
+    ar: فكّرت إنّو المطعم بعيد.
+    heTranslit: פַכַּרְת אִנּוּ אִלְמַטְעַם בַּעִיד.
+  distractors:
+  - اللي
+  - قريب
+  - رح
+- kind: tile_build
+  promptHe: הוא אמר שהוא בא מחר
+  answer:
+    ar: قال إنّو جاي بكرا.
+    heTranslit: אָאל אִנּוּ גַ'אי בֻּכְּרַא.
+  alsoAccept:
+  - ar: قال إنّو بكرا جاي.
+    heTranslit: אָאל אִנּוּ בֻּכְּרַא גַ'אי.
+  distractors:
+  - اللي
+  - رحت
+  - مش
+- kind: say_he_to_ar
+  promptHe: לא ידעתי שכרים חזר
+  target:
+    ar: ما كنت بعرف إنّو كريم رجع.
+    heTranslit: מַא כֻּנְת בַּעְרֵף אִנּוּ כַּרִים רִגִ'ע.
+- kind: say_he_to_ar
+  promptHe: שכחתי שיש לי ישיבה היום
+  target:
+    ar: نسيت إنّو عندي اجتماع اليوم.
+    heTranslit: נְסִית אִנּוּ עִנְדִי אִגְ'תִמַאע אִלְיוֹם.
+  alsoAccept:
+  - ar: نسيت إنّو اليوم عندي اجتماع.
+    heTranslit: נְסִית אִנּוּ אִלְיוֹם עִנְדִי אִגְ'תִמַאע.
+- kind: say_he_to_ar
+  promptHe: שמעתי שכרים התחתן
+  target:
+    ar: سمعت إنّو كريم اتجوّز.
+    heTranslit: סְמִעְת אִנּוּ כַּרִים אִתְג'ַוַּז.
+- kind: speak_respond
+  questionAudio:
+    ar: شو قال المدير؟
+    heTranslit: שוּ אָאל אִלְמֻדִיר?
+  expected:
+  - ar: قال إنّو في اجتماع بكرا.
+    heTranslit: אָאל אִנּוּ פִי אִגְ'תִמַאע בֻּכְּרַא.
+  - ar: قال إنّو مش جاي اليوم.
+    heTranslit: אָאל אִנּוּ מִש גַ'אי אִלְיוֹם.
+  - ar: قال إنّو مشغول.
+    heTranslit: אָאל אִנּוּ מַשְׁע'וּל.
+  - ar: ما بعرف، ما حكيت معو.
+    heTranslit: מַא בַּעְרֵף, מַא חַכֵּית מַעוֹ.
+  promptHe: עמית שואל מה המנהל אמר. {ספר|ספרי} לו בקול, עם {ar:قال إنّو}.
