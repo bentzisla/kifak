@@ -108,15 +108,14 @@ exercises:
   - أنا
   - كيفك
   - منيح
-- kind: translate_select
-  promptHe: ואת? (שואלים אישה)
-  options:
-  - ar: وإنتَ؟
-    heTranslit: וּאִנְתֶה?
-  - ar: وإنتِ؟
+- kind: listen_select
+  prompt:
+    ar: وإنتِ؟
     heTranslit: וּאִנְתִ?
-  - ar: كيفك؟
-    heTranslit: כִּיפַכּ?
+  options:
+    - ואתה? (שואלים גבר)
+    - ואת? (שואלים אישה)
+    - מה שלומך?
   answer: 1
 - kind: say_he_to_ar
   promptHe: בוקר טוב

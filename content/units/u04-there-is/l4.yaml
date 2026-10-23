@@ -119,15 +119,12 @@ exercises:
   - عندي
   - طاولة
   - شاحن
-- kind: tile_build
-  promptHe: יש לה עודף
-  answer:
+- kind: listen_type
+  audio:
     ar: عندها فكّة
     heTranslit: עִנְדְהַא פַכֶּה
-  distractors:
-  - كريم
-  - وقت
-  - في
+  answers:
+    - عندها فكّة
 - kind: say_he_to_ar
   promptHe: אין מקום
   target:

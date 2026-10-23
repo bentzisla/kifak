@@ -79,6 +79,16 @@ exercises:
       - سبعة
       - ثمنطعش
       - فلوس
+  - kind: listen_select
+    prompt:
+      ar: عندي سبعطعش شيكل
+      heTranslit: עִנְדִי סַבַעְטַעְש שֵיכֶּל
+    options:
+      - המיץ שישה עשר שקלים
+      - יש לי שבעה עשר שקלים
+      - יש לי ארבעה עשר שקלים
+      - הקפה שלושה עשר שקלים
+    answer: 1
   - kind: say_he_to_ar
     promptHe: יש לי כסף
     target:

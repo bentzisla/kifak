@@ -105,6 +105,16 @@ exercises:
   - شو
   - ليش
   - إيمتى
+- kind: listen_select
+  prompt:
+    ar: مين هاد يا جودي؟
+    heTranslit: מִין הַאד יַא ג'וּדִי?
+  options:
+    - מה זה אומר "תמאם"?
+    - מה נשמע, סמירה?
+    - לא הבנתי. מה זה אומר?
+    - מי זה, ג'ודי?
+  answer: 3
 - kind: say_he_to_ar
   promptHe: מתי? עכשיו!
   target:

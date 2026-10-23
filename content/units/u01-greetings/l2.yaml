@@ -33,21 +33,15 @@ exercises:
     heTranslit: כִּיפִכּ יַא סַמִירַה?
   - ar: كيفَك يا كريم؟
     heTranslit: כִּיפַכּ יַא כַּרִים?
-- kind: translate_select
-  promptHe: מה שלומך? (פונים לגבר)
-  options:
-  - ar: كيفَك؟
+- kind: listen_select
+  prompt:
+    ar: كيفَك؟
     heTranslit: כִּיפַכּ
-  - ar: مرحبا
-    arVocalized: مَرْحَبا
-    heTranslit: מַרְחַבַּא
-  - &id003
-    ar: لأ
-    arVocalized: لَأ
-    heTranslit: לַאא
-  - ar: أهلين
-    arVocalized: أَهْلين
-    heTranslit: אַהְלֵין
+  options:
+    - מה שלומך? (פונים לגבר)
+    - שלום
+    - לא
+    - היי
   answer: 0
 - kind: speak
   target:
@@ -113,7 +107,9 @@ exercises:
   - ar: مع السلامة
     arVocalized: مَعَ السَّلامَة
     heTranslit: מַע אִסַּלַאמֶה
-  - *id003
+  - ar: لأ
+    arVocalized: لَأ
+    heTranslit: לַאא
   - ar: أهلا وسهلا
     arVocalized: أَهْلا وَسَهْلا
     heTranslit: אַהְלַן וּסַהְלַן

@@ -181,6 +181,16 @@ exercises:
       - تسعة
       - عشرين
       - فلوس
+  - kind: listen_select
+    prompt:
+      ar: عندي تسعطعش شيكل
+      heTranslit: עִנְדִי תִסְעַטַעְש שֵיכֶּל
+    options:
+      - יש לי עשרים שקלים
+      - המיץ שבעה שקלים
+      - יש לי תשעה עשר שקלים
+      - הקפה חמישה שקלים
+    answer: 2
   - kind: say_he_to_ar
     promptHe: הקפה חמישה שקלים
     target:

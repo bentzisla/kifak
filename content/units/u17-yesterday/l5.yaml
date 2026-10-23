@@ -135,6 +135,16 @@ exercises:
   - عملت
   - أكلنا
   - رحت
+- kind: listen_select
+  prompt:
+    ar: قبل شوي شربت قهوة
+    heTranslit: אַבְּל שְוַיּ שְׁרִבְּת אַהְוֶה
+  options:
+    - מה עשינו אתמול?
+    - לפני רגע שתיתי קפה
+    - אנחנו אכלנו חומוס
+    - כרים אכל חומוס
+  answer: 1
 - kind: say_he_to_ar
   promptHe: אנחנו אכלנו חומוס
   target:
