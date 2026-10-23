@@ -1,9 +1,9 @@
 import { heG, resolveGender } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { type LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
+import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Icon, space, useTheme } from '@/ui';
+import { AppText, FocusPressable, Icon, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { rowFromRight } from '../components/layout';
@@ -116,7 +116,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
       <View style={styles.cols}>
         <View style={styles.col}>
           {exercise.pairs.map((p, i) => (
-            <Pressable
+            <FocusPressable ringRadius={16} ringInset={-2}
               key={`ar-${i}`}
               testID={`pair-ar-${i}`}
               accessibilityRole="button"
@@ -130,12 +130,12 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
                 <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" />
               </View>
               {badge('ar', i)}
-            </Pressable>
+            </FocusPressable>
           ))}
         </View>
         <View style={styles.col}>
           {heOrder.map((i) => (
-            <Pressable
+            <FocusPressable ringRadius={16} ringInset={-2}
               key={`he-${i}`}
               testID={`pair-he-${i}`}
               accessibilityRole="button"
@@ -149,7 +149,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
                 <AppText variant="heBody" style={{ textAlign: 'center' }}>{heG(exercise.pairs[i]!.he, gender)}</AppText>
               </View>
               {badge('he', i)}
-            </Pressable>
+            </FocusPressable>
           ))}
         </View>
       </View>

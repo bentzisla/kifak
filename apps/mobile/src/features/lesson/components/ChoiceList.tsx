@@ -1,9 +1,9 @@
 import type { ArText } from '@app/content-schema';
 import { ReactNode, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { Icon, radius, space, useTheme } from '@/ui';
+import { FocusPressable, Icon, radius, space, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { rowFromRight } from './layout';
@@ -56,7 +56,8 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
         const mark = isCorrect ? 'check' : isWrongPick ? 'close' : undefined;
         return (
           <View key={item.key} style={styles.row}>
-            <Pressable
+            <FocusPressable
+              ringRadius={radius.md}
               testID={`option-${i}`}
               accessibilityRole="radio"
               accessibilityState={{ selected: isSel, disabled: locked }}
@@ -74,7 +75,7 @@ export function ChoiceList({ items, disabled, onChange, correctIndex, wrongIndex
                   <Icon name={mark} size={18} color={isCorrect ? 'success' : 'error'} strokeWidth={3} />
                 </View>
               ) : null}
-            </Pressable>
+            </FocusPressable>
             {item.audio !== undefined && (
               <AudioButton size="md" muted={!enabled} onPress={() => play(item.audio!)} testID={`option-audio-${i}`} />
             )}
