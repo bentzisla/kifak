@@ -75,7 +75,7 @@ async function tiles(text) {
 await p.goto(base); await pause(2500);
 await p.getByTestId('name-input').fill('בן'); await click('onb-next');
 await click('gender-' + G); await click('onb-next');
-await click('goal-10'); await click('onb-next'); await pause(1500);
+await click('goal-10'); await click('onb-next'); await click('onb-skip-reminder'); await pause(1500);
 let stepNo = 0;
 let hintChecked = false;
 let itemHintChecked = false;

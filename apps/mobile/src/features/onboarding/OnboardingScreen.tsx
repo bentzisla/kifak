@@ -1,10 +1,13 @@
+import { heG } from "@app/core";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { ScrollView, TextInput, View } from "react-native";
+import { Platform, ScrollView, TextInput, View } from "react-native";
 
-import { appVersion, useAppStore, type UserPrefs } from "@/data";
+import { appVersion, defaultPrefs, useAppStore, type UserPrefs } from "@/data";
 import { AppText, Button, Screen, useTheme } from "@/ui";
 import { CharacterArt } from "@/features/characters/CharacterArt";
+import { scheduleDailyReminder } from "@/features/reminder/reminder";
+import { REMINDER_TIMES, reminderPrefsAfterAsk } from "@/features/reminder/reminderLogic";
 
 import { Choice } from "./Choice";
 
@@ -19,7 +22,14 @@ const GOALS: { minutes: UserPrefs["dailyGoalMinutes"]; label: string }[] = [
   { minutes: 15, label: "רציני" },
   { minutes: 20, label: "אינטנסיבי" },
 ];
-const STEP_COUNT = 3;
+const STEP_COUNT = 4;
+const TIME_NOTES: Record<string, string> = {
+  "08:00": "בוקר",
+  "13:00": "צהריים",
+  "18:00": "אחר הצהריים",
+  "20:00": "ערב",
+  "22:00": "לילה",
+};
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -30,19 +40,35 @@ export default function OnboardingScreen() {
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"m" | "f" | null>(null);
   const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(10);
+  const [reminderTime, setReminderTime] = useState(defaultPrefs.reminderTime);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const canNext = step === 1 ? gender !== null : true;
   const last = step === STEP_COUNT - 1;
+  // The reminder step comes after the gender step, so the learner's gender is known.
+  const g = (text: string) => heG(text, gender ?? "m");
 
-  const finish = async () => {
+  const finish = async (withReminder: boolean) => {
     if (busy) return;
     setBusy(true);
     setFailed(false);
     try {
       const trimmed = name.trim();
+      let reminder: Partial<UserPrefs> = {};
+      if (withReminder) {
+        // Asks for notification permission on a device. A refusal or an error only leaves the reminder off:
+        // onboarding finishes either way (and on web nothing can be scheduled).
+        let scheduled = false;
+        try {
+          scheduled = await scheduleDailyReminder(reminderTime);
+        } catch {
+          scheduled = false;
+        }
+        reminder = reminderPrefsAfterAsk(scheduled, Platform.OS === "web", reminderTime);
+      }
       await completeOnboarding({
+        ...reminder,
         name: trimmed.length > 0 ? trimmed : undefined,
         addressGender: gender ?? "m",
         // No level step until Section 0 has content; the pref stays so it can come back.
@@ -63,7 +89,7 @@ export default function OnboardingScreen() {
     }
   };
 
-  const next = () => (last ? void finish() : setStep((s) => s + 1));
+  const next = () => (last ? void finish(true) : setStep((s) => s + 1));
 
   return (
     <Screen>
@@ -147,14 +173,33 @@ export default function OnboardingScreen() {
             <AppText color="textSecondary">
               יעד קטן שמצליחים לעמוד בו עדיף על יעד גדול. אפשר לשנות אחר כך.
             </AppText>
-            {GOALS.map((g) => (
+            {GOALS.map((o) => (
               <Choice
-                key={g.minutes}
-                testID={`goal-${g.minutes}`}
-                title={`${g.minutes} דקות ביום`}
-                subtitle={g.label}
-                selected={goal === g.minutes}
-                onPress={() => setGoal(g.minutes)}
+                key={o.minutes}
+                testID={`goal-${o.minutes}`}
+                title={`${o.minutes} דקות ביום`}
+                subtitle={o.label}
+                selected={goal === o.minutes}
+                onPress={() => setGoal(o.minutes)}
+              />
+            ))}
+          </View>
+        )}
+
+        {step === 3 && (
+          <View style={{ gap: theme.space.s4 }}>
+            <AppText variant="heH1">רוצה שנזכיר לך לתרגל כל יום?</AppText>
+            <AppText color="textSecondary">
+              {g("{בחר|בחרי} שעה, ונשלח תזכורת קצרה פעם ביום. אפשר לשנות או לכבות בכל רגע בהגדרות.")}
+            </AppText>
+            {REMINDER_TIMES.map((t) => (
+              <Choice
+                key={t}
+                testID={`reminder-${t.replace(":", "")}`}
+                title={t}
+                subtitle={TIME_NOTES[t]}
+                selected={reminderTime === t}
+                onPress={() => setReminderTime(t)}
               />
             ))}
           </View>
@@ -170,12 +215,22 @@ export default function OnboardingScreen() {
         )}
         <Button
           testID="onb-next"
-          title={last ? "התחלה" : "המשך"}
+          title={last ? "יוצאים לדרך" : "המשך"}
           onPress={next}
           disabled={!canNext}
           loading={busy}
           fullWidth
         />
+        {last && (
+          <Button
+            testID="onb-skip-reminder"
+            title="לא עכשיו"
+            variant="secondary"
+            onPress={() => void finish(false)}
+            disabled={busy}
+            fullWidth
+          />
+        )}
         {step > 0 && (
           <Button
             testID="onb-back"
