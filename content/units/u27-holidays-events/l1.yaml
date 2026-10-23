@@ -34,7 +34,7 @@ exercises:
     עונים {ar:وإنتَ بخير}, ולאישה {ar:وإنتِ بخير}.
   examples:
   - ar: كلّ عام وإنتو بخير! وإنتَ بخير!
-    heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר! וּאִנְתֶ בִּח'ֵיר!
+    heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר! וּאִנְתֶה בִּח'ֵיר!
 - kind: intro_card
   item: c.w_inta_bkheer
 - kind: listen_select
@@ -53,7 +53,7 @@ exercises:
   - ar: على قلبك!
     heTranslit: עַלַא אַלְבַּכּ!
   - ar: وإنتَ بخير!
-    heTranslit: וּאִנְתֶ בִּח'ֵיר!
+    heTranslit: וּאִנְתֶה בִּח'ֵיר!
   - ar: الله يعافيك!
     heTranslit: אַלְלַה יְעַאפִיכּ!
   answer: 2
@@ -76,7 +76,7 @@ exercises:
     he: חג שמח
   - ar:
       ar: وإنتَ بخير
-      heTranslit: וּאִנְתֶ בִּח'ֵיר
+      heTranslit: וּאִנְתֶה בִּח'ֵיר
     he: גם לך (תשובה)
   - ar:
       ar: سنة
@@ -109,12 +109,12 @@ exercises:
 - kind: listen_type
   audio:
     ar: وإنتَ بخير
-    heTranslit: וּאִנְתֶ בִּח'ֵיר
+    heTranslit: וּאִנְתֶה בִּח'ֵיר
   answers:
   - وإنتَ بخير
   - وإنتِ بخير
   answersTranslit:
-  - וּאִנְתֶ בִּח'ֵיר
+  - וּאִנְתֶה בִּח'ֵיר
   - וּאִנְתִ בִּח'ֵיר
 - kind: speak
   target:

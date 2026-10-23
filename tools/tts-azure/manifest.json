@@ -1971,9 +1971,8 @@
     "key": "0f8a946a6bcbd0b3",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "وَإِنْتِ بِخِير!",
-    "heTranslit": "וּאִנְתֶ בִּח'ֵיר!",
+    "heTranslit": "וּאִנְתִ בִּח'ֵיר!",
     "sources": [
-      "u27.l1#6:what_would_you_say",
       "u27.l6#2:speak_respond"
     ]
   },
@@ -4674,17 +4673,6 @@
     "heTranslit": "אַהּ, בִּסְמַעַכּ.",
     "sources": [
       "u15.l4#14:tile_build"
-    ]
-  },
-  {
-    "key": "2449063954677520",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "وَإِنْتِ بِخِير",
-    "heTranslit": "וּאִנְתֶ בִּח'ֵיר",
-    "sources": [
-      "lexicon:c.w_inta_bkheer",
-      "u27.l1#13:listen_type",
-      "u27.l1#8:match_pairs"
     ]
   },
   {
@@ -7515,6 +7503,15 @@
     ]
   },
   {
+    "key": "3a0d304ee17a97c3",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَإِنْتِه بِخِير!",
+    "heTranslit": "וּאִנְתֶה בִּח'ֵיר!",
+    "sources": [
+      "u27.l1#6:what_would_you_say"
+    ]
+  },
+  {
     "key": "3a30a83362fa0c3f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "سَمِيرَه شَاطْرِه.",
@@ -8087,15 +8084,6 @@
     "sources": [
       "u24.l1#13:tile_build",
       "u24.l2#13:say_he_to_ar"
-    ]
-  },
-  {
-    "key": "3e8eef9f9baf05c1",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "كُلّ عَام وَإِنْتُو بِخِير! وَإِنْتِ بِخِير!",
-    "heTranslit": "כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר! וּאִנְתֶ בִּח'ֵיר!",
-    "sources": [
-      "u27.l1#3:tip_card"
     ]
   },
   {
@@ -9979,6 +9967,15 @@
       "u27.l5#13:dialogue",
       "u27.l5#7:tip_card",
       "u27.l5#8:what_would_you_say"
+    ]
+  },
+  {
+    "key": "4ff699a8ebd729fd",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّ عَام وَإِنْتُو بِخِير! وَإِنْتِه بِخِير!",
+    "heTranslit": "כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר! וּאִנְתֶה בִּח'ֵיר!",
+    "sources": [
+      "u27.l1#3:tip_card"
     ]
   },
   {
@@ -18484,15 +18481,6 @@
     ]
   },
   {
-    "key": "93a182792223bd28",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "كُلّ عَام وَإِنْتُو بِخِير، وَإِنْتِ بِخِير، رَمَضَان كَرِيم، أَلَّه أَكْرَم، مَبْرُوك، أَلَّه يِبَارِك فِيك، عُأْبَال عِنْدَك، إِنْشَالَّه",
-    "heTranslit": "כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר, וּאִנְתֶ בִּח'ֵיר · רַמַצַ'אן כַּרִים, אַלְלַה אַכְרַם · מַבְּרוּכּ, אַלְלַה יְבַּארִכּ פִיכּ · עֻאְבַּאל עִנְדַכּ, אִנְשַאלְלַה",
-    "sources": [
-      "lexicon:g.wish_reply"
-    ]
-  },
-  {
     "key": "93a9f73a7b606ca8",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِلْخَطّ مَشْغُول. أَنَا مَشْغُول. بَحْكِيك بَعْدِين.",
@@ -21888,7 +21876,7 @@
     "key": "aede011380db8ef7",
     "voice": "char:samira",
     "ttsText": "وَإِنْتِ مِن أَهْلُو!",
-    "heTranslit": "וּאִנְתֶ מִן אַהְלוֹ!",
+    "heTranslit": "וּאִנְתִ מִן אַהְלוֹ!",
     "speaker": "samira",
     "gender": "f",
     "sources": [
@@ -22035,6 +22023,17 @@
     "heTranslit": "מַוְעֵד",
     "sources": [
       "lexicon:w.maw3ed"
+    ]
+  },
+  {
+    "key": "afbc1bf3d29d6990",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "وَإِنْتِه بِخِير",
+    "heTranslit": "וּאִנְתֶה בִּח'ֵיר",
+    "sources": [
+      "lexicon:c.w_inta_bkheer",
+      "u27.l1#13:listen_type",
+      "u27.l1#8:match_pairs"
     ]
   },
   {
@@ -25701,6 +25700,17 @@
     "heTranslit": "כַּרִים בִּדּוֹ אִלְעֻנְוַאן מִן סַמִירַה.",
     "sources": [
       "u15.l6#2:speak_respond"
+    ]
+  },
+  {
+    "key": "cb672a2f4eee905b",
+    "voice": "char:samira",
+    "ttsText": "وَإِنْتِه مِن أَهْلُو!",
+    "heTranslit": "וּאִנְתֶה מִן אַהְלוֹ!",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u29.l3#11:dialogue"
     ]
   },
   {
@@ -30145,6 +30155,15 @@
     "heTranslit": "מַא בּ־___",
     "sources": [
       "lexicon:f.ma_b_X"
+    ]
+  },
+  {
+    "key": "ee99667e9676fad4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "كُلّ عَام وَإِنْتُو بِخِير، وَإِنْتِه بِخِير، رَمَضَان كَرِيم، أَلَّه أَكْرَم، مَبْرُوك، أَلَّه يِبَارِك فِيك، عُأْبَال عِنْدَك، إِنْشَالَّه",
+    "heTranslit": "כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר, וּאִנְתֶה בִּח'ֵיר · רַמַצַ'אן כַּרִים, אַלְלַה אַכְרַם · מַבְּרוּכּ, אַלְלַה יְבַּארִכּ פִיכּ · עֻאְבַּאל עִנְדַכּ, אִנְשַאלְלַה",
+    "sources": [
+      "lexicon:g.wish_reply"
     ]
   },
   {
