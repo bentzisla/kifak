@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addResult, candidates, emptyHeard, heardAnything } from './transcript';
+import { addResult, candidates, emptyHeard, heardAnything, saidItAll } from './transcript';
 
 describe('heard transcript', () => {
   it('one final result: its alternatives, best first', () => {
@@ -46,5 +46,20 @@ describe('heard transcript', () => {
     let h = emptyHeard();
     for (let i = 0; i < 12; i++) h = addResult(h, ['a', 'b', 'c', 'd', 'e'].map((x) => `${x}${i}`), true);
     expect(candidates(h).length).toBe(40);
+  });
+});
+
+describe('saidItAll', () => {
+  it('the whole expected sentence was heard', () => {
+    expect(saidItAll(['أنا من حيفا'], ['أنا من حيفا'])).toBe(true);
+  });
+  it('only part of it: keep listening', () => {
+    expect(saidItAll(['أنا من'], ['أنا من حيفا'])).toBe(false);
+  });
+  it('any alternative or any expected sentence counts', () => {
+    expect(saidItAll(['انا من', 'أنا من حيفا'], ['شو اسمك', 'أنا من حيفا'])).toBe(true);
+  });
+  it('nothing expected: never stops early', () => {
+    expect(saidItAll(['أنا من حيفا'], [])).toBe(false);
   });
 });

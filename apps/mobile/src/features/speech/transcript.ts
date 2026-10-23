@@ -1,3 +1,5 @@
+import { scoreSpeech } from '@app/core';
+
 /**
  * What the recognizer heard in one listening run, put together from its results. The app listens in continuous mode
  * (./useSpeechCheck): a learner who pauses mid-sentence gets one final result per stretch of speech ("segment"), each with
@@ -45,4 +47,17 @@ export function candidates(h: Heard): string[] {
     }
   }
   return out;
+}
+
+/**
+ * True when some candidate transcript already says a whole expected sentence: the recognizer's verdict is correct
+ * and no word of the sentence is missing. Listening then ends at once instead of waiting for silence (Ben, 1.9.70:
+ * "the microphone doesn't close even when it heard the whole right answer").
+ */
+export function saidItAll(texts: readonly string[], expected: readonly string[]): boolean {
+  if (expected.length === 0) return false;
+  return texts.some((t) => {
+    const r = scoreSpeech(t, [...expected]);
+    return r.verdict === 'correct' && r.missedTokens.length === 0;
+  });
 }
