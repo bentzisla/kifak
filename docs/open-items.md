@@ -83,6 +83,5 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 |---|---|---|
 | E1 | GitHub Actions is blocked by the account's billing: CI never runs; the gate is the local four-part check. | `.github/workflows/ci.yml` |
 | E2 | Windows Defender real-time scanning slows builds; exclusions need admin. | memory, tools/phone-build |
-| E3 | `backend/api/test/assets.test.ts` fails on Windows checkouts (CRLF in fixtures). | dev quirks |
-| E4 | Validator warnings: 197 (heTranslit mismatches and unknown stems), never errors. | `node tools/validate-content/index.mjs content` |
+| E4 | Validator warnings: 289 (heTranslit mismatches, unknown stems, coverage notes), never errors. | `node tools/validate-content/index.mjs content` |
 | E5 | iOS Google sign-in still registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme (`apps/mobile/app.json`); harmless on Android. Ben 2026-10-23: iOS comes later, not now. | Set the real iOS client id before the first iOS build (audit M14). |
