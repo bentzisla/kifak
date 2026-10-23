@@ -38,12 +38,13 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms));
-  // Every tile in both columns keeps one height so the rows line up; it grows to the tallest content (a long phrase
-  // that wraps to two lines of Arabic plus its transliteration was clipped at a fixed 92).
+  // Every tile in both columns keeps one height so the rows line up, and it grows to the tallest tile (a long phrase
+  // that wraps to two lines of Arabic was clipped at a fixed 92). Tiles get a minHeight, not a height: Android
+  // measures text inside a fixed-height box against that height, so measuring the content of a fixed tile never grew it.
   const [cardHeight, setCardHeight] = useState(CARD_MIN_HEIGHT);
   const fit = (e: LayoutChangeEvent) => {
-    const needed = Math.ceil(e.nativeEvent.layout.height) + CARD_CHROME;
-    setCardHeight((h) => (needed > h ? needed : h));
+    const tile = Math.ceil(e.nativeEvent.layout.height);
+    setCardHeight((h) => (tile > h ? tile : h));
   };
 
   const resolve = (ai: number, hi: number) => {
@@ -125,10 +126,11 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               accessibilityState={{ selected: selAr === i, disabled: matched.has(i) }}
               accessibilityLabel={`${bothGenders(p.ar).heTranslit}, ערבית${matched.has(i) ? ', הותאם' : selAr === i ? ', נבחר' : ''}`}
               onPress={() => pickAr(i)}
-              style={[styles.card, { height: cardHeight }, style('ar', i)]}
+              onLayout={fit}
+              style={[styles.card, { minHeight: cardHeight }, style('ar', i)]}
             >
               {stateOf('ar', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
-              <View onLayout={fit} style={styles.content}>
+              <View style={styles.content}>
                 <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" bothForms />
               </View>
               {badge('ar', i)}
@@ -146,10 +148,11 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               accessibilityState={{ selected: selHe === i, disabled: matched.has(i) }}
               accessibilityLabel={`${heG(exercise.pairs[i]!.he, gender)}${matched.has(i) ? ', הותאם' : selHe === i ? ', נבחר' : ''}`}
               onPress={() => pickHe(i)}
-              style={[styles.card, { height: cardHeight }, style('he', i)]}
+              onLayout={fit}
+              style={[styles.card, { minHeight: cardHeight }, style('he', i)]}
             >
               {stateOf('he', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
-              <View onLayout={fit} style={styles.content}>
+              <View style={styles.content}>
                 <AppText variant="heBody" style={{ textAlign: 'center' }}>{heG(exercise.pairs[i]!.he, gender)}</AppText>
               </View>
               {badge('he', i)}
@@ -163,8 +166,6 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
 
 /** The tile height when everything fits (Arabic S + transliteration on one line each). */
 const CARD_MIN_HEIGHT = 92;
-/** What a tile adds around its content: vertical padding and the 2px border on both sides. */
-const CARD_CHROME = space.s2 * 2 + 4;
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
