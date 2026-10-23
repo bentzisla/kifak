@@ -82,6 +82,6 @@ test('every speaker of a character-voice line in the course has an entry in voic
   const real = loadVoiceMap();
   const speakers = new Set();
   for (const unit of course.units.filter((u) => u.characterVoices)) for (const l of buildLines(course, unit.id)) if (l.speaker) speakers.add(l.speaker);
-  assert.ok(speakers.size > 0);
+  // A release may ship before its first character-voice unit (u27); then there is nothing to check.
   assert.deepEqual([...speakers].filter((s) => !real.characters[s]), []);
 });

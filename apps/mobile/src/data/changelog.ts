@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.61',
+    date: '2026-10-23',
+    items: [
+      'יחידה חדשה: אירוח וביקורים. להזמין ({ar:تعال زورنا}), לקבל אורח ({ar:تفضّل اقعد}, {ar:البيت بيتك}), להציע קפה, לסרב בנימוס ולהתעקש ({ar:لا تغلّب حالك}, {ar:ما بصير!}), ולהיפרד ({ar:لسّا بكّير}, {ar:شرّفتنا}). שתי שיחות וסיפור על ביקור ראשון בבית בכפר',
+      'תודה על האוכל היא עכשיו {ar:يسلمو إيديك} (ולאישה {ar:يسلمو إيديكِ}), כמו שאמרה המורה. {ar:تسلم إيدك} עדיין מתקבל',
+      'כל השמע ביחידה החדשה מוקלט בקול ה-AI, בלי אף קליפ מהקול הישן',
+    ],
+  },
+  {
     version: '1.9.60',
     date: '2026-10-23',
     items: [
