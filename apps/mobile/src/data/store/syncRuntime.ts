@@ -107,6 +107,9 @@ export function setSyncTransport(transport: SyncTransport | null): void {
   if (transport === null && runtime.user !== null) void cancelAndSettle().then(() => store().set({ syncStatus: 'off' }));
 }
 
+/** The transport the app injected, or null. */
+export const currentSyncTransport = (): SyncTransport | null => runtime.transport;
+
 /** The account this device syncs as now, or null. */
 export const syncingAs = (): string | null => runtime.user;
 

@@ -203,3 +203,22 @@ describe('the sync transport', () => {
     expect(e.message).toBe('error');
   });
 });
+
+describe('previousAccountDeleted', () => {
+  it('POSTs the owner and device id to /v1/me/previous-account and returns the answer', async () => {
+    const t = await transportFor(() => ({ status: 200, json: { deleted: true } }));
+    expect(await t.transport.previousAccountDeleted!({ owner: 'old-user', deviceId: 'device-1' }, { userId: 'user-1' })).toBe(true);
+    expect(t.server.calls).toEqual([
+      { method: 'POST', path: '/v1/me/previous-account', authorization: 'Bearer access-1', body: { userId: 'old-user', deviceId: 'device-1' } },
+    ]);
+  });
+
+  it('throws a transport error on no answer, a refusal or a body it cannot read', async () => {
+    expect(await kindOf((await transportFor(() => ({ status: 500, json: apiError('internal') }))).transport.previousAccountDeleted!({ owner: 'o', deviceId: 'd' })))
+      .toBe('error');
+    expect(await kindOf((await transportFor(() => ({ status: 200, json: { deleted: 'yes' } }))).transport.previousAccountDeleted!({ owner: 'o', deviceId: 'd' })))
+      .toBe('error');
+    expect(await kindOf((await transportFor(() => ({ status: 200, json: { deleted: true } }))).transport.previousAccountDeleted!({ owner: 'o', deviceId: 'd' }, { userId: 'someone-else' })))
+      .toBe('unauthorized');
+  });
+});

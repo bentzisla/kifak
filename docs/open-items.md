@@ -117,3 +117,4 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | E2 | Windows Defender real-time scanning slows builds; exclusions need admin. | memory, tools/phone-build |
 | E3 | `backend/api/test/assets.test.ts` fails on Windows checkouts (CRLF in fixtures). | dev quirks |
 | E4 | Validator warnings: 192 (heTranslit mismatches and unknown stems), never errors. | `node tools/validate-content/index.mjs content` |
+| E5 | A device that switched to a new account's store BEFORE `POST /v1/me/previous-account` existed (signed in again after its old account was deleted, on a build without the adopt step) keeps the old progress in the primary store, owned by the deleted account; nothing moves it. Also a store whose old account never synced from it (no device id on the server) is not adopted. Rare; fix by hand if a learner reports it. | `apps/mobile/src/data/store/sync.ts` (`adoptOrphanedStore`) |

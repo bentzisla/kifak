@@ -10,6 +10,7 @@ import { publishStatus, resetContentSync } from './contentSync';
 import { loadStoreState } from './load';
 import {
   bindSync,
+  currentSyncTransport,
   scheduleSync,
   startSyncing,
   stopSyncing,
@@ -32,7 +33,9 @@ export type { SyncReason, SyncStatus } from './syncRuntime';
  *
  * `attachAccount(U)`: a store with no owner, or U's, is claimed by U in place (a guest's events are pushed: the
  * guest-to-account merge). A store owned by someone else is left alone: U uses the primary store if that is U's, else a
- * store of its own (`arabic.<U>.db`), created if missing; its history comes from the first sync. Every change of the
+ * store of its own (`arabic.<U>.db`), created if missing; its history comes from the first sync. The one exception: at a
+ * new sign-in, an active store whose owner the server says was deleted from this device (`adoptOrphanedStore`) is
+ * released first and claimed like a guest store. Every change of the
  * active store re-reads the whole store state (`loadStoreState`), without the app going back to its loading screen.
  */
 export type SyncSlice = {
@@ -102,6 +105,26 @@ export async function chooseStoreFor(userId: string): Promise<StoreId> {
   return primaryOwner === userId ? PRIMARY_STORE : storeIdOf(userId);
 }
 
+/**
+ * Just signed in as `userId`, and the active store belongs to another account: if the server says that account was
+ * deleted while this store synced to it (its refresh token was already dead, so this device never heard), the store is
+ * released (a guest store with every event unsynced) and `userId` claims it below, like after `account_deleted`.
+ * Without an answer (offline, an older server, no transport) nothing changes: `userId` gets a store of its own.
+ * Returns whether the store was released.
+ */
+async function adoptOrphanedStore(userId: string): Promise<boolean> {
+  const transport = currentSyncTransport();
+  if (!transport?.previousAccountDeleted) return false;
+  const repo = getRepo();
+  const owner = await getAccountOwner(repo);
+  if (owner === null || owner === userId) return false;
+  const { deviceId } = await repo.getSyncState();
+  const deleted = await transport.previousAccountDeleted({ owner, deviceId }, { userId }).catch(() => false);
+  if (!deleted || getRepo() !== repo || (await getAccountOwner(repo)) !== owner) return false;
+  await releaseStore(repo);
+  return true;
+}
+
 export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, get) => {
   bindSync({ set, get });
 
@@ -159,6 +182,7 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
           return;
         }
         await stopSyncing();
+        if (newSession) await adoptOrphanedStore(userId);
         const target = await chooseStoreFor(userId);
         if (target !== activeStoreId()) await switchTo(target);
         await claimStore(getRepo(), userId, { renewDevice: newSession });

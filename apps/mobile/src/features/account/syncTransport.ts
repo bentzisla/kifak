@@ -21,6 +21,8 @@
  * The body of a 200 is handed over as it came: the engine validates the response and every pulled event itself, and one
  * event it cannot read must not make the whole answer unusable. No token, email or name is ever put in an error.
  */
+import { PreviousAccountResponse } from '@app/sync-protocol';
+
 import { failureKindOfHttp, SyncTransportError, type SyncTransport } from '@/data/sync/transport';
 
 import { ApiRequestError, type ApiClient } from './api';
@@ -62,6 +64,18 @@ export function createSyncTransport(api: Pick<ApiClient, 'request'>): SyncTransp
           timeoutMs: SYNC_TIMEOUT_MS,
           userId: ctx?.userId,
         })) as Awaited<ReturnType<SyncTransport['sync']>>;
+      } catch (e) {
+        throw toTransportError(e);
+      }
+    },
+    async previousAccountDeleted({ owner, deviceId }, ctx) {
+      try {
+        const res = await api.request('POST', '/v1/me/previous-account', {
+          body: { userId: owner, deviceId },
+          schema: PreviousAccountResponse,
+          userId: ctx?.userId,
+        });
+        return res.deleted;
       } catch (e) {
         throw toTransportError(e);
       }

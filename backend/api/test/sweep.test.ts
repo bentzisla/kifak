@@ -1,7 +1,7 @@
 import { createExecutionContext, createScheduledController, waitOnExecutionContext } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
-import { REVOKED_SESSION_KEEP_DAYS, sweepAuthSessions } from "../src/auth/sweep";
+import { DELETED_DEVICE_KEEP_DAYS, REVOKED_SESSION_KEEP_DAYS, sweepAuthSessions } from "../src/auth/sweep";
 import worker from "../src/index";
 import { DAY_MS, unique } from "./helpers";
 
@@ -75,6 +75,37 @@ describe("sweepAuthSessions", () => {
     expect(await exists(aLive)).toBe(true);
     // The users themselves stay.
     expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE id IN (?, ?)").bind(a, b).first()).toEqual({ n: 2 });
+  });
+
+  it("deletes the tombstones of deleted accounts' refresh tokens once those tokens have expired", async () => {
+    const tombstone = async (expiresAt: string) => {
+      const hash = unique("tomb");
+      await env.DB.prepare("INSERT INTO deleted_refresh_tokens (refresh_hash, expires_at) VALUES (?, ?)").bind(hash, expiresAt).run();
+      return hash;
+    };
+    const kept = async (hash: string) =>
+      (await env.DB.prepare("SELECT 1 AS one FROM deleted_refresh_tokens WHERE refresh_hash = ?").bind(hash).first()) !== null;
+    const expired = await tombstone(iso(NOW - 1000));
+    const atThisInstant = await tombstone(iso(NOW));
+    const live = await tombstone(iso(NOW + 90 * DAY_MS));
+    expect(await sweepAuthSessions(env, new Date(NOW))).toBeGreaterThanOrEqual(1);
+    expect([await kept(expired), await kept(atThisInstant), await kept(live)]).toEqual([false, true, true]);
+  });
+
+  it("deletes the (account, device) tombstones of deleted accounts after 365 days", async () => {
+    expect(DELETED_DEVICE_KEEP_DAYS).toBe(365);
+    const tombstone = async (deletedAt: string) => {
+      const hash = unique("pair");
+      await env.DB.prepare("INSERT INTO deleted_devices (pair_hash, deleted_at) VALUES (?, ?)").bind(hash, deletedAt).run();
+      return hash;
+    };
+    const kept = async (hash: string) => (await env.DB.prepare("SELECT 1 AS one FROM deleted_devices WHERE pair_hash = ?").bind(hash).first()) !== null;
+    const cutoff = NOW - DELETED_DEVICE_KEEP_DAYS * DAY_MS;
+    const old = await tombstone(iso(cutoff - 1000));
+    const exactly = await tombstone(iso(cutoff));
+    const recent = await tombstone(iso(NOW - DAY_MS));
+    await sweepAuthSessions(env, new Date(NOW));
+    expect([await kept(old), await kept(exactly), await kept(recent)]).toEqual([false, true, true]);
   });
 
   it("does nothing to other tables", async () => {
