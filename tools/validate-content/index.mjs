@@ -777,6 +777,12 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     validateStoryLessonShape(ctx, file, exercises);
   }
 
+  // A spoken-language course needs the ear in every lesson: warn (open-items I26) when a non-story lesson never has
+  // the learner listen and answer (listen_select / listen_type).
+  if (!isStoryLesson && !exercises.some((e) => isObj(e) && typeof e.kind === 'string' && e.kind.startsWith('listen_'))) {
+    report.warn(file, 'exercises', 'Lesson has no listening exercise (listen_select or listen_type): add or convert one, using Arabic of the lesson itself');
+  }
+
   if (exercises.some((e) => isObj(e) && e.kind === 'grammar_tip') && !(unit && unit.grammarTip)) {
     report.error(file, 'exercises', 'grammar_tip exercise but unit.yaml has no grammarTip');
   }
