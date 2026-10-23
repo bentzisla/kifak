@@ -160,6 +160,8 @@ interface Course {             // content/course.yaml
   }[];
 }
 ```
+**Showing `byGender`:** the player shows an `ArText` resolved for the learner's addressee gender (`resolveGender`), except where the learner only recognizes the Arabic and does not say it: `match_pairs` Arabic cards, `read_select`'s prompt, `translate_select`'s options (and its correct answer in the feedback sheet) and `listen_select`'s text once shown. There both forms appear as "masc / fem" with both transliterations (`bothGenders` in `packages/core/src/engine/answers.ts`, open item I12): the text's own `ar` / `heTranslit` when each already holds two `" / "` forms (أهلا فيك / فيكِ), else the two resolved forms joined. Audio always plays the learner-gender clip (no clip exists for the joined text). Production (`tile_build`, `type_ar`, `speak`, `say_he_to_ar`, `what_would_you_say`, `fill_gap`, dialogue learner lines) keeps one form.
+
 The Zod schema in `packages/content-schema/src/schema.ts` is the executable form of this section; `bundle.ts` adds `CourseBundle` (course + characters + lexicon by id + units with their `lessonsData`), the `LexiconFile` / `CharactersFile` wrappers and `lessonOrder()`.
 
 ### Answer-matching rules (implemented in `packages/core/src/answer-match`, used by `packages/core/src/engine/answers.ts`)
