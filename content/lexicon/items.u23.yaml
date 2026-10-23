@@ -475,6 +475,10 @@ items:
   he:
   - מוקדם
   pos: adv
+  hearAlso:
+  - ar: بدري
+    heTranslit: בַּדְרִי
+    region: נשמע גם, באותה משמעות
   audio: []
   introducedIn: u23.l5
   tags:
