@@ -16,7 +16,7 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports migrations", () => {
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received migrations", () => {
   it("creates the eleven tables", async () => {
     expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_reports", "reports", "user_stats", "users"]);
   });
@@ -26,7 +26,7 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
       "id", "google_sub", "apple_sub", "email", "display_name", "handle", "avatar_url", "visibility", "searchable", "created_at",
       "display_name_custom",
     ]);
-    expect(await columns("events")).toEqual(["seq", "id", "user_id", "type", "created_at", "local_day", "payload", "xp", "device_id"]);
+    expect(await columns("events")).toEqual(["seq", "id", "user_id", "type", "created_at", "local_day", "payload", "xp", "device_id", "received_at", "counted"]);
     expect(await columns("auth_sessions")).toEqual([
       "id", "user_id", "refresh_hash", "device_label", "created_at", "expires_at", "revoked_at", "rotated_at", "prev_refresh_hash",
     ]);
@@ -50,7 +50,7 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
   it("creates the lookup indexes", async () => {
     const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'idx_%' ORDER BY name").all<{ name: string }>();
     expect(results.map((r) => r.name)).toEqual([
-      "idx_auth_sessions_prev_refresh", "idx_auth_sessions_user_id", "idx_blocks_blocked", "idx_events_user_day_xp", "idx_events_user_seq",
+      "idx_auth_sessions_prev_refresh", "idx_auth_sessions_user_id", "idx_blocks_blocked", "idx_events_user_counted_day_xp", "idx_events_user_seq",
       "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_problem_reports_handled", "idx_problem_reports_user_day", "idx_reports_reporter", "idx_reports_target", "idx_users_handle_lower",
     ]);
   });
@@ -68,12 +68,17 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
       const { results } = await env.DB.prepare(`EXPLAIN QUERY PLAN ${sql}`).bind(...binds).all<{ detail: string }>();
       return results.map((r) => r.detail).join(" | ");
     };
-    // Active days and per-day XP for the streak and the week: index only, newest first, no sort, no table reads.
-    const days = await plan("SELECT local_day, SUM(xp) FROM events WHERE user_id = ? AND local_day IS NOT NULL GROUP BY local_day ORDER BY local_day DESC LIMIT 400", "u");
-    expect(days).toContain("COVERING INDEX idx_events_user_day_xp");
+    // Active days and per-day XP for the streak and the week: COUNTED sessions only (0009), index only, newest first, no sort, no table reads.
+    const days = await plan("SELECT local_day, SUM(xp) FROM events WHERE user_id = ? AND counted = 1 AND local_day IS NOT NULL GROUP BY local_day ORDER BY local_day DESC LIMIT 400", "u");
+    expect(days).toContain("COVERING INDEX idx_events_user_counted_day_xp");
     expect(days).not.toContain("TEMP B-TREE");
-    // Sessions already stored for the pushed days.
-    expect(await plan("SELECT local_day, count(*) FROM events WHERE user_id = ? AND local_day IN (SELECT value FROM json_each(?)) GROUP BY local_day", "u", "[]")).toContain("idx_events_user_day_xp");
+    // The jump to the next older active day (the recursive step of readActivity): a seek, not a scan of the uncounted rows.
+    const step = await plan("SELECT MAX(local_day) FROM events WHERE user_id = ? AND counted = 1 AND local_day < ?", "u", "2026-10-14");
+    expect(step).toContain("idx_events_user_counted_day_xp (user_id=? AND counted=? AND local_day<?)");
+    // Sessions already stored for the pushed days (every session, counted or not).
+    const perDay = await plan("SELECT local_day, count(*) FROM events WHERE user_id = ? AND counted IN (0, 1) AND local_day IN (SELECT value FROM json_each(?)) GROUP BY local_day", "u", "[]");
+    expect(perDay).toContain("COVERING INDEX idx_events_user_counted_day_xp");
+    expect(perDay).toContain("(user_id=? AND counted=? AND local_day=?)");
     // The pull page: by (user_id, seq), already in seq order.
     const pull = await plan("SELECT seq, payload FROM events WHERE user_id = ? AND seq > ? AND id NOT IN (SELECT value FROM json_each(?)) ORDER BY seq LIMIT 501", "u", 0, "[]");
     expect(pull).toContain("idx_events_user_seq");

@@ -20,6 +20,17 @@ export const EARLIEST_EVENT_MS = Date.parse("2025-01-01T00:00:00.000Z");
 export const MAX_LOCAL_DAY_DRIFT_DAYS = 2;
 
 /**
+ * A session counts for what FRIENDS see (streak, XP total, week, activity charts) only if the Worker received it at most
+ * this many days after its `localDay` (UTC date of the receipt minus `localDay`). Offline-first (ADR 0007): a phone that
+ * was offline for days still syncs its sessions, they are stored and come back on the learner's own pulls unchanged,
+ * but one received later than this does not feed the friend numbers, so a client cannot back-date sessions to fake a
+ * streak. 3 days covers a long weekend offline plus the time zone slack (a `localDay` can trail the UTC date by a day)
+ * and is more than the 2-day drift the Worker accepts between `createdAt` and `localDay`, so a session is never
+ * excluded for the clock alone. A faker can still fill the last 3 days once.
+ */
+export const FRIEND_COUNT_GRACE_DAYS = 3;
+
+/**
  * Per-user lifetime storage cap. `events` is the only table that grows without a natural bound and a Workers Free D1
  * database holds 500 MB in all (auth and friends tables included), but this cap is deliberately NOT what protects the
  * database: abuse is bounded by the daily budgets below (at most 300 events and 1 MB per user per UTC day) and by the
