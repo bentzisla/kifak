@@ -148,7 +148,7 @@ exercises:
     - ar: لأ، مش هيك.
       heTranslit: לַאא, מִש הֵיכּ.
     answer: 1
-    hintHe: אמרו לכרים שאין בעיה, פעם אחרת (מדברים עם גבר)
+    hintHe: אמרו לכרים שאין בעיה, פעם אחרת
 - kind: tile_build
   promptHe: אולי הוא יבוא מחר, זה לא בטוח
   answer:

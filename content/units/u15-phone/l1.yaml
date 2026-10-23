@@ -107,7 +107,7 @@ exercises:
       heTranslit: עַלַא אִלְחַ'טּ
     he: על הקו
 - kind: translate_select
-  promptHe: "סמירה מתקשרת לכרים (גבר) ומציגה את עצמה. מה היא אומרת?"
+  promptHe: "סמירה מתקשרת לכרים ומציגה את עצמה. מה היא אומרת?"
   options:
   - ar: معك سميرة.
     heTranslit: מַעַכּ סַמִירַה.

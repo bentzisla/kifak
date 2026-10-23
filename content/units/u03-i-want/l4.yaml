@@ -126,7 +126,7 @@ exercises:
   - شكرا
   - كتير
 - kind: say_he_to_ar
-  promptHe: רוצה סוכר, כרים? (פונים לגבר)
+  promptHe: רוצה סוכר, כרים?
   target:
     ar: بدّك سكّر يا كريم؟
     heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
