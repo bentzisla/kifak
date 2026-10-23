@@ -1,6 +1,6 @@
 import { doneReviewSteps, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
@@ -174,17 +174,24 @@ function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: 'do
   );
 }
 
+/** What a tap on a locked path row says (gendered like the rest of the app). */
+export const LOCKED_NOTE = '{סיים|סיימי} קודם את השיעור הנוכחי';
+const LOCKED_HINT = 'נעול עד שיסתיים השיעור הנוכחי';
+
 function PathRow({
   step,
   index,
   onOpen,
   onOpenCheckpoint,
+  onLocked,
   anchorRef,
 }: {
   step: PathStep;
   index: number;
   onOpen: (lessonId: string, i: number) => void;
   onOpenCheckpoint: (unitId: string) => void;
+  /** A tap on a row that is not open yet: the screen says why (nothing opens). */
+  onLocked: () => void;
   anchorRef: RefObject<View | null>;
 }) {
   const { theme } = useTheme();
@@ -222,10 +229,12 @@ function PathRow({
     <Pressable
       ref={status === 'current' ? anchorRef : undefined}
       testID={testID}
-      disabled={!tappable}
-      onPress={() => (step.kind === 'lesson' ? onOpen(step.lessonId, index) : onOpenCheckpoint(step.unitId))}
-      accessibilityRole={tappable ? 'button' : undefined}
-      accessibilityState={{ disabled: !tappable }}
+      onPress={() => {
+        if (!tappable) return onLocked();
+        return step.kind === 'lesson' ? onOpen(step.lessonId, index) : onOpenCheckpoint(step.unitId);
+      }}
+      accessibilityRole="button"
+      accessibilityHint={tappable ? undefined : LOCKED_HINT}
       style={{
         flexDirection: 'row',
         alignItems: 'center',
@@ -329,6 +338,7 @@ function UnitCard({
   onOpenCheckpoint,
   anchorRef,
   onReviewStep,
+  onLocked,
 }: {
   unitId: string;
   number: number;
@@ -338,6 +348,7 @@ function UnitCard({
   doneCount: number;
   onOpen: (lessonId: string, i: number) => void;
   onOpenCheckpoint: (unitId: string) => void;
+  onLocked: () => void;
   anchorRef: RefObject<View | null>;
   onReviewStep: () => void;
 }) {
@@ -455,7 +466,7 @@ function UnitCard({
             <View style={{ gap: theme.space.s2 }}>
               {items.map(({ step, index }) => (
                 <View key={index} style={{ gap: theme.space.s2 }}>
-                  <PathRow step={step} index={index} onOpen={onOpen} onOpenCheckpoint={onOpenCheckpoint} anchorRef={anchorRef} />
+                  <PathRow step={step} index={index} onOpen={onOpen} onOpenCheckpoint={onOpenCheckpoint} onLocked={onLocked} anchorRef={anchorRef} />
                   {doneReviews.has(index) ? <ReviewStepRow state="done" count={0} onOpen={onReviewStep} /> : null}
                   {standingAfter === stepIdOf(step) ? <ReviewStepRow state="current" count={first?.count ?? 0} onOpen={onReviewStep} /> : null}
                 </View>
@@ -515,6 +526,16 @@ export default function LearnScreen() {
   const contentRef = useRef<View>(null);
   const nextRowRef = useRef<View>(null);
   const viewportH = useRef(0);
+
+  // A tap on a locked row says why nothing opened: a small note at the bottom for a few seconds.
+  const [lockedNote, setLockedNote] = useState(false);
+  const lockedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const showLockedNote = useCallback(() => {
+    setLockedNote(true);
+    clearTimeout(lockedTimer.current);
+    lockedTimer.current = setTimeout(() => setLockedNote(false), 2800);
+  }, []);
+  useEffect(() => () => clearTimeout(lockedTimer.current), []);
 
   const jumpToNext = useCallback(() => {
     const row = nextRowRef.current;
@@ -629,6 +650,7 @@ export default function LearnScreen() {
   };
 
   return (
+    <View style={{ flex: 1 }}>
     <Screen
       scroll
       scrollRef={scrollRef}
@@ -675,6 +697,7 @@ export default function LearnScreen() {
                       doneCount={doneCount}
                       onOpen={openStep}
                       onOpenCheckpoint={openStepCheckpoint}
+                      onLocked={showLockedNote}
                       anchorRef={nextRowRef}
                       onReviewStep={onContinue}
                     />
@@ -700,5 +723,27 @@ export default function LearnScreen() {
       </View>
       <WhatsNew />
     </Screen>
+    {lockedNote ? (
+      <View
+        testID="locked-note"
+        pointerEvents="none"
+        accessibilityLiveRegion="polite"
+        style={{ position: 'absolute', start: theme.space.gutter, end: theme.space.gutter, bottom: theme.space.s5, alignItems: 'center' }}
+      >
+        <View
+          style={{
+            backgroundColor: theme.colors.text,
+            borderRadius: theme.radius.pill,
+            paddingHorizontal: theme.space.s5,
+            paddingVertical: theme.space.s3,
+          }}
+        >
+          <AppText variant="heSmall" color="textInverse" maxFontSizeMultiplier={1.4} style={{ textAlign: 'center' }}>
+            {LOCKED_NOTE}
+          </AppText>
+        </View>
+      </View>
+    ) : null}
+    </View>
   );
 }
