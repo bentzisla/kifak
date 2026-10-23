@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadVoiceMap, voiceForLine, voiceName } from './voice-map.mjs';
+import { loadApplied } from '../tts-azure/eleven-only.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -23,7 +24,9 @@ const [mode, linesPath, dir, outPath] = args;
 if (!['mark', 'pick'].includes(mode) || !outPath) {
   throw new Error('usage: page.mjs mark|pick <lines.json> <dir> <out.html> [--keys ...] [--title ...] [--lead ...]');
 }
-const lines = JSON.parse(readFileSync(linesPath, 'utf8'));
+// mark: a line already in an applied list (accepted earlier, here or in another unit) is left out unless --include-applied.
+const appliedKeys = mode === 'mark' && !process.argv.includes('--include-applied') ? loadApplied() : new Map();
+const lines = JSON.parse(readFileSync(linesPath, 'utf8')).filter((l) => !appliedKeys.has(l.key));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const b64 = (p) => readFileSync(p).toString('base64');
 const player = (path) =>

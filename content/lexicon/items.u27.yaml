@@ -1,0 +1,563 @@
+items:
+- id: w.3eed
+  kind: word
+  text:
+    ar: عيد
+    heTranslit: עִיד
+  he:
+  - חג
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u27.l1
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.kull_3aam_w_intu_bkheer
+  kind: chunk
+  text:
+    ar: كلّ عام وإنتو بخير
+    heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר
+  he:
+  - חג שמח (לכל חג וליום הולדת)
+  - כל שנה ואתם בטוב
+  importance: 1
+  pos: phrase
+  msaContrast:
+    ar: كل عام وأنتم بخير
+    note: כך כותבים בכרטיס ברכה; בדיבור وإنتو
+  hearAlso:
+  - ar: كلّ سنة وإنتو سالمين
+    heTranslit: כֻּלּ סִנֶה וּאִנְתוּ סַאלְמִין
+    region: בכל מקום; נפוץ מאוד
+  audio: []
+  introducedIn: u27.l1
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.intu
+  kind: word
+  text:
+    ar: إنتو
+    heTranslit: אִנְתוּ
+  he:
+  - אתם
+  - אתן
+  importance: 2
+  pos: pron
+  msaContrast:
+    ar: أنتم
+    note: ספרותי; בדיבור إنتو
+  audio: []
+  introducedIn: u27.l1
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.w_inta_bkheer
+  kind: chunk
+  text:
+    ar: وإنتَ بخير / وإنتِ بخير
+    heTranslit: וּאִנְתֶה בִּח'ֵיר / וּאִנְתִ בִּח'ֵיר
+    byGender:
+      m:
+        ar: وإنتَ بخير
+        heTranslit: וּאִנְתֶה בִּח'ֵיר
+      f:
+        ar: وإنتِ بخير
+        heTranslit: וּאִנְתִ בִּח'ֵיר
+  he:
+  - גם לך (תשובה ל"חג שמח")
+  importance: 1
+  pos: phrase
+  acceptedVariants:
+  - وإنتِ بخير
+  hearAlso:
+  - ar: وإنتِ بخير
+    heTranslit: וּאִנְתִ בִּח'ֵיר
+    region: בגליל אומרים כך גם לגבר
+  audio: []
+  introducedIn: u27.l1
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.3eed_sa3eed
+  kind: chunk
+  text:
+    ar: عيد سعيد
+    heTranslit: עִיד סַעִיד
+  he:
+  - חג שמח
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u27.l1
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.jiraan
+  kind: word
+  text:
+    ar: جيران
+    heTranslit: גִ'ירַאן
+  he:
+  - שכנים
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u27.l1
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.hdiyye
+  kind: word
+  text:
+    ar: هديّة
+    heTranslit: הַדִיֶּה
+  he:
+  - מתנה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u27.l1
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.ramadan
+  kind: word
+  text:
+    ar: رمضان
+    heTranslit: רַמַצַ'אן
+  he:
+  - רמדאן
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u27.l2
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.ramadan_kareem
+  kind: chunk
+  text:
+    ar: رمضان كريم
+    heTranslit: רַמַצַ'אן כַּרִים
+  he:
+  - רמדאן כרים (ברכה לחודש רמדאן)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u27.l2
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.allah_akram
+  kind: chunk
+  text:
+    ar: الله أكرم
+    heTranslit: אַלְלַה אַכְרַם
+  he:
+  - התשובה ל"רמדאן כרים" (אלוהים נדיב יותר)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u27.l2
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.saayem
+  kind: word
+  text:
+    ar: صايم / صايمة
+    heTranslit: צַאיֵם / צַאיְמֶה
+    byGender:
+      m:
+        ar: صايم
+        heTranslit: צַאיֵם
+      f:
+        ar: صايمة
+        heTranslit: צַאיְמֶה
+  he:
+  - צם / צמה
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u27.l2
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.3eed_elfitr
+  kind: chunk
+  text:
+    ar: عيد الفطر
+    heTranslit: עִיד אִלְפִטְר
+  he:
+  - עיד אל-פיטר (החג בסוף רמדאן)
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u27.l2
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.3eed_mbaarak
+  kind: chunk
+  text:
+    ar: عيد مبارك
+    heTranslit: עִיד מֻבַּארַכּ
+  he:
+  - חג מבורך (ברכה לעיד)
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u27.l2
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.allah_ybaarik_feek
+  kind: chunk
+  text:
+    ar: الله يبارك فيك / الله يبارك فيكِ
+    heTranslit: אַלְלַה יְבַּארִכּ פִיכּ / אַלְלַה יְבַּארִכּ פִיכִּ
+    byGender:
+      m:
+        ar: الله يبارك فيك
+        heTranslit: אַלְלַה יְבַּארִכּ פִיכּ
+      f:
+        ar: الله يبارك فيكِ
+        heTranslit: אַלְלַה יְבַּארִכּ פִיכִּ
+  he:
+  - תודה (תשובה ל"מזל טוב" ול"חג מבורך")
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u27.l2
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.3eed_elmilad
+  kind: chunk
+  text:
+    ar: عيد الميلاد
+    heTranslit: עִיד אִלְמִילַאד
+  he:
+  - חג המולד (כריסמס)
+  importance: 3
+  pos: noun
+  hearAlso:
+  - ar: الكريسماس
+    heTranslit: אִלְכְּרִיסְמַאס
+    region: בכל מקום; מאנגלית
+  audio: []
+  introducedIn: u27.l3
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.3eed_milad
+  kind: chunk
+  text:
+    ar: عيد ميلاد
+    heTranslit: עִיד מִילַאד
+  he:
+  - יום הולדת
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u27.l3
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.3eed_elfis7
+  kind: chunk
+  text:
+    ar: عيد الفصح
+    heTranslit: עִיד אִלְפִצְח
+  he:
+  - פסחא
+  - פסח
+  importance: 4
+  pos: noun
+  hearAlso:
+  - ar: العيد الكبير
+    heTranslit: אִלְעִיד אִלְכְּבִיר
+    region: אצל נוצרים (פסחא)
+  audio: []
+  introducedIn: u27.l3
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.kneese
+  kind: word
+  text:
+    ar: كنيسة
+    heTranslit: כְּנִיסֶה
+  he:
+  - כנסייה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u27.l3
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.jaame3
+  kind: word
+  text:
+    ar: جامع
+    heTranslit: גַ'אמֵע
+  he:
+  - מסגד
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u27.l3
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.3eed_eladha
+  kind: chunk
+  text:
+    ar: عيد الأضحى
+    heTranslit: עִיד אִלְאַצְ'חַא
+  he:
+  - עיד אל-אדחא (חג הקורבן)
+  importance: 4
+  pos: noun
+  hearAlso:
+  - ar: العيد الكبير
+    heTranslit: אִלְעִיד אִלְכְּבִיר
+    region: אצל מוסלמים (עיד אל-אדחא)
+  audio: []
+  introducedIn: u27.l3
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.ma3mool
+  kind: word
+  text:
+    ar: معمول
+    heTranslit: מַעְמוּל
+  he:
+  - מעמול (עוגיות החג)
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u27.l3
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.mabrook
+  kind: chunk
+  text:
+    ar: مبروك
+    heTranslit: מַבְּרוּכּ
+  he:
+  - מזל טוב
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u27.l4
+  tags:
+  - u27
+  reviewStatus: draft
+- id: f.mabrook_X
+  kind: frame
+  text:
+    ar: مبروك ___
+    heTranslit: מַבְּרוּכּ ___
+  he:
+  - מזל טוב על ___
+  importance: 2
+  audio: []
+  introducedIn: u27.l4
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.3u2baal_3indak
+  kind: chunk
+  text:
+    ar: عقبال عندك / عقبال عندِك
+    heTranslit: עֻאְבַּאל עִנְדַכּ / עֻאְבַּאל עִנְדִכּ
+    byGender:
+      m:
+        ar: عقبال عندك
+        heTranslit: עֻאְבַּאל עִנְדַכּ
+      f:
+        ar: عقبال عندِك
+        heTranslit: עֻאְבַּאל עִנְדִכּ
+  he:
+  - בקרוב אצלך (שיגיע גם אליך)
+  importance: 2
+  pos: phrase
+  hearAlso:
+  - ar: عقبالك
+    heTranslit: עֻאְבַּאלַכּ
+    region: בכל מקום; קצר
+  audio: []
+  introducedIn: u27.l4
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.3irs
+  kind: word
+  text:
+    ar: عرس
+    heTranslit: עֻרְס
+  he:
+  - חתונה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u27.l4
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.itjawwaz
+  kind: chunk
+  text:
+    ar: اتجوّز
+    heTranslit: אִתְג'ַוַּז
+  he:
+  - הוא התחתן
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u27.l4
+  tags:
+  - u27
+  reviewStatus: draft
+- id: g.wish_reply
+  kind: grammar
+  text:
+    ar: كلّ عام وإنتو بخير، وإنتَ بخير · رمضان كريم، الله أكرم · مبروك، الله يبارك فيك · عقبال عندك، إن شاء الله
+    heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר, וּאִנְתֶה בִּח'ֵיר · רַמַצַ'אן כַּרִים, אַלְלַה אַכְרַם · מַבְּרוּכּ, אַלְלַה יְבַּארִכּ פִיכּ · עֻאְבַּאל עִנְדַכּ, אִנְשַאלְלַה
+    translitOverride: true
+  he:
+  - ברכה ותשובה קבועה בחגים ובשמחות
+  importance: 4
+  heExamples:
+  - חג שמח! – גם לך
+  - רמדאן נדיב! – אלוהים נדיב יותר
+  - מזל טוב! – תודה
+  - בקרוב אצלך! – בעזרת השם
+  audio: []
+  introducedIn: u27.l4
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.hafle
+  kind: word
+  text:
+    ar: حفلة
+    heTranslit: חַפְלֶה
+  he:
+  - מסיבה
+  importance: 3
+  pos: noun
+  audio: []
+  introducedIn: u27.l4
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.itwaffa
+  kind: chunk
+  text:
+    ar: توفّى / توفّت
+    heTranslit: תְוַפַּא / תְוַפַּת
+    byGender:
+      m:
+        ar: توفّى
+        heTranslit: תְוַפַּא
+      f:
+        ar: توفّت
+        heTranslit: תְוַפַּת
+  he:
+  - הוא נפטר
+  - היא נפטרה
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u27.l5
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.elbaqiyye_b7ayatak
+  kind: chunk
+  text:
+    ar: البقيّة بحياتك / البقيّة بحياتِك
+    heTranslit: אִלְבַּאִיֶּה בְּחַיַאתַכּ / אִלְבַּאִיֶּה בְּחַיַאתִכּ
+    byGender:
+      m:
+        ar: البقيّة بحياتك
+        heTranslit: אִלְבַּאִיֶּה בְּחַיַאתַכּ
+      f:
+        ar: البقيّة بحياتِك
+        heTranslit: אִלְבַּאִיֶּה בְּחַיַאתִכּ
+  he:
+  - משתתף בצערך / משתתפת בצערך
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u27.l5
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.7ayaatak_elbaaqye
+  kind: chunk
+  text:
+    ar: حياتك الباقية / حياتِك الباقية
+    heTranslit: חַיַאתַכּ אִלְבַּאאְיֶה / חַיַאתִכּ אִלְבַּאאְיֶה
+    byGender:
+      m:
+        ar: حياتك الباقية
+        heTranslit: חַיַאתַכּ אִלְבַּאאְיֶה
+      f:
+        ar: حياتِك الباقية
+        heTranslit: חַיַאתִכּ אִלְבַּאאְיֶה
+  he:
+  - תודה (תשובה ל"משתתף בצערך")
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u27.l5
+  tags:
+  - u27
+  reviewStatus: draft
+- id: c.allah_yir7amo
+  kind: chunk
+  text:
+    ar: الله يرحمو / الله يرحمها
+    heTranslit: אַלְלַה יִרְחַמוֹ / אַלְלַה יִרְחַמְהַא
+    byGender:
+      m:
+        ar: الله يرحمو
+        heTranslit: אַלְלַה יִרְחַמוֹ
+      f:
+        ar: الله يرحمها
+        heTranslit: אַלְלַה יִרְחַמְהַא
+  he:
+  - זיכרונו לברכה
+  - זיכרונה לברכה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u27.l5
+  tags:
+  - u27
+  reviewStatus: draft
+- id: w.3aza
+  kind: word
+  text:
+    ar: عزا
+    heTranslit: עַזַא
+  he:
+  - בית האבלים; ניחום אבלים
+  importance: 3
+  pos: noun
+  msaContrast:
+    ar: عزاء
+    note: כתיב ספרותי; בדיבור عزا
+  audio: []
+  introducedIn: u27.l5
+  tags:
+  - u27
+  reviewStatus: draft

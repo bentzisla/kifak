@@ -15,12 +15,15 @@
 // e (ֶה or ֵה, a dagesh may sit between): v4 reads every final ة as -a, and the course says -e.
 // --qaf and --imala only touch a line whose words line up (see text.mjs); table rows apply to any line.
 // Needs ELEVENLABS_API_KEY with text-to-speech permission. Existing clips are skipped, so a rerun resumes.
+// A line whose key is already in an applied list (an ElevenLabs clip Ben accepted, in this or another unit: same text
+// and voice) is skipped too, so nobody hears it twice; --include-applied makes it anyway.
 // <out dir>/sent.json records per key the text sent, the model and the voice id (apply.mjs copies them into applied/).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { speak, requireVoices } from './request.mjs';
 import { makeTextOf, textOptions } from './text.mjs';
 import { loadVoiceMap, splitPending, voiceForLine } from './voice-map.mjs';
+import { loadApplied } from '../tts-azure/eleven-only.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -40,7 +43,10 @@ if (!linesPath || !outDir || linesPath.startsWith('--') || outDir.startsWith('--
 if (!key) throw new Error('ELEVENLABS_API_KEY is not set');
 
 // Lines that are not speech (the Arabizi card) have Latin letters or digits.
-const all = JSON.parse(readFileSync(linesPath, 'utf8')).filter((l) => !/[A-Za-z0-9]/.test(l.ar));
+const applied = args.includes('--include-applied') ? new Map() : loadApplied();
+const speech = JSON.parse(readFileSync(linesPath, 'utf8')).filter((l) => !/[A-Za-z0-9]/.test(l.ar));
+const all = speech.filter((l) => !applied.has(l.key));
+if (speech.length > all.length) console.log(`${speech.length - all.length} lines already have an accepted ElevenLabs clip (applied list): skipped`);
 const { ready: lines, pending } = splitPending(all, map, allowPending);
 mkdirSync(outDir, { recursive: true });
 const sentPath = join(outDir, 'sent.json');
