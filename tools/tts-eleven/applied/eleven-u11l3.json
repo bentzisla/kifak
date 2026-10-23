@@ -1,0 +1,47 @@
+[
+ {
+  "key": "03091865011cc9c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الأحد",
+  "sent": "الأحد"
+ },
+ {
+  "key": "26a7652809d5ee17",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الثلاثا",
+  "sent": "التّلاتا"
+ },
+ {
+  "key": "c9a15b33e0c417cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الأربعا",
+  "sent": "الأربعا"
+ },
+ {
+  "key": "91928f4791bc93bc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يوم الأحد",
+  "sent": "يوم الأحد"
+ },
+ {
+  "key": "b1498ce46a91a0e9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "يوم الثلاثا",
+  "sent": "يوم التّلاتا"
+ }
+]
