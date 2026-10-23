@@ -1,0 +1,102 @@
+// ADR 0022: the level vocabulary standard. content/reference/level-vocab.yaml lists the words a learner needs at each
+// CEFR level; every word is either taught (`items`: the lexicon items that teach it), planned (`plan`: a unit that
+// is not written yet) or waiting for a catch-up lesson in the released unit it belongs to (`catchUp`, ADR 0023). So a
+// unit cannot be written without the words planned for it, and no gap goes unrecorded.
+import fs from 'fs';
+import path from 'path';
+import { parse as parseYaml } from 'yaml';
+
+export const LEVEL_VOCAB_FILE = 'reference/level-vocab.yaml';
+const UNIT_RE = /^u\d\d$/;
+const WORD_KEYS = new Set(['level', 'ar', 'he', 'items', 'plan', 'catchUp', 'late', 'belongs', 'note']);
+const unitOf = (lessonId) => (typeof lessonId === 'string' ? lessonId.slice(0, 3) : null);
+
+/**
+ * @param contentDir the content directory
+ * @param lexicon Map id -> { item, file } (validated lexicon)
+ * @param unitIds the ids of the units that exist (unit.yaml `id`)
+ * @param report Report (error / warn)
+ */
+export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
+  const file = LEVEL_VOCAB_FILE;
+  const units = [...unitIds].filter((u) => typeof u === 'string' && UNIT_RE.test(u)).sort();
+  const p = path.join(contentDir, file);
+  if (!fs.existsSync(p)) {
+    // The first level's section starts at u09; before that there is nothing to hold the course to.
+    if (units.some((u) => u >= 'u09')) report.error(file, '', 'File not found: the level vocabulary standard (ADR 0022) needs it once a unit from u09 on exists');
+    return;
+  }
+  let data;
+  try { data = parseYaml(fs.readFileSync(p, 'utf-8')); } catch (e) { report.error(file, '', `Failed to parse YAML: ${e.message.split('\n')[0]}`); return; }
+  const levels = data && typeof data.levels === 'object' && !Array.isArray(data.levels) ? data.levels : null;
+  if (!levels) { report.error(file, 'levels', 'levels must map each level to [first unit, last unit] of the section that completes it'); return; }
+  for (const [lv, span] of Object.entries(levels)) {
+    if (!Array.isArray(span) || span.length !== 2 || !span.every((u) => UNIT_RE.test(u)) || span[0] > span[1]) {
+      report.error(file, `levels.${lv}`, `levels.${lv} must be [first unit, last unit], e.g. [u17, u24]`);
+      delete levels[lv];
+    }
+  }
+  const words = Array.isArray(data.words) ? data.words : [];
+  if (!Array.isArray(data.words)) report.error(file, 'words', 'words must be a list');
+
+  const seen = new Set();
+  const perLevel = new Map(); // level -> { count, planned late, taught late }
+  words.forEach((w, i) => {
+    const where = `words[${i}]`;
+    if (!w || typeof w !== 'object' || Array.isArray(w)) return report.error(file, where, 'a word is an object { level, ar, he, items | plan }');
+    const label = `${w.ar ?? '?'} (${w.he ?? '?'})`;
+    for (const k of Object.keys(w)) if (!WORD_KEYS.has(k)) report.error(file, where, `${label}: unknown key "${k}"`);
+    if (!(w.level in levels)) return report.error(file, where, `${label}: level "${w.level}" is not one of ${Object.keys(levels).join(', ')}`);
+    if (typeof w.ar !== 'string' || !w.ar.trim()) report.error(file, where, 'ar must be the Arabic word');
+    if (typeof w.he !== 'string' || !w.he.trim()) report.error(file, where, `${label}: he must be its Hebrew meaning`);
+    const key = `${w.level}|${w.ar}|${w.he}`;
+    if (seen.has(key)) report.error(file, where, `${label}: listed twice for ${w.level}`);
+    seen.add(key);
+    const end = levels[w.level][1];
+    const stats = perLevel.get(w.level) ?? { count: 0, plannedLate: 0, taughtLate: 0, catchUp: 0 };
+    perLevel.set(w.level, stats);
+    stats.count++;
+    const hasItems = w.items !== undefined, hasPlan = w.plan !== undefined, hasCatchUp = w.catchUp !== undefined;
+    if (hasItems + hasPlan + hasCatchUp !== 1) return report.error(file, where, `${label}: give exactly one of items (the lexicon items that teach it), plan (an unwritten unit that will) or catchUp (the released unit whose catch-up lesson will)`);
+    if (hasCatchUp) {
+      if (!UNIT_RE.test(w.catchUp)) return report.error(file, where, `${label}: catchUp must be a unit id like u07`);
+      if (!unitIds.has(w.catchUp)) report.error(file, where, `${label}: catchUp ${w.catchUp} is not a unit yet; use plan for a unit that is not written`);
+      if (w.late !== undefined || w.belongs !== undefined) report.error(file, where, `${label}: late and belongs are for plan only (catchUp is where the word belongs)`);
+      stats.catchUp++;
+      return;
+    }
+    if (w.belongs !== undefined && !UNIT_RE.test(w.belongs)) report.error(file, where, `${label}: belongs must be a unit id like u07`);
+    if (hasItems) {
+      if (!Array.isArray(w.items) || w.items.length === 0) return report.error(file, where, `${label}: items must be a non-empty list of lexicon ids`);
+      if (w.late !== undefined) report.error(file, where, `${label}: late is only for a planned word (a taught word's unit is known)`);
+      let first = null;
+      for (const id of w.items) {
+        const entry = lexicon.get(id);
+        if (!entry) { report.error(file, where, `${label}: unknown lexicon item ${id}`); continue; }
+        const u = unitOf(entry.item.introducedIn);
+        if (u && (!first || u < first)) first = u;
+      }
+      if (first && first > end) stats.taughtLate++;
+      return;
+    }
+    if (!UNIT_RE.test(w.plan)) return report.error(file, where, `${label}: plan must be a unit id like u33`);
+    if (unitIds.has(w.plan)) {
+      report.error(file, where, `${label} is planned for ${w.plan}, which exists: teach it there and list its items, or move plan to a later unit`);
+    }
+    if (w.plan > end && w.late !== true) report.error(file, where, `${label}: ${w.plan} is after ${end}, the last unit of ${w.level}; plan it earlier or mark it late: true`);
+    if (w.plan <= end && w.late !== undefined) report.error(file, where, `${label}: late: true but ${w.plan} is within ${w.level} (ends ${end})`);
+    if (w.plan > end) stats.plannedLate++;
+  });
+
+  // A level's list must exist once its section is being written.
+  for (const [lv, [first, end]] of Object.entries(levels)) {
+    if (units.some((u) => u >= first) && !perLevel.has(lv)) {
+      report.error(file, `levels.${lv}`, `units of ${lv}'s section (${first}-${end}) exist but no ${lv} words are listed`);
+    }
+    const s = perLevel.get(lv);
+    if (s && s.plannedLate + s.taughtLate > 0) {
+      report.warn(file, `levels.${lv}`, `${s.plannedLate + s.taughtLate} of ${s.count} ${lv} words reach learners after ${end} (${s.taughtLate} taught late, ${s.plannedLate} planned late)`);
+    }
+    if (s && s.catchUp > 0) report.warn(file, `levels.${lv}`, `${s.catchUp} of ${s.count} ${lv} words wait for a catch-up lesson (ADR 0023)`);
+  }
+}

@@ -17,6 +17,7 @@ import {
 } from './tokens.mjs';
 import { arabicTiles, normalizeArabic, stripHebrewForTiles } from './answer-normalize.mjs';
 import { checkTranslitTree } from './translit-check.mjs';
+import { checkLevelVocab } from './level-vocab.mjs';
 
 const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
 const REVIEW_STATUSES = ['draft', 'model_reviewed', 'native_approved'];
@@ -1137,6 +1138,7 @@ export function validate(contentDir, options = {}) {
 
   checkCourseUnits(ctx, contentDir, course, unitsDir);
   checkIntroducedIn(ctx, unitLessons);
+  checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report);
 
   // Hebrew copy of course.yaml (titles) and characters.yaml (names, descriptions): markup and slash-gender rules.
   for (const { file, data } of hebrewCopy) lintSlashGender(data, '', file, report);

@@ -14,7 +14,7 @@
 Exactly the sections of the exemplar:
 1. **Can-do goal** (one sentence, "אחרי היחידה {תוכל|תוכלי} …"; the YAML field `goalHe` rejects the slash form `תוכל/י`).
 2. **Frames** (2–4) from §5, each with 3+ slot fillers.
-3. **New items table** — 20–35 items (30–42 from Section 5): `id | kind | ar (with shadda) | heTranslit | he | notes`. ID format: `w.` word, `c.` chunk, `f.` frame, `g.` grammar; ASCII slug of the pronunciation.
+3. **New items table** — 20–35 items (30–42 from Section 5), including every word `content/reference/level-vocab.yaml` plans for this unit (`plan: uNN`, ADR 0022; replace its `plan` with `items` when the unit is written, or move it on purpose): `id | kind | ar (with shadda) | heTranslit | he | notes`. ID format: `w.` word, `c.` chunk, `f.` frame, `g.` grammar; ASCII slug of the pronunciation.
 4. **Recycled items** from earlier units (≥ 8).
 5. **Grammar tip** (Hebrew, ≤ 40 words + 3 examples).
 6. **MSA contrast cards** — only where a learner who studied MSA in school would plausibly produce the MSA form.
