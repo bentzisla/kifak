@@ -100,8 +100,8 @@ exercises:
           ar: وبدِّك تشربي شي؟
           heTranslit: וּבִּדִּכּ תִשְרְבִי שִי?
   - speaker: user
-    userTask: speak
-    hintHe: "{בקש|בקשי} מים בנימוס"
+    userTask: say
+    hintHe: 'אני רוצה לשתות מים, בבקשה.'
     text:
       ar: بدّي أشرب مي، لو سمحت.
       heTranslit: בִּדִּי אַשְרַבּ מַיּ, לַו סַמַחְתּ.

@@ -165,8 +165,8 @@ exercises:
     text:
       ar: تمام، شكرا!
       heTranslit: תַמַאם, שֻכְּרַן!
-    userTask: speak
-    hintHe: "{אמור|אמרי} בסדר ותודה"
+    userTask: say
+    hintHe: 'בסדר, תודה!'
   - speaker: samira
     text:
       ar: العفو! مع السلامة.

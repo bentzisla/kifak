@@ -87,8 +87,8 @@ exercises:
     text:
       ar: لأ. الساعة ثلاثة.
       heTranslit: לַאא. אִסַּאעַה תַלַאתֶה.
-    userTask: speak
-    hintHe: לא. {אמור|אמרי} בשלוש
+    userTask: say
+    hintHe: 'לא. בשעה שלוש.'
   - speaker: samira
     text:
       ar: وأنا هون يوم السبت كمان. تعال! / وأنا هون يوم السبت كمان. تعالي!
@@ -118,8 +118,8 @@ exercises:
     text:
       ar: آه. الساعة ثلاثة و شوي.
       heTranslit: אַהּ. אִסַּאעַה תַלַאתֶה וּשְׁוַיּ.
-    userTask: speak
-    hintHe: "{אמור|אמרי} כן, קצת אחרי שלוש"
+    userTask: say
+    hintHe: 'כן. בשלוש וקצת.'
   - speaker: samira
     text:
       ar: في كمان موعد يوم الأربعا الساعة خمسة. بدّك؟ / في كمان موعد يوم الأربعا الساعة خمسة. بدِّك؟

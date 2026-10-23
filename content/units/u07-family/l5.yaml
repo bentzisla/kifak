@@ -161,8 +161,8 @@ exercises:
         text:
           ar: عندك ولاد يا أبو سمير؟
           heTranslit: עִנְדַכּ וְלַאד יַא אַבּוּ סַמִיר?
-        userTask: speak
-        hintHe: '{שאל|שאלי} את אבו סמיר אם יש לו ילדים'
+        userTask: say
+        hintHe: 'יש לך ילדים, אבו סמיר?'
       - speaker: abu_samir
         text:
           ar: آه، أنا متجوّز. عندي ولد وبنت. هاد ابني سمير.
@@ -185,8 +185,8 @@ exercises:
         text:
           ar: شو اسم أخوك؟
           heTranslit: שוּ אִסְם אַח'וּכּ?
-        userTask: speak
-        hintHe: '{שאל|שאלי} את אבו סמיר מה שם אחיו'
+        userTask: say
+        hintHe: 'מה השם של אח שלך?'
       - speaker: abu_samir
         text:
           ar: اسمو سامر. أخوي كبير. وأخوك؟ شو اسمو؟ / اسمو سامر. أخوي كبير. وأخوكِ؟ شو اسمو؟
