@@ -381,6 +381,10 @@ items:
   he:
   - שירים
   pos: noun
+  hearAlso:
+  - ar: غناني
+    heTranslit: ע'ַנַאנִי
+    region: נשמע גם
   audio: []
   introducedIn: u12.l3
   tags:
