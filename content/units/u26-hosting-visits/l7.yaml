@@ -1,0 +1,182 @@
+# Catch-up lesson (ADR 0023): guest, invite, stay: level words the unit did not teach. Built mostly on review.
+# TODO(native): عندكم ضيوف اليوم؟ / عزمت أم سمير على العشا / لسّا بكّير! ضلّ شوي: טבעי בשיחה עם חבר?
+id: u26.l7
+type: frame
+titleHe: "אורחים בבית"
+newItems:
+- w.dayf
+- c.3azamt
+- c.dall
+reviewItems:
+- w.3inna
+- w.elyom
+- w.haifa
+- w.ahwe
+- w.saade
+- w.asha
+- c.ahlan_wa_sahlan
+- c.nawwart
+- c.mnawwar_bahlo
+- c.uq3od
+- c.shu_btishrab
+- c.law_samaht
+- c.lissa_bakeer
+- c.khallik_shway
+- c.biddi_arooh
+- c.laazem_arooh
+- c.ma_baqdar
+- c.yislamo
+- c.marra_tanye
+- c.ta3al_zurna
+- c.maa_issalame
+exercises:
+- kind: intro_card
+  item: w.dayf
+- kind: listen_select
+  prompt:
+    ar: اليوم عنّا ضيوف.
+    heTranslit: אִלְיוֹם עִנַּא צְ'יוּף.
+  options:
+  - היום יש אצלנו אורחים.
+  - היום אנחנו אורחים אצלם.
+  - מחר יש אצלנו אורחים.
+  - היום אין אצלנו אורחים.
+  answer: 0
+- kind: tile_build
+  promptHe: יש אצלנו אורח מחיפה
+  answer:
+    ar: عنّا ضيف من حيفا.
+    heTranslit: עִנַּא צֵ'יף מִן חֵיפַא.
+  distractors:
+  - عندي
+  - على
+  - بيتك
+- kind: intro_card
+  item: c.3azamt
+- kind: tip_card
+  titleHe: להזמין אורח
+  bodyHe: |-
+    {ar:عزمت كريم على قهوة} = הזמנתי את כרים לקפה. מזמינים "על" משהו: {ar:على قهوة}, {ar:على العشا}.
+    {ar:عزمتنا} = היא הזמינה אותנו.
+    אורח אחד הוא {ar:ضيف}, וכמה אורחים הם {ar:ضيوف}.
+  examples:
+  - ar: عزمت كريم على قهوة.
+    heTranslit: עַזַמְת כַּרִים עַלַא אַהְוֶה.
+  - ar: أم سمير عزمتنا على العشا.
+    heTranslit: אֻםּ סַמִיר עַזַמַתְנַא עַלַא אִלְעַשַא.
+- kind: translate_select
+  promptHe: הזמנתי את כרים לקפה
+  options:
+  - ar: عزمت كريم على قهوة.
+    heTranslit: עַזַמְת כַּרִים עַלַא אַהְוֶה.
+  - ar: عزمت كريم على العشا.
+    heTranslit: עַזַמְת כַּרִים עַלַא אִלְעַשַא.
+  - ar: شربت قهوة مع كريم.
+    heTranslit: שְרִבְּת אַהְוֶה מַע כַּרִים.
+  - ar: كريم إجا على القهوة.
+    heTranslit: כַּרִים אִגַ'א עַלַא אִלְאַהְוֶה.
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: היום יש אצלנו אורחים
+  target:
+    ar: اليوم عنّا ضيوف.
+    heTranslit: אִלְיוֹם עִנַּא צְ'יוּף.
+  alsoAccept:
+  - ar: عنّا ضيوف اليوم.
+    heTranslit: עִנַּא צְ'יוּף אִלְיוֹם.
+- kind: intro_card
+  item: c.dall
+- kind: fill_gap
+  sentence:
+    ar: أم سمير عزمتنا على العشا.
+    heTranslit: אֻםּ סַמִיר עַזַמַתְנַא עַלַא אִלְעַשַא.
+  gapIndex: 2
+  options:
+  - عزمتنا
+  - نوّرت
+  - شربنا
+  answer: 0
+  meaningHe: אם סמיר הזמינה אותנו לארוחת ערב
+- kind: type_ar
+  promptHe: "{תגיד|תגידי} לכרים: תישאר אצלנו לארוחת ערב!"
+  answers:
+  - ضلّ عنّا للعشا
+  - ضلّ عنّا على العشا
+  - خلّيك عنّا للعشا
+  answersTranslit:
+  - צַ'ל עִנַּא לַלְעַשַא
+  - צַ'ל עִנַּא עַלַא אִלְעַשַא
+  - ח'ַלִּיכּ עִנַּא לַלְעַשַא
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أهلين! عندكم ضيوف اليوم؟
+      heTranslit: אַהְלֵין! עִנְדְכֻּם צְ'יוּף אִלְיוֹם?
+  - speaker: user
+    text:
+      ar: آه، عزمت أم سمير على العشا.
+      heTranslit: אַהּ, עַזַמְת אֻםּ סַמִיר עַלַא אִלְעַשַא.
+    userTask: say
+    hintHe: כן, הזמנתי את אם סמיר לארוחת ערב.
+  - speaker: karim
+    text:
+      ar: حلو! وأنا كمان بقدر أجي؟
+      heTranslit: חִלוּ! וַאנַא כַּמַאן בַּאְדַר אַגִ'י?
+  - speaker: user
+    text:
+      ar: أكيد! تعال، إنتَ كمان ضيف.
+      heTranslit: אַכִּיד! תַעַאל, אִנְתֶה כַּמַאן צֵ'יף.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} לו: בטח! בוא, גם אתה אורח."
+    distractors:
+    - ضيوف
+    - ضلّي
+    - عزمت
+  - speaker: karim
+    text:
+      ar: يلّا، بدّي أروح هلّق.
+      heTranslit: יַלַּא, בִּדִּי אַרוּח הַלַּא.
+  - speaker: user
+    text:
+      ar: لسّا بكّير! ضلّ شوي.
+      heTranslit: לִסַּא בַּכִּיר! צַ'ל שְוַיּ.
+    userTask: speak
+    hintHe: "{אמור|אמרי} לו שעוד מוקדם, ושיישאר עוד קצת"
+  - speaker: karim
+    text:
+      ar: يسلمو! بس ما بقدر، لازم أشتغل بكرا الصبح.
+      heTranslit: יִסְלַמוּ! בַּס מַא בַּאְדַר, לַאזִם אַשְׁתְעֵ'ל בֻּכְּרַא אִצֻּבְּח.
+  - speaker: user
+    text:
+      ar: ماشي، مع السلامة!
+      heTranslit: מַאשִי, מַע אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: "{אמור|אמרי}: בסדר, להתראות!"
+- kind: say_he_to_ar
+  promptHe: הזמנתי את כרים לקפה
+  target:
+    ar: عزمت كريم على قهوة.
+    heTranslit: עַזַמְת כַּרִים עַלַא אַהְוֶה.
+  alsoAccept:
+  - ar: عزمت كريم على فنجان قهوة.
+    heTranslit: עַזַמְת כַּרִים עַלַא פִנְגַ'אן אַהְוֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: لسّا بكّير! ضلّ شوي. / لسّا بكّير! ضلّي شوي.
+    heTranslit: לִסַּא בַּכִּיר! צַ'ל שְוַיּ. / לִסַּא בַּכִּיר! צַ'לִּי שְוַיּ.
+    byGender:
+      m:
+        ar: لسّا بكّير! ضلّ شوي.
+        heTranslit: לִסַּא בַּכִּיר! צַ'ל שְוַיּ.
+      f:
+        ar: لسّا بكّير! ضلّي شوي.
+        heTranslit: לִסַּא בַּכִּיר! צַ'לִּי שְוַיּ.
+  expected:
+  - ar: يسلمو، بس لازم أروح.
+    heTranslit: יִסְלַמוּ, בַּס לַאזִם אַרוּח.
+  - ar: ما بقدر، لازم أروح.
+    heTranslit: מַא בַּאְדַר, לַאזִם אַרוּח.
+  - ar: يسلمو، بس ما بقدر.
+    heTranslit: יִסְלַמוּ, בַּס מַא בַּאְדַר.
+  promptHe: "אם סמיר מבקשת {שתישאר|שתישארי} עוד קצת. {הודה|הודי} לה ו{אמור|אמרי} {שאתה חייב|שאת חייבת} ללכת."

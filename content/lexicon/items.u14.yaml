@@ -568,3 +568,446 @@ items:
   tags:
   - u14
   reviewStatus: draft
+# Catch-up lessons (ADR 0023): u14.l7 (rooms and the light), u14.l8 (book, pen and paper), u14.l9 (clean and dirty), u14.l10 (in the garden).
+# TODO(native): أوضة النوم אוֹצ'ִת אִנּוֹם, כמו ע'ֻרְפִת אִנּוֹם. أوضة נלמדת כאן רק בצירוף, ו-غرفة (u14.l1) נשארת נכונה. מספיק?
+# TODO(native): ضو צַ'ו (ḍaw, נבחר) או צ'וֹ (ḍō)? الضو אִצַּ'ו?
+# TODO(native): طفّي טַפִּי אותו דבר לגבר ולאישה (כמו خلّي)? או طفّي / طفّي עם הבדל בהגייה?
+# TODO(native): تلفزيون תִלְפִזְיוֹן (נבחר) או תַלְפִזְיוֹן?
+# TODO(native): ورقة וַרַאַה (waraʔa, נבחר) או וַרְאַה?
+# TODO(native): غرض ע'ַרַצ' ביחיד. בדיבור שכיח יותר أغراض (חפצים); לא נלמד כאן.
+# TODO(native): لقيت לַאֵית ו-خلّصت ח'ַלַּצְת: עבר בגוף ראשון כצ'אנק קפוא, כמו ما فهمت (u08), לפני העבר של U18. מספיק?
+# TODO(native): بنضّف בְּנַצֵּ'ף (b-naḍḍif) כמו بروح, בגוף ראשון בלבד.
+# TODO(native): اغسل / اغسلي אִע'ְסִל / אִע'ְסְלִי (נבחר)?
+# TODO(native): وسخ / وسخة וִסִח' / וִסְחַ'ה (נבחר) או וַסַח'?
+# TODO(native): مسكّر / مسكّرة מְסַכַּר / מְסַכְּרַה (נבחר): ة=a אחרי ر.
+# TODO(native): بسّة בִּסֶּה = חתולה (וגם חתול באופן כללי)? كلب כַּלְבּ נלמד לידה, כי השורה ברשימת הרמה היא הזוג חתול, כלב.
+- id: c.odet_nom
+  kind: chunk
+  importance: 2
+  text:
+    ar: أوضة نوم
+    heTranslit: אוֹצ'ִת נוֹם
+    translitOverride: true
+  he:
+  - חדר שינה
+  pos: phrase
+  acceptedVariants:
+  - اوضة نوم
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.tallaaje
+  kind: word
+  importance: 3
+  text:
+    ar: ثلّاجة
+    heTranslit: תַלַּאגֶ'ה
+  he:
+  - מקרר
+  pos: noun
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.talfizyon
+  kind: word
+  importance: 3
+  text:
+    ar: تلفزيون
+    heTranslit: תִלְפִזְיוֹן
+  he:
+  - טלוויזיה
+  pos: noun
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.daw
+  kind: word
+  importance: 2
+  text:
+    ar: ضو
+    heTranslit: צַ'ו
+  he:
+  - אור
+  pos: noun
+  msaContrast:
+    ar: ضوء
+    note: בכתב עם ء; אומרים ضو
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.taffi
+  kind: chunk
+  importance: 2
+  text:
+    ar: طفّي
+    heTranslit: טַפִּי
+  he:
+  - כבה
+  - כבי
+  pos: verb
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.ard
+  kind: word
+  importance: 2
+  text:
+    ar: أرض
+    heTranslit: אַרְצ'
+  he:
+  - רצפה
+  - אדמה
+  pos: noun
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.taht
+  kind: word
+  importance: 2
+  text:
+    ar: تحت
+    heTranslit: תַחְת
+  he:
+  - מתחת ל־
+  - למטה
+  pos: prep
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.ktaab
+  kind: word
+  importance: 2
+  text:
+    ar: كتاب
+    heTranslit: כְּתַאבּ
+  he:
+  - ספר
+  pos: noun
+  audio: []
+  introducedIn: u14.l8
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.wara2a
+  kind: word
+  importance: 3
+  text:
+    ar: ورقة
+    heTranslit: וַרַאַה
+  he:
+  - דף
+  - נייר
+  pos: noun
+  audio: []
+  introducedIn: u14.l8
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.alam
+  kind: word
+  importance: 3
+  text:
+    ar: قلم
+    heTranslit: אַלַם
+  he:
+  - עט
+  pos: noun
+  audio: []
+  introducedIn: u14.l8
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.gharad
+  kind: word
+  importance: 3
+  text:
+    ar: غرض
+    heTranslit: ע'ַרַצ'
+  he:
+  - חפץ
+  - דבר
+  pos: noun
+  audio: []
+  introducedIn: u14.l8
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.hutt
+  kind: chunk
+  importance: 2
+  text:
+    ar: حطّ / حطّي
+    heTranslit: חֻטּ / חֻטִּי
+    byGender:
+      m:
+        ar: حطّ
+        heTranslit: חֻטּ
+      f:
+        ar: حطّي
+        heTranslit: חֻטִּי
+  he:
+  - שים
+  - שימי
+  pos: verb
+  msaContrast:
+    ar: ضع
+    note: ספר הלימוד; אומרים حطّ
+  audio: []
+  introducedIn: u14.l8
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.la2eet
+  kind: chunk
+  importance: 2
+  text:
+    ar: لقيت
+    heTranslit: לַאֵית
+  he:
+  - מצאתי
+  pos: verb
+  msaContrast:
+    ar: وجدت
+    note: ספר הלימוד; אומרים لقيت
+  audio: []
+  introducedIn: u14.l8
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.ndeef
+  kind: word
+  importance: 3
+  text:
+    ar: نضيف / نضيفة
+    heTranslit: נְצ'ִיף / נְצ'ִיפֶה
+  he:
+  - נקי
+  - נקייה
+  pos: adj
+  msaContrast:
+    ar: نظيف
+    note: בכתב עם ظ; אומרים نضيف
+  acceptedVariants:
+  - نظيف
+  - نظيفة
+  audio: []
+  introducedIn: u14.l9
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.wisekh
+  kind: word
+  importance: 3
+  text:
+    ar: وسخ / وسخة
+    heTranslit: וִסִח' / וִסְחַ'ה
+  he:
+  - מלוכלך
+  - מלוכלכת
+  pos: adj
+  audio: []
+  introducedIn: u14.l9
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.saboon
+  kind: word
+  importance: 3
+  text:
+    ar: صابون
+    heTranslit: צַאבּוּן
+  he:
+  - סבון
+  pos: noun
+  audio: []
+  introducedIn: u14.l9
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.ighsil
+  kind: chunk
+  importance: 3
+  text:
+    ar: اغسل / اغسلي
+    heTranslit: אִע'ְסִל / אִע'ְסְלִי
+    byGender:
+      m:
+        ar: اغسل
+        heTranslit: אִע'ְסִל
+      f:
+        ar: اغسلي
+        heTranslit: אִע'ְסְלִי
+  he:
+  - שטוף
+  - שטפי
+  pos: verb
+  audio: []
+  introducedIn: u14.l9
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.bnaddif
+  kind: chunk
+  importance: 3
+  text:
+    ar: بنضّف
+    heTranslit: בְּנַצֵּ'ף
+  he:
+  - אני מנקה
+  pos: verb
+  audio: []
+  introducedIn: u14.l9
+  tags:
+  - u14
+  reviewStatus: draft
+- id: c.khallast
+  kind: chunk
+  importance: 2
+  text:
+    ar: خلّصت
+    heTranslit: ח'ַלַּצְת
+  he:
+  - סיימתי
+  pos: verb
+  audio: []
+  introducedIn: u14.l9
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.jneene
+  kind: word
+  importance: 3
+  text:
+    ar: جنينة
+    heTranslit: ג'ְנֵינֶה
+  he:
+  - גינה
+  - פארק
+  pos: noun
+  msaContrast:
+    ar: حديقة
+    note: שלטים; אומרים جنينة
+  audio: []
+  introducedIn: u14.l10
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.barra
+  kind: word
+  importance: 2
+  text:
+    ar: برّا
+    heTranslit: בַּרַּא
+  he:
+  - בחוץ
+  - החוצה
+  pos: adv
+  msaContrast:
+    ar: خارج
+    note: בכתב; אומרים برّا
+  audio: []
+  introducedIn: u14.l10
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.bisse
+  kind: word
+  importance: 3
+  text:
+    ar: بسّة
+    heTranslit: בִּסֶּה
+  he:
+  - חתולה
+  - חתול
+  pos: noun
+  msaContrast:
+    ar: قطّة
+    note: ספר הלימוד; אומרים بسّة
+  audio: []
+  introducedIn: u14.l10
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.kalb
+  kind: word
+  importance: 3
+  text:
+    ar: كلب
+    heTranslit: כַּלְבּ
+  he:
+  - כלב
+  pos: noun
+  audio: []
+  introducedIn: u14.l10
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.maftooh
+  kind: word
+  importance: 2
+  text:
+    ar: مفتوح / مفتوحة
+    heTranslit: מַפְתוּח / מַפְתוּחַה
+  he:
+  - פתוח
+  - פתוחה
+  pos: adj
+  audio: []
+  introducedIn: u14.l10
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.msakkar
+  kind: word
+  importance: 2
+  text:
+    ar: مسكّر / مسكّرة
+    heTranslit: מְסַכַּר / מְסַכְּרַה
+  he:
+  - סגור
+  - סגורה
+  pos: adj
+  msaContrast:
+    ar: مغلق
+    note: שלטים; אומרים مسكّر
+  audio: []
+  introducedIn: u14.l10
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.jahez
+  kind: word
+  importance: 2
+  text:
+    ar: جاهز / جاهزة
+    heTranslit: ג'ַאהֶז / ג'ַאהְזֶה
+    byGender:
+      m:
+        ar: جاهز
+        heTranslit: ג'ַאהֶז
+      f:
+        ar: جاهزة
+        heTranslit: ג'ַאהְזֶה
+  he:
+  - מוכן
+  - מוכנה
+  pos: adj
+  audio: []
+  introducedIn: u14.l10
+  tags:
+  - u14
+  reviewStatus: draft

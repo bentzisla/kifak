@@ -38,6 +38,11 @@ newItems:
 - w.baadeen
 - g.place_words
 - c.mish_baeed
+- w.bein
+- w.foo
+- w.bosta
+- w.maktabe
+- c.bin_nuss
 grammarTip:
   titleHe: מילות מקום
   bodyHe: |-
@@ -63,6 +68,7 @@ lessons:
 - l3
 - l4
 - l5
+- l6
 checkpoint:
   promptHe: '{אתה|את} ברחוב ו{מחפש|מחפשת} בית מרקחת. {שאל|שאלי} את כרים איפה הוא, {הבן|הבני} הסבר קצר ("ישר ואז ימינה"), ובסוף {הודה|הודי}.'
   turns:

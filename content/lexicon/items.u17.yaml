@@ -557,3 +557,36 @@ items:
   tags:
   - u17
   reviewStatus: draft
+# Catch-up lesson u17.l7 (ADR 0023): words from content/reference/level-vocab.yaml.
+# TODO(native): انبسطت — אִנְבַּסַטְת = נהניתי, היה לי כיף. انبسطت كتير טבעי לסיום יום?
+- id: c.inbasatt
+  kind: chunk
+  importance: 2
+  text:
+    ar: انبسطت / انبسط
+    heTranslit: אִנְבַּסַטְת / אִנְבַּסַט
+  he:
+  - נהניתי / הוא נהנה
+  - נהנית (לגבר)
+  pos: verb
+  audio: []
+  introducedIn: u17.l7
+  tags:
+  - u17
+  reviewStatus: draft
+# TODO(native): تمشّيت — תְמַשֵּׁית (או אִתְמַשֵּׁית?), טיול ברגל בשביל הכיף. تمشّينا بالسوق טבעי?
+- id: c.tmashsheet
+  kind: chunk
+  importance: 3
+  text:
+    ar: تمشّيت / تمشّى
+    heTranslit: תְמַשֵּׁית / תְמַשַּׁא
+  he:
+  - טיילתי ברגל / הוא טייל ברגל
+  - טיילת ברגל (לגבר)
+  pos: verb
+  audio: []
+  introducedIn: u17.l7
+  tags:
+  - u17
+  reviewStatus: draft

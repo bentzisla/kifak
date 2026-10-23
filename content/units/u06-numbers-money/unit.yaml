@@ -43,6 +43,19 @@ newItems:
   - w.tisi3ta3sh
   - w.ishreen
   - c.mish_ghali
+  - w.kam
+  - w.si3r
+  - w.mitein
+  - w.tultmiyye
+  - w.arba3miyye
+  - w.khamsmiyye
+  - w.sittmiyye
+  - w.saba3miyye
+  - w.tmanmiyye
+  - w.tisa3miyye
+  - w.alf
+  - w.alfein
+  - w.malyoon
 grammarTip:
   titleHe: מספר + שקל
   bodyHe: |-
@@ -69,6 +82,8 @@ lessons:
   - l3
   - l4
   - l5
+  - l6
+  - l7
 checkpoint:
   promptHe: "{אתה|את} בבית הקפה של אבו סמיר. {שאל|שאלי} כמה עולים הקפה והמיץ, {הגב|הגיבי} שהמיץ יקר, ו{אמור|אמרי} שיש לך עשרים שקלים."
   turns:

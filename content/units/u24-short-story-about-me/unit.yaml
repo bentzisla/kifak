@@ -70,6 +70,22 @@ newItems:
 - c.akher_usbu3
 - c.rje3t
 - c.ahsan_shi
+- w.taalet
+- w.raabe3
+- w.khaames
+- w.saades
+- w.saabe3
+- c.ballasht
+- c.kammalt
+- w.taamen
+- w.taase3
+- w.3aasher
+- w.el3aalam
+- w.badaal
+- w.hatta
+- c.lahek
+- w.mishaan
+- w.law
 grammarTip:
   titleHe: לפני ש- ואחרי ש- = {ar:قبل ما} / {ar:بعد ما}
   bodyHe: |-
@@ -100,6 +116,9 @@ lessons:
 - l4
 - l5
 - l6
+- l7
+- l8
+- l9
 checkpoint:
   promptHe: "{ספר|ספרי} מה עשית ביום שישי שעבר (קודם, אחר כך, בסוף), למה, ומה התוכניות שלך לשבוע הבא."
   turns:

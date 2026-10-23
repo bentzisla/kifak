@@ -1,0 +1,175 @@
+id: u12.l10
+type: frame
+titleHe: "משחקים וספורט"
+newItems:
+- w.li3be
+- w.koora
+- w.mal3ab
+- c.barkod
+- c.barba7
+- c.bakhsar
+- c.ba7dar
+reviewItems:
+- c.bil3ab
+- w.riyaada
+- w.elsabt
+- f.yom_X
+- w.hay
+- w.helw
+- c.kull_yom
+- w.issobh
+- w.abuuy
+- w.maa
+- c.w_inta
+- c.ta3al
+- c.areeb_min
+- w.hon
+- w.kaman
+- w.daayman
+- w.a7yaanan
+- c.rah_aji
+- c.yalla
+- w.arbaa
+exercises:
+- kind: intro_card
+  item: w.li3be
+- kind: intro_card
+  item: w.koora
+- kind: intro_card
+  item: w.mal3ab
+- kind: tip_card
+  titleHe: משחק, מגרש ו{ar:بلعب}
+  bodyHe: |-
+    {ar:لعبة} (משחק) ו-{ar:ملعب} (מגרש) מהשורש של {ar:بلعب} (אני {משחק|משחקת}).
+    {ar:م} בהתחלה מסמנת מקום, כמו {ar:مطعم} (מסעדה), ובעברית מגרש, משרד.
+    {ar:بلعب كورة} = אני {משחק|משחקת} כדורגל.
+  examples:
+  - ar: بلعب كورة
+    heTranslit: בִּלְעַב כּוֹרַה
+  - ar: هاي لعبة حلوة
+    heTranslit: הַאי לִעְבֶּה חִלְוֶה
+- kind: listen_select
+  prompt: w.mal3ab
+  options:
+  - מגרש
+  - משחק
+  - כדורגל
+  - ספורט
+  answer: 0
+- kind: tile_build
+  promptHe: אני {משחק|משחקת} כדורגל בשבת
+  answer:
+    ar: بلعب كورة يوم السبت
+    heTranslit: בִּלְעַב כּוֹרַה יוֹם אִסַּבְּת
+  distractors:
+  - لعبة
+  - ملعب
+  - الجمعة
+- kind: intro_card
+  item: c.barkod
+- kind: intro_card
+  item: c.barba7
+- kind: intro_card
+  item: c.bakhsar
+- kind: intro_card
+  item: c.ba7dar
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بركض
+      heTranslit: בַּרְכֻּצ'
+    he: אני {רץ|רצה}
+  - ar:
+      ar: بربح
+      heTranslit: בַּרְבַּח
+    he: אני {מנצח|מנצחת}
+  - ar:
+      ar: بخسر
+      heTranslit: בַּח'ְסַר
+    he: אני {מפסיד|מפסידה}
+  - ar:
+      ar: بحضر
+      heTranslit: בַּחְצַ'ר
+    he: אני צופה
+  - ar:
+      ar: ملعب
+      heTranslit: מַלְעַבּ
+    he: מגרש
+- kind: listen_type
+  audio:
+    ar: أحيانا بربح وأحيانا بخسر
+    heTranslit: אַחְיַאנַן בַּרְבַּח וּאַחְיַאנַן בַּח'ְסַר
+    translitOverride: true
+  answers:
+  - أحيانا بربح وأحيانا بخسر
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أنا بلعب كورة يوم السبت. وإنتَ؟ / أنا بلعب كورة يوم السبت. وإنتِ؟
+      heTranslit: אַנַא בִּלְעַב כּוֹרַה יוֹם אִסַּבְּת. וּאִנְתֶה? / אַנַא בִּלְעַב כּוֹרַה יוֹם אִסַּבְּת. וּאִנְתִ?
+      byGender:
+        m:
+          ar: أنا بلعب كورة يوم السبت. وإنتَ؟
+          heTranslit: אַנַא בִּלְעַב כּוֹרַה יוֹם אִסַּבְּת. וּאִנְתֶה?
+        f:
+          ar: أنا بلعب كورة يوم السبت. وإنتِ؟
+          heTranslit: אַנַא בִּלְעַב כּוֹרַה יוֹם אִסַּבְּת. וּאִנְתִ?
+  - speaker: user
+    text:
+      ar: لأ، بحضر الكورة بس.
+      heTranslit: לַאא, בַּחְצַ'ר אִלְכּוֹרַה בַּס.
+    userTask: speak
+    hintHe: "{אמור|אמרי} שלא, {אתה רק צופה|את רק צופה} בכדורגל"
+  - speaker: karim
+    text:
+      ar: تعال يوم السبت! الملعب قريب من هون. / تعالي يوم السبت! الملعب قريب من هون.
+      heTranslit: תַעַאל יוֹם אִסַּבְּת! אִלְמַלְעַבּ אַרִיב מִן הוֹן. / תַעַאלִי יוֹם אִסַּבְּת! אִלְמַלְעַבּ אַרִיב מִן הוֹן.
+      byGender:
+        m:
+          ar: تعال يوم السبت! الملعب قريب من هون.
+          heTranslit: תַעַאל יוֹם אִסַּבְּת! אִלְמַלְעַבּ אַרִיב מִן הוֹן.
+        f:
+          ar: تعالي يوم السبت! الملعب قريب من هون.
+          heTranslit: תַעַאלִי יוֹם אִסַּבְּת! אִלְמַלְעַבּ אַרִיב מִן הוֹן.
+  - speaker: user
+    text:
+      ar: بس أنا دايما بخسر!
+      heTranslit: בַּס אַנַא דַּאיְמַן בַּח'ְסַר!
+      translitOverride: true
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} ש{אתה תמיד מפסיד|את תמיד מפסידה}"
+    distractors:
+    - بربح
+    - لعبة
+    - بركض
+  - speaker: karim
+    text:
+      ar: أنا كمان! أحيانا بربح وأحيانا بخسر.
+      heTranslit: אַנַא כַּמַאן! אַחְיַאנַן בַּרְבַּח וּאַחְיַאנַן בַּח'ְסַר.
+      translitOverride: true
+  - speaker: user
+    text:
+      ar: تمام. رح أجي يوم السبت.
+      heTranslit: תַמַאם. רַח אַגִ'י יוֹם אִסַּבְּת.
+    userTask: say
+    hintHe: בסדר. אני אבוא בשבת.
+  - speaker: karim
+    text:
+      ar: يلّا! يوم السبت الساعة أربعة.
+      heTranslit: יַלַּא! יוֹם אִסַּבְּת אִסַּאעַה אַרְבַּעַה.
+- kind: say_he_to_ar
+  promptHe: אני {רץ|רצה} כל יום בבוקר
+  target:
+    ar: بركض كلّ يوم الصبح
+    heTranslit: בַּרְכֻּצ' כֻּלּ יוֹם אִצֻּבְּח
+- kind: say_he_to_ar
+  promptHe: אני צופה בכדורגל עם אבא שלי
+  target:
+    ar: بحضر الكورة مع أبوي
+    heTranslit: בַּחְצַ'ר אִלְכּוֹרַה מַע אַבוּי
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: זה משחק יפה"
+  target:
+    ar: هاي لعبة حلوة
+    heTranslit: הַאי לִעְבֶּה חִלְוֶה

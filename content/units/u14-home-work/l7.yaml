@@ -1,0 +1,177 @@
+# Catch-up lesson (ADR 0023): words of level-vocab.yaml (catchUp: u14). Uses only u01-u14.
+# TODO(native): جودي في أوضة النوم ו-التخت في أوضة النوم טבעיים, עם أوضة במקום غرفة?
+id: u14.l7
+type: intro
+titleHe: "חדר שינה ומקרר"
+newItems:
+- c.odet_nom
+- w.tallaaje
+- w.talfizyon
+- w.daw
+- c.taffi
+- w.ard
+- w.taht
+reviewItems:
+- w.ghurfe
+- g.idafa_ta
+- w.nom
+- w.haleeb
+- w.fi
+- w.salon
+- w.matbakh
+- w.miftaah
+- w.tawle
+- w.daftar
+- w.3ala
+- w.takht
+- c.law_samaht
+- c.masa_elkheer
+- c.masa_ennoor
+- w.ween
+- c.yislamo
+- w.kaman
+exercises:
+- kind: intro_card
+  item: c.odet_nom
+- kind: intro_card
+  item: w.tallaaje
+- kind: intro_card
+  item: w.talfizyon
+- kind: tip_card
+  titleHe: "{ar:أوضة} וגם {ar:غرفة}"
+  bodyHe: |-
+    {ar:أوضة} (אוֹצַ'ה) היא חדר, כמו {ar:غرفة}. בבית שומעים אותה הרבה.
+    חדר השינה: {ar:أوضة النوم} (אוֹצ'ִת אִנּוֹם) או {ar:غرفة النوم}. שתיהן נכונות.
+  examples:
+  - ar: أوضة النوم
+    heTranslit: אוֹצ'ִת אִנּוֹם
+    translitOverride: true
+  - ar: غرفة النوم
+    heTranslit: ע'ֻרְפִת אִנּוֹם
+    translitOverride: true
+- kind: listen_select
+  prompt: w.tallaaje
+  options:
+  - מקרר
+  - טלוויזיה
+  - חדר שינה
+  - ארון
+  answer: 0
+- kind: tile_build
+  promptHe: החלב במקרר.
+  answer:
+    ar: الحليب في الثلّاجة.
+    heTranslit: אִלְחַלִיב פִי אִתַּלַּאגֶ'ה.
+  distractors:
+  - تلفزيون
+  - تخت
+  - صالون
+- kind: intro_card
+  item: w.daw
+- kind: intro_card
+  item: c.taffi
+- kind: intro_card
+  item: w.ard
+- kind: intro_card
+  item: w.taht
+- kind: tip_card
+  titleHe: "{ar:طفّي} לגבר ולאישה"
+  bodyHe: |-
+    {ar:طفّي الضو} (טַפִּי אִצַּ'ו) = {כבה|כבי} את האור. אותה מילה לגבר ולאישה.
+    {ar:تحت} (תַחְת) = מתחת, ההפך של {ar:على}.
+  examples:
+  - ar: طفّي الضو
+    heTranslit: טַפִּי אִצַּ'ו
+  - ar: المفتاح تحت الطاولة
+    heTranslit: אִלְמִפְתַאח תַחְת אִטַּאוְלֶה
+- kind: tile_build
+  promptHe: המפתח מתחת לשולחן.
+  answer:
+    ar: المفتاح تحت الطاولة.
+    heTranslit: אִלְמִפְתַאח תַחְת אִטַּאוְלֶה.
+  distractors:
+  - على
+  - ثلّاجة
+  - ضو
+- kind: say_he_to_ar
+  promptHe: הטלוויזיה בסלון
+  target:
+    ar: التلفزيون في الصالون.
+    heTranslit: אִתִּלְפִזְיוֹן פִי אִסַּאלוֹן.
+- kind: fill_gap
+  meaningHe: המחברת על הרצפה
+  sentence:
+    ar: الدفتر على الأرض.
+    heTranslit: אִדַּפְתַר עַלַא אִלְאַרְצ'.
+  gapIndex: 2
+  options:
+  - الأرض
+  - الضو
+  - التلفزيون
+  answer: 0
+  explainHe: "{ar:الأرض} = הרצפה (וגם האדמה)."
+- kind: dialogue
+  lines:
+  - speaker: umm_samir
+    text:
+      ar: مسا الخير! وين جودي؟
+      heTranslit: מַסַא אִלְח'ֵיר! וֵין ג'וּדִי?
+  - speaker: user
+    text:
+      ar: مسا النور! جودي في أوضة النوم.
+      heTranslit: מַסַא אִנּוּר! ג'וּדִי פִי אוֹצ'ִת אִנּוֹם.
+      translitOverride: true
+    userTask: say
+    hintHe: 'ערב טוב! ג׳ודי בחדר השינה.'
+    alsoAccept:
+    - ar: مسا النور! جودي في غرفة النوم.
+      heTranslit: מַסַא אִנּוּר! ג'וּדִי פִי ע'ֻרְפִת אִנּוֹם.
+      translitOverride: true
+  - speaker: umm_samir
+    text:
+      ar: والتلفزيون في الصالون... طفّي التلفزيون، لو سمحت. / والتلفزيون في الصالون... طفّي التلفزيون، لو سمحتِ.
+      heTranslit: וּאִתִּלְפִזְיוֹן פִי אִסַּאלוֹן... טַפִּי אִתִּלְפִזְיוֹן, לַו סַמַחְתּ. / וּאִתִּלְפִזְיוֹן פִי אִסַּאלוֹן... טַפִּי אִתִּלְפִזְיוֹן, לַו סַמַחְתִּי.
+      translitOverride: true
+      byGender:
+        m:
+          ar: والتلفزيون في الصالون... طفّي التلفزيون، لو سمحت.
+          heTranslit: וּאִתִּלְפִזְיוֹן פִי אִסַּאלוֹן... טַפִּי אִתִּלְפִזְיוֹן, לַו סַמַחְתּ.
+        f:
+          ar: والتلفزيون في الصالون... طفّي التلفزيون، لو سمحتِ.
+          heTranslit: וּאִתִּלְפִזְיוֹן פִי אִסַּאלוֹן... טַפִּי אִתִּלְפִזְיוֹן, לַו סַמַחְתִּי.
+          translitOverride: true
+  - speaker: user
+    text:
+      ar: تمام. والضو كمان؟
+      heTranslit: תַמַאם. וּאִצַּ'ו כַּמַאן?
+    userTask: tile_build
+    hintHe: "{שאל|שאלי} אם גם את האור"
+    distractors:
+    - ثلّاجة
+    - أرض
+    - تحت
+  - speaker: umm_samir
+    text:
+      ar: آه، طفّي الضو كمان. يسلمو!
+      heTranslit: אַהּ, טַפִּי אִצַּ'ו כַּמַאן. יִסְלַמוּ!
+- kind: say_he_to_ar
+  promptHe: "{כבה|כבי} את האור, בבקשה"
+  target:
+    ar: طفّي الضو، لو سمحت. / طفّي الضو، لو سمحتِ.
+    heTranslit: טַפִּי אִצַּ'ו, לַו סַמַחְתּ. / טַפִּי אִצַּ'ו, לַו סַמַחְתִּי.
+    translitOverride: true
+    byGender:
+      m:
+        ar: طفّي الضو، لو سمحت.
+        heTranslit: טַפִּי אִצַּ'ו, לַו סַמַחְתּ.
+      f:
+        ar: طفّي الضو، لو سمحتِ.
+        heTranslit: טַפִּי אִצַּ'ו, לַו סַמַחְתִּי.
+        translitOverride: true
+- kind: listen_type
+  audio:
+    ar: المفتاح تحت التخت.
+    heTranslit: אִלְמִפְתַאח תַחְת אִתַּחְ'תּ.
+  answers:
+  - المفتاح تحت التخت.
+  explainHe: "{ar:تحت التخت} = מתחת למיטה."

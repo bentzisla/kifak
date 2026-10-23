@@ -1,0 +1,192 @@
+# ADR 0023 catch-up lesson: السلام عليكم and its reply, using only u01 items.
+# TODO(native): is السلام عليكم natural from a customer entering Abu Samir's café, and is وعليكم السلام، أهلا وسهلا a natural reply from the owner?
+id: u01.l6
+type: intro
+titleHe: "שלום עליכם"
+newItems:
+- c.assalamu_alaikum
+- c.wa_alaikum_issalam
+reviewItems:
+- c.ahlan_wa_sahlan
+- c.ahlan_feek
+- c.maa_issalame
+- c.keefak
+- w.mneeh
+- c.alhamdulillah
+- c.kullo_tamam
+- c.sabah_elkheer
+- c.sabah_ennoor
+- c.masa_elkheer
+- c.masa_ennoor
+- c.yislamo
+- c.allah_ysalmak
+- c.w_inta
+- w.ya
+exercises:
+- kind: intro_card
+  item: c.assalamu_alaikum
+- kind: intro_card
+  item: c.wa_alaikum_issalam
+- kind: tip_card
+  titleHe: "ברכה לכל שעה"
+  bodyHe: "{ar:السلام عليكم} מתאימה בבוקר ובערב, בעיקר כשנכנסים למקום. עונים תמיד {ar:وعليكم السلام}. כמו בעברית ״שלום עליכם״, אומרים {ar:عليكم} (עליכם) גם לאדם אחד."
+  examples:
+  - ar: السلام عليكم
+    heTranslit: אִסַּלַאמוּ עַלֵיכֻּם
+    translitOverride: true
+  - ar: وعليكم السلام
+    heTranslit: וּעַלֵיכֻּם אִסַּלַאם
+- kind: listen_select
+  prompt: c.assalamu_alaikum
+  options:
+  - שלום עליכם
+  - להתראות
+  - בוקר טוב
+  - תודה
+  answer: 0
+- kind: listen_select
+  prompt: c.wa_alaikum_issalam
+  options:
+  - ערב טוב
+  - ועליכם השלום (תשובה)
+  - לא רע
+  - מה שלומך?
+  answer: 1
+- kind: what_would_you_say
+  explainHe: "על {ar:السلام عليكم} עונים {ar:وعليكم السلام}. {ar:صباح النور} היא תשובה ל{ar:صباح الخير} בלבד."
+  situationHe: "אבו סמיר נכנס ואומר לך {ar:السلام عليكم}. {ענה|עני} לו."
+  options:
+  - ar: صباح النور
+    heTranslit: צַבַּאח אִנּוּר
+  - ar: وعليكم السلام
+    heTranslit: וּעַלֵיכֻּם אִסַּלַאם
+  - ar: مع السلامة
+    heTranslit: מַע אִסַּלַאמֶה
+  - ar: يسلمو
+    heTranslit: יִסְלַמוּ
+  answer: 1
+- kind: tile_build
+  explainHe: "{ar:يا} לפני שם הפונה: {ar:يا أبو سمير}."
+  promptHe: שלום עליכם, אבו סמיר
+  answer:
+    ar: السلام عليكم يا أبو سمير
+    heTranslit: אִסַּלַאמוּ עַלֵיכֻּם יַא אַבּוּ סַמִיר
+    translitOverride: true
+  distractors:
+  - مرحبا
+  - صباح
+  - مع
+- kind: tile_build
+  promptHe: ועליכם השלום, ברוך הבא
+  answer:
+    ar: وعليكم السلام، أهلا وسهلا
+    heTranslit: וּעַלֵיכֻּם אִסַּלַאם, אַהְלַן וּסַהְלַן
+  distractors:
+  - مع
+  - الخير
+  - فيك
+- kind: say_he_to_ar
+  promptHe: שלום עליכם
+  target:
+    ar: السلام عليكم
+    heTranslit: אִסַּלַאמוּ עַלֵיכֻּם
+    translitOverride: true
+- kind: type_ar
+  promptHe: "איך עונים ל{ar:السلام عليكم}?"
+  answers:
+  - وعليكم السلام
+  - وعليكم سلام
+  answersTranslit:
+  - וּעַלֵיכֻּם אִסַּלַאם
+  - ועליכום אסלאם
+  - ועליכם אסלאם
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: السلام عليكم
+      heTranslit: אִסַּלַאמוּ עַלֵיכֻּם
+      translitOverride: true
+    he: שלום עליכם
+  - ar:
+      ar: وعليكم السلام
+      heTranslit: וּעַלֵיכֻּם אִסַּלַאם
+    he: ועליכם השלום
+  - ar:
+      ar: مع السلامة
+      heTranslit: מַע אִסַּלַאמֶה
+    he: להתראות
+  - ar:
+      ar: صباح النور
+      heTranslit: צַבַּאח אִנּוּר
+    he: בוקר אור
+  - ar:
+      ar: مسا الخير
+      heTranslit: מַסַא אִלְח'ֵיר
+    he: ערב טוב
+- kind: speak_respond
+  explainHe: "על {ar:السلام عليكم} עונים {ar:وعليكم السلام}, לגבר ולאישה כאחד."
+  questionAudio:
+    ar: السلام عليكم
+    heTranslit: אִסַּלַאמוּ עַלֵיכֻּם
+    translitOverride: true
+  expected:
+  - ar: وعليكم السلام
+    heTranslit: וּעַלֵיכֻּם אִסַּלַאם
+  promptHe: סמירה נכנסת לבית הקפה ואומרת שלום. {ענה|עני} לה.
+- kind: say_he_to_ar
+  promptHe: ועליכם השלום, מה שלומך אבו סמיר?
+  target:
+    ar: وعليكم السلام، كيفَك يا أبو سمير؟
+    heTranslit: וּעַלֵיכֻּם אִסַּלַאם, כִּיפַכּ יַא אַבּוּ סַמִיר?
+  alsoAccept:
+  - ar: وعليكم السلام، كيفَك؟
+    heTranslit: וּעַלֵיכֻּם אִסַּלַאם, כִּיפַכּ?
+- kind: speak
+  target:
+    ar: السلام عليكم
+    heTranslit: אִסַּלַאמוּ עַלֵיכֻּם
+    translitOverride: true
+  promptHe: "{אמור|אמרי} בקול: שלום עליכם"
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: السلام عليكم!
+      heTranslit: אִסַּלַאמוּ עַלֵיכֻּם!
+      translitOverride: true
+    userTask: speak
+    hintHe: '{ברך|ברכי} את אבו סמיר כש{אתה נכנס|את נכנסת}: שלום עליכם'
+  - speaker: abu_samir
+    text:
+      ar: وعليكم السلام! أهلا وسهلا!
+      heTranslit: וּעַלֵיכֻּם אִסַּלַאם! אַהְלַן וּסַהְלַן!
+  - speaker: user
+    text:
+      ar: أهلا فيك. كيفَك يا أبو سمير؟
+      heTranslit: אַהְלַן פִיכּ. כִּיפַכּ יַא אַבּוּ סַמִיר?
+    userTask: say
+    hintHe: 'אהלן גם לך. מה שלומך, אבו סמיר?'
+    alsoAccept:
+    - ar: كيفَك يا أبو سمير؟
+      heTranslit: כִּיפַכּ יַא אַבּוּ סַמִיר?
+  - speaker: abu_samir
+    text:
+      ar: منيح، الحمد لله. وإنتَ؟ / منيح، الحمد لله. وإنتِ؟
+      heTranslit: מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתֶה? / מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתִ?
+      byGender:
+        m:
+          ar: منيح، الحمد لله. وإنتَ؟
+          heTranslit: מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתֶה?
+        f:
+          ar: منيح، الحمد لله. وإنتِ؟
+          heTranslit: מְנִיח, אִלְחַמְדִלְלַה. וּאִנְתִ?
+  - speaker: user
+    text:
+      ar: كلّه تمام، الحمد لله
+      heTranslit: כֻּלּוֹ תַמַאם, אִלְחַמְדִלְלַה
+    userTask: tile_build
+    hintHe: '{ענה|עני}: הכל בסדר, ברוך השם'
+    distractors:
+    - مش
+    - لأ
+    - يسلمو

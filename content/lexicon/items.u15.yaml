@@ -631,3 +631,42 @@ items:
   tags:
   - u15
   reviewStatus: draft
+# Catch-up lesson u15.l7 (ADR 0023): words from content/reference/level-vocab.yaml.
+# TODO(native): فاضي / فاضية — פַאצִ'י / פַאצְ'יֶה (ة אחרי ي = -e). גם "ריק" (مكان فاضي) טבעי?
+- id: w.faadi
+  kind: word
+  importance: 2
+  text:
+    ar: فاضي / فاضية
+    heTranslit: פַאצִ'י / פַאצְ'יֶה
+    byGender:
+      m:
+        ar: فاضي
+        heTranslit: פַאצִ'י
+      f:
+        ar: فاضية
+        heTranslit: פַאצְ'יֶה
+  he:
+  - פנוי / פנויה
+  - ריק
+  pos: adj
+  audio: []
+  introducedIn: u15.l7
+  tags:
+  - u15
+  reviewStatus: draft
+# TODO(native): عن שו — عن شو بتحكي؟ ו-الاجتماع عن شو؟ שתי הצורות טבעיות?
+- id: w.3an
+  kind: word
+  importance: 2
+  text:
+    ar: عن
+    heTranslit: עַן
+  he:
+  - על (נושא)
+  pos: prep
+  audio: []
+  introducedIn: u15.l7
+  tags:
+  - u15
+  reviewStatus: draft

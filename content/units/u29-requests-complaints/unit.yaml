@@ -65,6 +65,10 @@ newItems:
 - c.rah_yiji
 - w.taslee7
 - w.maqtoo3
+- w.iza
+- c.biddi_aghayyir
+- c.mish_muhimm
+- c.mish_mushkle
 grammarTip:
   titleHe: מבקשים בנימוס
   bodyHe: |-
@@ -98,3 +102,4 @@ lessons:
 - l4
 - l5
 - l6
+- l7

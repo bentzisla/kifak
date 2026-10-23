@@ -69,6 +69,19 @@ newItems:
 - w.sawwaq
 - c.byoosal
 - w.ishaara
+- w.itaar
+- w.tayyaara
+- w.mataar
+- w.biskleet
+- c.barkab
+- w.bsur3a
+- w.laween
+- w.taree2
+- w.zahme
+- w.azme
+- w.lahadd
+- c.bamshi
+- c.bsoo2
 grammarTip:
   titleHe: הולך זה בינוני
   bodyHe: |-
@@ -108,3 +121,5 @@ lessons:
 - l5
 
 - l6
+- l7
+- l8

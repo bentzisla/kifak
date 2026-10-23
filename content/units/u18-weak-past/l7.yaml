@@ -1,0 +1,185 @@
+# Catch-up lesson (ADR 0023): ترك, around the unit's weak-past verbs.
+# TODO(native): إمّي كمان تركت الشغل (tarkat) — נשמע שונה מ-تركت (tarakt, אני)?
+id: u18.l7
+type: frame
+titleHe: "עזבנו והשארנו"
+newItems:
+- c.tarakt
+reviewItems:
+- c.raah
+- c.ruhna
+- c.shufna
+- c.jiina
+- c.ija
+- c.shaaf
+- c.aal
+- c.aalet
+- c.surt
+- c.shu_saar
+- f.raah_3ala_X
+- w.miftaah
+- w.sayyaara
+- w.shughol
+- w.immi
+- w.uds
+- w.haifa
+- w.akka
+exercises:
+- kind: intro_card
+  item: c.tarakt
+  explainHe: "{ar:ترك} פירושו עזב (מקום, עבודה, אדם) וגם השאיר משהו מאחור."
+- kind: tip_card
+  titleHe: "{ar:ترك} פועל שלם"
+  bodyHe: |-
+    {ar:ترك} לא מתקצר כמו {ar:راح} ו-{ar:رحت}. הוא כמו {ar:كتب}:
+    {ar:تركت} פירושו "עזבתי", ו-{ar:تركنا} פירושו "עזבנו".
+    {ar:إمّي تركت الشغل} פירושו "אמא שלי עזבה את העבודה": בכתב אותה מילה, בדיבור תַרְכַת.
+  examples:
+  - ar: تركت المفتاح بالسيّارة.
+    heTranslit: תַרַכְּת אִלְמִפְתַאח בִּסַּיַּארַה.
+  - ar: تركنا حيفا.
+    heTranslit: תַרַכְּנַא חֵיפַא.
+- kind: listen_select
+  prompt:
+    ar: كريم ترك الشغل.
+    heTranslit: כַּרִים תַרַכּ אִשֻּׁע'וֹל.
+  options:
+  - כרים עזב את העבודה.
+  - כרים הלך לעבודה.
+  - כרים בא מהעבודה.
+  - כרים ראה את העבודה.
+  answer: 0
+- kind: tile_build
+  promptHe: השארתי את המפתח באוטו
+  answer:
+    ar: تركت المفتاح بالسيّارة.
+    heTranslit: תַרַכְּת אִלְמִפְתַאח בִּסַּיַּארַה.
+  distractors:
+  - شفت
+  - رحت
+  - باص
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ترك
+      heTranslit: תַרַכּ
+    he: עזב
+  - ar:
+      ar: راح
+      heTranslit: רַאח
+    he: הלך
+  - ar:
+      ar: إجا
+      heTranslit: אִגַ'א
+    he: בא
+  - ar:
+      ar: شاف
+      heTranslit: שַאף
+    he: ראה
+  - ar:
+      ar: قال
+      heTranslit: אָאל
+    he: אמר
+- kind: say_he_to_ar
+  promptHe: כרים עזב את העבודה
+  target:
+    ar: كريم ترك الشغل.
+    heTranslit: כַּרִים תַרַכּ אִשֻּׁע'וֹל.
+- kind: fill_gap
+  meaningHe: השארנו את ג'ודי אצל סמירה
+  sentence:
+    ar: تركنا جودي عند سميرة
+    heTranslit: תַרַכְּנַא ג'וּדִי עִנְד סַמִירַה
+  gapIndex: 0
+  options:
+  - تركنا
+  - رحنا
+  - شفنا
+  answer: 0
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أنا تركت الشغل.
+      heTranslit: אַנַא תַרַכְּת אִשֻּׁע'וֹל.
+  - speaker: user
+    text:
+      ar: شو صار؟ ليش تركت الشغل؟
+      heTranslit: שוּ צַאר? לֵיש תַרַכְּת אִשֻּׁע'וֹל?
+    userTask: speak
+    hintHe: "{שאל|שאלי} את כרים מה קרה ולמה הוא עזב את העבודה"
+  - speaker: karim
+    text:
+      ar: صرت تعبان كتير.
+      heTranslit: צִרְת תַּעְבַּאן כְּתִיר.
+  - speaker: user
+    text:
+      ar: إمّي كمان تركت الشغل.
+      heTranslit: אִמִּי כַּמַאן תַרְכַת אִשֻּׁע'וֹל.
+    userTask: say
+    hintHe: גם אמא שלי עזבה את העבודה.
+    alsoAccept:
+    - ar: كمان إمّي تركت الشغل.
+      heTranslit: כַּמַאן אִמִּי תַרְכַת אִשֻּׁע'וֹל.
+  - speaker: karim
+    text:
+      ar: شو قالت؟
+      heTranslit: שוּ אָאלַת?
+  - speaker: user
+    text:
+      ar: قالت صرت تعبانة.
+      heTranslit: אָאלַת צִרְת תַּעְבַּאנֶה.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שהיא אמרה: נהייתי עייפה"
+    distractors:
+    - قال
+    - حكيت
+    - رحت
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: השארנו את ג'ודי אצל סמירה והלכנו לעכו"
+  target:
+    ar: تركنا جودي عند سميرة ورحنا على عكّا.
+    heTranslit: תַרַכְּנַא ג'וּדִי עִנְד סַמִירַה וּרֻחְנַא עַלַא עַכַּא.
+- kind: say_he_to_ar
+  promptHe: השארתי את המפתח באוטו
+  target:
+    ar: تركت المفتاح بالسيّارة.
+    heTranslit: תַרַכְּת אִלְמִפְתַאח בִּסַּיַּארַה.
+  alsoAccept:
+  - ar: أنا تركت المفتاح بالسيّارة.
+    heTranslit: אַנַא תַרַכְּת אִלְמִפְתַאח בִּסַּיַּארַה.
+- kind: read_select
+  prompt:
+    ar: كريم ترك حيفا وراح على القدس.
+    heTranslit: כַּרִים תַרַכּ חֵיפַא וּרַאח עַלַא אִלְאֻדְס.
+  options:
+  - כרים עזב את חיפה והלך לירושלים.
+  - כרים בא מירושלים לחיפה.
+  - כרים ראה את חיפה ואת ירושלים.
+  - כרים ישן בחיפה ובירושלים.
+  answer: 0
+- kind: translate_select
+  promptHe: עזבנו את חיפה
+  options:
+  - ar: تركنا حيفا.
+    heTranslit: תַרַכְּנַא חֵיפַא.
+  - ar: رحنا على حيفا.
+    heTranslit: רֻחְנַא עַלַא חֵיפַא.
+  - ar: شفنا حيفا.
+    heTranslit: שֻפְנַא חֵיפַא.
+  - ar: جينا من حيفا.
+    heTranslit: גִ'ינַא מִן חֵיפַא.
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: كريم ترك الشغل وراح على البيت.
+    heTranslit: כַּרִים תַרַכּ אִשֻּׁע'וֹל וּרַאח עַלַא אִלְבֵּית.
+  answers:
+  - كريم ترك الشغل وراح على البيت
+- kind: type_ar
+  promptHe: איך אומרים "עזבתי"?
+  answers:
+  - تركت
+  answersTranslit:
+  - תַרַכְּת
+  - תרכת

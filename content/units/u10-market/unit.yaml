@@ -64,6 +64,23 @@ newItems:
 - w.mishmish
 - w.khalas
 - w.battikh
+- w.supermarket
+- w.khudra
+- w.fawake
+- w.burtaan
+- w.tult
+- c.btbee3
+- c.biddi_ashtri
+- c.baakhud
+- c.biddi_adfa3
+- w.kash
+- w.bbalash
+- w.awa3i
+- w.amees
+- w.kundara
+- w.shante
+- c.jeeb
+- c.ihmil
 grammarTip:
   titleHe: "ציווי: תן, בוא, חכה"
   bodyHe: |-
@@ -97,3 +114,6 @@ lessons:
 - l5
 
 - l6
+- l7
+- l8
+- l9

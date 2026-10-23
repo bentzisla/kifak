@@ -736,3 +736,40 @@ items:
   tags:
   - u01
   reviewStatus: draft
+# TODO(native): ADR 0023 catch-up (u01.l6). Spoken as אִסַּלַאמוּ עַלֵיכֻּם (with -u) or shortened סַלַאם עַלֵיכֻּם; which is the everyday default?
+- id: c.assalamu_alaikum
+  kind: chunk
+  importance: 2
+  text:
+    ar: السلام عليكم
+    heTranslit: אִסַּלַאמוּ עַלֵיכֻּם
+    translitOverride: true
+  he:
+  - שלום עליכם
+  pos: phrase
+  acceptedVariants:
+  - سلام عليكم
+  hearAlso:
+  - ar: سلام عليكم
+    heTranslit: סַלַאם עַלֵיכֻּם
+    region: בכל מקום, מקוצר ויומיומי
+  audio: []
+  introducedIn: u01.l6
+  tags:
+  - u01
+  reviewStatus: draft
+- id: c.wa_alaikum_issalam
+  kind: chunk
+  importance: 2
+  text:
+    ar: وعليكم السلام
+    heTranslit: וּעַלֵיכֻּם אִסַּלַאם
+  he:
+  - ועליכם השלום (תשובה)
+  - ועליכם השלום
+  pos: phrase
+  audio: []
+  introducedIn: u01.l6
+  tags:
+  - u01
+  reviewStatus: draft

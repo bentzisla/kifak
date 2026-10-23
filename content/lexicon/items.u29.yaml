@@ -538,3 +538,74 @@ items:
   tags:
   - u29
   reviewStatus: draft
+# Catch-up lesson u29.l7 (ADR 0023): level words that were missing.
+- id: w.iza
+  kind: word
+  importance: 1
+  text:
+    ar: إذا
+    heTranslit: אִזַא
+  he:
+  - אם
+  pos: particle
+  # TODO(native): إذا (אִזַא, עם ز) בפה, ולא إذا עם ד? כמו ב-إذا بدّك.
+  audio: []
+  introducedIn: u29.l7
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.biddi_aghayyir
+  kind: chunk
+  importance: 3
+  text:
+    ar: بدّي أغيّر
+    heTranslit: בִּדִּי אַע'ַיֵּר
+  he:
+  - אני רוצה לשנות
+  - אני רוצה להחליף
+  pos: phrase
+  # TODO(native): לשנות / להחליף = غيّر (بدّي أغيّر الموعد, بدّي أغيّر الغرفة): טבעי לשניהם?
+  audio: []
+  introducedIn: u29.l7
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.mish_muhimm
+  kind: chunk
+  importance: 2
+  text:
+    ar: مش مهمّ
+    heTranslit: מִש מֻהִם
+  he:
+  - לא חשוב
+  - לא משנה
+  pos: phrase
+  audio: []
+  introducedIn: u29.l7
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.mish_mushkle
+  kind: chunk
+  importance: 1
+  text:
+    ar: مش مشكلة
+    heTranslit: מִש מֻשְכְּלֶה
+  he:
+  - אין בעיה
+  - לא בעיה
+  pos: phrase
+  acceptedVariants:
+  - ما في مشكلة
+  hearAlso:
+  - ar: فش مشكلة
+    heTranslit: פִש מֻשְכְּלֶה
+    region: נשמע גם, באותה משמעות (המורה, 2026-10-23)
+  - ar: ما في مشكلة
+    heTranslit: מַא פִי מֻשְכְּלֶה
+    region: נשמע גם, באותה משמעות
+  audio: []
+  introducedIn: u29.l7
+  tags:
+  - u29
+  reviewStatus: draft

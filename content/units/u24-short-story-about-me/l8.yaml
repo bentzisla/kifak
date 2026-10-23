@@ -1,0 +1,170 @@
+# Catch-up lesson (ADR 0023): started / continued, ordinals 8-10 and "the world", which the unit did not teach.
+# TODO(native): هاد اليوم العاشر في الشغل الجديد ("זה היום העשירי בעבודה החדשה"): טבעי?
+id: u24.l8
+type: frame
+titleHe: "התחלתי והמשכתי"
+newItems:
+- c.ballasht
+- c.kammalt
+- w.taamen
+- w.taase3
+- w.3aasher
+- w.el3aalam
+reviewItems:
+- w.taalet
+- w.khaames
+- c.laazem_ashtghil
+- w.bakeer
+- w.haifa
+- w.akka
+- w.bayt
+- c.ba3d_ma
+- w.baadeen
+- w.yom
+- w.shughol
+- w.jdeed
+- w.hummus
+- w.ahsan
+- w.sa3b
+- w.issobh
+- w.ta3baan
+- w.akeed
+- c.mashallah
+exercises:
+- kind: intro_card
+  item: c.ballasht
+- kind: intro_card
+  item: c.kammalt
+- kind: tip_card
+  titleHe: התחלתי לעבוד
+  bodyHe: |-
+    {ar:بلّشت أشتغل} = התחלתי לעבוד. {ar:كمّلت أشتغل} = המשכתי לעבוד.
+    הפועל שאחריהם בא בלי {ar:ب}, כמו אחרי {ar:لازم}: {ar:لازم أشتغل}.
+  examples:
+  - ar: بلّشت أشتغل في حيفا.
+    heTranslit: בַּלַּשְׁת אַשְׁתְעֵ'ל פִי חֵיפַא.
+  - ar: كمّلت أشتغل في البيت.
+    heTranslit: כַּמַּלְת אַשְׁתְעֵ'ל פִי אִלְבֵּית.
+- kind: listen_select
+  prompt:
+    ar: بلّشت أشتغل في حيفا، وبعدين كمّلت في عكّا.
+    heTranslit: בַּלַּשְׁת אַשְׁתְעֵ'ל פִי חֵיפַא, וּבַּעְדֵין כַּמַּלְת פִי עַכַּא.
+  options:
+  - התחלתי לעבוד בחיפה, ואחר כך המשכתי בעכו.
+  - עבדתי בעכו, ואחר כך חזרתי לחיפה.
+  - התחלתי ללמוד בעכו, ואחר כך עברתי לחיפה.
+  - אני צריך לעבוד בחיפה, ואחר כך בעכו.
+  answer: 0
+- kind: tile_build
+  promptHe: התחלתי לעבוד מוקדם
+  answer:
+    ar: بلّشت أشتغل بكّير.
+    heTranslit: בַּלַּשְׁת אַשְׁתְעֵ'ל בַּכִּיר.
+  distractors:
+  - كمّلت
+  - بشتغل
+  - متأخّر
+- kind: intro_card
+  item: w.taamen
+- kind: intro_card
+  item: w.taase3
+- kind: intro_card
+  item: w.3aasher
+- kind: say_he_to_ar
+  promptHe: התחלתי לעבוד בחיפה
+  target:
+    ar: بلّشت أشتغل في حيفا.
+    heTranslit: בַּלַּשְׁת אַשְׁתְעֵ'ל פִי חֵיפַא.
+  alsoAccept:
+  - ar: بلّشت أشتغل بحيفا.
+    heTranslit: בַּלַּשְׁת אַשְׁתְעֵ'ל בְּחֵיפַא.
+- kind: type_ar
+  promptHe: היום העשירי
+  answers:
+  - اليوم العاشر
+  answersTranslit:
+  - אִלְיוֹם אִלְעַאשֵר
+  - אליום אלעאשר
+- kind: intro_card
+  item: w.el3aalam
+- kind: tile_build
+  promptHe: החומוס כאן הוא החומוס הכי טוב בעולם
+  answer:
+    ar: الحمّص هون أحسن حمّص في العالم.
+    heTranslit: אִלְחֻמֻּצ הוֹן אַחְסַן חֻמֻּצ פִי אִלְעַאלַם.
+  distractors:
+  - أكبر
+  - هناك
+  - البيت
+- kind: fill_gap
+  sentence:
+    ar: هاد اليوم الثامن في الشغل الجديد.
+    heTranslit: הַאד אִלְיוֹם אִתַּאמֵן פִי אִשֻּׁע'וֹל אִלְג'דִיד.
+  gapIndex: 2
+  options:
+  - الثامن
+  - التاسع
+  - العاشر
+  answer: 0
+  meaningHe: זה היום השמיני בעבודה החדשה
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: كيف الشغل الجديد؟
+      heTranslit: כִּיף אִשֻּׁע'וֹל אִלְג'דִיד?
+  - speaker: user
+    text:
+      ar: منيح! هاد اليوم العاشر.
+      heTranslit: מְנִיח! הַאד אִלְיוֹם אִלְעַאשֵר.
+    userTask: say
+    hintHe: טוב! זה היום העשירי.
+  - speaker: samira
+    text:
+      ar: ما شاء الله! والشغل صعب؟
+      heTranslit: מַאשַאלְלַה! וּאִשֻּׁע'וֹל צַעְבּ?
+  - speaker: user
+    text:
+      ar: لأ، بس بلّشت أشتغل بكّير الصبح.
+      heTranslit: לַא, בַּס בַּלַּשְׁת אַשְׁתְעֵ'ל בַּכִּיר אִצֻּבְּח.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שלא, אבל התחלת לעבוד מוקדם בבוקר"
+    distractors:
+    - كمّلت
+    - المسا
+    - صعب
+  - speaker: samira
+    text:
+      ar: وبعد الشغل؟
+      heTranslit: וּבַּעְד אִשֻּׁע'וֹל?
+  - speaker: user
+    text:
+      ar: بعد الشغل كمّلت أشتغل في البيت.
+      heTranslit: בַּעְד אִשֻּׁע'וֹל כַּמַּלְת אַשְׁתְעֵ'ל פִי אִלְבֵּית.
+    userTask: speak
+    hintHe: "{אמור|אמרי} שאחרי העבודה המשכת לעבוד בבית"
+  - speaker: samira
+    text:
+      ar: أكيد إنتَ تعبان! / أكيد إنتِ تعبانة!
+      heTranslit: אַכִּיד אִנְתֶה תַּעְבַּאן! / אַכִּיד אִנְתִ תַּעְבַּאנֶה!
+      byGender:
+        m:
+          ar: أكيد إنتَ تعبان!
+          heTranslit: אַכִּיד אִנְתֶה תַּעְבַּאן!
+        f:
+          ar: أكيد إنتِ تعبانة!
+          heTranslit: אַכִּיד אִנְתִ תַּעְבַּאנֶה!
+  - speaker: user
+    text:
+      ar: آه، شوي.
+      heTranslit: אַהּ, שְוַיּ.
+    userTask: speak
+    hintHe: "{אמור|אמרי}: כן, קצת."
+- kind: say_he_to_ar
+  promptHe: המשכתי לעבוד בבית
+  target:
+    ar: كمّلت أشتغل في البيت.
+    heTranslit: כַּמַּלְת אַשְׁתְעֵ'ל פִי אִלְבֵּית.
+  alsoAccept:
+  - ar: كمّلت أشتغل بالبيت.
+    heTranslit: כַּמַּלְת אַשְׁתְעֵ'ל בִּלְבֵּית.

@@ -611,3 +611,221 @@ items:
   tags:
   - u13
   reviewStatus: draft
+# Catch-up lessons (ADR 0023): u13.l7 (by train, plane and bike) and u13.l8 (on the road).
+# TODO(native): قطار אִטַאר (ʔiṭār, נבחר) או אַטַאר? ומול ترين / تران, שגם נשמעים בארץ?
+# TODO(native): طيّارة טַיַּארַה (ة=a אחרי ر) נכון?
+# TODO(native): بسكليت בִּסְכְּלֵית (נבחר) מול بيسكليت / بسكلات? זכר או נקבה?
+# TODO(native): بركب בַּרְכַּבּ רק לאופניים (بركب بسكليت). לאוטובוס נשאר اطلع على الباص (Native 2026-10-03). גם بسوق بسكليت נשמע?
+# TODO(native): لوين לְוֵין: עכשיו נלמד בפני עצמו; وين رايح؟ נשאר נכון ומתקבל בכל מקום.
+# TODO(native): بسرعة בְּסֻרְעַה (b-surʿa, נבחר) או בְּסִרְעַה?
+# TODO(native): زحمة (עומס, צפוף: السوق زحمة) מול أزمة (פקק בכביש: في أزمة على الطريق). أزمة לבד טבעי, או רק أزمة سير?
+# TODO(native): طريق טַרִיא (ق=א); طريق حيفا כסמיכות טבעי? לא שמנו תואר על طريق, בגלל המין (זכר או נקבה).
+# TODO(native): لحدّ לַחַדּ (נבחר) או לְחַדּ? دغري لحدّ الإشارة טבעי?
+# TODO(native): بمشي בַּמְשִי ו-بسوق בְּסוּא (ق=א) בגוף ראשון בלבד, כמו بروح.
+- id: w.itaar
+  kind: word
+  importance: 3
+  text:
+    ar: قطار
+    heTranslit: אִטַאר
+  he:
+  - רכבת
+  pos: noun
+  hearAlso:
+  - ar: ترين
+    heTranslit: תְרֵין
+    region: נשמע בארץ; התשובה הנדרשת قطار
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.tayyaara
+  kind: word
+  importance: 3
+  text:
+    ar: طيّارة
+    heTranslit: טַיַּארַה
+  he:
+  - מטוס
+  pos: noun
+  msaContrast:
+    ar: طائرة
+    note: שלטים וחדשות; אומרים طيّارة
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.mataar
+  kind: word
+  importance: 3
+  text:
+    ar: مطار
+    heTranslit: מַטַאר
+  he:
+  - שדה תעופה
+  pos: noun
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.biskleet
+  kind: word
+  importance: 4
+  text:
+    ar: بسكليت
+    heTranslit: בִּסְכְּלֵית
+  he:
+  - אופניים
+  pos: noun
+  msaContrast:
+    ar: درّاجة
+    note: ספר הלימוד; אומרים بسكليت
+  acceptedVariants:
+  - بيسكليت
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: c.barkab
+  kind: chunk
+  importance: 3
+  text:
+    ar: بركب
+    heTranslit: בַּרְכַּבּ
+  he:
+  - אני {רוכב|רוכבת}
+  pos: verb
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.bsur3a
+  kind: word
+  importance: 2
+  text:
+    ar: بسرعة
+    heTranslit: בְּסֻרְעַה
+  he:
+  - מהר
+  - במהירות
+  pos: adv
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.laween
+  kind: word
+  importance: 2
+  text:
+    ar: لوين
+    heTranslit: לְוֵין
+  he:
+  - לאן
+  pos: adv
+  msaContrast:
+    ar: إلى أين
+    note: إلى ו-أين; אומרים لوين או وين
+  audio: []
+  introducedIn: u13.l7
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.taree2
+  kind: word
+  importance: 2
+  text:
+    ar: طريق
+    heTranslit: טַרִיא
+  he:
+  - דרך
+  - כביש
+  pos: noun
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.zahme
+  kind: word
+  importance: 2
+  text:
+    ar: زحمة
+    heTranslit: זַחְמֶה
+  he:
+  - עומס
+  - צפוף
+  pos: noun
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.azme
+  kind: word
+  importance: 3
+  text:
+    ar: أزمة
+    heTranslit: אַזְמֶה
+  he:
+  - פקק
+  pos: noun
+  hearAlso:
+  - ar: أزمة سير
+    heTranslit: אַזְמֶת סֵיר
+    region: הצירוף המלא
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: w.lahadd
+  kind: word
+  importance: 2
+  text:
+    ar: لحدّ
+    heTranslit: לַחַדּ
+  he:
+  - עד
+  pos: prep
+  msaContrast:
+    ar: حتّى
+    note: בכתב; עד מקום אומרים لحدّ
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: c.bamshi
+  kind: chunk
+  importance: 2
+  text:
+    ar: بمشي
+    heTranslit: בַּמְשִי
+  he:
+  - אני {הולך|הולכת} ברגל
+  pos: verb
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft
+- id: c.bsoo2
+  kind: chunk
+  importance: 3
+  text:
+    ar: بسوق
+    heTranslit: בְּסוּא
+  he:
+  - אני {נוהג|נוהגת}
+  pos: verb
+  audio: []
+  introducedIn: u13.l8
+  tags:
+  - u13
+  reviewStatus: draft

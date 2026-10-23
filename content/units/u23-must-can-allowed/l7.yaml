@@ -1,0 +1,205 @@
+# Catch-up lesson (ADR 0023): level words of u23 that the unit did not teach.
+# TODO(native): العربي مش صعب، بس لازم أحكي كل يوم. هاد مهمّ: טבעי? (العربي = השפה הערבית, כמו ב-U12)
+id: u23.l7
+type: frame
+titleHe: "קל, קשה, חשוב"
+newItems:
+- w.sahl
+- w.sa3b
+- w.muhimm
+- c.laazem_tjarrib
+- c.mumkin_asta3mil
+- w.mi7taaj
+- w.mafrood
+reviewItems:
+- w.laazem
+- w.mumkin
+- w.mamnoo3
+- w.masmooh
+- c.baqdar_ahki
+- c.mumkin_adkhul
+- w.arabi
+- w.hada
+- w.kteer
+- c.kull_yom
+- w.telefon
+- w.hammam
+- w.doktor
+- w.bukra
+- c.law_samaht
+- w.akeed
+- c.sawa
+- w.waat
+- c.inshallah
+exercises:
+- kind: intro_card
+  item: w.sahl
+- kind: intro_card
+  item: w.sa3b
+- kind: intro_card
+  item: w.muhimm
+- kind: listen_select
+  prompt:
+    ar: العربي مش صعب، بس لازم أحكي كل يوم. هاد مهمّ.
+    heTranslit: אִלְעַרַבִּי מִש צַעְבּ, בַּס לַאזִם אַחְכִּי כֻּלּ יוֹם. הַאד מֻהִם.
+  options:
+  - ערבית לא קשה, אבל אני צריך לדבר כל יום. זה חשוב.
+  - ערבית קלה, ואני לא צריך לדבר כל יום. זה לא חשוב.
+  - ערבית קשה, ואני לא יכול לדבר כל יום. זה קשה.
+  - אסור לדבר ערבית כאן כל יום. זה חשוב.
+  explainHe: "{ar:صعب} = קשה, {ar:مهمّ} = חשוב."
+  answer: 0
+- kind: tile_build
+  promptHe: זה קל מאוד
+  answer:
+    ar: هاد سهل كتير.
+    heTranslit: הַאד סַהְל כְּתִיר.
+  distractors:
+  - صعب
+  - هاي
+  - مش
+- kind: intro_card
+  item: c.laazem_tjarrib
+- kind: intro_card
+  item: c.mumkin_asta3mil
+- kind: say_he_to_ar
+  promptHe: ערבית לא קשה
+  target:
+    ar: العربي مش صعب.
+    heTranslit: אִלְעַרַבִּי מִש צַעְבּ.
+- kind: translate_select
+  promptHe: אפשר להשתמש בטלפון?
+  options:
+  - ar: ممكن أستعمل التلفون؟
+    heTranslit: מֻמְכִּן אַסְתַעְמֵל אִתִּלִפוֹן?
+  - ar: ممكن أدخل؟
+    heTranslit: מֻמְכִּן אַדְח'ֻל?
+  - ar: عندك تلفون؟
+    heTranslit: עִנְדַכּ תִלִפוֹן?
+  - ar: وين التلفون؟
+    heTranslit: וֵין אִתִּלִפוֹן?
+  answer: 0
+- kind: intro_card
+  item: w.mi7taaj
+- kind: intro_card
+  item: w.mafrood
+- kind: tip_card
+  titleHe: צריך, חייב, אמור
+  bodyHe: |-
+    {ar:لازم أروح} = אני חייב ללכת.
+    {ar:محتاج دكتور} = אני צריך רופא (זקוק לו). אישה אומרת {ar:محتاجة}.
+    {ar:مفروض أروح} = אני אמור ללכת (כך תוכנן).
+    {ar:مفروض} לא משתנה: גבר ואישה אומרים אותה מילה.
+  examples:
+  - ar: أنا محتاج دكتور.
+    heTranslit: אַנַא מִחְתַאג' דֻכְּתוֹר.
+  - ar: مفروض أروح على الدكتور بكرا.
+    heTranslit: מַפְרוּץ' אַרוּח עַלַא אִדֻּכְּתוֹר בֻּכְּרַא.
+- kind: type_ar
+  promptHe: "{אני צריך|אני צריכה} רופא"
+  answers:
+  - أنا محتاج دكتور
+  - محتاج دكتور
+  answersByGender:
+    m:
+    - أنا محتاج دكتور
+    - محتاج دكتور
+    f:
+    - أنا محتاجة دكتور
+    - محتاجة دكتور
+  answersTranslit:
+  - אַנַא מִחְתַאג' דֻכְּתוֹר
+  - מִחְתַאג' דֻכְּתוֹר
+  - אַנַא מִחְתַאגֶ'ה דֻכְּתוֹר
+  - מִחְתַאגֶ'ה דֻכְּתוֹר
+- kind: fill_gap
+  sentence:
+    ar: مفروض أروح على الدكتور بكرا.
+    heTranslit: מַפְרוּץ' אַרוּח עַלַא אִדֻּכְּתוֹר בֻּכְּרַא.
+  gapIndex: 0
+  options:
+  - مفروض
+  - ممنوع
+  - مسموح
+  answer: 0
+  meaningHe: "{אני אמור|אני אמורה} ללכת לרופא מחר"
+  explainHe: "{ar:مفروض} = אמור. {ar:ممنوع} = אסור, {ar:مسموح} = מותר."
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: كيف العربي معك؟ صعب؟ / كيف العربي معكِ؟ صعب؟
+      heTranslit: כִּיף אִלְעַרַבִּי מַעַכּ? צַעְבּ? / כִּיף אִלְעַרַבִּי מַעִכּ? צַעְבּ?
+      byGender:
+        m:
+          ar: كيف العربي معك؟ صعب؟
+          heTranslit: כִּיף אִלְעַרַבִּי מַעַכּ? צַעְבּ?
+        f:
+          ar: كيف العربي معكِ؟ صعب؟
+          heTranslit: כִּיף אִלְעַרַבִּי מַעִכּ? צַעְבּ?
+  - speaker: user
+    text:
+      ar: لأ، مش صعب. بس لازم أحكي كل يوم.
+      heTranslit: לַא, מִש צַעְבּ. בַּס לַאזִם אַחְכִּי כֻּלּ יוֹם.
+    userTask: speak
+    hintHe: "{אמור|אמרי} שזה לא קשה, אבל {אתה צריך|את צריכה} לדבר כל יום"
+  - speaker: samira
+    text:
+      ar: أكيد، هاد مهمّ! لازم تجرّب، احكي مع الناس كل يوم. / أكيد، هاد مهمّ! لازم تجرّبي، احكي مع الناس كل يوم.
+      heTranslit: אַכִּיד, הַאד מֻהִם! לַאזִם תְגַ'רֵּבּ, אִחְכִּי מַע אִנַּאס כֻּלּ יוֹם. / אַכִּיד, הַאד מֻהִם! לַאזִם תְגַ'רְּבִי, אִחְכִּי מַע אִנַּאס כֻּלּ יוֹם.
+      byGender:
+        m:
+          ar: أكيد، هاد مهمّ! لازم تجرّب، احكي مع الناس كل يوم.
+          heTranslit: אַכִּיד, הַאד מֻהִם! לַאזִם תְגַ'רֵּבּ, אִחְכִּי מַע אִנַּאס כֻּלּ יוֹם.
+        f:
+          ar: أكيد، هاد مهمّ! لازم تجرّبي، احكي مع الناس كل يوم.
+          heTranslit: אַכִּיד, הַאד מֻהִם! לַאזִם תְגַ'רְּבִי, אִחְכִּי מַע אִנַּאס כֻּלּ יוֹם.
+  - speaker: user
+    text:
+      ar: بس أنا محتاج وقت. / بس أنا محتاجة وقت.
+      heTranslit: בַּס אַנַא מִחְתַאג' וַאְת. / בַּס אַנַא מִחְתַאגֶ'ה וַאְת.
+      byGender:
+        m:
+          ar: بس أنا محتاج وقت.
+          heTranslit: בַּס אַנַא מִחְתַאג' וַאְת.
+        f:
+          ar: بس أنا محتاجة وقت.
+          heTranslit: בַּס אַנַא מִחְתַאגֶ'ה וַאְת.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} {שאתה צריך|שאת צריכה} זמן"
+    distractors:
+    - مفروض
+    - صعب
+    - كتير
+  - speaker: samira
+    text:
+      ar: تمام! بقدر أحكي معك كل يوم. / تمام! بقدر أحكي معكِ كل يوم.
+      heTranslit: תַמַאם! בַּאְדַר אַחְכִּי מַעַכּ כֻּלּ יוֹם. / תַמַאם! בַּאְדַר אַחְכִּי מַעִכּ כֻּלּ יוֹם.
+      byGender:
+        m:
+          ar: تمام! بقدر أحكي معك كل يوم.
+          heTranslit: תַמַאם! בַּאְדַר אַחְכִּי מַעַכּ כֻּלּ יוֹם.
+        f:
+          ar: تمام! بقدر أحكي معكِ كل يوم.
+          heTranslit: תַמַאם! בַּאְדַר אַחְכִּי מַעִכּ כֻּלּ יוֹם.
+  - speaker: user
+    text:
+      ar: هاد مهمّ كتير. شكرا!
+      heTranslit: הַאד מֻהִם כְּתִיר. שֻכְּרַן!
+    userTask: say
+    hintHe: זה חשוב מאוד. תודה!
+- kind: say_he_to_ar
+  promptHe: "{תגיד|תגידי} לכרים: אתה חייב לנסות!"
+  target:
+    ar: لازم تجرّب!
+    heTranslit: לַאזִם תְגַ'רֵּבּ!
+- kind: say_he_to_ar
+  promptHe: סליחה, אפשר להשתמש בטלפון?
+  target:
+    ar: لو سمحت، ممكن أستعمل التلفون؟
+    heTranslit: לַו סַמַחְתּ, מֻמְכִּן אַסְתַעְמֵל אִתִּלִפוֹן?
+  alsoAccept:
+  - ar: ممكن أستعمل التلفون، لو سمحت؟
+    heTranslit: מֻמְכִּן אַסְתַעְמֵל אִתִּלִפוֹן, לַו סַמַחְתּ?
+  - ar: ممكن أستعمل التلفون؟
+    heTranslit: מֻמְכִּן אַסְתַעְמֵל אִתִּלִפוֹן?

@@ -64,6 +64,21 @@ newItems:
 - w.akeed
 - c.mish_akeed
 - c.yalla_nshoof
+- w.ittaas
+- w.shams
+- w.gheem
+- w.hawa
+- w.shita
+- c.rah_tshatti
+- w.rabee3
+- w.khareef
+- w.jabal
+- w.talj
+- w.funduq
+- c.awwal_mbareh
+- c.arrart
+- c.ya_reet
+- w.3atool
 grammarTip:
   titleHe: מילה אחת לפני הפועל אומרת "אני אעשה"
   bodyHe: |-
@@ -100,3 +115,6 @@ lessons:
 - l5
 
 - l6
+- l7
+- l8
+- l9

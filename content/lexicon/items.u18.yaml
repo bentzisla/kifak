@@ -613,3 +613,20 @@ items:
   tags:
   - u18
   reviewStatus: draft
+# Catch-up lesson u18.l7 (ADR 0023): words from content/reference/level-vocab.yaml.
+# TODO(native): ترك — תַרַכְּת / תַרַכּ. ترك الشغل (עזב את העבודה) ו-تركت المفتاح بالسيّارة (השארתי את המפתח באוטו) טבעיים, או خلّيت למפתח?
+- id: c.tarakt
+  kind: chunk
+  importance: 3
+  text:
+    ar: تركت / ترك
+    heTranslit: תַרַכְּת / תַרַכּ
+  he:
+  - עזבתי / הוא עזב
+  - השארתי / הוא השאיר
+  pos: verb
+  audio: []
+  introducedIn: u18.l7
+  tags:
+  - u18
+  reviewStatus: draft

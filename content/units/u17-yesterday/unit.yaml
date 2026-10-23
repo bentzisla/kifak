@@ -68,6 +68,8 @@ newItems:
 - c.shribt
 - c.smi3t
 - c.3milna
+- c.inbasatt
+- c.tmashsheet
 grammarTip:
   titleHe: 'פועל בעבר: בלי ב-, ו"כתבתי" בלי י'
   bodyHe: |-
@@ -101,3 +103,4 @@ lessons:
 - l5
 
 - l6
+- l7

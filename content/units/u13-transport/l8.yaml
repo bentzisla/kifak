@@ -1,0 +1,163 @@
+# Catch-up lesson (ADR 0023): words of level-vocab.yaml (catchUp: u13). Uses only u01-u13.
+# TODO(native): الطريق زحمة (הדרך עמוסה) ו-السوق زحمة كتير טבעיים, עם زحمة כשם במקום תואר?
+# TODO(native): في أزمة على طريق حيفا: على + طريق + שם עיר טבעי?
+id: u13.l8
+type: frame
+titleHe: "בדרך"
+newItems:
+- w.taree2
+- w.zahme
+- w.azme
+- w.lahadd
+- c.bamshi
+- c.bsoo2
+reviewItems:
+- w.fi
+- w.3ala
+- w.haifa
+- w.soo
+- w.kteer
+- w.dughri
+- w.ishaara
+- w.baadeen
+- w.yimeen
+- w.dawwar
+- w.mahatta
+- w.sayyaara
+- c.sabah_elkheer
+- c.sabah_ennoor
+- w.mit2akhkher
+- w.ana
+- c.tamam
+- c.maa_issalame
+- w.bas
+- w.baas
+exercises:
+- kind: intro_card
+  item: w.taree2
+- kind: intro_card
+  item: w.zahme
+- kind: intro_card
+  item: w.azme
+- kind: tip_card
+  titleHe: עומס או פקק
+  bodyHe: |-
+    {ar:زحمة} (זַחְמֶה) = עומס, הרבה אנשים או מכוניות: {ar:السوق زحمة} (השוק עמוס).
+    {ar:أزمة} (אַזְמֶה) = פקק בכביש: {ar:في أزمة على الطريق} (יש פקק בדרך).
+  examples:
+  - ar: السوق زحمة
+    heTranslit: אִסּוּא זַחְמֶה
+  - ar: في أزمة على الطريق
+    heTranslit: פִי אַזְמֶה עַלַא אִטַּרִיא
+- kind: listen_select
+  prompt: w.azme
+  options:
+  - פקק
+  - דרך
+  - כיכר
+  - כרטיס
+  answer: 0
+- kind: tile_build
+  promptHe: יש פקק בדרך לחיפה.
+  answer:
+    ar: في أزمة على طريق حيفا.
+    heTranslit: פִי אַזְמֶה עַלַא טַרִיא חֵיפַא.
+  distractors:
+  - دوّار
+  - إشارة
+  - تذكرة
+- kind: fill_gap
+  meaningHe: השוק עמוס מאוד
+  sentence:
+    ar: السوق زحمة كتير.
+    heTranslit: אִסּוּא זַחְמֶה כְּתִיר.
+  gapIndex: 1
+  options:
+  - زحمة
+  - طريق
+  - دوّار
+  answer: 0
+  explainHe: "{ar:زحمة} = עומס, הרבה אנשים."
+- kind: intro_card
+  item: w.lahadd
+- kind: intro_card
+  item: c.bamshi
+- kind: intro_card
+  item: c.bsoo2
+- kind: tip_card
+  titleHe: הולך ברגל, נוהג
+  bodyHe: |-
+    {ar:بمشي} (בַּמְשִי) ו-{ar:بسوق} (בְּסוּא) הם כמו {ar:بروح}: מה {שאתה עושה|שאת עושה} בדרך כלל.
+    {ar:سوّاق} (נהג) בא מאותו שורש כמו {ar:بسوق}.
+    {ar:لحدّ} = עד: {ar:لحدّ الإشارة} (עד הרמזור).
+  examples:
+  - ar: بمشي لحدّ المحطّة
+    heTranslit: בַּמְשִי לַחַדּ אִלְמַחַטַּה
+  - ar: بسوق سيّارة
+    heTranslit: בְּסוּא סַיַּארַה
+- kind: tile_build
+  promptHe: ישר עד הרמזור, ואחר כך ימינה.
+  answer:
+    ar: دغري لحدّ الإشارة، وبعدين يمين.
+    heTranslit: דְּע'רִי לַחַדּ אִלְאִשַׁארַה, וּבַּעְדֵין יַמִין.
+  distractors:
+  - ورا
+  - دوّار
+  - طريق
+- kind: say_he_to_ar
+  promptHe: יש פקק בדרך
+  target:
+    ar: في أزمة على الطريق.
+    heTranslit: פִי אַזְמֶה עַלַא אִטַּרִיא.
+- kind: fill_gap
+  meaningHe: אני {נוהג|נוהגת} במכונית כל יום
+  sentence:
+    ar: أنا بسوق سيّارة كلّ يوم.
+    heTranslit: אַנַא בְּסוּא סַיַּארַה כֻּלּ יוֹם.
+  gapIndex: 1
+  options:
+  - بمشي
+  - بسوق
+  - بيوصل
+  answer: 1
+  explainHe: "{ar:بسوق} = אני {נוהג|נוהגת}. {ar:بمشي} = אני {הולך|הולכת} ברגל."
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: صباح الخير! في أزمة على طريق حيفا. أنا متأخّر.
+      heTranslit: צַבַּאח אִלְח'ֵיר! פִי אַזְמֶה עַלַא טַרִיא חֵיפַא. אַנַא מִתְאַחַּ'ר.
+  - speaker: user
+    text:
+      ar: صباح النور! أنا بمشي لحدّ المحطّة.
+      heTranslit: צַבַּאח אִנּוּר! אַנַא בַּמְשִי לַחַדּ אִלְמַחַטַּה.
+    userTask: say
+    hintHe: 'בוקר טוב! אני {הולך|הולכת} ברגל עד התחנה.'
+    alsoAccept:
+    - ar: صباح النور! بمشي لحدّ المحطّة.
+      heTranslit: צַבַּאח אִנּוּר! בַּמְשִי לַחַדּ אִלְמַחַטַּה.
+  - speaker: karim
+    text:
+      ar: منيح. أنا بسوق، والطريق زحمة كتير.
+      heTranslit: מְנִיח. אַנַא בְּסוּא, וּאִטַּרִיא זַחְמֶה כְּתִיר.
+  - speaker: user
+    text:
+      ar: تمام. مع السلامة!
+      heTranslit: תַמַאם. מַע אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: "{אמור|אמרי} בסדר ו{היפרד|היפרדי}"
+- kind: say_he_to_ar
+  promptHe: אני {נוהג|נוהגת} עד חיפה
+  target:
+    ar: بسوق لحدّ حيفا.
+    heTranslit: בְּסוּא לַחַדּ חֵיפַא.
+  alsoAccept:
+  - ar: أنا بسوق لحدّ حيفا.
+    heTranslit: אַנַא בְּסוּא לַחַדּ חֵיפַא.
+- kind: listen_type
+  audio:
+    ar: دغري لحدّ الدوّار.
+    heTranslit: דְּע'רִי לַחַדּ אִדֻּוַּאר.
+  answers:
+  - دغري لحدّ الدوّار.
+  explainHe: "{ar:لحدّ الدوّار} = עד הכיכר."
