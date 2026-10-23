@@ -1,37 +1,28 @@
-import { levelEstimate, studyPace, type LevelEstimate, type LevelSection } from '@app/core';
+import { cappedCompletedLessons, catchUpLessons, catchUpLevelCap, levelEstimate, studyPace, type LevelEstimate } from '@app/core';
 import { useMemo } from 'react';
 
-import { course, getUnit, useAppStore } from '@/data';
+import { getLesson, plannedSections, useAppStore } from '@/data';
 
-/** Lessons per unit assumed for units that have no content yet (authored units have 5 or 6 lessons; Sections 5–9 plan 6). */
-const DEFAULT_LESSONS_PER_UNIT = 5;
-/** Empty sections (none currently; kept as a fallback). */
-const DEFAULT_EMPTY_SECTION_LESSONS = 20;
+const teachesWords = (lessonId: string) => (getLesson(lessonId)?.newItems.length ?? 0) > 0;
 
-/** Planned lessons per course section (authored lessons where they exist, an estimate for the rest). */
-function plannedSections(): LevelSection[] {
-  return course.course.sections.map((s) => {
-    const units = s.units;
-    const lessons = units.length
-      ? units.reduce((n, u) => n + (getUnit(u.id)?.lessonsData.length ?? DEFAULT_LESSONS_PER_UNIT), 0)
-      : DEFAULT_EMPTY_SECTION_LESSONS;
-    return { id: s.id, plannedLessons: lessons };
-  });
-}
+/** The level estimate, and how many catch-up lessons that teach words (ADR 0023) are still unplayed. */
+export type LearnerLevel = LevelEstimate & { openCatchUp: number };
 
 /**
- * The learner's level position and time-to-B2 estimate.
+ * The learner's level position and time-to-B2 estimate. While catch-up lessons are unplayed, the level stays below the
+ * first level they belong to (ADR 0023 §5); `completedLessons` stays the real count.
  * Pace comes from recent XP history when available; otherwise the daily goal.
  * `paceOverrideMinutes` is a what-if (e.g. double pace) that keeps the same progress snapshot.
  */
-export function useLevel(paceOverrideMinutes?: number): LevelEstimate {
+export function useLevel(paceOverrideMinutes?: number): LearnerLevel {
   const steps = useAppStore((s) => s.steps);
-  const nextIndex = useAppStore((s) => s.path.nextIndex);
+  const path = useAppStore((s) => s.path);
   const minutes = useAppStore((s) => s.prefs.dailyGoalMinutes);
   const recentXpDays = useAppStore((s) => s.recentXpDays);
+  const open = useMemo(() => catchUpLessons(steps, path.newBefore), [steps, path]);
   const completedLessons = useMemo(
-    () => steps.slice(0, nextIndex).filter((st) => st.kind === 'lesson').length,
-    [steps, nextIndex],
+    () => steps.slice(0, path.nextIndex).filter((st) => st.kind === 'lesson').length - open.length,
+    [steps, path, open],
   );
   const sections = useMemo(plannedSections, []);
   const pace = useMemo(
@@ -39,15 +30,19 @@ export function useLevel(paceOverrideMinutes?: number): LevelEstimate {
     [recentXpDays, minutes],
   );
   return useMemo(
-    () =>
-      levelEstimate({
+    () => ({
+      ...levelEstimate({
         sections,
-        completedLessons,
+        // Only a catch-up lesson that teaches words holds the level back (a story lesson added later teaches none).
+        completedLessons: cappedCompletedLessons(sections, completedLessons, catchUpLevelCap(open.filter(teachesWords))),
         dailyGoalMinutes: minutes,
         paceMinutesPerDay: paceOverrideMinutes ?? pace.minutesPerDay,
         paceSource: pace.fromHistory ? 'history' : 'goal',
         paceActiveDays: pace.activeDays,
       }),
-    [sections, completedLessons, minutes, pace, paceOverrideMinutes],
+      completedLessons,
+      openCatchUp: open.filter(teachesWords).length,
+    }),
+    [sections, completedLessons, open, minutes, pace, paceOverrideMinutes],
   );
 }

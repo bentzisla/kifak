@@ -71,7 +71,7 @@ describe('init', () => {
     await store().init();
 
     expect(store().ready).toBe(true);
-    expect(store().path).toEqual({ nextIndex: 0 });
+    expect(store().path).toEqual({ nextIndex: 0, newBefore: [] });
     expect(store().steps).toEqual(steps);
     expect(await repo().countEvents()).toBe(0);
   });

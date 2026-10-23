@@ -529,7 +529,7 @@ describe('a second account on the same device', () => {
     // V sees none of U's progress: not in the numbers, the store, nor on V's server.
     expect(store().totalXp).toBe(0);
     expect(store().learnedCount).toBe(0);
-    expect(store().path).toEqual({ nextIndex: 0 });
+    expect(store().path).toEqual({ nextIndex: 0, newBefore: [] });
     expect(store().lessonProgress).toEqual({});
     expect(store().prefs.onboarded).toBe(false);
     expect(await getRepo().countEvents()).toBe(0);
@@ -659,7 +659,7 @@ describe('signing out', () => {
     expect(await getAccountOwner(getRepo())).toBeNull();
     expect(await getRepo().countEvents()).toBe(0);
     expect(store().totalXp).toBe(0);
-    expect(store().path).toEqual({ nextIndex: 0 });
+    expect(store().path).toEqual({ nextIndex: 0, newBefore: [] });
     expect(store().prefs.onboarded).toBe(false);
     expect(store().prefs.name).toBeUndefined();
     expect(store().lastSyncAt).toBeNull();

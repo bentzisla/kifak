@@ -7,7 +7,8 @@
 #   catchUp: the released unit the word belongs to; a catch-up lesson there will teach it (ADR 0023). Replace with
 #            items once that lesson is written.
 # A level's list must be here before its section is written (B1 before u33). Draft list (2026-10-24, from a sweep of
-# basic A1-A2 Levantine vocabulary against the lexicon); a native teacher's check is open item K36.
+# basic A1-A2 Levantine vocabulary against the lexicon, then an independent blind list of 689 words compared with both);
+# a native teacher's check is open item K36.
 levels:   # level: [first, last] unit of the section that completes it (docs/07-syllabus.md §5)
   A1: [u09, u16]
   A2: [u17, u24]
@@ -473,3 +474,115 @@ words:
   - { level: A2, ar: فرجى, he: להראות, catchUp: u21 }
   - { level: A2, ar: دخّن, he: לעשן, items: [c.mamnoo3_tdakhkhin] }
   - { level: A2, ar: انتقل, he: לעבור דירה, catchUp: u21 }
+  # Found 2026-10-24 by an independent blind list (689 words written without seeing this list), missing from both
+  - { level: A2, ar: بالنصّ, he: באמצע, catchUp: u05 }
+  - { level: A2, ar: مشان, he: בשביל, catchUp: u24 }
+  - { level: A2, ar: لهيك, he: לכן, catchUp: u24 }
+  - { level: A2, ar: مثلاً, he: למשל, catchUp: u28 }
+  - { level: A2, ar: عادةً, he: בדרך כלל, catchUp: u22 }
+  - { level: A2, ar: علطول, he: מיד, catchUp: u20 }
+  - { level: A2, ar: مرّتين, he: פעמיים, catchUp: u11 }
+  - { level: A2, ar: مش مهمّ, he: לא חשוב, catchUp: u29 }
+  - { level: A1, ar: السلام عليكم, he: שלום עליכם, catchUp: u01 }
+  - { level: A1, ar: وعليكم السلام, he: ועליכם השלום, catchUp: u01 }
+  - { level: A2, ar: مش مشكلة, he: אין בעיה, catchUp: u29 }
+  - { level: A2, ar: خسارة, he: חבל, catchUp: u19 }
+  - { level: A2, ar: ميتين, he: מאתיים, catchUp: u06 }
+  - { level: A2, ar: تلتمية, he: שלוש מאות, catchUp: u06 }
+  - { level: A2, ar: أربعمية, he: ארבע מאות, catchUp: u06 }
+  - { level: A2, ar: خمسمية, he: חמש מאות, catchUp: u06 }
+  - { level: A2, ar: ستّمية, he: שש מאות, catchUp: u06 }
+  - { level: A2, ar: سبعمية, he: שבע מאות, catchUp: u06 }
+  - { level: A2, ar: تمنمية, he: שמונה מאות, catchUp: u06 }
+  - { level: A2, ar: تسعمية, he: תשע מאות, catchUp: u06 }
+  - { level: A2, ar: ألفين, he: אלפיים, catchUp: u06 }
+  - { level: A2, ar: مليون, he: מיליון, catchUp: u06 }
+  - { level: A2, ar: رابع, he: רביעי, catchUp: u24 }
+  - { level: A2, ar: خامس, he: חמישי, catchUp: u24 }
+  - { level: A2, ar: سادس, he: שישי, catchUp: u24 }
+  - { level: A2, ar: سابع, he: שביעי, catchUp: u24 }
+  - { level: A2, ar: تامن, he: שמיני, catchUp: u24 }
+  - { level: A2, ar: تاسع, he: תשיעי, catchUp: u24 }
+  - { level: A2, ar: عاشر, he: עשירי, catchUp: u24 }
+  - { level: A2, ar: تاريخ, he: תאריך, catchUp: u11 }
+  - { level: A2, ar: عمر, he: גיל, catchUp: u07 }
+  - { level: A1, ar: نهار, he: יום (שעות האור), catchUp: u11 }
+  - { level: A2, ar: إبن عمّ, he: בן דוד, catchUp: u07 }
+  - { level: A2, ar: حفيد, he: נכד, catchUp: u07 }
+  - { level: A2, ar: محامي, he: עורך דין, catchUp: u12 }
+  - { level: A2, ar: شرطي, he: שוטר, catchUp: u12 }
+  - { level: A2, ar: طبّاخ, he: טבח, catchUp: u12 }
+  - { level: A2, ar: بيّاع, he: מוכר, catchUp: u12 }
+  - { level: A2, ar: موظّف, he: "פקיד, עובד", catchUp: u12 }
+  - { level: A2, ar: تلميذ, he: תלמיד, catchUp: u12 }
+  - { level: A2, ar: بوسطة, he: דואר, catchUp: u05 }
+  - { level: A2, ar: ملعب, he: מגרש, catchUp: u12 }
+  - { level: A2, ar: سوبرماركت, he: סופרמרקט, catchUp: u10 }
+  - { level: A2, ar: مكتبة, he: ספרייה, catchUp: u05 }
+  - { level: A2, ar: أوضة نوم, he: חדר שינה, catchUp: u14 }
+  - { level: A2, ar: عمارة, he: בניין, catchUp: u21 }
+  - { level: A2, ar: أرض, he: "רצפה, אדמה", catchUp: u14 }
+  - { level: A2, ar: ثلّاجة, he: מקרר, catchUp: u14 }
+  - { level: A2, ar: صابون, he: סבון, catchUp: u14 }
+  - { level: A2, ar: كبّاية, he: כוס, catchUp: u09 }
+  - { level: A2, ar: معلقة, he: כף, catchUp: u09 }
+  - { level: A2, ar: شوكة, he: מזלג, catchUp: u09 }
+  - { level: A2, ar: سكّينة, he: סכין, catchUp: u09 }
+  - { level: A2, ar: برتقان, he: תפוזים, catchUp: u10 }
+  - { level: A2, ar: فلافل, he: פלאפל, catchUp: u09 }
+  - { level: A2, ar: كعكة, he: עוגה, catchUp: u09 }
+  - { level: A2, ar: بنطلون, he: מכנסיים, catchUp: u21 }
+  - { level: A2, ar: فستان, he: שמלה, catchUp: u21 }
+  - { level: A2, ar: جاكيت, he: מעיל, catchUp: u21 }
+  - { level: A2, ar: كنزة, he: סוודר, catchUp: u21 }
+  - { level: A2, ar: جرابات, he: גרביים, catchUp: u21 }
+  - { level: A2, ar: طاقية, he: כובע, catchUp: u21 }
+  - { level: A2, ar: نظّارات, he: משקפיים, catchUp: u21 }
+  - { level: A2, ar: مناخير, he: אף, catchUp: u16 }
+  - { level: A2, ar: إصبع, he: אצבע, catchUp: u16 }
+  - { level: A2, ar: جسم, he: גוף, catchUp: u16 }
+  - { level: A2, ar: رشح, he: נזלת, catchUp: u16 }
+  - { level: A2, ar: قحّة, he: שיעול, catchUp: u16 }
+  - { level: A2, ar: إسعاف, he: אמבולנס, catchUp: u16 }
+  - { level: A2, ar: برتقاني, he: כתום, catchUp: u21 }
+  - { level: A2, ar: زهري, he: ורוד, catchUp: u21 }
+  - { level: A2, ar: غيم, he: עננים, catchUp: u20 }
+  - { level: A2, ar: هوا, he: "רוח, אוויר", catchUp: u20 }
+  - { level: A2, ar: تلج, he: שלג, catchUp: u20 }
+  - { level: A2, ar: شتّى, he: ירד גשם, catchUp: u20 }
+  - { level: A1, ar: حامي, he: חם (למגע), catchUp: u09 }
+  - { level: A2, ar: طيّارة, he: מטוס, catchUp: u13 }
+  - { level: A2, ar: أزمة, he: פקק, catchUp: u13 }
+  - { level: A2, ar: سعر, he: מחיר, catchUp: u06 }
+  - { level: A2, ar: كاش, he: מזומן, catchUp: u10 }
+  - { level: A2, ar: ببلاش, he: בחינם, catchUp: u10 }
+  - { level: A2, ar: امتحان, he: מבחן, catchUp: u12 }
+  - { level: A2, ar: وظيفة, he: שיעורי בית, catchUp: u12 }
+  - { level: A2, ar: جملة, he: משפט, catchUp: u08 }
+  - { level: A2, ar: جواب, he: תשובה, catchUp: u08 }
+  - { level: A2, ar: كورة, he: "כדור, כדורגל", catchUp: u12 }
+  - { level: A2, ar: معصّب, he: עצבני, catchUp: u16 }
+  - { level: A2, ar: مشتاق, he: מתגעגע, catchUp: u16 }
+  - { level: A2, ar: فرحان, he: שמח, catchUp: u16 }
+  - { level: A2, ar: مرتاح, he: "רגוע, נוח לו", catchUp: u16 }
+  - { level: A2, ar: مفروض, he: אמור, catchUp: u23 }
+  - { level: A2, ar: خفيف, he: קל (במשקל), catchUp: u21 }
+  - { level: A2, ar: تقيل, he: כבד, catchUp: u21 }
+  - { level: A2, ar: عادي, he: רגיל, catchUp: u21 }
+  - { level: A2, ar: مريح, he: נוח, catchUp: u21 }
+  - { level: A2, ar: غريب, he: "מוזר, זר", catchUp: u21 }
+  - { level: A2, ar: عاش, he: חי, catchUp: u22 }
+  - { level: A2, ar: ساق, he: נהג (ברכב), catchUp: u13 }
+  - { level: A2, ar: كمّل, he: המשיך, catchUp: u24 }
+  - { level: A2, ar: انولد, he: נולד, catchUp: u22 }
+  - { level: A2, ar: شرح, he: הסביר, catchUp: u08 }
+  - { level: A2, ar: عزم, he: הזמין (אורח), catchUp: u26 }
+  - { level: A2, ar: انبسط, he: נהנה, catchUp: u17 }
+  - { level: A2, ar: قرّر, he: החליט, catchUp: u20 }
+  - { level: A2, ar: حضر, he: צפה (בטלוויזיה), catchUp: u12 }
+  - { level: A2, ar: ربح, he: "ניצח, הרוויח", catchUp: u12 }
+  - { level: A2, ar: خسر, he: הפסיד, catchUp: u12 }
+  - { level: A2, ar: استعمل, he: השתמש, catchUp: u23 }
+  - { level: A2, ar: طفى, he: כיבה, catchUp: u14 }
+  - { level: A2, ar: عجب, he: מצא חן, catchUp: u09 }
+  - { level: A2, ar: تمشّى, he: טייל ברגל, catchUp: u17 }

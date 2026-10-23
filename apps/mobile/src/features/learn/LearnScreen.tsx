@@ -1,4 +1,4 @@
-import { doneReviewSteps, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep } from '@app/core';
+import { doneReviewSteps, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -11,6 +11,7 @@ import { AccountNotice } from '@/features/account/AccountNotice';
 import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { canDoShort } from './canDo';
+import { CatchUpCard } from './CatchUpCard';
 import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
 import { WhatsNew } from './WhatsNew';
 
@@ -145,12 +146,15 @@ function LearnHeader() {
   );
 }
 
-/** The disc in front of a lesson or checkpoint row: a filled check when done, an outlined ring now, a sunken lock later. */
-function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: 'done' | 'current' | 'locked' }) {
+/**
+ * The disc in front of a lesson or checkpoint row: a filled check when done, an outlined ring now, a sunken lock later,
+ * and an outlined sparkle for a catch-up lesson behind the learner (ADR 0023: new, never done).
+ */
+function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: StepStatus }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const done = status === 'done';
-  const current = status === 'current';
+  const current = status === 'current' || status === 'new';
   return (
     <View
       style={{
@@ -165,7 +169,7 @@ function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: 'do
       }}
     >
       <Icon
-        name={done ? 'check' : kind === 'checkpoint' ? 'flag' : current ? 'play' : 'lock'}
+        name={done ? 'check' : kind === 'checkpoint' ? 'flag' : status === 'new' ? 'sparkles' : current ? 'play' : 'lock'}
         size={done ? 16 : 14}
         color={done ? 'onSuccessFill' : current ? 'primary' : 'textTertiary'}
         strokeWidth={done ? 3 : 2.25}
@@ -207,7 +211,9 @@ function PathRow({
       ? best !== undefined
         ? `דיוק ${Math.round(best * 100)}%`
         : ''
-      : status === 'current'
+      : status === 'new'
+        ? 'שיעור השלמה · חדש'
+        : status === 'current'
         ? reviewFirst
           ? first?.kind === 'review'
             ? 'קודם חזרה קצרה'
@@ -507,6 +513,9 @@ export default function LearnScreen() {
   const router = useRouter();
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
+  const newBefore = useAppStore((s) => s.path.newBefore);
+  // Behind the frontier and played: a catch-up lesson not played yet (ADR 0023) does not count as done.
+  const isDone = (i: number) => i < nextIndex && !(newBefore ?? []).includes(i);
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
   const continueKind = useContinueAction().kind;
   const first = useReviewFirst();
@@ -591,6 +600,8 @@ export default function LearnScreen() {
         return startReviewStep();
       case 'lesson':
         return open(action.lessonId, state.path.nextIndex);
+      case 'catchUp':
+        return open(action.lessonId, state.steps.findIndex((s) => s.kind === 'lesson' && s.lessonId === action.lessonId));
       case 'checkpoint':
         return openCheckpoint(action.unitId);
       default:
@@ -623,7 +634,7 @@ export default function LearnScreen() {
 
   const statusOf = (items: Item[]): UnitState => {
     if (!items.length) return 'soon';
-    if (items.every((i) => i.index < nextIndex)) return 'done';
+    if (items.every((i) => isDone(i.index))) return 'done';
     if (items.some((i) => i.index === nextIndex)) return 'current';
     return 'locked';
   };
@@ -639,6 +650,7 @@ export default function LearnScreen() {
         <LearnHeader />
         <AccountNotice />
         <NudgeCard onGo={onContinue} />
+        <CatchUpCard onOpen={openStep} />
         <ContinuePath onContinue={onContinue} />
 
         {continueKind === 'finished' && (
@@ -653,7 +665,7 @@ export default function LearnScreen() {
           const doneUnits = states.filter((s) => s === 'done').length;
           const fraction = section.units.length
             ? section.units.reduce((sum, u) => {
-                const n = u.items.filter((i) => i.index < nextIndex).length;
+                const n = u.items.filter((i) => isDone(i.index)).length;
                 return sum + (u.items.length ? n / u.items.length : 0);
               }, 0) / section.units.length
             : 0;
@@ -663,7 +675,7 @@ export default function LearnScreen() {
               <View>
                 {section.units.map((u, ui) => {
                   const unit = getUnit(u.id);
-                  const doneCount = u.items.filter((i) => i.index < nextIndex).length;
+                  const doneCount = u.items.filter((i) => isDone(i.index)).length;
                   return (
                     <UnitCard
                       key={u.id}

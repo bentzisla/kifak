@@ -39,11 +39,11 @@ A later lesson may use a catch-up word as known (U33 may say هدول). When the
 
 ### 5. The level waits for them
 
-Profile's level estimate counts completed lessons through the section bands. While a catch-up lesson in a unit up to a level's last unit (ADR 0022: A1 U16, A2 U24) is unplayed, the estimate stays below that level ("A1 · השלמות פתוחות: 3"), however far the learner is. Friends see the same capped level.
+Profile's level estimate counts completed lessons through the section bands. While a catch-up lesson that teaches words, in a unit up to a level's last unit (ADR 0022: A1 U16, A2 U24), is unplayed, the estimate stays below that level ("A1 · השלמות פתוחות: 3"), however far the learner is. Friends see the same capped level. A lesson added behind the learner that teaches no words (the story lessons ADR 0013 added to U09–U24) is offered on the card like any catch-up lesson but never holds the level back.
 
 ## Consequences
 
 - Every learner ends up with the same words at each level, whichever version of the course they started on, and nobody's place on the path moves.
-- Content: about 32 new lessons in 23 released units (u14 21 words, u21 16, u12 14, u10 13, u07, u13 and u20 10 each, the rest 1–7, including 2 each in u28 and u29), each needing ElevenLabs takes. They can ship unit by unit, earliest unit first.
+- Content: 263 words after an independent blind list added 111 to the first sweep's 152 (2026-10-24), so about 49 new lessons in 25 released units (u21 31 words, u12 27, u14 26, u10 17, u16, u20 and u24 16 each, the rest 1–13), each needing ElevenLabs takes. They can ship unit by unit, earliest unit first.
 - App: the path's "new" mark, the Learn card, the Continue gate of §4 and the level cap of §5, all in core (`derivePath` already gives `newBefore`) with small UI changes. No schema version, no Worker change.
 - A learner who ignores the card meets the gate of §4 only when a later lesson needs the word, and sees the level cap; nothing else changes for them.

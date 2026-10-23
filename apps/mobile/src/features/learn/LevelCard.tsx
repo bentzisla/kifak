@@ -50,6 +50,14 @@ export function LevelCard({ testID = 'level-card' }: { testID?: string }) {
           </AppText>
         </View>
         <AppText variant="heBody">{MEANING[est.level]}</AppText>
+        {est.openCatchUp > 0 ? (
+          // ADR 0023 §5: the level waits for the catch-up lessons of the units already passed.
+          <AppText variant="heSmall" color="textSecondary" testID="level-catch-up">
+            {est.openCatchUp === 1
+              ? 'שיעור השלמה אחד פתוח: הרמה תעלה אחריו.'
+              : `${est.openCatchUp} שיעורי השלמה פתוחים: הרמה תעלה אחריהם.`}
+          </AppText>
+        ) : null}
       </View>
 
       {/* The scale: 5 equal columns; the track spans the centres of the first and last column. */}

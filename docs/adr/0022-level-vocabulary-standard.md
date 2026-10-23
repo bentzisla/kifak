@@ -46,5 +46,5 @@ The section that completes each level (`levels` in the file): A1 U09–U16, A2 U
 ## Consequences
 
 - No unit can be written without the words planned for it, and no gap can stay silent: every missing word has a unit and, when it is late, says so.
-- The 152 missing words of 2026-10-24 go into new lessons of the released units they belong to (`catchUp`), with a catch-up card for learners already past them ([ADR 0023](0023-catch-up-lessons.md)).
+- The 152 missing words of 2026-10-24, and 111 more an independent blind list found the same day, go into new lessons of the released units they belong to (`catchUp`), with a catch-up card for learners already past them ([ADR 0023](0023-catch-up-lessons.md)).
 - The list is only as good as its review: it is a draft until the teacher has checked it (K36), and B1 and higher lists are still to be written.

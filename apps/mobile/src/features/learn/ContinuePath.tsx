@@ -2,7 +2,7 @@ import { continueAction, resolveGender, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 
-import { course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
+import { catchUpGateState, course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { rowFromRight } from '@/features/lesson/components/layout';
 import { AppText, Button, useTheme } from '@/ui';
 
@@ -33,7 +33,7 @@ export function unitNumberOf(unitId: string, includeSection0: boolean): number |
 
 /**
  * The same decision as the store's `continueAction()` (core's `continueAction` over the section refresh gate, ADR 0009
- * §3), from the store fields it reads, so the caption always names where Continue really goes and the screen follows
+ * §3, the review step and the catch-up gate, ADR 0023 §4), from the store fields it reads, so the caption always names where Continue really goes and the screen follows
  * every change of them.
  */
 export function useContinueAction(): ContinueAction {
@@ -42,13 +42,20 @@ export function useContinueAction(): ContinueAction {
   const cards = useAppStore((s) => s.cards);
   const lessonProgress = useAppStore((s) => s.lessonProgress);
   const sectionRefreshes = useAppStore((s) => s.sectionRefreshes);
+  const introduced = useAppStore((s) => s.introduced);
   return useMemo(
     () => {
-      const input = { steps, path, cards, lessonProgress, sectionRefreshes };
+      const input = { steps, path, cards, lessonProgress, sectionRefreshes, introduced };
       const now = new Date();
-      return continueAction({ path: steps, state: path, sectionRefresh: sectionRefreshState(input, now).gate, reviewStep: reviewStepState(input, now).gate });
+      return continueAction({
+        path: steps,
+        state: path,
+        sectionRefresh: sectionRefreshState(input, now).gate,
+        reviewStep: reviewStepState(input, now).gate,
+        catchUp: catchUpGateState(input),
+      });
     },
-    [steps, path, cards, lessonProgress, sectionRefreshes],
+    [steps, path, cards, lessonProgress, sectionRefreshes, introduced],
   );
 }
 

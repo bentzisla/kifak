@@ -2,21 +2,28 @@ import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkp
 import { isReviewLessonId } from '../practice/review';
 import { isUnitTestLessonId, unitIdOfUnitTest } from '../engine/unittest';
 import type { ReviewStepGate } from './reviewStep';
+import type { CatchUpGate } from './catchUp';
 import type { SectionRefreshGate } from './sectionRefresh';
 
 export type PathStep =
   | { kind: 'lesson'; lessonId: string }
   | { kind: 'checkpoint'; unitId: string };
 
-/** Single index into the linear path (ADR 0003). */
-export type PathState = { nextIndex: number };
-export type StepStatus = 'done' | 'current' | 'locked';
+/**
+ * Single index into the linear path (ADR 0003), and the indices below it a content update inserted that were never
+ * completed (`derivePath`'s `newBefore`: catch-up lessons, ADR 0023). Absent `newBefore`: none.
+ */
+export type PathState = { nextIndex: number; newBefore?: readonly number[] };
+/** `new`: behind the frontier but never completed (a catch-up lesson, ADR 0023); playable, never drawn as done. */
+export type StepStatus = 'done' | 'new' | 'current' | 'locked';
 
 export type ContinueAction =
   /** The section refresh that has to be finished before the next step (ADR 0009 §3): `count` items to refresh. */
   | { kind: 'refresh'; sectionId: number; count: number }
   /** A review step inside a unit (ADR 0019 §2): `count` due items, after the lesson `stepId`. */
   | { kind: 'review'; unitId: string; stepId: string; count: number }
+  /** A catch-up lesson the next lesson needs (ADR 0023 §4): played before it. */
+  | { kind: 'catchUp'; lessonId: string }
   | { kind: 'lesson'; lessonId: string }
   | { kind: 'checkpoint'; unitId: string }
   | { kind: 'finished' };
@@ -104,6 +111,15 @@ export function continueLabel(
       const detail = action.count === 1 ? 'מילה אחת לרענון' : `${action.count} מילים לרענון`;
       return { caption: 'רענון סוף החלק', detail, accessibilityLabel: `המשך, רענון סוף החלק, ${detail}` };
     }
+    case 'catchUp': {
+      // ADR 0023 §4: the next lesson uses words of this lesson, which the learner has not played yet.
+      const detail = unitDetail(meta.unitNumber, meta.unitTitleHe);
+      return {
+        caption: 'קודם שיעור השלמה קצר',
+        ...(detail ? { detail } : {}),
+        accessibilityLabel: detail ? `המשך, קודם שיעור השלמה קצר, ${detail}` : 'המשך, קודם שיעור השלמה קצר',
+      };
+    }
     case 'checkpoint': {
       const detail = unitDetail(meta.unitNumber, meta.unitTitleHe);
       return {
@@ -137,7 +153,7 @@ function unitDetail(unitNumber: number | undefined, unitTitleHe: string | undefi
 }
 
 export function stepStatus(state: PathState, index: number): StepStatus {
-  if (index < state.nextIndex) return 'done';
+  if (index < state.nextIndex) return state.newBefore?.includes(index) ? 'new' : 'done';
   return index === state.nextIndex ? 'current' : 'locked';
 }
 
@@ -157,12 +173,15 @@ export function continueAction(input: {
   sectionRefresh?: SectionRefreshGate;
   /** A review step inside a unit (`reviewStepGate`, ADR 0019 §2): while it stands, Continue starts it. Absent: none. */
   reviewStep?: ReviewStepGate;
+  /** A catch-up lesson the next lesson needs (`catchUpGate`, ADR 0023 §4): Continue plays it first. Absent: open. */
+  catchUp?: CatchUpGate;
 }): ContinueAction {
   const { path, state } = input;
   const gate = input.sectionRefresh;
   if (gate && gate.kind === 'refresh') return { kind: 'refresh', sectionId: gate.sectionId, count: gate.count };
   const review = input.reviewStep;
   if (review && review.kind === 'review') return { kind: 'review', unitId: review.unitId, stepId: review.stepId, count: review.count };
+  if (input.catchUp?.kind === 'catchUp') return { kind: 'catchUp', lessonId: input.catchUp.lessonId };
   const step = path[state.nextIndex];
   if (!step) return { kind: 'finished' };
   return step.kind === 'lesson'
