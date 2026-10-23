@@ -12,7 +12,7 @@ import { installErrorHandlers } from '@/features/errors/install';
 import { reportError } from '@/features/errors/report';
 import { e2ePlain } from '@/features/lesson/e2e';
 import { cancelReminder, scheduleDailyReminder } from '@/features/reminder/reminder';
-import { studiedToday } from '@/features/reminder/reminderLogic';
+import { reminderSync, studiedToday } from '@/features/reminder/reminderLogic';
 import { ReportHost } from '@/features/reports/ReportHost';
 import { ThemeProvider, useAppFonts } from '@/ui';
 
@@ -108,13 +108,34 @@ export default function RootLayout() {
     useAccountStore.getState().init().catch((e) => console.warn('[account] init failed', e));
   }, [ready]);
 
-  // Re-sync the local reminders whenever the app is ready, the setting changes or the learner has studied today (also
-  // re-plans on app start): today's reminder is dropped once there is nothing left to remind about.
+  // Re-sync the local reminders whenever the app is ready, the setting changes, the learner has studied today, and every
+  // time the app comes back to the foreground: today's reminder is dropped once there is nothing left to remind about,
+  // and the 30-day window moves forward with each opening, so an active learner never runs out (it stops only after a
+  // month without opening the app). On the foreground the day is refreshed first, so "studied today" is not yesterday's.
   useEffect(() => {
     if (!ready) return;
-    (reminderEnabled ? scheduleDailyReminder(reminderTime, { requestPermission: false, studiedToday: studied }) : cancelReminder()).catch((e) =>
-      console.warn('[reminder] sync failed', e),
-    );
+    const sync = () => {
+      const s = useAppStore.getState();
+      const plan = reminderSync({
+        enabled: s.prefs.reminderEnabled,
+        time: s.prefs.reminderTime,
+        studiedToday: studiedToday(s, toLocalDay(new Date(), deviceTimeZone())),
+      });
+      (plan.action === 'schedule'
+        ? scheduleDailyReminder(plan.time, { requestPermission: false, studiedToday: plan.studiedToday })
+        : cancelReminder()
+      ).catch((e) => console.warn('[reminder] sync failed', e));
+    };
+    sync();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      useAppStore
+        .getState()
+        .refreshDay()
+        .catch((e) => console.warn('[refreshDay] failed', e))
+        .then(sync);
+    });
+    return () => sub.remove();
   }, [ready, reminderEnabled, reminderTime, studied]);
 
   // Day-dependent state (today's XP, goal, streak, due count) goes stale while the app sits in the background or
