@@ -346,5 +346,23 @@
   "heTranslit": "אִנְתֶה",
   "send": "إنْتِهْ",
   "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule. Ben accepted it in 27 of 28 u01-u25 lines; in Salma's من وين إنتَ؟ it was heard as inti and إنتِه (no sukun) was picked."
+ },
+ {
+  "ar": "عقبال",
+  "heTranslit": "עֻאְבַּאל",
+  "send": "عُءْبال",
+  "note": "may it be your turn; --qaf (عأبال) was read wrongly in every line (u27, 2026-10-23)."
+ },
+ {
+  "ar": "الأضحى",
+  "heTranslit": "אִלְאַצְ'חַא",
+  "send": "إلْأَضْحى",
+  "note": "in عيد الأضحى; plain gave ul-adha (u27, 2026-10-23)."
+ },
+ {
+  "ar": "أجي",
+  "heTranslit": "אַגִ'י",
+  "send": "أَجِي",
+  "note": "I come (subjunctive); plain marked bad (u27, 2026-10-23)."
  }
 ]
