@@ -106,8 +106,8 @@ exercises:
     check:
       kind: reply
       distractors:
-      - ar: تسلم إيدكِ!
-        heTranslit: תִסְלַם אִידִכּ!
+      - ar: يسلمو إيديكِ!
+        heTranslit: יִסְלַמוּ אִידֵיכִּ!
       - ar: نوّرتي!
         heTranslit: נַוַּרְתִי!
   - speaker: umm_samir

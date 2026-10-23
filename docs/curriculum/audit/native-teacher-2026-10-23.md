@@ -26,9 +26,9 @@ Audio (Ben, no Azure): every changed line got an ElevenLabs take he picked. Two 
 
 She also confirmed, with no change: الأسبوع الجاي, اللي فات, آخر الأسبوع (نهاية الأسبوع is literary), صحتين / صحة → على قلبك, يعطيك العافية → الله يعافيك (for anyone who did work for you), يسلمو alone as "thanks", ساعة = hour and clock, بعد الظهر, الظهر with ظ, سلامتك only to someone who is ill, ق as א in most of the country.
 
-Not changed: she writes ض as ד' / צ'; the course keeps צ' (docs/04 §4, Ben 2026-10-23). Her doc has two slips: אתה = إنتِ (should be إنتَ) and اليابان for اليونان.
+Not changed: she writes ض as ד' / צ'; the course keeps צ' (docs/04 §4, Ben 2026-10-23). Her doc has one slip: اليابان for اليونان (אתה = إنتِ is her real usage, see below).
 
-Still open: for open-items N7 (تسلم إيدك or يسلمو إيديك), she gives **يسلمو إيديك / يسلمو إيديكِ** (also يسلّم إيديك) and never تسلم إيدك.
+Decided (Ben, 2026-10-23, formerly open item N7): the course teaches **يسلمو إيديك / يسلمو إيديكِ** (frame يسلمو إيدين ___), as she says; تسلم إيدك stays accepted and hear-also. Her إنتِ for a man is not a slip: Ben confirmed she says إنتِ (inti) to men and women (2026-10-23).
 
 ## New material for later units (not in u01-u25)
 
