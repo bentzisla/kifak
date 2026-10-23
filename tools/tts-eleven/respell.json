@@ -370,5 +370,23 @@
   "heTranslit": "יְהִמִּכּ",
   "send": "يْهِمِّك",
   "note": "in ولا يهمِّك (f); plain marked bad (u28, 2026-10-23)."
+ },
+ {
+  "ar": "مقتنع",
+  "heTranslit": "מִאְתִנֵע",
+  "send": "مِءْتِنِع",
+  "note": "convinced (m); --qaf made مأتنع (u28, 2026-10-23)."
+ },
+ {
+  "ar": "مقتنعة",
+  "heTranslit": "מִאְתִנְעַה",
+  "send": "مِءْتِنْعَة",
+  "note": "convinced (f); --qaf made مأتنعة (u28, 2026-10-23)."
+ },
+ {
+  "ar": "اتّفقنا",
+  "heTranslit": "אִתַּפַאְנַא",
+  "send": "إتَّفَءْنا",
+  "note": "we agreed; --qaf made اتّفأنا (u28, 2026-10-23)."
  }
 ]
