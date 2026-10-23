@@ -82,8 +82,8 @@ exercises:
 - kind: tile_build
   promptHe: הם ראו את השוק
   answer:
-    ar: هم شافوا السوق
-    heTranslit: הֻמֶּה שַאפוּ אִסּוּא
+    ar: هنّي شافوا السوق
+    heTranslit: הֻנִּי שַאפוּ אִסּוּא
   distractors:
   - رحنا
   - الباص
@@ -112,8 +112,8 @@ exercises:
     heTranslit: ג'וּדִי שַאפַת אִסּוּא
   - ar: هو شاف الباص
     heTranslit: הֻוֶּה שַאף אִלְבַּאס
-  - ar: هم شافوا السوق
-    heTranslit: הֻמֶּה שַאפוּ אִסּוּא
+  - ar: هنّي شافوا السوق
+    heTranslit: הֻנִּי שַאפוּ אִסּוּא
   answer: 0
 - kind: type_translit
   prompt:

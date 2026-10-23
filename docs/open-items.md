@@ -37,7 +37,7 @@ Nothing here is `native_approved`; every lexicon item stays `draft` until a nati
 | K22 | المحطّة مش بعيد vs مش بعيدة. | u13 l3, l5, l6 |
 | K25 | الأسبوع الجاي في الصيف. شو ناوي؟ reads as nonsense. | u20/l5 |
 | K27 | زعلان glossed "מוטרד"; upset/offended/sad? | items.u16, u16/l3, l5 |
-| K28 | ة after ر/ش as -e or -a (شاطرة, دوشة) and kubutz in دوّار, سوّاق; the ElevenLabs respelling follows the current -e. | items.u13, u15, u21 |
+| K28 | ة after ر as -e or -a (شاطرة; دوشة is -e, teacher 2026-10-23) and kubutz in دوّار, سوّاق; the ElevenLabs respelling follows the current -e. | items.u13, u15, u21 |
 | K30 | سودا (ū or o), وقف هون translit, بتشتغلي, عليكِ, qamats in قال. | items.u13, u14, u18, u21; u22/l3 |
 | K34 | شقة … قريب agreement; Samira called a nurse though she is a nursing student. | u21/l6; u16/l5, u23/l6 |
 | N1 | Composed `answersTranslit` forms: תְּדַח'ֵּנִי, וּפַגְ'אַה / וּצַארַת. | u23/l4, u24/l4 |
@@ -47,7 +47,7 @@ Nothing here is `native_approved`; every lexicon item stays `draft` until a nati
 | N5 | "לא כואב לי" with no subject: is it ما بوجعني (default masculine "it") or ما بتوجعني, or both? Ben marked the exercise "none correct" (report 2026-10-20, 1.9.29). Since 1.9.50 a generated review of an "A / B" chunk asks for its first form (the one its clip says) with that form's Hebrew. Ben decided on 2026-10-21 that the generic "לא כואב לי", "מה זה?" and "מי זה?" accept the feminine form too (`acceptedVariants` of c.ma_booja3ni, c.shu_hada, c.meen_hada, so authored u08 exercises do as well), and that "עליו", "בתוכה", "אצל הרופא" and the u17–u18 verbs ("נהייתי") accept only their own form. c.ilo is still asked whole (إلو is ألو؟ once normalized). Native check left: is ما بتوجعني natural for "לא כואב לי"? | u24/l4 warm-up `say_he_to_ar` (w2), `c.ma_booja3ni`; `askedForm` in `packages/core/src/practice/generate.ts` |
 | N6 | The story closing questions now expect one short sentence (rewritten 2026-10-20, 1.9.44); the new answer lines are recombined from each story's own sentences (e.g. لأ، جودي مش مريضة., الموعد يوم السبت قبل الظهر., سميرة رح تروح على البحر.). Check they are natural answers to the spoken question. | u09–u24 `l6.yaml`, last exercise |
 | K35 | u25 (Section 4, first unit): 16 open questions in `docs/curriculum/u25.md` §11 (e.g. `يعطيكِ` vs `يعطيكي`, `على السلامة` as ʕas-salāme, `ينعم` yinʕim/yinʕam, the reply to `سفرة دايمة`, `تكرم`, `دوام` vs `شيفت`), plus the new character `dr_nadia` (T1, provisional). | `docs/curriculum/u25.md`, `content/units/u25-greetings-courtesy/` |
-| N7 | Which form of the thank-you for cooking should be the main one: `تسلم إيدك` (taught in u25.l2) or `يسلمو إيديك` / `يسلمو إيدك` / `يسلمو`? A learner asked "isn't it يسلمو?" (report 2026-10-21, 1.9.49). Since 1.9.52 the three `يسلمو …` forms are `acceptedVariants` and `hearAlso` of `c.tislam_iidak`; the taught form is unchanged. Also: is `يسلمو` alone right as thanks for food, or only with إيد(يـ)ك? | `content/lexicon/items.u25.yaml` `c.tislam_iidak`, u25/l2 |
+| N7 | Which form of the thank-you for cooking should be the main one: `تسلم إيدك` (taught in u25.l2) or `يسلمو إيديك` / `يسلمو إيدك` / `يسلمو`? A learner asked "isn't it يسلمو?" (report 2026-10-21, 1.9.49). Since 1.9.52 the three `يسلمو …` forms are `acceptedVariants` and `hearAlso` of `c.tislam_iidak`; the taught form is unchanged. Also: is `يسلمو` alone right as thanks for food, or only with إيد(يـ)ك? Ben's teacher (2026-10-23) gives يسلمو إيديك / إيديكِ and never تسلم إيدك ([notes](curriculum/audit/native-teacher-2026-10-23.md)). | `content/lexicon/items.u25.yaml` `c.tislam_iidak`, u25/l2 |
 
 ## 3. Audio waiting for Ben's ear
 
@@ -56,6 +56,7 @@ Nothing here is `native_approved`; every lexicon item stays `draft` until a nati
 | A2 | u21.l4 `أروح` (in رح أروح) is read as "arwaah". | ElevenLabs retake with a respelling row. |
 | A3 | Lines deliberately left on Azure in the ElevenLabs units (u17 3, u18 1, u21 1, u22 2, u23 8 (`شو بدّك` m is a doubt, plan §14), plus `طبخت غدا وأكلت.` from the Karim batch) and units not started (u20, u24 and Sections 1–2). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §12, ADR 0015 |
 | A5 | New story-answer lines (1.9.44, u09–u24 `l6` `speak_respond`, played by "הצגת תשובה") have Azure clips only; u20 and u24 lines join A3, u17–u19 and u21–u23 need ElevenLabs takes. | `tools/tts-eleven/lines.mjs` for those units |
+| A6 | Lines changed by the teacher review of 2026-10-23 (1.9.59) have Azure clips only: in u15, u17, u18, u21, u22 and u23 they need ElevenLabs takes (`w.humme` هنّي, `w.dawsha`, `w.sana`, `w.elhad` in u23, and the sentences that use them). | [notes](curriculum/audit/native-teacher-2026-10-23.md); `tools/tts-eleven/lines.mjs` for those units |
 | A4 | Section 4 (ADR 0015 §5a, ElevenLabs only): u26-u32 are written and reviewed on the `section4` branch with first takes ready (`tts-samples/section4/u26-mark.html` … `u32-mark.html`); each unit ships after Ben hears it (the gate test blocks a unit with a missing or unapplied clip). | [ElevenLabs plan](plans/2026-10-elevenlabs-tts.md) §15 |
 
 ## 4. Learner reports left open

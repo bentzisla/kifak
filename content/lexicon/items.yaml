@@ -616,6 +616,12 @@ items:
   he:
   - הכל בסדר
   pos: phrase
+  acceptedVariants:
+  - كلشي تمام
+  hearAlso:
+  - ar: كلشي تمام
+    heTranslit: כֻּלְשִי תַמַאם
+    region: נפוץ מאוד (كلشي = كل + إشي, הכל)
   audio:
   - voiceId: samira
     file: c.kullo_tamam.samira.m4a
@@ -660,7 +666,7 @@ items:
   tags:
   - u01
   reviewStatus: draft
-# TODO(native): bare يسلمو as thanks (vs يسلمو إيديك / يسلموا) - confirm it is natural alone, used by all genders to anyone.
+# Native 2026-10-23 (Ben's teacher): bare يسلمو = thanks, fits every context (with شكرا).
 - id: c.yislamo
   kind: chunk
   importance: 1

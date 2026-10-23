@@ -99,8 +99,8 @@ exercises:
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: הם כתבו."
   target:
-    ar: هم كتبوا
-    heTranslit: הֻמֶּה כַּתַבּוּ
+    ar: هنّي كتبوا
+    heTranslit: הֻנִּי כַּתַבּוּ
 - kind: say_he_to_ar
   promptHe: אני כתבתי אימייל
   target:

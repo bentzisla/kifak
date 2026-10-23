@@ -358,23 +358,23 @@ items:
   tags:
     - u08
   reviewStatus: draft
-# TODO(native): كيف بتقول/بتقولي ___ بالعربي؟ — btʔūl natural, or شو بتقول / كيف بقولو (spec §11 q6).
+# Native 2026-10-23 (Ben's teacher): "how do you say" is the impersonal كيف بقولو ___ بالعربي؟, one form for everyone (spec §11 q6).
 - id: c.keef_btool
   kind: chunk
   importance: 3
   text:
-    ar: كيف بتقول ___ بالعربي؟ / كيف بتقولي ___ بالعربي؟
-    heTranslit: כִּיף בְּתְאוּל ___ בִּלְעַרַבִּי? / כִּיף בְּתְאוּלִי ___ בִּלְעַרַבִּי?
-    byGender:
-      m:
-        ar: كيف بتقول ___ بالعربي؟
-        heTranslit: כִּיף בְּתְאוּל ___ בִּלְעַרַבִּי?
-      f:
-        ar: كيف بتقولي ___ بالعربي؟
-        heTranslit: כִּיף בְּתְאוּלִי ___ בִּלְעַרַבִּי?
+    ar: كيف بقولو ___ بالعربي؟
+    heTranslit: כִּיף בִּאוּלוּ ___ בִּלְעַרַבִּי?
   he:
     - איך אומרים ___ בערבית?
   pos: phrase
+  hearAlso:
+    - ar: كيف بتقول ___ بالعربي؟
+      heTranslit: כִּיף בְּתְאוּל ___ בִּלְעַרַבִּי?
+      region: פנייה לאדם מסוים (לאישה بتقولي)
+    - ar: كيف بنقول ___ بالعربي؟
+      heTranslit: כִּיף בְּנְאוּל ___ בִּלְעַרַבִּי?
+      region: "איך אנחנו אומרים"
   audio: []
   introducedIn: u08.l5
   tags:

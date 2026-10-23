@@ -37,14 +37,14 @@ exercises:
   titleHe: ימים עם שמות של מספרים
   bodyHe: |-
     בעברית ראשון, שני, שלישי הם מספרים, וגם בערבית.
-    {ar:الحد} (ראשון) מגיעה מ"אחד".
-    {ar:التلات} (שלישי) מגיעה מ"שלוש".
-    {ar:الأربع} (רביעי) מגיעה מ"ארבע".
+    {ar:الأحد} (ראשון) מגיעה מ"אחד".
+    {ar:الثلاثا} (שלישי) מגיעה מ"שלוש".
+    {ar:الأربعا} (רביעי) מגיעה מ"ארבע".
   examples:
-  - ar: يوم الحد
-    heTranslit: יוֹם אִלְחַדּ
-  - ar: يوم التلات
-    heTranslit: יוֹם אִתְּלַאת
+  - ar: يوم الأحد
+    heTranslit: יוֹם אִלְאַחַד
+  - ar: يوم الثلاثا
+    heTranslit: יוֹם אִתַּלַאתַא
   - ar: يوم الخميس
     heTranslit: יוֹם אִלְח'ַמִיס
 - kind: listen_select
@@ -64,11 +64,11 @@ exercises:
 - kind: tile_build
   promptHe: יום ראשון
   answer:
-    ar: يوم الحد
-    heTranslit: יוֹם אִלְחַדּ
+    ar: يوم الأحد
+    heTranslit: יוֹם אִלְאַחַד
   distractors:
   - الاثنين
-  - التلات
+  - الثلاثا
   - الخميس
 - kind: tile_build
   promptHe: יום שני
@@ -76,9 +76,9 @@ exercises:
     ar: يوم الاثنين
     heTranslit: יוֹם אִלְאִתְנֵין
   distractors:
-  - الحد
-  - التلات
-  - الأربع
+  - الأحد
+  - الثلاثا
+  - الأربعا
 - kind: tile_build
   promptHe: אתמול היה יום חמישי
   answer:
@@ -87,12 +87,12 @@ exercises:
   distractors:
   - اليوم
   - بكرا
-  - التلات
+  - الثلاثا
 - kind: say_he_to_ar
   promptHe: יום רביעי
   target:
-    ar: الأربع
-    heTranslit: אִלְאַרְבַּע
+    ar: الأربعا
+    heTranslit: אִלְאַרְבַּעַא
 - kind: say_he_to_ar
   promptHe: מתי? עכשיו!
   target:
@@ -101,8 +101,8 @@ exercises:
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: יום שלישי"
   target:
-    ar: يوم التلات
-    heTranslit: יוֹם אִתְּלַאת
+    ar: يوم الثلاثا
+    heTranslit: יוֹם אִתַּלַאתַא
 - kind: speak_respond
   questionAudio:
     ar: إيمتى؟

@@ -39,6 +39,16 @@ exercises:
 - kind: intro_card
   item: w.leel
 - kind: tip_card
+  titleHe: בלילה = {ar:بالليل}
+  bodyHe: |-
+    לפני מילות זמן לא מוסיפים {ar:ب}: {ar:الصبح} = בבוקר, {ar:الظهر} = בצהריים, {ar:المسا} = בערב.
+    רק לילה יוצא דופן: {ar:بالليل} (בִּלֵּיל) = בלילה.
+  examples:
+  - ar: الصبح
+    heTranslit: אִצֻּבְּח
+  - ar: بالليل
+    heTranslit: בִּלֵּיל
+- kind: tip_card
   titleHe: מחר אומרים {ar:بكرا}
   bodyHe: |-
     מחר אומרים {ar:بكرا} (בֻּכְּרַא).
@@ -63,7 +73,7 @@ exercises:
     heTranslit: אִלְיוֹם אִצֻּבְּח
   distractors:
   - مبارح
-  - الليل
+  - بالليل
   - المسا
 - kind: tile_build
   promptHe: מחר בערב
@@ -82,7 +92,7 @@ exercises:
   distractors:
   - الفطور
   - العشا
-  - الليل
+  - بالليل
 - kind: listen_select
   prompt: w.mbareh
   options:
@@ -116,8 +126,8 @@ exercises:
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: אני כאן בלילה"
   target:
-    ar: أنا هون الليل
-    heTranslit: אַנַא הוֹן אִלֵּיל
+    ar: أنا هون بالليل
+    heTranslit: אַנַא הוֹן בִּלֵּיל
 - kind: type_ar
   promptHe: אתמול
   answers:
