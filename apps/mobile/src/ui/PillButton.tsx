@@ -1,7 +1,8 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AppText } from './AppText';
+import { FocusPressable } from './FocusRing';
 import { Icon, type IconName } from './Icon';
 import { useTheme } from './theme';
 import { fonts, space } from './tokens';
@@ -14,7 +15,9 @@ export function PillButton({ label, icon, onPress, testID, accessibilityLabel }:
   const { theme } = useTheme();
   const c = theme.colors;
   return (
-    <Pressable
+    <FocusPressable
+      ringRadius={18}
+      ringInset={3}
       testID={testID}
       onPress={onPress}
       accessibilityRole="button"
@@ -37,11 +40,11 @@ export function PillButton({ label, icon, onPress, testID, accessibilityLabel }:
           }}
         >
           {icon ? <Icon name={icon} size={16} color="primary" /> : null}
-          <AppText variant="heSmall" color="primary" style={{ fontFamily: fonts.fontUi[600] }}>
+          <AppText variant="heSmall" color="primary" maxFontSizeMultiplier={1.4} style={{ fontFamily: fonts.fontUi[600] }}>
             {label}
           </AppText>
         </View>
       )}
-    </Pressable>
+    </FocusPressable>
   );
 }

@@ -26,7 +26,7 @@ export function Tag({ label, icon, tone = 'primary', style, ...props }: { label:
       style={[{ flexDirection: 'row', alignItems: 'center', gap: space.s2, alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: space.s4, paddingVertical: space.s1, backgroundColor: bg }, style]}
     >
       {icon ? <Icon name={icon} size={14} color={fg} /> : null}
-      <AppText variant="heCaption" color={fg}>
+      <AppText variant="heCaption" color={fg} maxFontSizeMultiplier={1.4}>
         {label}
       </AppText>
     </View>

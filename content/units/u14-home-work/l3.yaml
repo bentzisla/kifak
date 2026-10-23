@@ -92,7 +92,7 @@ exercises:
   - دفتر.
   - باب
 - kind: tile_build
-  promptHe: '{אמור|אמרי} לכרים (גבר): המחברת שלך.'
+  promptHe: '{אמור|אמרי} לכרים: המחברת שלך.'
   answer:
     ar: الدفتر إلك.
     heTranslit: אִדַּפְתַר אִלַכּ.
@@ -101,7 +101,7 @@ exercises:
   - عليّ.
   - باب
 - kind: tile_build
-  promptHe: '{שאל|שאלי} את סמירה (אישה): הנייד אצלך?'
+  promptHe: '{שאל|שאלי} את סמירה: הנייד אצלך?'
   answer:
     ar: الجوال معكِ؟
     heTranslit: אִלְגַ'וַּאל מַעִכּ?

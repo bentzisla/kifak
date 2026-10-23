@@ -1,12 +1,12 @@
 import type { ArText } from '@app/content-schema';
 import { heG, normalizeArabic } from '@app/core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
 import { recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
-import { AppText, Button, Icon, space, useTheme } from '@/ui';
+import { AppText, Button, Icon, space, useReduceMotion, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { BarSlot, BarSlotLink } from './BottomBar';
@@ -148,7 +148,6 @@ function SttPanel({
   const c = theme.colors;
   const { state, result, transcript } = speech;
   const listening = state === 'listening';
-  const processing = state === 'processing';
   const passed = state === 'result' && result?.verdict === 'correct';
   const missed = state === 'result' && !passed;
   const [offer, setOffer] = useState(false);
@@ -180,20 +179,12 @@ function SttPanel({
     <View style={styles.wrap}>
       {state !== 'result' && (
         <>
-          <Pressable
-            testID="mic"
-            accessibilityRole="button"
-            accessibilityLabel={listening ? 'מקשיב, הקשה עוצרת' : processing ? 'בודקים' : 'הקשה להתחלת דיבור'}
-            accessibilityState={{ busy: listening || processing }}
-            disabled={disabled || processing}
-            onPress={() => (listening ? speech.stop() : speech.start(expected, onKeep ? { keepAudio: true } : undefined))}
-            style={[styles.mic, { backgroundColor: listening ? c.error : c.primary, borderColor: listening ? c.errorDepth : c.primaryDepth, opacity: processing ? 0.6 : 1 }]}
-          >
-            <MicGlyph state={listening ? 'stop' : processing ? 'wait' : 'mic'} />
-          </Pressable>
-          <AppText variant="heSmall" color="textSecondary">
-            {listening ? 'מקשיבים' : processing ? 'בודקים…' : '{לחץ|לחצי}, {אמור|אמרי}, {לחץ|לחצי} שוב'}
-          </AppText>
+          <MicButton
+            phase={micPhase(state)}
+            disabled={disabled}
+            onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, onKeep ? { keepAudio: true } : undefined))}
+          />
+          <SpeechHint state={state} heardNothing={speech.heardNothing} />
         </>
       )}
       {state === 'result' && (
@@ -259,9 +250,105 @@ function MicGlyph({ state }: { state: 'mic' | 'stop' | 'wait' }) {
   return <Icon name="mic" size={32} color="#FFFFFF" />;
 }
 
-function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk: () => void; onKeep?: (uri: string) => void }) {
+const IDLE_HINT = '{לחץ|לחצי} על המיקרופון {ודבר|ודברי}';
+/** Said while the microphone is open: the app waits (features/audio/listenWindow), so the learner may take time to think. */
+const LISTENING_HINT = 'מקשיבים. {קח|קחי} את הזמן';
+
+type MicPhase = 'idle' | 'starting' | 'listening' | 'processing';
+const micPhase = (s: SpeechCheck['state']): MicPhase => (s === 'starting' || s === 'listening' || s === 'processing' ? s : 'idle');
+
+/** The line under the recognizer's mic button. */
+function SpeechHint({ state, heardNothing }: { state: SpeechCheck['state']; heardNothing: boolean }) {
+  const nothing = heardNothing && state === 'idle';
+  const text =
+    state === 'starting'
+      ? 'רגע…'
+      : state === 'listening'
+        ? LISTENING_HINT
+        : state === 'processing'
+          ? 'בודקים…'
+          : nothing
+            ? 'לא שמענו כלום. {לחץ|לחצי} {ונסה|ונסי} שוב'
+            : IDLE_HINT;
+  return (
+    <AppText variant="heSmall" color="textSecondary" testID={nothing ? 'speech-nothing' : undefined}>
+      {text}
+    </AppText>
+  );
+}
+
+/**
+ * The round mic button of every speaking flow. Listening (the microphone is open): red with a stop square and a ring that
+ * pulses outward (a still ring with reduce motion), so the learner sees the app is listening. Starting: red, no ring yet
+ * (the start earcon plays and the microphone opens; a tap cancels). Processing: dimmed, "...".
+ */
+function MicButton({ phase, disabled, onPress, recorder }: { phase: MicPhase; disabled: boolean; onPress: () => void; recorder?: boolean }) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const reduce = useReduceMotion();
+  const pulse = useRef(new Animated.Value(0)).current;
+  const listening = phase === 'listening';
+  const live = listening || phase === 'starting';
+  useEffect(() => {
+    if (!listening || reduce !== false) {
+      pulse.setValue(0);
+      return;
+    }
+    const loop = Animated.loop(
+      Animated.timing(pulse, { toValue: 1, duration: 1200, easing: Easing.out(Easing.quad), useNativeDriver: Platform.OS !== 'web' }),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [listening, reduce, pulse]);
+
+  const label = listening
+    ? recorder
+      ? 'מקליט, הקשה עוצרת'
+      : 'מקשיב, הקשה עוצרת'
+    : phase === 'starting'
+      ? 'מתחיל להקשיב, הקשה מבטלת'
+      : phase === 'processing'
+        ? 'בודקים'
+        : recorder
+          ? 'הקשה להתחלת הקלטה'
+          : 'הקשה להתחלת דיבור';
+  return (
+    <View style={styles.micWrap}>
+      {listening && (
+        <Animated.View
+          pointerEvents="none"
+          testID="mic-listening"
+          style={[
+            styles.micRing,
+            { borderColor: c.error },
+            reduce !== false
+              ? { opacity: 0.5, transform: [{ scale: 1.2 }] }
+              : {
+                  opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.6, 0] }),
+                  transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.45] }) }],
+                },
+          ]}
+        />
+      )}
+      <Pressable
+        testID="mic"
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityState={{ busy: live || phase === 'processing' }}
+        disabled={disabled || phase === 'processing'}
+        onPress={onPress}
+        style={[
+          styles.mic,
+          { backgroundColor: live ? c.error : c.primary, borderColor: live ? c.errorDepth : c.primaryDepth, opacity: phase === 'processing' ? 0.6 : 1 },
+        ]}
+      >
+        <MicGlyph state={live ? 'stop' : phase === 'processing' ? 'wait' : 'mic'} />
+      </Pressable>
+    </View>
+  );
+}
+
+function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk: () => void; onKeep?: (uri: string) => void }) {
   const rec = useMicRecording();
   const recording = rec.phase === 'recording';
 
@@ -269,19 +356,9 @@ function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk:
     <View style={styles.wrap}>
       {rec.phase !== 'recorded' && (
         <>
-          <Pressable
-            testID="mic"
-            accessibilityRole="button"
-            accessibilityLabel={recording ? 'מקליט, הקשה עוצרת' : 'הקשה להתחלת הקלטה'}
-            accessibilityState={{ busy: recording }}
-            disabled={disabled}
-            onPress={() => void (recording ? rec.stop() : rec.start())}
-            style={[styles.mic, { backgroundColor: recording ? c.error : c.primary, borderColor: recording ? c.errorDepth : c.primaryDepth }]}
-          >
-            <MicGlyph state={recording ? 'stop' : 'mic'} />
-          </Pressable>
+          <MicButton recorder phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
           <AppText variant="heSmall" color="textSecondary">
-            {recording ? 'מקליט' : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : '{לחץ|לחצי}, {אמור|אמרי}, {לחץ|לחצי} שוב'}
+            {recording ? LISTENING_HINT : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT}
           </AppText>
         </>
       )}
@@ -441,7 +518,6 @@ function RecallStt({
   const c = theme.colors;
   const { state, result, transcript } = speech;
   const listening = state === 'listening';
-  const processing = state === 'processing';
   const passed = state === 'result' && result?.verdict === 'correct';
   const [offer, setOffer] = useState(false);
   const [done, setDone] = useState(false);
@@ -472,21 +548,13 @@ function RecallStt({
     <View style={styles.wrap}>
       {state !== 'result' && (
         <>
-          <Pressable
-            testID="mic"
-            accessibilityRole="button"
-            accessibilityLabel={listening ? 'מקשיב, הקשה עוצרת' : processing ? 'בודקים' : 'הקשה להתחלת דיבור'}
-            accessibilityState={{ busy: listening || processing }}
-            disabled={disabled || processing}
+          <MicButton
+            phase={micPhase(state)}
+            disabled={disabled}
             // No phrase hints: the answer is recalled, not read (ADR 0017 decision 7).
-            onPress={() => (listening ? speech.stop() : speech.start(expected, { hints: false }))}
-            style={[styles.mic, { backgroundColor: listening ? c.error : c.primary, borderColor: listening ? c.errorDepth : c.primaryDepth, opacity: processing ? 0.6 : 1 }]}
-          >
-            <MicGlyph state={listening ? 'stop' : processing ? 'wait' : 'mic'} />
-          </Pressable>
-          <AppText variant="heSmall" color="textSecondary">
-            {listening ? 'מקשיבים' : processing ? 'בודקים…' : '{לחץ|לחצי}, {אמור|אמרי}, {לחץ|לחצי} שוב'}
-          </AppText>
+            onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, { hints: false }))}
+          />
+          <SpeechHint state={state} heardNothing={speech.heardNothing} />
         </>
       )}
       {state === 'result' && (
@@ -567,8 +635,6 @@ function RecallStt({
 
 /** Record & compare of the recall flow: record first (nothing shown), then the reveal, the learner's recording and the self-check. */
 function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: boolean; revealed: boolean; onReveal: () => void; onSelf: (ok: boolean) => void }) {
-  const { theme } = useTheme();
-  const c = theme.colors;
   const rec = useMicRecording();
   const recording = rec.phase === 'recording';
   const recorded = rec.phase === 'recorded';
@@ -581,19 +647,9 @@ function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: bo
     <View style={styles.wrap}>
       {!recorded && (
         <>
-          <Pressable
-            testID="mic"
-            accessibilityRole="button"
-            accessibilityLabel={recording ? 'מקליט, הקשה עוצרת' : 'הקשה להתחלת הקלטה'}
-            accessibilityState={{ busy: recording }}
-            disabled={disabled}
-            onPress={() => void (recording ? rec.stop() : rec.start())}
-            style={[styles.mic, { backgroundColor: recording ? c.error : c.primary, borderColor: recording ? c.errorDepth : c.primaryDepth }]}
-          >
-            <MicGlyph state={recording ? 'stop' : 'mic'} />
-          </Pressable>
+          <MicButton recorder phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
           <AppText variant="heSmall" color="textSecondary">
-            {recording ? 'מקליט' : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : '{לחץ|לחצי}, {אמור|אמרי}, {לחץ|לחצי} שוב'}
+            {recording ? LISTENING_HINT : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT}
           </AppText>
         </>
       )}
@@ -652,6 +708,8 @@ const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: space.s4 },
   audioRow: { flexDirection: 'row', alignItems: 'center', gap: space.s5 },
   selfRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s4 },
+  micWrap: { width: 120, height: 120, alignItems: 'center', justifyContent: 'center' },
+  micRing: { position: 'absolute', width: 80, height: 80, borderRadius: 40, borderWidth: 4 },
   mic: { width: 80, height: 80, borderRadius: 40, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   wordRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   stopSquare: { width: 22, height: 22, borderRadius: 4 },

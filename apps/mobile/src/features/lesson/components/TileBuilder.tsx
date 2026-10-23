@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { radius, space, type, useTheme } from '@/ui';
+import { FocusPressable, radius, space, type, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 
@@ -61,8 +61,10 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
         testID="answer-row"
       >
         {placed.map((idx, n) => (
-          <Pressable
+          <FocusPressable
             key={idx}
+            ringRadius={radius.tile}
+            ringInset={3}
             testID={`answer-tile-${n}`}
             disabled={disabled}
             accessibilityRole="button"
@@ -71,7 +73,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
             style={({ pressed }) => (pressed && !disabled ? styles.pressed : null)}
           >
             {face(tiles[idx]!)}
-          </Pressable>
+          </FocusPressable>
         ))}
       </View>
       <View style={[styles.secondRule, { backgroundColor: c.border }]} />
@@ -79,8 +81,10 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
         {tiles.map((t, i) => {
           const used = placedSet.has(i);
           return (
-            <Pressable
+            <FocusPressable
               key={i}
+              ringRadius={radius.tile}
+              ringInset={3}
               testID={`tile-${i}`}
               disabled={disabled || used}
               accessibilityRole="button"
@@ -92,7 +96,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
             >
               {used ? <View style={{ opacity: 0 }}>{face(t)}</View> : face(t)}
               {used && <View style={[StyleSheet.absoluteFill, styles.slot, { borderColor: c.border }]} />}
-            </Pressable>
+            </FocusPressable>
           );
         })}
       </View>

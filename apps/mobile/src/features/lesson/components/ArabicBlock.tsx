@@ -1,5 +1,5 @@
 import type { ArText, Gender } from '@app/content-schema';
-import { resolveGender, type WordGloss } from '@app/core';
+import { bothGenders, resolveGender, type WordGloss } from '@app/core';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText, ArabicText, space } from '@/ui';
@@ -26,15 +26,20 @@ interface Props {
   asPhrase?: boolean;
   /** The meaning of this text as a whole, when it is one word that carries its own (an intro-card example row). */
   rowGloss?: WordGloss;
+  /**
+   * Show both addressee-gender forms, "masc / fem" (`bothGenders`, open item I12): text the learner only recognizes
+   * (match_pairs cards, read_select / translate_select options, listen_select's shown text). Production keeps one form.
+   */
+  bothForms?: boolean;
 }
 
 /**
- * The player's single way to show Arabic: gender-resolved, vocalized + transliteration when the global
+ * The player's single way to show Arabic: gender-resolved (both forms with `bothForms`), vocalized + transliteration when the global
  * switch is on (T3), clean Arabic otherwise (T0). With the switch on "auto", the transliteration of a well-known word
  * (FSRS stability >= 21 days) is hidden behind a small "הצגת התעתיק" tap (ADR 0008 §4, see `useTranslitFade`).
  */
-export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, translitColor, align = 'center', glossable = false, asPhrase = false, rowGloss }: Props) {
-  const resolved = resolveGender(text, gender);
+export function ArabicBlock({ text, gender, showTranslit, size = 'M', color, translitColor, align = 'center', glossable = false, asPhrase = false, rowGloss, bothForms = false }: Props) {
+  const resolved = bothForms ? bothGenders(text) : resolveGender(text, gender);
   const fade = useTranslitFade(text, gender, showTranslit);
   const translit = showTranslit && !fade.hidden;
   // Chat bubbles (`start`) keep Arabic RTL-right-aligned; prompts stay centered.

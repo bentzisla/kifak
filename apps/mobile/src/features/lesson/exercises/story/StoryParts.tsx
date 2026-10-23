@@ -2,7 +2,7 @@ import type { ArText, Character } from '@app/content-schema';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
+import { AppText, FocusPressable, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
 
 import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../../components/layout';
 import { AudioButton } from '../../components/AudioButton';
@@ -248,7 +248,9 @@ export function StoryOptions({
       {nodes.map((node, i) => {
         const m = marks[i];
         return (
-          <Pressable
+          <FocusPressable
+            ringRadius={16}
+            ringInset={3}
             key={i}
             testID={`story-option-${i}`}
             accessibilityRole="radio"
@@ -261,7 +263,7 @@ export function StoryOptions({
             ]}
           >
             {node}
-          </Pressable>
+          </FocusPressable>
         );
       })}
     </View>

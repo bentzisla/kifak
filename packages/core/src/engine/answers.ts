@@ -145,6 +145,36 @@ export function resolveGender(text: ArText, g: Gender): ArText {
   return variant ? { ...base, ...variant } : base;
 }
 
+/**
+ * ArText showing both addressee-gender forms as "masc / fem" (open item I12): exercises where the learner only
+ * recognizes the Arabic (match_pairs cards, read_select / translate_select options, listen_select's shown text) show
+ * both forms instead of the learner's one. The text's own `ar` / `heTranslit` wins when each already holds two " / "
+ * forms (أهلا فيك / فيكِ); otherwise the two resolved forms are joined (a form spelled alike in both is written once).
+ * Without `byGender`, or when the forms are the same, the one form. The result has no `byGender`; audio must still be
+ * keyed by the gender-resolved text, never by this one (no clip exists for it).
+ */
+export function bothGenders(text: ArText): ArText {
+  if (!text.byGender) return text;
+  const { byGender: _byGender, ...base } = text;
+  const m = resolveGender(text, 'm');
+  const f = resolveGender(text, 'f');
+  if (m.ar === f.ar && m.heTranslit === f.heTranslit && m.arVocalized === f.arVocalized) return m;
+  const two = (s: string | undefined): boolean => !!s && slashAlternatives(s).length >= 2;
+  if (two(base.ar) && two(base.heTranslit)) {
+    const { arVocalized, latTranslit, ...rest } = base;
+    return { ...rest, ...(two(arVocalized) ? { arVocalized } : {}), ...(two(latTranslit) ? { latTranslit } : {}) };
+  }
+  const join = (a: string, b: string): string => (a === b ? a : `${a} / ${b}`);
+  const { arVocalized: _v, latTranslit: _l, ...rest } = base;
+  return {
+    ...rest,
+    ar: join(m.ar, f.ar),
+    heTranslit: join(m.heTranslit, f.heTranslit),
+    ...(m.arVocalized || f.arVocalized ? { arVocalized: join(m.arVocalized ?? m.ar, f.arVocalized ?? f.ar) } : {}),
+    ...(m.latTranslit && f.latTranslit ? { latTranslit: join(m.latTranslit, f.latTranslit) } : {}),
+  };
+}
+
 /** The base text plus every gender variant (used to find lexicon items / tested items). */
 export function allForms(text: ArText): ArText[] {
   const { byGender, ...base } = text;

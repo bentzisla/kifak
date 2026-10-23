@@ -3,12 +3,13 @@ import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, SheetGrabber, elevation, space, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, Button, PillButton, SheetGrabber, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
 import { plainHe } from './describe';
 import { keyboardLift } from './keyboard';
+import { appendToNote, copyableText } from './noteText';
 import { rowFromRight } from '../lesson/components/layout';
 
 interface Props {
@@ -29,7 +30,7 @@ interface Props {
  * field nor the buttons end up under the keyboard.
  */
 export function ReportSheet({ target, onClose, onSend }: Props) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
   const reasons = reasonsOf(target);
@@ -37,6 +38,8 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
   const [note, setNote] = useState('');
   const [tipOpen, setTipOpen] = useState(false);
   const tip = target.facts?.tip;
+  // What the learner can read here and copy into the note: the tip's text, or the exercise's prompt as the report sends it.
+  const question = copyableText(target.facts);
   const scroll = useRef<ScrollView>(null);
 
   // Android back closes the sheet, not the lesson underneath (registered after the player's own listener, so it runs first).
@@ -68,7 +71,12 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
         <View
           testID="report-sheet"
           accessibilityViewIsModal
-          style={[styles.sheet, { backgroundColor: c.surfaceRaised, paddingBottom: space.s5 + (lift > 0 ? lift : insets.bottom) }]}
+          style={[
+            styles.sheet,
+            // Dark: a hairline instead of the shadow, like the cards and the feedback sheet.
+            colorScheme === 'dark' ? { borderTopWidth: 1, borderTopColor: c.border } : surfaceShadow(elevation.shadowLg, colorScheme),
+            { backgroundColor: c.surfaceRaised, paddingBottom: space.s5 + (lift > 0 ? lift : insets.bottom) },
+          ]}
         >
           <SheetGrabber />
           <AppText variant="heH2" accessibilityRole="header">
@@ -81,7 +89,7 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            {tip ? (
+            {tip || question !== '' ? (
               <View testID="report-tip" style={[styles.tip, { borderColor: c.border }]}>
                 <Pressable
                   testID="report-tip-toggle"
@@ -91,17 +99,30 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
                   style={styles.tipHead}
                 >
                   <AppText variant="heSmall" color="primary" style={{ flex: 1, textAlign: 'auto' }}>
-                    {tipOpen ? copy.tipHide : copy.tipShow}
+                    {tip ? (tipOpen ? copy.tipHide : copy.tipShow) : tipOpen ? copy.questionHide : copy.questionShow}
                   </AppText>
                 </Pressable>
                 {tipOpen ? (
                   <View testID="report-tip-text" style={{ gap: space.s2 }}>
-                    <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
-                      {plainHe(tip.titleHe)}
-                    </AppText>
-                    <AppText variant="heSmall" style={{ textAlign: 'auto' }}>
-                      {plainHe(tip.bodyHe)}
-                    </AppText>
+                    {tip ? (
+                      <>
+                        <AppText variant="heBodyStrong" selectable style={{ textAlign: 'auto' }}>
+                          {plainHe(tip.titleHe)}
+                        </AppText>
+                        <AppText variant="heSmall" selectable style={{ textAlign: 'auto' }}>
+                          {plainHe(tip.bodyHe)}
+                        </AppText>
+                      </>
+                    ) : (
+                      <AppText variant="heSmall" selectable style={{ textAlign: 'auto' }}>
+                        {question}
+                      </AppText>
+                    )}
+                    <PillButton
+                      testID="report-copy-to-note"
+                      label={copy.copyToNote}
+                      onPress={() => setNote((n) => appendToNote(n, question))}
+                    />
                   </View>
                 ) : null}
               </View>
@@ -182,11 +203,6 @@ const styles = StyleSheet.create({
     gap: space.s3,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    shadowColor: elevation.shadowLg.ios.shadowColor,
-    shadowOpacity: elevation.shadowLg.ios.shadowOpacity,
-    shadowOffset: elevation.shadowLg.ios.shadowOffset,
-    shadowRadius: elevation.shadowLg.ios.shadowRadius,
-    elevation: elevation.shadowLg.android,
   },
   // Shrinks when the sheet is taller than the screen (a small phone, the keyboard); the buttons below stay in view.
   body: { flexGrow: 0, flexShrink: 1 },
