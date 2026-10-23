@@ -1,0 +1,20 @@
+[
+ {
+  "key": "a39db9d05d030b60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بالليل",
+  "sent": "بالليل"
+ },
+ {
+  "key": "6b99058a76f9c91d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا هون بالليل",
+  "sent": "أنا هون بالليل"
+ }
+]

@@ -44,8 +44,8 @@
  {
   "ar": "قهوة",
   "heTranslit": "אַהְוֶה",
-  "send": "أَهْوِه",
-  "note": "coffee; read with q as in MSA (u17.l5) In u19 أهوة was read uhwa; أَهْوِه worked (twice)."
+  "send": "أَهْوِهْ",
+  "note": "coffee; read with q as in MSA (u17.l5) In u19 أهوة was read uhwa; أَهْوِه worked (twice). u26 (2026-10-23): أَهْوِه gave ahwe-hu in sentences; أَهْوِهْ (sukun) accepted."
  },
  {
   "ar": "بدّك",
@@ -292,5 +292,53 @@
   "heTranslit": "דּוֹשֶה",
   "send": "دوْشِهْ",
   "note": "noise, dōshe. Plain دوشِهْ (--imala) is read as dusha; دوْشِهْ accepted, دَوْشِهْ and دوشِه not chosen (u15.l5, 2026-10-23)."
+ },
+ {
+  "ar": "عنّا",
+  "heTranslit": "עִנַּא",
+  "send": "عِنّا",
+  "note": "at our place; plain gave ʕanna (u26, 2026-10-23)."
+ },
+ {
+  "ar": "اقعد",
+  "heTranslit": "אֻאְעֹד",
+  "send": "اُؤْعُد",
+  "note": "sit (m); --qaf made the unreadable اأعد (u26, 2026-10-23). أُءْعُد also accepted."
+ },
+ {
+  "ar": "اقعدي",
+  "heTranslit": "אֻאְעֹדִי",
+  "send": "اُؤْعُدي",
+  "note": "sit (f); --qaf made اأعدي (u26, 2026-10-23)."
+ },
+ {
+  "ar": "تعذّب",
+  "heTranslit": "תְעַדִּבּ",
+  "send": "تعدّب",
+  "note": "in بلاش تعذّب حالك; ذ was said z, the course says d, so send د (u26, 2026-10-23)."
+ },
+ {
+  "ar": "تعذّبي",
+  "heTranslit": "תְעַדְּבִי",
+  "send": "تعدّبي",
+  "note": "f form; ذ was said th (u26, 2026-10-23)."
+ },
+ {
+  "ar": "يهمّك",
+  "heTranslit": "יְהִמַּכּ",
+  "send": "يْهِمَّك",
+  "note": "in ولا يهمّك; plain gave yhummak (u26, 2026-10-23)."
+ },
+ {
+  "ar": "الطاولة",
+  "heTranslit": "אִטַּאוְלֶה",
+  "send": "الطّاوْلِه",
+  "note": "the table; with --imala (الطاولِهْ) it was marked bad (u26, 2026-10-23)."
+ },
+ {
+  "ar": "كيفكِ",
+  "heTranslit": "כִּיפִכּ",
+  "send": "كيفِك",
+  "note": "how are you (f), authored with a final kasra; read kifaki (u26, 2026-10-23)."
  }
 ]
