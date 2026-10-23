@@ -274,7 +274,6 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
   async function onboard(name = 'בן') {
     await p.getByTestId('name-input').fill(name); await click('onb-next');
     await click('gender-' + G); await click('onb-next');
-    await click('start-letters'); await click('onb-next');
     await click('goal-10'); await click('onb-next'); await pause(1500);
   }
 

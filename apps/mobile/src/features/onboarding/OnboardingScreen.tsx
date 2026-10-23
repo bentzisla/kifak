@@ -1,4 +1,3 @@
-import { heG } from "@app/core";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, TextInput, View } from "react-native";
@@ -9,7 +8,10 @@ import { CharacterArt } from "@/features/characters/CharacterArt";
 
 import { Choice } from "./Choice";
 
-/** Section 0 has no content yet, so the first lesson is u01.l1 either way. */
+/**
+ * Section 0 has no content yet, so the first lesson is u01.l1 and the "how much Arabic do you read?" step is left out:
+ * it would change nothing. It returns with Section 0 (the `includeSection0` pref and `buildPath` param are kept).
+ */
 const FIRST_LESSON_ID = "u01.l1";
 const GOALS: { minutes: UserPrefs["dailyGoalMinutes"]; label: string }[] = [
   { minutes: 5, label: "קליל" },
@@ -17,7 +19,7 @@ const GOALS: { minutes: UserPrefs["dailyGoalMinutes"]; label: string }[] = [
   { minutes: 15, label: "רציני" },
   { minutes: 20, label: "אינטנסיבי" },
 ];
-const STEP_COUNT = 4;
+const STEP_COUNT = 3;
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -27,16 +29,12 @@ export default function OnboardingScreen() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"m" | "f" | null>(null);
-  const [zero, setZero] = useState<boolean | null>(null);
   const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(10);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const canNext =
-    step === 1 ? gender !== null : step === 2 ? zero !== null : true;
+  const canNext = step === 1 ? gender !== null : true;
   const last = step === STEP_COUNT - 1;
-  // Step 2 comes after the gender step, so the learner's gender is known; fall back to a neutral phrasing otherwise.
-  const g = (text: string) => heG(text, gender ?? "m");
 
   const finish = async () => {
     if (busy) return;
@@ -47,7 +45,8 @@ export default function OnboardingScreen() {
       await completeOnboarding({
         name: trimmed.length > 0 ? trimmed : undefined,
         addressGender: gender ?? "m",
-        includeSection0: zero ?? true,
+        // No level step until Section 0 has content; the pref stays so it can come back.
+        includeSection0: false,
         dailyGoalMinutes: goal,
         // A brand-new install has nothing "new" to see yet.
         lastSeenVersion: appVersion,
@@ -143,31 +142,6 @@ export default function OnboardingScreen() {
         )}
 
         {step === 2 && (
-          <View style={{ gap: theme.space.s4 }}>
-            <AppText variant="heH1">
-              {gender ? g("כמה ערבית {אתה קורא|את קוראת}?") : "כמה ערבית יוצא לך לקרוא?"}
-            </AppText>
-            <AppText color="textSecondary">
-              נתחיל מהמקום שמתאים לך. אפשר תמיד לחזור על שיעורים.
-            </AppText>
-            <Choice
-              testID="start-zero"
-              title={g("{מתחיל|מתחילה} מאפס")}
-              subtitle="נתחיל מהצלילים והאותיות"
-              selected={zero === true}
-              onPress={() => setZero(true)}
-            />
-            <Choice
-              testID="start-letters"
-              title={g("{כבר קורא|כבר קוראת} אותיות")}
-              subtitle="נדלג על הכרת האותיות"
-              selected={zero === false}
-              onPress={() => setZero(false)}
-            />
-          </View>
-        )}
-
-        {step === 3 && (
           <View style={{ gap: theme.space.s4 }}>
             <AppText variant="heH1">כמה זמן ביום?</AppText>
             <AppText color="textSecondary">
