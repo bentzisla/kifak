@@ -246,9 +246,9 @@ describe('items written as two forms "A / B" (open item N5)', () => {
   const items = wordsAndChunks.filter((i) => twoForms(i) && !CLASHING.has(i.id));
   const stt = (ex: Exercise, transcript: string) => checkAnswer(ex, { kind: 'stt', transcript }, { addressGender: 'm', lexicon }).verdict;
 
-  it('are the 16 chunks of u08, u14, u16, u17 and u18', () => {
+  it('are the 16 chunks of u08, u14, u16, u17 and u18 and the 5 m/f words of u30', () => {
     expect(wordsAndChunks.filter(twoForms).map((i) => i.id).sort()).toEqual(
-      ['c.3aleeh', 'c.3ind_doktor', 'c.darast', 'c.fataht', 'c.fiha', 'c.haka', 'c.ilo', 'c.li3ibt', 'c.ma_booja3ni', 'c.meen_hada', 'c.nimt', 'c.sabht', 'c.shribt', 'c.shu_hada', 'c.smi3t', 'c.surt'].sort(),
+      ['c.3aleeh', 'c.3ind_doktor', 'c.darast', 'c.fataht', 'c.fiha', 'c.haka', 'c.ilo', 'c.li3ibt', 'c.ma_booja3ni', 'c.meen_hada', 'c.nimt', 'c.sabht', 'c.shribt', 'c.shu_hada', 'c.smi3t', 'c.surt', 'c.bijannin', 'w.mumtaaz', 'w.miskeen', 'w.saahbi', 'w.majnoon'].sort(),
     );
   });
 
