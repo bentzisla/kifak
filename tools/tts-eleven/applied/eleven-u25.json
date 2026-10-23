@@ -234,33 +234,6 @@
   "sent": "على ألبِك"
  },
  {
-  "key": "e50eabd4482cae03",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "تسلم إيدك",
-  "sent": "تسلم إيدك"
- },
- {
-  "key": "e3ca9d58b2b48ec2",
-  "gender": "f",
-  "voice": "Salma",
-  "model": "eleven_v4",
-  "take": "t3",
-  "ar": "تسلم إيدكِ",
-  "sent": "تسلم إيدِيك"
- },
- {
-  "key": "87d98ab9dfba3030",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "تسلم إيد",
-  "sent": "تسلم إيد"
- },
- {
   "key": "2dc669c021ded1e3",
   "gender": "m",
   "voice": "Hadi N",
@@ -306,15 +279,6 @@
   "sent": "صحتين! على ألبك!"
  },
  {
-  "key": "70dc4c73e2f6cc30",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t3",
-  "ar": "تسلم إيدكِ!",
-  "sent": "تسلم إيدِيك!"
- },
- {
   "key": "b38f7e6ef8715e85",
   "gender": "m",
   "voice": "Hadi N",
@@ -331,15 +295,6 @@
   "take": "t1",
   "ar": "بالتوفيق!",
   "sent": "بالتَّوفيءْ!"
- },
- {
-  "key": "bbebc18dcffbbbd1",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "تسلم إيد أم سمير! الأكل زاكي كتير.",
-  "sent": "تسلم إيد أُمْ سمير! الأكل زاكي كتير."
  },
  {
   "key": "4cc94e905cebf412",
@@ -981,15 +936,6 @@
   "sent": "من عيوني! وهاي سَلَطِةْ أُمْ سمير. صحتين!"
  },
  {
-  "key": "ae7f354c37534cf4",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t1",
-  "ar": "على قلبك! تسلم إيد أم سمير!",
-  "sent": "على أَلْبَك! تسلم إيد أُمْ سمير!"
- },
- {
   "key": "7118e7a58a66152d",
   "gender": "m",
   "voice": "Hadi N",
@@ -1179,15 +1125,6 @@
   "sent": "صحتين! هاد أكل إمّي."
  },
  {
-  "key": "56ca4d8ea33ee8fe",
-  "gender": "f",
-  "voice": "Salma",
-  "model": "eleven_v4",
-  "take": "t1",
-  "ar": "على قلبكِ! زاكي كتير. تسلم إيد إمّكِ!",
-  "sent": "على أَلْبِك! زاكي كتير. تسلم إيد إمِّك!"
- },
- {
   "key": "e7b351c30437f21e",
   "gender": "f",
   "voice": "Salma",
@@ -1267,5 +1204,68 @@
   "take": "t1",
   "ar": "صحّة! على قلبك!",
   "sent": "صحّة! على أَلْبَك!"
+ },
+ {
+  "key": "99d9b236cfb36846",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو إيديك",
+  "sent": "يسلمو إيديك"
+ },
+ {
+  "key": "c32fcc19c19fc7a8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو إيديكِ",
+  "sent": "يسلمو إيديكِ"
+ },
+ {
+  "key": "99d9b736cfb370c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو إيدين",
+  "sent": "يسلمو إيدين"
+ },
+ {
+  "key": "ac154936a3bd3332",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو إيديكِ!",
+  "sent": "يسلمو إيديكِ!"
+ },
+ {
+  "key": "1e5d8a6cda4d78ee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو إيدين أم سمير! الأكل زاكي كتير.",
+  "sent": "يسلمو إيدين أُمْ سمير! الأكل زاكي كتير."
+ },
+ {
+  "key": "1c5fb61d313f4e07",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على قلبك! يسلمو إيدين أم سمير!",
+  "sent": "على أَلْبَك! يسلمو إيدين أُمْ سمير!"
+ },
+ {
+  "key": "2ffe734e3ec4db0b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على قلبكِ! زاكي كتير. يسلمو إيدين إمّكِ!",
+  "sent": "على ألبِك! زاكي كتير. يسلمو إيدين إمّكِ!"
  }
 ]

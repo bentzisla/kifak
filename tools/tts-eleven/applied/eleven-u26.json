@@ -1,0 +1,1334 @@
+[
+ {
+  "key": "3b21f2049e5044f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعال زورنا",
+  "sent": "تعال زورنا"
+ },
+ {
+  "key": "7c4bd2e2adfac7de",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعالي زورينا",
+  "sent": "تعالي زورينا"
+ },
+ {
+  "key": "c2ea3aab3e049960",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عنّا",
+  "sent": "عِنّا"
+ },
+ {
+  "key": "13094627f7c35f21",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تعال عنّا",
+  "sent": "تعال عِنّا"
+ },
+ {
+  "key": "dcfc3ad0f73cc1ac",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تعالي عنّا",
+  "sent": "تعالي عِنّا"
+ },
+ {
+  "key": "e377d3c1db361c9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زيارة",
+  "sent": "زيارة"
+ },
+ {
+  "key": "a860560a65d30a03",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فنجان",
+  "sent": "فنجان"
+ },
+ {
+  "key": "f78ace3fec842e58",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرّة ثانية",
+  "sent": "مرّة ثانيِهْ"
+ },
+ {
+  "key": "b277573db6c8e710",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تعال عنّا على الغدا.",
+  "sent": "تعال عِنّا على الغدا."
+ },
+ {
+  "key": "3d58143408a86321",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيك، إن شاء الله.",
+  "sent": "الله يخلّيك، إن شاء الله."
+ },
+ {
+  "key": "6c4d8c6285c1f1fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت.",
+  "sent": "ما فهمت."
+ },
+ {
+  "key": "18bd0e78bb127c37",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تعال عنّا على فنجان قهوة.",
+  "sent": "تعال عِنّا على فنجان أَهْوِهْ."
+ },
+ {
+  "key": "ad57748cddab7e09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إن شاء الله",
+  "sent": "إن شاء الله"
+ },
+ {
+  "key": "f284792b8ccd6e08",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر اليوم. مرّة ثانية، إن شاء الله.",
+  "sent": "ما بقدر اليوم. مرّة ثانية، إن شاء الله."
+ },
+ {
+  "key": "ac0f0332c0dd0ddc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أجي اليوم، إن شاء الله.",
+  "sent": "رح أجي اليوم، إن شاء الله."
+ },
+ {
+  "key": "9bfc4381fbaad288",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تعال عنّا مرّة ثانية.",
+  "sent": "تعال عِنّا مرّة ثانيِهْ."
+ },
+ {
+  "key": "678e430c1b93592c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بقدر. تعال زورنا.",
+  "sent": "ما بأدر. تعال زورنا."
+ },
+ {
+  "key": "e08477daa7242c28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعالي زورينا يوم السبت.",
+  "sent": "تعالي زورينا يوم السبت."
+ },
+ {
+  "key": "062b22771afce9aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيك! رح أجي يوم السبت.",
+  "sent": "الله يخلّيك! رح أجي يوم السبت."
+ },
+ {
+  "key": "a80bd52db8d1347d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل",
+  "sent": "تفضّل"
+ },
+ {
+  "key": "60aced0671c9271e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي",
+  "sent": "تفضّلي"
+ },
+ {
+  "key": "cbd188cc8468632d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ادخل",
+  "sent": "ادخل"
+ },
+ {
+  "key": "0155c407732f879f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ادخلي",
+  "sent": "ادخلي"
+ },
+ {
+  "key": "90cc7c6944861244",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "اقعد",
+  "sent": "اُؤْعُد"
+ },
+ {
+  "key": "730a9028312eb483",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "اقعدي",
+  "sent": "اُؤْعُدي"
+ },
+ {
+  "key": "3c2ca43e6267fd5c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البيت بيتك",
+  "sent": "البيت بيتك"
+ },
+ {
+  "key": "d7af064293de9141",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البيت بيتِك",
+  "sent": "البيت بيتِك"
+ },
+ {
+  "key": "8b401aaa299c95db",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نوّرت",
+  "sent": "نوّرت"
+ },
+ {
+  "key": "ae0c2ab40477c0d4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نوّرتي",
+  "sent": "نوّرتي"
+ },
+ {
+  "key": "b6ff39c3f895013f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منوّر بأهله",
+  "sent": "منوّر بأهله"
+ },
+ {
+  "key": "5f9ca19828460172",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي إلكم",
+  "sent": "هاي إلكم"
+ },
+ {
+  "key": "c48f6a0159cf8667",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل ادخل.",
+  "sent": "تفضّل ادخل."
+ },
+ {
+  "key": "7f8b0bfaaaaa5700",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي اقعدي.",
+  "sent": "تفضّلي اأعدي."
+ },
+ {
+  "key": "fad98c5d646012d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّل اقعد.",
+  "sent": "تفضّل اُؤْعُد."
+ },
+ {
+  "key": "3a834924b512d7ce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نوّرت!",
+  "sent": "نوّرت!"
+ },
+ {
+  "key": "366d84e3977ce04f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نوّرتي!",
+  "sent": "نوّرتي!"
+ },
+ {
+  "key": "88b038ff6530cfe3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منوّر بأهله.",
+  "sent": "منوّر بأهله."
+ },
+ {
+  "key": "b52cbf387fe98653",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل ادخل",
+  "sent": "تفضّل ادخل"
+ },
+ {
+  "key": "a155938828d66ff2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّل اقعد",
+  "sent": "تفضّل اُؤْعُد"
+ },
+ {
+  "key": "226fb00a9735e202",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل ادخل، البيت بيتك.",
+  "sent": "تفضّل ادخل، البيت بيتك."
+ },
+ {
+  "key": "c4ae6f3c0bf7bcd8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! هاي إلكم.",
+  "sent": "أهلين! هاي إلكم."
+ },
+ {
+  "key": "09256ffa7308fe90",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تعال عنّا على العشا.",
+  "sent": "تعال عِنّا على العشا."
+ },
+ {
+  "key": "a4771f8a4077e9e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! نوّرت!",
+  "sent": "أهلا وسهلا! نوّرت!"
+ },
+ {
+  "key": "1794f2d38fb5c32a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! نوّرتي!",
+  "sent": "أهلا وسهلا! نوّرتي!"
+ },
+ {
+  "key": "155df3f3327c54ff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! منوّر بأهله.",
+  "sent": "أهلين! منوّر بأهله."
+ },
+ {
+  "key": "ee1e81a4fd00f344",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منوّر بأهله. هاي إلكم.",
+  "sent": "منوّر بأهله. هاي إلكم."
+ },
+ {
+  "key": "9986fad7fe3478e0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتشرب؟",
+  "sent": "شو بتشرب؟"
+ },
+ {
+  "key": "a84b0a1e84775b73",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتشربي؟",
+  "sent": "شو بتشربي؟"
+ },
+ {
+  "key": "ac233a8934e434ce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولّا",
+  "sent": "ولّا"
+ },
+ {
+  "key": "940d399e29c2bed4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قهوة",
+  "sent": "أَهْوِه"
+ },
+ {
+  "key": "b6983cb59c34196e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سادة",
+  "sent": "سادِهْ"
+ },
+ {
+  "key": "4d1712ff3e19e7f6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ع الريحة",
+  "sent": "ع الريحة"
+ },
+ {
+  "key": "81d10e011bbd9bf0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وسط",
+  "sent": "وسط"
+ },
+ {
+  "key": "5ed59ba634d92949",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قهوة ولّا شاي؟",
+  "sent": "أَهْوِه ولّا شاي؟"
+ },
+ {
+  "key": "34f499dab955908c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قهوة سادة، لو سمحت.",
+  "sent": "أَهْوِه سادِهْ، لو سمحت."
+ },
+ {
+  "key": "03dc59e4aadefd11",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلوة",
+  "sent": "حلوِهْ"
+ },
+ {
+  "key": "a7d8880136b3a8b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "البيت بيتك.",
+  "sent": "البيت بيتك."
+ },
+ {
+  "key": "86d9819361500761",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! كيفك؟",
+  "sent": "مرحبى! كيفك؟"
+ },
+ {
+  "key": "7f7c59e5a6654253",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "مرحبا! كيفكِ؟",
+  "sent": "مرحبى! كيفِك؟"
+ },
+ {
+  "key": "aaec61c5d171d4cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا يا كريم! تفضّل ادخل.",
+  "sent": "أهلا وسهلا يا كريم! تفضّل ادخل."
+ },
+ {
+  "key": "29b761341a0eb510",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيك. هاي إلكم.",
+  "sent": "الله يخلّيك. هاي إلكم."
+ },
+ {
+  "key": "badc6dfed98da71d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيكِ. هاي إلكم.",
+  "sent": "الله يخلّيكِ. هاي إلكم."
+ },
+ {
+  "key": "7c62512a1146928e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الله يخلّيك! تفضّل اقعد، البيت بيتك.",
+  "sent": "الله يخلّيك! تفضّل أُءْعُد، البيت بيتك."
+ },
+ {
+  "key": "6fcc9dd226c51a92",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا. البيت حلو كتير!",
+  "sent": "شكرا. البيت حلو كتير!"
+ },
+ {
+  "key": "c2554513ffcdfb0c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتشرب؟ قهوة ولّا شاي؟",
+  "sent": "شو بتشرب؟ أَهْوِه ولّا شاي؟"
+ },
+ {
+  "key": "f2cf2d6947b970f0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتشربي؟ قهوة ولّا شاي؟",
+  "sent": "شو بتشربي؟ أَهْوِه ولّا شاي؟"
+ },
+ {
+  "key": "3857db940b5d19d6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قهوة، الله يخلّيك.",
+  "sent": "أَهْوِه، الله يخلّيك."
+ },
+ {
+  "key": "2e4a22804116bd49",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قهوة، الله يخلّيكِ.",
+  "sent": "أَهْوِه، الله يخلّيكِ."
+ },
+ {
+  "key": "6f4b8cdd346a5ec0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيف بدّك القهوة؟ سادة؟",
+  "sent": "كِيفْ بِدَّك الأهوِهْ؟ سادِهْ؟"
+ },
+ {
+  "key": "99d38edecf3fc537",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ع الريحة. شكرا!",
+  "sent": "لأ، ع الريحة. شكرا!"
+ },
+ {
+  "key": "64d8ed474a942337",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! فنجان قهوة ع الريحة.",
+  "sent": "تمام! فنجان أَهْوِه ع الريحة."
+ },
+ {
+  "key": "8b88cec01d0e55f6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أشرب قهوة مع حليب",
+  "sent": "بدّي أشرب أَهْوِه مع حليب"
+ },
+ {
+  "key": "df76f3cae50a6b29",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا تغلّب حالك",
+  "sent": "لا تغلّب حالك"
+ },
+ {
+  "key": "89d453e07570368f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا تغلّبي حالِك",
+  "sent": "لا تغلّبي حالِك"
+ },
+ {
+  "key": "af4e030dcb1f22f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بلاش تعذّب حالك",
+  "sent": "بلاش تعدّب حالك"
+ },
+ {
+  "key": "843ef4502524bd1b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بلاش تعذّبي حالِك",
+  "sent": "بلاش تعدّبي حالِك"
+ },
+ {
+  "key": "2baf62cdebab8333",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في داعي",
+  "sent": "ما في داعي"
+ },
+ {
+  "key": "e1f6af08cadbfb00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بصير",
+  "sent": "ما بصير"
+ },
+ {
+  "key": "d4c59a878034b88f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "والله لازم",
+  "sent": "والله، لازِم"
+ },
+ {
+  "key": "8608615936372358",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ولا يهمّك",
+  "sent": "ولا يْهِمَّك"
+ },
+ {
+  "key": "74777d34d2ce5605",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا يهمِّك",
+  "sent": "ولا يهمِّك"
+ },
+ {
+  "key": "9cac017f50a24a6b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شبعت",
+  "sent": "شبعت"
+ },
+ {
+  "key": "ce575c2da3022b00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بصير! والله لازم تشربي قهوة.",
+  "sent": "ما بصير! والله لازم تشربي أَهْوِه."
+ },
+ {
+  "key": "74d13628095c4a60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، بس شوي.",
+  "sent": "تمام، بس شوي."
+ },
+ {
+  "key": "c37f7e743d99c240",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا تغلّبي حالِك.",
+  "sent": "لا تغلّبي حالِك."
+ },
+ {
+  "key": "c18b48c330b3dce5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا تغلّب حالك.",
+  "sent": "لا تغلّب حالك."
+ },
+ {
+  "key": "f760e0971fb14182",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ولا يهمّك.",
+  "sent": "ولا يْهِمَّك."
+ },
+ {
+  "key": "bfa64efad526b80a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا تغلّبي حالِك، ما بدّي شي.",
+  "sent": "لا تغلّبي حالِك، ما بدّي شي."
+ },
+ {
+  "key": "805b5bf36653395d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما بصير! والله لازم تاكل.",
+  "sent": "لأ، ما بصير! والله لازم تاكل."
+ },
+ {
+  "key": "4041761b8d4c55f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بحبّ البصل",
+  "sent": "ما بحبّ البصل"
+ },
+ {
+  "key": "ebc1da0c8f57c6da",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شبعت، الحمد لله.",
+  "sent": "شبعت، الحمد لله."
+ },
+ {
+  "key": "645948d02563c636",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا يهمّك، مرّة ثانية!",
+  "sent": "ولا يهمّك، مرّة ثانيِهْ!"
+ },
+ {
+  "key": "2278d91231ea9d05",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّك تاكل؟",
+  "sent": "بِدَّك تاكل؟"
+ },
+ {
+  "key": "bc4dceb9860dd1e8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدِّك تاكلي؟",
+  "sent": "بِدِّك تاكلي؟"
+ },
+ {
+  "key": "30cc604935fd9830",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، شكرا. شبعت، الحمد لله.",
+  "sent": "لأ، شكرا. شبعت، الحمد لله."
+ },
+ {
+  "key": "21dfe41b329e0cb9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا، شبعت.",
+  "sent": "شكرا، شبعت."
+ },
+ {
+  "key": "bc87799612a668b1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّنا نروح",
+  "sent": "بدّنا نروح"
+ },
+ {
+  "key": "b081505ffd2e9d2e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا بكّير",
+  "sent": "لسّا بكّير"
+ },
+ {
+  "key": "4b96c5b878a4c9a1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلّيك شوي",
+  "sent": "خلّيك شوي"
+ },
+ {
+  "key": "c50e349a92e65ff5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خلّيكِ شوي",
+  "sent": "خلّيكِ شوي"
+ },
+ {
+  "key": "910fa2b0a180ee53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شرّفتنا",
+  "sent": "شرّفتنا"
+ },
+ {
+  "key": "6dfc7f6e7f9b4d49",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شرّفتينا",
+  "sent": "شرّفتينا"
+ },
+ {
+  "key": "48d2e3378a38c900",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منشوفكم",
+  "sent": "منشوفكم"
+ },
+ {
+  "key": "ab9b8b4fabc53340",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بدّنا نروح.",
+  "sent": "يلّا، بدّنا نروح."
+ },
+ {
+  "key": "4336db234702a44f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا بكّير! خلّيك شوي.",
+  "sent": "لسّا بكّير! خلّيك شوي."
+ },
+ {
+  "key": "308f0bef848a9990",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا بكّير يا كريم! خلّيك شوي.",
+  "sent": "لسّا بكّير يا كريم! خلّيك شوي."
+ },
+ {
+  "key": "85d33656e3e39288",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بدّنا نروح. منشوفكم!",
+  "sent": "يلّا، بدّنا نروح. منشوفكم!"
+ },
+ {
+  "key": "caf310d90264f289",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعال زورنا!",
+  "sent": "تعال زورنا!"
+ },
+ {
+  "key": "fffda73eda0d2a1c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا! نوّرت!",
+  "sent": "أهلا وسهلا! نوّرت!"
+ },
+ {
+  "key": "e57f460ae01abc85",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ما في داعي! تفضّل اقعد. شو بتشرب؟",
+  "sent": "ما في داعي! تفضّل اُؤْعُد. شو بتشرب؟"
+ },
+ {
+  "key": "bb22eb7105351435",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ما في داعي! تفضّلي اقعدي. شو بتشربي؟",
+  "sent": "ما في داعي! تفضّلي اُؤْعُدي. شو بتشربي؟"
+ },
+ {
+  "key": "8c01817830353833",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بصير! والله لازم تشرب قهوة.",
+  "sent": "ما بصير! والله لازم تشرب أَهْوِه."
+ },
+ {
+  "key": "5e724f4fdc08889f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بصير! والله لازم تشربي قهوة.",
+  "sent": "ما بصير! والله لازم تشربي أَهْوِه."
+ },
+ {
+  "key": "dbc7af9597e59727",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، بس شوي. قهوة سادة، لو سمحتِ.",
+  "sent": "تمام، بس شوي. أَهْوِه سادِهْ، لو سمحتِ."
+ },
+ {
+  "key": "b30c6d65796f942a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل، صحتين!",
+  "sent": "تفضّل، صحتين!"
+ },
+ {
+  "key": "962752d56ff7a144",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي، صحتين!",
+  "sent": "تفضّلي، صحتين!"
+ },
+ {
+  "key": "3337ce46fa850dd6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا! القهوة زاكية كتير.",
+  "sent": "شكرا! الأهوِهْ زاكيِهْ كتير."
+ },
+ {
+  "key": "af080178b3a957f1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا! القهوة مش زاكية.",
+  "sent": "شكرا! الأهوِهْ مش زاكيِهْ."
+ },
+ {
+  "key": "1a58a21b3634e07d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا بكّير!",
+  "sent": "لسّا بكّير!"
+ },
+ {
+  "key": "f3e3fe36ae0fad48",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا بكّير! خلّيك شوي.",
+  "sent": "لسّا بكّير! خلّيك شوي."
+ },
+ {
+  "key": "6a4280eabd913941",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا بكّير! خلّيكِ شوي.",
+  "sent": "لسّا بكّير! خلّيكِ شوي."
+ },
+ {
+  "key": "045dd86ef19d343b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيكِ، بس بدّي أروح. منشوفكم!",
+  "sent": "الله يخلّيكِ، بس بدّي أروح. منشوفكم!"
+ },
+ {
+  "key": "fe7fe4226e152bb6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شرّفتنا!",
+  "sent": "شرّفتنا!"
+ },
+ {
+  "key": "7f59f0c2d4e487b8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شرّفتينا!",
+  "sent": "شرّفتينا!"
+ },
+ {
+  "key": "6971f78da646d997",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيك.",
+  "sent": "الله يخلّيك."
+ },
+ {
+  "key": "05aacfadcbdf5dfc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيكِ.",
+  "sent": "الله يخلّيكِ."
+ },
+ {
+  "key": "a944d369831436d5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشرف إلنا.",
+  "sent": "الشرف إلنا."
+ },
+ {
+  "key": "f7a2637d7d777237",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيك. منشوفكم!",
+  "sent": "الله يخلّيك. منشوفكم!"
+ },
+ {
+  "key": "e8c900edb9c347f7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم في القرية، في بيت أم سمير. هاي أوّل زيارة.",
+  "sent": "كريم في الأريِهْ، في بيت أُمْ سمير. هاي أوّل زيارة."
+ },
+ {
+  "key": "d264f14803d42781",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا وسهلا يا كريم! نوّرت!",
+  "sent": "أهلا وسهلا يا كريم! نوّرت!"
+ },
+ {
+  "key": "36f0fb2b377c3329",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منوّر بأهله. هاي إلكم.",
+  "sent": "منوّر بأهله. هاي إلكم."
+ },
+ {
+  "key": "900c5409e0bd4f61",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لا تغلّبي حالِك، ما بدّي شي.",
+  "sent": "لا تغلّبي حالِك، ما بدّي شي."
+ },
+ {
+  "key": "ce46e08da5dc5860",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منوّر بأهله.",
+  "sent": "منوّر بأهله."
+ },
+ {
+  "key": "8a90ff95856f40a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا بكّير!",
+  "sent": "لسّا بكّير!"
+ },
+ {
+  "key": "dc6de4eef713382e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تمام، فنجان قهوة سادة.",
+  "sent": "تمام، فنجان أَهْوِهْ سادِهْ."
+ },
+ {
+  "key": "370049ccea02460d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّل! وفي كمان أكل على الطاولة.",
+  "sent": "تفضّل! وفي كمان أكل على الطّاوْلِه."
+ },
+ {
+  "key": "72f510103fd252b6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شبعت، الحمد لله. القهوة زاكية كتير!",
+  "sent": "شبعت، الحمد لله. القهوة زاكية كتير!"
+ },
+ {
+  "key": "c174c90a4c195626",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد ساعة، كريم بدّو يروح.",
+  "sent": "بعد ساعة، كريم بدّو يروح."
+ },
+ {
+  "key": "9847645a0e91574c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لسّا بكّير! بس تمام، شرّفتنا يا كريم.",
+  "sent": "لسّا بكّير! بس تمام، شرّفتنا يا كريم."
+ },
+ {
+  "key": "7463492d9ecfb6a7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يخلّيكِ. منشوفكم، إن شاء الله!",
+  "sent": "الله يخلّيكِ. منشوفكم، إن شاء الله!"
+ },
+ {
+  "key": "ba113932b5b3434b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "فنجان قهوة سادة.",
+  "sent": "فنجان أَهْوِهْ سادِهْ."
+ },
+ {
+  "key": "f9751a576b1f7466",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فنجان قهوة حلوة.",
+  "sent": "فنجان أَهْوِه حلوِهْ."
+ },
+ {
+  "key": "25fd67ccdc93d333",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شاي مع سكّر.",
+  "sent": "شاي مع سكّر."
+ },
+ {
+  "key": "b98be078d670d80c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شرب شي.",
+  "sent": "ما شرب شي."
+ },
+ {
+  "key": "d0cb6da3a5669b48",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو عمل كريم عند أم سمير؟",
+  "sent": "شو عِمِل كريم عند أُمْ سمير؟"
+ },
+ {
+  "key": "06810c207039bc3b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "كريم شرب فنجان قهوة سادة، وبعدين راح.",
+  "sent": "كريم شرب فنجان أَهْوي سادِهْ، وبعدين راح."
+ },
+ {
+  "key": "647549a275a5a6d0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "شرب قهوة سادة.",
+  "sent": "شرب أَهْوِهْ سادِهْ."
+ },
+ {
+  "key": "822947cd2b15f780",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم راح على بيت أم سمير وشرب قهوة.",
+  "sent": "كريم راح على بيت أُمْ سمير وشرب أَهْوِه."
+ }
+]

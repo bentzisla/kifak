@@ -12085,15 +12085,6 @@
     ]
   },
   {
-    "key": "629cf466674abc5e",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "تِفَضَّلِي، فِنْجَان سَادِه!",
-    "heTranslit": "תְפַצַּ'לִי, פִנְג'ַאן סַאדֶה!",
-    "sources": [
-      "u26.l5#12:dialogue"
-    ]
-  },
-  {
     "key": "62b118d925a7221b",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِجَا دُورَك",
@@ -18793,7 +18784,8 @@
     "ttsText": "تِفَضَّلِي، صَحْتِين!",
     "heTranslit": "תְפַצַּ'לִי, צַחְתֵין!",
     "sources": [
-      "u09.l3#16:speak_respond"
+      "u09.l3#16:speak_respond",
+      "u26.l5#12:dialogue"
     ]
   },
   {
@@ -22457,6 +22449,15 @@
     "heTranslit": "עִנְדוֹ וְלַאד פִי אִלְבֵּית",
     "sources": [
       "u11.l6#1:translate_select"
+    ]
+  },
+  {
+    "key": "b30c6d65796f942a",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "تِفَضَّل، صَحْتِين!",
+    "heTranslit": "תְפַצַּ'ל, צַחְתֵין!",
+    "sources": [
+      "u26.l5#12:dialogue"
     ]
   },
   {
@@ -26218,15 +26219,6 @@
       "u01.l2#5:tip_card",
       "u01.l2#8:tile_build",
       "u01.l4#7:fill_gap"
-    ]
-  },
-  {
-    "key": "cf677bce45b2eecc",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "تِفَضَّل، فِنْجَان سَادِه!",
-    "heTranslit": "תְפַצַּ'ל, פִנְג'ַאן סַאדֶה!",
-    "sources": [
-      "u26.l5#12:dialogue"
     ]
   },
   {
