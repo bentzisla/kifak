@@ -605,6 +605,9 @@ items:
   - ar: بلكون
     heTranslit: בַּלְכּוֹן
     region: בלי ـة
+  - ar: برندة
+    heTranslit: בַּרַנְדֶה
+    region: נשמע גם
   audio: []
   introducedIn: u21.l5
   tags:
