@@ -36,8 +36,10 @@ exercises:
     זו תשובה קבועה, כמו הזוגות שכבר למדנו.
     את הברכה אפשר להגיד לכל מי שצם, גם אם {אתה|את} לא.
   examples:
-  - ar: رمضان كريم! الله أكرم!
-    heTranslit: רַמַצַ'אן כַּרִים! אַלְלַה אַכְרַם!
+  - ar: رمضان كريم!
+    heTranslit: רַמַצַ'אן כַּרִים!
+  - ar: الله أكرم!
+    heTranslit: אַלְלַה אַכְרַם!
 - kind: listen_select
   prompt: c.allah_akram
   options:

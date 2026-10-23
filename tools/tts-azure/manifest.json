@@ -18250,9 +18250,11 @@
     "heTranslit": "אַלְלַה אַכְרַם!",
     "sources": [
       "u27.l2#16:speak_respond",
+      "u27.l2#3:tip_card",
       "u27.l3#13:what_would_you_say",
       "u27.l4#16:dialogue",
-      "u27.l4#2:what_would_you_say"
+      "u27.l4#2:what_would_you_say",
+      "u27:grammarTip"
     ]
   },
   {
@@ -22619,7 +22621,9 @@
     "heTranslit": "רַמַצַ'אן כַּרִים!",
     "sources": [
       "u27.l2#16:speak_respond",
-      "u27.l2#6:what_would_you_say"
+      "u27.l2#3:tip_card",
+      "u27.l2#6:what_would_you_say",
+      "u27:grammarTip"
     ]
   },
   {
@@ -26727,24 +26731,6 @@
     "heTranslit": "כַּרִים כַּתַב אִימֵיל",
     "sources": [
       "u17.l3#9:fill_gap"
-    ]
-  },
-  {
-    "key": "d3ff614129234ba0",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "رَمَضَان كَرِيم! أَلَّه أَكْرَم!",
-    "heTranslit": "רַמַצַ'אן כַּרִים! אַלְלַה אַכְרַם!",
-    "sources": [
-      "u27.l2#3:tip_card"
-    ]
-  },
-  {
-    "key": "d3ff70412923651d",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "رَمَضَان كَرِيم! أَلَّه أَكْرَم.",
-    "heTranslit": "רַמַצַ'אן כַּרִים! אַלְלַה אַכְרַם.",
-    "sources": [
-      "u27:grammarTip"
     ]
   },
   {

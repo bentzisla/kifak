@@ -72,8 +72,10 @@ grammarTip:
   examples:
   - ar: مبروك! الله يبارك فيك.
     heTranslit: מַבְּרוּכּ! אַלְלַה יְבַּארִכּ פִיכּ.
-  - ar: رمضان كريم! الله أكرم.
-    heTranslit: רַמַצַ'אן כַּרִים! אַלְלַה אַכְרַם.
+  - ar: رمضان كريم!
+    heTranslit: רַמַצַ'אן כַּרִים!
+  - ar: الله أكرم!
+    heTranslit: אַלְלַה אַכְרַם!
 cultureCards:
 - titleHe: מה מאחלים, ומתי?
   bodyHe: |-
