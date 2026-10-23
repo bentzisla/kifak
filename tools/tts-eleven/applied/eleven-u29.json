@@ -1,0 +1,1326 @@
+[
+ {
+  "key": "95e8867a92f08768",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تساعدني؟",
+  "sent": "ممكن تساعدني؟"
+ },
+ {
+  "key": "2f56ea6606483a44",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تساعديني؟",
+  "sent": "ممكن تساعديني؟"
+ },
+ {
+  "key": "79a357102897b0cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو في؟",
+  "sent": "شو في؟"
+ },
+ {
+  "key": "fb94f9fcde85beb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مساعدة",
+  "sent": "مساعدِهْ"
+ },
+ {
+  "key": "db632aa56dff9b26",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحت، ممكن ؟",
+  "sent": "لو سمحت، ممكن ؟"
+ },
+ {
+  "key": "9ca846309ba809d5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحتِ، ممكن ؟",
+  "sent": "لو سمحتِ، ممكن ؟"
+ },
+ {
+  "key": "2a74cc44fc055614",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جار",
+  "sent": "جار"
+ },
+ {
+  "key": "fc1b59aefbd321b2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جارة",
+  "sent": "جارة"
+ },
+ {
+  "key": "9b018dd3f1da5949",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مستعجل",
+  "sent": "مستعجل"
+ },
+ {
+  "key": "d7fd0a7030f37ae9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مستعجلة",
+  "sent": "مستعجلِهْ"
+ },
+ {
+  "key": "abe02be0a9126c91",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أكيد! شو في؟",
+  "sent": "أكيد! شو في؟"
+ },
+ {
+  "key": "c94a43d8f920dbd1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحت، ممكن تساعدني؟",
+  "sent": "لو سمحت، ممكن تساعدني؟"
+ },
+ {
+  "key": "885c3add35a48eb0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحتِ، ممكن تساعديني؟",
+  "sent": "لو سمحتِ، ممكن تساعديني؟"
+ },
+ {
+  "key": "3113b383ae35233e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "لو سمحت، ممكن تستنّى لحظة؟",
+  "sent": "لو سمحت، ممكن تستنّى لحضة؟"
+ },
+ {
+  "key": "4d0ff4e12d3dcf18",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لحظة",
+  "sent": "لَحْظَة"
+ },
+ {
+  "key": "fecf03ad50934072",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجار بدّو مساعدة.",
+  "sent": "الجار بدّو مساعدِهْ."
+ },
+ {
+  "key": "67a5c135cf4cbc02",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجارة مستعجلة.",
+  "sent": "الجارة مستعجلِهْ."
+ },
+ {
+  "key": "8cc733f3badc3404",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجارة بدّها مساعدة.",
+  "sent": "الجارة بدّها مساعدِهْ."
+ },
+ {
+  "key": "85de9c5f09dfd75e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الجارة ما بدّها مساعدة.",
+  "sent": "الجارة ما بدّها مساعدِهْ."
+ },
+ {
+  "key": "53e713166e827eda",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مستعجل! ممكن تساعدني؟",
+  "sent": "أنا مستعجل! ممكن تساعدني؟"
+ },
+ {
+  "key": "fe00141cbd53e0b4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مستعجلة! ممكن تساعدني؟",
+  "sent": "أنا مستعجلِهْ! ممكن تساعدني؟"
+ },
+ {
+  "key": "9c3fda7e7ba1a9ad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مشكلة",
+  "sent": "مشكلِهْ"
+ },
+ {
+  "key": "6e3f208c04bf6fec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في مشكلة بـ",
+  "sent": "في مشكلِهْ بـ"
+ },
+ {
+  "key": "7f7dfbaac88f9c7d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو المشكلة؟",
+  "sent": "شو المشكلِهْ؟"
+ },
+ {
+  "key": "764f355ee8e088e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مكيّف",
+  "sent": "مكيّف"
+ },
+ {
+  "key": "2a5acd57d68a3b4f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عطلان",
+  "sent": "عطلان"
+ },
+ {
+  "key": "6daaa73cbc745827",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عطلانة",
+  "sent": "عطلانِهْ"
+ },
+ {
+  "key": "66fa9e4230f1f201",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شغّال",
+  "sent": "شغّال"
+ },
+ {
+  "key": "c4e79859db6d3cf1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شغّالة",
+  "sent": "شغّالِهْ"
+ },
+ {
+  "key": "3e24b5e2b316e709",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خربان",
+  "sent": "خربان"
+ },
+ {
+  "key": "852f9a4a785f51a1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خربانة",
+  "sent": "خربانِهْ"
+ },
+ {
+  "key": "46fd1e7672fdd15d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في مشكلة بالتلفون.",
+  "sent": "في مشكلِهْ بالتلفون."
+ },
+ {
+  "key": "7814109123204614",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المكيّف مش شغّال.",
+  "sent": "المكيّف مش شغّال."
+ },
+ {
+  "key": "8bb323276ee1f44b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السيّارة عطلانة.",
+  "sent": "السيّارة عطلانِهْ."
+ },
+ {
+  "key": "2f54bc881950a077",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السيّارة عطلانة من مبارح.",
+  "sent": "السيّارة عطلانِهْ من مبارح."
+ },
+ {
+  "key": "cfe9ba579db5fd0a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في مشكلة بالمكيّف.",
+  "sent": "في مشكلِهْ بالمكيّف."
+ },
+ {
+  "key": "b021ce5635ae881c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المكيّف مش شغّال من مبارح.",
+  "sent": "المكيّف مش شغّال من مبارح."
+ },
+ {
+  "key": "61b496b1108f95c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التلفون خربان.",
+  "sent": "التلفون خربان."
+ },
+ {
+  "key": "68d589a51d40c04a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التلفون عطلان.",
+  "sent": "التلفون عطلان."
+ },
+ {
+  "key": "9a7d0492fd725b73",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التلفون مش شغّال.",
+  "sent": "التلفون مش شغّال."
+ },
+ {
+  "key": "a4dd4569d023cb8b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "بعتذر",
+  "sent": "بَعْتَزِر"
+ },
+ {
+  "key": "f18ad924b1a384cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آسف",
+  "sent": "آسف"
+ },
+ {
+  "key": "75acf8c1ce50c4a3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آسفة",
+  "sent": "أَسْفِهْ"
+ },
+ {
+  "key": "a2019fa88c2ff938",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش",
+  "sent": "معلش"
+ },
+ {
+  "key": "95f6be1c224b7200",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سامحني",
+  "sent": "سامحني"
+ },
+ {
+  "key": "254d99e1b0b8f7a6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سامحيني",
+  "sent": "سامحيني"
+ },
+ {
+  "key": "a9322d67fe3c2317",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مش قصدي",
+  "sent": "مش أَصْدِي"
+ },
+ {
+  "key": "31a40cade6b7eb19",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن توطّي الصوت؟",
+  "sent": "ممكن توطّي الصوت؟"
+ },
+ {
+  "key": "e62eaa20591fe89f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "بعتذر، مش قصدي.",
+  "sent": "بَعْتَزِر، مش اَصْدي."
+ },
+ {
+  "key": "bb73769a86f1d32b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آسفة كتير!",
+  "sent": "آسفِهْ كتير!"
+ },
+ {
+  "key": "bdff2fdac9283f53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش، ولا يهمّك.",
+  "sent": "معلش، ولا يْهِمَّك."
+ },
+ {
+  "key": "bc6660b5002fd9db",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مش قصدي.",
+  "sent": "مش أَصْدِي."
+ },
+ {
+  "key": "898ba85c33c6ab72",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "في دوشة كتير. ممكن توطّي الصوت؟",
+  "sent": "في دوشِة كتير. ممكن توطّي الصوت؟"
+ },
+ {
+  "key": "33ddabbac9be35cc",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسا الخير! شو في؟",
+  "sent": "مسا الخير! شو في؟"
+ },
+ {
+  "key": "ebf4b565d8c998a3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مسا النور. بعتذر، بس في دوشة كتير.",
+  "sent": "مسا النور. بعتذر، بس في دوْشِهْ كتير."
+ },
+ {
+  "key": "8b01ce2b8b9a2b02",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دوشة؟ من عندي؟",
+  "sent": "دوْشِهْ؟ من عندي؟"
+ },
+ {
+  "key": "17d531c0cfebb8e4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بصراحة، آه. ممكن توطّي الصوت، لو سمحتِ؟",
+  "sent": "بصراحة، آه. ممكن توطّي الصوت، لو سمحتِ؟"
+ },
+ {
+  "key": "3ff624dc738cded5",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آسفة كتير! سامحني، مش قصدي.",
+  "sent": "آسفِهْ كتير! سامحني، مش أصدي."
+ },
+ {
+  "key": "6cc25f1c6cb4af50",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آسفة كتير! سامحيني، مش قصدي.",
+  "sent": "آسفِهْ كتير! سامحيني، مش أصدي."
+ },
+ {
+  "key": "47e7d451a5a33bf1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش، ولا يهمِّك.",
+  "sent": "معلش، ولا يْهِمِّك."
+ },
+ {
+  "key": "4a7c7fe0d423d0c7",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من عيوني، هلّق.",
+  "sent": "من عيوني، هلّأ."
+ },
+ {
+  "key": "4d7b2876b515e405",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا كتير! تصبحي على خير.",
+  "sent": "شكرا كتير! تصبحي على خير."
+ },
+ {
+  "key": "cb672a2f4eee905b",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وإنتَ من أهلو!",
+  "sent": "وإنتَ من أهلو!"
+ },
+ {
+  "key": "aede011380db8ef7",
+  "gender": "f",
+  "speaker": "samira",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتِ من أهلو!",
+  "sent": "وإنتِ من أهلو!"
+ },
+ {
+  "key": "2687ef8119b1a5e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما بسمعك. في دوشة!",
+  "sent": "لأ، ما بسمعك. في دوْشِهْ!"
+ },
+ {
+  "key": "42bb4f7f9043eb6d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آسف، مش قصدي.",
+  "sent": "آسف، مش أَصْدِي."
+ },
+ {
+  "key": "eb01dc998c0cf407",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آسفة، مش قصدي.",
+  "sent": "أَسْفِهْ، مش أَصْدِي."
+ },
+ {
+  "key": "42bb407f9043d1f0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "آسف، مش قصدي!",
+  "sent": "آسف، مش أَصْدِي!"
+ },
+ {
+  "key": "78bb616635844062",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش.",
+  "sent": "معلش."
+ },
+ {
+  "key": "e31ca9fc38243331",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تسكّر الشبّاك؟ · ممكن تحكي شوي شوي؟ · بتقدر تفتح الباب؟",
+  "sent": "ممكن تسكّر الشبّاك؟ · ممكن تحكي شوي شوي؟ · بتأدر تفتح الباب؟"
+ },
+ {
+  "key": "9945b144f97cef5e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مش معقول",
+  "sent": "مش مَعْءول"
+ },
+ {
+  "key": "f49c24ed4407d449",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صارلي ساعة بستنّى",
+  "sent": "صارلي ساعة بستنّى"
+ },
+ {
+  "key": "5bc529d1e53ad2b0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوب",
+  "sent": "شوب"
+ },
+ {
+  "key": "db12ee406b7ac90b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضروري",
+  "sent": "ضروري"
+ },
+ {
+  "key": "d18ed52cb0af52e4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "إذا بدّك",
+  "sent": "إِزا بِدَّك"
+ },
+ {
+  "key": "e849223013809e2d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "إذا بدِّك",
+  "sent": "إِزا بِدِّك"
+ },
+ {
+  "key": "ed5e649415e8295b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تفتح الشبّاك؟",
+  "sent": "ممكن تفتح الشبّاك؟"
+ },
+ {
+  "key": "be74acba4ade602c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تحكي شوي شوي؟",
+  "sent": "ممكن تحكي شوي شوي؟"
+ },
+ {
+  "key": "652175547a7069bd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحت، ممكن تسكّر الباب؟",
+  "sent": "لو سمحت، ممكن تسكّر الباب؟"
+ },
+ {
+  "key": "83dfd982c5260097",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش معقول! صارلي ساعة بستنّى.",
+  "sent": "مش معأول! صارلي ساعة بستنّى."
+ },
+ {
+  "key": "91033dd9f754d640",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بصير هيك.",
+  "sent": "ما بصير هيك."
+ },
+ {
+  "key": "b5161d7258426915",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سكّر الباب.",
+  "sent": "سكّر الباب."
+ },
+ {
+  "key": "5360b44cf6e99d43",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صارلي ساعة بستنّى. ممكن تساعدني، لو سمحت؟",
+  "sent": "صارلي ساعة بستنّى. ممكن تساعدني، لو سمحت؟"
+ },
+ {
+  "key": "ee5bb733ef4af4cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مش معقول!",
+  "sent": "مش مَعْءول!"
+ },
+ {
+  "key": "da00b3a0cfd7bee5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احكي شوي شوي.",
+  "sent": "احكي شوي شوي."
+ },
+ {
+  "key": "e907a7b5ebf2add7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تسكّر الشبّاك، لو سمحت؟",
+  "sent": "ممكن تسكّر الشبّاك، لو سمحت؟"
+ },
+ {
+  "key": "fe3a1288249fbc53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوب كتير هون!",
+  "sent": "شوب كتير هون!"
+ },
+ {
+  "key": "6c3aa0542a6b6c1f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معك حق! ممكن تفتح الشبّاك، لو سمحت؟",
+  "sent": "معك حأ! ممكن تفتح الشبّاك، لو سمحت؟"
+ },
+ {
+  "key": "3bd6853b7646657a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، معك حق! ممكن تفتح الشبّاك؟",
+  "sent": "آه، معك حأ! ممكن تفتح الشبّاك؟"
+ },
+ {
+  "key": "675246dc17126f00",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معك حق. بتقدر تفتح الشبّاك، لو سمحت؟",
+  "sent": "معك حأ. بتأدر تفتح الشبّاك، لو سمحت؟"
+ },
+ {
+  "key": "dbc1bf45a05c69ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تفتح الشبّاك، لو سمحت؟",
+  "sent": "ممكن تفتح الشبّاك، لو سمحت؟"
+ },
+ {
+  "key": "c301ef1a3e42705b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فنّي",
+  "sent": "فنّي"
+ },
+ {
+  "key": "69435299194eaeb9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح ييجي",
+  "sent": "رح ييجي"
+ },
+ {
+  "key": "77f21aeb601978fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إيمتى رح ؟",
+  "sent": "إيمتى رح ؟"
+ },
+ {
+  "key": "4f29a00567f051b0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تصليح",
+  "sent": "تصليح"
+ },
+ {
+  "key": "2615bd69e94e3347",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تصلّح ؟",
+  "sent": "ممكن تصلّح ؟"
+ },
+ {
+  "key": "489563d232d3793b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تصلّحي ؟",
+  "sent": "ممكن تصلّحي ؟"
+ },
+ {
+  "key": "8a6e26678cacd26d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مقطوع",
+  "sent": "مأطوع"
+ },
+ {
+  "key": "0173f6cfa1c56a97",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مقطوعة",
+  "sent": "مأطوعة"
+ },
+ {
+  "key": "925624b50f64b382",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إيمتى رح ييجي الفنّي؟",
+  "sent": "إيمتى رح ييجي الفنّي؟"
+ },
+ {
+  "key": "b41a3a230fe4858e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الفنّي رح ييجي بكرا الصبح.",
+  "sent": "الفنّي رح ييجي بكرا الصبح."
+ },
+ {
+  "key": "c994d5dd2c9ada44",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تصلّح المكيّف اليوم؟ ضروري!",
+  "sent": "ممكن تصلّح المكيّف اليوم؟ ضروري!"
+ },
+ {
+  "key": "316595e750f6a84a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قدّيش التصليح؟",
+  "sent": "أدّيش التصليح؟"
+ },
+ {
+  "key": "bc5e1fabacc1de0b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المي مقطوعة من الصبح.",
+  "sent": "المي مأطوعة من الصبح."
+ },
+ {
+  "key": "6dd1630c01c10d5c",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! كيفك؟",
+  "sent": "صباح الخير! كيفك؟"
+ },
+ {
+  "key": "3ae47b7ec9da891a",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! كيفكِ؟",
+  "sent": "صباح الخير! كيفِك؟"
+ },
+ {
+  "key": "c77d13a0bbf90bd3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح النور. شوب كتير هون! في مشكلة بالمكيّف؟",
+  "sent": "صباح النور. شوب كتير هون! في مشكلِهْ بالمكيّف؟"
+ },
+ {
+  "key": "b331b3e6be2e4ef3",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، المكيّف عطلان من مبارح.",
+  "sent": "آه، المكيّف عطلان من مبارح."
+ },
+ {
+  "key": "9d17a40f4e814b84",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش معقول! إيمتى رح ييجي الفنّي؟",
+  "sent": "مش معأول! إيمتى رح ييجي الفنّي؟"
+ },
+ {
+  "key": "718dcf18c7372232",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بعرف. شكلو المدير مشغول.",
+  "sent": "ما بعرف. شكلو المدير مشغول."
+ },
+ {
+  "key": "5d4f4ace3fd7e8d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تحكي مع المدير، لو سمحت؟ ضروري!",
+  "sent": "ممكن تحكي مع المدير، لو سمحت؟ ضروري!"
+ },
+ {
+  "key": "2e31a788e11aacee",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، حكيت معو. الفنّي رح ييجي الساعة وحدة.",
+  "sent": "تمام، حكيت معو. الفنّي رح ييجي الساعة وحدِهْ."
+ },
+ {
+  "key": "352e15fb2adec711",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الحمد لله! شكرا على المساعدة.",
+  "sent": "الحمد لله! شكرا على المساعدة."
+ },
+ {
+  "key": "7761a7d0d360a503",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش معقول! ما بقدر أشتغل هيك.",
+  "sent": "مش معأول! ما بأدر أشتغل هيك."
+ },
+ {
+  "key": "7089656f70591b53",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا يهمّك! وإذا بدّك، افتح الشبّاك.",
+  "sent": "ولا يْهِمَّك! وإذا بِدَّك، افتح الشبّاك."
+ },
+ {
+  "key": "460422f28b80aaf1",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولا يهمِّك! وإذا بدِّك، افتحي الشبّاك.",
+  "sent": "ولا يْهِمِّك! وإذا بِدِّك، افتحي الشبّاك."
+ },
+ {
+  "key": "822aa3a525311f63",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. الله يخلّيك!",
+  "sent": "تمام. الله يخلّيك!"
+ },
+ {
+  "key": "d2a5650cca0926cf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا، أنا الفنّي. شو المشكلة؟",
+  "sent": "مرحبى، أنا الفنّي. شو المشكلِهْ؟"
+ },
+ {
+  "key": "9965986e409197fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المكيّف مش شغّال. ممكن تصلّح المكيّف اليوم؟",
+  "sent": "المكيّف مش شغّال. ممكن تصلّح المكيّف اليوم؟"
+ },
+ {
+  "key": "fb2b24a5051c592c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المكيّف عطلان. ممكن اليوم، لو سمحت؟",
+  "sent": "المكيّف عطلان. ممكن اليوم، لو سمحت؟"
+ },
+ {
+  "key": "f78b6635481f7139",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم عند أبو سمير، وعنده شغل كتير.",
+  "sent": "كريم عند أبو سمير، وعنده شغل كتير."
+ },
+ {
+  "key": "782201dda7e29d86",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبو سمير، لو سمحت، في مشكلة بالواي فاي.",
+  "sent": "أبو سمير، لو سمحت، في مشكلِهْ بالواي فاي."
+ },
+ {
+  "key": "d1e4101ac5482d5b",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو المشكلة يا كريم؟",
+  "sent": "شو المشكلِهْ يا كريم؟"
+ },
+ {
+  "key": "92c615edf057662f",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مش شغّال! صارلي ساعة بستنّى.",
+  "sent": "مش شغّال! صارلي ساعة بستنّى."
+ },
+ {
+  "key": "52ac01ccb83219db",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش، ولا يهمّك.",
+  "sent": "معلش، ولا يْهِمَّك."
+ },
+ {
+  "key": "c0c5610cea15ed26",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تصبح على خير.",
+  "sent": "تصبح على خير."
+ },
+ {
+  "key": "b19fc41f2aef3da2",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "مش معقول! بعتذر كتير. الفنّي رح ييجي بعد شوي.",
+  "sent": "مش مَعْأُول! بَعْتَزِر كتير. الفنّي رح ييجي بعد شوي."
+ },
+ {
+  "key": "a6346c2fe79d5ff8",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس أنا مستعجل! عندي شغل ضروري.",
+  "sent": "بس أنا مستعجل! عندي شغل ضروري."
+ },
+ {
+  "key": "dff834879c281cdb",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إذا بدّك، استنّى شوي، والقهوة عليّ.",
+  "sent": "إذا بِدَّك، استنّى شوي، والأهوِهْ عليّ."
+ },
+ {
+  "key": "dd1699a7df7e8ebf",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلش. شكرا يا أبو سمير.",
+  "sent": "معلش. شكرا يا أبو سمير."
+ },
+ {
+  "key": "3bffdbd2c5338cad",
+  "gender": "f",
+  "speaker": "narrator",
+  "voice": "Ghaida - Soft, Warm and Expressive",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد ربع ساعة، الفنّي إجا، والواي فاي صار شغّال.",
+  "sent": "بعد ربع ساعة، الفنّي إجا، والواي فاي صار شغّال."
+ },
+ {
+  "key": "0eb095e13e8f10de",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صار شغّال! شكرا على المساعدة.",
+  "sent": "صار شغّال! شكرا على المساعدِهْ."
+ },
+ {
+  "key": "c084d7470cec183f",
+  "gender": "m",
+  "speaker": "abu_samir",
+  "voice": "Abu Samir",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ولا يهمّك يا كريم! صحّتين!",
+  "sent": "ولا يْهِمَّك يا كريم! صَحْتين!"
+ },
+ {
+  "key": "6f5b27490a5dd824",
+  "gender": "m",
+  "speaker": "karim",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "على قلبك!",
+  "sent": "على أَلْبَك!"
+ },
+ {
+  "key": "14e040ad63daaf28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "المكيّف كان عطلان.",
+  "sent": "المكيّف كانْ عطلان."
+ },
+ {
+  "key": "1605eb35ee37e0c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الواي فاي ما كان شغّال.",
+  "sent": "الواي فاي ما كانْ شغّال."
+ },
+ {
+  "key": "c034625c6ec6c3b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القهوة كانت خربانة.",
+  "sent": "الأهوِهْ كانت خربانِهْ."
+ },
+ {
+  "key": "a5dc70a0fe2ee453",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما كان في قهوة.",
+  "sent": "ما كانْ في أَهْوِهْ."
+ },
+ {
+  "key": "cc551ef3ccf407be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو صار مع كريم عند أبو سمير؟",
+  "sent": "شو صار مع كريم عند أبو سمير؟"
+ },
+ {
+  "key": "0acdaa7440014550",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الواي فاي ما كان شغّال، وبعدين الفنّي إجا.",
+  "sent": "الواي فاي ما كانْ شغّال، وبعدين الفنّي إجا."
+ },
+ {
+  "key": "bf0237568b143244",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كان في مشكلة بالواي فاي.",
+  "sent": "كانْ في مشكلِهْ بالواي فاي."
+ },
+ {
+  "key": "354480107d402b05",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الواي فاي كان خربان، وأبو سمير قال بعتذر.",
+  "sent": "الواي فاي كانْ خربان، وأبو سمير آل بعتذر."
+ },
+ {
+  "key": "b880932941f2384a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممكن تسكّر الشبّاك؟",
+  "sent": "ممكن تسكّر الشبّاك؟"
+ },
+ {
+  "key": "1cbdb57173ee76e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحتِ، ممكن تسكّري الشبّاك؟",
+  "sent": "لو سمحتِ، ممكن تسكّري الشبّاك؟"
+ }
+]

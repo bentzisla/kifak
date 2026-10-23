@@ -1,0 +1,540 @@
+items:
+- id: c.mumkin_tsa3edni
+  kind: chunk
+  text:
+    ar: ممكن تساعدني؟ / ممكن تساعديني؟
+    heTranslit: מֻמְכִּן תְסַאעִדְנִי? / מֻמְכִּן תְסַאעְדִינִי?
+    byGender:
+      m:
+        ar: ممكن تساعدني؟
+        heTranslit: מֻמְכִּן תְסַאעִדְנִי?
+      f:
+        ar: ممكن تساعديني؟
+        heTranslit: מֻמְכִּן תְסַאעְדִינִי?
+  he:
+  - "{תוכל|תוכלי} לעזור לי?"
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u29.l1
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.shu_fi
+  kind: chunk
+  text:
+    ar: شو في؟
+    heTranslit: שוּ פִי?
+  he:
+  - מה קרה?
+  - מה העניין?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u29.l1
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.musaa3ade
+  kind: word
+  text:
+    ar: مساعدة
+    heTranslit: מֻסַאעַדֶה
+  he:
+  - עזרה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u29.l1
+  tags:
+  - u29
+  reviewStatus: draft
+- id: f.law_samaht_mumkin_X
+  kind: frame
+  text:
+    ar: لو سمحت، ممكن ___؟ / لو سمحتِ، ممكن ___؟
+    heTranslit: לַו סַמַחְתּ, מֻמְכִּן ___? / לַו סַמַחְתִּי, מֻמְכִּן ___?
+    byGender:
+      m:
+        ar: لو سمحت، ممكن ___؟
+        heTranslit: לַו סַמַחְתּ, מֻמְכִּן ___?
+      f:
+        ar: لو سمحتِ، ممكن ___؟
+        heTranslit: לַו סַמַחְתִּי, מֻמְכִּן ___?
+  he:
+  - סליחה, אפשר ___?
+  importance: 1
+  audio: []
+  introducedIn: u29.l1
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.jaar
+  kind: word
+  text:
+    ar: جار / جارة
+    heTranslit: ג'ַאר / ג'ַארַה
+    byGender:
+      m:
+        ar: جار
+        heTranslit: ג'ַאר
+      f:
+        ar: جارة
+        heTranslit: ג'ַארַה
+  he:
+  - שכן
+  - שכנה
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u29.l1
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.mista3jil
+  kind: word
+  text:
+    ar: مستعجل / مستعجلة
+    heTranslit: מִסְתַעְגִ'ל / מִסְתַעְגְ'לֶה
+    byGender:
+      m:
+        ar: مستعجل
+        heTranslit: מִסְתַעְגִ'ל
+      f:
+        ar: مستعجلة
+        heTranslit: מִסְתַעְגְ'לֶה
+  he:
+  - ממהר
+  - ממהרת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u29.l1
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.mushkle
+  kind: word
+  text:
+    ar: مشكلة
+    heTranslit: מֻשְכְּלֶה
+  he:
+  - בעיה
+  importance: 1
+  pos: noun
+  audio: []
+  introducedIn: u29.l2
+  tags:
+  - u29
+  reviewStatus: draft
+- id: f.fi_mushkle_bi_X
+  kind: frame
+  text:
+    ar: في مشكلة بـ___
+    heTranslit: פִי מֻשְכְּלֶה בְּ___
+  he:
+  - יש בעיה עם ___
+  importance: 2
+  audio: []
+  introducedIn: u29.l2
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.shu_elmushkle
+  kind: chunk
+  text:
+    ar: شو المشكلة؟
+    heTranslit: שוּ אִלְמֻשְכְּלֶה?
+  he:
+  - מה הבעיה?
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u29.l2
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.mukayyef
+  kind: word
+  text:
+    ar: مكيّف
+    heTranslit: מְכַיֵּף
+  he:
+  - מזגן
+  importance: 2
+  pos: noun
+  hearAlso:
+  - ar: مزغان
+    heTranslit: מַזְגַאן
+    region: ערבית בישראל, מהמילה העברית "מזגן"
+  audio: []
+  introducedIn: u29.l2
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.3atlaan
+  kind: word
+  text:
+    ar: عطلان / عطلانة
+    heTranslit: עַטְלַאן / עַטְלַאנֶה
+    byGender:
+      m:
+        ar: عطلان
+        heTranslit: עַטְלַאן
+      f:
+        ar: عطلانة
+        heTranslit: עַטְלַאנֶה
+  he:
+  - מקולקל (לא עובד)
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u29.l2
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.shaghghaal
+  kind: word
+  text:
+    ar: شغّال / شغّالة
+    heTranslit: שַע'ַּאל / שַע'ַּאלֶה
+    byGender:
+      m:
+        ar: شغّال
+        heTranslit: שַע'ַּאל
+      f:
+        ar: شغّالة
+        heTranslit: שַע'ַּאלֶה
+  he:
+  - עובד, פועל (מכשיר)
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u29.l2
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.kharbaan
+  kind: word
+  text:
+    ar: خربان / خربانة
+    heTranslit: ח'ַרְבַּאן / ח'ַרְבַּאנֶה
+    byGender:
+      m:
+        ar: خربان
+        heTranslit: ח'ַרְבַּאן
+      f:
+        ar: خربانة
+        heTranslit: ח'ַרְבַּאנֶה
+  he:
+  - שבור
+  - הרוס
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u29.l2
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.bi3tazer
+  kind: chunk
+  text:
+    ar: بعتذر
+    heTranslit: בַּעְתַזֵר
+    translitOverride: true
+  he:
+  - אני {מתנצל|מתנצלת}
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u29.l3
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.aasef
+  kind: word
+  text:
+    ar: آسف / آسفة
+    heTranslit: אַסֵף / אַסְפֶה
+    byGender:
+      m:
+        ar: آسف
+        heTranslit: אַסֵף
+      f:
+        ar: آسفة
+        heTranslit: אַסְפֶה
+  he:
+  - סליחה, אני {מצטער|מצטערת}
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u29.l3
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.ma3lesh
+  kind: chunk
+  text:
+    ar: معلش
+    heTranslit: מַעְלֵש
+  he:
+  - לא נורא, לא משנה
+  - סליחה (על דבר קטן)
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u29.l3
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.samehni
+  kind: chunk
+  text:
+    ar: سامحني / سامحيني
+    heTranslit: סַאמְחְנִי / סַאמְחִינִי
+    byGender:
+      m:
+        ar: سامحني
+        heTranslit: סַאמְחְנִי
+      f:
+        ar: سامحيني
+        heTranslit: סַאמְחִינִי
+  he:
+  - "{סלח|סלחי} לי"
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u29.l3
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.mish_qasdi
+  kind: chunk
+  text:
+    ar: مش قصدي
+    heTranslit: מִש אַצְדִי
+  he:
+  - לא התכוונתי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u29.l3
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.mumkin_twatti_elsawt
+  kind: chunk
+  text:
+    ar: ممكن توطّي الصوت؟
+    heTranslit: מֻמְכִּן תְוַטִּי אִצַּוְתּ?
+  he:
+  - אפשר להנמיך את הקול?
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u29.l3
+  tags:
+  - u29
+  reviewStatus: draft
+- id: g.mumkin_verb
+  kind: grammar
+  text:
+    ar: ممكن تسكّر الشبّاك؟ · ممكن تحكي شوي شوي؟ · بتقدر تفتح الباب؟
+    heTranslit: מֻמְכִּן תְסַכֵּר אִשֻּׁבַּאכּ? · מֻמְכִּן תִחְכִּי שְוַיּ שְוַיּ? · בְּתִאְדַר תִפְתַח אִלְבַּאבּ?
+  he:
+  - בקשה מנומסת, תוכל ל...? אתה יכול ל...?
+  importance: 1
+  heExamples:
+  - תוכל לסגור את החלון?
+  - תוכל לדבר לאט?
+  - אתה יכול לפתוח את הדלת?
+  audio: []
+  introducedIn: u29.l4
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.mish_ma3ool
+  kind: chunk
+  text:
+    ar: مش معقول
+    heTranslit: מִש מַעְאוּל
+  he:
+  - לא ייאמן!
+  - זה לא הגיוני
+  importance: 1
+  pos: phrase
+  audio: []
+  introducedIn: u29.l4
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.saarli_sa3a_bastanna
+  kind: chunk
+  text:
+    ar: صارلي ساعة بستنّى
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא
+  he:
+  - אני מחכה כבר שעה
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u29.l4
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.shob
+  kind: word
+  text:
+    ar: شوب
+    heTranslit: שוֹבּ
+  he:
+  - חום (מזג אוויר)
+  - חם
+  importance: 2
+  pos: noun
+  hearAlso:
+  - ar: حرّ
+    heTranslit: חַרּ
+    region: נשמע גם כך בכל האזור
+  audio: []
+  introducedIn: u29.l4
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.daruuri
+  kind: word
+  text:
+    ar: ضروري
+    heTranslit: צַ'רוּרִי
+  he:
+  - דחוף
+  - נחוץ
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u29.l4
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.iza_biddak
+  kind: chunk
+  text:
+    ar: إذا بدّك / إذا بدِّك
+    heTranslit: אִזַא בִּדַּכּ / אִזַא בִּדִּכּ
+    translitOverride: true
+    byGender:
+      m:
+        ar: إذا بدّك
+        heTranslit: אִזַא בִּדַּכּ
+      f:
+        ar: إذا بدِّك
+        heTranslit: אִזַא בִּדִּכּ
+  he:
+  - אם {אתה רוצה|את רוצה}
+  importance: 1
+  pos: phrase
+  hearAlso:
+  - ar: إذا بدّك
+    heTranslit: אִדַא בִּדַּכּ
+    region: נשמע גם עם ד (ida)
+  audio: []
+  introducedIn: u29.l4
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.fanni
+  kind: word
+  text:
+    ar: فنّي
+    heTranslit: פַנִּי
+  he:
+  - טכנאי
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u29.l5
+  tags:
+  - u29
+  reviewStatus: draft
+- id: c.rah_yiji
+  kind: chunk
+  text:
+    ar: رح ييجي
+    heTranslit: רַח יִיגִ'י
+  he:
+  - הוא יבוא
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u29.l5
+  tags:
+  - u29
+  reviewStatus: draft
+- id: f.emta_rah_X
+  kind: frame
+  text:
+    ar: إيمتى رح ___؟
+    heTranslit: אֵימְתַא רַח ___?
+  he:
+  - מתי ___? (בעתיד)
+  importance: 2
+  audio: []
+  introducedIn: u29.l5
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.taslee7
+  kind: word
+  text:
+    ar: تصليح
+    heTranslit: תַצְלִיח
+  he:
+  - תיקון
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u29.l5
+  tags:
+  - u29
+  reviewStatus: draft
+- id: f.mumkin_tsalleh_X
+  kind: frame
+  text:
+    ar: ممكن تصلّح ___؟ / ممكن تصلّحي ___؟
+    heTranslit: מֻמְכִּן תְצַלֵּח ___? / מֻמְכִּן תְצַלְּחִי ___?
+    byGender:
+      m:
+        ar: ممكن تصلّح ___؟
+        heTranslit: מֻמְכִּן תְצַלֵּח ___?
+      f:
+        ar: ممكن تصلّحي ___؟
+        heTranslit: מֻמְכִּן תְצַלְּחִי ___?
+  he:
+  - "{תוכל|תוכלי} לתקן ___?"
+  importance: 2
+  audio: []
+  introducedIn: u29.l5
+  tags:
+  - u29
+  reviewStatus: draft
+- id: w.maqtoo3
+  kind: word
+  text:
+    ar: مقطوع / مقطوعة
+    heTranslit: מַאְטוּע / מַאְטוּעַה
+    byGender:
+      m:
+        ar: مقطوع
+        heTranslit: מַאְטוּע
+      f:
+        ar: مقطوعة
+        heTranslit: מַאְטוּעַה
+  he:
+  - מנותק, לא זורם (מים, חשמל)
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u29.l5
+  tags:
+  - u29
+  reviewStatus: draft

@@ -143,6 +143,7 @@ sections:
     dir: u28-opinions
   - id: u29
     titleHe: בקשות ותלונות בנימוס
+    dir: u29-requests-complaints
   - id: u30
     titleHe: ביטויים וסלנג נפוץ
   - id: u31
