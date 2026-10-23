@@ -795,7 +795,9 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     report.error(file, 'id', `Lesson id "${lesson.id}" should be "${unit.id}.${fileLessonKey}"`);
   }
   if (!LESSON_TYPES.includes(lesson.type)) report.error(file, 'type', `Invalid lesson type "${lesson.type}"`);
-  if (lesson.titleHe === undefined) report.warn(file, 'titleHe', 'Lesson has no titleHe (a short Hebrew name for Learn, 2-4 words)');
+  // From u25 on a missing title is an error: Section 4 shipped 42 lessons named only "שיעור N" (Ben, 2026-10-23).
+  const titleRequired = Number(/^u(\d+)$/.exec(String(unit?.id))?.[1]) >= 25;
+  if (lesson.titleHe === undefined) report[titleRequired ? 'error' : 'warn'](file, 'titleHe', 'Lesson has no titleHe (a short Hebrew name for Learn, 2-4 words)');
   else if (!isStr(lesson.titleHe) || !lesson.titleHe.trim() || lesson.titleHe.length > 24 || lesson.titleHe.includes('!')) {
     report.error(file, 'titleHe', 'Lesson.titleHe must be a non-empty Hebrew name of at most 24 characters, without "!"');
   }

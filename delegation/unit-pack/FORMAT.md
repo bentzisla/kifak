@@ -63,6 +63,7 @@ One entry per NEW learnable item (≤ 7 per lesson, 20-35 per unit). Each entry:
 ## 4. `lessons`
 ```yaml
 - id: l1
+  titleHe: "מה שותים?"   # REQUIRED: the lesson's name on the Learn screen, 2-4 Hebrew words, <= 24 chars, no "!" (a missing one is a validator error from u25)
   type: intro            # intro | frame | listening | grammar | real_life | story (l5 = real_life; a story lesson is a short l6, see "Story lesson" below)
   review: [w.ahwe, ...]  # earlier items this lesson re-tests (any unit)
   exercises: [ ... ]     # 12-16 graded exercises (§5); real_life 8-16; story: exactly the 3 counted exercises of the story shape
