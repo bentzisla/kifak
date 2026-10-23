@@ -77,7 +77,7 @@ import { GlossProvider, WordGlossHint, type GlossWhere } from './components/Word
 import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
-import { inGlossSpan, isRevealedAt, nextGlossHint, revealedOf, withRevealed, type GlossHint, type GlossPlace, type RevealedHint } from './glossHint';
+import { inGlossSpan, isRevealedAt, nextGlossHint, revealedOf, submitHintMode, withRevealed, type GlossHint, type GlossPlace, type RevealedHint } from './glossHint';
 import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
@@ -338,11 +338,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   );
 
   // ---- engine wiring -------------------------------------------------------------------------------
-  // What the hints of this showing cost (ADR 0020 §3, §5): a recognition hint grades the exercise `hard`; production hints
-  // grade the items they showed `hard`.
+  // What the hints of this showing cost (ADR 0020 §3, §5): a recognition hint (or speak_respond's "הצגת התשובה", I10)
+  // grades the exercise `hard`; production hints grade the items they showed `hard`.
   const hintOptions = useCallback(
     (exercise: Exercise): SubmitOptions => {
-      const mode = glossHintMode(exercise.kind, false);
+      const mode = submitHintMode(exercise.kind);
       if (mode === 'exercise') return { hinted: hintedRef.current };
       if (mode !== 'items' || revealedRef.current.length === 0) return {};
       const texts =

@@ -17,6 +17,29 @@ import {
  *   - "new": per-tier retention (0.95 ... 0.85) + priority picking `w x (1 - R)`;
  *   - "old": every card at retention 0.9 + "most overdue first".
  * Deterministic: seeded PRNG, the clock is only a number added to a fixed start.
+ *
+ * Recorded 2026-10-23, after decision D1 (no FSRS short-term steps: a first `good` is due in 3 days, not 10 minutes),
+ * seed 20261005; R = mean over days 300-365, reviews = whole year; in brackets the run with short-term steps on:
+ *
+ *   daily cap 40   R new          R old          rev new     rev old
+ *   tier 1         0.986 (0.988)  0.983 (0.986)  442 (368)   247 (199)
+ *   tier 2         0.989 (0.990)  0.981 (0.980)  242 (265)   241 (291)
+ *   tier 3         0.983 (0.979)  0.980 (0.986)  261 (264)   260 (216)
+ *   tier 4         0.985 (0.975)  0.982 (0.983)  196 (253)   235 (231)
+ *   tier 5         0.973 (0.989)  0.985 (0.974)  218 (180)   219 (289)
+ *   all                                          1359 (1330) 1202 (1226)
+ *
+ *   daily cap 2    R new          R old          rev new     rev old
+ *   tier 1         0.978 (0.979)  0.946 (0.929)  166 (142)   162 (198)
+ *   tier 2         0.965 (0.967)  0.952 (0.957)  140 (161)   130 (136)
+ *   tier 3         0.940 (0.940)  0.946 (0.946)  108 (160)   142 (144)
+ *   tier 4         0.923 (0.931)  0.936 (0.935)  223 (165)   159 (126)
+ *   tier 5         0.850 (0.841)  0.939 (0.946)   87 (100)   131 (124)
+ *   all                                           724 (728)   724 (728)
+ *
+ * Every assertion holds for every seed with either setting. With spare capacity (cap 40) every tier sits well above its
+ * target retention (0.95 ... 0.85), since the 60-day rule and the free capacity keep reviewing; only the overloaded
+ * learner shows the tiers in order (0.978 > 0.965 > 0.940 > 0.923 > 0.850).
  */
 
 // The core tsconfig has no DOM or node lib, so `console` is declared here (vitest prints it).

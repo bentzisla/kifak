@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   basOrderVariants,
+  blameTypedWords,
   diffChars,
   expandBasAnswers,
   levenshtein,
@@ -264,5 +265,40 @@ describe('almost diff ignores marks the normaliser ignores (C2)', () => {
     expect(near.verdict).toBe('almost');
     expect(near.diff!.some((s) => s.type !== 'same' && /^[ְ-ׇ]+$/.test(s.text))).toBe(false);
     expect(near.diff!.filter((s) => s.type !== 'removed').map((s) => s.text).join('')).toBe('מַרְחַבְּתִין');
+  });
+});
+
+describe('blameTypedWords (decision D2)', () => {
+  it('blames the one word that differs from the nearest answer', () => {
+    expect(blameTypedWords('أنا من سوريا', ['أنا من فلسطين'], 'ar')).toEqual({ text: 'انا من فلسطين', indices: [2] });
+    // a missing word is blamed too
+    expect(blameTypedWords('أنا فلسطين', ['أنا من فلسطين'], 'ar')).toEqual({ text: 'انا من فلسطين', indices: [1] });
+    // the nearest of several answers is the one compared
+    expect(blameTypedWords('بدي قهوة بدون سكر', ['بدي شاي مع حليب', 'بدي قهوة مع سكر'], 'ar')).toEqual({ text: 'بدي قهوه مع سكر', indices: [2] });
+  });
+
+  it('works on transliterations', () => {
+    expect(blameTypedWords('אנא מן סוריא', ['אַנַא מִן פַלַסְטִין'], 'translit')).toEqual({ text: 'אנא מנ פלסטינ', indices: [2] });
+  });
+
+  it('is undefined when the blame is not clear', () => {
+    // half the words or more differ (or the answer is too short to tell)
+    expect(blameTypedWords('أنا معلم', ['أنا طالب'], 'ar')).toBeUndefined();
+    expect(blameTypedWords('هو من لبنان', ['أنا من فلسطين'], 'ar')).toBeUndefined();
+    expect(blameTypedWords('خطأ', ['أنا من فلسطين'], 'ar')).toBeUndefined();
+    // word order: two edits in three words
+    expect(blameTypedWords('من أنا فلسطين', ['أنا من فلسطين'], 'ar')).toBeUndefined();
+    // only an extra word: nothing of the answer is wrong
+    expect(blameTypedWords('أنا من فلسطين كمان', ['أنا من فلسطين'], 'ar')).toBeUndefined();
+    // a repeated word left out: either copy could be the missing one
+    expect(blameTypedWords('شوي كمان هون', ['شوي شوي كمان هون'], 'ar')).toBeUndefined();
+    // two equally near answers that blame different words
+    expect(blameTypedWords('أنا من لبنان', ['أنا من فلسطين', 'أنا من سوريا'], 'ar')).toBeUndefined();
+    expect(blameTypedWords('', ['أنا من فلسطين'], 'ar')).toBeUndefined();
+  });
+
+  it('does not blame a word typed within its typo tolerance', () => {
+    // فلسطيم is one edit from فلسطين (6 letters), so it counts as the same word: only مع for من is blamed
+    expect(blameTypedWords('أنا مع فلسطيم', ['أنا من فلسطين'], 'ar')).toEqual({ text: 'انا من فلسطين', indices: [1] });
   });
 });

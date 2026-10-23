@@ -497,7 +497,7 @@ function markExercise(
   outcomes: Record<ItemId, ItemOutcome>,
   whole: readonly ItemId[],
   texts: readonly string[],
-  result: Pick<CheckResult, 'verdict' | 'diff'>,
+  result: Pick<CheckResult, 'verdict' | 'diff' | 'missed' | 'blamed'>,
   ctx: AnswerContext,
   latency?: LatencyFlag,
   evidence: Evidence = 'recall',
@@ -505,7 +505,12 @@ function markExercise(
 ): Record<ItemId, ItemOutcome> {
   // A clean pass of a repetition kind proves nothing; `almost` (a pass only after a recognizer miss, a typo) still grades `hard`.
   if (evidence === 'repetition' && result.verdict === 'correct') return outcomes;
-  const credit = constituentCredit(texts, result, ctx, whole);
+  const blamed = constituentCredit(texts, result, ctx, whole);
+  // A typed answer's word blame (decision D2) never lands on an item a hint showed (ADR 0020 §5): it keeps `hard`.
+  const credit: ConstituentCredit =
+    result.blamed && revealed.size > 0
+      ? { ...blamed, wrong: blamed.wrong.filter((id) => !revealed.has(id)), weak: [...blamed.weak, ...blamed.wrong.filter((id) => revealed.has(id))] }
+      : blamed;
   let marked = markConstituents(markItems(outcomes, whole, result.verdict), credit);
   if (result.verdict !== 'correct') return marked;
   // ADR 0020 §5: an item a hint showed was not produced from memory: `hard`, no evidence, no latency.
@@ -589,7 +594,7 @@ function recordItems(
 // ---- learning signals (ADR 0018 §2-§3) ------------------------------------------------------------
 
 /** The items one answer marks wrong: its whole-text items when it is wrong, plus the sentence items the diff blames. */
-function blamedBy(whole: readonly ItemId[], texts: readonly string[], result: Pick<CheckResult, 'verdict' | 'diff'>, ctx: AnswerContext): ItemId[] {
+function blamedBy(whole: readonly ItemId[], texts: readonly string[], result: Pick<CheckResult, 'verdict' | 'diff' | 'missed' | 'blamed'>, ctx: AnswerContext): ItemId[] {
   const credit = constituentCredit(texts, result, ctx, whole);
   return [...new Set([...(result.verdict === 'wrong' ? whole : []), ...credit.wrong])];
 }

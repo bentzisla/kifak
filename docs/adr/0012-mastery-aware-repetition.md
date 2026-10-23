@@ -15,14 +15,16 @@ FSRS already measures "known really well": stability `S` (days until recall drop
 
 | How the item is met | S after the 1st / 2nd / 3rd / 4th / 6th graded review |
 |---|---|
-| exactly when due, tier 1 (0.95) | 7 / 20 / 48 / 107 / 434 days (reviews on days 1, 4, 12, 31, 163) |
-| exactly when due, tier 3 (0.90) | 7 / 32 / 118 / 373 / 2,612 (days 1, 8, 40, 158, 1572) |
+| exactly when due, tier 1 (0.95) | 14 / 36 / 84 / 179 / 671 days (reviews on days 3, 9, 24, 58, 273) |
+| exactly when due, tier 3 (0.90) | 14 / 57 / 196 / 587 / 3,760 (days 3, 17, 74, 270, 2415) |
 | every day inside lesson sentences (an everyday word) | 7 / 12 / 16 / 21 / 29 days; 33 days after 7 reviews, 44 after 10 |
 | every 3 days, tier 3 | 14 / 26 / 38 / 49 / 69 |
 | every day graded `easy` (fast answers) | 12 / 21 / 30 / 38 / 53 |
-| one lapse after 10 daily reviews | S falls from 44 to 2.5 and difficulty 2.0 → 7.4; S is back above 30 only after 6 more correct reviews (18 days) |
+| one lapse after 10 daily reviews | S falls from 44 to 2.5 and difficulty 2.0 → 7.3; S is back above 30 only after 6 more correct reviews (18 days) |
 
-So "stability ≥ 30 days and at least 3 graded reviews" is reached after a week of daily sentences, after 12 days of ideal spacing for an everyday word, after 40 days for an ordinary one, never after two answers, and a lapse undoes it for about six reviews.
+Rerun on 2026-10-23 after decision D1 (FSRS short-term steps off, `srs/fsrs.ts`): the first exposure now makes a card due in 3 days instead of 10 minutes, so the first graded review "when due" moved from day 1 to day 3 and the two "exactly when due" rows grew; the other rows did not change.
+
+So "stability ≥ 30 days and at least 3 graded reviews" is reached after a week of daily sentences, after 24 days of ideal spacing for an everyday word, after 74 days for an ordinary one, never after two answers, and a lapse undoes it for about six reviews.
 
 ## Decision
 
@@ -35,7 +37,7 @@ All rules are **pure functions in `packages/core`**, time passed in, determinist
    - `lapses < LEECH_LAPSES` (a leech, ADR 0008 §2, is never mastered); because a lapse resets stability to about 2.5 days, "no lapse in roughly the last six reviews" follows without storing history;
    - `retrievability(card, now) ≥ MASTERY_MIN_RETRIEVABILITY` (**0.9**) and `!isDue(card, now)`.
 
-   Mastery is a state *between* reviews: a mastered item that FSRS or the 60-day rule (ADR 0009 §1, `MAX_UNSEEN_DAYS`) makes due is by definition not mastered, so a well-known everyday word is still seen at its growing FSRS interval (12, 31, 74, 163 days for tier 1) and at least every 60 days, just never in between. Every rule below reads the same predicate, so the three places agree.
+   Mastery is a state *between* reviews: a mastered item that FSRS or the 60-day rule (ADR 0009 §1, `MAX_UNSEEN_DAYS`) makes due is by definition not mastered, so a well-known everyday word is still seen at its growing FSRS interval (24, 58, 130, 273 days for tier 1) and at least every 60 days, just never in between. Every rule below reads the same predicate, so the three places agree.
 
 2. **Neglect** (`packages/core/src/srs/neglect.ts`): `graded = reps − 1` (graded reviews after the first exposure); `neglectFactor = 1 + NEGLECT_BOOST × max(0, 1 − graded / WELL_TESTED_GRADES)` with `NEGLECT_BOOST = 2`, `WELL_TESTED_GRADES = 4`: an item never graded since its intro counts ×3, graded once ×2.5, twice ×2, three times ×1.5, four or more ×1. `neglectScore = w[tier] × (1 − R(now)) × neglectFactor`; `rankByNeglect` orders by it, ties by fewer graded reviews, then earlier due, then item id (the last two as `rankByPriority`, so equally neglected items keep today's order).
 
