@@ -22,6 +22,8 @@ Source: the teacher's Google Doc of lesson notes (8 tabs, lessons from 2025-08 t
 | `w.mabsoot` (u16) | | gloss מרוצה added | |
 | `c.tislam_iidak` (u25) | | gloss "for someone who prepared or served something" added | She uses it for a waiter or a cook too. |
 
+Audio (Ben, no Azure): every changed line got an ElevenLabs take he picked. Two lines were reworded because no spelling worked: u11.l5 Samira now says في كمان موعد يوم الأربعا الساعة خمسة (no pause after كمان), and the u21.l2 listen_select became هنّي كبار، وهو زغير. (وهنّي after a comma was always heard as vehinni).
+
 She also confirmed, with no change: الأسبوع الجاي, اللي فات, آخر الأسبوع (نهاية الأسبوع is literary), صحتين / صحة → على قلبك, يعطيك العافية → الله يعافيك (for anyone who did work for you), يسلمو alone as "thanks", ساعة = hour and clock, بعد الظهر, الظهر with ظ, سلامتك only to someone who is ill, ق as א in most of the country.
 
 Not changed: she writes ض as ד' / צ'; the course keeps צ' (docs/04 §4, Ben 2026-10-23). Her doc has two slips: אתה = إنتِ (should be إنتَ) and اليابان for اليونان.
