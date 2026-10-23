@@ -83,7 +83,7 @@ exercises:
         heTranslit: תְפַצַּ'לִי
   answer: 1
 - kind: tile_build
-  promptHe: רוצה קפה, סמירה? (פונים לאישה)
+  promptHe: רוצה קפה, סמירה?
   answer:
     ar: بدِّك قهوة يا سميرة؟
     heTranslit: בִּדִּכּ אַהְוֶה יַא סַמִירַה?

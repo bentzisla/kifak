@@ -1,7 +1,8 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AppText } from './AppText';
+import { FocusPressable } from './FocusRing';
 import { Icon, type IconName } from './Icon';
 import { useTheme } from './theme';
 import { space } from './tokens';
@@ -57,8 +58,8 @@ export function ListRow({ title, subtitle, icon, value, onPress, divider, testID
   );
   if (!onPress) return <View testID={testID}>{body}</View>;
   return (
-    <Pressable testID={testID} onPress={onPress} accessibilityRole="button" accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}>
+    <FocusPressable ringRadius={0} ringInset={-3} testID={testID} onPress={onPress} accessibilityRole="button" accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}>
       {body}
-    </Pressable>
+    </FocusPressable>
   );
 }

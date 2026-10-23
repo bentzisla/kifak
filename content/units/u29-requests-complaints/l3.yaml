@@ -150,8 +150,8 @@ exercises:
     text:
       ar: شكرا كتير! تصبحي على خير.
       heTranslit: שֻכְּרַן כְּתִיר! תִצְבְּחִי עַלַא ח'ֵיר.
-    userTask: speak
-    hintHe: הודו לה מאוד, ואחלו לה לילה טוב (מדברים עם אישה)
+    userTask: say
+    hintHe: 'תודה רבה! לילה טוב.'
   - speaker: samira
     text:
       ar: وإنتَ من أهلو! / وإنتِ من أهلو!

@@ -1,7 +1,8 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AppText } from './AppText';
+import { FocusPressable } from './FocusRing';
 import { useTheme } from './theme';
 import { elevation, radius, surfaceShadow } from './tokens';
 
@@ -44,8 +45,10 @@ export function SegmentedControl<T extends string | number | boolean | null>({
       {options.map((o) => {
         const selected = o.value === value;
         return (
-          <Pressable
+          <FocusPressable
             key={String(o.value)}
+            ringRadius={radius.sm}
+            ringInset={-1}
             testID={o.testID}
             accessibilityRole="radio"
             // The radio state as aria props: React Native Web drops `accessibilityState` here, and native reads both.
@@ -75,11 +78,12 @@ export function SegmentedControl<T extends string | number | boolean | null>({
             <AppText
               variant={selected ? 'heBodyStrong' : 'heBody'}
               color={selected ? (colorScheme === 'dark' ? 'onPrimaryFill' : 'primary') : 'textSecondary'}
+              maxFontSizeMultiplier={1.4}
               style={{ textAlign: 'center' }}
             >
               {o.label}
             </AppText>
-          </Pressable>
+          </FocusPressable>
         );
       })}
     </View>

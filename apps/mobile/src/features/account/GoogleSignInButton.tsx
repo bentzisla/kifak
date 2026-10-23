@@ -44,7 +44,8 @@ export function GoogleSignInButton({ onResult, loading = false, offline = false,
       disabled={busy}
       onPress={press}
       style={({ pressed }) => ({
-        height: 56,
+        minHeight: 56,
+        paddingVertical: theme.space.s2,
         borderRadius: 16,
         paddingHorizontal: theme.space.s5,
         flexDirection: 'row',
@@ -68,7 +69,7 @@ export function GoogleSignInButton({ onResult, loading = false, offline = false,
       ) : (
         <>
           <GoogleMark size={20} />
-          <AppText variant="heButton" color="primary">
+          <AppText variant="heButton" color="primary" maxFontSizeMultiplier={1.4}>
             {copy.google.cta}
           </AppText>
         </>

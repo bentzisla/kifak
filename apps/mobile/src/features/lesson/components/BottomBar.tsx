@@ -99,7 +99,7 @@ export function BarHost({ wrap, only, extraLinks }: { wrap?: (content: ReactNode
 export function BarLink({ label, onPress, testID }: { label: string; onPress: () => void; testID: string }) {
   return (
     <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={styles.link}>
-      <AppText variant="heSmall" color="primary">
+      <AppText variant="heSmall" color="primary" maxFontSizeMultiplier={1.4}>
         {label}
       </AppText>
     </Pressable>

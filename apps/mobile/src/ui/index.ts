@@ -20,6 +20,7 @@ export { SegmentedControl, type SegmentOption } from './SegmentedControl';
 export { StatRow, type Stat } from './StatRow';
 export { ProgressBar } from './ProgressBar';
 export { PillButton } from './PillButton';
+export { FocusPressable, FocusRing, useFocusRing } from './FocusRing';
 export { Screen } from './Screen';
 export { Tag } from './Tag';
 export { SheetGrabber } from './SheetGrabber';

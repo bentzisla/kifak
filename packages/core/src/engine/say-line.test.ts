@@ -10,7 +10,6 @@ import {
   finishSession,
   isFinished,
   isSayLine,
-  requeuesAfter,
   sayLineExercise,
   skipSpeakingFromHere,
   submit,
@@ -181,26 +180,24 @@ describe('item outcomes and the lesson summary', () => {
     expect(gradeOf(summary, 'w.katir')).toBe('hard');
   });
 
-  it('a wrong say line re-queues the dialogue at the end of the lesson; the lapse stays graded', () => {
+  it('a wrong say line does not re-queue the dialogue (ADR 0021 §3, amended 2026-10-23); the lapse stays graded', () => {
     const { first, retries, summary } = play({ kind: 'dont_know' });
     expect(first.result.verdict).toBe('wrong');
-    expect(first.state.queue).toEqual([{ slot: 0, attempt: 0 }, { slot: 0, attempt: 1 }]);
-    expect(first.state.completedGraded).toBe(0);
-    expect(retries).toBe(1);
+    expect(first.state.queue).toEqual([{ slot: 0, attempt: 0 }]);
+    expect(first.state.completedGraded).toBe(1);
+    expect(retries).toBe(0);
     expect(gradeOf(summary, 'c.shukran_katir')).toBe('again');
     expect(summary.accuracy).toBe(0);
   });
 
   it('a wrong select line is fixed in place: the dialogue is wrong but not re-queued', () => {
-    const e = dialogue(sayLine(), selectLine);
-    const result = checkAnswer(e, { kind: 'dialogue', lines: [stt('شكرا كتير'), { kind: 'choice', index: 1 }] }, ctx);
-    expect(result.verdict).toBe('wrong');
-    expect(requeuesAfter(e, result)).toBe(false);
-    const missed = checkAnswer(e, { kind: 'dialogue', lines: [stt('بيت'), { kind: 'choice', index: 0 }] }, ctx);
-    expect(requeuesAfter(e, missed)).toBe(true);
-    // Every other kind keeps its rule.
-    expect(requeuesAfter({ kind: 'type_ar', promptHe: 'x', answers: ['أنا'] }, { verdict: 'wrong' })).toBe(true);
-    expect(requeuesAfter({ kind: 'match_pairs', pairs: [] }, { verdict: 'wrong' })).toBe(false);
+    const { first, retries } = play(stt('شكرا كتير'), open, [sayLine(), selectLine]);
+    expect(first.result.verdict).toBe('correct');
+    expect(retries).toBe(0);
+    const lesson = lessonOf([dialogue(sayLine(), selectLine)]);
+    const wrong = submit(createSession(lesson, open, {}), { kind: 'dialogue', lines: [stt('شكرا كتير'), { kind: 'choice', index: 1 }] }, ctx);
+    expect(wrong.result.verdict).toBe('wrong');
+    expect(wrong.state.queue).toEqual([{ slot: 0, attempt: 0 }]);
   });
 
   it('a hint taken on the hintHe grades the items it showed hard (ADR 0020 §5)', () => {
@@ -234,10 +231,10 @@ describe('speaking off (ADR 0021 §2 step 4)', () => {
     expect(gradeOf(summary, 'c.shukran_katir')).toBe('good');
   });
 
-  it('a wrong typed line is again and re-queues the dialogue', () => {
+  it('a wrong typed line is again and does not re-queue the dialogue', () => {
     const { summary, retries } = play(typed('بيت'), mute, [sayLine()]);
     expect(gradeOf(summary, 'c.shukran_katir')).toBe('again');
-    expect(retries).toBe(1);
+    expect(retries).toBe(0);
   });
 
   it('skipSpeakingFromHere keeps a dialogue with a say line', () => {

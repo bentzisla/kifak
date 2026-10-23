@@ -14,6 +14,8 @@ Onboarding ─▶ Tabs:
 Lesson Player (מסך מלא, מודאלי) ─▶ Lesson Complete
 ```
 
+**מפרטי מסכים** ([screens/](screens/)): [onboarding](screens/onboarding.md) · [learn-path](screens/learn-path.md) · [lesson-player](screens/lesson-player.md) · [story-player](screens/story-player.md) · [lesson-complete](screens/lesson-complete.md) · [practice](screens/practice.md) · [words](screens/words.md) · [friends](screens/friends.md) · [add-friend](screens/add-friend.md) · [friend-profile](screens/friend-profile.md) · [profile](screens/profile.md) · [account](screens/account.md) · [offline-storage](screens/offline-storage.md) · [problem-sheet](screens/problem-sheet.md) · [whats-new](screens/whats-new.md) · [init-error](screens/init-error.md).
+
 ## 2. Onboarding (v1) — יעד: משתמש אומר את המילה הראשונה שלו בערבית כבר בשיעור הראשון
 ארבעה מסכים עם נקודות שלב (`apps/mobile/src/features/onboarding/OnboardingScreen.tsx`):
 1. פתיחה: "יאללה, בואו נדבר ערבית", ושדה שם (לא חובה).
