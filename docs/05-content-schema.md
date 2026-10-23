@@ -85,7 +85,7 @@ interface Unit {               // content/units/<dir>/unit.yaml
 interface Lesson {             // content/units/<dir>/<key>.yaml
   id: string;                  // "u01.l1" = `<unit id>.<file key>` (validator error otherwise)
   type: "intro" | "frame" | "listening" | "grammar" | "real_life" | "story";
-  titleHe?: string;            // short Hebrew name on Learn, 2–4 words, ≤ 24 characters, no "!" (missing = validator warning; older apps ignore it)
+  titleHe?: string;            // short Hebrew name on Learn, 2–4 words, ≤ 24 characters, no "!" (missing = validator warning in u01–u24, error from u25 on; older apps ignore it)
   newItems: ItemId[];          // ≤ 7
   reviewItems: ItemId[];
   exercises: Exercise[];       // 12–16 (real_life 8–16; story: the exact list in §3, ADR 0014 §2); app may inject SRS reviews at runtime
