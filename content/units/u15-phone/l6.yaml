@@ -77,7 +77,7 @@ exercises:
       - speaker: samira
         text:
           ar: لأ، ما بسمعك. في دوشة!
-          heTranslit: לַאא, מַא בִּסְמַעַכּ. פִי דּוֹשַה!
+          heTranslit: לַאא, מַא בִּסְמַעַכּ. פִי דּוֹשֶה!
         phrases:
           - ar: لأ، ما بسمعك.
             he: לא, אני לא שומעת אותך.

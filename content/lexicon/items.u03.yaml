@@ -456,7 +456,7 @@ items:
   tags:
   - u03
   reviewStatus: draft
-# TODO(native): العفو as reply to شكرا — natural in Palestinian, or prefer ولا يهمّك / تكرم?
+# Native 2026-10-23 (Ben's teacher): reply to شكرا is عفوًا or هلا; العفو stays (two earlier reviewers: natural, neutral).
 - id: c.el_afu
   kind: chunk
   importance: 1
@@ -466,6 +466,13 @@ items:
   he:
   - על לא דבר
   pos: phrase
+  hearAlso:
+  - ar: عفوا
+    heTranslit: עַפְוַן
+    region: בכל מקום
+  - ar: هلا
+    heTranslit: הַלַא
+    region: קליל, בין חברים
   audio:
   - voiceId: samira
     file: c.el_afu.samira.m4a

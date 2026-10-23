@@ -1,4 +1,4 @@
-# TODO(native): كيف بتقول/بتقولي ___ بالعربي؟ — natural, or شو بتقول / كيف بقولو ___ (spec §11 q6)?
+# Native 2026-10-23 (Ben's teacher): كيف بقولو ___ بالعربي؟ (impersonal, one form) replaces بتقول/بتقولي (spec §11 q6).
 # Note: the dialogue uses هون (U05) and اسمو / اسمها (U07) as plain text, as written in the unit spec; they are not referenced as lexicon items here.
 id: u08.l5
 type: real_life
@@ -39,7 +39,7 @@ exercises:
   - 'מתי אומרים ___?'
   - 'למה אומרים ___?'
   answer: 0
-  explainHe: 'כִּיף בְּתְאוּל(י) ___ בִּלְעַרַבִּי? במקום ___ אומרים את המילה שרוצים לדעת. בְּתְאוּל פונים לגבר, בְּתְאוּלִי פונים לאישה.'
+  explainHe: 'כִּיף בִּאוּלוּ ___ בִּלְעַרַבִּי? במקום ___ אומרים את המילה שרוצים לדעת. בִּאוּלוּ = "אומרים", כמו בעברית, ולכן זה אותו משפט מול גבר ומול אישה.'
 - kind: listen_select
   prompt: c.ma_fhimt
   options:
@@ -51,8 +51,8 @@ exercises:
 - kind: what_would_you_say
   situationHe: '{אתה|את} רוצה לשאול את סמירה איך אומרים מילה בערבית.'
   options:
-  - ar: كيف بتقولي ___ بالعربي؟
-    heTranslit: כִּיף בְּתְאוּלִי ___ בִּלְעַרַבִּי?
+  - ar: كيف بقولو ___ بالعربي؟
+    heTranslit: כִּיף בִּאוּלוּ ___ בִּלְעַרַבִּי?
   - ar: شو يعني ___؟
     heTranslit: שוּ יַעְנִי ___?
   - ar: ليش ___؟
@@ -60,7 +60,7 @@ exercises:
   - ar: مع مين ___؟
     heTranslit: מַע מִין ___?
   answer: 0
-  explainHe: 'סמירה היא אישה, ולכן בתוך המשפט הפועל מקבל ـي: بتقولي. כך שואלים כל אישה "איך אומרים".'
+  explainHe: 'كيف بقولو = "איך אומרים". זה משפט כללי, אז שואלים כך גם את סמירה וגם כל אחד אחר.'
 - kind: tile_build
   promptHe: שלום סמירה! מה נשמע?
   answer:

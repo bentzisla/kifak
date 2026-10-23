@@ -83,7 +83,7 @@ exercises:
     heTranslit: רַח אַגִ'י יוֹם אִלְג'ֻמְעַה
   distractors:
   - السبت
-  - الحد
+  - الأحد
   - مبارح
 - kind: tile_build
   promptHe: שעתיים? לא, בשלוש

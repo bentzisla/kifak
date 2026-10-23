@@ -369,6 +369,12 @@ items:
   he:
   - בשר
   pos: noun
+  acceptedVariants:
+  - لحمة
+  hearAlso:
+  - ar: لحمة
+    heTranslit: לַחְמֶה
+    region: נפוץ מאוד בדיבור
   audio: []
   introducedIn: u09.l3
   tags:

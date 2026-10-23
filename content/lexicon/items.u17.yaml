@@ -362,14 +362,20 @@ items:
   kind: word
   importance: 3
   text:
-    ar: هم
-    heTranslit: הֻמֶּה
+    ar: هنّي
+    heTranslit: הֻנִּי
   he:
   - הם
   pos: pron
   msaContrast:
     ar: همْ
     note: ספרותי, עם יחסה
+  acceptedVariants:
+  - هم
+  hearAlso:
+  - ar: هم
+    heTranslit: הֻמֶּה
+    region: בחלק מהמקומות
   audio: []
   introducedIn: u17.l3
   tags:
