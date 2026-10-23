@@ -71,6 +71,15 @@ exercises:
   target:
     ar: البحر أحلى من الشغل.
     heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+- kind: listen_select
+  prompt:
+    ar: البحر أحلى من الشغل.
+    heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+  options:
+    - הצבע שלו אדום
+    - הדירה קרובה לים
+    - הים יפה יותר מהעבודה
+  answer: 2
 - kind: say_he_to_ar
   promptHe: הצבע שלו אדום
   target:

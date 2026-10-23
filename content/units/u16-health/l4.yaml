@@ -93,15 +93,12 @@ exercises:
   - برد
   - راس
   - بطن
-- kind: tile_build
-  promptHe: יש לי צינון
-  answer:
+- kind: listen_type
+  audio:
     ar: عندي برد
     heTranslit: עִנְדִי בַּרְד
-  distractors:
-  - سخونة
-  - راس
-  - عين
+  answers:
+    - عندي برد
 - kind: tile_build
   promptHe: יש לי תור אצל הרופא
   answer:

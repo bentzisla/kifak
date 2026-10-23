@@ -161,6 +161,16 @@ exercises:
   target:
     ar: عندي موعد عند الدكتور
     heTranslit: עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹר
+- kind: listen_select
+  prompt:
+    ar: عندي موعد عند الدكتور
+    heTranslit: עִנְדִי מַוְעֵד עִנְד אִדֹּכְּתוֹר
+  options:
+    - אני רוצה לראות רופא
+    - יש לי תור אצל הרופא
+    - אני רוצה לנוח
+    - אני אבוא מחר
+  answer: 1
 - kind: tile_build
   promptHe: "{אמור|אמרי} ש{אתה|את} רוצה לנוח."
   answer:

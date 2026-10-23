@@ -121,22 +121,14 @@ exercises:
   target:
     ar: أنا من القدس
     heTranslit: אַנַא מִן אִלְאֻדְס
-- kind: tile_build
-  promptHe: אני מורה
-  answer:
-    ar: أنا معلّم / أنا معلّمة
-    heTranslit: אַנַא מְעַלֵּם / אַנַא מְעַלֵּמֶה
-    byGender:
-      m:
-        ar: أنا معلّم
-        heTranslit: אַנַא מְעַלֵּם
-      f:
-        ar: أنا معلّمة
-        heTranslit: אַנַא מְעַלֵּמֶה
-  distractors:
-  - من
-  - طالب
-  - كمان
+- kind: listen_select
+  prompt: w.muallim
+  options:
+    - מהנדס / מהנדסת
+    - מורה
+    - אח / אחות (סיעוד)
+    - סטודנט / סטודנטית
+  answer: 1
 - kind: tile_build
   promptHe: אני {מהנדס|מהנדסת} מתל אביב
   answer:

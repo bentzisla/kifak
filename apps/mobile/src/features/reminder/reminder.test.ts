@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSerialQueue, parseTime, planReminders, REMINDER_DAYS, studiedToday } from './reminderLogic';
+import { createSerialQueue, parseTime, planReminders, REMINDER_DAYS, REMINDER_TIMES, reminderPrefsAfterAsk, studiedToday } from './reminderLogic';
 
 describe('parseTime', () => {
   it('reads HH:MM', () => {
@@ -92,5 +92,20 @@ describe('studiedToday', () => {
   it("is false for yesterday's streak day and no XP", () => {
     expect(studiedToday({ todayXp: 0, streak: { lastDay: '2026-10-15' } }, '2026-10-16')).toBe(false);
     expect(studiedToday({ todayXp: 0, streak: { lastDay: null } }, '2026-10-16')).toBe(false);
+  });
+});
+
+describe('reminderPrefsAfterAsk (onboarding)', () => {
+  it('turns the reminder on when it was scheduled', () => {
+    expect(reminderPrefsAfterAsk(true, false, '18:00')).toEqual({ reminderEnabled: true, reminderTime: '18:00' });
+  });
+  it('leaves it off when the device refused or scheduling failed', () => {
+    expect(reminderPrefsAfterAsk(false, false, '20:00')).toEqual({ reminderEnabled: false, reminderTime: '20:00' });
+  });
+  it('records the wish on web, where nothing can be scheduled', () => {
+    expect(reminderPrefsAfterAsk(false, true, '08:00')).toEqual({ reminderEnabled: true, reminderTime: '08:00' });
+  });
+  it('offers the default time among the choices', () => {
+    expect(REMINDER_TIMES).toContain('20:00');
   });
 });

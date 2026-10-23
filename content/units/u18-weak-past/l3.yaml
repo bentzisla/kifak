@@ -103,18 +103,16 @@ exercises:
   target:
     ar: هو راح على الشغل
     heTranslit: הֻוֶּה רַאח עַלַא אִשֻּׁע'וֹל
-- kind: translate_select
-  promptHe: אני ראיתי את האוטובוס
-  options:
-  - ar: أنا شفت الباص
+- kind: listen_select
+  prompt:
+    ar: أنا شفت الباص
     heTranslit: אַנַא שֻפְת אִלְבַּאס
-  - ar: جودي شافت السوق
-    heTranslit: ג'וּדִי שַאפַת אִסּוּא
-  - ar: هو شاف الباص
-    heTranslit: הֻוֶּה שַאף אִלְבַּאס
-  - ar: هنّي شافوا السوق
-    heTranslit: הֻנִּי שַאפוּ אִסּוּא
-  answer: 0
+  options:
+    - ג'ודי ראתה את השוק
+    - אני ראיתי את האוטובוס
+    - הוא ראה את האוטובוס
+    - הם ראו את השוק
+  answer: 1
 - kind: type_translit
   prompt:
     ar: شفت

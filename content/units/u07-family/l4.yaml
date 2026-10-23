@@ -78,6 +78,16 @@ exercises:
       - 'אַח''וּה'
       - 'אחוה'
       - 'אחוו'
+  - kind: listen_select
+    prompt:
+      ar: هاي أختو
+      heTranslit: הַאי אֻח'ְתוֹ
+    options:
+      - זה אחיה
+      - זאת אחותו
+      - שמו סאמר
+      - זאת סבתי
+    answer: 1
   - kind: tile_build
     promptHe: שמו סאמר
     answer:

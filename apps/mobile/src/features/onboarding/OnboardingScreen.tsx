@@ -1,15 +1,20 @@
 import { heG } from "@app/core";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { ScrollView, TextInput, View } from "react-native";
+import { Platform, ScrollView, TextInput, View } from "react-native";
 
-import { appVersion, useAppStore, type UserPrefs } from "@/data";
+import { appVersion, defaultPrefs, useAppStore, type UserPrefs } from "@/data";
 import { AppText, Button, Screen, useTheme } from "@/ui";
 import { CharacterArt } from "@/features/characters/CharacterArt";
+import { scheduleDailyReminder } from "@/features/reminder/reminder";
+import { REMINDER_TIMES, reminderPrefsAfterAsk } from "@/features/reminder/reminderLogic";
 
 import { Choice } from "./Choice";
 
-/** Section 0 has no content yet, so the first lesson is u01.l1 either way. */
+/**
+ * Section 0 has no content yet, so the first lesson is u01.l1 and the "how much Arabic do you read?" step is left out:
+ * it would change nothing. It returns with Section 0 (the `includeSection0` pref and `buildPath` param are kept).
+ */
 const FIRST_LESSON_ID = "u01.l1";
 const GOALS: { minutes: UserPrefs["dailyGoalMinutes"]; label: string }[] = [
   { minutes: 5, label: "קליל" },
@@ -18,6 +23,13 @@ const GOALS: { minutes: UserPrefs["dailyGoalMinutes"]; label: string }[] = [
   { minutes: 20, label: "אינטנסיבי" },
 ];
 const STEP_COUNT = 4;
+const TIME_NOTES: Record<string, string> = {
+  "08:00": "בוקר",
+  "13:00": "צהריים",
+  "18:00": "אחר הצהריים",
+  "20:00": "ערב",
+  "22:00": "לילה",
+};
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -27,27 +39,40 @@ export default function OnboardingScreen() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"m" | "f" | null>(null);
-  const [zero, setZero] = useState<boolean | null>(null);
   const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(10);
+  const [reminderTime, setReminderTime] = useState(defaultPrefs.reminderTime);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const canNext =
-    step === 1 ? gender !== null : step === 2 ? zero !== null : true;
+  const canNext = step === 1 ? gender !== null : true;
   const last = step === STEP_COUNT - 1;
-  // Step 2 comes after the gender step, so the learner's gender is known; fall back to a neutral phrasing otherwise.
+  // The reminder step comes after the gender step, so the learner's gender is known.
   const g = (text: string) => heG(text, gender ?? "m");
 
-  const finish = async () => {
+  const finish = async (withReminder: boolean) => {
     if (busy) return;
     setBusy(true);
     setFailed(false);
     try {
       const trimmed = name.trim();
+      let reminder: Partial<UserPrefs> = {};
+      if (withReminder) {
+        // Asks for notification permission on a device. A refusal or an error only leaves the reminder off:
+        // onboarding finishes either way (and on web nothing can be scheduled).
+        let scheduled = false;
+        try {
+          scheduled = await scheduleDailyReminder(reminderTime);
+        } catch {
+          scheduled = false;
+        }
+        reminder = reminderPrefsAfterAsk(scheduled, Platform.OS === "web", reminderTime);
+      }
       await completeOnboarding({
+        ...reminder,
         name: trimmed.length > 0 ? trimmed : undefined,
         addressGender: gender ?? "m",
-        includeSection0: zero ?? true,
+        // No level step until Section 0 has content; the pref stays so it can come back.
+        includeSection0: false,
         dailyGoalMinutes: goal,
         // A brand-new install has nothing "new" to see yet.
         lastSeenVersion: appVersion,
@@ -64,7 +89,7 @@ export default function OnboardingScreen() {
     }
   };
 
-  const next = () => (last ? void finish() : setStep((s) => s + 1));
+  const next = () => (last ? void finish(true) : setStep((s) => s + 1));
 
   return (
     <Screen>
@@ -144,43 +169,37 @@ export default function OnboardingScreen() {
 
         {step === 2 && (
           <View style={{ gap: theme.space.s4 }}>
-            <AppText variant="heH1">
-              {gender ? g("כמה ערבית {אתה קורא|את קוראת}?") : "כמה ערבית יוצא לך לקרוא?"}
-            </AppText>
+            <AppText variant="heH1">כמה זמן ביום?</AppText>
             <AppText color="textSecondary">
-              נתחיל מהמקום שמתאים לך. אפשר תמיד לחזור על שיעורים.
+              יעד קטן שמצליחים לעמוד בו עדיף על יעד גדול. אפשר לשנות אחר כך.
             </AppText>
-            <Choice
-              testID="start-zero"
-              title={g("{מתחיל|מתחילה} מאפס")}
-              subtitle="נתחיל מהצלילים והאותיות"
-              selected={zero === true}
-              onPress={() => setZero(true)}
-            />
-            <Choice
-              testID="start-letters"
-              title={g("{כבר קורא|כבר קוראת} אותיות")}
-              subtitle="נדלג על הכרת האותיות"
-              selected={zero === false}
-              onPress={() => setZero(false)}
-            />
+            {GOALS.map((o) => (
+              <Choice
+                key={o.minutes}
+                testID={`goal-${o.minutes}`}
+                title={`${o.minutes} דקות ביום`}
+                subtitle={o.label}
+                selected={goal === o.minutes}
+                onPress={() => setGoal(o.minutes)}
+              />
+            ))}
           </View>
         )}
 
         {step === 3 && (
           <View style={{ gap: theme.space.s4 }}>
-            <AppText variant="heH1">כמה זמן ביום?</AppText>
+            <AppText variant="heH1">רוצה שנזכיר לך לתרגל כל יום?</AppText>
             <AppText color="textSecondary">
-              יעד קטן שמצליחים לעמוד בו עדיף על יעד גדול. אפשר לשנות אחר כך.
+              {g("{בחר|בחרי} שעה, ונשלח תזכורת קצרה פעם ביום. אפשר לשנות או לכבות בכל רגע בהגדרות.")}
             </AppText>
-            {GOALS.map((g) => (
+            {REMINDER_TIMES.map((t) => (
               <Choice
-                key={g.minutes}
-                testID={`goal-${g.minutes}`}
-                title={`${g.minutes} דקות ביום`}
-                subtitle={g.label}
-                selected={goal === g.minutes}
-                onPress={() => setGoal(g.minutes)}
+                key={t}
+                testID={`reminder-${t.replace(":", "")}`}
+                title={t}
+                subtitle={TIME_NOTES[t]}
+                selected={reminderTime === t}
+                onPress={() => setReminderTime(t)}
               />
             ))}
           </View>
@@ -196,12 +215,22 @@ export default function OnboardingScreen() {
         )}
         <Button
           testID="onb-next"
-          title={last ? "התחלה" : "המשך"}
+          title={last ? "יוצאים לדרך" : "המשך"}
           onPress={next}
           disabled={!canNext}
           loading={busy}
           fullWidth
         />
+        {last && (
+          <Button
+            testID="onb-skip-reminder"
+            title="לא עכשיו"
+            variant="secondary"
+            onPress={() => void finish(false)}
+            disabled={busy}
+            fullWidth
+          />
+        )}
         {step > 0 && (
           <Button
             testID="onb-back"

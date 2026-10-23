@@ -363,6 +363,17 @@ for (const [label, value] of [['missing', undefined], ['empty', ''], ['blank', '
     r.json.errors.some((e) => /exercises\[\d+\]\.meaningHe$/.test(e.path)), JSON.stringify(r.json && r.json.errors.slice(0, 2)));
 }
 
+console.log('a lesson with no listening exercise (warning, I26)');
+const noListenWarn = (r) => r.json.warnings.filter((w) => /no listening exercise/.test(w.message));
+check('the valid fixture has a listening exercise in every lesson: no warning', noListenWarn(v).length === 0, JSON.stringify(noListenWarn(v)));
+const noListen = mutated((edit) => edit(L1, (d) => { d.exercises = d.exercises.map((e) => {
+  if (e.kind === 'listen_select') return { ...e, kind: 'read_select' };
+  if (e.kind === 'listen_type') return { kind: 'type_ar', promptHe: 'שלום', answers: e.answers };
+  return e;
+}); }));
+check('a lesson without listen_select or listen_type warns (exit stays 0)', noListen.code === 0 && noListenWarn(noListen).length === 1 &&
+  noListenWarn(noListen).every((w) => w.path === 'exercises'), JSON.stringify([noListen.code, noListen.json && noListen.json.errors.slice(0, 2), noListenWarn(noListen)]));
+
 console.log('read_select/listen_select: fragment options for a multi-sentence prompt (warning)');
 const TWO = { ar: 'سلامتك. روحي عند الدكتور', heTranslit: 'סַלַאמְתַכּ. רוּחִי עִנְד אִדֹּכְּתוֹר' };
 const fragWarn = (r) => r.json.warnings.filter((w) => /each option should translate the whole prompt/.test(w.message));

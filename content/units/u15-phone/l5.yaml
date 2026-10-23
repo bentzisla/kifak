@@ -153,6 +153,15 @@ exercises:
   target:
     ar: الخطّ مشغول.
     heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
+- kind: listen_select
+  prompt:
+    ar: الخطّ مشغول.
+    heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
+  options:
+    - שלח לי את המספר (פונים לגבר)
+    - אני אבוא בשלוש
+    - הקו תפוס
+  answer: 2
 - kind: tile_build
   promptHe: "{בקש|בקשי} מכרים (גבר) לראות את התמונה."
   answer:
