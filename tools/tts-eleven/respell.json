@@ -290,8 +290,8 @@
  {
   "ar": "دوشة",
   "heTranslit": "דּוֹשֶה",
-  "send": "دوْشِهْ",
-  "note": "noise, dōshe. Plain دوشِهْ (--imala) is read as dusha; دوْشِهْ accepted, دَوْشِهْ and دوشِه not chosen (u15.l5, 2026-10-23)."
+  "send": "دوشِة",
+  "note": "noise, dōshe. Plain دوشِهْ (--imala) is read as dusha; دوْشِهْ accepted, دَوْشِهْ and دوشِه not chosen (u15.l5, 2026-10-23). u29 (2026-10-23): دوْشِهْ marked bad; دوشِة accepted."
  },
  {
   "ar": "عنّا",
@@ -364,5 +364,65 @@
   "heTranslit": "אַגִ'י",
   "send": "أَجِي",
   "note": "I come (subjunctive); plain marked bad (u27, 2026-10-23)."
+ },
+ {
+  "ar": "يهمِّك",
+  "heTranslit": "יְהִמִּכּ",
+  "send": "يْهِمِّك",
+  "note": "in ولا يهمِّك (f); plain marked bad (u28, 2026-10-23)."
+ },
+ {
+  "ar": "مقتنع",
+  "heTranslit": "מִאְתִנֵע",
+  "send": "مِءْتِنِع",
+  "note": "convinced (m); --qaf made مأتنع (u28, 2026-10-23)."
+ },
+ {
+  "ar": "مقتنعة",
+  "heTranslit": "מִאְתִנְעַה",
+  "send": "مِءْتِنْعَة",
+  "note": "convinced (f); --qaf made مأتنعة (u28, 2026-10-23)."
+ },
+ {
+  "ar": "اتّفقنا",
+  "heTranslit": "אִתַּפַאְנַא",
+  "send": "إتَّفَءْنا",
+  "note": "we agreed; --qaf made اتّفأنا (u28, 2026-10-23)."
+ },
+ {
+  "ar": "بعتذر",
+  "heTranslit": "בַּעְתַזֵר",
+  "send": "بَعْتَزِر",
+  "note": "I apologise; ذ was said th, the course says z (u29, 2026-10-23)."
+ },
+ {
+  "ar": "قصدي",
+  "heTranslit": "אַצְדִי",
+  "send": "أَصْدِي",
+  "note": "in مش قصدي; --qaf (أصدي) marked bad (u29, 2026-10-23)."
+ },
+ {
+  "ar": "آسفة",
+  "heTranslit": "אַסְפֶה",
+  "send": "أَسْفِهْ",
+  "note": "sorry (f); --imala (آسفِهْ) gave aasife (u29, 2026-10-23)."
+ },
+ {
+  "ar": "معقول",
+  "heTranslit": "מַעְאוּל",
+  "send": "مَعْءول",
+  "note": "in مش معقول; --qaf (معأول) gave maʕʔūʔl (u29, 2026-10-23). مَعْأُول also accepted."
+ },
+ {
+  "ar": "إذا",
+  "heTranslit": "אִזַא",
+  "send": "إِزا",
+  "note": "if; ذ was said th, the course says z (u29, 2026-10-23)."
+ },
+ {
+  "ar": "صحّتين",
+  "heTranslit": "צַחְתֵין",
+  "send": "صَحْتين",
+  "note": "bon appetit; plain gave ṣaḥatēn (u29, 2026-10-23)."
  }
 ]

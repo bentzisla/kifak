@@ -6,6 +6,21 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.64',
+    date: '2026-10-23',
+    items: [
+      'יחידה חדשה: בקשות ותלונות בנימוס. {ar:ممكن تساعدني؟}, {ar:في مشكلة}, {ar:مش معقول!}, {ar:بعتذر}, {ar:معلش}, ואיך מבקשים בנימוס יותר ויותר. סיפור על האינטרנט שנפל בבית הקפה של אבו סמיר',
+    ],
+  },
+  {
+    version: '1.9.63',
+    date: '2026-10-23',
+    items: [
+      'יחידה חדשה: דעה, הסכמה ואי-הסכמה. {ar:بفكّر إنّو}, {ar:شو رأيك؟}, {ar:معك حق}, {ar:مش متأكّد}, {ar:بالعكس}, ואיך מתווכחים בנימוס. סיפור על ויכוח משפחתי לקראת חתונה',
+      'פנייה לאישה נשמעת עכשיו כמו בדיבור: {ar:معِك} (מַעִכּ), {ar:رأيِك} (רַאְיִכּ), ולא כמו בספרותית',
+    ],
+  },
+  {
     version: '1.9.62',
     date: '2026-10-23',
     items: [

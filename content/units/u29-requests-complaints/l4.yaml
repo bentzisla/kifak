@@ -1,0 +1,149 @@
+id: u29.l4
+type: grammar
+newItems:
+- g.mumkin_verb
+- c.mish_ma3ool
+- c.saarli_sa3a_bastanna
+- w.shob
+- w.daruuri
+- c.iza_biddak
+reviewItems:
+- c.sakker
+- c.iftah
+- c.ihki_shway_shway
+- w.shubbak
+- w.bab
+- c.btiqdar
+- f.baqdar_X
+- c.law_samaht
+- c.ma_bsir
+- w.hek
+- w.sa3a
+- w.mukayyef
+- c.mumkin_tsa3edni
+- c.bi3tazer
+- c.ma3lesh
+- c.ma3ak_ha2
+exercises:
+- kind: intro_card
+  item: g.mumkin_verb
+- kind: grammar_tip
+- kind: listen_select
+  prompt:
+    ar: ممكن تفتح الشبّاك؟
+    heTranslit: מֻמְכִּן תִפְתַח אִשֻּׁבַּאכּ?
+  options:
+  - תפתח את החלון!
+  - אני יכול לפתוח את החלון.
+  - תוכל לפתוח את החלון?
+  - אפשר לסגור את החלון?
+  answer: 2
+- kind: tile_build
+  promptHe: תוכלי לדבר לאט? (מדברים עם אישה)
+  answer:
+    ar: ممكن تحكي شوي شوي؟
+    heTranslit: מֻמְכִּן תִחְכִּי שְוַיּ שְוַיּ?
+  distractors:
+  - بتحكي
+  - احكي
+  explainHe: "אחרי {ar:ممكن} בא הפועל בלי {ar:ب}: {ar:تحكي} ולא {ar:بتحكي}."
+- kind: fill_gap
+  sentence:
+    ar: لو سمحت، ممكن تسكّر الباب؟
+    heTranslit: לַו סַמַחְתּ, מֻמְכִּן תְסַכֵּר אִלְבַּאבּ?
+  gapIndex: 3
+  options:
+  - سكّر
+  - تسكّر
+  - تفتح
+  answer: 1
+  meaningHe: סליחה, תוכל לסגור את הדלת?
+  explainHe: "{ar:سكّر} הוא ציווי ישיר. אחרי {ar:ممكن} אומרים {ar:تسكّر}."
+- kind: intro_card
+  item: c.mish_ma3ool
+- kind: intro_card
+  item: c.saarli_sa3a_bastanna
+- kind: intro_card
+  item: w.shob
+- kind: tip_card
+  titleHe: מתלוננים בלי לריב
+  bodyHe: |-
+    תלונה טובה היא עובדה, ואחריה בקשה מנומסת:
+    - {ar:صارلي ساعة بستنّى} = אני מחכה כבר שעה
+    - {ar:مش معقول!} = לא ייאמן! (על המצב, לא על האדם)
+    - {ar:ما بصير هيك} = זה לא בסדר ככה
+    ואז מבקשים: {ar:ممكن تساعدني، لو سمحت؟}
+  examples:
+  - ar: مش معقول! صارلي ساعة بستنّى.
+    heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא.
+  - ar: ما بصير هيك.
+    heTranslit: מַא בְּצִיר הֵיכּ.
+- kind: what_would_you_say
+  situationHe: "{אתה מחכה|את מחכה} במרפאה כבר שעה. {אתה רוצה|את רוצה} להתלונן בנימוס לפקיד. מה {תגיד|תגידי} לו?"
+  options:
+  - ar: سكّر الباب.
+    heTranslit: סַכֵּר אִלְבַּאבּ.
+  - ar: معلش، ولا يهمّك.
+    heTranslit: מַעְלֵש, וַלַא יְהִמַּכּ.
+  - ar: صارلي ساعة بستنّى. ممكن تساعدني، لو سمحت؟
+    heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא. מֻמְכִּן תְסַאעִדְנִי, לַו סַמַחְתּ?
+  answer: 2
+  explainHe: קודם אומרים את העובדה, ואחר כך מבקשים בנימוס עם {ar:ممكن} ו-{ar:لو سمحت}.
+- kind: intro_card
+  item: w.daruuri
+- kind: intro_card
+  item: c.iza_biddak
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مش معقول!
+      heTranslit: מִש מַעְאוּל!
+    he: לא ייאמן!
+  - ar:
+      ar: شوب
+      heTranslit: שוֹבּ
+    he: חום (מזג אוויר)
+  - ar:
+      ar: ضروري
+      heTranslit: צַ'רוּרִי
+    he: דחוף
+  - ar:
+      ar: إذا بدّك
+      heTranslit: אִזַא בִּדַּכּ
+    he: אם אתה רוצה
+  - ar:
+      ar: صارلي ساعة بستنّى
+      heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא
+    he: אני מחכה כבר שעה
+- kind: say_he_to_ar
+  promptHe: דבר לאט! (פנייה ישירה לגבר)
+  target:
+    ar: احكي شوي شوي.
+    heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+- kind: say_he_to_ar
+  promptHe: תוכל לסגור את החלון, בבקשה? (מדברים עם גבר)
+  target:
+    ar: ممكن تسكّر الشبّاك، لو سمحت؟
+    heTranslit: מֻמְכִּן תְסַכֵּר אִשֻּׁבַּאכּ, לַו סַמַחְתּ?
+  alsoAccept:
+  - ar: لو سمحت، ممكن تسكّر الشبّاك؟
+    heTranslit: לַו סַמַחְתּ, מֻמְכִּן תְסַכֵּר אִשֻּׁבַּאכּ?
+- kind: say_he_to_ar
+  promptHe: לא ייאמן! אני מחכה כבר שעה.
+  target:
+    ar: مش معقول! صارلي ساعة بستنّى.
+    heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא.
+- kind: speak_respond
+  questionAudio:
+    ar: شوب كتير هون!
+    heTranslit: שוֹבּ כְּתִיר הוֹן!
+  expected:
+  - ar: معك حق! ممكن تفتح الشبّاك، لو سمحت؟
+    heTranslit: מַעַכּ חַא! מֻמְכִּן תִפְתַח אִשֻּׁבַּאכּ, לַו סַמַחְתּ?
+  - ar: آه، معك حق! ممكن تفتح الشبّاك؟
+    heTranslit: אַהּ, מַעַכּ חַא! מֻמְכִּן תִפְתַח אִשֻּׁבַּאכּ?
+  - ar: معك حق. بتقدر تفتح الشبّاك، لو سمحت؟
+    heTranslit: מַעַכּ חַא. בְּתִאְדַר תִפְתַח אִשֻּׁבַּאכּ, לַו סַמַחְתּ?
+  - ar: ممكن تفتح الشبّاك، لو سمحت؟
+    heTranslit: מֻמְכִּן תִפְתַח אִשֻּׁבַּאכּ, לַו סַמַחְתּ?
+  promptHe: כרים אומר שחם מאוד בחדר. {הסכם|הסכימי} איתו, ובקשו ממנו בנימוס לפתוח את החלון.
