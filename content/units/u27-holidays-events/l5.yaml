@@ -188,7 +188,7 @@ exercises:
 - kind: speak_respond
   questionAudio:
     ar: إمّي توفّت السنة اللي فاتت.
-    heTranslit: אִמִּי תְוַפַּת אִסַּנֶה אִלִּי פַאתַת.
+    heTranslit: אִמִּי תְוַפַּת אִסִּנֶה אִלִּי פַאתַת.
   expected:
   - ar: الله يرحمها.
     heTranslit: אַלְלַה יִרְחַמְהַא.
