@@ -33,7 +33,7 @@ const units = unitsFromEnv(course, 'u01,u02,u03,u04');
 // dialogue; production = tile_build, type_ar, type_translit (and tile_build lines). A qualifying run is >= 95% right with
 // >= 50% production (always 100% here: everything is answered right).
 const SKILL = { read_select: 'r', translate_select: 'r', match_pairs: 'r', what_would_you_say: 'r', fill_gap: 'r', tile_build_he: 'r', tile_build: 'p', type_ar: 'p', type_translit: 'p', listen_select: 'l', listen_type: 'l', speak: 's', speak_respond: 's' };
-const LINE_SKILL = { speak: 's', select: 'r', tile_build: 'p' };
+const LINE_SKILL = { speak: 's', select: 'r', tile_build: 'p', say: 'p' }; // a `say` line counts as production (ADR 0021 §3)
 function authoredRun(lesson) {
   let graded = 0; let production = 0;
   for (const ex of lesson.exercises) {

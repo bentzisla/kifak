@@ -28,7 +28,7 @@ import {
   isReviewLessonId,
   opensNoFeedbackSheet,
   progress,
-  requeuesWhenWrong,
+  requeuesAfter,
   submit,
   unitIdOfLessonId,
   voiceCaptureOf,
@@ -513,7 +513,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const graded = kind !== undefined && kind !== 'intro_card' && kind !== 'grammar_tip' && kind !== 'tip_card';
   const auto = kind !== undefined && AUTO_SUBMIT.has(kind);
   pacedRef.current = !!kind && OWNS_FOOTER.has(kind);
-  const requeued = !!feedback && feedback.verdict === 'wrong' && !!kind && requeuesWhenWrong(kind);
+  // A dialogue comes back when a `say` line was missed (ADR 0021 §3); every other kind by its own rule.
+  const requeued = !!feedback && !!cur && requeuesAfter(cur.exercise, feedback);
 
   return (
     <GlossProvider api={glossApi}>
