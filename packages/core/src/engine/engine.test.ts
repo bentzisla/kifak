@@ -4,6 +4,7 @@ import course from '../../../../generated/content/course.json';
 import { basOrderVariants, normalizeArabic } from '../answer-match';
 import {
   advance,
+  bothGenders,
   checkAnswer,
   checkpointLesson,
   correctAnswerFor,
@@ -267,6 +268,46 @@ describe('answer rules', () => {
     const t = { ar: 'a / b', heTranslit: 'x', byGender: { f: { ar: 'b', heTranslit: 'y' } } };
     expect(resolveGender(t, 'f')).toEqual({ ar: 'b', heTranslit: 'y' });
     expect(resolveGender(t, 'm')).toEqual({ ar: 'a / b', heTranslit: 'x' });
+  });
+
+  describe('bothGenders (recognition shows "masc / fem", open item I12)', () => {
+    it('keeps a text without byGender, and one form when both are the same', () => {
+      const plain = { ar: 'شكرا', heTranslit: 'שֻׁכְּרַן' };
+      expect(bothGenders(plain)).toBe(plain);
+      const same = { ar: 'منيح', heTranslit: 'מְנִיח', byGender: { m: { ar: 'منيح', heTranslit: 'מְנִיח' }, f: { ar: 'منيح', heTranslit: 'מְנִיח' } } };
+      expect(bothGenders(same)).toEqual({ ar: 'منيح', heTranslit: 'מְנִיח' });
+    });
+
+    it("prefers the text's own two forms when ar and heTranslit both hold them", () => {
+      const t = {
+        ar: 'أهلا فيك / فيكِ',
+        arVocalized: 'أَهْلا فيكَ / فيكِ',
+        heTranslit: 'אַהְלַן פִיכּ / פִיכִּי',
+        byGender: { m: { ar: 'أهلا فيك', heTranslit: 'אַהְלַן פִיכּ' }, f: { ar: 'أهلا فيكِ', heTranslit: 'אַהְלַן פִיכִּי' } },
+      };
+      expect(bothGenders(t)).toEqual({ ar: 'أهلا فيك / فيكِ', arVocalized: 'أَهْلا فيكَ / فيكِ', heTranslit: 'אַהְלַן פִיכּ / פִיכִּי' });
+    });
+
+    it('drops a one-form arVocalized of the base so T3 does not show one gender', () => {
+      const t = { ar: 'a / b', arVocalized: 'aa', heTranslit: 'x / y', byGender: { f: { ar: 'b', heTranslit: 'y' } } };
+      expect(bothGenders(t)).toEqual({ ar: 'a / b', heTranslit: 'x / y' });
+    });
+
+    it('joins the resolved forms when the base holds only one, keeping glosses', () => {
+      const glosses = [{ ar: 'كيفك', he: 'מה שלומך' }];
+      const t = {
+        ar: 'كيفك؟',
+        heTranslit: 'כִּיפַכּ / כִּיפִכּ',
+        glosses,
+        byGender: { m: { ar: 'كيفَك؟', heTranslit: 'כִּיפַכּ' }, f: { ar: 'كيفِك؟', heTranslit: 'כִּיפִכּ', arVocalized: 'كيفِك؟' } },
+      };
+      expect(bothGenders(t)).toEqual({ ar: 'كيفَك؟ / كيفِك؟', heTranslit: 'כִּיפַכּ / כִּיפִכּ', arVocalized: 'كيفَك؟ / كيفِك؟', glosses });
+    });
+
+    it('takes the base as the form of a gender without a variant, and writes a shared transliteration once', () => {
+      const t = { ar: 'منيح', heTranslit: 'מְנִיח', byGender: { f: { ar: 'منيحة', heTranslit: 'מְנִיח' } } };
+      expect(bothGenders(t)).toEqual({ ar: 'منيح / منيحة', heTranslit: 'מְנִיח' });
+    });
   });
 
   it('dialogue: one wrong user line makes the whole exercise wrong and reports per-line results', () => {

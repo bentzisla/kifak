@@ -137,7 +137,7 @@ exercises:
   - أنا
   - يا
 - kind: say_he_to_ar
-  promptHe: מה {שלומך|שלומך}?
+  promptHe: מה {שְׁלוֹמְךָ|שְׁלוֹמֵךְ}?
   target:
     ar: كيفك؟
     heTranslit: כִּיפַכּ / כִּיפִכּ

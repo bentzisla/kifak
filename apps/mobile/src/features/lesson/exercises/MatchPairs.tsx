@@ -1,4 +1,4 @@
-import { heG, resolveGender } from '@app/core';
+import { bothGenders, heG } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 
@@ -123,13 +123,13 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
               testID={`pair-ar-${i}`}
               accessibilityRole="button"
               accessibilityState={{ selected: selAr === i, disabled: matched.has(i) }}
-              accessibilityLabel={`${resolveGender(p.ar, gender).heTranslit}, ערבית${matched.has(i) ? ', הותאם' : selAr === i ? ', נבחר' : ''}`}
+              accessibilityLabel={`${bothGenders(p.ar).heTranslit}, ערבית${matched.has(i) ? ', הותאם' : selAr === i ? ', נבחר' : ''}`}
               onPress={() => pickAr(i)}
               style={[styles.card, { height: cardHeight }, style('ar', i)]}
             >
               {stateOf('ar', i) === 'current' ? <View pointerEvents="none" style={[styles.currentBar, { backgroundColor: c.primary }]} /> : null}
               <View onLayout={fit} style={styles.content}>
-                <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" />
+                <ArabicBlock text={p.ar} gender={gender} showTranslit={showTranslit} size="S" bothForms />
               </View>
               {badge('ar', i)}
             </FocusPressable>

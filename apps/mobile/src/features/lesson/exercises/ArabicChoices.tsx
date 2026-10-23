@@ -1,5 +1,5 @@
 import type { ArText } from '@app/content-schema';
-import { resolveGender } from '@app/core';
+import { bothGenders, resolveGender } from '@app/core';
 import { StyleSheet, View } from 'react-native';
 
 import { Card, space } from '@/ui';
@@ -13,11 +13,14 @@ import type { ExerciseProps } from '../types';
 interface Shared {
   options: ArText[];
   answer: number;
+  /** The learner only recognizes the options (translate_select): each shows both gender forms. Audio stays the learner's. */
+  bothForms?: boolean;
 }
 
 function ArabicChoices({
   options,
   answer,
+  bothForms = false,
   gender,
   showTranslit,
   disabled,
@@ -27,12 +30,12 @@ function ArabicChoices({
   return (
     <ChoiceList
       items={options.map((o, i) => {
-        const r = resolveGender(o, gender);
+        const r = bothForms ? bothGenders(o) : resolveGender(o, gender);
         return {
           key: String(i),
           audio: o,
           a11y: `${r.heTranslit}, ערבית`,
-          node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size={showTranslit ? 'S' : 'M'} glossable asPhrase />,
+          node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size={showTranslit ? 'S' : 'M'} glossable asPhrase bothForms={bothForms} />,
         };
       })}
       disabled={disabled}
@@ -48,12 +51,12 @@ export function TranslateSelect({ exercise, ...rest }: ExerciseProps<'translate_
     <View style={styles.wrap}>
       <Prompt>איך אומרים:</Prompt>
       <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'auto' }} />
-      <ArabicChoices options={exercise.options} answer={exercise.answer} {...rest} />
+      <ArabicChoices options={exercise.options} answer={exercise.answer} bothForms {...rest} />
     </View>
   );
 }
 
-/** what_would_you_say: situation card -> pick the right Arabic phrase. */
+/** what_would_you_say: situation card -> pick the right Arabic phrase (what the learner would say: one gender form). */
 export function WhatWouldYouSay({ exercise, ...rest }: ExerciseProps<'what_would_you_say'>) {
   return (
     <View style={styles.wrap}>
