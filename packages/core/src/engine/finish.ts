@@ -81,7 +81,7 @@ function answeredSlots(state: SessionState): number[] {
 /** Skill of each kind of story check: the nearest existing kind (read_select / translate_select -> recognition, tile_build -> production). */
 const STORY_CHECK_SKILL = { meaning: 'recognition', reply: 'recognition', build: 'production' } as const satisfies Record<string, Skill>;
 
-const LINE_SKILL = { speak: 'speaking', select: 'recognition', tile_build: 'production' } as const satisfies Record<string, Skill>;
+const LINE_SKILL = { speak: 'speaking', select: 'recognition', tile_build: 'production', say: 'speaking' } as const satisfies Record<string, Skill>;
 
 function skillOutcomesOf(state: SessionState): SkillOutcome[] {
   const out: SkillOutcome[] = [];

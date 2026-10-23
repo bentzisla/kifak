@@ -159,7 +159,7 @@ export interface SubmitOptions {
 /** One user line of a dialogue, as answered on the first attempt. */
 export interface FirstTryLine {
   verdict: Verdict;
-  userTask: 'speak' | 'select' | 'tile_build';
+  userTask: 'speak' | 'select' | 'tile_build' | 'say';
   /** The answer was "I said it right" (a `self` answer). */
   self: boolean;
   /** A pass after a recognizer miss (`CheckResult.retried`): the verdict is `correct`, but the line was not right on the first try. */

@@ -45,7 +45,7 @@ const SAY_HE_TO_AR_MIN = [[3, 2], [2, 1]]; // [from lesson number, minimum], che
 const SAY_HE_TO_AR_MIN_GAP = 3;
 // Ungraded cards: not counted in the exercise-length rule or the production ratio.
 const UNGRADED_EXTRA = new Set(['grammar_tip', 'tip_card']);
-const USER_TASKS = ['speak', 'select', 'tile_build'];
+const USER_TASKS = ['speak', 'select', 'tile_build', 'say'];
 const ITEM_ID_RE = /^[a-z]+\.[A-Za-z0-9_]+$/;
 
 class Report {
@@ -380,10 +380,36 @@ function validateDialogueLine(ctx, file, line, where) {
       report.error(file, `${where}.answer`, `userTask select requires answer index in 0..${line.options.length - 1} (got ${JSON.stringify(line.answer)})`);
     }
   }
+  if (line.userTask === 'say') validateSayLine(ctx, file, line, where);
+  else if (line.alsoAccept !== undefined) report.error(file, `${where}.alsoAccept`, 'alsoAccept is only for a userTask "say" line (ADR 0021 §1)');
   if (line.userTask === 'tile_build' && line.distractors !== undefined && !Array.isArray(line.distractors)) {
     report.error(file, `${where}.distractors`, 'distractors must be an array');
   } else if (line.userTask === 'tile_build') {
     checkTileDistractors(report, file, where, normalizeArabic, arTextWords(line.text), line.distractors);
+  }
+}
+
+/**
+ * ADR 0021 §4, the parts of a `say` line that do not depend on its lesson: a learner line, a non-empty `hintHe` that is the
+ * meaning in direct speech (the learner says exactly that), ArText `alsoAccept`, and `{m|f}` markup when `text` has byGender.
+ */
+const SAY_LINE_PREFIX_RE = /^\s*(?:אמרו|שאלו|ענו|תגידו)(?![א-ת])/;
+function validateSayLine(ctx, file, line, where) {
+  const { report } = ctx;
+  if (line.speaker !== 'user') report.error(file, `${where}.userTask`, 'userTask "say" is only for a learner line (speaker: user)');
+  if (!isStr(line.hintHe) || line.hintHe.trim() === '') {
+    report.error(file, `${where}.hintHe`, 'a "say" line needs a non-empty hintHe: the Hebrew meaning of the line in direct speech (ADR 0021 §4)');
+  } else if (SAY_LINE_PREFIX_RE.test(line.hintHe)) {
+    report.error(file, `${where}.hintHe`, `a "say" line hintHe must not start with "אמרו" / "שאלו" / "ענו" / "תגידו": it is the meaning in direct speech ("מאיפה אתה?"), not an instruction ("${line.hintHe}")`);
+  }
+  if (line.alsoAccept !== undefined) {
+    if (!Array.isArray(line.alsoAccept)) report.error(file, `${where}.alsoAccept`, 'alsoAccept must be an array of ArText');
+    else line.alsoAccept.forEach((t, i) => {
+      if (!isObj(t) || !isStr(t.ar)) report.error(file, `${where}.alsoAccept[${i}]`, 'alsoAccept entries must be ArText');
+    });
+  }
+  if (isObj(line.text) && isObj(line.text.byGender) && isStr(line.hintHe) && !GENDER_MARKUP_RE.test(line.hintHe)) {
+    report.warn(file, `${where}.hintHe`, 'the line has byGender but hintHe has no {m|f} markup: the Hebrew must ask for the form the learner will be scored on');
   }
 }
 
@@ -704,23 +730,49 @@ function sayHeToArStrings(ex) {
  * stem matching of the token-composition check, clitics and character names included). An error, unlike that check.
  */
 function checkSayHeToArTaught(ctx, file, ex, where, index, introAt, lessonOrd) {
-  if (lessonOrd === null) return; // an unordered lesson id is reported elsewhere
+  checkRecallTaught(ctx, file, sayHeToArStrings(ex), where, index, introAt, lessonOrd, 'say_he_to_ar');
+}
+
+/** Stems a recall at exercise `index` may use: earlier lessons, intro_cards at least SAY_HE_TO_AR_MIN_GAP back, character names. */
+function recallKnownStems(ctx, index, introAt, lessonOrd) {
   ctx.charStemSet ??= characterStems([...ctx.characters.values()]);
   const taughtHere = new Map();
   for (const [id, at] of introAt) {
     const entry = ctx.lexicon.get(id);
     if (entry && index - at >= SAY_HE_TO_AR_MIN_GAP) taughtHere.set(id, entry);
   }
-  const known = new Set([...lexiconStemsAt(ctx.lexicon, lessonOrd - 1), ...lexiconStemsAt(taughtHere, null), ...ctx.charStemSet]);
-  for (const ar of sayHeToArStrings(ex)) {
+  return new Set([...lexiconStemsAt(ctx.lexicon, lessonOrd - 1), ...lexiconStemsAt(taughtHere, null), ...ctx.charStemSet]);
+}
+
+/** The shared rule of ADR 0017 §5 and ADR 0021 §4: every word of every string is taught before it is recalled. */
+function checkRecallTaught(ctx, file, strings, where, index, introAt, lessonOrd, label) {
+  if (lessonOrd === null) return; // an unordered lesson id is reported elsewhere
+  const known = recallKnownStems(ctx, index, introAt, lessonOrd);
+  for (const ar of strings) {
     if (isComposedOfKnown(ar, known)) continue;
     const unknown = tokenizeArabic(ar).filter((t) => !tokenKnown(t, known));
     ctx.report.error(
       file,
       where,
-      `say_he_to_ar recalls "${ar}" before it is taught (${unknown.join(' ') || 'not composed of known stems'}): every word must be introduced in an earlier lesson, or by an intro_card at least ${SAY_HE_TO_AR_MIN_GAP} exercises earlier in this lesson`,
+      `${label} recalls "${ar}" before it is taught (${unknown.join(' ') || 'not composed of known stems'}): every word must be introduced in an earlier lesson, or by an intro_card at least ${SAY_HE_TO_AR_MIN_GAP} exercises earlier in this lesson`,
     );
   }
+}
+
+/** The Arabic strings of a dialogue `say` line: text and every alsoAccept, base and gender forms. */
+function sayLineStrings(line) {
+  return sayHeToArStrings({ target: line.text, alsoAccept: line.alsoAccept });
+}
+
+/**
+ * ADR 0021 §4 coverage: a learner `speak` line every form of which is made of items of EARLIER lessons (not this one), the
+ * candidates ADR 0021 §5 converts to `say`.
+ */
+function speakLineRecallable(ctx, line, lessonOrd) {
+  if (lessonOrd === null || !isObj(line) || line.speaker !== 'user' || line.userTask !== 'speak' || !isObj(line.text)) return false;
+  ctx.charStemSet ??= characterStems([...ctx.characters.values()]);
+  const known = new Set([...lexiconStemsAt(ctx.lexicon, lessonOrd - 1), ...ctx.charStemSet]);
+  return sayLineStrings(line).every((ar) => isComposedOfKnown(ar, known));
 }
 
 const STORY_QUESTION_KINDS = ['translate_select', 'read_select', 'listen_select'];
@@ -800,6 +852,14 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
       if (isStoryLesson) report.error(file, where, 'say_he_to_ar is not allowed in a story lesson (ADR 0014 §2 keeps its list fixed)');
       checkSayHeToArTaught(ctx, file, ex, where, i, introAt, lessonOrd);
     }
+    if (ex.kind === 'dialogue' && Array.isArray(ex.lines)) {
+      ex.lines.forEach((line, j) => {
+        if (!isObj(line) || line.userTask !== 'say') return;
+        const lw = `${where}.lines[${j}]`;
+        if (isStoryLesson) report.error(file, lw, 'a "say" line is not allowed in a story lesson (ADR 0014 §2 keeps its list fixed)');
+        checkRecallTaught(ctx, file, sayLineStrings(line), lw, i, introAt, lessonOrd, 'a dialogue "say" line');
+      });
+    }
     for (const id of itemRefs(ex)) {
       if (!ITEM_ID_RE.test(id)) continue;
       const entry = ctx.lexicon.get(id);
@@ -827,6 +887,15 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     const have = exercises.filter((e) => isObj(e) && e.kind === 'say_he_to_ar').length;
     const [, need] = SAY_HE_TO_AR_MIN.find(([from]) => num >= from) || [0, 0];
     if (have < need) report.error(file, 'exercises', `lesson ${fileLessonKey} has ${have} say_he_to_ar (ADR 0017 §5: at least ${need} from l${SAY_HE_TO_AR_MIN.find(([from]) => num >= from)[0]} on)`);
+  }
+  // ADR 0021 §4 coverage (a warning): from l3 on, a lesson whose dialogue has a learner speak line made only of earlier items
+  // has at least one `say` line.
+  if (num >= 3 && !isStoryLesson) {
+    const dialogues = exercises.filter((e) => isObj(e) && e.kind === 'dialogue' && Array.isArray(e.lines));
+    const hasSay = dialogues.some((e) => e.lines.some((l) => isObj(l) && l.userTask === 'say'));
+    if (!hasSay && dialogues.some((e) => e.lines.some((l) => speakLineRecallable(ctx, l, lessonOrd)))) {
+      report.warn(file, 'exercises', `lesson ${fileLessonKey} has a dialogue speak line made only of earlier items but no "say" line (ADR 0021 §4, §5: convert up to half of the learner lines)`);
+    }
   }
   const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
   if (num >= 2 && denomList.length > 0 && lesson.type !== 'story') {
@@ -865,7 +934,10 @@ function validateCheckpoint(ctx, file, unit) {
   const cp = unit.checkpoint;
   if (!cp) return;
   if (!Array.isArray(cp.turns)) return ctx.report.error(file, 'checkpoint.turns', 'checkpoint.turns must be an array');
-  cp.turns.forEach((t, i) => validateDialogueLine(ctx, file, t, `checkpoint.turns[${i}]`));
+  cp.turns.forEach((t, i) => {
+    validateDialogueLine(ctx, file, t, `checkpoint.turns[${i}]`);
+    if (isObj(t) && t.userTask === 'say') ctx.report.error(file, `checkpoint.turns[${i}].userTask`, 'userTask "say" is not allowed in a checkpoint: its rubric is open speech (ADR 0021 §4)');
+  });
   validateSpeakerCap(ctx, file, cp.turns, 'checkpoint.turns');
 }
 
