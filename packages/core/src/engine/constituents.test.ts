@@ -300,3 +300,61 @@ describe('introduced items', () => {
     expect(summary.newItemsLearned).toEqual(['w.shway', 'f.ana_min_X', 'g.no_copula']);
   });
 });
+
+describe('word blame of a wrong typed answer (ADR 0008 §1, decision D2)', () => {
+  const sentence = typedExercise('أنا من فلسطين');
+
+  it('a clear single-word mistake: again for that word, hard for the rest', () => {
+    expect(gradesOf(sentence, typed('أنا من سوريا'))).toEqual({
+      'w.ana': 'hard',
+      'w.min': 'hard',
+      'w.falastin': 'again',
+      'f.ana_min_X': 'hard', // its fixed words أنا من were typed right; the blank is not the frame's
+    });
+    // a left-out word is blamed the same way
+    expect(gradesOf(sentence, typed('أنا فلسطين'))).toMatchObject({ 'w.min': 'again', 'w.ana': 'hard', 'w.falastin': 'hard', 'f.ana_min_X': 'again' });
+  });
+
+  it('a correct word is never punished, whatever is wrong elsewhere', () => {
+    const g = gradesOf(typedExercise('أنا طالب من فلسطين'), typed('أنا طالب من لبنان'));
+    expect(g['w.falastin']).toBe('again');
+    for (const id of ['w.ana', 'w.talib', 'w.min']) expect(g[id], id).toBe('hard');
+  });
+
+  it('unclear blame keeps hard for every word', () => {
+    const allHard = { 'w.ana': 'hard', 'w.min': 'hard', 'w.falastin': 'hard', 'f.ana_min_X': 'hard' };
+    expect(gradesOf(sentence, typed('من أنا فلسطين'))).toEqual(allHard); // word order
+    expect(gradesOf(sentence, typed('هو من لبنان'))).toEqual(allHard); // most words wrong
+    expect(gradesOf(typedExercise('أنا من فلسطين', 'أنا من سوريا'), typed('أنا من لبنان'))).toEqual(allHard); // two nearest answers
+    expect(gradesOf(typedExercise('أنا طالب'), typed('أنا معلم'))).toMatchObject({ 'w.ana': 'hard', 'w.talib': 'hard' }); // too short to tell
+  });
+
+  it('a transliterated answer blames the Arabic word in the same place', () => {
+    const translit = (text: string): Answer => ({ kind: 'typed', mode: 'translit', text });
+    const typeAr: Exercise = { kind: 'type_ar', promptHe: 'x', answers: ['أنا من فلسطين'], answersTranslit: ['אַנַא מִן פַלַסְטִין'] };
+    expect(gradesOf(typeAr, translit('אנא מן סוריא'))).toMatchObject({ 'w.falastin': 'again', 'w.ana': 'hard', 'w.min': 'hard' });
+    const typeTranslit: Exercise = {
+      kind: 'type_translit',
+      prompt: { ar: 'أنا من فلسطين', heTranslit: 'אַנַא מִן פַלַסְטִין' },
+      answers: ['אַנַא מִן פַלַסְטִין'],
+    } as Exercise;
+    expect(gradesOf(typeTranslit, translit('אנא מן סוריא'))).toMatchObject({ 'w.falastin': 'again', 'w.ana': 'hard', 'w.min': 'hard' });
+    // two Arabic answers of the same length: which one was spelled is not known, so nobody is blamed
+    const twoAnswers: Exercise = { ...typeAr, answers: ['أنا من فلسطين', 'إحنا من فلسطين'] } as Exercise;
+    expect(gradesOf(twoAnswers, translit('אנא מן סוריא'))['w.falastin']).toBe('hard');
+  });
+
+  it('an item a hint showed (ADR 0020 §5) is never blamed: it keeps hard', () => {
+    const lesson = lessonOf([sentence]);
+    let s = createSession(lesson, { skipSpeaking: false, skipListening: false });
+    s = advance(submit(s, typed('أنا من سوريا'), ctx, undefined, { hintedItems: ['w.falastin'] }).state);
+    s = advance(submit(s, typed('أنا من فلسطين'), ctx).state);
+    const grades = Object.fromEntries(finishSession(s, lesson).itemGrades.map((g) => [g.itemId, g.grade]));
+    expect(grades['w.falastin']).toBe('hard');
+  });
+
+  it('spoken answers keep their own blame (the words the recognizer missed)', () => {
+    const r = constituentCredit(['أنا من فلسطين'], { verdict: 'wrong', missed: { text: 'انا من فلسطين', indices: [2] } }, ctx);
+    expect(r.wrong).toEqual(['w.falastin']);
+  });
+});

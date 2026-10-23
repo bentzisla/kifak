@@ -1,4 +1,5 @@
-import type { PhraseGloss, TapGloss, WordGloss } from '@app/core';
+import { glossHintMode, type GlossHintMode, type PhraseGloss, type TapGloss, type WordGloss } from '@app/core';
+import type { Exercise } from '@app/content-schema';
 
 /**
  * The gloss popup that is open: which tapped word opened it (`id`, one per rendered word, never its text) and the
@@ -88,4 +89,13 @@ export function isGlossActive(activeId: string | null, id: string): boolean {
 export function inGlossSpan(hint: GlossHint | null, revealed: boolean, place: GlossPlace | undefined): boolean {
   if (!hint?.span || !place || (hint.hint && !revealed)) return false;
   return hint.span.group === place.group && place.index >= hint.span.from && place.index <= hint.span.to;
+}
+
+/**
+ * What a hint taken before the check costs when the answer is submitted (ADR 0020 §3, §5): the gloss rules of
+ * `glossHintMode`, plus `speak_respond`, whose "הצגת התשובה" shows the expected answer before the learner says it (I10):
+ * a hint for the whole exercise (`hard`, no first-try success), though its glosses are no hint.
+ */
+export function submitHintMode(kind: Exercise['kind']): GlossHintMode {
+  return kind === 'speak_respond' ? 'exercise' : glossHintMode(kind, false);
 }

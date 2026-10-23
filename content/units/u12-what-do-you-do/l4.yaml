@@ -87,16 +87,13 @@ exercises:
   - منشتغل
   - بكتب
   - عم
-- kind: tile_build
-  promptHe: אנחנו עובדים
-  explainHe: "הצורה שלנו היא {ar:منشتغل} (אנחנו עובדים). {ar:بنشتغل} אפשר לשמוע, אבל היא לא התשובה."
-  answer:
+- kind: listen_type
+  audio:
     ar: إحنا منشتغل
     heTranslit: אִחְנַא מְנִשְתְע'ֵל
-  distractors:
-  - بنشتغل
-  - بيشتغل
-  - بكتب
+  answers:
+    - إحنا منشتغل
+  explainHe: "הצורה שלנו היא {ar:منشتغل} (אנחנו עובדים). {ar:بنشتغل} אפשר לשמוע, אבל היא לא התשובה."
 - kind: tile_build
   promptHe: עכשיו אני {עובד|עובדת}
   answer:

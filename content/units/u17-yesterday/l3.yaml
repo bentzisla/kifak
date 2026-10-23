@@ -87,15 +87,12 @@ exercises:
   - هو
   - كتب
   - كتبنا
-- kind: tile_build
-  promptHe: סמירה כתבה מכתב
-  answer:
+- kind: listen_type
+  audio:
     ar: سميرة كتبت رسالة
     heTranslit: סַמִירַה כַּתְבַת רִסַאלֶה
-  distractors:
-  - كتب
-  - إيميل
-  - برنامج
+  answers:
+    - سميرة كتبت رسالة
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: הם כתבו."
   target:

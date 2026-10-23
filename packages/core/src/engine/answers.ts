@@ -1,5 +1,6 @@
 import type { ArText, Exercise, Gender, ItemId, LexiconItem } from '@app/content-schema';
 import {
+  blameTypedWords,
   matchHeTiles,
   matchTiles,
   matchTyped,
@@ -14,6 +15,7 @@ import {
   withOptionalYom,
 } from '../answer-match';
 import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
+import { sayHeToArAsTypeAr, sayLineExercise } from './say-he-to-ar';
 import { storyReplyOptions } from './story';
 
 /**
@@ -49,7 +51,7 @@ export type SimpleAnswer =
   | { kind: 'choice'; index: number }
   /** tile_build, tile_build_he, dialogue `tile_build` line: tiles in the order the learner placed them. */
   | { kind: 'tiles'; tiles: string[] }
-  /** type_ar / listen_type (either mode) and type_translit (mode is forced to 'translit'). */
+  /** type_ar / listen_type (either mode) and type_translit (mode is forced to 'translit'); a dialogue `say` line with speaking off. */
   | { kind: 'typed'; text: string; mode: InputMode }
   /**
    * speak, say_he_to_ar, speak_respond, dialogue `speak` line: STT transcript scored per docs/02 §5.
@@ -70,7 +72,7 @@ export type SimpleAnswer =
    * line is left out of item grading, skill outcomes and the checkpoint score. Any other exercise / line kind throws.
    */
   | { kind: 'skipped' }
-  /** "Don't know" button (type_*, tiles, selects): wrong, no extra penalty. */
+  /** "Don't know" button (type_*, tiles, selects, say_he_to_ar, dialogue `say` line): wrong, no extra penalty. */
   | { kind: 'dont_know' };
 
 export type Answer =
@@ -121,6 +123,13 @@ export interface CheckResult {
    * uses it to blame the lexicon items those words belong to (`constituentCredit`). Absent for every other kind and answer.
    */
   missed?: { text: string; indices: number[] };
+  /**
+   * A WRONG typed answer (`type_ar`, `listen_type`, `type_translit`, and `say_he_to_ar` played as typing) whose word diff
+   * against the nearest accepted answer clearly blames some words (`blameTypedWords`, decision D2): that answer's Arabic,
+   * normalized, tokens joined by one space, and the indices of the blamed tokens. Same shape as `missed`; item grading
+   * gives the lexicon items of those words `again` (`constituentCredit`). Absent whenever the blame is unclear.
+   */
+  blamed?: { text: string; indices: number[] };
 }
 
 export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' } | { kind: 'tip_card' }>;
@@ -332,6 +341,11 @@ export function isUserTaskLine(l: Line): boolean {
   return l.speaker === 'user' && l.userTask !== undefined;
 }
 
+/** A dialogue line the learner says from memory, seeing only its Hebrew (ADR 0021). */
+export function isSayLine(l: Pick<Line, 'speaker' | 'userTask'>): boolean {
+  return l.speaker === 'user' && l.userTask === 'say';
+}
+
 export function testedItemsOfDialogueLine(
   line: Pick<Line, 'text'>,
   lexicon: Record<string, LexiconItem>,
@@ -407,9 +421,39 @@ function typed(
   arCandidates: string[],
   translitCandidates: string[],
   correctAnswer: ArText | string,
+  translitArabic: readonly (readonly string[])[] = [],
 ): CheckResult {
-  const r = matchTyped(text, mode === 'ar' ? arCandidates : translitCandidates, mode);
-  return r.diff ? { verdict: r.verdict, correctAnswer, diff: r.diff } : { verdict: r.verdict, correctAnswer };
+  const candidates = mode === 'ar' ? arCandidates : translitCandidates;
+  const r = matchTyped(text, candidates, mode);
+  if (r.diff) return { verdict: r.verdict, correctAnswer, diff: r.diff };
+  if (r.verdict !== 'wrong') return { verdict: r.verdict, correctAnswer };
+  const blamed = typedBlame(text, mode, candidates, translitArabic);
+  return blamed ? { verdict: 'wrong', correctAnswer, blamed } : { verdict: 'wrong', correctAnswer };
+}
+
+/**
+ * `CheckResult.blamed` of a wrong typed answer (decision D2). In Arabic mode the blamed words are the nearest candidate's.
+ * A transliteration's words are carried over by position to the Arabic it spells: `translitArabic` lists the Arabic answers
+ * in order of authority (groups); the first group with texts of the same word count must hold exactly one such text, and
+ * the nearest transliteration must be an authored candidate in its own word order (not a بس reordering). Anything else
+ * leaves the blame unclear (undefined).
+ */
+function typedBlame(
+  text: string,
+  mode: InputMode,
+  candidates: readonly string[],
+  translitArabic: readonly (readonly string[])[],
+): { text: string; indices: number[] } | undefined {
+  const blame = blameTypedWords(text, candidates, mode);
+  if (!blame || mode === 'ar') return blame;
+  if (!candidates.some((c) => normalizeTranslit(c) === blame.text)) return undefined;
+  const count = blame.text.split(' ').length;
+  for (const group of translitArabic) {
+    const same = [...new Set(group.map((a) => normalizeArabic(a)).filter((a) => a !== '' && a.split(' ').length === count))];
+    if (same.length === 0) continue;
+    return same.length === 1 ? { text: same[0]!, indices: blame.indices } : undefined;
+  }
+  return undefined;
 }
 
 /** Arabic answers + acceptedVariants of lexicon items matching an answer; plus heTranslit candidates. */
@@ -518,7 +562,8 @@ function checkTyping(
     const dropped = t.mode === 'ar' ? subjectDropped(arCandidates) : translitSubjectDropped(answers, translitCandidates, ctx);
     if (dropped.length > 0 && matchTyped(t.text, dropped, t.mode).verdict === 'correct') return { verdict: 'correct', correctAnswer };
   }
-  return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer);
+  const authored = withOptionalYom(translation ? withAlternatives([...answers]) : [...answers], 'ar');
+  return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer, [authored, arCandidates]);
 }
 
 function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): CheckResult {
@@ -533,6 +578,14 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
     case 'tile_build':
       if (a.kind === 'dont_know') return wrong(text);
       return { verdict: matchTiles(need(a, 'tiles').tiles, text.ar), correctAnswer: text };
+    case 'say': {
+      // ADR 0021 §3: graded as a `say_he_to_ar` with `hintHe` and `text`; typed (speaking off) as its `type_ar`.
+      const say = sayLineExercise(line);
+      if (a.kind !== 'typed') return sayHeToAr(say, a, ctx);
+      const r = checkTyping(sayHeToArAsTypeAr(say), a, ctx);
+      // The line's own text (with its transliteration) is the answer shown, whatever spelling the typing check names.
+      return { ...r, correctAnswer: text };
+    }
     default:
       return speech(a, [line.text], g);
   }
@@ -610,7 +663,7 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
       const first = exercise.answers[0] ?? prompt.heTranslit;
       if (answer.kind === 'dont_know') return wrong(first);
       const t = need(answer, 'typed');
-      return typed(t.text, 'translit', [], candidates, first);
+      return typed(t.text, 'translit', [], candidates, first, [[prompt.ar]]);
     }
     case 'match_pairs': {
       const a = need(answer, 'pairs', 'dont_know');
@@ -665,7 +718,7 @@ function simpleCorrectFor(line: Line, ctx: AnswerContext): SimpleAnswer {
       return { kind: 'choice', index: line.answer ?? 0 };
     case 'tile_build':
       return { kind: 'tiles', tiles: text.ar.split(/\s+/) };
-    default:
+    default: // speak, say
       return { kind: 'stt', transcript: text.ar };
   }
 }

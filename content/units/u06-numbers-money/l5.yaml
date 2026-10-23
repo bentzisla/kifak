@@ -45,8 +45,8 @@ exercises:
         text:
           ar: قدّيش القهوة؟
           heTranslit: אַדֵּיש אִלְאַהְוֶה?
-        userTask: speak
-        hintHe: '{שאל|שאלי} כמה עולה הקפה'
+        userTask: say
+        hintHe: 'כמה עולה הקפה?'
       - speaker: abu_samir
         text:
           ar: القهوة خمسة شيكل.
@@ -69,8 +69,8 @@ exercises:
         text:
           ar: غالي!
           heTranslit: ע'ַאלִי!
-        userTask: speak
-        hintHe: '{הגב|הגיבי} שזה יקר'
+        userTask: say
+        hintHe: 'יקר!'
       - speaker: abu_samir
         text:
           ar: لأ، مش غالي! تفضّل. / لأ، مش غالي! تفضّلي.
@@ -181,6 +181,16 @@ exercises:
       - تسعة
       - عشرين
       - فلوس
+  - kind: listen_select
+    prompt:
+      ar: عندي تسعطعش شيكل
+      heTranslit: עִנְדִי תִסְעַטַעְש שֵיכֶּל
+    options:
+      - יש לי עשרים שקלים
+      - המיץ שבעה שקלים
+      - יש לי תשעה עשר שקלים
+      - הקפה חמישה שקלים
+    answer: 2
   - kind: say_he_to_ar
     promptHe: הקפה חמישה שקלים
     target:

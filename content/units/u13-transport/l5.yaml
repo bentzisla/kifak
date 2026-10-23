@@ -98,8 +98,8 @@ exercises:
         f:
           ar: أنا رايحة على الناصرة.
           heTranslit: אַנַא רַאיְחַה עַלַא אִנַּאצְרַה.
-    userTask: speak
-    hintHe: "{אמור|אמרי} ש{אתה הולך|את הולכת} לנצרת"
+    userTask: say
+    hintHe: '{אני הולך|אני הולכת} לנצרת.'
   - speaker: karim
     text:
       ar: بالباص؟ المحطّة مش بعيد.

@@ -60,9 +60,13 @@ export type LexiconItem = z.infer<typeof LexiconItem>;
 export const DialogueLine = z.strictObject({
   speaker: z.string(), // character id or "user"
   text: ArText,
-  userTask: z.enum(["speak", "select", "tile_build"]).optional(),
+  // "say" (ADR 0021): the learner sees only `hintHe` and says the line from memory (graded like `say_he_to_ar`).
+  userTask: z.enum(["speak", "select", "tile_build", "say"]).optional(),
   // Hebrew instruction shown on the learner's pending turn: what to say, in meaning (supports {m|f}, {ar:}, {b:}).
+  // For "say": required, the line's meaning in direct speech ("מאיפה אתה?").
   hintHe: z.string().optional(),
+  // "say" only: other correct ways to say the line, scored like `text`, never shown first (ADR 0021 §1).
+  alsoAccept: z.array(ArText).optional(),
   options: z.array(ArText).optional(),
   answer: z.number().int().optional(),
   distractors: z.array(z.string()).optional(),

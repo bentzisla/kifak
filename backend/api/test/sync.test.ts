@@ -225,7 +225,7 @@ describe("push and pull", () => {
     const phone = await c.signIn();
     const web = await c.signInAgain(phone);
     // 20 days x 30 sessions, pushed in three requests of 200 (the push limit).
-    const events = Array.from({ length: 20 }, (_, i) => dayPlus("2026-09-20", i)).flatMap((localDay) =>
+    const events = Array.from({ length: 20 }, (_, i) => dayPlus("2026-09-25", i)).flatMap((localDay) =>
       Array.from({ length: 30 }, () => sessionEvent({ localDay, xp: 1 })),
     );
     expect(events).toHaveLength(600);
@@ -249,8 +249,8 @@ describe("push and pull", () => {
     expect(page3.pull).toEqual([]);
     expect(page3.cursor).toBe(page2.cursor);
     expect(page3.hasMore).toBe(false);
-    // The 20 consecutive days are one streak.
-    expect(page3.stats).toMatchObject({ totalXp: 600, streakCurrent: 20, streakLongest: 20, lastActiveDay: "2026-10-09" });
+    // The 20 consecutive days end today; only the last 4 were received inside the friend grace window, so only they feed the stats.
+    expect(page3.stats).toMatchObject({ totalXp: 120, streakCurrent: 4, streakLongest: 4, lastActiveDay: "2026-10-14" });
   });
 
   it("stores and pulls prefs events, and the last writer wins per field when a device merges them with core", async () => {
@@ -662,6 +662,7 @@ describe("stats", () => {
 
   it("tracks total, week and streak across a week boundary, and when days arrive out of order", async () => {
     const c = client();
+    clock.ms = Date.parse("2026-10-12T09:00:00.000Z"); // Monday
     const a = await c.signIn();
     const d = (localDay: string, xp: number) => sessionEvent({ localDay, xp });
 
@@ -670,23 +671,27 @@ describe("stats", () => {
     expect(r1.stats).toMatchObject({ totalXp: 100, weekXp: 70, weekStart: "2026-10-11", streakCurrent: 4, streakLongest: 4, lastActiveDay: "2026-10-12" });
 
     // Wed 14: Tuesday was skipped, so the run restarts, but the record stays.
-    const r2 = await c.syncOk(a.bearer, { push: [d("2026-10-14", 5)] });
+    clock.ms = T0;
+    const second = await c.signInAgain(a);
+    const r2 = await c.syncOk(second.bearer, { push: [d("2026-10-14", 5)] });
     expect(r2.stats).toMatchObject({ totalXp: 105, weekXp: 75, weekStart: "2026-10-11", streakCurrent: 1, streakLongest: 4, lastActiveDay: "2026-10-14" });
 
     // A second device back-fills Tuesday 13: the days join into one run of six.
-    const r3 = await c.syncOk(a.bearer, { push: [d("2026-10-13", 7)] });
+    const r3 = await c.syncOk(second.bearer, { push: [d("2026-10-13", 7)] });
     expect(r3.stats).toMatchObject({ totalXp: 112, weekXp: 82, streakCurrent: 6, streakLongest: 6, lastActiveDay: "2026-10-14" });
 
-    // Old days arriving late add to the total but move neither the week nor the last active day.
-    const r4 = await c.syncOk(a.bearer, { push: [d("2026-09-30", 3)] });
-    expect(r4.stats).toMatchObject({ totalXp: 115, weekXp: 82, weekStart: "2026-10-11", lastActiveDay: "2026-10-14", streakCurrent: 6 });
+    // A day older than the friend grace window (FRIEND_COUNT_GRACE_DAYS) arriving late is stored, but is not counted: it
+    // adds nothing to the total and moves neither the week nor the last active day (see friendCounting.test.ts).
+    const r4 = await c.syncOk(second.bearer, { push: [d("2026-09-30", 3)] });
+    expect(r4.stats).toMatchObject({ totalXp: 112, weekXp: 82, weekStart: "2026-10-11", lastActiveDay: "2026-10-14", streakCurrent: 6 });
 
     const row = (await storedStats(a.user.id))!;
-    expect(row).toMatchObject({ total_xp: 115, week_xp: 82, week_start: "2026-10-11", streak_current: 6, streak_longest: 6, last_active_day: "2026-10-14", event_count: 7 });
+    expect(row).toMatchObject({ total_xp: 112, week_xp: 82, week_start: "2026-10-11", streak_current: 6, streak_longest: 6, last_active_day: "2026-10-14", event_count: 7 });
   });
 
   it("starts the week on Sunday: a Saturday is the end of the previous week", async () => {
     const c = client();
+    clock.ms = Date.parse("2026-10-11T09:00:00.000Z"); // Sunday: Saturday's session is a day late
     const a = await c.signIn();
     const sat = await c.syncOk(a.bearer, { push: [sessionEvent({ localDay: "2026-10-10", xp: 12 })] });
     expect(sat.stats).toMatchObject({ weekStart: "2026-10-04", weekXp: 12, lastActiveDay: "2026-10-10" });

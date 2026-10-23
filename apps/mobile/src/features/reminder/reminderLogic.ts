@@ -62,3 +62,15 @@ export function planReminders(opts: { now: Date; time: string; studiedToday: boo
 export function studiedToday(state: { todayXp: number; streak: { lastDay: string | null } }, today: string): boolean {
   return state.streak.lastDay === today || state.todayXp > 0;
 }
+
+/** The times offered for the daily reminder (Settings and the last onboarding step). */
+export const REMINDER_TIMES = ['08:00', '13:00', '18:00', '20:00', '22:00'];
+
+/**
+ * The reminder prefs to save after the learner asked for a reminder at `time` (onboarding's last step). `scheduled` is
+ * what `scheduleDailyReminder` returned. Web has no notifications and records the wish anyway (as Settings does); on a
+ * device where scheduling failed or was refused the reminder stays off, so the switch in Settings does not lie.
+ */
+export function reminderPrefsAfterAsk(scheduled: boolean, isWeb: boolean, time: string): { reminderEnabled: boolean; reminderTime: string } {
+  return { reminderEnabled: scheduled || isWeb, reminderTime: time };
+}

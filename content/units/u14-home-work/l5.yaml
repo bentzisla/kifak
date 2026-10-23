@@ -68,8 +68,8 @@ exercises:
     text:
       ar: المفتاح معي.
       heTranslit: אִלְמִפְתַאח מַעִי.
-    userTask: speak
-    hintHe: "{אמור|אמרי} שהמפתח אצלך"
+    userTask: say
+    hintHe: 'המפתח אצלי.'
   - speaker: karim
     text:
       ar: تمام. عندي اجتماع الساعة ثنتين في المكتب.
@@ -99,8 +99,8 @@ exercises:
     text:
       ar: بدّي أروّح بعد الاجتماع.
       heTranslit: בִּדִּי אַרַוֵּח בַּעְד אִלְאִגְ'תִמַאע.
-    userTask: speak
-    hintHe: "{אמור|אמרי} ש{אתה|את} רוצה ללכת הביתה אחרי הישיבה"
+    userTask: say
+    hintHe: 'אני רוצה ללכת הביתה אחרי הישיבה.'
   - speaker: karim
     text:
       ar: في استراحة الساعة خمسة. بعد الاستراحة؟
@@ -172,6 +172,16 @@ exercises:
   - اجتماع
   - مفتاح
   - مكتب
+- kind: listen_select
+  prompt:
+    ar: بدّي أروّح بعد الاستراحة.
+    heTranslit: בִּדִּי אַרַוֵּח בַּעְד אִלְאִסְתִרַאחַה.
+  options:
+    - המפתח שלו. גם המחברת שלו.
+    - אני רוצה ללכת הביתה אחרי ההפסקה.
+    - סגור את הדלת (פונים לגבר)
+    - אני רוצה ללכת הביתה עכשיו
+  answer: 1
 - kind: say_he_to_ar
   promptHe: סגור את הדלת (פונים לגבר)
   target:

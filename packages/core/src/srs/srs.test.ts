@@ -42,6 +42,19 @@ describe('fsrs adapter', () => {
     // reviewing a revived card works too
     expect(review(revived, 'easy', days(30)).reps).toBe(2);
   });
+  it('has no short-term steps (decision D1): every first grade schedules whole days and leaves the review state', () => {
+    const dueDays = (c: CardJson) => (Date.parse(c.due) - t0.getTime()) / 86_400_000;
+    const first = (g: 'again' | 'hard' | 'good' | 'easy', importance?: 1 | 3 | 5) => review(newCard(t0), g, t0, importance ? { importance } : {});
+    expect(dueDays(first('again'))).toBe(1);
+    expect(dueDays(first('hard'))).toBe(2);
+    expect(dueDays(first('good'))).toBe(3);
+    expect(dueDays(first('easy'))).toBeGreaterThanOrEqual(4);
+    // ADR 0012: "due three days later" (a day more for a rare word at retention 0.85).
+    for (const tier of [1, 3] as const) expect(dueDays(first('good', tier))).toBe(3);
+    expect(dueDays(first('good', 5))).toBe(4);
+    expect(isDue(first('good'), new Date(t0.getTime() + 3_600_000))).toBe(false);
+    for (const g of ['again', 'hard', 'good', 'easy'] as const) expect(first(g).state).toBe(2); // State.Review
+  });
   it('an item not reviewed for 60 days is due even when FSRS scheduled it later (ADR 0009)', () => {
     let c = newCard(t0);
     let at = t0;

@@ -76,15 +76,12 @@ exercises:
   - مبارح
   - اليوم
   - ساعتين
-- kind: tile_build
-  promptHe: אני אבוא ביום שישי
-  answer:
+- kind: listen_type
+  audio:
     ar: رح أجي يوم الجمعة
     heTranslit: רַח אַגִ'י יוֹם אִלְג'ֻמְעַה
-  distractors:
-  - السبت
-  - الأحد
-  - مبارح
+  answers:
+    - رح أجي يوم الجمعة
 - kind: tile_build
   promptHe: שעתיים? לא, בשלוש
   answer:

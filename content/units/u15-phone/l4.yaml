@@ -97,15 +97,12 @@ exercises:
   - دوشة
   - عنوان
   - شبكة
-- kind: tile_build
-  promptHe: "{אמור|אמרי} לכרים (גבר): כן, אני שומע אותך."
-  answer:
+- kind: listen_type
+  audio:
     ar: آه، بسمعك.
     heTranslit: אַהּ, בִּסְמַעַכּ.
-  distractors:
-  - دوشة
-  - لحظة
-  - نمرة
+  answers:
+    - آه، بسمعك.
   explainHe: "{ar:بسمعك} (אני שומע אותך) היא ההפך מ-{ar:ما بسمعك}. היא לכרים (גבר), ובלי י אחרי הסיומת."
 - kind: say_he_to_ar
   promptHe: שלח לי את התמונה (פונים לגבר)

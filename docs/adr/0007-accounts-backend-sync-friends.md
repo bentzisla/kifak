@@ -13,6 +13,7 @@ Learners lose everything when they change or reset a phone, cannot learn on two 
 ### 1. Accounts: optional, Sign in with Google
 - **Optional.** The app still opens straight into onboarding and the first lesson, with no sign-up. After lesson 1, and from Profile, the app offers "save your progress" with **Sign in with Google**. Friends need an account; nothing else does.
 - The client obtains a Google **OpenID Connect ID token**. The backend verifies it against Google's JWKS (`iss`, `aud` in our client ids, `exp`, `email_verified`) and issues its own tokens: an **access token** (JWT, 1 hour) and a **refresh token** (random 256-bit, stored only as a SHA-256 hash, 180 days, rotated on every use, with reuse detection that revokes the session).
+- *(Amended 2026-10-23, audit B11:)* a Google ID token is **single-use** (the Worker stores its SHA-256 until its own `exp` and refuses a second use with 401 `invalid_token`), and its `azp` claim, when present, must be one of our client ids; a full nonce bound to the sign-in request is left for the iOS work.
 - Tokens live in `expo-secure-store` on native and in `localStorage` on web.
 - **Account deletion** is in the app (Profile → Account) and on a web page served by the backend (Google Play requires both). It hard-deletes every row of the user.
 - **Sign in with Apple is deferred.** iPhone users use the web app (§5) until an iOS store build exists; Apple sign-in is then required by App Store guideline 4.8.
@@ -45,7 +46,7 @@ Learners lose everything when they change or reset a phone, cannot learn on two 
 - **Account prefs** are last-writer-wins on `updated_at`: name, address gender, Section 0 choice, daily goal, transliteration default, speech check. Device prefs are never synced.
 - Merging is a **set union by event id**, so it is commutative, idempotent and order-free. Two offline devices converge, and a guest database merges into an account on first sign-in.
 - **Protocol:** one endpoint, `POST /v1/sync {deviceId, schemaVersion, cursor, push[≤200]}` → `{accepted, rejected, pull, cursor, hasMore, stats}`. Shared Zod schemas live in `packages/sync-protocol`.
-- **Server checks:** schema validity, XP ≤ 50 per session, ≤ 40 sessions per day, timestamps clamped. The server keeps `user_stats` for friends.
+- **Server checks:** schema validity, XP ≤ 50 per session, ≤ 40 sessions per day, timestamps clamped. The server keeps `user_stats` for friends. *(Amended 2026-10-23, audit B7 / decision D6: every session is still stored and synced to the learner's own devices, however old, but only a session the server received within 3 days of its `local_day` feeds `user_stats`, so back-dating cannot fake a streak or XP that friends see; see `backend/api/README.md`.)*
 - **The path is stored as completed step ids** (`lesson:u01.l1`, `checkpoint:u05`), never as an index, so content updates cannot move a learner.
 - Recording a session is **one local transaction**.
 

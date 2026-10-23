@@ -21,7 +21,8 @@ import { encodeAudioBundle } from "./audio-bundle";
 export const PACK_VERSION = 1;
 /** Version of the `CourseBundle` shape inside the packs. Bump when an app that knows N cannot read N+1. */
 // 5: `Unit.characterVoices` (ADR 0015 §1a): an older app would key those lines by gender and play nothing.
-export const CONTENT_SCHEMA_VERSION = 5;
+// 6: dialogue `userTask: "say"` + `alsoAccept` (ADR 0021): an older app would show the hidden line as a `speak` line.
+export const CONTENT_SCHEMA_VERSION = 6;
 
 /** The part of a tools/tts-azure/manifest.json row this build needs. */
 export interface TtsManifestRow {

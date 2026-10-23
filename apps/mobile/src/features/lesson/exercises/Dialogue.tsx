@@ -3,7 +3,7 @@ import { checkAnswer, heG, lineVoices, resolveGender, type CheckResult, type Sim
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { characterVoicesOf, course, lexicon } from '@/data';
+import { characterVoicesOf, course, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
 import { AppText, Button, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
 
@@ -12,7 +12,8 @@ import { AudioButton } from '../components/AudioButton';
 import { ChoiceList } from '../components/ChoiceList';
 import { GlossableHebrew } from '../components/WordGloss';
 import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../components/layout';
-import { SpeakFlow } from '../components/SpeakFlow';
+import { BarSlotLink } from '../components/BottomBar';
+import { RecallFlow, SpeakFlow } from '../components/SpeakFlow';
 import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { useExerciseFooter } from '../components/useExerciseFooter';
@@ -21,6 +22,7 @@ import { correctHaptic, lightHaptic, wrongHaptic } from '../haptics';
 import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
 import { Avatar, speakerTint, type CharacterLike } from './dialogue/parts';
+import { TypingField } from './TypeAnswer';
 
 const TYPING_MS = 700;
 
@@ -29,9 +31,11 @@ type Colors = ReturnType<typeof useTheme>['theme']['colors'];
 /**
  * dialogue: a chat. Each speaker has a name and avatar; successive characters sit on opposite sides so a
  * story is not one person the whole way. Character lines type, then play, and stay until "הבא" (`dialogue-next`).
- * Learner `userTask` lines wait for select / tiles / speak. Each user line gets in-bubble ✓/✗ and also stays
+ * Learner `userTask` lines wait for select / tiles / speak / say. Each user line gets in-bubble ✓/✗ and also stays
  * until "הבא": nothing moves on by itself, and only the button advances (a tap on a bubble is for reading it). A speak line
  * skipped because the learner cannot speak now shows its text and waits for "הבא" like any other line.
+ * A `say` line (ADR 0021) shows only "איך אומרים בערבית?" and its Hebrew in the pending bubble; the learner says it from memory
+ * (the recall flow of `say_he_to_ar`), and any attempt fills the bubble with the Arabic. With speaking off it is typed.
  * The whole dialogue is graded once at the end.
  */
 export function Dialogue({
@@ -68,8 +72,13 @@ export function Dialogue({
   const [wrongPicks, setWrongPicks] = useState<Record<number, number[]>>({});
   /** line -> how many wrong tile orders were submitted (`tile_build` lines; also remounts the builder). */
   const [misses, setMisses] = useState<Record<number, number>>({});
+  /** `say` lines whose Arabic is shown in the bubble (after any attempt, ADR 0021 §2 step 2). */
+  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
   const reported = useRef(false);
   const showNow = useRef<() => void>(() => undefined);
+  // Speaking is off: the pref (the engine kept this dialogue only for its `say` lines) or "I can't speak now" in this lesson.
+  const micOn = useAppStore((s) => s.prefs.micOn);
+  const noSpeaking = !!skipSpeaking || !micOn;
 
   const characterOf = (speaker: string) => course.characters.find((ch) => ch.id === speaker);
   const speakerGenderOf = (speaker: string): 'm' | 'f' | undefined => {
@@ -172,7 +181,7 @@ export function Dialogue({
       { kind: 'dialogue', lines: [answer] },
       { addressGender: gender, lexicon },
     ).lines![0]!;
-    const step = judgeLineAttempt({ hasFirst: firstResults.current[index] !== undefined, verdict: res.verdict, skipped });
+    const step = judgeLineAttempt({ hasFirst: firstResults.current[index] !== undefined, verdict: res.verdict, skipped, recall: line.userTask === 'say' });
     if (step.recordAsAnswer) {
       firstResults.current[index] = res;
       setAnswers((a) => [...a, answer]);
@@ -195,12 +204,12 @@ export function Dialogue({
   };
 
   useEffect(() => {
-    if (isTask && line?.userTask === 'speak' && skipSpeaking && results[cur] === undefined) {
+    if (isTask && line?.userTask === 'speak' && noSpeaking && results[cur] === undefined) {
       // Not assessed (the engine records no grade, skill outcome or checkpoint score for it): never a fake "I said it right".
       commit({ kind: 'skipped' }, true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cur, skipSpeaking]);
+  }, [cur, noSpeaking]);
 
   const answered = (i: number) => results[i] !== undefined;
   const shownCount = Math.min(cur + 1, lines.length);
@@ -254,6 +263,7 @@ export function Dialogue({
               speakerId={l.speaker}
               pending={pendingTask}
               hintHe={pendingTask ? l.hintHe : undefined}
+              recall={pendingTask && l.userTask === 'say' ? { revealed: !!revealed[i] } : undefined}
               gender={gender}
               showTranslit={showTranslit}
               text={shownText}
@@ -276,7 +286,9 @@ export function Dialogue({
             showTranslit={showTranslit}
             disabled={disabled}
             onCommit={commit}
-            skipSpeaking={!!skipSpeaking}
+            onReveal={() => setRevealed((r) => ({ ...r, [cur]: true }))}
+            revealed={!!revealed[cur]}
+            skipSpeaking={noSpeaking}
             onCantSpeak={onCantSpeak}
             wrongPicks={wrongPicks[cur] ?? []}
             misses={misses[cur] ?? 0}
@@ -351,6 +363,7 @@ function Turn({
   speakerId,
   pending,
   hintHe,
+  recall,
   gender,
   showTranslit,
   text,
@@ -369,6 +382,8 @@ function Turn({
   speakerId: string;
   pending: boolean;
   hintHe?: string;
+  /** A pending `say` line (ADR 0021): the bubble asks for the Arabic of `hintHe`, and shows it once `revealed`. */
+  recall?: { revealed: boolean };
   gender: ExerciseProps['gender'];
   showTranslit: boolean;
   text: DialogueLine['text'];
@@ -385,7 +400,22 @@ function Turn({
   const filled = atEnd && !pending;
   const corner = { [bottomCorner(atEnd ? 'left' : 'right')]: radius.sm / 2 };
   const label = mine && pending ? 'התור שלך' : name;
-  const bubble = pending ? (
+  const bubble = pending && recall ? (
+    <View style={[styles.bubble, styles.pending, { borderColor: colors.primary, gap: space.s2 }, corner]} testID={`dialogue-say-${index}`}>
+      <AppText variant="heCaption" color="textSecondary">
+        איך אומרים בערבית?
+      </AppText>
+      {/* ADR 0020 §5: a word of the meaning opens its Arabic in this line, as a hint that costs that item. */}
+      <View testID={`dialogue-hint-${index}`}>
+        <GlossableHebrew text={heG(hintHe ?? '', gender)} variant="heH3" style={{ textAlign: 'auto' }} arabic={[resolveGender(text, gender).ar]} />
+      </View>
+      {recall.revealed ? (
+        <View testID={`dialogue-say-answer-${index}`} style={{ paddingTop: space.s1 }}>
+          <ArabicBlock text={text} gender={gender} showTranslit={showTranslit} size="S" align="start" />
+        </View>
+      ) : null}
+    </View>
+  ) : pending ? (
     <View style={[styles.bubble, styles.pending, { borderColor: colors.primary }, corner]}>
       {hintHe ? (
         // ADR 0020 §5: a word of the hint opens its Arabic in this line, as a hint that costs that item.
@@ -475,6 +505,9 @@ function Turn({
 
 interface TaskProps {
   line: DialogueLine;
+  /** `say` line: its Arabic is shown in the bubble (after an attempt). */
+  revealed: boolean;
+  onReveal: () => void;
   gender: ExerciseProps['gender'];
   showTranslit: boolean;
   disabled: boolean;
@@ -498,7 +531,30 @@ function RetryNote() {
   );
 }
 
-function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSpeak, onCommit, wrongPicks, misses, onGiveUp }: TaskProps) {
+function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSpeak, onCommit, wrongPicks, misses, onGiveUp, revealed, onReveal }: TaskProps) {
+  if (line.userTask === 'say') {
+    // ADR 0021 §2: the recall flow of `say_he_to_ar` (no phrase hints, record & compare, no mic), or typing with speaking off.
+    if (skipSpeaking) return <SayTyped gender={gender} disabled={disabled} onCommit={onCommit} />;
+    const expected = [line.text, ...(line.alsoAccept ?? [])].map((t) => resolveGender(t, gender).ar);
+    return (
+      <View style={{ alignSelf: 'stretch' }} testID="line-say">
+        <RecallFlow
+          nativeAudio={line.text}
+          expected={expected}
+          disabled={disabled}
+          revealed={revealed}
+          onReveal={onReveal}
+          onCantSpeak={onCantSpeak}
+          onStt={(transcript) => onCommit({ kind: 'stt', transcript })}
+          onSelf={(ok) => onCommit({ kind: 'self', ok })}
+          onDontKnow={() => {
+            onReveal();
+            onCommit({ kind: 'dont_know' });
+          }}
+        />
+      </View>
+    );
+  }
   if (line.userTask === 'select') {
     return (
       <View style={{ gap: space.s3, alignSelf: 'stretch' }}>
@@ -538,7 +594,26 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
   );
 }
 
-function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak' | 'wrongPicks' | 'misses' | 'onGiveUp'>) {
+/** A `say` line with speaking off (ADR 0021 §2 step 4): the same recall, typed in Arabic or transliteration, as `type_ar`. */
+function SayTyped({ gender, disabled, onCommit }: { gender: ExerciseProps['gender']; disabled: boolean; onCommit: (a: SimpleAnswer) => void }) {
+  const [draft, setDraft] = useState<SimpleAnswer | undefined>();
+  const check = () => {
+    if (draft && !disabled) onCommit(draft);
+  };
+  return (
+    <View style={{ gap: space.s4, alignSelf: 'stretch' }} testID="line-say-typed">
+      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: textAlignStart }}>
+        {heG('{כתוב|כתבי} בערבית', gender)}
+      </AppText>
+      {/* Every say line can be checked in transliteration: its answers carry their heTranslit (core `sayHeToArAsTypeAr`). */}
+      <TypingField allowModes disabled={disabled} onAnswerChange={(a) => setDraft(a?.kind === 'typed' ? a : undefined)} onSubmit={check} />
+      <Button title="בדיקה" fullWidth disabled={!draft || disabled} testID="line-check" onPress={check} />
+      {!disabled ? <BarSlotLink label={heG('לא {יודע|יודעת}', gender)} testID="dont-know" onPress={() => onCommit({ kind: 'dont_know' })} /> : null}
+    </View>
+  );
+}
+
+function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak' | 'wrongPicks' | 'misses' | 'onGiveUp' | 'revealed' | 'onReveal'>) {
   const target = resolveGender(line.text, gender);
   const distractors = line.distractors ?? [];
   const [placed, setPlaced] = useState<string[] | undefined>();

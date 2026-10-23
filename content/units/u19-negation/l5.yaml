@@ -54,6 +54,15 @@ exercises:
   - شو
   - مش
   - لأ
+- kind: listen_select
+  prompt:
+    ar: ما في ولا إشي.
+    heTranslit: מַא פִי וַלַא אִשִי.
+  options:
+    - שום דבר לא הסתדר
+    - אני עוד לא אכלתי
+    - אין כלום
+  answer: 2
 - kind: what_would_you_say
   situationHe: חבר (גבר) לא הגיע לעבודה. {שאל|שאלי} אותו למה לא הלך.
   options:
@@ -114,8 +123,8 @@ exercises:
     text:
       ar: ما رحت على الشغل. الباص ما إجا.
       heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל. אִלְבַּאס מַא אִגַ'א.
-    userTask: speak
-    hintHe: "{אמור|אמרי} שלא הלכת לעבודה, ושהאוטובוס לא בא"
+    userTask: say
+    hintHe: 'לא הלכתי לעבודה. האוטובוס לא בא.'
   - speaker: samira
     text:
       ar: ليش ما رحت؟ / ليش ما رحتي؟
@@ -169,8 +178,8 @@ exercises:
         f:
           ar: مش رايحة. مش رح أروح هلّق.
           heTranslit: מִש רַאיְחַה. מִש רַח אַרוּח הַלַּא.
-    userTask: speak
-    hintHe: "{אמור|אמרי} ש{אתה לא הולך|את לא הולכת}, ושלא {תלך|תלכי} עכשיו"
+    userTask: say
+    hintHe: '{אני לא הולך|אני לא הולכת}. אני לא אלך עכשיו.'
   - speaker: samira
     text:
       ar: لسّا؟

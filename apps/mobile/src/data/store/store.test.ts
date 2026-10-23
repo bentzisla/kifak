@@ -2,6 +2,7 @@ import {
   CHECKPOINT_FAIL_XP,
   CHECKPOINT_PASS_XP,
   REVIEW_XP_MIN,
+  WARMUP_MAX_SIZE,
   checkpointLessonId,
   isReviewableItem,
   newCard,
@@ -35,6 +36,8 @@ const repo = () => getRepo();
 
 const day1 = new Date('2026-10-05T08:00:00.000Z');
 const day2 = new Date('2026-10-06T08:00:00.000Z');
+/** Four days on: every card a first `good` made is due (no FSRS short-term steps, decision D1: 3 days, 4 for a tier-5 word). */
+const dueDay = new Date('2026-10-09T08:00:00.000Z');
 
 function summary(over: Partial<SessionSummary> = {}): SessionSummary {
   return {
@@ -499,29 +502,29 @@ describe('sessionOptionsFor', () => {
     expect(opts).toEqual({ levels: zeroLevels, lexicon, lessonType: l0.type, medianLatencyMs: {}, warmup: [], msaForms, contrastPartners: {} });
   });
 
-  it('warms up with up to 3 due review exercises once the learner has cards, and the same lesson on the same day gets the same ones', async () => {
+  it('warms up with due review exercises (3 to 8 by review pressure, ADR 0019 §2) once the learner has cards, and the same lesson on the same day gets the same ones', async () => {
     await store().init();
     await record(0);
     const lesson1 = getLesson(lessonAt(1))!;
 
     expect(store().sessionOptionsFor(lesson1, day1).warmup).toEqual([]); // nothing is due minutes after learning
-    const warmup = store().sessionOptionsFor(lesson1, day2).warmup!;
+    const warmup = store().sessionOptionsFor(lesson1, dueDay).warmup!;
 
     expect(warmup.length).toBeGreaterThanOrEqual(1);
-    expect(warmup.length).toBeLessThanOrEqual(3);
+    expect(warmup.length).toBeLessThanOrEqual(WARMUP_MAX_SIZE);
     expect(warmup.some((e) => e.kind === 'intro_card')).toBe(false);
-    expect(store().sessionOptionsFor(lesson1, day2).warmup).toEqual(warmup);
+    expect(store().sessionOptionsFor(lesson1, dueDay).warmup).toEqual(warmup);
   });
 
   it('never warms up a checkpoint or a review, however much is due', async () => {
     await store().init();
     await record(0);
     const checkpoint = { id: checkpointLessonId('u01'), type: 'real_life' as const, newItems: [], reviewItems: [], exercises: getLesson(lessonAt(0))!.exercises };
-    const review = { ...getLesson(lessonAt(1))!, id: 'review.2026-10-06' };
+    const review = { ...getLesson(lessonAt(1))!, id: 'review.2026-10-09' };
 
-    expect(store().sessionOptionsFor(checkpoint, day2).warmup).toEqual([]);
-    expect(store().sessionOptionsFor(review, day2).warmup).toEqual([]);
-    expect(store().sessionOptionsFor(getLesson(lessonAt(1))!, day2).warmup!.length).toBeGreaterThan(0); // the same cards do warm up a lesson
+    expect(store().sessionOptionsFor(checkpoint, dueDay).warmup).toEqual([]);
+    expect(store().sessionOptionsFor(review, dueDay).warmup).toEqual([]);
+    expect(store().sessionOptionsFor(getLesson(lessonAt(1))!, dueDay).warmup!.length).toBeGreaterThan(0); // the same cards do warm up a lesson
   });
 
   it('does not use the lesson being replayed as its own warm-up', async () => {
@@ -529,7 +532,7 @@ describe('sessionOptionsFor', () => {
     await record(0);
     const l0 = getLesson(lessonAt(0))!;
 
-    const warmup = store().sessionOptionsFor(l0, day2).warmup!;
+    const warmup = store().sessionOptionsFor(l0, dueDay).warmup!;
 
     for (const e of warmup) expect(l0.exercises).not.toContainEqual(e);
   });
@@ -800,10 +803,10 @@ describe('recordReviewResult: what the learner earned', () => {
     await store().init();
     await record(0);
     const l0 = getLesson(lessonAt(0))!;
-    await store().refreshDue(day2);
+    await store().refreshDue(dueDay);
     expect(store().dueCount).toBe(l0.newItems.length);
 
-    await store().recordReviewResult({ lessonId: 'review.2026-10-06', result: summary({ itemGrades: l0.newItems.map((itemId) => ({ itemId, grade: 'good' as const })), newItemsLearned: [] }), now: day2 });
+    await store().recordReviewResult({ lessonId: 'review.2026-10-09', result: summary({ itemGrades: l0.newItems.map((itemId) => ({ itemId, grade: 'good' as const })), newItemsLearned: [] }), now: dueDay });
 
     expect(store().dueCount).toBe(0);
     expect(store().reviewPressure).toBe(0);
@@ -812,7 +815,7 @@ describe('recordReviewResult: what the learner earned', () => {
 
 describe('review pressure (ADR 0008 §2); Continue never waits for a due review (ADR 0009 §2, withdrawn)', () => {
   const t0 = day1;
-  const nowDue = day2;
+  const nowDue = dueDay;
 
   async function expectPressure(ids: readonly string[], dueCount: number, pressure: number) {
     await store().init();
