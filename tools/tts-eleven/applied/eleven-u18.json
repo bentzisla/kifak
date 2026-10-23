@@ -801,15 +801,6 @@
   "sent": "جودي قالت: أنا مبسوطة. ونامت."
  },
  {
-  "key": "0c32c2d28cb53ac4",
-  "gender": "f",
-  "voice": "Salma",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "وإنتَ شو قلت؟",
-  "sent": "وإنتَ شو قلت؟"
- },
- {
   "key": "954a7e7538b94020",
   "gender": "f",
   "voice": "Salma",
@@ -891,15 +882,6 @@
   "sent": "وإنتِ؟"
  },
  {
-  "key": "4e3bedc8a57c1377",
-  "gender": "f",
-  "voice": "Salma",
-  "model": "eleven_v4",
-  "take": "t1",
-  "ar": "أنا قلت: إنتَ نمت!",
-  "sent": "أنا أُلْت: إنتَ نمت!"
- },
- {
   "key": "ce354d77c54a488b",
   "gender": "f",
   "voice": "Salma",
@@ -907,24 +889,6 @@
   "take": "t0",
   "ar": "كريم نام، وإنتِ شفتي حيفا!",
   "sent": "كريم نام، وإنتِ شفتي حيفا!"
- },
- {
-  "key": "c6fa01b8637aaf7e",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "إنتَ نمت!",
-  "sent": "إنتَ نمت!"
- },
- {
-  "key": "57c49db983028115",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "إنتَ شفت حيفا!",
-  "sent": "إنتَ شفت حيفا!"
  },
  {
   "key": "dfe16820ebf97cc6",
@@ -997,5 +961,41 @@
   "take": "t2",
   "ar": "هنّي شافوا السوق",
   "sent": "هُنِّي شافوا السّوءْ"
+ },
+ {
+  "key": "9efb965f73962c92",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتَ شو قلت؟",
+  "sent": "وإنْتِهْ شو أُلْت؟"
+ },
+ {
+  "key": "07b87e559550e391",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "أنا قلت: إنتَ نمت!",
+  "sent": "أنا اُلْت: إنْتِهْ نمت!"
+ },
+ {
+  "key": "443038f4bf21f194",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتَ نمت!",
+  "sent": "إنْتِهْ نمت!"
+ },
+ {
+  "key": "af4b7b9bb6636f8b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتَ شفت حيفا!",
+  "sent": "إنْتِهْ شفت حيفا!"
  }
 ]

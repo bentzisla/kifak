@@ -69,7 +69,7 @@
   "ar": "قلت",
   "heTranslit": "אֻלְת",
   "send": "أُلْت",
-  "note": "I said; read with a g, gult (u18)"
+  "note": "I said; read with a g, gult (u18). In Salma's أنا قلت: إنتَ نمت! (u18.l6, 2026-10-23) أُلْت was heard alt; اُلْت was picked."
  },
  {
   "ar": "قال",
@@ -297,7 +297,6 @@
   "ar": "إنتَ",
   "heTranslit": "אִנְתֶה",
   "send": "إنْتِهْ",
-  "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule (u01-u25, 2026-10-23).",
-  "heard": false
+  "note": "you (m), said inte (Ben 2026-10-23). Plain إنتَ is read inta, إنتِ inti; the final ِهْ is the -e of the imala rule. Ben accepted it in 27 of 28 u01-u25 lines; in Salma's من وين إنتَ؟ it was heard as inti and إنتِه (no sukun) was picked."
  }
 ]
