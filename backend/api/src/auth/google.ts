@@ -2,6 +2,8 @@ import { errors, jwtVerify } from "jose";
 import type { AppDeps } from "../deps";
 
 export type GoogleIdentity = {
+  /** The token's `exp` (seconds): how long the token is remembered as used. */
+  expiresAtSec: number;
   /** Google's stable account id; the only key accounts are matched on (never the email). */
   sub: string;
   email: string;
@@ -33,7 +35,8 @@ export function parseClientIds(raw: string | undefined): string[] {
 
 /**
  * Verifies a Google OpenID Connect ID token (ADR 0007 §1): signature against Google's keys (RS256 only), `iss`,
- * `aud` is one of our client ids, `exp` is present and in the future, and the email is verified.
+ * `aud` is one of our client ids, `azp` (when present) is one of our client ids, `exp` is present and in the future, and
+ * the email is verified. That a token is used only once is decided by the caller (`consumeGoogleToken`), after this passes.
  *
  * `code` of a failure is deliberately coarse: a token that fails any check of where it comes from (signature, issuer,
  * audience, expiry, subject) is only "invalid". One exception: a genuine token of ours whose email Google has not
@@ -60,7 +63,10 @@ export async function verifyGoogleIdToken(
     if (payload["email_verified"] !== true) return { ok: false, status: 401, code: "email_not_verified" };
     const email = payload["email"];
     if (typeof email !== "string" || !email || email.length > 320) return invalid();
-    return { ok: true, identity: { sub: payload.sub, email, givenName: payload["given_name"], name: payload["name"], picture: payload["picture"] } };
+    // `azp` (the client the token was issued to) is optional in Google's tokens; when present it must be one of ours.
+    const azp = payload["azp"];
+    if (azp !== undefined && (typeof azp !== "string" || !clientIds.includes(azp))) return invalid();
+    return { ok: true, identity: { expiresAtSec: payload.exp!, sub: payload.sub, email, givenName: payload["given_name"], name: payload["name"], picture: payload["picture"] } };
   } catch (err) {
     // A token problem is the client's (401). Google's key endpoint being unreachable or answering badly is ours (503).
     const tokenProblem = err instanceof errors.JOSEError && !KEY_FETCH_PROBLEMS.has(err.code);

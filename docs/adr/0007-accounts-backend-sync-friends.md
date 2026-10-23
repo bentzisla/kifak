@@ -13,6 +13,7 @@ Learners lose everything when they change or reset a phone, cannot learn on two 
 ### 1. Accounts: optional, Sign in with Google
 - **Optional.** The app still opens straight into onboarding and the first lesson, with no sign-up. After lesson 1, and from Profile, the app offers "save your progress" with **Sign in with Google**. Friends need an account; nothing else does.
 - The client obtains a Google **OpenID Connect ID token**. The backend verifies it against Google's JWKS (`iss`, `aud` in our client ids, `exp`, `email_verified`) and issues its own tokens: an **access token** (JWT, 1 hour) and a **refresh token** (random 256-bit, stored only as a SHA-256 hash, 180 days, rotated on every use, with reuse detection that revokes the session).
+- *(Amended 2026-10-23, audit B11:)* a Google ID token is **single-use** (the Worker stores its SHA-256 until its own `exp` and refuses a second use with 401 `invalid_token`), and its `azp` claim, when present, must be one of our client ids; a full nonce bound to the sign-in request is left for the iOS work.
 - Tokens live in `expo-secure-store` on native and in `localStorage` on web.
 - **Account deletion** is in the app (Profile → Account) and on a web page served by the backend (Google Play requires both). It hard-deletes every row of the user.
 - **Sign in with Apple is deferred.** iPhone users use the web app (§5) until an iOS store build exists; Apple sign-in is then required by App Store guideline 4.8.

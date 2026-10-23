@@ -16,9 +16,9 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received migrations", () => {
-  it("creates the eleven tables", async () => {
-    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_reports", "reports", "user_stats", "users"]);
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received + 0010_used_google_tokens migrations", () => {
+  it("creates the twelve tables", async () => {
+    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_reports", "reports", "used_google_tokens", "user_stats", "users"]);
   });
 
   it("creates the columns the Drizzle schema expects", async () => {
@@ -51,7 +51,7 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'idx_%' ORDER BY name").all<{ name: string }>();
     expect(results.map((r) => r.name)).toEqual([
       "idx_auth_sessions_prev_refresh", "idx_auth_sessions_user_id", "idx_blocks_blocked", "idx_events_user_counted_day_xp", "idx_events_user_seq",
-      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_problem_reports_handled", "idx_problem_reports_user_day", "idx_reports_reporter", "idx_reports_target", "idx_users_handle_lower",
+      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_problem_reports_handled", "idx_problem_reports_user_day", "idx_reports_reporter", "idx_reports_target", "idx_used_google_tokens_expires", "idx_users_handle_lower",
     ]);
   });
 

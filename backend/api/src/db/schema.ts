@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 /**
- * Mirrors migrations/0001_init.sql to 0009_event_received.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1.
+ * Mirrors migrations/0001_init.sql to 0010_used_google_tokens.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1.
  *
  * Columns, keys and indexes are mirrored; the SQL's CHECK constraints (enum-like `status`, `reason` and `source` columns,
  * `follower_id <> followee_id`, the size limits of problem reports and so on) are NOT: they live only in the migrations, and
@@ -78,6 +78,16 @@ export const events = sqliteTable(
     // Covering index of the streak, week and chart queries (counted = 1 first, so uncounted rows are never scanned) and of the per-day session cap.
     index("idx_events_user_counted_day_xp").on(t.userId, t.counted, t.localDay, t.xp),
   ],
+);
+
+/** SHA-256 (hex) of every Google ID token that signed in, kept until the token's own `exp` (audit B11, migration 0010). WITHOUT ROWID in SQL. */
+export const usedGoogleTokens = sqliteTable(
+  "used_google_tokens",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    expiresAt: text("expires_at").notNull(),
+  },
+  (t) => [index("idx_used_google_tokens_expires").on(t.expiresAt)],
 );
 
 export const accountPrefs = sqliteTable("account_prefs", {

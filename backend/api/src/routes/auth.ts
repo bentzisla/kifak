@@ -5,6 +5,7 @@ import { Hono } from "hono";
 import { getCookie } from "hono/cookie";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { parseClientIds, verifyGoogleIdToken } from "../auth/google";
+import { consumeGoogleToken } from "../auth/usedTokens";
 import { jwtSecretConfigured, newRefreshToken, signAccessToken } from "../auth/tokens";
 import { REVOKED_SESSION_KEEP_DAYS } from "../auth/sweep";
 import { authResponse } from "../auth/view";
@@ -53,6 +54,12 @@ async function signInWithGoogle(
   const { identity } = verdict;
 
   const d = db(c.env);
+  // A Google ID token signs in once (audit B11): a second use of the same token, even a valid one, is refused like any bad token.
+  // After every other check, so only a genuine token is remembered, and before the account is touched. A sign-in whose answer
+  // was lost needs a new token; the app asks Google again on each tap.
+  if (!(await consumeGoogleToken(d, idToken, identity.expiresAtSec, now))) {
+    return { ok: false, status: 401, code: "invalid_token", message: "The Google sign-in token was not accepted." };
+  }
   const nowIso = now.toISOString();
   const displayName = initialDisplayName(identity.givenName, identity.name);
   const avatarUrl = safeAvatarUrl(identity.picture);
