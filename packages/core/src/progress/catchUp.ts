@@ -1,0 +1,76 @@
+import type { Lesson, LexiconItem } from '@app/content-schema';
+
+import { testedItems } from '../engine/answers';
+import { LEVELS, levelPosition, type LevelSection } from './level';
+import { unitIdOfLessonId, type PathStep } from './path';
+
+/**
+ * Catch-up lessons (ADR 0023): lessons a content update put behind the learner's frontier and that they never
+ * completed (`derivePath`'s `newBefore`), in path order. Checkpoints behind the frontier are not catch-up.
+ */
+export function catchUpLessons(steps: readonly PathStep[], newBefore: readonly number[] | undefined): string[] {
+  const out: string[] = [];
+  for (const i of newBefore ?? []) {
+    const step = steps[i];
+    if (step?.kind === 'lesson') out.push(step.lessonId);
+  }
+  return out;
+}
+
+/** The items a lesson uses as known or teaches: its `newItems`, `reviewItems` and every item its exercises test. */
+export function lessonItemIds(lesson: Pick<Lesson, 'newItems' | 'reviewItems' | 'exercises'>, lexicon: Record<string, LexiconItem>): Set<string> {
+  const out = new Set<string>([...lesson.newItems, ...lesson.reviewItems]);
+  for (const ex of lesson.exercises) for (const id of testedItems(ex, lexicon)) out.add(id);
+  return out;
+}
+
+export type CatchUpGate = { kind: 'open' } | { kind: 'catchUp'; lessonId: string };
+
+/**
+ * ADR 0023 §4: the catch-up lesson Continue plays first because the next lesson uses one of its words (`needed`, the
+ * next lesson's `lessonItemIds`), else open. `catchUp` is in path order with each lesson's `newItems`; the first one
+ * that teaches a needed item wins. Items the learner already met elsewhere (`introduced`) never close the gate.
+ */
+export function catchUpGate(input: {
+  catchUp: readonly { lessonId: string; newItems: readonly string[] }[];
+  needed: ReadonlySet<string>;
+  introduced: ReadonlySet<string>;
+}): CatchUpGate {
+  for (const l of input.catchUp) {
+    if (l.newItems.some((id) => input.needed.has(id) && !input.introduced.has(id))) return { kind: 'catchUp', lessonId: l.lessonId };
+  }
+  return { kind: 'open' };
+}
+
+/**
+ * The last unit of the section that completes each level (ADR 0022 §2; `content/reference/level-vocab.yaml` `levels`).
+ * B1+ (Section 6) is a band inside B1 on the app's scale, so it has no entry.
+ */
+export const LEVEL_LAST_UNIT: Readonly<Record<string, string>> = { A1: 'u16', A2: 'u24', B1: 'u42', B2: 'u62', C1: 'u72', C2: 'u82' };
+
+/**
+ * ADR 0023 §5: the index in `LEVELS` the learner may not reach while these catch-up lessons are unplayed: the lowest level
+ * whose last unit is at or after one of their units. Undefined when nothing caps the level.
+ */
+export function catchUpLevelCap(catchUpLessonIds: readonly string[]): number | undefined {
+  let cap: number | undefined;
+  for (const id of catchUpLessonIds) {
+    const unit = unitIdOfLessonId(id);
+    if (!unit) continue;
+    const level = LEVELS.findIndex((lv) => LEVEL_LAST_UNIT[lv] !== undefined && LEVEL_LAST_UNIT[lv]! >= unit);
+    if (level >= 0 && (cap === undefined || level < cap)) cap = level;
+  }
+  return cap;
+}
+
+/**
+ * The completed-lesson count to show while `cap` holds: the largest count up to `completedLessons` whose position on
+ * the scale (`levelPosition`) stays below level `cap`. Passing it to `levelEstimate` keeps the level, the bar and a
+ * friend's view of it below that level. Unchanged without a cap.
+ */
+export function cappedCompletedLessons(sections: readonly LevelSection[], completedLessons: number, cap: number | undefined): number {
+  if (cap === undefined) return completedLessons;
+  let n = Math.max(0, completedLessons);
+  while (n > 0 && levelPosition(sections, n) >= cap) n--;
+  return n;
+}

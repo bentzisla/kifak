@@ -890,5 +890,39 @@ const okGt = gtRemedy({ items: ['w.salam'] });
 check('grammar_tip accepts a valid remedyFor', okGt.code === 0, JSON.stringify(okGt.json.errors));
 check('grammar_tip with an unknown remedyFor item is an error', hasErr(gtRemedy({ items: ['w.nope'] }), /remedyFor references unknown item/));
 
+console.log('ADR 0022: level vocabulary standard');
+const LEVELS = { A1: ['u09', 'u16'], A2: ['u17', 'u24'] };
+const levelVocab = (words, unitId) => mutated((edit, tmp) => {
+  if (unitId) edit('units/u01-test/unit.yaml', (d) => { d.id = unitId; });
+  if (words) {
+    fs.mkdirSync(path.join(tmp, 'reference'));
+    writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words });
+  }
+});
+const lvErrors = (r) => r.json.errors.filter((e) => e.file === 'reference/level-vocab.yaml');
+check('no list and no unit from u09 on: nothing to check', lvErrors(levelVocab(null)).length === 0);
+check('no list once a unit from u09 on exists is an error', hasErr(levelVocab(null, 'u17'), /level vocabulary standard \(ADR 0022\)/));
+const lvOk = levelVocab([
+  { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] },
+  { level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u33', late: true, belongs: 'u07' },
+  { level: 'A2', ar: 'جامعة', he: 'אוניברסיטה', plan: 'u20' },
+]);
+check('taught, planned and planned-late words pass', lvErrors(lvOk).length === 0, JSON.stringify(lvErrors(lvOk)));
+check('the late words of a level are counted in one warning', lvOk.json.warnings.some((w) => /1 of 2 A1 words reach learners after u16 \(0 taught late, 1 planned late\)/.test(w.message)));
+check('a word planned for a unit that exists is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u01' }]), /planned for u01, which exists/));
+check('a word planned after its level without late: true is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u33' }]), /u33 is after u16.*late: true/));
+check('late: true within the level is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u12', late: true }]), /late: true but u12 is within A1/));
+check('an unknown lexicon item is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: ['w.nope'] }]), /unknown lexicon item w\.nope/));
+check('items and plan together are an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'], plan: 'u33', late: true }]), /exactly one of items/));
+check('an unknown level is an error', hasErr(levelVocab([{ level: 'B7', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }]), /level "B7" is not one of/));
+check('the same word twice is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }, { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }]), /listed twice/));
+const lvCatchUp = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01' }]);
+check('a word waiting for a catch-up lesson in an existing unit passes (ADR 0023)', lvErrors(lvCatchUp).length === 0, JSON.stringify(lvErrors(lvCatchUp)));
+check('catch-up words are counted in one warning', lvCatchUp.json.warnings.some((w) => /1 of 1 A1 words wait for a catch-up lesson/.test(w.message)));
+check('catchUp for a unit that is not written is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u40' }]), /catchUp u40 is not a unit yet/));
+check('catchUp with items is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'], catchUp: 'u01' }]), /exactly one of items/));
+check('catchUp with late or belongs is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', belongs: 'u01' }]), /late and belongs are for plan only/));
+check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 words/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

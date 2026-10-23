@@ -1,4 +1,5 @@
 import { lexicon } from '../content';
+import { plannedSections } from '../levelSections';
 import { loadClientStats, syncNow as runSync, SyncTransportError, type SyncReport, type SyncTransport } from '../sync';
 import { flushReports, setReportUser } from '../reports/runtime';
 import { getRepo } from '../stores';
@@ -222,7 +223,7 @@ async function syncOnce(): Promise<SyncReport | undefined> {
   const wire = guarded(transport, gen, user);
   try {
     set({ syncStatus: 'syncing' });
-    const clientStats = await loadClientStats(repo, get().steps, today(now));
+    const clientStats = await loadClientStats(repo, get().steps, today(now), plannedSections());
     const report = await runSync({ repo, transport: wire.transport, now, lexicon, clientStats });
     if (!stillOurs()) return report; // signed out, or another account: whatever happened is not for this store's numbers
     if (report.status === 'upgrade_required') runtime.tooOld = true;

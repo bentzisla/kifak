@@ -5,6 +5,7 @@ export * from './store';
 export { contentDownloadsEnabled } from './packs/store';
 export { currentContentVersion } from './packs/contentVersion';
 export * from './changelog';
+export { plannedSections } from './levelSections';
 export { failureKindOfHttp, SyncTransportError } from './sync';
 export type { SyncTransport, SyncReport } from './sync';
 export { onNetworkBack } from './sync/networkBack';

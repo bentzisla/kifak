@@ -2,6 +2,7 @@ export * from './localDay';
 export * from './xp';
 export * from './streak';
 export * from './path';
+export * from './catchUp';
 export * from './sectionRefresh';
 export * from './reviewStep';
 export * from './level';

@@ -27,7 +27,7 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
   const order = lessonOrder(course);
   const lesson = buildReviewLesson({
     items,
-    lessons: playedLessons(state.steps, state.path.nextIndex, state.lessonProgress),
+    lessons: playedLessons(state.steps, state.path, state.lessonProgress),
     learned,
     lexicon,
     lessonOrder: order,

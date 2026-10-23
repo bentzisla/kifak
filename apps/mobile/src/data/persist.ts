@@ -31,6 +31,7 @@ import {
   type LatencySample,
   type LessonRun,
   type LocalDay,
+  type PathState,
   type PathStep,
   type SessionEvent,
   type SessionSummary,
@@ -206,6 +207,8 @@ export type SessionWritten = {
   event: SessionEvent;
   /** The path position after the session. */
   nextIndex: number;
+  /** Lessons behind `nextIndex` never completed (catch-up lessons, ADR 0023): `derivePath`'s `newBefore`. */
+  newBefore: number[];
   /** The XP appended to the log for this session. */
   xp: number;
   /** Distinct items this session graded `good` or `easy`. */
@@ -309,11 +312,12 @@ export async function writeSession(r: ProgressRepo, w: SessionWrite): Promise<Se
       await r.upsertCompletedStep(stepId, event.createdAt, event.accuracy);
       completed.add(stepId);
     }
-    const { nextIndex } = derivePath(completed, w.steps);
+    const { nextIndex, newBefore } = derivePath(completed, w.steps);
     if (target.kind !== 'review') await r.setPath({ nextIndex, includeSection0: w.includeSection0 });
     return {
       event,
       nextIndex,
+      newBefore,
       xp,
       strengthened: new Set(applied.filter((a) => a.grade === 'good' || a.grade === 'easy').map((a) => a.itemId)).size,
       newCards: created.length,
@@ -461,13 +465,14 @@ export async function writeTestOut(r: ProgressRepo, w: TestOutWrite): Promise<Te
       completed.add(stepIdOf(checkpointStep));
     }
 
-    const { nextIndex } = derivePath(completed, w.steps);
+    const { nextIndex, newBefore } = derivePath(completed, w.steps);
     await r.setPath({ nextIndex, includeSection0: w.includeSection0 });
     await r.setKv(TESTOUT_RUNS_KEY, '[]');
     return {
       event,
       events: [...lessonEvents, event],
       nextIndex,
+      newBefore,
       xp,
       strengthened: new Set(tested.applied.filter((a) => a.grade === 'good' || a.grade === 'easy').map((a) => a.itemId)).size,
       newCards,
@@ -518,7 +523,12 @@ export async function ensureBaseline(
 
 /** Where the guided path stands: the frontier of the completed steps, from step ids, never from a stored index. */
 export async function loadNextIndex(r: ProgressRepo, steps: readonly PathStep[]): Promise<number> {
-  return derivePath(new Set((await r.getCompletedSteps()).keys()), steps).nextIndex;
+  return (await loadPathState(r, steps)).nextIndex;
+}
+
+/** `loadNextIndex` with the lessons behind it that were never completed (catch-up lessons, ADR 0023). */
+export async function loadPathState(r: ProgressRepo, steps: readonly PathStep[]): Promise<PathState> {
+  return derivePath(new Set((await r.getCompletedSteps()).keys()), steps);
 }
 
 /**

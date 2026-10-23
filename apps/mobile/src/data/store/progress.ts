@@ -29,6 +29,7 @@ import { getRepo, goalFor, loadCardSnapshot, today } from './helpers';
 import { cardPatch, loadNumbers, loadStoreState } from './load';
 import { loadDerivedSignals } from './signals';
 import { outcomeOf, type SessionOutcome } from './outcome';
+import { catchUpGateState } from './catchUp';
 import { sectionRefreshState } from './refresh';
 import { reviewStepState } from './reviewStep';
 import { syncingAs } from './syncRuntime';
@@ -127,8 +128,8 @@ export type ProgressSlice = {
    */
   refreshDay(now?: Date): Promise<void>;
   /**
-   * The Continue button's destination: the section refresh while its gate is closed (ADR 0009 §3), else the next path
-   * step. Due reviews never come first (ADR 0009 §2, withdrawn); they are on the Practice tab.
+   * The Continue button's destination: the section refresh while its gate is closed (ADR 0009 §3), a review step (ADR
+   * 0019 §2), a catch-up lesson the next lesson needs (ADR 0023 §4), else the next path step. Due reviews never come first (ADR 0009 §2, withdrawn); they are on the Practice tab.
    */
   continueAction(now?: Date): ContinueAction;
   /** Streak to display now (0 once a full day was missed). */
@@ -195,7 +196,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
     set((s) => ({
       streak,
       // `written.nextIndex` is an index into `steps`; a content update may have replaced them meanwhile (settled below).
-      ...(s.steps === steps ? { path: { nextIndex: written.nextIndex } } : {}),
+      ...(s.steps === steps ? { path: { nextIndex: written.nextIndex, newBefore: written.newBefore } } : {}),
       ...numbers,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
       ...(written.challenge ? { challengeState: written.challenge.after } : {}),
@@ -225,7 +226,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       challengeMode: get().prefs.challenge,
     });
     const numbers = await loadNumbers(r, now, get().prefs.dailyGoalMinutes);
-    set((s) => ({ streak, ...(s.steps === steps ? { path: { nextIndex: written.nextIndex } } : {}), ...numbers }));
+    set((s) => ({ streak, ...(s.steps === steps ? { path: { nextIndex: written.nextIndex, newBefore: written.newBefore } } : {}), ...numbers }));
     if (get().steps !== steps) await settlePath();
     get().scheduleContentRefresh(now);
     get().scheduleSync();
@@ -250,6 +251,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       state: state.path,
       sectionRefresh: sectionRefreshState(state, now).gate,
       reviewStep: reviewStepState(state, now).gate,
+      catchUp: catchUpGateState(state),
     });
   },
 

@@ -88,7 +88,7 @@ export const createTestOutSlice: StateCreator<AppState, [], [], TestOutSlice> = 
       streak,
       recentLessonRuns: [],
       // `written.nextIndex` is an index into `steps`; a content update may have replaced them meanwhile (settled below).
-      ...(s.steps === steps ? { path: { nextIndex: written.nextIndex } } : {}),
+      ...(s.steps === steps ? { path: { nextIndex: written.nextIndex, newBefore: written.newBefore } } : {}),
       ...numbers,
       lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
     }));

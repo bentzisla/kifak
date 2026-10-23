@@ -80,7 +80,7 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
         notIntroduced: new Set(states.filter((s) => !introduced.has(s.itemId)).map((s) => s.itemId)),
         now,
         importanceOf: importanceOfId,
-        lessons: playedLessons(steps, path.nextIndex, lessonProgress).filter((l) => l.id !== lesson.id),
+        lessons: playedLessons(steps, path, lessonProgress).filter((l) => l.id !== lesson.id),
         lexicon,
         learned: new Set(Object.keys(cards)),
         lessonOrder: lessonOrder(course),
@@ -120,7 +120,7 @@ function sectionStepIds(state: Pick<AppState, 'steps'>, lessonId: string): Set<s
 
 /** The remedy card to open `lesson` with (ADR 0018 §4-§5), from the played lessons' linked cards and the learner's signals. */
 function remedyFor(state: AppState, lesson: Lesson, now: Date): RemedySlot | undefined {
-  const played = playedLessons(state.steps, state.path.nextIndex, state.lessonProgress);
+  const played = playedLessons(state.steps, state.path, state.lessonProgress);
   const picked = pickRemedy({
     cards: remedyCardsOf(played),
     requested: state.remedyRequests.map(requestedCard).filter((c): c is RemedyCard => c !== undefined),

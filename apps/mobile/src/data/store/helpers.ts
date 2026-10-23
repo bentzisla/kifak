@@ -11,6 +11,7 @@ import {
   toLocalDay,
   type CardJson,
   type ItemState,
+  type PathState,
   type PathStep,
 } from '@app/core';
 import { getCalendars } from 'expo-localization';
@@ -98,11 +99,16 @@ export async function loadCardSnapshot(r: ProgressRepo, now: Date): Promise<Card
   return snapshotOf(await r.getCards(), now);
 }
 
-/** Lessons the learner has played: path lessons before the current step, plus replays (any lesson with progress). */
-export function playedLessons(steps: readonly PathStep[], nextIndex: number, progress: Record<string, LessonProgress>): Lesson[] {
+/**
+ * Lessons the learner has played: path lessons before the current step, plus replays (any lesson with progress). A
+ * catch-up lesson behind the frontier (`path.newBefore`, ADR 0023) counts only once played: until then its items were
+ * never introduced, so no review may draw on it.
+ */
+export function playedLessons(steps: readonly PathStep[], path: PathState, progress: Record<string, LessonProgress>): Lesson[] {
   const ids = new Set(Object.keys(progress));
+  const notPlayed = new Set(path.newBefore ?? []);
   steps.forEach((step, i) => {
-    if (i < nextIndex && step.kind === 'lesson') ids.add(step.lessonId);
+    if (i < path.nextIndex && step.kind === 'lesson' && !notPlayed.has(i)) ids.add(step.lessonId);
   });
   return allLessons().filter((l) => ids.has(l.id));
 }

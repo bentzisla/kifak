@@ -25,7 +25,7 @@ export function heroMinutes(step: HeroStep): number {
 
 /**
  * The card's headline: the lesson's own name ("בבית הקפה", else "שיעור 3", a story "סיפור"), "נקודת ביקורת",
- * "רענון סוף החלק" (the `refresh` action, or `opts.refresh` for a caller that decided the refresh comes first itself)
+ * "שיעור השלמה" (a catch-up lesson the next lesson needs, ADR 0023 §4), "רענון סוף החלק" (the `refresh` action, or `opts.refresh` for a caller that decided the refresh comes first itself)
  * or "חזרה קצרה".
  */
 export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; lessonType?: LessonTypeHe; lessonTitle?: string } = {}): string {
@@ -33,6 +33,8 @@ export function heroTitle(action: ContinueAction, opts: { refresh?: boolean; les
   switch (action.kind) {
     case 'lesson':
       return opts.lessonTitle?.trim() || lessonNameHe(action.lessonId, opts.lessonType);
+    case 'catchUp':
+      return 'שיעור השלמה';
     case 'checkpoint':
       return 'נקודת ביקורת';
     case 'refresh':
@@ -51,7 +53,7 @@ export function heroSubtitle(step: HeroStep, opts: { refreshCount?: number }): s
     const words = opts.refreshCount === 1 ? 'מילה אחת לרענון' : `${opts.refreshCount} מילים לרענון`;
     return `${words}, ${minutes}`;
   }
-  const what = step === 'checkpoint' ? 'סוף היחידה' : step === 'lesson' ? 'השיעור הבא' : undefined;
+  const what = step === 'checkpoint' ? 'סוף היחידה' : step === 'lesson' ? 'השיעור הבא' : step === 'catchUp' ? 'קודם השלמה קצרה' : undefined;
   return what ? `${what}, ${minutes}` : minutes;
 }
 

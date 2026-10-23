@@ -5,7 +5,7 @@ import { refreshContentInBackground, removeContentUnit } from '../packs/boot';
 import { downloadGate, type Connection } from '../packs/connection';
 import { getConnection } from '../packs/network';
 import { contentDownloadsEnabled, contentInventory } from '../packs/store';
-import { loadNextIndex } from '../persist';
+import { loadPathState } from '../persist';
 import type { ProgressRepo } from '../repo';
 import { deriveContentStatus, type UnitContentStatus } from './contentStatus';
 import { getRepo } from './helpers';
@@ -338,8 +338,10 @@ export async function setDownloadOnCellular(on: boolean): Promise<void> {
 
 // ---- following content changes ------------------------------------------------------------------------------------
 
+const sameIndices = (a: readonly number[] = [], b: readonly number[] = []) => a.length === b.length && a.every((v, i) => v === b[i]);
+
 /**
- * Makes `path.nextIndex` agree with the current `steps` (derived from the completed step ids, never from an index
+ * Makes `path` (`nextIndex` and the catch-up lessons `newBefore`) agree with the current `steps` (derived from the completed step ids, never from an index
  * that was computed against another list). A session being written while the steps are swapped can leave the index
  * of the old list in the store; reading after the swap and re-checking converges on the right value.
  */
@@ -347,10 +349,11 @@ export async function settlePath(): Promise<void> {
   const { set, get } = store();
   for (let attempt = 0; attempt < 3; attempt++) {
     const steps = get().steps;
-    const nextIndex = await loadNextIndex(getRepo(), steps);
+    const path = await loadPathState(getRepo(), steps);
     if (get().steps !== steps) continue;
-    if (get().path.nextIndex === nextIndex) return;
-    set({ path: { nextIndex } });
+    const cur = get().path;
+    if (cur.nextIndex === path.nextIndex && sameIndices(cur.newBefore, path.newBefore)) return;
+    set({ path });
   }
 }
 

@@ -104,3 +104,22 @@ describe('computeClientStats', () => {
     expect(stats({ steps: [{ kind: 'lesson', lessonId: 'U01 L1' }], completed: new Set(['lesson:U01 L1']) }).currentStepId).toBeNull();
   });
 });
+
+describe('completedLessons and catch-up lessons (ADR 0023 §5)', () => {
+  // u01.l2 is a lesson added behind the learner, who completed u01.l1, the checkpoint and u02.l1.
+  const completed = new Set(['lesson:u01.l1', 'checkpoint:u01', 'lesson:u02.l1']);
+  const sections = [{ id: 1, plannedLessons: 3 }, { id: 2, plannedLessons: 3 }];
+
+  it('counts completed lessons only (a catch-up lesson not played is not counted)', () => {
+    expect(stats({ completed }).completedLessons).toBe(2);
+  });
+
+  it('with the level scale, caps the count below the level the catch-up lesson holds back', () => {
+    // u01 belongs to A1: 2 lessons would be 2/3 into Section 1, below A1 anyway; 3 completed (end of Section 1 = A1) is capped to 2.
+    const all = new Set([...completed, 'lesson:u02.l2']);
+    const four: PathStep[] = [...steps, { kind: 'lesson', lessonId: 'u02.l2' }];
+    expect(stats({ steps: four, completed: all }).completedLessons).toBe(3);
+    expect(stats({ steps: four, completed: all, sections }).completedLessons).toBe(2);
+    expect(stats({ steps: four, completed: new Set([...all, 'lesson:u01.l2']), sections }).completedLessons).toBe(4);
+  });
+});
