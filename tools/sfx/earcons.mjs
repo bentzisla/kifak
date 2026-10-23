@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
- * Writes the two listening earcons (docs/03-design-system.md §8, sfx.micOn / sfx.micOff) to apps/mobile/assets/sfx:
- * a short rising ping when the app starts listening and a falling one when it stops. Two soft bell-like notes of the
- * D major pentatonic (D5, A5), 22.05 kHz mono 16-bit WAV, about 8 KB each. Run: node tools/sfx/earcons.mjs
+ * Writes the two listening earcons (docs/03-design-system.md §8, sfx.micOn / sfx.micOff) to apps/mobile/assets/sfx.
+ *
+ * Ben, 2026-10-24: the first version (two bell notes up to A5) was "unpleasant; take inspiration from Duolingo". Now each is
+ * one soft, rounded "blip": a pure sine (no harmonics), a pitch glide inside the D major pentatonic (A4 -> D5 when listening
+ * starts, D5 -> A4 when it stops), a slow 15 ms attack, a half-cosine fade to silence, 110 ms, at a low level.
+ * 22.05 kHz mono 16-bit WAV, about 5 KB each. Run: node tools/sfx/earcons.mjs
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -10,19 +13,26 @@ import { fileURLToPath } from 'node:url';
 
 const RATE = 22050;
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'apps', 'mobile', 'assets', 'sfx');
-const PEAK = 0.45; // below the learning clips (§8: effects at about 70% of the voice)
+const PEAK = 0.22; // quiet: well under the learning clips
+const LENGTH_MS = 110;
+const ATTACK_MS = 15;
 
-/** One note: a sine with a little second harmonic, 4 ms attack, exponential decay. */
-function note(buf, freq, startMs, lenMs) {
-  const start = Math.round((startMs / 1000) * RATE);
-  const len = Math.round((lenMs / 1000) * RATE);
-  for (let i = 0; i < len && start + i < buf.length; i++) {
-    const t = i / RATE;
-    const attack = Math.min(1, t / 0.004);
-    const decay = Math.exp(-t / (lenMs / 1000 / 4));
-    const s = Math.sin(2 * Math.PI * freq * t) + 0.25 * Math.sin(4 * Math.PI * freq * t);
-    buf[start + i] += (attack * decay * s) / 1.25;
+/** One blip gliding from `from` to `to` Hz (eased), pure sine, rounded envelope. */
+function blip(from, to) {
+  const n = Math.round((LENGTH_MS / 1000) * RATE);
+  const attack = Math.round((ATTACK_MS / 1000) * RATE);
+  const out = new Float64Array(n);
+  let phase = 0;
+  for (let i = 0; i < n; i++) {
+    const x = i / (n - 1);
+    const ease = 1 - (1 - Math.min(1, x * 1.6)) ** 2; // the glide settles in the first ~60%
+    const freq = from + (to - from) * ease;
+    phase += (2 * Math.PI * freq) / RATE;
+    const env =
+      i < attack ? 0.5 - 0.5 * Math.cos((Math.PI * i) / attack) : Math.cos(((i - attack) / (n - attack)) * (Math.PI / 2)) ** 2;
+    out[i] = Math.sin(phase) * env;
   }
+  return out;
 }
 
 function wav(samples) {
@@ -46,16 +56,9 @@ function wav(samples) {
   return Buffer.concat([h, data]);
 }
 
-function earcon(first, second) {
-  const buf = new Float64Array(Math.round(0.18 * RATE));
-  note(buf, first, 0, 110);
-  note(buf, second, 60, 120);
-  return wav(Array.from(buf));
-}
-
+const A4 = 440;
 const D5 = 587.33;
-const A5 = 880;
 mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, 'mic-on.wav'), earcon(D5, A5));
-writeFileSync(join(OUT, 'mic-off.wav'), earcon(A5, D5));
+writeFileSync(join(OUT, 'mic-on.wav'), wav(Array.from(blip(A4, D5))));
+writeFileSync(join(OUT, 'mic-off.wav'), wav(Array.from(blip(D5, A4))));
 console.log(`wrote mic-on.wav and mic-off.wav to ${OUT}`);

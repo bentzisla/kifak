@@ -1,9 +1,21 @@
 import { RecordingPresets, getRecordingPermissionsAsync, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Platform } from 'react-native';
+import { Animated, Platform } from 'react-native';
 
 import { cueBeforeListening, cueListenEnd, cueListening } from './listenCues';
-import { LISTEN_TICK_MS, LISTEN_TIMING, RECORDER_GATE, gateLevel, listenStop, markSpeech, openWindow, type GateState, type ListenWindow } from './listenWindow';
+import {
+  LISTEN_TICK_MS,
+  LISTEN_TIMING,
+  RECORDER_LEVELS,
+  feedLevel,
+  listenStop,
+  markProgress,
+  markSpeechStart,
+  newTracker,
+  openWindow,
+  type LevelTracker,
+  type ListenWindow,
+} from './listenWindow';
 import { playLocalFile, restorePlaybackMode, stopClipIfOwned } from './useArabicAudio';
 
 export type MicPermission = 'checking' | 'granted' | 'unavailable';
@@ -65,8 +77,9 @@ export type MicPhase = 'idle' | 'recording' | 'recorded';
  * Record-and-compare: record the learner, play the recording back. The file is temporary and never uploaded; only the
  * unit's final `speak_respond` keeps a copy, on the device (`recorded()`, data/voice, ADR 0016 §4). Call only from a component that is mounted once permission is 'granted' (the recorder hook is
  * created unconditionally).
- * Listening ends like the recognizer's (./listenWindow): a tap, 2.2 s of silence after speech, 8 s without speech, 15 s at
- * most; with the same start and end cues (./listenCues). A recorder that reports no level stops only at the maximum.
+ * Listening ends like the recognizer's (./listenWindow): a tap, 1.8 s after the level last came near the speaking peak, 8 s
+ * without speech, 15 s at most; with the same start and end cues (./listenCues). A recorder that reports no level stops only
+ * at the maximum. `level` (0..1) drives the mic button's animation.
  */
 export function useMicRecording() {
   const recorder = useAudioRecorder(RECORDING_OPTIONS);
@@ -78,7 +91,8 @@ export function useMicRecording() {
   const autoStop = useRef<ReturnType<typeof setInterval> | null>(null);
   const uri = useRef<string | null>(null);
   const listenWin = useRef<ListenWindow | null>(null);
-  const gate = useRef<GateState>({ floor: null });
+  const tracker = useRef<LevelTracker>(newTracker(0));
+  const meter = useRef(new Animated.Value(0)).current;
   /** The recorder has reported an input level in this recording. */
   const levelKnown = useRef(false);
 
@@ -91,6 +105,7 @@ export function useMicRecording() {
   const stop = useCallback(async () => {
     if (autoStop.current) clearInterval(autoStop.current);
     autoStop.current = null;
+    meter.setValue(0);
     if (!armed.current) return;
     armed.current = false;
     try {
@@ -130,7 +145,7 @@ export function useMicRecording() {
       open.current = true;
       cueListening();
       listenWin.current = openWindow(Date.now());
-      gate.current = { floor: null };
+      tracker.current = newTracker(Date.now());
       levelKnown.current = false;
       autoStop.current = setInterval(() => {
         const w = listenWin.current;
@@ -144,9 +159,11 @@ export function useMicRecording() {
         const now = Date.now();
         if (typeof level === 'number' && Number.isFinite(level)) {
           levelKnown.current = true;
-          const r = gateLevel(RECORDER_GATE, gate.current, level);
-          gate.current = r.state;
-          if (r.speech) listenWin.current = markSpeech(w, now);
+          const r = feedLevel(RECORDER_LEVELS, tracker.current, level, now);
+          tracker.current = r.tracker;
+          Animated.timing(meter, { toValue: r.meter, duration: LISTEN_TICK_MS, useNativeDriver: Platform.OS !== 'web' }).start();
+          if (r.started) listenWin.current = markSpeechStart(w, now);
+          if (r.loud) listenWin.current = markProgress(listenWin.current!, now);
         }
         if (listenStop(listenWin.current!, now, LISTEN_TIMING, levelKnown.current)) void stop();
       }, LISTEN_TICK_MS);
@@ -203,5 +220,5 @@ export function useMicRecording() {
   /** The file of the current recording ('recorded'), or null. */
   const recorded = useCallback(() => uri.current, []);
 
-  return { phase, start, stop, playMine, playingMine, reset, failed, recorded };
+  return { phase, start, stop, playMine, playingMine, reset, failed, recorded, level: meter };
 }

@@ -1,7 +1,7 @@
 import type { ArText } from '@app/content-schema';
 import { heG, normalizeArabic } from '@app/core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
@@ -182,6 +182,7 @@ function SttPanel({
           <MicButton
             phase={micPhase(state)}
             disabled={disabled}
+            level={speech.level}
             onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, onKeep ? { keepAudio: true } : undefined))}
           />
           <SpeechHint state={state} heardNothing={speech.heardNothing} />
@@ -278,28 +279,31 @@ function SpeechHint({ state, heardNothing }: { state: SpeechCheck['state']; hear
 }
 
 /**
- * The round mic button of every speaking flow. Listening (the microphone is open): red with a stop square and a ring that
- * pulses outward (a still ring with reduce motion), so the learner sees the app is listening. Starting: red, no ring yet
- * (the start earcon plays and the microphone opens; a tap cancels). Processing: dimmed, "...".
+ * The round mic button of every speaking flow. Listening (the microphone is open): red with a stop square inside a soft
+ * halo that follows the input level (`level`, 0..1: the recognizer's volumechange or the recorder's metering), so the learner
+ * sees the app hearing them; still at its resting size when the room is quiet or no level is reported. Reduce motion: the
+ * resting halo, not moving. Starting: red, no halo yet (the start earcon plays and the microphone opens; a tap cancels).
+ * Processing: dimmed, "...".
  */
-function MicButton({ phase, disabled, onPress, recorder }: { phase: MicPhase; disabled: boolean; onPress: () => void; recorder?: boolean }) {
+function MicButton({
+  phase,
+  disabled,
+  onPress,
+  recorder,
+  level,
+}: {
+  phase: MicPhase;
+  disabled: boolean;
+  onPress: () => void;
+  recorder?: boolean;
+  level?: Animated.Value;
+}) {
   const { theme } = useTheme();
   const c = theme.colors;
   const reduce = useReduceMotion();
-  const pulse = useRef(new Animated.Value(0)).current;
   const listening = phase === 'listening';
   const live = listening || phase === 'starting';
-  useEffect(() => {
-    if (!listening || reduce !== false) {
-      pulse.setValue(0);
-      return;
-    }
-    const loop = Animated.loop(
-      Animated.timing(pulse, { toValue: 1, duration: 1200, easing: Easing.out(Easing.quad), useNativeDriver: Platform.OS !== 'web' }),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [listening, reduce, pulse]);
+  const follow = listening && reduce === false && level !== undefined;
 
   const label = listening
     ? recorder
@@ -320,13 +324,13 @@ function MicButton({ phase, disabled, onPress, recorder }: { phase: MicPhase; di
           testID="mic-listening"
           style={[
             styles.micRing,
-            { borderColor: c.error },
-            reduce !== false
-              ? { opacity: 0.5, transform: [{ scale: 1.2 }] }
-              : {
-                  opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.6, 0] }),
-                  transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.45] }) }],
-                },
+            { borderColor: c.error, backgroundColor: c.error },
+            follow
+              ? {
+                  opacity: level.interpolate({ inputRange: [0, 1], outputRange: [0.18, 0.4], extrapolate: 'clamp' }),
+                  transform: [{ scale: level.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1.45], extrapolate: 'clamp' }) }],
+                }
+              : { opacity: 0.18, transform: [{ scale: 1.12 }] },
           ]}
         />
       )}
@@ -356,7 +360,7 @@ function Recorder({ disabled, onSelfOk, onKeep }: { disabled: boolean; onSelfOk:
     <View style={styles.wrap}>
       {rec.phase !== 'recorded' && (
         <>
-          <MicButton recorder phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
+          <MicButton recorder level={rec.level} phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
           <AppText variant="heSmall" color="textSecondary">
             {recording ? LISTENING_HINT : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT}
           </AppText>
@@ -551,6 +555,7 @@ function RecallStt({
           <MicButton
             phase={micPhase(state)}
             disabled={disabled}
+            level={speech.level}
             // No phrase hints: the answer is recalled, not read (ADR 0017 decision 7).
             onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, { hints: false }))}
           />
@@ -647,7 +652,7 @@ function RecallRecorder({ disabled, revealed, onReveal, onSelf }: { disabled: bo
     <View style={styles.wrap}>
       {!recorded && (
         <>
-          <MicButton recorder phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
+          <MicButton recorder level={rec.level} phase={recording ? 'listening' : 'idle'} disabled={disabled} onPress={() => void (recording ? rec.stop() : rec.start())} />
           <AppText variant="heSmall" color="textSecondary">
             {recording ? LISTENING_HINT : rec.failed ? 'ההקלטה לא הצליחה. {נסה|נסי} שוב.' : IDLE_HINT}
           </AppText>
