@@ -1,5 +1,6 @@
 id: u05.l4
 type: grammar
+titleHe: "לא רחוק מכאן"
 newItems:
 - g.place_words
 - c.mish_baeed
@@ -122,7 +123,7 @@ exercises:
   target:
     ar: مش بعيد
     heTranslit: מִש בַּעִיד
-  promptHe: 'אמרו: לא רחוק'
+  promptHe: '{אמור|אמרי}: לא רחוק'
 - kind: say_he_to_ar
   promptHe: קרוב מכאן?
   target:

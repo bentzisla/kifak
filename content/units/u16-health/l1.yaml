@@ -1,5 +1,6 @@
 id: u16.l1
 type: intro
+titleHe: "חלקי הגוף"
 newItems:
 - w.raas
 - w.batn
@@ -122,7 +123,7 @@ exercises:
   - بطن
   - ضهر
 - kind: speak
-  promptHe: אמרו בקול שזה ראש.
+  promptHe: "{אמור|אמרי} בקול: זה ראש."
   target:
     ar: هاد راس
     heTranslit: הַאד רַאס

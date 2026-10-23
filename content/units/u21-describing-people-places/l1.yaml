@@ -1,5 +1,6 @@
 id: u21.l1
 type: intro
+titleHe: "איך הוא נראה"
 newItems:
 - f.huwwe_X
 - w.taweel
@@ -127,7 +128,7 @@ exercises:
   - كبير
   - زغير
 - kind: speak
-  promptHe: שאלו איך הוא נראה (מדברים על גבר).
+  promptHe: "{שאל|שאלי} בקול (על גבר): איך הוא נראה?"
   target:
     ar: شو شكلو؟
     heTranslit: שוּ שַכְּלוֹ?

@@ -97,19 +97,19 @@ export function continueLabel(
     case 'finished':
       return null;
     case 'review': {
-      const detail = action.count === 1 ? 'מילה אחת שדוהה' : `${action.count} מילים שדוהות`;
+      const detail = action.count === 1 ? 'מילה אחת לרענון' : `${action.count} מילים לרענון`;
       return { caption: 'חזרה', detail, accessibilityLabel: `המשך, חזרה, ${detail}` };
     }
     case 'refresh': {
-      const detail = action.count === 1 ? 'מילה אחת שלא תרגלתם מזמן' : `${action.count} מילים שלא תרגלתם מזמן`;
-      return { caption: 'רענון סוף הסקשן', detail, accessibilityLabel: `המשך, רענון סוף הסקשן, ${detail}` };
+      const detail = action.count === 1 ? 'מילה אחת לרענון' : `${action.count} מילים לרענון`;
+      return { caption: 'רענון סוף החלק', detail, accessibilityLabel: `המשך, רענון סוף החלק, ${detail}` };
     }
     case 'checkpoint': {
       const detail = unitDetail(meta.unitNumber, meta.unitTitleHe);
       return {
-        caption: 'אתגר דיבור',
+        caption: 'נקודת ביקורת',
         ...(detail ? { detail } : {}),
-        accessibilityLabel: detail ? `המשך, אתגר דיבור, ${detail}` : 'המשך, אתגר דיבור',
+        accessibilityLabel: detail ? `המשך, נקודת ביקורת, ${detail}` : 'המשך, נקודת ביקורת',
       };
     }
     case 'lesson': {

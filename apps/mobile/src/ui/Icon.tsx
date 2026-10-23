@@ -3,6 +3,7 @@ import {
   Check,
   ChevronDown,
   ChevronLeft,
+  ChevronRight,
   CircleCheck,
   Clock,
   CloudOff,
@@ -47,6 +48,8 @@ const ICONS = {
   book: BookOpen,
   check: Check,
   chevron: ChevronLeft,
+  // "Back" in a right-to-left screen points right.
+  back: ChevronRight,
   chevronDown: ChevronDown,
   checkCircle: CircleCheck,
   clock: Clock,

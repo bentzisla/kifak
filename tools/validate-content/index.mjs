@@ -640,6 +640,13 @@ function validateExercise(ctx, file, ex, where) {
     case 'story':
       validateStory(ctx, file, ex, where);
       break;
+    case 'speak':
+      // The learner repeats the Arabic on the screen, so the prompt says the instruction and then what that sentence means
+      // ("אמרו בקול: יש לי חום"), never a task in reported speech ("אמרו שיש לכם חום") that reads as if another answer were wanted.
+      if (ex.promptHe !== undefined && (!isStr(ex.promptHe) || !/^[^:]+: \S/.test(ex.promptHe))) {
+        report.error(file, `${where}.promptHe`, 'speak promptHe must be "<instruction>: <the Hebrew meaning of the shown sentence>" (e.g. "אמרו בקול: יש לי חום")');
+      }
+      break;
     case 'say_he_to_ar':
       validateSayHeToAr(ctx, file, ex, where);
       break;
@@ -726,6 +733,10 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     report.error(file, 'id', `Lesson id "${lesson.id}" should be "${unit.id}.${fileLessonKey}"`);
   }
   if (!LESSON_TYPES.includes(lesson.type)) report.error(file, 'type', `Invalid lesson type "${lesson.type}"`);
+  if (lesson.titleHe === undefined) report.warn(file, 'titleHe', 'Lesson has no titleHe (a short Hebrew name for Learn, 2-4 words)');
+  else if (!isStr(lesson.titleHe) || !lesson.titleHe.trim() || lesson.titleHe.length > 24 || lesson.titleHe.includes('!')) {
+    report.error(file, 'titleHe', 'Lesson.titleHe must be a non-empty Hebrew name of at most 24 characters, without "!"');
+  }
   const newItems = Array.isArray(lesson.newItems) ? lesson.newItems : [];
   const exercises = Array.isArray(lesson.exercises) ? lesson.exercises : [];
   if (!Array.isArray(lesson.newItems)) report.error(file, 'newItems', 'Lesson.newItems must be an array');

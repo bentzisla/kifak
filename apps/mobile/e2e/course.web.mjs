@@ -35,7 +35,10 @@ if (unknownUnits.length || units.some((u, i) => u.id !== course.units[i].id)) {
   process.exit(2);
 }
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-const p = await b.newPage({ viewport: { width: 400, height: 860 } });
+// SCHEME=dark plays the course in dark mode; SHOT_KINDS=intro_card,speak,… shoots the first exercise of each listed kind (UI review).
+const p = await b.newPage({ viewport: { width: 400, height: 860 }, colorScheme: process.env.SCHEME === 'dark' ? 'dark' : 'light' });
+const shotKinds = new Set((process.env.SHOT_KINDS || '').split(',').map((x) => x.trim()).filter(Boolean));
+const shotTurns = new Set(shotKinds.has('dialogue') ? ['speak', 'select', 'tile_build'] : []);
 await p.addInitScript(() => { window.__E2E_PLAIN__ = true; });
 const errs = []; p.on('pageerror', e => { if (!/AbortError: The play\(\) request was interrupted/.test(String(e))) errs.push(String(e)); }); p.on('console', m => { if (m.type() === 'error' && !/AbortError: The play\(\) request was interrupted/.test(m.text())) errs.push(m.text()); });  // browser noise when a new clip replaces one that was still starting
 let badVerdicts = 0;
@@ -101,6 +104,7 @@ async function playLesson(lesson) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
     try {
       await tapAudio();
+      if (shotKinds.delete(ex.kind)) { await pause(600); await shot('kind-' + ex.kind); }
       switch (ex.kind) {
         case 'intro_card': case 'grammar_tip': case 'tip_card': await click('continue'); continue;
         case 'listen_select': case 'read_select': case 'translate_select': case 'what_would_you_say': case 'fill_gap':
@@ -108,7 +112,7 @@ async function playLesson(lesson) {
           if (ex.kind === 'listen_select' && !hintChecked && (await p.locator('[data-testid="listen-show-text"]:visible').count())) {
             await click('listen-show-text');
             await pause();
-            if (!(await p.getByText('התשובה תיחשב כקשה', { exact: false }).first().isVisible().catch(() => false))) {
+            if (!(await p.getByText('המילים יחזרו מוקדם יותר', { exact: false }).first().isVisible().catch(() => false))) {
               throw new Error('listen_select hint did not show the text');
             }
             hintChecked = true;
@@ -142,7 +146,7 @@ async function playLesson(lesson) {
         case 'type_ar': case 'listen_type': {
           const ans = ex.kind === 'type_ar' && ex.answersByGender?.[G] ? ex.answersByGender[G][0] : ex.answers[0];
           const inp = p.getByTestId('typing-input');
-          if ((await inp.getAttribute('placeholder')) !== 'כתבו בערבית') { await click('mode-toggle'); }
+          if ((await inp.getAttribute('placeholder')) !== 'הקלדה בערבית') { await click('mode-toggle'); }
           await p.getByTestId('typing-input').fill(ans); await pause(); await click('check'); break;
         }
         case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;
@@ -156,6 +160,8 @@ async function playLesson(lesson) {
           for (const line of ex.lines) {
             if (!line.userTask) continue;
             await awaitTask(line);
+            // UI review: the first turn of each kind, mid-conversation.
+            if (shotTurns.delete(line.userTask)) { await pause(400); await shot('turn-' + line.userTask); }
             if (line.userTask === 'speak') await click('self-ok');
             else if (line.userTask === 'select') await click('option-' + line.answer);
             else { await tiles(rg(line.text).ar); await click('line-check'); }
@@ -204,6 +210,14 @@ for (const unit of onlyLessons.length ? [] : units) {
   }
 }
 await shot('learn-end');
+// END_SHOTS=1: Practice and Words after the run, with the data it learned (UI review).
+if (process.env.END_SHOTS) {
+  await click('tab-practice'); await pause(1000); await shot('end-practice');
+  await click('open-words'); await pause(1200); await shot('end-words');
+  await click('words-selftest'); await pause(600); await shot('end-words-selftest');
+  await click('words-direction'); await pause(600); await shot('end-words-arabic-first');
+  await click('words-view-hard'); await pause(800); await shot('end-words-hard');
+}
 const traced = await p.evaluate(() => (window.__audioTrace || []).length);
 const noClip = await audioProblems();
 const players = await p.evaluate(() => window.__audioPlayers || 0);

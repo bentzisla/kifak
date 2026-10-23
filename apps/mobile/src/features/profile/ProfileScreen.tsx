@@ -12,9 +12,7 @@ import { LevelCard } from '@/features/learn/LevelCard';
 import { KnowledgeCard } from './KnowledgeCard';
 import { LearningReportCard } from './LearningReportCard';
 import { PracticeCalendar } from './PracticeCalendar';
-import { ProgressHistory } from './ProgressHistory';
 import { ProgressSummary } from './ProgressSummary';
-import { streakMilestoneLine } from './streakMilestone';
 import { useProfileMeasures } from './useProfileMeasures';
 import { VoiceCard } from './VoiceCard';
 
@@ -90,9 +88,7 @@ function ProfileHeader({ onSettings }: { onSettings: () => void }) {
 export function ProfileScreen() {
   const { theme } = useTheme();
   const router = useRouter();
-  const streak = useAppStore((s) => s.displayedStreak());
   const longest = useAppStore((s) => s.streak.longest);
-  const todayXp = useAppStore((s) => s.todayXp);
   const totalXp = useAppStore((s) => s.totalXp);
   const lessons = useAppStore((s) => Object.keys(s.lessonProgress).length);
   const measures = useProfileMeasures();
@@ -110,37 +106,27 @@ export function ProfileScreen() {
 
         <AccountCard />
 
-        <ProgressHistory />
+        {/* Today: streak, today's XP and the goal, once (vibe-coded audit, finding 5). */}
+        <ProgressSummary />
 
         <Card variant="outlined" style={{ gap: 0 }} testID="profile-stats">
           <StatRow
             stats={[
-              { value: String(streak), label: 'ימים ברצף', icon: 'flame', color: 'streakText', testID: 'profile-stat-streak' },
-              { value: String(longest), label: 'הרצף הארוך ביותר', icon: 'trophy', color: 'streakText' },
               { value: String(lessons), label: 'שיעורים', icon: 'book' },
-            ]}
-          />
-          <View style={{ height: 1, backgroundColor: theme.colors.border }} />
-          <StatRow
-            stats={[
               { value: String(totalXp), label: 'סה״כ XP', icon: 'star', color: 'xpText' },
-              { value: String(todayXp), label: 'XP היום', icon: 'target', color: 'xpText' },
+              { value: String(longest), label: 'הרצף הארוך ביותר', icon: 'trophy', color: 'streakText' },
             ]}
           />
-          <AppText variant="heSmall" color="textSecondary" testID="streak-milestone" style={{ textAlign: 'center', paddingTop: theme.space.s2 }}>
-            {streakMilestoneLine(streak)}
-          </AppText>
         </Card>
 
-        {/* Beside the streak: on which days the learner practised (ADR 0016 §4). */}
+        {/* Activity: 7 days of XP bars and 30 days of squares, one card (ADR 0016 §4). */}
         <PracticeCalendar data={measures} />
         <VoiceCard />
 
-        <ProgressSummary />
         <LevelCard testID="profile-level-map" />
 
         <Card style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
-          <ListRow testID="profile-settings-row" icon="settings" title="הגדרות" subtitle="יעד יומי, שמע ודיבור, תצוגה, תזכורת ועוד" onPress={openSettings} />
+          <ListRow testID="profile-settings-row" icon="settings" title="הגדרות" onPress={openSettings} />
         </Card>
       </View>
     </Screen>

@@ -1,5 +1,6 @@
 id: u07.l2
 type: frame
+titleHe: "מה שמו ומה שמה"
 newItems:
   - f.shu_ism_X
   - w.ismu
@@ -98,12 +99,12 @@ exercises:
     target:
       ar: شو اسمو؟
       heTranslit: שוּ אִסְמוֹ?
-    promptHe: "הצביעו על ילד ושאלו: מה שמו?"
+    promptHe: "{הצבע|הצביעי} על ילד ו{שאל|שאלי}: מה שמו?"
   - kind: speak
     target:
       ar: اسمها ليلى
       heTranslit: אִסְמְהַא לֵילַא
-    promptHe: "אמרו: שמה לילא"
+    promptHe: "{אמור|אמרי}: שמה לילא"
   - kind: say_he_to_ar
     promptHe: מה {שמך|שמך}?
     target:

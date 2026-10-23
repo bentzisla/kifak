@@ -6,8 +6,8 @@ import { FlatList, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { Divider, SegmentedRow, SwitchRow } from '@/features/profile/parts';
-import { AppText, Card, Screen, useTheme } from '@/ui';
+import { AppText, Card, Screen, SegmentedControl, fonts, useTheme } from '@/ui';
+import { Divider, SwitchRow } from '@/features/profile/parts';
 
 import { filterWords } from './filter';
 import { groupWords, unitNumber, type GroupMode } from './group';
@@ -94,15 +94,26 @@ export function WordsScreen() {
 
   const renderHard = (entry: HardEntry) => {
     if (entry.kind === 'pair') {
-      return <PairRowCard a={entry.a} b={entry.b} arabicFirst={arabicFirst} onPlay={(row) => play(row.audio)} audioEnabled={enabled} />;
+      return (
+        <PairRowCard
+          a={entry.a}
+          b={entry.b}
+          arabicFirst={arabicFirst}
+          onPlay={(row) => play(row.audio)}
+          audioEnabled={enabled}
+          selfTest={selfTest}
+          revealed={(id) => revealed.has(id)}
+          onToggle={toggle}
+        />
+      );
     }
     return (
       <WordRowCard
         row={entry.row}
         arabicFirst={arabicFirst}
-        selfTest={false}
-        revealed
-        onToggle={() => undefined}
+        selfTest={selfTest}
+        revealed={revealed.has(entry.row.id)}
+        onToggle={() => toggle(entry.row.id)}
         onPlay={() => play(entry.row.audio)}
         audioEnabled={enabled}
       />
@@ -111,43 +122,60 @@ export function WordsScreen() {
 
   const empty = rows.length === 0;
 
+  // Each control says what it does (Ben's report 2026-10-21: the chip row "is not clear"): which words, their order, then
+  // the two display switches. One compact card; the order row hides under "קשות לך", which is not grouped.
+  const filterRow = (title: string, control: React.ReactNode) => (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, minHeight: 52 }}>
+      <AppText variant="heSmall" color="textSecondary" style={{ width: 52, fontFamily: fonts.fontUi[600] }}>
+        {title}
+      </AppText>
+      <View style={{ flex: 1 }}>{control}</View>
+    </View>
+  );
   const controls = (
-    <View style={{ gap: theme.space.s4, paddingBottom: theme.space.s3 }}>
-      <Card variant="flat" style={{ gap: 4 }}>
+    <View style={{ paddingBottom: theme.space.s3 }}>
+      <Card variant="flat" style={{ gap: 2 }} testID="words-filters">
+        {filterRow(
+          'מילים',
+          <SegmentedControl<WordsView>
+            label="אילו מילים"
+            value={view}
+            onChange={setView}
+            options={[
+              { value: 'all', label: 'כל המילים', testID: 'words-view-all' },
+              { value: 'hard', label: 'קשות לך', testID: 'words-view-hard' },
+            ]}
+          />,
+        )}
+        {view === 'all'
+          ? filterRow(
+              'סדר',
+              <SegmentedControl<GroupMode>
+                label="סדר הרשימה"
+                value={group}
+                onChange={setGroup}
+                options={[
+                  { value: 'unit', label: 'לפי יחידה', testID: 'words-group-unit' },
+                  { value: 'abc', label: 'א-ב', testID: 'words-group-abc' },
+                ]}
+              />,
+            )
+          : null}
+        <Divider />
         <SwitchRow
-          title="תרגול עצמי: להסתיר את התרגום"
-          note="לחיצה על מילה מגלה את שאר השפות"
+          title="תרגול עצמי"
+          note={selfTest ? 'התרגום מוסתר. לחיצה על מילה מגלה אותו' : 'הסתרת התרגום, כדי לנסות להיזכר'}
           value={selfTest}
           onChange={onSelfTest}
           testID="words-selftest"
         />
         <Divider />
         <SwitchRow
-          title="הצגה בערבית"
-          note={arabicFirst ? 'הערבית למעלה' : 'העברית למעלה'}
+          title="ערבית למעלה"
+          note={arabicFirst ? 'הערבית בשורה הראשונה' : 'העברית בשורה הראשונה'}
           value={arabicFirst}
           onChange={setArabicFirst}
           testID="words-direction"
-        />
-        <Divider />
-        <SegmentedRow<WordsView>
-          title="סינון"
-          value={view}
-          onChange={setView}
-          options={[
-            { value: 'all', label: 'הכול', testID: 'words-view-all' },
-            { value: 'hard', label: 'קשות לך', testID: 'words-view-hard' },
-          ]}
-        />
-        <Divider />
-        <SegmentedRow<GroupMode>
-          title="סידור הרשימה"
-          value={group}
-          onChange={setGroup}
-          options={[
-            { value: 'unit', label: 'לפי יחידה', testID: 'words-group-unit' },
-            { value: 'abc', label: 'א-ב', testID: 'words-group-abc' },
-          ]}
         />
       </Card>
     </View>
@@ -204,7 +232,7 @@ export function WordsScreen() {
                 {renderHard(item.entry)}
               </View>
             ) : (
-              <View style={{ paddingBottom: theme.space.s2 }}>
+              <View>
                 <WordRowCard
                   row={item.row}
                   arabicFirst={arabicFirst}

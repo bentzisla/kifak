@@ -10,7 +10,7 @@ import { ltr } from '@/features/account/format';
 import { Divider, SectionTitle, SwitchRow } from '@/features/profile/parts';
 import { formatBytes, getQueuedReasonLabel, getStatusLabel, moreUnitsLine, SOON_LABEL, storageRowMode } from './labels';
 
-const KEEP_LABEL = { completed: 'התחלתם אותה', current: 'היחידה הנוכחית', next: 'מהשתיים הבאות' } as const;
+const KEEP_LABEL = { completed: 'התחלת אותה', current: 'היחידה הנוכחית', next: 'מהשתיים הבאות' } as const;
 
 /** Bytes this device holds for a unit beyond the app itself: a downloaded pack, or a newer copy of a bundled unit. */
 const downloadedBytes = (s: UnitContentStatus | undefined): number =>
@@ -53,7 +53,7 @@ export function StorageScreen() {
     await refreshContent({ unitIds: [unitId], ...opts });
     const after = useAppStore.getState().contentStatus[unitId];
     if (after?.state === 'missing') {
-      Alert.alert('אי אפשר להוריד כרגע', after.reason === 'unpublished' ? 'היחידה הזאת עוד לא זמינה להורדה.' : 'ההורדה לא התחילה. נסו שוב בעוד רגע.');
+      Alert.alert('אי אפשר להוריד כרגע', after.reason === 'unpublished' ? 'היחידה הזאת עוד לא זמינה להורדה.' : 'ההורדה לא התחילה. {נסה|נסי} שוב בעוד רגע.');
     }
   };
 
@@ -100,14 +100,14 @@ export function StorageScreen() {
         <Pressable
           onPress={() => router.back()}
           accessibilityRole="button"
-          accessibilityLabel="חזרה"
+          accessibilityLabel="אחורה"
           testID="storage-back"
           style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2, minHeight: 44 }}
         >
           <View style={{ transform: [{ rotate: '-90deg' }] }}>
             <Icon name="chevronDown" size={22} color="primary" />
           </View>
-          <AppText variant="heBodyStrong" color="primary">חזרה</AppText>
+          <AppText variant="heBodyStrong" color="primary">אחורה</AppText>
         </Pressable>
         <AppText variant="heH1">אחסון ואופליין</AppText>
 
@@ -118,7 +118,7 @@ export function StorageScreen() {
 
         <Card style={{ gap: theme.space.s2 }}>
           <AppText variant="heBodyStrong">נשמר אוטומטית</AppText>
-          {['יחידות שהתחלתם. החזרות צריכות את התרגילים שלהן.', 'היחידה הנוכחית', 'השתיים הבאות'].map((line) => (
+          {['יחידות שהתחלת. החזרות צריכות את התרגילים שלהן.', 'היחידה הנוכחית', 'השתיים הבאות'].map((line) => (
             <View key={line} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2 }}>
               <Icon name="check" size={16} color="success" />
               <AppText variant="heSmall" style={{ flex: 1 }}>{line}</AppText>
@@ -141,7 +141,7 @@ export function StorageScreen() {
         {sections.map(({ section, units }) =>
           units.length === 0 ? null : (
             <View key={section.id} style={{ gap: theme.space.s2 }}>
-              <SectionTitle>{section.id === 0 ? `פתיחה · ${section.titleHe}` : `סקשן ${section.id} · ${section.titleHe}`}</SectionTitle>
+              <SectionTitle>{section.id === 0 ? `פתיחה · ${section.titleHe}` : `חלק ${section.id} · ${section.titleHe}`}</SectionTitle>
               {units.map((unit) => {
                 const status = unit.status!;
                 const keep = contentKeep[unit.id];
@@ -187,7 +187,7 @@ export function StorageScreen() {
                         <Button title={SOON_LABEL} size="sm" variant="secondary" disabled testID={`storage-soon-${unit.id}`} onPress={() => undefined} />
                       ) : status.state === 'missing' || status.state === 'failed' ? (
                         <Button
-                          title={status.state === 'failed' ? 'נסו שוב' : 'הורדה'}
+                          title={status.state === 'failed' ? '{נסה|נסי} שוב' : 'הורדה'}
                           size="sm"
                           variant="secondary"
                           testID={`storage-download-${unit.id}`}

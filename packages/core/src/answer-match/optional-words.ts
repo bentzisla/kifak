@@ -1,0 +1,80 @@
+/**
+ * Optional words an answer may carry or leave out (learner report, 2026-10-21: "יום רביעי" asked for الأربع and
+ * يوم الأربع was marked wrong; the owner wants the matcher forgiving about يوم).
+ *
+ * يوم before a weekday name: the speaker may say يوم الأربع or just الأربع (and الأربع is the item the lexicon teaches),
+ * so a candidate that has a weekday also matches with يوم put before it, and a candidate that has يوم right before a
+ * weekday also matches without it. Typed and spoken answers use this (`type_ar`, `listen_type`, `say_he_to_ar`, `speak`,
+ * `speak_respond`); tile building, whose tiles are fixed, does not.
+ *
+ * Only يوم directly before the weekday moves. يومين, كلّ يوم, اليوم and the rest stay as authored.
+ */
+import { normalizeArabic } from './arabic';
+import { normalizeTranslit } from './translit';
+import type { AnswerScript } from './bas-order';
+
+/** Weekday names as spoken or written (heTranslit of the lexicon's `w.elhad` … `w.elsabt` and their hearAlso forms). */
+const AR_WEEKDAYS = new Set(
+  [
+    'الحد', 'الأحد', 'الاثنين', 'التنين', 'التلات', 'الثلاث', 'الثلاثاء', 'التلاتاء', 'الأربع', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت',
+  ].map(normalizeArabic),
+);
+
+const HE_WEEKDAYS = new Set(
+  [
+    'אִלְחַדּ', 'אִלְאַחַד', 'אִלְאִתְנֵין', 'אִלְתְּנֵין', 'אִתְּלַאת', 'אִלְתְּלַאת', 'אִתְּלַאתַא', 'אִלְאַרְבַּע', 'אִלְאַרְבַּעַא',
+    "אִלְח'ַמִיס", 'אִלְחַמִיס', "אִלְג'ֻמְעַה", 'אִלְגֻמְעַה', 'אִסַּבְּת', 'אִלְסַבְּת',
+  ].map(normalizeTranslit),
+);
+
+const AR_YOM = new Set([normalizeArabic('يوم')]);
+const HE_YOM = new Set(['יום', 'יאום', 'יוום'].map(normalizeTranslit));
+/** Spoken and sung versions both start the day word; this is what gets inserted when a variant adds it. */
+const HE_YOM_INSERT = 'יוֹם';
+const AR_YOM_INSERT = 'يوم';
+
+/** At most this many weekday names in one text are varied independently (2^n texts). */
+const MAX_WEEKDAYS = 3;
+
+/**
+ * `text` with يوم added before each weekday that lacks it and removed from each weekday that has it, every combination
+ * (the authored text itself is not in the result). `[]` when the text has no weekday name.
+ */
+export function optionalYomVariants(text: string, mode: AnswerScript): string[] {
+  const weekdays = mode === 'ar' ? AR_WEEKDAYS : HE_WEEKDAYS;
+  const yom = mode === 'ar' ? AR_YOM : HE_YOM;
+  const norm = mode === 'ar' ? normalizeArabic : normalizeTranslit;
+  const insert = mode === 'ar' ? AR_YOM_INSERT : HE_YOM_INSERT;
+  // Split keeping the whitespace so punctuation and spacing survive in the variants.
+  const parts = text.split(/(\s+)/);
+  const wordIdx = parts.map((p, i) => (i % 2 === 0 && p !== '' ? i : -1)).filter((i) => i >= 0);
+  const spots: { day: number; yomAt: number | undefined }[] = [];
+  wordIdx.forEach((pi, k) => {
+    // A weekday may carry punctuation (الخميس.): only its letters are compared.
+    if (!weekdays.has(norm(parts[pi]!))) return;
+    const prev = k > 0 ? wordIdx[k - 1]! : undefined;
+    spots.push({ day: pi, yomAt: prev !== undefined && yom.has(norm(parts[prev]!)) ? prev : undefined });
+  });
+  if (spots.length === 0 || spots.length > MAX_WEEKDAYS) return [];
+  const out: string[] = [];
+  for (let mask = 1; mask < 1 << spots.length; mask++) {
+    const next = [...parts];
+    spots.forEach((s, j) => {
+      if (!(mask & (1 << j))) return;
+      if (s.yomAt !== undefined) next[s.yomAt] = '';
+      else next[s.day] = `${insert} ${next[s.day]}`;
+    });
+    // A removed word leaves its trailing space behind: tidy it.
+    out.push(next.join('').replace(/\s+/g, ' ').trim());
+  }
+  return out;
+}
+
+/** `candidates` plus the optional-يوم variants of each, authored ones first, no duplicates. */
+export function withOptionalYom(candidates: string[], mode: AnswerScript): string[] {
+  const out = [...candidates];
+  for (const c of candidates) {
+    for (const v of optionalYomVariants(c, mode)) if (!out.includes(v)) out.push(v);
+  }
+  return out;
+}

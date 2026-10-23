@@ -30,8 +30,8 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
   return (
     <View style={styles.wrap}>
       <Card variant="raised" style={styles.card}>
-        <View style={[styles.chip, { backgroundColor: c.xp }]}>
-          <AppText variant="heCaption" style={{ color: c.onXp }}>
+        <View style={[styles.chip, { backgroundColor: c.warningSoft }]}>
+          <AppText variant="heCaption" style={{ color: c.onWarningSoft }}>
             חדש!
           </AppText>
         </View>
@@ -70,7 +70,7 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
           </View>
         )}
         <View style={styles.audioRow}>
-          <AudioButton size="lg" muted={!enabled} playing={playing} onPress={() => play(exercise.item)} testID="audio" />
+          <AudioButton size="lg" strong muted={!enabled} playing={playing} onPress={() => play(exercise.item)} testID="audio" />
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.item, { slow: true })} testID="audio-slow" />
         </View>
         {hasGender && (
@@ -107,8 +107,9 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
-  card: { alignItems: 'center', gap: space.s4, paddingTop: space.s7 },
-  chip: { position: 'absolute', top: space.s4, end: space.s4, paddingHorizontal: space.s4, borderRadius: 999 },
+  card: { alignItems: 'center', gap: space.s4 },
+  // In the flow at the card's end corner, not absolute: an absolute chip sat over the tall XL Arabic line.
+  chip: { alignSelf: 'flex-end', paddingHorizontal: space.s4, paddingVertical: space.s1, borderRadius: 999, marginBottom: -space.s3 },
   examples: { alignSelf: 'stretch' },
   example: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: space.s3, borderTopWidth: 1 },
   exampleFirst: { borderTopWidth: 0 },

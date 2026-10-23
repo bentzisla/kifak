@@ -1,5 +1,6 @@
 id: u07.l1
 type: intro
+titleHe: "אחי, אחותי והורי"
 newItems:
   - w.hada
   - w.hay
@@ -128,4 +129,4 @@ exercises:
     target:
       ar: هاد أخوي
       heTranslit: הַאד אַח'וּי
-    promptHe: "הציגו את אחיכם: זה אחי"
+    promptHe: "{הצג|הציגי} את אחיך: זה אחי"

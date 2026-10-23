@@ -1,6 +1,7 @@
 # TODO(native): أختو / أخوه / أختك — spoken forms of ـو after consonant vs vowel (spec Q4).
 id: u07.l4
 type: grammar
+titleHe: "שלי, שלך ושלו"
 newItems:
   - g.poss_suffix
   - w.axuuk
@@ -109,4 +110,4 @@ exercises:
     target:
       ar: شو اسم أخوك؟
       heTranslit: שוּ אִסְם אַח'וּכּ?
-    promptHe: "שאלו את כרים: מה שם אחיך?"
+    promptHe: "{שאל|שאלי} את כרים: מה שם אחיך?"

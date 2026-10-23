@@ -1,5 +1,6 @@
 id: u16.l2
 type: frame
+titleHe: "כואב לי"
 newItems:
 - w.halq
 - w.udn
@@ -92,7 +93,7 @@ exercises:
   answer: 1
   explainHe: "יד נקבה: {ar:بتوجعني}. ראש זכר: {ar:بوجعني}."
 - kind: speak
-  promptHe: אמרו שהראש כואב לכם.
+  promptHe: "{אמור|אמרי} בקול: הראש כואב לי."
   target:
     ar: راسي بوجعني
     heTranslit: רַאסִי בּוֹגַ'עְנִי
@@ -102,7 +103,7 @@ exercises:
     ar: إيدي بتوجعني
     heTranslit: אִידִי בְּתוּגַ'עְנִי
 - kind: what_would_you_say
-  situationHe: חבר (גבר) שקט. שאלו אותו מה יש לו.
+  situationHe: חבר (גבר) שקט. {שאל|שאלי} אותו מה יש לו.
   options:
   - ar: شو مالك؟
     heTranslit: שוּ מַאלַכּ?

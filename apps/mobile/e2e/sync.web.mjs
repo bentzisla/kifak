@@ -48,8 +48,13 @@ let cleaned = false;
 async function cleanup() {
   if (cleaned) return; cleaned = true;
   try { await browser?.close(); } catch { /* already gone */ }
-  if (worker?.pid) { try { process.kill(-worker.pid, 'SIGKILL'); } catch { /* already gone */ } }
-  fs.rmSync(tmp, { recursive: true, force: true });
+  if (worker?.pid) {
+    // A process group on POSIX; Windows has none, so its whole tree goes with taskkill.
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(worker.pid), '/T', '/F']);
+    else { try { process.kill(-worker.pid, 'SIGKILL'); } catch { /* already gone */ } }
+  }
+  // Windows may still hold a file of the killed worker for a moment: retry, and never fail a passed run over a temp dir.
+  try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch (e) { console.log('could not remove ' + tmp + ': ' + e.code); }
 }
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { void cleanup().then(() => process.exit(130)); });
 
@@ -66,7 +71,8 @@ function run(cmd, args, opts = {}) {
   if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')} failed (${r.status})\n${(r.stdout || '') + (r.stderr || '')}`.slice(-3000));
   return r.stdout;
 }
-const wranglerBin = path.join(apiDir, 'node_modules/.bin/wrangler');
+// wrangler's own JS entry through node: `node_modules/.bin/wrangler` is a shell shim that Windows cannot spawn (ENOENT).
+const wranglerJs = path.join(apiDir, 'node_modules/wrangler/bin/wrangler.js');
 const wranglerEnv = { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1', WRANGLER_LOG_PATH: path.join(tmp, 'wrangler-logs'), WRANGLER_REGISTRY_PATH: path.join(tmp, 'wrangler-registry'), NO_COLOR: '1' };
 
 // ---- the scenario -------------------------------------------------------------------------------------------------------
@@ -86,16 +92,16 @@ async function main() {
   const pub = path.join(tmp, 'public'); const state = path.join(tmp, 'd1');
   run('node', ['scripts/assemble-public.mjs', '--out', pub, '--web', webDir], { cwd: apiDir });
   log('applying the D1 migrations (local)');
-  run(wranglerBin, ['d1', 'migrations', 'apply', 'arabic', '--local', '--persist-to', state], { cwd: apiDir, env: wranglerEnv });
+  run(process.execPath, [wranglerJs, 'd1', 'migrations', 'apply', 'arabic', '--local', '--persist-to', state], { cwd: apiDir, env: wranglerEnv });
 
   // 3. the account: one user, one auth session per device
   const seedSql = path.join(tmp, 'seed.sql');
   const seeded = JSON.parse(run('node', ['scripts/dev-seed-session.mjs', '--secret', JWT_SECRET, '--sql-out', seedSql, '--sessions', '2', '--name', 'Sync Test'], { cwd: apiDir }));
-  run(wranglerBin, ['d1', 'execute', 'arabic', '--local', '--persist-to', state, '--file', seedSql], { cwd: apiDir, env: wranglerEnv });
+  run(process.execPath, [wranglerJs, 'd1', 'execute', 'arabic', '--local', '--persist-to', state, '--file', seedSql], { cwd: apiDir, env: wranglerEnv });
 
   const port = await freePort(); const inspector = await freePort();
   const base = `http://127.0.0.1:${port}/`;
-  worker = spawn(wranglerBin, ['dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(inspector), '--persist-to', state, '--assets', pub,
+  worker = spawn(process.execPath, [wranglerJs, 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(inspector), '--persist-to', state, '--assets', pub,
     '--var', `JWT_SECRET:${JWT_SECRET}`, '--var', `GOOGLE_CLIENT_IDS:${CLIENT_ID}`, '--var', `APP_ORIGIN:${base.slice(0, -1)}`],
     { cwd: apiDir, env: wranglerEnv, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
   worker.stdout.on('data', (d) => { workerLog = (workerLog + d).slice(-4000); });

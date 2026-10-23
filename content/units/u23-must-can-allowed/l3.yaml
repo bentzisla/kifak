@@ -1,5 +1,6 @@
 id: u23.l3
 type: frame
+titleHe: "אפשר להיכנס"
 newItems:
 - w.mumkin
 - f.mumkin_X
@@ -52,13 +53,13 @@ exercises:
 - kind: tip_card
   titleHe: אפשר גם ליום
   bodyHe: |-
-    {ar:ممكن الحد؟} פירושו "אפשר ביום ראשון?", ו-{ar:مش ممكن الحد} פירושו "ביום ראשון אי אפשר".
+    {ar:ممكن الأحد؟} פירושו "אפשר ביום ראשון?", ו-{ar:مش ممكن الأحد} פירושו "ביום ראשון אי אפשר".
     אחרי {ar:ممكن} אפשר לשים גם יום, בלי פועל.
   examples:
-  - ar: ممكن الحد؟
-    heTranslit: מֻמְכִּן אִלְחַדּ?
-  - ar: مش ممكن الحد
-    heTranslit: מִש מֻמְכִּן אִלְחַדּ
+  - ar: ممكن الأحد؟
+    heTranslit: מֻמְכִּן אִלְאַחַד?
+  - ar: مش ممكن الأحد
+    heTranslit: מִש מֻמְכִּן אִלְאַחַד
   remedyFor:
     items:
     - w.mumkin
@@ -105,7 +106,7 @@ exercises:
   - מַסְמוּח אַאכוֹל הוֹן
 - kind: speak
   target: *a1
-  promptHe: שאלו אם אפשר שתבואו מחר.
+  promptHe: "{שאל|שאלי} בקול: אפשר שאבוא מחר?"
 - kind: speak_respond
   questionAudio: *a2
   expected:
@@ -115,13 +116,13 @@ exercises:
     heTranslit: הַלַּא מִש מַסְמוּח.
   - ar: لأ، مش مسموح هلّق.
     heTranslit: לַאא, מִש מַסְמוּח הַלַּא.
-  promptHe: שואלים אם אפשר להיכנס. ענו בקול שעכשיו לא מותר.
+  promptHe: שואלים אם אפשר להיכנס. {ענה|עני} בקול שעכשיו לא מותר.
 - kind: listen_type
   audio: c.mumkin_adkhul
   answers:
   - ممكن أدخل
 - kind: what_would_you_say
-  situationHe: רוצים לשאול אם מותר לאכול כאן.
+  situationHe: "{אתה|את} רוצה לשאול אם מותר לאכול כאן."
   options:
   - *a3
   - ar: مش مسموح آكل هون.

@@ -1,5 +1,6 @@
 id: u23.l4
 type: grammar
+titleHe: "אסור לעשן ולאכול"
 newItems:
 - w.mamnoo3
 - f.mamnoo3_X
@@ -140,7 +141,7 @@ exercises:
       f:
         ar: مضطرّة أروح
         heTranslit: מֻצְ'טַרַּה אַרוּח
-  promptHe: אמרו בקול שאתם {נאלצים|נאלצות} ללכת.
+  promptHe: "{אמור|אמרי} בקול: אני {נאלץ|נאלצת} ללכת."
 - kind: listen_type
   audio: c.mamnoo3_takol
   answers:
@@ -155,4 +156,4 @@ exercises:
     heTranslit: לַאא, מַמְנוּע.
   - ar: لأ، ممنوع تاكل هون.
     heTranslit: לַאא, מַמְנוּע תַאכוֹל הוֹן.
-  promptHe: שואלים אם אפשר לאכול כאן. ענו בקול שאסור.
+  promptHe: שואלים אם אפשר לאכול כאן. {ענה|עני} בקול שאסור.

@@ -16,7 +16,6 @@ import { AppText, Button, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { CantListenButton } from '../components/CantListenButton';
-import { textAlignStart } from '../components/layout';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { useExerciseFooter } from '../components/useExerciseFooter';
 import { useGloss } from '../components/WordGloss';
@@ -34,7 +33,7 @@ import {
 } from '../storyFlow';
 import { translitByWord } from '../text';
 import type { ExerciseProps } from '../types';
-import { CheckFrame, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
+import { CheckFrame, StoryChatHeader, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
 
 type Line = ExerciseProps<'story'>['exercise']['lines'][number];
 
@@ -227,7 +226,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const note = solved
       ? { text: firstTryRight ? 'נכון!' : 'זו התשובה הנכונה', ok: true }
       : wrong.length > 0
-        ? { text: heG('לא בדיוק. {בחרו|בחרי} בתשובה הירוקה', gender), ok: false }
+        ? { text: heG('לא בדיוק. {בחר|בחרי} בתשובה הירוקה', gender), ok: false }
         : undefined;
     return (
       <CheckFrame key={`check-${i}`} line={i} prompt={prompt} note={note}>
@@ -237,6 +236,8 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   };
 
   const rows: ReactNode[] = [];
+  // A run of lines by one speaker shows the name and face once, at its first line (a chat's grouping); narration breaks a run.
+  let prevSpeaker: string | undefined;
   for (let i = 0; i < flow.shown + (open?.kind === 'reply' && open.line === flow.shown ? 1 : 0); i++) {
     const line = lines[i]!;
     const kind = askedKind(line, silent);
@@ -245,12 +246,15 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     if (kind === 'reply' && (flow.solved.includes(i) || open?.line === i)) rows.push(meaningOrReply(i, line));
     if (!shown) continue;
     const hidden = kind === 'build' && builds[i] === undefined;
+    const first = line.speaker !== prevSpeaker;
+    prevSpeaker = line.speaker === 'narrator' ? undefined : line.speaker;
     rows.push(
       <StoryLineRow
         key={`line-${i}`}
         index={i}
         speaker={line.speaker === 'narrator' ? undefined : castOf(line.speaker)}
         current={i === flow.shown - 1}
+        first={first}
         text={line.text}
         phrases={line.phrases}
         hidden={hidden}
@@ -260,6 +264,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
         activePhrase={activePhraseOf(i)}
         onPhrase={(p) => onPhrase(i, p)}
         onReplay={silent ? undefined : () => play(line.text, lineAudio(line.speaker))}
+        onReplaySlow={silent ? undefined : () => play(line.text, { ...lineAudio(line.speaker), slow: true })}
       />,
     );
     if (kind === 'meaning' && (flow.solved.includes(i) || open?.line === i)) rows.push(meaningOrReply(i, line));
@@ -268,8 +273,8 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
         <CheckFrame
           key={`check-${i}`}
           line={i}
-          prompt="בנו את מה ששמעתם"
-          note={(buildMisses[i] ?? 0) > 0 ? { text: 'לא בדיוק. נסו שוב', ok: false } : undefined}
+          prompt="{בנה|בני} את מה ששמעת"
+          note={(buildMisses[i] ?? 0) > 0 ? { text: 'לא בדיוק. {נסה|נסי} שוב', ok: false } : undefined}
         >
           <BuildCheck
             key={`build-${buildMisses[i] ?? 0}`}
@@ -288,18 +293,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
 
   return (
     <View style={styles.wrap}>
-      {started ? (
-        <AppText variant="heH3" testID="story-title" style={{ textAlign: textAlignStart }}>
-          {exercise.titleHe}
-        </AppText>
-      ) : (
-        <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />
-      )}
-      {started ? (
-        <AppText variant="heSmall" color="textSecondary" testID="story-scene" style={{ textAlign: textAlignStart }}>
-          {exercise.sceneHe}
-        </AppText>
-      ) : null}
+      {started ? <StoryChatHeader titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} /> : <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />}
       {started ? <View style={styles.lines}>{rows}</View> : null}
     </View>
   );
@@ -343,5 +337,5 @@ function BuildCheck({
 
 const styles = StyleSheet.create({
   wrap: { gap: space.s4, alignSelf: 'stretch' },
-  lines: { gap: space.s4, alignSelf: 'stretch' },
+  lines: { gap: space.s2, alignSelf: 'stretch' },
 });

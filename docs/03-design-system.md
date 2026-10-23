@@ -89,7 +89,7 @@
 | `warningSoft` / `onWarningSoft` | `#F8ECD2` / `#6A4708` | גיליון "כמעט" (7.12:1) |
 | `xp` / `onXp` | `#E5B53E` / `#221A13` | "שמש": מילוי בלבד (טבעת יעד, פס XP; 8.99:1) |
 | `xpText` | `#7A5A0E` | מספרי XP כטקסט |
-| `newWord` | `#7A5A0E` | מילה חדשה בשיעור שמלמד אותה (זהב כמו תג "חדש!"), ערבית 700; נבדק על `bg`/`surface`/`surfaceRaised`/`bgSunken` |
+| `newWord` | `#2F52C4` | מילה חדשה בשיעור שמלמד אותה (לזורד, הכחול של אריחי העיר העתיקה; מ-1.9.41, במקום הזהב שהתבלבל עם XP ועם "כמעט"), ערבית 700; נבדק על `bg`/`surface`/`surfaceRaised`/`bgSunken` |
 | `streak` | `#E26A2C` | להבה (אייקון בלבד; לבן עליו 3.3:1 — לא לטקסט) |
 | `streakText` | `#B8460F` | מספר הרצף כטקסט (4.93:1) |
 | `lapis` | `#2F52C4` | צבע דובר בסיפורים |
@@ -132,7 +132,7 @@
 | `warningDepth` | `#A8823C` |
 | `warningSoft` / `onWarningSoft` | `#33280F` / `#F0D79F` |
 | `xp` / `xpText` / `onXp` | `#E5B53E` / `#E5B53E` / `#15110D` |
-| `newWord` | `#E5B53E` |
+| `newWord` | `#8FA8FF` |
 | `streak` / `streakText` | `#F08A4B` / `#F08A4B` |
 | `lapis` | `#8FA8FF` |
 | `disabledFace` / `disabledText` | `#29221C` / `#8C7D6C` |
@@ -207,7 +207,7 @@
 3. אסור letterSpacing ≠ 0 על ערבית (שובר חיבור אותיות). אסור `textTransform`.
 4. אסור לחתוך (`numberOfLines`) טקסט ערבי לימודי. עוטפים בשורות; Tile לא נחתך אלא גדל.
 5. `textAlign: 'center'` ב-Tile; בכל שאר המקומות `start` (= ימין ב-RTL). בפועל: `writingDirection: 'rtl'` מוגדר בכל טקסט ערבי ועברי, ויישור הטקסט נקבע במקום (`'auto'` / `'right'` / `'center'`), לא דרך `start`.
-6. משקל 500 ברירת מחדל; 700 להדגשת מילה חדשה (ורק היא). **מילה חדשה** (מאז 1.9.32, בקשת בן): בשיעור שמלמד אותה, כל מילה ערבית שהיא אחת מצורות ה-`newItems` של השיעור (כתיב רגיל ומנוקד, שתי צורות המגדר; השוואה אחרי `normalizeArabic`, מילה-מילה כמו פירושי המילים) מצוירת בצבע `newWord` ובמשקל 700, דרך `GlossWord` (`isNew` ב-`GlossApi`, `features/lesson/newWords.ts`). **לא** בתוך אפשרות תשובה (`GlossOnLongPress`: ChoiceList) ולא ב-Tile — שם הצבע היה מסגיר את התשובה, כי המסיחים הם בדרך כלל מילים ישנות; לא בחזרה ולא בתרגיל חימום משיעורים קודמים. קורא-מסך שומע "מילה חדשה" בתווית המילה.
+6. משקל 500 ברירת מחדל; 700 להדגשת מילה חדשה (ורק היא). **מילה חדשה** (מאז 1.9.32, בקשת בן): בשיעור שמלמד אותה, כל מילה ערבית שהיא אחת מצורות ה-`newItems` של השיעור (כתיב רגיל ומנוקד, שתי צורות המגדר; השוואה אחרי `normalizeArabic`, מילה-מילה כמו פירושי המילים) מצוירת בצבע `newWord` ובמשקל 700, דרך `GlossWord` (`isNew` ב-`GlossApi`, `features/lesson/newWords.ts`). **לא** בתוך אפשרות תשובה (`GlossOnLongPress`: ChoiceList) ולא ב-Tile — שם הצבע היה מסגיר את התשובה, כי המסיחים הם בדרך כלל מילים ישנות; לא בחזרה ולא בתרגיל חימום משיעורים קודמים. קורא-מסך שומע "מילה חדשה" בתווית המילה. מילה פתוחה (והביטוי שלה) מסומנת בצבע `primary` וקו תחתון מלא, ורמז בצבע `warning`, **בלי רקע** (מ-1.9.41): באנדרואיד רקע של Text מקונן ממלא את כל גובה השורה, ובערבית זה בלוק גבוה; אנדרואיד גם מתעלם מצבע וסגנון הקו, ולכן הקו בצבע הטקסט. תג "חדש!" בכרטיס ההיכרות בתוך הזרימה (לא absolute), כדי שלא יעלה על השורה הערבית.
 7. הגדרת משתמש "גודל טקסט בערבית" (`prefs.arabicScale`, מסך ההגדרות): 3 צעדים — `×1.0` "רגיל" (ברירת מחדל), `×1.15` "גדול", `×1.3` "גדול מאוד" — מוכפלים בגודל ובגובה השורה של סולם `ar*`, בנוסף ל-dynamic type של המערכת (§14). אין צעד `×0.9`.
 
 **תעתיק עברי (מוערם מתחת לערבית):**
@@ -241,7 +241,7 @@
 
 ### 4.2 `radius`
 `xs=8 · sm=12 · md=16 · lg=22 · xl=28 · tile=14 · pill=999 · arch=top-full` (קשת: `borderTopStartRadius/EndRadius = width/2`, ב-`ArchFrame`)
-- Button: `md` (16). Card: `lg` (22). `FeedbackSheet`: 28 (`xl`) למעלה בלבד. ProgressBar: `pill`. Tile: `tile` (14). בפועל: `ChoiceList`/Choice 16/20; דיאלוג היציאה 24 ושכבת Modal בחברים 20 (יתוקנו בחבילות המסכים).
+- Button: `md` (16). Card: `lg` (22). `FeedbackSheet`: 28 (`xl`) למעלה בלבד. ProgressBar: `pill`. Tile: `tile` (14). בפועל: `ChoiceList`/Choice 16/20. מ-1.9.47 כל הגיליונות והדיאלוגים ב-`xl` (28): גיליון תחתון למעלה בלבד עם ידית (`SheetGrabber`), דיאלוג במרכז בכל הפינות, ושניהם על `surfaceRaised` (בכהה גוון מורם מעל הרקע הכהה של המסך).
 
 ### 4.3 `elevation` — שתי שפות, לכל אחת תפקיד אחד
 1. **עומק 3D** (כפתור ראשי ו-Tile בלבד): `depth` = `face` + קצה מוצק, ללא צל. `depth.button=3`, `depth.tile=3` (בפועל ה-Tile עדיין `borderBottomWidth: 4` בצבע `outline` עד חבילה R2).
@@ -334,8 +334,10 @@
 | רצף תשובות נכונות (milestone) | `StreakBurst`: תג "🔥 N" קופץ מ-0.6 ל-1 (`withSpring`) + 6 כוכבי `Star8` מתפזרים ונמוגים; בנוסף `streakHaptic` | 600 |
 | סיום שיעור | `Celebration`: 12 כוכבי `Star8` יוצאים ממונה ה-XP; מונה XP סופר מ-0 (`useCountUp`); אזור הכפתורים התחתון מתבהר (0.4→1) ב-250ms, שנייה אחרי הכניסה (RN `Animated`) | 700 |
 | `LevelCard`, כרטיס הפתגם במסך ההגדרות (`ProverbCard`) | `FadeIn` / ניצוץ (scale 0.3→1 + opacity) | 200 / 600 |
+| מעבר לתרגיל הבא (מ-1.9.49) | `ExerciseEnter`: `Animated.timing` של React Native על ה-native driver, שקיפות 0→1 והחלקה 8→0dp מהקצה הימני (תחילת השורה), `easing` יציאה; ב-reduce-motion שקיפות בלבד; התרגיל הראשון מופיע בלי תנועה כל עוד העדפת המערכת לא ידועה | 150 |
+| לחיצה על Tile (מ-1.9.49) | התכווצות ל-0.96 בזמן הלחיצה (בבנק ובשורת התשובה), בלי אנימציה נוספת | — |
 
-**מפרט שלא מומש** (אין קוד): Tile שעף לשורת התשובה ובחזרה (`settle`; בפועל קפיצה מיידית), shake של שורת התשובה בשגוי, החלפת `CharacterAvatar`, מעבר תרגיל בהחלקה, shimmer ב-ProgressBar, `StreakFlame` מונפש (להבה ב-`Icon` סטטי), Toast נכנס מלמעלה (בפועל `ToastHost` של החברים מופיע ונעלם אחרי 4000ms בלי אנימציה, ולא 3000ms).
+**מפרט שלא מומש** (אין קוד; open-items I29): Tile שעף לשורת התשובה ובחזרה (`settle`; בפועל קפיצה מיידית, עם התכווצות בלחיצה), shake של שורת התשובה בשגוי, החלפת `CharacterAvatar`, מעבר תרגיל בהחלקה, shimmer ב-ProgressBar, `StreakFlame` מונפש (להבה ב-`Icon` סטטי), Toast נכנס מלמעלה (בפועל `ToastHost` של החברים מופיע ונעלם אחרי 4000ms בלי אנימציה, ולא 3000ms).
 
 ### 6.6 Reduce Motion (`AccessibilityInfo.isReduceMotionEnabled`)
 ה-hook `useReduceMotion()` (`ui/useReduceMotion.ts`) מחזיר `null` עד שהערך ידוע, אחר כך `true`/`false` (כשל = `false`), כדי שתנועה דקורטיבית לא תתחיל ותיעצר. **אין הגדרה פנימית "הפחת אנימציות"**: רק העדפת המערכת. בפועל: `GoalRing` (ללא אנימציה), `useCountUp` (המספר הסופי מיד), `Celebration` (לא מצייר), `LevelCard` (בלי `FadeIn`) ו-`StreakBurst` (תג סטטי; בודק את `AccessibilityInfo` בעצמו) מכבדים אותה. ה-`Button` אינו משתנה (3D press נשמר במפורש); ה-`FeedbackSheet` מופיע במקומו בלי תנועה.
@@ -477,6 +479,8 @@
 | **ListRow** | `ui/ListRow.tsx` | שורת רשימה מקובצת (אייקון, כותרת, תת-כותרת, ערך או chevron, `divider`), גובה ≥ 56; בתוך `Card` בלי ריפוד במקום קופסה לכל פריט |
 | **SectionHeader** | `ui/SectionHeader.tsx` | כותרת אזור בטיפוגרפיה (eyebrow, `heH2`, ערך בקצה) במקום קופסה צבועה |
 | **SegmentedControl** | `ui/SegmentedControl.tsx` | מסילה אחת (`bgSunken` + קו שיער) שהאפשרות הנבחרת בה מורמת על `surface` (בכהה `primaryFill`); `radiogroup`/`radio` עם `aria-checked` לנבחרת (ה-e2e בודק אותו, לא צבע), ≥ 44dp. `SegmentedRow` בהגדרות משתמש בו |
+| **Tag / PillButton** | `ui/Tag.tsx`, `ui/PillButton.tsx` | (מ-1.9.53, דיווח של בן) **תווית** (`Tag`: "חזרה קצרה", "חוזרים על הסבר", "חדש!"): מילוי רך, אייקון, בלי מסגרת ובלי חץ ובלי מצב לחיצה. **כפתור קטן** (`PillButton`: "ההסבר הקודם" / "הכרטיס הקודם"): מסגרת ים 1.5dp על `surface`, אייקון בתחילתו (`back`, חץ ימינה), מתמלא ב-`primarySoft` בלחיצה. הכלל לכל האפליקציה: מסגרת רק לכפתורים; תוויות (הרצף במסך הלמידה, שבבי "האתגר עלה") בלי מסגרת. `FilterChip` הוסר: מסנני מסך המילים חזרו לבוררים עם כותרת |
+| **SheetGrabber** | `ui/SheetGrabber.tsx` | (מ-1.9.47) ידית 36×4 בראש גיליון תחתון (`outline` בשקיפות 50%), דקורטיבית: גיליון ההסבר, גיליון הדיווח וגיליונות החברים (`Overlay` תחתון) |
 | **StatRow** | `ui/StatRow.tsx` | 2–4 מספרים בעמודות שוות עם קווי שיער, `heNumber` + תווית `heSmall`, צבע ואייקון לכל מספר |
 | **Toast** | `features/friends/toast.tsx` | `info`/`success`/`error` (אין `warning`), רקע `*Soft`, אייקון + טקסט `heBodyStrong`, בתחתית המסך (`ToastHost`, `bottom` 16), 4000ms, בלי אנימציה ובלי swipe; קיים רק במסכי החברים; live region `polite` + `announceForAccessibility` |
 | **Modal** | `features/friends/parts.tsx` (`Overlay`), `ExitDialog`, `SignOutModal`, `WhatsNew`, `ExplanationSheet`, `ReportSheet` | `Modal` של RN עם `scrim`; `Overlay` תומך `bottom`/`center`, כפתור Back וסגירה בלחיצה על ה-scrim (אלא אם `dismissable=false`); אין focus-trap מפורש. דיאלוג היציאה אינו נסגר בלחיצה על scrim |
@@ -493,7 +497,8 @@
 | רכיב | מימוש | בפועל (הבדלים מהמפרט המקורי) |
 |---|---|---|
 | **ArabicText** | `ui/ArabicText.tsx`, עטיפה `ArabicBlock` | ראו §10. אין מצב `playing` על הטקסט (ההשמעה מסומנת רק בכפתור) |
-| **AudioButton** | `features/lesson/components/AudioButton.tsx` | עיגול בגדלים `xl` 96 / `lg` 64 / `md` 48 / `sm` 40; פנים `primarySoft` בלי מסגרת, אייקון `primary` (`primaryFill` + `onPrimaryFill` בזמן השמעה), הקטנה ל-0.95 בלחיצה; אייקונים Lucide — רמקול, חילזון להשמעה איטית (`slow`), רמקול מושתק (`muted`, אטימות 0.45 ובלי פעולה). אין מצבי `loading`/`error`, גלי-קול מונפשים או וריאנט `recording` (ההקלטה העצמית מנוגנת בכפתור `Button` "השמע הקלטה שלי") |
+| **AudioButton** | `features/lesson/components/AudioButton.tsx` | עיגול בגדלים `xl` 96 / `lg` 64 / `md` 48 / `sm` 40; פנים `primarySoft` בלי מסגרת, אייקון `primary` (`primaryFill` + `onPrimaryFill` בזמן השמעה), הקטנה ל-0.95 בלחיצה; אייקונים Lucide — רמקול, חילזון להשמעה איטית (`slow`), רמקול מושתק (`muted`, אטימות 0.45 ובלי פעולה). אין מצבי `loading`/`error`, גלי-קול מונפשים או וריאנט `recording` (ההקלטה העצמית מנוגנת בכפתור `Button` "השמע הקלטה שלי"); `strong` (מ-1.9.43): השמע הראשי בקצב רגיל של כרטיס (היכרות, האזנה, דיבור) כעיגול `primaryFill` מלא עם `onPrimaryFill`, ליד האיטי הרך |
+| **BarSlot / BarHost** | `features/lesson/components/BottomBar.tsx` | (מ-1.9.43) הפס התחתון של השיעור כחריץ: תרגיל מצייר את הפעולות שלו בתוך `<BarSlot>` והנגן מציג אותן בפס הקבוע, אף פעם לא באמצע המסך. `order` 0 = הפעולות הראשיות (מעל כפתור הנגן), 1 = הקישורים השקטים ("לא יכול/ה לדבר/להקשיב עכשיו", מתחתיו). מאגר קטן משלו, כך שרק `BarHost` מתרנדר כשהחריץ משתנה |
 | **MicButton** | `Pressable` בתוך `SpeakFlow` | ראו §11.2.1; לא רכיב נפרד |
 | **SpeechResult** | בתוך `SttPanel` (`SpeakFlow`) | "שמענו:" + התמלול + רשימת מילות המשפט, כל אחת עם ✓ (`success`) או ✕ (`error`, קו תחתון). לא `successSoft`/`errorSoft` |
 | **InputModeToggle** | בתוך `TypingField` (`TypeAnswer.tsx`) | לחצן יחיד בגובה 48dp בשני חצאים "ערבית / תעתיק"; החצי הנבחר ברקע `primary` + טקסט `textInverse` (לא `primarySoft` + ✓). `accessibilityRole="button"` (לא `tablist`/`tab`). נזכר ב-`prefs.typingInputMode`; מופיע רק כשאפשר לבדוק גם בתעתיק (`translitAnswerable`) |
@@ -505,8 +510,8 @@
 | **XPBadge** | לא קיים | XP מוצג כטקסט (`StatRow` במסך הסיום ובפרופיל) ו-chip "חדש!" בצבע `xp` ב-`IntroCard`; אין `chip`/`counter`/`big` |
 | **LessonRow** | `PathRow` ב-`LearnScreen.tsx` | §11.2.3 |
 | **UnitHeader** | כרטיס יחידה ב-`LearnScreen.tsx` | כרטיס יחידה עם שורות "מה תדעו" (`canDoHe`, עד 3) והערות תרבות מתקפלות; אין StitchBorder |
-| **CharacterAvatar** | לא קיים; `Avatar` ב-`dialogue/parts.tsx` | עיגול צבעוני עם אות ראשונה של שם הדמות (צבע דובר מ-`speakerTint`; `talking` = מסגרת `focusRing`). אין איורים (§11.2.4) |
-| **SpeechBubble** | בועה בתוך `Dialogue.tsx` / `story/StoryParts.tsx` | `Card`-דמוי עם `radius.md`, מסגרת 2dp (פס עבה 4dp בצד הדובר בצבע הדובר), רקע `primarySoft` לבועת הלומד ולדובר הפעיל, מסגרת מקווקמת לתור שממתין ללומד; אין זנב |
+| **CharacterAvatar** | `features/characters/CharacterArt.tsx`; `Avatar` ב-`dialogue/parts.tsx` | מ-1.9.51 (R9): איורי הדמויות שבן אישר (Gemini, נחתכים מהרקע ב-`tools/char-art`) בתוך קשת האבן: `CharacterArt` מציג את חצי הגוף (`crop="full"`: פתיחה, סיום שיעור) או חיתוך ראש (`crop="head"`), ו-`Avatar` בדיאלוג ובסיפור מציג את חיתוך הראש, במצב `talking` כשהדמות מדברת (אם יש לה כזה). state חסר נופל ל-`idle`; דמות בלי איור (והלומד תמיד) נשארת עם האות הראשונה בצבע הדובר |
+| **SpeechBubble** | בועה בתוך `Dialogue.tsx` / `story/StoryParts.tsx` | מ-1.9.43: `radius.md` עם פינה תחתונה חדה (`radius.sm/2`) בצד הדיוקן כ"זנב" (`bottomCorner` ב-`components/layout.ts`: באנדרואיד RTL מפתח לוגי, ברשת פיזי); קו שיער `border`, וצבע (1.5dp) רק למצב: `success`/`error` אחרי תשובה, `outline` מקווקו לתור של הלומד, `primary` לשורה שמתנגנת; רקע `surface`, לבועת הלומד `primarySoft`. בלי פס צבע בצד. **בסיפור מ-1.9.54:** צ'אט (E2): הדמות הראשונה בכרטיס `surface` עם צל רך (בכהה קו שיער), השנייה בבועת `primaryFill` עם טקסט `onPrimaryFill`; רדיוס 20 עם פינה חדה ליד הדיוקן; שם ודיוקן רק בתחילת רצף; בלי דהייה. **בדיאלוג מ-1.9.56:** אותו צ'אט; הלומד ("אתה") בבועת `primaryFill` בצד השני בלי פרצוף, וטקסט ערבי ותעתיק בהירים (`ArabicBlock color/translitColor`) |
 | **GoalRing** | `features/learn/GoalRing.tsx` | טבעת 56dp (עובי 6) עם קשת `xp` על `bgSunken`; בפנים "done/goal" או ✓; `onFill` (בכרטיס "המשך" על `primaryFill`): מסילה שקופה למחצה ותווית/✓ `onPrimaryFill`; בלי וריאנט `bar` |
 | **TabBar** | `app/(tabs)/_layout.tsx` (expo-router `Tabs`) | **ארבעה** טאבים: למידה, תרגול, חברים (רק כשחשבונות זמינים בבנייה), פרופיל; אייקוני Lucide (פעיל = קו עבה 2.75, לא מלא), צבע פעיל `primary`, לא-פעיל `textTertiary`, גובה 64 + safe-area, מסגרת עליונה 2dp; אין כתם `primarySoft` ו-badge-dot |
 | **Stat** | `StatRow` (`ui/StatRow.tsx`) | מספרים בעמודות עם קווי שיער: מסך הסיום וכרטיס הסטטיסטיקות בפרופיל (שתי שורות, מ-1.9.39) |
@@ -556,7 +561,8 @@
 | נקודת ביקורת | כמו לעיל | `flag` בעיגול של המצב | אתגר דיבור בסוף יחידה; נפתחת אחרי שיעורי היחידה |
 הסטטוס מועבר גם בטקסט (המשנה), לא בצבע בלבד; `accessibilityState={{ disabled }}`. (בנוסף יש `SectionRefreshRow` לרענון סוף סקשן, [ADR 0009](adr/0009-refresh-unseen-items.md); שיעור `story` נקרא לפי סוגו ולא לפי מספר, [ADR 0013](adr/0013-story-lessons.md).) המפרט המקורי (כרטיס עם אייקון 40dp, כוכב-שמונה בשורה הנוכחית, Toast "השלם/י קודם…" לשורה נעולה) לא מומש.
 
-#### 11.2.4 CharacterAvatar — איורים סטטיים (לא מומש)
+#### 11.2.4 CharacterAvatar — איורים סטטיים
+> **מומש ב-1.9.51 (R9):** תשע דמויות במצב `idle` (סמירה, אבו סמיר, אם סמיר, כרים, ג'ודי, הנהג, ד"ר נאדיה, שיר, גלעד), ולאבו סמיר ולד"ר נאדיה גם ארבעת המצבים האחרים. הקבצים `apps/mobile/assets/characters/<id>_<state>.webp` (עד 60KB) ו-`<id>_<state>_head.webp`, הרשימה `features/characters/art.generated.ts` (נוצרת). ה-state `sad` נקרא `empathetic`. מה שמתחת הוא המפרט המקורי; מעברים בין מצבים עדיין לא מומשו.
 הדמויות (`content/characters.yaml`: `samira`, `abu_samir` ועוד) קיימות כנתונים בלבד; **אין להן איורים באפליקציה**. בדיאלוג ובסיפור הן מוצגות כעיגול צבעוני עם האות הראשונה של השם (`Avatar`, §11.2). ב-v1 מתוכננים איורים סטטיים (WebP/PNG 2x–3x, שקוף) ללא Rive ([ADR 0002](adr/0002-v1-reliability-first.md)); זה המפרט למימוש עתידי:
 - קובץ לכל דמות ולכל state: `<name>_<state>.png`; states: `idle`, `happy`, `sad`, `talking`, `celebrate`.
 - **מעברים (אופציונלי):** החלפת state = crossfade 150ms; כניסה = `pop` (scale 0.9→1) או fade/slide קצר — Reanimated בלבד, לא חובה ולא חוסם. אין לולאות, מצמוץ או לפ-סינק.
@@ -609,7 +615,7 @@
 
 ## 13. אייקון אפליקציה וצילומי חנות
 
-> **לא מומש.** האייקון הנוכחי (`assets/images/icon.png`) הוא סמל תבנית Expo (כחול); צבע ה-splash (`#208AEF`) ורקע האייקון המסתגל באנדרואיד (`#E6F4FE`) הם ברירות המחדל של התבנית, ו-`ios.icon` מצביע על `assets/expo.icon`. אין צילומי חנות. הפרק הוא המפרט לאייקון ולצילומים שייעשו לפני שחרור לחנויות.
+> **מומש ב-1.9.48 (חבילה R11 של [תוכנית העיצוב](plans/2026-10-ui-redesign.md)):** האייקון, שכבות האייקון המסתגל באנדרואיד, סימן ה-splash וה-favicon נוצרים מקוד ב-`apps/mobile/scripts/make-icon.mjs` (SVG → PNG עם `sharp`): גרדיאנט ים `#0B7A8A`→`#075866`, כוכב שמונה קרם (שני ריבועים מעוגלים) עם קו תפר-רץ בצבע הים, ובמרכז בועת דיבור `#E8590C` עם שלוש נקודות קרם וזנב בפינה התחתונה הימנית. הכוכב בנוי משני ריבועים ולא מתאי תפר-צלב (בגדלים קטנים התאים נבלעים). רקע ה-splash ורקע האייקון המסתגל `#0B7A8A`; iOS משתמש ב-`icon.png` (תבנית Icon Composer של Expo, `assets/expo.icon`, הוסרה). גרסאות iOS 18 `dark`/`tinted` עדיין לא נוצרו; `monochrome` באנדרואיד הוא סילואט הכוכב.
 
 ### 13.1 אייקון
 - **רקע:** גרדיאנט אנכי `#0B7A8A` → `#075866` (ים לעמק).

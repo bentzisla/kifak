@@ -1,5 +1,6 @@
 id: u06.l2
 type: frame
+titleHe: "משש עד עשר"
 newItems:
   - w.sitte
   - w.sabaa
@@ -61,7 +62,7 @@ exercises:
       - ستّة
       - عشرة
       - قدّيش
-    explainHe: 'אין "הוא עולה" בערבית: אומרים הקפה + המחיר. ושימו לב ש-شيكل נשאר ביחיד אחרי מספר.'
+    explainHe: 'אין "הוא עולה" בערבית: אומרים הקפה + המחיר. ו{שים|שימי} לב ש-شيكل נשאר ביחיד אחרי מספר.'
   - kind: listen_select
     prompt: w.sabaa
     options:
@@ -88,13 +89,13 @@ exercises:
     target:
       ar: العصير سبعة شيكل
       heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל
-    promptHe: "אמרו: המיץ עולה שבעה שקלים"
+    promptHe: "{אמור|אמרי}: המיץ עולה שבעה שקלים"
     explainHe: ה-ال בתחילת العصير מציינת "המיץ הזה", כמו ה"א הידיעה בעברית.
   - kind: speak
     target:
       ar: قدّيش الشاي؟
       heTranslit: אַדֵּיש אִשַּׁאי?
-    promptHe: שאלו כמה עולה התה
+    promptHe: "{שאל|שאלי} בקול: כמה עולה התה?"
   - kind: say_he_to_ar
     promptHe: ישר, ואחר כך ימינה
     target:

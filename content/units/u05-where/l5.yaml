@@ -1,5 +1,6 @@
 id: u05.l5
 type: real_life
+titleHe: "שואלים את הדרך"
 newItems: []
 reviewItems:
 - w.ween
@@ -41,7 +42,7 @@ exercises:
   - 'ישר'
   answer: 0
 - kind: what_would_you_say
-  situationHe: אתם בבית קפה ורוצים לדעת איפה השירותים.
+  situationHe: "{אתה|את} בבית קפה ורוצה לדעת איפה השירותים."
   options:
   - ar: وين الحمّام؟
     heTranslit: וֵין אִלְחַמַּאם?
@@ -54,7 +55,7 @@ exercises:
   answer: 0
   explainHe: 'وين + שם עם ال היא השאלה על מקום. في حمّام؟ שואלת אם בכלל יש שירותים, לא איפה הם.'
 - kind: what_would_you_say
-  situationHe: מישהו אמר לכם "ישר ואז שמאלה". איך מודים לו?
+  situationHe: מישהו אמר לך "ישר ואז שמאלה". איך מודים לו?
   options:
   - ar: شكرا كتير!
     heTranslit: שֻכְּרַן כְּתִיר!
@@ -125,7 +126,7 @@ exercises:
     heTranslit: הֻנַאכּ, שְמַאל
   - ar: هناك
     heTranslit: הֻנַאכּ
-  promptHe: 'שואלים אתכם איפה הבנק. הצביעו ואמרו: שם, משמאל.'
+  promptHe: 'שואלים אותך איפה הבנק. {הצבע|הצביעי} ו{אמור|אמרי}: שם, משמאל.'
 - kind: speak_respond
   questionAudio:
     ar: وين المطعم؟
@@ -135,7 +136,7 @@ exercises:
     heTranslit: דְע'רִי, וּבַּעְדֵין יַמִין
   - ar: دغري
     heTranslit: דְע'רִי
-  promptHe: 'שואלים אתכם איפה המסעדה. ענו: ישר, ואז ימינה.'
+  promptHe: 'שואלים אותך איפה המסעדה. {ענה|עני}: ישר, ואז ימינה.'
 - kind: speak_respond
   questionAudio:
     ar: قريب من هون؟
@@ -145,7 +146,7 @@ exercises:
     heTranslit: אַהּ, מִש בַּעִיד
   - ar: مش بعيد
     heTranslit: מִש בַּעִיד
-  promptHe: שואלים אם זה קרוב מכאן. ענו שזה לא רחוק.
+  promptHe: שואלים אם זה קרוב מכאן. {ענה|עני} שזה לא רחוק.
 - kind: speak_respond
   questionAudio:
     ar: وين السوق؟
@@ -155,7 +156,7 @@ exercises:
     heTranslit: דְע'רִי, וּבַּעְדֵין שְמַאל
   - ar: هناك
     heTranslit: הֻנַאכּ
-  promptHe: 'שואלים אתכם איפה השוק. ענו: ישר, ואז שמאלה.'
+  promptHe: 'שואלים אותך איפה השוק. {ענה|עני}: ישר, ואז שמאלה.'
 - kind: dialogue
   lines:
   - speaker: user
@@ -163,7 +164,7 @@ exercises:
       ar: لو سمحت يا كريم، وين الصيدلية؟
       heTranslit: לַו סַמַחְתּ יַא כַּרִים, וֵין אִצַּיְדַלִיֶּה?
     userTask: speak
-    hintHe: 'שאלו את כרים איפה בית המרקחת, בבקשה'
+    hintHe: '{שאל|שאלי} את כרים איפה בית המרקחת, בבקשה'
   - speaker: karim
     text:
       ar: قريب! دغري، وبعدين يمين.
@@ -173,7 +174,7 @@ exercises:
       ar: قريب من هون؟
       heTranslit: אַרִיב מִן הוֹן?
     userTask: tile_build
-    hintHe: 'שאלו אם זה קרוב מכאן'
+    hintHe: '{שאל|שאלי} אם זה קרוב מכאן'
     distractors:
     - بعيد
     - هناك
@@ -187,7 +188,7 @@ exercises:
       ar: والبنك؟ وين البنك؟
       heTranslit: וּאִלְבַּנְכּ? וֵין אִלְבַּנְכּ?
     userTask: speak
-    hintHe: 'שאלו איפה הבנק'
+    hintHe: '{שאל|שאלי} איפה הבנק'
   - speaker: karim
     text:
       ar: هناك، شمال.
@@ -197,7 +198,7 @@ exercises:
       ar: شكرا كتير يا كريم!
       heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
     userTask: select
-    hintHe: 'הודו לכרים: תודה רבה, כרים'
+    hintHe: '{הודה|הודי} לכרים: תודה רבה, כרים'
     options:
     - ar: وين البنك؟
       heTranslit: וֵין אִלְבַּנְכּ?

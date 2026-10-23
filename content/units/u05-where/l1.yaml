@@ -1,5 +1,6 @@
 id: u05.l1
 type: intro
+titleHe: "קרוב או רחוק"
 newItems:
 - w.ween
 - f.ween_X
@@ -113,7 +114,7 @@ exercises:
   answer: 0
   explainHe: 'وين פותחת את השאלה ואחריה השם, בלי "האם" ובלי פועל: وين تل أبيب؟'
 - kind: what_would_you_say
-  situationHe: שואלים אתכם איפה אתם, ואתם ממש כאן.
+  situationHe: שואלים אותך איפה {אתה|את}, ו{אתה|את} ממש כאן.
   options:
   - ar: أنا هون
     heTranslit: אַנַא הוֹן
@@ -139,4 +140,4 @@ exercises:
   target:
     ar: وين تل أبيب؟
     heTranslit: וֵין תֵּל אַבִּיב?
-  promptHe: 'שאלו: איפה תל אביב?'
+  promptHe: '{שאל|שאלי}: איפה תל אביב?'

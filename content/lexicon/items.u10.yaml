@@ -87,6 +87,9 @@ items:
   - ar: بقالة
     heTranslit: בַּאַאלֶה
     region: חלופה ל"מכולת"
+  - ar: دكّانة
+    heTranslit: דֻכַּאנֶה
+    region: נשמע גם, בלשון נקבה
   audio: []
   introducedIn: u10.l1
   tags:

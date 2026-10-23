@@ -1,5 +1,6 @@
 id: u01.l2
 type: frame
+titleHe: "מה שלומך"
 newItems:
 - c.keefak
 - w.mneeh
@@ -52,7 +53,7 @@ exercises:
   target:
     ar: كيفِك؟
     heTranslit: כִּיפִכּ
-  promptHe: 'שאלו את סמירה: מה שלומך? (פונים לאישה)'
+  promptHe: '{שאל|שאלי} את סמירה: מה שלומך? (פונים לאישה)'
 - kind: tile_build
   explainHe: "השם בא אחרי {ar:يا}: {ar:يا سميرة}. וסמירה אישה, לכן {ar:كيفِك} עם ـِك."
   promptHe: מה שלומך, סמירה? (פונים לאישה)
@@ -90,7 +91,7 @@ exercises:
   - אִלְחַמְדִלְלַה
 - kind: speak
   target: *id002
-  promptHe: 'ענו: אני בסדר, ברוך השם'
+  promptHe: '{ענה|עני}: אני בסדר, ברוך השם'
 - kind: say_he_to_ar
   promptHe: להתראות
   target:

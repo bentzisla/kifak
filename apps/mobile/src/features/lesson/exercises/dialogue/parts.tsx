@@ -1,7 +1,10 @@
 import type { Character } from '@app/content-schema';
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, radius, space, useTheme } from '@/ui';
+import { AppText, fonts, radius, space, useTheme } from '@/ui';
+
+import { characterImages } from '@/features/characters/art';
 
 import { rowFromRight } from '../../components/layout';
 
@@ -37,8 +40,13 @@ export function Avatar({
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const bg = tint ?? speakerTint(id, c);
+  const fg = tint ?? speakerTint(id, c);
   const initial = avatarInitial(id, label);
+  // The portrait (docs/plans/2026-10-ui-redesign.md §5): a small stone arch with the character's art (a head crop, the
+  // "talking" pose while they speak where it exists), or the speaker's initial in their colour when there is no art yet
+  // (the learner always). The arch is symmetric, so it needs no direction.
+  const height = Math.round(size * 1.2);
+  const art = id === 'user' ? undefined : characterImages(id, talking ? 'talking' : 'idle');
   return (
     <View
       accessibilityRole="image"
@@ -47,25 +55,33 @@ export function Avatar({
         styles.avatar,
         {
           width: size,
-          height: size,
-          borderRadius: size / 2,
-          backgroundColor: bg,
+          height,
+          borderTopLeftRadius: size / 2,
+          borderTopRightRadius: size / 2,
+          borderBottomLeftRadius: radius.sm / 2,
+          borderBottomRightRadius: radius.sm / 2,
+          backgroundColor: c.primarySoft,
           borderWidth: talking ? 2 : 0,
           borderColor: talking ? c.focusRing : 'transparent',
         },
       ]}
     >
-      <AppText
-        variant="heCaption"
-        style={{
-          color: c.textInverse,
-          fontWeight: '700',
-          fontSize: size * 0.42,
-          lineHeight: size * 0.62,
-        }}
-      >
-        {initial}
-      </AppText>
+      {art ? (
+        <Image source={art.head} style={{ width: '100%', height: '100%' }} contentFit="cover" contentPosition="top" transition={0} accessible={false} />
+      ) : (
+        <AppText
+          variant="heCaption"
+          style={{
+            color: fg,
+            fontFamily: fonts.fontUi[700],
+            fontSize: size * 0.44,
+            lineHeight: size * 0.62,
+            marginTop: size * 0.12,
+          }}
+        >
+          {initial}
+        </AppText>
+      )}
     </View>
   );
 }
@@ -151,7 +167,7 @@ function PersonChip({
         </AppText>
         {active || detail ? (
           <AppText variant="heCaption" color={active ? 'onPrimarySoft' : 'textSecondary'} numberOfLines={1}>
-            {active ? (id === 'user' ? 'התור שלכם' : nowLabel) : detail}
+            {active ? (id === 'user' ? 'התור שלך' : nowLabel) : detail}
           </AppText>
         ) : null}
       </View>
@@ -160,7 +176,7 @@ function PersonChip({
 }
 
 const styles = StyleSheet.create({
-  avatar: { alignItems: 'center', justifyContent: 'center' },
+  avatar: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   scene: { borderWidth: 1, borderRadius: radius.md, padding: space.s3, gap: space.s3 },
   sides: { flexDirection: rowFromRight, alignItems: 'flex-start', justifyContent: 'space-between', gap: space.s3 },
   sideCol: { flex: 1, gap: space.s2, minWidth: 0 },
@@ -168,7 +184,7 @@ const styles = StyleSheet.create({
     flexDirection: rowFromRight,
     alignItems: 'center',
     gap: space.s3,
-    borderWidth: 2,
+    borderWidth: 1,
     borderRadius: radius.sm,
     paddingHorizontal: space.s3,
     paddingVertical: space.s2,

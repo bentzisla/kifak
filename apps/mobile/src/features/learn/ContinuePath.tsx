@@ -6,7 +6,7 @@ import { course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAp
 import { rowFromRight } from '@/features/lesson/components/layout';
 import { AppText, Button, useTheme } from '@/ui';
 
-import { HERO_CAPTION, heroSubtitle, heroTitle, waitingLine } from './continueHero';
+import { heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { GoalRing } from './GoalRing';
 
 function unitIdOf(action: ContinueAction): string | undefined {
@@ -85,8 +85,8 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   if (action.kind === 'finished') return null;
 
   const unitNumber = unitId ? unitNumberOf(unitId, includeSection0) : undefined;
-  const title = heroTitle(action, { lessonType: lesson?.type });
-  const subtitle = heroSubtitle(action.kind, { unitNumber, refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
+  const title = heroTitle(action, { lessonType: lesson?.type, lessonTitle: lesson?.titleHe });
+  const subtitle = heroSubtitle(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
   const waiting = waitingLine(action.kind, dueCount);
 
   // The lesson's new phrases in Arabic (docs/plans/2026-10-ui-redesign.md §3 C2: Arabic is the hero of every main screen).
@@ -106,7 +106,7 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
       <View style={{ flexDirection: rowFromRight, alignItems: 'flex-start', gap: theme.space.s4 }}>
         <View style={{ flex: 1, gap: theme.space.s1 }}>
           <AppText variant="heSmall" color="onPrimaryFillMuted" testID="continue-detail">
-            {`${HERO_CAPTION} · ${subtitle}`}
+            {subtitle}
           </AppText>
           <AppText variant="heH1" color="onPrimaryFill" testID="continue-caption">
             {title}
@@ -149,7 +149,7 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
         size="lg"
         onPress={onContinue}
         fullWidth
-        accessibilityLabel={`המשך, ${title}, ${subtitle}`}
+        accessibilityLabel={`המשך, ${title}${unitNumber !== undefined ? `, יחידה ${unitNumber}` : ''}, ${subtitle}`}
       />
     </View>
   );

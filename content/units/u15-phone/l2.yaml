@@ -1,5 +1,6 @@
 id: u15.l2
 type: frame
+titleHe: "אין קליטה"
 newItems:
 - c.shu_numratak
 - c.bahkiik_baadeen
@@ -53,7 +54,7 @@ exercises:
   answer: 2
   explainHe: "{ar:ما في شبكة} = אין קליטה. {ar:ما في خطّ} = אין קו, לא אותה משמעות."
 - kind: tile_build
-  promptHe: "אמרו לכרים (גבר): אדבר איתך אחר כך."
+  promptHe: "{אמור|אמרי} לכרים (גבר): אדבר איתך אחר כך."
   answer:
     ar: بحكيك بعدين.
     heTranslit: בַּחְכִּיכּ בַּעְדֵין.
@@ -63,7 +64,7 @@ exercises:
   - نمرة
   explainHe: "לכרים (גבר): {ar:بحكيك بعدين}. {ar:بحكيلك} = אגיד לך, לא אדבר איתך."
 - kind: tile_build
-  promptHe: "אמרו: הקו תפוס."
+  promptHe: "{אמור|אמרי}: הקו תפוס."
   answer:
     ar: الخطّ مشغول.
     heTranslit: אִלְחַ'טּ מַשְׁע'וּל.
@@ -73,7 +74,7 @@ exercises:
   - لحظة
   explainHe: "המילה {ar:خطّ} (קו) היא שם זכר, ולכן התואר הוא {ar:مشغول} גם כשהדוברת אישה: הוא מתאים לקו, לא למי שמדברת."
 - kind: tile_build
-  promptHe: "אמרו לכרים (גבר): אדבר איתך בחמש."
+  promptHe: "{אמור|אמרי} לכרים (גבר): אדבר איתך בחמש."
   answer:
     ar: بحكيك الساعة خمسة.
     heTranslit: בַּחְכִּיכּ אִסַּאעַה ח'ַמְסֶה.
@@ -95,7 +96,7 @@ exercises:
   answer: 0
   explainHe: "{ar:ما في شبكة} = אין קליטה. {ar:ما في خطّ} = אין קו, וזו לא התשובה כאן."
 - kind: speak
-  promptHe: "אמרו לכרים (גבר): אדבר איתך אחר כך."
+  promptHe: "{אמור|אמרי} לכרים (גבר): אדבר איתך אחר כך."
   target:
     ar: بحكيك بعدين.
     heTranslit: בַּחְכִּיכּ בַּעְדֵין.
@@ -110,7 +111,7 @@ exercises:
     ar: ما في واي فاي
     heTranslit: מַא פִי וַאי פַאי
 - kind: what_would_you_say
-  situationHe: כרים (גבר) על הקו, והקליטה חלשה. שאלו אותו אם הוא שומע אתכם.
+  situationHe: כרים (גבר) על הקו, והקליטה חלשה. {שאל|שאלי} אותו אם הוא שומע אותך.
   options:
   - ar: بتسمعني؟
     heTranslit: בְּתִסְמַעְנִי?

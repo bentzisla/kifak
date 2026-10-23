@@ -1,5 +1,6 @@
 id: u20.l1
 type: intro
+titleHe: "אני אלך ואשתה"
 newItems:
 - c.rah_arooh
 - f.rah_X
@@ -133,7 +134,7 @@ exercises:
   - أسبح
   - مبارح
 - kind: speak
-  promptHe: שאלו גבר מה הוא יעשה מחר.
+  promptHe: "{שאל|שאלי} גבר: מה תעשה מחר?"
   target:
     ar: شو رح تعمل بكرا؟
     heTranslit: שוּ רַח תִעְמַל בֻּכְּרַא?

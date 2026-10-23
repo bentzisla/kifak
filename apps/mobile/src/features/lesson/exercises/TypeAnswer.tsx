@@ -56,7 +56,7 @@ function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmi
           onPress={toggle}
           disabled={disabled}
           accessibilityRole="button"
-          accessibilityLabel={`שיטת הקלדה: ${mode === 'ar' ? 'ערבית' : 'תעתיק'}. לחצו להחלפה`}
+          accessibilityLabel={`שיטת הקלדה: ${mode === 'ar' ? 'ערבית' : 'תעתיק'}. הקשה מחליפה`}
           style={[styles.toggle, { backgroundColor: c.bgSunken, borderColor: c.border }]}
         >
           {(['ar', 'translit'] as const).map((m) => (
@@ -87,13 +87,13 @@ function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmi
           keyboard.onBlur();
         }}
         onSubmitEditing={onSubmit}
-        placeholder={mode === 'ar' ? 'כתבו בערבית' : 'כתבו בתעתיק עברי'}
+        placeholder={mode === 'ar' ? 'הקלדה בערבית' : 'הקלדה בתעתיק עברי'}
         placeholderTextColor={c.textTertiary}
         autoCorrect={false}
         autoCapitalize="none"
         spellCheck={false}
         returnKeyType="done"
-        accessibilityLabel={mode === 'ar' ? 'כתבו בערבית' : 'כתבו בתעתיק עברי'}
+        accessibilityLabel={mode === 'ar' ? 'הקלדה בערבית' : 'הקלדה בתעתיק עברי'}
         accessibilityLanguage={mode === 'ar' ? 'ar' : 'he'}
         style={[
           styles.input,
@@ -114,7 +114,7 @@ function canTranslit(exercise: ExerciseProps<'type_ar' | 'listen_type'>['exercis
 export function TypeAr({ exercise, gender, onAnswerChange, disabled, onSubmit }: ExerciseProps<'type_ar'>) {
   return (
     <View style={styles.wrap}>
-      <Prompt>כתבו בערבית</Prompt>
+      <Prompt>{'{כתוב|כתבי} בערבית'}</Prompt>
       <Card variant="soft">
         <GlossableHebrew text={exercise.promptHe} variant="heBody" style={{ textAlign: 'auto' }} />
       </Card>
@@ -129,9 +129,9 @@ export function ListenType({ exercise, gender, onAnswerChange, disabled, onSubmi
   useAutoPlayOnce(exercise.audio);
   return (
     <View style={styles.wrap}>
-      <Prompt>מה שמעתם? כתבו</Prompt>
+      <Prompt>{'מה שמעת? {כתוב|כתבי}'}</Prompt>
       <View style={styles.audio}>
-        <AudioButton size="xl" muted={!enabled} playing={playing} onPress={() => play(exercise.audio)} testID="audio" />
+        <AudioButton size="xl" strong muted={!enabled} playing={playing} onPress={() => play(exercise.audio)} testID="audio" />
         {hideSlowAudio ? null : (
           <AudioButton size="md" slow muted={!enabled} onPress={() => play(exercise.audio, { slow: true })} testID="audio-slow" />
         )}
@@ -147,7 +147,7 @@ export function TypeTranslit({ exercise, gender, onAnswerChange, disabled, onSub
   const { play, enabled } = useArabicAudio();
   return (
     <View style={styles.wrap}>
-      <Prompt>כתבו בתעתיק עברי</Prompt>
+      <Prompt>{'{כתוב|כתבי} בתעתיק עברי'}</Prompt>
       <View style={styles.audio}>
         {/* The learner is asked for the transliteration, so it must not be shown here: showTranslit=false. */}
         <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={false} size="XL" glossable />

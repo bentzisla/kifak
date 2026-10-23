@@ -2,6 +2,7 @@
 # TODO(native): Fill-gap sentences use a name cue (كريم / سميرة) in the same sentence to disambiguate gender; check these read naturally.
 id: u02.l4
 type: grammar
+titleHe: "אחות, מורה ומהנדס"
 newItems:
 - g.no_copula
 - w.mumarrid
@@ -190,4 +191,4 @@ exercises:
       f:
         ar: أنا معلّمة
         heTranslit: אַנַא מְעַלֵּמֶה
-  promptHe: 'אמרו: אני מורה'
+  promptHe: '{אמור|אמרי}: אני מורה'

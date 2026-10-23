@@ -56,7 +56,7 @@ function OpenCard({ proverb, onClose }: { proverb: Proverb; onClose: () => void 
       <View style={{ flex: 1, backgroundColor: theme.colors.scrim, justifyContent: 'center', padding: theme.space.s7 }}>
         <View
           testID="proverb-card"
-          style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radius.xl, padding: theme.space.s7, gap: theme.space.s4 }}
+          style={{ backgroundColor: theme.colors.surfaceRaised, borderRadius: theme.radius.xl, padding: theme.space.s7, gap: theme.space.s4 }}
         >
           <View style={{ alignItems: 'center', justifyContent: 'center', paddingVertical: theme.space.s5 }}>
             {animate !== null &&

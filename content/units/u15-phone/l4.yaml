@@ -1,5 +1,6 @@
 id: u15.l4
 type: grammar
+titleHe: "לא שומעים טוב"
 newItems:
 - c.ma_bisma3ak
 - c.ma_btisma3ni
@@ -78,7 +79,7 @@ exercises:
   answer: 0
   explainHe: "פונים לכרים (גבר): {ar:ابعتلي}. לסמירה: {ar:ابعتيلي}."
 - kind: tile_build
-  promptHe: "אמרו לכרים (גבר): אני לא שומע אותך."
+  promptHe: "{אמור|אמרי} לכרים (גבר): אני לא שומע אותך."
   answer:
     ar: ما بسمعك.
     heTranslit: מַא בִּסְמַעַכּ.
@@ -88,7 +89,7 @@ exercises:
   - نمرة
   explainHe: "כמו ב-{ar:ما فهمت} (לא הבנתי), גם כאן {ar:ما} בא לפני הפועל. לא אומרים {ar:مش بسمعك}."
 - kind: tile_build
-  promptHe: בקשו מכרים (גבר) לדבר לאט (אותה צורה גם לאישה)
+  promptHe: "{בקש|בקשי} מכרים (גבר) לדבר לאט (אותה צורה גם לאישה)"
   answer:
     ar: احكي شوي شوي.
     heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
@@ -97,7 +98,7 @@ exercises:
   - عنوان
   - شبكة
 - kind: tile_build
-  promptHe: "אמרו לכרים (גבר): כן, אני שומע אותך."
+  promptHe: "{אמור|אמרי} לכרים (גבר): כן, אני שומע אותך."
   answer:
     ar: آه، بسمعك.
     heTranslit: אַהּ, בִּסְמַעַכּ.
@@ -112,7 +113,7 @@ exercises:
     ar: ابعتلي الصورة.
     heTranslit: אִבְּעַתְלִי אִצּוּרַה.
 - kind: speak
-  promptHe: "אמרו לכרים (גבר): אני לא שומע אותך."
+  promptHe: "{אמור|אמרי} לכרים (גבר): אני לא שומע אותך."
   target:
     ar: ما بسمعك.
     heTranslit: מַא בִּסְמַעַכּ.

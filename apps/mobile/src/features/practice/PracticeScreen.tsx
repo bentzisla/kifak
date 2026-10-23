@@ -6,7 +6,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { course, lexicon, useAppStore } from '@/data';
 import { learnedWordCount } from '@/features/words/learned';
-import { AppText, Button, Card, Icon, Screen, Star8, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
 const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
@@ -56,97 +56,110 @@ export default function PracticeScreen() {
   const allDone = !none && dueCount === 0;
   const session = Math.min(dueCount, PRACTICE_MAX_ITEMS);
   const countText =
-    dueCount === 1 ? 'פריט אחד מחכה לחזרה' : `${dueCount} פריטים מחכים לחזרה`;
+    dueCount === 1 ? 'מילה אחת מחכה לחזרה' : `${dueCount} מילים מחכות לחזרה`;
+
+  // The hero carries the count and the start button (docs/plans/2026-10-ui-redesign.md §6, R8): on the deep sea fill while
+  // something waits, a quiet card when everything is done or nothing is learned yet. The decorative star is gone.
+  const filled = !none && !allDone;
+  const fg = filled ? 'onPrimaryFill' : 'text';
+  const muted = filled ? 'onPrimaryFillMuted' : 'textSecondary';
 
   return (
     <Screen>
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={{ flexGrow: 1, paddingTop: theme.space.s6, gap: theme.space.s5 }}
+        contentContainerStyle={{ flexGrow: 1, paddingTop: theme.space.s6, paddingBottom: theme.space.s6, gap: theme.space.s5 }}
         showsVerticalScrollIndicator={false}
       >
         <AppText variant="heH1">תרגול</AppText>
 
-        <Card variant="flat" style={{ gap: theme.space.s3 }} testID="practice-hero">
-          <AppText variant="heH2">חזרה חכמה</AppText>
+        <View
+          testID="practice-hero"
+          style={{
+            backgroundColor: filled ? theme.colors.primaryFill : theme.colors.surface,
+            borderWidth: filled ? 0 : 1,
+            borderColor: theme.colors.border,
+            borderRadius: theme.radius.xl,
+            padding: theme.space.s6,
+            gap: theme.space.s4,
+          }}
+        >
+          <AppText variant="heSmall" color={muted}>
+            חזרה
+          </AppText>
           {none ? (
             <AppText variant="heBody" color="textSecondary" testID="practice-empty">
-              עוד אין מה לתרגל. סיימו שיעור ראשון ונתחיל לחזור על מה שלמדתם.
+              עוד אין מה לתרגל. אחרי השיעור הראשון נתחיל לחזור על מה שלמדת.
             </AppText>
           ) : allDone ? (
-            <>
-              <AppText variant="heBodyStrong" testID="practice-done">
-                הכול מעודכן! חזרו מחר לחזרה הבאה.
-              </AppText>
+            <View style={{ gap: theme.space.s2 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
+                <Icon name="checkCircle" size={28} color="success" />
+                <AppText variant="heH2" testID="practice-done" style={{ flex: 1 }}>
+                  אין מילים לחזרה היום.
+                </AppText>
+              </View>
               <AppText variant="heBody" color="textSecondary">
-                רוצים עוד תרגול? נחזור על המילים שהכי קשה לכם לזכור.
+                אפשר לתרגל את המילים הקשות לך.
               </AppText>
-            </>
+            </View>
           ) : (
-            <>
-              <AppText variant="heBodyStrong" testID="practice-count">
+            <View style={{ gap: theme.space.s1 }}>
+              <AppText variant="heDisplay" color={fg} style={{ fontVariant: ['tabular-nums'] }} accessibilityElementsHidden importantForAccessibility="no">
+                {`⁦${dueCount}⁩`}
+              </AppText>
+              <AppText variant="heBodyStrong" color={fg} testID="practice-count">
                 {countText}
               </AppText>
-              <AppText variant="heBody" color="textSecondary">
+              <AppText variant="heSmall" color={muted}>
                 {dueCount > PRACTICE_MAX_ITEMS
-                  ? `נתרגל ${session} מתוך ${dueCount} · כ-${minutesFor(session)} דקות`
+                  ? `${session} מתוך ${dueCount}, כ-${minutesFor(session)} דקות`
                   : `כ-${minutesFor(session)} דקות`}
               </AppText>
-            </>
+            </View>
           )}
           {empty && (
-            <AppText variant="heBody" color="danger">
+            <AppText variant="heBody" color={filled ? 'onPrimaryFill' : 'error'}>
               לא הצלחנו להכין חזרה כרגע.
             </AppText>
           )}
-        </Card>
+          {none ? (
+            <Button title="לשיעור הראשון" fullWidth onPress={() => router.replace('/learn')} />
+          ) : null}
+          <Button
+            testID="start-review"
+            title={allDone ? 'תרגול נוסף' : 'התחלת החזרה'}
+            size="lg"
+            variant={filled ? 'secondary' : 'primary'}
+            fullWidth
+            disabled={none || busy}
+            onPress={start}
+          />
+        </View>
 
-        <Pressable
-          testID="open-words"
-          accessibilityRole="button"
-          accessibilityState={{ disabled: noWords }}
-          accessibilityLabel={noWords ? 'המילים שלמדת. המילים יופיעו כאן אחרי השיעור הראשון' : `המילים שלמדת, ${wordCount} מילים וביטויים`}
-          disabled={noWords}
-          onPress={() => router.push('/words')}
-        >
-          <Card variant="raised" style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4 }}>
-            <Icon name="book" size={28} color={noWords ? 'disabledText' : 'primary'} />
+        <Card variant="flat" style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
+          <Pressable
+            testID="open-words"
+            accessibilityRole="button"
+            accessibilityState={{ disabled: noWords }}
+            accessibilityLabel={noWords ? 'המילים שלמדת. המילים יופיעו כאן אחרי השיעור הראשון' : `המילים שלמדת, ${wordCount} מילים וביטויים`}
+            disabled={noWords}
+            onPress={() => router.push('/words')}
+            style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s4 }}
+          >
+            <Icon name="book" size={24} color={noWords ? 'disabledText' : 'primary'} />
             <View style={{ flex: 1, gap: 2 }}>
-              <AppText variant="heH3" color={noWords ? 'disabledText' : 'text'}>
+              <AppText variant="heBodyStrong" color={noWords ? 'disabledText' : 'text'}>
                 המילים שלמדת
               </AppText>
               <AppText variant="heSmall" color={noWords ? 'disabledText' : 'textSecondary'} testID="open-words-note">
-                {noWords ? 'המילים יופיעו כאן אחרי השיעור הראשון' : `${wordCount} מילים וביטויים · חיפוש, האזנה ותרגול עצמי`}
+                {noWords ? 'המילים יופיעו כאן אחרי השיעור הראשון' : `${wordCount} מילים וביטויים`}
               </AppText>
             </View>
-            {noWords ? null : <Icon name="chevron" size={20} color="textTertiary" />}
-          </Card>
-        </Pressable>
-
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 160 }}>
-          <Star8 size={140}>
-            {allDone ? (
-              <Icon name="check" size={56} color="onPrimarySoft" strokeWidth={3} />
-            ) : (
-              <AppText variant="heDisplay" color="onPrimarySoft">{none ? '؟' : String(dueCount)}</AppText>
-            )}
-          </Star8>
-        </View>
+            {noWords ? null : <Icon name="chevron" size={18} color="textTertiary" />}
+          </Pressable>
+        </Card>
       </ScrollView>
-
-      <View style={{ paddingVertical: theme.space.s4, gap: theme.space.s3 }}>
-        {none && (
-          <Button title="לשיעור הראשון" variant="secondary" fullWidth onPress={() => router.replace('/learn')} />
-        )}
-        <Button
-          testID="start-review"
-          title={allDone ? 'תרגול נוסף' : 'להתחיל חזרה'}
-          size="lg"
-          fullWidth
-          disabled={none || busy}
-          onPress={start}
-        />
-      </View>
     </Screen>
   );
 }

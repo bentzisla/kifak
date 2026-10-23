@@ -105,7 +105,7 @@ describe('askedKind', () => {
 
 describe('bottomButton', () => {
   it('starts, waits on a check, continues', () => {
-    expect(bottomButton(false, false)).toEqual({ label: 'מתחילים', disabled: false });
+    expect(bottomButton(false, false)).toEqual({ label: 'התחלה', disabled: false });
     expect(bottomButton(true, true)).toEqual({ label: 'המשך', disabled: true });
     expect(bottomButton(true, false)).toEqual({ label: 'המשך', disabled: false });
   });

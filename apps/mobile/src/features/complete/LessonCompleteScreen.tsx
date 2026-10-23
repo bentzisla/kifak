@@ -19,7 +19,6 @@ import { useSaveProgressOffer } from '@/features/account/useSaveProgressOffer';
 import {
   CheckpointRetryButtons,
   LevelUpChips,
-  StrengthenedStat,
   TestOutOfferCard,
   TestOutRetryButtons,
   lessonsMarkedHe,
@@ -28,6 +27,7 @@ import { e2ePlain } from '@/features/lesson/e2e';
 import { correctHaptic } from '@/features/lesson/haptics';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
+import { CharacterArt } from '@/features/characters/CharacterArt';
 
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
@@ -122,9 +122,9 @@ export default function LessonCompleteScreen() {
     ? 'עברת את נקודת הביקורת!'
     : isReview
     ? pct >= 60
-      ? 'סיימתם את החזרה!'
-      : 'סיימתם את החזרה! כל חזרה מחזקת'
-    : pct === 100 ? 'מושלם!' : pct >= 60 ? 'כל הכבוד!' : 'סיימתם! כל חזרה מחזקת';
+      ? 'סיימת את החזרה!'
+      : 'סיימת את החזרה. כל חזרה מחזקת'
+    : pct === 100 ? 'מושלם!' : pct >= 60 ? 'כל הכבוד!' : 'סיימת. כל חזרה מחזקת';
 
   // One column of the quiet row of numbers (hairline dividers between columns are separate views: web does not flip borderStart).
   const stat = (value: string, label: string, testID: string, color: 'text' | 'streakText' | 'xpText' = 'text', extra?: { onLayout?: (box: LayoutRectangle) => void; a11y?: string }) => (
@@ -160,12 +160,18 @@ export default function LessonCompleteScreen() {
         {checkpoint ? (checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null) : stat(`${pct}%`, 'דיוק', 'complete-accuracy')}
         {divider}
         {stat(String(streak), 'ימי רצף', 'complete-streak', 'streakText')}
+        {/* "Words strengthened" joins the quiet row (vibe-coded audit, finding 7): one row of numbers, not a second block. */}
+        {outcome ? (
+          <>
+            {divider}
+            {stat(String(outcome.strengthened), 'מילים התחזקו', 'complete-strengthened')}
+          </>
+        ) : null}
       </View>
       {longestRun >= 3 && (
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: theme.space.s2 }}>
-          <Icon name="flame" size={18} color="streakText" />
           <AppText variant="heSmall" color="textSecondary" testID="complete-correct-run" style={{ textAlign: 'center' }}>
-            {`הרצף הכי ארוך בשיעור: ${longestRun} תשובות נכונות ברצף`}
+            {`${longestRun} תשובות נכונות ברצף`}
           </AppText>
         </View>
       )}
@@ -177,7 +183,6 @@ export default function LessonCompleteScreen() {
   // The learning numbers (ADR 0008 §7): words that got stronger, and the skills whose challenge level just went up.
   const learning = outcome ? (
     <View style={{ gap: theme.space.s3 }}>
-      <StrengthenedStat count={outcome.strengthened} />
       <LevelUpChips changes={outcome.levelChanges} />
     </View>
   ) : null;
@@ -324,7 +329,7 @@ export default function LessonCompleteScreen() {
             {`עוד לא עברת… צריך ${Math.round(CHECKPOINT_PASS_SCORE * 100)}%`}
           </AppText>
           <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
-            אפשר לחזור על מה שפספסתם ולנסות שוב, בלי הגבלה.
+            {'אפשר לחזור על מה שפספסת ולנסות שוב, בלי הגבלה.'}
           </AppText>
         </View>
         {stats}
@@ -339,9 +344,7 @@ export default function LessonCompleteScreen() {
     return layout(
       <>
         <View style={{ alignItems: 'center', gap: theme.space.s5 }}>
-          <Star8 size={128}>
-            <Icon name="check" size={64} color="onPrimarySoft" strokeWidth={3} />
-          </Star8>
+          <CharacterArt id="samira" state="celebrate" width={112} initial="ס" testID="complete-character" />
           {titleNode}
           {checkpoint && !checkpoint.assessed ? (
             <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="complete-checkpoint-unassessed">
@@ -361,13 +364,12 @@ export default function LessonCompleteScreen() {
   return layout(
     <>
       <View style={{ alignItems: 'center', gap: theme.space.s4 }}>
-        <Star8 size={88}>
-          <Icon name={isReview ? 'repeat' : 'check'} size={44} color="onPrimarySoft" strokeWidth={3} />
-        </Star8>
+        {/* Samira, pleased (her happy pose when it exists; R9). */}
+        <CharacterArt id="samira" state="happy" width={96} initial="ס" testID="complete-character" />
         {titleNode}
       </View>
       {isReview && (
-        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>{last.summary.itemGrades.length === 1 ? 'חזרה על פריט אחד' : `חזרה על ${last.summary.itemGrades.length} פריטים`}</AppText>
+        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>{last.summary.itemGrades.length === 1 ? 'חזרה על מילה אחת' : `חזרה על ${last.summary.itemGrades.length} מילים`}</AppText>
       )}
 
       {stats}

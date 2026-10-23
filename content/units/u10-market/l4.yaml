@@ -1,5 +1,6 @@
 id: u10.l4
 type: grammar
+titleHe: "לבקש מהמוכר"
 newItems:
 - g.imperative
 - c.ta3al
@@ -61,7 +62,7 @@ exercises:
   - تعالي
   answer: 0
 - kind: tile_build
-  promptHe: "אמרו לכרים (גבר): בוא לכאן"
+  promptHe: "{אמור|אמרי} לכרים (גבר): בוא לכאן"
   answer:
     ar: تعال هون.
     heTranslit: תַעַאל הוֹן.
@@ -97,7 +98,7 @@ exercises:
   - لبنة
   - كيس
 - kind: speak
-  promptHe: "אמרו לסמירה (אישה): חכי קצת"
+  promptHe: "{אמור|אמרי} לסמירה (אישה): חכי קצת"
   target:
     ar: استنّي شوي.
     heTranslit: אִסְתַנִּי שְוַיּ.

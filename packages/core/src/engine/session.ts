@@ -927,7 +927,7 @@ export function isCorrectRunMilestone(n: number): boolean {
 /** Feedback-sheet title for a run milestone (Hebrew; the app shows it instead of the rotating "correct" titles). */
 export function correctRunTitle(n: number): string {
   if (n === 3) return 'שלוש ברצף!';
-  if (n === 5) return 'חמש ברצף, אש! 🔥';
+  if (n === 5) return 'חמש ברצף!';
   if (n === 10) return 'עשר ברצף, אין עליך!';
   return `${n} ברצף!`;
 }

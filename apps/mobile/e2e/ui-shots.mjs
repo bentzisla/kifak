@@ -79,7 +79,7 @@ async function playLesson(lesson) {
         case 'type_ar': case 'listen_type': {
           const ans = ex.kind === 'type_ar' && ex.answersByGender?.[G] ? ex.answersByGender[G][0] : ex.answers[0];
           const inp = p.getByTestId('typing-input');
-          if ((await inp.getAttribute('placeholder')) !== 'כתבו בערבית') { await click('mode-toggle'); }
+          if ((await inp.getAttribute('placeholder')) !== 'הקלדה בערבית') { await click('mode-toggle'); }
           await p.getByTestId('typing-input').fill(ans); await pause(); await click('check'); break;
         }
         case 'match_pairs': for (let i = 0; i < ex.pairs.length; i++) { await click('pair-ar-' + i); await click('pair-he-' + i); } break;

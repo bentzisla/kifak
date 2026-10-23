@@ -1,5 +1,6 @@
 id: u24.l4
 type: grammar
+titleHe: "פתאום קרה משהו"
 newItems:
 - g.saar_become
 - f.saar_X
@@ -131,7 +132,7 @@ exercises:
     heTranslit: רֻחְת עַלַא אִלְבַּחְר עַשַּׁאן אַסְבַּח.
 - kind: speak
   target: *a1
-  promptHe: שאלו גבר מה קרה לו.
+  promptHe: "{שאל|שאלי} גבר: מה קרה לך?"
 - kind: listen_type
   audio: c.saarat_sa3a
   answers:

@@ -138,7 +138,7 @@ async function detect(): Promise<Engine | null> {
     const onDevice = onDeviceOk && includesLocale(ready.installed, locale);
     return settle(
       { module, locale, onDevice, service: ready.service },
-      `פעיל (${locale}${onDevice ? ', בתוך המכשיר' : ''})`,
+      onDevice ? 'פעיל, בתוך המכשיר' : 'פעיל',
       `chose ${ready.service ?? 'default'} ${locale} onDevice=${onDevice}; ${seen}`,
     );
   }
@@ -146,7 +146,7 @@ async function detect(): Promise<Engine | null> {
   //    back silently to record & compare.
   const google = probes.find((p) => p.service === GOOGLE_APP);
   if (google && services.includes(GOOGLE_APP) && google.locales.length === 0) {
-    return settle({ module, locale: 'ar-JO', onDevice: false, service: GOOGLE_APP }, 'פעיל (ar-JO, דרך Google)', `trying ${GOOGLE_APP} ar-JO; ${seen}`);
+    return settle({ module, locale: 'ar-JO', onDevice: false, service: GOOGLE_APP }, 'פעיל, דרך Google', `trying ${GOOGLE_APP} ar-JO; ${seen}`);
   }
   // 3) On-device service knows Arabic but has not downloaded it: Settings offers the download.
   const needs = probes.find((p) => p.service === ON_DEVICE && pick(p.locales));
@@ -163,7 +163,7 @@ async function detect(): Promise<Engine | null> {
   //    Arabic. If it answers "language not supported", markUnsupported() turns the check off for the session.
   return settle(
     { module, locale: 'ar-JO', onDevice: false },
-    'בניסיון (ar-JO, דרך האינטרנט)',
+    'בניסיון, דרך האינטרנט',
     `no Arabic listed; trying default ar-JO online; ${seen}`,
   );
 }

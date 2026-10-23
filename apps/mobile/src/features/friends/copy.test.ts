@@ -30,9 +30,11 @@ describe('the friends and account copy', () => {
     }
   });
 
-  it('speaks to the learners in the plural, with no slash forms for gender about other people', () => {
-    // The friends copy is COMPLETELY neutral about the other person: no {זכר|נקבה} choice braces anywhere in it.
-    for (const s of strings(copy)) expect(s, s).not.toMatch(/\{[^}]*\|[^}]*\}/);
+  it('speaks to the learner in the singular ({m|f}, resolved by AppText), never in the plural or with slash forms', () => {
+    for (const s of strings(copy)) {
+      expect(s, s).not.toMatch(/(^|\s)(נסו|התחברו|הקישו|לחצו|עקבו|שלכם|אתכם)(?=$|[\s.,?!])/);
+      expect(s, s).not.toMatch(/[א-ת]+\/[א-ת]{1,2}(?![א-ת])/);
+    }
   });
 
   it('has the new lines of the invite rotation, the search and the empty name', () => {

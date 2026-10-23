@@ -66,8 +66,9 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
             testID={`answer-tile-${n}`}
             disabled={disabled}
             accessibilityRole="button"
-            accessibilityHint="לחצו פעמיים להסרה"
+            accessibilityHint="הקשה כפולה מסירה"
             onPress={() => emit(placed.filter((p) => p !== idx))}
+            style={({ pressed }) => (pressed && !disabled ? styles.pressed : null)}
           >
             {face(tiles[idx]!)}
           </Pressable>
@@ -83,9 +84,11 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
               testID={`tile-${i}`}
               disabled={disabled || used}
               accessibilityRole="button"
-              accessibilityHint="לחצו פעמיים להוספה לתשובה"
+              accessibilityHint="הקשה כפולה מוסיפה לתשובה"
               accessibilityState={{ disabled: used }}
               onPress={() => emit([...placed, i])}
+              // A tile gives a little under the finger (R10, docs/plans/2026-10-ui-redesign.md §4.4).
+              style={({ pressed }) => (pressed && !disabled && !used ? styles.pressed : null)}
             >
               {used ? <View style={{ opacity: 0 }}>{face(t)}</View> : face(t)}
               {used && <View style={[StyleSheet.absoluteFill, styles.slot, { borderColor: c.border }]} />}
@@ -99,6 +102,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
 
 const styles = StyleSheet.create({
   wrap: { alignSelf: 'stretch' },
+  pressed: { transform: [{ scale: 0.96 }] },
   answerRow: {
     flexDirection: rowFromRight,
     flexWrap: 'wrap',

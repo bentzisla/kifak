@@ -1,5 +1,6 @@
 id: u01.l4
 type: grammar
+titleHe: "להחזיר שאלה"
 newItems:
 - w.ana
 - w.inta
@@ -126,7 +127,7 @@ exercises:
   target:
     ar: وإنتِ؟
     heTranslit: וּאִנְתִ?
-  promptHe: 'שאלו את ג''ודי: ואת?'
+  promptHe: '{שאל|שאלי} את ג''ודי: ואת?'
 - kind: tile_build
   promptHe: הכל בסדר, ברוך השם
   answer:
@@ -153,4 +154,4 @@ exercises:
     ar: كلّه تمام
     arVocalized: كُلُّه تَمام
     heTranslit: כֻּלּוֹ תַמַאם
-  promptHe: 'אמרו: הכל בסדר'
+  promptHe: '{אמור|אמרי}: הכל בסדר'

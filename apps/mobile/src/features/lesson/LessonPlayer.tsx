@@ -61,11 +61,13 @@ import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
 import { openExerciseReport } from '@/features/reports/store';
 import { useReportsAvailable } from '@/features/reports/useReportsAvailable';
-import { AppText, Button, Screen, dismissKeyboard, space, useKeyboardHeight, useTheme } from '@/ui';
+import { AppText, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKeyboardHeight, useReduceMotion, useTheme } from '@/ui';
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
 import type { ExerciseFooter } from './types';
+import { BarHost, BarLink, BarProvider, createBarStore } from './components/BottomBar';
+import { ExerciseEnter } from './components/ExerciseEnter';
 import { ExitDialog } from './components/ExitDialog';
 import { FeedbackSheet } from './components/FeedbackSheet';
 import { ExplanationSheet } from './components/ExplanationSheet';
@@ -291,6 +293,10 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   );
   // The bottom-bar button of a paced exercise (dialogue, story). Keyed by the showing, so a button left over from the
   // previous exercise is never shown for the next one.
+  // The exercise's own actions in the bottom bar (`BarSlot`), so they never float mid-screen (R7).
+  const barStore = useMemo(() => createBarStore(), []);
+  // Known after the first moment: until then the first exercise just appears (motion never starts and then stops).
+  const reduceMotion = useReduceMotion();
   const [footerState, setFooterState] = useState<{ showing: string; footer: ExerciseFooter | null }>({ showing: '', footer: null });
   const setFooter = useCallback((footer: ExerciseFooter | null) => setFooterState({ showing, footer }), [showing]);
   const footer = footerState.showing === showing ? footerState.footer : null;
@@ -511,6 +517,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
 
   return (
     <GlossProvider api={glossApi}>
+    <BarProvider store={barStore}>
     <Screen gutter={false}>
       <KeyboardAvoidingView
         style={[styles.flex, keyboardPadding > 0 ? { paddingBottom: keyboardPadding } : null]}
@@ -540,8 +547,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             <BackChip label={backChipLabel(lastExplanation.exercise.kind)} onPress={() => setExplanationOpen(true)} />
           ) : null}
           {cur ? (
+            <ExerciseEnter key={showing} animate={reduceMotion !== null} reduceMotion={reduceMotion === true}>
             <ExerciseView
-              key={showing}
               exercise={cur.exercise}
               gender={gender}
               showTranslit={showTranslit}
@@ -562,6 +569,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               scrollToEnd={scrollToEnd}
               skipListening={skipListening}
             />
+            </ExerciseEnter>
           ) : (
             <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
               שומרים…
@@ -604,15 +612,23 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         ) : cur && kind && OWNS_FOOTER.has(kind) ? (
           footer ? (
             <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>
+              <BarHost only="main" />
               <Button title={footer.label} fullWidth disabled={footer.disabled} testID={footer.testID} onPress={footer.onPress} />
+              <BarHost only="links" />
             </View>
-          ) : null
-        ) : cur && !auto ? (
+          ) : (
+            <BarHost wrap={(content) => <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>{content}</View>} />
+          )
+        ) : cur && auto ? (
+          <BarHost wrap={(content) => <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>{content}</View>} />
+        ) : cur ? (
           <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>
-            {kind && DONT_KNOW.has(kind) && (
-              <Button title={heG('לא {יודע|יודעת}', gender)} variant="ghost" size="sm" fullWidth testID="dont-know" onPress={handleDontKnow} />
-            )}
+            <BarHost only="main" />
             <Button title="בדיקה" fullWidth disabled={!answer} testID="check" onPress={handleCheck} />
+            <BarHost
+              only="links"
+              extraLinks={kind && DONT_KNOW.has(kind) ? <BarLink label={heG('לא {יודע|יודעת}', gender)} testID="dont-know" onPress={handleDontKnow} /> : undefined}
+            />
           </View>
         ) : null}
       </KeyboardAvoidingView>
@@ -627,66 +643,33 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       ) : null}
       <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={() => setExitOpen(false)} onLeave={leave} />
     </Screen>
+    </BarProvider>
     </GlossProvider>
   );
 }
 
-/** Marks an interleaved review exercise that plays before the lesson's own (ADR 0008 §3). */
+/** Marks an interleaved review exercise that plays before the lesson's own (ADR 0008 §3). A label: `Tag`, never a button look. */
 function WarmupChip() {
-  const { theme } = useTheme();
-  const c = theme.colors;
-  return (
-    <View
-      testID="warmup-chip"
-      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
-      accessibilityLabel="חזרה קצרה"
-    >
-      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
-        חזרה קצרה
-      </AppText>
-    </View>
-  );
+  return <Tag testID="warmup-chip" icon="repeat" label="חזרה קצרה" style={styles.chip} />;
 }
 
-/** Marks the card that opens a lesson because an earlier mistake or "לא הבנתי" asked for it (ADR 0018 §4). */
+/** Marks the card that opens a lesson because an earlier mistake or "לא הבנתי" asked for it (ADR 0018 §4). A label. */
 function RemedyChip() {
-  const { theme } = useTheme();
-  const c = theme.colors;
-  return (
-    <View
-      testID="remedy-chip"
-      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
-      accessibilityLabel="חוזרים על הסבר"
-    >
-      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
-        חוזרים על הסבר
-      </AppText>
-    </View>
-  );
+  return <Tag testID="remedy-chip" icon="lightbulb" label="חוזרים על הסבר" style={styles.chip} />;
 }
 
-/** Reopens the explanation card the learner just passed (shown on the exercise right after it). */
+/** Reopens the explanation card the learner just passed (shown on the exercise right after it). A button: `PillButton`. */
 function BackChip({ label, onPress }: { label: string; onPress: () => void }) {
-  const { theme } = useTheme();
-  const c = theme.colors;
   return (
-    <Pressable
-      testID="back-to-tip"
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={[styles.chip, { backgroundColor: c.primarySoft, borderColor: c.primary }]}
-    >
-      <AppText variant="heCaption" style={{ color: c.onPrimarySoft }}>
-        {label}
-      </AppText>
-    </Pressable>
+    <View style={styles.chip}>
+      <PillButton testID="back-to-tip" icon="back" label={label} onPress={onPress} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  chip: { alignSelf: alignStart, borderWidth: 1, borderRadius: 999, paddingHorizontal: space.s4, paddingVertical: space.s1, marginBottom: space.s4 },
+  chip: { alignSelf: alignStart, marginBottom: space.s4 },
   body: { flexGrow: 1, paddingHorizontal: space.gutter, paddingTop: space.s5, paddingBottom: space.s7 },
   bar: { paddingHorizontal: space.gutter, paddingTop: space.s3, paddingBottom: space.s5, gap: space.s2 },
   hint: { paddingHorizontal: space.gutter, paddingBottom: space.s2 },

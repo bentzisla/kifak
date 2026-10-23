@@ -1,5 +1,6 @@
 id: u08.l2
 type: frame
+titleHe: "למה ולמה לא"
 newItems:
 - w.leesh
 - f.leesh_X
@@ -83,7 +84,7 @@ exercises:
   target:
     ar: ليش لأ؟
     heTranslit: לֵיש לַאא?
-  promptHe: 'מישהו מסרב להצעה שלך. שאלו: למה לא?'
+  promptHe: 'מישהו מסרב להצעה שלך. {שאל|שאלי}: למה לא?'
 - kind: say_he_to_ar
   promptHe: לא, תודה
   target:
@@ -93,7 +94,7 @@ exercises:
   target:
     ar: شو في ما في؟
     heTranslit: שוּ פִי מַא פִי?
-  promptHe: 'פוגשים חבר. ברכו אותו בברכה קלילה: מה העניינים?'
+  promptHe: '{אתה פוגש|את פוגשת} חבר. {ברך|ברכי} אותו בברכה קלילה: מה העניינים?'
 - kind: say_he_to_ar
   promptHe: מה נשמע?
   target:

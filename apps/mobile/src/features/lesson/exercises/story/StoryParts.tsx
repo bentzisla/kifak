@@ -2,9 +2,10 @@ import type { ArText, Character } from '@app/content-schema';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AppText, Icon, radius, space, useTheme } from '@/ui';
+import { AppText, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
 
-import { alignStart, rowFromRight, textAlignStart } from '../../components/layout';
+import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../../components/layout';
+import { AudioButton } from '../../components/AudioButton';
 import { Avatar } from '../dialogue/parts';
 import { StoryText } from './StoryText';
 
@@ -57,11 +58,52 @@ export function StoryIntro({ titleHe, sceneHe, cast }: { titleHe: string; sceneH
   );
 }
 
-/** A line of the story: a bubble with an avatar, or, for the narrator (no `speaker`), centred plain text. */
+/**
+ * The story chat's header (after "מתחילים"): both faces, the story's title and who is talking; the scene below it as a
+ * soft chip, like a chat's opening notice. testIDs `story-title` and `story-scene` stay.
+ */
+export function StoryChatHeader({ titleHe, sceneHe, cast }: { titleHe: string; sceneHe: string; cast: StoryCast[] }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View style={{ gap: space.s3, alignSelf: 'stretch' }}>
+      <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, paddingBottom: space.s3, borderBottomWidth: 1, borderBottomColor: c.border }}>
+        <View style={{ flexDirection: rowFromRight }}>
+          {cast.map((ch, i) => (
+            <View key={ch.id} style={i > 0 ? { marginStart: -8 } : undefined}>
+              <Avatar id={ch.id} label={ch.nameHe} size={34} tint={ch.tint} />
+            </View>
+          ))}
+        </View>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <AppText variant="heBodyStrong" testID="story-title" style={{ textAlign: textAlignStart }}>
+            {titleHe}
+          </AppText>
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: textAlignStart }}>
+            {cast.map((ch) => ch.nameHe).join(' ו')}
+          </AppText>
+        </View>
+      </View>
+      <View style={{ alignSelf: 'center', maxWidth: '92%', backgroundColor: c.primarySoft, borderRadius: radius.md, paddingHorizontal: space.s4, paddingVertical: space.s2 }}>
+        <AppText variant="heSmall" testID="story-scene" style={{ color: c.onPrimarySoft, textAlign: 'center' }}>
+          {sceneHe}
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
+/**
+ * A line of the story as a chat message (the story chat, "E2" on the redesign canvas, Ben 2026-10-21): the first character
+ * on the start side in a white card, the second on the other side in a deep sea bubble, each with their face and name at
+ * the start of a run of their lines; every line at full strength (a chat does not fade older messages). The newest line
+ * gets the play and slow buttons under it; older lines keep a small replay icon. The narrator is centred plain text.
+ */
 export function StoryLineRow({
   index,
   speaker,
   current,
+  first,
   text,
   phrases,
   hidden,
@@ -71,10 +113,13 @@ export function StoryLineRow({
   activePhrase,
   onPhrase,
   onReplay,
+  onReplaySlow,
 }: {
   index: number;
   speaker: StoryCast | undefined;
   current: boolean;
+  /** The first line of a run by this speaker: the name above the bubble and the face beside it. */
+  first: boolean;
   text: ArText;
   phrases: readonly Phrase[];
   /** A `build` check is open: the line has been played and its text is hidden. */
@@ -87,79 +132,97 @@ export function StoryLineRow({
   onPhrase: (phraseIndex: number) => void;
   /** Absent when sound is off. */
   onReplay?: () => void;
+  onReplaySlow?: () => void;
 }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
-  const size = current ? 'M' : 'S';
-  const replay = onReplay ? (
-    <Pressable
-      onPress={onReplay}
-      accessibilityRole="button"
-      accessibilityLabel={`השמעה${speaker ? `, ${speaker.nameHe}` : ''}`}
-      hitSlop={10}
-      testID={`story-replay-${index}`}
-      style={styles.replay}
-    >
-      <Icon name="speaker" size={current ? 22 : 18} color={playing ? 'primary' : (speaker?.tint ?? 'textSecondary')} />
-      <AppText variant="heCaption" color="textSecondary">
-        השמעה
-      </AppText>
-    </Pressable>
-  ) : null;
 
   if (!speaker) {
     return (
-      <View style={[styles.narrator, { opacity: current ? 1 : 0.6 }]} testID={`story-line-${index}`} accessibilityLabel="קריינות">
+      <View style={styles.narrator} testID={`story-line-${index}`} accessibilityLabel="קריינות">
         {hidden ? (
           <AppText variant="heBody" color="textSecondary" testID={`story-hidden-${index}`}>
             הקשיבו ובנו את המשפט…
           </AppText>
         ) : (
-          <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size={size} align="center" activePhrase={activePhrase} onPhrase={onPhrase} />
+          <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="center" activePhrase={activePhrase} onPhrase={onPhrase} />
         )}
-        {replay}
+        {onReplay && current ? <AudioPair onPlay={onReplay} onSlow={onReplaySlow} index={index} playing={playing} /> : null}
       </View>
     );
   }
 
-  const border = mark === 'wrong' ? c.error : mark === 'right' ? c.success : playing ? c.primary : speaker.tint;
-  const avatar = <Avatar id={speaker.id} label={speaker.nameHe} size={current ? 36 : 28} tint={speaker.tint} talking={playing} />;
-  const bubble = (
+  const mine = speaker.atEnd; // the second speaker: the other side, the deep sea bubble
+  const side = mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
+  const face = first ? (
+    <Avatar id={speaker.id} label={speaker.nameHe} size={32} tint={speaker.tint} talking={playing} />
+  ) : (
+    <View style={{ width: 32 }} />
+  );
+  const bubble = hidden ? (
+    // The line is heard, not read: a dashed outline in the speaker's place, with the clip to play again.
+    <View style={[styles.bubble, styles.hidden, { borderColor: c.primary, [bottomCorner(mine ? 'left' : 'right')]: radius.sm / 2 }]}>
+      <AppText variant="heBodyStrong" color="primary" testID={`story-hidden-${index}`}>
+        הקשיבו ובנו את המשפט…
+      </AppText>
+    </View>
+  ) : (
     <View
       style={[
         styles.bubble,
-        { backgroundColor: playing ? c.primarySoft : c.surface, borderColor: border, borderStartWidth: speaker.atEnd ? 2 : 4, borderEndWidth: speaker.atEnd ? 4 : 2 },
+        mine
+          ? { backgroundColor: c.primaryFill }
+          : { backgroundColor: c.surface, ...(colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowSm, colorScheme)) },
+        { [bottomCorner(mine ? 'left' : 'right')]: radius.sm / 2 },
       ]}
     >
-      <AppText variant="heCaption" style={{ color: speaker.tint, fontWeight: '700' }}>
-        {speaker.nameHe}
-      </AppText>
-      {hidden ? (
-        <AppText variant="heBody" color="textSecondary" testID={`story-hidden-${index}`}>
-          הקשיבו ובנו את המשפט…
-        </AppText>
-      ) : (
-        <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size={size} align="start" activePhrase={activePhrase} onPhrase={onPhrase} />
-      )}
-      {replay}
+      <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="start" activePhrase={activePhrase} onPhrase={onPhrase} onFill={mine} />
       {mark ? (
-        <AppText variant="heSmall" style={{ color: mark === 'wrong' ? c.error : c.success }}>
+        <AppText variant="heSmall" style={{ color: mine ? c.onPrimaryFill : mark === 'wrong' ? c.error : c.success, fontFamily: fonts.fontUi[600] }}>
           {mark === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
         </AppText>
+      ) : null}
+      {onReplay && !current ? (
+        <Pressable
+          onPress={onReplay}
+          accessibilityRole="button"
+          accessibilityLabel={`השמעה, ${speaker.nameHe}`}
+          hitSlop={12}
+          testID={`story-replay-${index}`}
+          style={{ alignSelf: 'flex-start', paddingTop: space.s1 }}
+        >
+          <Icon name="speaker" size={16} color={mine ? 'onPrimaryFillMuted' : 'textTertiary'} />
+        </Pressable>
       ) : null}
     </View>
   );
   return (
-    <View
-      style={[styles.turn, { alignSelf: speaker.atEnd ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart, opacity: current ? 1 : 0.6 }]}
-      testID={`story-line-${index}`}
-      accessibilityLabel={speaker.nameHe}
-    >
-      <View style={styles.row}>
-        {!speaker.atEnd && avatar}
+    <View style={[styles.turn, { alignSelf: side, marginTop: first ? space.s3 : 0 }]} testID={`story-line-${index}`} accessibilityLabel={speaker.nameHe}>
+      {first ? (
+        <AppText variant="heCaption" style={{ color: speaker.tint, fontFamily: fonts.fontUi[700], textAlign: mine ? 'left' : textAlignStart, marginHorizontal: 40 }}>
+          {speaker.nameHe}
+        </AppText>
+      ) : null}
+      <View style={[styles.row, { flexDirection: mine ? (rowFromRight === 'row' ? 'row-reverse' : 'row') : rowFromRight }]}>
+        {face}
         {bubble}
-        {speaker.atEnd && avatar}
       </View>
+      {/* A hidden line (a `build` check) is there to be heard: it keeps its play and slow buttons too. */}
+      {onReplay && current ? (
+        <View style={{ alignSelf: mine ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart, marginHorizontal: 40, marginTop: space.s2 }}>
+          <AudioPair onPlay={onReplay} onSlow={onReplaySlow} index={index} playing={playing} />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** The newest line's play and slow buttons (the app's audio discs). */
+function AudioPair({ onPlay, onSlow, index, playing }: { onPlay: () => void; onSlow?: () => void; index: number; playing: boolean }) {
+  return (
+    <View style={{ flexDirection: rowFromRight, gap: space.s3, alignItems: 'center' }}>
+      <AudioButton size="sm" strong playing={playing} onPress={onPlay} testID={`story-replay-${index}`} label="השמעה" />
+      {onSlow ? <AudioButton size="sm" slow onPress={onSlow} testID={`story-replay-slow-${index}`} /> : null}
     </View>
   );
 }
@@ -194,7 +257,7 @@ export function StoryOptions({
             onPress={() => onPick(i)}
             style={[
               styles.option,
-              { backgroundColor: m === 'right' ? c.successSoft : m === 'wrong' ? c.errorSoft : c.surface, borderColor: m === 'right' ? c.success : m === 'wrong' ? c.error : c.border },
+              { backgroundColor: m === 'right' ? c.successSoft : m === 'wrong' ? c.errorSoft : c.bg, borderColor: m === 'right' ? c.success : m === 'wrong' ? c.error : c.border },
             ]}
           >
             {node}
@@ -207,10 +270,10 @@ export function StoryOptions({
 
 /** The frame of a check, in place under the lines. */
 export function CheckFrame({ line, prompt, children, note }: { line: number; prompt: string; children: ReactNode; note?: { text: string; ok: boolean } }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   return (
-    <View style={[styles.check, { backgroundColor: c.bgSunken, borderColor: c.border }]} testID={`story-check-${line}`}>
+    <View style={[styles.check, { backgroundColor: c.surface, ...(colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowSm, colorScheme)) }]} testID={`story-check-${line}`}>
       <AppText variant="heBodyStrong" testID={`story-check-prompt-${line}`} style={{ textAlign: textAlignStart }}>
         {prompt}
       </AppText>
@@ -228,25 +291,25 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: radius.md, padding: space.s4, gap: space.s3, alignSelf: 'stretch' },
   cast: { gap: space.s3 },
   castRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3 },
-  narrator: { alignSelf: 'stretch', alignItems: 'center', gap: space.s1, paddingVertical: space.s2, paddingHorizontal: space.s4 },
-  turn: { maxWidth: '92%', minWidth: 0 },
+  narrator: { alignSelf: 'stretch', alignItems: 'center', gap: space.s2, paddingVertical: space.s3, paddingHorizontal: space.s6 },
+  turn: { maxWidth: '88%', minWidth: 0, gap: 3 },
   row: { flexDirection: rowFromRight, alignItems: 'flex-end', gap: space.s2, maxWidth: '100%', minWidth: 0 },
   bubble: {
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderWidth: 2,
-    borderRadius: radius.md,
+    borderRadius: 20,
     paddingHorizontal: space.s4,
     paddingVertical: space.s3,
-    gap: space.s2,
+    gap: space.s1,
   },
+  hidden: { borderWidth: 2, borderStyle: 'dashed', backgroundColor: 'transparent' },
   replay: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2, alignSelf: 'flex-start', minHeight: 44 },
-  check: { borderWidth: 1, borderRadius: radius.md, padding: space.s4, gap: space.s3, alignSelf: 'stretch' },
+  check: { borderRadius: 20, padding: space.s4, gap: space.s3, alignSelf: 'stretch', marginTop: space.s3 },
   options: { gap: space.s2, alignSelf: 'stretch' },
   option: {
     minHeight: 52,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderRadius: 16,
     paddingHorizontal: space.s4,
     paddingVertical: space.s2,

@@ -1,5 +1,6 @@
 id: u06.l1
 type: intro
+titleHe: "מאחד עד חמש"
 newItems:
   - w.wahed
   - w.itnen
@@ -112,5 +113,5 @@ exercises:
     target:
       ar: خمسة شيكل
       heTranslit: ח'ַמְסֶה שֵיכֶּל
-    promptHe: "אמרו: חמישה שקלים"
+    promptHe: "{אמור|אמרי}: חמישה שקלים"
     explainHe: 'אחרי מספר, שקל נשאר ביחיד: خمسة شيكل, בלי "שקלים".'

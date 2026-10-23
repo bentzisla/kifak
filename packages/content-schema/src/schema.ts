@@ -169,6 +169,8 @@ export type ExerciseKind = Exercise["kind"];
 export const Lesson = z.strictObject({
   id: z.string(),
   type: z.enum(["intro", "frame", "listening", "grammar", "real_life", "story"]),
+  /** Short Hebrew name shown on Learn ("בבית הקפה"); older apps ignore it. */
+  titleHe: z.string().optional(),
   newItems: z.array(ItemId),
   reviewItems: z.array(ItemId),
   exercises: z.array(Exercise),

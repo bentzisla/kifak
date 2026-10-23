@@ -1,5 +1,6 @@
 id: u20.l2
 type: grammar
+titleHe: "הוא ילך ואנחנו נלך"
 newItems:
 - c.rah_trooh
 - c.rah_yrooh
@@ -94,7 +95,7 @@ exercises:
   meaningHe: כרים ילך מחר
   explainHe: כרים הוא "הוא", ולכן הפועל הוא {ar:يروح}.
 - kind: speak
-  promptHe: אמרו שאתם והחברים תלכו לים.
+  promptHe: "{אמור|אמרי} בקול: נלך לים."
   target:
     ar: رح نروح على البحر
     heTranslit: רַח נְרוּח עַלַא אִלְבַּחְר

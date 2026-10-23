@@ -236,12 +236,18 @@ items:
   kind: word
   importance: 3
   text:
-    ar: الليل
-    heTranslit: אִלֵּיל
+    ar: بالليل
+    heTranslit: בִּלֵּיל
   he:
   - בלילה
   - הלילה
   pos: noun
+  acceptedVariants:
+  - الليل
+  hearAlso:
+  - ar: الليل
+    heTranslit: אִלֵּיל
+    region: הלילה, הלילה הזה (בלי ב)
   audio: []
   introducedIn: u11.l2
   tags:
@@ -282,18 +288,17 @@ items:
   kind: word
   importance: 2
   text:
-    ar: الحد
-    heTranslit: אִלְחַדּ
+    ar: الأحد
+    heTranslit: אִלְאַחַד
   he:
   - יום ראשון
   pos: noun
-  msaContrast:
-    ar: الأحد
-    note: כתוב/זהיר; בדיבור الحد
+  acceptedVariants:
+  - الحد
   hearAlso:
-  - ar: الأحد
-    heTranslit: אִלְאַחַד
-    region: זהיר/כתוב — יום ראשון
+  - ar: الحد
+    heTranslit: אִלְחַד
+    region: נשמע גם, בלי דגש (الحدّ עם דגש פירושו הגבול)
   audio: []
   introducedIn: u11.l3
   tags:
@@ -317,18 +322,20 @@ items:
   kind: word
   importance: 5
   text:
-    ar: التلات
-    heTranslit: אִתְּלַאת
+    ar: الثلاثا
+    heTranslit: אִתַּלַאתַא
   he:
   - יום שלישי
   pos: noun
   msaContrast:
     ar: الثلاثاء
-    note: ספרותי; בדיבור التلات
+    note: ספרותי; בדיבור الثلاثا, בלי ء בסוף
+  acceptedVariants:
+  - التلات
   hearAlso:
-  - ar: الثلاث
+  - ar: التلات
     heTranslit: אִתְּלַאת
-    region: קרוב למדובר
+    region: נשמע גם, צורה קצרה
   - ar: الثلاثاء
     heTranslit: אִתְּלַאתַא
     region: ספרותי — שלישי
@@ -341,15 +348,20 @@ items:
   kind: word
   importance: 4
   text:
-    ar: الأربع
-    heTranslit: אִלְאַרְבַּע
+    ar: الأربعا
+    heTranslit: אִלְאַרְבַּעַא
   he:
   - יום רביעי
   pos: noun
   msaContrast:
     ar: الأربعاء
-    note: ספרותי; בדיבור الأربع
+    note: ספרותי; בדיבור الأربعا, בלי ء בסוף
+  acceptedVariants:
+  - الأربع
   hearAlso:
+  - ar: الأربع
+    heTranslit: אִלְאַרְבַּע
+    region: נשמע גם, צורה קצרה
   - ar: الأربعاء
     heTranslit: אִלְאַרְבַּעַא
     region: ספרותי — רביעי

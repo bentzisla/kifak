@@ -28,7 +28,7 @@ function Particle({ index, progress }: { index: number; progress: SharedValue<nu
 }
 
 /**
- * "🔥 N" badge for a run of correct answers: springs in from 0.6 and throws six stars that fade over 600 ms.
+ * "N" badge for a run of correct answers: springs in from 0.6 and throws six stars that fade over 600 ms.
  * Self-contained (no props beyond the number) and never intercepts touches. With reduce-motion on it is a static badge.
  */
 export function StreakBurst({ n, testID }: { n: number; testID?: string }) {
@@ -71,9 +71,9 @@ export function StreakBurst({ n, testID }: { n: number; testID?: string }) {
       importantForAccessibility="no-hide-descendants"
       style={[styles.root, { opacity: motion === null ? 0 : 1 }]}
     >
-      <Animated.View style={[styles.badge, { backgroundColor: theme.colors.streak }, badgeStyle]}>
-        {/* LRM keeps the flame on the left of the number in RTL. */}
-        <AppText variant="heBodyStrong" color="textInverse" style={{ textAlign: 'center' }}>{`‎🔥 ${n}`}</AppText>
+      {/* The flame and the ember fill belong to the day streak only; a run of answers is a plain green number. */}
+      <Animated.View style={[styles.badge, { backgroundColor: theme.colors.successFill }, badgeStyle]}>
+        <AppText variant="heBodyStrong" color="onSuccessFill" style={{ textAlign: 'center', fontVariant: ['tabular-nums'] }}>{String(n)}</AppText>
       </Animated.View>
       {motion === true && Array.from({ length: PARTICLES }, (_, i) => <Particle key={i} index={i} progress={progress} />)}
     </View>

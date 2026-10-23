@@ -31,12 +31,10 @@ describe('searchQueryOf', () => {
 });
 
 describe('the search copy says what the search does', () => {
-  it('tells a short query what to type, a 3 or 4 character one that only an exact handle is found, and has an empty state for each', () => {
+  it('tells a short query what to type, a 3 or 4 character one that 5 find partial names too, and has an empty state for each', () => {
     expect(copy.add.hint).toContain('3');
-    expect(copy.add.hintExact).toContain('3 או 4');
     expect(copy.add.hintExact).toContain('5');
-    expect(copy.add.emptyExact).toContain('3 או 4');
-    expect(copy.add.empty).not.toContain('3 או 4'); // a 5+ character search is not "exact only"
+    expect(copy.add.emptyExact).toContain('השם המלא');
     expect(copy.add.emptyExact).not.toBe(copy.add.empty);
   });
 });

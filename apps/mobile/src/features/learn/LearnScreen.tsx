@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
-import { AppText, Card, Icon, ProgressBar, Screen, elevation, surfaceShadow, useTheme, type Theme } from '@/ui';
+import { AppText, Card, Icon, ProgressBar, Screen, elevation, surfaceShadow, useTheme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
@@ -12,7 +12,6 @@ import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { canDoShort } from './canDo';
 import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
-import { iso } from './levelFormat';
 import { WhatsNew } from './WhatsNew';
 
 type Item = { step: PathStep; index: number };
@@ -30,54 +29,27 @@ function useOpenCheckpoint() {
   return (unitId: string) => router.push({ pathname: '/checkpoint/[unitId]', params: { unitId } });
 }
 
-/** Band colours per section, from the palette: calm, alternating teal / sand / olive. */
-function sectionTone(theme: Theme, i: number) {
-  const c = theme.colors;
-  const tones = [
-    { bg: c.primarySoft, fg: c.onPrimarySoft },
-    { bg: c.warningSoft, fg: c.onWarningSoft },
-    { bg: c.successSoft, fg: c.onSuccessSoft },
-  ];
-  return tones[i % tones.length]!;
-}
-
 function SectionBanner({
-  index,
   section,
   doneUnits,
   fraction,
 }: {
-  index: number;
   section: { id: number; titleHe: string; cefr?: string; units: { id: string }[] };
   doneUnits: number;
   fraction: number;
 }) {
   const { theme } = useTheme();
-  const tone = sectionTone(theme, index);
   const total = section.units.length;
   const soon = total === 0;
   return (
     <View testID={`section-header-${section.id}`} style={{ gap: theme.space.s2, paddingTop: theme.space.s3 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <AppText variant="heSmall" color="textSecondary">
-          {section.id === 0 ? 'פתיחה' : `סקשן ${section.id}`}
-        </AppText>
-        {section.cefr && section.cefr !== '—' ? (
-          <View
-            style={{
-              borderRadius: theme.radius.pill,
-              backgroundColor: tone.bg,
-              paddingHorizontal: theme.space.s4,
-              paddingVertical: 2,
-            }}
-          >
-            <AppText variant="heCaption" style={{ color: tone.fg }}>{iso(section.cefr)}</AppText>
-          </View>
-        ) : null}
-      </View>
+      {/* The CEFR level lives on Profile's level card only (vibe-coded audit, finding 10). */}
+      <AppText variant="heSmall" color="textSecondary">
+        {section.id === 0 ? 'פתיחה' : `חלק ${section.id}`}
+      </AppText>
       <AppText variant="heH1" accessibilityRole="header">{section.titleHe}</AppText>
       <AppText variant="heSmall" color="textSecondary">
-        {soon ? 'היחידות יתפרסמו בהמשך' : `${total} יחידות · ${doneUnits} הושלמו`}
+        {soon ? 'היחידות יתפרסמו בהמשך' : doneUnits > 0 ? `${doneUnits} מתוך ${total} יחידות` : `${total} יחידות`}
       </AppText>
       {!soon && <ProgressBar ratio={fraction} variant="thin" />}
     </View>
@@ -160,9 +132,8 @@ function LearnHeader() {
           height: 36,
           paddingHorizontal: theme.space.s4,
           borderRadius: theme.radius.pill,
-          backgroundColor: theme.colors.surface,
-          borderWidth: 1,
-          borderColor: theme.colors.border,
+          // A label (no border): only buttons carry an outline (Ben's report 2026-10-21).
+          backgroundColor: theme.colors.bgSunken,
         }}
       >
         <Icon name="flame" size={18} color="streak" />
@@ -227,23 +198,24 @@ function PathRow({
 
   const isLesson = step.kind === 'lesson';
   const lessonId = isLesson ? step.lessonId : '';
-  // A story lesson is named by its type (ADR 0013), never by its number.
-  const title = isLesson ? lessonNameHe(lessonId, getLesson(lessonId)?.type) : 'נקודת ביקורת';
+  // A lesson's own name (`titleHe`); without one, its number (a story lesson: its type, ADR 0013).
+  const lesson = isLesson ? getLesson(lessonId) : undefined;
+  const title = isLesson ? lesson?.titleHe?.trim() || lessonNameHe(lessonId, lesson?.type) : 'נקודת ביקורת';
   const tappable = status !== 'locked';
   const stateLabel =
     status === 'done'
       ? best !== undefined
-        ? `הושלם · דיוק ${Math.round(best * 100)}%`
-        : 'הושלם'
+        ? `דיוק ${Math.round(best * 100)}%`
+        : ''
       : status === 'current'
         ? reviewFirst
           ? first?.kind === 'review'
             ? 'קודם חזרה קצרה'
-            : 'קודם רענון סוף הסקשן'
+            : 'קודם רענון סוף החלק'
           : isLesson
             ? 'השיעור הבא'
-            : 'אתגר דיבור'
-        : 'נעול';
+            : 'סוף היחידה'
+        : '';
   const testID = `lesson-row-${isLesson ? lessonId : `checkpoint-${step.kind === 'checkpoint' ? step.unitId : ''}`}`;
 
   return (
@@ -268,21 +240,8 @@ function PathRow({
       <StepNode kind={isLesson ? 'lesson' : 'checkpoint'} status={status} />
       <View style={{ flex: 1 }}>
         <AppText variant="heBodyStrong" color={status === 'locked' ? 'textSecondary' : 'text'}>{title}</AppText>
-        <AppText variant="heSmall" color="textSecondary">{stateLabel}</AppText>
+        {stateLabel ? <AppText variant="heSmall" color="textSecondary">{stateLabel}</AppText> : null}
       </View>
-      {status === 'current' ? (
-        <View
-          style={{
-            borderRadius: theme.radius.pill,
-            borderWidth: 2,
-            borderColor: c.primary,
-            paddingHorizontal: theme.space.s4,
-            paddingVertical: theme.space.s1,
-          }}
-        >
-          <AppText variant="heSmall" color="primary">{reviewFirst ? (first?.kind === 'review' ? 'לחזרה' : 'לרענון') : 'התחילו'}</AppText>
-        </View>
-      ) : null}
     </Pressable>
   );
 }
@@ -313,7 +272,7 @@ function ReviewStepRow({ state, count, onOpen }: { state: 'current' | 'done'; co
       <View style={{ flex: 1 }}>
         <AppText variant="heBodyStrong">חזרה</AppText>
         <AppText variant="heSmall" color="textSecondary">
-          {current ? (count === 1 ? 'מילה אחת שדוהה' : `${count} מילים שדוהות`) : 'הושלם'}
+          {current ? (count === 1 ? 'מילה אחת לרענון' : `${count} מילים לרענון`) : 'הושלם'}
         </AppText>
       </View>
     </Pressable>
@@ -350,9 +309,9 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
         color={state === 'done' ? 'success' : current ? 'primary' : 'textTertiary'}
       />
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={state === 'locked' ? 'textSecondary' : 'text'}>רענון סוף הסקשן</AppText>
+        <AppText variant="heBodyStrong" color={state === 'locked' ? 'textSecondary' : 'text'}>רענון סוף החלק</AppText>
         <AppText variant="heSmall" color="textSecondary">
-          {current ? `${count} מילים שלא תרגלתם מזמן` : state === 'done' ? 'הושלם' : 'מילים שלא תרגלתם מזמן · נפתח בסוף הסקשן'}
+          {current ? `${count} מילים לרענון` : state === 'done' ? 'הושלם' : 'נפתח בסוף החלק'}
         </AppText>
       </View>
     </Pressable>
@@ -480,7 +439,8 @@ function UnitCard({
               </View>
             ) : (
               <>
-                <AppText variant="heSmall" color="textSecondary">{`${doneCount}/${items.length}`}</AppText>
+                {/* Locked and finished units say nothing more than their name (vibe-coded audit, finding 11). */}
+                {state === 'current' && !expanded ? <AppText variant="heSmall" color="textSecondary">{`${doneCount}/${items.length}`}</AppText> : null}
                 <View style={{ transform: [{ rotate: expanded ? '180deg' : '0deg' }] }}>
                   <Icon name="chevronDown" size={20} color="textSecondary" />
                 </View>
@@ -510,7 +470,7 @@ function UnitCard({
                 style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s2, minHeight: 44 }}
               >
                 <AppText variant="heBodyStrong" color="primary" style={{ flex: 1 }}>
-                  {notesOpen ? 'הסתרת ההסבר' : 'מה תדעו בסוף היחידה'}
+                  {notesOpen ? 'הסתרת ההסבר' : 'מה {תדע|תדעי} בסוף היחידה'}
                 </AppText>
                 <View style={{ transform: [{ rotate: notesOpen ? '180deg' : '0deg' }] }}>
                   <Icon name="chevronDown" size={20} color="primary" />
@@ -684,11 +644,11 @@ export default function LearnScreen() {
         {continueKind === 'finished' && (
           <Card variant="soft" testID="notice-finished">
             <AppText variant="heH3">כל הכבוד!</AppText>
-            <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד תוכן בדרך.</AppText>
+            <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד יחידות בדרך.</AppText>
           </Card>
         )}
 
-        {sections.map((section, si) => {
+        {sections.map((section) => {
           const states = section.units.map((u) => statusOf(u.items));
           const doneUnits = states.filter((s) => s === 'done').length;
           const fraction = section.units.length
@@ -699,7 +659,7 @@ export default function LearnScreen() {
             : 0;
           return (
             <View key={section.id} style={{ gap: theme.space.s5, marginTop: theme.space.s5 }}>
-              <SectionBanner index={si} section={section} doneUnits={doneUnits} fraction={fraction} />
+              <SectionBanner section={section} doneUnits={doneUnits} fraction={fraction} />
               <View>
                 {section.units.map((u, ui) => {
                   const unit = getUnit(u.id);

@@ -264,8 +264,11 @@ and gentle head tilt, `talking` mouth open mid-word, `celebrate` arms up, joyful
 | `karim` | A 30-year-old software developer from Haifa, relaxed. Round glasses, short black hair, grey hoodie with a small embroidered band at the cuff, headphones around his neck, a phone in one hand. |
 | `judy` | A 9-year-old girl, Samira's niece, curious and funny. Short braids, a gap in her front teeth, a sun-yellow coat with a clay-red tatreez band, holding a ball, head tilted as if asking "why?". |
 | `sawwaq` | A friendly bus driver in his forties, short beard, sea-teal uniform shirt with an embroidered band on the sleeve, driver's cap, one hand raised in greeting. |
+| `dr_nadia` | A 45-year-old Arab doctor at a Haifa hospital, calm and warm. Shoulder-length dark hair with a few grey streaks, reading glasses on a cord, a white doctor's coat over a clay-red top with a cross-stitch band at the collar, a stethoscope. (Head covering: as for Umm Samir, the native review decides.) |
+| `shir` | A 24-year-old Israeli nursing student from Haifa, Samira's classmate, cheerful and curious. Shoulder-length wavy light-brown hair held by a clip, a few freckles, a sun-yellow sweater over a white collar, a stethoscope around her neck, holding a notebook. Instead of the tatreez band: one small geometric embroidered patch on the sleeve. |
+| `gilad` | A 35-year-old Israeli software developer from Haifa, Karim's colleague, friendly and a little nerdy. Short curly brown hair, light stubble, an olive t-shirt under an open sea-teal overshirt, a lanyard badge, holding a coffee mug. Instead of the tatreez band: one small geometric embroidered patch on the overshirt pocket. |
 
-The learner (Daniel/Daniela) stays an initial in an arch until a later phase. Each approved character is listed with its
+Shir and Gilad (added 2026-10-21) are Jewish Israeli characters for later units (holidays and customs on both sides, work, neighbours); the tatreez band is Palestinian heritage, so their prompts ask for a neutral geometric embroidered patch instead, which keeps the one-embroidery motif of the cast. Every prompt now also asks for a plain solid background, no arch (the app draws the arch). The learner (Daniel/Daniela) stays an initial in an arch until a later phase. Each approved character is listed with its
 approval date in an art manifest beside the SVGs (R9 decides the file).
 
 ## 6. Screen by screen
@@ -375,6 +378,53 @@ What's new and the reset moved unchanged, grouped in cards (learning, audio and 
 opens with the learner's initial in the stone arch next to the name, the five numbers are two `StatRow`s in one
 outlined card, and the level map stays on Profile (it is progress, not a setting). The "1 ימים פעילים" line had already
 been fixed by then.
+
+**1.9.41** (2026-10-20, Ben's phone report): the new-word colour is lapis instead of gold (gold was XP and sat next to
+the "almost" amber); an open gloss is marked by colour and a solid underline, never a background (Android paints a nested
+Text's background over the whole Arabic line box: tall blocks); the intro "חדש!" chip is in the flow.
+
+**R7 done in 1.9.43** (2026-10-21): every exercise action sits in the fixed bottom bar (`BarSlot`, a slot store of its
+own so only the bar re-renders): "אמרתי נכון" full width with "לנסות שוב" / "לא הצלחתי" / "המשך" side by side under it,
+"הצג תשובה" in `say_he_to_ar`, and the quiet links ("לא יודע/ת", "לא יכול/ה לדבר/להקשיב עכשיו") in one style side by
+side under the main button; the check buttons inside dialogue and story stay in the flow (the bar there is "הבא" /
+"המשך"). The main audio of a card is a filled sea disc (`AudioButton strong`); the intro chip is amber-soft; a tip's
+examples are hairline rows in one card (`ExampleRows`); dialogue and story bubbles have a hairline edge, colour only for
+a state, no side bar and a sharp "tail" corner at the portrait; the portrait is a small arch with the initial in the
+speaker's colour (art waits for R9).
+
+**R8 done in 1.9.45–1.9.47** (2026-10-21): Practice (1.9.45): the count large inside the "חזרה חכמה" hero (`primaryFill`
+while something waits) with the start button in it, "המילים שלמדת" as a list row, no decorative star. Words: a row of
+`FilterChip`s instead of a card of switches and segmented rows, and compact two-line rows with hairlines (6–7 words per
+screen). Onboarding (1.9.46): step dots, choices as list rows with a radio, the welcome star in a 120dp stone arch
+(Samira's place until R9). Friends and sheets (1.9.47): one card of hairline rows for the people you follow, empty and
+error states in a stone arch, every bottom sheet and dialog at `xl` radius on `surfaceRaised` with a grabber on the
+sheets (`SheetGrabber`); the native Google button with a hairline edge and depth 3.
+
+**R11 done in 1.9.48** (2026-10-21): the Expo template icon is replaced (docs/03 §13): `apps/mobile/scripts/make-icon.mjs`
+draws the icon, the Android adaptive layers, the splash mark and the favicon from SVG (sea gradient, cream two-square
+tatreez star with a running-stitch line, ember speech bubble). Splash and adaptive background `#0B7A8A`; iOS uses
+`icon.png` (the Expo Icon Composer bundle is removed). Native config changed: the next phone build runs `prebuild --clean`.
+
+**R10 in 1.9.49** (2026-10-21), the parts that need no device check: the next exercise comes in with a 150 ms fade and
+an 8 dp slide from the right edge (`ExerciseEnter`, React Native Animated on the native driver; a fade only under
+reduce motion), and a tile gives a little (0.96) under the finger. Already there: the goal-ring arc, the Lesson Complete
+burst and XP count-up, the feedback sheet's rise, the progress bar ease. Left in open-items I29: the tile flight and the
+low-end Android check.
+
+**R9 in 1.9.51** (2026-10-21): Ben generated the cast with Gemini (Samira as the style reference) and approved it. `tools/char-art`
+cuts each JPG out of its white or cream background into `apps/mobile/assets/characters/<id>_<state>.webp` plus a head crop,
+and writes `features/characters/art.generated.ts`. `CharacterArt` shows a character in the stone arch (full figure or head);
+Samira welcomes on onboarding and stands above the Lesson Complete title (happy, celebrate on a passed checkpoint, her idle
+until those exist); every dialogue and story portrait with art shows the head crop, `talking` while the line plays.
+Open (D8): Samira's moods, "talking" for the others, the native check. **1.9.57**: every character has all five states (moods sheets as 2×2 grids or rows of four; hair gaps between braids removed); open (D8): the native check.
+
+**Story as a chat, 1.9.54** (2026-10-21): Ben disliked the story screen. Options A–E and edge cases are on the canvas, and he
+chose E2: the story reads like a messaging app in the app's own look (white and sea bubbles, both faces and names at the
+start of a run, the newest line's play and slow buttons, checks as a white card). See screens/lesson-player.md §J.
+
+**Dialogue as a chat, 1.9.56** (2026-10-22): the same chat for the dialogue exercise, approved on the canvas: you on the other side
+in the sea bubble with no face (as in any chat), the characters with face and name, your turn as a dashed bubble with the hint
+and its tool in a card, "… מקליד" in the header and as a bubble. See screens/lesson-player.md §H.
 
 Small issues found during the audit, fixed inside the package that touches the screen (not separate work): the lesson
 counter shows "0/7" while the bar is half full after the intro cards (R2); the wrong-sheet title rotation includes

@@ -1,5 +1,6 @@
 id: u10.l1
 type: intro
+titleHe: "קילו עגבניות"
 newItems:
 - f.aateeni_X
 - c.aateeni
@@ -112,7 +113,7 @@ exercises:
   - خبز
   - لحم
 - kind: speak
-  promptHe: "אמרו בקול: {תן|תני} לי לחם"
+  promptHe: "{אמור|אמרי} בקול: {תן|תני} לי לחם"
   target:
     ar: أعطيني خبز.
     heTranslit: אַעְטִינִי ח'ֻבְּז.

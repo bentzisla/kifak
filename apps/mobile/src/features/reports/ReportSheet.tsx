@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, Button, elevation, space, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, Button, SheetGrabber, elevation, space, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
 
 import { reasonsOf, type ReportTarget } from './build';
 import { copy } from './copy';
@@ -68,8 +68,9 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
         <View
           testID="report-sheet"
           accessibilityViewIsModal
-          style={[styles.sheet, { backgroundColor: c.surface, paddingBottom: space.s5 + (lift > 0 ? lift : insets.bottom) }]}
+          style={[styles.sheet, { backgroundColor: c.surfaceRaised, paddingBottom: space.s5 + (lift > 0 ? lift : insets.bottom) }]}
         >
+          <SheetGrabber />
           <AppText variant="heH2" accessibilityRole="header">
             {copy.title}
           </AppText>

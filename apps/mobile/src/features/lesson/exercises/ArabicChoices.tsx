@@ -57,7 +57,7 @@ export function TranslateSelect({ exercise, ...rest }: ExerciseProps<'translate_
 export function WhatWouldYouSay({ exercise, ...rest }: ExerciseProps<'what_would_you_say'>) {
   return (
     <View style={styles.wrap}>
-      <Prompt>מה תגידו?</Prompt>
+      <Prompt>{'מה {תגיד|תגידי}?'}</Prompt>
       <Card variant="soft">
         <GlossableHebrew text={exercise.situationHe} variant="heBody" style={{ textAlign: 'auto' }} />
       </Card>

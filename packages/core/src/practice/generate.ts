@@ -1,6 +1,6 @@
 import type { ArText, Exercise, ItemId, LexiconItem } from '@app/content-schema';
-import { normalizeArabic } from '../answer-match';
-import { allForms } from '../engine/answers';
+import { normalizeArabic, slashAlternatives } from '../answer-match';
+import { allForms, itemsForArabic } from '../engine/answers';
 import { sayHeToArAsTypeAr } from '../engine/say-he-to-ar';
 import { normalizeHeMeaning } from '../text/hebrew';
 import { hash, rng, shuffle } from './rng';
@@ -8,7 +8,8 @@ import { hash, rng, shuffle } from './rng';
 /**
  * Generated single-item review exercises (ADR 0008 §3). An item with no usable authored exercise gets one built
  * from lexicon data, with existing exercise kinds only. No Arabic or Hebrew string is ever produced: options and
- * prompts are the `text` (ArText, `byGender` kept) and `he[0]` values of lexicon items, recombined.
+ * prompts are the `text` (ArText, `byGender` kept) and `he[0]` values of lexicon items, recombined (of an item written
+ * as two forms, one form and its own Hebrew: `askedForm`).
  * Pure and deterministic for a given input (the seed picks the kind, the distractors and the option order).
  */
 
@@ -45,17 +46,67 @@ export interface GenerateItemExerciseInput {
   recognitionOnly?: boolean;
 }
 
+// ---- what is asked --------------------------------------------------------------------------------
+
+/** One way of saying an item, with its Hebrew meaning when the lexicon gives one. */
+interface Form {
+  text: ArText;
+  he?: string;
+}
+
+/** What a generated exercise asks for an item (`askedForm`). */
+export interface AskedForm {
+  /** The Arabic asked for (or shown) and its Hebrew meaning. */
+  text: ArText;
+  he: string;
+  /** The item's other forms ("A / B" items only), each with its own Hebrew when the lexicon pairs one. */
+  others: readonly Form[];
+  /** The other forms are right answers too (`say_he_to_ar`): only when the lexicon gives them no Hebrew of their own. */
+  othersAccepted: boolean;
+}
+
+/**
+ * What a generated exercise asks for `item` (open item N5). An item written as two forms joined by " / " with no `byGender`
+ * (صرت / صار, ما بوجعني / ما بتوجعني) is asked in its first form, the one its clip says (`ttsInputText` and tools/tts-eleven
+ * speak only the first alternative, so the clip key stays the item's own), with that form's Hebrew:
+ * - `he[0]` split the same way ("נהייתי / הוא נהיה"): its first part; the other form is another person.
+ * - otherwise `he[0]`, which names the first form ("עליו"; `he[1]` "עליה" is the second).
+ * The other form is a different meaning and is not accepted, unless the item lists it in `acceptedVariants` (شو هاي؟ for
+ * "מה זה?", ما بتوجعني for "לא כואב לי": Ben, 2026-10-21) or the lexicon gives it no Hebrew of its own.
+ * Any other item (one form, or `byGender`), and one with a form that is another item's Arabic (إلو of إلو / إلها is ألو؟
+ * once normalized, so the review could not tell which item was answered): its text and `he[0]`.
+ */
+export function askedForm(item: LexiconItem, lexicon: Record<string, LexiconItem>): AskedForm {
+  const he0 = item.he[0] ?? '';
+  const ars = item.text.byGender ? [] : slashAlternatives(item.text.ar);
+  const translits = slashAlternatives(item.text.heTranslit);
+  const ownForms = ars.every((ar) => {
+    const ids = itemsForArabic([ar], lexicon);
+    return ids.length === 1 && ids[0] === item.id;
+  });
+  if (ars.length < 2 || translits.length !== ars.length || !ownForms) return { text: item.text, he: he0, others: [], othersAccepted: false };
+  const texts: ArText[] = ars.map((ar, i) => ({ ar, heTranslit: translits[i]! }));
+  const heParts = slashAlternatives(he0);
+  if (heParts.length === ars.length) {
+    const others = texts.slice(1).map((text, i) => ({ text, he: heParts[i + 1]! }));
+    return { text: texts[0]!, he: heParts[0]!, others, othersAccepted: false };
+  }
+  const others = texts.slice(1).map((text, i) => (item.he[i + 1] ? { text, he: item.he[i + 1]! } : { text }));
+  return { text: texts[0]!, he: he0, others, othersAccepted: others.every((o) => o.he === undefined) };
+}
+
 // ---- the item pool -------------------------------------------------------------------------------
 
 interface PoolEntry {
   item: LexiconItem;
   /** Position in the lexicon (its key order). */
   index: number;
-  /** Normalized `he[0]`. */
+  asked: AskedForm;
+  /** Normalized `asked.he` (`he[0]`, or its first part). */
   heKey: string;
-  /** Normalized `he[0]` and every other meaning. */
+  /** Normalized `he[0]`, every other meaning and each part of an "A / B" meaning. */
   heAll: ReadonlySet<string>;
-  /** Normalized Arabic of the base text and of both gender variants. */
+  /** Normalized Arabic of the base text, of both gender variants and of each form of an "A / B" text. */
   arForms: ReadonlySet<string>;
 }
 
@@ -86,12 +137,14 @@ function poolOf(lexicon: Record<string, LexiconItem>): Pool {
     const entries: PoolEntry[] = [];
     Object.values(lexicon).forEach((item, index) => {
       if (!isReviewableItem(item)) return;
+      const asked = askedForm(item, lexicon);
       entries.push({
         item,
         index,
-        heKey: normalizeHe(item.he[0]!),
-        heAll: new Set(item.he.map(normalizeHe)),
-        arForms: new Set(allForms(item.text).map((f) => normalizeArabic(f.ar))),
+        asked,
+        heKey: normalizeHe(asked.he),
+        heAll: new Set([...item.he, ...item.he.flatMap(slashAlternatives)].map(normalizeHe)),
+        arForms: new Set([...allForms(item.text), asked.text, ...asked.others.map((o) => o.text)].map((f) => normalizeArabic(f.ar))),
       });
     });
     pool = { entries, byId: new Map(entries.map((e) => [e.item.id, e])) };
@@ -207,8 +260,9 @@ export function generateContrastExercise(input: GenerateContrastInput): Exercise
     hash(`${seed}|${itemId}|contrast-kind`) % 2 === 0 ? ['listen_select', 'translate_select'] : ['translate_select', 'listen_select'];
   const enabled = input.enabledKinds ? new Set(input.enabledKinds) : undefined;
   const kind = kinds.find((k) => !enabled || enabled.has(k));
-  if (kind === 'listen_select') return { kind: 'listen_select', prompt: itemId, options: order.map((id) => lexicon[id]!.he[0]!), answer };
-  if (kind === 'translate_select') return { kind: 'translate_select', promptHe: target.item.he[0]!, options: order.map((id) => lexicon[id]!.text), answer };
+  const asked = (id: ItemId) => pool.byId.get(id)!.asked;
+  if (kind === 'listen_select') return { kind: 'listen_select', prompt: itemId, options: order.map((id) => asked(id).he), answer };
+  if (kind === 'translate_select') return { kind: 'translate_select', promptHe: target.asked.he, options: order.map((id) => asked(id).text), answer };
   return undefined;
 }
 
@@ -235,9 +289,10 @@ function kindOrder(input: GenerateItemExerciseInput, canHear: boolean): Generate
 
 /**
  * What a learner may also say for `say_he_to_ar` (ADR 0017 §7), besides `target` resolved for their gender: both gender forms of the
- * item itself (a bare Hebrew word does not say whom the learner addresses), and the `text` of every other learned word/chunk whose
- * Hebrew (`he`, any meaning) includes this item's `he[0]` (two Arabic words for one Hebrew meaning are both right), with its
- * gender forms. Each as a plain `ArText`, in lexicon order, one per Arabic spelling.
+ * item itself (a bare Hebrew word does not say whom the learner addresses), its other "A / B" forms when `othersAccepted`, and
+ * the `text` of every other learned word/chunk whose Hebrew (`he`, any meaning) includes the prompt (two Arabic words for one
+ * Hebrew meaning are both right), with its gender forms; of an "A / B" item, the forms whose own Hebrew is the prompt. Each as
+ * a plain `ArText`, in lexicon order, one per Arabic spelling.
  */
 function alsoAccepted(target: PoolEntry, input: GenerateItemExerciseInput): ArText[] {
   const out: ArText[] = [];
@@ -250,10 +305,14 @@ function alsoAccepted(target: PoolEntry, input: GenerateItemExerciseInput): ArTe
     }
   };
   if (target.item.text.byGender) allForms(target.item.text).forEach(add);
+  if (target.asked.othersAccepted) target.asked.others.forEach((o) => add(o.text));
   for (const e of poolOf(input.lexicon).entries) {
     if (e.item.id === target.item.id || !input.learned.has(e.item.id) || !e.heAll.has(target.heKey)) continue;
     if ([...e.arForms].every((f) => target.arForms.has(f))) continue;
-    if (e.item.text.byGender) allForms(e.item.text).forEach(add);
+    if (e.asked.others.length > 0) {
+      const forms: Form[] = [{ text: e.asked.text, he: e.asked.he }, ...e.asked.others];
+      forms.filter((f) => f.he !== undefined && normalizeHe(f.he) === target.heKey).forEach((f) => add(f.text));
+    } else if (e.item.text.byGender) allForms(e.item.text).forEach(add);
     else add(e.item.text);
   }
   return out;
@@ -268,7 +327,8 @@ function alsoAccepted(target: PoolEntry, input: GenerateItemExerciseInput): ArTe
  *   `translate_select` (Hebrew meaning, choose the Arabic), alternating by seed. Four options when there are 3
  *   distractors, else three.
  * - Stability 7 days or more: `say_he_to_ar` (ADR 0017 §7: `he[0]` is the prompt, the item's text the target, the
- *   text of every other learned item with the same Hebrew, and the other gender form, `alsoAccept`; no distractors). With `skipSpeaking` the same exercise is
+ *   text of every other learned item with the same Hebrew, and the other gender form, `alsoAccept`; no distractors).
+ * - An item written as two forms ("صرت / صار") is asked in one form with its own Hebrew, in every kind (`askedForm`). With `skipSpeaking` the same exercise is
  *   converted with `sayHeToArAsTypeAr` into a `type_ar` (Hebrew prompt, type the Arabic; transliteration is accepted too).
  *   `type_translit` (the item's text, type its transliteration; every gender variant is accepted) is only the fallback when
  *   `say_he_to_ar` (or, with speaking off, `type_ar`) is not enabled by the course.
@@ -279,7 +339,7 @@ export function generateItemExercise(input: GenerateItemExerciseInput): Exercise
   const { itemId, lexicon, seed } = input;
   const target = poolOf(lexicon).byId.get(itemId);
   if (!target) return undefined;
-  const item = target.item;
+  const { item, asked } = target;
   const canHear = item.text.ar.trim() !== '';
 
   for (const kind of kindOrder(input, canHear)) {
@@ -287,15 +347,15 @@ export function generateItemExercise(input: GenerateItemExerciseInput): Exercise
       // ADR 0017 §7: the Hebrew meaning (`he[0]`, parentheses kept: they say which meaning is wanted) is the prompt, the
       // item's text the target; the other gender form and other learned items with the same Hebrew are accepted too.
       const alsoAccept = alsoAccepted(target, input);
-      const say = { kind: 'say_he_to_ar' as const, promptHe: item.he[0]!, target: item.text, ...(alsoAccept.length > 0 ? { alsoAccept } : {}) };
+      const say = { kind: 'say_he_to_ar' as const, promptHe: asked.he, target: asked.text, ...(alsoAccept.length > 0 ? { alsoAccept } : {}) };
       // Speaking off: the same recall, typed (the engine does the same for an authored `say_he_to_ar`).
       return input.skipSpeaking ? sayHeToArAsTypeAr(say) : say;
     }
     if (kind === 'type_translit') {
-      const translits = [item.text.heTranslit, item.text.byGender?.m?.heTranslit, item.text.byGender?.f?.heTranslit];
+      const translits = [asked.text.heTranslit, asked.text.byGender?.m?.heTranslit, asked.text.byGender?.f?.heTranslit];
       const answers = [...new Set(translits.filter((t): t is string => typeof t === 'string' && t !== ''))];
       if (answers.length === 0) continue;
-      return { kind: 'type_translit', prompt: item.text, answers };
+      return { kind: 'type_translit', prompt: asked.text, answers };
     }
     const distractors = pickDistractors(
       { itemId, lexicon, learned: input.learned, seed, lessonOrder: input.lessonOrder },
@@ -305,11 +365,12 @@ export function generateItemExercise(input: GenerateItemExerciseInput): Exercise
     const ids = [itemId, ...distractors];
     const order = shuffle(ids, rng(hash(`${seed}|${itemId}|options`)));
     const answer = order.indexOf(itemId);
+    const askedOf = (id: ItemId) => poolOf(lexicon).byId.get(id)!.asked;
     if (kind === 'listen_select') {
-      return { kind: 'listen_select', prompt: itemId, options: order.map((id) => lexicon[id]!.he[0]!), answer };
+      return { kind: 'listen_select', prompt: itemId, options: order.map((id) => askedOf(id).he), answer };
     }
-    const options: ArText[] = order.map((id) => lexicon[id]!.text);
-    return { kind: 'translate_select', promptHe: item.he[0]!, options, answer };
+    const options: ArText[] = order.map((id) => askedOf(id).text);
+    return { kind: 'translate_select', promptHe: asked.he, options, answer };
   }
   return undefined;
 }

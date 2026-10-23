@@ -1,5 +1,6 @@
 id: u20.l4
 type: frame
+titleHe: "מחרתיים ובעזרת השם"
 newItems:
 - c.ba3d_bukra
 - f.ba3d_bukra_X
@@ -103,7 +104,7 @@ exercises:
   - رحت
   - الأسبوع
 - kind: speak
-  promptHe: אמרו שמחרתיים תבואו.
+  promptHe: "{אמור|אמרי} בקול: מחרתיים אבוא."
   target:
     ar: بعد بكرا رح أجي.
     heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.

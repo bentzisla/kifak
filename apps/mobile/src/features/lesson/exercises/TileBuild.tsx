@@ -24,7 +24,7 @@ export function TileBuild({ exercise, gender, showTranslit, onAnswerChange, disa
 
   return (
     <View style={styles.wrap}>
-      <Prompt>תרגמו לערבית</Prompt>
+      <Prompt>{'{תרגם|תרגמי} לערבית'}</Prompt>
       <Card variant="soft">
         <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'auto' }} />
       </Card>
@@ -48,7 +48,7 @@ export function TileBuildHe({ exercise, gender, showTranslit, onAnswerChange, di
   );
   return (
     <View style={styles.wrap}>
-      <Prompt>תרגמו לעברית</Prompt>
+      <Prompt>{'{תרגם|תרגמי} לעברית'}</Prompt>
       <View style={styles.row}>
         <AudioButton size="md" muted={!enabled} onPress={() => play(exercise.prompt)} testID="audio" />
         <View style={styles.prompt}>

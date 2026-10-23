@@ -107,12 +107,10 @@ export function WordPairRow({
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: theme.space.s4,
-        paddingHorizontal: theme.space.s4,
+        // A hairline row, not a box per word (vibe-coded audit, finding 7).
         paddingVertical: theme.space.s2,
-        borderRadius: theme.radius.md,
-        borderWidth: 1,
-        borderColor: theme.colors.border,
-        backgroundColor: theme.colors.surface,
+        borderBottomWidth: 1,
+        borderBottomColor: theme.colors.border,
       }}
     >
       {leading}

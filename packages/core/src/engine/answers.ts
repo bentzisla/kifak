@@ -4,10 +4,14 @@ import {
   matchTiles,
   matchTyped,
   normalizeArabic,
+  normalizeTranslit,
   scoreSpeech,
+  slashAlternatives,
+  subjectDrop,
   type DiffSegment,
   type InputMode,
   type Verdict,
+  withOptionalYom,
 } from '../answer-match';
 import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
 import { storyReplyOptions } from './story';
@@ -140,13 +144,27 @@ export function allForms(text: ArText): ArText[] {
 
 // ---- lexicon lookup --------------------------------------------------------------------------
 
-/** Lexicon items having a form (base, or either gender variant) whose normalized Arabic equals `ar`; one entry per item: its first matching form. */
+/**
+ * Each form of a word or chunk written as two forms ("صرت / صار", "צִרְת / צַאר"; no `byGender`) with its own transliteration;
+ * [] for any other item.
+ */
+function slashForms(item: LexiconItem): ArText[] {
+  if ((item.kind !== 'word' && item.kind !== 'chunk') || item.text.byGender) return [];
+  const ars = slashAlternatives(item.text.ar);
+  const translits = slashAlternatives(item.text.heTranslit);
+  return translits.length === ars.length ? ars.map((ar, i) => ({ ar, heTranslit: translits[i]! })) : [];
+}
+
+/**
+ * Lexicon items having a form (base, either gender variant, or one form of an "A / B" text that `lexiconIndex` keeps) whose
+ * normalized Arabic equals `ar`; one entry per item: its first matching form.
+ */
 function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { item: LexiconItem; form: ArText }[] {
   const target = normalizeArabic(ar);
   const out: { item: LexiconItem; form: ArText }[] = [];
   for (const id of lexiconIndex(lexicon).get(target) ?? []) {
     const item = lexicon[id];
-    const form = item && allForms(item.text).find((f) => normalizeArabic(f.ar) === target);
+    const form = item && [...allForms(item.text), ...slashForms(item)].find((f) => normalizeArabic(f.ar) === target);
     if (item && form) out.push({ item, form });
   }
   return out;
@@ -154,19 +172,26 @@ function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { it
 
 const indexCache = new WeakMap<object, Map<string, ItemId[]>>();
 
-/** normalized Arabic form -> item ids (cached per lexicon object). */
+/**
+ * normalized Arabic form -> item ids (cached per lexicon object). A word or chunk written as two forms ("صرت / صار", no
+ * `byGender`) is found by either form alone too, unless that form is another item's Arabic (إلو of إلو / إلها is ألو؟
+ * once normalized): a generated review asks for one of them (open item N5).
+ */
 function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[]> {
   let idx = indexCache.get(lexicon);
   if (!idx) {
-    idx = new Map();
-    for (const item of Object.values(lexicon)) {
-      for (const form of allForms(item.text)) {
-        const key = normalizeArabic(form.ar);
-        const ids = idx.get(key) ?? [];
-        if (!ids.includes(item.id)) ids.push(item.id);
-        idx.set(key, ids);
-      }
-    }
+    const index = new Map<string, ItemId[]>();
+    const add = (ar: string, id: ItemId) => {
+      const key = normalizeArabic(ar);
+      const ids = index.get(key) ?? [];
+      if (!ids.includes(id)) ids.push(id);
+      index.set(key, ids);
+    };
+    const items = Object.values(lexicon);
+    for (const item of items) for (const form of allForms(item.text)) add(form.ar, item.id);
+    const taken = new Set(index.keys());
+    for (const item of items) for (const { ar } of slashForms(item)) if (!taken.has(normalizeArabic(ar))) add(ar, item.id);
+    idx = index;
     indexCache.set(lexicon, idx);
   }
   return idx;
@@ -349,7 +374,7 @@ function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
   if (s.kind === 'self') return s.ok ? passed() : wrong(correctAnswer);
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
-  const { verdict } = scoreSpeech(s.transcript, texts.map((t) => t.ar));
+  const { verdict } = scoreSpeech(s.transcript, withOptionalYom(texts.map((t) => t.ar), 'ar'));
   return verdict === 'correct' ? passed() : wrong(correctAnswer);
 }
 
@@ -365,7 +390,8 @@ function sayHeToAr(exercise: Extract<Exercise, { kind: 'say_he_to_ar' }>, a: Ans
   if (s.kind === 'dont_know') return wrong(correctAnswer);
   if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
   if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
-  const candidates = [...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants];
+  const base = withOptionalYom(withAlternatives([...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants]), 'ar');
+  const candidates = [...base, ...subjectDropped(base)];
   const r = scoreSpeech(s.transcript, candidates);
   if (r.verdict === 'correct') return { verdict: 'correct', correctAnswer };
   return {
@@ -432,6 +458,46 @@ export function translitAnswerable(exercise: Exercise, ctx: AnswerContext): bool
   return typingTranslits(exercise, ctx).length > 0;
 }
 
+/** Translation answers written as "A / B" (`slashAlternatives`) also accept A or B alone. */
+function withAlternatives(candidates: string[]): string[] {
+  const parts = candidates.flatMap(slashAlternatives).filter((p) => !candidates.includes(p));
+  return [...candidates, ...new Set(parts)];
+}
+
+/**
+ * Translation answers also match without the subject pronoun a marked verb makes redundant (`subjectDrop`): these extra
+ * candidates. A typed answer must match one exactly (no typo tolerance), so صارت for صرت stays wrong.
+ */
+function subjectDropped(candidates: string[]): string[] {
+  return candidates.map(subjectDrop).filter((c): c is string => c !== undefined && !candidates.includes(c));
+}
+
+/**
+ * The same for transliterations: a transliteration that opens with the dropped pronoun (as the lexicon writes it, e.g.
+ * אַנַא) is also accepted without that word, when it has as many words as an Arabic answer whose pronoun can go.
+ */
+function translitSubjectDropped(answers: string[], translits: string[], ctx: AnswerContext): string[] {
+  const wordCount = (t: string) => t.trim().split(/\s+/).length;
+  const dropping = answers.filter((a) => subjectDrop(a) !== undefined);
+  if (dropping.length === 0) return [];
+  const counts = new Set(dropping.map(wordCount));
+  const pronouns = new Set(
+    dropping.flatMap((a) => {
+      const first = normalizeArabic(a.trim().split(/\s+/)[0]!);
+      return (lexiconIndex(ctx.lexicon).get(first) ?? []).flatMap((id) =>
+        allForms(ctx.lexicon[id]!.text)
+          .filter((f) => normalizeArabic(f.ar) === first)
+          .map((f) => normalizeTranslit(f.heTranslit)),
+      );
+    }),
+  );
+  const dropped = translits.flatMap((t) => {
+    const tw = t.trim().split(/\s+/);
+    return counts.has(tw.length) && tw.length > 1 && pronouns.has(normalizeTranslit(tw[0]!)) ? [tw.slice(1).join(' ')] : [];
+  });
+  return dropped.filter((d) => !translits.includes(d));
+}
+
 function checkTyping(
   exercise: Extract<Exercise, { kind: 'type_ar' | 'listen_type' }>,
   a: Answer,
@@ -439,13 +505,19 @@ function checkTyping(
 ): CheckResult {
   const answers = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender] ?? exercise.answers) : exercise.answers;
   const lex = arabicAndTranslit(answers, ctx);
-  const arCandidates = [...answers, ...lex.variants];
-  const translitCandidates = typingTranslits(exercise, ctx);
+  const translation = exercise.kind === 'type_ar';
+  const arCandidates = withOptionalYom(translation ? withAlternatives([...answers, ...lex.variants]) : [...answers, ...lex.variants], 'ar');
+  const translitCandidates = withOptionalYom(translation ? withAlternatives(typingTranslits(exercise, ctx)) : typingTranslits(exercise, ctx), 'translit');
   const first = answers[0] ?? '';
   const t = need(a, 'typed', 'dont_know');
   if (t.kind === 'dont_know') return wrong(lex.lexText && normalizeArabic(lex.lexText.ar) === normalizeArabic(first) ? lex.lexText : first);
   const correctAnswer: ArText | string =
     t.mode === 'ar' ? first : (translitCandidates[0] ?? first);
+  // A translation (not a dictation) is also right, exactly, without a redundant subject pronoun.
+  if (translation) {
+    const dropped = t.mode === 'ar' ? subjectDropped(arCandidates) : translitSubjectDropped(answers, translitCandidates, ctx);
+    if (dropped.length > 0 && matchTyped(t.text, dropped, t.mode).verdict === 'correct') return { verdict: 'correct', correctAnswer };
+  }
   return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer);
 }
 

@@ -33,6 +33,8 @@ interface ArabicTextProps extends Omit<TextProps, 'style'> {
   gender?: 'm' | 'f';
   /** Color token name */
   color?: string;
+  /** Color token of the transliteration line (default `textSecondary`; light on a deep fill). */
+  translitColor?: string;
   style?: TextProps['style'];
 }
 
@@ -88,6 +90,7 @@ export function ArabicText({
   tier = 'T3',
   gender,
   color = 'text',
+  translitColor = 'textSecondary',
   style,
   ...props
 }: ArabicTextProps) {
@@ -148,7 +151,7 @@ export function ArabicText({
               fontFamily: trStyle.fontFamily,
               fontSize: trStyle.fontSize,
               lineHeight: trStyle.lineHeight,
-              color: theme.colors.textSecondary,
+              color: theme.colors[translitColor as keyof typeof theme.colors] ?? theme.colors.textSecondary,
             },
           ]}
           allowFontScaling

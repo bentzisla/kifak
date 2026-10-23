@@ -2,7 +2,7 @@ import type { ArText } from '@app/content-schema';
 import { Pressable, Text, View, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, space, type, useTheme } from '@/ui';
+import { AppText, fonts, space, type, useTheme } from '@/ui';
 
 import { useTranslitFade } from '../../components/useTranslitFade';
 import { alignStart, textAlignStart } from '../../components/layout';
@@ -25,6 +25,7 @@ export function StoryText({
   activePhrase,
   onPhrase,
   testID,
+  onFill = false,
 }: {
   text: ArText;
   phrases: readonly Phrase[];
@@ -34,6 +35,8 @@ export function StoryText({
   activePhrase: number | null;
   onPhrase: (phraseIndex: number) => void;
   testID?: string;
+  /** On a deep sea bubble (the second speaker in the story chat): light text, light underline. */
+  onFill?: boolean;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -46,7 +49,7 @@ export function StoryText({
     fontFamily: base.fontFamily,
     fontSize: base.fontSize * scale,
     lineHeight: base.lineHeight * scale,
-    color: c.text,
+    color: onFill ? c.onPrimaryFill : c.text,
     writingDirection: 'rtl',
   };
   const tokens = glossTokens(text, translit);
@@ -68,14 +71,16 @@ export function StoryText({
                 accessibilityRole={p >= 0 ? 'button' : undefined}
                 accessibilityLabel={p >= 0 ? `תרגום: ${phrases[p]!.he}` : undefined}
                 testID="story-word"
+                // The tapped phrase is marked by colour and a solid underline, never a background: Android paints a nested
+                // Text's background over the whole line box (tall blocks), as WordGloss learned in 1.9.41.
                 style={[
                   arStyle,
                   {
                     textDecorationLine: 'underline',
                     textDecorationStyle: on ? 'solid' : 'dotted',
-                    textDecorationColor: c.primary,
-                    backgroundColor: on ? c.primarySoft : 'transparent',
+                    textDecorationColor: onFill ? c.onPrimaryFill : c.primary,
                   },
+                  on ? { color: onFill ? c.onPrimaryFill : c.primary, fontFamily: fonts.fontAr[700] } : null,
                 ]}
               >
                 {(joined ? ' ' : '') + t.display}
@@ -85,7 +90,7 @@ export function StoryText({
         })}
       </Text>
       {translit && text.heTranslit ? (
-        <AppText variant={size === 'S' ? 'trS' : 'trM'} color="textSecondary" style={{ textAlign, alignSelf: 'stretch', fontSize: tr.fontSize, lineHeight: tr.lineHeight }}>
+        <AppText variant={size === 'S' ? 'trS' : 'trM'} color={onFill ? 'onPrimaryFillMuted' : 'textSecondary'} style={{ textAlign, alignSelf: 'stretch', fontSize: tr.fontSize, lineHeight: tr.lineHeight }}>
           {text.heTranslit}
         </AppText>
       ) : null}
@@ -93,13 +98,13 @@ export function StoryText({
         <Pressable
           testID="translit-reveal"
           accessibilityRole="button"
-          accessibilityLabel="הצג תעתיק"
+          accessibilityLabel="הצגת התעתיק"
           hitSlop={12}
           onPress={fade.reveal}
           style={{ paddingVertical: space.s2, alignSelf: align === 'center' ? 'center' : alignStart }}
         >
-          <AppText variant="heCaption" color="primary" style={{ textDecorationLine: 'underline' }}>
-            הצג תעתיק
+          <AppText variant="heCaption" color={onFill ? 'onPrimaryFill' : 'primary'} style={{ textDecorationLine: 'underline' }}>
+            הצגת התעתיק
           </AppText>
         </Pressable>
       ) : null}

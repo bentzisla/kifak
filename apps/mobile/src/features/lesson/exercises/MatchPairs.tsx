@@ -105,7 +105,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
 
   return (
     <View style={styles.wrap}>
-      <Prompt>התאימו כל מילה לפירוש שלה</Prompt>
+      <Prompt>{'{התאם|התאימי} כל מילה לפירוש שלה'}</Prompt>
       <View style={styles.cols}>
         <View style={styles.col}>
           {exercise.pairs.map((p, i) => (
