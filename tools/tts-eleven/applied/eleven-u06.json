@@ -1,0 +1,299 @@
+[
+ {
+  "key": "dd2d1d0e35f0f8f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كم",
+  "sent": "كم"
+ },
+ {
+  "key": "de0dd1ad5a779f5a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سعر",
+  "sent": "سعر"
+ },
+ {
+  "key": "c65d8efc2d050a1e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ميتين",
+  "sent": "ميتين"
+ },
+ {
+  "key": "3fd3d8ea51d5e023",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أربعمية",
+  "sent": "أربعميِهْ"
+ },
+ {
+  "key": "eeca9f9025d649a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خمسمية",
+  "sent": "خمسميِهْ"
+ },
+ {
+  "key": "a201b5d7ba68e690",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قدّيش السعر؟",
+  "sent": "أدّيش السعر؟"
+ },
+ {
+  "key": "9c30aa0d1b41c660",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كم كرسي في؟",
+  "sent": "كم كرسي في؟"
+ },
+ {
+  "key": "5943bfc3e55d2c6e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كم طاولة في؟",
+  "sent": "كم طاولِهْ في؟"
+ },
+ {
+  "key": "e6a02dcb3d5a5955",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السعر ميتين شيكل",
+  "sent": "السعر ميتين شيكل"
+ },
+ {
+  "key": "6985e25d60277746",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كم كرسي بدّك يا كريم؟",
+  "sent": "كم كرسي بِدَّك يا كريم؟"
+ },
+ {
+  "key": "45a7d7d3ddc22fba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التلفون أربعمية شيكل",
+  "sent": "التلفون أربعميِهْ شيكل"
+ },
+ {
+  "key": "94fcfd97583dd499",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكرسي خمسمية شيكل.",
+  "sent": "الكرسي خمسميِهْ شيكل."
+ },
+ {
+  "key": "e336ef9515118255",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خمسمية؟ غالي!",
+  "sent": "خمسميِهْ؟ غالي!"
+ },
+ {
+  "key": "a8f378a7433eed50",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش غالي! كم كرسي بدّك؟",
+  "sent": "لأ، مش غالي! كم كرسي بِدَّك؟"
+ },
+ {
+  "key": "06f491271a3fc256",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، مش غالي! كم كرسي بدِّك؟",
+  "sent": "لأ، مش غالي! كم كرسي بِدِّك؟"
+ },
+ {
+  "key": "1cf32d0bb8f212df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي اثنين، لو سمحت",
+  "sent": "بدّي اثنين، لو سمحت"
+ },
+ {
+  "key": "2c2fece7e2e073af",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كم شيكل عندَك؟",
+  "sent": "كم شيكل عندَك؟"
+ },
+ {
+  "key": "34e89ae61805e760",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كم شيكل عندِك؟",
+  "sent": "كم شيكل عندِك؟"
+ },
+ {
+  "key": "892695d6f5f43e37",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي ميتين شيكل",
+  "sent": "عندي ميتين شيكل"
+ },
+ {
+  "key": "f2267708a5743f7c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ميتين شيكل",
+  "sent": "ميتين شيكل"
+ },
+ {
+  "key": "8c937548229371d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألف",
+  "sent": "ألف"
+ },
+ {
+  "key": "b082dc56ba96c252",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألفين",
+  "sent": "ألفين"
+ },
+ {
+  "key": "86f56e1b6fd11f57",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مليون",
+  "sent": "مليون"
+ },
+ {
+  "key": "8489c98c1c9d57a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكرسي سبعمية شيكل",
+  "sent": "الكرسي سبعميِهْ شيكل"
+ },
+ {
+  "key": "b87ba975d8256473",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مليون شيكل",
+  "sent": "مليون شيكل"
+ },
+ {
+  "key": "088cf5866dd88e3b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي ألف وخمسمية شيكل",
+  "sent": "عندي ألف وخمسميِهْ شيكل"
+ },
+ {
+  "key": "e0b91e83607a8475",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التلفون ألفين شيكل.",
+  "sent": "التلفون ألفين شيكل."
+ },
+ {
+  "key": "4d0b24181c40953c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألفين؟! غالي كتير!",
+  "sent": "ألفين؟! غالي كتير!"
+ },
+ {
+  "key": "80502ee5f104236b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ! عندي تسعمية شيكل بس.",
+  "sent": "لأ! عندي تسعميِهْ شيكل بس."
+ },
+ {
+  "key": "5ac1b6895f764e48",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مليون شيكل؟ غالي!",
+  "sent": "مليون شيكل؟ غالي!"
+ },
+ {
+  "key": "a7bbf7cb6f104880",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قدّيش التلفون؟",
+  "sent": "أدّيش التلفون؟"
+ },
+ {
+  "key": "6a5f0fab23a3a7da",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "التلفون ألف شيكل",
+  "sent": "التلفون ألف شيكل"
+ },
+ {
+  "key": "7ea16ac0f7088417",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ألف شيكل",
+  "sent": "ألف شيكل"
+ }
+]

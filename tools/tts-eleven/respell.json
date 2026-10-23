@@ -452,5 +452,47 @@
   "send": "بوسْطَة",
   "note": "post office; Ben marked the plain take (u05 catch-up, 2026-10-24), cause not named.",
   "heard": false
+ },
+ {
+  "ar": "ثلثمية",
+  "heTranslit": "תֻלְתְמִיֶּה",
+  "send": "ثُلُثْمِيِّهْ",
+  "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "خمسمية",
+  "heTranslit": "ח'ַמְסְמִיֶּה",
+  "send": "خَمِسْمِيِّهْ",
+  "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "ستّمية",
+  "heTranslit": "סִתְּמִיֶּה",
+  "send": "سِتّْمِيِّهْ",
+  "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "سبعمية",
+  "heTranslit": "סַבַעְמִיֶּה",
+  "send": "سَبَعْمِيِّهْ",
+  "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "ثمنمية",
+  "heTranslit": "תְמַנְמִיֶּה",
+  "send": "ثْمَنْمِيِّهْ",
+  "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "تسعمية",
+  "heTranslit": "תִסְעַמִיֶּה",
+  "send": "تِسَعْمِيِّهْ",
+  "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24).",
+  "heard": false
  }
 ]
