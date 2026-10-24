@@ -6,6 +6,9 @@ vi.mock('expo-sqlite', async () => (await import('../testing/fakeExpoSqlite')).f
 vi.mock('drizzle-orm/expo-sqlite', () => import('drizzle-orm/expo-sqlite/driver'));
 
 import { course } from '../content';
+
+/** Unit 1's lessons in path order (its catch-up lesson included, ADR 0023). */
+const U1 = course.units.find((u) => u.id === 'u01')!.lessonsData.map((l) => l.id);
 import { idN } from '../testing/eventLogContract';
 import { loadNextIndex, writeTestOut } from '../persist';
 import { FakeServer } from '../testing/fakeServer';
@@ -50,14 +53,14 @@ describe.each(pairs)('test-out and sync: %s', (_name, makePair) => {
     await A.play(lessonTarget(0), played(0), at(5, 8));
     await A.play(lessonTarget(1), played(1), at(5, 9));
     const written = await testOut(A, 'unittest', testResult(0.9), at(6, 9));
-    expect(written.completedLessons).toBe(3);
+    expect(written.completedLessons).toBe(U1.length - 2);
 
     expect((await A.sync(server, at(6, 10))).status).toBe('ok');
     expect((await B.sync(server, at(6, 11))).status).toBe('ok');
 
     const a = await snapshot(A.repo);
     const b = await snapshot(B.repo);
-    expect(b.completedSteps.map(([id]) => id)).toEqual(['lesson:u01.l1', 'lesson:u01.l2', 'lesson:u01.l3', 'lesson:u01.l4', 'lesson:u01.l5']);
+    expect(b.completedSteps.map(([id]) => id)).toEqual(U1.map((id) => `lesson:${id}`));
     expect(b.completedSteps).toEqual(a.completedSteps);
     expect(b.cards).toEqual(a.cards);
     expect(b.totalXp).toBe(a.totalXp);
@@ -70,7 +73,7 @@ describe.each(pairs)('test-out and sync: %s', (_name, makePair) => {
     expect(b.cards).toEqual(log.cards);
     expect(b.completedSteps).toEqual(log.completedSteps);
     expect(await loadNextIndex(B.repo, steps)).toBe(await loadNextIndex(A.repo, steps));
-    expect(await loadNextIndex(B.repo, steps)).toBe(5); // the checkpoint of unit 1
+    expect(await loadNextIndex(B.repo, steps)).toBe(steps.findIndex((s) => s.kind === 'checkpoint' && s.unitId === 'u01')); // the checkpoint of unit 1
     for (const id of itemsOf(lessonId(4))) expect(b.cards[id]).toBeDefined(); // a lesson nobody played has its cards
   });
 
@@ -85,7 +88,7 @@ describe.each(pairs)('test-out and sync: %s', (_name, makePair) => {
     const b = await snapshot(B.repo);
     expect(b.completedSteps.map(([id]) => id)).toContain('checkpoint:u01');
     expect(b).toEqual(await snapshot(A.repo));
-    expect(await loadNextIndex(B.repo, steps)).toBe(6);
+    expect(await loadNextIndex(B.repo, steps)).toBe(steps.findIndex((s) => s.kind === 'checkpoint' && s.unitId === 'u01') + 1);
   });
 
   it('a failed try travels too, and changes no step on the other device', async () => {
@@ -119,7 +122,7 @@ describe.each(pairs)('test-out and sync: %s', (_name, makePair) => {
     const log = derived(await A.repo.listEvents());
     expect(a.cards).toEqual(log.cards);
     expect(a.completedSteps).toEqual(log.completedSteps);
-    expect(a.completedSteps.map(([id]) => id)).toEqual(['lesson:u01.l1', 'lesson:u01.l2', 'lesson:u01.l3', 'lesson:u01.l4', 'lesson:u01.l5']);
+    expect(a.completedSteps.map(([id]) => id)).toEqual(U1.map((id) => `lesson:${id}`));
     expect(a.totalXp).toBe(log.totalXp);
     expect(a.streak).toEqual(log.streak);
   });

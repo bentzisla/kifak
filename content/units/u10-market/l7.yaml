@@ -1,0 +1,180 @@
+# Catch-up lesson (ADR 0023): supermarket, fruit and vegetables.
+# TODO(native): في سوبرماركت قريب من هون؟ — natural, or في سوبرماركت هون قريب؟
+# TODO(native): الخضرة في السوق أرخص — "vegetables are cheaper at the market": natural?
+id: u10.l7
+type: intro
+titleHe: "פירות וירקות"
+newItems:
+- w.supermarket
+- w.khudra
+- w.fawake
+- w.burtaan
+- w.tult
+- c.btbee3
+reviewItems:
+- f.biddi_X
+- f.fi_X
+- c.areeb_min
+- w.areeb
+- w.baaeed
+- w.hon
+- w.soo
+- w.arkhas
+- f.aateeni_X
+- w.keelo
+- w.jibne
+- w.zaaki
+- w.kteer
+- c.tfaddal
+- c.law_samaht
+- w.shi
+- w.kaman
+- w.tuffah
+- w.moz
+- w.lemoon
+exercises:
+- kind: intro_card
+  item: w.supermarket
+- kind: intro_card
+  item: w.khudra
+- kind: intro_card
+  item: w.fawake
+- kind: intro_card
+  item: w.burtaan
+- kind: intro_card
+  item: w.tult
+- kind: intro_card
+  item: c.btbee3
+- kind: tip_card
+  titleHe: ירקות ופירות, בלי ספירה
+  bodyHe: |-
+    {ar:خضرة} (ירקות) ו-{ar:فواكه} (פירות) הן מילים כלליות.
+    {ar:بدّي خضرة وفواكه} (אני רוצה ירקות ופירות).
+    {ar:سوبرماركت} כמו בעברית.
+  examples:
+  - ar: بدّي خضرة وفواكه
+    heTranslit: בִּדִּי ח'ֻצְ'רַה וּפַוַאכֶּה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: سوبرماركت
+      heTranslit: סוּבֶּרְמַארְכֶּת
+    he: סופרמרקט
+  - ar:
+      ar: خضرة
+      heTranslit: ח'ֻצְ'רַה
+    he: ירקות
+  - ar:
+      ar: فواكه
+      heTranslit: פַוַאכֶּה
+    he: פירות
+  - ar:
+      ar: برتقان
+      heTranslit: בֻּרְתְאַאן
+    he: תפוזים
+  - ar:
+      ar: تلت
+      heTranslit: תֻלְת
+    he: שליש
+- kind: listen_select
+  prompt: w.burtaan
+  options:
+  - תפוחים
+  - בננות
+  - תפוזים
+  - לימון
+  answer: 2
+- kind: tile_build
+  promptHe: יש סופרמרקט קרוב לכאן?
+  answer:
+    ar: في سوبرماركت قريب من هون؟
+    heTranslit: פִי סוּבֶּרְמַארְכֶּת אַרִיבּ מִן הוֹן?
+  distractors:
+  - بعيد
+  - خضرة
+  - فواكه
+- kind: tile_build
+  promptHe: "{תן|תני} לי שליש קילו גבינה"
+  answer:
+    ar: أعطيني تلت كيلو جبنة
+    heTranslit: אַעְטִינִי תֻלְת כִּילוֹ ג'ִבְּנֶה
+  distractors:
+  - نص
+  - برتقان
+  - خضرة
+- kind: dialogue
+  lines:
+  - speaker: user
+    userTask: tile_build
+    hintHe: "{שאל|שאלי} את אבו סמיר אם הוא מוכר תפוזים"
+    text:
+      ar: بتبيع برتقان؟
+      heTranslit: בִּתְבִּיע בֻּרְתְאַאן?
+    distractors:
+    - تفاح
+    - موز
+    - فواكه
+  - speaker: abu_samir
+    text:
+      ar: آه! تفضّل، البرتقان زاكي كتير. / آه! تفضّلي، البرتقان زاكي كتير.
+      heTranslit: אַהּ! תְפַצַּ'ל, אִלְבֻּרְתְאַאן זַאכִּי כְּתִיר. / אַהּ! תְפַצַּ'לִי, אִלְבֻּרְתְאַאן זַאכִּי כְּתִיר.
+      byGender:
+        m:
+          ar: آه! تفضّل، البرتقان زاكي كتير.
+          heTranslit: אַהּ! תְפַצַּ'ל, אִלְבֻּרְתְאַאן זַאכִּי כְּתִיר.
+        f:
+          ar: آه! تفضّلي، البرتقان زاكي كتير.
+          heTranslit: אַהּ! תְפַצַּ'לִי, אִלְבֻּרְתְאַאן זַאכִּי כְּתִיר.
+  - speaker: user
+    userTask: say
+    hintHe: 'תן לי קילו תפוזים, בבקשה.'
+    text:
+      ar: أعطيني كيلو برتقان، لو سمحت.
+      heTranslit: אַעְטִינִי כִּילוֹ בֻּרְתְאַאן, לַו סַמַחְתּ.
+    alsoAccept:
+    - ar: أعطيني كيلو برتقان.
+      heTranslit: אַעְטִינִי כִּילוֹ בֻּרְתְאַאן.
+  - speaker: abu_samir
+    text:
+      ar: تفضّل. بدّك شي كمان؟ / تفضّلي. بدِّك شي كمان؟
+      heTranslit: תְפַצַּ'ל. בִּדַּכּ שִי כַּמַאן? / תְפַצַּ'לִי. בִּדִּכּ שִי כַּמַאן?
+      byGender:
+        m:
+          ar: تفضّل. بدّك شي كمان؟
+          heTranslit: תְפַצַּ'ל. בִּדַּכּ שִי כַּמַאן?
+        f:
+          ar: تفضّلي. بدِّك شي كمان؟
+          heTranslit: תְפַצַּ'לִי. בִּדִּכּ שִי כַּמַאן?
+  - speaker: user
+    userTask: speak
+    hintHe: "{בקש|בקשי} גם ירקות"
+    text:
+      ar: آه، بدّي خضرة كمان.
+      heTranslit: אַהּ, בִּדִּי ח'ֻצְ'רַה כַּמַאן.
+- kind: say_he_to_ar
+  promptHe: אני רוצה ירקות ופירות
+  target:
+    ar: بدّي خضرة وفواكه
+    heTranslit: בִּדִּי ח'ֻצְ'רַה וּפַוַאכֶּה
+- kind: listen_type
+  audio:
+    ar: الخضرة في السوق أرخص
+    heTranslit: אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
+  answers:
+  - الخضرة في السوق أرخص
+  answersTranslit:
+  - אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
+- kind: say_he_to_ar
+  promptHe: "אתה מוכר תפוזים? (לאבו סמיר)"
+  target:
+    ar: بتبيع برتقان؟
+    heTranslit: בִּתְבִּיע בֻּרְתְאַאן?
+- kind: type_ar
+  promptHe: תפוזים
+  answers:
+  - برتقان
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: הסופרמרקט רחוק"
+  target:
+    ar: السوبرماركت بعيد
+    heTranslit: אִסּוּבֶּרְמַארְכֶּת בַּעִיד

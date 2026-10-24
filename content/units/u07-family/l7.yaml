@@ -1,0 +1,179 @@
+# Catch-up lesson (ADR 0023): husband / wife, friend, cousin, grandson, age.
+# TODO(native): ابن عمّي is the paternal cousin only (maternal: ابن خالي, not taught yet); the tip card says so.
+# TODO(native): هاد حفيدي، ابن ابني ("my grandson, my son's son"): natural?
+id: u07.l7
+type: intro
+titleHe: "קרובים, חברים וגיל"
+newItems:
+  - w.jozi
+  - w.marti
+  - w.sahbi
+  - c.ibn_3ammi
+  - w.hafeed
+  - c.addesh_3umrak
+  - f.3umri_X
+reviewItems:
+  - w.hada
+  - w.hay
+  - w.hadol
+  - w.hadak
+  - w.wlad
+  - w.ibni
+  - w.mitjawwiz
+  - w.zghir
+  - c.mashallah
+  - f.endi_X
+  - w.addesh
+  - w.ishreen
+  - w.ashra
+  - w.talaate
+  - w.inta
+exercises:
+  - kind: intro_card
+    item: w.jozi
+  - kind: intro_card
+    item: w.marti
+  - kind: tip_card
+    titleHe: "בעלי, אשתי"
+    bodyHe: "אישה אומרת {ar:جوزي} (בעלי), וגבר אומר {ar:مرتي} (אשתי). {ar:مرتي} באה מ-{ar:مرة} (אישה): לפני הסיומת ה-{ar:ة} נשמעת {ar:ت}."
+    examples:
+      - ar: هاد جوزي
+        heTranslit: הַאד ג'וֹזִי
+      - ar: هاي مرتي
+        heTranslit: הַאי מַרְתִי
+  - kind: listen_select
+    prompt:
+      ar: هاي مرتي
+      heTranslit: הַאי מַרְתִי
+    options:
+      - זאת אשתי
+      - זה בעלי
+      - זאת אחותי
+      - זאת סבתא שלי
+    answer: 0
+  - kind: intro_card
+    item: w.sahbi
+  - kind: intro_card
+    item: c.ibn_3ammi
+  - kind: tile_build
+    promptHe: זה בעלי ואלה הילדים שלי
+    answer:
+      ar: هاد جوزي وهدول ولادي
+      heTranslit: הַאד ג'וֹזִי וּהַדוֹל וְלַאדִי
+    distractors:
+      - مرتي
+      - هداك
+      - ولد
+  - kind: tile_build
+    promptHe: כרים הוא בן הדוד שלי
+    answer:
+      ar: كريم ابن عمّي
+      heTranslit: כַּרִים אִבְּן עַמִּי
+    distractors:
+      - صاحبي
+      - أخوي
+      - جوزي
+    explainHe: "{ar:عمّ} הוא הדוד מצד אבא, ולכן {ar:ابن عمّي} הוא בן הדוד מצד אבא."
+  - kind: intro_card
+    item: w.hafeed
+  - kind: say_he_to_ar
+    promptHe: זאת אשתי
+    target:
+      ar: هاي مرتي
+      heTranslit: הַאי מַרְתִי
+  - kind: listen_type
+    audio:
+      ar: عندي حفيد زغير
+      heTranslit: עִנְדִי חַפִיד זְע'ִיר
+    answers:
+      - عندي حفيد زغير
+    answersTranslit:
+      - עִנְדִי חַפִיד זְע'ִיר
+      - ענדי חפיד זע'יר
+  - kind: intro_card
+    item: c.addesh_3umrak
+  - kind: intro_card
+    item: f.3umri_X
+  - kind: tile_build
+    promptHe: "אני {בן|בת} עשרים"
+    answer:
+      ar: عمري عشرين
+      heTranslit: עֻמְרִי עִשְׁרִין
+    distractors:
+      - عمرَك
+      - عشرة
+      - ثلاثة
+    explainHe: "בערבית אומרים \"הגיל שלי עשרים\": {ar:عمري} = הגיל שלי, ואותו משפט לגבר ולאישה."
+  - kind: say_he_to_ar
+    promptHe: זה החבר שלי כרים
+    target:
+      ar: هاد صاحبي كريم
+      heTranslit: הַאד צַאחְבִּי כַּרִים
+  - kind: speak_respond
+    promptHe: "שואלים בן כמה {אתה|את}. {ענה|עני}: עשרים."
+    questionAudio:
+      ar: قدّيش عمرَك؟ / قدّيش عمرِك؟
+      heTranslit: אַדֵּיש עֻמְרַכּ? / אַדֵּיש עֻמְרִכּ?
+      byGender:
+        m:
+          ar: قدّيش عمرَك؟
+          heTranslit: אַדֵּיש עֻמְרַכּ?
+        f:
+          ar: قدّيش عمرِك؟
+          heTranslit: אַדֵּיש עֻמְרִכּ?
+    expected:
+      - ar: عمري عشرين
+        heTranslit: עֻמְרִי עִשְׁרִין
+  - kind: dialogue
+    lines:
+      - speaker: abu_samir
+        text:
+          ar: إنتَ متجوّز؟ / إنتِ متجوّزة؟
+          heTranslit: אִנְתֶה מִתְג'ַוֵּז? / אִנְתִ מִתְג'ַוְּזֶה?
+          byGender:
+            m:
+              ar: إنتَ متجوّز؟
+              heTranslit: אִנְתֶה מִתְג'ַוֵּז?
+            f:
+              ar: إنتِ متجوّزة؟
+              heTranslit: אִנְתִ מִתְג'ַוְּזֶה?
+      - speaker: user
+        text:
+          ar: آه، هاي مرتي. / آه، هاد جوزي.
+          heTranslit: אַהּ, הַאי מַרְתִי. / אַהּ, הַאד ג'וֹזִי.
+          byGender:
+            m:
+              ar: آه، هاي مرتي.
+              heTranslit: אַהּ, הַאי מַרְתִי.
+            f:
+              ar: آه، هاد جوزي.
+              heTranslit: אַהּ, הַאד ג'וֹזִי.
+        userTask: speak
+        hintHe: '{ענה|עני} שכן, ו{הצג|הציגי} את {אשתך|בעלך}'
+      - speaker: abu_samir
+        text:
+          ar: ما شاء الله! قدّيش عمرَك؟ / ما شاء الله! قدّيش عمرِك؟
+          heTranslit: מַאשַאלְלַה! אַדֵּיש עֻמְרַכּ? / מַאשַאלְלַה! אַדֵּיש עֻמְרִכּ?
+          byGender:
+            m:
+              ar: ما شاء الله! قدّيش عمرَك؟
+              heTranslit: מַאשַאלְלַה! אַדֵּיש עֻמְרַכּ?
+            f:
+              ar: ما شاء الله! قدّيش عمرِك؟
+              heTranslit: מַאשַאלְלַה! אַדֵּיש עֻמְרִכּ?
+      - speaker: user
+        text:
+          ar: عمري عشرين.
+          heTranslit: עֻמְרִי עִשְׁרִין.
+        userTask: say
+        hintHe: 'אני {בן|בת} עשרים.'
+      - speaker: abu_samir
+        text:
+          ar: وهاد حفيدي، ابن ابني.
+          heTranslit: וּהַאד חַפִידִי, אִבְּן אִבְּנִי.
+      - speaker: user
+        text:
+          ar: ما شاء الله!
+          heTranslit: מַאשַאלְלַה!
+        userTask: speak
+        hintHe: '{הגב|הגיבי} במחמאה'

@@ -340,3 +340,83 @@ items:
   tags:
   - u05
   reviewStatus: draft
+# ADR 0023 catch-up (u05.l6).
+- id: w.bein
+  kind: word
+  importance: 2
+  text:
+    ar: 'بين'
+    heTranslit: 'בֵּין'
+  he:
+  - 'בין'
+  pos: prep
+  audio: []
+  introducedIn: u05.l6
+  tags:
+  - u05
+  reviewStatus: draft
+# TODO(native): فوق as fōʔ (פוֹא); rural fōk.
+- id: w.foo
+  kind: word
+  importance: 2
+  text:
+    ar: 'فوق'
+    heTranslit: 'פוֹא'
+  he:
+  - 'מעל'
+  - 'למעלה'
+  pos: prep
+  audio: []
+  introducedIn: u05.l6
+  tags:
+  - u05
+  reviewStatus: draft
+# TODO(native): بالنصّ (bin-nuṣṣ) alone as "in the middle"; بنصّ الشارع for "in the middle of the street" is not taught here.
+- id: c.bin_nuss
+  kind: chunk
+  importance: 3
+  text:
+    ar: 'بالنصّ'
+    heTranslit: 'בִּנֻּצּ'
+  he:
+  - 'באמצע'
+  pos: phrase
+  audio: []
+  introducedIn: u05.l6
+  tags:
+  - u05
+  reviewStatus: draft
+# TODO(native): البوسطة for the post office (not the Lebanese "bus"); final -a after ط.
+- id: w.bosta
+  kind: word
+  importance: 4
+  text:
+    ar: 'بوسطة'
+    heTranslit: 'בּוֹסְטַה'
+  he:
+  - 'דואר'
+  - 'סניף דואר'
+  pos: noun
+  msaContrast:
+    ar: 'بريد'
+    note: "{ar:بريد} בשלטים ובכתב; בדיבור بوسطة"
+  audio: []
+  introducedIn: u05.l6
+  tags:
+  - u05
+  reviewStatus: draft
+- id: w.maktabe
+  kind: word
+  importance: 3
+  text:
+    ar: 'مكتبة'
+    heTranslit: 'מַכְּתַבֶּה'
+  he:
+  - 'ספרייה'
+  - 'חנות ספרים'
+  pos: noun
+  audio: []
+  introducedIn: u05.l6
+  tags:
+  - u05
+  reviewStatus: draft

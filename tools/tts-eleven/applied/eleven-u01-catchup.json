@@ -1,0 +1,92 @@
+[
+ {
+  "key": "50f6a8f7100eb90c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السلام عليكم",
+  "sent": "السلام عليكم"
+ },
+ {
+  "key": "74001c5011efe485",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وعليكم السلام",
+  "sent": "وعليكم السلام"
+ },
+ {
+  "key": "b7ac10b7175e60f9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السلام عليكم يا أبو سمير",
+  "sent": "السلام عليكم يا أبو سمير"
+ },
+ {
+  "key": "49ea7b417d62643f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وعليكم السلام، أهلا وسهلا",
+  "sent": "وعليكم السلام، أهلا وسهلا"
+ },
+ {
+  "key": "143538c815af079c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وعليكم السلام، كيفَك يا أبو سمير؟",
+  "sent": "وعليكم السلام، كيفَك يا أبو سمير؟"
+ },
+ {
+  "key": "a1da48d04904a777",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السلام عليكم!",
+  "sent": "السلام عليكم!"
+ },
+ {
+  "key": "e8b1f64b8f70444d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وعليكم السلام! أهلا وسهلا!",
+  "sent": "وعليكم السلام! أهلا وسهلا!"
+ },
+ {
+  "key": "7b9ad87c094ae23a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلا فيك. كيفَك يا أبو سمير؟",
+  "sent": "أهلا فيك. كيفَك يا أبو سمير؟"
+ },
+ {
+  "key": "2f66d3b36ca80605",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح، الحمد لله. وإنتَ؟",
+  "sent": "منيح، الحمد لله. وإنْتِهْ؟"
+ },
+ {
+  "key": "fc55f2c629e651c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح، الحمد لله. وإنتِ؟",
+  "sent": "منيح، الحمد لله. وإنتِ؟"
+ }
+]

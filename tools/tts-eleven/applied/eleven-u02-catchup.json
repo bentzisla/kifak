@@ -1,0 +1,236 @@
+[
+ {
+  "key": "d6d98d2b29fd4dc0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساكن",
+  "sent": "ساكن"
+ },
+ {
+  "key": "2d539cc11356805d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مدينة",
+  "sent": "مدينِهْ"
+ },
+ {
+  "key": "cb61abce4ba6daee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بلاد",
+  "sent": "بلاد"
+ },
+ {
+  "key": "16fe481313a75999",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكن بحيفا",
+  "sent": "أنا ساكن بحيفا"
+ },
+ {
+  "key": "ef7a2f7e995b00a8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حيفا مدينة، وعكّا كمان مدينة",
+  "sent": "حيفا مدينِهْ، وعكّا كمان مدينِهْ"
+ },
+ {
+  "key": "0210967bfb9a7a01",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من وين إنتَ بالبلاد؟",
+  "sent": "من وين إنْتِهْ بالبلاد؟"
+ },
+ {
+  "key": "d95505a0f7780d5a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! أنا كريم. وين ساكن؟",
+  "sent": "مرحبى! أنا كريم. وين ساكن؟"
+ },
+ {
+  "key": "1ba851a0f177512c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أنا ساكن بتل أبيب.",
+  "sent": "أهلين! أنا ساكن بتل أبيب."
+ },
+ {
+  "key": "7fefe82f69cf1647",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا ساكن بيافا.",
+  "sent": "وأنا ساكن بيافا."
+ },
+ {
+  "key": "ea65acb710527630",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتَ من يافا؟",
+  "sent": "إنْتِهْ من يافا؟"
+ },
+ {
+  "key": "5a511331fb68146e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، أنا من عكّا.",
+  "sent": "لأ، أنا من عكّا."
+ },
+ {
+  "key": "c25194b1965a71ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تشرّفنا يا كريم!",
+  "sent": "تشرّفنا يا كريم!"
+ },
+ {
+  "key": "e2fecd94628b2bca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعرّفت على سميرة بالناصرة",
+  "sent": "تعرّفت على سميرة بالناصرة"
+ },
+ {
+  "key": "5909a2b0370bb577",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين ساكن؟",
+  "sent": "وين ساكن؟"
+ },
+ {
+  "key": "d17eeeda62ce0390",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساكن بحيفا",
+  "sent": "ساكن بحيفا"
+ },
+ {
+  "key": "eb8984f802abe4d2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساكنة",
+  "sent": "ساكْنِهْ"
+ },
+ {
+  "key": "e3c94e3da0806016",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعرّفت على",
+  "sent": "تْعَرَّفْتْ على"
+ },
+ {
+  "key": "2a347b28c864aa88",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة بحيفا",
+  "sent": "أنا ساكْنِهْ بحيفا"
+ },
+ {
+  "key": "8eb722755f5e669b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة بعكّا",
+  "sent": "أنا ساكْنِهْ بعكّا"
+ },
+ {
+  "key": "ab08bf8ef1a25c69",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة بحيفا",
+  "sent": "أنا ساكْنِهْ بحيفا"
+ },
+ {
+  "key": "998ed09d51959845",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين ساكنة يا سميرة؟",
+  "sent": "وين ساكْنِهْ يا سميرة؟"
+ },
+ {
+  "key": "ce1bfd70c3a1e6aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعرّفت على كريم",
+  "sent": "تْعَرَّفْتْ على كريم"
+ },
+ {
+  "key": "1c1b799f6914a775",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! أنا كريم. وين ساكنة؟",
+  "sent": "مرحبى! أنا كريم. وين ساكْنِهْ؟"
+ },
+ {
+  "key": "857e714821d82974",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أنا ساكنة بتل أبيب.",
+  "sent": "أهلين! أنا ساكْنِهْ بتل أبيب."
+ },
+ {
+  "key": "2f3438d53a13430b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين ساكنة؟",
+  "sent": "وين ساكْنِهْ؟"
+ },
+ {
+  "key": "a618f2409884489a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساكنة بحيفا",
+  "sent": "ساكْنِهْ بحيفا"
+ }
+]

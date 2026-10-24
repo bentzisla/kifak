@@ -1,0 +1,158 @@
+# ADR 0023 catch-up lesson: بين, فوق, بالنصّ, بوسطة, مكتبة, using only u01-u05 items.
+# TODO(native): البوسطة / المكتبة with هناك and no adjective, to avoid the قريب / قريبة question of this unit.
+id: u05.l6
+type: intro
+titleHe: "בין, מעל ובאמצע"
+newItems:
+- w.bein
+- w.foo
+- w.bosta
+- w.maktabe
+- c.bin_nuss
+reviewItems:
+- w.ween
+- f.ween_X
+- w.hon
+- w.hunak
+- g.al_article
+- w.bank
+- w.matam
+- w.saydaliyye
+- w.bayt
+- w.hammam
+- c.ween_elhammam
+- c.law_samaht
+- w.shukran
+- w.kteer
+- c.el_afu
+- w.ya
+exercises:
+- kind: intro_card
+  item: w.bein
+- kind: intro_card
+  item: w.foo
+- kind: tip_card
+  titleHe: "בין שני מקומות"
+  bodyHe: "{ar:بين} בא לפני שני שמות שמחוברים ב-{ar:و}: {ar:بين البنك والمطعم} = בין הבנק למסעדה. {ar:فوق} בלי שם אחריו = למעלה: {ar:الحمّام فوق، مش هون} = השירותים למעלה, לא כאן."
+  examples:
+  - ar: بين البنك والمطعم
+    heTranslit: בֵּין אִלְבַּנְכּ וּאִלְמַטְעַם
+  - ar: الحمّام فوق، مش هون
+    heTranslit: אִלְחַמַּאם פוֹא, מִש הוֹן
+- kind: listen_select
+  prompt:
+    ar: البنك بين المطعم والصيدلية
+    heTranslit: אִלְבַּנְכּ בֵּין אִלְמַטְעַם וּאִצַּיְדַלִיֶּה
+  options:
+  - הבנק בין המסעדה לבית המרקחת
+  - הבנק מעל המסעדה
+  - המסעדה בין הבנק לבית המרקחת
+  - הבנק רחוק מבית המרקחת
+  answer: 0
+- kind: tile_build
+  explainHe: "{ar:فوق} בלי שם אחריו = למעלה."
+  promptHe: השירותים למעלה, לא כאן
+  answer:
+    ar: الحمّام فوق، مش هون
+    heTranslit: אִלְחַמַּאם פוֹא, מִש הוֹן
+  distractors:
+  - هناك
+  - بعيد
+  - يمين
+- kind: intro_card
+  item: w.bosta
+- kind: intro_card
+  item: w.maktabe
+- kind: intro_card
+  item: c.bin_nuss
+- kind: tile_build
+  promptHe: הספרייה מעל הבנק
+  answer:
+    ar: المكتبة فوق البنك
+    heTranslit: אִלְמַכְּתַבֶּה פוֹא אִלְבַּנְכּ
+  distractors:
+  - بين
+  - هناك
+  - البوسطة
+- kind: read_select
+  prompt:
+    ar: البوسطة بالنصّ، بين البنك والمكتبة
+    heTranslit: אִלְבּוֹסְטַה בִּנֻּצּ, בֵּין אִלְבַּנְכּ וּאִלְמַכְּתַבֶּה
+  options:
+  - הדואר באמצע, בין הבנק לספרייה
+  - הדואר מעל הבנק, ליד הספרייה
+  - הספרייה באמצע, בין הבנק לדואר
+  - הבנק באמצע, בין הדואר לספרייה
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: הספרייה למעלה, לא כאן
+  target:
+    ar: المكتبة فوق، مش هون
+    heTranslit: אִלְמַכְּתַבֶּה פוֹא, מִש הוֹן
+- kind: type_ar
+  promptHe: איך אומרים {b:דואר}?
+  answers:
+  - بوسطة
+  - البوسطة
+  answersTranslit:
+  - בּוֹסְטַה
+  - בוסטה
+  - אלבוסטה
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: لو سمحت، وين البوسطة؟
+      heTranslit: לַו סַמַחְתּ, וֵין אִלְבּוֹסְטַה?
+    userTask: say
+    hintHe: 'סליחה, איפה הדואר?'
+  - speaker: karim
+    text:
+      ar: البوسطة هناك، بين البنك والصيدلية.
+      heTranslit: אִלְבּוֹסְטַה הֻנַאכּ, בֵּין אִלְבַּנְכּ וּאִצַּיְדַלִיֶּה.
+  - speaker: user
+    text:
+      ar: والمكتبة؟
+      heTranslit: וּאִלְמַכְּתַבֶּה?
+    userTask: speak
+    hintHe: '{שאל|שאלי} את כרים: והספרייה?'
+  - speaker: karim
+    text:
+      ar: المكتبة فوق البوسطة.
+      heTranslit: אִלְמַכְּתַבֶּה פוֹא אִלְבּוֹסְטַה.
+  - speaker: user
+    text:
+      ar: شكرا كتير يا كريم!
+      heTranslit: שֻכְּרַן כְּתִיר יַא כַּרִים!
+    userTask: tile_build
+    hintHe: '{הודה|הודי} לכרים: תודה רבה, כרים'
+    distractors:
+    - العفو
+    - هون
+    - بس
+  - speaker: karim
+    text:
+      ar: العفو!
+      heTranslit: אִלְעַפוּ!
+- kind: say_he_to_ar
+  promptHe: הבית שלי באמצע
+  target:
+    ar: بيتي بالنصّ
+    heTranslit: בֵּיתִי בִּנֻּצּ
+- kind: speak_respond
+  explainHe: "אפשר לענות במשפט מלא או רק {ar:فوق البنك}."
+  questionAudio:
+    ar: وين المكتبة؟
+    heTranslit: וֵין אִלְמַכְּתַבֶּה?
+  expected:
+  - ar: المكتبة فوق البنك
+    heTranslit: אִלְמַכְּתַבֶּה פוֹא אִלְבַּנְכּ
+  - ar: فوق البنك
+    heTranslit: פוֹא אִלְבַּנְכּ
+  promptHe: כרים שואל איפה הספרייה. {ענה|עני} שהיא מעל הבנק.
+- kind: listen_type
+  audio:
+    ar: وين البوسطة؟
+    heTranslit: וֵין אִלְבּוֹסְטַה?
+  answers:
+  - وين البوسطة؟

@@ -512,3 +512,321 @@ items:
   tags:
   - u10
   reviewStatus: draft
+# Catch-up lessons (ADR 0023): u10.l7 (supermarket, fruit and vegetables), u10.l8 (buying and paying), u10.l9 (clothes and bags).
+# TODO(native): تلت كيلو — "a third of a kilo" said at the cheese / meat counter, or mostly ربع / نص كيلو only? tult (תֻלְת) with ث as t.
+# TODO(native): خضرة — xuḍra the everyday collective for "vegetables", or خضار (xuḍār)? Both accepted.
+# TODO(native): فواكه — fawāke (פַוַאכֶּה, final ه silent) as spoken, or fawākih?
+# TODO(native): برتقان — burtʔān (בֻּרְתְאַאן) with ق as א, the spoken form; برتقال accepted. Right?
+# TODO(native): بتبيع؟ — bitbīʕ (בִּתְבִּיע) "do you sell ___?" to a shopkeeper; natural, or عندك ___؟ is what people say?
+# TODO(native): باخد — bāxud (בַּאח'ֻד) "I'll take ___" at the counter; or باخُد / بوخد?
+# TODO(native): ببلاش — bbalāš (בִּבַּלַאש) "for free"; is مجّاني (majjāni) also everyday?
+# TODO(native): كندرة — kundara for "shoes" (a pair); or صبّاط / حذا? كندرة is one shoe or the pair?
+# TODO(native): قميص — ʔamīṣ: a (button) shirt; is it also any shirt / T-shirt, or بلوزة / تي شيرت?
+# TODO(native): احمل / احملي — ʔiḥmil "carry" (the bag); or is شيل / شيلي (šīl) what people say? Both heard.
+# TODO(native): جيب / جيبي — žīb "bring"; جيبلي ("bring me") is not taught yet.
+- id: w.supermarket
+  kind: word
+  importance: 3
+  text:
+    ar: سوبرماركت
+    heTranslit: סוּבֶּרְמַארְכֶּת
+  he:
+  - סופרמרקט
+  pos: noun
+  audio: []
+  introducedIn: u10.l7
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.khudra
+  kind: word
+  importance: 2
+  text:
+    ar: خضرة
+    heTranslit: ח'ֻצְ'רַה
+  he:
+  - ירקות
+  pos: noun
+  acceptedVariants:
+  - خضار
+  hearAlso:
+  - ar: خضار
+    heTranslit: ח'ֻצַ'אר
+    region: נשמע גם
+  audio: []
+  introducedIn: u10.l7
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.fawake
+  kind: word
+  importance: 2
+  text:
+    ar: فواكه
+    heTranslit: פַוַאכֶּה
+  he:
+  - פירות
+  pos: noun
+  msaContrast:
+    ar: فاكهة
+    note: ספרותי ליחיד; בדיבור فواكه
+  audio: []
+  introducedIn: u10.l7
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.burtaan
+  kind: word
+  importance: 3
+  text:
+    ar: برتقان
+    heTranslit: בֻּרְתְאַאן
+  he:
+  - תפוזים
+  pos: noun
+  acceptedVariants:
+  - برتقال
+  hearAlso:
+  - ar: برتقال
+    heTranslit: בֻּרְתֻאַאל
+    region: נשמע גם, וגם בכתב
+  audio: []
+  introducedIn: u10.l7
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.tult
+  kind: word
+  importance: 3
+  text:
+    ar: تلت
+    heTranslit: תֻלְת
+  he:
+  - שליש
+  pos: noun
+  msaContrast:
+    ar: ثُلث
+    note: ספרותי; בדיבור تلت עם ת
+  audio: []
+  introducedIn: u10.l7
+  tags:
+  - u10
+  reviewStatus: draft
+- id: c.btbee3
+  kind: chunk
+  importance: 3
+  text:
+    ar: بتبيع؟ / بتبيعي؟
+    heTranslit: בִּתְבִּיע? / בִּתְבִּיעִי?
+    byGender:
+      m:
+        ar: بتبيع؟
+        heTranslit: בִּתְבִּיע?
+      f:
+        ar: بتبيعي؟
+        heTranslit: בִּתְבִּיעִי?
+  he:
+  - אתה מוכר? / את מוכרת?
+  pos: phrase
+  audio: []
+  introducedIn: u10.l7
+  tags:
+  - u10
+  reviewStatus: draft
+- id: c.biddi_ashtri
+  kind: chunk
+  importance: 2
+  text:
+    ar: بدّي أشتري ___
+    heTranslit: בִּדִּי אַשְתְרִי ___
+  he:
+  - אני רוצה לקנות ___
+  pos: phrase
+  msaContrast:
+    ar: أريد أن أشتري
+    note: נשמע כמו תרגום
+  audio: []
+  introducedIn: u10.l8
+  tags:
+  - u10
+  reviewStatus: draft
+- id: c.baakhud
+  kind: chunk
+  importance: 2
+  text:
+    ar: باخد ___
+    heTranslit: בַּאח'ֻד ___
+  he:
+  - אקח ___
+  - אני לוקח ___
+  pos: phrase
+  msaContrast:
+    ar: آخذ
+    note: ספרותי; בדיבור باخد עם ד
+  audio: []
+  introducedIn: u10.l8
+  tags:
+  - u10
+  reviewStatus: draft
+- id: c.biddi_adfa3
+  kind: chunk
+  importance: 2
+  text:
+    ar: بدّي أدفع
+    heTranslit: בִּדִּי אַדְפַע
+  he:
+  - אני רוצה לשלם
+  pos: phrase
+  audio: []
+  introducedIn: u10.l8
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.kash
+  kind: word
+  importance: 3
+  text:
+    ar: كاش
+    heTranslit: כַּאש
+  he:
+  - מזומן
+  pos: noun
+  msaContrast:
+    ar: نقدًا
+    note: נשמע כמו טופס בבנק
+  audio: []
+  introducedIn: u10.l8
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.bbalash
+  kind: word
+  importance: 3
+  text:
+    ar: ببلاش
+    heTranslit: בִּבַּלַאש
+  he:
+  - בחינם
+  pos: adv
+  msaContrast:
+    ar: مجّانًا
+    note: ספרותי; בדיבור ببلاش
+  audio: []
+  introducedIn: u10.l8
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.awa3i
+  kind: word
+  importance: 2
+  text:
+    ar: أواعي
+    heTranslit: אַוַאעִי
+  he:
+  - בגדים
+  pos: noun
+  msaContrast:
+    ar: ملابس
+    note: ספרותי; בדיבור أواعي
+  audio: []
+  introducedIn: u10.l9
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.amees
+  kind: word
+  importance: 3
+  text:
+    ar: قميص
+    heTranslit: אַמִיצ
+  he:
+  - חולצה
+  pos: noun
+  audio: []
+  introducedIn: u10.l9
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.kundara
+  kind: word
+  importance: 3
+  text:
+    ar: كندرة
+    heTranslit: כֻּנְדַרַה
+  he:
+  - נעליים
+  pos: noun
+  msaContrast:
+    ar: حذاء
+    note: ספרותי; בדיבור كندرة
+  audio: []
+  introducedIn: u10.l9
+  tags:
+  - u10
+  reviewStatus: draft
+- id: w.shante
+  kind: word
+  importance: 2
+  text:
+    ar: شنطة
+    heTranslit: שַנְטַה
+  he:
+  - תיק
+  pos: noun
+  msaContrast:
+    ar: حقيبة
+    note: ספרותי; בדיבור شنطة
+  audio: []
+  introducedIn: u10.l9
+  tags:
+  - u10
+  reviewStatus: draft
+- id: c.jeeb
+  kind: chunk
+  importance: 2
+  text:
+    ar: جيب / جيبي
+    heTranslit: ג'ִיבּ / ג'ִיבִּי
+    byGender:
+      m:
+        ar: جيب
+        heTranslit: ג'ִיבּ
+      f:
+        ar: جيبي
+        heTranslit: ג'ִיבִּי
+  he:
+  - תביא / תביאי
+  pos: phrase
+  msaContrast:
+    ar: أحضِر
+    note: ספרותי; בדיבור جيب
+  audio: []
+  introducedIn: u10.l9
+  tags:
+  - u10
+  reviewStatus: draft
+- id: c.ihmil
+  kind: chunk
+  importance: 3
+  text:
+    ar: احمل / احملي
+    heTranslit: אִחְמִל / אִחְמְלִי
+    byGender:
+      m:
+        ar: احمل
+        heTranslit: אִחְמִל
+      f:
+        ar: احملي
+        heTranslit: אִחְמְלִי
+  he:
+  - תסחוב / תסחבי
+  pos: phrase
+  hearAlso:
+  - ar: شيل / شيلي
+    heTranslit: שִיל / שִילִי
+    region: נשמע הרבה, גם "להרים"
+  audio: []
+  introducedIn: u10.l9
+  tags:
+  - u10
+  reviewStatus: draft
