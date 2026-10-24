@@ -675,8 +675,7 @@
   "ar": "تلميذة",
   "heTranslit": "תִלְמִיזֶה",
   "send": "تِلْميزِهْ",
-  "note": "pupil (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "note": "pupil (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "مبرمج",
@@ -719,5 +718,23 @@
   "send": "بَصْحا",
   "note": "I wake up; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
   "heard": false
+ },
+ {
+  "ar": "وظيفة",
+  "heTranslit": "וַטִ'יפֶה",
+  "send": "وَضيفِهْ",
+  "note": "job / homework; ظ was said z; ض gives the ט' sound Ben approved (u12 catch-up, Ben 2026-10-24)."
+ },
+ {
+  "ar": "موظّفة",
+  "heTranslit": "מְוַטַּ'פֶה",
+  "send": "مْوَضّْفِهْ",
+  "note": "employee (f); ظ said z, ض approved (u12 catch-up, Ben 2026-10-24)."
+ },
+ {
+  "ar": "كورة",
+  "heTranslit": "כּוֹרַה",
+  "send": "كَوْرَة",
+  "note": "football; plain said kura; كَوْرَة approved inside a sentence (alone still open) (u12 catch-up, Ben 2026-10-24)."
  }
 ]
