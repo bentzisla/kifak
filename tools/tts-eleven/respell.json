@@ -508,5 +508,26 @@
   "send": "عَمّْتي",
   "note": "my aunt; a vowel crept in before ت (u07 catch-up, Ben 2026-10-24).",
   "heard": false
+ },
+ {
+  "ar": "كلمة",
+  "heTranslit": "כִּלְמֶה",
+  "send": "كِلْمِهْ",
+  "note": "word; كلمِهْ was misread (u08 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "جملة",
+  "heTranslit": "ג'ֻמְלֶה",
+  "send": "جُمْلِهْ",
+  "note": "sentence; misread, and a line with ___ got no imala (u08 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "أسألِك",
+  "heTranslit": "אַסְאַלִכּ",
+  "send": "أَسْأَلِك",
+  "note": "(that) I ask you (f); misread (u08 catch-up, Ben 2026-10-24).",
+  "heard": false
  }
 ]

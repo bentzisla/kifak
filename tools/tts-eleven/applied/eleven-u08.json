@@ -1,0 +1,317 @@
+[
+ {
+  "key": "e23bee7df310104c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كمان مرّة",
+  "sent": "كمان مرّة"
+ },
+ {
+  "key": "6aab6d8a582606a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أيّ",
+  "sent": "أيّ"
+ },
+ {
+  "key": "4cf1d22d0afc4cbf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشرحلي",
+  "sent": "اشرحلي"
+ },
+ {
+  "key": "4acd1dc9585db7d7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشرحيلي",
+  "sent": "اشرحيلي"
+ },
+ {
+  "key": "8d9272ca1d90a783",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو يعني هاي الكلمة؟",
+  "sent": "شو يعني هاي الكلمِهْ؟"
+ },
+ {
+  "key": "4a8b2b2893f20c34",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيف بقولو هاي الجملة بالعربي؟",
+  "sent": "كِيفْ بأولو هاي الجملِهْ بالعربي؟"
+ },
+ {
+  "key": "d91f403b91f9e5b9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت. كمان مرّة",
+  "sent": "ما فهمت. كمان مرّة"
+ },
+ {
+  "key": "c5526f075fc5d806",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سميرة، اشرحيلي هاي الكلمة",
+  "sent": "يا سميرة، اشرحيلي هاي الكلمِهْ"
+ },
+ {
+  "key": "76d4e7459ec9f089",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت الجملة",
+  "sent": "ما فهمت الجملِهْ"
+ },
+ {
+  "key": "5072c5bc8b402923",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا كريم، اشرحلي شو يعني هاي الكلمة",
+  "sent": "يا كريم، اشرحلي شو يعني هاي الكلمِهْ"
+ },
+ {
+  "key": "10ead187bd2e4bf8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سميرة، اشرحيلي هاي الكلمة.",
+  "sent": "يا سميرة، اشرحيلي هاي الكلمِهْ."
+ },
+ {
+  "key": "4260701f3f8e3d19",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين. شو يعني؟",
+  "sent": "أهلين. شو يعني؟"
+ },
+ {
+  "key": "74339768b6d11799",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين يعني مرحبا.",
+  "sent": "أهلين يعني مرحبى."
+ },
+ {
+  "key": "4f99428db80cd5b0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت. كمان مرّة، لو سمحتِ.",
+  "sent": "ما فهمت. كمان مرّة، لو سمحتِ."
+ },
+ {
+  "key": "e9ffbc390ba11f95",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت. كمان مرّة.",
+  "sent": "ما فهمت. كمان مرّة."
+ },
+ {
+  "key": "1e6cc26214060a20",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين، يعني مرحبا!",
+  "sent": "أهلين، يعني مرحبى!"
+ },
+ {
+  "key": "6afee81a0e90f6ca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سؤال",
+  "sent": "سؤال"
+ },
+ {
+  "key": "ba375a93e209df13",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أسألَك",
+  "sent": "بدّي أسألَك"
+ },
+ {
+  "key": "9f4b6cb36ec76dc1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جواب",
+  "sent": "جواب"
+ },
+ {
+  "key": "eee0fe44c1c21ade",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حدا",
+  "sent": "حدا"
+ },
+ {
+  "key": "a3384293e62c02df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي سؤال",
+  "sent": "عندي سؤال"
+ },
+ {
+  "key": "6a2509ea0582aefb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا كريم، بدّي أسألَك سؤال",
+  "sent": "يا كريم، بدّي أسألَك سؤال"
+ },
+ {
+  "key": "104e25466cd60bf9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو الجواب؟",
+  "sent": "شو الجواب؟"
+ },
+ {
+  "key": "a6f77fe4bfb3788b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في حدا هون؟",
+  "sent": "في حدا هون؟"
+ },
+ {
+  "key": "004b172b7a188352",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حدا عنده سؤال؟",
+  "sent": "حدا عنده سؤال؟"
+ },
+ {
+  "key": "e5de2b194fd0b5fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندَك سؤال؟",
+  "sent": "عندَك سؤال؟"
+ },
+ {
+  "key": "aa24b0b838cfd544",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندِك سؤال؟",
+  "sent": "عندِك سؤال؟"
+ },
+ {
+  "key": "b60305aa8073e0f7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي سؤال",
+  "sent": "آه، عندي سؤال"
+ },
+ {
+  "key": "3e36e4306e9b70d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي سؤال",
+  "sent": "لأ، ما عندي سؤال"
+ },
+ {
+  "key": "aae3ec704641954b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سميرة، بدّي أسألِك سؤال.",
+  "sent": "يا سميرة، بدّي أسألِك سؤال."
+ },
+ {
+  "key": "6c899e5cfb0a2f1b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل!",
+  "sent": "تفضّل!"
+ },
+ {
+  "key": "fba830111311e8d2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في حدا هون من حيفا؟",
+  "sent": "في حدا هون من حيفا؟"
+ },
+ {
+  "key": "be8a621fe4372f51",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت. كمان مرّة، لو سمحت.",
+  "sent": "ما فهمت. كمان مرّة، لو سمحت."
+ },
+ {
+  "key": "dbed647376efcf83",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما فهمت. كمان مرّة، لو سمحتِ.",
+  "sent": "ما فهمت. كمان مرّة، لو سمحتِ."
+ },
+ {
+  "key": "4a78e3730e0f76f4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه! كريم من حيفا.",
+  "sent": "آه! كريم من حيفا."
+ }
+]
