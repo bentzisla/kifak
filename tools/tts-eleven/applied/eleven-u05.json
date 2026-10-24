@@ -151,5 +151,23 @@
   "take": "t0",
   "ar": "فوق البنك",
   "sent": "فوءْ البنك"
+ },
+ {
+  "key": "4ef2863dce02f602",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الحمّام فوق، مش هون",
+  "sent": "الحمّام فوءْ، مش هون"
+ },
+ {
+  "key": "e5baa949626cfe24",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "المكتبة فوق، مش هون",
+  "sent": "المكتبِهْ فوءْ، مش هون"
  }
 ]
