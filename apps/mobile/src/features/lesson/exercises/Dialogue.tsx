@@ -12,7 +12,7 @@ import { AudioButton } from '../components/AudioButton';
 import { ChoiceList } from '../components/ChoiceList';
 import { GlossableHebrew } from '../components/WordGloss';
 import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../components/layout';
-import { BarSlotLink } from '../components/BottomBar';
+import { BarSlotLink, TopSlot } from '../components/BottomBar';
 import { RecallFlow, SpeakFlow } from '../components/SpeakFlow';
 import { selfOkAnswer, sttAnswer } from '../components/speakRetry';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
@@ -239,7 +239,10 @@ export function Dialogue({
 
   return (
     <View style={styles.wrap}>
-      <ChatHeader cast={cast} title={title} status={status} counter={counter} />
+      {/* Pinned above the scrolling chat, so the line count stays in view (Ben's report 2026-10-24). */}
+      <TopSlot>
+        <ChatHeader cast={cast} title={title} status={status} counter={counter} />
+      </TopSlot>
       <View style={styles.chat}>
         {lines.slice(0, shownCount).map((l, i) => {
           const mine = l.speaker === 'user';
