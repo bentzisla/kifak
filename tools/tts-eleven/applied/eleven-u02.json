@@ -133,5 +133,104 @@
   "take": "t0",
   "ar": "ساكن بحيفا",
   "sent": "ساكن بحيفا"
+ },
+ {
+  "key": "eb8984f802abe4d2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساكنة",
+  "sent": "ساكْنِهْ"
+ },
+ {
+  "key": "e3c94e3da0806016",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعرّفت على",
+  "sent": "تْعَرَّفْتْ على"
+ },
+ {
+  "key": "2a347b28c864aa88",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة بحيفا",
+  "sent": "أنا ساكْنِهْ بحيفا"
+ },
+ {
+  "key": "8eb722755f5e669b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة بعكّا",
+  "sent": "أنا ساكْنِهْ بعكّا"
+ },
+ {
+  "key": "ab08bf8ef1a25c69",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة بحيفا",
+  "sent": "أنا ساكْنِهْ بحيفا"
+ },
+ {
+  "key": "998ed09d51959845",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين ساكنة يا سميرة؟",
+  "sent": "وين ساكْنِهْ يا سميرة؟"
+ },
+ {
+  "key": "ce1bfd70c3a1e6aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعرّفت على كريم",
+  "sent": "تْعَرَّفْتْ على كريم"
+ },
+ {
+  "key": "1c1b799f6914a775",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! أنا كريم. وين ساكنة؟",
+  "sent": "مرحبى! أنا كريم. وين ساكْنِهْ؟"
+ },
+ {
+  "key": "857e714821d82974",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أنا ساكنة بتل أبيب.",
+  "sent": "أهلين! أنا ساكْنِهْ بتل أبيب."
+ },
+ {
+  "key": "2f3438d53a13430b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين ساكنة؟",
+  "sent": "وين ساكْنِهْ؟"
+ },
+ {
+  "key": "a618f2409884489a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساكنة بحيفا",
+  "sent": "ساكْنِهْ بحيفا"
  }
 ]
