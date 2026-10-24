@@ -12,6 +12,9 @@ import {
   listSql,
   parseReportRef,
   parseWranglerResult,
+  screenshotBytes,
+  screenshotFileName,
+  screenshotSql,
   type ReportRow,
 } from "../scripts/reportsLib.mjs";
 import { unique, uuidv7 } from "./helpers";
@@ -67,8 +70,9 @@ describe("databaseNameFrom", () => {
 
 describe("listSql", () => {
   it("selects the unhandled reports newest first, or all of them", () => {
-    expect(listSql()).toBe(`SELECT ${COLUMNS.join(", ")} FROM problem_reports WHERE handled_at IS NULL ORDER BY created_at DESC LIMIT ${DEFAULT_LIMIT}`);
-    expect(listSql({ all: true, limit: 5 })).toBe(`SELECT ${COLUMNS.join(", ")} FROM problem_reports ORDER BY created_at DESC LIMIT 5`);
+    const has = "EXISTS (SELECT 1 FROM problem_report_screenshots s WHERE s.user_id = problem_reports.user_id AND s.report_id = problem_reports.id) AS has_screenshot";
+    expect(listSql()).toBe(`SELECT ${COLUMNS.join(", ")}, ${has} FROM problem_reports WHERE handled_at IS NULL ORDER BY created_at DESC LIMIT ${DEFAULT_LIMIT}`);
+    expect(listSql({ all: true, limit: 5 })).toBe(`SELECT ${COLUMNS.join(", ")}, ${has} FROM problem_reports ORDER BY created_at DESC LIMIT 5`);
   });
 
   it("refuses a limit that is not a plain integer, so nothing but a number reaches the SQL", () => {
@@ -88,7 +92,13 @@ describe("listSql", () => {
 
     const unhandled = (await env.DB.prepare(listSql()).all<ReportRow>()).results.filter((r) => r.user_id === user);
     expect(unhandled.map((r) => r.id)).toEqual([open[1], open[0]]); // newest first
-    expect(Object.keys(unhandled[0]!)).toEqual([...COLUMNS]);
+    expect(Object.keys(unhandled[0]!)).toEqual([...COLUMNS, "has_screenshot"]);
+    expect(unhandled.map((r) => r.has_screenshot)).toEqual([0, 0]);
+    // A screenshot of the older one (ADR 0011 §4a) shows as has_screenshot 1, and only on that report.
+    await env.DB.prepare("INSERT INTO problem_report_screenshots (user_id, report_id, bytes, created_at, jpeg) VALUES (?, ?, 4, 'x', x'FFD8FFD9')").bind(user, open[0]).run();
+    const withShot = (await env.DB.prepare(listSql()).all<ReportRow>()).results.filter((r) => r.user_id === user);
+    expect(withShot.map((r) => r.has_screenshot)).toEqual([0, 1]);
+    expect(formatMarkdown(withShot)).toContain(`  - screenshot: yes (\`reports shot ${user}:${open[0]}\`)`);
     const everything = (await env.DB.prepare(listSql({ all: true })).all<ReportRow>()).results.filter((r) => r.user_id === user);
     expect(everything.map((r) => r.id)).toEqual([done, open[1], open[0]]);
     expect(formatMarkdown(unhandled)).toContain(`id \`${user}:${open[1]}\``);
@@ -156,6 +166,39 @@ describe("handledAmongSql", () => {
   });
 });
 
+describe("screenshotSql, screenshotBytes and screenshotFileName", () => {
+  it("select one report's screenshot by user_id:id as hex, with the same reference check", () => {
+    expect(screenshotSql(`u1:${ID_1}`)).toBe(`SELECT bytes, hex(jpeg) AS hex FROM problem_report_screenshots WHERE user_id = 'u1' AND report_id = '${ID_1}'`);
+    for (const bad of [ID_1, `u1:${ID_1}' OR '1'='1`, `u1' OR '1'='1:${ID_1}`, ""]) {
+      expect(() => screenshotSql(bad), bad).toThrow(/not a report/);
+      expect(() => screenshotFileName(bad), bad).toThrow(/not a report/);
+    }
+    expect(screenshotFileName(`u1:${ID_1}`)).toBe(`u1_${ID_1}.jpg`);
+  });
+
+  it("round-trip a JPEG through D1 byte for byte", async () => {
+    const user = unique("shot-user");
+    const id = uuidv7(Date.parse("2026-10-14T09:00:00Z"));
+    await env.DB.prepare("INSERT INTO users (id, email, display_name, created_at) VALUES (?, 'x@example.com', 'X', 'x')").bind(user).run();
+    await env.DB.prepare(
+      "INSERT INTO problem_reports (user_id, id, source, reason, reported_at, app_version, platform, created_at) VALUES (?, ?, 'screen', 'display', 'x', '1', 'web', 'x')",
+    ).bind(user, id).run();
+    const image = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0xff, 0xd9]);
+    await env.DB.prepare("INSERT INTO problem_report_screenshots (user_id, report_id, bytes, created_at, jpeg) VALUES (?, ?, ?, 'x', ?)").bind(user, id, image.byteLength, image.buffer).run();
+    const rows = (await env.DB.prepare(screenshotSql(`${user}:${id}`)).all()).results;
+    expect(rows).toHaveLength(1);
+    expect([...screenshotBytes(rows[0])]).toEqual([...image]);
+    expect((await env.DB.prepare(screenshotSql(`${user}:${ID_2}`)).all()).results).toEqual([]);
+  });
+
+  it("refuse a row that is not a whole JPEG of the stated length", () => {
+    expect([...screenshotBytes({ bytes: 4, hex: "ffd8ffd9" })]).toEqual([0xff, 0xd8, 0xff, 0xd9]);
+    for (const bad of [{ bytes: 4, hex: "89504e47" }, { bytes: 5, hex: "FFD8FFD9" }, { bytes: 2, hex: "FFD" }, { bytes: 4, hex: "FFD8FFZZ" }, { hex: 1 }, null]) {
+      expect(() => screenshotBytes(bad), JSON.stringify(bad)).toThrow();
+    }
+  });
+});
+
 describe("parseWranglerResult", () => {
   it("takes the rows and the change count of the first statement", () => {
     expect(parseWranglerResult(JSON.stringify([{ results: [{ id: ID_1 }], success: true, meta: { changes: 0 } }]))).toEqual({ rows: [{ id: ID_1 }], changes: 0 });
@@ -219,6 +262,12 @@ describe("groupReports and formatMarkdown", () => {
         "",
       ].join("\n"),
     );
+  });
+
+  it("shows a saved screenshot's path, or how to fetch one", () => {
+    expect(formatMarkdown([row({ has_screenshot: 1, screenshot_file: "C:/tmp/shots/u1_r.jpg" })])).toContain("  - screenshot: C:/tmp/shots/u1_r.jpg");
+    expect(formatMarkdown([row({ has_screenshot: 1 })])).toContain(`  - screenshot: yes (\`reports shot u1:${ID_1}\`)`);
+    expect(formatMarkdown([row({ has_screenshot: 0 })])).not.toContain("screenshot");
   });
 
   it("says so when there is nothing, and shows when a handled report was handled", () => {

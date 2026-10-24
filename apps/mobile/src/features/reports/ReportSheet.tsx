@@ -1,6 +1,7 @@
 import { PROBLEM_REPORT_LIMITS } from '@app/sync-protocol';
+import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
-import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, type LayoutChangeEvent } from 'react-native';
+import { BackHandler, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, TextInput, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText, Button, PillButton, SheetGrabber, space, surfaceShadow, elevation, useKeyboardHeight, useKeyboardInput, useTheme } from '@/ui';
@@ -10,13 +11,19 @@ import { copy } from './copy';
 import { plainHe } from './describe';
 import { keyboardLift } from './keyboard';
 import { appendToNote, copyableText } from './noteText';
+import type { ReportShot } from './shotPlan';
 import { rowFromRight } from '../lesson/components/layout';
 
 interface Props {
   target: ReportTarget;
+  /** The screen as it was when the sheet was opened (ADR 0011 §4a), or null: no screenshot row at all. */
+  shot: ReportShot | null;
   onClose: () => void;
-  onSend: (reason: string, note: string) => void;
+  /** `screenshot`: the base64 JPEG to send with the report, or null (none, switched off or removed). */
+  onSend: (reason: string, note: string, screenshot: string | null) => void;
 }
+
+const THUMB_HEIGHT = 72;
 
 /**
  * The problem report sheet (ADR 0011 §2 and §3): one reason, an optional note, what is sent, "שליחה" and "ביטול". The same
@@ -28,8 +35,12 @@ interface Props {
  * absolute sibling, and the buttons are pinned below the scroll area and above the bottom inset. The keyboard is
  * handled by hand (`keyboardLift`): the sheet is raised by what the window did not already give back, so neither the note
  * field nor the buttons end up under the keyboard.
+ *
+ * With a screenshot (ADR 0011 §4a) one compact row sits under the note: a thumbnail, "לצרף צילום מסך" with a switch (on by
+ * default) and a line that it goes only with this report. Tapping the thumbnail shows it large over the sheet, with
+ * "הסרת צילום המסך" (the row goes away and nothing is attached) and "חזרה לדיווח".
  */
-export function ReportSheet({ target, onClose, onSend }: Props) {
+export function ReportSheet({ target, shot: captured, onClose, onSend }: Props) {
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const insets = useSafeAreaInsets();
@@ -41,12 +52,21 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
   // What the learner can read here and copy into the note: the tip's text, or the exercise's prompt as the report sends it.
   const question = copyableText(target.facts);
   const scroll = useRef<ScrollView>(null);
+  const [shot, setShot] = useState<ReportShot | null>(captured);
+  const [attach, setAttach] = useState(true);
+  const [preview, setPreview] = useState(false);
+  const previewOpen = useRef(false);
+  previewOpen.current = preview && shot !== null;
+  const shotUri = shot ? `data:image/jpeg;base64,${shot.base64}` : null;
+  const sending = shot !== null && attach;
 
-  // Android back closes the sheet, not the lesson underneath (registered after the player's own listener, so it runs first).
+  // Android back closes the large screenshot first, then the sheet, never the lesson underneath (registered after the
+  // player's own listener, so it runs first).
   useEffect(() => {
     if (Platform.OS === 'web') return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      onClose();
+      if (previewOpen.current) setPreview(false);
+      else onClose();
       return true;
     });
     return () => sub.remove();
@@ -61,11 +81,24 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
   };
   const lift = keyboardLift({ keyboardHeight, baseHeight: heights.base, height: heights.now });
 
-  const sentLine = target.source === 'exercise' || target.facts ? copy.sentExercise : copy.sentScreen;
+  const aboutExercise = target.source === 'exercise' || target.facts !== undefined;
+  const sentLine = aboutExercise
+    ? sending
+      ? copy.sentExerciseShot
+      : copy.sentExercise
+    : sending
+      ? copy.sentScreenShot
+      : copy.sentScreen;
   const max = PROBLEM_REPORT_LIMITS.note;
 
   return (
-    <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>
+    <Modal
+      visible
+      transparent
+      animationType="fade"
+      statusBarTranslucent
+      onRequestClose={() => (previewOpen.current ? setPreview(false) : onClose())}
+    >
       <View style={[styles.scrim, { backgroundColor: c.scrim }]} onLayout={onLayout}>
         <Pressable style={StyleSheet.absoluteFill} accessibilityLabel={copy.close} onPress={onClose} />
         <View
@@ -182,13 +215,77 @@ export function ReportSheet({ target, onClose, onSend }: Props) {
                 {copy.noteCounter(note.length, max)}
               </AppText>
             </View>
+            {shot && shotUri ? (
+              <View testID="report-shot" style={[styles.shotRow, { borderColor: c.border }]}>
+                <Pressable
+                  testID="report-shot-thumb"
+                  accessibilityRole="imagebutton"
+                  accessibilityLabel={copy.shotView}
+                  onPress={() => setPreview(true)}
+                  style={[styles.thumb, { borderColor: c.border, width: Math.round(THUMB_HEIGHT * (shot.width / shot.height)) }]}
+                >
+                  <Image source={{ uri: shotUri }} style={[StyleSheet.absoluteFill, { opacity: attach ? 1 : 0.4 }]} contentFit="cover" />
+                </Pressable>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AppText variant="heBody" style={{ textAlign: 'auto' }}>
+                    {copy.shotAttach}
+                  </AppText>
+                  <AppText variant="heCaption" color="textSecondary" style={{ textAlign: 'auto' }}>
+                    {copy.shotNote}
+                  </AppText>
+                </View>
+                <Switch
+                  testID="report-shot-attach"
+                  value={attach}
+                  onValueChange={setAttach}
+                  accessibilityLabel={`${copy.shotAttach}, ${attach ? 'מופעל' : 'כבוי'}`}
+                  trackColor={{ true: c.primary, false: c.outline }}
+                  thumbColor={c.surface}
+                  ios_backgroundColor={c.outline}
+                  // The native thumb translate is not mirrored in RTL: keep the switch itself left-to-right (as SwitchRow).
+                  style={{ direction: 'ltr' }}
+                />
+              </View>
+            ) : null}
             <AppText variant="heCaption" color="textSecondary" testID="report-sent-line">
               {sentLine}
             </AppText>
           </ScrollView>
-          <Button title={copy.send} fullWidth disabled={reason === null} testID="report-send" onPress={() => reason !== null && onSend(reason, note)} />
+          <Button
+            title={copy.send}
+            fullWidth
+            disabled={reason === null}
+            testID="report-send"
+            onPress={() => reason !== null && onSend(reason, note, sending && shot ? shot.base64 : null)}
+          />
           <Button title={copy.cancel} variant="ghost" fullWidth testID="report-cancel" onPress={onClose} />
         </View>
+        {preview && shot && shotUri ? (
+          <View
+            testID="report-shot-preview"
+            accessibilityViewIsModal
+            style={[
+              StyleSheet.absoluteFill,
+              styles.preview,
+              { backgroundColor: c.surfaceRaised, paddingTop: insets.top + space.s4, paddingBottom: insets.bottom + space.s4 },
+            ]}
+          >
+            <Image source={{ uri: shotUri }} style={styles.previewImage} contentFit="contain" accessibilityLabel={copy.shotImage} />
+            <View style={{ gap: space.s2, paddingHorizontal: space.gutter }}>
+              <Button
+                title={copy.shotRemove}
+                variant="secondary"
+                fullWidth
+                testID="report-shot-remove"
+                onPress={() => {
+                  setShot(null);
+                  setPreview(false);
+                }}
+              />
+              <Button title={copy.shotBack} variant="ghost" fullWidth testID="report-shot-back" onPress={() => setPreview(false)} />
+            </View>
+          </View>
+        ) : null}
       </View>
     </Modal>
   );
@@ -219,6 +316,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.s4,
     paddingVertical: space.s3,
   },
+  shotRow: {
+    flexDirection: rowFromRight,
+    alignItems: 'center',
+    gap: space.s3,
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: space.s3,
+    paddingVertical: space.s2,
+  },
+  // At least 44 dp wide even for a very tall screen, so it stays a usable touch target.
+  thumb: { height: THUMB_HEIGHT, minWidth: 44, maxWidth: 96, borderRadius: 8, borderWidth: 1, overflow: 'hidden' },
+  preview: { justifyContent: 'space-between', gap: space.s4 },
+  previewImage: { flex: 1, width: '100%' },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 10, height: 10, borderRadius: 5 },
   note: {

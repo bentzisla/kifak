@@ -13,13 +13,14 @@ import type { ProblemReport } from '@app/sync-protocol';
 
 import { getRepo } from '../stores';
 import { createReportQueue, type FlushResult, type ReportTransport } from './queue';
+import { reportShots } from './shots';
 
 const runtime = {
   transport: null as ReportTransport | null,
   user: null as string | null,
 };
 
-const queue = createReportQueue(() => getRepo());
+const queue = createReportQueue(() => getRepo(), reportShots);
 
 const NOTHING: FlushResult = { sent: [], dropped: [], kept: 0 };
 
@@ -46,11 +47,12 @@ export async function flushReports(): Promise<FlushResult> {
 
 /**
  * Queues `report` for `userId` and tries to send it. `delivered`: the server has it. Otherwise it stays queued (offline,
- * not yet signed in on this device, a limit) and goes out with a later sync. Never rejects.
+ * not yet signed in on this device, a limit) and goes out with a later sync. `screenshot` (base64 JPEG, ADR 0011 §4a) is
+ * kept beside the queue until the report is sent. Never rejects.
  */
-export async function enqueueReport(userId: string, report: ProblemReport): Promise<{ delivered: boolean }> {
+export async function enqueueReport(userId: string, report: ProblemReport, screenshot?: string): Promise<{ delivered: boolean }> {
   try {
-    await queue.enqueue(userId, report);
+    await queue.enqueue(userId, report, screenshot);
   } catch (e) {
     console.warn('[reports] could not queue a report', e instanceof Error ? e.message : String(e));
     return { delivered: false };

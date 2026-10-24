@@ -16,9 +16,9 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received + 0010_used_google_tokens migrations", () => {
-  it("creates the twelve tables", async () => {
-    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_reports", "reports", "used_google_tokens", "user_stats", "users"]);
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received + 0010_used_google_tokens + 0011_problem_report_screenshots migrations", () => {
+  it("creates the thirteen tables", async () => {
+    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_report_screenshots", "problem_reports", "reports", "used_google_tokens", "user_stats", "users"]);
   });
 
   it("creates the columns the Drizzle schema expects", async () => {
@@ -45,13 +45,15 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
       "user_id", "id", "source", "reason", "note", "reported_at", "app_version", "platform", "content_version", "route",
       "lesson_id", "exercise_id", "exercise_kind", "prompt", "answer", "verdict", "created_at", "handled_at",
     ]);
+    // The image is the last column: reading the others never touches its overflow pages.
+    expect(await columns("problem_report_screenshots")).toEqual(["user_id", "report_id", "bytes", "created_at", "jpeg"]);
   });
 
   it("creates the lookup indexes", async () => {
     const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'idx_%' ORDER BY name").all<{ name: string }>();
     expect(results.map((r) => r.name)).toEqual([
       "idx_auth_sessions_prev_refresh", "idx_auth_sessions_user_id", "idx_blocks_blocked", "idx_events_user_counted_day_xp", "idx_events_user_seq",
-      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_problem_reports_handled", "idx_problem_reports_user_day", "idx_reports_reporter", "idx_reports_target", "idx_used_google_tokens_expires", "idx_users_handle_lower",
+      "idx_follows_followee", "idx_nudges_from_day", "idx_nudges_to", "idx_problem_report_screenshots_user_day", "idx_problem_reports_handled", "idx_problem_reports_user_day", "idx_reports_reporter", "idx_reports_target", "idx_used_google_tokens_expires", "idx_users_handle_lower",
     ]);
   });
 
@@ -116,6 +118,13 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     expect(unhandled).not.toContain("TEMP B-TREE");
     // A retry's lookup: the primary key.
     expect(await plan("SELECT 1 FROM problem_reports WHERE user_id = ? AND id = ?", "u", "i")).toContain("sqlite_autoindex_problem_reports_1");
+    // The screenshot limits (0011): both counts are index-only ranges, no table rows (and so no image) read.
+    const day = await plan("SELECT count(*) FROM problem_report_screenshots x WHERE x.user_id = ? AND x.created_at > ?", "u", "t");
+    expect(day).toContain("COVERING INDEX idx_problem_report_screenshots_user_day (user_id=? AND created_at>?)");
+    const stored = await plan("SELECT count(*) FROM problem_report_screenshots x WHERE x.user_id = ?", "u");
+    expect(stored).toMatch(/COVERING INDEX (idx_problem_report_screenshots_user_day|sqlite_autoindex_problem_report_screenshots_1) \(user_id=\?\)/);
+    // The script's lookup of one screenshot: the primary key.
+    expect(await plan("SELECT hex(jpeg) FROM problem_report_screenshots WHERE user_id = ? AND report_id = ?", "u", "i")).toContain("sqlite_autoindex_problem_report_screenshots_1");
   });
 
   it("0006 fills activity_mask from the log of a learner who already has sessions, and only 29 days back from the last active day", async () => {
@@ -141,6 +150,17 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
     expect(await mask("m3")).toBe(0); // no last active day: nothing to anchor on
   });
 
+  it("refuses a screenshot without its report, and one over 400 KB (0011)", async () => {
+    await expect(
+      env.DB.prepare("INSERT INTO problem_report_screenshots (user_id, report_id, bytes, created_at, jpeg) VALUES ('nobody', 'none', 4, 'x', x'FFD8FFD9')").run(),
+    ).rejects.toThrow(/FOREIGN KEY/);
+    await env.DB.prepare("INSERT INTO users (id, email, display_name, created_at) VALUES ('u4', 'd@example.com', 'D', 'x')").run();
+    await env.DB.prepare("INSERT INTO problem_reports (user_id, id, source, reason, reported_at, app_version, platform, created_at) VALUES ('u4', 'r1', 'screen', 'display', 'x', '1', 'web', 'x')").run();
+    await expect(
+      env.DB.prepare("INSERT INTO problem_report_screenshots (user_id, report_id, bytes, created_at, jpeg) VALUES ('u4', 'r1', 409601, 'x', x'FFD8FFD9')").run(),
+    ).rejects.toThrow(/CHECK/);
+  });
+
   it("leaves events.device_id NULL for a row written without one (what 0004 does to existing rows)", async () => {
     await env.DB.prepare("INSERT INTO users (id, email, display_name, created_at) VALUES ('u3', 'c@example.com', 'C', 'x')").run();
     await env.DB.prepare("INSERT INTO events (id, user_id, type, created_at, payload) VALUES ('e-legacy', 'u3', 'prefs', 'x', '{}')").run();
@@ -156,9 +176,10 @@ describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_
       env.DB.prepare("INSERT INTO user_stats (user_id, updated_at) VALUES ('u2', 'x')"),
       env.DB.prepare("INSERT INTO auth_sessions (id, user_id, refresh_hash, created_at, expires_at) VALUES ('s1', 'u2', 'h', 'x', 'y')"),
       env.DB.prepare("INSERT INTO problem_reports (user_id, id, source, reason, reported_at, app_version, platform, created_at) VALUES ('u2', 'r1', 'screen', 'display', 'x', '1', 'web', 'x')"),
+      env.DB.prepare("INSERT INTO problem_report_screenshots (user_id, report_id, bytes, created_at, jpeg) VALUES ('u2', 'r1', 4, 'x', x'FFD8FFD9')"),
     ]);
     await env.DB.prepare("DELETE FROM users WHERE id = 'u2'").run();
-    for (const t of ["events", "account_prefs", "user_stats", "auth_sessions", "problem_reports"]) {
+    for (const t of ["events", "account_prefs", "user_stats", "auth_sessions", "problem_reports", "problem_report_screenshots"]) {
       const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${t} WHERE user_id = 'u2'`).first<{ n: number }>();
       expect(row?.n, t).toBe(0);
     }

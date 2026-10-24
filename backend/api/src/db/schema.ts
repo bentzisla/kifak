@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
-import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { blob, foreignKey, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 /**
- * Mirrors migrations/0001_init.sql to 0010_used_google_tokens.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1.
+ * Mirrors migrations/0001_init.sql to 0011_problem_report_screenshots.sql (hand-written; keep them in step). Plain sqlite-core, so it ports off D1.
  *
  * Columns, keys and indexes are mirrored; the SQL's CHECK constraints (enum-like `status`, `reason` and `source` columns,
  * `follower_id <> followee_id`, the size limits of problem reports and so on) are NOT: they live only in the migrations, and
@@ -246,5 +246,26 @@ export const problemReports = sqliteTable(
     primaryKey({ columns: [t.userId, t.id] }),
     index("idx_problem_reports_handled").on(t.handledAt, t.createdAt),
     index("idx_problem_reports_user_day").on(t.userId, t.createdAt),
+  ],
+);
+
+/**
+ * The screenshot a learner attached to a problem report (ADR 0011 §4a), at most one per report, keyed like the report and
+ * deleted with it (ON DELETE CASCADE to problem_reports, which cascades from users). `jpeg` is the image as sent, `bytes`
+ * its length; the routes write it with raw SQL. Kept apart so that listing reports never reads an image.
+ */
+export const problemReportScreenshots = sqliteTable(
+  "problem_report_screenshots",
+  {
+    userId: text("user_id").notNull(),
+    reportId: text("report_id").notNull(),
+    bytes: integer("bytes").notNull(),
+    createdAt: text("created_at").notNull(),
+    jpeg: blob("jpeg", { mode: "buffer" }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.reportId] }),
+    foreignKey({ columns: [t.userId, t.reportId], foreignColumns: [problemReports.userId, problemReports.id] }).onDelete("cascade"),
+    index("idx_problem_report_screenshots_user_day").on(t.userId, t.createdAt),
   ],
 );

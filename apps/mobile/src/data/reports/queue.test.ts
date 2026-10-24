@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { createIdGenerator } from '../ids';
 import { createReportQueue, MAX_QUEUED_REPORTS, REPORT_QUEUE_KEY, ReportTransportError, type ReportTransport } from './queue';
+import { createMemoryReportShots } from './shots';
 
 const nextId = createIdGenerator((n) => new Uint8Array(n).fill(7));
 const report = (over: Partial<ProblemReport> = {}): ProblemReport => ({
@@ -254,5 +255,129 @@ describe('flush', () => {
     const { sent, transport } = recording();
     await Promise.all([q.flush('u1', transport, NOW), q.flush('u1', transport, NOW)]);
     expect(sent).toHaveLength(1);
+  });
+});
+
+describe('screenshots in the queue (ADR 0011 §4a)', () => {
+  const NOW = 1_000_000;
+  const SHOT = '/9j/4AAQSkZJRgABAQ==';
+  const setup = () => {
+    const kv = memoryKv();
+    const shots = createMemoryReportShots();
+    return { kv, shots, q: createReportQueue(() => kv, shots) };
+  };
+  const capturing = () => {
+    const bodies: ProblemReport[] = [];
+    const transport: ReportTransport = { send: async (r) => void bodies.push(r) };
+    return { bodies, transport };
+  };
+
+  it('keeps the screenshot beside the queue, never in the kv value, and sends it with the report', async () => {
+    const { kv, shots, q } = setup();
+    const a = report();
+    await q.enqueue('u1', a, SHOT);
+    expect(kv.rows.get(REPORT_QUEUE_KEY)).not.toContain(SHOT);
+    expect(await shots.load('u1', a.id)).toBe(SHOT);
+
+    const { bodies, transport } = capturing();
+    await q.flush('u1', transport, NOW);
+    expect(bodies).toEqual([{ ...a, screenshot: SHOT }]);
+    expect(await shots.load('u1', a.id)).toBeNull(); // deleted after a successful send
+    expect(shots.size()).toBe(0);
+  });
+
+  it('never stores a screenshot that came inside the report object', async () => {
+    const { kv, q } = setup();
+    await q.enqueue('u1', report({ screenshot: SHOT }));
+    expect(kv.rows.get(REPORT_QUEUE_KEY)).not.toContain(SHOT);
+  });
+
+  it('sends a report without a screenshot as before', async () => {
+    const { q } = setup();
+    const a = report();
+    await q.enqueue('u1', a);
+    const { bodies, transport } = capturing();
+    await q.flush('u1', transport, NOW);
+    expect(bodies).toEqual([a]);
+  });
+
+  it('keeps the screenshot while the report waits (offline), and sends both later', async () => {
+    const { shots, q } = setup();
+    const a = report();
+    await q.enqueue('u1', a, SHOT);
+    await q.flush('u1', failWith('offline'), NOW);
+    expect(await shots.load('u1', a.id)).toBe(SHOT);
+    const { bodies, transport } = capturing();
+    await q.flush('u1', transport, NOW);
+    expect(bodies[0]?.screenshot).toBe(SHOT);
+  });
+
+  it('a refused screenshot (400 / 413, e.g. a Worker from before screenshots) is dropped and the report sent at once without it', async () => {
+    const { shots, q } = setup();
+    const a = report();
+    await q.enqueue('u1', a, SHOT);
+    const bodies: ProblemReport[] = [];
+    const log = vi.fn();
+    const transport: ReportTransport = {
+      send: async (r) => {
+        bodies.push(r);
+        if (r.screenshot !== undefined) throw new ReportTransportError('rejected');
+      },
+    };
+    const result = await q.flush('u1', transport, NOW, log);
+    expect(bodies).toEqual([{ ...a, screenshot: SHOT }, a]);
+    expect(result.sent).toEqual([a.id]);
+    expect(result.dropped).toEqual([]);
+    expect(shots.size()).toBe(0);
+    expect(JSON.stringify(log.mock.calls)).not.toContain(SHOT);
+  });
+
+  it('drops a report the server refuses even without its screenshot, and its screenshot with it', async () => {
+    const { shots, q } = setup();
+    const a = report();
+    await q.enqueue('u1', a, SHOT);
+    const result = await q.flush('u1', failWith('rejected'), NOW, vi.fn());
+    expect(result.dropped).toEqual([a.id]);
+    expect(shots.size()).toBe(0);
+  });
+
+  it('deletes the screenshot of the oldest report when the queue overflows', async () => {
+    const { shots, q } = setup();
+    const first = report();
+    await q.enqueue('u1', first, SHOT);
+    for (let i = 0; i < MAX_QUEUED_REPORTS; i++) await q.enqueue('u1', report());
+    expect((await q.list('u1')).map((r) => r.id)).not.toContain(first.id);
+    expect(await shots.load('u1', first.id)).toBeNull();
+  });
+
+  it('clear (sign-out) deletes every screenshot of that account, and only that account', async () => {
+    const { shots, q } = setup();
+    await shots.save('u2', 'other-report', SHOT);
+    await q.enqueue('u1', report(), SHOT);
+    await q.enqueue('u1', report(), SHOT);
+    await q.clear();
+    expect(shots.size()).toBe(1);
+    expect(await shots.load('u2', 'other-report')).toBe(SHOT);
+  });
+
+  it('prunes screenshots no queued report names (left by a crash) at every flush', async () => {
+    const { shots, q } = setup();
+    const a = report();
+    await q.enqueue('u1', a, SHOT);
+    await shots.save('u1', 'orphan', SHOT);
+    await q.flush('u1', failWith('offline'), NOW);
+    expect(await shots.load('u1', 'orphan')).toBeNull();
+    expect(await shots.load('u1', a.id)).toBe(SHOT);
+  });
+
+  it('a storage that fails only costs the screenshot: the report is queued and sent without it', async () => {
+    const kv = memoryKv();
+    const broken = { ...createMemoryReportShots(), save: async () => false, load: async () => null };
+    const q = createReportQueue(() => kv, broken);
+    const a = report();
+    await q.enqueue('u1', a, SHOT);
+    const { bodies, transport } = capturing();
+    await q.flush('u1', transport, NOW);
+    expect(bodies).toEqual([a]);
   });
 });

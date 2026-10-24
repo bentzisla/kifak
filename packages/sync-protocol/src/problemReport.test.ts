@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   EXERCISE_REPORT_REASONS,
+  base64ByteLength,
+  isJpegBase64,
   MAX_PROBLEM_REPORT_BODY_BYTES,
+  MAX_PROBLEM_REPORT_SCREENSHOT_BASE64,
+  MAX_PROBLEM_REPORT_SCREENSHOT_BYTES,
+  MAX_PROBLEM_REPORT_WITH_SCREENSHOT_BODY_BYTES,
+  TARGET_PROBLEM_REPORT_SCREENSHOT_BYTES,
   PROBLEM_REPORT_LIMITS,
   PROBLEM_REPORT_SOURCES,
   PROBLEM_REPORT_VERDICTS,
@@ -111,8 +117,8 @@ describe("ProblemReport", () => {
     expect(ok(noId)).toBe(false);
   });
 
-  it("is strict: no user id, device id, email or screenshot can ride along", () => {
-    for (const extra of [{ userId: "u" }, { deviceId: "d" }, { email: "a@b.co" }, { screenshot: "data:" }]) {
+  it("is strict: no user id, device id or email can ride along, and a screenshot only as a JPEG", () => {
+    for (const extra of [{ userId: "u" }, { deviceId: "d" }, { email: "a@b.co" }, { screenshot: "data:" }, { image: jpeg(100) }]) {
       expect(ok({ ...screen, ...extra }), Object.keys(extra)[0]).toBe(false);
     }
   });
@@ -147,12 +153,66 @@ describe("ProblemReport", () => {
   });
 });
 
+// The package's tsconfig has no DOM lib; Node (the test runner) has btoa all the same.
+const btoa = (globalThis as unknown as { btoa(binary: string): string }).btoa;
+
+/** Base64 of `n` bytes that start like a JPEG (FF D8 FF E0) and end like one (FF D9). */
+function jpeg(n: number): string {
+  const bytes = new Uint8Array(n).fill(0x41);
+  bytes.set([0xff, 0xd8, 0xff, 0xe0]);
+  bytes.set([0xff, 0xd9], n - 2);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+describe("ProblemReport.screenshot", () => {
+  it("accepts a JPEG up to the limit, on either kind of report", () => {
+    expect(ok({ ...screen, screenshot: jpeg(1000) })).toBe(true);
+    expect(ok({ ...exercise, screenshot: jpeg(MAX_PROBLEM_REPORT_SCREENSHOT_BYTES) })).toBe(true);
+    for (const n of [MAX_PROBLEM_REPORT_SCREENSHOT_BYTES - 1, MAX_PROBLEM_REPORT_SCREENSHOT_BYTES - 2]) {
+      expect(ok({ ...screen, screenshot: jpeg(n) }), String(n)).toBe(true);
+      expect(base64ByteLength(jpeg(n))).toBe(n);
+    }
+  });
+
+  it("refuses one byte more than the limit", () => {
+    expect(ok({ ...screen, screenshot: jpeg(MAX_PROBLEM_REPORT_SCREENSHOT_BYTES + 1) })).toBe(false);
+    expect(MAX_PROBLEM_REPORT_SCREENSHOT_BASE64).toBe(jpeg(MAX_PROBLEM_REPORT_SCREENSHOT_BYTES).length);
+  });
+
+  it("refuses what is not a JPEG: PNG, a data URI, broken base64, an empty string", () => {
+    const png = btoa(String.fromCharCode(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0));
+    for (const bad of [png, `data:image/jpeg;base64,${jpeg(30)}`, `${jpeg(30)}
+`, jpeg(30).slice(0, -1), "/9j/****", "", "/9j/"]) {
+      expect(isJpegBase64(bad), bad.slice(0, 30)).toBe(false);
+      expect(ok({ ...screen, screenshot: bad }), bad.slice(0, 30)).toBe(false);
+    }
+    expect(isJpegBase64(jpeg(30))).toBe(true);
+  });
+
+  it("fits a maximal report with a maximal screenshot in the body limit", () => {
+    const body = JSON.stringify({ ...exercise, note: "ש".repeat(300), prompt: "ש".repeat(300), answer: "ש".repeat(300), screenshot: jpeg(MAX_PROBLEM_REPORT_SCREENSHOT_BYTES) });
+    const bytes = encodeURIComponent(body).replace(/%[0-9A-F]{2}/g, "x").length;
+    expect(bytes).toBeLessThan(MAX_PROBLEM_REPORT_WITH_SCREENSHOT_BODY_BYTES);
+    expect(TARGET_PROBLEM_REPORT_SCREENSHOT_BYTES).toBeLessThan(MAX_PROBLEM_REPORT_SCREENSHOT_BYTES);
+  });
+
+  it("is passed through by the scrub untouched", () => {
+    const shot = jpeg(500);
+    expect(scrubProblemReport({ ...screen, screenshot: shot }).screenshot).toBe(shot);
+    expect("screenshot" in scrubProblemReport(screen)).toBe(false);
+  });
+});
+
 describe("ProblemReportResponse", () => {
   it("is {ok: true} with an optional duplicate flag", () => {
     expect(ProblemReportResponse.safeParse({ ok: true }).success).toBe(true);
     expect(ProblemReportResponse.safeParse({ ok: true, duplicate: true }).success).toBe(true);
     expect(ProblemReportResponse.safeParse({ ok: false }).success).toBe(false);
     expect(ProblemReportResponse.safeParse({ ok: true, duplicate: false }).success).toBe(false);
+    expect(ProblemReportResponse.safeParse({ ok: true, screenshotDropped: true }).success).toBe(true);
+    expect(ProblemReportResponse.safeParse({ ok: true, screenshotDropped: false }).success).toBe(false);
   });
 });
 
