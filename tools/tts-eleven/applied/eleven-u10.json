@@ -493,5 +493,95 @@
   "take": "t0",
   "ar": "احمل الكيس",
   "sent": "احمل الكيس"
+ },
+ {
+  "key": "04a648426cf9859f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تلت",
+  "sent": "تُلْت"
+ },
+ {
+  "key": "eb061ea1545fdfc5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الخضرة في السوق أرخص",
+  "sent": "الخضرة في السّوءْ أرخص"
+ },
+ {
+  "key": "c24f7eeb5aebe8d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أشتري",
+  "sent": "بدّي أَشْتْري"
+ },
+ {
+  "key": "516c1e5165fdddfd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، تفضّل. الكيس ببلاش.",
+  "sent": "آه، تفضّل. الكيس بِبَلاشْ."
+ },
+ {
+  "key": "61b50a3efea6f803",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، تفضّلي. الكيس ببلاش.",
+  "sent": "آه، تفضّلي. الكيس بِبَلاشْ."
+ },
+ {
+  "key": "c158f36c25184b9f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكيس ببلاش",
+  "sent": "الكيس بِبَلاشْ"
+ },
+ {
+  "key": "a27151c308489dc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الكيس ببلاش.",
+  "sent": "الكيس بِبَلاشْ."
+ },
+ {
+  "key": "e14a9eced152e0e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أشتري خبز.",
+  "sent": "بدّي أَشْتْري خبز."
+ },
+ {
+  "key": "c2f1c9ff63f017e7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا! الأواعي في السوق أرخص.",
+  "sent": "يلّا! الأواعي في السّوءْ أرخص."
+ },
+ {
+  "key": "f894f4b451f3e704",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الأواعي في السوق أرخص",
+  "sent": "الأواعي في السّوءْ أرخص"
  }
 ]
