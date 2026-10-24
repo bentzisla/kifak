@@ -39,3 +39,6 @@ tts-samples/
 
 # tools/phone-build: one build at a time in the build worktree
 .phone-build.lock
+
+# Local token pages from sign-in experiments
+.claude/p4/

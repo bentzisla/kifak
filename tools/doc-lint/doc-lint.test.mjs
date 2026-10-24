@@ -172,9 +172,9 @@ test('pnpm: checkPnpmCommand returns the offending text', () => {
   assert.deepEqual(checkPnpmCommand('pnpm a && pnpm b', ws).map((p) => p.text), ['pnpm b']);
 });
 
-test('scope: adr and plans are skipped, README and CLAUDE.md are read', () => {
+test('scope: adr, plans and audit are skipped, README and CLAUDE.md are read', () => {
   const bad = '`docs/gone.md`';
-  assert.deepEqual(lint('ok', { 'docs/adr/0001.md': bad, 'docs/plans/p.md': bad, 'node_modules/x/README.md': bad, 'generated/x.md': bad }), []);
+  assert.deepEqual(lint('ok', { 'docs/adr/0001.md': bad, 'docs/plans/p.md': bad, 'docs/audit/a/README.md': bad, 'node_modules/x/README.md': bad, 'generated/x.md': bad }), []);
   const root = fixture({ 'CLAUDE.md': bad, 'README.md': bad, 'apps/mobile/README.md': bad, 'delegation/a.md': bad, '.cursor/agents/b.md': bad });
   try {
     const files = lintRepo(root).map((p) => p.file).sort();
