@@ -46,7 +46,8 @@ describe('shotAttempts', () => {
 
 describe('captureReportShot', () => {
   const attempts = shotAttempts(phone, 'android');
-  const opts = { timeoutMs: 1_500 };
+  // A clock that never moves: these tests are about sizes, not the deadline, and a loaded machine must not trip it.
+  const opts = { timeoutMs: 1_500, now: () => 0 };
 
   it('takes the first capture when it is small enough', async () => {
     const capture = vi.fn(async (_a: ShotAttempt) => jpeg(100_000));
