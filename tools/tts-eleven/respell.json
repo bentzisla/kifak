@@ -597,5 +597,33 @@
   "heTranslit": "זְע'ִיר",
   "send": "زْغيرْ",
   "note": "small (m); heard zghira before كتير (u07 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "تقريبا",
+  "heTranslit": "תַאְרִיבַּן",
+  "send": "تَأْريبَنْ",
+  "note": "about; the final n was not heard (u11 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "عشرين",
+  "heTranslit": "עִשְׁרִין",
+  "send": "عِشْرينْ",
+  "note": "twenty; heard ʕišrīni (u11 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "بعد",
+  "heTranslit": "בַּעְד",
+  "send": "بَعْدْ",
+  "note": "after; heard baʕda (u11 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "شهر",
+  "heTranslit": "שַהְר",
+  "send": "شَهْرْ",
+  "note": "month; Ben noted it (u11 catch-up, Ben 2026-10-24).",
+  "heard": false
  }
 ]

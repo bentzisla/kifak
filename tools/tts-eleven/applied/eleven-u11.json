@@ -1,0 +1,407 @@
+[
+ {
+  "key": "d8392b76b8000e52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دقيقة",
+  "sent": "دأيأة"
+ },
+ {
+  "key": "34b371549c7b46d7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرّتين",
+  "sent": "مرّتين"
+ },
+ {
+  "key": "c03125979c6847ed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خمسين شيكل",
+  "sent": "خمسين شيكل"
+ },
+ {
+  "key": "77125d1a0f83b088",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أربعين",
+  "sent": "أربعين"
+ },
+ {
+  "key": "d8f5ad96f37bca45",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خمسين",
+  "sent": "خمسين"
+ },
+ {
+  "key": "0b8055ed8fc938aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سبعين",
+  "sent": "سبعين"
+ },
+ {
+  "key": "a3f61ef70e90d74a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تسعين",
+  "sent": "تسعين"
+ },
+ {
+  "key": "130b5c323b8f4f8b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرّتين بالأسبوع",
+  "sent": "مرّتين بالأسبوع"
+ },
+ {
+  "key": "98d7c89df74eaefa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أجي بعد عشرين دقيقة",
+  "sent": "رح أَجِي بعد عشرين دأيأة"
+ },
+ {
+  "key": "30cbc2e72a2baf78",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! وين إنتَ؟",
+  "sent": "أهلين! وين إنْتِهْ؟"
+ },
+ {
+  "key": "470b12f17a076174",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! وين إنتِ؟",
+  "sent": "أهلين! وين إنتِ؟"
+ },
+ {
+  "key": "0558b86b3ab3123c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أجي بعد عشرين دقيقة.",
+  "sent": "رح أَجِي بعد عشرين دأيأة."
+ },
+ {
+  "key": "4a8f74d0193fda08",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. والموعد مرّتين بالأسبوع، يوم الأحد ويوم الأربعا.",
+  "sent": "تمام. والموعد مرّتين بالأسبوع، يوم الأحد ويوم الأربعا."
+ },
+ {
+  "key": "24e8db9ce1e3c771",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرّتين بالأسبوع؟ تمام.",
+  "sent": "مرّتين بالأسبوع؟ تمام."
+ },
+ {
+  "key": "d058f305a96351c6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! مع السلامة.",
+  "sent": "يسلمو! مع السلامِهْ."
+ },
+ {
+  "key": "329819b4d6ee8075",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تقريبا ساعتين",
+  "sent": "تأريبا ساعتين"
+ },
+ {
+  "key": "c5b8dc6c8c4c46ff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساعتين و نص",
+  "sent": "ساعتين و نص"
+ },
+ {
+  "key": "f8069a68c4ea52aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرّتين باليوم",
+  "sent": "مرّتين باليوم"
+ },
+ {
+  "key": "5448d1a2fa2fb53a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شهر",
+  "sent": "شهر"
+ },
+ {
+  "key": "3362ff47bf8ad8c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تاريخ",
+  "sent": "تاريخ"
+ },
+ {
+  "key": "32c99ba7f4d54a3a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العصر",
+  "sent": "العصر"
+ },
+ {
+  "key": "aaaff7531af676f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نهار",
+  "sent": "نهار"
+ },
+ {
+  "key": "7ef50565016ff154",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "نيسان",
+  "sent": "نيسان"
+ },
+ {
+  "key": "5834d4a5616021c7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أيار",
+  "sent": "أيار"
+ },
+ {
+  "key": "683ff32bb6110827",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آب",
+  "sent": "آب"
+ },
+ {
+  "key": "97b74233c3480ac9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أيلول",
+  "sent": "أيلول"
+ },
+ {
+  "key": "ec0cd689890b814f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي موعد العصر",
+  "sent": "عندي موعد العصر"
+ },
+ {
+  "key": "a3d71daca5abe883",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بالنهار وبالليل",
+  "sent": "بالنهار وبالليل"
+ },
+ {
+  "key": "02a2cf30c109dddf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي موعد يوم الخميس العصر",
+  "sent": "عندي موعد يوم الخميس العصر"
+ },
+ {
+  "key": "75d750771d389e94",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو التاريخ اليوم؟",
+  "sent": "شو التاريخ اليوم؟"
+ },
+ {
+  "key": "2be36ff34597dcc5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو التاريخ اليوم؟",
+  "sent": "شو التاريخ اليوم؟"
+ },
+ {
+  "key": "02f065c797131134",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم عشرة أيار.",
+  "sent": "اليوم عشرة أيار."
+ },
+ {
+  "key": "d707efde32b87e49",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وبكرا؟",
+  "sent": "وبكرا؟"
+ },
+ {
+  "key": "6e6f6561f9523f79",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا احدعش أيار.",
+  "sent": "بكرا احدعش أيار."
+ },
+ {
+  "key": "f5a6b5604c9bf6d7",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندَك موعد بكرا؟",
+  "sent": "عندَك موعد بكرا؟"
+ },
+ {
+  "key": "e2452d718fff5639",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندِك موعد بكرا؟",
+  "sent": "عندِك موعد بكرا؟"
+ },
+ {
+  "key": "df20bede04675207",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، بكرا العصر، الساعة خمسة.",
+  "sent": "آه، بكرا العصر، الساعة خمسِهْ."
+ },
+ {
+  "key": "0ba2ffdd52c8d7f2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا هون بالنهار بس.",
+  "sent": "وأنا هون بالنهار بس."
+ },
+ {
+  "key": "37dd48ae01505a7c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. رح أجي قبل العصر.",
+  "sent": "تمام. رح أَجِي أَبْل العصر."
+ },
+ {
+  "key": "1c70c40f7c2f983c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد شهر.",
+  "sent": "بعد شهر."
+ },
+ {
+  "key": "edd035c06dd2cab3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا! مع السلامة!",
+  "sent": "يلّا! مع السلامِهْ!"
+ },
+ {
+  "key": "11d275c5aa76f1b0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد أسبوع",
+  "sent": "بعد أسبوع"
+ },
+ {
+  "key": "c94d138bd4d6814c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قبل شهر",
+  "sent": "أَبْل شهر"
+ },
+ {
+  "key": "92b828779b1ce0e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم عشرين نيسان",
+  "sent": "اليوم عشرين نيسان"
+ },
+ {
+  "key": "66acdd98c63ac587",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أجي بعد شهر",
+  "sent": "رح أَجِي بعد شهر"
+ }
+]
