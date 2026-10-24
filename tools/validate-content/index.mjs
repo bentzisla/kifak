@@ -196,9 +196,9 @@ function lintExerciseStrings(ex, where, file, bl, report) {
 
 // ---------- ArText: heTranslit presence everywhere ----------
 
-function checkArTexts(node, where, file, report) {
+function checkArTexts(node, where, file, report, characters) {
   if (Array.isArray(node)) {
-    node.forEach((v, i) => checkArTexts(v, `${where}[${i}]`, file, report));
+    node.forEach((v, i) => checkArTexts(v, `${where}[${i}]`, file, report, characters));
   } else if (isObj(node)) {
     // A story phrase is {ar, he} (a translation of part of a line), not an ArText.
     const isPhrase = typeof node.ar === 'string' && typeof node.he === 'string' && !('heTranslit' in node);
@@ -213,11 +213,25 @@ function checkArTexts(node, where, file, report) {
       report.error(file, where, `heTranslit "${node.heTranslit}" must not contain Arabic diacritics (shadda, kasra, fatha, damma, sukun)`);
     }
     if ('glosses' in node && typeof node.ar === 'string') checkGlossSpans(node, where, file, report);
+    if (typeof node.ar === 'string' && 'speaker' in node) checkTextSpeaker(node, where, file, report, characters);
     for (const [k, v] of Object.entries(node)) {
       if (k === 'msaContrast') continue;
-      checkArTexts(v, where ? `${where}.${k}` : k, file, report);
+      checkArTexts(v, where ? `${where}.${k}` : k, file, report, characters);
     }
   }
+}
+
+/**
+ * `ArText.speaker` (ADR 0015 §1b): who says a text outside a dialogue or story, `m` / `f` or a character of
+ * characters.yaml with a gender (not `user`). Without `characters` (the lexicon) a speaker is an error: an item has no speaker.
+ */
+function checkTextSpeaker(node, where, file, report, characters) {
+  const w = where ? `${where}.speaker` : 'speaker';
+  const sp = node.speaker;
+  if (!characters) return report.error(file, w, 'speaker belongs on a text a character says in a lesson, not on a lexicon item');
+  if (sp === 'm' || sp === 'f') return;
+  const c = isStr(sp) ? characters.get(sp) : undefined;
+  if (!c || (c.gender !== 'm' && c.gender !== 'f')) report.error(file, w, `speaker "${sp}" must be m, f or a character of characters.yaml with a gender`);
 }
 
 /** Words of Arabic text for span matching: marks, tatweel and punctuation stripped. */
@@ -1106,7 +1120,7 @@ export function validate(contentDir, options = {}) {
       unitIds.set(unitDir, isObj(unit) ? unit.id : undefined);
       if (isObj(unit) && Array.isArray(unit.frames)) unit.frames.forEach((id) => frameItems.add(id));
       validateCheckpoint(ctx, rel(unitFile), unit || {});
-      checkArTexts(unit, '', rel(unitFile), report);
+      checkArTexts(unit, '', rel(unitFile), report, ctx.characters);
       lintFiles.push({ file: rel(unitFile), data: unit });
 
       const listed = Array.isArray(unit && unit.lessons) ? unit.lessons : [];
@@ -1123,7 +1137,7 @@ export function validate(contentDir, options = {}) {
           if (isObj(unit) && isStr(unit.id) && isObj(lesson)) {
             unitLessons.push({ id: `${unit.id}.${key}`, file: rel(lf), newItems: Array.isArray(lesson.newItems) ? lesson.newItems : [] });
           }
-          checkArTexts(lesson, '', rel(lf), report);
+          checkArTexts(lesson, '', rel(lf), report, ctx.characters);
           lintFiles.push({ file: rel(lf), data: lesson });
         } catch (e) { report.error(rel(lf), '', e.message); }
       }

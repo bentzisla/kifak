@@ -539,6 +539,10 @@ items:
   he:
   - בלי
   pos: prep
+  # بدون (bidūn) is accepted as the same word: learners say قهوة بدون سكّر (learner report 2026-10-24).
+  # TODO(native): بدون as an everyday synonym of بلا (قهوة بدون سكّر, سلطة بدون بصل): natural here, or only بلا / من غير?
+  acceptedVariants:
+  - بدون
   audio: []
   introducedIn: u09.l5
   tags:

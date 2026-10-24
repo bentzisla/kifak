@@ -141,6 +141,16 @@ const glossNoHe = mutated((edit) => edit(L1, (d) => {
 }));
 check('a gloss span without he is caught', hasErr(glossNoHe, /a gloss span is \{ar, he\}/));
 
+const speakerOk = mutated((edit) => edit(L2, (d) => {
+  d.exercises.find((e) => e.kind === 'speak_respond').questionAudio.speaker = 'sara';
+  d.exercises.find((e) => e.kind === 'speak_respond').expected[0].speaker = 'm';
+}));
+check('a text speaker that is a character or m / f passes (ADR 0015 §1b)', speakerOk.code === 0, JSON.stringify(speakerOk.json?.errors));
+const speakerBad = mutated((edit) => edit(L2, (d) => { d.exercises.find((e) => e.kind === 'speak_respond').questionAudio.speaker = 'user'; }));
+check('a text speaker that is no gendered character is caught', hasErr(speakerBad, /speaker "user" must be m, f or a character/));
+const speakerItem = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].text.speaker = 'sara'; }));
+check('a speaker on a lexicon item is caught', hasErr(speakerItem, /speaker belongs on a text a character says in a lesson/));
+
 console.log('item 4: counts, ratio, kinds, answers');
 const noTip = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => { delete d.grammarTip; }));
 check('grammar_tip without unit.grammarTip is an error', hasErr(noTip, /grammar_tip exercise but/));

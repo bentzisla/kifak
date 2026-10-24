@@ -24,6 +24,9 @@ export const ArText = ArTextBase.extend({
   byGender: z.strictObject({ m: ArTextBase.optional(), f: ArTextBase.optional() }).optional(),
   // Tap-to-gloss in context: spans whose lexicon meaning is wrong or missing in this sentence (ADR 0020 §4).
   glosses: z.array(GlossSpan).optional(),
+  // Who says this text outside a dialogue or story (ADR 0015 §1b): a character id, or "m" / "f" for an unnamed man or
+  // woman; its clip is in that voice (core `textVoice`). Omitted: the learner-gender rule. Ignored by older apps.
+  speaker: z.string().min(1).optional(),
 });
 export type ArText = z.infer<typeof ArText>;
 

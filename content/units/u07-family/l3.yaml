@@ -116,6 +116,7 @@ exercises:
     questionAudio:
       ar: عندَك ولاد؟ / عندِك ولاد؟
       heTranslit: עִנְדַכּ וְלַאד? / עִנְדִכּ וְלַאד?
+      speaker: abu_samir
       byGender:
         m:
           ar: عندَك ولاد؟

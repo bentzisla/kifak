@@ -27,6 +27,8 @@ export interface TtsText {
   ar: string;
   heTranslit: string;
   byGender?: { m?: { ar: string; heTranslit: string }; f?: { ar: string; heTranslit: string } };
+  /** Who says a text outside a dialogue or story (`ArText.speaker`): a character id, or `m` / `f` for an unnamed man or woman (`textVoice`). */
+  speaker?: string;
 }
 
 /**
@@ -193,6 +195,26 @@ export function lineVoices(
     const own = cv && (genderOf(speaker) !== undefined || (!!opts.story && speaker === 'narrator'));
     return { speakerGender: voiceOf(speaker), dialogueJiimVoice: jiim.has(speaker), ...(own ? { characterId: speaker } : {}) };
   };
+}
+
+/**
+ * The voice of a text outside a dialogue or story (ADR 0015 §1b): a question a character asks in `speak_respond`, a sentence a
+ * woman says in `listen_select`, an example of a tip. Its `speaker` names who says it:
+ *  - `m` / `f`: an unnamed man or woman, the gender voice;
+ *  - a character `genderOf` knows: that character's gender voice, or in a `characterVoices` unit its own voice (`char:<id>`);
+ *  - none (or unknown): no speaker, the learner-gender rule of `ttsClipFor` (Layla only for a female-addressee variant).
+ * Shared by the app (`useArabicAudio`) and tools/tts-azure/walk.mjs, so both compute the same key.
+ */
+export function textVoice(
+  text: TtsText,
+  genderOf: (speaker: string) => TtsGender | undefined,
+  opts: { characterVoices?: boolean } = {},
+): TtsLineVoice {
+  const sp = text.speaker;
+  if (sp === 'm' || sp === 'f') return { speakerGender: sp, dialogueJiimVoice: false };
+  const g = sp ? genderOf(sp) : undefined;
+  if (!sp || !g) return { dialogueJiimVoice: false };
+  return { speakerGender: g, dialogueJiimVoice: false, ...(opts.characterVoices ? { characterId: sp } : {}) };
 }
 
 /** `ttsClipFor` of `text` in a voice `lineVoices` gave. */

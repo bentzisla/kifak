@@ -50,6 +50,7 @@ exercises:
   sentence:
     ar: أنا اسمي سميرة. أنا طالبة
     heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא טַאלִבֶה
+    speaker: samira
   gapIndex: 4
   options:
   - طالب
@@ -61,6 +62,7 @@ exercises:
   sentence:
     ar: أنا اسمي سميرة. أنا ممرّضة
     heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא מְמַרֵּצ'ַה
+    speaker: samira
   gapIndex: 4
   options:
   - ممرّض

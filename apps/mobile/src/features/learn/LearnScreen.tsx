@@ -3,7 +3,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled } from '@/data';
+import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
 import { AppText, Card, Icon, ProgressBar, Screen, elevation, surfaceShadow, useTheme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
@@ -146,6 +146,37 @@ function LearnHeader() {
   );
 }
 
+/** A floating button that scrolls to a row out of view, its arrow pointing to where the row is (Ben, 2026-10-24). */
+function JumpPill({ label, direction, onPress, testID }: { label: string; direction: 'up' | 'down'; onPress: () => void; testID: string }) {
+  const { theme, colorScheme } = useTheme();
+  return (
+    <Pressable
+      testID={testID}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${label}, ${direction === 'up' ? 'למעלה' : 'למטה'}`}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: theme.space.s2,
+        minHeight: 44,
+        paddingHorizontal: theme.space.s5,
+        borderRadius: theme.radius.pill,
+        backgroundColor: theme.colors.primaryFill,
+        opacity: pressed ? 0.85 : 1,
+        ...surfaceShadow(elevation.shadowMd, colorScheme),
+      })}
+    >
+      <View style={{ transform: [{ rotate: direction === 'up' ? '180deg' : '0deg' }] }}>
+        <Icon name="chevronDown" size={18} color="onPrimaryFill" />
+      </View>
+      <AppText variant="heBodyStrong" color="onPrimaryFill" maxFontSizeMultiplier={1.4}>
+        {label}
+      </AppText>
+    </Pressable>
+  );
+}
+
 /**
  * The disc in front of a lesson or checkpoint row: a filled check when done, an outlined ring now, a sunken lock later,
  * and an outlined sparkle for a catch-up lesson behind the learner (ADR 0023: new, never done).
@@ -189,6 +220,7 @@ function PathRow({
   onOpenCheckpoint,
   onLocked,
   anchorRef,
+  catchUpRef,
 }: {
   step: PathStep;
   index: number;
@@ -197,6 +229,8 @@ function PathRow({
   /** A tap on a row that is not open yet: the screen says why (nothing opens). */
   onLocked: () => void;
   anchorRef: RefObject<View | null>;
+  /** Set on the row of the first catch-up lesson (ADR 0023), the target of the "לשיעור ההשלמה" button. */
+  catchUpRef?: RefObject<View | null>;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -233,7 +267,7 @@ function PathRow({
 
   return (
     <Pressable
-      ref={status === 'current' ? anchorRef : undefined}
+      ref={status === 'current' ? anchorRef : catchUpRef}
       testID={testID}
       onPress={() => {
         if (!tappable) return onLocked();
@@ -345,6 +379,8 @@ function UnitCard({
   anchorRef,
   onReviewStep,
   onLocked,
+  catchUp,
+  catchUpRef,
 }: {
   unitId: string;
   number: number;
@@ -357,6 +393,9 @@ function UnitCard({
   onLocked: () => void;
   anchorRef: RefObject<View | null>;
   onReviewStep: () => void;
+  /** The catch-up lessons that teach words (ADR 0023), in path order: a unit that holds one opens by default. */
+  catchUp: readonly string[];
+  catchUpRef: RefObject<View | null>;
 }) {
   const { theme, colorScheme } = useTheme();
   const c = theme.colors;
@@ -370,7 +409,9 @@ function UnitCard({
   const soon = state === 'soon';
   const [override, setOverride] = useState<boolean | undefined>(undefined);
   const [notesOpen, setNotesOpen] = useState(false);
-  const expanded = !soon && (override ?? state === 'current');
+  // A finished unit with a catch-up lesson opens too, so the lesson is on screen (Ben, 2026-10-24).
+  const hasCatchUp = items.some((i) => i.step.kind === 'lesson' && catchUp.includes(i.step.lessonId));
+  const expanded = !soon && (override ?? (state === 'current' || hasCatchUp));
   const canDo = (unit?.canDoHe ?? []).slice(0, CAN_DO_SHOWN).map(canDoShort);
 
   // Mark only what does not simply work offline: a kept unit that is being fetched, waits, or is not on the device.
@@ -472,7 +513,15 @@ function UnitCard({
             <View style={{ gap: theme.space.s2 }}>
               {items.map(({ step, index }) => (
                 <View key={index} style={{ gap: theme.space.s2 }}>
-                  <PathRow step={step} index={index} onOpen={onOpen} onOpenCheckpoint={onOpenCheckpoint} onLocked={onLocked} anchorRef={anchorRef} />
+                  <PathRow
+                    step={step}
+                    index={index}
+                    onOpen={onOpen}
+                    onOpenCheckpoint={onOpenCheckpoint}
+                    onLocked={onLocked}
+                    anchorRef={anchorRef}
+                    {...(step.kind === 'lesson' && step.lessonId === catchUp[0] ? { catchUpRef } : {})}
+                  />
                   {doneReviews.has(index) ? <ReviewStepRow state="done" count={0} onOpen={onReviewStep} /> : null}
                   {standingAfter === stepIdOf(step) ? <ReviewStepRow state="current" count={first?.count ?? 0} onOpen={onReviewStep} /> : null}
                 </View>
@@ -535,6 +584,14 @@ export default function LearnScreen() {
   const contentRef = useRef<View>(null);
   const nextRowRef = useRef<View>(null);
   const viewportH = useRef(0);
+  const path = useAppStore((s) => s.path);
+  // ADR 0023: the catch-up lessons that teach words; the first one is the "לשיעור ההשלמה" button's target.
+  const catchUp = useMemo(() => wordCatchUpLessons(steps, path), [steps, path]);
+  const catchUpRowRef = useRef<View>(null);
+  const scrollY = useRef(0);
+  const lastMeasure = useRef(0);
+  // Where each target row is relative to the screen: shown as a floating button while it is out of view (Ben, 2026-10-24).
+  const [away, setAway] = useState<{ next?: 'up' | 'down'; catchUp?: 'up' | 'down' }>({});
 
   // A tap on a locked row says why nothing opened: a small note at the bottom for a few seconds.
   const [lockedNote, setLockedNote] = useState(false);
@@ -546,23 +603,54 @@ export default function LearnScreen() {
   }, []);
   useEffect(() => () => clearTimeout(lockedTimer.current), []);
 
-  const jumpToNext = useCallback(() => {
-    const row = nextRowRef.current;
+  /** Scrolls so the row of `ref` sits in the middle of the screen. */
+  const jumpTo = useCallback(
+    (ref: RefObject<View | null>, animated: boolean) => {
+      const row = ref.current;
+      const content = contentRef.current;
+      const scroller = scrollRef.current;
+      if (!row || !content || !scroller) return;
+      row.measureLayout(
+        content,
+        (_x, y, _w, h) => {
+          const pad = theme.space.s7;
+          const viewH = viewportH.current;
+          const rowCenter = y + pad + h / 2;
+          const target = viewH > 0 ? rowCenter - viewH / 2 : y + pad;
+          scroller.scrollTo({ y: Math.max(0, target), animated });
+        },
+        () => undefined,
+      );
+    },
+    [theme.space.s7],
+  );
+  const jumpToNext = useCallback(() => jumpTo(nextRowRef, false), [jumpTo]);
+
+  /** Which target rows are out of view, and on which side: measured on scroll (at most every 150 ms) and on layout. */
+  const measureAway = useCallback(() => {
     const content = contentRef.current;
-    const scroller = scrollRef.current;
-    if (!row || !content || !scroller) return;
-    row.measureLayout(
-      content,
-      (_x, y, _w, h) => {
-        const pad = theme.space.s7;
-        const viewH = viewportH.current;
-        const rowCenter = y + pad + h / 2;
-        const target = viewH > 0 ? rowCenter - viewH / 2 : y + pad;
-        scroller.scrollTo({ y: Math.max(0, target), animated: false });
-      },
-      () => undefined,
-    );
+    if (!content) return;
+    const viewH = viewportH.current;
+    const side = (ref: RefObject<View | null>, key: 'next' | 'catchUp') => {
+      const row = ref.current;
+      if (!row || viewH <= 0) return setAway((a) => (a[key] === undefined ? a : { ...a, [key]: undefined }));
+      row.measureLayout(
+        content,
+        (_x, y, _w, h) => {
+          const top = y + theme.space.s7 - scrollY.current;
+          const where = top + h < 0 ? 'up' : top > viewH ? 'down' : undefined;
+          setAway((a) => (a[key] === where ? a : { ...a, [key]: where }));
+        },
+        () => undefined,
+      );
+    };
+    side(nextRowRef, 'next');
+    side(catchUpRowRef, 'catchUp');
   }, [theme.space.s7]);
+  useEffect(() => {
+    const t = setTimeout(measureAway, 500);
+    return () => clearTimeout(t);
+  }, [measureAway, nextIndex, catchUp]);
 
   useFocusEffect(
     useCallback(() => {
@@ -666,7 +754,23 @@ export default function LearnScreen() {
       scroll
       scrollRef={scrollRef}
       contentRef={contentRef}
-      scrollProps={{ onLayout: (e) => { viewportH.current = e.nativeEvent.layout.height; } }}
+      scrollProps={{
+        onLayout: (e) => {
+          viewportH.current = e.nativeEvent.layout.height;
+          measureAway();
+        },
+        onScroll: (e) => {
+          scrollY.current = e.nativeEvent.contentOffset.y;
+          const now = Date.now();
+          if (now - lastMeasure.current > 150) {
+            lastMeasure.current = now;
+            measureAway();
+          }
+        },
+        onMomentumScrollEnd: measureAway,
+        onScrollEndDrag: measureAway,
+        scrollEventThrottle: 50,
+      }}
     >
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
         <LearnHeader />
@@ -711,6 +815,8 @@ export default function LearnScreen() {
                       onOpenCheckpoint={openStepCheckpoint}
                       onLocked={showLockedNote}
                       anchorRef={nextRowRef}
+                      catchUp={catchUp}
+                      catchUpRef={catchUpRowRef}
                       onReviewStep={onContinue}
                     />
                   );
@@ -735,6 +841,20 @@ export default function LearnScreen() {
       </View>
       <WhatsNew />
     </Screen>
+    {!lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
+      <View
+        testID="jump-buttons"
+        pointerEvents="box-none"
+        style={{ position: 'absolute', start: theme.space.gutter, end: theme.space.gutter, bottom: theme.space.s5, flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: theme.space.s2 }}
+      >
+        {away.next ? (
+          <JumpPill testID="jump-next" label="לשיעור הבא" direction={away.next} onPress={() => jumpTo(nextRowRef, true)} />
+        ) : null}
+        {catchUp.length > 0 && away.catchUp ? (
+          <JumpPill testID="jump-catch-up" label="לשיעור ההשלמה" direction={away.catchUp} onPress={() => jumpTo(catchUpRowRef, true)} />
+        ) : null}
+      </View>
+    ) : null}
     {lockedNote ? (
       <View
         testID="locked-note"

@@ -95,6 +95,46 @@ export function BarHost({ wrap, only, extraLinks }: { wrap?: (content: ReactNode
   return <>{wrap ? wrap(content) : content}</>;
 }
 
+/*
+ * The same slot for the top of the exercise, between the lesson header and the scrolling body: what an exercise renders
+ * inside `<TopSlot>` stays on screen while its content scrolls (the dialogue's chat header with "שורה n מתוך m", Ben's report
+ * 2026-10-24: after several messages the line count scrolled out of view). Its own store, so the bottom bar never sees it.
+ */
+const TopContext = createContext<BarStore | null>(null);
+
+export function TopProvider({ store, children }: { store: BarStore; children: ReactNode }) {
+  return <TopContext.Provider value={store}>{children}</TopContext.Provider>;
+}
+
+/** Renders its children pinned above the lesson's scrolling body; outside a player (tests, previews) in place. */
+export function TopSlot({ children }: { children: ReactNode }) {
+  const store = useContext(TopContext);
+  const id = useId();
+  useLayoutEffect(() => {
+    store?.set({ id, order: 0, node: children });
+  });
+  useLayoutEffect(() => () => store?.remove(id), [store, id]);
+  if (!store) return <>{children}</>;
+  return null;
+}
+
+/** The pinned top content from the slots; nothing when no exercise fills it. `wrap` draws the frame around it. */
+export function TopHost({ wrap }: { wrap: (content: ReactNode) => ReactNode }) {
+  const store = useContext(TopContext);
+  const empty = useMemo<Slot[]>(() => [], []);
+  const all = useSyncExternalStore(store?.subscribe ?? noop, store?.get ?? (() => empty));
+  if (all.length === 0) return null;
+  return (
+    <>
+      {wrap(
+        all.map((s) => (
+          <View key={s.id}>{s.node}</View>
+        )),
+      )}
+    </>
+  );
+}
+
 /** A quiet text action of the bar ("לא יכול/ה לדבר עכשיו", "לא יודע/ת"): one style for all of them. */
 export function BarLink({ label, onPress, testID }: { label: string; onPress: () => void; testID: string }) {
   return (

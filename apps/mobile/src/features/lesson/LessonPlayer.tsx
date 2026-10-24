@@ -55,7 +55,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { course, getUnit, lexicon, useAppStore, type SessionOutcome } from '@/data';
+import { characterVoicesOf, course, getUnit, lexicon, useAppStore, type SessionOutcome } from '@/data';
+import { CharacterVoicesContext } from '@/features/audio';
 import { exerciseFacts } from '@/features/reports/facts';
 import { registerLessonContext } from '@/features/reports/registry';
 import { routeTracker } from '@/features/reports/routes';
@@ -66,7 +67,7 @@ import { AppText, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKe
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
 import type { ExerciseFooter } from './types';
-import { BarHost, BarLink, BarProvider, createBarStore } from './components/BottomBar';
+import { BarHost, BarLink, BarProvider, TopHost, TopProvider, createBarStore } from './components/BottomBar';
 import { ExerciseEnter } from './components/ExerciseEnter';
 import { ExitDialog } from './components/ExitDialog';
 import { FeedbackSheet } from './components/FeedbackSheet';
@@ -295,6 +296,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   // previous exercise is never shown for the next one.
   // The exercise's own actions in the bottom bar (`BarSlot`), so they never float mid-screen (R7).
   const barStore = useMemo(() => createBarStore(), []);
+  // What an exercise pins above its scrolling body (TopSlot: the dialogue's chat header and line count).
+  const topStore = useMemo(() => createBarStore(), []);
   // Known after the first moment: until then the first exercise just appears (motion never starts and then stops).
   const reduceMotion = useReduceMotion();
   const [footerState, setFooterState] = useState<{ showing: string; footer: ExerciseFooter | null }>({ showing: '', footer: null });
@@ -518,6 +521,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   return (
     <GlossProvider api={glossApi}>
     <BarProvider store={barStore}>
+    <TopProvider store={topStore}>
+    {/* A text's speaker speaks in its own voice in a characterVoices unit (ADR 0015 §1b): the unit of the exercise on screen. */}
+    <CharacterVoicesContext.Provider value={characterVoicesOf(cur?.remedy?.lessonId ?? lesson.id)}>
     <Screen gutter={false}>
       <KeyboardAvoidingView
         style={[styles.flex, keyboardPadding > 0 ? { paddingBottom: keyboardPadding } : null]}
@@ -531,6 +537,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           onClose={() => setExitOpen(true)}
           onExplanation={lastExplanation && session.phase === 'answering' ? () => setExplanationOpen(true) : undefined}
         />
+        <TopHost wrap={(content) => <View style={[styles.top, { backgroundColor: theme.colors.bg }]}>{content}</View>} />
         <ScrollView
           ref={scroll}
           style={styles.flex}
@@ -643,6 +650,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       ) : null}
       <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={() => setExitOpen(false)} onLeave={leave} />
     </Screen>
+    </CharacterVoicesContext.Provider>
+    </TopProvider>
     </BarProvider>
     </GlossProvider>
   );
@@ -673,4 +682,5 @@ const styles = StyleSheet.create({
   body: { flexGrow: 1, paddingHorizontal: space.gutter, paddingTop: space.s5, paddingBottom: space.s7 },
   bar: { paddingHorizontal: space.gutter, paddingTop: space.s3, paddingBottom: space.s5, gap: space.s2 },
   hint: { paddingHorizontal: space.gutter, paddingBottom: space.s2 },
+  top: { paddingHorizontal: space.gutter, paddingTop: space.s3 },
 });

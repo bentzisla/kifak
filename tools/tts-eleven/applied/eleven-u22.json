@@ -76,18 +76,18 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t2",
   "ar": "مبارح كنت في البيت.",
-  "sent": "مبارح كنت في البيت."
+  "sent": "مبارح كُنتْ فِ البيت."
  },
  {
   "key": "0af595609350006e",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "كريم كان في الشغل.",
-  "sent": "كريم كان في الشغل."
+  "sent": "كريم كانْ فِ الشغل."
  },
  {
   "key": "eef9f56e30209007",
@@ -112,18 +112,18 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t5",
   "ar": "كنت في حيفا.",
-  "sent": "كنت في حيفا."
+  "sent": "كُنتْ فِ حيفا!"
  },
  {
   "key": "386f76d4d5748f52",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "مبارح الصبح كنت في الشغل.",
-  "sent": "مبارح الصبح كنت في الشغل."
+  "sent": "مبارح الصبح كُنتْ فِ الشغل."
  },
  {
   "key": "73ff98c8caeb406b",

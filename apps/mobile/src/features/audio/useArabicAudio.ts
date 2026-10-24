@@ -1,10 +1,10 @@
 import type { ArText } from '@app/content-schema';
-import { itemsForArabic, resolveGender, ttsClipFor, type TtsText } from '@app/core';
+import { itemsForArabic, resolveGender, textVoice, ttsClipFor, type TtsText } from '@app/core';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-import { lexicon, useAppStore } from '@/data';
+import { course, lexicon, useAppStore } from '@/data';
 import { localClipUri } from '@/data/packs/store';
 import { e2ePlain } from '@/features/lesson/e2e';
 
@@ -48,6 +48,27 @@ export interface PlayOptions {
   characterId?: string;
   /** Called once when this clip is over: `finished` false when it was cut off (another clip, a stop), true otherwise (also with no clip). */
   onEnd?: (finished: boolean) => void;
+}
+
+/**
+ * Whether the exercise on screen belongs to a `characterVoices` unit (ADR 0015 §1a): a text's `speaker` (ADR 0015 §1b) is
+ * then voiced by that character's own clip. The lesson player provides it from the exercise's lesson id; false elsewhere.
+ */
+export const CharacterVoicesContext = createContext(false);
+
+const genderOfCharacter = (id: string): 'm' | 'f' | undefined => {
+  const g = course.characters.find((c) => c.id === id)?.gender;
+  return g === 'm' || g === 'f' ? g : undefined;
+};
+
+/**
+ * The voice options of a play: what the caller gave (a dialogue or story line), else the text's own `speaker` (core
+ * `textVoice`, the rule tools/tts-azure/walk.mjs keys the clip by), else none.
+ */
+function voiceOptions(source: TtsText, opts: PlayOptions, characterVoices: boolean): PlayOptions {
+  if (opts.speakerGender !== undefined || opts.characterId !== undefined || !source.speaker) return opts;
+  const v = textVoice(source, genderOfCharacter, { characterVoices });
+  return { ...opts, speakerGender: v.speakerGender, characterId: v.characterId };
 }
 
 /** Rate of the "slow" button on a bundled clip (the clips are already synthesized at -10%). */
@@ -289,6 +310,7 @@ function playClip(
 export function useArabicAudio() {
   const audioOn = useAppStore((s) => s.prefs.audioOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
+  const characterVoices = useContext(CharacterVoicesContext);
   const [playing, setPlaying] = useState(false);
   const mounted = useRef(true);
   /** The clip this hook instance started last (see `stopClipIfOwned`). */
@@ -319,9 +341,9 @@ export function useArabicAudio() {
         },
       };
       own.current = hooks;
-      playClip(resolved, gender, opts ?? {}, hooks);
+      playClip(resolved, gender, voiceOptions(resolved.source, opts ?? {}, characterVoices), hooks);
     },
-    [audioOn, gender],
+    [audioOn, gender, characterVoices],
   );
 
   const stop = useCallback(() => {

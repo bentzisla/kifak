@@ -6,6 +6,7 @@ import { voiceStore } from '@/data/voice';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Button, Card, space } from '@/ui';
 
+import { answerCardSize } from '../answerCardSize';
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { Prompt } from '../components/Prompt';
@@ -24,7 +25,7 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
     <View style={styles.wrap}>
       <Prompt glossable={exercise.promptHe !== undefined}>{exercise.promptHe ?? '{אמור|אמרי} בקול'}</Prompt>
       <Card variant="raised" style={styles.card}>
-        <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size="XL" glossable />
+        <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size={answerCardSize(target.ar)} glossable />
         {meaning ? (
           <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
             {meaning}
@@ -59,12 +60,13 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
       <Card variant="soft" style={styles.promptCard} testID="say-prompt">
         <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'center' }} />
       </Card>
-      {revealed && (
-        <Card variant="raised" style={styles.card} testID="say-answer">
-          <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size="XL" glossable />
-        </Card>
-      )}
       <RecallFlow
+        // Drawn under what was heard, at a size that keeps a sentence to about two lines (Ben's report 2026-10-24).
+        answer={
+          <Card variant="raised" style={[styles.card, styles.answerCard]} testID="say-answer">
+            <ArabicBlock text={exercise.target} gender={gender} showTranslit={showTranslit} size={answerCardSize(target.ar)} glossable />
+          </Card>
+        }
         nativeAudio={exercise.target}
         expected={expected}
         disabled={disabled}
@@ -152,6 +154,7 @@ const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   card: { alignItems: 'center', gap: space.s3 },
   promptCard: { alignItems: 'center' },
+  answerCard: { alignSelf: 'stretch' },
   questionCard: { alignItems: 'stretch', gap: space.s4 },
   question: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: space.s5 },
 });
