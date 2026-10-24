@@ -124,5 +124,14 @@
   "take": "t0",
   "ar": "وين البوسطة؟",
   "sent": "وين البوسطة؟"
+ },
+ {
+  "key": "24d7b90f59c18817",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فوق",
+  "sent": "فوأ"
  }
 ]
