@@ -871,5 +871,32 @@
   "take": "t0",
   "ar": "بقرا إيميل وبسمع موسيقى.",
   "sent": "بأرا إيميل وبسمع مُوسِيأا."
+ },
+ {
+  "key": "cca4c4ad41e2c295",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "أنا طبّاخة في مطعم.",
+  "sent": "أنا طبّاخة في مطعم."
+ },
+ {
+  "key": "2146be2a8bb7b2ff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كلّ يوم بشتغل",
+  "sent": "كُلّ يوم بَشْتْغِل"
+ },
+ {
+  "key": "7f8b1b89c09f1383",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "بصحى الساعة ستّة",
+  "sent": "بَصْحَى الساعة ستِّهْ"
  }
 ]

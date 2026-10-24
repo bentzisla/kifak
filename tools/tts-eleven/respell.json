@@ -678,13 +678,6 @@
   "note": "programmer; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
-  "ar": "طبّاخة",
-  "heTranslit": "טַבַּאח'ַה",
-  "send": "طَبّاخَة",
-  "note": "cook (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
-  "heard": false
- },
- {
   "ar": "كلّ",
   "heTranslit": "כֻּלּ",
   "send": "كُلّ",
@@ -705,9 +698,8 @@
  {
   "ar": "بصحى",
   "heTranslit": "בַּצְחַא",
-  "send": "بَصْحا",
-  "note": "I wake up; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "send": "بَصْحَى",
+  "note": "I wake up; بَصْحا before ال gave baṣḥāt; بَصْحَى approved (u12 catch-up, Ben 2026-10-24)."
  },
  {
   "ar": "وظيفة",
@@ -726,5 +718,11 @@
   "heTranslit": "כּוֹרַה",
   "send": "كَوْرَة",
   "note": "football; plain said kura; كَوْرَة approved inside a sentence (alone: plain كوره was right) (u12 catch-up, Ben 2026-10-24)."
+ },
+ {
+  "ar": "بشتغل",
+  "heTranslit": "בַּשְתְע'ֵל",
+  "send": "بَشْتْغِل",
+  "note": "I work; marked in u12 catch-up, بَشْتْغِل approved (Ben 2026-10-24)."
  }
 ]
