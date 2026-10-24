@@ -403,5 +403,122 @@
   "take": "t0",
   "ar": "رح أجي بعد شهر",
   "sent": "رح أَجِي بعد شهر"
+ },
+ {
+  "key": "8967d5484ccc7cea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثلاثين",
+  "sent": "تلاتين"
+ },
+ {
+  "key": "1fc6224688e5aea0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أربعين · خمسين · ستّين · سبعين · ثمانين · تسعين",
+  "sent": "أربعين · خمسين · ستّين · سبعين · تمانين · تسعين"
+ },
+ {
+  "key": "638af068b5f076e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تقريبا",
+  "sent": "تَأْريبَنْ"
+ },
+ {
+  "key": "bdae9f8012d6c130",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثلاثين شيكل",
+  "sent": "تلاتين شيكل"
+ },
+ {
+  "key": "2441a62caeab4549",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الساعة تقريبا ثلاثة",
+  "sent": "الساعة تَأْريبَنْ تلاتِهْ"
+ },
+ {
+  "key": "f8c44e283a6faa22",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه. هلّق الساعة تقريبا ثنتين و نص.",
+  "sent": "آه. هلّق الساعة تَأْريبَنْ تنتين و نص."
+ },
+ {
+  "key": "8fae4d61df1abc11",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثلاثين دقيقة",
+  "sent": "تلاتين دأيأة"
+ },
+ {
+  "key": "47acd12ae1305f96",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كانون الثاني · شباط · آذار · نيسان · أيار · حزيران · تمّوز · آب · أيلول · تشرين الأوّل · تشرين الثاني · كانون الأوّل",
+  "sent": "كانون التاني · شباط · آدار · نيسان · أيار · حزيران · تمّوز · آب · أيلول · تشرين الأوّل · تشرين التاني · كانون الأوّل"
+ },
+ {
+  "key": "086ef236eb436aa2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شهر خمسة",
+  "sent": "شَهْرْ خمسِهْ"
+ },
+ {
+  "key": "73f3a19718a029e7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كانون الثاني",
+  "sent": "كانون التاني"
+ },
+ {
+  "key": "85e09666c69bf64f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آذار",
+  "sent": "آدار"
+ },
+ {
+  "key": "d7f891e9ac2110fa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد شهر",
+  "sent": "بَعْدْ شَهْرْ"
+ },
+ {
+  "key": "6d2ad8095c348e44",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد يومين",
+  "sent": "بَعْدْ يومين"
  }
 ]

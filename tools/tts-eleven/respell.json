@@ -602,8 +602,7 @@
   "ar": "تقريبا",
   "heTranslit": "תַאְרִיבַּן",
   "send": "تَأْريبَنْ",
-  "note": "about; the final n was not heard (u11 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "note": "about; the final n was not heard (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "عشرين",
@@ -616,14 +615,19 @@
   "ar": "بعد",
   "heTranslit": "בַּעְד",
   "send": "بَعْدْ",
-  "note": "after; heard baʕda (u11 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "note": "after; heard baʕda (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "شهر",
   "heTranslit": "שַהְר",
   "send": "شَهْرْ",
-  "note": "month; Ben noted it (u11 catch-up, Ben 2026-10-24).",
+  "note": "month; Ben noted it (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "ثلاثة",
+  "heTranslit": "תַלַאתֶה",
+  "send": "تَلاتِهْ",
+  "note": "three; with --tha alone it was said tlaate (u11 catch-up, Ben 2026-10-24).",
   "heard": false
  }
 ]
