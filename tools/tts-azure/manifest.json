@@ -11128,15 +11128,6 @@
     ]
   },
   {
-    "key": "5be0d0acf50e11d2",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "عِنْدِك وَأْت؟",
-    "heTranslit": "עִנְדִכּ וַאְת?",
-    "sources": [
-      "u04.l2#15:speak_respond"
-    ]
-  },
-  {
     "key": "5c03308153c1f78f",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "حَكَا",
@@ -31450,6 +31441,15 @@
     "heTranslit": "לִסַּא מַא רֻחְת",
     "sources": [
       "lexicon:c.lissa_ma_ruht"
+    ]
+  },
+  {
+    "key": "fcdcece82c63f279",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "عِنْدِك وَأْت؟",
+    "heTranslit": "עִנְדִכּ וַאְת?",
+    "sources": [
+      "u04.l2#15:speak_respond"
     ]
   },
   {
