@@ -400,9 +400,9 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t2",
   "ar": "الباص مش جاي.",
-  "sent": "الباص مش جاي."
+  "sent": "الباص مش جايّ."
  },
  {
   "key": "7a5115c8a60b9522",
@@ -508,9 +508,9 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t3",
   "ar": "أكلت؟",
-  "sent": "أكلت؟"
+  "sent": "أكلت؟!"
  },
  {
   "key": "bbcd998d6b4d660a",
