@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { phoneticArabicFromTranslit } from './translitToArabic';
-import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, lineVoices, storyClips, storyTextClip, storyVoiceGender, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
+import { TTS_VOICE_FEMALE, TTS_VOICE_MALE, TTS_VOICE_MALE_JIIM, chooseVoice, dialogueClips, dialogueJiimSpeakers, fnv1a64Hex, lineVoices, storyClips, storyTextClip, storyVoiceGender, textVoice, lineClip, ttsClipFor, ttsInputText, ttsKey, type TtsText } from './ttsKey';
 
 describe('chooseVoice', () => {
   it('uses the speaker for dialogue lines', () => {
@@ -190,5 +190,37 @@ describe('character voices (ADR 0015 §1a)', () => {
     const [f] = dialogueClips([{ speaker: 'samira', text: toYou }], genderOf, 'f', { characterVoices: true });
     expect([m!.voice, f!.voice]).toEqual(['char:samira', 'char:samira']);
     expect(m!.key).not.toBe(f!.key);
+  });
+});
+
+describe('textVoice (ADR 0015 §1b): who says a text outside a dialogue', () => {
+  const genderOf = (s: string) => ({ samira: 'f', karim: 'm', judy: 'f' })[s] as 'm' | 'f' | undefined;
+  const hello: TtsText = { ar: 'السلام عليكم', heTranslit: 'אִסַּלַאמוּ עַלֵיכֻּם' };
+  const where: TtsText = { ar: 'وين ساكن؟', heTranslit: 'וֵין סַאכֶּן?', byGender: { m: { ar: 'وين ساكن؟', heTranslit: 'וֵין סַאכֶּן?' }, f: { ar: 'وين ساكنة؟', heTranslit: 'וֵין סַאכְּנֶה?' } } };
+  const clip = (t: TtsText, g: 'm' | 'f', cv = false) => lineClip(t, g, textVoice(t, genderOf, { characterVoices: cv }));
+
+  it('no speaker keeps the learner-gender rule (the key every text had before)', () => {
+    for (const g of ['m', 'f'] as const) {
+      expect(clip(hello, g).key).toBe(ttsClipFor(hello, g).key);
+      expect(clip(where, g).key).toBe(ttsClipFor(where, g).key);
+    }
+  });
+  it('a female character is the female voice for both learners, a male one the male voice', () => {
+    for (const g of ['m', 'f'] as const) {
+      expect(clip({ ...hello, speaker: 'samira' }, g).voice).toBe(TTS_VOICE_FEMALE);
+      expect(clip({ ...where, speaker: 'samira' }, g).voice).toBe(TTS_VOICE_FEMALE);
+      expect(clip({ ...where, speaker: 'karim' }, g).voice).toBe(TTS_VOICE_MALE);
+    }
+    // the addressee form still follows the learner
+    expect(clip({ ...where, speaker: 'samira' }, 'f').ttsText).not.toBe(clip({ ...where, speaker: 'samira' }, 'm').ttsText);
+  });
+  it('m / f is an unnamed man or woman; an unknown id is no speaker', () => {
+    expect(clip({ ...hello, speaker: 'f' }, 'm').voice).toBe(TTS_VOICE_FEMALE);
+    expect(clip({ ...where, speaker: 'm' }, 'f').voice).toBe(TTS_VOICE_MALE);
+    expect(clip({ ...hello, speaker: 'nobody' }, 'm').key).toBe(ttsClipFor(hello, 'm').key);
+  });
+  it('in a characterVoices unit a character speaks with its own voice; m / f keep the gender voice', () => {
+    expect(clip({ ...hello, speaker: 'judy' }, 'm', true).voice).toBe('char:judy');
+    expect(clip({ ...hello, speaker: 'f' }, 'm', true).voice).toBe(TTS_VOICE_FEMALE);
   });
 });

@@ -42,6 +42,7 @@ interface ArText {
   translitOverride?: boolean;  // true = the hand-written heTranslit is intentionally not the auto-transliterator's output (see the validator rule on heTranslit)
   byGender?: { m?: ArTextBase; f?: ArTextBase }; // addressee-gender forms; ArTextBase = ArText without byGender (strict: only the keys m and f)
   glosses?: { ar: string; he: string }[]; // ADR 0020 §4: what a run of whole words means IN THIS sentence, shown on a tap; only where the lexicon chunk is wrong or missing (كان + بـ-present). Older apps ignore it
+  speaker?: string;            // ADR 0015 §1b: who says a text outside a dialogue or story (a speak_respond question, a listen sentence, a tip example): a character id, or "m" / "f" for an unnamed man or woman. The clip is in that voice (core textVoice; a character's own voice in a characterVoices unit). Omitted: the learner-gender rule. Not on lexicon items. Older apps ignore it
 }
 
 interface LexiconItem {

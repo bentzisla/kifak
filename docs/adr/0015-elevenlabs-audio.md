@@ -1,6 +1,6 @@
 # ADR 0015 · Course audio moves from Azure to ElevenLabs (Eleven v4), one unit at a time, every clip heard before it ships
 
-- Status: **accepted**, amended 2026-10-20 (§5a) and 2026-10-23 (§1a, character voices) (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
+- Status: **accepted**, amended 2026-10-20 (§5a), 2026-10-23 (§1a, character voices) and 2026-10-24 (§1b, the speaker of a text) (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
 - Amends: [docs/02-architecture.md](../02-architecture.md) (the Audio row: Azure neural TTS) and [tools/tts-azure/README.md](../../tools/tts-azure/README.md) (Azure as the only source of clips). **Not** amended: clips are pre-generated, committed and bundled or packed (ADR 0002, ADR 0007 §4); a missing clip stays silent, the device voice is never used; vendor keys never go in the app; the clip key and the app's clip map.
 
 ## Context
@@ -36,6 +36,14 @@ Ben, 2026-10-23, after hearing Section 4: "שיחה בין שתי נשים או 
 - **Keys.** In such a unit a line spoken by a character in a `dialogue`, a `story` (its `reply` options included) or the checkpoint is keyed `fnv1a64(char:<characterId>|ttsText)`, a story's narrator line `char:narrator`. Everything else keeps its key and stays shared (intro cards, prompts, options, the learner's own `user` lines in the learner's gender). One function in core (`lineVoices`, `packages/core/src/tts/ttsKey.ts`) decides it for the app (Dialogue, Story; the unit comes from the lesson id) and for `tools/tts-azure/walk.mjs` (manifest and `tools/tts-eleven/lines.mjs`); a manifest or lines row of such a line carries `speaker`. The ج rule (Rami) does not apply to a character voice.
 - **Schema.** An older app would key these lines by gender and play nothing, so `CONTENT_SCHEMA_VERSION` and `SUPPORTED_SCHEMA_VERSION` go to 5 (ADR 0007 §4): an older app keeps the packs it has and downloads none until it updates.
 - **Voices** (`tools/tts-eleven/voices.json`, Ben's choices of 2026-10-23): samira Salma, karim Hadi N, shir Sara, dr_nadia Haneen, gilad Faris, sawwaq Daoud, majd Bilal A, rana Layla (provisional), abu_samir and umm_samir voices Ben designed himself, judy Leila (ElevenLabs would not design a child's voice), the narrator Ghaida (one female narrator for every story, whatever its characters). A character added later is marked `pending` until Ben chooses its voice: `pilot.mjs`, `retake.mjs` and `apply.mjs` skip a pending speaker's lines unless `--allow-pending`, so none ships by accident. Every other line keeps Hadi N / Salma.
+
+### 1b. The speaker of a text outside a dialogue (amendment, 2026-10-24)
+
+Ben's reports of 2026-10-24 (u01.l6, u02.l6): "a man's voice although Samira speaks". Outside a dialogue or story nothing said who speaks a text, so the gender rule voiced every prompt, question and option with the male voice, and a female-addressee form with the female one: Samira's question was a man's voice, Abu Samir's question to a woman a woman's voice.
+
+- **`ArText.speaker`** (docs/05 §2): a character id, or `m` / `f` for an unnamed man or woman, on a text a character says outside a dialogue or story (a `speak_respond` question, a `listen_*` sentence, a `fill_gap` sentence, a tip example). Its clip is that gender's voice for both learner genders (the addressee form still follows the learner), or, in a `characterVoices` unit, the character's own voice (`char:<id>`, §1a). One function in core (`textVoice`, `packages/core/src/tts/ttsKey.ts`) decides it for the app (`useArabicAudio`; the lesson player gives the unit) and for `tools/tts-azure/walk.mjs`. A text without `speaker` keeps its key.
+- **New keys.** A text that gets a `speaker` gets a new key, so its line needs an ElevenLabs take Ben approves like any new line (nothing new ships on Azure).
+- **No schema bump.** An older app ignores the field and plays the old key: its bundled clip where it has one, else nothing for that one clip until it updates. A handful of clips does not justify blocking every pack for older apps (§1a did, for whole units).
 
 ### 2. Clips keep their keys
 

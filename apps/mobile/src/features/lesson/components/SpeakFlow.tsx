@@ -10,6 +10,7 @@ import { AppText, Button, Icon, space, useReduceMotion, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { BarSlot, BarSlotLink } from './BottomBar';
+import { rowFromRight } from './layout';
 import { recallButtonsShown, recallResultAction } from './recallRetry';
 
 interface Props {
@@ -124,6 +125,35 @@ function markWords(expected: string[], missed: string[]): { word: string; ok: bo
     .map((word) => ({ word, ok: !missedSet.has(normalizeArabic(word)) }));
 }
 
+/**
+ * What the recognizer heard: "שמענו:" and the transcript on one line, then the expected words marked ✓/✕. Compact, so it
+ * stays on screen together with a revealed answer card and the bar's buttons (Ben's report 2026-10-24, u26.l4).
+ */
+function Heard({ transcript, marked }: { transcript: string; marked: { word: string; ok: boolean }[] }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  return (
+    <View style={styles.heard}>
+      <View style={styles.heardLine}>
+        <AppText variant="heSmall" color="textSecondary">
+          שמענו:
+        </AppText>
+        <AppText variant="heBody" testID="speech-transcript">
+          {transcript}
+        </AppText>
+      </View>
+      <View style={styles.words}>
+        {marked.map((w, i) => (
+          <View key={i} style={styles.wordRow}>
+            <Icon name={w.ok ? 'check' : 'close'} size={16} color={w.ok ? 'success' : 'error'} strokeWidth={3} />
+            <Text style={[styles.word, { color: w.ok ? c.success : c.error, textDecorationLine: w.ok ? 'none' : 'underline' }]}>{w.word}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
 /** Automatic check: listen, show what was heard with the missed words marked, accept or let the learner retry. */
 function SttPanel({
   speech,
@@ -190,22 +220,7 @@ function SttPanel({
       )}
       {state === 'result' && (
         <View style={styles.wrap} testID="speech-result">
-          <AppText variant="heSmall" color="textSecondary">
-            שמענו:
-          </AppText>
-          <AppText variant="heBody" testID="speech-transcript">
-            {transcript}
-          </AppText>
-          <View style={styles.words}>
-            {marked.map((w, i) => (
-              <View key={i} style={styles.wordRow}>
-                <Icon name={w.ok ? 'check' : 'close'} size={16} color={w.ok ? 'success' : 'error'} strokeWidth={3} />
-                <Text style={[styles.word, { color: w.ok ? c.success : c.error, textDecorationLine: w.ok ? 'none' : 'underline' }]}>
-                  {w.word}
-                </Text>
-              </View>
-            ))}
-          </View>
+          <Heard transcript={transcript} marked={marked} />
           {missed && (
             <AppText variant="heBody" testID="speech-miss">
               {'לא בדיוק, {נסה|נסי} שוב'}
@@ -424,6 +439,11 @@ interface RecallProps {
   /** "לא יודע/ת". */
   onDontKnow: () => void;
   onCantSpeak?: () => void;
+  /**
+   * The revealed answer card (`say_he_to_ar`), drawn once `revealed` under what was heard and above the replay buttons, so
+   * prompt, "שמענו", answer and the bar fit a phone screen. A dialogue `say` line shows its answer in the bubble instead.
+   */
+  answer?: ReactNode;
 }
 
 /**
@@ -437,7 +457,7 @@ interface RecallProps {
  *    "לא הצלחתי".
  *  - No microphone: "אמרו בקול, ואז הציגו את התשובה", "הצג תשובה", then the same two self-check buttons. Never blocks.
  */
-export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak }: RecallProps) {
+export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak, answer }: RecallProps) {
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const { play, playing, enabled } = useArabicAudio();
@@ -458,15 +478,9 @@ export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revealed]);
 
+  // After the reveal: what was heard first (under the prompt), then the answer, then its replay buttons.
   return (
     <View style={styles.wrap}>
-      {revealed && (
-        <View style={styles.audioRow}>
-          <AudioButton size="lg" strong muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
-          <AudioButton size="md" slow muted={!enabled} onPress={() => play(nativeAudio, { slow: true })} testID="native-audio-slow" />
-        </View>
-      )}
-
       {useStt ? (
         <RecallStt speech={speech} expected={expected} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} />
       ) : !speech.ready || perm === 'checking' ? (
@@ -489,6 +503,14 @@ export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal
           ) : (
             <SelfJudgeButtons disabled={disabled} onSelf={onSelf} />
           )}
+        </View>
+      )}
+
+      {revealed && answer}
+      {revealed && (
+        <View style={styles.audioRow}>
+          <AudioButton size="lg" strong muted={!enabled} playing={playing} onPress={() => play(nativeAudio)} testID="native-audio" label="דובר ילידי, השמעה" />
+          <AudioButton size="md" slow muted={!enabled} onPress={() => play(nativeAudio, { slow: true })} testID="native-audio-slow" />
         </View>
       )}
 
@@ -564,20 +586,7 @@ function RecallStt({
       )}
       {state === 'result' && (
         <View style={styles.wrap} testID="speech-result">
-          <AppText variant="heSmall" color="textSecondary">
-            שמענו:
-          </AppText>
-          <AppText variant="heBody" testID="speech-transcript">
-            {transcript}
-          </AppText>
-          <View style={styles.words}>
-            {marked.map((w, i) => (
-              <View key={i} style={styles.wordRow}>
-                <Icon name={w.ok ? 'check' : 'close'} size={16} color={w.ok ? 'success' : 'error'} strokeWidth={3} />
-                <Text style={[styles.word, { color: w.ok ? c.success : c.error, textDecorationLine: w.ok ? 'none' : 'underline' }]}>{w.word}</Text>
-              </View>
-            ))}
-          </View>
+          <Heard transcript={transcript} marked={marked} />
           {buttons && (
             <AppText variant="heBody" testID="speech-miss">
               {attempt === 0 ? 'לא בדיוק. הנה איך אומרים' : passed ? 'יפה, ככה אומרים' : 'עדיין לא בדיוק. אפשר לנסות שוב'}
@@ -718,6 +727,8 @@ const styles = StyleSheet.create({
   mic: { width: 80, height: 80, borderRadius: 40, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
   wordRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   stopSquare: { width: 22, height: 22, borderRadius: 4 },
+  heard: { alignItems: 'center', gap: space.s2, alignSelf: 'stretch' },
+  heardLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', columnGap: space.s2 },
   words: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s3 },
   word: { fontSize: 20, fontWeight: '600' },
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },
