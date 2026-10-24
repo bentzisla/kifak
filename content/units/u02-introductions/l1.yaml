@@ -31,8 +31,10 @@ exercises:
   examples:
   - ar: أنا اسمي سميرة
     heTranslit: אַנַא אִסְמִי סַמִירַה
+    speaker: samira
   - ar: اسمي سميرة
     heTranslit: אִסְמִי סַמִירַה
+    speaker: samira
 - kind: tip_card
   titleHe: "{ar:تشرّفنا} ו{ar:الشرف إلنا}"
   bodyHe: "{ar:تشرّفنا} היא ״נעים להכיר״ (מילולית: ״התכבדנו״) — אומרים אותה כשפוגשים אדם חדש. התשובה {ar:الشرف إلنا} מחזירה את הכבוד לצד השני, בערך כמו ״בכיף, ודאי שגם לי נעים״ (מילולית: ״הכבוד הוא שלנו״)."
@@ -96,6 +98,7 @@ exercises:
   answer:
     ar: أنا اسمي سميرة
     heTranslit: אַנַא אִסְמִי סַמִירַה
+    speaker: samira
   distractors:
   - كريم
   - مرحبا

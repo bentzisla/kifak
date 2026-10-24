@@ -1,0 +1,248 @@
+[
+ {
+  "key": "0fd5535c41da98b0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا تعبانة",
+  "sent": "أنا تعبانِهْ"
+ },
+ {
+  "key": "1b6dbe16fb2b0db2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اسمي سميرة",
+  "sent": "اسمي سميرة"
+ },
+ {
+  "key": "1d7081c68d4954b6",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يعطيك العافية!",
+  "sent": "يعطيك العافيِهْ!"
+ },
+ {
+  "key": "211aea748110d8c9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو",
+  "sent": "يسلمو"
+ },
+ {
+  "key": "2c6ed3e21682b439",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي سميرة",
+  "sent": "أنا اسمي سميرة"
+ },
+ {
+  "key": "346acf1ece0117f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندِك ولاد؟",
+  "sent": "عندِك ولاد؟"
+ },
+ {
+  "key": "3da1a6d2a496e937",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو اسمَك؟",
+  "sent": "شو اسمَك؟"
+ },
+ {
+  "key": "545049ac99c7e7ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي، شو بدِّك؟",
+  "sent": "تفضّلي، شو بِدِّك؟"
+ },
+ {
+  "key": "565469888f955e94",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة: أنا مش ناوية أروح",
+  "sent": "سميرة: أنا مش ناويِهْ أروح"
+ },
+ {
+  "key": "5d9b53034b99b2a0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين ساكن؟",
+  "sent": "وين ساكن؟"
+ },
+ {
+  "key": "605998e81fb8906e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي سميرة. أنا طالبة",
+  "sent": "أنا اسمي سميرة. أنا طالبِهْ"
+ },
+ {
+  "key": "64b026756eba5d30",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو الأخبار؟",
+  "sent": "شو الأخبار؟"
+ },
+ {
+  "key": "71d13ac3a689c68f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتعملي؟",
+  "sent": "شو بتعملي؟"
+ },
+ {
+  "key": "734bf25aa0100d18",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اليوم عيد ميلادي!",
+  "sent": "اليوم عيد ميلادي!"
+ },
+ {
+  "key": "8ca1719a3e719fcb",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السلام عليكم",
+  "sent": "السلام عليكم"
+ },
+ {
+  "key": "8d49d76d6ec2c773",
+  "gender": "f",
+  "speaker": "umm_samir",
+  "voice": "Um Samir",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "إمّي توفّت السنة اللي فاتت.",
+  "sent": "إمّي تِوَفَّت السنِهْ اللي فاتت."
+ },
+ {
+  "key": "930c829a03fb3af5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كم شيكل عندِك؟",
+  "sent": "كم شيكل عندِك؟"
+ },
+ {
+  "key": "9ec67a8a44a4bb1e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "شو قال كريم؟",
+  "sent": "شو أال كريم؟"
+ },
+ {
+  "key": "af8533c1b7e837a5",
+  "gender": "f",
+  "speaker": "judy",
+  "voice": "Leila - Silky and Warm",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلّ عام وإنتو بخير!",
+  "sent": "كلّ عام وإنتو بخير!"
+ },
+ {
+  "key": "b6073d083cb5e1bf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي سميرة. أنا ممرّضة",
+  "sent": "أنا اسمي سميرة. أنا ممرّضة"
+ },
+ {
+  "key": "d0fdbf2a1772e0ae",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ساكنة بعكّا",
+  "sent": "أنا ساكْنِهْ بعكّا"
+ },
+ {
+  "key": "d7174deb132048ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بدِّك؟",
+  "sent": "شو بِدِّك؟"
+ },
+ {
+  "key": "f45a77208dcfb8a9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو هاد؟",
+  "sent": "شو هاد؟"
+ },
+ {
+  "key": "8be214fd5389f645",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من وين إنتِ؟",
+  "sent": "من وين إنتِ؟"
+ },
+ {
+  "key": "c9d805afa4ecc63c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كيفِك؟",
+  "sent": "كيفِك؟"
+ },
+ {
+  "key": "f4f30b3bf15989ac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إيمتى بدِّك قهوة؟",
+  "sent": "إيمتى بِدِّك أَهْوِهْ؟"
+ },
+ {
+  "key": "f9fb0d1b4d68d5a0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "عندِك فكّة؟",
+  "sent": "عندِكْ فكِّة؟؟"
+ }
+]

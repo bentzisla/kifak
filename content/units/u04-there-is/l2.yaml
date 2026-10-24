@@ -105,6 +105,8 @@ exercises:
   questionAudio:
     ar: عندَك وقت؟ / عندِك وقت؟
     heTranslit: עִנְדַכּ וַאְת? / עִנְדִכּ וַאְת?
+    # TODO(audio): should be `speaker: m` (a friend asks); the male take of عندِك وقت؟ was rejected in three rounds
+    # (2026-10-24), so a woman learner still hears it in the female voice. Open item A6.
     byGender:
       m:
         ar: عندَك وقت؟
@@ -122,6 +124,7 @@ exercises:
   questionAudio:
     ar: عندَك فكّة؟ / عندِك فكّة؟
     heTranslit: עִנְדַכּ פַכֶּה? / עִנְדִכּ פַכֶּה?
+    speaker: m
     byGender:
       m:
         ar: عندَك فكّة؟

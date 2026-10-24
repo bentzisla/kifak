@@ -90,6 +90,7 @@ exercises:
   sentence:
     ar: "سميرة: أنا مش ناوية أروح"
     heTranslit: "סַמִירַה: אַנַא מִש נַאוְיֶה אַרוּח"
+    speaker: samira
   gapIndex: 3
   options:
   - ناوي
