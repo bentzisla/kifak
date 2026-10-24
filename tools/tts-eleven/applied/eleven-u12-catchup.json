@@ -727,5 +727,23 @@
   "take": "t2",
   "ar": "إمّي موظّفة في البنك",
   "sent": "إمّي مْوَضّْفِهْ في البنك"
+ },
+ {
+  "key": "a84380f0817a6ce8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "كورة",
+  "sent": "كوره"
+ },
+ {
+  "key": "ca3bb7bb8e902048",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "أنا كمان عندي وظيفة.",
+  "sent": "أنا كمان عندي وضيفة."
  }
 ]
