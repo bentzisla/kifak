@@ -551,3 +551,181 @@ items:
   tags:
   - u11
   reviewStatus: draft
+# Catch-up lessons (ADR 0023): u11.l7, u11.l8.
+- id: w.tlateen
+  kind: word
+  importance: 3
+  text:
+    ar: ثلاثين
+    heTranslit: תְלַאתִין
+  he:
+  - שלושים (30)
+  pos: noun
+  acceptedVariants:
+  - تلاتين
+  audio: []
+  introducedIn: u11.l7
+  tags:
+  - u11
+  reviewStatus: draft
+# TODO(native): the tens spelled with the root letters like U06 (ثلاثين, ثمانين) and said tlātīn, tmānīn? تلاتين accepted.
+- id: g.tens
+  kind: grammar
+  importance: 3
+  text:
+    ar: أربعين · خمسين · ستّين · سبعين · ثمانين · تسعين
+    heTranslit: אַרְבְּעִין · ח'ַמְסִין · סִתִּין · סַבְעִין · תְמַאנִין · תִסְעִין
+  he:
+  - העשרות 40–90 נגמרות ב־ין, כמו ־ים בעברית
+  heExamples:
+  - ארבעים (40)
+  - חמישים (50)
+  - שישים (60)
+  - שבעים (70)
+  - שמונים (80)
+  - תשעים (90)
+  audio: []
+  introducedIn: u11.l7
+  tags:
+  - u11
+  reviewStatus: draft
+# TODO(native): دقيقة daʔīʔa (דְאִיאַה), and دقيقة! alone for "one moment"? The lessons use it only after 11+ (عشرين دقيقة), so the plural دقايق is not taught yet.
+- id: w.d2ee2a
+  kind: word
+  importance: 2
+  text:
+    ar: دقيقة
+    heTranslit: דְאִיאַה
+  he:
+  - דקה
+  pos: noun
+  hearAlso:
+  - ar: دقايق
+    heTranslit: דַאַאיֶא
+    region: רבים, אחרי 3–10 (خمس دقايق); לא נדרש ביחידה
+  audio: []
+  introducedIn: u11.l7
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.marrteen
+  kind: word
+  importance: 2
+  text:
+    ar: مرّتين
+    heTranslit: מַרְתֵין
+  he:
+  - פעמיים
+  pos: adv
+  audio: []
+  introducedIn: u11.l7
+  tags:
+  - u11
+  reviewStatus: draft
+# TODO(native): تقريبا taʔrīban (תַאְרִיבַּן) before the hour (الساعة تقريبا ثلاثة) and before an amount (تقريبا ساعتين)? Spelled without tanwin, like شكرا.
+- id: w.ta2reeban
+  kind: word
+  importance: 2
+  text:
+    ar: تقريبا
+    heTranslit: תַאְרִיבַּן
+    translitOverride: true
+  he:
+  - בערך
+  - כמעט
+  pos: adv
+  audio: []
+  introducedIn: u11.l7
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.shahr
+  kind: word
+  importance: 1
+  text:
+    ar: شهر
+    heTranslit: שַהְר
+  he:
+  - חודש
+  pos: noun
+  audio: []
+  introducedIn: u11.l8
+  tags:
+  - u11
+  reviewStatus: draft
+# TODO(native): the Levantine month names are taught, and شهر خمسة (month five = May) only in a tip card. Is that the right balance for Arabs in Israel, or is the number the everyday form?
+- id: g.months
+  kind: grammar
+  importance: 3
+  text:
+    ar: كانون الثاني · شباط · آذار · نيسان · أيار · حزيران · تمّوز · آب · أيلول · تشرين الأوّل · تشرين الثاني · كانون الأوّل
+    heTranslit: כַּאנוּן אִתַּאנִי · שְבַּאט · אַדַאר · נִיסַאן · אַיַּאר · חְזִירַאן · תַמּוּז · אַבּ · אֵילוּל · תִשְרִין אִלְאַוַּל · תִשְרִין אִתַּאנִי · כַּאנוּן אִלְאַוַּל
+  he:
+  - שמות החודשים, ינואר עד דצמבר
+  heExamples:
+  - ינואר
+  - פברואר
+  - מרץ
+  - אפריל
+  - מאי
+  - יוני
+  - יולי
+  - אוגוסט
+  - ספטמבר
+  - אוקטובר
+  - נובמבר
+  - דצמבר
+  hearAlso:
+  - ar: شهر خمسة
+    heTranslit: שַהְר ח'ַמְסֶה
+    region: החודש לפי מספר (מאי); שכיח מאוד
+  audio: []
+  introducedIn: u11.l8
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.tareekh
+  kind: word
+  importance: 3
+  text:
+    ar: تاريخ
+    heTranslit: תַארִיח'
+  he:
+  - תאריך
+  pos: noun
+  audio: []
+  introducedIn: u11.l8
+  tags:
+  - u11
+  reviewStatus: draft
+# TODO(native): العصر il-ʕaṣr (אִלְעַצְר) for late afternoon, next to بعد الظهر; no ب, like الصبح and المسا?
+- id: w.el3asr
+  kind: word
+  importance: 3
+  text:
+    ar: العصر
+    heTranslit: אִלְעַצְר
+  he:
+  - אחר הצהריים
+  - בשעות אחר הצהריים
+  pos: noun
+  audio: []
+  introducedIn: u11.l8
+  tags:
+  - u11
+  reviewStatus: draft
+# TODO(native): بالنهار (in the daytime) with ب, as opposed to بالليل: natural, or does the teacher's no-ب rule (الصبح, المسا) cover نهار too?
+- id: w.nahar
+  kind: word
+  importance: 3
+  text:
+    ar: نهار
+    heTranslit: נְהַאר
+  he:
+  - יום (שעות האור)
+  pos: noun
+  audio: []
+  introducedIn: u11.l8
+  tags:
+  - u11
+  reviewStatus: draft

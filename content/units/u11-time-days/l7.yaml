@@ -1,0 +1,190 @@
+id: u11.l7
+type: intro
+titleHe: "עשרות ודקות"
+newItems:
+- w.tlateen
+- g.tens
+- w.d2ee2a
+- w.marrteen
+- w.ta2reeban
+reviewItems:
+- w.ishreen
+- w.tlatta3sh
+- w.talaate
+- w.shekel
+- f.X_shekel
+- c.rah_aji
+- w.ba3d
+- w.sa3teen
+- w.yomeen
+- w.usbu3
+- w.maw3ed
+- w.hallaq
+- w.tnteen
+- c.u_nuss
+- w.elyom
+exercises:
+- kind: intro_card
+  item: w.tlateen
+- kind: intro_card
+  item: g.tens
+- kind: tip_card
+  titleHe: עשרות עם ־ין, כמו ־ים בעברית
+  bodyHe: |-
+    כמו {ar:عشرين} (עשרים): העשרות נגמרות ב־ין, ובעברית ב־ים.
+    {ar:ثلاثين} = שלושים, {ar:أربعين} = ארבעים, {ar:خمسين} = חמישים, {ar:سبعين} = שבעים.
+    {b:זהירות}: {ar:ثلطعش} היא שלוש־עשרה, {ar:ثلاثين} היא שלושים.
+    אחרי עשרות השם ביחיד: {ar:ثلاثين شيكل}.
+  examples:
+  - ar: ثلاثين شيكل
+    heTranslit: תְלַאתִין שֵיכֶּל
+  - ar: خمسين شيكل
+    heTranslit: ח'ַמְסִין שֵיכֶּל
+- kind: listen_select
+  prompt: w.tlateen
+  options:
+  - שלושים
+  - שלושה עשר
+  - שלוש
+  - עשרים
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ثلاثين
+      heTranslit: תְלַאתִין
+    he: שלושים (30)
+  - ar:
+      ar: أربعين
+      heTranslit: אַרְבְּעִין
+    he: ארבעים (40)
+  - ar:
+      ar: خمسين
+      heTranslit: ח'ַמְסִין
+    he: חמישים (50)
+  - ar:
+      ar: سبعين
+      heTranslit: סַבְעִין
+    he: שבעים (70)
+  - ar:
+      ar: تسعين
+      heTranslit: תִסְעִין
+    he: תשעים (90)
+- kind: intro_card
+  item: w.d2ee2a
+- kind: intro_card
+  item: w.marrteen
+- kind: intro_card
+  item: w.ta2reeban
+- kind: tip_card
+  titleHe: דקות, פעמיים ובערך
+  bodyHe: |-
+    {ar:عشرين دقيقة} = עשרים דקות: גם כאן השם ביחיד.
+    {ar:مرّتين} = פעמיים, זוגי כמו {ar:يومين} ו-{ar:ساعتين}.
+    {ar:تقريبا} = בערך: {ar:الساعة تقريبا ثلاثة} (השעה בערך שלוש).
+  examples:
+  - ar: عشرين دقيقة
+    heTranslit: עִשְׁרִין דְאִיאַה
+  - ar: مرّتين بالأسبوع
+    heTranslit: מַרְתֵין בִּלְאֻסְבּוּע
+  - ar: الساعة تقريبا ثلاثة
+    heTranslit: אִסַּאעַה תַאְרִיבַּן תַלַאתֶה
+    translitOverride: true
+- kind: tile_build
+  promptHe: אני אבוא בעוד עשרים דקות
+  answer:
+    ar: رح أجي بعد عشرين دقيقة
+    heTranslit: רַח אַגִ'י בַּעְד עִשְׁרִין דְאִיאַה
+  distractors:
+  - مرّتين
+  - ساعتين
+  - قبل
+- kind: listen_type
+  audio:
+    ar: ثلاثين شيكل
+    heTranslit: תְלַאתִין שֵיכֶּל
+  answers:
+  - ثلاثين شيكل
+  - تلاتين شيكل
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلين! وين إنتَ؟ / أهلين! وين إنتِ؟
+      heTranslit: אַהְלֵין! וֵין אִנְתֶה? / אַהְלֵין! וֵין אִנְתִ?
+      byGender:
+        m:
+          ar: أهلين! وين إنتَ؟
+          heTranslit: אַהְלֵין! וֵין אִנְתֶה?
+        f:
+          ar: أهلين! وين إنتِ؟
+          heTranslit: אַהְלֵין! וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: رح أجي بعد عشرين دقيقة.
+      heTranslit: רַח אַגִ'י בַּעְד עִשְׁרִין דְאִיאַה.
+    userTask: speak
+    hintHe: "{אמור|אמרי} ש{תבוא|תבואי} בעוד עשרים דקות"
+  - speaker: samira
+    text:
+      ar: عشرين دقيقة؟ الموعد الساعة ثلاثة!
+      heTranslit: עִשְׁרִין דְאִיאַה? אִלְמַוְעֵד אִסַּאעַה תַלַאתֶה!
+  - speaker: user
+    text:
+      ar: آه. هلّق الساعة تقريبا ثنتين و نص.
+      heTranslit: אַהּ. הַלַּא אִסַּאעַה תַאְרִיבַּן תִנְתֵין וּנֻצּ.
+      translitOverride: true
+    userTask: tile_build
+    hintHe: "{הסכם|הסכימי} ו{אמור|אמרי} שעכשיו השעה בערך שתיים וחצי"
+    distractors:
+    - ثلاثين
+    - مرّتين
+    - قبل
+  - speaker: samira
+    text:
+      ar: تمام. والموعد مرّتين بالأسبوع، يوم الأحد ويوم الأربعا.
+      heTranslit: תַמַאם. וּאִלְמַוְעֵד מַרְתֵין בִּלְאֻסְבּוּע, יוֹם אִלְאַחַד וּיוֹם אִלְאַרְבַּעַא.
+  - speaker: user
+    text:
+      ar: مرّتين بالأسبوع؟ تمام.
+      heTranslit: מַרְתֵין בִּלְאֻסְבּוּע? תַמַאם.
+    userTask: say
+    hintHe: פעמיים בשבוע? בסדר.
+  - speaker: samira
+    text:
+      ar: يسلمو! مع السلامة.
+      heTranslit: יִסְלַמוּ! מַע אִסַּלַאמֶה.
+  - speaker: user
+    text:
+      ar: مع السلامة!
+      heTranslit: מַע אִסַּלַאמֶה!
+    userTask: speak
+    hintHe: "{היפרד|היפרדי}"
+- kind: translate_select
+  promptHe: בערך שעתיים
+  options:
+  - ar: تقريبا ساعتين
+    heTranslit: תַאְרִיבַּן סַאעְתֵין
+    translitOverride: true
+  - ar: مرّتين
+    heTranslit: מַרְתֵין
+  - ar: ساعتين و نص
+    heTranslit: סַאעְתֵין וּנֻצּ
+  - ar: ثلاثين دقيقة
+    heTranslit: תְלַאתִין דְאִיאַה
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: שלושים דקות
+  target:
+    ar: ثلاثين دقيقة
+    heTranslit: תְלַאתִין דְאִיאַה
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: חמישים שקל"
+  target:
+    ar: خمسين شيكل
+    heTranslit: ח'ַמְסִין שֵיכֶּל
+- kind: say_he_to_ar
+  promptHe: פעמיים ביום
+  target:
+    ar: مرّتين باليوم
+    heTranslit: מַרְתֵין בִּלְיוֹם

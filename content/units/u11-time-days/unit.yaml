@@ -66,6 +66,16 @@ newItems:
 - w.ba3d
 - w.abl
 - w.usbu3
+- w.tlateen
+- g.tens
+- w.d2ee2a
+- w.marrteen
+- w.ta2reeban
+- w.shahr
+- g.months
+- w.tareekh
+- w.el3asr
+- w.nahar
 grammarTip:
   titleHe: השעה נקבה, והזוגי כמו בעברית
   bodyHe: |-
@@ -101,3 +111,5 @@ lessons:
 - l5
 
 - l6
+- l7
+- l8

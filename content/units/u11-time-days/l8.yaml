@@ -1,0 +1,202 @@
+id: u11.l8
+type: intro
+titleHe: "חודשים ותאריכים"
+newItems:
+- w.shahr
+- g.months
+- w.tareekh
+- w.el3asr
+- w.nahar
+reviewItems:
+- w.elyom
+- w.bukra
+- w.ashra
+- w.ishreen
+- w.hda3sh
+- w.khamse
+- w.sitte
+- w.elkhamis
+- w.maw3ed
+- f.endak_X
+- w.leel
+- w.issobh
+- c.rah_aji
+- w.ba3d
+- w.abl
+- w.usbu3
+- w.yomeen
+- c.yalla
+exercises:
+- kind: intro_card
+  item: w.shahr
+- kind: intro_card
+  item: g.months
+- kind: tip_card
+  titleHe: חודשים עם שמות מהלוח העברי
+  bodyHe: |-
+    רבים מהשמות מוכרים: {ar:شباط} שבט, {ar:آذار} אדר, {ar:نيسان} ניסן, {ar:أيار} אייר, {ar:تمّوز} תמוז, {ar:آب} אב, {ar:أيلول} אלול.
+    אבל אלה חודשי הלוח הרגיל: {ar:نيسان} הוא תמיד אפריל.
+    שומעים גם את מספר החודש: {ar:شهر خمسة} = מאי.
+  examples:
+  - ar: نيسان
+    heTranslit: נִיסַאן
+  - ar: شهر خمسة
+    heTranslit: שַהְר ח'ַמְסֶה
+- kind: listen_select
+  prompt:
+    ar: نيسان
+    heTranslit: נִיסַאן
+  options:
+  - אפריל
+  - אוגוסט
+  - מרץ
+  - יוני
+  answer: 0
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: كانون الثاني
+      heTranslit: כַּאנוּן אִתַּאנִי
+    he: ינואר
+  - ar:
+      ar: آذار
+      heTranslit: אַדַאר
+    he: מרץ
+  - ar:
+      ar: أيار
+      heTranslit: אַיַּאר
+    he: מאי
+  - ar:
+      ar: آب
+      heTranslit: אַבּ
+    he: אוגוסט
+  - ar:
+      ar: أيلول
+      heTranslit: אֵילוּל
+    he: ספטמבר
+- kind: intro_card
+  item: w.tareekh
+- kind: intro_card
+  item: w.el3asr
+- kind: intro_card
+  item: w.nahar
+- kind: tip_card
+  titleHe: אחר הצהריים ושעות היום
+  bodyHe: |-
+    {ar:العصر} = אחר הצהריים, בין {ar:الظهر} ל-{ar:المسا}. בלי ב', כמו {ar:الصبح}.
+    {ar:بالنهار} = ביום, בשעות האור, מול {ar:بالليل} (בלילה).
+    {ar:شو التاريخ اليوم؟} = מה התאריך היום?
+  examples:
+  - ar: عندي موعد العصر
+    heTranslit: עִנְדִי מַוְעֵד אִלְעַצְר
+  - ar: بالنهار وبالليل
+    heTranslit: בִּנְּהַאר וּבִּלֵּיל
+    translitOverride: true
+- kind: tile_build
+  promptHe: יש לי תור ביום חמישי אחר הצהריים
+  answer:
+    ar: عندي موعد يوم الخميس العصر
+    heTranslit: עִנְדִי מַוְעֵד יוֹם אִלְח'ַמִיס אִלְעַצְר
+  distractors:
+  - الصبح
+  - شهر
+  - بالليل
+- kind: listen_type
+  audio:
+    ar: شو التاريخ اليوم؟
+    heTranslit: שוּ אִתַּארִיח' אִלְיוֹם?
+  answers:
+  - شو التاريخ اليوم؟
+- kind: dialogue
+  lines:
+  - speaker: judy
+    text:
+      ar: شو التاريخ اليوم؟
+      heTranslit: שוּ אִתַּארִיח' אִלְיוֹם?
+  - speaker: user
+    text:
+      ar: اليوم عشرة أيار.
+      heTranslit: אִלְיוֹם עַשְׁרַה אַיַּאר.
+    userTask: speak
+    hintHe: "{אמור|אמרי} שהיום עשרה במאי"
+  - speaker: judy
+    text:
+      ar: وبكرا؟
+      heTranslit: וּבֻּכְּרַא?
+  - speaker: user
+    text:
+      ar: بكرا احدعش أيار.
+      heTranslit: בֻּכְּרַא חְדַעְש אַיַּאר.
+      translitOverride: true
+    userTask: say
+    hintHe: מחר אחד־עשר במאי.
+  - speaker: judy
+    text:
+      ar: عندَك موعد بكرا؟ / عندِك موعد بكرا؟
+      heTranslit: עִנְדַכּ מַוְעֵד בֻּכְּרַא? / עִנְדִכּ מַוְעֵד בֻּכְּרַא?
+      byGender:
+        m:
+          ar: عندَك موعد بكرا؟
+          heTranslit: עִנְדַכּ מַוְעֵד בֻּכְּרַא?
+        f:
+          ar: عندِك موعد بكرا؟
+          heTranslit: עִנְדִכּ מַוְעֵד בֻּכְּרַא?
+  - speaker: user
+    text:
+      ar: آه، بكرا العصر، الساعة خمسة.
+      heTranslit: אַהּ, בֻּכְּרַא אִלְעַצְר, אִסַּאעַה ח'ַמְסֶה.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שכן, מחר אחר הצהריים, בחמש"
+    distractors:
+    - الصبح
+    - شهر
+    - ستّة
+  - speaker: judy
+    text:
+      ar: وأنا هون بالنهار بس.
+      heTranslit: וּאַנַא הוֹן בִּנְּהַאר בַּס.
+  - speaker: user
+    text:
+      ar: تمام. رح أجي قبل العصر.
+      heTranslit: תַמַאם. רַח אַגִ'י אַבְּל אִלְעַצְר.
+    userTask: select
+    hintHe: "{הסכם|הסכימי} ו{אמור|אמרי} ש{תבוא|תבואי} לפני אחר הצהריים"
+    options:
+    - ar: تمام. رح أجي قبل العصر.
+      heTranslit: תַמַאם. רַח אַגִ'י אַבְּל אִלְעַצְר.
+    - ar: بعد شهر.
+      heTranslit: בַּעְד שַהְר.
+    - ar: شو التاريخ اليوم؟
+      heTranslit: שוּ אִתַּארִיח' אִלְיוֹם?
+    answer: 0
+  - speaker: judy
+    text:
+      ar: يلّا! مع السلامة!
+      heTranslit: יַלַּא! מַע אִסַּלַאמֶה!
+- kind: translate_select
+  promptHe: בעוד חודש
+  options:
+  - ar: بعد شهر
+    heTranslit: בַּעְד שַהְר
+  - ar: بعد يومين
+    heTranslit: בַּעְד יוֹמֵין
+  - ar: بعد أسبوع
+    heTranslit: בַּעְד אֻסְבּוּע
+  - ar: قبل شهر
+    heTranslit: אַבְּל שַהְר
+  answer: 0
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: היום עשרים באפריל"
+  target:
+    ar: اليوم عشرين نيسان
+    heTranslit: אִלְיוֹם עִשְׁרִין נִיסַאן
+- kind: say_he_to_ar
+  promptHe: אני אבוא בעוד חודש
+  target:
+    ar: رح أجي بعد شهر
+    heTranslit: רַח אַגִ'י בַּעְד שַהְר
+- kind: say_he_to_ar
+  promptHe: יש לי תור אחר הצהריים
+  target:
+    ar: عندي موعد العصر
+    heTranslit: עִנְדִי מַוְעֵד אִלְעַצְר
