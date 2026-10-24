@@ -1,0 +1,177 @@
+id: u12.l9
+type: frame
+titleHe: "סדר היום"
+newItems:
+- c.bas7a
+- c.b2oom
+- c.ba2ra
+- w.daayman
+- w.a7yaanan
+- w.museeqa
+- c.baghanni
+reviewItems:
+- f.issa3a_X
+- w.sitte
+- w.sabaa
+- w.issobh
+- c.u_nuss
+- w.imeel
+- w.arabi
+- w.shway
+- c.bisma3
+- w.aghani
+- c.shu_bta3mal
+- c.w_inta
+- w.kaman
+- w.bas
+- w.kull
+exercises:
+- kind: intro_card
+  item: c.bas7a
+- kind: intro_card
+  item: c.b2oom
+- kind: intro_card
+  item: c.ba2ra
+- kind: tip_card
+  titleHe: מתעוררים, קמים, קוראים
+  bodyHe: |-
+    {ar:بصحى} = אני {מתעורר|מתעוררת} (פוקח עיניים), {ar:بقوم} = אני {קם|קמה} מהמיטה.
+    {ar:بقرا} (אני {קורא|קוראת}) כמו "קרא" בעברית: ה־{ar:ق} נשמעת א.
+  examples:
+  - ar: بصحى الساعة ستّة
+    heTranslit: בַּצְחַא אִסַּאעַה סִתֶּה
+  - ar: بقرا عربيّ شوي
+    heTranslit: בַּאְרַא עַרַבִּי שְוַיּ
+- kind: listen_select
+  prompt: c.b2oom
+  options:
+  - אני {קם|קמה}
+  - אני {מתעורר|מתעוררת}
+  - אני {קורא|קוראת}
+  - אני שוחה
+  answer: 0
+- kind: tile_build
+  promptHe: אני {מתעורר|מתעוררת} בשש בבוקר
+  answer:
+    ar: بصحى الساعة ستّة الصبح
+    heTranslit: בַּצְחַא אִסַּאעַה סִתֶּה אִצֻּבְּח
+  distractors:
+  - بقوم
+  - بالليل
+  - المسا
+- kind: intro_card
+  item: w.daayman
+- kind: intro_card
+  item: w.a7yaanan
+- kind: intro_card
+  item: w.museeqa
+- kind: intro_card
+  item: c.baghanni
+- kind: fill_gap
+  meaningHe: אני תמיד {שומע|שומעת} מוזיקה
+  explainHe: "{ar:دايما} = תמיד, {ar:أحيانا} = לפעמים."
+  sentence:
+    ar: دايما بسمع موسيقى
+    heTranslit: דַּאיְמַן בִּסְמַע מוּסִיאַא
+    translitOverride: true
+  gapIndex: 0
+  options:
+  - دايما
+  - أحيانا
+  - بكرا
+  - مبارح
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: أحيانا بغنّي
+    heTranslit: אַחְיַאנַן בַּע'ַנִּי
+    translitOverride: true
+  answers:
+  - أحيانا بغنّي
+- kind: dialogue
+  lines:
+  - speaker: judy
+    text:
+      ar: أنا بصحى الساعة سبعة. وإنتَ؟ / أنا بصحى الساعة سبعة. وإنتِ؟
+      heTranslit: אַנַא בַּצְחַא אִסַּאעַה סַבְעַה. וּאִנְתֶה? / אַנַא בַּצְחַא אִסַּאעַה סַבְעַה. וּאִנְתִ?
+      byGender:
+        m:
+          ar: أنا بصحى الساعة سبعة. وإنتَ؟
+          heTranslit: אַנַא בַּצְחַא אִסַּאעַה סַבְעַה. וּאִנְתֶה?
+        f:
+          ar: أنا بصحى الساعة سبعة. وإنتِ؟
+          heTranslit: אַנַא בַּצְחַא אִסַּאעַה סַבְעַה. וּאִנְתִ?
+  - speaker: user
+    text:
+      ar: أنا بصحى الساعة ستّة.
+      heTranslit: אַנַא בַּצְחַא אִסַּאעַה סִתֶּה.
+    userTask: say
+    hintHe: אני {מתעורר|מתעוררת} בשש.
+  - speaker: judy
+    text:
+      ar: ستّة؟! وشو بتعمل الصبح؟ / ستّة؟! وشو بتعملي الصبح؟
+      heTranslit: סִתֶּה?! וּשוּ בְתִעְמַל אִצֻּבְּח? / סִתֶּה?! וּשוּ בְתִעְמְלִי אִצֻּבְּח?
+      byGender:
+        m:
+          ar: ستّة؟! وشو بتعمل الصبح؟
+          heTranslit: סִתֶּה?! וּשוּ בְתִעְמַל אִצֻּבְּח?
+        f:
+          ar: ستّة؟! وشو بتعملي الصبح؟
+          heTranslit: סִתֶּה?! וּשוּ בְתִעְמְלִי אִצֻּבְּח?
+  - speaker: user
+    text:
+      ar: بقرا إيميل وبسمع موسيقى.
+      heTranslit: בַּאְרַא אִימֵיל וּבִּסְמַע מוּסִיאַא.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} ש{אתה קורא|את קוראת} אימייל ו{שומע|שומעת} מוזיקה"
+    distractors:
+    - بغنّي
+    - أحيانا
+    - بقوم
+  - speaker: judy
+    text:
+      ar: وأنا بغنّي الصبح!
+      heTranslit: וּאַנַא בַּע'ַנִּי אִצֻּבְּח!
+  - speaker: user
+    text:
+      ar: دايما؟
+      heTranslit: דַּאיְמַן?
+      translitOverride: true
+    userTask: select
+    hintHe: "{שאל|שאלי} אם היא שרה תמיד"
+    options:
+    - ar: دايما؟
+      heTranslit: דַּאיְמַן?
+      translitOverride: true
+    - ar: ما بعرف.
+      heTranslit: מַא בַּעְרֵף.
+    - ar: بصحى الساعة ستّة.
+      heTranslit: בַּצְחַא אִסַּאעַה סִתֶּה.
+    answer: 0
+  - speaker: judy
+    text:
+      ar: لأ، أحيانا بس.
+      heTranslit: לַאא, אַחְיַאנַן בַּס.
+      translitOverride: true
+  - speaker: user
+    text:
+      ar: وأنا كمان بغنّي أحيانا.
+      heTranslit: וּאַנַא כַּמַאן בַּע'ַנִּי אַחְיַאנַן.
+      translitOverride: true
+    userTask: say
+    hintHe: "{וגם אני שר|וגם אני שרה} לפעמים."
+- kind: say_he_to_ar
+  promptHe: אני {קורא|קוראת} קצת ערבית
+  target:
+    ar: بقرا عربيّ شوي
+    heTranslit: בַּאְרַא עַרַבִּי שְוַיּ
+- kind: say_he_to_ar
+  promptHe: אני תמיד {קם|קמה} בשבע
+  target:
+    ar: دايما بقوم الساعة سبعة
+    heTranslit: דַּאיְמַן בְּאוּם אִסַּאעַה סַבְעַה
+    translitOverride: true
+  alsoAccept:
+  - ar: بقوم دايما الساعة سبعة
+    heTranslit: בְּאוּם דַּאיְמַן אִסַּאעַה סַבְעַה
+    translitOverride: true

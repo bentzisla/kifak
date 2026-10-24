@@ -29,6 +29,7 @@ No change: the lesson is on the path where it belongs.
 
 - The path draws them as new (a "חדש" mark, playable), never as done.
 - Learn shows a card above Continue while the list holds a lesson that teaches words: "נוספו {n} שיעורי השלמה ליחידות שכבר עברת", the next one's unit and title, and one button that plays them in path order, one lesson per tap, like any lesson (XP, review cards, recap). The card can be closed for the day. It never blocks Continue. A lesson added behind the learner that teaches no words (the story lessons ADR 0013 added to U09–U24) is marked new on the path only (Ben, 2026-10-24: the card promises words).
+- A finished unit that holds a catch-up lesson opens on the path, and Learn shows a floating "לשיעור ההשלמה" button while the first one is out of view, next to the "לשיעור הבא" button for the next step (Ben, 2026-10-24).
 - The end of a catch-up lesson offers the next one ("לשיעור ההשלמה הבא", with "סיום" under it) while one is left (Ben, 2026-10-24: "סיום" went back to the path's next lesson).
 - A test-out (ADR 0008 §6) that passed a unit completes its lessons, catch-up ones included once they exist; a test-out from before they existed leaves them in the list like any learner past them.
 

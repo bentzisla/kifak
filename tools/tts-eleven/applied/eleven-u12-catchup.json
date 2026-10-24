@@ -1,0 +1,911 @@
+[
+ {
+  "key": "e022f4bf01927faa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ملعب",
+  "sent": "ملعب"
+ },
+ {
+  "key": "4a5f3906290a44be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بخسر",
+  "sent": "بخسر"
+ },
+ {
+  "key": "94bb099ade33dfb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحضر",
+  "sent": "بحضر"
+ },
+ {
+  "key": "d7aa0651cc5a7f43",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بلعب كورة",
+  "sent": "بلعب كورة"
+ },
+ {
+  "key": "ba317647eb164aff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي لعبة حلوة",
+  "sent": "هاي لعبِهْ حلوِهْ"
+ },
+ {
+  "key": "e4f7d1ece92ef6c0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بلعب كورة يوم السبت",
+  "sent": "بلعب كورة يوم السبت"
+ },
+ {
+  "key": "552ed15e46df0e81",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بلعب كورة يوم السبت. وإنتِ؟",
+  "sent": "أنا بلعب كورة يوم السبت. وإنتِ؟"
+ },
+ {
+  "key": "be4906c193745581",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، بحضر الكورة بس.",
+  "sent": "لأ، بحضر الكورة بس."
+ },
+ {
+  "key": "f9368fc7308dedc0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعال يوم السبت! الملعب قريب من هون.",
+  "sent": "تعال يوم السبت! الملعب أريب من هون."
+ },
+ {
+  "key": "6b74e01f88df882e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعالي يوم السبت! الملعب قريب من هون.",
+  "sent": "تعالي يوم السبت! الملعب أريب من هون."
+ },
+ {
+  "key": "f4f0c34863a91fa5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس أنا دايما بخسر!",
+  "sent": "بس أنا دايما بخسر!"
+ },
+ {
+  "key": "1f852b5f03fa8130",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. رح أجي يوم السبت.",
+  "sent": "تمام. رح أَجِي يوم السبت."
+ },
+ {
+  "key": "44857c1f2bbab9f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا! يوم السبت الساعة أربعة.",
+  "sent": "يلّا! يوم السبت الساعة أربعة."
+ },
+ {
+  "key": "9f7b0e0ab5b5f43f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحضر الكورة مع أبوي",
+  "sent": "بحضر الكورة مع أبوي"
+ },
+ {
+  "key": "3dd4c11bc55e779e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جامعة",
+  "sent": "جامعة"
+ },
+ {
+  "key": "6f02e697fdcbba52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تلميذ",
+  "sent": "تلميز"
+ },
+ {
+  "key": "8b7e2e4a3019b2ea",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تلميذة",
+  "sent": "تلميزِهْ"
+ },
+ {
+  "key": "bcdbb5f06eae6c17",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "امتحان",
+  "sent": "امتحان"
+ },
+ {
+  "key": "784b70b9a041e085",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لغة",
+  "sent": "لغة"
+ },
+ {
+  "key": "2522c16abc8249b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتعلّم",
+  "sent": "بتعلّم"
+ },
+ {
+  "key": "3198be4749cf4716",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعلّم",
+  "sent": "بعلّم"
+ },
+ {
+  "key": "239269175b74f86f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي تلميذة",
+  "sent": "جودي تلميزِهْ"
+ },
+ {
+  "key": "38b252e8931317e4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي امتحان بكرا",
+  "sent": "عندي امتحان بكرا"
+ },
+ {
+  "key": "ffe0ac614393670f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتعلّم عربيّ",
+  "sent": "بتعلّم عَرَبي"
+ },
+ {
+  "key": "95bee226751bd41d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعلّم إنجليزيّ",
+  "sent": "بعلّم إنجليزيّ"
+ },
+ {
+  "key": "1ad348427665ec58",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! شو بتعمل هون؟",
+  "sent": "أهلين! شو بتعمل هون؟"
+ },
+ {
+  "key": "57ec8490a7939e60",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! شو بتعملي هون؟",
+  "sent": "أهلين! شو بتعملي هون؟"
+ },
+ {
+  "key": "5e2c0a45d3783d13",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتعلّم عربيّ.",
+  "sent": "بتعلّم عَرَبي."
+ },
+ {
+  "key": "5e98b21f7d962708",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "منيح! العربيّ لغة حلوة.",
+  "sent": "منيح! العربيّ لغة حلوِهْ."
+ },
+ {
+  "key": "16afe0efaab66ae6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإنتِ؟ بتشتغلي؟",
+  "sent": "وإنتِ؟ بتشتغلي؟"
+ },
+ {
+  "key": "063ce6dd7905b678",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، أنا طالبة. بدرس في الجامعة، وعندي امتحان بكرا.",
+  "sent": "لأ، أنا طالبِهْ. بدرس في الجامعة، وعندي امتحان بكرا."
+ },
+ {
+  "key": "02b41e9d2a1f03bd",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا بعلّم جودي إنجليزيّ المسا.",
+  "sent": "وأنا بعلّم جودي إنجليزيّ المسا."
+ },
+ {
+  "key": "dd0ea0c04fb32e1e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي تلميذة؟",
+  "sent": "جودي تلميزِهْ؟"
+ },
+ {
+  "key": "bbc12587e579df17",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعلّم عبراني",
+  "sent": "بعلّم عبراني"
+ },
+ {
+  "key": "074438211831a33e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "محامي",
+  "sent": "محامي"
+ },
+ {
+  "key": "77e8b0465d56f974",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "محامية",
+  "sent": "محاميِهْ"
+ },
+ {
+  "key": "675a163f8895b666",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شرطي",
+  "sent": "شرطي"
+ },
+ {
+  "key": "4f1d92a66f2b381c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شرطيّة",
+  "sent": "شرطيِّهْ"
+ },
+ {
+  "key": "bb60033bef477dbb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طبّاخ",
+  "sent": "طبّاخ"
+ },
+ {
+  "key": "8e19ebb05d1d1b29",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طبّاخة",
+  "sent": "طبّاخة"
+ },
+ {
+  "key": "2c3df9d16ac64caa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيّاع",
+  "sent": "بيّاع"
+ },
+ {
+  "key": "0f3d1b439f970ce4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيّاعة",
+  "sent": "بيّاعة"
+ },
+ {
+  "key": "d7e9970adbc0af97",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "موظّف",
+  "sent": "موظّف"
+ },
+ {
+  "key": "8b8d426647982e1f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "موظّفة",
+  "sent": "موظّفِهْ"
+ },
+ {
+  "key": "d8b82ca5512ce776",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلّ",
+  "sent": "كلّ"
+ },
+ {
+  "key": "83542ec628ded67a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوي شرطي",
+  "sent": "أخوي شرطي"
+ },
+ {
+  "key": "9ffcc31aa0dd58cf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أختي محامية",
+  "sent": "أختي محاميِهْ"
+ },
+ {
+  "key": "1220352e2941b355",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلّ العيلة بتشتغل",
+  "sent": "كلّ العيلِهْ بتشتغل"
+ },
+ {
+  "key": "772378dbf441b841",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأخوك؟ شو بيشتغل؟",
+  "sent": "وأخوك؟ شو بيشتغل؟"
+ },
+ {
+  "key": "58b93c69e25c1d44",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أخوي شرطي. بيشتغل بالليل.",
+  "sent": "أخوي شرطي. بيشتغل بالليل."
+ },
+ {
+  "key": "b7d8673f581e0653",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أختي محامية.",
+  "sent": "أختي محاميِهْ."
+ },
+ {
+  "key": "047e20207d6d8eaf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! وإنتَ؟",
+  "sent": "ما شاء الله! وإنْتِهْ؟"
+ },
+ {
+  "key": "92320869df7c5767",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! وإنتِ؟",
+  "sent": "ما شاء الله! وإنتِ؟"
+ },
+ {
+  "key": "5f51cec7756687a9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا طبّاخ في مطعم.",
+  "sent": "أنا طبّاخ في مطعم."
+ },
+ {
+  "key": "b37320c5a90d846d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "والأكل زاكي؟",
+  "sent": "والأكل زاكي؟"
+ },
+ {
+  "key": "c2259d7f1bf7b74a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، الأكل زاكي كتير!",
+  "sent": "آه، الأكل زاكي كتير!"
+ },
+ {
+  "key": "58914aa501fa2a29",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العيلة كبيرة",
+  "sent": "العيلِهْ كبيرِهْ"
+ },
+ {
+  "key": "263ea3e7d91f75c2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي بيشتغل في السوق",
+  "sent": "أبوي بيشتغل في السوأ"
+ },
+ {
+  "key": "c81736a709772ec7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بصحى",
+  "sent": "بصحى"
+ },
+ {
+  "key": "8e6619dee8f3bcfe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقوم",
+  "sent": "بأوم"
+ },
+ {
+  "key": "c89a59f166b9666d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقرا",
+  "sent": "بأرا"
+ },
+ {
+  "key": "6dfb576154cb7c64",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دايما",
+  "sent": "دايما"
+ },
+ {
+  "key": "0e3c785c49bda4c9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحيانا",
+  "sent": "أحيانا"
+ },
+ {
+  "key": "a4148686225f84c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقرا عربيّ شوي",
+  "sent": "بأرا عَرَبي شوي"
+ },
+ {
+  "key": "28750daaf35dc66a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بصحى الساعة ستّة الصبح",
+  "sent": "بصحى الساعة ستِّهْ الصبح"
+ },
+ {
+  "key": "ba11d2132eb38d88",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دايما بسمع موسيقى",
+  "sent": "دايما بسمع موسيأى"
+ },
+ {
+  "key": "72890a4f68010273",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بصحى الساعة سبعة. وإنتَ؟",
+  "sent": "أنا بصحى الساعة سبعة. وإنْتِهْ؟"
+ },
+ {
+  "key": "1497ef0b6c937ae3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بصحى الساعة سبعة. وإنتِ؟",
+  "sent": "أنا بصحى الساعة سبعة. وإنتِ؟"
+ },
+ {
+  "key": "c221aa51e70f39b2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا بصحى الساعة ستّة.",
+  "sent": "أنا بصحى الساعة ستِّهْ."
+ },
+ {
+  "key": "f667d56bc9ba0c3e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ستّة؟! وشو بتعمل الصبح؟",
+  "sent": "ستِّهْ؟! وشو بتعمل الصبح؟"
+ },
+ {
+  "key": "0112f36fa19cf13e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ستّة؟! وشو بتعملي الصبح؟",
+  "sent": "ستِّهْ؟! وشو بتعملي الصبح؟"
+ },
+ {
+  "key": "a8eadceb4090d7e0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا بغنّي الصبح!",
+  "sent": "وأنا بغنّي الصبح!"
+ },
+ {
+  "key": "b466555dfdaa7851",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دايما؟",
+  "sent": "دايما؟"
+ },
+ {
+  "key": "587378124e4e6ef7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بصحى الساعة ستّة.",
+  "sent": "بصحى الساعة ستِّهْ."
+ },
+ {
+  "key": "8ae51e6465f7b682",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، أحيانا بس.",
+  "sent": "لأ، أحيانا بس."
+ },
+ {
+  "key": "7c2f444181144fa3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا كمان بغنّي أحيانا.",
+  "sent": "وأنا كمان بغنّي أحيانا."
+ },
+ {
+  "key": "ab6a5c67c3f70887",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دايما بقوم الساعة سبعة",
+  "sent": "دايما بأوم الساعة سبعة"
+ },
+ {
+  "key": "715615b702ccc045",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا بلعب كورة يوم السبت. وإنتَ؟",
+  "sent": "أنا بلعب كَوْرَة يوم السبت. وإنْتِهْ؟"
+ },
+ {
+  "key": "83faf0a510f83c2e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "وظيفة",
+  "sent": "وَضيفِهْ"
+ },
+ {
+  "key": "cd72b642f1cf16ad",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "آه، جودي تلميذة، وعندها وظيفة كلّ يوم!",
+  "sent": "آه، جودي تِلْميزِهْ، وعندها وَضيفِهْ كُلّ يوم!"
+ },
+ {
+  "key": "2e3a3bc287c8f2fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "إمّي موظّفة في البنك",
+  "sent": "إمّي مْوَضّْفِهْ في البنك"
+ },
+ {
+  "key": "a84380f0817a6ce8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "كورة",
+  "sent": "كوره"
+ },
+ {
+  "key": "ca3bb7bb8e902048",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "أنا كمان عندي وظيفة.",
+  "sent": "أنا كمان عندي وضيفة."
+ },
+ {
+  "key": "dd449d8cc68fbd4c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لعبة",
+  "sent": "لِعْبِهْ"
+ },
+ {
+  "key": "4e22fb33e87f776c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بركض",
+  "sent": "بَرْكُض"
+ },
+ {
+  "key": "24bc424ed32d620e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بربح",
+  "sent": "بَرْبَح"
+ },
+ {
+  "key": "2821760911ba904d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحيانا بربح وأحيانا بخسر",
+  "sent": "أَحْيانَنْ بَرْبَح وأَحْيانَنْ بَخْسَر"
+ },
+ {
+  "key": "1342d1e2229bf2ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا كمان! أحيانا بربح وأحيانا بخسر.",
+  "sent": "أنا كمان! أَحْيانَنْ بَرْبَح وأَحْيانَنْ بَخْسَر."
+ },
+ {
+  "key": "ed2fd242f78ca474",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بركض كلّ يوم الصبح",
+  "sent": "بَرْكُض كُلّ يوم الصبح"
+ },
+ {
+  "key": "7e19a8f5002397f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشتغل في شركة.",
+  "sent": "بشتغل في شِرْكِهْ."
+ },
+ {
+  "key": "696973e3ef060965",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مبرمج، وأبوي بيّاع في السوق.",
+  "sent": "أنا مْبَرْمِج، وأبوي بيّاع في السّوءْ."
+ },
+ {
+  "key": "f5799bc7805455cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلّ العيلة بتشتغل!",
+  "sent": "كُلّ العيلِهْ بتشتغل!"
+ },
+ {
+  "key": "672e2ce02d7b13c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي بيّاع في السوق",
+  "sent": "أبوي بيّاع في السّوءْ"
+ },
+ {
+  "key": "73ff2ecf8934e86e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "موسيقى",
+  "sent": "مُوسِيأا"
+ },
+ {
+  "key": "09f8a3cc2199adf0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بغنّي",
+  "sent": "بَغَنّي"
+ },
+ {
+  "key": "853a2ff38099fb56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحيانا بغنّي",
+  "sent": "أَحْيانَنْ بَغَنّي"
+ },
+ {
+  "key": "a690eca0ed476fa9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقرا إيميل وبسمع موسيقى.",
+  "sent": "بأرا إيميل وبسمع مُوسِيأا."
+ },
+ {
+  "key": "cca4c4ad41e2c295",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "أنا طبّاخة في مطعم.",
+  "sent": "أنا طبّاخة في مطعم."
+ },
+ {
+  "key": "2146be2a8bb7b2ff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "كلّ يوم بشتغل",
+  "sent": "كُلّ يوم بَشْتْغِل"
+ },
+ {
+  "key": "7f8b1b89c09f1383",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "بصحى الساعة ستّة",
+  "sent": "بَصْحَى الساعة ستِّهْ"
+ },
+ {
+  "key": "5fa79b7bd00270fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "سميرة طالبة في الجامعة",
+  "sent": "سميرة طالبِهْ، في الجامعة"
+ }
+]

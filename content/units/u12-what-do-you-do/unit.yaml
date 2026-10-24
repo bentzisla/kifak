@@ -69,6 +69,33 @@ newItems:
 - w.zabun
 - c.sawa
 - w.imeel
+- w.jaam3a
+- w.tilmeez
+- w.imti7aan
+- w.wazeefe
+- w.lugha
+- c.bit3allam
+- c.ba3allem
+- w.muhaami
+- w.shurti
+- w.tabbaakh
+- w.bayyaa3
+- w.mwazzaf
+- w.kull
+- c.bas7a
+- c.b2oom
+- c.ba2ra
+- w.daayman
+- w.a7yaanan
+- w.museeqa
+- c.baghanni
+- w.li3be
+- w.koora
+- w.mal3ab
+- c.barkod
+- c.barba7
+- c.bakhsar
+- c.ba7dar
 grammarTip:
   titleHe: ב- לפני הפועל מסמנת הווה, לא עתיד
   bodyHe: |-
@@ -116,3 +143,7 @@ lessons:
 - l5
 
 - l6
+- l7
+- l8
+- l9
+- l10

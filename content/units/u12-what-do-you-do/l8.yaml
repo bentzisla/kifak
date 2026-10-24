@@ -1,0 +1,199 @@
+id: u12.l8
+type: intro
+titleHe: "מקצועות במשפחה"
+newItems:
+- w.muhaami
+- w.shurti
+- w.tabbaakh
+- w.bayyaa3
+- w.mwazzaf
+- w.kull
+reviewItems:
+- w.axuuy
+- w.ukhti
+- w.abuuy
+- w.immi
+- w.axuuk
+- w.eele
+- w.soo
+- w.bank
+- w.matam
+- c.byishtghil
+- c.btishtghil
+- w.mubarmij
+- c.batbukh
+- w.leel
+- c.mashallah
+- w.akel
+- w.zaaki
+- w.kteer
+- c.kull_yom
+exercises:
+- kind: intro_card
+  item: w.muhaami
+- kind: intro_card
+  item: w.shurti
+- kind: intro_card
+  item: w.tabbaakh
+- kind: listen_select
+  prompt: w.shurti
+  options:
+  - שוטר
+  - עורך דין
+  - טבח
+  - מתכנת
+  answer: 0
+- kind: tile_build
+  promptHe: אחי שוטר
+  answer:
+    ar: أخوي شرطي
+    heTranslit: אַח'וּי שֻׁרְטִי
+  distractors:
+  - طبّاخ
+  - محامي
+  - إمّي
+- kind: intro_card
+  item: w.bayyaa3
+- kind: intro_card
+  item: w.mwazzaf
+- kind: intro_card
+  item: w.kull
+- kind: tip_card
+  titleHe: מקצוע מהפועל, כמו בעברית
+  bodyHe: |-
+    {ar:بطبخ} (אני {מבשל|מבשלת}) ← {ar:طبّاخ} (טבח), ובעברית ט־ב־ח.
+    באותו משקל: {ar:بيّاع} (מוכר) מהפועל למכור.
+    לאישה מוסיפים ة: {ar:طبّاخة}, {ar:محامية}, {ar:موظّفة}.
+    {ar:كلّ} = כל: {ar:كلّ يوم}, {ar:كلّ العيلة}.
+  examples:
+  - ar: أختي محامية
+    heTranslit: אֻח'ְתִי מֻחַאמְיֶה
+  - ar: كلّ العيلة بتشتغل
+    heTranslit: כֻּלּ אִלְעֵילֶה בְּתִשְתְע'ֵל
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: محامي
+      heTranslit: מֻחַאמִי
+    he: עורך דין
+  - ar:
+      ar: شرطي
+      heTranslit: שֻׁרְטִי
+    he: שוטר
+  - ar:
+      ar: طبّاخ
+      heTranslit: טַבַּאח'
+    he: טבח
+  - ar:
+      ar: بيّاع
+      heTranslit: בַּיַּאע
+    he: מוכר
+  - ar:
+      ar: موظّف
+      heTranslit: מְוַטַּ'ף
+    he: פקיד
+- kind: tile_build
+  promptHe: אמא שלי פקידה בבנק
+  answer:
+    ar: إمّي موظّفة في البنك
+    heTranslit: אִמִּי מְוַטַּ'פֶה פִי אִלְבַּנְכּ
+  distractors:
+  - السوق
+  - محامي
+  - شرطي
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أنا مبرمج، وأبوي بيّاع في السوق.
+      heTranslit: אַנַא מְבַרְמֶג', וּאַבוּי בַּיַּאע פִי אִסּוּא.
+  - speaker: user
+    text:
+      ar: وأخوك؟ شو بيشتغل؟
+      heTranslit: וּאַח'וּכּ? שוּ בִּישְתְע'ֵל?
+    userTask: tile_build
+    hintHe: "{שאל|שאלי} במה אחיו עובד"
+    distractors:
+    - بيّاع
+    - أختي
+    - كلّ
+  - speaker: karim
+    text:
+      ar: أخوي شرطي. بيشتغل بالليل.
+      heTranslit: אַח'וּי שֻׁרְטִי. בִּישְתְע'ֵל בִּלֵּיל.
+  - speaker: user
+    text:
+      ar: أختي محامية.
+      heTranslit: אֻח'ְתִי מֻחַאמְיֶה.
+    userTask: speak
+    hintHe: "{אמור|אמרי} שאחותך עורכת דין"
+  - speaker: karim
+    text:
+      ar: ما شاء الله! وإنتَ؟ / ما شاء الله! وإنتِ؟
+      heTranslit: מַאשַאלְלַה! וּאִנְתֶה? / מַאשַאלְלַה! וּאִנְתִ?
+      byGender:
+        m:
+          ar: ما شاء الله! وإنتَ؟
+          heTranslit: מַאשַאלְלַה! וּאִנְתֶה?
+        f:
+          ar: ما شاء الله! وإنتِ؟
+          heTranslit: מַאשַאלְלַה! וּאִנְתִ?
+  - speaker: user
+    text:
+      ar: أنا طبّاخ في مطعم. / أنا طبّاخة في مطعم.
+      heTranslit: אַנַא טַבַּאח' פִי מַטְעַם. / אַנַא טַבַּאח'ַה פִי מַטְעַם.
+      byGender:
+        m:
+          ar: أنا طبّاخ في مطعم.
+          heTranslit: אַנַא טַבַּאח' פִי מַטְעַם.
+        f:
+          ar: أنا طبّاخة في مطعم.
+          heTranslit: אַנַא טַבַּאח'ַה פִי מַטְעַם.
+    userTask: say
+    hintHe: אני {טבח|טבחית} במסעדה.
+  - speaker: karim
+    text:
+      ar: والأكل زاكي؟
+      heTranslit: וּאִלְאַכֶל זַאכִּי?
+  - speaker: user
+    text:
+      ar: آه، الأكل زاكي كتير!
+      heTranslit: אַהּ, אִלְאַכֶל זַאכִּי כְּתִיר!
+    userTask: speak
+    hintHe: "{אמור|אמרי} שכן, האוכל טעים מאוד"
+  - speaker: karim
+    text:
+      ar: كلّ العيلة بتشتغل!
+      heTranslit: כֻּלּ אִלְעֵילֶה בְּתִשְתְע'ֵל!
+- kind: translate_select
+  promptHe: כל המשפחה עובדת
+  options:
+  - ar: كلّ العيلة بتشتغل
+    heTranslit: כֻּלּ אִלְעֵילֶה בְּתִשְתְע'ֵל
+  - ar: كلّ يوم بشتغل
+    heTranslit: כֻּלּ יוֹם בַּשְתְע'ֵל
+  - ar: العيلة كبيرة
+    heTranslit: אִלְעֵילֶה כְּבִירֶה
+  - ar: أبوي بيشتغل في السوق
+    heTranslit: אַבוּי בִּישְתְע'ֵל פִי אִסּוּא
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: إمّي موظّفة في البنك
+    heTranslit: אִמִּי מְוַטַּ'פֶה פִי אִלְבַּנְכּ
+  options:
+  - אמא שלי פקידה בבנק
+  - אחותי עורכת דין
+  - אבא שלי מוכר בשוק
+  - אחי טבח במסעדה
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אבא שלי מוכר בשוק
+  target:
+    ar: أبوي بيّاع في السوق
+    heTranslit: אַבוּי בַּיַּאע פִי אִסּוּא
+- kind: say_he_to_ar
+  promptHe: אחי שוטר
+  target:
+    ar: أخوي شرطي
+    heTranslit: אַח'וּי שֻׁרְטִי
