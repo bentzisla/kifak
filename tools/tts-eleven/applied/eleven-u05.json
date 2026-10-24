@@ -133,5 +133,23 @@
   "take": "t0",
   "ar": "فوق",
   "sent": "فوأ"
+ },
+ {
+  "key": "86d0e494f285da6c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بوسطة",
+  "sent": "بوسْطَة"
+ },
+ {
+  "key": "49c0c7f9b8233dfe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فوق البنك",
+  "sent": "فوءْ البنك"
  }
 ]
