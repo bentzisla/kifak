@@ -102,7 +102,7 @@ words:
   - { level: A2, ar: أكيد, he: בטוח, items: [w.akeed] }
   - { level: A2, ar: مزبوط, he: בדיוק, catchUp: u28 }
   - { level: A2, ar: عن جدّ, he: באמת, items: [c.3an_jadd] }
-  - { level: A2, ar: تقريباً, he: כמעט, catchUp: u11 }
+  - { level: A2, ar: تقريباً, he: כמעט, items: [w.ta2reeban] }
   - { level: A2, ar: بسّ, he: רק, items: [w.bas] }
   - { level: A2, ar: دغري, he: ישר, items: [w.dughri] }
   # Quantifiers
@@ -156,8 +156,8 @@ words:
   - { level: A1, ar: اطنعش, he: שתים עשרה, items: [w.tna3sh] }
   - { level: A1, ar: تلطعش, he: 13–19, items: [w.tlatta3sh, w.arba3ta3sh] }
   - { level: A1, ar: عشرين, he: עשרים, items: [w.ishreen] }
-  - { level: A2, ar: تلاتين, he: שלושים, catchUp: u11 }
-  - { level: A2, ar: أربعين, he: 40–90, catchUp: u11 }
+  - { level: A2, ar: تلاتين, he: שלושים, items: [w.tlateen] }
+  - { level: A2, ar: أربعين, he: 40–90, items: [g.tens] }
   - { level: A2, ar: مية, he: מאה, items: [w.miyye] }
   - { level: A2, ar: ألف, he: אלף, items: [w.alf] }
   - { level: A2, ar: أوّل, he: ראשון, items: [c.awwal_yom, c.awwal_shi] }
@@ -165,14 +165,14 @@ words:
   - { level: A2, ar: تالت, he: שלישי, catchUp: u24 }
   # Time
   - { level: A1, ar: ساعة, he: שעה, items: [w.sa3a] }
-  - { level: A1, ar: دقيقة, he: דקה, catchUp: u11 }
+  - { level: A1, ar: دقيقة, he: דקה, items: [w.d2ee2a] }
   - { level: A1, ar: يوم, he: יום, items: [w.elyom, w.yom] }
   - { level: A1, ar: أسبوع, he: שבוע, items: [w.eljum3a, w.usbu3] }
-  - { level: A1, ar: شهر, he: חודש, catchUp: u11 }
+  - { level: A1, ar: شهر, he: חודש, items: [w.shahr] }
   - { level: A1, ar: سنة, he: שנה, items: [w.sana] }
   - { level: A1, ar: الصبح, he: בוקר, items: [w.issobh] }
   - { level: A1, ar: الظهر, he: צהריים, items: [w.elduhr] }
-  - { level: A2, ar: العصر, he: אחר הצהריים, catchUp: u11 }
+  - { level: A2, ar: العصر, he: אחר הצהריים, items: [w.el3asr] }
   - { level: A1, ar: المسا, he: ערב, items: [w.elmasa] }
   - { level: A1, ar: الليل, he: לילה, items: [w.leel] }
   - { level: A1, ar: اليوم, he: היום, items: [w.elyom] }
@@ -190,7 +190,7 @@ words:
   - { level: A2, ar: ويك إند, he: סוף שבוע, items: [c.akher_usbu3] }
   - { level: A2, ar: عطلة, he: חופשה, items: [w.ijaaze] }
   - { level: A2, ar: عيد ميلاد, he: יום הולדת, items: [c.3eed_milad] }
-  - { level: A2, ar: كانون, he: שמות החודשים, catchUp: u11 }
+  - { level: A2, ar: كانون, he: שמות החודשים, items: [g.months] }
   # People
   - { level: A1, ar: زلمة, he: גבר, items: [w.zalame] }
   - { level: A1, ar: مرة, he: אישה, items: [w.mara] }
@@ -481,7 +481,7 @@ words:
   - { level: A2, ar: مثلاً, he: למשל, catchUp: u28 }
   - { level: A2, ar: عادةً, he: בדרך כלל, catchUp: u22 }
   - { level: A2, ar: علطول, he: מיד, catchUp: u20 }
-  - { level: A2, ar: مرّتين, he: פעמיים, catchUp: u11 }
+  - { level: A2, ar: مرّتين, he: פעמיים, items: [w.marrteen] }
   - { level: A2, ar: مش مهمّ, he: לא חשוב, catchUp: u29 }
   - { level: A1, ar: السلام عليكم, he: שלום עליכם, items: [c.assalamu_alaikum] }
   - { level: A1, ar: وعليكم السلام, he: ועליכם השלום, items: [c.wa_alaikum_issalam] }
@@ -504,9 +504,9 @@ words:
   - { level: A2, ar: تامن, he: שמיני, catchUp: u24 }
   - { level: A2, ar: تاسع, he: תשיעי, catchUp: u24 }
   - { level: A2, ar: عاشر, he: עשירי, catchUp: u24 }
-  - { level: A2, ar: تاريخ, he: תאריך, catchUp: u11 }
+  - { level: A2, ar: تاريخ, he: תאריך, items: [w.tareekh] }
   - { level: A2, ar: عمر, he: גיל, items: [c.addesh_3umrak, f.3umri_X] }
-  - { level: A1, ar: نهار, he: יום (שעות האור), catchUp: u11 }
+  - { level: A1, ar: نهار, he: יום (שעות האור), items: [w.nahar] }
   - { level: A2, ar: إبن عمّ, he: בן דוד, items: [c.ibn_3ammi] }
   - { level: A2, ar: حفيد, he: נכד, items: [w.hafeed] }
   - { level: A2, ar: محامي, he: עורך דין, catchUp: u12 }
