@@ -37,6 +37,7 @@ export function ReportHost({ children }: { children: ReactNode }) {
   const available = useReportsAvailable();
   const pathname = usePathname();
   const target = useReportSheet((s) => s.target);
+  const shot = useReportSheet((s) => s.shot);
   const detector = useRef(createPinchDetector()).current;
 
   useEffect(() => {
@@ -52,7 +53,8 @@ export function ReportHost({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (Platform.OS !== 'web' || !available || typeof window === 'undefined') return;
     const onKey = (e: KeyboardEvent) => {
-      if (!isReportShortcut(e) || useReportSheet.getState().target) return;
+      const sheet = useReportSheet.getState();
+      if (!isReportShortcut(e) || sheet.target || sheet.capturing) return;
       e.preventDefault();
       openScreenReport();
     };
@@ -61,7 +63,8 @@ export function ReportHost({ children }: { children: ReactNode }) {
   }, [available]);
 
   const openReport = useCallback(() => {
-    if (useReportSheet.getState().target) return;
+    const sheet = useReportSheet.getState();
+    if (sheet.target || sheet.capturing) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     openScreenReport();
   }, []);
@@ -104,11 +107,11 @@ export function ReportHost({ children }: { children: ReactNode }) {
   );
 
   const close = useCallback(() => useReportSheet.getState().close(), []);
-  const send = useCallback((reason: string, note: string) => {
+  const send = useCallback((reason: string, note: string, screenshot: string | null) => {
     const current = useReportSheet.getState().target;
     if (!current) return;
     useReportSheet.getState().close(); // at once: sending never keeps the learner waiting
-    void sendReport(current, reason, note).then((outcome) =>
+    void sendReport(current, reason, note, screenshot).then((outcome) =>
       showReportToast(outcome === 'sent' ? copy.thanks : outcome === 'queued' ? copy.later : copy.failed),
     );
   }, []);
@@ -116,7 +119,7 @@ export function ReportHost({ children }: { children: ReactNode }) {
   return (
     <View style={styles.fill} {...touchProps}>
       {children}
-      {available && target ? <ReportSheet key={target.source} target={target} onClose={close} onSend={send} /> : null}
+      {available && target ? <ReportSheet key={target.source} target={target} shot={shot} onClose={close} onSend={send} /> : null}
       <ReportToast />
     </View>
   );

@@ -19,7 +19,13 @@ export type ReportRow = {
   verdict: string | null;
   created_at: string;
   handled_at: string | null;
+  /** 1 when the report has a screenshot (ADR 0011 §4a); selected by `listSql`. */
+  has_screenshot?: number;
+  /** Set by `reports list --shots <dir>`: where the screenshot was saved. */
+  screenshot_file?: string;
 };
+
+export type ScreenshotRow = { bytes: number; hex: string };
 
 export type ReportGroup = { exerciseId: string | null; exerciseKind: string | null; route: string | null; reports: ReportRow[] };
 export type LessonGroup = { lessonId: string | null; groups: ReportGroup[] };
@@ -35,6 +41,9 @@ export const USER_ID_PATTERN: RegExp;
 export function parseReportRef(value: unknown): { userId: string; id: string } | null;
 export function handleSql(refs: readonly string[], now: Date): string;
 export function handledAmongSql(refs: readonly string[]): string;
+export function screenshotSql(ref: string): string;
+export function screenshotBytes(row: unknown): Uint8Array;
+export function screenshotFileName(ref: string): string;
 export function parseWranglerResult(stdout: string): { rows: ReportRow[]; changes: number };
 export function groupReports(rows: readonly ReportRow[]): LessonGroup[];
 export function formatMarkdown(rows: readonly ReportRow[], options?: { all?: boolean }): string;

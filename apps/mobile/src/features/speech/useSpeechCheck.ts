@@ -20,7 +20,7 @@ import {
 } from '@/features/audio/listenWindow';
 
 import { markUnsupported, peekEngine, resolveEngine, type Engine } from './engine';
-import { addResult, candidates, emptyHeard, heardAnything, type Heard } from './transcript';
+import { addResult, candidates, emptyHeard, heardAnything, saidItAll, type Heard } from './transcript';
 
 /**
  * - starting: the start earcon plays and the recognizer opens the microphone (nothing is heard yet);
@@ -94,6 +94,9 @@ export interface SpeechCheck {
   level: Animated.Value;
 }
 
+/** After the whole answer is heard, how long listening stays open for a trailing syllable. */
+const SAID_IT_ALL_GRACE_MS = 400;
+
 /**
  * Automatic speech check through the device recognizer (ADR 0004). Never throws: every failure ends in
  * state 'error', and the caller falls back to record & compare. The app decides when listening ends (continuous mode and
@@ -109,6 +112,7 @@ export function useSpeechCheck(): SpeechCheck {
 
   const stateRef = useRef<SpeechState>('idle');
   const expectedRef = useRef<string[]>([]);
+  const doneTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timers = useRef<{
     tick?: ReturnType<typeof setInterval>;
     result?: ReturnType<typeof setTimeout>;
@@ -155,6 +159,8 @@ export function useSpeechCheck(): SpeechCheck {
     clearTimeout(timers.current.result);
     clearTimeout(timers.current.start);
     timers.current = {};
+    clearTimeout(doneTimer.current);
+    doneTimer.current = undefined;
   }, []);
 
   /** The microphone has closed: the end cue, once per opened microphone. */
@@ -276,7 +282,15 @@ export function useSpeechCheck(): SpeechCheck {
     lastText.current = text;
     if (stateRef.current === 'starting') openMic();
     if (listenWin.current) listenWin.current = markProgress(listenWin.current, Date.now());
-  }, [openMic]);
+    // The whole expected sentence is already heard: close the microphone now, after a short grace for a final
+    // syllable, instead of waiting for silence.
+    if (stateRef.current === 'listening' && !doneTimer.current && saidItAll(candidates(heard.current), expectedRef.current)) {
+      doneTimer.current = setTimeout(() => {
+        doneTimer.current = undefined;
+        stop();
+      }, SAID_IT_ALL_GRACE_MS);
+    }
+  }, [openMic, stop]);
 
   /** Starts one recognizer run with the options of the current attempt. */
   const runRecognizer = useCallback(

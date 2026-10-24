@@ -1,6 +1,6 @@
 import { heG } from '@app/core';
 import { useEffect, useState } from 'react';
-import { Modal, View } from 'react-native';
+import { Modal, ScrollView, View } from 'react-native';
 
 import { appVersion, changelog, useAppStore } from '@/data';
 import { CollapseControl } from '@/features/whatsNew/CollapseControl';
@@ -40,7 +40,7 @@ export function WhatsNew() {
       <View style={{ flex: 1, backgroundColor: theme.colors.scrim, justifyContent: 'center', padding: theme.space.s7 }}>
         <View
           testID="whats-new"
-          style={{ backgroundColor: theme.colors.surfaceRaised, borderRadius: theme.radius.xl, padding: theme.space.s7, gap: theme.space.s4 }}
+          style={{ backgroundColor: theme.colors.surfaceRaised, borderRadius: theme.radius.xl, padding: theme.space.s7, gap: theme.space.s4, maxHeight: '85%' }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <Icon name="sparkles" size={22} color="primary" />
@@ -55,16 +55,20 @@ export function WhatsNew() {
             </View>
             <AppText variant="heSmall" color="textSecondary">{`גרסה ${appVersion}`}</AppText>
           </View>
-          {notesOpen
-            ? entry.items.map((item) => (
+          {/* A long list scrolls inside the card; the button below always stays on screen (Ben, 1.9.68: the list ran
+              past the bottom of the phone with no way to scroll). */}
+          {notesOpen ? (
+            <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ gap: theme.space.s4 }} testID="whats-new-list">
+              {entry.items.map((item) => (
                 <View key={item} testID="whats-new-item" style={{ flexDirection: 'row', gap: theme.space.s3, alignItems: 'flex-start' }}>
                   <View style={{ paddingTop: 5 }}>
                     <Icon name="checkCircle" size={18} color="success" />
                   </View>
                   <AppText style={{ flex: 1 }}>{heG(item, useAppStore.getState().prefs.addressGender)}</AppText>
                 </View>
-              ))
-            : null}
+              ))}
+            </ScrollView>
+          ) : null}
           <Button testID="whats-new-close" title="יופי, הבנתי" onPress={close} fullWidth />
         </View>
       </View>

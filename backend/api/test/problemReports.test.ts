@@ -2,6 +2,10 @@ import {
   ApiError,
   EXERCISE_REPORT_REASONS,
   MAX_PROBLEM_REPORT_BODY_BYTES,
+  MAX_PROBLEM_REPORT_SCREENSHOT_BYTES,
+  MAX_PROBLEM_REPORT_WITH_SCREENSHOT_BODY_BYTES,
+  PROBLEM_REPORT_SCREENSHOTS_PER_DAY,
+  PROBLEM_REPORT_SCREENSHOTS_STORED,
   PROBLEM_REPORTS_PER_DAY,
   PROBLEM_REPORTS_PER_MINUTE,
   ProblemReportResponse,
@@ -11,7 +15,8 @@ import {
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { HANDLED_REPORT_KEEP_DAYS, REPORT_KEEP_DAYS, sweepProblemReports } from "../src/problemReports/sweep";
-import { client, clock, DAY_MS, T0, unique, uuidv7 } from "./helpers";
+import { MAX_DB_BYTES_FOR_SCREENSHOTS } from "../src/routes/problemReports";
+import { client, clock, DAY_MS, makeApp, T0, testEnv, unique, uuidv7 } from "./helpers";
 
 beforeEach(() => {
   clock.ms = T0;
@@ -169,17 +174,17 @@ describe("POST /v1/problem-reports", () => {
     expect(await count(a.user.id)).toBe(0);
   });
 
-  it("refuses a body over 4 KB with 413, by header and by counting the stream", async () => {
+  it("refuses a body over the limit (a report with a maximal screenshot) with 413, by header and by counting the stream", async () => {
     const c = client();
     const a = await c.signIn();
-    const stream = await c.call("/v1/problem-reports", { method: "POST", bearer: a.bearer, body: "x".repeat(MAX_PROBLEM_REPORT_BODY_BYTES + 1) });
+    const stream = await c.call("/v1/problem-reports", { method: "POST", bearer: a.bearer, body: "x".repeat(MAX_PROBLEM_REPORT_WITH_SCREENSHOT_BODY_BYTES + 1) });
     expect(stream.status).toBe(413);
     expect(ApiError.parse(stream.json()).error.code).toBe("payload_too_large");
     const declared = await c.call("/v1/problem-reports", {
       method: "POST",
       bearer: a.bearer,
       body: "{}",
-      headers: { "content-length": String(MAX_PROBLEM_REPORT_BODY_BYTES + 1) },
+      headers: { "content-length": String(MAX_PROBLEM_REPORT_WITH_SCREENSHOT_BODY_BYTES + 1) },
     });
     expect(declared.status).toBe(413);
     expect(await count(a.user.id)).toBe(0);
@@ -285,6 +290,193 @@ describe("POST /v1/problem-reports", () => {
     const res = await c.send("POST", "/v1/reports", report(), a.bearer);
     expect(res.status).toBe(400);
     expect(await count(a.user.id)).toBe(0);
+  });
+});
+
+/** `n` bytes that start like a JPEG (FF D8 FF E0) and end like one (FF D9), with a running pattern in between. */
+function jpegBytes(n: number): Uint8Array {
+  const bytes = new Uint8Array(n);
+  for (let i = 0; i < n; i++) bytes[i] = (i * 7) & 255;
+  bytes.set([0xff, 0xd8, 0xff, 0xe0]);
+  bytes.set([0xff, 0xd9], n - 2);
+  return bytes;
+}
+const toBase64 = (bytes: Uint8Array) => {
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+};
+const jpeg = (n: number) => toBase64(jpegBytes(n));
+
+type ShotRow = { user_id: string; report_id: string; bytes: number; created_at: string; hex: string };
+const shots = async (userId: string) =>
+  (
+    await env.DB.prepare("SELECT user_id, report_id, bytes, created_at, hex(jpeg) AS hex FROM problem_report_screenshots WHERE user_id = ? ORDER BY created_at, report_id")
+      .bind(userId)
+      .all<ShotRow>()
+  ).results;
+const hexOf = (bytes: Uint8Array) => [...bytes].map((b) => b.toString(16).padStart(2, "0").toUpperCase()).join("");
+
+/** Screenshot rows straight into D1, one per seeded report of `ids`, created at `createdAt`. */
+async function seedShots(userId: string, ids: readonly string[], createdAt: string) {
+  await env.DB.batch(
+    ids.map((id) =>
+      env.DB.prepare("INSERT INTO problem_report_screenshots (user_id, report_id, bytes, created_at, jpeg) VALUES (?, ?, 4, ?, ?)").bind(
+        userId,
+        id,
+        createdAt,
+        new Uint8Array([0xff, 0xd8, 0xff, 0xd9]).buffer,
+      ),
+    ),
+  );
+}
+
+describe("POST /v1/problem-reports with a screenshot (ADR 0011 §4a)", () => {
+  it("stores the report and its JPEG, byte for byte, in the screenshots table", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const image = jpegBytes(200 * 1024);
+    const body = exerciseReport({ screenshot: toBase64(image) });
+    const res = await c.send("POST", "/v1/problem-reports", body, a.bearer);
+    expect(res.status).toBe(200);
+    expect(ProblemReportResponse.parse(res.json())).toEqual({ ok: true });
+    expect(await count(a.user.id)).toBe(1);
+    // The report row itself carries no image.
+    expect(Object.keys((await rows(a.user.id))[0]!)).not.toContain("screenshot");
+    const stored = await shots(a.user.id);
+    expect(stored).toHaveLength(1);
+    expect(stored[0]).toMatchObject({ user_id: a.user.id, report_id: body.id, bytes: image.byteLength, created_at: iso(T0) });
+    expect(stored[0]!.hex).toBe(hexOf(image));
+  });
+
+  it("accepts a screenshot of exactly the limit and refuses one byte more with 400, storing nothing", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const over = await c.send("POST", "/v1/problem-reports", report({ screenshot: jpeg(MAX_PROBLEM_REPORT_SCREENSHOT_BYTES + 1) }), a.bearer);
+    expect(over.status).toBe(400);
+    expect(ApiError.parse(over.json()).error.code).toBe("bad_request");
+    expect(await count(a.user.id)).toBe(0);
+    expect(await shots(a.user.id)).toEqual([]);
+
+    const max = await c.send("POST", "/v1/problem-reports", report({ screenshot: jpeg(MAX_PROBLEM_REPORT_SCREENSHOT_BYTES) }), a.bearer);
+    expect(max.status).toBe(200);
+    expect((await shots(a.user.id)).map((s) => s.bytes)).toEqual([MAX_PROBLEM_REPORT_SCREENSHOT_BYTES]);
+  });
+
+  it("refuses what is not a JPEG (PNG, a data URI, text) with 400 and stores nothing", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const png = toBase64(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0x0d]));
+    for (const [i, screenshot] of [png, `data:image/jpeg;base64,${jpeg(64)}`, btoa("hello, world"), "not base64 at all!"].entries()) {
+      clock.ms = T0 + i * 20_000;
+      const res = await c.send("POST", "/v1/problem-reports", report({ screenshot }), a.bearer);
+      expect(res.status, screenshot.slice(0, 24)).toBe(400);
+    }
+    expect(await count(a.user.id)).toBe(0);
+    expect(await shots(a.user.id)).toEqual([]);
+  });
+
+  it("leaves a report without a screenshot exactly as before: same answer, no screenshot row, under 4 KB", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const body = exerciseReport({ note: "ש".repeat(300), prompt: "ש".repeat(300), answer: "ش".repeat(300) });
+    expect(new TextEncoder().encode(JSON.stringify(body)).byteLength).toBeLessThan(MAX_PROBLEM_REPORT_BODY_BYTES);
+    const res = await c.send("POST", "/v1/problem-reports", body, a.bearer);
+    expect(res.status).toBe(200);
+    expect(res.json()).toEqual({ ok: true });
+    expect(await count(a.user.id)).toBe(1);
+    expect(await shots(a.user.id)).toEqual([]);
+  });
+
+  it("never adds a screenshot to a report already stored (a retry), and says duplicate", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const body = report();
+    expect((await c.send("POST", "/v1/problem-reports", body, a.bearer)).status).toBe(200);
+    clock.ms += 1000;
+    const again = await c.send("POST", "/v1/problem-reports", { ...body, screenshot: jpeg(1000) }, a.bearer);
+    expect(again.status).toBe(200);
+    expect(ProblemReportResponse.parse(again.json())).toEqual({ ok: true, duplicate: true });
+    expect(await shots(a.user.id)).toEqual([]);
+  });
+
+  it("stores the report without its screenshot past 10 screenshots in 24 hours, and says screenshotDropped", async () => {
+    const c = client();
+    const a = await c.signIn();
+    expect(PROBLEM_REPORT_SCREENSHOTS_PER_DAY).toBe(10);
+    const recent = await seed(a.user.id, PROBLEM_REPORT_SCREENSHOTS_PER_DAY, iso(T0 - DAY_MS + 60_000));
+    await seedShots(a.user.id, recent, iso(T0 - DAY_MS + 60_000));
+    const body = report({ screenshot: jpeg(1000) });
+    const res = await c.send("POST", "/v1/problem-reports", body, a.bearer);
+    expect(res.status).toBe(200);
+    expect(ProblemReportResponse.parse(res.json())).toEqual({ ok: true, screenshotDropped: true });
+    expect((await rows(a.user.id)).map((r) => r.id)).toContain(body.id);
+    expect((await shots(a.user.id)).map((s) => s.report_id)).not.toContain(body.id);
+
+    // The window rolls: two minutes later the oldest have left it.
+    clock.ms += 2 * 60_000;
+    const later = report({ screenshot: jpeg(1000) });
+    expect((await c.send("POST", "/v1/problem-reports", later, a.bearer)).json()).toEqual({ ok: true });
+    expect((await shots(a.user.id)).map((s) => s.report_id)).toContain(later.id);
+  });
+
+  it("stores the report without its screenshot once the user has 100 stored", async () => {
+    const c = client();
+    const a = await c.signIn();
+    expect(PROBLEM_REPORT_SCREENSHOTS_STORED).toBe(100);
+    const old = await seed(a.user.id, PROBLEM_REPORT_SCREENSHOTS_STORED, iso(T0 - 10 * DAY_MS));
+    await seedShots(a.user.id, old, iso(T0 - 10 * DAY_MS));
+    const res = await c.send("POST", "/v1/problem-reports", report({ screenshot: jpeg(1000) }), a.bearer);
+    expect(res.json()).toEqual({ ok: true, screenshotDropped: true });
+    expect(await shots(a.user.id)).toHaveLength(PROBLEM_REPORT_SCREENSHOTS_STORED);
+    // Somebody else still can.
+    const b = await c.signIn();
+    expect((await c.send("POST", "/v1/problem-reports", report({ screenshot: jpeg(1000) }), b.bearer)).json()).toEqual({ ok: true });
+  });
+
+  it("stores no screenshot while the database is above 300 MB, but still the report", async () => {
+    expect(MAX_DB_BYTES_FOR_SCREENSHOTS).toBe(300 * 1024 * 1024);
+    const withSize = (bytes: number): D1Database =>
+      new Proxy(env.DB, {
+        get(target, prop) {
+          if (prop === "batch") {
+            return async (statements: D1PreparedStatement[]) => {
+              const results = await target.batch(statements);
+              for (const r of results) r.meta = { ...r.meta, size_after: bytes };
+              return results;
+            };
+          }
+          const value = Reflect.get(target, prop, target);
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+    const full = client(makeApp(), testEnv({ DB: withSize(MAX_DB_BYTES_FOR_SCREENSHOTS + 1) }));
+    const a = await full.signIn(); // sign-in runs a batch, so the isolate has seen the size
+    const body = report({ screenshot: jpeg(1000) });
+    expect((await full.send("POST", "/v1/problem-reports", body, a.bearer)).json()).toEqual({ ok: true, screenshotDropped: true });
+    expect(await count(a.user.id)).toBe(1);
+    expect(await shots(a.user.id)).toEqual([]);
+
+    const roomy = client(makeApp(), testEnv({ DB: withSize(MAX_DB_BYTES_FOR_SCREENSHOTS) }));
+    const b = await roomy.signIn();
+    expect((await roomy.send("POST", "/v1/problem-reports", report({ screenshot: jpeg(1000) }), b.bearer)).json()).toEqual({ ok: true });
+    expect(await shots(b.user.id)).toHaveLength(1);
+  });
+
+  it("deletes a screenshot with its report: by the sweep and with the account", async () => {
+    const c = client();
+    const a = await c.signIn();
+    const body = report({ screenshot: jpeg(1000) });
+    expect((await c.send("POST", "/v1/problem-reports", body, a.bearer)).status).toBe(200);
+    const [old] = await seed(a.user.id, 1, iso(T0 - 400 * DAY_MS));
+    await seedShots(a.user.id, [old!], iso(T0 - 400 * DAY_MS));
+    expect(await shots(a.user.id)).toHaveLength(2);
+
+    await sweepProblemReports(env, new Date(T0));
+    expect((await shots(a.user.id)).map((s) => s.report_id)).toEqual([body.id]);
+
+    expect((await c.send("DELETE", "/v1/me", undefined, a.bearer)).status).toBe(204);
+    expect(await shots(a.user.id)).toEqual([]);
   });
 });
 

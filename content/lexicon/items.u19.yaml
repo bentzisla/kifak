@@ -234,7 +234,7 @@ items:
     ar: مش رح
     heTranslit: מִש רַח
   he:
-  - 'לא אעשה (שלילת העתיד: {ar:مش رح} לפני פועל)'
+  - לא אעשה (שלילת העתיד, לפני פועל)
   pos: particle
   msaContrast:
     ar: لن

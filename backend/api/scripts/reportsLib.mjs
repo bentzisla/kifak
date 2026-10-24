@@ -39,11 +39,18 @@ export function databaseNameFrom(configText) {
   return name;
 }
 
-/** `SELECT` for `list`: the unhandled reports (all of them with `all`), newest first, at most `limit`. */
+/**
+ * Whether the report has a screenshot (ADR 0011 §4a): 1 or 0, from the screenshots table's primary key (one index entry per
+ * report; the image itself is not read). Selected by `list` after COLUMNS as `has_screenshot`.
+ */
+const HAS_SCREENSHOT =
+  "EXISTS (SELECT 1 FROM problem_report_screenshots s WHERE s.user_id = problem_reports.user_id AND s.report_id = problem_reports.id) AS has_screenshot";
+
+/** `SELECT` for `list`: the unhandled reports (all of them with `all`), newest first, at most `limit`, with `has_screenshot`. */
 export function listSql({ all = false, limit = DEFAULT_LIMIT } = {}) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 5000) throw new Error("limit must be an integer from 1 to 5000");
   const where = all ? "" : " WHERE handled_at IS NULL";
-  return `SELECT ${COLUMNS.join(", ")} FROM problem_reports${where} ORDER BY created_at DESC LIMIT ${limit}`;
+  return `SELECT ${COLUMNS.join(", ")}, ${HAS_SCREENSHOT} FROM problem_reports${where} ORDER BY created_at DESC LIMIT ${limit}`;
 }
 
 /** A user id as stored in `users.id` (a UUID; the pattern is wider only so test ids work). Nothing else is ever put into SQL. */
@@ -86,6 +93,34 @@ export function handleSql(refs, now) {
 /** `SELECT` for `handle`'s check afterwards: which of these reports are handled now (wrangler's local D1 does not report `meta.changes`). */
 export function handledAmongSql(refs) {
   return `SELECT user_id, id FROM problem_reports WHERE handled_at IS NOT NULL AND (user_id, id) IN (VALUES ${pairs(refs)})`;
+}
+
+/**
+ * `SELECT` for `shot`: the screenshot of the report named `user_id:id`, as hex (wrangler's JSON has no way to print a BLOB),
+ * with its length. No row: the report has no screenshot (or does not exist).
+ */
+export function screenshotSql(ref) {
+  const p = parseReportRef(ref);
+  if (!p) throw new Error(`not a report (expected user_id:id): ${JSON.stringify(String(ref).slice(0, 80))}`);
+  return `SELECT bytes, hex(jpeg) AS hex FROM problem_report_screenshots WHERE user_id = '${p.userId}' AND report_id = '${p.id}'`;
+}
+
+/** The JPEG bytes of a `screenshotSql` row; throws unless they are whole hex of the stated length and start like a JPEG. */
+export function screenshotBytes(row) {
+  const hex = row?.hex;
+  if (typeof hex !== "string" || hex.length % 2 !== 0 || !/^[0-9A-Fa-f]*$/.test(hex)) throw new Error("not a screenshot row");
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  if (bytes.length !== Number(row.bytes)) throw new Error("screenshot length does not match");
+  if (bytes.length < 3 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) throw new Error("screenshot is not a JPEG");
+  return bytes;
+}
+
+/** The file name `list --shots` writes a report's screenshot to: `<user_id>_<id>.jpg` (both checked, so it is a plain name). */
+export function screenshotFileName(ref) {
+  const p = parseReportRef(ref);
+  if (!p) throw new Error(`not a report (expected user_id:id): ${JSON.stringify(String(ref).slice(0, 80))}`);
+  return `${p.userId}_${p.id}.jpg`;
 }
 
 /**
@@ -139,6 +174,9 @@ function formatReport(r) {
   if (r.prompt) lines.push(`  - prompt: ${line(r.prompt)}`);
   if (r.answer) lines.push(`  - answer: ${line(r.answer)}`);
   if (r.note) lines.push(`  - note: ${line(r.note)}`);
+  // A saved screenshot (`list --shots <dir>`) shows its path; otherwise how to fetch it.
+  if (r.screenshot_file) lines.push(`  - screenshot: ${line(r.screenshot_file)}`);
+  else if (r.has_screenshot) lines.push(`  - screenshot: yes (\`reports shot ${line(r.user_id)}:${line(r.id)}\`)`);
   if (r.handled_at) lines.push(`  - handled: ${line(r.handled_at)}`);
   return lines.join("\n");
 }
