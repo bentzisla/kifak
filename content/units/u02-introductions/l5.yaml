@@ -147,6 +147,7 @@ exercises:
   questionAudio:
     ar: شو اسمَك؟ / شو اسمِك؟
     heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
+    speaker: samira
     byGender:
       m:
         ar: شو اسمَك؟
@@ -169,6 +170,7 @@ exercises:
   questionAudio:
     ar: من وين إنتَ؟ / من وين إنتِ؟
     heTranslit: מִן וֵין אִנְתֶה? / מִן וֵין אִנְתִ?
+    speaker: abu_samir
     byGender:
       m:
         ar: من وين إنتَ؟

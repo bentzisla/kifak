@@ -180,6 +180,7 @@ exercises:
   questionAudio:
     ar: كم شيكل عندَك؟ / كم شيكل عندِك؟
     heTranslit: כַּם שֵיכֶּל עִנְדַכּ? / כַּם שֵיכֶּל עִנְדִכּ?
+    speaker: abu_samir
     byGender:
       m:
         ar: كم شيكل عندَك؟

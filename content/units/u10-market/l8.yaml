@@ -190,6 +190,7 @@ exercises:
   questionAudio:
     ar: تفضّل، شو بدّك؟ / تفضّلي، شو بدِّك؟
     heTranslit: תְפַצַּ'ל, שוּ בִּדַּכּ? / תְפַצַּ'לִי, שוּ בִּדִּכּ?
+    speaker: m
     byGender:
       m:
         ar: تفضّل، شو بدّك؟

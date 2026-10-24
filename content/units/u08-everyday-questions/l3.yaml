@@ -126,6 +126,7 @@ exercises:
   questionAudio:
     ar: إيمتى بدّك قهوة؟ / إيمتى بدِّك قهوة؟
     heTranslit: אֵימְתַא בִּדַּכּ אַהְוֶה? / אֵימְתַא בִּדִּכּ אַהְוֶה?
+    speaker: abu_samir
     byGender:
       m:
         ar: إيمتى بدّك قهوة؟

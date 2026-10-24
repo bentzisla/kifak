@@ -125,6 +125,7 @@ exercises:
   questionAudio:
     ar: كيفك؟
     heTranslit: כִּיפַכּ / כִּיפִכּ
+    speaker: abu_samir
     byGender:
       m:
         ar: كيفَك؟
@@ -146,7 +147,11 @@ exercises:
   promptHe: אבו סמיר שואל מה שלומך. {ענה|עני}.
 - kind: speak_respond
   explainHe: "עונים למי שהודה: {ar:الله يسلمك}. ـَك לגבר ו־ـِك לאישה. סמירה אישה, לכן {ar:الله يسلمِك}."
-  questionAudio: *id003
+  questionAudio:
+    ar: يسلمو
+    arVocalized: يِسْلَمو
+    heTranslit: יִסְלַמוּ
+    speaker: samira
   expected:
   - ar: الله يسلمِك
     arVocalized: الله يِسْلَمِك
