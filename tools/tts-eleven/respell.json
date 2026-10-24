@@ -559,16 +559,14 @@
  {
   "ar": "شوكة",
   "heTranslit": "שוֹכֶּה",
-  "send": "شُوكِهْ",
-  "note": "fork; marked (u09 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "send": "شوكِهْ",
+  "note": "fork; شُوكِهْ (damma) said shuke; plain شوكِهْ is right (u09 catch-up, Ben 2026-10-24)."
  },
  {
   "ar": "سكّينة",
   "heTranslit": "סִכִּינֶה",
   "send": "سِكّينِهْ",
-  "note": "knife; marked (u09 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "note": "knife; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "تلت",
@@ -596,6 +594,13 @@
   "heTranslit": "בִּבַּלַאש",
   "send": "بِبَلاشْ",
   "note": "for free; misread (u10 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "زغير",
+  "heTranslit": "זְע'ִיר",
+  "send": "زْغيرْ",
+  "note": "small (m); heard zghira before كتير (u07 catch-up, Ben 2026-10-24).",
   "heard": false
  }
 ]
