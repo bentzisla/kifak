@@ -621,5 +621,103 @@
   "heTranslit": "תַלַאתֶה",
   "send": "تَلاتِهْ",
   "note": "three; with --tha alone it was said tlaate (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "لعبة",
+  "heTranslit": "לִעְבֶּה",
+  "send": "لِعْبِهْ",
+  "note": "game; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "بركض",
+  "heTranslit": "בַּרְכֻּצ'",
+  "send": "بَرْكُض",
+  "note": "I run; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "بربح",
+  "heTranslit": "בַּרְבַּח",
+  "send": "بَرْبَح",
+  "note": "I win; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "بخسر",
+  "heTranslit": "בַּח'ְסַר",
+  "send": "بَخْسَر",
+  "note": "I lose; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "أحيانا",
+  "heTranslit": "אַחְיַאנַן",
+  "send": "أَحْيانَنْ",
+  "note": "sometimes; final n not heard; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "طالبة",
+  "heTranslit": "טַאלִבֶה",
+  "send": "طالِبِهْ",
+  "note": "student (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "شركة",
+  "heTranslit": "שִׁרְכֶּה",
+  "send": "شِرْكِهْ",
+  "note": "company; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "تلميذة",
+  "heTranslit": "תִלְמִיזֶה",
+  "send": "تِلْميزِهْ",
+  "note": "pupil (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "مبرمج",
+  "heTranslit": "מְבַרְמֶג'",
+  "send": "مْبَرْمِج",
+  "note": "programmer; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "طبّاخة",
+  "heTranslit": "טַבַּאח'ַה",
+  "send": "طَبّاخَة",
+  "note": "cook (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "كلّ",
+  "heTranslit": "כֻּלּ",
+  "send": "كُلّ",
+  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "موسيقى",
+  "heTranslit": "מוּסִיאַא",
+  "send": "مُوسِيأا",
+  "note": "music; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "بغنّي",
+  "heTranslit": "בַּע'ַנִּי",
+  "send": "بَغَنّي",
+  "note": "I sing; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "بصحى",
+  "heTranslit": "בַּצְחַא",
+  "send": "بَصْحا",
+  "note": "I wake up; Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
  }
 ]
