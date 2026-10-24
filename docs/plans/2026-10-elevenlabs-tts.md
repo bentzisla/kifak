@@ -126,3 +126,10 @@ How a unit goes (what this session did each time): `lines.mjs <unit>` → `pilot
 - u26-u32: first takes made (`tts-samples/eleven-u26` … `u32`), pages in `tts-samples/section4/`, waiting for Ben.
 - u26 (2026-10-23), 154 lines: 27 marked (17.5%). Fixed by spelling: `اُؤْعُد` / `اُؤْعُدي` (--qaf had made `اأعد`), `أَهْوِهْ` (the قهوة row lacked the sukun: "ahwe-hu"), `عِنّا`, `تعدّب` (ذ said d), `يْهِمَّك`, `كيفِك`, `الطّاوْلِه` (8 rows). In Salma's voice `فنجان (قهوة) سادة` failed in every spelling over three rounds; the line became `تفضّل، صحتين!`. Applied: `applied/eleven-u26.json`. u25's تسلم إيدك lines became يسلمو إيديك (7 new takes; 7 orphan clips removed).
 - From u27 on every character has its own voice (ADR 0015 §1a, `tools/tts-eleven/voices.json`).
+
+## 16. Gemini as a second ear (2026-10-24)
+
+- Gemini Flash (3.7 and 3.8, free tier, 20 clips per request) judged the accepted first takes of u18, u19 and part of u22 against each line's `heTranslit` and the course's sound rules. It caught only 2 of Ben's 9 marks there (it missed ق as q in `قال` / `قلتي`, `رحت` "rahat", the stress of `عربيّ`, the rise of `في أكل؟`), but in a blind page of 28 accepted clips Ben marked 5 of the 14 only Gemini had flagged and 0 of the 14 it judged clean, each on the word Gemini named.
+- Two of them were bad and are replaced: `كريم كان في الشغل.` (key `0af595609350006e`, "kana") sent as `كريم كانْ فِ الشغل.`, and `كنت في حيفا.` (key `9b48f06e0f18c284`, "kuntu") sent as `كُنتْ فِ حيفا!`. The table rows alone (`كانْ`, `كُنتْ`) still gave the vowel before `في`; a short `فِ` after the word stopped it. `كنت في حيفا` needed three rounds; with a full stop every take still said "kuntu".
+- Notes Ben left on the same page, not fixed: `أنا نمت في الباص.` ("nimtu", slightly), `كان عندي · كان في …` ("kana fi", slightly), `شو شفتي؟` (a long gap after `شو`).
+
