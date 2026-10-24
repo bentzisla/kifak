@@ -1,0 +1,191 @@
+# Catch-up lesson (ADR 0023): clothes and bags at the market.
+# TODO(native): الأواعي في السوق أرخص — "clothes are cheaper at the market": natural?
+# TODO(native): وإنتَ جيب الكندرة / وإنتِ جيبي الكندرة — Samira handing out jobs; natural, or إنتَ جيب الكندرة without و?
+id: u10.l9
+type: intro
+titleHe: "בגדים ותיקים"
+newItems:
+- w.awa3i
+- w.amees
+- w.kundara
+- w.shante
+- c.jeeb
+- c.ihmil
+reviewItems:
+- c.biddi_ashtri
+- w.arkhas
+- w.soo
+- w.kees
+- w.ghali
+- c.fi_arkhas
+- w.addesh
+- f.addesh_X
+- c.shu_biddak
+- c.law_samaht
+- c.tamam
+- c.yalla
+- c.yislamo
+- w.inta
+- w.ya
+- w.bbalash
+- w.burtaan
+exercises:
+- kind: intro_card
+  item: w.awa3i
+- kind: intro_card
+  item: w.amees
+- kind: intro_card
+  item: w.kundara
+- kind: intro_card
+  item: w.shante
+- kind: tip_card
+  titleHe: "ציווי: {ar:جيب} / {ar:جيبي}"
+  bodyHe: |-
+    כמו {ar:تعال} / {ar:تعالي}: לגבר בלי סיומת, לאישה עם {ar:ـي}.
+    {ar:جيب} / {ar:جيبي} (תביא / תביאי).
+    {ar:احمل} / {ar:احملي} (תסחוב / תסחבי).
+  examples:
+  - ar: جيب الشنطة
+    heTranslit: ג'ִיבּ אִשַּנְטַה
+  - ar: احملي الكيس
+    heTranslit: אִחְמְלִי אִלְכִּיס
+- kind: intro_card
+  item: c.jeeb
+- kind: intro_card
+  item: c.ihmil
+- kind: listen_select
+  prompt: w.kundara
+  options:
+  - חולצה
+  - נעליים
+  - תיק
+  - בגדים
+  answer: 1
+- kind: tile_build
+  promptHe: כמה עולה החולצה?
+  answer:
+    ar: قدّيش القميص؟
+    heTranslit: אַדֵּיש אִלְאַמִיצ?
+  distractors:
+  - كندرة
+  - شنطة
+  - أواعي
+- kind: tile_build
+  promptHe: "{אמור|אמרי} לכרים: תביא את התיק, בבקשה"
+  answer:
+    ar: جيب الشنطة، لو سمحت.
+    heTranslit: ג'ִיבּ אִשַּנְטַה, לַו סַמַחְתּ.
+  distractors:
+  - كندرة
+  - قميص
+  - كيس
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلين! شو بدّك؟ / أهلين! شو بدِّك؟
+      heTranslit: אַהְלֵין! שוּ בִּדַּכּ? / אַהְלֵין! שוּ בִּדִּכּ?
+      byGender:
+        m:
+          ar: أهلين! شو بدّك؟
+          heTranslit: אַהְלֵין! שוּ בִּדַּכּ?
+        f:
+          ar: أهلين! شو بدِّك؟
+          heTranslit: אַהְלֵין! שוּ בִּדִּכּ?
+  - speaker: user
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} לסמירה ש{אתה רוצה|את רוצה} לקנות חולצה ונעליים"
+    text:
+      ar: بدّي أشتري قميص وكندرة.
+      heTranslit: בִּדִּי אַשְתְרִי אַמִיצ וּכֻּנְדַרַה.
+    distractors:
+    - شنطة
+    - أواعي
+    - جيب
+  - speaker: samira
+    text:
+      ar: يلّا! الأواعي في السوق أرخص.
+      heTranslit: יַלַּא! אִלְאַוַאעִי פִי אִסּוּא אַרְחַ'צ.
+  - speaker: user
+    userTask: say
+    hintHe: 'סמירה, תסחבי את התיק, בבקשה.'
+    text:
+      ar: يا سميرة، احملي الشنطة، لو سمحتِ.
+      heTranslit: יַא סַמִירַה, אִחְמְלִי אִשַּנְטַה, לַו סַמַחְתִּי.
+      translitOverride: true
+    alsoAccept:
+    - ar: احملي الشنطة، لو سمحتِ.
+      heTranslit: אִחְמְלִי אִשַּנְטַה, לַו סַמַחְתִּי.
+      translitOverride: true
+    - ar: يا سميرة، احملي الشنطة.
+      heTranslit: יַא סַמִירַה, אִחְמְלִי אִשַּנְטַה.
+  - speaker: samira
+    text:
+      ar: تمام. وإنتَ جيب الكيس! / تمام. وإنتِ جيبي الكيس!
+      heTranslit: תַמַאם. וּאִנְתֶה ג'ִיבּ אִלְכִּיס! / תַמַאם. וּאִנְתִ ג'ִיבִּי אִלְכִּיס!
+      byGender:
+        m:
+          ar: تمام. وإنتَ جيب الكيس!
+          heTranslit: תַמַאם. וּאִנְתֶה ג'ִיבּ אִלְכִּיס!
+        f:
+          ar: تمام. وإنتِ جيبي الكيس!
+          heTranslit: תַמַאם. וּאִנְתִ ג'ִיבִּי אִלְכִּיס!
+  - speaker: user
+    userTask: speak
+    hintHe: "{הסכם|הסכימי} ו{הודה|הודי} לסמירה"
+    text:
+      ar: تمام، يسلمو!
+      heTranslit: תַמַאם, יִסְלַמוּ!
+- kind: say_he_to_ar
+  promptHe: אני רוצה לקנות חולצה ונעליים
+  target:
+    ar: بدّي أشتري قميص وكندرة
+    heTranslit: בִּדִּי אַשְתְרִי אַמִיצ וּכֻּנְדַרַה
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أواعي
+      heTranslit: אַוַאעִי
+    he: בגדים
+  - ar:
+      ar: قميص
+      heTranslit: אַמִיצ
+    he: חולצה
+  - ar:
+      ar: كندرة
+      heTranslit: כֻּנְדַרַה
+    he: נעליים
+  - ar:
+      ar: شنطة
+      heTranslit: שַנְטַה
+    he: תיק
+  - ar:
+      ar: ببلاش
+      heTranslit: בִּבַּלַאש
+    he: בחינם
+- kind: listen_type
+  audio:
+    ar: الأواعي في السوق أرخص
+    heTranslit: אִלְאַוַאעִי פִי אִסּוּא אַרְחַ'צ
+  answers:
+  - الأواعي في السوق أرخص
+  answersTranslit:
+  - אִלְאַוַאעִי פִי אִסּוּא אַרְחַ'צ
+- kind: say_he_to_ar
+  promptHe: "תסחבי את התיק (לסמירה)"
+  target:
+    ar: احملي الشنطة
+    heTranslit: אִחְמְלִי אִשַּנְטַה
+  alsoAccept:
+  - ar: احملي الشنطة، لو سمحتِ
+    heTranslit: אִחְמְלִי אִשַּנְטַה, לַו סַמַחְתִּי
+    translitOverride: true
+- kind: type_ar
+  promptHe: תיק
+  answers:
+  - شنطة
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול לכרים: תסחוב את השקית"
+  target:
+    ar: احمل الكيس
+    heTranslit: אִחְמִל אִלְכִּיס

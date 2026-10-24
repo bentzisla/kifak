@@ -294,6 +294,12 @@ function kindOrder(input: GenerateItemExerciseInput, canHear: boolean): Generate
  * Hebrew meaning are both right), with its gender forms; of an "A / B" item, the forms whose own Hebrew is the prompt. Each as
  * a plain `ArText`, in lexicon order, one per Arabic spelling.
  */
+/** The forms a learner can say of `text`: a gendered item's two forms, never its "A / B" display text (سكّر / سكّري). */
+const spokenForms = (text: ArText): ArText[] => {
+  const forms = allForms(text);
+  return text.byGender ? forms.filter((t) => slashAlternatives(t.ar).length < 2) : forms;
+};
+
 function alsoAccepted(target: PoolEntry, input: GenerateItemExerciseInput): ArText[] {
   const out: ArText[] = [];
   const seen = new Set<string>();
@@ -304,7 +310,7 @@ function alsoAccepted(target: PoolEntry, input: GenerateItemExerciseInput): ArTe
       out.push(t);
     }
   };
-  if (target.item.text.byGender) allForms(target.item.text).forEach(add);
+  if (target.item.text.byGender) spokenForms(target.item.text).forEach(add);
   if (target.asked.othersAccepted) target.asked.others.forEach((o) => add(o.text));
   for (const e of poolOf(input.lexicon).entries) {
     if (e.item.id === target.item.id || !input.learned.has(e.item.id) || !e.heAll.has(target.heKey)) continue;
@@ -312,7 +318,7 @@ function alsoAccepted(target: PoolEntry, input: GenerateItemExerciseInput): ArTe
     if (e.asked.others.length > 0) {
       const forms: Form[] = [{ text: e.asked.text, he: e.asked.he }, ...e.asked.others];
       forms.filter((f) => f.he !== undefined && normalizeHe(f.he) === target.heKey).forEach((f) => add(f.text));
-    } else if (e.item.text.byGender) allForms(e.item.text).forEach(add);
+    } else if (e.item.text.byGender) spokenForms(e.item.text).forEach(add);
     else add(e.item.text);
   }
   return out;

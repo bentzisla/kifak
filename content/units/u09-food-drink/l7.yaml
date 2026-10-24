@@ -1,0 +1,185 @@
+# Catch-up lesson (ADR 0023): table words.
+# TODO(native): لو سمحت، في معلقة؟ — natural way to ask the waiter for a spoon, or بدّي معلقة لو سمحت?
+id: u09.l7
+type: intro
+titleHe: "על השולחן"
+newItems:
+- w.sahn
+- w.kubbaye
+- w.ma3la2a
+- w.shoke
+- w.sikkine
+- w.hami
+reviewItems:
+- f.biddi_X
+- f.fi_X
+- w.fi
+- c.ma_fi
+- w.mayy
+- w.shay
+- w.hummus
+- w.akel
+- w.kbeer
+- w.kteer
+- w.ween
+- c.tfaddal
+- c.law_samaht
+- c.ah_fi
+- c.yislamo
+- w.kaman
+exercises:
+- kind: intro_card
+  item: w.sahn
+- kind: intro_card
+  item: w.kubbaye
+- kind: intro_card
+  item: w.ma3la2a
+- kind: intro_card
+  item: w.shoke
+- kind: intro_card
+  item: w.sikkine
+- kind: intro_card
+  item: w.hami
+- kind: tip_card
+  titleHe: "{ar:حامي}: חם למגע"
+  bodyHe: |-
+    {ar:حامي} הוא חם כמו תה, אוכל או צלחת.
+    {ar:الشاي حامي} (התה חם).
+    {ar:الصحن حامي كتير} (הצלחת חמה מאוד).
+  examples:
+  - ar: الشاي حامي
+    heTranslit: אִשָּאי חַאמִי
+  - ar: الصحن حامي كتير
+    heTranslit: אִצַּחְן חַאמִי כְּתִיר
+- kind: listen_select
+  prompt: w.shoke
+  options:
+  - כף
+  - מזלג
+  - סכין
+  - צלחת
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: صحن
+      heTranslit: צַחְן
+    he: צלחת
+  - ar:
+      ar: كبّاية
+      heTranslit: כֻּבַּאיֶה
+    he: כוס
+  - ar:
+      ar: معلقة
+      heTranslit: מַעְלַאַה
+    he: כף
+  - ar:
+      ar: شوكة
+      heTranslit: שוֹכֶּה
+    he: מזלג
+  - ar:
+      ar: سكّينة
+      heTranslit: סִכִּינֶה
+    he: סכין
+- kind: tile_build
+  promptHe: אני רוצה כוס מים
+  answer:
+    ar: بدّي كبّاية مي
+    heTranslit: בִּדִּי כֻּבַּאיֶה מַיּ
+  distractors:
+  - صحن
+  - معلقة
+  - شاي
+- kind: tile_build
+  promptHe: יש מזלג וסכין?
+  answer:
+    ar: في شوكة وسكّينة؟
+    heTranslit: פִי שוֹכֶּה וּסִכִּינֶה?
+  distractors:
+  - معلقة
+  - صحن
+  - كبّاية
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: تفضّل، هاد الحمّص. / تفضّلي، هاد الحمّص.
+      heTranslit: תְפַצַּ'ל, הַאד אִלְחֻמֻּצ. / תְפַצַּ'לִי, הַאד אִלְחֻמֻּצ.
+      byGender:
+        m:
+          ar: تفضّل، هاد الحمّص.
+          heTranslit: תְפַצַּ'ל, הַאד אִלְחֻמֻּצ.
+        f:
+          ar: تفضّلي، هاد الحمّص.
+          heTranslit: תְפַצַּ'לִי, הַאד אִלְחֻמֻּצ.
+  - speaker: user
+    userTask: tile_build
+    hintHe: "{שאל|שאלי} את אבו סמיר בנימוס אם יש כף"
+    text:
+      ar: لو سمحت، في معلقة؟
+      heTranslit: לַו סַמַחְתּ, פִי מַעְלַאַה?
+    distractors:
+    - شوكة
+    - صحن
+    - سكّينة
+  - speaker: abu_samir
+    text:
+      ar: آه، في. تفضّل. / آه، في. تفضّلي.
+      heTranslit: אַהּ, פִי. תְפַצַּ'ל. / אַהּ, פִי. תְפַצַּ'לִי.
+      byGender:
+        m:
+          ar: آه، في. تفضّل.
+          heTranslit: אַהּ, פִי. תְפַצַּ'ל.
+        f:
+          ar: آه، في. تفضّلي.
+          heTranslit: אַהּ, פִי. תְפַצַּ'לִי.
+  - speaker: user
+    userTask: say
+    hintHe: 'ואני רוצה גם כוס מים, בבקשה.'
+    text:
+      ar: وبدّي كمان كبّاية مي، لو سمحت.
+      heTranslit: וּבִּדִּי כַּמַאן כֻּבַּאיֶה מַיּ, לַו סַמַחְתּ.
+    alsoAccept:
+    - ar: وبدّي كبّاية مي كمان، لو سمحت.
+      heTranslit: וּבִּדִּי כֻּבַּאיֶה מַיּ כַּמַאן, לַו סַמַחְתּ.
+    - ar: بدّي كمان كبّاية مي، لو سمحت.
+      heTranslit: בִּדִּי כַּמַאן כֻּבַּאיֶה מַיּ, לַו סַמַחְתּ.
+  - speaker: abu_samir
+    text:
+      ar: تمام. والشاي؟ الشاي حامي كتير!
+      heTranslit: תַמַאם. וּאִשָּאי? אִשָּאי חַאמִי כְּתִיר!
+  - speaker: user
+    userTask: speak
+    hintHe: "{הודה|הודי} לאבו סמיר"
+    text:
+      ar: يسلمو!
+      heTranslit: יִסְלַמוּ!
+- kind: say_he_to_ar
+  promptHe: התה חם מאוד
+  target:
+    ar: الشاي حامي كتير
+    heTranslit: אִשָּאי חַאמִי כְּתִיר
+- kind: type_ar
+  promptHe: צלחת
+  answers:
+  - صحن
+- kind: listen_type
+  audio:
+    ar: وين المعلقة؟
+    heTranslit: וֵין אִלְמַעְלַאַה?
+  answers:
+  - وين المعلقة؟
+  - وين المعلقة
+  answersTranslit:
+  - וֵין אִלְמַעְלַאַה?
+  - וין אלמעלאה
+- kind: say_he_to_ar
+  promptHe: אני רוצה צלחת גדולה
+  target:
+    ar: بدّي صحن كبير
+    heTranslit: בִּדִּי צַחְן כְּבִיר
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: הצלחת חמה"
+  target:
+    ar: الصحن حامي
+    heTranslit: אִצַּחְן חַאמִי

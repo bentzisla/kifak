@@ -380,3 +380,158 @@ items:
   tags:
     - u08
   reviewStatus: draft
+# Catch-up lessons (ADR 0023): u08.l6 (words, sentences, "again", "explain") and u08.l7 (questions, answers, "someone").
+- id: w.kilme
+  kind: word
+  importance: 2
+  text:
+    ar: كلمة
+    heTranslit: כִּלְמֶה
+  he:
+    - מילה
+  pos: noun
+  audio: []
+  introducedIn: u08.l6
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.jumle
+  kind: word
+  importance: 3
+  text:
+    ar: جملة
+    heTranslit: ג'ֻמְלֶה
+  he:
+    - משפט
+  pos: noun
+  audio: []
+  introducedIn: u08.l6
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): أيّ (ayy) for "which" before a noun; ياتو / أنو are heard too. Confirm أيّ as the taught form.
+- id: w.ayy
+  kind: word
+  importance: 2
+  text:
+    ar: أيّ
+    heTranslit: אַיּ
+  he:
+    - איזה
+    - איזו
+  pos: pron
+  audio: []
+  introducedIn: u08.l6
+  tags:
+    - u08
+  reviewStatus: draft
+- id: c.kaman_marra
+  kind: chunk
+  importance: 1
+  text:
+    ar: كمان مرّة
+    heTranslit: כַּמַאן מַרַּה
+  he:
+    - עוד פעם
+    - שוב
+  pos: phrase
+  msaContrast:
+    ar: مرّة أخرى
+    note: "{ar:مرّة أخرى} ספרותי; בדיבור: كمان مرّة"
+  audio: []
+  introducedIn: u08.l6
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): اشرحلي / اشرحيلي (imperative + لي) as the everyday "explain to me".
+- id: c.ishrahli
+  kind: chunk
+  importance: 3
+  text:
+    ar: اشرحلي / اشرحيلي
+    heTranslit: אִשְרַחְלִי / אִשְרַחִילִי
+    byGender:
+      m:
+        ar: اشرحلي
+        heTranslit: אִשְרַחְלִי
+      f:
+        ar: اشرحيلي
+        heTranslit: אִשְרַחִילִי
+  he:
+    - "{תסביר|תסבירי} לי"
+  pos: phrase
+  audio: []
+  introducedIn: u08.l6
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.su2al
+  kind: word
+  importance: 2
+  text:
+    ar: سؤال
+    heTranslit: סֻאַאל
+  he:
+    - שאלה
+  pos: noun
+  audio: []
+  introducedIn: u08.l7
+  tags:
+    - u08
+  reviewStatus: draft
+# TODO(native): بدّي أسألَك / أسألِك (as'alak): the spoken form of "ask" here.
+- id: c.biddi_as2alak
+  kind: chunk
+  importance: 2
+  text:
+    ar: بدّي أسألَك / بدّي أسألِك
+    heTranslit: בִּדִּי אַסְאַלַכּ / בִּדִּי אַסְאַלִכּ
+    byGender:
+      m:
+        ar: بدّي أسألَك
+        heTranslit: בִּדִּי אַסְאַלַכּ
+      f:
+        ar: بدّي أسألِك
+        heTranslit: בִּדִּי אַסְאַלִכּ
+  he:
+    - אני רוצה לשאול אותך
+  pos: phrase
+  audio: []
+  introducedIn: u08.l7
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.jawab
+  kind: word
+  importance: 2
+  text:
+    ar: جواب
+    heTranslit: ג'ַוַאבּ
+  he:
+    - תשובה
+  pos: noun
+  msaContrast:
+    ar: إجابة
+    note: "{ar:إجابة} ספרותי; בדיבור: جواب"
+  audio: []
+  introducedIn: u08.l7
+  tags:
+    - u08
+  reviewStatus: draft
+- id: w.7ada
+  kind: word
+  importance: 2
+  text:
+    ar: حدا
+    heTranslit: חַדַא
+  he:
+    - מישהו
+  pos: pron
+  msaContrast:
+    ar: أحد
+    note: "{ar:أحد} ספרותי; בדיבור: حدا"
+  audio: []
+  introducedIn: u08.l7
+  tags:
+    - u08
+  reviewStatus: draft

@@ -73,6 +73,18 @@ newItems:
 - w.fatoor
 - w.ghada
 - w.asha
+- w.sahn
+- w.kubbaye
+- w.ma3la2a
+- w.shoke
+- w.sikkine
+- w.hami
+- w.jaaj
+- w.samak
+- w.falafel
+- w.ka3ke
+- c.ajabni
+- c.ajabak
 grammarTip:
   titleHe: בדי + פועל, בלי "ל-"
   bodyHe: |-
@@ -109,3 +121,5 @@ lessons:
 - l5
 
 - l6
+- l7
+- l8

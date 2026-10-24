@@ -99,7 +99,7 @@ items:
     pos: adv
     msaContrast:
       ar: بكم
-      note: "{ar:كم} בכתב; בדיבור قدّيش"
+      note: "{ar:بكم} לשאלת מחיר בכתב; בדיבור قدّيش ({ar:كم} רק לספירה: כמה כיסאות)"
     hearAlso:
       - ar: كدّيش
         heTranslit: כַּדֵּיש
@@ -512,4 +512,226 @@ items:
     audio: []
     tags:
       - u06
+    reviewStatus: draft
+  # ADR 0023 catch-up (u06.l6, u06.l7).
+  # TODO(native): كم + singular noun for counting (كم كرسي في؟); the teacher (Galilee) says أكم.
+  - id: w.kam
+    kind: word
+    importance: 2
+    text:
+      ar: كم
+      heTranslit: כַּם
+    he:
+      - כמה (מספר)
+    pos: adv
+    hearAlso:
+      - ar: أكم
+        heTranslit: אַכַּם
+        region: גליל
+    introducedIn: u06.l6
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  - id: w.si3r
+    kind: word
+    importance: 3
+    text:
+      ar: سعر
+      heTranslit: סִעְר
+    he:
+      - מחיר
+    pos: noun
+    introducedIn: u06.l6
+    audio: []
+    tags:
+      - u06
+    reviewStatus: draft
+  # TODO(native): the hundreds before a noun: ميتين شيكل, and is it خمسمية شيكل or خمسميت شيكل (construct -t)? The course writes the bare form, as for مية شيكل.
+  - id: w.mitein
+    kind: word
+    importance: 3
+    text:
+      ar: ميتين
+      heTranslit: מִיתֵין
+    he:
+      - מאתיים (200)
+    pos: noun
+    msaContrast:
+      ar: مئتان
+      note: "{ar:مئتان} בכתב; בדיבור ميتين"
+    introducedIn: u06.l6
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  # TODO(native): spelling ثلثمية (root kept, like ثلاثة / ثلطعش) for spoken tultmiyye; vowels תֻלְתְ- or תְלַתְ-?
+  - id: w.tultmiyye
+    kind: word
+    importance: 3
+    text:
+      ar: ثلثمية
+      heTranslit: תֻלְתְמִיֶּה
+    he:
+      - שלוש מאות (300)
+    pos: noun
+    acceptedVariants:
+      - تلتمية
+      - ثلاثمية
+    msaContrast:
+      ar: ثلاثمائة
+      note: "{ar:ثلاثمائة} בכתב; בדיבור ثلثمية"
+    introducedIn: u06.l6
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.arba3miyye
+    kind: word
+    importance: 3
+    text:
+      ar: أربعمية
+      heTranslit: אַרְבַּעְמִיֶּה
+    he:
+      - ארבע מאות (400)
+    pos: noun
+    introducedIn: u06.l6
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.khamsmiyye
+    kind: word
+    importance: 3
+    text:
+      ar: خمسمية
+      heTranslit: ח'ַמְסְמִיֶּה
+    he:
+      - חמש מאות (500)
+    pos: noun
+    introducedIn: u06.l6
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.sittmiyye
+    kind: word
+    importance: 3
+    text:
+      ar: ستّمية
+      heTranslit: סִתְּמִיֶּה
+    he:
+      - שש מאות (600)
+    pos: noun
+    introducedIn: u06.l7
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.saba3miyye
+    kind: word
+    importance: 3
+    text:
+      ar: سبعمية
+      heTranslit: סַבַעְמִיֶּה
+    he:
+      - שבע מאות (700)
+    pos: noun
+    introducedIn: u06.l7
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  # TODO(native): spelling ثمنمية (root kept, like ثمنطعش) for spoken tmanmiyye.
+  - id: w.tmanmiyye
+    kind: word
+    importance: 3
+    text:
+      ar: ثمنمية
+      heTranslit: תְמַנְמִיֶּה
+    he:
+      - שמונה מאות (800)
+    pos: noun
+    acceptedVariants:
+      - تمنمية
+      - ثمانمية
+    introducedIn: u06.l7
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.tisa3miyye
+    kind: word
+    importance: 3
+    text:
+      ar: تسعمية
+      heTranslit: תִסְעַמִיֶּה
+    he:
+      - תשע מאות (900)
+    pos: noun
+    introducedIn: u06.l7
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.alf
+    kind: word
+    importance: 2
+    text:
+      ar: ألف
+      heTranslit: אַלְף
+    he:
+      - אלף (1000)
+    pos: noun
+    introducedIn: u06.l7
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  - id: w.alfein
+    kind: word
+    importance: 3
+    text:
+      ar: ألفين
+      heTranslit: אַלְפֵין
+    he:
+      - אלפיים (2000)
+    pos: noun
+    msaContrast:
+      ar: ألفان
+      note: "{ar:ألفان} בכתב; בדיבור ألفين"
+    introducedIn: u06.l7
+    audio: []
+    tags:
+      - u06
+      - number
+    reviewStatus: draft
+  # TODO(native): مليون as malyōn (מַלְיוֹן) or milyōn (מִלְיוֹן).
+  - id: w.malyoon
+    kind: word
+    importance: 3
+    text:
+      ar: مليون
+      heTranslit: מַלְיוֹן
+    he:
+      - מיליון
+    pos: noun
+    hearAlso:
+      - ar: مِليون
+        heTranslit: מִלְיוֹן
+        region: בכל מקום
+    introducedIn: u06.l7
+    audio: []
+    tags:
+      - u06
+      - number
     reviewStatus: draft

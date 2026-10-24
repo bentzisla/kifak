@@ -1,0 +1,434 @@
+[
+ {
+  "key": "cdbc7bedfb72f65e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحن",
+  "sent": "صحن"
+ },
+ {
+  "key": "96d76d7579005dc4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلقة",
+  "sent": "معلأة"
+ },
+ {
+  "key": "72b15ab071485b65",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوكة",
+  "sent": "شوكِهْ"
+ },
+ {
+  "key": "9e3c16d43650076d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سكّينة",
+  "sent": "سكّينِهْ"
+ },
+ {
+  "key": "95020ba03d721014",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حامي",
+  "sent": "حامي"
+ },
+ {
+  "key": "9ae869aacfafa1c9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشاي حامي",
+  "sent": "الشاي حامي"
+ },
+ {
+  "key": "26e4e13740b65cc3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الصحن حامي كتير",
+  "sent": "الصحن حامي كتير"
+ },
+ {
+  "key": "14420f36f6655d56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل، هاد الحمّص.",
+  "sent": "تفضّل، هاد الحمّص."
+ },
+ {
+  "key": "05b90830b3c818c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي، هاد الحمّص.",
+  "sent": "تفضّلي، هاد الحمّص."
+ },
+ {
+  "key": "c2e46176c7f959fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحت، في معلقة؟",
+  "sent": "لو سمحت، في معلأة؟"
+ },
+ {
+  "key": "ecc039e20afa5702",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وبدّي كمان كبّاية مي، لو سمحت.",
+  "sent": "وبدّي كمان كبّايِهْ مي، لو سمحت."
+ },
+ {
+  "key": "41840c57b2712cca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وبدّي كبّاية مي كمان، لو سمحت.",
+  "sent": "وبدّي كبّايِهْ مي كمان، لو سمحت."
+ },
+ {
+  "key": "4faaaf331149d810",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي كمان كبّاية مي، لو سمحت.",
+  "sent": "بدّي كمان كبّايِهْ مي، لو سمحت."
+ },
+ {
+  "key": "d0256426e7519ac7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين المعلقة؟",
+  "sent": "وين المعلأة؟"
+ },
+ {
+  "key": "747cd2e9baf9bd1b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الصحن حامي",
+  "sent": "الصحن حامي"
+ },
+ {
+  "key": "2a74b144fc052833",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جاج",
+  "sent": "جاج"
+ },
+ {
+  "key": "aae7f1da1885e632",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سمك",
+  "sent": "سمك"
+ },
+ {
+  "key": "11ef648bf1ed9f35",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فلافل",
+  "sent": "فلافل"
+ },
+ {
+  "key": "9bc5fbb08125e35f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كعكة",
+  "sent": "كعكِهْ"
+ },
+ {
+  "key": "a7053e48d4ecd780",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الأكل عجبني",
+  "sent": "الأكل عجبني"
+ },
+ {
+  "key": "b3200f2695e1681b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي آكل جاج مع رز",
+  "sent": "بدّي آكل جاج مع رز"
+ },
+ {
+  "key": "55ec382e0275b5d6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بحبّ الفلافل مع الحمّص",
+  "sent": "بحبّ الفلافل مع الحمّص"
+ },
+ {
+  "key": "635a79e95cdf9963",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحّتين! عجبك السمك؟",
+  "sent": "صَحْتين! عجبك السمك؟"
+ },
+ {
+  "key": "fd30decb42ab6209",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صحّتين! عجبِك السمك؟",
+  "sent": "صَحْتين! عجبِك السمك؟"
+ },
+ {
+  "key": "f2369a5e435dfd65",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عجبني كتير!",
+  "sent": "آه، عجبني كتير!"
+ },
+ {
+  "key": "a8cb6b8bd11b906d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّك كعكة مع القهوة؟",
+  "sent": "بِدَّك كعكِهْ مع الأهوِهْ؟"
+ },
+ {
+  "key": "e89daba53bcb7fab",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدِّك كعكة مع القهوة؟",
+  "sent": "بِدِّك كعكِهْ مع الأهوِهْ؟"
+ },
+ {
+  "key": "dc4904a6994aeb49",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، بدّي شوي.",
+  "sent": "آه، بدّي شوي."
+ },
+ {
+  "key": "3836f436d3320e1e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، بدّي شوي، لو سمحت.",
+  "sent": "آه، بدّي شوي، لو سمحت."
+ },
+ {
+  "key": "3639019db0f065d4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل، صحّتين!",
+  "sent": "تفضّل، صَحْتين!"
+ },
+ {
+  "key": "44c026bf401b0d7a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي، صحّتين!",
+  "sent": "تفضّلي، صَحْتين!"
+ },
+ {
+  "key": "90233a4ec14575fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الأكل عجبني كتير",
+  "sent": "الأكل عجبني كتير"
+ },
+ {
+  "key": "18662ceb32921736",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أطلب فلافل وسلطة",
+  "sent": "بدّي أطلب فلافل وسلطة"
+ },
+ {
+  "key": "a108dc88953c8585",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بحبّ السمك",
+  "sent": "ما بحبّ السمك"
+ },
+ {
+  "key": "6bc84c567c5fda20",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عجبك الأكل؟",
+  "sent": "عجبك الأكل؟"
+ },
+ {
+  "key": "e7277ff38655a279",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عجبِك الأكل؟",
+  "sent": "عجبِك الأكل؟"
+ },
+ {
+  "key": "f205b25c9cb288a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عجبني كتير",
+  "sent": "آه، عجبني كتير"
+ },
+ {
+  "key": "a113f8db94f68ade",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عجبني كتير",
+  "sent": "عجبني كتير"
+ },
+ {
+  "key": "8c8f10089858b22f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي آكل سمك",
+  "sent": "بدّي آكل سمك"
+ },
+ {
+  "key": "3b5054e33a5a9d75",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كبّاية",
+  "sent": "كُبّايِهْ"
+ },
+ {
+  "key": "d9b2009fe321a329",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي كبّاية مي",
+  "sent": "بدّي كُبّايِهْ مي"
+ },
+ {
+  "key": "4c884d167c28d399",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. والشاي؟ الشاي حامي كتير!",
+  "sent": "تمام. والشاي؟ الشاي حامِي كتير!"
+ },
+ {
+  "key": "4bb6947cba699741",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشاي حامي كتير",
+  "sent": "الشاي حامِي كتير"
+ },
+ {
+  "key": "42cee954b6e4ecb8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي صحن كبير",
+  "sent": "بدّي صَحْن كبير"
+ },
+ {
+  "key": "90256df81b89bd60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عجبني",
+  "sent": "عَجَبْني"
+ },
+ {
+  "key": "f0e3ec7884f1455c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عجبك؟",
+  "sent": "عَجَبَك؟"
+ },
+ {
+  "key": "232eea6d1f7f87eb",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عجبِك؟",
+  "sent": "عَجَبِك؟"
+ },
+ {
+  "key": "4e22fadb2b45ec0e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "في شوكة وسكّينة؟",
+  "sent": "في شوكِهْ وسِكّينِهْ؟"
+ }
+]

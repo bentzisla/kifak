@@ -1,0 +1,187 @@
+# Catch-up lesson (ADR 0023): dishes and "I liked it".
+# TODO(native): عجبك السمك؟ — host's question after the meal: natural word order, or السمك عجبك؟
+# TODO(native): الفلافل زاكي — falafel as masculine (collective) with زاكي, or الفلافل زاكية?
+id: u09.l8
+type: intro
+titleHe: "עוף, דג ופלאפל"
+newItems:
+- w.jaaj
+- w.samak
+- w.falafel
+- w.ka3ke
+- c.ajabni
+- c.ajabak
+reviewItems:
+- f.biddi_akol_X
+- f.bahibb_X
+- c.ma_bahibb
+- c.biddi_atlub
+- f.biddak_X
+- w.ruzz
+- w.salata
+- w.hummus
+- w.maa
+- w.akel
+- w.ahwe
+- w.zaaki
+- w.kteer
+- w.shway
+- c.sahhteen
+- c.tfaddal
+- c.la_shukran
+- w.aah
+- w.lahm
+exercises:
+- kind: intro_card
+  item: w.jaaj
+- kind: intro_card
+  item: w.samak
+- kind: intro_card
+  item: w.falafel
+- kind: intro_card
+  item: w.ka3ke
+- kind: tip_card
+  titleHe: "{ar:عجبني}: מצא חן בעיניי"
+  bodyHe: |-
+    כמו בעברית "מצא חן בעיניי": האוכל הוא שמוצא חן.
+    {ar:الأكل عجبني} (האוכל מצא חן בעיניי).
+    המארח שואל: {ar:عجبك؟} (מצא חן בעיניך?).
+  examples:
+  - ar: الأكل عجبني
+    heTranslit: אִלְאַכֶל עַג'ַבְּנִי
+- kind: intro_card
+  item: c.ajabni
+- kind: intro_card
+  item: c.ajabak
+- kind: listen_select
+  prompt: w.samak
+  options:
+  - עוף
+  - דג
+  - בשר
+  - אורז
+  answer: 1
+- kind: tile_build
+  promptHe: אני רוצה לאכול עוף עם אורז
+  answer:
+    ar: بدّي آكل جاج مع رز
+    heTranslit: בִּדִּי אַאכוֹל ג'ַאג' מַע רֻזּ
+  distractors:
+  - سمك
+  - فلافل
+  - لحم
+- kind: tile_build
+  promptHe: אני {אוהב|אוהבת} פלאפל עם חומוס
+  answer:
+    ar: بحبّ الفلافل مع الحمّص
+    heTranslit: בַּחִבּ אִלְפַלַאפֶל מַע אִלְחֻמֻּצ
+  distractors:
+  - جاج
+  - سمك
+  - كعكة
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: صحّتين! عجبك السمك؟ / صحّتين! عجبِك السمك؟
+      heTranslit: צַחְתֵין! עַג'ַבַּכּ אִסַּמַכּ? / צַחְתֵין! עַג'ַבִּכּ אִסַּמַכּ?
+      byGender:
+        m:
+          ar: صحّتين! عجبك السمك؟
+          heTranslit: צַחְתֵין! עַג'ַבַּכּ אִסַּמַכּ?
+        f:
+          ar: صحّتين! عجبِك السمك؟
+          heTranslit: צַחְתֵין! עַג'ַבִּכּ אִסַּמַכּ?
+  - speaker: user
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שכן, הדג מצא חן בעיניך מאוד"
+    text:
+      ar: آه، عجبني كتير!
+      heTranslit: אַהּ, עַג'ַבְּנִי כְּתִיר!
+    distractors:
+    - عجبك
+    - سمك
+    - جاج
+  - speaker: abu_samir
+    text:
+      ar: بدّك كعكة مع القهوة؟ / بدِّك كعكة مع القهوة؟
+      heTranslit: בִּדַּכּ כַּעְכֶּה מַע אִלְאַהְוֶה? / בִּדִּכּ כַּעְכֶּה מַע אִלְאַהְוֶה?
+      byGender:
+        m:
+          ar: بدّك كعكة مع القهوة؟
+          heTranslit: בִּדַּכּ כַּעְכֶּה מַע אִלְאַהְוֶה?
+        f:
+          ar: بدِّك كعكة مع القهوة؟
+          heTranslit: בִּדִּכּ כַּעְכֶּה מַע אִלְאַהְוֶה?
+  - speaker: user
+    userTask: say
+    hintHe: 'כן, אני רוצה קצת.'
+    text:
+      ar: آه، بدّي شوي.
+      heTranslit: אַהּ, בִּדִּי שְוַיּ.
+    alsoAccept:
+    - ar: آه، بدّي شوي، لو سمحت.
+      heTranslit: אַהּ, בִּדִּי שְוַיּ, לַו סַמַחְתּ.
+  - speaker: abu_samir
+    text:
+      ar: تفضّل، صحّتين! / تفضّلي، صحّتين!
+      heTranslit: תְפַצַּ'ל, צַחְתֵין! / תְפַצַּ'לִי, צַחְתֵין!
+      byGender:
+        m:
+          ar: تفضّل، صحّتين!
+          heTranslit: תְפַצַּ'ל, צַחְתֵין!
+        f:
+          ar: تفضّلي، صحّتين!
+          heTranslit: תְפַצַּ'לִי, צַחְתֵין!
+- kind: say_he_to_ar
+  promptHe: האוכל מצא חן בעיניי מאוד
+  target:
+    ar: الأكل عجبني كتير
+    heTranslit: אִלְאַכֶל עַג'ַבְּנִי כְּתִיר
+  alsoAccept:
+  - ar: عجبني الأكل كتير
+    heTranslit: עַג'ַבְּנִי אִלְאַכֶל כְּתִיר
+- kind: listen_type
+  audio:
+    ar: بدّي أطلب فلافل وسلطة
+    heTranslit: בִּדִּי אַטְלֻבּ פַלַאפֶל וּסַלַטַה
+  answers:
+  - بدّي أطلب فلافل وسلطة
+  answersTranslit:
+  - בִּדִּי אַטְלֻבּ פַלַאפֶל וּסַלַטַה
+- kind: say_he_to_ar
+  promptHe: אני לא {אוהב|אוהבת} דגים
+  target:
+    ar: ما بحبّ السمك
+    heTranslit: מַא בַּחִבּ אִסַּמַכּ
+  alsoAccept:
+  - ar: ما بحبّ سمك
+    heTranslit: מַא בַּחִבּ סַמַכּ
+- kind: speak_respond
+  questionAudio:
+    ar: عجبك الأكل؟ / عجبِك الأكل؟
+    heTranslit: עַג'ַבַּכּ אִלְאַכֶל? / עַג'ַבִּכּ אִלְאַכֶל?
+    byGender:
+      m:
+        ar: عجبك الأكل؟
+        heTranslit: עַג'ַבַּכּ אִלְאַכֶל?
+      f:
+        ar: عجبِك الأكل؟
+        heTranslit: עַג'ַבִּכּ אִלְאַכֶל?
+  promptHe: שואלים אם האוכל מצא חן בעיניך. {ענה|עני} שכן, מאוד.
+  expected:
+  - ar: آه، عجبني كتير
+    heTranslit: אַהּ, עַג'ַבְּנִי כְּתִיר
+  - ar: عجبني كتير
+    heTranslit: עַג'ַבְּנִי כְּתִיר
+  - ar: الأكل عجبني كتير
+    heTranslit: אִלְאַכֶל עַג'ַבְּנִי כְּתִיר
+- kind: type_ar
+  promptHe: עוגה
+  answers:
+  - كعكة
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני רוצה לאכול דג"
+  target:
+    ar: بدّي آكل سمك
+    heTranslit: בִּדִּי אַאכוֹל סַמַכּ

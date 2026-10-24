@@ -367,10 +367,10 @@ describe('testOutOffer on the real course', () => {
   it('offers the checkpoint of u01 and a unit test for u12 (no checkpoint)', () => {
     const u01 = testOutOffer({ bundle, steps: realSteps, completed: done(lessonStep('u01.l1'), lessonStep('u01.l2')), runs: [run('u01.l1'), run('u01.l2')] });
     expect(u01?.target).toEqual({ kind: 'checkpoint', unitId: 'u01' });
-    expect(lessonIds(u01!.skips)).toEqual(['u01.l3', 'u01.l4', 'u01.l5']);
+    expect(lessonIds(u01!.skips)).toEqual(['u01.l3', 'u01.l4', 'u01.l5', 'u01.l6']); // l6: the catch-up lesson (ADR 0023)
     const u12 = testOutOffer({ bundle, steps: realSteps, completed: done(lessonStep('u12.l1'), lessonStep('u12.l2')), runs: [run('u12.l1'), run('u12.l2')] });
     expect(u12?.target).toEqual({ kind: 'unittest', unitId: 'u12' });
-    expect(lessonIds(u12!.skips)).toEqual(['u12.l3', 'u12.l4', 'u12.l5', 'u12.l6']);
+    expect(lessonIds(u12!.skips)).toEqual(bundle.units.find((u) => u.id === 'u12')!.lessonsData.map((l) => l.id).slice(2)); // catch-up lessons included (ADR 0023)
   });
 
   it('the path has a checkpoint step exactly for the units whose data has a checkpoint', () => {
@@ -616,7 +616,7 @@ describe('testOutCompletion', () => {
   it('on the real course: the remaining lessons of u12 and their newItems', () => {
     const u12 = bundle.units.find((u) => u.id === 'u12')!;
     const result = testOutCompletion({ bundle, steps: realSteps, completed: done(lessonStep('u12.l1'), lessonStep('u12.l2')), unitId: 'u12' });
-    expect(lessonIds(result.steps)).toEqual(['u12.l3', 'u12.l4', 'u12.l5', 'u12.l6']);
+    expect(lessonIds(result.steps)).toEqual(u12.lessonsData.map((l) => l.id).filter((id) => !['u12.l1', 'u12.l2'].includes(id)));
     const expected = [...new Set(u12.lessonsData.filter((l) => !['u12.l1', 'u12.l2'].includes(l.id)).flatMap((l) => l.newItems))];
     expect(result.newItems).toEqual(expected);
   });

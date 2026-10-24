@@ -1,0 +1,542 @@
+[
+ {
+  "key": "8d162553356a1950",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرة",
+  "sent": "مرة"
+ },
+ {
+  "key": "3828ff89a7a9fde9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيبي",
+  "sent": "بيبي"
+ },
+ {
+  "key": "68622d2043ca8481",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هداك",
+  "sent": "هداك"
+ },
+ {
+  "key": "a3de42856ccb2f5d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هديك",
+  "sent": "هديك"
+ },
+ {
+  "key": "dfe4017dfee7eab3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هدول",
+  "sent": "هدول"
+ },
+ {
+  "key": "dfe4067dfee7f332",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هدوك",
+  "sent": "هدوك"
+ },
+ {
+  "key": "f3b35c84e2245896",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد البيبي زغير",
+  "sent": "هاد البيبي زغير"
+ },
+ {
+  "key": "969b0c0993c1c487",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هداك الزلمة",
+  "sent": "هداك الزلمِهْ"
+ },
+ {
+  "key": "f62c42a9a5488222",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هديك المرة",
+  "sent": "هديك المرة"
+ },
+ {
+  "key": "c46f0f72b4d145c9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هداك الزلمة أبوي",
+  "sent": "هداك الزلمِهْ أبوي"
+ },
+ {
+  "key": "5732ceef4bd3e849",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هدول ولادي",
+  "sent": "هدول ولادي"
+ },
+ {
+  "key": "b65f8364f03b04da",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هديك المرة إمّي",
+  "sent": "هديك المرة إمّي"
+ },
+ {
+  "key": "5d36c6529e839642",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هدوك ولاد أخوي",
+  "sent": "هدوك ولاد أخوي"
+ },
+ {
+  "key": "33cdf4e9ed67659f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هداك الزلمة ابني سمير، وهديك المرة أختي.",
+  "sent": "هداك الزلمِهْ ابني سمير، وهديك المرة أختي."
+ },
+ {
+  "key": "37b24b3832f63439",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وهدول ولادها؟",
+  "sent": "وهدول ولادها؟"
+ },
+ {
+  "key": "2ef509e3baae450d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، هدول ولادها. وهاد البيبي ولدها.",
+  "sent": "آه، هدول ولادها. وهاد البيبي ولدها."
+ },
+ {
+  "key": "62f49e208ed0d084",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، زغير كتير!",
+  "sent": "آه، زغير كتير!"
+ },
+ {
+  "key": "0088b8037dced220",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جوزي",
+  "sent": "جوزي"
+ },
+ {
+  "key": "68a4a859dae9ac50",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرتي",
+  "sent": "مرتي"
+ },
+ {
+  "key": "c3f1f3a2a9f7d1fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صاحبي",
+  "sent": "صاحبي"
+ },
+ {
+  "key": "302916d564f53c13",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ابن عمّي",
+  "sent": "ابن عمّي"
+ },
+ {
+  "key": "35b9a195980f82e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حفيد",
+  "sent": "حفيد"
+ },
+ {
+  "key": "23ad26dec66de645",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قدّيش عمرَك؟",
+  "sent": "أدّيش عمرَك؟"
+ },
+ {
+  "key": "d5da33df2e3388b0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قدّيش عمرِك؟",
+  "sent": "أدّيش عمرِك؟"
+ },
+ {
+  "key": "76afb33e6d29eb7e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمري",
+  "sent": "عمري"
+ },
+ {
+  "key": "1ef9dc2aeaf861b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد جوزي",
+  "sent": "هاد جوزي"
+ },
+ {
+  "key": "50e30bf4e59753b9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي مرتي",
+  "sent": "هاي مرتي"
+ },
+ {
+  "key": "ce9385530f206bef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد جوزي وهدول ولادي",
+  "sent": "هاد جوزي وهدول ولادي"
+ },
+ {
+  "key": "ea603f19dea4160d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم ابن عمّي",
+  "sent": "كريم ابن عمّي"
+ },
+ {
+  "key": "dfc30ee97bac5763",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي حفيد زغير",
+  "sent": "عندي حفيد زغير"
+ },
+ {
+  "key": "1fcf13b8706dff09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمري عشرين",
+  "sent": "عمري عشرين"
+ },
+ {
+  "key": "482ca67b31bd3caf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاد صاحبي كريم",
+  "sent": "هاد صاحبي كريم"
+ },
+ {
+  "key": "f18bb55c383b2884",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إنتِ متجوّزة؟",
+  "sent": "إنتِ متجوّزِهْ؟"
+ },
+ {
+  "key": "24e382698c5f47ed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، هاي مرتي.",
+  "sent": "آه، هاي مرتي."
+ },
+ {
+  "key": "16f301a2804c69d0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، هاد جوزي.",
+  "sent": "آه، هاد جوزي."
+ },
+ {
+  "key": "55e1c81836bdbd79",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! قدّيش عمرَك؟",
+  "sent": "ما شاء الله! قدّيش عمرَك؟"
+ },
+ {
+  "key": "71c0f2115e0a10fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! قدّيش عمرِك؟",
+  "sent": "ما شاء الله! قدّيش عمرِك؟"
+ },
+ {
+  "key": "7adda9670ae88f45",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمري عشرين.",
+  "sent": "عمري عشرين."
+ },
+ {
+  "key": "aac82ddc218a3106",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وهاد حفيدي، ابن ابني.",
+  "sent": "وهاد حفيدي، ابن ابني."
+ },
+ {
+  "key": "0cdd50dc2261fccb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمّي",
+  "sent": "عمّي"
+ },
+ {
+  "key": "b8c7a8e2199103ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خالي",
+  "sent": "خالي"
+ },
+ {
+  "key": "63a5c9061accdfb7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خالتي",
+  "sent": "خالتي"
+ },
+ {
+  "key": "68e17d7ef5717a32",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ابن خالي",
+  "sent": "ابن خالي"
+ },
+ {
+  "key": "2ce912c20e14c8ae",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خالي وخالتي",
+  "sent": "خالي وخالتي"
+ },
+ {
+  "key": "4a28c0fd3531e196",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هداك الزلمة خالي",
+  "sent": "هداك الزلمِهْ خالي"
+ },
+ {
+  "key": "df1f1dacde5d6278",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمّي متجوّز",
+  "sent": "عمّي متجوّز"
+ },
+ {
+  "key": "fafc5c999683dc60",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هديك المرة خالتي",
+  "sent": "هديك المرة خالتي"
+ },
+ {
+  "key": "8da6134a7fbf4a09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ابن خالي صاحبي",
+  "sent": "ابن خالي صاحبي"
+ },
+ {
+  "key": "9358559ae56097ed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خالتي عندها ولاد",
+  "sent": "خالتي عندها ولاد"
+ },
+ {
+  "key": "4ee83740dbf16735",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هداك الزلمة أخوك؟",
+  "sent": "هداك الزلمِهْ أخوك؟"
+ },
+ {
+  "key": "63a0b13a9fd0a68f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هداك الزلمة أخوكِ؟",
+  "sent": "هداك الزلمِهْ أخوكِ؟"
+ },
+ {
+  "key": "160f6cebc776f11e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، هداك خالي.",
+  "sent": "لأ، هداك خالي."
+ },
+ {
+  "key": "df2ab928f37d5fcd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وهديك المرة؟",
+  "sent": "وهديك المرة؟"
+ },
+ {
+  "key": "341991411e1889e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! عيلة كبيرة!",
+  "sent": "ما شاء الله! عيلة كبيرة!"
+ },
+ {
+  "key": "75ef6eafcf344d52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمّتي",
+  "sent": "عَمّْتي"
+ },
+ {
+  "key": "1a252d7991c5ec70",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمّي وعمّتي",
+  "sent": "عمّي وعَمّْتي"
+ },
+ {
+  "key": "b4f36594546f7b7c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي عمّتي، وهدول ولادها",
+  "sent": "هاي عمّتي، وهدول ولادها"
+ },
+ {
+  "key": "e11140e9bd6a6993",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هديك عمّتي، وهدول ولادها.",
+  "sent": "هديك عمّتي، وهدول ولادها."
+ },
+ {
+  "key": "0396e8175357a315",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زلمة",
+  "sent": "زَلَمِهْ"
+ },
+ {
+  "key": "82eecc167599896a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ما شاء الله! البيبي زغير كتير.",
+  "sent": "ما شاء الله! البيبي زْغيرْ كتير."
+ }
+]

@@ -1,5 +1,5 @@
 // The text pilot.mjs and retake.mjs send for a line: its `field`, or (field ar) its Arabic with the respelling table,
-// --qaf and --imala applied. See pilot.mjs for what each rule does.
+// --qaf, --tha and --imala applied. See pilot.mjs for what each rule does.
 import { readFileSync } from 'node:fs';
 
 const hePunct = /[.,!?:·]/g;
@@ -16,7 +16,7 @@ const alignedPairs = (arBare, heBare) =>
 
 // Returns { text, unheard }: unheard lists the respell rows marked "heard": false that the text used, so their clips
 // get a listen first.
-export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, respell = [] }) => (line) => {
+export const makeTextOf = ({ field = 'ar', qaf = false, tha = false, imala = false, respell = [] }) => (line) => {
   if (field !== 'ar') return { text: line[field], unheard: [] };
   const heBare = line.heTranslit.split(/\s+/).map((w) => w.replace(hePunct, ''));
   // A word may carry the conjunction و (Hebrew ו with its vowel), which the table entries leave out.
@@ -43,6 +43,10 @@ export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, respell =
       const heWord = heBare[index];
       let out = w;
       if (qaf && out.includes('ق') && !heWord.includes('ק')) out = out.replaceAll('ق', 'أ');
+      // ث and ذ (docs/04 §2: said t and d, or s and z in some words): v4 says th / dh, so send the letter the heTranslit
+      // word shows (ثلاثين תְלַאתִין → تلاتين, آذار אַדַאר → آدار). Ben, 2026-10-24: "T becomes TH a lot".
+      if (tha && out.includes('ث')) out = out.replaceAll('ث', heWord.includes('ס') && !heWord.includes('ת') ? 'س' : 'ت');
+      if (tha && out.includes('ذ')) out = out.replaceAll('ذ', heWord.includes('ז') && !heWord.includes('ד') ? 'ز' : 'د');
       if (imala && bare.endsWith('ة') && endsInE.test(heWord)) out = out.replace(/ة(?=[.,!?:؟،·]*$)/, 'ِهْ');
       // -ik, the 2nd person feminine after a consonant (heTranslit ends in hiriq + kaf with no vowel of its own: מַעִכּ):
       // v4 reads a final كِ as -aki and a bare ك as -ak, so send the kasra on the letter before the ك and none on the ك
@@ -58,10 +62,11 @@ export const makeTextOf = ({ field = 'ar', qaf = false, imala = false, respell =
   return { text: text.replaceAll('←', '،'), unheard };
 };
 
-// The options both scripts take: --text, --qaf, --imala, --respell <file>.
+// The options both scripts take: --text, --qaf, --tha, --imala, --respell <file>.
 export const textOptions = (args, opt) => ({
   field: opt('text') ?? 'ar',
   qaf: args.includes('--qaf'),
+  tha: args.includes('--tha'),
   imala: args.includes('--imala'),
   respell: opt('respell') ? JSON.parse(readFileSync(opt('respell'), 'utf8')) : [],
 });

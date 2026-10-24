@@ -457,3 +457,325 @@ items:
     tags:
       - u07
     reviewStatus: draft
+  # Catch-up lessons (ADR 0023): u07.l6 (demonstratives, people) and u07.l7 (relatives, friends, age).
+  # TODO(native): هدوك (the teacher's form, 2026-10-23) is taught for "those"; هدوليك / هدولاك are accepted. Confirm هدوك as the default.
+  - id: w.hadol
+    kind: word
+    importance: 1
+    text:
+      ar: هدول
+      heTranslit: הַדוֹל
+    he:
+      - אלה
+      - אלו
+    pos: pron
+    msaContrast:
+      ar: هؤلاء
+      note: "{ar:هؤلاء} ספרותי; בדיבור: هدول"
+    audio: []
+    introducedIn: u07.l6
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.hadak
+    kind: word
+    importance: 2
+    text:
+      ar: هداك
+      heTranslit: הַדַאכּ
+    he:
+      - ההוא
+    pos: pron
+    msaContrast:
+      ar: ذلك
+      note: "{ar:ذلك} ספרותי; בדיבור: هداك"
+    audio: []
+    introducedIn: u07.l6
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.hadeek
+    kind: word
+    importance: 2
+    text:
+      ar: هديك
+      heTranslit: הַדִיכּ
+    he:
+      - ההיא
+    pos: pron
+    msaContrast:
+      ar: تلك
+      note: "{ar:تلك} ספרותי; בדיבור: هديك"
+    audio: []
+    introducedIn: u07.l6
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.hadok
+    kind: word
+    importance: 3
+    text:
+      ar: هدوك
+      heTranslit: הַדוֹכּ
+    he:
+      - ההם
+      - ההן
+    pos: pron
+    acceptedVariants:
+      - هدوليك
+      - هدولاك
+    hearAlso:
+      - ar: هدوليك
+        heTranslit: הַדוֹלִיכּ
+        region: בהרבה מקומות, "ההם"
+    msaContrast:
+      ar: أولئك
+      note: "{ar:أولئك} ספרותי; בדיבור: هدوك"
+    audio: []
+    introducedIn: u07.l6
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.zalame
+    kind: word
+    importance: 2
+    text:
+      ar: زلمة
+      heTranslit: זַלַמֶה
+    he:
+      - גבר
+    pos: noun
+    msaContrast:
+      ar: رجل
+      note: "{ar:رجل} ספרותי; בדיבור: زلمة"
+    audio: []
+    introducedIn: u07.l6
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.mara
+    kind: word
+    importance: 2
+    text:
+      ar: مرة
+      heTranslit: מַרַה
+    he:
+      - אישה
+    pos: noun
+    msaContrast:
+      ar: امرأة
+      note: "{ar:امرأة} ספרותי; בדיבור: مرة"
+    audio: []
+    introducedIn: u07.l6
+    tags:
+      - u07
+    reviewStatus: draft
+  # TODO(native): بيبي for a baby (vs. طفل / ولد زغير): the everyday word? Grammatically masculine even for a girl?
+  - id: w.beebi
+    kind: word
+    importance: 3
+    text:
+      ar: بيبي
+      heTranslit: בֵּיבִּי
+    he:
+      - תינוק
+      - תינוקת
+    pos: noun
+    audio: []
+    introducedIn: u07.l6
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.jozi
+    kind: word
+    importance: 2
+    text:
+      ar: جوزي
+      heTranslit: ג'וֹזִי
+    he:
+      - בעלי
+    pos: noun
+    msaContrast:
+      ar: زوجي
+      note: "{ar:زوجي} ספרותי; בדיבור: جوزي"
+    audio: []
+    introducedIn: u07.l7
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.marti
+    kind: word
+    importance: 2
+    text:
+      ar: مرتي
+      heTranslit: מַרְתִי
+    he:
+      - אשתי
+    pos: noun
+    msaContrast:
+      ar: زوجتي
+      note: "{ar:زوجتي} ספרותי; בדיבור: مرتي"
+    audio: []
+    introducedIn: u07.l7
+    tags:
+      - u07
+    reviewStatus: draft
+  # TODO(native): صاحبي for "my friend" (a woman's friend صاحبتي is not taught yet); رفيقي is heard too.
+  - id: w.sahbi
+    kind: word
+    importance: 2
+    text:
+      ar: صاحبي
+      heTranslit: צַאחְבִּי
+    he:
+      - החבר שלי
+    pos: noun
+    msaContrast:
+      ar: صديقي
+      note: "{ar:صديقي} נשמע רשמי; בדיבור: صاحبي"
+    audio: []
+    introducedIn: u07.l7
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: c.ibn_3ammi
+    kind: chunk
+    importance: 3
+    text:
+      ar: ابن عمّي
+      heTranslit: אִבְּן עַמִּי
+    he:
+      - בן הדוד שלי (מצד אבא)
+    pos: phrase
+    audio: []
+    introducedIn: u07.l7
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.hafeed
+    kind: word
+    importance: 4
+    text:
+      ar: حفيد
+      heTranslit: חַפִיד
+    he:
+      - נכד
+    pos: noun
+    audio: []
+    introducedIn: u07.l7
+    tags:
+      - u07
+    reviewStatus: draft
+  # TODO(native): the teacher writes أدّيش عمرك؟; the course spells قدّيش (w.addesh). عمري عشرين without سنة: natural?
+  - id: c.addesh_3umrak
+    kind: chunk
+    importance: 2
+    text:
+      ar: قدّيش عمرَك؟ / قدّيش عمرِك؟
+      heTranslit: אַדֵּיש עֻמְרַכּ? / אַדֵּיש עֻמְרִכּ?
+      byGender:
+        m:
+          ar: قدّيش عمرَك؟
+          heTranslit: אַדֵּיש עֻמְרַכּ?
+        f:
+          ar: قدّيش عمرِك؟
+          heTranslit: אַדֵּיש עֻמְרִכּ?
+    he:
+      - בן כמה {אתה|את}?
+    pos: phrase
+    msaContrast:
+      ar: كم عمرك؟
+      note: "{ar:كم عمرك} בכתב; בדיבור: قدّيش عمرك؟"
+    audio: []
+    introducedIn: u07.l7
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: f.3umri_X
+    kind: frame
+    importance: 2
+    text:
+      ar: عمري ___
+      heTranslit: עֻמְרִי ___
+    he:
+      - אני {בן|בת} ___
+    audio: []
+    introducedIn: u07.l7
+    tags:
+      - u07
+    reviewStatus: draft
+  # Catch-up lesson u07.l8 (ADR 0023): uncles and aunts, paternal (عمّ) and maternal (خال).
+  - id: w.3ammi
+    kind: word
+    importance: 2
+    text:
+      ar: عمّي
+      heTranslit: עַמִּי
+    he:
+      - הדוד שלי (אח של אבא)
+    pos: noun
+    hearAlso:
+      - ar: عمّو
+        heTranslit: עַמּוֹ
+        region: חיבה ופנייה, "דוד"
+    audio: []
+    introducedIn: u07.l8
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.khali
+    kind: word
+    importance: 2
+    text:
+      ar: خالي
+      heTranslit: ח'ַאלִי
+    he:
+      - הדוד שלי (אח של אמא)
+    pos: noun
+    audio: []
+    introducedIn: u07.l8
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.3ammti
+    kind: word
+    importance: 3
+    text:
+      ar: عمّتي
+      heTranslit: עַמַּתִי
+    he:
+      - הדודה שלי (אחות של אבא)
+    pos: noun
+    audio: []
+    introducedIn: u07.l8
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: w.khalti
+    kind: word
+    importance: 3
+    text:
+      ar: خالتي
+      heTranslit: ח'ַאלְתִי
+    he:
+      - הדודה שלי (אחות של אמא)
+    pos: noun
+    audio: []
+    introducedIn: u07.l8
+    tags:
+      - u07
+    reviewStatus: draft
+  - id: c.ibn_khali
+    kind: chunk
+    importance: 3
+    text:
+      ar: ابن خالي
+      heTranslit: אִבְּן ח'ַאלִי
+    he:
+      - בן הדוד שלי (מצד אמא)
+    pos: phrase
+    audio: []
+    introducedIn: u07.l8
+    tags:
+      - u07
+    reviewStatus: draft

@@ -57,3 +57,16 @@ test('-ik leaves -ki after a long vowel and the masculine -ak alone', () => {
   assert.equal(text('يعطيكِ العافية', 'יַעְטִיכִּ אִלְעַאפְיֶה'), 'يعطيكِ العافيِهْ');
   assert.equal(text('معك حق', 'מַעַכּ חַא'), 'معك حأ');
 });
+
+test('tha writes ث and ذ as the letter the heTranslit word shows (Ben, 2026-10-24: "T becomes TH a lot")', () => {
+  const tha = makeTextOf({ qaf: true, tha: true, imala: true, respell: [] });
+  const t = (ar, heTranslit) => tha({ ar, heTranslit }).text;
+  assert.equal(t('ثلاثين شيكل', 'תְלַאתִין שֵיכֶּל'), 'تلاتين شيكل');
+  assert.equal(t('كانون الثاني', 'כַּאנוּן אִתַּאנִי'), 'كانون التاني');
+  assert.equal(t('آذار', 'אַדַאר'), 'آدار');
+  assert.equal(t('إذا', 'אִזַא'), 'إزا');
+  assert.equal(t('مثلا', 'מַסַלַן'), 'مسلا');
+  // Without the flag nothing changes, and a line whose words do not line up is left alone.
+  assert.equal(text('ثلاثين', 'תְלַאתִין'), 'ثلاثين');
+  assert.equal(t('ثلاثين شيكل جديد', 'תְלַאתִין שֵיכֶּל'), 'ثلاثين شيكل جديد');
+});

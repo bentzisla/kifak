@@ -40,6 +40,25 @@ newItems:
   - w.mitjawwiz
   - w.kbeer
   - w.zghir
+  - w.zalame
+  - w.mara
+  - w.beebi
+  - w.hadak
+  - w.hadeek
+  - w.hadol
+  - w.hadok
+  - w.jozi
+  - w.marti
+  - w.sahbi
+  - c.ibn_3ammi
+  - w.hafeed
+  - c.addesh_3umrak
+  - f.3umri_X
+  - w.3ammi
+  - w.khali
+  - w.3ammti
+  - w.khalti
+  - c.ibn_khali
 grammarTip:
   titleHe: "כינויי קניין: שלי, שלך, שלו, שלה"
   bodyHe: |-
@@ -66,6 +85,9 @@ lessons:
   - l3
   - l4
   - l5
+  - l6
+  - l7
+  - l8
 checkpoint:
   promptHe: "אבו סמיר מראה לך תמונה של המשפחה שלו. {הגב|הגיבי} בנימוס, {שאל|שאלי} איך קוראים לבת שלו, ו{ספר|ספרי} על המשפחה שלך: אם יש לך ילדים, ומי האחים שלך."
   turns:

@@ -219,7 +219,7 @@ describe('recordTestOutResult: a unit test', () => {
 
     const outcome = await store().recordTestOutResult({ kind: 'unittest', unitId: 'u01', result: testSummary(0.9, [['c.marhaba', 'good']]), now: day2 });
 
-    expect(outcome.testOut).toEqual({ passed: true, completedLessons: 3 });
+    expect(outcome.testOut).toEqual({ passed: true, completedLessons: U1.length - 2 });
     expect(outcome.xp).toBe(CHECKPOINT_PASS_XP);
     expect(outcome.checkpoint).toBeUndefined();
     expect(outcome.newCards).toBe(U1.slice(2).flatMap((id) => getLesson(id)!.newItems).length);
@@ -264,7 +264,7 @@ describe('recordTestOutResult: a checkpoint', () => {
 
     const outcome = await store().recordTestOutResult({ kind: 'checkpoint', unitId: 'u01', result: testSummary(1, [], { checkpoint: verdict(1, true) }), now: day2 });
 
-    expect(outcome.testOut).toEqual({ passed: true, completedLessons: 3 });
+    expect(outcome.testOut).toEqual({ passed: true, completedLessons: U1.length - 2 });
     expect(outcome.checkpoint).toEqual(verdict(1, true));
     expect(store().path.nextIndex).toBe(CHECKPOINT_U1 + 1);
     // Continue lands on the next unit's first lesson (a review may come first when many words are due, which is not this test's business).

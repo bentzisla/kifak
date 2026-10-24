@@ -38,6 +38,15 @@ newItems:
 - c.shu_yaani
 - c.ma_fhimt
 - c.keef_btool
+- w.kilme
+- w.jumle
+- c.kaman_marra
+- w.ayy
+- c.ishrahli
+- w.su2al
+- c.biddi_as2alak
+- w.jawab
+- w.7ada
 grammarTip:
   titleHe: מילת השאלה פותחת
   bodyHe: |-
@@ -65,6 +74,8 @@ lessons:
 - l3
 - l4
 - l5
+- l6
+- l7
 checkpoint:
   promptHe: 'פגשת את סמירה בבית קפה. {ברך|ברכי} אותה ו{שאל|שאלי} מה נשמע, {ספר|ספרי} מאיפה {אתה|את}, ו{שאל|שאלי} אותה שאלה אחת מכל מילת שאלה: מה, מי, איך, מתי, למה.'
   turns:

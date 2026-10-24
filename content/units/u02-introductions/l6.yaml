@@ -1,0 +1,201 @@
+# ADR 0023 catch-up lesson: ساكن, مدينة, بلاد, تعرّفت على, using only u01-u02 items.
+# TODO(native): ساكن بحيفا (with ب) vs ساكن في حيفا: which is the everyday default? في is taught only from u04.
+# TODO(native): من وين إنتَ بالبلاد؟ ("where in the country are you from?"): natural, or only abroad?
+id: u02.l6
+type: intro
+titleHe: "איפה גרים?"
+newItems:
+- w.saakin
+- w.madine
+- w.blaad
+- f.t3arraft_3ala_X
+reviewItems:
+- c.min_ween_inta
+- f.ana_min_X
+- w.min
+- w.haifa
+- w.akka
+- w.nasra
+- w.yafa
+- w.tel_abib
+- w.kaman
+- c.tsharrafna
+- c.elsharaf_ilna
+- w.ana
+- w.inta
+- c.w_inta
+- c.ahlen
+- c.marhaba
+- w.laa
+- w.ya
+exercises:
+- kind: intro_card
+  item: w.saakin
+- kind: intro_card
+  item: w.madine
+- kind: tip_card
+  titleHe: "{ar:بـ} = ב־"
+  bodyHe: "לפני שם מקום מצמידים {ar:بـ}, בדיוק כמו ״ב־״ בעברית: {ar:بحيفا} = בחיפה. ואין ״להיות״: {ar:أنا ساكن بحيفا} = אני גר בחיפה. אישה אומרת {ar:ساكنة}."
+  examples:
+  - ar: أنا ساكن بحيفا
+    heTranslit: אַנַא סַאכֶּן בְּחֵיפַא
+  - ar: أنا ساكنة بحيفا
+    heTranslit: אַנַא סַאכְּנֶה בְּחֵיפַא
+- kind: listen_select
+  prompt:
+    ar: أنا ساكنة بعكّا
+    heTranslit: אַנַא סַאכְּנֶה בְּעַכַּא
+  options:
+  - אני גרה בעכו
+  - אני מעכו
+  - אני סטודנטית בעכו
+  - איפה את גרה?
+  answer: 0
+- kind: tile_build
+  explainHe: "{ar:بـ} לפני שם העיר = ב־. גבר: {ar:ساكن}, אישה: {ar:ساكنة}."
+  promptHe: אני {גר|גרה} בחיפה
+  answer:
+    ar: أنا ساكن بحيفا / أنا ساكنة بحيفا
+    heTranslit: אַנַא סַאכֶּן בְּחֵיפַא / אַנַא סַאכְּנֶה בְּחֵיפַא
+    byGender:
+      m:
+        ar: أنا ساكن بحيفا
+        heTranslit: אַנַא סַאכֶּן בְּחֵיפַא
+      f:
+        ar: أنا ساكنة بحيفا
+        heTranslit: אַנַא סַאכְּנֶה בְּחֵיפַא
+  distractors:
+  - من
+  - وين
+  - كمان
+- kind: read_select
+  prompt:
+    ar: حيفا مدينة، وعكّا كمان مدينة
+    heTranslit: חֵיפַא מַדִינֶה, וּעַכַּא כַּמַאן מַדִינֶה
+  options:
+  - חיפה היא עיר, וגם עכו היא עיר
+  - אני גר בחיפה, וגם בעכו
+  - אני מחיפה, והוא מעכו
+  - חיפה ועכו הן לא ערים
+  answer: 0
+- kind: intro_card
+  item: w.blaad
+- kind: say_he_to_ar
+  promptHe: איפה את גרה, סמירה?
+  target:
+    ar: وين ساكنة يا سميرة؟
+    heTranslit: וֵין סַאכְּנֶה יַא סַמִירַה?
+  alsoAccept:
+  - ar: وين ساكنة؟
+    heTranslit: וֵין סַאכְּנֶה?
+- kind: tile_build
+  explainHe: "{ar:بالبلاد} = {ar:بـ} + {ar:ال} + {ar:بلاد}: בארץ."
+  promptHe: "{שאל|שאלי} את כרים: מאיפה אתה בארץ?"
+  answer:
+    ar: من وين إنتَ بالبلاد؟
+    heTranslit: מִן וֵין אִנְתֶה בִּלְבְּלַאד?
+  distractors:
+  - ساكن
+  - مدينة
+  - أنا
+- kind: intro_card
+  item: f.t3arraft_3ala_X
+- kind: type_ar
+  promptHe: איך אומרים {b:עיר}?
+  answers:
+  - مدينة
+  answersTranslit:
+  - מַדִינֶה
+  - מדינה
+- kind: listen_type
+  audio:
+    ar: تعرّفت على كريم
+    heTranslit: תְעַרַּפְת עַלַא כַּרִים
+  answers:
+  - تعرّفت على كريم
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: مرحبا! أنا كريم. وين ساكن؟ / مرحبا! أنا كريم. وين ساكنة؟
+      heTranslit: מַרְחַבַּא! אַנַא כַּרִים. וֵין סַאכֶּן? / מַרְחַבַּא! אַנַא כַּרִים. וֵין סַאכְּנֶה?
+      byGender:
+        m:
+          ar: مرحبا! أنا كريم. وين ساكن؟
+          heTranslit: מַרְחַבַּא! אַנַא כַּרִים. וֵין סַאכֶּן?
+        f:
+          ar: مرحبا! أنا كريم. وين ساكنة؟
+          heTranslit: מַרְחַבַּא! אַנַא כַּרִים. וֵין סַאכְּנֶה?
+  - speaker: user
+    text:
+      ar: أهلين! أنا ساكن بتل أبيب. / أهلين! أنا ساكنة بتل أبيب.
+      heTranslit: אַהְלֵין! אַנַא סַאכֶּן בְּתֵל אַבִּיב. / אַהְלֵין! אַנַא סַאכְּנֶה בְּתֵל אַבִּיב.
+      byGender:
+        m:
+          ar: أهلين! أنا ساكن بتل أبيب.
+          heTranslit: אַהְלֵין! אַנַא סַאכֶּן בְּתֵל אַבִּיב.
+        f:
+          ar: أهلين! أنا ساكنة بتل أبيب.
+          heTranslit: אַהְלֵין! אַנַא סַאכְּנֶה בְּתֵל אַבִּיב.
+    userTask: speak
+    hintHe: '{ענה|עני} לכרים: היי! אני {גר|גרה} בתל אביב'
+  - speaker: karim
+    text:
+      ar: وأنا ساكن بيافا.
+      heTranslit: וּאַנַא סַאכֶּן בְּיַאפַא.
+  - speaker: user
+    text:
+      ar: إنتَ من يافا؟
+      heTranslit: אִנְתֶה מִן יַאפַא?
+    userTask: say
+    hintHe: 'אתה מיפו?'
+  - speaker: karim
+    text:
+      ar: لأ، أنا من عكّا.
+      heTranslit: לַאא, אַנַא מִן עַכַּא.
+  - speaker: user
+    text:
+      ar: تشرّفنا يا كريم!
+      heTranslit: תְשַׁרַּפְנַא יַא כַּרִים!
+    userTask: speak
+    hintHe: '{אמור|אמרי} לכרים: נעים להכיר'
+  - speaker: karim
+    text:
+      ar: الشرف إلنا!
+      heTranslit: אִשַּׁרַף אִלְנַא!
+- kind: say_he_to_ar
+  promptHe: הכרתי את סמירה בנצרת
+  target:
+    ar: تعرّفت على سميرة بالناصرة
+    heTranslit: תְעַרַּפְת עַלַא סַמִירַה בִּנַּאצְרַה
+- kind: speak_respond
+  questionAudio:
+    ar: وين ساكن؟ / وين ساكنة؟
+    heTranslit: וֵין סַאכֶּן? / וֵין סַאכְּנֶה?
+    byGender:
+      m:
+        ar: وين ساكن؟
+        heTranslit: וֵין סַאכֶּן?
+      f:
+        ar: وين ساكنة؟
+        heTranslit: וֵין סַאכְּנֶה?
+  expected:
+  - ar: أنا ساكن بحيفا / أنا ساكنة بحيفا
+    heTranslit: אַנַא סַאכֶּן בְּחֵיפַא / אַנַא סַאכְּנֶה בְּחֵיפַא
+    byGender:
+      m:
+        ar: أنا ساكن بحيفا
+        heTranslit: אַנַא סַאכֶּן בְּחֵיפַא
+      f:
+        ar: أنا ساكنة بحيفا
+        heTranslit: אַנַא סַאכְּנֶה בְּחֵיפַא
+  - ar: ساكن بحيفا / ساكنة بحيفا
+    heTranslit: סַאכֶּן בְּחֵיפַא / סַאכְּנֶה בְּחֵיפַא
+    byGender:
+      m:
+        ar: ساكن بحيفا
+        heTranslit: סַאכֶּן בְּחֵיפַא
+      f:
+        ar: ساكنة بحيفا
+        heTranslit: סַאכְּנֶה בְּחֵיפַא
+  promptHe: סמירה שואלת איפה {אתה גר|את גרה}. {ענה|עני} ש{אתה גר|את גרה} בחיפה.

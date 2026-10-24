@@ -1,0 +1,147 @@
+# ADR 0023 catch-up lesson: 600-900, ألف, ألفين, مليون, using only u01-u06 items (and u06.l6).
+# TODO(native): ألف وخمسمية for 1500 (alf u-khamsmiyye) and ألفين؟! غالي كتير! as a natural reaction.
+id: u06.l7
+type: intro
+titleHe: "אלפים ומיליון"
+newItems:
+- w.sittmiyye
+- w.saba3miyye
+- w.tmanmiyye
+- w.tisa3miyye
+- w.alf
+- w.alfein
+- w.malyoon
+reviewItems:
+- w.miyye
+- w.mitein
+- w.khamsmiyye
+- w.si3r
+- w.shekel
+- f.X_shekel
+- w.addesh
+- w.ghali
+- c.mish_ghali
+- w.kteer
+- w.bas
+- w.kursi
+- w.tawle
+- w.telefon
+- f.endi_X
+- f.endak_X
+- w.laa
+- c.tamam
+exercises:
+- kind: intro_card
+  item: w.sittmiyye
+- kind: intro_card
+  item: w.saba3miyye
+- kind: listen_select
+  prompt:
+    ar: الكرسي ستّمية شيكل
+    heTranslit: אִלְכֻּרְסִי סִתְּמִיֶּה שֵיכֶּל
+  options:
+  - הכיסא שש מאות שקל
+  - הכיסא שבע מאות שקל
+  - הכיסא שישה שקלים
+  - הכיסא שש עשרה שקל
+  answer: 0
+- kind: intro_card
+  item: w.tmanmiyye
+- kind: intro_card
+  item: w.tisa3miyye
+- kind: tile_build
+  promptHe: השולחן שמונה מאות שקל
+  answer:
+    ar: الطاولة ثمنمية شيكل
+    heTranslit: אִטַּאוְלֶה תְמַנְמִיֶּה שֵיכֶּל
+  distractors:
+  - تسعمية
+  - ستّمية
+  - غالي
+- kind: intro_card
+  item: w.alf
+- kind: say_he_to_ar
+  promptHe: הכיסא שבע מאות שקל
+  target:
+    ar: الكرسي سبعمية شيكل
+    heTranslit: אִלְכֻּרְסִי סַבַעְמִיֶּה שֵיכֶּל
+- kind: intro_card
+  item: w.alfein
+- kind: intro_card
+  item: w.malyoon
+- kind: tip_card
+  titleHe: "אלף, אלפיים, מיליון"
+  bodyHe: "{ar:ألف} = 1000, {ar:ألفين} = 2000 (כמו ״אלפיים״). 1500 = {ar:ألف وخمسمية}. גם אחרי {ar:ألف} ו{ar:مليون} השקל נשאר ביחיד: {ar:ألف شيكل}, {ar:مليون شيكل}."
+  examples:
+  - ar: ألف وخمسمية
+    heTranslit: אַלְף וּח'ַמְסְמִיֶּה
+  - ar: مليون شيكل
+    heTranslit: מַלְיוֹן שֵיכֶּל
+- kind: type_ar
+  promptHe: איך אומרים {b:אלפיים}?
+  answers:
+  - ألفين
+  answersTranslit:
+  - אַלְפֵין
+  - אלפין
+- kind: tile_build
+  explainHe: "{ar:و} מחבר בין האלף למאות: {ar:ألف وخمسمية}."
+  promptHe: יש לי אלף וחמש מאות שקל
+  answer:
+    ar: عندي ألف وخمسمية شيكل
+    heTranslit: עִנְדִי אַלְף וּח'ַמְסְמִיֶּה שֵיכֶּל
+  distractors:
+  - ألفين
+  - مية
+  - مليون
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: التلفون ألفين شيكل.
+      heTranslit: אִתִּלִפוֹן אַלְפֵין שֵיכֶּל.
+  - speaker: user
+    text:
+      ar: ألفين؟! غالي كتير!
+      heTranslit: אַלְפֵין?! ע'ַאלִי כְּתִיר!
+    userTask: speak
+    hintHe: '{הגב|הגיבי}: אלפיים?! יקר מאוד!'
+  - speaker: abu_samir
+    text:
+      ar: لأ، مش غالي! عندَك مليون شيكل؟ / لأ، مش غالي! عندِك مليون شيكل؟
+      heTranslit: לַאא, מִש ע'ַאלִי! עִנְדַכּ מַלְיוֹן שֵיכֶּל? / לַאא, מִש ע'ַאלִי! עִנְדִכּ מַלְיוֹן שֵיכֶּל?
+      byGender:
+        m:
+          ar: لأ، مش غالي! عندَك مليون شيكل؟
+          heTranslit: לַאא, מִש ע'ַאלִי! עִנְדַכּ מַלְיוֹן שֵיכֶּל?
+        f:
+          ar: لأ، مش غالي! عندِك مليون شيكل؟
+          heTranslit: לַאא, מִש ע'ַאלִי! עִנְדִכּ מַלְיוֹן שֵיכֶּל?
+  - speaker: user
+    text:
+      ar: لأ! عندي تسعمية شيكل بس.
+      heTranslit: לַאא! עִנְדִי תִסְעַמִיֶּה שֵיכֶּל בַּס.
+    userTask: say
+    hintHe: 'לא! יש לי רק תשע מאות שקל.'
+    alsoAccept:
+    - ar: لأ، عندي بس تسعمية شيكل
+      heTranslit: לַאא, עִנְדִי בַּס תִסְעַמִיֶּה שֵיכֶּל
+  - speaker: abu_samir
+    text:
+      ar: تمام، تسعمية.
+      heTranslit: תַמַאם, תִסְעַמִיֶּה.
+- kind: say_he_to_ar
+  promptHe: מיליון שקל? יקר!
+  target:
+    ar: مليون شيكل؟ غالي!
+    heTranslit: מַלְיוֹן שֵיכֶּל? ע'ַאלִי!
+- kind: speak_respond
+  questionAudio:
+    ar: قدّيش التلفون؟
+    heTranslit: אַדֵּיש אִתִּלִפוֹן?
+  expected:
+  - ar: التلفون ألف شيكل
+    heTranslit: אִתִּלִפוֹן אַלְף שֵיכֶּל
+  - ar: ألف شيكل
+    heTranslit: אַלְף שֵיכֶּל
+  promptHe: "אבו סמיר שואל כמה עולה הטלפון. {ענה|עני}: אלף שקל."

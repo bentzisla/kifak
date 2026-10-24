@@ -1,0 +1,195 @@
+# ADR 0023 catch-up lesson: كم, سعر and 200-500, using only u01-u06 items.
+# TODO(native): كم كرسي في؟ / كم كرسي بدّك؟ for counting, and قدّيش السعر؟ for the price: natural pair?
+id: u06.l6
+type: intro
+titleHe: "כמה, מחיר ומאות"
+newItems:
+- w.kam
+- w.si3r
+- w.mitein
+- w.tultmiyye
+- w.arba3miyye
+- w.khamsmiyye
+reviewItems:
+- w.addesh
+- f.addesh_X
+- w.shekel
+- f.X_shekel
+- w.miyye
+- w.ghali
+- c.mish_ghali
+- w.itnen
+- w.arbaa
+- w.kursi
+- w.tawle
+- w.telefon
+- f.endi_X
+- f.endak_X
+- f.biddak_X
+- w.fi
+- c.law_samaht
+- w.ya
+exercises:
+- kind: intro_card
+  item: w.kam
+- kind: intro_card
+  item: w.si3r
+- kind: tip_card
+  titleHe: "{ar:كم} או {ar:قدّيش}?"
+  bodyHe: "על מחיר שואלים {ar:قدّيش}: {ar:قدّيش السعر؟} = כמה המחיר? כשסופרים דברים שואלים {ar:كم}, ואחריו השם ביחיד: {ar:كم كرسي في؟} = כמה כיסאות יש?"
+  examples:
+  - ar: قدّيش السعر؟
+    heTranslit: אַדֵּיש אִסִּעְר?
+  - ar: كم كرسي في؟
+    heTranslit: כַּם כֻּרְסִי פִי?
+- kind: listen_select
+  prompt:
+    ar: كم كرسي في؟
+    heTranslit: כַּם כֻּרְסִי פִי?
+  options:
+  - כמה כיסאות יש?
+  - כמה עולה הכיסא?
+  - יש כיסא?
+  - איפה הכיסא?
+  answer: 0
+- kind: tile_build
+  explainHe: "אחרי {ar:كم} השם ביחיד: {ar:كم طاولة}, לא ״שולחנות״."
+  promptHe: כמה שולחנות יש?
+  answer:
+    ar: كم طاولة في؟
+    heTranslit: כַּם טַאוְלֶה פִי?
+  distractors:
+  - قدّيش
+  - عندي
+  - كرسي
+- kind: intro_card
+  item: w.mitein
+- kind: intro_card
+  item: w.tultmiyye
+- kind: read_select
+  prompt:
+    ar: السعر ميتين شيكل
+    heTranslit: אִסִּעְר מִיתֵין שֵיכֶּל
+  options:
+  - המחיר מאתיים שקל
+  - המחיר מאה שקל
+  - המחיר עשרים שקל
+  - המחיר שלוש מאות שקל
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: כמה כיסאות אתה רוצה, כרים?
+  target:
+    ar: كم كرسي بدّك يا كريم؟
+    heTranslit: כַּם כֻּרְסִי בִּדַּכּ יַא כַּרִים?
+  alsoAccept:
+  - ar: كم كرسي بدّك؟
+    heTranslit: כַּם כֻּרְסִי בִּדַּכּ?
+- kind: intro_card
+  item: w.arba3miyye
+- kind: intro_card
+  item: w.khamsmiyye
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مية
+      heTranslit: מִיֶּה
+    he: '100'
+  - ar:
+      ar: ميتين
+      heTranslit: מִיתֵין
+    he: '200'
+  - ar:
+      ar: ثلثمية
+      heTranslit: תֻלְתְמִיֶּה
+    he: '300'
+  - ar:
+      ar: أربعمية
+      heTranslit: אַרְבַּעְמִיֶּה
+    he: '400'
+  - ar:
+      ar: خمسمية
+      heTranslit: ח'ַמְסְמִיֶּה
+    he: '500'
+- kind: type_ar
+  promptHe: איך אומרים {b:חמש מאות}?
+  answers:
+  - خمسمية
+  answersTranslit:
+  - ח'ַמְסְמִיֶּה
+  - חמסמיה
+  - ח'מסמיה
+- kind: tile_build
+  explainHe: "גם אחרי מאות השקל נשאר ביחיד: {ar:أربعمية شيكل}."
+  promptHe: הטלפון ארבע מאות שקל
+  answer:
+    ar: التلفون أربعمية شيكل
+    heTranslit: אִתִּלִפוֹן אַרְבַּעְמִיֶּה שֵיכֶּל
+  distractors:
+  - ميتين
+  - قدّيش
+  - غالي
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: قدّيش السعر؟
+      heTranslit: אַדֵּיש אִסִּעְר?
+    userTask: say
+    hintHe: 'כמה המחיר?'
+  - speaker: abu_samir
+    text:
+      ar: الكرسي خمسمية شيكل.
+      heTranslit: אִלְכֻּרְסִי ח'ַמְסְמִיֶּה שֵיכֶּל.
+  - speaker: user
+    text:
+      ar: خمسمية؟ غالي!
+      heTranslit: ח'ַמְסְמִיֶּה? ע'ַאלִי!
+    userTask: speak
+    hintHe: '{הגב|הגיבי}: חמש מאות? יקר!'
+  - speaker: abu_samir
+    text:
+      ar: لأ، مش غالي! كم كرسي بدّك؟ / لأ، مش غالي! كم كرسي بدِّك؟
+      heTranslit: לַאא, מִש ע'ַאלִי! כַּם כֻּרְסִי בִּדַּכּ? / לַאא, מִש ע'ַאלִי! כַּם כֻּרְסִי בִּדִּכּ?
+      byGender:
+        m:
+          ar: لأ، مش غالي! كم كرسي بدّك؟
+          heTranslit: לַאא, מִש ע'ַאלִי! כַּם כֻּרְסִי בִּדַּכּ?
+        f:
+          ar: لأ، مش غالي! كم كرسي بدِّك؟
+          heTranslit: לַאא, מִש ע'ַאלִי! כַּם כֻּרְסִי בִּדִּכּ?
+  - speaker: user
+    text:
+      ar: بدّي اثنين، لو سمحت
+      heTranslit: בִּדִּי אִתְנֵין, לַו סַמַחְתּ
+    userTask: tile_build
+    hintHe: '{ענה|עני}: אני רוצה שניים, בבקשה'
+    distractors:
+    - أربعة
+    - كم
+    - شيكل
+  - speaker: abu_samir
+    text:
+      ar: تمام!
+      heTranslit: תַמַאם!
+- kind: say_he_to_ar
+  promptHe: המחיר שלוש מאות שקל
+  target:
+    ar: السعر ثلثمية شيكل
+    heTranslit: אִסִּעְר תֻלְתְמִיֶּה שֵיכֶּל
+- kind: speak_respond
+  questionAudio:
+    ar: كم شيكل عندَك؟ / كم شيكل عندِك؟
+    heTranslit: כַּם שֵיכֶּל עִנְדַכּ? / כַּם שֵיכֶּל עִנְדִכּ?
+    byGender:
+      m:
+        ar: كم شيكل عندَك؟
+        heTranslit: כַּם שֵיכֶּל עִנְדַכּ?
+      f:
+        ar: كم شيكل عندِك؟
+        heTranslit: כַּם שֵיכֶּל עִנְדִכּ?
+  expected:
+  - ar: عندي ميتين شيكل
+    heTranslit: עִנְדִי מִיתֵין שֵיכֶּל
+  - ar: ميتين شيكل
+    heTranslit: מִיתֵין שֵיכֶּל
+  promptHe: אבו סמיר שואל כמה שקלים יש לך. {ענה|עני} שיש לך מאתיים שקל.

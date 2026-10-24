@@ -1,0 +1,209 @@
+# Catch-up lesson (ADR 0023): buying and paying.
+# TODO(native): الكيس ببلاش — "the bag is free" at the till: natural?
+# TODO(native): عشرين شيكل. كاش؟ — the seller asking "cash?": natural, or كاش ولّا كرت؟ (كرت not taught)?
+id: u10.l8
+type: intro
+titleHe: "לקנות ולשלם"
+newItems:
+- c.biddi_ashtri
+- c.baakhud
+- c.biddi_adfa3
+- w.kash
+- w.bbalash
+reviewItems:
+- g.biddi_verb
+- f.biddi_akol_X
+- w.khubz
+- w.jibne
+- w.khudra
+- w.soo
+- w.keelo
+- w.tuffah
+- w.hada
+- w.kees
+- w.khalas
+- w.ishreen
+- w.shekel
+- c.shu_biddak
+- c.tfaddal
+- c.yislamo
+- c.maa_issalame
+- w.laa
+- w.aah
+- w.kaman
+- w.shi
+- f.fi_X
+exercises:
+- kind: intro_card
+  item: c.biddi_ashtri
+- kind: intro_card
+  item: c.baakhud
+- kind: intro_card
+  item: c.biddi_adfa3
+- kind: intro_card
+  item: w.kash
+- kind: intro_card
+  item: w.bbalash
+- kind: tip_card
+  titleHe: "{ar:بدّي} + פועל, כמו {ar:بدّي آكل}"
+  bodyHe: |-
+    {ar:بدّي أشتري} (אני רוצה לקנות), {ar:بدّي أدفع} (אני רוצה לשלם).
+    {ar:باخد} (אקח) מתחיל ב-{ar:ب}, כמו {ar:بحبّ}.
+    {ar:باخد هاد} (אקח את זה).
+  examples:
+  - ar: بدّي أدفع كاش
+    heTranslit: בִּדִּי אַדְפַע כַּאש
+  - ar: باخد هاد
+    heTranslit: בַּאח'ֻד הַאד
+- kind: listen_select
+  prompt: w.bbalash
+  options:
+  - מזומן
+  - יקר
+  - בחינם
+  - זול
+  answer: 2
+- kind: tile_build
+  promptHe: אני רוצה לקנות לחם וגבינה
+  answer:
+    ar: بدّي أشتري خبز وجبنة
+    heTranslit: בִּדִּי אַשְתְרִי ח'ֻבְּז וּג'ִבְּנֶה
+  distractors:
+  - أدفع
+  - باخد
+  - كاش
+- kind: tile_build
+  promptHe: אקח קילו תפוחים
+  answer:
+    ar: باخد كيلو تفاح
+    heTranslit: בַּאח'ֻד כִּילוֹ תֻפַּאח
+  distractors:
+  - أدفع
+  - نص
+  - ببلاش
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: بدّك شي كمان؟ / بدِّك شي كمان؟
+      heTranslit: בִּדַּכּ שִי כַּמַאן? / בִּדִּכּ שִי כַּמַאן?
+      byGender:
+        m:
+          ar: بدّك شي كمان؟
+          heTranslit: בִּדַּכּ שִי כַּמַאן?
+        f:
+          ar: بدِّك شي كمان؟
+          heTranslit: בִּדִּכּ שִי כַּמַאן?
+  - speaker: user
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} שלא, זהו, ו{שאתה רוצה|שאת רוצה} לשלם"
+    text:
+      ar: لأ، خلص. بدّي أدفع.
+      heTranslit: לַאא, חַ'לַצ. בִּדִּי אַדְפַע.
+    distractors:
+    - أشتري
+    - باخد
+    - ببلاش
+  - speaker: abu_samir
+    text:
+      ar: عشرين شيكل. كاش؟
+      heTranslit: עִשְׁרִין שֵיכֶּל. כַּאש?
+  - speaker: user
+    userTask: say
+    hintHe: 'כן, מזומן. יש שקית?'
+    text:
+      ar: آه، كاش. في كيس؟
+      heTranslit: אַהּ, כַּאש. פִי כִּיס?
+  - speaker: abu_samir
+    text:
+      ar: آه، تفضّل. الكيس ببلاش. / آه، تفضّلي. الكيس ببلاش.
+      heTranslit: אַהּ, תְפַצַּ'ל. אִלְכִּיס בִּבַּלַאש. / אַהּ, תְפַצַּ'לִי. אִלְכִּיס בִּבַּלַאש.
+      byGender:
+        m:
+          ar: آه، تفضّل. الكيس ببلاش.
+          heTranslit: אַהּ, תְפַצַּ'ל. אִלְכִּיס בִּבַּלַאש.
+        f:
+          ar: آه، تفضّلي. الكيس ببلاش.
+          heTranslit: אַהּ, תְפַצַּ'לִי. אִלְכִּיס בִּבַּלַאש.
+  - speaker: user
+    userTask: speak
+    hintHe: "{הודה|הודי} לאבו סמיר ו{היפרד|היפרדי}"
+    text:
+      ar: يسلمو! مع السلامة.
+      heTranslit: יִסְלַמוּ! מַע אִסַּלַאמֶה.
+- kind: say_he_to_ar
+  promptHe: אני רוצה לשלם במזומן
+  target:
+    ar: بدّي أدفع كاش
+    heTranslit: בִּדִּי אַדְפַע כַּאש
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدّي أشتري
+      heTranslit: בִּדִּי אַשְתְרִי
+    he: אני רוצה לקנות
+  - ar:
+      ar: باخد
+      heTranslit: בַּאח'ֻד
+    he: אקח
+  - ar:
+      ar: بدّي أدفع
+      heTranslit: בִּדִּי אַדְפַע
+    he: אני רוצה לשלם
+  - ar:
+      ar: كاش
+      heTranslit: כַּאש
+    he: מזומן
+  - ar:
+      ar: ببلاش
+      heTranslit: בִּבַּלַאש
+    he: בחינם
+- kind: listen_type
+  audio:
+    ar: الكيس ببلاش
+    heTranslit: אִלְכִּיס בִּבַּלַאש
+  answers:
+  - الكيس ببلاش
+  answersTranslit:
+  - אִלְכִּיס בִּבַּלַאש
+- kind: say_he_to_ar
+  promptHe: אני רוצה לקנות ירקות מהשוק
+  target:
+    ar: بدّي أشتري خضرة من السوق
+    heTranslit: בִּדִּי אַשְתְרִי ח'ֻצְ'רַה מִן אִסּוּא
+  alsoAccept:
+  - ar: بدّي أشتري خضرة في السوق
+    heTranslit: בִּדִּי אַשְתְרִי ח'ֻצְ'רַה פִי אִסּוּא
+- kind: what_would_you_say
+  situationHe: המוכר שואל איך {תשלם|תשלמי}. {אמור|אמרי} ש{אתה רוצה|את רוצה} לשלם במזומן.
+  options:
+  - ar: بدّي أدفع كاش.
+    heTranslit: בִּדִּי אַדְפַע כַּאש.
+  - ar: الكيس ببلاش.
+    heTranslit: אִלְכִּיס בִּבַּלַאש.
+  - ar: باخد كيلو تفاح.
+    heTranslit: בַּאח'ֻד כִּילוֹ תֻפַּאח.
+  - ar: بدّي أشتري خبز.
+    heTranslit: בִּדִּי אַשְתְרִי ח'ֻבְּז.
+  answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: تفضّل، شو بدّك؟ / تفضّلي، شو بدِّك؟
+    heTranslit: תְפַצַּ'ל, שוּ בִּדַּכּ? / תְפַצַּ'לִי, שוּ בִּדִּכּ?
+    byGender:
+      m:
+        ar: تفضّل، شو بدّك؟
+        heTranslit: תְפַצַּ'ל, שוּ בִּדַּכּ?
+      f:
+        ar: تفضّلي، شو بدِّك؟
+        heTranslit: תְפַצַּ'לִי, שוּ בִּדִּכּ?
+  promptHe: המוכר שואל מה {אתה רוצה|את רוצה}. {אמור|אמרי} ש{תיקח|תיקחי} קילו תפוחים.
+  expected:
+  - ar: باخد كيلو تفاح
+    heTranslit: בַּאח'ֻד כִּילוֹ תֻפַּאח
+  - ar: باخد كيلو تفاح، لو سمحت
+    heTranslit: בַּאח'ֻד כִּילוֹ תֻפַּאח, לַו סַמַחְתּ
+- kind: type_ar
+  promptHe: בחינם
+  answers:
+  - ببلاش

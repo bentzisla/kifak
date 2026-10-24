@@ -595,3 +595,71 @@ items:
   tags:
   - u02
   reviewStatus: draft
+# ADR 0023 catch-up (u02.l6).
+- id: w.saakin
+  kind: word
+  importance: 1
+  text:
+    ar: ساكن / ساكنة
+    heTranslit: סַאכֶּן / סַאכְּנֶה
+    byGender:
+      m:
+        ar: ساكن
+        heTranslit: סַאכֶּן
+      f:
+        ar: ساكنة
+        heTranslit: סַאכְּנֶה
+  he:
+  - גר / גרה
+  pos: adj
+  audio: []
+  introducedIn: u02.l6
+  tags:
+  - u02
+  reviewStatus: draft
+- id: w.madine
+  kind: word
+  importance: 2
+  text:
+    ar: مدينة
+    heTranslit: מַדִינֶה
+  he:
+  - עיר
+  pos: noun
+  audio: []
+  introducedIn: u02.l6
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): بلاد / البلاد as "the country" (בארץ = بالبلاد) vs بلد (town, home village); is من وين إنتَ بالبلاد؟ natural inside Israel?
+- id: w.blaad
+  kind: word
+  importance: 3
+  text:
+    ar: بلاد
+    heTranslit: בְּלַאד
+  he:
+  - ארץ
+  - מדינה
+  pos: noun
+  audio: []
+  introducedIn: u02.l6
+  tags:
+  - u02
+  reviewStatus: draft
+# TODO(native): تعرّفت على vs the spoken contraction تعرّفت ع; first vowel (תְעַרַּפְת / תַעַרַּפְת).
+- id: f.t3arraft_3ala_X
+  kind: frame
+  importance: 3
+  text:
+    ar: تعرّفت على ___
+    heTranslit: תְעַרַּפְת עַלַא ___
+  he:
+  - הכרתי את ___
+  - פגשתי את ___
+  pos: phrase
+  audio: []
+  introducedIn: u02.l6
+  tags:
+  - u02
+  reviewStatus: draft

@@ -47,13 +47,13 @@ import type { ProgressRepo } from './types';
 
 /*
  * Test-out (ADR 0008 §6) as the data layer writes it: the unit test and the checkpoint reached by the "jump ahead" offer,
- * on the real course path (unit 1 has five lessons and a checkpoint; unit 9 has six lessons and none).
+ * on the real course path (unit 1 has its lessons, a catch-up lesson among them since ADR 0023, and a checkpoint; unit 9 has none).
  */
 
 const steps: PathStep[] = buildPath(true);
 const lessonsOf = (unitId: string): string[] =>
   steps.flatMap((s) => (s.kind === 'lesson' && unitIdOfLessonId(s.lessonId) === unitId ? [s.lessonId] : []));
-const U1 = lessonsOf('u01'); // u01.l1 ... u01.l5
+const U1 = lessonsOf('u01'); // u01.l1 ... the unit's last lesson
 const newItemsOf = (lessonId: string): string[] => [...(getLesson(lessonId)?.newItems ?? [])];
 const indexOf = (step: PathStep): number => steps.findIndex((s) => stepIdOf(s) === stepIdOf(step));
 const CHECKPOINT_U1 = indexOf({ kind: 'checkpoint', unitId: 'u01' });
@@ -183,21 +183,19 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       const written = await testOut('unittest', 'u01', testSummary(0.9, [['c.marhaba', 'good']]), now);
 
       expect(written.passed).toBe(true);
-      expect(written.completedLessons).toBe(3);
+      expect(written.completedLessons).toBe(U1.length - 2);
       expect(written.events.map((e) => (e.type === 'session' ? [e.sessionKind, e.stepId, e.completedStep, e.xp] : null))).toEqual([
-        ['lesson', 'lesson:u01.l3', true, 0],
-        ['lesson', 'lesson:u01.l4', true, 0],
-        ['lesson', 'lesson:u01.l5', true, 0],
+        ...U1.slice(2).map((id) => ['lesson', `lesson:${id}`, true, 0]),
         ['unittest', 'unittest:u01', false, 15],
       ]);
-      expect(written.event).toBe(written.events[3]);
+      expect(written.event).toBe(written.events[U1.length - 2]);
       // The events are in the order of their ids, and every one is a valid wire event.
       const ids = written.events.map((e) => e.id);
       expect(ids).toEqual([...ids].sort());
       for (const e of written.events) expect(SyncEvent.safeParse(e).success).toBe(true);
       // The log holds them all, unsynced, after the two lessons played before.
       expect((await repo.listEvents()).map((e) => e.id)).toEqual([idN(1), idN(2), ...ids]);
-      expect((await repo.listEvents({ unsyncedOnly: true })).length).toBe(2 + 4);
+      expect((await repo.listEvents({ unsyncedOnly: true })).length).toBe(2 + (U1.length - 2) + 1); // played, skipped, the test
     });
 
     it('marks the skipped lessons completed, moves the path past them, and gives them lesson progress at the test accuracy', async () => {
@@ -321,7 +319,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     });
 
     it('with nothing left to complete it is just the test', async () => {
-      await reach(5);
+      await reach(U1.length);
 
       const written = await testOut('unittest', 'u01', testSummary(1), now);
 
@@ -385,12 +383,10 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
       const written = await testOut('checkpoint', 'u01', testSummary(1, [['c.marhaba', 'good']], { checkpoint: verdict(1, true) }), now);
 
       expect(written.passed).toBe(true);
-      expect(written.completedLessons).toBe(3);
+      expect(written.completedLessons).toBe(U1.length - 2);
       expect(written.checkpoint).toEqual(verdict(1, true));
       expect(written.events.map((e) => (e.type === 'session' ? [e.sessionKind, e.stepId, e.completedStep, e.xp] : null))).toEqual([
-        ['lesson', 'lesson:u01.l3', true, 0],
-        ['lesson', 'lesson:u01.l4', true, 0],
-        ['lesson', 'lesson:u01.l5', true, 0],
+        ...U1.slice(2).map((id) => ['lesson', `lesson:${id}`, true, 0]),
         ['checkpoint', 'checkpoint:u01', true, CHECKPOINT_PASS_XP],
       ]);
       const ids = written.events.map((e) => e.id);
@@ -440,7 +436,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     });
 
     it('with every lesson done it is an ordinary checkpoint pass', async () => {
-      await reach(5);
+      await reach(U1.length);
 
       const written = await testOut('checkpoint', 'u01', testSummary(1, [], { checkpoint: verdict(1, true) }), now);
 
@@ -483,7 +479,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
 
       const written = await testOut('unittest', 'u01', testSummary(0.9), at(6, 9));
 
-      expect(written.completedLessons).toBe(3);
+      expect(written.completedLessons).toBe(U1.length - 2);
       expect((await repo.listEvents()).filter((e) => e.type === 'session' && e.sessionKind === 'unittest')).toHaveLength(1);
     });
   });
@@ -520,7 +516,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
     it('keeps the last three, oldest first', async () => {
       for (let i = 0; i < 5; i++) await playLesson(U1[i]!, at(5, 8 + i));
 
-      expect((await loadLessonRuns(repo)).map((r) => r.lessonId)).toEqual(U1.slice(2));
+      expect((await loadLessonRuns(repo)).map((r) => r.lessonId)).toEqual(U1.slice(2, 5));
       expect(TESTOUT_RUNS_KEPT).toBe(3);
     });
 

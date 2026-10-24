@@ -592,3 +592,213 @@ items:
   tags:
   - u09
   reviewStatus: draft
+# Catch-up lessons (ADR 0023): u09.l7 (table), u09.l8 (dishes, liking).
+# TODO(native): كبّاية — kubbāye (כֻּבַּאיֶה) is the everyday "glass" here, or كاسة / كاس?
+# TODO(native): معلقة — maʕlaʔa (מַעְלַאַה) with ق as א; or maʕla'a pronounced maʕlaʔa / miʕlaʔa?
+# TODO(native): سكّينة — sikkīne (fem.) the usual form, or سكّين (sikkīn)? Both accepted.
+# TODO(native): حامي — "hot to the touch" for tea, food, a plate (الشاي حامي, الصحن حامي); fem. حامية (القهوة حامية) is not taught yet.
+# TODO(native): جاج — žāž; is it the usual word for chicken as food (بدّي آكل جاج مع رز) natural, or جاجة for one chicken?
+# TODO(native): كعكة — kaʕke for "cake" (birthday cake, cake with coffee), or كيكة / كيك? (in Jerusalem كعك is also the sesame bread ring).
+# TODO(native): عجبني / عجبك؟ — taught with masculine subjects only (الأكل عجبني, السمك عجبني); with a feminine noun it is عجبتني (الكعكة عجبتني), not taught yet.
+- id: w.sahn
+  kind: word
+  importance: 3
+  text:
+    ar: صحن
+    heTranslit: צַחְן
+  he:
+  - צלחת
+  pos: noun
+  audio: []
+  introducedIn: u09.l7
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.kubbaye
+  kind: word
+  importance: 3
+  text:
+    ar: كبّاية
+    heTranslit: כֻּבַּאיֶה
+  he:
+  - כוס
+  pos: noun
+  msaContrast:
+    ar: كوب
+    note: ספרותי; בדיבור كبّاية
+  hearAlso:
+  - ar: كاسة
+    heTranslit: כַּאסֶה
+    region: נשמע גם, בעיקר לכוס זכוכית
+  audio: []
+  introducedIn: u09.l7
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.ma3la2a
+  kind: word
+  importance: 3
+  text:
+    ar: معلقة
+    heTranslit: מַעְלַאַה
+  he:
+  - כף
+  pos: noun
+  msaContrast:
+    ar: ملعقة
+    note: ספרותי; בדיבור معلقة (ל ו-ع מתחלפות)
+  audio: []
+  introducedIn: u09.l7
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.shoke
+  kind: word
+  importance: 3
+  text:
+    ar: شوكة
+    heTranslit: שוֹכֶּה
+  he:
+  - מזלג
+  pos: noun
+  audio: []
+  introducedIn: u09.l7
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.sikkine
+  kind: word
+  importance: 3
+  text:
+    ar: سكّينة
+    heTranslit: סִכִּינֶה
+  he:
+  - סכין
+  pos: noun
+  acceptedVariants:
+  - سكّين
+  hearAlso:
+  - ar: سكّين
+    heTranslit: סִכִּין
+    region: נשמע גם
+  audio: []
+  introducedIn: u09.l7
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.hami
+  kind: word
+  importance: 2
+  text:
+    ar: حامي
+    heTranslit: חַאמִי
+  he:
+  - חם (למגע)
+  pos: adj
+  msaContrast:
+    ar: ساخن
+    note: ספרותי; בדיבור حامي
+  audio: []
+  introducedIn: u09.l7
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.jaaj
+  kind: word
+  importance: 2
+  text:
+    ar: جاج
+    heTranslit: ג'ַאג'
+  he:
+  - עוף
+  pos: noun
+  msaContrast:
+    ar: دجاج
+    note: ספרותי; בדיבור جاج
+  audio: []
+  introducedIn: u09.l8
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.samak
+  kind: word
+  importance: 2
+  text:
+    ar: سمك
+    heTranslit: סַמַכּ
+  he:
+  - דג / דגים
+  pos: noun
+  audio: []
+  introducedIn: u09.l8
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.falafel
+  kind: word
+  importance: 3
+  text:
+    ar: فلافل
+    heTranslit: פַלַאפֶל
+  he:
+  - פלאפל
+  pos: noun
+  audio: []
+  introducedIn: u09.l8
+  tags:
+  - u09
+  reviewStatus: draft
+- id: w.ka3ke
+  kind: word
+  importance: 3
+  text:
+    ar: كعكة
+    heTranslit: כַּעְכֶּה
+  he:
+  - עוגה
+  pos: noun
+  hearAlso:
+  - ar: كيكة
+    heTranslit: כֵּיכֶּה
+    region: נשמע גם
+  audio: []
+  introducedIn: u09.l8
+  tags:
+  - u09
+  reviewStatus: draft
+- id: c.ajabni
+  kind: chunk
+  importance: 2
+  text:
+    ar: عجبني
+    heTranslit: עַג'ַבְּנִי
+  he:
+  - מצא חן בעיניי
+  - אהבתי
+  pos: phrase
+  audio: []
+  introducedIn: u09.l8
+  tags:
+  - u09
+  reviewStatus: draft
+- id: c.ajabak
+  kind: chunk
+  importance: 2
+  text:
+    ar: عجبك؟ / عجبِك؟
+    heTranslit: עַג'ַבַּכּ? / עַג'ַבִּכּ?
+    byGender:
+      m:
+        ar: عجبك؟
+        heTranslit: עַג'ַבַּכּ?
+      f:
+        ar: عجبِك؟
+        heTranslit: עַג'ַבִּכּ?
+  he:
+  - מצא חן בעיניך?
+  pos: phrase
+  audio: []
+  introducedIn: u09.l8
+  tags:
+  - u09
+  reviewStatus: draft
