@@ -295,5 +295,41 @@
   "take": "t0",
   "ar": "ألف شيكل",
   "sent": "ألف شيكل"
+ },
+ {
+  "key": "2f769986170904fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سبعمية",
+  "sent": "سَبَعْمِيِّهْ"
+ },
+ {
+  "key": "76da19699495e7b3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تسعمية",
+  "sent": "تِسَعْمِيِّهْ"
+ },
+ {
+  "key": "7024855db1ced7a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، عندي بس تسعمية شيكل",
+  "sent": "لأ، عندي بس تِسَعْمِيِّهْ شيكل"
+ },
+ {
+  "key": "1f31e75b316c6b6a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، تسعمية.",
+  "sent": "تمام، تِسَعْمِيِّهْ."
  }
 ]
