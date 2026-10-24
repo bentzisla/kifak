@@ -2,13 +2,11 @@
 // Shared by tools/tts-azure/manifest.mjs (the whole course) and tools/tts-eleven/lines.mjs (one lesson), so both
 // compute the same clip keys as the app (packages/core/src/tts/ttsKey.ts). Import with
 // `node --experimental-strip-types` (Node >= 22.6).
-import { lineClip, lineVoices } from '../../packages/core/src/tts/ttsKey.ts';
+import { lineClip, lineVoices, textVoice } from '../../packages/core/src/tts/ttsKey.ts';
 
 export const isArText = (o) => o && typeof o === 'object' && typeof o.ar === 'string' && typeof o.heTranslit === 'string';
 const isDialogueLine = (o) => o && typeof o === 'object' && typeof o.speaker === 'string' && isArText(o.text);
 
-/** The voice of a text no character speaks (intro cards, prompts, options): the learner-gender rule of `ttsClipFor`. */
-const NO_SPEAKER = Object.freeze({ dialogueJiimVoice: false });
 
 /**
  * @param course compiled course.json
@@ -27,8 +25,13 @@ export function createWalker(course, emit) {
   const characterVoiceUnits = new Set(course.units.filter((u) => u.characterVoices).map((u) => u.id));
   const characterVoices = (source) => characterVoiceUnits.has(/^(u\d+)[.:]/.exec(source)?.[1]);
 
+  /**
+   * A text outside a dialogue or story (intro cards, prompts, options, a speak_respond question): the learner-gender rule of
+   * `ttsClipFor`, or the voice of its `speaker` (core `textVoice`, ADR 0015 §1b; a character's own in a characterVoices unit).
+   */
   function add(text, source) {
-    for (const learner of ['m', 'f']) emit(learner, text, source, NO_SPEAKER);
+    const voice = textVoice(text, genderOf, { characterVoices: characterVoices(source) });
+    for (const learner of ['m', 'f']) emit(learner, text, source, voice);
   }
 
   /**
