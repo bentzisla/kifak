@@ -1,0 +1,194 @@
+id: u12.l7
+type: intro
+titleHe: "לימודים"
+newItems:
+- w.jaam3a
+- w.tilmeez
+- w.imti7aan
+- w.wazeefe
+- w.lugha
+- c.bit3allam
+- c.ba3allem
+reviewItems:
+- c.badrus
+- w.talib
+- w.muallim
+- w.arabi
+- w.ibri
+- w.inglizi
+- f.endi_X
+- w.endha
+- w.bukra
+- c.kull_yom
+- w.helw
+- c.shu_bta3mal
+- c.btishtghil
+- c.w_inta
+- w.elmasa
+exercises:
+- kind: intro_card
+  item: w.jaam3a
+- kind: intro_card
+  item: w.tilmeez
+- kind: intro_card
+  item: w.imti7aan
+- kind: tip_card
+  titleHe: מילים שמוכרות מעברית
+  bodyHe: |-
+    {ar:تلميذ} = תלמיד, אותה מילה: ילד או ילדה בבית ספר. סטודנט באוניברסיטה הוא {ar:طالب}.
+    {ar:جامعة} מהשורש ג־מ־ע (לאסוף), כמו {ar:الجمعة}: המקום שבו מתאספים ללמוד.
+  examples:
+  - ar: جودي تلميذة
+    heTranslit: ג'וּדִי תִלְמִיזֶה
+    translitOverride: true
+  - ar: سميرة طالبة في الجامعة
+    heTranslit: סְמִירַה טַאלִבֶה פִי אִלְגַ'אמְעַה
+- kind: listen_select
+  prompt: w.imti7aan
+  options:
+  - מבחן
+  - אוניברסיטה
+  - תלמיד
+  - חברה (עסק)
+  answer: 0
+- kind: tile_build
+  promptHe: יש לי מבחן מחר
+  answer:
+    ar: عندي امتحان بكرا
+    heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
+  distractors:
+  - جامعة
+  - شغل
+  - مبارح
+- kind: intro_card
+  item: w.wazeefe
+- kind: intro_card
+  item: w.lugha
+- kind: intro_card
+  item: c.bit3allam
+- kind: intro_card
+  item: c.ba3allem
+- kind: tip_card
+  titleHe: "{ar:بتعلّم}, {ar:بدرس} ו-{ar:بعلّم}"
+  bodyHe: |-
+    {ar:بتعلّم عربيّ} = אני {לומד|לומדת} ערבית (שפה, משהו חדש).
+    {ar:بدرس في الجامعة} = אני {לומד|לומדת} באוניברסיטה (לימודים במוסד).
+    {ar:بعلّم} = אני {מלמד|מלמדת}, מאותו שורש כמו {ar:معلّم} (מורה).
+  examples:
+  - ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+  - ar: بعلّم إنجليزيّ
+    heTranslit: בַּעַלֵּם אִנְגְּלִיזִי
+    translitOverride: true
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: جامعة
+      heTranslit: גַ'אמְעַה
+    he: אוניברסיטה
+  - ar:
+      ar: تلميذ
+      heTranslit: תִלְמִיז
+      translitOverride: true
+    he: תלמיד
+  - ar:
+      ar: امتحان
+      heTranslit: אִמְתִחַאן
+    he: מבחן
+  - ar:
+      ar: وظيفة
+      heTranslit: וַטִ'יפֶה
+    he: שיעורי בית
+  - ar:
+      ar: لغة
+      heTranslit: לֻע'ַה
+    he: שפה
+- kind: listen_type
+  audio:
+    ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי
+  answers:
+  - بتعلّم عربيّ
+- kind: dialogue
+  lines:
+  - speaker: samira
+    text:
+      ar: أهلين! شو بتعمل هون؟ / أهلين! شو بتعملي هون؟
+      heTranslit: אַהְלֵין! שוּ בְתִעְמַל הוֹן? / אַהְלֵין! שוּ בְתִעְמְלִי הוֹן?
+      byGender:
+        m:
+          ar: أهلين! شو بتعمل هون؟
+          heTranslit: אַהְלֵין! שוּ בְתִעְמַל הוֹן?
+        f:
+          ar: أهلين! شو بتعملي هون؟
+          heTranslit: אַהְלֵין! שוּ בְתִעְמְלִי הוֹן?
+  - speaker: user
+    text:
+      ar: بتعلّم عربيّ.
+      heTranslit: בִּתְעַלַּם עַרַבִּי.
+    userTask: speak
+    hintHe: "{אמור|אמרי} ש{אתה לומד|את לומדת} ערבית"
+  - speaker: samira
+    text:
+      ar: منيح! العربيّ لغة حلوة.
+      heTranslit: מְנִיח! אִלְעַרַבִּי לֻע'ַה חִלְוֶה.
+  - speaker: user
+    text:
+      ar: وإنتِ؟ بتشتغلي؟
+      heTranslit: וּאִנְתִ? בְּתִשְתְע'ִלִי?
+    userTask: tile_build
+    hintHe: "{שאל|שאלי} את סמירה אם היא עובדת"
+    distractors:
+    - بتعلّم
+    - امتحان
+    - لغة
+  - speaker: samira
+    text:
+      ar: لأ، أنا طالبة. بدرس في الجامعة، وعندي امتحان بكرا.
+      heTranslit: לַאא, אַנַא טַאלִבֶה. בַּדְרֻס פִי אִלְגַ'אמְעַה, וּעִנְדִי אִמְתִחַאן בֻּכְּרַא.
+  - speaker: user
+    text:
+      ar: أنا كمان عندي وظيفة.
+      heTranslit: אַנַא כַּמַאן עִנְדִי וַטִ'יפֶה.
+    userTask: select
+    hintHe: "{אמור|אמרי} שגם לך יש שיעורי בית"
+    options:
+    - ar: أنا كمان عندي وظيفة.
+      heTranslit: אַנַא כַּמַאן עִנְדִי וַטִ'יפֶה.
+    - ar: ما بعرف.
+      heTranslit: מַא בַּעְרֵף.
+    - ar: بشتغل في شركة.
+      heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה.
+    answer: 0
+  - speaker: samira
+    text:
+      ar: وأنا بعلّم جودي إنجليزيّ المسا.
+      heTranslit: וּאַנַא בַּעַלֵּם ג'וּדִי אִנְגְּלִיזִי אִלְמַסַא.
+      translitOverride: true
+  - speaker: user
+    text:
+      ar: جودي تلميذة؟
+      heTranslit: ג'וּדִי תִלְמִיזֶה?
+      translitOverride: true
+    userTask: say
+    hintHe: ג'ודי תלמידה?
+  - speaker: samira
+    text:
+      ar: آه، جودي تلميذة، وعندها وظيفة كلّ يوم!
+      heTranslit: אַהּ, ג'וּדִי תִלְמִיזֶה, וּעִנְדְהַא וַטִ'יפֶה כֻּלּ יוֹם!
+      translitOverride: true
+- kind: say_he_to_ar
+  promptHe: יש לי מבחן מחר
+  target:
+    ar: عندي امتحان بكرا
+    heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני {מלמד|מלמדת} עברית"
+  target:
+    ar: بعلّم عبراني
+    heTranslit: בַּעַלֵּם עִבְּרַאנִי
+- kind: say_he_to_ar
+  promptHe: אני {לומד|לומדת} ערבית
+  target:
+    ar: بتعلّم عربيّ
+    heTranslit: בִּתְעַלַּם עַרַבִּי

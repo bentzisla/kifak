@@ -602,3 +602,485 @@ items:
   tags:
   - u12
   reviewStatus: draft
+# Catch-up lessons (ADR 0023): u12.l7 studies, u12.l8 professions, u12.l9 the day, u12.l10 games and sport.
+- id: w.jaam3a
+  kind: word
+  importance: 2
+  text:
+    ar: جامعة
+    heTranslit: גַ'אמְעַה
+  he:
+  - אוניברסיטה
+  pos: noun
+  audio: []
+  introducedIn: u12.l7
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): تلميذ tilmīz (תִלְמִיז, ذ as z) or tilmīd? Fem تلميذة tilmīze.
+- id: w.tilmeez
+  kind: word
+  importance: 3
+  text:
+    ar: تلميذ / تلميذة
+    heTranslit: תִלְמִיז / תִלְמִיזֶה
+    translitOverride: true
+    byGender:
+      m:
+        ar: تلميذ
+        heTranslit: תִלְמִיז
+        translitOverride: true
+      f:
+        ar: تلميذة
+        heTranslit: תִלְמִיזֶה
+        translitOverride: true
+  he:
+  - תלמיד
+  - תלמידה
+  pos: noun
+  hearAlso:
+  - ar: تلميذ
+    heTranslit: תִלְמִיד
+    region: עם d, בכפרים
+  audio: []
+  introducedIn: u12.l7
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.imti7aan
+  kind: word
+  importance: 2
+  text:
+    ar: امتحان
+    heTranslit: אִמְתִחַאן
+  he:
+  - מבחן
+  - בחינה
+  pos: noun
+  audio: []
+  introducedIn: u12.l7
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): وظيفة for homework (the teacher's word) said waẓīfe (וַטִ'יפֶה) or wazīfe? It also means a job; the lessons use only homework.
+- id: w.wazeefe
+  kind: word
+  importance: 3
+  text:
+    ar: وظيفة
+    heTranslit: וַטִ'יפֶה
+  he:
+  - שיעורי בית
+  pos: noun
+  audio: []
+  introducedIn: u12.l7
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.lugha
+  kind: word
+  importance: 2
+  text:
+    ar: لغة
+    heTranslit: לֻע'ַה
+  he:
+  - שפה
+  pos: noun
+  audio: []
+  introducedIn: u12.l7
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.bit3allam
+  kind: chunk
+  importance: 1
+  text:
+    ar: بتعلّم
+    heTranslit: בִּתְעַלַּם
+  he:
+  - אני {לומד|לומדת} (שפה, משהו חדש)
+  pos: verb
+  msaContrast:
+    ar: أتعلّم
+    note: בלי ب נשמע ספרותי
+  audio: []
+  introducedIn: u12.l7
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.ba3allem
+  kind: chunk
+  importance: 3
+  text:
+    ar: بعلّم
+    heTranslit: בַּעַלֵּם
+  he:
+  - אני {מלמד|מלמדת}
+  pos: verb
+  audio: []
+  introducedIn: u12.l7
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.muhaami
+  kind: word
+  importance: 3
+  text:
+    ar: محامي / محامية
+    heTranslit: מֻחַאמִי / מֻחַאמְיֶה
+    byGender:
+      m:
+        ar: محامي
+        heTranslit: מֻחַאמִי
+      f:
+        ar: محامية
+        heTranslit: מֻחַאמְיֶה
+  he:
+  - עורך דין
+  - עורכת דין
+  pos: noun
+  audio: []
+  introducedIn: u12.l8
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.shurti
+  kind: word
+  importance: 3
+  text:
+    ar: شرطي / شرطيّة
+    heTranslit: שֻׁרְטִי / שֻׁרְטִיֶּה
+    byGender:
+      m:
+        ar: شرطي
+        heTranslit: שֻׁרְטִי
+      f:
+        ar: شرطيّة
+        heTranslit: שֻׁרְטִיֶּה
+  he:
+  - שוטר
+  - שוטרת
+  pos: noun
+  hearAlso:
+  - ar: بوليس
+    heTranslit: בּוֹלִיס
+    region: שומעים גם, בעיקר על המשטרה
+  audio: []
+  introducedIn: u12.l8
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.tabbaakh
+  kind: word
+  importance: 3
+  text:
+    ar: طبّاخ / طبّاخة
+    heTranslit: טַבַּאח' / טַבַּאח'ַה
+    byGender:
+      m:
+        ar: طبّاخ
+        heTranslit: טַבַּאח'
+      f:
+        ar: طبّاخة
+        heTranslit: טַבַּאח'ַה
+  he:
+  - טבח
+  - טבחית
+  pos: noun
+  audio: []
+  introducedIn: u12.l8
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.bayyaa3
+  kind: word
+  importance: 3
+  text:
+    ar: بيّاع / بيّاعة
+    heTranslit: בַּיַּאע / בַּיַּאעַה
+    byGender:
+      m:
+        ar: بيّاع
+        heTranslit: בַּיַּאע
+      f:
+        ar: بيّاعة
+        heTranslit: בַּיַּאעַה
+  he:
+  - מוכר
+  - מוכרת
+  pos: noun
+  audio: []
+  introducedIn: u12.l8
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): موظّف mwaẓẓaf (מְוַטַּ'ף) or mwazzaf? For a clerk in a bank or an office.
+- id: w.mwazzaf
+  kind: word
+  importance: 3
+  text:
+    ar: موظّف / موظّفة
+    heTranslit: מְוַטַּ'ף / מְוַטַּ'פֶה
+    byGender:
+      m:
+        ar: موظّف
+        heTranslit: מְוַטַּ'ף
+      f:
+        ar: موظّفة
+        heTranslit: מְוַטַּ'פֶה
+  he:
+  - פקיד
+  - פקידה
+  - עובד (במשרד, בבנק)
+  pos: noun
+  audio: []
+  introducedIn: u12.l8
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.kull
+  kind: word
+  importance: 1
+  text:
+    ar: كلّ
+    heTranslit: כֻּלּ
+  he:
+  - כל
+  - כל ה־
+  pos: adj
+  audio: []
+  introducedIn: u12.l8
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.bas7a
+  kind: chunk
+  importance: 2
+  text:
+    ar: بصحى
+    heTranslit: בַּצְחַא
+  he:
+  - אני {מתעורר|מתעוררת}
+  pos: verb
+  msaContrast:
+    ar: أستيقظ
+    note: استيقظ ספרותי; בדיבור صحي
+  audio: []
+  introducedIn: u12.l9
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.b2oom
+  kind: chunk
+  importance: 2
+  text:
+    ar: بقوم
+    heTranslit: בְּאוּם
+  he:
+  - אני {קם|קמה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l9
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.ba2ra
+  kind: chunk
+  importance: 2
+  text:
+    ar: بقرا
+    heTranslit: בַּאְרַא
+  he:
+  - אני {קורא|קוראת}
+  pos: verb
+  msaContrast:
+    ar: أقرأ
+    note: עם همزة ובלי ب; בדיבור بقرا
+  audio: []
+  introducedIn: u12.l9
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): دايما dāyman (דַּאיְמַן), written without tanwin like شكرا.
+- id: w.daayman
+  kind: word
+  importance: 1
+  text:
+    ar: دايما
+    heTranslit: דַּאיְמַן
+    translitOverride: true
+  he:
+  - תמיד
+  pos: adv
+  audio: []
+  introducedIn: u12.l9
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): أحيانا is taught (the level list's word); is مرّات the more everyday "sometimes" here? It is hear-also.
+- id: w.a7yaanan
+  kind: word
+  importance: 2
+  text:
+    ar: أحيانا
+    heTranslit: אַחְיַאנַן
+    translitOverride: true
+  he:
+  - לפעמים
+  pos: adv
+  hearAlso:
+  - ar: مرّات
+    heTranslit: מַרַּאת
+    region: שכיח בדיבור באותו מובן
+  audio: []
+  introducedIn: u12.l9
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): موسيقى musīʔa (מוּסִיאַא) with ق as א, or musīqa (מוּסִיקַא) with q as in a "high" word? (musīqa would be a hear-also.)
+- id: w.museeqa
+  kind: word
+  importance: 2
+  text:
+    ar: موسيقى
+    heTranslit: מוּסִיאַא
+  he:
+  - מוזיקה
+  pos: noun
+  audio: []
+  introducedIn: u12.l9
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.baghanni
+  kind: chunk
+  importance: 3
+  text:
+    ar: بغنّي
+    heTranslit: בַּע'ַנִּי
+  he:
+  - אני {שר|שרה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l9
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.li3be
+  kind: word
+  importance: 2
+  text:
+    ar: لعبة
+    heTranslit: לִעְבֶּה
+  he:
+  - משחק
+  pos: noun
+  audio: []
+  introducedIn: u12.l10
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): كورة kōra (כּוֹרַה) for a ball and for football (بلعب كورة)? كرة accepted as a spelling.
+- id: w.koora
+  kind: word
+  importance: 2
+  text:
+    ar: كورة
+    heTranslit: כּוֹרַה
+  he:
+  - כדורגל
+  - כדור
+  pos: noun
+  acceptedVariants:
+  - كرة
+  hearAlso:
+  - ar: فوتبول
+    heTranslit: פוּתְבּוֹל
+    region: כדורגל, שומעים גם
+  audio: []
+  introducedIn: u12.l10
+  tags:
+  - u12
+  reviewStatus: draft
+- id: w.mal3ab
+  kind: word
+  importance: 3
+  text:
+    ar: ملعب
+    heTranslit: מַלְעַבּ
+  he:
+  - מגרש
+  - אצטדיון
+  pos: noun
+  audio: []
+  introducedIn: u12.l10
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.barkod
+  kind: chunk
+  importance: 3
+  text:
+    ar: بركض
+    heTranslit: בַּרְכֻּצ'
+  he:
+  - אני {רץ|רצה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l10
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): بربح for winning a game, or is غلب (بغلب) the everyday verb? ربح also means to earn money.
+- id: c.barba7
+  kind: chunk
+  importance: 3
+  text:
+    ar: بربح
+    heTranslit: בַּרְבַּח
+  he:
+  - אני {מנצח|מנצחת}
+  - אני {מרוויח|מרוויחה}
+  pos: verb
+  hearAlso:
+  - ar: بغلب
+    heTranslit: בַּע'ְלֻבּ
+    region: ניצחון על מישהו במשחק
+  audio: []
+  introducedIn: u12.l10
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.bakhsar
+  kind: chunk
+  importance: 3
+  text:
+    ar: بخسر
+    heTranslit: בַּח'ְסַר
+  he:
+  - אני {מפסיד|מפסידה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l10
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): بحضر baḥḍar (בַּחְצַ'ר) for watching (بحضر الكورة), or بتفرّج more common?
+- id: c.ba7dar
+  kind: chunk
+  importance: 2
+  text:
+    ar: بحضر
+    heTranslit: בַּחְצַ'ר
+  he:
+  - אני צופה
+  pos: verb
+  hearAlso:
+  - ar: بتفرّج
+    heTranslit: בִּתְפַרַּג'
+    region: אני צופה, שומעים גם
+  audio: []
+  introducedIn: u12.l10
+  tags:
+  - u12
+  reviewStatus: draft

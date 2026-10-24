@@ -621,5 +621,108 @@
   "heTranslit": "תַלַאתֶה",
   "send": "تَلاتِهْ",
   "note": "three; with --tha alone it was said tlaate (u11 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "لعبة",
+  "heTranslit": "לִעְבֶּה",
+  "send": "لِعْبِهْ",
+  "note": "game; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "بركض",
+  "heTranslit": "בַּרְכֻּצ'",
+  "send": "بَرْكُض",
+  "note": "I run; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "بربح",
+  "heTranslit": "בַּרְבַּח",
+  "send": "بَرْبَح",
+  "note": "I win; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "بخسر",
+  "heTranslit": "בַּח'ְסַר",
+  "send": "بَخْسَر",
+  "note": "I lose; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "أحيانا",
+  "heTranslit": "אַחְיַאנַן",
+  "send": "أَحْيانَنْ",
+  "note": "sometimes; final n not heard; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "طالبة",
+  "heTranslit": "טַאלִבֶה",
+  "send": "طالِبِهْ",
+  "note": "student (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "شركة",
+  "heTranslit": "שִׁרְכֶּה",
+  "send": "شِرْكِهْ",
+  "note": "company; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "تلميذة",
+  "heTranslit": "תִלְמִיזֶה",
+  "send": "تِلْميزِهْ",
+  "note": "pupil (f); Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "مبرمج",
+  "heTranslit": "מְבַרְמֶג'",
+  "send": "مْبَرْمِج",
+  "note": "programmer; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "كلّ",
+  "heTranslit": "כֻּלּ",
+  "send": "كُلّ",
+  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "موسيقى",
+  "heTranslit": "מוּסִיאַא",
+  "send": "مُوسِيأا",
+  "note": "music; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "بغنّي",
+  "heTranslit": "בַּע'ַנִּי",
+  "send": "بَغَنّي",
+  "note": "I sing; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "بصحى",
+  "heTranslit": "בַּצְחַא",
+  "send": "بَصْحَى",
+  "note": "I wake up; بَصْحا before ال gave baṣḥāt; بَصْحَى approved (u12 catch-up, Ben 2026-10-24)."
+ },
+ {
+  "ar": "وظيفة",
+  "heTranslit": "וַטִ'יפֶה",
+  "send": "وَضيفِهْ",
+  "note": "job / homework; ظ was said z; ض gives the ט' sound Ben approved (u12 catch-up, Ben 2026-10-24)."
+ },
+ {
+  "ar": "موظّفة",
+  "heTranslit": "מְוַטַּ'פֶה",
+  "send": "مْوَضّْفِهْ",
+  "note": "employee (f); ظ said z, ض approved (u12 catch-up, Ben 2026-10-24)."
+ },
+ {
+  "ar": "كورة",
+  "heTranslit": "כּוֹרַה",
+  "send": "كَوْرَة",
+  "note": "football; plain said kura; كَوْرَة approved inside a sentence (alone: plain كوره was right) (u12 catch-up, Ben 2026-10-24)."
+ },
+ {
+  "ar": "بشتغل",
+  "heTranslit": "בַּשְתְע'ֵל",
+  "send": "بَشْتْغِل",
+  "note": "I work; marked in u12 catch-up, بَشْتْغِل approved (Ben 2026-10-24)."
  }
 ]
