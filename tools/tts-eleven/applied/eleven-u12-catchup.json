@@ -745,5 +745,131 @@
   "take": "t2",
   "ar": "أنا كمان عندي وظيفة.",
   "sent": "أنا كمان عندي وضيفة."
+ },
+ {
+  "key": "dd449d8cc68fbd4c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لعبة",
+  "sent": "لِعْبِهْ"
+ },
+ {
+  "key": "4e22fb33e87f776c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بركض",
+  "sent": "بَرْكُض"
+ },
+ {
+  "key": "24bc424ed32d620e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بربح",
+  "sent": "بَرْبَح"
+ },
+ {
+  "key": "2821760911ba904d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحيانا بربح وأحيانا بخسر",
+  "sent": "أَحْيانَنْ بَرْبَح وأَحْيانَنْ بَخْسَر"
+ },
+ {
+  "key": "1342d1e2229bf2ef",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا كمان! أحيانا بربح وأحيانا بخسر.",
+  "sent": "أنا كمان! أَحْيانَنْ بَرْبَح وأَحْيانَنْ بَخْسَر."
+ },
+ {
+  "key": "ed2fd242f78ca474",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بركض كلّ يوم الصبح",
+  "sent": "بَرْكُض كُلّ يوم الصبح"
+ },
+ {
+  "key": "7e19a8f5002397f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشتغل في شركة.",
+  "sent": "بشتغل في شِرْكِهْ."
+ },
+ {
+  "key": "696973e3ef060965",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مبرمج، وأبوي بيّاع في السوق.",
+  "sent": "أنا مْبَرْمِج، وأبوي بيّاع في السّوءْ."
+ },
+ {
+  "key": "f5799bc7805455cd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلّ العيلة بتشتغل!",
+  "sent": "كُلّ العيلِهْ بتشتغل!"
+ },
+ {
+  "key": "672e2ce02d7b13c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أبوي بيّاع في السوق",
+  "sent": "أبوي بيّاع في السّوءْ"
+ },
+ {
+  "key": "73ff2ecf8934e86e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "موسيقى",
+  "sent": "مُوسِيأا"
+ },
+ {
+  "key": "09f8a3cc2199adf0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بغنّي",
+  "sent": "بَغَنّي"
+ },
+ {
+  "key": "853a2ff38099fb56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أحيانا بغنّي",
+  "sent": "أَحْيانَنْ بَغَنّي"
+ },
+ {
+  "key": "a690eca0ed476fa9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بقرا إيميل وبسمع موسيقى.",
+  "sent": "بأرا إيميل وبسمع مُوسِيأا."
  }
 ]
