@@ -190,6 +190,7 @@ exercises:
   questionAudio:
     ar: كلّ عام وإنتو بخير!
     heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר!
+    speaker: judy
   expected:
   - ar: وإنتِ بخير!
     heTranslit: וּאִנְתִ בִּח'ֵיר!

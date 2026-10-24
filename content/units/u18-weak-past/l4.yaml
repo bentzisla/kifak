@@ -125,6 +125,7 @@ exercises:
   questionAudio:
     ar: شو قال كريم؟
     heTranslit: שוּ אָאל כַּרִים?
+    speaker: samira
   promptHe: 'סמירה שואלת מה כרים אמר. {ענה|עני}: כרים אמר: "אני הלכתי".'
   expected:
   - ar: "كريم قال: أنا رحت."

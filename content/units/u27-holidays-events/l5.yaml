@@ -190,6 +190,7 @@ exercises:
   questionAudio:
     ar: إمّي توفّت السنة اللي فاتت.
     heTranslit: אִמִּי תְוַפַּת אִסִּנֶה אִלִּי פַאתַת.
+    speaker: umm_samir
   expected:
   - ar: الله يرحمها.
     heTranslit: אַלְלַה יִרְחַמְהַא.

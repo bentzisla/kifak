@@ -124,6 +124,7 @@ exercises:
   questionAudio:
     ar: شو الأخبار؟
     heTranslit: שוּ אִלְאַח'ְבַּאר?
+    speaker: samira
   expected:
   - ar: تمام، الحمد لله
     heTranslit: תַמַאם, אִלְחַמְדִלְלַה
@@ -134,6 +135,7 @@ exercises:
   questionAudio:
     ar: شو هاد؟
     heTranslit: שוּ הַאד?
+    speaker: judy
   expected:
   - ar: هاد شاي
     heTranslit: הַאד שַאי
@@ -142,6 +144,7 @@ exercises:
   questionAudio:
     ar: شو بتعمل؟ / شو بتعملي؟
     heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+    speaker: karim
     byGender:
       m:
         ar: شو بتعمل؟

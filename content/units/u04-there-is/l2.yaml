@@ -105,6 +105,7 @@ exercises:
   questionAudio:
     ar: عندَك وقت؟ / عندِك وقت؟
     heTranslit: עִנְדַכּ וַאְת? / עִנְדִכּ וַאְת?
+    speaker: m
     byGender:
       m:
         ar: عندَك وقت؟
@@ -122,6 +123,7 @@ exercises:
   questionAudio:
     ar: عندَك فكّة؟ / عندِك فكّة؟
     heTranslit: עִנְדַכּ פַכֶּה? / עִנְדִכּ פַכֶּה?
+    speaker: m
     byGender:
       m:
         ar: عندَك فكّة؟

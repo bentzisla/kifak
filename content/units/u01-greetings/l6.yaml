@@ -129,6 +129,7 @@ exercises:
     ar: السلام عليكم
     heTranslit: אִסַּלַאמוּ עַלֵיכֻּם
     translitOverride: true
+    speaker: samira
   expected:
   - ar: وعليكم السلام
     heTranslit: וּעַלֵיכֻּם אִסַּלַאם

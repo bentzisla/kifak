@@ -140,6 +140,7 @@ exercises:
   questionAudio:
     ar: من وين إنتَ؟ / من وين إنتِ؟
     heTranslit: מִן וֵין אִנְתֶה? / מִן וֵין אִנְתִ?
+    speaker: samira
     byGender:
       m:
         ar: من وين إنتَ؟

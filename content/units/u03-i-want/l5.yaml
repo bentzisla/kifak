@@ -133,6 +133,7 @@ exercises:
   questionAudio:
     ar: شو بدّك؟ / شو بدِّك؟
     heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
+    speaker: abu_samir
     byGender:
       m:
         ar: شو بدّك؟
