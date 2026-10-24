@@ -494,5 +494,19 @@
   "send": "تِسَعْمِيِّهْ",
   "note": "hundreds; ميِهْ (no shadda) gave -mih, the course says -miyye (u06 catch-up, Ben 2026-10-24).",
   "heard": false
+ },
+ {
+  "ar": "زلمة",
+  "heTranslit": "זַלַמֶה",
+  "send": "زَلَمِهْ",
+  "note": "man; زلمِهْ lost the middle vowel (u07 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "عمّتي",
+  "heTranslit": "עַמְּתִי",
+  "send": "عَمّْتي",
+  "note": "my aunt; a vowel crept in before ت (u07 catch-up, Ben 2026-10-24).",
+  "heard": false
  }
 ]
