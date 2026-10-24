@@ -61,7 +61,8 @@ export function createWalker(course, emit) {
         for (const learner of ['m', 'f']) voice[learner] = lineVoices(node, genderOf, learner, { characterVoices: characterVoices(source) });
         for (const line of node) {
           for (const learner of ['m', 'f']) emit(learner, line.text, source, voice[learner](line.speaker), line.speaker);
-          for (const [k, v] of Object.entries(line)) if (k !== 'text' && k !== 'speaker') walk(v, source);
+          // A say line's alsoAccept (ADR 0021 §1) is never played, like an exercise's.
+          for (const [k, v] of Object.entries(line)) if (k !== 'text' && k !== 'speaker' && k !== 'alsoAccept') walk(v, source);
         }
         return;
       }
