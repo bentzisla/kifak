@@ -2,7 +2,8 @@
  * Builds a `ProblemReport` (packages/sync-protocol/src/problemReport.ts) from what the app knows (ADR 0011 §4). Pure: the
  * id, the time and the environment (app version, platform, content version) are passed in, so it runs in unit tests.
  *
- * What goes out is fixed by the schema (strict): there is no field for a device id, an email or a screenshot. The free
+ * What goes out is fixed by the schema (strict): there is no field for a device id or an email. The screenshot the learner
+ * may attach (ADR 0011 §4a) is not built here: the queue keeps it beside the report and adds it when sending. The free
  * text (note, question, answer) is cut to its limit and scrubbed on the device with `scrubProblemReport` (emails, tokens
  * and long digit runs removed; the Worker scrubs again), the route with `scrubRoute` (ids become `:param`). Lesson and
  * exercise ids are forced into the plain code alphabet the schema accepts. A builder that cannot produce a report the

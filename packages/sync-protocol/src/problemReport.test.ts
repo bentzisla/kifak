@@ -153,6 +153,9 @@ describe("ProblemReport", () => {
   });
 });
 
+// The package's tsconfig has no DOM lib; Node (the test runner) has btoa all the same.
+const btoa = (globalThis as unknown as { btoa(binary: string): string }).btoa;
+
 /** Base64 of `n` bytes that start like a JPEG (FF D8 FF E0) and end like one (FF D9). */
 function jpeg(n: number): string {
   const bytes = new Uint8Array(n).fill(0x41);
