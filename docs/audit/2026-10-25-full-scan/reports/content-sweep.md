@@ -1,0 +1,80 @@
+# Content sweep (course-wide mechanical checks)
+
+Source: origin/main 095d2684 (1.9.80), content exported read-only to `...\scratchpad\sweep\origin-main\content` (29 units, 978 lexicon items, 2805 exercises incl. 10 checkpoints, 20 exercise kinds, includes the catch-up `l7` lessons of u06-u12). Scripts: `...\scratchpad\sweep\c1.js ... c10.js` (loader `lib.js` reads the YAML directly). NEW/KNOWN checked against `git show origin/main:docs/open-items.md` (saved as `sweep/open-items-origin.md`). Validator run: origin/main's own `tools/validate-content` on the exported content, 0 errors, 263 warnings (open-items E4 says 289: stale number).
+
+Counts: 10 findings (1 high, 3 medium, 6 low) + 4 "checked and clean" results.
+
+---
+
+## QA-01  Authored choice options are never shuffled: the correct answer is option 1 in 55% of 4-option items  (HIGH, confidence high, NEW)
+- Evidence (origin/main content): over `listen_select`, `read_select`, `translate_select`, `what_would_you_say`, `fill_gap`, dialogue `select` lines and story `meaning` checks:
+  - 4-option items (n=345): correct index 0/1/2/3 = 190 / 73 / 69 / 13 (55% / 21% / 20% / 3.8%; chi2(df3)=192, uniform expected 25% each).
+  - 3-option items (n=98): 38 / 45 / 15; 2-option: 3 / 6.
+  - first-position share by kind: listen_select 100/215 (47%), translate_select 35/59 (59%), what_would_you_say 40/74 (54%), fill_gap 30/68 (44%), dialogue select 18/26 (69%), read_select 8/10, **story meaning 27/30 (90%)**.
+  - by unit: u05 16/17 first, u07 14/16, u08 14/15, u04 13/16, u26 14/16, u25 13/18, u12 19/24; u20, u28, u29 swing the other way (u20: 2/18 first, 11/18 second), so it is an authoring habit, not a rule.
+  - Last position is the correct answer in only 13 of 345 four-option items.
+- App: grep of `packages/core/src` and `apps/mobile/src/features/lesson` shows `shuffle`/`seededShuffle` only for tiles (TileBuild, Dialogue tile lines), match_pairs, story `reply`/`build` (`engine/story.ts`) and generated review exercises (`practice/generate.ts`). `ListenSelect.tsx`/`ReadSelect`/`TranslateSelect`/`WhatWouldYouSay`/`FillGap`/Dialogue select/story `meaning` render `exercise.options` in authored order (`ListenSelect.tsx:54`, `Dialogue.tsx:566`, `storyFlow.ts:214` uses `ch.optionsHe` as is). Generated reviews are shuffled (seeded), so only authored lessons are affected.
+- Impact: a learner who always taps the first option scores about 55% on 4-option items with no knowledge; hurts the "honest picture of ability" goal of ADR 0016 and inflates first-try/XP-100% bonuses. Length bias is mild by comparison (correct option is the unique longest in 30% of 3+ option items vs ~25% chance).
+- Best fix: apply a seeded permutation of options in the engine (like `storyReplyOptions` in `engine/story.ts`, seed = exercise Arabic/Hebrew text) so `submit` and the player agree on the mapped index; cover listen/read/translate_select, what_would_you_say, fill_gap, dialogue/checkpoint select, story meaning. Alternative: a one-off authoring script that permutes `options` and rewrites `answer` across content (no code change, but regress with future authors; add a validator warning when >40% of a unit's choices have answer 0).
+
+## QA-02  Tile hint transliteration is lost for 15 tile answers whose Arabic and heTranslit word counts differ  (MEDIUM, confidence high, NEW)
+- `apps/mobile/src/features/lesson/text.ts` `translitByWord` aligns Arabic words to translit words by position only when the counts match; otherwise it falls back to lexicon lookups per single word. For answers containing multi-word fixed phrases that are transliterated as one word (`الحمد لله` -> `אִלְחַמְדִלְלַה`, `ما شاء الله`, `إن شاء الله`, `و نص` -> `וּנֻצּ`), alignment fails and the tiles show no (or partial) transliteration when "show transliteration" is on.
+- Locations (tile_build answers / dialogue tile lines / story build): u01.l2#10 (m and f), u01.l2#14, u01.l4#16, u01.l5#7, u01.l6#15 line 5, u07.l5#16 line 3, u08.l5#9 (m, f), u11.l1#14, u11.l6#1 line 8 (build), u11.l7#12 line 4, u27.l4#18 line 4.
+- Best fix: make `translitByWord` merge known multi-word units (split `אִלְחַמְדִלְלַה` by Arabic word using the lexicon chunk's own Arabic), or author such translits with a separator the aligner understands; add a validator warning "tile answer: word counts differ" so new content cannot regress. Also fixes the same count in non-tile displays.
+
+## QA-03  tile_build accepts only one word order; ~45 answers have a freely movable vocative or time adverb and no `alsoAccept`  (MEDIUM, confidence medium, NEW)
+- Matching rules (docs/05, `answer-match`): tiles are compared with the answer and `alsoAccept` only; only بس and the optional subject pronoun/يوم are flexible, and only for typed/spoken answers. Only 34 of 366 `tile_build` have `alsoAccept`.
+- Heuristic hits (answer word count >= 3): vocative `يا X` at the end where a native often fronts it, and movable adverbs: u01.l6#7, u03.l2#9, u03.l2#13, u03.l5#5, u04.l2#14, u04.l5#11, u05.l5#5, u07.l4#9, u08.l3#8, u08.l3#10, u08.l4#11, u08.l4#13, u08.l5#5, u08.l5#8, u08.l5#9, u08.l6#12, u08.l7#4 (vocative); adverbs: u02.l3#15, u02.l4#16, u02.l5#8, u08.l5#6 (كمان), u05.l4#7, u05.l6#5, u10.l7#10, u12.l5#7 (هون), u08.l3#9, u08.l5#6, u12.l4#15 (`هلّق عم بشتغل` / `عم بشتغل هلّق`), u14.l4#13, u11.l4#12, u12.l7#6 (`عندي امتحان بكرا` / `بكرا عندي امتحان`), u20.l2#9, u20.l4#12, u20.l4#14, u28.l3#11, u28.l5#9 (بكرا), u17.l2#11, u17.l5#9 (مبارح), u19.l2#11, u25.l1#13, u27.l2#13 (اليوم).
+- Impact: a correct but differently ordered sentence is marked wrong (the same class as report N4 and the earlier بس/يوم reports, which were fixed generically).
+- Best fix: a generic matcher rule beside `bas-order.ts` for `tile_build`: a final vocative `يا + name` may move to the front, and listed time/place adverbs (بكرا، مبارح، اليوم، هلّق، هون، كمان) may move to the clause edge. Or add `alsoAccept` to the ~45 hits (cheap-model task).
+
+## QA-04  Typed/said-by-typing `هلّق` spelled `هلأ` (and `اسمه` for `اسمو`) is not accepted  (LOW, confidence medium, NEW)
+- `w.hallaq` has no `acceptedVariants`; the standard written form `هلأ` is one edit away but `floor(4/6)=0` edits allowed. `say_he_to_ar` typed (speaking off) with هلّق in the target: u08.l3#11, u08.l4#15, u08.l5#11, u11.l2#18, u11.l3#15, u14.l5#15, u23.l3#13, u25.l5#7. Of 31 items with `acceptedVariants`, none cover هلّق/هلأ, مبارح/امبارح (only a hearAlso), or ـو/ـه possessive spellings (`شو اسمو؟` u07.l3#14, `اسمو داني` u07.l5#14 expected only with ـو).
+- Fix: add `acceptedVariants: [هلأ, هلا]` to `w.hallaq` (and the audited ـه spellings where the teacher writes them). Related owner decision D11 (spelling كثير/كتير) is in open-items; this specific هلأ is not listed.
+
+## QA-05  Choices that differ only by one vowel mark (gender minimal pairs) and one shadda pair  (LOW, confidence high, NEW)
+- After removing tashkeel the options are identical, so the exercise relies on kasra/fatha or shadda alone (plus the translit line):
+  - u15.l1#15 (`معك سميرة` vs `معكِ سميرة`), u16.l2#15 (`شو مالك؟` / `شو مالكِ؟`), u28.l1#13 (`معك حق` / `معكِ حق`), u28.l2#10 (`معك مية بالمية` / `معكِ ...`), u28.l3#10 dialogue line 8 (`يهمّك` / `يهمِّك`), fill_gap u01.l4#7, #8, #9, u15.l4#10 (`بحكيك` / `بحكيكِ`).
+  - u20.l1#18 what_would_you_say `رح أروح` vs `رح أروّح`; u20.l1#13 match_pairs `رح أروح` and `رح أروّح` normalise to the same string (Hebrew "אני אלך" vs "אני אלך הביתה", the first includes the second).
+- These are intentional (explainHe covers them; I12 in open-items is the related "recognition gendered ending" item, not the same), but they are fragile for learners who read undiacritised text and the non-answer option is a correct sentence for the other gender. Fix: keep, but add a visible hint in the prompt ("(פונים לגבר)") where missing, and give the match_pairs Hebrew side "אני אלך (למקום)" vs "אני אלך הביתה".
+
+## QA-06  Egyptian `كام` and MSA words appear as visible Arabic distractors  (LOW, confidence high, NEW)
+- Egyptian: u11.l5#6 dialogue select option 3 `الساعة كام؟` (+ heTranslit כַּאם). Levantine is قدّيش; the only legitimate place for كام is a `hearAlso` note (`c.addesh_issa3a`).
+- MSA in tile distractor banks (dialogue `tile_build` lines): `حافلة`, `إلى` (u13.l5#9 line 4), `أرسل`, `انظر` (u15.l5#6 line 6), `اذهب`, `طبيب` (u16.l5#7 line 6 and u16 checkpoint line 6). Only حافلة/طبيب/اذهب have an `msaContrast` somewhere; أرسل/انظر/إلى teach nothing and put MSA forms in front of beginners with no "do not say" label (CLAUDE.md hard rule 1 allows MSA only in `msaContrast`, the validator does not scan dialogue-line distractors).
+- Rest of the dialect-marker sweep (8058 Arabic strings): no other Egyptian/Gulf/MSA marker outside `msaContrast`/`hearAlso`. The apparent hits (`شكرا`, `مرحبا`, `تمام`, `اهلا`, `كيف`, `ليش`, `غدا`=lunch, `احيانا`, `اذا`, `معلش`) are standard Levantine in this course, all consistent with the blocklist (which passes).
+- Fix: replace those distractors with taught Levantine words (وين, هلّق, الباص, دكتور) and extend the validator/token check to dialogue-line distractors.
+
+## QA-07  ~214 learner-facing Hebrew strings carry Arabic outside `{ar:...}` (mostly u01-u08)  (LOW, confidence high, NEW)
+- Convention (CLAUDE.md): Arabic in Hebrew copy is wrapped `{ar:...}` so `AppText` gives it the Arabic face and its own bidi run. Unmarked: `explainHe` 87, `bodyHe` 37 (e.g. u01.grammarTip, culture cards), `rubricHe` 31 (checkpoint rubrics, u01-u08), `canDoHe` 27 (u03, u04, ...), `titleHe` 17 (`בدّي`, `عندي = "אצלי"`), `promptHe` 5 (u01.l5#14, u03.l3#17, u03.l5#15, u04.l3#16, u04.l4#17), `situationHe` 4 (u03.l2#11, u03.l5#3, u04.l1#16, u04.l5#8), lexicon `he` 6 (`g.bidd_pronoun`, `g.number_noun`, `g.idafa_ta`, `g.adjective`, `g.afal`, `g.kaan_b`), plus 176 `msaContrast.note`. By unit: u03 45, u04 42, u05 29, u06 31, u07 26, u08 31, u01 18, u02 20; u09+ are mostly fixed.
+- Impact: those runs render in the Hebrew face with default bidi: punctuation next to Arabic quotes can jump (`"شكرا كتير". {ענה|עני}.`) and Arabic looks inconsistent with `{ar:}` runs.
+- Fix: scripted rewrite wrapping maximal Arabic runs (and the `ـَك` suffixes) in `{ar:...}`, then a validator warning "Arabic letters outside {ar:} in Hebrew copy".
+
+## QA-08  Same Arabic spelling, different item/meaning (homographs) and Hebrew glosses that coincide  (LOW, confidence high, NEW)
+- Duplicate normalised Arabic across ids (6 groups): `سكر` (`w.sukkar` "סוכר" u03 / `c.sakker` "סגור" u14), `اكل` (`w.akel` "אוכל" / `c.akal` "הוא אכל"), `علي` (`w.3ala` / `c.3alayy`), `كتبت` (`c.katabt` / `c.katbat`), `بدي اروح` (`c.biddi_arooh` "ללכת" u13 / `c.biddi_arawweh` "ללכת הביתה" u14), `رح اروح` (`c.rah_arooh` / `c.rah_arawweh`, both u20.l1). Only the shadda/vowel marks differ; spelling-based typing cannot tell them apart, and a generated Hebrew->Arabic review of `ללכת` accepts the shadda form only if the learner types the vowels.
+- Identical Hebrew glosses on different items (ambiguous for generated `say_he_to_ar` / `type_ar` reviews): `c.ija` "הוא בא" vs `c.biji` "הוא בא" (past vs present), `c.shu_fi` vs `c.shu_saar` "מה קרה?", `c.tikram` vs `c.min_3yooni` "בשמחה (כשמבקשים ממך משהו)", `c.mashallah` / `c.alhamdulillah` both "ברוך השם". Fix: disambiguate the first `he` (e.g. "הוא בא (עבר)" / "הוא מגיע") or make the matcher accept either Arabic for the shared gloss.
+- Meanings per exercise: no case found of one Arabic answer paired with unrelated Hebrew prompts (`c2b.js`).
+
+## QA-09  heTranslit consistency: functionally fine, cosmetically uneven  (LOW, confidence high, NEW)
+- Aligned 5723 Arabic/translit word pairs: 19 Arabic tokens map to different consonantal translits and all are legitimate (gender suffix -ak/-ik, ta marbuta -a/-it in idafa, homographs from QA-08, `سمحت` -t / -ti for the f form, `وانت` -e/-i). 77 more differ only by niqqud. The oddities:
+  - `لا`: `לַאא` (133 uses) vs `לַא` (12, `c.la_tghallib_halak` and others).
+  - Geresh placement: 78 lexicon items put the geresh after the vowel (`תְפַצַּ'ל`, `אַרְחַ'צ`, `אִטּ'ֻהְר`) and 58 before it (`ג'ַוַּאל`, `ח'ַמְסֶה`); `בַּשְׁתְעֵ'ל` vs `בַּשְתְּע'ֵל` for the same word. 652 translit nodes in total have the "after the vowel" form.
+  - Conjunction و: `וּ`/`וְ`/`וַ` and sometimes a dagesh on the next letter (`וְכַּאן`, `וּבִּדַּכּ`) for the same word (`وانا` 4 forms, `وانت`, `وكان`, `وبدك`).
+  - `ذ` is `ז` in `تلميذ`, `تذكرة`, `بعتذر`, `إذا` (urban Palestinian, probably right) although the stated rule is ذ = d; document the exception in docs/04.
+  - Same item, two spellings of the translit in different lessons (`الدكتور` אִדֹּכְּתוֹר, `دكتور` דֹכְּתוֹר vs דֹּכְּתוֹר, `بشتغل` x2).
+- Typing in transliteration mode normalises niqqud, so none of this changes grading; fix cosmetically with a single normalisation pass in the transliterator output, or leave.
+
+## QA-10  Validator warnings summarised: 263 on origin/main, almost all noise; two worth acting on  (INFO, confidence high, KNOWN E4 with stale count 289)
+By type: 216 heTranslit mismatch, 41 unknown stems, 4 level-vocab notes (2 "taught late" A1/A2, 2 "wait for catch-up" 2 + 148 words), 1 no listening exercise, 1 dialogue `say` coverage.
+- heTranslit mismatches (216, by cause): 46 plural -u/-o endings (`كتبوا` `כתבוא` vs tool `כתבו`), 33 gender pairs (f `-ti`, slash base text "m / f"), 31 `hearAlso` pronunciation variants, 12 idafa ة->ת, 9 repeated base translit (`כיפכ כיפכ`), 4 the name دانيال/دانيالا, ~80 `إن شاء الله`, `بالآخر`, `منوّر بأهله`, `نعيما`, `بعتذر`, `ع الريحة` (tool does not know the fixed phrases). None is a wrong translit; fix by `translitOverride: true` or teaching `tools/translit` the 10 phrases, which would make the warning list useful again.
+- Unknown stems (41): 36 in u07 (names ليلى/سامر, `اسمها`, `اسمو`, `أختو`, `أخوو`), others are the MSA/other-word distractors in QA-06 (`حافلة أرسل انظر اذهب طبيب سعيد شفت`), `كام` (QA-06), `ع حيفا` (u13.l2#10 alsoAccept; `ع` is accepted spelling), `تاكل/تاكلي` (u23.l5, owner decision D10). Real: the MSA distractors; `أخوو` (u07.l4#11 `answers[2]`) looks like a typo for `أخوه`/`أخوو`; check.
+- `u28.l2` has no `listen_*` exercise (real, easy fix). `u01.l5`, u02.l5, ... dialogue `say` coverage warning is already I31.
+- By unit (translit warnings): u26 29, u29 20, u20 15, u24 14, u18 12, u01 12, u02 12, u14 11, u17 11, u23 1; u09-u11 almost none.
+
+---
+
+## Checked and clean (no findings)
+- Item 2/6: no lexicon item unreferenced, none used before its intro, `introducedIn` == intro_card lesson for all 978, no double intro_card, no forward `reviewItems`, no `intro_card` outside `newItems`; every `listen_select` by item id has a correct option equal to a gloss of the item (24 non-literal matches all gender/qualifier variants).
+- Item 3: no distractor equals the correct answer/alsoAccept/other-gender word in tile_build, tile_build_he, story reply/build, dialogue tile lines; no `translate_select`/`what_would_you_say` option equals the correct answer after normalisation except the intended QA-05 pairs (u06 "duplicate options" hits were digits stripped by my Hebrew normaliser, false positives). No option equals another accepted meaning of the prompt item (u19.l1#10 is a false positive: audio is the m form only).
+- Item 5: no `« »`, no double spaces, no stray trailing spaces (one block-scalar trailing newline in u22.l3#9 bodyHe), no unmatched `{}`, no unknown markup tags, no zero-width/bidi marks, no Latin letters in learner copy except intended Arabizi examples (u15), no `תוכל/י` slash genders in learner copy. Gender sample: every tile_build/say_he_to_ar whose answer differs by `byGender` has a gendered prompt except u01.l2#10, u01.l4#10, u08.l5#9 where the learner is the speaker (resolved by profile gender, intended).
+- Item 7: no `byGender` with identical m/f, none with only one side; the only `m / f` base text without `byGender` are three examples (u02.l4#6 x2, u14.l2#8 `سكّر / سكّري`) that are tip examples, not exercises.
+- Duplicate exercises within a lesson: none.

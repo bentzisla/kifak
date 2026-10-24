@@ -450,7 +450,7 @@ function inScope(rel) {
   if (!rel.endsWith('.md')) return false;
   if (rel.split('/').some((s) => s === 'node_modules' || s === 'generated' || s.startsWith('dist') || s === '.claude')) return false;
   if (!rel.includes('/')) return ['CLAUDE.md', 'README.md', 'AGENTS.md'].includes(rel);
-  if (/^docs\/(adr|plans)\//.test(rel)) return false;
+  if (/^docs\/(adr|plans|audit)\//.test(rel)) return false;
   if (rel.startsWith('.cursor/agents/')) return true;
   return /^(apps|backend|packages|tools|docs|delegation)\//.test(rel);
 }
