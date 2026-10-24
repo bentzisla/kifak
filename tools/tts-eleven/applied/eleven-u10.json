@@ -1,0 +1,497 @@
+[
+ {
+  "key": "9a60cdbedb5aaeb7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سوبرماركت",
+  "sent": "سوبرماركت"
+ },
+ {
+  "key": "658bce2e0e340532",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خضرة",
+  "sent": "خضرة"
+ },
+ {
+  "key": "382ac862d094db46",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فواكه",
+  "sent": "فواكه"
+ },
+ {
+  "key": "cdc7c22c38afab4a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "برتقان",
+  "sent": "برتأان"
+ },
+ {
+  "key": "bfef6352448f9479",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتبيع؟",
+  "sent": "بتبيع؟"
+ },
+ {
+  "key": "1caacb63821745aa",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتبيعي؟",
+  "sent": "بتبيعي؟"
+ },
+ {
+  "key": "d2c7a37adb43e861",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي خضرة وفواكه",
+  "sent": "بدّي خضرة وفواكه"
+ },
+ {
+  "key": "82d3d954a53db1bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في سوبرماركت قريب من هون؟",
+  "sent": "في سوبرماركت أريب من هون؟"
+ },
+ {
+  "key": "3af548283b43fc67",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني تلت كيلو جبنة",
+  "sent": "أعطيني تلت كيلو جبنِهْ"
+ },
+ {
+  "key": "9ff93ee2735fd24a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بتبيع برتقان؟",
+  "sent": "بتبيع برتأان؟"
+ },
+ {
+  "key": "09dbb4821a12e58d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه! تفضّل، البرتقان زاكي كتير.",
+  "sent": "آه! تفضّل، البرتأان زاكي كتير."
+ },
+ {
+  "key": "6b09dc3832ca73d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه! تفضّلي، البرتقان زاكي كتير.",
+  "sent": "آه! تفضّلي، البرتأان زاكي كتير."
+ },
+ {
+  "key": "0bc33b304775fafd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني كيلو برتقان، لو سمحت.",
+  "sent": "أعطيني كيلو برتأان، لو سمحت."
+ },
+ {
+  "key": "221536a38367c4a2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أعطيني كيلو برتقان.",
+  "sent": "أعطيني كيلو برتأان."
+ },
+ {
+  "key": "22e5a575b0c67aee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، بدّي خضرة كمان.",
+  "sent": "آه، بدّي خضرة كمان."
+ },
+ {
+  "key": "5b56c870ef9d2fa6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السوبرماركت بعيد",
+  "sent": "السوبرماركت بعيد"
+ },
+ {
+  "key": "37ffa76c026bdc9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باخد",
+  "sent": "باخد"
+ },
+ {
+  "key": "6c76df5bf207e049",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أدفع",
+  "sent": "بدّي أدفع"
+ },
+ {
+  "key": "6d9664fa48f9b4bf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كاش",
+  "sent": "كاش"
+ },
+ {
+  "key": "63a0ccc47ddcb0a4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ببلاش",
+  "sent": "ببلاش"
+ },
+ {
+  "key": "bdc3f165a8ea49b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أدفع كاش",
+  "sent": "بدّي أدفع كاش"
+ },
+ {
+  "key": "f88ff5c5a4b2e46f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باخد هاد",
+  "sent": "باخد هاد"
+ },
+ {
+  "key": "481f01a819fe5013",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أشتري خبز وجبنة",
+  "sent": "بدّي أشتري خبز وجبنِهْ"
+ },
+ {
+  "key": "4e78743a65e28dd5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باخد كيلو تفاح",
+  "sent": "باخد كيلو تفاح"
+ },
+ {
+  "key": "c55058a49947384b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، خلص. بدّي أدفع.",
+  "sent": "لأ، خلص. بدّي أدفع."
+ },
+ {
+  "key": "c3d68626df124e65",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عشرين شيكل. كاش؟",
+  "sent": "عشرين شيكل. كاش؟"
+ },
+ {
+  "key": "544e0082c9aaa8f1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، كاش. في كيس؟",
+  "sent": "آه، كاش. في كيس؟"
+ },
+ {
+  "key": "ca7ba0ec9b582572",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أشتري خضرة من السوق",
+  "sent": "بدّي أشتري خضرة من السوأ"
+ },
+ {
+  "key": "5e3ccabe061b1261",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أدفع كاش.",
+  "sent": "بدّي أدفع كاش."
+ },
+ {
+  "key": "393b7a3b1ff74181",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باخد كيلو تفاح.",
+  "sent": "باخد كيلو تفاح."
+ },
+ {
+  "key": "821005d6d746051a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل، شو بدّك؟",
+  "sent": "تفضّل، شو بِدَّك؟"
+ },
+ {
+  "key": "9ca593a7a9875a73",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي، شو بدِّك؟",
+  "sent": "تفضّلي، شو بِدِّك؟"
+ },
+ {
+  "key": "5a5f9bc265f89f6c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باخد كيلو تفاح، لو سمحت",
+  "sent": "باخد كيلو تفاح، لو سمحت"
+ },
+ {
+  "key": "e6120c990925c26d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أواعي",
+  "sent": "أواعي"
+ },
+ {
+  "key": "9fd6bcc504135b30",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قميص",
+  "sent": "أميص"
+ },
+ {
+  "key": "ea0ebdb73a938133",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كندرة",
+  "sent": "كندرة"
+ },
+ {
+  "key": "a1f1aa3bea0512e8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شنطة",
+  "sent": "شنطة"
+ },
+ {
+  "key": "ef370398dabca51f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيب",
+  "sent": "جيب"
+ },
+ {
+  "key": "c25fe32bb78594c0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيبي",
+  "sent": "جيبي"
+ },
+ {
+  "key": "b0d11d1bb7382061",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احمل",
+  "sent": "احمل"
+ },
+ {
+  "key": "8fab9f8bfdb071d2",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احملي",
+  "sent": "احملي"
+ },
+ {
+  "key": "5bcdc38be4d51e10",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيب الشنطة",
+  "sent": "جيب الشنطة"
+ },
+ {
+  "key": "4de6918700663cca",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احملي الكيس",
+  "sent": "احملي الكيس"
+ },
+ {
+  "key": "143982f79436d0c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قدّيش القميص؟",
+  "sent": "أدّيش الأميص؟"
+ },
+ {
+  "key": "1a2f45f5d9622a85",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جيب الشنطة، لو سمحت.",
+  "sent": "جيب الشنطة، لو سمحت."
+ },
+ {
+  "key": "284b0080098c11d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أشتري قميص وكندرة.",
+  "sent": "بدّي أشتري أميص وكندرة."
+ },
+ {
+  "key": "b1842c610d139e6c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سميرة، احملي الشنطة، لو سمحتِ.",
+  "sent": "يا سميرة، احملي الشنطة، لو سمحتِ."
+ },
+ {
+  "key": "c10ce170d7e909eb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احملي الشنطة، لو سمحتِ.",
+  "sent": "احملي الشنطة، لو سمحتِ."
+ },
+ {
+  "key": "3e5ac17805aacae9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يا سميرة، احملي الشنطة.",
+  "sent": "يا سميرة، احملي الشنطة."
+ },
+ {
+  "key": "32b30deec427d53a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. وإنتَ جيب الكيس!",
+  "sent": "تمام. وإنْتِهْ جيب الكيس!"
+ },
+ {
+  "key": "fbf234b0175b6440",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. وإنتِ جيبي الكيس!",
+  "sent": "تمام. وإنتِ جيبي الكيس!"
+ },
+ {
+  "key": "6c17c5273714cd96",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام، يسلمو!",
+  "sent": "تمام، يسلمو!"
+ },
+ {
+  "key": "44b1ae907a6e5f4f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أشتري قميص وكندرة",
+  "sent": "بدّي أشتري أميص وكندرة"
+ },
+ {
+  "key": "2e2865a5eaac4cdc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احملي الشنطة",
+  "sent": "احملي الشنطة"
+ },
+ {
+  "key": "c452a63a3cbbf004",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "احمل الكيس",
+  "sent": "احمل الكيس"
+ }
+]

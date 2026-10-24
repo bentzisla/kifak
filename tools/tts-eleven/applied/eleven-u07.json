@@ -432,15 +432,6 @@
   "sent": "ابن خالي صاحبي"
  },
  {
-  "key": "6bcff2a55f0185f7",
-  "gender": "m",
-  "voice": "Hadi N",
-  "model": "eleven_v4",
-  "take": "t0",
-  "ar": "هاي عمّتي، وهدول ولادها",
-  "sent": "هاي عمّتي، وهدول ولادها"
- },
- {
   "key": "9358559ae56097ed",
   "gender": "m",
   "voice": "Hadi N",
@@ -486,7 +477,43 @@
   "sent": "وهديك المرة؟"
  },
  {
-  "key": "1885ccf974df6892",
+  "key": "341991411e1889e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما شاء الله! عيلة كبيرة!",
+  "sent": "ما شاء الله! عيلة كبيرة!"
+ },
+ {
+  "key": "75ef6eafcf344d52",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمّتي",
+  "sent": "عَمّْتي"
+ },
+ {
+  "key": "1a252d7991c5ec70",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عمّي وعمّتي",
+  "sent": "عمّي وعَمّْتي"
+ },
+ {
+  "key": "b4f36594546f7b7c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هاي عمّتي، وهدول ولادها",
+  "sent": "هاي عمّتي، وهدول ولادها"
+ },
+ {
+  "key": "e11140e9bd6a6993",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
@@ -495,12 +522,12 @@
   "sent": "هديك عمّتي، وهدول ولادها."
  },
  {
-  "key": "341991411e1889e3",
+  "key": "0396e8175357a315",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
   "take": "t0",
-  "ar": "ما شاء الله! عيلة كبيرة!",
-  "sent": "ما شاء الله! عيلة كبيرة!"
+  "ar": "زلمة",
+  "sent": "زَلَمِهْ"
  }
 ]

@@ -495,35 +495,108 @@
   "ar": "زلمة",
   "heTranslit": "זַלַמֶה",
   "send": "زَلَمِهْ",
-  "note": "man; زلمِهْ lost the middle vowel (u07 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "note": "man; زلمِهْ lost the middle vowel (u07 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "عمّتي",
-  "heTranslit": "עַמְּתִי",
+  "heTranslit": "עַמַּתִי",
   "send": "عَمّْتي",
-  "note": "my aunt; a vowel crept in before ت (u07 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "note": "my aunt; Ben 2026-10-24: the retake (ʕammati) is right, so the transliteration became עַמַּתִי."
  },
  {
   "ar": "كلمة",
   "heTranslit": "כִּלְמֶה",
   "send": "كِلْمِهْ",
-  "note": "word; كلمِهْ was misread (u08 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "note": "word; كلمِهْ was misread (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "جملة",
   "heTranslit": "ג'ֻמְלֶה",
   "send": "جُمْلِهْ",
-  "note": "sentence; misread, and a line with ___ got no imala (u08 catch-up, Ben 2026-10-24).",
-  "heard": false
+  "note": "sentence; misread, and a line with ___ got no imala (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
  },
  {
   "ar": "أسألِك",
   "heTranslit": "אַסְאַלִכּ",
   "send": "أَسْأَلِك",
-  "note": "(that) I ask you (f); misread (u08 catch-up, Ben 2026-10-24).",
+  "note": "(that) I ask you (f); misread (u08 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "حامي",
+  "heTranslit": "חַאמִי",
+  "send": "حامِي",
+  "note": "hot; plain was heard as حاني (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "صحن",
+  "heTranslit": "צַחְן",
+  "send": "صَحْن",
+  "note": "plate; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "عجبني",
+  "heTranslit": "עַג'ַבְּנִי",
+  "send": "عَجَبْني",
+  "note": "I liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "عجبك",
+  "heTranslit": "עַג'ַבַּכּ",
+  "send": "عَجَبَك",
+  "note": "you (m) liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "عجبِك",
+  "heTranslit": "עַג'ַבִּכּ",
+  "send": "عَجَبِك",
+  "note": "you (f) liked it; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "كبّاية",
+  "heTranslit": "כֻּבַּאיֶה",
+  "send": "كُبّايِهْ",
+  "note": "glass; marked (u09 catch-up, Ben 2026-10-24). Ben approved the retake."
+ },
+ {
+  "ar": "شوكة",
+  "heTranslit": "שוֹכֶּה",
+  "send": "شُوكِهْ",
+  "note": "fork; marked (u09 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "سكّينة",
+  "heTranslit": "סִכִּינֶה",
+  "send": "سِكّينِهْ",
+  "note": "knife; marked (u09 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "تلت",
+  "heTranslit": "תֻלְת",
+  "send": "تُلْت",
+  "note": "a third; heard talt (u10 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "السوق",
+  "heTranslit": "אִסּוּא",
+  "send": "السّوءْ",
+  "note": "the market; --qaf gave السوأ, read is-suʔa (u10 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "أشتري",
+  "heTranslit": "אַשְתְרִי",
+  "send": "أَشْتْري",
+  "note": "(that) I buy; misread (u10 catch-up, Ben 2026-10-24).",
+  "heard": false
+ },
+ {
+  "ar": "ببلاش",
+  "heTranslit": "בִּבַּלַאש",
+  "send": "بِبَلاشْ",
+  "note": "for free; misread (u10 catch-up, Ben 2026-10-24).",
   "heard": false
  }
 ]

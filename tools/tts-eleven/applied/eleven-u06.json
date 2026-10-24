@@ -331,5 +331,86 @@
   "take": "t0",
   "ar": "تمام، تسعمية.",
   "sent": "تمام، تِسَعْمِيِّهْ."
+ },
+ {
+  "key": "a2a8d34935cbe378",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "ثمنمية",
+  "sent": "تْمَنْميِّهْ"
+ },
+ {
+  "key": "3cc6ccfb4600e54d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "الكرسي ستّمية شيكل",
+  "sent": "الكرسي سِتّْميِّهْ شيكل"
+ },
+ {
+  "key": "8a796f8e059954d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "الطاولة ثمنمية شيكل",
+  "sent": "الطّاوْلِه تْمَنْميِّهْ شيكل"
+ },
+ {
+  "key": "83994f8b417a9568",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ألف وخمسمية",
+  "sent": "ألف وخَمِسْميِّهْ"
+ },
+ {
+  "key": "b07ac1642479521d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لأ، مش غالي! عندَك مليون شيكل؟",
+  "sent": "لأ، مش غالي! عندَك مليون شيكل?"
+ },
+ {
+  "key": "28440ef173414aab",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لأ، مش غالي! عندِك مليون شيكل؟",
+  "sent": "لأ، مش غالي! عندِك مليون شيكل?"
+ },
+ {
+  "key": "200e1b1255653291",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "ثلثمية",
+  "sent": "تُلْتْمِيّة"
+ },
+ {
+  "key": "c2f1bdb0208a1d38",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "السعر ثلثمية شيكل",
+  "sent": "السعر تُلْتْمِيّة شيكل"
+ },
+ {
+  "key": "6b7f7aeca4c6dac2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ستّمية",
+  "sent": "سِتّ ميِّهْ"
  }
 ]

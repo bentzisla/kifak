@@ -313,5 +313,59 @@
   "take": "t0",
   "ar": "آه! كريم من حيفا.",
   "sent": "آه! كريم من حيفا."
+ },
+ {
+  "key": "1e9c0d0c2c772539",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كلمة",
+  "sent": "كِلْمِهْ"
+ },
+ {
+  "key": "5e288452bae10520",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جملة",
+  "sent": "جُمْلِهْ"
+ },
+ {
+  "key": "933feaf4c222d04f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أيّ كلمة؟",
+  "sent": "أيّ كِلْمِهْ؟"
+ },
+ {
+  "key": "c4c161b78245cfb5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جملة؟",
+  "sent": "جُمْلِهْ؟"
+ },
+ {
+  "key": "2dd115bcaa245fe8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أيّ كلمة؟",
+  "sent": "أيّ كِلْمِهْ؟"
+ },
+ {
+  "key": "763f59bf06e85c0a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي أسألِك",
+  "sent": "بدّي أَسْأَلِك"
  }
 ]
