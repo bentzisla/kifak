@@ -36,6 +36,7 @@ exercises:
   - מים
   - מיץ
   answer: 0
+  explainHe: 'ה-{ar:ق} בתחילת {ar:قهوة} נהגית כמו א, עצירה קצרה בגרון: אַהְוֶה. בכפרים {תשמע|תשמעי} גם כַּהְוֶה.'
 - kind: listen_select
   prompt: w.shay
   options:
