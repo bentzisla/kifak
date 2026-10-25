@@ -108,7 +108,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما شكله؟
-    note: "{ar:ما} כבר נדחה ל-{ar:شو}"
+    note: "כך מדברים בחדשות ובספרים; בדיבור שואלים {ar:شو شكلو؟}"
   hearAlso:
   - ar: كيف شكلو؟
     heTranslit: כִּיף שַכְּלוֹ?
@@ -246,7 +246,7 @@ items:
   pos: noun
   msaContrast:
     ar: ما لونه؟
-    note: "{ar:ما} כבר נדחה ל-{ar:شو}"
+    note: "כך מדברים בחדשות ובספרים; בדיבור שואלים {ar:شو لونو؟}"
   audio: []
   introducedIn: u21.l3
   tags:

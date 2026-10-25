@@ -36,7 +36,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما عملك؟ / ماذا تعمل؟
-    note: "{ar:ماذا} בבלוק-ליסט; השאלה למקצוע היא {ar:شو بتشتغل} לא {ar:شو بتعمل}"
+    note: "כך מדברים בחדשות ובספרים; בדיבור שואלים {ar:شو بتشتغل}, ולא {ar:شو بتعمل}"
   hearAlso:
   - ar: شو شغلك؟
     heTranslit: שוּ שֻׁע'לַכּ?
@@ -168,7 +168,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أتكلّم / أتحدّث
-    note: "{ar:تكلّم} בבלוק-ליסט"
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:بحكي}"
   hearAlso:
   - ar: بحكي بالعربي
     heTranslit: בַּחְכִּי בִּלְעַרַבִּי
@@ -190,7 +190,7 @@ items:
   pos: phrase
   msaContrast:
     ar: هل تتكلّم العربيّة؟
-    note: האם + צורה ספרותית; אצלנו בלי יידוע ובלי {ar:عربيّة}
+    note: "כך מדברים בחדשות ובספרים; בדיבור שואלים רק {ar:بتحكي عربي؟}"
   audio: []
   introducedIn: u12.l2
   tags:
@@ -282,7 +282,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أعرف
-    note: "{ar:لا} + צורה ספרותית; בדיבור {ar:ما} + ב"
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:ما بعرف}"
   audio: []
   introducedIn: u12.l2
   tags:
@@ -467,7 +467,7 @@ items:
   pos: pron
   msaContrast:
     ar: نحن
-    note: בבלוק-ליסט; בדיבור {ar:إحنا}
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:إحنا}"
   audio: []
   introducedIn: u12.l4
   tags:
@@ -512,7 +512,7 @@ items:
   pos: particle
   msaContrast:
     ar: إنّني أقوم بـ
-    note: אין {ar:إنّني} בדיבור
+    note: "כך מדברים בחדשות ובספרים; בדיבור מספיק {ar:عم} לפני הפועל"
   hearAlso:
   - ar: عمّال بشتغل
     heTranslit: עַמַּאל בַּשְתְע'ֵל

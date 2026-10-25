@@ -8,9 +8,6 @@ items:
   he:
   - "שעה (גם: שעון)"
   pos: noun
-  msaContrast:
-    ar: ساعة
-    note: אותו כתיב, הגייה MSA sāʕah עם {ar:ة}=ah
   audio: []
   introducedIn: u11.l1
   tags:
@@ -29,7 +26,7 @@ items:
   - الساعة قدّيش؟
   msaContrast:
     ar: كم الساعة؟
-    note: "{ar:كم} מספר הלימוד; {ar:كام} מצרית — אסורה כתשובה נדרשת"
+    note: "{ar:كم} כתוב בספרים, ו-{ar:كام} מצרית; אצלנו שואלים {ar:قدّيش}"
   hearAlso:
   - ar: الساعة قدّيش؟
     heTranslit: אִסַּאעַה אַדֵּיש?
@@ -148,7 +145,7 @@ items:
   - بكرة
   msaContrast:
     ar: غداً
-    note: תנוויין אסור; ו-{ar:غدا} כבר = ארוחת צהריים (U09)
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:بكرا}. ו-{ar:غدا} בדיבור היא ארוחת צהריים"
   hearAlso:
   - ar: بكرة
     heTranslit: בֻּכְּרַה
@@ -224,9 +221,6 @@ items:
   he:
   - בצהריים
   pos: noun
-  msaContrast:
-    ar: الظهر
-    note: הגייה MSA ẓuhr זהירה; בדיבור ḍuhr
   audio: []
   introducedIn: u11.l2
   tags:
@@ -262,9 +256,6 @@ items:
   he:
   - יום
   pos: noun
-  msaContrast:
-    ar: يوم
-    note: הגייה MSA yawm זהירה
   audio: []
   introducedIn: u11.l3
   tags:
@@ -468,7 +459,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف آتي
-    note: "{ar:سوف}/{ar:سـ} בבלוק-ליסט; צ'אנק קפוא, לא נטיית עתיד"
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:رح أجي}. כאן לומדים את הביטוי כמו שהוא, בלי שאר הנטייה"
   hearAlso:
   - ar: راح أجي
     heTranslit: רַאח אַגִ'י
@@ -529,9 +520,6 @@ items:
   he:
   - לפני
   pos: prep
-  msaContrast:
-    ar: قبل
-    note: הגייה MSA qabl עם q; בדיבור ʔabl
   audio: []
   introducedIn: u11.l5
   tags:

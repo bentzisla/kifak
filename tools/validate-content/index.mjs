@@ -338,6 +338,7 @@ function validateLexiconItem(item, file, idx, ctx) {
     report.error(file, where, `importance must be an integer 1-5 (got ${JSON.stringify(item.importance)})`);
   }
   checkHeExamples(item, where, file, report);
+  checkMsaContrastCopy(item, where, file, report);
   checkArTexts(item, where, file, report);
   checkByGenderPerson(item, where, file, report);
 }
@@ -375,6 +376,22 @@ function checkByGenderPerson(item, where, file, report) {
   if (!pronoun && !pair) return;
   report.error(file, `${where}.text.byGender`,
     `byGender follows the learner (their own form or the form addressed to them), but ${pronoun ? `he names a third person ("${pronoun}")` : `the forms differ as a third person (${pair})`}: write the item as "A / B" without byGender, each form with its own Hebrew ("היה לו / היה לה"), CC-X01`);
+}
+
+/**
+ * The intro card shows `msaContrast` to the learner (audit CB-03): the note is one learner sentence, without authoring
+ * words or Latin phonetics, and the "written" form is not the spoken word itself.
+ */
+const NOTE_JARGON_RE = /בלוק|צ['׳]אנק|נדרש|hear-?also|MSA|[A-Za-zāēīōūʕḥẓḍθ]/;
+const withoutTatweel = (s) => String(s).replace(/\u0640/g, '').trim();
+function checkMsaContrastCopy(item, where, file, report) {
+  const m = item.msaContrast;
+  if (!isObj(m)) return;
+  const note = typeof m.note === 'string' ? m.note.replace(/\{ar:[^{}|]*\}/g, '') : '';
+  const jargon = NOTE_JARGON_RE.exec(note);
+  if (jargon) report.warn(file, `${where}.msaContrast.note`, `msaContrast note shown to learners has authoring words or Latin ("${jargon[0]}"): write one learner sentence`);
+  if (typeof m.ar === 'string' && isObj(item.text) && typeof item.text.ar === 'string' && withoutTatweel(m.ar) === withoutTatweel(item.text.ar))
+    report.warn(file, `${where}.msaContrast.ar`, 'msaContrast.ar is spelled like the spoken word: drop the contrast or say the difference in a tip');
 }
 
 /** An item whose Arabic lists several examples ("a · b · c") carries one Hebrew meaning per example in `heExamples`. */

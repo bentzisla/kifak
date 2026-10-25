@@ -244,7 +244,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لديّ
-    note: יש לי הספרותי נשאר {ar:عندي}; {ar:معي} הוא אצלי עכשיו
+    note: "{ar:لديّ} כתוב בספרים. {ar:معي} פירושו \"יש עליי עכשיו\"; \"יש לי\" בכלל הוא {ar:عندي}"
   audio: []
   introducedIn: u14.l3
   tags:
@@ -401,7 +401,7 @@ items:
   pos: phrase
   msaContrast:
     ar: الذي / التي
-    note: הצ׳אנק המדובר הוא {ar:اللي}
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:اللي} לכולם: לזכר, לנקבה ולרבים"
   audio: []
   introducedIn: u14.l4
   tags:
@@ -418,7 +418,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أعود
-    note: אני רוצה ללכת הביתה; לא אני הולך הביתה, ולא {ar:سوف}
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:بدّي أروّح}"
   hearAlso:
   - ar: أروح على البيت
     heTranslit: אַרוּח עַלַא אִלְבֵּית

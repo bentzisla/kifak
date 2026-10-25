@@ -1023,5 +1023,10 @@ const arOutside = (text) => mutated((edit) => edit(L1, (d) => { d.exercises.find
 check('Arabic outside {ar:} in Hebrew copy is a warning (QA-07)', hasWarn(arOutside('אומרים مرحبا'), /outside \{ar:/) && arOutside('אומרים مرحبا').code === 0);
 check('...and Arabic inside {ar:} is not', !hasWarn(arOutside('אומרים {ar:مرحبا}'), /outside \{ar:/));
 
+const msaNote = (m) => mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].msaContrast = m; }));
+check('an msaContrast note with authoring words or Latin is a warning (CB-03)', hasWarn(msaNote({ ar: 'أهلاً', note: 'בבלוק-ליסט' }), /authoring words or Latin/) && hasWarn(msaNote({ ar: 'أهلاً', note: 'בדיבור marhaba' }), /authoring words or Latin/));
+check('...a learner sentence with {ar:} passes', !hasWarn(msaNote({ ar: 'تحية', note: 'כך כותבים בספרים; בדיבור {ar:مرحبا}' }), /authoring words|spelled like/));
+check('an msaContrast spelled like the spoken word is a warning (CB-03)', hasWarn(msaNote({ ar: 'مرحبا', note: 'אותו דבר' }), /spelled like the spoken word/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

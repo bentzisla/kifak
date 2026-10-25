@@ -30,7 +30,7 @@ items:
       - اتنين
     msaContrast:
       ar: اثنان
-      note: "{ar:اثنان} נשמע ספרותי; בדיבור itnēn"
+      note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:اثنين} (אִתְנֵין)"
     introducedIn: u06.l1
     audio: []
     tags:
@@ -171,9 +171,6 @@ items:
     pos: noun
     acceptedVariants:
       - تمانية
-    msaContrast:
-      ar: ثمانية (θamāniya)
-      note: "אותו כתיב, הגייה אחרת: בדיבור tmāne"
     introducedIn: u06.l2
     audio: []
     tags:
