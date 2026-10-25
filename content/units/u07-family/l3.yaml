@@ -3,135 +3,135 @@ id: u07.l3
 type: listening
 titleHe: "ילדים וסבים"
 newItems:
-  - w.wlad
-  - c.endak_wlad
-  - w.ibni
-  - w.jiddi
-  - w.sitti
-  - c.mashallah
+- w.wlad
+- c.endak_wlad
+- w.ibni
+- w.jiddi
+- w.sitti
+- c.mashallah
 reviewItems:
-  - w.walad
-  - w.bint
-  - w.eele
-  - w.hada
-  - w.hay
-  - f.endi_X
-  - f.endak_X
-  - c.ma_endi
-  - c.ah_endi
-  - w.aah
-  - w.laa
+- w.walad
+- w.bint
+- w.eele
+- w.hada
+- w.hay
+- f.endi_X
+- f.endak_X
+- c.ma_endi
+- c.ah_endi
+- w.aah
+- w.laa
 exercises:
-  - kind: intro_card
-    item: w.wlad
-  - kind: intro_card
-    item: c.endak_wlad
-  - kind: intro_card
-    item: w.ibni
-  - kind: intro_card
-    item: w.jiddi
-  - kind: intro_card
-    item: w.sitti
-  - kind: intro_card
-    item: c.mashallah
-  - kind: tip_card
-    titleHe: "{ar:ـي} הופך \"בן\" ל\"בן שלי\""
-    bodyHe: "הסיומת {ar:ـي} היא \"שלי\": {ar:ابن} (בן) הופך ל-{ar:ابني}, {ar:بنت} (בת) ל-{ar:بنتي}, {ar:ستّ} (סבתא) ל-{ar:ستّي}. אותו כלל כמו אַח'וּי ואֻח'ְתִי."
-    examples:
-      - ar: ابني
-        heTranslit: אִבְּנִי
-      - ar: بنتي
-        heTranslit: בִּנְתִי
-      - ar: ستّي
-        heTranslit: סִתִּי
-  - kind: listen_select
-    prompt: w.jiddi
-    options:
-      - 'סבי'
-      - 'סבתי'
-      - 'אבי'
-      - 'אחי'
-    answer: 0
-  - kind: tile_build
-    promptHe: יש לי ילדים
-    answer:
-      ar: عندي ولاد
-      heTranslit: עִנְדִי וְלַאד
-    distractors:
-      - ولد
-      - عندك
-      - بنت
-  - kind: tile_build
-    promptHe: יש לי בן ובת
-    answer:
-      ar: عندي ولد وبنت
-      heTranslit: עִנְדִי וַלַד וּבִּנְת
-    distractors:
-      - ولاد
-      - عندك
-      - ما
-    explainHe: 'האות ו ("ו") נצמדת למילה שאחריה: {ar:وبنت}.'
-  - kind: say_he_to_ar
-    promptHe: גם אני מיפו
-    target:
-      ar: وأنا كمان من يافا
-      heTranslit: וּאַנַא כַּמַאן מִן יַאפַא
-  - kind: tile_build
-    promptHe: זה בני
-    answer:
-      ar: هاد ابني
-      heTranslit: הַאד אִבְּנִי
-    distractors:
-      - هاي
-      - بنتي
-      - ولد
-  - kind: tile_build
-    promptHe: זאת סבתי
-    answer:
-      ar: هاي ستّي
-      heTranslit: הַאי סִתִּי
-    distractors:
-      - هاد
-      - جدّي
-      - إمّي
-  - kind: say_he_to_ar
-    promptHe: מה שמו?
-    target:
-      ar: شو اسمو؟
-      heTranslit: שוּ אִסְמוֹ?
-    alsoAccept:
-    - ar: شو اسمه؟
-      heTranslit: שוּ אִסְמוֹ?
-  - kind: what_would_you_say
-    situationHe: אבו סמיר מראה לך תמונה של נכד חמוד. מה אומרים?
-    options:
-      - ar: ما شاء الله!
-        heTranslit: מַאשַאלְלַה!
-      - ar: ما عندي ولاد
-        heTranslit: מַא עִנְדִי וְלַאד
-      - ar: شو اسمك؟
-        heTranslit: שוּ אִסְמַכּ?
-      - ar: لأ، شكرا
-        heTranslit: לַאא, שֻכְּרַן
-    answer: 0
-    explainHe: "{ar:ما شاء الله} היא ברכה למי שמחמיאים לו, ומקובל לומר אותה גם כשלא דתיים."
-  - kind: speak_respond
-    questionAudio:
-      ar: عندَك ولاد؟ / عندِك ولاد؟
-      heTranslit: עִנְדַכּ וְלַאד? / עִנְדִכּ וְלַאד?
-      speaker: abu_samir
-      byGender:
-        m:
-          ar: عندَك ولاد؟
-          heTranslit: עִנְדַכּ וְלַאד?
-        f:
-          ar: عندِك ولاد؟
-          heTranslit: עִנְדִכּ וְלַאד?
-    expected:
-      - ar: آه، عندي ولد وبنت
-        heTranslit: אַהּ, עִנְדִי וַלַד וּבִּנְת
-      - ar: آه، عندي ولاد
-        heTranslit: אַהּ, עִנְדִי וְלַאד
-      - ar: لأ، ما عندي ولاد
-        heTranslit: לַאא, מַא עִנְדִי וְלַאד
-    promptHe: אבו סמיר שואל אם יש לך ילדים. {ענה|עני} (כן או לא).
+- kind: intro_card
+  item: w.wlad
+- kind: intro_card
+  item: c.endak_wlad
+- kind: intro_card
+  item: w.ibni
+- kind: tip_card
+  titleHe: "{ar:ـي} הופך \"בן\" ל\"בן שלי\""
+  bodyHe: "הסיומת {ar:ـي} היא \"שלי\": {ar:ابن} (בן) הופך ל-{ar:ابني}, {ar:بنت} (בת) ל-{ar:بنتي}, {ar:ستّ} (סבתא) ל-{ar:ستّي}. אותו כלל כמו אַח'וּי ואֻח'ְתִי."
+  examples:
+  - ar: ابني
+    heTranslit: אִבְּנִי
+  - ar: بنتي
+    heTranslit: בִּנְתִי
+  - ar: ستّي
+    heTranslit: סִתִּי
+- kind: tile_build
+  promptHe: יש לי ילדים
+  answer:
+    ar: عندي ولاد
+    heTranslit: עִנְדִי וְלַאד
+  distractors:
+  - ولد
+  - عندك
+  - بنت
+- kind: tile_build
+  promptHe: זה בני
+  answer:
+    ar: هاد ابني
+    heTranslit: הַאד אִבְּנִי
+  distractors:
+  - هاي
+  - بنتي
+  - ولد
+- kind: intro_card
+  item: w.jiddi
+- kind: intro_card
+  item: w.sitti
+- kind: intro_card
+  item: c.mashallah
+- kind: listen_select
+  prompt: w.jiddi
+  options:
+  - 'סבי'
+  - 'סבתי'
+  - 'אבי'
+  - 'אחי'
+  answer: 0
+- kind: tile_build
+  promptHe: זאת סבתי
+  answer:
+    ar: هاي ستّي
+    heTranslit: הַאי סִתִּי
+  distractors:
+  - هاد
+  - جدّي
+  - إمّي
+- kind: what_would_you_say
+  situationHe: אבו סמיר מראה לך תמונה של נכד חמוד. מה אומרים?
+  options:
+  - ar: ما شاء الله!
+    heTranslit: מַאשַאלְלַה!
+  - ar: ما عندي ولاد
+    heTranslit: מַא עִנְדִי וְלַאד
+  - ar: شو اسمك؟
+    heTranslit: שוּ אִסְמַכּ?
+  - ar: لأ، شكرا
+    heTranslit: לַאא, שֻכְּרַן
+  answer: 0
+  explainHe: "{ar:ما شاء الله} היא ברכה למי שמחמיאים לו, ומקובל לומר אותה גם כשלא דתיים."
+- kind: tile_build
+  promptHe: יש לי בן ובת
+  answer:
+    ar: عندي ولد وبنت
+    heTranslit: עִנְדִי וַלַד וּבִּנְת
+  distractors:
+  - ولاد
+  - عندك
+  - ما
+  explainHe: 'האות ו ("ו") נצמדת למילה שאחריה: {ar:وبنت}.'
+- kind: say_he_to_ar
+  promptHe: גם אני מיפו
+  target:
+    ar: وأنا كمان من يافا
+    heTranslit: וּאַנַא כַּמַאן מִן יַאפַא
+- kind: say_he_to_ar
+  promptHe: מה שמו?
+  target:
+    ar: شو اسمو؟
+    heTranslit: שוּ אִסְמוֹ?
+  alsoAccept:
+  - ar: شو اسمه؟
+    heTranslit: שוּ אִסְמוֹ?
+- kind: speak_respond
+  questionAudio:
+    ar: عندَك ولاد؟ / عندِك ولاد؟
+    heTranslit: עִנְדַכּ וְלַאד? / עִנְדִכּ וְלַאד?
+    speaker: abu_samir
+    byGender:
+      m:
+        ar: عندَك ولاد؟
+        heTranslit: עִנְדַכּ וְלַאד?
+      f:
+        ar: عندِك ولاد؟
+        heTranslit: עִנְדִכּ וְלַאד?
+  expected:
+  - ar: آه، عندي ولد وبنت
+    heTranslit: אַהּ, עִנְדִי וַלַד וּבִּנְת
+  - ar: آه، عندي ولاد
+    heTranslit: אַהּ, עִנְדִי וְלַאד
+  - ar: لأ، ما عندي ولاد
+    heTranslit: לַאא, מַא עִנְדִי וְלַאד
+  promptHe: אבו סמיר שואל אם יש לך ילדים. {ענה|עני} (כן או לא).

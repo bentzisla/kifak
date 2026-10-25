@@ -23,12 +23,6 @@ exercises:
   item: f.mish_rah_X
 - kind: intro_card
   item: c.mish_raayeh
-- kind: intro_card
-  item: c.mish_jaay
-- kind: intro_card
-  item: c.mish_mneeh
-- kind: intro_card
-  item: g.negation
 - kind: grammar_tip
 - kind: tip_card
   titleHe: 'שלוש מילים שנשמעות דומה: {ar:رح}, {ar:رايح}, {ar:راح}'
@@ -51,30 +45,6 @@ exercises:
         heTranslit: מִש רַאיְחַה
 - kind: fill_gap
   sentence:
-    ar: الشغل مش منيح
-    heTranslit: אִשֻּׁע'וֹל מִש מְנִיח
-  gapIndex: 1
-  options:
-  - مش
-  - ما
-  - رح
-  answer: 0
-  explainHe: לפני תואר שמים {ar:مش}, ו-{ar:ما} באה לפני פועל.
-  meaningHe: העבודה לא טובה
-- kind: fill_gap
-  sentence:
-    ar: أنا ما رحت على الشغل
-    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
-  gapIndex: 1
-  options:
-  - ما
-  - مش
-  - رح
-  answer: 0
-  explainHe: לפני פועל בעבר שמים {ar:ما}.
-  meaningHe: אני לא הלכתי לעבודה
-- kind: fill_gap
-  sentence:
     ar: مش رح أروح
     heTranslit: מִש רַח אַרוּח
   gapIndex: 1
@@ -85,18 +55,6 @@ exercises:
   answer: 0
   explainHe: '{ar:مش رح} פירושו "לא אלך", והמילה {ar:رح} קצרה, בלי י.'
   meaningHe: אני לא אלך
-- kind: tile_build
-  promptHe: אני לא אלך לעבודה
-  answer:
-    ar: أنا مش رح أروح على الشغل.
-    heTranslit: אַנַא מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
-  alsoAccept:
-  - ar: مش رح أروح على الشغل.
-    heTranslit: מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
-  distractors:
-  - رايح
-  - أجي
-  - رحت
 - kind: tile_build
   promptHe: אני לא {הולך|הולכת} (עכשיו, ברגע זה)
   answer:
@@ -142,13 +100,55 @@ exercises:
   - ما
   - جاي
   explainHe: לפני בינוני כמו {ar:رايح} שמים {ar:مش}, לא {ar:ما}. {ar:هلّق} ("עכשיו") אפשר להוסיף בסוף.
+- kind: intro_card
+  item: c.mish_jaay
+- kind: intro_card
+  item: c.mish_mneeh
+- kind: intro_card
+  item: g.negation
 - kind: listen_type
   audio:
     ar: الباص مش جاي.
     heTranslit: אִלְבַּאס מִש גַ'אי.
   answers:
-    - الباص مش جاي.
+  - الباص مش جاي.
   explainHe: "לפני בינוני כמו {ar:جاي} או {ar:رايح} שמים {ar:مش}, לא {ar:ما}. {ar:هلّق} (\"עכשיו\") אפשר להוסיף בסוף."
+- kind: fill_gap
+  sentence:
+    ar: الشغل مش منيح
+    heTranslit: אִשֻּׁע'וֹל מִש מְנִיח
+  gapIndex: 1
+  options:
+  - مش
+  - ما
+  - رح
+  answer: 0
+  explainHe: לפני תואר שמים {ar:مش}, ו-{ar:ما} באה לפני פועל.
+  meaningHe: העבודה לא טובה
+- kind: fill_gap
+  sentence:
+    ar: أنا ما رحت على الشغل
+    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  gapIndex: 1
+  options:
+  - ما
+  - مش
+  - رح
+  answer: 0
+  explainHe: לפני פועל בעבר שמים {ar:ما}.
+  meaningHe: אני לא הלכתי לעבודה
+- kind: tile_build
+  promptHe: אני לא אלך לעבודה
+  answer:
+    ar: أنا مش رح أروح على الشغل.
+    heTranslit: אַנַא מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  alsoAccept:
+  - ar: مش رح أروح على الشغل.
+    heTranslit: מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+  distractors:
+  - رايح
+  - أجي
+  - رحت
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: אני לא אלך."
   target:

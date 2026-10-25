@@ -40,10 +40,6 @@ exercises:
   item: c.baakhud
 - kind: intro_card
   item: c.biddi_adfa3
-- kind: intro_card
-  item: w.kash
-- kind: intro_card
-  item: w.bbalash
 - kind: tip_card
   titleHe: "{ar:بدّي} + פועל, כמו {ar:بدّي آكل}"
   bodyHe: |-
@@ -55,6 +51,32 @@ exercises:
     heTranslit: בִּדִּי אַדְפַע כַּאש
   - ar: باخد هاد
     heTranslit: בַּאח'ֻד הַאד
+- kind: intro_card
+  item: w.kash
+- kind: intro_card
+  item: w.bbalash
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بدّي أشتري
+      heTranslit: בִּדִּי אַשְתְרִי
+    he: אני רוצה לקנות
+  - ar:
+      ar: باخد
+      heTranslit: בַּאח'ֻד
+    he: אקח
+  - ar:
+      ar: بدّي أدفع
+      heTranslit: בִּדִּי אַדְפַע
+    he: אני רוצה לשלם
+  - ar:
+      ar: كاش
+      heTranslit: כַּאש
+    he: מזומן
+  - ar:
+      ar: ببلاش
+      heTranslit: בִּבַּלַאש
+    he: בחינם
 - kind: listen_select
   prompt: w.bbalash
   options:
@@ -136,28 +158,6 @@ exercises:
   target:
     ar: بدّي أدفع كاش
     heTranslit: בִּדִּי אַדְפַע כַּאש
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: بدّي أشتري
-      heTranslit: בִּדִּי אַשְתְרִי
-    he: אני רוצה לקנות
-  - ar:
-      ar: باخد
-      heTranslit: בַּאח'ֻד
-    he: אקח
-  - ar:
-      ar: بدّي أدفع
-      heTranslit: בִּדִּי אַדְפַע
-    he: אני רוצה לשלם
-  - ar:
-      ar: كاش
-      heTranslit: כַּאש
-    he: מזומן
-  - ar:
-      ar: ببلاش
-      heTranslit: בִּבַּלַאש
-    he: בחינם
 - kind: listen_type
   audio:
     ar: الكيس ببلاش

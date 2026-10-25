@@ -45,6 +45,16 @@ exercises:
   - תודה
   - להתראות
   answer: 0
+- kind: tile_build
+  explainHe: "{ar:يسلمو} = תודה, {ar:مع السلامة} = להתראות. שתי ברכות שונות, ושתיהן נאמרות כאן ברצף."
+  promptHe: תודה. להתראות!
+  answer:
+    ar: يسلمو، مع السلامة
+    heTranslit: יִסְלַמוּ, מַע אִסַּלַאמֶה
+  distractors:
+  - مرحبا
+  - آه
+  - الله
 - kind: listen_select
   prompt: c.allah_ysalmak
   options:
@@ -62,16 +72,6 @@ exercises:
   - لأ
   - أنا
   - يا
-- kind: tile_build
-  explainHe: "{ar:يسلمو} = תודה, {ar:مع السلامة} = להתראות. שתי ברכות שונות, ושתיהן נאמרות כאן ברצף."
-  promptHe: תודה. להתראות!
-  answer:
-    ar: يسلمو، مع السلامة
-    heTranslit: יִסְלַמוּ, מַע אִסַּלַאמֶה
-  distractors:
-  - مرحبا
-  - آه
-  - الله
 - kind: what_would_you_say
   explainHe: "מודים ב{ar:يسلمو}. {ar:مع السلامة} היא רק פרידה."
   situationHe: אבו סמיר מגיש לך קפה. תודה לו.

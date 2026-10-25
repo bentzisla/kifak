@@ -5,192 +5,192 @@ id: u08.l7
 type: intro
 titleHe: "שאלה ותשובה"
 newItems:
-  - w.su2al
-  - c.biddi_as2alak
-  - w.jawab
-  - w.7ada
+- w.su2al
+- c.biddi_as2alak
+- w.jawab
+- w.7ada
 reviewItems:
-  - w.kilme
-  - w.jumle
-  - c.kaman_marra
-  - f.endi_X
-  - c.ma_endi
-  - w.endu
-  - f.endak_X
-  - w.fi
-  - w.hon
-  - w.hunak
-  - w.shu
-  - w.meen
-  - c.tfaddal
-  - c.law_samaht
-  - c.ma_fhimt
-  - w.haifa
-  - g.al_article
+- w.kilme
+- w.jumle
+- c.kaman_marra
+- f.endi_X
+- c.ma_endi
+- w.endu
+- f.endak_X
+- w.fi
+- w.hon
+- w.hunak
+- w.shu
+- w.meen
+- c.tfaddal
+- c.law_samaht
+- c.ma_fhimt
+- w.haifa
+- g.al_article
 exercises:
-  - kind: intro_card
-    item: w.su2al
-  - kind: intro_card
-    item: c.biddi_as2alak
-  - kind: listen_select
-    prompt:
-      ar: عندي سؤال
-      heTranslit: עִנְדִי סֻאַאל
-    options:
-      - יש לי שאלה
-      - אין לי זמן
-      - יש לי משפט
-      - לא הבנתי
-    answer: 0
-  - kind: tile_build
-    promptHe: כרים, אני רוצה לשאול אותך שאלה
-    answer:
-      ar: يا كريم، بدّي أسألَك سؤال
-      heTranslit: יַא כַּרִים, בִּדִּי אַסְאַלַכּ סֻאַאל
-    distractors:
-      - كلمة
-      - شو
-      - هون
-  - kind: intro_card
-    item: w.jawab
-  - kind: tile_build
-    promptHe: מה התשובה?
-    answer:
-      ar: شو الجواب؟
-      heTranslit: שוּ אִלְג'ַוַאבּ?
-    distractors:
-      - السؤال
-      - مين
-      - كلمة
-  - kind: say_he_to_ar
-    promptHe: יש לי שאלה
-    target:
-      ar: عندي سؤال
-      heTranslit: עִנְדִי סֻאַאל
-  - kind: intro_card
-    item: w.7ada
-  - kind: tip_card
-    titleHe: "חַדַא: מישהו"
-    bodyHe: "{ar:حدا} = מישהו. כמו בעברית, שמים אותו בשאלה בלי מילת שאלה, רק הטון עולה: {ar:في حدا هون؟} = יש פה מישהו? {ar:حدا عنده سؤال؟} = יש למישהו שאלה?"
-    examples:
-      - ar: في حدا هون؟
-        heTranslit: פִי חַדַא הוֹן?
-      - ar: حدا عنده سؤال؟
-        heTranslit: חַדַא עִנְדוֹ סֻאַאל?
-  - kind: tile_build
-    promptHe: יש למישהו שאלה?
-    answer:
-      ar: حدا عنده سؤال؟
-      heTranslit: חַדַא עִנְדוֹ סֻאַאל?
-    distractors:
-      - مين
-      - جواب
-      - هون
-    explainHe: "{ar:عنده} (יש לו) כי {ar:حدا} הוא \"מישהו\" בזכר."
-  - kind: say_he_to_ar
-    promptHe: מה התשובה?
-    target:
-      ar: شو الجواب؟
-      heTranslit: שוּ אִלְג'ַוַאבּ?
-  - kind: listen_type
-    audio:
-      ar: في حدا هون؟
-      heTranslit: פִי חַדַא הוֹן?
-    answers:
-      - في حدا هون؟
-    answersTranslit:
-      - פִי חַדַא הוֹן?
-      - פי חדא הון
-  - kind: match_pairs
-    pairs:
-      - ar:
-          ar: سؤال
-          heTranslit: סֻאַאל
-        he: שאלה
-      - ar:
-          ar: جواب
-          heTranslit: ג'ַוַאבּ
-        he: תשובה
-      - ar:
-          ar: كلمة
-          heTranslit: כִּלְמֶה
-        he: מילה
-      - ar:
-          ar: جملة
-          heTranslit: ג'ֻמְלֶה
-        he: משפט
-  - kind: speak_respond
-    promptHe: "שואלים אם יש לך שאלה. {ענה|עני}."
-    questionAudio:
-      ar: عندَك سؤال؟ / عندِك سؤال؟
-      heTranslit: עִנְדַכּ סֻאַאל? / עִנְדִכּ סֻאַאל?
+- kind: intro_card
+  item: w.su2al
+- kind: intro_card
+  item: c.biddi_as2alak
+- kind: intro_card
+  item: w.jawab
+- kind: tip_card
+  titleHe: "חַדַא: מישהו"
+  bodyHe: "{ar:حدا} = מישהו. כמו בעברית, שמים אותו בשאלה בלי מילת שאלה, רק הטון עולה: {ar:في حدا هون؟} = יש פה מישהו? {ar:حدا عنده سؤال؟} = יש למישהו שאלה?"
+  examples:
+  - ar: في حدا هون؟
+    heTranslit: פִי חַדַא הוֹן?
+  - ar: حدا عنده سؤال؟
+    heTranslit: חַדַא עִנְדוֹ סֻאַאל?
+- kind: listen_select
+  prompt:
+    ar: عندي سؤال
+    heTranslit: עִנְדִי סֻאַאל
+  options:
+  - יש לי שאלה
+  - אין לי זמן
+  - יש לי משפט
+  - לא הבנתי
+  answer: 0
+- kind: tile_build
+  promptHe: כרים, אני רוצה לשאול אותך שאלה
+  answer:
+    ar: يا كريم، بدّي أسألَك سؤال
+    heTranslit: יַא כַּרִים, בִּדִּי אַסְאַלַכּ סֻאַאל
+  distractors:
+  - كلمة
+  - شو
+  - هون
+- kind: tile_build
+  promptHe: מה התשובה?
+  answer:
+    ar: شو الجواب؟
+    heTranslit: שוּ אִלְג'ַוַאבּ?
+  distractors:
+  - السؤال
+  - مين
+  - كلمة
+- kind: intro_card
+  item: w.7ada
+- kind: tile_build
+  promptHe: יש למישהו שאלה?
+  answer:
+    ar: حدا عنده سؤال؟
+    heTranslit: חַדַא עִנְדוֹ סֻאַאל?
+  distractors:
+  - مين
+  - جواب
+  - هون
+  explainHe: "{ar:عنده} (יש לו) כי {ar:حدا} הוא \"מישהו\" בזכר."
+- kind: say_he_to_ar
+  promptHe: יש לי שאלה
+  target:
+    ar: عندي سؤال
+    heTranslit: עִנְדִי סֻאַאל
+- kind: say_he_to_ar
+  promptHe: מה התשובה?
+  target:
+    ar: شو الجواب؟
+    heTranslit: שוּ אִלְג'ַוַאבּ?
+- kind: listen_type
+  audio:
+    ar: في حدا هون؟
+    heTranslit: פִי חַדַא הוֹן?
+  answers:
+  - في حدا هون؟
+  answersTranslit:
+  - פִי חַדַא הוֹן?
+  - פי חדא הון
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: سؤال
+      heTranslit: סֻאַאל
+    he: שאלה
+  - ar:
+      ar: جواب
+      heTranslit: ג'ַוַאבּ
+    he: תשובה
+  - ar:
+      ar: كلمة
+      heTranslit: כִּלְמֶה
+    he: מילה
+  - ar:
+      ar: جملة
+      heTranslit: ג'ֻמְלֶה
+    he: משפט
+- kind: speak_respond
+  promptHe: "שואלים אם יש לך שאלה. {ענה|עני}."
+  questionAudio:
+    ar: عندَك سؤال؟ / عندِك سؤال؟
+    heTranslit: עִנְדַכּ סֻאַאל? / עִנְדִכּ סֻאַאל?
+    byGender:
+      m:
+        ar: عندَك سؤال؟
+        heTranslit: עִנְדַכּ סֻאַאל?
+      f:
+        ar: عندِك سؤال؟
+        heTranslit: עִנְדִכּ סֻאַאל?
+  expected:
+  - ar: آه، عندي سؤال
+    heTranslit: אַהּ, עִנְדִי סֻאַאל
+  - ar: لأ، ما عندي سؤال
+    heTranslit: לַאא, מַא עִנְדִי סֻאַאל
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: يا سميرة، بدّي أسألِك سؤال.
+      heTranslit: יַא סַמִירַה, בִּדִּי אַסְאַלִכּ סֻאַאל.
+    userTask: say
+    hintHe: 'סמירה, אני רוצה לשאול אותך שאלה.'
+  - speaker: samira
+    text:
+      ar: تفضّل! / تفضّلي!
+      heTranslit: תְפַצַּ'ל! / תְפַצַּ'לִי!
       byGender:
         m:
-          ar: عندَك سؤال؟
-          heTranslit: עִנְדַכּ סֻאַאל?
+          ar: تفضّل!
+          heTranslit: תְפַצַּ'ל!
         f:
-          ar: عندِك سؤال؟
-          heTranslit: עִנְדִכּ סֻאַאל?
-    expected:
-      - ar: آه، عندي سؤال
-        heTranslit: אַהּ, עִנְדִי סֻאַאל
-      - ar: لأ، ما عندي سؤال
-        heTranslit: לַאא, מַא עִנְדִי סֻאַאל
-  - kind: dialogue
-    lines:
-      - speaker: user
-        text:
-          ar: يا سميرة، بدّي أسألِك سؤال.
-          heTranslit: יַא סַמִירַה, בִּדִּי אַסְאַלִכּ סֻאַאל.
-        userTask: say
-        hintHe: 'סמירה, אני רוצה לשאול אותך שאלה.'
-      - speaker: samira
-        text:
-          ar: تفضّل! / تفضّلي!
-          heTranslit: תְפַצַּ'ל! / תְפַצַּ'לִי!
-          byGender:
-            m:
-              ar: تفضّل!
-              heTranslit: תְפַצַּ'ל!
-            f:
-              ar: تفضّلي!
-              heTranslit: תְפַצַּ'לִי!
-      - speaker: user
-        text:
-          ar: في حدا هون من حيفا؟
-          heTranslit: פִי חַדַא הוֹן מִן חֵיפַא?
-        userTask: tile_build
-        hintHe: '{שאל|שאלי} אם יש פה מישהו מחיפה'
-        # Other orders of the same tiles (learner report 2026-10-25). TODO(native): are both natural?
-        alsoAccept:
-          - ar: في حدا من حيفا هون؟
-            heTranslit: פִי חַדַא מִן חֵיפַא הוֹן?
-          - ar: في هون حدا من حيفا؟
-            heTranslit: פִי הוֹן חַדַא מִן חֵיפַא?
-        distractors:
-          - مين
-          - كلمة
-          - هناك
-      - speaker: samira
-        text:
-          ar: ما فهمت. كمان مرّة، لو سمحت. / ما فهمت. كمان مرّة، لو سمحتِ.
-          heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתּ. / מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתִּי.
+          ar: تفضّلي!
+          heTranslit: תְפַצַּ'לִי!
+  - speaker: user
+    text:
+      ar: في حدا هون من حيفا؟
+      heTranslit: פִי חַדַא הוֹן מִן חֵיפַא?
+    userTask: tile_build
+    hintHe: '{שאל|שאלי} אם יש פה מישהו מחיפה'
+    # Other orders of the same tiles (learner report 2026-10-25). TODO(native): are both natural?
+    alsoAccept:
+    - ar: في حدا من حيفا هون؟
+      heTranslit: פִי חַדַא מִן חֵיפַא הוֹן?
+    - ar: في هون حدا من حيفا؟
+      heTranslit: פִי הוֹן חַדַא מִן חֵיפַא?
+    distractors:
+    - مين
+    - كلمة
+    - هناك
+  - speaker: samira
+    text:
+      ar: ما فهمت. كمان مرّة، لو سمحت. / ما فهمت. كمان مرّة، لو سمحتِ.
+      heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתּ. / מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתִּי.
+      translitOverride: true
+      byGender:
+        m:
+          ar: ما فهمت. كمان مرّة، لو سمحت.
+          heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתּ.
+        f:
+          ar: ما فهمت. كمان مرّة، لو سمحتِ.
+          heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתִּי.
           translitOverride: true
-          byGender:
-            m:
-              ar: ما فهمت. كمان مرّة، لو سمحت.
-              heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתּ.
-            f:
-              ar: ما فهمت. كمان مرّة، لو سمحتِ.
-              heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתִּי.
-              translitOverride: true
-      - speaker: user
-        text:
-          ar: في حدا هون من حيفا؟
-          heTranslit: פִי חַדַא הוֹן מִן חֵיפַא?
-        userTask: speak
-        hintHe: '{שאל|שאלי} שוב אם יש פה מישהו מחיפה'
-      - speaker: samira
-        text:
-          ar: آه! كريم من حيفا.
-          heTranslit: אַהּ! כַּרִים מִן חֵיפַא.
+  - speaker: user
+    text:
+      ar: في حدا هون من حيفا؟
+      heTranslit: פִי חַדַא הוֹן מִן חֵיפַא?
+    userTask: speak
+    hintHe: '{שאל|שאלי} שוב אם יש פה מישהו מחיפה'
+  - speaker: samira
+    text:
+      ar: آه! كريم من حيفا.
+      heTranslit: אַהּ! כַּרִים מִן חֵיפַא.

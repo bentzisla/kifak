@@ -22,8 +22,6 @@ exercises:
   item: w.mumarrid
 - kind: intro_card
   item: w.muallim
-- kind: intro_card
-  item: w.muhandis
 - kind: grammar_tip
 - kind: tip_card
   titleHe: "זכר ונקבה במקצועות"
@@ -33,6 +31,28 @@ exercises:
     heTranslit: מְעַלֵּם / מְעַלֵּמֶה
   - ar: مهندس / مهندسة
     heTranslit: מְהַנְדֶס / מְהַנְדְסֶה
+- kind: fill_gap
+  meaningHe: קוראים לי סמירה. אני אחות (בבית חולים)
+  explainHe: "סמירה אישה, לכן {ar:ممرّضة} עם {ar:ـة}."
+  sentence:
+    ar: أنا اسمي سميرة. أنا ممرّضة
+    heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא מְמַרֵּצ'ַה
+    speaker: samira
+  gapIndex: 4
+  options:
+  - ممرّض
+  - ممرّضة
+  answer: 1
+- kind: listen_select
+  prompt: w.muallim
+  options:
+  - מהנדס / מהנדסת
+  - מורה
+  - אח / אחות (סיעוד)
+  - סטודנט / סטודנטית
+  answer: 1
+- kind: intro_card
+  item: w.muhandis
 - kind: fill_gap
   meaningHe: קוראים לי כרים. אני מהנדס
   explainHe: "כרים גבר, לכן {ar:مهندس} בלי {ar:ـة}."
@@ -55,18 +75,6 @@ exercises:
   options:
   - طالب
   - طالبة
-  answer: 1
-- kind: fill_gap
-  meaningHe: קוראים לי סמירה. אני אחות (בבית חולים)
-  explainHe: "סמירה אישה, לכן {ar:ممرّضة} עם {ar:ـة}."
-  sentence:
-    ar: أنا اسمي سميرة. أنا ممرّضة
-    heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא מְמַרֵּצ'ַה
-    speaker: samira
-  gapIndex: 4
-  options:
-  - ممرّض
-  - ممرّضة
   answer: 1
 - kind: translate_select
   explainHe: "גבר אומר {ar:معلّم}, אישה אומרת {ar:معلّمة}. אין {b:להיות}: {ar:أنا معلّم} בלי פועל."
@@ -123,14 +131,6 @@ exercises:
   target:
     ar: أنا من القدس
     heTranslit: אַנַא מִן אִלְאֻדְס
-- kind: listen_select
-  prompt: w.muallim
-  options:
-    - מהנדס / מהנדסת
-    - מורה
-    - אח / אחות (סיעוד)
-    - סטודנט / סטודנטית
-  answer: 1
 - kind: tile_build
   promptHe: אני {מהנדס|מהנדסת} מתל אביב
   answer:

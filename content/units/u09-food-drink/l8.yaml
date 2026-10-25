@@ -38,29 +38,6 @@ exercises:
   item: w.samak
 - kind: intro_card
   item: w.falafel
-- kind: intro_card
-  item: w.ka3ke
-- kind: tip_card
-  titleHe: "{ar:عجبني}: מצא חן בעיניי"
-  bodyHe: |-
-    כמו בעברית "מצא חן בעיניי": האוכל הוא שמוצא חן.
-    {ar:الأكل عجبني} (האוכל מצא חן בעיניי).
-    המארח שואל: {ar:عجبك؟} (מצא חן בעיניך?).
-  examples:
-  - ar: الأكل عجبني
-    heTranslit: אִלְאַכֶל עַג'ַבְּנִי
-- kind: intro_card
-  item: c.ajabni
-- kind: intro_card
-  item: c.ajabak
-- kind: listen_select
-  prompt: w.samak
-  options:
-  - עוף
-  - דג
-  - בשר
-  - אורז
-  answer: 1
 - kind: tile_build
   promptHe: אני רוצה לאכול עוף עם אורז
   answer:
@@ -70,6 +47,37 @@ exercises:
   - سمك
   - فلافل
   - لحم
+- kind: listen_select
+  prompt: w.samak
+  options:
+  - עוף
+  - דג
+  - בשר
+  - אורז
+  answer: 1
+- kind: listen_type
+  audio:
+    ar: بدّي أطلب فلافل وسلطة
+    heTranslit: בִּדִּי אַטְלֻבּ פַלַאפֶל וּסַלַטַה
+  answers:
+  - بدّي أطلب فلافل وسلطة
+  answersTranslit:
+  - בִּדִּי אַטְלֻבּ פַלַאפֶל וּסַלַטַה
+- kind: intro_card
+  item: w.ka3ke
+- kind: intro_card
+  item: c.ajabni
+- kind: intro_card
+  item: c.ajabak
+- kind: tip_card
+  titleHe: "{ar:عجبني}: מצא חן בעיניי"
+  bodyHe: |-
+    כמו בעברית "מצא חן בעיניי": האוכל הוא שמוצא חן.
+    {ar:الأكل عجبني} (האוכל מצא חן בעיניי).
+    המארח שואל: {ar:عجبك؟} (מצא חן בעיניך?).
+  examples:
+  - ar: الأكل عجبني
+    heTranslit: אִלְאַכֶל עַג'ַבְּנִי
 - kind: tile_build
   promptHe: אני {אוהב|אוהבת} פלאפל עם חומוס
   answer:
@@ -141,14 +149,6 @@ exercises:
   alsoAccept:
   - ar: عجبني الأكل كتير
     heTranslit: עַג'ַבְּנִי אִלְאַכֶל כְּתִיר
-- kind: listen_type
-  audio:
-    ar: بدّي أطلب فلافل وسلطة
-    heTranslit: בִּדִּי אַטְלֻבּ פַלַאפֶל וּסַלַטַה
-  answers:
-  - بدّي أطلب فلافل وسلطة
-  answersTranslit:
-  - בִּדִּי אַטְלֻבּ פַלַאפֶל וּסַלַטַה
 - kind: say_he_to_ar
   promptHe: אני לא {אוהב|אוהבת} דגים
   target:

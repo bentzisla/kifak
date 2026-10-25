@@ -39,8 +39,6 @@ exercises:
   item: w.sawwaq
 - kind: intro_card
   item: c.byoosal
-- kind: intro_card
-  item: w.ishaara
 - kind: tip_card
   titleHe: מבקשים מהנהג בנימוס
   bodyHe: |-
@@ -57,6 +55,37 @@ exercises:
     heTranslit: אִשַׁארַה
   - ar: سوّاق
     heTranslit: סֻוַּאא
+- kind: what_would_you_say
+  situationHe: כרים נוהג. {בקש|בקשי} ממנו לעצור כאן, בנימוס.
+  options:
+  - ar: وقّف هون، لو سمحت.
+    heTranslit: וַאְאֵף הוֹן, לַו סַמַחְתּ.
+  - ar: انزل من الباص.
+    heTranslit: אִנְזַל מִן אִלְבַּאס.
+  - ar: بدّي تذكرة.
+    heTranslit: בִּדִּי תַזְכַּרַה.
+  - ar: كيف بوصل للمحطّة؟
+    heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
+  answer: 0
+- kind: tile_build
+  promptHe: נהג המונית בסדר.
+  answer:
+    ar: سوّاق التكسي منيح.
+    heTranslit: סֻוַּאא אִתַּכְּסִי מְנִיח.
+  distractors:
+  - تذكرة
+  - باص
+  - رايح
+- kind: intro_card
+  item: w.ishaara
+- kind: listen_select
+  prompt: w.ishaara
+  options:
+  - רמזור
+  - כיכר
+  - כרטיס
+  - נהג
+  answer: 0
 - kind: tile_build
   promptHe: הכרטיס באוטובוס.
   answer:
@@ -66,14 +95,6 @@ exercises:
   - سوّاق
   - دوّار
   - إشارة
-- kind: listen_select
-  prompt: w.ishaara
-  options:
-  - רמזור
-  - כיכר
-  - כרטיס
-  - נהג
-  answer: 0
 - kind: dialogue
   lines:
   - speaker: karim
@@ -124,32 +145,11 @@ exercises:
       heTranslit: יִסְלַמוּ. מַע אִסַּלַאמֶה!
     userTask: speak
     hintHe: "{הודה|הודי} ו{היפרד|היפרדי}"
-- kind: tile_build
-  promptHe: נהג המונית בסדר.
-  answer:
-    ar: سوّاق التكسي منيح.
-    heTranslit: סֻוַּאא אִתַּכְּסִי מְנִיח.
-  distractors:
-  - تذكرة
-  - باص
-  - رايح
 - kind: say_he_to_ar
   promptHe: יאללה נלך
   target:
     ar: يلّا نروح.
     heTranslit: יַלַּא נְרוּח.
-- kind: what_would_you_say
-  situationHe: כרים נוהג. {בקש|בקשי} ממנו לעצור כאן, בנימוס.
-  options:
-  - ar: وقّف هون، لو سمحت.
-    heTranslit: וַאְאֵף הוֹן, לַו סַמַחְתּ.
-  - ar: انزل من الباص.
-    heTranslit: אִנְזַל מִן אִלְבַּאס.
-  - ar: بدّي تذكرة.
-    heTranslit: בִּדִּי תַזְכַּרַה.
-  - ar: كيف بوصل للمحطّة؟
-    heTranslit: כִּיף בַּוְצַל לַלְמַחַטַּה?
-  answer: 0
 - kind: read_select
   prompt:
     ar: المحطّة قدّام البنك

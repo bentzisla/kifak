@@ -23,14 +23,6 @@ exercises:
   item: f.endak_X
 - kind: intro_card
   item: c.ma_endi
-- kind: intro_card
-  item: c.ah_endi
-- kind: intro_card
-  item: w.fakke
-- kind: intro_card
-  item: w.waat
-- kind: intro_card
-  item: w.jawwal
 - kind: tip_card
   titleHe: '{ar:عندي} = "אצלי"'
   bodyHe: |-
@@ -45,6 +37,12 @@ exercises:
     heTranslit: עִנְדִי וַאְת
   - ar: ما عندي فكّة
     heTranslit: מַא עִנְדִי פַכֶּה
+- kind: intro_card
+  item: c.ah_endi
+- kind: intro_card
+  item: w.fakke
+- kind: intro_card
+  item: w.waat
 - kind: listen_select
   prompt: w.fakke
   options:
@@ -53,6 +51,16 @@ exercises:
   - נייד
   - קפה
   answer: 0
+- kind: listen_select
+  prompt: w.waat
+  options:
+  - זמן
+  - עודף
+  - נייד
+  - מקום
+  answer: 0
+- kind: intro_card
+  item: w.jawwal
 - kind: tile_build
   promptHe: יש לי זמן
   explainHe: '{ar:عندي} ("אצלי") = יש לי. אין פועל "יש" ואין צורך באנא ({ar:أنا}).'
@@ -63,14 +71,6 @@ exercises:
   - جوّال
   - فكّة
   - كمان
-- kind: listen_select
-  prompt: w.waat
-  options:
-  - זמן
-  - עודף
-  - נייד
-  - מקום
-  answer: 0
 - kind: say_he_to_ar
   promptHe: יש שירותים?
   target:

@@ -36,8 +36,6 @@ exercises:
   examples:
   - ar: كلّ عام وإنتو بخير! وإنتَ بخير!
     heTranslit: כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר! וּאִנְתֶה בִּח'ֵיר!
-- kind: intro_card
-  item: c.w_inta_bkheer
 - kind: listen_select
   prompt: c.kull_3aam_w_intu_bkheer
   options:
@@ -46,6 +44,20 @@ exercises:
   - בהצלחה
   - לילה טוב
   answer: 1
+- kind: tile_build
+  promptHe: זה בשבילכם. חג שמח!
+  answer:
+    ar: هاي إلكم. كلّ عام وإنتو بخير!
+    heTranslit: הַאי אִלְכֻּם. כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר!
+  distractors:
+  - مبارح
+  - عندي
+- kind: intro_card
+  item: c.w_inta_bkheer
+- kind: intro_card
+  item: c.3eed_sa3eed
+- kind: intro_card
+  item: w.jiraan
 - kind: what_would_you_say
   situationHe: לפני ראש השנה כרים, שעובד איתך, אומר לך {ar:كلّ عام وإنتو بخير}. מה {תענה|תעני} לו?
   options:
@@ -59,8 +71,6 @@ exercises:
     heTranslit: אַלְלַה יְעַאפִיכּ!
   answer: 2
   explainHe: על {ar:كلّ عام وإنتو بخير} עונים {ar:وإنتَ بخير}, ולאישה {ar:وإنتِ بخير}. הברכה מתאימה גם לחגים שלך.
-- kind: intro_card
-  item: c.3eed_sa3eed
 - kind: match_pairs
   pairs:
   - ar:
@@ -84,8 +94,6 @@ exercises:
       heTranslit: סִנֶה
     he: שנה
 - kind: intro_card
-  item: w.jiraan
-- kind: intro_card
   item: w.hdiyye
 - kind: translate_select
   promptHe: יש לי מתנה לשכנים.
@@ -99,14 +107,6 @@ exercises:
   - ar: عندي هديّة لأخوي.
     heTranslit: עִנְדִי הַדִיֶּה לַאַח'וּי.
   answer: 2
-- kind: tile_build
-  promptHe: זה בשבילכם. חג שמח!
-  answer:
-    ar: هاي إلكم. كلّ عام وإنتو بخير!
-    heTranslit: הַאי אִלְכֻּם. כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר!
-  distractors:
-  - مبارح
-  - عندي
 - kind: listen_type
   audio:
     ar: وإنتَ بخير

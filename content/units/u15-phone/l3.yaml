@@ -22,14 +22,6 @@ exercises:
   item: f.ib3atli_X
 - kind: intro_card
   item: w.watsab
-- kind: intro_card
-  item: w.sura
-- kind: intro_card
-  item: c.rinn_3alayy
-- kind: intro_card
-  item: c.rudd
-- kind: intro_card
-  item: w.sawt
 - kind: tip_card
   titleHe: ⚠ {ar:صورة} היא תמונה, לא צורה
   bodyHe: |-
@@ -52,6 +44,12 @@ exercises:
   - וואטסאפ
   - מספר
   answer: 2
+- kind: intro_card
+  item: w.sura
+- kind: intro_card
+  item: c.rinn_3alayy
+- kind: intro_card
+  item: c.rudd
 - kind: listen_type
   audio:
     ar: ابعتلي الصورة.
@@ -59,6 +57,27 @@ exercises:
   answers:
   - ابعتلي الصورة.
   - ابعتلي الصورة
+- kind: tile_build
+  promptHe: "{בקש|בקשי} מכרים לענות לטלפון."
+  answer:
+    ar: ردّ على التلفون.
+    heTranslit: רֻדּ עַלַא אִתִּלִפוֹן.
+  distractors:
+  - رنّ
+  - صورة
+  - شبكة
+  explainHe: "{ar:ردّ على التلفون} = ענה לטלפון. {ar:جاوب} עונה על שאלה, לא על טלפון."
+- kind: intro_card
+  item: w.sawt
+- kind: listen_select
+  prompt: w.sawt
+  options:
+  - תמונה
+  - קול
+  - כתובת
+  - רעש
+  answer: 1
+  explainHe: "{ar:صوت} = קול. רעש: {ar:دوشة}."
 - kind: tile_build
   promptHe: "{בקש|בקשי} מכרים לשלוח את המספר."
   answer:
@@ -77,30 +96,11 @@ exercises:
   - نمرة
   - صورة
   - صوت
-- kind: tile_build
-  promptHe: "{בקש|בקשי} מכרים לענות לטלפון."
-  answer:
-    ar: ردّ على التلفون.
-    heTranslit: רֻדּ עַלַא אִתִּלִפוֹן.
-  distractors:
-  - رنّ
-  - صورة
-  - شبكة
-  explainHe: "{ar:ردّ على التلفون} = ענה לטלפון. {ar:جاوب} עונה על שאלה, לא על טלפון."
 - kind: say_he_to_ar
   promptHe: אדבר איתך אחר כך (פונים לגבר)
   target:
     ar: بحكيك بعدين.
     heTranslit: בַּחְכִּיכּ בַּעְדֵין.
-- kind: listen_select
-  prompt: w.sawt
-  options:
-  - תמונה
-  - קול
-  - כתובת
-  - רעש
-  answer: 1
-  explainHe: "{ar:صوت} = קול. רעש: {ar:دوشة}."
 - kind: say_he_to_ar
   promptHe: יש לה נייד
   target:

@@ -26,14 +26,6 @@ exercises:
   item: c.aateeni
 - kind: intro_card
   item: w.keelo
-- kind: intro_card
-  item: c.nuss_keelo
-- kind: intro_card
-  item: w.dukkan
-- kind: intro_card
-  item: w.bandora
-- kind: intro_card
-  item: w.khiyar
 - kind: tip_card
   titleHe: ציווי קצר, כמו בעברית
   bodyHe: |-
@@ -45,6 +37,11 @@ exercises:
     heTranslit: אַעְטִינִי
   - ar: أعطيني خبز
     heTranslit: אַעְטִינִי ח'ֻבְּז
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: {תן|תני} לי לחם"
+  target:
+    ar: أعطيني خبز.
+    heTranslit: אַעְטִינִי ח'ֻבְּז.
 - kind: listen_select
   prompt: w.keelo
   options:
@@ -53,6 +50,12 @@ exercises:
   - עגבנייה
   - מלפפון
   answer: 1
+- kind: intro_card
+  item: c.nuss_keelo
+- kind: intro_card
+  item: w.dukkan
+- kind: intro_card
+  item: w.bandora
 - kind: listen_select
   prompt: w.bandora
   options:
@@ -61,6 +64,8 @@ exercises:
   - עגבנייה
   - חנות
   answer: 2
+- kind: intro_card
+  item: w.khiyar
 - kind: listen_select
   prompt: w.khiyar
   options:
@@ -112,11 +117,6 @@ exercises:
   - خيار
   - خبز
   - لحم
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: {תן|תני} לי לחם"
-  target:
-    ar: أعطيني خبز.
-    heTranslit: אַעְטִינִי ח'ֻבְּז.
 - kind: say_he_to_ar
   promptHe: כמה עולה הקפה?
   target:

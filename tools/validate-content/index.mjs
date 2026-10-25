@@ -1083,6 +1083,14 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     validateStoryLessonShape(ctx, file, exercises);
   }
 
+  // New items in small batches (audit PED-02): at most 3 intro cards in a row, then practice of what they showed.
+  let introRun = 0, introStart = 0;
+  exercises.forEach((e, i) => {
+    if (isObj(e) && e.kind === 'intro_card') { if (introRun++ === 0) introStart = i; }
+    else introRun = 0;
+    if (introRun === 4) report.warn(file, `exercises[${introStart}]`, 'More than 3 intro cards in a row: move an exercise on the first items between them (audit PED-02)');
+  });
+
   // A spoken-language course needs the ear in every lesson: warn (open-items I26) when a non-story lesson never has
   // the learner listen and answer (listen_select / listen_type).
   if (!isStoryLesson && !exercises.some((e) => isObj(e) && typeof e.kind === 'string' && e.kind.startsWith('listen_'))) {

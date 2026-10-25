@@ -30,14 +30,6 @@ exercises:
   item: c.addesh_issa3a
 - kind: intro_card
   item: f.issa3a_X
-- kind: intro_card
-  item: w.wahde
-- kind: intro_card
-  item: w.tnteen
-- kind: intro_card
-  item: c.u_nuss
-- kind: intro_card
-  item: c.u_rub3
 - kind: tip_card
   titleHe: שואלים מה השעה
   bodyHe: |-
@@ -59,6 +51,17 @@ exercises:
   - קפה
   - מים
   answer: 0
+- kind: speak
+  promptHe: "{שאל|שאלי} בקול: מה השעה?"
+  target:
+    ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?
+- kind: intro_card
+  item: w.wahde
+- kind: intro_card
+  item: w.tnteen
+- kind: intro_card
+  item: c.u_nuss
 - kind: listen_select
   prompt: w.wahde
   options:
@@ -67,6 +70,19 @@ exercises:
   - אחת
   - עשר
   answer: 2
+- kind: translate_select
+  promptHe: מה השעה?
+  options:
+  - ar: قدّيش الساعة؟
+    heTranslit: אַדֵּיש אִסַּאעַה?
+  - ar: الساعة وحدة
+    heTranslit: אִסַּאעַה וַחְדֶה
+  - ar: الساعة ثنتين
+    heTranslit: אִסַּאעַה תִנְתֵין
+  - ar: الساعة عشرة
+    heTranslit: אִסַּאעַה עַשְׁרַה
+  answer: 0
+  explainHe: "{ar:كام} היא צורה מצרית. כאן שואלים {ar:قدّيش الساعة؟} (מה השעה?)."
 - kind: listen_select
   prompt:
     ar: الساعة ثلاثة و نص
@@ -77,6 +93,8 @@ exercises:
   - חמש
   - שלוש וחצי
   answer: 3
+- kind: intro_card
+  item: c.u_rub3
 - kind: match_pairs
   pairs:
   - ar:
@@ -99,19 +117,6 @@ exercises:
       ar: و ربع
       heTranslit: וּרֻבְּע
     he: ורבע
-- kind: translate_select
-  promptHe: מה השעה?
-  options:
-  - ar: قدّيش الساعة؟
-    heTranslit: אַדֵּיש אִסַּאעַה?
-  - ar: الساعة وحدة
-    heTranslit: אִסַּאעַה וַחְדֶה
-  - ar: الساعة ثنتين
-    heTranslit: אִסַּאעַה תִנְתֵין
-  - ar: الساعة عشرة
-    heTranslit: אִסַּאעַה עַשְׁרַה
-  answer: 0
-  explainHe: "{ar:كام} היא צורה מצרית. כאן שואלים {ar:قدّيش الساعة؟} (מה השעה?)."
 - kind: tile_build
   promptHe: השעה שלוש וחצי
   answer:
@@ -121,11 +126,6 @@ exercises:
   - وحدة
   - ثنتين
   - خمسة
-- kind: speak
-  promptHe: "{שאל|שאלי} בקול: מה השעה?"
-  target:
-    ar: قدّيش الساعة؟
-    heTranslit: אַדֵּיש אִסַּאעַה?
 - kind: say_he_to_ar
   promptHe: קרוב לחיפה
   target:

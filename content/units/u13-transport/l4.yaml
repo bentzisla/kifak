@@ -30,14 +30,6 @@ exercises:
   item: c.biji
 - kind: intro_card
   item: c.btrooh
-- kind: intro_card
-  item: w.mit2akhkher
-- kind: intro_card
-  item: w.sharq
-- kind: intro_card
-  item: w.dawwar
-- kind: intro_card
-  item: c.yalla_nrooh
 - kind: tip_card
   titleHe: עכשיו או כל יום
   bodyHe: |-
@@ -51,27 +43,6 @@ exercises:
     heTranslit: יַלַּא נְרוּח
   - ar: متأخّر
     heTranslit: מִתְאַחַּ'ר
-- kind: listen_select
-  prompt: c.biji
-  options:
-  - הוא בא (כל יום, בדרך כלל)
-  - הוא בא (אתמול)
-  - הוא הולך
-  - אני {בא|באה}
-  answer: 0
-  explainHe: "{ar:بيجي} = הוא בא, בהווה או כהרגל. בעבר: {ar:إجا}."
-- kind: fill_gap
-  meaningHe: סמירה הולכת לנצרת
-  sentence:
-    ar: سميرة رايحة على الناصرة
-    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה
-  gapIndex: 1
-  options:
-  - رايح
-  - بروح
-  - رايحة
-  answer: 2
-  explainHe: סמירה אישה, לכן {ar:رايحة}.
 - kind: fill_gap
   meaningHe: אני {הולך|הולכת} כל יום
   sentence:
@@ -84,15 +55,15 @@ exercises:
   - بروح
   answer: 2
   explainHe: "{ar:كلّ يوم} (כל יום) אומרת שזה הרגל, ולכן {ar:بروح}. {ar:رايح} היא רק לעכשיו."
-- kind: tile_build
-  promptHe: "{אמור|אמרי}: יאללה נלך."
-  answer:
-    ar: يلّا نروح.
-    heTranslit: יַלַּא נְרוּח.
-  distractors:
-  - باص
-  - رايح
-  - هون
+- kind: listen_select
+  prompt: c.biji
+  options:
+  - הוא בא (כל יום, בדרך כלל)
+  - הוא בא (אתמול)
+  - הוא הולך
+  - אני {בא|באה}
+  answer: 0
+  explainHe: "{ar:بيجي} = הוא בא, בהווה או כהרגל. בעבר: {ar:إجا}."
 - kind: tile_build
   promptHe: "{אמור|אמרי}: היא נוסעת באוטובוס כל יום."
   answer:
@@ -102,16 +73,52 @@ exercises:
   - جاي
   - تكسي
   - قدّام
-- kind: say_he_to_ar
-  promptHe: סמירה הולכת לנצרת
-  target:
-    ar: سميرة رايحة على الناصرة.
-    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה.
+- kind: intro_card
+  item: w.mit2akhkher
+- kind: intro_card
+  item: w.sharq
+- kind: intro_card
+  item: w.dawwar
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: סמירה מאחרת."
   target:
     ar: سميرة متأخّرة.
     heTranslit: סַמִירַה מִתְאַחַּ'רַה.
+- kind: listen_type
+  audio:
+    ar: حيفا غرب الناصرة. الناصرة شرق حيفا. عكّا شمال حيفا.
+    heTranslit: חֵיפַא ע'ַרְבּ אִנַּאצְרַה. אִנַּאצְרַה שַרְא חֵיפַא. עַכַּא שְמַאל חֵיפַא.
+  answers:
+  - حيفا غرب الناصرة. الناصرة شرق حيفا. عكّا شمال حيفا.
+  explainHe: במשפט {ar:عكّا شمال حيفا} המילה {ar:شمال} היא צפון. בפנייה היא שמאל, כמו שלמדת.
+- kind: intro_card
+  item: c.yalla_nrooh
+- kind: tile_build
+  promptHe: "{אמור|אמרי}: יאללה נלך."
+  answer:
+    ar: يلّا نروح.
+    heTranslit: יַלַּא נְרוּח.
+  distractors:
+  - باص
+  - رايح
+  - هون
+- kind: fill_gap
+  meaningHe: סמירה הולכת לנצרת
+  sentence:
+    ar: سميرة رايحة على الناصرة
+    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה
+  gapIndex: 1
+  options:
+  - رايح
+  - بروح
+  - رايحة
+  answer: 2
+  explainHe: סמירה אישה, לכן {ar:رايحة}.
+- kind: say_he_to_ar
+  promptHe: סמירה הולכת לנצרת
+  target:
+    ar: سميرة رايحة على الناصرة.
+    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה.
 - kind: say_he_to_ar
   promptHe: עצור מול הבנק, בבקשה
   target:
@@ -120,10 +127,3 @@ exercises:
   alsoAccept:
   - ar: وقّف قدّام البنك، من فضلك.
     heTranslit: וַאְאֵף אֻדַּאם אִלְבַּנְכּ, מִן פַצְ'לַכּ.
-- kind: listen_type
-  audio:
-    ar: حيفا غرب الناصرة. الناصرة شرق حيفا. عكّا شمال حيفا.
-    heTranslit: חֵיפַא ע'ַרְבּ אִנַּאצְרַה. אִנַּאצְרַה שַרְא חֵיפַא. עַכַּא שְמַאל חֵיפַא.
-  answers:
-  - حيفا غرب الناصرة. الناصرة شرق حيفا. عكّا شمال حيفا.
-  explainHe: במשפט {ar:عكّا شمال حيفا} המילה {ar:شمال} היא צפון. בפנייה היא שמאל, כמו שלמדת.

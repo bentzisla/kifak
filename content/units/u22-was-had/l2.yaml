@@ -29,14 +29,6 @@ exercises:
   item: g.kaan_endi_fi
 - kind: intro_card
   item: c.kaan_endi
-- kind: intro_card
-  item: c.kaan_fi
-- kind: intro_card
-  item: c.ma_kaan_fi
-- kind: intro_card
-  item: c.ma_kaan_endi
-- kind: intro_card
-  item: c.ma_kunt
 - kind: tip_card
   titleHe: היה לי ולא היה
   bodyHe: |-
@@ -60,13 +52,6 @@ exercises:
     - c.ma_kaan_fi
     - c.ma_kaan_endi
 - kind: tile_build
-  promptHe: לא היה אוטובוס
-  answer: *a1
-  distractors:
-  - كنت
-  - عندي
-  - مش
-- kind: tile_build
   promptHe: הייתה לי ישיבה בבוקר
   answer: *a2
   alsoAccept:
@@ -76,6 +61,41 @@ exercises:
   - كنت
   - في
   - وقت
+- kind: intro_card
+  item: c.kaan_fi
+- kind: intro_card
+  item: c.ma_kaan_fi
+- kind: intro_card
+  item: c.ma_kaan_endi
+- kind: tile_build
+  promptHe: לא היה אוטובוס
+  answer: *a1
+  distractors:
+  - كنت
+  - عندي
+  - مش
+- kind: what_would_you_say
+  situationHe: מספרים שאתמול הייתה לך הרבה עבודה. מה אומרים?
+  options:
+  - ar: ما كان عندي شغل في عكّا.
+    heTranslit: מַא כַּאן עִנְדִי שֻׁע'וֹל פִי עַכַּא.
+  - ar: ما كان في شغل مبارح.
+    heTranslit: מַא כַּאן פִי שֻׁע'וֹל מְבַּארֵח.
+  - ar: كان عندي شغل كتير مبارح.
+    heTranslit: כַּאן עִנְדִי שֻׁע'וֹל כְּתִיר מְבַּארֵח.
+  answer: 2
+- kind: intro_card
+  item: c.ma_kunt
+- kind: listen_select
+  prompt:
+    ar: ما كنت في الشغل مبارح.
+    heTranslit: מַא כֻּנְת פִי אִשֻּׁע'וֹל מְבַּארֵח.
+  options:
+  - לא הייתה עבודה אתמול
+  - לא הייתי בעבודה אתמול
+  - אתמול בבוקר הייתי בעבודה
+  - הייתה לי הרבה עבודה אתמול
+  answer: 1
 - kind: fill_gap
   sentence:
     ar: كان عندي اجتماع
@@ -112,26 +132,6 @@ exercises:
   - ar: ما كان عندي وقت.
     heTranslit: מַא כַּאן עִנְדִי וַאְת.
   promptHe: שואלים אותך אם היה לך זמן אתמול. {ענה|עני} שלא היה לך זמן.
-- kind: listen_select
-  prompt:
-    ar: ما كنت في الشغل مبارح.
-    heTranslit: מַא כֻּנְת פִי אִשֻּׁע'וֹל מְבַּארֵח.
-  options:
-    - לא הייתה עבודה אתמול
-    - לא הייתי בעבודה אתמול
-    - אתמול בבוקר הייתי בעבודה
-    - הייתה לי הרבה עבודה אתמול
-  answer: 1
-- kind: what_would_you_say
-  situationHe: מספרים שאתמול הייתה לך הרבה עבודה. מה אומרים?
-  options:
-  - ar: ما كان عندي شغل في عكّا.
-    heTranslit: מַא כַּאן עִנְדִי שֻׁע'וֹל פִי עַכַּא.
-  - ar: ما كان في شغل مبارح.
-    heTranslit: מַא כַּאן פִי שֻׁע'וֹל מְבַּארֵח.
-  - ar: كان عندي شغل كتير مبارح.
-    heTranslit: כַּאן עִנְדִי שֻׁע'וֹל כְּתִיר מְבַּארֵח.
-  answer: 2
 - kind: say_he_to_ar
   promptHe: אתמול הייתי בבית
   target:

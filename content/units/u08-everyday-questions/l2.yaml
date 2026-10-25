@@ -24,12 +24,6 @@ exercises:
   item: f.leesh_X
 - kind: intro_card
   item: c.leesh_la
-- kind: intro_card
-  item: c.laannu
-- kind: intro_card
-  item: w.hek
-- kind: intro_card
-  item: c.shu_fi_ma_fi
 - kind: tip_card
   titleHe: ליש? לַאַנּוּ
   bodyHe: 'ליש = "למה", ולַאַנּוּ = "כי". אחרי לַאַנּוּ בא משפט שלם, למשל: {ar:لأنّو بدّي قهوة}. התשובה הכי קצרה לשאלה "ליש?" היא פשוט {ar:هيك}, "ככה".'
@@ -38,33 +32,17 @@ exercises:
     heTranslit: לֵיש לַאא?
   - ar: لأنّو بدّي قهوة
     heTranslit: לַאַנּוּ בִּדִּי אַהְוֶה
-- kind: listen_select
-  prompt: c.leesh_la
-  options:
-  - 'למה לא?'
-  - 'למה זה?'
-  - 'מי זה?'
-  - 'מה העניינים?'
-  answer: 0
-  explainHe: '{ar:ليش لأ؟} היא שני חלקים: ליש (למה) ולַאא (לא). אותה שאלה שאומרים בעברית כשמישהו מסרב.'
-- kind: listen_select
-  prompt: c.shu_fi_ma_fi
-  options:
-  - 'מה העניינים?'
-  - 'למה לא?'
-  - 'מי זה?'
-  - 'מה זה?'
-  answer: 0
-  explainHe: 'שוּ פִי מַא פִי? ("מה יש, מה אין") היא ברכה קלילה בין חברים, ומשמעותה כמו "מה העניינים?".'
-- kind: tile_build
-  promptHe: למה לא?
-  answer:
+- kind: speak
+  target:
     ar: ليش لأ؟
     heTranslit: לֵיש לַאא?
-  distractors:
-  - شو
-  - مين
-  - هيك
+  promptHe: 'מישהו מסרב להצעה שלך. {שאל|שאלי}: למה לא?'
+- kind: intro_card
+  item: c.laannu
+- kind: intro_card
+  item: w.hek
+- kind: intro_card
+  item: c.shu_fi_ma_fi
 - kind: tile_build
   promptHe: כי אני רוצה קפה
   answer:
@@ -75,16 +53,38 @@ exercises:
   - هيك
   - شو
   explainHe: 'אחרי לַאַנּוּ ("כי") בא משפט שלם. כאן: {ar:بدّي قهوة}, "אני רוצה קפה".'
+- kind: listen_select
+  prompt: c.shu_fi_ma_fi
+  options:
+  - 'מה העניינים?'
+  - 'למה לא?'
+  - 'מי זה?'
+  - 'מה זה?'
+  answer: 0
+  explainHe: 'שוּ פִי מַא פִי? ("מה יש, מה אין") היא ברכה קלילה בין חברים, ומשמעותה כמו "מה העניינים?".'
+- kind: listen_select
+  prompt: c.leesh_la
+  options:
+  - 'למה לא?'
+  - 'למה זה?'
+  - 'מי זה?'
+  - 'מה העניינים?'
+  answer: 0
+  explainHe: '{ar:ليش لأ؟} היא שני חלקים: ליש (למה) ולַאא (לא). אותה שאלה שאומרים בעברית כשמישהו מסרב.'
+- kind: tile_build
+  promptHe: למה לא?
+  answer:
+    ar: ليش لأ؟
+    heTranslit: לֵיש לַאא?
+  distractors:
+  - شو
+  - مين
+  - هيك
 - kind: say_he_to_ar
   promptHe: מה זה?
   target:
     ar: شو هاد؟
     heTranslit: שוּ הַאד?
-- kind: speak
-  target:
-    ar: ليش لأ؟
-    heTranslit: לֵיש לַאא?
-  promptHe: 'מישהו מסרב להצעה שלך. {שאל|שאלי}: למה לא?'
 - kind: say_he_to_ar
   promptHe: לא, תודה
   target:

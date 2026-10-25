@@ -33,6 +33,8 @@ exercises:
   item: w.saakin
 - kind: intro_card
   item: w.madine
+- kind: intro_card
+  item: w.blaad
 - kind: tip_card
   titleHe: "{ar:بـ} = ב־"
   bodyHe: "לפני שם מקום מצמידים {ar:بـ}, בדיוק כמו ״ב־״ בעברית: {ar:بحيفا} = בחיפה. ואין ״להיות״: {ar:أنا ساكن بحيفا} = אני גר בחיפה. אישה אומרת {ar:ساكنة}."
@@ -53,6 +55,34 @@ exercises:
   - אני סטודנטית בעכו
   - איפה את גרה?
   answer: 0
+- kind: read_select
+  prompt:
+    ar: حيفا مدينة، وعكّا كمان مدينة
+    heTranslit: חֵיפַא מַדִינֶה, וּעַכַּא כַּמַאן מַדִינֶה
+  options:
+  - חיפה היא עיר, וגם עכו היא עיר
+  - אני גר בחיפה, וגם בעכו
+  - אני מחיפה, והוא מעכו
+  - חיפה ועכו הן לא ערים
+  answer: 0
+- kind: tile_build
+  explainHe: "{ar:بالبلاد} = {ar:بـ} + {ar:ال} + {ar:بلاد}: בארץ."
+  promptHe: "{שאל|שאלי} את כרים: מאיפה אתה בארץ?"
+  answer:
+    ar: من وين إنتَ بالبلاد؟
+    heTranslit: מִן וֵין אִנְתֶה בִּלְבְּלַאד?
+  distractors:
+  - ساكن
+  - مدينة
+  - أنا
+- kind: intro_card
+  item: f.t3arraft_3ala_X
+- kind: listen_type
+  audio:
+    ar: تعرّفت على كريم
+    heTranslit: תְעַרַּפְת עַלַא כַּרִים
+  answers:
+  - تعرّفت على كريم
 - kind: tile_build
   explainHe: "{ar:بـ} לפני שם העיר = ב־. גבר: {ar:ساكن}, אישה: {ar:ساكنة}."
   promptHe: אני {גר|גרה} בחיפה
@@ -70,18 +100,6 @@ exercises:
   - من
   - وين
   - كمان
-- kind: read_select
-  prompt:
-    ar: حيفا مدينة، وعكّا كمان مدينة
-    heTranslit: חֵיפַא מַדִינֶה, וּעַכַּא כַּמַאן מַדִינֶה
-  options:
-  - חיפה היא עיר, וגם עכו היא עיר
-  - אני גר בחיפה, וגם בעכו
-  - אני מחיפה, והוא מעכו
-  - חיפה ועכו הן לא ערים
-  answer: 0
-- kind: intro_card
-  item: w.blaad
 - kind: say_he_to_ar
   promptHe: איפה את גרה, סמירה?
   target:
@@ -90,18 +108,6 @@ exercises:
   alsoAccept:
   - ar: وين ساكنة؟
     heTranslit: וֵין סַאכְּנֶה?
-- kind: tile_build
-  explainHe: "{ar:بالبلاد} = {ar:بـ} + {ar:ال} + {ar:بلاد}: בארץ."
-  promptHe: "{שאל|שאלי} את כרים: מאיפה אתה בארץ?"
-  answer:
-    ar: من وين إنتَ بالبلاد؟
-    heTranslit: מִן וֵין אִנְתֶה בִּלְבְּלַאד?
-  distractors:
-  - ساكن
-  - مدينة
-  - أنا
-- kind: intro_card
-  item: f.t3arraft_3ala_X
 - kind: type_ar
   promptHe: איך אומרים {b:עיר}?
   answers:
@@ -109,12 +115,6 @@ exercises:
   answersTranslit:
   - מַדִינֶה
   - מדינה
-- kind: listen_type
-  audio:
-    ar: تعرّفت على كريم
-    heTranslit: תְעַרַּפְת עַלַא כַּרִים
-  answers:
-  - تعرّفت على كريم
 - kind: dialogue
   lines:
   - speaker: karim

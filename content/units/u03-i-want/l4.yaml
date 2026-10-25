@@ -26,21 +26,7 @@ exercises:
   item: w.biddo
 - kind: intro_card
   item: w.biddha
-- kind: intro_card
-  item: c.ma_biddi
 - kind: grammar_tip
-- kind: fill_gap
-  meaningHe: ג'ודי רוצה מיץ
-  sentence:
-    ar: جودي بدّها عصير
-    heTranslit: ג'וּדִי בִּדְּהַא עַצִיר
-  gapIndex: 1
-  explainHe: 'ג''ודי היא "היא", לכן הסיומת {ar:ـها}: {ar:بدّها} = היא רוצה.'
-  options:
-  - بدّي
-  - بدّها
-  - بدّو
-  answer: 1
 - kind: fill_gap
   meaningHe: כרים רוצה קפה
   sentence:
@@ -53,6 +39,30 @@ exercises:
   - بدّو
   - بدّي
   answer: 1
+- kind: fill_gap
+  meaningHe: ג'ודי רוצה מיץ
+  sentence:
+    ar: جودي بدّها عصير
+    heTranslit: ג'וּדִי בִּדְּהַא עַצִיר
+  gapIndex: 1
+  explainHe: 'ג''ודי היא "היא", לכן הסיומת {ar:ـها}: {ar:بدّها} = היא רוצה.'
+  options:
+  - بدّي
+  - بدّها
+  - بدّو
+  answer: 1
+- kind: intro_card
+  item: c.ma_biddi
+- kind: tile_build
+  promptHe: אני לא רוצה סוכר
+  explainHe: '{ar:ما} בא לפני {ar:بدّي} ומכחישה אותה. הסיומת {ar:ـي} נשארת: {ar:ما بدّي} = אני לא רוצה.'
+  answer:
+    ar: ما بدّي سكّر
+    heTranslit: מַא בִּדִּי סֻכַּר
+  distractors:
+  - بدّك
+  - شوي
+  - شاي
 - kind: fill_gap
   meaningHe: כרים, אתה רוצה סוכר?
   sentence:
@@ -89,16 +99,6 @@ exercises:
     heTranslit: מַא בִּדִּי סֻכַּר
   - ar: ما بدّي شي
     heTranslit: מַא בִּדִּי שִי
-- kind: tile_build
-  promptHe: אני לא רוצה סוכר
-  explainHe: '{ar:ما} בא לפני {ar:بدّي} ומכחישה אותה. הסיומת {ar:ـي} נשארת: {ar:ما بدّي} = אני לא רוצה.'
-  answer:
-    ar: ما بدّي سكّر
-    heTranslit: מַא בִּדִּי סֻכַּר
-  distractors:
-  - بدّك
-  - شوي
-  - شاي
 - kind: say_he_to_ar
   promptHe: אני מירושלים
   target:
@@ -109,7 +109,7 @@ exercises:
     ar: سميرة بدّها حليب
     heTranslit: סַמִירַה בִּדְּהַא חַלִיבּ
   answers:
-    - سميرة بدّها حليب
+  - سميرة بدّها حليب
 - kind: say_he_to_ar
   promptHe: תודה רבה
   target:

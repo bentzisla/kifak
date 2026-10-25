@@ -26,14 +26,6 @@ exercises:
   item: c.bahkiik_baadeen
 - kind: intro_card
   item: f.bahkiik_X
-- kind: intro_card
-  item: c.btisma3ni
-- kind: intro_card
-  item: w.mashghool
-- kind: intro_card
-  item: c.khatt_mashghool
-- kind: intro_card
-  item: c.ma_fi_shabake
 - kind: tip_card
   titleHe: אחר כך, בלי {ar:رح}
   bodyHe: |-
@@ -44,15 +36,6 @@ exercises:
     heTranslit: בַּחְכִּיכּ בַּעְדֵין.
   - ar: ما في شبكة.
     heTranslit: מַא פִי שַׁבַּכֶּה.
-- kind: listen_select
-  prompt: c.ma_fi_shabake
-  options:
-  - הקו תפוס
-  - אין קו
-  - אין קליטה
-  - עסוק
-  answer: 2
-  explainHe: "{ar:ما في شبكة} = אין קליטה. {ar:ما في خطّ} = אין קו, לא אותה משמעות."
 - kind: tile_build
   promptHe: "{אמור|אמרי} לכרים: אדבר איתך אחר כך."
   answer:
@@ -63,6 +46,25 @@ exercises:
   - لحظة
   - نمرة
   explainHe: "לכרים (גבר): {ar:بحكيك بعدين}. {ar:بحكيلك} = אגיד לך, לא אדבר איתך."
+- kind: intro_card
+  item: c.btisma3ni
+- kind: intro_card
+  item: w.mashghool
+- kind: intro_card
+  item: c.khatt_mashghool
+- kind: what_would_you_say
+  situationHe: כרים על הקו, והקליטה חלשה. {שאל|שאלי} אותו אם הוא שומע אותך.
+  options:
+  - ar: بتسمعني؟
+    heTranslit: בְּתִסְמַעְנִי?
+  - ar: شو نمرتك؟
+    heTranslit: שוּ נֻמְרִתַכּ?
+  - ar: بحكيك بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
+  - ar: مين معي؟
+    heTranslit: מִין מַעִי?
+  answer: 0
+  explainHe: לכרים (גבר) השאלה היא {ar:بتسمعني؟}.
 - kind: tile_build
   promptHe: "{אמור|אמרי}: הקו תפוס."
   answer:
@@ -73,6 +75,17 @@ exercises:
   - نمرة
   - لحظة
   explainHe: "המילה {ar:خطّ} (קו) היא שם זכר, ולכן התואר הוא {ar:مشغول} גם כשהדוברת אישה: הוא מתאים לקו, לא למי שמדברת."
+- kind: intro_card
+  item: c.ma_fi_shabake
+- kind: listen_select
+  prompt: c.ma_fi_shabake
+  options:
+  - הקו תפוס
+  - אין קו
+  - אין קליטה
+  - עסוק
+  answer: 2
+  explainHe: "{ar:ما في شبكة} = אין קליטה. {ar:ما في خطّ} = אין קו, לא אותה משמעות."
 - kind: tile_build
   promptHe: "{אמור|אמרי} לכרים: אדבר איתך בחמש."
   answer:
@@ -110,16 +123,3 @@ exercises:
   target:
     ar: ما في واي فاي
     heTranslit: מַא פִי וַאי פַאי
-- kind: what_would_you_say
-  situationHe: כרים על הקו, והקליטה חלשה. {שאל|שאלי} אותו אם הוא שומע אותך.
-  options:
-  - ar: بتسمعني؟
-    heTranslit: בְּתִסְמַעְנִי?
-  - ar: شو نمرتك؟
-    heTranslit: שוּ נֻמְרִתַכּ?
-  - ar: بحكيك بعدين.
-    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
-  - ar: مين معي؟
-    heTranslit: מִין מַעִי?
-  answer: 0
-  explainHe: לכרים (גבר) השאלה היא {ar:بتسمعني؟}.

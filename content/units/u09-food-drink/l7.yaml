@@ -34,12 +34,6 @@ exercises:
   item: w.kubbaye
 - kind: intro_card
   item: w.ma3la2a
-- kind: intro_card
-  item: w.shoke
-- kind: intro_card
-  item: w.sikkine
-- kind: intro_card
-  item: w.hami
 - kind: tip_card
   titleHe: "{ar:حامي}: חם למגע"
   bodyHe: |-
@@ -51,6 +45,31 @@ exercises:
     heTranslit: אִשָּאי חַאמִי
   - ar: الصحن حامي كتير
     heTranslit: אִצַּחְן חַאמִי כְּתִיר
+- kind: tile_build
+  promptHe: אני רוצה כוס מים
+  answer:
+    ar: بدّي كبّاية مي
+    heTranslit: בִּדִּי כֻּבַּאיֶה מַיּ
+  distractors:
+  - صحن
+  - معلقة
+  - شاي
+- kind: listen_type
+  audio:
+    ar: وين المعلقة؟
+    heTranslit: וֵין אִלְמַעְלַאַה?
+  answers:
+  - وين المعلقة؟
+  - وين المعلقة
+  answersTranslit:
+  - וֵין אִלְמַעְלַאַה?
+  - וין אלמעלאה
+- kind: intro_card
+  item: w.shoke
+- kind: intro_card
+  item: w.sikkine
+- kind: intro_card
+  item: w.hami
 - kind: listen_select
   prompt: w.shoke
   options:
@@ -81,15 +100,11 @@ exercises:
       ar: سكّينة
       heTranslit: סִכִּינֶה
     he: סכין
-- kind: tile_build
-  promptHe: אני רוצה כוס מים
-  answer:
-    ar: بدّي كبّاية مي
-    heTranslit: בִּדִּי כֻּבַּאיֶה מַיּ
-  distractors:
-  - صحن
-  - معلقة
-  - شاي
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: הצלחת חמה"
+  target:
+    ar: الصحن حامي
+    heTranslit: אִצַּחְן חַאמִי
 - kind: tile_build
   promptHe: יש מזלג וסכין?
   answer:
@@ -165,23 +180,8 @@ exercises:
   promptHe: צלחת
   answers:
   - صحن
-- kind: listen_type
-  audio:
-    ar: وين المعلقة؟
-    heTranslit: וֵין אִלְמַעְלַאַה?
-  answers:
-  - وين المعلقة؟
-  - وين المعلقة
-  answersTranslit:
-  - וֵין אִלְמַעְלַאַה?
-  - וין אלמעלאה
 - kind: say_he_to_ar
   promptHe: אני רוצה צלחת גדולה
   target:
     ar: بدّي صحن كبير
     heTranslit: בִּדִּי צַחְן כְּבִּיר
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: הצלחת חמה"
-  target:
-    ar: الصحن حامي
-    heTranslit: אִצַּחְן חַאמִי

@@ -27,6 +27,19 @@ exercises:
   item: f.fi_mushkle_bi_X
 - kind: intro_card
   item: c.shu_elmushkle
+- kind: tip_card
+  titleHe: מקולקל, שבור, עובד
+  bodyHe: |-
+    {ar:عطلان} = לא עובד: מזגן, מכונית, מעלית.
+    {ar:خربان} = שבור או הרוס.
+    על טלפון או מזגן אומרים את שתיהן.
+    {ar:شغّال} = עובד, פועל: {ar:المكيّف مش شغّال}.
+    התואר מתאים לשם: {ar:التلفون عطلان}, אבל {ar:السيّارة عطلانة}.
+  examples:
+  - ar: المكيّف مش شغّال.
+    heTranslit: אִלְמְכַיֵּף מִש שַע'ַּאל.
+  - ar: السيّارة عطلانة.
+    heTranslit: אִסַּיַּארַה עַטְלַאנֶה.
 - kind: listen_select
   prompt:
     ar: في مشكلة بالتلفون.
@@ -43,21 +56,42 @@ exercises:
   item: w.3atlaan
 - kind: intro_card
   item: w.shaghghaal
+- kind: tile_build
+  promptHe: יש בעיה עם המזגן
+  answer:
+    ar: في مشكلة بالمكيّف.
+    heTranslit: פִי מֻשְכְּלֶה בִּלְמְכַיֵּף.
+  distractors:
+  - مبارح
+  - مش
+  - رحت
+- kind: fill_gap
+  sentence:
+    ar: السيّارة عطلانة من مبارح.
+    heTranslit: אִסַּיַּארַה עַטְלַאנֶה מִן מְבַּארֵח.
+  gapIndex: 1
+  options:
+  - عطلان
+  - عطلانة
+  - شغّال
+  answer: 1
+  meaningHe: המכונית מקולקלת מאתמול.
+  explainHe: "{ar:سيّارة} היא נקבה, ולכן אומרים {ar:عطلانة}."
+- kind: tile_build
+  promptHe: המזגן לא עובד מאתמול
+  answer:
+    ar: المكيّف مش شغّال من مبارح.
+    heTranslit: אִלְמְכַיֵּף מִש שַע'ַּאל מִן מְבַּארֵח.
+  alsoAccept:
+  - ar: من مبارح المكيّف مش شغّال.
+    heTranslit: מִן מְבַּארֵח אִלְמְכַיֵּף מִש שַע'ַּאל.
+  distractors:
+  - بكرا
+  - ما
+  - هون
+  explainHe: לפני תואר כמו {ar:شغّال} שוללים ב-{ar:مش}, לא ב-{ar:ما}.
 - kind: intro_card
   item: w.kharbaan
-- kind: tip_card
-  titleHe: מקולקל, שבור, עובד
-  bodyHe: |-
-    {ar:عطلان} = לא עובד: מזגן, מכונית, מעלית.
-    {ar:خربان} = שבור או הרוס.
-    על טלפון או מזגן אומרים את שתיהן.
-    {ar:شغّال} = עובד, פועל: {ar:المكيّف مش شغّال}.
-    התואר מתאים לשם: {ar:التلفون عطلان}, אבל {ar:السيّارة عطلانة}.
-  examples:
-  - ar: المكيّف مش شغّال.
-    heTranslit: אִלְמְכַיֵּף מִש שַע'ַּאל.
-  - ar: السيّارة عطلانة.
-    heTranslit: אִסַּיַּארַה עַטְלַאנֶה.
 - kind: match_pairs
   pairs:
   - ar:
@@ -80,40 +114,6 @@ exercises:
       ar: شو المشكلة؟
       heTranslit: שוּ אִלְמֻשְכְּלֶה?
     he: מה הבעיה?
-- kind: fill_gap
-  sentence:
-    ar: السيّارة عطلانة من مبارح.
-    heTranslit: אִסַּיַּארַה עַטְלַאנֶה מִן מְבַּארֵח.
-  gapIndex: 1
-  options:
-  - عطلان
-  - عطلانة
-  - شغّال
-  answer: 1
-  meaningHe: המכונית מקולקלת מאתמול.
-  explainHe: "{ar:سيّارة} היא נקבה, ולכן אומרים {ar:عطلانة}."
-- kind: tile_build
-  promptHe: יש בעיה עם המזגן
-  answer:
-    ar: في مشكلة بالمكيّف.
-    heTranslit: פִי מֻשְכְּלֶה בִּלְמְכַיֵּף.
-  distractors:
-  - مبارح
-  - مش
-  - رحت
-- kind: tile_build
-  promptHe: המזגן לא עובד מאתמול
-  answer:
-    ar: المكيّف مش شغّال من مبارح.
-    heTranslit: אִלְמְכַיֵּף מִש שַע'ַּאל מִן מְבַּארֵח.
-  alsoAccept:
-  - ar: من مبارح المكيّف مش شغّال.
-    heTranslit: מִן מְבַּארֵח אִלְמְכַיֵּף מִש שַע'ַּאל.
-  distractors:
-  - بكرا
-  - ما
-  - هون
-  explainHe: לפני תואר כמו {ar:شغّال} שוללים ב-{ar:مش}, לא ב-{ar:ما}.
 - kind: say_he_to_ar
   promptHe: מה הבעיה?
   target:

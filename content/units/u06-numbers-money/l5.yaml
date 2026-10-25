@@ -3,206 +3,206 @@ id: u06.l5
 type: real_life
 titleHe: "עשרים שקל"
 newItems:
-  - w.tisi3ta3sh
-  - w.ishreen
-  - c.mish_ghali
+- w.tisi3ta3sh
+- w.ishreen
+- c.mish_ghali
 reviewItems:
-  - w.ghali
-  - w.fluus
-  - w.addesh
-  - w.shekel
-  - f.addesh_X
-  - f.X_shekel
-  - w.sabaa
-  - w.khamse
-  - w.ashra
-  - w.ahwe
-  - w.aseer
-  - c.tfaddal
-  - w.ya
-  - w.shukran
-  - w.kteer
-  - c.tamam
-  - f.endi_X
-  - w.laa
-  - w.aah
+- w.ghali
+- w.fluus
+- w.addesh
+- w.shekel
+- f.addesh_X
+- f.X_shekel
+- w.sabaa
+- w.khamse
+- w.ashra
+- w.ahwe
+- w.aseer
+- c.tfaddal
+- w.ya
+- w.shukran
+- w.kteer
+- c.tamam
+- f.endi_X
+- w.laa
+- w.aah
 exercises:
-  - kind: intro_card
-    item: w.tisi3ta3sh
-  - kind: intro_card
-    item: w.ishreen
-  - kind: intro_card
-    item: c.mish_ghali
-  - kind: tip_card
-    titleHe: "{ar:تفضّلي}: פונים לשומעת, לא לדובר"
-    bodyHe: אבו סמיר הוא גבר, אבל הוא אומר לג'ודי {ar:تفضّلي}, בנקבה, כי הפנייה מתאימה למי שהוא מדבר איתה ולא למי שמדבר. כש{אתה|את} פונה לגבר או לאישה, גם {אתה בוחר|את בוחרת} לפי המאזין.
-    examples:
-      - ar: تفضّلي يا جودي
-        heTranslit: תְפַצַּ'לִי יַא ג'וּדִי
-  - kind: dialogue
-    lines:
-      - speaker: user
-        text:
-          ar: قدّيش القهوة؟
-          heTranslit: אַדֵּיש אִלְאַהְוֶה?
-        userTask: say
-        hintHe: 'כמה עולה הקפה?'
-      - speaker: abu_samir
-        text:
-          ar: القهوة خمسة شيكل.
-          heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל.
-      - speaker: user
-        text:
-          ar: وقدّيش العصير؟
-          heTranslit: וּאַדֵּיש אִלְעַצִיר?
-        userTask: tile_build
-        hintHe: '{שאל|שאלי}: ובכמה המיץ?'
-        distractors:
-          - القهوة
-          - شيكل
-          - غالي
-      - speaker: abu_samir
-        text:
-          ar: العصير سبعة شيكل.
-          heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל.
-      - speaker: user
-        text:
-          ar: غالي!
-          heTranslit: ע'ַאלִי!
-        userTask: say
-        hintHe: 'יקר!'
-      - speaker: abu_samir
-        text:
-          ar: لأ، مش غالي! تفضّل. / لأ، مش غالي! تفضّلي.
-          heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'ל. / לַאא, מִש ע'ַאלִי! תְפַצַּ'לִי.
-          byGender:
-            m:
-              ar: لأ، مش غالي! تفضّل.
-              heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'ל.
-            f:
-              ar: لأ، مش غالي! تفضّلي.
-              heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'לִי.
-      - speaker: user
-        text:
-          ar: شكرا كتير.
-          heTranslit: שֻכְּרַן כְּתִיר.
-        userTask: select
-        hintHe: '{הודה|הודי}: תודה רבה'
-        options:
-          - ar: شكرا كتير.
-            heTranslit: שֻכְּרַן כְּתִיר.
-          - ar: غالي!
-            heTranslit: ע'ַאלִי!
-          - ar: مش غالي
-            heTranslit: מִש ע'ַאלִי
-        answer: 0
-  - kind: speak_respond
-    questionAudio:
-      ar: العصير ثمنطعش شيكل.
-      heTranslit: אִלְעַצִיר תְמַנְטַעְש שֵיכֶּל.
-    expected:
-      - ar: غالي!
-        heTranslit: ע'ַאלִי!
-      - ar: غالي كتير!
-        heTranslit: ע'ַאלִי כְּתִיר!
-    promptHe: המוכר אומר שהמיץ עולה שמונה עשר שקלים. {הגב|הגיבי} שזה יקר.
-  - kind: speak_respond
-    questionAudio:
-      ar: القهوة خمسة شيكل.
-      heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל.
-    expected:
-      - ar: مش غالي
-        heTranslit: מִש ע'ַאלִי
-      - ar: تمام
-        heTranslit: תַמַאם
-    promptHe: הקפה עולה חמישה שקלים. {הגב|הגיבי} שזה לא יקר.
-    explainHe: 'מש + תואר = שלילה: {ar:مش غالي} = "לא יקר".'
-  - kind: speak_respond
-    questionAudio:
-      ar: عندَك فلوس؟ / عندِك فلوس؟
-      heTranslit: עִנְדַכּ פְלוּס? / עִנְדִכּ פְלוּס?
-      byGender:
-        m:
-          ar: عندَك فلوس؟
-          heTranslit: עִנְדַכּ פְלוּס?
-        f:
-          ar: عندِك فلوس؟
-          heTranslit: עִנְדִכּ פְלוּס?
-    expected:
-      - ar: آه، عندي عشرين شيكل
-        heTranslit: אַהּ, עִנְדִי עִשְׁרִין שֵיכֶּל
-      - ar: عندي عشرين شيكل
-        heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
-    promptHe: שואלים אם יש לך כסף. {ענה|עני} שיש לך עשרים שקלים.
-  - kind: tile_build
-    promptHe: כמה עולה הקפה?
-    answer:
+- kind: intro_card
+  item: w.tisi3ta3sh
+- kind: intro_card
+  item: w.ishreen
+- kind: intro_card
+  item: c.mish_ghali
+- kind: tip_card
+  titleHe: "{ar:تفضّلي}: פונים לשומעת, לא לדובר"
+  bodyHe: אבו סמיר הוא גבר, אבל הוא אומר לג'ודי {ar:تفضّلي}, בנקבה, כי הפנייה מתאימה למי שהוא מדבר איתה ולא למי שמדבר. כש{אתה|את} פונה לגבר או לאישה, גם {אתה בוחר|את בוחרת} לפי המאזין.
+  examples:
+  - ar: تفضّلي يا جودي
+    heTranslit: תְפַצַּ'לִי יַא ג'וּדִי
+- kind: tile_build
+  promptHe: יש לי תשעה עשר שקלים
+  answer:
+    ar: عندي تسعطعش شيكل
+    heTranslit: עִנְדִי תִסְעַטַעְש שֵיכֶּל
+  distractors:
+  - تسعة
+  - عشرين
+  - فلوس
+- kind: tile_build
+  promptHe: יש לי עשרים שקלים
+  answer:
+    ar: عندي عشرين شيكل
+    heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
+  distractors:
+  - عشرة
+  - فلوس
+  - قدّيش
+  explainHe: "עשרים: עִשְׁרִין. גם כאן השקל נשאר ביחיד."
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
       ar: قدّيش القهوة؟
       heTranslit: אַדֵּיש אִלְאַהְוֶה?
-    distractors:
-      - العصير
-      - غالي
-      - عندي
-  - kind: say_he_to_ar
-    promptHe: לא יקר
-    target:
-      ar: مش غالي
-      heTranslit: מִש ע'ַאלִי
-  - kind: tile_build
-    promptHe: המיץ שבעה שקלים
-    answer:
-      ar: العصير سبعة شيكل
-      heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל
-    distractors:
-      - القهوة
-      - ستّة
-      - عشرين
-  - kind: say_he_to_ar
-    promptHe: אני רוצה קפה וקצת חלב
-    target:
-      ar: بدّي قهوة وشوي حليب
-      heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ חַלִיבּ
-  - kind: tile_build
-    promptHe: יש לי עשרים שקלים
-    answer:
-      ar: عندي عشرين شيكل
-      heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
-    distractors:
-      - عشرة
-      - فلوس
-      - قدّيش
-    explainHe: "עשרים: עִשְׁרִין. גם כאן השקל נשאר ביחיד."
-  - kind: tile_build
-    promptHe: יש לי תשעה עשר שקלים
-    answer:
-      ar: عندي تسعطعش شيكل
-      heTranslit: עִנְדִי תִסְעַטַעְש שֵיכֶּל
-    distractors:
-      - تسعة
-      - عشرين
-      - فلوس
-  - kind: listen_select
-    prompt:
-      ar: عندي تسعطعش شيكل
-      heTranslit: עִנְדִי תִסְעַטַעְש שֵיכֶּל
-    options:
-      - יש לי עשרים שקלים
-      - המיץ שבעה שקלים
-      - יש לי תשעה עשר שקלים
-      - הקפה חמישה שקלים
-    answer: 2
-  - kind: say_he_to_ar
-    promptHe: הקפה חמישה שקלים
-    target:
-      ar: القهوة خمسة شيكل
-      heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל
-  - kind: tile_build
-    promptHe: ובכמה המיץ?
-    answer:
+    userTask: say
+    hintHe: 'כמה עולה הקפה?'
+  - speaker: abu_samir
+    text:
+      ar: القهوة خمسة شيكل.
+      heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל.
+  - speaker: user
+    text:
       ar: وقدّيش العصير؟
       heTranslit: וּאַדֵּיש אִלְעַצִיר?
+    userTask: tile_build
+    hintHe: '{שאל|שאלי}: ובכמה המיץ?'
     distractors:
-      - القهوة
-      - شيكل
-      - غالي
-    explainHe: 'ה-{ar:و} בתחילת {ar:وقدّيش} פירושה "ו": "ובכמה...?".'
+    - القهوة
+    - شيكل
+    - غالي
+  - speaker: abu_samir
+    text:
+      ar: العصير سبعة شيكل.
+      heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל.
+  - speaker: user
+    text:
+      ar: غالي!
+      heTranslit: ע'ַאלִי!
+    userTask: say
+    hintHe: 'יקר!'
+  - speaker: abu_samir
+    text:
+      ar: لأ، مش غالي! تفضّل. / لأ، مش غالي! تفضّلي.
+      heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'ל. / לַאא, מִש ע'ַאלִי! תְפַצַּ'לִי.
+      byGender:
+        m:
+          ar: لأ، مش غالي! تفضّل.
+          heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'ל.
+        f:
+          ar: لأ، مش غالي! تفضّلي.
+          heTranslit: לַאא, מִש ע'ַאלִי! תְפַצַּ'לִי.
+  - speaker: user
+    text:
+      ar: شكرا كتير.
+      heTranslit: שֻכְּרַן כְּתִיר.
+    userTask: select
+    hintHe: '{הודה|הודי}: תודה רבה'
+    options:
+    - ar: شكرا كتير.
+      heTranslit: שֻכְּרַן כְּתִיר.
+    - ar: غالي!
+      heTranslit: ע'ַאלִי!
+    - ar: مش غالي
+      heTranslit: מִש ע'ַאלִי
+    answer: 0
+- kind: speak_respond
+  questionAudio:
+    ar: العصير ثمنطعش شيكل.
+    heTranslit: אִלְעַצִיר תְמַנְטַעְש שֵיכֶּל.
+  expected:
+  - ar: غالي!
+    heTranslit: ע'ַאלִי!
+  - ar: غالي كتير!
+    heTranslit: ע'ַאלִי כְּתִיר!
+  promptHe: המוכר אומר שהמיץ עולה שמונה עשר שקלים. {הגב|הגיבי} שזה יקר.
+- kind: speak_respond
+  questionAudio:
+    ar: القهوة خمسة شيكل.
+    heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל.
+  expected:
+  - ar: مش غالي
+    heTranslit: מִש ע'ַאלִי
+  - ar: تمام
+    heTranslit: תַמַאם
+  promptHe: הקפה עולה חמישה שקלים. {הגב|הגיבי} שזה לא יקר.
+  explainHe: 'מש + תואר = שלילה: {ar:مش غالي} = "לא יקר".'
+- kind: speak_respond
+  questionAudio:
+    ar: عندَك فلوس؟ / عندِك فلوس؟
+    heTranslit: עִנְדַכּ פְלוּס? / עִנְדִכּ פְלוּס?
+    byGender:
+      m:
+        ar: عندَك فلوس؟
+        heTranslit: עִנְדַכּ פְלוּס?
+      f:
+        ar: عندِك فلوس؟
+        heTranslit: עִנְדִכּ פְלוּס?
+  expected:
+  - ar: آه، عندي عشرين شيكل
+    heTranslit: אַהּ, עִנְדִי עִשְׁרִין שֵיכֶּל
+  - ar: عندي عشرين شيكل
+    heTranslit: עִנְדִי עִשְׁרִין שֵיכֶּל
+  promptHe: שואלים אם יש לך כסף. {ענה|עני} שיש לך עשרים שקלים.
+- kind: tile_build
+  promptHe: כמה עולה הקפה?
+  answer:
+    ar: قدّيش القهوة؟
+    heTranslit: אַדֵּיש אִלְאַהְוֶה?
+  distractors:
+  - العصير
+  - غالي
+  - عندي
+- kind: say_he_to_ar
+  promptHe: לא יקר
+  target:
+    ar: مش غالي
+    heTranslit: מִש ע'ַאלִי
+- kind: tile_build
+  promptHe: המיץ שבעה שקלים
+  answer:
+    ar: العصير سبعة شيكل
+    heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל
+  distractors:
+  - القهوة
+  - ستّة
+  - عشرين
+- kind: say_he_to_ar
+  promptHe: אני רוצה קפה וקצת חלב
+  target:
+    ar: بدّي قهوة وشوي حليب
+    heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ חַלִיבּ
+- kind: listen_select
+  prompt:
+    ar: عندي تسعطعش شيكل
+    heTranslit: עִנְדִי תִסְעַטַעְש שֵיכֶּל
+  options:
+  - יש לי עשרים שקלים
+  - המיץ שבעה שקלים
+  - יש לי תשעה עשר שקלים
+  - הקפה חמישה שקלים
+  answer: 2
+- kind: say_he_to_ar
+  promptHe: הקפה חמישה שקלים
+  target:
+    ar: القهوة خمسة شيكل
+    heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל
+- kind: tile_build
+  promptHe: ובכמה המיץ?
+  answer:
+    ar: وقدّيش العصير؟
+    heTranslit: וּאַדֵּיש אִלְעַצִיר?
+  distractors:
+  - القهوة
+  - شيكل
+  - غالي
+  explainHe: 'ה-{ar:و} בתחילת {ar:وقدّيش} פירושה "ו": "ובכמה...?".'

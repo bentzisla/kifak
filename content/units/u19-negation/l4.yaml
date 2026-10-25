@@ -23,12 +23,6 @@ exercises:
   item: f.lissa_ma_X
 - kind: intro_card
   item: c.lissa_ma_ruht
-- kind: intro_card
-  item: c.lissa_ma_akalt
-- kind: intro_card
-  item: c.lissa_ma_ija
-- kind: intro_card
-  item: c.lissa_ma_nimt
 - kind: tip_card
   titleHe: עוד לא זה {ar:لسّا}
   bodyHe: |-
@@ -43,11 +37,34 @@ exercises:
     heTranslit: לִסַּא מַא אַכַלְת
   - ar: لسّا ما نمت
     heTranslit: לִסַּא מַא נִמְת
-- kind: say_he_to_ar
-  promptHe: האוטובוס לא בא
-  target:
-    ar: الباص ما إجا.
-    heTranslit: אִלְבַּאס מַא אִגַ'א.
+- kind: what_would_you_say
+  situationHe: שואלים אותך "ישנת?" ועוד לא ישנת. {ענה|עני} במילה אחת.
+  options:
+  - ar: نمت
+    heTranslit: נִמְת
+  - ar: لسّا
+    heTranslit: לִסַּא
+  - ar: مش
+    heTranslit: מִש
+  - ar: أكلت
+    heTranslit: אַכַלְת
+  answer: 1
+  explainHe: כשעונים במילה אחת, {ar:لسّا} פירושה "עוד לא".
+- kind: listen_select
+  prompt: c.lissa_ma_ruht
+  options:
+  - עוד לא אכלתי
+  - הלכתי
+  - עוד לא הלכתי
+  - לא הלכתי
+  answer: 2
+  explainHe: '{ar:لسّا ما رحت} = עוד לא הלכתי. בלי {ar:لسّا}, {ar:ما رحت} פירושו פשוט "לא הלכתי".'
+- kind: intro_card
+  item: c.lissa_ma_akalt
+- kind: intro_card
+  item: c.lissa_ma_ija
+- kind: intro_card
+  item: c.lissa_ma_nimt
 - kind: listen_select
   prompt: c.lissa_ma_akalt
   options:
@@ -56,27 +73,6 @@ exercises:
   - עוד לא אכלתי
   - לא אכלתי
   answer: 2
-- kind: listen_type
-  audio: *a1
-  answers:
-  - لسّا ما أكلت
-  - لسا ما أكلت
-- kind: tile_build
-  promptHe: אני עוד לא אכלתי
-  answer:
-    ar: أنا لسّا ما أكلت.
-    heTranslit: אַנַא לִסַּא מַא אַכַלְת.
-  alsoAccept:
-  - ar: لسّا ما أكلت.
-    heTranslit: לִסַּא מַא אַכַלְת.
-  - ar: ما أكلت لسّا.
-    heTranslit: מַא אַכַלְת לִסַּא.
-  - ar: أنا ما أكلت لسّا.
-    heTranslit: אַנַא מַא אַכַלְת לִסַּא.
-  distractors:
-  - نمت
-  - رحت
-  - شفت
 - kind: tile_build
   promptHe: האוטובוס עוד לא בא
   answer:
@@ -105,15 +101,32 @@ exercises:
   - أكلت
   - رحت
   - إجا
-- kind: listen_select
-  prompt: c.lissa_ma_ruht
-  options:
-  - עוד לא אכלתי
-  - הלכתי
-  - עוד לא הלכתי
-  - לא הלכתי
-  answer: 2
-  explainHe: '{ar:لسّا ما رحت} = עוד לא הלכתי. בלי {ar:لسّا}, {ar:ما رحت} פירושו פשוט "לא הלכתי".'
+- kind: say_he_to_ar
+  promptHe: האוטובוס לא בא
+  target:
+    ar: الباص ما إجا.
+    heTranslit: אִלְבַּאס מַא אִגַ'א.
+- kind: listen_type
+  audio: *a1
+  answers:
+  - لسّا ما أكلت
+  - لسا ما أكلت
+- kind: tile_build
+  promptHe: אני עוד לא אכלתי
+  answer:
+    ar: أنا لسّا ما أكلت.
+    heTranslit: אַנַא לִסַּא מַא אַכַלְת.
+  alsoAccept:
+  - ar: لسّا ما أكلت.
+    heTranslit: לִסַּא מַא אַכַלְת.
+  - ar: ما أكلت لسّا.
+    heTranslit: מַא אַכַלְת לִסַּא.
+  - ar: أنا ما أكلت لسّا.
+    heTranslit: אַנַא מַא אַכַלְת לִסַּא.
+  distractors:
+  - نمت
+  - رحت
+  - شفت
 - kind: speak_respond
   questionAudio:
     ar: أكلت؟ / أكلتي؟
@@ -139,16 +152,3 @@ exercises:
   alsoAccept:
   - ar: مش رح أروح على الشغل.
     heTranslit: מִש רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
-- kind: what_would_you_say
-  situationHe: שואלים אותך "ישנת?" ועוד לא ישנת. {ענה|עני} במילה אחת.
-  options:
-  - ar: نمت
-    heTranslit: נִמְת
-  - ar: لسّا
-    heTranslit: לִסַּא
-  - ar: مش
-    heTranslit: מִש
-  - ar: أكلت
-    heTranslit: אַכַלְת
-  answer: 1
-  explainHe: כשעונים במילה אחת, {ar:لسّا} פירושה "עוד לא".

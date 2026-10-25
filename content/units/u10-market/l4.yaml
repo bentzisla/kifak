@@ -27,14 +27,6 @@ exercises:
   item: c.ta3al
 - kind: intro_card
   item: c.istanna
-- kind: intro_card
-  item: w.tani
-- kind: intro_card
-  item: w.labane
-- kind: intro_card
-  item: w.filfil
-- kind: intro_card
-  item: w.mishmish
 - kind: grammar_tip
 - kind: tip_card
   titleHe: הציווי משתנה לגבר ולאישה
@@ -61,6 +53,29 @@ exercises:
   - تعال
   - تعالي
   answer: 0
+- kind: intro_card
+  item: w.tani
+- kind: intro_card
+  item: w.labane
+- kind: intro_card
+  item: w.filfil
+- kind: listen_select
+  prompt: w.tani
+  options:
+  - עוד
+  - אחר
+  - אחד
+  - גם
+  answer: 1
+  explainHe: '{ar:ثاني} = אחר (וגם "שני"). "עוד אחד" אומרים {ar:كمان واحد}.'
+- kind: listen_type
+  audio:
+    ar: في لبنة في الدكّان؟
+    heTranslit: פִי לַבַּנֶה פִי אִדֻּכַּאן?
+  answers:
+  - في لبنة في الدكّان؟
+- kind: intro_card
+  item: w.mishmish
 - kind: tile_build
   promptHe: "{אמור|אמרי} לכרים: בוא לכאן"
   answer:
@@ -70,12 +85,6 @@ exercises:
   - تعالي
   - استنّى
   - ثاني
-- kind: listen_type
-  audio:
-    ar: في لبنة في الدكّان؟
-    heTranslit: פִי לַבַּנֶה פִי אִדֻּכַּאן?
-  answers:
-    - في لبنة في الدكّان؟
 - kind: tile_build
   promptHe: הפלפל טעים. {תן|תני} לי פלפל
   answer:
@@ -94,15 +103,6 @@ exercises:
   - فلفل
   - لبنة
   - كيس
-- kind: listen_select
-  prompt: w.tani
-  options:
-  - עוד
-  - אחר
-  - אחד
-  - גם
-  answer: 1
-  explainHe: '{ar:ثاني} = אחר (וגם "שני"). "עוד אחד" אומרים {ar:كمان واحد}.'
 - kind: say_he_to_ar
   promptHe: אני {אוהב|אוהבת} לחם עם שמן
   target:

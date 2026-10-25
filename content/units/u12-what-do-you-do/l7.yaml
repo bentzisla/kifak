@@ -43,34 +43,6 @@ exercises:
     translitOverride: true
   - ar: سميرة طالبة في الجامعة
     heTranslit: סְמִירַה טַאלִבֶּה פִי אִלְגַ'אמְעַה
-- kind: listen_select
-  prompt: w.imti7aan
-  options:
-  - מבחן
-  - אוניברסיטה
-  - תלמיד
-  - חברה (עסק)
-  answer: 0
-- kind: tile_build
-  promptHe: יש לי מבחן מחר
-  answer:
-    ar: عندي امتحان بكرا
-    heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
-  alsoAccept:
-  - ar: بكرا عندي امتحان
-    heTranslit: בֻּכְּרַא עִנְדִי אִמְתִחַאן
-  distractors:
-  - جامعة
-  - شغل
-  - مبارح
-- kind: intro_card
-  item: w.wazeefe
-- kind: intro_card
-  item: w.lugha
-- kind: intro_card
-  item: c.bit3allam
-- kind: intro_card
-  item: c.ba3allem
 - kind: tip_card
   titleHe: "{ar:بتعلّم}, {ar:بدرس} ו-{ar:بعلّم}"
   bodyHe: |-
@@ -83,6 +55,20 @@ exercises:
   - ar: بعلّم إنجليزيّ
     heTranslit: בַּעַלֵּם אִנְגְּלִיזִי
     translitOverride: true
+- kind: listen_select
+  prompt: w.imti7aan
+  options:
+  - מבחן
+  - אוניברסיטה
+  - תלמיד
+  - חברה (עסק)
+  answer: 0
+- kind: intro_card
+  item: w.wazeefe
+- kind: intro_card
+  item: w.lugha
+- kind: intro_card
+  item: c.bit3allam
 - kind: match_pairs
   pairs:
   - ar:
@@ -112,6 +98,25 @@ exercises:
     heTranslit: בִּתְעַלַּם עַרַבִּי
   answers:
   - بتعلّم عربيّ
+- kind: intro_card
+  item: c.ba3allem
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני {מלמד|מלמדת} עברית"
+  target:
+    ar: بعلّم عبراني
+    heTranslit: בַּעַלֵּם עִבְּרַאנִי
+- kind: tile_build
+  promptHe: יש לי מבחן מחר
+  answer:
+    ar: عندي امتحان بكرا
+    heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
+  alsoAccept:
+  - ar: بكرا عندي امتحان
+    heTranslit: בֻּכְּרַא עִנְדִי אִמְתִחַאן
+  distractors:
+  - جامعة
+  - شغل
+  - مبارح
 - kind: dialogue
   lines:
   - speaker: samira
@@ -185,11 +190,6 @@ exercises:
   target:
     ar: عندي امتحان بكرا
     heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני {מלמד|מלמדת} עברית"
-  target:
-    ar: بعلّم عبراني
-    heTranslit: בַּעַלֵּם עִבְּרַאנִי
 - kind: say_he_to_ar
   promptHe: אני {לומד|לומדת} ערבית
   target:

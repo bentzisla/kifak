@@ -30,14 +30,6 @@ exercises:
   item: w.elsabt
 - kind: intro_card
   item: w.yomeen
-- kind: intro_card
-  item: w.sa3teen
-- kind: intro_card
-  item: g.clock
-- kind: intro_card
-  item: c.rah_aji
-- kind: intro_card
-  item: f.rah_aji_X
 - kind: grammar_tip
 - kind: tip_card
   titleHe: "{ar:رح أجي} היא משפט שלם"
@@ -55,18 +47,23 @@ exercises:
     heTranslit: סַאעְתֵין
   - ar: رح أجي بكرا
     heTranslit: רַח אַגִ'י בֻּכְּרַא
-- kind: fill_gap
-  meaningHe: השעה שתיים
-  explainHe: "בשעון אומרים {ar:ثنتين} (שתיים), ולא {ar:اثنين} כמו בספירה."
-  sentence:
-    ar: الساعة ثنتين
-    heTranslit: אִסַּאעַה תִנְתֵין
-  gapIndex: 1
-  options:
-  - ثنتين
+- kind: intro_card
+  item: w.sa3teen
+- kind: intro_card
+  item: g.clock
+- kind: intro_card
+  item: c.rah_aji
+- kind: tile_build
+  promptHe: שעתיים? לא, בשלוש
+  answer:
+    ar: ساعتين؟ لأ، الساعة ثلاثة
+    heTranslit: סַאעְתֵין? לַאא, אִסַּאעַה תַלַאתֶה
+  distractors:
+  - يومين
   - وحدة
-  - اثنين
-  answer: 0
+  - الجمعة
+- kind: intro_card
+  item: f.rah_aji_X
 - kind: tile_build
   promptHe: אני אבוא מחר
   answer:
@@ -79,21 +76,24 @@ exercises:
   - مبارح
   - اليوم
   - ساعتين
+- kind: fill_gap
+  meaningHe: השעה שתיים
+  explainHe: "בשעון אומרים {ar:ثنتين} (שתיים), ולא {ar:اثنين} כמו בספירה."
+  sentence:
+    ar: الساعة ثنتين
+    heTranslit: אִסַּאעַה תִנְתֵין
+  gapIndex: 1
+  options:
+  - ثنتين
+  - وحدة
+  - اثنين
+  answer: 0
 - kind: listen_type
   audio:
     ar: رح أجي يوم الجمعة
     heTranslit: רַח אַגִ'י יוֹם אִלְג'ֻמְעַה
   answers:
-    - رح أجي يوم الجمعة
-- kind: tile_build
-  promptHe: שעתיים? לא, בשלוש
-  answer:
-    ar: ساعتين؟ لأ، الساعة ثلاثة
-    heTranslit: סַאעְתֵין? לַאא, אִסַּאעַה תַלַאתֶה
-  distractors:
-  - يومين
-  - وحدة
-  - الجمعة
+  - رح أجي يوم الجمعة
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: אני אבוא בשלוש"
   target:
