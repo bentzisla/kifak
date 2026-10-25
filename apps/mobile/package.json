@@ -60,6 +60,7 @@
     "e2e:web": "node e2e/course.web.mjs && G=f node e2e/course.web.mjs",
     "e2e:challenge": "node e2e/challenge.web.mjs",
     "e2e:dialogue-skip": "node e2e/dialogue-skip.web.mjs",
+    "e2e:storage": "node e2e/storage.web.mjs",
     "e2e:testout": "node e2e/testout.web.mjs",
     "e2e:sync": "node e2e/sync.web.mjs"
   },

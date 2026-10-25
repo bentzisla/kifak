@@ -1,8 +1,4 @@
-/*
- * Test helper (not a test file): the parts of the DOM Storage API the web repo and the active-store pointer use. Keys
- * are enumerable like in a browser (`Object.keys(localStorage)`), so `resetAll` can find the keys it owns.
- * Stub it per test, so no test sees another's data: `vi.stubGlobal('localStorage', fakeLocalStorage())`.
- */
+/** The parts of the DOM Storage API the repo uses; keys are enumerable like in a browser (`Object.keys(localStorage)`). */
 export function fakeLocalStorage(): Storage {
   const data: Record<string, string> = {};
   const methods = {
