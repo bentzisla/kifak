@@ -26,13 +26,6 @@ items:
   text:
     ar: راح على ___ / راحت على ___
     heTranslit: רַאח עַלַא ___ / רַאחַת עַלַא ___
-    byGender:
-      m:
-        ar: راح على ___
-        heTranslit: רַאח עַלַא ___
-      f:
-        ar: راحت على ___
-        heTranslit: רַאחַת עַלַא ___
   he:
   - הלך ל־___ / הלכה ל־___
   pos: phrase
@@ -131,13 +124,6 @@ items:
   text:
     ar: إجا من ___ / إجت من ___
     heTranslit: אִגַ'א מִן ___ / אִגַ'ת מִן ___
-    byGender:
-      m:
-        ar: إجا من ___
-        heTranslit: אִגַ'א מִן ___
-      f:
-        ar: إجت من ___
-        heTranslit: אִגַ'ת מִן ___
   he:
   - בא מ־___ / באה מ־___
   pos: phrase

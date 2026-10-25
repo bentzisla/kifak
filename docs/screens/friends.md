@@ -17,7 +17,7 @@
 
 ## 2. Entry / Exit
 - **Route:** `/(tabs)/friends`, **הטאב הרביעי**. סדר הטאבים: למידה · תרגול · חברים · פרופיל (פרופיל נשאר אחרון כמו היום). בקוד: `Tabs.Screen name="friends"` עם `title: 'חברים'`, `tabBarIcon: icon('friends')`, `tabBarButtonTestID: 'tab-friends'`.
-- **Deep link:** `arabicduolingo://friends` (הסכמה מ-`app.json`).
+- **Deep link:** `kifak://friends` (הסכמה מ-`app.json`).
 - **יציאה:**
   - שורת חבר ← `/friend/[userId]` ([friend-profile.md](friend-profile.md)).
   - `IconButton` "הוספת חבר" (`friends-add`) בכותרת, ו-CTA במצב ריק ← `/friends/add` ([add-friend.md](add-friend.md)).

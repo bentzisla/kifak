@@ -93,7 +93,7 @@ const JWT = /\beyJ[\w-]*(?:\.[\w-]*){0,2}/g;
 const BEARER = /\bbearer\s+\S+/gi;
 /** `x?a=b`: the query string of a URL (anything after a `?` that follows a non-space character). */
 const QUERY = /([^\s?])\?[^\s#"')\]>]+/g;
-/** The code of an invite link (`/i/CODE`, `arabicduolingo://add/CODE`). */
+/** The code of an invite link (`/i/CODE`, `kifak://add/CODE`). */
 const INVITE_PATH = /(\/(?:i|add)\/)[^\s/?#)"'\]]+/gi;
 const HOME_UNIX = /(\/(?:Users|home)\/)[^/\s)"']+/g;
 const HOME_WINDOWS = /([A-Za-z]:\\Users\\)[^\\\s)"']+/gi;
@@ -222,7 +222,7 @@ function looksLikeId(segment: string): boolean {
  */
 export function scrubRoute(raw: string, max: number = CLIENT_ERROR_LIMITS.route): string {
   let path = raw.trim().slice(0, 500);
-  // https://host/x -> /x. A deep link (arabicduolingo://add/CODE) has no host: what follows `://` is already the path.
+  // https://host/x -> /x. A deep link (kifak://add/CODE) has no host: what follows `://` is already the path.
   path = path.replace(/^https?:\/\/[^/?#]*/i, "").replace(/^[A-Za-z][A-Za-z0-9+.-]*:\/\//, "");
   path = path.split(/[?#]/, 1)[0] ?? "";
   let afterInvite = false;

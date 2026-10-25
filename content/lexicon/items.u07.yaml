@@ -403,8 +403,7 @@ items:
           ar: متجوّزة
           heTranslit: מִתְג'ַוְּזֶה
     he:
-      - נשוי
-      - נשואה
+      - "{נשוי|נשואה}"
     pos: adj
     audio: []
     introducedIn: u07.l5
@@ -417,17 +416,9 @@ items:
     text:
       ar: كبير / كبيرة
       heTranslit: כְּבִיר / כְּבִירֶה
-      byGender:
-        m:
-          ar: كبير
-          heTranslit: כְּבִיר
-        f:
-          ar: كبيرة
-          heTranslit: כְּבִירֶה
     he:
-      - גדול
-      - גדולה
-      - מבוגר
+      - גדול / גדולה
+      - מבוגר / מבוגרת
     pos: adj
     audio: []
     introducedIn: u07.l5
@@ -440,16 +431,8 @@ items:
     text:
       ar: زغير / زغيرة
       heTranslit: זְע'ִיר / זְע'ִירֶה
-      byGender:
-        m:
-          ar: زغير
-          heTranslit: זְע'ִיר
-        f:
-          ar: زغيرة
-          heTranslit: זְע'ִירֶה
     he:
-      - קטן
-      - קטנה
+      - קטן / קטנה
     pos: adj
     msaContrast:
       ar: صغير

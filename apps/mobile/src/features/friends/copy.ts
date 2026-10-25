@@ -165,7 +165,7 @@ export const copy = {
     inviteShare: 'שיתוף קישור הזמנה', // addFriend.invite.share
     inviteCopy: 'העתקת הקישור', // addFriend.invite.copy
     inviteCopied: 'הקישור הועתק', // addFriend.invite.copied
-    inviteMessage: (url: string) => `בואו ללמוד ערבית מדוברת יחד! ${url}`, // addFriend.invite.message
+    inviteMessage: (url: string) => `בואו ללמוד ערבית מדוברת יחד בכיפכ! ${url}`, // addFriend.invite.message
     inviteOffline: 'יצירת הקישור הראשונה דורשת חיבור לאינטרנט.', // addFriend.invite.offline
     inviteError: 'לא הצלחנו ליצור קישור. {נסה|נסי} שוב.', // addFriend.invite.error
     // Rotating the link (F10): the old one stops working, people who already follow stay.

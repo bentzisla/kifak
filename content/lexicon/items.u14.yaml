@@ -201,8 +201,7 @@ items:
         ar: سكّري
         heTranslit: סַכְּרִי
   he:
-  - סגור
-  - סגרי
+  - "{סגור|סגרי}"
   pos: verb
   msaContrast:
     ar: أغلق
@@ -226,8 +225,7 @@ items:
         ar: افتحي
         heTranslit: אִפְתַּחִי
   he:
-  - פתח
-  - פתחי
+  - "{פתח|פתחי}"
   pos: verb
   audio: []
   introducedIn: u14.l2

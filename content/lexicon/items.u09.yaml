@@ -249,13 +249,6 @@ items:
   text:
     ar: زاكي / زاكية
     heTranslit: זַאכִּי / זַאכְיֶה
-    byGender:
-      m:
-        ar: زاكي
-        heTranslit: זַאכִּי
-      f:
-        ar: زاكية
-        heTranslit: זַאכְיֶה
   he:
   - טעים / טעימה
   pos: adj
@@ -274,13 +267,6 @@ items:
   text:
     ar: حلو / حلوة
     heTranslit: חִלוּ / חִלְוֶה
-    byGender:
-      m:
-        ar: حلو
-        heTranslit: חִלוּ
-      f:
-        ar: حلوة
-        heTranslit: חִלְוֶה
   he:
   - מתוק / מתוקה
   - יפה / יפה

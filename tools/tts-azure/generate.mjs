@@ -76,7 +76,7 @@ async function synth(row) {
           'Ocp-Apim-Subscription-Key': key,
           'Content-Type': 'application/ssml+xml',
           'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
-          'User-Agent': 'arabic-duolingo-tts-generate',
+          'User-Agent': 'kifak-tts-generate',
         },
         body: ssml(row.voice, row.ttsText),
       });

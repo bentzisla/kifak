@@ -312,16 +312,8 @@ items:
   text:
     ar: كان بيشتغل / كانت بتشتغل
     heTranslit: כַּאן בִּישְׁתְעֵ'ל / כַּאנַת בְּתִשְׁתְעֵ'ל
-    byGender:
-      m:
-        ar: كان بيشتغل
-        heTranslit: כַּאן בִּישְׁתְעֵ'ל
-      f:
-        ar: كانت بتشتغل
-        heTranslit: כַּאנַת בְּתִשְׁתְעֵ'ל
   he:
-  - הוא היה עובד
-  - היא הייתה עובדת
+  - הוא היה עובד / היא הייתה עובדת
   pos: phrase
   audio: []
   introducedIn: u22.l3
@@ -492,16 +484,8 @@ items:
   text:
     ar: كان عنده / كان عندها
     heTranslit: כַּאן עִנְדוֹ / כַּאן עִנְדְהַא
-    byGender:
-      m:
-        ar: كان عنده
-        heTranslit: כַּאן עִנְדוֹ
-      f:
-        ar: كان عندها
-        heTranslit: כַּאן עִנְדְהַא
   he:
-  - היה לו
-  - היה לה
+  - היה לו / היה לה
   pos: phrase
   audio: []
   introducedIn: u22.l5

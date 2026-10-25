@@ -10,7 +10,7 @@
 לאפשר חזרה חכמה של מה שכבר נלמד, בלחיצה אחת, ולהראות למשתמש מה מחכה לחזרה.
 
 ## 2. Entry / Exit
-- **כניסה:** טאב שני `/(tabs)/practice` (כותרת הטאב "תרגול"). Deep link: `arabicduolingo://practice`.
+- **כניסה:** טאב שני `/(tabs)/practice` (כותרת הטאב "תרגול"). Deep link: `kifak://practice`.
 - **יציאה:**
   - "להתחיל חזרה" / "תרגול נוסף" → `startReview()` בונה שיעור חזרה סינתטי בזיכרון ו-`router.push('/review')` (נגן שיעור, `src/app/review.tsx`). אין `/lesson/review?mode=review`. אם לא נבנה שיעור: "לא הצלחנו להכין חזרה כרגע." במסך.
   - כרטיס "המילים שלמדת" → `/words` ([words.md](words.md)).
