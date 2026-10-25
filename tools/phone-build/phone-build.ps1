@@ -5,7 +5,11 @@ one the current android/ folder was generated from; otherwise Gradle rebuilds in
 
 Usage (PowerShell, from anywhere):
   powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
-                 [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-Arch arm64-v8a]
+                 [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-Arch arm64-v8a]
+
+Before Gradle it runs `pnpm check` (content rules, content and packs build, typecheck, every test including the audio
+gate in tools/tts-eleven) and stops when it fails: nothing untested reaches the phone. -SkipChecks only builds the
+content, for a rebuild of a ref that already passed.
 
 versionCode = major*10000 + minor*100 + patch of app.json expo.version (1.9.5 -> 10905). The install is refused when the
 phone already has a higher versionCode; the app is never uninstalled (that wipes local progress).
@@ -18,7 +22,8 @@ param(
   [string]$JavaHome = 'C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot',
   [switch]$ForcePrebuild,
   [switch]$NoInstall,
-  [switch]$KeepDaemon
+  [switch]$KeepDaemon,
+  [switch]$SkipChecks
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
 # Renamed 2026-10-25 (was com.bentzisla.arabicduolingo, which stays installed as a separate app). Release builds are signed
@@ -72,14 +77,18 @@ Step 'checkout' {
 }
 
 Step 'install' {
-  $lockHash = (Get-FileHash (Join-Path $Worktree 'pnpm-lock.yaml')).Hash
+  # Settings in .npmrc and pnpm-workspace.yaml change node_modules too, so they count with the lockfile (OPS-21).
+  $lockHash = (@('pnpm-lock.yaml', '.npmrc', 'pnpm-workspace.yaml') | ForEach-Object {
+    $f = Join-Path $Worktree $_; if (Test-Path $f) { (Get-FileHash $f).Hash } }) -join ''
   if ((Test-Path $lockFile) -and ((Get-Content $lockFile) -eq $lockHash)) { Write-Host 'lockfile unchanged: skipped' }
   else { Run pnpm @('install', '--frozen-lockfile'); Set-Content $lockFile $lockHash }
 }
 
-Step 'content' {
-  Push-Location (Join-Path $Worktree 'tools\build-packs')
-  try { Run npx @('tsx', 'src/index.ts', '../../content', '../../generated/content') } finally { Pop-Location }
+if ($SkipChecks) {
+  Step 'content' { Run pnpm @('build-content') }
+} else {
+  # The release gate (audit OPS-01, AUD-07): build-content is one of its parts, so content and packs are built either way.
+  Step 'check' { Run pnpm @('check') }
 }
 
 $fingerprint = (node (Join-Path $Worktree 'tools\phone-build\fingerprint.mjs') $app)

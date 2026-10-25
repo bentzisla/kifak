@@ -221,7 +221,7 @@ pnpm --filter @app/api assemble       # -> backend/api/dist-public
 pnpm --filter @app/api dev            # runs assemble first, then wrangler dev on http://localhost:8787
 ```
 
-`dev` and `deploy` run `assemble` first, so after `export:web` or `build-content` just restart them. `test` runs `assemble --fixture` (the placeholder page plus a tiny set of fixture packs in `scripts/fixtures/packs`, nothing from the build), so the tests do not depend on what was built before and need no Expo export. Run tests with `pnpm test`, not bare `vitest`, so the assets dir exists.
+`dev` and `deploy` run `assemble` first (`deploy` runs the whole `pnpm check` before it, which also rebuilds the content and packs), so after `export:web` or `build-content` just restart them. `test` runs `assemble --fixture` (the placeholder page plus a tiny set of fixture packs in `scripts/fixtures/packs`, nothing from the build), so the tests do not depend on what was built before and need no Expo export. Run tests with `pnpm test`, not bare `vitest`, so the assets dir exists.
 
 What is served where (`wrangler.jsonc` keeps `not_found_handling: "single-page-application"` and `run_worker_first: ["/v1/*", "/i/*", "/account/*"]`):
 
@@ -262,7 +262,8 @@ The web app is served from the Worker's own URL (`https://arabic-api.<account>.w
 ```bash
 pnpm build-content && EXPO_OFFLINE=1 pnpm --filter @app/mobile export:web   # the web app and the packs
 pnpm --filter @app/api db:migrate:remote    # wrangler d1 migrations apply arabic --remote
-pnpm --filter @app/api run deploy           # assemble, then wrangler deploy (`run`: plain `pnpm deploy` is a pnpm built-in)
+pnpm --filter @app/api run deploy           # pnpm check, assemble, then wrangler deploy (`run`: plain `pnpm deploy` is a pnpm built-in)
+pnpm --filter @app/api run deploy:unchecked # the same without pnpm check, for a commit that already passed it
 ```
 
 To deploy from GitHub Actions on every push to `main`, add the repository secrets `CLOUDFLARE_API_TOKEN` (a token with Workers and D1 edit permission) and `CLOUDFLARE_ACCOUNT_ID`, then set the repository variable `CF_DEPLOY` to `1`. The `deploy-api` job in `.github/workflows/ci.yml` runs only after `check` and `e2e-web` pass and only when `CF_DEPLOY` is `1`. In order it installs, runs `pnpm build-content`, exports the web app (`EXPO_OFFLINE=1 pnpm --filter @app/mobile export:web`), assembles `dist-public`, applies the D1 migrations and runs `wrangler deploy`, so every deploy ships the API, the web app and the content packs together.

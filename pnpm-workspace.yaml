@@ -3,3 +3,7 @@ packages:
   - packages/*
   - tools/*
   - backend/*
+
+# The owner's PC runs a newer global pnpm that cannot switch to the pinned one (a pnpm-on-Windows bug). An env var
+# reaches only the outer call, not a script that calls pnpm again; this setting reaches both (audit OPS-02).
+managePackageManagerVersions: false

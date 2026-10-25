@@ -8,7 +8,8 @@
     "dev": "node scripts/assemble-public.mjs && wrangler dev",
     "test": "node scripts/assemble-public.mjs --fixture && vitest run",
     "typecheck": "tsc --noEmit",
-    "deploy": "node scripts/assemble-public.mjs && wrangler deploy",
+    "deploy": "pnpm -w check && node scripts/assemble-public.mjs && wrangler deploy",
+    "deploy:unchecked": "node scripts/assemble-public.mjs && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply arabic --local",
     "db:migrate:remote": "wrangler d1 migrations apply arabic --remote",
     "reports": "node scripts/reports.mjs"

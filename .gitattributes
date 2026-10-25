@@ -7,3 +7,6 @@
 *.jpeg binary
 *.ttf binary
 *.otf binary
+*.webp binary
+*.wav binary
+*.bin binary
