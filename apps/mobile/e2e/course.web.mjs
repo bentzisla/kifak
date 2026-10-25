@@ -6,6 +6,7 @@
 // without the flag is what challenge.web.mjs plays.
 import { chromium } from 'playwright';
 import { isNarration, playNarration, playStory } from './lib/story.mjs';
+import { checkpointLessonOf } from './lib/harness.mjs';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -25,7 +26,7 @@ const server = http.createServer((req, res) => {
 const base = `http://localhost:${server.address().port}/`;
 const shotsDir = process.env.SHOTS_DIR ? path.resolve(process.env.SHOTS_DIR) : path.resolve(here, '../e2e-shots'); fs.mkdirSync(shotsDir, { recursive: true });
 const course = JSON.parse(fs.readFileSync(path.resolve(here, '../../../generated/content/course.json'), 'utf8'));
-const checkpointLesson = (unit) => ({ id: 'checkpoint.' + unit.id, exercises: [{ kind: 'dialogue', lines: unit.checkpoint.turns }] });
+const checkpointLesson = checkpointLessonOf; // speak turns with a hintHe play as say lines (ADR 0021 §4)
 const G = process.env.G || 'm';
 const only = (process.env.E2E_UNITS || '').split(',').map((x) => x.trim()).filter(Boolean);
 const units = only.length ? course.units.filter((u) => only.includes(u.id)) : course.units;
