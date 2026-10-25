@@ -142,7 +142,7 @@ describe('a 429 from the sync endpoint', () => {
     expect(server.requests).toHaveLength(total);
   });
 
-  it('lets the learner\'s own "sync now" through while it waits, and goes on from there', async () => {
+  it.each(['manual', 'sign-out'] as const)('lets the learner\'s own request (%s) through while it waits, and goes on from there', async (reason) => {
     await playSessions(130);
     const server = accounts.server(U);
     server.rateLimit(2, 30_000);
@@ -150,7 +150,7 @@ describe('a 429 from the sync endpoint', () => {
     expect(server.requests).toHaveLength(3);
 
     server.newWindow();
-    const report = await store().syncNow('manual');
+    const report = await store().syncNow(reason); // 'sign-out': "remove from this device" must send first (DATA-02)
 
     expect(report).toMatchObject({ status: 'ok', complete: true, accepted: 30 });
     expect(store().unsyncedCount).toBe(0);

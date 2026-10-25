@@ -1,4 +1,4 @@
-import type { SyncReport } from '../sync';
+import { loadRejectedEvents, type SyncReport } from '../sync';
 import type { UserStats } from '@app/sync-protocol';
 import type { StateCreator } from 'zustand';
 
@@ -46,6 +46,11 @@ export type SyncSlice = {
   /** Events the server has not acknowledged yet; fresh after a sync and after `refreshUnsynced()`. */
   unsyncedCount: number;
   /**
+   * Events the server refused for good (a daily cap, an invalid event): they stay in this device's progress but never
+   * reach the account or another device. Counted with `unsyncedCount` (audit DATA-04: the sync card says so).
+   */
+  rejectedCount: number;
+  /**
    * The first sync after the learner signed in brought progress this device did not have (the account's other devices):
    * the screens say once that it was merged (`account.signIn.merged`), then call `clearAccountMerged()`.
    */
@@ -59,7 +64,7 @@ export type SyncSlice = {
   syncNow(reason?: SyncReason): Promise<SyncReport | undefined>;
   /** A sync in 2 s (a burst of sessions or settings becomes one request). Called after every recorded session and settings change. */
   scheduleSync(): void;
-  /** Re-counts `unsyncedCount` from the store. */
+  /** Re-counts `unsyncedCount` and `rejectedCount` from the store. */
   refreshUnsynced(): Promise<void>;
 
   /**
@@ -111,7 +116,7 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
     await activateStore(id);
     try {
       const patch = await loadStoreState(getRepo(), new Date());
-      set({ ...patch, initError: undefined, contentKeep: {}, unsyncedCount: 0, lastSyncStats: undefined });
+      set({ ...patch, initError: undefined, contentKeep: {}, unsyncedCount: 0, rejectedCount: 0, lastSyncStats: undefined });
     } catch (e) {
       await activateStore(previous).catch(() => undefined);
       throw e;
@@ -142,14 +147,16 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
     lastSyncStats: undefined,
     accountOwner: null,
     unsyncedCount: 0,
+    rejectedCount: 0,
     accountMerged: false,
 
     syncNow: (reason = 'manual') => syncNow(reason),
     scheduleSync: () => scheduleSync(),
 
     async refreshUnsynced() {
-      const n = (await getRepo().listEvents({ unsyncedOnly: true })).length;
-      set({ unsyncedCount: n });
+      const repo = getRepo();
+      const [n, rejected] = await Promise.all([repo.listEvents({ unsyncedOnly: true }).then((e) => e.length), loadRejectedEvents(repo)]);
+      set({ unsyncedCount: n, rejectedCount: rejected.length });
     },
 
     attachAccount: (userId, { newSession = false } = {}) =>

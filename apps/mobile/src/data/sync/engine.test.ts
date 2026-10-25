@@ -10,7 +10,7 @@ import { lexicon } from '../content';
 import { idN, session } from '../testing/eventLogContract';
 import { ensureBaseline } from '../persist';
 import type { ProgressRepo } from '../types';
-import { syncNow, type SyncInput } from './engine';
+import { SKIPPED_AT_KEY, syncNow, type SyncInput } from './engine';
 import { FakeServer } from '../testing/fakeServer';
 import { hasChanges, rebuildCaches, STALE_KEY } from './rebuild';
 import { loadRejectedEvents, MAX_REJECTED_KEPT, recordRejectedEvents, REJECTED_KEY } from './rejected';
@@ -409,6 +409,41 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       expect(report).toMatchObject({ status: 'ok', pulled: 2, skipped: 3, complete: true });
       expect((await A.repo.listEvents()).map((e) => e.id)).toEqual(events.map((e) => e.id));
       expect((await A.repo.getSyncState()).cursor).toBe('2');
+    });
+
+    it('an update pulls again what an older version skipped (DATA-03), once', async () => {
+      await appendAll(B.repo, plainEvents(4000, 2));
+      await B.sync(server);
+      server.injectIntoNextPull({ type: 'mystery', id: idN(8) });
+      expect(await A.sync(server, undefined, { appVersion: '1.0.0' })).toMatchObject({ skipped: 1 });
+      expect(await A.repo.getKv(SKIPPED_AT_KEY)).toBe('1.0.0');
+
+      await A.sync(server, undefined, { appVersion: '1.0.0' }); // the same app: the cursor stays
+      expect(server.requests.at(-1)!.cursor).toBe('2');
+
+      await A.sync(server, undefined, { appVersion: '1.0.1' }); // updated: one full pull
+      expect(server.requests.at(-1)!.cursor).toBeNull();
+      expect(await A.repo.getKv(SKIPPED_AT_KEY)).toBe('');
+      await A.sync(server, undefined, { appVersion: '1.0.2' });
+      expect(server.requests.at(-1)!.cursor).toBe('2');
+    });
+
+    it('drops an answer when the store was reset while the request was on the wire (DATA-01)', async () => {
+      await appendAll(B.repo, plainEvents(4000, 2));
+      await B.sync(server);
+      const resetting: SyncTransport = {
+        sync: async (req) => {
+          const answer = await server.sync(req);
+          await A.repo.resetAll(); // "reset progress" while the answer travels
+          return answer;
+        },
+      };
+
+      const report = await syncNow(input(A.repo, resetting));
+
+      expect(report.status).toBe('error');
+      expect(await A.repo.listEvents()).toEqual([]);
+      expect((await A.repo.getSyncState()).cursor).toBeNull(); // the next sync pulls the whole account
     });
 
     it('a lost answer is harmless: the events are pushed again, the server stores them once, nothing local changes', async () => {

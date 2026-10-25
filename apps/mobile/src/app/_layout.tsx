@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, I18nManager, Platform } from 'react-native';
 
-import { contentDownloadsEnabled, deviceTimeZone, onConnectionChange, onNetworkBack, setReportTransport, setReviewStepsEnabled, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
+import { appVersion, contentDownloadsEnabled, deviceTimeZone, onConnectionChange, onNetworkBack, setReportTransport, setReviewStepsEnabled, setSectionRefreshEnabled, setSyncTransport, useAppStore } from '@/data';
 import { accountAvailable, reportTransport, syncTransport, useAccountStore } from '@/features/account';
 import { InitError } from '@/features/boot/InitError';
 import { useNudgeFetching } from '@/features/friends/useNudges';
@@ -77,7 +77,7 @@ export default function RootLayout() {
   // for the network or shows anything: a build without accounts, or a guest, syncs nothing.
   useEffect(() => {
     if (!ready || !accountAvailable) return;
-    setSyncTransport(syncTransport);
+    setSyncTransport(syncTransport, appVersion);
     setReportTransport(reportTransport); // problem reports (ADR 0011) go through the same API client
     const appState = AppState.addEventListener('change', (state) => {
       if (state === 'active') void useAppStore.getState().syncNow('foreground');

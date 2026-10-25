@@ -72,7 +72,13 @@ const { useAccountStore, api } = createAccount({
   data: {
     attach: (userId, { newSession }) => useAppStore.getState().attachAccount(userId, { newSession }),
     flush: async () => {
-      await useAppStore.getState().syncNow('sign-out');
+      // A backlog can take more than one run (a run stops after 20 requests); the sign-out's deadline bounds the loop.
+      for (let run = 0; run < 5; run++) {
+        const report = await useAppStore.getState().syncNow('sign-out');
+        if (!report || report.complete || report.status !== 'ok') break;
+      }
+      await useAppStore.getState().refreshUnsynced();
+      return useAppStore.getState().unsyncedCount;
     },
     detach: (opts) => useAppStore.getState().detachAccount(opts),
     deleted: (opts) => useAppStore.getState().accountDeleted(opts),

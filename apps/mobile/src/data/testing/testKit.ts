@@ -76,7 +76,7 @@ export type Device = {
   /** A settings change: saves the prefs and appends the prefs event, in one transaction. */
   setPrefs(partial: Partial<UserPrefs>, now: Date): Promise<void>;
   /** One `syncNow` against `server`. */
-  sync(server: FakeServer, now?: Date, opts?: { maxPushPerRequest?: number; maxPushBytes?: number; maxRounds?: number }): Promise<SyncReport>;
+  sync(server: FakeServer, now?: Date, opts?: { maxPushPerRequest?: number; maxPushBytes?: number; maxRounds?: number; appVersion?: string }): Promise<SyncReport>;
 };
 
 /** `idBase` keeps the ids of two devices apart (event ids are 12 digits after the last dash). */

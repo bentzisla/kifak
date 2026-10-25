@@ -874,6 +874,30 @@ describe('reset progress', () => {
     expect(store().totalXp).toBe(15); // "it comes back with the next sync"
   });
 
+  it('with a sync on the wire drops its answer and pulls the whole account again (DATA-01)', async () => {
+    await signIn(U);
+    await playLesson(0, day1);
+    await afterDebounce();
+    const server = accounts.server(U);
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    let onWire!: () => void;
+    const wire = new Promise<void>((resolve) => (onWire = resolve));
+    setSyncTransport({ sync: async (req) => (onWire(), await gate, server.sync(req)) });
+    const inFlight = store().syncNow('manual');
+    await wire; // the request (old device id, head cursor) is sent; its answer has not come back
+
+    const reset = store().resetProgress();
+    setSyncTransport(accounts.transport);
+    release();
+    await Promise.all([inFlight, reset]);
+    await settle();
+
+    expect(server.requests.at(-1)!.cursor).toBeNull();
+    expect(store().totalXp).toBe(15);
+    expect(syncingAs()).toBe(U);
+  });
+
   it('as a guest leaves a guest store', async () => {
     await playLesson(0, day1);
     await store().resetProgress();
@@ -890,5 +914,15 @@ describe('the unsynced count', () => {
 
     await signIn(U);
     expect(store().unsyncedCount).toBe(0);
+  });
+
+  it('counts what the server refused for good, which stays on this device only (DATA-04)', async () => {
+    await getRepo().appendEvent(session(9, day1.toISOString(), { xp: 9999 }));
+    await signIn(U);
+    await store().refreshUnsynced();
+    expect(store()).toMatchObject({ unsyncedCount: 0, rejectedCount: 1 });
+
+    await store().resetProgress();
+    expect(store().rejectedCount).toBe(0);
   });
 });

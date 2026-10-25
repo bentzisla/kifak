@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { copy } from './copy';
-import { agoHe, pendingText, syncedText, syncLine } from './syncLine';
+import { agoHe, pendingText, rejectedText, syncedText, syncLine } from './syncLine';
 
 const NOW = Date.parse('2026-10-14T09:00:00.000Z');
 const ago = (ms: number) => new Date(NOW - ms).toISOString();
@@ -77,5 +77,13 @@ describe('pendingText', () => {
     expect(pendingText(Number.NaN)).toBeNull();
     expect(pendingText(1)).toBe('פעילות אחת ממתינה לסנכרון');
     expect(pendingText(2)).toBe('2 פעילויות ממתינות לסנכרון');
+  });
+});
+
+describe('rejectedText (DATA-04)', () => {
+  it('says nothing when the server refused nothing, and counts what it refused', () => {
+    expect(rejectedText(0)).toBeNull();
+    expect(rejectedText(1)).toBe(copy.sync.rejectedOne);
+    expect(rejectedText(3)).toBe(copy.sync.rejectedMany(3));
   });
 });

@@ -5,7 +5,7 @@ import { useAppStore } from '@/data';
 import { AppText, Button, Card, Icon, useNow, useTheme } from '@/ui';
 
 import { copy } from './copy';
-import { pendingText, syncLine } from './syncLine';
+import { pendingText, rejectedText, syncLine } from './syncLine';
 import { useOnline } from './useOnline';
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -23,6 +23,7 @@ export function SyncCard() {
   const status = useAppStore((s) => s.syncStatus);
   const lastSyncAt = useAppStore((s) => s.lastSyncAt);
   const unsynced = useAppStore((s) => s.unsyncedCount);
+  const rejected = useAppStore((s) => s.rejectedCount);
   const online = useOnline();
   const now = useNow(30_000);
   const [manual, setManual] = useState(false);
@@ -47,6 +48,7 @@ export function SyncCard() {
 
   const line = syncLine({ status, lastSyncAt, now, online, manualFailed });
   const pending = pendingText(unsynced);
+  const refused = rejectedText(rejected);
 
   return (
     <Card variant="flat" style={{ gap: theme.space.s2 }} testID="account-sync">
@@ -64,6 +66,11 @@ export function SyncCard() {
       {pending ? (
         <AppText variant="heSmall" color="textSecondary" testID="account-sync-pending">
           {pending}
+        </AppText>
+      ) : null}
+      {refused ? (
+        <AppText variant="heSmall" color="textSecondary" testID="account-sync-rejected">
+          {refused}
         </AppText>
       ) : null}
       {status === 'upgrade' ? null : (

@@ -37,6 +37,11 @@ export type AccountState = {
   justSignedIn: boolean;
   /** The account was deleted on another device: the app is a guest again, with this device's progress. */
   deletedElsewhere: boolean;
+  /**
+   * "Remove from this device" could not send everything first (offline, slow, a server pause): the progress was kept on
+   * this device as guest progress instead of being lost (audit DATA-02). A one-time note says so.
+   */
+  keptOnSignOut: boolean;
 
   /** Loads the saved session (no network), consumes a web sign-in handoff, refreshes the profile in the background. */
   init(): Promise<void>;
@@ -45,7 +50,8 @@ export type AccountState = {
   /**
    * Signs out: ends the session on the server (best effort), forgets the tokens and the cached profile. The progress
    * stays on this device and the learner keeps playing, unless `removeLocal`: then what has not been sent yet is sent
-   * first (best effort, a few seconds at most) and the device's progress is removed.
+   * first (a few seconds at most) and the device's progress is removed, but only when nothing is left unsent; otherwise
+   * it is kept, and `keptOnSignOut` is set.
    */
   signOut(opts?: { removeLocal?: boolean }): Promise<void>;
   /**
@@ -58,6 +64,7 @@ export type AccountState = {
   /** The screens call these once they have shown the one-time notes. */
   clearJustSignedIn(): void;
   clearDeletedElsewhere(): void;
+  clearKeptOnSignOut(): void;
 };
 
 export type AccountDeps = {
@@ -83,8 +90,11 @@ export type AccountDataHooks = {
    * `newSession`: the learner has just signed in, as opposed to an app start with the saved session.
    */
   attach(userId: string, opts: { newSession: boolean }): Promise<void>;
-  /** Best effort, while the tokens still work: send what is not sent yet. The caller does not wait for it for long. Never rejects. */
-  flush(): Promise<void>;
+  /**
+   * While the tokens still work: send what is not sent yet, and say how many events are still unsent afterwards (0 = all
+   * of it reached the account). The caller does not wait for it for long. Never rejects.
+   */
+  flush(): Promise<number>;
   /** Signed out: stop syncing; `removeLocal` also removes the progress from this device. */
   detach(opts: { removeLocal: boolean }): Promise<void>;
   /** The account was deleted: stop syncing; the progress stays as guest progress unless `removeLocal`. */
@@ -126,12 +136,13 @@ export function createAccount(deps: AccountDeps) {
   });
 
   /** Runs a hook of the data layer; its failure is the data layer's problem, never the account's (and never logged with details: they are personal). */
-  const dataCall = async (what: string, run: (data: AccountDataHooks) => Promise<void> | void): Promise<void> => {
-    if (!deps.data) return;
+  const dataCall = async <T>(what: string, run: (data: AccountDataHooks) => Promise<T> | T): Promise<T | undefined> => {
+    if (!deps.data) return undefined;
     try {
-      await run(deps.data);
+      return await run(deps.data);
     } catch {
       console.warn(`[account] the local progress could not follow: ${what}`);
+      return undefined;
     }
   };
 
@@ -152,6 +163,7 @@ export function createAccount(deps: AccountDeps) {
       initialized: false,
       justSignedIn: false,
       deletedElsewhere: false,
+      keptOnSignOut: false,
 
       init() {
         initPromise ??= (async () => {
@@ -215,10 +227,16 @@ export function createAccount(deps: AccountDeps) {
         try {
           // Progress that is about to be removed from this device is sent first, while the session still works (the
           // modal warned about what is left when this cannot finish: offline, or slow).
-          if (removeLocal) {
+          let kept = false;
+          if (removeLocal && deps.data) {
             const flushing = sleep(SIGN_OUT_DEADLINE_MS);
-            await Promise.race([dataCall('flush', (d) => d.flush()), flushing.promise]);
+            const left = await Promise.race([dataCall('flush', (d) => d.flush()), flushing.promise.then(() => undefined)]);
             flushing.cancel();
+            // Unsent (or unknown: the flush failed or ran out of time) progress is not removed: it would be lost for good.
+            if (left !== 0) {
+              removeLocal = false;
+              kept = true;
+            }
           }
           // Ends the session on the server so a copied refresh token stops working, but never holds the learner up
           // for long: offline or slow, the device forgets the session anyway.
@@ -227,7 +245,7 @@ export function createAccount(deps: AccountDeps) {
           deadline.cancel();
           await forgetEverything();
           await dataCall('sign-out', (d) => d.detach({ removeLocal }));
-          set({ status: 'signed-out', user: null, justSignedIn: false });
+          set({ status: 'signed-out', user: null, justSignedIn: false, keptOnSignOut: kept });
         } finally {
           signingOut = false;
         }
@@ -308,6 +326,9 @@ export function createAccount(deps: AccountDeps) {
       },
       clearDeletedElsewhere() {
         if (get().deletedElsewhere) set({ deletedElsewhere: false });
+      },
+      clearKeptOnSignOut() {
+        if (get().keptOnSignOut) set({ keptOnSignOut: false });
       },
     };
   });

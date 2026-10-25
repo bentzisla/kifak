@@ -54,7 +54,18 @@ export type SyncInput = {
   maxPushBytes?: number;
   /** Requests per call. Default 20. */
   maxRounds?: number;
+  /**
+   * The app's version. When a pull skipped events this version could not read, it is remembered (`SKIPPED_AT_KEY`), and
+   * the first sync of another version pulls everything again, so an update gets back what the older app dropped.
+   */
+  appVersion?: string;
 };
+
+/** kv: the app version under which pulled events were skipped (DATA-03). Cleared by the full re-pull of a newer version. */
+export const SKIPPED_AT_KEY = 'sync_skipped_at_version';
+
+/** The store was reset or renewed while a request was on the wire: its answer belongs to the old log (DATA-01). */
+export const STORE_CHANGED = 'the store changed while the request was on the wire; nothing applied';
 
 export type SyncReport = {
   /** `ok`, or why the run stopped early. Whatever earlier rounds applied stays applied. */
@@ -67,7 +78,10 @@ export type SyncReport = {
   rejected: number;
   /** Events the server sent that this device did not have yet (appended to the log). */
   pulled: number;
-  /** Pulled events the protocol schema did not accept: skipped, the cursor still moves past them. */
+  /**
+   * Pulled events the protocol schema did not accept: skipped, the cursor still moves past them. A newer app version
+   * pulls them again (`SyncInput.appVersion`).
+   */
   skipped: number;
   /** Nothing is left to push and the server has nothing more to send. False after an early stop or `maxRounds`. */
   complete: boolean;
@@ -127,6 +141,15 @@ async function run(input: SyncInput): Promise<SyncReport> {
   const report: SyncReport = { status: 'ok', rounds: 0, accepted: 0, rejected: 0, pulled: 0, skipped: 0, complete: false, rebuilt: null, changed: false };
 
   try {
+    // An earlier version skipped events it could not read: this one starts over from the first event (set union makes
+    // the full pull safe; it costs one pull of the whole account).
+    const skippedAt = await repo.getKv(SKIPPED_AT_KEY);
+    if (skippedAt !== null && input.appVersion !== undefined && skippedAt !== '' && skippedAt !== input.appVersion) {
+      await repo.transaction(async () => {
+        await repo.setSyncState({ cursor: null });
+        await repo.setKv(SKIPPED_AT_KEY, '');
+      });
+    }
     for (let round = 0; round < maxRounds; round++) {
       const { deviceId, cursor } = await repo.getSyncState();
       const push = await nextBatch(repo, maxEvents, maxBytes);
@@ -159,7 +182,12 @@ async function run(input: SyncInput): Promise<SyncReport> {
         else report.skipped += 1;
       }
 
+      const skippedNow = answer.pull.length - pulled.length;
       const appended = await repo.transaction(async () => {
+        // The request was built from this device id and cursor. A reset (or a renewed device) in the meantime means
+        // this answer is for a log that is gone: applying its cursor would make the device skip the account's history.
+        const current = await repo.getSyncState();
+        if (current.deviceId !== deviceId || current.cursor !== cursor) throw new Error(STORE_CHANGED);
         const added = await repo.appendEvents(pulled);
         // Everything the server holds is synced: what it accepted or rejected, and what it sent (this includes our own
         // events from an earlier request whose answer got lost, which are still unsynced here).
@@ -167,6 +195,7 @@ async function run(input: SyncInput): Promise<SyncReport> {
         await recordRejectedEvents(repo, rejected, now);
         // Events this device did not have: the caches no longer match the log (set here, so a crash cannot lose it).
         if (added > 0) await repo.setKv(STALE_KEY, '1');
+        if (skippedNow > 0 && input.appVersion !== undefined) await repo.setKv(SKIPPED_AT_KEY, input.appVersion);
         await repo.setSyncState({ cursor: answer.cursor, lastSyncAt: now.toISOString() });
         return added;
       });

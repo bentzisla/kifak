@@ -32,7 +32,7 @@ import { outcomeOf, type SessionOutcome } from './outcome';
 import { catchUpGateState } from './catchUp';
 import { sectionRefreshState } from './refresh';
 import { reviewStepState } from './reviewStep';
-import { syncingAs } from './syncRuntime';
+import { startSyncing, stopSyncing, syncingAs } from './syncRuntime';
 import type { AppState } from './types';
 
 export type RecordCheckpointInput = {
@@ -261,12 +261,15 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
 
   async resetProgress() {
     const r = getRepo();
+    // A sync on the wire would write the account's head cursor into the reset store, and the device would never pull
+    // its history again (audit DATA-01): stop it first, like a sign-out, and start again once the store is clean.
+    const owner = syncingAs();
+    if (owner !== null) await stopSyncing();
     await r.resetAll();
     // The learner's own recordings go with the progress (ADR 0016 §4).
     await clearVoiceRecordings(activeStoreId());
     // `resetAll` also forgot who owns the store. A learner who is signed in stays the owner (the progress is in their
     // account and comes back with the next sync); a guest store, or one whose session expired, is a guest store again.
-    const owner = syncingAs();
     if (owner !== null) await setAccountOwner(r, owner);
     resetContentSync();
     set({
@@ -274,6 +277,7 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       lastSyncAt: null,
       lastSyncStats: undefined,
       unsyncedCount: 0,
+      rejectedCount: 0,
       removedUnits: [],
       downloadOnCellular: false,
       contentKeep: {},
@@ -307,5 +311,9 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       cardFeedback: [],
     });
     publishStatus();
+    if (owner !== null) {
+      startSyncing(owner);
+      void get().syncNow('manual');
+    }
   },
 });

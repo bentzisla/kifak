@@ -59,6 +59,8 @@ export const copy = {
     upgrade: 'כדי להמשיך לסנכרן צריך לעדכן את האפליקציה.',
     pendingOne: 'פעילות אחת ממתינה לסנכרון', // account.sync.pending.one
     pendingMany: (n: number) => `${n} פעילויות ממתינות לסנכרון`, // account.sync.pending.other
+    rejectedOne: 'פעילות אחת לא נשמרה בחשבון (למשל מעבר למגבלה היומית). היא שמורה רק במכשיר הזה.',
+    rejectedMany: (n: number) => `${n} פעילויות לא נשמרו בחשבון (למשל מעבר למגבלה היומית). הן שמורות רק במכשיר הזה.`,
   },
   signOut: {
     cta: 'התנתקות',
@@ -116,6 +118,7 @@ export const copy = {
     cancelledA11y: 'ההתחברות בוטלה',
     retry: '{נסה|נסי} שוב',
   },
+  keptOnSignOut: 'חלק מההתקדמות עוד לא הגיע לחשבון, ולכן היא נשארה במכשיר הזה ולא נמחקה. {התחבר|התחברי} שוב כשיש אינטרנט כדי לשמור אותה בחשבון.', // account.signOut.kept (audit DATA-02)
   deletedElsewhere: 'החשבון נמחק. ההתקדמות נשארה במכשיר הזה, ואפשר להמשיך {כאורח|כאורחת}.', // account.deletedElsewhere
   // Changing the display name (PATCH /v1/me): what each answer says. 400 `invalid_name` is a name with no letter or digit in it.
   nameError: {

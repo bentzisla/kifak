@@ -176,6 +176,7 @@
 | **מחובר** | 3.3. |
 | **התחברות פגה** (`status = 'expired'`: ה-refresh נכשל או נשלל) | האפליקציה ממשיכה לעבוד: כל ההתקדמות נכתבת למסד המקומי של החשבון ומסתנכרנת אחרי התחברות מחדש. ב-`AccountCard` ובראש `/account`: `Card soft` עם `Icon info` ו-`account.expired.*` + `GoogleSignInButton`. טאב חברים מציג את מצב ה"מנותק". |
 | **החשבון נמחק ממכשיר אחר** (`GET /v1/me` או refresh מחזיר `account_deleted`) | הטוקנים נמחקים והאפליקציה עוברת למצב אורח עם ההתקדמות שבמכשיר (`deletedElsewhere` נקבע ב-`useAccountStore`). `AccountNotice` (`InfoCard` `account-notice`, אייקון `info`) מציג `account.deletedElsewhere` פעם אחת, במסך שבפוקוס (Learn או `/account`), ומנקה את הדגל; הוא קודם להודעת המיזוג. התחברות חדשה מנקה דגל שלא הוצג. |
+| **"הסרה מהמכשיר" לא הצליחה לשלוח הכול** (בהתנתקות עם הסרה, אחרי ניסיון השליחה עוד יש אירועים שלא הגיעו לחשבון, או שהניסיון לא הסתיים בזמן; audit DATA-02) | ההתקדמות **לא** נמחקת: ההתנתקות נגמרת כמו "להשאיר", ו-`keptOnSignOut` נקבע ב-`useAccountStore`. `AccountNotice` (`InfoCard` `account-notice`, אייקון `info`) מציג `account.signOut.kept` פעם אחת ומנקה את הדגל (`clearKeptOnSignOut()`). |
 | **אופליין** (`useOnline()` שקר, §8) | מנותק: מעל הכפתור שורת `account.error.network.body` ב-`textSecondary` (לא שגיאה אדומה). הכפתור **נשאר פעיל**, ולחיצה עליו מציגה מיד את כרטיס "אין חיבור לאינטרנט" בלי לפתוח את חלון Google. מחובר: הכול מוצג מהמטמון; "סנכרון עכשיו" `disabled` עם `account.sync.offline`; התנתקות זמינה (§3.6 מזהירה אם יש פעילויות לא מסונכרנות); מחיקה: שלב 2 `disabled` עם `account.delete.offline`. |
 | **שגיאה: ההתחברות בוטלה** | חזרה שקטה למצב מנותק. **בלי הודעה** (המשתמש בחר לבטל); מוכרז לקורא מסך בלבד (`account.error.cancelled.a11y`). |
 | **שגיאה: רשת** | `Card soft` + `Icon info`: `account.error.network.*` + `Button secondary sm` "נסו שוב". הלמידה לא נחסמת. |
@@ -236,6 +237,7 @@
 | `account.sync.failed` | לא הצלחנו לסנכרן עכשיו. ננסה שוב אוטומטית. |
 | `account.sync.pending.one` | פעילות אחת ממתינה לסנכרון |
 | `account.sync.pending.other` | {n} פעילויות ממתינות לסנכרון |
+| `account.sync.rejected.one` / `.other` | פעילות אחת / {n} פעילויות לא נשמרו בחשבון (למשל מעבר למגבלה היומית). היא שמורה / הן שמורות רק במכשיר הזה. (השרת דחה אותן לתמיד, `rejectedCount`; audit DATA-04) |
 | `account.signOut.cta` | התנתקות |
 | `account.signOut.title` | להתנתק? |
 | `account.signOut.body` | ההתקדמות נשמרת בחשבון, ותחזרו אליה כשתתחברו שוב. |
@@ -283,6 +285,7 @@
 | `account.error.cancelled.a11y` | ההתחברות בוטלה |
 | `account.error.retry` | נסו שוב |
 | `account.error.unverified` | כתובת האימייל בחשבון Google הזה לא מאומתת. אמתו אותה ב-Google ונסו שוב. |
+| `account.signOut.kept` | חלק מההתקדמות עוד לא הגיע לחשבון, ולכן היא נשארה במכשיר הזה ולא נמחקה. התחבר/י שוב כשיש אינטרנט כדי לשמור אותה בחשבון. |
 | `account.deletedElsewhere` | החשבון נמחק. ההתקדמות נשארה במכשיר הזה, ואפשר להמשיך כאורחים. |
 | `account.signIn.merged` | מצאנו התקדמות בחשבון ואיחדנו אותה עם המכשיר הזה. |
 | `common.ago.now` | עכשיו |
@@ -306,7 +309,7 @@
 - ניגודיות: `textSecondary`/`textTertiary` על `surface` ועל `bg` לפי 03 §2.4. טקסט שורת המחיקה הוא `error` על `bg`: 7.5:1 ב-dark (03 §2.4) ובבהיר כ-5.2:1 (חישוב מ-5.43 של `textInverse` על `error`; לאמת ב-PR). שניהם מעל 4.5.
 
 ## 8. Data
-- **Store `useAccountStore`** (`features/account/store.ts`, zustand): `status: 'unavailable' | 'signed-out' | 'signing-in' | 'signed-in' | 'expired'`, `user` (`PublicUser`: id, displayName, handle, avatarUrl, email מ-`GET /v1/me`), `initialized`, `justSignedIn`, `deletedElsewhere`. Actions: `init()`, `signInWithIdToken(idToken)` ← `{ ok } | { reason: 'network' | 'server' | 'google' | 'unverified' }`, `signOut({ removeLocal })`, `deleteAccount({ removeLocal })` ← `'ok' | 'network' | 'server' | 'unknown' | 'expired'`, `updateDisplayName(name)`, `refreshMe()`. הסנכרון והמצב המקומי חיים ב-`useAppStore` (`syncStatus`, `lastSyncAt`, `unsyncedCount`, `accountMerged` + `clearAccountMerged()`, `syncNow('manual')`).
+- **Store `useAccountStore`** (`features/account/store.ts`, zustand): `status: 'unavailable' | 'signed-out' | 'signing-in' | 'signed-in' | 'expired'`, `user` (`PublicUser`: id, displayName, handle, avatarUrl, email מ-`GET /v1/me`), `initialized`, `justSignedIn`, `deletedElsewhere`, `keptOnSignOut`. Actions: `init()`, `signInWithIdToken(idToken)` ← `{ ok } | { reason: 'network' | 'server' | 'google' | 'unverified' }`, `signOut({ removeLocal })`, `deleteAccount({ removeLocal })` ← `'ok' | 'network' | 'server' | 'unknown' | 'expired'`, `updateDisplayName(name)`, `refreshMe()`. הסנכרון והמצב המקומי חיים ב-`useAppStore` (`syncStatus`, `lastSyncAt`, `unsyncedCount`, `rejectedCount`, `accountMerged` + `clearAccountMerged()`, `syncNow('manual')`).
 - **Endpoints (קיימים ב-`backend/api/src/routes/`):**
 
 | Endpoint | שימוש במסך |

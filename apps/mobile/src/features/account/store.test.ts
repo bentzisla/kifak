@@ -374,7 +374,7 @@ describe('updateDisplayName', () => {
 });
 
 /** The data layer as a recording fake: what the account store tells it, in order, with what the session looked like at that moment. */
-function recordingData(opts: { failAttach?: boolean; slowFlush?: boolean } = {}) {
+function recordingData(opts: { failAttach?: boolean; slowFlush?: boolean; unsentAfterFlush?: number } = {}) {
   const log: string[] = [];
   const data: AccountDataHooks = {
     attach: async (userId, { newSession }) => {
@@ -383,7 +383,7 @@ function recordingData(opts: { failAttach?: boolean; slowFlush?: boolean } = {})
     },
     flush: () => {
       log.push('flush');
-      return opts.slowFlush ? new Promise<void>(() => undefined) : Promise.resolve();
+      return opts.slowFlush ? new Promise<number>(() => undefined) : Promise.resolve(opts.unsentAfterFlush ?? 0);
     },
     detach: async ({ removeLocal }) => void log.push(`detach:${removeLocal ? 'remove' : 'keep'}`),
     deleted: async ({ removeLocal }) => void log.push(`deleted:${removeLocal ? 'remove' : 'keep'}`),
@@ -454,11 +454,12 @@ describe('the local progress follows the account', () => {
     await t.state().signOut({ removeLocal: true });
 
     expect(log).toEqual(['flush', 'detach:remove']);
+    expect(t.state().keptOnSignOut).toBe(false);
     expect(t.server.calls.findIndex((c) => c.path === '/v1/auth/logout')).toBeGreaterThanOrEqual(0);
     expect(t.state().status).toBe('signed-out');
   });
 
-  it('a flush that never ends does not hold the sign-out up for more than a few seconds, and the progress is removed anyway', async () => {
+  it('a flush that never ends does not hold the sign-out up for more than a few seconds, and the progress is kept (DATA-02)', async () => {
     vi.useFakeTimers();
     const { data, log } = recordingData({ slowFlush: true });
     const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
@@ -470,8 +471,22 @@ describe('the local progress follows the account', () => {
     await out;
     vi.useRealTimers();
 
-    expect(log).toEqual(['flush', 'detach:remove']);
-    expect(t.state().status).toBe('signed-out');
+    expect(log).toEqual(['flush', 'detach:keep']);
+    expect(t.state()).toMatchObject({ status: 'signed-out', keptOnSignOut: true });
+  });
+
+  it('progress that could not be sent is kept on the device, not removed, and a note says so (DATA-02)', async () => {
+    const { data, log } = recordingData({ unsentAfterFlush: 2 });
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
+    await t.state().init();
+    log.length = 0;
+
+    await t.state().signOut({ removeLocal: true });
+
+    expect(log).toEqual(['flush', 'detach:keep']);
+    expect(t.state()).toMatchObject({ status: 'signed-out', keptOnSignOut: true });
+    t.state().clearKeptOnSignOut();
+    expect(t.state().keptOnSignOut).toBe(false);
   });
 
   it('a data layer that fails to remove the progress still signs the learner out', async () => {

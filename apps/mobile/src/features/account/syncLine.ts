@@ -59,6 +59,12 @@ export function syncLine({ status, lastSyncAt, now, online, manualFailed }: Sync
 }
 
 /** "2 activities are waiting to sync", or null when nothing is. */
+/** Events the server refused for good (audit DATA-04): they are only on this device. */
+export function rejectedText(count: number): string | null {
+  if (!Number.isFinite(count) || count <= 0) return null;
+  return count === 1 ? copy.sync.rejectedOne : copy.sync.rejectedMany(count);
+}
+
 export function pendingText(count: number): string | null {
   if (!Number.isFinite(count) || count <= 0) return null;
   return count === 1 ? copy.sync.pendingOne : copy.sync.pendingMany(count);

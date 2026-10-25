@@ -65,6 +65,8 @@ type Running = Promise<SyncReport | undefined>;
 
 const runtime = {
   transport: null as SyncTransport | null,
+  /** The app's version, injected with the transport (expo-constants is not imported here): see SyncInput.appVersion. */
+  appVersion: undefined as string | undefined,
   user: null as string | null,
   generation: 0,
   /** Rejects the in-flight requests of every running sync when the generation changes. */
@@ -88,6 +90,7 @@ export function resetSyncRuntime(): void {
   if (runtime.retryTimer !== undefined) clearTimeout(runtime.retryTimer);
   Object.assign(runtime, {
     transport: null,
+    appVersion: undefined,
     user: null,
     generation: 0,
     running: null,
@@ -102,9 +105,13 @@ export function resetSyncRuntime(): void {
   runtime.cancelers.clear();
 }
 
-/** The app's HTTP client for POST /v1/sync, or null to remove it. Injected so `src/data` never imports features/account. */
-export function setSyncTransport(transport: SyncTransport | null): void {
+/**
+ * The app's HTTP client for POST /v1/sync, or null to remove it. Injected so `src/data` never imports features/account.
+ * `appVersion` lets a newer app pull again what an older one could not read (DATA-03).
+ */
+export function setSyncTransport(transport: SyncTransport | null, appVersion?: string): void {
   runtime.transport = transport;
+  if (appVersion !== undefined) runtime.appVersion = appVersion;
   if (transport === null && runtime.user !== null) void cancelAndSettle().then(() => store().set({ syncStatus: 'off' }));
 }
 
@@ -224,7 +231,7 @@ async function syncOnce(): Promise<SyncReport | undefined> {
   try {
     set({ syncStatus: 'syncing' });
     const clientStats = await loadClientStats(repo, get().steps, today(now), plannedSections());
-    const report = await runSync({ repo, transport: wire.transport, now, lexicon, clientStats });
+    const report = await runSync({ repo, transport: wire.transport, now, lexicon, clientStats, appVersion: runtime.appVersion });
     if (!stillOurs()) return report; // signed out, or another account: whatever happened is not for this store's numbers
     if (report.status === 'upgrade_required') runtime.tooOld = true;
     if (report.status === 'rate_limited') scheduleRetry(report.retryAfterMs);
@@ -260,9 +267,11 @@ async function syncOnce(): Promise<SyncReport | undefined> {
  */
 export function syncNow(reason: SyncReason): Running {
   if (!canSync()) return Promise.resolve(undefined);
-  // The server just said "not yet" (429): only the scheduled continuation and a learner's own request go through; the
-  // rest would be refused again, and the continuation already covers what they wanted to send.
-  if (reason !== 'retry' && reason !== 'manual' && Date.now() < runtime.blockedUntil) return Promise.resolve(undefined);
+  // The server just said "not yet" (429): only the scheduled continuation and a learner's own request go through (a
+  // sign-out that removes the progress is one: it must try to send it, DATA-02); the rest would be refused again, and
+  // the continuation already covers what they wanted to send.
+  const learnerAsked = reason === 'manual' || reason === 'sign-out';
+  if (reason !== 'retry' && !learnerAsked && Date.now() < runtime.blockedUntil) return Promise.resolve(undefined);
   if (reason === 'foreground') {
     const at = Date.now();
     if (runtime.lastForegroundAt !== undefined && at - runtime.lastForegroundAt < FOREGROUND_MIN_GAP_MS) return Promise.resolve(undefined);
