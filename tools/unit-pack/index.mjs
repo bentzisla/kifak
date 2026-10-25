@@ -90,6 +90,8 @@ function importPack() {
     ...(u.cultureCards ? { cultureCards: u.cultureCards } : {}),
     lessons: lessons.map((l) => l.id),
     ...(u.checkpoint ? { checkpoint: u.checkpoint } : {}),
+    // ADR 0015 §1a: from u27 each character has its own voice (`char:<id>` clip keys).
+    ...(u.characterVoices === true ? { characterVoices: true } : {}),
   };
   const lessonDocs = lessons.map((l) => ({
     id: `${uid}.${l.id}`,

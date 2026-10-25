@@ -28,6 +28,7 @@ characters:  # optional: only if you need a speaker not in content/characters.ya
 | `goalHe` | yes | "אחרי היחידה {תוכל\|תוכלי} …", one sentence |
 | `canDoHe` | no | 3-5 concrete things the learner can say, each with a short Arabic example |
 | `frames` | no | defaults to all `vocab` items with `kind: frame` |
+| `characterVoices` | from u27 | `true`: each character has its own voice (ADR 0015 §1a); its speakers must be in `tools/tts-eleven/voices.json` |
 | `grammarTip` | no | `{titleHe, bodyHe, examples[]}`, body ≤ 40 words (see §6) |
 | `cultureCards` | no | `[{titleHe, bodyHe}]`, 0-2 |
 | `checkpoint` | no | `{promptHe, turns[], rubricHe[]}`; turns are dialogue lines (§5 `dialogue`) |
@@ -148,10 +149,11 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   - {speaker: abu_samir, text: ArText}                       # character line (audio)
   - speaker: user
     text: ArText
-    userTask: speak          # speak | select | tile_build
+    userTask: speak          # speak | select | tile_build | say
     hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # expected on every user turn: what to say, in meaning (the validator does not check it; the review does)
     # select:     options: [ArText...] (at least 2), answer: 0; `text` is still required (the correct answer's text)
     # tile_build: distractors: [word, word]
+    # say (ADR 0021, from l3): said from memory; hintHe is the meaning in direct speech ("אני רוצה קפה, בבקשה"), not an instruction; optional alsoAccept: [ArText]
 # only inside a story lesson (see "Story lesson" in §4); not production (ungraded as one exercise, its checks are graded):
 - kind: story
   titleHe: סמירה במסעדה של אבו סמיר
@@ -193,6 +195,15 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
 4. **Typing/tiles:** put every accepted alternative in `alsoAccept` / `answers`. A sentence with an optional word (a name) must not require it unless the prompt asks for it.
 5. Keep `listen_select` options to 4 short Hebrew options, one clearly correct. Mix the position of the correct `answer`.
 
+## 6a. Rules added since this format was first checked (2026-10-15)
+The validator enforces these; a pack that ignores them comes back.
+- **Recall coverage (ADR 0019 §1, error):** every non-story lesson from `l2` has at least 1 `say_he_to_ar`, from `l3` at least 2; about a third of them recall words of earlier units.
+- **Dialogue recall lines (ADR 0021):** from `l3`, turn a learner `speak` line made only of earlier items into `userTask: say` (at most half of a dialogue's learner lines). Not in a checkpoint or a story: a checkpoint keeps `speak` with a `hintHe` that names the situation, and the app plays it from memory.
+- **Intro cards (audit PED-02, warning):** at most 3 `intro_card`s in a row; after each group, an exercise on those items before the next cards.
+- **Level words (ADR 0022):** start from the words `content/reference/level-vocab.yaml` plans for the unit; when the unit teaches one, its row moves from `plan` to `items`. A word missing from a released unit goes into a new catch-up lesson of that unit (ADR 0023), never into an existing lesson.
+- **Voices (ADR 0015 §1a):** from u27 `unit.characterVoices: true`; every speaker must be in `tools/tts-eleven/voices.json`.
+- **Copy:** Arabic letters inside Hebrew text are always `{ar:…}` (warning); an `msaContrast.note` is plain Hebrew for the learner ("כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:…}"), no "MSA" or linguistic jargon; ب is always בּ with dagesh in `heTranslit` (error).
+
 ## 7. Arabic and transliteration rules
 - **Spoken Palestinian/Israeli Levantine only.** No MSA outside `msaContrast`; no Egyptian/Gulf forms. Forbidden: tanween, سوف, لن, لم, ليس, ماذا/لماذا/أين/متى/كيف حالك, أريد, dual/feminine plural verb forms. Check `content/lint/msa-blocklist.yaml`.
 - Pronunciation default: ق = glottal stop (written א in the transliteration), ث = ת (t), ذ = ד (d), ج = ג' (ž). Other pronunciations only in `hearAlso` / `acceptedVariants`.
@@ -217,6 +228,7 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
 - [ ] 12-16 exercises per lesson (`real_life` 8-16; a story lesson has the exact story shape of §4), ≥ 50% production from l2, ≤ 7 new items per lesson.
 - [ ] No Arabic that is not in `vocab`, earlier units, or character names.
 - [ ] No MSA / tanween; transliteration present everywhere an Arabic text appears.
+- [ ] `say_he_to_ar` coverage (§6a), `say` lines from `l3`, no more than 3 intro cards in a row.
 - [ ] Every user turn in a dialogue has `hintHe`; every story line has 1-3 `phrases` that rebuild `text.ar`; every instruction states what to do (§6.1).
 - [ ] All doubts are in `unit.openQuestions`.
 
