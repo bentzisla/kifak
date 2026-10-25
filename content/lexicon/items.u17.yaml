@@ -262,7 +262,7 @@ items:
   importance: 5
   text:
     ar: كتبت · كتبتي · كتب · كتبت · كتبنا · كتبوا
-    heTranslit: כַּתַבְּת · כַּתַבְּתִי · כַּתַב · כַּתְבַת · כַּתַבְּנַא · כַּתַבּוּ
+    heTranslit: כַּתַבְּת · כַּתַבְּתִי · כַּתַבּ · כַּתְבַּת · כַּתַבְּנַא · כַּתַבּוּ
   he:
   - סיומות עבר על פועל שלם
   heExamples:
@@ -287,7 +287,7 @@ items:
   importance: 3
   text:
     ar: كتب
-    heTranslit: כַּתַב
+    heTranslit: כַּתַבּ
   he:
   - הוא כתב
   pos: verb
@@ -301,7 +301,7 @@ items:
   importance: 3
   text:
     ar: كتبت
-    heTranslit: כַּתְבַת
+    heTranslit: כַּתְבַּת
   he:
   - היא כתבה
   pos: verb

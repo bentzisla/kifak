@@ -70,7 +70,7 @@ exercises:
         he: אחותי
       - ar:
           ar: أبوي
-          heTranslit: אַבוּי
+          heTranslit: אַבּוּי
         he: אבי
       - ar:
           ar: إمّي
@@ -119,7 +119,7 @@ exercises:
         he: זאת אחותי
       - ar:
           ar: هاد أبوي
-          heTranslit: הַאד אַבוּי
+          heTranslit: הַאד אַבּוּי
         he: זה אבי
       - ar:
           ar: هاي إمّي

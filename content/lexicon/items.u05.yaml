@@ -70,13 +70,13 @@ items:
   importance: 2
   text:
     ar: 'قريب'
-    heTranslit: 'אַרִיב'
+    heTranslit: 'אַרִיבּ'
   he:
   - 'קרוב'
   pos: adj
   hearAlso:
   - ar: 'كريب'
-    heTranslit: 'כְּרִיב'
+    heTranslit: 'כְּרִיבּ'
     region: 'כפרי (ق נהגית k), "קרוב"'
   audio: []
   introducedIn: u05.l1
@@ -102,7 +102,7 @@ items:
   importance: 2
   text:
     ar: 'قريب من ___'
-    heTranslit: 'אַרִיב מִן ___'
+    heTranslit: 'אַרִיבּ מִן ___'
   he:
   - 'קרוב ל___'
   pos: phrase
@@ -313,7 +313,7 @@ items:
   importance: 5
   text:
     ar: 'هون · هناك · قريب · بعيد'
-    heTranslit: 'הוֹן · הֻנַאכּ · אַרִיב · בַּעִיד'
+    heTranslit: 'הוֹן · הֻנַאכּ · אַרִיבּ · בַּעִיד'
   he:
   - 'מילות מקום, באות אחרי השם'
   heExamples:

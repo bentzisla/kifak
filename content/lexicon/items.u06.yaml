@@ -150,7 +150,7 @@ items:
     importance: 3
     text:
       ar: سبعة
-      heTranslit: סַבְעַה
+      heTranslit: סַבְּעַה
     he:
       - שבע (7)
     pos: noun
@@ -425,7 +425,7 @@ items:
     importance: 4
     text:
       ar: سبعطعش
-      heTranslit: סַבַעְטַעְש
+      heTranslit: סַבַּעְטַעְש
     he:
       - שבעה עשר (17)
     pos: noun
@@ -638,7 +638,7 @@ items:
     importance: 3
     text:
       ar: سبعمية
-      heTranslit: סַבַעְמִיֶּה
+      heTranslit: סַבַּעְמִיֶּה
     he:
       - שבע מאות (700)
     pos: noun

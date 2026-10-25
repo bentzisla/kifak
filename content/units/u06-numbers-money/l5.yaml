@@ -64,7 +64,7 @@ exercises:
       - speaker: abu_samir
         text:
           ar: العصير سبعة شيكل.
-          heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל.
+          heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל.
       - speaker: user
         text:
           ar: غالي!
@@ -152,7 +152,7 @@ exercises:
     promptHe: המיץ שבעה שקלים
     answer:
       ar: العصير سبعة شيكل
-      heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל
+      heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל
     distractors:
       - القهوة
       - ستّة
@@ -161,7 +161,7 @@ exercises:
     promptHe: אני רוצה קפה וקצת חלב
     target:
       ar: بدّي قهوة وشوي حليب
-      heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ חַלִיב
+      heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ חַלִיבּ
   - kind: tile_build
     promptHe: יש לי עשרים שקלים
     answer:

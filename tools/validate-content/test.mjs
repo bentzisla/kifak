@@ -322,13 +322,13 @@ check(
 );
 
 const badHe = mutated((edit) => edit(L1, (d) => {
-  d.exercises.find((e) => e.kind === 'read_select').prompt = { ar: 'مرحبا', heTranslit: 'בננה' };
+  d.exercises.find((e) => e.kind === 'read_select').prompt = { ar: 'مرحبا', heTranslit: 'בּננה' };
 }));
 check('heTranslit mismatch is a warning (not error)', badHe.code === 0 && hasWarn(badHe, /heTranslit mismatch/) &&
   !(badHe.json.errors || []).some((e) => /heTranslit mismatch/.test(e.message)));
 const overrideOk = mutated((edit) => edit(L1, (d) => {
   d.exercises.find((e) => e.kind === 'read_select').prompt = {
-    ar: 'أهلين', heTranslit: 'בננה', translitOverride: true,
+    ar: 'أهلين', heTranslit: 'בּננה', translitOverride: true,
   };
 }));
 check(
@@ -442,11 +442,11 @@ const heSingle = withItem(heItem({ heExamples: ['אני כאן'] }, { ar: 'أن�
 check('heExamples on an item whose Arabic has no " · " is an error', heSingle.code === 1 && heErr(heSingle).some((e) => /no " · "/.test(e.message)), JSON.stringify(heErr(heSingle)));
 const heSingleNoWarn = withItem(heItem({}, { ar: 'أنا هون', heTranslit: 'אַנַא הוֹן' }));
 check('a single-phrase item needs no heExamples (no warning)', heWarn(heSingleNoWarn).length === 0);
-const genderM = { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב' };
-const genderF3 = { ar: 'أنا تعبانة · أنا مبسوطة · أنا زعلانة', heTranslit: 'א · ב · ג' };
-const heGender = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: genderF3 } }));
+const genderM = { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ' };
+const genderF3 = { ar: 'أنا تعبانة · أنا مبسوطة · أنا زعلانة', heTranslit: 'א · בּ · ג' };
+const heGender = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ', byGender: { m: genderM, f: genderF3 } }));
 check('every byGender variant must have the same example count as heExamples', heGender.code === 1 && heErr(heGender).some((e) => /byGender\.f/.test(e.message)), JSON.stringify(heErr(heGender)));
-const heGenderOk = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: { ar: 'أنا تعبانة · أنا مبسوطة', heTranslit: 'א · ב' } } }));
+const heGenderOk = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ', byGender: { m: genderM, f: { ar: 'أنا تعبانة · أنا مبسوطة', heTranslit: 'א · בּ' } } }));
 check('one heExamples list serves both byGender variants of equal length', heGenderOk.code === 0 && heErr(heGenderOk).length === 0 && heWarn(heGenderOk).length === 0, JSON.stringify(heErr(heGenderOk)));
 
 console.log('ADR 0014: the story exercise and the story lesson');
@@ -1052,6 +1052,10 @@ check('TCP-07: the gap is checked in every gender form', hasErr(gapGender, /past
 const gapTr = fillGap((e) => { e.sentence.heTranslit = 'מַרְחַבַּא'; });
 check('TCP-07: Arabic and transliteration word counts that differ warn', hasWarn(gapTr, /2 Arabic words but 1 in heTranslit/) && !hasErr(gapTr, /heTranslit/));
 check('TCP-07: the valid fixture fill_gaps pass', !hasErr(v, /gapIndex/));
+
+check('a heTranslit with ב for ب without dagesh is an error (CA-01)', hasErr(mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'fill_gap').sentence.heTranslit = 'מַרְחַבַא קיפַק';
+})), /ב without dagesh/));
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

@@ -86,7 +86,7 @@ exercises:
   promptHe: קרוב מכאן?
   target:
     ar: قريب من هون؟
-    heTranslit: אַרִיב מִן הוֹן?
+    heTranslit: אַרִיבּ מִן הוֹן?
 - kind: tile_build
   promptHe: כרים נוהג. {בקש|בקשי} ממנו לעצור מול הבנק, בנימוס.
   answer:

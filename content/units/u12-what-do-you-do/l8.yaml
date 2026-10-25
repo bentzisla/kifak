@@ -106,7 +106,7 @@ exercises:
   - speaker: karim
     text:
       ar: أنا مبرمج، وأبوي بيّاع في السوق.
-      heTranslit: אַנַא מְבַרְמֶג', וּאַבוּי בַּיַּאע פִי אִסּוּא.
+      heTranslit: אַנַא מְבַּרְמֶג', וּאַבּוּי בַּיַּאע פִי אִסּוּא.
   - speaker: user
     text:
       ar: وأخوك؟ شو بيشتغل؟
@@ -173,9 +173,9 @@ exercises:
   - ar: كلّ يوم بشتغل
     heTranslit: כֻּלּ יוֹם בַּשְתְע'ֵל
   - ar: العيلة كبيرة
-    heTranslit: אִלְעֵילֶה כְּבִירֶה
+    heTranslit: אִלְעֵילֶה כְּבִּירֶה
   - ar: أبوي بيشتغل في السوق
-    heTranslit: אַבוּי בִּישְתְע'ֵל פִי אִסּוּא
+    heTranslit: אַבּוּי בִּישְתְע'ֵל פִי אִסּוּא
   answer: 0
 - kind: listen_select
   prompt:
@@ -191,7 +191,7 @@ exercises:
   promptHe: אבא שלי מוכר בשוק
   target:
     ar: أبوي بيّاع في السوق
-    heTranslit: אַבוּי בַּיַּאע פִי אִסּוּא
+    heTranslit: אַבּוּי בַּיַּאע פִי אִסּוּא
 - kind: say_he_to_ar
   promptHe: אחי שוטר
   target:

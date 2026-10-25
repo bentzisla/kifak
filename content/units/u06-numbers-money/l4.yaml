@@ -74,7 +74,7 @@ exercises:
     promptHe: יש לי שבעה עשר שקלים
     answer:
       ar: عندي سبعطعش شيكل
-      heTranslit: עִנְדִי סַבַעְטַעְש שֵיכֶּל
+      heTranslit: עִנְדִי סַבַּעְטַעְש שֵיכֶּל
     distractors:
       - سبعة
       - ثمنطعش
@@ -82,7 +82,7 @@ exercises:
   - kind: listen_select
     prompt:
       ar: عندي سبعطعش شيكل
-      heTranslit: עִנְדִי סַבַעְטַעְש שֵיכֶּל
+      heTranslit: עִנְדִי סַבַּעְטַעְש שֵיכֶּל
     options:
       - המיץ שישה עשר שקלים
       - יש לי שבעה עשר שקלים
@@ -116,4 +116,4 @@ exercises:
     promptHe: המיץ שבעה שקלים
     target:
       ar: العصير سبعة شيكل
-      heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל
+      heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל

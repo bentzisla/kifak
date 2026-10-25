@@ -86,7 +86,7 @@ exercises:
   pairs:
   - ar:
       ar: قريب
-      heTranslit: אַרִיב
+      heTranslit: אַרִיבּ
     he: קרוב
   - ar:
       ar: بعيد
@@ -94,7 +94,7 @@ exercises:
     he: רחוק
   - ar:
       ar: قريب من ___
-      heTranslit: אַרִיב מִן ___
+      heTranslit: אַרִיבּ מִן ___
     he: קרוב ל___
   - ar:
       ar: حيفا
@@ -104,11 +104,11 @@ exercises:
   promptHe: איפה תל אביב?
   options:
   - ar: وين تل أبيب؟
-    heTranslit: וֵין תֵּל אַבִּיב?
+    heTranslit: וֵין תֵּל אַבִּיבּ?
   - ar: تل أبيب هون
-    heTranslit: תֵּל אַבִּיב הוֹן
+    heTranslit: תֵּל אַבִּיבּ הוֹן
   - ar: أنا من تل أبيب
-    heTranslit: אַנַא מִן תֵּל אַבִּיב
+    heTranslit: אַנַא מִן תֵּל אַבִּיבּ
   - ar: وين حيفا؟
     heTranslit: וֵין חֵיפַא?
   answer: 0
@@ -121,7 +121,7 @@ exercises:
   - ar: أنا هناك
     heTranslit: אַנַא הֻנַאכּ
   - ar: وين تل أبيب؟
-    heTranslit: וֵין תֵּל אַבִּיב?
+    heTranslit: וֵין תֵּל אַבִּיבּ?
   - ar: أنا بعيد
     heTranslit: אַנַא בַּעִיד
   answer: 0
@@ -130,7 +130,7 @@ exercises:
   promptHe: קרוב לחיפה
   answer:
     ar: قريب من حيفا
-    heTranslit: אַרִיב מִן חֵיפַא
+    heTranslit: אַרִיבּ מִן חֵיפַא
   distractors:
   - بعيد
   - هون
@@ -139,5 +139,5 @@ exercises:
 - kind: speak
   target:
     ar: وين تل أبيب؟
-    heTranslit: וֵין תֵּל אַבִּיב?
+    heTranslit: וֵין תֵּל אַבִּיבּ?
   promptHe: '{שאל|שאלי}: איפה תל אביב?'

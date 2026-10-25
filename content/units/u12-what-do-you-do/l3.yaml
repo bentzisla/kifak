@@ -42,7 +42,7 @@ exercises:
   - ar: بسمع أغاني
     heTranslit: בִּסְמַע אַע'ַאנִי
   - ar: بلعب رياضة
-    heTranslit: בִּלְעַב רִיַאצַ'ה
+    heTranslit: בִּלְעַבּ רִיַאצַ'ה
 - kind: listen_select
   prompt: c.bisbah
   options:
@@ -61,7 +61,7 @@ exercises:
   promptHe: אני עושה ספורט
   answer:
     ar: بلعب رياضة
-    heTranslit: בִּלְעַב רִיַאצַ'ה
+    heTranslit: בִּלְעַבּ רִיַאצַ'ה
   distractors:
   - أغاني
   - بطبخ
@@ -103,19 +103,19 @@ exercises:
   promptHe: "{אמור|אמרי} בקול: אני עושה ספורט."
   target:
     ar: بلعب رياضة
-    heTranslit: בִּלְעַב רִיַאצַ'ה
+    heTranslit: בִּלְעַבּ רִיַאצַ'ה
 - kind: speak_respond
   promptHe: "{ענה|עני} ש{אתה|את} עושה ספורט."
   questionAudio:
     ar: شو بتعمل؟ / شو بتعملي؟
-    heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+    heTranslit: שוּ בְּתִעְמַל? / שוּ בְּתִעְמְלִי?
     byGender:
       m:
         ar: شو بتعمل؟
-        heTranslit: שוּ בְתִעְמַל?
+        heTranslit: שוּ בְּתִעְמַל?
       f:
         ar: شو بتعملي؟
-        heTranslit: שוּ בְתִעְמְלִי?
+        heTranslit: שוּ בְּתִעְמְלִי?
   expected:
   - ar: بلعب رياضة
-    heTranslit: בִּלְעַב רִיַאצַ'ה
+    heTranslit: בִּלְעַבּ רִיַאצַ'ה

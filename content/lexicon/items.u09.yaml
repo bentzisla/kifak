@@ -119,14 +119,14 @@ items:
   importance: 3
   text:
     ar: بدّك تشرب؟ / بدِّك تشربي؟
-    heTranslit: בִּדַּכּ תִשְרַבּ? / בִּדִּכּ תִשְרְבִי?
+    heTranslit: בִּדַּכּ תִשְרַבּ? / בִּדִּכּ תִשְרְבִּי?
     byGender:
       m:
         ar: بدّك تشرب؟
         heTranslit: בִּדַּכּ תִשְרַבּ?
       f:
         ar: بدِّك تشربي؟
-        heTranslit: בִּדִּכּ תִשְרְבִי?
+        heTranslit: בִּדִּכּ תִשְרְבִּי?
   he:
   - "{אתה|את} רוצה לשתות?"
   pos: phrase
@@ -281,14 +281,14 @@ items:
   importance: 4
   text:
     ar: شبعان / شبعانة
-    heTranslit: שַבְעַאן / שַבְעַאנֶה
+    heTranslit: שַבְּעַאן / שַבְּעַאנֶה
     byGender:
       m:
         ar: شبعان
-        heTranslit: שַבְעַאן
+        heTranslit: שַבְּעַאן
       f:
         ar: شبعانة
-        heTranslit: שַבְעַאנֶה
+        heTranslit: שַבְּעַאנֶה
   he:
   - שבע / שבעה
   pos: adj
@@ -507,7 +507,7 @@ items:
   importance: 1
   text:
     ar: الحساب لو سمحت
-    heTranslit: אִלְחִסַאב, לַו סַמַחְתּ
+    heTranslit: אִלְחִסַאבּ, לַו סַמַחְתּ
   he:
   - החשבון, בבקשה
   pos: phrase

@@ -59,7 +59,7 @@ exercises:
   promptHe: קרוב מכאן?
   answer:
     ar: قريب من هون؟
-    heTranslit: אַרִיב מִן הוֹן?
+    heTranslit: אַרִיבּ מִן הוֹן?
   distractors:
   - بعيد
   - هناك
@@ -68,7 +68,7 @@ exercises:
   promptHe: הבית קרוב לשוק
   answer:
     ar: البيت قريب من السوق
-    heTranslit: אִלְבֵּית אַרִיב מִן אִסּוּא
+    heTranslit: אִלְבֵּית אַרִיבּ מִן אִסּוּא
   distractors:
   - بعيد
   - الشارع
@@ -128,4 +128,4 @@ exercises:
   promptHe: קרוב מכאן?
   target:
     ar: قريب من هون؟
-    heTranslit: אַרִיב מִן הוֹן?
+    heTranslit: אַרִיבּ מִן הוֹן?
