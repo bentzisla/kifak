@@ -48,7 +48,7 @@ package, so the new app gets `DEVELOPER_ERROR` until this is done):
    name: `com.bentzisla.kifak`. SHA-1 certificate fingerprint: the SHA-1 above. Create. Nothing to copy into the app
    (Google matches package + SHA-1, and the app keeps using the Web client id), but **add the new client id to
    `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc` and redeploy the Worker**: the ID token names the Android client
-   as `azp`, and the Worker refuses an `azp` it does not know. Done on 2026-10-25 for `787077342280-cji50toc…`.
+   as `azp`, and the Worker refuses an `azp` it does not know. Done on 2026-10-25 for `787077342280-a4iltdmk…`.
 3. Optional, only for debug builds (`npx expo run:android`, or a machine without the key): one more Android client with
    the same package and the debug keystore's SHA-1 (`keytool -list -v -keystore apps/mobile/android/app/debug.keystore
    -storepass android`, after a prebuild).
