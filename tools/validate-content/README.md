@@ -1,7 +1,7 @@
 # validate-content
 
 Validates `content/` against `docs/05-content-schema.md` §2 (types) and §3 (validator rules). The code in
-`index.mjs` is the authority; this file only describes it. Requires Node >= 20; YAML is parsed with the `yaml` package
+`index.mjs` is the authority; this file only describes it. Requires Node >= 22.6; YAML is parsed with the `yaml` package
 (installed by the workspace `pnpm install`).
 
 ## Commands
@@ -45,7 +45,7 @@ Everything is an error unless it is listed under "Warnings".
 
 **Exercises**
 - Known kinds only; `*_select`, `what_would_you_say` and `fill_gap` need options and an in-range `answer`; `fill_gap` needs `meaningHe`; `type_ar` needs `answers` or `answersByGender` (keys `m`/`f`); `type_translit`/`listen_type` need `answers`; `tip_card` needs `titleHe` and `bodyHe`; `grammar_tip` needs `unit.grammarTip`.
-- Dialogue lines (and `checkpoint.turns`): known `speaker`, `userTask` in speak/select/tile_build, `select` needs options and an in-range answer; at most two speakers per dialogue (a content cap, not in docs/05).
+- Dialogue lines (and `checkpoint.turns`): known `speaker`, `userTask` in speak/select/tile_build/say, `select` needs options and an in-range answer whose Arabic is the line's `text`; at most two speakers per dialogue (a content cap, not in docs/05).
 - **Tile distractors (T-new-1):** a `tile_build` / `tile_build_he` distractor (also dialogue `tile_build` lines and story `build` checks) that equals a word of the answer after the matcher's normalisation is an error. Arabic uses `normalizeArabic`, Hebrew `stripHebrewForTiles`; both are ports of `packages/core/src/answer-match` in `answer-normalize.mjs`.
 - **Typing in transliteration mode (T-new-2):** a `type_ar` / `listen_type` exercise must be answerable in Hebrew letters for both learner genders: `answersTranslit`, or an answer equal to a lexicon item's Arabic (its `heTranslit` is used), or, for `listen_type`, an audio text with a `heTranslit`. A port of `translitAnswerable` in `packages/core/src/engine/answers.ts`.
 - The kind list in `index.mjs` (`EXERCISE_KINDS`) is copied by hand from the Zod schema; `test.mjs` fails if it, the Zod `Exercise` union and `course.yaml` `enabledExerciseKinds` differ. Required fields per kind beyond the checks above are only enforced by Zod in `pnpm build-content`.
@@ -75,3 +75,5 @@ Everything is an error unless it is listed under "Warnings".
 ## Fixtures and self-tests
 
 `fixtures/valid/content` must pass with zero errors; `fixtures/invalid/content` must fail. `test.mjs` copies the valid fixture to a temp directory, applies one defect (or one allowed variant) and asserts the validator reports it (or stays silent). Every rule above has a failing and a passing case there. Adding a rule means adding both.
+
+Audit 2026-10-25 (wave 2) added: an `intro_card` of an item introduced in a later lesson (TCP-04); `fill_gap` `gapIndex` inside `sentence.ar` and its word `___` or the right option (TCP-07); the MSA lint inside `{ar:…}` in Hebrew copy, with `copyContrast` in `lint/msa-blocklist.yaml` for strings that name MSA on purpose (TCP-06). All are errors; the course had none (u19's لم / لن culture card is listed in `copyContrast`).

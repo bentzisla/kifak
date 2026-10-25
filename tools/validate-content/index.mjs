@@ -110,7 +110,9 @@ function prepareBlocklist(raw) {
       }
     }
   }
-  return { replacements, patterns, errors };
+  // Hebrew copy that names MSA on purpose, to contrast it ("who learned لم at school…"): `file#path` of each string.
+  const copyContrast = new Set((Array.isArray(bl.copyContrast) ? bl.copyContrast : []).filter((c) => isObj(c) && isStr(c.file) && isStr(c.path)).map((c) => `${c.file}#${c.path}`));
+  return { replacements, patterns, errors, copyContrast };
 }
 
 /** Fold the letters of a pattern's source like the text (also its \\uXXXX spellings); marks stay, some rules need them. */
@@ -438,6 +440,14 @@ function validateDialogueLine(ctx, file, line, where) {
       report.error(file, where, 'userTask select requires options (at least 2)');
     } else if (!Number.isInteger(line.answer) || line.answer < 0 || line.answer >= line.options.length) {
       report.error(file, `${where}.answer`, `userTask select requires answer index in 0..${line.options.length - 1} (got ${JSON.stringify(line.answer)})`);
+    } else {
+      // The chat bubble, its transcript and its clip show `text`: the right option must be that same line (audit TCP, 2026-10-25).
+      const right = line.options[line.answer];
+      const rightAr = isStr(right) ? right : isObj(right) ? right.ar : undefined;
+      const textAr = isObj(line.text) ? line.text.ar : undefined;
+      if (isStr(rightAr) && isStr(textAr) && tokenize(rightAr).join(' ') !== tokenize(textAr).join(' ')) {
+        report.error(file, `${where}.answer`, `the right option "${rightAr}" is not the line's text "${textAr}"`);
+      }
     }
   }
   if (line.userTask === 'say') validateSayLine(ctx, file, line, where);
@@ -694,13 +704,24 @@ function validateExercise(ctx, file, ex, where) {
       needAnswerIdx(ex.options);
       if (ex.kind === 'read_select' || ex.kind === 'listen_select') warnFragmentOptions(ctx, file, ex, where);
       break;
-    case 'fill_gap':
+    case 'fill_gap': {
       needAnswerIdx(ex.options);
+      // The app splits sentence.ar on spaces and blanks word gapIndex: it must exist and be the right option (or ___) (TCP-07).
+      const words = isObj(ex.sentence) && isStr(ex.sentence.ar) ? ex.sentence.ar.trim().split(/\s+/) : null;
+      const right = Array.isArray(ex.options) && Number.isInteger(ex.answer) ? ex.options[ex.answer] : undefined;
+      if (words && Number.isInteger(ex.gapIndex)) {
+        const word = words[ex.gapIndex];
+        if (word === undefined) report.error(file, `${where}.gapIndex`, `gapIndex ${ex.gapIndex} is past the sentence's ${words.length} words`);
+        else if (isStr(right) && !/^_+$/.test(word) && tokenize(word).join(' ') !== tokenize(right).join(' ')) {
+          report.error(file, `${where}.gapIndex`, `the word at gapIndex ${ex.gapIndex} ("${word}") is neither ___ nor the right option "${right}"`);
+        }
+      }
       // docs/05 §2: meaningHe shows what the full sentence means, so that only one option fits.
       if (!isStr(ex.meaningHe) || ex.meaningHe.trim() === '') {
         report.error(file, `${where}.meaningHe`, 'fill_gap needs a non-empty meaningHe (Hebrew meaning of the full sentence) so only one option fits');
       }
       break;
+    }
     case 'type_ar': {
       // `answers` is required even with `answersByGender` (Zod `answers.min(1)`, docs/05 §2): it is what a learner
       // whose gender has no list of its own is matched against.
@@ -970,6 +991,11 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     if (!isObj(ex)) return;
     if (ex.kind === 'intro_card') {
       if (!ctx.lexicon.has(ex.item)) report.error(file, where, `intro_card references unknown item: ${ex.item}`);
+      // An intro card cannot teach an item that the scheduler, warm-ups and catch-up lessons place later (audit TCP-04).
+      const introOrd = lessonOrder(ctx.lexicon.get(ex.item)?.item.introducedIn);
+      if (lessonOrd !== null && introOrd !== null && introOrd > lessonOrd) {
+        report.error(file, where, `intro_card introduces ${ex.item}, which is introduced later (${ctx.lexicon.get(ex.item).item.introducedIn})`);
+      }
       introed.add(ex.item);
       if (!introAt.has(ex.item)) introAt.set(ex.item, i);
       return;
@@ -1266,7 +1292,7 @@ export function validate(contentDir, options = {}) {
   // MSA lint across every file loaded (lexicon, unit, lessons, story)
   for (const { file, data } of lintFiles) {
     lintTree(data, '', file, blocklist, report);
-    lintSlashGender(data, '', file, report);
+    lintSlashGender(data, '', file, report, blocklist);
     const exs = isObj(data) && Array.isArray(data.exercises) ? data.exercises : [];
     exs.forEach((ex, i) => isObj(ex) && lintExerciseStrings(ex, `exercises[${i}]`, file, blocklist, report));
     // A unit checkpoint's turns are a dialogue too: its tile distractors are linted like an exercise's.
@@ -1325,7 +1351,7 @@ export function validate(contentDir, options = {}) {
 const BAD_RICH_RE = /[«»]|\{(?:ar|b):[^}]*$|\{(?!ar:|b:)[^{}|]*:[^{}]*\}/;
 const SLASH_GENDER_RE = /[א-ת]+\/[א-ת]{1,2}(?![א-ת])/;
 const AND_OR_RE = /(?<![א-ת])ו\/או(?![א-ת])/g;
-function lintSlashGender(node, where, file, report) {
+function lintSlashGender(node, where, file, report, bl = null) {
   if (typeof node === 'string') {
     // "ו/או" ("and/or") is not a gender pair.
     const m = SLASH_GENDER_RE.exec(node.replace(AND_OR_RE, ' '));
@@ -1335,12 +1361,14 @@ function lintSlashGender(node, where, file, report) {
     if (bad && /[א-ת]/.test(node)) report.error(file, where, `Use {ar:…} for Arabic and {b:…} for emphasis in Hebrew copy (found "${bad[0]}")`);
     for (const [tok, inner] of node.matchAll(/\{ar:([^}]*)\}/g)) {
       if (HEBREW_LETTER_RE.test(inner)) report.error(file, where, `Hebrew letters inside Arabic markup "${tok}"`);
+      // The learner reads this Arabic too: the MSA guard applies, except in an msaContrast note (audit TCP-06).
+      if (bl && !/(^|\.)msaContrast(\.|\[|$)/.test(where) && !bl.copyContrast?.has(`${file}#${where}`)) for (const msg of msaHits(inner, bl)) report.error(file, where, `${msg} in "${tok}"`);
     }
-  } else if (Array.isArray(node)) node.forEach((v, i) => lintSlashGender(v, `${where}[${i}]`, file, report));
+  } else if (Array.isArray(node)) node.forEach((v, i) => lintSlashGender(v, `${where}[${i}]`, file, report, bl));
   else if (isObj(node)) {
     for (const [k, v] of Object.entries(node)) {
       if (k === 'heTranslit' || k === 'ar' || k === 'arVocalized') continue; // Arabic + its transliteration
-      lintSlashGender(v, where ? `${where}.${k}` : k, file, report);
+      lintSlashGender(v, where ? `${where}.${k}` : k, file, report, bl);
     }
   }
 }

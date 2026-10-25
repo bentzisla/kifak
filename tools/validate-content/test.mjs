@@ -992,5 +992,28 @@ check('addressee and learner forms pass (تعال / تعالي "{בוא|בואי
 check('words that only contain a pronoun\'s letters are not pronouns ("לוח", "שלום", "להתראות")',
   bgErrors(bgItem(['تعال', 'תַעַאל'], ['تعالي', 'תַעַאלִי'], ['שלום, {בוא|בואי} להתראות ללוח'])).length === 0);
 
+console.log('audit 2026-10-25 wave 2 rules (TCP-04, TCP-06, TCP-07, dialogue select)');
+check('an intro_card of an item introduced in a later lesson is an error (TCP-04)', hasErr(mutated((edit) => edit(L1, (d) => {
+  d.exercises.splice(2, 0, { kind: 'intro_card', item: 'w.shu' });
+})), /intro_card introduces w\.shu, which is introduced later/));
+check('a dialogue select line whose right option is not its text is an error', hasErr(mutated((edit) => edit(L2, (d) => {
+  d.exercises.find((e) => e.kind === 'dialogue').lines.find((l) => l.userTask === 'select').answer = 0;
+})), /the right option "السلام" is not the line's text "مرحبا"/));
+check('a fill_gap gapIndex past the sentence is an error (TCP-07)', hasErr(mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'fill_gap').gapIndex = 5;
+})), /gapIndex 5 is past the sentence's 2 words/));
+check('a fill_gap whose gap word is not the right option is an error (TCP-07)', hasErr(mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'fill_gap').gapIndex = 1;
+})), /the word at gapIndex 1 \("كيفك"\) is neither ___ nor the right option "مرحبا"/));
+check('a fill_gap with ___ at the gap passes', !hasErr(mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'fill_gap').sentence.ar = '___ كيفك';
+})), /gapIndex/));
+const msaInCopy = (blExtra) => mutated((edit) => {
+  edit('units/u01-test/unit.yaml', (d) => { d.grammarTip.bodyHe = 'לא אומרים {ar:ماذا} אלא שו'; });
+  if (blExtra) edit('lint/msa-blocklist.yaml', (d) => { d.copyContrast = blExtra; });
+});
+check('MSA inside {ar:} in Hebrew copy is an error (TCP-06)', hasErr(msaInCopy(), /MSA blocklist hit: "ماذا".*\{ar:ماذا\}/));
+check('...unless the string is listed in copyContrast', !hasErr(msaInCopy([{ file: 'units/u01-test/unit.yaml', path: 'grammarTip.bodyHe', note: 'contrast' }]), /MSA blocklist hit/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

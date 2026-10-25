@@ -176,3 +176,10 @@ patterns:
 - id: ma_sh_negation
   regex: (?<![\u0621-\u064A])ما\s+[\u0621-\u064A\u064B-\u0652]+ش(?![\u0621-\u064A])
   description: שלילה ما…ش — מצרי/דרומי, לא בניב הזה; להשתמש ב-ما / مش
+
+# Hebrew copy that shows MSA on purpose, as a contrast the learner should not say (the {ar:} MSA lint of the audit's
+# TCP-06 skips exactly these strings; any other {ar:} Arabic in Hebrew copy is checked like the Arabic fields).
+copyContrast:
+  - file: units/u19-negation/unit.yaml
+    path: cultureCards[1].bodyHe
+    note: لم / لن named as the school (MSA) negation that sounds too formal
