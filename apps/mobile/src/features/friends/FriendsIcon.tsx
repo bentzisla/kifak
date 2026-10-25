@@ -1,4 +1,15 @@
-import { Ban, CloudOff, Copy, Ellipsis, Search, Settings, Share2, UserCheck, UserPlus, Users, type LucideIcon } from 'lucide-react-native';
+// One module per icon (audit PERF-03): the package's index pulls in all of its ~1,900 icons.
+import Ban from 'lucide-react-native/icons/ban';
+import CloudOff from 'lucide-react-native/icons/cloud-off';
+import Copy from 'lucide-react-native/icons/copy';
+import Ellipsis from 'lucide-react-native/icons/ellipsis';
+import Search from 'lucide-react-native/icons/search';
+import Settings from 'lucide-react-native/icons/settings';
+import Share2 from 'lucide-react-native/icons/share-2';
+import UserCheck from 'lucide-react-native/icons/user-check';
+import UserPlus from 'lucide-react-native/icons/user-plus';
+import Users from 'lucide-react-native/icons/users';
+import type { LucideIcon } from 'lucide-react-native';
 
 import { useTheme, type Theme } from '@/ui';
 
