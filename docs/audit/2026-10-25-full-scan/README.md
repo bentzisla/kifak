@@ -90,7 +90,7 @@ Effort: S under 2 hours, M under a day, L more. Tier: who should do it (Opus for
 
 ## 3. Decisions (all accepted by Ben on 2026-10-25)
 
-Ben accepted every recommendation below on 2026-10-25. D17: من فضلك is accepted as spoken Arabic. The app was also renamed **כיפכ** (from كيفك), with the ids `kifak` / `com.bentzisla.kifak` (D8). Wave 0 shipped in PR 201; wave 1 in PRs 202–206 and release 1.9.81. Still waiting on Ben: the privacy-policy contact and a second native reviewer.
+Ben accepted every recommendation below on 2026-10-25. D17: من فضلك is accepted as spoken Arabic. The app was also renamed **כיפכ** (from كيفك), with the ids `kifak` / `com.bentzisla.kifak` (D8). Wave 0 shipped in PR 201; wave 1 in PRs 202–206 and release 1.9.81. Wave 2 (release 1.9.82): #8 release gate, #14 no new Azure clip (ADR 0015 §5b), #12 sync data fixes (DATA-01–04), #9 lesson loss (PLY-01, PLY-09, PLY-10), validator rules (TCP-04, TCP-06, TCP-07, dialogue select = line text); #13 in part (microphone text, Google speech disclosure, a policy draft: open item D13). Still waiting on Ben: the privacy-policy contact and a second native reviewer.
 
 Each of these changes what the learner gets, so none is fixed without your word.
 
