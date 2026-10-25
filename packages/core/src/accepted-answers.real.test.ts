@@ -32,20 +32,20 @@ const typedAr = (s: string) => ({ kind: 'typed' as const, text: s, mode: 'ar' as
 describe('natural answers the course accepts (audit 2026-10-25)', () => {
   for (const g of GENDERS) {
     it(`tiles: a fronted time adverb or vocative (CA-02, QA-03) (${g})`, () => {
-      expect(checkAnswer(ex('u08.l3', 8, 'tile_build'), tiles('هلّق بدّي قهوة'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(ex('u03.l2', 8, 'tile_build'), tiles('يا كريم، بدّك سكّر؟'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(ex('u08.l3', 5, 'tile_build'), tiles('هلّق بدّي قهوة'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(ex('u03.l2', 13, 'tile_build'), tiles('يا كريم، بدّك سكّر؟'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(ex('u11.l4', 11, 'tile_build'), tiles('بكرا رح أجي'), ctx(g)).verdict).toBe('correct');
       // Still one answer: a wrong word stays wrong.
-      expect(checkAnswer(ex('u08.l3', 8, 'tile_build'), tiles('هلّق بدّي شاي'), ctx(g)).verdict).toBe('wrong');
+      expect(checkAnswer(ex('u08.l3', 5, 'tile_build'), tiles('هلّق بدّي شاي'), ctx(g)).verdict).toBe('wrong');
     });
 
     it(`recall: the word the lesson just taught, بـ for في, other words for phone and fever (CB-06, CB-21) (${g})`, () => {
-      expect(checkAnswer(ex('u14.l4', 17, 'say_he_to_ar'), said('عندي اجتماع يوم الخميس'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(ex('u12.l3', 13, 'say_he_to_ar'), said('بشتغل بشركة بحيفا'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(ex('u14.l4', 18, 'say_he_to_ar'), said('عندي اجتماع يوم الخميس'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(ex('u12.l3', 14, 'say_he_to_ar'), said('بشتغل بشركة بحيفا'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(ex('u15.l3', 16, 'say_he_to_ar'), said('عندها تلفون'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(ex('u04.l4', 8, 'type_ar'), typedAr('سميرة عندها موبايل'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(ex('u04.l4', 9, 'type_ar'), typedAr('سميرة عندها موبايل'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(ex('u24.l3', 13, 'say_he_to_ar'), said('رحت عند الدكتور لأنّو عندي حرارة'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(ex('u15.l3', 14, 'say_he_to_ar'), said('بحكي معك بعدين'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(ex('u15.l3', 15, 'say_he_to_ar'), said('بحكي معك بعدين'), ctx(g)).verdict).toBe('correct');
     });
 
     it(`dialogue say lines: the obvious Arabic for the hint (CD-04, CD-08) (${g})`, () => {
@@ -61,13 +61,13 @@ describe('natural answers the course accepts (audit 2026-10-25)', () => {
     });
 
     it(`typed with speaking off: هلأ for هلّق, اسمه for اسمو (QA-04) (${g})`, () => {
-      expect(checkAnswer(sayHeToArAsTypeAr(ex('u08.l3', 10, 'say_he_to_ar')), typedAr('بدي قهوة هلأ'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(sayHeToArAsTypeAr(ex('u07.l3', 13, 'say_he_to_ar')), typedAr('شو اسمه؟'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(sayHeToArAsTypeAr(ex('u08.l3', 11, 'say_he_to_ar')), typedAr('بدي قهوة هلأ'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(sayHeToArAsTypeAr(ex('u07.l3', 14, 'say_he_to_ar')), typedAr('شو اسمه؟'), ctx(g)).verdict).toBe('correct');
     });
 
     it(`من فضلك wherever "please" is recalled (D17, Ben 2026-10-25) (${g})`, () => {
       expect(checkAnswer(ex('u15.l4', 17, 'say_he_to_ar'), said('بدي شاحن من فضلك'), ctx(g)).verdict).toBe('correct');
-      expect(checkAnswer(sayHeToArAsTypeAr(ex('u04.l4', 11, 'say_he_to_ar')), typedAr('بدي مي، من فضلك'), ctx(g)).verdict).toBe('correct');
+      expect(checkAnswer(sayHeToArAsTypeAr(ex('u04.l4', 12, 'say_he_to_ar')), typedAr('بدي مي، من فضلك'), ctx(g)).verdict).toBe('correct');
       expect(checkAnswer(sayLine('u03.l5', 15, 'صباح النور! بدّي قهوة، لو سمحت.'), said('صباح النور بدي قهوة من فضلك'), ctx(g)).verdict).toBe('correct');
     });
   }

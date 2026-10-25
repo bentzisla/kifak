@@ -20,12 +20,6 @@ exercises:
   item: w.ahwe
 - kind: intro_card
   item: w.shay
-- kind: intro_card
-  item: w.mayy
-- kind: intro_card
-  item: w.aseer
-- kind: intro_card
-  item: w.shukran
 - kind: tip_card
   titleHe: 'למה אין "אני רוצה"? — {ar:بدّي}'
   bodyHe: 'בערבית מדוברת אין פועל "לרצות". יש מילה אחת, {ar:بدّ} ("רצון"), ומוסיפים לה סיומת שאומרת של מי הרצון: {ar:بدّ} + {ar:ي} = "הרצון שלי" = אני רוצה. לכן אין צורך להגיד "אני" — {ar:بدّي} קפה כבר אומר הכול. בספרים {תפגוש|תפגשי} את {ar:أريد}; בשיחה היא נשמעת כמו קריין חדשות, אז נשארים עם {ar:بدّي}.'
@@ -50,6 +44,12 @@ exercises:
   - קפה
   - תודה
   answer: 1
+- kind: intro_card
+  item: w.mayy
+- kind: intro_card
+  item: w.aseer
+- kind: intro_card
+  item: w.shukran
 - kind: match_pairs
   pairs:
   - ar:

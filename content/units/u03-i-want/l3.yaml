@@ -29,10 +29,6 @@ exercises:
   item: c.law_samaht
 - kind: intro_card
   item: c.tfaddal
-- kind: intro_card
-  item: c.el_afu
-- kind: intro_card
-  item: w.kteer
 - kind: tip_card
   titleHe: 'מי אומר מה? {ar:لو سمحت}, {ar:تفضّل}, {ar:العفو}'
   bodyHe: |-
@@ -63,6 +59,10 @@ exercises:
   - לא, תודה
   - 'מה {אתה|את} רוצה?'
   answer: 0
+- kind: intro_card
+  item: c.el_afu
+- kind: intro_card
+  item: w.kteer
 - kind: match_pairs
   pairs:
   - ar:

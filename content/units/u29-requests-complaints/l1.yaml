@@ -26,6 +26,8 @@ exercises:
   item: c.mumkin_tsa3edni
 - kind: intro_card
   item: c.shu_fi
+- kind: intro_card
+  item: w.musaa3ade
 - kind: tip_card
   titleHe: מבקשים עזרה
   bodyHe: |-
@@ -49,10 +51,21 @@ exercises:
   - אתה רוצה עזרה?
   - אתה צריך לחכות?
   answer: 1
-- kind: intro_card
-  item: w.musaa3ade
+- kind: tile_build
+  promptHe: בטח! מה קרה?
+  answer:
+    ar: أكيد! شو في؟
+    heTranslit: אַכִּיד! שוּ פִי?
+  distractors:
+  - وين
+  - ليش
+  - مين
 - kind: intro_card
   item: f.law_samaht_mumkin_X
+- kind: intro_card
+  item: w.jaar
+- kind: intro_card
+  item: w.mista3jil
 - kind: what_would_you_say
   situationHe: "{אתה הולך|את הולכת} ברחוב בחיפה ולא {מוצא|מוצאת} את התחנה. {אתה רוצה|את רוצה} לבקש עזרה מאישה מבוגרת. מה {תגיד|תגידי} לה?"
   options:
@@ -64,19 +77,6 @@ exercises:
     heTranslit: שוּ פִי?
   answer: 1
   explainHe: מדברים עם אישה, ולכן אומרים {ar:لو سمحتِ} ו-{ar:تساعديني}.
-- kind: tile_build
-  promptHe: סליחה, תוכל לחכות רגע? (מדברים עם גבר)
-  answer:
-    ar: لو سمحت، ممكن تستنّى لحظة؟
-    heTranslit: לַו סַמַחְתּ, מֻמְכִּן תִסְתַנַּא לַחְטַ'ה?
-  distractors:
-  - بكرا
-  - رحت
-  - وين
-- kind: intro_card
-  item: w.jaar
-- kind: intro_card
-  item: w.mista3jil
 - kind: match_pairs
   pairs:
   - ar:
@@ -99,6 +99,15 @@ exercises:
       ar: لحظة
       heTranslit: לַחְטַ'ה
     he: רגע
+- kind: tile_build
+  promptHe: סליחה, תוכל לחכות רגע? (מדברים עם גבר)
+  answer:
+    ar: لو سمحت، ممكن تستنّى لحظة؟
+    heTranslit: לַו סַמַחְתּ, מֻמְכִּן תִסְתַנַּא לַחְטַ'ה?
+  distractors:
+  - بكرا
+  - رحت
+  - وين
 - kind: translate_select
   promptHe: השכנה צריכה עזרה.
   options:
@@ -112,15 +121,6 @@ exercises:
     heTranslit: אִלְגַ'ארַה מַא בִּדְּהַא מֻסַאעַדֶה.
   answer: 2
   explainHe: '{ar:بدّها} פירושו "היא רוצה" או "היא צריכה", ו-{ar:الجارة} היא השכנה.'
-- kind: tile_build
-  promptHe: בטח! מה קרה?
-  answer:
-    ar: أكيد! شو في؟
-    heTranslit: אַכִּיד! שוּ פִי?
-  distractors:
-  - وين
-  - ليش
-  - مين
 - kind: speak
   target:
     ar: أنا مستعجل! ممكن تساعدني؟ / أنا مستعجلة! ممكن تساعدني؟

@@ -22,12 +22,6 @@ exercises:
   item: c.rah_yrooh
 - kind: intro_card
   item: c.rah_nrooh
-- kind: intro_card
-  item: g.future_rah
-- kind: intro_card
-  item: w.seef
-- kind: intro_card
-  item: w.ba7r
 - kind: grammar_tip
 - kind: tip_card
   titleHe: '{ar:رح} לפני הפועל, בלי {ar:ب}'
@@ -52,6 +46,18 @@ exercises:
   - رايح
   - رحت
   - مبارح
+- kind: fill_gap
+  sentence:
+    ar: كريم رح يروح بكرا
+    heTranslit: כַּרִים רַח יְרוּח בֻּכְּרַא
+  gapIndex: 2
+  options:
+  - تروح
+  - يروح
+  - نروح
+  answer: 1
+  meaningHe: כרים ילך מחר
+  explainHe: כרים הוא "הוא", ולכן הפועל הוא {ar:يروح}.
 - kind: tile_build
   promptHe: אנחנו נלך יחד
   answer:
@@ -64,6 +70,12 @@ exercises:
   - رحت
   - مبارح
   - بكرا
+- kind: intro_card
+  item: g.future_rah
+- kind: intro_card
+  item: w.seef
+- kind: intro_card
+  item: w.ba7r
 - kind: tile_build
   promptHe: בקיץ נלך לים
   answer:
@@ -85,18 +97,6 @@ exercises:
   answer: 1
   meaningHe: מחר אני אלך
   explainHe: כשמדברים על מחר, שמים {ar:رح} לפני צורת הבקשה.
-- kind: fill_gap
-  sentence:
-    ar: كريم رح يروح بكرا
-    heTranslit: כַּרִים רַח יְרוּח בֻּכְּרַא
-  gapIndex: 2
-  options:
-  - تروح
-  - يروح
-  - نروح
-  answer: 1
-  meaningHe: כרים ילך מחר
-  explainHe: כרים הוא "הוא", ולכן הפועל הוא {ar:يروح}.
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: נלך לים."
   target:

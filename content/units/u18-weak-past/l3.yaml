@@ -25,15 +25,6 @@ exercises:
 - kind: intro_card
   item: c.shaaf
   explainHe: '{ar:شاف} פירושה "הוא ראה". היא שונה מהציווי {ar:شوف}.'
-- kind: intro_card
-  item: c.shuft
-  explainHe: '{ar:شفت} פירושה "ראיתי". התנועה קצרה, והצורה זהה לגבר ולאישה שמדברים על עצמם.'
-- kind: intro_card
-  item: c.shafat
-- kind: intro_card
-  item: c.shufna
-- kind: intro_card
-  item: c.shaafu
 - kind: grammar_tip
 - kind: tip_card
   titleHe: איך אומרים "ראיתי"
@@ -49,6 +40,47 @@ exercises:
     heTranslit: אַנַא שֻפְת אִלְבַּאס.
   - ar: إحنا شفنا حيفا.
     heTranslit: אִחְנַא שֻפְנַא חֵיפַא.
+- kind: intro_card
+  item: c.shuft
+  explainHe: '{ar:شفت} פירושה "ראיתי". התנועה קצרה, והצורה זהה לגבר ולאישה שמדברים על עצמם.'
+- kind: intro_card
+  item: c.shafat
+- kind: intro_card
+  item: c.shufna
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני ראיתי את השוק."
+  target:
+    ar: أنا شفت السوق
+    heTranslit: אַנַא שֻפְת אִסּוּא
+- kind: tile_build
+  promptHe: ג'ודי ראתה את השוק
+  answer:
+    ar: جودي شافت السوق
+    heTranslit: ג'וּדִי שַאפַת אִסּוּא
+  distractors:
+  - راحت
+  - الباص
+  - حيفا
+- kind: tile_build
+  promptHe: אנחנו ראינו את חיפה
+  answer:
+    ar: إحنا شفنا حيفا
+    heTranslit: אִחְנַא שֻפְנַא חֵיפַא
+  distractors:
+  - رحنا
+  - السوق
+  - البيت
+- kind: intro_card
+  item: c.shaafu
+- kind: tile_build
+  promptHe: הם ראו את השוק
+  answer:
+    ar: هنّي شافوا السوق
+    heTranslit: הֻנִּי שַאפוּ אִסּוּא
+  distractors:
+  - رحنا
+  - الباص
+  - البيت
 - kind: fill_gap
   sentence:
     ar: كريم شاف حيفا
@@ -61,38 +93,6 @@ exercises:
   - شفت
   answer: 0
   explainHe: על "הוא" אומרים {ar:شاف}, עם הברה ארוכה.
-- kind: tile_build
-  promptHe: אנחנו ראינו את חיפה
-  answer:
-    ar: إحنا شفنا حيفا
-    heTranslit: אִחְנַא שֻפְנַא חֵיפַא
-  distractors:
-  - رحنا
-  - السوق
-  - البيت
-- kind: tile_build
-  promptHe: ג'ודי ראתה את השוק
-  answer:
-    ar: جودي شافت السوق
-    heTranslit: ג'וּדִי שַאפַת אִסּוּא
-  distractors:
-  - راحت
-  - الباص
-  - حيفا
-- kind: tile_build
-  promptHe: הם ראו את השוק
-  answer:
-    ar: هنّي شافوا السوق
-    heTranslit: הֻנִּי שַאפוּ אִסּוּא
-  distractors:
-  - رحنا
-  - الباص
-  - البيت
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני ראיתי את השוק."
-  target:
-    ar: أنا شفت السوق
-    heTranslit: אַנַא שֻפְת אִסּוּא
 - kind: say_he_to_ar
   promptHe: אני באתי מנצרת
   target:
@@ -108,10 +108,10 @@ exercises:
     ar: أنا شفت الباص
     heTranslit: אַנַא שֻפְת אִלְבַּאס
   options:
-    - ג'ודי ראתה את השוק
-    - אני ראיתי את האוטובוס
-    - הוא ראה את האוטובוס
-    - הם ראו את השוק
+  - ג'ודי ראתה את השוק
+  - אני ראיתי את האוטובוס
+  - הוא ראה את האוטובוס
+  - הם ראו את השוק
   answer: 1
 - kind: type_translit
   prompt:

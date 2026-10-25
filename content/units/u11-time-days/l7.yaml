@@ -28,6 +28,8 @@ exercises:
   item: w.tlateen
 - kind: intro_card
   item: g.tens
+- kind: intro_card
+  item: w.d2ee2a
 - kind: tip_card
   titleHe: עשרות עם ־ין, כמו ־ים בעברית
   bodyHe: |-
@@ -40,6 +42,20 @@ exercises:
     heTranslit: תְלַאתִין שֵיכֶּל
   - ar: خمسين شيكل
     heTranslit: ח'ַמְסִין שֵיכֶּל
+- kind: tip_card
+  titleHe: דקות, פעמיים ובערך
+  bodyHe: |-
+    {ar:عشرين دقيقة} = עשרים דקות: גם כאן השם ביחיד.
+    {ar:مرّتين} = פעמיים, זוגי כמו {ar:يومين} ו-{ar:ساعتين}.
+    {ar:تقريبا} = בערך: {ar:الساعة تقريبا ثلاثة} (השעה בערך שלוש).
+  examples:
+  - ar: عشرين دقيقة
+    heTranslit: עִשְׁרִין דְאִיאַה
+  - ar: مرّتين بالأسبوع
+    heTranslit: מַרְתֵין בִּלְאֻסְבּוּע
+  - ar: الساعة تقريبا ثلاثة
+    heTranslit: אִסַּאעַה תַאְרִיבַּן תַלַאתֶה
+    translitOverride: true
 - kind: listen_select
   prompt: w.tlateen
   options:
@@ -47,6 +63,23 @@ exercises:
   - שלושה עשר
   - שלוש
   - עשרים
+  answer: 0
+- kind: intro_card
+  item: w.marrteen
+- kind: intro_card
+  item: w.ta2reeban
+- kind: translate_select
+  promptHe: בערך שעתיים
+  options:
+  - ar: تقريبا ساعتين
+    heTranslit: תַאְרִיבַּן סַאעְתֵין
+    translitOverride: true
+  - ar: مرّتين
+    heTranslit: מַרְתֵין
+  - ar: ساعتين و نص
+    heTranslit: סַאעְתֵין וּנֻצּ
+  - ar: ثلاثين دقيقة
+    heTranslit: תְלַאתִין דְאִיאַה
   answer: 0
 - kind: match_pairs
   pairs:
@@ -70,26 +103,6 @@ exercises:
       ar: تسعين
       heTranslit: תִסְעִין
     he: תשעים (90)
-- kind: intro_card
-  item: w.d2ee2a
-- kind: intro_card
-  item: w.marrteen
-- kind: intro_card
-  item: w.ta2reeban
-- kind: tip_card
-  titleHe: דקות, פעמיים ובערך
-  bodyHe: |-
-    {ar:عشرين دقيقة} = עשרים דקות: גם כאן השם ביחיד.
-    {ar:مرّتين} = פעמיים, זוגי כמו {ar:يومين} ו-{ar:ساعتين}.
-    {ar:تقريبا} = בערך: {ar:الساعة تقريبا ثلاثة} (השעה בערך שלוש).
-  examples:
-  - ar: عشرين دقيقة
-    heTranslit: עִשְׁרִין דְאִיאַה
-  - ar: مرّتين بالأسبوع
-    heTranslit: מַרְתֵין בִּלְאֻסְבּוּע
-  - ar: الساعة تقريبا ثلاثة
-    heTranslit: אִסַּאעַה תַאְרִיבַּן תַלַאתֶה
-    translitOverride: true
 - kind: tile_build
   promptHe: אני אבוא בעוד עשרים דקות
   answer:
@@ -160,19 +173,6 @@ exercises:
       heTranslit: מַע אִסַּלַאמֶה!
     userTask: speak
     hintHe: "{היפרד|היפרדי}"
-- kind: translate_select
-  promptHe: בערך שעתיים
-  options:
-  - ar: تقريبا ساعتين
-    heTranslit: תַאְרִיבַּן סַאעְתֵין
-    translitOverride: true
-  - ar: مرّتين
-    heTranslit: מַרְתֵין
-  - ar: ساعتين و نص
-    heTranslit: סַאעְתֵין וּנֻצּ
-  - ar: ثلاثين دقيقة
-    heTranslit: תְלַאתִין דְאִיאַה
-  answer: 0
 - kind: say_he_to_ar
   promptHe: שלושים דקות
   target:

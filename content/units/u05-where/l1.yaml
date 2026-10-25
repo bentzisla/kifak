@@ -23,14 +23,6 @@ exercises:
   item: f.ween_X
 - kind: intro_card
   item: w.hon
-- kind: intro_card
-  item: w.hunak
-- kind: intro_card
-  item: w.areeb
-- kind: intro_card
-  item: w.baaeed
-- kind: intro_card
-  item: c.areeb_min
 - kind: tip_card
   titleHe: "{ar:وين} ו-{ar:هون} — ערבית של דיבור"
   bodyHe: 'בספרי לימוד של ערבית ספרותית פותחים ב-{ar:أين} (איפה) וב-{ar:هنا} (כאן). בדיבור היומיומי אומרים {ar:وين} ו-{ar:هون}. אם {תגיד|תגידי} את הצורות הספרותיות, יבינו אותך — אבל {תישמע|תישמעי} כמו {קריין|קריינית} חדשות.'
@@ -56,14 +48,12 @@ exercises:
   - 'קרוב'
   - 'רחוק'
   answer: 0
-- kind: listen_select
-  prompt: w.areeb
-  options:
-  - 'קרוב'
-  - 'רחוק'
-  - 'כאן'
-  - 'שם'
-  answer: 0
+- kind: intro_card
+  item: w.hunak
+- kind: intro_card
+  item: w.areeb
+- kind: intro_card
+  item: w.baaeed
 - kind: match_pairs
   pairs:
   - ar:
@@ -82,6 +72,29 @@ exercises:
       ar: أنا
       heTranslit: אַנַא
     he: אני
+- kind: listen_select
+  prompt: w.areeb
+  options:
+  - 'קרוב'
+  - 'רחוק'
+  - 'כאן'
+  - 'שם'
+  answer: 0
+- kind: what_would_you_say
+  situationHe: שואלים אותך איפה {אתה|את}, ו{אתה|את} ממש כאן.
+  options:
+  - ar: أنا هون
+    heTranslit: אַנַא הוֹן
+  - ar: أنا هناك
+    heTranslit: אַנַא הֻנַאכּ
+  - ar: وين تل أبيب؟
+    heTranslit: וֵין תֵּל אַבִּיבּ?
+  - ar: أنا بعيد
+    heTranslit: אַנַא בַּעִיד
+  answer: 0
+  explainHe: 'אין "להיות" בהווה (כמו ביחידה 2): פשוט אומרים {ar:أنا} ואז המקום — {ar:أنا هون}, "אני כאן".'
+- kind: intro_card
+  item: c.areeb_min
 - kind: match_pairs
   pairs:
   - ar:
@@ -113,19 +126,6 @@ exercises:
     heTranslit: וֵין חֵיפַא?
   answer: 0
   explainHe: '{ar:وين} פותחת את השאלה ואחריה השם, בלי "האם" ובלי פועל: {ar:وين تل أبيب؟}'
-- kind: what_would_you_say
-  situationHe: שואלים אותך איפה {אתה|את}, ו{אתה|את} ממש כאן.
-  options:
-  - ar: أنا هون
-    heTranslit: אַנַא הוֹן
-  - ar: أنا هناك
-    heTranslit: אַנַא הֻנַאכּ
-  - ar: وين تل أبيب؟
-    heTranslit: וֵין תֵּל אַבִּיבּ?
-  - ar: أنا بعيد
-    heTranslit: אַנַא בַּעִיד
-  answer: 0
-  explainHe: 'אין "להיות" בהווה (כמו ביחידה 2): פשוט אומרים {ar:أنا} ואז המקום — {ar:أنا هون}, "אני כאן".'
 - kind: tile_build
   promptHe: קרוב לחיפה
   answer:

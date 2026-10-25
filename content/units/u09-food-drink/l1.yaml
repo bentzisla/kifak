@@ -27,6 +27,8 @@ exercises:
   item: f.biddi_akol_X
 - kind: intro_card
   item: f.biddi_ashrab_X
+- kind: intro_card
+  item: w.jawaan
 - kind: tip_card
   titleHe: בערבית אין ל' לפני הפועל
   bodyHe: |-
@@ -39,16 +41,6 @@ exercises:
     heTranslit: בִּדִּי אַאכוֹל
   - ar: بدّي أشرب
     heTranslit: בִּדִּי אַשְרַבּ
-- kind: intro_card
-  item: w.jawaan
-- kind: intro_card
-  item: w.atshaan
-- kind: intro_card
-  item: w.khubz
-- kind: intro_card
-  item: c.biddak_takol
-- kind: intro_card
-  item: c.biddak_tishrab
 - kind: listen_select
   prompt: w.jawaan
   options:
@@ -57,6 +49,12 @@ exercises:
   - עייף
   - שבע
   answer: 0
+- kind: intro_card
+  item: w.atshaan
+- kind: intro_card
+  item: w.khubz
+- kind: intro_card
+  item: c.biddak_takol
 - kind: listen_select
   prompt: w.atshaan
   options:
@@ -73,6 +71,20 @@ exercises:
   - לחם
   - מים
   answer: 2
+- kind: intro_card
+  item: c.biddak_tishrab
+- kind: translate_select
+  promptHe: אתה רוצה לאכול? (פונים לגבר)
+  options:
+  - ar: بدّك تاكل؟
+    heTranslit: בִּדַּכּ תַאכוֹל?
+  - ar: بدّك تشرب؟
+    heTranslit: בִּדַּכּ תִשְרַבּ?
+  - ar: بدّي آكل
+    heTranslit: בִּדִּי אַאכוֹל
+  - ar: شو بدّك؟
+    heTranslit: שוּ בִּדַּכּ?
+  answer: 0
 - kind: match_pairs
   pairs:
   - ar:
@@ -95,18 +107,6 @@ exercises:
       ar: خبز
       heTranslit: ח'ֻבְּז
     he: לחם
-- kind: translate_select
-  promptHe: אתה רוצה לאכול? (פונים לגבר)
-  options:
-  - ar: بدّك تاكل؟
-    heTranslit: בִּדַּכּ תַאכוֹל?
-  - ar: بدّك تشرب؟
-    heTranslit: בִּדַּכּ תִשְרַבּ?
-  - ar: بدّي آكل
-    heTranslit: בִּדִּי אַאכוֹל
-  - ar: شو بدّك؟
-    heTranslit: שוּ בִּדַּכּ?
-  answer: 0
 - kind: tile_build
   promptHe: אני {רעב|רעבה}. אני רוצה לאכול!
   answer:

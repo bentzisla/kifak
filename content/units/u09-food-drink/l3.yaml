@@ -27,14 +27,6 @@ exercises:
   item: w.helw
 - kind: intro_card
   item: w.shbaan
-- kind: intro_card
-  item: c.sahhteen
-- kind: intro_card
-  item: w.enab
-- kind: intro_card
-  item: w.rumman
-- kind: intro_card
-  item: w.lahm
 - kind: tip_card
   titleHe: ⚠ {ar:لحم} היא בשר, לא לחם
   bodyHe: |-
@@ -45,6 +37,17 @@ exercises:
     heTranslit: בִּדִּי אַאכוֹל לַחְם
   - ar: بدّي آكل خبز
     heTranslit: בִּדִּי אַאכוֹל ח'ֻבְּז
+- kind: intro_card
+  item: c.sahhteen
+- kind: intro_card
+  item: w.enab
+- kind: intro_card
+  item: w.rumman
+- kind: listen_type
+  audio: c.sahhteen
+  answers:
+  - صحّتين
+  - صحتين
 - kind: match_pairs
   pairs:
   - ar:
@@ -67,15 +70,8 @@ exercises:
       ar: رمّان
       heTranslit: רֻמַּאן
     he: רימון
-- kind: tile_build
-  promptHe: האוכל טעים מאוד!
-  answer:
-    ar: الأكل زاكي كتير!
-    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר!
-  distractors:
-  - حلو
-  - لحم
-  - شبعان
+- kind: intro_card
+  item: w.lahm
 - kind: tile_build
   promptHe: אני רוצה לאכול אורז ובשר
   answer:
@@ -85,6 +81,15 @@ exercises:
   - خبز
   - زاكي
   - عنب
+- kind: tile_build
+  promptHe: האוכל טעים מאוד!
+  answer:
+    ar: الأكل زاكي كتير!
+    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר!
+  distractors:
+  - حلو
+  - لحم
+  - شبعان
 - kind: tile_build
   promptHe: אני {שבע|שבעה}. האוכל טעים מאוד!
   answer:
@@ -101,11 +106,6 @@ exercises:
   - جوعان
   - رمّان
   - حلو
-- kind: listen_type
-  audio: c.sahhteen
-  answers:
-  - صحّتين
-  - صحتين
 - kind: say_he_to_ar
   promptHe: אני רוצה לאכול ביצים ולחם
   target:

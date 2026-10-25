@@ -3,124 +3,124 @@ id: u07.l4
 type: grammar
 titleHe: "שלי, שלך ושלו"
 newItems:
-  - g.poss_suffix
-  - w.axuuk
-  - w.axuuh
-  - w.axuuha
+- g.poss_suffix
+- w.axuuk
+- w.axuuh
+- w.axuuha
 reviewItems:
-  - w.axuuy
-  - w.ukhti
-  - w.ismu
-  - w.isma
-  - w.ibni
-  - w.eele
-  - f.shu_ism_X
-  - f.hada_X
-  - w.ya
+- w.axuuy
+- w.ukhti
+- w.ismu
+- w.isma
+- w.ibni
+- w.eele
+- f.shu_ism_X
+- f.hada_X
+- w.ya
 exercises:
-  - kind: intro_card
-    item: g.poss_suffix
-  - kind: intro_card
-    item: w.axuuk
-  - kind: intro_card
-    item: w.axuuh
-  - kind: intro_card
-    item: w.axuuha
-  - kind: grammar_tip
-  - kind: tip_card
-    titleHe: "{ar:ـو} בדיבור, {ar:ـه} בכתב"
-    bodyHe: "אחרי עיצור הסיומת \"שלו\" נשמעת כמו \"ו\": {ar:اسمو} (אִסְמוֹ), {ar:أختو} (אֻח'ְתוֹ). אחרי תנועה, כמו ב-{ar:أخو}, היא נשמעת כמו \"ה\": {ar:أخوه} (אַח'וּה). זה אותו \"שלו\"."
-    examples:
-      - ar: اسمو
-        heTranslit: אִסְמוֹ
-      - ar: أخوه
-        heTranslit: אַח'וּה
-  - kind: tile_build
-    promptHe: זה אחיה
-    answer:
-      ar: هاد أخوها
-      heTranslit: הַאד אַח'וּהַא
-    distractors:
-      - أخوه
-      - أخوي
-      - هاي
-  - kind: tile_build
-    promptHe: זאת אחותו
-    answer:
-      ar: هاي أختو
-      heTranslit: הַאי אֻח'ְתוֹ
-    distractors:
-      - أختها
-      - أختي
-      - هاد
-  - kind: tile_build
-    promptHe: מה שם אחיך, כרים?
-    answer:
-      ar: شو اسم أخوك يا كريم؟
-      heTranslit: שוּ אִסְם אַח'וּכּ יַא כַּרִים?
-    alsoAccept:
-    - ar: يا كريم، شو اسم أخوك؟
-      heTranslit: יַא כַּרִים, שוּ אִסְם אַח'וּכּ?
-    distractors:
-      - اسمو
-      - أخوي
-      - ابني
-    explainHe: "{ar:يا} לפני שם הפונה: {ar:يا كريم}."
-  - kind: say_he_to_ar
-    promptHe: זה אחיה
-    target:
-      ar: هاد أخوها
-      heTranslit: הַאד אַח'וּהַא
-  - kind: type_ar
-    promptHe: איך אומרים "אחיו"?
-    answers:
-      - أخوه
-      - اخوه
-      - أخوو
-    answersTranslit:
-      - 'אַח''וּה'
-      - 'אחוה'
-      - 'אחוו'
-  - kind: listen_select
-    prompt:
-      ar: هاي أختو
-      heTranslit: הַאי אֻח'ְתוֹ
-    options:
-      - זה אחיה
-      - זאת אחותו
-      - שמו סאמר
-      - זאת סבתי
-    answer: 1
-  - kind: tile_build
-    promptHe: שמו סאמר
-    answer:
-      ar: اسمو سامر
-      heTranslit: אִסְמוֹ סַאמֵר
-    distractors:
-      - اسمها
-      - اسمي
-      - ليلى
-  - kind: say_he_to_ar
-    promptHe: זאת סבתי
-    target:
-      ar: هاي ستّي
-      heTranslit: הַאי סִתִּי
-  - kind: tile_build
-    promptHe: זה אחי וזאת אחותי
-    answer:
-      ar: هاد أخوي وهاي أختي
-      heTranslit: הַאד אַח'וּי וּהַאי אֻח'ְתִי
-    distractors:
-      - أخوك
-      - أخوه
-      - ستّي
-  - kind: say_he_to_ar
-    promptHe: יש לי ילדים
-    target:
-      ar: عندي ولاد
-      heTranslit: עִנְדִי וְלַאד
-  - kind: speak
-    target:
-      ar: شو اسم أخوك؟
-      heTranslit: שוּ אִסְם אַח'וּכּ?
-    promptHe: "{שאל|שאלי} את כרים: מה שם אחיך?"
+- kind: intro_card
+  item: g.poss_suffix
+- kind: intro_card
+  item: w.axuuk
+- kind: intro_card
+  item: w.axuuh
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: "{ar:ـو} בדיבור, {ar:ـه} בכתב"
+  bodyHe: "אחרי עיצור הסיומת \"שלו\" נשמעת כמו \"ו\": {ar:اسمو} (אִסְמוֹ), {ar:أختو} (אֻח'ְתוֹ). אחרי תנועה, כמו ב-{ar:أخو}, היא נשמעת כמו \"ה\": {ar:أخوه} (אַח'וּה). זה אותו \"שלו\"."
+  examples:
+  - ar: اسمو
+    heTranslit: אִסְמוֹ
+  - ar: أخوه
+    heTranslit: אַח'וּה
+- kind: tile_build
+  promptHe: מה שם אחיך, כרים?
+  answer:
+    ar: شو اسم أخوك يا كريم؟
+    heTranslit: שוּ אִסְם אַח'וּכּ יַא כַּרִים?
+  alsoAccept:
+  - ar: يا كريم، شو اسم أخوك؟
+    heTranslit: יַא כַּרִים, שוּ אִסְם אַח'וּכּ?
+  distractors:
+  - اسمو
+  - أخوي
+  - ابني
+  explainHe: "{ar:يا} לפני שם הפונה: {ar:يا كريم}."
+- kind: intro_card
+  item: w.axuuha
+- kind: tile_build
+  promptHe: זה אחיה
+  answer:
+    ar: هاد أخوها
+    heTranslit: הַאד אַח'וּהַא
+  distractors:
+  - أخوه
+  - أخوي
+  - هاي
+- kind: tile_build
+  promptHe: זאת אחותו
+  answer:
+    ar: هاي أختو
+    heTranslit: הַאי אֻח'ְתוֹ
+  distractors:
+  - أختها
+  - أختي
+  - هاد
+- kind: say_he_to_ar
+  promptHe: זה אחיה
+  target:
+    ar: هاد أخوها
+    heTranslit: הַאד אַח'וּהַא
+- kind: type_ar
+  promptHe: איך אומרים "אחיו"?
+  answers:
+  - أخوه
+  - اخوه
+  - أخوو
+  answersTranslit:
+  - 'אַח''וּה'
+  - 'אחוה'
+  - 'אחוו'
+- kind: listen_select
+  prompt:
+    ar: هاي أختو
+    heTranslit: הַאי אֻח'ְתוֹ
+  options:
+  - זה אחיה
+  - זאת אחותו
+  - שמו סאמר
+  - זאת סבתי
+  answer: 1
+- kind: tile_build
+  promptHe: שמו סאמר
+  answer:
+    ar: اسمو سامر
+    heTranslit: אִסְמוֹ סַאמֵר
+  distractors:
+  - اسمها
+  - اسمي
+  - ليلى
+- kind: say_he_to_ar
+  promptHe: זאת סבתי
+  target:
+    ar: هاي ستّي
+    heTranslit: הַאי סִתִּי
+- kind: tile_build
+  promptHe: זה אחי וזאת אחותי
+  answer:
+    ar: هاد أخوي وهاي أختي
+    heTranslit: הַאד אַח'וּי וּהַאי אֻח'ְתִי
+  distractors:
+  - أخوك
+  - أخوه
+  - ستّي
+- kind: say_he_to_ar
+  promptHe: יש לי ילדים
+  target:
+    ar: عندي ولاد
+    heTranslit: עִנְדִי וְלַאד
+- kind: speak
+  target:
+    ar: شو اسم أخوك؟
+    heTranslit: שוּ אִסְם אַח'וּכּ?
+  promptHe: "{שאל|שאלי} את כרים: מה שם אחיך?"

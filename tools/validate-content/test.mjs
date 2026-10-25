@@ -1034,5 +1034,16 @@ check('an msaContrast note with authoring words or Latin is a warning (CB-03)', 
 check('...a learner sentence with {ar:} passes', !hasWarn(msaNote({ ar: 'تحية', note: 'כך כותבים בספרים; בדיבור {ar:مرحبا}' }), /authoring words|spelled like/));
 check('an msaContrast spelled like the spoken word is a warning (CB-03)', hasWarn(msaNote({ ar: 'مرحبا', note: 'אותו דבר' }), /spelled like the spoken word/));
 
+const introRun = (n) => mutated((edit) => edit(L1, (d) => {
+  const intros = d.exercises.filter((e) => e.kind === 'intro_card');
+  d.exercises = [...Array(n).fill(intros[0]), ...d.exercises.filter((e) => e.kind !== 'intro_card'), ...intros];
+}));
+check('more than 3 intro cards in a row is a warning (PED-02)', hasWarn(introRun(4), /More than 3 intro cards in a row/));
+check('...3 in a row is not', !hasWarn(mutated((edit) => edit(L1, (d) => {
+  const intros = d.exercises.filter((e) => e.kind === 'intro_card');
+  const others = d.exercises.filter((e) => e.kind !== 'intro_card');
+  d.exercises = intros.flatMap((c, i) => (i % 3 === 2 ? [c, ...others.splice(0, 1)] : [c])).concat(others);
+})), /More than 3 intro cards in a row/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

@@ -25,14 +25,6 @@ exercises:
   item: f.yom_X
 - kind: intro_card
   item: w.elhad
-- kind: intro_card
-  item: w.elitnen
-- kind: intro_card
-  item: w.eltalat
-- kind: intro_card
-  item: w.elarba3
-- kind: intro_card
-  item: w.elkhamis
 - kind: tip_card
   titleHe: ימים עם שמות של מספרים
   bodyHe: |-
@@ -55,6 +47,28 @@ exercises:
   - יום חמישי
   - יום רביעי
   answer: 1
+- kind: intro_card
+  item: w.elitnen
+- kind: intro_card
+  item: w.eltalat
+- kind: intro_card
+  item: w.elarba3
+- kind: tile_build
+  promptHe: יום שני
+  answer:
+    ar: يوم الاثنين
+    heTranslit: יוֹם אִלְאִתְנֵין
+  distractors:
+  - الأحد
+  - الثلاثا
+  - الأربعا
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: יום שלישי"
+  target:
+    ar: يوم الثلاثا
+    heTranslit: יוֹם אִתַּלַאתַא
+- kind: intro_card
+  item: w.elkhamis
 - kind: listen_type
   audio:
     ar: يوم الخميس
@@ -70,15 +84,6 @@ exercises:
   - الاثنين
   - الثلاثا
   - الخميس
-- kind: tile_build
-  promptHe: יום שני
-  answer:
-    ar: يوم الاثنين
-    heTranslit: יוֹם אִלְאִתְנֵין
-  distractors:
-  - الأحد
-  - الثلاثا
-  - الأربعا
 - kind: tile_build
   promptHe: אתמול היה יום חמישי
   answer:
@@ -101,11 +106,6 @@ exercises:
   alsoAccept:
   - ar: إيمتى؟ هلأ!
     heTranslit: אֵימְתַא? הַלַּא!
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: יום שלישי"
-  target:
-    ar: يوم الثلاثا
-    heTranslit: יוֹם אִתַּלַאתַא
 - kind: speak_respond
   questionAudio:
     ar: إيمتى؟

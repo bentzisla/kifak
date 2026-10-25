@@ -46,14 +46,6 @@ exercises:
   examples:
   - ar: ممكن قهوة، الله يخلّيك؟ من عيوني!
     heTranslit: מֻמְכִּן אַהְוֶה, אַלְלַה יְח'ַלִּיכּ? מִן עְיוּנִי!
-- kind: listen_select
-  prompt: c.min_3yooni
-  options:
-  - לילה טוב
-  - בשמחה (כשמבקשים ממך)
-  - בתיאבון
-  - בהצלחה
-  answer: 1
 - kind: tile_build
   promptHe: 'אפשר את החשבון, בבקשה? (ה"בבקשה" החם, מילולית "שאלוהים ישמור אותך"; מדברים עם גבר)'
   answer:
@@ -62,6 +54,14 @@ exercises:
   distractors:
   - قلبك
   - بالتوفيق
+- kind: listen_select
+  prompt: c.min_3yooni
+  options:
+  - לילה טוב
+  - בשמחה (כשמבקשים ממך)
+  - בתיאבון
+  - בהצלחה
+  answer: 1
 - kind: say_he_to_ar
   promptHe: טוב שחזרת בשלום! איך הבריאות שלך עכשיו? (מדברים עם גבר)
   target:

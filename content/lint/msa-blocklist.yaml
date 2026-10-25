@@ -184,22 +184,22 @@ copyContrast:
     path: cultureCards[1].bodyHe
     note: لم / لن named as the school (MSA) negation that sounds too formal
   - file: units/u03-i-want/l1.yaml
-    path: exercises[6].bodyHe
+    path: exercises[3].bodyHe
     note: أريد named as the written form; spoken بدّي
   - file: units/u03-i-want/l3.yaml
     path: exercises[11].explainHe
     note: كثير named as the written spelling; spoken كتير
   - file: units/u03-i-want/l4.yaml
-    path: exercises[10].bodyHe
+    path: exercises[11].bodyHe
     note: لا أريد / ليس named as the written negation; spoken ما بدّي / مش
   - file: units/u04-there-is/l1.yaml
-    path: exercises[6].bodyHe
+    path: exercises[3].bodyHe
     note: هل يوجد named as the written question; spoken في
   - file: units/u05-where/l1.yaml
-    path: exercises[7].bodyHe
+    path: exercises[3].bodyHe
     note: أين named as the written question word; spoken وين
   - file: units/u07-family/l1.yaml
-    path: exercises[7].bodyHe
+    path: exercises[3].bodyHe
     note: هذا / هذه named as the written forms; spoken هاد / هاي
   - file: units/u07-family/l5.yaml
     path: exercises[3].bodyHe

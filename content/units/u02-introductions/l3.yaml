@@ -24,10 +24,6 @@ exercises:
   item: w.tel_abib
 - kind: intro_card
   item: w.yafa
-- kind: intro_card
-  item: w.kaman
-- kind: intro_card
-  item: w.talib
 - kind: tip_card
   titleHe: "{ar:وأنا كمان} — ״וגם אני״"
   bodyHe: "{ar:و} (ו־) נצמדת ל{ar:أنا}: {ar:وأنا} = ״ואני״. {ar:كمان} פירושו ״גם״, והוא בא אחרי מי שמדבר: {ar:وأنا كمان من يافا} = ״וגם אני מיפו״."
@@ -42,14 +38,6 @@ exercises:
   - יפו
   - נצרת
   answer: 0
-- kind: listen_select
-  prompt: w.yafa
-  options:
-  - תל אביב
-  - יפו
-  - עכו
-  - ירושלים
-  answer: 1
 - kind: match_pairs
   pairs:
   - ar:
@@ -72,15 +60,18 @@ exercises:
       ar: تل أبيب
       heTranslit: תֵּל אַבִּיבּ
     he: תל אביב
-- kind: tile_build
-  promptHe: אני מירושלים
-  answer:
-    ar: أنا من القدس
-    heTranslit: אַנַא מִן אִלְאֻדְס
-  distractors:
-  - يافا
-  - اسمي
-  - كمان
+- kind: listen_select
+  prompt: w.yafa
+  options:
+  - תל אביב
+  - יפו
+  - עכו
+  - ירושלים
+  answer: 1
+- kind: intro_card
+  item: w.kaman
+- kind: intro_card
+  item: w.talib
 - kind: listen_select
   prompt: w.kaman
   options:
@@ -89,21 +80,6 @@ exercises:
   - כן
   - שלום
   answer: 0
-- kind: tile_build
-  explainHe: "{ar:وإنتَ} לגבר, {ar:وإنتِ} לאישה. {ar:و} נצמדת ל{ar:إنتَ}."
-  promptHe: אני מחיפה, ואתה? (פונים לגבר)
-  answer:
-    ar: أنا من حيفا، وإنتَ؟
-    heTranslit: אַנַא מִן חֵיפַא, וּאִנְתֶה?
-  distractors:
-  - عكّا
-  - طالب
-  - اسمي
-- kind: say_he_to_ar
-  promptHe: אני מנצרת
-  target:
-    ar: أنا من الناصرة
-    heTranslit: אַנַא מִן אִנַּאצְרַה
 - kind: tile_build
   explainHe: "גבר: {ar:طالب}, אישה: {ar:طالبة} — הנקבה מקבלת {ar:ـة}. אין {b:להיות}, לכן {ar:أنا طالب} בלי פועל."
   promptHe: אני {סטודנט|סטודנטית}
@@ -121,6 +97,30 @@ exercises:
   - من
   - كمان
   - حيفا
+- kind: tile_build
+  promptHe: אני מירושלים
+  answer:
+    ar: أنا من القدس
+    heTranslit: אַנַא מִן אִלְאֻדְס
+  distractors:
+  - يافا
+  - اسمي
+  - كمان
+- kind: tile_build
+  explainHe: "{ar:وإنتَ} לגבר, {ar:وإنتِ} לאישה. {ar:و} נצמדת ל{ar:إنتَ}."
+  promptHe: אני מחיפה, ואתה? (פונים לגבר)
+  answer:
+    ar: أنا من حيفا، وإنتَ؟
+    heTranslit: אַנַא מִן חֵיפַא, וּאִנְתֶה?
+  distractors:
+  - عكّا
+  - طالب
+  - اسمي
+- kind: say_he_to_ar
+  promptHe: אני מנצרת
+  target:
+    ar: أنا من الناصرة
+    heTranslit: אַנַא מִן אִנַּאצְרַה
 - kind: tile_build
   explainHe: "{ar:و} + {ar:أنا} + {ar:كمان} (גם). ״גם״ בערבית בא אחרי {ar:أنا}, לא לפניו."
   promptHe: גם אני מיפו

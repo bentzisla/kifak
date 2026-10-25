@@ -35,29 +35,6 @@ exercises:
   item: w.shurti
 - kind: intro_card
   item: w.tabbaakh
-- kind: listen_select
-  prompt: w.shurti
-  options:
-  - שוטר
-  - עורך דין
-  - טבח
-  - מתכנת
-  answer: 0
-- kind: tile_build
-  promptHe: אחי שוטר
-  answer:
-    ar: أخوي شرطي
-    heTranslit: אַח'וּי שֻׁרְטִי
-  distractors:
-  - طبّاخ
-  - محامي
-  - إمّي
-- kind: intro_card
-  item: w.bayyaa3
-- kind: intro_card
-  item: w.mwazzaf
-- kind: intro_card
-  item: w.kull
 - kind: tip_card
   titleHe: מקצוע מהפועל, כמו בעברית
   bodyHe: |-
@@ -70,6 +47,20 @@ exercises:
     heTranslit: אֻח'ְתִי מֻחַאמְיֶה
   - ar: كلّ العيلة بتشتغل
     heTranslit: כֻּלּ אִלְעֵילֶה בְּתִשְתְע'ֵל
+- kind: listen_select
+  prompt: w.shurti
+  options:
+  - שוטר
+  - עורך דין
+  - טבח
+  - מתכנת
+  answer: 0
+- kind: intro_card
+  item: w.bayyaa3
+- kind: intro_card
+  item: w.mwazzaf
+- kind: intro_card
+  item: w.kull
 - kind: match_pairs
   pairs:
   - ar:
@@ -92,6 +83,27 @@ exercises:
       ar: موظّف
       heTranslit: מְוַטַּ'ף
     he: פקיד
+- kind: translate_select
+  promptHe: כל המשפחה עובדת
+  options:
+  - ar: كلّ العيلة بتشتغل
+    heTranslit: כֻּלּ אִלְעֵילֶה בְּתִשְתְע'ֵל
+  - ar: كلّ يوم بشتغل
+    heTranslit: כֻּלּ יוֹם בַּשְתְע'ֵל
+  - ar: العيلة كبيرة
+    heTranslit: אִלְעֵילֶה כְּבִּירֶה
+  - ar: أبوي بيشتغل في السوق
+    heTranslit: אַבּוּי בִּישְתְע'ֵל פִי אִסּוּא
+  answer: 0
+- kind: tile_build
+  promptHe: אחי שוטר
+  answer:
+    ar: أخوي شرطي
+    heTranslit: אַח'וּי שֻׁרְטִי
+  distractors:
+  - طبّاخ
+  - محامي
+  - إمّي
 - kind: tile_build
   promptHe: אמא שלי פקידה בבנק
   answer:
@@ -165,18 +177,6 @@ exercises:
     text:
       ar: كلّ العيلة بتشتغل!
       heTranslit: כֻּלּ אִלְעֵילֶה בְּתִשְתְע'ֵל!
-- kind: translate_select
-  promptHe: כל המשפחה עובדת
-  options:
-  - ar: كلّ العيلة بتشتغل
-    heTranslit: כֻּלּ אִלְעֵילֶה בְּתִשְתְע'ֵל
-  - ar: كلّ يوم بشتغل
-    heTranslit: כֻּלּ יוֹם בַּשְתְע'ֵל
-  - ar: العيلة كبيرة
-    heTranslit: אִלְעֵילֶה כְּבִּירֶה
-  - ar: أبوي بيشتغل في السوق
-    heTranslit: אַבּוּי בִּישְתְע'ֵל פִי אִסּוּא
-  answer: 0
 - kind: listen_select
   prompt:
     ar: إمّي موظّفة في البنك

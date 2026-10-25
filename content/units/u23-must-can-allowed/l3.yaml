@@ -24,14 +24,6 @@ exercises:
   item: f.mumkin_X
 - kind: intro_card
   item: c.mumkin_aji
-- kind: intro_card
-  item: c.mumkin_adkhul
-- kind: intro_card
-  item: w.masmooh
-- kind: intro_card
-  item: c.mish_masmooh
-- kind: intro_card
-  item: c.mish_mumkin
 - kind: tip_card
   titleHe: אפשר ומותר
   bodyHe: |-
@@ -64,23 +56,6 @@ exercises:
     items:
     - w.mumkin
     - c.mish_mumkin
-- kind: say_he_to_ar
-  promptHe: אני לא {יכול|יכולה} לבוא היום
-  target:
-    ar: ما بقدر أجي اليوم.
-    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם.
-  alsoAccept:
-  - ar: اليوم ما بقدر أجي.
-    heTranslit: אִלְיוֹם מַא בַּאְדַר אַגִ'י.
-- kind: tile_build
-  promptHe: אפשר להיכנס לרופא?
-  answer:
-    ar: ممكن أدخل عند الدكتور؟
-    heTranslit: מֻמְכִּן אַדְח'ֻל עִנְד אִדֹּכְּתוֹר?
-  distractors:
-  - هلّق
-  - هون
-  - بكرا
 - kind: tile_build
   promptHe: אפשר שאבוא מחר?
   answer: &a1
@@ -93,6 +68,48 @@ exercises:
   - هون
   - تيجي
   - مشغول
+- kind: intro_card
+  item: c.mumkin_adkhul
+- kind: intro_card
+  item: w.masmooh
+- kind: intro_card
+  item: c.mish_masmooh
+- kind: tile_build
+  promptHe: אפשר להיכנס לרופא?
+  answer:
+    ar: ممكن أدخل عند الدكتور؟
+    heTranslit: מֻמְכִּן אַדְח'ֻל עִנְד אִדֹּכְּתוֹר?
+  distractors:
+  - هلّق
+  - هون
+  - بكرا
+- kind: what_would_you_say
+  situationHe: "{אתה|את} רוצה לשאול אם מותר לאכול כאן."
+  options:
+  - *a3
+  - ar: مش مسموح آكل هون.
+    heTranslit: מִש מַסְמוּח אַאכוֹל הוֹן.
+  - *a2
+  answer: 0
+- kind: intro_card
+  item: c.mish_mumkin
+- kind: listen_select
+  prompt: c.mish_mumkin
+  options:
+  - אפשר
+  - אסור
+  - אי אפשר
+  - אולי
+  answer: 2
+  explainHe: "{ar:مش ممكن} = אי אפשר. {ar:مش مسموح} = אסור (אין רשות)."
+- kind: say_he_to_ar
+  promptHe: אני לא {יכול|יכולה} לבוא היום
+  target:
+    ar: ما بقدر أجي اليوم.
+    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم ما بقدر أجي.
+    heTranslit: אִלְיוֹם מַא בַּאְדַר אַגִ'י.
 - kind: say_he_to_ar
   promptHe: לא מותר לי להיכנס עכשיו
   target:
@@ -107,15 +124,6 @@ exercises:
   - مسموح آكل هون
   answersTranslit:
   - מַסְמוּח אַאכוֹל הוֹן
-- kind: listen_select
-  prompt: c.mish_mumkin
-  options:
-  - אפשר
-  - אסור
-  - אי אפשר
-  - אולי
-  answer: 2
-  explainHe: "{ar:مش ممكن} = אי אפשר. {ar:مش مسموح} = אסור (אין רשות)."
 - kind: speak_respond
   questionAudio: *a2
   expected:
@@ -136,11 +144,3 @@ exercises:
   audio: c.mumkin_adkhul
   answers:
   - ممكن أدخل
-- kind: what_would_you_say
-  situationHe: "{אתה|את} רוצה לשאול אם מותר לאכול כאן."
-  options:
-  - *a3
-  - ar: مش مسموح آكل هون.
-    heTranslit: מִש מַסְמוּח אַאכוֹל הוֹן.
-  - *a2
-  answer: 0

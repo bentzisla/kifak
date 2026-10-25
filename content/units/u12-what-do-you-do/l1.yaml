@@ -24,14 +24,6 @@ exercises:
   item: c.shu_shughlak
 - kind: intro_card
   item: f.bashtghil_X
-- kind: intro_card
-  item: c.btishtghil
-- kind: intro_card
-  item: w.shirke
-- kind: intro_card
-  item: w.doktor
-- kind: intro_card
-  item: c.kull_yom
 - kind: tip_card
   titleHe: שואלים במה עובדים עם {ar:بتشتغل}
   bodyHe: |-
@@ -68,6 +60,12 @@ exercises:
   - במה {אתה עובד|את עובדת}?
   - איפה חיפה?
   answer: 2
+- kind: intro_card
+  item: c.btishtghil
+- kind: intro_card
+  item: w.shirke
+- kind: intro_card
+  item: w.doktor
 - kind: listen_select
   prompt: c.btishtghil
   options:
@@ -76,6 +74,17 @@ exercises:
   - כל יום
   - חברה
   answer: 1
+- kind: tile_build
+  promptHe: אני {עובד|עובדת} בחברה בחיפה
+  answer:
+    ar: بشتغل في شركة في حيفا
+    heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא
+  distractors:
+  - مبرمج
+  - دكتور
+  - يوم
+- kind: intro_card
+  item: c.kull_yom
 - kind: match_pairs
   pairs:
   - ar:
@@ -125,15 +134,6 @@ exercises:
   - ar: كلّ يوم
     heTranslit: כֻּלּ יוֹם
   answer: 0
-- kind: tile_build
-  promptHe: אני {עובד|עובדת} בחברה בחיפה
-  answer:
-    ar: بشتغل في شركة في حيفا
-    heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא
-  distractors:
-  - مبرمج
-  - دكتور
-  - يوم
 - kind: speak
   promptHe: "{שאל|שאלי} את כרים: במה אתה עובד?"
   target:

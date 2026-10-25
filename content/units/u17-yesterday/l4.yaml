@@ -24,14 +24,6 @@ exercises:
 - kind: intro_card
   item: c.akal
   explainHe: כאן {ar:أكل} פירושו הוא אכל. המילה שפירושה אוכל, שכבר למדנו, היא מילה אחרת.
-- kind: intro_card
-  item: c.tabakh
-- kind: intro_card
-  item: c.akalna
-- kind: intro_card
-  item: c.li3bu
-- kind: intro_card
-  item: c.abl_shway
 - kind: tip_card
   titleHe: שואלים "מה הוא עשה?" ועונים
   bodyHe: |-
@@ -46,6 +38,13 @@ exercises:
     heTranslit: כַּרִים אַכַל חֻמֻּצ
   - ar: إحنا أكلنا حمص
     heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
+- kind: listen_type
+  audio:
+    ar: كريم اشتغل في حيفا.
+    heTranslit: כַּרִים אִשְׁתַעַ'ל פִי חֵיפַא.
+  answers:
+  - كريم اشتغل في حيفا.
+  - كريم اشتغل في حيفا
 - kind: listen_select
   prompt: c.akal
   options:
@@ -55,13 +54,21 @@ exercises:
   - הוא עבד
   answer: 1
   explainHe: "כשיש אחריו חומוס, זה פועל: הוא אכל."
-- kind: listen_type
-  audio:
-    ar: كريم اشتغل في حيفا.
-    heTranslit: כַּרִים אִשְׁתַעַ'ל פִי חֵיפַא.
-  answers:
-  - كريم اشتغل في حيفا.
-  - كريم اشتغل في حيفا
+- kind: intro_card
+  item: c.tabakh
+- kind: intro_card
+  item: c.akalna
+- kind: intro_card
+  item: c.li3bu
+- kind: tile_build
+  promptHe: הוא אכל לחם, ובישל צהריים
+  answer:
+    ar: هو أكل خبز، وطبخ غدا
+    heTranslit: הֻוֶּה אַכַל ח'ֻבְּז, וְטַבַּח' ע'ַדַא
+  distractors:
+  - أكلنا
+  - طبخت
+  - حمص
 - kind: tile_build
   promptHe: אנחנו אכלנו חומוס
   answer:
@@ -80,15 +87,8 @@ exercises:
   - كتبنا
   - لعب
   - كتب
-- kind: tile_build
-  promptHe: הוא אכל לחם, ובישל צהריים
-  answer:
-    ar: هو أكل خبز، وطبخ غدا
-    heTranslit: הֻוֶּה אַכַל ח'ֻבְּז, וְטַבַּח' ע'ַדַא
-  distractors:
-  - أكلنا
-  - طبخت
-  - حمص
+- kind: intro_card
+  item: c.abl_shway
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: כרים אכל חומוס."
   target:

@@ -41,6 +41,11 @@ exercises:
     - c.kaan_endu
     mistakes:
     - gender
+- kind: speak
+  target:
+    ar: كيف كان الشغل؟
+    heTranslit: כִּיף כַּאן אִשֻּׁע'וֹל?
+  promptHe: "{שאל|שאלי} בקול: איך הייתה העבודה?"
 - kind: tile_build
   promptHe: הייתה לו חנות קטנה
   answer:
@@ -50,6 +55,15 @@ exercises:
   - كانت
   - عندي
   - كبير
+- kind: listen_select
+  prompt: c.shu_kaan_hon
+  options:
+  - מה יש כאן?
+  - מה היה כאן?
+  - מי היה כאן?
+  - איפה היית?
+  answer: 1
+  explainHe: "{ar:شو كان هون؟} = מה היה כאן? {ar:كان} הופך את השאלה לעבר."
 - kind: tile_build
   promptHe: לסבא שלי הייתה חנות
   answer:
@@ -67,26 +81,12 @@ exercises:
   answersTranslit:
   - כַּאן עִנְדְהַא שַאַּה
   - כַּאנַת עִנְדְהַא שַאַּה
-- kind: speak
-  target:
-    ar: كيف كان الشغل؟
-    heTranslit: כִּיף כַּאן אִשֻּׁע'וֹל?
-  promptHe: "{שאל|שאלי} בקול: איך הייתה העבודה?"
 - kind: listen_type
   audio:
     ar: كان هون دكّان زغير.
     heTranslit: כַּאן הוֹן דֻכַּאן זְע'ִיר.
   answers:
   - كان هون دكّان زغير
-- kind: listen_select
-  prompt: c.shu_kaan_hon
-  options:
-  - מה יש כאן?
-  - מה היה כאן?
-  - מי היה כאן?
-  - איפה היית?
-  answer: 1
-  explainHe: "{ar:شو كان هون؟} = מה היה כאן? {ar:كان} הופך את השאלה לעבר."
 - kind: dialogue
   lines:
   - speaker: abu_samir

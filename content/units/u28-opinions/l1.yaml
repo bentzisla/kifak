@@ -25,6 +25,8 @@ exercises:
   item: c.shu_ra2yak
 - kind: intro_card
   item: c.bra2yi
+- kind: intro_card
+  item: f.bfakker_innu_X
 - kind: tip_card
   titleHe: מה דעתך?
   bodyHe: |-
@@ -36,16 +38,6 @@ exercises:
     heTranslit: שוּ רַאְיַכּ?
   - ar: برأيي، الأكل زاكي كتير.
     heTranslit: בְּרַאְיִי, אִלְאַכֶל זַאכִּי כְּתִיר.
-- kind: listen_select
-  prompt: c.bra2yi
-  options:
-  - אולי
-  - לדעתי
-  - בבקשה
-  - לדעתך
-  answer: 1
-- kind: intro_card
-  item: f.bfakker_innu_X
 - kind: tip_card
   titleHe: ש- = {ar:إنّو}
   bodyHe: |-
@@ -56,10 +48,20 @@ exercises:
   examples:
   - ar: بفكّر إنّو الفيلم حلو.
     heTranslit: בְּפַכֵּר אִנּוּ אִלְפִילְם חִלוּ.
+- kind: listen_select
+  prompt: c.bra2yi
+  options:
+  - אולי
+  - לדעתי
+  - בבקשה
+  - לדעתך
+  answer: 1
 - kind: intro_card
   item: w.fikra
 - kind: intro_card
   item: w.film
+- kind: intro_card
+  item: c.ma3ak_ha2
 - kind: match_pairs
   pairs:
   - ar:
@@ -82,20 +84,6 @@ exercises:
       ar: بفكّر إنّو
       heTranslit: בְּפַכֵּר אִנּוּ
     he: אני חושב ש־
-- kind: tile_build
-  promptHe: אני {חושב|חושבת} שהסרט טוב מאוד
-  answer:
-    ar: بفكّر إنّو الفيلم منيح كتير.
-    heTranslit: בְּפַכֵּר אִנּוּ אִלְפִילְם מְנִיח כְּתִיר.
-  alsoAccept:
-  - ar: بفكّر إنّو الفيلم كتير منيح.
-    heTranslit: בְּפַכֵּר אִנּוּ אִלְפִילְם כְּתִיר מְנִיח.
-  distractors:
-  - مش
-  - رح
-  - مبارح
-- kind: intro_card
-  item: c.ma3ak_ha2
 - kind: intro_card
   item: w.sahh
 - kind: what_would_you_say
@@ -109,6 +97,18 @@ exercises:
     heTranslit: בְּרַאְיִי, רְח'ִיץ.
   answer: 1
   explainHe: מדברים עם גבר, ולכן אומרים {ar:معك حق}. לאישה אומרים {ar:معكِ حق}.
+- kind: tile_build
+  promptHe: אני {חושב|חושבת} שהסרט טוב מאוד
+  answer:
+    ar: بفكّر إنّو الفيلم منيح كتير.
+    heTranslit: בְּפַכֵּר אִנּוּ אִלְפִילְם מְנִיח כְּתִיר.
+  alsoAccept:
+  - ar: بفكّر إنّو الفيلم كتير منيح.
+    heTranslit: בְּפַכֵּר אִנּוּ אִלְפִילְם כְּתִיר מְנִיח.
+  distractors:
+  - مش
+  - رح
+  - مبارح
 - kind: translate_select
   promptHe: לדעתי, זה רעיון טוב.
   options:

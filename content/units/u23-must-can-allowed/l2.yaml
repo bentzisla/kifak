@@ -24,14 +24,6 @@ exercises:
   item: c.baqdar
 - kind: intro_card
   item: c.btiqdar
-- kind: intro_card
-  item: c.ma_baqdar
-- kind: intro_card
-  item: c.baqdar_aji
-- kind: intro_card
-  item: c.baqdar_ahki
-- kind: intro_card
-  item: c.biqdar
 - kind: tip_card
   titleHe: אני יכול
   bodyHe: |-
@@ -63,14 +55,12 @@ exercises:
     - c.baqdar
     - c.btiqdar
     - c.biqdar
-- kind: say_he_to_ar
-  promptHe: היום אני {צריך|צריכה} לעבוד
-  target:
-    ar: لازم أشتغل اليوم.
-    heTranslit: לַאזִם אַשְׁתְעֵ'ל אִלְיוֹם.
-  alsoAccept:
-  - ar: اليوم لازم أشتغل.
-    heTranslit: אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.
+- kind: intro_card
+  item: c.ma_baqdar
+- kind: intro_card
+  item: c.baqdar_aji
+- kind: intro_card
+  item: c.baqdar_ahki
 - kind: tile_build
   promptHe: אני לא {יכול|יכולה} לבוא היום
   answer: &a3
@@ -83,6 +73,12 @@ exercises:
   - لازم
   - مشغول
   - تعبان
+- kind: listen_type
+  audio: c.baqdar_ahki
+  answers:
+  - بقدر أحكي
+- kind: intro_card
+  item: c.biqdar
 - kind: tile_build
   promptHe: אתה יכול לבוא ביום ראשון? (מדברים עם גבר)
   answer: &a1
@@ -92,6 +88,14 @@ exercises:
   - لازم
   - أجي
   - مشغول
+- kind: say_he_to_ar
+  promptHe: היום אני {צריך|צריכה} לעבוד
+  target:
+    ar: لازم أشتغل اليوم.
+    heTranslit: לַאזִם אַשְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم لازم أشتغل.
+    heTranslit: אִלְיוֹם לַאזִם אַשְׁתְעֵ'ל.
 - kind: fill_gap
   sentence:
     ar: ما بقدر أجي اليوم، أنا مشغول.
@@ -145,10 +149,6 @@ exercises:
   - ar: ما بقدر أجي.
     heTranslit: מַא בַּאְדַר אַגִ'י.
   promptHe: שואלים אם {אתה יכול|את יכולה} לבוא ביום ראשון. {ענה|עני} בקול ש{אתה לא יכול|את לא יכולה}.
-- kind: listen_type
-  audio: c.baqdar_ahki
-  answers:
-  - بقدر أحكي
 - kind: what_would_you_say
   situationHe: "{אתה|את} רוצה לומר ש{אתה יכול|את יכולה} לבוא מחר."
   options:

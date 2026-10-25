@@ -26,14 +26,6 @@ exercises:
   item: c.ma_bashtghil
 - kind: intro_card
   item: c.ma_bahki
-- kind: intro_card
-  item: c.ma_brooh
-- kind: intro_card
-  item: c.ma_byishtghil
-- kind: intro_card
-  item: c.ma_btihki
-- kind: intro_card
-  item: c.ma_mnishtghil
 - kind: tip_card
   titleHe: לא יודע זה {ar:ما}
   bodyHe: |-
@@ -73,6 +65,12 @@ exercises:
   - بشتغل
   - بروح
   - عربيّ
+- kind: intro_card
+  item: c.ma_brooh
+- kind: intro_card
+  item: c.ma_byishtghil
+- kind: intro_card
+  item: c.ma_btihki
 - kind: tile_build
   promptHe: כרים לא עובד היום
   answer:
@@ -85,23 +83,8 @@ exercises:
   - منشتغل
   - بحكي
   - بروح
-- kind: fill_gap
-  sentence:
-    ar: أنا ما بحكي إنجليزيّ
-    heTranslit: אַנַא מַא בַּחְכִּי אִנְגְּלִיזִי
-  gapIndex: 2
-  options:
-  - بحكي
-  - بروح
-  - بشتغل
-  answer: 0
-  explainHe: 'כך אומרים "אני לא מדבר": {ar:ما بحكي}.'
-  meaningHe: אני לא מדבר אנגלית
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני לא {עובד|עובדת} היום."
-  target:
-    ar: أنا ما بشتغل اليوم.
-    heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
+- kind: intro_card
+  item: c.ma_mnishtghil
 - kind: match_pairs
   pairs:
   - ar:
@@ -120,6 +103,23 @@ exercises:
       ar: ما منشتغل
       heTranslit: מַא מְנִשְׁתְעֵ'ל
     he: אנחנו לא עובדים
+- kind: fill_gap
+  sentence:
+    ar: أنا ما بحكي إنجليزيّ
+    heTranslit: אַנַא מַא בַּחְכִּי אִנְגְּלִיזִי
+  gapIndex: 2
+  options:
+  - بحكي
+  - بروح
+  - بشتغل
+  answer: 0
+  explainHe: 'כך אומרים "אני לא מדבר": {ar:ما بحكي}.'
+  meaningHe: אני לא מדבר אנגלית
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני לא {עובד|עובדת} היום."
+  target:
+    ar: أنا ما بشتغل اليوم.
+    heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
 - kind: what_would_you_say
   situationHe: מדברים על כרים. {אמור|אמרי} שהוא לא עובד היום.
   options:

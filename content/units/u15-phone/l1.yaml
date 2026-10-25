@@ -26,14 +26,6 @@ exercises:
   item: c.meen_ma3i
 - kind: intro_card
   item: f.ma3i_X
-- kind: intro_card
-  item: w.khatt
-- kind: intro_card
-  item: c.3ala_khatt
-- kind: intro_card
-  item: c.lahza
-- kind: intro_card
-  item: w.numra
 - kind: tip_card
   titleHe: ⚠ {ar:نمرة} היא מספר, לא נמר
   bodyHe: |-
@@ -67,23 +59,25 @@ exercises:
   - הלו?
   answer: 1
   explainHe: "{ar:مين معي؟} (מי על הקו?) היא שאלה אחרת מ-{ar:مع مين؟} (עם מי?)."
-- kind: listen_select
-  prompt: c.ma3i
+- kind: intro_card
+  item: w.khatt
+- kind: intro_card
+  item: c.3ala_khatt
+- kind: intro_card
+  item: c.lahza
+- kind: read_select
+  prompt:
+    ar: المفتاح معي في البيت. بس مين معي على الخطّ؟
+    heTranslit: אִלְמִפְתַאח מַעִי פִי אִלְבֵּית. בַּס מִין מַעִי עַלַא אִלְחַ'טּ?
   options:
-  - אצלי, איתי
-  - מי על הקו
-  - הלו
-  - מספר
+  - המפתח אצלי בבית. מי על הקו?
+  - סמירה איתך על הקו
+  - אין קליטה
+  - שלח לי מספר
   answer: 0
-  explainHe: "{ar:معي} פירושה \"איתי\" או \"אצלי\". כשעונים לטלפון לא אומרים {ar:معي} והשם."
-- kind: listen_select
-  prompt: w.telefon
-  options:
-  - נייד
-  - מספר
-  - טלפון
-  - רגע
-  answer: 2
+  explainHe: "{ar:المفتاح معي} = המפתח אצלי. {ar:مين معي؟} היא השאלה, לא התשובה."
+- kind: intro_card
+  item: w.numra
 - kind: match_pairs
   pairs:
   - ar:
@@ -106,6 +100,23 @@ exercises:
       ar: على الخطّ
       heTranslit: עַלַא אִלְחַ'טּ
     he: על הקו
+- kind: listen_select
+  prompt: c.ma3i
+  options:
+  - אצלי, איתי
+  - מי על הקו
+  - הלו
+  - מספר
+  answer: 0
+  explainHe: "{ar:معي} פירושה \"איתי\" או \"אצלי\". כשעונים לטלפון לא אומרים {ar:معي} והשם."
+- kind: listen_select
+  prompt: w.telefon
+  options:
+  - נייד
+  - מספר
+  - טלפון
+  - רגע
+  answer: 2
 - kind: translate_select
   promptHe: "סמירה מתקשרת לכרים ומציגה את עצמה. מה היא אומרת?"
   options:
@@ -119,17 +130,6 @@ exercises:
     heTranslit: מִין מַעִי?
   answer: 0
   explainHe: "כשמדברים אל גבר עונים {ar:معك سميرة} או {ar:أنا سميرة}. {ar:معي سميرة} פירושה \"סמירה איתי\". {ar:معكِ} היא לאישה שמדברים אליה."
-- kind: read_select
-  prompt:
-    ar: المفتاح معي في البيت. بس مين معي على الخطّ؟
-    heTranslit: אִלְמִפְתַאח מַעִי פִי אִלְבֵּית. בַּס מִין מַעִי עַלַא אִלְחַ'טּ?
-  options:
-  - המפתח אצלי בבית. מי על הקו?
-  - סמירה איתך על הקו
-  - אין קליטה
-  - שלח לי מספר
-  answer: 0
-  explainHe: "{ar:المفتاح معي} = המפתח אצלי. {ar:مين معي؟} היא השאלה, לא התשובה."
 - kind: tile_build
   promptHe: "{שאל|שאלי} בטלפון: מי על הקו?"
   answer:

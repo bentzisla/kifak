@@ -22,14 +22,6 @@ exercises:
   item: f.rah_X
 - kind: intro_card
   item: c.rah_akol
-- kind: intro_card
-  item: c.rah_ashrab
-- kind: intro_card
-  item: c.rah_arawweh
-- kind: intro_card
-  item: c.rah_asbah
-- kind: intro_card
-  item: c.shu_rah_ta3mal
 - kind: tip_card
   titleHe: '{ar:رح} לפני פועל מסמנת עתיד'
   bodyHe: |-
@@ -67,14 +59,12 @@ exercises:
   - אני אשחה
   - אני אלך הביתה
   answer: 1
-- kind: listen_select
-  prompt: c.rah_asbah
-  options:
-  - אני אשתה
-  - אני אבוא
-  - אני אשחה
-  - אני אלך הביתה
-  answer: 2
+- kind: intro_card
+  item: c.rah_ashrab
+- kind: intro_card
+  item: c.rah_arawweh
+- kind: intro_card
+  item: c.rah_asbah
 - kind: match_pairs
   pairs:
   - ar:
@@ -97,6 +87,21 @@ exercises:
       ar: رح أسبح
       heTranslit: רַח אַסְבַּח
     he: אני אשחה
+- kind: intro_card
+  item: c.shu_rah_ta3mal
+- kind: speak
+  promptHe: "{שאל|שאלי} גבר: מה תעשה מחר?"
+  target:
+    ar: شو رح تعمل بكرا؟
+    heTranslit: שוּ רַח תִעְמַל בֻּכְּרַא?
+- kind: listen_select
+  prompt: c.rah_asbah
+  options:
+  - אני אשתה
+  - אני אבוא
+  - אני אשחה
+  - אני אלך הביתה
+  answer: 2
 - kind: translate_select
   promptHe: אני אשתה
   options:
@@ -133,11 +138,6 @@ exercises:
   - آكل
   - أسبح
   - مبارح
-- kind: speak
-  promptHe: "{שאל|שאלי} גבר: מה תעשה מחר?"
-  target:
-    ar: شو رح تعمل بكرا؟
-    heTranslit: שוּ רַח תִעְמַל בֻּכְּרַא?
 - kind: what_would_you_say
   situationHe: "שואלים מה תעשה מחר. התשובה: אלך הביתה."
   options:

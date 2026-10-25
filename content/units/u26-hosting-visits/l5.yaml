@@ -40,10 +40,6 @@ exercises:
     heTranslit: יַלַּא, בִּדְּנַא נְרוּח.
   - ar: لسّا بكّير! خلّيك شوي.
     heTranslit: לִסַּא בַּכִּיר! ח'ַלִּיכּ שְוַיּ.
-- kind: intro_card
-  item: c.sharraftna
-- kind: intro_card
-  item: c.mnshoofkum
 - kind: listen_select
   prompt: c.lissa_bakeer
   options:
@@ -62,6 +58,10 @@ exercises:
   - עוד לא אכלת, כרים! תאכל עוד קצת.
   - כרים, בוא מחר מוקדם.
   answer: 0
+- kind: intro_card
+  item: c.sharraftna
+- kind: intro_card
+  item: c.mnshoofkum
 - kind: tile_build
   promptHe: יאללה, אנחנו צריכים ללכת. נתראה!
   answer:

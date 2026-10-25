@@ -24,24 +24,8 @@ exercises:
   item: c.shu_btishrab
 - kind: intro_card
   item: w.walla
-- kind: listen_select
-  prompt:
-    ar: قهوة ولّا شاي؟
-    heTranslit: אַהְוֶה וַלַּא שַאי?
-  options:
-  - קפה או תה?
-  - קפה עם תה?
-  - רק קפה.
-  - בלי קפה ובלי תה.
-  answer: 0
 - kind: intro_card
   item: f.ahwe_X
-- kind: intro_card
-  item: w.saade
-- kind: intro_card
-  item: c.3a_rriha
-- kind: intro_card
-  item: w.wasat
 - kind: tip_card
   titleHe: כמה סוכר בקפה?
   bodyHe: |-
@@ -54,6 +38,22 @@ exercises:
   examples:
   - ar: قهوة سادة، لو سمحت.
     heTranslit: אַהְוֶה סַאדֶה, לַו סַמַחְתּ.
+- kind: listen_select
+  prompt:
+    ar: قهوة ولّا شاي؟
+    heTranslit: אַהְוֶה וַלַּא שַאי?
+  options:
+  - קפה או תה?
+  - קפה עם תה?
+  - רק קפה.
+  - בלי קפה ובלי תה.
+  answer: 0
+- kind: intro_card
+  item: w.saade
+- kind: intro_card
+  item: c.3a_rriha
+- kind: intro_card
+  item: w.wasat
 - kind: match_pairs
   pairs:
   - ar:

@@ -21,10 +21,6 @@ exercises:
   item: f.ana_ismi_X
 - kind: intro_card
   item: c.shu_ismak
-- kind: intro_card
-  item: c.tsharrafna
-- kind: intro_card
-  item: c.elsharaf_ilna
 - kind: tip_card
   titleHe: "{ar:أنا اسمي} או רק {ar:اسمي}?"
   bodyHe: "שתי הצורות נכונות ונפוצות. {ar:اسمي سميرة} קצר וטבעי לגמרי; {ar:أنا اسمي سميرة} הוא הפתיח המלא של היכרות — ה{ar:أنا} מדגיש ״אני — קוראים לי…״. כשברור מי מדבר, אפשר לוותר עליו בלי בעיה. בתרגילי הקלדה נקבל את שתיהן; בתרגילי אריחים נתרגל את המשפט המלא."
@@ -43,14 +39,17 @@ exercises:
     heTranslit: תְשַׁרַּפְנַא
   - ar: الشرف إلنا
     heTranslit: אִשַּׁרַף אִלְנַא
-- kind: listen_select
-  prompt: c.tsharrafna
-  options:
-  - נעים מאוד
-  - מה שמך?
-  - להתראות
-  - תודה
-  answer: 0
+- kind: tile_build
+  explainHe: "{ar:اسمي سميرة} לבד גם נכון. {ar:أنا} מוסיף ״אני״ ונשמע כמו פתיחת היכרות מלאה, ולכן מתרגלים כאן את המשפט המלא."
+  promptHe: קוראים לי סמירה
+  answer:
+    ar: أنا اسمي سميرة
+    heTranslit: אַנַא אִסְמִי סַמִירַה
+    speaker: samira
+  distractors:
+  - كريم
+  - مرحبا
+  - يا
 - kind: listen_select
   prompt: c.shu_ismak
   options:
@@ -59,6 +58,18 @@ exercises:
   - נעים מאוד
   - להתראות
   answer: 1
+- kind: intro_card
+  item: c.tsharrafna
+- kind: intro_card
+  item: c.elsharaf_ilna
+- kind: listen_select
+  prompt: c.tsharrafna
+  options:
+  - נעים מאוד
+  - מה שמך?
+  - להתראות
+  - תודה
+  answer: 0
 - kind: match_pairs
   pairs:
   - ar:
@@ -92,17 +103,6 @@ exercises:
   - הכבוד שלנו (תשובה)
   - תודה
   answer: 2
-- kind: tile_build
-  explainHe: "{ar:اسمي سميرة} לבד גם נכון. {ar:أنا} מוסיף ״אני״ ונשמע כמו פתיחת היכרות מלאה, ולכן מתרגלים כאן את המשפט המלא."
-  promptHe: קוראים לי סמירה
-  answer:
-    ar: أنا اسمي سميرة
-    heTranslit: אַנַא אִסְמִי סַמִירַה
-    speaker: samira
-  distractors:
-  - كريم
-  - مرحبا
-  - يا
 - kind: tile_build
   promptHe: שואלים אישה שלא מכירים — מה שמך?
   explainHe: "פונים לאישה ב־{ar:ـِك}: {ar:اسمِك}. לגבר היינו אומרים {ar:اسمَك}."

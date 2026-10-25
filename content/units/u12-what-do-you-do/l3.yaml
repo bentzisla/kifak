@@ -24,14 +24,6 @@ exercises:
   item: c.batbukh
 - kind: intro_card
   item: c.bisbah
-- kind: intro_card
-  item: c.bisma3
-- kind: intro_card
-  item: c.badrus
-- kind: intro_card
-  item: w.riyaada
-- kind: intro_card
-  item: w.aghani
 - kind: tip_card
   titleHe: האות {ar:س} נשמעת ס, ומקבילה ל-ש
   bodyHe: |-
@@ -51,12 +43,34 @@ exercises:
   - אני שוחה
   - אני {משחק|משחקת}
   answer: 2
+- kind: intro_card
+  item: c.bisma3
+- kind: intro_card
+  item: c.badrus
+- kind: intro_card
+  item: w.riyaada
 - kind: listen_type
   audio:
     ar: بدرس كلّ يوم
     heTranslit: בַּדְרֻס כֻּלּ יוֹם
   answers:
   - بدرس كلّ يوم
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני עושה ספורט."
+  target:
+    ar: بلعب رياضة
+    heTranslit: בִּלְעַבּ רִיַאצַ'ה
+- kind: intro_card
+  item: w.aghani
+- kind: tile_build
+  promptHe: אני {שומע|שומעת} שירים
+  answer:
+    ar: بسمع أغاني
+    heTranslit: בִּסְמַע אַע'ַאנִי
+  distractors:
+  - رياضة
+  - بدرس
+  - الصبح
 - kind: tile_build
   promptHe: אני עושה ספורט
   answer:
@@ -75,15 +89,6 @@ exercises:
   - أغاني
   - بسبح
   - الصبح
-- kind: tile_build
-  promptHe: אני {שומע|שומעת} שירים
-  answer:
-    ar: بسمع أغاني
-    heTranslit: בִּסְמַע אַע'ַאנִי
-  distractors:
-  - رياضة
-  - بدرس
-  - الصبح
 - kind: say_he_to_ar
   promptHe: אני {עובד|עובדת} בחברה בחיפה
   target:
@@ -99,11 +104,6 @@ exercises:
   target:
     ar: بحبّ الحمّص كتير
     heTranslit: בַּחִבּ אִלְחֻמֻּצ כְּתִיר
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני עושה ספורט."
-  target:
-    ar: بلعب رياضة
-    heTranslit: בִּלְעַבּ רִיַאצַ'ה
 - kind: speak_respond
   promptHe: "{ענה|עני} ש{אתה|את} עושה ספורט."
   questionAudio:

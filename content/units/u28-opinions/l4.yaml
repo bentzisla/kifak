@@ -32,11 +32,11 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: g.innu
-- kind: grammar_tip
 - kind: intro_card
   item: c.fakkart
 - kind: intro_card
   item: c.ma_kunt_ba3ref
+- kind: grammar_tip
 - kind: tip_card
   titleHe: שני סוגים של "ש-"
   bodyHe: |-
@@ -51,34 +51,15 @@ exercises:
     heTranslit: פַכַּרְת אִנּוּ אִלְמַטְעַם בַּעִיד.
   - ar: ما كنت بعرف إنّو كريم رجع.
     heTranslit: מַא כֻּנְת בַּעְרֵף אִנּוּ כַּרִים רִגִ'ע.
-- kind: fill_gap
-  sentence:
-    ar: قال إنّو رح يروح بكرا.
-    heTranslit: אָאל אִנּוּ רַח יְרוּח בֻּכְּרַא.
-  gapIndex: 1
-  options:
+- kind: tile_build
+  promptHe: חשבתי שהמסעדה רחוקה
+  answer:
+    ar: فكّرت إنّو المطعم بعيد.
+    heTranslit: פַכַּרְת אִנּוּ אִלְמַטְעַם בַּעִיד.
+  distractors:
   - اللي
-  - إنّو
-  - لمّا
-  answer: 1
-  meaningHe: הוא אמר שהוא ילך מחר.
-  explainHe: אחרי "אמר" באה {ar:إنّو}. את {ar:اللي} שמים אחרי שם, כמו "הבית ש...".
-- kind: intro_card
-  item: c.nseet
-- kind: intro_card
-  item: f.shaklo_X
-- kind: intro_card
-  item: c.hada_ra2yi
-- kind: read_select
-  prompt:
-    ar: سمعت إنّو المدير مش جاي اليوم.
-    heTranslit: סְמִעְת אִנּוּ אִלְמֻדִיר מִש גַ'אי אִלְיוֹם.
-  options:
-  - שמעתי שהמנהל לא בא היום.
-  - המנהל שמע שאני לא בא היום.
-  - שמעתי שהמנהל בא היום.
-  - שמעתי את המנהל היום.
-  answer: 0
+  - قريب
+  - رح
 - kind: translate_select
   promptHe: נראה שהוא עסוק היום.
   options:
@@ -92,6 +73,12 @@ exercises:
     heTranslit: שַכְּלוֹ מִש מַשְׁע'וּל אִלְיוֹם.
   answer: 1
   explainHe: '{ar:شكلو} פירושו "נראה ש", כשמנחשים לפי מה שרואים.'
+- kind: intro_card
+  item: c.nseet
+- kind: intro_card
+  item: f.shaklo_X
+- kind: intro_card
+  item: c.hada_ra2yi
 - kind: listen_select
   prompt:
     ar: هاد رأيي، بس المدير مش متأكّد.
@@ -102,15 +89,28 @@ exercises:
   - זאת הדעה שלי, אבל המנהל לא בטוח.
   - אני לא יודע מה המנהל חושב.
   answer: 2
-- kind: tile_build
-  promptHe: חשבתי שהמסעדה רחוקה
-  answer:
-    ar: فكّرت إنّو المطعم بعيد.
-    heTranslit: פַכַּרְת אִנּוּ אִלְמַטְעַם בַּעִיד.
-  distractors:
+- kind: fill_gap
+  sentence:
+    ar: قال إنّو رح يروح بكرا.
+    heTranslit: אָאל אִנּוּ רַח יְרוּח בֻּכְּרַא.
+  gapIndex: 1
+  options:
   - اللي
-  - قريب
-  - رح
+  - إنّو
+  - لمّا
+  answer: 1
+  meaningHe: הוא אמר שהוא ילך מחר.
+  explainHe: אחרי "אמר" באה {ar:إنّو}. את {ar:اللي} שמים אחרי שם, כמו "הבית ש...".
+- kind: read_select
+  prompt:
+    ar: سمعت إنّو المدير مش جاي اليوم.
+    heTranslit: סְמִעְת אִנּוּ אִלְמֻדִיר מִש גַ'אי אִלְיוֹם.
+  options:
+  - שמעתי שהמנהל לא בא היום.
+  - המנהל שמע שאני לא בא היום.
+  - שמעתי שהמנהל בא היום.
+  - שמעתי את המנהל היום.
+  answer: 0
 - kind: tile_build
   promptHe: הוא אמר שהוא בא מחר
   answer:
