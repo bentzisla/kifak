@@ -31,9 +31,6 @@ items:
   - ar: الساعة قدّيش؟
     heTranslit: אִסַּאעַה אַדֵּיש?
     region: אותו תוכן, סדר הפוך; מתקבל כתשובה, לא נדרש
-  - ar: كام
-    heTranslit: כַּאם
-    region: מצרית / טלוויזיה — אצלנו לא
   audio: []
   introducedIn: u11.l1
   tags:
