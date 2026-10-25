@@ -16,7 +16,7 @@
 להציג את ההתקדמות והרצף של המשתמש בצורה מעודדת, ולתת שליטה בהגדרות (מגדר פנייה, תעתיק, רמת אתגר, שמע/מיקרופון, תזכורת יומית). ההתקדמות מקומית במכשיר; חשבון Google הוא אופציה ([ADR 0007](../adr/0007-accounts-backend-sync-friends.md), [account.md](account.md)).
 
 ## 2. Entry / Exit
-- **כניסה:** טאב רביעי (`/(tabs)/profile`, כותרת "פרופיל"; סדר הטאבים: למידה · תרגול · חברים (רק בבנייה עם חשבונות) · פרופיל). Deep link: `arabicduolingo://profile`. אין נחיתה מ-GoalRing (אין לחיצה על הטבעת ב-Learn).
+- **כניסה:** טאב רביעי (`/(tabs)/profile`, כותרת "פרופיל"; סדר הטאבים: למידה · תרגול · חברים (רק בבנייה עם חשבונות) · פרופיל). Deep link: `kifak://profile`. אין נחיתה מ-GoalRing (אין לחיצה על הטבעת ב-Learn).
 - **יציאה:** גלגל השיניים (`profile-settings`) או שורת "הגדרות" בתחתית (`profile-settings-row`) → `/settings` (§3.1); כרטיס החשבון → `/account?from=profile` ([account.md](account.md)); "אחסון ואופליין" → `/settings/storage` ([offline-storage.md](offline-storage.md)); "איפוס התקדמות" → חלון אישור (או, למחובר, `/account?from=profile` / `/account/remove`).
 - אין `/settings/name` או `/streak` (לא מומש; השם נערך במקום, בראש הפרופיל).
 

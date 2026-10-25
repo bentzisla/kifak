@@ -50,7 +50,7 @@ for (const [voice, label] of VOICES) {
         'Ocp-Apim-Subscription-Key': key,
         'Content-Type': 'application/ssml+xml',
         'X-Microsoft-OutputFormat': 'audio-24khz-96kbitrate-mono-mp3',
-        'User-Agent': 'arabic-duolingo-tts-samples',
+        'User-Agent': 'kifak-tts-samples',
       },
       body: ssml(voice, field),
     });

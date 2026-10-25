@@ -21,7 +21,7 @@ type Inviter = { displayName: string; handle: string | null };
  * No script, no cookie, no image, no external request, and a CSP that forbids all of those.
  */
 function page(code: string | null, inviter: Inviter | null): string {
-  const appLink = code === null ? "arabicduolingo://friends" : `arabicduolingo://add/${code}`;
+  const appLink = code === null ? "kifak://friends" : `kifak://add/${code}`;
   const webLink = code === null ? "/" : `/add/${code}`;
   const who = inviter
     ? `<p class="who"><bdi>${escapeHtml(inviter.displayName)}</bdi>${
@@ -35,7 +35,7 @@ function page(code: string | null, inviter: Inviter | null): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>הזמנה ללמוד ערבית מדוברת</title>
+<title>הזמנה ללמוד ערבית מדוברת בכיפכ</title>
 <style>
   :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #555555; --brand: #1b6b50; --on-brand: #ffffff; --line: #d9d9d9; }
   @media (prefers-color-scheme: dark) { :root { --bg: #111111; --fg: #f2f2f2; --muted: #b5b5b5; --brand: #3fb98d; --on-brand: #0b1f17; --line: #333333; } }
@@ -52,7 +52,7 @@ function page(code: string | null, inviter: Inviter | null): string {
 </head>
 <body>
 <main>
-  <h1>ערבית מדוברת</h1>
+  <h1>כיפכ</h1>
   ${who}
   <a class="btn primary" href="${appLink}">פתיחה באפליקציה</a>
   <a class="btn secondary" href="${webLink}">להמשיך בדפדפן</a>

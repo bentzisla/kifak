@@ -11,7 +11,7 @@ const DELETE_PAGE = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>מחיקת חשבון</title>
+<title>מחיקת חשבון · כיפכ</title>
 <style>
   :root { --bg: #ffffff; --fg: #1a1a1a; --muted: #555555; --line: #d9d9d9; }
   @media (prefers-color-scheme: dark) { :root { --bg: #111111; --fg: #f2f2f2; --muted: #b5b5b5; --line: #333333; } }
@@ -27,7 +27,7 @@ const DELETE_PAGE = `<!doctype html>
 <body>
 <main>
   <h1>מחיקת חשבון</h1>
-  <p class="note">ערבית מדוברת</p>
+  <p class="note">כיפכ · ערבית מדוברת</p>
 
   <h2>איך מוחקים את החשבון</h2>
   <p>באפליקציה:</p>

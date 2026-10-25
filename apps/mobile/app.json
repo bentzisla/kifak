@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "ערבית מדוברת",
-    "slug": "arabic-duolingo",
+    "name": "כיפכ",
+    "slug": "kifak",
     "version": "1.9.80",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "arabicduolingo",
+    "scheme": ["kifak", "arabicduolingo"],
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png",
-      "bundleIdentifier": "com.bentzisla.arabicduolingo"
+      "bundleIdentifier": "com.bentzisla.kifak"
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +19,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.bentzisla.arabicduolingo"
+      "package": "com.bentzisla.kifak"
     },
     "web": {
       "output": "static",
@@ -27,6 +27,7 @@
     },
     "plugins": [
       "expo-router",
+      "./plugins/withReleaseSigning",
       [
         "expo-splash-screen",
         {

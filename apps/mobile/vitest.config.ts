@@ -15,6 +15,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     // Every test under src/, so a test added in a new folder cannot silently never run.
-    include: ['src/**/*.test.ts'],
+    // plugins/: the Expo config plugins (plain Node, run by `expo prebuild`).
+    include: ['src/**/*.test.ts', 'plugins/**/*.test.ts'],
   },
 });

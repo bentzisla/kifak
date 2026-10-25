@@ -18,4 +18,4 @@ $env:GRADLE_USER_HOME = "C:\Users\bentz\.gradle"
 ```
 
 3. Use JDK 17 (`jdk-17.0.20.101-hotspot`), not JDK 24. Point `GRADLE_USER_HOME` at `C:\Users\bentz\.gradle` so Ninja paths stay under 260 characters (the Cursor sandbox Gradle cache is too long).
-4. After install: `adb shell am force-stop com.bentzisla.arabicduolingo` then start `.MainActivity`.
+4. After install: `adb shell am force-stop com.bentzisla.kifak` then start `.MainActivity`.

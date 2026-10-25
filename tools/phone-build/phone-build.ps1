@@ -21,7 +21,9 @@ param(
   [switch]$KeepDaemon
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
-$package = 'com.bentzisla.arabicduolingo'
+# Renamed 2026-10-25 (was com.bentzisla.arabicduolingo, which stays installed as a separate app). Release builds are signed
+# with the Kifak release key when ~/.gradle/gradle.properties has KIFAK_UPLOAD_* (apps/mobile/AUTH-SETUP.md 1a).
+$package = 'com.bentzisla.kifak'
 $clock = [Diagnostics.Stopwatch]::StartNew()
 $times = [ordered]@{}
 function Step([string]$name, [scriptblock]$body) {

@@ -25,7 +25,7 @@ const first = (v: unknown): string => (Array.isArray(v) ? String(v[0] ?? '') : t
 type Lookup = { kind: 'loading' } | { kind: 'ready'; info: InviteInfoResponse } | { kind: 'invalid' } | { kind: 'offline' } | { kind: 'error' };
 
 /**
- * /add/[code] (docs/screens/add-friend.md §3.3), reached from `arabicduolingo://add/<code>` or the web path `/add/<code>`:
+ * /add/[code] (docs/screens/add-friend.md §3.3), reached from `kifak://add/<code>` or the web path `/add/<code>`:
  * who invited, and a button to follow them. Signed out, it asks to sign in first and comes back here afterwards.
  * Invitations are never matched to anyone but the owner of the code, and an invalid, expired or blocked code all look alike.
  */

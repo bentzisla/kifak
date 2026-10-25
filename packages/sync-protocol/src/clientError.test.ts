@@ -207,7 +207,7 @@ describe("scrubText", () => {
   });
 
   it("removes invite codes and home directory names", () => {
-    expect(scrubText("open arabicduolingo://add/ABCDEFGHJK failed")).toBe("open arabicduolingo://add/:param failed");
+    expect(scrubText("open kifak://add/ABCDEFGHJK failed")).toBe("open kifak://add/:param failed");
     expect(scrubText("GET /i/abcdefghjk")).toBe("GET /i/:param");
     expect(scrubText("at /Users/dana/app/index.js")).toBe("at /Users/[user]/app/index.js");
     expect(scrubText("C:\\Users\\Dana Cohen\\app")).toBe("C:\\Users\\[user] Cohen\\app");
@@ -333,7 +333,8 @@ describe("scrubRoute", () => {
     expect(scrubRoute("/i/ABCDEFGHJK")).toBe("/i/:param");
     expect(scrubRoute("/add/abcdefghjk")).toBe("/add/:param");
     expect(scrubRoute("/add/dana/extra")).toBe("/add/:param/:param");
-    expect(scrubRoute("arabicduolingo://add/ABCDEFGHJK")).toBe("/add/:param");
+    expect(scrubRoute("kifak://add/ABCDEFGHJK")).toBe("/add/:param");
+    expect(scrubRoute("arabicduolingo://add/ABCDEFGHJK")).toBe("/add/:param"); // the old scheme still opens the app
     expect(scrubRoute("/I/xyz")).toBe("/I/:param");
   });
 
