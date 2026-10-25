@@ -6,6 +6,19 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.82',
+    date: '2026-10-25',
+    items: [
+      'שיעור באמצע כבר לא נזרק לדף הלמידה כשמילים מגיעות לחזרה תוך כדי',
+      'יציאה משיעור בכפתור "אחורה" של הדפדפן או בהחלקה שואלת קודם, כמו כפתור הסגירה',
+      'כשהשיעור לא נשמר, מסך הסיום אומר את זה ומציע לנסות שוב',
+      '"להסיר מהמכשיר" בהתנתקות לא מוחק התקדמות שעוד לא הגיעה לחשבון, ואומר שהיא נשארה',
+      'איפוס ההתקדמות כשמחוברים מחזיר את כל מה ששמור בחשבון',
+      'בכרטיס הסנכרון מופיעות פעילויות שהשרת לא שמר בחשבון',
+      'בהגדרות כתוב מתי זיהוי הדיבור עובר דרך Google',
+    ],
+  },
+  {
     version: '1.9.81',
     date: '2026-10-25',
     items: [

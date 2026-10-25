@@ -2,9 +2,9 @@ import { reviewXpV2, type SessionSummary } from '@app/core';
 import { router } from 'expo-router';
 import { useCallback } from 'react';
 
-import { useAppStore, type SessionOutcome } from '@/data';
+import { useAppStore } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
-import { useLastResult } from '@/features/lesson/result';
+import { persistResult, useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Screen } from '@/ui';
 
 /**
@@ -22,13 +22,8 @@ export default function ReviewRoute() {
     };
     const now = new Date();
     if (lesson) {
-      let outcome: SessionOutcome | undefined;
-      try {
-        outcome = await useAppStore.getState().recordReviewResult({ lessonId: lesson.id, result, now });
-      } catch (e) {
-        console.warn('[review] could not persist the result', e);
-      }
-      useLastResult.getState().set({ lessonId: lesson.id, summary: result, stepIndex: -1, outcome });
+      const saved = await persistResult('review', () => useAppStore.getState().recordReviewResult({ lessonId: lesson.id, result, now }));
+      useLastResult.getState().set({ lessonId: lesson.id, summary: result, stepIndex: -1, ...saved });
     }
     router.replace('/lesson-complete');
   }, [lesson]);

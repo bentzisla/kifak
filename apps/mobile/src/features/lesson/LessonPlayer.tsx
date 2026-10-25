@@ -39,7 +39,7 @@ import {
   type SubmitOptions,
   type WordGloss,
 } from '@app/core';
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BackHandler,
@@ -55,7 +55,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { characterVoicesOf, course, getUnit, knownWords, lexicon, useAppStore, type SessionOutcome } from '@/data';
+import { characterVoicesOf, course, getUnit, knownWords, lexicon, useAppStore } from '@/data';
 import { CharacterVoicesContext } from '@/features/audio';
 import { exerciseFacts } from '@/features/reports/facts';
 import { registerLessonContext } from '@/features/reports/registry';
@@ -82,7 +82,7 @@ import { inGlossSpan, isRevealedAt, nextGlossHint, revealedOf, submitHintMode, w
 import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
-import { useLastResult } from './result';
+import { persistResult, useLastResult } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
 const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'say_he_to_ar', 'speak_respond', 'dialogue', 'story']);
@@ -480,13 +480,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         }
         return;
       }
-      let outcome: SessionOutcome | undefined;
-      try {
-        outcome = await useAppStore.getState().recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now: new Date() });
-      } catch (e) {
-        console.warn('[lesson] could not persist the result', e);
-      }
-      useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex, outcome });
+      const now = new Date();
+      const saved = await persistResult('lesson', () => useAppStore.getState().recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now }));
+      useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex, ...saved });
       router.replace('/lesson-complete');
     })();
   }, [session, lesson, stepIndex, onFinish]);
@@ -501,10 +497,45 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     return () => sub.remove();
   }, []);
 
+  // Any other way out (browser back, a link, a route change) asks first once an answer was graded, like the close
+  // button, so a mis-tap never throws the lesson away (audit PLY-09). Finishing, and "leave" in the dialog, pass.
+  const navigation = useNavigation();
+  const leaving = useRef(false);
+  const blockedLeave = useRef<{ action: Parameters<typeof navigation.dispatch>[0] } | null>(null);
+  useEffect(
+    () =>
+      navigation.addListener('beforeRemove', (e) => {
+        if (leaving.current || finishing.current || sessionRef.current.completedGraded === 0) return;
+        e.preventDefault();
+        blockedLeave.current = { action: e.data.action };
+        setExitOpen(true);
+      }),
+    [navigation],
+  );
+  // A reload or a closed tab on web cannot show the dialog: the browser asks its own question instead.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const onUnload = (e: BeforeUnloadEvent) => {
+      if (leaving.current || finishing.current || sessionRef.current.completedGraded === 0) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onUnload);
+    return () => window.removeEventListener('beforeunload', onUnload);
+  }, []);
+
   const leave = () => {
     setExitOpen(false);
-    if (router.canGoBack()) router.back();
+    leaving.current = true;
+    const blocked = blockedLeave.current;
+    blockedLeave.current = null;
+    if (blocked) navigation.dispatch(blocked.action);
+    else if (router.canGoBack()) router.back();
     else router.replace('/');
+  };
+  const stay = () => {
+    blockedLeave.current = null;
+    setExitOpen(false);
   };
 
   // An auto-submit exercise can resolve late: the sheet for the last explanation must not stay open past `answering`.
@@ -649,7 +680,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           onClose={closeExplanation}
         />
       ) : null}
-      <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={() => setExitOpen(false)} onLeave={leave} />
+      <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={stay} onLeave={leave} />
     </Screen>
     </CharacterVoicesContext.Provider>
     </TopProvider>

@@ -30,6 +30,7 @@ import { AppText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } fro
 import { CharacterArt } from '@/features/characters/CharacterArt';
 
 import { Celebration } from './Celebration';
+import { SaveFailedCard } from './SaveFailedCard';
 import { completeDestination } from './destination';
 import { AccuracyBandLine, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
 import { UnitMilestone } from './UnitMilestone';
@@ -260,6 +261,7 @@ export default function LessonCompleteScreen() {
         }}
         showsVerticalScrollIndicator={false}
       >
+        <SaveFailedCard />
         {body}
       </ScrollView>
       <Animated.View

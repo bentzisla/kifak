@@ -3,9 +3,9 @@ import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { getUnit, sectionRefreshState, useAppStore, type SessionOutcome } from '@/data';
+import { getUnit, sectionRefreshState, useAppStore } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
-import { useLastResult } from '@/features/lesson/result';
+import { persistResult, useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Screen, useTheme } from '@/ui';
 
 /**
@@ -24,25 +24,27 @@ export default function CheckpointRoute() {
   const unit = unitId ? getUnit(String(unitId)) : undefined;
   const lesson = useMemo(() => (unit ? checkpointLesson(unit) : undefined), [unit]);
   const stepIndex = steps.findIndex((s) => s.kind === 'checkpoint' && s.unitId === unit?.id);
-  const refreshFirst = useAppStore((s) => stepIndex === s.path.nextIndex && sectionRefreshState(s, new Date()).gate.kind === 'refresh');
+  // Decided once, when the route opens, so a checkpoint in progress is never thrown out to Learn (audit PLY-01).
+  const [refreshFirst] = useState(() => {
+    const s = useAppStore.getState();
+    return stepIndex === s.path.nextIndex && sectionRefreshState(s, new Date()).gate.kind === 'refresh';
+  });
 
   const onFinish = useCallback(
     async (summary: SessionSummary) => {
       if (!lesson) return;
       const now = new Date();
-      let outcome: SessionOutcome | undefined;
-      try {
-        outcome = testOut
-          ? await useAppStore.getState().recordTestOutResult({ kind: 'checkpoint', unitId: unit!.id, result: summary, now })
-          : await useAppStore.getState().recordCheckpointResult({ unitId: unit!.id, stepIndex, result: summary, now });
-      } catch (e) {
-        console.warn('[checkpoint] could not persist the result', e);
-      }
+      const saved = await persistResult('checkpoint', () =>
+        testOut
+          ? useAppStore.getState().recordTestOutResult({ kind: 'checkpoint', unitId: unit!.id, result: summary, now })
+          : useAppStore.getState().recordCheckpointResult({ unitId: unit!.id, stepIndex, result: summary, now }),
+      );
+      const outcome = saved.outcome;
       useLastResult.getState().set({
         lessonId: lesson.id,
         summary,
         stepIndex,
-        outcome,
+        ...saved,
         ...(testOut
           ? {
               testOut: {

@@ -214,7 +214,13 @@ export default function RootLayout() {
   return (
     <ThemeProvider scheme={themePref === 'system' ? undefined : themePref}>
       <ReportHost>
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack screenOptions={{ headerShown: false }}>
+          {/* No edge swipe out of a lesson in progress: the player's own exit dialog is the way out (audit PLY-09). */}
+          <Stack.Screen name="lesson/[id]" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="checkpoint/[unitId]" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="review" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="unit-test/[unitId]" options={{ gestureEnabled: false }} />
+        </Stack>
       </ReportHost>
     </ThemeProvider>
   );

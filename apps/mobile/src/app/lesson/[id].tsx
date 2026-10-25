@@ -1,4 +1,5 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 
 import { getLesson, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
@@ -16,9 +17,13 @@ export default function LessonRoute() {
   const fromPath = steps.findIndex((s) => s.kind === 'lesson' && s.lessonId === lesson?.id);
   const stepIndex = Number.isInteger(parsed) && parsed >= 0 ? parsed : Math.max(fromPath, 0);
   // The section refresh (ADR 0009 §3) or a review step inside the unit (ADR 0019 §2) comes before the current step.
-  const refreshFirst = useAppStore(
-    (s) => stepIndex === s.path.nextIndex && (sectionRefreshState(s, new Date()).gate.kind === 'refresh' || reviewStepState(s, new Date()).gate.kind === 'review'),
-  );
+  // Decided once, when the route opens: cards that fall due during the lesson must not throw a lesson in progress out
+  // to Learn (audit PLY-01); the gate still applies at the next Continue.
+  const [refreshFirst] = useState(() => {
+    const s = useAppStore.getState();
+    const now = new Date();
+    return stepIndex === s.path.nextIndex && (sectionRefreshState(s, now).gate.kind === 'refresh' || reviewStepState(s, now).gate.kind === 'review');
+  });
 
   if (!lesson) {
     return (
