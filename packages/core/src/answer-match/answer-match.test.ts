@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  knownWordTokens,
   basOrderVariants,
   blameTypedWords,
   diffChars,
@@ -90,9 +91,11 @@ describe('matchTyped', () => {
     expect(r2.diff?.some((d) => d.type === 'added')).toBe(true);
     expect(r2.diff?.some((d) => d.type === 'removed')).toBe(true);
   });
-  it('one typo in a short (<6) answer is wrong and shows first candidate', () => {
-    const r = matchTyped('منيخ', ['منيح', 'تمام'], 'ar');
+  it('one typo in a short answer is almost unless the typed word is a word the course teaches', () => {
+    expect(matchTyped('منيخ', ['منيح', 'تمام'], 'ar').verdict).toBe('almost');
+    const r = matchTyped('منيخ', ['منيح', 'تمام'], 'ar', { knownWords: new Set(['منيخ']) });
     expect(r).toEqual({ verdict: 'wrong', matched: 'منيح' });
+    expect(matchTyped('من', ['ما'], 'ar').verdict).toBe('wrong');
   });
   it('two typos in 12 chars is almost', () => {
     expect(matchTyped('אבגדהוזחטמל', ['אבגדהוזחטיכל'], 'translit').verdict).toBe('almost');
@@ -238,7 +241,8 @@ describe('hamza carrier spelling (C9)', () => {
   });
   it('still accepts the bare hamza and rejects a different letter', () => {
     expect(matchTyped('مسءول', ['مسؤول'], 'ar').verdict).toBe('correct');
-    expect(matchTyped('سيال', ['سؤال'], 'ar').verdict).toBe('wrong');
+    // a different letter is not the carrier: no longer exact (a one-letter slip in a 4-letter word is almost at most)
+    expect(matchTyped('سيال', ['سؤال'], 'ar').verdict).not.toBe('correct');
   });
 });
 
@@ -332,8 +336,22 @@ describe('typo tolerance never forgives a change of meaning (audit ENG-01)', () 
     expect(v('بدي قهوة بدون سكر كتير', 'بدي قهوة بدون سكر')).toBe('wrong');
   });
 
-  it('a typo inside a short word is wrong (it usually makes another word)', () => {
-    expect(v('بحب القهوة كبير', 'بحب القهوة كتير')).toBe('wrong');
+  describe('a slip in a word of 3–4 letters is a typo only when it does not make a word the course teaches', () => {
+    const knownWords = knownWordTokens([{ ar: 'كتير كبير بدي بدك بيت بنت شكرا', heTranslit: 'כְּתִיר כְּבִּיר' }]);
+    const k = (input: string, cand: string) => matchTyped(input, [cand], 'ar', { knownWords }).verdict;
+    it('كبير for كتير, بدك for بدي, بنت for بيت stay wrong', () => {
+      expect(k('بحب القهوة كبير', 'بحب القهوة كتير')).toBe('wrong');
+      expect(k('بدك قهوة', 'بدي قهوة')).toBe('wrong');
+      expect(k('هاد بنت كبير', 'هاد بيت كبير')).toBe('wrong');
+    });
+    it('شكار for شكرا is almost (alone or in a sentence)', () => {
+      expect(k('شكار', 'شكرا')).toBe('almost');
+      expect(k('شكار كتير', 'شكرا كتير')).toBe('almost');
+    });
+    it('words of 1–2 letters stay exact, and affix rules still win over an unknown word', () => {
+      expect(k('مو بحب', 'ما بحب')).toBe('wrong');
+      expect(k('كنتي هون', 'كنت هون')).toBe('wrong');
+    });
   });
 
   it('still accepts real typos', () => {

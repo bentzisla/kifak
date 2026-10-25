@@ -4,6 +4,7 @@ export { subjectDrop } from './subject-drop';
 export { optionalYomVariants, withOptionalYom } from './optional-words';
 export { slashAlternatives } from './alternatives';
 export { otherGenderArabic } from './rivals';
+export { knownWordTokens } from './known-words';
 export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
 export {

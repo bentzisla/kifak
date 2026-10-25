@@ -5,6 +5,7 @@ import {
   matchTiles,
   matchTyped,
   normalizeArabic,
+  knownWordTokens,
   normalizeTranslit,
   otherGenderArabic,
   scoreSpeech,
@@ -44,6 +45,20 @@ export interface AnswerContext extends TestedItemsOptions {
   /** Gender of the person the learner addresses (user_prefs.genderForAddress). */
   addressGender: Gender;
   lexicon: Record<string, LexiconItem>;
+  /**
+   * Normalized tokens of every word the course teaches or uses (`knownWordTokens(lexicon, lessons)`): a slip in a word of
+   * 3–4 letters that makes one of these is wrong, not a typo. Absent: the lexicon's words (cached per lexicon).
+   */
+  knownWords?: ReadonlySet<string>;
+}
+
+const lexiconWords = new WeakMap<object, ReadonlySet<string>>();
+/** `ctx.knownWords`, or the words of `ctx.lexicon` (built once per lexicon object). */
+function knownWordsOf(ctx: AnswerContext): ReadonlySet<string> {
+  if (ctx.knownWords) return ctx.knownWords;
+  let words = lexiconWords.get(ctx.lexicon);
+  if (!words) lexiconWords.set(ctx.lexicon, (words = knownWordTokens(ctx.lexicon)));
+  return words;
 }
 
 /** What the UI submits. Which variants are valid depends on the exercise kind. */
@@ -453,10 +468,11 @@ function typed(
   translitCandidates: string[],
   correctAnswer: ArText | string,
   translitArabic: readonly (readonly string[])[] = [],
+  knownWords: ReadonlySet<string> = new Set(),
   arRivals: readonly string[] = [],
 ): CheckResult {
   const candidates = mode === 'ar' ? arCandidates : translitCandidates;
-  const r = matchTyped(text, candidates, mode, mode === 'ar' ? { rivals: arRivals } : {});
+  const r = matchTyped(text, candidates, mode, mode === 'ar' ? { rivals: arRivals, knownWords } : { knownWords });
   if (r.diff) return { verdict: r.verdict, correctAnswer, diff: r.diff };
   if (r.verdict !== 'wrong') return { verdict: r.verdict, correctAnswer };
   const blamed = typedBlame(text, mode, candidates, translitArabic);
@@ -597,7 +613,7 @@ function checkTyping(
   const authored = withOptionalYom(translation ? withAlternatives([...answers]) : [...answers], 'ar');
   // The other gender's answers (audit ENG-01): typed nearer to one of them than to the learner's own form is wrong.
   const rivals = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender === 'm' ? 'f' : 'm'] ?? []) : [];
-  return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer, [authored, arCandidates], rivals);
+  return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer, [authored, arCandidates], knownWordsOf(ctx), rivals);
 }
 
 function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): CheckResult {
@@ -697,7 +713,7 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
       const first = exercise.answers[0] ?? prompt.heTranslit;
       if (answer.kind === 'dont_know') return wrong(first);
       const t = need(answer, 'typed');
-      return typed(t.text, 'translit', [], candidates, first, [[prompt.ar]]);
+      return typed(t.text, 'translit', [], candidates, first, [[prompt.ar]], knownWordsOf(ctx));
     }
     case 'match_pairs': {
       const a = need(answer, 'pairs', 'dont_know');

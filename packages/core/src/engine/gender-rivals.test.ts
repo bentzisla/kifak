@@ -59,3 +59,12 @@ describe('typed: the other gender answer is wrong, not almost', () => {
     expect(checkAnswer(ex, typedAr('انتي بتشتغلي في المصتشفى'), ctxF).verdict).toBe('almost');
   });
 });
+
+describe('typed: a slip in a short word that makes a course word is wrong (known words)', () => {
+  const ex: Exercise = { kind: 'type_ar', promptHe: 'תודה רבה', answers: ['شكرا كتير'] };
+  it('شكار for شكرا is almost; كبير for كتير is wrong when the course teaches كبير', () => {
+    const ctx: AnswerContext = { addressGender: 'm', lexicon, knownWords: new Set(['شكرا', 'كتير', 'كبير']) };
+    expect(checkAnswer(ex, typedAr('شكار كتير'), ctx).verdict).toBe('almost');
+    expect(checkAnswer(ex, typedAr('شكرا كبير'), ctx).verdict).toBe('wrong');
+  });
+});

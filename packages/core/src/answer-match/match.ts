@@ -25,14 +25,23 @@ export interface MatchOptions {
    * candidate is ignored (that form is accepted).
    */
   rivals?: readonly string[];
+  /**
+   * Normalized tokens of the words the course teaches (`knownWordTokens`). A word of 3–4 letters may have one typo only
+   * when the typed word is not one of these. Absent: no word is known (every such slip is allowed).
+   */
+  knownWords?: ReadonlySet<string>;
 }
 
 /**
- * One edit allowed per 5 letters of a word (none below 5): a typo inside a short word (كتير / كبير, بدي / بدك) usually
- * makes another word. Two adjacent letters swapped count as one edit (`typoDistance`).
+ * Edits allowed in a word: one per 5 letters from 5 letters on; one in a word of 3–4 letters, but only when the typed
+ * word is not itself a word the course teaches (`known`: كبير for كتير, بدك for بدي, بنت for بيت are other words; شكار
+ * for شكرا is a slip); none in a word of 1–2 letters. Two adjacent letters swapped count as one edit (`typoDistance`).
  */
-export function allowedWordEdits(word: string): number {
-  return Math.floor(Array.from(word).length / 5);
+export function allowedWordEdits(word: string, typed?: string, known?: ReadonlySet<string>): number {
+  const len = Array.from(word).length;
+  if (len >= 5) return Math.floor(len / 5);
+  if (len >= 3) return typed !== undefined && known?.has(typed) ? 0 : 1;
+  return 0;
 }
 
 /** Negation words: never a typo for anything else (dropping or changing one reverses the meaning). */
@@ -82,27 +91,27 @@ const soundKey: Record<InputMode, (w: string) => string> = {
 };
 
 /** Whether typed word `t` is an acceptable typo of candidate word `c` (both normalized, not equal). */
-function wordTypo(t: string, c: string, mode: InputMode): boolean {
+function wordTypo(t: string, c: string, mode: InputMode, known?: ReadonlySet<string>): boolean {
   if (soundKey[mode](t) === soundKey[mode](c)) return true;
   if (NEGATIONS[mode].has(t) || NEGATIONS[mode].has(c)) return false;
-  if (typoDistance(t, c) > allowedWordEdits(c)) return false;
+  if (typoDistance(t, c) > allowedWordEdits(c, t, known)) return false;
   return !affixChange(t, c, mode);
 }
 
 /**
  * Whether normalized typed text `t` is "almost" normalized candidate `c` (audit ENG-01). The old whole-text allowance
- * (`allowedEdits`) still caps the total, and on top of it the answer must
+ * (`allowedEdits`, at least 1) still caps the total, and on top of it the answer must
  *  - have the candidate's words: the same number (a word left out or added is never a typo) or the same letters with
  *    only the spacing different (مابحب for ما بحب);
  *  - match word by word, each word within its own allowance (`allowedWordEdits`), with no negation word changed and no
  *    person or gender affix changed (`affixChange`).
  */
-function typoOf(t: string, c: string, mode: InputMode): boolean {
-  if (levenshtein(t, c) > allowedEdits(c)) return false;
+function typoOf(t: string, c: string, mode: InputMode, known?: ReadonlySet<string>): boolean {
+  if (typoDistance(t, c) > Math.max(1, allowedEdits(c))) return false;
   const tw = t.split(' ');
   const cw = c.split(' ');
   if (tw.length !== cw.length) return t.replace(/ /g, '') === c.replace(/ /g, '');
-  return tw.every((w, i) => w === cw[i] || wordTypo(w, cw[i]!, mode));
+  return tw.every((w, i) => w === cw[i] || wordTypo(w, cw[i]!, mode, known));
 }
 
 export function matchTyped(input: string, candidates: string[], mode: InputMode, opts: MatchOptions = {}): TypedResult {
@@ -118,7 +127,7 @@ export function matchTyped(input: string, candidates: string[], mode: InputMode,
       const c = n(candidate);
       const t = typedForms[k]!;
       if (t === c) distance = 0;
-      else if (typoOf(t, c, mode)) distance = Math.min(distance, levenshtein(t, c));
+      else if (typoOf(t, c, mode, opts.knownWords)) distance = Math.min(distance, typoDistance(t, c));
     });
     if (distance === 0) return { verdict: 'correct', matched: candidate };
     if (distance < Infinity && (!best || distance < best.distance)) best = { candidate, distance };
@@ -148,7 +157,7 @@ function nearerRival(
   const accepted = new Set(candidates.flatMap((c) => expandBasAnswers(c, mode)).flatMap((c) => norms.map((n) => n(c))));
   return rivals
     .flatMap((r) => expandBasAnswers(r, mode))
-    .some((r) => norms.some((n, k) => !accepted.has(n(r)) && levenshtein(typedForms[k]!, n(r)) <= distance));
+    .some((r) => norms.some((n, k) => !accepted.has(n(r)) && typoDistance(typedForms[k]!, n(r)) <= distance));
 }
 
 // ---- Word blame of a wrong typed answer (ADR 0008 §1, decision D2) ----

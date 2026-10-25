@@ -3,7 +3,7 @@ import { checkAnswer, heG, lineVoices, otherGenderArabic, resolveGender, type Ch
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { characterVoicesOf, course, lexicon, useAppStore } from '@/data';
+import { characterVoicesOf, course, knownWords, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
 import { AppText, Button, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
 
@@ -179,7 +179,7 @@ export function Dialogue({
     const res = checkAnswer(
       { kind: 'dialogue', lines: [line] },
       { kind: 'dialogue', lines: [answer] },
-      { addressGender: gender, lexicon },
+      { addressGender: gender, lexicon, knownWords: knownWords() },
     ).lines![0]!;
     const step = judgeLineAttempt({ hasFirst: firstResults.current[index] !== undefined, verdict: res.verdict, skipped, recall: line.userTask === 'say' });
     if (step.recordAsAnswer) {

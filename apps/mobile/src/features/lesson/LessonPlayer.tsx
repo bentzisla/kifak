@@ -55,7 +55,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { characterVoicesOf, course, getUnit, lexicon, useAppStore, type SessionOutcome } from '@/data';
+import { characterVoicesOf, course, getUnit, knownWords, lexicon, useAppStore, type SessionOutcome } from '@/data';
 import { CharacterVoicesContext } from '@/features/audio';
 import { exerciseFacts } from '@/features/reports/facts';
 import { registerLessonContext } from '@/features/reports/registry';
@@ -206,7 +206,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
 
   // Arabic shared by several lexicon items is graded as the one this lesson has already introduced (BUG-06).
   const ctx = useMemo(
-    () => ({ addressGender: gender, lexicon, introducedBefore: introducedByLesson(lexicon, lessonOrder(course), lesson.id) }),
+    () => ({ addressGender: gender, lexicon, knownWords: knownWords(), introducedBefore: introducedByLesson(lexicon, lessonOrder(course), lesson.id) }),
     [gender, lesson.id],
   );
   const cur = current(session);
