@@ -1,7 +1,7 @@
 items:
 - id: g.connectors
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: أوّل شي · وبعدين · بالآخر · لأنّو · عشان · بس · لمّا
     heTranslit: אַוַּל שִי · וּבַּעְדֵין · בִּלְאַאח'ִר · לַאַנּוּ · עַשַּׁאן · בַּס · לַמַּא
@@ -22,7 +22,7 @@ items:
   reviewStatus: draft
 - id: c.awwal_shi
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: أوّل شي
     heTranslit: אַוַּל שִי
@@ -41,7 +41,7 @@ items:
   reviewStatus: draft
 - id: w.balaakheer
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: بالآخر
     heTranslit: בִּלְאַאח'ִר
@@ -62,7 +62,7 @@ items:
   reviewStatus: draft
 - id: c.ba3d_shway
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: بعد شوي
     heTranslit: בַּעְד שְוַיּ
@@ -77,7 +77,7 @@ items:
   reviewStatus: draft
 - id: c.qabl_ma
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: قبل ما
     heTranslit: אַבְּל מַא
@@ -128,7 +128,7 @@ items:
   reviewStatus: draft
 - id: w.3ashaan
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: عشان
     heTranslit: עַשַּׁאן
@@ -236,7 +236,7 @@ items:
   reviewStatus: draft
 - id: w.lamma
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: لمّا
     heTranslit: לַמַּא
@@ -271,7 +271,7 @@ items:
   reviewStatus: draft
 - id: c.lamma_jiit
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: لمّا جيت
     heTranslit: לַמַּא גִ'ית
@@ -300,7 +300,7 @@ items:
   reviewStatus: draft
 - id: c.lamma_shuft
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: لمّا شفت
     heTranslit: לַמַּא שֻפְת
@@ -314,7 +314,7 @@ items:
   reviewStatus: draft
 - id: w.bil3aks
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: بالعكس
     heTranslit: בִּלְעַכְּס
@@ -331,7 +331,7 @@ items:
   reviewStatus: draft
 - id: g.saar_become
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: صرت · صار · صارت
     heTranslit: צִרְת · צַאר · צַארַת
@@ -437,7 +437,7 @@ items:
   reviewStatus: draft
 - id: w.qissa
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: قصّة
     heTranslit: אִצַּה
@@ -455,7 +455,7 @@ items:
   reviewStatus: draft
 - id: c.akher_usbu3
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: آخر الأسبوع
     heTranslit: אַאח'ִר אִלְאֻסְבּוּע
@@ -472,7 +472,7 @@ items:
   reviewStatus: draft
 - id: c.rje3t
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: رجعت
     heTranslit: רְגִ'עְת
@@ -486,7 +486,7 @@ items:
   reviewStatus: draft
 - id: c.ahsan_shi
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: أحسن شي
     heTranslit: אַחְסַן שִי

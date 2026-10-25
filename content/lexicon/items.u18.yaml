@@ -22,7 +22,7 @@ items:
   reviewStatus: draft
 - id: f.raah_3ala_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: راح على ___ / راحت على ___
     heTranslit: רַאח עַלַא ___ / רַאחַת עַלַא ___
@@ -36,7 +36,7 @@ items:
   reviewStatus: draft
 - id: c.raah
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: راح
     heTranslit: רַאח
@@ -53,7 +53,7 @@ items:
   reviewStatus: draft
 - id: c.raahet
   kind: chunk
-  importance: 3
+  importance: 1
   text:
     ar: راحت
     heTranslit: רַאחַת
@@ -85,7 +85,7 @@ items:
   reviewStatus: draft
 - id: c.ruhna
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: رحنا
     heTranslit: רֻחְנַא
@@ -134,7 +134,7 @@ items:
   reviewStatus: draft
 - id: c.ija
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: إجا
     heTranslit: אִגַ'א
@@ -173,7 +173,7 @@ items:
   reviewStatus: draft
 - id: c.jiit
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: جيت
     heTranslit: גִ'ית
@@ -246,7 +246,7 @@ items:
   reviewStatus: draft
 - id: g.past_weak
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: راح · راحت · رحت · رحتي · رحنا · راحوا · شاف · شفت · شافت · إجا · إجت · جيت · حكى · حكت · حكيت · قال · قلت · نام · نمت · صار · صرت
     heTranslit: רַאח · רַאחַת · רֻחְת · רֻחְתִי · רֻחְנַא · רַאחוּ · שַאף · שֻפְת · שַאפַת · אִגַ'א · אִגַ'ת · גִ'ית · חַכַּא · חַכַּת · חַכֵּית · אָאל · אֻלְת · נַאם · נִמְת · צַאר · צִרְת
@@ -302,7 +302,7 @@ items:
   reviewStatus: draft
 - id: c.shaaf
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: شاف
     heTranslit: שַאף
@@ -387,7 +387,7 @@ items:
   reviewStatus: draft
 - id: c.aal
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: قال
     heTranslit: אָאל
@@ -427,7 +427,7 @@ items:
   reviewStatus: draft
 - id: c.aalet
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: قالت
     heTranslit: אָאלַת
@@ -469,7 +469,7 @@ items:
   reviewStatus: draft
 - id: c.hakeet
   kind: chunk
-  importance: 4
+  importance: 1
   text:
     ar: حكيت
     heTranslit: חַכֵּית
@@ -492,7 +492,7 @@ items:
   reviewStatus: draft
 - id: c.haka
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: حكى / حكت
     heTranslit: חַכַּא / חַכַּת
@@ -506,7 +506,7 @@ items:
   reviewStatus: draft
 - id: c.nimt
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: نمت / نام
     heTranslit: נִמְת / נַאם
@@ -524,7 +524,7 @@ items:
   reviewStatus: draft
 - id: c.naamat
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: نامت
     heTranslit: נַאמַת
@@ -556,7 +556,7 @@ items:
   reviewStatus: draft
 - id: c.surt
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: صرت / صار
     heTranslit: צִרְת / צַאר
@@ -584,7 +584,7 @@ items:
   reviewStatus: draft
 - id: c.shu_saar
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: شو صار؟
     heTranslit: שוּ צַאר?

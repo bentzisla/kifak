@@ -1,7 +1,7 @@
 items:
 - id: w.shughol
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: شغل
     heTranslit: שֻׁע'וֹל
@@ -51,7 +51,7 @@ items:
   reviewStatus: draft
 - id: f.bashtghil_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بشتغل ___
     heTranslit: בַּשְתְע'ֵל ___
@@ -117,7 +117,7 @@ items:
   reviewStatus: draft
 - id: w.doktor
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: دكتور / دكتورة
     heTranslit: דֹכְּתוֹר / דֹכְּתוֹרַה
@@ -180,7 +180,7 @@ items:
   reviewStatus: draft
 - id: c.btahki
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بتحكي؟
     heTranslit: בְּתִחְכִּי?
@@ -198,7 +198,7 @@ items:
   reviewStatus: draft
 - id: w.arabi
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: عربيّ
     heTranslit: עַרַבִּי
@@ -252,7 +252,7 @@ items:
   reviewStatus: draft
 - id: f.ba3ref_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بعرف ___
     heTranslit: בַּעְרֵף ___
@@ -290,7 +290,7 @@ items:
   reviewStatus: draft
 - id: c.bil3ab
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بلعب
     heTranslit: בִּלְעַבּ
@@ -304,7 +304,7 @@ items:
   reviewStatus: draft
 - id: c.batbukh
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بطبخ
     heTranslit: בַּטְבֻּח'
@@ -332,7 +332,7 @@ items:
   reviewStatus: draft
 - id: c.bisma3
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بسمع
     heTranslit: בִּסְמַע
@@ -360,7 +360,7 @@ items:
   reviewStatus: draft
 - id: w.riyaada
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: رياضة
     heTranslit: רִיַאצַ'ה
@@ -396,7 +396,7 @@ items:
   reviewStatus: draft
 - id: g.present_b
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: بكتب · بتكتب · بتكتبي · بيكتب · منكتب
     heTranslit: בַּכְּתֻבּ · בְּתִכְּתֻבּ · בְּתִכְּתְבִּי · בִּיכְּתֻבּ · מְנִכְּתֻבּ
@@ -573,7 +573,7 @@ items:
   reviewStatus: draft
 - id: c.sawa
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: سوا
     heTranslit: סַוַא
@@ -645,7 +645,7 @@ items:
   reviewStatus: draft
 - id: w.imti7aan
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: امتحان
     heTranslit: אִמְתִחַאן
@@ -675,7 +675,7 @@ items:
   reviewStatus: draft
 - id: w.lugha
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: لغة
     heTranslit: לֻע'ַה
@@ -689,7 +689,7 @@ items:
   reviewStatus: draft
 - id: c.bit3allam
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: بتعلّم
     heTranslit: בִּתְעַלַּם
@@ -846,7 +846,7 @@ items:
   reviewStatus: draft
 - id: c.bas7a
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بصحى
     heTranslit: בַּצְחַא
@@ -863,7 +863,7 @@ items:
   reviewStatus: draft
 - id: c.b2oom
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بقوم
     heTranslit: בְּאוּם
@@ -877,7 +877,7 @@ items:
   reviewStatus: draft
 - id: c.ba2ra
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بقرا
     heTranslit: בַּאְרַא
@@ -895,7 +895,7 @@ items:
 # TODO(native): دايما dāyman (דַּאיְמַן), written without tanwin like شكرا.
 - id: w.daayman
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: دايما
     heTranslit: דַּאיְמַן
@@ -911,7 +911,7 @@ items:
 # TODO(native): أحيانا is taught (the level list's word); is مرّات the more everyday "sometimes" here? It is hear-also.
 - id: w.a7yaanan
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: أحيانا
     heTranslit: אַחְיַאנַן
@@ -931,7 +931,7 @@ items:
 # TODO(native): موسيقى musīʔa (מוּסִיאַא) with ق as א, or musīqa (מוּסִיקַא) with q as in a "high" word? (musīqa would be a hear-also.)
 - id: w.museeqa
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: موسيقى
     heTranslit: מוּסִיאַא
@@ -959,7 +959,7 @@ items:
   reviewStatus: draft
 - id: w.li3be
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: لعبة
     heTranslit: לִעְבֶּה
@@ -974,7 +974,7 @@ items:
 # TODO(native): كورة kōra (כּוֹרַה) for a ball and for football (بلعب كورة)? كرة accepted as a spelling.
 - id: w.koora
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: كورة
     heTranslit: כּוֹרַה
@@ -1059,7 +1059,7 @@ items:
 # TODO(native): بحضر baḥḍar (בַּחְצַ'ר) for watching (بحضر الكورة), or بتفرّج more common?
 - id: c.ba7dar
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بحضر
     heTranslit: בַּחְצַ'ר

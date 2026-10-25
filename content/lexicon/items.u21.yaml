@@ -15,7 +15,7 @@ items:
   reviewStatus: draft
 - id: w.taweel
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: طويل / طويلة
     heTranslit: טַוִיל / טַוִילֶה
@@ -33,7 +33,7 @@ items:
   reviewStatus: draft
 - id: w.qaseer
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: قصير / قصيرة
     heTranslit: אַצִיר / אַצִירֶה
@@ -52,7 +52,7 @@ items:
   reviewStatus: draft
 - id: w.jdeed
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: جديد / جديدة
     heTranslit: ג'דִיד / ג'דִידֶה
@@ -66,7 +66,7 @@ items:
   reviewStatus: draft
 - id: w.adeem
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: قديم / قديمة
     heTranslit: אַדִים / אַדִימֶה
@@ -85,7 +85,7 @@ items:
   reviewStatus: draft
 - id: w.sha3r
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: شعر
     heTranslit: שַעְר
@@ -138,7 +138,7 @@ items:
   reviewStatus: draft
 - id: w.hadi
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: هادي / هادية
     heTranslit: הַאדִי / הַאדְיֶה
@@ -156,7 +156,7 @@ items:
   reviewStatus: draft
 - id: w.tayyeb
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: طيّب / طيّبة
     heTranslit: טַיֵּבּ / טַיְּבֶּה
@@ -170,7 +170,7 @@ items:
   reviewStatus: draft
 - id: w.kaslaan
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: كسلان / كسلانة
     heTranslit: כַּסְלַאן / כַּסְלַאנֶה
@@ -187,7 +187,7 @@ items:
   reviewStatus: draft
 - id: w.shatreen
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: شاطرين
     heTranslit: שַאטְרִין
@@ -202,7 +202,7 @@ items:
   reviewStatus: draft
 - id: w.kbaar
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: كبار
     heTranslit: כְּבַּאר
@@ -217,7 +217,7 @@ items:
   reviewStatus: draft
 - id: g.adjective
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: ولد شاطر · بنت شاطرة · ولاد شاطرين · ولاد كبار · البيت الكبير · البيت كبير
     heTranslit: וַלַד שַאטֵר · בִּנְת שַאטְרֶה · וְלַאד שַאטְרִין · וְלַאד כְּבַּאר · אִלְבֵּית אִלְכְּבִּיר · אִלְבֵּית כְּבִּיר
@@ -237,7 +237,7 @@ items:
   reviewStatus: draft
 - id: w.lawn
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: لون
     heTranslit: לוֹן
@@ -267,7 +267,7 @@ items:
   reviewStatus: draft
 - id: w.ahmar
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: أحمر / حمرا
     heTranslit: אַחְמַר / חַמְרַא
@@ -284,7 +284,7 @@ items:
   reviewStatus: draft
 - id: w.azraq
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: أزرق / زرقا
     heTranslit: אַזְרַא / זַרְאַא
@@ -308,7 +308,7 @@ items:
   reviewStatus: draft
 - id: w.akhdar
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: أخضر / خضرا
     heTranslit: אַחְ'צַ'ר / חַ'צְ'רַא
@@ -325,7 +325,7 @@ items:
   reviewStatus: draft
 - id: w.aswad
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: أسود / سودا
     heTranslit: אַסְוַד / סוּדַא
@@ -342,7 +342,7 @@ items:
   reviewStatus: draft
 - id: g.afal
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كبير ← أكبر · زغير ← أزغر · طويل ← أطول · حلو ← أحلى · منيح ← أحسن · أكبر من ___
     heTranslit: כְּבִּיר ← אַכְבַּר · זְע'ִיר ← אַזְע'ַר · טַוִיל ← אַטְוַל · חִלוּ ← אַחְלַא · מְנִיח ← אַחְסַן · אַכְבַּר מִן ___
@@ -362,7 +362,7 @@ items:
   reviewStatus: draft
 - id: f.ahla_min_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: أحلى من ___
     heTranslit: אַחְלַא מִן ___
@@ -420,7 +420,7 @@ items:
   reviewStatus: draft
 - id: w.ahla
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: أحلى
     heTranslit: אַחְלַא
@@ -457,7 +457,7 @@ items:
   reviewStatus: draft
 - id: w.shaqqa
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: شقة
     heTranslit: שַאַּה
@@ -475,7 +475,7 @@ items:
   reviewStatus: draft
 - id: w.balkone
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: بلكونة
     heTranslit: בַּלְכּוֹנֶה
@@ -514,7 +514,7 @@ items:
   reviewStatus: draft
 - id: w.abyad
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: أبيض / بيضا
     heTranslit: אַבְּיַצ' / בֵּיצ'א
@@ -531,7 +531,7 @@ items:
   reviewStatus: draft
 - id: f.zayy_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: زيّ ___
     heTranslit: זַיּ ___
@@ -551,7 +551,7 @@ items:
   reviewStatus: draft
 - id: c.bdawwer_3ala
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: بدوّر على ___
     heTranslit: בְּדַוֵּר עַלַא ___

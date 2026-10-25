@@ -45,7 +45,9 @@ export function renderReport(info: ReportInfo): string {
     '',
   );
   lines.push(
-    `Tiers by global rank (${TIER_CUMULATIVE_SHARE.map((s, i) => `${Math.round((s - (TIER_CUMULATIVE_SHARE[i - 1] ?? 0)) * 100)}%`).join(' / ')} / ${Math.round((1 - TIER_CUMULATIVE_SHARE[3]!) * 100)}%); ties broken by earlier introducedIn, then id. ` +
+    'Level word lists first (audit CX-01): a word listed at A1 in `content/reference/level-vocab.yaml` is tier 1 (rank tier 1-2) or 2, an A2 word 2 or 3; a word in no list is never better than 3; grammar is always 3; chunks and frames keep their rank tier.',
+    '',
+    `Rank tiers by global rank (${TIER_CUMULATIVE_SHARE.map((s, i) => `${Math.round((s - (TIER_CUMULATIVE_SHARE[i - 1] ?? 0)) * 100)}%`).join(' / ')} / ${Math.round((1 - TIER_CUMULATIVE_SHARE[3]!) * 100)}%); ties broken by earlier introducedIn, then id. ` +
       `Items introduced in ${info.earlyUnits.join(', ')} (first ${EARLY_UNIT_COUNT} units) are capped at tier ${EARLY_UNIT_WORST_TIER}.`,
     '',
   );

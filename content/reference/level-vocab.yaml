@@ -180,7 +180,7 @@ words:
   - { level: A1, ar: مبارح, he: אתמול, items: [w.mbareh] }
   - { level: A2, ar: بعد بكرا, he: מחרתיים, items: [c.ba3d_bukra, f.ba3d_bukra_X] }
   - { level: A2, ar: أوّل مبارح, he: שלשום, catchUp: u20 }
-  - { level: A1, ar: الأحد, he: ימי השבוע, items: [w.elhad, w.elarba3] }
+  - { level: A1, ar: الأحد, he: ימי השבוע, items: [w.elhad, w.elitnen, w.eltalat, w.elarba3, w.elkhamis, w.eljum3a, w.elsabt] }
   - { level: A2, ar: الصيف, he: קיץ, items: [w.seef] }
   - { level: A2, ar: الشتا, he: חורף, catchUp: u20 }
   - { level: A2, ar: الربيع, he: אביב, catchUp: u20 }

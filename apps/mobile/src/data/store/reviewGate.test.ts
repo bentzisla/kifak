@@ -8,6 +8,7 @@ import {
   introducedByLesson,
   isGraded,
   isReviewableItem,
+  PRACTICE_MAX_ITEMS,
   submit,
   type SessionSummary,
 } from '@app/core';
@@ -91,8 +92,9 @@ describe('due reviews and the path', { timeout: 60_000 }, () => {
       expect(++rounds).toBeLessThan(40);
       const lesson = (await store().startReview(now))!;
       expect(lesson.reviewItems.filter((id) => unreviewable.includes(id))).toEqual([]);
-      // A full session while the backlog is long: no place is lost to an item that cannot be asked.
-      if (store().dueCount >= 15) expect(lesson.exercises.length).toBeGreaterThanOrEqual(10);
+      // A full session while the backlog is long: no place is lost to an item that cannot be asked. Either all 15 item
+      // places are taken (a match_pairs tests several at once, so fewer exercises can cover them) or 10+ exercises.
+      if (store().dueCount >= 15) expect(lesson.reviewItems.length === PRACTICE_MAX_ITEMS || lesson.exercises.length >= 10).toBe(true);
       const result = play(lesson);
       const graded = new Set(result.itemGrades.map((g) => g.itemId));
       expect(lesson.reviewItems.filter((id) => !graded.has(id))).toEqual([]);

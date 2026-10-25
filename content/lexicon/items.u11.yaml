@@ -1,7 +1,7 @@
 items:
 - id: w.sa3a
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: ساعة
     heTranslit: סַאעַה
@@ -15,7 +15,7 @@ items:
   reviewStatus: draft
 - id: c.addesh_issa3a
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: قدّيش الساعة؟
     heTranslit: אַדֵּיש אִסַּאעַה?
@@ -52,7 +52,7 @@ items:
   reviewStatus: draft
 - id: w.wahde
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: وحدة
     heTranslit: וַחְדֶה
@@ -66,7 +66,7 @@ items:
   reviewStatus: draft
 - id: w.tnteen
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: ثنتين
     heTranslit: תִנְתֵין
@@ -225,7 +225,7 @@ items:
   reviewStatus: draft
 - id: w.leel
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: بالليل
     heTranslit: בִּלֵּיל
@@ -274,7 +274,7 @@ items:
   reviewStatus: draft
 - id: w.elhad
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: الأحد
     heTranslit: אִלְאַחַד
@@ -294,7 +294,7 @@ items:
   reviewStatus: draft
 - id: w.elitnen
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: الاثنين
     heTranslit: אִלְאִתְנֵין
@@ -308,7 +308,7 @@ items:
   reviewStatus: draft
 - id: w.eltalat
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: الثلاثا
     heTranslit: אִתַּלַאתַא
@@ -334,7 +334,7 @@ items:
   reviewStatus: draft
 - id: w.elarba3
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: الأربعا
     heTranslit: אִלְאַרְבַּעַא
@@ -360,7 +360,7 @@ items:
   reviewStatus: draft
 - id: w.elkhamis
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: الخميس
     heTranslit: אִלְח'ַמִיס
@@ -388,7 +388,7 @@ items:
   reviewStatus: draft
 - id: w.elsabt
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: السبت
     heTranslit: אִסַּבְּת
@@ -402,7 +402,7 @@ items:
   reviewStatus: draft
 - id: w.yomeen
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: يومين
     heTranslit: יוֹמֵין
@@ -416,7 +416,7 @@ items:
   reviewStatus: draft
 - id: w.sa3teen
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: ساعتين
     heTranslit: סַאעְתֵין
@@ -430,7 +430,7 @@ items:
   reviewStatus: draft
 - id: g.clock
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: الساعة وحدة · يومين · ساعتين
     heTranslit: אִסַּאעַה וַחְדֶה · יוֹמֵין · סַאעְתֵין
@@ -481,7 +481,7 @@ items:
   reviewStatus: draft
 - id: w.maw3ed
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: موعد
     heTranslit: מַוְעֵד
@@ -524,7 +524,7 @@ items:
   reviewStatus: draft
 - id: w.usbu3
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: أسبوع
     heTranslit: אֻסְבּוּע
@@ -595,7 +595,7 @@ items:
   reviewStatus: draft
 - id: w.marrteen
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: مرّتين
     heTranslit: מַרְתֵין
@@ -610,7 +610,7 @@ items:
 # TODO(native): تقريبا taʔrīban (תַאְרִיבַּן) before the hour (الساعة تقريبا ثلاثة) and before an amount (تقريبا ساعتين)? Spelled without tanwin, like شكرا.
 - id: w.ta2reeban
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: تقريبا
     heTranslit: תַאְרִיבַּן
@@ -626,7 +626,7 @@ items:
   reviewStatus: draft
 - id: w.shahr
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: شهر
     heTranslit: שַהְר
@@ -702,7 +702,7 @@ items:
 # TODO(native): بالنهار (in the daytime) with ب, as opposed to بالليل: natural, or does the teacher's no-ب rule (الصبح, المسا) cover نهار too?
 - id: w.nahar
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: نهار
     heTranslit: נְהַאר

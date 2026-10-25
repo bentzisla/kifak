@@ -46,7 +46,7 @@ items:
   reviewStatus: draft
 - id: c.3milt
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: عملت
     heTranslit: עְמִלְת
@@ -259,7 +259,7 @@ items:
   reviewStatus: draft
 - id: g.past_sound
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كتبت · كتبتي · كتب · كتبت · كتبنا · كتبوا
     heTranslit: כַּתַבְּת · כַּתַבְּתִי · כַּתַבּ · כַּתְבַּת · כַּתַבְּנַא · כַּתַבּוּ
@@ -329,7 +329,7 @@ items:
   reviewStatus: draft
 - id: c.katabna
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كتبنا
     heTranslit: כַּתַבְּנַא
@@ -360,7 +360,7 @@ items:
   reviewStatus: draft
 - id: w.humme
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: هنّي
     heTranslit: הֻנִּי
@@ -453,7 +453,7 @@ items:
   reviewStatus: draft
 - id: c.li3bu
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: لعبوا
     heTranslit: לִעְבּוּ
@@ -517,7 +517,7 @@ items:
   reviewStatus: draft
 - id: c.shribt
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: شربت / شرب
     heTranslit: שְׁרִבְּת / שִׁרִבּ
@@ -531,7 +531,7 @@ items:
   reviewStatus: draft
 - id: c.smi3t
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: سمعت / سمع
     heTranslit: סְמִעְת / סִמִע

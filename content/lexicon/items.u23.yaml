@@ -1,7 +1,7 @@
 items:
 - id: g.modal_verb
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: لازم أروح · لازم تروح · لازم نروح · لازم يروح
     heTranslit: לַאזִם אַרוּח · לַאזִם תְרוּח · לַאזִם נְרוּח · לַאזִם יְרוּח
@@ -101,7 +101,7 @@ items:
   reviewStatus: draft
 - id: c.mish_laazem
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: مش لازم
     heTranslit: מִש לַאזִם
@@ -131,7 +131,7 @@ items:
   reviewStatus: draft
 - id: c.baqdar
   kind: chunk
-  importance: 3
+  importance: 1
   text:
     ar: بقدر
     heTranslit: בַּאְדַר
@@ -156,7 +156,7 @@ items:
   reviewStatus: draft
 - id: c.btiqdar
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: بتقدر تيجي؟ / بتقدري تيجي؟
     heTranslit: בְּתִאְדַר תִּיגִ'י? / בְּתִאְדְרִי תִּיגִ'י?
@@ -177,7 +177,7 @@ items:
   reviewStatus: draft
 - id: c.ma_baqdar
   kind: chunk
-  importance: 3
+  importance: 1
   text:
     ar: ما بقدر
     heTranslit: מַא בַּאְדַר
@@ -192,7 +192,7 @@ items:
   reviewStatus: draft
 - id: c.baqdar_aji
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: بقدر أجي
     heTranslit: בַּאְדַר אַגִ'י
@@ -222,7 +222,7 @@ items:
   reviewStatus: draft
 - id: c.biqdar
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بيقدر / بتقدر
     heTranslit: בִּיאְדַר / בְּתִאְדַר
@@ -236,7 +236,7 @@ items:
   reviewStatus: draft
 - id: w.mumkin
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: ممكن
     heTranslit: מֻמְכִּן
@@ -278,7 +278,7 @@ items:
   reviewStatus: draft
 - id: c.mumkin_adkhul
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ممكن أدخل؟
     heTranslit: מֻמְכִּן אַדְח'ֻל?
@@ -365,7 +365,7 @@ items:
   reviewStatus: draft
 - id: c.mamnoo3_tdakhkhin
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ممنوع تدخّن
     heTranslit: מַמְנוּע תְּדַח'ֵּן
@@ -435,7 +435,7 @@ items:
   reviewStatus: draft
 - id: g.modal_neg
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: ما بقدر · مش لازم · مش مسموح · ممنوع
     heTranslit: מַא בַּאְדַר · מִש לַאזִם · מִש מַסְמוּח · מַמְנוּע
@@ -453,7 +453,7 @@ items:
   reviewStatus: draft
 - id: w.bakeer
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: بكّير
     heTranslit: בַּכִּיר
@@ -471,7 +471,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_a3mal_maw3ed
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: بدّي أعمل موعد
     heTranslit: בִּדִּי אַעְמַל מַוְעֵד
@@ -485,7 +485,7 @@ items:
   reviewStatus: draft
 - id: c.laazem_ta3mal_maw3ed
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: لازم تعمل موعد / لازم تعملي موعد
     heTranslit: לַאזִם תִעְמַל מַוְעֵד / לַאזִם תִעְמְלִי מַוְעֵד
@@ -520,7 +520,7 @@ items:
   reviewStatus: draft
 - id: c.shu_laazem_a3mal
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: شو لازم أعمل؟
     heTranslit: שוּ לַאזִם אַעְמַל?

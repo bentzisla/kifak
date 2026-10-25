@@ -18,7 +18,7 @@ items:
   reviewStatus: draft
 - id: c.ma_ruht
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: ما رحت
     heTranslit: מַא רֻחְת
@@ -50,7 +50,7 @@ items:
   reviewStatus: draft
 - id: c.ma_shuft
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما شفت
     heTranslit: מַא שֻפְת
@@ -80,7 +80,7 @@ items:
   reviewStatus: draft
 - id: c.ma_raah
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما راح / ما راحت
     heTranslit: מַא רַאח / מַא רַאחַת
@@ -94,7 +94,7 @@ items:
   reviewStatus: draft
 - id: c.ma_ija
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: ما إجا / ما إجت
     heTranslit: מַא אִגַ'א / מַא אִגַ'ת
@@ -155,7 +155,7 @@ items:
   reviewStatus: draft
 - id: c.ma_brooh
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: ما بروح
     heTranslit: מַא בְּרוּח
@@ -213,7 +213,7 @@ items:
   reviewStatus: draft
 - id: c.mish_rah
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: مش رح
     heTranslit: מִש רַח
@@ -275,7 +275,7 @@ items:
   reviewStatus: draft
 - id: c.mish_jaay
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: مش جاي / مش جايّة
     heTranslit: מִש גַ'אי / מִש גַ'איֶּה
@@ -289,7 +289,7 @@ items:
   reviewStatus: draft
 - id: c.mish_mneeh
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: مش منيح / مش منيحة
     heTranslit: מִש מְנִיח / מִש מְנִיחַה
@@ -306,7 +306,7 @@ items:
   reviewStatus: draft
 - id: g.negation
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: ما رحت · ما بعرف · ما بشتغل · مش منيح · مش رايح · مش رح أروح · لسّا ما
     heTranslit: מַא רֻחְת · מַא בַּעְרֵף · מַא בַּשְׁתְעֵ'ל · מִש מְנִיח · מִש רַאיֵח · מִש רַח אַרוּח · לִסַּא מַא
@@ -327,7 +327,7 @@ items:
   reviewStatus: draft
 - id: c.lissa
   kind: chunk
-  importance: 3
+  importance: 1
   text:
     ar: لسّا
     heTranslit: לִסַּא
@@ -345,7 +345,7 @@ items:
   reviewStatus: draft
 - id: f.lissa_ma_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: لسّا ما ___
     heTranslit: לִסַּא מַא ___
@@ -373,7 +373,7 @@ items:
   reviewStatus: draft
 - id: c.lissa_ma_akalt
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: لسّا ما أكلت
     heTranslit: לִסַּא מַא אַכַלְת
@@ -415,7 +415,7 @@ items:
   reviewStatus: draft
 - id: c.wala_ishi
   kind: chunk
-  importance: 4
+  importance: 1
   text:
     ar: ولا إشي
     heTranslit: וַלַא אִשִי
@@ -437,7 +437,7 @@ items:
   reviewStatus: draft
 - id: c.ma_fi_wala_ishi
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما في ولا إشي
     heTranslit: מַא פִי וַלַא אִשִי
@@ -451,7 +451,7 @@ items:
   reviewStatus: draft
 - id: c.ma_zabat
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما زبط
     heTranslit: מַא זַבַּט
@@ -469,7 +469,7 @@ items:
   reviewStatus: draft
 - id: c.lesh_ma
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ليش ما ___؟
     heTranslit: לֵיש מַא ___?
