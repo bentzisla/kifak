@@ -108,7 +108,7 @@ items:
   pos: phrase
   msaContrast:
     ar: هل تريد أن تأكل؟
-    note: בדיבור אינטונציה + بدّك
+    note: בדיבור אינטונציה + {ar:بدّك}
   audio: []
   introducedIn: u09.l1
   tags:
@@ -178,7 +178,7 @@ items:
   pos: noun
   msaContrast:
     ar: أرز
-    note: ספרותי/כתוב; בדיבור رز
+    note: ספרותי/כתוב; בדיבור {ar:رز}
   audio: []
   introducedIn: u09.l2
   tags:
@@ -409,7 +409,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أحبّ
-    note: בדיבור ما + ב
+    note: בדיבור {ar:ما} + ב
   audio: []
   introducedIn: u09.l4
   tags:
@@ -615,7 +615,7 @@ items:
   pos: noun
   msaContrast:
     ar: كوب
-    note: ספרותי; בדיבור كبّاية
+    note: ספרותי; בדיבור {ar:كبّاية}
   hearAlso:
   - ar: كاسة
     heTranslit: כַּאסֶה
@@ -636,7 +636,7 @@ items:
   pos: noun
   msaContrast:
     ar: ملعقة
-    note: ספרותי; בדיבור معلقة (ל ו-ع מתחלפות)
+    note: ספרותי; בדיבור {ar:معلقة} (ל ו-{ar:ع} מתחלפות)
   audio: []
   introducedIn: u09.l7
   tags:
@@ -687,7 +687,7 @@ items:
   pos: adj
   msaContrast:
     ar: ساخن
-    note: ספרותי; בדיבור حامي
+    note: ספרותי; בדיבור {ar:حامي}
   audio: []
   introducedIn: u09.l7
   tags:
@@ -704,7 +704,7 @@ items:
   pos: noun
   msaContrast:
     ar: دجاج
-    note: ספרותי; בדיבור جاج
+    note: ספרותי; בדיבור {ar:جاج}
   audio: []
   introducedIn: u09.l8
   tags:

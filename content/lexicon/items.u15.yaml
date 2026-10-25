@@ -10,7 +10,7 @@ items:
   pos: phrase
   msaContrast:
     ar: من المتحدّث؟
-    note: מַן של בית הספר; אצלנו مين. לא من معي؟
+    note: מַן של בית הספר; אצלנו {ar:مين}. לא {ar:من معي؟}
   hearAlso:
   - ar: الو
     heTranslit: אַלּוֹ
@@ -91,7 +91,7 @@ items:
   pos: phrase
   msaContrast:
     ar: انتظر
-    note: ציווי מספר הלימוד; استنّى כבר מ-U10
+    note: ציווי מספר הלימוד; {ar:استنّى} כבר מ-U10
   audio: []
   introducedIn: u15.l1
   tags:
@@ -108,7 +108,7 @@ items:
   pos: noun
   msaContrast:
     ar: رقم الهاتف
-    note: התשובה הנדרשת نمرة. رقم רק hear-also
+    note: התשובה הנדרשת {ar:نمرة}. {ar:رقم} רק hear-also
   hearAlso:
   - ar: رقم
     heTranslit: רַאְם
@@ -164,7 +164,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف أكلمك
-    note: سوف בבלוק-ליסט. אין כאן رح. بحكيلك הוא אגיד לך, לא נרדף
+    note: "{ar:سوف} בבלוק-ליסט. אין כאן {ar:رح}. {ar:بحكيلك} הוא אגיד לך, לא נרדף"
   audio: []
   introducedIn: u15.l2
   tags:
@@ -423,7 +423,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أسمعك
-    note: לא + פועל ספרותי; בדיבור ما + ב
+    note: לא + פועל ספרותי; בדיבור {ar:ما} + ב
   audio: []
   introducedIn: u15.l4
   tags:
@@ -480,7 +480,7 @@ items:
   pos: noun
   msaContrast:
     ar: ضجة
-    note: רעש בטקסט כתוב; התשובה הנדרשת دوشة
+    note: רעש בטקסט כתוב; התשובה הנדרשת {ar:دوشة}
   hearAlso:
   - ar: ضجة
     heTranslit: צַ'גַ'ה
@@ -617,7 +617,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ليس الآن
-    note: ليس ועכשיו הספרותי בבלוק-ליסט
+    note: "{ar:ليس} ועכשיו הספרותי בבלוק-ליסט"
   audio: []
   introducedIn: u15.l5
   tags:

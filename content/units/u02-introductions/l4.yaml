@@ -35,7 +35,7 @@ exercises:
     heTranslit: מְהַנְדֶס / מְהַנְדְסֶה
 - kind: fill_gap
   meaningHe: קוראים לי כרים. אני מהנדס
-  explainHe: "כרים גבר, לכן {ar:مهندس} בלי ـة."
+  explainHe: "כרים גבר, לכן {ar:مهندس} בלי {ar:ـة}."
   sentence:
     ar: أنا اسمي كريم. أنا مهندس
     heTranslit: אַנַא אִסְמִי כַּרִים. אַנַא מְהַנְדֶס
@@ -46,7 +46,7 @@ exercises:
   answer: 0
 - kind: fill_gap
   meaningHe: קוראים לי סמירה. אני סטודנטית
-  explainHe: "סמירה אישה, לכן {ar:طالبة} עם ـة."
+  explainHe: "סמירה אישה, לכן {ar:طالبة} עם {ar:ـة}."
   sentence:
     ar: أنا اسمي سميرة. أنا طالبة
     heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא טַאלִבֶּה
@@ -58,7 +58,7 @@ exercises:
   answer: 1
 - kind: fill_gap
   meaningHe: קוראים לי סמירה. אני אחות (בבית חולים)
-  explainHe: "סמירה אישה, לכן {ar:ممرّضة} עם ـة."
+  explainHe: "סמירה אישה, לכן {ar:ممرّضة} עם {ar:ـة}."
   sentence:
     ar: أنا اسمي سميرة. أنا ممرّضة
     heTranslit: אַנַא אִסְמִי סַמִירַה. אַנַא מְמַרֵּצ'ַה

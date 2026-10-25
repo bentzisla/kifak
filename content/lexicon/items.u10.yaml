@@ -44,7 +44,7 @@ items:
   pos: noun
   msaContrast:
     ar: كيلوغرام
-    note: ספרותי; בדיבור كيلو
+    note: ספרותי; בדיבור {ar:كيلو}
   audio: []
   introducedIn: u10.l1
   tags:
@@ -61,7 +61,7 @@ items:
   pos: phrase
   msaContrast:
     ar: نصف كيلوغرام
-    note: نصف וكيلوغرام ספרותיים
+    note: "{ar:نصف} ו{ar:كيلوغرام} ספרותיים"
   audio: []
   introducedIn: u10.l1
   tags:
@@ -106,7 +106,7 @@ items:
   pos: noun
   msaContrast:
     ar: طماطم
-    note: ספרותי/מצרי; פלסטינית بندورة
+    note: ספרותי/מצרי; פלסטינית {ar:بندورة}
   hearAlso:
   - ar: طماطم
     heTranslit: טַמַאטֶם
@@ -182,7 +182,7 @@ items:
   pos: noun
   msaContrast:
     ar: بطاطس
-    note: מצרי; פלסטינית بطاطا
+    note: מצרי; פלסטינית {ar:بطاطا}
   hearAlso:
   - ar: بطاطس
     heTranslit: בַּטַאטֶס
@@ -231,7 +231,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كم الكيلو؟ / بكم؟ / كام
-    note: كم ספרותי; كام/بكام מצרי — אסורים כתשובה נדרשת
+    note: "{ar:كم} ספרותי; {ar:كام}/{ar:بكام} מצרי — אסורים כתשובה נדרשת"
   audio: []
   introducedIn: u10.l2
   tags:
@@ -262,7 +262,7 @@ items:
   pos: phrase
   msaContrast:
     ar: هل يوجد أرخص؟
-    note: هل يوجد ספרותי; בדיבור في
+    note: "{ar:هل يوجد} ספרותי; בדיבור {ar:في}"
   audio: []
   introducedIn: u10.l3
   tags:
@@ -279,7 +279,7 @@ items:
   pos: phrase
   msaContrast:
     ar: يكفي
-    note: يكفي כתוב/חדשות
+    note: "{ar:يكفي} כתוב/חדשות"
   hearAlso:
   - ar: كفاية
     heTranslit: כִפַאיֶה
@@ -569,7 +569,7 @@ items:
   pos: noun
   msaContrast:
     ar: فاكهة
-    note: ספרותי ליחיד; בדיבור فواكه
+    note: ספרותי ליחיד; בדיבור {ar:فواكه}
   audio: []
   introducedIn: u10.l7
   tags:
@@ -606,7 +606,7 @@ items:
   pos: noun
   msaContrast:
     ar: ثُلث
-    note: ספרותי; בדיבור تلت עם ת
+    note: ספרותי; בדיבור {ar:تلت} עם ת
   audio: []
   introducedIn: u10.l7
   tags:
@@ -662,7 +662,7 @@ items:
   pos: phrase
   msaContrast:
     ar: آخذ
-    note: ספרותי; בדיבור باخد עם ד
+    note: ספרותי; בדיבור {ar:باخد} עם ד
   audio: []
   introducedIn: u10.l8
   tags:
@@ -710,7 +710,7 @@ items:
   pos: adv
   msaContrast:
     ar: مجّانًا
-    note: ספרותי; בדיבור ببلاش
+    note: ספרותי; בדיבור {ar:ببلاش}
   audio: []
   introducedIn: u10.l8
   tags:
@@ -727,7 +727,7 @@ items:
   pos: noun
   msaContrast:
     ar: ملابس
-    note: ספרותי; בדיבור أواعي
+    note: ספרותי; בדיבור {ar:أواعي}
   audio: []
   introducedIn: u10.l9
   tags:
@@ -758,7 +758,7 @@ items:
   pos: noun
   msaContrast:
     ar: حذاء
-    note: ספרותי; בדיבור كندرة
+    note: ספרותי; בדיבור {ar:كندرة}
   audio: []
   introducedIn: u10.l9
   tags:
@@ -775,7 +775,7 @@ items:
   pos: noun
   msaContrast:
     ar: حقيبة
-    note: ספרותי; בדיבור شنطة
+    note: ספרותי; בדיבור {ar:شنطة}
   audio: []
   introducedIn: u10.l9
   tags:
@@ -799,7 +799,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أحضِر
-    note: ספרותי; בדיבור جيب
+    note: ספרותי; בדיבור {ar:جيب}
   audio: []
   introducedIn: u10.l9
   tags:

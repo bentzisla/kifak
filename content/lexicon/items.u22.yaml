@@ -51,7 +51,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كنتُ
-    note: עם תנועה סופית; בפה אומרים كنت
+    note: עם תנועה סופית; בפה אומרים {ar:كنت}
   audio: []
   introducedIn: u22.l1
   tags:
@@ -163,7 +163,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كان لديّ
-    note: لدى נשמע בחדשות ובספרים; בפה אומרים عند
+    note: "{ar:لدى} נשמע בחדשות ובספרים; בפה אומרים {ar:عند}"
   hearAlso:
   - ar: كانت عندي سيّارة
     heTranslit: כַּאנַת עִנְדִי סַיַּארַה
@@ -184,7 +184,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كان هناك / كان يوجد
-    note: يوجد ספרותי; בפה אומרים كان في
+    note: "{ar:يوجد} ספרותי; בפה אומרים {ar:كان في}"
   audio: []
   introducedIn: u22.l2
   tags:
@@ -201,7 +201,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لم يكن
-    note: ספרותי; בפה אומרים ما كان
+    note: ספרותי; בפה אומרים {ar:ما كان}
   audio: []
   introducedIn: u22.l2
   tags:
@@ -246,7 +246,7 @@ items:
     ar: كنت بشتغل · كان بيشتغل · كانت بتشتغل · كنّا منشتغل
     heTranslit: כֻּנְת בַּשְׁתְעֵ'ל · כַּאן בִּישְׁתְעֵ'ל · כַּאנַת בְּתִשְׁתְעֵ'ל · כֻּנַּא מְנִשְׁתְעֵ'ל
   he:
-  - 'הרגל בעבר: كان + הווה עם ב = "הייתי עובד"'
+  - 'הרגל בעבר: {ar:كان} + הווה עם ב = "הייתי עובד"'
   heExamples:
   - "הייתי {עובד|עובדת}"
   - הוא היה עובד
@@ -282,7 +282,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كنت أعمل
-    note: ספרותי; בפה אומרים كنت بشتغل
+    note: ספרותי; בפה אומרים {ar:كنت بشتغل}
   hearAlso:
   - ar: كنت أشتغل هناك
     heTranslit: כֻּנְת אַשְׁתְעֵ'ל הֻנַאכּ
@@ -331,7 +331,7 @@ items:
   pos: adv
   msaContrast:
     ar: قديماً / في الماضي
-    note: בפה אומרים زمان
+    note: בפה אומרים {ar:زمان}
   audio: []
   introducedIn: u22.l3
   tags:

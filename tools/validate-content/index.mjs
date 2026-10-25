@@ -1463,6 +1463,8 @@ function lintSlashGender(node, where, file, report) {
     // Inline markup is {ar:يا} (Arabic) and {b:שם} (emphasis); French quotes « » and half-written markup are rejected.
     const bad = BAD_RICH_RE.exec(node);
     if (bad && /[א-ת]/.test(node)) report.error(file, where, `Use {ar:…} for Arabic and {b:…} for emphasis in Hebrew copy (found "${bad[0]}")`);
+    // Arabic outside {ar:} gets the Hebrew face and Hebrew bidi (audit QA-07). hearAlso.region is not shown to learners.
+    if (/[א-ת]/.test(node) && !/\.region$/.test(where) && /[\u0600-\u06FF]/.test(node.replace(/\{ar:[^{}|]*\}/g, ''))) report.warn(file, where, 'Arabic letters outside {ar:…} in Hebrew copy: wrap them as {ar:…}');
     for (const [tok, inner] of node.matchAll(/\{ar:([^}]*)\}/g)) {
       if (HEBREW_LETTER_RE.test(inner)) report.error(file, where, `Hebrew letters inside Arabic markup "${tok}"`);
     }

@@ -10,7 +10,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف أذهب / سأذهب
-    note: נשמע כמו ספר; אומרים رح أروح
+    note: נשמע כמו ספר; אומרים {ar:رح أروح}
   hearAlso:
   - ar: راح أروح
     heTranslit: רַאח אַרוּח
@@ -108,7 +108,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ماذا ستفعل
-    note: נשמע כמו ספר; אומרים شو رح تعمل
+    note: נשמע כמו ספר; אומרים {ar:شو رح تعمل}
   hearAlso:
   - ar: شو رح تسوي؟
     heTranslit: שוּ רַח תְסַוִּי?
@@ -236,7 +236,7 @@ items:
   pos: adj
   msaContrast:
     ar: أنوي
-    note: פועל ספרותי; אומרים ناوي
+    note: פועל ספרותי; אומרים {ar:ناوي}
   audio: []
   introducedIn: u20.l3
   tags:
@@ -358,7 +358,7 @@ items:
   pos: phrase
   msaContrast:
     ar: بعد غد
-    note: נשמע כמו ספר; אומרים بعد بكرا
+    note: נשמע כמו ספר; אומרים {ar:بعد بكرا}
   hearAlso:
   - ar: بعد بكرة
     heTranslit: בַּעְד בֻּכְּרַה
@@ -393,7 +393,7 @@ items:
   pos: phrase
   msaContrast:
     ar: الأسبوع القادم
-    note: נשמע כמו חדשות; אומרים الأسبوع الجاي
+    note: נשמע כמו חדשות; אומרים {ar:الأسبوع الجاي}
   audio: []
   introducedIn: u20.l4
   tags:
@@ -443,7 +443,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أعدك
-    note: נשמע כמו נאום; אומרים بوعدك
+    note: נשמע כמו נאום; אומרים {ar:بوعدك}
   audio: []
   introducedIn: u20.l4
   tags:
@@ -461,7 +461,7 @@ items:
   pos: adj
   msaContrast:
     ar: بالتأكيد
-    note: נשמע כמו ספר; אומרים أكيد
+    note: נשמע כמו ספר; אומרים {ar:أكيد}
   audio: []
   introducedIn: u20.l5
   tags:
