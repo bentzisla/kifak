@@ -9,7 +9,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { characterVoicesOf, course, lexicon } from '@/data';
+import { characterVoicesOf, course, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
 import { AppText, Button, space, useTheme } from '@/ui';
 
@@ -43,6 +43,8 @@ type Line = ExerciseProps<'story'>['exercise']['lines'][number];
  * open in place; the first attempt of each is the answer, which is submitted once, after the last line. No feedback sheet.
  * A wrong answer never restarts the story: the check stays open and is answered again right there (a `build` also offers
  * "הצגת התשובה"), and the story goes on from that point.
+ * The opening card offers "להאזין קודם בלי טקסט" (audit #20 / PED-04): every line plays in turn with no text on screen,
+ * nothing graded, so the learner meets the scene by ear before reading it. "מתחילים" stops it.
  */
 export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraProgress, setFooter, scrollToEnd, skipListening, onCantListen, lessonId }: ExerciseProps<'story'>) {
   const { theme } = useTheme();
@@ -52,6 +54,7 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   const lines = exercise.lines;
   /** Sound is off (the preference, or "I can't listen now"): no playback, no replay, no `build` check. */
   const silent = !!skipListening;
+  const audioOn = useAppStore((st) => st.prefs.audioOn);
 
   const [started, setStarted] = useState(false);
   const [flow, setFlow] = useState(INITIAL_FLOW);
@@ -100,8 +103,28 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     onAnswerChange({ kind: 'story', checks: answerChecks(attempts.current) });
   }, [onAnswerChange]);
 
+  // ---- listening first (audit PED-04) ----------------------------------------------------------------
+  /** The line playing in the listen-first pass, or null; `heard` once a pass has reached the end. */
+  const [listening, setListening] = useState<number | null>(null);
+  const [heard, setHeard] = useState(false);
+  const listenFrom = (i: number) => {
+    if (i >= lines.length) {
+      setListening(null);
+      setHeard(true);
+      return;
+    }
+    const l = lines[i]!;
+    setListening(i);
+    play(l.text, { ...lineAudio(l.speaker), onEnd: (finished) => (finished ? listenFrom(i + 1) : setListening(null)) });
+  };
+  const stopListening = () => {
+    setListening(null);
+    stop();
+  };
+
   const onContinue = () => {
     if (!started) {
+      if (listening !== null) stopListening();
       setStarted(true);
       setFlow(stepForward(lines, INITIAL_FLOW, silent).flow);
       return;
@@ -298,6 +321,24 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   return (
     <View style={styles.wrap}>
       {started ? <StoryChatHeader titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} /> : <StoryIntro titleHe={exercise.titleHe} sceneHe={exercise.sceneHe} cast={cast} />}
+      {!started && !silent && audioOn ? (
+        <View style={{ gap: space.s2 }}>
+          <Button
+            testID="story-listen-first"
+            title={listening !== null ? 'עצירה' : heard ? 'להאזין שוב' : 'להאזין קודם, בלי טקסט'}
+            variant="secondary"
+            onPress={() => (listening !== null ? stopListening() : listenFrom(0))}
+            fullWidth
+          />
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }} testID="story-listen-status">
+            {listening !== null
+              ? `${listening + 1} מתוך ${lines.length}`
+              : heard
+                ? heG('שמעת את כל הסיפור. עכשיו {קרא|קראי} אותו', gender)
+                : heG('{נסה|נסי} להבין את הסיפור באוזן לפני שקוראים', gender)}
+          </AppText>
+        </View>
+      ) : null}
       {started ? <View style={styles.lines}>{rows}</View> : null}
     </View>
   );
