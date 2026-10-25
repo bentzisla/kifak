@@ -262,6 +262,9 @@ importers:
       '@app/core':
         specifier: workspace:*
         version: link:../../packages/core
+      yaml:
+        specifier: ^2.8.0
+        version: 2.9.1
     devDependencies:
       '@types/node':
         specifier: ^22.0.0

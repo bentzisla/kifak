@@ -1,7 +1,7 @@
 items:
 - id: w.matbakh
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: مطبخ
     heTranslit: מַטְבַּח'
@@ -15,7 +15,7 @@ items:
   reviewStatus: draft
 - id: w.ghurfe
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: غرفة
     heTranslit: ע'ֻרְפֶה
@@ -68,7 +68,7 @@ items:
   reviewStatus: draft
 - id: w.maktab
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: مكتب
     heTranslit: מַכְתַבּ
@@ -83,7 +83,7 @@ items:
   reviewStatus: draft
 - id: w.madrase
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: مدرسة
     heTranslit: מַדְרַסֶה
@@ -97,7 +97,7 @@ items:
   reviewStatus: draft
 - id: w.bab
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: باب
     heTranslit: בַּאבּ
@@ -111,7 +111,7 @@ items:
   reviewStatus: draft
 - id: w.miftaah
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: مفتاح
     heTranslit: מִפְתַאח
@@ -125,7 +125,7 @@ items:
   reviewStatus: draft
 - id: w.shubbak
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: شباك
     heTranslit: שֻׁבַּאכּ
@@ -139,7 +139,7 @@ items:
   reviewStatus: draft
 - id: w.takht
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: تخت
     heTranslit: תַחְ'תּ
@@ -189,7 +189,7 @@ items:
   reviewStatus: draft
 - id: c.sakker
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: سكّر / سكّري
     heTranslit: סַכֵּר / סַכְּרִי
@@ -353,7 +353,7 @@ items:
   reviewStatus: draft
 - id: g.prep_pronoun
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: معي · معك/معكِ · معو · معها · معنا · إلي · إلك/إلكِ · إلو · إلها · إلنا · عليّ · عليك/عليكِ · عليه · عليها · علينا · فيها · فيه
     heTranslit: מַעִי · מַעַכּ/מַעִכּ · מַעֹו · מַעְהַא · מַעְנַא · אִלִי · אִלַכּ/אִלִכּ · אִלֹו · אִלְהַא · אִלְנַא · עַלַיּ · עַלַיכּ/עַלַיְכִּ · עַלֵיה · עַלֵיהַא · עַלֵינַא · פִיהַא · פִיה
@@ -473,7 +473,7 @@ items:
   reviewStatus: draft
 - id: g.idafa_ta
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: غرفة النوم · مدرسة جودي · ساعة الاجتماع · سيّارة كريم
     heTranslit: ע'ֻרְפִת אִנּוֹם · מַדְרַסִת ג'וּדִי · סַאעִת אִלְאִגְ'תִמַאע · סַיַּארִת כַּרִים
@@ -491,7 +491,7 @@ items:
   reviewStatus: draft
 - id: w.risale
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: رسالة
     heTranslit: רִסַאלֶה
@@ -553,7 +553,7 @@ items:
   reviewStatus: draft
 - id: c.ilo
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: إلو / إلها
     heTranslit: אִלֹו / אִלְהַא

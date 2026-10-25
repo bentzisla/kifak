@@ -932,6 +932,12 @@ check('an unknown lexicon item is an error', hasErr(levelVocab([{ level: 'A1', a
 check('items and plan together are an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'], plan: 'u33', late: true }]), /exactly one of items/));
 check('an unknown level is an error', hasErr(levelVocab([{ level: 'B7', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }]), /level "B7" is not one of/));
 check('the same word twice is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }, { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }]), /listed twice/));
+const lvTier = (importance) => mutated((edit, tmp) => {
+  edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.salam').importance = importance; });
+  fs.mkdirSync(path.join(tmp, 'reference'));
+  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words: [{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }] });
+});
+check('an A1 word whose item is tier 4-5 is a warning (CX-01)', hasWarn(lvTier(5), /A1 word, but w\.salam has importance 5/) && !hasWarn(lvTier(2), /A1 word, but/));
 const lvCatchUp = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01' }]);
 check('a word waiting for a catch-up lesson in an existing unit passes (ADR 0023)', lvErrors(lvCatchUp).length === 0, JSON.stringify(lvErrors(lvCatchUp)));
 check('catch-up words are counted in one warning', lvCatchUp.json.warnings.some((w) => /1 of 1 A1 words wait for a catch-up lesson/.test(w.message)));

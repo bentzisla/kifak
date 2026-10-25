@@ -1,7 +1,7 @@
 items:
 - id: w.ismi
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: اسمي
     heTranslit: אִסְמִי
@@ -45,7 +45,7 @@ items:
 # TODO(native): MSA contrast "ما اسمُك؟" appears only in msaContrast; confirm colloquial شو اسمك is the default opener.
 - id: c.shu_ismak
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: شو اسمَك؟ / شو اسمِك؟
     heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
@@ -163,7 +163,7 @@ items:
 # TODO(native): final -a of حيفا / عكّا / يافا: short (ḥēfa, ʕakka, yāfa) in speech - keep long marker ַא in translit?
 - id: w.haifa
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: حيفا
     heTranslit: חֵיפַא
@@ -189,7 +189,7 @@ items:
   reviewStatus: draft
 - id: w.akka
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: عكّا
     heTranslit: עַכַּא
@@ -216,7 +216,7 @@ items:
 # TODO(native): Keep ال in الناصرة when it fills the أنا من ___ slot (current), or drop it?
 - id: w.nasra
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: الناصرة
     heTranslit: אִנַּאצְרַה
@@ -269,7 +269,7 @@ items:
 # TODO(native): تل أبيب spoken tel ʔabīb (as transliterated)? and يافا yāfa vs yāfo.
 - id: w.tel_abib
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: تل أبيب
     heTranslit: תֵּל אַבִּיבּ
@@ -357,7 +357,7 @@ items:
 # TODO(native): الشرف إلنا — natural reply to تشرّفنا (vs الله يحييك / وأنا كمان)? Spoken form iš-šaraf ilna as transliterated?
 - id: c.elsharaf_ilna
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: الشرف إلنا
     heTranslit: אִשַּׁרַף אִלְנַא
@@ -383,7 +383,7 @@ items:
   reviewStatus: draft
 - id: w.kaman
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: كمان
     heTranslit: כַּמַאן
@@ -598,7 +598,7 @@ items:
 # ADR 0023 catch-up (u02.l6).
 - id: w.saakin
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: ساكن / ساكنة
     heTranslit: סַאכֶּן / סַאכְּנֶה

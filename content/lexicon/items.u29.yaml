@@ -13,7 +13,7 @@ items:
         heTranslit: מֻמְכִּן תְסַאעְדִינִי?
   he:
   - "{תוכל|תוכלי} לעזור לי?"
-  importance: 1
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u29.l1
@@ -28,7 +28,7 @@ items:
   he:
   - מה קרה?
   - מה העניין?
-  importance: 1
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u29.l1
@@ -42,7 +42,7 @@ items:
     heTranslit: מֻסַאעַדֶה
   he:
   - עזרה
-  importance: 2
+  importance: 5
   pos: noun
   audio: []
   introducedIn: u29.l1
@@ -63,7 +63,7 @@ items:
         heTranslit: לַו סַמַחְתִּי, מֻמְכִּן ___?
   he:
   - סליחה, אפשר ___?
-  importance: 1
+  importance: 3
   audio: []
   introducedIn: u29.l1
   tags:
@@ -76,7 +76,7 @@ items:
     heTranslit: ג'ַאר / ג'ַארַה
   he:
   - שכן / שכנה
-  importance: 2
+  importance: 3
   pos: noun
   audio: []
   introducedIn: u29.l1
@@ -97,7 +97,7 @@ items:
         heTranslit: מִסְתַעְגְ'לֶה
   he:
   - "{ממהר|ממהרת}"
-  importance: 2
+  importance: 4
   pos: adj
   audio: []
   introducedIn: u29.l1
@@ -111,7 +111,7 @@ items:
     heTranslit: מֻשְכְּלֶה
   he:
   - בעיה
-  importance: 1
+  importance: 3
   pos: noun
   audio: []
   introducedIn: u29.l2
@@ -125,7 +125,7 @@ items:
     heTranslit: פִי מֻשְכְּלֶה בְּ___
   he:
   - יש בעיה עם ___
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u29.l2
   tags:
@@ -138,7 +138,7 @@ items:
     heTranslit: שוּ אִלְמֻשְכְּלֶה?
   he:
   - מה הבעיה?
-  importance: 1
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u29.l2
@@ -152,7 +152,7 @@ items:
     heTranslit: מְכַיֵּף
   he:
   - מזגן
-  importance: 2
+  importance: 5
   pos: noun
   hearAlso:
   - ar: مزغان
@@ -170,7 +170,7 @@ items:
     heTranslit: עַטְלַאן / עַטְלַאנֶה
   he:
   - מקולקל (לא עובד) / מקולקלת (לא עובדת)
-  importance: 2
+  importance: 4
   pos: adj
   audio: []
   introducedIn: u29.l2
@@ -184,7 +184,7 @@ items:
     heTranslit: שַע'ַּאל / שַע'ַּאלֶה
   he:
   - עובד, פועל (מכשיר) / עובדת, פועלת (מכשיר)
-  importance: 2
+  importance: 4
   pos: adj
   audio: []
   introducedIn: u29.l2
@@ -199,7 +199,7 @@ items:
   he:
   - שבור / שבורה
   - הרוס / הרוסה
-  importance: 2
+  importance: 4
   pos: adj
   audio: []
   introducedIn: u29.l2
@@ -214,7 +214,7 @@ items:
     translitOverride: true
   he:
   - אני {מתנצל|מתנצלת}
-  importance: 1
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u29.l3
@@ -235,7 +235,7 @@ items:
         heTranslit: אַסְפֶה
   he:
   - סליחה, אני {מצטער|מצטערת}
-  importance: 1
+  importance: 2
   pos: adj
   audio: []
   introducedIn: u29.l3
@@ -250,7 +250,7 @@ items:
   he:
   - לא נורא, לא משנה
   - סליחה (על דבר קטן)
-  importance: 1
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u29.l3
@@ -285,7 +285,7 @@ items:
     heTranslit: מִש אַצְדִי
   he:
   - לא התכוונתי
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u29.l3
@@ -299,7 +299,7 @@ items:
     heTranslit: מֻמְכִּן תְוַטִּי אִצַּוְתּ?
   he:
   - אפשר להנמיך את הקול?
-  importance: 3
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u29.l3
@@ -313,7 +313,7 @@ items:
     heTranslit: מֻמְכִּן תְסַכֵּר אִשֻּׁבַּאכּ? · מֻמְכִּן תִחְכִּי שְוַיּ שְוַיּ? · בְּתִאְדַר תִפְתַח אִלְבַּאבּ?
   he:
   - בקשה מנומסת, תוכל ל...? אתה יכול ל...?
-  importance: 1
+  importance: 3
   heExamples:
   - תוכל לסגור את החלון?
   - תוכל לדבר לאט?
@@ -331,7 +331,7 @@ items:
   he:
   - לא ייאמן!
   - זה לא הגיוני
-  importance: 1
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u29.l4
@@ -345,7 +345,7 @@ items:
     heTranslit: צַארְלִי סַאעַה בַּסְתַנַּא
   he:
   - אני מחכה כבר שעה
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u29.l4
@@ -360,7 +360,7 @@ items:
   he:
   - חום (מזג אוויר)
   - חם
-  importance: 2
+  importance: 4
   pos: noun
   acceptedVariants:
   - حرّ
@@ -381,7 +381,7 @@ items:
   he:
   - דחוף
   - נחוץ
-  importance: 2
+  importance: 3
   pos: adj
   audio: []
   introducedIn: u29.l4
@@ -403,7 +403,7 @@ items:
         heTranslit: אִזַא בִּדִּכּ
   he:
   - אם {אתה רוצה|את רוצה}
-  importance: 1
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: إذا بدّك
@@ -421,7 +421,7 @@ items:
     heTranslit: פַנִּי
   he:
   - טכנאי
-  importance: 2
+  importance: 5
   pos: noun
   audio: []
   introducedIn: u29.l5
@@ -435,7 +435,7 @@ items:
     heTranslit: רַח יִיגִ'י
   he:
   - הוא יבוא
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u29.l5
@@ -449,7 +449,7 @@ items:
     heTranslit: אֵימְתַא רַח ___?
   he:
   - מתי ___? (בעתיד)
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u29.l5
   tags:
@@ -462,7 +462,7 @@ items:
     heTranslit: תַצְלִיח
   he:
   - תיקון
-  importance: 2
+  importance: 5
   pos: noun
   audio: []
   introducedIn: u29.l5
@@ -483,7 +483,7 @@ items:
         heTranslit: מֻמְכִּן תְצַלְּחִי ___?
   he:
   - "{תוכל|תוכלי} לתקן ___?"
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u29.l5
   tags:
@@ -496,7 +496,7 @@ items:
     heTranslit: מַאְטוּע / מַאְטוּעַה
   he:
   - מנותק, לא זורם (מים, חשמל) / מנותקת, לא זורמת (מים, חשמל)
-  importance: 2
+  importance: 5
   pos: adj
   audio: []
   introducedIn: u29.l5
