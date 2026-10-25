@@ -8,7 +8,7 @@ import { ReportButton } from '@/features/reports/ReportButton';
 import { AppText, Button, Icon, elevation, space, surfaceShadow, type, useReduceMotion, useTheme, type IconName } from '@/ui';
 
 import type { CardRef } from '@/data';
-import { feedbackBodyMaxHeight } from '../feedbackLayout';
+import { answerCardLabel, feedbackBodyMaxHeight } from '../feedbackLayout';
 import { isArabicAnswer, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
@@ -51,6 +51,15 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   // translate_select showed its options with both gender forms (open item I12); its correct answer does too.
   const bothForms = exercise.kind === 'translate_select';
   const v = result.verdict;
+  // The "correct answer" card (D4: also after a correct speak_respond, so its model answer is always seen and heard).
+  const answerLabel = answerCardLabel({
+    kind: exercise.kind,
+    verdict: v,
+    answerKind: answer?.kind,
+    skipped: result.skipped,
+    expectedCount: exercise.kind === 'speak_respond' ? exercise.expected.length : undefined,
+    matched: result.matched,
+  });
 
   // match_pairs "wrong" = pairs were matched after mistakes: a gentle "done" sheet without the answer.
   const tone: 'correct' | 'almost' | 'wrong' = isPairs && v === 'wrong' ? 'almost' : v;
@@ -138,9 +147,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
           <AlmostDiff typed={answer.text} diff={result.diff} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
         )}
-        {((v === 'wrong' && !isPairs && !isDialogue) ||
-          (v === 'almost' && !isPairs && !isDialogue && answer?.kind !== 'typed')) && (
-          <LabelCard label="התשובה הנכונה" tone="good">
+        {answerLabel !== null && (
+          <LabelCard label={answerLabel} tone="good">
             <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} bothForms={bothForms} />
           </LabelCard>
         )}
@@ -213,13 +221,15 @@ function LabelCard({ label, tone, children }: { label: string; tone: 'good' | 'b
 }
 
 function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { value: ArText | string; gender: Gender; showTranslit: boolean; bothForms?: boolean }) {
-  const { play, enabled } = useArabicAudio();
+  const { play, enabled, hasClip } = useArabicAudio();
   const { theme } = useTheme();
   const fg = theme.colors.text;
+  // AUD-01: no speaker for an answer no clip is keyed by (it would look active and stay silent).
+  const audible = hasClip(value);
   if (typeof value !== 'string') {
     return (
       <View style={styles.answerRow}>
-        <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" />
+        {audible ? <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" /> : null}
         <View style={styles.answerText}>
           <ArabicBlock text={value} gender={gender} showTranslit={showTranslit} size="M" bothForms={bothForms} />
         </View>
@@ -231,7 +241,7 @@ function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { val
     const tr = showTranslit ? lexiconTranslit(value, gender) : undefined;
     return (
       <View style={styles.answerRow}>
-        <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" />
+        {audible ? <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" /> : null}
         <View style={styles.answerText}>
           <Text style={[styles.arL, { color: fg }]}>{value}</Text>
           {tr ? <AppText variant="trM" color="textSecondary">{tr}</AppText> : null}

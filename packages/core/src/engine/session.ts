@@ -6,11 +6,13 @@ import { transformExercise, type TransformUi } from '../challenge/transforms';
 import { isUnitTestLessonId } from './unittest';
 import {
   allForms,
+  answerAlternatives,
   checkAnswer,
   isGraded,
   itemsForArabic,
   isSayLine,
   isUserTaskLine,
+  narrowToAlternative,
   testedItems,
   testedItemsOfDialogueLine,
   testedItemsOfPair,
@@ -33,6 +35,7 @@ import {
   type ConstituentCredit,
 } from './constituents';
 import { classifyLineMistake, classifyMistake, classifyStoryCheckMistake, type ClassifiedMistake, type Mistake } from './mistakes';
+import { presentChoices, presentationSeed } from './shuffle-options';
 
 /**
  * Lesson session as an immutable state + pure reducer functions (state lives in Zustand in the app).
@@ -136,6 +139,12 @@ export interface SessionOptions {
   contrastPartners?: Readonly<Record<ItemId, readonly ItemId[]>>;
   /** A remedy card to open the lesson with (ADR 0018 §4, `pickRemedy`). Ignored unless it is a `tip_card` or `grammar_tip`. */
   remedy?: RemedySlot;
+  /**
+   * QA-01: shuffle the options of every choice (`presentChoices`) with this seed, mixed with the slot and the attempt, so
+   * the right answer is not first more often than chance and a re-queued exercise comes back in a new order. The app
+   * passes a fresh number per lesson run (core reads no clock). Absent: options as authored (the e2e harness, tests).
+   */
+  seed?: number;
 }
 
 /** When the exercise was shown and answered, in ms epoch (the UI's clock; core never reads one). */
@@ -287,6 +296,8 @@ export interface SessionState {
   readonly msaForms?: readonly string[];
   /** `opts.contrastPartners`. */
   readonly contrastPartners?: Readonly<Record<ItemId, readonly ItemId[]>>;
+  /** `opts.seed`: choice options are shown in a seeded order per showing (`presentChoices`). Absent: as authored. */
+  readonly choiceSeed?: number;
 }
 
 /** The speaking kinds ("I can't speak now" drops them; a unit test never uses them). */
@@ -354,9 +365,10 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     opts?.remedy && (opts.remedy.exercise.kind === 'tip_card' || opts.remedy.exercise.kind === 'grammar_tip')
       ? [{ exercise: opts.remedy.exercise, authoredIndex: REMEDY_AUTHORED_INDEX, remedy: { key: opts.remedy.key, lessonId: opts.remedy.lessonId } }]
       : [];
-  const exercises = [...remedy, ...warm, ...own].map((x): SessionExercise =>
-    x.exercise.kind === 'story' ? { ...x, storyChecks: storyAskedChecks(x.exercise, prefs).length } : x,
-  );
+  const seed = opts?.seed;
+  const exercises = [...remedy, ...warm, ...own]
+    .map((x): SessionExercise => (x.exercise.kind === 'story' ? { ...x, storyChecks: storyAskedChecks(x.exercise, prefs).length } : x))
+    .map((x, slot): SessionExercise => (seed === undefined ? x : { ...x, exercise: presentChoices(x.exercise, presentationSeed(seed, slot, 0)) }));
   // A unit test is a test of the authored exercises, played exactly as authored: no neighbour separation for it.
   const promptKeys = isUnitTestLessonId(lesson.id) || opts?.authoredOrder ? undefined : exercises.map((x) => promptKey(x.exercise, opts?.lexicon));
   return {
@@ -384,6 +396,7 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     ...(warm.length > 0 ? { itemSources: { warmup: [], lesson: [] } } : {}),
     ...(opts?.msaForms ? { msaForms: opts.msaForms } : {}),
     ...(opts?.contrastPartners ? { contrastPartners: opts.contrastPartners } : {}),
+    ...(seed === undefined ? {} : { choiceSeed: seed }),
   };
 }
 
@@ -518,10 +531,11 @@ function markExercise(
   latency?: LatencyFlag,
   evidence: Evidence = 'recall',
   revealed: ReadonlySet<ItemId> = NONE_REVEALED,
+  requireAll = false,
 ): Record<ItemId, ItemOutcome> {
   // A clean pass of a repetition kind proves nothing; `almost` (a pass only after a recognizer miss, a typo) still grades `hard`.
   if (evidence === 'repetition' && result.verdict === 'correct') return outcomes;
-  const blamed = constituentCredit(texts, result, ctx, whole);
+  const blamed = constituentCredit(texts, result, ctx, whole, { requireAll });
   // A typed answer's word blame (decision D2) never lands on an item a hint showed (ADR 0020 §5): it keeps `hard`.
   const credit: ConstituentCredit =
     result.blamed && revealed.size > 0
@@ -591,28 +605,66 @@ function recordItems(
     });
     return out;
   }
-  // `say_he_to_ar` answered "I said it right" (ADR 0017 §3, decision 1): the learner judged after seeing and hearing the
-  // answer, so the items are `hard`, not `good`.
+  // `say_he_to_ar` and `speak_respond` answered "I said it right" (ADR 0017 §3, decision 1; decision D4 of the 2026-10-25
+  // audit): a self-judgement, so the items are `hard`, not `good`.
   // A speaking pass after a recognizer miss (`retried`, `speak` / `speak_respond`) is `hard` too: not a first-try answer.
   // So is a correct answer found with a hint (ADR 0020 §3).
   const hardOnly = hardOutcomeOnly(exercise, answer, result, hinted);
+  const scope = creditScope(exercise, result, ctx);
   return markExercise(
     outcomes,
-    testedItems(exercise, ctx.lexicon, ctx),
-    constituentTexts(exercise, ctx),
+    scope.whole,
+    scope.texts,
     hardOnly ? { verdict: 'almost' } : result,
     ctx,
     hardOnly ? undefined : latency,
     EVIDENCE_OF_KIND[exercise.kind] ?? 'recall',
     revealed,
+    scope.requireAll,
   );
+}
+
+/** The items an answer is credited to: whole-text items, the texts whose constituents count, and how (see `creditScope`). */
+interface CreditScope {
+  whole: ItemId[];
+  texts: string[];
+  /** `texts` are alternatives the learner may have given: only the constituents they all share count (`ConstituentOptions`). */
+  requireAll: boolean;
+}
+
+/**
+ * What an answer credits (ENG-02). An exercise with one answer: its tested items and texts. With alternative answers
+ * (`answerAlternatives`: `speak_respond`, `type_ar`, `tile_build` with `alsoAccept`), only the one the learner gave when the
+ * check knows it (`CheckResult.matched`); otherwise ("I said it right", a wrong answer, "don't know", transliteration) only
+ * what every alternative shares, so saying بدّي قهوة never credits شاي, and a miss blames no item the learner never tried.
+ */
+function creditScope(exercise: Exercise, result: Pick<CheckResult, 'matched'>, ctx: AnswerContext): CreditScope {
+  const count = answerAlternatives(exercise, ctx.addressGender)?.length ?? 0;
+  if (count < 2) return { whole: testedItems(exercise, ctx.lexicon, ctx), texts: constituentTexts(exercise, ctx), requireAll: false };
+  if (result.matched !== undefined) {
+    const one = narrowToAlternative(exercise, result.matched, ctx.addressGender);
+    return { whole: testedItems(one, ctx.lexicon, ctx), texts: constituentTexts(one, ctx), requireAll: false };
+  }
+  const each = Array.from({ length: count }, (_, i) => narrowToAlternative(exercise, i, ctx.addressGender));
+  const wholes = each.map((one) => testedItems(one, ctx.lexicon, ctx));
+  return {
+    whole: wholes[0]!.filter((id) => wholes.every((w) => w.includes(id))),
+    texts: each.flatMap((one) => constituentTexts(one, ctx)),
+    requireAll: true,
+  };
 }
 
 // ---- learning signals (ADR 0018 §2-§3) ------------------------------------------------------------
 
 /** The items one answer marks wrong: its whole-text items when it is wrong, plus the sentence items the diff blames. */
-function blamedBy(whole: readonly ItemId[], texts: readonly string[], result: Pick<CheckResult, 'verdict' | 'diff' | 'missed' | 'blamed'>, ctx: AnswerContext): ItemId[] {
-  const credit = constituentCredit(texts, result, ctx, whole);
+function blamedBy(
+  whole: readonly ItemId[],
+  texts: readonly string[],
+  result: Pick<CheckResult, 'verdict' | 'diff' | 'missed' | 'blamed'>,
+  ctx: AnswerContext,
+  requireAll = false,
+): ItemId[] {
+  const credit = constituentCredit(texts, result, ctx, whole, { requireAll });
   return [...new Set([...(result.verdict === 'wrong' ? whole : []), ...credit.wrong])];
 }
 
@@ -707,17 +759,23 @@ function recordSignals(
   }
   if (exercise.kind === 'match_pairs') return outcomes;
   if (result.verdict !== 'wrong') return markContrast(outcomes, exercise, result, ctx, partners);
-  const blamed = blamedBy(testedItems(exercise, ctx.lexicon, ctx), constituentTexts(exercise, ctx), result, ctx);
+  const scope = creditScope(exercise, result, ctx);
+  const blamed = blamedBy(scope.whole, scope.texts, result, ctx, scope.requireAll);
   return markMistake(outcomes, blamed, classifyMistake(exercise, answer, result, blamed, mctx));
 }
 
+/** The kinds whose "I said it right" grades `hard`: a recall the learner judged themselves (ADR 0017 decision 1, audit D4). */
+const SELF_GRADED_HARD: ReadonlySet<string> = new Set(['say_he_to_ar', 'speak_respond']);
+
 /**
- * True when a correct answer only earns `hard` for the items it tests: `say_he_to_ar` "I said it right" (the learner judged
- * after seeing and hearing the answer, ADR 0017 decision 1) and a speaking pass after a recognizer miss (`retried`).
+ * True when a correct answer only earns `hard` for the items it tests: "I said it right" on `say_he_to_ar` (the learner
+ * judged after seeing and hearing the answer, ADR 0017 decision 1) and on `speak_respond` (decision D4 of the 2026-10-25
+ * audit: the same `hard` whether or not the model answer was revealed first, so not looking pays nothing), and a speaking
+ * pass after a recognizer miss (`retried`).
  */
 function hardOutcomeOnly(exercise: Exercise, answer: Answer, result: CheckResult, hinted = false): boolean {
   if (result.verdict !== 'correct') return false;
-  return hinted || result.retried === true || (exercise.kind === 'say_he_to_ar' && answer.kind === 'self');
+  return hinted || result.retried === true || (SELF_GRADED_HARD.has(exercise.kind) && answer.kind === 'self');
 }
 
 /** Milliseconds between `shownAt` and `answeredAt`; `undefined` when there is no usable timing. */
@@ -881,14 +939,27 @@ function sourcesAfter(
   return { ...sources, [kind]: [...new Set([...sources[kind], ...touched])] };
 }
 
-/** Move to the next queue entry. Allowed after submit(), or directly for intro_card / grammar_tip. */
+/**
+ * Move to the next queue entry. Allowed after submit(), or directly for intro_card / grammar_tip. With a `choiceSeed`, a
+ * re-queued choice exercise is shown again in a new option order (QA-01): the slot is re-presented as the retry comes up,
+ * never while its feedback is still on screen.
+ */
 export function advance(state: SessionState): SessionState {
   const cur = current(state);
   if (!cur) return state;
   if (state.phase === 'answering' && isGraded(cur.exercise)) {
     throw new Error('Graded exercise not answered yet; call submit() first');
   }
-  return { ...state, cursor: state.cursor + 1, phase: 'answering', lastResult: undefined };
+  const cursor = state.cursor + 1;
+  const next = state.queue[cursor];
+  const seed = state.choiceSeed;
+  const exercises =
+    seed !== undefined && next && next.attempt > 0
+      ? state.exercises.map((x, slot) =>
+          slot === next.slot ? { ...x, exercise: presentChoices(x.exercise, presentationSeed(seed, slot, next.attempt)) } : x,
+        )
+      : state.exercises;
+  return { ...state, exercises, cursor, phase: 'answering', lastResult: undefined };
 }
 
 /** `separateRepeats` over the part of the queue the learner has not reached yet, from index `from`. */

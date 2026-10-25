@@ -173,6 +173,15 @@ function wordsDiff(missed: { text: string; indices: number[] }): DiffSegment[] {
   ]);
 }
 
+/** Options of `constituentCredit`. */
+export interface ConstituentOptions {
+  /**
+   * `texts` are ALTERNATIVE answers and it is not known which one the learner gave (ENG-02: "I said it right", a wrong
+   * answer): only the items found in every one of them are credited, plus the words a diff blames.
+   */
+  requireAll?: boolean;
+}
+
 /**
  * Credit for the constituents of `texts` (the Arabic the learner had to produce or understand) given the verdict of
  * the exercise. `skip` = items already graded for this exercise by the whole-text match, which keep their own rules.
@@ -182,9 +191,11 @@ export function constituentCredit(
   result: Pick<CheckResult, 'verdict' | 'diff' | 'missed' | 'blamed'>,
   ctx: ConstituentContext,
   skip: readonly ItemId[] = [],
+  opts?: ConstituentOptions,
 ): ConstituentCredit {
   const found = new Set<ItemId>();
-  for (const text of texts) for (const id of constituentMatches(text, ctx.lexicon).keys()) found.add(id);
+  const per = texts.map((text) => new Set(constituentMatches(text, ctx.lexicon).keys()));
+  for (const ids of per) for (const id of ids) if (!opts?.requireAll || per.every((other) => other.has(id))) found.add(id);
 
   const blamedIds = new Set<ItemId>();
   const words = result.missed ?? result.blamed;
@@ -193,8 +204,10 @@ export function constituentCredit(
     const blame = blamedTokens(blameDiff);
     if (blame) {
       for (const [id, indices] of constituentMatches(blame.text, ctx.lexicon)) {
-        found.add(id);
-        if ([...indices].some((k) => blame.blamed.has(k))) blamedIds.add(id);
+        const blamedHere = [...indices].some((k) => blame.blamed.has(k));
+        // With `requireAll` only the blamed words of the nearest alternative join the items every alternative shares.
+        if (!opts?.requireAll || blamedHere) found.add(id);
+        if (blamedHere) blamedIds.add(id);
       }
     }
   }

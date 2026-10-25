@@ -82,11 +82,11 @@ describe.each([
     }
   });
 
-  it('"I said it right" without a prior miss is unchanged (first-try correct, good)', () => {
+  it('"I said it right" without a prior miss is first-try correct (speak_respond: hard, a self-judgement, decision D4)', () => {
     const { result, summary } = play(exercise, self(true));
     expect(result.retried).toBeUndefined();
     expect(summary.accuracy).toBe(1);
-    expect(gradeOf(summary, 'c.shukran_katir')).toBe(exercise.kind === 'speak' ? undefined : 'good');
+    expect(gradeOf(summary, 'c.shukran_katir')).toBe(exercise.kind === 'speak' ? undefined : 'hard');
   });
 
   it('"I said it right" after a miss: not first-try, hard', () => {

@@ -17,6 +17,8 @@ import {
   withOptionalYom,
 } from '../answer-match';
 import { isCheckpointLessonId, CHECKPOINT_LESSON_PREFIX } from './checkpoint';
+import { answerTextOf } from './answer-text';
+import { unitIdOfUnitTest } from './unittest';
 import { sayHeToArAsTypeAr, sayLineExercise } from './say-he-to-ar';
 import { storyReplyOptions } from './story';
 
@@ -146,6 +148,15 @@ export interface CheckResult {
    * gives the lexicon items of those words `again` (`constituentCredit`). Absent whenever the blame is unclear.
    */
   blamed?: { text: string; indices: number[] };
+  /**
+   * ENG-02: which of the exercise's alternative answers (`answerAlternatives`) the learner's answer is, when it has more
+   * than one and the answer is right: `speak_respond` (the expected text the transcript matched best), `type_ar` in Arabic
+   * mode (the answer typed, preferring one matched as written over one matched without its subject pronoun), `tile_build`
+   * (0 = `answer`, i = `alsoAccept[i - 1]`). Item grading credits only that alternative's items. Absent otherwise (a
+   * wrong answer, "I said it right", transliteration, a single answer): grading then credits only the items every
+   * alternative shares.
+   */
+  matched?: number;
 }
 
 export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' } | { kind: 'tip_card' }>;
@@ -199,6 +210,15 @@ export function allForms(text: ArText): ArText[] {
 
 // ---- lexicon lookup --------------------------------------------------------------------------
 
+/** A frame's blank (`___`) as a token of its own, so that `أنا ___` never normalizes to the bare word `أنا` (ENG-06). */
+const BLANK = /_{2,}/g;
+const BLANK_TOKEN = ' BLANK ';
+
+/** The key Arabic is looked up by: `normalizeArabic`, keeping a frame's blank as a token (ENG-06). */
+function lexiconKey(ar: string): string {
+  return normalizeArabic(ar.replace(BLANK, BLANK_TOKEN));
+}
+
 /**
  * Each form of a word or chunk written as two forms ("صرت / صار", "צִרְת / צַאר"; no `byGender`) with its own transliteration;
  * [] for any other item.
@@ -215,11 +235,11 @@ function slashForms(item: LexiconItem): ArText[] {
  * normalized Arabic equals `ar`; one entry per item: its first matching form.
  */
 function lexiconFormsFor(ar: string, lexicon: Record<string, LexiconItem>): { item: LexiconItem; form: ArText }[] {
-  const target = normalizeArabic(ar);
+  const target = lexiconKey(ar);
   const out: { item: LexiconItem; form: ArText }[] = [];
   for (const id of lexiconIndex(lexicon).get(target) ?? []) {
     const item = lexicon[id];
-    const form = item && [...allForms(item.text), ...slashForms(item)].find((f) => normalizeArabic(f.ar) === target);
+    const form = item && [...allForms(item.text), ...slashForms(item)].find((f) => lexiconKey(f.ar) === target);
     if (item && form) out.push({ item, form });
   }
   return out;
@@ -230,14 +250,15 @@ const indexCache = new WeakMap<object, Map<string, ItemId[]>>();
 /**
  * normalized Arabic form -> item ids (cached per lexicon object). A word or chunk written as two forms ("صرت / صار", no
  * `byGender`) is found by either form alone too, unless that form is another item's Arabic (إلو of إلو / إلها is ألو؟
- * once normalized): a generated review asks for one of them (open item N5).
+ * once normalized): a generated review asks for one of them (open item N5). A frame keeps its blank as a token
+ * (`lexiconKey`), so `ما ___` is found by `ما ___` (a generated review of the frame), never by the bare word `ما` (ENG-06).
  */
 function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[]> {
   let idx = indexCache.get(lexicon);
   if (!idx) {
     const index = new Map<string, ItemId[]>();
     const add = (ar: string, id: ItemId) => {
-      const key = normalizeArabic(ar);
+      const key = lexiconKey(ar);
       const ids = index.get(key) ?? [];
       if (!ids.includes(id)) ids.push(id);
       index.set(key, ids);
@@ -245,7 +266,7 @@ function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[
     const items = Object.values(lexicon);
     for (const item of items) for (const form of allForms(item.text)) add(form.ar, item.id);
     const taken = new Set(index.keys());
-    for (const item of items) for (const { ar } of slashForms(item)) if (!taken.has(normalizeArabic(ar))) add(ar, item.id);
+    for (const item of items) for (const { ar } of slashForms(item)) if (!taken.has(lexiconKey(ar))) add(ar, item.id);
     idx = index;
     indexCache.set(lexicon, idx);
   }
@@ -254,7 +275,9 @@ function lexiconIndex(lexicon: Record<string, LexiconItem>): Map<string, ItemId[
 
 /**
  * Item ids whose text.ar / byGender ar equals one of the given Arabic strings (best-effort).
- * With `opts.introducedBefore`, a string that matches several items keeps only those it accepts (see `TestedItemsOptions`).
+ * With `opts.introducedBefore`, only the items it accepts are kept (see `TestedItemsOptions`): of several items sharing the
+ * Arabic, the one already introduced; a single item that is introduced only later is not credited either (ENG-06: a
+ * sentence that happens to be a later item's text, خمسة شيكل before g.number_noun is taught).
  */
 export function itemsForArabic(
   texts: readonly string[],
@@ -265,18 +288,27 @@ export function itemsForArabic(
   const introduced = opts?.introducedBefore;
   const out: ItemId[] = [];
   for (const t of texts) {
-    const matches = idx.get(normalizeArabic(t)) ?? [];
-    const taught = introduced && matches.length > 1 ? matches.filter(introduced) : matches;
-    for (const id of taught.length > 0 ? taught : matches) if (!out.includes(id)) out.push(id);
+    const matches = idx.get(lexiconKey(t)) ?? [];
+    for (const id of introduced ? matches.filter(introduced) : matches) if (!out.includes(id)) out.push(id);
   }
   return out;
 }
 
 /**
+ * The unit a synthetic lesson stands for the end of: a checkpoint (`checkpoint.u06`) or a unit test (`unittest.u06`,
+ * ENG-05); undefined for any other lesson id.
+ */
+export function unitEndOf(lessonId: string): string | undefined {
+  if (isCheckpointLessonId(lessonId)) return lessonId.slice(CHECKPOINT_LESSON_PREFIX.length);
+  return unitIdOfUnitTest(lessonId);
+}
+
+/**
  * Predicate for `TestedItemsOptions.introducedBefore` while `lessonId` is being played: true for an item whose
- * `introducedIn` is that lesson or an earlier one in `lessonOrder` (`lessonOrder(bundle)`). A checkpoint counts as
- * the end of its unit. A lesson that is not on the path (a review) and an `introducedIn` that is not on the path
- * accept everything, so nothing is dropped on a guess.
+ * `introducedIn` is that lesson or an earlier one in `lessonOrder` (`lessonOrder(bundle)`). A checkpoint and a unit test
+ * count as the end of their unit (ENG-05: a unit test is made of the unit's own exercises, so it must not credit the
+ * later items their sentences contain). A lesson that is not on the path (a review) and an `introducedIn` that is not on
+ * the path accept everything, so nothing is dropped on a guess.
  */
 export function introducedByLesson(
   lexicon: Record<string, LexiconItem>,
@@ -284,8 +316,9 @@ export function introducedByLesson(
   lessonId: string,
 ): (itemId: ItemId) => boolean {
   let here = lessonOrder.indexOf(lessonId);
-  if (isCheckpointLessonId(lessonId)) {
-    const unitPrefix = `${lessonId.slice(CHECKPOINT_LESSON_PREFIX.length)}.`;
+  const unitId = unitEndOf(lessonId);
+  if (unitId !== undefined) {
+    const unitPrefix = `${unitId}.`;
     here = lessonOrder.reduce((last, id, i) => (id.startsWith(unitPrefix) ? i : last), -1);
   }
   if (here < 0) return () => true;
@@ -423,19 +456,85 @@ function need<T extends Answer['kind']>(a: Answer, ...kinds: T[]): Extract<Answe
   throw new Error(`Unexpected answer kind "${a.kind}", expected ${kinds.join(' | ')}`);
 }
 
-function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
+/**
+ * Speech against `expected`. The correct answer is the authored text (not gender-resolved: the feedback sheet resolves it
+ * for display, and its clip is keyed with the gender form, AUD-01). With `alternatives` (`speak_respond`, ENG-02), a
+ * passing transcript also names the expected text it matched best (`matched`), which is then the answer shown.
+ */
+function speech(a: Answer, expected: ArText[], g: Gender, alternatives = false): CheckResult {
   const texts = expected.map((e) => resolveGender(e, g));
-  const correctAnswer = texts[0]!;
+  const correctAnswer = expected[0]!;
   const s = need(a, 'stt', 'self', 'dont_know', 'skipped');
   if (s.kind === 'dont_know') return wrong(correctAnswer);
   if (s.kind === 'skipped') return { verdict: 'correct', correctAnswer, skipped: true };
   // A pass after a recognizer miss is `retried`: correct for the flow, not a first-try answer.
-  const passed = (): CheckResult => ({ verdict: 'correct', correctAnswer, ...((s.priorMisses ?? 0) > 0 ? { retried: true as const } : {}) });
+  const passed = (matched?: number): CheckResult => ({
+    verdict: 'correct',
+    correctAnswer: matched === undefined ? correctAnswer : expected[matched]!,
+    ...(matched === undefined ? {} : { matched }),
+    ...((s.priorMisses ?? 0) > 0 ? { retried: true as const } : {}),
+  });
   if (s.kind === 'self') return s.ok ? passed() : wrong(correctAnswer);
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
   const { verdict } = scoreSpeech(s.transcript, withOptionalYom(texts.map((t) => t.ar), 'ar'), { rivals: otherGenderArabic(expected, g) });
-  return verdict === 'correct' ? passed() : wrong(correctAnswer);
+  if (verdict !== 'correct') return wrong(correctAnswer);
+  return passed(alternatives && texts.length > 1 ? bestSpokenAlternative(s.transcript, texts) : undefined);
+}
+
+/** The expected text a passing transcript matches best (highest score; the first of equals), ENG-02. */
+function bestSpokenAlternative(transcript: string, texts: readonly ArText[]): number | undefined {
+  let best: { i: number; score: number } | undefined;
+  texts.forEach((t, i) => {
+    const r = scoreSpeech(transcript, withOptionalYom([t.ar], 'ar'));
+    if (r.verdict === 'correct' && (!best || r.score > best.score)) best = { i, score: r.score };
+  });
+  return best?.i;
+}
+
+/**
+ * The alternative answers of an exercise, in authored order, for the learner's gender (ENG-02): `speak_respond.expected`,
+ * the `type_ar` answers (`answersByGender` for the gender, else `answers`), `tile_build.answer` then each `alsoAccept`.
+ * Undefined for every other kind. `CheckResult.matched` indexes this list.
+ */
+export function answerAlternatives(exercise: Exercise, g: Gender): string[] | undefined {
+  switch (exercise.kind) {
+    case 'speak_respond':
+      return exercise.expected.map((e) => resolveGender(e, g).ar);
+    case 'type_ar':
+      return [...(exercise.answersByGender?.[g] ?? exercise.answers)];
+    case 'tile_build':
+      return [exercise.answer, ...(exercise.alsoAccept ?? [])].map((t) => resolveGender(t, g).ar);
+    default:
+      return undefined;
+  }
+}
+
+/**
+ * The exercise with alternative `i` (`answerAlternatives`) as its only answer, for crediting only what the learner said
+ * (ENG-02). Any other kind, or an index out of range, returns the exercise unchanged.
+ */
+export function narrowToAlternative(exercise: Exercise, i: number, g: Gender): Exercise {
+  switch (exercise.kind) {
+    case 'speak_respond': {
+      const e = exercise.expected[i];
+      return e ? { ...exercise, expected: [e] } : exercise;
+    }
+    case 'type_ar': {
+      const answer = (exercise.answersByGender?.[g] ?? exercise.answers)[i];
+      if (answer === undefined) return exercise;
+      const { answersByGender: _byGender, answersTranslit: _translit, ...rest } = exercise;
+      return { ...rest, answers: [answer] };
+    }
+    case 'tile_build': {
+      const t = [exercise.answer, ...(exercise.alsoAccept ?? [])][i];
+      if (!t) return exercise;
+      const { alsoAccept: _also, ...rest } = exercise;
+      return { ...rest, answer: t };
+    }
+    default:
+      return exercise;
+  }
 }
 
 /**
@@ -590,6 +689,38 @@ function translitSubjectDropped(answers: string[], translits: string[], ctx: Ans
   return dropped.filter((d) => !translits.includes(d));
 }
 
+/**
+ * The answer of a typing exercise as an `ArText`, so the feedback sheet shows its transliteration and plays its clip
+ * (AUD-01): for `listen_type` the text that was played (`audio`, or the lexicon item it names); for `type_ar` the text a
+ * derived exercise was made from (`answerTextOf`), else the lexicon item whose form (for the learner's gender) is the
+ * first answer. Not gender-resolved (the clip is keyed with the gender form). Undefined when none of these exists.
+ */
+function typingAnswerText(exercise: Extract<Exercise, { kind: 'type_ar' | 'listen_type' }>, first: string, ctx: AnswerContext): ArText | undefined {
+  if (exercise.kind === 'listen_type') return typeof exercise.audio === 'string' ? ctx.lexicon[exercise.audio]?.text : exercise.audio;
+  const derived = answerTextOf(exercise);
+  if (derived) return derived;
+  const key = normalizeArabic(first);
+  return lexiconFormsFor(first, ctx.lexicon).find(({ item }) => normalizeArabic(resolveGender(item.text, ctx.addressGender).ar) === key)?.item.text;
+}
+
+/**
+ * Which `type_ar` answer a right Arabic answer is (ENG-02, `CheckResult.matched`): one matched as written beats one matched
+ * only without its subject pronoun (بحب for "أنا بحب" when "بحب" is also listed), which beats a typo; the first of equals.
+ */
+function typedAlternative(text: string, answers: readonly string[], ctx: AnswerContext): number | undefined {
+  let best: { i: number; rank: number } | undefined;
+  const knownWords = knownWordsOf(ctx);
+  answers.forEach((answer, i) => {
+    const candidates = withOptionalYom(withAlternatives([answer, ...arabicAndTranslit([answer], ctx).variants]), 'ar');
+    const direct = matchTyped(text, candidates, 'ar', { knownWords }).verdict;
+    const dropped = subjectDropped(candidates);
+    const rank =
+      direct === 'correct' ? 3 : dropped.length > 0 && matchTyped(text, dropped, 'ar').verdict === 'correct' ? 2 : direct === 'almost' ? 1 : 0;
+    if (rank > 0 && (!best || rank > best.rank)) best = { i, rank };
+  });
+  return best?.i;
+}
+
 function checkTyping(
   exercise: Extract<Exercise, { kind: 'type_ar' | 'listen_type' }>,
   a: Answer,
@@ -601,19 +732,25 @@ function checkTyping(
   const arCandidates = withOptionalYom(translation ? withAlternatives([...answers, ...lex.variants]) : [...answers, ...lex.variants], 'ar');
   const translitCandidates = withOptionalYom(translation ? withAlternatives(typingTranslits(exercise, ctx)) : typingTranslits(exercise, ctx), 'translit');
   const first = answers[0] ?? '';
+  const shown: ArText | string = typingAnswerText(exercise, first, ctx) ?? first;
   const t = need(a, 'typed', 'dont_know');
-  if (t.kind === 'dont_know') return wrong(lex.lexText && normalizeArabic(lex.lexText.ar) === normalizeArabic(first) ? lex.lexText : first);
-  const correctAnswer: ArText | string =
-    t.mode === 'ar' ? first : (translitCandidates[0] ?? first);
+  if (t.kind === 'dont_know') return wrong(shown);
+  const correctAnswer: ArText | string = t.mode === 'ar' ? shown : (translitCandidates[0] ?? first);
+  // ENG-02: which answer it was, when several are listed (Arabic mode; a transliteration is not tied to one answer).
+  const withMatched = (r: CheckResult): CheckResult => {
+    if (!translation || t.mode !== 'ar' || answers.length < 2 || r.verdict === 'wrong') return r;
+    const matched = typedAlternative(t.text, answers, ctx);
+    return matched === undefined ? r : { ...r, matched };
+  };
   // A translation (not a dictation) is also right, exactly, without a redundant subject pronoun.
   if (translation) {
     const dropped = t.mode === 'ar' ? subjectDropped(arCandidates) : translitSubjectDropped(answers, translitCandidates, ctx);
-    if (dropped.length > 0 && matchTyped(t.text, dropped, t.mode).verdict === 'correct') return { verdict: 'correct', correctAnswer };
+    if (dropped.length > 0 && matchTyped(t.text, dropped, t.mode).verdict === 'correct') return withMatched({ verdict: 'correct', correctAnswer });
   }
   const authored = withOptionalYom(translation ? withAlternatives([...answers]) : [...answers], 'ar');
   // The other gender's answers (audit ENG-01): typed nearer to one of them than to the learner's own form is wrong.
   const rivals = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender === 'm' ? 'f' : 'm'] ?? []) : [];
-  return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer, [authored, arCandidates], knownWordsOf(ctx), rivals);
+  return withMatched(typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer, [authored, arCandidates], knownWordsOf(ctx), rivals));
 }
 
 function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): CheckResult {
@@ -632,7 +769,7 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
       // ADR 0021 §3: graded as a `say_he_to_ar` with `hintHe` and `text`; typed (speaking off) as its `type_ar`.
       const say = sayLineExercise(line);
       if (a.kind !== 'typed') return sayHeToAr(say, a, ctx);
-      const r = checkTyping(sayHeToArAsTypeAr(say), a, ctx);
+      const { matched: _matched, ...r } = checkTyping(sayHeToArAsTypeAr(say), a, ctx);
       // The line's own text (with its transliteration) is the answer shown, whatever spelling the typing check names.
       return { ...r, correctAnswer: text };
     }
@@ -676,8 +813,9 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
     }
     case 'translate_select':
     case 'what_would_you_say': {
-      const o = exercise.options[exercise.answer];
-      const correct = o ? resolveGender(o, g) : '';
+      // The authored option, not gender-resolved: the sheet resolves it (translate_select shows both forms, as its
+      // options did), and its clip is keyed with the learner's gender form (AUD-01).
+      const correct = exercise.options[exercise.answer] ?? '';
       if (answer.kind === 'dont_know') return wrong(correct);
       return choice(need(answer, 'choice').index, exercise.answer, correct);
     }
@@ -687,12 +825,14 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
       return choice(need(answer, 'choice').index, exercise.answer, correct);
     }
     case 'tile_build': {
-      const target = resolveGender(exercise.answer, g);
+      const target = exercise.answer;
       if (answer.kind === 'dont_know') return wrong(target);
       const placed = need(answer, 'tiles').tiles;
       // `alsoAccept`: other complete answers buildable from the same tiles (e.g. the same question without the name).
-      const ok = [target, ...(exercise.alsoAccept ?? []).map((t) => resolveGender(t, g))].some((t) => matchTiles(placed, t.ar) === 'correct');
-      return { verdict: ok ? 'correct' : 'wrong', correctAnswer: target };
+      const texts = [target, ...(exercise.alsoAccept ?? [])].map((t) => resolveGender(t, g));
+      const matched = texts.findIndex((t) => matchTiles(placed, t.ar) === 'correct');
+      if (matched < 0) return { verdict: 'wrong', correctAnswer: target };
+      return { verdict: 'correct', correctAnswer: target, ...(texts.length > 1 ? { matched } : {}) };
     }
     case 'tile_build_he': {
       if (answer.kind === 'dont_know') return wrong(exercise.answerHe);
@@ -725,7 +865,7 @@ export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerConte
     case 'say_he_to_ar':
       return sayHeToAr(exercise, answer, ctx);
     case 'speak_respond':
-      return speech(answer, exercise.expected, g);
+      return speech(answer, exercise.expected, g, true);
     case 'story': {
       const s = need(answer, 'story');
       const lines = s.checks.map((c) => {

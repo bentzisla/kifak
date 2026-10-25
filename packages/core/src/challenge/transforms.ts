@@ -4,6 +4,7 @@ import { resolveGender } from '../engine/answers';
 import { constituentMatches } from '../engine/constituents';
 import type { ChallengeLevel } from './controller';
 import type { Skill } from './skills';
+import { withAnswerText } from '../engine/answer-text';
 
 /**
  * Exercise transforms for the challenge controller (ADR 0008 §4). A transform only re-presents an exercise
@@ -251,13 +252,16 @@ function typeArFrom(promptHe: string, texts: ArText[], explainHe: string | undef
 function translateSelectToTypeAr(ex: Of<'translate_select'>, ctx: TransformContext): Exercise | undefined {
   const correct = ex.options[ex.answer];
   if (!correct || isLongAnswer([correct], ctx.lexicon)) return undefined;
-  return typeArFrom(ex.promptHe, [correct], ex.explainHe);
+  const t = typeArFrom(ex.promptHe, [correct], ex.explainHe);
+  // The option is the answer the feedback sheet shows and plays (AUD-01).
+  return t && withAnswerText(t, correct);
 }
 
 function tileBuildToTypeAr(ex: Of<'tile_build'>, ctx: TransformContext): Exercise | undefined {
   const texts = [ex.answer, ...(ex.alsoAccept ?? [])];
   if (isLongAnswer(texts, ctx.lexicon)) return undefined;
-  return typeArFrom(ex.promptHe, texts, ex.explainHe);
+  const t = typeArFrom(ex.promptHe, texts, ex.explainHe);
+  return t && withAnswerText(t, ex.answer);
 }
 
 function listenSelectToListenType(ex: Of<'listen_select'>, ctx: TransformContext): Exercise | undefined {

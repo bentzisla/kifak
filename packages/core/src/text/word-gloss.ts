@@ -2,6 +2,7 @@ import type { Exercise, Gender, LexiconItem } from '@app/content-schema';
 import { normalizeArabic } from '../answer-match/arabic';
 import { normalizeTranslit } from '../answer-match/translit';
 import { CHECKPOINT_LESSON_PREFIX, isCheckpointLessonId } from '../engine/checkpoint';
+import { unitIdOfUnitTest } from '../engine/unittest';
 import { allForms, bothGenders, resolveGender } from '../engine/answers';
 import { slashAlternatives } from '../answer-match/alternatives';
 import { heG } from './gendered';
@@ -354,7 +355,7 @@ const COURSE_LESSON = /^u\d+\.l\d+$/;
 /**
  * Lexicon ids introduced by the time the learner is on `exerciseIndex` (authored order).
  * Previous lessons count in full. Items of the current lesson count once their `intro_card`
- * is on screen or already passed. A checkpoint counts the whole unit. A review (any other id)
+ * is on screen or already passed. A checkpoint or a unit test counts the whole unit. A review (any other id)
  * counts every item whose `introducedIn` is on the course path.
  */
 export function introducedIdsAt(args: {
@@ -365,10 +366,11 @@ export function introducedIdsAt(args: {
   exerciseIndex: number;
 }): Set<string> {
   const { lexicon, lessonOrder, lessonId, exercises, exerciseIndex } = args;
-  const checkpoint = isCheckpointLessonId(lessonId);
+  // A checkpoint and a unit test (ENG-05) count the whole unit.
+  const unitId = isCheckpointLessonId(lessonId) ? lessonId.slice(CHECKPOINT_LESSON_PREFIX.length) : unitIdOfUnitTest(lessonId);
+  const checkpoint = unitId !== undefined;
   let here = lessonOrder.indexOf(lessonId);
   if (checkpoint) {
-    const unitId = lessonId.slice(CHECKPOINT_LESSON_PREFIX.length);
     let last = -1;
     lessonOrder.forEach((id, i) => {
       if (id.startsWith(`${unitId}.`)) last = i;

@@ -1,0 +1,192 @@
+import { describe, expect, it } from 'vitest';
+import type { CourseBundle, Exercise, Lesson, LexiconItem } from '@app/content-schema';
+import { lessonOrder } from '@app/content-schema';
+import course from '../../../../generated/content/course.json';
+import { introducedIdsAt } from '../text/word-gloss';
+import {
+  advance,
+  checkAnswer,
+  correctAnswerFor,
+  createSession,
+  current,
+  finishSession,
+  introducedByLesson,
+  isFinished,
+  isGraded,
+  itemsForArabic,
+  submit,
+  testedItems,
+  type Answer,
+  type AnswerContext,
+} from './index';
+
+/*
+ * ENG-02: an answer credits only the alternative the learner gave. ENG-05: a unit test is the end of its unit.
+ * ENG-06: a frame's blank is a token, and a later item is not credited by a sentence equal to its text.
+ * Decision D4 (PLY-02): "I said it right" on speak_respond grades `hard`.
+ */
+
+function item(over: Partial<LexiconItem> & Pick<LexiconItem, 'id' | 'text'>): LexiconItem {
+  return { kind: 'word', he: ['x'], audio: [], introducedIn: 'u01.l1', reviewStatus: 'draft', ...over };
+}
+const ar = (text: string) => ({ ar: text, heTranslit: text });
+const lexicon: Record<string, LexiconItem> = Object.fromEntries(
+  [
+    item({ id: 'w.biddi', text: ar('بدّي') }),
+    item({ id: 'w.ahwe', text: ar('قهوة') }),
+    item({ id: 'w.shay', text: ar('شاي') }),
+    item({ id: 'w.mayy', text: ar('مي') }),
+    item({ id: 'w.ana', text: ar('أنا') }),
+    item({ id: 'w.bahibb', text: ar('بحب') }),
+    item({ id: 'w.ya', text: ar('يا') }),
+    item({ id: 'w.sami', text: ar('سامي') }),
+    item({ id: 'w.kifak', text: ar('كيفك') }),
+  ].map((i) => [i.id, i]),
+);
+const ctx: AnswerContext = { addressGender: 'm', lexicon };
+const open = { skipSpeaking: false, skipListening: false };
+
+/** Plays the exercises with `answers[i]` on the first showing of the i-th graded slot (else right) and returns the grades. */
+function grades(exercises: Exercise[], answers: (Answer | undefined)[] = [], c: AnswerContext = ctx): Record<string, string> {
+  const lesson: Lesson = { id: 't.l2', type: 'frame', newItems: [], reviewItems: [], exercises };
+  let s = createSession(lesson, open);
+  let i = 0;
+  while (!isFinished(s)) {
+    const cur = current(s)!;
+    if (isGraded(cur.exercise)) {
+      const given = cur.isRetry ? undefined : answers[i++];
+      s = submit(s, given ?? correctAnswerFor(cur.exercise, c), c).state;
+    }
+    s = advance(s);
+  }
+  return Object.fromEntries(finishSession(s, lesson).itemGrades.map((g) => [g.itemId, g.grade]));
+}
+
+const respond: Exercise = {
+  kind: 'speak_respond',
+  questionAudio: ar('شو بدّك؟'),
+  promptHe: 'x',
+  expected: [ar('بدّي قهوة'), ar('بدّي شاي'), ar('بدّي مي')],
+};
+const stt = (transcript: string): Answer => ({ kind: 'stt', transcript });
+
+describe('ENG-02: alternatives credit only what was said', () => {
+  it('speak_respond: the matched expected text is reported and only its items are credited', () => {
+    expect(checkAnswer(respond, stt('بدي شاي'), ctx)).toMatchObject({ verdict: 'correct', matched: 1, correctAnswer: ar('بدّي شاي') });
+    const g = grades([respond], [stt('بدي شاي')]);
+    expect(g['w.shay']).toBe('good');
+    expect(g['w.biddi']).toBe('good');
+    expect(g['w.ahwe']).toBeUndefined();
+    expect(g['w.mayy']).toBeUndefined();
+  });
+
+  it('speak_respond "I said it right": only the items every alternative shares, and `hard` (D4)', () => {
+    const g = grades([respond], [{ kind: 'self', ok: true }]);
+    expect(g).toEqual({ 'w.biddi': 'hard' });
+  });
+
+  it('speak_respond missed: no alternative the learner never tried is blamed', () => {
+    const g = grades([respond], [{ kind: 'dont_know' }]);
+    expect(g['w.biddi']).toBeDefined();
+    expect(g['w.ahwe']).toBe('good'); // only from the re-queued, right showing (expected[0])
+    expect(g['w.shay']).toBeUndefined();
+    expect(g['w.mayy']).toBeUndefined();
+  });
+
+  it('type_ar: an answer typed as listed beats the same answer matched without its pronoun', () => {
+    const ex: Exercise = { kind: 'type_ar', promptHe: 'אני אוהב', answers: ['أنا بحب', 'بحب'] };
+    expect(checkAnswer(ex, { kind: 'typed', mode: 'ar', text: 'بحب' }, ctx).matched).toBe(1);
+    expect(grades([ex], [{ kind: 'typed', mode: 'ar', text: 'بحب' }])).toEqual({ 'w.bahibb': 'good' });
+    expect(grades([ex], [{ kind: 'typed', mode: 'ar', text: 'أنا بحب' }])).toEqual({ 'w.ana': 'good', 'w.bahibb': 'good' });
+  });
+
+  it('tile_build: building the shorter alsoAccept does not credit the words left out', () => {
+    const ex: Exercise = { kind: 'tile_build', promptHe: 'x', answer: ar('كيفك يا سامي'), alsoAccept: [ar('كيفك')], distractors: [] };
+    expect(checkAnswer(ex, { kind: 'tiles', tiles: ['كيفك'] }, ctx).matched).toBe(1);
+    expect(grades([ex], [{ kind: 'tiles', tiles: ['كيفك'] }])).toEqual({ 'w.kifak': 'good' });
+    expect(Object.keys(grades([ex])).sort()).toEqual(['w.kifak', 'w.sami', 'w.ya']);
+  });
+
+  it('a single-answer exercise is unchanged (no `matched`)', () => {
+    const ex: Exercise = { kind: 'type_ar', promptHe: 'x', answers: ['بدّي قهوة'] };
+    expect(checkAnswer(ex, { kind: 'typed', mode: 'ar', text: 'بدي قهوة' }, ctx).matched).toBeUndefined();
+    expect(grades([ex])).toEqual({ 'w.biddi': 'good', 'w.ahwe': 'good' });
+  });
+});
+
+describe('D4: speak_respond self-check grades hard', () => {
+  it('without any reveal', () => {
+    const one: Exercise = { ...respond, expected: [ar('بدّي قهوة')] } as Exercise;
+    expect(grades([one], [{ kind: 'self', ok: true }])).toEqual({ 'w.biddi': 'hard', 'w.ahwe': 'hard' });
+  });
+});
+
+// ---- real course ------------------------------------------------------------------------------
+
+const bundle = course as unknown as CourseBundle;
+const order = lessonOrder(bundle);
+const realLessons = bundle.units.flatMap((u) => u.lessonsData);
+
+describe('ENG-02 on the real course', () => {
+  it('u03.l5: saying بدّي قهوة credits قهوة, not شاي, عصير or مي', () => {
+    const lesson = realLessons.find((l) => l.id === 'u03.l5')!;
+    const ex = lesson.exercises.find(
+      (e) => e.kind === 'speak_respond' && e.expected.length > 1 && e.expected.some((t) => t.ar.includes('شاي')),
+    )!;
+    expect(ex).toBeDefined();
+    const c: AnswerContext = { addressGender: 'm', lexicon: bundle.lexicon, introducedBefore: introducedByLesson(bundle.lexicon, order, 'u03.l5') };
+    const said = (ex as Extract<Exercise, { kind: 'speak_respond' }>).expected.find((t) => t.ar.includes('قهوة'))!;
+    const g = grades([ex], [stt(said.ar)], c);
+    expect(g['w.ahwe']).toBe('good');
+    for (const other of ['w.shay', 'w.aseer', 'w.mayy']) expect(g[other], other).toBeUndefined();
+  });
+});
+
+describe('ENG-05: a unit test is the end of its unit', () => {
+  const lexiconReal = bundle.lexicon;
+  const laterItem = Object.values(lexiconReal).find((i) => i.introducedIn.startsWith('u09.'))!;
+  const u01Item = Object.values(lexiconReal).find((i) => i.introducedIn.startsWith('u01.'))!;
+
+  it('introducedByLesson rejects an item of a later unit', () => {
+    const accept = introducedByLesson(lexiconReal, order, 'unittest.u01');
+    expect(accept(u01Item.id)).toBe(true);
+    expect(accept(laterItem.id)).toBe(false);
+  });
+
+  it('introducedIdsAt counts the unit, not the whole course', () => {
+    const ids = introducedIdsAt({ lexicon: lexiconReal, lessonOrder: order, lessonId: 'unittest.u01', exercises: [], exerciseIndex: -1 });
+    expect(ids.has(u01Item.id)).toBe(true);
+    expect(ids.has(laterItem.id)).toBe(false);
+  });
+
+  it('a review still accepts everything', () => {
+    expect(introducedByLesson(lexiconReal, order, 'review.2026-10-25')(laterItem.id)).toBe(true);
+  });
+});
+
+describe('ENG-06: frames and later items in whole-text matching', () => {
+  const lex: Record<string, LexiconItem> = Object.fromEntries(
+    [
+      item({ id: 'f.ma_past_X', kind: 'frame', text: ar('ما ___'), introducedIn: 'u19.l1' }),
+      item({ id: 'w.fahimt', text: ar('فهمت') }),
+      item({ id: 'g.number_noun', kind: 'grammar', text: ar('خمسة شيكل'), introducedIn: 'u06.l4' }),
+    ].map((i) => [i.id, i]),
+  );
+  const order2 = ['u01.l1', 'u06.l1', 'u06.l4', 'u08.l4', 'u19.l1'];
+
+  it('a bare word never matches a frame', () => {
+    expect(itemsForArabic(['ما'], lex)).toEqual([]);
+    const gap: Exercise = { kind: 'fill_gap', sentence: ar('___ فهمت'), gapIndex: 0, options: ['ما', 'مش'], answer: 0, meaningHe: 'x' };
+    expect(testedItems(gap, lex)).toEqual([]);
+  });
+
+  it('the frame is still found by its own text (a generated review of it)', () => {
+    expect(itemsForArabic(['ما ___'], lex)).toEqual(['f.ma_past_X']);
+  });
+
+  it('a sentence equal to a later item is not credited before that item is introduced', () => {
+    const say: Exercise = { kind: 'speak', target: ar('خمسة شيكل') } as Exercise;
+    expect(testedItems(say, lex, { introducedBefore: introducedByLesson(lex, order2, 'u06.l1') })).toEqual([]);
+    expect(testedItems(say, lex, { introducedBefore: introducedByLesson(lex, order2, 'u06.l4') })).toEqual(['g.number_noun']);
+  });
+});

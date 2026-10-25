@@ -33,6 +33,20 @@ export async function playStory({ p, ex, click, pause, tiles, rg, shot = async (
     await p.waitForTimeout(250);
   };
   const inCheck = (i, id) => p.locator(`[data-testid="story-check-${i}"] [data-testid="${id}"]`).first();
+  // QA-01: the real flow shows a meaning check's options in a seeded order: find the authored option by its text
+  // ({ar:…}/{b:…} unwrapped, {m|f} as either form, marks and spaces dropped). Falls back to the authored index.
+  const heKey = (s, f = false) =>
+    s.replace(/\{(?:ar|b):([^}]*)\}/g, '$1').replace(/\{([^|}]*)\|([^}]*)\}/g, f ? '$2' : '$1').replace(/[^\p{L}\p{N}]/gu, '');
+  const meaningIndex = async (i, check) => {
+    const texts = await p.evaluate(
+      (i) => [...document.querySelectorAll(`[data-testid="story-check-${i}"] [data-testid^="story-option-"]`)].map((el) => el.innerText),
+      i,
+    );
+    const right = check.optionsHe[check.answer];
+    const wants = [heKey(right), heKey(right, true)];
+    const idx = texts.findIndex((t) => wants.includes(heKey(t)));
+    return idx >= 0 ? idx : check.answer;
+  };
 
   await p.locator(sel('story-intro')).first().waitFor({ timeout: 8000 });
   const heard = await p.evaluate(() => (window.__audioTrace || []).length);
@@ -71,14 +85,14 @@ export async function playStory({ p, ex, click, pause, tiles, rg, shot = async (
       if (!triedWrong) await shot('story-2-check-open');
       if (!triedWrong) {
         triedWrong = true;
-        const wrong = (check.answer + 1) % check.optionsHe.length;
+        const wrong = ((await meaningIndex(i, check)) + 1) % check.optionsHe.length;
         await inCheck(i, `story-option-${wrong}`).click({ timeout: 5000 }); await pause();
         await shot('story-3-after-wrong');
         if (!(await vis(`story-check-note-${i}`))) throw new Error(`story line ${i}: no note after a wrong pick`);
         // The button stays disabled until the right option is picked.
         if (await p.locator('[data-testid="story-next"]:not([aria-disabled="true"]):visible').count()) throw new Error(`story line ${i}: "המשך" enabled while the check is open`);
       }
-      await inCheck(i, `story-option-${check.answer}`).click({ timeout: 5000 }); await pause();
+      await inCheck(i, `story-option-${await meaningIndex(i, check)}`).click({ timeout: 5000 }); await pause();
     } else if (check?.kind === 'build') {
       await p.locator(sel(`story-check-${i}`)).first().waitFor({ timeout: 5000 });
       if (!shotBuild) { shotBuild = true; await shot('story-5-build'); }

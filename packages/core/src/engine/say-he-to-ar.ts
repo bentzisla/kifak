@@ -1,5 +1,6 @@
 import type { ArText, Exercise } from '@app/content-schema';
 import { allForms } from './answers';
+import { withAnswerText } from './answer-text';
 
 type SayHeToAr = Extract<Exercise, { kind: 'say_he_to_ar' }>;
 type DialogueLine = Extract<Exercise, { kind: 'dialogue' }>['lines'][number];
@@ -33,12 +34,16 @@ export function sayHeToArAsTypeAr(exercise: SayHeToAr): TypeAr {
   const forms = texts.flatMap(allForms);
   const gendered = texts.some((t) => t.byGender !== undefined);
   const forGender = (g: 'm' | 'f'): string[] => unique(texts.map((t) => t.byGender?.[g]?.ar ?? t.ar));
-  return {
-    kind: 'type_ar',
-    promptHe: exercise.promptHe,
-    answers: unique(texts.map((t) => t.ar)),
-    ...(gendered ? { answersByGender: { m: forGender('m'), f: forGender('f') } } : {}),
-    answersTranslit: unique(forms.map((f) => f.heTranslit)),
-    ...(exercise.explainHe !== undefined ? { explainHe: exercise.explainHe } : {}),
-  };
+  // The target is the answer shown after a miss, with its transliteration and clip (AUD-01).
+  return withAnswerText<TypeAr>(
+    {
+      kind: 'type_ar',
+      promptHe: exercise.promptHe,
+      answers: unique(texts.map((t) => t.ar)),
+      ...(gendered ? { answersByGender: { m: forGender('m'), f: forGender('f') } } : {}),
+      answersTranslit: unique(forms.map((f) => f.heTranslit)),
+      ...(exercise.explainHe !== undefined ? { explainHe: exercise.explainHe } : {}),
+    },
+    exercise.target,
+  );
 }

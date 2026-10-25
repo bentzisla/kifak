@@ -135,11 +135,12 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
 
   // The challenge engine's inputs (ADR 0008 §3-§5): challenge levels, the warm-up of due reviews, the learner's median
   // answer times. The e2e harness plays the authored list, so it asks for none of them and keeps the authored order (see ./e2e).
+  // QA-01: a fresh seed per lesson run shows choice options in a new order (core reads no clock); the e2e list keeps them as authored.
   const [session, setSession] = useState<SessionState>(() =>
     createSession(
       lesson,
       { skipSpeaking: !prefs.micOn, skipListening: !prefs.audioOn },
-      e2ePlain ? { authoredOrder: true } : useAppStore.getState().sessionOptionsFor(lesson),
+      e2ePlain ? { authoredOrder: true } : { ...useAppStore.getState().sessionOptionsFor(lesson), seed: Date.now() },
     ),
   );
   const keyboardPadding =
