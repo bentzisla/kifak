@@ -43,7 +43,7 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "האפליקציה משתמשת במיקרופון כדי לשמוע אתכם אומרים משפטים בערבית ולבדוק את ההגייה. ההקלטה לא נשמרת.",
+          "microphonePermission": "האפליקציה משתמשת במיקרופון כדי לבדוק את ההגייה שלך בערבית. חלק מההקלטות נשמרות רק במכשיר הזה, כדי לשמוע איך הערבית משתפרת.",
           "speechRecognitionPermission": "האפליקציה משתמשת בזיהוי הדיבור של המכשיר כדי לבדוק את ההגייה שלכם בערבית.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox",

@@ -230,7 +230,7 @@ export function SettingsScreen() {
             <SwitchRow
               testID="settings-speech-check"
               title="בדיקת דיבור אוטומטית"
-              note="בזיהוי הדיבור של הטלפון. אם הוא לא עובד, אפשר לבדוק לבד."
+              note="בזיהוי הדיבור של הטלפון. כשאין בטלפון זיהוי ערבית בתוך המכשיר, הדיבור נבדק בשירות של Google. אם הוא לא עובד, אפשר לבדוק לבד."
               value={prefs.speechCheck}
               onChange={(v) => void updatePrefs({ speechCheck: v })}
             />
