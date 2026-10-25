@@ -84,16 +84,8 @@ items:
   text:
     ar: ما راح / ما راحت
     heTranslit: מַא רַאח / מַא רַאחַת
-    byGender:
-      m:
-        ar: ما راح
-        heTranslit: מַא רַאח
-      f:
-        ar: ما راحت
-        heTranslit: מַא רַאחַת
   he:
-  - הוא לא הלך
-  - היא לא הלכה
+  - הוא לא הלך / היא לא הלכה
   pos: phrase
   audio: []
   introducedIn: u19.l1
@@ -106,16 +98,8 @@ items:
   text:
     ar: ما إجا / ما إجت
     heTranslit: מַא אִגַ'א / מַא אִגַ'ת
-    byGender:
-      m:
-        ar: ما إجا
-        heTranslit: מַא אִגַ'א
-      f:
-        ar: ما إجت
-        heTranslit: מַא אִגַ'ת
   he:
-  - הוא לא בא
-  - היא לא באה
+  - הוא לא בא / היא לא באה
   pos: phrase
   audio: []
   introducedIn: u19.l1
@@ -279,8 +263,7 @@ items:
         ar: مش رايحة
         heTranslit: מִש רַאיְחַה
   he:
-  - אני לא הולך (עכשיו)
-  - אני לא הולכת (עכשיו)
+  - "{אני לא הולך (עכשיו)|אני לא הולכת (עכשיו)}"
   pos: phrase
   msaContrast:
     ar: لست
@@ -296,16 +279,8 @@ items:
   text:
     ar: مش جاي / مش جايّة
     heTranslit: מִש גַ'אי / מִש גַ'איֶּה
-    byGender:
-      m:
-        ar: مش جاي
-        heTranslit: מִש גַ'אי
-      f:
-        ar: مش جايّة
-        heTranslit: מִש גַ'איֶּה
   he:
-  - לא בא (עכשיו)
-  - לא באה (עכשיו)
+  - לא בא (עכשיו) / לא באה (עכשיו)
   pos: phrase
   audio: []
   introducedIn: u19.l3
@@ -318,16 +293,8 @@ items:
   text:
     ar: مش منيح / مش منيحة
     heTranslit: מִש מְנִיח / מִש מְנִיחַה
-    byGender:
-      m:
-        ar: مش منيح
-        heTranslit: מִש מְנִיח
-      f:
-        ar: مش منيحة
-        heTranslit: מִש מְנִיחַה
   he:
-  - לא טוב
-  - לא טובה
+  - לא טוב / לא טובה
   pos: phrase
   msaContrast:
     ar: ليس
@@ -424,16 +391,8 @@ items:
   text:
     ar: لسّا ما إجا / لسّا ما إجت
     heTranslit: לִסַּא מַא אִגַ'א / לִסַּא מַא אִגַ'ת
-    byGender:
-      m:
-        ar: لسّا ما إجا
-        heTranslit: לִסַּא מַא אִגַ'א
-      f:
-        ar: لسّا ما إجت
-        heTranslit: לִסַּא מַא אִגַ'ת
   he:
-  - הוא עוד לא בא
-  - היא עוד לא באה
+  - הוא עוד לא בא / היא עוד לא באה
   pos: phrase
   audio: []
   introducedIn: u19.l4

@@ -391,8 +391,7 @@ items:
         ar: صرت تعبانة
         heTranslit: צִרְת תַּעְבַּאנֶה
   he:
-  - נהייתי עייף
-  - נהייתי עייפה
+  - "{נהייתי עייף|נהייתי עייפה}"
   pos: phrase
   audio: []
   introducedIn: u24.l4

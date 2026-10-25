@@ -92,8 +92,7 @@ items:
         ar: لازم تستنّي
         heTranslit: לַאזִם תִסְתַנִּי
   he:
-  - אתה צריך לחכות
-  - את צריכה לחכות
+  - "{אתה צריך לחכות|את צריכה לחכות}"
   pos: phrase
   audio: []
   introducedIn: u23.l1
@@ -169,8 +168,7 @@ items:
         ar: بتقدري تيجي؟
         heTranslit: בְּתִאְדְרִי תִּיגִ'י?
   he:
-  - אתה יכול לבוא?
-  - את יכולה לבוא?
+  - "{אתה יכול לבוא?|את יכולה לבוא?}"
   pos: phrase
   audio: []
   introducedIn: u23.l2
@@ -228,16 +226,8 @@ items:
   text:
     ar: بيقدر / بتقدر
     heTranslit: בִּיאְדַר / בְּתִאְדַר
-    byGender:
-      m:
-        ar: بيقدر
-        heTranslit: בִּיאְדַר
-      f:
-        ar: بتقدر
-        heTranslit: בְּתִאְדַר
   he:
-  - הוא יכול
-  - היא יכולה
+  - הוא יכול / היא יכולה
   pos: phrase
   audio: []
   introducedIn: u23.l2
@@ -415,8 +405,7 @@ items:
         ar: مضطرّة
         heTranslit: מֻצְ'טַרַּה
   he:
-  - נאלץ
-  - נאלצת
+  - "{נאלץ|נאלצת}"
   pos: adj
   audio: []
   introducedIn: u23.l4
@@ -437,8 +426,7 @@ items:
         ar: مضطرّة أروح
         heTranslit: מֻצְ'טַרַּה אַרוּח
   he:
-  - אני נאלץ ללכת
-  - אני נאלצת ללכת
+  - "{אני נאלץ ללכת|אני נאלצת ללכת}"
   pos: phrase
   audio: []
   introducedIn: u23.l4
@@ -509,8 +497,7 @@ items:
         ar: لازم تعملي موعد
         heTranslit: לַאזִם תִעְמְלִי מַוְעֵד
   he:
-  - אתה צריך לקבוע תור
-  - את צריכה לקבוע תור
+  - "{אתה צריך לקבוע תור|את צריכה לקבוע תור}"
   pos: phrase
   audio: []
   introducedIn: u23.l5

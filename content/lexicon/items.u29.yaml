@@ -74,16 +74,8 @@ items:
   text:
     ar: جار / جارة
     heTranslit: ג'ַאר / ג'ַארַה
-    byGender:
-      m:
-        ar: جار
-        heTranslit: ג'ַאר
-      f:
-        ar: جارة
-        heTranslit: ג'ַארַה
   he:
-  - שכן
-  - שכנה
+  - שכן / שכנה
   importance: 2
   pos: noun
   audio: []
@@ -104,8 +96,7 @@ items:
         ar: مستعجلة
         heTranslit: מִסְתַעְגְ'לֶה
   he:
-  - ממהר
-  - ממהרת
+  - "{ממהר|ממהרת}"
   importance: 2
   pos: adj
   audio: []
@@ -177,15 +168,8 @@ items:
   text:
     ar: عطلان / عطلانة
     heTranslit: עַטְלַאן / עַטְלַאנֶה
-    byGender:
-      m:
-        ar: عطلان
-        heTranslit: עַטְלַאן
-      f:
-        ar: عطلانة
-        heTranslit: עַטְלַאנֶה
   he:
-  - מקולקל (לא עובד)
+  - מקולקל (לא עובד) / מקולקלת (לא עובדת)
   importance: 2
   pos: adj
   audio: []
@@ -198,15 +182,8 @@ items:
   text:
     ar: شغّال / شغّالة
     heTranslit: שַע'ַּאל / שַע'ַּאלֶה
-    byGender:
-      m:
-        ar: شغّال
-        heTranslit: שַע'ַּאל
-      f:
-        ar: شغّالة
-        heTranslit: שַע'ַּאלֶה
   he:
-  - עובד, פועל (מכשיר)
+  - עובד, פועל (מכשיר) / עובדת, פועלת (מכשיר)
   importance: 2
   pos: adj
   audio: []
@@ -219,16 +196,9 @@ items:
   text:
     ar: خربان / خربانة
     heTranslit: ח'ַרְבַּאן / ח'ַרְבַּאנֶה
-    byGender:
-      m:
-        ar: خربان
-        heTranslit: ח'ַרְבַּאן
-      f:
-        ar: خربانة
-        heTranslit: ח'ַרְבַּאנֶה
   he:
-  - שבור
-  - הרוס
+  - שבור / שבורה
+  - הרוס / הרוסה
   importance: 2
   pos: adj
   audio: []
@@ -522,15 +492,8 @@ items:
   text:
     ar: مقطوع / مقطوعة
     heTranslit: מַאְטוּע / מַאְטוּעַה
-    byGender:
-      m:
-        ar: مقطوع
-        heTranslit: מַאְטוּע
-      f:
-        ar: مقطوعة
-        heTranslit: מַאְטוּעַה
   he:
-  - מנותק, לא זורם (מים, חשמל)
+  - מנותק, לא זורם (מים, חשמל) / מנותקת, לא זורמת (מים, חשמל)
   importance: 2
   pos: adj
   audio: []

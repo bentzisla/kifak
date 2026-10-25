@@ -51,13 +51,6 @@ items:
   text:
     ar: زميل / زميلة
     heTranslit: זַמִיל / זַמִילֶה
-    byGender:
-      m:
-        ar: زميل
-        heTranslit: זַמִיל
-      f:
-        ar: زميلة
-        heTranslit: זַמִילֶה
   he:
   - עמית לעבודה / עמיתה
   importance: 3
@@ -72,13 +65,6 @@ items:
   text:
     ar: مدير / مديرة
     heTranslit: מֻדִיר / מֻדִירַה
-    byGender:
-      m:
-        ar: مدير
-        heTranslit: מֻדִיר
-      f:
-        ar: مديرة
-        heTranslit: מֻדִירַה
   he:
   - מנהל / מנהלת
   importance: 3

@@ -32,8 +32,7 @@ items:
         ar: شو بتشتغلي؟
         heTranslit: שוּ בְּתִשְתְע'ִלִי?
   he:
-  - במה אתה עובד?
-  - במה את עובדת?
+  - "{במה אתה עובד?|במה את עובדת?}"
   pos: phrase
   msaContrast:
     ar: ما عملك؟ / ماذا تعمل؟
@@ -95,8 +94,7 @@ items:
         ar: بتشتغلي؟
         heTranslit: בְּתִשְתְע'ִלִי?
   he:
-  - אתה עובד?
-  - את עובדת?
+  - "{אתה עובד?|את עובדת?}"
   pos: phrase
   audio: []
   introducedIn: u12.l1
@@ -131,8 +129,7 @@ items:
         ar: دكتورة
         heTranslit: דֹכְּתוֹרַה
   he:
-  - רופא
-  - רופאה
+  - "{רופא|רופאה}"
   pos: noun
   msaContrast:
     ar: طبيب / طبيبة
@@ -635,8 +632,7 @@ items:
         heTranslit: תִלְמִיזֶה
         translitOverride: true
   he:
-  - תלמיד
-  - תלמידה
+  - "{תלמיד|תלמידה}"
   pos: noun
   hearAlso:
   - ar: تلميذ
@@ -736,8 +732,7 @@ items:
         ar: محامية
         heTranslit: מֻחַאמְיֶה
   he:
-  - עורך דין
-  - עורכת דין
+  - "{עורך דין|עורכת דין}"
   pos: noun
   audio: []
   introducedIn: u12.l8
@@ -758,8 +753,7 @@ items:
         ar: شرطيّة
         heTranslit: שֻׁרְטִיֶּה
   he:
-  - שוטר
-  - שוטרת
+  - "{שוטר|שוטרת}"
   pos: noun
   hearAlso:
   - ar: بوليس
@@ -784,8 +778,7 @@ items:
         ar: طبّاخة
         heTranslit: טַבַּאח'ַה
   he:
-  - טבח
-  - טבחית
+  - "{טבח|טבחית}"
   pos: noun
   audio: []
   introducedIn: u12.l8
@@ -806,8 +799,7 @@ items:
         ar: بيّاعة
         heTranslit: בַּיַּאעַה
   he:
-  - מוכר
-  - מוכרת
+  - "{מוכר|מוכרת}"
   pos: noun
   audio: []
   introducedIn: u12.l8
@@ -829,9 +821,8 @@ items:
         ar: موظّفة
         heTranslit: מְוַטַּ'פֶה
   he:
-  - פקיד
-  - פקידה
-  - עובד (במשרד, בבנק)
+  - "{פקיד|פקידה}"
+  - "{עובד|עובדת} (במשרד, בבנק)"
   pos: noun
   audio: []
   introducedIn: u12.l8

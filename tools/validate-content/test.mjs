@@ -940,5 +940,35 @@ check('catchUp with items is an error', hasErr(levelVocab([{ level: 'A1', ar: '�
 check('catchUp with late or belongs is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', belongs: 'u01' }]), /late and belongs are for plan only/));
 check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 words/));
 
+console.log('byGender: only the learner\'s own form or the form addressed to the learner (CC-X01)');
+const BG_RE = /byGender follows the learner/;
+const bgItem = (m, f, he, extra = {}) => ({
+  id: 'c.demo_bg', kind: 'chunk', importance: 3, he, reviewStatus: 'draft', introducedIn: 'u01.l1', audio: [],
+  text: { ar: `${m[0]} / ${f[0]}`, heTranslit: `${m[1]} / ${f[1]}`, byGender: { m: { ar: m[0], heTranslit: m[1] }, f: { ar: f[0], heTranslit: f[1] } } },
+  ...extra,
+});
+const bgErrors = (item) => withItem(item).json.errors.filter((e) => BG_RE.test(e.message));
+check('a byGender item whose Hebrew names a third person is an error ("הוא נפטר")',
+  bgErrors(bgItem(['توفّى', 'תְוַפַּא'], ['توفّت', 'תְוַפַּת'], ['הוא נפטר', 'היא נפטרה'])).length === 1);
+check('a third-person pronoun with niqqud or {m|f} markup is caught too ("היה לוֹ")',
+  bgErrors(bgItem(['كان عنده', 'כַּאן עִנְדוֹ'], ['كان عندها', 'כַּאן עִנְדְהַא'], ['{היה לוֹ|היה לה}'])).length === 1);
+check('byGender forms that differ by a third-person suffix (عنده / عندها) are an error even with neutral Hebrew',
+  bgErrors(bgItem(['شو شكلو؟', 'שוּ שַכְּלוֹ?'], ['شو شكلها؟', 'שוּ שַכְּלְהַא?'], ['מה המראה'])).length === 1);
+check('byGender forms that differ as a third-person verb (راح / راحت, بيقدر / بتقدر) are an error',
+  bgErrors(bgItem(['ما راح', 'מַא רַאח'], ['ما راحت', 'מַא רַאחַת'], ['לא הלך'])).length === 1 &&
+  bgErrors(bgItem(['بيقدر', 'בִּיאְדַר'], ['بتقدر', 'בְּתִאְדַר'], ['יכול'])).length === 1 &&
+  bgErrors(bgItem(['إجا', 'אִגַ\'א'], ['إجت', 'אִגַ\'ת'], ['בא'])).length === 1);
+check('the same item written as "A / B" without byGender passes', withItem({
+  id: 'c.demo_bg', kind: 'chunk', importance: 3, he: ['הוא נפטר / היא נפטרה'], reviewStatus: 'draft', introducedIn: 'u01.l1', audio: [],
+  text: { ar: 'توفّى / توفّت', heTranslit: 'תְוַפַּא / תְוַפַּת' },
+}).json.errors.filter((e) => BG_RE.test(e.message)).length === 0);
+check('addressee and learner forms pass (تعال / تعالي "{בוא|בואי}", تعبان / تعبانة, رحت / رحتي)',
+  bgErrors(bgItem(['تعال', 'תַעַאל'], ['تعالي', 'תַעַאלִי'], ['{בוא|בואי}'])).length === 0 &&
+  bgErrors(bgItem(['تعبان', 'תַּעְבַּאן'], ['تعبانة', 'תַּעְבַּאנֶה'], ['עייף / עייפה'])).length === 0 &&
+  bgErrors(bgItem(['وين رحت؟', 'וֵין רֻחְת?'], ['وين رحتي؟', 'וֵין רֻחְתִי?'], ['לאן הלכת?'])).length === 0 &&
+  bgErrors(bgItem(['بتقدر تيجي؟', 'בְּתִאְדַר תִּיגִ\'י?'], ['بتقدري تيجي؟', 'בְּתִאְדְרִי תִּיגִ\'י?'], ['{אתה יכול|את יכולה} לבוא?'])).length === 0);
+check('words that only contain a pronoun\'s letters are not pronouns ("לוח", "שלום", "להתראות")',
+  bgErrors(bgItem(['تعال', 'תַעַאל'], ['تعالي', 'תַעַאלִי'], ['שלום, {בוא|בואי} להתראות ללוח'])).length === 0);
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

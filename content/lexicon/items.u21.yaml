@@ -19,18 +19,9 @@ items:
   text:
     ar: طويل / طويلة
     heTranslit: טַוִיל / טַוִילֶה
-    byGender:
-      m:
-        ar: طويل
-        heTranslit: טַוִיל
-      f:
-        ar: طويلة
-        heTranslit: טַוִילֶה
   he:
-  - גבוה
-  - גבוהה
-  - ארוך
-  - ארוכה
+  - גבוה / גבוהה
+  - ארוך / ארוכה
   pos: adj
   msaContrast:
     ar: طويلٌ
@@ -46,18 +37,9 @@ items:
   text:
     ar: قصير / قصيرة
     heTranslit: אַצִיר / אַצִירֶה
-    byGender:
-      m:
-        ar: قصير
-        heTranslit: אַצִיר
-      f:
-        ar: قصيرة
-        heTranslit: אַצִירֶה
   he:
-  - נמוך
-  - נמוכה
-  - קצר
-  - קצרה
+  - נמוך / נמוכה
+  - קצר / קצרה
   pos: adj
   hearAlso:
   - ar: قصير
@@ -74,16 +56,8 @@ items:
   text:
     ar: جديد / جديدة
     heTranslit: ג'דִיד / ג'דִידֶה
-    byGender:
-      m:
-        ar: جديد
-        heTranslit: ג'דִיד
-      f:
-        ar: جديدة
-        heTranslit: ג'דִידֶה
   he:
-  - חדש
-  - חדשה
+  - חדש / חדשה
   pos: adj
   audio: []
   introducedIn: u21.l1
@@ -96,17 +70,9 @@ items:
   text:
     ar: قديم / قديمة
     heTranslit: אַדִים / אַדִימֶה
-    byGender:
-      m:
-        ar: قديم
-        heTranslit: אַדִים
-      f:
-        ar: قديمة
-        heTranslit: אַדִימֶה
   he:
-  - ישן
-  - ישנה
-  - עתיק
+  - ישן / ישנה
+  - עתיק / עתיקה
   pos: adj
   hearAlso:
   - ar: قديم
@@ -137,16 +103,8 @@ items:
   text:
     ar: شو شكلو؟ / شو شكلها؟
     heTranslit: שוּ שַכְּלוֹ? / שוּ שַכְּלְהַא?
-    byGender:
-      m:
-        ar: شو شكلو؟
-        heTranslit: שוּ שַכְּלוֹ?
-      f:
-        ar: شو شكلها؟
-        heTranslit: שוּ שַכְּלְהַא?
   he:
-  - איך הוא נראה?
-  - איך היא נראית?
+  - איך הוא נראה? / איך היא נראית?
   pos: phrase
   msaContrast:
     ar: ما شكله؟
@@ -166,18 +124,9 @@ items:
   text:
     ar: شاطر / شاطرة
     heTranslit: שַאטֵר / שַאטְרֶה
-    byGender:
-      m:
-        ar: شاطر
-        heTranslit: שַאטֵר
-      f:
-        ar: شاطرة
-        heTranslit: שַאטְרֶה
   he:
-  - חרוץ
-  - מוכשר
-  - חרוצה
-  - מוכשרת
+  - חרוץ / חרוצה
+  - מוכשר / מוכשרת
   pos: adj
   msaContrast:
     ar: ماهر / مجتهد
@@ -193,18 +142,9 @@ items:
   text:
     ar: هادي / هادية
     heTranslit: הַאדִי / הַאדְיֶה
-    byGender:
-      m:
-        ar: هادي
-        heTranslit: הַאדִי
-      f:
-        ar: هادية
-        heTranslit: הַאדְיֶה
   he:
-  - שקט
-  - רגוע
-  - שקטה
-  - רגועה
+  - שקט / שקטה
+  - רגוע / רגועה
   pos: adj
   msaContrast:
     ar: هادئ
@@ -220,16 +160,8 @@ items:
   text:
     ar: طيّب / طيّبة
     heTranslit: טַיֵּבּ / טַיְּבֶה
-    byGender:
-      m:
-        ar: طيّب
-        heTranslit: טַיֵּבּ
-      f:
-        ar: طيّبة
-        heTranslit: טַיְּבֶה
   he:
-  - טוב לב
-  - טובת לב
+  - טוב לב / טובת לב
   pos: adj
   audio: []
   introducedIn: u21.l2
@@ -242,16 +174,8 @@ items:
   text:
     ar: كسلان / كسلانة
     heTranslit: כַּסְלַאן / כַּסְלַאנֶה
-    byGender:
-      m:
-        ar: كسلان
-        heTranslit: כַּסְלַאן
-      f:
-        ar: كسلانة
-        heTranslit: כַּסְלַאנֶה
   he:
-  - עצלן
-  - עצלנית
+  - עצלן / עצלנית
   pos: adj
   msaContrast:
     ar: كسول
@@ -334,16 +258,8 @@ items:
   text:
     ar: لونو ___ / لونها ___
     heTranslit: לוֹנוֹ ___ / לוֹנְהַא ___
-    byGender:
-      m:
-        ar: لونو ___
-        heTranslit: לוֹנוֹ ___
-      f:
-        ar: لونها ___
-        heTranslit: לוֹנְהַא ___
   he:
-  - הצבע שלו ___
-  - הצבע שלה ___
+  - הצבע שלו ___ / הצבע שלה ___
   audio: []
   introducedIn: u21.l3
   tags:
@@ -355,16 +271,8 @@ items:
   text:
     ar: أحمر / حمرا
     heTranslit: אַחְמַר / חַמְרַא
-    byGender:
-      m:
-        ar: أحمر
-        heTranslit: אַחְמַר
-      f:
-        ar: حمرا
-        heTranslit: חַמְרַא
   he:
-  - אדום
-  - אדומה
+  - אדום / אדומה
   pos: adj
   msaContrast:
     ar: حمراء
@@ -380,16 +288,8 @@ items:
   text:
     ar: أزرق / زرقا
     heTranslit: אַזְרַא / זַרְאַא
-    byGender:
-      m:
-        ar: أزرق
-        heTranslit: אַזְרַא
-      f:
-        ar: زرقا
-        heTranslit: זַרְאַא
   he:
-  - כחול
-  - כחולה
+  - כחול / כחולה
   pos: adj
   msaContrast:
     ar: زرقاء
@@ -412,16 +312,8 @@ items:
   text:
     ar: أخضر / خضرا
     heTranslit: אַחְ'צַ'ר / חַ'צְ'רַא
-    byGender:
-      m:
-        ar: أخضر
-        heTranslit: אַחְ'צַ'ר
-      f:
-        ar: خضرا
-        heTranslit: חַ'צְ'רַא
   he:
-  - ירוק
-  - ירוקה
+  - ירוק / ירוקה
   pos: adj
   msaContrast:
     ar: خضراء
@@ -437,16 +329,8 @@ items:
   text:
     ar: أسود / سودا
     heTranslit: אַסְוַד / סוּדַא
-    byGender:
-      m:
-        ar: أسود
-        heTranslit: אַסְוַד
-      f:
-        ar: سودا
-        heTranslit: סוּדַא
   he:
-  - שחור
-  - שחורה
+  - שחור / שחורה
   pos: adj
   msaContrast:
     ar: سوداء
@@ -619,18 +503,9 @@ items:
   text:
     ar: لطيف / لطيفة
     heTranslit: לַטִיף / לַטִיפֶה
-    byGender:
-      m:
-        ar: لطيف
-        heTranslit: לַטִיף
-      f:
-        ar: لطيفة
-        heTranslit: לַטִיפֶה
   he:
-  - נעים
-  - נחמד
-  - נעימה
-  - נחמדה
+  - נעים / נעימה
+  - נחמד / נחמדה
   pos: adj
   audio: []
   introducedIn: u21.l5
@@ -643,16 +518,8 @@ items:
   text:
     ar: أبيض / بيضا
     heTranslit: אַבְיַצ' / בֵּיצ'א
-    byGender:
-      m:
-        ar: أبيض
-        heTranslit: אַבְיַצ'
-      f:
-        ar: بيضا
-        heTranslit: בֵּיצ'א
   he:
-  - לבן
-  - לבנה
+  - לבן / לבנה
   pos: adj
   msaContrast:
     ar: بيضاء
