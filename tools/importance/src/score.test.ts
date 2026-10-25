@@ -140,7 +140,8 @@ describe('draftImportance', () => {
     // every item: usage 2 (u01.l1, u02.l1), spread 2 -> base 6
     expect(scores.get('w.a')!.score).toBe(6);
     expect(scores.get('c.b')!.score).toBe(6 + 2 + CORE_FRAME_BONUS);
-    expect(scores.get('f.c')!.score).toBe(6 + 3 + CORE_FRAME_BONUS);
+    // a one-word frame no longer matches its bare word (audit ENG-06), so f.c is used in u01 only: usage 1, spread 1 -> base 3
+    expect(scores.get('f.c')!.score).toBe(3 + 3 + CORE_FRAME_BONUS);
     expect(scores.get('g.d')!.score).toBe(6 - 2); // grammar: -2, and no core bonus
     expect(scores.get('w.e')!.score).toBe(6); // a word in the core list gets no bonus
     expect(scores.get('c.b')!.coreFrame).toBe(true);
