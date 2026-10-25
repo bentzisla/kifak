@@ -2,6 +2,7 @@ import type { Exercise, LexiconItem } from '@app/content-schema';
 import { describe, expect, it } from 'vitest';
 
 import { choiceAnswerGloss, glossConcealFor, introducedIdsAt, learnedVocabulary, lookupHebrewGloss, lookupHomographGlosses, lookupWordGloss } from './word-gloss';
+import { completedPathLessonIds, type PathStep } from '../progress/path';
 
 function item(over: Partial<LexiconItem> & Pick<LexiconItem, 'id' | 'text' | 'he'>): LexiconItem {
   return {
@@ -374,8 +375,31 @@ describe('learnedVocabulary', () => {
       'g.tip': { id: 'g.tip', kind: 'grammar', introducedIn: 'u01.l1', he: ['טיפ'] },
       'w.later': { id: 'w.later', kind: 'word', introducedIn: 'u02.l1', he: ['אחר כך'] },
     };
-    const ids = learnedVocabulary({ lexicon: lex, lessonOrder: ['u01.l1', 'u01.l2', 'u02.l1'], nextIndex: 2 }).map((item) => item.id);
+    const ids = learnedVocabulary({ lexicon: lex, completedLessonIds: ['u01.l1', 'u01.l2'] }).map((item) => item.id);
     expect(ids.sort()).toEqual(['c.marhaba', 'w.ahwe']);
+  });
+
+  it('counts finished lessons only: not checkpoints, not unplayed catch-up lessons (audit UX-01)', () => {
+    const lex = {
+      'w.a': { id: 'w.a', kind: 'word', introducedIn: 'u01.l1', he: ['א'] },
+      'w.catch': { id: 'w.catch', kind: 'word', introducedIn: 'u01.c1', he: ['ב'] },
+      'w.b': { id: 'w.b', kind: 'word', introducedIn: 'u02.l1', he: ['ג'] },
+      'w.c': { id: 'w.c', kind: 'word', introducedIn: 'u02.l2', he: ['ד'] },
+    };
+    // u01.l1, the catch-up u01.c1 a content update put behind the frontier, u01's checkpoint, u02.l1 (current), u02.l2.
+    const steps: PathStep[] = [
+      { kind: 'lesson', lessonId: 'u01.l1' },
+      { kind: 'lesson', lessonId: 'u01.c1' },
+      { kind: 'checkpoint', unitId: 'u01' },
+      { kind: 'lesson', lessonId: 'u02.l1' },
+      { kind: 'lesson', lessonId: 'u02.l2' },
+    ];
+    const state = { nextIndex: 3, newBefore: [1] };
+    const ids = (played: string[] = []) =>
+      learnedVocabulary({ lexicon: lex, completedLessonIds: completedPathLessonIds(steps, state, played) }).map((i) => i.id).sort();
+    expect(ids()).toEqual(['w.a']);
+    // the catch-up lesson counts once it was played
+    expect(ids(['u01.c1'])).toEqual(['w.a', 'w.catch']);
   });
 });
 

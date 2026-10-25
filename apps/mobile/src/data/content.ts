@@ -1,5 +1,5 @@
 import type { CourseBundle, Gender, Lesson, LexiconItem } from '@app/content-schema';
-import { heG, unitIdOfLessonId, type PathStep } from '@app/core';
+import { heG, knownWordTokens, unitIdOfLessonId, type PathStep } from '@app/core';
 
 import courseJson from '../../../../generated/content/app-course.json';
 import msaFormsJson from '../../../../generated/content/app-msa-forms.json';
@@ -109,6 +109,17 @@ export function applyPacks(packs: LoadedPacks): AssembleReport {
  * no lessons or steps here), then units that have content but are not listed. The storage status and the keep-local
  * policy walk this, since `buildPath` only sees the units that have content.
  */
+const knownWordsCache = new WeakMap<CourseBundle, ReadonlySet<string>>();
+/**
+ * Normalized tokens of every word the current course teaches or uses (lexicon and lessons), for the answer check: a slip
+ * in a short word that makes one of these is wrong, not a typo (audit ENG-01). Built once per course object.
+ */
+export function knownWords(): ReadonlySet<string> {
+  let words = knownWordsCache.get(course);
+  if (!words) knownWordsCache.set(course, (words = knownWordTokens(course.lexicon, course.units)));
+  return words;
+}
+
 export function courseUnitIds(): string[] {
   const ids = new Set<string>();
   for (const section of course.course.sections) for (const cu of section.units) ids.add(cu.id);

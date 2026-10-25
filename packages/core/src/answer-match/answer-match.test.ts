@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  knownWordTokens,
   basOrderVariants,
   blameTypedWords,
   diffChars,
@@ -90,9 +91,11 @@ describe('matchTyped', () => {
     expect(r2.diff?.some((d) => d.type === 'added')).toBe(true);
     expect(r2.diff?.some((d) => d.type === 'removed')).toBe(true);
   });
-  it('one typo in a short (<6) answer is wrong and shows first candidate', () => {
-    const r = matchTyped('منيخ', ['منيح', 'تمام'], 'ar');
+  it('one typo in a short answer is almost unless the typed word is a word the course teaches', () => {
+    expect(matchTyped('منيخ', ['منيح', 'تمام'], 'ar').verdict).toBe('almost');
+    const r = matchTyped('منيخ', ['منيح', 'تمام'], 'ar', { knownWords: new Set(['منيخ']) });
     expect(r).toEqual({ verdict: 'wrong', matched: 'منيح' });
+    expect(matchTyped('من', ['ما'], 'ar').verdict).toBe('wrong');
   });
   it('two typos in 12 chars is almost', () => {
     expect(matchTyped('אבגדהוזחטמל', ['אבגדהוזחטיכל'], 'translit').verdict).toBe('almost');
@@ -238,7 +241,8 @@ describe('hamza carrier spelling (C9)', () => {
   });
   it('still accepts the bare hamza and rejects a different letter', () => {
     expect(matchTyped('مسءول', ['مسؤول'], 'ar').verdict).toBe('correct');
-    expect(matchTyped('سيال', ['سؤال'], 'ar').verdict).toBe('wrong');
+    // a different letter is not the carrier: no longer exact (a one-letter slip in a 4-letter word is almost at most)
+    expect(matchTyped('سيال', ['سؤال'], 'ar').verdict).not.toBe('correct');
   });
 });
 
@@ -300,5 +304,107 @@ describe('blameTypedWords (decision D2)', () => {
   it('does not blame a word typed within its typo tolerance', () => {
     // فلسطيم is one edit from فلسطين (6 letters), so it counts as the same word: only مع for من is blamed
     expect(blameTypedWords('أنا مع فلسطيم', ['أنا من فلسطين'], 'ar')).toEqual({ text: 'انا من فلسطين', indices: [1] });
+  });
+});
+
+describe('typo tolerance never forgives a change of meaning (audit ENG-01)', () => {
+  const v = (input: string, cand: string, mode: 'ar' | 'translit' = 'ar', rivals?: string[]) =>
+    matchTyped(input, [cand], mode, rivals ? { rivals } : {}).verdict;
+
+  it('a dropped negation is wrong', () => {
+    expect(v('بحب القهوة كتير', 'ما بحب القهوة كتير')).toBe('wrong');
+    expect(v('رح اروح على البيت بكرا', 'ما رح اروح على البيت بكرا')).toBe('wrong');
+    expect(v('بشتغل في المستشفى', 'ما بشتغل في المستشفى')).toBe('wrong');
+    expect(v("אַנַא בַּשְׁתְע'ל פִי אִלְמֻסְתַשְׁפַא", "אַנַא מַא בַּשְׁתְע'ל פִי אִלְמֻסְתַשְׁפַא", 'translit')).toBe('wrong');
+    expect(v('مش بحب القهوة كتير', 'ما بحب القهوة كتير')).toBe('wrong');
+  });
+
+  it('another person is wrong', () => {
+    expect(v('بدي اروح على البيت', 'بدك تروح على البيت')).toBe('wrong');
+    expect(v('انا بشتغل في المستشفى', 'انا بتشتغل في المستشفى')).toBe('wrong');
+    expect(v('هو بيحكي عربي منيح', 'هي بتحكي عربي منيح')).toBe('wrong');
+  });
+
+  it('the other gender is wrong', () => {
+    expect(v('انت بتشتغل في المستشفى', 'انتي بتشتغلي في المستشفى')).toBe('wrong');
+    expect(v('كنت في البيت امبارح', 'كنتي في البيت امبارح')).toBe('wrong');
+    expect(v('وين بتشتغلي هلق', 'وين بتشتغل هلق')).toBe('wrong');
+  });
+
+  it('a word left out or added is wrong', () => {
+    expect(v('بدي قهوة سكر', 'بدي قهوة بدون سكر')).toBe('wrong');
+    expect(v('بدي قهوة بدون سكر كتير', 'بدي قهوة بدون سكر')).toBe('wrong');
+  });
+
+  describe('a slip in a word of 3–4 letters is a typo only when it does not make a word the course teaches', () => {
+    const knownWords = knownWordTokens([{ ar: 'كتير كبير بدي بدك بيت بنت شكرا', heTranslit: 'כְּתִיר כְּבִּיר' }]);
+    const k = (input: string, cand: string) => matchTyped(input, [cand], 'ar', { knownWords }).verdict;
+    it('كبير for كتير, بدك for بدي, بنت for بيت stay wrong', () => {
+      expect(k('بحب القهوة كبير', 'بحب القهوة كتير')).toBe('wrong');
+      expect(k('بدك قهوة', 'بدي قهوة')).toBe('wrong');
+      expect(k('هاد بنت كبير', 'هاد بيت كبير')).toBe('wrong');
+    });
+    it('شكار for شكرا is almost (alone or in a sentence)', () => {
+      expect(k('شكار', 'شكرا')).toBe('almost');
+      expect(k('شكار كتير', 'شكرا كتير')).toBe('almost');
+    });
+    it('words of 1–2 letters stay exact, and affix rules still win over an unknown word', () => {
+      expect(k('مو بحب', 'ما بحب')).toBe('wrong');
+      expect(k('كنتي هون', 'كنت هون')).toBe('wrong');
+    });
+  });
+
+  it('still accepts real typos', () => {
+    expect(v('كيف حالك اليون', 'كيف حالك اليوم')).toBe('almost');
+    expect(v('بشتغل في المستشفا كل يوم', 'بشتغل في المستشفى كل يوم')).not.toBe('correct');
+    expect(v('بحب القهوة كثير', 'بحب القهوة كتير')).toBe('almost');
+    expect(v('رحت على المدرصة امبارح', 'رحت على المدرسة امبارح')).toBe('almost');
+    // two letters swapped in a long word
+    expect(v('رحت على المدرسة امبراح', 'رحت على المدرسة امبارح')).toBe('almost');
+    expect(v('ما بحب القهوه كتير', 'ما بحب القهوة كتير')).toBe('correct');
+    expect(v('مابحب القهوة كتير', 'ما بحب القهوة كتير')).toBe('almost');
+    expect(v('מה בַּחִבּ אִלְאַהְוֵה כְּתִיר', 'מַא בַּחִבּ אִלְאַהְוֵה כְּתִיר', 'translit')).toBe('almost');
+    expect(v('אנא בשתע׳ל פי אלמוסתשפא', 'אַנַא בַּשְׁתְע\'ל פִי אִלְמֻסְתַשְׁפַא', 'translit')).toBe('almost');
+  });
+
+  it('an answer at least as near to a rival (the other gender form) as to every candidate is wrong', () => {
+    expect(v('انت بتشتغل في المستشفى', 'انتي بتشتغلي في المستشفى', 'ar', ['انت بتشتغل في المستشفى'])).toBe('wrong');
+    // a rival that is also a candidate is accepted
+    expect(matchTyped('تعال لهون', ['تعالي لهون', 'تعال لهون'], 'ar', { rivals: ['تعال لهون'] }).verdict).toBe('correct');
+    // a typo of the learner's own form stays almost when the rival is farther
+    expect(v('وين بتشتغلي هلأ يا صاحبتي', 'وين بتشتغلي هلق يا صاحبتي', 'ar', ['وين بتشتغل هلق يا صاحبي'])).toBe('almost');
+  });
+});
+
+describe('speech tells the two addressee genders apart (audit ENG-03)', () => {
+  it('the other gender form is wrong when it is given as a rival', () => {
+    expect(scoreSpeech('تعال', ['تعالي'], { rivals: ['تعال'] }).verdict).toBe('wrong');
+    expect(scoreSpeech('تعالي', ['تعال'], { rivals: ['تعالي'] }).verdict).toBe('wrong');
+    const r = scoreSpeech('انت بتشتغل في المستشفى', ['انتي بتشتغلي في المستشفى'], { rivals: ['انت بتشتغل في المستشفى'] });
+    expect(r.verdict).toBe('wrong');
+    expect(r.rival).toBe('انت بتشتغل في المستشفى');
+    expect(r.missedTokens).toEqual(['انتي', 'بتشتغلي']);
+  });
+
+  it('the own form stays correct, with or without words around it', () => {
+    expect(scoreSpeech('تعالي', ['تعالي'], { rivals: ['تعال'] }).verdict).toBe('correct');
+    expect(scoreSpeech('يلا تعالي لهون', ['تعالي لهون'], { rivals: ['تعال لهون'] }).verdict).toBe('correct');
+    // without rivals nothing changes
+    expect(scoreSpeech('تعال', ['تعالي']).verdict).toBe('correct');
+  });
+
+  it('a rival equal to an accepted text is ignored', () => {
+    expect(scoreSpeech('منيح', ['منيح'], { rivals: ['منيح'] }).verdict).toBe('correct');
+  });
+});
+
+describe('speech hears the glottal ق spelled with alef (audit ENG-08)', () => {
+  it('accepts آل for قال and ألت for قلت', () => {
+    expect(scoreSpeech('آل', ['قال']).verdict).toBe('correct');
+    expect(scoreSpeech('شو ألت', ['شو قلت']).verdict).toBe('correct');
+    expect(scoreSpeech('هلأ', ['هلّق']).verdict).toBe('correct');
+  });
+  it('still tells other words apart', () => {
+    expect(scoreSpeech('بال', ['قال']).verdict).toBe('wrong');
   });
 });

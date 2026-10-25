@@ -152,6 +152,21 @@ function unitDetail(unitNumber: number | undefined, unitTitleHe: string | undefi
   return undefined;
 }
 
+/**
+ * The lessons the learner has finished: the lesson steps behind the frontier, except the ones a content update put there
+ * and that were never played (`newBefore`, catch-up lessons, ADR 0023), plus `played` (lesson ids with progress: a replay,
+ * a catch-up lesson played since). Checkpoint steps are not lessons. What the learned-words list counts (audit UX-01).
+ */
+export function completedPathLessonIds(steps: readonly PathStep[], state: PathState, played: Iterable<string> = []): string[] {
+  const ids = new Set<string>();
+  const notPlayed = new Set(state.newBefore ?? []);
+  steps.forEach((step, i) => {
+    if (i < state.nextIndex && step.kind === 'lesson' && !notPlayed.has(i)) ids.add(step.lessonId);
+  });
+  for (const id of played) ids.add(id);
+  return [...ids];
+}
+
 export function stepStatus(state: PathState, index: number): StepStatus {
   if (index < state.nextIndex) return state.newBefore?.includes(index) ? 'new' : 'done';
   return index === state.nextIndex ? 'current' : 'locked';

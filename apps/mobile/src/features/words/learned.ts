@@ -17,19 +17,21 @@ export type WordRow = {
 
 type Args = {
   lexicon: Record<string, LexiconItem>;
+  /** The guided path's lesson order (sorts the rows). */
   lessonOrder: readonly string[];
-  nextIndex: number;
+  /** Lessons the learner has finished (`completedPathLessonIds`, audit UX-01). */
+  completedLessonIds: Iterable<string>;
   gender: Gender;
 };
 
 /**
- * Every word and chunk whose introducing lesson is behind the learner, with Hebrew and Arabic in the learner's
+ * Every word and chunk whose introducing lesson the learner has finished, with Hebrew and Arabic in the learner's
  * gender. Items without a Hebrew gloss or Arabic text are left out. Shared by the words screen and the Practice
  * entry card, so the count on the card is exactly the number of rows on the screen.
  */
-export function buildWordRows({ lexicon, lessonOrder, nextIndex, gender }: Args): WordRow[] {
+export function buildWordRows({ lexicon, lessonOrder, completedLessonIds, gender }: Args): WordRow[] {
   const order = new Map(lessonOrder.map((id, i) => [id, i] as const));
-  return learnedVocabulary({ lexicon, lessonOrder, nextIndex })
+  return learnedVocabulary({ lexicon, completedLessonIds })
     .map(({ id }) => lexicon[id]!)
     .map((item) => {
       const text = resolveGender(item.text, gender);

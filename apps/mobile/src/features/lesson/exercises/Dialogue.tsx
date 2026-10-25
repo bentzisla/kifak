@@ -1,9 +1,9 @@
 import type { DialogueLine } from '@app/content-schema';
-import { checkAnswer, heG, lineVoices, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
+import { checkAnswer, heG, lineVoices, otherGenderArabic, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { characterVoicesOf, course, lexicon, useAppStore } from '@/data';
+import { characterVoicesOf, course, knownWords, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
 import { AppText, Button, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
 
@@ -179,7 +179,7 @@ export function Dialogue({
     const res = checkAnswer(
       { kind: 'dialogue', lines: [line] },
       { kind: 'dialogue', lines: [answer] },
-      { addressGender: gender, lexicon },
+      { addressGender: gender, lexicon, knownWords: knownWords() },
     ).lines![0]!;
     const step = judgeLineAttempt({ hasFirst: firstResults.current[index] !== undefined, verdict: res.verdict, skipped, recall: line.userTask === 'say' });
     if (step.recordAsAnswer) {
@@ -544,6 +544,7 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
         <RecallFlow
           nativeAudio={line.text}
           expected={expected}
+          rivals={otherGenderArabic([line.text, ...(line.alsoAccept ?? [])], gender)}
           disabled={disabled}
           revealed={revealed}
           onReveal={onReveal}
@@ -589,6 +590,7 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
     <SpeakFlow
       nativeAudio={line.text}
       expected={[resolveGender(line.text, gender).ar]}
+      rivals={otherGenderArabic([line.text], gender)}
       disabled={disabled}
       onCantSpeak={onCantSpeak}
       onSelfOk={(priorMisses) => onCommit(selfOkAnswer(priorMisses))}

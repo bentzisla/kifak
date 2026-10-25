@@ -1,4 +1,5 @@
 import type { LexiconItem } from '@app/content-schema';
+import { completedPathLessonIds, type PathStep } from '@app/core';
 import { describe, expect, it } from 'vitest';
 
 import { buildWordRows, learnedWordCount } from './learned';
@@ -25,7 +26,7 @@ const lessonOrder = ['u01.l1', 'u01.l2', 'u02.l1'];
 
 describe('buildWordRows', () => {
   it('lists words and chunks of lessons already behind the learner, with their unit and lesson order', () => {
-    const rows = buildWordRows({ lexicon, lessonOrder, nextIndex: 2, gender: 'm' });
+    const rows = buildWordRows({ lexicon, lessonOrder, completedLessonIds: lessonOrder.slice(0, 2), gender: 'm' });
     expect(rows.map((r) => r.id).sort()).toEqual(['w.a', 'w.b']);
     const a = rows.find((r) => r.id === 'w.a')!;
     expect(a).toMatchObject({ he: 'שלום', ar: 'مرحبا', heTranslit: 't-مرحبا', unitId: 'u01', order: 0 });
@@ -33,9 +34,9 @@ describe('buildWordRows', () => {
   });
 
   it('skips frames and items without a Hebrew gloss, and shows nothing before the first lesson', () => {
-    const all = buildWordRows({ lexicon, lessonOrder, nextIndex: 3, gender: 'f' });
+    const all = buildWordRows({ lexicon, lessonOrder, completedLessonIds: lessonOrder.slice(0, 3), gender: 'f' });
     expect(all.map((r) => r.id).sort()).toEqual(['c.c', 'w.a', 'w.b']);
-    expect(buildWordRows({ lexicon, lessonOrder, nextIndex: 0, gender: 'm' })).toEqual([]);
+    expect(buildWordRows({ lexicon, lessonOrder, completedLessonIds: lessonOrder.slice(0, 0), gender: 'm' })).toEqual([]);
   });
 
   it('picks the gendered form of the Arabic and the Hebrew', () => {
@@ -45,14 +46,28 @@ describe('buildWordRows', () => {
         text: { ar: 'm', heTranslit: 'M', byGender: { m: { ar: 'inta', heTranslit: 'M' }, f: { ar: 'inti', heTranslit: 'F' } } },
       } as unknown as LexiconItem,
     };
-    const f = buildWordRows({ lexicon: gendered, lessonOrder, nextIndex: 1, gender: 'f' });
+    const f = buildWordRows({ lexicon: gendered, lessonOrder, completedLessonIds: lessonOrder.slice(0, 1), gender: 'f' });
     expect(f[0]).toMatchObject({ ar: 'inti', heTranslit: 'F', he: 'את' });
+  });
+});
+
+describe('buildWordRows on a path with checkpoints and catch-up lessons (audit UX-01)', () => {
+  it('lists only the words of finished lessons', () => {
+    const steps: PathStep[] = [
+      { kind: 'lesson', lessonId: 'u01.l1' },
+      { kind: 'lesson', lessonId: 'u01.l2' },
+      { kind: 'checkpoint', unitId: 'u01' },
+      { kind: 'lesson', lessonId: 'u02.l1' },
+    ];
+    // u01's checkpoint passed, u02.l1 is next; u01.l2 is a catch-up lesson inserted behind the frontier, never played.
+    const completedLessonIds = completedPathLessonIds(steps, { nextIndex: 3, newBefore: [1] });
+    expect(buildWordRows({ lexicon, lessonOrder, completedLessonIds, gender: 'm' }).map((r) => r.id)).toEqual(['w.a']);
   });
 });
 
 describe('learnedWordCount', () => {
   it('is the number of rows the words screen shows', () => {
-    expect(learnedWordCount({ lexicon, lessonOrder, nextIndex: 3, gender: 'm' })).toBe(3);
-    expect(learnedWordCount({ lexicon, lessonOrder, nextIndex: 0, gender: 'm' })).toBe(0);
+    expect(learnedWordCount({ lexicon, lessonOrder, completedLessonIds: lessonOrder.slice(0, 3), gender: 'm' })).toBe(3);
+    expect(learnedWordCount({ lexicon, lessonOrder, completedLessonIds: lessonOrder.slice(0, 0), gender: 'm' })).toBe(0);
   });
 });
