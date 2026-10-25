@@ -1,5 +1,5 @@
 import type { DialogueLine } from '@app/content-schema';
-import { checkAnswer, heG, lineVoices, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
+import { checkAnswer, heG, lineVoices, otherGenderArabic, resolveGender, type CheckResult, type SimpleAnswer } from '@app/core';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -544,6 +544,7 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
         <RecallFlow
           nativeAudio={line.text}
           expected={expected}
+          rivals={otherGenderArabic([line.text, ...(line.alsoAccept ?? [])], gender)}
           disabled={disabled}
           revealed={revealed}
           onReveal={onReveal}
@@ -589,6 +590,7 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
     <SpeakFlow
       nativeAudio={line.text}
       expected={[resolveGender(line.text, gender).ar]}
+      rivals={otherGenderArabic([line.text], gender)}
       disabled={disabled}
       onCantSpeak={onCantSpeak}
       onSelfOk={(priorMisses) => onCommit(selfOkAnswer(priorMisses))}

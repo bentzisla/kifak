@@ -54,10 +54,10 @@ export function candidates(h: Heard): string[] {
  * and no word of the sentence is missing. Listening then ends at once instead of waiting for silence (Ben, 1.9.70:
  * "the microphone doesn't close even when it heard the whole right answer").
  */
-export function saidItAll(texts: readonly string[], expected: readonly string[]): boolean {
+export function saidItAll(texts: readonly string[], expected: readonly string[], rivals: readonly string[] = []): boolean {
   if (expected.length === 0) return false;
   return texts.some((t) => {
-    const r = scoreSpeech(t, [...expected]);
+    const r = scoreSpeech(t, [...expected], { rivals });
     return r.verdict === 'correct' && r.missedTokens.length === 0;
   });
 }

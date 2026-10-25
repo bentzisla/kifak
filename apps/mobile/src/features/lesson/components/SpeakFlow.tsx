@@ -26,6 +26,8 @@ interface Props {
   onStt: (transcript: string, priorMisses: number) => void;
   /** Arabic sentence(s) the learner should say (gender-resolved), for scoring and recognizer hints. */
   expected: string[];
+  /** The other addressee gender's forms (`otherGenderArabic`): a transcript nearer to them is a miss (audit ENG-03). */
+  rivals?: readonly string[];
   onCantSpeak?: () => void;
   /** Hide the native-speaker buttons (speak_respond: the clip is the answer, shown only with the hint). */
   hideNative?: boolean;
@@ -45,7 +47,7 @@ interface Props {
  * are shown, so the exercise is never blocked. The recording is temporary and never sent anywhere; only with
  * `onKeepRecording` (the unit's final `speak_respond`) is a copy kept, on the device.
  */
-export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, onCantSpeak, hideNative, onKeepRecording }: Props) {
+export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, rivals, onCantSpeak, hideNative, onKeepRecording }: Props) {
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const { play, playing, enabled } = useArabicAudio();
@@ -80,6 +82,7 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, on
         <SttPanel
           speech={speech}
           expected={expected}
+          rivals={rivals}
           disabled={disabled}
           onSelfOk={selfOk}
           onStt={(transcript) => onStt(transcript, misses.current)}
@@ -158,6 +161,7 @@ function Heard({ transcript, marked }: { transcript: string; marked: { word: str
 function SttPanel({
   speech,
   expected,
+  rivals,
   disabled,
   onSelfOk,
   onStt,
@@ -166,6 +170,7 @@ function SttPanel({
 }: {
   speech: SpeechCheck;
   expected: string[];
+  rivals?: readonly string[];
   disabled: boolean;
   onSelfOk: () => void;
   onStt: (transcript: string) => void;
@@ -213,7 +218,7 @@ function SttPanel({
             phase={micPhase(state)}
             disabled={disabled}
             level={speech.level}
-            onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, onKeep ? { keepAudio: true } : undefined))}
+            onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, { ...(onKeep ? { keepAudio: true } : {}), ...(rivals ? { rivals } : {}) }))}
           />
           <SpeechHint state={state} heardNothing={speech.heardNothing} />
         </>
@@ -428,6 +433,8 @@ interface RecallProps {
   nativeAudio: ArText;
   /** Accepted answers (target + alsoAccept, gender-resolved), for scoring and for marking the heard words. */
   expected: string[];
+  /** The other addressee gender's forms (`otherGenderArabic`): a transcript nearer to them is a miss (audit ENG-03). */
+  rivals?: readonly string[];
   disabled: boolean;
   /** The answer is on screen (the parent shows the Arabic card). Set by `onReveal`. */
   revealed: boolean;
@@ -457,7 +464,7 @@ interface RecallProps {
  *    "לא הצלחתי".
  *  - No microphone: "אמרו בקול, ואז הציגו את התשובה", "הצג תשובה", then the same two self-check buttons. Never blocks.
  */
-export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak, answer }: RecallProps) {
+export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak, answer }: RecallProps) {
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const { play, playing, enabled } = useArabicAudio();
@@ -482,7 +489,7 @@ export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal
   return (
     <View style={styles.wrap}>
       {useStt ? (
-        <RecallStt speech={speech} expected={expected} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} />
+        <RecallStt speech={speech} expected={expected} rivals={rivals} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} />
       ) : !speech.ready || perm === 'checking' ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
@@ -528,6 +535,7 @@ export function RecallFlow({ nativeAudio, expected, disabled, revealed, onReveal
 function RecallStt({
   speech,
   expected,
+  rivals,
   disabled,
   onReveal,
   onSelf,
@@ -535,6 +543,7 @@ function RecallStt({
 }: {
   speech: SpeechCheck;
   expected: string[];
+  rivals?: readonly string[];
   disabled: boolean;
   onReveal: () => void;
   onSelf: (ok: boolean) => void;
@@ -579,7 +588,7 @@ function RecallStt({
             disabled={disabled}
             level={speech.level}
             // No phrase hints: the answer is recalled, not read (ADR 0017 decision 7).
-            onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, { hints: false }))}
+            onPress={() => (listening || state === 'starting' ? speech.stop() : speech.start(expected, { hints: false, ...(rivals ? { rivals } : {}) }))}
           />
           <SpeechHint state={state} heardNothing={speech.heardNothing} />
         </>

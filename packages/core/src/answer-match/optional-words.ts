@@ -13,18 +13,31 @@ import { normalizeArabic } from './arabic';
 import { normalizeTranslit } from './translit';
 import type { AnswerScript } from './bas-order';
 
-/** Weekday names as spoken or written (heTranslit of the lexicon's `w.elhad` … `w.elsabt` and their hearAlso forms). */
+/**
+ * A weekday's comparison key: normalized, ث as ت, and the final ء / ا of the long forms dropped, so every spelling of a
+ * day the course has used or may use (الأربع, الأربعا, الأربعاء; التلات, الثلاثا, الثلاثاء) is one key. The 1.9.59
+ * spelling change (الثلاثا, الأربعا) fell through an exact list and brought back the 2026-10-21 report (audit CB-01);
+ * `optional-words.test.ts` checks every weekday form of the compiled course against this.
+ */
+function arWeekdayKey(word: string): string {
+  return normalizeArabic(word).replace(/ث/g, 'ت').replace(/ء$/, '').replace(/ا$/, '');
+}
+
+/** Weekday names as spoken or written (the lexicon's `w.elhad` … `w.elsabt` and their hearAlso forms), as keys. */
 const AR_WEEKDAYS = new Set(
-  [
-    'الحد', 'الأحد', 'الاثنين', 'التنين', 'التلات', 'الثلاث', 'الثلاثاء', 'التلاتاء', 'الأربع', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت',
-  ].map(normalizeArabic),
+  ['الحد', 'الأحد', 'الاثنين', 'التنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'].map(arWeekdayKey),
 );
+
+/** The same for transliterations: final א of the long forms dropped (אִלְאַרְבַּעַא = אִלְאַרְבַּע). */
+function heWeekdayKey(word: string): string {
+  return normalizeTranslit(word).replace(/א$/, '');
+}
 
 const HE_WEEKDAYS = new Set(
   [
-    'אִלְחַדּ', 'אִלְאַחַד', 'אִלְאִתְנֵין', 'אִלְתְּנֵין', 'אִתְּלַאת', 'אִלְתְּלַאת', 'אִתְּלַאתַא', 'אִלְאַרְבַּע', 'אִלְאַרְבַּעַא',
+    'אִלְחַדּ', 'אִלְאַחַד', 'אִלְאִתְנֵין', 'אִלְתְּנֵין', 'אִתְּלַאת', 'אִלְתְּלַאת', 'אִלְאַרְבַּע',
     "אִלְח'ַמִיס", 'אִלְחַמִיס', "אִלְג'ֻמְעַה", 'אִלְגֻמְעַה', 'אִסַּבְּת', 'אִלְסַבְּת',
-  ].map(normalizeTranslit),
+  ].map(heWeekdayKey),
 );
 
 const AR_YOM = new Set([normalizeArabic('يوم')]);
@@ -42,6 +55,7 @@ const MAX_WEEKDAYS = 3;
  */
 export function optionalYomVariants(text: string, mode: AnswerScript): string[] {
   const weekdays = mode === 'ar' ? AR_WEEKDAYS : HE_WEEKDAYS;
+  const dayKey = mode === 'ar' ? arWeekdayKey : heWeekdayKey;
   const yom = mode === 'ar' ? AR_YOM : HE_YOM;
   const norm = mode === 'ar' ? normalizeArabic : normalizeTranslit;
   const insert = mode === 'ar' ? AR_YOM_INSERT : HE_YOM_INSERT;
@@ -51,7 +65,7 @@ export function optionalYomVariants(text: string, mode: AnswerScript): string[] 
   const spots: { day: number; yomAt: number | undefined }[] = [];
   wordIdx.forEach((pi, k) => {
     // A weekday may carry punctuation (الخميس.): only its letters are compared.
-    if (!weekdays.has(norm(parts[pi]!))) return;
+    if (!weekdays.has(dayKey(parts[pi]!))) return;
     const prev = k > 0 ? wordIdx[k - 1]! : undefined;
     spots.push({ day: pi, yomAt: prev !== undefined && yom.has(norm(parts[prev]!)) ? prev : undefined });
   });

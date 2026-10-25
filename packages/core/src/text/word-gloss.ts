@@ -285,13 +285,15 @@ export function choiceAnswerGloss(args: {
   return undefined;
 }
 
-/** Words and chunks whose intro lesson is already behind the learner on the guided path. */
+/**
+ * Words and chunks whose intro lesson the learner has finished. `completedLessonIds`: build it with
+ * `completedPathLessonIds` (audit UX-01: a path index also counts checkpoint steps and catch-up lessons never played).
+ */
 export function learnedVocabulary(args: {
   lexicon: Record<string, { id: string; kind: string; introducedIn: string; he: readonly string[] }>;
-  lessonOrder: readonly string[];
-  nextIndex: number;
+  completedLessonIds: Iterable<string>;
 }): { id: string; introducedIn: string }[] {
-  const done = new Set(args.lessonOrder.slice(0, Math.max(0, args.nextIndex)));
+  const done = new Set(args.completedLessonIds);
   return Object.values(args.lexicon)
     .filter((item) => (item.kind === 'word' || item.kind === 'chunk') && done.has(item.introducedIn))
     .map((item) => ({ id: item.id, introducedIn: item.introducedIn }));

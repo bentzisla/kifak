@@ -11,9 +11,22 @@ describe('optionalYomVariants', () => {
   });
 
   it('knows the spoken and written forms of every day', () => {
-    for (const d of ['الحد', 'الأحد', 'الاثنين', 'التلات', 'الثلاثاء', 'الأربع', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']) {
+    for (const d of ['الحد', 'الأحد', 'الاثنين', 'التلات', 'الثلاثاء', 'الأربع', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الثلاثا', 'التلاتا', 'الأربعا']) {
       expect(optionalYomVariants(d, 'ar')).toEqual([`يوم ${d}`]);
     }
+  });
+
+  it('knows the spellings the course teaches since 1.9.59 (audit CB-01): الثلاثا, الأربعا', () => {
+    expect(optionalYomVariants('الأربعا', 'ar')).toEqual(['يوم الأربعا']);
+    expect(optionalYomVariants('يوم الثلاثا', 'ar')).toEqual(['الثلاثا']);
+    expect(optionalYomVariants('رح أشوفك الأربعا الصبح.', 'ar')).toEqual(['رح أشوفك يوم الأربعا الصبح.']);
+    expect(optionalYomVariants('אִתַּלַאתַא', 'translit')).toEqual(['יוֹם אִתַּלַאתַא']);
+  });
+
+  it('does not take the numbers (التلاتة, الأربعة) for weekdays', () => {
+    expect(optionalYomVariants('الأربعة', 'ar')).toEqual([]);
+    expect(optionalYomVariants('التلاتة', 'ar')).toEqual([]);
+    expect(optionalYomVariants('אִלְאַרְבַּעַה', 'translit')).toEqual([]);
   });
 
   it('varies each weekday on its own', () => {

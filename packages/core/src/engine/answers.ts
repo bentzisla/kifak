@@ -6,6 +6,7 @@ import {
   matchTyped,
   normalizeArabic,
   normalizeTranslit,
+  otherGenderArabic,
   scoreSpeech,
   slashAlternatives,
   subjectDrop,
@@ -418,7 +419,7 @@ function speech(a: Answer, expected: ArText[], g: Gender): CheckResult {
   if (s.kind === 'self') return s.ok ? passed() : wrong(correctAnswer);
   // No "almost" in speech (lesson-player.md §3): below the pass score it is wrong, and the
   // learner can still accept with "I said it right" (a 'self' answer).
-  const { verdict } = scoreSpeech(s.transcript, withOptionalYom(texts.map((t) => t.ar), 'ar'));
+  const { verdict } = scoreSpeech(s.transcript, withOptionalYom(texts.map((t) => t.ar), 'ar'), { rivals: otherGenderArabic(expected, g) });
   return verdict === 'correct' ? passed() : wrong(correctAnswer);
 }
 
@@ -436,7 +437,7 @@ function sayHeToAr(exercise: Extract<Exercise, { kind: 'say_he_to_ar' }>, a: Ans
   if (s.kind === 'self') return { verdict: s.ok ? 'correct' : 'wrong', correctAnswer };
   const base = withOptionalYom(withAlternatives([...texts.map((t) => t.ar), ...arabicAndTranslit(texts.map((t) => t.ar), ctx).variants]), 'ar');
   const candidates = [...base, ...subjectDropped(base)];
-  const r = scoreSpeech(s.transcript, candidates);
+  const r = scoreSpeech(s.transcript, candidates, { rivals: otherGenderArabic([exercise.target, ...(exercise.alsoAccept ?? [])], ctx.addressGender) });
   if (r.verdict === 'correct') return { verdict: 'correct', correctAnswer };
   return {
     verdict: 'wrong',
@@ -452,9 +453,10 @@ function typed(
   translitCandidates: string[],
   correctAnswer: ArText | string,
   translitArabic: readonly (readonly string[])[] = [],
+  arRivals: readonly string[] = [],
 ): CheckResult {
   const candidates = mode === 'ar' ? arCandidates : translitCandidates;
-  const r = matchTyped(text, candidates, mode);
+  const r = matchTyped(text, candidates, mode, mode === 'ar' ? { rivals: arRivals } : {});
   if (r.diff) return { verdict: r.verdict, correctAnswer, diff: r.diff };
   if (r.verdict !== 'wrong') return { verdict: r.verdict, correctAnswer };
   const blamed = typedBlame(text, mode, candidates, translitArabic);
@@ -593,7 +595,9 @@ function checkTyping(
     if (dropped.length > 0 && matchTyped(t.text, dropped, t.mode).verdict === 'correct') return { verdict: 'correct', correctAnswer };
   }
   const authored = withOptionalYom(translation ? withAlternatives([...answers]) : [...answers], 'ar');
-  return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer, [authored, arCandidates]);
+  // The other gender's answers (audit ENG-01): typed nearer to one of them than to the learner's own form is wrong.
+  const rivals = exercise.kind === 'type_ar' ? (exercise.answersByGender?.[ctx.addressGender === 'm' ? 'f' : 'm'] ?? []) : [];
+  return typed(t.text, t.mode, arCandidates, translitCandidates, correctAnswer, [authored, arCandidates], rivals);
 }
 
 function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): CheckResult {

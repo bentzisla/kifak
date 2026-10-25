@@ -3,6 +3,7 @@ export { basOrderVariants, expandBasAnswers, type AnswerScript } from './bas-ord
 export { subjectDrop } from './subject-drop';
 export { optionalYomVariants, withOptionalYom } from './optional-words';
 export { slashAlternatives } from './alternatives';
+export { otherGenderArabic } from './rivals';
 export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
 export {
@@ -12,10 +13,13 @@ export {
   matchHeTiles,
   scoreSpeech,
   phoneticFold,
+  glottalFold,
   allowedEdits,
+  allowedWordEdits,
   type Verdict,
   type InputMode,
   type TypedResult,
+  type MatchOptions,
   type WordBlame,
   type SpeechResult,
 } from './match';

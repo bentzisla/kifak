@@ -1,5 +1,5 @@
 import { lessonOrder } from '@app/content-schema';
-import { hardItems } from '@app/core';
+import { completedPathLessonIds, hardItems } from '@app/core';
 import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, View } from 'react-native';
@@ -38,7 +38,9 @@ export function WordsScreen() {
   const router = useRouter();
   const { theme } = useTheme();
   const gender = useAppStore((s) => s.prefs.addressGender);
-  const nextIndex = useAppStore((s) => s.path.nextIndex);
+  const steps = useAppStore((s) => s.steps);
+  const path = useAppStore((s) => s.path);
+  const lessonProgress = useAppStore((s) => s.lessonProgress);
   const cards = useAppStore((s) => s.cards);
   const confusionPairs = useAppStore((s) => s.confusionPairs);
   const [arabicFirst, setArabicFirst] = useState(false);
@@ -50,8 +52,14 @@ export function WordsScreen() {
   const { play, enabled } = useArabicAudio();
 
   const rows = useMemo(
-    () => buildWordRows({ lexicon, lessonOrder: lessonOrder(course), nextIndex, gender }),
-    [gender, nextIndex],
+    () =>
+      buildWordRows({
+        lexicon,
+        lessonOrder: lessonOrder(course),
+        completedLessonIds: completedPathLessonIds(steps, path, Object.keys(lessonProgress)),
+        gender,
+      }),
+    [gender, steps, path, lessonProgress],
   );
 
   const hard = useMemo(() => hardEntries(hardItems(cards, confusionPairs), rows), [cards, confusionPairs, rows]);

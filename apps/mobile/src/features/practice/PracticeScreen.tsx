@@ -1,5 +1,5 @@
 import { lessonOrder } from '@app/content-schema';
-import { PRACTICE_MAX_ITEMS } from '@app/core';
+import { PRACTICE_MAX_ITEMS, completedPathLessonIds } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -23,10 +23,18 @@ export default function PracticeScreen() {
   const dueCount = useAppStore((s) => s.dueCount);
   const learned = useAppStore((s) => s.learnedCount);
   const gender = useAppStore((s) => s.prefs.addressGender);
-  const nextIndex = useAppStore((s) => s.path.nextIndex);
+  const steps = useAppStore((s) => s.steps);
+  const path = useAppStore((s) => s.path);
+  const lessonProgress = useAppStore((s) => s.lessonProgress);
   const wordCount = useMemo(
-    () => learnedWordCount({ lexicon, lessonOrder: lessonOrder(course), nextIndex, gender }),
-    [gender, nextIndex],
+    () =>
+      learnedWordCount({
+        lexicon,
+        lessonOrder: lessonOrder(course),
+        completedLessonIds: completedPathLessonIds(steps, path, Object.keys(lessonProgress)),
+        gender,
+      }),
+    [gender, steps, path, lessonProgress],
   );
   const noWords = wordCount === 0;
   const [busy, setBusy] = useState(false);

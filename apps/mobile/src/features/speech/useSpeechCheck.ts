@@ -67,6 +67,8 @@ function continuousSupported(): boolean {
   return Platform.OS === 'android' && typeof Platform.Version === 'number' && Platform.Version >= 33;
 }
 
+export type SpeechStartOptions = { hints?: boolean; keepAudio?: boolean; rivals?: readonly string[] };
+
 export interface SpeechCheck {
   /** False on web, with prefs.speechCheck off, without a recognizer or without a supported Arabic locale. */
   available: boolean;
@@ -76,9 +78,11 @@ export interface SpeechCheck {
    * Listen and score the answer against `expected`. `hints` (default true) also hands the expected sentences to the
    * recognizer as phrase hints; `say_he_to_ar` passes false (ADR 0017 decision 7: the answer is recalled, not read, so a
    * near miss must not be pulled toward the expected sentence). `keepAudio` also asks the recognizer for a file of what it
-   * heard (`recording`), where the device can: only the unit's final `speak_respond` asks (ADR 0016 §4).
+   * heard (`recording`), where the device can: only the unit's final `speak_respond` asks (ADR 0016 §4). `rivals`: the
+   * other addressee gender's forms (`otherGenderArabic`), which score a transcript nearer to them wrong, as the engine does
+   * (audit ENG-03).
    */
-  start(expected: string[], opts?: { hints?: boolean; keepAudio?: boolean }): void;
+  start(expected: string[], opts?: SpeechStartOptions): void;
   /** Stop listening now (the mic tap): what was heard is scored. While starting, cancels. */
   stop(): void;
   /** Back to idle (retry). */
@@ -112,6 +116,7 @@ export function useSpeechCheck(): SpeechCheck {
 
   const stateRef = useRef<SpeechState>('idle');
   const expectedRef = useRef<string[]>([]);
+  const rivalsRef = useRef<readonly string[]>([]);
   const doneTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const timers = useRef<{
     tick?: ReturnType<typeof setInterval>;
@@ -214,10 +219,12 @@ export function useSpeechCheck(): SpeechCheck {
     }
     nothingRuns.current = 0;
     // Best of the alternatives (the recognizer's first guess is not always the closest to the sentence).
-    let best = { text: texts[0]!, scored: scoreSpeech(texts[0]!, expectedRef.current) };
+    const score = (t: string) => scoreSpeech(t, expectedRef.current, { rivals: rivalsRef.current });
+    const rank = (r: SpeechResult) => (r.verdict === 'correct' ? 2 : 0) + r.score;
+    let best = { text: texts[0]!, scored: score(texts[0]!) };
     for (const t of texts.slice(1)) {
-      const scored = scoreSpeech(t, expectedRef.current);
-      if (scored.score > best.scored.score) best = { text: t, scored };
+      const scored = score(t);
+      if (rank(scored) > rank(best.scored)) best = { text: t, scored };
     }
     setTranscript(best.text);
     setResult(best.scored);
@@ -284,7 +291,7 @@ export function useSpeechCheck(): SpeechCheck {
     if (listenWin.current) listenWin.current = markProgress(listenWin.current, Date.now());
     // The whole expected sentence is already heard: close the microphone now, after a short grace for a final
     // syllable, instead of waiting for silence.
-    if (stateRef.current === 'listening' && !doneTimer.current && saidItAll(candidates(heard.current), expectedRef.current)) {
+    if (stateRef.current === 'listening' && !doneTimer.current && saidItAll(candidates(heard.current), expectedRef.current, rivalsRef.current)) {
       doneTimer.current = setTimeout(() => {
         doneTimer.current = undefined;
         stop();
@@ -412,10 +419,11 @@ export function useSpeechCheck(): SpeechCheck {
   }, [engine, fail, finish, openMic, speechStarted, textChanged, runRecognizer, closeMic, set, level]);
 
   const start = useCallback(
-    (expected: string[], opts?: { hints?: boolean; keepAudio?: boolean }) => {
+    (expected: string[], opts?: SpeechStartOptions) => {
       const e = engine;
       if (!e || !enabled || (stateRef.current !== 'idle' && stateRef.current !== 'result' && stateRef.current !== 'error')) return;
       expectedRef.current = expected;
+      rivalsRef.current = opts?.rivals ?? [];
       runOpts.current = { hints: opts?.hints !== false, keep: false };
       setTranscript('');
       setResult(undefined);

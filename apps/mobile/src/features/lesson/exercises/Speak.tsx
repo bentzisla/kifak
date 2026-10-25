@@ -1,4 +1,4 @@
-import { resolveGender } from '@app/core';
+import { otherGenderArabic, resolveGender } from '@app/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -35,6 +35,7 @@ export function Speak({ exercise, gender, showTranslit, onAnswerChange, disabled
       <SpeakFlow
         nativeAudio={exercise.target}
         expected={[target.ar]}
+        rivals={otherGenderArabic([exercise.target], gender)}
         disabled={disabled}
         onCantSpeak={onCantSpeak}
         onSelfOk={(priorMisses) => onAnswerChange(selfOkAnswer(priorMisses))}
@@ -69,6 +70,7 @@ export function SayHeToAr({ exercise, gender, showTranslit, onAnswerChange, disa
         }
         nativeAudio={exercise.target}
         expected={expected}
+        rivals={otherGenderArabic([exercise.target, ...(exercise.alsoAccept ?? [])], gender)}
         disabled={disabled}
         revealed={revealed}
         onReveal={() => setRevealed(true)}
@@ -139,6 +141,7 @@ export function SpeakRespond({ exercise, gender, showTranslit, onAnswerChange, d
         nativeAudio={expected}
         hideNative={!revealed}
         expected={exercise.expected.map((e) => resolveGender(e, gender).ar)}
+        rivals={otherGenderArabic(exercise.expected, gender)}
         disabled={disabled}
         onCantSpeak={onCantSpeak}
         onSelfOk={(priorMisses) => onAnswerChange(selfOkAnswer(priorMisses))}
