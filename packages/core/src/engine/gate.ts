@@ -26,6 +26,13 @@ export interface CheckpointResult {
   assessed: boolean;
   /** Items of the user lines that were wrong on the first attempt, in dialogue order, for a targeted review. */
   missedItems: ItemId[];
+  /** Assessed user lines. Absent when unassessed. */
+  assessedLines?: number;
+  /**
+   * Assessed `say` lines (ADR 0021 §4) answered from memory and checked: right on the first try, by the recognizer or typed,
+   * not "I said it right" and not after a recognizer miss. The completion screen shows it against `assessedLines`. Absent when unassessed.
+   */
+  fromMemory?: number;
 }
 
 export function passesCheckpoint(score: number): boolean {
@@ -80,11 +87,13 @@ export function checkpointResult(state: SessionState): CheckpointResult {
   if (!checkpointAssessed(state)) return { score: 1, passed: true, assessed: false, missedItems: [] };
   const score = checkpointScore(state);
   const missed: ItemId[] = [];
+  let fromMemory = 0;
   for (const slot of Object.keys(state.firstTryInfo).map(Number).sort((a, b) => a - b)) {
     for (const line of state.firstTryInfo[slot]!.lines ?? []) {
+      if (line.userTask === 'say' && !line.skipped && line.verdict !== 'wrong' && !line.retried && !line.self) fromMemory++;
       if (line.verdict !== 'wrong' && !line.retried) continue;
       for (const id of line.items) if (!missed.includes(id)) missed.push(id);
     }
   }
-  return { score, passed: passesCheckpoint(score), assessed: true, missedItems: missed };
+  return { score, passed: passesCheckpoint(score), assessed: true, missedItems: missed, assessedLines: assessedLineCount(state), fromMemory };
 }

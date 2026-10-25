@@ -5,6 +5,7 @@ import { View } from 'react-native';
 
 import { getUnit, sectionRefreshState, useAppStore } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
+import { rubricWithoutArabic } from '@/features/checkpoint/rubric';
 import { persistResult, useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Screen, useTheme } from '@/ui';
 
@@ -90,14 +91,14 @@ export default function CheckpointRoute() {
         </Card>
         {/* Plain rows with hairlines: a typed "☐" looked like a box to tick (vibe-coded audit, finding 13). */}
         <View testID="checkpoint-rubric">
-          <AppText variant="heH3" style={{ marginBottom: theme.space.s2 }}>{'מה {תצטרך|תצטרכי} להגיד'}</AppText>
+          <AppText variant="heH3" style={{ marginBottom: theme.space.s2 }}>{'מה {תצטרך|תצטרכי} להגיד, מהזיכרון'}</AppText>
           {unit.checkpoint.rubricHe.map((r, i) => (
             <AppText
               key={i}
               variant="heBody"
               style={{ paddingVertical: theme.space.s3, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: theme.colors.border }}
             >
-              {r}
+              {rubricWithoutArabic(r)}
             </AppText>
           ))}
         </View>

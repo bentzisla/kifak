@@ -44,7 +44,8 @@ Each `say` line is graded as a `say_he_to_ar` answer (ADR 0017 §3, ADR 0019 §3
 - `hintHe` is required on a `say` line (**error**), non-empty, and does not start with "אמרו", "שאלו", "ענו" or "תגידו": it is the meaning in direct speech ("מאיפה אתה?", not "{שאל|שאלי} אותו מאיפה הוא"), because the learner says exactly that.
 - **Nothing is recalled before it is taught** (**error**, ADR 0017 §5): every item the line's `text` and each `alsoAccept` are made of is introduced in an earlier lesson, or by an `intro_card` at least 3 exercises earlier in the same lesson.
 - `text` with `byGender` and a `hintHe` without `{m|f}` markup: warning, as for `say_he_to_ar`.
-- Allowed in `dialogue` exercises only: not in a checkpoint (its rubric is open speech) and not in a `story` lesson (ADR 0014's fixed list).
+- Allowed in `dialogue` exercises only: not authored in a checkpoint and not in a `story` lesson (ADR 0014's fixed list).
+- **Amended 2026-10-25 (full scan PED-01, decision D6):** a checkpoint is a conversation from memory. `checkpointLesson` plays every learner `speak` turn that has a `hintHe` (all of them today) as a `say` line: the bubble shows the situation, the Arabic only after an attempt, and with speaking off the line is typed, so a speaking-off checkpoint is assessed instead of an unassessed pass. The YAML keeps `speak` (no schema change). The pre-screen rubric hides its `{ar:…}` spans, and the completion screen says how many answers came from memory and were checked (`CheckpointResult.fromMemory` of `assessedLines`).
 - **Coverage (warning, not an error):** from `l3` on, a lesson whose dialogue has a learner `speak` line made only of earlier items has at least one `say` line.
 
 ### 5. Converting lines
@@ -73,4 +74,4 @@ The rule follows ADR 0017 §6:
 
 - **A flag on `speak` (`hideText`).** The same reason ADR 0017 rejected `hideTarget`: grading, validation and evidence differ.
 - **Converting every eligible line.** A dialogue where the learner must recall every turn reads as an exam; half keeps it a conversation.
-- **Allowing `say` in checkpoints now.** A checkpoint's open rubric already asks for free speech; adding a scored recall line there mixes two kinds of check. Reconsider after the rollout.
+- **Allowing `say` in checkpoints now.** A checkpoint's open rubric already asks for free speech; adding a scored recall line there mixes two kinds of check. Reconsider after the rollout. (Reconsidered 2026-10-25: the checkpoint read its answers aloud, which checked reading, not speaking; see the §4 amendment.)
