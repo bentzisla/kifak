@@ -1,6 +1,7 @@
 import { compareText } from '../sync/order';
 import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import { introducedByLesson, testedItems } from '../engine/answers';
+import { testedItemsOfEveryAnswer } from '../engine/constituents';
 import type { ImportanceOf } from '../srs/importance';
 import { isMastered } from '../srs/mastery';
 import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/practice';
@@ -142,9 +143,11 @@ export function buildReviewLesson(input: BuildReviewInput): Lesson {
     const introducedBefore = lessonOrder ? introducedByLesson(lexicon, lessonOrder, lesson.id) : undefined;
     lesson.exercises.forEach((exercise, i) => {
       if (REVIEW_EXCLUDED_KINDS.has(exercise.kind) || (enabled && !enabled.has(exercise.kind))) return;
-      const tested = testedItems(exercise, lexicon, { introducedBefore });
-      if (learned && tested.some((t) => !learned.has(t))) return;
-      if (tested.some((t) => blocked.has(t))) return;
+      const touched = testedItems(exercise, lexicon, { introducedBefore });
+      if (learned && touched.some((t) => !learned.has(t))) return;
+      if (touched.some((t) => blocked.has(t))) return;
+      // ENG-02: an exercise reviews an item only when every accepted answer credits it (one speak_respond alternative does not).
+      const tested = testedItemsOfEveryAnswer(exercise, lexicon, { introducedBefore });
       const hits = tested.filter((t) => picked.has(t));
       if (hits.length === 0) return;
       const key = `${lesson.id}#${i}`;

@@ -6,7 +6,6 @@ import { transformExercise, type TransformUi } from '../challenge/transforms';
 import { isUnitTestLessonId } from './unittest';
 import {
   allForms,
-  answerAlternatives,
   checkAnswer,
   isGraded,
   itemsForArabic,
@@ -32,6 +31,8 @@ import {
   constituentTextOfDialogueLine,
   constituentTextOfPair,
   constituentTexts,
+  creditedItems,
+  creditingAlternatives,
   type ConstituentCredit,
 } from './constituents';
 import { classifyLineMistake, classifyMistake, classifyStoryCheckMistake, type ClassifiedMistake, type Mistake } from './mistakes';
@@ -639,17 +640,19 @@ interface CreditScope {
  * what every alternative shares, so saying بدّي قهوة never credits شاي, and a miss blames no item the learner never tried.
  */
 function creditScope(exercise: Exercise, result: Pick<CheckResult, 'matched'>, ctx: AnswerContext): CreditScope {
-  const count = answerAlternatives(exercise, ctx.addressGender)?.length ?? 0;
-  if (count < 2) return { whole: testedItems(exercise, ctx.lexicon, ctx), texts: constituentTexts(exercise, ctx), requireAll: false };
+  const only = (one: Exercise): CreditScope => ({ whole: testedItems(one, ctx.lexicon, ctx), texts: constituentTexts(one, ctx), requireAll: false });
+  const own = creditingAlternatives(exercise, ctx);
+  if (!own) return only(exercise);
   if (result.matched !== undefined) {
-    const one = narrowToAlternative(exercise, result.matched, ctx.addressGender);
-    return { whole: testedItems(one, ctx.lexicon, ctx), texts: constituentTexts(one, ctx), requireAll: false };
+    // A variant spelling that credits nothing (البوسطة for بوسطة) stands for the first answer.
+    const said = narrowToAlternative(exercise, result.matched, ctx.addressGender);
+    return only(creditedItems(said, ctx).length > 0 ? said : narrowToAlternative(exercise, 0, ctx.addressGender));
   }
-  const each = Array.from({ length: count }, (_, i) => narrowToAlternative(exercise, i, ctx.addressGender));
-  const wholes = each.map((one) => testedItems(one, ctx.lexicon, ctx));
+  if (own.length === 1) return only(own[0]!);
+  const wholes = own.map((one) => testedItems(one, ctx.lexicon, ctx));
   return {
     whole: wholes[0]!.filter((id) => wholes.every((w) => w.includes(id))),
-    texts: each.flatMap((one) => constituentTexts(one, ctx)),
+    texts: own.flatMap((one) => constituentTexts(one, ctx)),
     requireAll: true,
   };
 }

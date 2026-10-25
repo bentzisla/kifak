@@ -1,7 +1,15 @@
 import type { ArText, Exercise, Gender, ItemId, LexiconItem } from '@app/content-schema';
 import type { DiffSegment } from '../answer-match';
 import { arabicTokenSpans, arabicTokens, lexiconItemForms } from '../text/word-gloss';
-import { resolveGender, type AnswerContext, type CheckResult, type TestedItemsOptions } from './answers';
+import {
+  answerAlternatives,
+  narrowToAlternative,
+  resolveGender,
+  testedItems,
+  type AnswerContext,
+  type CheckResult,
+  type TestedItemsOptions,
+} from './answers';
 
 /**
  * Constituent credit (ADR 0008 §1, BUG-03): the lexicon items that occur INSIDE the Arabic of a graded exercise.
@@ -284,4 +292,45 @@ export function constituentTexts(exercise: Exercise, ctx: { lexicon: Record<stri
     case 'speak_respond':
       return exercise.expected.map((e) => arOf(e, g));
   }
+}
+
+// ---- alternatives (ENG-02) --------------------------------------------------------------------
+
+/**
+ * Every item a right answer to `exercise` credits: its whole-text items and the items inside its sentences, for the
+ * learner's gender, without those `introducedBefore` rejects.
+ */
+export function creditedItems(exercise: Exercise, ctx: ConstituentContext & { addressGender: Gender }): ItemId[] {
+  const inside = constituentTexts(exercise, ctx).flatMap((t) => [...constituentMatches(t, ctx.lexicon).keys()]);
+  const accepted = inside.filter((id) => !ctx.introducedBefore || ctx.introducedBefore(id));
+  return [...new Set([...testedItems(exercise, ctx.lexicon, ctx), ...accepted])];
+}
+
+/**
+ * The alternative answers of `exercise` (`answerAlternatives`, each as `narrowToAlternative`) that are answers of their own:
+ * an alternative that credits no item at all is a variant spelling of the first answer (البوسطة for بوسطة, وعليكم سلام)
+ * and stands for it, so it is left out. At least the first alternative is returned. Undefined without alternatives.
+ */
+export function creditingAlternatives(exercise: Exercise, ctx: ConstituentContext & { addressGender: Gender }): Exercise[] | undefined {
+  const count = answerAlternatives(exercise, ctx.addressGender)?.length ?? 0;
+  if (count < 2) return undefined;
+  const each = Array.from({ length: count }, (_, i) => narrowToAlternative(exercise, i, ctx.addressGender));
+  const own = each.filter((one) => creditedItems(one, ctx).length > 0);
+  return own.length > 0 ? own : [each[0]!];
+}
+
+/**
+ * The whole-text items (`testedItems`) an exercise credits whichever of its accepted answers the learner gives, for either
+ * gender (ENG-02): with alternative answers only those every alternative credits (whole text or inside a sentence; a
+ * variant spelling stands for the first answer, `creditingAlternatives`). A review picks exercises for an item by this,
+ * so any accepted answer still reviews the item it was picked for: one `speak_respond` alternative does not.
+ */
+export function testedItemsOfEveryAnswer(exercise: Exercise, lexicon: Record<string, LexiconItem>, opts?: TestedItemsOptions): ItemId[] {
+  const tested = testedItems(exercise, lexicon, opts);
+  const genders: Gender[] = ['m', 'f'];
+  const sets = genders.flatMap((g) => {
+    const ctx = { lexicon, addressGender: g, ...(opts?.introducedBefore ? { introducedBefore: opts.introducedBefore } : {}) };
+    return (creditingAlternatives(exercise, ctx) ?? []).map((one) => new Set(creditedItems(one, ctx)));
+  });
+  return sets.length === 0 ? tested : tested.filter((id) => sets.every((s) => s.has(id)));
 }

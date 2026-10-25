@@ -16,6 +16,7 @@ import {
   itemsForArabic,
   submit,
   testedItems,
+  testedItemsOfEveryAnswer,
   type Answer,
   type AnswerContext,
 } from './index';
@@ -41,6 +42,7 @@ const lexicon: Record<string, LexiconItem> = Object.fromEntries(
     item({ id: 'w.ya', text: ar('يا') }),
     item({ id: 'w.sami', text: ar('سامي') }),
     item({ id: 'w.kifak', text: ar('كيفك') }),
+    item({ id: 'w.bosta', text: ar('بوسطة') }),
   ].map((i) => [i.id, i]),
 );
 const ctx: AnswerContext = { addressGender: 'm', lexicon };
@@ -105,6 +107,21 @@ describe('ENG-02: alternatives credit only what was said', () => {
     expect(checkAnswer(ex, { kind: 'tiles', tiles: ['كيفك'] }, ctx).matched).toBe(1);
     expect(grades([ex], [{ kind: 'tiles', tiles: ['كيفك'] }])).toEqual({ 'w.kifak': 'good' });
     expect(Object.keys(grades([ex])).sort()).toEqual(['w.kifak', 'w.sami', 'w.ya']);
+  });
+
+  it('a review picks an exercise for an item only when every alternative tests it', () => {
+    const shay: Exercise = { kind: 'speak_respond', questionAudio: ar('شو بدّك؟'), promptHe: 'x', expected: [ar('قهوة'), ar('شاي')] };
+    expect(testedItems(shay, lexicon).sort()).toEqual(['w.ahwe', 'w.shay']);
+    expect(testedItemsOfEveryAnswer(shay, lexicon)).toEqual([]);
+    const one: Exercise = { kind: 'type_ar', promptHe: 'x', answers: ['شاي'] };
+    expect(testedItemsOfEveryAnswer(one, lexicon)).toEqual(['w.shay']);
+  });
+
+  it('a variant spelling that credits nothing stands for the first answer', () => {
+    const ex: Exercise = { kind: 'type_ar', promptHe: 'דואר', answers: ['بوسطة', 'البوسطة'] };
+    expect(checkAnswer(ex, { kind: 'typed', mode: 'ar', text: 'البوسطة' }, ctx).matched).toBe(1);
+    expect(grades([ex], [{ kind: 'typed', mode: 'ar', text: 'البوسطة' }])).toEqual({ 'w.bosta': 'good' });
+    expect(testedItemsOfEveryAnswer(ex, lexicon)).toEqual(['w.bosta']);
   });
 
   it('a single-answer exercise is unchanged (no `matched`)', () => {

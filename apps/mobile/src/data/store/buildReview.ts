@@ -1,5 +1,5 @@
 import { lessonOrder, type Lesson } from '@app/content-schema';
-import { PRACTICE_MAX_ITEMS, buildReviewLesson, isUnlearned, leechItems, partnersOf, testedItems, type CardJson, type ConfusionPair } from '@app/core';
+import { PRACTICE_MAX_ITEMS, buildReviewLesson, isUnlearned, leechItems, partnersOf, testedItemsOfEveryAnswer, type CardJson, type ConfusionPair } from '@app/core';
 
 import { course, lexicon } from '../content';
 import { playedLessons, statesOf, today } from './helpers';
@@ -53,7 +53,7 @@ export function buildReview(state: ReviewBuildState, cards: Record<string, CardJ
 export function reviewableOf(state: ReviewBuildState, cards: Record<string, CardJson>, ranked: readonly string[], now: Date): string[] {
   if (ranked.length === 0) return [];
   const wide = buildReview(state, cards, ranked, now);
-  const tested = new Set(wide.exercises.flatMap((e) => testedItems(e, lexicon)));
+  const tested = new Set(wide.exercises.flatMap((e) => testedItemsOfEveryAnswer(e, lexicon)));
   return ranked.filter((id) => tested.has(id));
 }
 
