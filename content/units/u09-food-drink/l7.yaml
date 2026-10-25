@@ -179,7 +179,7 @@ exercises:
   promptHe: אני רוצה צלחת גדולה
   target:
     ar: بدّي صحن كبير
-    heTranslit: בִּדִּי צַחְן כְּבִיר
+    heTranslit: בִּדִּי צַחְן כְּבִּיר
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: הצלחת חמה"
   target:

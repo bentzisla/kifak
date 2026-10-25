@@ -70,7 +70,7 @@ exercises:
     he: ירושלים
   - ar:
       ar: تل أبيب
-      heTranslit: תֵּל אַבִּיב
+      heTranslit: תֵּל אַבִּיבּ
     he: תל אביב
 - kind: tile_build
   promptHe: אני מירושלים
@@ -109,14 +109,14 @@ exercises:
   promptHe: אני {סטודנט|סטודנטית}
   answer:
     ar: أنا طالب / أنا طالبة
-    heTranslit: אַנַא טַאלִב / אַנַא טַאלִבֶה
+    heTranslit: אַנַא טַאלִבּ / אַנַא טַאלִבֶּה
     byGender:
       m:
         ar: أنا طالب
-        heTranslit: אַנַא טַאלִב
+        heTranslit: אַנַא טַאלִבּ
       f:
         ar: أنا طالبة
-        heTranslit: אַנַא טַאלִבֶה
+        heTranslit: אַנַא טַאלִבֶּה
   distractors:
   - من
   - كمان
@@ -157,5 +157,5 @@ exercises:
   - ar: أنا من حيفا
     heTranslit: אַנַא מִן חֵיפַא
   - ar: أنا من تل أبيب
-    heTranslit: אַנַא מִן תֵּל אַבִּיב
+    heTranslit: אַנַא מִן תֵּל אַבִּיבּ
   promptHe: סמירה שואלת אותך מאיפה {אתה|את}. {ענה|עני} ש{אתה|את} מירושלים, מחיפה או מתל אביב (לבחירתך).

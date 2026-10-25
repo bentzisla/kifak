@@ -101,7 +101,7 @@ exercises:
   promptHe: אני רוצה לשתות קפה עם חלב
   target:
     ar: بدّي أشرب قهوة مع حليب
-    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיב
+    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיבּ
 - kind: say_he_to_ar
   promptHe: אני רוצה קפה ולא רוצה סוכר
   target:

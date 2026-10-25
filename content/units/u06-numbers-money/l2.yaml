@@ -88,7 +88,7 @@ exercises:
         he: שש (6)
       - ar:
           ar: سبعة
-          heTranslit: סַבְעַה
+          heTranslit: סַבְּעַה
         he: שבע (7)
       - ar:
           ar: ثمانية
@@ -110,7 +110,7 @@ exercises:
   - kind: speak
     target:
       ar: العصير سبعة شيكل
-      heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל
+      heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל
     promptHe: "{אמור|אמרי}: המיץ עולה שבעה שקלים"
     explainHe: ה-ال בתחילת العصير מציינת "המיץ הזה", כמו ה"א הידיעה בעברית.
   - kind: speak

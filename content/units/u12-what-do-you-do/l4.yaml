@@ -49,7 +49,7 @@ exercises:
   - ar: بكتب
     heTranslit: בַּכְּתֻבּ
   - ar: بتكتبي
-    heTranslit: בְּתִכְּתְבִי
+    heTranslit: בְּתִכְּתְבִּי
   - ar: منكتب
     heTranslit: מְנִכְּתֻבּ
 - kind: fill_gap
@@ -70,7 +70,7 @@ exercises:
   explainHe: "לאישה שמדברים אליה אומרים {ar:إنتِ بتكتبي}, עם י בסוף. על {ar:هي} (היא) אומרים {ar:بتكتب} בלי י, כמו על {ar:إنتَ} (אתה)."
   sentence:
     ar: إنتِ بتكتبي
-    heTranslit: אִנְתִ בְּתִכְּתְבִי
+    heTranslit: אִנְתִ בְּתִכְּתְבִּי
   gapIndex: 1
   options:
   - بتكتبي

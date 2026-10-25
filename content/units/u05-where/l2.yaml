@@ -97,7 +97,7 @@ exercises:
   promptHe: איפה תל אביב?
   target:
     ar: وين تل أبيب؟
-    heTranslit: וֵין תֵּל אַבִּיב?
+    heTranslit: וֵין תֵּל אַבִּיבּ?
 - kind: tile_build
   promptHe: איפה השירותים?
   answer:

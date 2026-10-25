@@ -93,14 +93,14 @@ items:
   importance: 2
   text:
     ar: شو بتعمل؟ / شو بتعملي؟
-    heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+    heTranslit: שוּ בְּתִעְמַל? / שוּ בְּתִעְמְלִי?
     byGender:
       m:
         ar: شو بتعمل؟
-        heTranslit: שוּ בְתִעְמַל?
+        heTranslit: שוּ בְּתִעְמַל?
       f:
         ar: شو بتعملي؟
-        heTranslit: שוּ בְתִעְמְלִי?
+        heTranslit: שוּ בְּתִעְמְלִי?
   he:
     - "{מה אתה עושה?|מה את עושה?}"
   pos: phrase
@@ -313,7 +313,7 @@ items:
   importance: 5
   text:
     ar: شو بتعمل؟ · ليش لأ؟
-    heTranslit: שוּ בְתִעְמַל? · לֵיש לַאא?
+    heTranslit: שוּ בְּתִעְמַל? · לֵיש לַאא?
   he:
     - מילת השאלה פותחת את המשפט, והשאר כמו בהצהרה (בלי "האם")
   heExamples:

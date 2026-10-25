@@ -199,6 +199,7 @@ function lintExerciseStrings(ex, where, file, bl, report) {
 }
 
 // ---------- ArText: heTranslit presence everywhere ----------
+const BET_WITHOUT_DAGESH_RE = /ב(?![\u0591-\u05C7]*\u05BC)/;
 
 function checkArTexts(node, where, file, report, characters) {
   if (Array.isArray(node)) {
@@ -212,6 +213,10 @@ function checkArTexts(node, where, file, report, characters) {
     if ('heTranslit' in node && typeof node.ar !== 'string') report.error(file, where, `ArText missing ar`);
     if (typeof node.heTranslit === 'string' && !HEBREW_LETTER_RE.test(node.heTranslit)) {
       report.error(file, where, `heTranslit "${node.heTranslit}" must contain at least one Hebrew letter`);
+    }
+    // docs/04 §4: ب is בּ. A ב without dagesh reads as "v" to a Hebrew reader (audit CA-01; Arabic has no v).
+    if (typeof node.heTranslit === 'string' && BET_WITHOUT_DAGESH_RE.test(node.heTranslit)) {
+      report.error(file, where, `heTranslit "${node.heTranslit}" has ב without dagesh: write בּ for ب (docs/04 §4)`);
     }
     if (typeof node.heTranslit === 'string' && ARABIC_DIACRITICS_RE.test(node.heTranslit)) {
       report.error(file, where, `heTranslit "${node.heTranslit}" must not contain Arabic diacritics (shadda, kasra, fatha, damma, sukun)`);

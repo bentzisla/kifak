@@ -64,7 +64,7 @@ exercises:
   promptHe: הכיסא שבע מאות שקל
   target:
     ar: الكرسي سبعمية شيكل
-    heTranslit: אִלְכֻּרְסִי סַבַעְמִיֶּה שֵיכֶּל
+    heTranslit: אִלְכֻּרְסִי סַבַּעְמִיֶּה שֵיכֶּל
 - kind: intro_card
   item: w.alfein
 - kind: intro_card

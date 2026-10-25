@@ -107,7 +107,7 @@ exercises:
 - kind: listen_type
   audio:
     ar: سميرة بدّها حليب
-    heTranslit: סַמִירַה בִּדְּהַא חַלִיב
+    heTranslit: סַמִירַה בִּדְּהַא חַלִיבּ
   answers:
     - سميرة بدّها حليب
 - kind: say_he_to_ar

@@ -272,7 +272,7 @@ items:
   importance: 2
   text:
     ar: تل أبيب
-    heTranslit: תֵּל אַבִּיב
+    heTranslit: תֵּל אַבִּיבּ
   he:
   - תל אביב
   pos: noun
@@ -416,14 +416,14 @@ items:
   importance: 3
   text:
     ar: طالب / طالبة
-    heTranslit: טַאלִב / טַאלִבֶה
+    heTranslit: טַאלִבּ / טַאלִבֶּה
     byGender:
       m:
         ar: طالب
-        heTranslit: טַאלִב
+        heTranslit: טַאלִבּ
       f:
         ar: طالبة
-        heTranslit: טַאלִבֶה
+        heTranslit: טַאלִבֶּה
   he:
   - סטודנט / סטודנטית
   pos: noun
@@ -550,14 +550,14 @@ items:
   importance: 3
   text:
     ar: مبرمج / مبرمجة
-    heTranslit: מְבַרְמֶג' / מְבַרְמְג'ֶה
+    heTranslit: מְבַּרְמֶג' / מְבַּרְמְג'ֶה
     byGender:
       m:
         ar: مبرمج
-        heTranslit: מְבַרְמֶג'
+        heTranslit: מְבַּרְמֶג'
       f:
         ar: مبرمجة
-        heTranslit: מְבַרְמְג'ֶה
+        heTranslit: מְבַּרְמְג'ֶה
   he:
   - מתכנת / מתכנתת
   pos: noun
@@ -584,7 +584,7 @@ items:
   importance: 3
   text:
     ar: أنا طالب · هو معلّم
-    heTranslit: אַנַא טַאלִב · הֻוֶּה מְעַלֵּם
+    heTranslit: אַנַא טַאלִבּ · הֻוֶּה מְעַלֵּם
   he:
   - 'אין "להיות" בהווה: אומרים פשוט "אני סטודנט"'
   heExamples:

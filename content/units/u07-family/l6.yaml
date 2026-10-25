@@ -66,7 +66,7 @@ exercises:
     promptHe: הגבר ההוא אבא שלי
     answer:
       ar: هداك الزلمة أبوي
-      heTranslit: הַדַאכּ אִזַּלַמֶה אַבוּי
+      heTranslit: הַדַאכּ אִזַּלַמֶה אַבּוּי
     distractors:
       - هديك
       - المرة

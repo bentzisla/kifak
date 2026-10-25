@@ -40,7 +40,7 @@ exercises:
     גם {ar:أنا كتبت} ("אני כתבתי") ו-{ar:إنتَ كتبت} ("אתה כתבת") נכתבים אותו דבר, והכינוי מבהיר מי כתב.
   examples:
   - ar: هي كتبت
-    heTranslit: הִיֶּה כַּתְבַת
+    heTranslit: הִיֶּה כַּתְבַּת
   - ar: كتبتي إيميل؟
     heTranslit: כַּתַבְּתִי אִימֵיל?
   - ar: إحنا كتبنا
@@ -48,7 +48,7 @@ exercises:
 - kind: fill_gap
   sentence:
     ar: كريم كتب إيميل
-    heTranslit: כַּרִים כַּתַב אִימֵיל
+    heTranslit: כַּרִים כַּתַבּ אִימֵיל
   gapIndex: 1
   options:
   - كتبت
@@ -82,7 +82,7 @@ exercises:
   promptHe: היא כתבה
   answer:
     ar: هي كتبت
-    heTranslit: הִיֶּה כַּתְבַת
+    heTranslit: הִיֶּה כַּתְבַּת
   distractors:
   - هو
   - كتب
@@ -90,7 +90,7 @@ exercises:
 - kind: listen_type
   audio:
     ar: سميرة كتبت رسالة
-    heTranslit: סַמִירַה כַּתְבַת רִסַאלֶה
+    heTranslit: סַמִירַה כַּתְבַּת רִסַאלֶה
   answers:
     - سميرة كتبت رسالة
 - kind: speak

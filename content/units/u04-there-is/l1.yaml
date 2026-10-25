@@ -134,7 +134,7 @@ exercises:
   promptHe: יש חלב?
   answer:
     ar: في حليب؟
-    heTranslit: פִי חַלִיב?
+    heTranslit: פִי חַלִיבּ?
   distractors:
   - قهوة
   - ما
@@ -144,11 +144,11 @@ exercises:
   situationHe: 'ביקשת קפה עם חלב, ואבו סמיר עונה: "ما في حليب". בסדר, מוותרים על החלב.'
   options:
   - ar: ما في حليب
-    heTranslit: מַא פִי חַלִיב
+    heTranslit: מַא פִי חַלִיבּ
   - ar: بدّي قهوة بس
     heTranslit: בִּדִּי אַהְוֶה בַּס
   - ar: في حليب؟
-    heTranslit: פִי חַלִיב?
+    heTranslit: פִי חַלִיבּ?
   - ar: العفو
     heTranslit: אִלְעַפוּ
   answer: 1

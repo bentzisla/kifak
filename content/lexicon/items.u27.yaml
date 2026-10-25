@@ -278,7 +278,7 @@ items:
   pos: noun
   hearAlso:
   - ar: العيد الكبير
-    heTranslit: אִלְעִיד אִלְכְּבִיר
+    heTranslit: אִלְעִיד אִלְכְּבִּיר
     region: אצל נוצרים (פסחא)
   audio: []
   introducedIn: u27.l3
@@ -324,7 +324,7 @@ items:
   pos: noun
   hearAlso:
   - ar: العيد الكبير
-    heTranslit: אִלְעִיד אִלְכְּבִיר
+    heTranslit: אִלְעִיד אִלְכְּבִּיר
     region: אצל מוסלמים (עיד אל-אדחא)
   audio: []
   introducedIn: u27.l3

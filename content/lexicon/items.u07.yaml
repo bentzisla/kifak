@@ -85,7 +85,7 @@ items:
     importance: 3
     text:
       ar: أبوي
-      heTranslit: אַבוּי
+      heTranslit: אַבּוּי
     he:
       - אבי
       - אבא שלי
@@ -415,7 +415,7 @@ items:
     importance: 2
     text:
       ar: كبير / كبيرة
-      heTranslit: כְּבִיר / כְּבִירֶה
+      heTranslit: כְּבִּיר / כְּבִּירֶה
     he:
       - גדול / גדולה
       - מבוגר / מבוגרת

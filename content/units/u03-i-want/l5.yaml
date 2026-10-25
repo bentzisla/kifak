@@ -122,7 +122,7 @@ exercises:
   promptHe: אני רוצה קפה וקצת חלב
   answer:
     ar: بدّي قهوة وشوي حليب
-    heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ חַלִיב
+    heTranslit: בִּדִּי אַהְוֶה וּשְוַיּ חַלִיבּ
   distractors:
   - شاي
   - بس
@@ -131,7 +131,7 @@ exercises:
   promptHe: סמירה רוצה חלב
   target:
     ar: سميرة بدّها حليب
-    heTranslit: סַמִירַה בִּדְּהַא חַלִיב
+    heTranslit: סַמִירַה בִּדְּהַא חַלִיבּ
 - kind: speak_respond
   questionAudio:
     ar: شو بدّك؟ / شو بدِّك؟

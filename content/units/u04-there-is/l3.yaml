@@ -72,7 +72,7 @@ exercises:
   promptHe: יש חלב?
   target:
     ar: في حليب؟
-    heTranslit: פִי חַלִיב?
+    heTranslit: פִי חַלִיבּ?
 - kind: tile_build
   promptHe: אין שולחן
   answer:

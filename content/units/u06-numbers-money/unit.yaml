@@ -106,7 +106,7 @@ checkpoint:
     - speaker: abu_samir
       text:
         ar: العصير سبعطعش شيكل.
-        heTranslit: אִלְעַצִיר סַבַעְטַעְש שֵיכֶּל.
+        heTranslit: אִלְעַצִיר סַבַּעְטַעְש שֵיכֶּל.
     - speaker: user
       text:
         ar: غالي!

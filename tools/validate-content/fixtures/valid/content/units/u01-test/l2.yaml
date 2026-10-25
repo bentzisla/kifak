@@ -59,7 +59,7 @@ exercises:
       heTranslit: קיפַק
     expected:
       - ar: بخير
-        heTranslit: בכיר
+        heTranslit: בּכיר
     promptHe: Respond to greeting
   - kind: dialogue
     lines:
