@@ -16,8 +16,11 @@
 
   // Not secret. JWT_SECRET is, so it is never in this file: `wrangler secret put JWT_SECRET`.
   "vars": {
-    // Comma-separated Google OAuth client ids (Android, iOS, Web) accepted as the ID token audience.
-    "GOOGLE_CLIENT_IDS": "787077342280-pq9es8d66dh57e4bpr6vp076jv3h9qqk.apps.googleusercontent.com,787077342280-2m5o83v8f7beljib4nchfhuabtjb85o0.apps.googleusercontent.com",
+    // Comma-separated Google OAuth client ids accepted as the ID token aud and azp: the Web client (the aud of every
+    // token), the Android client of each signing key (Android tokens carry it as azp), and the iOS client when there is one.
+    // Kifak Android (release key, 2026-10-25): cji50toc…; the old arabicduolingo Android client: 2m5o83v8… (drop it once
+    // the old app is gone).
+    "GOOGLE_CLIENT_IDS": "787077342280-pq9es8d66dh57e4bpr6vp076jv3h9qqk.apps.googleusercontent.com,787077342280-2m5o83v8f7beljib4nchfhuabtjb85o0.apps.googleusercontent.com,787077342280-cji50tocc51ecnjiba2o58fl3rfap70v.apps.googleusercontent.com",
     // Public origin of this Worker, e.g. https://arabic-api.<account>.workers.dev (used for invite links).
     "APP_ORIGIN": "https://arabic-api.arabic-v1.workers.dev"
   },
