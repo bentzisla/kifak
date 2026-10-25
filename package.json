@@ -2,18 +2,22 @@
   "name": "kifak",
   "private": true,
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22.6" },
+  "engines": {
+    "node": ">=22.6"
+  },
   "scripts": {
-    "typecheck": "pnpm -r --if-present typecheck",
-    "test": "pnpm -r --if-present test",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
     "validate-content": "node tools/validate-content/index.mjs content",
     "build-content": "pnpm --filter build-packs build",
     "importance": "pnpm --filter importance write",
-    "check": "pnpm validate-content && pnpm build-content && pnpm typecheck && pnpm test",
+    "check": "turbo run validate build typecheck test",
+    "check:force": "turbo run validate build typecheck test --force",
     "tts:manifest": "node --experimental-strip-types --no-warnings tools/tts-azure/manifest.mjs",
     "tts:generate": "node tools/tts-azure/generate.mjs"
   },
   "devDependencies": {
+    "turbo": "2.11.10",
     "typescript": "~5.9.0",
     "vitest": "^4.0.0"
   }

@@ -42,3 +42,7 @@ tts-samples/
 
 # Local token pages from sign-in experiments
 .claude/p4/
+
+# Turborepo cache (pnpm check) and incremental tsc
+.turbo/
+*.tsbuildinfo
