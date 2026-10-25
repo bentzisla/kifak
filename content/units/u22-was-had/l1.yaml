@@ -114,6 +114,17 @@ exercises:
       ar: كانت
       heTranslit: כַּאנַת
     he: היא הייתה
+  - ar:
+      ar: وين كنت؟ / وين كنتي؟
+      heTranslit: וֵין כֻּנְת? / וֵין כֻּנְתִי?
+      byGender:
+        m:
+          ar: وين كنت؟
+          heTranslit: וֵין כֻּנְת?
+        f:
+          ar: وين كنتي؟
+          heTranslit: וֵין כֻּנְתִי?
+    he: איפה היית?
 - kind: translate_select
   promptHe: הייתי בחיפה
   options:

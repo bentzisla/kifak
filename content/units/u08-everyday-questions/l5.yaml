@@ -75,6 +75,9 @@ exercises:
   answer:
     ar: أنا كمان بدّي قهوة هلّق!
     heTranslit: אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!
+  alsoAccept:
+  - ar: هلّق أنا كمان بدّي قهوة!
+    heTranslit: הַלַּא אַנַא כַּמַאן בִּדִּי אַהְוֶה!
   distractors:
   - ليش
   - لأنّو
@@ -89,6 +92,9 @@ exercises:
   answer:
     ar: مين هاي يا سميرة؟
     heTranslit: מִין הַאי יַא סַמִירַה?
+  alsoAccept:
+  - ar: يا سميرة، مين هاي؟
+    heTranslit: יַא סַמִירַה, מִין הַאי?
   distractors:
   - شو
   - ليش
@@ -119,6 +125,9 @@ exercises:
   promptHe: גם אני רוצה קפה עכשיו!
   target:
     ar: أنا كمان بدّي قهوة هلّق!
+    heTranslit: אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!
+  alsoAccept:
+  - ar: أنا كمان بدّي قهوة هلأ!
     heTranslit: אַנַא כַּמַאן בִּדִּי אַהְוֶה הַלַּא!
 - kind: speak_respond
   questionAudio:

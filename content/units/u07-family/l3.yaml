@@ -99,6 +99,9 @@ exercises:
     target:
       ar: شو اسمو؟
       heTranslit: שוּ אִסְמוֹ?
+    alsoAccept:
+    - ar: شو اسمه؟
+      heTranslit: שוּ אִסְמוֹ?
   - kind: what_would_you_say
     situationHe: אבו סמיר מראה לך תמונה של נכד חמוד. מה אומרים?
     options:

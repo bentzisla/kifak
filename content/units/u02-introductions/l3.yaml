@@ -127,6 +127,9 @@ exercises:
   answer:
     ar: وأنا كمان من يافا
     heTranslit: וּאַנַא כַּמַאן מִן יַאפַא
+  alsoAccept:
+  - ar: وأنا من يافا كمان
+    heTranslit: וּאַנַא מִן יַאפַא כַּמַאן
   distractors:
   - القدس
   - طالب

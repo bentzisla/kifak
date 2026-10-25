@@ -362,6 +362,8 @@ items:
   - חם
   importance: 2
   pos: noun
+  acceptedVariants:
+  - حرّ
   hearAlso:
   - ar: حرّ
     heTranslit: חַרּ

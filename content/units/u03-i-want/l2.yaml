@@ -48,6 +48,9 @@ exercises:
   answer:
     ar: بدّك سكّر يا كريم؟
     heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
+  alsoAccept:
+  - ar: يا كريم، بدّك سكّر؟
+    heTranslit: יַא כַּרִים, בִּדַּכּ סֻכַּר?
   distractors:
   - شوي
   - حليب
@@ -72,7 +75,7 @@ exercises:
     arVocalized: مَعَ السَّلامَة
     heTranslit: מַע אִסַּלַאמֶה
   - ar: الحمد لله
-    arVocalized: الحَمْدُ لِله
+    arVocalized: الحَمْد لِله
     heTranslit: אִלְחַמְדִלְלַה
   answer: 1
 - kind: say_he_to_ar
@@ -86,6 +89,9 @@ exercises:
   answer:
     ar: شو بدِّك يا سميرة؟
     heTranslit: שוּ בִּדִּכּ יַא סַמִירַה?
+  alsoAccept:
+  - ar: يا سميرة، شو بدِّك؟
+    heTranslit: יַא סַמִירַה, שוּ בִּדִּכּ?
   distractors:
   - قهوة
   - بدّي

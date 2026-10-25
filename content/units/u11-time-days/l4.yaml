@@ -72,6 +72,9 @@ exercises:
   answer:
     ar: رح أجي بكرا
     heTranslit: רַח אַגִ'י בֻּכְּרַא
+  alsoAccept:
+  - ar: بكرا رح أجي
+    heTranslit: בֻּכְּרַא רַח אַגִ'י
   distractors:
   - مبارح
   - اليوم

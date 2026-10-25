@@ -92,8 +92,8 @@ exercises:
     userTask: tile_build
     hintHe: "{אמור|אמרי} שלא עכשיו, ו{בקש|בקשי} מכרים לשלוח את הכתובת בוואטסאפ."
     distractors:
-    - أرسل
-    - انظر
+    - ابعتيلي
+    - شوف
     - مفتاح
   - speaker: karim
     text:

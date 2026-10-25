@@ -87,6 +87,9 @@ exercises:
   answer:
     ar: شو الأخبار يا سميرة؟
     heTranslit: שוּ אִלְאַח'ְבַּאר יַא סַמִירַה?
+  alsoAccept:
+  - ar: يا سميرة، شو الأخبار؟
+    heTranslit: יַא סַמִירַה, שוּ אִלְאַח'ְבַּאר?
   distractors:
   - مين
   - ليش
@@ -101,6 +104,9 @@ exercises:
   answer:
     ar: مين هاد يا جودي؟
     heTranslit: מִין הַאד יַא ג'וּדִי?
+  alsoAccept:
+  - ar: يا جودي، مين هاد؟
+    heTranslit: יַא ג'וּדִי, מִין הַאד?
   distractors:
   - شو
   - ليش
@@ -119,6 +125,9 @@ exercises:
   promptHe: מתי? עכשיו!
   target:
     ar: إيمتى؟ هلّق!
+    heTranslit: אֵימְתַא? הַלַּא!
+  alsoAccept:
+  - ar: إيمتى؟ هلأ!
     heTranslit: אֵימְתַא? הַלַּא!
 - kind: speak
   target:

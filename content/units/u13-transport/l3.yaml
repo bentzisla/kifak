@@ -108,11 +108,24 @@ exercises:
       f:
         ar: أنا رايحة على حيفا.
         heTranslit: אַנַא רַאיְחַה עַלַא חֵיפַא.
-- kind: speak
-  promptHe: "{אמור|אמרי}: מערב."
-  target:
-    ar: غرب
-    heTranslit: ע'ַרְבּ
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قدّام
+      heTranslit: אֻדַּאם
+    he: מול
+  - ar:
+      ar: ورا
+      heTranslit: וַרַא
+    he: מאחורי
+  - ar:
+      ar: جنب
+      heTranslit: גַ'נְבּ
+    he: ליד
+  - ar:
+      ar: غرب
+      heTranslit: ע'ַרְבּ
+    he: מערב
 - kind: say_he_to_ar
   promptHe: איך מגיעים לתחנה?
   target:

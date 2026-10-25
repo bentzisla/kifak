@@ -78,7 +78,7 @@ exercises:
 - kind: type_translit
   prompt:
     ar: الحمد لله
-    arVocalized: الحَمْدُ لِله
+    arVocalized: الحَمْد لِله
     heTranslit: אִלְחַמְדִלְלַה
   answers:
   - אלחמדללה

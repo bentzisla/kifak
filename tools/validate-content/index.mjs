@@ -184,6 +184,8 @@ function lintExerciseStrings(ex, where, file, bl, report) {
       break;
     case 'listen_type': lintList(ex.answers, `${where}.answers`); break;
     case 'fill_gap': lintList(ex.options, `${where}.options`); break;
+    // Plain-string options (Arabic or Hebrew): a learner sees them as course Arabic, so no MSA trap options (D2, 2026-10-25).
+    case 'listen_select': case 'read_select': lintList(ex.options, `${where}.options`); break;
     case 'dialogue':
       (ex.lines || []).forEach((l, i) => isObj(l) && lintList(l.distractors, `${where}.lines[${i}].distractors`));
       break;
@@ -845,6 +847,64 @@ function validateStoryLessonShape(ctx, file, exercises) {
   }
 }
 
+// ---------- New items that no graded exercise practises (audit CX-05, 2026-10-25) ----------
+// Cards that grade nothing; an item seen only on them (or only as a wrong tile) gets an unearned first FSRS grade.
+const NOT_GRADED_KINDS = new Set(['intro_card', 'grammar_tip', 'tip_card']);
+// Fields that never make the learner retrieve the item: wrong tiles and the feedback note.
+const NOT_PRACTICE_KEYS = new Set(['distractors', 'distractorsHe', 'explainHe']);
+const ARABIC_LETTER_RE = new RegExp('[\\u0621-\\u064A]');
+
+/** Every Arabic-bearing string under `node`, except under NOT_PRACTICE_KEYS. */
+function practiceStrings(node, out = []) {
+  if (typeof node === 'string') { if (ARABIC_LETTER_RE.test(node)) out.push(node); }
+  else if (Array.isArray(node)) node.forEach((v) => practiceStrings(v, out));
+  else if (isObj(node)) for (const [k, v] of Object.entries(node)) if (!NOT_PRACTICE_KEYS.has(k)) practiceStrings(v, out);
+  return out;
+}
+
+/** Token sequences of an item's forms: base text (each side of an "A / B" text) and both gender variants. */
+function itemFormTokens(item) {
+  const text = isObj(item) ? item.text : undefined;
+  if (!isObj(text)) return [];
+  const ars = [text.ar, ...['m', 'f'].map((g) => (isObj(text.byGender) && isObj(text.byGender[g]) ? text.byGender[g].ar : undefined))];
+  return ars.filter(isStr).flatMap((a) => a.split(/\s\/\s/)).map((a) => tokenizeArabic(a).filter((w) => !/^_+$/.test(w))).filter((t) => t.length > 0);
+}
+
+/** `form` occurs in `tokens` as consecutive words, each allowed its clitics (الـ, بـ, وـ, a suffix: `tokenKnown`). */
+function containsForm(tokens, form) {
+  for (let i = 0; i + form.length <= tokens.length; i++) {
+    if (form.every((w, j) => tokenKnown(tokens[i + j], new Set([w])))) return true;
+  }
+  return false;
+}
+
+/**
+ * A word or chunk in a lesson's newItems should be retrieved at least once in its unit: the target, an option, a pair,
+ * a dialogue line or the prompt (`prompt: <id>`) of a graded exercise, or a checkpoint turn. An intro card, a tip, a
+ * tile distractor or an explainHe does not count. Grammar items and frames are not checked. Warning (CX-05).
+ */
+function warnUngradedNewItems(ctx, loadedLessons, unit) {
+  const graded = [];
+  for (const { lesson } of loadedLessons) {
+    for (const ex of Array.isArray(lesson.exercises) ? lesson.exercises : []) {
+      if (!isObj(ex) || NOT_GRADED_KINDS.has(ex.kind)) continue;
+      graded.push({ refs: itemRefs(ex), tokens: practiceStrings(ex).map(tokenizeArabic) });
+    }
+  }
+  if (isObj(unit) && isObj(unit.checkpoint)) graded.push({ refs: [], tokens: practiceStrings(unit.checkpoint.turns).map(tokenizeArabic) });
+  for (const { file, lesson } of loadedLessons) {
+    (Array.isArray(lesson.newItems) ? lesson.newItems : []).forEach((id, i) => {
+      if (typeof id !== 'string' || id.startsWith('g.') || id.startsWith('f.')) return;
+      const forms = itemFormTokens(ctx.lexicon.get(id)?.item);
+      if (forms.length === 0) return;
+      const used = graded.some((g) => g.refs.includes(id) || g.tokens.some((t) => forms.some((f) => containsForm(t, f))));
+      if (!used) {
+        ctx.report.warn(file, `newItems[${i}]`, `newItem ${id} is never used by a graded exercise of its unit (only an intro or tip card, a tile distractor or an explainHe): add one, e.g. a listen_select with prompt: ${id} (it plays the item's own clip)`);
+      }
+    });
+  }
+}
+
 function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   const { report } = ctx;
   if (!isObj(lesson)) return report.error(file, '', 'Lesson file is not an object');
@@ -1164,11 +1224,13 @@ export function validate(contentDir, options = {}) {
       for (const f of onDisk) {
         if (!listed.includes(f.replace(/\.yaml$/, ''))) report.warn(`units/${unitDir}/${f}`, '', 'Lesson file not listed in unit.lessons');
       }
+      const loadedLessons = [];
       for (const key of listed) {
         const lf = path.join(unitPath, `${key}.yaml`);
         if (!fs.existsSync(lf)) { report.error(rel(unitFile), 'lessons', `Lesson file missing: ${key}.yaml`); continue; }
         try {
           const lesson = loadYaml(lf);
+          if (isObj(lesson)) loadedLessons.push({ file: rel(lf), lesson });
           validateLesson(ctx, rel(lf), lesson, unit, key);
           if (isObj(unit) && isStr(unit.id) && isObj(lesson)) {
             unitLessons.push({ id: `${unit.id}.${key}`, file: rel(lf), newItems: Array.isArray(lesson.newItems) ? lesson.newItems : [] });
@@ -1177,6 +1239,7 @@ export function validate(contentDir, options = {}) {
           lintFiles.push({ file: rel(lf), data: lesson });
         } catch (e) { report.error(rel(lf), '', e.message); }
       }
+      warnUngradedNewItems(ctx, loadedLessons, unit);
 
       // Unit newItems should be covered by some lesson's newItems
       try {
@@ -1206,6 +1269,10 @@ export function validate(contentDir, options = {}) {
     lintSlashGender(data, '', file, report);
     const exs = isObj(data) && Array.isArray(data.exercises) ? data.exercises : [];
     exs.forEach((ex, i) => isObj(ex) && lintExerciseStrings(ex, `exercises[${i}]`, file, blocklist, report));
+    // A unit checkpoint's turns are a dialogue too: its tile distractors are linted like an exercise's.
+    if (isObj(data) && isObj(data.checkpoint) && Array.isArray(data.checkpoint.turns)) {
+      data.checkpoint.turns.forEach((t, i) => isObj(t) && lintExerciseStrings({ kind: 'tile_build', distractors: t.distractors }, `checkpoint.turns[${i}]`, file, blocklist, report));
+    }
   }
 
   // §3 heTranslit vs auto-transliterator — WARNING (not error yet)

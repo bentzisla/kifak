@@ -28,6 +28,7 @@ Nothing here is `native_approved`; every lexicon item stays `draft` until a nati
 | K17 | الاثنين spelling (التنين / الاتنين?); hard g in إنجليزي. | items.u11 `w.elitnen`, items.u12 `w.inglizi` |
 | K19 | `arVocalized` (full niqqud, docs/04 §3.3) is missing on u02–u12 items; u12 conjugation has no plurals though §5 says "full". | lexicon u02–u12; docs/04 |
 | K22 | المحطّة مش بعيد vs مش بعيدة. | u13 l3, l5, l6 |
+| N7 | Answers accepted by the 2026-10-25 audit (wave 1, D2) without a native ear: a fronted يا-vocative or a time adverb moved to the other end in 31 tile answers (`هلّق بدّي قهوة`, `يا سميرة، مع مين؟`, `بكرا رح أجي` …); بـ for في (`بشتغل بشركة بحيفا`); تلفون / موبايل for جوّال; حرارة for سخونة; بحكي معك بعدين; هلأ / اسمه spellings; `قريب!` of a feminine place in u05 (the tip now says قريبة / بعيدة are said too; the dialogue keeps قريب!). Check that each is natural; remove an `alsoAccept` that is not. | u02–u29 `alsoAccept`; u05 unit TODO; `w.jawwal`, `w.sukhune`, `c.bahkiik_baadeen` |
 | K25 | الأسبوع الجاي في الصيف. شو ناوي؟ reads as nonsense. | u20/l5 |
 | K27 | زعلان glossed "מוטרד"; upset/offended/sad? | items.u16, u16/l3, l5 |
 | K28 | ة after ر as -e or -a (شاطرة; دوشة is -e, teacher 2026-10-23) and kubutz in دوّار, سوّاق; the ElevenLabs respelling follows the current -e. | items.u13, u15, u21 |

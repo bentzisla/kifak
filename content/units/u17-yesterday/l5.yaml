@@ -131,6 +131,9 @@ exercises:
   answer:
     ar: شو عملنا مبارح؟
     heTranslit: שוּ עְמִלְנַא מְבַּארֵח?
+  alsoAccept:
+  - ar: مبارح شو عملنا؟
+    heTranslit: מְבַּארֵח שוּ עְמִלְנַא?
   distractors:
   - عملت
   - أكلنا

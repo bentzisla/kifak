@@ -78,6 +78,15 @@ exercises:
     heTranslit: כַּאן הוֹן דֻכַּאן זְע'ִיר.
   answers:
   - كان هون دكّان زغير
+- kind: listen_select
+  prompt: c.shu_kaan_hon
+  options:
+  - מה יש כאן?
+  - מה היה כאן?
+  - מי היה כאן?
+  - איפה היית?
+  answer: 1
+  explainHe: "{ar:شو كان هون؟} = מה היה כאן? {ar:كان} הופך את השאלה לעבר."
 - kind: dialogue
   lines:
   - speaker: abu_samir
@@ -97,6 +106,9 @@ exercises:
       heTranslit: אַהּ, מְבַּארֵח כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.
     userTask: say
     hintHe: 'כן, אתמול הייתי בחיפה, ועכשיו אני בעכו.'
+    alsoAccept:
+    - ar: آه، مبارح كنت في حيفا، وهلأ أنا في عكّا.
+      heTranslit: אַהּ, מְבַּארֵח כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.
   - speaker: abu_samir
     text:
       ar: أهلا وسهلا! زمان كان هون دكّان زغير، وأنا كنت بشتغل فيه مع أبوي.
@@ -134,6 +146,9 @@ exercises:
       heTranslit: חִלוּ! וְהַלַּא וֵין אִדֻּכַּאן?
     userTask: say
     hintHe: 'יפה! ועכשיו איפה החנות?'
+    alsoAccept:
+    - ar: حلو! وهلأ وين الدكّان؟
+      heTranslit: חִלוּ! וְהַלַּא וֵין אִדֻּכַּאן?
   - speaker: abu_samir
     text:
       ar: هلّق ما في دكّان. هون قهوة. تفضّل! / هلّق ما في دكّان. هون قهوة. تفضّلي!

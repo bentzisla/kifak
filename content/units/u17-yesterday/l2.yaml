@@ -68,6 +68,9 @@ exercises:
   answer:
     ar: أنا طبخت مبارح
     heTranslit: אַנַא טַבַּחְ'ת מְבַּארֵח
+  alsoAccept:
+  - ar: مبارح أنا طبخت
+    heTranslit: מְבַּארֵח אַנַא טַבַּחְ'ת
   distractors:
   - لعبت
   - درست

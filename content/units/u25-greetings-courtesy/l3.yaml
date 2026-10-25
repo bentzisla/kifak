@@ -66,6 +66,15 @@ exercises:
   - כרים היה בבית חולים
   - כרים חזר מהעבודה הביתה
   answer: 0
+- kind: listen_select
+  prompt: c.saafart
+  options:
+  - חזרתי
+  - נסעתי (לטיול, לחו"ל)
+  - הלכתי לעבודה
+  - הייתי בבית החולים
+  answer: 1
+  explainHe: '{ar:سافرت} = נסעתי למקום רחוק (טיול, חו"ל). ל"הלכתי" רגיל אומרים {ar:رحت}.'
 - kind: intro_card
   item: c.allah_yishfeek
 - kind: intro_card
@@ -91,6 +100,9 @@ exercises:
   target:
     ar: رحت عند الدكتور لأنّو عندي سخونة.
     heTranslit: רֻחְת עִנְד אִדֹּכְּתוֹר לַאַנּוּ עִנְדִי סֻח'וּנֶה.
+  alsoAccept:
+  - ar: رحت عند الدكتور لأنّو عندي حرارة.
+    heTranslit: רֻחְת עִנְד אִדֹּכְּתוֹר לַאַנּוּ עִנְדִי חַרַארַה.
 - kind: speak_respond
   questionAudio:
     ar: أنا مريض. كنت في المستشفى.
@@ -175,3 +187,8 @@ exercises:
       heTranslit: יִסְלַמוּ יַא כַּרִים!
     userTask: say
     hintHe: 'תודה, כרים!'
+    alsoAccept:
+    - ar: شكرا يا كريم!
+      heTranslit: שֻכְּרַן יַא כַּרִים!
+    - ar: يسلمو!
+      heTranslit: יִסְלַמוּ!

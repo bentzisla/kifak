@@ -397,10 +397,13 @@ items:
   - בבקשה (בקשה מנומסת)
   - סליחה
   pos: phrase
-  msaContrast:
-    ar: من فضلك
-    note: נשמע רשמי/כתוב (שלטים, מסעדה יוקרתית)
+  # Ben 2026-10-25 (audit D17, CA-10): من فضلك is spoken Palestinian Arabic too (the teacher lists it); accepted, not MSA.
+  acceptedVariants:
+  - من فضلك
   hearAlso:
+  - ar: من فضلك / من فضلِك
+    heTranslit: מִן פַצְ'לַכּ / מִן פַצְ'לִכּ
+    region: גם "בבקשה", קצת יותר רשמי
   - ar: عن إذنك
     heTranslit: עַן אִזְנַכּ
     region: '"סליחה" (כשעוברים/מפריעים), לא "בבקשה"'

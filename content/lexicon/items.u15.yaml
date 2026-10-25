@@ -154,6 +154,13 @@ items:
         heTranslit: בַּחְכִּיכִּ בַּעְדֵין.
   he:
   - אדבר איתך אחר כך
+  # Audit CB-21 (2026-10-25): two of three native reviewers prefer بحكي معك بعدين.
+  acceptedVariants:
+  - بحكي معك بعدين
+  hearAlso:
+  - ar: بحكي معك بعدين. / بحكي معكِ بعدين.
+    heTranslit: בַּחְכִּי מַעַכּ בַּעְדֵין. / בַּחְכִּי מַעִכּ בַּעְדֵין.
+    region: נפוץ באותה מידה
   pos: phrase
   msaContrast:
     ar: سوف أكلمك

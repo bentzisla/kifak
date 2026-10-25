@@ -254,6 +254,8 @@ items:
     heTranslit: הַלַּא
   he:
     - עכשיו
+  acceptedVariants:
+    - هلأ
   pos: adv
   msaContrast:
     ar: الآن
@@ -351,7 +353,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لم أفهم
-    note: לم + יחסה אסור בדיבור
+    note: "{ar:لم} + פועל הוא ספרותי; בדיבור {ar:ما فهمت}"
   audio: []
   introducedIn: u08.l4
   tags:

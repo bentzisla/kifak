@@ -98,15 +98,24 @@ exercises:
   target:
     ar: مش مسموح أدخل هلّق.
     heTranslit: מִש מַסְמוּח אַדְח'ֻל הַלַּא.
+  alsoAccept:
+  - ar: مش مسموح أدخل هلأ.
+    heTranslit: מִש מַסְמוּח אַדְח'ֻל הַלַּא.
 - kind: type_ar
   promptHe: מותר לי לאכול כאן?
   answers:
   - مسموح آكل هون
   answersTranslit:
   - מַסְמוּח אַאכוֹל הוֹן
-- kind: speak
-  target: *a1
-  promptHe: "{שאל|שאלי} בקול: אפשר שאבוא מחר?"
+- kind: listen_select
+  prompt: c.mish_mumkin
+  options:
+  - אפשר
+  - אסור
+  - אי אפשר
+  - אולי
+  answer: 2
+  explainHe: "{ar:مش ممكن} = אי אפשר. {ar:مش مسموح} = אסור (אין רשות)."
 - kind: speak_respond
   questionAudio: *a2
   expected:
@@ -115,6 +124,12 @@ exercises:
   - ar: هلّق مش مسموح.
     heTranslit: הַלַּא מִש מַסְמוּח.
   - ar: لأ، مش مسموح هلّق.
+    heTranslit: לַאא, מִש מַסְמוּח הַלַּא.
+  - ar: مش مسموح هلأ.
+    heTranslit: מִש מַסְמוּח הַלַּא.
+  - ar: هلأ مش مسموح.
+    heTranslit: הַלַּא מִש מַסְמוּח.
+  - ar: لأ، مش مسموح هلأ.
     heTranslit: לַאא, מִש מַסְמוּח הַלַּא.
   promptHe: שואלים אם אפשר להיכנס. {ענה|עני} בקול שעכשיו לא מותר.
 - kind: listen_type

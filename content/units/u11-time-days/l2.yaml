@@ -137,6 +137,9 @@ exercises:
   target:
     ar: بدّي قهوة هلّق
     heTranslit: בִּדִּי אַהְוֶה הַלַּא
+  alsoAccept:
+  - ar: بدّي قهوة هلأ
+    heTranslit: בִּדִּי אַהְוֶה הַלַּא
 - kind: say_he_to_ar
   promptHe: מחר בערב
   target:

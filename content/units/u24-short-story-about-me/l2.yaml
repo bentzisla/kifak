@@ -123,7 +123,12 @@ exercises:
   - ar: عشان عندي سخونة.
     heTranslit: עַשַּׁאן עִנְדִי סֻח'וּנֶה.
   promptHe: שואלים אותך למה הלכת לרופא. {ענה|עני} בקול שיש לך חום.
-- kind: listen_type
-  audio: c.3ashaan_artah
-  answers:
-  - عشان أرتاح
+- kind: listen_select
+  prompt: c.3ashaan_shu
+  options:
+  - בגלל זה
+  - כדי לראות
+  - כדי לנוח
+  - בשביל מה?
+  answer: 3
+  explainHe: "{ar:عشان شو؟} = בשביל מה? (שואלים על המטרה). {ar:عشان هيك} = בגלל זה."

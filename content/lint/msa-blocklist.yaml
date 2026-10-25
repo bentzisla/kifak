@@ -106,6 +106,27 @@ replacements:
 - msa: نحن
   colloquial: إحنا
   note: אחנא
+# Audit D2 (Ben 2026-10-25): MSA words that reached learners as trap tiles (u13, u15, u16); no MSA distractors.
+- msa: حافلة
+  colloquial: باص
+  note: באס
+- msa: إلى
+  colloquial: على / لـ
+  note: עלא; גם إلى اللقاء למטה
+  # foldYa false: only the spelling with ى, so إلي "mine" (المفتاح إلي) is not a hit.
+  foldYa: false
+- msa: أرسل
+  colloquial: بعت
+  note: בעת (ابعتلي)
+- msa: انظر
+  colloquial: شوف / طلّع
+  note: שוף
+- msa: اذهب
+  colloquial: روح
+  note: רוח
+- msa: طبيب
+  colloquial: دكتور
+  note: דכתור
 - msa: إلى اللقاء
   colloquial: مع السلامة
   note: נשמע כמו חדשות בטלוויזיה (U01 msaContrast)
