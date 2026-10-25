@@ -102,6 +102,8 @@ describe('checkpoint gate', () => {
       passed: true,
       assessed: true,
       missedItems: ['w.shway', 'w.ana'],
+      assessedLines: 10,
+      fromMemory: 0,
     });
     const all = firstTry(10, new Set([0, 1, 2, 3, 4])).s;
     expect(finishSession(all, lesson).checkpoint!.missedItems).toEqual(['w.shukran', 'w.shway', 'w.ana', 'w.falastin', 'w.marhaba']);
@@ -120,7 +122,7 @@ describe('checkpoint gate', () => {
   it("'I don't know' misses every line", () => {
     const lesson = checkpointOf(5);
     const s = submit(createSession(lesson, open), { kind: 'dont_know' }, ctx).state;
-    expect(finishSession(s, lesson).checkpoint).toEqual({ score: 0, passed: false, assessed: true, missedItems: ids });
+    expect(finishSession(s, lesson).checkpoint).toEqual({ score: 0, passed: false, assessed: true, missedItems: ids, assessedLines: 5, fromMemory: 0 });
   });
 
   it('scores 0 before anything is answered; a session with no user line (mic off) is an unassessed pass (ADR 0003: never block)', () => {
@@ -172,7 +174,16 @@ describe('checkpoint gate on the real course', () => {
           if (isGraded(cur.exercise)) s = submit(s, correctAnswerFor(cur.exercise, c), c).state;
           s = advance(s);
         }
-        expect(finishSession(s, lesson).checkpoint, `${unit.id} (${g})`).toEqual({ score: 1, passed: true, assessed: true, missedItems: [] });
+        const lines = lesson.exercises.flatMap((e) => (e.kind === 'dialogue' ? e.lines : [])).filter((l) => l.speaker === 'user' && l.userTask);
+        const sayLines = lines.filter((l) => l.userTask === 'say').length;
+        expect(finishSession(s, lesson).checkpoint, `${unit.id} (${g})`).toEqual({
+          score: 1,
+          passed: true,
+          assessed: true,
+          missedItems: [],
+          assessedLines: lines.length,
+          fromMemory: sayLines,
+        });
         const failed = submit(createSession(lesson, open), { kind: 'dont_know' }, c).state;
         const cp = finishSession(failed, lesson).checkpoint!;
         expect(cp.passed, unit.id).toBe(false);
