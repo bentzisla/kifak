@@ -167,9 +167,9 @@ checkpoint:
     userTask: tile_build
     hintHe: "{הודה|הודי} ו{שאל|שאלי} אם יש פגישה מחר"
     distractors:
-    - اذهب
-    - طبيب
-    - سعيد
+    - اليوم
+    - صيدلية
+    - دكتور
   - speaker: abu_samir
     text:
       ar: آه. الساعة خمسة المسا.

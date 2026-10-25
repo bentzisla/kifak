@@ -145,6 +145,8 @@ items:
       heTranslit: אִסְמוֹ
     he:
       - שמו
+    acceptedVariants:
+      - اسمه
     pos: noun
     audio: []
     introducedIn: u07.l2

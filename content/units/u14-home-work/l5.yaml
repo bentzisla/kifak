@@ -163,6 +163,11 @@ exercises:
   target:
     ar: بشتغل في شركة في حيفا
     heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא
+  alsoAccept:
+  - ar: بشتغل بشركة بحيفا
+    heTranslit: בַּשְתְע'ֵל בִּשִׁרְכֶּה בְּחֵיפַא
+  - ar: بشتغل في شركة بحيفا
+    heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה בְּחֵיפַא
 - kind: tile_build
   promptHe: אני רוצה ללכת הביתה אחרי ההפסקה.
   answer:
@@ -203,4 +208,7 @@ exercises:
   promptHe: אני רוצה ללכת הביתה עכשיו
   target:
     ar: بدّي أروّح هلّق.
+    heTranslit: בִּדִּי אַרַוֵּח הַלַּא.
+  alsoAccept:
+  - ar: بدّي أروّح هلأ.
     heTranslit: בִּדִּי אַרַוֵּח הַלַּא.

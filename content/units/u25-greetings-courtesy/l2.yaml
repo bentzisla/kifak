@@ -122,6 +122,9 @@ exercises:
   target:
     ar: سفرة دايمة!
     heTranslit: סֻפְרַה דַאיְמֶה!
+  alsoAccept:
+  - ar: يسلمو إيديك!
+    heTranslit: יִסְלַמוּ אִידֵיכּ!
 - kind: say_he_to_ar
   promptHe: אני אשתה קפה מחר.
   target:

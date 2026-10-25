@@ -140,6 +140,8 @@ exercises:
     expected:
       - ar: أخوي كبير. اسمو داني
         heTranslit: אַח'וּי כְּבִיר. אִסְמוֹ דַּאנִי
+      - ar: أخوي كبير. اسمه داني
+        heTranslit: אַח'וּי כְּבִיר. אִסְמוֹ דַּאנִי
     promptHe: "שואלים מה שם אחיך. {ענה|עני}: אחי גדול, שמו דני."
   - kind: speak_respond
     questionAudio:

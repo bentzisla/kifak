@@ -99,6 +99,9 @@ exercises:
   answer:
     ar: هلّق عم بشتغل
     heTranslit: הַלַּא עַם בַּשְתְע'ֵל
+  alsoAccept:
+  - ar: عم بشتغل هلّق
+    heTranslit: עַם בַּשְתְע'ֵל הַלַּא
   distractors:
   - منكتب
   - بيكتب
@@ -118,8 +121,21 @@ exercises:
   target:
     ar: بسمع أغاني
     heTranslit: בִּסְמַע אַע'ַאנִי
-- kind: speak
-  promptHe: "{אמור|אמרי}: הוא כותב"
-  target:
-    ar: هو بيكتب
-    heTranslit: הֻוֶּה בִּיכְּתֻבּ
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: أنا
+      heTranslit: אַנַא
+    he: אני
+  - ar:
+      ar: هو
+      heTranslit: הֻוֶּה
+    he: הוא
+  - ar:
+      ar: هي
+      heTranslit: הִיֶּה
+    he: היא
+  - ar:
+      ar: إحنا
+      heTranslit: אִחְנַא
+    he: אנחנו

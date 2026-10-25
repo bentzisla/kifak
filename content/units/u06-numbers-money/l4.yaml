@@ -89,6 +89,15 @@ exercises:
       - יש לי ארבעה עשר שקלים
       - הקפה שלושה עשר שקלים
     answer: 1
+  - kind: listen_select
+    prompt: w.khamsta3sh
+    options:
+      - שלושה עשר (13)
+      - שישה עשר (16)
+      - חמישה עשר (15)
+      - חמישה (5)
+    answer: 2
+    explainHe: "{ar:خمسطعش} = חמישה עשר (15). {ar:خمسة} ועוד {ar:ـطعش} בסוף."
   - kind: say_he_to_ar
     promptHe: יש לי כסף
     target:

@@ -319,10 +319,14 @@ items:
     heTranslit: ג'ַוַּאל
   he:
   - נייד (בגדה)
+  # Audit CB-21 (2026-10-25): in Israel تلفون and موبايل are the everyday words (native 2026-10-03); accepted for جوّال.
+  acceptedVariants:
+  - تلفون
+  - موبايل
   hearAlso:
   - ar: موبايل
     heTranslit: מוֹבַּאיְל
-    region: בארץ ביום-יום, יחד עם تلفון
+    region: בארץ ביום-יום, יחד עם {ar:تلفون}
   - ar: خلوي
     heTranslit: חַ'לַוִי
     region: נשמע, פחות מ-تلفون

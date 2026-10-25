@@ -92,16 +92,25 @@ exercises:
   target:
     ar: بحكيك بعدين.
     heTranslit: בַּחְכִּיכּ בַּעְדֵין.
-- kind: speak
-  promptHe: "{בקש|בקשי} מכרים: תשלח לי את התמונה."
-  target:
-    ar: ابعتلي الصورة.
-    heTranslit: אִבְּעַתְלִי אִצּוּרַה.
+- kind: listen_select
+  prompt: w.sawt
+  options:
+  - תמונה
+  - קול
+  - כתובת
+  - רעש
+  answer: 1
+  explainHe: "{ar:صوت} = קול. רעש: {ar:دوشة}."
 - kind: say_he_to_ar
   promptHe: יש לה נייד
   target:
     ar: عندها جوّال
     heTranslit: עִנְדְהַא ג'ַוַּאל
+  alsoAccept:
+  - ar: عندها تلفون
+    heTranslit: עִנְדְהַא תִלִפוֹן
+  - ar: عندها موبايل
+    heTranslit: עִנְדְהַא מוֹבַּאיְל
 - kind: speak_respond
   questionAudio:
     ar: الخطّ مشغول.

@@ -80,6 +80,28 @@ exercises:
       - "7"
     answer: 0
     explainHe: "ثمانية נכתבת עם ث אבל נהגית עם ת: תְמַאנֶה."
+  - kind: match_pairs
+    pairs:
+      - ar:
+          ar: ستّة
+          heTranslit: סִתֶּה
+        he: שש (6)
+      - ar:
+          ar: سبعة
+          heTranslit: סַבְעַה
+        he: שבע (7)
+      - ar:
+          ar: ثمانية
+          heTranslit: תְמַאנֶה
+        he: שמונה (8)
+      - ar:
+          ar: تسعة
+          heTranslit: תִסְעַה
+        he: תשע (9)
+      - ar:
+          ar: عشرة
+          heTranslit: עַשְׁרַה
+        he: עשר (10)
   - kind: say_he_to_ar
     promptHe: אני רוצה קפה
     target:

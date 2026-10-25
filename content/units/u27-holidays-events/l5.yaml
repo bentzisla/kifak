@@ -182,6 +182,9 @@ exercises:
       heTranslit: בִּדַּכּ אִשִי?
     userTask: say
     hintHe: 'אתה צריך משהו?'
+    alsoAccept:
+    - ar: بدّك شي؟
+      heTranslit: בִּדַּכּ שִי?
   - speaker: karim
     text:
       ar: لأ، شكرا. يلّا، مع السلامة.

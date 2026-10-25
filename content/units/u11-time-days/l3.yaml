@@ -98,6 +98,9 @@ exercises:
   target:
     ar: إيمتى؟ هلّق!
     heTranslit: אֵימְתַא? הַלַּא!
+  alsoAccept:
+  - ar: إيمتى؟ هلأ!
+    heTranslit: אֵימְתַא? הַלַּא!
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: יום שלישי"
   target:

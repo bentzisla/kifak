@@ -43,6 +43,7 @@ newItems:
 - w.bosta
 - w.maktabe
 - c.bin_nuss
+# TODO(native): audit CA-05 (2026-10-25): is قريب!/بعيد used invariably ("nearby") for a feminine place (الصيدلية قريب!), or only قريبة/بعيدة? The tip now says قريبة/بعيدة are also said of a feminine place; the u05 dialogue and checkpoint keep قريب! (audio).
 grammarTip:
   titleHe: מילות מקום
   bodyHe: |-
@@ -50,7 +51,7 @@ grammarTip:
     - {ar:هناك} = שם
     - {ar:قريب} = קרוב
     - {ar:بعيد} = רחוק
-    אין כאן הטיות: אותה מילה לגבר, לאישה ולכל מקום.
+    {ar:هون} ו-{ar:هناك} לא משתנות. על מקום בלשון נקבה אומרים גם {ar:قريبة} / {ar:بعيدة}.
     שואלים {ar:وين} + שם, והמילה נאמרת אחרי השם: {ar:البنك هناك}.
   examples:
   - ar: وين البنك؟

@@ -104,6 +104,9 @@ exercises:
   answer:
     ar: بدّي أروّح هلّق.
     heTranslit: בִּדִּי אַרַוֵּח הַלַּא.
+  alsoAccept:
+  - ar: هلّق بدّي أروّح.
+    heTranslit: הַלַּא בִּדִּי אַרַוֵּח.
   distractors:
   - اجتماع
   - مفتاح
@@ -141,6 +144,9 @@ exercises:
   target:
     ar: عندي موعد يوم الخميس
     heTranslit: עִנְדִי מַוְעֵד יוֹם אִלְח'ַמִיס
+  alsoAccept:
+  - ar: عندي اجتماع يوم الخميس
+    heTranslit: עִנְדִי אִגְ'תִמַאע יוֹם אִלְח'ַמִיס
 - kind: listen_select
   prompt: w.risale
   options:

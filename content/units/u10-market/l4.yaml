@@ -94,11 +94,15 @@ exercises:
   - فلفل
   - لبنة
   - كيس
-- kind: speak
-  promptHe: "{אמור|אמרי} לסמירה: חכי קצת"
-  target:
-    ar: استنّي شوي.
-    heTranslit: אִסְתַנִּי שְוַיּ.
+- kind: listen_select
+  prompt: w.tani
+  options:
+  - עוד
+  - אחר
+  - אחד
+  - גם
+  answer: 1
+  explainHe: '{ar:ثاني} = אחר (וגם "שני"). "עוד אחד" אומרים {ar:كمان واحد}.'
 - kind: say_he_to_ar
   promptHe: אני {אוהב|אוהבת} לחם עם שמן
   target:

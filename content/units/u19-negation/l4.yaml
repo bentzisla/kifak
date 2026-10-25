@@ -105,9 +105,15 @@ exercises:
   - أكلت
   - رحت
   - إجا
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: עוד לא אכלתי."
-  target: *a1
+- kind: listen_select
+  prompt: c.lissa_ma_ruht
+  options:
+  - עוד לא אכלתי
+  - הלכתי
+  - עוד לא הלכתי
+  - לא הלכתי
+  answer: 2
+  explainHe: '{ar:لسّا ما رحت} = עוד לא הלכתי. בלי {ar:لسّا}, {ar:ما رحت} פירושו פשוט "לא הלכתי".'
 - kind: speak_respond
   questionAudio:
     ar: أكلت؟ / أكلتي؟

@@ -101,13 +101,24 @@ exercises:
   target:
     ar: جودي راحت على حيفا
     heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא
-- kind: type_translit
-  prompt:
-    ar: جيت
-    heTranslit: גִ'ית
-  answers:
-  - גִ'ית
-  - ג'ית
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: جيت
+      heTranslit: גִ'ית
+    he: באתי
+  - ar:
+      ar: جيتي
+      heTranslit: גִ'יתִי
+    he: באת (לאישה)
+  - ar:
+      ar: جينا
+      heTranslit: גִ'ינַא
+    he: באנו
+  - ar:
+      ar: إجوا
+      heTranslit: אִג'וּ
+    he: הם באו
 - kind: what_would_you_say
   situationHe: סמירה שואלת מי בא. כרים בא מהעבודה. מה {תגיד|תגידי}?
   options:

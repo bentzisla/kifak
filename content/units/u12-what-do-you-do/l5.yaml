@@ -44,6 +44,11 @@ exercises:
       heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא.
     userTask: say
     hintHe: '{אני עובד|אני עובדת} בחברה בחיפה.'
+    alsoAccept:
+    - ar: بشتغل بشركة بحيفا.
+      heTranslit: בַּשְתְע'ֵל בִּשִׁרְכֶּה בְּחֵיפַא.
+    - ar: بشتغل في شركة بحيفا.
+      heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה בְּחֵיפַא.
   - speaker: karim
     text:
       ar: بتحكي عربيّ؟
@@ -101,6 +106,9 @@ exercises:
   answer:
     ar: في كمبيوتر هون
     heTranslit: פִי כּוֹמְפְּיוּטֶר הוֹן
+  alsoAccept:
+  - ar: هون في كمبيوتر
+    heTranslit: הוֹן פִי כּוֹמְפְּיוּטֶר
   distractors:
   - زبون
   - إيميل
@@ -160,6 +168,15 @@ exercises:
   - ar: ما بعرف
     heTranslit: מַא בַּעְרֵף
   answer: 0
+- kind: listen_select
+  prompt: w.zabun
+  options:
+  - מתכנת
+  - לקוח
+  - מנהל
+  - חבר
+  answer: 1
+  explainHe: "{ar:زبون} = לקוח (בחנות או בעבודה)."
 - kind: say_he_to_ar
   promptHe: אני {מדבר|מדברת} קצת ערבית
   target:

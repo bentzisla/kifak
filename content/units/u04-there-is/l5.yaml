@@ -114,6 +114,9 @@ exercises:
   answer:
     ar: عندَك شاحن يا كريم؟
     heTranslit: עִנְדַכּ שַאחֶן יַא כַּרִים?
+  alsoAccept:
+  - ar: يا كريم، عندَك شاحن؟
+    heTranslit: יַא כַּרִים, עִנְדַכּ שַאחֶן?
   distractors:
   - في
   - جوّال

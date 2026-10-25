@@ -72,6 +72,9 @@ exercises:
     ar: السلام عليكم يا أبو سمير
     heTranslit: אִסַּלַאמוּ עַלֵיכֻּם יַא אַבּוּ סַמִיר
     translitOverride: true
+  alsoAccept:
+  - ar: يا أبو سمير، السلام عليكم
+    heTranslit: יַא אַבּוּ סַמִיר, אִסַּלַאמוּ עַלֵיכֻּם
   distractors:
   - مرحبا
   - صباح

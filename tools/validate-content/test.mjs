@@ -940,5 +940,28 @@ check('catchUp with items is an error', hasErr(levelVocab([{ level: 'A1', ar: '�
 check('catchUp with late or belongs is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', belongs: 'u01' }]), /late and belongs are for plan only/));
 check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 words/));
 
+console.log('audit 2026-10-25: MSA in checkpoint tiles and select options; new items never graded (CX-05)');
+const cpTileMsa = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => {
+  d.checkpoint = { promptHe: 'שיחה', rubricHe: ['א'], turns: [{ speaker: 'user', userTask: 'tile_build', text: SALAM, distractors: ['ماذا'] }] };
+}));
+check('MSA in a checkpoint tile distractor is an error', hasErr(cpTileMsa, /MSA blocklist hit: "ماذا"/), JSON.stringify(cpTileMsa.json.errors.slice(0, 3)));
+const listenOptMsa = mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'listen_select').options[1] = 'ماذا'; }));
+check('MSA in a listen_select option is an error', hasErr(listenOptMsa, /MSA blocklist hit: "ماذا"/), JSON.stringify(listenOptMsa.json.errors.slice(0, 3)));
+const NEVER_GRADED = /newItem w\.shu is never used by a graded exercise/;
+/** w.shu (شو) as a new item of l2 with its intro card, plus `extra(l2)`. */
+const shuNew = (extra) => mutated((edit) => {
+  edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.shu').introducedIn = 'u01.l2'; });
+  edit('units/u01-test/unit.yaml', (d) => { d.newItems.push('w.shu'); });
+  edit(L2, (d) => { d.newItems.push('w.shu'); d.exercises.splice(1, 0, { kind: 'intro_card', item: 'w.shu' }); extra(d); });
+});
+const shuDistractorOnly = shuNew((d) => { d.exercises.find((e) => e.kind === 'tile_build').distractors.push('شو'); });
+check('a new item seen only on its intro card and as a tile distractor is a warning', shuDistractorOnly.json.warnings.some((w) => NEVER_GRADED.test(w.message)), JSON.stringify(shuDistractorOnly.json.warnings.map((w) => w.message).slice(0, 5)));
+check('the never-graded rule is only a warning', !hasErr(shuDistractorOnly, NEVER_GRADED));
+const shuListened = shuNew((d) => { d.exercises.find((e) => e.kind === 'listen_select').prompt = 'w.shu'; });
+check('a listen_select whose prompt is the item counts as graded', !shuListened.json.warnings.some((w) => NEVER_GRADED.test(w.message)));
+const shuInPairs = shuNew((d) => { d.exercises.find((e) => e.kind === 'match_pairs').pairs.push({ ar: { ar: 'شو', heTranslit: 'שו' }, he: 'what' }); });
+check('a match pair with the item counts as graded', !shuInPairs.json.warnings.some((w) => NEVER_GRADED.test(w.message)));
+check('the valid fixture has no never-graded warning', !v.json.warnings.some((w) => /is never used by a graded exercise/.test(w.message)));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

@@ -58,6 +58,9 @@ exercises:
     answer:
       ar: شو اسم أخوك يا كريم؟
       heTranslit: שוּ אִסְם אַח'וּכּ יַא כַּרִים?
+    alsoAccept:
+    - ar: يا كريم، شو اسم أخوك؟
+      heTranslit: יַא כַּרִים, שוּ אִסְם אַח'וּכּ?
     distractors:
       - اسمو
       - أخوي

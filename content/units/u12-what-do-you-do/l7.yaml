@@ -56,6 +56,9 @@ exercises:
   answer:
     ar: عندي امتحان بكرا
     heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
+  alsoAccept:
+  - ar: بكرا عندي امتحان
+    heTranslit: בֻּכְּרַא עִנְדִי אִמְתִחַאן
   distractors:
   - جامعة
   - شغل

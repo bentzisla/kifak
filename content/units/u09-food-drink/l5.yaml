@@ -105,6 +105,9 @@ exercises:
     text:
       ar: بدّي أشرب مي، لو سمحت.
       heTranslit: בִּדִּי אַשְרַבּ מַיּ, לַו סַמַחְתּ.
+    alsoAccept:
+    - ar: بدّي أشرب مي، من فضلك.
+      heTranslit: בִּדִּי אַשְרַבּ מַיּ, מִן פַצְ'לַכּ.
   - speaker: abu_samir
     text:
       ar: تمام! تفضّل، صحّتين! / تمام! تفضّلي، صحّتين!
@@ -185,11 +188,32 @@ exercises:
   - غدا
   - عشا
   - سلطة
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: فطور
+      heTranslit: פְטוּר
+    he: ארוחת בוקר
+  - ar:
+      ar: غدا
+      heTranslit: ע'ַדַא
+    he: ארוחת צהריים
+  - ar:
+      ar: عشا
+      heTranslit: עַשַא
+    he: ארוחת ערב
+  - ar:
+      ar: الحساب لو سمحت
+      heTranslit: אִלְחִסַאב, לַו סַמַחְתּ
+    he: החשבון, בבקשה
 - kind: say_he_to_ar
   promptHe: בבקשה, יש שולחן?
   target:
     ar: لو سمحت، في طاولة؟
     heTranslit: לַו סַמַחְתּ, פִי טַאוְלֶה?
+  alsoAccept:
+  - ar: من فضلك، في طاولة؟
+    heTranslit: מִן פַצְ'לַכּ, פִי טַאוְלֶה?
 - kind: listen_select
   prompt:
     ar: بدّي أطلب سلطة بلا بصل

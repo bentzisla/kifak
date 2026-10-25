@@ -107,9 +107,15 @@ exercises:
   answersTranslit:
   - כֻּנַּא סַוַא
   - אִחְנַא כֻּנַּא סַוַא
-- kind: speak
-  target: *a1
-  promptHe: "{אמור|אמרי} בקול: האנשים היו חרוצים."
+- kind: listen_select
+  prompt: w.hmaar
+  options:
+  - באר
+  - כפר
+  - חמור
+  - אנשים
+  answer: 2
+  explainHe: "{ar:حمار} = חמור (כמו בעברית)."
 - kind: listen_type
   audio:
     ar: القرية كانت زغيرة.

@@ -108,6 +108,9 @@ exercises:
   answer:
     ar: وأنا كمان من عكّا
     heTranslit: וּאַנַא כַּמַאן מִן עַכַּא
+  alsoAccept:
+  - ar: وأنا من عكّا كمان
+    heTranslit: וּאַנַא מִן עַכַּא כַּמַאן
   distractors:
   - يافا
   - طالب

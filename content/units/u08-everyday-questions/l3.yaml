@@ -52,6 +52,9 @@ exercises:
   answer:
     ar: إيمتى بدِّك قهوة يا سميرة؟
     heTranslit: אֵימְתַא בִּדִּכּ אַהְוֶה יַא סַמִירַה?
+  alsoAccept:
+  - ar: يا سميرة، إيمتى بدِّك قهوة؟
+    heTranslit: יַא סַמִירַה, אֵימְתַא בִּדִּכּ אַהְוֶה?
   distractors:
   - شو
   - هلّق
@@ -62,16 +65,22 @@ exercises:
   answer:
     ar: بدّي قهوة هلّق
     heTranslit: בִּדִּי אַהְוֶה הַלַּא
+  alsoAccept:
+  - ar: هلّق بدّي قهوة
+    heTranslit: הַלַּא בִּדִּי אַהְוֶה
   distractors:
   - إيمتى
   - كمان
   - هيك
-  explainHe: 'هلّق ("עכשיו") בא בסוף המשפט, כמו "עכשיו" בעברית.'
+  explainHe: 'هلّق ("עכשיו") בא בדרך כלל בסוף המשפט, כמו "עכשיו" בעברית. אפשר גם בהתחלה: {ar:هلّق بدّي قهوة}.'
 - kind: tile_build
   promptHe: עם מי, סמירה?
   answer:
     ar: مع مين يا سميرة؟
     heTranslit: מַע מִין יַא סַמִירַה?
+  alsoAccept:
+  - ar: يا سميرة، مع مين؟
+    heTranslit: יַא סַמִירַה, מַע מִין?
   distractors:
   - شو
   - إيمتى
@@ -80,6 +89,9 @@ exercises:
   promptHe: אני רוצה קפה עכשיו
   target:
     ar: بدّي قهوة هلّق
+    heTranslit: בִּדִּי אַהְוֶה הַלַּא
+  alsoAccept:
+  - ar: بدّي قهوة هلأ
     heTranslit: בִּדִּי אַהְוֶה הַלַּא
 - kind: tile_build
   promptHe: מתי? עכשיו!
@@ -138,5 +150,9 @@ exercises:
   - ar: بدّي قهوة هلّق
     heTranslit: בִּדִּי אַהְוֶה הַלַּא
   - ar: هلّق
+    heTranslit: הַלַּא
+  - ar: بدّي قهوة هلأ
+    heTranslit: בִּדִּי אַהְוֶה הַלַּא
+  - ar: هلأ
     heTranslit: הַלַּא
   promptHe: אבו סמיר שואל מתי {אתה|את} רוצה קפה. {ענה|עני} שעכשיו.

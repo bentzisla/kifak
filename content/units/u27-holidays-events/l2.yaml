@@ -107,6 +107,9 @@ exercises:
   answer:
     ar: زميلي صايم اليوم.
     heTranslit: זַמִילִי צַאיֵם אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم زميلي صايم.
+    heTranslit: אִלְיוֹם זַמִילִי צַאיֵם.
   distractors:
   - رح
   - عندي

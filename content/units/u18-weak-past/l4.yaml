@@ -106,11 +106,15 @@ exercises:
   - عبراني
   - قلت
   - شفت
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני אמרתי: בסדר."
-  target:
-    ar: "أنا قلت: منيح"
-    heTranslit: "אַנַא אֻלְת: מְנִיח"
+- kind: listen_select
+  prompt: c.aalu
+  options:
+  - אנחנו אמרנו
+  - הוא אמר
+  - הם אמרו
+  - היא אמרה
+  answer: 2
+  explainHe: '{ar:قالوا} = הם אמרו. הסיומת {ar:ـوا} בסוף פועל בעבר היא "הם".'
 - kind: say_he_to_ar
   promptHe: אני ראיתי את השוק
   target:

@@ -78,6 +78,9 @@ exercises:
   answer:
     ar: كريم ما بيشتغل اليوم.
     heTranslit: כַּרִים מַא בִּישְׁתְעֵ'ל אִלְיוֹם.
+  alsoAccept:
+  - ar: اليوم كريم ما بيشتغل.
+    heTranslit: אִלְיוֹם כַּרִים מַא בִּישְׁתְעֵ'ל.
   distractors:
   - منشتغل
   - بحكي
@@ -99,13 +102,24 @@ exercises:
   target:
     ar: أنا ما بشتغل اليوم.
     heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
-- kind: type_translit
-  prompt:
-    ar: ما بحكي
-    heTranslit: מַא בַּחְכִּי
-  answers:
-  - מַא בַּחְכִּי
-  - מא בחכי
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ما بروح
+      heTranslit: מַא בְּרוּח
+    he: אני לא {הולך|הולכת}
+  - ar:
+      ar: ما بتحكي
+      heTranslit: מַא בְּתִחְכִּי
+    he: אתה לא מדבר
+  - ar:
+      ar: ما بحكي
+      heTranslit: מַא בַּחְכִּי
+    he: אני לא {מדבר|מדברת}
+  - ar:
+      ar: ما منشتغل
+      heTranslit: מַא מְנִשְׁתְעֵ'ל
+    he: אנחנו לא עובדים
 - kind: what_would_you_say
   situationHe: מדברים על כרים. {אמור|אמרי} שהוא לא עובד היום.
   options:
