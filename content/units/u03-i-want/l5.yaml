@@ -50,7 +50,7 @@ exercises:
   - הרבה
   answer: 0
 - kind: what_would_you_say
-  situationHe: 'אבו סמיר שואל "شو بدّك؟" ו{אתה|את} רוצה קפה.'
+  situationHe: 'אבו סמיר שואל "{ar:شو بدّك؟}" ו{אתה|את} רוצה קפה.'
   options:
   - ar: بدّي قهوة، لو سمحت
     heTranslit: בִּדִּי אַהְוֶה, לַו סַמַחְתּ
@@ -64,7 +64,7 @@ exercises:
   answer: 0
 - kind: what_would_you_say
   situationHe: 'מציעים לך סוכר ו{אתה|את} לא רוצה.'
-  explainHe: 'لأ، شكرا הוא סירוב מנומס. العفو היא תשובה ל"תודה", לא סירוב.'
+  explainHe: '{ar:لأ، شكرا} הוא סירוב מנומס. {ar:العفو} היא תשובה ל"תודה", לא סירוב.'
   options:
   - ar: العفو
     heTranslit: אִלְעַפוּ
@@ -105,7 +105,7 @@ exercises:
   - شكرا
 - kind: tile_build
   promptHe: לא, תודה. אני לא רוצה כלום
-  explainHe: 'ما بدّي شي = "אני לא רוצה כלום". {שים|שימי} לב ל-ما לפני بدّي.'
+  explainHe: '{ar:ما بدّي شي} = "אני לא רוצה כלום". {שים|שימי} לב ל-{ar:ما} לפני {ar:بدّي}.'
   answer:
     ar: لأ، شكرا. ما بدّي شي
     heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי שִי
@@ -199,7 +199,7 @@ exercises:
   - ar: يسلمو
     arVocalized: يِسْلَمو
     heTranslit: יִסְלַמוּ
-  promptHe: 'מגישים לך קפה: "تفضّل". {ענה|עני}.'
+  promptHe: 'מגישים לך קפה: "{ar:تفضّل}". {ענה|עני}.'
 - kind: dialogue
   lines:
   - speaker: abu_samir

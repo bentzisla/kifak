@@ -25,7 +25,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كل عام وأنتم بخير
-    note: כך כותבים בכרטיס ברכה; בדיבור وإنتو
+    note: כך כותבים בכרטיס ברכה; בדיבור {ar:وإنتو}
   hearAlso:
   - ar: كلّ سنة وإنتو سالمين
     heTranslit: כֻּלּ סִנֶה וּאִנְתוּ סַאלְמִין
@@ -47,7 +47,7 @@ items:
   pos: pron
   msaContrast:
     ar: أنتم
-    note: ספרותי; בדיבור إنتو
+    note: ספרותי; בדיבור {ar:إنتو}
   audio: []
   introducedIn: u27.l1
   tags:
@@ -532,7 +532,7 @@ items:
   pos: noun
   msaContrast:
     ar: عزاء
-    note: כתיב ספרותי; בדיבור عزا
+    note: כתיב ספרותי; בדיבור {ar:عزا}
   audio: []
   introducedIn: u27.l5
   tags:

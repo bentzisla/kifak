@@ -33,7 +33,7 @@ exercises:
     heTranslit: וּאִנְתִ?
 - kind: fill_gap
   meaningHe: מה שלומך, אבו סמיר?
-  explainHe: "פונים לגבר ב־ـَك: {ar:كيفَك}. ו{ar:أبو سمير} בא אחרי {ar:يا}."
+  explainHe: "פונים לגבר ב־{ar:ـَك}: {ar:كيفَك}. ו{ar:أبو سمير} בא אחרי {ar:يا}."
   sentence:
     ar: كيفَك يا أبو سمير؟
     heTranslit: כִּיפַכּ יַא אַבּוּ סַמִיר?
@@ -44,7 +44,7 @@ exercises:
   answer: 0
 - kind: fill_gap
   meaningHe: מה שלומך, סמירה?
-  explainHe: "פונים לאישה ב־ـِك: {ar:كيفِك}. סמירה אישה."
+  explainHe: "פונים לאישה ב־{ar:ـِك}: {ar:كيفِك}. סמירה אישה."
   sentence:
     ar: كيفِك يا سميرة؟
     heTranslit: כִּיפִכּ יַא סַמִירַה?
@@ -55,7 +55,7 @@ exercises:
   answer: 1
 - kind: fill_gap
   meaningHe: טוב, ברוך השם. ואת, ג'ודי?
-  explainHe: "جودي היא אישה, לכן {ar:وإنتِ} עם ـِ. השם בא אחרי {ar:يا}."
+  explainHe: "{ar:جودي} היא אישה, לכן {ar:وإنتِ} עם {ar:ـِ}. השם בא אחרי {ar:يا}."
   sentence:
     ar: منيح، الحمد لله، وإنتِ يا جودي؟
     heTranslit: מְנִיח, אִלְחַמְדִלְלַה, וּאִנְתִ יַא ג'וּדִי?

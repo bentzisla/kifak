@@ -99,7 +99,7 @@ items:
     pos: adv
     msaContrast:
       ar: بكم
-      note: "{ar:بكم} לשאלת מחיר בכתב; בדיבור قدّيش ({ar:كم} רק לספירה: כמה כיסאות)"
+      note: "{ar:بكم} לשאלת מחיר בכתב; בדיבור {ar:قدّيش} ({ar:كم} רק לספירה: כמה כיסאות)"
     hearAlso:
       - ar: كدّيش
         heTranslit: כַּדֵּיש
@@ -300,7 +300,7 @@ items:
     pos: noun
     msaContrast:
       ar: نصف
-      note: "{ar:نصف} ספרותי; בדיבור نص"
+      note: "{ar:نصف} ספרותי; בדיבור {ar:نص}"
     introducedIn: u06.l3
     audio: []
     tags:
@@ -317,7 +317,7 @@ items:
     pos: noun
     msaContrast:
       ar: مئة
-      note: "{ar:مئة} נכתב עם همزة; בדיבור مية"
+      note: "{ar:مئة} נכתב עם {ar:همزة}; בדיבור {ar:مية}"
     introducedIn: u06.l3
     audio: []
     tags:
@@ -459,7 +459,7 @@ items:
       ar: خمسة شيكل
       heTranslit: ח'ַמְסֶה שֵיכֶּל
     he:
-      - 'אחרי מספר, מטבע ביחיד: خمسة شيكل (לא "שקלים")'
+      - 'אחרי מספר, מטבע ביחיד: {ar:خمسة شيكل} (לא "שקלים")'
     introducedIn: u06.l4
     audio: []
     tags:
@@ -507,7 +507,7 @@ items:
     pos: phrase
     msaContrast:
       ar: ليس غاليا
-      note: "{ar:ليس} ספרותי; בדיבור مش"
+      note: "{ar:ليس} ספרותי; בדיבור {ar:مش}"
     introducedIn: u06.l5
     audio: []
     tags:
@@ -559,7 +559,7 @@ items:
     pos: noun
     msaContrast:
       ar: مئتان
-      note: "{ar:مئتان} בכתב; בדיבור ميتين"
+      note: "{ar:مئتان} בכתב; בדיבור {ar:ميتين}"
     introducedIn: u06.l6
     audio: []
     tags:
@@ -581,7 +581,7 @@ items:
       - ثلاثمية
     msaContrast:
       ar: ثلاثمائة
-      note: "{ar:ثلاثمائة} בכתב; בדיבור ثلثمية"
+      note: "{ar:ثلاثمائة} בכתב; בדיבור {ar:ثلثمية}"
     introducedIn: u06.l6
     audio: []
     tags:
@@ -708,7 +708,7 @@ items:
     pos: noun
     msaContrast:
       ar: ألفان
-      note: "{ar:ألفان} בכתב; בדיבור ألفين"
+      note: "{ar:ألفان} בכתב; בדיבור {ar:ألفين}"
     introducedIn: u06.l7
     audio: []
     tags:

@@ -10,7 +10,7 @@ items:
   pos: noun
   msaContrast:
     ar: ساعة
-    note: אותו כתיב, הגייה MSA sāʕah עם ة=ah
+    note: אותו כתיב, הגייה MSA sāʕah עם {ar:ة}=ah
   audio: []
   introducedIn: u11.l1
   tags:
@@ -29,7 +29,7 @@ items:
   - الساعة قدّيش؟
   msaContrast:
     ar: كم الساعة؟
-    note: كم מספר הלימוד; كام מצרית — אסורה כתשובה נדרשת
+    note: "{ar:كم} מספר הלימוד; {ar:كام} מצרית — אסורה כתשובה נדרשת"
   hearAlso:
   - ar: الساعة قدّيش؟
     heTranslit: אִסַּאעַה אַדֵּיש?
@@ -129,7 +129,7 @@ items:
   pos: noun
   msaContrast:
     ar: هذا اليوم
-    note: בדיבור اليوم
+    note: בדיבור {ar:اليوم}
   audio: []
   introducedIn: u11.l2
   tags:
@@ -148,7 +148,7 @@ items:
   - بكرة
   msaContrast:
     ar: غداً
-    note: תנוויין אסור; ו-غدا כבר = ארוחת צהריים (U09)
+    note: תנוויין אסור; ו-{ar:غدا} כבר = ארוחת צהריים (U09)
   hearAlso:
   - ar: بكرة
     heTranslit: בֻּכְּרַה
@@ -169,7 +169,7 @@ items:
   pos: adv
   msaContrast:
     ar: البارحة
-    note: البارحة/أمس ספרותיים; امبارح מצרי
+    note: "{ar:البارحة}/{ar:أمس} ספרותיים; {ar:امبارح} מצרי"
   hearAlso:
   - ar: امبارح
     heTranslit: אִמְבַּארֵח
@@ -209,7 +209,7 @@ items:
   pos: noun
   msaContrast:
     ar: المساء
-    note: הכתיב הספרותי עם ء
+    note: הכתיב הספרותי עם {ar:ء}
   audio: []
   introducedIn: u11.l2
   tags:
@@ -329,7 +329,7 @@ items:
   pos: noun
   msaContrast:
     ar: الثلاثاء
-    note: ספרותי; בדיבור الثلاثا, בלי ء בסוף
+    note: ספרותי; בדיבור {ar:الثلاثا}, בלי {ar:ء} בסוף
   acceptedVariants:
   - التلات
   hearAlso:
@@ -355,7 +355,7 @@ items:
   pos: noun
   msaContrast:
     ar: الأربعاء
-    note: ספרותי; בדיבור الأربعا, בלי ء בסוף
+    note: ספרותי; בדיבור {ar:الأربعا}, בלי {ar:ء} בסוף
   acceptedVariants:
   - الأربع
   hearAlso:
@@ -468,7 +468,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف آتي
-    note: سوف/سـ בבלוק-ליסט; צ'אנק קפוא, לא נטיית עתיד
+    note: "{ar:سوف}/{ar:سـ} בבלוק-ליסט; צ'אנק קפוא, לא נטיית עתיד"
   hearAlso:
   - ar: راح أجي
     heTranslit: רַאח אַגִ'י

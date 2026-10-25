@@ -29,7 +29,7 @@ items:
   pos: particle
   msaContrast:
     ar: يجب
-    note: נשמע כמו ספר; אומרים لازم
+    note: נשמע כמו ספר; אומרים {ar:لازم}
   audio: []
   introducedIn: u23.l1
   tags:
@@ -141,7 +141,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أستطيع
-    note: נשמע כמו ספר; אומרים بقدر
+    note: נשמע כמו ספר; אומרים {ar:بقدر}
   hearAlso:
   - ar: بقدر
     heTranslit: בַּגְדַר
@@ -344,7 +344,7 @@ items:
   pos: adj
   msaContrast:
     ar: يُمنع
-    note: נשמע כמו שלט כתוב; בפה אומרים ممنوع
+    note: נשמע כמו שלט כתוב; בפה אומרים {ar:ممنوع}
   audio: []
   introducedIn: u23.l4
   tags:

@@ -114,7 +114,7 @@ items:
   pos: phrase
   msaContrast:
     ar: حظّ سعيد
-    note: תרגום מילולי של "בהצלחה"; אומרים بالتوفيق
+    note: תרגום מילולי של "בהצלחה"; אומרים {ar:بالتوفيق}
   audio: []
   introducedIn: u25.l1
   tags:
@@ -464,7 +464,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ليلة سعيدة
-    note: תרגום של "לילה טוב"; אומרים تصبح على خير
+    note: תרגום של "לילה טוב"; אומרים {ar:تصبح على خير}
   audio: []
   introducedIn: u25.l4
   tags:

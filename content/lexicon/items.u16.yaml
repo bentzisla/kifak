@@ -42,7 +42,7 @@ items:
   pos: noun
   msaContrast:
     ar: يد
-    note: נשמעת כמו ספר; אומרים إيد
+    note: נשמעת כמו ספר; אומרים {ar:إيد}
   audio: []
   introducedIn: u16.l1
   tags:
@@ -146,7 +146,7 @@ items:
   pos: noun
   msaContrast:
     ar: أذن
-    note: צורה מילונית; התשובה הנדרשת دان
+    note: צורה מילונית; התשובה הנדרשת {ar:دان}
   hearAlso:
   - ar: أذن
     heTranslit: אֻדְ'ן
@@ -177,7 +177,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما بك
-    note: ماذا בבלוק-ליסט; אומרים شو مالك
+    note: "{ar:ماذا} בבלוק-ליסט; אומרים {ar:شو مالك}"
   hearAlso:
   - ar: شو فيك؟
     heTranslit: שוּ פִיכּ?
@@ -301,7 +301,7 @@ items:
   pos: adj
   msaContrast:
     ar: سعيد
-    note: שמח של ספר; אומרים مبسوط
+    note: שמח של ספר; אומרים {ar:مبسوط}
   audio: []
   introducedIn: u16.l3
   tags:
@@ -325,7 +325,7 @@ items:
   pos: adj
   msaContrast:
     ar: حزين
-    note: עצוב של ספר; زعلان רחב יותר
+    note: עצוב של ספר; {ar:زعلان} רחב יותר
   audio: []
   introducedIn: u16.l3
   tags:
@@ -430,7 +430,7 @@ items:
   pos: noun
   msaContrast:
     ar: حمّى
-    note: חום בטקסט רפואי; אומרים سخونة
+    note: חום בטקסט רפואי; אומרים {ar:سخونة}
   hearAlso:
   - ar: سخنة
     heTranslit: סֻחְ'נֶה
@@ -540,7 +540,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لست
-    note: ليس בבלוק-ליסט; אומרים مش
+    note: "{ar:ليس} בבלוק-ליסט; אומרים {ar:مش}"
   audio: []
   introducedIn: u16.l4
   tags:
@@ -557,7 +557,7 @@ items:
   pos: noun
   msaContrast:
     ar: فم
-    note: פה בטקסט כתוב; אומרים تمّ
+    note: פה בטקסט כתוב; אומרים {ar:تمّ}
   hearAlso:
   - ar: فم
     heTranslit: פַם
@@ -585,7 +585,7 @@ items:
   pos: phrase
   msaContrast:
     ar: اذهب إلى الطبيب
-    note: ذهب ו-إلى מספר הלימוד; אומרים روح عند الدكتور
+    note: "{ar:ذهب} ו-{ar:إلى} מספר הלימוד; אומרים {ar:روح عند الدكتور}"
   audio: []
   introducedIn: u16.l5
   tags:
@@ -602,7 +602,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أرى الطبيب
-    note: أريد בבלוק-ליסט; אחרי بدّي ולא העבר شاف
+    note: "{ar:أريد} בבלוק-ליסט; אחרי {ar:بدّي} ולא העבר {ar:شاف}"
   audio: []
   introducedIn: u16.l5
   tags:

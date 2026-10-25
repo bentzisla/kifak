@@ -1019,5 +1019,9 @@ check('a heTranslit with ב for ب without dagesh is an error (CA-01)', hasErr(m
   d.exercises.find((e) => e.kind === 'fill_gap').sentence.heTranslit = 'מַרְחַבַא קיפַק';
 })), /ב without dagesh/));
 
+const arOutside = (text) => mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'fill_gap').explainHe = text; }));
+check('Arabic outside {ar:} in Hebrew copy is a warning (QA-07)', hasWarn(arOutside('אומרים مرحبا'), /outside \{ar:/) && arOutside('אומרים مرحبا').code === 0);
+check('...and Arabic inside {ar:} is not', !hasWarn(arOutside('אומרים {ar:مرحبا}'), /outside \{ar:/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

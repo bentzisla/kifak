@@ -56,7 +56,7 @@ items:
   pos: noun
   msaContrast:
     ar: غرفة الجلوس
-    note: שם הסלון בטקסט כתוב; בדיבור صالون
+    note: שם הסלון בטקסט כתוב; בדיבור {ar:صالون}
   hearAlso:
   - ar: قعدة
     heTranslit: אַעְדַה
@@ -205,7 +205,7 @@ items:
   pos: verb
   msaContrast:
     ar: أغلق
-    note: ציווי מספר הלימוד; אומרים سكّر
+    note: ציווי מספר הלימוד; אומרים {ar:سكّر}
   audio: []
   introducedIn: u14.l2
   tags:
@@ -244,7 +244,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لديّ
-    note: יש לי הספרותי נשאר عندي; معي הוא אצלי עכשיו
+    note: יש לי הספרותי נשאר {ar:عندي}; {ar:معي} הוא אצלי עכשיו
   audio: []
   introducedIn: u14.l3
   tags:
@@ -401,7 +401,7 @@ items:
   pos: phrase
   msaContrast:
     ar: الذي / التي
-    note: הצ׳אנק המדובר הוא اللي
+    note: הצ׳אנק המדובר הוא {ar:اللي}
   audio: []
   introducedIn: u14.l4
   tags:
@@ -418,7 +418,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أعود
-    note: אני רוצה ללכת הביתה; לא אני הולך הביתה, ולא سوف
+    note: אני רוצה ללכת הביתה; לא אני הולך הביתה, ולא {ar:سوف}
   hearAlso:
   - ar: أروح على البيت
     heTranslit: אַרוּח עַלַא אִלְבֵּית
@@ -478,7 +478,7 @@ items:
     ar: غرفة النوم · مدرسة جودي · ساعة الاجتماع · سيّارة كريم
     heTranslit: ע'ֻרְפִת אִנּוֹם · מַדְרַסִת ג'וּדִי · סַאעִת אִלְאִגְ'תִמַאע · סַיַּארִת כַּרִים
   he:
-  - "סמיכות: ة נהיית ת"
+  - "סמיכות: {ar:ة} נהיית ת"
   heExamples:
   - חדר השינה
   - "בית הספר של ג'ודי"

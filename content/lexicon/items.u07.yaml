@@ -12,7 +12,7 @@ items:
     pos: pron
     msaContrast:
       ar: هذا
-      note: "{ar:هذا} ספרותי; בדיבור: هاد"
+      note: "{ar:هذا} ספרותי; בדיבור: {ar:هاد}"
     audio: []
     introducedIn: u07.l1
     tags:
@@ -29,7 +29,7 @@ items:
     pos: pron
     msaContrast:
       ar: هذه
-      note: "{ar:هذه} ספרותי; בדיבור: هاي"
+      note: "{ar:هذه} ספרותי; בדיבור: {ar:هاي}"
     audio: []
     introducedIn: u07.l1
     tags:
@@ -208,7 +208,7 @@ items:
     pos: noun
     msaContrast:
       ar: عائلة / أسرة
-      note: "{ar:عائلة} נשמע כמו כתבה; בדיבור: عيلة"
+      note: "{ar:عائلة} נשמע כמו כתבה; בדיבור: {ar:عيلة}"
     audio: []
     introducedIn: u07.l2
     tags:
@@ -225,7 +225,7 @@ items:
     pos: noun
     msaContrast:
       ar: أولاد / أبناء
-      note: "{ar:أبناء} ספרותי; בדיבור: ولاد"
+      note: "{ar:أبناء} ספרותי; בדיבור: {ar:ولاد}"
     audio: []
     introducedIn: u07.l3
     tags:
@@ -436,7 +436,7 @@ items:
     pos: adj
     msaContrast:
       ar: صغير
-      note: "{ar:صغير} ספרותי; בדיבור: زغير"
+      note: "{ar:صغير} ספרותי; בדיבור: {ar:زغير}"
     audio: []
     introducedIn: u07.l5
     tags:
@@ -456,7 +456,7 @@ items:
     pos: pron
     msaContrast:
       ar: هؤلاء
-      note: "{ar:هؤلاء} ספרותי; בדיבור: هدول"
+      note: "{ar:هؤلاء} ספרותי; בדיבור: {ar:هدول}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -473,7 +473,7 @@ items:
     pos: pron
     msaContrast:
       ar: ذلك
-      note: "{ar:ذلك} ספרותי; בדיבור: هداك"
+      note: "{ar:ذلك} ספרותי; בדיבור: {ar:هداك}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -490,7 +490,7 @@ items:
     pos: pron
     msaContrast:
       ar: تلك
-      note: "{ar:تلك} ספרותי; בדיבור: هديك"
+      note: "{ar:تلك} ספרותי; בדיבור: {ar:هديك}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -515,7 +515,7 @@ items:
         region: בהרבה מקומות, "ההם"
     msaContrast:
       ar: أولئك
-      note: "{ar:أولئك} ספרותי; בדיבור: هدوك"
+      note: "{ar:أولئك} ספרותי; בדיבור: {ar:هدوك}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -532,7 +532,7 @@ items:
     pos: noun
     msaContrast:
       ar: رجل
-      note: "{ar:رجل} ספרותי; בדיבור: زلمة"
+      note: "{ar:رجل} ספרותי; בדיבור: {ar:زلمة}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -549,7 +549,7 @@ items:
     pos: noun
     msaContrast:
       ar: امرأة
-      note: "{ar:امرأة} ספרותי; בדיבור: مرة"
+      note: "{ar:امرأة} ספרותי; בדיבור: {ar:مرة}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -582,7 +582,7 @@ items:
     pos: noun
     msaContrast:
       ar: زوجي
-      note: "{ar:زوجي} ספרותי; בדיבור: جوزي"
+      note: "{ar:زوجي} ספרותי; בדיבור: {ar:جوزي}"
     audio: []
     introducedIn: u07.l7
     tags:
@@ -599,7 +599,7 @@ items:
     pos: noun
     msaContrast:
       ar: زوجتي
-      note: "{ar:زوجتي} ספרותי; בדיבור: مرتي"
+      note: "{ar:زوجتي} ספרותי; בדיבור: {ar:مرتي}"
     audio: []
     introducedIn: u07.l7
     tags:
@@ -617,7 +617,7 @@ items:
     pos: noun
     msaContrast:
       ar: صديقي
-      note: "{ar:صديقي} נשמע רשמי; בדיבור: صاحبي"
+      note: "{ar:صديقي} נשמע רשמי; בדיבור: {ar:صاحبي}"
     audio: []
     introducedIn: u07.l7
     tags:
@@ -670,7 +670,7 @@ items:
     pos: phrase
     msaContrast:
       ar: كم عمرك؟
-      note: "{ar:كم عمرك} בכתב; בדיבור: قدّيش عمرك؟"
+      note: "{ar:كم عمرك} בכתב; בדיבור: {ar:قدّيش عمرك؟}"
     audio: []
     introducedIn: u07.l7
     tags:

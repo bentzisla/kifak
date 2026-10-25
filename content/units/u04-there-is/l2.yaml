@@ -32,7 +32,7 @@ exercises:
 - kind: intro_card
   item: w.jawwal
 - kind: tip_card
-  titleHe: 'عندي = "אצלי"'
+  titleHe: '{ar:عندي} = "אצלי"'
   bodyHe: |-
     המילה {ar:عند} פירושה "אצל". מוסיפים לה את אותן סיומות שמכירים מ-{ar:بدّي}:
     - {ar:عندي} = "אצלי" = יש לי
@@ -55,7 +55,7 @@ exercises:
   answer: 0
 - kind: tile_build
   promptHe: יש לי זמן
-  explainHe: 'عندي ("אצלי") = יש לי. אין פועל "יש" ואין צורך באנא (أنا).'
+  explainHe: '{ar:عندي} ("אצלי") = יש לי. אין פועל "יש" ואין צורך באנא ({ar:أنا}).'
   answer:
     ar: عندي وقت
     heTranslit: עִנְדִי וַאְת
@@ -78,7 +78,7 @@ exercises:
     heTranslit: פִי חַמַּאם?
 - kind: tile_build
   promptHe: אין לי עודף
-  explainHe: 'ما לפני عندي: ما عندي = אין לי. אותו עיקרון כמו ما بدّي.'
+  explainHe: '{ar:ما} לפני {ar:عندي}: {ar:ما عندي} = אין לי. אותו עיקרון כמו {ar:ما بدّي}.'
   answer:
     ar: ما عندي فكّة
     heTranslit: מַא עִנְדִי פַכֶּה
@@ -88,7 +88,7 @@ exercises:
   - آه
 - kind: tile_build
   promptHe: יש לך זמן, סמירה?
-  explainHe: 'סמירה היא אישה, לכן عندِك עם "אִ" (עִנְדִכּ). לגבר: عندَك.'
+  explainHe: 'סמירה היא אישה, לכן {ar:عندِك} עם "אִ" (עִנְדִכּ). לגבר: {ar:عندَك}.'
   answer:
     ar: عندِك وقت يا سميرة؟
     heTranslit: עִנְדִכּ וַאְת יַא סַמִירַה?

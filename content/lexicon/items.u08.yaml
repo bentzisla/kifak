@@ -438,7 +438,7 @@ items:
   pos: phrase
   msaContrast:
     ar: مرّة أخرى
-    note: "{ar:مرّة أخرى} ספרותי; בדיבור: كمان مرّة"
+    note: "{ar:مرّة أخرى} ספרותי; בדיבור: {ar:كمان مرّة}"
   audio: []
   introducedIn: u08.l6
   tags:
@@ -513,7 +513,7 @@ items:
   pos: noun
   msaContrast:
     ar: إجابة
-    note: "{ar:إجابة} ספרותי; בדיבור: جواب"
+    note: "{ar:إجابة} ספרותי; בדיבור: {ar:جواب}"
   audio: []
   introducedIn: u08.l7
   tags:
@@ -530,7 +530,7 @@ items:
   pos: pron
   msaContrast:
     ar: أحد
-    note: "{ar:أحد} ספרותי; בדיבור: حدا"
+    note: "{ar:أحد} ספרותי; בדיבור: {ar:حدا}"
   audio: []
   introducedIn: u08.l7
   tags:

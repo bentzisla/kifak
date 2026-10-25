@@ -33,7 +33,7 @@ exercises:
     item: w.eele
   - kind: tip_card
     titleHe: אותה מילה, סיומת אחרת
-    bodyHe: 'اسم = "שם". מוסיפים לה ـو ומקבלים "שמו", או ـها ומקבלים "שמה". כמו ـي ב"שמי": הסיומת אומרת של מי השם.'
+    bodyHe: '{ar:اسم} = "שם". מוסיפים לה {ar:ـو} ומקבלים "שמו", או {ar:ـها} ומקבלים "שמה". כמו {ar:ـي} ב"שמי": הסיומת אומרת של מי השם.'
     examples:
       - ar: اسمي
         heTranslit: אִסְמִי
@@ -57,7 +57,7 @@ exercises:
       - 'בית'
       - 'אחות'
     answer: 0
-    explainHe: בדיבור אומרים عيلة. את عائلة שומעים בחדשות ורואים בכתב.
+    explainHe: בדיבור אומרים {ar:عيلة}. את {ar:عائلة} שומעים בחדשות ורואים בכתב.
   - kind: translate_select
     promptHe: מה שמה?
     options:
@@ -70,7 +70,7 @@ exercises:
       - ar: شو اسمك؟
         heTranslit: שוּ אִסְמַכּ?
     answer: 1
-    explainHe: "שואלים על נקבה, לכן הסיומת ـها: اسمها."
+    explainHe: "שואלים על נקבה, לכן הסיומת {ar:ـها}: {ar:اسمها}."
   - kind: tile_build
     promptHe: שמה לילא
     answer:

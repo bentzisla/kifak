@@ -50,7 +50,7 @@ items:
   pos: adv
   msaContrast:
     ar: في النهاية
-    note: נשמע כמו ספר; אומרים بالآخر
+    note: נשמע כמו ספר; אומרים {ar:بالآخر}
   hearAlso:
   - ar: آخر شي
     heTranslit: אַאח'ִר שִי
@@ -86,7 +86,7 @@ items:
   pos: phrase
   msaContrast:
     ar: قبل أن
-    note: נשמע כמו ספר; אומרים قبل ما
+    note: נשמע כמו ספר; אומרים {ar:قبل ما}
   hearAlso:
   - ar: قبل ما
     heTranslit: קַבְּל מַא
@@ -107,7 +107,7 @@ items:
   pos: phrase
   msaContrast:
     ar: بعد أن
-    note: נשמע כמו ספר; אומרים بعد ما
+    note: נשמע כמו ספר; אומרים {ar:بعد ما}
   audio: []
   introducedIn: u24.l1
   tags:
@@ -138,7 +138,7 @@ items:
   pos: particle
   msaContrast:
     ar: لكي
-    note: נשמע כמו ספר; אומרים عشان
+    note: נשמע כמו ספר; אומרים {ar:عشان}
   hearAlso:
   - ar: علشان
     heTranslit: עַלַשַּׁאן
@@ -186,7 +186,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لذلك
-    note: נשמע כמו ספר; אומרים عشان هيك
+    note: נשמע כמו ספר; אומרים {ar:عشان هيك}
   audio: []
   introducedIn: u24.l2
   tags:
@@ -246,7 +246,7 @@ items:
   pos: particle
   msaContrast:
     ar: عندما
-    note: נשמע כמו ספר; אומרים لمّا
+    note: נשמע כמו ספר; אומרים {ar:لمّا}
   hearAlso:
   - ar: لما
     heTranslit: לַמַּא
@@ -323,7 +323,7 @@ items:
   pos: adv
   msaContrast:
     ar: على العكس
-    note: נשמע כמו ספר; אומרים بالعكس
+    note: נשמע כמו ספר; אומרים {ar:بالعكس}
   audio: []
   introducedIn: u24.l3
   tags:
@@ -464,7 +464,7 @@ items:
   pos: phrase
   msaContrast:
     ar: نهاية الأسبوع
-    note: נשמע כמו ספר; אומרים آخر الأسبوع
+    note: נשמע כמו ספר; אומרים {ar:آخر الأسبوع}
   audio: []
   introducedIn: u24.l5
   tags:

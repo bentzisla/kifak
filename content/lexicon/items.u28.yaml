@@ -17,7 +17,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما رأيك؟
-    note: נשמע כמו ראיון בטלוויזיה; בדיבור شو رأيك
+    note: נשמע כמו ראיון בטלוויזיה; בדיבור {ar:شو رأيك}
   audio: []
   introducedIn: u28.l1
   tags:
@@ -51,7 +51,7 @@ items:
   importance: 1
   msaContrast:
     ar: أعتقد أنّ
-    note: ספרותי; בדיבור بفكّر إنّو
+    note: ספרותי; בדיבור {ar:بفكّر إنّو}
   audio: []
   introducedIn: u28.l1
   tags:
@@ -234,7 +234,7 @@ items:
   pos: adv
   msaContrast:
     ar: ربّما
-    note: ספרותי; בדיבור يمكن
+    note: ספרותי; בדיבור {ar:يمكن}
   audio: []
   introducedIn: u28.l3
   tags:
@@ -334,7 +334,7 @@ items:
   importance: 1
   msaContrast:
     ar: أنّ
-    note: ספרותי; בדיבור إنّو
+    note: ספרותי; בדיבור {ar:إنّو}
   heExamples:
   - אני חושב שזה טוב
   - אני יודע שזה רחוק
@@ -356,7 +356,7 @@ items:
   pos: verb
   msaContrast:
     ar: ظننت
-    note: ספרותי; בדיבור فكّرت
+    note: ספרותי; בדיבור {ar:فكّرت}
   audio: []
   introducedIn: u28.l4
   tags:
@@ -373,7 +373,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لم أكن أعرف
-    note: ספרותי (لم); בדיבור ما كنت بعرف
+    note: ספרותי ({ar:لم}); בדיבור {ar:ما كنت بعرف}
   audio: []
   introducedIn: u28.l4
   tags:
@@ -466,7 +466,7 @@ items:
   pos: phrase
   msaContrast:
     ar: على أيّ حال
-    note: נשמע כמו ספר; בדיבור على كلّ حال
+    note: נשמע כמו ספר; בדיבור {ar:على كلّ حال}
   audio: []
   introducedIn: u28.l5
   tags:

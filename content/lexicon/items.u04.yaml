@@ -169,7 +169,7 @@ items:
   - יש לי ___
   msaContrast:
     ar: لدي
-    note: '{ar:لدي} נשמע ספרותי; בדיבור תמיד عند'
+    note: '{ar:لدي} נשמע ספרותי; בדיבור תמיד {ar:عند}'
   audio: []
   introducedIn: u04.l2
   tags:

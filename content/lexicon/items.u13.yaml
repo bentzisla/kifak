@@ -10,7 +10,7 @@ items:
   pos: noun
   msaContrast:
     ar: حافلة
-    note: שלטים ומפות; אומרים باص
+    note: שלטים ומפות; אומרים {ar:باص}
   hearAlso:
   - ar: أوتوبيس
     heTranslit: אוֹטוֹבִּיס
@@ -31,7 +31,7 @@ items:
   pos: noun
   msaContrast:
     ar: سيارة أجرة
-    note: אותו שלט; אומרים تكسي
+    note: אותו שלט; אומרים {ar:تكسي}
   hearAlso:
   - ar: تاكسي
     heTranslit: תַאכְּסִי
@@ -83,7 +83,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كيف أصل إلى
-    note: إلى וצורה ספרותית; אומרים كيف بوصل لـ
+    note: "{ar:إلى} וצורה ספרותית; אומרים {ar:كيف بوصل لـ}"
   audio: []
   introducedIn: u13.l1
   tags:
@@ -100,7 +100,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أذهب
-    note: أريد בבלוק-ליסט; אחרי بدّي בלי ב, ולא أروّح
+    note: "{ar:أريد} בבלוק-ליסט; אחרי {ar:بدّي} בלי ב, ולא {ar:أروّح}"
   audio: []
   introducedIn: u13.l1
   tags:
@@ -138,7 +138,7 @@ items:
   pos: adj
   msaContrast:
     ar: ذاهب / ذاهبة
-    note: בית הספר; אומרים رايح / رايحة
+    note: בית הספר; אומרים {ar:رايح} / {ar:رايحة}
   audio: []
   introducedIn: u13.l2
   tags:
@@ -187,7 +187,7 @@ items:
   pos: adj
   msaContrast:
     ar: قادم
-    note: חדשות; אומרים جاي / جايّة
+    note: חדשות; אומרים {ar:جاي} / {ar:جايّة}
   audio: []
   introducedIn: u13.l2
   tags:
@@ -232,7 +232,7 @@ items:
   pos: phrase
   msaContrast:
     ar: إلى أين تذهب؟
-    note: أين ו-إلى; אומרים وين رايح؟
+    note: "{ar:أين} ו-{ar:إلى}; אומרים {ar:وين رايح؟}"
   hearAlso:
   - ar: لوين رايح؟
     heTranslit: לְוֵין רַאיֵח?
@@ -254,7 +254,7 @@ items:
   pos: prep
   msaContrast:
     ar: إلى
-    note: אל המדובר אינו إلى
+    note: אל המדובר אינו {ar:إلى}
   hearAlso:
   - ar: عالباص
     heTranslit: עַלבַּאס
@@ -362,7 +362,7 @@ items:
   pos: phrase
   msaContrast:
     ar: توقف هنا
-    note: هنا ספרותי; אומרים وقّف هون
+    note: "{ar:هنا} ספרותי; אומרים {ar:وقّف هون}"
   hearAlso:
   - ar: وقف هون
     heTranslit: וּאַף הוֹן
@@ -390,7 +390,7 @@ items:
   pos: phrase
   msaContrast:
     ar: اصعد
-    note: הוראת עלה מספר הלימוד; אומרים اطلع على الباص
+    note: הוראת עלה מספר הלימוד; אומרים {ar:اطلع على الباص}
   hearAlso:
   - ar: اركب الباص
     heTranslit: אִרְכַּבּ אִלְבַּאס
@@ -566,7 +566,7 @@ items:
   pos: noun
   msaContrast:
     ar: سائق
-    note: ספרותי; אומרים سوّاق
+    note: ספרותי; אומרים {ar:سوّاق}
   audio: []
   introducedIn: u13.l5
   tags:

@@ -36,7 +36,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما عملك؟ / ماذا تعمل؟
-    note: ماذا בבלוק-ליסט; השאלה למקצוע היא شو بتشتغل לא شو بتعمل
+    note: "{ar:ماذا} בבלוק-ליסט; השאלה למקצוע היא {ar:شو بتشتغل} לא {ar:شو بتعمل}"
   hearAlso:
   - ar: شو شغلك؟
     heTranslit: שוּ שֻׁע'לַכּ?
@@ -133,7 +133,7 @@ items:
   pos: noun
   msaContrast:
     ar: طبيب / طبيبة
-    note: طبيب שלט וחדשות; אומרים دكتور
+    note: "{ar:طبيب} שלט וחדשות; אומרים {ar:دكتور}"
   hearAlso:
   - ar: بشتغل دكتور
     heTranslit: בַּשְתְע'ֵל דֹכְּתוֹר
@@ -168,7 +168,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أتكلّم / أتحدّث
-    note: تكلّم בבלוק-ליסט
+    note: "{ar:تكلّم} בבלוק-ליסט"
   hearAlso:
   - ar: بحكي بالعربي
     heTranslit: בַּחְכִּי בִּלְעַרַבִּי
@@ -190,7 +190,7 @@ items:
   pos: phrase
   msaContrast:
     ar: هل تتكلّم العربيّة؟
-    note: האם + צורה ספרותית; אצלנו בלי יידוע ובלי عربيّة
+    note: האם + צורה ספרותית; אצלנו בלי יידוע ובלי {ar:عربيّة}
   audio: []
   introducedIn: u12.l2
   tags:
@@ -261,7 +261,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أعرف
-    note: בלי ב נשמע ספרותי, או צורת הבקשה שאחרי بدّي
+    note: בלי ב נשמע ספרותי, או צורת הבקשה שאחרי {ar:بدّي}
   hearAlso:
   - ar: بأعرف
     heTranslit: בְּאַעְרֵף
@@ -282,7 +282,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أعرف
-    note: لا + צורה ספרותית; בדיבור ما + ב
+    note: "{ar:لا} + צורה ספרותית; בדיבור {ar:ما} + ב"
   audio: []
   introducedIn: u12.l2
   tags:
@@ -410,7 +410,7 @@ items:
   - אנחנו כותבים
   msaContrast:
     ar: تكتبين / نكتب / سوف نكتب
-    note: סיומת נקבה ספרותית, או בלי ב, או سوف האסור
+    note: סיומת נקבה ספרותית, או בלי ב, או {ar:سوف} האסור
   hearAlso:
   - ar: بنكتب
     heTranslit: בִּנִכְּתֻבּ
@@ -467,7 +467,7 @@ items:
   pos: pron
   msaContrast:
     ar: نحن
-    note: בבלוק-ליסט; בדיבור إحنا
+    note: בבלוק-ליסט; בדיבור {ar:إحنا}
   audio: []
   introducedIn: u12.l4
   tags:
@@ -512,7 +512,7 @@ items:
   pos: particle
   msaContrast:
     ar: إنّني أقوم بـ
-    note: אין إنّني בדיבור
+    note: אין {ar:إنّني} בדיבור
   hearAlso:
   - ar: عمّال بشتغل
     heTranslit: עַמַּאל בַּשְתְע'ֵל
@@ -533,7 +533,7 @@ items:
   pos: noun
   msaContrast:
     ar: حاسوب
-    note: תרגום ספרותי; אומרים كمبيوتر
+    note: תרגום ספרותי; אומרים {ar:كمبيوتر}
   audio: []
   introducedIn: u12.l5
   tags:
@@ -698,7 +698,7 @@ items:
   pos: verb
   msaContrast:
     ar: أتعلّم
-    note: בלי ب נשמע ספרותי
+    note: בלי {ar:ب} נשמע ספרותי
   audio: []
   introducedIn: u12.l7
   tags:
@@ -855,7 +855,7 @@ items:
   pos: verb
   msaContrast:
     ar: أستيقظ
-    note: استيقظ ספרותי; בדיבור صحي
+    note: "{ar:استيقظ} ספרותי; בדיבור {ar:صحي}"
   audio: []
   introducedIn: u12.l9
   tags:
@@ -886,7 +886,7 @@ items:
   pos: verb
   msaContrast:
     ar: أقرأ
-    note: עם همزة ובלי ب; בדיבור بقرا
+    note: עם {ar:همزة} ובלי {ar:ب}; בדיבור {ar:بقرا}
   audio: []
   introducedIn: u12.l9
   tags:
