@@ -68,7 +68,8 @@ export const DialogueLine = z.strictObject({
   // Hebrew instruction shown on the learner's pending turn: what to say, in meaning (supports {m|f}, {ar:}, {b:}).
   // For "say": required, the line's meaning in direct speech ("מאיפה אתה?").
   hintHe: z.string().optional(),
-  // "say" only: other correct ways to say the line, scored like `text`, never shown first (ADR 0021 §1).
+  // "say": other correct ways to say the line, scored like `text`, never shown first (ADR 0021 §1). "tile_build": other
+  // orders of the same tiles that are also right (older apps ignore it and accept only `text`).
   alsoAccept: z.array(ArText).optional(),
   options: z.array(ArText).optional(),
   answer: z.number().int().optional(),

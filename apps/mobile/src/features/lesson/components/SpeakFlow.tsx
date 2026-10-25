@@ -1,17 +1,18 @@
 import type { ArText } from '@app/content-schema';
 import { heG, normalizeArabic } from '@app/core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
-import { recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
+import { getSpeechStatus, recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
 import { AppText, Button, Icon, space, useReduceMotion, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { BarSlot, BarSlotLink } from './BottomBar';
 import { rowFromRight } from './layout';
 import { recallButtonsShown, recallResultAction } from './recallRetry';
+import { speechOffNote } from './speechOff';
 
 interface Props {
   /** Native speaker clip to imitate. */
@@ -94,7 +95,10 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, ri
           בודקים מיקרופון…
         </AppText>
       ) : perm === 'granted' ? (
-        <Recorder disabled={disabled} onSelfOk={selfOk} onKeep={onKeepRecording} />
+        <>
+          <SpeechOffLine speech={speech} fellBack={fellBack} onRetry={() => retryStt(speech, setFellBack)} />
+          <Recorder disabled={disabled} onSelfOk={selfOk} onKeep={onKeepRecording} />
+        </>
       ) : perm === 'checking' ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
@@ -106,6 +110,44 @@ export function SpeakFlow({ nativeAudio, disabled, onSelfOk, onStt, expected, ri
       {onCantSpeak && !disabled && (
         <BarSlotLink label={heG('לא {יכול|יכולה} לדבר עכשיו', gender)} testID="cant-speak" onPress={onCantSpeak} />
       )}
+    </View>
+  );
+}
+
+/** Back from record & compare to the recognizer, for this exercise (a refused permission is asked again on the mic tap). */
+function retryStt(speech: SpeechCheck, setFellBack: (v: boolean) => void) {
+  speech.reset();
+  setFellBack(false);
+}
+
+/**
+ * One quiet line above record & compare saying why the automatic check is not running, with the one action that can bring
+ * it back (./speechOff). Without it a lost permission looked like the transcript feature had been removed (Ben, 2026-10-25).
+ */
+function SpeechOffLine({ speech, fellBack, onRetry }: { speech: SpeechCheck; fellBack: boolean; onRetry: () => void }) {
+  const prefOn = useAppStore((s) => s.prefs.speechCheck);
+  if (Platform.OS === 'web') return null;
+  const note = speechOffNote({
+    prefOn,
+    available: speech.available,
+    fellBack,
+    ...(speech.failure ? { failure: speech.failure } : {}),
+    ...(getSpeechStatus()?.label ? { statusLabel: getSpeechStatus()!.label } : {}),
+  });
+  if (!note) return null;
+  const act = note.action;
+  const press = () => {
+    if (!act) return;
+    if (act.kind === 'enable') void useAppStore.getState().updatePrefs({ speechCheck: true });
+    else if (act.kind === 'settings') void Linking.openSettings();
+    else onRetry();
+  };
+  return (
+    <View style={styles.offLine} testID="speech-off">
+      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>
+        {note.text}
+      </AppText>
+      {act && <Button title={act.label} size="sm" variant="secondary" testID={`speech-off-${act.kind}`} onPress={press} />}
     </View>
   );
 }
@@ -495,7 +537,10 @@ export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, 
           בודקים מיקרופון…
         </AppText>
       ) : perm === 'granted' ? (
-        <RecallRecorder disabled={disabled} revealed={revealed} onReveal={onReveal} onSelf={onSelf} />
+        <>
+          {!revealed && <SpeechOffLine speech={speech} fellBack={fellBack} onRetry={() => retryStt(speech, setFellBack)} />}
+          <RecallRecorder disabled={disabled} revealed={revealed} onReveal={onReveal} onSelf={onSelf} />
+        </>
       ) : (
         <View style={styles.wrap} testID="recall-no-mic">
           {!revealed ? (
@@ -740,6 +785,7 @@ const styles = StyleSheet.create({
   heardLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', columnGap: space.s2 },
   words: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s3 },
   word: { fontSize: 20, fontWeight: '600' },
+  offLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: space.s3 },
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },
   barButtons: { gap: space.s3 },
   barRow: { flexDirection: 'row', gap: space.s3 },

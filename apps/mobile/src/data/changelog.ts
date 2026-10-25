@@ -6,6 +6,16 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.82',
+    date: '2026-10-25',
+    items: [
+      'מילים בעברית שאפשר להקיש עליהן כדי לראות אותן בערבית מסומנות שוב בקו מנוקד עדין',
+      'כשזיהוי הדיבור לא פועל (אין הרשאה, הוא כבוי או לא שמע כלום), מופיעה שורה שמסבירה למה, עם כפתור להחזיר אותו',
+      'טיפ עם משפט ערבי שיש בו נקודה, כמו {ar:ما فهمت. كمان مرّة}, מוצג כמו שצריך',
+      'בשיחה ביחידה 8 מתקבל גם סדר מילים אחר: {ar:في حدا من حيفا هون؟}',
+    ],
+  },
+  {
     version: '1.9.81',
     date: '2026-10-25',
     items: [

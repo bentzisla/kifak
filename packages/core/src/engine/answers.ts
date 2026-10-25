@@ -762,9 +762,14 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
       const correct = o ? resolveGender(o, g) : text;
       return a.kind === 'dont_know' ? wrong(correct) : choice(need(a, 'choice').index, line.answer ?? -1, correct);
     }
-    case 'tile_build':
+    case 'tile_build': {
       if (a.kind === 'dont_know') return wrong(text);
-      return { verdict: matchTiles(need(a, 'tiles').tiles, text.ar), correctAnswer: text };
+      // `alsoAccept`: other orders of the same tiles that are right too (Ben's report 2026-10-25, u08.l7).
+      const placed = need(a, 'tiles').tiles;
+      const others = (line.alsoAccept ?? []).map((t) => resolveGender(t, g).ar);
+      if (others.some((t) => matchTiles(placed, t) === 'correct')) return { verdict: 'correct', correctAnswer: text };
+      return { verdict: matchTiles(placed, text.ar), correctAnswer: text };
+    }
     case 'say': {
       // ADR 0021 §3: graded as a `say_he_to_ar` with `hintHe` and `text`; typed (speaking off) as its `type_ar`.
       const say = sayLineExercise(line);

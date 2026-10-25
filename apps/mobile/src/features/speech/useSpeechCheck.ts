@@ -69,6 +69,12 @@ function continuousSupported(): boolean {
 
 export type SpeechStartOptions = { hints?: boolean; keepAudio?: boolean; rivals?: readonly string[] };
 
+/**
+ * Why the last run ended in 'error': the recognizer permission was refused (`blocked`: and Android will not ask again, so
+ * only the system settings can grant it), nothing was heard twice in a row, or the recognizer itself failed.
+ */
+export type SpeechFailure = 'permission' | 'blocked' | 'nothing' | 'recognizer';
+
 export interface SpeechCheck {
   /** False on web, with prefs.speechCheck off, without a recognizer or without a supported Arabic locale. */
   available: boolean;
@@ -96,6 +102,8 @@ export interface SpeechCheck {
   recording(): string | null;
   /** The input level while listening, 0 (the room) .. 1, for the mic button's animation; stays 0 without level events. */
   level: Animated.Value;
+  /** Why the state is 'error' (undefined otherwise), so the fallback can tell the learner (Ben's report 2026-10-25, u08.l6). */
+  failure?: SpeechFailure;
 }
 
 /** After the whole answer is heard, how long listening stays open for a trailing syllable. */
@@ -113,6 +121,7 @@ export function useSpeechCheck(): SpeechCheck {
   const [transcript, setTranscript] = useState('');
   const [result, setResult] = useState<SpeechResult | undefined>();
   const [heardNothing, setHeardNothing] = useState(false);
+  const [failure, setFailure] = useState<SpeechFailure | undefined>();
 
   const stateRef = useRef<SpeechState>('idle');
   const expectedRef = useRef<string[]>([]);
@@ -193,12 +202,16 @@ export function useSpeechCheck(): SpeechCheck {
     }
   }, [engine]);
 
-  const fail = useCallback(() => {
-    clearTimers();
-    closeMic();
-    if (active() && moduleStarted.current) abort();
-    set('error');
-  }, [abort, clearTimers, closeMic, set]);
+  const fail = useCallback(
+    (why: SpeechFailure = 'recognizer') => {
+      clearTimers();
+      closeMic();
+      if (active() && moduleStarted.current) abort();
+      setFailure(why);
+      set('error');
+    },
+    [abort, clearTimers, closeMic, set],
+  );
 
   /** The run is over: score the best whole-run transcript, or report that nothing was heard. */
   const finish = useCallback(() => {
@@ -210,6 +223,7 @@ export function useSpeechCheck(): SpeechCheck {
       if (runContinuous.current && levelSpeech.current) continuousBroken = true;
       else nothingRuns.current += 1;
       if (nothingRuns.current >= NOTHING_BEFORE_FALLBACK) {
+        setFailure('nothing');
         set('error');
         return;
       }
@@ -428,6 +442,7 @@ export function useSpeechCheck(): SpeechCheck {
       setTranscript('');
       setResult(undefined);
       setHeardNothing(false);
+      setFailure(undefined);
       aborting.current = false;
       restartPending.current = false;
       moduleStarted.current = false;
@@ -442,7 +457,7 @@ export function useSpeechCheck(): SpeechCheck {
         try {
           const perm = await e.module.requestPermissionsAsync();
           if (!perm.granted) {
-            if (live()) fail();
+            if (live()) fail(perm.canAskAgain === false ? 'blocked' : 'permission');
             return;
           }
           // The user may have cancelled while the permission dialog was up.
@@ -477,6 +492,7 @@ export function useSpeechCheck(): SpeechCheck {
     setTranscript('');
     setResult(undefined);
     setHeardNothing(false);
+    setFailure(undefined);
     set('idle');
   }, [abort, clearTimers, set]);
 
@@ -510,5 +526,6 @@ export function useSpeechCheck(): SpeechCheck {
     result,
     recording: () => recordingUri.current,
     level,
+    ...(state === 'error' && failure ? { failure } : {}),
   };
 }

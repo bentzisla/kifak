@@ -161,6 +161,12 @@ exercises:
           heTranslit: פִי חַדַא הוֹן מִן חֵיפַא?
         userTask: tile_build
         hintHe: '{שאל|שאלי} אם יש פה מישהו מחיפה'
+        # Other orders of the same tiles (learner report 2026-10-25). TODO(native): are both natural?
+        alsoAccept:
+          - ar: في حدا من حيفا هون؟
+            heTranslit: פִי חַדַא מִן חֵיפַא הוֹן?
+          - ar: في هون حدا من حيفا؟
+            heTranslit: פִי הוֹן חַדַא מִן חֵיפַא?
         distractors:
           - مين
           - كلمة

@@ -126,9 +126,11 @@ export function GlossWord({
   const on = hasGloss && (isGlossActive(api.activeId, id) || (!!where && !!api.inSpan?.(where)));
   const hinted = hasGloss && !!where && !!api.isRevealed?.(where);
   const open = () => api.toggle(id, token, fixed, inContext ? where : undefined);
-  // The dotted underline at rest marks only Arabic the learner reads in a prompt, dialogue or story: never Hebrew, never
-  // an answer choice, never an explanation (vibe-coded audit, finding 4). Every glossable word still opens on a tap.
-  const idleMark = !quiet && !longPress && where?.lang !== 'he';
+  // The dotted underline at rest marks the words a learner can open in a prompt, dialogue or story, never an answer choice
+  // or an explanation (vibe-coded audit, finding 4). A Hebrew prompt word gets it too, in the outline colour, so the learner
+  // knows its Arabic is a tap away (Ben's report 2026-10-25, u09.l7: the audit's Arabic-only rule hid that).
+  const heWord = where?.lang === 'he';
+  const idleMark = !quiet && !longPress;
   // React Native Web has no Text long-press; a right-click / touch-hold (contextmenu) stands in for it there.
   const webLongPress =
     Platform.OS === 'web' && longPress
@@ -162,7 +164,7 @@ export function GlossWord({
         {
           textDecorationLine: on || hinted || idleMark ? 'underline' : 'none',
           textDecorationStyle: on || hinted ? 'solid' : 'dotted',
-          textDecorationColor: hinted ? theme.colors.warning : on ? theme.colors.primary : fresh ? theme.colors.newWord : theme.colors.primary,
+          textDecorationColor: hinted ? theme.colors.warning : on ? theme.colors.primary : fresh ? theme.colors.newWord : heWord ? theme.colors.outline : theme.colors.primary,
         },
         on ? { color: theme.colors.primary } : hinted ? { color: theme.colors.warning } : null,
       ]}
