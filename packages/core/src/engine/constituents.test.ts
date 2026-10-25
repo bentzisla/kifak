@@ -105,11 +105,8 @@ describe('constituent matching', () => {
     expect(sentence).not.toContain('f.biddak_X');
     expect(sentence).not.toContain('c.shukran');
     expect(constituentMatches('أنا من فلسطين', lexicon).has('f.ana_mood_X')).toBe(false);
-    // Whole-text match (existing rule) still grades the frame: the text "أنا" is the word and the frame.
-    expect(gradesOf({ kind: 'type_ar', promptHe: 'x', answers: ['أنا'] }, typed('أنا'))).toMatchObject({
-      'w.ana': 'good',
-      'f.ana_mood_X': 'good',
-    });
+    // ENG-06: the text "أنا" is the word only; the frame's blank is a token of its own, so "أنا ___" is not its whole text.
+    expect(gradesOf({ kind: 'type_ar', promptHe: 'x', answers: ['أنا'] }, typed('أنا'))).toEqual({ 'w.ana': 'good' });
     expect(gradesOf({ kind: 'type_ar', promptHe: 'x', answers: ['شكرا'] }, typed('شكرا'))).toMatchObject({ 'c.shukran': 'good' });
   });
 
@@ -204,10 +201,9 @@ describe('constituent credit in a lesson session', () => {
   });
 
   it('whole-text matches keep their own rules: wrong is again, and a constituent keeps its credit', () => {
-    // "أنا" is both w.ana and (without a predicate) f.ana_mood_X as whole text: wrong -> again, as before.
+    // "أنا" is w.ana as whole text (never the frame "أنا ___", ENG-06): wrong -> again, as before.
     expect(gradesOf({ kind: 'type_ar', promptHe: 'x', answers: ['أنا'] }, { kind: 'dont_know' })).toMatchObject({
       'w.ana': 'again',
-      'f.ana_mood_X': 'again',
     });
     // "ما بدّي" is the chunk (again) and its own words are not double-graded by constituent credit.
     expect(gradesOf({ kind: 'type_ar', promptHe: 'x', answers: ['ما بدّي'] }, { kind: 'dont_know' })).toEqual({ 'c.ma_biddi': 'again' });
@@ -325,7 +321,9 @@ describe('word blame of a wrong typed answer (ADR 0008 §1, decision D2)', () =>
     const allHard = { 'w.ana': 'hard', 'w.min': 'hard', 'w.falastin': 'hard', 'f.ana_min_X': 'hard' };
     expect(gradesOf(sentence, typed('من أنا فلسطين'))).toEqual(allHard); // word order
     expect(gradesOf(sentence, typed('هو من لبنان'))).toEqual(allHard); // most words wrong
-    expect(gradesOf(typedExercise('أنا من فلسطين', 'أنا من سوريا'), typed('أنا من لبنان'))).toEqual(allHard); // two nearest answers
+    // Two nearest answers: only what both alternatives share is graded by the miss (ENG-02), so فلسطين of the first is not
+    // blamed; it is graded only by the retry, which typed it.
+    expect(gradesOf(typedExercise('أنا من فلسطين', 'أنا من سوريا'), typed('أنا من لبنان'))).toEqual({ ...allHard, 'w.falastin': 'good' });
     expect(gradesOf(typedExercise('أنا طالب'), typed('أنا معلم'))).toMatchObject({ 'w.ana': 'hard', 'w.talib': 'hard' }); // too short to tell
   });
 

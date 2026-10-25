@@ -82,13 +82,30 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
       .filter((el) => /^option-\d+$/.test(el.getAttribute('data-testid')) && el.offsetParent !== null)
       .map((el) => (el.innerText.split('\n')[0] || '').trim()));
   }
-  const optionText = (o) => (typeof o === 'string' ? o : rg(o).ar);
-  /** The answer index of the choice on screen, when exactly one authored exercise (of the lessons played) has these options. */
+  // A Hebrew option as shown: rich markup unwrapped ({ar:…}, {b:…}) and {m|f} as the learner's form.
+  const shownHe = (s) => s.replace(/\{(?:ar|b):([^}]*)\}/g, '$1').replace(/\{([^|}]*)\|([^}]*)\}/g, G === 'f' ? '$2' : '$1');
+  const optionText = (o) => (typeof o === 'string' ? shownHe(o) : rg(o).ar);
+  // QA-01: the real flow shows choice options in a seeded order, so an option is found on screen by its text.
+  const sameOption = (screen, o) => strip(screen) === strip(optionText(o)) || strip(screen).includes(strip(optionText(o)));
+  /** Screen index of the authored option `options[answer]`, or undefined when it is not on screen. */
+  function screenIndexOf(texts, options, answer) {
+    const want = options[answer];
+    if (want === undefined) return undefined;
+    const exact = texts.findIndex((t) => strip(t) === strip(optionText(want)));
+    const idx = exact >= 0 ? exact : texts.findIndex((t) => sameOption(t, want));
+    return idx >= 0 ? idx : undefined;
+  }
+  /** The answer index of the choice on screen, when exactly one authored exercise (of the lessons played) has these options (in any order). */
   function authoredChoiceAnswer(texts) {
     const hits = state.playedExercises.filter((ex) => Array.isArray(ex.options) && ex.options.length === texts.length
-      && ex.options.every((o, i) => strip(optionText(o)) === strip(texts[i])));
-    const answers = new Set(hits.map((ex) => ex.answer));
+      && ex.options.every((o) => texts.some((t) => strip(optionText(o)) === strip(t))));
+    const answers = new Set(hits.map((ex) => screenIndexOf(texts, ex.options, ex.answer)).filter((i) => i !== undefined));
     return answers.size === 1 ? [...answers][0] : undefined;
+  }
+  /** Clicks the authored right option wherever it is on screen (falls back to its authored index). */
+  async function clickOption(options, answer) {
+    const idx = screenIndexOf(await optionTexts(), options, answer);
+    await click('option-' + (idx ?? answer));
   }
   const lexiconByArabic = (ar) => Object.values(course.lexicon).filter((it) => [it.text, ...(it.text.byGender ? [rg(it.text)] : [])].some((t) => strip(t.ar) === strip(ar)));
 
@@ -114,7 +131,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
   // Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
   const awaitTask = async (line) => {
     // A `say` line (ADR 0021) offers "לא יודע/ת" before its attempt, spoken or typed.
-    const id = line.userTask === 'speak' ? 'self-ok' : line.userTask === 'select' ? 'option-' + line.answer : line.userTask === 'say' ? 'dont-know' : 'line-check';
+    const id = line.userTask === 'speak' ? 'self-ok' : line.userTask === 'select' ? 'option-0' : line.userTask === 'say' ? 'dont-know' : 'line-check';
     for (let i = 0; i < 60; i++) {
       if (await visible(id)) break;
       const next = p.locator(sel('dialogue-next')).first();
@@ -188,7 +205,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
           state.transformed.push(tag + ' -> typing');
           if (ex.kind === 'translate_select') mustKeepSupport(tag, rg(ex.options[ex.answer]).ar);
           await typeArabic(rg(ex.kind === 'translate_select' ? ex.options[ex.answer] : promptText(ex.prompt)).ar);
-        } else { await click('option-' + ex.answer); await click('check'); }
+        } else { await clickOption(ex.options, ex.answer); await click('check'); }
         break;
       case 'tile_build':
         if (await visible('typing-input')) { mustKeepSupport(tag, rg(ex.answer).ar); state.transformed.push(tag + ' -> typing'); await typeArabic(rg(ex.answer).ar); }
@@ -215,7 +232,7 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
           if (!line.userTask) continue;
           await awaitTask(line);
           if (line.userTask === 'speak') await click('self-ok');
-          else if (line.userTask === 'select') await click('option-' + line.answer);
+          else if (line.userTask === 'select') await clickOption(line.options, line.answer);
           else if (line.userTask === 'say') {
             // ADR 0021: typed with speaking off (the Arabic), else no mic on the web: reveal, then "אמרתי נכון", as say_he_to_ar.
             if (await p.locator('[data-testid="line-say-typed"]:visible').count()) { const inp = p.getByTestId('typing-input'); if ((await inp.getAttribute('placeholder')) !== 'הקלדה בערבית') await click('mode-toggle'); await p.getByTestId('typing-input').fill(rg(line.text).ar); await pause(); await click('line-check'); }

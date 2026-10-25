@@ -14,6 +14,7 @@ import {
   submit,
   testedItems,
 } from '../engine';
+import { testedItemsOfEveryAnswer } from '../engine/constituents';
 import { isMastered, newCard } from '../srs';
 import { REVIEW_MAX_EXERCISES, buildReviewLesson, isReviewLessonId, pickExtraPracticeItems } from './index';
 
@@ -38,12 +39,15 @@ describe('buildReviewLesson (real u01 content)', () => {
     expect(review.reviewItems).toEqual(items);
   });
 
-  it('uses 10-15 allowed exercises that test the picked items', () => {
-    expect(review.exercises.length).toBeGreaterThanOrEqual(10);
+  // ENG-02: an exercise reviews an item only when every accepted answer credits it (`testedItemsOfEveryAnswer`), so the
+  // speak_respond alternatives (منيح / تمام / الحمد لله) no longer review w.mneeh or c.tamam: 9 authored exercises here
+  // (the app adds generated ones for such items).
+  it('uses 9-15 allowed exercises that test the picked items', () => {
+    expect(review.exercises.length).toBeGreaterThanOrEqual(9);
     expect(review.exercises.length).toBeLessThanOrEqual(15);
     for (const e of review.exercises) {
       expect(['intro_card', 'grammar_tip', 'dialogue']).not.toContain(e.kind);
-      expect(testedItems(e, lexicon).some((t) => items.includes(t))).toBe(true);
+      expect(testedItemsOfEveryAnswer(e, lexicon).some((t) => items.includes(t))).toBe(true);
     }
   });
 
@@ -51,10 +55,10 @@ describe('buildReviewLesson (real u01 content)', () => {
     const usable = (id: string) =>
       lessons.some((l) =>
         l.exercises.some(
-          (e) => !['intro_card', 'grammar_tip', 'dialogue'].includes(e.kind) && testedItems(e, lexicon).includes(id),
+          (e) => !['intro_card', 'grammar_tip', 'dialogue'].includes(e.kind) && testedItemsOfEveryAnswer(e, lexicon).includes(id),
         ),
       );
-    const covered = (id: string) => review.exercises.some((e) => testedItems(e, lexicon).includes(id));
+    const covered = (id: string) => review.exercises.some((e) => testedItemsOfEveryAnswer(e, lexicon).includes(id));
     for (const id of items.filter(usable)) expect(covered(id)).toBe(true);
   });
 
@@ -113,9 +117,15 @@ describe('buildReviewLesson with a restricted lesson list and learned items', ()
   });
 
   it('the learned filter changes the outcome when the lessons would test unlearned items', () => {
-    const unrestricted = buildReviewLesson({ items, lessons, lexicon, seedOrNow: '2026-01-01' });
-    const leaks = unrestricted.exercises.filter((e) => testedItems(e, lexicon).some((t) => !learned.has(t)));
-    expect(leaks.length).toBeGreaterThan(0);
+    // An exercise that reviews a learned item and also tests an unlearned one.
+    const mixed = lessons
+      .flatMap((l) => l.exercises)
+      .find((e) => testedItemsOfEveryAnswer(e, lexicon).some((t) => learned.has(t)) && testedItems(e, lexicon).some((t) => !learned.has(t)))!;
+    expect(mixed).toBeDefined();
+    const item = testedItemsOfEveryAnswer(mixed, lexicon).find((t) => learned.has(t))!;
+    const only: Lesson = { id: 'x.l1', type: 'frame', newItems: [], reviewItems: [], exercises: [mixed] };
+    expect(buildReviewLesson({ items: [item], lessons: [only], lexicon, seedOrNow: '2026-01-01' }).exercises).toContain(mixed);
+    expect(buildReviewLesson({ items: [item], lessons: [only], lexicon, seedOrNow: '2026-01-01', learned }).exercises).not.toContain(mixed);
   });
 
   it('is unchanged when learned is omitted or covers everything', () => {
@@ -428,7 +438,8 @@ describe('buildReviewLesson with leeches', () => {
 
   describe('on controlled lessons made of real exercises', () => {
     const reviewable = lessons.flatMap((l) => l.exercises).filter((e) => !NOT_REVIEWED.has(e.kind));
-    const testedOf = (e: Exercise) => testedItems(e, lexicon);
+    // What a review counts an exercise as testing (ENG-02: the items every accepted answer credits).
+    const testedOf = (e: Exercise) => testedItemsOfEveryAnswer(e, lexicon);
     const standalone = (t: ItemId) => lexicon[t]!.kind !== 'frame' && !hasBlank(t);
     const single = (e: Exercise) => {
       const t = testedOf(e);
@@ -453,7 +464,13 @@ describe('buildReviewLesson with leeches', () => {
         const b = t.find((x) => x !== a);
         if (a && b) return { multi: e, a, b };
       }
-      throw new Error('no multi-item production exercise in the course');
+      // ENG-02: the course's multi-item production exercises were speak_respond alternatives, which no longer review every
+      // item they list. A fixture keeps the case: a dictation of word `a` whose answer is also word `b`'s text tests both.
+      const words = [...new Set(reviewable.map(single).filter((x): x is ItemId => !!x && lexicon[x]!.kind === 'word'))];
+      const [a, b] = [words[0]!, words[1]!];
+      const multi: Exercise = { kind: 'listen_type', audio: a, answers: [lexicon[b]!.text.ar] };
+      expect(testedOf(multi)).toEqual([a, b]);
+      return { multi, a, b };
     };
 
     it('swaps a production exercise that only tests the leech for a generated recognition exercise', () => {

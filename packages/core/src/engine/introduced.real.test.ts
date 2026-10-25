@@ -41,16 +41,9 @@ const checkpoints = bundle.units.flatMap((u) => {
  * content forces removing it here.
  */
 const KNOWN_CONTENT_ISSUES: Record<string, string> = {
-  // The speak target "خمسة شيكل" in u06.l1 is exactly the example text of the grammar item g.number_noun, whose only
-  // intro card is u06.l4#6. The sentence is built from known words (w.khamse + w.shekel); no earlier item has this
-  // text, so it is a spurious match to a grammar item. Content lane: reword the target, or move/replace the grammar
-  // item's example text, or intro the grammar earlier (T2 + native review). Not an ambiguity core can resolve.
-  'u06.l1#14|g.number_noun': 'BUG-06: grammar item g.number_noun matched by a lesson-1 speak target before its u06.l4 intro',
-  // fill_gap options are single words ("ما", "رح"); the frame items f.ma_past_X ("ما ___") and f.rah_X ("رح ___") normalize
-  // to the same Arabic once the blank is stripped, and no word item shares it, so the frame is the only match. The content is
-  // legitimate: u08 teaches the frozen chunk "ما فهمت" and u19.l3 teaches "مش رح" before u20 introduces "رح" as a system.
-  'u08.l4#5|f.ma_past_X': 'frame ما ___ matched by the single-word option "ما" of a fill_gap on the chunk ما فهمت (u08), before u19.l1',
-  'u19.l3#10|f.rah_X': 'frame رح ___ matched by the single-word option "رح" of a fill_gap on مش رح (u19.l3), before u20.l1',
+  // (2026-10-25, ENG-06) The three former entries are resolved by the engine: a frame keeps its blank as a token, so the
+  // fill_gap options "ما" / "رح" no longer match f.ma_past_X / f.rah_X, and `introducedBefore` now also drops a single
+  // later match, so the u06.l1 speak target "خمسة شيكل" no longer credits g.number_noun before its u06.l4 intro.
 };
 
 /** Lesson index in the course at which `lesson` is played (a checkpoint plays after the last lesson of its unit). */
@@ -113,7 +106,8 @@ describe('BUG-06: tested items are introduced by the lesson', () => {
   it('without the predicate the shared-Arabic cases are still reported (the test can fail)', () => {
     const raw = findOffenders(lessons, false);
     expect(raw.length).toBeGreaterThan(Object.keys(KNOWN_CONTENT_ISSUES).length);
-    expect(raw.map(key)).toContain('u02.l1#13|f.ana_mood_X');
+    expect(raw.map(key)).toContain('u04.l1#13|c.sakker');
+    expect(raw.map(key)).toContain('u06.l1#14|g.number_noun');
   });
 });
 
@@ -133,17 +127,18 @@ describe('introducedBefore in the engine', () => {
     return Object.keys(s.itemOutcomes);
   }
 
-  it('grades the introduced word, not the later frame with the same Arabic', () => {
-    expect(gradedItems('u02.l1', false)).toContain('f.ana_mood_X');
+  it('grades the introduced word, never the later frame "أنا ___" (its blank is a token, ENG-06)', () => {
+    expect(gradedItems('u02.l1', false)).not.toContain('f.ana_mood_X');
     const withPredicate = gradedItems('u02.l1', true);
     expect(withPredicate).not.toContain('f.ana_mood_X');
     expect(withPredicate).toContain('w.ana');
   });
 
-  it('keeps a later item when it is the only match (nothing is guessed away)', () => {
+  it('drops a later item even when it is the only match (ENG-06)', () => {
     const ex = lessons.find((l) => l.id === 'u06.l1')!.exercises[14]!;
+    expect(testedItems(ex, lexicon)).toEqual(['g.number_noun']);
     const introducedBefore = introducedByLesson(lexicon, order, 'u06.l1');
-    expect(testedItems(ex, lexicon, { introducedBefore })).toEqual(['g.number_noun']);
+    expect(testedItems(ex, lexicon, { introducedBefore })).toEqual([]);
   });
 
   it('accepts everything for a lesson that is not on the path (a review)', () => {
@@ -162,10 +157,10 @@ describe('introducedBefore in the engine', () => {
 });
 
 describe('introducedBefore in reviews', () => {
-  const u02 = lessons.filter((l) => l.id === 'u02.l1');
+  const u04 = lessons.filter((l) => l.id === 'u04.l1');
   const base = {
-    items: ['f.ana_mood_X'],
-    lessons: u02,
+    items: ['c.sakker'],
+    lessons: u04,
     lexicon,
     seedOrNow: '2026-10-05',
     day: '2026-10-05',
@@ -177,7 +172,7 @@ describe('introducedBefore in reviews', () => {
   });
 
   it('still picks the exercise for the item that was introduced', () => {
-    const review = buildReviewLesson({ ...base, items: ['w.ana'], lessonOrder: order });
+    const review = buildReviewLesson({ ...base, items: ['w.sukkar'], lessonOrder: order });
     expect(review.exercises.length).toBeGreaterThan(0);
   });
 });

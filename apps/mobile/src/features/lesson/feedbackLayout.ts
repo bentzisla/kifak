@@ -13,3 +13,31 @@ export function feedbackBodyMaxHeight(windowHeight: number): number {
   if (!Number.isFinite(windowHeight) || windowHeight <= 0) return FEEDBACK_BODY_MAX;
   return Math.min(FEEDBACK_BODY_MAX, Math.round(windowHeight * FEEDBACK_BODY_WINDOW_SHARE));
 }
+
+/** What the feedback sheet needs to know to decide on its "correct answer" card. */
+export interface AnswerCardInput {
+  kind: string;
+  verdict: 'correct' | 'almost' | 'wrong';
+  /** The kind of answer the learner gave (`typed` gets its own diff cards when almost). */
+  answerKind?: string;
+  skipped?: boolean;
+  /** `speak_respond`: how many expected answers it lists. */
+  expectedCount?: number;
+  /** `CheckResult.matched`: which of them the learner said. */
+  matched?: number;
+}
+
+/**
+ * The label of the feedback sheet's "correct answer" card, or null when it shows none. A wrong answer, and an almost one
+ * that has no diff cards, show the answer. Decision D4 (2026-10-25 audit, PLY-02): a correct `speak_respond` always
+ * shows its model answer too, so a learner who answered without the recognizer ("I said it right") still sees and hears
+ * it; "תשובה אפשרית" when several answers are listed and it is not known which one was said. match_pairs and dialogue
+ * have their own cards.
+ */
+export function answerCardLabel(x: AnswerCardInput): string | null {
+  if (x.kind === 'match_pairs' || x.kind === 'dialogue') return null;
+  if (x.verdict === 'wrong') return 'התשובה הנכונה';
+  if (x.verdict === 'almost') return x.answerKind === 'typed' ? null : 'התשובה הנכונה';
+  if (x.kind !== 'speak_respond' || x.skipped) return null;
+  return (x.expectedCount ?? 1) > 1 && x.matched === undefined ? 'תשובה אפשרית' : 'התשובה הנכונה';
+}

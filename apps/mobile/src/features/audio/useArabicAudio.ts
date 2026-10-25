@@ -289,6 +289,18 @@ function playBundled(
   return undefined;
 }
 
+/**
+ * Whether `play(target, opts)` would find a clip (downloaded or bundled) for the learner's gender, with the voice it would
+ * use. AUD-01: a speaker button for a text no clip is keyed by (a typed answer sentence) is hidden instead of silent.
+ */
+function clipExists(target: AudioTarget, gender: 'm' | 'f', opts: PlayOptions, characterVoices: boolean): boolean {
+  const resolved = resolveTarget(target, gender);
+  if (!resolved) return false;
+  const v = voiceOptions(resolved.source, opts, characterVoices);
+  const key = ttsClipFor(resolved.source, gender, v.speakerGender, v.dialogueJiimVoice ?? false, v.characterId).key;
+  return localClipUri(key) !== undefined || ttsAssets[key] !== undefined;
+}
+
 function playClip(
   resolved: { text: string; heTranslit?: string; source: TtsText },
   gender: 'm' | 'f',
@@ -351,7 +363,13 @@ export function useArabicAudio() {
     if (mounted.current) setPlaying(false);
   }, []);
 
-  return { play, stop, playing, enabled: audioOn };
+  /** Whether `play(target, opts)` has a clip to play (see `clipExists`); independent of `prefs.audioOn`. */
+  const hasClip = useCallback(
+    (target: AudioTarget, opts?: PlayOptions) => clipExists(target, gender, opts ?? {}, characterVoices),
+    [gender, characterVoices],
+  );
+
+  return { play, stop, playing, enabled: audioOn, hasClip };
 }
 
 /** Plays `target` once when the component mounts (not with a screen reader on: docs §9). */
