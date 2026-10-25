@@ -51,6 +51,11 @@ export async function playStory({ p, ex, click, pause, tiles, rg, shot = async (
   await p.locator(sel('story-intro')).first().waitFor({ timeout: 8000 });
   const heard = await p.evaluate(() => (window.__audioTrace || []).length);
   await shot('story-1-intro');
+  // Listening first (audit PED-04): start the pass; "מתחילים" stops it and the story opens as usual.
+  if (await p.locator(sel('story-listen-first')).count()) {
+    await click('story-listen-first');
+    await p.waitForTimeout(200);
+  }
   await click('story-start');
   if ((await p.evaluate(() => (window.__audioTrace || []).length)) < heard) throw new Error('story: audio trace shrank');
 
