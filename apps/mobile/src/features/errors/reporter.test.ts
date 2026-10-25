@@ -87,7 +87,7 @@ describe('reporter: what is sent', () => {
     const jwt = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1In0.c2lnbmF0dXJl';
     const error = new Error(`sync failed for dana@example.com ${jwt} Bearer abc.def 0501234567 0198f0a2-1b3c-7def-8123-456789abcdef https://x.dev/v1/me?token=zzz`);
     error.stack = `Error: dana@example.com\n    at f (https://x.dev/i/ABCDEFGHJK?code=zzz:1:23456789)`;
-    await r.report('promise', error, { route: 'arabicduolingo://add/ABCDEFGHJK?from=sms' });
+    await r.report('promise', error, { route: 'kifak://add/ABCDEFGHJK?from=sms' });
     const sent = JSON.stringify(r.calls[0]!.body);
     for (const leak of ['dana', 'eyJ', 'abc.def', '0501234567', '0198f0a2', 'zzz', 'ABCDEFGHJK', 'sms']) expect(sent, leak).not.toContain(leak);
     expect(r.calls[0]!.body.route).toBe('/add/:param');

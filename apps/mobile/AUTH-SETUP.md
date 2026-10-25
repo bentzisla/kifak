@@ -15,11 +15,50 @@ What you need: the backend deployed (`backend/api/README.md`, "One-time setup") 
 | Client | Settings | Where its id goes |
 |---|---|---|
 | **Web application** | Authorized JavaScript origins: the Worker origin, e.g. `https://arabic-api.<account>.workers.dev` (add your custom domain too, and `http://localhost:8787` for `wrangler dev`). Authorized redirect URIs: `<origin>/v1/auth/google/web-callback` for each of those origins. | `extra.googleWebClientId` in `app.json` (Android and web both use it) and `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc` |
-| **Android** | Package name `com.bentzisla.arabicduolingo`, and the SHA-1 of every key that signs the app: the debug keystore for dev builds, and the **Play App Signing** key (Play Console > Setup > App signing) for store builds. | Nowhere in the app: Google checks package and SHA-1 against it. Add it to `GOOGLE_CLIENT_IDS` too if you like; the ID token's audience is the Web client id. |
-| **iOS** (when there is an iOS build) | Bundle ID `com.bentzisla.arabicduolingo`. | `extra.googleIosClientId` in `app.json`, and `GOOGLE_CLIENT_IDS` |
+| **Android** | Package name `com.bentzisla.kifak`, and the SHA-1 of every key that signs the app, one Android client per key: the **release key** (section 1a) for the phone builds, the debug keystore for dev builds, and the **Play App Signing** key (Play Console > Setup > App signing) for store builds. | Nowhere in the app: Google checks package and SHA-1 against it. Add it to `GOOGLE_CLIENT_IDS` too if you like; the ID token's audience is the Web client id. |
+| **iOS** (when there is an iOS build) | Bundle ID `com.bentzisla.kifak`. | `extra.googleIosClientId` in `app.json`, and `GOOGLE_CLIENT_IDS` |
 
 The redirect URI matters: the web app signs in by redirect (a popup is unreliable in an iPhone home-screen web app),
 so Google posts the sign-in result to `/v1/auth/google/web-callback` and refuses any URI that is not listed.
+
+## 1a. Release signing key and the 2026-10-25 rename
+
+The app was renamed **כיפכ** on 2026-10-25 (audit GAP-05): package and bundle id `com.bentzisla.kifak` (was
+`com.bentzisla.arabicduolingo`), scheme `kifak` (`arabicduolingo` stays registered as a second scheme so old invite
+links open). Release builds are signed with the Kifak release key instead of the public debug keystore (SEC-06, OPS-09):
+
+| | |
+|---|---|
+| Keystore | `%USERPROFILE%\.android-keys\kifak-release.jks` (PKCS12, RSA 4096, valid to 2056), alias `kifak` |
+| Password | `%USERPROFILE%\.android-keys\kifak-release.txt` |
+| Backup | `OneDrive\ArabicLearning-backup\signing\` (both files). **Losing the key means no update can install over the app.** Never commit either file. |
+| Wiring | `apps/mobile/plugins/withReleaseSigning.js` (config plugin, re-applied by every `expo prebuild --clean`) reads `KIFAK_UPLOAD_STORE_FILE`, `KIFAK_UPLOAD_KEY_ALIAS`, `KIFAK_UPLOAD_STORE_PASSWORD` and `KIFAK_UPLOAD_KEY_PASSWORD` from `%USERPROFILE%\.gradle\gradle.properties`. Without them a release build is signed with the debug key (other machines, CI). |
+| SHA-1 | `22:C8:B8:75:BE:31:66:45:05:EC:A6:E3:C7:4B:E5:68:50:59:8A:54` |
+| SHA-256 | `BB:7B:0C:9F:45:12:4D:C4:7F:03:6B:D3:0F:30:5F:10:CD:90:17:3F:56:E7:32:3B:75:07:78:2A:45:3D:CA:D7` |
+
+Print them again with `keytool -list -v -keystore %USERPROFILE%\.android-keys\kifak-release.jks -alias kifak` (it asks
+for the password). Check which key signed an APK with `apksigner verify --print-certs app-release.apk` (Android
+build-tools).
+
+**Google Cloud, once, before Google sign-in works in the renamed app** (the existing Android client names the old
+package, so the new app gets `DEVELOPER_ERROR` until this is done):
+
+1. https://console.cloud.google.com, the project of the Web client `787077342280-…` > APIs and services > Credentials.
+2. Create credentials > OAuth client ID > Application type **Android**. Name: `Kifak Android (release key)`. Package
+   name: `com.bentzisla.kifak`. SHA-1 certificate fingerprint: the SHA-1 above. Create. Nothing to copy into the app:
+   Google matches package + SHA-1, and the app keeps using the Web client id.
+3. Optional, only for debug builds (`npx expo run:android`, or a machine without the key): one more Android client with
+   the same package and the debug keystore's SHA-1 (`keytool -list -v -keystore apps/mobile/android/app/debug.keystore
+   -storepass android`, after a prebuild).
+4. Keep the old `com.bentzisla.arabicduolingo` client until the old app is gone from the phone, then delete it.
+5. Optional: Google Auth Platform > Branding > App name `כיפכ`, so Google's account sheet shows the new name.
+
+Nothing changes on the Web client, in `GOOGLE_CLIENT_IDS` or in `app.json` `extra`: the ID token's audience is the Web
+client id. When the app goes to Google Play, enrol in Play App Signing with this key as the upload key and add one more
+Android client with the Play App Signing key's SHA-1 (Play Console > Setup > App signing).
+
+**On the phone:** a new package is a new app. The old "ערבית מדוברת" app stays installed with its data; guest progress
+does not move. Sign in on the old app first (so it syncs), then sign in on כיפכ to get the progress back.
 
 ## 2. `apps/mobile/app.json`
 

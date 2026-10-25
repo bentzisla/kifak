@@ -13,7 +13,7 @@
 const RESERVED = new Set([
   "admin", "administrator", "moderator", "mod", "staff", "support", "help", "helpdesk", "team", "official", "security",
   "privacy", "abuse", "report", "system", "root", "api", "www", "app", "null", "undefined", "anonymous", "unknown",
-  "deleted", "everyone", "here", "me", "you", "user", "arabicduolingo", "duolingo",
+  "deleted", "everyone", "here", "me", "you", "user", "arabicduolingo", "duolingo", "kifak",
   "אדמין", "מנהל", "מנהלת", "תמיכה", "צוות", "מערכת", "עזרה", "אנונימי", "רשמי",
 ]);
 

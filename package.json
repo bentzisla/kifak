@@ -1,5 +1,5 @@
 {
-  "name": "arabic-duolingo",
+  "name": "kifak",
   "private": true,
   "packageManager": "pnpm@10.28.0",
   "engines": { "node": ">=22.6" },

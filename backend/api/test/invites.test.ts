@@ -350,7 +350,8 @@ describe("GET /i/:code (the public landing page)", () => {
     expect(res.text).toContain('lang="he" dir="rtl"');
     expect(res.text).toContain("דנה כהן");
     expect(res.text).toContain("@dana_k");
-    expect(res.text).toContain(`href="arabicduolingo://add/${code}"`);
+    expect(res.text).toContain("<h1>כיפכ</h1>"); // the app's name (2026-10-25)
+    expect(res.text).toContain(`href="kifak://add/${code}"`);
     expect(res.text).toContain(`href="/add/${code}"`);
     expect(res.text).toContain("פתיחה באפליקציה");
     expect(res.text).toContain("להמשיך בדפדפן");
@@ -399,9 +400,9 @@ describe("GET /i/:code (the public landing page)", () => {
       expect(res.text).not.toContain("<script");
       expect(res.text).not.toContain("מזמין/ה");
     }
-    expect(bodies[1]!.text).toContain('href="arabicduolingo://friends"'); // a malformed code is not put into the links
+    expect(bodies[1]!.text).toContain('href="kifak://friends"'); // a malformed code is not put into the links
     expect(bodies[2]!.text).not.toContain("alert");
-    expect(bodies[0]!.text).toContain('href="arabicduolingo://add/ABCDEFGHJK"');
+    expect(bodies[0]!.text).toContain('href="kifak://add/ABCDEFGHJK"');
 
     expect((await page(c, code)).text).toContain("Soon Gone");
     await c.send("DELETE", "/v1/me", undefined, inviter.bearer);
