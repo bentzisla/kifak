@@ -33,6 +33,19 @@ const GENDERS: Gender[] = ['m', 'f'];
  */
 const parts = (s: string) => s.split(' / ');
 const CLASHING = new Set(['c.ilo']);
+/**
+ * CC-X01: items whose two forms follow a third person, the thing described or the listener, never the learner, so they are
+ * "A / B" items without byGender: a generated review asks every learner the same form with that form's own Hebrew and plays the
+ * same clip (with byGender a woman was asked "הוא נפטר" and shown and played توفّت, asked "היה לו" for كان عندها, "גבוה" for طويلة).
+ */
+const REFERENT = [
+  'c.ma_raah', 'c.ma_ija', 'c.lissa_ma_ija', 'c.kaan_byishtghil', 'c.kaan_endu', 'c.biqdar', 'c.itwaffa', 'c.allah_yir7amo', 'c.shu_shaklo',
+  'w.taweel', 'w.qaseer', 'w.jdeed', 'w.adeem', 'w.ahmar', 'w.azraq', 'w.akhdar', 'w.aswad', 'w.abyad', 'w.kbeer', 'w.zghir', 'w.zaaki', 'w.helw',
+  'w.3atlaan', 'w.shaghghaal', 'w.kharbaan', 'w.maqtoo3', 'c.mish_mneeh', 'c.mish_jaay',
+  'w.shatir', 'w.hadi', 'w.tayyeb', 'w.kaslaan', 'w.latif', 'w.zameel', 'w.mudeer', 'w.jaar',
+  // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
+  'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
+];
 const twoForms = (i: LexiconItem) => !i.text.byGender && !hasBlank(i) && parts(i.text.ar).length > 1;
 const askedOf = (i: LexiconItem): { text: ArText; he: string } =>
   twoForms(i) && !CLASHING.has(i.id)
@@ -242,6 +255,28 @@ describe('generateItemExercise on the real course (everything learned)', () => {
   });
 });
 
+describe('byGender only for the learner or the addressee (CC-X01, CD-01, CD-02, CD-07, CC-2002)', () => {
+  it('asks every learner the same form with its own Hebrew, plays the same clip and accepts that form for both', () => {
+    for (const id of REFERENT) {
+      const item = lexicon[id]!;
+      expect(item, id).toBeDefined();
+      expect(ttsClipFor(item.text, 'f').key, `${id}: same clip for both learners`).toBe(ttsClipFor(item.text, 'm').key);
+      const say = gen(id, { stability: 30 })!;
+      if (say.kind !== 'say_he_to_ar') throw new Error(`${id}: expected say_he_to_ar`);
+      const first = parts(item.text.ar)[0]!;
+      expect(say.target.byGender, id).toBeUndefined();
+      expect(say.target.ar, id).toBe(first);
+      expect(say.promptHe, id).toBe(parts(item.he[0]!)[0]);
+      const typed = gen(id, { stability: 30, skipSpeaking: true })!;
+      for (const g of GENDERS) {
+        const ctx = { addressGender: g, lexicon };
+        expect(correctAnswerFor(say, ctx), `${id} ${g}`).toEqual({ kind: 'stt', transcript: first });
+        expect(checkAnswer(typed, { kind: 'typed', mode: 'ar', text: first }, ctx).verdict, `${id} ${g} types the asked form`).toBe('correct');
+      }
+    }
+  });
+});
+
 describe('items written as two forms "A / B" (open item N5)', () => {
   const items = wordsAndChunks.filter((i) => twoForms(i) && !CLASHING.has(i.id));
   const stt = (ex: Exercise, transcript: string) => checkAnswer(ex, { kind: 'stt', transcript }, { addressGender: 'm', lexicon }).verdict;
@@ -252,6 +287,8 @@ describe('items written as two forms "A / B" (open item N5)', () => {
         'c.3aleeh', 'c.3ind_doktor', 'c.darast', 'c.fataht', 'c.fiha', 'c.haka', 'c.ilo', 'c.li3ibt', 'c.ma_booja3ni', 'c.meen_hada', 'c.nimt', 'c.sabht', 'c.shribt', 'c.shu_hada', 'c.smi3t', 'c.surt', 'c.bijannin', 'w.mumtaaz', 'w.miskeen', 'w.saahbi', 'w.majnoon',
         // catch-up lessons: adjectives m / f, the verbs "I / he" (or "I / she, you"), a singular / plural
         'w.ndeef', 'w.wisekh', 'w.maftooh', 'w.msakkar', 'c.bidhak', 'c.babki', 'c.bkhaaf', 'c.inbasatt', 'c.tmashsheet', 'c.tarakt', 'c.inwaladt', 'c.3isht', 'c.ballasht', 'c.kammalt', 'w.dayf', 'c.3azamt',
+        // CC-X01: a third person, the thing described or the listener, written as "A / B" instead of byGender
+        ...REFERENT,
       ].filter((id) => lexicon[id]).sort(),
     );
   });
@@ -279,7 +316,8 @@ describe('items written as two forms "A / B" (open item N5)', () => {
       // The second form has another meaning ("הוא נהיה", "עליה"): only the item's `acceptedVariants` make it right. Typed, so the
       // check is exact (speech scoring is fuzzy: درس can pass for درست, عليها for عليه).
       expect([ex.target, ...(ex.alsoAccept ?? [])].map((t) => t.ar), item.id).not.toContain(second);
-      const lenient = (item.acceptedVariants ?? []).includes(second!);
+      // A form that differs only in harakat (بوعدك / بوعدكِ: the listener's gender) is the same answer once typed or heard.
+      const lenient = (item.acceptedVariants ?? []).includes(second!) || normalizeArabic(second!) === normalizeArabic(first!);
       const typed = gen(item.id, { stability: 30, skipSpeaking: true })!;
       const ctx = { addressGender: 'm' as const, lexicon };
       expect(checkAnswer(typed, { kind: 'typed', mode: 'ar', text: first! }, ctx).verdict, item.id).toBe('correct');

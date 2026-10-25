@@ -330,6 +330,42 @@ function validateLexiconItem(item, file, idx, ctx) {
   }
   checkHeExamples(item, where, file, report);
   checkArTexts(item, where, file, report);
+  checkByGenderPerson(item, where, file, report);
+}
+
+/**
+ * CC-X01: `byGender` is resolved by the learner's gender (docs/05 §2), so it may only hold the learner's own form (تعبان / تعبانة)
+ * or the form addressed to the learner (تعال / تعالي). Two forms that follow a third person or the thing described (كان عنده /
+ * كان عندها, توفّى / توفّت, طويل / طويلة) are written as "A / B" without `byGender`, each form with its own Hebrew
+ * ("היה לו / היה לה"): a generated review then asks every learner the first form with its own meaning (`askedForm`).
+ * Caught here: a third-person pronoun in `he`, or forms that differ as a third person (عنده / عندها, راح / راحت, بيقدر / بتقدر).
+ * An adjective of a thing (كبير / كبيرة "גדול") cannot be told from the learner's own adjective by rule: reviewers check those.
+ */
+const HE_THIRD_PERSON = new Set(['הוא', 'היא', 'לו', 'לה', 'שלו', 'שלה', 'אותו', 'אותה', 'עליו', 'עליה', 'איתו', 'איתה', 'אליו', 'אליה', 'ממנו', 'ממנה', 'בשבילו', 'בשבילה']);
+const AR_MARKS = /[ً-ٰٟـ]/g;
+function thirdPersonPair(m, f) {
+  const mw = m.replace(AR_MARKS, '').split(/\s+/), fw = f.replace(AR_MARKS, '').split(/\s+/);
+  if (mw.length !== fw.length) return null;
+  for (let i = 0; i < mw.length; i++) {
+    const a = mw[i].replace(/[؟?!.,،]+$/, ''), b = fw[i].replace(/[؟?!.,،]+$/, '');
+    if (a === b) continue;
+    if (/[هو]$/.test(a) && b === `${a.slice(0, -1)}ها`) return `${a} / ${b}`; // his / her: عنده / عندها, شكلو / شكلها
+    if (b === `${a}ت` || (/[اى]$/.test(a) && b === `${a.slice(0, -1)}ت`)) return `${a} / ${b}`; // he / she did: راح / راحت, إجا / إجت
+    if (a.startsWith('بي') && b === `بت${a.slice(2)}`) return `${a} / ${b}`; // he / she does: بيقدر / بتقدر
+  }
+  return null;
+}
+function checkByGenderPerson(item, where, file, report) {
+  const bg = isObj(item.text) && isObj(item.text.byGender) ? item.text.byGender : null;
+  if (!bg) return;
+  const pronoun = (Array.isArray(item.he) ? item.he : [])
+    .filter(isStr)
+    .flatMap((h) => h.replace(/[֑-ׇ]/g, '').split(/[^א-ת]+/))
+    .find((w) => HE_THIRD_PERSON.has(w));
+  const pair = isObj(bg.m) && isObj(bg.f) && isStr(bg.m.ar) && isStr(bg.f.ar) ? thirdPersonPair(bg.m.ar, bg.f.ar) : null;
+  if (!pronoun && !pair) return;
+  report.error(file, `${where}.text.byGender`,
+    `byGender follows the learner (their own form or the form addressed to them), but ${pronoun ? `he names a third person ("${pronoun}")` : `the forms differ as a third person (${pair})`}: write the item as "A / B" without byGender, each form with its own Hebrew ("היה לו / היה לה"), CC-X01`);
 }
 
 /** An item whose Arabic lists several examples ("a · b · c") carries one Hebrew meaning per example in `heExamples`. */

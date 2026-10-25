@@ -134,8 +134,7 @@ items:
         ar: رايحة
         heTranslit: רַאיְחַה
   he:
-  - הולך
-  - הולכת
+  - "{הולך|הולכת}"
   pos: adj
   msaContrast:
     ar: ذاهب / ذاهبة
@@ -159,8 +158,7 @@ items:
         ar: رايحة على ___
         heTranslit: רַאיְחַה עַלַא ___
   he:
-  - הולך ל־___
-  - הולכת ל־___
+  - "{הולך ל־___|הולכת ל־___}"
   pos: phrase
   hearAlso:
   - ar: رايح ع حيفا / رايحة ع حيفا
@@ -185,8 +183,7 @@ items:
         ar: جايّة
         heTranslit: גַ'איֶּה
   he:
-  - בא
-  - באה
+  - "{בא|באה}"
   pos: adj
   msaContrast:
     ar: قادم
@@ -210,8 +207,7 @@ items:
         ar: جايّة من ___
         heTranslit: גַ'איֶּה מִן ___
   he:
-  - בא מ־___
-  - באה מ־___
+  - "{בא מ־___|באה מ־___}"
   pos: phrase
   audio: []
   introducedIn: u13.l2
@@ -232,8 +228,7 @@ items:
         ar: وين رايحة؟
         heTranslit: וֵין רַאיְחַה?
   he:
-  - לאן אתה הולך?
-  - לאן את הולכת?
+  - "{לאן אתה הולך?|לאן את הולכת?}"
   pos: phrase
   msaContrast:
     ar: إلى أين تذهب؟
@@ -363,8 +358,7 @@ items:
         ar: وقّفي هون
         heTranslit: וַאְאְפִי הוֹן
   he:
-  - עצור כאן
-  - עצרי כאן
+  - "{עצור כאן|עצרי כאן}"
   pos: phrase
   msaContrast:
     ar: توقف هنا
@@ -392,8 +386,7 @@ items:
         ar: اطلعي
         heTranslit: אִטְלַעִי
   he:
-  - עלה
-  - עלי
+  - "{עלה|עלי}"
   pos: phrase
   msaContrast:
     ar: اصعد
@@ -421,8 +414,7 @@ items:
         ar: انزلي
         heTranslit: אִנְזְלִי
   he:
-  - רד
-  - רדי
+  - "{רד|רדי}"
   pos: phrase
   audio: []
   introducedIn: u13.l3
@@ -472,8 +464,7 @@ items:
         ar: بتروحي
         heTranslit: בִּתְרוּחִי
   he:
-  - אתה הולך
-  - את הולכת
+  - "{אתה הולך|את הולכת}"
   pos: phrase
   audio: []
   introducedIn: u13.l4
@@ -494,8 +485,7 @@ items:
         ar: متأخّرة
         heTranslit: מִתְאַחַּ'רַה
   he:
-  - מאחר
-  - מאחרת
+  - "{מאחר|מאחרת}"
   pos: adj
   audio: []
   introducedIn: u13.l4

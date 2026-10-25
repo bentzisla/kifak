@@ -56,6 +56,8 @@ Everything is an error unless it is listed under "Warnings".
 
 **Hebrew copy** (lexicon, units, lessons, `course.yaml` titles, `characters.yaml`): « » and half-written or unknown markup are errors (only `{ar:...}` and `{b:...}` exist; no Hebrew inside `{ar:}`); slash-gender forms such as `תוכל/י` are errors (write `{תוכל|תוכלי}`); `ו/או` is allowed. Skipped: `ar`, `arVocalized`, `heTranslit`.
 
+**`byGender` follows the learner** (CC-X01): a lexicon item with `byGender` whose `he` names a third person (הוא, היא, לו, לה, שלו, שלה, אותו, אותה …) or whose forms differ as a third person (عنده / عندها, راح / راحت, بيقدر / بتقدر) is an error; write it as "A / B" without `byGender`. Adjectives of a thing cannot be told apart by rule.
+
 **`heExamples`**: an item whose Arabic lists examples with ` · ` needs one Hebrew meaning per example, in every gender variant (count mismatch, empty entry or no list are errors).
 
 ### Warnings (exit 0)
