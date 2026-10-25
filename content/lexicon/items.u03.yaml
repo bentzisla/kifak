@@ -505,7 +505,7 @@ items:
   pos: adv
   msaContrast:
     ar: كثير
-    note: "{ar:ث}→t ו-{ar:ثير} נשמע ספרותי"
+    note: "כך כותבים בספרים; בדיבור {ar:ث} נשמעת ת: {ar:كتير}"
   audio:
   - voiceId: samira
     file: w.kteer.samira.m4a

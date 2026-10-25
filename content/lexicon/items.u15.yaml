@@ -10,7 +10,7 @@ items:
   pos: phrase
   msaContrast:
     ar: من المتحدّث؟
-    note: מַן של בית הספר; אצלנו {ar:مين}. לא {ar:من معي؟}
+    note: "כך מדברים בחדשות ובספרים; בטלפון עונים {ar:ألو؟}, ושואלים מי מדבר ב-{ar:مين معي؟}"
   hearAlso:
   - ar: الو
     heTranslit: אַלּוֹ
@@ -91,7 +91,7 @@ items:
   pos: phrase
   msaContrast:
     ar: انتظر
-    note: ציווי מספר הלימוד; {ar:استنّى} כבר מ-U10
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:لحظة} או {ar:استنّى}"
   audio: []
   introducedIn: u15.l1
   tags:
@@ -108,7 +108,7 @@ items:
   pos: noun
   msaContrast:
     ar: رقم الهاتف
-    note: התשובה הנדרשת {ar:نمرة}. {ar:رقم} רק hear-also
+    note: "{ar:رقم} נשמע גם בדיבור, אבל אצלנו אומרים בעיקר {ar:نمرة}"
   hearAlso:
   - ar: رقم
     heTranslit: רַאְם
@@ -164,7 +164,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف أكلمك
-    note: "{ar:سوف} בבלוק-ליסט. אין כאן {ar:رح}. {ar:بحكيلك} הוא אגיד לך, לא נרדף"
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:بحكيك بعدين}. שימו לב: {ar:بحكيلك} פירושו \"אגיד לך\""
   audio: []
   introducedIn: u15.l2
   tags:
@@ -423,7 +423,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أسمعك
-    note: לא + פועל ספרותי; בדיבור {ar:ما} + ב
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:ما بسمعك}"
   audio: []
   introducedIn: u15.l4
   tags:
@@ -480,7 +480,7 @@ items:
   pos: noun
   msaContrast:
     ar: ضجة
-    note: רעש בטקסט כתוב; התשובה הנדרשת {ar:دوشة}
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:دوشة}"
   hearAlso:
   - ar: ضجة
     heTranslit: צַ'גַ'ה
@@ -617,7 +617,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ليس الآن
-    note: "{ar:ليس} ועכשיו הספרותי בבלוק-ליסט"
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:مش هلّق}"
   audio: []
   introducedIn: u15.l5
   tags:

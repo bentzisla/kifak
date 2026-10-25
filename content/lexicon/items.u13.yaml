@@ -100,7 +100,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أذهب
-    note: "{ar:أريد} בבלוק-ליסט; אחרי {ar:بدّي} בלי ב, ולא {ar:أروّح}"
+    note: "כך מדברים בחדשות ובספרים; בדיבור {ar:بدّي أروح}: אחרי {ar:بدّي} הפועל בלי {ar:ب}"
   audio: []
   introducedIn: u13.l1
   tags:
@@ -254,7 +254,7 @@ items:
   pos: prep
   msaContrast:
     ar: إلى
-    note: אל המדובר אינו {ar:إلى}
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:على} (או רק {ar:ع})"
   hearAlso:
   - ar: عالباص
     heTranslit: עַלבַּאס

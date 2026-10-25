@@ -146,7 +146,7 @@ items:
   pos: noun
   msaContrast:
     ar: أذن
-    note: צורה מילונית; התשובה הנדרשת {ar:دان}
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:دان}"
   hearAlso:
   - ar: أذن
     heTranslit: אֻדְ'ן
@@ -177,7 +177,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما بك
-    note: "{ar:ماذا} בבלוק-ליסט; אומרים {ar:شو مالك}"
+    note: "כך מדברים בחדשות ובספרים; בדיבור שואלים {ar:شو مالك}"
   hearAlso:
   - ar: شو فيك؟
     heTranslit: שוּ פִיכּ?
@@ -540,7 +540,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لست
-    note: "{ar:ليس} בבלוק-ליסט; אומרים {ar:مش}"
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:مش}"
   audio: []
   introducedIn: u16.l4
   tags:
@@ -602,7 +602,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أرى الطبيب
-    note: "{ar:أريد} בבלוק-ליסט; אחרי {ar:بدّي} ולא העבר {ar:شاف}"
+    note: "כך מדברים בחדשות ובספרים; בדיבור {ar:بدّي أشوف}: אחרי {ar:بدّي} הפועל בלי {ar:ب}"
   audio: []
   introducedIn: u16.l5
   tags:

@@ -409,7 +409,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أحبّ
-    note: בדיבור {ar:ما} + ב
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:ما بحبّ}"
   audio: []
   introducedIn: u09.l4
   tags:

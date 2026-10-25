@@ -231,7 +231,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كم الكيلو؟ / بكم؟ / كام
-    note: "{ar:كم} ספרותי; {ar:كام}/{ar:بكام} מצרי — אסורים כתשובה נדרשת"
+    note: "{ar:كم} כתוב בספרים, ו-{ar:كام} / {ar:بكام} מצרית; אצלנו שואלים {ar:قدّيش}"
   audio: []
   introducedIn: u10.l2
   tags:
@@ -300,7 +300,7 @@ items:
   pos: phrase
   msaContrast:
     ar: هيا
-    note: מילת רחוב, לא ספר
+    note: "כך כתוב בספרים; בדיבור אומרים {ar:يلّا}"
   audio: []
   introducedIn: u10.l3
   tags:
@@ -381,9 +381,6 @@ items:
   he:
   - בוא / בואי
   pos: phrase
-  msaContrast:
-    ar: هيا
-    note: נשמע כמו טקס
   hearAlso:
   - ar: تعي
     heTranslit: תַעִי
