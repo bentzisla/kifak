@@ -2,7 +2,7 @@
 // and the tests in tools/tts-eleven. Dependency-free and pure, except loadApplied (reads tools/tts-eleven/applied).
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { appliedDir } from './paths.mjs';
+import { appliedDir, azureLegacyPath } from './paths.mjs';
 
 /**
  * From this unit on, a clip is ElevenLabs only: Azure never makes it, not even as the first clip of a new line
@@ -45,6 +45,15 @@ export function loadApplied(dir = appliedDir) {
   return applied;
 }
 
+/**
+ * The Azure clips the course still plays (azure-legacy.json): the keys that had an Azure mp3 on 2026-10-25, when Ben's
+ * rule "no new Azure clip, ever" (ADR 0015 §5b) was built into the tools. The list only shrinks: a key leaves it when
+ * its line gets an ElevenLabs take or leaves the course (legacy.mjs), and nothing adds to it.
+ */
+export function loadAzureLegacy(path = azureLegacyPath) {
+  return new Set(JSON.parse(readFileSync(path, 'utf8')));
+}
+
 /** Units whose audio is ElevenLabs: a whole-unit list (`eleven-u17.json`, not `eleven-u15l5.json`) or unit >= 25. */
 export function elevenUnits(applied, unitIds) {
   const units = new Set([...applied.values()].map((f) => /^eleven-(u\d+)\.json$/.exec(f)?.[1]).filter(Boolean));
@@ -59,14 +68,18 @@ export function elevenUnits(applied, unitIds) {
  * @param applied Map key -> applied-list file (loadApplied)
  * @param lexicon course.lexicon (for `lexicon:` sources)
  * @param revoice (row) => true when a --revoice-* flag asks for this row
+ * @param legacy Set of the keys Azure already voiced (loadAzureLegacy): only these may be remade with Azure
+ * @param allowAzure --allow-azure: Azure may also make a key that is not in the legacy list (ADR 0015 §5b says never)
  * @returns {{ synthesize, waiting, revoiceSkipped, appliedMissing, unapplied }}
- *   synthesize: rows Azure makes (missing, or revoiced), never an ElevenLabs-only row nor an applied key;
- *   waiting: ElevenLabs-only rows in no applied list (silent or not yet ElevenLabs: they wait for a take);
+ *   synthesize: rows Azure makes (missing, or revoiced): legacy keys only unless allowAzure, never an ElevenLabs-only
+ *     row nor an applied key;
+ *   waiting: rows in no applied list that Azure may not make (ElevenLabs-only rows, and new keys of earlier units
+ *     without allowAzure; silent or not yet ElevenLabs: they wait for a take);
  *   revoiceSkipped: rows a --revoice-* flag matched but that are applied or ElevenLabs only;
  *   appliedMissing: applied keys with no mp3 (restore the file from git, Azure must not fill it);
  *   unapplied: Map unit -> keys of an ElevenLabs unit (elevenUnits) that are in no applied list.
  */
-export function planGenerate({ manifest, have, applied, lexicon, revoice = () => false, limit = Infinity }) {
+export function planGenerate({ manifest, have, applied, lexicon, revoice = () => false, limit = Infinity, legacy = new Set(), allowAzure = false }) {
   const synthesize = [];
   const waiting = [];
   const revoiceSkipped = [];
@@ -86,7 +99,9 @@ export function planGenerate({ manifest, have, applied, lexicon, revoice = () =>
       else if (!missing && revoice(row)) revoiceSkipped.push(row);
       continue;
     }
-    if (missing || revoice(row)) synthesize.push(row);
+    if (!missing && !revoice(row)) continue;
+    if (allowAzure || legacy.has(row.key)) synthesize.push(row);
+    else if (missing) waiting.push(row);
   }
   return { synthesize: synthesize.slice(0, limit), waiting, revoiceSkipped, appliedMissing, unapplied: new Map([...unapplied].sort()) };
 }
@@ -95,6 +110,21 @@ export function planGenerate({ manifest, have, applied, lexicon, revoice = () =>
 export function pruneList({ names, manifest, applied }) {
   const keep = new Set(manifest.map((r) => r.key));
   return names.filter((n) => /^[0-9a-f]{16}\.mp3$/.test(n) && !keep.has(n.slice(0, -4)) && !applied.has(n.slice(0, -4)));
+}
+
+/**
+ * The audio gate of the whole course (ADR 0015 §5b, audit AUD-02/AUD-05): rows with no mp3 (`silent`: the app plays
+ * nothing, there is no device voice), and rows whose mp3 is in no applied list and not in the Azure legacy list
+ * (`newAzure`: a clip made by Azure after 2026-10-25, or an unrecorded file). `staleLegacy`: legacy keys that are applied
+ * now or no longer a row (`node tools/tts-azure/legacy.mjs` drops them).
+ */
+export function audioGaps({ manifest, have, applied, legacy }) {
+  const rows = new Set(manifest.map((r) => r.key));
+  return {
+    silent: manifest.filter((r) => !have.has(r.key)).map((r) => r.key),
+    newAzure: manifest.filter((r) => have.has(r.key) && !applied.has(r.key) && !legacy.has(r.key)).map((r) => r.key),
+    staleLegacy: [...legacy].filter((k) => applied.has(k) || !rows.has(k)),
+  };
 }
 
 /**

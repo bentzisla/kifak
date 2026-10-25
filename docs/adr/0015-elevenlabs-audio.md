@@ -1,6 +1,6 @@
 # ADR 0015 · Course audio moves from Azure to ElevenLabs (Eleven v4), one unit at a time, every clip heard before it ships
 
-- Status: **accepted**, amended 2026-10-20 (§5a), 2026-10-23 (§1a, character voices) and 2026-10-24 (§1b, the speaker of a text) (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
+- Status: **accepted**, amended 2026-10-20 (§5a), 2026-10-23 (§1a, character voices) 2026-10-24 (§1b, the speaker of a text) and 2026-10-25 (§5b, no new Azure clip in any unit) (Ben, 2026-10-15: "מאשר, תמזג את ה-ADR". Proposed 2026-10-14: "תכתוב את ה-ADR עכשיו", after the u15.l5 pilot; same day: "תתחיל כרגע מסקשן 3 והלאה בלבד, אחרי זה נחזור אחורה אם יהיה צורך"; the model and spelling follow his blind listening test on u17, §1.)
 - Amends: [docs/02-architecture.md](../02-architecture.md) (the Audio row: Azure neural TTS) and [tools/tts-azure/README.md](../../tools/tts-azure/README.md) (Azure as the only source of clips). **Not** amended: clips are pre-generated, committed and bundled or packed (ADR 0002, ADR 0007 §4); a missing clip stays silent, the device voice is never used; vendor keys never go in the app; the clip key and the app's clip map.
 
 ## Context
@@ -70,9 +70,18 @@ Ben, 2026-10-20, when Section 4 was started: "שים לב, 0 שמע מ-Azure, ר
 - A unit is merged only when every clip it plays is an ElevenLabs take listed in an applied list; a test fails otherwise. A line that no spelling gets right is rewritten (another wording of the same meaning), never left on Azure and never silent.
 - §4 (Ben hears every clip, marking only the bad ones) still applies.
 
+### 5b. No new Azure clip, in any unit (amendment, 2026-10-25)
+
+Ben, 2026-10-23: no more Azure; every new or changed line gets an ElevenLabs take, and no line ships on an Azure clip. The full scan of 2026-10-25 (`docs/audit/2026-10-25-full-scan`, AUD-02, DOC-04; Ben accepted its fix #14 the same day) found the rule only in agents' memory, while the tools still gave every new pre-u25 key an Azure clip. For every unit this replaces the "first an Azure clip" rule of §5:
+
+- `tools/tts-azure/azure-legacy.json` lists the 1,521 keys that had an Azure clip on 2026-10-25. Azure may remake only those (a `--revoice-*` run, or restoring a deleted file). A new or changed key in any unit waits for an ElevenLabs take and is silent until one is applied; `generate.mjs` lists it. `--allow-azure` exists for a trial Ben asks for, never for a clip that ships.
+- The list only shrinks: `node tools/tts-azure/legacy.mjs` drops a key that is applied or no longer a clip, and nothing adds one.
+- One test (`tools/tts-eleven/eleven-only.test.mjs`, run by `pnpm check`, which the phone build and the Worker deploy run first) fails when a clip of the course has no mp3, when an mp3 is in no applied list and not in the legacy list, when the legacy list holds a stale key, or when `manifest.json` is stale.
+- The legacy Azure clips are a revoice backlog (Sections 0–2 mostly), not an accepted state.
+
 ### 6. What must not silently undo it
 
-- Editing a line's `heTranslit` or voice makes a new key: `pnpm tts:generate` gives it Azure, `--prune` deletes the ElevenLabs file. The generate step reports keys of moved units that are not in an applied list, so they go back on the listening list.
+- Editing a line's `heTranslit` or voice makes a new key: it waits for an ElevenLabs take (§5b), and `--prune` deletes the ElevenLabs file of the old key. The generate step reports keys of moved units that are not in an applied list, so they go back on the listening list.
 - `tts:generate --revoice-*` overwrites existing keys with Azure. Those flags skip keys that are in an applied list.
 - Clips are never regenerated on demand: the same text gives a different take each time, so accepted clips are committed and stay.
 

@@ -9,7 +9,7 @@
 //   <clips dir>  the first takes of pilot.mjs (<key>.mp3, take t0); its sent.json gives the text sent per key
 //   --take       use retake n of a key instead (<takes dir>/<key>.t<n>.mp3, text from that dir's takes-*.json)
 //   --takes      the retake.mjs output dir (default: <clips dir>)
-//   --exclude    lines Ben rejected: left out (they keep their Azure clip)
+//   --exclude    lines Ben rejected: left out (they keep their Azure clip; a new line stays silent until a take passes)
 //   --respell, --qaf, --imala, --text: only for a first take with no sent.json entry (a clips dir made before pilot.mjs
 //                logged it); the text is then recomputed as pilot.mjs made it, so pass the options of that run.
 // A key already in another applied list keeps that clip unless --take names it. Lines with Latin letters or digits
@@ -174,11 +174,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (r.pending.length) console.log(`NOT applied, the speaker's voice is pending in voices.json: ${r.pending.join(' ')}`);
   if (r.wrongVoice.length) console.log(`NOT applied, take made in another voice than voices.json names (make a new take):\n  ${r.wrongVoice.join('\n  ')}`);
   console.log(`${args.includes('--dry-run') ? 'would apply' : 'applied'} ${r.rows.length} clips -> ${r.file}`);
-  if (r.excluded.length) console.log(`excluded (keep Azure): ${r.excluded.join(' ')}`);
+  if (r.excluded.length) console.log(`excluded (keep their Azure clip, or no clip yet): ${r.excluded.join(' ')}`);
   if (r.elsewhere.length) console.log(`already ElevenLabs in another list (kept; name them with --take to replace):\n  ${r.elsewhere.join('\n  ')}`);
   if (r.noClip.length) console.log(`no first take in ${clipsDir} (not applied): ${r.noClip.join(' ')}`);
   if (r.recomputed.length) {
     console.log(`no sent.json entry, \`sent\` recomputed with the options given (wrong if respell.json changed since that run): ${r.recomputed.join(' ')}`);
   }
-  console.log('Next: pnpm build-content, node --test tools/tts-eleven (the Section 4 gate), commit the mp3s and the applied list.');
+  console.log('Next: node tools/tts-azure/legacy.mjs (drops the Azure keys this replaced), pnpm build-content, cd tools/tts-eleven && node --test (the audio gate), commit the mp3s, the applied list and azure-legacy.json.');
 }

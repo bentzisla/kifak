@@ -19,7 +19,7 @@
 - A `story` exercise (only in a story lesson) has `titleHe`, `sceneHe` and 8–12 `lines`: exactly two characters besides `narrator` (at most 3 narrator lines), each line an `ArText` (no `byGender`) with 1–3 `phrases` `{ar, he}` whose `ar` values joined by one space equal `text.ar`, and 2–4 line `check`s (`meaning`, `reply` or `build`; at least 2 not `build`). Field-by-field description: `delegation/unit-pack/FORMAT.md` §5; rules: ADR 0014 §1.
 - Distractors: same part of speech, already-learned, never a correct synonym, never a gender-variant of the answer.
 - Gendered addressee text → use `byGender` with both `m` and `f`.
-- Audio: lexicon items carry `audio: []`. Clips are generated afterwards from `heTranslit` (`pnpm tts:manifest && pnpm tts:generate`); never write `AudioRef` entries by hand.
+- Audio: lexicon items carry `audio: []`. Clips are made afterwards from `heTranslit` as ElevenLabs takes Ben approves (`tools/tts-eleven/README.md`; no new Azure clip, ADR 0015 §5b); never write `AudioRef` entries by hand.
 - `importance` (1 = everyday core … 5 = rare) on every new lexicon item; without it the validator warns.
 - `reviewStatus: draft` on everything you write.
 

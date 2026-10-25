@@ -3,9 +3,9 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { coursePath, mp3Dir } from '../tts-azure/paths.mjs';
+import { coursePath, manifestPath, mp3Dir } from '../tts-azure/paths.mjs';
 import { buildManifest } from '../tts-azure/walk.mjs';
-import { ELEVEN_ONLY_FROM_UNIT, elevenOnlyGaps, isElevenOnly, loadApplied, planGenerate, pruneList, unitOfSource } from '../tts-azure/eleven-only.mjs';
+import { ELEVEN_ONLY_FROM_UNIT, audioGaps, elevenOnlyGaps, isElevenOnly, loadApplied, loadAzureLegacy, planGenerate, pruneList, unitOfSource } from '../tts-azure/eleven-only.mjs';
 
 const lexicon = {
   'w.old': { id: 'w.old', introducedIn: 'u10.l2' },
@@ -38,7 +38,7 @@ test('isElevenOnly: any source in u25 or later, a shared key included', () => {
 });
 
 test('planGenerate never gives Azure an ElevenLabs-only row, missing or revoiced', () => {
-  const plan = planGenerate({ manifest, have: new Set(), applied: new Map(), lexicon, revoice: () => true });
+  const plan = planGenerate({ manifest, have: new Set(), applied: new Map(), lexicon, revoice: () => true, allowAzure: true });
   assert.deepEqual(plan.synthesize.map((r) => r.key), [old.key, tip.key, moved.key]);
   assert.deepEqual(plan.waiting.map((r) => r.key), [newItem.key, shared.key, checkpoint.key, later.key]);
 });
@@ -50,7 +50,7 @@ test('planGenerate: --revoice-* skips applied keys, a missing applied key is rep
     [shared.key, 'eleven-u26.json'],
     [moved.key, 'eleven-u17.json'],
   ]);
-  const plan = planGenerate({ manifest, have, applied, lexicon, revoice: () => true });
+  const plan = planGenerate({ manifest, have, applied, lexicon, revoice: () => true, legacy: new Set([tip.key]) });
   assert.deepEqual(plan.synthesize.map((r) => r.key), [tip.key]);
   assert.deepEqual(plan.revoiceSkipped.map((r) => r.key), [old.key, newItem.key, shared.key, checkpoint.key, later.key]);
   assert.deepEqual(plan.appliedMissing.map((r) => r.key), [moved.key]);
@@ -73,9 +73,30 @@ test('planGenerate reports the keys of ElevenLabs units that are in no applied l
 });
 
 test('planGenerate --limit caps only what Azure makes', () => {
-  const plan = planGenerate({ manifest, have: new Set(), applied: new Map(), lexicon, limit: 1 });
+  const plan = planGenerate({ manifest, have: new Set(), applied: new Map(), lexicon, limit: 1, allowAzure: true });
   assert.deepEqual(plan.synthesize.map((r) => r.key), [old.key]);
   assert.equal(plan.waiting.length, 4);
+});
+
+test('planGenerate without --allow-azure remakes only legacy Azure keys; a new key waits for ElevenLabs (§5b)', () => {
+  const have = new Set([tip.key]);
+  const legacy = new Set([old.key, tip.key]);
+  const missing = planGenerate({ manifest, have, applied: new Map(), lexicon, legacy });
+  assert.deepEqual(missing.synthesize.map((r) => r.key), [old.key]); // a deleted legacy clip may be restored
+  assert.deepEqual(missing.waiting.map((r) => r.key), [newItem.key, shared.key, checkpoint.key, later.key, moved.key]);
+  const revoiced = planGenerate({ manifest, have: new Set([tip.key, moved.key]), applied: new Map(), lexicon, legacy, revoice: () => true });
+  assert.deepEqual(revoiced.synthesize.map((r) => r.key), [old.key, tip.key]);
+});
+
+test('audioGaps: a silent row, a new Azure clip and a stale legacy key', () => {
+  const rows = [old, tip, moved];
+  const gaps = audioGaps({
+    manifest: rows,
+    have: new Set([old.key, tip.key]),
+    applied: new Map([['ffffffffffffffff', 'eleven-u10.json']]),
+    legacy: new Set([old.key, 'ffffffffffffffff', 'eeeeeeeeeeeeeeee']),
+  });
+  assert.deepEqual(gaps, { silent: [moved.key], newAzure: [tip.key], staleLegacy: ['ffffffffffffffff', 'eeeeeeeeeeeeeeee'] });
 });
 
 test('pruneList deletes keys that left the manifest, never an applied key', () => {
@@ -107,4 +128,21 @@ test('gate: every clip of u25 or later is an applied ElevenLabs mp3', { skip: !e
   const how = 'run the Section 4 flow in tools/tts-eleven/README.md (lines.mjs, pilot.mjs, page.mjs, apply.mjs)';
   assert.deepEqual(gaps.silent, [], `ElevenLabs-only clips with no mp3 (silent in the app): ${how}`);
   assert.deepEqual(gaps.notApplied, [], `ElevenLabs-only clips in no applied list (Azure or unrecorded audio): ${how}`);
+});
+
+test('gate: every clip is ElevenLabs or a legacy Azure clip, none is silent, the manifest is current (ADR 0015 §5b)', { skip: !existsSync(coursePath) && 'run pnpm build-content first' }, () => {
+  const course = JSON.parse(readFileSync(coursePath, 'utf8'));
+  const manifest = buildManifest(course);
+  assert.deepEqual(JSON.parse(readFileSync(manifestPath, 'utf8')), manifest, 'tools/tts-azure/manifest.json is stale: run pnpm tts:manifest and commit it');
+  const have = new Set(readdirSync(mp3Dir).filter((n) => /^[0-9a-f]{16}\.mp3$/.test(n)).map((n) => n.slice(0, 16)));
+  const gaps = audioGaps({ manifest, have, applied: loadApplied(), legacy: loadAzureLegacy() });
+  const how = 'record an ElevenLabs take (tools/tts-eleven/README.md: lines.mjs, pilot.mjs, page.mjs, apply.mjs)';
+  assert.deepEqual(gaps.silent, [], `clips with no mp3 (silent in the app; there is no device voice): ${how}`);
+  assert.deepEqual(gaps.newAzure, [], `mp3s in no applied list and not in tools/tts-azure/azure-legacy.json (a new Azure clip): ${how}`);
+  assert.deepEqual(gaps.staleLegacy, [], 'azure-legacy.json lists keys that are ElevenLabs now or gone: run node tools/tts-azure/legacy.mjs');
+});
+
+test('azure-legacy.json only shrinks', () => {
+  // 1521 Azure clips on 2026-10-25. Lower this when legacy.mjs drops keys; never raise it (ADR 0015 §5b).
+  assert.ok(loadAzureLegacy().size <= 1521);
 });

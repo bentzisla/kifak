@@ -36,7 +36,7 @@ The flow above runs as three project subagents in `.cursor/agents/`, driven unit
 | `pack-formatter` | T3, Flash-class | approved spec → `delegation/unit-pack/out/uNN.pack.yaml` → import → validator green |
 | `content-reviewer` | T2, Sonnet-class, read-only | spec + pack + content → `approve` / `fix` / `escalate-to-T1` |
 
-The orchestrator (T1) runs them in order per unit, spot-checks specs (≥ 1 in 5), sends `fix` lists back to the formatter (or the designer when the fix is linguistic), and never lets a model set `native_approved`. Audio is generated afterwards with `pnpm tts:manifest && pnpm tts:generate` (`tools/tts-azure`).
+The orchestrator (T1) runs them in order per unit, spot-checks specs (≥ 1 in 5), sends `fix` lists back to the formatter (or the designer when the fix is linguistic), and never lets a model set `native_approved`. Audio comes afterwards: `pnpm tts:manifest` lists the new clips, and each gets an ElevenLabs take Ben approves (`tools/tts-eleven/README.md`; no new Azure clip, ADR 0015 §5b).
 
 ## Rules for every brief
 
