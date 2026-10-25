@@ -146,7 +146,7 @@ describe("appClipKeys (real content and real tts manifest)", () => {
     expect(onlyLater.filter((k) => selected.has(k))).toEqual([]);
   });
 
-  it("is smaller than the full set, and full is every mp3 present", () => {
+  it("is smaller than the full set, and full is every mp3 present that the manifest lists", () => {
     expect(selected.size).toBeLessThan(present.length);
     expect(appClipKeys({ bundle, ttsRows: realRows, scope: "full", present })).toEqual([...present].sort());
   });
@@ -178,8 +178,8 @@ describe("appClipKeys (synthetic manifest)", () => {
     expect(appClipKeys({ bundle, ttsRows: rows, scope: "section1", present })).toEqual([K(1), K(2), K(5), K(6), K(11), K(12)]);
   });
 
-  it("full = every mp3 present, sorted, whatever the manifest says", () => {
-    expect(appClipKeys({ bundle, ttsRows: rows, scope: "full", present })).toEqual([...present].sort());
+  it("full = every mp3 present with a manifest row, sorted (an orphan mp3 such as K(10) stays out: audit AUD-03)", () => {
+    expect(appClipKeys({ bundle, ttsRows: rows, scope: "full", present })).toEqual([...present].filter((k) => k !== K(10)).sort());
   });
 });
 
