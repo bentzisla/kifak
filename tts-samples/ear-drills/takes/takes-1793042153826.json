@@ -1,0 +1,314 @@
+[
+ {
+  "key": "drill-t1a",
+  "take": 1,
+  "file": "drill-t1a.t1.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1a",
+  "take": 2,
+  "file": "drill-t1a.t2.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1a",
+  "take": 3,
+  "file": "drill-t1a.t3.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1b",
+  "take": 1,
+  "file": "drill-t1b.t1.mp3",
+  "text": "بِدَّك تشرب أَهْوِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1b",
+  "take": 2,
+  "file": "drill-t1b.t2.mp3",
+  "text": "بِدَّك تشرب أَهْوِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1b",
+  "take": 3,
+  "file": "drill-t1b.t3.mp3",
+  "text": "بِدَّك تشرب أَهْوِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2a",
+  "take": 1,
+  "file": "drill-t2a.t1.mp3",
+  "text": "بشتغل اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2a",
+  "take": 2,
+  "file": "drill-t2a.t2.mp3",
+  "text": "بشتغل اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2a",
+  "take": 3,
+  "file": "drill-t2a.t3.mp3",
+  "text": "بشتغل اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2b",
+  "take": 1,
+  "file": "drill-t2b.t1.mp3",
+  "text": "ما بشتغل اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2b",
+  "take": 2,
+  "file": "drill-t2b.t2.mp3",
+  "text": "ما بشتغل اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2b",
+  "take": 3,
+  "file": "drill-t2b.t3.mp3",
+  "text": "ما بشتغل اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t4a",
+  "take": 1,
+  "file": "drill-t4a.t1.mp3",
+  "text": "إنْتِهْ تعبان؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4a",
+  "take": 2,
+  "file": "drill-t4a.t2.mp3",
+  "text": "إنْتِهْ تعبان؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4a",
+  "take": 3,
+  "file": "drill-t4a.t3.mp3",
+  "text": "إنْتِهْ تعبان؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 1,
+  "file": "drill-t4b.t1.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 2,
+  "file": "drill-t4b.t2.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 3,
+  "file": "drill-t4b.t3.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t4d",
+  "take": 1,
+  "file": "drill-t4d.t1.mp3",
+  "text": "هِيِّهْ تعبانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4d",
+  "take": 2,
+  "file": "drill-t4d.t2.mp3",
+  "text": "هِيِّهْ تعبانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4d",
+  "take": 3,
+  "file": "drill-t4d.t3.mp3",
+  "text": "هِيِّهْ تعبانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "take": 1,
+  "file": "ear-p06-sef-gilad.t1.mp3",
+  "text": "صيف",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "take": 2,
+  "file": "ear-p06-sef-gilad.t2.mp3",
+  "text": "صيف",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "take": 3,
+  "file": "ear-p06-sef-gilad.t3.mp3",
+  "text": "صيف",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p07-tin2-m",
+  "take": 1,
+  "file": "ear-p07-tin2-m.t1.mp3",
+  "text": "تين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "ear-p07-tin2-m",
+  "take": 2,
+  "file": "ear-p07-tin2-m.t2.mp3",
+  "text": "تِين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "ear-p07-tin2-m",
+  "take": 3,
+  "file": "ear-p07-tin2-m.t3.mp3",
+  "text": "تِين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "ear-p07-tin2-f",
+  "take": 1,
+  "file": "ear-p07-tin2-f.t1.mp3",
+  "text": "تين",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "ear-p07-tin2-f",
+  "take": 2,
+  "file": "ear-p07-tin2-f.t2.mp3",
+  "text": "تِين",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "ear-p07-tin2-f",
+  "take": 3,
+  "file": "ear-p07-tin2-f.t3.mp3",
+  "text": "تِين",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "ear-p07-tin2-gilad",
+  "take": 1,
+  "file": "ear-p07-tin2-gilad.t1.mp3",
+  "text": "تين",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p07-tin2-gilad",
+  "take": 2,
+  "file": "ear-p07-tin2-gilad.t2.mp3",
+  "text": "تِين",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p07-tin2-gilad",
+  "take": 3,
+  "file": "ear-p07-tin2-gilad.t3.mp3",
+  "text": "تِين",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p10-hamam-f",
+  "take": 1,
+  "file": "ear-p10-hamam-f.t1.mp3",
+  "text": "حَمام",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "ear-p10-hamam-f",
+  "take": 2,
+  "file": "ear-p10-hamam-f.t2.mp3",
+  "text": "حَمَام",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "ear-p10-hamam-f",
+  "take": 3,
+  "file": "ear-p10-hamam-f.t3.mp3",
+  "text": "حَمَام",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "ear-p10-hamam-gilad",
+  "take": 1,
+  "file": "ear-p10-hamam-gilad.t1.mp3",
+  "text": "حَمام",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p10-hamam-gilad",
+  "take": 2,
+  "file": "ear-p10-hamam-gilad.t2.mp3",
+  "text": "حَمَام",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p10-hamam-gilad",
+  "take": 3,
+  "file": "ear-p10-hamam-gilad.t3.mp3",
+  "text": "حَمَام",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ }
+]
