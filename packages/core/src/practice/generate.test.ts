@@ -45,6 +45,14 @@ const REFERENT = [
   'w.shatir', 'w.hadi', 'w.tayyeb', 'w.kaslaan', 'w.latif', 'w.zameel', 'w.mudeer', 'w.jaar',
   // the Arabic ending is the listener's, while the Hebrew verb was the speaker's (CD-07, CC-2002)
   'c.boo3dak', 'c.ma_bisma3ak', 'c.ana_ma3ak', 'c.elbaqiyye_b7ayatak',
+  // D12 (D5, Ben 2026-10-25): formulas and questions said to someone, whose Hebrew does not show the listener's gender
+  // ("מה שלומך?", "רפואה שלמה"): "... (לגבר) / ... (לאישה)", so a woman is no longer taught the -ik form for everyone
+  'c.keefak', 'c.ahlan_feek', 'c.allah_ysalmak', 'c.law_samaht', 'c.tfaddal', 'c.shu_ismak', 'c.endak_wlad', 'w.axuuk',
+  'c.biddi_as2alak', 'c.ajabak', 'c.ma3ak', 'c.shu_numratak', 'c.bahkiik_baadeen', 'c.shu_maalak', 'c.salamtak',
+  'c.shu_3milt_mbareh', 'c.ween_kunt', 'c.shu_saar_ma3ak', 'c.ya3teek_el3afye', 'c.allah_y3afeek', 'c.3ala_albak',
+  'c.tislam_iidak', 'c.tikram', 'c.allah_yishfeek', 'c.allah_yin3im_3aleek', 'c.tisbah_3ala_kheer', 'c.w_inta_min_ahlo',
+  'c.keef_sahhtak', 'c.allah_ykhalleek', 'c.nawwart', 'c.sharraftna', 'c.wala_yhimmak', 'c.w_inta_bkheer',
+  'c.allah_ybaarik_feek', 'c.3u2baal_3indak', 'c.7ayaatak_elbaaqye', 'c.shu_ra2yak',
 ];
 const twoForms = (i: LexiconItem) => !i.text.byGender && !hasBlank(i) && parts(i.text.ar).length > 1;
 const askedOf = (i: LexiconItem): { text: ArText; he: string } =>
@@ -328,11 +336,12 @@ describe('items written as two forms "A / B" (open item N5)', () => {
       if (lenient) expect(stt(ex, second!), item.id).toBe('correct');
     }
     // Ben, 2026-10-21 (N5): the generic "מה זה?", "מי זה?", "לא כואב לי" accept the feminine form too; "עליו", "בתוכה",
-    // "אצל הרופא" and the u17-u18 verbs do not.
+    // "אצל הרופא" and the u17-u18 verbs do not. وإنتِ بخير is also said to a man in the Galilee (its hearAlso, u27).
     expect(items.filter((i) => (i.acceptedVariants ?? []).includes(parts(i.text.ar)[1]!)).map((i) => i.id).sort()).toEqual([
       'c.ma_booja3ni',
       'c.meen_hada',
       'c.shu_hada',
+      'c.w_inta_bkheer',
     ]);
     const surt = gen('c.surt', { stability: 30 })!;
     expect(surt).toMatchObject({ promptHe: 'נהייתי', target: { ar: 'صرت', heTranslit: 'צִרְת' } });
@@ -484,13 +493,30 @@ describe('distractors', () => {
     expectChecks(typing);
   });
 
-  it('never uses a distractor that has the same meaning (the duplicate "ברוך השם" chunks)', () => {
-    const a = lexicon['c.mashallah']!;
-    const b = lexicon['c.alhamdulillah']!;
-    expect(a.he[0]).toBe(b.he[0]);
+  it('never uses a distractor that has the same meaning (شكرا / يسلمو, both "תודה")', () => {
+    const a = lexicon['w.shukran']!;
+    const b = lexicon['c.yislamo']!;
+    expect(a.he).toContain('תודה');
+    expect(b.he).toContain('תודה');
     for (let s = 0; s < 20; s++) {
       expect(pickDistractors({ itemId: a.id, lexicon, learned: allIds, seed: `s${s}`, lessonOrder: order })).not.toContain(b.id);
       expect(pickDistractors({ itemId: b.id, lexicon, learned: allIds, seed: `s${s}`, lessonOrder: order })).not.toContain(a.id);
+    }
+  });
+
+  it('keeps apart glosses that used to collide (CA-07, CX-08, QA-08): one is no answer for the other', () => {
+    const pairs: [ItemId, ItemId][] = [
+      ['c.alhamdulillah', 'c.mashallah'], // ברוך השם: thanks vs admiration
+      ['c.ija', 'c.biji'], // הוא בא: past vs present
+      ['w.labane', 'w.abyad'], // לבנה: the cheese vs white
+    ];
+    for (const [a, b] of pairs) {
+      for (const [asked, other] of [[a, b], [b, a]] as const) {
+        const say = gen(asked, { stability: 30 })!;
+        if (say.kind !== 'say_he_to_ar') throw new Error(`${asked}: expected say_he_to_ar`);
+        const accepted = (say.alsoAccept ?? []).map((t) => normalizeArabic(t.ar));
+        for (const f of allForms(lexicon[other]!.text)) expect(accepted, `${asked} accepts ${other}`).not.toContain(normalizeArabic(f.ar));
+      }
     }
   });
 });

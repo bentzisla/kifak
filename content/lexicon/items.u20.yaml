@@ -1,7 +1,7 @@
 items:
 - id: c.rah_arooh
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: رح أروح
     heTranslit: רַח אַרוּח
@@ -22,7 +22,7 @@ items:
   reviewStatus: draft
 - id: f.rah_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: رح ___
     heTranslit: רַח ___
@@ -64,7 +64,7 @@ items:
   reviewStatus: draft
 - id: c.rah_arawweh
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: رح أروّح
     heTranslit: רַח אַרַוֵּח
@@ -158,7 +158,7 @@ items:
   reviewStatus: draft
 - id: c.rah_nrooh
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: رح نروح
     heTranslit: רַח נְרוּח
@@ -172,7 +172,7 @@ items:
   reviewStatus: draft
 - id: g.future_rah
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: رح أروح · رح تروح · رح تروحي · رح يروح · رح نروح · مش رح أروح
     heTranslit: רַח אַרוּח · רַח תְרוּח · רַח תְרוּחִי · רַח יְרוּח · רַח נְרוּח · מִש רַח אַרוּח
@@ -192,7 +192,7 @@ items:
   reviewStatus: draft
 - id: w.seef
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: صيف
     heTranslit: צֵיף
@@ -206,7 +206,7 @@ items:
   reviewStatus: draft
 - id: w.ba7r
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: بحر
     heTranslit: בַּחְר
@@ -384,7 +384,7 @@ items:
   reviewStatus: draft
 - id: c.usbu3_eljay
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: الأسبوع الجاي
     heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי
@@ -469,7 +469,7 @@ items:
   reviewStatus: draft
 - id: c.mish_akeed
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: مش أكيد
     heTranslit: מִש אַכִּיד
@@ -483,7 +483,7 @@ items:
   reviewStatus: draft
 - id: c.yalla_nshoof
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: يلّا نشوف
     heTranslit: יַלַּא נְשׁוּף

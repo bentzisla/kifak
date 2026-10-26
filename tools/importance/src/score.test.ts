@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { bundle, intro, item, read, speak, unit } from './fixture';
 import {
-  CORE_FRAME_BONUS,
+  BASIC_FRAME_TIER,
+  CORE_FRAME_TIER,
+  GRAMMAR_TIER,
+  NEW_ITEM_TIER,
+  NO_REUSE_TIER,
   arabicStringsOf,
   computeUsage,
   draftImportance,
+  levelsOfItems,
   matchesPattern,
   patternsFor,
-  tierForRank,
+  tierForReuse,
 } from './score';
 
 const line = (speaker: string, ar: string, userTask?: 'speak') => ({
@@ -110,74 +115,96 @@ describe('computeUsage', () => {
   });
 });
 
-describe('tierForRank', () => {
-  const counts = (n: number) => {
-    const c = [0, 0, 0, 0, 0];
-    for (let r = 0; r < n; r++) c[tierForRank(r, n) - 1]!++;
-    return c;
-  };
-  it('splits 15/20/30/20/15 percent by rank', () => {
-    expect(counts(20)).toEqual([3, 4, 6, 4, 3]);
-    expect(counts(451)).toEqual([68, 90, 135, 90, 68]);
-    expect(counts(100)).toEqual([15, 20, 30, 20, 15]);
+describe('levelsOfItems', () => {
+  it('maps each item of an items row to its lowest level, and ignores catchUp/plan rows', () => {
+    const levels = levelsOfItems([{ level: 'A2', items: ['w.a', 'w.b'] }, { level: 'A1', items: ['w.b'] }, { level: 'A1' }]);
+    expect(Object.fromEntries(levels)).toEqual({ 'w.a': 'A2', 'w.b': 'A1' });
+  });
+
+  it('rejects an unknown level', () => {
+    expect(() => levelsOfItems([{ level: 'Z9', items: ['w.a'] }])).toThrow(/Z9/);
+  });
+});
+
+describe('tierForReuse', () => {
+  it('turns the share of later units that use the item into a tier', () => {
+    expect(tierForReuse(4, 8)).toBe(2);
+    expect(tierForReuse(3, 8)).toBe(3);
+    expect(tierForReuse(1, 8)).toBe(3);
+    expect(tierForReuse(0, 8)).toBe(NO_REUSE_TIER.word);
+    expect(tierForReuse(0, 8, 'chunk')).toBe(NO_REUSE_TIER.chunk);
+    expect(NO_REUSE_TIER.word).toBeLessThan(5); // reuse never makes an item rare
   });
 });
 
 describe('draftImportance', () => {
-  it('scores usage + 2 x spread + kind bonus, and the core-frame bonus only for frames and chunks', () => {
-    const items = [
-      item('w.a', 'اااا', 'u01.l1'),
-      item('c.b', 'بببب', 'u01.l1'),
-      item('f.c', 'تتتت ___', 'u01.l1'),
-      item('g.d', 'ثثثث', 'u01.l1'),
-      item('w.e', 'ججج', 'u01.l1'),
-    ];
-    const b = bundle(items, [
-      unit('u01', { l1: items.map((i) => speak(i.text.ar)) }),
-      unit('u02', { l1: items.map((i) => speak(i.text.ar.replace(' ___', ''))) }),
+  // u01 .. u10: an item introduced in u01 has 8 later units in its window (u02 .. u09).
+  const units = (uses: Record<string, string[]>) =>
+    Array.from({ length: 10 }, (_, i) => {
+      const id = `u${String(i + 1).padStart(2, '0')}`;
+      return unit(id, { l1: (uses[id] ?? []).map((ar) => speak(ar)) });
+    });
+
+  it('gives a word of the level list its level tier, whatever the course does with it (CX-01)', () => {
+    const items = [item('w.mother', 'إمّي', 'u01.l1'), item('w.year', 'سنة', 'u01.l1'), item('w.ac', 'مكيّف', 'u01.l1')];
+    // the air conditioner comes back in every later unit; mother and year never do
+    const b = bundle(items, units(Object.fromEntries(['u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09'].map((u) => [u, ['مكيّف']]))));
+    const levelOf = new Map([
+      ['w.mother', 'A1'],
+      ['w.year', 'A2'],
     ]);
-    const scores = new Map(draftImportance(b, { coreFrameIds: new Set(['c.b', 'f.c', 'g.d', 'w.e']) }).map((s) => [s.id, s]));
-    // every item: usage 2 (u01.l1, u02.l1), spread 2 -> base 6
-    expect(scores.get('w.a')!.score).toBe(6);
-    expect(scores.get('c.b')!.score).toBe(6 + 2 + CORE_FRAME_BONUS);
-    // a one-word frame no longer matches its bare word (audit ENG-06), so f.c is used in u01 only: usage 1, spread 1 -> base 3
-    expect(scores.get('f.c')!.score).toBe(3 + 3 + CORE_FRAME_BONUS);
-    expect(scores.get('g.d')!.score).toBe(6 - 2); // grammar: -2, and no core bonus
-    expect(scores.get('w.e')!.score).toBe(6); // a word in the core list gets no bonus
-    expect(scores.get('c.b')!.coreFrame).toBe(true);
-    expect(scores.get('w.e')!.coreFrame).toBe(false);
+    const tiers = new Map(draftImportance(b, { levelOf }).map((s) => [s.id, s]));
+    expect(tiers.get('w.mother')).toMatchObject({ tier: 1, source: 'level', level: 'A1' });
+    expect(tiers.get('w.year')).toMatchObject({ tier: 2, source: 'level' });
+    expect(tiers.get('w.ac')).toMatchObject({ tier: 2, source: 'reuse', reusedIn: 8, laterUnits: 8 });
   });
 
-  it('ranks by score, then earlier introducedIn, then id, and numbers the ranks', () => {
-    const b = bundle(
-      [item('w.b', 'ببب', 'u02.l1'), item('w.a', 'ااا', 'u02.l1'), item('w.c', 'ححح', 'u01.l1'), item('w.d', 'ددد', 'u02.l1')],
-      [unit('u01', { l1: [speak('ددد')] }), unit('u02', { l1: [] })],
-    );
-    const ranked = draftImportance(b);
-    // w.d is used (score 3), the rest tie at 0: earlier lesson first, then id
-    expect(ranked.map((s) => s.id)).toEqual(['w.d', 'w.c', 'w.a', 'w.b']);
-    expect(ranked.map((s) => s.rank)).toEqual([0, 1, 2, 3]);
+  it('ranks items outside the list by the share of later units that bring them back', () => {
+    const items = [item('w.half', 'نص', 'u01.l1'), item('w.once', 'مرّة', 'u01.l1'), item('w.never', 'زرافة', 'u01.l1'), item('c.never', 'يا سلام', 'u01.l1')];
+    const b = bundle(items, units({ u02: ['نص', 'مرّة'], u03: ['نص'], u04: ['نص'], u05: ['نص'] }));
+    const tiers = new Map(draftImportance(b).map((s) => [s.id, s.tier]));
+    expect(Object.fromEntries(tiers)).toEqual({ 'w.half': 2, 'w.once': 3, 'w.never': NO_REUSE_TIER.word, 'c.never': NO_REUSE_TIER.chunk });
   });
 
-  it('keeps items from the first three units at tier 3 or better, and nothing else', () => {
-    const fillers = Array.from({ length: 19 }, (_, i) => item(`w.f${String(i).padStart(2, '0')}`, `ك${'ا'.repeat(i + 1)}`, 'u04.l1'));
-    const early = item('w.early', 'قلق', 'u01.l1'); // unused: ranks last
-    const lateUnused = item('w.late', 'نعم', 'u04.l1'); // unused: ranks last too
-    const units = [
-      unit('u01', { l1: [] }),
-      unit('u02', { l1: [] }),
-      unit('u03', { l1: [] }),
-      unit('u04', { l1: fillers.map((f) => speak(f.text.ar)) }),
+  it('does not judge an item with fewer than three later units (no recency bias, TCP-12)', () => {
+    const b = bundle([item('w.late', 'فنّي', 'u08.l1'), item('w.last', 'تصليح', 'u10.l1')], units({}));
+    const tiers = new Map(draftImportance(b).map((s) => [s.id, s]));
+    expect(tiers.get('w.late')).toMatchObject({ tier: NEW_ITEM_TIER, source: 'new', laterUnits: 2 });
+    expect(tiers.get('w.last')).toMatchObject({ tier: NEW_ITEM_TIER, source: 'new', laterUnits: 0 });
+  });
+
+  it('gives grammar notes one tier, core frames outside the list tier 1 or 2, and the level rule first', () => {
+    const items = [
+      item('g.past', 'كتبت · كتب', 'u01.l1'),
+      item('g.that', 'إنّو', 'u01.l1'),
+      item('f.want', 'بدّي ___', 'u01.l1'),
+      item('c.hi', 'مرحبا', 'u01.l1'),
+      item('w.core', 'كلمة', 'u01.l1'),
     ];
-    const ranked = new Map(draftImportance(bundle([...fillers, early, lateUnused], units)).map((s) => [s.id, s]));
-    expect(ranked.get('w.early')!.rankTier).toBe(5);
-    expect(ranked.get('w.early')!.tier).toBe(3);
-    expect(ranked.get('w.late')!.rankTier).toBe(5);
-    expect(ranked.get('w.late')!.tier).toBe(5);
+    const b = bundle(items, units({}));
+    const opts = { coreFrameIds: new Set(['f.want', 'w.core']), basicFrameIds: new Set(['c.hi']), levelOf: new Map([['g.that', 'A1']]) };
+    const tiers = new Map(draftImportance(b, opts).map((s) => [s.id, s]));
+    expect(tiers.get('c.hi')).toMatchObject({ tier: BASIC_FRAME_TIER, source: 'coreFrame' });
+    expect(tiers.get('g.past')).toMatchObject({ tier: GRAMMAR_TIER, source: 'grammar' });
+    expect(tiers.get('g.that')).toMatchObject({ tier: 1, source: 'level' });
+    expect(tiers.get('f.want')).toMatchObject({ tier: CORE_FRAME_TIER, source: 'coreFrame', coreFrame: true });
+    // only frames and chunks are core frames; an unused word is judged by reuse
+    expect(tiers.get('w.core')).toMatchObject({ tier: NO_REUSE_TIER.word, source: 'reuse', coreFrame: false });
   });
 
-  it('is deterministic', () => {
-    const b = bundle([item('w.a', 'ااا', 'u01.l1'), item('w.b', 'ببب', 'u01.l1')], [unit('u01', { l1: [speak('ااا')] })]);
-    expect(draftImportance(b)).toEqual(draftImportance(b));
+  it('lets a curated override win over every rule', () => {
+    const b = bundle([item('w.a', 'اااا', 'u01.l1')], units({}));
+    const [s] = draftImportance(b, { levelOf: new Map([['w.a', 'A1']]), overrides: new Map([['w.a', { tier: 4, why: 'test' }]]) });
+    expect(s).toMatchObject({ tier: 4, source: 'override', why: 'test' });
+  });
+
+  it('sorts by tier, then introducedIn, then id, and is deterministic', () => {
+    const b = bundle(
+      [item('w.b', 'ببب', 'u02.l1'), item('w.a', 'ااا', 'u02.l1'), item('w.c', 'ححح', 'u01.l1'), item('w.d', 'ددد', 'u01.l1')],
+      units({}),
+    );
+    const levelOf = new Map([['w.d', 'A1']]);
+    expect(draftImportance(b, { levelOf }).map((s) => s.id)).toEqual(['w.d', 'w.c', 'w.a', 'w.b']);
+    expect(draftImportance(b, { levelOf })).toEqual(draftImportance(b, { levelOf }));
   });
 });

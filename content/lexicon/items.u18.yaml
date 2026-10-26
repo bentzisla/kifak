@@ -5,15 +5,8 @@ items:
   text:
     ar: وين رحت؟ ___ / وين رحتي؟ ___
     heTranslit: וֵין רֻחְת? ___ / וֵין רֻחְתִי? ___
-    byGender:
-      m:
-        ar: وين رحت؟ ___
-        heTranslit: וֵין רֻחְת? ___
-      f:
-        ar: وين رحتي؟ ___
-        heTranslit: וֵין רֻחְתִי? ___
   he:
-  - לאן הלכת? ___
+  - לאן הלכת? ___ (לגבר) / לאן הלכת? ___ (לאישה)
   pos: phrase
   audio: []
   introducedIn: u18.l1
@@ -45,7 +38,7 @@ items:
   pos: verb
   msaContrast:
     ar: ذهب
-    note: ذهب בבלוק-ליסט; אומרים راح
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:راح}"
   audio: []
   introducedIn: u18.l1
   tags:
@@ -67,7 +60,7 @@ items:
   reviewStatus: draft
 - id: c.ruhti
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: رحتي
     heTranslit: רֻחְתִי
@@ -103,7 +96,7 @@ items:
   reviewStatus: draft
 - id: c.raahu
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: راحوا
     heTranslit: רַאחוּ
@@ -112,7 +105,7 @@ items:
   pos: verb
   msaContrast:
     ar: ذهبوا
-    note: אין זוגי ואין נקבה-רבים (ذهبن)
+    note: "בספר יש גם צורה לנשים ({ar:ذهبن}); בדיבור {ar:راحوا} לכולם"
   audio: []
   introducedIn: u18.l1
   tags:
@@ -134,16 +127,17 @@ items:
   reviewStatus: draft
 - id: c.ija
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: إجا
     heTranslit: אִגַ'א
   he:
-  - הוא בא
+  - הוא הגיע
+  - הוא בא (עבר)
   pos: verb
   msaContrast:
     ar: جاء
-    note: جاء בבלוק-ליסט; אומרים إجا
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:إجا}"
   hearAlso:
   - ar: أجا
     heTranslit: אַגַ'א
@@ -209,7 +203,7 @@ items:
   reviewStatus: draft
 - id: c.jiina
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: جينا
     heTranslit: גִ'ינַא
@@ -223,7 +217,7 @@ items:
   reviewStatus: draft
 - id: c.iju
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: إجوا
     heTranslit: אִג'וּ
@@ -234,7 +228,7 @@ items:
   - إجو
   msaContrast:
     ar: جاؤوا
-    note: جاء בבלוק-ליסט; אין זוגי ואין נקבה-רבים
+    note: "נשמע כמו ספר; בדיבור {ar:إجوا}, אותה צורה לגברים ולנשים"
   hearAlso:
   - ar: أجوا
     heTranslit: אַג'וּ
@@ -246,7 +240,7 @@ items:
   reviewStatus: draft
 - id: g.past_weak
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: راح · راحت · رحت · رحتي · رحنا · راحوا · شاف · شفت · شافت · إجا · إجت · جيت · حكى · حكت · حكيت · قال · قلت · نام · نمت · صار · صرت
     heTranslit: רַאח · רַאחַת · רֻחְת · רֻחְתִי · רֻחְנַא · רַאחוּ · שַאף · שֻפְת · שַאפַת · אִגַ'א · אִגַ'ת · גִ'ית · חַכַּא · חַכַּת · חַכֵּית · אָאל · אֻלְת · נַאם · נִמְת · צַאר · צִרְת
@@ -265,9 +259,9 @@ items:
   - הוא בא
   - היא באה
   - באתי / באת (לגבר)
-  - הוא סיפר
-  - היא סיפרה
-  - סיפרתי / סיפרת (לגבר)
+  - "הוא דיבר (גם: סיפר)"
+  - היא דיברה
+  - דיברתי / דיברת (לגבר)
   - הוא אמר
   - אמרתי / אמרת (לגבר)
   - הוא ישן
@@ -285,15 +279,8 @@ items:
   text:
     ar: شو شفت؟ ___ / شو شفتي؟ ___
     heTranslit: שוּ שֻפְת? ___ / שוּ שֻפְתִי? ___
-    byGender:
-      m:
-        ar: شو شفت؟ ___
-        heTranslit: שוּ שֻפְת? ___
-      f:
-        ar: شو شفتي؟ ___
-        heTranslit: שוּ שֻפְתִי? ___
   he:
-  - מה ראית? ___
+  - מה ראית? ___ (לגבר) / מה ראית? ___ (לאישה)
   pos: phrase
   audio: []
   introducedIn: u18.l3
@@ -302,7 +289,7 @@ items:
   reviewStatus: draft
 - id: c.shaaf
   kind: chunk
-  importance: 4
+  importance: 1
   text:
     ar: شاف
     heTranslit: שַאף
@@ -311,7 +298,7 @@ items:
   pos: verb
   msaContrast:
     ar: رأى
-    note: رأى בבלוק-ליסט; אומרים شاف
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:شاف}"
   audio: []
   introducedIn: u18.l3
   tags:
@@ -319,7 +306,7 @@ items:
   reviewStatus: draft
 - id: c.shuft
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: شفت
     heTranslit: שֻפְת
@@ -370,7 +357,7 @@ items:
   reviewStatus: draft
 - id: c.shaafu
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: شافوا
     heTranslit: שַאפוּ
@@ -379,7 +366,7 @@ items:
   pos: verb
   msaContrast:
     ar: رأوا
-    note: رأى בבלוק-ליסט; אין זוגי ואין נקבה-רבים
+    note: "נשמע כמו ספר; בדיבור {ar:شافوا}, אותה צורה לגברים ולנשים"
   audio: []
   introducedIn: u18.l3
   tags:
@@ -387,7 +374,7 @@ items:
   reviewStatus: draft
 - id: c.aal
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: قال
     heTranslit: אָאל
@@ -396,7 +383,7 @@ items:
   pos: verb
   msaContrast:
     ar: قالَ
-    note: עם תנועת יחסה בספרותית; אומרים قال בלי תנועה בסוף
+    note: "בספר עם תנועה בסוף; בדיבור {ar:قال}, בלי תנועה בסוף"
   hearAlso:
   - ar: قَال
     heTranslit: קַאל
@@ -408,7 +395,7 @@ items:
   reviewStatus: draft
 - id: c.ult
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: قلت
     heTranslit: אֻלְת
@@ -427,7 +414,7 @@ items:
   reviewStatus: draft
 - id: c.aalet
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: قالت
     heTranslit: אָאלַת
@@ -441,7 +428,7 @@ items:
   reviewStatus: draft
 - id: c.ulna
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: قلنا
     heTranslit: אֻלְנַא
@@ -455,7 +442,7 @@ items:
   reviewStatus: draft
 - id: c.aalu
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: قالوا
     heTranslit: אָאלוּ
@@ -469,18 +456,19 @@ items:
   reviewStatus: draft
 - id: c.hakeet
   kind: chunk
-  importance: 4
+  importance: 1
   text:
     ar: حكيت
     heTranslit: חַכֵּית
   he:
-  - סיפרתי
   - דיברתי
+  - סיפרתי
+  - דיברת (לגבר)
   - סיפרת (לגבר)
   pos: verb
   msaContrast:
     ar: تكلّمت
-    note: تكلّم בבלוק-ליסט; אומרים حكيت
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:حكيت}"
   hearAlso:
   - ar: حِكيت
     heTranslit: חִכֵּית
@@ -497,6 +485,7 @@ items:
     ar: حكى / حكت
     heTranslit: חַכַּא / חַכַּת
   he:
+  - הוא דיבר / היא דיברה
   - הוא סיפר / היא סיפרה
   pos: verb
   audio: []
@@ -506,7 +495,7 @@ items:
   reviewStatus: draft
 - id: c.nimt
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: نمت / نام
     heTranslit: נִמְת / נַאם
@@ -524,7 +513,7 @@ items:
   reviewStatus: draft
 - id: c.naamat
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: نامت
     heTranslit: נַאמַת
@@ -538,7 +527,7 @@ items:
   reviewStatus: draft
 - id: c.nimna
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: نمنا
     heTranslit: נִמְנַא
@@ -556,7 +545,7 @@ items:
   reviewStatus: draft
 - id: c.surt
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: صرت / صار
     heTranslit: צִרְת / צַאר
@@ -584,7 +573,7 @@ items:
   reviewStatus: draft
 - id: c.shu_saar
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: شو صار؟
     heTranslit: שוּ צַאר?
@@ -592,8 +581,8 @@ items:
   - מה קרה?
   pos: phrase
   msaContrast:
-    ar: ماذا حدث
-    note: ماذا בבלוק-ליסט; אומרים شو صار
+    ar: ماذا حدث؟
+    note: "נשמע כמו חדשות; בדיבור שואלים {ar:شو صار؟}"
   audio: []
   introducedIn: u18.l5
   tags:

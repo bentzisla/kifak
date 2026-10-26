@@ -4,17 +4,10 @@ items:
   text:
     ar: يعطيك العافية / يعطيكِ العافية
     heTranslit: יַעְטִיכּ אִלְעַאפְיֶה / יַעְטִיכִּ אִלְעַאפְיֶה
-    byGender:
-      m:
-        ar: يعطيك العافية
-        heTranslit: יַעְטִיכּ אִלְעַאפְיֶה
-      f:
-        ar: يعطيكِ العافية
-        heTranslit: יַעְטִיכִּ אִלְעַאפְיֶה
   he:
-  - יישר כוח (למי שעובד)
+  - יישר כוח, למי שעובד (לגבר) / יישר כוח, למי שעובדת (לאישה)
   - כל הכבוד על העבודה
-  importance: 1
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: الله يعطيك العافية
@@ -30,16 +23,9 @@ items:
   text:
     ar: الله يعافيك / الله يعافيكِ
     heTranslit: אַלְלַה יְעַאפִיכּ / אַלְלַה יְעַאפִיכִּ
-    byGender:
-      m:
-        ar: الله يعافيك
-        heTranslit: אַלְלַה יְעַאפִיכּ
-      f:
-        ar: الله يعافيكِ
-        heTranslit: אַלְלַה יְעַאפִיכִּ
   he:
-  - תודה (תשובה ל"יישר כוח")
-  importance: 1
+  - תודה, תשובה ל"יישר כוח" (לגבר) / תודה, תשובה ל"יישר כוח" (לאישה)
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u25.l1
@@ -53,7 +39,7 @@ items:
     heTranslit: זַמִיל / זַמִילֶה
   he:
   - עמית לעבודה / עמיתה
-  importance: 3
+  importance: 4
   pos: noun
   audio: []
   introducedIn: u25.l1
@@ -67,7 +53,7 @@ items:
     heTranslit: מֻדִיר / מֻדִירַה
   he:
   - מנהל / מנהלת
-  importance: 3
+  importance: 4
   pos: noun
   audio: []
   introducedIn: u25.l1
@@ -82,7 +68,7 @@ items:
   he:
   - שעות העבודה
   - משמרת
-  importance: 3
+  importance: 4
   pos: noun
   audio: []
   introducedIn: u25.l1
@@ -96,7 +82,7 @@ items:
     heTranslit: אַוַּל יוֹם
   he:
   - היום הראשון
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u25.l1
@@ -110,7 +96,7 @@ items:
     heTranslit: בִּתַּוְפִיא
   he:
   - בהצלחה
-  importance: 2
+  importance: 3
   pos: phrase
   msaContrast:
     ar: حظّ سعيد
@@ -127,7 +113,7 @@ items:
     heTranslit: צַחַּה
   he:
   - לבריאות! (למי ששתה או אכל)
-  importance: 2
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: صحّة وعافية
@@ -143,15 +129,8 @@ items:
   text:
     ar: على قلبك / على قلبكِ
     heTranslit: עַלַא אַלְבַּכּ / עַלַא אַלְבִּכּ
-    byGender:
-      m:
-        ar: على قلبك
-        heTranslit: עַלַא אַלְבַּכּ
-      f:
-        ar: على قلبكِ
-        heTranslit: עַלַא אַלְבִּכּ
   he:
-  - תודה, גם לך (תשובה ל"לבריאות" ול"בתיאבון")
+  - "תודה, גם לך: תשובה ל\"לבריאות\" ול\"בתיאבון\" (לגבר) / תודה, גם לך: תשובה ל\"לבריאות\" ול\"בתיאבון\" (לאישה)"
   importance: 2
   pos: phrase
   audio: []
@@ -164,17 +143,10 @@ items:
   text:
     ar: يسلمو إيديك / يسلمو إيديكِ
     heTranslit: יִסְלַמוּ אִידֵיכּ / יִסְלַמוּ אִידֵיכִּ
-    byGender:
-      m:
-        ar: يسلمو إيديك
-        heTranslit: יִסְלַמוּ אִידֵיכּ
-      f:
-        ar: يسلمو إيديكِ
-        heTranslit: יִסְלַמוּ אִידֵיכִּ
   he:
-  - תודה על האוכל (למי שבישל)
+  - תודה על האוכל, למי שבישל (לגבר) / תודה על האוכל, למי שבישלה (לאישה)
   - תודה (למי שהכין או הגיש לך משהו)
-  importance: 2
+  importance: 3
   pos: phrase
   acceptedVariants:
   - تسلم إيدك
@@ -231,7 +203,7 @@ items:
   he:
   - אין בעד מה
   - ברור!
-  importance: 2
+  importance: 3
   pos: particle
   audio: []
   introducedIn: u25.l2
@@ -243,16 +215,9 @@ items:
   text:
     ar: تكرم / تكرمي
     heTranslit: תִכְרַם / תִכְרַמִי
-    byGender:
-      m:
-        ar: تكرم
-        heTranslit: תִכְרַם
-      f:
-        ar: تكرمي
-        heTranslit: תִכְרַמִי
   he:
-  - בשמחה (כשמבקשים ממך משהו)
-  importance: 2
+  - בשמחה, כשמבקשים ממך משהו (לגבר) / בשמחה, כשמבקשים ממך משהו (לאישה)
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u25.l2
@@ -267,7 +232,7 @@ items:
   he:
   - טוב שחזרת בשלום
   - ברוך שובך
-  importance: 1
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u25.l3
@@ -295,7 +260,7 @@ items:
     heTranslit: מֻסְתַשְׁפַא
   he:
   - בית חולים
-  importance: 2
+  importance: 1
   pos: noun
   audio: []
   introducedIn: u25.l3
@@ -309,7 +274,7 @@ items:
     heTranslit: סַאפַרְת
   he:
   - נסעתי (לחו"ל, לטיול)
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u25.l3
@@ -323,7 +288,7 @@ items:
     heTranslit: רִגִ'ע
   he:
   - הוא חזר
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u25.l3
@@ -335,15 +300,8 @@ items:
   text:
     ar: الله يشفيك / الله يشفيكِ
     heTranslit: אַלְלַה יִשְׁפִיכּ / אַלְלַה יִשְׁפִיכִּ
-    byGender:
-      m:
-        ar: الله يشفيك
-        heTranslit: אַלְלַה יִשְׁפִיכּ
-      f:
-        ar: الله يشفيكِ
-        heTranslit: אַלְלַה יִשְׁפִיכִּ
   he:
-  - "רפואה שלמה (מילולית: שאלוהים ירפא אותך)"
+  - "רפואה שלמה, מילולית: שאלוהים ירפא אותך (לגבר) / רפואה שלמה, מילולית: שאלוהים ירפא אותך (לאישה)"
   importance: 3
   pos: phrase
   audio: []
@@ -358,7 +316,7 @@ items:
     heTranslit: אַלְלַה ___
   he:
   - שאלוהים ___ אותך (תשובה קבועה)
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u25.l3
   tags:
@@ -371,7 +329,7 @@ items:
     heTranslit: יַעְטִיכּ אִלְעַאפְיֶה, אַלְלַה יְעַאפִיכּ · צַחַּה, עַלַא אַלְבַּכּ · נַעִימַן, אַלְלַה יִנְעִם עַלֵיכּ · אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה, אַלְלַה יְסַלְמַכּ
   he:
   - ברכה ותשובה קבועה
-  importance: 4
+  importance: 3
   heExamples:
   - יישר כוח! – תודה
   - לבריאות! – תודה, גם לך
@@ -402,15 +360,8 @@ items:
   text:
     ar: الله ينعم عليك / الله ينعم عليكِ
     heTranslit: אַלְלַה יִנְעִם עַלֵיכּ / אַלְלַה יִנְעִם עַלֵיכִּ
-    byGender:
-      m:
-        ar: الله ينعم عليك
-        heTranslit: אַלְלַה יִנְעִם עַלֵיכּ
-      f:
-        ar: الله ينعم عليكِ
-        heTranslit: אַלְלַה יִנְעִם עַלֵיכִּ
   he:
-  - תודה (תשובה ל"שיהיה לך נעים")
+  - תודה, תשובה ל"שיהיה לך נעים" (לגבר) / תודה, תשובה ל"שיהיה לך נעים" (לאישה)
   importance: 3
   pos: phrase
   audio: []
@@ -451,16 +402,9 @@ items:
   text:
     ar: تصبح على خير / تصبحي على خير
     heTranslit: תִצְבַּח עַלַא ח'ֵיר / תִצְבְּחִי עַלַא ח'ֵיר
-    byGender:
-      m:
-        ar: تصبح على خير
-        heTranslit: תִצְבַּח עַלַא ח'ֵיר
-      f:
-        ar: تصبحي على خير
-        heTranslit: תִצְבְּחִי עַלַא ח'ֵיר
   he:
-  - לילה טוב
-  importance: 1
+  - לילה טוב (לגבר) / לילה טוב (לאישה)
+  importance: 3
   pos: phrase
   msaContrast:
     ar: ليلة سعيدة
@@ -475,16 +419,9 @@ items:
   text:
     ar: وإنتَ من أهلو / وإنتِ من أهلو
     heTranslit: וּאִנְתֶה מִן אַהְלוֹ / וּאִנְתִ מִן אַהְלוֹ
-    byGender:
-      m:
-        ar: وإنتَ من أهلو
-        heTranslit: וּאִנְתֶה מִן אַהְלוֹ
-      f:
-        ar: وإنتِ من أهلو
-        heTranslit: וּאִנְתִ מִן אַהְלוֹ
   he:
-  - גם לך (תשובה ל"לילה טוב")
-  importance: 2
+  - גם לך, תשובה ל"לילה טוב" (לגבר) / גם לך, תשובה ל"לילה טוב" (לאישה)
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: تلاقي الخير
@@ -500,16 +437,9 @@ items:
   text:
     ar: كيف صحّتك؟ / كيف صحّتكِ؟
     heTranslit: כִּיף צַחְתַכּ? / כִּיף צַחְתִכּ?
-    byGender:
-      m:
-        ar: كيف صحّتك؟
-        heTranslit: כִּיף צַחְתַכּ?
-      f:
-        ar: كيف صحّتكِ؟
-        heTranslit: כִּיף צַחְתִכּ?
   he:
-  - איך הבריאות שלך?
-  importance: 2
+  - איך הבריאות שלך? (לגבר) / איך הבריאות שלך? (לאישה)
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u25.l5
@@ -521,15 +451,8 @@ items:
   text:
     ar: الله يخلّيك / الله يخلّيكِ
     heTranslit: אַלְלַה יְח'ַלִּיכּ / אַלְלַה יְח'ַלִּיכִּ
-    byGender:
-      m:
-        ar: الله يخلّيك
-        heTranslit: אַלְלַה יְח'ַלִּיכּ
-      f:
-        ar: الله يخلّيكِ
-        heTranslit: אַלְלַה יְח'ַלִּיכִּ
   he:
-  - 'בבקשה, בחום (מילולית: שאלוהים ישמור אותך)'
+  - "בבקשה, בחום: שאלוהים ישמור אותך (לגבר) / בבקשה, בחום: שאלוהים ישמור אותך (לאישה)"
   - תודה רבה (בחום)
   importance: 2
   pos: phrase
@@ -544,8 +467,9 @@ items:
     ar: من عيوني
     heTranslit: מִן עְיוּנִי
   he:
+  - "בשמחה רבה (מילולית: מהעיניים שלי)"
   - בשמחה (כשמבקשים ממך משהו)
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u25.l5

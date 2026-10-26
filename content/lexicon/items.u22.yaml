@@ -1,7 +1,7 @@
 items:
 - id: g.kaan_past
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كنت · كنتي · كان · كانت · كنّا · كانوا
     heTranslit: כֻּנְת · כֻּנְתִי · כַּאן · כַּאנַת · כֻּנַּא · כַּאנוּ
@@ -21,7 +21,7 @@ items:
   reviewStatus: draft
 - id: f.kunt_X
   kind: frame
-  importance: 3
+  importance: 1
   text:
     ar: كنت ___ / كنتي ___
     heTranslit: כֻּנְת ___ / כֻּנְתִי ___
@@ -41,7 +41,7 @@ items:
   reviewStatus: draft
 - id: c.kunt
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: كنت
     heTranslit: כֻּנְת
@@ -73,7 +73,7 @@ items:
   reviewStatus: draft
 - id: c.kaan
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: كان
     heTranslit: כַּאן
@@ -88,7 +88,7 @@ items:
   reviewStatus: draft
 - id: c.kaanat
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: كانت
     heTranslit: כַּאנַת
@@ -102,19 +102,12 @@ items:
   reviewStatus: draft
 - id: c.ween_kunt
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: وين كنت؟ / وين كنتي؟
     heTranslit: וֵין כֻּנְת? / וֵין כֻּנְתִי?
-    byGender:
-      m:
-        ar: وين كنت؟
-        heTranslit: וֵין כֻּנְת?
-      f:
-        ar: وين كنتي؟
-        heTranslit: וֵין כֻּנְתִי?
   he:
-  - איפה היית?
+  - איפה היית? (לגבר) / איפה היית? (לאישה)
   pos: phrase
   audio: []
   introducedIn: u22.l1
@@ -136,7 +129,7 @@ items:
   reviewStatus: draft
 - id: g.kaan_endi_fi
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كان عندي · كان في · ما كان عندي · ما كان في
     heTranslit: כַּאן עִנְדִי · כַּאן פִי · מַא כַּאן עִנְדִי · מַא כַּאן פִי
@@ -175,7 +168,7 @@ items:
   reviewStatus: draft
 - id: c.kaan_fi
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: كان في
     heTranslit: כַּאן פִי
@@ -241,7 +234,7 @@ items:
   reviewStatus: draft
 - id: g.kaan_b
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كنت بشتغل · كان بيشتغل · كانت بتشتغل · كنّا منشتغل
     heTranslit: כֻּנְת בַּשְׁתְעֵ'ל · כַּאן בִּישְׁתְעֵ'ל · כַּאנַת בְּתִשְׁתְעֵ'ל · כֻּנַּא מְנִשְׁתְעֵ'ל
@@ -278,7 +271,7 @@ items:
     heTranslit: כֻּנְת בַּשְׁתְעֵ'ל
   he:
   - הייתי עובד
-  - עבדתי (בדרך כלל)
+  - נהגתי לעבוד
   pos: phrase
   msaContrast:
     ar: كنت أعمل
@@ -308,7 +301,7 @@ items:
   reviewStatus: draft
 - id: c.kaan_byishtghil
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كان بيشتغل / كانت بتشتغل
     heTranslit: כַּאן בִּישְׁתְעֵ'ל / כַּאנַת בְּתִשְׁתְעֵ'ל
@@ -339,7 +332,7 @@ items:
   reviewStatus: draft
 - id: w.sana
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: سنة
     heTranslit: סִנֶה
@@ -366,7 +359,7 @@ items:
   reviewStatus: draft
 - id: c.kunna
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كنّا
     heTranslit: כֻּנַּא
@@ -398,7 +391,7 @@ items:
   reviewStatus: draft
 - id: w.qarye
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: قرية
     heTranslit: אַרְיֶה
@@ -452,7 +445,7 @@ items:
   reviewStatus: draft
 - id: w.naas
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: ناس
     heTranslit: נַאס
@@ -466,7 +459,7 @@ items:
   reviewStatus: draft
 - id: c.keef_kaan
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كيف كان؟
     heTranslit: כִּיף כַּאן?
@@ -480,7 +473,7 @@ items:
   reviewStatus: draft
 - id: c.kaan_endu
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كان عنده / كان عندها
     heTranslit: כַּאן עִנְדוֹ / כַּאן עִנְדְהַא
@@ -494,7 +487,7 @@ items:
   reviewStatus: draft
 - id: c.shu_kaan_hon
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: شو كان هون؟
     heTranslit: שוּ כַּאן הוֹן?

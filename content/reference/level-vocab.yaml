@@ -46,7 +46,8 @@ words:
   - { level: A1, ar: كم, he: כמה (מספר), items: [w.kam] }
   - { level: A2, ar: أيّ, he: איזה, items: [w.ayy] }
   # Prepositions
-  - { level: A1, ar: في, he: "ב-, בתוך", items: [w.fi, f.fi_X] }
+  - { level: A1, ar: في, he: יש, items: [w.fi, f.fi_X] }
+  - { level: A1, ar: في, he: "ב-, בתוך", catchUp: u02, note: "w.fi teaches only יש (K13); في = in is used from ساكن في on but never taught" }
   - { level: A1, ar: على, he: "על, אל", items: [w.3ala, c.3alayy] }
   - { level: A1, ar: من, he: מ-, items: [w.min] }
   - { level: A1, ar: مع, he: עם, items: [w.maa, c.ma3i] }
@@ -128,7 +129,7 @@ words:
   - { level: A1, ar: ما في, he: אין, items: [c.ma_fi] }
   # Discourse and courtesy
   - { level: A1, ar: آه, he: כן, items: [w.aah] }
-  - { level: A1, ar: طيّب, he: בסדר, items: [w.tayyeb] }
+  - { level: A1, ar: طيّب, he: בסדר, catchUp: u03, note: "the discourse OK / well; w.tayyeb teaches only טוב לב" }
   - { level: A1, ar: يلّا, he: יאללה, items: [c.yalla] }
   - { level: A1, ar: لو سمحت, he: בבקשה, items: [c.law_samaht] }
   - { level: A1, ar: شكراً, he: תודה, items: [w.shukran, c.yislamo] }
@@ -139,7 +140,7 @@ words:
   - { level: A2, ar: صحّ, he: נכון, items: [w.sahh] }
   - { level: A2, ar: غلط, he: לא נכון, items: [w.ghalat] }
   - { level: A2, ar: يعني, he: כלומר, items: [w.yaani] }
-  - { level: A2, ar: برافو, he: כל הכבוד, items: [c.mashallah] }
+  - { level: A2, ar: برافو, he: כל הכבוד, catchUp: u21, note: "c.mashallah is admiration, not praise" }
   - { level: A2, ar: يا ريت, he: הלוואי, catchUp: u20 }
   # Numbers
   - { level: A1, ar: واحد, he: אחת, items: [w.wahed, w.wahde] }
@@ -154,14 +155,14 @@ words:
   - { level: A1, ar: عشرة, he: עשר, items: [w.ashra] }
   - { level: A1, ar: حدعش, he: אחת עשרה, items: [w.hda3sh] }
   - { level: A1, ar: اطنعش, he: שתים עשרה, items: [w.tna3sh] }
-  - { level: A1, ar: تلطعش, he: 13–19, items: [w.tlatta3sh, w.arba3ta3sh] }
+  - { level: A1, ar: تلطعش, he: 13–19, items: [w.tlatta3sh, w.arba3ta3sh, w.khamsta3sh, w.sitta3sh, w.saba3ta3sh, w.tmanta3sh, w.tisi3ta3sh] }
   - { level: A1, ar: عشرين, he: עשרים, items: [w.ishreen] }
   - { level: A2, ar: تلاتين, he: שלושים, items: [w.tlateen] }
   - { level: A2, ar: أربعين, he: 40–90, items: [g.tens] }
   - { level: A2, ar: مية, he: מאה, items: [w.miyye] }
   - { level: A2, ar: ألف, he: אלף, items: [w.alf] }
   - { level: A2, ar: أوّل, he: ראשון, items: [c.awwal_yom, c.awwal_shi] }
-  - { level: A2, ar: تاني, he: שני, items: [w.tani] }
+  - { level: A2, ar: تاني, he: שני, catchUp: u06, note: "the ordinal; w.tani teaches only אחר" }
   - { level: A2, ar: تالت, he: שלישי, catchUp: u24 }
   # Time
   - { level: A1, ar: ساعة, he: שעה, items: [w.sa3a] }
@@ -180,7 +181,7 @@ words:
   - { level: A1, ar: مبارح, he: אתמול, items: [w.mbareh] }
   - { level: A2, ar: بعد بكرا, he: מחרתיים, items: [c.ba3d_bukra, f.ba3d_bukra_X] }
   - { level: A2, ar: أوّل مبارح, he: שלשום, catchUp: u20 }
-  - { level: A1, ar: الأحد, he: ימי השבוע, items: [w.elhad, w.elarba3] }
+  - { level: A1, ar: الأحد, he: ימי השבוע, items: [w.elhad, w.elitnen, w.eltalat, w.elarba3, w.elkhamis, w.eljum3a, w.elsabt] }
   - { level: A2, ar: الصيف, he: קיץ, items: [w.seef] }
   - { level: A2, ar: الشتا, he: חורף, catchUp: u20 }
   - { level: A2, ar: الربيع, he: אביב, catchUp: u20 }
@@ -321,7 +322,7 @@ words:
   - { level: A1, ar: فطور, he: ארוחת בוקר, items: [w.fatoor] }
   - { level: A1, ar: غدا, he: ארוחת צהריים, items: [w.ghada] }
   - { level: A1, ar: عشا, he: ארוחת ערב, items: [w.asha] }
-  - { level: A2, ar: كاسة, he: כוס, items: [w.finjan] }
+  - { level: A2, ar: كاسة, he: כוס, items: [w.kubbaye], note: "a hear-also of كبّاية; w.finjan is a coffee cup" }
   - { level: A2, ar: صحن, he: צלחת, items: [w.sahn] }
   # Body
   - { level: A2, ar: راس, he: ראש, items: [w.raas] }
@@ -332,7 +333,7 @@ words:
   - { level: A2, ar: دينة, he: אוזן, items: [w.udn] }
   - { level: A2, ar: بطن, he: בטן, items: [w.batn] }
   - { level: A2, ar: ضهر, he: גב, items: [w.dahr] }
-  - { level: A2, ar: سنان, he: שיניים, items: [w.sinn] }
+  - { level: A2, ar: سنّ, he: שן, items: [w.sinn], note: "the plural سنان is not taught yet" }
   - { level: A2, ar: شعر, he: שיער, items: [w.sha3r] }
   - { level: A2, ar: وجّ, he: פנים, catchUp: u16 }
   # Colours
@@ -347,15 +348,15 @@ words:
   - { level: A1, ar: كبير, he: גדול, items: [w.kbeer, w.kbaar] }
   - { level: A1, ar: صغير, he: קטן, items: [w.zghir] }
   - { level: A1, ar: منيح, he: טוב, items: [w.mneeh] }
-  - { level: A1, ar: عاطل, he: רע, items: [c.mish_mneeh] }
+  - { level: A1, ar: عاطل, he: רע, catchUp: u19, note: "c.mish_mneeh teaches مش منيح, not عاطل; teacher check (K36) may keep مش منيح instead" }
   - { level: A1, ar: حلو, he: "נחמד, מתוק", items: [w.helw] }
   - { level: A2, ar: بشع, he: מכוער, catchUp: u21 }
   - { level: A1, ar: جديد, he: חדש, items: [w.jdeed] }
   - { level: A1, ar: قديم, he: ישן, items: [w.adeem] }
   - { level: A1, ar: غالي, he: יקר, items: [w.ghali] }
   - { level: A1, ar: رخيص, he: זול, items: [w.rakhees] }
-  - { level: A2, ar: سخن, he: חם, items: [w.shob] }
-  - { level: A2, ar: بارد, he: קר, items: [w.bard] }
+  - { level: A2, ar: سخن, he: חם, catchUp: u09, note: "hot, of food and water; w.shob is hot weather" }
+  - { level: A2, ar: بارد, he: קר, catchUp: u09, note: "the adjective; w.bard is the noun (a cold)" }
   - { level: A2, ar: طويل, he: "גבוה, ארוך", items: [w.taweel] }
   - { level: A2, ar: قصير, he: "נמוך, קצר", items: [w.qaseer] }
   - { level: A2, ar: سهل, he: קל, catchUp: u23 }
@@ -376,8 +377,8 @@ words:
   - { level: A2, ar: بطيء, he: איטי, catchUp: u21 }
   - { level: A2, ar: مهمّ, he: חשוב, catchUp: u23 }
   - { level: A2, ar: جاهز, he: מוכן, catchUp: u14 }
-  - { level: A2, ar: زاكي, he: טעים, items: [w.zaaki, w.tayyeb] }
-  - { level: A2, ar: مليان, he: שבע, items: [w.shbaan] }
+  - { level: A2, ar: زاكي, he: טעים, items: [w.zaaki] }
+  - { level: A2, ar: شبعان, he: שבע, items: [w.shbaan], note: "was مليان, which is full, not sated" }
   - { level: A2, ar: مفتوح, he: פתוח, catchUp: u14 }
   - { level: A2, ar: مسكّر, he: סגור, catchUp: u14 }
   - { level: A2, ar: حلو, he: יפה, items: [w.helw] }

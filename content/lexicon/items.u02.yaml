@@ -1,7 +1,7 @@
 items:
 - id: w.ismi
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: اسمي
     heTranslit: אִסְמִי
@@ -31,7 +31,7 @@ items:
   reviewStatus: draft
 - id: f.ana_ismi_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: أنا اسمي ___
     heTranslit: אַנַא אִסְמִי ___
@@ -45,19 +45,12 @@ items:
 # TODO(native): MSA contrast "ما اسمُك؟" appears only in msaContrast; confirm colloquial شو اسمك is the default opener.
 - id: c.shu_ismak
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: شو اسمَك؟ / شو اسمِك؟
     heTranslit: שוּ אִסְמַכּ? / שוּ אִסְמִכּ?
-    byGender:
-      m:
-        ar: شو اسمَك؟
-        heTranslit: שוּ אִסְמַכּ?
-      f:
-        ar: شو اسمِك؟
-        heTranslit: שוּ אִסְמִכּ?
   he:
-  - מה שמך?
+  - מה שמך? (לגבר) / מה שמך? (לאישה)
   - איך קוראים לך?
   pos: phrase
   msaContrast:
@@ -109,7 +102,7 @@ items:
 # TODO(native): منين إنت؟ — kept as hearAlso only; is it also common among Israeli-Palestinians?
 - id: c.min_ween_inta
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: من وين إنتَ؟ / من وين إنتِ؟
     heTranslit: מִן וֵין אִנְתֶה? / מִן וֵין אִנְתִ?
@@ -163,7 +156,7 @@ items:
 # TODO(native): final -a of حيفا / عكّا / يافا: short (ḥēfa, ʕakka, yāfa) in speech - keep long marker ַא in translit?
 - id: w.haifa
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: حيفا
     heTranslit: חֵיפַא
@@ -189,7 +182,7 @@ items:
   reviewStatus: draft
 - id: w.akka
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: عكّا
     heTranslit: עַכַּא
@@ -216,7 +209,7 @@ items:
 # TODO(native): Keep ال in الناصرة when it fills the أنا من ___ slot (current), or drop it?
 - id: w.nasra
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: الناصرة
     heTranslit: אִנַּאצְרַה
@@ -269,7 +262,7 @@ items:
 # TODO(native): تل أبيب spoken tel ʔabīb (as transliterated)? and يافا yāfa vs yāfo.
 - id: w.tel_abib
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: تل أبيب
     heTranslit: תֵּל אַבִּיב
@@ -322,7 +315,7 @@ items:
 # TODO(native): תشرّفنا / فرصة سعيدة: is فرصة سعيدة natural colloquially or too MSA-translated (kept in hearAlso only)?
 - id: c.tsharrafna
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: تشرّفنا
     heTranslit: תְשַׁרַּפְנַא
@@ -383,7 +376,7 @@ items:
   reviewStatus: draft
 - id: w.kaman
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: كمان
     heTranslit: כַּמַאן
@@ -413,7 +406,7 @@ items:
   reviewStatus: draft
 - id: w.talib
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: طالب / طالبة
     heTranslit: טַאלִב / טַאלִבֶה
@@ -446,7 +439,7 @@ items:
   reviewStatus: draft
 - id: w.muallim
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: معلّم / معلّمة
     heTranslit: מְעַלֵּם / מְעַלֵּמֶה
@@ -480,7 +473,7 @@ items:
 # TODO(native): feminine ممرّضة written with final -a (after emphatic ض, per 04 §2); confirm. Also elided spoken forms (mmarrḍa / ṭālbe)? ممرّض — ض pronounced ḍ (צ') in mmarrḍ? Common alternative أخ/أخت in hospital?
 - id: w.mumarrid
   kind: word
-  importance: 3
+  importance: 4
   text:
     ar: ممرّض / ممرّضة
     heTranslit: מְמַרֵּצ' / מְמַרֵּצ'ַה
@@ -513,7 +506,7 @@ items:
   reviewStatus: draft
 - id: w.muhandis
   kind: word
-  importance: 3
+  importance: 4
   text:
     ar: مهندس / مهندسة
     heTranslit: מְהַנְדֶס / מְהַנְדְסֶה
@@ -547,7 +540,7 @@ items:
 # TODO(native): مبرمج — spoken mbarmež / mbarmže or mubarmiž? Is it the common word (vs مطوّر)?
 - id: w.mubarmij
   kind: word
-  importance: 3
+  importance: 4
   text:
     ar: مبرمج / مبرمجة
     heTranslit: מְבַרְמֶג' / מְבַרְמְג'ֶה
@@ -598,7 +591,7 @@ items:
 # ADR 0023 catch-up (u02.l6).
 - id: w.saakin
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: ساكن / ساكنة
     heTranslit: סַאכֶּן / סַאכְּנֶה
@@ -619,7 +612,7 @@ items:
   reviewStatus: draft
 - id: w.madine
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: مدينة
     heTranslit: מַדִינֶה
@@ -634,7 +627,7 @@ items:
 # TODO(native): بلاد / البلاد as "the country" (בארץ = بالبلاد) vs بلد (town, home village); is من وين إنتَ بالبلاد؟ natural inside Israel?
 - id: w.blaad
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: بلاد
     heTranslit: בְּלַאד
@@ -650,7 +643,7 @@ items:
 # TODO(native): تعرّفت على vs the spoken contraction تعرّفت ع; first vowel (תְעַרַּפְת / תַעַרַּפְת).
 - id: f.t3arraft_3ala_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: تعرّفت على ___
     heTranslit: תְעַרַּפְת עַלַא ___

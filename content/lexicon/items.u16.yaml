@@ -1,7 +1,7 @@
 items:
 - id: w.raas
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: راس
     heTranslit: רַאס
@@ -19,7 +19,7 @@ items:
   reviewStatus: draft
 - id: w.batn
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: بطن
     heTranslit: בַּטֶן
@@ -33,7 +33,7 @@ items:
   reviewStatus: draft
 - id: w.iid
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: إيد
     heTranslit: אִיד
@@ -50,7 +50,7 @@ items:
   reviewStatus: draft
 - id: w.3een
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: عين
     heTranslit: עֵין
@@ -64,7 +64,7 @@ items:
   reviewStatus: draft
 - id: w.sinn
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: سنّ
     heTranslit: סִנּ
@@ -78,7 +78,7 @@ items:
   reviewStatus: draft
 - id: w.ijr
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: إجر
     heTranslit: אִגְ'ר
@@ -102,7 +102,7 @@ items:
   reviewStatus: draft
 - id: w.dahr
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: ضهر
     heTranslit: צַ'הַר
@@ -123,7 +123,7 @@ items:
   reviewStatus: draft
 - id: w.halq
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: حلق
     heTranslit: חַלְא
@@ -137,7 +137,7 @@ items:
   reviewStatus: draft
 - id: w.udn
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: دان
     heTranslit: דַאן
@@ -146,7 +146,7 @@ items:
   pos: noun
   msaContrast:
     ar: أذن
-    note: צורה מילונית; התשובה הנדרשת دان
+    note: "כך במילון ובספר; בדיבור אומרים {ar:دان}"
   hearAlso:
   - ar: أذن
     heTranslit: אֻדְ'ן
@@ -165,19 +165,12 @@ items:
   text:
     ar: شو مالك؟ / شو مالكِ؟
     heTranslit: שוּ מַאלַכּ? / שוּ מַאלִכּ?
-    byGender:
-      m:
-        ar: شو مالك؟
-        heTranslit: שוּ מַאלַכּ?
-      f:
-        ar: شو مالكِ؟
-        heTranslit: שוּ מַאלִכּ?
   he:
-  - מה יש לך?
+  - מה יש לך? (לגבר) / מה יש לך? (לאישה)
   pos: phrase
   msaContrast:
-    ar: ما بك
-    note: ماذا בבלוק-ליסט; אומרים شو مالك
+    ar: ما بك؟
+    note: "נשמע כמו ספר; בדיבור שואלים {ar:شو مالك؟}"
   hearAlso:
   - ar: شو فيك؟
     heTranslit: שוּ פִיכּ?
@@ -276,7 +269,7 @@ items:
   pos: adj
   msaContrast:
     ar: متعب
-    note: בינוני ספרותי
+    note: "נשמע כמו ספר; בדיבור {ar:تعبان}"
   audio: []
   introducedIn: u16.l3
   tags:
@@ -284,7 +277,7 @@ items:
   reviewStatus: draft
 - id: w.mabsoot
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: مبسوط / مبسوطة
     heTranslit: מַבְּסוּט / מַבְּסוּטַה
@@ -309,7 +302,7 @@ items:
   reviewStatus: draft
 - id: w.za3laan
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: زعلان / زعلانة
     heTranslit: זַעְלַאן / זַעְלַאנֶה
@@ -333,7 +326,7 @@ items:
   reviewStatus: draft
 - id: w.mareed
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: مريض / مريضة
     heTranslit: מַרִיץ' / מַרִיצַ'ה
@@ -382,7 +375,7 @@ items:
   reviewStatus: draft
 - id: f.ana_mood_X
   kind: frame
-  importance: 1
+  importance: 3
   text:
     ar: أنا ___
     heTranslit: אַנַא ___
@@ -400,15 +393,8 @@ items:
   text:
     ar: سلامتك / سلامتكِ
     heTranslit: סַלַאמִתַכּ / סַלַאמִתִכּ
-    byGender:
-      m:
-        ar: سلامتك
-        heTranslit: סַלַאמִתַכּ
-      f:
-        ar: سلامتكِ
-        heTranslit: סַלַאמִתִכּ
   he:
-  - רפואה שלמה
+  - רפואה שלמה (לגבר) / רפואה שלמה (לאישה)
   - תרגיש טוב / תרגישי טוב
   pos: phrase
   audio: []
@@ -418,12 +404,12 @@ items:
   reviewStatus: draft
 - id: w.sukhune
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: سخونة
     heTranslit: סֻח'וּנֶה
   he:
-  - חום
+  - חום (של מחלה)
   # Audit CB-21 (2026-10-25): two native reviewers also say حرارة for a fever.
   acceptedVariants:
   - حرارة
@@ -488,7 +474,7 @@ items:
   reviewStatus: draft
 - id: c.3ind_doktor
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: عند الدكتور / عند الدكتورة
     heTranslit: עִנְד אִדֹּכְּתוֹר / עִנְד אִדֹּכְּתוֹרַה
@@ -503,7 +489,7 @@ items:
   reviewStatus: draft
 - id: g.feel_agree
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: راسي بوجعني · إيدي بتوجعني · أنا تعبان/تعبانة · أنا مبسوط/مبسوطة · أنا زعلان/زعلانة · أنا مريض/مريضة · أنا خايف/خايفة
     heTranslit: רַאסִי בּוֹגַ'עְנִי · אִידִי בְּתוּגַ'עְנִי · אַנַא תַּעְבַּאן/תַּעְבַּאנֶה · אַנַא מַבְּסוּט/מַבְּסוּטַה · אַנַא זַעְלַאן/זַעְלַאנֶה · אַנַא מַרִיץ'/מַרִיצַ'ה · אַנַא ח'ַאיֵף/ח'ַאיְפֶה
@@ -524,7 +510,7 @@ items:
   reviewStatus: draft
 - id: c.mish_ta3baan
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: مش تعبان / مش تعبانة
     heTranslit: מִש תַּעְבַּאן / מִש תַּעְבַּאנֶה
@@ -539,8 +525,8 @@ items:
   - "{אני לא עייף|אני לא עייפה}"
   pos: phrase
   msaContrast:
-    ar: لست
-    note: ليس בבלוק-ליסט; אומרים مش
+    ar: لستُ متعبًا
+    note: "נשמע כמו ספר; בדיבור {ar:مش} לפני התואר: {ar:مش تعبان}"
   audio: []
   introducedIn: u16.l4
   tags:
@@ -548,7 +534,7 @@ items:
   reviewStatus: draft
 - id: w.tumm
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: تمّ
     heTranslit: תֻמּ
@@ -569,7 +555,7 @@ items:
   reviewStatus: draft
 - id: c.ruh_doktor
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: روح عند الدكتور / روحي عند الدكتور
     heTranslit: רוּח עִנְד אִדֹּכְּתוֹר / רוּחִי עִנְד אִדֹּכְּתוֹר
@@ -593,7 +579,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_ashoof_doktor
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: بدّي أشوف دكتور
     heTranslit: בִּדִּי אַשׁוּף דֹּכְּתוֹר
@@ -602,7 +588,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أرى الطبيب
-    note: أريد בבלוק-ליסט; אחרי بدّي ולא העבר شاف
+    note: "נשמע כמו ספר; בדיבור {ar:بدّي أشوف دكتور}"
   audio: []
   introducedIn: u16.l5
   tags:
@@ -610,7 +596,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_artah
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بدّي أرتاح
     heTranslit: בִּדִּי אַרְתַּאח

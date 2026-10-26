@@ -1,12 +1,12 @@
 items:
 - id: f.aateeni_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: أعطيني ___
     heTranslit: אַעְטִינִי ___
   he:
-  - תן/תני לי ___
+  - תן לי ___ / תני לי ___
   msaContrast:
     ar: أعطني / أريد
     note: "כך כתוב בספר; בחנות אומרים {ar:أعطيني} או {ar:بدّي}"
@@ -17,12 +17,12 @@ items:
   reviewStatus: draft
 - id: c.aateeni
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: أعطيني
     heTranslit: אַעְטִינִי
   he:
-  - תן/תני לי
+  - תן לי / תני לי
   pos: phrase
   hearAlso:
   - ar: عطيني
@@ -69,7 +69,7 @@ items:
   reviewStatus: draft
 - id: w.dukkan
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: دكّان
     heTranslit: דֻכַּאן
@@ -97,7 +97,7 @@ items:
   reviewStatus: draft
 - id: w.bandora
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: بندورة
     heTranslit: בַּנְדוֹרַה
@@ -118,7 +118,7 @@ items:
   reviewStatus: draft
 - id: w.khiyar
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: خيار
     heTranslit: חִ'יַאר
@@ -173,7 +173,7 @@ items:
   reviewStatus: draft
 - id: w.batata
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: بطاطا
     heTranslit: בַּטַאטַא
@@ -208,7 +208,7 @@ items:
   reviewStatus: draft
 - id: w.zeitun
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: زيتون
     heTranslit: זֵיתוּן
@@ -230,8 +230,8 @@ items:
   - כמה הקילו?
   pos: phrase
   msaContrast:
-    ar: كم الكيلو؟ / بكم؟ / كام
-    note: كم ספרותי; كام/بكام מצרי — אסורים כתשובה נדרשת
+    ar: بكم الكيلو؟
+    note: "כך כתוב בספר; בדיבור שואלים {ar:قدّيش الكيلو؟} ({ar:كام} היא מצרית)"
   audio: []
   introducedIn: u10.l2
   tags:
@@ -239,7 +239,7 @@ items:
   reviewStatus: draft
 - id: w.arkhas
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: أرخص
     heTranslit: אַרְחַ'צ
@@ -322,7 +322,7 @@ items:
   reviewStatus: draft
 - id: w.moz
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: موز
     heTranslit: מוֹז
@@ -336,7 +336,7 @@ items:
   reviewStatus: draft
 - id: w.jazar
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: جزر
     heTranslit: ג'ַזַר
@@ -350,7 +350,7 @@ items:
   reviewStatus: draft
 - id: g.imperative
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: أعطيني · تعال · استنّى
     heTranslit: אַעְטִינִי · תַעַאל · אִסְתַנַּא
@@ -367,7 +367,7 @@ items:
   reviewStatus: draft
 - id: c.ta3al
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: تعال / تعالي
     heTranslit: תַעַאל / תַעַאלִי
@@ -381,9 +381,6 @@ items:
   he:
   - בוא / בואי
   pos: phrase
-  msaContrast:
-    ar: هيا
-    note: נשמע כמו טקס
   hearAlso:
   - ar: تعي
     heTranslit: תַעִי
@@ -411,7 +408,7 @@ items:
   pos: phrase
   msaContrast:
     ar: انتظر
-    note: מספר הלימוד
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:استنّى}"
   hearAlso:
   - ar: استنى
     heTranslit: אִסְתַנַּא
@@ -423,7 +420,7 @@ items:
   reviewStatus: draft
 - id: w.tani
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: ثاني
     heTranslit: תַאנִי
@@ -446,7 +443,7 @@ items:
     ar: لبنة
     heTranslit: לַבַּנֶה
   he:
-  - לבנה
+  - לבנה (גבינה)
   pos: noun
   audio: []
   introducedIn: u10.l4
@@ -455,7 +452,7 @@ items:
   reviewStatus: draft
 - id: w.filfil
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: فلفل
     heTranslit: פִלְפִל
@@ -469,7 +466,7 @@ items:
   reviewStatus: draft
 - id: w.mishmish
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: مشمش
     heTranslit: מִשְמִש
@@ -483,7 +480,7 @@ items:
   reviewStatus: draft
 - id: w.khalas
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: خلص
     heTranslit: חַ'לַצ
@@ -500,7 +497,7 @@ items:
   reviewStatus: draft
 - id: w.battikh
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: بطّيخ
     heTranslit: בַּטִּיח'
@@ -526,7 +523,7 @@ items:
 # TODO(native): جيب / جيبي — žīb "bring"; جيبلي ("bring me") is not taught yet.
 - id: w.supermarket
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: سوبرماركت
     heTranslit: סוּבֶּרְמַארְכֶּת
@@ -577,7 +574,7 @@ items:
   reviewStatus: draft
 - id: w.burtaan
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: برتقان
     heTranslit: בֻּרְתְאַאן
@@ -597,7 +594,7 @@ items:
   reviewStatus: draft
 - id: w.tult
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: تلت
     heTranslit: תֻלְת
@@ -614,7 +611,7 @@ items:
   reviewStatus: draft
 - id: c.btbee3
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بتبيع؟ / بتبيعي؟
     heTranslit: בִּתְבִּיע? / בִּתְבִּיעִי?
@@ -635,7 +632,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_ashtri
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: بدّي أشتري ___
     heTranslit: בִּדִּי אַשְתְרִי ___
@@ -652,7 +649,7 @@ items:
   reviewStatus: draft
 - id: c.baakhud
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: باخد ___
     heTranslit: בַּאח'ֻד ___
@@ -684,7 +681,7 @@ items:
   reviewStatus: draft
 - id: w.kash
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: كاش
     heTranslit: כַּאש
@@ -701,7 +698,7 @@ items:
   reviewStatus: draft
 - id: w.bbalash
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: ببلاش
     heTranslit: בִּבַּלַאש
@@ -735,7 +732,7 @@ items:
   reviewStatus: draft
 - id: w.amees
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: قميص
     heTranslit: אַמִיצ
@@ -749,7 +746,7 @@ items:
   reviewStatus: draft
 - id: w.kundara
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: كندرة
     heTranslit: כֻּנְדַרַה
@@ -807,7 +804,7 @@ items:
   reviewStatus: draft
 - id: c.ihmil
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: احمل / احملي
     heTranslit: אִחְמִל / אִחְמְלִי

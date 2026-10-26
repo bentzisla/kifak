@@ -1,7 +1,7 @@
 items:
 - id: w.matbakh
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: مطبخ
     heTranslit: מַטְבַּח'
@@ -15,7 +15,7 @@ items:
   reviewStatus: draft
 - id: w.ghurfe
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: غرفة
     heTranslit: ע'ֻרְפֶה
@@ -33,7 +33,7 @@ items:
   reviewStatus: draft
 - id: w.nom
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: نوم
     heTranslit: נוֹם
@@ -47,7 +47,7 @@ items:
   reviewStatus: draft
 - id: w.salon
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: صالون
     heTranslit: סַאלוֹן
@@ -68,7 +68,7 @@ items:
   reviewStatus: draft
 - id: w.maktab
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: مكتب
     heTranslit: מַכְתַבּ
@@ -83,7 +83,7 @@ items:
   reviewStatus: draft
 - id: w.madrase
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: مدرسة
     heTranslit: מַדְרַסֶה
@@ -97,7 +97,7 @@ items:
   reviewStatus: draft
 - id: w.bab
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: باب
     heTranslit: בַּאבּ
@@ -111,7 +111,7 @@ items:
   reviewStatus: draft
 - id: w.miftaah
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: مفتاح
     heTranslit: מִפְתַאח
@@ -125,7 +125,7 @@ items:
   reviewStatus: draft
 - id: w.shubbak
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: شباك
     heTranslit: שֻׁבַּאכּ
@@ -139,7 +139,7 @@ items:
   reviewStatus: draft
 - id: w.takht
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: تخت
     heTranslit: תַחְ'תּ
@@ -157,7 +157,7 @@ items:
   reviewStatus: draft
 - id: w.khazane
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: خزانة
     heTranslit: ח'ַזַאנֶה
@@ -189,7 +189,7 @@ items:
   reviewStatus: draft
 - id: c.sakker
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: سكّر / سكّري
     heTranslit: סַכֵּר / סַכְּרִי
@@ -213,7 +213,7 @@ items:
   reviewStatus: draft
 - id: c.iftah
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: افتح / افتحي
     heTranslit: אִפְתַּח / אִפְתַּחִי
@@ -244,7 +244,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لديّ
-    note: יש לי הספרותי נשאר عندي; معي הוא אצלי עכשיו
+    note: "{ar:لديّ} (יש לי) הוא מהספר; בדיבור {ar:معي} = יש עליי עכשיו, ו{ar:عندي} = יש לי"
   audio: []
   introducedIn: u14.l3
   tags:
@@ -252,19 +252,12 @@ items:
   reviewStatus: draft
 - id: c.ma3ak
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: معك / معكِ
     heTranslit: מַעַכּ / מַעִכּ
-    byGender:
-      m:
-        ar: معك
-        heTranslit: מַעַכּ
-      f:
-        ar: معكِ
-        heTranslit: מַעִכּ
   he:
-  - איתך
+  - איתך (לגבר) / איתך (לאישה)
   pos: phrase
   audio: []
   introducedIn: u14.l3
@@ -273,7 +266,7 @@ items:
   reviewStatus: draft
 - id: f.X_ma3i
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: ___ معي / معك / معكِ
     heTranslit: ___ מַעִי / מַעַכּ / מַעִכּ
@@ -353,7 +346,7 @@ items:
   reviewStatus: draft
 - id: g.prep_pronoun
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: معي · معك/معكِ · معو · معها · معنا · إلي · إلك/إلكِ · إلو · إلها · إلنا · عليّ · عليك/عليكِ · عليه · عليها · علينا · فيها · فيه
     heTranslit: מַעִי · מַעַכּ/מַעִכּ · מַעֹו · מַעְהַא · מַעְנַא · אִלִי · אִלַכּ/אִלִכּ · אִלֹו · אִלְהַא · אִלְנַא · עַלַיּ · עַלַיכּ/עַלַיְכִּ · עַלֵיה · עַלֵיהַא · עַלֵינַא · פִיהַא · פִיה
@@ -391,7 +384,7 @@ items:
   reviewStatus: draft
 - id: c.illi
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: اللي
     heTranslit: אִלִּי
@@ -401,7 +394,7 @@ items:
   pos: phrase
   msaContrast:
     ar: الذي / التي
-    note: הצ׳אנק המדובר הוא اللي
+    note: "בספר {ar:الذي} ו{ar:التي}; בדיבור מילה אחת לכולם: {ar:اللي}"
   audio: []
   introducedIn: u14.l4
   tags:
@@ -409,7 +402,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_arawweh
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: بدّي أروّح
     heTranslit: בִּדִּי אַרַוֵּח
@@ -418,7 +411,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أعود
-    note: אני רוצה ללכת הביתה; לא אני הולך הביתה, ולא سوف
+    note: "נשמע כמו ספר; בדיבור {ar:بدّي أروّح} (ללכת הביתה)"
   hearAlso:
   - ar: أروح على البيت
     heTranslit: אַרוּח עַלַא אִלְבֵּית
@@ -430,7 +423,7 @@ items:
   reviewStatus: draft
 - id: f.biddi_arawweh_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: بدّي أروّح ___
     heTranslit: בִּדִּי אַרַוֵּח ___
@@ -473,7 +466,7 @@ items:
   reviewStatus: draft
 - id: g.idafa_ta
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: غرفة النوم · مدرسة جودي · ساعة الاجتماع · سيّارة كريم
     heTranslit: ע'ֻרְפִת אִנּוֹם · מַדְרַסִת ג'וּדִי · סַאעִת אִלְאִגְ'תִמַאע · סַיַּארִת כַּרִים
@@ -491,12 +484,13 @@ items:
   reviewStatus: draft
 - id: w.risale
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: رسالة
     heTranslit: רִסַאלֶה
   he:
   - מכתב
+  - הודעה
   pos: noun
   audio: []
   introducedIn: u14.l4
@@ -505,7 +499,7 @@ items:
   reviewStatus: draft
 - id: w.istiraha
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: استراحة
     heTranslit: אִסְתִרַאחַה
@@ -523,7 +517,7 @@ items:
   reviewStatus: draft
 - id: c.fiha
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: فيها / فيه
     heTranslit: פִיהַא / פִיה
@@ -538,7 +532,7 @@ items:
   reviewStatus: draft
 - id: c.3aleeh
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: عليه / عليها
     heTranslit: עַלֵיה / עַלֵיהַא

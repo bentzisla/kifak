@@ -1,7 +1,7 @@
 items:
 - id: f.ma_past_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: ما ___
     heTranslit: מַא ___
@@ -33,7 +33,7 @@ items:
   reviewStatus: draft
 - id: c.ma_akalt
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: ما أكلت
     heTranslit: מַא אַכַלְת
@@ -41,7 +41,7 @@ items:
   - לא אכלתי
   pos: phrase
   msaContrast:
-    ar: لم
+    ar: لم آكل
     note: נשמע כמו ספר. אומרים ما أكلت
   audio: []
   introducedIn: u19.l1
@@ -50,7 +50,7 @@ items:
   reviewStatus: draft
 - id: c.ma_shuft
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما شفت
     heTranslit: מַא שֻפְת
@@ -80,7 +80,7 @@ items:
   reviewStatus: draft
 - id: c.ma_raah
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما راح / ما راحت
     heTranslit: מַא רַאח / מַא רַאחַת
@@ -140,7 +140,7 @@ items:
   reviewStatus: draft
 - id: c.ma_bahki
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما بحكي
     heTranslit: מַא בַּחְכִּי
@@ -170,7 +170,7 @@ items:
   reviewStatus: draft
 - id: c.ma_byishtghil
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما بيشتغل
     heTranslit: מַא בִּישְׁתְעֵ'ל
@@ -184,7 +184,7 @@ items:
   reviewStatus: draft
 - id: c.ma_btihki
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما بتحكي
     heTranslit: מַא בְּתִחְכִּי
@@ -199,7 +199,7 @@ items:
   reviewStatus: draft
 - id: c.ma_mnishtghil
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما منشتغل
     heTranslit: מַא מְנִשְׁתְעֵ'ל
@@ -237,7 +237,7 @@ items:
   reviewStatus: draft
 - id: f.mish_rah_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: مش رح ___
     heTranslit: מִש רַח ___
@@ -266,7 +266,7 @@ items:
   - "{אני לא הולך (עכשיו)|אני לא הולכת (עכשיו)}"
   pos: phrase
   msaContrast:
-    ar: لست
+    ar: لستُ ذاهبًا
     note: נשמע כמו ספר. אומרים مش
   audio: []
   introducedIn: u19.l3
@@ -275,7 +275,7 @@ items:
   reviewStatus: draft
 - id: c.mish_jaay
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: مش جاي / مش جايّة
     heTranslit: מִש גַ'אי / מִש גַ'איֶּה
@@ -289,7 +289,7 @@ items:
   reviewStatus: draft
 - id: c.mish_mneeh
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: مش منيح / مش منيحة
     heTranslit: מִש מְנִיח / מִש מְנִיחַה
@@ -297,7 +297,7 @@ items:
   - לא טוב / לא טובה
   pos: phrase
   msaContrast:
-    ar: ليس
+    ar: ليس جيّدًا
     note: נשמע כמו ספר. אומרים مش
   audio: []
   introducedIn: u19.l3
@@ -306,7 +306,7 @@ items:
   reviewStatus: draft
 - id: g.negation
   kind: grammar
-  importance: 5
+  importance: 1
   text:
     ar: ما رحت · ما بعرف · ما بشتغل · مش منيح · مش رايح · مش رح أروح · لسّا ما
     heTranslit: מַא רֻחְת · מַא בַּעְרֵף · מַא בַּשְׁתְעֵ'ל · מִש מְנִיח · מִש רַאיֵח · מִש רַח אַרוּח · לִסַּא מַא
@@ -327,7 +327,7 @@ items:
   reviewStatus: draft
 - id: c.lissa
   kind: chunk
-  importance: 3
+  importance: 1
   text:
     ar: لسّا
     heTranslit: לִסַּא
@@ -359,7 +359,7 @@ items:
   reviewStatus: draft
 - id: c.lissa_ma_ruht
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: لسّا ما رحت
     heTranslit: לִסַּא מַא רֻחְת
@@ -387,7 +387,7 @@ items:
   reviewStatus: draft
 - id: c.lissa_ma_ija
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: لسّا ما إجا / لسّا ما إجت
     heTranslit: לִסַּא מַא אִגַ'א / לִסַּא מַא אִגַ'ת
@@ -415,7 +415,7 @@ items:
   reviewStatus: draft
 - id: c.wala_ishi
   kind: chunk
-  importance: 4
+  importance: 1
   text:
     ar: ولا إشي
     heTranslit: וַלַא אִשִי
@@ -437,7 +437,7 @@ items:
   reviewStatus: draft
 - id: c.ma_fi_wala_ishi
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما في ولا إشي
     heTranslit: מַא פִי וַלַא אִשִי
@@ -451,7 +451,7 @@ items:
   reviewStatus: draft
 - id: c.ma_zabat
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما زبط
     heTranslit: מַא זַבַט
@@ -469,7 +469,7 @@ items:
   reviewStatus: draft
 - id: c.lesh_ma
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ليش ما ___؟
     heTranslit: לֵיש מַא ___?

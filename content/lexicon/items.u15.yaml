@@ -10,7 +10,7 @@ items:
   pos: phrase
   msaContrast:
     ar: من المتحدّث؟
-    note: מַן של בית הספר; אצלנו مين. לא من معي؟
+    note: "כך שואלים בספר; בטלפון אומרים {ar:ألو؟} ו{ar:مين معي؟} (עם {ar:مين})"
   hearAlso:
   - ar: الو
     heTranslit: אַלּוֹ
@@ -53,7 +53,7 @@ items:
   reviewStatus: draft
 - id: w.khatt
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: خطّ
     heTranslit: חַ'טּ
@@ -91,7 +91,7 @@ items:
   pos: phrase
   msaContrast:
     ar: انتظر
-    note: ציווי מספר הלימוד; استنّى כבר מ-U10
+    note: "{ar:انتظر} (חכה) הוא מהספר; בדיבור אומרים {ar:لحظة} או {ar:استنّى}"
   audio: []
   introducedIn: u15.l1
   tags:
@@ -108,7 +108,7 @@ items:
   pos: noun
   msaContrast:
     ar: رقم الهاتف
-    note: התשובה הנדרשת نمرة. رقم רק hear-also
+    note: "כך כתוב בטפסים; בדיבור אומרים {ar:نمرة} (גם {ar:رقم} נשמע לפעמים)"
   hearAlso:
   - ar: رقم
     heTranslit: רַאְם
@@ -124,15 +124,8 @@ items:
   text:
     ar: شو نمرتك؟ / شو نمرتكِ؟
     heTranslit: שוּ נֻמְרִתַכּ? / שוּ נֻמְרִתִכּ?
-    byGender:
-      m:
-        ar: شو نمرتك؟
-        heTranslit: שוּ נֻמְרִתַכּ?
-      f:
-        ar: شو نمرتكِ؟
-        heTranslit: שוּ נֻמְרִתִכּ?
   he:
-  - מה המספר שלך?
+  - מה המספר שלך? (לגבר) / מה המספר שלך? (לאישה)
   pos: phrase
   audio: []
   introducedIn: u15.l2
@@ -145,15 +138,8 @@ items:
   text:
     ar: بحكيك بعدين. / بحكيكِ بعدين.
     heTranslit: בַּחְכִּיכּ בַּעְדֵין. / בַּחְכִּיכִּ בַּעְדֵין.
-    byGender:
-      m:
-        ar: بحكيك بعدين.
-        heTranslit: בַּחְכִּיכּ בַּעְדֵין.
-      f:
-        ar: بحكيكِ بعدين.
-        heTranslit: בַּחְכִּיכִּ בַּעְדֵין.
   he:
-  - אדבר איתך אחר כך
+  - אדבר איתך אחר כך (לגבר) / אדבר איתך אחר כך (לאישה)
   # Audit CB-21 (2026-10-25): two of three native reviewers prefer بحكي معك بعدين.
   acceptedVariants:
   - بحكي معك بعدين
@@ -163,8 +149,8 @@ items:
     region: נפוץ באותה מידה
   pos: phrase
   msaContrast:
-    ar: سوف أكلمك
-    note: سوف בבלוק-ליסט. אין כאן رح. بحكيلك הוא אגיד לך, לא נרדף
+    ar: سأكلّمك لاحقًا
+    note: "נשמע כמו ספר; בדיבור {ar:بحكيك بعدين} ({ar:بحكيلك} פירושו 'אגיד לך')"
   audio: []
   introducedIn: u15.l2
   tags:
@@ -172,19 +158,12 @@ items:
   reviewStatus: draft
 - id: f.bahkiik_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: بحكيك ___ / بحكيكِ ___
     heTranslit: בַּחְכִּיכּ ___ / בַּחְכִּיכִּ ___
-    byGender:
-      m:
-        ar: بحكيك ___
-        heTranslit: בַּחְכִּיכּ ___
-      f:
-        ar: بحكيكِ ___
-        heTranslit: בַּחְכִּיכִּ ___
   he:
-  - אדבר איתך ___
+  - אדבר איתך ___ (לגבר) / אדבר איתך ___ (לאישה)
   pos: phrase
   audio: []
   introducedIn: u15.l2
@@ -315,7 +294,7 @@ items:
   reviewStatus: draft
 - id: w.watsab
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: واتساب
     heTranslit: וַאתְסַאפּ
@@ -336,7 +315,7 @@ items:
   reviewStatus: draft
 - id: w.sura
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: صورة
     heTranslit: צוּרַה
@@ -378,7 +357,7 @@ items:
   reviewStatus: draft
 - id: c.rudd
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: ردّ على التلفون / ردّي على التلفون
     heTranslit: רֻדּ עַלַא אִתִּלִפוֹן / רֻדִּי עַלַא אִתִּלִפוֹן
@@ -399,7 +378,7 @@ items:
   reviewStatus: draft
 - id: w.sawt
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: صوت
     heTranslit: צַוְתּ
@@ -431,7 +410,7 @@ items:
   reviewStatus: draft
 - id: c.ma_btisma3ni
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ما بتسمعني / ما بتسمعيني
     heTranslit: מַא בְּתִסְמַעְנִי / מַא בְּתִסְמַעִינִי
@@ -452,7 +431,7 @@ items:
   reviewStatus: draft
 - id: c.ihki_shway_shway
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: احكي شوي شوي
     heTranslit: אִחְכִּי שְוַיּ שְוַיּ
@@ -480,7 +459,7 @@ items:
   pos: noun
   msaContrast:
     ar: ضجة
-    note: רעש בטקסט כתוב; התשובה הנדרשת دوشة
+    note: "רעש בטקסט כתוב; בדיבור אומרים {ar:دوشة}"
   hearAlso:
   - ar: ضجة
     heTranslit: צַ'גַ'ה
@@ -492,7 +471,7 @@ items:
   reviewStatus: draft
 - id: w.3unwaan
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: عنوان
     heTranslit: עֻנְוַאן
@@ -506,7 +485,7 @@ items:
   reviewStatus: draft
 - id: c.bib3at
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: ببعت
     heTranslit: בִּבְּעַת
@@ -542,7 +521,7 @@ items:
   reviewStatus: draft
 - id: g.arabizi
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: 3=ع · 7=ح · 2=ء · ba3den=بعدين · mar7aba=مرحبا · 2ahwe=قهوة · b7kiik=بحكيك
     heTranslit: ע · ח · א · בַּעְדֵין · מַרְחַבַּא · אַהְוֶה · בַּחְכִּיכּ
@@ -584,7 +563,7 @@ items:
   reviewStatus: draft
 - id: c.shoof
   kind: chunk
-  importance: 4
+  importance: 1
   text:
     ar: شوف / شوفي
     heTranslit: שוּף / שוּפִי
@@ -608,7 +587,7 @@ items:
   reviewStatus: draft
 - id: c.mish_hallaq
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: مش هلّق
     heTranslit: מִש הַלַּא
@@ -617,7 +596,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ليس الآن
-    note: ليس ועכשיו הספרותי בבלוק-ליסט
+    note: "נשמע כמו ספר; בדיבור {ar:مش هلّق}"
   audio: []
   introducedIn: u15.l5
   tags:

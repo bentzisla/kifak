@@ -14,19 +14,12 @@ items:
   reviewStatus: draft
 - id: f.keefak_ya_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
-    ar: كيفك يا ___؟
-    heTranslit: כִּיפַכּ / כִּיפִכּ יַא ___?
-    byGender:
-      m:
-        ar: كيفَك يا ___؟
-        heTranslit: כִּיפַכּ יַא ___?
-      f:
-        ar: كيفِك يا ___؟
-        heTranslit: כִּיפִכּ יַא ___?
+    ar: كيفَك يا ___؟ / كيفِك يا ___؟
+    heTranslit: כִּיפַכּ יַא ___? / כִּיפִכּ יַא ___?
   he:
-  - מה שלומך, ___?
+  - מה שלומך, ___? (לגבר) / מה שלומך, ___? (לאישה)
   audio: []
   introducedIn: u01.l2
   tags:
@@ -47,7 +40,7 @@ items:
   reviewStatus: draft
 - id: f.w_inta
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: ___، وإنتَ؟ / وإنتِ؟
     heTranslit: ___, וּאִנְתֶה? / וּאִנְתִ?

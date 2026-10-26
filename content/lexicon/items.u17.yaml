@@ -1,19 +1,12 @@
 items:
 - id: f.shu_3milt_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: شو عملت مبارح؟ ___ / شو عملتي مبارح؟ ___
     heTranslit: שוּ עְמִלְת מְבַּארֵח? ___ / שוּ עְמִלְתִי מְבַּארֵח? ___
-    byGender:
-      m:
-        ar: شو عملت مبارح؟ ___
-        heTranslit: שוּ עְמִלְת מְבַּארֵח? ___
-      f:
-        ar: شو عملتي مبارح؟ ___
-        heTranslit: שוּ עְמִלְתִי מְבַּארֵח? ___
   he:
-  - מה עשית אתמול? ___
+  - מה עשית אתמול? ___ (לגבר) / מה עשית אתמול? ___ (לאישה)
   pos: phrase
   msaContrast:
     ar: ماذا فعلت أمس؟
@@ -25,19 +18,12 @@ items:
   reviewStatus: draft
 - id: c.shu_3milt_mbareh
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: شو عملت مبارح؟ / شو عملتي مبارح؟
     heTranslit: שוּ עְמִלְת מְבַּארֵח? / שוּ עְמִלְתִי מְבַּארֵח?
-    byGender:
-      m:
-        ar: شو عملت مبارح؟
-        heTranslit: שוּ עְמִלְת מְבַּארֵח?
-      f:
-        ar: شو عملتي مبارح؟
-        heTranslit: שוּ עְמִלְתִי מְבַּארֵח?
   he:
-  - מה עשית אתמול? (לגבר / לאישה)
+  - מה עשית אתמול? (לגבר) / מה עשית אתמול? (לאישה)
   pos: phrase
   audio: []
   introducedIn: u17.l1
@@ -46,7 +32,7 @@ items:
   reviewStatus: draft
 - id: c.3milt
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: عملت
     heTranslit: עְמִלְת
@@ -89,7 +75,7 @@ items:
   reviewStatus: draft
 - id: c.ishtaghalt
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: اشتغلت
     heTranslit: אִשְׁתַעַ'לְת
@@ -107,7 +93,7 @@ items:
   reviewStatus: draft
 - id: c.ruht
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: رحت
     heTranslit: רֻחְת
@@ -128,7 +114,7 @@ items:
   reviewStatus: draft
 - id: c.mbareh_issobh
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: مبارح الصبح
     heTranslit: מְבַּארֵח אִצֻּבְּח
@@ -156,7 +142,7 @@ items:
   reviewStatus: draft
 - id: c.katabt
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: كتبت
     heTranslit: כַּתַבְּת
@@ -192,7 +178,7 @@ items:
   reviewStatus: draft
 - id: c.tabakht
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: طبخت
     heTranslit: טַבַּחְ'ת
@@ -224,7 +210,7 @@ items:
   reviewStatus: draft
 - id: c.eljum3a_illi_fatat
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: الجمعة اللي فاتت
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת
@@ -245,7 +231,7 @@ items:
   reviewStatus: draft
 - id: f.eljum3a_illi_fatat_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: الجمعة اللي فاتت ___
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת ___
@@ -259,7 +245,7 @@ items:
   reviewStatus: draft
 - id: g.past_sound
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كتبت · كتبتي · كتب · كتبت · كتبنا · كتبوا
     heTranslit: כַּתַבְּת · כַּתַבְּתִי · כַּתַב · כַּתְבַת · כַּתַבְּנַא · כַּתַבּוּ
@@ -298,7 +284,7 @@ items:
   reviewStatus: draft
 - id: c.katbat
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: كتبت
     heTranslit: כַּתְבַת
@@ -312,7 +298,7 @@ items:
   reviewStatus: draft
 - id: c.katabti
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كتبتي
     heTranslit: כַּתַבְּתִי
@@ -321,7 +307,7 @@ items:
   pos: verb
   msaContrast:
     ar: كتبتِ
-    note: בספר בלי תנועת היחסה
+    note: "בספר {ar:كتبتِ}, עם תנועה קצרה; בדיבור {ar:كتبتي}"
   audio: []
   introducedIn: u17.l3
   tags:
@@ -329,7 +315,7 @@ items:
   reviewStatus: draft
 - id: c.katabna
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كتبنا
     heTranslit: כַּתַבְּנַא
@@ -360,7 +346,7 @@ items:
   reviewStatus: draft
 - id: w.humme
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: هنّي
     heTranslit: הֻנִּי
@@ -369,7 +355,7 @@ items:
   pos: pron
   msaContrast:
     ar: همْ
-    note: ספרותי, עם יחסה
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:هنّي}"
   acceptedVariants:
   - هم
   hearAlso:
@@ -383,7 +369,7 @@ items:
   reviewStatus: draft
 - id: c.3mil
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: عمل
     heTranslit: עִמִל
@@ -485,7 +471,7 @@ items:
   reviewStatus: draft
 - id: c.fataht
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: فتحت / فتح
     heTranslit: פַתַחְת / פַתַח
@@ -517,7 +503,7 @@ items:
   reviewStatus: draft
 - id: c.shribt
   kind: chunk
-  importance: 4
+  importance: 1
   text:
     ar: شربت / شرب
     heTranslit: שְׁרִבְּת / שִׁרִבּ
@@ -531,7 +517,7 @@ items:
   reviewStatus: draft
 - id: c.smi3t
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: سمعت / سمع
     heTranslit: סְמִעְת / סִמִע
@@ -545,7 +531,7 @@ items:
   reviewStatus: draft
 - id: c.3milna
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: عملنا
     heTranslit: עְמִלְנַא

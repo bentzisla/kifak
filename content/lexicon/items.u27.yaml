@@ -6,7 +6,7 @@ items:
     heTranslit: עִיד
   he:
   - חג
-  importance: 1
+  importance: 3
   pos: noun
   audio: []
   introducedIn: u27.l1
@@ -21,7 +21,7 @@ items:
   he:
   - חג שמח (לכל חג וליום הולדת)
   - כל שנה ואתם בטוב
-  importance: 1
+  importance: 3
   pos: phrase
   msaContrast:
     ar: كل عام وأنتم بخير
@@ -43,7 +43,7 @@ items:
   he:
   - אתם
   - אתן
-  importance: 2
+  importance: 1
   pos: pron
   msaContrast:
     ar: أنتم
@@ -58,16 +58,9 @@ items:
   text:
     ar: وإنتَ بخير / وإنتِ بخير
     heTranslit: וּאִנְתֶה בִּח'ֵיר / וּאִנְתִ בִּח'ֵיר
-    byGender:
-      m:
-        ar: وإنتَ بخير
-        heTranslit: וּאִנְתֶה בִּח'ֵיר
-      f:
-        ar: وإنتِ بخير
-        heTranslit: וּאִנְתִ בִּח'ֵיר
   he:
-  - גם לך (תשובה ל"חג שמח")
-  importance: 1
+  - גם לך, תשובה ל"חג שמח" (לגבר) / גם לך, תשובה ל"חג שמח" (לאישה)
+  importance: 3
   pos: phrase
   acceptedVariants:
   - وإنتِ بخير
@@ -87,7 +80,7 @@ items:
     heTranslit: עִיד סַעִיד
   he:
   - חג שמח
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l1
@@ -129,7 +122,7 @@ items:
     heTranslit: רַמַצַ'אן
   he:
   - רמדאן
-  importance: 2
+  importance: 3
   pos: noun
   audio: []
   introducedIn: u27.l2
@@ -143,7 +136,7 @@ items:
     heTranslit: רַמַצַ'אן כַּרִים
   he:
   - רמדאן כרים (ברכה לחודש רמדאן)
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l2
@@ -157,7 +150,7 @@ items:
     heTranslit: אַלְלַה אַכְרַם
   he:
   - התשובה ל"רמדאן כרים" (אלוהים נדיב יותר)
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l2
@@ -206,7 +199,7 @@ items:
     heTranslit: עִיד מֻבַּארַכּ
   he:
   - חג מבורך (ברכה לעיד)
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l2
@@ -218,16 +211,9 @@ items:
   text:
     ar: الله يبارك فيك / الله يبارك فيكِ
     heTranslit: אַלְלַה יְבַּארִכּ פִיכּ / אַלְלַה יְבַּארִכּ פִיכִּ
-    byGender:
-      m:
-        ar: الله يبارك فيك
-        heTranslit: אַלְלַה יְבַּארִכּ פִיכּ
-      f:
-        ar: الله يبارك فيكِ
-        heTranslit: אַלְלַה יְבַּארִכּ פִיכִּ
   he:
-  - תודה (תשובה ל"מזל טוב" ול"חג מבורך")
-  importance: 1
+  - תודה, תשובה ל"מזל טוב" ול"חג מבורך" (לגבר) / תודה, תשובה ל"מזל טוב" ול"חג מבורך" (לאישה)
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l2
@@ -274,7 +260,7 @@ items:
   he:
   - פסחא
   - פסח
-  importance: 4
+  importance: 3
   pos: noun
   hearAlso:
   - ar: العيد الكبير
@@ -292,7 +278,7 @@ items:
     heTranslit: כְּנִיסֶה
   he:
   - כנסייה
-  importance: 3
+  importance: 2
   pos: noun
   audio: []
   introducedIn: u27.l3
@@ -306,7 +292,7 @@ items:
     heTranslit: גַ'אמֵע
   he:
   - מסגד
-  importance: 3
+  importance: 2
   pos: noun
   audio: []
   introducedIn: u27.l3
@@ -320,7 +306,7 @@ items:
     heTranslit: עִיד אִלְאַצְ'חַא
   he:
   - עיד אל-אדחא (חג הקורבן)
-  importance: 4
+  importance: 3
   pos: noun
   hearAlso:
   - ar: العيد الكبير
@@ -338,7 +324,7 @@ items:
     heTranslit: מַעְמוּל
   he:
   - מעמול (עוגיות החג)
-  importance: 4
+  importance: 3
   pos: noun
   audio: []
   introducedIn: u27.l3
@@ -352,7 +338,7 @@ items:
     heTranslit: מַבְּרוּכּ
   he:
   - מזל טוב
-  importance: 1
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l4
@@ -366,7 +352,7 @@ items:
     heTranslit: מַבְּרוּכּ ___
   he:
   - מזל טוב על ___
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u27.l4
   tags:
@@ -377,16 +363,9 @@ items:
   text:
     ar: عقبال عندك / عقبال عندِك
     heTranslit: עֻאְבַּאל עִנְדַכּ / עֻאְבַּאל עִנְדִכּ
-    byGender:
-      m:
-        ar: عقبال عندك
-        heTranslit: עֻאְבַּאל עִנְדַכּ
-      f:
-        ar: عقبال عندِك
-        heTranslit: עֻאְבַּאל עִנְדִכּ
   he:
-  - בקרוב אצלך (שיגיע גם אליך)
-  importance: 2
+  - בקרוב אצלך, שיגיע גם אליך (לגבר) / בקרוב אצלך, שיגיע גם אליך (לאישה)
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: عقبالك
@@ -404,7 +383,7 @@ items:
     heTranslit: עֻרְס
   he:
   - חתונה
-  importance: 2
+  importance: 3
   pos: noun
   audio: []
   introducedIn: u27.l4
@@ -418,7 +397,7 @@ items:
     heTranslit: אִתְג'ַוַּז
   he:
   - הוא התחתן
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u27.l4
@@ -433,7 +412,7 @@ items:
     translitOverride: true
   he:
   - ברכה ותשובה קבועה בחגים ובשמחות
-  importance: 4
+  importance: 3
   heExamples:
   - חג שמח! – גם לך
   - רמדאן נדיב! – אלוהים נדיב יותר
@@ -479,7 +458,7 @@ items:
     heTranslit: אִלְבַּאִיֶּה בְּחַיַאתַכּ / אִלְבַּאִיֶּה בְּחַיַאתִכּ
   he:
   - "{משתתף|משתתפת} בצערך (לגבר) / {משתתף|משתתפת} בצערך (לאישה)"
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l5
@@ -491,15 +470,8 @@ items:
   text:
     ar: حياتك الباقية / حياتِك الباقية
     heTranslit: חַיַאתַכּ אִלְבַּאאְיֶה / חַיַאתִכּ אִלְבַּאאְיֶה
-    byGender:
-      m:
-        ar: حياتك الباقية
-        heTranslit: חַיַאתַכּ אִלְבַּאאְיֶה
-      f:
-        ar: حياتِك الباقية
-        heTranslit: חַיַאתִכּ אִלְבַּאאְיֶה
   he:
-  - תודה (תשובה ל"משתתף בצערך")
+  - תודה, תשובה ל"משתתף בצערך" (לגבר) / תודה, תשובה ל"משתתף בצערך" (לאישה)
   importance: 3
   pos: phrase
   audio: []
@@ -514,7 +486,7 @@ items:
     heTranslit: אַלְלַה יִרְחַמוֹ / אַלְלַה יִרְחַמְהַא
   he:
   - זיכרונו לברכה / זיכרונה לברכה
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u27.l5

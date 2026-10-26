@@ -1,7 +1,7 @@
 items:
 - id: w.shughol
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: شغل
     heTranslit: שֻׁע'וֹל
@@ -36,7 +36,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما عملك؟ / ماذا تعمل؟
-    note: ماذا בבלוק-ליסט; השאלה למקצוע היא شو بتشتغل לא شو بتعمل
+    note: "כך שואלים בספר; בדיבור שואלים על המקצוע {ar:شو بتشتغل؟}"
   hearAlso:
   - ar: شو شغلك؟
     heTranslit: שוּ שֻׁע'לַכּ?
@@ -51,7 +51,7 @@ items:
   reviewStatus: draft
 - id: f.bashtghil_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بشتغل ___
     heTranslit: בַּשְתְע'ֵל ___
@@ -82,7 +82,7 @@ items:
   reviewStatus: draft
 - id: c.btishtghil
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بتشتغل؟ / بتشتغلي؟
     heTranslit: בְּתִשְתְע'ֵל? / בְּתִשְתְע'ִלִי?
@@ -117,7 +117,7 @@ items:
   reviewStatus: draft
 - id: w.doktor
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: دكتور / دكتورة
     heTranslit: דֹכְּתוֹר / דֹכְּתוֹרַה
@@ -145,7 +145,7 @@ items:
   reviewStatus: draft
 - id: c.kull_yom
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: كلّ يوم
     heTranslit: כֻּלּ יוֹם
@@ -159,7 +159,7 @@ items:
   reviewStatus: draft
 - id: f.bahki_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بحكي ___
     heTranslit: בַּחְכִּי ___
@@ -168,7 +168,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أتكلّم / أتحدّث
-    note: تكلّم בבלוק-ליסט
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:بحكي}"
   hearAlso:
   - ar: بحكي بالعربي
     heTranslit: בַּחְכִּי בִּלְעַרַבִּי
@@ -198,7 +198,7 @@ items:
   reviewStatus: draft
 - id: w.arabi
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: عربيّ
     heTranslit: עַרַבִּי
@@ -252,7 +252,7 @@ items:
   reviewStatus: draft
 - id: f.ba3ref_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بعرف ___
     heTranslit: בַּעְרֵף ___
@@ -273,7 +273,7 @@ items:
   reviewStatus: draft
 - id: c.ma_ba3ref
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: ما بعرف
     heTranslit: מַא בַּעְרֵף
@@ -304,7 +304,7 @@ items:
   reviewStatus: draft
 - id: c.batbukh
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بطبخ
     heTranslit: בַּטְבֻּח'
@@ -318,7 +318,7 @@ items:
   reviewStatus: draft
 - id: c.bisbah
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بسبح
     heTranslit: בִּסְבַּח
@@ -332,7 +332,7 @@ items:
   reviewStatus: draft
 - id: c.bisma3
   kind: chunk
-  importance: 3
+  importance: 1
   text:
     ar: بسمع
     heTranslit: בִּסְמַע
@@ -346,7 +346,7 @@ items:
   reviewStatus: draft
 - id: c.badrus
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بدرس
     heTranslit: בַּדְרֻס
@@ -360,7 +360,7 @@ items:
   reviewStatus: draft
 - id: w.riyaada
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: رياضة
     heTranslit: רִיַאצַ'ה
@@ -396,7 +396,7 @@ items:
   reviewStatus: draft
 - id: g.present_b
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: بكتب · بتكتب · بتكتبي · بيكتب · منكتب
     heTranslit: בַּכְּתֻבּ · בְּתִכְּתֻבּ · בְּתִכְּתְבִי · בִּיכְּתֻבּ · מְנִכְּתֻבּ
@@ -410,7 +410,7 @@ items:
   - אנחנו כותבים
   msaContrast:
     ar: تكتبين / نكتب / سوف نكتب
-    note: סיומת נקבה ספרותית, או בלי ב, או سوف האסור
+    note: "בספר: {ar:تكتبين} לאישה, בלי ב' בהתחלה, ו{ar:سوف} לעתיד; בדיבור {ar:بتكتبي}, {ar:منكتب}, {ar:رح نكتب}"
   hearAlso:
   - ar: بنكتب
     heTranslit: בִּנִכְּתֻבּ
@@ -467,7 +467,7 @@ items:
   pos: pron
   msaContrast:
     ar: نحن
-    note: בבלוק-ליסט; בדיבור إحنا
+    note: "נשמע כמו ספר; בדיבור אומרים {ar:إحنا}"
   audio: []
   introducedIn: u12.l4
   tags:
@@ -475,7 +475,7 @@ items:
   reviewStatus: draft
 - id: c.byishtghil
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بيشتغل
     heTranslit: בִּישְתְע'ֵל
@@ -489,7 +489,7 @@ items:
   reviewStatus: draft
 - id: c.mnishtghil
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: منشتغل
     heTranslit: מְנִשְתְע'ֵל
@@ -508,6 +508,7 @@ items:
     ar: عم
     heTranslit: עַם
   he:
+  - באמצע לעשות (לפני פועל)
   - עכשיו (באמצע הפעולה)
   pos: particle
   msaContrast:
@@ -524,7 +525,7 @@ items:
   reviewStatus: draft
 - id: w.kompyuter
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: كمبيوتر
     heTranslit: כּוֹמְפְּיוּטֶר
@@ -559,7 +560,7 @@ items:
   reviewStatus: draft
 - id: w.zabun
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: زبون
     heTranslit: זַבּוּן
@@ -573,7 +574,7 @@ items:
   reviewStatus: draft
 - id: c.sawa
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: سوا
     heTranslit: סַוַא
@@ -602,7 +603,7 @@ items:
 # Catch-up lessons (ADR 0023): u12.l7 studies, u12.l8 professions, u12.l9 the day, u12.l10 games and sport.
 - id: w.jaam3a
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: جامعة
     heTranslit: גַ'אמְעַה
@@ -617,7 +618,7 @@ items:
 # TODO(native): تلميذ tilmīz (תִלְמִיז, ذ as z) or tilmīd? Fem تلميذة tilmīze.
 - id: w.tilmeez
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: تلميذ / تلميذة
     heTranslit: תִלְמִיז / תִלְמִיזֶה
@@ -661,7 +662,7 @@ items:
 # TODO(native): وظيفة for homework (the teacher's word) said waẓīfe (וַטִ'יפֶה) or wazīfe? It also means a job; the lessons use only homework.
 - id: w.wazeefe
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: وظيفة
     heTranslit: וַטִ'יפֶה
@@ -689,7 +690,7 @@ items:
   reviewStatus: draft
 - id: c.bit3allam
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: بتعلّم
     heTranslit: בִּתְעַלַּם
@@ -706,7 +707,7 @@ items:
   reviewStatus: draft
 - id: c.ba3allem
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بعلّم
     heTranslit: בַּעַלֵּם
@@ -720,7 +721,7 @@ items:
   reviewStatus: draft
 - id: w.muhaami
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: محامي / محامية
     heTranslit: מֻחַאמִי / מֻחַאמְיֶה
@@ -741,7 +742,7 @@ items:
   reviewStatus: draft
 - id: w.shurti
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: شرطي / شرطيّة
     heTranslit: שֻׁרְטִי / שֻׁרְטִיֶּה
@@ -766,7 +767,7 @@ items:
   reviewStatus: draft
 - id: w.tabbaakh
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: طبّاخ / طبّاخة
     heTranslit: טַבַּאח' / טַבַּאח'ַה
@@ -787,7 +788,7 @@ items:
   reviewStatus: draft
 - id: w.bayyaa3
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: بيّاع / بيّاعة
     heTranslit: בַּיַּאע / בַּיַּאעַה
@@ -809,7 +810,7 @@ items:
 # TODO(native): موظّف mwaẓẓaf (מְוַטַּ'ף) or mwazzaf? For a clerk in a bank or an office.
 - id: w.mwazzaf
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: موظّف / موظّفة
     heTranslit: מְוַטַּ'ף / מְוַטַּ'פֶה
@@ -945,7 +946,7 @@ items:
   reviewStatus: draft
 - id: c.baghanni
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بغنّي
     heTranslit: בַּע'ַנִּי
@@ -995,7 +996,7 @@ items:
   reviewStatus: draft
 - id: w.mal3ab
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: ملعب
     heTranslit: מַלְעַבּ
@@ -1010,7 +1011,7 @@ items:
   reviewStatus: draft
 - id: c.barkod
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بركض
     heTranslit: בַּרְכֻּצ'
@@ -1025,7 +1026,7 @@ items:
 # TODO(native): بربح for winning a game, or is غلب (بغلب) the everyday verb? ربح also means to earn money.
 - id: c.barba7
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بربح
     heTranslit: בַּרְבַּח
@@ -1044,7 +1045,7 @@ items:
   reviewStatus: draft
 - id: c.bakhsar
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بخسر
     heTranslit: בַּח'ְסַר

@@ -153,6 +153,9 @@ function poolOf(lexicon: Record<string, LexiconItem>): Pool {
   return pool;
 }
 
+/** The item is asked with its whole "A / B" text (`askedForm`'s clash case): fine as a target, confusing as an option. */
+const showsTwoForms = (e: PoolEntry): boolean => !e.asked.text.byGender && slashAlternatives(e.asked.text.ar).length > 1;
+
 /** `a` and `b` differ in meaning (neither `he[0]` is any meaning of the other) and share no Arabic form. */
 function distinct(a: PoolEntry, b: PoolEntry): boolean {
   if (a.heAll.has(b.heKey) || b.heAll.has(a.heKey)) return false;
@@ -173,7 +176,8 @@ export interface PickDistractorsInput {
 /**
  * Up to `count` (default 3) distractor ids for a generated select exercise on `itemId`; fewer when the learned
  * pool is small, none when `itemId` is not a generatable word/chunk. Rules:
- * - learned word/chunk items only, other than the item itself, without a blank (`___`);
+ * - learned word/chunk items only, other than the item itself, without a blank (`___`), and not one whose question still shows
+ *   two forms (إلو / إلها, whose forms clash with another item's Arabic: `askedForm`), so no option reads "A / B";
  * - different meaning (normalized `he[0]`, and not any other meaning of the item) and a different normalized
  *   Arabic (base text and gender variants), also from each other;
  * - same `kind` (and same `pos` when both items have one) preferred; only when fewer than `count` of those
@@ -199,7 +203,7 @@ export function pickDistractors(input: PickDistractorsInput, count = GENERATE_OP
     proximity(a) - proximity(b) || Math.abs(a.index - target.index) - Math.abs(b.index - target.index) || a.index - b.index;
 
   const usable = pool.entries
-    .filter((e) => e.item.id !== itemId && learned.has(e.item.id) && distinct(target, e))
+    .filter((e) => e.item.id !== itemId && learned.has(e.item.id) && !showsTwoForms(e) && distinct(target, e))
     .sort(order);
   const sameClass = (e: PoolEntry) =>
     e.item.kind === target.item.kind && (!e.item.pos || !target.item.pos || e.item.pos === target.item.pos);

@@ -1,16 +1,13 @@
 items:
 - id: w.sa3a
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: ساعة
     heTranslit: סַאעַה
   he:
   - "שעה (גם: שעון)"
   pos: noun
-  msaContrast:
-    ar: ساعة
-    note: אותו כתיב, הגייה MSA sāʕah עם ة=ah
   audio: []
   introducedIn: u11.l1
   tags:
@@ -18,7 +15,7 @@ items:
   reviewStatus: draft
 - id: c.addesh_issa3a
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: قدّيش الساعة؟
     heTranslit: אַדֵּיש אִסַּאעַה?
@@ -29,7 +26,7 @@ items:
   - الساعة قدّيش؟
   msaContrast:
     ar: كم الساعة؟
-    note: كم מספר הלימוד; كام מצרית — אסורה כתשובה נדרשת
+    note: "כך שואלים בספר; בדיבור {ar:قدّيش الساعة؟} ({ar:كام} היא מצרית)"
   hearAlso:
   - ar: الساعة قدّيش؟
     heTranslit: אִסַּאעַה אַדֵּיש?
@@ -58,7 +55,7 @@ items:
   reviewStatus: draft
 - id: w.wahde
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: وحدة
     heTranslit: וַחְדֶה
@@ -72,7 +69,7 @@ items:
   reviewStatus: draft
 - id: w.tnteen
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: ثنتين
     heTranslit: תִנְתֵין
@@ -102,7 +99,7 @@ items:
   reviewStatus: draft
 - id: c.u_rub3
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: و ربع
     heTranslit: וּרֻבְּע
@@ -127,9 +124,6 @@ items:
   he:
   - היום
   pos: noun
-  msaContrast:
-    ar: هذا اليوم
-    note: בדיבור اليوم
   audio: []
   introducedIn: u11.l2
   tags:
@@ -148,7 +142,7 @@ items:
   - بكرة
   msaContrast:
     ar: غداً
-    note: תנוויין אסור; ו-غدا כבר = ארוחת צהריים (U09)
+    note: "כך בספר; בדיבור {ar:بكرا} ({ar:غدا} בדיבור היא ארוחת צהריים)"
   hearAlso:
   - ar: بكرة
     heTranslit: בֻּכְּרַה
@@ -217,16 +211,13 @@ items:
   reviewStatus: draft
 - id: w.elduhr
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: الظهر
     heTranslit: אִטּ'ֻהְר
   he:
   - בצהריים
   pos: noun
-  msaContrast:
-    ar: الظهر
-    note: הגייה MSA ẓuhr זהירה; בדיבור ḍuhr
   audio: []
   introducedIn: u11.l2
   tags:
@@ -234,7 +225,7 @@ items:
   reviewStatus: draft
 - id: w.leel
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: بالليل
     heTranslit: בִּלֵּיל
@@ -262,9 +253,6 @@ items:
   he:
   - יום
   pos: noun
-  msaContrast:
-    ar: يوم
-    note: הגייה MSA yawm זהירה
   audio: []
   introducedIn: u11.l3
   tags:
@@ -286,7 +274,7 @@ items:
   reviewStatus: draft
 - id: w.elhad
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: الأحد
     heTranslit: אִלְאַחַד
@@ -306,7 +294,7 @@ items:
   reviewStatus: draft
 - id: w.elitnen
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: الاثنين
     heTranslit: אִלְאִתְנֵין
@@ -320,7 +308,7 @@ items:
   reviewStatus: draft
 - id: w.eltalat
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: الثلاثا
     heTranslit: אִתַּלַאתַא
@@ -346,7 +334,7 @@ items:
   reviewStatus: draft
 - id: w.elarba3
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: الأربعا
     heTranslit: אִלְאַרְבַּעַא
@@ -372,7 +360,7 @@ items:
   reviewStatus: draft
 - id: w.elkhamis
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: الخميس
     heTranslit: אִלְח'ַמִיס
@@ -400,7 +388,7 @@ items:
   reviewStatus: draft
 - id: w.elsabt
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: السبت
     heTranslit: אִסַּבְּת
@@ -414,7 +402,7 @@ items:
   reviewStatus: draft
 - id: w.yomeen
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: يومين
     heTranslit: יוֹמֵין
@@ -428,7 +416,7 @@ items:
   reviewStatus: draft
 - id: w.sa3teen
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: ساعتين
     heTranslit: סַאעְתֵין
@@ -442,7 +430,7 @@ items:
   reviewStatus: draft
 - id: g.clock
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: الساعة وحدة · يومين · ساعتين
     heTranslit: אִסַּאעַה וַחְדֶה · יוֹמֵין · סַאעְתֵין
@@ -459,7 +447,7 @@ items:
   reviewStatus: draft
 - id: c.rah_aji
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: رح أجي
     heTranslit: רַח אַגִ'י
@@ -468,7 +456,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف آتي
-    note: سوف/سـ בבלוק-ליסט; צ'אנק קפוא, לא נטיית עתיד
+    note: "{ar:سوف} של העתיד הוא מהספר; בדיבור אומרים {ar:رح}"
   hearAlso:
   - ar: راح أجي
     heTranslit: רַאח אַגִ'י
@@ -480,7 +468,7 @@ items:
   reviewStatus: draft
 - id: f.rah_aji_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: رح أجي ___
     heTranslit: רַח אַגִ'י ___
@@ -493,7 +481,7 @@ items:
   reviewStatus: draft
 - id: w.maw3ed
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: موعد
     heTranslit: מַוְעֵד
@@ -529,9 +517,6 @@ items:
   he:
   - לפני
   pos: prep
-  msaContrast:
-    ar: قبل
-    note: הגייה MSA qabl עם q; בדיבור ʔabl
   audio: []
   introducedIn: u11.l5
   tags:
@@ -539,7 +524,7 @@ items:
   reviewStatus: draft
 - id: w.usbu3
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: أسبوع
     heTranslit: אֻסְבּוּע
@@ -554,7 +539,7 @@ items:
 # Catch-up lessons (ADR 0023): u11.l7, u11.l8.
 - id: w.tlateen
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: ثلاثين
     heTranslit: תְלַאתִין
@@ -571,7 +556,7 @@ items:
 # TODO(native): the tens spelled with the root letters like U06 (ثلاثين, ثمانين) and said tlātīn, tmānīn? تلاتين accepted.
 - id: g.tens
   kind: grammar
-  importance: 3
+  importance: 2
   text:
     ar: أربعين · خمسين · ستّين · سبعين · ثمانين · تسعين
     heTranslit: אַרְבְּעִין · ח'ַמְסִין · סִתִּין · סַבְעִין · תְמַאנִין · תִסְעִין
@@ -592,7 +577,7 @@ items:
 # TODO(native): دقيقة daʔīʔa (דְאִיאַה), and دقيقة! alone for "one moment"? The lessons use it only after 11+ (عشرين دقيقة), so the plural دقايق is not taught yet.
 - id: w.d2ee2a
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: دقيقة
     heTranslit: דְאִיאַה
@@ -656,7 +641,7 @@ items:
 # TODO(native): the Levantine month names are taught, and شهر خمسة (month five = May) only in a tip card. Is that the right balance for Arabs in Israel, or is the number the everyday form?
 - id: g.months
   kind: grammar
-  importance: 3
+  importance: 2
   text:
     ar: كانون الثاني · شباط · آذار · نيسان · أيار · حزيران · تمّوز · آب · أيلول · تشرين الأوّل · تشرين الثاني · كانون الأوّل
     heTranslit: כַּאנוּן אִתַּאנִי · שְבַּאט · אַדַאר · נִיסַאן · אַיַּאר · חְזִירַאן · תַמּוּז · אַבּ · אֵילוּל · תִשְרִין אִלְאַוַּל · תִשְרִין אִתַּאנִי · כַּאנוּן אִלְאַוַּל
@@ -686,7 +671,7 @@ items:
   reviewStatus: draft
 - id: w.tareekh
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: تاريخ
     heTranslit: תַארִיח'
@@ -701,7 +686,7 @@ items:
 # TODO(native): العصر il-ʕaṣr (אִלְעַצְר) for late afternoon, next to بعد الظهر; no ب, like الصبح and المسا?
 - id: w.el3asr
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: العصر
     heTranslit: אִלְעַצְר
@@ -717,7 +702,7 @@ items:
 # TODO(native): بالنهار (in the daytime) with ب, as opposed to بالليل: natural, or does the teacher's no-ب rule (الصبح, المسا) cover نهار too?
 - id: w.nahar
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: نهار
     heTranslit: נְהַאר

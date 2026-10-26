@@ -1,7 +1,7 @@
 items:
 - id: f.biddi_akol_X
   kind: frame
-  importance: 1
+  importance: 2
   text:
     ar: بدّي آكل ___
     heTranslit: בִּדִּי אַאכוֹל ___
@@ -33,7 +33,7 @@ items:
   reviewStatus: draft
 - id: w.jawaan
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: جوعان / جوعانة
     heTranslit: ג'וּעַאן / ג'וּעַאנֶה
@@ -57,7 +57,7 @@ items:
   reviewStatus: draft
 - id: w.atshaan
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: عطشان / عطشانة
     heTranslit: עַטְשַאן / עַטְשַאנֶה
@@ -92,7 +92,7 @@ items:
   reviewStatus: draft
 - id: c.biddak_takol
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بدّك تاكل؟ / بدِّك تاكلي؟
     heTranslit: בִּדַּכּ תַאכוֹל? / בִּדִּכּ תַאכְלִי?
@@ -137,7 +137,7 @@ items:
   reviewStatus: draft
 - id: w.jibne
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: جبنة
     heTranslit: ג'ִבְּנֶה
@@ -151,7 +151,7 @@ items:
   reviewStatus: draft
 - id: w.bayd
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: بيض
     heTranslit: בֵּיצ'
@@ -169,7 +169,7 @@ items:
   reviewStatus: draft
 - id: w.ruzz
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: رز
     heTranslit: רֻזּ
@@ -200,7 +200,7 @@ items:
   reviewStatus: draft
 - id: w.hummus
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: حمّص
     heTranslit: חֻמֻּצ
@@ -263,7 +263,7 @@ items:
   reviewStatus: draft
 - id: w.helw
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: حلو / حلوة
     heTranslit: חִלוּ / חִלְוֶה
@@ -278,7 +278,7 @@ items:
   reviewStatus: draft
 - id: w.shbaan
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: شبعان / شبعانة
     heTranslit: שַבְעַאן / שַבְעַאנֶה
@@ -334,7 +334,7 @@ items:
   reviewStatus: draft
 - id: w.rumman
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: رمّان
     heTranslit: רֻמַּאן
@@ -348,7 +348,7 @@ items:
   reviewStatus: draft
 - id: w.lahm
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: لحم
     heTranslit: לַחְם
@@ -368,7 +368,7 @@ items:
   reviewStatus: draft
 - id: g.biddi_verb
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: بدّي آكل · بدّك تاكل
     heTranslit: בִּדִּי אַאכוֹל · בִּדַּכּ תַאכוֹל
@@ -384,7 +384,7 @@ items:
   reviewStatus: draft
 - id: f.bahibb_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بحبّ ___
     heTranslit: בַּחִבּ ___
@@ -417,7 +417,7 @@ items:
   reviewStatus: draft
 - id: w.milh
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: ملح
     heTranslit: מִלְח
@@ -431,7 +431,7 @@ items:
   reviewStatus: draft
 - id: w.zeit
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: زيت
     heTranslit: זֵית
@@ -445,7 +445,7 @@ items:
   reviewStatus: draft
 - id: w.basal
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: بصل
     heTranslit: בַּצַל
@@ -459,7 +459,7 @@ items:
   reviewStatus: draft
 - id: w.toom
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: ثوم
     heTranslit: תוּם
@@ -473,7 +473,7 @@ items:
   reviewStatus: draft
 - id: w.menu
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: منيو
     heTranslit: מֶנְיוּ
@@ -504,7 +504,7 @@ items:
   reviewStatus: draft
 - id: c.alhisaab
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: الحساب لو سمحت
     heTranslit: אִלְחִסַאב, לַו סַמַחְתּ
@@ -518,7 +518,7 @@ items:
   reviewStatus: draft
 - id: w.bala
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: بلا
     heTranslit: בַּלַא
@@ -536,7 +536,7 @@ items:
   reviewStatus: draft
 - id: w.fatoor
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: فطور
     heTranslit: פְטוּר
@@ -567,7 +567,7 @@ items:
   reviewStatus: draft
 - id: w.asha
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: عشا
     heTranslit: עַשַא
@@ -592,7 +592,7 @@ items:
 # TODO(native): عجبني / عجبك؟ — taught with masculine subjects only (الأكل عجبني, السمك عجبني); with a feminine noun it is عجبتني (الكعكة عجبتني), not taught yet.
 - id: w.sahn
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: صحن
     heTranslit: צַחְן
@@ -606,7 +606,7 @@ items:
   reviewStatus: draft
 - id: w.kubbaye
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: كبّاية
     heTranslit: כֻּבַּאיֶה
@@ -627,7 +627,7 @@ items:
   reviewStatus: draft
 - id: w.ma3la2a
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: معلقة
     heTranslit: מַעְלַאַה
@@ -644,7 +644,7 @@ items:
   reviewStatus: draft
 - id: w.shoke
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: شوكة
     heTranslit: שוֹכֶּה
@@ -658,7 +658,7 @@ items:
   reviewStatus: draft
 - id: w.sikkine
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: سكّينة
     heTranslit: סִכִּינֶה
@@ -678,7 +678,7 @@ items:
   reviewStatus: draft
 - id: w.hami
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: حامي
     heTranslit: חַאמִי
@@ -726,7 +726,7 @@ items:
   reviewStatus: draft
 - id: w.falafel
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: فلافل
     heTranslit: פַלַאפֶל
@@ -740,7 +740,7 @@ items:
   reviewStatus: draft
 - id: w.ka3ke
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: كعكة
     heTranslit: כַּעְכֶּה
@@ -777,15 +777,8 @@ items:
   text:
     ar: عجبك؟ / عجبِك؟
     heTranslit: עַג'ַבַּכּ? / עַג'ַבִּכּ?
-    byGender:
-      m:
-        ar: عجبك؟
-        heTranslit: עַג'ַבַּכּ?
-      f:
-        ar: عجبِك؟
-        heTranslit: עַג'ַבִּכּ?
   he:
-  - מצא חן בעיניך?
+  - מצא חן בעיניך? (לגבר) / מצא חן בעיניך? (לאישה)
   pos: phrase
   audio: []
   introducedIn: u09.l8

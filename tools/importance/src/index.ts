@@ -3,15 +3,19 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CourseBundle } from '@app/content-schema';
 import { extractCoreFramePhrases, matchCoreFrames } from './coreFrames';
+import { parseLevelWords } from './levelVocab';
+import { OVERRIDES } from './overrides';
 import { renderReport, tierCounts } from './report';
-import { EARLY_UNIT_COUNT, draftImportance } from './score';
+import { draftImportance, levelsOfItems } from './score';
 import { applyImportance } from './write';
 
 /**
- * usage: tsx src/index.ts [--write [--force]] [--course <course.json>] [--content <dir>] [--syllabus <07-syllabus.md>] [--out <report.md>]
+ * usage: tsx src/index.ts [--write [--force]] [--course <course.json>] [--content <dir>] [--syllabus <07-syllabus.md>]
+ *                         [--level-vocab <level-vocab.yaml>] [--out <report.md>]
  * Defaults are resolved from the repository root, so the working directory does not matter.
  * Without --write only the report is produced; --write also edits content/lexicon/*.yaml, filling only items that
- * have no `importance` yet; --force also overwrites hand-curated tiers with the drafted ones.
+ * have no `importance` yet; --force also overwrites the stored tiers with the drafted ones (a hand tier that must stay
+ * belongs in src/overrides.ts, which the draft always applies).
  */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -25,6 +29,7 @@ const opt = (name: string, fallback: string) => {
 const coursePath = opt('--course', join(root, 'generated/content/course.json'));
 const contentDir = opt('--content', join(root, 'content'));
 const syllabusPath = opt('--syllabus', join(root, 'docs/07-syllabus.md'));
+const levelVocabPath = opt('--level-vocab', join(contentDir, 'reference/level-vocab.yaml'));
 const reportPath = opt('--out', join(root, 'generated/importance-report.md'));
 
 function fail(message: string): never {
@@ -39,21 +44,41 @@ const bundle = parsed.data;
 console.log(`course: ${coursePath} (built ${statSync(coursePath).mtime.toISOString()})`);
 
 let coreFrameIds: Set<string> | undefined;
+let basicFrameIds: Set<string> | undefined;
 let coreInfo: { phrases: number; matchedIds: number; unmatched: string[] } | undefined;
 if (existsSync(syllabusPath)) {
-  const phrases = extractCoreFramePhrases(readFileSync(syllabusPath, 'utf8'));
+  const syllabus = readFileSync(syllabusPath, 'utf8');
+  const phrases = extractCoreFramePhrases(syllabus);
   const match = matchCoreFrames(phrases, bundle.lexicon);
   coreFrameIds = match.ids;
+  basicFrameIds = matchCoreFrames(extractCoreFramePhrases(syllabus, 1), bundle.lexicon).ids;
   coreInfo = { phrases: phrases.length, matchedIds: match.ids.size, unmatched: match.unmatched };
 } else {
-  console.warn(`importance: ${syllabusPath} not found; the core-frame term is skipped.`);
+  console.warn(`importance: ${syllabusPath} not found; the core-frame rule is skipped.`);
 }
 
-const earlyUnits = bundle.units.slice(0, EARLY_UNIT_COUNT).map((u) => u.id);
-const scores = draftImportance(bundle, { coreFrameIds, earlyUnits });
+let levelOf: Map<string, string> | undefined;
+let levelRows: number | undefined;
+if (existsSync(levelVocabPath)) {
+  try {
+    const words = parseLevelWords(readFileSync(levelVocabPath, 'utf8'));
+    levelOf = levelsOfItems(words);
+    levelRows = words.length;
+  } catch (e) {
+    fail(`${levelVocabPath}: ${(e as Error).message}`);
+  }
+  const unknown = [...levelOf!.keys()].filter((id) => !bundle.lexicon[id]);
+  if (unknown.length) fail(`${levelVocabPath} names items that are not in ${coursePath}: ${unknown.slice(0, 5).join(', ')}. Run \`pnpm build-content\`.`);
+} else {
+  console.warn(`importance: ${levelVocabPath} not found; the level rule is skipped.`);
+}
+const staleOverrides = [...OVERRIDES.keys()].filter((id) => !bundle.lexicon[id]);
+if (staleOverrides.length) fail(`src/overrides.ts names items that are not in the lexicon: ${staleOverrides.join(', ')}`);
+
+const scores = draftImportance(bundle, { coreFrameIds, basicFrameIds, levelOf, overrides: OVERRIDES });
 
 mkdirSync(dirname(reportPath), { recursive: true });
-writeFileSync(reportPath, renderReport({ scores, lexicon: bundle.lexicon, coreFrames: coreInfo, earlyUnits }));
+writeFileSync(reportPath, renderReport({ scores, lexicon: bundle.lexicon, coreFrames: coreInfo, levelRows }));
 console.log(`report: ${reportPath}`);
 console.log(`tiers 1..5: ${tierCounts(scores).join(' / ')} (${scores.length} items)`);
 

@@ -23,7 +23,7 @@ items:
   reviewStatus: draft
 - id: f.shu_X
   kind: frame
-  importance: 3
+  importance: 1
   text:
     ar: شو ___؟
     heTranslit: שוּ ___?
@@ -90,7 +90,7 @@ items:
 # TODO(native): شو بتعمل؟ — "what are you doing (now)" vs also "what do you do (work)"? Pronunciation btiʕmal as transliterated בְתִעְמַל (spec §11 q1).
 - id: c.shu_bta3mal
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: شو بتعمل؟ / شو بتعملي؟
     heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
@@ -129,7 +129,7 @@ items:
   reviewStatus: draft
 - id: w.leesh
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: ليش
     heTranslit: לֵיש
@@ -146,7 +146,7 @@ items:
   reviewStatus: draft
 - id: f.leesh_X
   kind: frame
-  importance: 3
+  importance: 1
   text:
     ar: ليش ___؟
     heTranslit: לֵיש ___?
@@ -196,7 +196,7 @@ items:
   reviewStatus: draft
 - id: w.hek
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: هيك
     heTranslit: הֵיכּ
@@ -230,7 +230,7 @@ items:
 # TODO(native): إيمتى — spelling إيمتى / إمتى / أيمتى, pronunciation ʔēmta vs ʔimta (spec §11 q2).
 - id: w.emta
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: إيمتى
     heTranslit: אֵימְתַא
@@ -295,7 +295,7 @@ items:
   reviewStatus: draft
 - id: w.yaani
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: يعني
     heTranslit: יַעְנִי
@@ -310,7 +310,7 @@ items:
   reviewStatus: draft
 - id: g.question_order
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: شو بتعمل؟ · ليش لأ؟
     heTranslit: שוּ בְתִעְמַל? · לֵיש לַאא?
@@ -344,7 +344,7 @@ items:
 # TODO(native): ما فهمت — same form for male/female speaker about themselves; frozen past, no ما…ش (spec §11 q5).
 - id: c.ma_fhimt
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: ما فهمت
     heTranslit: מַא פְהִמְת
@@ -398,7 +398,7 @@ items:
   reviewStatus: draft
 - id: w.jumle
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: جملة
     heTranslit: ג'ֻמְלֶה
@@ -447,7 +447,7 @@ items:
 # TODO(native): اشرحلي / اشرحيلي (imperative + لي) as the everyday "explain to me".
 - id: c.ishrahli
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: اشرحلي / اشرحيلي
     heTranslit: אִשְרַחְלִי / אִשְרַחִילִי
@@ -487,15 +487,8 @@ items:
   text:
     ar: بدّي أسألَك / بدّي أسألِك
     heTranslit: בִּדִּי אַסְאַלַכּ / בִּדִּי אַסְאַלִכּ
-    byGender:
-      m:
-        ar: بدّي أسألَك
-        heTranslit: בִּדִּי אַסְאַלַכּ
-      f:
-        ar: بدّي أسألِك
-        heTranslit: בִּדִּי אַסְאַלִכּ
   he:
-    - אני רוצה לשאול אותך
+    - אני רוצה לשאול אותך (לגבר) / אני רוצה לשאול אותך (לאישה)
   pos: phrase
   audio: []
   introducedIn: u08.l7
@@ -521,7 +514,7 @@ items:
   reviewStatus: draft
 - id: w.7ada
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: حدا
     heTranslit: חַדַא

@@ -19,7 +19,7 @@ items:
   reviewStatus: draft
 - id: f.ween_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: 'وين ___؟'
     heTranslit: 'וֵין ___?'
@@ -49,7 +49,7 @@ items:
   reviewStatus: draft
 - id: w.hunak
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: 'هناك'
     heTranslit: 'הֻנַאכּ'
@@ -67,7 +67,7 @@ items:
   reviewStatus: draft
 - id: w.areeb
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: 'قريب'
     heTranslit: 'אַרִיב'
@@ -85,7 +85,7 @@ items:
   reviewStatus: draft
 - id: w.baaeed
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: 'بعيد'
     heTranslit: 'בַּעִיד'
@@ -113,7 +113,7 @@ items:
   reviewStatus: draft
 - id: g.al_article
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: 'ال + اسم'
     heTranslit: 'אִלְ- / אִשׁ- + שם עצם'
@@ -132,7 +132,7 @@ items:
   reviewStatus: draft
 - id: w.bank
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: 'بنك'
     heTranslit: 'בַּנְכּ'
@@ -146,7 +146,7 @@ items:
   reviewStatus: draft
 - id: w.soo
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: 'سوق'
     heTranslit: 'סוּא'
@@ -160,7 +160,7 @@ items:
   reviewStatus: draft
 - id: w.mahatta
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: 'محطّة'
     heTranslit: 'מַחַטַּה'
@@ -174,7 +174,7 @@ items:
   reviewStatus: draft
 - id: w.matam
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: 'مطعم'
     heTranslit: 'מַטְעַם'
@@ -188,7 +188,7 @@ items:
   reviewStatus: draft
 - id: c.ween_elhammam
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: 'وين الحمّام؟'
     heTranslit: 'וֵין אִלְחַמַּאם?'
@@ -202,7 +202,7 @@ items:
   reviewStatus: draft
 - id: w.saydaliyye
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: 'صيدلية'
     heTranslit: 'צַיְדַלִיֶּה'
@@ -216,7 +216,7 @@ items:
   reviewStatus: draft
 - id: w.shari3
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: 'شارع'
     heTranslit: 'שַארִע'
@@ -230,7 +230,7 @@ items:
   reviewStatus: draft
 - id: w.bayt
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: 'بيت'
     heTranslit: 'בֵּית'
@@ -244,7 +244,7 @@ items:
   reviewStatus: draft
 - id: w.yimeen
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: 'يمين'
     heTranslit: 'יַמִין'
@@ -295,7 +295,7 @@ items:
   reviewStatus: draft
 - id: w.baadeen
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: 'بعدين'
     heTranslit: 'בַּעְדֵין'
@@ -310,7 +310,7 @@ items:
   reviewStatus: draft
 - id: g.place_words
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: 'هون · هناك · قريب · بعيد'
     heTranslit: 'הוֹן · הֻנַאכּ · אַרִיב · בַּעִיד'
@@ -328,7 +328,7 @@ items:
   reviewStatus: draft
 - id: c.mish_baeed
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: 'مش بعيد'
     heTranslit: 'מִש בַּעִיד'
@@ -374,7 +374,7 @@ items:
 # TODO(native): بالنصّ (bin-nuṣṣ) alone as "in the middle"; بنصّ الشارع for "in the middle of the street" is not taught here.
 - id: c.bin_nuss
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: 'بالنصّ'
     heTranslit: 'בִּנֻּצּ'
@@ -389,7 +389,7 @@ items:
 # TODO(native): البوسطة for the post office (not the Lebanese "bus"); final -a after ط.
 - id: w.bosta
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: 'بوسطة'
     heTranslit: 'בּוֹסְטַה'
@@ -407,7 +407,7 @@ items:
   reviewStatus: draft
 - id: w.maktabe
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: 'مكتبة'
     heTranslit: 'מַכְּתַבֶּה'

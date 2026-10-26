@@ -61,7 +61,7 @@ items:
   reviewStatus: draft
 - id: c.ahlan_wa_sahlan
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: أهلا وسهلا
     arVocalized: أَهْلا وَسَهْلا
@@ -91,18 +91,11 @@ items:
   kind: chunk
   importance: 3
   text:
-    ar: أهلا فيك / فيكِ
-    arVocalized: أَهْلا فيكَ / فيكِ
-    heTranslit: אַהְלַן פִיכּ / פִיכִּי
-    byGender:
-      m:
-        ar: أهلا فيك
-        heTranslit: אַהְלַן פִיכּ
-      f:
-        ar: أهلا فيكِ
-        heTranslit: אַהְלַן פִיכִּי
+    ar: أهلا فيك / أهلا فيكِ
+    arVocalized: أَهْلا فيكَ / أَهْلا فيكِ
+    heTranslit: אַהְלַן פִיכּ / אַהְלַן פִיכִּי
   he:
-  - אהלן גם לך
+  - אהלן גם לך (לגבר) / אהלן גם לך (לאישה)
   pos: phrase
   audio:
   - voiceId: samira
@@ -214,17 +207,10 @@ items:
   kind: chunk
   importance: 1
   text:
-    ar: كيفك؟
+    ar: كيفَك؟ / كيفِك؟
     heTranslit: כִּיפַכּ / כִּיפִכּ
-    byGender:
-      m:
-        ar: كيفَك؟
-        heTranslit: כִּיפַכּ
-      f:
-        ar: كيفِك؟
-        heTranslit: כִּיפִכּ
   he:
-  - מה שלומך?
+  - מה שלומך? (לגבר) / מה שלומך? (לאישה)
   - מה נשמע?
   pos: phrase
   hearAlso:
@@ -350,7 +336,7 @@ items:
   reviewStatus: draft
 - id: w.ya
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: يا
     arVocalized: يا
@@ -378,7 +364,7 @@ items:
 # TODO(native): arVocalized keeps the diphthong (الخَيْر khayr); spoken form is xēr (translit ח'ֵיר). Casual short form صباحو (sabāḥo) not taught - confirm natural.
 - id: c.sabah_elkheer
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: صباح الخير
     arVocalized: صَباح الخَيْر
@@ -405,7 +391,7 @@ items:
   reviewStatus: draft
 - id: c.sabah_ennoor
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: صباح النور
     arVocalized: صَباح النّور
@@ -582,7 +568,7 @@ items:
   reviewStatus: draft
 - id: c.w_inta
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: وإنتَ؟ / وإنتِ؟
     heTranslit: וּאִנְתֶה? / וּאִנְתִ?
@@ -704,20 +690,13 @@ items:
   reviewStatus: draft
 - id: c.allah_ysalmak
   kind: chunk
-  importance: 2
+  importance: 3
   text:
-    ar: الله يسلمك
-    arVocalized: الله يِسْلَمَك / يِسْلَمِك
-    heTranslit: אַלְלַה יְסַלְמַכּ / יְסַלְמִכּ
-    byGender:
-      m:
-        ar: الله يسلمَك
-        heTranslit: אַלְלַה יְסַלְמַכּ
-      f:
-        ar: الله يسلمِك
-        heTranslit: אַלְלַה יְסַלְמִכּ
+    ar: الله يسلمَك / الله يسلمِك
+    arVocalized: الله يِسْلَمَك / الله يِسْلَمِك
+    heTranslit: אַלְלַה יְסַלְמַכּ / אַלְלַה יְסַלְמִכּ
   he:
-  - תשובה ל״יסלמו״ / פרידה
+  - תשובה ל״יסלמו״ או בפרידה (לגבר) / תשובה ל״יסלמו״ או בפרידה (לאישה)
   pos: phrase
   audio:
   - voiceId: samira
@@ -739,7 +718,7 @@ items:
 # TODO(native): ADR 0023 catch-up (u01.l6). Spoken as אִסַּלַאמוּ עַלֵיכֻּם (with -u) or shortened סַלַאם עַלֵיכֻּם; which is the everyday default?
 - id: c.assalamu_alaikum
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: السلام عليكم
     heTranslit: אִסַּלַאמוּ עַלֵיכֻּם
@@ -760,7 +739,7 @@ items:
   reviewStatus: draft
 - id: c.wa_alaikum_issalam
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: وعليكم السلام
     heTranslit: וּעַלֵיכֻּם אִסַּלַאם
