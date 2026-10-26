@@ -424,7 +424,7 @@ items:
     heTranslit: סֻח'וּנֶה
   he:
   - חום
-  # Audit CB-21 (2026-10-25): two native reviewers also say حرارة for a fever.
+  # Audit CB-21 (2026-10-25): two of the unverified review files also say حرارة for a fever (R2-37, N7).
   acceptedVariants:
   - حرارة
   pos: noun

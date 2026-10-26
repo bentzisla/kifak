@@ -310,7 +310,7 @@ items:
   tags:
   - u04
   reviewStatus: draft
-# Native 2026-10-03: جوّال is the West Bank word. In Israel the everyday words are تلفون and موبايل.
+# Unverified review 2026-10-03: جوّال is the West Bank word. In Israel the everyday words are تلفون and موبايل.
 - id: w.jawwal
   kind: word
   importance: 3
@@ -319,7 +319,7 @@ items:
     heTranslit: ג'ַוַּאל
   he:
   - נייד (בגדה)
-  # Audit CB-21 (2026-10-25): in Israel تلفون and موبايل are the everyday words (native 2026-10-03); accepted for جوّال.
+  # Audit CB-21 (2026-10-25): in Israel تلفون and موبايل are the everyday words (unverified review 2026-10-03); accepted for جوّال.
   acceptedVariants:
   - تلفون
   - موبايل
@@ -524,7 +524,7 @@ items:
   tags:
   - u04
   reviewStatus: draft
-# Native 2026-10-03: both tilifōn and talafōn are heard. Taught form stays תִלִפוֹן.
+# Unverified review 2026-10-03: both tilifōn and talafōn are heard. Taught form stays תִלִפוֹן.
 - id: w.telefon
   kind: word
   importance: 3

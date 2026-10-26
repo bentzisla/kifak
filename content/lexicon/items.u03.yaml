@@ -459,7 +459,7 @@ items:
   tags:
   - u03
   reviewStatus: draft
-# Native 2026-10-23 (Ben's teacher): reply to شكرا is عفوًا or هلا; العفو stays (two earlier reviewers: natural, neutral).
+# Native 2026-10-23 (Ben's teacher): reply to شكرا is عفوًا or هلا; العفو stays (two of the unverified review files: natural, neutral; R1-03).
 - id: c.el_afu
   kind: chunk
   importance: 1
