@@ -1,7 +1,8 @@
 // Web smoke test: onboarding, then plays every lesson and checkpoint of every unit with the authored answers and
 // expects every exercise to grade correct. Usage: pnpm --filter @app/mobile e2e:web  (G=f for feminine address).
-// E2E_UNITS=u01,u02 plays only those units and their checkpoints (a prefix of the course: the path is linear, so a unit
-// cannot be opened before the ones in front of it are done). The challenge engine's warm-ups and transforms would break
+// E2E_UNITS=u01,u02 plays only those units and their checkpoints. A prefix of the course is played along the Learn path;
+// any other set (e2e/run.mjs passes the units a branch changed) is opened by URL, lesson by lesson and then
+// /checkpoint/<unit>, since the path is linear and a unit cannot be opened from Learn before the ones in front of it. The challenge engine's warm-ups and transforms would break
 // "answer by the authored list", so the page runs with window.__E2E_PLAIN__ (features/lesson/e2e.ts); the real flow
 // without the flag is what challenge.web.mjs plays.
 import { chromium } from 'playwright';
@@ -30,16 +31,19 @@ const G = process.env.G || 'm';
 const only = (process.env.E2E_UNITS || '').split(',').map((x) => x.trim()).filter(Boolean);
 const units = only.length ? course.units.filter((u) => only.includes(u.id)) : course.units;
 const unknownUnits = only.filter((id) => !course.units.some((u) => u.id === id));
-if (unknownUnits.length || units.some((u, i) => u.id !== course.units[i].id)) {
-  console.log(`E2E_UNITS must name existing units starting at the first one (${course.units.slice(0, 3).map((u) => u.id).join(',')}...): got ${only.join(',')}`);
+if (unknownUnits.length) {
+  console.log(`E2E_UNITS names unknown units: ${unknownUnits.join(',')} (the course has ${course.units[0].id}-${course.units.at(-1).id})`);
   process.exit(2);
 }
+const byUrl = units.some((u, i) => u.id !== course.units[i].id);
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 // SCHEME=dark plays the course in dark mode; SHOT_KINDS=intro_card,speak,… shoots the first exercise of each listed kind (UI review).
 const p = await b.newPage({ viewport: { width: 400, height: 860 }, colorScheme: process.env.SCHEME === 'dark' ? 'dark' : 'light' });
 const shotKinds = new Set((process.env.SHOT_KINDS || '').split(',').map((x) => x.trim()).filter(Boolean));
 const shotTurns = new Set(shotKinds.has('dialogue') ? ['speak', 'select', 'tile_build', 'say'] : []);
 await p.addInitScript(() => { window.__E2E_PLAIN__ = true; });
+// A crashed or hung page would make the next evaluate/click wait forever: fail the run instead.
+p.on('crash', async () => { console.log('FAIL the page crashed'); await shot('fail').catch(() => {}); process.exit(1); });
 const errs = []; p.on('pageerror', e => { if (!/AbortError: The play\(\) request was interrupted/.test(String(e))) errs.push(String(e)); }); p.on('console', m => { if (m.type() === 'error' && !/AbortError: The play\(\) request was interrupted/.test(m.text())) errs.push(m.text()); });  // browser noise when a new clip replaces one that was still starting
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
@@ -98,10 +102,29 @@ const tapAudio = () => tapAll('[data-testid="audio"], [data-testid="native-audio
 const strip0 = (t) => t.replace(/[ً-ٰٟ،؟?!.,\s]/g, '');
 const arabicIn = (o) => (o && typeof o === 'object' ? [...(typeof o.ar === 'string' ? [strip0(o.ar)] : []), ...Object.values(o).flatMap(arabicIn)] : []);
 const pendingStoryClips = new Set(course.units.flatMap((u) => u.lessonsData).filter((l) => l.exercises.some((e) => e.kind === 'story')).flatMap((l) => arabicIn(l.exercises)));
-const audioProblems = async () => (await p.evaluate(() => (window.__audioTrace || []).filter((e) => e.via !== 'bundled'))).filter((e) => !pendingStoryClips.has(strip0(e.text)));
+// A page load (lessons opened by URL) starts a new trace, so `harvest` adds up each page's before the next navigation.
+const audio = { traced: 0, problems: [], players: 0 };
+async function harvest() {
+  const page = await Promise.race([
+    p.evaluate(() => ({ trace: window.__audioTrace || [], players: window.__audioPlayers || 0 })),
+    new Promise((_, reject) => setTimeout(() => reject(new Error('the page did not answer for 30 s')), 30000)),
+  ]).catch(async (e) => { console.log('FAIL', e.message); await b.close(); server.close(); process.exit(1); });
+  audio.traced += page.trace.length;
+  audio.problems.push(...page.trace.filter((e) => e.via !== 'bundled' && !pendingStoryClips.has(strip0(e.text))));
+  audio.players = Math.max(audio.players, page.players);
+}
+const gotoPage = async (url) => { await harvest(); await p.goto(url); await pause(2500); };
+// Watchdog: an exercise that has not moved on for 5 minutes is a hang (each click has its own timeout), not a slow page.
+const stall = { at: Date.now(), tag: 'onboarding' };
+setInterval(() => {
+  if (Date.now() - stall.at < 5 * 60_000) return;
+  console.log('FAIL', stall.tag, 'did not move on for 5 minutes');
+  process.exit(1);
+}, 30_000).unref();
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
+    stall.at = Date.now(); stall.tag = tag;
     try {
       await tapAudio();
       if (shotKinds.delete(ex.kind)) { await pause(600); await shot('kind-' + ex.kind); }
@@ -193,19 +216,22 @@ const onlyLessons = (process.env.E2E_LESSONS || '').split(',').map((x) => x.trim
 for (const id of onlyLessons) {
   const lesson = course.units.flatMap((u) => u.lessonsData).find((l) => l.id === id);
   if (!lesson) { console.log('E2E_LESSONS: unknown lesson ' + id); process.exit(2); }
-  await p.goto(base + 'lesson/' + id); await pause(2500);
+  await gotoPage(base + 'lesson/' + id);
   await playLesson(lesson);
   await pause(1500); await shot('complete-' + id); stepNo++;
 }
 for (const unit of onlyLessons.length ? [] : units) {
   for (const lesson of unit.lessonsData) {
-    if (stepNo++ > 0) { await openRow(lesson.id); }
+    if (byUrl) await gotoPage(base + 'lesson/' + lesson.id);
+    else if (stepNo > 0) await openRow(lesson.id);
+    stepNo++;
     await playLesson(lesson);
     await pause(1500); await shot('complete-' + lesson.id);
     await p.waitForTimeout(1200); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
   if (unit.checkpoint) {
-    await openRow('checkpoint-' + unit.id);
+    if (byUrl) await gotoPage(base + 'checkpoint/' + unit.id);
+    else await openRow('checkpoint-' + unit.id);
     await p.locator('[data-testid="checkpoint-start"]:visible').first().waitFor({ timeout: 8000 });
     await click('checkpoint-start'); await pause(500);
     await playLesson(checkpointLesson(unit));
@@ -223,9 +249,8 @@ if (process.env.END_SHOTS) {
   await click('words-direction'); await pause(600); await shot('end-words-arabic-first');
   await click('words-view-hard'); await pause(800); await shot('end-words-hard');
 }
-const traced = await p.evaluate(() => (window.__audioTrace || []).length);
-const noClip = await audioProblems();
-const players = await p.evaluate(() => window.__audioPlayers || 0);
+await harvest();
+const { traced, problems: noClip, players } = audio;
 await b.close(); server.close();
 // Report every category before exiting, so one run shows all problems.
 let failed = false;
@@ -240,10 +265,13 @@ if (noClip.length) {
   failed = true;
 }
 if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); failed = true; }
-// A lesson opened by URL (E2E_LESSONS) starts without a tap on the page, so the browser refuses the first autoplay.
-if (onlyLessons.length) errs.splice(0, errs.length, ...errs.filter((e) => !/NotAllowedError: play\(\) failed/.test(e)));
+// A lesson opened by URL (E2E_LESSONS, or E2E_UNITS that is not a prefix) starts without a tap on the page, so the browser refuses the first autoplay.
+if (onlyLessons.length || byUrl) errs.splice(0, errs.length, ...errs.filter((e) => !/NotAllowedError: play\(\) failed/.test(e)));
 if (errs.length) { console.log('console errors:', errs.slice(0, 8)); failed = true; }
 if (failed) process.exit(1);
 console.log(`Hints exercised (ADR 0020): listen_select text ${hintChecked ? 'yes' : 'no'}, production word ${itemHintChecked ? 'yes' : 'no'}`);
 console.log(`Audio: ${traced} requests, all bundled clips`);
-console.log(onlyLessons.length ? `Lessons ${onlyLessons.join(', ')} played (address ${G}): every exercise correct` : `All ${units.length} units + checkpoints played end to end (address ${G}, ${Math.round((Date.now() - t0) / 1000)}s): every exercise correct`);
+const secs = Math.round((Date.now() - t0) / 1000);
+console.log(onlyLessons.length ? `Lessons ${onlyLessons.join(', ')} played (address ${G}): every exercise correct`
+  : byUrl ? `Units ${units.map((u) => u.id).join(', ')} + checkpoints played by URL (address ${G}, ${secs}s): every exercise correct`
+  : `All ${units.length} units + checkpoints played end to end (address ${G}, ${secs}s): every exercise correct`);
