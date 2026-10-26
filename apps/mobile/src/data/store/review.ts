@@ -16,7 +16,7 @@ import { importanceOfId } from '../importance';
 import { newId } from '../ids';
 import { writeSession } from '../persist';
 import { buildReview, buildReviewOfFirst } from './buildReview';
-import { getRepo, goalFor, loadRecentXpDays, loadXpHistory, reviewStatesOf, snapshotOf, today } from './helpers';
+import { afterSaved, getRepo, goalFor, loadRecentXpDays, loadXpHistory, reviewStatesOf, snapshotOf, today } from './helpers';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import { sectionRefreshState } from './refresh';
 import { reviewStepState } from './reviewStep';
@@ -173,21 +173,24 @@ export const createReviewSlice: StateCreator<AppState, [], [], ReviewSlice> = (s
       includeSection0: get().prefs.includeSection0,
       challengeMode: get().prefs.challenge,
     });
+    // Saved: from here on nothing rejects (see `afterSaved`).
     const outcome = outcomeOf(written, get());
     set((s) => ({
       streak,
       // The refresh is finished: the gate of its section opens (the event log says the same after a restart or a sync).
       ...(refreshOf ? { sectionRefreshes: { ...s.sectionRefreshes, [refreshOf]: s.sectionRefreshes[refreshOf] ?? written.event.createdAt } } : {}),
     }));
-    await get().refreshDue(now);
-    const [todayXp, totalXp, recentXpDays, xpHistory, goalXp] = await Promise.all([
-      r.xpOnDay(day),
-      r.totalXp(),
-      loadRecentXpDays(r, now),
-      loadXpHistory(r, now),
-      goalFor(r, get().prefs.dailyGoalMinutes, now),
-    ]);
-    set({ todayXp, totalXp, recentXpDays, xpHistory, goalXp });
+    await afterSaved('review', async () => {
+      await get().refreshDue(now);
+      const [todayXp, totalXp, recentXpDays, xpHistory, goalXp] = await Promise.all([
+        r.xpOnDay(day),
+        r.totalXp(),
+        loadRecentXpDays(r, now),
+        loadXpHistory(r, now),
+        goalFor(r, get().prefs.dailyGoalMinutes, now),
+      ]);
+      set({ todayXp, totalXp, recentXpDays, xpHistory, goalXp });
+    });
     get().scheduleSync();
     return outcome;
   },

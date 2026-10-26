@@ -23,6 +23,8 @@ export function SyncCard() {
   const status = useAppStore((s) => s.syncStatus);
   const lastSyncAt = useAppStore((s) => s.lastSyncAt);
   const unsynced = useAppStore((s) => s.unsyncedCount);
+  // Events the server refused for good (audit DATA-04): on this device only, so the learner is told once.
+  const rejected = useAppStore((s) => s.rejectedCount);
   const online = useOnline();
   const now = useNow(30_000);
   const [manual, setManual] = useState(false);
@@ -65,6 +67,25 @@ export function SyncCard() {
         <AppText variant="heSmall" color="textSecondary" testID="account-sync-pending">
           {pending}
         </AppText>
+      ) : null}
+      {rejected > 0 ? (
+        <View testID="account-sync-rejected" style={{ flexDirection: 'row', gap: theme.space.s2, alignItems: 'flex-start' }}>
+          <View style={{ paddingTop: 2 }}>
+            <Icon name="info" size={16} color="textSecondary" />
+          </View>
+          <View style={{ flex: 1, gap: theme.space.s1, alignItems: 'flex-start' }}>
+            <AppText variant="heSmall" color="textSecondary" accessibilityLiveRegion="polite">
+              {copy.sync.rejected(rejected)}
+            </AppText>
+            <Button
+              testID="account-sync-rejected-ok"
+              title={copy.sync.rejectedOk}
+              variant="ghost"
+              size="sm"
+              onPress={() => void useAppStore.getState().acknowledgeRejected()}
+            />
+          </View>
+        </View>
       ) : null}
       {status === 'upgrade' ? null : (
         <View style={{ alignItems: 'flex-start' }}>

@@ -144,6 +144,34 @@ describe('init', () => {
 });
 
 describe('recordLessonResult', () => {
+  it('rejects only when nothing was saved, so a retry records the lesson exactly once (PLY-10)', async () => {
+    await store().init();
+    const r = repo();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const transaction = r.transaction;
+    r.transaction = async () => {
+      throw new Error('disk full');
+    };
+
+    await expect(store().recordLessonResult({ lessonId: lessonAt(0), stepIndex: 0, result: summary(), now: day1 })).rejects.toThrow('disk full');
+    r.transaction = transaction;
+    expect(await r.countEvents()).toBe(0);
+    expect(store().path.nextIndex).toBe(0);
+
+    // Saved, but re-reading the numbers fails: the lesson is not "failed" (it resolves, one event, the path moved).
+    const getLessonProgress = r.getLessonProgress;
+    r.getLessonProgress = async () => {
+      throw new Error('read failed');
+    };
+    const outcome = await store().recordLessonResult({ lessonId: lessonAt(0), stepIndex: 0, result: summary(), now: day1 });
+    r.getLessonProgress = getLessonProgress;
+    expect(outcome.xp).toBe(15);
+    expect(await r.countEvents()).toBe(1);
+    expect(store().path.nextIndex).toBe(1);
+    expect(store().streak).toMatchObject({ current: 1 });
+    warn.mockRestore();
+  });
+
   it('completes the next step: one event, the caches, and the path in the store', async () => {
     await store().init();
 

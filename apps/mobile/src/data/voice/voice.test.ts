@@ -62,6 +62,23 @@ describe('voice store', () => {
     expect(changes).toBe(3);
   });
 
+  it('removeAll deletes the active store\'s recordings and their list, and leaves the other store alone', async () => {
+    const f = fakes();
+    let id: StoreId = 'user:abcdef12';
+    const store = createVoiceStore({ files: f.fs, repo: () => f.repo, storeId: () => id });
+    await store.keep('u02', 'blob:http://x/2', 2);
+    id = 'primary';
+    await store.keep('u01', 'blob:http://x/1', 1);
+    let changes = 0;
+    store.onChange(() => changes++);
+
+    await store.removeAll();
+
+    expect(await store.list()).toEqual([]);
+    expect([...f.files.keys()]).toEqual(['user-abcdef12/u02.2.webm']);
+    expect(changes).toBe(1);
+  });
+
   it('a failed save keeps nothing', async () => {
     const f = fakes();
     const store = createVoiceStore({ files: { ...f.fs, save: async () => null }, repo: () => f.repo, storeId: () => 'primary' });

@@ -25,7 +25,7 @@ import { defaultPrefs, type LessonProgress } from '../repo';
 import { activeStoreId, restoreActiveStore } from '../stores';
 import { clearVoiceRecordings } from '../voice';
 import { publishStatus, resetContentSync, settlePath } from './contentSync';
-import { getRepo, goalFor, loadCardSnapshot, today } from './helpers';
+import { afterSaved, getRepo, goalFor, loadCardSnapshot, today } from './helpers';
 import { cardPatch, loadNumbers, loadStoreState } from './load';
 import { loadDerivedSignals } from './signals';
 import { outcomeOf, type SessionOutcome } from './outcome';
@@ -106,6 +106,9 @@ export type ProgressSlice = {
 
   init(): Promise<void>;
   /**
+   * The record actions reject only when NOTHING of the session was saved (the write is one transaction; what follows
+   * it only re-reads numbers and never rejects), so calling one again after a rejection cannot count it twice.
+   *
    * A finished path lesson: FSRS grades (each card scheduled for its importance tier) + XP v2 + streak day + completes the
    * path step (replays change nothing on the path) + folds the skill outcomes into the challenge state, appends the
    * answer times to the latency history and the lesson's run to `recentLessonRuns` (the "jump ahead" offer). All of it in
@@ -190,20 +193,21 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       includeSection0: get().prefs.includeSection0,
       challengeMode: get().prefs.challenge,
     });
+    // Saved: from here on nothing rejects (see `afterSaved`).
     const outcome = outcomeOf(written, get());
-
-    const [numbers, progress] = await Promise.all([loadNumbers(r, now, get().prefs.dailyGoalMinutes), r.getLessonProgress()]);
     set((s) => ({
       streak,
       // `written.nextIndex` is an index into `steps`; a content update may have replaced them meanwhile (settled below).
       ...(s.steps === steps ? { path: { nextIndex: written.nextIndex, newBefore: written.newBefore } } : {}),
-      ...numbers,
-      lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
       ...(written.challenge ? { challengeState: written.challenge.after } : {}),
       ...(written.latencyHistory ? { latencyHistory: written.latencyHistory } : {}),
       ...(written.lessonRuns ? { recentLessonRuns: written.lessonRuns } : {}),
     }));
-    if (get().steps !== steps) await settlePath();
+    await afterSaved('lesson', async () => {
+      const [numbers, progress] = await Promise.all([loadNumbers(r, now, get().prefs.dailyGoalMinutes), r.getLessonProgress()]);
+      set({ ...numbers, lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])) });
+      if (get().steps !== steps) await settlePath();
+    });
     get().scheduleContentRefresh(now); // the frontier moved: fetch what is now ahead
     get().scheduleSync();
     return outcome;
@@ -225,9 +229,12 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
       includeSection0: get().prefs.includeSection0,
       challengeMode: get().prefs.challenge,
     });
-    const numbers = await loadNumbers(r, now, get().prefs.dailyGoalMinutes);
-    set((s) => ({ streak, ...(s.steps === steps ? { path: { nextIndex: written.nextIndex, newBefore: written.newBefore } } : {}), ...numbers }));
-    if (get().steps !== steps) await settlePath();
+    // Saved: from here on nothing rejects (see `afterSaved`).
+    set((s) => ({ streak, ...(s.steps === steps ? { path: { nextIndex: written.nextIndex, newBefore: written.newBefore } } : {}) }));
+    await afterSaved('checkpoint', async () => {
+      set(await loadNumbers(r, now, get().prefs.dailyGoalMinutes));
+      if (get().steps !== steps) await settlePath();
+    });
     get().scheduleContentRefresh(now);
     get().scheduleSync();
     return outcomeOf(written, get());

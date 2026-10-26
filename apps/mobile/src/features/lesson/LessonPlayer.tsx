@@ -39,7 +39,8 @@ import {
   type SubmitOptions,
   type WordGloss,
 } from '@app/core';
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
+import { usePreventRemove, type NavigationAction } from 'expo-router/react-navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BackHandler,
@@ -55,7 +56,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { characterVoicesOf, course, getUnit, knownWords, lexicon, useAppStore, type SessionOutcome } from '@/data';
+import { characterVoicesOf, course, getUnit, knownWords, lexicon, useAppStore } from '@/data';
 import { CharacterVoicesContext } from '@/features/audio';
 import { exerciseFacts } from '@/features/reports/facts';
 import { registerLessonContext } from '@/features/reports/registry';
@@ -82,7 +83,7 @@ import { inGlossSpan, isRevealedAt, nextGlossHint, revealedOf, submitHintMode, w
 import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
-import { useLastResult } from './result';
+import { recordAndHandOff } from './result';
 
 /** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
 const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'say_he_to_ar', 'speak_respond', 'dialogue', 'story']);
@@ -480,13 +481,13 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         }
         return;
       }
-      let outcome: SessionOutcome | undefined;
-      try {
-        outcome = await useAppStore.getState().recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now: new Date() });
-      } catch (e) {
-        console.warn('[lesson] could not persist the result', e);
-      }
-      useLastResult.getState().set({ lessonId: lesson.id, summary, stepIndex, outcome });
+      // A failed save is said on Lesson Complete, with a retry (PLY-10).
+      const now = new Date();
+      await recordAndHandOff(
+        () => useAppStore.getState().recordLessonResult({ lessonId: lesson.id, stepIndex, result: summary, now }),
+        (outcome) => ({ lessonId: lesson.id, summary, stepIndex, outcome }),
+        'lesson',
+      );
       router.replace('/lesson-complete');
     })();
   }, [session, lesson, stepIndex, onFinish]);
@@ -501,10 +502,45 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     return () => sub.remove();
   }, []);
 
+  // Any other way out while answers would be lost (audit PLY-09) asks first, with the same dialog: the browser's back
+  // button and the iOS edge swipe (both remove this screen through the navigator), and a reload or a closed tab on web.
+  // Finishing (its `replace` to Lesson Complete) and "leave" in the dialog are not stopped.
+  const navigation = useNavigation();
+  const [leaving, setLeaving] = useState(false);
+  const pendingExit = useRef<NavigationAction | null>(null);
+  const guardExit = session.completedGraded > 0 && !isFinished(session) && !leaving;
+  usePreventRemove(guardExit, ({ data }) => {
+    pendingExit.current = data.action;
+    setExitOpen(true);
+  });
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !guardExit) return;
+    const w = globalThis as unknown as { addEventListener?: Window['addEventListener']; removeEventListener?: Window['removeEventListener'] };
+    if (!w.addEventListener || !w.removeEventListener) return;
+    const ask = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = ''; // older browsers show their own "leave site?" only with this set
+    };
+    w.addEventListener('beforeunload', ask);
+    return () => w.removeEventListener?.('beforeunload', ask);
+  }, [guardExit]);
+  // "Leave" in the dialog: the guard is off from this render on, then the way out the learner took (or back) goes through.
+  useEffect(() => {
+    if (!leaving) return;
+    const action = pendingExit.current;
+    pendingExit.current = null;
+    if (action) navigation.dispatch(action);
+    else if (router.canGoBack()) router.back();
+    else router.replace('/');
+  }, [leaving, navigation]);
+
   const leave = () => {
     setExitOpen(false);
-    if (router.canGoBack()) router.back();
-    else router.replace('/');
+    setLeaving(true);
+  };
+  const stay = () => {
+    pendingExit.current = null;
+    setExitOpen(false);
   };
 
   // An auto-submit exercise can resolve late: the sheet for the last explanation must not stay open past `answering`.
@@ -649,7 +685,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           onClose={closeExplanation}
         />
       ) : null}
-      <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={() => setExitOpen(false)} onLeave={leave} />
+      <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={stay} onLeave={leave} />
     </Screen>
     </CharacterVoicesContext.Provider>
     </TopProvider>

@@ -26,6 +26,19 @@ export { getRepo, reviewStatesOf };
 
 const FALLBACK_TIME_ZONE = 'Asia/Jerusalem';
 
+/**
+ * The part of a record action that runs after the session was saved (re-reading the numbers the screens show). It
+ * never fails the action: the session IS saved, and the record actions reject only when nothing of it was (so Lesson
+ * Complete's "try again" can never record it twice, audit PLY-10). The numbers catch up at the next read.
+ */
+export async function afterSaved(what: string, refresh: () => Promise<void>): Promise<void> {
+  try {
+    await refresh();
+  } catch (e) {
+    console.warn(`[${what}] saved, but the numbers could not be re-read`, e instanceof Error ? e.message : String(e));
+  }
+}
+
 /** Device time zone (IANA), falling back to Asia/Jerusalem. */
 export function deviceTimeZone(): string {
   try {
