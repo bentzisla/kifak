@@ -3,3 +3,8 @@ packages:
   - packages/*
   - tools/*
   - backend/*
+
+# The global pnpm on the owner's PC (10.34) cannot switch to the pinned packageManager version (a pnpm-on-Windows bug:
+# "Failed to switch pnpm"), and the npm_config_ env var does not reach nested pnpm calls. With this, every pnpm call,
+# nested ones in `pnpm check` included, runs with the pnpm that is installed (audit OPS-02).
+managePackageManagerVersions: false

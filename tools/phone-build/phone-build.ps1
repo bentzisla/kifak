@@ -5,7 +5,12 @@ one the current android/ folder was generated from; otherwise Gradle rebuilds in
 
 Usage (PowerShell, from anywhere):
   powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
-                 [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-Arch arm64-v8a]
+                 [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-Arch arm64-v8a]
+
+Before Gradle it runs the release gate on the commit it builds (CI is blocked, so nothing else does, audit OPS-01/AUD-07):
+`pnpm check` (validate-content, build-content, typecheck, every package's tests) and `node --test tools/tts-eleven` (the
+audio gate: no clip outside the ElevenLabs applied lists and the frozen Azure legacy list, ADR 0015 5b). A failure stops
+the build before anything is installed. -SkipChecks skips them (only to rebuild a commit that already passed).
 
 versionCode = major*10000 + minor*100 + patch of app.json expo.version (1.9.5 -> 10905). The install is refused when the
 phone already has a higher versionCode; the app is never uninstalled (that wipes local progress).
@@ -18,7 +23,8 @@ param(
   [string]$JavaHome = 'C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot',
   [switch]$ForcePrebuild,
   [switch]$NoInstall,
-  [switch]$KeepDaemon
+  [switch]$KeepDaemon,
+  [switch]$SkipChecks
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
 # Renamed 2026-10-25 (was com.bentzisla.arabicduolingo, which stays installed as a separate app). Release builds are signed
@@ -38,7 +44,9 @@ function Run([string]$exe, [string[]]$argv) {
 }
 
 $env:JAVA_HOME = $JavaHome
-$env:npm_config_manage_package_manager_versions = 'false'   # the global pnpm cannot switch to the repo's version here
+# The global pnpm cannot switch to the repo's pinned version here. pnpm-workspace.yaml sets managePackageManagerVersions: false
+# (which also reaches nested pnpm calls); the variable covers building an older ref that predates that setting.
+$env:npm_config_manage_package_manager_versions = 'false'
 $app = Join-Path $Worktree 'apps\mobile'
 $android = Join-Path $app 'android'
 $fpFile = Join-Path $android '.phone-build-fingerprint'
@@ -77,9 +85,18 @@ Step 'install' {
   else { Run pnpm @('install', '--frozen-lockfile'); Set-Content $lockFile $lockHash }
 }
 
-Step 'content' {
-  Push-Location (Join-Path $Worktree 'tools\build-packs')
-  try { Run npx @('tsx', 'src/index.ts', '../../content', '../../generated/content') } finally { Pop-Location }
+if ($SkipChecks) {
+  Write-Warning 'Checks skipped (-SkipChecks): this commit goes to the phone untested.'
+  Step 'content' {
+    Push-Location (Join-Path $Worktree 'tools\build-packs')
+    try { Run npx @('tsx', 'src/index.ts', '../../content', '../../generated/content') } finally { Pop-Location }
+  }
+} else {
+  # `pnpm check` includes build-content, so it also writes generated/content for the APK (the content step above).
+  Step 'checks' {
+    Run pnpm @('check')
+    Run node @('--test', 'tools/tts-eleven')
+  }
 }
 
 $fingerprint = (node (Join-Path $Worktree 'tools\phone-build\fingerprint.mjs') $app)

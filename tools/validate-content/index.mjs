@@ -166,6 +166,43 @@ function lintTree(node, where, file, bl, report) {
   }
 }
 
+/**
+ * TCP-06: Arabic inside `{ar:…}` markup in Hebrew copy (tip cards, explainHe, hintHe, canDoHe, culture cards) is shown to the
+ * learner as course Arabic, so it gets the MSA lint too, except under `msaContrast`. A WARNING: Hebrew copy may name an MSA
+ * form on purpose to contrast it (u19's culture card: "מי שלמד {ar:لم} או {ar:لن} בבית הספר ישמע פורמלי מדי").
+ */
+function lintArMarkup(node, where, file, bl, report) {
+  if (typeof node === 'string') {
+    for (const [tok, inner] of node.matchAll(/\{ar:([^}]*)\}/g)) {
+      for (const msg of msaHits(inner, bl)) report.warn(file, where, `${msg} in Arabic markup "${tok}" (fine only as a deliberate contrast that says it is MSA; otherwise write the spoken form)`);
+    }
+  } else if (Array.isArray(node)) node.forEach((v, i) => lintArMarkup(v, `${where}[${i}]`, file, bl, report));
+  else if (isObj(node)) {
+    for (const [k, v] of Object.entries(node)) if (k !== 'msaContrast') lintArMarkup(v, where ? `${where}.${k}` : k, file, bl, report);
+  }
+}
+
+/**
+ * Unicode hygiene (tools-content idea 4): characters that look right on screen but break `normalizeArabic` matching, the
+ * clip key or TTS, typically after a copy-paste from a PDF, the web or a Persian keyboard. Any string of any content file.
+ */
+const BAD_CHARS = [
+  [/\u06CC/u, 'Persian yeh (U+06CC): use Arabic ي'],
+  [/\u06A9/u, 'Persian keheh (U+06A9): use Arabic ك'],
+  [/[\u06C1\u06BE\u06D5]/u, 'an Urdu/Kurdish heh (U+06C1, U+06BE, U+06D5): use Arabic ه'],
+  [/[\u067E\u0686\u0698\u06AF]/u, 'a Persian letter (U+067E, U+0686, U+0698, U+06AF) that the course does not write'],
+  [/[\u06F0-\u06F9]/u, 'Persian digits (U+06F0-06F9)'],
+  [/[\uFB50-\uFDFF\uFE70-\uFEFC]/u, 'an Arabic presentation form (U+FB50-FDFF, U+FE70-FEFC): use the plain letters'],
+  [/[\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]/u, 'a bidi control character (LRM, RLM, ALM, embedding or isolate)'],
+  [/[\u200B-\u200D\u2060\uFEFF]/u, 'a zero-width character (ZWSP, ZWNJ, ZWJ, word joiner or BOM)'],
+];
+function lintUnicode(node, where, file, report) {
+  if (typeof node === 'string') {
+    for (const [re, what] of BAD_CHARS) if (re.test(node)) report.error(file, where, `${what} in "${node}"`);
+  } else if (Array.isArray(node)) node.forEach((v, i) => lintUnicode(v, `${where}[${i}]`, file, report));
+  else if (isObj(node)) for (const [k, v] of Object.entries(node)) lintUnicode(v, where ? `${where}.${k}` : k, file, report);
+}
+
 /** Plain Arabic strings in exercises (answers, distractors, gap options) are linted too. */
 function lintExerciseStrings(ex, where, file, bl, report) {
   const lintList = (list, p) => {
@@ -438,7 +475,14 @@ function validateDialogueLine(ctx, file, line, where) {
       report.error(file, where, 'userTask select requires options (at least 2)');
     } else if (!Number.isInteger(line.answer) || line.answer < 0 || line.answer >= line.options.length) {
       report.error(file, `${where}.answer`, `userTask select requires answer index in 0..${line.options.length - 1} (got ${JSON.stringify(line.answer)})`);
+    } else {
+      checkSelectAnswerIsLine(report, file, line, where);
     }
+  }
+  // docs/05 §2: a learner turn shows hintHe (what to say, in meaning) on its pending turn; without it the learner sees
+  // only the Arabic options or the line itself and has no task in Hebrew.
+  if (line.speaker === 'user' && line.userTask !== 'say' && !(isStr(line.hintHe) && line.hintHe.trim() !== '')) {
+    report.error(file, `${where}.hintHe`, 'a learner turn (speaker: user) needs a non-empty hintHe: what to say, in Hebrew meaning (docs/05 §2)');
   }
   if (line.userTask === 'say') validateSayLine(ctx, file, line, where);
   else if (line.alsoAccept !== undefined) report.error(file, `${where}.alsoAccept`, 'alsoAccept is only for a userTask "say" line (ADR 0021 §1)');
@@ -446,6 +490,29 @@ function validateDialogueLine(ctx, file, line, where) {
     report.error(file, `${where}.distractors`, 'distractors must be an array');
   } else if (line.userTask === 'tile_build') {
     checkTileDistractors(report, file, where, normalizeArabic, arTextWords(line.text), line.distractors);
+  }
+}
+
+/** The Arabic of an ArText for a learner of gender `g`: its byGender form, else the base text. */
+function arForGender(text, g) {
+  if (!isObj(text)) return undefined;
+  const form = isObj(text.byGender) && isObj(text.byGender[g]) && typeof text.byGender[g].ar === 'string' ? text.byGender[g].ar : text.ar;
+  return typeof form === 'string' ? form : undefined;
+}
+
+/**
+ * A dialogue `select` line: the right option is what the transcript then shows and the clip says (`text`), so
+ * `options[answer]` must be the line's text after normalisation, for both learner genders (tools-content idea 1).
+ */
+function checkSelectAnswerIsLine(report, file, line, where) {
+  const right = line.options[line.answer];
+  if (!isObj(right) || !isObj(line.text)) return;
+  const differs = ['m', 'f'].find((g) => {
+    const a = arForGender(right, g), t = arForGender(line.text, g);
+    return a !== undefined && t !== undefined && normalizeArabic(a) !== normalizeArabic(t);
+  });
+  if (differs) {
+    report.error(file, `${where}.options[${line.answer}]`, `the right option "${arForGender(right, differs)}" is not the line's text "${arForGender(line.text, differs)}" (${differs} learner): the transcript and the clip show text, so make them the same`);
   }
 }
 
@@ -651,6 +718,34 @@ function checkTranslitAnswerable(ctx, file, ex, where) {
   }
 }
 
+/**
+ * TCP-07: the app (FillGap.tsx) splits the gender-resolved `sentence.ar` on whitespace and puts the gap at word
+ * `gapIndex`, so that index must exist in every form, and the word there is the right option (or a written `___`).
+ * A sentence whose Arabic and transliteration word counts differ loses its transliteration row (gapTranslit.ts): warning.
+ */
+function checkFillGap(ctx, file, ex, where) {
+  const { report } = ctx;
+  if (!isObj(ex.sentence) || !Number.isInteger(ex.gapIndex) || !Array.isArray(ex.options)) return;
+  const right = Number.isInteger(ex.answer) ? ex.options[ex.answer] : undefined;
+  const forms = [['', ex.sentence]];
+  for (const g of ['m', 'f']) if (isObj(ex.sentence.byGender) && isObj(ex.sentence.byGender[g])) forms.push([` (${g} learner)`, { ...ex.sentence, ...ex.sentence.byGender[g] }]);
+  for (const [label, form] of forms) {
+    if (typeof form.ar !== 'string') continue;
+    const ws = arabicTiles(form.ar);
+    if (ex.gapIndex >= ws.length) {
+      report.error(file, `${where}.gapIndex`, `gapIndex ${ex.gapIndex} is past the last word of "${form.ar}"${label} (${ws.length} words): the sentence would show no gap`);
+      continue;
+    }
+    const gap = ws[ex.gapIndex];
+    if (typeof right === 'string' && !/^_+\P{L}*$/u.test(gap) && normalizeArabic(gap) !== normalizeArabic(right)) {
+      report.error(file, `${where}.gapIndex`, `word ${ex.gapIndex} of "${form.ar}"${label} is "${gap}", not the right option "${right}" (write the answer word, or ___, at the gap)`);
+    }
+    if (isStr(form.heTranslit) && arabicTiles(form.heTranslit).length !== ws.length) {
+      report.warn(file, `${where}.sentence`, `"${form.ar}"${label} has ${ws.length} Arabic words but ${arabicTiles(form.heTranslit).length} in heTranslit: the gap's transliteration row is hidden`);
+    }
+  }
+}
+
 /** ADR 0018 §4: `remedyFor` (tip_card / grammar_tip only): the items and mistake types the card explains. */
 const REMEDY_MISTAKES = ['gender', 'msa', 'order'];
 function validateRemedyFor(ctx, file, ex, where) {
@@ -700,6 +795,7 @@ function validateExercise(ctx, file, ex, where) {
       if (!isStr(ex.meaningHe) || ex.meaningHe.trim() === '') {
         report.error(file, `${where}.meaningHe`, 'fill_gap needs a non-empty meaningHe (Hebrew meaning of the full sentence) so only one option fits');
       }
+      checkFillGap(ctx, file, ex, where);
       break;
     case 'type_ar': {
       // `answers` is required even with `answersByGender` (Zod `answers.min(1)`, docs/05 §2): it is what a learner
@@ -969,7 +1065,14 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     validateExercise(ctx, file, ex, where);
     if (!isObj(ex)) return;
     if (ex.kind === 'intro_card') {
-      if (!ctx.lexicon.has(ex.item)) report.error(file, where, `intro_card references unknown item: ${ex.item}`);
+      const entry = ctx.lexicon.get(ex.item);
+      if (!entry) report.error(file, where, `intro_card references unknown item: ${ex.item}`);
+      // TCP-04: an intro card of an item that a LATER lesson introduces teaches what FSRS, warm-ups and deriveIntroduced
+      // still treat as unseen, and lets the rest of this lesson test it without any other error.
+      const introOrd = entry ? lessonOrder(entry.item.introducedIn) : null;
+      if (lessonOrd !== null && introOrd !== null && introOrd > lessonOrd) {
+        report.error(file, where, `intro_card of ${ex.item}, which is introduced later (${entry.item.introducedIn}): introduce it in this lesson (newItems + introducedIn) or move the card`);
+      }
       introed.add(ex.item);
       if (!introAt.has(ex.item)) introAt.set(ex.item, i);
       return;
@@ -1261,12 +1364,18 @@ export function validate(contentDir, options = {}) {
   checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report);
 
   // Hebrew copy of course.yaml (titles) and characters.yaml (names, descriptions): markup and slash-gender rules.
-  for (const { file, data } of hebrewCopy) lintSlashGender(data, '', file, report);
+  for (const { file, data } of hebrewCopy) {
+    lintSlashGender(data, '', file, report);
+    lintArMarkup(data, '', file, blocklist, report);
+    lintUnicode(data, '', file, report);
+  }
 
   // MSA lint across every file loaded (lexicon, unit, lessons, story)
   for (const { file, data } of lintFiles) {
     lintTree(data, '', file, blocklist, report);
     lintSlashGender(data, '', file, report);
+    lintArMarkup(data, '', file, blocklist, report);
+    lintUnicode(data, '', file, report);
     const exs = isObj(data) && Array.isArray(data.exercises) ? data.exercises : [];
     exs.forEach((ex, i) => isObj(ex) && lintExerciseStrings(ex, `exercises[${i}]`, file, blocklist, report));
     // A unit checkpoint's turns are a dialogue too: its tile distractors are linted like an exercise's.

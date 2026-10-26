@@ -31,9 +31,9 @@ unit:
       heTranslit: סַמִירַה בִּדְּהַא עַצִיר
   cultureCards:
   - titleHe: "\"תפצ'ל\" — לא רק \"בבקשה\""
-    bodyHe: "מי שמגיש לכם קפה אומר تفضّل; מי שמזמין אתכם להיכנס או לשבת אומר תפצ'ל. אירוח הוא ערך: מצופה לקבל, וגם סירוב מנומס נעשה בחום. סירוב מנומס: لأ، شكرا + יד על הלב, ואם מציעים שוב — מקבלים בחיוך. בתשובה ל\"תודה\" אומרים العفو; ובין חברים — يسلمو."
+    bodyHe: "את {ar:تفضّل} (תְפַצַּ'ל) אומרים גם כשמגישים לך קפה (\"הנה, בבקשה\") וגם כשמזמינים אותך להיכנס או לשבת. אירוח הוא ערך: מצופה לקבל, וגם סירוב מנומס נעשה בחום. סירוב מנומס: {ar:لأ، شكرا} + יד על הלב, ואם מציעים שוב — מקבלים בחיוך. בתשובה ל\"תודה\" ({ar:شكرا}) אומרים {ar:العفو}. {ar:يسلمو} היא בעצמה \"תודה\", ועונים עליה {ar:الله يسلمك}."
   checkpoint:
-    promptHe: אתם בבית הקפה של אבו סמיר. הזמינו משקה לעצמכם (עם או בלי סוכר), סרבו בנימוס להצעה נוספת, ותודו.
+    promptHe: "{אתה|את} בבית הקפה של אבו סמיר. {הזמן|הזמיני} משקה לעצמך (עם או בלי סוכר), {סרב|סרבי} בנימוס להצעה נוספת, ו{הודה|הודי}."
     turns:
     - speaker: abu_samir
       text:
@@ -51,7 +51,7 @@ unit:
         ar: بدّي قهوة، لو سمحت
         heTranslit: בִּדִּי אַהְוֶה, לַו סַמַחְתּ
       userTask: speak
-      hintHe: הזמינו קפה, בבקשה
+      hintHe: "{הזמן|הזמיני} קפה, בבקשה"
     - speaker: abu_samir
       text:
         ar: تفضّل. بدّك سكّر؟ / تفضّلي. بدِّك سكّر؟
@@ -68,7 +68,7 @@ unit:
         ar: لأ، شكرا. ما بدّي سكّر
         heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר
       userTask: speak
-      hintHe: "סרבו להצעת הסוכר: לא, תודה, אני לא רוצה סוכר"
+      hintHe: "{סרב|סרבי} להצעת הסוכר: לא, תודה, אני לא רוצה סוכר"
     - speaker: abu_samir
       text:
         ar: بدّك شي كمان؟ / بدِّك شي كمان؟
@@ -85,7 +85,7 @@ unit:
         ar: لأ، شكرا
         heTranslit: לַאא, שֻכְּרַן
       userTask: speak
-      hintHe: "סרבו להצעה: לא, תודה"
+      hintHe: "{סרב|סרבי} להצעה: לא, תודה"
     - speaker: abu_samir
       text:
         ar: تمام!
@@ -95,7 +95,7 @@ unit:
         ar: شكرا كتير!
         heTranslit: שֻכְּרַן כְּתִיר!
       userTask: speak
-      hintHe: "הודו לו: תודה רבה"
+      hintHe: "{הודה|הודי} לו: תודה רבה"
     - speaker: abu_samir
       text:
         ar: العفو!
@@ -502,6 +502,13 @@ vocab:
   - על לא דבר
   importance: 1
   pos: phrase
+  hearAlso:
+  - ar: عفوا
+    heTranslit: עַפְוַן
+    region: בכל מקום
+  - ar: هلا
+    heTranslit: הַלַא
+    region: קליל, בין חברים
   audio:
   - voiceId: samira
     file: c.el_afu.samira.m4a
@@ -623,6 +630,7 @@ vocab:
 lessons:
 - id: l1
   type: intro
+  titleHe: קפה, תה ומים
   review:
   - c.marhaba
   - w.aah
@@ -643,7 +651,7 @@ lessons:
     item: w.shukran
   - kind: tip_card
     titleHe: למה אין "אני רוצה"? — بدّي
-    bodyHe: 'בערבית מדוברת אין פועל "לרצות". יש מילה אחת, بدّ ("רצון"), ומוסיפים לה סיומת שאומרת של מי הרצון: بدّ + ي = "הרצון שלי" = אני רוצה. לכן אין צורך להגיד "אני" — بدّي קפה כבר אומר הכול. בספרים תיפגשו את أريد; בשיחה היא נשמעת כמו קריין חדשות, אז נשארים עם بدّي.'
+    bodyHe: 'בערבית מדוברת אין פועל "לרצות". יש מילה אחת, بدّ ("רצון"), ומוסיפים לה סיומת שאומרת של מי הרצון: بدّ + ي = "הרצון שלי" = אני רוצה. לכן אין צורך להגיד "אני" — بدّي קפה כבר אומר הכול. בספרים {תפגוש|תפגשי} את أريد; בשיחה היא נשמעת כמו קריין חדשות, אז נשארים עם بدّي.'
     examples:
     - ar: بدّي قهوة
       heTranslit: בִּדִּי אַהְוֶה
@@ -693,14 +701,14 @@ lessons:
     answer: 0
   - kind: tile_build
     promptHe: אני רוצה קפה
-    explainHe: 'אין צורך להגיד "אני" (أنا): הסיומת ـي ב-بدّي כבר אומרת "אני".'
+    explainHe: הסיומת ـي ב-بدّي כבר אומרת "אני", אז אין צורך להוסיף أنا.
     answer:
       ar: بدّي قهوة
       heTranslit: בִּדִּי אַהְוֶה
     distractors:
     - شاي
     - عصير
-    - أنا
+    - مي
   - kind: tile_build
     promptHe: אני רוצה מים
     explainHe: '"מים" בדיבור הם مي. המילה ماء קיימת בספרים ובחדשות, לא בשיחה.'
@@ -741,9 +749,10 @@ lessons:
     target:
       ar: بدّي قهوة
       heTranslit: בִּדִּי אַהְוֶה
-    promptHe: "אמרו: אני רוצה קפה"
+    promptHe: "{אמור|אמרי}: אני רוצה קפה"
 - id: l2
   type: frame
+  titleHe: עם סוכר וחלב
   review:
   - c.maa_issalame
   - c.alhamdulillah
@@ -777,20 +786,15 @@ lessons:
       heTranslit: בִּדַּכּ אַהְוֶה?
     - ar: بدِّك قهوة؟
       heTranslit: בִּדִּכּ אַהְוֶה?
-  - kind: listen_select
-    prompt: c.shu_biddak
-    options:
-    - מה {אתה|את} רוצה?
-    - מה שמך?
-    - מה שלומך?
-    - מאיפה אתה?
-    answer: 0
   - kind: tile_build
-    promptHe: רוצה סוכר, כרים? (פונים לגבר)
+    promptHe: רוצה סוכר, כרים?
     explainHe: כרים הוא גבר, לכן بدّك עם "אַ" (בִּדַּכּ). את השם מוסיפים בסוף עם يا.
     answer:
       ar: بدّك سكّر يا كريم؟
       heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
+    alsoAccept:
+    - ar: يا كريم، بدّك سكّر؟
+      heTranslit: יַא כַּרִים, בִּדַּכּ סֻכַּר?
     distractors:
     - شوي
     - حليب
@@ -815,15 +819,23 @@ lessons:
       arVocalized: مَعَ السَّلامَة
       heTranslit: מַע אִסַּלַאמֶה
     - ar: الحمد لله
-      arVocalized: الحَمْدُ لِله
+      arVocalized: الحَمْد لِله
       heTranslit: אִלְחַמְדִלְלַה
     answer: 1
+  - kind: say_he_to_ar
+    promptHe: בוקר טוב
+    target:
+      ar: صباح الخير
+      heTranslit: צַבַּאח אִלְח'ֵיר
   - kind: tile_build
-    promptHe: מה את רוצה, סמירה? (פונים לאישה)
+    promptHe: מה את רוצה, סמירה?
     explainHe: סמירה היא אישה, לכן بدِّك עם "אִ" (בִּדִּכּ). שוּ (شو) פותחת את השאלה במקום "מה".
     answer:
       ar: شو بدِّك يا سميرة؟
       heTranslit: שוּ בִּדִּכּ יַא סַמִירַה?
+    alsoAccept:
+    - ar: يا سميرة، شو بدِّك؟
+      heTranslit: יַא סַמִירַה, שוּ בִּדִּכּ?
     distractors:
     - قهوة
     - بدّي
@@ -838,32 +850,24 @@ lessons:
     - شاي
     - سكّر
     - شوي
+  - kind: say_he_to_ar
+    promptHe: אני רוצה מים
+    target:
+      ar: بدّي مي
+      heTranslit: בִּדִּי מַיּ
   - kind: speak
     target:
-      ar: شو بدّك؟ / شو بدِّك؟
-      heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
-      byGender:
-        m:
-          ar: شو بدّك؟
-          heTranslit: שוּ בִּדַּכּ?
-        f:
-          ar: شو بدِّك؟
-          heTranslit: שוּ בִּדִּכּ?
-    promptHe: "שאלו: מה {אתה|את} רוצה?"
+      ar: شو بدّك؟
+      heTranslit: שוּ בִּדַּכּ?
+    promptHe: "{שאל|שאלי} את כרים: מה אתה רוצה?"
   - kind: speak
     target:
-      ar: بدّك شي؟ / بدِّك شي؟
-      heTranslit: בִּדַּכּ שִי? / בִּדִּכּ שִי?
-      byGender:
-        m:
-          ar: بدّك شي؟
-          heTranslit: בִּדַּכּ שִי?
-        f:
-          ar: بدِّك شي؟
-          heTranslit: בִּדִּכּ שִי?
-    promptHe: "שאלו: רוצה משהו?"
+      ar: بدِّك شي؟
+      heTranslit: בִּדִּכּ שִי?
+    promptHe: "{שאל|שאלי} את סמירה: את רוצה משהו?"
 - id: l3
   type: listening
+  titleHe: בבקשה ועל לא דבר
   review:
   - f.biddi_X
   - f.biddak_X
@@ -982,8 +986,13 @@ lessons:
     - لأ
     - العفو
     - شوي
+  - kind: say_he_to_ar
+    promptHe: גם אני מעכו
+    target:
+      ar: وأنا كمان من عكّا
+      heTranslit: וּאַנַא כַּמַאן מִן עַכַּא
   - kind: tile_build
-    promptHe: "אני רוצה מים, בבקשה (מדברים עם גבר: אבו סמיר)"
+    promptHe: אני רוצה מים, בבקשה (מדברים עם אבו סמיר)
     explainHe: אבו סמיר הוא גבר, לכן لو سمحت בלי תוספת. מילת הנימוס באה בסוף, אחרי הבקשה.
     answer:
       ar: بدّي مي، لو سمحت
@@ -992,8 +1001,13 @@ lessons:
     - قهوة
     - شكرا
     - كتير
+  - kind: say_he_to_ar
+    promptHe: אני רוצה רק קפה
+    target:
+      ar: بدّي قهوة بس
+      heTranslit: בִּדִּי אַהְוֶה בַּס
   - kind: tile_build
-    promptHe: "אני רוצה מיץ, בבקשה (מדברים עם אישה: סמירה)"
+    promptHe: אני רוצה מיץ, בבקשה (מדברים עם סמירה)
     explainHe: 'סמירה היא אישה, לכן لو سمحتِ: בהגייה מוסיפים "י" בסוף (סַמַחְתִּי).'
     answer:
       ar: بدّي عصير، لو سمحتِ
@@ -1009,9 +1023,10 @@ lessons:
     expected:
     - ar: العفو
       heTranslit: אִלְעַפוּ
-    promptHe: 'מודים לך: "شكرا كتير". ענו.'
+    promptHe: 'מודים לך: "شكرا كتير". {ענה|עני}.'
 - id: l4
   type: grammar
+  titleHe: מי רוצה מה
   review:
   - f.biddi_X
   - f.biddak_X
@@ -1105,15 +1120,22 @@ lessons:
     - بدّك
     - شوي
     - شاي
-  - kind: tile_build
-    promptHe: סמירה רוצה חלב
-    answer:
+  - kind: say_he_to_ar
+    promptHe: אני מירושלים
+    target:
+      ar: أنا من القدس
+      heTranslit: אַנַא מִן אִלְאֻדְס
+  - kind: listen_type
+    audio:
       ar: سميرة بدّها حليب
       heTranslit: סַמִירַה בִּדְּהַא חַלִיב
-    distractors:
-    - بدّو
-    - قهوة
-    - كمان
+    answers:
+    - سميرة بدّها حليب
+  - kind: say_he_to_ar
+    promptHe: תודה רבה
+    target:
+      ar: شكرا كتير
+      heTranslit: שֻכְּרַן כְּתִיר
   - kind: tile_build
     promptHe: אני לא רוצה כלום
     explainHe: شي = "משהו", ולכן ما بدّي شي = "אני לא רוצה שום דבר". אין כאן מילה נפרדת ל"כלום".
@@ -1124,13 +1146,19 @@ lessons:
     - بدّو
     - شكرا
     - كتير
+  - kind: say_he_to_ar
+    promptHe: רוצה סוכר, כרים?
+    target:
+      ar: بدّك سكّر يا كريم؟
+      heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
   - kind: speak
     target:
       ar: بدّي قهوة، ما بدّي سكّر
       heTranslit: בִּדִּי אַהְוֶה, מַא בִּדִּי סֻכַּר
-    promptHe: "אמרו: אני רוצה קפה ולא רוצה סוכר"
+    promptHe: "{אמור|אמרי}: אני רוצה קפה ולא רוצה סוכר"
 - id: l5
   type: real_life
+  titleHe: בבית הקפה
   review:
   - f.biddi_X
   - f.biddak_X
@@ -1210,25 +1238,14 @@ lessons:
           ar: تفضّلي
           heTranslit: תְפַצַּ'לִי
     answer: 1
-  - kind: what_would_you_say
-    situationHe: קיבלת קפה מאבו סמיר. מה אומרים?
-    explainHe: "العفو היא התשובה של מי שנתן, לא של מי שקיבל. מי שקיבל אומר شكرا, ובחום: شكرا كتير."
-    options:
-    - ar: شكرا كتير!
-      heTranslit: שֻכְּרַן כְּתִיר!
-    - ar: بدّي قهوة
-      heTranslit: בִּדִּי אַהְוֶה
-    - ar: ما بدّي شي
-      heTranslit: מַא בִּדִּי שִי
-    - ar: لأ
-      arVocalized: لَأ
-      heTranslit: לַאא
-    answer: 0
   - kind: tile_build
-    promptHe: רוצה קפה, סמירה? (פונים לאישה)
+    promptHe: רוצה קפה, סמירה?
     answer:
       ar: بدِّك قهوة يا سميرة؟
       heTranslit: בִּדִּכּ אַהְוֶה יַא סַמִירַה?
+    alsoAccept:
+    - ar: يا سميرة، بدِّك قهوة؟
+      heTranslit: יַא סַמִירַה, בִּדִּכּ אַהְוֶה?
     distractors:
     - بدّي
     - شاي
@@ -1244,7 +1261,7 @@ lessons:
     - شكرا
   - kind: tile_build
     promptHe: לא, תודה. אני לא רוצה כלום
-    explainHe: ما بدّي شي = "אני לא רוצה כלום". שימו לב ל-ما לפני بدّي.
+    explainHe: ما بدّي شي = "אני לא רוצה כלום". {שים|שימי} לב ל-ما לפני بدّي.
     answer:
       ar: لأ، شكرا. ما بدّي شي
       heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי שִי
@@ -1252,6 +1269,11 @@ lessons:
     - بدّو
     - كتير
     - قهوة
+  - kind: say_he_to_ar
+    promptHe: נעים מאוד
+    target:
+      ar: تشرّفنا
+      heTranslit: תְשַׁרַּפְנַא
   - kind: tile_build
     promptHe: אני רוצה קפה וקצת חלב
     answer:
@@ -1261,10 +1283,16 @@ lessons:
     - شاي
     - بس
     - سكّر
+  - kind: say_he_to_ar
+    promptHe: סמירה רוצה חלב
+    target:
+      ar: سميرة بدّها حليب
+      heTranslit: סַמִירַה בִּדְּהַא חַלִיב
   - kind: speak_respond
     questionAudio:
       ar: شو بدّك؟ / شو بدِّك؟
       heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?
+      speaker: abu_samir
       byGender:
         m:
           ar: شو بدّك؟
@@ -1281,7 +1309,7 @@ lessons:
       heTranslit: בִּדִּי עַצִיר
     - ar: بدّي مي
       heTranslit: בִּדִּי מַיּ
-    promptHe: אבו סמיר שואל מה {אתה|את} רוצה. ענו.
+    promptHe: אבו סמיר שואל מה {אתה|את} רוצה. {ענה|עני}.
   - kind: speak_respond
     questionAudio:
       ar: بدّك سكّر؟ / بدِّك سكّر؟
@@ -1296,7 +1324,7 @@ lessons:
     expected:
     - ar: لأ، شكرا. ما بدّي سكّر
       heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר
-    promptHe: מציעים לך סוכר ו{אתה|את} לא רוצה. סרבו בנימוס.
+    promptHe: מציעים לך סוכר ו{אתה|את} לא רוצה. {סרב|סרבי} בנימוס.
   - kind: speak_respond
     questionAudio:
       ar: شكرا كتير!
@@ -1304,7 +1332,12 @@ lessons:
     expected:
     - ar: العفو
       heTranslit: אִלְעַפוּ
-    promptHe: מודים לך. ענו.
+    promptHe: מודים לך. {ענה|עני}.
+  - kind: say_he_to_ar
+    promptHe: אני לא רוצה סוכר
+    target:
+      ar: ما بدّي سكّر
+      heTranslit: מַא בִּדִּי סֻכַּר
   - kind: speak_respond
     questionAudio:
       ar: تفضّل! / تفضّلي!
@@ -1322,7 +1355,7 @@ lessons:
     - ar: يسلمو
       arVocalized: يِسْلَمو
       heTranslit: יִסְלַמוּ
-    promptHe: 'מגישים לך קפה: "تفضّل". ענו.'
+    promptHe: 'מגישים לך קפה: "تفضّل". {ענה|עני}.'
   - kind: dialogue
     lines:
     - speaker: abu_samir
@@ -1340,8 +1373,11 @@ lessons:
       text:
         ar: صباح النور! بدّي قهوة، لو سمحت.
         heTranslit: צַבַּאח אִנּוּר! בִּדִּי אַהְוֶה, לַו סַמַחְתּ.
-      userTask: speak
-      hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה
+      userTask: say
+      hintHe: בוקר אור! אני רוצה קפה, בבקשה.
+      alsoAccept:
+      - ar: صباح النور! بدّي قهوة، من فضلك.
+        heTranslit: צַבַּאח אִנּוּר! בִּדִּי אַהְוֶה, מִן פַצְ'לַכּ.
     - speaker: abu_samir
       text:
         ar: تفضّل. بدّك سكّر؟ / تفضّلي. بدِّك سكّر؟
@@ -1358,7 +1394,7 @@ lessons:
         ar: لأ، شكرا. ما بدّي سكّر.
         heTranslit: לַאא, שֻכְּרַן. מַא בִּדִּי סֻכַּר.
       userTask: tile_build
-      hintHe: "סרבו להצעת הסוכר: לא, תודה, אני לא רוצה סוכר"
+      hintHe: "{סרב|סרבי} להצעת הסוכר: לא, תודה, אני לא רוצה סוכר"
       distractors:
       - شوي
       - كتير
@@ -1366,11 +1402,11 @@ lessons:
     - speaker: abu_samir
       text:
         ar: جودي بدّها عصير، وإنتَ بدّك قهوة. تمام! / جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!
-        heTranslit: ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתַ בִּדַּכּ אַהְוֶה. תַמַאם! / ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתִ בִּדִּכּ אַהְוֶה. תַמַאם!
+        heTranslit: ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתֶה בִּדַּכּ אַהְוֶה. תַמַאם! / ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתִ בִּדִּכּ אַהְוֶה. תַמַאם!
         byGender:
           m:
             ar: جودي بدّها عصير، وإنتَ بدّك قهوة. تمام!
-            heTranslit: ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתַ בִּדַּכּ אַהְוֶה. תַמַאם!
+            heTranslit: ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתֶה בִּדַּכּ אַהְוֶה. תַמַאם!
           f:
             ar: جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!
             heTranslit: ג'וּדִי בִּדְּהַא עַצִיר, וּאִנְתִ בִּדִּכּ אַהְוֶה. תַמַאם!
@@ -1379,7 +1415,7 @@ lessons:
         ar: شكرا كتير!
         heTranslit: שֻכְּרַן כְּתִיר!
       userTask: speak
-      hintHe: "הודו לאבו סמיר: תודה רבה"
+      hintHe: "{הודה|הודי} לאבו סמיר: תודה רבה"
     - speaker: abu_samir
       text:
         ar: العفو!

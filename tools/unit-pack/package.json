@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Import/export a whole unit as one .pack.yaml",
+  "scripts": {
+    "test": "node --test"
+  },
   "dependencies": {
     "yaml": "^2.8.0"
   },
