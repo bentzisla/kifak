@@ -332,6 +332,7 @@ export async function flushUnsynced(deadlineMs: number): Promise<number> {
       continue;
     }
     if (report.status !== 'ok') break; // offline, an error, unauthorized: another try now would end the same
+    if (report.accepted + report.rejected + report.pulled === 0) break; // a call that got nowhere: the next one would not either
   }
   const left = (await getRepo().listEvents({ unsyncedOnly: true })).length;
   store().set({ unsyncedCount: left });
