@@ -9,6 +9,7 @@ export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
 export {
   matchTyped,
+  nearestDiff,
   blameTypedWords,
   matchTiles,
   matchHeTiles,

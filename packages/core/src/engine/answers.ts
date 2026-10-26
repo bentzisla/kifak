@@ -4,6 +4,7 @@ import {
   matchHeTiles,
   matchTiles,
   matchTyped,
+  nearestDiff,
   normalizeArabic,
   knownWordTokens,
   normalizeTranslit,
@@ -121,6 +122,11 @@ export interface CheckResult {
   verdict: Verdict;
   correctAnswer: ArText | string;
   diff?: DiffSegment[];
+  /**
+   * A WRONG typed answer: where it differs from the nearest accepted answer (`nearestDiff`), for the feedback sheet only.
+   * Never graded (item blame is `blamed`).
+   */
+  typedDiff?: DiffSegment[];
   /** dialogue: one result per user task line. story: one result per answered check, in the answer's order. */
   lines?: CheckResult[];
   /**
@@ -575,7 +581,8 @@ function typed(
   if (r.diff) return { verdict: r.verdict, correctAnswer, diff: r.diff };
   if (r.verdict !== 'wrong') return { verdict: r.verdict, correctAnswer };
   const blamed = typedBlame(text, mode, candidates, translitArabic);
-  return blamed ? { verdict: 'wrong', correctAnswer, blamed } : { verdict: 'wrong', correctAnswer };
+  const typedDiff = nearestDiff(text, candidates, mode);
+  return { verdict: 'wrong', correctAnswer, ...(blamed ? { blamed } : {}), ...(typedDiff ? { typedDiff } : {}) };
 }
 
 /**
