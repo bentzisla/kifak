@@ -5,7 +5,7 @@ import { course } from '../content';
 import { newId } from '../ids';
 import { writeTestOut } from '../persist';
 import { settlePath } from './contentSync';
-import { getRepo, today } from './helpers';
+import { afterSaved, getRepo, today } from './helpers';
 import { loadNumbers } from './load';
 import { outcomeOf, type SessionOutcome } from './outcome';
 import type { AppState } from './types';
@@ -83,16 +83,18 @@ export const createTestOutSlice: StateCreator<AppState, [], [], TestOutSlice> = 
       testOut: { passed: written.passed, completedLessons: written.completedLessons },
     };
 
-    const [numbers, progress] = await Promise.all([loadNumbers(r, now, get().prefs.dailyGoalMinutes), r.getLessonProgress()]);
+    // Saved: from here on nothing rejects (see `afterSaved`).
     set((s) => ({
       streak,
       recentLessonRuns: [],
       // `written.nextIndex` is an index into `steps`; a content update may have replaced them meanwhile (settled below).
       ...(s.steps === steps ? { path: { nextIndex: written.nextIndex, newBefore: written.newBefore } } : {}),
-      ...numbers,
-      lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])),
     }));
-    if (get().steps !== steps) await settlePath();
+    await afterSaved('test-out', async () => {
+      const [numbers, progress] = await Promise.all([loadNumbers(r, now, get().prefs.dailyGoalMinutes), r.getLessonProgress()]);
+      set({ ...numbers, lessonProgress: Object.fromEntries(progress.map((p) => [p.lessonId, p])) });
+      if (get().steps !== steps) await settlePath();
+    });
     get().scheduleContentRefresh(now); // the frontier moved: fetch what is now ahead
     get().scheduleSync();
     return outcome;

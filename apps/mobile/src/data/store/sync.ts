@@ -1,4 +1,4 @@
-import type { SyncReport } from '../sync';
+import { countUnseenRejected, markRejectedSeen, type SyncReport } from '../sync';
 import type { UserStats } from '@app/sync-protocol';
 import type { StateCreator } from 'zustand';
 
@@ -10,6 +10,7 @@ import { publishStatus, resetContentSync } from './contentSync';
 import { loadStoreState } from './load';
 import {
   bindSync,
+  flushUnsynced,
   scheduleSync,
   startSyncing,
   stopSyncing,
@@ -46,6 +47,12 @@ export type SyncSlice = {
   /** Events the server has not acknowledged yet; fresh after a sync and after `refreshUnsynced()`. */
   unsyncedCount: number;
   /**
+   * Events the server refused for good (a day over the session cap, an invalid event) that the learner has not been
+   * told about yet: they count on this device but are not in the account (audit DATA-04). Fresh after a sync and after
+   * `refreshUnsynced()`; `acknowledgeRejected()` clears it.
+   */
+  rejectedCount: number;
+  /**
    * The first sync after the learner signed in brought progress this device did not have (the account's other devices):
    * the screens say once that it was merged (`account.signIn.merged`), then call `clearAccountMerged()`.
    */
@@ -59,8 +66,16 @@ export type SyncSlice = {
   syncNow(reason?: SyncReason): Promise<SyncReport | undefined>;
   /** A sync in 2 s (a burst of sessions or settings becomes one request). Called after every recorded session and settings change. */
   scheduleSync(): void;
-  /** Re-counts `unsyncedCount` from the store. */
+  /** Re-counts `unsyncedCount` and `rejectedCount` from the store. */
   refreshUnsynced(): Promise<void>;
+  /** The learner saw the note about refused events: `rejectedCount` is 0 until the server refuses another one. */
+  acknowledgeRejected(): Promise<void>;
+  /**
+   * Before "sign out and remove": sends what is unsynced, waiting out a 429 and taking more than one call for a big
+   * backlog, for at most `deadlineMs`. Resolves with the number of events still unsynced (0: the account has all of
+   * it). Rejects when the store cannot be read.
+   */
+  flushUnsynced(deadlineMs: number): Promise<number>;
 
   /**
    * The learner is signed in as `userId` (the tokens are stored): claims or switches the store as described above, then
@@ -111,7 +126,7 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
     await activateStore(id);
     try {
       const patch = await loadStoreState(getRepo(), new Date());
-      set({ ...patch, initError: undefined, contentKeep: {}, unsyncedCount: 0, lastSyncStats: undefined });
+      set({ ...patch, initError: undefined, contentKeep: {}, unsyncedCount: 0, rejectedCount: 0, lastSyncStats: undefined });
     } catch (e) {
       await activateStore(previous).catch(() => undefined);
       throw e;
@@ -142,14 +157,22 @@ export const createSyncSlice: StateCreator<AppState, [], [], SyncSlice> = (set, 
     lastSyncStats: undefined,
     accountOwner: null,
     unsyncedCount: 0,
+    rejectedCount: 0,
     accountMerged: false,
 
     syncNow: (reason = 'manual') => syncNow(reason),
     scheduleSync: () => scheduleSync(),
+    flushUnsynced: (deadlineMs) => flushUnsynced(deadlineMs),
 
     async refreshUnsynced() {
-      const n = (await getRepo().listEvents({ unsyncedOnly: true })).length;
-      set({ unsyncedCount: n });
+      const repo = getRepo();
+      const [unsynced, rejected] = await Promise.all([repo.listEvents({ unsyncedOnly: true }), countUnseenRejected(repo)]);
+      if (repo === getRepo()) set({ unsyncedCount: unsynced.length, rejectedCount: rejected });
+    },
+
+    async acknowledgeRejected() {
+      await markRejectedSeen(getRepo());
+      set({ rejectedCount: 0 });
     },
 
     attachAccount: (userId, { newSession = false } = {}) =>

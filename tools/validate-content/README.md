@@ -11,7 +11,7 @@ Validates `content/` against `docs/05-content-schema.md` §2 (types) and §3 (va
 pnpm validate-content                              # node tools/validate-content/index.mjs content
 node tools/validate-content/index.mjs content --json   # machine-readable, for CI and agents
 
-# self-tests (about 230 checks; each one validates a one-defect copy of a fixture)
+# self-tests (about 380 checks; each one validates a one-defect copy of a fixture)
 pnpm --filter validate-content test                # node tools/validate-content/test.mjs
 ```
 
@@ -36,7 +36,7 @@ Everything is an error unless it is listed under "Warnings".
 - Each unit: `lessons` non-empty, `frames`/`newItems` resolve, `grammarTip` body at most 40 words, a lesson listed in `unit.lessons` must exist, lesson id = `<unit id>.<file key>`.
 
 **Lessons**
-- At most 7 `newItems`; 12-16 counted exercises (`grammar_tip` and `tip_card` are not counted; `real_life` 8-16); every `newItem` has its own `intro_card` and is not used before it; an item tested in a lesson was introduced earlier.
+- At most 7 `newItems`; 12-16 counted exercises (`grammar_tip` and `tip_card` are not counted; `real_life` 8-16); every `newItem` has its own `intro_card` and is not used before it; an item tested in a lesson was introduced earlier; an `intro_card` of an item `introducedIn` a later lesson is an error (TCP-04).
 - From L2 on, production exercises are at least 50% of the counted exercises without `intro_card` (production: `tile_build`, `tile_build_he`, `type_ar`, `type_translit`, `listen_type`, `speak`, `say_he_to_ar`, `speak_respond`, `dialogue`).
 - `introducedIn` and `newItems` agree (T5): the lesson an item names must list it in `newItems`, and a lesson's `newItem` must name that lesson in `introducedIn`. Items in a unit's `frames` are exempt from needing a lesson.
 - **Level vocabulary (ADR 0022):** `reference/level-vocab.yaml` (`level-vocab.mjs`): each word has exactly one of `items` (existing lexicon ids), `plan` (a unit that is not written yet) or `catchUp` (an existing unit, ADR 0023); `plan` after the level's last unit needs `late: true`; a level whose section has a unit needs words; the file is required once a unit from u09 on exists.
@@ -44,8 +44,8 @@ Everything is an error unless it is listed under "Warnings".
 - Story lessons (ADR 0014): empty `newItems`, no `intro_card`, exactly `[tip_card], story, one of translate_select/read_select/listen_select, speak_respond`. A `story` exercise outside a story lesson is an error. The `story` exercise rules (8-12 lines, two speakers, 2-4 checks, phrases rebuilding the line) are in `validateStory`.
 
 **Exercises**
-- Known kinds only; `*_select`, `what_would_you_say` and `fill_gap` need options and an in-range `answer`; `fill_gap` needs `meaningHe`; `type_ar` needs `answers` or `answersByGender` (keys `m`/`f`); `type_translit`/`listen_type` need `answers`; `tip_card` needs `titleHe` and `bodyHe`; `grammar_tip` needs `unit.grammarTip`.
-- Dialogue lines (and `checkpoint.turns`): known `speaker`, `userTask` in speak/select/tile_build, `select` needs options and an in-range answer; at most two speakers per dialogue (a content cap, not in docs/05).
+- Known kinds only; `*_select`, `what_would_you_say` and `fill_gap` need options and an in-range `answer`; `fill_gap` needs `meaningHe`, a `gapIndex` inside every gender form's words and the right option (or a written `___`) at that word (TCP-07); `type_ar` needs `answers` or `answersByGender` (keys `m`/`f`); `type_translit`/`listen_type` need `answers`; `tip_card` needs `titleHe` and `bodyHe`; `grammar_tip` needs `unit.grammarTip`.
+- Dialogue lines (and `checkpoint.turns`): known `speaker`, `userTask` in speak/select/tile_build/say, `select` needs options and an in-range answer whose option is the line's `text` (normalised, both genders); every learner line (`speaker: user`) has a non-empty `hintHe`; at most two speakers per dialogue (a content cap, not in docs/05).
 - **Tile distractors (T-new-1):** a `tile_build` / `tile_build_he` distractor (also dialogue `tile_build` lines and story `build` checks) that equals a word of the answer after the matcher's normalisation is an error. Arabic uses `normalizeArabic`, Hebrew `stripHebrewForTiles`; both are ports of `packages/core/src/answer-match` in `answer-normalize.mjs`.
 - **Typing in transliteration mode (T-new-2):** a `type_ar` / `listen_type` exercise must be answerable in Hebrew letters for both learner genders: `answersTranslit`, or an answer equal to a lexicon item's Arabic (its `heTranslit` is used), or, for `listen_type`, an audio text with a `heTranslit`. A port of `translitAnswerable` in `packages/core/src/engine/answers.ts`.
 - The kind list in `index.mjs` (`EXERCISE_KINDS`) is copied by hand from the Zod schema; `test.mjs` fails if it, the Zod `Exercise` union and `course.yaml` `enabledExerciseKinds` differ. Required fields per kind beyond the checks above are only enforced by Zod in `pnpm build-content`.
@@ -53,6 +53,8 @@ Everything is an error unless it is listed under "Warnings".
 **Arabic text**
 - Every object with an `ar` string needs a `heTranslit` with a Hebrew letter and no Arabic vowel marks (except `msaContrast` and story phrases `{ar, he}`); `ar` and `arVocalized` must not contain Hebrew letters.
 - **MSA lint** (`content/lint/msa-blocklist.yaml`): every `ar` / `arVocalized` string and every lexicon `acceptedVariants` entry (T3), plus plain Arabic answers, distractors, gap options, `listen_select` / `read_select` options and checkpoint tile distractors, skipping `msaContrast`. Blocklist entries and text are both folded with `tokens.mjs` (`normalizeStem`): vowel marks, dagger alef and tatweel stripped, أ إ آ ٱ -> ا, ى -> ي (T1), then matched as whole words or word sequences. An entry with `foldYa: false` keeps ى unfolded on both sides, so `رأى` ("saw") does not match `رأي` ("opinion"). Regex patterns are written with the same letter folding applied to their source and run on the folded text with tatweel and marks kept, with tatweel removed, and fully stripped (T2), so `sa_prefix_tatweel` and the tanween rule can fire. An invalid regex is an error that names the pattern id.
+
+**Unicode hygiene**: no Persian yeh / keheh, Urdu heh, Persian letters or digits, Arabic presentation forms, bidi controls or zero-width characters in any string of any content file (`BAD_CHARS` in `index.mjs`).
 
 **Hebrew copy** (lexicon, units, lessons, `course.yaml` titles, `characters.yaml`): « » and half-written or unknown markup are errors (only `{ar:...}` and `{b:...}` exist; no Hebrew inside `{ar:}`); slash-gender forms such as `תוכל/י` are errors (write `{תוכל|תוכלי}`); `ו/או` is allowed. Skipped: `ar`, `arVocalized`, `heTranslit`.
 
@@ -69,8 +71,9 @@ Everything is an error unless it is listed under "Warnings".
 - Level vocabulary (ADR 0022): per level, the count of its words that reach a learner after the level's last unit (taught late or planned late), and of those waiting for a catch-up lesson.
 - `reviewStatus: native_approved` without `reviewedBy` (CLAUDE.md rule 5: only a human native reviewer approves).
 - A lexicon item whose `introducedIn` names a lesson that does not exist and that no lesson lists in `newItems` (not a unit `frames` item).
+- An MSA blocklist hit inside `{ar:…}` in Hebrew copy, outside `msaContrast` (TCP-06; a deliberate contrast such as u19's culture card is allowed to stay); a `fill_gap` sentence whose Arabic and `heTranslit` word counts differ (the transliteration row is hidden).
 - `match_pairs` with fewer than 4 or more than 5 pairs; a `read_select` / `listen_select` fragment prompt (two sentences, every option 3 words or fewer); a grammar item with an examples list and no `heExamples`; a lesson file not listed in `unit.lessons`; a unit `newItem` that is no lesson's `newItem`; a missing `lint/msa-blocklist.yaml` or `units/`.
-- Not implemented: docs/05's "audio manifest covers every `native_approved` item". The clip map is built from the Azure TTS manifest instead (`tools/tts-azure`), and there are no `native_approved` items yet.
+- Not implemented: docs/05's "audio manifest covers every `native_approved` item". The clip map is built from the clip manifest instead (`tools/tts-azure`), audio coverage is `tools/tts-eleven/azure-legacy.test.mjs`, and there are no `native_approved` items yet.
 
 ## Fixtures and self-tests
 

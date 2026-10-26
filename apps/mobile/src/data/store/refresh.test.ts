@@ -28,6 +28,7 @@ import { buildReview } from './buildReview';
 import { getRepo } from './helpers';
 import { useAppStore } from './index';
 import { finishedSectionId, sectionRefreshItems, sectionRefreshState } from './refresh';
+import { gateBeforeStep } from './routeGate';
 
 /*
  * The section refresh gate (ADR 0009 §3, amended 2026-10-10) as the store feeds it, over the real course. Regression:
@@ -94,6 +95,13 @@ describe('section refresh (ADR 0009 §3)', () => {
   it('opens once the refresh of this section is recorded, and only this section', () => {
     expect(sectionRefreshState(state(boundary, 12, { [lastStepId]: t0.toISOString() }), in20Days).gate).toEqual({ kind: 'open' });
     expect(sectionRefreshState(state(boundary, 12, { 'checkpoint:u99': t0.toISOString() }), in20Days).gate).toMatchObject({ kind: 'refresh' });
+  });
+
+  it('a lesson or checkpoint route opens on Learn first only when it is the current step behind a closed gate (gateBeforeStep)', () => {
+    expect(gateBeforeStep(state(boundary, 12), boundary, in20Days, 'lesson')).toBe(true);
+    expect(gateBeforeStep(state(boundary, 12), boundary, in20Days, 'checkpoint')).toBe(true);
+    expect(gateBeforeStep(state(boundary, 12), boundary - 2, in20Days, 'lesson')).toBe(false); // a replay of a done step
+    expect(gateBeforeStep(state(boundary, 12, { [lastStepId]: t0.toISOString() }), boundary, in20Days, 'checkpoint')).toBe(false);
   });
 
   it('never sends a learner who already stands inside the next section back to the boundary', () => {

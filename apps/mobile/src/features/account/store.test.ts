@@ -374,16 +374,17 @@ describe('updateDisplayName', () => {
 });
 
 /** The data layer as a recording fake: what the account store tells it, in order, with what the session looked like at that moment. */
-function recordingData(opts: { failAttach?: boolean; slowFlush?: boolean } = {}) {
+function recordingData(opts: { failAttach?: boolean; slowFlush?: boolean; unsent?: number; failFlush?: boolean } = {}) {
   const log: string[] = [];
   const data: AccountDataHooks = {
     attach: async (userId, { newSession }) => {
       log.push(`attach:${userId}:${newSession ? 'new' : 'saved'}`);
       if (opts.failAttach) throw new Error('disk full');
     },
-    flush: () => {
-      log.push('flush');
-      return opts.slowFlush ? new Promise<void>(() => undefined) : Promise.resolve();
+    flush: (deadlineMs) => {
+      log.push(`flush:${deadlineMs}`);
+      if (opts.failFlush) return Promise.reject(new Error('disk full'));
+      return opts.slowFlush ? new Promise<number>(() => undefined) : Promise.resolve(opts.unsent ?? 0);
     },
     detach: async ({ removeLocal }) => void log.push(`detach:${removeLocal ? 'remove' : 'keep'}`),
     deleted: async ({ removeLocal }) => void log.push(`deleted:${removeLocal ? 'remove' : 'keep'}`),
@@ -451,14 +452,31 @@ describe('the local progress follows the account', () => {
     await t.state().init();
     log.length = 0;
 
-    await t.state().signOut({ removeLocal: true });
+    expect(await t.state().signOut({ removeLocal: true })).toEqual({ ok: true });
 
-    expect(log).toEqual(['flush', 'detach:remove']);
+    expect(log).toEqual(['flush:6000', 'detach:remove']);
     expect(t.server.calls.findIndex((c) => c.path === '/v1/auth/logout')).toBeGreaterThanOrEqual(0);
     expect(t.state().status).toBe('signed-out');
   });
 
-  it('a flush that never ends does not hold the sign-out up for more than a few seconds, and the progress is removed anyway', async () => {
+  it('"remove" with progress that could not be sent does nothing: still signed in, nothing removed (DATA-02)', async () => {
+    const { data, log } = recordingData({ unsent: 3 });
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
+    await t.state().init();
+    log.length = 0;
+
+    expect(await t.state().signOut({ removeLocal: true })).toEqual({ ok: false, unsent: 3 });
+
+    expect(log).toEqual(['flush:6000']); // no detach: the store and its owner stay
+    expect(t.server.calls.some((c) => c.path === '/v1/auth/logout')).toBe(false);
+    expect(await t.kv.get(KEYS.tokens)).not.toBeNull();
+    expect(t.state().status).toBe('signed-in');
+    // "keep" still signs out at once
+    expect(await t.state().signOut()).toEqual({ ok: true });
+    expect(t.state().status).toBe('signed-out');
+  });
+
+  it('a flush that never ends holds the sign-out up for a few seconds only, and then removes nothing', async () => {
     vi.useFakeTimers();
     const { data, log } = recordingData({ slowFlush: true });
     const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
@@ -466,12 +484,25 @@ describe('the local progress follows the account', () => {
     log.length = 0;
 
     const out = t.state().signOut({ removeLocal: true });
-    await vi.advanceTimersByTimeAsync(6_001);
-    await out;
+    await vi.advanceTimersByTimeAsync(7_001);
+    const result = await out;
     vi.useRealTimers();
 
-    expect(log).toEqual(['flush', 'detach:remove']);
-    expect(t.state().status).toBe('signed-out');
+    expect(result).toEqual({ ok: false, unsent: null });
+    expect(log).toEqual(['flush:6000']);
+    expect(t.state().status).toBe('signed-in');
+  });
+
+  it('a flush that fails counts as not sent', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { data, log } = recordingData({ failFlush: true });
+    const t = setup({ stored: { tokens: TOKENS, profile: PROFILE }, data });
+    await t.state().init();
+    log.length = 0;
+
+    expect(await t.state().signOut({ removeLocal: true })).toEqual({ ok: false, unsent: null });
+    expect(log).toEqual(['flush:6000']);
+    warn.mockRestore();
   });
 
   it('a data layer that fails to remove the progress still signs the learner out', async () => {

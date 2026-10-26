@@ -124,6 +124,20 @@ export function createVoiceStore(deps: VoiceStoreDeps) {
         changed();
       });
     },
+
+    /**
+     * The learner's "delete my recordings" (Settings; the microphone permission text promises it, audit SEC-01): every
+     * recording of the active store goes, the progress stays.
+     */
+    removeAll(): Promise<void> {
+      const repo = deps.repo();
+      const dir = voiceDirOf(deps.storeId());
+      return queue(async () => {
+        await repo.setKv(VOICE_RECORDINGS_KEY, '[]');
+        await deps.files.clear(dir);
+        changed();
+      });
+    },
   };
 }
 
