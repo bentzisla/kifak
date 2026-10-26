@@ -37,7 +37,8 @@
     },
     "typecheck": {
       "dependsOn": [
-        "transit"
+        "transit",
+        "build-packs#build"
       ],
       "outputs": [
         "tsconfig.tsbuildinfo"
