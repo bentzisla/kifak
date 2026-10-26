@@ -42,6 +42,8 @@ const p = await b.newPage({ viewport: { width: 400, height: 860 }, colorScheme: 
 const shotKinds = new Set((process.env.SHOT_KINDS || '').split(',').map((x) => x.trim()).filter(Boolean));
 const shotTurns = new Set(shotKinds.has('dialogue') ? ['speak', 'select', 'tile_build', 'say'] : []);
 await p.addInitScript(() => { window.__E2E_PLAIN__ = true; });
+// A crashed or hung page would make the next evaluate/click wait forever: fail the run instead.
+p.on('crash', async () => { console.log('FAIL the page crashed'); await shot('fail').catch(() => {}); process.exit(1); });
 const errs = []; p.on('pageerror', e => { if (!/AbortError: The play\(\) request was interrupted/.test(String(e))) errs.push(String(e)); }); p.on('console', m => { if (m.type() === 'error' && !/AbortError: The play\(\) request was interrupted/.test(m.text())) errs.push(m.text()); });  // browser noise when a new clip replaces one that was still starting
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
@@ -103,15 +105,26 @@ const pendingStoryClips = new Set(course.units.flatMap((u) => u.lessonsData).fil
 // A page load (lessons opened by URL) starts a new trace, so `harvest` adds up each page's before the next navigation.
 const audio = { traced: 0, problems: [], players: 0 };
 async function harvest() {
-  const page = await p.evaluate(() => ({ trace: window.__audioTrace || [], players: window.__audioPlayers || 0 }));
+  const page = await Promise.race([
+    p.evaluate(() => ({ trace: window.__audioTrace || [], players: window.__audioPlayers || 0 })),
+    new Promise((_, reject) => setTimeout(() => reject(new Error('the page did not answer for 30 s')), 30000)),
+  ]).catch(async (e) => { console.log('FAIL', e.message); await b.close(); server.close(); process.exit(1); });
   audio.traced += page.trace.length;
   audio.problems.push(...page.trace.filter((e) => e.via !== 'bundled' && !pendingStoryClips.has(strip0(e.text))));
   audio.players = Math.max(audio.players, page.players);
 }
 const gotoPage = async (url) => { await harvest(); await p.goto(url); await pause(2500); };
+// Watchdog: an exercise that has not moved on for 5 minutes is a hang (each click has its own timeout), not a slow page.
+const stall = { at: Date.now(), tag: 'onboarding' };
+setInterval(() => {
+  if (Date.now() - stall.at < 5 * 60_000) return;
+  console.log('FAIL', stall.tag, 'did not move on for 5 minutes');
+  process.exit(1);
+}, 30_000).unref();
 async function playLesson(lesson) {
   for (const [ei, ex] of lesson.exercises.entries()) {
     const tag = `${lesson.id}#${ei} ${ex.kind}`;
+    stall.at = Date.now(); stall.tag = tag;
     try {
       await tapAudio();
       if (shotKinds.delete(ex.kind)) { await pause(600); await shot('kind-' + ex.kind); }
