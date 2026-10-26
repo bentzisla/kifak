@@ -1,0 +1,382 @@
+{
+ "ear-p01-qalb-m": {
+  "text": "أَلْب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p01-qalb-f": {
+  "text": "أَلْب",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p01-qalb-gilad": {
+  "text": "أَلْب",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p01-kalb-m": {
+  "text": "كَلْب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p01-kalb-f": {
+  "text": "كَلْب",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p01-kalb-gilad": {
+  "text": "كَلْب",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p02-ard-m": {
+  "text": "أَرْض",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p02-ard-f": {
+  "text": "أَرْض",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p02-ard-gilad": {
+  "text": "أَرْض",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p02-ard2-m": {
+  "text": "عَرْض",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p02-ard2-f": {
+  "text": "عَرْض",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p02-ard2-gilad": {
+  "text": "عَرْض",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p03-hal-m": {
+  "text": "حال",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p03-hal-f": {
+  "text": "حال",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p03-hal-gilad": {
+  "text": "حال",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p03-hal2-m": {
+  "text": "هال",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p03-hal2-f": {
+  "text": "هال",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p03-hal2-gilad": {
+  "text": "هال",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p04-hal3-m": {
+  "text": "حال",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p04-hal3-f": {
+  "text": "حال",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p04-hal3-gilad": {
+  "text": "حال",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p04-khal-m": {
+  "text": "خال",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p04-khal-f": {
+  "text": "خال",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p04-khal-gilad": {
+  "text": "خال",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p05-khali-m": {
+  "text": "خالي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p05-khali-f": {
+  "text": "خالي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p05-khali-gilad": {
+  "text": "خالي",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p05-ghali-m": {
+  "text": "غالي",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p05-ghali-f": {
+  "text": "غالي",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p05-ghali-gilad": {
+  "text": "غالي",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p06-sef-m": {
+  "text": "صيف",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p06-sef-f": {
+  "text": "صيف",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p06-sef-gilad": {
+  "text": "صيف",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p06-sef2-m": {
+  "text": "سيف",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p06-sef2-f": {
+  "text": "سيف",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p06-sef2-gilad": {
+  "text": "سيف",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p07-tin-m": {
+  "text": "طين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p07-tin-f": {
+  "text": "طين",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p07-tin-gilad": {
+  "text": "طين",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p07-tin2-m": {
+  "text": "تين",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p07-tin2-f": {
+  "text": "تين",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p07-tin2-gilad": {
+  "text": "تين",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p08-darab-m": {
+  "text": "ضَرَب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p08-darab-f": {
+  "text": "ضَرَب",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p08-darab-gilad": {
+  "text": "ضَرَب",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p08-darb-m": {
+  "text": "دَرْب",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p08-darb-f": {
+  "text": "دَرْب",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p08-darb-gilad": {
+  "text": "دَرْب",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p09-jamal-m": {
+  "text": "جَمَل",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p09-jamal-f": {
+  "text": "جَمَل",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p09-jamal-gilad": {
+  "text": "جَمَل",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p09-jamal2-m": {
+  "text": "جَمال",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p09-jamal2-f": {
+  "text": "جَمال",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p09-jamal2-gilad": {
+  "text": "جَمال",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p10-hamam-m": {
+  "text": "حَمام",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p10-hamam-f": {
+  "text": "حَمام",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p10-hamam-gilad": {
+  "text": "حَمام",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "ear-p10-hammam-m": {
+  "text": "حَمّام",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "ear-p10-hammam-f": {
+  "text": "حَمّام",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "ear-p10-hammam-gilad": {
+  "text": "حَمّام",
+  "model": "eleven_v4",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ "drill-t1a": {
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t1b": {
+  "text": "بِدَّك تشرب أَهْوِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t1c": {
+  "text": "بدّو يشرب أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t1d": {
+  "text": "بدّها تشرب أَهْوِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "drill-t2a": {
+  "text": "بشتغل اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t2b": {
+  "text": "ما بشتغل اليوم.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t2c": {
+  "text": "اشتغلت مبارح.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t2d": {
+  "text": "رح أشتغل بكرا.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t3a": {
+  "text": "رُحْت على السّوءْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "drill-t3b": {
+  "text": "راح على السّوءْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t3c": {
+  "text": "راحت على السّوءْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "drill-t3d": {
+  "text": "رحنا على السّوءْ.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t4a": {
+  "text": "إنْتِهْ تعبان؟",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ "drill-t4b": {
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t4c": {
+  "text": "هُوِّهْ تعبان.",
+  "model": "eleven_v4",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ "drill-t4d": {
+  "text": "هِيِّهْ تعبانِهْ.",
+  "model": "eleven_v4",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+}
