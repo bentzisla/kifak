@@ -140,15 +140,17 @@ function endClip(): void {
 
 /** Once per app run: bundled clips must play with the iPhone silent switch on and after a mic recording. */
 let audioModeSet = false;
-function ensurePlaybackMode(): void {
-  if (audioModeSet) return;
+/** Resolves when the mode is set (at once when it already was). Never rejects. */
+function ensurePlaybackMode(): Promise<void> {
+  if (audioModeSet) return Promise.resolve();
   audioModeSet = true;
   try {
-    void Promise.resolve(setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true })).catch(() => {
+    return Promise.resolve(setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true })).catch(() => {
       audioModeSet = false;
     });
   } catch {
     audioModeSet = false;
+    return Promise.resolve();
   }
 }
 
@@ -183,9 +185,9 @@ export function stopClipIfOwned(hooks: ClipHooks | null): void {
  * Put the playback audio mode back (after a mic recording was cut short, e.g. by leaving the exercise): the next clip
  * sets it again. On iOS `allowsRecording: true` would otherwise leave later clips quiet and on the earpiece.
  */
-export function restorePlaybackMode(): void {
+export function restorePlaybackMode(): Promise<void> {
   audioModeSet = false;
-  ensurePlaybackMode();
+  return ensurePlaybackMode();
 }
 
 /**
@@ -224,8 +226,12 @@ const EARCON_WAIT_MS = 600;
  * Resolves when it has finished, at once with `prefs.audioOn` off. Never rejects.
  */
 export function playEarcon(kind: 'on' | 'off'): Promise<void> {
-  return new Promise((resolve) => {
-    if (!useAppStore.getState().prefs.audioOn) return resolve();
+  const done = new Promise<void>((resolve) => {
+    if (!useAppStore.getState().prefs.audioOn) {
+      // No earcon, but the mode still goes back to playback before the next clip (see `afterListening`).
+      if (kind === 'off') return void restorePlaybackMode().then(resolve);
+      return resolve();
+    }
     let done = false;
     const finish = () => {
       if (done) return;
@@ -235,20 +241,44 @@ export function playEarcon(kind: 'on' | 'off'): Promise<void> {
     };
     const cap = setTimeout(finish, EARCON_WAIT_MS);
     stopClip();
-    // After listening, iOS may still be in the recording session (quiet, earpiece): put playback back first.
-    if (kind === 'off') restorePlaybackMode();
-    else ensurePlaybackMode();
-    try {
-      const p = getPlayer();
-      currentHooks = { onStart: () => {}, onEnd: finish };
-      p.replace(EARCONS[kind]);
-      p.setPlaybackRate(1, 'high');
-      p.play();
-    } catch {
-      currentHooks = null;
-      finish();
-    }
+    const hooks: ClipHooks = { onStart: () => {}, onEnd: finish };
+    currentHooks = hooks;
+    const start = () => {
+      // A clip started meanwhile wins: the earcon is not played over it.
+      if (currentHooks !== hooks) return;
+      try {
+        const p = getPlayer();
+        p.replace(EARCONS[kind]);
+        p.setPlaybackRate(1, 'high');
+        p.play();
+      } catch {
+        currentHooks = null;
+        finish();
+      }
+    };
+    // After listening, iOS may still be in the recording session (quiet, earpiece): put playback back first, and wait for it.
+    // Android switches the audio route when the mode is set; doing it under a playing clip cut that clip (Ben, 2026-10-26).
+    if (kind === 'off') void restorePlaybackMode().then(start);
+    else void ensurePlaybackMode().then(start);
   });
+  if (kind === 'off') {
+    listenEnd = done.then(() => new Promise<void>((r) => setTimeout(r, LISTEN_SETTLE_MS)));
+  }
+  return done;
+}
+
+/** After the end earcon: time for the recognizer (another process on Android) to let go of the audio before a clip plays. */
+const LISTEN_SETTLE_MS = 250;
+let listenEnd: Promise<void> = Promise.resolve();
+
+/**
+ * Resolves once the last listening has fully ended: its end earcon played and the audio settled (at once when nothing is
+ * pending). A clip that answers the learner's attempt starts after it, so the earcon, the audio-mode switch and the
+ * recognizer letting go of the audio cannot stop or swallow it (Ben, 2026-10-26: the replay after speaking sometimes did
+ * not play and sometimes was cut off). Never rejects.
+ */
+export function afterListening(): Promise<void> {
+  return listenEnd;
 }
 
 /**
