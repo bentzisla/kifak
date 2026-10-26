@@ -1,12 +1,14 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 
-import { getLesson, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
+import { gateBeforeStep, getLesson, useAppStore } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { AppText, Button, Screen } from '@/ui';
 
 /**
  * `/lesson/<lessonId>?step=<path step index>` (lesson id like "u01.l1"). The current step waits for the section refresh
- * like it does on the Learn screen (ADR 0009 §3), so a link cannot open the next section around it.
+ * like it does on the Learn screen (ADR 0009 §3), so a link cannot open the next section around it. That is decided once,
+ * when the route opens (`gateBeforeStep`, audit PLY-01): a gate that turns during the lesson never throws it away.
  */
 export default function LessonRoute() {
   const { id, step } = useLocalSearchParams<{ id: string; step?: string }>();
@@ -16,9 +18,7 @@ export default function LessonRoute() {
   const fromPath = steps.findIndex((s) => s.kind === 'lesson' && s.lessonId === lesson?.id);
   const stepIndex = Number.isInteger(parsed) && parsed >= 0 ? parsed : Math.max(fromPath, 0);
   // The section refresh (ADR 0009 §3) or a review step inside the unit (ADR 0019 §2) comes before the current step.
-  const refreshFirst = useAppStore(
-    (s) => stepIndex === s.path.nextIndex && (sectionRefreshState(s, new Date()).gate.kind === 'refresh' || reviewStepState(s, new Date()).gate.kind === 'review'),
-  );
+  const [refreshFirst] = useState(() => gateBeforeStep(useAppStore.getState(), stepIndex, new Date(), 'lesson'));
 
   if (!lesson) {
     return (

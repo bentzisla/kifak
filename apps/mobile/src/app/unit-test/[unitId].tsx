@@ -2,9 +2,9 @@ import { buildUnitTest, passesUnitTest, toLocalDay, type SessionSummary } from '
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo } from 'react';
 
-import { course, deviceTimeZone, getUnit, useAppStore, type SessionOutcome } from '@/data';
+import { course, deviceTimeZone, getUnit, useAppStore } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
-import { useLastResult } from '@/features/lesson/result';
+import { recordAndHandOff } from '@/features/lesson/result';
 
 /**
  * `/unit-test/<unitId>`: the unit test of the "jump ahead" offer (ADR 0008 §6): twelve authored exercises from the unit's
@@ -26,24 +26,24 @@ export default function UnitTestRoute() {
   const onFinish = useCallback(
     async (summary: SessionSummary) => {
       if (!lesson || !unit) return;
-      let outcome: SessionOutcome | undefined;
-      try {
-        outcome = await useAppStore.getState().recordTestOutResult({ kind: 'unittest', unitId: unit.id, result: summary, now: new Date() });
-      } catch (e) {
-        console.warn('[unit-test] could not persist the result', e);
-      }
-      useLastResult.getState().set({
-        lessonId: lesson.id,
-        summary,
-        stepIndex: -1,
-        outcome,
-        testOut: {
-          kind: 'unittest',
-          unitId: unit.id,
-          passed: outcome?.testOut?.passed ?? passesUnitTest(summary.accuracy),
-          completedLessons: outcome?.testOut?.completedLessons ?? 0,
-        },
-      });
+      const now = new Date();
+      // A failed save is said on Lesson Complete, with a retry (PLY-10).
+      await recordAndHandOff(
+        () => useAppStore.getState().recordTestOutResult({ kind: 'unittest', unitId: unit.id, result: summary, now }),
+        (outcome) => ({
+          lessonId: lesson.id,
+          summary,
+          stepIndex: -1,
+          outcome,
+          testOut: {
+            kind: 'unittest',
+            unitId: unit.id,
+            passed: outcome?.testOut?.passed ?? passesUnitTest(summary.accuracy),
+            completedLessons: outcome?.testOut?.completedLessons ?? 0,
+          },
+        }),
+        'unit-test',
+      );
       router.replace('/lesson-complete');
     },
     [lesson, unit],

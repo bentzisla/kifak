@@ -64,7 +64,7 @@ let storage: Storage;
 async function startApp(): Promise<void> {
   configureStores();
   resetSyncRuntime();
-  useAppStore.setState({ ready: false, syncStatus: 'off', lastSyncAt: null, lastSyncStats: undefined, accountOwner: null, unsyncedCount: 0, accountMerged: false });
+  useAppStore.setState({ ready: false, syncStatus: 'off', lastSyncAt: null, lastSyncStats: undefined, accountOwner: null, unsyncedCount: 0, rejectedCount: 0, accountMerged: false });
   setSyncTransport(accounts.transport);
   await store().init();
 }
@@ -874,11 +874,101 @@ describe('reset progress', () => {
     expect(store().totalXp).toBe(15); // "it comes back with the next sync"
   });
 
+  it('while a sync is on the wire: its late answer is dropped, and the account history comes back (DATA-01)', async () => {
+    await signIn(U);
+    await playLesson(0, day1);
+    await afterDebounce();
+    const server = accounts.server(U);
+    let answer!: () => void;
+    const hung: SyncTransport = { sync: (req) => new Promise((resolve) => (answer = () => resolve(server.sync(req)))) };
+    setSyncTransport(hung);
+    const syncing = store().syncNow('manual');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(store().syncStatus).toBe('syncing');
+    setSyncTransport(accounts.transport); // the next requests go through normally
+
+    await store().resetProgress();
+    answer(); // the old request's answer arrives now, for a log that is gone
+    await syncing;
+    await settle();
+
+    expect((await getRepo().getSyncState()).cursor).not.toBeNull();
+    expect(store().totalXp).toBe(15); // pulled back from the account: the reset store did not inherit the old cursor
+    expect(syncingAs()).toBe(U);
+  });
+
   it('as a guest leaves a guest store', async () => {
     await playLesson(0, day1);
     await store().resetProgress();
     expect(store().accountOwner).toBeNull();
     expect(await getAccountOwner(getRepo())).toBeNull();
+  });
+});
+
+describe('before "sign out and remove" (DATA-02)', () => {
+  /** A transport that answers 429 (with `retryAfterMs`) to its first `n` requests, then works. */
+  const pacedFor = (n: number, retryAfterMs: number): SyncTransport => ({
+    sync: async (req, ctx) => {
+      if (n-- > 0) throw new SyncTransportError('rate_limited', 'rate_limited', retryAfterMs);
+      return accounts.transport.sync(req, ctx);
+    },
+  });
+
+  it('sends everything, waiting out a 429 that ends before the deadline', async () => {
+    await signIn(U);
+    await playLesson(0, day1);
+    await playLesson(1, day1);
+    setSyncTransport(pacedFor(1, 1_000));
+
+    const flushing = store().flushUnsynced(6_000);
+    await vi.advanceTimersByTimeAsync(1_500);
+
+    expect(await flushing).toBe(0);
+    expect(accounts.server(U).stored).toHaveLength(2);
+    expect(store().unsyncedCount).toBe(0);
+  });
+
+  it('is not stopped by the pause of an earlier 429 (the learner is waiting)', async () => {
+    await signIn(U);
+    await playLesson(0, day1);
+    setSyncTransport(pacedFor(1, 60_000));
+    await store().syncNow('session'); // 429: the runtime pauses for a minute
+    expect(await store().syncNow('session')).toBeUndefined(); // ordinary triggers wait
+
+    expect(await store().flushUnsynced(6_000)).toBe(0);
+    expect(accounts.server(U).stored).toHaveLength(1);
+  });
+
+  it('says how much is left when it cannot send: offline, or a 429 longer than the deadline', async () => {
+    await signIn(U);
+    await playLesson(0, day1);
+    await playLesson(1, day1);
+    setSyncTransport({ sync: async () => Promise.reject(new SyncTransportError('offline')) });
+    expect(await store().flushUnsynced(6_000)).toBe(2);
+    expect(store().unsyncedCount).toBe(2);
+
+    setSyncTransport(pacedFor(5, 30_000));
+    expect(await store().flushUnsynced(6_000)).toBe(2);
+    expect(accounts.server(U).stored).toHaveLength(0);
+  });
+});
+
+describe('events the server refused (DATA-04)', () => {
+  it('are counted for the account screen until the learner has seen the note, and a new refusal shows again', async () => {
+    await signIn(U);
+    await getRepo().appendEvent(session(9001, '2026-10-05T09:00:00.000Z', { xp: 60, stepId: undefined, completedStep: false })); // over the server's cap
+    await store().syncNow('manual');
+    expect(store().rejectedCount).toBe(1);
+    expect(store().unsyncedCount).toBe(0); // never sent again: the server would refuse it again
+
+    await store().acknowledgeRejected();
+    expect(store().rejectedCount).toBe(0);
+    await store().refreshUnsynced();
+    expect(store().rejectedCount).toBe(0);
+
+    await getRepo().appendEvent(session(9002, '2026-10-05T09:05:00.000Z', { xp: 60, stepId: undefined, completedStep: false }));
+    await store().syncNow('manual');
+    expect(store().rejectedCount).toBe(1);
   });
 });
 

@@ -3,9 +3,9 @@ import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { getUnit, sectionRefreshState, useAppStore, type SessionOutcome } from '@/data';
+import { gateBeforeStep, getUnit, useAppStore, type SessionOutcome } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
-import { useLastResult } from '@/features/lesson/result';
+import { recordAndHandOff } from '@/features/lesson/result';
 import { AppText, Button, Card, Screen, useTheme } from '@/ui';
 
 /**
@@ -24,36 +24,37 @@ export default function CheckpointRoute() {
   const unit = unitId ? getUnit(String(unitId)) : undefined;
   const lesson = useMemo(() => (unit ? checkpointLesson(unit) : undefined), [unit]);
   const stepIndex = steps.findIndex((s) => s.kind === 'checkpoint' && s.unitId === unit?.id);
-  const refreshFirst = useAppStore((s) => stepIndex === s.path.nextIndex && sectionRefreshState(s, new Date()).gate.kind === 'refresh');
+  // Decided once, when the route opens (audit PLY-01): a gate that turns while the learner plays never throws the checkpoint away.
+  const [refreshFirst] = useState(() => gateBeforeStep(useAppStore.getState(), stepIndex, new Date(), 'checkpoint'));
 
   const onFinish = useCallback(
     async (summary: SessionSummary) => {
       if (!lesson) return;
       const now = new Date();
-      let outcome: SessionOutcome | undefined;
-      try {
-        outcome = testOut
-          ? await useAppStore.getState().recordTestOutResult({ kind: 'checkpoint', unitId: unit!.id, result: summary, now })
-          : await useAppStore.getState().recordCheckpointResult({ unitId: unit!.id, stepIndex, result: summary, now });
-      } catch (e) {
-        console.warn('[checkpoint] could not persist the result', e);
-      }
-      useLastResult.getState().set({
-        lessonId: lesson.id,
-        summary,
-        stepIndex,
-        outcome,
-        ...(testOut
-          ? {
-              testOut: {
-                kind: 'checkpoint' as const,
-                unitId: unit!.id,
-                passed: outcome?.testOut?.passed ?? (summary.checkpoint?.passed ?? passesCheckpoint(summary.accuracy)),
-                completedLessons: outcome?.testOut?.completedLessons ?? 0,
-              },
-            }
-          : {}),
-      });
+      // A failed save is said on Lesson Complete, with a retry (PLY-10).
+      await recordAndHandOff(
+        (): Promise<SessionOutcome> =>
+          testOut
+            ? useAppStore.getState().recordTestOutResult({ kind: 'checkpoint', unitId: unit!.id, result: summary, now })
+            : useAppStore.getState().recordCheckpointResult({ unitId: unit!.id, stepIndex, result: summary, now }),
+        (outcome) => ({
+          lessonId: lesson.id,
+          summary,
+          stepIndex,
+          outcome,
+          ...(testOut
+            ? {
+                testOut: {
+                  kind: 'checkpoint' as const,
+                  unitId: unit!.id,
+                  passed: outcome?.testOut?.passed ?? (summary.checkpoint?.passed ?? passesCheckpoint(summary.accuracy)),
+                  completedLessons: outcome?.testOut?.completedLessons ?? 0,
+                },
+              }
+            : {}),
+        }),
+        'checkpoint',
+      );
       router.replace('/lesson-complete');
     },
     [lesson, unit, stepIndex, testOut],

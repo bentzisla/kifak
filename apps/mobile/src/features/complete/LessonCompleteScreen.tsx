@@ -57,7 +57,7 @@ export default function LessonCompleteScreen() {
   // The XP number counts up from 0 and a burst of stars flies out of its badge, once, when the session went well (not on a
   // failed checkpoint, unit test or test-out). The success haptic fires with them.
   const checkpointResult = last && isCheckpointLessonId(last.lessonId) ? (last.outcome?.checkpoint ?? last.summary.checkpoint) : undefined;
-  const celebrate = last !== undefined && !(last.testOut && !last.testOut.passed) && !(checkpointResult && !checkpointResult.passed);
+  const celebrate = last !== undefined && !last.saveFailed && !(last.testOut && !last.testOut.passed) && !(checkpointResult && !checkpointResult.passed);
   const shownXp = useCountUp(last ? (last.outcome?.xp ?? last.summary.xp) : 0);
   const [xpBox, setXpBox] = useState<LayoutRectangle | null>(null);
   useEffect(() => {
@@ -73,6 +73,8 @@ export default function LessonCompleteScreen() {
   }, [lessonId, gender]);
 
   const [armed, setArmed] = useState(false);
+  /** "Try again" of a failed save is running (PLY-10). */
+  const [retrying, setRetrying] = useState(false);
   const fade = useRef(new Animated.Value(0.4)).current;
   useEffect(() => {
     const t = setTimeout(() => {
@@ -270,6 +272,50 @@ export default function LessonCompleteScreen() {
       </Animated.View>
     </Screen>
   );
+
+  // Saving the result failed and nothing of it was saved (audit PLY-10): no success, no XP; say so and offer to try
+  // again (the session is still in memory). A retry that works shows the normal screen.
+  if (last.saveFailed) {
+    const retry = last.saveFailed.retry;
+    return layout(
+      <View style={{ alignItems: 'center', gap: theme.space.s5 }} testID="complete-save-failed">
+        <Star8 size={128}>
+          <Icon name="info" size={56} color="onPrimarySoft" strokeWidth={3} />
+        </Star8>
+        <AppText variant="heDisplay" style={{ textAlign: 'center' }} accessibilityRole="header">
+          {isReview ? 'לא הצלחנו לשמור את החזרה' : 'לא הצלחנו לשמור את השיעור'}
+        </AppText>
+        <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} accessibilityLiveRegion="polite">
+          {'התשובות עדיין כאן. {נסה|נסי} לשמור שוב. {אם תצא|אם תצאי} בלי לשמור, הן לא ייספרו בהתקדמות.'}
+        </AppText>
+      </View>,
+      <View style={{ gap: theme.space.s2 }}>
+        <Button
+          testID="complete-save-retry"
+          title="לנסות שוב"
+          loading={retrying}
+          onPress={() => {
+            if (retrying) return;
+            setRetrying(true);
+            void retry().finally(() => setRetrying(false));
+          }}
+          fullWidth
+        />
+        <Button
+          testID="complete-continue"
+          title="יציאה בלי לשמור"
+          variant="ghost"
+          disabled={!armed || retrying}
+          onPress={() => {
+            if (!armed) return;
+            router.replace(completeDestination({ isReview, reviewOrigin, offerSave: false }));
+          }}
+          fullWidth
+        />
+      </View>,
+      { gap: theme.space.s7, centered: true },
+    );
+  }
 
   // A test-out that passed (ADR 0008 §6): the unit's remaining lessons are marked completed.
   if (testOut?.passed) {
