@@ -866,7 +866,13 @@ check('an alsoAccept is held to the same rule', hasErr(sayLineAt({ alsoAccept: [
 check('a taught alsoAccept passes', sayLineAt({ alsoAccept: [SALAM] }).code === 0);
 check('an alsoAccept without heTranslit is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'السلام' }] }), /missing heTranslit/));
 check('MSA in an alsoAccept is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'ماذا', heTranslit: 'מַאדַא' }] }), /MSA blocklist hit: "ماذا"/));
-check('alsoAccept on a speak line is an error', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })), /alsoAccept is only for a userTask "say" line/));
+check('alsoAccept on a speak line is an error', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })), /alsoAccept is only for a userTask "say" or "tile_build" line/));
+const tileLine = (alsoAccept) => mutated((edit) => edit(L2, (d) => {
+  Object.assign(d.exercises[DLG_AT].lines[1], { speaker: 'user', userTask: 'tile_build', text: { ar: 'السلام عليكم', heTranslit: 'אסלאמ עליכם' }, alsoAccept });
+}));
+const tileAltErr = (r) => r.json.errors.filter((e) => /must reorder the line's own words/.test(e.message));
+check('a tile_build line may accept another order of its own words', tileAltErr(tileLine([{ ar: 'عليكم السلام', heTranslit: 'עליכם אסלאמ' }])).length === 0);
+check('a tile_build line alsoAccept with another word is an error', tileAltErr(tileLine([{ ar: 'عليكم مرحبا', heTranslit: 'עליכם מרחבא' }])).length === 1);
 check('a say task on a character line is an error', hasErr(sayLineAt({ speaker: 'sara' }), /only for a learner line/));
 const lineGenderWarn = (r) => r.json.warnings.filter((w) => /line has byGender but hintHe has no \{m\|f\} markup/.test(w.message));
 check('byGender text without {m|f} in hintHe warns (exit 0)', lineGenderWarn(sayLineAt({ text: genderedTarget })).length === 1 && sayLineAt({ text: genderedTarget }).code === 0);

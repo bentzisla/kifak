@@ -485,11 +485,13 @@ function validateDialogueLine(ctx, file, line, where) {
     report.error(file, `${where}.hintHe`, 'a learner turn (speaker: user) needs a non-empty hintHe: what to say, in Hebrew meaning (docs/05 §2)');
   }
   if (line.userTask === 'say') validateSayLine(ctx, file, line, where);
-  else if (line.alsoAccept !== undefined) report.error(file, `${where}.alsoAccept`, 'alsoAccept is only for a userTask "say" line (ADR 0021 §1)');
+  else if (line.userTask === 'tile_build' && line.alsoAccept !== undefined) validateTileLineAlternatives(report, file, line, where);
+  else if (line.alsoAccept !== undefined) report.error(file, `${where}.alsoAccept`, 'alsoAccept is only for a userTask "say" or "tile_build" line (ADR 0021 §1)');
   if (line.userTask === 'tile_build' && line.distractors !== undefined && !Array.isArray(line.distractors)) {
     report.error(file, `${where}.distractors`, 'distractors must be an array');
   } else if (line.userTask === 'tile_build') {
-    checkTileDistractors(report, file, where, normalizeArabic, arTextWords(line.text), line.distractors);
+    const alternatives = Array.isArray(line.alsoAccept) ? line.alsoAccept.filter(isObj) : [];
+    checkTileDistractors(report, file, where, normalizeArabic, [line.text, ...alternatives].flatMap(arTextWords), line.distractors);
   }
 }
 
@@ -514,6 +516,20 @@ function checkSelectAnswerIsLine(report, file, line, where) {
   if (differs) {
     report.error(file, `${where}.options[${line.answer}]`, `the right option "${arForGender(right, differs)}" is not the line's text "${arForGender(line.text, differs)}" (${differs} learner): the transcript and the clip show text, so make them the same`);
   }
+}
+
+/**
+ * A dialogue `tile_build` line's `alsoAccept`: other orders of the line's own tiles (the bank holds only `text`'s words and
+ * the distractors), so each entry must use exactly `text`'s words.
+ */
+function validateTileLineAlternatives(report, file, line, where) {
+  if (!Array.isArray(line.alsoAccept)) return report.error(file, `${where}.alsoAccept`, 'alsoAccept must be an array of ArText');
+  const key = (t) => arTextWords(t).map(normalizeArabic).sort().join(' ');
+  const own = isObj(line.text) ? key(line.text) : '';
+  line.alsoAccept.forEach((t, i) => {
+    if (!isObj(t) || !isStr(t.ar)) return report.error(file, `${where}.alsoAccept[${i}]`, 'alsoAccept entries must be ArText');
+    if (key(t) !== own) report.error(file, `${where}.alsoAccept[${i}]`, `a tile_build line's alsoAccept must reorder the line's own words (the bank has no others): "${t.ar}"`);
+  });
 }
 
 /**

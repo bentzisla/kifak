@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { AppText, fonts, inlineArabicFontSize, lineHeightWithInlineArabic, space, type, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
+import { tipLines } from './tipLines';
 import { GlossWord } from './WordGloss';
 
 /** Right-to-left mark: forces the paragraph direction to RTL even when the line starts with Arabic. */
@@ -20,11 +21,6 @@ export function markArabic(s: string): string {
     .join('');
 }
 
-/** Hand-written lines stay as they are; a long one-paragraph body is split into one sentence per line. */
-export function tipLines(text: string): string[] {
-  const lines = text.includes('\n') ? text.split('\n') : text.split(/(?<=[.?!])\s+(?=\S)/);
-  return lines.map((l) => l.trim()).filter(Boolean);
-}
 
 /**
  * Tip body text: one line per sentence; a line starting with "- " is a list item (bullet on the right edge).
