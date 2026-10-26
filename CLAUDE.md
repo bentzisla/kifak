@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 pnpm install                 # pnpm workspace: packages/*, tools/*, apps/*, backend/*
-pnpm check                   # everything CI runs (validate, build-content, typecheck, test) through Turborepo: a package whose inputs did not change replays its last result (turbo.json; `pnpm check:force` reruns all; see "owner's PC" below)
+pnpm check                   # everything CI runs (validate, build-content, typecheck, test) through Turborepo: a package whose inputs did not change replays its last result (turbo.json; `pnpm check:force` reruns all)
 pnpm validate-content        # content rules (exit 0 ok, 1 errors); add --json via node tools/validate-content/index.mjs content --json
 node tools/doc-lint/index.mjs   # docs: links, backticked repo paths, pnpm scripts exist (also in pnpm test)
 pnpm build-content           # YAML -> generated/content/course.json (Zod-validated; core tests and the app read it)
@@ -27,7 +27,7 @@ pnpm --filter @app/api test                          # Worker tests (vitest-pool
 APP_BUNDLE=section1 pnpm build-content               # release builds with a backend: bundle only Sections 0-1 (default: full)
 node --test tools/tts-eleven                         # ElevenLabs text rules (also run by `pnpm test`); see tools/tts-eleven/README.md
 ```
-**The owner's PC:** pnpm 10.34 cannot switch to the pinned 10.28.0, so every `pnpm` call fails with "Failed to switch pnpm". Set `npm_config_manage_package_manager_versions=false`: then `pnpm validate-content`, `pnpm -r …` and `pnpm --filter …` run, but the root scripts that call pnpm again (`check`, `build-content`, `typecheck`, `test`, `importance`) still fail. Try `npx turbo run validate build typecheck test` from the root first (turbo calls each package's script once); otherwise run their parts directly: `pnpm validate-content`; `cd tools/build-packs && npx tsx src/index.ts ../../content ../../generated/content ../../generated/packs`; `pnpm -r --if-present typecheck`; `pnpm -r --if-present test` (or `npx vitest run` inside a package).
+**The owner's PC:** pnpm 10.34 there cannot switch to the pinned 10.28.0, so `.npmrc` sets `manage-package-manager-versions=false` (CI pins pnpm through `packageManager` anyway); with it every root script, `pnpm check` included, runs as is (checked 2026-10-26).
 After changing `expo.extra` in app.json, export with `npx expo export --clear …`: Metro's cache in the OS temp directory is shared by every worktree and embeds the old values.
 Add Expo packages with `npx expo install <pkg>` (set `EXPO_OFFLINE=1` if the Expo API is unreachable). The workspace uses `node-linker=hoisted` (.npmrc) for React Native.
 The §3 rules in `docs/05-content-schema.md` are errors, except the ones listed there as warnings (exit 0): the token-composition check, the transliterator comparison (`tools/translit`), the read/listen-select fragment warning, a non-story lesson with no `listen_*` exercise, `match_pairs` size, missing `importance`, missing `heExamples`, an unlisted lesson file, a lesson without `titleHe` (an error from u25 on), a unit `newItem` that no lesson introduces, the per-level count of late words (ADR 0022), and a missing blocklist or units directory. `tools/validate-content/index.mjs` is the authority.
