@@ -1,16 +1,18 @@
-# Azure TTS audio (pre-generated, bundled, offline)
+# Clip manifest and the frozen Azure clips
 
-**Not all clips are Azure's.** Since [ADR 0015](../../docs/adr/0015-elevenlabs-audio.md) the course moves to ElevenLabs unit by unit. ElevenLabs clips (`tools/tts-eleven`, see `docs/plans/2026-10-elevenlabs-tts.md`) are copied over the Azure mp3 of the same key, so some files in `apps/mobile/assets/audio/tts/` are not Azure audio: those listed in `tools/tts-eleven/applied/*.json`. Nothing in the file marks them; `generate.mjs` reads the applied lists (`eleven-only.mjs`):
+**No new Azure clip, ever** ([ADR 0015](../../docs/adr/0015-elevenlabs-audio.md) §5b, Ben 2026-10-23: "There's no Azure anymore"). Every new or changed clip key, in any unit, gets an ElevenLabs take Ben hears and picks (`tools/tts-eleven/README.md`: `lines.mjs` -> `pilot.mjs` -> `page.mjs` -> `apply.mjs`). This folder keeps:
 
-- **u25 and later are ElevenLabs only** (Section 4 on, Ben 2026-10-20): a manifest row with any source in such a unit (a lesson, checkpoint or grammar tip, or a lexicon item whose `introducedIn` is there; a key shared with an earlier unit too) is never made with Azure, not even as a first clip. The run counts these rows as waiting for ElevenLabs (`--verbose` lists the keys); until a take is applied the line is silent, and `node --test tools/tts-eleven` fails.
-- Elsewhere Azure stays the fallback and the first clip of every new line.
-- `--revoice-*` skips every key in an applied list, `--prune` never deletes one, and an applied key whose mp3 is missing is reported (restore it with `git checkout`), not refilled with Azure.
-- The run lists the keys of ElevenLabs units (a whole-unit `eleven-uNN.json` list, or u25+) that are in no applied list: the lines still waiting for a take or a listen.
+- the **manifest** (`walk.mjs`, `manifest.mjs`): every playable utterance and its clip key, shared with the app and `tools/tts-eleven/lines.mjs`;
+- the **legacy list** `azure-legacy.json`: the keys of the Azure clips that still exist (frozen 2026-10-26). It may only shrink. `tools/tts-eleven/apply.mjs` removes a key an ElevenLabs take replaces; `node tools/tts-azure/legacy.mjs --shrink` drops keys that left the manifest (run it after a content edit re-keys a legacy line); `generate.mjs --prune` drops the keys it deletes;
+- **the gate** `tools/tts-eleven/azure-legacy.test.mjs` (in `node --test tools/tts-eleven`, run by the phone build before Gradle): it fails while a manifest key is neither in an applied list nor legacy (a new or changed line: silent until Ben picks a take), while a legacy key is applied, gone from the manifest or has no mp3, and when the list has a key `origin/main`'s list does not. `node tools/tts-azure/legacy.mjs` prints the same gaps;
+- `generate.mjs`, which since §5b **makes nothing without `--allow-azure`**: a plain run reports what waits for ElevenLabs and, with `--prune`, deletes orphan mp3s (never an applied key). `--allow-azure` is only for restoring a lost legacy file; a key it makes outside the legacy list still fails the gate.
 
-An edit of a line's `heTranslit` or voice still makes a new key: before u25 it gets an Azure clip and lands on that list; from u25 on it is silent until it gets a take.
+ElevenLabs clips are copied over the mp3 of the same key, so nothing in the file marks them; `tools/tts-eleven/applied/*.json` lists them (`eleven-only.mjs` reads the lists). From u25 on no row was ever Azure (§5a). `--revoice-*` (with `--allow-azure`) skips every applied key, and an applied key whose mp3 is missing is reported (restore it with `git checkout`), never refilled with Azure.
 
-All other Arabic audio is synthesized once with Azure neural TTS (`ar-JO-TaimNeural` male, `ar-LB-LaylaNeural` female) from the
-dialect respelling of `heTranslit`, committed as mp3s, and bundled in the app. The Jordanian voice reads ج as a hard g
+## How the legacy Azure clips were made
+
+The legacy clips were synthesized with Azure neural TTS (`ar-JO-TaimNeural` male, `ar-LB-LaylaNeural` female) from the
+dialect respelling of `heTranslit`, committed as mp3s, and bundled in the app (kept here for an `--allow-azure` restore). The Jordanian voice reads ج as a hard g
 and its phoneme set cannot say j, so a male clip containing ج is spoken whole by `ar-LB-RamiNeural`. The female voice is Lebanese throughout: a native listener found `ar-JO-SanaNeural` close to MSA.
 A clip is always one voice element: a voice element per word makes Azure read a sentence as a word list, with a
 1.1 s pause after every word. The pause between two sentences of one clip is set to 400 ms (Azure's default is
@@ -20,15 +22,16 @@ voice reads Arabic as Modern Standard Arabic and is never used. The Azure key li
 
 On the PC, after content changes:
 
-1. `git pull`
-2. `pnpm build-content`
-3. `pnpm tts:manifest`   (no key needed; lists every utterance -> `manifest.json`)
-4. `pnpm tts:generate`   (needs the key only when a clip is to be made; makes only the missing mp3s outside the ElevenLabs-only units, ~15 requests/min; add `-- --prune` to delete stale ones; `-- --revoice-jiim` rebuilds every clip that contains ج, `-- --revoice-pauses` every clip of two or more sentences; none of these touch an applied key)
-5. commit `apps/mobile/assets/audio/tts/*.mp3` (+ `manifest.json`); the app's clip map is regenerated by `pnpm build-content`
+1. `pnpm build-content`
+2. `pnpm tts:manifest`   (no key needed; lists every utterance -> `manifest.json`)
+3. `node tools/tts-azure/legacy.mjs`   (the keys that need an ElevenLabs take; `--shrink` if it reports legacy keys gone from the manifest)
+4. the ElevenLabs flow in `tools/tts-eleven/README.md` for those keys, then `apply.mjs` (it also shrinks the legacy list)
+5. `pnpm tts:generate -- --prune` when content edits left orphan mp3s (makes no Azure clip)
+6. commit `apps/mobile/assets/audio/tts/*.mp3`, `manifest.json`, the applied list and `azure-legacy.json`; the app's clip map is regenerated by `pnpm build-content`
 
 Notes: the key = first 16 hex of FNV-1a-64 over `voice|ttsText` (`packages/core/src/tts/ttsKey.ts`, shared with the app). From u27 (`characterVoices` units, ADR 0015 §1a) a character's or story narrator's line has `voice` = `char:<id>` and its row also `speaker` and `gender`; Azure never makes those rows (they are u25+).
 Changing `phoneticArabicFromTranslit` (or any `heTranslit`) changes `ttsText` → new keys; old mp3s become orphans until
-you re-run steps 3–4 with `-- --prune`. Until the new mp3 exists the app stays silent for that line.
+you run `pnpm tts:generate -- --prune`. Until an ElevenLabs take is applied the app stays silent for that line and the gate fails.
 `manifest.mjs` needs Node >= 22.6 (runs the shared TypeScript via `--experimental-strip-types`); `generate.mjs` needs Node >= 18.
 The app's clip map (`generated/content/app-tts-assets.ts`, re-exported by `apps/mobile/src/features/audio/ttsAssets.ts`) is generated by `pnpm build-content` from the mp3s present and the `APP_BUNDLE` scope; these scripts no longer write it. `samples.mjs` is the separate voice audition.
 `walk.mjs` is the one walk over the compiled course that decides which utterances are playable and in whose voice (dialogue ج voices, stories, character voices through core `lineVoices`); `manifest.mjs` (`buildManifest`) and `tools/tts-eleven/lines.mjs` both use it, so they cannot disagree on a clip key. `eleven-only.mjs` holds the threshold (`ELEVEN_ONLY_FROM_UNIT`), the unit of a source and what a run may synthesize or prune; its tests are in `tools/tts-eleven/eleven-only.test.mjs`. `generate.mjs` also needs `generated/content/course.json`; `--limit N` needs a positive whole number.
