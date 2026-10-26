@@ -1,0 +1,46 @@
+[
+ {
+  "key": "drill-t1a",
+  "text": "بدّي أشرب أهوِه.",
+  "takes": 3
+ },
+ {
+  "key": "drill-t1b",
+  "text": "بدّك تشرب أهوِه؟",
+  "takes": 3
+ },
+ {
+  "key": "drill-t2a",
+  "text": "بَشتغِل اليوم.",
+  "takes": 3
+ },
+ {
+  "key": "drill-t2b",
+  "text": "ما بَشتغِل اليوم.",
+  "takes": 3
+ },
+ {
+  "key": "drill-t3a",
+  "text": "رُحت على السّوء.",
+  "takes": 3
+ },
+ {
+  "key": "drill-t4a",
+  "text": "إنتِه تعبان؟",
+  "takes": 3
+ },
+ {
+  "key": "drill-t4b",
+  "text": "إنتِ تعبانِه؟",
+  "takes": 3
+ },
+ {
+  "key": "drill-t4d",
+  "text": "هِيِّه تعبانِه.",
+  "takes": 3
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "takes": 3
+ }
+]
