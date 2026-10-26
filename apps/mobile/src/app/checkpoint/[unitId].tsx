@@ -3,7 +3,7 @@ import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { getUnit, sectionRefreshState, useAppStore, type SessionOutcome } from '@/data';
+import { gateBeforeStep, getUnit, useAppStore, type SessionOutcome } from '@/data';
 import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Screen, useTheme } from '@/ui';
@@ -24,7 +24,8 @@ export default function CheckpointRoute() {
   const unit = unitId ? getUnit(String(unitId)) : undefined;
   const lesson = useMemo(() => (unit ? checkpointLesson(unit) : undefined), [unit]);
   const stepIndex = steps.findIndex((s) => s.kind === 'checkpoint' && s.unitId === unit?.id);
-  const refreshFirst = useAppStore((s) => stepIndex === s.path.nextIndex && sectionRefreshState(s, new Date()).gate.kind === 'refresh');
+  // Decided once, when the route opens (audit PLY-01): a gate that turns while the learner plays never throws the checkpoint away.
+  const [refreshFirst] = useState(() => gateBeforeStep(useAppStore.getState(), stepIndex, new Date(), 'checkpoint'));
 
   const onFinish = useCallback(
     async (summary: SessionSummary) => {

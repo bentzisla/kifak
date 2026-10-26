@@ -1,6 +1,6 @@
 import { lexicon } from '../content';
 import { plannedSections } from '../levelSections';
-import { loadClientStats, syncNow as runSync, SyncTransportError, type SyncReport, type SyncTransport } from '../sync';
+import { countUnseenRejected, loadClientStats, syncNow as runSync, SyncTransportError, type SyncReport, type SyncTransport } from '../sync';
 import { flushReports, setReportUser } from '../reports/runtime';
 import { getRepo } from '../stores';
 import { today } from './helpers';
@@ -65,6 +65,8 @@ type Running = Promise<SyncReport | undefined>;
 
 const runtime = {
   transport: null as SyncTransport | null,
+  /** The app's version, for the engine's kept unreadable events (set with the transport). */
+  appVersion: undefined as string | undefined,
   user: null as string | null,
   generation: 0,
   /** Rejects the in-flight requests of every running sync when the generation changes. */
@@ -88,6 +90,7 @@ export function resetSyncRuntime(): void {
   if (runtime.retryTimer !== undefined) clearTimeout(runtime.retryTimer);
   Object.assign(runtime, {
     transport: null,
+    appVersion: undefined,
     user: null,
     generation: 0,
     running: null,
@@ -102,9 +105,13 @@ export function resetSyncRuntime(): void {
   runtime.cancelers.clear();
 }
 
-/** The app's HTTP client for POST /v1/sync, or null to remove it. Injected so `src/data` never imports features/account. */
-export function setSyncTransport(transport: SyncTransport | null): void {
+/**
+ * The app's HTTP client for POST /v1/sync, or null to remove it. Injected so `src/data` never imports features/account.
+ * `appVersion` (`expo.version`): pulled events this version cannot read are read again by the next one (engine `appVersion`).
+ */
+export function setSyncTransport(transport: SyncTransport | null, opts: { appVersion?: string } = {}): void {
   runtime.transport = transport;
+  if (opts.appVersion !== undefined) runtime.appVersion = opts.appVersion;
   if (transport === null && runtime.user !== null) void cancelAndSettle().then(() => store().set({ syncStatus: 'off' }));
 }
 
@@ -224,20 +231,30 @@ async function syncOnce(): Promise<SyncReport | undefined> {
   try {
     set({ syncStatus: 'syncing' });
     const clientStats = await loadClientStats(repo, get().steps, today(now), plannedSections());
-    const report = await runSync({ repo, transport: wire.transport, now, lexicon, clientStats });
+    const report = await runSync({
+      repo,
+      transport: wire.transport,
+      now,
+      lexicon,
+      clientStats,
+      ...(runtime.appVersion !== undefined ? { appVersion: runtime.appVersion } : {}),
+    });
     if (!stillOurs()) return report; // signed out, or another account: whatever happened is not for this store's numbers
     if (report.status === 'upgrade_required') runtime.tooOld = true;
     if (report.status === 'rate_limited') scheduleRetry(report.retryAfterMs);
     else clearRateLimit(); // anything else ends the pause (an answer of any kind means the server took a request)
-    const [state, unsynced] = await Promise.all([
+    const [state, unsynced, rejected] = await Promise.all([
       repo.getSyncState(),
       report.complete ? Promise.resolve(0) : repo.listEvents({ unsyncedOnly: true }).then((e) => e.length),
+      // Refused events are not "sent": the account screen says how many (audit DATA-04).
+      report.rejected > 0 ? countUnseenRejected(repo) : Promise.resolve(get().rejectedCount),
     ]);
     if (!stillOurs()) return report;
     set({
       syncStatus: statusOf(report),
       lastSyncAt: state.lastSyncAt,
       unsyncedCount: unsynced,
+      rejectedCount: rejected,
       ...(report.stats ? { lastSyncStats: report.stats } : {}),
     });
     if (report.changed) await reloadAfterSync(repo, store(), now, stillOurs);
@@ -262,7 +279,8 @@ export function syncNow(reason: SyncReason): Running {
   if (!canSync()) return Promise.resolve(undefined);
   // The server just said "not yet" (429): only the scheduled continuation and a learner's own request go through; the
   // rest would be refused again, and the continuation already covers what they wanted to send.
-  if (reason !== 'retry' && reason !== 'manual' && Date.now() < runtime.blockedUntil) return Promise.resolve(undefined);
+  // A sign-out that is about to remove the store is the learner's own request too (`flushUnsynced` paces it itself).
+  if (reason !== 'retry' && reason !== 'manual' && reason !== 'sign-out' && Date.now() < runtime.blockedUntil) return Promise.resolve(undefined);
   if (reason === 'foreground') {
     const at = Date.now();
     if (runtime.lastForegroundAt !== undefined && at - runtime.lastForegroundAt < FOREGROUND_MIN_GAP_MS) return Promise.resolve(undefined);
@@ -291,6 +309,33 @@ export function scheduleSync(): void {
     runtime.debounce = undefined;
     void syncNow('session');
   }, SESSION_SYNC_DEBOUNCE_MS);
+}
+
+const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Sends everything that is unsynced before the store goes away ("sign out and remove", audit DATA-02): syncs until the
+ * server has it all, the deadline passes, or a sync cannot get further (offline, an error, nobody to sync as). A 429
+ * waits out its `Retry-After` when that ends before the deadline; a backlog over one call's `maxRounds` takes another
+ * call. Resolves with the number of events that are still unsynced (also stored as `unsyncedCount`): 0 means the
+ * account has everything. Rejects only when the store cannot be read (the caller then treats it as not sent).
+ */
+export async function flushUnsynced(deadlineMs: number): Promise<number> {
+  const end = Date.now() + deadlineMs;
+  while (canSync() && Date.now() < end) {
+    const report = await syncNow('sign-out');
+    if (report === undefined || report.complete) break;
+    if (report.status === 'rate_limited') {
+      const wait = Math.max(RATE_LIMIT_MIN_WAIT_MS, report.retryAfterMs ?? RATE_LIMIT_DEFAULT_WAIT_MS);
+      if (Date.now() + wait >= end) break;
+      await pause(wait);
+      continue;
+    }
+    if (report.status !== 'ok') break; // offline, an error, unauthorized: another try now would end the same
+  }
+  const left = (await getRepo().listEvents({ unsyncedOnly: true })).length;
+  store().set({ unsyncedCount: left });
+  return left;
 }
 
 /** Resolves when no sync is running or queued (for tests, and callers that must not race one). Never rejects. */

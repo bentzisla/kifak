@@ -32,7 +32,7 @@ import { outcomeOf, type SessionOutcome } from './outcome';
 import { catchUpGateState } from './catchUp';
 import { sectionRefreshState } from './refresh';
 import { reviewStepState } from './reviewStep';
-import { syncingAs } from './syncRuntime';
+import { startSyncing, stopSyncing, syncingAs } from './syncRuntime';
 import type { AppState } from './types';
 
 export type RecordCheckpointInput = {
@@ -261,51 +261,63 @@ export const createProgressSlice: StateCreator<AppState, [], [], ProgressSlice> 
 
   async resetProgress() {
     const r = getRepo();
-    await r.resetAll();
-    // The learner's own recordings go with the progress (ADR 0016 §4).
-    await clearVoiceRecordings(activeStoreId());
-    // `resetAll` also forgot who owns the store. A learner who is signed in stays the owner (the progress is in their
-    // account and comes back with the next sync); a guest store, or one whose session expired, is a guest store again.
+    // A sync on the wire now would answer for the log that is about to go: its cursor in the emptied store would skip
+    // the account's whole history for good (audit DATA-01). So syncing stops first (what is in flight is dropped) and
+    // starts again, from no cursor, once the store is empty.
     const owner = syncingAs();
-    if (owner !== null) await setAccountOwner(r, owner);
-    resetContentSync();
-    set({
-      accountOwner: owner,
-      lastSyncAt: null,
-      lastSyncStats: undefined,
-      unsyncedCount: 0,
-      removedUnits: [],
-      downloadOnCellular: false,
-      contentKeep: {},
-      prefs: { ...defaultPrefs },
-      steps: buildPath(defaultPrefs.includeSection0),
-      path: { nextIndex: 0 },
-      streak: emptyStreak,
-      todayXp: 0,
-      goalXp: dailyGoalXp(defaultPrefs.dailyGoalMinutes),
-      totalXp: 0,
-      recentXpDays: Array.from({ length: PACE_LOOKBACK_DAYS }, () => 0),
-      xpHistory: {},
-      dueCount: 0,
-      reviewPressure: 0,
-      learnedCount: 0,
-      cardStability: {},
-      cards: {},
-      challengeState: emptyChallengeState(),
-      latencyHistory: [],
-      recentLessonRuns: [],
-      reviewLesson: undefined,
-      reviewIsExtra: false,
-      reviewOrigin: { kind: 'practice' },
-      lessonProgress: {},
-      sectionRefreshes: {},
-      mistakes: [],
-      confusionPairs: [],
-      introduced: new Set<string>(),
-      remedyShown: [],
-      remedyRequests: [],
-      cardFeedback: [],
-    });
-    publishStatus();
+    if (owner !== null) await stopSyncing();
+    try {
+      await r.resetAll();
+      // The learner's own recordings go with the progress (ADR 0016 §4).
+      await clearVoiceRecordings(activeStoreId());
+      // `resetAll` also forgot who owns the store. A learner who is signed in stays the owner (the progress is in their
+      // account and comes back with the next sync); a guest store, or one whose session expired, is a guest store again.
+      if (owner !== null) await setAccountOwner(r, owner);
+      resetContentSync();
+      set({
+        accountOwner: owner,
+        lastSyncAt: null,
+        lastSyncStats: undefined,
+        unsyncedCount: 0,
+        rejectedCount: 0,
+        removedUnits: [],
+        downloadOnCellular: false,
+        contentKeep: {},
+        prefs: { ...defaultPrefs },
+        steps: buildPath(defaultPrefs.includeSection0),
+        path: { nextIndex: 0 },
+        streak: emptyStreak,
+        todayXp: 0,
+        goalXp: dailyGoalXp(defaultPrefs.dailyGoalMinutes),
+        totalXp: 0,
+        recentXpDays: Array.from({ length: PACE_LOOKBACK_DAYS }, () => 0),
+        xpHistory: {},
+        dueCount: 0,
+        reviewPressure: 0,
+        learnedCount: 0,
+        cardStability: {},
+        cards: {},
+        challengeState: emptyChallengeState(),
+        latencyHistory: [],
+        recentLessonRuns: [],
+        reviewLesson: undefined,
+        reviewIsExtra: false,
+        reviewOrigin: { kind: 'practice' },
+        lessonProgress: {},
+        sectionRefreshes: {},
+        mistakes: [],
+        confusionPairs: [],
+        introduced: new Set<string>(),
+        remedyShown: [],
+        remedyRequests: [],
+        cardFeedback: [],
+      });
+      publishStatus();
+    } finally {
+      if (owner !== null && syncingAs() === null) {
+        startSyncing(owner);
+        void get().syncNow('manual');
+      }
+    }
   },
 });

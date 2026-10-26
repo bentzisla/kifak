@@ -71,9 +71,7 @@ const { useAccountStore, api } = createAccount({
   // What an account change means for the learner's progress on this device lives in the data layer (src/data).
   data: {
     attach: (userId, { newSession }) => useAppStore.getState().attachAccount(userId, { newSession }),
-    flush: async () => {
-      await useAppStore.getState().syncNow('sign-out');
-    },
+    flush: (deadlineMs) => useAppStore.getState().flushUnsynced(deadlineMs),
     detach: (opts) => useAppStore.getState().detachAccount(opts),
     deleted: (opts) => useAppStore.getState().accountDeleted(opts),
     expired: () => useAppStore.getState().suspendSync(),

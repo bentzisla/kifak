@@ -59,6 +59,10 @@ export const copy = {
     upgrade: 'כדי להמשיך לסנכרן צריך לעדכן את האפליקציה.',
     pendingOne: 'פעילות אחת ממתינה לסנכרון', // account.sync.pending.one
     pendingMany: (n: number) => `${n} פעילויות ממתינות לסנכרון`, // account.sync.pending.other
+    /** Events the server refused for good (audit DATA-04): they count on this device only. */
+    rejected: (n: number) =>
+      `${n === 1 ? 'פעילות אחת לא נשמרה בחשבון' : `${n} פעילויות לא נשמרו בחשבון`}: השרת לא קיבל אותן (למשל יותר מדי פעילויות ביום אחד). במכשיר הזה הן נשמרו, אבל במכשירים אחרים הן לא יופיעו.`,
+    rejectedOk: 'הבנתי',
   },
   signOut: {
     cta: 'התנתקות',
@@ -69,6 +73,9 @@ export const copy = {
     removeTitle: 'להסיר את ההתקדמות מהמכשיר הזה',
     removeNote: 'המכשיר יחזור למצב התחלתי. החשבון נשאר כמו שהוא.',
     unsynced: 'יש התקדמות שעוד לא נשמרה בחשבון. {אם תסיר|אם תסירי} אותה עכשיו, היא תאבד.',
+    /** "Remove" was refused because not everything reached the account (audit DATA-02); `n` null: not known how much. */
+    notSent: (n: number | null) =>
+      `${n === null ? 'לא הצלחנו לשלוח לחשבון את כל ההתקדמות' : n === 1 ? 'פעילות אחת עוד לא הגיעה לחשבון' : `${n} פעילויות עוד לא הגיעו לחשבון`}, ולכן לא הסרנו כלום מהמכשיר. {בדוק|בדקי} את החיבור {ונסה|ונסי} שוב, או {השאר|השאירי} את ההתקדמות במכשיר.`,
     confirm: 'התנתקות',
     removeConfirm: 'הסרה והתנתקות',
     cancel: 'ביטול',
