@@ -314,6 +314,8 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
   const user = useAccountStore((s) => s.user);
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
+  /** "Remove" was refused: not everything reached the account (the modal stays open and says so). */
+  const [notSent, setNotSent] = useState<{ unsent: number | null } | null>(null);
   const mounted = useRef(true);
   useEffect(
     () => () => {
@@ -330,19 +332,35 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
   // The warning of "remove from this device" is only true when something has not reached the account yet.
   useEffect(() => {
     if (confirming) void useAppStore.getState().refreshUnsynced();
+    else setNotSent(null);
   }, [confirming]);
 
   const confirmSignOut = async (removeLocal: boolean) => {
     setBusy(true);
+    setNotSent(null);
+    let result;
     try {
       // The progress stays on this device and the learner carries on as a guest; with `removeLocal` what has not been
-      // sent yet is sent first, then this device's progress is removed (the account keeps it).
-      await useAccountStore.getState().signOut({ removeLocal });
-    } finally {
+      // sent yet is sent first, then this device's progress is removed (the account keeps it). When some of it could
+      // not be sent, nothing happens: the learner is still signed in and the modal says why.
+      result = await useAccountStore.getState().signOut({ removeLocal });
+    } catch (e) {
       if (mounted.current) {
         setBusy(false);
         setConfirming(false);
       }
+      throw e;
+    }
+    if (!result.ok) {
+      if (mounted.current) {
+        setBusy(false);
+        setNotSent({ unsent: result.unsent });
+      }
+      return;
+    }
+    if (mounted.current) {
+      setBusy(false);
+      setConfirming(false);
     }
     onLeave();
   };
@@ -397,7 +415,7 @@ function SignedInView({ note, onLeave }: { note: boolean; onLeave: () => void })
         </Pressable>
       </View>
 
-      <SignOutModal visible={confirming} busy={busy} unsynced={unsynced} onCancel={() => setConfirming(false)} onConfirm={(removeLocal) => void confirmSignOut(removeLocal)} />
+      <SignOutModal visible={confirming} busy={busy} unsynced={unsynced} notSent={notSent} onCancel={() => setConfirming(false)} onConfirm={(removeLocal) => void confirmSignOut(removeLocal)} />
     </Screen>
   );
 }

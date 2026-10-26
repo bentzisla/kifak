@@ -1,7 +1,8 @@
 # Unit pack template. Copy to <unitId>.pack.yaml, replace every "FILL", delete comments you do not need.
 # Full rules: delegation/unit-pack/FORMAT.md. A complete valid example: delegation/unit-pack/example-u03.pack.yaml.
-# Checked 2026-10-15: with every FILL replaced, five lessons of 12-16 exercises (from FORMAT.md section 5) and, from u09 on, a story l6,
-# this file imports (node tools/unit-pack/index.mjs import <file>) and passes node tools/validate-content/index.mjs content with 0 errors.
+# Checked 2026-10-26: with every FILL replaced, five lessons of 12-16 exercises (from FORMAT.md section 5, including the say_he_to_ar
+# minimums of section 4) and, from u09 on, a story l6, this file imports (node tools/unit-pack/index.mjs import <file>) and passes
+# node tools/validate-content/index.mjs content with 0 errors. tools/unit-pack/index.test.mjs checks that it uses only known fields.
 # A FILL left in an ar / heTranslit field fails the validator (no Hebrew letter in heTranslit), by design.
 format: unit-pack/1
 
@@ -9,6 +10,7 @@ unit:
   id: u09                       # FILL
   dir: u09-short-slug           # FILL: folder name under content/units
   section: 1                    # FILL
+  # characterVoices: true       # REQUIRED from u27 on (each character has its own voice, ADR 0015 §1a); not allowed before u25
   titleHe: FILL                 # short unit title, Hebrew
   goalHe: 'אחרי היחידה {תוכל|תוכלי} FILL.'
   canDoHe:                      # 3-5 concrete things, each with an Arabic example
@@ -90,35 +92,52 @@ lessons:
   titleHe: FILL
   type: frame
   review: []
-  exercises: []                 # FILL (from l2 on, >= 50% production exercises; type_ar / listen_type need answersTranslit unless an answer is a lexicon item's Arabic)
+  exercises:                    # FILL (from l2 on, >= 50% production exercises; type_ar / listen_type need answersTranslit unless an answer is a lexicon item's Arabic)
+  - kind: say_he_to_ar          # at least 1 in l2, at least 2 in l3-l5 (validator error); about a third on items of earlier units
+    promptHe: קפה, בבקשה          # the Hebrew meaning only, no "אמרו:" prefix
+    target: {ar: قهوة، لو سمحت, heTranslit: 'אַהְוֶה, לַו סַמַחְתּ'}   # every word taught in an earlier lesson, or by an intro_card >= 3 exercises before
+  - kind: speak_respond
+    questionAudio: {ar: شو بدّك؟ / شو بدِّك؟, heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?, byGender: {m: {ar: شو بدّك؟, heTranslit: שוּ בִּדַּכּ?}, f: {ar: شو بدِّك؟, heTranslit: שוּ בִּדִּכּ?}}, speaker: abu_samir}   # speaker: who asks (a character id, or m / f)
+    expected: [{ar: بدّي قهوة, heTranslit: בִּדִּי אַהְוֶה}]
+    promptHe: אבו סמיר שואל מה {אתה רוצה|את רוצה}. ענו.
 
 - id: l3
   titleHe: FILL
   type: listening
   review: []
-  exercises: []                 # FILL
+  exercises: []                 # FILL (>= 2 say_he_to_ar; from l3 a dialogue speak line made of earlier items becomes a `say` line, see l5)
 
 - id: l4
   titleHe: FILL
   type: grammar
   review: []
-  exercises: []                 # FILL
+  exercises: []                 # FILL (>= 2 say_he_to_ar)
 
 - id: l5
   titleHe: FILL
   type: real_life
   review: []
-  exercises:                    # FILL: ends with a 6-10 line dialogue
+  exercises:                    # FILL (>= 2 say_he_to_ar): ends with a 6-10 line dialogue
   - kind: dialogue
     lines:
     - speaker: abu_samir
       text: {ar: أهلين!, heTranslit: אַהְלֵין!}
     - speaker: user
+      text: {ar: أهلين, heTranslit: אַהְלֵין}
+      userTask: speak               # speak | select | tile_build | say; every user line needs hintHe (validator error)
+      hintHe: 'ענו לברכה של אבו סמיר'
+    - speaker: abu_samir
+      text: {ar: شو بدّك؟ / شو بدِّك؟, heTranslit: שוּ בִּדַּכּ? / שוּ בִּדִּכּ?, byGender: {m: {ar: شو بدّك؟, heTranslit: שוּ בִּדַּכּ?}, f: {ar: شو بدِّك؟, heTranslit: שוּ בִּדִּכּ?}}}
+    - speaker: user
       text: {ar: بدّي قهوة, heTranslit: בִּדִּי אַהְוֶה}
-      userTask: speak
-      hintHe: 'אמרו לאבו סמיר שאתם רוצים קפה'
+      userTask: say                 # recall line (ADR 0021): only for items of earlier lessons; at most half of the user lines, at most two
+      hintHe: 'אני רוצה קפה'        # the meaning in direct speech (never "אמרו ש...")
+      alsoAccept:                   # optional: other correct answers
+      - {ar: بدّي قهوة، لو سمحت, heTranslit: 'בִּדִּי אַהְוֶה, לַו סַמַחְתּ'}
 
 # l6 (u09 and later): type: story, newItems empty (no vocab entry with lesson: l6), no intro_card, exactly:
 #   [tip_card], one story, one translate_select | read_select | listen_select, one speak_respond. See FORMAT.md section 4/5.
+# A catch-up lesson (ADR 0023: a word an already released unit should have taught) is a new lesson l7, l8, ... listed last, an
+#   ordinary intro or frame lesson; never add the word to an existing lesson. See FORMAT.md section 4.
 #
 # characters:                   # only for a NEW speaker (id, nameAr, nameHe, gender m|f, voiceId, descriptionHe)

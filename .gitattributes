@@ -7,3 +7,5 @@
 *.jpeg binary
 *.ttf binary
 *.otf binary
+# Test fixtures compared byte for byte (backend/api assets.test.ts expects "FIXTURE\n"): never converted to CRLF.
+*.bin binary

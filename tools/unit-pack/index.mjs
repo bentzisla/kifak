@@ -11,6 +11,9 @@ const FORMAT = 'unit-pack/1';
 const AR_TEXT_KEYS = ['ar', 'arVocalized', 'heTranslit', 'latTranslit', 'translitOverride', 'byGender'];
 const ITEM_KEYS = ['id', 'kind', 'lesson', 'importance', 'he', 'pos', 'root', 'frequencyRank', 'acceptedVariants', 'msaContrast', 'hearAlso', 'heExamples', 'audio', 'tags', 'reviewStatus', 'note', ...AR_TEXT_KEYS, 'text'];
 const SLUG = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
+// Every key a pack's `unit` may have. The importer writes each one it does not derive (TCP-01: `characterVoices` was dropped,
+// so a u27+ unit could not round-trip); an unknown key is an error instead of being lost silently.
+const UNIT_KEYS = ['id', 'dir', 'section', 'titleHe', 'goalHe', 'canDoHe', 'frames', 'grammarTip', 'cultureCards', 'checkpoint', 'characterVoices', 'openQuestions'];
 const YAML_OPTS = { lineWidth: 0, indentSeq: false };
 
 const args = process.argv.slice(2);
@@ -36,6 +39,7 @@ function importPack() {
   if (pack.format !== FORMAT) errors.push(`format must be "${FORMAT}"`);
   const u = pack.unit ?? {};
   for (const k of ['id', 'dir', 'section', 'titleHe', 'goalHe']) if (u[k] === undefined) errors.push(`unit.${k} is required`);
+  for (const k of Object.keys(u)) if (!UNIT_KEYS.includes(k)) errors.push(`unit: unknown field "${k}" (known: ${UNIT_KEYS.join(', ')})`);
   // dir, unit id and lesson ids become file and folder names: plain slugs only (no separators, dots or '..').
   for (const [what, v] of [['unit.id', u.id], ['unit.dir', u.dir]]) {
     if (v !== undefined && !(typeof v === 'string' && SLUG.test(v))) errors.push(`${what} must be a plain slug like "u09-food" (lowercase a-z, 0-9, - or _), got ${JSON.stringify(v)}`);
@@ -90,6 +94,7 @@ function importPack() {
     ...(u.cultureCards ? { cultureCards: u.cultureCards } : {}),
     lessons: lessons.map((l) => l.id),
     ...(u.checkpoint ? { checkpoint: u.checkpoint } : {}),
+    ...(u.characterVoices !== undefined ? { characterVoices: u.characterVoices } : {}),
   };
   const lessonDocs = lessons.map((l) => ({
     id: `${uid}.${l.id}`,

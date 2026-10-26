@@ -138,7 +138,7 @@ async function detect(): Promise<Engine | null> {
     const onDevice = onDeviceOk && includesLocale(ready.installed, locale);
     return settle(
       { module, locale, onDevice, service: ready.service },
-      onDevice ? 'פעיל, בתוך המכשיר' : 'פעיל',
+      onDevice ? 'פעיל, בתוך המכשיר' : 'פעיל, דרך האינטרנט',
       `chose ${ready.service ?? 'default'} ${locale} onDevice=${onDevice}; ${seen}`,
     );
   }

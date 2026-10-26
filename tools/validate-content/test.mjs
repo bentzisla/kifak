@@ -992,5 +992,60 @@ check('addressee and learner forms pass (تعال / تعالي "{בוא|בואי
 check('words that only contain a pronoun\'s letters are not pronouns ("לוח", "שלום", "להתראות")',
   bgErrors(bgItem(['تعال', 'תַעַאל'], ['تعالي', 'תַעַאלִי'], ['שלום, {בוא|בואי} להתראות ללוח'])).length === 0);
 
+console.log('wave 2 validator rules (audit 2026-10-25)');
+const exOf = (d, kind) => d.exercises.find((e) => e && e.kind === kind);
+// TCP-04
+const laterIntro = mutated((edit) => edit(L1, (d) => { d.exercises.splice(1, 0, { kind: 'intro_card', item: 'w.shu' }); }));
+check('TCP-04: an intro_card of an item a later lesson introduces is an error', hasErr(laterIntro, /intro_card of w\.shu, which is introduced later \(u01\.l3\)/), JSON.stringify(laterIntro.json.errors));
+check('TCP-04: the valid fixture has no such error', !hasErr(v, /which is introduced later/));
+// Dialogue select: the right option is the line's text
+const selectOther = mutated((edit) => edit(L2, (d) => { exOf(d, 'dialogue').lines[2].answer = 0; }));
+check('a dialogue select whose right option is not the line text is an error', hasErr(selectOther, /the right option "السلام" is not the line's text "مرحبا"/), JSON.stringify(selectOther.json.errors));
+const selectMarks = mutated((edit) => edit(L2, (d) => { exOf(d, 'dialogue').lines[2].options[1].ar = 'مَرحبا!'; }));
+check('a select option that differs from the line text only by marks or punctuation passes', !hasErr(selectMarks, /is not the line's text/), JSON.stringify(selectMarks.json.errors));
+const selectGender = mutated((edit) => edit(L2, (d) => {
+  const line = exOf(d, 'dialogue').lines[2];
+  line.text = { ar: 'كيفك؟', heTranslit: 'כִּיפַכּ?', byGender: { m: { ar: 'كيفَك؟', heTranslit: 'כִּיפַכּ?' }, f: { ar: 'كيفِك؟', heTranslit: 'כִּיפִכּ?' } } };
+  line.options[1] = { ar: 'كيفك؟', heTranslit: 'כִּיפַכּ?', byGender: { m: { ar: 'كيفَك؟', heTranslit: 'כִּיפַכּ?' }, f: { ar: 'كيفك يا', heTranslit: 'כִּיפִכּ יַא' } } };
+}));
+check('a select option checked per learner gender (f form differs)', hasErr(selectGender, /\(f learner\)/), JSON.stringify(selectGender.json.errors));
+// Every learner turn has hintHe
+const noHint = mutated((edit) => edit(L1, (d) => { delete exOf(d, 'dialogue').lines[1].hintHe; }));
+check('a learner turn without hintHe is an error', hasErr(noHint, /learner turn \(speaker: user\) needs a non-empty hintHe/), JSON.stringify(noHint.json.errors));
+const blankHint = mutated((edit) => edit(L2, (d) => { exOf(d, 'dialogue').lines[2].hintHe = '  '; }));
+check('a blank hintHe on a select turn is an error', hasErr(blankHint, /needs a non-empty hintHe/));
+const cpNoHint = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => {
+  d.checkpoint = { promptHe: 'ש', rubricHe: ['ר'], turns: [{ speaker: 'sara', text: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } }, { speaker: 'user', text: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' }, userTask: 'speak' }] };
+}));
+check('a checkpoint learner turn without hintHe is an error too', hasErr(cpNoHint, /checkpoint|learner turn/) && cpNoHint.json.errors.some((e) => /^checkpoint\.turns\[1\]/.test(e.path) && /hintHe/.test(e.message)), JSON.stringify(cpNoHint.json.errors));
+// Unicode hygiene (built from code points so the source shows no invisible characters)
+const ch = (cp) => String.fromCodePoint(cp);
+const uniMut = (fn) => mutated((edit) => edit(L1, (d) => { fn(exOf(d, 'read_select')); }));
+check('a Persian yeh in Arabic is an error', hasErr(uniMut((e) => { e.prompt.ar = `مرحبا ${ch(0x06cc)}`; }), /Persian yeh/));
+check('a Persian keheh in Arabic is an error', hasErr(uniMut((e) => { e.prompt.ar = `${ch(0x06a9)}يفك`; }), /Persian keheh/));
+check('an Arabic presentation form (lam-alef ligature) is an error', hasErr(uniMut((e) => { e.prompt.ar = `${ch(0xfefb)} مرحبا`; }), /presentation form/));
+check('a bidi control character in Hebrew copy is an error', hasErr(uniMut((e) => { e.options[0] = `hello${ch(0x200f)}`; }), /bidi control/));
+check('a zero-width joiner in heTranslit is an error', hasErr(uniMut((e) => { e.prompt.heTranslit = `מַרְחַ${ch(0x200d)}בַּא`; }), /zero-width/));
+check('the valid fixture has no unicode-hygiene error', !hasErr(v, /Persian|presentation form|bidi control|zero-width/));
+// TCP-06: MSA inside {ar:} in Hebrew copy
+const tipMsa = mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind: 'tip_card', titleHe: 'טיפ', bodyHe: 'אצלנו לא אומרים {ar:ماذا}' }); }));
+check('TCP-06: MSA inside {ar:} in a tip card is a warning (not an error)', hasWarn(tipMsa, /MSA blocklist hit: "ماذا".*in Arabic markup/) && !hasErr(tipMsa, /in Arabic markup/), JSON.stringify(tipMsa.json.warnings.slice(0, 3)));
+const explainMsa = mutated((edit) => edit(L1, (d) => { exOf(d, 'read_select').explainHe = 'לא {ar:ليس}'; }));
+check('TCP-06: an MSA pattern inside {ar:} in explainHe warns', hasWarn(explainMsa, /MSA pattern hit: laysa in Arabic markup/));
+const contrastMsa = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].msaContrast = { ar: 'ماذا', note: 'בספרותית {ar:ماذا}' }; }));
+check('TCP-06: {ar:} under msaContrast is not linted', !hasWarn(contrastMsa, /in Arabic markup/));
+// TCP-07: fill_gap structure
+const fillGap = (fn) => mutated((edit) => edit(L1, (d) => { fn(exOf(d, 'fill_gap')); }));
+const gapFar = fillGap((e) => { e.gapIndex = 99; });
+check('TCP-07: a gapIndex past the last word is an error', hasErr(gapFar, /gapIndex 99 is past the last word of "مرحبا كيفك" \(2 words\)/), JSON.stringify(gapFar.json.errors));
+const gapWrong = fillGap((e) => { e.answer = 1; });
+check('TCP-07: a gap word that is not the right option is an error', hasErr(gapWrong, /word 0 of "مرحبا كيفك" is "مرحبا", not the right option "سلام"/), JSON.stringify(gapWrong.json.errors));
+check('TCP-07: a written ___ at the gap passes', !hasErr(fillGap((e) => { e.sentence = { ar: '___ كيفك', heTranslit: '___ קיפַק' }; }), /gapIndex/));
+const gapGender = fillGap((e) => { e.gapIndex = 1; e.options = ['كيفك', 'سلام']; e.sentence = { ar: 'مرحبا كيفك', heTranslit: 'מַרְחַבַּא קיפַק', byGender: { m: { ar: 'مرحبا كيفَك', heTranslit: 'מַרְחַבַּא קִיפַכּ' }, f: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } } }; });
+check('TCP-07: the gap is checked in every gender form', hasErr(gapGender, /past the last word of "مرحبا" \(f learner\)/), JSON.stringify(gapGender.json.errors));
+const gapTr = fillGap((e) => { e.sentence.heTranslit = 'מַרְחַבַּא'; });
+check('TCP-07: Arabic and transliteration word counts that differ warn', hasWarn(gapTr, /2 Arabic words but 1 in heTranslit/) && !hasErr(gapTr, /heTranslit/));
+check('TCP-07: the valid fixture fill_gaps pass', !hasErr(v, /gapIndex/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

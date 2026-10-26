@@ -16,6 +16,7 @@ import { hasChanges, rebuildCaches, STALE_KEY } from './rebuild';
 import { loadRejectedEvents, MAX_REJECTED_KEPT, recordRejectedEvents, REJECTED_KEY } from './rejected';
 import { at, createDevice, derived, gradesOf, itemsOf, lessonTarget, pairs, snapshot, steps, summary, type Device } from '../testing/testKit';
 import { SyncTransportError, type SyncTransport } from './transport';
+import { loadUnparsedEvents, MAX_UNPARSED_KEPT, UNPARSED_KEY } from './unparsed';
 
 const NO_STATS: ClientStats = { learnedItems: 0, strengthenedWeek: 0, currentStepId: null };
 const NOW = at(20, 12);
@@ -409,6 +410,104 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       expect(report).toMatchObject({ status: 'ok', pulled: 2, skipped: 3, complete: true });
       expect((await A.repo.listEvents()).map((e) => e.id)).toEqual(events.map((e) => e.id));
       expect((await A.repo.getSyncState()).cursor).toBe('2');
+    });
+
+    describe('what this app cannot read (a newer app wrote it)', () => {
+      /** A session of a newer app: a session kind this app's schema does not know yet. */
+      const future = (n: number) => ({ ...session(n, at(9, 8).toISOString(), { xp: 10, stepId: undefined, completedStep: false }), sessionKind: 'duel' });
+      /** The parser of the "updated app": it knows the new kind (and reads it as a review). */
+      const newerParse = (raw: unknown) => {
+        const r = raw as { sessionKind?: string };
+        const parsed = SyncEventSchema.safeParse(r?.sessionKind === 'duel' ? { ...r, sessionKind: 'review' } : raw);
+        return parsed.success ? parsed.data : null;
+      };
+
+      it('is kept raw (junk is not), and the first run of a newer app reads it into the log', async () => {
+        server.injectIntoNextPull(future(7), 'junk', { no: 'id' });
+
+        const first = await syncNow(input(A.repo, server, { appVersion: '1.9.81' }));
+
+        expect(first).toMatchObject({ status: 'ok', skipped: 3, recovered: 0 });
+        expect(await A.repo.countEvents()).toBe(0);
+        expect((await loadUnparsedEvents(A.repo)).events.map((e) => e.id)).toEqual([idN(7)]);
+
+        // The same app again: nothing to gain from reading them again.
+        expect(await syncNow(input(A.repo, server, { appVersion: '1.9.81', parseEvent: newerParse }))).toMatchObject({ recovered: 0 });
+        expect(await A.repo.countEvents()).toBe(0);
+
+        const updated = await syncNow(input(A.repo, server, { appVersion: '1.9.82', parseEvent: newerParse }));
+
+        expect(updated).toMatchObject({ status: 'ok', recovered: 1, changed: true });
+        expect((await A.repo.listEvents()).map((e) => e.id)).toEqual([idN(7)]);
+        expect(await A.repo.listEvents({ unsyncedOnly: true })).toEqual([]); // it came from the server: never pushed back
+        expect((await loadUnparsedEvents(A.repo)).events).toEqual([]);
+        expect(updated.rebuilt).not.toBeNull(); // the caches follow the new event
+      });
+
+      it('stays kept while even the newer app cannot read it', async () => {
+        server.injectIntoNextPull({ ...future(7), sessionKind: 'other' });
+        await syncNow(input(A.repo, server, { appVersion: '1.9.81' }));
+
+        await syncNow(input(A.repo, server, { appVersion: '1.9.82', parseEvent: newerParse }));
+
+        expect(await loadUnparsedEvents(A.repo)).toMatchObject({ appVersion: '1.9.82', events: [{ id: idN(7) }] });
+      });
+
+      it('beyond the list size, a newer app pulls the whole history again', async () => {
+        await appendAll(B.repo, plainEvents(4000, 1));
+        await B.sync(server);
+        server.injectIntoNextPull(...Array.from({ length: MAX_UNPARSED_KEPT + 3 }, (_, i) => future(100 + i)));
+        await syncNow(input(A.repo, server, { appVersion: '1.9.81' }));
+        const kept = await loadUnparsedEvents(A.repo);
+        expect(kept.events).toHaveLength(MAX_UNPARSED_KEPT);
+        expect(kept.overflow).toBe(true);
+        expect((await A.repo.getSyncState()).cursor).not.toBeNull();
+        const before = server.requests.length;
+
+        await syncNow(input(A.repo, server, { appVersion: '1.9.82', parseEvent: newerParse }));
+
+        expect(server.requests[before]!.cursor).toBeNull(); // the first request of the newer app starts from the beginning
+        expect(JSON.parse((await A.repo.getKv(UNPARSED_KEY))!)).toMatchObject({ overflow: false, events: [] });
+      });
+    });
+
+    it('drops an answer when the store was reset while the request was on the wire (DATA-01)', async () => {
+      await appendAll(B.repo, plainEvents(4100, 2));
+      await B.sync(server);
+      await A.play(lessonTarget(0), summary(gradesOf('u01.l1', 'good')), at(5, 9));
+      // Another caller resets the store while the request is out: the answer must not land in the new, empty log.
+      const resetting: SyncTransport = {
+        sync: async (req) => {
+          const answer = await server.sync(req);
+          await A.repo.resetAll();
+          return answer;
+        },
+      };
+
+      const report = await syncNow(input(A.repo, resetting));
+
+      expect(report.status).toBe('error');
+      expect(await A.repo.countEvents()).toBe(0);
+      expect((await A.repo.getSyncState()).cursor).toBeNull();
+      // The next sync of the reset store pulls everything (B's two events and A's own lesson, from its old id).
+      const next = await A.sync(server);
+      expect(next).toMatchObject({ status: 'ok', pulled: 3 });
+    });
+
+    it('drops an answer when the device id was renewed while the request was on the wire', async () => {
+      await appendAll(B.repo, plainEvents(4100, 2));
+      await B.sync(server);
+      const renewing: SyncTransport = {
+        sync: async (req) => {
+          const answer = await server.sync(req);
+          await A.repo.renewDeviceId();
+          return answer;
+        },
+      };
+
+      expect((await syncNow(input(A.repo, renewing))).status).toBe('error');
+      expect(await A.repo.countEvents()).toBe(0);
+      expect((await A.repo.getSyncState()).cursor).toBeNull();
     });
 
     it('a lost answer is harmless: the events are pushed again, the server stores them once, nothing local changes', async () => {
