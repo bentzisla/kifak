@@ -144,6 +144,27 @@ export function matchTyped(input: string, candidates: string[], mode: InputMode,
   return first === undefined ? { verdict: 'wrong' } : { verdict: 'wrong', matched: first };
 }
 
+/**
+ * Where a WRONG typed answer differs from the accepted answer nearest to it, for the feedback sheet to mark (Ben,
+ * 2026-10-26: since the narrower "almost" of 1.9.81 a wrong answer showed only the right one). The same unit diff as an
+ * "almost" answer; undefined when even the nearest answer is too far for a diff to mean anything (more than half its
+ * letters to change). Display only: grading never reads it.
+ */
+export function nearestDiff(input: string, candidates: string[], mode: InputMode): DiffSegment[] | undefined {
+  const norms = mode === 'ar' ? [normalizeArabic, normalizeArabicCarrier] : [normalizeTranslit];
+  let best: { candidate: string; distance: number; length: number } | undefined;
+  for (const candidate of candidates.flatMap((c) => expandBasAnswers(c, mode))) {
+    for (const n of norms) {
+      const c = n(candidate);
+      const distance = typoDistance(n(input), c);
+      if (!best || distance < best.distance) best = { candidate, distance, length: Array.from(c).length };
+    }
+  }
+  if (!best || best.distance === 0 || best.distance > Math.ceil(best.length / 2)) return undefined;
+  const units = mode === 'ar' ? arabicUnits : translitUnits;
+  return diffUnits(compactUnits(units(input)), compactUnits(units(best.candidate)));
+}
+
 /** Whether the typed text is at most as far from a rival (that is not itself a candidate) as `distance`. */
 function nearerRival(
   typedForms: readonly string[],
