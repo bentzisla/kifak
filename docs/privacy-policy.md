@@ -1,8 +1,8 @@
 # Privacy policy (DRAFT, not published)
 
-> **Status: draft, 2026-10-26.** Not published, not linked from the app or the store listing, and `privacyPolicyUrl` in `apps/mobile/app.json` stays empty until Ben has decided the contact details (open item D13) and read the text through. Facts come from [the security review](plans/2026-10-security-review.md) ("Privacy facts for the policy"), [ADR 0007](adr/0007-accounts-backend-sync-friends.md) §7, [ADR 0010](adr/0010-friend-day-chart-and-nudges.md), [ADR 0011](adr/0011-problem-reports.md), [ADR 0016](adr/0016-teacher-not-game.md) §4 and the 2026-10-25 audit (SEC-01 to SEC-03). Every line marked **[CHECK]** needs Ben's decision before it ships. The Hebrew text is the one learners read; the English one follows it.
+> **Status: draft, 2026-10-26.** Not published, not linked from the app or the store listing, and `privacyPolicyUrl` in `apps/mobile/app.json` stays empty until Ben has read the text through and decided the **[CHECK]** lines (open item D13). Facts come from [the security review](plans/2026-10-security-review.md) ("Privacy facts for the policy"), [ADR 0007](adr/0007-accounts-backend-sync-friends.md) §7, [ADR 0010](adr/0010-friend-day-chart-and-nudges.md), [ADR 0011](adr/0011-problem-reports.md), [ADR 0016](adr/0016-teacher-not-game.md) §4 and the 2026-10-25 audit (SEC-01 to SEC-03). Every line marked **[CHECK]** needs Ben's decision before it ships. The Hebrew text is the one learners read; the English one follows it.
 >
-> Contact placeholder: **[[CONTACT: not decided yet, Ben]]**. Replace every occurrence before publishing.
+> Contact: kifak.app@gmail.com (Ben, 2026-10-27).
 
 ---
 
@@ -59,7 +59,7 @@
 
 ### 7. הזכויות שלך
 
-אפשר לבקש לראות את המידע שלך, לתקן או למחוק אותו. את רוב זה אפשר לעשות לבד באפליקציה (שינוי שם, מחיקת הקלטות, מחיקת חשבון). לכל בקשה אחרת: [[CONTACT: not decided yet, Ben]].
+אפשר לבקש לראות את המידע שלך, לתקן או למחוק אותו. את רוב זה אפשר לעשות לבד באפליקציה (שינוי שם, מחיקת הקלטות, מחיקת חשבון). לכל בקשה אחרת: kifak.app@gmail.com.
 
 ### 8. שינויים
 
@@ -67,7 +67,7 @@
 
 ### 9. יצירת קשר
 
-[[CONTACT: not decided yet, Ben]]
+kifak.app@gmail.com
 
 ---
 
@@ -124,7 +124,7 @@ When you sign in with Google, our server (on Cloudflare) keeps:
 
 ### 7. Your rights
 
-You can ask to see, correct or delete your data. Most of it you can do yourself in the app (change your name, delete recordings, delete your account). For anything else: [[CONTACT: not decided yet, Ben]].
+You can ask to see, correct or delete your data. Most of it you can do yourself in the app (change your name, delete recordings, delete your account). For anything else: kifak.app@gmail.com.
 
 ### 8. Changes
 
@@ -132,4 +132,4 @@ When this policy changes we update the date above, and we say so in the app for 
 
 ### 9. Contact
 
-[[CONTACT: not decided yet, Ben]]
+kifak.app@gmail.com
