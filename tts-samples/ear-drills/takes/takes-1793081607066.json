@@ -1,0 +1,210 @@
+[
+ {
+  "key": "drill-t1a",
+  "take": 7,
+  "file": "drill-t1a.t7.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1a",
+  "take": 8,
+  "file": "drill-t1a.t8.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1a",
+  "take": 9,
+  "file": "drill-t1a.t9.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1b",
+  "take": 7,
+  "file": "drill-t1b.t7.mp3",
+  "text": "بِدَّك تشرب أَهْوِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1b",
+  "take": 8,
+  "file": "drill-t1b.t8.mp3",
+  "text": "بِدَّك تشرب أَهْوِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1b",
+  "take": 9,
+  "file": "drill-t1b.t9.mp3",
+  "text": "بِدَّك تشرب أَهْوِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2a",
+  "take": 7,
+  "file": "drill-t2a.t7.mp3",
+  "text": "بشتغل اليوم.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2a",
+  "take": 8,
+  "file": "drill-t2a.t8.mp3",
+  "text": "بشتغل اليوم.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2a",
+  "take": 9,
+  "file": "drill-t2a.t9.mp3",
+  "text": "بشتغل اليوم.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2b",
+  "take": 7,
+  "file": "drill-t2b.t7.mp3",
+  "text": "ما بشتغل اليوم.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2b",
+  "take": 8,
+  "file": "drill-t2b.t8.mp3",
+  "text": "ما بشتغل اليوم.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t2b",
+  "take": 9,
+  "file": "drill-t2b.t9.mp3",
+  "text": "ما بشتغل اليوم.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t3a",
+  "take": 4,
+  "file": "drill-t3a.t4.mp3",
+  "text": "رُحْت على السّوءْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t3a",
+  "take": 5,
+  "file": "drill-t3a.t5.mp3",
+  "text": "رُحْت على السّوءْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t3a",
+  "take": 6,
+  "file": "drill-t3a.t6.mp3",
+  "text": "رُحْت على السّوءْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4a",
+  "take": 7,
+  "file": "drill-t4a.t7.mp3",
+  "text": "إنْتِهْ تعبان؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4a",
+  "take": 8,
+  "file": "drill-t4a.t8.mp3",
+  "text": "إنْتِهْ تعبان؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4a",
+  "take": 9,
+  "file": "drill-t4a.t9.mp3",
+  "text": "إنْتِهْ تعبان؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 7,
+  "file": "drill-t4b.t7.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 8,
+  "file": "drill-t4b.t8.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 9,
+  "file": "drill-t4b.t9.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t4d",
+  "take": 7,
+  "file": "drill-t4d.t7.mp3",
+  "text": "هِيِّهْ تعبانِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4d",
+  "take": 8,
+  "file": "drill-t4d.t8.mp3",
+  "text": "هِيِّهْ تعبانِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4d",
+  "take": 9,
+  "file": "drill-t4d.t9.mp3",
+  "text": "هِيِّهْ تعبانِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "take": 7,
+  "file": "ear-p06-sef-gilad.t7.mp3",
+  "text": "صيف",
+  "model": "eleven_multilingual_v2",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "take": 8,
+  "file": "ear-p06-sef-gilad.t8.mp3",
+  "text": "صيف",
+  "model": "eleven_multilingual_v2",
+  "voice": "RL04FaPrUG6vS8aWd9NZ"
+ }
+]
