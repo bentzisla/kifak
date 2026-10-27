@@ -90,7 +90,7 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 
 | ID | Gap | Note |
 |---|---|---|
-| E1 | GitHub Actions is blocked by the account's billing, and Ben decided on 2026-10-27 that nothing runs on GitHub for now: `ci.yml` and `quota.yml` run only by hand (`workflow_dispatch`, their triggers commented out), so PRs show no checks; the gate is the local four-part check. To turn CI back on, restore the triggers. | `.github/workflows/ci.yml` |
+| E1 | GitHub Actions is blocked by the account's billing, and Ben decided on 2026-10-27 that nothing runs on GitHub for now: `ci.yml` and `quota.yml` run only by hand (`workflow_dispatch`, their triggers commented out), so PRs show no checks; the gate is the local four-part check. To turn CI back on, restore the triggers. The automatic deploy moved to Cloudflare Workers Builds (`backend/api/README.md`, "Deploy"); it waits for Ben to connect the repo in the Cloudflare dashboard. | `.github/workflows/ci.yml` |
 | E2 | Windows Defender real-time scanning slows builds; exclusions need admin. | memory, tools/phone-build |
 | E4 | Validator warnings: 289 (heTranslit mismatches, unknown stems, coverage notes), never errors. | `node tools/validate-content/index.mjs content` |
 | E5 | iOS Google sign-in still registers the placeholder `REPLACE_WITH_IOS_CLIENT_ID` URL scheme (`apps/mobile/app.json`); harmless on Android. Ben 2026-10-23: iOS comes later, not now. | Set the real iOS client id before the first iOS build (audit M14). |

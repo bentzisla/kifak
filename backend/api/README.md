@@ -265,7 +265,18 @@ pnpm --filter @app/api db:migrate:remote    # wrangler d1 migrations apply arabi
 pnpm --filter @app/api run deploy           # assemble, then wrangler deploy (`run`: plain `pnpm deploy` is a pnpm built-in)
 ```
 
-To deploy from GitHub Actions on every push to `main`, add the repository secrets `CLOUDFLARE_API_TOKEN` (a token with Workers and D1 edit permission) and `CLOUDFLARE_ACCOUNT_ID`, then set the repository variable `CF_DEPLOY` to `1`. The `deploy-api` job in `.github/workflows/ci.yml` runs only after `check` and `e2e-web` pass and only when `CF_DEPLOY` is `1`. In order it installs, runs `pnpm build-content`, exports the web app (`EXPO_OFFLINE=1 pnpm --filter @app/mobile export:web`), assembles `dist-public`, applies the D1 migrations and runs `wrangler deploy`, so every deploy ships the API, the web app and the content packs together. (Off for now: since 2026-10-27 `ci.yml` runs only by hand, open item E1 in `docs/open-items.md`.)
+**Automatic deploy (Cloudflare Workers Builds).** GitHub Actions is off (open item E1), so the automatic deploy runs on Cloudflare: Workers Builds watches `main` and deploys every push, so a commit reaches `main` only after the local gate (`pnpm check` + `node --test tools/tts-eleven`) has passed. Set it up once in the Cloudflare dashboard: Workers & Pages, the `arabic-api` Worker (the `name` in `wrangler.jsonc`), Settings, Build, Connect, pick GitHub and `bentzisla/arabic-duolingo`, then:
+
+| Field | Value |
+|---|---|
+| Git branch | `main` |
+| Root directory | `backend/api` |
+| Build command | `bash scripts/cf-build.sh` |
+| Deploy command | `npx wrangler d1 migrations apply arabic --remote && npx wrangler deploy` |
+| Build variables | `NODE_VERSION` = `22`; `CLOUDFLARE_API_TOKEN` = a token with Workers Scripts edit and D1 edit (the token Workers Builds creates has no D1 permission, so the migrations step fails without it) |
+| Non-production branch builds | off |
+
+`scripts/cf-build.sh` installs, runs `pnpm build-content`, exports the web app and assembles `dist-public`; the deploy command applies the D1 migrations and deploys, so every deploy ships the API, the web app and the content packs together. A failed build shows in the dashboard (Deployments) and Cloudflare emails the account. The `deploy-api` job in `.github/workflows/ci.yml` does the same from GitHub Actions; it runs only by hand since 2026-10-27 and needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` and the variable `CF_DEPLOY` = `1`.
 
 Migrations are append-only: add `migrations/0002_<name>.sql`, never edit one that has been applied remotely.
 
