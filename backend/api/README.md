@@ -270,9 +270,10 @@ pnpm --filter @app/api run deploy           # assemble, then wrangler deploy (`r
 | Field | Value |
 |---|---|
 | Git branch | `main` |
-| Root directory | `backend/api` |
-| Build command | `bash scripts/cf-build.sh` |
-| Deploy command | `npx wrangler d1 migrations apply arabic --remote && npx wrangler deploy` |
+| Root directory | `backend/api` (the commands below work from any directory; a Retry build keeps the settings of the build it repeats, so test a change with a new push) |
+| Build command | `cd "$(git rev-parse --show-toplevel)" && bash backend/api/scripts/cf-build.sh` |
+| Deploy command | `cd "$(git rev-parse --show-toplevel)/backend/api" && npx wrangler d1 migrations apply arabic --remote && npx wrangler deploy` |
+| Preview command | the default (`npx wrangler versions upload`) |
 | Build variables | `NODE_VERSION` = `22`; `CLOUDFLARE_API_TOKEN` = a token with Workers Scripts edit and D1 edit (the token Workers Builds creates has no D1 permission, so the migrations step fails without it) |
 | Non-production branch builds | off |
 
