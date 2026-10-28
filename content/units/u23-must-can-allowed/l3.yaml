@@ -111,13 +111,10 @@ exercises:
   - ar: اليوم ما بقدر أجي.
     heTranslit: אִלְיוֹם מַא בַּאְדַר אַגִ'י.
 - kind: say_he_to_ar
-  promptHe: לא מותר לי להיכנס עכשיו
+  promptHe: אני רוצה לשלם במזומן
   target:
-    ar: مش مسموح أدخل هلّق.
-    heTranslit: מִש מַסְמוּח אַדְח'ֻל הַלַּא.
-  alsoAccept:
-  - ar: مش مسموح أدخل هلأ.
-    heTranslit: מִש מַסְמוּח אַדְח'ֻל הַלַּא.
+    ar: بدّي أدفع كاش
+    heTranslit: בִּדִּי אַדְפַע כַּאש
 - kind: type_ar
   promptHe: מותר לי לאכול כאן?
   answers:
