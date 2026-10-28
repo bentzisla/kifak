@@ -2,7 +2,7 @@
   "expo": {
     "name": "כיפכ",
     "slug": "kifak",
-    "version": "1.9.86",
+    "version": "1.9.87",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": ["kifak", "arabicduolingo"],
@@ -28,6 +28,15 @@
     "plugins": [
       "expo-router",
       "./plugins/withReleaseSigning",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {
