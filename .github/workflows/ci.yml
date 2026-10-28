@@ -1,9 +1,12 @@
 name: CI
 
+# Off on GitHub (Ben, 2026-10-27): Actions is blocked by the account's billing and every check runs locally on the
+# owner's PC (open item E1). Runs only by hand; to turn it back on, restore the triggers below.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
+  # pull_request:
+  # push:
+  #   branches: [main]
 
 # Least privilege: no job writes to the repository. The deploy job authenticates to Cloudflare with its own secrets.
 permissions:
