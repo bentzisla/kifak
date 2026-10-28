@@ -17,7 +17,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ماذا فعلت أمس؟
-    note: ماذا ו-أمس ספרותיים; אומרים شو ו-مبارح
+    note: "{ar:ماذا} ו-{ar:أمس} ספרותיים; אומרים {ar:شو} ו-{ar:مبارح}"
   audio: []
   introducedIn: u17.l1
   tags:
@@ -46,7 +46,7 @@ items:
   reviewStatus: draft
 - id: c.3milt
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: عملت
     heTranslit: עְמִלְת
@@ -116,7 +116,7 @@ items:
   pos: verb
   msaContrast:
     ar: ذهبتُ
-    note: ספרותי; אומרים رحت
+    note: ספרותי; אומרים {ar:رحت}
   hearAlso:
   - ar: رِحت
     heTranslit: רִחְת
@@ -233,7 +233,7 @@ items:
   pos: phrase
   msaContrast:
     ar: الجمعة الماضية
-    note: الماضية ספרית
+    note: "{ar:الماضية} ספרית"
   hearAlso:
   - ar: فاتت
     heTranslit: פַאתֶת
@@ -259,10 +259,10 @@ items:
   reviewStatus: draft
 - id: g.past_sound
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كتبت · كتبتي · كتب · كتبت · كتبنا · كتبوا
-    heTranslit: כַּתַבְּת · כַּתַבְּתִי · כַּתַב · כַּתְבַת · כַּתַבְּנַא · כַּתַבּוּ
+    heTranslit: כַּתַבְּת · כַּתַבְּתִי · כַּתַבּ · כַּתְבַּת · כַּתַבְּנַא · כַּתַבּוּ
   he:
   - סיומות עבר על פועל שלם
   heExamples:
@@ -287,7 +287,7 @@ items:
   importance: 3
   text:
     ar: كتب
-    heTranslit: כַּתַב
+    heTranslit: כַּתַבּ
   he:
   - הוא כתב
   pos: verb
@@ -301,7 +301,7 @@ items:
   importance: 3
   text:
     ar: كتبت
-    heTranslit: כַּתְבַת
+    heTranslit: כַּתְבַּת
   he:
   - היא כתבה
   pos: verb
@@ -329,7 +329,7 @@ items:
   reviewStatus: draft
 - id: c.katabna
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كتبنا
     heTranslit: כַּתַבְּנַא
@@ -338,7 +338,7 @@ items:
   pos: verb
   msaContrast:
     ar: لقد كتبنا
-    note: لقد ספרותי
+    note: "{ar:لقد} ספרותי"
   audio: []
   introducedIn: u17.l3
   tags:
@@ -360,7 +360,7 @@ items:
   reviewStatus: draft
 - id: w.humme
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: هنّي
     heTranslit: הֻנִּי
@@ -453,7 +453,7 @@ items:
   reviewStatus: draft
 - id: c.li3bu
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: لعبوا
     heTranslit: לִעְבּוּ
@@ -477,7 +477,7 @@ items:
   pos: phrase
   msaContrast:
     ar: قبل قليل
-    note: قليل ספרותי
+    note: "{ar:قليل} ספרותי"
   audio: []
   introducedIn: u17.l4
   tags:
@@ -517,7 +517,7 @@ items:
   reviewStatus: draft
 - id: c.shribt
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: شربت / شرب
     heTranslit: שְׁרִבְּת / שִׁרִבּ
@@ -531,7 +531,7 @@ items:
   reviewStatus: draft
 - id: c.smi3t
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: سمعت / سمع
     heTranslit: סְמִעְת / סִמִע

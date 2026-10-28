@@ -35,6 +35,16 @@ exercises:
   item: w.sittmiyye
 - kind: intro_card
   item: w.saba3miyye
+- kind: intro_card
+  item: w.tmanmiyye
+- kind: tip_card
+  titleHe: "אלף, אלפיים, מיליון"
+  bodyHe: "{ar:ألف} = 1000, {ar:ألفين} = 2000 (כמו ״אלפיים״). 1500 = {ar:ألف وخمسمية}. גם אחרי {ar:ألف} ו{ar:مليون} השקל נשאר ביחיד: {ar:ألف شيكل}, {ar:مليون شيكل}."
+  examples:
+  - ar: ألف وخمسمية
+    heTranslit: אַלְף וּח'ַמְסְמִיֶּה
+  - ar: مليون شيكل
+    heTranslit: מַלְיוֹן שֵיכֶּל
 - kind: listen_select
   prompt:
     ar: الكرسي ستّمية شيكل
@@ -46,9 +56,13 @@ exercises:
   - הכיסא שש עשרה שקל
   answer: 0
 - kind: intro_card
-  item: w.tmanmiyye
-- kind: intro_card
   item: w.tisa3miyye
+- kind: intro_card
+  item: w.alf
+- kind: intro_card
+  item: w.alfein
+- kind: intro_card
+  item: w.malyoon
 - kind: tile_build
   promptHe: השולחן שמונה מאות שקל
   answer:
@@ -58,25 +72,11 @@ exercises:
   - تسعمية
   - ستّمية
   - غالي
-- kind: intro_card
-  item: w.alf
 - kind: say_he_to_ar
   promptHe: הכיסא שבע מאות שקל
   target:
     ar: الكرسي سبعمية شيكل
-    heTranslit: אִלְכֻּרְסִי סַבַעְמִיֶּה שֵיכֶּל
-- kind: intro_card
-  item: w.alfein
-- kind: intro_card
-  item: w.malyoon
-- kind: tip_card
-  titleHe: "אלף, אלפיים, מיליון"
-  bodyHe: "{ar:ألف} = 1000, {ar:ألفين} = 2000 (כמו ״אלפיים״). 1500 = {ar:ألف وخمسمية}. גם אחרי {ar:ألف} ו{ar:مليون} השקל נשאר ביחיד: {ar:ألف شيكل}, {ar:مليون شيكل}."
-  examples:
-  - ar: ألف وخمسمية
-    heTranslit: אַלְף וּח'ַמְסְמִיֶּה
-  - ar: مليون شيكل
-    heTranslit: מַלְיוֹן שֵיכֶּל
+    heTranslit: אִלְכֻּרְסִי סַבַּעְמִיֶּה שֵיכֶּל
 - kind: type_ar
   promptHe: איך אומרים {b:אלפיים}?
   answers:

@@ -23,12 +23,6 @@ exercises:
   item: f.ba3d_bukra_X
 - kind: intro_card
   item: c.usbu3_eljay
-- kind: intro_card
-  item: c.inshallah
-- kind: intro_card
-  item: f.X_inshallah
-- kind: intro_card
-  item: c.boo3dak
 - kind: tip_card
   titleHe: מחרתיים זה {ar:بعد بكرا}
   bodyHe: |-
@@ -50,6 +44,48 @@ exercises:
     heTranslit: אִנְשַאלְלַה
   - ar: بوعدك
     heTranslit: בּוּעְדַכּ
+- kind: listen_type
+  audio:
+    ar: بعد بكرا رح أجي.
+    heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
+  answers:
+  - بعد بكرا رح أجي
+- kind: tile_build
+  promptHe: שבוע הבא אלך לחיפה
+  answer:
+    ar: الأسبوع الجاي رح أروح على حيفا.
+    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַרוּח עַלַא חֵיפַא.
+  distractors:
+  - بكرا
+  - مبارح
+  - عكّا
+- kind: intro_card
+  item: c.inshallah
+- kind: intro_card
+  item: f.X_inshallah
+- kind: intro_card
+  item: c.boo3dak
+- kind: type_translit
+  prompt:
+    ar: إن شاء الله
+    heTranslit: אִנְשַאלְלַה
+  answers:
+  - אנשאללה
+  - אנשאלה
+  - אינשאללה
+  - אינשאלה
+- kind: translate_select
+  promptHe: "{אני מבטיח|אני מבטיחה} לך שאבוא (מדברים עם גבר)"
+  options:
+  - ar: رح أجي، إن شاء الله.
+    heTranslit: רַח אַגִ'י, אִנְשַאלְלַה.
+  - ar: بوعدك رح أجي.
+    heTranslit: בּוּעְדַכּ רַח אַגִ'י.
+  - ar: الأسبوع الجاي رح أجي.
+    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַגִ'י.
+  - ar: بعد بكرا رح أجي.
+    heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
+  answer: 1
 - kind: say_he_to_ar
   promptHe: אנחנו נלך יחד
   target:
@@ -70,12 +106,6 @@ exercises:
       f:
         ar: ناوية أروح على حيفا.
         heTranslit: נַאוְיֶה אַרוּח עַלַא חֵיפַא.
-- kind: listen_type
-  audio:
-    ar: بعد بكرا رح أجي.
-    heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
-  answers:
-  - بعد بكرا رح أجي
 - kind: tile_build
   promptHe: מחרתיים אלך לעכו
   answer:
@@ -88,15 +118,6 @@ exercises:
   - مبارح
   - رحت
   - حيفا
-- kind: tile_build
-  promptHe: שבוע הבא אלך לחיפה
-  answer:
-    ar: الأسبوع الجاي رح أروح على حيفا.
-    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַרוּח עַלַא חֵיפַא.
-  distractors:
-  - بكرا
-  - مبارح
-  - عكّا
 - kind: tile_build
   promptHe: מחרתיים בבוקר אלך הביתה
   answer:
@@ -114,15 +135,6 @@ exercises:
   target:
     ar: بعد بكرا رح أجي.
     heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
-- kind: type_translit
-  prompt:
-    ar: إن شاء الله
-    heTranslit: אִנְשַאלְלַה
-  answers:
-  - אנשאללה
-  - אנשאלה
-  - אינשאללה
-  - אינשאלה
 - kind: what_would_you_say
   situationHe: "אומרים לך לבוא מחר, ו{אתה|את} רוצה לענות: אבוא, בעזרת השם."
   options:
@@ -132,16 +144,4 @@ exercises:
     heTranslit: רַח אַגִ'י, אִנְשַאלְלַה.
   - ar: رحت، إن شاء الله.
     heTranslit: רֻחְת, אִנְשַאלְלַה.
-  answer: 1
-- kind: translate_select
-  promptHe: "{אני מבטיח|אני מבטיחה} לך שאבוא (מדברים עם גבר)"
-  options:
-  - ar: رح أجي، إن شاء الله.
-    heTranslit: רַח אַגִ'י, אִנְשַאלְלַה.
-  - ar: بوعدك رح أجي.
-    heTranslit: בּוּעְדַכּ רַח אַגִ'י.
-  - ar: الأسبوع الجاي رح أجي.
-    heTranslit: אִלְאֻסְבּוּע אִלְגַ'אי רַח אַגִ'י.
-  - ar: بعد بكرا رح أجي.
-    heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
   answer: 1

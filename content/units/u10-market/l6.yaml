@@ -93,9 +93,9 @@ exercises:
       kind: reply
       distractors:
       - ar: تمام. الحساب لو سمحت.
-        heTranslit: תַמַאם. אִלְחִסַאב, לַו סַמַחְתּ.
+        heTranslit: תַמַאם. אִלְחִסַאבּ, לַו סַמַחְתּ.
       - ar: أنا شبعان كتير!
-        heTranslit: אַנַא שַבְעַאן כְּתִיר!
+        heTranslit: אַנַא שַבְּעַאן כְּתִיר!
   - speaker: abu_samir
     text:
       ar: في! هاي بطاطا. خمسة شيكل بس.

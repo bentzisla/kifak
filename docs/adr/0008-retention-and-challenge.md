@@ -24,6 +24,7 @@ All rules below are **pure functions in `packages/core`** (time passed in), dete
 ### 2. Importance tiers and weighted scheduling
 - `LexiconItem.importance?: 1 | 2 | 3 | 4 | 5`, where 1 is everyday core and 5 is rare. A missing value counts as 3.
 - `tools/importance` drafts the values from course usage: the number of lessons, exercises and dialogue lines using the item, its kind, and the 07-syllabus core frames. A native reviewer confirms the tier-1 list.
+- **Amended 2026-10-25 (audit CX-01):** course reuse alone made core words rare (إمّي, سنة, ناس at 5) and late niche words core (مكيّف at 2), so the level word lists of ADR 0022 come first: a word listed at A1 is tier 1–2, at A2 tier 2–3, a word in no list never better than 3, grammar always 3; reuse orders items within those bands, and chunks and frames keep their reuse tier. The whole lexicon was re-tiered with `--write --force` once; the validator warns on an A1 word whose item is tier 4–5.
 - The validator warns when the field is missing (warning, not error, until every unit has it).
 
 | Importance | 1 | 2 | 3 | 4 | 5 |

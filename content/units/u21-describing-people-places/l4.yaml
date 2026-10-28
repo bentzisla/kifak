@@ -25,14 +25,6 @@ exercises:
   item: f.ahla_min_X
 - kind: intro_card
   item: w.akbar
-- kind: intro_card
-  item: w.azghar
-- kind: intro_card
-  item: w.atwal
-- kind: intro_card
-  item: w.ahla
-- kind: intro_card
-  item: w.ahsan
 - kind: tip_card
   titleHe: "יותר: מילה אחת, ואחריה {ar:من}"
   bodyHe: |-
@@ -59,6 +51,51 @@ exercises:
   examples:
   - ar: القهوة أحلى من الشاي
     heTranslit: אִלְאַהְוֶה אַחְלַא מִן אִשַּׁאי
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: כרים גדול (מבוגר) מסמירה."
+  target:
+    ar: كريم أكبر من سميرة.
+    heTranslit: כַּרִים אַכְבַּר מִן סַמִירַה.
+- kind: intro_card
+  item: w.azghar
+- kind: intro_card
+  item: w.atwal
+- kind: intro_card
+  item: w.ahla
+- kind: tile_build
+  promptHe: המטבח קטן מהסלון
+  answer:
+    ar: المطبخ أزغر من الصالون.
+    heTranslit: אִלְמַטְבַּח' אַזְע'ַר מִן אִסַּאלוֹן.
+  distractors:
+  - البيت
+  - أطول
+- kind: tile_build
+  promptHe: כרים גבוה מסמירה
+  answer:
+    ar: كريم أطول من سميرة.
+    heTranslit: כַּרִים אַטְוַל מִן סַמִירַה.
+  distractors:
+  - أكبر
+  - جودي
+- kind: listen_type
+  audio:
+    ar: القهوة أحلى من الشاي.
+    heTranslit: אִלְאַהְוֶה אַחְלַא מִן אִשַּׁאי.
+  answers:
+  - القهوة أحلى من الشاي
+- kind: intro_card
+  item: w.ahsan
+- kind: what_would_you_say
+  situationHe: מספרים שהיום טוב יותר מאתמול.
+  options:
+  - ar: مبارح أحسن من اليوم.
+    heTranslit: מְבַּארֵח אַחְסַן מִן אִלְיוֹם.
+  - ar: اليوم أحسن من مبارح.
+    heTranslit: אִלְיוֹם אַחְסַן מִן מְבַּארֵח.
+  - ar: اليوم أحلى من الشغل.
+    heTranslit: אִלְיוֹם אַחְלַא מִן אִשֻּׁע'וֹל.
+  answer: 1
 - kind: say_he_to_ar
   promptHe: אני לא {עצלן|עצלנית}
   target:
@@ -76,12 +113,6 @@ exercises:
   target:
     ar: البيت أزرق، والباب أسود.
     heTranslit: אִלְבֵּית אַזְרַא, וְאִלְבַּאבּ אַסְוַד.
-- kind: listen_type
-  audio:
-    ar: القهوة أحلى من الشاي.
-    heTranslit: אִלְאַהְוֶה אַחְלַא מִן אִשַּׁאי.
-  answers:
-  - القهوة أحلى من الشاي
 - kind: tile_build
   promptHe: הים יפה יותר מהעבודה
   answer:
@@ -90,37 +121,6 @@ exercises:
   distractors:
   - القهوة
   - أحسن
-- kind: tile_build
-  promptHe: כרים גבוה מסמירה
-  answer:
-    ar: كريم أطول من سميرة.
-    heTranslit: כַּרִים אַטְוַל מִן סַמִירַה.
-  distractors:
-  - أكبر
-  - جودي
-- kind: tile_build
-  promptHe: המטבח קטן מהסלון
-  answer:
-    ar: المطبخ أزغر من الصالون.
-    heTranslit: אִלְמַטְבַּח' אַזְע'ַר מִן אִסַּאלוֹן.
-  distractors:
-  - البيت
-  - أطول
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: כרים גדול (מבוגר) מסמירה."
-  target:
-    ar: كريم أكبر من سميرة.
-    heTranslit: כַּרִים אַכְבַּר מִן סַמִירַה.
-- kind: what_would_you_say
-  situationHe: מספרים שהיום טוב יותר מאתמול.
-  options:
-  - ar: مبارح أحسن من اليوم.
-    heTranslit: מְבַּארֵח אַחְסַן מִן אִלְיוֹם.
-  - ar: اليوم أحسن من مبارح.
-    heTranslit: אִלְיוֹם אַחְסַן מִן מְבַּארֵח.
-  - ar: اليوم أحلى من الشغل.
-    heTranslit: אִלְיוֹם אַחְלַא מִן אִשֻּׁע'וֹל.
-  answer: 1
 - kind: fill_gap
   sentence:
     ar: أنا أكبر من أخوي، وأختي أزغر من أخوي

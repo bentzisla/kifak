@@ -9,6 +9,6 @@
     "typecheck": "tsc -p .",
     "test": "vitest run"
   },
-  "dependencies": { "@app/content-schema": "workspace:*", "@app/core": "workspace:*" },
+  "dependencies": { "@app/content-schema": "workspace:*", "@app/core": "workspace:*", "yaml": "^2.8.0" },
   "devDependencies": { "@types/node": "^22.0.0", "tsx": "^4.20.0", "typescript": "~5.9.0", "vitest": "^4.0.0" }
 }

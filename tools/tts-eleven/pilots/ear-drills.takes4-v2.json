@@ -1,0 +1,21 @@
+[
+ {
+  "key": "drill-t1a",
+  "takes": 3
+ },
+ {
+  "key": "drill-t2a",
+  "text": "بَشتغِل اليوم.",
+  "takes": 3
+ },
+ {
+  "key": "drill-t4b",
+  "text": "إنتِ تعبانِه؟",
+  "takes": 3
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "text": "صِيف",
+  "takes": 2
+ }
+]

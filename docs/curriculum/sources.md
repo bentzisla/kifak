@@ -1,23 +1,45 @@
-# Sources: what decides the course's Arabic
+# מקורות הערבית של הקורס
 
-Which reference settles which kind of question, and how much each is worth. Written 2026-10-28 from the full scan's [curriculum-sources report](../audit/2026-10-25-full-scan/reports/curriculum-sources.md) (SRC-09). Settled forms are logged one by one in [decisions.md](decisions.md); open questions are in [native-review-backlog.md](../native-review-backlog.md).
+מאיפה באה הערבית, ומי מכריע מה. נכתב בגל 3 של הסריקה המלאה (2026-10-25, ‏SRC-01–SRC-03, ‏SRC-09; ההחלטה D3). כל הכרעה על צורה נרשמת ב[יומן ההחלטות](decisions.md), עם המקור שעליו היא נשענת.
 
-**No native reviewer is available for now** ([ADR 0024](../adr/0024-work-without-a-native-reviewer.md)), so the top authority below is mostly empty. Nothing a lower source says replaces a form the course already teaches; it can only add an accepted alternative or a question for the backlog.
+## מי מכריע
 
-## Authority, in order
+| שאלה | מי מכריע, לפי הסדר | כלל |
+|---|---|---|
+| האם הצורה קיימת וטבעית בערבית פלסטינית מדוברת? | 1. דובר ילידי (לשינוי בכל הקורס: שני דוברים מאזורים שונים) 2. מילון או קורפוס (למטה) 3. מדרסה, כגיבוי בלבד 4. מודל, למיון בלבד | מודל לא מעביר פריט מ-`draft` ולא סוגר הכרעה |
+| איזו צורה מלמדים ואיזו "תשמעו גם" | שני מקורות בלתי תלויים, ורישום ביומן | דובר אחד יכול להוסיף "תשמעו גם"; החלפת הצורה הנלמדת דורשת מקור שני |
+| הגייה (ق ث ذ ج ض ظ, ‏ة בסוף) | הכללים של בן ב-[docs/04 §2–§4](../04-curriculum.md), ושמיעה של דובר | הכללים הקבועים (ق=א, ث=ת, ذ=ד, ج=ג', ض=צ') נשארים; רק מה שלא הוכרע עובר לבדיקה |
+| תעתיק עברי של צליל | docs/04 §4 ובן | נבדק בשמיעה, לא בקריאה של דובר באותיות עבריות |
+| תרגום ומילים דומות לעברית | בן ודובר שיודע עברית | |
+| תוכן תרבותי ודתי (חגים, אבל, ברכות) | דוברים מהקהילה הנוגעת (מוסלמים, נוצרים, דרוזים) | |
+| שמע | אוזן של בן לקצב ולבהירות; דובר לניב | ADR 0015 |
+| רשימת המילים לכל רמה (`content/reference/level-vocab.yaml`) | דובר ונתוני שכיחות | הרשימה נכתבה בידי מודל; היא לא "תקן" עד שדובר עובר עליה (K36) |
 
-| # | Source | Settles | Limits |
-|---|---|---|---|
-| 1 | **Ben** (owner) | Course-wide conventions: ق as א (glottal stop), ث as t, ذ as d, ج as ž (ג'), ض written צ', the reference dialect, which form is taught when two are attested | Not a native speaker; his ear is the gate for every clip (ADR 0015 §5b), not for what natives say |
-| 2 | **Ben's teacher** ([lesson notes](audit/native-teacher-2026-10-23.md), [question sheet](audit/teacher-questions-2026-10-24.md)) | Whether a form is natural; the ة rule (-a after خ ح ع ض ظ ق أ ص ط and usually ر, else -e); everyday word choice | The only identified human native source. One speaker from the Galilee: a form she uses may be regional (SRC-03), so a change she suggests to a global form is logged as hers and the other form stays accepted |
-| 3 | **A second native speaker** from another region | Which of the teacher's forms are local | None yet (backlog P3) |
-| 4 | **Published references**: Elihay, *The Olive Tree Dictionary* (Palestinian, transliterated, Jerusalem-based); the Curras corpus (Birzeit; research licence, internal checks only); MADAR (Jerusalem sentences); academic grammars of Palestinian Arabic | That a form exists and is Palestinian; region notes | Not in the repo; none has been used systematically yet. Useful for *attesting* an alternative (ADR 0024 §3), not for changing a taught form |
-| 5 | **Madrasa** (Israeli spoken-Arabic course for Hebrew speakers; Ben's PDFs in `C:\dev\madrasa`: 8 topic sheets and 3 vocabulary books, two of them scanned without a text layer) | Fallback for a word nobody above has given: colours, animals, food, vehicles, professions, the clock, question words | Writes ק for ق and has its own transliteration: take the word, never its spelling rules; never overrides 1–3; copyrighted, so nothing is copied into the repo |
-| 6 | **The earlier review rounds** ([u01–u11](audit/native-review.md), [u12–u20](audit/native-review-u12-u20.md), answers in `audit/native-review-responses/`) | Nothing on their own | Provenance unverified: part of the answers is model output (SRC-02). A decision resting only on them is `proposed` in decisions.md |
-| 7 | **Models** (the content agents, the audit, a second-ear triage of audio) | Triage only: they find doubts, propose alternatives, check consistency against 1–5 | Never settle a form, never set a review status, never called "native review" |
+## המקורות שיש היום
 
-## Tools that check against these
+| מקור | מה הוא | מעמד |
+|---|---|---|
+| המורה של בן (גליל) | מחברת שיעורים: [הערות 2026-10-23](audit/native-teacher-2026-10-23.md), [שאלות 2026-10-24](audit/teacher-questions-2026-10-24.md) | המקור הילידי היחיד שזוהה. דוברת אחת מאזור אחד: צורה שלה שמשנה את כל הקורס צריכה מקור שני, או נשארת "תשמעו גם" |
+| "שלושה דוברים", סבב 1 (u01–u11) וסבב 2 (u12–u20) | [`audit/native-review-responses`](audit/native-review-responses/1.md), סיכומים ב-[native-review.md](audit/native-review.md) ו-[native-review-u12-u20.md](audit/native-review-u12-u20.md) | **לא מאומת** (D3). לפחות שניים מששת הקבצים הם פלט של מודל ("אני לא דובר יליד", "אם תרצה, אני יכול להוציא…"). הכרעה שנשענת רק עליהם היא `proposed` |
+| docs/04 §2–§4 | חוקת הניב והתעתיק | נכתבה בפרויקט (בן ומודל). לא נבדקה מול מקור חיצוני |
+| `content/lint/msa-blocklist.yaml` | רשימת צורות ספרותיות אסורות | שומרת מספרותית; לא רואה צורות אזוריות |
+| מדרסה (`C:\dev\madrasa` במחשב של בן: 8 דפי נושא ו-3 ספרי אוצר מילים, שניים מהם סרוקים) | קורס ערבית מדוברת לדוברי עברית | גיבוי לשאלות בלי תשובה בלבד. כותבים בו ק ל-ق, וזה לא משנה את כללי הקורס. לא נכנס למאגר (זכויות יוצרים) |
+| ElevenLabs (ומעט Azure) | קולות סינתטיים | מה שהלומד שומע. נשמע אצל בן; דובר עוד לא אישר שהקולות נשמעים פלסטיניים (SRC-07) |
+| `tools/translit` | תעתיק לפי חוקים | בדיקה עצמית של `heTranslit`, לא מקור |
 
-- `content/lint/msa-blocklist.yaml` and `tools/validate-content`: MSA and listed Egyptian/Gulf forms (docs/04 §3). Blind to regional forms.
-- `tools/translit`: the transliteration rules of docs/04 §4. A consistency check, not a source.
-- `content/reference/level-vocab.yaml` (ADR 0022): which words each level needs. Model-written, waiting for a native check (backlog P8).
+## מקורות חיצוניים לבדיקה
+
+| מקור | טוב בשביל | הסתייגות |
+|---|---|---|
+| Elihay, *The Olive Tree Dictionary* (Minerva, 2007): מילון מתועתק של ערבית מדוברת פלסטינית, כ-9,000 ערכים | האם המילה קיימת, משלב, נטיות, משפטי דוגמה | ממוקד ירושלים, תעתיק לטיני, 2007 |
+| ספרי הלימוד של אליחי בעברית | בחירות תעתיק שכבר בשימוש בארץ | לבדוק מהדורה |
+| קורפוס Curras (ביר זית) | האם הצורה מופיעה, כתיב (CODA) | קטן, מהגדה; רישיון מחקר, לבדיקה פנימית בלבד |
+| MADAR (משפטים מקבילים לפי עיר, כולל ירושלים) | משפט מדובר מול המקבילה הירושלמית | תחום התיירות בלבד |
+| דקדוקים אקדמיים (Shahin, Rosenhouse) | עובדות אזוריות: ق, ج, ‏-e/-a, כינויים, שלילה | לא לומדי, לקרוא לפי צורך |
+| תוכנית "יא סלאם" ותוכנית משרד החינוך לערבית מדוברת | מה מלמדים קודם לדוברי עברית | לברר זמינות |
+
+## מה חסר
+
+- דובר שני מאזור אחר (ירושלים, המשולש, הגדה), ודוברים לתוכן התרבותי.
+- דף בדיקה שמתחיל בשמיעה: הדובר שומע את הקליפ ובוחר "טבעי / לא טבעי / תלוי באזור / אני אומר כך". את הפריטים מדרגים לפי חשיבות ולפי כמה פעמים הם מופיעים (גל 4 של הסריקה).
+- בדיקת קורפוס אוטומטית (כלי שעוד לא קיים): היא הייתה מסמנת צורות כמו دان ו-هناك.

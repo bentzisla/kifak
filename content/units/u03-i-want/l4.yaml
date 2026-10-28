@@ -26,40 +26,50 @@ exercises:
   item: w.biddo
 - kind: intro_card
   item: w.biddha
-- kind: intro_card
-  item: c.ma_biddi
 - kind: grammar_tip
-- kind: fill_gap
-  meaningHe: ג'ודי רוצה מיץ
-  sentence:
-    ar: جودي بدّها عصير
-    heTranslit: ג'וּדִי בִּדְּהַא עַצִיר
-  gapIndex: 1
-  explainHe: 'ג''ודי היא "היא", לכן הסיומת ـها: بدّها = היא רוצה.'
-  options:
-  - بدّي
-  - بدّها
-  - بدّو
-  answer: 1
 - kind: fill_gap
   meaningHe: כרים רוצה קפה
   sentence:
     ar: كريم بدّو قهوة
     heTranslit: כַּרִים בִּדּוֹ אַהְוֶה
   gapIndex: 1
-  explainHe: 'כרים הוא "הוא", לכן הסיומת ـو: بدّو = הוא רוצה.'
+  explainHe: 'כרים הוא "הוא", לכן הסיומת {ar:ـو}: {ar:بدّو} = הוא רוצה.'
   options:
   - بدّها
   - بدّو
   - بدّي
   answer: 1
 - kind: fill_gap
+  meaningHe: ג'ודי רוצה מיץ
+  sentence:
+    ar: جودي بدّها عصير
+    heTranslit: ג'וּדִי בִּדְּהַא עַצִיר
+  gapIndex: 1
+  explainHe: 'ג''ודי היא "היא", לכן הסיומת {ar:ـها}: {ar:بدّها} = היא רוצה.'
+  options:
+  - بدّي
+  - بدّها
+  - بدّو
+  answer: 1
+- kind: intro_card
+  item: c.ma_biddi
+- kind: tile_build
+  promptHe: אני לא רוצה סוכר
+  explainHe: '{ar:ما} בא לפני {ar:بدّي} ומכחישה אותה. הסיומת {ar:ـي} נשארת: {ar:ما بدّي} = אני לא רוצה.'
+  answer:
+    ar: ما بدّي سكّر
+    heTranslit: מַא בִּדִּי סֻכַּר
+  distractors:
+  - بدّك
+  - شوي
+  - شاي
+- kind: fill_gap
   meaningHe: כרים, אתה רוצה סוכר?
   sentence:
     ar: يا كريم بدّك سكّر؟
     heTranslit: יַא כַּרִים בִּדַּכּ סֻכַּר?
   gapIndex: 2
-  explainHe: 'פונים אל כרים ("אתה"), לכן הסיומת היא ـك: بدّك.'
+  explainHe: 'פונים אל כרים ("אתה"), לכן הסיומת היא {ar:ـك}: {ar:بدّك}.'
   options:
   - بدّي
   - بدّك
@@ -76,29 +86,19 @@ exercises:
   - شاي
 - kind: type_ar
   promptHe: ג'ודי רוצה מיץ
-  explainHe: 'שם + بدّها: אין צורך במילה נפרדת ל"היא", הסיומת ـها עושה את העבודה.'
+  explainHe: 'שם + {ar:بدّها}: אין צורך במילה נפרדת ל"היא", הסיומת {ar:ـها} עושה את העבודה.'
   answers:
   - جودي بدّها عصير
   answersTranslit:
   - ג'וּדִי בִּדְּהַא עַצִיר
 - kind: tip_card
-  titleHe: 'לא רוצה? פשוט ما לפני بدّي'
-  bodyHe: 'כדי להגיד "לא רוצה" מוסיפים ما לפני بدّي: ما بدّي سكّر. זה הכול, אין צורך בשום מילה נוספת ואין שינוי אחר במשפט. בספרים אומרים لا أريد או ليس; בשיחה נשארים עם ما بدّي.'
+  titleHe: 'לא רוצה? פשוט {ar:ما} לפני {ar:بدّي}'
+  bodyHe: 'כדי להגיד "לא רוצה" מוסיפים {ar:ما} לפני {ar:بدّي}: {ar:ما بدّي سكّر}. זה הכול, אין צורך בשום מילה נוספת ואין שינוי אחר במשפט. בספרים אומרים {ar:لا أريد} או {ar:ليس}; בשיחה נשארים עם {ar:ما بدّي}.'
   examples:
   - ar: ما بدّي سكّر
     heTranslit: מַא בִּדִּי סֻכַּר
   - ar: ما بدّي شي
     heTranslit: מַא בִּדִּי שִי
-- kind: tile_build
-  promptHe: אני לא רוצה סוכר
-  explainHe: 'ما בא לפני بدّي ומכחישה אותה. הסיומת ـي נשארת: ما بدّي = אני לא רוצה.'
-  answer:
-    ar: ما بدّي سكّر
-    heTranslit: מַא בִּדִּי סֻכַּר
-  distractors:
-  - بدّك
-  - شوي
-  - شاي
 - kind: say_he_to_ar
   promptHe: אני מירושלים
   target:
@@ -107,9 +107,9 @@ exercises:
 - kind: listen_type
   audio:
     ar: سميرة بدّها حليب
-    heTranslit: סַמִירַה בִּדְּהַא חַלִיב
+    heTranslit: סַמִירַה בִּדְּהַא חַלִיבּ
   answers:
-    - سميرة بدّها حليب
+  - سميرة بدّها حليب
 - kind: say_he_to_ar
   promptHe: תודה רבה
   target:
@@ -117,7 +117,7 @@ exercises:
     heTranslit: שֻכְּרַן כְּתִיר
 - kind: tile_build
   promptHe: אני לא רוצה כלום
-  explainHe: 'شي = "משהו", ולכן ما بدّي شي = "אני לא רוצה שום דבר". אין כאן מילה נפרדת ל"כלום".'
+  explainHe: '{ar:شي} = "משהו", ולכן {ar:ما بدّي شي} = "אני לא רוצה שום דבר". אין כאן מילה נפרדת ל"כלום".'
   answer:
     ar: ما بدّي شي
     heTranslit: מַא בִּדִּי שִי

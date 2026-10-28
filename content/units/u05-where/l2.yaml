@@ -23,12 +23,6 @@ exercises:
   item: w.bank
 - kind: intro_card
   item: w.soo
-- kind: intro_card
-  item: w.mahatta
-- kind: intro_card
-  item: w.matam
-- kind: intro_card
-  item: c.ween_elhammam
 - kind: tip_card
   titleHe: '{ar:ال} — ה׳ הידיעה'
   bodyHe: |-
@@ -50,15 +44,7 @@ exercises:
   - السوق
   - هناك
   - قريب
-  explainHe: 'שואלים وين ואז שם עם ال: البنك, לא "بنك". "הבנק" הוא ידוע, ולכן צריך ال.'
-- kind: listen_select
-  prompt: w.matam
-  options:
-  - 'מסעדה'
-  - 'בנק'
-  - 'שוק'
-  - 'תחנה'
-  answer: 0
+  explainHe: 'שואלים {ar:وين} ואז שם עם {ar:ال}: {ar:البنك}, לא "{ar:بنك}". "הבנק" הוא ידוע, ולכן צריך {ar:ال}.'
 - kind: tile_build
   promptHe: השוק שם
   answer:
@@ -68,7 +54,30 @@ exercises:
   - البنك
   - هون
   - وين
-  explainHe: 'ال+سوق נשמע אִסּוּא — הלמ"ד נבלעת בס'' ונשמעת כמו ס כפולה.'
+  explainHe: '{ar:ال}+{ar:سوق} נשמע אִסּוּא — הלמ"ד נבלעת בס'' ונשמעת כמו ס כפולה.'
+- kind: intro_card
+  item: w.mahatta
+- kind: intro_card
+  item: w.matam
+- kind: intro_card
+  item: c.ween_elhammam
+- kind: tile_build
+  promptHe: איפה התחנה?
+  answer:
+    ar: وين المحطّة؟
+    heTranslit: וֵין אִלְמַחַטַּה?
+  distractors:
+  - المطعم
+  - هون
+  - بعيد
+- kind: listen_select
+  prompt: w.matam
+  options:
+  - 'מסעדה'
+  - 'בנק'
+  - 'שוק'
+  - 'תחנה'
+  answer: 0
 - kind: speak
   target:
     ar: وين الحمّام؟
@@ -79,15 +88,6 @@ exercises:
   target:
     ar: في حمّام؟
     heTranslit: פִי חַמַּאם?
-- kind: tile_build
-  promptHe: איפה התחנה?
-  answer:
-    ar: وين المحطّة؟
-    heTranslit: וֵין אִלְמַחַטַּה?
-  distractors:
-  - المطعم
-  - هون
-  - بعيد
 - kind: speak
   target:
     ar: وين المطعم؟
@@ -97,7 +97,7 @@ exercises:
   promptHe: איפה תל אביב?
   target:
     ar: وين تل أبيب؟
-    heTranslit: וֵין תֵּל אַבִּיב?
+    heTranslit: וֵין תֵּל אַבִּיבּ?
 - kind: tile_build
   promptHe: איפה השירותים?
   answer:

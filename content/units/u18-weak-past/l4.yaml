@@ -26,16 +26,6 @@ exercises:
   item: c.ult
 - kind: intro_card
   item: c.aalet
-- kind: intro_card
-  item: c.ulna
-- kind: intro_card
-  item: c.aalu
-- kind: intro_card
-  item: c.hakeet
-  explainHe: '{ar:حكيت} פירושה "דיברתי" או "סיפרתי". התנועה האחרונה ארוכה, כמו ב"בכיתי".'
-- kind: intro_card
-  item: c.haka
-  explainHe: '{ar:حكى} פירושה "הוא סיפר", ו-{ar:حكت} פירושה "היא סיפרה". אצלה היוד נופלת.'
 - kind: tip_card
   titleHe: איך אומרים "אמרתי"
   bodyHe: |-
@@ -70,6 +60,13 @@ exercises:
   - אמרתי
   - אמרו
   answer: 0
+- kind: intro_card
+  item: c.ulna
+- kind: intro_card
+  item: c.aalu
+- kind: intro_card
+  item: c.hakeet
+  explainHe: '{ar:حكيت} פירושה "דיברתי" או "סיפרתי". התנועה האחרונה ארוכה, כמו ב"בכיתי".'
 - kind: listen_select
   prompt: c.ulna
   options:
@@ -78,16 +75,27 @@ exercises:
   - היא אמרה
   - הם אמרו
   answer: 0
+- kind: listen_select
+  prompt: c.aalu
+  options:
+  - אנחנו אמרנו
+  - הוא אמר
+  - הם אמרו
+  - היא אמרה
+  answer: 2
+  explainHe: '{ar:قالوا} = הם אמרו. הסיומת {ar:ـوا} בסוף פועל בעבר היא "הם".'
 - kind: tile_build
-  promptHe: כרים אמר ״אני הלכתי״ ({תרגם|תרגמי} את כל המשפט)
+  promptHe: אני דיברתי ערבית
   answer:
-    ar: "كريم قال: أنا رحت"
-    heTranslit: "כַּרִים אָאל: אַנַא רֻחְת"
+    ar: أنا حكيت عربيّ
+    heTranslit: אַנַא חַכֵּית עַרַבִּי
   distractors:
-  - جيت
+  - عبراني
+  - قلت
   - شفت
-  - حكيت
-  explainHe: המשפט כולו מתורגם, גם {ar:كريم قال} ("כרים אמר") וגם מה שהוא אמר.
+- kind: intro_card
+  item: c.haka
+  explainHe: '{ar:حكى} פירושה "הוא סיפר", ו-{ar:حكت} פירושה "היא סיפרה". אצלה היוד נופלת.'
 - kind: tile_build
   promptHe: ג'ודי דיברה עברית
   answer:
@@ -98,23 +106,15 @@ exercises:
   - قالت
   - عربيّ
 - kind: tile_build
-  promptHe: אני דיברתי ערבית
+  promptHe: כרים אמר ״אני הלכתי״ ({תרגם|תרגמי} את כל המשפט)
   answer:
-    ar: أنا حكيت عربيّ
-    heTranslit: אַנַא חַכֵּית עַרַבִּי
+    ar: "كريم قال: أنا رحت"
+    heTranslit: "כַּרִים אָאל: אַנַא רֻחְת"
   distractors:
-  - عبراني
-  - قلت
+  - جيت
   - شفت
-- kind: listen_select
-  prompt: c.aalu
-  options:
-  - אנחנו אמרנו
-  - הוא אמר
-  - הם אמרו
-  - היא אמרה
-  answer: 2
-  explainHe: '{ar:قالوا} = הם אמרו. הסיומת {ar:ـوا} בסוף פועל בעבר היא "הם".'
+  - حكيت
+  explainHe: המשפט כולו מתורגם, גם {ar:كريم قال} ("כרים אמר") וגם מה שהוא אמר.
 - kind: say_he_to_ar
   promptHe: אני ראיתי את השוק
   target:

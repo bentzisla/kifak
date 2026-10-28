@@ -21,12 +21,6 @@ exercises:
   item: f.nawi_X
 - kind: intro_card
   item: c.nawi_arooh
-- kind: intro_card
-  item: c.shu_nawi
-- kind: intro_card
-  item: c.nawi_asbah
-- kind: intro_card
-  item: c.mish_nawi
 - kind: tip_card
   titleHe: מתכוון זה {ar:ناوي}
   bodyHe: |-
@@ -63,12 +57,18 @@ exercises:
   - رح
   - مبارح
   - بدّي
+- kind: intro_card
+  item: c.shu_nawi
+- kind: intro_card
+  item: c.nawi_asbah
+- kind: intro_card
+  item: c.mish_nawi
 - kind: listen_select
   prompt: c.nawi_asbah
   options:
-    - אני {מתכוון|מתכוונת} ללכת
-    - אני {מתכוון|מתכוונת} לשחות
-    - אני {לא מתכוון|לא מתכוונת} לשחות
+  - אני {מתכוון|מתכוונת} ללכת
+  - אני {מתכוון|מתכוונת} לשחות
+  - אני {לא מתכוון|לא מתכוונת} לשחות
   answer: 1
 - kind: tile_build
   promptHe: "{אמור|אמרי} ש{אתה לא מתכוון|את לא מתכוונת} ללכת לעבודה."

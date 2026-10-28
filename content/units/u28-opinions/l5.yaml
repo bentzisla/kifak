@@ -41,6 +41,17 @@ exercises:
   item: w.mi2tine3
 - kind: intro_card
   item: c.3ala_kull_hal
+- kind: tip_card
+  titleHe: סוגרים ויכוח
+  bodyHe: |-
+    ויכוח טוב נגמר בחיוך:
+    - {ar:كلّ واحد إلو رأيو} = לכל אחד דעה משלו
+    - {ar:على كلّ حال} = בכל מקרה
+    - {ar:خلص، اتّفقنا!} = זהו, סגרנו!
+    מי שעוד לא השתכנע אומר {ar:مش مقتنع}, ואישה אומרת {ar:مش مقتنعة}.
+  examples:
+  - ar: خلص، اتّفقنا!
+    heTranslit: ח'ַלַצ, אִתַּפַאְנַא!
 - kind: listen_select
   prompt: c.3ala_kull_hal
   options:
@@ -53,17 +64,6 @@ exercises:
   item: c.kull_wahad_ilo_ra2yo
 - kind: intro_card
   item: c.ittafa2na
-- kind: tip_card
-  titleHe: סוגרים ויכוח
-  bodyHe: |-
-    ויכוח טוב נגמר בחיוך:
-    - {ar:كلّ واحد إلو رأيو} = לכל אחד דעה משלו
-    - {ar:على كلّ حال} = בכל מקרה
-    - {ar:خلص، اتّفقنا!} = זהו, סגרנו!
-    מי שעוד לא השתכנע אומר {ar:مش مقتنع}, ואישה אומרת {ar:مش مقتنعة}.
-  examples:
-  - ar: خلص، اتّفقنا!
-    heTranslit: ח'ַלַצ, אִתַּפַאְנַא!
 - kind: read_select
   prompt:
     ar: مش مقتنع، بس على كلّ حال، كلّ واحد إلو رأيو.

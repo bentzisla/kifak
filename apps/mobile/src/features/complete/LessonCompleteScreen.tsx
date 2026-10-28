@@ -28,6 +28,7 @@ import { correctHaptic } from '@/features/lesson/haptics';
 import { useLastResult } from '@/features/lesson/result';
 import { AppText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
 import { CharacterArt } from '@/features/characters/CharacterArt';
+import { fromMemoryLine } from '@/features/checkpoint/rubric';
 
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
@@ -127,6 +128,12 @@ export default function LessonCompleteScreen() {
   const checkpoint = isCheckpoint ? (outcome?.checkpoint ?? summary.checkpoint) : undefined;
   // A checkpoint's accuracy is its score (the share of speaking lines right first time), shown only when it was assessed.
   const pct = Math.round((checkpoint ? checkpoint.score : summary.accuracy) * 100);
+  const memory = checkpoint ? fromMemoryLine(checkpoint) : undefined;
+  const memoryNote = memory ? (
+    <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="complete-checkpoint-memory">
+      {memory}
+    </AppText>
+  ) : null;
   const goal = dailyGoalProgress(todayXp, goalXp);
   const goalDone = Math.min(goal.done, goal.goal);
   const words = summary.newItemsLearned.map((id) => lexicon[id]).filter((x) => x !== undefined);
@@ -409,6 +416,7 @@ export default function LessonCompleteScreen() {
           <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }}>
             {'אפשר לחזור על מה שפספסת ולנסות שוב, בלי הגבלה.'}
           </AppText>
+          {memoryNote}
         </View>
         {stats}
         {goalCard}
@@ -429,6 +437,7 @@ export default function LessonCompleteScreen() {
               בלי בדיקת דיבור הפעם
             </AppText>
           ) : null}
+          {memoryNote}
         </View>
         {stats}
         <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />

@@ -21,15 +21,6 @@ exercises:
   item: w.batn
 - kind: intro_card
   item: w.iid
-- kind: intro_card
-  item: w.3een
-- kind: intro_card
-  item: w.sinn
-- kind: intro_card
-  item: w.ijr
-- kind: intro_card
-  item: w.dahr
-  explainHe: "גב. אותו שורש כמו {ar:الظهر} (צהריים). התנועה אחרת: {ar:ضَهْر} מול {ar:الضُّهر}."
 # TODO(native): גוף הטיפ כותב {ar:الضُّهر} עם ض, אבל הפריט בלקסיקון הוא {ar:الظهر} עם ظ (אִטּ'ֻהְר). לבדוק איזו כתיבה נכונה; הערבית לא שונתה.
 - kind: tip_card
   titleHe: "{ar:ضهر} ו-{ar:الظهر}: אותו שורש"
@@ -61,15 +52,6 @@ exercises:
   - עין
   answer: 1
 - kind: listen_select
-  prompt: w.ijr
-  options:
-  - רגל
-  - גבר
-  - גב
-  - שן
-  answer: 0
-  explainHe: "{ar:إجر} פירושה \"רגל\". {ar:رجّال} פירושה \"גבר\", ואותה לא לומדים כאן."
-- kind: listen_select
   prompt: w.batn
   options:
   - עין
@@ -78,6 +60,12 @@ exercises:
   - בטן
   answer: 3
   explainHe: בערבית {ar:بطن} זכר. אומרים {ar:هاد بطن}.
+- kind: intro_card
+  item: w.3een
+- kind: intro_card
+  item: w.sinn
+- kind: intro_card
+  item: w.ijr
 - kind: match_pairs
   pairs:
   - ar:
@@ -100,6 +88,18 @@ exercises:
       ar: سنّ
       heTranslit: סִנּ
     he: שן
+- kind: listen_select
+  prompt: w.ijr
+  options:
+  - רגל
+  - גבר
+  - גב
+  - שן
+  answer: 0
+  explainHe: "{ar:إجر} פירושה \"רגל\". {ar:رجّال} פירושה \"גבר\", ואותה לא לומדים כאן."
+- kind: intro_card
+  item: w.dahr
+  explainHe: "גב. אותו שורש כמו {ar:الظهر} (צהריים). התנועה אחרת: {ar:ضَهْر} מול {ar:الضُّهر}."
 - kind: translate_select
   promptHe: גב
   options:

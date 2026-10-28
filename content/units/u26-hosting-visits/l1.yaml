@@ -39,6 +39,18 @@ exercises:
     heTranslit: תַעַאל עִנַּא עַלַא אִלְע'ַדַא.
   - ar: الله يخلّيك، إن شاء الله.
     heTranslit: אַלְלַה יְח'ַלִּיכּ, אִנְשַאלְלַה.
+- kind: tile_build
+  promptHe: בואי לבקר אותנו בשבת (מדברים עם סמירה)
+  answer:
+    ar: تعالي زورينا يوم السبت.
+    heTranslit: תַעַאלִי זוּרִינַא יוֹם אִסַּבְּת.
+  alsoAccept:
+  - ar: يوم السبت تعالي زورينا.
+    heTranslit: יוֹם אִסַּבְּת תַעַאלִי זוּרִינַא.
+  distractors:
+  - بكرا
+  - رحت
+  - مش
 - kind: listen_select
   prompt: w.3inna
   options:
@@ -47,17 +59,6 @@ exercises:
   - איתי
   - כאן
   answer: 0
-- kind: what_would_you_say
-  situationHe: אבו סמיר מזמין אותך לבקר אצלו בבית. {אתה שמח|את שמחה} להזמנה. מה {תענה|תעני}?
-  options:
-  - ar: مع السلامة!
-    heTranslit: מַע אִסַּלַאמֶה!
-  - ar: الله يخلّيك، إن شاء الله.
-    heTranslit: אַלְלַה יְח'ַלִּיכּ, אִנְשַאלְלַה.
-  - ar: ما فهمت.
-    heTranslit: מַא פְהִמְת.
-  answer: 1
-  explainHe: 'על הזמנה עונים בחום: {ar:الله يخلّيك} ("תודה רבה") ו-{ar:إن شاء الله}.'
 - kind: tile_build
   promptHe: בוא אלינו לארוחת צהריים (מדברים עם כרים)
   answer:
@@ -71,6 +72,8 @@ exercises:
   item: w.ziyara
 - kind: intro_card
   item: w.finjan
+- kind: intro_card
+  item: c.marra_tanye
 - kind: tip_card
   titleHe: פינג'אן, מילה שהעברית שינתה
   bodyHe: |-
@@ -81,8 +84,6 @@ exercises:
   examples:
   - ar: تعال عنّا على فنجان قهوة.
     heTranslit: תַעַאל עִנַּא עַלַא פִנְג'ַאן אַהְוֶה.
-- kind: intro_card
-  item: c.marra_tanye
 - kind: match_pairs
   pairs:
   - ar:
@@ -105,6 +106,17 @@ exercises:
       ar: إن شاء الله
       heTranslit: אִנְשַאלְלַה
     he: בעזרת השם
+- kind: what_would_you_say
+  situationHe: אבו סמיר מזמין אותך לבקר אצלו בבית. {אתה שמח|את שמחה} להזמנה. מה {תענה|תעני}?
+  options:
+  - ar: مع السلامة!
+    heTranslit: מַע אִסַּלַאמֶה!
+  - ar: الله يخلّيك، إن شاء الله.
+    heTranslit: אַלְלַה יְח'ַלִּיכּ, אִנְשַאלְלַה.
+  - ar: ما فهمت.
+    heTranslit: מַא פְהִמְת.
+  answer: 1
+  explainHe: 'על הזמנה עונים בחום: {ar:الله يخلّيك} ("תודה רבה") ו-{ar:إن شاء الله}.'
 - kind: translate_select
   promptHe: אני לא {יכול|יכולה} היום. פעם אחרת, בעזרת השם.
   options:
@@ -118,18 +130,6 @@ exercises:
     heTranslit: מַא בַּאְדַר. תַעַאל זוּרְנַא.
   answer: 0
   explainHe: 'כך מסרבים להזמנה בנימוס: {ar:مرّة ثانية} פירושו "פעם אחרת".'
-- kind: tile_build
-  promptHe: בואי לבקר אותנו בשבת (מדברים עם סמירה)
-  answer:
-    ar: تعالي زورينا يوم السبت.
-    heTranslit: תַעַאלִי זוּרִינַא יוֹם אִסַּבְּת.
-  alsoAccept:
-  - ar: يوم السبت تعالي زورينا.
-    heTranslit: יוֹם אִסַּבְּת תַעַאלִי זוּרִינַא.
-  distractors:
-  - بكرا
-  - رحت
-  - مش
 - kind: say_he_to_ar
   promptHe: אני לא {יכול|יכולה} לבוא היום, אני {עסוק|עסוקה}
   target:

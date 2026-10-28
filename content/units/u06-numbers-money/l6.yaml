@@ -34,6 +34,8 @@ exercises:
   item: w.kam
 - kind: intro_card
   item: w.si3r
+- kind: intro_card
+  item: w.mitein
 - kind: tip_card
   titleHe: "{ar:كم} או {ar:قدّيش}?"
   bodyHe: "על מחיר שואלים {ar:قدّيش}: {ar:قدّيش السعر؟} = כמה המחיר? כשסופרים דברים שואלים {ar:كم}, ואחריו השם ביחיד: {ar:كم كرسي في؟} = כמה כיסאות יש?"
@@ -52,20 +54,6 @@ exercises:
   - יש כיסא?
   - איפה הכיסא?
   answer: 0
-- kind: tile_build
-  explainHe: "אחרי {ar:كم} השם ביחיד: {ar:كم طاولة}, לא ״שולחנות״."
-  promptHe: כמה שולחנות יש?
-  answer:
-    ar: كم طاولة في؟
-    heTranslit: כַּם טַאוְלֶה פִי?
-  distractors:
-  - قدّيش
-  - عندي
-  - كرسي
-- kind: intro_card
-  item: w.mitein
-- kind: intro_card
-  item: w.tultmiyye
 - kind: read_select
   prompt:
     ar: السعر ميتين شيكل
@@ -76,14 +64,8 @@ exercises:
   - המחיר עשרים שקל
   - המחיר שלוש מאות שקל
   answer: 0
-- kind: say_he_to_ar
-  promptHe: כמה כיסאות אתה רוצה, כרים?
-  target:
-    ar: كم كرسي بدّك يا كريم؟
-    heTranslit: כַּם כֻּרְסִי בִּדַּכּ יַא כַּרִים?
-  alsoAccept:
-  - ar: كم كرسي بدّك؟
-    heTranslit: כַּם כֻּרְסִי בִּדַּכּ?
+- kind: intro_card
+  item: w.tultmiyye
 - kind: intro_card
   item: w.arba3miyye
 - kind: intro_card
@@ -110,6 +92,24 @@ exercises:
       ar: خمسمية
       heTranslit: ח'ַמְסְמִיֶּה
     he: '500'
+- kind: tile_build
+  explainHe: "אחרי {ar:كم} השם ביחיד: {ar:كم طاولة}, לא ״שולחנות״."
+  promptHe: כמה שולחנות יש?
+  answer:
+    ar: كم طاولة في؟
+    heTranslit: כַּם טַאוְלֶה פִי?
+  distractors:
+  - قدّيش
+  - عندي
+  - كرسي
+- kind: say_he_to_ar
+  promptHe: כמה כיסאות אתה רוצה, כרים?
+  target:
+    ar: كم كرسي بدّك يا كريم؟
+    heTranslit: כַּם כֻּרְסִי בִּדַּכּ יַא כַּרִים?
+  alsoAccept:
+  - ar: كم كرسي بدّك؟
+    heTranslit: כַּם כֻּרְסִי בִּדַּכּ?
 - kind: type_ar
   promptHe: איך אומרים {b:חמש מאות}?
   answers:

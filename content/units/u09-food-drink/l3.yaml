@@ -27,14 +27,6 @@ exercises:
   item: w.helw
 - kind: intro_card
   item: w.shbaan
-- kind: intro_card
-  item: c.sahhteen
-- kind: intro_card
-  item: w.enab
-- kind: intro_card
-  item: w.rumman
-- kind: intro_card
-  item: w.lahm
 - kind: tip_card
   titleHe: ⚠ {ar:لحم} היא בשר, לא לחם
   bodyHe: |-
@@ -45,6 +37,17 @@ exercises:
     heTranslit: בִּדִּי אַאכוֹל לַחְם
   - ar: بدّي آكل خبز
     heTranslit: בִּדִּי אַאכוֹל ח'ֻבְּז
+- kind: intro_card
+  item: c.sahhteen
+- kind: intro_card
+  item: w.enab
+- kind: intro_card
+  item: w.rumman
+- kind: listen_type
+  audio: c.sahhteen
+  answers:
+  - صحّتين
+  - صحتين
 - kind: match_pairs
   pairs:
   - ar:
@@ -57,7 +60,7 @@ exercises:
     he: מתוק
   - ar:
       ar: شبعان
-      heTranslit: שַבְעַאן
+      heTranslit: שַבְּעַאן
     he: שבע
   - ar:
       ar: عنب
@@ -67,15 +70,8 @@ exercises:
       ar: رمّان
       heTranslit: רֻמַּאן
     he: רימון
-- kind: tile_build
-  promptHe: האוכל טעים מאוד!
-  answer:
-    ar: الأكل زاكي كتير!
-    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר!
-  distractors:
-  - حلو
-  - لحم
-  - شبعان
+- kind: intro_card
+  item: w.lahm
 - kind: tile_build
   promptHe: אני רוצה לאכול אורז ובשר
   answer:
@@ -86,26 +82,30 @@ exercises:
   - زاكي
   - عنب
 - kind: tile_build
+  promptHe: האוכל טעים מאוד!
+  answer:
+    ar: الأكل زاكي كتير!
+    heTranslit: אִלְאַכֶל זַאכִּי כְּתִיר!
+  distractors:
+  - حلو
+  - لحم
+  - شبعان
+- kind: tile_build
   promptHe: אני {שבע|שבעה}. האוכל טעים מאוד!
   answer:
     ar: أنا شبعان. الأكل زاكي كتير! / أنا شبعانة. الأكل زاكي كتير!
-    heTranslit: אַנַא שַבְעַאן. אִלְאַכֶל זַאכִּי כְּתִיר! / אַנַא שַבְעַאנֶה. אִלְאַכֶל זַאכִּי כְּתִיר!
+    heTranslit: אַנַא שַבְּעַאן. אִלְאַכֶל זַאכִּי כְּתִיר! / אַנַא שַבְּעַאנֶה. אִלְאַכֶל זַאכִּי כְּתִיר!
     byGender:
       m:
         ar: أنا شبعان. الأكل زاكي كتير!
-        heTranslit: אַנַא שַבְעַאן. אִלְאַכֶל זַאכִּי כְּתִיר!
+        heTranslit: אַנַא שַבְּעַאן. אִלְאַכֶל זַאכִּי כְּתִיר!
       f:
         ar: أنا شبعانة. الأكل زاكي كتير!
-        heTranslit: אַנַא שַבְעַאנֶה. אִלְאַכֶל זַאכִּי כְּתִיר!
+        heTranslit: אַנַא שַבְּעַאנֶה. אִלְאַכֶל זַאכִּי כְּתִיר!
   distractors:
   - جوعان
   - رمّان
   - حلو
-- kind: listen_type
-  audio: c.sahhteen
-  answers:
-  - صحّتين
-  - صحتين
 - kind: say_he_to_ar
   promptHe: אני רוצה לאכול ביצים ולחם
   target:
@@ -115,7 +115,7 @@ exercises:
   promptHe: אין חלב. אני רוצה רק קפה
   target:
     ar: ما في حليب. بدّي قهوة بس
-    heTranslit: מַא פִי חַלִיב. בִּדִּי אַהְוֶה בַּס
+    heTranslit: מַא פִי חַלִיבּ. בִּדִּי אַהְוֶה בַּס
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: הענבים מתוקים, וגם הרימון מתוק"
   target:

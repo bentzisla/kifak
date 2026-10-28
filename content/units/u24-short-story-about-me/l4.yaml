@@ -24,12 +24,6 @@ exercises:
   item: f.saar_X
 - kind: intro_card
   item: w.fajaa
-- kind: intro_card
-  item: c.surt_ta3baan
-- kind: intro_card
-  item: c.saarat_sa3a
-- kind: intro_card
-  item: c.shu_saar_ma3ak
 - kind: tip_card
   titleHe: נהיה וקרה
   bodyHe: |-
@@ -56,6 +50,31 @@ exercises:
   - פתאום
   - להפך
   answer: 2
+- kind: intro_card
+  item: c.surt_ta3baan
+- kind: intro_card
+  item: c.saarat_sa3a
+- kind: intro_card
+  item: c.shu_saar_ma3ak
+- kind: fill_gap
+  sentence:
+    ar: أنا صرت تعبان بعد الشغل. / أنا صرت تعبانة بعد الشغل.
+    heTranslit: אַנַא צִרְת תַּעְבַּאן בַּעְד אִשֻּׁע'וֹל. / אַנַא צִרְת תַּעְבַּאנֶה בַּעְד אִשֻּׁע'וֹל.
+    byGender:
+      m:
+        ar: أنا صرت تعبان بعد الشغل.
+        heTranslit: אַנַא צִרְת תַּעְבַּאן בַּעְד אִשֻּׁע'וֹל.
+      f:
+        ar: أنا صرت تعبانة بعد الشغل.
+        heTranslit: אַנַא צִרְת תַּעְבַּאנֶה בַּעְד אִשֻּׁע'וֹל.
+  gapIndex: 1
+  options:
+  - رح
+  - ما
+  - صرت
+  answer: 2
+  meaningHe: נהייתי {עייף|עייפה} אחרי העבודה.
+  explainHe: מי שמספר על עצמו אומר {ar:صرت}.
 - kind: tile_build
   promptHe: ופתאום השעה נהייתה שש
   answer:
@@ -86,25 +105,6 @@ exercises:
   answer: 1
   meaningHe: ופתאום השעה נהייתה שש.
   explainHe: כאן מדברים על השעה, שהיא נקבה, ולכן אומרים {ar:صارت}.
-- kind: fill_gap
-  sentence:
-    ar: أنا صرت تعبان بعد الشغل. / أنا صرت تعبانة بعد الشغل.
-    heTranslit: אַנַא צִרְת תַּעְבַּאן בַּעְד אִשֻּׁע'וֹל. / אַנַא צִרְת תַּעְבַּאנֶה בַּעְד אִשֻּׁע'וֹל.
-    byGender:
-      m:
-        ar: أنا صرت تعبان بعد الشغل.
-        heTranslit: אַנַא צִרְת תַּעְבַּאן בַּעְד אִשֻּׁע'וֹל.
-      f:
-        ar: أنا صرت تعبانة بعد الشغل.
-        heTranslit: אַנַא צִרְת תַּעְבַּאנֶה בַּעְד אִשֻּׁע'וֹל.
-  gapIndex: 1
-  options:
-  - رح
-  - ما
-  - صرت
-  answer: 2
-  meaningHe: נהייתי {עייף|עייפה} אחרי העבודה.
-  explainHe: מי שמספר על עצמו אומר {ar:صرت}.
 - kind: type_ar
   promptHe: פתאום השעה נהייתה שש
   answers:

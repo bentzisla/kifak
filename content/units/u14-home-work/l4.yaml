@@ -36,14 +36,6 @@ exercises:
   item: c.biddi_arawweh
 - kind: intro_card
   item: f.biddi_arawweh_X
-- kind: intro_card
-  item: w.ijtimaa3
-- kind: intro_card
-  item: f.endi_ijtimaa3_X
-- kind: intro_card
-  item: g.idafa_ta
-- kind: intro_card
-  item: w.risale
 - kind: tip_card
   titleHe: בסמיכות ה-ה' הופכת ל-ת'
   bodyHe: |-
@@ -73,6 +65,36 @@ exercises:
   examples:
   - ar: المفتاح اللي على التخت.
     heTranslit: אִלְמִפְתַאח אִלִּי עַלַא אִתַּחְ'תּ.
+- kind: tile_build
+  promptHe: המפתח שעל המיטה.
+  answer:
+    ar: المفتاح اللي على التخت.
+    heTranslit: אִלְמִפְתַאח אִלִּי עַלַא אִתַּחְ'תּ.
+  distractors:
+  - كرسي
+  - باب
+  - دفتر
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני רוצה ללכת הביתה."
+  target:
+    ar: بدّي أروّح.
+    heTranslit: בִּדִּי אַרַוֵּח.
+- kind: intro_card
+  item: w.ijtimaa3
+- kind: intro_card
+  item: f.endi_ijtimaa3_X
+- kind: intro_card
+  item: g.idafa_ta
+- kind: intro_card
+  item: w.risale
+- kind: listen_select
+  prompt: w.risale
+  options:
+  - משרד
+  - ישיבה
+  - מכתב
+  - מחברת
+  answer: 2
 - kind: fill_gap
   meaningHe: חדר השינה מאחורי המטבח
   explainHe: "בסמיכות {ar:غرفة النوم} (חדר השינה) אין ה' הידיעה על המילה הראשונה, כמו בעברית. ה' בסוף {ar:غرفة} נשמעת ת'."
@@ -112,15 +134,6 @@ exercises:
   - مفتاح
   - رسالة
 - kind: tile_build
-  promptHe: המפתח שעל המיטה.
-  answer:
-    ar: المفتاح اللي على التخت.
-    heTranslit: אִלְמִפְתַאח אִלִּי עַלַא אִתַּחְ'תּ.
-  distractors:
-  - كرسي
-  - باب
-  - دفتر
-- kind: tile_build
   promptHe: אני רוצה ללכת הביתה. אני לא רוצה ללכת לחיפה.
   answer:
     ar: بدّي أروّح. ما بدّي أروح على حيفا.
@@ -134,11 +147,6 @@ exercises:
   target:
     ar: المفتاح معي.
     heTranslit: אִלְמִפְתַאח מַעִי.
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני רוצה ללכת הביתה."
-  target:
-    ar: بدّي أروّح.
-    heTranslit: בִּדִּי אַרַוֵּח.
 - kind: say_he_to_ar
   promptHe: יש לי פגישה ביום חמישי
   target:
@@ -147,11 +155,3 @@ exercises:
   alsoAccept:
   - ar: عندي اجتماع يوم الخميس
     heTranslit: עִנְדִי אִגְ'תִמַאע יוֹם אִלְח'ַמִיס
-- kind: listen_select
-  prompt: w.risale
-  options:
-  - משרד
-  - ישיבה
-  - מכתב
-  - מחברת
-  answer: 2

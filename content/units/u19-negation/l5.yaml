@@ -21,8 +21,6 @@ exercises:
   item: c.ma_fi_wala_ishi
 - kind: intro_card
   item: c.ma_zabat
-- kind: intro_card
-  item: c.lesh_ma
 - kind: tip_card
   titleHe: '{ar:ولا إشي} זה כלום'
   bodyHe: |-
@@ -42,7 +40,7 @@ exercises:
     {ar:ليش ما رحت؟} פירושו "למה לא הלכת?".
   examples:
   - ar: ما زبط
-    heTranslit: מַא זַבַט
+    heTranslit: מַא זַבַּט
   - ar: ليش ما رحت؟
     heTranslit: לֵיש מַא רֻחְת?
 - kind: tile_build
@@ -54,15 +52,13 @@ exercises:
   - شو
   - مش
   - لأ
-- kind: listen_select
-  prompt:
-    ar: ما في ولا إشي.
-    heTranslit: מַא פִי וַלַא אִשִי.
-  options:
-    - שום דבר לא הסתדר
-    - אני עוד לא אכלתי
-    - אין כלום
-  answer: 2
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: שום דבר לא הסתדר."
+  target:
+    ar: ما زبط ولا إشي.
+    heTranslit: מַא זַבַּט וַלַא אִשִי.
+- kind: intro_card
+  item: c.lesh_ma
 - kind: what_would_you_say
   situationHe: חבר (גבר) לא הגיע לעבודה. {שאל|שאלי} אותו למה לא הלך.
   options:
@@ -76,11 +72,15 @@ exercises:
     heTranslit: מַא רֻחְת
   answer: 0
   explainHe: לגבר אומרים {ar:ليش ما رحت؟}, ולאישה {ar:ليش ما رحتي؟}.
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: שום דבר לא הסתדר."
-  target:
-    ar: ما زبط ولا إشي.
-    heTranslit: מַא זַבַט וַלַא אִשִי.
+- kind: listen_select
+  prompt:
+    ar: ما في ولا إشي.
+    heTranslit: מַא פִי וַלַא אִשִי.
+  options:
+  - שום דבר לא הסתדר
+  - אני עוד לא אכלתי
+  - אין כלום
+  answer: 2
 - kind: say_he_to_ar
   promptHe: אני עוד לא אכלתי
   target:
@@ -197,13 +197,13 @@ exercises:
   - speaker: user
     text:
       ar: لسّا ما نمت. صرت تعبان. / صرت تعبانة. ما زبط ولا إشي. مع السلامة.
-      heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאן. / צִרְת תַּעְבַּאנֶה. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.
+      heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאן. / צִרְת תַּעְבַּאנֶה. מַא זַבַּט וַלַא אִשִי. מַע אִסַּלַאמֶה.
       byGender:
         m:
           ar: لسّا ما نمت. صرت تعبان. ما زبط ولا إشي. مع السلامة.
-          heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאן. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.
+          heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאן. מַא זַבַּט וַלַא אִשִי. מַע אִסַּלַאמֶה.
         f:
           ar: لسّا ما نمت. صرت تعبانة. ما زبط ولا إشي. مع السلامة.
-          heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאנֶה. מַא זַבַט וַלַא אִשִי. מַע אִסַּלַאמֶה.
+          heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאנֶה. מַא זַבַּט וַלַא אִשִי. מַע אִסַּלַאמֶה.
     userTask: speak
     hintHe: "{אמור|אמרי} שעוד לא ישנת, ש{נהיית עייף|נהיית עייפה}, ששום דבר לא הסתדר, ו{היפרד|היפרדי}"

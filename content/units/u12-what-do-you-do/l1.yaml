@@ -24,14 +24,6 @@ exercises:
   item: c.shu_shughlak
 - kind: intro_card
   item: f.bashtghil_X
-- kind: intro_card
-  item: c.btishtghil
-- kind: intro_card
-  item: w.shirke
-- kind: intro_card
-  item: w.doktor
-- kind: intro_card
-  item: c.kull_yom
 - kind: tip_card
   titleHe: שואלים במה עובדים עם {ar:بتشتغل}
   bodyHe: |-
@@ -44,14 +36,14 @@ exercises:
   - ar: شو بتشتغل؟
     heTranslit: שוּ בְּתִשְתְע'ֵל?
   - ar: بشتغل مبرمج / بشتغل مبرمجة
-    heTranslit: בַּשְתְע'ֵל מְבַרְמֶג' / בַּשְתְע'ֵל מְבַרְמְג'ֶה
+    heTranslit: בַּשְתְע'ֵל מְבַּרְמֶג' / בַּשְתְע'ֵל מְבַּרְמְג'ֶה
     byGender:
       m:
         ar: بشتغل مبرمج
-        heTranslit: בַּשְתְע'ֵל מְבַרְמֶג'
+        heTranslit: בַּשְתְע'ֵל מְבַּרְמֶג'
       f:
         ar: بشتغل مبرمجة
-        heTranslit: בַּשְתְע'ֵל מְבַרְמְג'ֶה
+        heTranslit: בַּשְתְע'ֵל מְבַּרְמְג'ֶה
 - kind: listen_select
   prompt: w.shughol
   options:
@@ -68,6 +60,12 @@ exercises:
   - במה {אתה עובד|את עובדת}?
   - איפה חיפה?
   answer: 2
+- kind: intro_card
+  item: c.btishtghil
+- kind: intro_card
+  item: w.shirke
+- kind: intro_card
+  item: w.doktor
 - kind: listen_select
   prompt: c.btishtghil
   options:
@@ -76,6 +74,17 @@ exercises:
   - כל יום
   - חברה
   answer: 1
+- kind: tile_build
+  promptHe: אני {עובד|עובדת} בחברה בחיפה
+  answer:
+    ar: بشتغل في شركة في حيفا
+    heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא
+  distractors:
+  - مبرمج
+  - دكتور
+  - يوم
+- kind: intro_card
+  item: c.kull_yom
 - kind: match_pairs
   pairs:
   - ar:
@@ -110,30 +119,21 @@ exercises:
   explainHe: "{ar:بشتغل مبرمج} (גבר) או {ar:بشتغل مبرمجة} (אישה): אני {עובד|עובדת} כ{מתכנת|מתכנתת}. השאלה {ar:شو بتعمل؟} (מה {אתה|את} עושה) היא על מה שעושים עכשיו, ולא על המקצוע."
   options:
   - ar: بشتغل مبرمج / بشتغل مبرمجة
-    heTranslit: בַּשְתְע'ֵל מְבַרְמֶג' / בַּשְתְע'ֵל מְבַרְמְג'ֶה
+    heTranslit: בַּשְתְע'ֵל מְבַּרְמֶג' / בַּשְתְע'ֵל מְבַּרְמְג'ֶה
     byGender:
       m:
         ar: بشتغل مبرمج
-        heTranslit: בַּשְתְע'ֵל מְבַרְמֶג'
+        heTranslit: בַּשְתְע'ֵל מְבַּרְמֶג'
       f:
         ar: بشتغل مبرمجة
-        heTranslit: בַּשְתְע'ֵל מְבַרְמְג'ֶה
+        heTranslit: בַּשְתְע'ֵל מְבַּרְמְג'ֶה
   - ar: أنا دكتور
     heTranslit: אַנַא דֹכְּתוֹר
   - ar: شو بتعمل؟
-    heTranslit: שוּ בְתִעְמַל?
+    heTranslit: שוּ בְּתִעְמַל?
   - ar: كلّ يوم
     heTranslit: כֻּלּ יוֹם
   answer: 0
-- kind: tile_build
-  promptHe: אני {עובד|עובדת} בחברה בחיפה
-  answer:
-    ar: بشتغل في شركة في حيفا
-    heTranslit: בַּשְתְע'ֵל פִי שִׁרְכֶּה פִי חֵיפַא
-  distractors:
-  - مبرمج
-  - دكتور
-  - يوم
 - kind: speak
   promptHe: "{שאל|שאלי} את כרים: במה אתה עובד?"
   target:
@@ -143,11 +143,11 @@ exercises:
   promptHe: אני {מהנדס|מהנדסת} מתל אביב
   target:
     ar: أنا مهندس من تل أبيب / أنا مهندسة من تل أبيب
-    heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיב / אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב
+    heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיבּ / אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיבּ
     byGender:
       m:
         ar: أنا مهندس من تل أبيب
-        heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיב
+        heTranslit: אַנַא מְהַנְדֶס מִן תֵּל אַבִּיבּ
       f:
         ar: أنا مهندسة من تل أبيب
-        heTranslit: אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיב
+        heTranslit: אַנַא מְהַנְדְסֶה מִן תֵּל אַבִּיבּ

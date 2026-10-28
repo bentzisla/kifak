@@ -1,0 +1,80 @@
+{
+ "about": "Ear-drill pilot only: gilad played by Bilal A to try another voice for صيف. Not the course map.",
+ "defaults": {
+  "m": {
+   "id": "IYnFszSKzmym2OstwHS0",
+   "name": "Hadi N"
+  },
+  "f": {
+   "id": "a1KZUXKFVFDOb33I1uqr",
+   "name": "Salma"
+  }
+ },
+ "characters": {
+  "samira": {
+   "id": "a1KZUXKFVFDOb33I1uqr",
+   "name": "Salma",
+   "gender": "f"
+  },
+  "karim": {
+   "id": "IYnFszSKzmym2OstwHS0",
+   "name": "Hadi N",
+   "gender": "m"
+  },
+  "shir": {
+   "id": "jAAHNNqlbAX9iWjJPEtE",
+   "name": "Sara",
+   "gender": "f"
+  },
+  "dr_nadia": {
+   "id": "iIIMrkfGuAyFOZsShpgf",
+   "name": "Haneen",
+   "gender": "f"
+  },
+  "gilad": {
+   "id": "jN2L0WufWIAXnexEWTfh",
+   "name": "Bilal A",
+   "gender": "m"
+  },
+  "sawwaq": {
+   "id": "fw7cr3U7H7Q0wGpoCmjW",
+   "name": "Daoud",
+   "gender": "m"
+  },
+  "abu_samir": {
+   "id": "ImbiOuCPuOOSk0iSh31F",
+   "name": "Abu Samir",
+   "gender": "m",
+   "note": "Ben's own voice design, 2026-10-23 (replaces Ibrahim 7DwruJn2XVUNMherEcad)"
+  },
+  "umm_samir": {
+   "id": "Yo6x25A93cpBAqe9B91H",
+   "name": "Um Samir",
+   "gender": "f",
+   "note": "Ben's own voice design, 2026-10-23"
+  },
+  "rana": {
+   "id": "g3YpdjT1OTh9cunaumJs",
+   "name": "Layla",
+   "gender": "f",
+   "note": "provisional (Ben, 2026-10-23)"
+  },
+  "majd": {
+   "id": "jN2L0WufWIAXnexEWTfh",
+   "name": "Bilal A",
+   "gender": "m"
+  },
+  "judy": {
+   "id": "hxVLXZtpLMZepthqBUI4",
+   "name": "Leila - Silky and Warm",
+   "gender": "f",
+   "note": "Ben, 2026-10-23 (ElevenLabs would not design a child's voice)"
+  },
+  "narrator": {
+   "id": "rFDdsCQRZCUL8cPOWtnP",
+   "name": "Ghaida - Soft, Warm and Expressive",
+   "gender": "f",
+   "note": "one female narrator for every story, whatever its characters (Ben, 2026-10-23)"
+  }
+ }
+}

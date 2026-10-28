@@ -30,14 +30,6 @@ exercises:
   item: w.wara
 - kind: intro_card
   item: w.jamb
-- kind: intro_card
-  item: w.gharb
-- kind: intro_card
-  item: c.waqqif_hon
-- kind: intro_card
-  item: c.itla3
-- kind: intro_card
-  item: c.inzel
 - kind: tip_card
   titleHe: הקו"ף נשמעת כמו אל"ף
   bodyHe: |-
@@ -55,6 +47,30 @@ exercises:
     heTranslit: וַאְאֵף הוֹן
   - ar: اطلع على الباص
     heTranslit: אִטְלַע עַלַא אִלְבַּאס
+- kind: intro_card
+  item: w.gharb
+- kind: intro_card
+  item: c.waqqif_hon
+- kind: intro_card
+  item: c.itla3
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: قدّام
+      heTranslit: אֻדַּאם
+    he: מול
+  - ar:
+      ar: ورا
+      heTranslit: וַרַא
+    he: מאחורי
+  - ar:
+      ar: جنب
+      heTranslit: גַ'נְבּ
+    he: ליד
+  - ar:
+      ar: غرب
+      heTranslit: ע'ַרְבּ
+    he: מערב
 - kind: listen_type
   audio:
     ar: اطلع على الباص.
@@ -62,16 +78,8 @@ exercises:
   answers:
   - اطلع على الباص
   - اطلع على الباص.
-- kind: tile_build
-  promptHe: "{אמור|אמרי} לכרים לעלות לאוטובוס."
-  explainHe: "בלי {ar:على} המילה {ar:اطلع} יכולה להיות גם \"צא\". כדי לעלות לאוטובוס אומרים {ar:اطلع على الباص}."
-  answer:
-    ar: اطلع على الباص.
-    heTranslit: אִטְלַע עַלַא אִלְבַּאס.
-  distractors:
-  - انزل
-  - تكسي
-  - يمين
+- kind: intro_card
+  item: c.inzel
 - kind: tile_build
   promptHe: "{אמור|אמרי} לסמירה לרדת מהאוטובוס."
   explainHe: יורדים {ar:من الباص}. {ar:اركب} נשמע, לא התשובה.
@@ -82,11 +90,21 @@ exercises:
   - اطلع
   - سيّارة
   - ورا
+- kind: tile_build
+  promptHe: "{אמור|אמרי} לכרים לעלות לאוטובוס."
+  explainHe: "בלי {ar:على} המילה {ar:اطلع} יכולה להיות גם \"צא\". כדי לעלות לאוטובוס אומרים {ar:اطلع على الباص}."
+  answer:
+    ar: اطلع على الباص.
+    heTranslit: אִטְלַע עַלַא אִלְבַּאס.
+  distractors:
+  - انزل
+  - تكسي
+  - يمين
 - kind: say_he_to_ar
   promptHe: קרוב מכאן?
   target:
     ar: قريب من هون؟
-    heTranslit: אַרִיב מִן הוֹן?
+    heTranslit: אַרִיבּ מִן הוֹן?
 - kind: tile_build
   promptHe: כרים נוהג. {בקש|בקשי} ממנו לעצור מול הבנק, בנימוס.
   answer:
@@ -108,24 +126,6 @@ exercises:
       f:
         ar: أنا رايحة على حيفا.
         heTranslit: אַנַא רַאיְחַה עַלַא חֵיפַא.
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: قدّام
-      heTranslit: אֻדַּאם
-    he: מול
-  - ar:
-      ar: ورا
-      heTranslit: וַרַא
-    he: מאחורי
-  - ar:
-      ar: جنب
-      heTranslit: גַ'נְבּ
-    he: ליד
-  - ar:
-      ar: غرب
-      heTranslit: ע'ַרְבּ
-    he: מערב
 - kind: say_he_to_ar
   promptHe: איך מגיעים לתחנה?
   target:

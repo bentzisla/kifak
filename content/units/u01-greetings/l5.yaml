@@ -45,6 +45,16 @@ exercises:
   - תודה
   - להתראות
   answer: 0
+- kind: tile_build
+  explainHe: "{ar:يسلمو} = תודה, {ar:مع السلامة} = להתראות. שתי ברכות שונות, ושתיהן נאמרות כאן ברצף."
+  promptHe: תודה. להתראות!
+  answer:
+    ar: يسلمو، مع السلامة
+    heTranslit: יִסְלַמוּ, מַע אִסַּלַאמֶה
+  distractors:
+  - مرحبا
+  - آه
+  - الله
 - kind: listen_select
   prompt: c.allah_ysalmak
   options:
@@ -62,16 +72,6 @@ exercises:
   - لأ
   - أنا
   - يا
-- kind: tile_build
-  explainHe: "{ar:يسلمو} = תודה, {ar:مع السلامة} = להתראות. שתי ברכות שונות, ושתיהן נאמרות כאן ברצף."
-  promptHe: תודה. להתראות!
-  answer:
-    ar: يسلمو، مع السلامة
-    heTranslit: יִסְלַמוּ, מַע אִסַּלַאמֶה
-  distractors:
-  - مرحبا
-  - آه
-  - الله
 - kind: what_would_you_say
   explainHe: "מודים ב{ar:يسلمو}. {ar:مع السلامة} היא רק פרידה."
   situationHe: אבו סמיר מגיש לך קפה. תודה לו.
@@ -146,7 +146,7 @@ exercises:
   - *id001
   promptHe: אבו סמיר שואל מה שלומך. {ענה|עני}.
 - kind: speak_respond
-  explainHe: "עונים למי שהודה: {ar:الله يسلمك}. ـَك לגבר ו־ـِك לאישה. סמירה אישה, לכן {ar:الله يسلمِك}."
+  explainHe: "עונים למי שהודה: {ar:الله يسلمك}. {ar:ـَك} לגבר ו־{ar:ـِك} לאישה. סמירה אישה, לכן {ar:الله يسلمِك}."
   questionAudio:
     ar: يسلمو
     arVocalized: يِسْلَمو
@@ -156,7 +156,7 @@ exercises:
   - ar: الله يسلمِك
     arVocalized: الله يِسْلَمِك
     heTranslit: אַלְלַה יְסַלְמִכּ
-  promptHe: סמירה אומרת לך "תודה" (يسلمو). {ענה|עני}.
+  promptHe: סמירה אומרת לך "תודה" ({ar:يسلمو}). {ענה|עני}.
 - kind: say_he_to_ar
   promptHe: הכל בסדר, ברוך השם
   target:

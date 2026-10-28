@@ -26,27 +26,14 @@ exercises:
   item: w.hallaq
 - kind: intro_card
   item: w.keef
-- kind: intro_card
-  item: c.maa_meen
-- kind: intro_card
-  item: w.yaani
 - kind: tip_card
   titleHe: כִּיף, מילה קטנה עם הרבה שימושים
-  bodyHe: 'כִּיף לבדה פירושה "איך". כבר פגשת אותה ב-كيفَك, "איך אתה?". ו-يعني, "כלומר", משמשת גם כמילת מילוי, כמו "אתה יודע" בעברית, כשחושבים מה להגיד.'
+  bodyHe: 'כִּיף לבדה פירושה "איך". כבר פגשת אותה ב-{ar:كيفَك}, "איך אתה?". ו-{ar:يعني}, "כלומר", משמשת גם כמילת מילוי, כמו "אתה יודע" בעברית, כשחושבים מה להגיד.'
   examples:
   - ar: كيف الأخبار؟
     heTranslit: כִּיף אִלְאַח'ְבַּאר?
   - ar: يعني تمام
     heTranslit: יַעְנִי תַמַאם
-- kind: listen_select
-  prompt: c.maa_meen
-  options:
-  - 'עם מי?'
-  - 'מי זה?'
-  - 'מה זה?'
-  - 'מתי?'
-  answer: 0
-  explainHe: 'مع = "עם", ומין = "מי", ולכן مع مين? = "עם מי?". המילה مع כבר פגשת ב-مع السلامة.'
 - kind: tile_build
   promptHe: מתי את רוצה קפה, סמירה?
   answer:
@@ -59,7 +46,7 @@ exercises:
   - شو
   - هلّق
   - كيف
-  explainHe: 'מילת השאלה إيمتى פותחת את המשפט. אחריה בא משפט כמו בהצהרה: بدِّك قهوة. לאישה: بدِّك, לגבר: بدّك.'
+  explainHe: 'מילת השאלה {ar:إيمتى} פותחת את המשפט. אחריה בא משפט כמו בהצהרה: {ar:بدِّك قهوة}. לאישה: {ar:بدِّك}, לגבר: {ar:بدّك}.'
 - kind: tile_build
   promptHe: אני רוצה קפה עכשיו
   answer:
@@ -72,7 +59,42 @@ exercises:
   - إيمتى
   - كمان
   - هيك
-  explainHe: 'هلّق ("עכשיו") בא בדרך כלל בסוף המשפט, כמו "עכשיו" בעברית. אפשר גם בהתחלה: {ar:هلّق بدّي قهوة}.'
+  explainHe: '{ar:هلّق} ("עכשיו") בא בדרך כלל בסוף המשפט, כמו "עכשיו" בעברית. אפשר גם בהתחלה: {ar:هلّق بدّي قهوة}.'
+- kind: intro_card
+  item: c.maa_meen
+- kind: intro_card
+  item: w.yaani
+- kind: listen_select
+  prompt: c.maa_meen
+  options:
+  - 'עם מי?'
+  - 'מי זה?'
+  - 'מה זה?'
+  - 'מתי?'
+  answer: 0
+  explainHe: '{ar:مع} = "עם", ומין = "מי", ולכן {ar:مع مين}? = "עם מי?". המילה {ar:مع} כבר פגשת ב-{ar:مع السلامة}.'
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: إيمتى
+      heTranslit: אֵימְתַא
+    he: מתי
+  - ar:
+      ar: هلّق
+      heTranslit: הַלַּא
+    he: עכשיו
+  - ar:
+      ar: كيف
+      heTranslit: כִּיף
+    he: איך
+  - ar:
+      ar: مع مين؟
+      heTranslit: מַע מִין?
+    he: עם מי?
+  - ar:
+      ar: يعني
+      heTranslit: יַעְנִי
+    he: כלומר
 - kind: tile_build
   promptHe: עם מי, סמירה?
   answer:
@@ -107,28 +129,6 @@ exercises:
   target:
     ar: مع مين يا سميرة؟
     heTranslit: מַע מִין יַא סַמִירַה?
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: إيمتى
-      heTranslit: אֵימְתַא
-    he: מתי
-  - ar:
-      ar: هلّق
-      heTranslit: הַלַּא
-    he: עכשיו
-  - ar:
-      ar: كيف
-      heTranslit: כִּיף
-    he: איך
-  - ar:
-      ar: مع مين؟
-      heTranslit: מַע מִין?
-    he: עם מי?
-  - ar:
-      ar: يعني
-      heTranslit: יַעְנִי
-    he: כלומר
 - kind: say_he_to_ar
   promptHe: אין לי זמן
   target:

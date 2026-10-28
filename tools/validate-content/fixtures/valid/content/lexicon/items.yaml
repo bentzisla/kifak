@@ -30,7 +30,7 @@ items:
       - what
     msaContrast:
       ar: ماذا
-      note: MSA form; only allowed inside msaContrast
+      note: "כך כותבים בספרים; בדיבור שואלים {ar:شو}"
     reviewStatus: native_approved
     introducedIn: u01.l3
     audio: []

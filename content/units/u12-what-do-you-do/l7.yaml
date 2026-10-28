@@ -42,35 +42,7 @@ exercises:
     heTranslit: ג'וּדִי תִלְמִיזֶה
     translitOverride: true
   - ar: سميرة طالبة في الجامعة
-    heTranslit: סְמִירַה טַאלִבֶה פִי אִלְגַ'אמְעַה
-- kind: listen_select
-  prompt: w.imti7aan
-  options:
-  - מבחן
-  - אוניברסיטה
-  - תלמיד
-  - חברה (עסק)
-  answer: 0
-- kind: tile_build
-  promptHe: יש לי מבחן מחר
-  answer:
-    ar: عندي امتحان بكرا
-    heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
-  alsoAccept:
-  - ar: بكرا عندي امتحان
-    heTranslit: בֻּכְּרַא עִנְדִי אִמְתִחַאן
-  distractors:
-  - جامعة
-  - شغل
-  - مبارح
-- kind: intro_card
-  item: w.wazeefe
-- kind: intro_card
-  item: w.lugha
-- kind: intro_card
-  item: c.bit3allam
-- kind: intro_card
-  item: c.ba3allem
+    heTranslit: סְמִירַה טַאלִבֶּה פִי אִלְגַ'אמְעַה
 - kind: tip_card
   titleHe: "{ar:بتعلّم}, {ar:بدرس} ו-{ar:بعلّم}"
   bodyHe: |-
@@ -83,6 +55,20 @@ exercises:
   - ar: بعلّم إنجليزيّ
     heTranslit: בַּעַלֵּם אִנְגְּלִיזִי
     translitOverride: true
+- kind: listen_select
+  prompt: w.imti7aan
+  options:
+  - מבחן
+  - אוניברסיטה
+  - תלמיד
+  - חברה (עסק)
+  answer: 0
+- kind: intro_card
+  item: w.wazeefe
+- kind: intro_card
+  item: w.lugha
+- kind: intro_card
+  item: c.bit3allam
 - kind: match_pairs
   pairs:
   - ar:
@@ -112,19 +98,38 @@ exercises:
     heTranslit: בִּתְעַלַּם עַרַבִּי
   answers:
   - بتعلّم عربيّ
+- kind: intro_card
+  item: c.ba3allem
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני {מלמד|מלמדת} עברית"
+  target:
+    ar: بعلّم عبراني
+    heTranslit: בַּעַלֵּם עִבְּרַאנִי
+- kind: tile_build
+  promptHe: יש לי מבחן מחר
+  answer:
+    ar: عندي امتحان بكرا
+    heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
+  alsoAccept:
+  - ar: بكرا عندي امتحان
+    heTranslit: בֻּכְּרַא עִנְדִי אִמְתִחַאן
+  distractors:
+  - جامعة
+  - شغل
+  - مبارح
 - kind: dialogue
   lines:
   - speaker: samira
     text:
       ar: أهلين! شو بتعمل هون؟ / أهلين! شو بتعملي هون؟
-      heTranslit: אַהְלֵין! שוּ בְתִעְמַל הוֹן? / אַהְלֵין! שוּ בְתִעְמְלִי הוֹן?
+      heTranslit: אַהְלֵין! שוּ בְּתִעְמַל הוֹן? / אַהְלֵין! שוּ בְּתִעְמְלִי הוֹן?
       byGender:
         m:
           ar: أهلين! شو بتعمل هون؟
-          heTranslit: אַהְלֵין! שוּ בְתִעְמַל הוֹן?
+          heTranslit: אַהְלֵין! שוּ בְּתִעְמַל הוֹן?
         f:
           ar: أهلين! شو بتعملي هون؟
-          heTranslit: אַהְלֵין! שוּ בְתִעְמְלִי הוֹן?
+          heTranslit: אַהְלֵין! שוּ בְּתִעְמְלִי הוֹן?
   - speaker: user
     text:
       ar: بتعلّم عربيّ.
@@ -148,7 +153,7 @@ exercises:
   - speaker: samira
     text:
       ar: لأ، أنا طالبة. بدرس في الجامعة، وعندي امتحان بكرا.
-      heTranslit: לַאא, אַנַא טַאלִבֶה. בַּדְרֻס פִי אִלְגַ'אמְעַה, וּעִנְדִי אִמְתִחַאן בֻּכְּרַא.
+      heTranslit: לַאא, אַנַא טַאלִבֶּה. בַּדְרֻס פִי אִלְגַ'אמְעַה, וּעִנְדִי אִמְתִחַאן בֻּכְּרַא.
   - speaker: user
     text:
       ar: أنا كمان عندي وظيفة.
@@ -185,11 +190,6 @@ exercises:
   target:
     ar: عندي امتحان بكرا
     heTranslit: עִנְדִי אִמְתִחַאן בֻּכְּרַא
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני {מלמד|מלמדת} עברית"
-  target:
-    ar: بعلّم عبراني
-    heTranslit: בַּעַלֵּם עִבְּרַאנִי
 - kind: say_he_to_ar
   promptHe: אני {לומד|לומדת} ערבית
   target:

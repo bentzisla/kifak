@@ -4,160 +4,160 @@ id: u07.l8
 type: intro
 titleHe: "דודים ודודות"
 newItems:
-  - w.3ammi
-  - w.khali
-  - w.3ammti
-  - w.khalti
-  - c.ibn_khali
+- w.3ammi
+- w.khali
+- w.3ammti
+- w.khalti
+- c.ibn_khali
 reviewItems:
-  - c.ibn_3ammi
-  - w.sahbi
-  - w.jozi
-  - w.hadak
-  - w.hadeek
-  - w.hadol
-  - w.zalame
-  - w.mara
-  - w.abuuy
-  - w.immi
-  - w.axuuy
-  - w.axuuk
-  - w.wlad
-  - w.eele
-  - w.kbeer
-  - w.zghir
-  - w.mitjawwiz
-  - c.mashallah
-  - w.endha
+- c.ibn_3ammi
+- w.sahbi
+- w.jozi
+- w.hadak
+- w.hadeek
+- w.hadol
+- w.zalame
+- w.mara
+- w.abuuy
+- w.immi
+- w.axuuy
+- w.axuuk
+- w.wlad
+- w.eele
+- w.kbeer
+- w.zghir
+- w.mitjawwiz
+- c.mashallah
+- w.endha
 exercises:
-  - kind: intro_card
-    item: w.3ammi
-  - kind: intro_card
-    item: w.khali
-  - kind: tip_card
-    titleHe: "מצד אבא, מצד אמא"
-    bodyHe: "בערבית יש שתי מילים ל\"דוד\": {ar:عمّي} הוא אח של אבא, ו{ar:خالي} הוא אח של אמא. כך גם הדודות: {ar:عمّتي} אחות של אבא, {ar:خالتي} אחות של אמא. ובן הדוד: {ar:ابن عمّي} מצד אבא, {ar:ابن خالي} מצד אמא."
-    examples:
-      - ar: عمّي وعمّتي
-        heTranslit: עַמִּי וּעַמַּתִי
-      - ar: خالي وخالتي
-        heTranslit: ח'ַאלִי וּח'ַאלְתִי
-  - kind: listen_select
-    prompt:
-      ar: هداك الزلمة خالي
-      heTranslit: הַדַאכּ אִזַּלַמֶה ח'ַאלִי
-    options:
-      - הגבר ההוא הדוד שלי (אח של אמא)
-      - הגבר ההוא הדוד שלי (אח של אבא)
-      - הגבר ההוא אבא שלי
-      - האישה ההיא הדודה שלי
-    answer: 0
-  - kind: tile_build
-    promptHe: הדוד שלי (אח של אבא) נשוי
-    answer:
-      ar: عمّي متجوّز
-      heTranslit: עַמִּי מִתְג'ַוֵּז
-    distractors:
-      - خالي
-      - كبير
-      - أخوي
-  - kind: intro_card
-    item: w.3ammti
-  - kind: intro_card
-    item: w.khalti
-  - kind: say_he_to_ar
-    promptHe: הדוד שלי (אח של אבא) נשוי
-    target:
-      ar: عمّي متجوّز
-      heTranslit: עַמִּי מִתְג'ַוֵּז
-  - kind: tile_build
-    promptHe: האישה ההיא הדודה שלי (אחות של אמא)
-    answer:
-      ar: هديك المرة خالتي
-      heTranslit: הַדִיכּ אִלְמַרַה ח'ַאלְתִי
-    distractors:
-      - عمّتي
-      - هداك
-      - الزلمة
-  - kind: intro_card
-    item: c.ibn_khali
-  - kind: tile_build
-    promptHe: בן הדוד שלי (מצד אמא) הוא החבר שלי
-    answer:
-      ar: ابن خالي صاحبي
-      heTranslit: אִבְּן ח'ַאלִי צַאחְבִּי
-    distractors:
-      - عمّي
-      - أخوي
-      - جوزي
-  - kind: say_he_to_ar
-    promptHe: זאת הדודה שלי (אחות של אבא), ואלה הילדים שלה
-    target:
-      ar: هاي عمّتي، وهدول ولادها
-      heTranslit: הַאי עַמַּתִי, וּהַדוֹל וְלַאדְהַא
-  - kind: match_pairs
-    pairs:
-      - ar:
-          ar: عمّي
-          heTranslit: עַמִּי
-        he: הדוד שלי (אח של אבא)
-      - ar:
-          ar: خالي
-          heTranslit: ח'ַאלִי
-        he: הדוד שלי (אח של אמא)
-      - ar:
-          ar: عمّتي
-          heTranslit: עַמַּתִי
-        he: הדודה שלי (אחות של אבא)
-      - ar:
-          ar: خالتي
-          heTranslit: ח'ַאלְתִי
-        he: הדודה שלי (אחות של אמא)
-      - ar:
-          ar: ابن خالي
-          heTranslit: אִבְּן ח'ַאלִי
-        he: בן הדוד שלי (מצד אמא)
-  - kind: listen_type
-    audio:
-      ar: خالتي عندها ولاد
-      heTranslit: ח'ַאלְתִי עִנְדְהַא וְלַאד
-    answers:
-      - خالتي عندها ولاد
-    answersTranslit:
-      - ח'ַאלְתִי עִנְדְהַא וְלַאד
-      - ח'אלתי ענדהא ולאד
-  - kind: dialogue
-    lines:
-      - speaker: abu_samir
-        text:
-          ar: هداك الزلمة أخوك؟ / هداك الزلمة أخوكِ؟
-          heTranslit: הַדַאכּ אִזַּלַמֶה אַח'וּכּ? / הַדַאכּ אִזַּלַמֶה אַח'וּכִּי?
+- kind: intro_card
+  item: w.3ammi
+- kind: intro_card
+  item: w.khali
+- kind: intro_card
+  item: w.3ammti
+- kind: tip_card
+  titleHe: "מצד אבא, מצד אמא"
+  bodyHe: "בערבית יש שתי מילים ל\"דוד\": {ar:عمّي} הוא אח של אבא, ו{ar:خالي} הוא אח של אמא. כך גם הדודות: {ar:عمّتي} אחות של אבא, {ar:خالتي} אחות של אמא. ובן הדוד: {ar:ابن عمّي} מצד אבא, {ar:ابن خالي} מצד אמא."
+  examples:
+  - ar: عمّي وعمّتي
+    heTranslit: עַמִּי וּעַמַּתִי
+  - ar: خالي وخالتي
+    heTranslit: ח'ַאלִי וּח'ַאלְתִי
+- kind: tile_build
+  promptHe: הדוד שלי (אח של אבא) נשוי
+  answer:
+    ar: عمّي متجوّز
+    heTranslit: עַמִּי מִתְג'ַוֵּז
+  distractors:
+  - خالي
+  - كبير
+  - أخوي
+- kind: listen_select
+  prompt:
+    ar: هداك الزلمة خالي
+    heTranslit: הַדַאכּ אִזַּלַמֶה ח'ַאלִי
+  options:
+  - הגבר ההוא הדוד שלי (אח של אמא)
+  - הגבר ההוא הדוד שלי (אח של אבא)
+  - הגבר ההוא אבא שלי
+  - האישה ההיא הדודה שלי
+  answer: 0
+- kind: intro_card
+  item: w.khalti
+- kind: intro_card
+  item: c.ibn_khali
+- kind: tile_build
+  promptHe: האישה ההיא הדודה שלי (אחות של אמא)
+  answer:
+    ar: هديك المرة خالتي
+    heTranslit: הַדִיכּ אִלְמַרַה ח'ַאלְתִי
+  distractors:
+  - عمّتي
+  - هداك
+  - الزلمة
+- kind: tile_build
+  promptHe: בן הדוד שלי (מצד אמא) הוא החבר שלי
+  answer:
+    ar: ابن خالي صاحبي
+    heTranslit: אִבְּן ח'ַאלִי צַאחְבִּי
+  distractors:
+  - عمّي
+  - أخوي
+  - جوزي
+- kind: say_he_to_ar
+  promptHe: הדוד שלי (אח של אבא) נשוי
+  target:
+    ar: عمّي متجوّز
+    heTranslit: עַמִּי מִתְג'ַוֵּז
+- kind: say_he_to_ar
+  promptHe: זאת הדודה שלי (אחות של אבא), ואלה הילדים שלה
+  target:
+    ar: هاي عمّتي، وهدول ولادها
+    heTranslit: הַאי עַמַּתִי, וּהַדוֹל וְלַאדְהַא
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عمّي
+      heTranslit: עַמִּי
+    he: הדוד שלי (אח של אבא)
+  - ar:
+      ar: خالي
+      heTranslit: ח'ַאלִי
+    he: הדוד שלי (אח של אמא)
+  - ar:
+      ar: عمّتي
+      heTranslit: עַמַּתִי
+    he: הדודה שלי (אחות של אבא)
+  - ar:
+      ar: خالتي
+      heTranslit: ח'ַאלְתִי
+    he: הדודה שלי (אחות של אמא)
+  - ar:
+      ar: ابن خالي
+      heTranslit: אִבְּן ח'ַאלִי
+    he: בן הדוד שלי (מצד אמא)
+- kind: listen_type
+  audio:
+    ar: خالتي عندها ولاد
+    heTranslit: ח'ַאלְתִי עִנְדְהַא וְלַאד
+  answers:
+  - خالتي عندها ولاد
+  answersTranslit:
+  - ח'ַאלְתִי עִנְדְהַא וְלַאד
+  - ח'אלתי ענדהא ולאד
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: هداك الزلمة أخوك؟ / هداك الزلمة أخوكِ؟
+      heTranslit: הַדַאכּ אִזַּלַמֶה אַח'וּכּ? / הַדַאכּ אִזַּלַמֶה אַח'וּכִּי?
+      translitOverride: true
+      byGender:
+        m:
+          ar: هداك الزلمة أخوك؟
+          heTranslit: הַדַאכּ אִזַּלַמֶה אַח'וּכּ?
+        f:
+          ar: هداك الزلمة أخوكِ؟
+          heTranslit: הַדַאכּ אִזַּלַמֶה אַח'וּכִּי?
           translitOverride: true
-          byGender:
-            m:
-              ar: هداك الزلمة أخوك؟
-              heTranslit: הַדַאכּ אִזַּלַמֶה אַח'וּכּ?
-            f:
-              ar: هداك الزلمة أخوكِ؟
-              heTranslit: הַדַאכּ אִזַּלַמֶה אַח'וּכִּי?
-              translitOverride: true
-      - speaker: user
-        text:
-          ar: لأ، هداك خالي.
-          heTranslit: לַאא, הַדַאכּ ח'ַאלִי.
-        userTask: say
-        hintHe: 'לא, ההוא הדוד שלי (אח של אמא).'
-      - speaker: abu_samir
-        text:
-          ar: وهديك المرة؟
-          heTranslit: וּהַדִיכּ אִלְמַרַה?
-      - speaker: user
-        text:
-          ar: هديك عمّتي، وهدول ولادها.
-          heTranslit: הַדִיכּ עַמַּתִי, וּהַדוֹל וְלַאדְהַא.
-        userTask: speak
-        hintHe: '{ספר|ספרי} שההיא הדודה שלך (אחות של אבא), ואלה הילדים שלה'
-      - speaker: abu_samir
-        text:
-          ar: ما شاء الله! عيلة كبيرة!
-          heTranslit: מַאשַאלְלַה! עֵילֶה כְּבִירֶה!
+  - speaker: user
+    text:
+      ar: لأ، هداك خالي.
+      heTranslit: לַאא, הַדַאכּ ח'ַאלִי.
+    userTask: say
+    hintHe: 'לא, ההוא הדוד שלי (אח של אמא).'
+  - speaker: abu_samir
+    text:
+      ar: وهديك المرة؟
+      heTranslit: וּהַדִיכּ אִלְמַרַה?
+  - speaker: user
+    text:
+      ar: هديك عمّتي، وهدول ولادها.
+      heTranslit: הַדִיכּ עַמַּתִי, וּהַדוֹל וְלַאדְהַא.
+    userTask: speak
+    hintHe: '{ספר|ספרי} שההיא הדודה שלך (אחות של אבא), ואלה הילדים שלה'
+  - speaker: abu_samir
+    text:
+      ar: ما شاء الله! عيلة كبيرة!
+      heTranslit: מַאשַאלְלַה! עֵילֶה כְּבִּירֶה!

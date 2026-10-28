@@ -25,14 +25,14 @@ These need a person, not an answer to one question. From the full scan's [curric
 | ID | What | Why a native | Source |
 |---|---|---|---|
 | P1 | Approve items: 0 of the lexicon's items are `native_approved`; docs/04 §7 required it before merge (suspended by ADR 0024). Proposed order: the about 250 items the course uses most, every `g.*` item and the fixed reply pairs first. | Only a human native reviewer may set `native_approved` (rule 5). | SRC-01, SRC-11 |
-| P2 | The six earlier "native review" answer files (`docs/curriculum/audit/native-review-responses/` and its `native-review-u12-u20/` folder) are partly AI output (one says "I am not a native speaker"). Decisions that rest only on them (for u01–u20: بدّي, دغري, يسلمو, the ض and ق policies…) are unconfirmed. | Ben labels each file (human / AI / unknown); a native re-answers the decisions that rest only on AI files. | SRC-02 |
+| P2 | (Open item D14 for Ben's labels.) The six earlier "native review" answer files (`docs/curriculum/audit/native-review-responses/` and its `native-review-u12-u20/` folder) are partly AI output (one says "I am not a native speaker"). Decisions that rest only on them (for u01–u20: بدّي, دغري, يسلمو, the ض and ق policies…) are unconfirmed. | Ben labels each file (human / AI / unknown); a native re-answers the decisions that rest only on AI files. | SRC-02 |
 | P3 | A second native reviewer from another region (Jerusalem, the West Bank or the Triangle) to see which of the teacher's forms are Galilean only: هنّي, the ة rule, -طعش teens, توكل (D10), the ش negation (D11). | One speaker's region decides global forms today. | D3, SRC-03, SRC-14 |
 | P4 | Audio-first review page: the reviewer hears each clip, sees the Arabic and the Hebrew, and answers natural / not natural / regional, in batches of about 25–50 ranked by importance and exposure. Not built: it is only worth building once a reviewer exists. | It is a tool for the reviewer. | Top-30 #16, SRC-10 |
 | P5 | Do the ElevenLabs voices (Hadi N, Salma and the u27+ character voices) sound Palestinian? Do the respelling rules (ق as أ, final -e ة) sound right? Ideally the reviewer records the 150 most frequent items as a reference. | Ben and a model's second ear are the only checks so far; neither is native. | SRC-07, SRC-16 |
 | P6 | Cultural and religious content: السلام عليكم for a Jewish learner, the mourning customs of u27 (three days, قهوة سادة), Ramadan phrases "to anyone who fasts", عيد الفصح and العيد الكبير, ما شاء الله across communities. Ideally Muslim, Christian and Druze speakers. | Community practice, not language. | SRC-13, CC-2102 |
 | P7 | A one-time pass over the about 180 tip cards (grammar and usage claims), in six sets by unit. A sample of 15 found no wrong grammar but some overclaims. | Claims about what people say. | SRC-15 |
 | P8 | The level word list `content/reference/level-vocab.yaml` (ADR 0022) is model-written: are the levels right, which basic words are missing, are the forms the teacher's? The catch-up lessons go ahead on the draft (Ben, 2026-10-24). | See K36 in §4. | K36, SRC-06 |
-| P9 | The importance tier-1 list (the words reviews favour most). Wave 3 re-derives tiers from frequency and judgment; a native confirms tier 1 later. | ADR 0008 asks for a native check of tier 1. | ADR 0008, CX-01, CA-11 |
+| P9 | The importance tier-1 list (the words reviews favour most). Tiers now come from the level word lists first (PR 212, CX-01); a native confirms tier 1 later. | ADR 0008 asks for a native check of tier 1. | ADR 0008, CX-01, CA-11 |
 
 ## 3. Owner decisions waiting on a native
 
@@ -74,7 +74,7 @@ Moved from open-items §2 on 2026-10-28 (same ids; the K rows began in [plans/20
 
 ## 5. Full-scan findings that need a native ear
 
-From [docs/audit/2026-10-25-full-scan](audit/2026-10-25-full-scan/README.md) (§4.3 "Needs a native check" and the curriculum reports). Findings already covered by a row above are not repeated (CA-25 is K28, SRC-12 is K13, CB-21 and QA-03/04 are N7, the u25 questions are K35). "Without a native" says what wave 3 does meanwhile under ADR 0024.
+From [docs/audit/2026-10-25-full-scan](audit/2026-10-25-full-scan/README.md) (§4.3 "Needs a native check" and the curriculum reports). Findings already covered by a row above are not repeated (CA-25 is K28, SRC-12 is K13, CB-21 and QA-03/04 are N7, the u25 questions are K35). "Without a native" says what can be done meanwhile under ADR 0024 (§12.1 of the full scan's README plans it).
 
 | ID | What to check | Where | Without a native |
 |---|---|---|---|
@@ -88,7 +88,7 @@ From [docs/audit/2026-10-25-full-scan](audit/2026-10-25-full-scan/README.md) (§
 | CB-22 | امبارح labelled "מצרית" on `w.mbareh`: everyday Palestinian too? | `items.u11.yaml` | Keep the label until checked |
 | CB-26 | وظيفة glossed only "שיעורי בית"; is أنا كمان عندي وظيفة natural after "do you work?" | u12 catch-up (`w.wazeefe`, l7) | Add the Hebrew gloss "משרה" |
 | CB-28 | u12.l10 dialogue: "I only watch" then "I always lose"; is بس أنا ما بعرف ألعب كورة natural? | u12 l10 | Rewrite from taught lines |
-| Dialogues | Lines that do not follow each other: u15.l5 phone call (CB-02), u12.l5 job question (CB-08), u16.l5 ending (CB-17), u17.l5 (CC-1704), u18.l5 (CC-1805), u19.l5 (CC-1902), u21.l5 (CC-2104), u17.l6 story ending (CC-1705). | those lessons | Rewrite from taught lines (wave 3); a native read-through of turn-taking later |
+| Dialogues | Lines that do not follow each other: u15.l5 phone call (CB-02), u12.l5 job question (CB-08), u16.l5 ending (CB-17), u17.l5 (CC-1704), u18.l5 (CC-1805), u19.l5 (CC-1902), u21.l5 (CC-2104), u17.l6 story ending (CC-1705). | those lessons | Rewrite from taught lines; a native read-through of turn-taking later |
 | CC-1706 | كلت hear-also: כִּלְת or כַּלְת? | `items.u17.yaml` | Keep |
 | CC-1905 | لسّا: gloss only "עוד לא"? hear-also لسه as לִסֶּה? | `items.u19.yaml` | Add the gloss "עדיין" |
 | CC-2004 | ناوي أسبح على البحر: natural, or بالبحر? | u20 l5 | Keep; accept the variant if attested |
@@ -106,9 +106,9 @@ From [docs/audit/2026-10-25-full-scan](audit/2026-10-25-full-scan/README.md) (§
 | CD-15 | Feminine kasra placement: يعطيكِ / قلبكِ vs بيتِك / حالِك. | u25–u29 | Keep (with K35 q20) |
 | CD-18 | سفرة دايمة after an order in Abu Samir's café (it is a host's formula at home). | u25 l5 | Set the scene at his home |
 | CD-27 | اتجوّز (Cairene-looking) or تجوّز? | `c.itjawwaz`, u27, u28 | Keep |
-| CX-02 | Arabic for the missing core verb forms: ما بفهم, بشوفك بكرا, شو بتعمل؟ بعمل…, بياكل, بنام بكّير, باجي بكرا. | new catch-up lessons | Written as draft in wave 3 (ADR 0024 §4) |
+| CX-02 | Arabic for the missing core verb forms: ما بفهم, بشوفك بكرا, شو بتعمل؟ بعمل…, بياكل, بنام بكّير, باجي بكرا. | new catch-up lessons | Listed as catch-up words (PR 212); written as draft (ADR 0024 §4) |
 | SRC-05 | الظهر as אִטּ'ֻהְר (iẓ-ẓuhr) or iḍ-ḍuhr? Also لحظة, نظّارات. | `w.elduhr`, u11, u16 tips | Keep |
-| SRC-08 | Lexical doubts: دان for "ear" (and دينة in the level list), هناك vs هونيك, مضطرّ vs مجبور, معلش vs معليش, شوب glossed "חם" (a noun), -طعش teens vs -تاشر, جوّال (K12), العيد الكبير for two different feasts. | `w.udn`, `w.hunak`, `w.mudtarr`, `c.ma3lesh`, `w.shob`, teens, `c.3eed_elfis7` | Fix glosses only (شوب); keep forms |
+| SRC-08 | Lexical doubts: دان for "ear" (the level list says دينة and maps it to `w.udn`), هناك vs هونيك, مضطرّ vs مجبور, معلش vs معليش, شوب glossed "חם" (a noun), -طعش teens vs -تاشر, جوّال (K12), العيد الكبير for two different feasts. | `w.udn`, `w.hunak`, `w.mudtarr`, `c.ma3lesh`, `w.shob`, teens, `c.3eed_elfis7` | Fix glosses only (شوب); keep forms |
 
 ## 6. Open questions in the unit specs
 

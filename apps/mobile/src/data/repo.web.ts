@@ -3,6 +3,7 @@ import { emptyStreak, type CardJson, type StepId, type StreakState, type SyncEve
 import { createTransactionRunner } from './db/transaction';
 import { newId } from './ids';
 import { canonicalIso, clamp01 } from './normalize';
+import { indexedDbBackend, type KvBackend } from './webKv';
 import {
   defaultPath,
   defaultPrefs,
@@ -17,7 +18,10 @@ import {
 export * from './types';
 
 /**
- * localStorage-backed repo (the web app, and the tests). Falls back to memory when storage is unavailable.
+ * The web repo. In a browser its data lives in IndexedDB (audit #30: localStorage stops at about 5 MB), read once into
+ * memory when the store is first used and written through; where there is no IndexedDB (node, the tests) it is
+ * localStorage, and memory when that is unavailable too. Data an older build left in localStorage moves to IndexedDB on
+ * the first start.
  *
  * A repo is one STORE: the primary one under `arabic.` (the device's own store, whoever owns it) or an account store
  * under `arabic.<storeKey>.` (a second account on the same device, ADR 0007 §3). Stores share the one localStorage, so
@@ -31,23 +35,48 @@ const PRIMARY_NAMES: ReadonlySet<string> = new Set(['prefs', 'path', 'xp', 'stre
 const memory = new Map<string, string>();
 
 type WebStorage = {
+  /** Resolves once the store's data is in memory; every repo method waits for it. */
+  ready: Promise<void>;
+  /** Resolves when every write so far has reached durable storage. */
+  idle(): Promise<void>;
+  /** True from the start on localStorage; on IndexedDB true once `ready` resolved. */
+  readonly isReady: boolean;
   read<T>(key: string, fallback: T): T;
   write(key: string, value: unknown): void;
   clear(): void;
   runTransaction: ProgressRepo['transaction'];
 };
 
-function createWebStorage(prefix: string): WebStorage {
-  /** Writes of the open `transaction()`, applied together when it commits and dropped when it fails. */
-  let pending: Map<string, string> | null = null;
-
-  /** Is the full key one this store wrote? (An account store owns everything under its prefix; the primary one only its names.) */
-  const owns = (fullKey: string): boolean => {
+/** Is the full key one this store wrote? (An account store owns everything under its prefix; the primary one only its names.) */
+const ownsFor =
+  (prefix: string) =>
+  (fullKey: string): boolean => {
     if (!fullKey.startsWith(prefix)) return false;
     if (prefix !== PRIMARY_PREFIX) return true;
     const name = fullKey.slice(prefix.length);
     return PRIMARY_NAMES.has(name) || name.startsWith('kv.');
   };
+
+/** The keys of this store that are in localStorage, with their raw values. */
+function localEntries(owns: (fullKey: string) => boolean): Array<[string, string]> {
+  try {
+    const ls = globalThis.localStorage;
+    if (!ls) return [];
+    return Object.keys(ls)
+      .filter(owns)
+      .flatMap((k) => {
+        const v = ls.getItem(k);
+        return v === null ? [] : [[k, v] as [string, string]];
+      });
+  } catch {
+    return [];
+  }
+}
+
+function createLocalWebStorage(prefix: string): WebStorage {
+  /** Writes of the open `transaction()`, applied together when it commits and dropped when it fails. */
+  let pending: Map<string, string> | null = null;
+  const owns = ownsFor(prefix);
 
   /** Write one value; when localStorage refuses (quota, private window) the in-memory copy holds it and wins on reads. */
   const store = (key: string, raw: string): void => {
@@ -92,6 +121,9 @@ function createWebStorage(prefix: string): WebStorage {
   };
 
   return {
+    ready: Promise.resolve(),
+    isReady: true,
+    idle: () => Promise.resolve(),
     read<T>(key: string, fallback: T): T {
       try {
         const raw = pending?.get(key) ?? memory.get(prefix + key) ?? globalThis.localStorage?.getItem(prefix + key) ?? null;
@@ -134,15 +166,138 @@ function createWebStorage(prefix: string): WebStorage {
   };
 }
 
+/**
+ * IndexedDB through a `KvBackend`, with every value of the store in memory. Reads are synchronous from memory; each
+ * write (a whole transaction at once) is queued to the backend in order. When the backend refuses one, its values go to
+ * localStorage instead, and the next start moves them back; once a key is safely in the backend its localStorage copy is
+ * removed, so localStorage only ever holds values newer than the backend's.
+ */
+function createIdbWebStorage(prefix: string, backend: KvBackend): WebStorage {
+  const owns = ownsFor(prefix);
+  /** Raw values by key without the prefix. */
+  const cache = new Map<string, string>();
+  let pending: Map<string, string> | null = null;
+  let queue: Promise<void> = Promise.resolve();
+
+  const persist = (writes: ReadonlyMap<string, string | null>): void => {
+    const entries = [...writes].map(([k, v]) => [prefix + k, v] as const);
+    queue = queue.then(
+      () =>
+        backend.apply(entries).then(
+          () => {
+            try {
+              for (const [full] of entries) globalThis.localStorage?.removeItem(full);
+            } catch {
+              /* nothing to tidy */
+            }
+          },
+          () => {
+            try {
+              const ls = globalThis.localStorage;
+              for (const [full, v] of entries) {
+                if (v === null) ls?.removeItem(full);
+                else ls?.setItem(full, v);
+              }
+            } catch {
+              /* both stores refuse: the values stay in memory for this session */
+            }
+          },
+        ),
+    );
+  };
+
+  let isReady = false;
+  const ready = (async () => {
+    let stored: Array<[string, string]> = [];
+    try {
+      stored = await backend.loadAll(prefix);
+    } catch {
+      /* unreadable: start from what localStorage has */
+    }
+    for (const [full, v] of stored) if (owns(full)) cache.set(full.slice(prefix.length), v);
+    // localStorage values of this store: an older build's data, or writes the backend refused. Both are newer.
+    const moved = new Map<string, string>();
+    for (const [full, v] of localEntries(owns)) moved.set(full.slice(prefix.length), v);
+    for (const [k, v] of moved) cache.set(k, v);
+    if (moved.size > 0) persist(moved);
+    isReady = true;
+  })();
+
+  return {
+    ready,
+    get isReady() {
+      return isReady;
+    },
+    idle: () => queue,
+    read<T>(key: string, fallback: T): T {
+      try {
+        const raw = pending?.get(key) ?? cache.get(key) ?? null;
+        return raw === null ? fallback : (JSON.parse(raw) as T);
+      } catch {
+        return fallback;
+      }
+    },
+    write(key, value) {
+      const raw = JSON.stringify(value);
+      if (pending) pending.set(key, raw);
+      else {
+        cache.set(key, raw);
+        persist(new Map([[key, raw]]));
+      }
+    },
+    clear() {
+      const gone = new Map<string, null>();
+      for (const key of cache.keys()) if (owns(prefix + key)) gone.set(key, null);
+      for (const key of gone.keys()) cache.delete(key);
+      for (const [full] of localEntries(owns)) gone.set(full.slice(prefix.length), null);
+      if (gone.size > 0) persist(gone);
+    },
+    // One backend transaction per repo transaction: a reload never sees half of one.
+    runTransaction: createTransactionRunner({
+      begin() {
+        pending = new Map();
+      },
+      commit() {
+        const writes = pending;
+        pending = null;
+        if (!writes || writes.size === 0) return;
+        for (const [k, v] of writes) cache.set(k, v);
+        persist(writes);
+      },
+      rollback() {
+        pending = null;
+      },
+    }),
+  };
+}
+
+/** The backend for new storages: IndexedDB when the browser has it (`undefined` = not looked up yet, `null` = none). */
+let kvBackend: KvBackend | null | undefined;
+
 /** One storage (and one transaction runner) per prefix, shared by every repo over it, like the storage itself. */
 const storages = new Map<string, WebStorage>();
 function webStorage(prefix: string): WebStorage {
   let found = storages.get(prefix);
   if (!found) {
-    found = createWebStorage(prefix);
+    if (kvBackend === undefined) kvBackend = indexedDbBackend() ?? null;
+    found = kvBackend ? createIdbWebStorage(prefix, kvBackend) : createLocalWebStorage(prefix);
     storages.set(prefix, found);
   }
   return found;
+}
+
+/**
+ * Tests: the backend new storages use (`null` = localStorage only). Forgets the storages made so far, so the next repo
+ * reads the backend again, as a reload does.
+ */
+export function configureWebKv(backend: KvBackend | null): void {
+  kvBackend = backend;
+  storages.clear();
+}
+
+/** Resolves when every write of every store so far has reached durable storage (tests; a page about to unload). */
+export async function flushWebKv(): Promise<void> {
+  await Promise.all([...storages.values()].map((st) => st.idle()));
 }
 
 /** An event as stored: the web has no `events` table, so the whole log is one JSON array. */
@@ -165,6 +320,20 @@ function readOrCreateSyncState({ read, write }: WebStorage): SyncState {
 /** `prefix` is the store: `arabic.` (the primary store, the default) or `arabic.<storeKey>.` (see `createAccountRepo`). */
 export function createRepo(prefix: string = PRIMARY_PREFIX): ProgressRepo {
   const storage = webStorage(prefix);
+  const repo = repoOver(storage);
+  // Before the store's data is in memory every method waits for it; after, it runs at once, so a call made inside a
+  // `transaction` without `await` still writes into that transaction (localStorage is ready at once).
+  let loaded = storage.isReady;
+  void storage.ready.then(() => (loaded = true));
+  return Object.fromEntries(
+    Object.entries(repo).map(([name, fn]) => {
+      const call = fn as (...a: unknown[]) => Promise<unknown>;
+      return [name, (...args: unknown[]) => (loaded ? call(...args) : storage.ready.then(() => call(...args)))];
+    }),
+  ) as unknown as ProgressRepo;
+}
+
+function repoOver(storage: WebStorage): ProgressRepo {
   const { read, write } = storage;
   return {
     async loadPrefs() {

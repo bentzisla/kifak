@@ -28,16 +28,6 @@ exercises:
   explainHe: '{ar:إجا} פירושה "הוא בא". היא מתחילה באל"ף, ושונה מהצורה {ar:أجي}.'
 - kind: intro_card
   item: c.ijat
-- kind: intro_card
-  item: c.jiit
-  explainHe: '{ar:جيت} פירושה "באתי", בלי אל"ף בהתחלה. היא זהה לגבר ולאישה שמדברים על עצמם.'
-- kind: intro_card
-  item: c.jiiti
-  explainHe: '{ar:جيتي} פירושה "את באת", ופונים בה לאישה. היא לא "באתי".'
-- kind: intro_card
-  item: c.jiina
-- kind: intro_card
-  item: c.iju
 - kind: tip_card
   titleHe: איך אומרים "באתי"
   bodyHe: |-
@@ -70,6 +60,19 @@ exercises:
   - راح
   - عكّا
   - البيت
+- kind: intro_card
+  item: c.jiit
+  explainHe: '{ar:جيت} פירושה "באתי", בלי אל"ף בהתחלה. היא זהה לגבר ולאישה שמדברים על עצמם.'
+- kind: intro_card
+  item: c.jiiti
+  explainHe: '{ar:جيتي} פירושה "את באת", ופונים בה לאישה. היא לא "באתי".'
+- kind: intro_card
+  item: c.jiina
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני באתי מנצרת."
+  target:
+    ar: أنا جيت من الناصرة
+    heTranslit: אַנַא גִ'ית מִן אִנַּאצְרַה
 - kind: tile_build
   promptHe: אנחנו באנו מהעבודה
   answer:
@@ -79,28 +82,8 @@ exercises:
   - رحنا
   - حيفا
   - عكّا
-- kind: fill_gap
-  sentence:
-    ar: كريم إجا من الشغل
-    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל
-  meaningHe: כרים בא מהעבודה
-  gapIndex: 1
-  options:
-  - إجا
-  - إجت
-  - جينا
-  answer: 0
-  explainHe: על כרים אומרים {ar:إجا}. על ג'ודי, בנקבה, אומרים {ar:إجت}.
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני באתי מנצרת."
-  target:
-    ar: أنا جيت من الناصرة
-    heTranslit: אַנַא גִ'ית מִן אִנַּאצְרַה
-- kind: say_he_to_ar
-  promptHe: ג'ודי הלכה לחיפה
-  target:
-    ar: جودي راحت على حيفا
-    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא
+- kind: intro_card
+  item: c.iju
 - kind: match_pairs
   pairs:
   - ar:
@@ -119,6 +102,23 @@ exercises:
       ar: إجوا
       heTranslit: אִג'וּ
     he: הם באו
+- kind: fill_gap
+  sentence:
+    ar: كريم إجا من الشغل
+    heTranslit: כַּרִים אִגַ'א מִן אִשֻּׁע'וֹל
+  meaningHe: כרים בא מהעבודה
+  gapIndex: 1
+  options:
+  - إجا
+  - إجت
+  - جينا
+  answer: 0
+  explainHe: על כרים אומרים {ar:إجا}. על ג'ודי, בנקבה, אומרים {ar:إجت}.
+- kind: say_he_to_ar
+  promptHe: ג'ודי הלכה לחיפה
+  target:
+    ar: جودي راحت على حيفا
+    heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא
 - kind: what_would_you_say
   situationHe: סמירה שואלת מי בא. כרים בא מהעבודה. מה {תגיד|תגידי}?
   options:

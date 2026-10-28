@@ -2,124 +2,124 @@ id: u06.l2
 type: frame
 titleHe: "משש עד עשר"
 newItems:
-  - w.sitte
-  - w.sabaa
-  - w.tmaane
-  - w.tisaa
-  - w.ashra
-  - f.addesh_X
-  - f.X_shekel
+- w.sitte
+- w.sabaa
+- w.tmaane
+- w.tisaa
+- w.ashra
+- f.addesh_X
+- f.X_shekel
 reviewItems:
-  - w.wahed
-  - w.itnen
-  - w.talaate
-  - w.arbaa
-  - w.khamse
-  - w.addesh
-  - w.shekel
-  - w.ahwe
-  - w.shay
-  - w.aseer
+- w.wahed
+- w.itnen
+- w.talaate
+- w.arbaa
+- w.khamse
+- w.addesh
+- w.shekel
+- w.ahwe
+- w.shay
+- w.aseer
 exercises:
-  - kind: intro_card
-    item: w.sitte
-  - kind: intro_card
-    item: w.sabaa
-  - kind: intro_card
-    item: w.tmaane
-  - kind: intro_card
-    item: w.tisaa
-  - kind: intro_card
-    item: w.ashra
-  - kind: intro_card
-    item: f.addesh_X
-  - kind: intro_card
-    item: f.X_shekel
-  - kind: tip_card
-    titleHe: "قدّيش: כך שואלים כמה זה עולה"
-    bodyHe: בספרי לימוד שואלים كم ثمنه או بكم, אבל בדיבור שואלים פשוט قدّيش ואחריו שם הדבר. אין צורך במילה נוספת כמו "עולה". ה-ق בתחילת המילה נהגית כמו א, ולכן אַדֵּיש.
-    examples:
-      - ar: قدّيش القهوة؟
-        heTranslit: אַדֵּיש אִלְאַהְוֶה?
-      - ar: قدّيش العصير؟
-        heTranslit: אַדֵּיש אִלְעַצִיר?
-  - kind: tile_build
-    promptHe: כמה עולה הקפה?
-    answer:
-      ar: قدّيش القهوة؟
-      heTranslit: אַדֵּיש אִלְאַהְוֶה?
-    distractors:
-      - الشاي
-      - شيكل
-      - سبعة
-    explainHe: 'שואלים قدّيش ואחריו הדבר. אין מילה ל"עולה": قدّيش القهوة? פשוטו כמשמעו "כמה הקפה?".'
-  - kind: tile_build
-    promptHe: הקפה חמישה שקלים
-    answer:
-      ar: القهوة خمسة شيكل
-      heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל
-    distractors:
-      - ستّة
-      - عشرة
-      - قدّيش
-    explainHe: 'אין "הוא עולה" בערבית: אומרים הקפה + המחיר. ו{שים|שימי} לב ש-شيكل נשאר ביחיד אחרי מספר.'
-  - kind: listen_select
-    prompt: w.sabaa
-    options:
-      - "5"
-      - "6"
-      - "7"
-      - "8"
-    answer: 2
-  - kind: listen_select
-    prompt: w.tmaane
-    options:
-      - "8"
-      - "9"
-      - "10"
-      - "7"
-    answer: 0
-    explainHe: "ثمانية נכתבת עם ث אבל נהגית עם ת: תְמַאנֶה."
-  - kind: match_pairs
-    pairs:
-      - ar:
-          ar: ستّة
-          heTranslit: סִתֶּה
-        he: שש (6)
-      - ar:
-          ar: سبعة
-          heTranslit: סַבְעַה
-        he: שבע (7)
-      - ar:
-          ar: ثمانية
-          heTranslit: תְמַאנֶה
-        he: שמונה (8)
-      - ar:
-          ar: تسعة
-          heTranslit: תִסְעַה
-        he: תשע (9)
-      - ar:
-          ar: عشرة
-          heTranslit: עַשְׁרַה
-        he: עשר (10)
-  - kind: say_he_to_ar
-    promptHe: אני רוצה קפה
-    target:
-      ar: بدّي قهوة
-      heTranslit: בִּדִּי אַהְוֶה
-  - kind: speak
-    target:
-      ar: العصير سبعة شيكل
-      heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל
-    promptHe: "{אמור|אמרי}: המיץ עולה שבעה שקלים"
-    explainHe: ה-ال בתחילת العصير מציינת "המיץ הזה", כמו ה"א הידיעה בעברית.
-  - kind: speak
-    target:
-      ar: قدّيش الشاي؟
-      heTranslit: אַדֵּיש אִשַּׁאי?
-    promptHe: "{שאל|שאלי} בקול: כמה עולה התה?"
-  - kind: say_he_to_ar
-    promptHe: ישר, ואחר כך ימינה
-    target:
-      ar: دغري، وبعدين يمين
-      heTranslit: דְע'רִי, וּבַּעְדֵין יַמִין
+- kind: intro_card
+  item: w.sitte
+- kind: intro_card
+  item: w.sabaa
+- kind: intro_card
+  item: w.tmaane
+- kind: tip_card
+  titleHe: "{ar:قدّيش}: כך שואלים כמה זה עולה"
+  bodyHe: בספרי לימוד שואלים {ar:كم ثمنه} או {ar:بكم}, אבל בדיבור שואלים פשוט {ar:قدّيش} ואחריו שם הדבר. אין צורך במילה נוספת כמו "עולה". ה-{ar:ق} בתחילת המילה נהגית כמו א, ולכן אַדֵּיש.
+  examples:
+  - ar: قدّيش القهوة؟
+    heTranslit: אַדֵּיש אִלְאַהְוֶה?
+  - ar: قدّيش العصير؟
+    heTranslit: אַדֵּיש אִלְעַצִיר?
+- kind: listen_select
+  prompt: w.sabaa
+  options:
+  - "5"
+  - "6"
+  - "7"
+  - "8"
+  answer: 2
+- kind: listen_select
+  prompt: w.tmaane
+  options:
+  - "8"
+  - "9"
+  - "10"
+  - "7"
+  answer: 0
+  explainHe: "{ar:ثمانية} נכתבת עם {ar:ث} אבל נהגית עם ת: תְמַאנֶה."
+- kind: intro_card
+  item: w.tisaa
+- kind: intro_card
+  item: w.ashra
+- kind: intro_card
+  item: f.addesh_X
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: ستّة
+      heTranslit: סִתֶּה
+    he: שש (6)
+  - ar:
+      ar: سبعة
+      heTranslit: סַבְּעַה
+    he: שבע (7)
+  - ar:
+      ar: ثمانية
+      heTranslit: תְמַאנֶה
+    he: שמונה (8)
+  - ar:
+      ar: تسعة
+      heTranslit: תִסְעַה
+    he: תשע (9)
+  - ar:
+      ar: عشرة
+      heTranslit: עַשְׁרַה
+    he: עשר (10)
+- kind: intro_card
+  item: f.X_shekel
+- kind: tile_build
+  promptHe: כמה עולה הקפה?
+  answer:
+    ar: قدّيش القهوة؟
+    heTranslit: אַדֵּיש אִלְאַהְוֶה?
+  distractors:
+  - الشاي
+  - شيكل
+  - سبعة
+  explainHe: 'שואלים {ar:قدّيش} ואחריו הדבר. אין מילה ל"עולה": {ar:قدّيش القهوة}? פשוטו כמשמעו "כמה הקפה?".'
+- kind: tile_build
+  promptHe: הקפה חמישה שקלים
+  answer:
+    ar: القهوة خمسة شيكل
+    heTranslit: אִלְאַהְוֶה ח'ַמְסֶה שֵיכֶּל
+  distractors:
+  - ستّة
+  - عشرة
+  - قدّيش
+  explainHe: 'אין "הוא עולה" בערבית: אומרים הקפה + המחיר. ו{שים|שימי} לב ש-{ar:شيكل} נשאר ביחיד אחרי מספר.'
+- kind: say_he_to_ar
+  promptHe: אני רוצה קפה
+  target:
+    ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+- kind: speak
+  target:
+    ar: العصير سبعة شيكل
+    heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל
+  promptHe: "{אמור|אמרי}: המיץ עולה שבעה שקלים"
+  explainHe: ה-{ar:ال} בתחילת {ar:العصير} מציינת "המיץ הזה", כמו ה"א הידיעה בעברית.
+- kind: speak
+  target:
+    ar: قدّيش الشاي؟
+    heTranslit: אַדֵּיש אִשַּׁאי?
+  promptHe: "{שאל|שאלי} בקול: כמה עולה התה?"
+- kind: say_he_to_ar
+  promptHe: ישר, ואחר כך ימינה
+  target:
+    ar: دغري، وبعدين يمين
+    heTranslit: דְע'רִי, וּבַּעְדֵין יַמִין

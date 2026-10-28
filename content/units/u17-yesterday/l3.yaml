@@ -23,14 +23,6 @@ exercises:
 - kind: intro_card
   item: c.katbat
   explainHe: "היא נכתבת באותן אותיות כמו {ar:كتبت} של אני, אבל התנועה אחרת: כַּתְבַת מול כַּתַבְּת."
-- kind: intro_card
-  item: c.katabti
-- kind: intro_card
-  item: c.katabna
-- kind: intro_card
-  item: c.katabu
-- kind: intro_card
-  item: w.humme
 - kind: grammar_tip
 - kind: tip_card
   titleHe: כתבתי בלי י
@@ -40,23 +32,23 @@ exercises:
     גם {ar:أنا كتبت} ("אני כתבתי") ו-{ar:إنتَ كتبت} ("אתה כתבת") נכתבים אותו דבר, והכינוי מבהיר מי כתב.
   examples:
   - ar: هي كتبت
-    heTranslit: הִיֶּה כַּתְבַת
+    heTranslit: הִיֶּה כַּתְבַּת
   - ar: كتبتي إيميل؟
     heTranslit: כַּתַבְּתִי אִימֵיל?
   - ar: إحنا كتبنا
     heTranslit: אִחְנַא כַּתַבְּנַא
-- kind: fill_gap
-  sentence:
-    ar: كريم كتب إيميل
-    heTranslit: כַּרִים כַּתַב אִימֵיל
-  gapIndex: 1
-  options:
-  - كتبت
-  - كتبوا
-  - كتب
-  answer: 2
-  meaningHe: כרים כתב אימייל.
-  explainHe: על כרים, שהוא אדם אחד, אומרים {ar:كتب}.
+- kind: listen_type
+  audio:
+    ar: سميرة كتبت رسالة
+    heTranslit: סַמִירַה כַּתְבַּת רִסַאלֶה
+  answers:
+  - سميرة كتبت رسالة
+- kind: intro_card
+  item: c.katabti
+- kind: intro_card
+  item: c.katabna
+- kind: intro_card
+  item: c.katabu
 - kind: fill_gap
   sentence:
     ar: إنتِ كتبتي إيميل؟
@@ -78,26 +70,34 @@ exercises:
   - كتبت
   - كتبوا
   - إيميل
-- kind: tile_build
-  promptHe: היא כתבה
-  answer:
-    ar: هي كتبت
-    heTranslit: הִיֶּה כַּתְבַת
-  distractors:
-  - هو
-  - كتب
-  - كتبنا
-- kind: listen_type
-  audio:
-    ar: سميرة كتبت رسالة
-    heTranslit: סַמִירַה כַּתְבַת רִסַאלֶה
-  answers:
-    - سميرة كتبت رسالة
+- kind: intro_card
+  item: w.humme
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: הם כתבו."
   target:
     ar: هنّي كتبوا
     heTranslit: הֻנִּי כַּתַבּוּ
+- kind: fill_gap
+  sentence:
+    ar: كريم كتب إيميل
+    heTranslit: כַּרִים כַּתַבּ אִימֵיל
+  gapIndex: 1
+  options:
+  - كتبت
+  - كتبوا
+  - كتب
+  answer: 2
+  meaningHe: כרים כתב אימייל.
+  explainHe: על כרים, שהוא אדם אחד, אומרים {ar:كتب}.
+- kind: tile_build
+  promptHe: היא כתבה
+  answer:
+    ar: هي كتبت
+    heTranslit: הִיֶּה כַּתְבַּת
+  distractors:
+  - هو
+  - كتب
+  - كتبنا
 - kind: say_he_to_ar
   promptHe: אני כתבתי אימייל
   target:

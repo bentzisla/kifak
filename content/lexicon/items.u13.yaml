@@ -1,7 +1,7 @@
 items:
 - id: w.baas
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: باص
     heTranslit: בַּאס
@@ -10,7 +10,7 @@ items:
   pos: noun
   msaContrast:
     ar: حافلة
-    note: שלטים ומפות; אומרים باص
+    note: שלטים ומפות; אומרים {ar:باص}
   hearAlso:
   - ar: أوتوبيس
     heTranslit: אוֹטוֹבִּיס
@@ -22,7 +22,7 @@ items:
   reviewStatus: draft
 - id: w.taksi
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: تكسي
     heTranslit: תַּכְּסִי
@@ -31,7 +31,7 @@ items:
   pos: noun
   msaContrast:
     ar: سيارة أجرة
-    note: אותו שלט; אומרים تكسي
+    note: אותו שלט; אומרים {ar:تكسي}
   hearAlso:
   - ar: تاكسي
     heTranslit: תַאכְּסִי
@@ -46,7 +46,7 @@ items:
   reviewStatus: draft
 - id: w.sayyaara
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: سيّارة
     heTranslit: סַיַּארַה
@@ -83,7 +83,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كيف أصل إلى
-    note: إلى וצורה ספרותית; אומרים كيف بوصل لـ
+    note: "{ar:إلى} וצורה ספרותית; אומרים {ar:كيف بوصل لـ}"
   audio: []
   introducedIn: u13.l1
   tags:
@@ -100,7 +100,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أذهب
-    note: أريد בבלוק-ליסט; אחרי بدّي בלי ב, ולא أروّح
+    note: "כך מדברים בחדשות ובספרים; בדיבור {ar:بدّي أروح}: אחרי {ar:بدّي} הפועל בלי {ar:ب}"
   audio: []
   introducedIn: u13.l1
   tags:
@@ -108,7 +108,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_aji
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: بدّي أجي
     heTranslit: בִּדִּי אַגִ'י
@@ -122,7 +122,7 @@ items:
   reviewStatus: draft
 - id: w.raayeh
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: رايح / رايحة
     heTranslit: רַאיֵח / רַאיְחַה
@@ -138,7 +138,7 @@ items:
   pos: adj
   msaContrast:
     ar: ذاهب / ذاهبة
-    note: בית הספר; אומרים رايح / رايحة
+    note: בית הספר; אומרים {ar:رايح} / {ar:رايحة}
   audio: []
   introducedIn: u13.l2
   tags:
@@ -187,7 +187,7 @@ items:
   pos: adj
   msaContrast:
     ar: قادم
-    note: חדשות; אומרים جاي / جايّة
+    note: חדשות; אומרים {ar:جاي} / {ar:جايّة}
   audio: []
   introducedIn: u13.l2
   tags:
@@ -216,7 +216,7 @@ items:
   reviewStatus: draft
 - id: c.ween_raayeh
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: وين رايح؟ / وين رايحة؟
     heTranslit: וֵין רַאיֵח? / וֵין רַאיְחַה?
@@ -232,7 +232,7 @@ items:
   pos: phrase
   msaContrast:
     ar: إلى أين تذهب؟
-    note: أين ו-إلى; אומרים وين رايح؟
+    note: "{ar:أين} ו-{ar:إلى}; אומרים {ar:وين رايح؟}"
   hearAlso:
   - ar: لوين رايح؟
     heTranslit: לְוֵין רַאיֵח?
@@ -254,7 +254,7 @@ items:
   pos: prep
   msaContrast:
     ar: إلى
-    note: אל המדובר אינו إلى
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:على} (או רק {ar:ع})"
   hearAlso:
   - ar: عالباص
     heTranslit: עַלבַּאס
@@ -272,7 +272,7 @@ items:
   reviewStatus: draft
 - id: g.raayeh_jaay
   kind: grammar
-  importance: 2
+  importance: 3
   text:
     ar: رايح/رايحة · جاي/جايّة · الباص رايح · السيّارة رايحة
     heTranslit: רַאיֵח/רַאיְחַה · גַ'אי/גַ'איֶּה · אִלְבַּאס רַאיֵח · אִסַּיַּארַה רַאיְחַה
@@ -318,7 +318,7 @@ items:
   reviewStatus: draft
 - id: w.jamb
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: جنب
     heTranslit: גַ'נְבּ
@@ -362,7 +362,7 @@ items:
   pos: phrase
   msaContrast:
     ar: توقف هنا
-    note: هنا ספרותי; אומרים وقّف هون
+    note: "{ar:هنا} ספרותי; אומרים {ar:وقّف هون}"
   hearAlso:
   - ar: وقف هون
     heTranslit: וּאַף הוֹן
@@ -374,7 +374,7 @@ items:
   reviewStatus: draft
 - id: c.itla3
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: اطلع / اطلعي
     heTranslit: אִטְלַע / אִטְלַעִי
@@ -390,7 +390,7 @@ items:
   pos: phrase
   msaContrast:
     ar: اصعد
-    note: הוראת עלה מספר הלימוד; אומרים اطلع على الباص
+    note: הוראת עלה מספר הלימוד; אומרים {ar:اطلع على الباص}
   hearAlso:
   - ar: اركب الباص
     heTranslit: אִרְכַּבּ אִלְבַּאס
@@ -423,7 +423,7 @@ items:
   reviewStatus: draft
 - id: c.brooh
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: بروح
     heTranslit: בְּרוּח
@@ -437,7 +437,7 @@ items:
   reviewStatus: draft
 - id: c.biji
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: بيجي
     heTranslit: בִּיגִ'י
@@ -452,7 +452,7 @@ items:
   reviewStatus: draft
 - id: c.btrooh
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: بتروح / بتروحي
     heTranslit: בִּתְרוּח / בִּתְרוּחִי
@@ -473,7 +473,7 @@ items:
   reviewStatus: draft
 - id: w.mit2akhkher
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: متأخّر / متأخّرة
     heTranslit: מִתְאַחַּ'ר / מִתְאַחַּ'רַה
@@ -522,7 +522,7 @@ items:
   reviewStatus: draft
 - id: c.yalla_nrooh
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: يلّا نروح
     heTranslit: יַלַּא נְרוּח
@@ -543,7 +543,7 @@ items:
   reviewStatus: draft
 - id: w.tazkara
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: تذكرة
     heTranslit: תַזְכַּרַה
@@ -557,7 +557,7 @@ items:
   reviewStatus: draft
 - id: w.sawwaq
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: سوّاق
     heTranslit: סֻוַּאא
@@ -566,7 +566,7 @@ items:
   pos: noun
   msaContrast:
     ar: سائق
-    note: ספרותי; אומרים سوّاق
+    note: ספרותי; אומרים {ar:سوّاق}
   audio: []
   introducedIn: u13.l5
   tags:
@@ -574,7 +574,7 @@ items:
   reviewStatus: draft
 - id: c.byoosal
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: بيوصل
     heTranslit: בִּיוּצַל
@@ -589,7 +589,7 @@ items:
   reviewStatus: draft
 - id: w.ishaara
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: إشارة
     heTranslit: אִשַׁארַה

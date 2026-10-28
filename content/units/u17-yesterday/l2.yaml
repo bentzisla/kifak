@@ -24,14 +24,6 @@ exercises:
 - kind: intro_card
   item: c.darast
   explainHe: המשמעות היא למדתי, ולא דרסתי.
-- kind: intro_card
-  item: c.tabakht
-- kind: intro_card
-  item: c.li3ibt
-- kind: intro_card
-  item: c.eljum3a_illi_fatat
-- kind: intro_card
-  item: f.eljum3a_illi_fatat_X
 - kind: tip_card
   titleHe: למדתי, לא דרסתי
   bodyHe: |-
@@ -54,6 +46,13 @@ exercises:
   examples:
   - ar: الجمعة اللي فاتت اشتغلت
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת אִשְׁתַעַ'לְת
+- kind: type_translit
+  prompt:
+    ar: أنا درست مبارح
+    heTranslit: אַנַא דַרַסְת מְבַּארֵח
+  answers:
+  - אַנַא דַרַסְת מְבַּארֵח
+  - אנא דרסת מבארח
 - kind: tile_build
   promptHe: אני כתבתי אימייל
   answer:
@@ -63,6 +62,12 @@ exercises:
   - أكلت
   - رحت
   - غدا
+- kind: intro_card
+  item: c.tabakht
+- kind: intro_card
+  item: c.li3ibt
+- kind: intro_card
+  item: c.eljum3a_illi_fatat
 - kind: tile_build
   promptHe: אני בישלתי אתמול
   answer:
@@ -75,6 +80,16 @@ exercises:
   - لعبت
   - درست
   - رحت
+- kind: listen_select
+  prompt: c.eljum3a_illi_fatat
+  options:
+  - שישי הבא
+  - היום בערב
+  - יום שישי שעבר
+  - אתמול בבוקר
+  answer: 2
+- kind: intro_card
+  item: f.eljum3a_illi_fatat_X
 - kind: tile_build
   promptHe: ביום שישי שעבר שיחקתי ספורט
   answer:
@@ -106,13 +121,6 @@ exercises:
   target:
     ar: أنا أكلت حمص
     heTranslit: אַנַא אַכַלְת חֻמֻּצ
-- kind: type_translit
-  prompt:
-    ar: أنا درست مبارح
-    heTranslit: אַנַא דַרַסְת מְבַּארֵח
-  answers:
-  - אַנַא דַרַסְת מְבַּארֵח
-  - אנא דרסת מבארח
 - kind: what_would_you_say
   situationHe: "{אתה|את} רוצה לומר שביום שישי שעבר למדת."
   options:
@@ -126,11 +134,3 @@ exercises:
     heTranslit: אִלְג'ֻמְעַה אִלִּי פַאתַת רֻחְת עַלַא אִלְבֵּית
   answer: 1
   explainHe: ליום שישי שעבר אומרים {ar:الجمعة اللي فاتت}, ולאתמול אומרים {ar:مبارح}.
-- kind: listen_select
-  prompt: c.eljum3a_illi_fatat
-  options:
-  - שישי הבא
-  - היום בערב
-  - יום שישי שעבר
-  - אתמול בבוקר
-  answer: 2

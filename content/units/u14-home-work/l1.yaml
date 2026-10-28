@@ -22,14 +22,6 @@ exercises:
   item: w.ghurfe
 - kind: intro_card
   item: w.nom
-- kind: intro_card
-  item: w.salon
-- kind: intro_card
-  item: w.maktab
-- kind: intro_card
-  item: w.madrase
-- kind: intro_card
-  item: w.bab
 - kind: tip_card
   titleHe: ⚠ {ar:مدرسة} היא בית ספר
   bodyHe: |-
@@ -54,14 +46,6 @@ exercises:
   - דלת
   answer: 2
 - kind: listen_select
-  prompt: w.maktab
-  options:
-  - משרד
-  - מכתב
-  - בית ספר
-  - מטבח
-  answer: 0
-- kind: listen_select
   prompt: w.nom
   options:
   - חדר
@@ -69,6 +53,27 @@ exercises:
   - סלון
   - שינה
   answer: 3
+- kind: intro_card
+  item: w.salon
+- kind: intro_card
+  item: w.maktab
+- kind: intro_card
+  item: w.madrase
+- kind: listen_select
+  prompt: w.maktab
+  options:
+  - משרד
+  - מכתב
+  - בית ספר
+  - מטבח
+  answer: 0
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: איפה בית הספר?"
+  target:
+    ar: وين المدرسة؟
+    heTranslit: וֵין אִלְמַדְרַסֶה?
+- kind: intro_card
+  item: w.bab
 - kind: match_pairs
   pairs:
   - ar:
@@ -112,8 +117,3 @@ exercises:
   - غرفة
   - صالون
   - باب
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: איפה בית הספר?"
-  target:
-    ar: وين المدرسة؟
-    heTranslit: וֵין אִלְמַדְרַסֶה?

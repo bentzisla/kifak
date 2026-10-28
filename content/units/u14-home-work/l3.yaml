@@ -31,14 +31,6 @@ exercises:
   item: c.ma3ak
 - kind: intro_card
   item: f.X_ma3i
-- kind: intro_card
-  item: c.ili
-- kind: intro_card
-  item: f.X_ili
-- kind: intro_card
-  item: c.3alayy
-- kind: intro_card
-  item: g.prep_pronoun
 - kind: grammar_tip
 - kind: tip_card
   titleHe: שלי ועליי
@@ -56,6 +48,17 @@ exercises:
     heTranslit: אִלְמִפְתַאח מַעִי.
   - ar: الشغل عليّ.
     heTranslit: אִשֻּׁע'וֹל עַלַיּ.
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: המפתח אצלי."
+  target:
+    ar: المفتاح معي.
+    heTranslit: אִלְמִפְתַאח מַעִי.
+- kind: intro_card
+  item: c.ili
+- kind: intro_card
+  item: f.X_ili
+- kind: intro_card
+  item: c.3alayy
 - kind: fill_gap
   meaningHe: המפתח שלי (שייך לי)
   explainHe: "{ar:إلي} פירושה \"שלי\" או \"לי\", כלומר שייך לי. {ar:معي} = נמצא איתי עכשיו."
@@ -69,6 +72,15 @@ exercises:
   - عليّ
   - معك
   answer: 1
+- kind: tile_build
+  promptHe: '{אמור|אמרי} לכרים: המחברת שלך.'
+  answer:
+    ar: الدفتر إلك.
+    heTranslit: אִדַּפְתַר אִלַכּ.
+  distractors:
+  - معي.
+  - عليّ.
+  - باب
 - kind: fill_gap
   meaningHe: העבודה עליי
   explainHe: "{ar:عليّ} פירושה \"עליי\", כמו באחריות. {ar:إلي} פירושה \"שלי\"."
@@ -82,6 +94,8 @@ exercises:
   - عليّ
   - عندي
   answer: 2
+- kind: intro_card
+  item: g.prep_pronoun
 - kind: tile_build
   promptHe: המפתח אצלי.
   answer:
@@ -90,15 +104,6 @@ exercises:
   distractors:
   - إلي.
   - دفتر.
-  - باب
-- kind: tile_build
-  promptHe: '{אמור|אמרי} לכרים: המחברת שלך.'
-  answer:
-    ar: الدفتر إلك.
-    heTranslit: אִדַּפְתַר אִלַכּ.
-  distractors:
-  - معي.
-  - عليّ.
   - باب
 - kind: tile_build
   promptHe: '{שאל|שאלי} את סמירה: הנייד אצלך?'
@@ -114,11 +119,6 @@ exercises:
   target:
     ar: وين المفتاح؟
     heTranslit: וֵין אִלְמִפְתַאח?
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: המפתח אצלי."
-  target:
-    ar: المفتاح معي.
-    heTranslit: אִלְמִפְתַאח מַעִי.
 - kind: say_he_to_ar
   promptHe: יש לך מטען? (פונים לגבר)
   target:

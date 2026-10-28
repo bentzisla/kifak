@@ -1,16 +1,13 @@
 items:
 - id: w.sa3a
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: ساعة
     heTranslit: סַאעַה
   he:
   - "שעה (גם: שעון)"
   pos: noun
-  msaContrast:
-    ar: ساعة
-    note: אותו כתיב, הגייה MSA sāʕah עם ة=ah
   audio: []
   introducedIn: u11.l1
   tags:
@@ -18,7 +15,7 @@ items:
   reviewStatus: draft
 - id: c.addesh_issa3a
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: قدّيش الساعة؟
     heTranslit: אַדֵּיש אִסַּאעַה?
@@ -29,14 +26,11 @@ items:
   - الساعة قدّيش؟
   msaContrast:
     ar: كم الساعة؟
-    note: كم מספר הלימוד; كام מצרית — אסורה כתשובה נדרשת
+    note: "{ar:كم} כתוב בספרים, ו-{ar:كام} מצרית; אצלנו שואלים {ar:قدّيش}"
   hearAlso:
   - ar: الساعة قدّيش؟
     heTranslit: אִסַּאעַה אַדֵּיש?
     region: אותו תוכן, סדר הפוך; מתקבל כתשובה, לא נדרש
-  - ar: كام
-    heTranslit: כַּאם
-    region: מצרית / טלוויזיה — אצלנו לא
   audio: []
   introducedIn: u11.l1
   tags:
@@ -58,7 +52,7 @@ items:
   reviewStatus: draft
 - id: w.wahde
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: وحدة
     heTranslit: וַחְדֶה
@@ -72,7 +66,7 @@ items:
   reviewStatus: draft
 - id: w.tnteen
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: ثنتين
     heTranslit: תִנְתֵין
@@ -129,7 +123,7 @@ items:
   pos: noun
   msaContrast:
     ar: هذا اليوم
-    note: בדיבור اليوم
+    note: בדיבור {ar:اليوم}
   audio: []
   introducedIn: u11.l2
   tags:
@@ -148,7 +142,7 @@ items:
   - بكرة
   msaContrast:
     ar: غداً
-    note: תנוויין אסור; ו-غدا כבר = ארוחת צהריים (U09)
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:بكرا}. ו-{ar:غدا} בדיבור היא ארוחת צהריים"
   hearAlso:
   - ar: بكرة
     heTranslit: בֻּכְּרַה
@@ -169,7 +163,7 @@ items:
   pos: adv
   msaContrast:
     ar: البارحة
-    note: البارحة/أمس ספרותיים; امبارح מצרי
+    note: "{ar:البارحة}/{ar:أمس} ספרותיים; {ar:امبارح} מצרי"
   hearAlso:
   - ar: امبارح
     heTranslit: אִמְבַּארֵח
@@ -209,7 +203,7 @@ items:
   pos: noun
   msaContrast:
     ar: المساء
-    note: הכתיב הספרותי עם ء
+    note: הכתיב הספרותי עם {ar:ء}
   audio: []
   introducedIn: u11.l2
   tags:
@@ -224,9 +218,6 @@ items:
   he:
   - בצהריים
   pos: noun
-  msaContrast:
-    ar: الظهر
-    note: הגייה MSA ẓuhr זהירה; בדיבור ḍuhr
   audio: []
   introducedIn: u11.l2
   tags:
@@ -234,7 +225,7 @@ items:
   reviewStatus: draft
 - id: w.leel
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: بالليل
     heTranslit: בִּלֵּיל
@@ -262,9 +253,6 @@ items:
   he:
   - יום
   pos: noun
-  msaContrast:
-    ar: يوم
-    note: הגייה MSA yawm זהירה
   audio: []
   introducedIn: u11.l3
   tags:
@@ -286,7 +274,7 @@ items:
   reviewStatus: draft
 - id: w.elhad
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: الأحد
     heTranslit: אִלְאַחַד
@@ -306,7 +294,7 @@ items:
   reviewStatus: draft
 - id: w.elitnen
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: الاثنين
     heTranslit: אִלְאִתְנֵין
@@ -320,7 +308,7 @@ items:
   reviewStatus: draft
 - id: w.eltalat
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: الثلاثا
     heTranslit: אִתַּלַאתַא
@@ -329,7 +317,7 @@ items:
   pos: noun
   msaContrast:
     ar: الثلاثاء
-    note: ספרותי; בדיבור الثلاثا, בלי ء בסוף
+    note: ספרותי; בדיבור {ar:الثلاثا}, בלי {ar:ء} בסוף
   acceptedVariants:
   - التلات
   hearAlso:
@@ -346,7 +334,7 @@ items:
   reviewStatus: draft
 - id: w.elarba3
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: الأربعا
     heTranslit: אִלְאַרְבַּעַא
@@ -355,7 +343,7 @@ items:
   pos: noun
   msaContrast:
     ar: الأربعاء
-    note: ספרותי; בדיבור الأربعا, בלי ء בסוף
+    note: ספרותי; בדיבור {ar:الأربعا}, בלי {ar:ء} בסוף
   acceptedVariants:
   - الأربع
   hearAlso:
@@ -372,7 +360,7 @@ items:
   reviewStatus: draft
 - id: w.elkhamis
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: الخميس
     heTranslit: אִלְח'ַמִיס
@@ -400,7 +388,7 @@ items:
   reviewStatus: draft
 - id: w.elsabt
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: السبت
     heTranslit: אִסַּבְּת
@@ -414,7 +402,7 @@ items:
   reviewStatus: draft
 - id: w.yomeen
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: يومين
     heTranslit: יוֹמֵין
@@ -428,7 +416,7 @@ items:
   reviewStatus: draft
 - id: w.sa3teen
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: ساعتين
     heTranslit: סַאעְתֵין
@@ -442,7 +430,7 @@ items:
   reviewStatus: draft
 - id: g.clock
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: الساعة وحدة · يومين · ساعتين
     heTranslit: אִסַּאעַה וַחְדֶה · יוֹמֵין · סַאעְתֵין
@@ -468,7 +456,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف آتي
-    note: سوف/سـ בבלוק-ליסט; צ'אנק קפוא, לא נטיית עתיד
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:رح أجي}. כאן לומדים את הביטוי כמו שהוא, בלי שאר הנטייה"
   hearAlso:
   - ar: راح أجي
     heTranslit: רַאח אַגִ'י
@@ -493,7 +481,7 @@ items:
   reviewStatus: draft
 - id: w.maw3ed
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: موعد
     heTranslit: מַוְעֵד
@@ -529,9 +517,6 @@ items:
   he:
   - לפני
   pos: prep
-  msaContrast:
-    ar: قبل
-    note: הגייה MSA qabl עם q; בדיבור ʔabl
   audio: []
   introducedIn: u11.l5
   tags:
@@ -539,7 +524,7 @@ items:
   reviewStatus: draft
 - id: w.usbu3
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: أسبوع
     heTranslit: אֻסְבּוּע
@@ -574,7 +559,7 @@ items:
   importance: 3
   text:
     ar: أربعين · خمسين · ستّين · سبعين · ثمانين · تسعين
-    heTranslit: אַרְבְּעִין · ח'ַמְסִין · סִתִּין · סַבְעִין · תְמַאנִין · תִסְעִין
+    heTranslit: אַרְבְּעִין · ח'ַמְסִין · סִתִּין · סַבְּעִין · תְמַאנִין · תִסְעִין
   he:
   - העשרות 40–90 נגמרות ב־ין, כמו ־ים בעברית
   heExamples:
@@ -610,7 +595,7 @@ items:
   reviewStatus: draft
 - id: w.marrteen
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: مرّتين
     heTranslit: מַרְתֵין
@@ -625,7 +610,7 @@ items:
 # TODO(native): تقريبا taʔrīban (תַאְרִיבַּן) before the hour (الساعة تقريبا ثلاثة) and before an amount (تقريبا ساعتين)? Spelled without tanwin, like شكرا.
 - id: w.ta2reeban
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: تقريبا
     heTranslit: תַאְרִיבַּן
@@ -641,7 +626,7 @@ items:
   reviewStatus: draft
 - id: w.shahr
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: شهر
     heTranslit: שַהְר
@@ -717,7 +702,7 @@ items:
 # TODO(native): بالنهار (in the daytime) with ب, as opposed to بالليل: natural, or does the teacher's no-ب rule (الصبح, المسا) cover نهار too?
 - id: w.nahar
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: نهار
     heTranslit: נְהַאר

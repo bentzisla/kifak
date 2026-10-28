@@ -30,14 +30,6 @@ exercises:
   item: c.fi_arkhas
 - kind: intro_card
   item: c.bikaffi
-- kind: intro_card
-  item: c.yalla
-- kind: intro_card
-  item: w.tuffah
-- kind: intro_card
-  item: w.moz
-- kind: intro_card
-  item: w.jazar
 - kind: tip_card
   titleHe: יאללה, כמו בעברית
   bodyHe: |-
@@ -48,6 +40,41 @@ exercises:
     heTranslit: יַלַּא, בִּכַּפִּי
   - ar: في أرخص؟
     heTranslit: פִי אַרְחַ'צ?
+- kind: listen_type
+  audio: c.fi_arkhas
+  answers:
+  - في أرخص؟
+  - في أرخص
+- kind: intro_card
+  item: c.yalla
+- kind: intro_card
+  item: w.tuffah
+- kind: intro_card
+  item: w.moz
+- kind: intro_card
+  item: w.jazar
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بكفّي
+      heTranslit: בִּכַּפִּי
+    he: מספיק
+  - ar:
+      ar: يلّا
+      heTranslit: יַלַּא
+    he: יאללה
+  - ar:
+      ar: تفاح
+      heTranslit: תֻפַּאח
+    he: תפוחים
+  - ar:
+      ar: موز
+      heTranslit: מוֹז
+    he: בננות
+  - ar:
+      ar: جزر
+      heTranslit: ג'ַזַר
+    he: גזר
 - kind: tile_build
   promptHe: יאללה, מספיק
   answer:
@@ -75,11 +102,6 @@ exercises:
   - تفاح
   - موز
   - بندورة
-- kind: listen_type
-  audio: c.fi_arkhas
-  answers:
-  - في أرخص؟
-  - في أرخص
 - kind: say_he_to_ar
   promptHe: המיץ זול
   target:
@@ -107,25 +129,3 @@ exercises:
     heTranslit: פִי אַרְחַ'צ?
   - ar: هاد غالي. في أرخص؟
     heTranslit: הַאד ע'ַאלִי. פִי אַרְחַ'צ?
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: بكفّي
-      heTranslit: בִּכַּפִּי
-    he: מספיק
-  - ar:
-      ar: يلّا
-      heTranslit: יַלַּא
-    he: יאללה
-  - ar:
-      ar: تفاح
-      heTranslit: תֻפַּאח
-    he: תפוחים
-  - ar:
-      ar: موز
-      heTranslit: מוֹז
-    he: בננות
-  - ar:
-      ar: جزر
-      heTranslit: ג'ַזַר
-    he: גזר

@@ -25,23 +25,41 @@ exercises:
   item: f.fi_X
 - kind: intro_card
   item: c.ah_fi
+- kind: tip_card
+  titleHe: 'שואלים "יש?" בלי "האם"'
+  bodyHe: 'כדי לשאול אם יש משהו אומרים רק {ar:في} ___ ומעלים את הטון בסוף, כמו בעברית: "יש ויי-פיי?". אין מילת שאלה. בספרים שואלים {ar:هل يوجد}, אבל בשיחה זה נשמע כמו שלט. והתשובה השלילית היא {ar:ما في}: {ar:ما} ("לא") לפני {ar:في} ("יש") = אין.'
+  examples:
+  - ar: في واي فاي؟
+    heTranslit: פִי וַאי פַאי?
+  - ar: ما في
+    heTranslit: מַא פִי
+- kind: tile_build
+  promptHe: יש חלב?
+  answer:
+    ar: في حليب؟
+    heTranslit: פִי חַלִיבּ?
+  distractors:
+  - قهوة
+  - ما
+  - آه
+  explainHe: 'אותו דפוס עם כל דבר: {ar:في} + מוצר. את "חלב" כבר למדת ביחידה הקודמת.'
+- kind: listen_select
+  prompt: c.ah_fi
+  options:
+  - כן, יש
+  - אין
+  - לא, תודה
+  - מה יש?
+  answer: 0
 - kind: intro_card
   item: c.ma_fi
 - kind: intro_card
   item: w.hammam
 - kind: intro_card
   item: w.wifi
-- kind: tip_card
-  titleHe: 'שואלים "יש?" בלי "האם"'
-  bodyHe: 'כדי לשאול אם יש משהו אומרים רק في ___ ומעלים את הטון בסוף, כמו בעברית: "יש ויי-פיי?". אין מילת שאלה. בספרים שואלים هل يوجد, אבל בשיחה זה נשמע כמו שלט. והתשובה השלילית היא ما في: ما ("לא") לפני في ("יש") = אין.'
-  examples:
-  - ar: في واي فاي؟
-    heTranslit: פִי וַאי פַאי?
-  - ar: ما في
-    heTranslit: מַא פִי
 - kind: listen_select
   prompt: c.ma_fi
-  explainHe: 'ما ("לא") + في ("יש") = אין. שתי מילים קצרות שנשמעות כמעט כמילה אחת.'
+  explainHe: '{ar:ما} ("לא") + {ar:في} ("יש") = אין. שתי מילים קצרות שנשמעות כמעט כמילה אחת.'
   options:
   - אין
   - יש
@@ -74,17 +92,9 @@ exercises:
       ar: واي فاي
       heTranslit: וַאי פַאי
     he: ויי-פיי
-- kind: listen_select
-  prompt: c.ah_fi
-  options:
-  - כן, יש
-  - אין
-  - לא, תודה
-  - מה יש?
-  answer: 0
 - kind: translate_select
   promptHe: יש ויי-פיי?
-  explainHe: 'שאלה היא אותו משפט עם טון עולה. אין מילת "האם" (هل) בשיחה.'
+  explainHe: 'שאלה היא אותו משפט עם טון עולה. אין מילת "האם" ({ar:هل}) בשיחה.'
   options:
   - ar: في واي فاي؟
     heTranslit: פִי וַאי פַאי?
@@ -97,7 +107,7 @@ exercises:
   answer: 0
 - kind: what_would_you_say
   situationHe: '{אתה|את} בבית קפה ורוצה לשאול אם יש שירותים.'
-  explainHe: 'כשרוצים לדעת אם קיים משהו במקום: في + הדבר. בלי هل ובלי פועל.'
+  explainHe: 'כשרוצים לדעת אם קיים משהו במקום: {ar:في} + הדבר. בלי {ar:هل} ובלי פועל.'
   options:
   - ar: في حمّام؟
     heTranslit: פִי חַמַּאם?
@@ -130,25 +140,15 @@ exercises:
       ar: مي
       heTranslit: מַיּ
     he: מים
-- kind: tile_build
-  promptHe: יש חלב?
-  answer:
-    ar: في حليب؟
-    heTranslit: פִי חַלִיב?
-  distractors:
-  - قهوة
-  - ما
-  - آه
-  explainHe: 'אותו דפוס עם כל דבר: في + מוצר. את "חלב" כבר למדת ביחידה הקודמת.'
 - kind: what_would_you_say
-  situationHe: 'ביקשת קפה עם חלב, ואבו סמיר עונה: "ما في حليب". בסדר, מוותרים על החלב.'
+  situationHe: 'ביקשת קפה עם חלב, ואבו סמיר עונה: "{ar:ما في حليب}". בסדר, מוותרים על החלב.'
   options:
   - ar: ما في حليب
-    heTranslit: מַא פִי חַלִיב
+    heTranslit: מַא פִי חַלִיבּ
   - ar: بدّي قهوة بس
     heTranslit: בִּדִּי אַהְוֶה בַּס
   - ar: في حليب؟
-    heTranslit: פִי חַלִיב?
+    heTranslit: פִי חַלִיבּ?
   - ar: العفو
     heTranslit: אִלְעַפוּ
   answer: 1

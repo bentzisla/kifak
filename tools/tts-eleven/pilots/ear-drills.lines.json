@@ -1,0 +1,630 @@
+[
+ {
+  "key": "ear-p01-qalb-m",
+  "gender": "m",
+  "ar": "قَلْب",
+  "heTranslit": "אַלְבּ",
+  "he": "לב",
+  "group": "p01 ق / ك (ק נהגית א)"
+ },
+ {
+  "key": "ear-p01-qalb-f",
+  "gender": "f",
+  "ar": "قَلْب",
+  "heTranslit": "אַלְבּ",
+  "he": "לב",
+  "group": "p01 ق / ك (ק נהגית א)"
+ },
+ {
+  "key": "ear-p01-qalb-gilad",
+  "gender": "m",
+  "ar": "قَلْب",
+  "heTranslit": "אַלְבּ",
+  "he": "לב",
+  "group": "p01 ق / ك (ק נהגית א)",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p01-kalb-m",
+  "gender": "m",
+  "ar": "كَلْب",
+  "heTranslit": "כַּלְבּ",
+  "he": "כלב",
+  "group": "p01 ق / ك (ק נהגית א)"
+ },
+ {
+  "key": "ear-p01-kalb-f",
+  "gender": "f",
+  "ar": "كَلْب",
+  "heTranslit": "כַּלְבּ",
+  "he": "כלב",
+  "group": "p01 ق / ك (ק נהגית א)"
+ },
+ {
+  "key": "ear-p01-kalb-gilad",
+  "gender": "m",
+  "ar": "كَلْب",
+  "heTranslit": "כַּלְבּ",
+  "he": "כלב",
+  "group": "p01 ق / ك (ק נהגית א)",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p02-ard-m",
+  "gender": "m",
+  "ar": "أَرْض",
+  "heTranslit": "אַרְצ'",
+  "he": "אדמה, רצפה",
+  "group": "p02 ء / ع"
+ },
+ {
+  "key": "ear-p02-ard-f",
+  "gender": "f",
+  "ar": "أَرْض",
+  "heTranslit": "אַרְצ'",
+  "he": "אדמה, רצפה",
+  "group": "p02 ء / ع"
+ },
+ {
+  "key": "ear-p02-ard-gilad",
+  "gender": "m",
+  "ar": "أَرْض",
+  "heTranslit": "אַרְצ'",
+  "he": "אדמה, רצפה",
+  "group": "p02 ء / ع",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p02-ard2-m",
+  "gender": "m",
+  "ar": "عَرْض",
+  "heTranslit": "עַרְצ'",
+  "he": "מבצע, הצעה",
+  "group": "p02 ء / ع"
+ },
+ {
+  "key": "ear-p02-ard2-f",
+  "gender": "f",
+  "ar": "عَرْض",
+  "heTranslit": "עַרְצ'",
+  "he": "מבצע, הצעה",
+  "group": "p02 ء / ع"
+ },
+ {
+  "key": "ear-p02-ard2-gilad",
+  "gender": "m",
+  "ar": "عَرْض",
+  "heTranslit": "עַרְצ'",
+  "he": "מבצע, הצעה",
+  "group": "p02 ء / ع",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p03-hal-m",
+  "gender": "m",
+  "ar": "حال",
+  "heTranslit": "חַאל",
+  "he": "מצב",
+  "group": "p03 ح / ه"
+ },
+ {
+  "key": "ear-p03-hal-f",
+  "gender": "f",
+  "ar": "حال",
+  "heTranslit": "חַאל",
+  "he": "מצב",
+  "group": "p03 ح / ه"
+ },
+ {
+  "key": "ear-p03-hal-gilad",
+  "gender": "m",
+  "ar": "حال",
+  "heTranslit": "חַאל",
+  "he": "מצב",
+  "group": "p03 ح / ه",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p03-hal2-m",
+  "gender": "m",
+  "ar": "هال",
+  "heTranslit": "הַאל",
+  "he": "הל (תבלין)",
+  "group": "p03 ح / ه"
+ },
+ {
+  "key": "ear-p03-hal2-f",
+  "gender": "f",
+  "ar": "هال",
+  "heTranslit": "הַאל",
+  "he": "הל (תבלין)",
+  "group": "p03 ح / ه"
+ },
+ {
+  "key": "ear-p03-hal2-gilad",
+  "gender": "m",
+  "ar": "هال",
+  "heTranslit": "הַאל",
+  "he": "הל (תבלין)",
+  "group": "p03 ح / ه",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p04-hal3-m",
+  "gender": "m",
+  "ar": "حال",
+  "heTranslit": "חַאל",
+  "he": "מצב",
+  "group": "p04 ح / خ"
+ },
+ {
+  "key": "ear-p04-hal3-f",
+  "gender": "f",
+  "ar": "حال",
+  "heTranslit": "חַאל",
+  "he": "מצב",
+  "group": "p04 ح / خ"
+ },
+ {
+  "key": "ear-p04-hal3-gilad",
+  "gender": "m",
+  "ar": "حال",
+  "heTranslit": "חַאל",
+  "he": "מצב",
+  "group": "p04 ح / خ",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p04-khal-m",
+  "gender": "m",
+  "ar": "خال",
+  "heTranslit": "ח'ַאל",
+  "he": "דוד (אח של אמא)",
+  "group": "p04 ح / خ"
+ },
+ {
+  "key": "ear-p04-khal-f",
+  "gender": "f",
+  "ar": "خال",
+  "heTranslit": "ח'ַאל",
+  "he": "דוד (אח של אמא)",
+  "group": "p04 ح / خ"
+ },
+ {
+  "key": "ear-p04-khal-gilad",
+  "gender": "m",
+  "ar": "خال",
+  "heTranslit": "ח'ַאל",
+  "he": "דוד (אח של אמא)",
+  "group": "p04 ح / خ",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p05-khali-m",
+  "gender": "m",
+  "ar": "خالي",
+  "heTranslit": "ח'ַאלִי",
+  "he": "הדוד שלי",
+  "group": "p05 خ / غ"
+ },
+ {
+  "key": "ear-p05-khali-f",
+  "gender": "f",
+  "ar": "خالي",
+  "heTranslit": "ח'ַאלִי",
+  "he": "הדוד שלי",
+  "group": "p05 خ / غ"
+ },
+ {
+  "key": "ear-p05-khali-gilad",
+  "gender": "m",
+  "ar": "خالي",
+  "heTranslit": "ח'ַאלִי",
+  "he": "הדוד שלי",
+  "group": "p05 خ / غ",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p05-ghali-m",
+  "gender": "m",
+  "ar": "غالي",
+  "heTranslit": "ע'ַאלִי",
+  "he": "יקר",
+  "group": "p05 خ / غ"
+ },
+ {
+  "key": "ear-p05-ghali-f",
+  "gender": "f",
+  "ar": "غالي",
+  "heTranslit": "ע'ַאלִי",
+  "he": "יקר",
+  "group": "p05 خ / غ"
+ },
+ {
+  "key": "ear-p05-ghali-gilad",
+  "gender": "m",
+  "ar": "غالي",
+  "heTranslit": "ע'ַאלִי",
+  "he": "יקר",
+  "group": "p05 خ / غ",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p06-sef-m",
+  "gender": "m",
+  "ar": "صيف",
+  "heTranslit": "צֵיף",
+  "he": "קיץ",
+  "group": "p06 ص / س"
+ },
+ {
+  "key": "ear-p06-sef-f",
+  "gender": "f",
+  "ar": "صيف",
+  "heTranslit": "צֵיף",
+  "he": "קיץ",
+  "group": "p06 ص / س"
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "gender": "m",
+  "ar": "صيف",
+  "heTranslit": "צֵיף",
+  "he": "קיץ",
+  "group": "p06 ص / س",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p06-sef2-m",
+  "gender": "m",
+  "ar": "سيف",
+  "heTranslit": "סֵיף",
+  "he": "חרב",
+  "group": "p06 ص / س"
+ },
+ {
+  "key": "ear-p06-sef2-f",
+  "gender": "f",
+  "ar": "سيف",
+  "heTranslit": "סֵיף",
+  "he": "חרב",
+  "group": "p06 ص / س"
+ },
+ {
+  "key": "ear-p06-sef2-gilad",
+  "gender": "m",
+  "ar": "سيف",
+  "heTranslit": "סֵיף",
+  "he": "חרב",
+  "group": "p06 ص / س",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p07-tin-m",
+  "gender": "m",
+  "ar": "طين",
+  "heTranslit": "טִין",
+  "he": "בוץ",
+  "group": "p07 ط / ت"
+ },
+ {
+  "key": "ear-p07-tin-f",
+  "gender": "f",
+  "ar": "طين",
+  "heTranslit": "טִין",
+  "he": "בוץ",
+  "group": "p07 ط / ت"
+ },
+ {
+  "key": "ear-p07-tin-gilad",
+  "gender": "m",
+  "ar": "طين",
+  "heTranslit": "טִין",
+  "he": "בוץ",
+  "group": "p07 ط / ت",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p07-tin2-m",
+  "gender": "m",
+  "ar": "تين",
+  "heTranslit": "תִין",
+  "he": "תאנים",
+  "group": "p07 ط / ت"
+ },
+ {
+  "key": "ear-p07-tin2-f",
+  "gender": "f",
+  "ar": "تين",
+  "heTranslit": "תִין",
+  "he": "תאנים",
+  "group": "p07 ط / ت"
+ },
+ {
+  "key": "ear-p07-tin2-gilad",
+  "gender": "m",
+  "ar": "تين",
+  "heTranslit": "תִין",
+  "he": "תאנים",
+  "group": "p07 ط / ت",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p08-darab-m",
+  "gender": "m",
+  "ar": "ضَرَب",
+  "heTranslit": "צ'ַרַבּ",
+  "he": "הכה",
+  "group": "p08 ض / د"
+ },
+ {
+  "key": "ear-p08-darab-f",
+  "gender": "f",
+  "ar": "ضَرَب",
+  "heTranslit": "צ'ַרַבּ",
+  "he": "הכה",
+  "group": "p08 ض / د"
+ },
+ {
+  "key": "ear-p08-darab-gilad",
+  "gender": "m",
+  "ar": "ضَرَب",
+  "heTranslit": "צ'ַרַבּ",
+  "he": "הכה",
+  "group": "p08 ض / د",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p08-darb-m",
+  "gender": "m",
+  "ar": "دَرْب",
+  "heTranslit": "דַרְבּ",
+  "he": "שביל",
+  "group": "p08 ض / د"
+ },
+ {
+  "key": "ear-p08-darb-f",
+  "gender": "f",
+  "ar": "دَرْب",
+  "heTranslit": "דַרְבּ",
+  "he": "שביל",
+  "group": "p08 ض / د"
+ },
+ {
+  "key": "ear-p08-darb-gilad",
+  "gender": "m",
+  "ar": "دَرْب",
+  "heTranslit": "דַרְבּ",
+  "he": "שביל",
+  "group": "p08 ض / د",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p09-jamal-m",
+  "gender": "m",
+  "ar": "جَمَل",
+  "heTranslit": "ג'ַמַל",
+  "he": "גמל",
+  "group": "p09 תנועה קצרה / ארוכה"
+ },
+ {
+  "key": "ear-p09-jamal-f",
+  "gender": "f",
+  "ar": "جَمَل",
+  "heTranslit": "ג'ַמַל",
+  "he": "גמל",
+  "group": "p09 תנועה קצרה / ארוכה"
+ },
+ {
+  "key": "ear-p09-jamal-gilad",
+  "gender": "m",
+  "ar": "جَمَل",
+  "heTranslit": "ג'ַמַל",
+  "he": "גמל",
+  "group": "p09 תנועה קצרה / ארוכה",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p09-jamal2-m",
+  "gender": "m",
+  "ar": "جَمال",
+  "heTranslit": "ג'ַמַאל",
+  "he": "יופי",
+  "group": "p09 תנועה קצרה / ארוכה"
+ },
+ {
+  "key": "ear-p09-jamal2-f",
+  "gender": "f",
+  "ar": "جَمال",
+  "heTranslit": "ג'ַמַאל",
+  "he": "יופי",
+  "group": "p09 תנועה קצרה / ארוכה"
+ },
+ {
+  "key": "ear-p09-jamal2-gilad",
+  "gender": "m",
+  "ar": "جَمال",
+  "heTranslit": "ג'ַמַאל",
+  "he": "יופי",
+  "group": "p09 תנועה קצרה / ארוכה",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p10-hamam-m",
+  "gender": "m",
+  "ar": "حَمام",
+  "heTranslit": "חַמַאם",
+  "he": "יונים",
+  "group": "p10 אות אחת / כפולה"
+ },
+ {
+  "key": "ear-p10-hamam-f",
+  "gender": "f",
+  "ar": "حَمام",
+  "heTranslit": "חַמַאם",
+  "he": "יונים",
+  "group": "p10 אות אחת / כפולה"
+ },
+ {
+  "key": "ear-p10-hamam-gilad",
+  "gender": "m",
+  "ar": "حَمام",
+  "heTranslit": "חַמַאם",
+  "he": "יונים",
+  "group": "p10 אות אחת / כפולה",
+  "speaker": "gilad"
+ },
+ {
+  "key": "ear-p10-hammam-m",
+  "gender": "m",
+  "ar": "حَمّام",
+  "heTranslit": "חַמַּאם",
+  "he": "מקלחת, שירותים",
+  "group": "p10 אות אחת / כפולה"
+ },
+ {
+  "key": "ear-p10-hammam-f",
+  "gender": "f",
+  "ar": "حَمّام",
+  "heTranslit": "חַמַּאם",
+  "he": "מקלחת, שירותים",
+  "group": "p10 אות אחת / כפולה"
+ },
+ {
+  "key": "ear-p10-hammam-gilad",
+  "gender": "m",
+  "ar": "حَمّام",
+  "heTranslit": "חַמַּאם",
+  "he": "מקלחת, שירותים",
+  "group": "p10 אות אחת / כפולה",
+  "speaker": "gilad"
+ },
+ {
+  "key": "drill-t1a",
+  "gender": "m",
+  "ar": "بدّي أشرب قهوة.",
+  "heTranslit": "בִּדִּי אַשְרַבּ אַהְוֶה.",
+  "he": "אני רוצה לשתות קפה.",
+  "group": "t1 מי רוצה: אני, אתה, הוא, היא"
+ },
+ {
+  "key": "drill-t1b",
+  "gender": "m",
+  "ar": "بدّك تشرب قهوة؟",
+  "heTranslit": "בִּדַּכּ תִשְרַבּ אַהְוֶה?",
+  "he": "אתה רוצה לשתות קפה?",
+  "group": "t1 מי רוצה: אני, אתה, הוא, היא"
+ },
+ {
+  "key": "drill-t1c",
+  "gender": "m",
+  "ar": "بدّو يشرب قهوة.",
+  "heTranslit": "בִּדּוֹ יִשְרַבּ אַהְוֶה.",
+  "he": "הוא רוצה לשתות קפה.",
+  "group": "t1 מי רוצה: אני, אתה, הוא, היא"
+ },
+ {
+  "key": "drill-t1d",
+  "gender": "f",
+  "ar": "بدّها تشرب قهوة.",
+  "heTranslit": "בִּדְּהַא תִשְרַבּ אַהְוֶה.",
+  "he": "היא רוצה לשתות קפה.",
+  "group": "t1 מי רוצה: אני, אתה, הוא, היא"
+ },
+ {
+  "key": "drill-t2a",
+  "gender": "m",
+  "ar": "بشتغل اليوم.",
+  "heTranslit": "בַּשְׁתְעֵ'ל אִלְיוֹם.",
+  "he": "אני עובד היום.",
+  "group": "t2 עובד, לא עובד, עבדתי, אעבוד"
+ },
+ {
+  "key": "drill-t2b",
+  "gender": "m",
+  "ar": "ما بشتغل اليوم.",
+  "heTranslit": "מַא בַּשְׁתְעֵ'ל אִלְיוֹם.",
+  "he": "אני לא עובד היום.",
+  "group": "t2 עובד, לא עובד, עבדתי, אעבוד"
+ },
+ {
+  "key": "drill-t2c",
+  "gender": "m",
+  "ar": "اشتغلت مبارح.",
+  "heTranslit": "אִשְׁתַעַ'לְת מְבַּארֵח.",
+  "he": "עבדתי אתמול.",
+  "group": "t2 עובד, לא עובד, עבדתי, אעבוד"
+ },
+ {
+  "key": "drill-t2d",
+  "gender": "m",
+  "ar": "رح أشتغل بكرا.",
+  "heTranslit": "רַח אַשְׁתְעֵ'ל בֻּכְּרַא.",
+  "he": "אעבוד מחר.",
+  "group": "t2 עובד, לא עובד, עבדתי, אעבוד"
+ },
+ {
+  "key": "drill-t3a",
+  "gender": "f",
+  "ar": "رحت على السوق.",
+  "heTranslit": "רֻחְת עַלַא אִסּוּא.",
+  "he": "הלכתי לשוק.",
+  "group": "t3 הלכתי, הוא הלך, היא הלכה, הלכנו"
+ },
+ {
+  "key": "drill-t3b",
+  "gender": "m",
+  "ar": "راح على السوق.",
+  "heTranslit": "רַאח עַלַא אִסּוּא.",
+  "he": "הוא הלך לשוק.",
+  "group": "t3 הלכתי, הוא הלך, היא הלכה, הלכנו"
+ },
+ {
+  "key": "drill-t3c",
+  "gender": "f",
+  "ar": "راحت على السوق.",
+  "heTranslit": "רַאחַת עַלַא אִסּוּא.",
+  "he": "היא הלכה לשוק.",
+  "group": "t3 הלכתי, הוא הלך, היא הלכה, הלכנו"
+ },
+ {
+  "key": "drill-t3d",
+  "gender": "m",
+  "ar": "رحنا على السوق.",
+  "heTranslit": "רֻחְנַא עַלַא אִסּוּא.",
+  "he": "הלכנו לשוק.",
+  "group": "t3 הלכתי, הוא הלך, היא הלכה, הלכנו"
+ },
+ {
+  "key": "drill-t4a",
+  "gender": "f",
+  "ar": "إنتَ تعبان؟",
+  "heTranslit": "אִנְתֶה תַּעְבַּאן?",
+  "he": "אתה עייף?",
+  "group": "t4 לגבר, לאישה, עליו, עליה"
+ },
+ {
+  "key": "drill-t4b",
+  "gender": "m",
+  "ar": "إنتِ تعبانة؟",
+  "heTranslit": "אִנְתִ תַּעְבַּאנֶה?",
+  "he": "את עייפה?",
+  "group": "t4 לגבר, לאישה, עליו, עליה"
+ },
+ {
+  "key": "drill-t4c",
+  "gender": "m",
+  "ar": "هو تعبان.",
+  "heTranslit": "הֻוֶּה תַּעְבַּאן.",
+  "he": "הוא עייף.",
+  "group": "t4 לגבר, לאישה, עליו, עליה"
+ },
+ {
+  "key": "drill-t4d",
+  "gender": "f",
+  "ar": "هي تعبانة.",
+  "heTranslit": "הִיֶּה תַּעְבַּאנֶה.",
+  "he": "היא עייפה.",
+  "group": "t4 לגבר, לאישה, עליו, עליה"
+ }
+]

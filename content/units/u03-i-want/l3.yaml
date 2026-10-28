@@ -29,10 +29,6 @@ exercises:
   item: c.law_samaht
 - kind: intro_card
   item: c.tfaddal
-- kind: intro_card
-  item: c.el_afu
-- kind: intro_card
-  item: w.kteer
 - kind: tip_card
   titleHe: 'מי אומר מה? {ar:لو سمحت}, {ar:تفضّل}, {ar:العفو}'
   bodyHe: |-
@@ -63,6 +59,10 @@ exercises:
   - לא, תודה
   - 'מה {אתה|את} רוצה?'
   answer: 0
+- kind: intro_card
+  item: c.el_afu
+- kind: intro_card
+  item: w.kteer
 - kind: match_pairs
   pairs:
   - ar:
@@ -118,7 +118,7 @@ exercises:
   answer: 0
 - kind: tile_build
   promptHe: תודה רבה
-  explainHe: 'كتير ("הרבה") מחזקת את התודה. בדיבור אומרים كتير, לא كثير.'
+  explainHe: '{ar:كتير} ("הרבה") מחזקת את התודה. בדיבור אומרים {ar:كتير}, לא {ar:كثير}.'
   answer:
     ar: شكرا كتير
     heTranslit: שֻכְּרַן כְּתִיר
@@ -133,7 +133,7 @@ exercises:
     heTranslit: וּאַנַא כַּמַאן מִן עַכַּא
 - kind: tile_build
   promptHe: 'אני רוצה מים, בבקשה (מדברים עם אבו סמיר)'
-  explainHe: 'אבו סמיר הוא גבר, לכן لو سمحت בלי תוספת. מילת הנימוס באה בסוף, אחרי הבקשה.'
+  explainHe: 'אבו סמיר הוא גבר, לכן {ar:لو سمحت} בלי תוספת. מילת הנימוס באה בסוף, אחרי הבקשה.'
   answer:
     ar: بدّي مي، لو سمحت
     heTranslit: בִּדִּי מַיּ, לַו סַמַחְתּ
@@ -148,7 +148,7 @@ exercises:
     heTranslit: בִּדִּי אַהְוֶה בַּס
 - kind: tile_build
   promptHe: 'אני רוצה מיץ, בבקשה (מדברים עם סמירה)'
-  explainHe: 'סמירה היא אישה, לכן لو سمحتِ: בהגייה מוסיפים "י" בסוף (סַמַחְתִּי).'
+  explainHe: 'סמירה היא אישה, לכן {ar:لو سمحتِ}: בהגייה מוסיפים "י" בסוף (סַמַחְתִּי).'
   answer:
     ar: بدّي عصير، لو سمحتِ
     heTranslit: בִּדִּי עַצִיר, לַו סַמַחְתִּי
@@ -163,4 +163,4 @@ exercises:
   expected:
   - ar: العفو
     heTranslit: אִלְעַפוּ
-  promptHe: 'מודים לך: "شكرا كتير". {ענה|עני}.'
+  promptHe: 'מודים לך: "{ar:شكرا كتير}". {ענה|עני}.'

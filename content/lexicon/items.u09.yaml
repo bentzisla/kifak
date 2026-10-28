@@ -17,7 +17,7 @@ items:
   reviewStatus: draft
 - id: f.biddi_ashrab_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: بدّي أشرب ___
     heTranslit: בִּדִּי אַשְרַבּ ___
@@ -33,7 +33,7 @@ items:
   reviewStatus: draft
 - id: w.jawaan
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: جوعان / جوعانة
     heTranslit: ג'וּעַאן / ג'וּעַאנֶה
@@ -57,7 +57,7 @@ items:
   reviewStatus: draft
 - id: w.atshaan
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: عطشان / عطشانة
     heTranslit: עַטְשַאן / עַטְשַאנֶה
@@ -92,7 +92,7 @@ items:
   reviewStatus: draft
 - id: c.biddak_takol
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: بدّك تاكل؟ / بدِّك تاكلي؟
     heTranslit: בִּדַּכּ תַאכוֹל? / בִּדִּכּ תַאכְלִי?
@@ -108,7 +108,7 @@ items:
   pos: phrase
   msaContrast:
     ar: هل تريد أن تأكل؟
-    note: בדיבור אינטונציה + بدّك
+    note: בדיבור אינטונציה + {ar:بدّك}
   audio: []
   introducedIn: u09.l1
   tags:
@@ -119,14 +119,14 @@ items:
   importance: 3
   text:
     ar: بدّك تشرب؟ / بدِّك تشربي؟
-    heTranslit: בִּדַּכּ תִשְרַבּ? / בִּדִּכּ תִשְרְבִי?
+    heTranslit: בִּדַּכּ תִשְרַבּ? / בִּדִּכּ תִשְרְבִּי?
     byGender:
       m:
         ar: بدّك تشرب؟
         heTranslit: בִּדַּכּ תִשְרַבּ?
       f:
         ar: بدِّك تشربي؟
-        heTranslit: בִּדִּכּ תִשְרְבִי?
+        heTranslit: בִּדִּכּ תִשְרְבִּי?
   he:
   - "{אתה|את} רוצה לשתות?"
   pos: phrase
@@ -137,7 +137,7 @@ items:
   reviewStatus: draft
 - id: w.jibne
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: جبنة
     heTranslit: ג'ִבְּנֶה
@@ -151,7 +151,7 @@ items:
   reviewStatus: draft
 - id: w.bayd
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: بيض
     heTranslit: בֵּיצ'
@@ -169,7 +169,7 @@ items:
   reviewStatus: draft
 - id: w.ruzz
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: رز
     heTranslit: רֻזּ
@@ -178,7 +178,7 @@ items:
   pos: noun
   msaContrast:
     ar: أرز
-    note: ספרותי/כתוב; בדיבור رز
+    note: ספרותי/כתוב; בדיבור {ar:رز}
   audio: []
   introducedIn: u09.l2
   tags:
@@ -200,7 +200,7 @@ items:
   reviewStatus: draft
 - id: w.hummus
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: حمّص
     heTranslit: חֻמֻּצ
@@ -263,7 +263,7 @@ items:
   reviewStatus: draft
 - id: w.helw
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: حلو / حلوة
     heTranslit: חִלוּ / חִלְוֶה
@@ -278,17 +278,17 @@ items:
   reviewStatus: draft
 - id: w.shbaan
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: شبعان / شبعانة
-    heTranslit: שַבְעַאן / שַבְעַאנֶה
+    heTranslit: שַבְּעַאן / שַבְּעַאנֶה
     byGender:
       m:
         ar: شبعان
-        heTranslit: שַבְעַאן
+        heTranslit: שַבְּעַאן
       f:
         ar: شبعانة
-        heTranslit: שַבְעַאנֶה
+        heTranslit: שַבְּעַאנֶה
   he:
   - שבע / שבעה
   pos: adj
@@ -299,7 +299,7 @@ items:
   reviewStatus: draft
 - id: c.sahhteen
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: صحّتين
     heTranslit: צַחְתֵין
@@ -334,7 +334,7 @@ items:
   reviewStatus: draft
 - id: w.rumman
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: رمّان
     heTranslit: רֻמַּאן
@@ -368,7 +368,7 @@ items:
   reviewStatus: draft
 - id: g.biddi_verb
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: بدّي آكل · بدّك تاكل
     heTranslit: בִּדִּי אַאכוֹל · בִּדַּכּ תַאכוֹל
@@ -384,7 +384,7 @@ items:
   reviewStatus: draft
 - id: f.bahibb_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بحبّ ___
     heTranslit: בַּחִבּ ___
@@ -400,7 +400,7 @@ items:
   reviewStatus: draft
 - id: c.ma_bahibb
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: ما بحبّ ___
     heTranslit: מַא בַּחִבּ ___
@@ -409,7 +409,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أحبّ
-    note: בדיבור ما + ב
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:ما بحبّ}"
   audio: []
   introducedIn: u09.l4
   tags:
@@ -417,7 +417,7 @@ items:
   reviewStatus: draft
 - id: w.milh
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: ملح
     heTranslit: מִלְח
@@ -431,7 +431,7 @@ items:
   reviewStatus: draft
 - id: w.zeit
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: زيت
     heTranslit: זֵית
@@ -445,7 +445,7 @@ items:
   reviewStatus: draft
 - id: w.basal
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: بصل
     heTranslit: בַּצַל
@@ -459,7 +459,7 @@ items:
   reviewStatus: draft
 - id: w.toom
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: ثوم
     heTranslit: תוּם
@@ -473,7 +473,7 @@ items:
   reviewStatus: draft
 - id: w.menu
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: منيو
     heTranslit: מֶנְיוּ
@@ -504,10 +504,10 @@ items:
   reviewStatus: draft
 - id: c.alhisaab
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: الحساب لو سمحت
-    heTranslit: אִלְחִסַאב, לַו סַמַחְתּ
+    heTranslit: אִלְחִסַאבּ, לַו סַמַחְתּ
   he:
   - החשבון, בבקשה
   pos: phrase
@@ -518,7 +518,7 @@ items:
   reviewStatus: draft
 - id: w.bala
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: بلا
     heTranslit: בַּלַא
@@ -536,7 +536,7 @@ items:
   reviewStatus: draft
 - id: w.fatoor
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: فطور
     heTranslit: פְטוּר
@@ -567,7 +567,7 @@ items:
   reviewStatus: draft
 - id: w.asha
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: عشا
     heTranslit: עַשַא
@@ -615,7 +615,7 @@ items:
   pos: noun
   msaContrast:
     ar: كوب
-    note: ספרותי; בדיבור كبّاية
+    note: ספרותי; בדיבור {ar:كبّاية}
   hearAlso:
   - ar: كاسة
     heTranslit: כַּאסֶה
@@ -636,7 +636,7 @@ items:
   pos: noun
   msaContrast:
     ar: ملعقة
-    note: ספרותי; בדיבור معلقة (ל ו-ع מתחלפות)
+    note: ספרותי; בדיבור {ar:معلقة} (ל ו-{ar:ع} מתחלפות)
   audio: []
   introducedIn: u09.l7
   tags:
@@ -687,7 +687,7 @@ items:
   pos: adj
   msaContrast:
     ar: ساخن
-    note: ספרותי; בדיבור حامي
+    note: ספרותי; בדיבור {ar:حامي}
   audio: []
   introducedIn: u09.l7
   tags:
@@ -695,7 +695,7 @@ items:
   reviewStatus: draft
 - id: w.jaaj
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: جاج
     heTranslit: ג'ַאג'
@@ -704,7 +704,7 @@ items:
   pos: noun
   msaContrast:
     ar: دجاج
-    note: ספרותי; בדיבור جاج
+    note: ספרותי; בדיבור {ar:جاج}
   audio: []
   introducedIn: u09.l8
   tags:
@@ -712,7 +712,7 @@ items:
   reviewStatus: draft
 - id: w.samak
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: سمك
     heTranslit: סַמַכּ
@@ -758,7 +758,7 @@ items:
   reviewStatus: draft
 - id: c.ajabni
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: عجبني
     heTranslit: עַג'ַבְּנִי
@@ -773,7 +773,7 @@ items:
   reviewStatus: draft
 - id: c.ajabak
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: عجبك؟ / عجبِك؟
     heTranslit: עַג'ַבַּכּ? / עַג'ַבִּכּ?

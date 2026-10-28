@@ -22,6 +22,8 @@ exercises:
   item: w.jibne
 - kind: intro_card
   item: w.bayd
+- kind: intro_card
+  item: w.ruzz
 - kind: tip_card
   titleHe: האות {ar:ض} מקבילה ל-צ
   bodyHe: |-
@@ -33,23 +35,22 @@ exercises:
   - ar: جبنة
     heTranslit: ג'ִבְּנֶה
 - kind: intro_card
-  item: w.ruzz
-- kind: intro_card
   item: w.salata
 - kind: intro_card
   item: w.hummus
 - kind: intro_card
   item: w.akel
+- kind: tile_build
+  promptHe: אני רוצה לאכול סלט וחומוס
+  answer:
+    ar: بدّي آكل سلطة وحمّص
+    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ
+  distractors:
+  - خبز
+  - جبنة
+  - شاي
 - kind: intro_card
   item: w.maa
-- kind: listen_select
-  prompt: w.hummus
-  options:
-  - סלט
-  - חומוס
-  - גבינה
-  - ביצים
-  answer: 1
 - kind: match_pairs
   pairs:
   - ar:
@@ -72,6 +73,14 @@ exercises:
       ar: مع
       heTranslit: מַע
     he: עם
+- kind: listen_select
+  prompt: w.hummus
+  options:
+  - סלט
+  - חומוס
+  - גבינה
+  - ביצים
+  answer: 1
 - kind: tile_build
   promptHe: אני רוצה לאכול לחם עם גבינה
   answer:
@@ -90,15 +99,6 @@ exercises:
   - حمّص
   - مع
   - مي
-- kind: tile_build
-  promptHe: אני רוצה לאכול סלט וחומוס
-  answer:
-    ar: بدّي آكل سلطة وحمّص
-    heTranslit: בִּדִּי אַאכוֹל סַלַטַה וּחֻמֻּצ
-  distractors:
-  - خبز
-  - جبنة
-  - شاي
 - kind: type_translit
   prompt:
     ar: أكل
@@ -128,4 +128,4 @@ exercises:
   promptHe: "{אמור|אמרי} בקול: אני רוצה לשתות קפה עם חלב"
   target:
     ar: بدّي أشرب قهوة مع حليب
-    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיב
+    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיבּ

@@ -207,7 +207,7 @@ describe('checkpointResult', () => {
 
   it('a perfect run passes with no missed items', () => {
     const r = checkpointResult(played(checkpointLessonOf(5), 5, new Set()));
-    expect(r).toEqual({ score: 1, passed: true, assessed: true, missedItems: [] });
+    expect(r).toEqual({ score: 1, passed: true, assessed: true, missedItems: [], assessedLines: 5, fromMemory: 0 });
   });
 
   it('fails below the pass score and lists every missed item once, in line order', () => {

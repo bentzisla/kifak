@@ -26,14 +26,6 @@ exercises:
   item: c.kunna
 - kind: intro_card
   item: c.kaanu
-- kind: intro_card
-  item: w.qarye
-- kind: intro_card
-  item: w.beer
-- kind: intro_card
-  item: w.hmaar
-- kind: intro_card
-  item: w.naas
 - kind: tip_card
   titleHe: 'שלוש מילים דומות לעברית: באר, חמור, קריה'
   bodyHe: |-
@@ -67,14 +59,12 @@ exercises:
     - c.kaanu
     mistakes:
     - gender
-- kind: listen_select
-  prompt: *a1
-  options:
-  - האנשים עבדו הרבה
-  - האנשים לא היו בכפר
-  - האנשים היו חרוצים
-  - האנשים הלכו לבאר
-  answer: 2
+- kind: intro_card
+  item: w.qarye
+- kind: intro_card
+  item: w.beer
+- kind: intro_card
+  item: w.hmaar
 - kind: tile_build
   promptHe: פעם הייתה באר בכפר
   answer:
@@ -87,6 +77,25 @@ exercises:
   - كنّا
   - حمار
   - هلّق
+- kind: listen_select
+  prompt: w.hmaar
+  options:
+  - באר
+  - כפר
+  - חמור
+  - אנשים
+  answer: 2
+  explainHe: "{ar:حمار} = חמור (כמו בעברית)."
+- kind: intro_card
+  item: w.naas
+- kind: listen_select
+  prompt: *a1
+  options:
+  - האנשים עבדו הרבה
+  - האנשים לא היו בכפר
+  - האנשים היו חרוצים
+  - האנשים הלכו לבאר
+  answer: 2
 - kind: tile_build
   promptHe: פעם היו כאן הרבה אנשים
   answer:
@@ -107,15 +116,6 @@ exercises:
   answersTranslit:
   - כֻּנַּא סַוַא
   - אִחְנַא כֻּנַּא סַוַא
-- kind: listen_select
-  prompt: w.hmaar
-  options:
-  - באר
-  - כפר
-  - חמור
-  - אנשים
-  answer: 2
-  explainHe: "{ar:حمار} = חמור (כמו בעברית)."
 - kind: listen_type
   audio:
     ar: القرية كانت زغيرة.

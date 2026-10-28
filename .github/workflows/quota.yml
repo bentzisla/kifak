@@ -8,9 +8,10 @@ name: Cloudflare quota
 # Off until the repository variable CF_DEPLOY is 1 (the same switch as the deploy-api job in ci.yml) and the secrets
 # CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID exist. The token needs Account Analytics: Read as well as the Workers
 # and D1 edit permissions the deploy uses (backend/api/README.md, "Monitoring").
+# The schedule is off with the rest of GitHub Actions (Ben, 2026-10-27, open item E1); restore it to turn it back on.
 on:
-  schedule:
-    - cron: '40 20 * * *'
+  # schedule:
+  #   - cron: '40 20 * * *'
   workflow_dispatch:
 
 permissions:

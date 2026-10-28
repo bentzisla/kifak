@@ -15,6 +15,7 @@ import {
   isFinished,
   isGraded,
   progress,
+  resolveGender,
   submit,
   type Answer,
   type AnswerContext,
@@ -275,31 +276,38 @@ describe('real course checkpoints with the mic off', () => {
   const units = bundle.units.filter((u) => u.checkpoint);
   const realCtx: AnswerContext = { addressGender: 'm', lexicon: bundle.lexicon };
 
-  it('a mic-off checkpoint is an unassessed pass: the dialogue is dropped when it has a speak line', () => {
+  it('with the mic off a checkpoint stays: its situation lines are say lines (ADR 0021 §4), typed and assessed', () => {
     for (const unit of units) {
       const lesson = checkpointLesson(unit)!;
+      const lines = lesson.exercises.flatMap((e) => (e.kind === 'dialogue' ? e.lines : [])).filter((l) => l.speaker === 'user' && l.userTask);
+      // Every authored speak turn has a hintHe, so none is left to drop the dialogue.
+      expect(lines.filter((l) => l.userTask === 'speak'), unit.id).toEqual([]);
       const s = createSession(lesson, micOff);
-      const cp = finishSession(s, lesson).checkpoint!;
-      const hasSpeak = unit.checkpoint!.turns.some((t) => t.speaker === 'user' && t.userTask === 'speak');
-      if (hasSpeak) {
-        expect(s.exercises, unit.id).toHaveLength(0);
-        expect(cp, unit.id).toEqual({ score: 1, passed: true, assessed: false, missedItems: [] });
-      }
+      expect(s.exercises, unit.id).toHaveLength(1);
+      const answers: SimpleAnswer[] = lines.map((l) =>
+        l.userTask === 'say'
+          ? { kind: 'typed', mode: 'ar', text: resolveGender(l.text, 'm').ar }
+          : (correctAnswerFor({ kind: 'dialogue', lines: [l] }, realCtx) as Extract<Answer, { kind: 'dialogue' }>).lines[0]!,
+      );
+      const cp = finishSession(submit(s, { kind: 'dialogue', lines: answers }, realCtx).state, lesson).checkpoint!;
+      expect(cp, unit.id).toMatchObject({ score: 1, passed: true, assessed: true, missedItems: [], assessedLines: lines.length });
+      expect(cp.fromMemory, unit.id).toBe(lines.filter((l) => l.userTask === 'say').length);
     }
   });
 
-  it('skipping every speak line (the UI path) assesses only the other lines', () => {
+  it('skipping every recall line (the UI path) assesses only the other lines', () => {
     for (const unit of units) {
       const lesson = checkpointLesson(unit)!;
-      const userLines = unit.checkpoint!.turns.filter((t) => t.speaker === 'user' && t.userTask !== undefined);
+      const userLines = lesson.exercises.flatMap((e) => (e.kind === 'dialogue' ? e.lines : [])).filter((t) => t.speaker === 'user' && t.userTask !== undefined);
       const answers: SimpleAnswer[] = userLines.map((l) =>
-        l.userTask === 'speak'
+        l.userTask === 'say'
           ? skipped
           : (correctAnswerFor({ kind: 'dialogue', lines: [l] }, realCtx) as Extract<Answer, { kind: 'dialogue' }>).lines[0]!,
       );
       const s = submit(createSession(lesson, open), { kind: 'dialogue', lines: answers }, realCtx).state;
-      const assessed = userLines.some((l) => l.userTask !== 'speak');
-      expect(finishSession(s, lesson).checkpoint, unit.id).toEqual({ score: 1, passed: true, assessed, missedItems: [] });
+      const assessed = userLines.filter((l) => l.userTask !== 'say').length;
+      const expected = assessed ? { score: 1, passed: true, assessed: true, missedItems: [], assessedLines: assessed, fromMemory: 0 } : { score: 1, passed: true, assessed: false, missedItems: [] };
+      expect(finishSession(s, lesson).checkpoint, unit.id).toEqual(expected);
     }
   });
 });

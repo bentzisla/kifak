@@ -1,45 +1,49 @@
-# Decisions log: forms the course has settled
+# יומן ההחלטות על הניב
 
-One row per settled question about the course's Arabic: the decision, who made it, when, and what it rests on. Started 2026-10-28 (full scan SRC-03, SRC-09); seeded from docs/04, the teacher's notes, the earlier review rounds and the full scan's decisions. Which source counts for what is in [sources.md](sources.md).
+כל הכרעה על צורה, הגייה או תעתיק שחלה על יותר מפריט אחד: מה הוחלט, מי הכריע, ועל איזה מקור זה נשען. נפתח בגל 3 של הסריקה המלאה (2026-10-25, ‏SRC-03, ‏SRC-09; ההחלטה D3). הכללים מי מכריע מה נמצאים ב[מקורות](sources.md).
 
-**Status:** `settled` = decided by Ben, or by the teacher and applied; `proposed` = rests only on a review answer of unverified provenance (SRC-02) or on a model; it stands in the course but is re-asked when a native is available ([native-review-backlog.md](../native-review-backlog.md) P2). Open questions are not logged here; they are in the backlog.
+**מצבים:**
+- `settled`: בן הכריע, ויש לפחות מקור ילידי מזוהה אחד או כלל של הקורס.
+- `proposed`: ההכרעה נשענת רק על קובצי "שלושת הדוברים" (שנחשבים לא מאומתים, D3) או על מודל. היא נשארת בקורס עד שדובר מאשר או דוחה אותה.
+- `open`: לא הוכרע; השורה ב-[open-items](../open-items.md).
 
-**Rules:** a new decision adds a row in the PR that applies it. Changing a `settled` row needs Ben's word and a note in the row. Under [ADR 0024](../adr/0024-work-without-a-native-reviewer.md) no row moves to `settled` on a model's opinion.
+**היקף:** `global` (כל הקורס), `unit`, `item`. הכרעה `global` שנשענת על דוברת אחת מסומנת "מקור אחד": היא צריכה מקור שני לפני שמשנים אותה שוב או מרחיבים אותה.
 
-## Course-wide conventions
+כדי לשנות הכרעה `settled`: שורה חדשה כאן שמפנה לישנה, עם המקור החדש.
 
-| ID | Question | Decision | Who, when | Rests on | Status |
+| מזהה | הכרעה | היקף | מי ומתי | מקור | מצב |
 |---|---|---|---|---|---|
-| G1 | Reference dialect | Central-urban Palestinian as heard among Arabs in Israel and the West Bank (docs/04 §2); variants only as `hearAlso` / accepted | Ben, spec phase | docs/04 §2 | settled |
-| G2 | ق | Glottal stop, written א; k and q are `hearAlso` | Ben | docs/04 §2; teacher: "ق as א in most of the country" | settled |
-| G3 | ث, ذ | ث = t, ذ = d (z in "high" words) | Ben | docs/04 §2 | settled |
-| G4 | ج | ž, written ג'; dž is `hearAlso` | Ben | docs/04 §2 | settled |
-| G5 | ض in Hebrew letters | צ' (the teacher writes ד' / צ'); a sound card explains it is a heavy d | Ben, 2026-10-23 | docs/04 §4 | settled |
-| G6 | Final ة | -a after خ ح ع ض ظ ق أ ص ط and usually ر, else -e (دوشة -e) | Teacher, applied 1.9.59 | Teacher's notes | settled (K28 asks about ر) |
-| G7 | "You" to a man | إنتَ, transliterated אִנְתֶה (inte); inta and the Galilean inti for a man are `hearAlso` and accepted | Ben, 2026-10-23 (1.9.60) | Teacher's notes; grammars of Palestinian | settled |
-| G8 | Spelling | "As an educated speaker writes on WhatsApp", keeping a known root (قلب, ثلاثة); exceptions هلّق, منيح, كتير, شوي, إحنا, بدّي, هاد | Ben, spec phase | docs/04 §3.3 | settled |
-| G9 | MSA and Egyptian/Gulf words as visible distractors | Not used; MSA contrast only in `msaContrast` cards | Ben, 2026-10-25 (D2) | Full scan TCP-05, QA-06 | settled |
-| G10 | `byGender` | Only for the learner's own gender (the learner speaks or is addressed); a third person or a thing described is an "A / B" item | Ben, 2026-10-25 (wave 1) | Full scan CC-X01 | settled |
-| G11 | Transliteration of لا | Stays לאא though it is said laʔ; changing it would re-key dozens of clips | Review round 1 note | `audit/native-review.md` | proposed |
+| DL-01 | ق נהגית עצירה בגרון, ומתועתקת א (قلب אַלְבּ). k ו-q רק "תשמעו גם" | global | בן, מתחילת הקורס | docs/04 §2; המורה ("ق כמו א ברוב הארץ", 2026-10-23) | settled |
+| DL-02 | ث = ת, ذ = ד | global | בן | docs/04 §2 | settled. חריגים ב-ز (تلميذ, تذكرة, بعتذر, إذا) עוד לא מתועדים (QA-09) |
+| DL-03 | ج נכתבת ג'. הצליל: ž (כמו ז' בז'קט), dž בגליל ובכפר | global | בן | docs/04 §2 | settled לתעתיק. איזה צליל נשמע בהקלטות: open (SRC-04) |
+| DL-04 | ض מתועתקת צ' | global | בן, 2026-10-23 | docs/04 §4. המורה כותבת ד'/צ'; קובצי סבב 1 התנגדו | settled (SRC-05 נשאר הערה) |
+| DL-05 | ة בסוף: ‏-a אחרי خ ح ع ض ظ ق أ ص ط (ובדרך כלל ر), אחרת ‏-e | global | בן, לפי המורה, 2026-10-23 | המורה | settled, מקור אחד |
+| DL-06 | "הם" = هنّي (הֻנִּי); هم מתקבל ו"תשמעו גם" | global | בן, 2026-10-23 | המורה | settled, מקור אחד. בירושלים ובגדה אומרים هم/همّ (SRC-03) |
+| DL-07 | "אתה" = إنتَ, מתועתק אִנְתֶה; "את" = إنتِ. ‏inti לגבר (גליל) "תשמעו גם" | global | בן, 2026-10-23 | דקדוקים של פלסטינית; המורה אומרת inti לשניהם | settled |
+| DL-08 | ימים: الأحد, الثلاثا, الأربعا (הצורות הקצרות מתקבלות) | unit | בן, 2026-10-23 | המורה; קובץ 1 של סבב 1 | settled, מקור אחד |
+| DL-09 | "עברית" = عبراني; عبريّ מתקבל | global | בן, 2026-10-23 | המורה | settled, מקור אחד |
+| DL-10 | "איך אומרים" = كيف بقولو | item | 2026-10-23 | המורה | settled |
+| DL-11 | "בלילה" = بالليل (ב- לפני ליל בלבד, לא לפני الصبح, الظهر, المسا) | item | 2026-10-23 | המורה | settled |
+| DL-12 | يسلمو إيديك / إيديكِ; تسلم إيدك מתקבל | item | בן, 2026-10-23 | המורה | settled |
+| DL-13 | "אני רוצה" = بدّي, ואחריו פועל בלי ب | global | מתחילת הקורס | docs/04 §2; סבב 1 | settled (כלל הקורס) |
+| DL-14 | הווה עם ب: بشتغل לאני, بتشتغل, بيشتغل, منشتغل | global | מתחילת הקורס | docs/04 §2; דקדוקים | settled (כלל הקורס) |
+| DL-15 | עתיד = رح + צורת הבקשה; مش رح לשלילה | global | מתחילת הקורס | docs/04 §3; דקדוקים | settled (כלל הקורס) |
+| DL-16 | "יש / אין" = في / ما في; "יש לי" = عندي | global | | סבב 1 | proposed (כלל ידוע, אבל המקור היחיד בקורס הוא סבב 1) |
+| DL-17 | "עוד אחד" בחנות = أعطيني كمان واحد, לא ثاني | item | | סבב 1 | proposed |
+| DL-18 | שני שקלים = شيكلين; "יקרה" = غالية | item | | סבב 1 | proposed |
+| DL-19 | כסף: فلوس הצורה הנלמדת, مصاري "תשמעו גם" | item | | סבב 1 | proposed |
+| DL-20 | נייד: تلفون ו-موبايل; جوّال של הגדה | item | | סבב 1 | proposed (K12 שואל את המורה) |
+| DL-21 | "רבע ל-" = إلا ربع, לזיהוי בלבד | item | | סבב 1 | proposed |
+| DL-22 | "אלה ילדים" = هدول ولاد; هاي לנקבה יחידה | item | | סבב 1; המורה מונה هدول בין כינויי הרמז | proposed |
+| DL-23 | "בלי" = بلا, לא بدون; فكّة לעודף; אין صباحو | item | | סבב 1 | proposed |
+| DL-24 | ברכות u01, היכרות u02, دغري/يمين/شمال, قدّيش, أبوي/إمّي, إيمتى, האוכל ב-u09, دكّان/استنّى, مبارح/بكرا/رح أجي, موعد | unit | | סבב 1 ("שלושת הדוברים אישרו") | proposed |
+| DL-25 | הכרעות סבב 2 (u12–u20) שמסוכמות ב-[native-review-u12-u20.md](audit/native-review-u12-u20.md) | unit | | סבב 2 | proposed |
+| DL-26 | الأسبوع الجاي, اللي فات, آخر الأسبوع, صحتين → على قلبك, يعطيك العافية → الله يعافيك, يسلمو לבד כתודה, ساعة לשעה ולשעון, الظهر עם ظ, سلامتك רק לחולה | item | 2026-10-23 | המורה אישרה בלי שינוי | settled |
+| DL-27 | "אתה אוכל": تاكل או توكل | item | | המורה אומרת توكل | open (D10) |
+| DL-28 | فش, שלילה עם ش, دار, محلّ | global | | המורה | open (D11). שלילה עם ש נשמעת דרומית או מצרית יותר: צריך מקור שני |
 
-## Words and phrases
+## איך מוסיפים שורה
 
-| ID | Question | Decision | Who, when | Rests on | Status |
-|---|---|---|---|---|---|
-| W1 | "They" | هنّي (הֻנִּי); هم accepted and `hearAlso` | Ben, 2026-10-23 | Teacher's notes | settled |
-| W2 | Sunday, Tuesday, Wednesday | الأحد, الثلاثا, الأربعا; الحد, التلات, الأربع accepted | Ben / teacher, 2026-10-23 | Teacher's notes | settled |
-| W3 | "Hebrew" (the language) | عبراني; عبريّ accepted | Ben, 2026-10-23 | Teacher's notes | settled |
-| W4 | "At night" | بالليل; no ب before الصبح, الظهر, المسا | Teacher, 1.9.59 | Teacher's notes | settled |
-| W5 | "How do you say ___?" | كيف بقولو ___ بالعربي؟ (impersonal); بتقول, بنقول `hearAlso` | Teacher, 1.9.59 | Teacher's notes | settled |
-| W6 | "Year" | سِنة (סִנֶה), pl. سنين, dual سنتين | Teacher, 1.9.59 | Teacher's notes | settled |
-| W7 | "Bless your hands" | يسلمو إيديك / إيديكِ (frame يسلمو إيدين ___); تسلم إيدك accepted | Ben, 2026-10-23 | Teacher's notes | settled |
-| W8 | "Please" | لو سمحت taught; من فضلك is spoken too and accepted wherever "please" is recalled | Ben, 2026-10-25 (D17) | Teacher's notes | settled |
-| W9 | "This" (m) | هاد (the teacher's هذا is said "had"; spelling and audio unchanged) | Ben, 2026-10-23 | Teacher's notes | settled |
-| W10 | Thanks and replies | يسلمو alone is "thanks"; صحتين / صحة → على قلبك; يعطيك العافية → الله يعافيك; سلامتك only to someone ill | Teacher, 2026-10-23 | Teacher's notes | settled |
-| W11 | Time words | الأسبوع الجاي, اللي فات, آخر الأسبوع (نهاية الأسبوع is literary), بعد الظهر; ساعة = hour and clock | Teacher, 2026-10-23 | Teacher's notes | settled |
-| W12 | u01–u11 basics confirmed in round 1 | Greetings (الحمد لله, أهلا فيك, يسلمو, مسا الخير, كيفك), بدّي, لو سمحت, مي, في / ما في, عنده, دغري / يمين / شمال, قدّيش, أخوي / أختي / أبوي / إمّي, ولاد for children of both sexes, إيمتى, ولا شي, بلا (not بدون), أعطيني, بندورة, دكّان, استنّى, في أرخص؟, قدّيش الساعة, مبارح, بكرا, رح أجي, موعد | Review round 1 | `audit/native-review.md` | proposed (several also used by the teacher) |
-| W13 | "Another one" in a shop | أعطيني كمان واحد, not أعطيني ثاني | Review round 1 | `audit/native-review.md` | proposed |
-| W14 | Money words | شيكلين for two shekels; غالية; فلوس taught, مصاري `hearAlso` | Review round 1 | `audit/native-review.md` | proposed |
-| W15 | Mobile phone | تلفون / موبايل in Israel; جوّال the West Bank word | Review round 1 | `audit/native-review.md` | proposed (K12) |
-| W16 | "These are children" | هدول ولاد; هاي only for a feminine singular | Review round 1 | `audit/native-review.md` | proposed |
-| W17 | Not taught | صباحو as a morning greeting; ما…ش negation (D11 open); فكّة kept, فراطة regional | Review round 1 | `audit/native-review.md` | proposed |
+1. מזהה חדש (DL-NN), ההכרעה במשפט אחד, ההיקף, מי הכריע ומתי, והמקור (קישור לקובץ או שם הספר והעמוד).
+2. אם המקור הוא מודל או קובץ של סבב 1–2 בלבד: `proposed`.
+3. בתוכן: הערת `# TODO(native)` על הנושא הזה מפנה למזהה (`# TODO(native): DL-NN …`).

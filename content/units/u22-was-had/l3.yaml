@@ -30,14 +30,6 @@ exercises:
   item: f.kunt_b_X
 - kind: intro_card
   item: c.kunt_bashtghil
-- kind: intro_card
-  item: c.kunt_brooh
-- kind: intro_card
-  item: c.kaan_byishtghil
-- kind: intro_card
-  item: w.zamaan
-- kind: intro_card
-  item: w.sana
 - kind: tip_card
   titleHe: הייתי עובד
   bodyHe: |-
@@ -78,6 +70,12 @@ exercises:
   - كان
   - بتشتغل
   - رحت
+- kind: intro_card
+  item: c.kunt_brooh
+- kind: intro_card
+  item: c.kaan_byishtghil
+- kind: intro_card
+  item: w.zamaan
 - kind: tile_build
   promptHe: "{הייתי הולך|הייתי הולכת} לים כל יום"
   answer: *a1
@@ -88,12 +86,17 @@ exercises:
   - كانت
   - رحت
   - بشتغل
-- kind: listen_type
-  audio: c.kunt_bashtghil
-  answers:
-  - كنت بشتغل
-  - كنت أشتغل
-  - كنت اشتغل
+- kind: listen_select
+  prompt:
+    ar: كان بيشتغل
+    heTranslit: כַּאן בִּישְׁתְעֵ'ל
+  options:
+  - הוא עובד
+  - הוא היה עובד (פעם, כל יום)
+  - "{הייתי עובד|הייתי עובדת}"
+  - היא הייתה עובדת
+  answer: 1
+  explainHe: "{ar:كان بيشتغل} = הוא היה עובד (דרך קבע, פעם). {ar:كان} ואחריו פועל עם {ar:ب} מתאר הרגל בעבר."
 - kind: fill_gap
   sentence:
     ar: مبارح رحت على البحر، وزمان كنت بروح كل يوم.
@@ -106,17 +109,24 @@ exercises:
   answer: 0
   meaningHe: אתמול הלכתי לים, ופעם הייתי הולך כל יום
   explainHe: על אירוע של פעם אחת אומרים {ar:رحت}, ועל הרגל מהעבר אומרים {ar:كنت بروح}.
-- kind: listen_select
-  prompt:
-    ar: كان بيشتغل
-    heTranslit: כַּאן בִּישְׁתְעֵ'ל
+- kind: intro_card
+  item: w.sana
+- kind: what_would_you_say
+  situationHe: '{אתה|את} רוצה לומר: "עכשיו {אני עובד|אני עובדת} בחיפה, ופעם {הייתי עובד|הייתי עובדת} בעכו". מה אומרים?'
   options:
-  - הוא עובד
-  - הוא היה עובד (פעם, כל יום)
-  - "{הייתי עובד|הייתי עובדת}"
-  - היא הייתה עובדת
+  - ar: كنت بشتغل في حيفا.
+    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל פִי חֵיפַא.
+  - ar: هلّق بشتغل في حيفا، وزمان كنت بشتغل في عكّا.
+    heTranslit: הַלַּא בַּשְׁתְעֵ'ל פִי חֵיפַא, וְזַמַאן כֻּנְת בַּשְׁתְעֵ'ל פִי עַכַּא.
+  - ar: قبل سنة كنت في حيفا، وهلّق أنا في عكّا.
+    heTranslit: אַבְּל סִנֶה כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.
   answer: 1
-  explainHe: "{ar:كان بيشتغل} = הוא היה עובד (דרך קבע, פעם). {ar:كان} ואחריו פועל עם {ar:ب} מתאר הרגל בעבר."
+- kind: listen_type
+  audio: c.kunt_bashtghil
+  answers:
+  - كنت بشتغل
+  - كنت أشتغل
+  - كنت اشتغل
 - kind: speak_respond
   questionAudio:
     ar: كنت بتشتغل هون زمان؟ / كنتي بتشتغلي هون زمان؟
@@ -137,16 +147,6 @@ exercises:
   - ar: آه، كنت بشتغل هون.
     heTranslit: אַהּ, כֻּנְת בַּשְׁתְעֵ'ל הוֹן.
   promptHe: שואלים אותך אם פעם עבדת כאן. {ענה|עני} שכן, ש{היית עובד|היית עובדת} כאן.
-- kind: what_would_you_say
-  situationHe: '{אתה|את} רוצה לומר: "עכשיו {אני עובד|אני עובדת} בחיפה, ופעם {הייתי עובד|הייתי עובדת} בעכו". מה אומרים?'
-  options:
-  - ar: كنت بشتغل في حيفا.
-    heTranslit: כֻּנְת בַּשְׁתְעֵ'ל פִי חֵיפַא.
-  - ar: هلّق بشتغل في حيفا، وزمان كنت بشتغل في عكّا.
-    heTranslit: הַלַּא בַּשְׁתְעֵ'ל פִי חֵיפַא, וְזַמַאן כֻּנְת בַּשְׁתְעֵ'ל פִי עַכַּא.
-  - ar: قبل سنة كنت في حيفا، وهلّق أنا في عكّا.
-    heTranslit: אַבְּל סִנֶה כֻּנְת פִי חֵיפַא, וְהַלַּא אַנַא פִי עַכַּא.
-  answer: 1
 - kind: say_he_to_ar
   promptHe: לא היה אוטובוס
   target:

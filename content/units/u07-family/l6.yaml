@@ -5,143 +5,143 @@ id: u07.l6
 type: intro
 titleHe: "ההוא, ההיא ואלה"
 newItems:
-  - w.zalame
-  - w.mara
-  - w.beebi
-  - w.hadak
-  - w.hadeek
-  - w.hadol
-  - w.hadok
+- w.zalame
+- w.mara
+- w.beebi
+- w.hadak
+- w.hadeek
+- w.hadol
+- w.hadok
 reviewItems:
-  - w.hada
-  - w.hay
-  - f.hada_X
-  - w.abuuy
-  - w.immi
-  - w.axuuy
-  - w.ukhti
-  - w.jiddi
-  - w.sitti
-  - w.wlad
-  - w.walad
-  - w.bint
-  - w.ibni
-  - w.kbeer
-  - w.zghir
-  - w.mitjawwiz
-  - c.mashallah
-  - f.shu_ism_X
-  - g.al_article
-  - w.kteer
+- w.hada
+- w.hay
+- f.hada_X
+- w.abuuy
+- w.immi
+- w.axuuy
+- w.ukhti
+- w.jiddi
+- w.sitti
+- w.wlad
+- w.walad
+- w.bint
+- w.ibni
+- w.kbeer
+- w.zghir
+- w.mitjawwiz
+- c.mashallah
+- f.shu_ism_X
+- g.al_article
+- w.kteer
 exercises:
-  - kind: intro_card
-    item: w.zalame
-  - kind: intro_card
-    item: w.mara
-  - kind: intro_card
-    item: w.beebi
-  - kind: listen_select
-    prompt:
-      ar: هاد البيبي زغير
-      heTranslit: הַאד אִלְבֵּיבִּי זְע'ִיר
-    options:
-      - התינוק הזה קטן
-      - הגבר הזה גדול
-      - האישה הזאת נשואה
-      - הילד הזה גדול
-    answer: 0
-  - kind: intro_card
-    item: w.hadak
-  - kind: intro_card
-    item: w.hadeek
-  - kind: tip_card
-    titleHe: "הַאד מול הַדַאכּ"
-    bodyHe: "על מה שקרוב אומרים {ar:هاد} / {ar:هاي}, ועל מה שרחוק {ar:هداك} (ההוא) / {ar:هديك} (ההיא). לפני שם עצם השם מקבל {ar:ال} והמילה המצביעה לא: {ar:هداك الزلمة} = הגבר ההוא. בלי {ar:ال} זה משפט: {ar:هداك زلمة} = ההוא גבר."
-    examples:
-      - ar: هداك الزلمة
-        heTranslit: הַדַאכּ אִזַּלַמֶה
-      - ar: هديك المرة
-        heTranslit: הַדִיכּ אִלְמַרַה
-  - kind: tile_build
-    promptHe: הגבר ההוא אבא שלי
-    answer:
-      ar: هداك الزلمة أبوي
-      heTranslit: הַדַאכּ אִזַּלַמֶה אַבוּי
+- kind: intro_card
+  item: w.zalame
+- kind: intro_card
+  item: w.mara
+- kind: intro_card
+  item: w.beebi
+- kind: listen_select
+  prompt:
+    ar: هاد البيبي زغير
+    heTranslit: הַאד אִלְבֵּיבִּי זְע'ִיר
+  options:
+  - התינוק הזה קטן
+  - הגבר הזה גדול
+  - האישה הזאת נשואה
+  - הילד הזה גדול
+  answer: 0
+- kind: intro_card
+  item: w.hadak
+- kind: intro_card
+  item: w.hadeek
+- kind: intro_card
+  item: w.hadol
+- kind: tip_card
+  titleHe: "הַאד מול הַדַאכּ"
+  bodyHe: "על מה שקרוב אומרים {ar:هاد} / {ar:هاي}, ועל מה שרחוק {ar:هداك} (ההוא) / {ar:هديك} (ההיא). לפני שם עצם השם מקבל {ar:ال} והמילה המצביעה לא: {ar:هداك الزلمة} = הגבר ההוא. בלי {ar:ال} זה משפט: {ar:هداك زلمة} = ההוא גבר."
+  examples:
+  - ar: هداك الزلمة
+    heTranslit: הַדַאכּ אִזַּלַמֶה
+  - ar: هديك المرة
+    heTranslit: הַדִיכּ אִלְמַרַה
+- kind: tile_build
+  promptHe: הגבר ההוא אבא שלי
+  answer:
+    ar: هداك الزلمة أبوي
+    heTranslit: הַדַאכּ אִזַּלַמֶה אַבּוּי
+  distractors:
+  - هديك
+  - المرة
+  - أخوي
+  explainHe: "הגבר רחוק, ולכן {ar:هداك} ולא {ar:هاد}."
+- kind: intro_card
+  item: w.hadok
+- kind: listen_type
+  audio:
+    ar: هدوك ولاد أخوي
+    heTranslit: הַדוֹכּ וְלַאד אַח'וּי
+  answers:
+  - هدوك ولاد أخوي
+  - هدوك ولاد اخوي
+  answersTranslit:
+  - הַדוֹכּ וְלַאד אַח'וּי
+  - הדוכ ולאד אחוי
+- kind: tile_build
+  promptHe: אלה הילדים שלי
+  answer:
+    ar: هدول ولادي
+    heTranslit: הַדוֹל וְלַאדִי
+  distractors:
+  - هدوك
+  - ولد
+  - ابني
+  explainHe: "{ar:هدول} לרבים, גם לבנים וגם לבנות. ולמי שרחוקים: {ar:هدوك}."
+- kind: say_he_to_ar
+  promptHe: האישה ההיא אמא שלי
+  target:
+    ar: هديك المرة إمّي
+    heTranslit: הַדִיכּ אִלְמַרַה אִמִּי
+- kind: tile_build
+  promptHe: התינוק הזה קטן
+  answer:
+    ar: هاد البيبي زغير
+    heTranslit: הַאד אִלְבֵּיבִּי זְע'ִיר
+  distractors:
+  - هداك
+  - كبير
+  - ولد
+- kind: say_he_to_ar
+  promptHe: אלה הילדים שלי
+  target:
+    ar: هدول ولادي
+    heTranslit: הַדוֹל וְלַאדִי
+- kind: dialogue
+  lines:
+  - speaker: abu_samir
+    text:
+      ar: هداك الزلمة ابني سمير، وهديك المرة أختي.
+      heTranslit: הַדַאכּ אִזַּלַמֶה אִבְּנִי סַמִיר, וּהַדִיכּ אִלְמַרַה אֻח'ְתִי.
+  - speaker: user
+    text:
+      ar: وهدول ولادها؟
+      heTranslit: וּהַדוֹל וְלַאדְהַא?
+    userTask: tile_build
+    hintHe: '{שאל|שאלי} אם אלה הילדים שלה'
     distractors:
-      - هديك
-      - المرة
-      - أخوي
-    explainHe: "הגבר רחוק, ולכן {ar:هداك} ולא {ar:هاد}."
-  - kind: intro_card
-    item: w.hadol
-  - kind: intro_card
-    item: w.hadok
-  - kind: tile_build
-    promptHe: אלה הילדים שלי
-    answer:
-      ar: هدول ولادي
-      heTranslit: הַדוֹל וְלַאדִי
-    distractors:
-      - هدوك
-      - ولد
-      - ابني
-    explainHe: "{ar:هدول} לרבים, גם לבנים וגם לבנות. ולמי שרחוקים: {ar:هدوك}."
-  - kind: say_he_to_ar
-    promptHe: האישה ההיא אמא שלי
-    target:
-      ar: هديك المرة إمّي
-      heTranslit: הַדִיכּ אִלְמַרַה אִמִּי
-  - kind: listen_type
-    audio:
-      ar: هدوك ولاد أخوي
-      heTranslit: הַדוֹכּ וְלַאד אַח'וּי
-    answers:
-      - هدوك ولاد أخوي
-      - هدوك ولاد اخوي
-    answersTranslit:
-      - הַדוֹכּ וְלַאד אַח'וּי
-      - הדוכ ולאד אחוי
-  - kind: tile_build
-    promptHe: התינוק הזה קטן
-    answer:
-      ar: هاد البيبي زغير
-      heTranslit: הַאד אִלְבֵּיבִּי זְע'ִיר
-    distractors:
-      - هداك
-      - كبير
-      - ولد
-  - kind: say_he_to_ar
-    promptHe: אלה הילדים שלי
-    target:
-      ar: هدول ولادي
-      heTranslit: הַדוֹל וְלַאדִי
-  - kind: dialogue
-    lines:
-      - speaker: abu_samir
-        text:
-          ar: هداك الزلمة ابني سمير، وهديك المرة أختي.
-          heTranslit: הַדַאכּ אִזַּלַמֶה אִבְּנִי סַמִיר, וּהַדִיכּ אִלְמַרַה אֻח'ְתִי.
-      - speaker: user
-        text:
-          ar: وهدول ولادها؟
-          heTranslit: וּהַדוֹל וְלַאדְהַא?
-        userTask: tile_build
-        hintHe: '{שאל|שאלי} אם אלה הילדים שלה'
-        distractors:
-          - هدوك
-          - ولد
-          - أختي
-      - speaker: abu_samir
-        text:
-          ar: آه، هدول ولادها. وهاد البيبي ولدها.
-          heTranslit: אַהּ, הַדוֹל וְלַאדְהַא. וּהַאד אִלְבֵּיבִּי וַלַדְהַא.
-      - speaker: user
-        text:
-          ar: ما شاء الله! البيبي زغير كتير.
-          heTranslit: מַאשַאלְלַה! אִלְבֵּיבִּי זְע'ִיר כְּתִיר.
-        userTask: speak
-        hintHe: '{הגב|הגיבי} מאשאללה ו{אמור|אמרי} שהתינוק קטן מאוד'
-      - speaker: abu_samir
-        text:
-          ar: آه، زغير كتير!
-          heTranslit: אַהּ, זְע'ִיר כְּתִיר!
+    - هدوك
+    - ولد
+    - أختي
+  - speaker: abu_samir
+    text:
+      ar: آه، هدول ولادها. وهاد البيبي ولدها.
+      heTranslit: אַהּ, הַדוֹל וְלַאדְהַא. וּהַאד אִלְבֵּיבִּי וַלַדְהַא.
+  - speaker: user
+    text:
+      ar: ما شاء الله! البيبي زغير كتير.
+      heTranslit: מַאשַאלְלַה! אִלְבֵּיבִּי זְע'ִיר כְּתִיר.
+    userTask: speak
+    hintHe: '{הגב|הגיבי} מאשאללה ו{אמור|אמרי} שהתינוק קטן מאוד'
+  - speaker: abu_samir
+    text:
+      ar: آه، زغير كتير!
+      heTranslit: אַהּ, זְע'ִיר כְּתִיר!

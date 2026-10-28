@@ -11,7 +11,7 @@ items:
   pos: adv
   msaContrast:
     ar: 'أين'
-    note: "'أين' בחדשות; בדיבור וֵין"
+    note: "'{ar:أين}' בחדשות; בדיבור וֵין"
   audio: []
   introducedIn: u05.l1
   tags:
@@ -19,7 +19,7 @@ items:
   reviewStatus: draft
 - id: f.ween_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: 'وين ___؟'
     heTranslit: 'וֵין ___?'
@@ -41,7 +41,7 @@ items:
   pos: adv
   msaContrast:
     ar: 'هنا'
-    note: '''هنا'' נשמעת בחדשות; בדיבור — הוֹן'
+    note: '''{ar:هنا}'' נשמעת בחדשות; בדיבור — הוֹן'
   audio: []
   introducedIn: u05.l1
   tags:
@@ -67,16 +67,16 @@ items:
   reviewStatus: draft
 - id: w.areeb
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: 'قريب'
-    heTranslit: 'אַרִיב'
+    heTranslit: 'אַרִיבּ'
   he:
   - 'קרוב'
   pos: adj
   hearAlso:
   - ar: 'كريب'
-    heTranslit: 'כְּרִיב'
+    heTranslit: 'כְּרִיבּ'
     region: 'כפרי (ق נהגית k), "קרוב"'
   audio: []
   introducedIn: u05.l1
@@ -85,7 +85,7 @@ items:
   reviewStatus: draft
 - id: w.baaeed
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: 'بعيد'
     heTranslit: 'בַּעִיד'
@@ -99,10 +99,10 @@ items:
   reviewStatus: draft
 - id: c.areeb_min
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: 'قريب من ___'
-    heTranslit: 'אַרִיב מִן ___'
+    heTranslit: 'אַרִיבּ מִן ___'
   he:
   - 'קרוב ל___'
   pos: phrase
@@ -113,7 +113,7 @@ items:
   reviewStatus: draft
 - id: g.al_article
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: 'ال + اسم'
     heTranslit: 'אִלְ- / אִשׁ- + שם עצם'
@@ -132,7 +132,7 @@ items:
   reviewStatus: draft
 - id: w.bank
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: 'بنك'
     heTranslit: 'בַּנְכּ'
@@ -146,7 +146,7 @@ items:
   reviewStatus: draft
 - id: w.soo
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: 'سوق'
     heTranslit: 'סוּא'
@@ -160,7 +160,7 @@ items:
   reviewStatus: draft
 - id: w.mahatta
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: 'محطّة'
     heTranslit: 'מַחַטַּה'
@@ -174,7 +174,7 @@ items:
   reviewStatus: draft
 - id: w.matam
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: 'مطعم'
     heTranslit: 'מַטְעַם'
@@ -202,7 +202,7 @@ items:
   reviewStatus: draft
 - id: w.saydaliyye
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: 'صيدلية'
     heTranslit: 'צַיְדַלִיֶּה'
@@ -216,7 +216,7 @@ items:
   reviewStatus: draft
 - id: w.shari3
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: 'شارع'
     heTranslit: 'שַארִע'
@@ -230,7 +230,7 @@ items:
   reviewStatus: draft
 - id: w.bayt
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: 'بيت'
     heTranslit: 'בֵּית'
@@ -244,7 +244,7 @@ items:
   reviewStatus: draft
 - id: w.yimeen
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: 'يمين'
     heTranslit: 'יַמִין'
@@ -269,7 +269,7 @@ items:
   pos: adv
   msaContrast:
     ar: 'يسار'
-    note: '''يسار'' ספרותית; בדיבור — شمال (גם ''צפון'' בהקשר אחר)'
+    note: '''{ar:يسار}'' ספרותית; בדיבור — {ar:شمال} (גם ''צפון'' בהקשר אחר)'
   audio: []
   introducedIn: u05.l3
   tags:
@@ -287,7 +287,7 @@ items:
   pos: adv
   msaContrast:
     ar: 'مباشرةً'
-    note: '''مباشرةً'' ספרותית; בדיבור — דְע''רִי (נשמע גם בעברית: דוגרי)'
+    note: '''{ar:مباشرةً}'' ספרותית; בדיבור — דְע''רִי (נשמע גם בעברית: דוגרי)'
   audio: []
   introducedIn: u05.l3
   tags:
@@ -295,7 +295,7 @@ items:
   reviewStatus: draft
 - id: w.baadeen
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: 'بعدين'
     heTranslit: 'בַּעְדֵין'
@@ -310,10 +310,10 @@ items:
   reviewStatus: draft
 - id: g.place_words
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: 'هون · هناك · قريب · بعيد'
-    heTranslit: 'הוֹן · הֻנַאכּ · אַרִיב · בַּעִיד'
+    heTranslit: 'הוֹן · הֻנַאכּ · אַרִיבּ · בַּעִיד'
   he:
   - 'מילות מקום, באות אחרי השם'
   heExamples:
@@ -343,7 +343,7 @@ items:
 # ADR 0023 catch-up (u05.l6).
 - id: w.bein
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: 'بين'
     heTranslit: 'בֵּין'
@@ -358,7 +358,7 @@ items:
 # TODO(native): فوق as fōʔ (פוֹא); rural fōk.
 - id: w.foo
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: 'فوق'
     heTranslit: 'פוֹא'
@@ -389,7 +389,7 @@ items:
 # TODO(native): البوسطة for the post office (not the Lebanese "bus"); final -a after ط.
 - id: w.bosta
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: 'بوسطة'
     heTranslit: 'בּוֹסְטַה'
@@ -399,7 +399,7 @@ items:
   pos: noun
   msaContrast:
     ar: 'بريد'
-    note: "{ar:بريد} בשלטים ובכתב; בדיבור بوسطة"
+    note: "{ar:بريد} בשלטים ובכתב; בדיבור {ar:بوسطة}"
   audio: []
   introducedIn: u05.l6
   tags:
