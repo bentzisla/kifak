@@ -1,0 +1,50 @@
+[
+ {
+  "key": "drill-t1a",
+  "take": 16,
+  "file": "drill-t1a.t16.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t1a",
+  "take": 17,
+  "file": "drill-t1a.t17.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t1a",
+  "take": 18,
+  "file": "drill-t1a.t18.mp3",
+  "text": "بدّي أشرب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 18,
+  "file": "drill-t4b.t18.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 19,
+  "file": "drill-t4b.t19.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ },
+ {
+  "key": "drill-t4b",
+  "take": 20,
+  "file": "drill-t4b.t20.mp3",
+  "text": "إنتِ تعبانِهْ؟",
+  "model": "eleven_multilingual_v2",
+  "voice": "a1KZUXKFVFDOb33I1uqr"
+ }
+]
