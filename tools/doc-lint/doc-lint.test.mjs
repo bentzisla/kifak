@@ -205,3 +205,18 @@ test('the real repo has no documentation problems', () => {
   const problems = lintRepo(root).map(formatProblem);
   assert.deepEqual(problems, []);
 });
+
+test('ADRs: an Amends line needs the matching Amended by line and index row (DOC-12)', () => {
+  const a = '# ADR 0001 · A\n\n- Status: accepted\n\n## Decision\n';
+  const b = '# ADR 0002 · B\n\n- Status: accepted\n- Amends: [ADR 0001](0001-a.md) §1. **Not** amended: [ADR 0003](0003-c.md).\n\n## Decision\n';
+  const c = '# ADR 0003 · C\n\n- Status: accepted\n\n## Decision\n';
+  const index = (by) =>
+    `| ADR | Accepted | In force | Amends | Amended by |\n|---|---|---|---|---|\n| [0001](0001-a.md) | x | x | | ${by} |\n| [0002](0002-b.md) | x | x | 0001 | |\n| [0003](0003-c.md) | x | x | | |\n`;
+  const lint = (files) => lintRepo(fixture(files), { allow: [] }).filter((p) => p.file.startsWith('docs/adr/'));
+  const missing = lint({ 'docs/adr/0001-a.md': a, 'docs/adr/0002-b.md': b, 'docs/adr/0003-c.md': c, 'docs/adr/README.md': index('0002') });
+  assert.deepEqual(missing.map((p) => p.message), ['no "- Amended by:" line in the header; ADR 0002 amends it']);
+  const a2 = a.replace('- Status: accepted\n', '- Status: accepted\n- Amended by: [ADR 0002](0002-b.md).\n');
+  assert.deepEqual(lint({ 'docs/adr/0001-a.md': a2, 'docs/adr/0002-b.md': b, 'docs/adr/0003-c.md': c, 'docs/adr/README.md': index('0002') }), []);
+  const stale = lint({ 'docs/adr/0001-a.md': a2, 'docs/adr/0002-b.md': b, 'docs/adr/0003-c.md': c, 'docs/adr/README.md': index('') });
+  assert.deepEqual(stale.map((p) => p.message), ['ADR 0001: "Amended by" should be 0002']);
+});

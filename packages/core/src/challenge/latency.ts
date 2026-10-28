@@ -1,5 +1,5 @@
 import type { Exercise } from '@app/content-schema';
-import { PRODUCTION_KINDS } from './skills';
+import { kindsWhere } from '../engine/kinds';
 
 /**
  * Latency-aware grading (ADR 0008 §5). The UI passes `shownAt` / `answeredAt` (ms epoch); a first-try correct answer
@@ -14,17 +14,11 @@ export const HARD_ABOVE_MEDIAN = 2.5;
 /** A first-try correct choice answer after more than this many ms -> `hard`, even without a median. */
 export const CHOICE_HARD_MS = 12_000;
 
-/** Kinds where the learner builds or types Arabic (`PRODUCTION_KINDS`): they can be graded `easy` when fast. */
-export const LATENCY_PRODUCTION_KINDS: ReadonlySet<Exercise['kind']> = new Set([...PRODUCTION_KINDS].filter((k) => k !== 'say_he_to_ar'));
+/** Kinds where the learner builds or types Arabic (`PRODUCTION_KINDS` except `say_he_to_ar`, which is spoken): they can be graded `easy` when fast. */
+export const LATENCY_PRODUCTION_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('latency', (l) => l === 'production');
 
 /** Kinds where the learner picks one option: they are `hard` after `CHOICE_HARD_MS` even without a median. */
-export const LATENCY_CHOICE_KINDS: ReadonlySet<Exercise['kind']> = new Set<Exercise['kind']>([
-  'listen_select',
-  'read_select',
-  'translate_select',
-  'what_would_you_say',
-  'fill_gap',
-]);
+export const LATENCY_CHOICE_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('latency', (l) => l === 'choice');
 
 /** A median needs at least this many first-try correct samples of a kind before `medianLatenciesByKind` reports it. */
 export const MEDIAN_MIN_SAMPLES = 5;

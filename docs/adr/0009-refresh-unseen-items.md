@@ -1,6 +1,7 @@
 # ADR 0009 · Refresh items not seen for a long time; a refresh at the end of every section (a due review before the next new step was proposed here and withdrawn)
 
 - Status: **accepted** (Ben, 2026-10-06: "make sure the user has refresh lessons incorporated so he's forced to refresh words he hasn't used in a long time"). §2 ("a due review comes first") was **withdrawn on 2026-10-07**; §1 and §3 are in force.
+- Amended by: [ADR 0012](0012-mastery-aware-repetition.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Amends: [ADR 0008](0008-retention-and-challenge.md) §2 (what counts as due; the soft cap). Everything else in 0008 still holds.
 
 ## Context

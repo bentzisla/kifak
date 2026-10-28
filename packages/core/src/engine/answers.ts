@@ -22,6 +22,7 @@ import { answerTextOf } from './answer-text';
 import { unitIdOfUnitTest } from './unittest';
 import { sayHeToArAsTypeAr, sayLineExercise } from './say-he-to-ar';
 import { storyReplyOptions } from './story';
+import { kindTraits } from './kinds';
 
 /**
  * Pure answer checking, one rule set per exercise kind (docs/screens/lesson-player.md §3,
@@ -168,7 +169,7 @@ export interface CheckResult {
 export type GradedExercise = Exclude<Exercise, { kind: 'intro_card' } | { kind: 'grammar_tip' } | { kind: 'tip_card' }>;
 
 export function isGraded(exercise: Exercise): exercise is GradedExercise {
-  return exercise.kind !== 'intro_card' && exercise.kind !== 'grammar_tip' && exercise.kind !== 'tip_card';
+  return !kindTraits(exercise.kind).card;
 }
 
 /** ArText for one addressee gender (`byGender[g]` wins when present). The result has no `byGender`. */

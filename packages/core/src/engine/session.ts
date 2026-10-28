@@ -4,6 +4,7 @@ import { latencyFlag, type LatencyFlag } from '../challenge/latency';
 import type { Skill } from '../challenge/skills';
 import { transformExercise, type TransformUi } from '../challenge/transforms';
 import { isUnitTestLessonId } from './unittest';
+import { KIND_TRAITS, kindTraits, kindsWhere, type Evidence } from './kinds';
 import {
   allForms,
   checkAnswer,
@@ -302,8 +303,8 @@ export interface SessionState {
 }
 
 /** The speaking kinds ("I can't speak now" drops them; a unit test never uses them). */
-export const SPEAK_KINDS: ReadonlySet<string> = new Set<string>(['speak', 'speak_respond']);
-const LISTEN_KINDS = new Set<string>(['listen_select', 'listen_type']);
+export const SPEAK_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('needs', (n) => n === 'speaking');
+const LISTEN_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('needs', (n) => n === 'listening');
 
 function removedByPrefs(e: Exercise, prefs: SessionPrefs): boolean {
   if (prefs.skipSpeaking) {
@@ -446,24 +447,10 @@ export function progress(state: SessionState, intra = 0): number {
 const NO_OUTCOME: ItemOutcome = { wrong: false, almost: false, weak: false, slow: false, easy: false };
 const NONE_REVEALED: ReadonlySet<ItemId> = new Set();
 
-/**
- * What a correct answer says about an item (ADR 0019 §3). `recall`: the learner produced the Arabic (or its sound) without
- * seeing it; `recognition`: the learner picked or matched it among options; `repetition`: the answer was on screen
- * (`speak` shows and plays the Arabic, `type_translit` shows it), so a clean pass is no evidence at all. A wrong or `almost`
- * answer (a pass only after a recognizer miss, a typo) is evidence in every kind. A kind missing here counts as recall (dialogue lines and story checks go by their task).
- */
-export type Evidence = 'recall' | 'recognition' | 'repetition';
-export const EVIDENCE_OF_KIND: Partial<Record<Exercise['kind'], Evidence>> = {
-  listen_select: 'recognition',
-  read_select: 'recognition',
-  translate_select: 'recognition',
-  what_would_you_say: 'recognition',
-  fill_gap: 'recognition',
-  match_pairs: 'recognition',
-  tile_build_he: 'recognition',
-  speak: 'repetition',
-  type_translit: 'repetition',
-};
+/** ADR 0019 §3 (`evidence` in `KIND_TRAITS`). Dialogue lines and story checks go by their task (`LINE_EVIDENCE`). */
+export const EVIDENCE_OF_KIND: Readonly<Record<Exercise['kind'], Evidence>> = Object.fromEntries(
+  Object.entries(KIND_TRAITS).map(([kind, t]) => [kind, t.evidence]),
+) as Record<Exercise['kind'], Evidence>;
 const LINE_EVIDENCE: Record<string, Evidence> = { select: 'recognition', speak: 'recall', tile_build: 'recall', say: 'recall' };
 
 /**
@@ -619,7 +606,7 @@ function recordItems(
     hardOnly ? { verdict: 'almost' } : result,
     ctx,
     hardOnly ? undefined : latency,
-    EVIDENCE_OF_KIND[exercise.kind] ?? 'recall',
+    EVIDENCE_OF_KIND[exercise.kind],
     revealed,
     scope.requireAll,
   );
@@ -840,7 +827,7 @@ function firstTryInfoOf(exercise: Exercise, answer: Answer, result: CheckResult,
  * in warm-ups and reviews.
  */
 export function requeuesWhenWrong(kind: Exercise['kind']): boolean {
-  return kind !== 'match_pairs' && kind !== 'dialogue' && kind !== 'story';
+  return kindTraits(kind).requeues;
 }
 
 /**
@@ -971,7 +958,7 @@ function spreadQueue(state: SessionState, queue: readonly QueueEntry[], from: nu
   return keys ? separateRepeats(queue, (e) => keys[e.slot], from) : queue;
 }
 
-function dropFromHere(state: SessionState, kinds: ReadonlySet<string>): SessionState {
+function dropFromHere(state: SessionState, kinds: ReadonlySet<Exercise['kind']>): SessionState {
   const keepFrom = state.phase === 'feedback' ? state.cursor + 1 : state.cursor;
   const removedSlots = new Set<number>();
   const rest = state.queue.slice(keepFrom).filter((entry) => {

@@ -2,22 +2,17 @@ import type { Exercise, Lesson } from '@app/content-schema';
 import { lessonOrder } from '@app/content-schema';
 import {
   advance,
-  arabicTapGloss,
-  choiceAnswerGloss,
-  glossConcealFor,
-  constituentTextOfDialogueLine,
-  constituentTexts,
-  glossHintMode,
-  isUserTaskLine,
-  revealedItems,
-  hebrewPromptArabic,
-  hebrewTapGloss,
-  lookupHebrewGloss,
-  lookupHomographGlosses,
+  exerciseGlosses,
+  glossTap,
+  hintSubmitOptions,
+  inGlossSpan,
+  isRevealedAt,
+  kindTraits,
+  revealedHint,
+  withRevealed,
   heG,
   introducedByLesson,
   introducedIdsAt,
-  lookupWordGloss,
   skipListeningFromHere,
   skipSpeakingFromHere,
   createSession,
@@ -28,15 +23,16 @@ import {
   isReviewLessonId,
   opensNoFeedbackSheet,
   progress,
-  requeuesWhenWrong,
   submit,
   unitIdOfLessonId,
   voiceCaptureOf,
   type Answer,
   type CheckResult,
+  type GlossHint,
+  type GlossPlace,
+  type RevealedHint,
   type SessionState,
   type SessionSummary,
-  type SubmitOptions,
   type WordGloss,
 } from '@app/core';
 import { router, useNavigation } from 'expo-router';
@@ -79,18 +75,10 @@ import { GlossProvider, WordGlossHint, type GlossWhere } from './components/Word
 import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
-import { inGlossSpan, isRevealedAt, nextGlossHint, revealedOf, submitHintMode, withRevealed, type GlossHint, type GlossPlace, type RevealedHint } from './glossHint';
 import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
 import { recordAndHandOff } from './result';
-
-/** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
-const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'say_he_to_ar', 'speak_respond', 'dialogue', 'story']);
-/** Kinds that pace themselves and own the button in the fixed bottom bar (they report it with `setFooter`). */
-const OWNS_FOOTER = new Set(['dialogue', 'story']);
-/** Kinds that offer "לא יודע" (docs/screens/lesson-player.md §3 E / E2). */
-const DONT_KNOW = new Set(['type_translit', 'type_ar', 'listen_type']);
 
 interface Props {
   lesson: Lesson;
@@ -235,12 +223,6 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       }),
     [lesson, exerciseIndex],
   );
-  // Once the answer is checked nothing is left to give away, so the revealed Arabic and the options gloss freely.
-  // (Before, the answer's own meaning stayed concealed and the hint row was hidden in the feedback phase.)
-  const conceal = useMemo(
-    () => (cur && !feedback ? glossConcealFor(cur.exercise, gender) : { meanings: [], translits: [] }),
-    [cur, gender, feedback],
-  );
   const order = useMemo(() => lessonOrder(course), []);
   // The unit's final speak_respond keeps the learner's recording on the device (ADR 0016 §4); a review or a checkpoint has none.
   const capture = useMemo(() => {
@@ -248,31 +230,16 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     const c = unit ? voiceCaptureOf(unit) : undefined;
     return c?.lessonId === lesson.id ? c : undefined;
   }, [lesson.id]);
-  // The meanings of a tapped spelling: the one unambiguous word, else the exercise's own choice, else every meaning
-  // of a homograph (two introduced items spelled alike), which is never a guess.
-  const lookupGloss = useCallback((token: string): WordGloss[] => {
-    const one =
-      lookupWordGloss({ token, lexicon, introducedIds, gender, conceal }) ??
-      lookupHebrewGloss({ token, lexicon, introducedIds, gender, conceal }) ??
-      choiceAnswerGloss({ exercise: cur?.exercise, token, lexicon, gender });
-    if (one) return [one];
-    return lookupHomographGlosses({ token, lexicon, introducedIds, lessonOrder: order, gender, conceal });
-  }, [introducedIds, gender, conceal, cur, order]);
-  // In context (ADR 0020): the phrase a tapped word belongs to; a Hebrew prompt word opens only Arabic of the answer.
-  // Before the check, a gloss that gives the answer away is a hint: for the whole exercise in recognition (`exercise`),
-  // per item a Hebrew tap shows in production (`items`, ADR 0020 §5).
-  const hintMode = glossHintMode(cur?.exercise.kind, !!feedback);
-  const hintable = hintMode !== 'none';
-  const answerArabic = useMemo(() => (cur ? hebrewPromptArabic(cur.exercise, gender) : []), [cur, gender]);
-  const tapGloss = useCallback(
-    (_token: string, where: GlossWhere) => {
-      const common = { lexicon, introducedIds, gender, lessonOrder: order, conceal, words: where.words, index: where.index };
-      return where.lang === 'ar'
-        ? arabicTapGloss({ ...common, spans: where.spans, hintable: hintMode === 'exercise' })
-        : hebrewTapGloss({ ...common, answerArabic: where.arabic ?? answerArabic, hintMode });
-    },
-    [introducedIds, gender, order, conceal, hintMode, answerArabic],
+  // What a tapped word shows and which gloss is a hint (ADR 0020): core's `exerciseGlosses`. Once the answer is checked,
+  // nothing is left to give away, so the revealed Arabic and the options gloss freely.
+  const glosses = useMemo(
+    () => exerciseGlosses({ exercise: cur?.exercise, answered: !!feedback, gender, lexicon, introducedIds, lessonOrder: order }),
+    [cur, feedback, gender, introducedIds, order],
   );
+  const hintMode = glosses.hintMode;
+  const hintable = hintMode !== 'none';
+  const lookupGloss = glosses.lookup;
+  const tapGloss = useCallback((_token: string, where: GlossWhere) => glosses.tap(where), [glosses]);
   // A hint taken in this showing (ADR 0020 §2): the answer grades `hard`. Keyed by the showing, so it never carries over.
   const [hintedAt, setHintedAt] = useState<string | null>(null);
   const hinted = hintedAt === showing;
@@ -287,9 +254,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   const hintModeRef = useRef(hintMode);
   hintModeRef.current = hintMode;
   const recordReveal = useCallback(
-    (h: GlossHint | null) => {
-      if (hintModeRef.current !== 'items') return;
-      const r = revealedOf(h);
+    (r: RevealedHint | undefined) => {
       if (r) setRevealedState({ showing, list: withRevealed(revealedRef.current, r) });
     },
     [showing],
@@ -310,25 +275,26 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   hintRef.current = hint;
   const toggleGloss = useCallback(
     (id: string, token: string, fixed?: WordGloss, where?: GlossWhere) => {
-      const tap = !fixed && where ? tapGloss(token, where) : undefined;
-      const glosses = fixed ? [fixed] : where ? (tap?.words ?? []) : lookupGloss(token);
-      const next = nextGlossHint(hintRef.current, id, glosses, tap, where);
-      setHint(next);
-      if (next) lightHaptic();
-      // After the first hint of an exercise, further hints open at once: each one shown is recorded. A learner who has
-      // taken a hint before on this device knows its cost: the hint opens at once too, and is taken (Ben's report
-      // 2026-10-25, u10.l8: "don't show this again"). The "רמז" chip and the feedback's hint list still say it.
-      if (next && hintedRef.current) recordReveal(next);
-      else if (next?.hint && hintModeRef.current !== 'none' && useAppStore.getState().hintCostSeen) {
-        setHintedAt(showing);
-        recordReveal(next);
-      }
+      const shown = glosses.glossesOf(token, fixed, where);
+      const tap = glossTap({
+        open: hintRef.current,
+        id,
+        ...shown,
+        where,
+        hintMode: hintModeRef.current,
+        hinted: hintedRef.current,
+        hintCostSeen: useAppStore.getState().hintCostSeen,
+      });
+      setHint(tap.open);
+      if (tap.open) lightHaptic();
+      if (tap.takesHint) setHintedAt(showing);
+      recordReveal(tap.revealed);
     },
-    [lookupGloss, tapGloss, recordReveal, showing],
+    [glosses, recordReveal, showing],
   );
   const takeHint = useCallback(() => {
     setHintedAt(showing);
-    recordReveal(hintRef.current);
+    recordReveal(revealedHint(hintRef.current, hintModeRef.current));
     void useAppStore.getState().markHintCostSeen();
   }, [showing, recordReveal]);
   const isRevealed = useCallback((place: GlossPlace) => isRevealedAt(revealed, place), [revealed]);
@@ -350,20 +316,10 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   );
 
   // ---- engine wiring -------------------------------------------------------------------------------
-  // What the hints of this showing cost (ADR 0020 §3, §5): a recognition hint (or speak_respond's "הצגת התשובה", I10)
-  // grades the exercise `hard`; production hints grade the items they showed `hard`.
+  // What the hints of this showing cost (ADR 0020 §3, §5): core's `hintSubmitOptions`.
   const hintOptions = useCallback(
-    (exercise: Exercise): SubmitOptions => {
-      const mode = submitHintMode(exercise.kind);
-      if (mode === 'exercise') return { hinted: hintedRef.current };
-      if (mode !== 'items' || revealedRef.current.length === 0) return {};
-      const texts =
-        exercise.kind === 'dialogue'
-          ? exercise.lines.filter(isUserTaskLine).map((line) => constituentTextOfDialogueLine(line, gender))
-          : constituentTexts(exercise, ctx);
-      return { hintedItems: revealedItems({ texts, revealed: revealedRef.current, lexicon }) };
-    },
-    [ctx, gender],
+    (exercise: Exercise) => hintSubmitOptions({ exercise, hinted: hintedRef.current, revealed: revealedRef.current, ctx }),
+    [ctx],
   );
   const doSubmit = useCallback(
     (a: Answer | undefined): CheckResult | undefined => {
@@ -396,7 +352,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       answerRef.current = a;
       setAnswer(a);
       const exercise = current(sessionRef.current)?.exercise;
-      if (a && exercise && AUTO_SUBMIT.has(exercise.kind) && doSubmit(a) && opensNoFeedbackSheet(exercise)) goNextRef.current();
+      if (a && exercise && kindTraits(exercise.kind).autoSubmit && doSubmit(a) && opensNoFeedbackSheet(exercise)) goNextRef.current();
     },
     [doSubmit],
   );
@@ -556,11 +512,13 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   }, [session.phase]);
 
   // ---- render ---------------------------------------------------------------------------------------
+  // What the exercise's kind asks of the player (core `KIND_TRAITS`): a "בדיקה" button, its own bottom bar, "לא יודע".
   const kind = cur?.exercise.kind;
-  const graded = kind !== undefined && kind !== 'intro_card' && kind !== 'grammar_tip' && kind !== 'tip_card';
-  const auto = kind !== undefined && AUTO_SUBMIT.has(kind);
-  pacedRef.current = !!kind && OWNS_FOOTER.has(kind);
-  const requeued = !!feedback && feedback.verdict === 'wrong' && !!kind && requeuesWhenWrong(kind);
+  const traits = kind !== undefined ? kindTraits(kind) : undefined;
+  const graded = !!traits && !traits.card;
+  const auto = !!traits?.autoSubmit;
+  pacedRef.current = !!traits?.ownsFooter;
+  const requeued = !!feedback && feedback.verdict === 'wrong' && !!traits?.requeues;
 
   return (
     <GlossProvider api={glossApi}>
@@ -660,7 +618,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           <View style={styles.bar}>
             <Button title="המשך" fullWidth testID="continue" onPress={goNext} />
           </View>
-        ) : cur && kind && OWNS_FOOTER.has(kind) ? (
+        ) : cur && traits?.ownsFooter ? (
           footer ? (
             <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>
               <BarHost only="main" />
@@ -678,7 +636,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             <Button title="בדיקה" fullWidth disabled={!answer} testID="check" onPress={handleCheck} />
             <BarHost
               only="links"
-              extraLinks={kind && DONT_KNOW.has(kind) ? <BarLink label={heG('לא {יודע|יודעת}', gender)} testID="dont-know" onPress={handleDontKnow} /> : undefined}
+              extraLinks={traits?.dontKnow ? <BarLink label={heG('לא {יודע|יודעת}', gender)} testID="dont-know" onPress={handleDontKnow} /> : undefined}
             />
           </View>
         ) : null}
