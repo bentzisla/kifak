@@ -925,7 +925,7 @@ const lvErrors = (r) => r.json.errors.filter((e) => e.file === 'reference/level-
 check('no list and no unit from u09 on: nothing to check', lvErrors(levelVocab(null)).length === 0);
 check('no list once a unit from u09 on exists is an error', hasErr(levelVocab(null, 'u17'), /level vocabulary standard \(ADR 0022\)/));
 const lvOk = levelVocab([
-  { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] },
+  { level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'] },
   { level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u33', late: true, belongs: 'u07' },
   { level: 'A2', ar: 'جامعة', he: 'אוניברסיטה', plan: 'u20' },
 ]);
@@ -941,7 +941,7 @@ check('the same word twice is an error', hasErr(levelVocab([{ level: 'A1', ar: '
 const lvTier = (importance) => mutated((edit, tmp) => {
   edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.salam').importance = importance; });
   fs.mkdirSync(path.join(tmp, 'reference'));
-  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words: [{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }] });
+  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words: [{ level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'] }] });
 });
 check('an A1 word whose item is tier 4-5 is a warning (CX-01)', hasWarn(lvTier(5), /A1 word, but w\.salam has importance 5/) && !hasWarn(lvTier(2), /A1 word, but/));
 const lvCatchUp = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01' }]);
@@ -950,6 +950,10 @@ check('catch-up words are counted in one warning', lvCatchUp.json.warnings.some(
 check('catchUp for a unit that is not written is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u40' }]), /catchUp u40 is not a unit yet/));
 check('catchUp with items is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'], catchUp: 'u01' }]), /exactly one of items/));
 check('catchUp with late or belongs is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', belongs: 'u01' }]), /late and belongs are for plan only/));
+check('a taught word that is not one of its items\' forms is an error (audit SRC-06)', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: ['w.salam'] }]), /none of w\.salam teaches or accepts هدول/));
+const lvLemma = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: ['w.salam'], lemma: true }]);
+check('lemma: true lets a dictionary form stand for the forms its items teach', lvErrors(lvLemma).length === 0, JSON.stringify(lvErrors(lvLemma)));
+check('lemma on a planned word is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', lemma: true }]), /lemma is for a taught word/));
 check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 words/));
 
 console.log('audit 2026-10-25: MSA in checkpoint tiles and select options; new items never graded (CX-05)');

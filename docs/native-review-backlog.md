@@ -82,20 +82,20 @@ From [docs/audit/2026-10-25-full-scan](audit/2026-10-25-full-scan/README.md) (§
 | CA-06 | Number + noun: short forms before a noun (تلات / خمس شيكل) and teens in -ar (سبعطعشر شيكل), where the course drills citation forms (خمسة شيكل, سبعطعش شيكل). | u06 throughout | Keep; accept the short forms where typed |
 | CA-19 | `c.allah_ysalmak`: arVocalized يِسْلَمَك vs heTranslit יְסַלְמַכּ; is it ysallmak (يسلّمك)? | `items.yaml` | Keep |
 | CA-22 | u08 checkpoint questions: is كيف كريم؟ natural, or كيفو كريم؟ / شو أخبار كريم؟ | u08 `unit.yaml` checkpoint | Rewrite the scene from taught lines if needed |
-| CA-31 | "يسار is never said" (u05 tip): ع اليسار is heard in cities too? And ع اليمين / ع الشمال as the taught pair. | u05 l3 tip, `w.shmaal` | Soften the tip's "never" |
+| CA-31 | "يسار is never said" (u05 tip): ع اليسار is heard in cities too? And ع اليمين / ع الشمال as the taught pair. | u05 l3 tip, `w.shmaal` | Tip softened (2026-10-28) |
 | CA-34 | Feminine professions: elided (מְהַנְדְסֶה) or not (טַאלִבֶה, מְעַלֵּמֶה)? | `items.u02.yaml` | Keep |
 | CB-14 | سلامتك: סַלַאמְתַכּ (two earlier answers) or סַלַאמִתַכּ (the course)? | `c.salamtak`, u16 l3/l5/l6 | Keep |
 | CB-22 | امبارح labelled "מצרית" on `w.mbareh`: everyday Palestinian too? | `items.u11.yaml` | Keep the label until checked |
-| CB-26 | وظيفة glossed only "שיעורי בית"; is أنا كمان عندي وظيفة natural after "do you work?" | u12 catch-up (`w.wazeefe`, l7) | Add the Hebrew gloss "משרה" |
+| CB-26 | وظيفة glossed only "שיעורי בית"; is أنا كمان عندي وظيفة natural after "do you work?" | u12 catch-up (`w.wazeefe`, l7) | Gloss "משרה" added (2026-10-28) |
 | CB-28 | u12.l10 dialogue: "I only watch" then "I always lose"; is بس أنا ما بعرف ألعب كورة natural? | u12 l10 | Rewrite from taught lines |
 | Dialogues | Lines that do not follow each other: u15.l5 phone call (CB-02), u12.l5 job question (CB-08), u16.l5 ending (CB-17), u17.l5 (CC-1704), u18.l5 (CC-1805), u19.l5 (CC-1902), u21.l5 (CC-2104), u17.l6 story ending (CC-1705). | those lessons | Rewrite from taught lines; a native read-through of turn-taking later |
 | CC-1706 | كلت hear-also: כִּלְת or כַּלְת? | `items.u17.yaml` | Keep |
-| CC-1905 | لسّا: gloss only "עוד לא"? hear-also لسه as לִסֶּה? | `items.u19.yaml` | Add the gloss "עדיין" |
+| CC-1905 | لسّا: gloss only "עוד לא"? hear-also لسه as לִסֶּה? | `items.u19.yaml` | Gloss "עדיין" added (2026-10-28) |
 | CC-2004 | ناوي أسبح على البحر: natural, or بالبحر? | u20 l5 | Keep; accept the variant if attested |
-| CC-2103 | Answer to شو لونها؟: also زرقا. / السيّارة زرقا.? | u21 l3 | Accept them |
-| CC-2201 | fill_gap: الناس كانت is a correct agreement too? | u22 l4 | Swap the distractor for كنت |
+| CC-2103 | Answer to شو لونها؟: also زرقا. / السيّارة زرقا.? | u21 l3 | Accepting them adds `expected` lines, so new clips: with the dialogue rewrites |
+| CC-2201 | fill_gap: الناس كانت is a correct agreement too? | u22 l4 | With the dialogue rewrites (an option change can add a clip) |
 | CC-2203 | كنت جوعانة كتير while still waiting to eat: صرت / أنا جوعانة? | u22 l6 | Keep |
-| CC-2301 | Missing correct answers: مش مسموح أدخل هلّق, مسموح آكل هون, ممنوع تدخّن هون and their word orders. | u23 l3, l4 | Accept them |
+| CC-2301 | Missing correct answers: مش مسموح أدخل هلّق, مسموح آكل هون, ممنوع تدخّن هون and their word orders. | u23 l3, l4 | ممكن آكل هون؟ accepted in u23.l4 (2026-10-28, taught words); the rest wait |
 | CC-2401 | شو عملت جودي؟ transliterated "I/you did" (עְמִלְת); she did is עִמְלַת. The clip probably says ʕmilt too. | u24 l6 | Fix heTranslit; new take for Ben |
 | CC-2402 | Closing answer about Judy in the first person: جودي راحت … وبعدين أكلت (she ate, אַכְלַת)? | u24 l6 | Change the prompt to "what did Judy tell?" |
 | CC-2406 | عشان: עַשַּׁאן or עַשַאן? | `items.u24.yaml` | Keep |
@@ -108,7 +108,7 @@ From [docs/audit/2026-10-25-full-scan](audit/2026-10-25-full-scan/README.md) (§
 | CD-27 | اتجوّز (Cairene-looking) or تجوّز? | `c.itjawwaz`, u27, u28 | Keep |
 | CX-02 | Arabic for the missing core verb forms: ما بفهم, بشوفك بكرا, شو بتعمل؟ بعمل…, بياكل, بنام بكّير, باجي بكرا. | new catch-up lessons | Listed as catch-up words (PR 212); written as draft (ADR 0024 §4) |
 | SRC-05 | الظهر as אִטּ'ֻהְר (iẓ-ẓuhr) or iḍ-ḍuhr? Also لحظة, نظّارات. | `w.elduhr`, u11, u16 tips | Keep |
-| SRC-08 | Lexical doubts: دان for "ear" (the level list says دينة and maps it to `w.udn`), هناك vs هونيك, مضطرّ vs مجبور, معلش vs معليش, شوب glossed "חם" (a noun), -طعش teens vs -تاشر, جوّال (K12), العيد الكبير for two different feasts. | `w.udn`, `w.hunak`, `w.mudtarr`, `c.ma3lesh`, `w.shob`, teens, `c.3eed_elfis7` | Fix glosses only (شوب); keep forms |
+| SRC-08 | Lexical doubts: دان for "ear" (the level list now names دان, what `w.udn` teaches), هناك vs هونيك, مضطرّ vs مجبور, معلش vs معليش, شوب glossed "חם" (a noun), -طعش teens vs -تاشر, جوّال (K12), العيد الكبير for two different feasts. | `w.udn`, `w.hunak`, `w.mudtarr`, `c.ma3lesh`, `w.shob`, teens, `c.3eed_elfis7` | Fix glosses only (شوب); keep forms |
 
 ## 6. Open questions in the unit specs
 
