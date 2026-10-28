@@ -31,14 +31,6 @@ exercises:
   item: f.kunt_X
 - kind: intro_card
   item: c.kunt
-- kind: intro_card
-  item: c.kunti
-- kind: intro_card
-  item: c.kaan
-- kind: intro_card
-  item: c.kaanat
-- kind: intro_card
-  item: c.ween_kunt
 - kind: grammar_tip
   remedyFor:
     items:
@@ -76,16 +68,12 @@ exercises:
   - אתמול הייתי בבית
   - מחר אהיה בבית
   answer: 2
-- kind: listen_select
-  prompt: &a3
-    ar: سميرة كانت في عكّا.
-    heTranslit: סַמִירַה כַּאנַת פִי עַכַּא.
-  options:
-  - סמירה בעכו עכשיו
-  - סמירה הייתה בעכו
-  - סמירה הייתה בחיפה
-  - כרים היה בעכו
-  answer: 1
+- kind: intro_card
+  item: c.kunti
+- kind: intro_card
+  item: c.kaan
+- kind: intro_card
+  item: c.kaanat
 - kind: listen_select
   prompt:
     ar: وين كان كريم؟
@@ -96,6 +84,18 @@ exercises:
   - כרים היה כאן
   - איפה היה כרים?
   answer: 3
+- kind: listen_select
+  prompt: &a3
+    ar: سميرة كانت في عكّا.
+    heTranslit: סַמִירַה כַּאנַת פִי עַכַּא.
+  options:
+  - סמירה בעכו עכשיו
+  - סמירה הייתה בעכו
+  - סמירה הייתה בחיפה
+  - כרים היה בעכו
+  answer: 1
+- kind: intro_card
+  item: c.ween_kunt
 - kind: match_pairs
   pairs:
   - ar:

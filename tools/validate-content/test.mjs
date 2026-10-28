@@ -322,13 +322,13 @@ check(
 );
 
 const badHe = mutated((edit) => edit(L1, (d) => {
-  d.exercises.find((e) => e.kind === 'read_select').prompt = { ar: 'مرحبا', heTranslit: 'בננה' };
+  d.exercises.find((e) => e.kind === 'read_select').prompt = { ar: 'مرحبا', heTranslit: 'בּננה' };
 }));
 check('heTranslit mismatch is a warning (not error)', badHe.code === 0 && hasWarn(badHe, /heTranslit mismatch/) &&
   !(badHe.json.errors || []).some((e) => /heTranslit mismatch/.test(e.message)));
 const overrideOk = mutated((edit) => edit(L1, (d) => {
   d.exercises.find((e) => e.kind === 'read_select').prompt = {
-    ar: 'أهلين', heTranslit: 'בננה', translitOverride: true,
+    ar: 'أهلين', heTranslit: 'בּננה', translitOverride: true,
   };
 }));
 check(
@@ -442,11 +442,11 @@ const heSingle = withItem(heItem({ heExamples: ['אני כאן'] }, { ar: 'أن�
 check('heExamples on an item whose Arabic has no " · " is an error', heSingle.code === 1 && heErr(heSingle).some((e) => /no " · "/.test(e.message)), JSON.stringify(heErr(heSingle)));
 const heSingleNoWarn = withItem(heItem({}, { ar: 'أنا هون', heTranslit: 'אַנַא הוֹן' }));
 check('a single-phrase item needs no heExamples (no warning)', heWarn(heSingleNoWarn).length === 0);
-const genderM = { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב' };
-const genderF3 = { ar: 'أنا تعبانة · أنا مبسوطة · أنا زعلانة', heTranslit: 'א · ב · ג' };
-const heGender = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: genderF3 } }));
+const genderM = { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ' };
+const genderF3 = { ar: 'أنا تعبانة · أنا مبسوطة · أنا زعلانة', heTranslit: 'א · בּ · ג' };
+const heGender = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ', byGender: { m: genderM, f: genderF3 } }));
 check('every byGender variant must have the same example count as heExamples', heGender.code === 1 && heErr(heGender).some((e) => /byGender\.f/.test(e.message)), JSON.stringify(heErr(heGender)));
-const heGenderOk = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: { ar: 'أنا تعبانة · أنا مبسوطة', heTranslit: 'א · ב' } } }));
+const heGenderOk = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ', byGender: { m: genderM, f: { ar: 'أنا تعبانة · أنا مبسوطة', heTranslit: 'א · בּ' } } }));
 check('one heExamples list serves both byGender variants of equal length', heGenderOk.code === 0 && heErr(heGenderOk).length === 0 && heWarn(heGenderOk).length === 0, JSON.stringify(heErr(heGenderOk)));
 
 console.log('ADR 0014: the story exercise and the story lesson');
@@ -938,6 +938,12 @@ check('an unknown lexicon item is an error', hasErr(levelVocab([{ level: 'A1', a
 check('items and plan together are an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'], plan: 'u33', late: true }]), /exactly one of items/));
 check('an unknown level is an error', hasErr(levelVocab([{ level: 'B7', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }]), /level "B7" is not one of/));
 check('the same word twice is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }, { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }]), /listed twice/));
+const lvTier = (importance) => mutated((edit, tmp) => {
+  edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.salam').importance = importance; });
+  fs.mkdirSync(path.join(tmp, 'reference'));
+  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words: [{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }] });
+});
+check('an A1 word whose item is tier 4-5 is a warning (CX-01)', hasWarn(lvTier(5), /A1 word, but w\.salam has importance 5/) && !hasWarn(lvTier(2), /A1 word, but/));
 const lvCatchUp = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01' }]);
 check('a word waiting for a catch-up lesson in an existing unit passes (ADR 0023)', lvErrors(lvCatchUp).length === 0, JSON.stringify(lvErrors(lvCatchUp)));
 check('catch-up words are counted in one warning', lvCatchUp.json.warnings.some((w) => /1 of 1 A1 words wait for a catch-up lesson/.test(w.message)));
@@ -1052,6 +1058,30 @@ check('TCP-07: the gap is checked in every gender form', hasErr(gapGender, /past
 const gapTr = fillGap((e) => { e.sentence.heTranslit = 'מַרְחַבַּא'; });
 check('TCP-07: Arabic and transliteration word counts that differ warn', hasWarn(gapTr, /2 Arabic words but 1 in heTranslit/) && !hasErr(gapTr, /heTranslit/));
 check('TCP-07: the valid fixture fill_gaps pass', !hasErr(v, /gapIndex/));
+
+check('a heTranslit with ב for ب without dagesh is an error (CA-01)', hasErr(mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'fill_gap').sentence.heTranslit = 'מַרְחַבַא קיפַק';
+})), /ב without dagesh/));
+
+const arOutside = (text) => mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'fill_gap').explainHe = text; }));
+check('Arabic outside {ar:} in Hebrew copy is a warning (QA-07)', hasWarn(arOutside('אומרים مرحبا'), /outside \{ar:/) && arOutside('אומרים مرحبا').code === 0);
+check('...and Arabic inside {ar:} is not', !hasWarn(arOutside('אומרים {ar:مرحبا}'), /outside \{ar:/));
+
+const msaNote = (m) => mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].msaContrast = m; }));
+check('an msaContrast note with authoring words or Latin is a warning (CB-03)', hasWarn(msaNote({ ar: 'أهلاً', note: 'בבלוק-ליסט' }), /authoring words or Latin/) && hasWarn(msaNote({ ar: 'أهلاً', note: 'בדיבור marhaba' }), /authoring words or Latin/));
+check('...a learner sentence with {ar:} passes', !hasWarn(msaNote({ ar: 'تحية', note: 'כך כותבים בספרים; בדיבור {ar:مرحبا}' }), /authoring words|spelled like/));
+check('an msaContrast spelled like the spoken word is a warning (CB-03)', hasWarn(msaNote({ ar: 'مرحبا', note: 'אותו דבר' }), /spelled like the spoken word/));
+
+const introRun = (n) => mutated((edit) => edit(L1, (d) => {
+  const intros = d.exercises.filter((e) => e.kind === 'intro_card');
+  d.exercises = [...Array(n).fill(intros[0]), ...d.exercises.filter((e) => e.kind !== 'intro_card'), ...intros];
+}));
+check('more than 3 intro cards in a row is a warning (PED-02)', hasWarn(introRun(4), /More than 3 intro cards in a row/));
+check('...3 in a row is not', !hasWarn(mutated((edit) => edit(L1, (d) => {
+  const intros = d.exercises.filter((e) => e.kind === 'intro_card');
+  const others = d.exercises.filter((e) => e.kind !== 'intro_card');
+  d.exercises = intros.flatMap((c, i) => (i % 3 === 2 ? [c, ...others.splice(0, 1)] : [c])).concat(others);
+})), /More than 3 intro cards in a row/));
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

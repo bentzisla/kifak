@@ -29,15 +29,6 @@ exercises:
 - kind: intro_card
   item: c.raah
   explainHe: '{ar:راح} פירושה "הוא הלך". יש בה הברה ארוכה, ולכן היא שונה מהסמן {ar:رح}.'
-- kind: intro_card
-  item: c.raahet
-- kind: intro_card
-  item: c.ruhti
-  explainHe: '{ar:رحتي} פירושה "את הלכת", ופונים בה לאישה. היא לא "הלכתי".'
-- kind: intro_card
-  item: c.ruhna
-- kind: intro_card
-  item: c.raahu
 - kind: tip_card
   titleHe: איך אומרים "הלכתי"
   bodyHe: |-
@@ -52,6 +43,18 @@ exercises:
     heTranslit: ג'וּדִי רַאחַת עַלַא חֵיפַא.
   - ar: إحنا رحنا على حيفا.
     heTranslit: אִחְנַא רֻחְנַא עַלַא חֵיפַא.
+- kind: speak
+  promptHe: "{שאל|שאלי} גבר: לאן הלכת?"
+  target:
+    ar: وين رحت؟
+    heTranslit: וֵין רֻחְת?
+- kind: intro_card
+  item: c.raahet
+- kind: intro_card
+  item: c.ruhti
+  explainHe: '{ar:رحتي} פירושה "את הלכת", ופונים בה לאישה. היא לא "הלכתי".'
+- kind: intro_card
+  item: c.ruhna
 - kind: listen_select
   prompt: c.raahet
   options:
@@ -60,6 +63,19 @@ exercises:
   - אני הלכתי
   - הלכנו
   answer: 1
+- kind: what_would_you_say
+  situationHe: "שואלים אותך לאן הלכת, והלכת הביתה. מה {תגיד|תגידי}?"
+  options:
+  - ar: رحت على البيت
+    heTranslit: רֻחְת עַלַא אִלְבֵּית
+  - ar: راح على البيت
+    heTranslit: רַאח עַלַא אִלְבֵּית
+  - ar: رحتي على البيت
+    heTranslit: רֻחְתִי עַלַא אִלְבֵּית
+  - ar: وين رحت؟
+    heTranslit: וֵין רֻחְת?
+  answer: 0
+  explainHe: כשמדברים על עצמי אומרים {ar:رحت}. {ar:راح} פירושה "הוא הלך", ו-{ar:رحتي} פירושה "את הלכת".
 - kind: listen_select
   prompt: c.ruhna
   options:
@@ -68,6 +84,8 @@ exercises:
   - הלכנו
   - הלכת לאישה
   answer: 2
+- kind: intro_card
+  item: c.raahu
 - kind: match_pairs
   pairs:
   - ar:
@@ -120,21 +138,3 @@ exercises:
   - رحنا
   - حيفا
   - عكّا
-- kind: speak
-  promptHe: "{שאל|שאלי} גבר: לאן הלכת?"
-  target:
-    ar: وين رحت؟
-    heTranslit: וֵין רֻחְת?
-- kind: what_would_you_say
-  situationHe: "שואלים אותך לאן הלכת, והלכת הביתה. מה {תגיד|תגידי}?"
-  options:
-  - ar: رحت على البيت
-    heTranslit: רֻחְת עַלַא אִלְבֵּית
-  - ar: راح على البيت
-    heTranslit: רַאח עַלַא אִלְבֵּית
-  - ar: رحتي على البيت
-    heTranslit: רֻחְתִי עַלַא אִלְבֵּית
-  - ar: وين رحت؟
-    heTranslit: וֵין רֻחְת?
-  answer: 0
-  explainHe: כשמדברים על עצמי אומרים {ar:رحت}. {ar:راح} פירושה "הוא הלך", ו-{ar:رحتي} פירושה "את הלכת".

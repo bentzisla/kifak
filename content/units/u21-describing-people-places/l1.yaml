@@ -24,14 +24,6 @@ exercises:
   item: w.taweel
 - kind: intro_card
   item: w.qaseer
-- kind: intro_card
-  item: w.jdeed
-- kind: intro_card
-  item: w.adeem
-- kind: intro_card
-  item: w.sha3r
-- kind: intro_card
-  item: c.shu_shaklo
 - kind: tip_card
   titleHe: מתארים בלי להיות
   bodyHe: |-
@@ -57,16 +49,6 @@ exercises:
   answer: 0
 - kind: listen_select
   prompt:
-    ar: السيّارة قديمة.
-    heTranslit: אִסַּיַּארַה אַדִימֶה.
-  options:
-  - המכונית חדשה
-  - המכונית ישנה
-  - הבית ישן
-  - המכונית גדולה
-  answer: 1
-- kind: listen_select
-  prompt:
     ar: شعرو قصير.
     heTranslit: שַעְרוֹ אַצִיר.
   options:
@@ -75,6 +57,12 @@ exercises:
   - השיער שלו ארוך
   - השיער שלו קצר
   answer: 3
+- kind: intro_card
+  item: w.jdeed
+- kind: intro_card
+  item: w.adeem
+- kind: intro_card
+  item: w.sha3r
 - kind: match_pairs
   pairs:
   - ar:
@@ -97,6 +85,23 @@ exercises:
       ar: شعر
       heTranslit: שַעְר
     he: שיער
+- kind: intro_card
+  item: c.shu_shaklo
+- kind: speak
+  promptHe: "{שאל|שאלי} בקול (על גבר): איך הוא נראה?"
+  target:
+    ar: شو شكلو؟
+    heTranslit: שוּ שַכְּלוֹ?
+- kind: listen_select
+  prompt:
+    ar: السيّارة قديمة.
+    heTranslit: אִסַּיַּארַה אַדִימֶה.
+  options:
+  - המכונית חדשה
+  - המכונית ישנה
+  - הבית ישן
+  - המכונית גדולה
+  answer: 1
 - kind: translate_select
   promptHe: השיער שלה ארוך
   options:
@@ -127,11 +132,6 @@ exercises:
   distractors:
   - كبير
   - زغير
-- kind: speak
-  promptHe: "{שאל|שאלי} בקול (על גבר): איך הוא נראה?"
-  target:
-    ar: شو شكلو؟
-    heTranslit: שוּ שַכְּלוֹ?
 - kind: what_would_you_say
   situationHe: מספרים שהמכונית ישנה.
   options:

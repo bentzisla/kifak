@@ -12,7 +12,7 @@ items:
     pos: pron
     msaContrast:
       ar: هذا
-      note: "{ar:هذا} ספרותי; בדיבור: هاد"
+      note: "{ar:هذا} ספרותי; בדיבור: {ar:هاد}"
     audio: []
     introducedIn: u07.l1
     tags:
@@ -29,7 +29,7 @@ items:
     pos: pron
     msaContrast:
       ar: هذه
-      note: "{ar:هذه} ספרותי; בדיבור: هاي"
+      note: "{ar:هذه} ספרותי; בדיבור: {ar:هاي}"
     audio: []
     introducedIn: u07.l1
     tags:
@@ -68,7 +68,7 @@ items:
     reviewStatus: draft
   - id: w.ukhti
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: أختي
       heTranslit: אֻח'ְתִי
@@ -82,10 +82,10 @@ items:
     reviewStatus: draft
   - id: w.abuuy
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: أبوي
-      heTranslit: אַבוּי
+      heTranslit: אַבּוּי
     he:
       - אבי
       - אבא שלי
@@ -104,7 +104,7 @@ items:
     reviewStatus: draft
   - id: w.immi
     kind: word
-    importance: 5
+    importance: 1
     text:
       ar: إمّي
       heTranslit: אִמִּי
@@ -155,7 +155,7 @@ items:
     reviewStatus: draft
   - id: w.isma
     kind: word
-    importance: 2
+    importance: 3
     text:
       ar: اسمها
       heTranslit: אִסְמְהַא
@@ -169,7 +169,7 @@ items:
     reviewStatus: draft
   - id: w.walad
     kind: word
-    importance: 3
+    importance: 2
     text:
       ar: ولد
       heTranslit: וַלַד
@@ -184,7 +184,7 @@ items:
     reviewStatus: draft
   - id: w.bint
     kind: word
-    importance: 5
+    importance: 2
     text:
       ar: بنت
       heTranslit: בִּנְת
@@ -199,7 +199,7 @@ items:
     reviewStatus: draft
   - id: w.eele
     kind: word
-    importance: 5
+    importance: 2
     text:
       ar: عيلة
       heTranslit: עֵילֶה
@@ -208,7 +208,7 @@ items:
     pos: noun
     msaContrast:
       ar: عائلة / أسرة
-      note: "{ar:عائلة} נשמע כמו כתבה; בדיבור: عيلة"
+      note: "{ar:عائلة} נשמע כמו כתבה; בדיבור: {ar:عيلة}"
     audio: []
     introducedIn: u07.l2
     tags:
@@ -216,7 +216,7 @@ items:
     reviewStatus: draft
   - id: w.wlad
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: ولاد
       heTranslit: וְלַאד
@@ -225,7 +225,7 @@ items:
     pos: noun
     msaContrast:
       ar: أولاد / أبناء
-      note: "{ar:أبناء} ספרותי; בדיבור: ولاد"
+      note: "{ar:أبناء} ספרותי; בדיבור: {ar:ولاد}"
     audio: []
     introducedIn: u07.l3
     tags:
@@ -257,7 +257,7 @@ items:
     reviewStatus: draft
   - id: w.ibni
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: ابني
       heTranslit: אִבְּנִי
@@ -271,7 +271,7 @@ items:
     reviewStatus: draft
   - id: w.jiddi
     kind: word
-    importance: 3
+    importance: 2
     text:
       ar: جدّي
       heTranslit: ג'ִדִּי
@@ -290,7 +290,7 @@ items:
     reviewStatus: draft
   - id: w.sitti
     kind: word
-    importance: 4
+    importance: 3
     text:
       ar: ستّي
       heTranslit: סִתִּי
@@ -309,7 +309,7 @@ items:
     reviewStatus: draft
   - id: c.mashallah
     kind: chunk
-    importance: 3
+    importance: 2
     text:
       ar: ما شاء الله
       heTranslit: מַאשַאלְלַה
@@ -324,7 +324,7 @@ items:
     reviewStatus: draft
   - id: g.poss_suffix
     kind: grammar
-    importance: 5
+    importance: 3
     text:
       ar: ـي · ـك / ـكِ · ـو · ـها
       heTranslit: ـִי · ـַכּ / ـִכּ · ـוֹ · ـְהַא
@@ -342,7 +342,7 @@ items:
     reviewStatus: draft
   - id: w.axuuk
     kind: word
-    importance: 4
+    importance: 3
     text:
       ar: أخوك / أخوكِ
       heTranslit: אַח'וּכּ / אַח'וּכִּי
@@ -363,7 +363,7 @@ items:
     reviewStatus: draft
   - id: w.axuuh
     kind: word
-    importance: 5
+    importance: 4
     text:
       ar: أخوه
       heTranslit: אַח'וּה
@@ -377,7 +377,7 @@ items:
     reviewStatus: draft
   - id: w.axuuha
     kind: word
-    importance: 5
+    importance: 4
     text:
       ar: أخوها
       heTranslit: אַח'וּהַא
@@ -391,7 +391,7 @@ items:
     reviewStatus: draft
   - id: w.mitjawwiz
     kind: word
-    importance: 5
+    importance: 3
     text:
       ar: متجوّز / متجوّزة
       heTranslit: מִתְג'ַוֵּז / מִתְג'ַוְּזֶה
@@ -412,10 +412,10 @@ items:
     reviewStatus: draft
   - id: w.kbeer
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: كبير / كبيرة
-      heTranslit: כְּבִיר / כְּבִירֶה
+      heTranslit: כְּבִּיר / כְּבִּירֶה
     he:
       - גדול / גדולה
       - מבוגר / מבוגרת
@@ -427,7 +427,7 @@ items:
     reviewStatus: draft
   - id: w.zghir
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: زغير / زغيرة
       heTranslit: זְע'ִיר / זְע'ִירֶה
@@ -436,7 +436,7 @@ items:
     pos: adj
     msaContrast:
       ar: صغير
-      note: "{ar:صغير} ספרותי; בדיבור: زغير"
+      note: "{ar:صغير} ספרותי; בדיבור: {ar:زغير}"
     audio: []
     introducedIn: u07.l5
     tags:
@@ -446,7 +446,7 @@ items:
   # TODO(native): هدوك (the teacher's form, 2026-10-23) is taught for "those"; هدوليك / هدولاك are accepted. Confirm هدوك as the default.
   - id: w.hadol
     kind: word
-    importance: 1
+    importance: 2
     text:
       ar: هدول
       heTranslit: הַדוֹל
@@ -456,7 +456,7 @@ items:
     pos: pron
     msaContrast:
       ar: هؤلاء
-      note: "{ar:هؤلاء} ספרותי; בדיבור: هدول"
+      note: "{ar:هؤلاء} ספרותי; בדיבור: {ar:هدول}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -464,7 +464,7 @@ items:
     reviewStatus: draft
   - id: w.hadak
     kind: word
-    importance: 2
+    importance: 3
     text:
       ar: هداك
       heTranslit: הַדַאכּ
@@ -473,7 +473,7 @@ items:
     pos: pron
     msaContrast:
       ar: ذلك
-      note: "{ar:ذلك} ספרותי; בדיבור: هداك"
+      note: "{ar:ذلك} ספרותי; בדיבור: {ar:هداك}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -481,7 +481,7 @@ items:
     reviewStatus: draft
   - id: w.hadeek
     kind: word
-    importance: 2
+    importance: 3
     text:
       ar: هديك
       heTranslit: הַדִיכּ
@@ -490,7 +490,7 @@ items:
     pos: pron
     msaContrast:
       ar: تلك
-      note: "{ar:تلك} ספרותי; בדיבור: هديك"
+      note: "{ar:تلك} ספרותי; בדיבור: {ar:هديك}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -515,7 +515,7 @@ items:
         region: בהרבה מקומות, "ההם"
     msaContrast:
       ar: أولئك
-      note: "{ar:أولئك} ספרותי; בדיבור: هدوك"
+      note: "{ar:أولئك} ספרותי; בדיבור: {ar:هدوك}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -532,7 +532,7 @@ items:
     pos: noun
     msaContrast:
       ar: رجل
-      note: "{ar:رجل} ספרותי; בדיבור: زلمة"
+      note: "{ar:رجل} ספרותי; בדיבור: {ar:زلمة}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -540,7 +540,7 @@ items:
     reviewStatus: draft
   - id: w.mara
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: مرة
       heTranslit: מַרַה
@@ -549,7 +549,7 @@ items:
     pos: noun
     msaContrast:
       ar: امرأة
-      note: "{ar:امرأة} ספרותי; בדיבור: مرة"
+      note: "{ar:امرأة} ספרותי; בדיבור: {ar:مرة}"
     audio: []
     introducedIn: u07.l6
     tags:
@@ -582,7 +582,7 @@ items:
     pos: noun
     msaContrast:
       ar: زوجي
-      note: "{ar:زوجي} ספרותי; בדיבור: جوزي"
+      note: "{ar:زوجي} ספרותי; בדיבור: {ar:جوزي}"
     audio: []
     introducedIn: u07.l7
     tags:
@@ -599,7 +599,7 @@ items:
     pos: noun
     msaContrast:
       ar: زوجتي
-      note: "{ar:زوجتي} ספרותי; בדיבור: مرتي"
+      note: "{ar:زوجتي} ספרותי; בדיבור: {ar:مرتي}"
     audio: []
     introducedIn: u07.l7
     tags:
@@ -617,7 +617,7 @@ items:
     pos: noun
     msaContrast:
       ar: صديقي
-      note: "{ar:صديقي} נשמע רשמי; בדיבור: صاحبي"
+      note: "{ar:صديقي} נשמע רשמי; בדיבור: {ar:صاحبي}"
     audio: []
     introducedIn: u07.l7
     tags:
@@ -639,7 +639,7 @@ items:
     reviewStatus: draft
   - id: w.hafeed
     kind: word
-    importance: 4
+    importance: 3
     text:
       ar: حفيد
       heTranslit: חַפִיד
@@ -654,7 +654,7 @@ items:
   # TODO(native): the teacher writes أدّيش عمرك؟; the course spells قدّيش (w.addesh). عمري عشرين without سنة: natural?
   - id: c.addesh_3umrak
     kind: chunk
-    importance: 2
+    importance: 3
     text:
       ar: قدّيش عمرَك؟ / قدّيش عمرِك؟
       heTranslit: אַדֵּיש עֻמְרַכּ? / אַדֵּיש עֻמְרִכּ?
@@ -670,7 +670,7 @@ items:
     pos: phrase
     msaContrast:
       ar: كم عمرك؟
-      note: "{ar:كم عمرك} בכתב; בדיבור: قدّيش عمرك؟"
+      note: "{ar:كم عمرك} בכתב; בדיבור: {ar:قدّيش عمرك؟}"
     audio: []
     introducedIn: u07.l7
     tags:
@@ -678,7 +678,7 @@ items:
     reviewStatus: draft
   - id: f.3umri_X
     kind: frame
-    importance: 2
+    importance: 3
     text:
       ar: عمري ___
       heTranslit: עֻמְרִי ___
@@ -692,7 +692,7 @@ items:
   # Catch-up lesson u07.l8 (ADR 0023): uncles and aunts, paternal (عمّ) and maternal (خال).
   - id: w.3ammi
     kind: word
-    importance: 2
+    importance: 3
     text:
       ar: عمّي
       heTranslit: עַמִּי
@@ -710,7 +710,7 @@ items:
     reviewStatus: draft
   - id: w.khali
     kind: word
-    importance: 2
+    importance: 3
     text:
       ar: خالي
       heTranslit: ח'ַאלִי
@@ -724,7 +724,7 @@ items:
     reviewStatus: draft
   - id: w.3ammti
     kind: word
-    importance: 3
+    importance: 4
     text:
       ar: عمّتي
       heTranslit: עַמַּתִי
@@ -738,7 +738,7 @@ items:
     reviewStatus: draft
   - id: w.khalti
     kind: word
-    importance: 3
+    importance: 4
     text:
       ar: خالتي
       heTranslit: ח'ַאלְתִי

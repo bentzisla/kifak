@@ -1,4 +1,9 @@
-import { Cloud, Smartphone, Trash, Users, type LucideIcon } from 'lucide-react-native';
+// One module per icon (audit PERF-03): the package's index pulls in all of its ~1,900 icons.
+import Cloud from 'lucide-react-native/icons/cloud';
+import Smartphone from 'lucide-react-native/icons/smartphone';
+import Trash from 'lucide-react-native/icons/trash';
+import Users from 'lucide-react-native/icons/users';
+import type { LucideIcon } from 'lucide-react-native';
 
 import { useTheme, type Theme } from '@/ui';
 

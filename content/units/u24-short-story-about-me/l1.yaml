@@ -26,14 +26,6 @@ exercises:
   item: c.awwal_shi
 - kind: intro_card
   item: w.balaakheer
-- kind: intro_card
-  item: c.ba3d_shway
-- kind: intro_card
-  item: c.qabl_ma
-- kind: intro_card
-  item: c.ba3d_ma
-- kind: intro_card
-  item: f.qabl_ma_X
 - kind: grammar_tip
 - kind: tip_card
   titleHe: קודם, אחר כך, בסוף
@@ -44,6 +36,15 @@ exercises:
   examples:
   - ar: أوّل شي أكلت، وبعدين رحت، وبالآخر نمت.
     heTranslit: אַוַּל שִי אַכַלְת, וּבַּעְדֵין רֻחְת, וּבִּלְאַאח'ִר נִמְת.
+- kind: tile_build
+  promptHe: קודם כול הלכתי לעבודה
+  answer:
+    ar: أوّل شي، رحت على الشغل.
+    heTranslit: אַוַּל שִי, רֻחְת עַלַא אִשֻּׁע'וֹל.
+  distractors:
+  - رح
+  - ما
+  - بكرا
 - kind: listen_select
   prompt: w.balaakheer
   options:
@@ -52,6 +53,12 @@ exercises:
   - בסוף
   - עוד מעט
   answer: 2
+- kind: intro_card
+  item: c.ba3d_shway
+- kind: intro_card
+  item: c.qabl_ma
+- kind: intro_card
+  item: c.ba3d_ma
 - kind: listen_select
   prompt: c.ba3d_shway
   options:
@@ -60,6 +67,8 @@ exercises:
   - בסוף
   - קודם כול
   answer: 1
+- kind: intro_card
+  item: f.qabl_ma_X
 - kind: match_pairs
   pairs:
   - ar:
@@ -95,15 +104,6 @@ exercises:
     heTranslit: בִּלְאַאח'ִר נִמְת.
   answer: 0
   explainHe: אחרי {ar:قبل ما} בא פועל בצורת בקשה, כמו {ar:أروح}.
-- kind: tile_build
-  promptHe: קודם כול הלכתי לעבודה
-  answer:
-    ar: أوّل شي، رحت على الشغل.
-    heTranslit: אַוַּל שִי, רֻחְת עַלַא אִשֻּׁע'וֹל.
-  distractors:
-  - رح
-  - ما
-  - بكرا
 - kind: tile_build
   promptHe: אחרי שעבדתי הלכתי לים
   answer:

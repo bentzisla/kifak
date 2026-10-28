@@ -2,9 +2,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CourseBundle } from '@app/content-schema';
+import { parse as parseYaml } from 'yaml';
 import { extractCoreFramePhrases, matchCoreFrames } from './coreFrames';
 import { renderReport, tierCounts } from './report';
-import { EARLY_UNIT_COUNT, draftImportance } from './score';
+import { EARLY_UNIT_COUNT, draftImportance, levelsFromVocab } from './score';
 import { applyImportance } from './write';
 
 /**
@@ -49,8 +50,13 @@ if (existsSync(syllabusPath)) {
   console.warn(`importance: ${syllabusPath} not found; the core-frame term is skipped.`);
 }
 
+const levelVocabPath = join(contentDir, 'reference/level-vocab.yaml');
+let levelOf: Map<string, string> | undefined;
+if (existsSync(levelVocabPath)) levelOf = levelsFromVocab(parseYaml(readFileSync(levelVocabPath, 'utf8')));
+else console.warn(`importance: ${levelVocabPath} not found; tiers come from course reuse alone.`);
+
 const earlyUnits = bundle.units.slice(0, EARLY_UNIT_COUNT).map((u) => u.id);
-const scores = draftImportance(bundle, { coreFrameIds, earlyUnits });
+const scores = draftImportance(bundle, { coreFrameIds, earlyUnits, levelOf });
 
 mkdirSync(dirname(reportPath), { recursive: true });
 writeFileSync(reportPath, renderReport({ scores, lexicon: bundle.lexicon, coreFrames: coreInfo, earlyUnits }));

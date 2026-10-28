@@ -20,6 +20,10 @@ export const TIER_CUMULATIVE_SHARE = [0.15, 0.35, 0.65, 0.85] as const;
 /** Items introduced in the first N units are everyday basics: never below this tier number. */
 export const EARLY_UNIT_COUNT = 3;
 export const EARLY_UNIT_WORST_TIER = 3;
+/** Grammar notes are explanations, not words to recall: one fixed tier. */
+export const GRAMMAR_TIER = 3;
+/** A word outside the level word lists (`content/reference/level-vocab.yaml`) is never better than this tier. */
+export const UNLISTED_WORD_BEST_TIER = 3;
 
 export interface ItemScore {
   id: string;
@@ -36,7 +40,9 @@ export interface ItemScore {
   rank: number;
   /** Tier from the ranking alone. */
   rankTier: number;
-  /** Final tier (rankTier, capped at 3 for the first units). */
+  /** The best level (A1, A2, ...) of a level-vocab row that lists the item, if any. */
+  level?: string;
+  /** Final tier: from the level word lists first, course reuse second (see `finalTier`). */
   tier: number;
 }
 
@@ -45,6 +51,43 @@ export interface ScoreOptions {
   coreFrameIds?: ReadonlySet<string>;
   /** Units whose items are never below tier 3. Default: the first three units of the course. */
   earlyUnits?: readonly string[];
+  /** Item id -> best level of a `level-vocab.yaml` row that lists it in `items` (audit CX-01: real-world use first). */
+  levelOf?: ReadonlyMap<string, string>;
+}
+
+/** Level order of `level-vocab.yaml`: the lower index wins when an item is listed at several levels. */
+const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B1+', 'B2', 'C1', 'C2'];
+
+/** Item id -> the best level of a `level-vocab.yaml` row that lists it under `items` (rows waiting on plan/catchUp teach nothing yet). */
+export function levelsFromVocab(doc: unknown): Map<string, string> {
+  const out = new Map<string, string>();
+  const words = (doc as { words?: unknown } | null)?.words;
+  if (!Array.isArray(words)) return out;
+  for (const w of words as { level?: unknown; items?: unknown }[]) {
+    if (typeof w?.level !== 'string' || !Array.isArray(w.items)) continue;
+    for (const id of w.items) {
+      if (typeof id !== 'string') continue;
+      const had = out.get(id);
+      if (had === undefined || LEVEL_ORDER.indexOf(w.level) < LEVEL_ORDER.indexOf(had)) out.set(id, w.level);
+    }
+  }
+  return out;
+}
+
+/**
+ * The tier of one item (audit 2026-10-25 CX-01). Course reuse alone made core words rare (إمّي, سنة, ناس at 5) and
+ * Section 4 niche words core (مكيّف at 2), so the level word lists come first and reuse only orders within them:
+ * an A1 word is 1 or 2, an A2 word 2 or 3; a word in no list is never better than 3; grammar is always 3; chunks and
+ * frames keep their reuse tier. Items of the first units are never worse than 3.
+ */
+export function finalTier(rankTier: number, kind: Kind, level: string | undefined, isEarly: boolean): number {
+  let tier: number;
+  if (kind === 'grammar') tier = GRAMMAR_TIER;
+  else if (level === 'A1') tier = rankTier <= 2 ? 1 : 2;
+  else if (level === 'A2') tier = rankTier <= 2 ? 2 : 3;
+  else if (kind === 'word') tier = Math.max(rankTier, UNLISTED_WORD_BEST_TIER);
+  else tier = rankTier;
+  return isEarly ? Math.min(tier, EARLY_UNIT_WORST_TIER) : tier;
 }
 
 // ---- token matching ------------------------------------------------------------------------------
@@ -216,6 +259,7 @@ export function draftImportance(input: ScoreInput, opts: ScoreOptions = {}): Ite
   return scored.map((s, rank) => {
     const rankTier = tierForRank(rank, scored.length);
     const isEarly = early.has(s.introducedIn.split('.')[0] ?? '');
-    return { ...s, rank, rankTier, tier: isEarly ? Math.min(rankTier, EARLY_UNIT_WORST_TIER) : rankTier };
+    const level = opts.levelOf?.get(s.id);
+    return { ...s, rank, rankTier, ...(level ? { level } : {}), tier: finalTier(rankTier, s.kind, level, isEarly) };
   });
 }

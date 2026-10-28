@@ -25,14 +25,6 @@ exercises:
   item: w.shubbak
 - kind: intro_card
   item: w.takht
-- kind: intro_card
-  item: w.khazane
-- kind: intro_card
-  item: w.daftar
-- kind: intro_card
-  item: c.sakker
-- kind: intro_card
-  item: c.iftah
 - kind: tip_card
   titleHe: "{ar:سكّر} היא סגור, לא סוכר"
   bodyHe: |-
@@ -46,24 +38,25 @@ exercises:
     heTranslit: ח'ַזַאנֶה
   - ar: سكّر / سكّري
     heTranslit: סַכֵּר / סַכְּרִי
-- kind: tile_build
-  promptHe: '{אמור|אמרי} לכרים: סגור את הדלת.'
-  answer: &a1
-    ar: سكّر الباب.
-    heTranslit: סַכֵּר אִלְבַּאבּ.
-  distractors:
-  - شباك
-  - دفتر
-  - سكّري
-- kind: tile_build
-  promptHe: '{אמור|אמרי} לסמירה: פתחי את החלון.'
-  answer: &a2
-    ar: افتحي الشباك.
-    heTranslit: אִפְתַּחִי אִשֻּׁבַּאכּ.
-  distractors:
-  - باب
-  - افتح
-  - خزانة
+- kind: speak
+  promptHe: "{שאל|שאלי} בקול: איפה המפתח?"
+  target:
+    ar: وين المفتاح؟
+    heTranslit: וֵין אִלְמִפְתַאח?
+- kind: listen_select
+  prompt: w.shubbak
+  options:
+  - מיטה
+  - דלת
+  - חלון
+  - מפתח
+  answer: 2
+- kind: intro_card
+  item: w.khazane
+- kind: intro_card
+  item: w.daftar
+- kind: intro_card
+  item: c.sakker
 - kind: tile_build
   promptHe: המפתח בארון.
   answer:
@@ -73,6 +66,33 @@ exercises:
   - شباك
   - تخت
   - باب
+- kind: type_translit
+  prompt:
+    ar: دفتر
+    heTranslit: דַפְתַר
+  answers:
+  - דפתר
+  - דַפְתַר
+- kind: tile_build
+  promptHe: '{אמור|אמרי} לכרים: סגור את הדלת.'
+  answer: &a1
+    ar: سكّر الباب.
+    heTranslit: סַכֵּר אִלְבַּאבּ.
+  distractors:
+  - شباك
+  - دفتر
+  - سكّري
+- kind: intro_card
+  item: c.iftah
+- kind: tile_build
+  promptHe: '{אמור|אמרי} לסמירה: פתחי את החלון.'
+  answer: &a2
+    ar: افتحي الشباك.
+    heTranslit: אִפְתַּחִי אִשֻּׁבַּאכּ.
+  distractors:
+  - باب
+  - افتح
+  - خزانة
 - kind: fill_gap
   meaningHe: סגור את הדלת (פונים לגבר)
   explainHe: "פונים לגבר: {ar:سكّر}. לאישה: {ar:سكّري}. כאן זה \"סגור\", ולא סוכר."
@@ -86,33 +106,13 @@ exercises:
   - شباك
   - دفتر
   answer: 0
-- kind: speak
-  promptHe: "{שאל|שאלי} בקול: איפה המפתח?"
-  target:
-    ar: وين المفتاح؟
-    heTranslit: וֵין אִלְמִפְתַאח?
 - kind: say_he_to_ar
   promptHe: איפה המטבח?
   target:
     ar: وين المطبخ؟
     heTranslit: וֵין אִלְמַטְבַּח'?
-- kind: type_translit
-  prompt:
-    ar: دفتر
-    heTranslit: דַפְתַר
-  answers:
-  - דפתר
-  - דַפְתַר
 - kind: say_he_to_ar
   promptHe: זה אחי וזאת אחותי
   target:
     ar: هاد أخوي وهاي أختي
     heTranslit: הַאד אַח'וּי וּהַאי אֻח'ְתִי
-- kind: listen_select
-  prompt: w.shubbak
-  options:
-  - מיטה
-  - דלת
-  - חלון
-  - מפתח
-  answer: 2

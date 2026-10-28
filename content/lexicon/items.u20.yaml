@@ -10,7 +10,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف أذهب / سأذهب
-    note: נשמע כמו ספר; אומרים رح أروح
+    note: נשמע כמו ספר; אומרים {ar:رح أروح}
   hearAlso:
   - ar: راح أروح
     heTranslit: רַאח אַרוּח
@@ -22,7 +22,7 @@ items:
   reviewStatus: draft
 - id: f.rah_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: رح ___
     heTranslit: רַח ___
@@ -36,7 +36,7 @@ items:
   reviewStatus: draft
 - id: c.rah_akol
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: رح آكل
     heTranslit: רַח אַאכוֹל
@@ -50,7 +50,7 @@ items:
   reviewStatus: draft
 - id: c.rah_ashrab
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: رح أشرب
     heTranslit: רַח אַשְרַבּ
@@ -108,7 +108,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ماذا ستفعل
-    note: נשמע כמו ספר; אומרים شو رح تعمل
+    note: נשמע כמו ספר; אומרים {ar:شو رح تعمل}
   hearAlso:
   - ar: شو رح تسوي؟
     heTranslit: שוּ רַח תְסַוִּי?
@@ -158,7 +158,7 @@ items:
   reviewStatus: draft
 - id: c.rah_nrooh
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: رح نروح
     heTranslit: רַח נְרוּח
@@ -172,7 +172,7 @@ items:
   reviewStatus: draft
 - id: g.future_rah
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: رح أروح · رح تروح · رح تروحي · رح يروح · رح نروح · مش رح أروح
     heTranslit: רַח אַרוּח · רַח תְרוּח · רַח תְרוּחִי · רַח יְרוּח · רַח נְרוּח · מִש רַח אַרוּח
@@ -192,7 +192,7 @@ items:
   reviewStatus: draft
 - id: w.seef
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: صيف
     heTranslit: צֵיף
@@ -206,7 +206,7 @@ items:
   reviewStatus: draft
 - id: w.ba7r
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: بحر
     heTranslit: בַּחְר
@@ -220,7 +220,7 @@ items:
   reviewStatus: draft
 - id: w.nawi
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: ناوي / ناوية
     heTranslit: נַאוִי / נַאוְיֶה
@@ -236,7 +236,7 @@ items:
   pos: adj
   msaContrast:
     ar: أنوي
-    note: פועל ספרותי; אומרים ناوي
+    note: פועל ספרותי; אומרים {ar:ناوي}
   audio: []
   introducedIn: u20.l3
   tags:
@@ -328,7 +328,7 @@ items:
   reviewStatus: draft
 - id: c.mish_nawi
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: مش ناوي / مش ناوية
     heTranslit: מִש נַאוִי / מִש נַאוְיֶה
@@ -358,7 +358,7 @@ items:
   pos: phrase
   msaContrast:
     ar: بعد غد
-    note: נשמע כמו ספר; אומרים بعد بكرا
+    note: נשמע כמו ספר; אומרים {ar:بعد بكرا}
   hearAlso:
   - ar: بعد بكرة
     heTranslit: בַּעְד בֻּכְּרַה
@@ -393,7 +393,7 @@ items:
   pos: phrase
   msaContrast:
     ar: الأسبوع القادم
-    note: נשמע כמו חדשות; אומרים الأسبوع الجاي
+    note: נשמע כמו חדשות; אומרים {ar:الأسبوع الجاي}
   audio: []
   introducedIn: u20.l4
   tags:
@@ -443,7 +443,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أعدك
-    note: נשמע כמו נאום; אומרים بوعدك
+    note: נשמע כמו נאום; אומרים {ar:بوعدك}
   audio: []
   introducedIn: u20.l4
   tags:
@@ -461,7 +461,7 @@ items:
   pos: adj
   msaContrast:
     ar: بالتأكيد
-    note: נשמע כמו ספר; אומרים أكيد
+    note: נשמע כמו ספר; אומרים {ar:أكيد}
   audio: []
   introducedIn: u20.l5
   tags:
@@ -469,7 +469,7 @@ items:
   reviewStatus: draft
 - id: c.mish_akeed
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: مش أكيد
     heTranslit: מִש אַכִּיד
@@ -483,7 +483,7 @@ items:
   reviewStatus: draft
 - id: c.yalla_nshoof
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: يلّا نشوف
     heTranslit: יַלַּא נְשׁוּף

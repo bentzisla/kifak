@@ -53,9 +53,9 @@
 - **בשרת**: עד שמוחקים את החשבון. מחיקת חשבון (באפליקציה: פרופיל, חשבון, מחיקת חשבון; או בדף המחיקה באתר) מוחקת מיד את כל הנתונים שלך ממסד הנתונים: פרטים, התקדמות, חברים, הזמנות, דיווחים וצילומי מסך. גיבויים אוטומטיים של מסד הנתונים נמחקים תוך 30 יום לכל היותר **[CHECK: 7 ימים בתוכנית החינמית]**, ויומני השרת תוך כמה ימים.
 - ההרשאה שנתת ל-Google נשארת עד שמבטלים אותה בחשבון Google.
 
-### 6. ילדים **[CHECK]**
+### 6. ילדים
 
-[[גיל מינימום: לא הוחלט. למשל: האפליקציה מיועדת לגיל 13 ומעלה; מתחת לגיל הזה, בלי חשבון.]]
+כיפכ מיועדת לבני 13 ומעלה. מי שמתחת לגיל 13 לא אמור ליצור חשבון. אם נודע לנו שנוצר חשבון של ילד מתחת לגיל 13, נמחק אותו.
 
 ### 7. הזכויות שלך
 
@@ -118,9 +118,9 @@ When you sign in with Google, our server (on Cloudflare) keeps:
 - **On the server**: until you delete your account. Deleting it (in the app: Profile, Account, Delete account; or on the web deletion page) immediately deletes all your data from the database: details, progress, friends, invites, reports and screenshots. Automatic database backups expire within at most 30 days **[CHECK: 7 days on the free plan]**, server logs within a few days.
 - The permission you gave Google stays until you revoke it in your Google account.
 
-### 6. Children **[CHECK]**
+### 6. Children
 
-[[Minimum age: not decided. For example: the app is for ages 13 and up; younger learners use it without an account.]]
+Kifak is for ages 13 and up. Children under 13 should not create an account. If we learn that a child under 13 has created one, we delete it.
 
 ### 7. Your rights
 

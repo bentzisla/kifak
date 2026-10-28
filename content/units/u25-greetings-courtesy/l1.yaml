@@ -23,6 +23,8 @@ exercises:
   item: c.ya3teek_el3afye
 - kind: intro_card
   item: c.allah_y3afeek
+- kind: intro_card
+  item: w.zameel
 - kind: tip_card
   titleHe: "שטח חדש: ברכה עם תשובה קבועה"
   bodyHe: |-
@@ -56,11 +58,11 @@ exercises:
   answer: 0
   explainHe: על {ar:يعطيك العافية} עונים תמיד {ar:الله يعافيك}, ולא "תודה".
 - kind: intro_card
-  item: w.zameel
-- kind: intro_card
   item: w.mudeer
 - kind: intro_card
   item: w.dawaam
+- kind: intro_card
+  item: c.awwal_yom
 - kind: match_pairs
   pairs:
   - ar:
@@ -83,10 +85,6 @@ exercises:
       ar: شغل
       heTranslit: שֻׁע'וֹל
     he: עבודה
-- kind: intro_card
-  item: c.awwal_yom
-- kind: intro_card
-  item: c.bittawfeeq
 - kind: translate_select
   promptHe: היום זה היום הראשון בעבודה החדשה.
   options:
@@ -99,6 +97,8 @@ exercises:
   - ar: اليوم في دوام طويل.
     heTranslit: אִלְיוֹם פִי דַוַאם טַוִיל.
   answer: 0
+- kind: intro_card
+  item: c.bittawfeeq
 - kind: tile_build
   promptHe: בוקר טוב! בהצלחה היום!
   answer:

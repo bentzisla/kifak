@@ -29,14 +29,6 @@ exercises:
   item: f.raayeh_3ala_X
 - kind: intro_card
   item: w.jaay
-- kind: intro_card
-  item: f.jaay_min_X
-- kind: intro_card
-  item: c.ween_raayeh
-- kind: intro_card
-  item: w.3ala
-- kind: intro_card
-  item: g.raayeh_jaay
 - kind: grammar_tip
 - kind: tip_card
   titleHe: "\"הולך\" משתנה לגבר ולאישה"
@@ -65,6 +57,23 @@ exercises:
       f:
         ar: جايّة من الناصرة
         heTranslit: גַ'איֶּה מִן אִנַּאצְרַה
+- kind: intro_card
+  item: f.jaay_min_X
+- kind: intro_card
+  item: c.ween_raayeh
+- kind: intro_card
+  item: w.3ala
+- kind: tile_build
+  promptHe: "{אמור|אמרי} שסמירה הולכת לנצרת."
+  answer:
+    ar: سميرة رايحة على الناصرة.
+    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה.
+  distractors:
+  - باص
+  - جاي
+  - من
+- kind: intro_card
+  item: g.raayeh_jaay
 - kind: tile_build
   promptHe: "{אמור|אמרי} ש{אתה הולך|את הולכת} לחיפה."
   answer:
@@ -90,15 +99,6 @@ exercises:
   distractors:
   - جاي
   - باص
-  - من
-- kind: tile_build
-  promptHe: "{אמור|אמרי} שסמירה הולכת לנצרת."
-  answer:
-    ar: سميرة رايحة على الناصرة.
-    heTranslit: סַמִירַה רַאיְחַה עַלַא אִנַּאצְרַה.
-  distractors:
-  - باص
-  - جاي
   - من
 - kind: tile_build
   promptHe: "{אמור|אמרי} ש{אתה בא|את באה} מחיפה."

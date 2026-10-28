@@ -27,14 +27,6 @@ exercises:
   item: c.ma_ruht
 - kind: intro_card
   item: c.ma_akalt
-- kind: intro_card
-  item: c.ma_shuft
-- kind: intro_card
-  item: c.ma_3milt
-- kind: intro_card
-  item: c.ma_raah
-- kind: intro_card
-  item: c.ma_ija
 - kind: tip_card
   titleHe: לא הלכתי זה {ar:ما رحت}
   bodyHe: |-
@@ -52,6 +44,18 @@ exercises:
     heTranslit: מַא רַאח
   - ar: الباص ما إجا
     heTranslit: אִלְבַּאס מַא אִגַ'א
+- kind: tile_build
+  promptHe: אני לא הלכתי לעבודה
+  answer:
+    ar: أنا ما رحت على الشغل
+    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  alsoAccept:
+  - ar: ما رحت على الشغل
+    heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל
+  distractors:
+  - أكلت
+  - شفت
+  - عملت
 - kind: listen_select
   prompt: c.ma_akalt
   options:
@@ -60,6 +64,23 @@ exercises:
   - לא אכלתי
   - לא עשיתי
   answer: 2
+- kind: intro_card
+  item: c.ma_shuft
+- kind: intro_card
+  item: c.ma_3milt
+- kind: intro_card
+  item: c.ma_raah
+- kind: tile_build
+  promptHe: סמירה לא הלכה הביתה
+  answer:
+    ar: سميرة ما راحت على البيت
+    heTranslit: סַמִירַה מַא רַאחַת עַלַא אִלְבֵּית
+  distractors:
+  - راح
+  - أكلت
+  - شفت
+- kind: intro_card
+  item: c.ma_ija
 - kind: listen_select
   prompt: &a2
     ar: ما إجا
@@ -98,27 +119,6 @@ exercises:
   - *a2
   answer: 1
   explainHe: '{ar:ما راح} פירושו "הוא לא הלך", ו-{ar:ما رحت} פירושו "אני לא הלכתי".'
-- kind: tile_build
-  promptHe: אני לא הלכתי לעבודה
-  answer:
-    ar: أنا ما رحت على الشغل
-    heTranslit: אַנַא מַא רֻחְת עַלַא אִשֻּׁע'וֹל
-  alsoAccept:
-  - ar: ما رحت على الشغل
-    heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל
-  distractors:
-  - أكلت
-  - شفت
-  - عملت
-- kind: tile_build
-  promptHe: סמירה לא הלכה הביתה
-  answer:
-    ar: سميرة ما راحت على البيت
-    heTranslit: סַמִירַה מַא רַאחַת עַלַא אִלְבֵּית
-  distractors:
-  - راح
-  - أكلت
-  - شفت
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: לא הלכתי."
   target: *a1

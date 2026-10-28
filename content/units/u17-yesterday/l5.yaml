@@ -23,10 +23,6 @@ exercises:
   explainHe: המשמעות היא שחיתי, ולא שיבחתי.
 - kind: intro_card
   item: c.shribt
-- kind: intro_card
-  item: c.smi3t
-- kind: intro_card
-  item: c.3milna
 - kind: tip_card
   titleHe: 'פעלים חדשים בעבר, ו-{ar:سبحت} זה "שחיתי"'
   bodyHe: |-
@@ -40,6 +36,44 @@ exercises:
     heTranslit: שְׁרִבְּת אַהְוֶה
   - ar: سمعت أغاني
     heTranslit: סְמִעְת אַע'ַאנִי
+- kind: listen_select
+  prompt:
+    ar: قبل شوي شربت قهوة
+    heTranslit: אַבְּל שְוַיּ שְׁרִבְּת אַהְוֶה
+  options:
+  - מה עשינו אתמול?
+  - לפני רגע שתיתי קפה
+  - אנחנו אכלנו חומוס
+  - כרים אכל חומוס
+  answer: 1
+- kind: intro_card
+  item: c.smi3t
+- kind: intro_card
+  item: c.3milna
+- kind: what_would_you_say
+  situationHe: "{אתה|את} רוצה לומר שפתחת את הדלת."
+  options:
+  - ar: كريم فتح الباب
+    heTranslit: כַּרִים פַתַח אִלְבַּאבּ
+  - ar: أنا سبحت
+    heTranslit: אַנַא סַבַּחְת
+  - ar: أنا فتحت الباب
+    heTranslit: אַנַא פַתַחְת אִלְבַּאבּ
+  - ar: أنا سمعت أغاني
+    heTranslit: אַנַא סְמִעְת אַע'ַאנִי
+  answer: 2
+- kind: tile_build
+  promptHe: מה עשינו אתמול?
+  answer:
+    ar: شو عملنا مبارح؟
+    heTranslit: שוּ עְמִלְנַא מְבַּארֵח?
+  alsoAccept:
+  - ar: مبارح شو عملنا؟
+    heTranslit: מְבַּארֵח שוּ עְמִלְנַא?
+  distractors:
+  - عملت
+  - أكلنا
+  - رحت
 - kind: dialogue
   lines:
   - speaker: samira
@@ -110,7 +144,7 @@ exercises:
   - speaker: samira
     text:
       ar: أنا درست. كريم كتب برنامج.
-      heTranslit: אַנַא דַרַסְת. כַּרִים כַּתַב בַּרְנַאמַג'.
+      heTranslit: אַנַא דַרַסְת. כַּרִים כַּתַבּ בַּרְנַאמַג'.
   - speaker: user
     text:
       ar: يسلمو! مع السلامة.
@@ -126,28 +160,6 @@ exercises:
   - فتحت
   - سمعت
   - أكلنا
-- kind: tile_build
-  promptHe: מה עשינו אתמול?
-  answer:
-    ar: شو عملنا مبارح؟
-    heTranslit: שוּ עְמִלְנַא מְבַּארֵח?
-  alsoAccept:
-  - ar: مبارح شو عملنا؟
-    heTranslit: מְבַּארֵח שוּ עְמִלְנַא?
-  distractors:
-  - عملت
-  - أكلنا
-  - رحت
-- kind: listen_select
-  prompt:
-    ar: قبل شوي شربت قهوة
-    heTranslit: אַבְּל שְוַיּ שְׁרִבְּת אַהְוֶה
-  options:
-    - מה עשינו אתמול?
-    - לפני רגע שתיתי קפה
-    - אנחנו אכלנו חומוס
-    - כרים אכל חומוס
-  answer: 1
 - kind: say_he_to_ar
   promptHe: אנחנו אכלנו חומוס
   target:
@@ -158,15 +170,3 @@ exercises:
   target:
     ar: كريم أكل حمص
     heTranslit: כַּרִים אַכַל חֻמֻּצ
-- kind: what_would_you_say
-  situationHe: "{אתה|את} רוצה לומר שפתחת את הדלת."
-  options:
-  - ar: كريم فتح الباب
-    heTranslit: כַּרִים פַתַח אִלְבַּאבּ
-  - ar: أنا سبحت
-    heTranslit: אַנַא סַבַּחְת
-  - ar: أنا فتحت الباب
-    heTranslit: אַנַא פַתַחְת אִלְבַּאבּ
-  - ar: أنا سمعت أغاني
-    heTranslit: אַנַא סְמִעְת אַע'ַאנִי
-  answer: 2

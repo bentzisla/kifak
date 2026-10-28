@@ -61,7 +61,7 @@ items:
   reviewStatus: draft
 - id: c.ahlan_wa_sahlan
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: أهلا وسهلا
     arVocalized: أَهْلا وَسَهْلا
@@ -89,7 +89,7 @@ items:
   reviewStatus: draft
 - id: c.ahlan_feek
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: أهلا فيك / فيكِ
     arVocalized: أَهْلا فيكَ / فيكِ
@@ -350,7 +350,7 @@ items:
   reviewStatus: draft
 - id: w.ya
   kind: word
-  importance: 1
+  importance: 3
   text:
     ar: يا
     arVocalized: يا
@@ -378,7 +378,7 @@ items:
 # TODO(native): arVocalized keeps the diphthong (الخَيْر khayr); spoken form is xēr (translit ח'ֵיר). Casual short form صباحو (sabāḥo) not taught - confirm natural.
 - id: c.sabah_elkheer
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: صباح الخير
     arVocalized: صَباح الخَيْر
@@ -405,7 +405,7 @@ items:
   reviewStatus: draft
 - id: c.sabah_ennoor
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: صباح النور
     arVocalized: صَباح النّور
@@ -432,7 +432,7 @@ items:
   reviewStatus: draft
 - id: c.masa_elkheer
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: مسا الخير
     arVocalized: مَسا الخَيْر
@@ -459,7 +459,7 @@ items:
   reviewStatus: draft
 - id: c.masa_ennoor
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: مسا النور
     arVocalized: مَسا النّور
@@ -648,7 +648,7 @@ items:
   reviewStatus: draft
 - id: c.mish_battal
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: مش بطّال
     arVocalized: مِش بَطّال
@@ -704,7 +704,7 @@ items:
   reviewStatus: draft
 - id: c.allah_ysalmak
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: الله يسلمك
     arVocalized: الله يِسْلَمَك / يِسْلَمِك

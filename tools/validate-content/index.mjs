@@ -234,6 +234,7 @@ function lintExerciseStrings(ex, where, file, bl, report) {
 }
 
 // ---------- ArText: heTranslit presence everywhere ----------
+const BET_WITHOUT_DAGESH_RE = /ב(?![\u0591-\u05C7]*\u05BC)/;
 
 function checkArTexts(node, where, file, report, characters) {
   if (Array.isArray(node)) {
@@ -247,6 +248,10 @@ function checkArTexts(node, where, file, report, characters) {
     if ('heTranslit' in node && typeof node.ar !== 'string') report.error(file, where, `ArText missing ar`);
     if (typeof node.heTranslit === 'string' && !HEBREW_LETTER_RE.test(node.heTranslit)) {
       report.error(file, where, `heTranslit "${node.heTranslit}" must contain at least one Hebrew letter`);
+    }
+    // docs/04 §4: ب is בּ. A ב without dagesh reads as "v" to a Hebrew reader (audit CA-01; Arabic has no v).
+    if (typeof node.heTranslit === 'string' && BET_WITHOUT_DAGESH_RE.test(node.heTranslit)) {
+      report.error(file, where, `heTranslit "${node.heTranslit}" has ב without dagesh: write בּ for ب (docs/04 §4)`);
     }
     if (typeof node.heTranslit === 'string' && ARABIC_DIACRITICS_RE.test(node.heTranslit)) {
       report.error(file, where, `heTranslit "${node.heTranslit}" must not contain Arabic diacritics (shadda, kasra, fatha, damma, sukun)`);
@@ -368,6 +373,7 @@ function validateLexiconItem(item, file, idx, ctx) {
     report.error(file, where, `importance must be an integer 1-5 (got ${JSON.stringify(item.importance)})`);
   }
   checkHeExamples(item, where, file, report);
+  checkMsaContrastCopy(item, where, file, report);
   checkArTexts(item, where, file, report);
   checkByGenderPerson(item, where, file, report);
 }
@@ -405,6 +411,22 @@ function checkByGenderPerson(item, where, file, report) {
   if (!pronoun && !pair) return;
   report.error(file, `${where}.text.byGender`,
     `byGender follows the learner (their own form or the form addressed to them), but ${pronoun ? `he names a third person ("${pronoun}")` : `the forms differ as a third person (${pair})`}: write the item as "A / B" without byGender, each form with its own Hebrew ("היה לו / היה לה"), CC-X01`);
+}
+
+/**
+ * The intro card shows `msaContrast` to the learner (audit CB-03): the note is one learner sentence, without authoring
+ * words or Latin phonetics, and the "written" form is not the spoken word itself.
+ */
+const NOTE_JARGON_RE = /בלוק|צ['׳]אנק|נדרש|hear-?also|MSA|[A-Za-zāēīōūʕḥẓḍθ]/;
+const withoutTatweel = (s) => String(s).replace(/\u0640/g, '').trim();
+function checkMsaContrastCopy(item, where, file, report) {
+  const m = item.msaContrast;
+  if (!isObj(m)) return;
+  const note = typeof m.note === 'string' ? m.note.replace(/\{ar:[^{}|]*\}/g, '') : '';
+  const jargon = NOTE_JARGON_RE.exec(note);
+  if (jargon) report.warn(file, `${where}.msaContrast.note`, `msaContrast note shown to learners has authoring words or Latin ("${jargon[0]}"): write one learner sentence`);
+  if (typeof m.ar === 'string' && isObj(item.text) && typeof item.text.ar === 'string' && withoutTatweel(m.ar) === withoutTatweel(item.text.ar))
+    report.warn(file, `${where}.msaContrast.ar`, 'msaContrast.ar is spelled like the spoken word: drop the contrast or say the difference in a tip');
 }
 
 /** An item whose Arabic lists several examples ("a · b · c") carries one Hebrew meaning per example in `heExamples`. */
@@ -1061,6 +1083,14 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     validateStoryLessonShape(ctx, file, exercises);
   }
 
+  // New items in small batches (audit PED-02): at most 3 intro cards in a row, then practice of what they showed.
+  let introRun = 0, introStart = 0;
+  exercises.forEach((e, i) => {
+    if (isObj(e) && e.kind === 'intro_card') { if (introRun++ === 0) introStart = i; }
+    else introRun = 0;
+    if (introRun === 4) report.warn(file, `exercises[${introStart}]`, 'More than 3 intro cards in a row: move an exercise on the first items between them (audit PED-02)');
+  });
+
   // A spoken-language course needs the ear in every lesson: warn (open-items I26) when a non-story lesson never has
   // the learner listen and answer (listen_select / listen_type).
   if (!isStoryLesson && !exercises.some((e) => isObj(e) && typeof e.kind === 'string' && e.kind.startsWith('listen_'))) {
@@ -1458,6 +1488,8 @@ function lintSlashGender(node, where, file, report) {
     // Inline markup is {ar:يا} (Arabic) and {b:שם} (emphasis); French quotes « » and half-written markup are rejected.
     const bad = BAD_RICH_RE.exec(node);
     if (bad && /[א-ת]/.test(node)) report.error(file, where, `Use {ar:…} for Arabic and {b:…} for emphasis in Hebrew copy (found "${bad[0]}")`);
+    // Arabic outside {ar:} gets the Hebrew face and Hebrew bidi (audit QA-07). hearAlso.region is not shown to learners.
+    if (/[א-ת]/.test(node) && !/\.region$/.test(where) && /[\u0600-\u06FF]/.test(node.replace(/\{ar:[^{}|]*\}/g, ''))) report.warn(file, where, 'Arabic letters outside {ar:…} in Hebrew copy: wrap them as {ar:…}');
     for (const [tok, inner] of node.matchAll(/\{ar:([^}]*)\}/g)) {
       if (HEBREW_LETTER_RE.test(inner)) report.error(file, where, `Hebrew letters inside Arabic markup "${tok}"`);
     }

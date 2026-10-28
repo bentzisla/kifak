@@ -22,14 +22,6 @@ exercises:
   item: c.shu_3milt_mbareh
 - kind: intro_card
   item: c.3milt
-- kind: intro_card
-  item: c.akalt
-- kind: intro_card
-  item: c.ishtaghalt
-- kind: intro_card
-  item: c.ruht
-- kind: intro_card
-  item: c.mbareh_issobh
 - kind: tip_card
   titleHe: אתמול בלי ב
   bodyHe: |-
@@ -44,6 +36,17 @@ exercises:
     heTranslit: אַנַא אַכַלְת
   - ar: أنا رحت
     heTranslit: אַנַא רֻחְת
+- kind: speak
+  promptHe: "{שאל|שאלי} גבר: מה עשית אתמול?"
+  target:
+    ar: شو عملت مبارح؟
+    heTranslit: שוּ עְמִלְת מְבַּארֵח?
+- kind: intro_card
+  item: c.akalt
+- kind: intro_card
+  item: c.ishtaghalt
+- kind: intro_card
+  item: c.ruht
 - kind: listen_select
   prompt: c.akalt
   options:
@@ -61,6 +64,20 @@ exercises:
   - הלכתי
   - עשיתי
   answer: 0
+- kind: translate_select
+  promptHe: הלכתי
+  options:
+  - ar: أكلت
+    heTranslit: אַכַלְת
+  - ar: رحت
+    heTranslit: רֻחְת
+  - ar: اشتغلت
+    heTranslit: אִשְׁתַעַ'לְת
+  - ar: عملت
+    heTranslit: עְמִלְת
+  answer: 1
+- kind: intro_card
+  item: c.mbareh_issobh
 - kind: listen_select
   prompt: c.mbareh_issobh
   options:
@@ -91,18 +108,6 @@ exercises:
       ar: مبارح الصبح
       heTranslit: מְבַּארֵח אִצֻּבְּח
     he: אתמול בבוקר
-- kind: translate_select
-  promptHe: הלכתי
-  options:
-  - ar: أكلت
-    heTranslit: אַכַלְת
-  - ar: رحت
-    heTranslit: רֻחְת
-  - ar: اشتغلت
-    heTranslit: אִשְׁתַעַ'לְת
-  - ar: عملت
-    heTranslit: עְמִלְת
-  answer: 1
 - kind: tile_build
   promptHe: אני אכלתי
   answer:
@@ -112,8 +117,3 @@ exercises:
   - اشتغلت
   - رحت
   - مبارح
-- kind: speak
-  promptHe: "{שאל|שאלי} גבר: מה עשית אתמול?"
-  target:
-    ar: شو عملت مبارح؟
-    heTranslit: שוּ עְמִלְת מְבַּארֵח?

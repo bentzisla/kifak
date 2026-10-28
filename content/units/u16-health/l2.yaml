@@ -23,14 +23,6 @@ exercises:
   explainHe: "הכתיב שלנו הוא {ar:دان} (אוזן). {ar:إدن} היא וריאנט שאפשר לשמוע."
 - kind: intro_card
   item: c.shu_maalak
-- kind: intro_card
-  item: c.booja3ni
-- kind: intro_card
-  item: c.btuuja3ni
-- kind: intro_card
-  item: f.booja3ni_X
-- kind: intro_card
-  item: c.ma_booja3ni
 - kind: tip_card
   titleHe: הפועל מתאים לאיבר
   bodyHe: |-
@@ -52,6 +44,20 @@ exercises:
     heTranslit: רַאסִי בּוֹגַ'עְנִי
   - ar: إيدي بتوجعني
     heTranslit: אִידִי בְּתוּגַ'עְנִי
+- kind: listen_select
+  prompt: w.halq
+  options:
+  - אוזן
+  - יד
+  - גרון
+  - ראש
+  answer: 2
+- kind: intro_card
+  item: c.booja3ni
+- kind: intro_card
+  item: c.btuuja3ni
+- kind: intro_card
+  item: f.booja3ni_X
 - kind: tile_build
   promptHe: הראש כואב לי
   answer:
@@ -71,6 +77,8 @@ exercises:
   - بوجعني
   - راس
   - حلق
+- kind: intro_card
+  item: c.ma_booja3ni
 - kind: tile_build
   promptHe: האוזן לא כואבת לי
   answer:
@@ -120,11 +128,3 @@ exercises:
   target:
     ar: بدّي مي
     heTranslit: בִּדִּי מַיּ
-- kind: listen_select
-  prompt: w.halq
-  options:
-  - אוזן
-  - יד
-  - גרון
-  - ראש
-  answer: 2

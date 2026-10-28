@@ -30,14 +30,6 @@ exercises:
   item: w.habbe
 - kind: intro_card
   item: w.kees
-- kind: intro_card
-  item: w.batata
-- kind: intro_card
-  item: w.lemoon
-- kind: intro_card
-  item: w.zeitun
-- kind: intro_card
-  item: c.addesh_elkeelo
 - kind: tip_card
   titleHe: ⚠ {ar:كيس} היא שקית, לא כיס
   bodyHe: |-
@@ -47,24 +39,12 @@ exercises:
     heTranslit: כִּיס
   - ar: كيلو
     heTranslit: כִּילוֹ
-- kind: tile_build
-  promptHe: קילו עגבניות
-  answer:
-    ar: كيلو بندورة.
-    heTranslit: כִּילוֹ בַּנְדוֹרַה.
-  distractors:
-  - خيار
-  - بطاطا
-  - ليمون
-- kind: tile_build
-  promptHe: חצי קילו מלפפונים
-  answer:
-    ar: نص كيلو خيار.
-    heTranslit: נֻצּ כִּילוֹ חִ'יַאר.
-  distractors:
-  - بندورة
-  - بطاطا
-  - كيس
+- kind: intro_card
+  item: w.batata
+- kind: intro_card
+  item: w.lemoon
+- kind: intro_card
+  item: w.zeitun
 - kind: tile_build
   promptHe: קילו תפוחי אדמה
   answer:
@@ -83,14 +63,6 @@ exercises:
   - خيار
   - كيس
   - بندورة
-- kind: listen_select
-  prompt: c.addesh_elkeelo
-  options:
-  - כמה הקילו?
-  - תן לי קילו
-  - חצי קילו
-  - יש לחם?
-  answer: 0
 - kind: match_pairs
   pairs:
   - ar:
@@ -113,6 +85,34 @@ exercises:
       ar: زيتون
       heTranslit: זֵיתוּן
     he: זיתים
+- kind: intro_card
+  item: c.addesh_elkeelo
+- kind: listen_select
+  prompt: c.addesh_elkeelo
+  options:
+  - כמה הקילו?
+  - תן לי קילו
+  - חצי קילו
+  - יש לחם?
+  answer: 0
+- kind: tile_build
+  promptHe: קילו עגבניות
+  answer:
+    ar: كيلو بندورة.
+    heTranslit: כִּילוֹ בַּנְדוֹרַה.
+  distractors:
+  - خيار
+  - بطاطا
+  - ليمون
+- kind: tile_build
+  promptHe: חצי קילו מלפפונים
+  answer:
+    ar: نص كيلو خيار.
+    heTranslit: נֻצּ כִּילוֹ חִ'יַאר.
+  distractors:
+  - بندورة
+  - بطاطا
+  - كيس
 - kind: speak
   promptHe: "{שאל|שאלי} את המוכר: כמה הקילו?"
   target:

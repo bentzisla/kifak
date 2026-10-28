@@ -413,6 +413,18 @@ describe('checkpointLesson', () => {
   it('is undefined without a checkpoint', () => {
     expect(checkpointLesson({ id: 'x', newItems: [] })).toBeUndefined();
   });
+  it('turns a speak turn with a situation (hintHe) into a say line, and keeps the others (ADR 0021 §4)', () => {
+    const t = { ar: 'شكرا', heTranslit: 'שֻׁכְּרַן' };
+    const turns = [
+      { speaker: 'user', text: t, userTask: 'speak', hintHe: 'תודה' },
+      { speaker: 'user', text: t, userTask: 'speak' },
+      { speaker: 'user', text: t, userTask: 'tile_build', hintHe: 'תודה' },
+      { speaker: 'abu_samir', text: t },
+    ] as const;
+    const l = checkpointLesson({ id: 'x', newItems: [], checkpoint: { turns } } as never)!;
+    const lines = (l.exercises[0] as Extract<Exercise, { kind: 'dialogue' }>).lines;
+    expect(lines.map((x) => x.userTask)).toEqual(['say', 'speak', 'tile_build', undefined]);
+  });
   for (const g of ['m', 'f'] as const) {
     for (const unit of withCp) {
       it(`${unit.id} checkpoint completes with authored answers (${g})`, () => {

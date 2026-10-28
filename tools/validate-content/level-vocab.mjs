@@ -75,6 +75,8 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
         if (!entry) { report.error(file, where, `${label}: unknown lexicon item ${id}`); continue; }
         const u = unitOf(entry.item.introducedIn);
         if (u && (!first || u < first)) first = u;
+        // An A1 word is everyday core: its review weight should say so (audit CX-01; tools/importance tiers it 1-2).
+        if (w.level === 'A1' && entry.item.kind !== 'grammar' && entry.item.importance >= 4) report.warn(file, where, `${label}: A1 word, but ${id} has importance ${entry.item.importance}; an A1 word is tier 1-2 (tools/importance)`);
       }
       if (first && first > end) stats.taughtLate++;
       return;

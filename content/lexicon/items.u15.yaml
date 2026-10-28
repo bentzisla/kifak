@@ -1,7 +1,7 @@
 items:
 - id: c.alo
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: ألو؟
     heTranslit: אַלוֹ?
@@ -10,7 +10,7 @@ items:
   pos: phrase
   msaContrast:
     ar: من المتحدّث؟
-    note: מַן של בית הספר; אצלנו مين. לא من معي؟
+    note: "כך מדברים בחדשות ובספרים; בטלפון עונים {ar:ألو؟}, ושואלים מי מדבר ב-{ar:مين معي؟}"
   hearAlso:
   - ar: الو
     heTranslit: אַלּוֹ
@@ -81,7 +81,7 @@ items:
   reviewStatus: draft
 - id: c.lahza
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: لحظة
     heTranslit: לַחְטַ'ה
@@ -91,7 +91,7 @@ items:
   pos: phrase
   msaContrast:
     ar: انتظر
-    note: ציווי מספר הלימוד; استنّى כבר מ-U10
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:لحظة} או {ar:استنّى}"
   audio: []
   introducedIn: u15.l1
   tags:
@@ -99,7 +99,7 @@ items:
   reviewStatus: draft
 - id: w.numra
   kind: word
-  importance: 4
+  importance: 5
   text:
     ar: نمرة
     heTranslit: נֻמְרַה
@@ -108,7 +108,7 @@ items:
   pos: noun
   msaContrast:
     ar: رقم الهاتف
-    note: התשובה הנדרשת نمرة. رقم רק hear-also
+    note: "{ar:رقم} נשמע גם בדיבור, אבל אצלנו אומרים בעיקר {ar:نمرة}"
   hearAlso:
   - ar: رقم
     heTranslit: רַאְם
@@ -164,7 +164,7 @@ items:
   pos: phrase
   msaContrast:
     ar: سوف أكلمك
-    note: سوف בבלוק-ליסט. אין כאן رح. بحكيلك הוא אגיד לך, לא נרדף
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:بحكيك بعدين}. שימו לב: {ar:بحكيلك} פירושו \"אגיד לך\""
   audio: []
   introducedIn: u15.l2
   tags:
@@ -350,7 +350,7 @@ items:
   reviewStatus: draft
 - id: c.rinn_3alayy
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: رنّ عليّ / رنّي عليّ
     heTranslit: רִנּ עַלַיּ / רִנִּי עַלַיּ
@@ -378,7 +378,7 @@ items:
   reviewStatus: draft
 - id: c.rudd
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: ردّ على التلفون / ردّي على التلفون
     heTranslit: רֻדּ עַלַא אִתִּלִפוֹן / רֻדִּי עַלַא אִתִּלִפוֹן
@@ -423,7 +423,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أسمعك
-    note: לא + פועל ספרותי; בדיבור ما + ב
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:ما بسمعك}"
   audio: []
   introducedIn: u15.l4
   tags:
@@ -452,7 +452,7 @@ items:
   reviewStatus: draft
 - id: c.ihki_shway_shway
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: احكي شوي شوي
     heTranslit: אִחְכִּי שְוַיּ שְוַיּ
@@ -471,7 +471,7 @@ items:
   reviewStatus: draft
 - id: w.dawsha
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: دوشة
     heTranslit: דּוֹשֶה
@@ -480,7 +480,7 @@ items:
   pos: noun
   msaContrast:
     ar: ضجة
-    note: רעש בטקסט כתוב; התשובה הנדרשת دوشة
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:دوشة}"
   hearAlso:
   - ar: ضجة
     heTranslit: צַ'גַ'ה
@@ -492,7 +492,7 @@ items:
   reviewStatus: draft
 - id: w.3unwaan
   kind: word
-  importance: 5
+  importance: 4
   text:
     ar: عنوان
     heTranslit: עֻנְוַאן
@@ -542,7 +542,7 @@ items:
   reviewStatus: draft
 - id: g.arabizi
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: 3=ع · 7=ح · 2=ء · ba3den=بعدين · mar7aba=مرحبا · 2ahwe=قهوة · b7kiik=بحكيك
     heTranslit: ע · ח · א · בַּעְדֵין · מַרְחַבַּא · אַהְוֶה · בַּחְכִּיכּ
@@ -584,7 +584,7 @@ items:
   reviewStatus: draft
 - id: c.shoof
   kind: chunk
-  importance: 4
+  importance: 2
   text:
     ar: شوف / شوفي
     heTranslit: שוּף / שוּפִי
@@ -608,7 +608,7 @@ items:
   reviewStatus: draft
 - id: c.mish_hallaq
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: مش هلّق
     heTranslit: מִש הַלַּא
@@ -617,7 +617,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ليس الآن
-    note: ليس ועכשיו הספרותי בבלוק-ליסט
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:مش هلّق}"
   audio: []
   introducedIn: u15.l5
   tags:

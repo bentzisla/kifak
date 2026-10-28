@@ -25,15 +25,37 @@ reviewItems:
 exercises:
 - kind: intro_card
   item: g.fixed_pairs
-- kind: grammar_tip
 - kind: intro_card
   item: c.na3eeman
 - kind: intro_card
   item: c.allah_yin3im_3aleek
+- kind: grammar_tip
+- kind: listen_select
+  prompt: c.na3eeman
+  options:
+  - לילה טוב
+  - בתיאבון
+  - שיהיה לך נעים (אחרי מקלחת או תספורת)
+  - טוב שחזרת בשלום
+  answer: 2
+- kind: fill_gap
+  sentence:
+    ar: نعيما! الله ينعم عليك.
+    heTranslit: נַעִימַן! אַלְלַה יִנְעִם עַלֵיכּ.
+  gapIndex: 2
+  options:
+  - يعافيك
+  - ينعم
+  - يسلمك
+  answer: 1
+  meaningHe: שיהיה לך נעים! – שאלוהים ייטיב איתך.
+  explainHe: "על {ar:نعيما} עונים מאותו שורש: {ar:الله ينعم عليك}."
 - kind: intro_card
   item: c.t7ammamt
 - kind: intro_card
   item: c.assayt_sha3ri
+- kind: intro_card
+  item: c.tisbah_3ala_kheer
 - kind: tip_card
   titleHe: "נעים לך: {ar:نعيما}"
   bodyHe: |-
@@ -44,18 +66,14 @@ exercises:
   examples:
   - ar: قصّيت شعري. نعيما!
     heTranslit: אַצֵּית שַעְרִי. נַעִימַן!
-- kind: listen_select
-  prompt: c.na3eeman
-  options:
-  - לילה טוב
-  - בתיאבון
-  - שיהיה לך נעים (אחרי מקלחת או תספורת)
-  - טוב שחזרת בשלום
-  answer: 2
-- kind: intro_card
-  item: c.tisbah_3ala_kheer
-- kind: intro_card
-  item: c.w_inta_min_ahlo
+- kind: tile_build
+  promptHe: התקלחתי, ועכשיו אני רוצה לנוח.
+  answer:
+    ar: تحمّمت، وهلّق بدّي أرتاح.
+    heTranslit: תְחַמַּמְת, וְהַלַּא בִּדִּי אַרְתַּאח.
+  distractors:
+  - مبارح
+  - نعيما
 - kind: match_pairs
   pairs:
   - ar:
@@ -78,26 +96,8 @@ exercises:
       ar: بالتوفيق
       heTranslit: בִּתַּוְפִיא
     he: בהצלחה
-- kind: fill_gap
-  sentence:
-    ar: نعيما! الله ينعم عليك.
-    heTranslit: נַעִימַן! אַלְלַה יִנְעִם עַלֵיכּ.
-  gapIndex: 2
-  options:
-  - يعافيك
-  - ينعم
-  - يسلمك
-  answer: 1
-  meaningHe: שיהיה לך נעים! – שאלוהים ייטיב איתך.
-  explainHe: "על {ar:نعيما} עונים מאותו שורש: {ar:الله ينعم عليك}."
-- kind: tile_build
-  promptHe: התקלחתי, ועכשיו אני רוצה לנוח.
-  answer:
-    ar: تحمّمت، وهلّق بدّي أرتاح.
-    heTranslit: תְחַמַּמְת, וְהַלַּא בִּדִּי אַרְתַּאח.
-  distractors:
-  - مبارح
-  - نعيما
+- kind: intro_card
+  item: c.w_inta_min_ahlo
 - kind: what_would_you_say
   situationHe: בסוף הערב אם סמיר מאחלת לך לילה טוב. מה {תענה|תעני} לה?
   options:

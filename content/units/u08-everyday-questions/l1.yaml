@@ -23,17 +23,9 @@ exercises:
   item: f.shu_X
 - kind: intro_card
   item: c.shu_hada
-- kind: intro_card
-  item: w.meen
-- kind: intro_card
-  item: c.meen_hada
-- kind: intro_card
-  item: c.shu_bta3mal
-- kind: intro_card
-  item: c.shu_elakhbar
 - kind: tip_card
   titleHe: שואלים כמו שמדברים
-  bodyHe: בבית הספר למדת מילות שאלה ספרותיות, ובערבית מדוברת הן נשמעות כמו חדשות. ברחוב אומרים פשוט שוּ (מה) ומִין (מי). את שוּ כבר פגשת בשאלות "شو اسمِك؟" ו-"شو بدّك؟".
+  bodyHe: בבית הספר למדת מילות שאלה ספרותיות, ובערבית מדוברת הן נשמעות כמו חדשות. ברחוב אומרים פשוט שוּ (מה) ומִין (מי). את שוּ כבר פגשת בשאלות "{ar:شو اسمِك؟}" ו-"{ar:شو بدّك؟}".
   examples:
   - ar: شو اسمِك؟
     heTranslit: שוּ אִסְמִכּ?
@@ -48,6 +40,12 @@ exercises:
   - 'מה {אתה|את} עושה?'
   answer: 0
   explainHe: 'שוּ = "מה", והמילה אחריה היא "זה": הַאד לגבר או לדבר ממין זכר, הַאי לנקבה. מילת השאלה פותחת את המשפט.'
+- kind: intro_card
+  item: w.meen
+- kind: intro_card
+  item: c.meen_hada
+- kind: intro_card
+  item: c.shu_bta3mal
 - kind: listen_select
   prompt: c.meen_hada
   options:
@@ -57,6 +55,14 @@ exercises:
   - 'מי {אתה|את}?'
   answer: 0
   explainHe: 'מִין = "מי". {שים|שימי} לב: מִין (מי) שונה מ-מִן (מ-, מאיפה) שלמדת ביחידה 2.'
+- kind: speak
+  target:
+    ar: شو بتعملي يا سميرة؟
+    heTranslit: שוּ בְּתִעְמְלִי יַא סַמִירַה?
+  promptHe: "{שאל|שאלי} את סמירה: מה את עושה, סמירה?"
+  explainHe: 'סמירה היא אישה, ולכן הפועל מסתיים ב-{ar:ـي} (בְתִעְמְלִי). לגבר היה אומרים בְתִעְמַל.'
+- kind: intro_card
+  item: c.shu_elakhbar
 - kind: listen_select
   prompt: c.shu_elakhbar
   options:
@@ -65,7 +71,7 @@ exercises:
   - 'מי זה?'
   - 'מה {אתה|את} עושה?'
   answer: 0
-  explainHe: 'שוּ אִלְאַח''ְבַּאר? היא "מה נשמע?" (מילולית: "מה החדשות?"). מצפים לתשובה קצרה: تمام או الحمد لله.'
+  explainHe: 'שוּ אִלְאַח''ְבַּאר? היא "מה נשמע?" (מילולית: "מה החדשות?"). מצפים לתשובה קצרה: {ar:تمام} או {ar:الحمد لله}.'
 - kind: match_pairs
   pairs:
   - ar:
@@ -92,14 +98,14 @@ exercises:
   pairs:
   - ar:
       ar: شو بتعمل؟ / شو بتعملي؟
-      heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+      heTranslit: שוּ בְּתִעְמַל? / שוּ בְּתִעְמְלִי?
       byGender:
         m:
           ar: شو بتعمل؟
-          heTranslit: שוּ בְתִעְמַל?
+          heTranslit: שוּ בְּתִעְמַל?
         f:
           ar: شو بتعملي؟
-          heTranslit: שוּ בְתִעְמְלִי?
+          heTranslit: שוּ בְּתִעְמְלִי?
     he: מה {אתה|את} עושה?
   - ar:
       ar: شو هاي؟
@@ -123,19 +129,13 @@ exercises:
   - ar: شو الأخبار؟
     heTranslit: שוּ אִלְאַח'ְבַּאר?
   - ar: شو بتعمل؟ / شو بتعملي؟
-    heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+    heTranslit: שוּ בְּתִעְמַל? / שוּ בְּתִעְמְלִי?
     byGender:
       m:
         ar: شو بتعمل؟
-        heTranslit: שוּ בְתִעְמַל?
+        heTranslit: שוּ בְּתִעְמַל?
       f:
         ar: شو بتعملي؟
-        heTranslit: שוּ בְתִעְמְלִי?
+        heTranslit: שוּ בְּתִעְמְלִי?
   answer: 0
   explainHe: 'שוּ + הַאד (לזכר) או הַאי (לנקבה) = "מה זה". בערבית אין "הוא" או "היא" באמצע: פשוט שתי מילים אחת אחרי השנייה.'
-- kind: speak
-  target:
-    ar: شو بتعملي يا سميرة؟
-    heTranslit: שוּ בְתִעְמְלִי יַא סַמִירַה?
-  promptHe: "{שאל|שאלי} את סמירה: מה את עושה, סמירה?"
-  explainHe: 'סמירה היא אישה, ולכן הפועל מסתיים ב-ـي (בְתִעְמְלִי). לגבר היה אומרים בְתִעְמַל.'

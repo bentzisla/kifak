@@ -5,6 +5,8 @@ import {
   arabicStringsOf,
   computeUsage,
   draftImportance,
+  finalTier,
+  levelsFromVocab,
   matchesPattern,
   patternsFor,
   tierForRank,
@@ -179,5 +181,40 @@ describe('draftImportance', () => {
   it('is deterministic', () => {
     const b = bundle([item('w.a', 'ااا', 'u01.l1'), item('w.b', 'ببب', 'u01.l1')], [unit('u01', { l1: [speak('ااا')] })]);
     expect(draftImportance(b)).toEqual(draftImportance(b));
+  });
+});
+
+describe('level-led tiers (audit CX-01)', () => {
+  it('finalTier: A1 1-2, A2 2-3, unlisted words never better than 3, grammar 3, chunks keep reuse, early units at most 3', () => {
+    expect([1, 2, 3, 5].map((r) => finalTier(r, 'word', 'A1', false))).toEqual([1, 1, 2, 2]);
+    expect([1, 2, 3, 5].map((r) => finalTier(r, 'word', 'A2', false))).toEqual([2, 2, 3, 3]);
+    expect([1, 2, 4, 5].map((r) => finalTier(r, 'word', undefined, false))).toEqual([3, 3, 4, 5]);
+    expect(finalTier(5, 'word', 'B1', false)).toBe(5);
+    expect([1, 5].map((r) => finalTier(r, 'grammar', 'A1', false))).toEqual([3, 3]);
+    expect([1, 5].map((r) => finalTier(r, 'chunk', undefined, false))).toEqual([1, 5]);
+    expect(finalTier(5, 'word', undefined, true)).toBe(3);
+  });
+
+  it('levelsFromVocab keeps the best level of rows with items and ignores rows still waiting', () => {
+    const levels = levelsFromVocab({
+      words: [
+        { level: 'A2', ar: 'x', items: ['w.a', 'w.b'] },
+        { level: 'A1', ar: 'y', items: ['w.a'] },
+        { level: 'A1', ar: 'z', catchUp: 'u12' },
+      ],
+    });
+    expect(Object.fromEntries(levels)).toEqual({ 'w.a': 'A1', 'w.b': 'A2' });
+    expect(levelsFromVocab(null).size).toBe(0);
+  });
+
+  it('draftImportance puts a listed word that the course rarely reuses ahead of a reused word in no list', () => {
+    const items = [item('w.mother', 'امي', 'u10.l1'), item('w.ac', 'مكيف', 'u29.l1')];
+    const b = bundle(items, [
+      unit('u10', { l1: [speak('امي')] }),
+      unit('u29', { l1: [speak('مكيف'), speak('مكيف')], l2: [speak('مكيف')], l3: [speak('مكيف')] }),
+    ]);
+    const tiers = new Map(draftImportance(b, { levelOf: new Map([['w.mother', 'A1']]), earlyUnits: [] }).map((s) => [s.id, s.tier]));
+    expect(tiers.get('w.mother')).toBeLessThanOrEqual(2);
+    expect(tiers.get('w.ac')).toBeGreaterThanOrEqual(3);
   });
 });

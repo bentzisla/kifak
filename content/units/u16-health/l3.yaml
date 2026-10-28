@@ -20,15 +20,6 @@ exercises:
   item: w.mabsoot
 - kind: intro_card
   item: w.za3laan
-- kind: intro_card
-  item: w.mareed
-- kind: intro_card
-  item: w.khaayef
-- kind: intro_card
-  item: f.ana_mood_X
-- kind: intro_card
-  item: c.salamtak
-  explainHe: רפואה שלמה. אומרים את זה לאדם, שירגיש טוב.
 - kind: tip_card
   titleHe: "{ar:سلامتك} לחולה"
   bodyHe: |-
@@ -67,14 +58,18 @@ exercises:
       f:
         ar: سلامتكِ
         heTranslit: סַלַאמִתִכּ
-- kind: listen_select
-  prompt: w.khaayef
-  options:
-  - שמח
-  - חולה
-  - עייף
-  - מפחד
-  answer: 3
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני {עייף|עייפה}."
+  target:
+    ar: أنا تعبان. / أنا تعبانة.
+    heTranslit: אַנַא תַּעְבַּאן. / אַנַא תַּעְבַּאנֶה.
+    byGender:
+      m:
+        ar: أنا تعبان.
+        heTranslit: אַנַא תַּעְבַּאן.
+      f:
+        ar: أنا تعبانة.
+        heTranslit: אַנַא תַּעְבַּאנֶה.
 - kind: listen_type
   audio:
     ar: أنا زعلان. / أنا زعلانة.
@@ -91,6 +86,39 @@ exercises:
   - أنا زعلان
   - أنا زعلانة.
   - أنا زعلانة
+- kind: intro_card
+  item: w.mareed
+- kind: intro_card
+  item: w.khaayef
+- kind: intro_card
+  item: f.ana_mood_X
+- kind: tile_build
+  promptHe: "{אמור|אמרי} ש{אתה|את} חולה."
+  answer:
+    ar: أنا مريض. / أنا مريضة.
+    heTranslit: אַנַא מַרִיץ'. / אַנַא מַרִיצַ'ה.
+    byGender:
+      m:
+        ar: أنا مريض.
+        heTranslit: אַנַא מַרִיץ'.
+      f:
+        ar: أنا مريضة.
+        heTranslit: אַנַא מַרִיצַ'ה.
+  distractors:
+  - تعبان
+  - مبسوط
+  - زعلان
+- kind: listen_select
+  prompt: w.khaayef
+  options:
+  - שמח
+  - חולה
+  - עייף
+  - מפחד
+  answer: 3
+- kind: intro_card
+  item: c.salamtak
+  explainHe: רפואה שלמה. אומרים את זה לאדם, שירגיש טוב.
 - kind: tile_build
   promptHe: "{אמור|אמרי} ש{אתה עייף ולא מרגיש|את עייפה ולא מרגישה} טוב."
   answer:
@@ -123,39 +151,11 @@ exercises:
   - تعبان
   - زعلان
   - خايف
-- kind: tile_build
-  promptHe: "{אמור|אמרי} ש{אתה|את} חולה."
-  answer:
-    ar: أنا مريض. / أنا مريضة.
-    heTranslit: אַנַא מַרִיץ'. / אַנַא מַרִיצַ'ה.
-    byGender:
-      m:
-        ar: أنا مريض.
-        heTranslit: אַנַא מַרִיץ'.
-      f:
-        ar: أنا مريضة.
-        heTranslit: אַנַא מַרִיצַ'ה.
-  distractors:
-  - تعبان
-  - مبسوط
-  - زعلان
 - kind: say_he_to_ar
   promptHe: הראש כואב לי
   target:
     ar: راسي بوجعني
     heTranslit: רַאסִי בּוֹגַ'עְנִי
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני {עייף|עייפה}."
-  target:
-    ar: أنا تعبان. / أنا تعبانة.
-    heTranslit: אַנַא תַּעְבַּאן. / אַנַא תַּעְבַּאנֶה.
-    byGender:
-      m:
-        ar: أنا تعبان.
-        heTranslit: אַנַא תַּעְבַּאן.
-      f:
-        ar: أنا تعبانة.
-        heTranslit: אַנַא תַּעְבַּאנֶה.
 - kind: say_he_to_ar
   promptHe: מה זה אומר "תמאם"?
   target:

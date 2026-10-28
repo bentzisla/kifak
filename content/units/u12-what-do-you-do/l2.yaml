@@ -22,14 +22,6 @@ exercises:
   item: c.btahki
 - kind: intro_card
   item: w.arabi
-- kind: intro_card
-  item: w.ibri
-- kind: intro_card
-  item: w.inglizi
-- kind: intro_card
-  item: f.ba3ref_X
-- kind: intro_card
-  item: c.ma_ba3ref
 - kind: tip_card
   titleHe: שמות של שפות
   bodyHe: |-
@@ -43,6 +35,38 @@ exercises:
     heTranslit: בְּתִחְכִּי עִבְּרַאנִי?
   - ar: ما بعرف
     heTranslit: מַא בַּעְרֵף
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני {מדבר|מדברת} קצת ערבית."
+  target:
+    ar: بحكي عربيّ شوي
+    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
+- kind: intro_card
+  item: w.ibri
+- kind: intro_card
+  item: w.inglizi
+- kind: intro_card
+  item: f.ba3ref_X
+- kind: listen_select
+  prompt:
+    ar: بتحكي إنجليزيّ؟
+    heTranslit: בְּתִחְכִּי אִנְגְּלִיזִי?
+  options:
+  - אני {יודע|יודעת} עברית
+  - '{אתה מדבר|את מדברת} אנגלית?'
+  - אני {עובד|עובדת}
+  - כל יום
+  answer: 1
+- kind: intro_card
+  item: c.ma_ba3ref
+- kind: tile_build
+  promptHe: אני לא {יודע|יודעת} הרבה
+  answer:
+    ar: ما بعرف كتير
+    heTranslit: מַא בַּעְרֵף כְּתִיר
+  distractors:
+  - شوي
+  - منيح
+  - عربيّ
 - kind: tile_build
   promptHe: אני {מדבר|מדברת} ערבית
   answer:
@@ -61,25 +85,6 @@ exercises:
   - منيح
   - كتير
   - عبراني
-- kind: tile_build
-  promptHe: אני לא {יודע|יודעת} הרבה
-  answer:
-    ar: ما بعرف كتير
-    heTranslit: מַא בַּעְרֵף כְּתִיר
-  distractors:
-  - شوي
-  - منيح
-  - عربيّ
-- kind: listen_select
-  prompt:
-    ar: بتحكي إنجليزيّ؟
-    heTranslit: בְּתִחְכִּי אִנְגְּלִיזִי?
-  options:
-  - אני {יודע|יודעת} עברית
-  - '{אתה מדבר|את מדברת} אנגלית?'
-  - אני {עובד|עובדת}
-  - כל יום
-  answer: 1
 - kind: match_pairs
   pairs:
   - ar:
@@ -102,11 +107,6 @@ exercises:
       ar: ما بعرف
       heTranslit: מַא בַּעְרֵף
     he: אני לא יודע
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני {מדבר|מדברת} קצת ערבית."
-  target:
-    ar: بحكي عربيّ شوي
-    heTranslit: בַּחְכִּי עַרַבִּי שְוַיּ
 - kind: what_would_you_say
   situationHe: שואלים אם {אתה|את} {מדבר|מדברת} ערבית. {אתה|את} {מדבר|מדברת} רק קצת. {ענה|עני} בכנות.
   explainHe: "{ar:بحكي عربيّ شوي} פירושו \"אני {מדבר|מדברת} קצת ערבית\": ביושר, בלי להגזים ובלי לסרב."

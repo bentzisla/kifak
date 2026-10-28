@@ -106,7 +106,7 @@ describe('BUG-06: tested items are introduced by the lesson', () => {
   it('without the predicate the shared-Arabic cases are still reported (the test can fail)', () => {
     const raw = findOffenders(lessons, false);
     expect(raw.length).toBeGreaterThan(Object.keys(KNOWN_CONTENT_ISSUES).length);
-    expect(raw.map(key)).toContain('u04.l1#13|c.sakker');
+    expect(raw.map(key)).toContain('u04.l1#14|c.sakker');
     expect(raw.map(key)).toContain('u06.l1#14|g.number_noun');
   });
 });

@@ -26,17 +26,9 @@ exercises:
   item: w.shari3
 - kind: intro_card
   item: w.bayt
-- kind: intro_card
-  item: w.yimeen
-- kind: intro_card
-  item: w.shmaal
-- kind: intro_card
-  item: w.dughri
-- kind: intro_card
-  item: w.baadeen
 - kind: tip_card
-  titleHe: دغري — כמו "דוגרי"
-  bodyHe: 'המילה دغري ("ישר") הגיעה מטורקית, בדיוק כמו "דוגרי" בעברית — אז יש לך כבר מילה מוכרת. בהוראות כיוון אומרים دغري, ואז وبعدين ("ואז") ו-يمين או شمال. בדיבור לא אומרים يسار — זו צורה ספרותית.'
+  titleHe: "{ar:دغري} — כמו \"דוגרי\""
+  bodyHe: 'המילה {ar:دغري} ("ישר") הגיעה מטורקית, בדיוק כמו "דוגרי" בעברית — אז יש לך כבר מילה מוכרת. בהוראות כיוון אומרים {ar:دغري}, ואז {ar:وبعدين} ("ואז") ו-{ar:يمين} או {ar:شمال}. בדיבור לא אומרים {ar:يسار} — זו צורה ספרותית.'
   examples:
   - ar: دغري
     heTranslit: דְע'רִי
@@ -50,31 +42,12 @@ exercises:
   - 'בית'
   - 'רחוב'
   answer: 0
-- kind: tile_build
-  promptHe: איפה בית המרקחת?
-  answer:
-    ar: وين الصيدلية؟
-    heTranslit: וֵין אִצַּיְדַלִיֶּה?
-  distractors:
-  - الشارع
-  - يمين
-  - هون
-  explainHe: 'ال+صيدلية נשמע אִצַּיְדַלִיֶּה — ה-ל נבלעת ב-צ, אבל בכתב תמיד כותבים ال.'
-- kind: tile_build
-  promptHe: ישר, ואחר כך ימינה
-  answer:
-    ar: دغري، وبعدين يمين
-    heTranslit: דְע'רִי, וּבַּעְדֵין יַמִין
-  distractors:
-  - شمال
-  - هناك
-  - البيت
-  explainHe: 'وبعدين = و ("ו") + بعدين ("אחר כך"): שני חלקים שנשמעים כמילה אחת.'
-- kind: say_he_to_ar
-  promptHe: איפה הבנק?
-  target:
-    ar: وين البنك؟
-    heTranslit: וֵין אִלְבַּנְכּ?
+- kind: intro_card
+  item: w.yimeen
+- kind: intro_card
+  item: w.shmaal
+- kind: intro_card
+  item: w.dughri
 - kind: tile_build
   promptHe: הבית שם, משמאל
   answer:
@@ -84,6 +57,33 @@ exercises:
   - يمين
   - الشارع
   - دغري
+- kind: intro_card
+  item: w.baadeen
+- kind: tile_build
+  promptHe: ישר, ואחר כך ימינה
+  answer:
+    ar: دغري، وبعدين يمين
+    heTranslit: דְע'רִי, וּבַּעְדֵין יַמִין
+  distractors:
+  - شمال
+  - هناك
+  - البيت
+  explainHe: '{ar:وبعدين} = {ar:و} ("ו") + {ar:بعدين} ("אחר כך"): שני חלקים שנשמעים כמילה אחת.'
+- kind: tile_build
+  promptHe: איפה בית המרקחת?
+  answer:
+    ar: وين الصيدلية؟
+    heTranslit: וֵין אִצַּיְדַלִיֶּה?
+  distractors:
+  - الشارع
+  - يمين
+  - هون
+  explainHe: '{ar:ال}+{ar:صيدلية} נשמע אִצַּיְדַלִיֶּה — ה-ל נבלעת ב-צ, אבל בכתב תמיד כותבים {ar:ال}.'
+- kind: say_he_to_ar
+  promptHe: איפה הבנק?
+  target:
+    ar: وين البنك؟
+    heTranslit: וֵין אִלְבַּנְכּ?
 - kind: say_he_to_ar
   promptHe: אין מקום
   target:
