@@ -69,6 +69,7 @@ exercises:
   answer: 1
   explainHe: '{ar:ثاني} = אחר (וגם "שני"). "עוד אחד" אומרים {ar:كمان واحد}.'
 - kind: listen_type
+  meaningHe: 'יש לבנה בחנות?'
   audio:
     ar: في لبنة في الدكّان؟
     heTranslit: פִי לַבַּנֶה פִי אִדֻּכַּאן?

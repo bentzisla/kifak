@@ -50,6 +50,7 @@ exercises:
 - kind: intro_card
   item: w.riyaada
 - kind: listen_type
+  meaningHe: 'אני {לומד|לומדת} כל יום'
   audio:
     ar: بدرس كلّ يوم
     heTranslit: בַּדְרֻס כֻּלּ יוֹם

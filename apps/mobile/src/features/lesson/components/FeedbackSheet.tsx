@@ -7,8 +7,8 @@ import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
 import { AppText, Button, Icon, elevation, space, surfaceShadow, type, useReduceMotion, useTheme, type IconName } from '@/ui';
 
-import type { CardRef } from '@/data';
-import { answerCardLabel, feedbackBodyMaxHeight } from '../feedbackLayout';
+import { lexicon, type CardRef } from '@/data';
+import { answerCardLabel, feedbackBodyMaxHeight, listenMeaning } from '../feedbackLayout';
 import { isArabicAnswer, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
@@ -51,6 +51,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   // translate_select showed its options with both gender forms (open item I12); its correct answer does too.
   const bothForms = exercise.kind === 'translate_select';
   const v = result.verdict;
+  const meaning = listenMeaning(exercise, lexicon);
   // The "correct answer" card (D4: also after a correct speak_respond, so its model answer is always seen and heard).
   const answerLabel = answerCardLabel({
     kind: exercise.kind,
@@ -153,6 +154,16 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
             <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} bothForms={bothForms} />
           </LabelCard>
         )}
+        {meaning ? (
+          <View testID="feedback-meaning" style={[styles.explain, { backgroundColor: c.surface }]}>
+            <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
+              פירוש
+            </AppText>
+            <AppText variant="heBody" style={{ textAlign: 'auto' }}>
+              {meaning}
+            </AppText>
+          </View>
+        ) : null}
         {isDialogue &&
           lineResults.map((l, i) =>
             l.verdict === 'wrong' ? (

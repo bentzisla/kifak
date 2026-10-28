@@ -62,6 +62,7 @@ exercises:
   - بعيد
   - يمين
 - kind: listen_type
+  meaningHe: 'איפה הדואר?'
   audio:
     ar: وين البوسطة؟
     heTranslit: וֵין אִלְבּוֹסְטַה?

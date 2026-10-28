@@ -93,6 +93,7 @@ exercises:
       heTranslit: לֻע'ַה
     he: שפה
 - kind: listen_type
+  meaningHe: 'אני {לומד|לומדת} ערבית'
   audio:
     ar: بتعلّم عربيّ
     heTranslit: בִּתְעַלַּם עַרַבִּי

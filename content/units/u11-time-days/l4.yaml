@@ -89,6 +89,7 @@ exercises:
   - اثنين
   answer: 0
 - kind: listen_type
+  meaningHe: 'אני אבוא ביום שישי'
   audio:
     ar: رح أجي يوم الجمعة
     heTranslit: רַח אַגִ'י יוֹם אִלְג'ֻמְעַה

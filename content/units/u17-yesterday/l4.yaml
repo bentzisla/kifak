@@ -39,6 +39,7 @@ exercises:
   - ar: إحنا أكلنا حمص
     heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
 - kind: listen_type
+  meaningHe: 'כרים עבד בחיפה.'
   audio:
     ar: كريم اشتغل في حيفا.
     heTranslit: כַּרִים אִשְׁתַעַ'ל פִי חֵיפַא.

@@ -94,6 +94,7 @@ exercises:
     he: יום הולדת
   explainHe: '{ar:فصح} הוא אותו שורש כמו "פסח": גם פסח היהודי נקרא בערבית {ar:عيد الفصح}.'
 - kind: listen_type
+  meaningHe: 'יום הולדת שמח!'
   audio:
     ar: عيد ميلاد سعيد!
     heTranslit: עִיד מִילַאד סַעִיד!

@@ -55,6 +55,7 @@ exercises:
   - معلقة
   - شاي
 - kind: listen_type
+  meaningHe: 'איפה הכפית?'
   audio:
     ar: وين المعلقة؟
     heTranslit: וֵין אִלְמַעְלַאַה?
@@ -171,6 +172,9 @@ exercises:
     text:
       ar: يسلمو!
       heTranslit: יִסְלַמוּ!
+    alsoAccept:
+    - ar: شكرا!
+      heTranslit: שֻכְּרַן!
 - kind: say_he_to_ar
   promptHe: התה חם מאוד
   target:

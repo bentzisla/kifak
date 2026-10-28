@@ -106,6 +106,7 @@ exercises:
     ar: أيّ كلمة؟
     heTranslit: אַיּ כִּלְמֶה?
 - kind: listen_type
+  meaningHe: 'לא הבנתי את המשפט'
   audio:
     ar: ما فهمت الجملة
     heTranslit: מַא פְהִמְת אִלְג'ֻמְלֶה

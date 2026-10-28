@@ -315,14 +315,21 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       const next = nextGlossHint(hintRef.current, id, glosses, tap, where);
       setHint(next);
       if (next) lightHaptic();
-      // After the first hint of an exercise, further hints open at once: each one shown is recorded.
+      // After the first hint of an exercise, further hints open at once: each one shown is recorded. A learner who has
+      // taken a hint before on this device knows its cost: the hint opens at once too, and is taken (Ben's report
+      // 2026-10-25, u10.l8: "don't show this again"). The "רמז" chip and the feedback's hint list still say it.
       if (next && hintedRef.current) recordReveal(next);
+      else if (next?.hint && hintModeRef.current !== 'none' && useAppStore.getState().hintCostSeen) {
+        setHintedAt(showing);
+        recordReveal(next);
+      }
     },
-    [lookupGloss, tapGloss, recordReveal],
+    [lookupGloss, tapGloss, recordReveal, showing],
   );
   const takeHint = useCallback(() => {
     setHintedAt(showing);
     recordReveal(hintRef.current);
+    void useAppStore.getState().markHintCostSeen();
   }, [showing, recordReveal]);
   const isRevealed = useCallback((place: GlossPlace) => isRevealedAt(revealed, place), [revealed]);
   const dismissGloss = useCallback(() => setHint(null), []);

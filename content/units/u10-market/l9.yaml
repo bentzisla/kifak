@@ -37,6 +37,7 @@ exercises:
 - kind: intro_card
   item: w.kundara
 - kind: listen_type
+  meaningHe: 'הבגדים בשוק יותר זולים'
   audio:
     ar: الأواعي في السوق أرخص
     heTranslit: אִלְאַוַאעִי פִי אִסּוּא אַרְחַ'צ
@@ -151,6 +152,9 @@ exercises:
     text:
       ar: تمام، يسلمو!
       heTranslit: תַמַאם, יִסְלַמוּ!
+    alsoAccept:
+    - ar: تمام، شكرا!
+      heTranslit: תַמַאם, שֻכְּרַן!
 - kind: say_he_to_ar
   promptHe: אני רוצה לקנות חולצה ונעליים
   target:

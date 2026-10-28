@@ -36,10 +36,10 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u21.l4 match_pairs (×2) | أروح read as "arwaah". | A2. |
 | u17.l5 dialogue | "More than two speakers in the story." | Not reproduced in current content; watch. |
 | u02.l2 speak (web) | Note about the dagesh in الناصرة (אִנַּאצְרַה). | The transliteration is right; unclear what was wrong; watch. |
-| review speak_respond (1.9.58, unclear) | No note; Abu Samir is ill, "(מדברים עם גבר)" on a named man. | Fixed in 1.9.66 (the note is dropped where the prompt names the addressee, 43 prompts). Mark handled once on phones. |
-| u25.l5 tile_build #5 (×2, 1.9.55, unclear) | "בבקשה … בחום" did not point to الله يخلّيك. | Fixed in 1.9.66: every prompt says what it means ("מילולית: שאלוהים ישמור אותך"), lexicon `he[0]` too. Mark handled once on phones. |
 | u23.l1 warm-up listen_select (1.9.18, audio) | ناوي أروح sounds MSA. | Not triaged yet; with A2 (أروح). |
 | u22.l5 type_ar #11 (1.9.16, marked_wrong) | The learner's word order for "פעם היו כאן הרבה אנשים". | Native check N4. |
+| u08.l7 speak_respond #13 (1.9.81, other) | "No way to know what I should answer" (hears عندَك سؤال؟, prompt "שואלים אם יש לך שאלה"). No screenshot; the prompt names the task. | Watch; act on a second report. |
+| 1.9.86 fixes (8 reports, 2026-10-25 to 10-28) | u10.l9 شكرا and the overlapping miss line, u12.l9 gloss left open, u12.l8 question gloss, u12.l9 slow mic, u12.l9 listen_type meaning, u12.l7 "אם סמיר", u10.l8 hint note. | Fixed in 1.9.86; mark handled once it is on the phone. |
 
 ## 5. Proposed improvements (not started)
 

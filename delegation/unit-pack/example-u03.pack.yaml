@@ -1128,6 +1128,7 @@ lessons:
       ar: أنا من القدس
       heTranslit: אַנַא מִן אִלְאֻדְס
   - kind: listen_type
+    meaningHe: סמירה רוצה חלב
     audio:
       ar: سميرة بدّها حليب
       heTranslit: סַמִירַה בִּדְּהַא חַלִיבּ

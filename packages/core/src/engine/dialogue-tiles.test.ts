@@ -30,3 +30,24 @@ describe('dialogue tile_build line alsoAccept', () => {
     expect(checkAnswer(dialogue(), placed(['في', 'حدا', 'من', 'حيفا', 'هون؟']), ctx).verdict).toBe('wrong');
   });
 });
+
+// A dialogue `speak` line accepts the other answers to its hint in `alsoAccept` (Ben's report 2026-10-26, u10.l9).
+describe('dialogue speak line alsoAccept', () => {
+  const dialogue = (alsoAccept?: string[]): Exercise => ({
+    kind: 'dialogue',
+    lines: [
+      { speaker: 'samira', text: ar('تمام') },
+      { speaker: 'user', text: ar('تمام، يسلمو!'), userTask: 'speak', hintHe: 'הסכם והודה', ...(alsoAccept ? { alsoAccept: alsoAccept.map(ar) } : {}) },
+    ],
+  });
+  const said = (transcript: string) => ({ kind: 'dialogue' as const, lines: [{ kind: 'stt' as const, transcript }] });
+
+  it('accepts an authored alternative, and the line stays the answer shown', () => {
+    const r = checkAnswer(dialogue(['تمام، شكرا!']), said('تمام شكرا'), ctx);
+    expect(r.verdict).toBe('correct');
+    expect(r.lines?.[0]?.correctAnswer).toMatchObject({ ar: 'تمام، يسلمو!' });
+  });
+  it('without alsoAccept the alternative is a miss', () => {
+    expect(checkAnswer(dialogue(), said('تمام شكرا'), ctx).verdict).toBe('wrong');
+  });
+});

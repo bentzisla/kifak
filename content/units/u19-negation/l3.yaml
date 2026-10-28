@@ -107,6 +107,7 @@ exercises:
 - kind: intro_card
   item: g.negation
 - kind: listen_type
+  meaningHe: 'האוטובוס לא מגיע.'
   audio:
     ar: الباص مش جاي.
     heTranslit: אִלְבַּאס מִש גַ'אי.

@@ -77,7 +77,7 @@ exercises:
     ar: لازم أروح.
     heTranslit: לַאזִם אַרוּח.
 - kind: say_he_to_ar
-  promptHe: אל תטרחי (מדברים עם אם סמיר)
+  promptHe: אל תטרחי (מדברים עם אום סמיר)
   target:
     ar: لا تغلّبي حالِك.
     heTranslit: לַא תְע'ַלְּבִּי חַאלִכּ.

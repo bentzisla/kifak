@@ -508,7 +508,14 @@ function validateDialogueLine(ctx, file, line, where) {
   }
   if (line.userTask === 'say') validateSayLine(ctx, file, line, where);
   else if (line.userTask === 'tile_build' && line.alsoAccept !== undefined) validateTileLineAlternatives(report, file, line, where);
-  else if (line.alsoAccept !== undefined) report.error(file, `${where}.alsoAccept`, 'alsoAccept is only for a userTask "say" or "tile_build" line (ADR 0021 §1)');
+  else if ((line.userTask ?? 'speak') === 'speak' && line.alsoAccept !== undefined) {
+    // A speak line's other answers to its hint (u10.l9: شكرا for يسلمو), accepted by the recognizer like `text`.
+    if (!Array.isArray(line.alsoAccept)) report.error(file, `${where}.alsoAccept`, 'alsoAccept must be an array of ArText');
+    else line.alsoAccept.forEach((t, i) => {
+      if (!isObj(t) || !isStr(t.ar)) report.error(file, `${where}.alsoAccept[${i}]`, 'alsoAccept entries must be ArText');
+    });
+  }
+  else if (line.alsoAccept !== undefined) report.error(file, `${where}.alsoAccept`, 'alsoAccept is only for a userTask "say", "speak" or "tile_build" line (ADR 0021 §1)');
   if (line.userTask === 'tile_build' && line.distractors !== undefined && !Array.isArray(line.distractors)) {
     report.error(file, `${where}.distractors`, 'distractors must be an array');
   } else if (line.userTask === 'tile_build') {
@@ -852,6 +859,10 @@ function validateExercise(ctx, file, ex, where) {
     case 'type_translit': case 'listen_type':
       if (!Array.isArray(ex.answers) || ex.answers.length === 0) report.error(file, where, `${ex.kind} needs non-empty answers`);
       else if (ex.kind === 'listen_type') checkTranslitAnswerable(ctx, file, ex, where);
+      // The meaning is shown after the check (Ben's report 2026-10-28, u12.l9); an item id's audio has the item's own.
+      if (ex.kind === 'listen_type' && isObj(ex.audio) && !(isStr(ex.meaningHe) && ex.meaningHe.trim() !== '')) {
+        report.error(file, `${where}.meaningHe`, 'a listen_type whose audio is a text needs a non-empty meaningHe (its Hebrew meaning, shown after the check)');
+      }
       break;
     case 'tile_build':
       checkTileDistractors(report, file, where, normalizeArabic, [ex.answer, ...(Array.isArray(ex.alsoAccept) ? ex.alsoAccept : [])].flatMap(arTextWords), ex.distractors);

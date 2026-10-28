@@ -107,6 +107,7 @@ exercises:
   - عنوان
   - شبكة
 - kind: listen_type
+  meaningHe: 'כן, אני {שומע|שומעת} אותך.'
   audio:
     ar: آه، بسمعك.
     heTranslit: אַהּ, בִּסְמַעַכּ.

@@ -69,6 +69,7 @@ exercises:
     heTranslit: אַבְּל שַהְר
   answer: 0
 - kind: listen_type
+  meaningHe: 'מה התאריך היום?'
   audio:
     ar: شو التاريخ اليوم؟
     heTranslit: שוּ אִתַּארִיח' אִלְיוֹם?
