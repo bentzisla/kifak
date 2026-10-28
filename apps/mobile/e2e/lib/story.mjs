@@ -5,10 +5,12 @@
 //   await playNarration({ p });                            // "הבא" until the dialogue is over
 //
 // The first meaning check of the whole run is answered WRONG first, then right, to exercise the retry path.
+// The second story of the run is played by ear and then "ישר לשאלות": only its checks, with the lines hidden.
 
 let triedWrong = false;
 let triedPhrase = false;
 let shotBuild = false;
+let storiesPlayed = 0;
 
 const sel = (id) => `[data-testid="${id}"]:visible`;
 const flat = (s) => s.replace(/[ً-ٰٟ،؟?!.,]/g, '').replace(/\s+/g, '');
@@ -51,6 +53,45 @@ export async function playStory({ p, ex, click, pause, tiles, rg, shot = async (
   await p.locator(sel('story-intro')).first().waitFor({ timeout: 8000 });
   const heard = await p.evaluate(() => (window.__audioTrace || []).length);
   await shot('story-1-intro');
+  const questionsOnly = storiesPlayed++ === 1 && (await p.locator(sel('story-listen-first')).count()) > 0;
+  if (questionsOnly) {
+    // The whole pass plays; then "ישר לשאלות" asks only the checks, each under its hidden line.
+    await click('story-listen-first');
+    await p.locator(sel('story-questions-only')).first().waitFor({ timeout: 180000 });
+    await shot('story-6-heard');
+    await click('story-questions-only');
+    for (const [i, line] of ex.lines.entries()) {
+      const check = line.check;
+      if (!check) continue;
+      for (let k = 0; k < 5 && !(await vis(`story-check-${i}`)); k++) await clickNext();
+      await p.locator(sel(`story-check-${i}`)).first().waitFor({ timeout: 5000 });
+      const hiddenAt = check.kind === 'reply' ? i - 1 : i;
+      if (hiddenAt >= 0 && !(await vis(`story-hidden-${hiddenAt}`))) throw new Error(`story questions: line ${hiddenAt} is not hidden while check ${i} is open`);
+      if (check.kind === 'reply') {
+        const want = flat(line.text.ar);
+        const idx = await p.evaluate(({ i, want }) => {
+          const flat = (s) => s.replace(/[ً-ٰٟ،؟?!.,]/g, '').replace(/\s+/g, '');
+          const opts = [...document.querySelectorAll(`[data-testid="story-check-${i}"] [data-testid^="story-option-"]`)];
+          return opts.findIndex((el) => flat(el.innerText).includes(want));
+        }, { i, want });
+        if (idx < 0) throw new Error(`story questions line ${i}: the reply option is not on screen`);
+        await inCheck(i, `story-option-${idx}`).click({ timeout: 5000 }); await pause();
+      } else if (check.kind === 'meaning') {
+        await inCheck(i, `story-option-${await meaningIndex(i, check)}`).click({ timeout: 5000 }); await pause();
+      } else {
+        await tiles(rg(line.text).ar);
+        await click('story-build-check');
+      }
+      if (await vis(`story-hidden-${i}`)) throw new Error(`story questions: line ${i} stays hidden after its check`);
+    }
+    await shot('story-7-questions-done');
+    for (const [j, line] of ex.lines.entries()) {
+      if (!line.check && !ex.lines[j + 1]?.check && (await vis(`story-line-${j}`))) throw new Error(`story questions: line ${j} (no check) is on screen`);
+    }
+    for (let k = 0; k < 10 && (await vis('story-next')); k++) await clickNext();
+    await pause(500);
+    return;
+  }
   // Listening first (audit PED-04): start the pass; "מתחילים" stops it and the story opens as usual.
   if (await p.locator(sel('story-listen-first')).count()) {
     await click('story-listen-first');
