@@ -12,7 +12,7 @@ This project is designed so that expensive models make the few decisions that ma
 | **T2 Specifier** | Sonnet-class | Unit specs (`docs/curriculum/uXX.md`), screen/feature specs, design system, lesson YAML for new units, code for non-trivial modules (lesson engine, sync, speech), reviewing T3 output | Changing a 🔒 decision or the curriculum constitution (`04-curriculum.md` §2–4) — escalate instead |
 | **T3 Executor** | Haiku, Gemini Flash, DeepSeek, etc. | Exercise variants & distractors from an approved unit spec, translations/transliterations to check, UI components from a screen spec, tests from a spec, mechanical refactors | Inventing new vocabulary, deciding dialect questions, touching `docs/` |
 
-**Humans:** a native Levantine speaker approves all Arabic before merge (`reviewStatus: native_approved`). No model can set that status.
+**Humans:** a native Levantine speaker approves Arabic (`reviewStatus: native_approved`); no model can set that status. No reviewer is available for now ([ADR 0024](../docs/adr/0024-work-without-a-native-reviewer.md)): Arabic merges as `draft` after the validator, the review checklist and Ben's listening, and every doubt goes to [docs/native-review-backlog.md](../docs/native-review-backlog.md) or a `# TODO(native)`.
 
 ## Flow
 
@@ -23,7 +23,7 @@ T1 writes/updates constitution docs + template
         └─▶ T2 splits leaf work into T3 briefs (templates/t3-task.md)  →  T3 output
               └─▶ automated gate  →  T2 reviews with templates/review-checklist.md
   └─▶ T1 spot-checks (≥ 1 in 5 units fully, all grammar tips, all msaContrast cards)
-  └─▶ native review  →  merge
+  └─▶ merge as draft  (native review deferred, ADR 0024)
 ```
 
 ## Cursor subagents (ADR 0006)

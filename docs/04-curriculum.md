@@ -229,4 +229,6 @@ Course (Levantine-PS for Hebrew speakers)
 2. **ביקורת מודל ברמה גבוהה** (Sonnet/Opus) לפי [review checklist](../delegation/templates/review-checklist.md).
 3. **ביקורת דובר ילידי** — חובה לפני מיזוג ל-`main` של תוכן. סימון `reviewStatus: native_approved` + שם הבודק.
 4. **הקלטה** רק אחרי אישור ילידי.
+
+> **מצב נוכחי (2026-10-28, [ADR 0024](adr/0024-work-without-a-native-reviewer.md)):** אין כרגע בודק דובר ערבית, ולכן שלבים 3–4 מושהים. תוכן נכנס ל-`main` ומוקלט כ-`draft` אחרי שלבים 1–2 והאזנה של בן. צורה שכבר נלמדת לא מוחלפת לפי דעה של מודל (אפשר לקבל חלופה מתועדת), ותיקונים משתמשים בערבית שהקורס כבר מלמד. כל שאלה לדובר ילידי נרשמת ב-[native-review-backlog.md](native-review-backlog.md). אף פריט לא מסומן `native_approved`.
 5. **טלמטריה אחרי השקה:** תרגיל עם שיעור כישלון > 40% או דיווחי "התשובה שלי צריכה להתקבל" > 3% → חוזר לביקורת.

@@ -70,7 +70,7 @@ Effort: S under 2 hours, M under a day, L more. Tier: who should do it (Opus for
 | 13 | **Privacy:** write a privacy policy page (Worker static) and link it from Settings and `app.json`; fix the mic permission text (recordings are kept on the device); disclose the Google cloud recognizer fallback | SEC-01–SEC-03, DOC-05, UX-06, UX-08 | M | Opus |
 | 14 | **Azure off for good:** amend ADR 0015 to "no new Azure clip, ever"; make Azure opt-in in the tools (`--allow-azure`) with a list of existing Azure keys that may only shrink and a gate test; fix the docs that still say Azure is the default | AUD-02, DOC-04 | S | Sonnet |
 | 15 | **Transliteration after u17:** replace the section switch with per-item fading in every section, keep the reveal tap, tell the learner when it changes | PED-03 | M | Opus (decision D1) |
-| 16 | **Source and review system:** a sources registry and decisions log in the repo; mark the AI-written "native review" answers as unverified and re-ask those questions; an audio-first native review page batched by importance; a second native reviewer from another town | SRC-01–SRC-03, SRC-06, SRC-07, SRC-09, SRC-11, SRC-13 | M | Opus (decision D3) |
+| 16 | **Source and review system** (the native parts deferred, ADR 0024; sources and decisions log go ahead in wave 3): a sources registry and decisions log in the repo; mark the AI-written "native review" answers as unverified and re-ask those questions; an audio-first native review page batched by importance; a second native reviewer from another town | SRC-01–SRC-03, SRC-06, SRC-07, SRC-09, SRC-11, SRC-13 | M | Opus (decision D3) |
 | 17 | **Importance tiers:** re-derive tiers from real-world frequency (a Levantine frequency list plus judgment), not from course reuse; fix the hand-set u25–u29 tiers | CX-01, CA-11, TCP-12 | M | Opus |
 | 18 | **Transliteration consistency sweep:** dagesh on ב for ب (336 places; no clip key changes), holam placement, shadda gaps (حمّص, شبّاك), the `-ـو`/`-ـه` and kasra positions, final ص/ض | CA-01, CB-11–CB-13, CB-30, CD-12–CD-15, QA-09 | M | Sonnet |
 | 19 | **Never-graded items:** 13 items are introduced but never tested and get an unearned `good` at lesson end; add an exercise for each and a validator rule (warning, then error) | CX-05, CC-X03, CD-10, CB-19 | S | Sonnet |
@@ -90,7 +90,7 @@ Effort: S under 2 hours, M under a day, L more. Tier: who should do it (Opus for
 
 ## 3. Decisions (all accepted by Ben on 2026-10-25)
 
-Ben accepted every recommendation below on 2026-10-25. D17: من فضلك is accepted as spoken Arabic. The app was also renamed **כיפכ** (from كيفك), with the ids `kifak` / `com.bentzisla.kifak` (D8). Wave 0 shipped in PR 201; wave 1 in PRs 202–206 and release 1.9.81. Still waiting on Ben: the privacy-policy contact and a second native reviewer.
+Ben accepted every recommendation below on 2026-10-25. D17: من فضلك is accepted as spoken Arabic. The app was also renamed **כיפכ** (from كيفك), with the ids `kifak` / `com.bentzisla.kifak` (D8). Wave 0 shipped in PR 201; wave 1 in PRs 202–206 and release 1.9.81. Still waiting on Ben: the privacy-policy contact. **Native review is deferred** (Ben, 2026-10-28, [ADR 0024](../../adr/0024-work-without-a-native-reviewer.md)): the second native reviewer of D3 and every item below that needs a native ear are indexed in [native-review-backlog.md](../../native-review-backlog.md); waves 3–5 (§12) go on without them.
 
 Each of these changes what the learner gets, so none is fixed without your word.
 
@@ -142,7 +142,7 @@ Each of these changes what the learner gets, so none is fixed without your word.
 - **Tips that teach something false:** يسلمو as the reply to thanks (CA-03); the ث tip (CA-04); قريب/بعيد "never change for gender" (CA-05); سبح ↔ שחה as cognates (CB-04); أحلى ↔ אחלה called a false friend (it is a cognate, CC-2101); "the verb doesn't change after رح" (CC-2001); مشغول agrees with the line vs the person, both said (CB-07); the female guest addresses the male host in the feminine (CD-03).
 - **Lines that are wrong:** شو عملت جودي؟ transliterated as "I/you did" (CC-2401); سبحت with ש (CC-1701); "{שאל|שאלי} אותך" is ungrammatical (CC-1801); "{תיפגש|תיפגשי} את" (CA-15); mixed-script typos "ليش לأ؟", "לم" (CA-16); MSA case ending الحَمْدُ (CA-18); أخوو in u07.l4 (QA).
 - **Dialogues that don't hold together:** u15.l5 phone call (CB-02); u01.l5 and u02.l5 greeting loops (CA-08, CA-09); the u12.l5 job question (CB-08).
-- **Needs a native check:** short number forms before nouns (خمس شيكل) and teens in -ar (CA-06); دان for "ear" (SRC-08); معلش vs معليش; مضطرّ vs مجبور; أسبح على البحر vs بالبحر (CC-2004); اتجوّز spelling; من فضلك (D17).
+- **Needs a native check** (deferred, in [native-review-backlog.md](../../native-review-backlog.md) §5): short number forms before nouns (خمس شيكل) and teens in -ar (CA-06); دان for "ear" (SRC-08); معلش vs معليش; مضطرّ vs مجبور; أسبح على البحر vs بالبحر (CC-2004); اتجوّز spelling; من فضلك (D17).
 
 ### 4.4 Scope, frequency and recycling
 - **Importance tiers are inverted** (CX-01): mother, year, week, door, eye and خلص are tier 5 ("rare"); air conditioner and technician are tier 1–2. The tool ranks by how often the course reuses an item, not by real-world frequency. Reviews spend time on the wrong words.
@@ -160,7 +160,7 @@ Each of these changes what the learner gets, so none is fixed without your word.
 - **docs/04 is stale against the lexicon** (SRC-04): it still lists هم for "they" and describes ج as "ג' רכה כמו ז'קט".
 - **Religious and cultural content** has had no review by someone from the community it describes (SRC-13).
 
-**Proposed source and review system** (details in [reports/curriculum-sources.md](reports/curriculum-sources.md)):
+**Proposed source and review system** (steps 3–6 wait for a native, see [native-review-backlog.md](../../native-review-backlog.md) §2; steps 1–2 go ahead in wave 3; details in [reports/curriculum-sources.md](reports/curriculum-sources.md)):
 1. `docs/curriculum/sources.md`: which reference decides what (Olive Tree Dictionary for lexicon and spelling; a Palestinian corpus such as Curras for attestation; the teacher for the Galilee forms; Madrasa only as a fallback, never to change settled choices).
 2. `docs/curriculum/decisions.md`: one row per settled form (form, decision, who, date, source), seeded from the teacher's sheet and the K/N items.
 3. Re-label the AI-written review answers as unverified; list the decisions that depended on them and re-ask those.
@@ -250,14 +250,40 @@ DOC-01 Continue docs say "no review step" (there are five Continue actions); DOC
 
 ## 12. Proposed plan in waves
 
-| Wave | Content | Size |
+| Wave | Content | Size | State |
+|---|---|---|---|
+| 0 | Section 0 (push, rescue, back up, ignore secrets, sync main) | 30 min | Done (PR 201) |
+| 1 | Grading and content bugs that hurt learners now: Top-30 #1–#7, #10, #11, #19, mourning items, u15.l5 dialogue, false tips (4.3) | 2–3 days | Done (PRs 202–206, 1.9.81) |
+| 2 | Safety nets: #8 release gate, validator rules (byGender third person, intro before test, MSA inside `{ar:}`, select answer = line text, every item graded, template packs validate), #14 Azure guard, #12 data fixes, #13 privacy, #9 lesson loss | 2–3 days | Done (PRs 215–216); the privacy policy waits on its contact (open-items D13) |
+| 3 | Curriculum quality without a native (§12.1) | about 1 week | Open |
+| 4 | Teaching methods: #20 listening, #23 checkpoints, #24 interleaving, #21 transformation drills, #22 pronunciation and Section 0, spaced re-listening, compare-to-native (ADRs where needed), under the rules of §12.2 | 2–3 weeks | Open |
+| 5 | Scale and maintainability: #28 size, #30 IndexedDB, exercise-kind table, lesson controller, ESLint, CLAUDE.md slim and ADR index, release runbook, docs refresh, worktree and branch cleanup. No native dependency. | 1–2 weeks | Open |
+
+### 12.1 Wave 3 without a native reviewer
+
+Ben, 2026-10-28: no native reviewer for now ([ADR 0024](../../adr/0024-work-without-a-native-reviewer.md)). Wave 3 was "1 week plus native time"; it now does only what needs no native ear, in this order, one PR each. The native parts (the review page, a second reviewer, every item check, the tier-1 confirmation) are in [native-review-backlog.md](../../native-review-backlog.md).
+
+| Step | Content | Findings |
 |---|---|---|
-| 0 | Section 0 (push, rescue, back up, ignore secrets, sync main) | 30 min |
-| 1 | Grading and content bugs that hurt learners now: Top-30 #1–#7, #10, #11, #19, mourning items, u15.l5 dialogue, false tips (4.3) | 2–3 days |
-| 2 | Safety nets: #8 release gate, validator rules (byGender third person, intro before test, MSA inside `{ar:}`, select answer = line text, every item graded, template packs validate), #14 Azure guard, #12 data fixes, #13 privacy, #9 lesson loss | 2–3 days |
-| 3 | Curriculum quality and authority: #16 sources and review system, #17 tiers, #18 transliteration sweep, glosses, msaContrast notes, unit specs, docs/04, core verb gaps via catch-up, recycling plan | 1 week plus native time |
-| 4 | Teaching methods: #20 listening, #23 checkpoints, #24 interleaving, #21 transformation drills, #22 pronunciation and Section 0, spaced re-listening, compare-to-native (ADRs where needed) | 2–3 weeks |
-| 5 | Scale and maintainability: #28 size, #30 IndexedDB, exercise-kind table, lesson controller, ESLint, CLAUDE.md slim and ADR index, release runbook, docs refresh, worktree and branch cleanup | 1–2 weeks |
+| W3-0 | The native backlog, ADR 0024, this plan | SRC-11, CD-11 |
+| W3-1 | Sources and decisions log: `docs/curriculum/sources.md` (which reference decides what, the Madrasa fallback rules) and `docs/curriculum/decisions.md` (one row per settled form: form, decision, who, date, source, seeded from Ben's rules and the teacher's notes); the earlier review files marked "provenance unverified" and the decisions resting only on them listed as `proposed`; docs/04 §2–§3 rows that contradict the lexicon (هم / هنّي, the ج description); the `model_reviewed` claims in specs | SRC-02 (labels only), SRC-04, SRC-09, SRC-18 |
+| W3-2 | Cheap contradictions and the level list: validator error when a `level-vocab.yaml` word's Arabic is not among its item's forms, and the 25 mismatched rows fixed (mapping or `plan`, never a changed taught form); كام out of `hearAlso` (D2) | SRC-06, SRC-08 (كام) |
+| W3-3 | Transliteration consistency sweep (dagesh on ب, holam, shadda gaps, final ص/ض), only where docs/04 §4 already decides; no clip key may change, or the line waits for a take | #18: CA-01, CB-11–CB-13, CB-30, CD-13, QA-09 |
+| W3-4 | Importance tiers from real-world frequency and judgment (a frequency list plus the course's core sets), the hand-set u25–u29 tiers fixed; tier 1 marked for a later native check | #17: CX-01, CA-11, TCP-12 |
+| W3-5 | Hebrew side: distinct first glosses for colliding items, glosses of the backlog's §5 "add the gloss" rows, `msaContrast` notes in learner language, Arabic outside `{ar:}` in Hebrew copy | CX-08, CX-19, CB-03, CB-16, QA-07, QA-08 |
+| W3-6 | Dialogues and stories that do not hold together, rewritten from lines the course already teaches (preferably lines with clips); new clips go to Ben's ear | CB-02, CB-08, CB-17, CB-28, CC-1704, CC-1705, CC-1805, CC-1902, CC-2104, CC-2402, CA-22, CD-18 |
+| W3-7 | Accept attested alternatives the backlog lists as "accept them" (CC-2103, CC-2301, CA-06 short forms when typed), and swap the CC-2201 distractor | backlog §5 |
+| W3-8 | Unit specs synced with the content (or marked "content is the authority") | CB-10, CA-33, CD-28 |
+| W3-9 | Recycling and missing core verbs: recall sentences of earlier units in u17–u24 (`say_he_to_ar`, existing Arabic only, ADR 0019); the missing present-tense forms (ما بفهم, بشوف, بعمل…) as `level-vocab.yaml` rows and catch-up lessons written as draft (ADR 0024 §4), with takes Ben picks | CX-02, CX-03, CC-X02 |
+
+Not in wave 3 any more: the native review page, the second reviewer, `tools/corpus-check` (optional, a later wave if a usable corpus licence is found), every K/N item.
+
+### 12.2 Waves 4–5 without a native reviewer
+
+- Transformation and substitution drills (#21) use frames and fills built from taught items only; a fill that would be new Arabic waits in the backlog.
+- Minimal pairs and Section 0 sounds (#22) use real word pairs the lexicon already has, with their existing clips; no new recorded words without Ben's ear, and the pronunciation claims of a sound card stay with what docs/04 §2 already settles.
+- Listening upgrades (#20), checkpoint recall turns (#23) and interleaving (#24) change the player and the order of existing content, not the Arabic.
+- Wave 5 has no native dependency.
 
 Each wave ends with a release per the project's routine (version bump, What's new, phone build, web deploy).
 
