@@ -13,3 +13,4 @@ export * from './text/context-gloss';
 export * from './sync';
 export * from './signals';
 export * from './text/hebrew';
+export * from './lesson';

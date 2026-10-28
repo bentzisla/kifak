@@ -1,5 +1,6 @@
-import { glossHintMode, type GlossHintMode, type PhraseGloss, type TapGloss, type WordGloss } from '@app/core';
 import type { Exercise } from '@app/content-schema';
+import { glossHintMode, type GlossHintMode, type PhraseGloss, type TapGloss } from '../text/context-gloss';
+import type { WordGloss } from '../text/word-gloss';
 
 /**
  * The gloss popup that is open: which tapped word opened it (`id`, one per rendered word, never its text) and the
