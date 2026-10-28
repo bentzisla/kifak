@@ -22,7 +22,8 @@ import {
 } from './index';
 
 const bundle = course as unknown as CourseBundle;
-const lessons: Lesson[] = bundle.units.flatMap((u) => u.lessonsData);
+// Path lessons only: Section 0's sound lessons (u00) are listening-only and come first in the bundle.
+const lessons: Lesson[] = bundle.units.filter((u) => u.section !== 0).flatMap((u) => u.lessonsData);
 const ctxFor = (g: Gender): AnswerContext => ({ addressGender: g, lexicon: bundle.lexicon });
 const open = { skipSpeaking: false, skipListening: false };
 

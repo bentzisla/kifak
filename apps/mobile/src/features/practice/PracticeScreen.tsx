@@ -4,7 +4,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { course, lexicon, useAppStore } from '@/data';
+import { course, lexicon, soundLessons, useAppStore } from '@/data';
 import { learnedWordCount } from '@/features/words/learned';
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
@@ -12,10 +12,11 @@ import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
 
 /**
- * Practice tab (docs/screens/practice.md, v1): only "smart review".
+ * Practice tab (docs/screens/practice.md): "smart review", the learned words, and the sound lessons.
  *  - items learned and due: review of the <= 15 most overdue;
  *  - items learned, none due: "extra practice" on the weakest learned items (v1 choice, see pickExtraPracticeItems);
  *  - nothing learned yet: disabled button + explanation.
+ *  - "צלילים": Section 0's minimal-pair lessons (docs/07 U00, full scan #22), off the guided path, open at any time.
  */
 export default function PracticeScreen() {
   const { theme } = useTheme();
@@ -37,6 +38,7 @@ export default function PracticeScreen() {
     [gender, steps, path, lessonProgress],
   );
   const noWords = wordCount === 0;
+  const sounds = useMemo(soundLessons, []);
   const [busy, setBusy] = useState(false);
   const [empty, setEmpty] = useState(false);
 
@@ -167,6 +169,37 @@ export default function PracticeScreen() {
             {noWords ? null : <Icon name="chevron" size={18} color="textTertiary" />}
           </Pressable>
         </Card>
+
+        {sounds.length > 0 ? (
+          <Card variant="flat" style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
+            <View style={{ paddingHorizontal: theme.space.s5, paddingTop: theme.space.s4, gap: 2 }}>
+              <AppText variant="heBodyStrong">צלילים</AppText>
+              <AppText variant="heSmall" color="textSecondary">
+                לשמוע את מה שאין בעברית: זוגות מילים שנבדלות בצליל אחד
+              </AppText>
+            </View>
+            {sounds.map((l, i) => {
+              const done = lessonProgress[l.id] !== undefined;
+              const title = l.titleHe ?? `שיעור ${i + 1}`;
+              return (
+                <Pressable
+                  key={l.id}
+                  testID={`open-sounds-${l.id}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={`צלילים, ${title}${done ? ', עשית' : ''}`}
+                  onPress={() => router.push(`/lesson/${l.id}`)}
+                  style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s3 }}
+                >
+                  <Icon name={done ? 'checkCircle' : 'speaker'} size={22} color={done ? 'success' : 'primary'} />
+                  <AppText variant="heBody" style={{ flex: 1 }}>
+                    {title}
+                  </AppText>
+                  <Icon name="chevron" size={18} color="textTertiary" />
+                </Pressable>
+              );
+            })}
+          </Card>
+        ) : null}
       </ScrollView>
     </Screen>
   );

@@ -468,11 +468,12 @@ function validateUnit(ctx, file, unit) {
   }
   if (!Array.isArray(unit.lessons) || unit.lessons.length === 0) report.error(file, 'lessons', 'Unit.lessons must be a non-empty array');
   // ADR 0015 §1a: per-character voices are ElevenLabs only (char:<id> keys), so only a unit from u25 on (§5a) may opt in,
-  // and every unit from u27 on (the first new units after Ben's request) must.
+  // and every unit from u27 on (the first new units after Ben's request) must. Section 0 (u00, all ElevenLabs, a third voice
+  // for its minimal pairs) may too.
   const unitNo = Number(/^u(\d+)$/.exec(String(unit.id))?.[1]);
   if (unit.characterVoices !== undefined && typeof unit.characterVoices !== 'boolean') {
     report.error(file, 'characterVoices', 'Unit.characterVoices must be true or false');
-  } else if (unit.characterVoices && !(unitNo >= 25)) {
+  } else if (unit.characterVoices && !(unitNo >= 25) && unit.section !== 0) {
     report.error(file, 'characterVoices', 'characterVoices is only for units from u25 on (ADR 0015 §1a, §5a: their audio is ElevenLabs only)');
   } else if (!unit.characterVoices && unitNo >= 27) {
     report.error(file, 'characterVoices', 'a unit from u27 on sets characterVoices: true (ADR 0015 §1a: each character has its own voice)');
@@ -1196,8 +1197,11 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
 
   // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
   const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
+  // Section 0 (docs/07 U00) is listening and discrimination only: no vocabulary to recall, so neither the say_he_to_ar
+  // coverage nor the production ratio applies.
+  const soundsOnly = unit?.section === 0;
   // ADR 0017 §5 / ADR 0019 §1 coverage (an error, see SAY_HE_TO_AR_COVERAGE).
-  if (ctx.sayHeToArCoverage && !isStoryLesson) {
+  if (ctx.sayHeToArCoverage && !isStoryLesson && !soundsOnly) {
     const have = exercises.filter((e) => isObj(e) && e.kind === 'say_he_to_ar').length;
     const [, need] = SAY_HE_TO_AR_MIN.find(([from]) => num >= from) || [0, 0];
     if (have < need) report.error(file, 'exercises', `lesson ${fileLessonKey} has ${have} say_he_to_ar (ADR 0017 §5: at least ${need} from l${SAY_HE_TO_AR_MIN.find(([from]) => num >= from)[0]} on)`);
@@ -1212,7 +1216,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     }
   }
   const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
-  if (num >= 2 && denomList.length > 0 && lesson.type !== 'story') {
+  if (num >= 2 && denomList.length > 0 && lesson.type !== 'story' && !soundsOnly) {
     const prod = denomList.filter((e) => AUTHORING_PRODUCTION_KINDS.has(e.kind)).length;
     if (prod / denomList.length < 0.5) {
       report.error(file, 'exercises', `Production exercises are ${prod}/${denomList.length} = ${Math.round((100 * prod) / denomList.length)}% (must be >= 50% from L2 onward)`);
@@ -1489,7 +1493,8 @@ export function validate(contentDir, options = {}) {
       if (!fs.existsSync(unitFile)) continue;
       let unit;
       try { unit = loadYaml(unitFile); } catch { continue; }
-      const listed = Array.isArray(unit && unit.lessons) ? unit.lessons : [];
+      // Section 0's minimal pairs are words for the ear only, never lexicon items (docs/07 U00).
+      const listed = Array.isArray(unit && unit.lessons) && unit.section !== 0 ? unit.lessons : [];
       for (const key of listed) {
         const lf = path.join(unitPath, `${key}.yaml`);
         if (!fs.existsSync(lf)) continue;

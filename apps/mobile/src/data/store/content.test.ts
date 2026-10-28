@@ -553,9 +553,9 @@ describe('contentStatus', () => {
     await store().init();
     const status = store().contentStatus;
     expect(Object.keys(status)).toHaveLength(83); // u00..u82
-    expect(status.u00).toEqual({ state: 'missing' });
+    expect(status.u00).toEqual({ state: 'bundled' }); // Section 0 (צלילים), off the path
     expect(status.u01).toEqual({ state: 'bundled' });
-    expect(Object.values(status).filter((s) => s.state === 'bundled')).toHaveLength(ALL_BUNDLED.length);
+    expect(Object.values(status).filter((s) => s.state === 'bundled')).toHaveLength(ALL_BUNDLED.length + 1); // + u00, off the path
   });
 
   it('reports the size of a downloaded unit, and of a newer download of a bundled one', async () => {

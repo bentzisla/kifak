@@ -1,0 +1,129 @@
+# Transformation drill (full scan #21, MTH-05, PED-05): one sentence in four forms, heard, built and then changed
+# from memory. Clips: the ear-drill takes Ben chose (tools/tts-eleven/pilots/ear-drills.picks.json). No new items.
+id: u20.l7
+type: grammar
+titleHe: "עובד, עבד, יעבוד"
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: "הווה, שלילה, עבר, עתיד"
+  bodyHe: |-
+    {ar:بشتغل} עכשיו, {ar:ما بشتغل} בשלילה, {ar:اشتغلت} בעבר, {ar:رح أشتغل} בעתיד.
+  examples:
+  - ar: "بشتغل اليوم."
+    heTranslit: "בַּשְׁתְעֵ'ל אִלְיוֹם."
+    speaker: m
+  - ar: "ما بشتغل اليوم."
+    heTranslit: "מַא בַּשְׁתְעֵ'ל אִלְיוֹם."
+    speaker: m
+  - ar: "اشتغلت مبارح."
+    heTranslit: "אִשְׁתַעַ'לְת מְבַּארֵח."
+    speaker: m
+  - ar: "رح أشتغل بكرا."
+    heTranslit: "רַח אַשְׁתְעֵ'ל בֻּכְּרַא."
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "بشتغل اليوم."
+    heTranslit: "בַּשְׁתְעֵ'ל אִלְיוֹם."
+    speaker: m
+  options:
+  - "אני עובד היום."
+  - "אני לא עובד היום."
+  - "עבדתי אתמול."
+  - "אעבוד מחר."
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "ما بشتغل اليوم."
+    heTranslit: "מַא בַּשְׁתְעֵ'ל אִלְיוֹם."
+    speaker: m
+  options:
+  - "אני עובד היום."
+  - "אני לא עובד היום."
+  - "עבדתי אתמול."
+  - "אעבוד מחר."
+  answer: 1
+- kind: tile_build
+  promptHe: "אני {עובד|עובדת} היום."
+  answer:
+    ar: "بشتغل اليوم."
+    heTranslit: "בַּשְׁתְעֵ'ל אִלְיוֹם."
+    speaker: m
+  distractors:
+  - ما
+  - بكرا
+- kind: say_he_to_ar
+  promptHe: "ועכשיו בשלילה: אני לא {עובד|עובדת} היום."
+  target:
+    ar: "ما بشتغل اليوم."
+    heTranslit: "מַא בַּשְׁתְעֵ'ל אִלְיוֹם."
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "اشتغلت مبارح."
+    heTranslit: "אִשְׁתַעַ'לְת מְבַּארֵח."
+    speaker: m
+  options:
+  - "אני עובד היום."
+  - "אני לא עובד היום."
+  - "עבדתי אתמול."
+  - "אעבוד מחר."
+  answer: 2
+- kind: say_he_to_ar
+  promptHe: "ועכשיו בעבר: {עבדתי|עבדתי} אתמול."
+  target:
+    ar: "اشتغلت مبارح."
+    heTranslit: "אִשְׁתַעַ'לְת מְבַּארֵח."
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "رح أشتغل بكرا."
+    heTranslit: "רַח אַשְׁתְעֵ'ל בֻּכְּרַא."
+    speaker: m
+  options:
+  - "אני עובד היום."
+  - "אני לא עובד היום."
+  - "עבדתי אתמול."
+  - "אעבוד מחר."
+  answer: 3
+- kind: say_he_to_ar
+  promptHe: "ועכשיו בעתיד: אני {אעבוד|אעבוד} מחר."
+  target:
+    ar: "رح أشتغل بكرا."
+    heTranslit: "רַח אַשְׁתְעֵ'ל בֻּכְּרַא."
+    speaker: m
+- kind: tile_build
+  promptHe: "אני לא {עובד|עובדת} היום."
+  answer:
+    ar: "ما بشتغل اليوم."
+    heTranslit: "מַא בַּשְׁתְעֵ'ל אִלְיוֹם."
+    speaker: m
+  distractors:
+  - رح
+  - مبارح
+- kind: tile_build
+  promptHe: "{עבדתי|עבדתי} אתמול."
+  answer:
+    ar: "اشتغلت مبارح."
+    heTranslit: "אִשְׁתַעַ'לְת מְבַּארֵח."
+    speaker: m
+  distractors:
+  - بشتغل
+  - اليوم
+- kind: tile_build
+  promptHe: "אני {אעבוד|אעבוד} מחר."
+  answer:
+    ar: "رح أشتغل بكرا."
+    heTranslit: "רַח אַשְׁתְעֵ'ל בֻּכְּרַא."
+    speaker: m
+  distractors:
+  - اشتغلت
+  - اليوم
+- kind: say_he_to_ar
+  promptHe: "אני {עובד|עובדת} היום."
+  target:
+    ar: "بشتغل اليوم."
+    heTranslit: "בַּשְׁתְעֵ'ל אִלְיוֹם."
+    speaker: m

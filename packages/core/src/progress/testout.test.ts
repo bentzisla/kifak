@@ -506,7 +506,8 @@ describe('buildUnitTest (synthetic)', () => {
 });
 
 describe('buildUnitTest (real course)', () => {
-  const noCheckpoint = bundle.units.filter((u) => !u.checkpoint && u.lessonsData.length >= 3);
+  // Section 0 (u00) is off the guided path and teaches no items, so no test-out ever offers its unit test.
+  const noCheckpoint = bundle.units.filter((u) => !u.checkpoint && u.lessonsData.length >= 3 && u.section !== 0);
 
   it('the real course has units without a checkpoint to test this on', () => {
     expect(noCheckpoint.length).toBeGreaterThan(0);

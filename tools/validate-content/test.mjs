@@ -827,6 +827,15 @@ const ratioLesson = (reads, says) => mutated((edit) => edit(L2, (d) => {
 }));
 check('say_he_to_ar counts as a production exercise (6 of 11 passes)', !hasErr(ratioLesson(5, 6), /Production exercises/), JSON.stringify(ratioLesson(5, 6).json.errors));
 check('... and 4 of 11 does not', hasErr(ratioLesson(7, 4), /Production exercises are 4\/11/));
+// Section 0 (docs/07 U00) is listening only: no production ratio, no say_he_to_ar coverage, and it may use character voices.
+const section0 = mutated((edit) => {
+  edit('units/u01-test/unit.yaml', (d) => { d.section = 0; d.characterVoices = true; });
+  edit(L2, (d) => {
+    const read = { kind: 'read_select', prompt: SALAM, options: ['a', 'b'], answer: 0 };
+    d.exercises = [d.exercises[0], ...Array(11).fill(read)];
+  });
+});
+check('a Section 0 lesson needs no production or say_he_to_ar, and may set characterVoices', !hasErr(section0, /Production exercises|say_he_to_ar \(ADR 0017|characterVoices is only/), JSON.stringify(section0.json.errors));
 // Coverage (ADR 0017 §5, ADR 0019 §1): an error, on by default; the valid fixture's l2 has one say_he_to_ar.
 const coverage = (r) => r.json.errors.filter((w) => /say_he_to_ar \(ADR 0017/.test(w.message));
 const dropSay = (d) => { d.exercises = d.exercises.filter((e) => e.kind !== 'say_he_to_ar'); };

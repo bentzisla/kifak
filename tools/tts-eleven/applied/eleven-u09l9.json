@@ -1,0 +1,38 @@
+[
+ {
+  "key": "0bbed888ba455b3b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "بدّي أشرب قهوة.",
+  "sent": "بِدّي أَشرَب أَهْوِهْ."
+ },
+ {
+  "key": "e9fc1841b44a3460",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "بدّك تشرب قهوة؟",
+  "sent": "بِدَّك تشرب أَهْوِهْ؟"
+ },
+ {
+  "key": "fced05711729b206",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّو يشرب قهوة.",
+  "sent": "بدّو يشرب أَهْوِهْ."
+ },
+ {
+  "key": "45905dde29b7b071",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّها تشرب قهوة.",
+  "sent": "بدّها تشرب أَهْوِهْ."
+ }
+]

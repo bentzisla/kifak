@@ -207,3 +207,14 @@ exercises:
           heTranslit: לִסַּא מַא נִמְת. צִרְת תַּעְבַּאנֶה. מַא זַבַּט וַלַא אִשִי. מַע אִסַּלַאמֶה.
     userTask: speak
     hintHe: "{אמור|אמרי} שעוד לא ישנת, ש{נהיית עייף|נהיית עייפה}, ששום דבר לא הסתדר, ו{היפרד|היפרדי}"
+- kind: listen_type
+  # Longer dictation (full scan #20): a line of the previous unit's story, with its clip.
+  meaningHe: "הלכתי לחיפה עם כרים. הלכנו באוטובוס."
+  audio:
+    ar: "رحت على حيفا مع كريم. رحنا بالباص."
+    heTranslit: "רֻחְת עַלַא חֵיפַא מַע כַּרִים. רֻחְנַא בִּלְבַּאס."
+    speaker: f
+  answers:
+  - "رحت على حيفا مع كريم. رحنا بالباص."
+  answersTranslit:
+  - "רֻחְת עַלַא חֵיפַא מַע כַּרִים. רֻחְנַא בִּלְבַּאס."
