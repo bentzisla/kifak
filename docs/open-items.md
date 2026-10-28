@@ -39,7 +39,6 @@ Pulled with the `triage-reports` skill; a report is marked handled only after it
 | u23.l1 warm-up listen_select (1.9.18, audio) | ناوي أروح sounds MSA. | Not triaged yet; with A2 (أروح). |
 | u22.l5 type_ar #11 (1.9.16, marked_wrong) | The learner's word order for "פעם היו כאן הרבה אנשים". | Native check N4. |
 | u08.l7 speak_respond #13 (1.9.81, other) | "No way to know what I should answer" (hears عندَك سؤال؟, prompt "שואלים אם יש לך שאלה"). No screenshot; the prompt names the task. | Watch; act on a second report. |
-| 1.9.86 fixes (8 reports, 2026-10-25 to 10-28) | u10.l9 شكرا and the overlapping miss line, u12.l9 gloss left open, u12.l8 question gloss, u12.l9 slow mic, u12.l9 listen_type meaning, u12.l7 "אם סמיר", u10.l8 hint note. | Fixed in 1.9.86; mark handled once it is on the phone. |
 
 ## 5. Proposed improvements (not started)
 
