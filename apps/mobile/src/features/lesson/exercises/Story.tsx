@@ -28,6 +28,7 @@ import {
   recordFirst,
   solveOpen,
   stepForward,
+  stepToCheck,
   storyRatio,
 } from '../storyFlow';
 import { translitByWord } from '../text';
@@ -45,6 +46,9 @@ type Line = ExerciseProps<'story'>['exercise']['lines'][number];
  * "הצגת התשובה"), and the story goes on from that point.
  * The opening card offers "להאזין קודם בלי טקסט" (audit #20 / PED-04): every line plays in turn with no text on screen,
  * nothing graded, so the learner meets the scene by ear before reading it. "מתחילים" stops it.
+ * Once a pass has reached the end, "ישר לשאלות" (Ben 2026-10-28) skips the reading: only the checks are asked, each under
+ * its line kept hidden with its clip to play again (a `reply` check under the line it answers); a check's line shows once
+ * it is answered. The same first attempts are graded; "המשך" goes on to the next check.
  */
 export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraProgress, setFooter, scrollToEnd, skipListening, onCantListen, lessonId }: ExerciseProps<'story'>) {
   const { theme } = useTheme();
@@ -57,6 +61,8 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
   const audioOn = useAppStore((st) => st.prefs.audioOn);
 
   const [started, setStarted] = useState(false);
+  /** "ישר לשאלות": the lines are not read one by one, only the checks are asked. */
+  const [questionsOnly, setQuestionsOnly] = useState(false);
   const [flow, setFlow] = useState(INITIAL_FLOW);
   const [done, setDone] = useState(false);
   /** line -> the wrong option indexes picked so far. */
@@ -132,7 +138,16 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     if (open) return;
     // One press moves on: the clip that is still playing is stopped, and the next line (or check) appears at once.
     stop();
-    const next = stepForward(lines, flow, silent);
+    const next = (questionsOnly ? stepToCheck : stepForward)(lines, flow, silent);
+    if (next.finished) finish();
+    else setFlow(next.flow);
+  };
+
+  const startQuestions = () => {
+    if (listening !== null) stopListening();
+    const next = stepToCheck(lines, INITIAL_FLOW, silent);
+    setQuestionsOnly(true);
+    setStarted(true);
     if (next.finished) finish();
     else setFlow(next.flow);
   };
@@ -262,10 +277,84 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     );
   };
 
+  const lineRow = (i: number, hidden: boolean, first: boolean, hiddenLabel?: string) => {
+    const line = lines[i]!;
+    const kind = askedKind(line, silent);
+    return (
+      <StoryLineRow
+        key={`line-${i}`}
+        index={i}
+        speaker={line.speaker === 'narrator' ? undefined : castOf(line.speaker)}
+        current={questionsOnly ? hidden : i === flow.shown - 1}
+        first={first}
+        text={line.text}
+        phrases={line.phrases}
+        hidden={hidden}
+        hiddenLabel={hiddenLabel}
+        mark={kind === 'build' ? builds[i] : undefined}
+        playing={playing && i === flow.shown - 1}
+        showTranslit={showTranslit}
+        activePhrase={activePhraseOf(i)}
+        onPhrase={(p) => onPhrase(i, p)}
+        onReplay={silent ? undefined : () => play(line.text, lineAudio(line.speaker))}
+        onReplaySlow={silent ? undefined : () => play(line.text, { ...lineAudio(line.speaker), slow: true })}
+      />
+    );
+  };
+
+  const buildRow = (i: number, line: Line) => (
+    <CheckFrame
+      key={`check-${i}`}
+      line={i}
+      prompt="{בנה|בני} את מה ששמעת"
+      note={(buildMisses[i] ?? 0) > 0 ? { text: 'לא בדיוק. {נסה|נסי} שוב', ok: false } : undefined}
+    >
+      <BuildCheck
+        key={`build-${buildMisses[i] ?? 0}`}
+        line={line}
+        gender={gender}
+        showTranslit={showTranslit}
+        missed={(buildMisses[i] ?? 0) > 0}
+        onSubmit={(tiles) => submitBuild(i, tiles)}
+        onGiveUp={() => giveUpBuild(i)}
+        onCantListen={onCantListen}
+      />
+    </CheckFrame>
+  );
+
   const rows: ReactNode[] = [];
+  if (questionsOnly) {
+    // Only the checks, each under the line it asks about: hidden while the check is open, read once it is answered.
+    const heardLabel = 'הקשיבו שוב…';
+    const placed = new Set<number>();
+    const push = (i: number, hidden: boolean, label?: string) => {
+      if (placed.has(i)) return;
+      placed.add(i);
+      rows.push(lineRow(i, hidden, true, label));
+    };
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]!;
+      const kind = askedKind(line, silent);
+      if (!kind) continue;
+      const solved = flow.solved.includes(i);
+      const isOpen = open?.line === i;
+      if (!solved && !isOpen && !(kind === 'build' && builds[i] !== undefined)) continue;
+      if (kind === 'reply') {
+        if (isOpen && i > 0) push(i - 1, true, heardLabel);
+        rows.push(meaningOrReply(i, line));
+        if (solved) push(i, false);
+      } else if (kind === 'meaning') {
+        push(i, isOpen, heardLabel);
+        rows.push(meaningOrReply(i, line));
+      } else {
+        push(i, builds[i] === undefined);
+        if (isOpen) rows.push(buildRow(i, line));
+      }
+    }
+  }
   // A run of lines by one speaker shows the name and face once, at its first line (a chat's grouping); narration breaks a run.
   let prevSpeaker: string | undefined;
-  for (let i = 0; i < flow.shown + (open?.kind === 'reply' && open.line === flow.shown ? 1 : 0); i++) {
+  for (let i = 0; !questionsOnly && i < flow.shown + (open?.kind === 'reply' && open.line === flow.shown ? 1 : 0); i++) {
     const line = lines[i]!;
     const kind = askedKind(line, silent);
     const shown = i < flow.shown;
@@ -275,47 +364,9 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
     const hidden = kind === 'build' && builds[i] === undefined;
     const first = line.speaker !== prevSpeaker;
     prevSpeaker = line.speaker === 'narrator' ? undefined : line.speaker;
-    rows.push(
-      <StoryLineRow
-        key={`line-${i}`}
-        index={i}
-        speaker={line.speaker === 'narrator' ? undefined : castOf(line.speaker)}
-        current={i === flow.shown - 1}
-        first={first}
-        text={line.text}
-        phrases={line.phrases}
-        hidden={hidden}
-        mark={kind === 'build' ? builds[i] : undefined}
-        playing={playing && i === flow.shown - 1}
-        showTranslit={showTranslit}
-        activePhrase={activePhraseOf(i)}
-        onPhrase={(p) => onPhrase(i, p)}
-        onReplay={silent ? undefined : () => play(line.text, lineAudio(line.speaker))}
-        onReplaySlow={silent ? undefined : () => play(line.text, { ...lineAudio(line.speaker), slow: true })}
-      />,
-    );
+    rows.push(lineRow(i, hidden, first));
     if (kind === 'meaning' && (flow.solved.includes(i) || open?.line === i)) rows.push(meaningOrReply(i, line));
-    if (kind === 'build' && open?.line === i) {
-      rows.push(
-        <CheckFrame
-          key={`check-${i}`}
-          line={i}
-          prompt="{בנה|בני} את מה ששמעת"
-          note={(buildMisses[i] ?? 0) > 0 ? { text: 'לא בדיוק. {נסה|נסי} שוב', ok: false } : undefined}
-        >
-          <BuildCheck
-            key={`build-${buildMisses[i] ?? 0}`}
-            line={line}
-            gender={gender}
-            showTranslit={showTranslit}
-            missed={(buildMisses[i] ?? 0) > 0}
-            onSubmit={(tiles) => submitBuild(i, tiles)}
-            onGiveUp={() => giveUpBuild(i)}
-            onCantListen={onCantListen}
-          />
-        </CheckFrame>,
-      );
-    }
+    if (kind === 'build' && open?.line === i) rows.push(buildRow(i, line));
   }
 
   return (
@@ -334,9 +385,12 @@ export function Story({ exercise, gender, showTranslit, onAnswerChange, onIntraP
             {listening !== null
               ? `${listening + 1} מתוך ${lines.length}`
               : heard
-                ? heG('שמעת את כל הסיפור. עכשיו {קרא|קראי} אותו', gender)
+                ? heG('שמעת את כל הסיפור. עכשיו {קרא|קראי} אותו, או {עבור|עברי} ישר לשאלות', gender)
                 : heG('{נסה|נסי} להבין את הסיפור באוזן לפני שקוראים', gender)}
           </AppText>
+          {heard && listening === null ? (
+            <Button testID="story-questions-only" title="ישר לשאלות" variant="secondary" onPress={startQuestions} fullWidth />
+          ) : null}
         </View>
       ) : null}
       {started ? <View style={styles.lines}>{rows}</View> : null}
