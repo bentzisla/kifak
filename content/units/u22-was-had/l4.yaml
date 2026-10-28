@@ -117,6 +117,7 @@ exercises:
   - כֻּנַּא סַוַא
   - אִחְנַא כֻּנַּא סַוַא
 - kind: listen_type
+  meaningHe: 'הכפר היה קטן.'
   audio:
     ar: القرية كانت زغيرة.
     heTranslit: אִלְאַרְיֶה כַּאנַת זְע'ִירֶה.
@@ -127,7 +128,7 @@ exercises:
   gapIndex: 1
   options:
   - كان
-  - كانت
+  - كنت
   - كانوا
   - كنّا
   answer: 2

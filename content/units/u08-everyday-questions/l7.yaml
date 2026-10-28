@@ -93,6 +93,7 @@ exercises:
     ar: شو الجواب؟
     heTranslit: שוּ אִלְג'ַוַאבּ?
 - kind: listen_type
+  meaningHe: 'יש פה מישהו?'
   audio:
     ar: في حدا هون؟
     heTranslit: פִי חַדַא הוֹן?

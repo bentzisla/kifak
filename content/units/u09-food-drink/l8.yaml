@@ -56,6 +56,7 @@ exercises:
   - אורז
   answer: 1
 - kind: listen_type
+  meaningHe: 'אני רוצה להזמין פלאפל וסלט'
   audio:
     ar: بدّي أطلب فلافل وسلطة
     heTranslit: בִּדִּי אַטְלֻבּ פַלַאפֶל וּסַלַטַה

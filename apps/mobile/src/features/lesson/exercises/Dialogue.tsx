@@ -10,7 +10,7 @@ import { AppText, Button, Icon, elevation, fonts, radius, space, surfaceShadow, 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
 import { ChoiceList } from '../components/ChoiceList';
-import { GlossableHebrew } from '../components/WordGloss';
+import { GlossableHebrew, useGloss } from '../components/WordGloss';
 import { alignStart, bottomCorner, rowFromRight, textAlignStart } from '../components/layout';
 import { BarSlotLink, TopSlot } from '../components/BottomBar';
 import { RecallFlow, SpeakFlow } from '../components/SpeakFlow';
@@ -126,6 +126,14 @@ export function Dialogue({
       timers.push(setTimeout(show, TYPING_MS));
     } else show();
     return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cur]);
+
+  // A word's meaning opened on one line belongs to that line: it closes when the next line comes (Ben's report 2026-10-28,
+  // u12.l9: the panel stayed open over the learner's next turn).
+  const gloss = useGloss();
+  useEffect(() => {
+    gloss?.dismiss?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cur]);
 
@@ -542,6 +550,7 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
     return (
       <View style={{ alignSelf: 'stretch' }} testID="line-say">
         <RecallFlow
+          holdForClip
           nativeAudio={line.text}
           expected={expected}
           rivals={otherGenderArabic([line.text, ...(line.alsoAccept ?? [])], gender)}
@@ -589,8 +598,8 @@ function TaskArea({ line, gender, showTranslit, disabled, skipSpeaking, onCantSp
   return (
     <SpeakFlow
       nativeAudio={line.text}
-      expected={[resolveGender(line.text, gender).ar]}
-      rivals={otherGenderArabic([line.text], gender)}
+      expected={[line.text, ...(line.alsoAccept ?? [])].map((t) => resolveGender(t, gender).ar)}
+      rivals={otherGenderArabic([line.text, ...(line.alsoAccept ?? [])], gender)}
       disabled={disabled}
       onCantSpeak={onCantSpeak}
       onSelfOk={(priorMisses) => onCommit(selfOkAnswer(priorMisses))}

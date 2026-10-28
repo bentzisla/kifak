@@ -96,6 +96,7 @@ exercises:
       heTranslit: מַלְעַבּ
     he: מגרש
 - kind: listen_type
+  meaningHe: 'לפעמים אני {מנצח|מנצחת} ולפעמים אני {מפסיד|מפסידה}'
   audio:
     ar: أحيانا بربح وأحيانا بخسر
     heTranslit: אַחְיַאנַן בַּרְבַּח וּאַחְיַאנַן בַּח'ְסַר
@@ -134,11 +135,10 @@ exercises:
           heTranslit: תַעַאלִי יוֹם אִסַּבְּת! אִלְמַלְעַבּ אַרִיבּ מִן הוֹן.
   - speaker: user
     text:
-      ar: بس أنا دايما بخسر!
-      heTranslit: בַּס אַנַא דַּאיְמַן בַּח'ְסַר!
-      translitOverride: true
+      ar: بس أنا ما بلعب منيح!
+      heTranslit: בַּס אַנַא מַא בִּלְעַבּ מְנִיח!
     userTask: tile_build
-    hintHe: "{אמור|אמרי} ש{אתה תמיד מפסיד|את תמיד מפסידה}"
+    hintHe: "{אמור|אמרי} שאבל {אתה לא משחק|את לא משחקת} טוב"
     distractors:
     - بربح
     - لعبة

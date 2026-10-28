@@ -51,7 +51,7 @@ exercises:
   meaningHe: לבריאות! – תודה, על הלב שלך (גם לך).
   explainHe: על {ar:صحّة} ועל {ar:صحتين} עונים {ar:على قلبك}.
 - kind: what_would_you_say
-  situationHe: אכלת אצל אם סמיר, והיא בישלה את הכול. מה {תגיד|תגידי} לה?
+  situationHe: אכלת אצל אום סמיר, והיא בישלה את הכול. מה {תגיד|תגידי} לה?
   options:
   - ar: يسلمو إيديكِ!
     heTranslit: יִסְלַמוּ אִידֵיכִּ!
@@ -70,7 +70,7 @@ exercises:
 - kind: intro_card
   item: w.walaw
 - kind: tile_build
-  promptHe: תודה לאם סמיר על האוכל! האוכל טעים מאוד.
+  promptHe: תודה לאום סמיר על האוכל! האוכל טעים מאוד.
   answer:
     ar: يسلمو إيدين أم سمير! الأكل زاكي كتير.
     heTranslit: יִסְלַמוּ אִידֵין אֻמּ סַמִיר! אִלְאַכֶל זַאכִּי כְּתִיר.

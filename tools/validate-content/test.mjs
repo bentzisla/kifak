@@ -763,8 +763,11 @@ check('answersByGender with lexicon answers for both genders passes', taGenderOk
 const ltMut = (fix) => mutated((edit) => edit(L1, (d) => { fix(d.exercises.find((e) => e.kind === 'listen_type')); }));
 const ltNo = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: '' }; ex.answers = ['شلونك']; });
 check('listen_type with no translit anywhere is an error', hasErr(ltNo, NOT_ANSWERABLE));
-const ltAudio = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: 'שְלוֹנְכּ' }; ex.answers = ['شلونك']; });
+const ltAudio = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: 'שְלוֹנְכּ' }; ex.answers = ['شلونك']; ex.meaningHe = 'מה שלומך?'; });
 check('listen_type is answerable from the audio heTranslit', ltAudio.code === 0, JSON.stringify(ltAudio.json && ltAudio.json.errors.slice(0, 2)));
+const NO_MEANING = /listen_type whose audio is a text needs a non-empty meaningHe/;
+check('a listen_type with a text audio and no meaningHe is an error', hasErr(ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: 'שְלוֹנְכּ' }; ex.answers = ['شلونك']; }), NO_MEANING));
+check('...an item audio needs none (the item has its meaning)', !hasErr(ltMut((ex) => { ex.audio = 'w.marhaba'; delete ex.meaningHe; }), NO_MEANING));
 const ltItem = ltMut((ex) => { ex.audio = 'w.marhaba'; ex.answers = ['شلونك']; });
 check('listen_type naming a lexicon item is answerable from its heTranslit', ltItem.code === 0);
 const ltExplicit = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: '' }; ex.answers = ['شلونك']; ex.answersTranslit = ['שְלוֹנְכּ']; });
@@ -866,7 +869,11 @@ check('an alsoAccept is held to the same rule', hasErr(sayLineAt({ alsoAccept: [
 check('a taught alsoAccept passes', sayLineAt({ alsoAccept: [SALAM] }).code === 0);
 check('an alsoAccept without heTranslit is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'السلام' }] }), /missing heTranslit/));
 check('MSA in an alsoAccept is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'ماذا', heTranslit: 'מַאדַא' }] }), /MSA blocklist hit: "ماذا"/));
-check('alsoAccept on a speak line is an error', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })), /alsoAccept is only for a userTask "say" or "tile_build" line/));
+check('alsoAccept on a speak line passes (other answers to its hint)', mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })).code === 0);
+check('alsoAccept on a speak line must be ArText', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = ['السلام']; })), /alsoAccept entries must be ArText/));
+check('alsoAccept on a select line is an error', hasErr(mutated((edit) => edit(L2, (d) => {
+  Object.assign(d.exercises[DLG_AT].lines[1], { userTask: 'select', options: [d.exercises[DLG_AT].lines[1].text, SALAM], answer: 0, alsoAccept: [SALAM] });
+})), /alsoAccept is only for a userTask "say", "speak" or "tile_build" line/));
 const tileLine = (alsoAccept) => mutated((edit) => edit(L2, (d) => {
   Object.assign(d.exercises[DLG_AT].lines[1], { speaker: 'user', userTask: 'tile_build', text: { ar: 'السلام عليكم', heTranslit: 'אסלאמ עליכם' }, alsoAccept });
 }));
@@ -925,7 +932,7 @@ const lvErrors = (r) => r.json.errors.filter((e) => e.file === 'reference/level-
 check('no list and no unit from u09 on: nothing to check', lvErrors(levelVocab(null)).length === 0);
 check('no list once a unit from u09 on exists is an error', hasErr(levelVocab(null, 'u17'), /level vocabulary standard \(ADR 0022\)/));
 const lvOk = levelVocab([
-  { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] },
+  { level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'] },
   { level: 'A1', ar: 'هدول', he: 'אלה', plan: 'u33', late: true, belongs: 'u07' },
   { level: 'A2', ar: 'جامعة', he: 'אוניברסיטה', plan: 'u20' },
 ]);
@@ -941,7 +948,7 @@ check('the same word twice is an error', hasErr(levelVocab([{ level: 'A1', ar: '
 const lvTier = (importance) => mutated((edit, tmp) => {
   edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.salam').importance = importance; });
   fs.mkdirSync(path.join(tmp, 'reference'));
-  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words: [{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }] });
+  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words: [{ level: 'A1', ar: 'السلام', he: 'שלום', items: ['w.salam'] }] });
 });
 check('an A1 word whose item is tier 4-5 is a warning (CX-01)', hasWarn(lvTier(5), /A1 word, but w\.salam has importance 5/) && !hasWarn(lvTier(2), /A1 word, but/));
 const lvCatchUp = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01' }]);
@@ -950,6 +957,10 @@ check('catch-up words are counted in one warning', lvCatchUp.json.warnings.some(
 check('catchUp for a unit that is not written is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u40' }]), /catchUp u40 is not a unit yet/));
 check('catchUp with items is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'], catchUp: 'u01' }]), /exactly one of items/));
 check('catchUp with late or belongs is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', belongs: 'u01' }]), /late and belongs are for plan only/));
+check('a taught word that is not one of its items\' forms is an error (audit SRC-06)', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: ['w.salam'] }]), /none of w\.salam teaches or accepts هدول/));
+const lvLemma = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', items: ['w.salam'], lemma: true }]);
+check('lemma: true lets a dictionary form stand for the forms its items teach', lvErrors(lvLemma).length === 0, JSON.stringify(lvErrors(lvLemma)));
+check('lemma on a planned word is an error', hasErr(levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01', lemma: true }]), /lemma is for a taught word/));
 check('a level whose section exists with no words is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }], 'u17'), /units of A2's section \(u17-u24\) exist but no A2 words/));
 
 console.log('audit 2026-10-25: MSA in checkpoint tiles and select options; new items never graded (CX-05)');
@@ -1082,6 +1093,20 @@ check('...3 in a row is not', !hasWarn(mutated((edit) => edit(L1, (d) => {
   const others = d.exercises.filter((e) => e.kind !== 'intro_card');
   d.exercises = intros.flatMap((c, i) => (i % 3 === 2 ? [c, ...others.splice(0, 1)] : [c])).concat(others);
 })), /More than 3 intro cards in a row/));
+
+console.log('ADR 0019 §1: say_he_to_ar recalls an earlier unit (CC-X02)');
+/** The valid fixture with a second unit u02 copied from u01; `mutate(edit)` edits the copy. */
+const withSecondUnit = (mutate) => mutated((edit, tmp) => {
+  fs.cpSync(path.join(tmp, 'units/u01-test'), path.join(tmp, 'units/u02-test'), { recursive: true });
+  edit('units/u02-test/unit.yaml', (d) => { d.id = 'u02'; });
+  if (mutate) mutate(edit);
+});
+const noRecall = /no say_he_to_ar of this unit recalls a sentence of an earlier unit/;
+check('a unit whose say_he_to_ar repeats an earlier unit\'s sentence has no recall warning', !hasWarn(withSecondUnit(), noRecall));
+check('a unit whose say_he_to_ar are all new gets the recall warning', hasWarn(withSecondUnit((edit) => edit('units/u02-test/l2.yaml', (d) => {
+  for (const e of d.exercises) if (e.kind === 'say_he_to_ar') e.target = { ar: 'مرحبا السلام', heTranslit: 'מַרְחַבַּא אִסַּלַאם' };
+})), noRecall));
+check('the first unit never gets the recall warning', !hasWarn(mutated(() => {}), noRecall));
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

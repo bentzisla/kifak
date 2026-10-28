@@ -52,6 +52,20 @@ export function stepForward(lines: readonly Line[], flow: StoryFlow, silent: boo
   return { flow: { ...flow, shown: n + 1, open: kind === 'build' ? n : null }, finished: false };
 }
 
+/**
+ * "ישר לשאלות" (Ben 2026-10-28): after the listen-first pass the learner may skip the reading and answer only the checks.
+ * Steps forward past every line until the next check is open, or the story is finished.
+ */
+export function stepToCheck(lines: readonly Line[], flow: StoryFlow, silent: boolean): { flow: StoryFlow; finished: boolean } {
+  let f = flow;
+  for (let k = 0; k <= 2 * lines.length + 1; k++) {
+    const next = stepForward(lines, f, silent);
+    if (next.finished || openCheck(lines, next.flow, silent)) return next;
+    f = next.flow;
+  }
+  return { flow: f, finished: true };
+}
+
 /** The open check was answered right (or, for a `build`, played to its end): a `reply` shows its line, the others just close. */
 export function solveOpen(lines: readonly Line[], flow: StoryFlow): StoryFlow {
   if (flow.open === null) return flow;

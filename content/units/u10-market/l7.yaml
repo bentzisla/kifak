@@ -58,6 +58,7 @@ exercises:
   - خضرة
   - فواكه
 - kind: listen_type
+  meaningHe: 'הירקות בשוק יותר זולים'
   audio:
     ar: الخضرة في السوق أرخص
     heTranslit: אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ

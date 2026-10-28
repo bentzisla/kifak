@@ -57,6 +57,7 @@ exercises:
   - في
   - وقت
 - kind: listen_type
+  meaningHe: 'יש לה עודף'
   audio:
     ar: عندها فكّة
     heTranslit: עִנְדְהַא פַכֶּה

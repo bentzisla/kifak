@@ -1,24 +1,16 @@
-import type { ArText, GlossSpan } from '@app/content-schema';
-import type { PhraseGloss, TapGloss, WordGloss } from '@app/core';
+import type { ArText } from '@app/content-schema';
+import { isGlossActive, type GlossPlace, type GlossWhere, type PhraseGloss, type TapGloss, type WordGloss } from '@app/core';
 import { createContext, useContext, useId, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle } from 'react-native';
 
 import { useAppStore } from '@/data';
 import { AppText, Button, Icon, fonts, radius, space, type, useTheme } from '@/ui';
 
-import { isGlossActive, type GlossPlace } from '../glossHint';
 import { hebrewGlossParts } from '../glossParts';
 import { rowFromRight, textAlignStart } from './layout';
 
 /** A word inside a sentence: the sentence's words (Arabic as on screen, or Hebrew stripped of punctuation) and where the tap is (ADR 0020). */
-export interface GlossWhere extends GlossPlace {
-  lang: 'ar' | 'he';
-  words: readonly string[];
-  /** Authored meanings of word runs of this Arabic sentence (`ArText.glosses`). */
-  spans?: readonly GlossSpan[];
-  /** A Hebrew text's own Arabic (a dialogue line's hint), instead of the exercise's answer. */
-  arabic?: readonly string[];
-}
+export type { GlossWhere };
 
 export interface GlossApi {
   /** Every meaning licensed for a word: none (plain text), one, or several for a homograph. */

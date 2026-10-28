@@ -11,6 +11,7 @@ import {
   recordFirst,
   solveOpen,
   stepForward,
+  stepToCheck,
   storyRatio,
 } from './storyFlow';
 
@@ -91,6 +92,31 @@ describe('stepForward', () => {
   it('finishes after the last line', () => {
     expect(stepForward(lines, { shown: 5, open: null, solved: [] }, false).finished).toBe(true);
     expect(stepForward(lines, { shown: 4, open: null, solved: [] }, false).finished).toBe(false);
+  });
+});
+
+describe('stepToCheck (straight to the questions)', () => {
+  it('skips the lines and stops at each check in turn, then finishes', () => {
+    let r = stepToCheck(lines, INITIAL_FLOW, false);
+    expect(r).toMatchObject({ finished: false, flow: { shown: 2, open: 1 } });
+    r = stepToCheck(lines, solveOpen(lines, r.flow), false);
+    expect(r).toMatchObject({ finished: false, flow: { shown: 2, open: 2 } });
+    r = stepToCheck(lines, solveOpen(lines, r.flow), false);
+    expect(r).toMatchObject({ finished: false, flow: { shown: 4, open: 3 } });
+    r = stepToCheck(lines, solveOpen(lines, r.flow), false);
+    expect(r.finished).toBe(true);
+  });
+
+  it('leaves out the build check when the learner is not listening', () => {
+    let r = stepToCheck(lines, INITIAL_FLOW, true);
+    r = stepToCheck(lines, solveOpen(lines, r.flow), true);
+    expect(r.flow.open).toBe(2);
+    expect(stepToCheck(lines, solveOpen(lines, r.flow), true).finished).toBe(true);
+  });
+
+  it('an open check stays open', () => {
+    const open = { shown: 2, open: 1, solved: [] };
+    expect(stepToCheck(lines, open, false)).toEqual({ flow: open, finished: false });
   });
 });
 

@@ -38,6 +38,7 @@ exercises:
   - ar: إحنا كتبنا
     heTranslit: אִחְנַא כַּתַבְּנַא
 - kind: listen_type
+  meaningHe: 'סמירה כתבה מכתב'
   audio:
     ar: سميرة كتبت رسالة
     heTranslit: סַמִירַה כַּתְבַּת רִסַאלֶה
@@ -99,10 +100,10 @@ exercises:
   - كتب
   - كتبنا
 - kind: say_he_to_ar
-  promptHe: אני כתבתי אימייל
+  promptHe: לא הבנתי. עוד פעם
   target:
-    ar: أنا كتبت إيميل
-    heTranslit: אַנַא כַּתַבְּת אִימֵיל
+    ar: ما فهمت. كمان مرّة
+    heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
 - kind: say_he_to_ar
   promptHe: ביום שישי שעבר שיחקתי ספורט
   target:

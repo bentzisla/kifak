@@ -102,12 +102,13 @@ exercises:
   - رحت
   - إجا
 - kind: say_he_to_ar
-  promptHe: האוטובוס לא בא
+  promptHe: לא יקר
   target:
-    ar: الباص ما إجا.
-    heTranslit: אִלְבַּאס מַא אִגַ'א.
+    ar: مش غالي
+    heTranslit: מִש ע'ַאלִי
 - kind: listen_type
   audio: *a1
+  meaningHe: עוד לא אכלתי
   answers:
   - لسّا ما أكلت
   - لسا ما أكلت

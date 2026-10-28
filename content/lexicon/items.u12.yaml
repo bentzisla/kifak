@@ -667,6 +667,7 @@ items:
     heTranslit: וַטִ'יפֶה
   he:
   - שיעורי בית
+  - משרה
   pos: noun
   audio: []
   introducedIn: u12.l7
@@ -1072,6 +1073,110 @@ items:
     region: אני צופה, שומעים גם
   audio: []
   introducedIn: u12.l10
+  tags:
+  - u12
+  reviewStatus: draft
+# Full scan CX-02 (2026-10-28): the present of the most frequent verbs, catch-up lesson u12.l11 (ADR 0023). Written without a native reviewer (ADR 0024).
+- id: c.ba3mal
+  kind: chunk
+  importance: 1
+  text:
+    ar: بعمل
+    heTranslit: בַּעְמַל
+  he:
+  - אני {עושה|עושה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l11
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.bashoof
+  kind: chunk
+  importance: 1
+  text:
+    ar: بشوف
+    heTranslit: בַּשׁוּף
+  he:
+  - אני {רואה|רואה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l11
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.ma_bafham
+  kind: chunk
+  importance: 1
+  text:
+    ar: ما بفهم
+    heTranslit: מַא בַּפְהַם
+  he:
+  - אני לא {מבין|מבינה}
+  pos: phrase
+  msaContrast:
+    ar: لا أفهم
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:ما بفهم}"
+  audio: []
+  introducedIn: u12.l11
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): باكل bākul (בַּאכֻל), as the course's بدّي آكل; or بوكل bōkel, the teacher's توكل (DL-27, D10)?
+- id: c.bakol
+  kind: chunk
+  importance: 1
+  text:
+    ar: باكل
+    heTranslit: בַּאכֻל
+  he:
+  - אני {אוכל|אוכלת}
+  pos: verb
+  audio: []
+  introducedIn: u12.l11
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.bashrab
+  kind: chunk
+  importance: 2
+  text:
+    ar: بشرب
+    heTranslit: בַּשְרַבּ
+  he:
+  - אני {שותה|שותה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l11
+  tags:
+  - u12
+  reviewStatus: draft
+- id: c.banaam
+  kind: chunk
+  importance: 2
+  text:
+    ar: بنام
+    heTranslit: בַּנַאם
+  he:
+  - אני {ישן|ישנה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l11
+  tags:
+  - u12
+  reviewStatus: draft
+# TODO(native): باجي bāji (בַּאגִ'י) for "I come", as the course's رح أجي; or بجي?
+- id: c.baaji
+  kind: chunk
+  importance: 1
+  text:
+    ar: باجي
+    heTranslit: בַּאגִ'י
+  he:
+  - אני {בא|באה}
+  pos: verb
+  audio: []
+  introducedIn: u12.l11
   tags:
   - u12
   reviewStatus: draft

@@ -78,6 +78,7 @@ exercises:
 - kind: intro_card
   item: f.t3arraft_3ala_X
 - kind: listen_type
+  meaningHe: 'הכרתי את כרים'
   audio:
     ar: تعرّفت على كريم
     heTranslit: תְעַרַּפְת עַלַא כַּרִים

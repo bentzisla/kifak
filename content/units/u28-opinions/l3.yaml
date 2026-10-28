@@ -73,6 +73,7 @@ exercises:
   - אני לא מסכימה.
   answer: 2
 - kind: listen_type
+  meaningHe: 'באמת? אולי הוא לא בא.'
   audio:
     ar: عن جدّ؟ يمكن مش جاي.
     heTranslit: עַן גַ'ד? יִמְכִּן מִש גַ'אי.

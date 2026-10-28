@@ -107,6 +107,7 @@ exercises:
 - kind: intro_card
   item: g.negation
 - kind: listen_type
+  meaningHe: 'האוטובוס לא מגיע.'
   audio:
     ar: الباص مش جاي.
     heTranslit: אִלְבַּאס מִש גַ'אי.
@@ -172,10 +173,10 @@ exercises:
     ar: سميرة ما راحت على البيت
     heTranslit: סַמִירַה מַא רַאחַת עַלַא אִלְבֵּית
 - kind: say_he_to_ar
-  promptHe: אני לא {עובד|עובדת} היום
+  promptHe: אני לא {אוהב|אוהבת} דגים
   target:
-    ar: أنا ما بشتغل اليوم.
-    heTranslit: אַנַא מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
+    ar: ما بحبّ السمك
+    heTranslit: מַא בַּחִבּ אִסַּמַכּ
   alsoAccept:
-  - ar: ما بشتغل اليوم.
-    heTranslit: מַא בַּשְׁתְעֵ'ל אִלְיוֹם.
+  - ar: ما بحبّ سمك
+    heTranslit: מַא בַּחִבּ סַמַכּ

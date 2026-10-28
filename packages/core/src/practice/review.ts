@@ -2,6 +2,7 @@ import { compareText } from '../sync/order';
 import type { Exercise, ItemId, Lesson, LexiconItem } from '@app/content-schema';
 import { introducedByLesson, testedItems } from '../engine/answers';
 import { testedItemsOfEveryAnswer } from '../engine/constituents';
+import { kindsWhere } from '../engine/kinds';
 import type { ImportanceOf } from '../srs/importance';
 import { isMastered } from '../srs/mastery';
 import { PRACTICE_MAX_ITEMS, rankByPriority, type ItemState } from '../srs/practice';
@@ -13,7 +14,7 @@ import { hash, rng, shuffle } from './rng';
  * repetition kinds whose answer is on screen (`speak`, `type_translit`): a clean pass of those grades nothing (ADR 0019 §3),
  * so a due item reviewed only by one would stay due for ever.
  */
-export const REVIEW_EXCLUDED_KINDS: ReadonlySet<string> = new Set<string>(['intro_card', 'grammar_tip', 'tip_card', 'dialogue', 'story', 'speak', 'type_translit']);
+export const REVIEW_EXCLUDED_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('reviewable', (r) => !r);
 /** At most this many exercises per item. */
 export const REVIEW_EXERCISES_PER_ITEM = 2;
 export const REVIEW_MAX_EXERCISES = 15;
@@ -99,15 +100,7 @@ interface Candidate {
  * Kinds a leech may start with (ADR 0008 §2): picking or matching, never typing, building Arabic or speaking.
  * The split follows `challenge/skills.ts` (recognition plus the listening-by-selection kind).
  */
-const EASY_KINDS = new Set<string>([
-  'listen_select',
-  'read_select',
-  'translate_select',
-  'what_would_you_say',
-  'fill_gap',
-  'match_pairs',
-  'tile_build_he',
-]);
+const EASY_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('leechStart');
 
 /**
  * Synthetic review lesson (docs/screens/practice.md, 02-architecture §3): authored exercises chosen from

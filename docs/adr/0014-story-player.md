@@ -1,6 +1,7 @@
 # ADR 0014 · Stories: a `story` exercise with checks inside it, rewritten stories, and a story player
 
 - Status: **accepted** (Ben, 2026-10-12, after a design interview. His complaint: stories in the app are "unstable, unclear, with weird behaviours", and "the stories are stupid and impractical". He approved every decision below, a pilot of two stories before the other fourteen, and Duolingo's stories as the model.)
+- Amended by: [ADR 0020](0020-contextual-glosses-and-hints.md), [ADR 0021](0021-dialogue-recall-lines.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Amends: [ADR 0013](0013-story-lessons.md) §1 (what a story lesson holds) and §2 (the `story` row of the length table); [docs/05-content-schema.md](../05-content-schema.md) §2 (a 16th exercise kind, `story`) and §3 (the rules of a `story` lesson). **Not** amended: ADR 0003's fixed guided path, the limit of 7 new items per lesson, ADR 0013 §4 (nothing is migrated).
 
 ## Context

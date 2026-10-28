@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Documentation checker: links, backticked repo paths, pnpm scripts",
+  "description": "Documentation checker: links, backticked repo paths, pnpm scripts, ADR amendments",
   "scripts": {
     "test": "node --test"
   },

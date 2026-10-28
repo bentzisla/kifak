@@ -122,6 +122,9 @@ exercises:
   target:
     ar: مسموح آكل هون؟
     heTranslit: מַסְמוּח אַאכוֹל הוֹן?
+  alsoAccept:
+  - ar: ممكن آكل هون؟
+    heTranslit: מֻמְכִּן אַאכוֹל הוֹן?
 - kind: type_ar
   promptHe: אסור לעשן כאן
   answers:

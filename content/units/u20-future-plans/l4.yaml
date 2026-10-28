@@ -45,6 +45,7 @@ exercises:
   - ar: بوعدك
     heTranslit: בּוּעְדַכּ
 - kind: listen_type
+  meaningHe: 'אני אבוא מחרתיים.'
   audio:
     ar: بعد بكرا رح أجي.
     heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
@@ -87,13 +88,13 @@ exercises:
     heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.
   answer: 1
 - kind: say_he_to_ar
-  promptHe: אנחנו נלך יחד
+  promptHe: אני רוצה לקנות ירקות מהשוק
   target:
-    ar: إحنا رح نروح سوا.
-    heTranslit: אִחְנַא רַח נְרוּח סַוַא.
+    ar: بدّي أشتري خضرة من السوق
+    heTranslit: בִּדִּי אַשְתְרִי ח'ֻצְ'רַה מִן אִסּוּא
   alsoAccept:
-  - ar: رح نروح سوا.
-    heTranslit: רַח נְרוּח סַוַא.
+  - ar: بدّي أشتري خضرة في السوق
+    heTranslit: בִּדִּי אַשְתְרִי ח'ֻצְ'רַה פִי אִסּוּא
 - kind: say_he_to_ar
   promptHe: אני {מתכוון|מתכוונת} ללכת לחיפה
   target:

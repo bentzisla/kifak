@@ -51,6 +51,7 @@ exercises:
 - kind: intro_card
   item: c.rudd
 - kind: listen_type
+  meaningHe: 'שלח לי את התמונה.'
   audio:
     ar: ابعتلي الصورة.
     heTranslit: אִבְּעַתְלִי אִצּוּרַה.

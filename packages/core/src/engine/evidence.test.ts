@@ -40,7 +40,7 @@ describe('grades by kind of evidence (ADR 0019 §3)', () => {
   it('maps the kinds', () => {
     expect(EVIDENCE_OF_KIND.translate_select).toBe('recognition');
     expect(EVIDENCE_OF_KIND.speak).toBe('repetition');
-    expect(EVIDENCE_OF_KIND.type_ar).toBeUndefined(); // recall, the default
+    expect(EVIDENCE_OF_KIND.type_ar).toBe('recall');
   });
   it('recall is good', () => {
     expect(grades([typeAr])['w.shway']).toBe('good');

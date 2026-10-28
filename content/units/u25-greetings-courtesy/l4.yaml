@@ -99,7 +99,7 @@ exercises:
 - kind: intro_card
   item: c.w_inta_min_ahlo
 - kind: what_would_you_say
-  situationHe: בסוף הערב אם סמיר מאחלת לך לילה טוב. מה {תענה|תעני} לה?
+  situationHe: בסוף הערב אום סמיר מאחלת לך לילה טוב. מה {תענה|תעני} לה?
   options:
   - ar: وإنتِ من أهلو!
     heTranslit: וּאִנְתִ מִן אַהְלוֹ!

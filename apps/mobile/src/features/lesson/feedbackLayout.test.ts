@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { answerCardLabel, FEEDBACK_BODY_MAX, feedbackBodyMaxHeight } from './feedbackLayout';
+import type { Exercise, LexiconItem } from '@app/content-schema';
+
+import { answerCardLabel, FEEDBACK_BODY_MAX, feedbackBodyMaxHeight, listenMeaning } from './feedbackLayout';
 
 describe('feedbackBodyMaxHeight', () => {
   it('leaves most of a small phone to the exercise and its revealed translation', () => {
@@ -29,5 +31,24 @@ describe('answerCardLabel', () => {
     expect(answerCardLabel({ kind: 'type_ar', verdict: 'correct' })).toBeNull();
     expect(answerCardLabel({ kind: 'match_pairs', verdict: 'wrong' })).toBeNull();
     expect(answerCardLabel({ kind: 'dialogue', verdict: 'wrong' })).toBeNull();
+  });
+});
+
+describe('listenMeaning', () => {
+  const lexicon = {
+    'w.hon': { id: 'w.hon', kind: 'word', text: { ar: 'هون', heTranslit: 'הוֹן' }, he: ['פה'], audio: [], introducedIn: 'u01.l1', reviewStatus: 'draft' },
+  } as Record<string, LexiconItem>;
+
+  it('shows the authored meaning of a text audio', () => {
+    const ex: Exercise = { kind: 'listen_type', audio: { ar: 'أحيانا بغنّي', heTranslit: 'אַחְיַאנַן בַּע\'ַנִּי' }, answers: ['أحيانا بغنّي'], meaningHe: 'לפעמים אני {שר|שרה}' };
+    expect(listenMeaning(ex, lexicon)).toBe('לפעמים אני {שר|שרה}');
+  });
+
+  it("falls back to an item audio's own meaning", () => {
+    expect(listenMeaning({ kind: 'listen_type', audio: 'w.hon', answers: ['هون'] }, lexicon)).toBe('פה');
+  });
+
+  it('is undefined for other kinds', () => {
+    expect(listenMeaning({ kind: 'type_translit', prompt: 'w.hon', answers: ['הון'] } as never, lexicon)).toBeUndefined();
   });
 });

@@ -108,6 +108,7 @@ exercises:
     heTranslit: עִנְדִי הַדִיֶּה לַאַח'וּי.
   answer: 2
 - kind: listen_type
+  meaningHe: 'גם לך (תשובה ל"חג שמח")'
   audio:
     ar: وإنتَ بخير
     heTranslit: וּאִנְתֶה בִּח'ֵיר

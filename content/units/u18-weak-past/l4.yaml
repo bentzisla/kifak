@@ -121,10 +121,13 @@ exercises:
     ar: أنا شفت السوق
     heTranslit: אַנַא שֻפְת אִסּוּא
 - kind: say_he_to_ar
-  promptHe: אנחנו ראינו את חיפה
+  promptHe: האוכל מצא חן בעיניי מאוד
   target:
-    ar: إحنا شفنا حيفا
-    heTranslit: אִחְנַא שֻפְנַא חֵיפַא
+    ar: الأكل عجبني كتير
+    heTranslit: אִלְאַכֶל עַג'ַבְּנִי כְּתִיר
+  alsoAccept:
+  - ar: عجبني الأكل كتير
+    heTranslit: עַג'ַבְּנִי אִלְאַכֶל כְּתִיר
 - kind: speak_respond
   questionAudio:
     ar: شو قال كريم؟

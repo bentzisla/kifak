@@ -32,7 +32,9 @@ export const EXERCISE_KINDS = [
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
   'match_pairs', 'fill_gap', 'speak', 'say_he_to_ar', 'speak_respond', 'what_would_you_say', 'dialogue', 'story',
 ];
-const PRODUCTION_KINDS = new Set([
+// The authoring rule's production share (CLAUDE.md "≥ 50% production"): speaking and dialogues count as the learner
+// producing Arabic. Wider than core's `production` trait (`KIND_TRAITS`, engine/kinds.ts), which is about built or typed Arabic.
+const AUTHORING_PRODUCTION_KINDS = new Set([
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
   'speak', 'say_he_to_ar', 'speak_respond', 'dialogue',
 ]);
@@ -508,7 +510,14 @@ function validateDialogueLine(ctx, file, line, where) {
   }
   if (line.userTask === 'say') validateSayLine(ctx, file, line, where);
   else if (line.userTask === 'tile_build' && line.alsoAccept !== undefined) validateTileLineAlternatives(report, file, line, where);
-  else if (line.alsoAccept !== undefined) report.error(file, `${where}.alsoAccept`, 'alsoAccept is only for a userTask "say" or "tile_build" line (ADR 0021 §1)');
+  else if ((line.userTask ?? 'speak') === 'speak' && line.alsoAccept !== undefined) {
+    // A speak line's other answers to its hint (u10.l9: شكرا for يسلمو), accepted by the recognizer like `text`.
+    if (!Array.isArray(line.alsoAccept)) report.error(file, `${where}.alsoAccept`, 'alsoAccept must be an array of ArText');
+    else line.alsoAccept.forEach((t, i) => {
+      if (!isObj(t) || !isStr(t.ar)) report.error(file, `${where}.alsoAccept[${i}]`, 'alsoAccept entries must be ArText');
+    });
+  }
+  else if (line.alsoAccept !== undefined) report.error(file, `${where}.alsoAccept`, 'alsoAccept is only for a userTask "say", "speak" or "tile_build" line (ADR 0021 §1)');
   if (line.userTask === 'tile_build' && line.distractors !== undefined && !Array.isArray(line.distractors)) {
     report.error(file, `${where}.distractors`, 'distractors must be an array');
   } else if (line.userTask === 'tile_build') {
@@ -852,6 +861,10 @@ function validateExercise(ctx, file, ex, where) {
     case 'type_translit': case 'listen_type':
       if (!Array.isArray(ex.answers) || ex.answers.length === 0) report.error(file, where, `${ex.kind} needs non-empty answers`);
       else if (ex.kind === 'listen_type') checkTranslitAnswerable(ctx, file, ex, where);
+      // The meaning is shown after the check (Ben's report 2026-10-28, u12.l9); an item id's audio has the item's own.
+      if (ex.kind === 'listen_type' && isObj(ex.audio) && !(isStr(ex.meaningHe) && ex.meaningHe.trim() !== '')) {
+        report.error(file, `${where}.meaningHe`, 'a listen_type whose audio is a text needs a non-empty meaningHe (its Hebrew meaning, shown after the check)');
+      }
       break;
     case 'tile_build':
       checkTileDistractors(report, file, where, normalizeArabic, [ex.answer, ...(Array.isArray(ex.alsoAccept) ? ex.alsoAccept : [])].flatMap(arTextWords), ex.distractors);
@@ -994,6 +1007,32 @@ function practiceStrings(node, out = []) {
   else if (Array.isArray(node)) node.forEach((v) => practiceStrings(v, out));
   else if (isObj(node)) for (const [k, v] of Object.entries(node)) if (!NOT_PRACTICE_KEYS.has(k)) practiceStrings(v, out);
   return out;
+}
+
+/**
+ * ADR 0019 §1: about a third of a unit's say_he_to_ar recall sentences of earlier units (CC-X02). A unit after the first
+ * whose say_he_to_ar targets are all new to it (no target text, either gender, appears anywhere in an earlier unit's
+ * lessons or checkpoint) gets a warning. `units` is in course order: { file, texts: Set, targets: string[] }.
+ */
+function warnNoEarlierRecall(ctx, units) {
+  const earlier = new Set();
+  units.forEach(({ file, texts, targets }, i) => {
+    if (i > 0 && targets.length > 0 && !targets.some((t) => earlier.has(t))) {
+      ctx.report.warn(file, '', `no say_he_to_ar of this unit recalls a sentence of an earlier unit (ADR 0019 §1: about a third should, verbatim)`);
+    }
+    texts.forEach((t) => earlier.add(t));
+  });
+}
+
+/** The normalized Arabic sentences of a unit's lessons and checkpoint, and of its say_he_to_ar targets. */
+function unitRecallTexts(file, loadedLessons, unit) {
+  const norm = (s) => normalizeArabic(s).trim();
+  const texts = new Set(practiceStrings([loadedLessons.map((l) => l.lesson), isObj(unit) ? unit.checkpoint : null]).map(norm));
+  const targets = loadedLessons.flatMap(({ lesson }) => (Array.isArray(lesson.exercises) ? lesson.exercises : [])
+    .filter((ex) => isObj(ex) && ex.kind === 'say_he_to_ar')
+    .flatMap((ex) => sayHeToArStrings({ target: ex.target }).flatMap((s) => s.split(' / ')))
+    .map(norm));
+  return { file, texts, targets };
 }
 
 /** Token sequences of an item's forms: base text (each side of an "A / B" text) and both gender variants. */
@@ -1174,7 +1213,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   }
   const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
   if (num >= 2 && denomList.length > 0 && lesson.type !== 'story') {
-    const prod = denomList.filter((e) => PRODUCTION_KINDS.has(e.kind)).length;
+    const prod = denomList.filter((e) => AUTHORING_PRODUCTION_KINDS.has(e.kind)).length;
     if (prod / denomList.length < 0.5) {
       report.error(file, 'exercises', `Production exercises are ${prod}/${denomList.length} = ${Math.round((100 * prod) / denomList.length)}% (must be >= 50% from L2 onward)`);
     }
@@ -1317,6 +1356,7 @@ export function validate(contentDir, options = {}) {
   const unitLessons = []; // { id, file, newItems }: every lesson that loaded, by its expected id (unit.id + file key)
   const unitIds = new Map(); // directory under units/ -> the id in its unit.yaml
   ctx.unitIds = unitIds;
+  const recallUnits = []; // per unit in course order, for warnNoEarlierRecall
   const frameItems = new Set(); // ItemIds listed in some unit's `frames`
   ctx.frameItems = frameItems;
 
@@ -1389,6 +1429,7 @@ export function validate(contentDir, options = {}) {
         } catch (e) { report.error(rel(lf), '', e.message); }
       }
       warnUngradedNewItems(ctx, loadedLessons, unit);
+      recallUnits.push(unitRecallTexts(rel(unitFile), loadedLessons, unit));
 
       // Unit newItems should be covered by some lesson's newItems
       try {
@@ -1407,6 +1448,7 @@ export function validate(contentDir, options = {}) {
 
   checkCourseUnits(ctx, contentDir, course, unitsDir);
   checkIntroducedIn(ctx, unitLessons);
+  warnNoEarlierRecall(ctx, recallUnits);
   checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report);
 
   // Hebrew copy of course.yaml (titles) and characters.yaml (names, descriptions): markup and slash-gender rules.

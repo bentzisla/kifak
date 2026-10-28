@@ -1,0 +1,200 @@
+# Catch-up lesson (ADR 0023, full scan CX-02, 2026-10-28): the present (b-) of the most frequent verbs, which the course
+# never taught before (no بعمل, بشوف, ما بفهم, باكل, بشرب, بنام, باجي). Written without a native reviewer (ADR 0024).
+# TODO(native): بتنام / بتنامي and بتيجي (Karim's questions, not taught items): the forms a Galilee speaker uses?
+# TODO(native): بشوفك بكرا! as "see you tomorrow": natural, or منشوفك / بشوفك عن قريب?
+id: u12.l11
+type: frame
+titleHe: "פעלים של כל יום"
+newItems:
+- c.ba3mal
+- c.bashoof
+- c.ma_bafham
+- c.bakol
+- c.bashrab
+- c.banaam
+- c.baaji
+reviewItems:
+- c.shu_bta3mal
+- c.kaman_marra
+- w.ahwe
+- w.hummus
+- c.kull_yom
+- c.bisma3
+- w.museeqa
+- f.issa3a_X
+- w.ashra
+- w.tisaa
+- w.bukra
+- w.shughol
+- w.elmasa
+- w.emta
+- c.yalla
+- c.tamam
+exercises:
+- kind: intro_card
+  item: c.ba3mal
+- kind: intro_card
+  item: c.bashoof
+- kind: intro_card
+  item: c.ma_bafham
+- kind: tip_card
+  titleHe: הווה עם ב, גם בפעלים הכי שכיחים
+  bodyHe: |-
+    כמו {ar:بشتغل} ו-{ar:بحكي}: {ar:ب} בהתחלה, וזה הווה.
+    {ar:شو بتعمل؟} (מה {אתה עושה|את עושה}?) והתשובה {ar:بعمل} (אני {עושה|עושה}).
+    {ar:ما بفهم} = אני לא {מבין|מבינה}, עכשיו, באופן כללי. כשלא הבנת משפט מסוים אומרים {ar:ما فهمت}.
+  examples:
+  - ar: ما بفهم. كمان مرّة
+    heTranslit: מַא בַּפְהַם. כַּמַאן מַרַּה
+  - ar: بشوف كريم كلّ يوم
+    heTranslit: בַּשׁוּף כַּרִים כֻּלּ יוֹם
+- kind: listen_select
+  prompt: c.ma_bafham
+  options:
+  - אני לא {מבין|מבינה}
+  - אני לא {יודע|יודעת}
+  - אני {רואה|רואה}
+  - אני {עושה|עושה}
+  answer: 0
+- kind: tile_build
+  promptHe: אני רואה את כרים כל יום
+  answer:
+    ar: بشوف كريم كلّ يوم
+    heTranslit: בַּשׁוּף כַּרִים כֻּלּ יוֹם
+  distractors:
+  - بعمل
+  - ما بفهم
+  - بكرا
+- kind: intro_card
+  item: c.bakol
+- kind: intro_card
+  item: c.bashrab
+- kind: fill_gap
+  meaningHe: אני {שותה|שותה} קפה כל יום
+  sentence:
+    ar: بشرب قهوة كلّ يوم
+    heTranslit: בַּשְרַבּ אַהְוֶה כֻּלּ יוֹם
+  gapIndex: 0
+  options:
+  - بشرب
+  - باكل
+  - بشوف
+  - بعمل
+  answer: 0
+- kind: intro_card
+  item: c.banaam
+- kind: intro_card
+  item: c.baaji
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: باكل
+      heTranslit: בַּאכֻל
+    he: אני {אוכל|אוכלת}
+  - ar:
+      ar: بشرب
+      heTranslit: בַּשְרַבּ
+    he: אני {שותה|שותה}
+  - ar:
+      ar: بنام
+      heTranslit: בַּנַאם
+    he: אני {ישן|ישנה}
+  - ar:
+      ar: باجي
+      heTranslit: בַּאגִ'י
+    he: אני {בא|באה}
+- kind: listen_type
+  audio:
+    ar: بنام الساعة عشرة
+    heTranslit: בַּנַאם אִסַּאעַה עַשַׁרַה
+  meaningHe: אני {הולך|הולכת} לישון בשעה עשר
+  answers:
+  - بنام الساعة عشرة
+  answersTranslit:
+  - בַּנַאם אִסַּאעַה עַשַׁרַה
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: شو بتعمل المسا؟ / شو بتعملي المسا؟
+      heTranslit: שוּ בְּתִעְמַל אִלְמַסַא? / שוּ בְּתִעְמְלִי אִלְמַסַא?
+      byGender:
+        m:
+          ar: شو بتعمل المسا؟
+          heTranslit: שוּ בְּתִעְמַל אִלְמַסַא?
+        f:
+          ar: شو بتعملي المسا؟
+          heTranslit: שוּ בְּתִעְמְלִי אִלְמַסַא?
+  - speaker: user
+    text:
+      ar: باكل وبسمع موسيقى.
+      heTranslit: בַּאכֻל וּבִּסְמַע מוּסִיאַא.
+      translitOverride: true
+    userTask: say
+    hintHe: אני {אוכל|אוכלת} ו{שומע|שומעת} מוזיקה.
+  - speaker: karim
+    text:
+      ar: وإيمتى بتنام؟ / وإيمتى بتنامي؟
+      heTranslit: וּאֵימְתַא בִּתְנַאם? / וּאֵימְתַא בִּתְנַאמִי?
+      byGender:
+        m:
+          ar: وإيمتى بتنام؟
+          heTranslit: וּאֵימְתַא בִּתְנַאם?
+        f:
+          ar: وإيمتى بتنامي؟
+          heTranslit: וּאֵימְתַא בִּתְנַאמִי?
+  - speaker: user
+    text:
+      ar: بنام الساعة عشرة.
+      heTranslit: בַּנַאם אִסַּאעַה עַשַׁרַה.
+    userTask: tile_build
+    hintHe: "{אמור|אמרי} ש{אתה ישן|את ישנה} בעשר"
+    distractors:
+    - باجي
+    - بشرب
+    - الصبح
+  - speaker: karim
+    text:
+      ar: وبكرا بتيجي على الشغل؟
+      heTranslit: וּבֻּכְּרַא בְּתִיגִ'י עַלַא אִשֻּׁע'וֹל?
+  - speaker: user
+    text:
+      ar: آه، باجي الساعة تسعة.
+      heTranslit: אַהּ, בַּאגִ'י אִסַּאעַה תִסְעַה.
+    userTask: select
+    hintHe: "{אמור|אמרי} שכן, ש{אתה בא|את באה} בתשע"
+    options:
+    - ar: آه، باجي الساعة تسعة.
+      heTranslit: אַהּ, בַּאגִ'י אִסַּאעַה תִסְעַה.
+    - ar: ما بفهم.
+      heTranslit: מַא בַּפְהַם.
+    - ar: بشرب قهوة.
+      heTranslit: בַּשְרַבּ אַהְוֶה.
+    answer: 0
+  - speaker: karim
+    text:
+      ar: تمام. بشوفك بكرا! / تمام. بشوفِك بكرا!
+      heTranslit: תַמַאם. בַּשׁוּפַכּ בֻּכְּרַא! / תַמַאם. בַּשׁוּפִכּ בֻּכְּרַא!
+      byGender:
+        m:
+          ar: تمام. بشوفك بكرا!
+          heTranslit: תַמַאם. בַּשׁוּפַכּ בֻּכְּרַא!
+        f:
+          ar: تمام. بشوفِك بكرا!
+          heTranslit: תַמַאם. בַּשׁוּפִכּ בֻּכְּרַא!
+  - speaker: user
+    text:
+      ar: يلّا، بشوفك بكرا!
+      heTranslit: יַלַּא, בַּשׁוּפַכּ בֻּכְּרַא!
+    userTask: say
+    hintHe: יאללה, נתראה מחר!
+- kind: say_he_to_ar
+  promptHe: אני לא {מבין|מבינה}. עוד פעם
+  target:
+    ar: ما بفهم. كمان مرّة
+    heTranslit: מַא בַּפְהַם. כַּמַאן מַרַּה
+- kind: say_he_to_ar
+  promptHe: אני {אוכל|אוכלת} חומוס כל יום
+  target:
+    ar: باكل حمّص كلّ يوم
+    heTranslit: בַּאכֻל חֻמֻּצ כֻּלּ יוֹם
