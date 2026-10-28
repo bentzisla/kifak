@@ -27,6 +27,7 @@ export const LATENCY_HISTORY_KEY = 'latency_history';
 export const EGG_DISCOVERIES_KEY = 'egg_discoveries';
 export const NUDGE_PREFS_KEY = 'nudge_prefs';
 export const SPOKEN_BY_DAY_KEY = 'spoken_by_day';
+export const HINT_COST_SEEN_KEY = 'hint_cost_seen';
 
 /** The history keeps this many of the most recent samples (`medianLatenciesByKind` only looks at the last 50 per kind). */
 export const LATENCY_HISTORY_MAX = 300;
@@ -108,6 +109,18 @@ export async function loadEggDiscoveries(r: ProgressRepo): Promise<number> {
 
 export async function saveEggDiscoveries(r: ProgressRepo, count: number): Promise<void> {
   await r.setKv(EGG_DISCOVERIES_KEY, String(count));
+}
+
+/**
+ * Whether this device's learner has taken a hint after reading what it costs (ADR 0020 §2): from then on a hint opens at
+ * once, without that note and its button (Ben's report 2026-10-25, u10.l8). Device-only, never synced; "1" when seen.
+ */
+export async function loadHintCostSeen(r: ProgressRepo): Promise<boolean> {
+  return (await r.getKv(HINT_COST_SEEN_KEY)) === '1';
+}
+
+export async function saveHintCostSeen(r: ProgressRepo): Promise<void> {
+  await r.setKv(HINT_COST_SEEN_KEY, '1');
 }
 
 /**

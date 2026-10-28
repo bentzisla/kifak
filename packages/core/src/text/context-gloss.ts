@@ -135,15 +135,28 @@ function withoutConcealedTranslit<T extends { heTranslit?: string }>(g: T, conce
   return hide ? { ...g, heTranslit: undefined } : g;
 }
 
+const QUESTION_END = /[?؟]\s*$/u;
+
+/**
+ * A one-word chunk that is a question (بتشتغل؟ "do you work?") glosses a word only where the sentence asks it: in
+ * "كلّ العيلة بتشتغل!" the same spelling is "(she) works" (Ben's report 2026-10-27, u12.l8).
+ */
+function questionChunkOutOfPlace(g: WordGloss, sentenceAsks: boolean, lexicon: Record<string, LexiconItem>): boolean {
+  const item = lexicon[g.itemId];
+  if (!item || item.kind !== 'chunk' || sentenceAsks) return false;
+  return QUESTION_END.test(item.text.ar);
+}
+
 /** The meanings of one tapped Arabic word: the unambiguous one, else every meaning of a homograph. */
-function wordMeanings(token: string, args: Common, conceal: GlossConceal): WordGloss[] {
+function wordMeanings(token: string, args: Common, conceal: GlossConceal, sentenceAsks = true): WordGloss[] {
   const gender = args.gender ?? 'm';
+  const fits = (g: WordGloss) => !questionChunkOutOfPlace(g, sentenceAsks, args.lexicon);
   // The word as written, then its stem without و / ف / ال (وفجأة is فجأة after "and"), shown as written in the sentence.
   const asWritten = normWord(token);
   for (const variant of arabicVariants(asWritten)) {
     const one = lookupWordGloss({ token: variant, lexicon: args.lexicon, introducedIds: args.introducedIds, gender, conceal });
-    if (one) return [variant === asWritten ? one : { ...one, ar: token.replace(/[.,!?؟،]+$/u, '') }];
-    const many = lookupHomographGlosses({ token: variant, lexicon: args.lexicon, introducedIds: args.introducedIds, lessonOrder: args.lessonOrder, gender, conceal });
+    if (one && fits(one)) return [variant === asWritten ? one : { ...one, ar: token.replace(/[.,!?؟،]+$/u, '') }];
+    const many = lookupHomographGlosses({ token: variant, lexicon: args.lexicon, introducedIds: args.introducedIds, lessonOrder: args.lessonOrder, gender, conceal }).filter(fits);
     if (many.length > 0) return many;
   }
   return [];
@@ -272,7 +285,7 @@ export function arabicTapGloss(args: Common & { words: readonly string[]; index:
   const conceal = args.conceal ?? EMPTY;
   const hintable = args.hintable === true;
   // A hint gives what the concealment would hide: look it up unconcealed, then flag it.
-  const words = wordMeanings(token, args, hintable ? EMPTY : conceal);
+  const words = wordMeanings(token, args, hintable ? EMPTY : conceal, QUESTION_END.test(args.words.join(' ')));
   const authored = authoredSpan(args.words, args.index, args.spans ?? []);
   const found = authored
     ? { phrase: { ar: args.words.slice(authored.from, authored.to + 1).join(' '), he: heG(authored.span.he, gender).trim() } as PhraseGloss, from: authored.from, to: authored.to }

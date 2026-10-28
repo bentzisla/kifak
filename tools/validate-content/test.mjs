@@ -763,8 +763,11 @@ check('answersByGender with lexicon answers for both genders passes', taGenderOk
 const ltMut = (fix) => mutated((edit) => edit(L1, (d) => { fix(d.exercises.find((e) => e.kind === 'listen_type')); }));
 const ltNo = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: '' }; ex.answers = ['شلونك']; });
 check('listen_type with no translit anywhere is an error', hasErr(ltNo, NOT_ANSWERABLE));
-const ltAudio = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: 'שְלוֹנְכּ' }; ex.answers = ['شلونك']; });
+const ltAudio = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: 'שְלוֹנְכּ' }; ex.answers = ['شلونك']; ex.meaningHe = 'מה שלומך?'; });
 check('listen_type is answerable from the audio heTranslit', ltAudio.code === 0, JSON.stringify(ltAudio.json && ltAudio.json.errors.slice(0, 2)));
+const NO_MEANING = /listen_type whose audio is a text needs a non-empty meaningHe/;
+check('a listen_type with a text audio and no meaningHe is an error', hasErr(ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: 'שְלוֹנְכּ' }; ex.answers = ['شلونك']; }), NO_MEANING));
+check('...an item audio needs none (the item has its meaning)', !hasErr(ltMut((ex) => { ex.audio = 'w.marhaba'; delete ex.meaningHe; }), NO_MEANING));
 const ltItem = ltMut((ex) => { ex.audio = 'w.marhaba'; ex.answers = ['شلونك']; });
 check('listen_type naming a lexicon item is answerable from its heTranslit', ltItem.code === 0);
 const ltExplicit = ltMut((ex) => { ex.audio = { ar: 'شلونك', heTranslit: '' }; ex.answers = ['شلونك']; ex.answersTranslit = ['שְלוֹנְכּ']; });
@@ -866,7 +869,11 @@ check('an alsoAccept is held to the same rule', hasErr(sayLineAt({ alsoAccept: [
 check('a taught alsoAccept passes', sayLineAt({ alsoAccept: [SALAM] }).code === 0);
 check('an alsoAccept without heTranslit is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'السلام' }] }), /missing heTranslit/));
 check('MSA in an alsoAccept is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'ماذا', heTranslit: 'מַאדַא' }] }), /MSA blocklist hit: "ماذا"/));
-check('alsoAccept on a speak line is an error', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })), /alsoAccept is only for a userTask "say" or "tile_build" line/));
+check('alsoAccept on a speak line passes (other answers to its hint)', mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })).code === 0);
+check('alsoAccept on a speak line must be ArText', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = ['السلام']; })), /alsoAccept entries must be ArText/));
+check('alsoAccept on a select line is an error', hasErr(mutated((edit) => edit(L2, (d) => {
+  Object.assign(d.exercises[DLG_AT].lines[1], { userTask: 'select', options: [d.exercises[DLG_AT].lines[1].text, SALAM], answer: 0, alsoAccept: [SALAM] });
+})), /alsoAccept is only for a userTask "say", "speak" or "tile_build" line/));
 const tileLine = (alsoAccept) => mutated((edit) => edit(L2, (d) => {
   Object.assign(d.exercises[DLG_AT].lines[1], { speaker: 'user', userTask: 'tile_build', text: { ar: 'السلام عليكم', heTranslit: 'אסלאמ עליכם' }, alsoAccept });
 }));

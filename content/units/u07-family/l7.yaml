@@ -79,6 +79,7 @@ exercises:
   - جوزي
   explainHe: "{ar:عمّ} הוא הדוד מצד אבא, ולכן {ar:ابن عمّي} הוא בן הדוד מצד אבא."
 - kind: listen_type
+  meaningHe: 'יש לי נכד קטן'
   audio:
     ar: عندي حفيد زغير
     heTranslit: עִנְדִי חַפִיד זְע'ִיר

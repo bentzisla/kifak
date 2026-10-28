@@ -108,6 +108,7 @@ exercises:
     heTranslit: מִש ע'ַאלִי
 - kind: listen_type
   audio: *a1
+  meaningHe: עוד לא אכלתי
   answers:
   - لسّا ما أكلت
   - لسا ما أكلت

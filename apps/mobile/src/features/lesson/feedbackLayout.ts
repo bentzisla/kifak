@@ -1,3 +1,5 @@
+import type { Exercise, LexiconItem } from '@app/content-schema';
+
 /**
  * Height budget of the feedback sheet's scrolling body (the "למה?" explanation, the correct answer, diffs).
  *
@@ -40,4 +42,15 @@ export function answerCardLabel(x: AnswerCardInput): string | null {
   if (x.verdict === 'almost') return x.answerKind === 'typed' ? null : 'התשובה הנכונה';
   if (x.kind !== 'speak_respond' || x.skipped) return null;
   return (x.expectedCount ?? 1) > 1 && x.matched === undefined ? 'תשובה אפשרית' : 'התשובה הנכונה';
+}
+
+/**
+ * The Hebrew meaning a dictation shows after its check (Ben's report 2026-10-28, u12.l9: a correct answer showed nothing):
+ * the authored `meaningHe`, else the item's first meaning when the audio is an item id. Undefined for other kinds.
+ */
+export function listenMeaning(exercise: Exercise, lexicon: Readonly<Record<string, LexiconItem>>): string | undefined {
+  if (exercise.kind !== 'listen_type') return undefined;
+  const authored = exercise.meaningHe?.trim();
+  if (authored) return authored;
+  return typeof exercise.audio === 'string' ? lexicon[exercise.audio]?.he[0] : undefined;
 }

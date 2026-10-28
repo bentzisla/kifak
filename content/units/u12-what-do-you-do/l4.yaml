@@ -51,6 +51,7 @@ exercises:
 - kind: intro_card
   item: c.mnishtghil
 - kind: listen_type
+  meaningHe: 'אנחנו עובדים'
   audio:
     ar: إحنا منشتغل
     heTranslit: אִחְנַא מְנִשְתְע'ֵל

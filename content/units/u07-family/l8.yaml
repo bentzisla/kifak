@@ -118,6 +118,7 @@ exercises:
       heTranslit: אִבְּן ח'ַאלִי
     he: בן הדוד שלי (מצד אמא)
 - kind: listen_type
+  meaningHe: 'לדודה שלי יש ילדים'
   audio:
     ar: خالتي عندها ولاد
     heTranslit: ח'ַאלְתִי עִנְדְהַא וְלַאד

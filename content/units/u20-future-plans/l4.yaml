@@ -45,6 +45,7 @@ exercises:
   - ar: بوعدك
     heTranslit: בּוּעְדַכּ
 - kind: listen_type
+  meaningHe: 'אני אבוא מחרתיים.'
   audio:
     ar: بعد بكرا رح أجي.
     heTranslit: בַּעְד בֻּכְּרַא רַח אַגִ'י.

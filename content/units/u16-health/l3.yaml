@@ -71,6 +71,7 @@ exercises:
         ar: أنا تعبانة.
         heTranslit: אַנַא תַּעְבַּאנֶה.
 - kind: listen_type
+  meaningHe: 'אני {מוטרד|מוטרדת}.'
   audio:
     ar: أنا زعلان. / أنا زعلانة.
     heTranslit: אַנַא זַעְלַאן. / אַנַא זַעְלַאנֶה.

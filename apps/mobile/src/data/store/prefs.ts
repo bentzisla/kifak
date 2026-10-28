@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand';
 
 import { buildPath } from '../content';
-import { defaultNudgePrefs, loadEggDiscoveries, saveEggDiscoveries, saveNudgePrefs, type NudgePrefs } from '../deviceState';
+import { defaultNudgePrefs, loadEggDiscoveries, saveEggDiscoveries, saveHintCostSeen, saveNudgePrefs, type NudgePrefs } from '../deviceState';
 import { newId } from '../ids';
 import { defaultPrefs, type UserPrefs } from '../repo';
 import { prefsEventFor } from '../sync';
@@ -28,11 +28,16 @@ export type PrefsSlice = {
   /** Device-only nudge switches (ADR 0010 §2): receiving nudges, and the unlocked free-text option. Never synced. */
   nudgePrefs: NudgePrefs;
   setNudgePrefs(partial: Partial<NudgePrefs>): Promise<void>;
+
+  /** A hint was taken once on this device after its cost was said: later hints open at once. Device-only, never synced. */
+  hintCostSeen: boolean;
+  markHintCostSeen(): Promise<void>;
 };
 
 export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set, get) => ({
   prefs: { ...defaultPrefs },
   nudgePrefs: { ...defaultNudgePrefs },
+  hintCostSeen: false,
 
   async completeOnboarding(partial) {
     const prefs: UserPrefs = { ...get().prefs, ...partial, onboarded: true };
@@ -73,6 +78,12 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
     const before = await loadEggDiscoveries(r);
     await saveEggDiscoveries(r, before + 1);
     return before;
+  },
+
+  async markHintCostSeen() {
+    if (get().hintCostSeen) return;
+    set({ hintCostSeen: true });
+    await saveHintCostSeen(getRepo());
   },
 
   async setNudgePrefs(partial) {

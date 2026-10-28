@@ -38,6 +38,7 @@ exercises:
   - ar: إحنا كتبنا
     heTranslit: אִחְנַא כַּתַבְּנַא
 - kind: listen_type
+  meaningHe: 'סמירה כתבה מכתב'
   audio:
     ar: سميرة كتبت رسالة
     heTranslit: סַמִירַה כַּתְבַּת רִסַאלֶה

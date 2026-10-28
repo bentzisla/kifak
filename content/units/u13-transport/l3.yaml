@@ -72,6 +72,7 @@ exercises:
       heTranslit: ע'ַרְבּ
     he: מערב
 - kind: listen_type
+  meaningHe: 'תעלה לאוטובוס.'
   audio:
     ar: اطلع على الباص.
     heTranslit: אִטְלַע עַלַא אִלְבַּאס.

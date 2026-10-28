@@ -153,12 +153,16 @@ exercises:
     text:
       ar: يسلمو! مع السلامة.
       heTranslit: יִסְלַמוּ! מַע אִסַּלַאמֶה.
+    alsoAccept:
+    - ar: شكرا! مع السلامة.
+      heTranslit: שֻכְּרַן! מַע אִסַּלַאמֶה.
 - kind: say_he_to_ar
   promptHe: אני רוצה לשלם במזומן
   target:
     ar: بدّي أدفع كاش
     heTranslit: בִּדִּי אַדְפַע כַּאש
 - kind: listen_type
+  meaningHe: 'השקית בחינם'
   audio:
     ar: الكيس ببلاش
     heTranslit: אִלְכִּיס בִּבַּלַאש

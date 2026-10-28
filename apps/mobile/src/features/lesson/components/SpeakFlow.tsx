@@ -6,7 +6,7 @@ import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View } from '
 import { afterListening, useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
 import { getSpeechStatus, recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
-import { AppText, Button, Icon, space, useReduceMotion, useTheme } from '@/ui';
+import { AppText, Button, Icon, fonts, space, useReduceMotion, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { BarSlot, BarSlotLink } from './BottomBar';
@@ -493,6 +493,12 @@ interface RecallProps {
    * prompt, "שמענו", answer and the bar fit a phone screen. A dialogue `say` line shows its answer in the bubble instead.
    */
   answer?: ReactNode;
+  /**
+   * A heard pass is graded only once the reveal's clip has played to its end: a dialogue `say` line closes its panel when
+   * graded, which cut the clip (Ben, 2026-10-26). `say_he_to_ar` grades after the short beat: its sheet does not stop the
+   * clip, and waiting for it made the microphone feel slow to close (Ben's report 2026-10-28, u12.l9).
+   */
+  holdForClip?: boolean;
 }
 
 /**
@@ -506,7 +512,7 @@ interface RecallProps {
  *    "לא הצלחתי".
  *  - No microphone: "אמרו בקול, ואז הציגו את התשובה", "הצג תשובה", then the same two self-check buttons. Never blocks.
  */
-export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak, answer }: RecallProps) {
+export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, onReveal, onStt, onSelf, onDontKnow, onCantSpeak, answer, holdForClip = false }: RecallProps) {
   const micOn = useAppStore((s) => s.prefs.micOn);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const { play, playing, enabled } = useArabicAudio();
@@ -541,7 +547,7 @@ export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, 
   return (
     <View style={styles.wrap}>
       {useStt ? (
-        <RecallStt speech={speech} expected={expected} rivals={rivals} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} clipHeard={clipHeard.current.promise} />
+        <RecallStt speech={speech} expected={expected} rivals={rivals} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} clipHeard={holdForClip ? clipHeard.current.promise : Promise.resolve()} />
       ) : !speech.ready || perm === 'checking' ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
@@ -821,7 +827,9 @@ const styles = StyleSheet.create({
   heard: { alignItems: 'center', gap: space.s2, alignSelf: 'stretch' },
   heardLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'baseline', columnGap: space.s2 },
   words: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s3 },
-  word: { fontSize: 20, fontWeight: '600' },
+  // The Arabic font with a line height of its own: with the system font Android measured the line too short, and the
+  // "try again" line under it was drawn over the marked words (Ben's report 2026-10-26, u10.l9).
+  word: { fontFamily: fonts.fontAr[700], fontSize: 20, lineHeight: 34 },
   offLine: { flexDirection: rowFromRight, flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: space.s3 },
   offer: { borderWidth: 1, borderRadius: 16, padding: space.s4, gap: space.s3, alignItems: 'center', alignSelf: 'stretch' },
   barButtons: { gap: space.s3 },

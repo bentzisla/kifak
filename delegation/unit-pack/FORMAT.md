@@ -142,6 +142,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   audio: w.ahwe
   answers: [قهوة]
   answersTranslit: [אהווה]    # same rule as type_ar; also satisfied by an audio text that has a heTranslit
+  # meaningHe: 'קפה'          # REQUIRED when audio is an ArText: its Hebrew meaning, shown after the check
 - kind: speak                # P  repeat aloud
   target: ArText
   promptHe: אמרו בקול
@@ -230,6 +231,7 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
 - [ ] Every `vocab` entry has `ar`, `heTranslit`, `he`, `lesson`; ids are unique and prefixed.
 - [ ] Every new item has an `intro_card` in its lesson, before any other use.
 - [ ] Every `type_ar` / `listen_type` has `answersTranslit` unless an answer is exactly a lexicon item's Arabic.
+- [ ] Every `listen_type` whose `audio` is an ArText has a `meaningHe`.
 - [ ] `node tools/validate-content/index.mjs content` reports 0 errors after the import, and its warnings were read.
 - [ ] 12-16 exercises per lesson (`real_life` 8-16; a story lesson has the exact story shape of §4), ≥ 50% production from l2, ≤ 7 new items per lesson.
 - [ ] No Arabic that is not in `vocab`, earlier units, or character names.

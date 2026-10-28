@@ -113,6 +113,7 @@ exercises:
   - ساعتين
   - قبل
 - kind: listen_type
+  meaningHe: 'שלושים שקל'
   audio:
     ar: ثلاثين شيكل
     heTranslit: תְלַאתִין שֵיכֶּל

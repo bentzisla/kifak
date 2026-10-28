@@ -70,6 +70,7 @@ exercises:
 - kind: intro_card
   item: w.elkhamis
 - kind: listen_type
+  meaningHe: 'יום חמישי'
   audio:
     ar: يوم الخميس
     heTranslit: יוֹם אִלְח'ַמִיס

@@ -37,6 +37,15 @@ describe('arabicTapGloss (ADR 0020 §1)', () => {
     expect(g?.hint).toBe(false);
   });
 
+  it('a one-word question chunk glosses its word only in a question (u12.l8: كلّ العيلة بتشتغل!)', () => {
+    const btishtghil = item({ id: 'c.btishtghil', kind: 'chunk', text: { ar: 'بتشتغل؟', heTranslit: "בְּתִשְתְע'ֵל?" }, he: ['אתה עובד?'] });
+    const lex = { ...lexicon, [btishtghil.id]: btishtghil };
+    const ids = new Set(Object.keys(lex));
+    expect(arabicTapGloss({ words: words('كلّ العيلة بتشتغل!'), index: 2, lexicon: lex, introducedIds: ids })).toBeUndefined();
+    const asked = arabicTapGloss({ words: words('وإنتَ بتشتغل هون؟'), index: 1, lexicon: lex, introducedIds: ids });
+    expect(asked?.words.map((w) => w.he)).toEqual(['אתה עובד?']);
+  });
+
   it('a word outside every phrase has only its own meaning', () => {
     const g = arabicTapGloss({ words: words('كنت بشتغل هون.'), index: 2, lexicon, introducedIds: all });
     expect(g?.phrase).toBeUndefined();

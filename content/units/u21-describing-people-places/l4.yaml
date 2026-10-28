@@ -79,6 +79,7 @@ exercises:
   - أكبر
   - جودي
 - kind: listen_type
+  meaningHe: 'הקפה יותר טעים מהתה.'
   audio:
     ar: القهوة أحلى من الشاي.
     heTranslit: אִלְאַהְוֶה אַחְלַא מִן אִשַּׁאי.

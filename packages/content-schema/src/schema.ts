@@ -68,8 +68,9 @@ export const DialogueLine = z.strictObject({
   // Hebrew instruction shown on the learner's pending turn: what to say, in meaning (supports {m|f}, {ar:}, {b:}).
   // For "say": required, the line's meaning in direct speech ("מאיפה אתה?").
   hintHe: z.string().optional(),
-  // "say": other correct ways to say the line, scored like `text`, never shown first (ADR 0021 §1). "tile_build": other
-  // orders of the same tiles that are also right (older apps ignore it and accept only `text`).
+  // "say": other correct ways to say the line, scored like `text`, never shown first (ADR 0021 §1). "speak": other ways to
+  // say what `hintHe` asks, also accepted by the recognizer. "tile_build": other orders of the same tiles that are also
+  // right (older apps ignore it and accept only `text`).
   alsoAccept: z.array(ArText).optional(),
   options: z.array(ArText).optional(),
   answer: z.number().int().optional(),
@@ -161,6 +162,9 @@ export const Exercise = z.discriminatedUnion("kind", [
     audio: ItemOrText,
     answers: z.array(z.string()).min(1),
     answersTranslit: z.array(z.string()).optional(),
+    // What the audio means, shown after the check (required for a text audio by the validator; an item id has its own).
+    // Older apps ignore it.
+    meaningHe: z.string().optional(),
   }),
   ex("match_pairs", { pairs: z.array(z.strictObject({ ar: ArText, he: z.string() })).min(2) }),
   // meaningHe: what the full sentence means, so only one option fits.

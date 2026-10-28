@@ -82,6 +82,7 @@ exercises:
   - مبارح
   answer: 0
 - kind: listen_type
+  meaningHe: 'לפעמים אני {שר|שרה}'
   audio:
     ar: أحيانا بغنّي
     heTranslit: אַחְיַאנַן בַּע'ַנִּי

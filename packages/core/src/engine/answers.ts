@@ -786,7 +786,9 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
       return { ...r, correctAnswer: text };
     }
     default:
-      return speech(a, [line.text], g);
+      // A `speak` line's `alsoAccept`: other ways to say it that answer its hint too (Ben's report 2026-10-26, u10.l9: شكرا
+      // for يسلمو). The line's own text stays the answer shown.
+      return speech(a, [line.text, ...(line.alsoAccept ?? [])], g);
   }
 }
 

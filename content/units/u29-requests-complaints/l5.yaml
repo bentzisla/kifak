@@ -85,6 +85,7 @@ exercises:
   - אתה יכול לבוא מחר? זה לא דחוף.
   answer: 1
 - kind: listen_type
+  meaningHe: 'אין מים מהבוקר.'
   audio:
     ar: المي مقطوعة من الصبح.
     heTranslit: אִלְמַיּ מַאְטוּעַה מִן אִצֻּבְּח.
