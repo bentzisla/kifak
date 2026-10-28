@@ -1,4 +1,5 @@
 import type { Exercise } from '@app/content-schema';
+import { kindTraits } from '@app/core';
 
 /** The last explanation card the learner passed (ungraded), with the cursor it was shown at. */
 export interface LastExplanation {
@@ -10,7 +11,7 @@ export interface LastExplanation {
 
 /** Ungraded explanation cards the learner can reopen after continuing (tip, grammar tip, intro card). */
 export function explanationToRemember(kind: Exercise['kind']): boolean {
-  return kind === 'tip_card' || kind === 'grammar_tip' || kind === 'intro_card';
+  return kindTraits(kind).card;
 }
 
 /** The "back to the explanation" chip shows on the exercise right after the remembered card only. */

@@ -9,6 +9,7 @@ import {
   constituentTexts,
   glossHintMode,
   isUserTaskLine,
+  kindTraits,
   revealedItems,
   hebrewPromptArabic,
   hebrewTapGloss,
@@ -28,7 +29,6 @@ import {
   isReviewLessonId,
   opensNoFeedbackSheet,
   progress,
-  requeuesWhenWrong,
   submit,
   unitIdOfLessonId,
   voiceCaptureOf,
@@ -84,13 +84,6 @@ import { followUntil, isNearEnd, shouldFollow } from './autoScroll';
 import { almostHaptic, correctHaptic, lightHaptic, streakHaptic, wrongHaptic } from './haptics';
 import { lessonKeyboardPadding } from './keyboardPadding';
 import { recordAndHandOff } from './result';
-
-/** Kinds whose own UI completes the answer: no "בדיקה" button, feedback appears as soon as an answer exists. */
-const AUTO_SUBMIT = new Set(['match_pairs', 'speak', 'say_he_to_ar', 'speak_respond', 'dialogue', 'story']);
-/** Kinds that pace themselves and own the button in the fixed bottom bar (they report it with `setFooter`). */
-const OWNS_FOOTER = new Set(['dialogue', 'story']);
-/** Kinds that offer "לא יודע" (docs/screens/lesson-player.md §3 E / E2). */
-const DONT_KNOW = new Set(['type_translit', 'type_ar', 'listen_type']);
 
 interface Props {
   lesson: Lesson;
@@ -396,7 +389,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       answerRef.current = a;
       setAnswer(a);
       const exercise = current(sessionRef.current)?.exercise;
-      if (a && exercise && AUTO_SUBMIT.has(exercise.kind) && doSubmit(a) && opensNoFeedbackSheet(exercise)) goNextRef.current();
+      if (a && exercise && kindTraits(exercise.kind).autoSubmit && doSubmit(a) && opensNoFeedbackSheet(exercise)) goNextRef.current();
     },
     [doSubmit],
   );
@@ -556,11 +549,13 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   }, [session.phase]);
 
   // ---- render ---------------------------------------------------------------------------------------
+  // What the exercise's kind asks of the player (core `KIND_TRAITS`): a "בדיקה" button, its own bottom bar, "לא יודע".
   const kind = cur?.exercise.kind;
-  const graded = kind !== undefined && kind !== 'intro_card' && kind !== 'grammar_tip' && kind !== 'tip_card';
-  const auto = kind !== undefined && AUTO_SUBMIT.has(kind);
-  pacedRef.current = !!kind && OWNS_FOOTER.has(kind);
-  const requeued = !!feedback && feedback.verdict === 'wrong' && !!kind && requeuesWhenWrong(kind);
+  const traits = kind !== undefined ? kindTraits(kind) : undefined;
+  const graded = !!traits && !traits.card;
+  const auto = !!traits?.autoSubmit;
+  pacedRef.current = !!traits?.ownsFooter;
+  const requeued = !!feedback && feedback.verdict === 'wrong' && !!traits?.requeues;
 
   return (
     <GlossProvider api={glossApi}>
@@ -660,7 +655,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
           <View style={styles.bar}>
             <Button title="המשך" fullWidth testID="continue" onPress={goNext} />
           </View>
-        ) : cur && kind && OWNS_FOOTER.has(kind) ? (
+        ) : cur && traits?.ownsFooter ? (
           footer ? (
             <View style={[styles.bar, { backgroundColor: theme.colors.bg }]}>
               <BarHost only="main" />
@@ -678,7 +673,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             <Button title="בדיקה" fullWidth disabled={!answer} testID="check" onPress={handleCheck} />
             <BarHost
               only="links"
-              extraLinks={kind && DONT_KNOW.has(kind) ? <BarLink label={heG('לא {יודע|יודעת}', gender)} testID="dont-know" onPress={handleDontKnow} /> : undefined}
+              extraLinks={traits?.dontKnow ? <BarLink label={heG('לא {יודע|יודעת}', gender)} testID="dont-know" onPress={handleDontKnow} /> : undefined}
             />
           </View>
         ) : null}

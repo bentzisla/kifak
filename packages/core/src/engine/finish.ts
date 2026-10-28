@@ -1,4 +1,4 @@
-import type { ItemId, Lesson } from '@app/content-schema';
+import type { Exercise, ItemId, Lesson } from '@app/content-schema';
 import { SELF_GRADED_WEIGHT } from '../challenge/controller';
 import { type LatencySample } from '../challenge/latency';
 import type { SkillOutcome } from '../challenge/outcomes';
@@ -7,6 +7,7 @@ import { checkpointXp, lessonXpV2 } from '../progress';
 import type { Grade } from '../srs';
 import { isCheckpointLessonId } from './checkpoint';
 import { checkpointResult, type CheckpointResult } from './gate';
+import { kindsWhere } from './kinds';
 import type { Mistake } from './mistakes';
 import type { SessionState } from './session';
 
@@ -121,7 +122,7 @@ function skillOutcomesOf(state: SessionState): SkillOutcome[] {
   return out;
 }
 
-const SPOKEN_KINDS: ReadonlySet<string> = new Set(['speak', 'speak_respond', 'say_he_to_ar']);
+const SPOKEN_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('spoken');
 
 function spokenAnswersOf(state: SessionState): number {
   let n = 0;
