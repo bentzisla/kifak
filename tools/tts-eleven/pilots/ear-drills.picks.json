@@ -1,6 +1,7 @@
 {
-  "note": "Ben's chosen takes for the ear drills (open items #21, #22), 2026-10-28. Files are on branch claude/ear-drills-audio under tts-samples/ear-drills/takes/<key>.<take>.mp3; every line not listed keeps its round-1 clip tts-samples/ear-drills/v4/<key>.mp3. drill-t1a has no accepted take yet.",
+  "note": "Ben's chosen takes for the ear drills (open items #21, #22), 2026-10-28. Files are on branch claude/ear-drills-audio under tts-samples/ear-drills/takes/<key>.<take>.mp3; every line not listed keeps its round-1 clip tts-samples/ear-drills/v4/<key>.mp3. drill-t1a t23 is Hadi N reading بِدّي أَشرَب أَهْوِهْ. (round 7).",
   "takes": {
+    "drill-t1a": "t23",
     "drill-t1b": "t7",
     "drill-t2a": "t11",
     "drill-t2b": "t8",
@@ -14,6 +15,5 @@
     "ear-p07-tin2-m": "t1",
     "ear-p10-hamam-f": "t1",
     "ear-p10-hamam-gilad": "t1"
-  },
-  "open": { "drill-t1a": "t16-t18 rejected: أشرب heard as אַשְרַבּו" }
+  }
 }
