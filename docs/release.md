@@ -58,3 +58,5 @@ a cloud session, run it through Remote Control on `C:\dev\ArabicLearning`.
 
 - Tell Ben what is on the phone (the version and its What's new lines).
 - Learner reports the release fixes: mark them handled (`backend/api/scripts/reports.mjs`).
+- Now and then, on Ben's PC: `node tools/cleanup-worktrees/index.mjs` (dry run) and then `--apply`, to drop the worktrees
+  and branches already in `main` (`tools/cleanup-worktrees/README.md`).

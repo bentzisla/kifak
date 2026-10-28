@@ -76,7 +76,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 - `packages/sync-protocol`: the wire format shared by the app and the Worker.
 - `backend/api`: the Cloudflare Worker (Hono + Drizzle on D1): auth, sync, friends, reports, content packs, the web app. Hand-written migrations. Its README has setup, deploy, limits and costs.
 - `apps/mobile`: the Expo Router app: `src/ui` (design tokens, primitives), `src/data` (content access, `ProgressRepo`, zustand store, sync, packs, `changelog.ts`), `src/features/*` (one folder per screen or concern; the lesson player is `features/lesson`).
-- `tools/`: `validate-content`, `build-packs` (compiler, packs, bundle scope, size report), `doc-lint`, `tts-eleven` (ElevenLabs clips), `tts-azure` (clip manifest, frozen legacy list), `phone-build`, `unit-pack`, `translit`, `importance`, `char-art`. Each has a README or a header comment.
+- `tools/`: `validate-content`, `build-packs` (compiler, packs, bundle scope, size report), `doc-lint`, `cleanup-worktrees`, `tts-eleven` (ElevenLabs clips), `tts-azure` (clip manifest, frozen legacy list), `phone-build`, `unit-pack`, `translit`, `importance`, `char-art`. Each has a README or a header comment.
 - docs/02 §2 has the full layout.
 
 ## Documents and their authority
