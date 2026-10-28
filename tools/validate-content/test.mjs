@@ -1108,5 +1108,23 @@ check('a unit whose say_he_to_ar are all new gets the recall warning', hasWarn(w
 })), noRecall));
 check('the first unit never gets the recall warning', !hasWarn(mutated(() => {}), noRecall));
 
+console.log('CX-03: tier 1-3 words come back within the next 4 units');
+const withUnits = (n, mutate) => mutated((edit, tmp) => {
+  for (let i = 2; i <= n; i++) {
+    const id = `u0${i}`;
+    fs.cpSync(path.join(tmp, 'units/u01-test'), path.join(tmp, `units/${id}-test`), { recursive: true });
+    edit(`units/${id}-test/unit.yaml`, (d) => { d.id = id; });
+  }
+  if (mutate) mutate(edit);
+});
+const unused = (edit) => edit('lexicon/items.yaml', (d) => {
+  d.items.push({ id: 'w.qunfud', kind: 'word', importance: 2, text: { ar: 'قنفذ', heTranslit: 'קֻנְפֻד' }, he: ['קיפוד'],
+    reviewStatus: 'draft', introducedIn: 'u01.l1', audio: [] });
+});
+const notRecycled = /appear in none of the next 4 units \(CX-03.*w\.qunfud/;
+check('a word the next 4 units use gets no recycling warning', !hasWarn(withUnits(5), /CX-03.*w\.marhaba/));
+check('a tier-2 word the next 4 units never use gets the recycling warning', hasWarn(withUnits(5, unused), notRecycled));
+check('no recycling warning while fewer than 4 units follow', !hasWarn(withUnits(4, unused), /CX-03/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);
