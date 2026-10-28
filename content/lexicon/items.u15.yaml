@@ -154,7 +154,7 @@ items:
         heTranslit: בַּחְכִּיכִּ בַּעְדֵין.
   he:
   - אדבר איתך אחר כך
-  # Audit CB-21 (2026-10-25): two of three native reviewers prefer بحكي معك بعدين.
+  # Audit CB-21 (2026-10-25): two of the three unverified review files prefer بحكي معك بعدين (R2-23, N7).
   acceptedVariants:
   - بحكي معك بعدين
   hearAlso:

@@ -1,0 +1,13 @@
+{
+  "name": "@tools/native-review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Audio-first native review pages: lexicon items ranked by importance x exposure, batches of 50",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}
