@@ -36,7 +36,10 @@ if (unknownUnits.length) {
   console.log(`E2E_UNITS names unknown units: ${unknownUnits.join(',')} (the course has ${course.units[0].id}-${course.units.at(-1).id})`);
   process.exit(2);
 }
-const byUrl = units.some((u, i) => u.id !== course.units[i].id);
+// Section 0 (sounds) is off the Learn path: its lessons are opened from Practice, so the run plays them by URL after the path.
+const pathUnits = units.filter((u) => u.section !== 0);
+const soundUnits = units.filter((u) => u.section === 0);
+const byUrl = pathUnits.some((u, i) => u.id !== course.units.filter((c) => c.section !== 0)[i].id);
 const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 // SCHEME=dark plays the course in dark mode; SHOT_KINDS=intro_card,speak,… shoots the first exercise of each listed kind (UI review).
 const p = await b.newPage({ viewport: { width: 400, height: 860 }, colorScheme: process.env.SCHEME === 'dark' ? 'dark' : 'light' });
@@ -221,7 +224,7 @@ for (const id of onlyLessons) {
   await playLesson(lesson);
   await pause(1500); await shot('complete-' + id); stepNo++;
 }
-for (const unit of onlyLessons.length ? [] : units) {
+for (const unit of onlyLessons.length ? [] : pathUnits) {
   for (const lesson of unit.lessonsData) {
     if (byUrl) await gotoPage(base + 'lesson/' + lesson.id);
     else if (stepNo > 0) await openRow(lesson.id);
@@ -240,6 +243,13 @@ for (const unit of onlyLessons.length ? [] : units) {
     await pause(1200); await shot('checkpoint-' + unit.id);
     await p.waitForTimeout(1200); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
+}
+for (const lesson of onlyLessons.length ? [] : soundUnits.flatMap((u) => u.lessonsData)) {
+  await gotoPage(base + 'lesson/' + lesson.id);
+  stepNo++;
+  await playLesson(lesson);
+  await pause(1500); await shot('complete-' + lesson.id);
+  await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
 }
 await shot('learn-end');
 // END_SHOTS=1: Practice and Words after the run, with the data it learned (UI review).
