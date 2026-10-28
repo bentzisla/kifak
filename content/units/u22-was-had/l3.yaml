@@ -153,7 +153,7 @@ exercises:
     ar: ما كان في باص.
     heTranslit: מַא כַּאן פִי בַּאס.
 - kind: say_he_to_ar
-  promptHe: הייתי עם אחי
+  promptHe: זה החבר שלי כרים
   target:
-    ar: كنت مع أخوي.
-    heTranslit: כֻּנְת מַע אַח'וּי.
+    ar: هاد صاحبي كريم
+    heTranslit: הַאד צַאחְבִּי כַּרִים

@@ -681,7 +681,7 @@
   "ar": "كلّ",
   "heTranslit": "כֻּלּ",
   "send": "كُلّ",
-  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake."
+  "note": "every; Ben marked the plain take (u12 catch-up, Ben 2026-10-24). Ben approved the retake. In u12.l11 كُلّ يوم was heard kulla yōm; كول worked (Ben 2026-10-28)."
  },
  {
   "ar": "موسيقى",
@@ -724,5 +724,17 @@
   "heTranslit": "בַּשְתְע'ֵל",
   "send": "بَشْتْغِل",
   "note": "I work; marked in u12 catch-up, بَشْتْغِل approved (Ben 2026-10-24)."
+ },
+ {
+  "ar": "بشرب",
+  "heTranslit": "בַּשְרַבּ",
+  "send": "بَشْرَب",
+  "note": "I drink; plain heard bišrab (u12.l11, Ben 2026-10-28). Ben approved the retake."
+ },
+ {
+  "ar": "بنام",
+  "heTranslit": "בַּנַאם",
+  "send": "بَنام",
+  "note": "I sleep; plain heard binām (u12.l11, Ben 2026-10-28). Ben approved the retake."
  }
 ]
