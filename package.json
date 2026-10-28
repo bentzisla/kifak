@@ -11,14 +11,20 @@
     "validate-content": "node tools/validate-content/index.mjs content",
     "build-content": "pnpm --filter build-packs build",
     "importance": "pnpm --filter importance write",
-    "check": "turbo run validate build typecheck test",
-    "check:force": "turbo run validate build typecheck test --force",
+    "check": "turbo run validate build typecheck test //#lint",
+    "check:force": "turbo run validate build typecheck test //#lint --force",
     "tts:manifest": "node --experimental-strip-types --no-warnings tools/tts-azure/manifest.mjs",
-    "tts:generate": "node tools/tts-azure/generate.mjs"
+    "tts:generate": "node tools/tts-azure/generate.mjs",
+    "lint": "eslint ."
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
     "turbo": "2.11.10",
     "typescript": "~5.9.0",
+    "typescript-eslint": "^8.72.1",
     "vitest": "^4.0.0"
   }
 }

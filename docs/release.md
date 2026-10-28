@@ -24,7 +24,7 @@ steps in this order. Commands run from the repo root unless a step says otherwis
 ## 2. The gate
 
 ```bash
-pnpm check                    # validate-content, build-content, typecheck, every package's tests (Turborepo replays unchanged packages)
+pnpm check                    # validate-content, build-content, typecheck, every package's tests, ESLint (Turborepo replays unchanged packages)
 node --test tools/tts-eleven  # the audio gate
 ```
 

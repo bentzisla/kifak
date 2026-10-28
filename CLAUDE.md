@@ -15,7 +15,8 @@ Nothing in the lexicon is native-approved, and no native reviewer is available f
 
 ```bash
 pnpm install                 # pnpm workspace: packages/*, tools/*, apps/*, backend/*
-pnpm check                   # THE gate: validate-content, build-content, typecheck, test, through Turborepo (`pnpm check:force` reruns all)
+pnpm check                   # THE gate: validate-content, build-content, typecheck, test, lint, through Turborepo (`pnpm check:force` reruns all)
+pnpm lint                    # ESLint alone (eslint.config.mjs: bugs and React hook deps, no formatting rules)
 node --test tools/tts-eleven # the audio gate (also inside pnpm test); see tools/tts-eleven/README.md
 pnpm validate-content        # content rules (exit 0 ok, 1 errors); --json via node tools/validate-content/index.mjs content --json
 node tools/doc-lint/index.mjs   # docs: links, backticked repo paths, pnpm scripts, ADR amendments (also in pnpm test)

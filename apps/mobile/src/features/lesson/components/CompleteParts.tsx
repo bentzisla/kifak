@@ -1,4 +1,4 @@
-import { UNIT_TEST_PASS_SCORE, UNIT_TEST_SIZE, type Skill, type TestOutOffer } from '@app/core';
+import type { Skill, TestOutOffer } from '@app/core';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';

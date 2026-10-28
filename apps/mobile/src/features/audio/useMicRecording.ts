@@ -126,7 +126,7 @@ export function useMicRecording() {
       open.current = false;
       cueListenEnd();
     }
-  }, [recorder]);
+  }, [recorder, meter]);
 
   const start = useCallback(async () => {
     setFailed(false);
@@ -172,7 +172,7 @@ export function useMicRecording() {
       setPhase('idle');
       setFailed(true);
     }
-  }, [recorder, releasePlayer, stop]);
+  }, [recorder, releasePlayer, stop, meter]);
 
   const playMine = useCallback(() => {
     if (!uri.current) return;

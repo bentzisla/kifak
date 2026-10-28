@@ -4,7 +4,7 @@ import { Pressable, TextInput, View } from 'react-native';
 
 import { heG } from '@app/core';
 import { useAppStore } from '@/data';
-import { AppText, ArchFrame, Card, Icon, ListRow, Screen, StatRow, useTheme } from '@/ui';
+import { ArchFrame, Card, Icon, ListRow, Screen, StatRow, useTheme } from '@/ui';
 
 import { AccountCard } from '@/features/account/AccountCard';
 import { LevelCard } from '@/features/learn/LevelCard';

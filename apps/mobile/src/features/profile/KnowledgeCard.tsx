@@ -53,6 +53,7 @@ export function KnowledgeCard({ data }: { data: ProfileMeasuresData | undefined 
 
   const known = useMemo(() => (data ? knownItems(data.cards, data.now, isWordOrPhrase) : undefined), [data]);
   // `course` is rebuilt when the gender changes, so the lines follow it.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- gender: `course` is rebuilt for it (above)
   const canDo = useMemo(() => canDoOfCompletedUnits(course.units, steps, nextIndex), [steps, nextIndex, gender]);
   if (!data || !known) return null;
   const spoken = spokenInLastDays(data.spokenByDay, data.today);

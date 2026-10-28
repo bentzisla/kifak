@@ -326,7 +326,7 @@ describe('summaries', () => {
 
   it('offline: a viewed profile is served from the copy, with the reason; one never viewed is an error', async () => {
     let down = false;
-    const t = await harness({ handler: (req) => (down ? 'network-error' : { status: 200, json: fullSummary(2) }) });
+    const t = await harness({ handler: () => (down ? 'network-error' : { status: 200, json: fullSummary(2) }) });
     await t.state().enter(uid(1));
     await t.state().loadSummary(uid(2));
     down = true;

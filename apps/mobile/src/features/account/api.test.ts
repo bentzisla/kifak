@@ -98,7 +98,7 @@ describe('refreshing the access token', () => {
 
   it('is single-flight: two concurrent 401s cause exactly ONE refresh call, and both retry with the new token', async () => {
     const gate = deferred();
-    let storedWhenRetried: unknown[] = [];
+    const storedWhenRetried: unknown[] = [];
     const t = await setup(async (req) => {
       if (req.path === '/v1/auth/refresh') {
         await gate.promise; // both requests are now waiting on this one refresh

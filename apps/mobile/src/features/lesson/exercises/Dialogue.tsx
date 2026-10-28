@@ -108,7 +108,6 @@ export function Dialogue({
   const isTask = !!line && line.speaker === 'user' && line.userTask !== undefined;
   const isDone = cur >= lines.length;
   const isCharLine = !!line && line.speaker !== 'user';
-  const currentSpeaker = isDone ? undefined : line?.speaker;
 
   useEffect(() => {
     if (!line || isTask) return;
@@ -629,7 +628,7 @@ function SayTyped({ gender, disabled, onCommit }: { gender: ExerciseProps['gende
 
 function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak' | 'wrongPicks' | 'misses' | 'onGiveUp' | 'revealed' | 'onReveal'>) {
   const target = resolveGender(line.text, gender);
-  const distractors = line.distractors ?? [];
+  const distractors = useMemo(() => line.distractors ?? [], [line.distractors]);
   const [placed, setPlaced] = useState<string[] | undefined>();
   const tiles = useMemo<TileSpec[]>(() => {
     const tr = translitByWord(target, gender, distractors);

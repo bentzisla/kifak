@@ -49,6 +49,13 @@
         "transit"
       ],
       "outputs": []
+    },
+    "//#lint": {
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!generated/**"
+      ]
     }
   }
 }

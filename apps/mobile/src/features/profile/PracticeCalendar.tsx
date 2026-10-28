@@ -27,6 +27,7 @@ export function PracticeCalendar({ data }: { data: ProfileMeasuresData | undefin
       bars: ownDayBars(xpHistory, data.today),
     };
     // todayXp: today's XP changes without a new xpHistory object on some paths.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- todayXp is that re-run trigger
   }, [data, xpHistory, todayXp]);
   if (!days) return null;
   return (

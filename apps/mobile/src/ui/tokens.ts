@@ -302,7 +302,7 @@ export const type = {
     fontSize: 18,
     lineHeight: 28,
   },
-} as const;
+} as const satisfies Record<string, TypeStyle>;
 
 // Font families (§3.1). Names match the expo-google-fonts exports.
 export const fonts = {

@@ -969,7 +969,7 @@ function dropFromHere(state: SessionState, kinds: ReadonlySet<Exercise['kind']>)
 
   // Only slots that were never answered (no firstTry entry) should reduce totalGraded.
   // Slots with firstTry entries are already counted in completedGraded or will be once answered.
-  const unansweredRemovedCount = Array.from(removedSlots).filter((slot) => !state.firstTry.hasOwnProperty(slot)).length;
+  const unansweredRemovedCount = Array.from(removedSlots).filter((slot) => !Object.hasOwn(state.firstTry, slot)).length;
   // Slots that were already answered but are now dropped should be marked as completed.
   const answeredRemovedCount = removedSlots.size - unansweredRemovedCount;
 
