@@ -135,13 +135,13 @@ exercises:
         heTranslit: אַנַא ג'וּעַאנֶה כְּתִיר.
   - speaker: umm_samir
     text:
-      ar: تفضّلي! تعالي معي.
-      heTranslit: תְפַצַּ'לִי! תַעַאלִי מַעִי.
+      ar: تفضّلي! باجي معكِ.
+      heTranslit: תְפַצַּ'לִי! בַּאגִ'י מַעִכּ.
     phrases:
     - ar: تفضّلي!
       he: בבקשה!
-    - ar: تعالي معي.
-      he: בואי איתי.
+    - ar: باجي معكِ.
+      he: אני באה איתך.
 - kind: translate_select
   promptHe: איך נראית הדירה לפי הסיפור?
   options:
