@@ -3,7 +3,7 @@ import { heG, normalizeArabic } from '@app/core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
+import { afterListening, useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
 import { getSpeechStatus, recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
 import { AppText, Button, Icon, space, useReduceMotion, useTheme } from '@/ui';
@@ -518,12 +518,22 @@ export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, 
   const useStt = speech.available && !fellBack;
   const perm = useMicPermission(micOn && speech.ready && !useStt);
 
-  // The model clip plays once, when the answer is first shown. Replay and slow are the buttons below.
+  // The model clip plays once, when the answer is first shown, and only once the listening has fully ended (its end earcon,
+  // the recognizer letting go of the audio): started under them it was sometimes silent or cut off. Replay and slow are the
+  // buttons below. `clipHeard` resolves when that first play is over, so a heard pass moves on only after it (see RecallStt).
   const played = useRef(false);
+  const clipHeard = useRef(deferred());
   useEffect(() => {
     if (!revealed || played.current) return;
     played.current = true;
-    play(nativeAudio);
+    let live = true;
+    void afterListening().then(() => {
+      if (live) play(nativeAudio, { onEnd: () => clipHeard.current.resolve() });
+      else clipHeard.current.resolve();
+    });
+    return () => {
+      live = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revealed]);
 
@@ -531,7 +541,7 @@ export function RecallFlow({ nativeAudio, expected, rivals, disabled, revealed, 
   return (
     <View style={styles.wrap}>
       {useStt ? (
-        <RecallStt speech={speech} expected={expected} rivals={rivals} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} />
+        <RecallStt speech={speech} expected={expected} rivals={rivals} disabled={disabled} onReveal={onReveal} onSelf={onSelf} onStt={onStt} clipHeard={clipHeard.current.promise} />
       ) : !speech.ready || perm === 'checking' ? (
         <AppText variant="heSmall" color="textSecondary">
           בודקים מיקרופון…
@@ -585,6 +595,7 @@ function RecallStt({
   onReveal,
   onSelf,
   onStt,
+  clipHeard,
 }: {
   speech: SpeechCheck;
   expected: string[];
@@ -593,6 +604,8 @@ function RecallStt({
   onReveal: () => void;
   onSelf: (ok: boolean) => void;
   onStt: (transcript: string) => void;
+  /** Resolves when the model clip the reveal plays is over (played to its end, cut off, or there is none). */
+  clipHeard: Promise<void>;
 }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -615,9 +628,13 @@ function RecallStt({
     if (index === 0) firstTranscript.current = transcript;
     if (recordAttempt(ok)) setOffer(true);
     if (recallResultAction(index, ok) !== 'submit') return;
-    // A beat to read what was heard and see the answer, then the engine grades it.
-    const t = setTimeout(() => onStt(transcript), 900);
-    return () => clearTimeout(t);
+    // A beat to read what was heard, see the answer and hear it to its end, then the engine grades it. Grading earlier let a
+    // dialogue `say` line close its panel under the clip and cut it off (Ben, 2026-10-26).
+    let live = true;
+    void revealHeard(clipHeard).then(() => live && onStt(transcript));
+    return () => {
+      live = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, result]);
   const buttons = state === 'result' && recallButtonsShown(attempt, passed);
@@ -699,6 +716,26 @@ function RecallStt({
       )}
     </View>
   );
+}
+
+/** A promise with its resolve outside (the reveal's model clip, see RecallFlow). */
+function deferred(): { promise: Promise<void>; resolve: () => void } {
+  let resolve: () => void = () => undefined;
+  const promise = new Promise<void>((r) => {
+    resolve = r;
+  });
+  return { promise, resolve };
+}
+
+/** The shortest beat after a heard pass, to read what was heard and see the answer. */
+const PASS_BEAT_MS = 900;
+/** The longest wait for the reveal's clip (a clip the system paused never reports its end). */
+const CLIP_WAIT_MAX_MS = 8000;
+
+/** After a heard pass: the beat AND the reveal's clip, whichever ends later (the clip waited for at most CLIP_WAIT_MAX_MS). */
+function revealHeard(clipHeard: Promise<void>): Promise<void> {
+  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+  return Promise.all([wait(PASS_BEAT_MS), Promise.race([clipHeard, wait(CLIP_WAIT_MAX_MS)])]).then(() => undefined);
 }
 
 /** Record & compare of the recall flow: record first (nothing shown), then the reveal, the learner's recording and the self-check. */
