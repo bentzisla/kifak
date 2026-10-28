@@ -107,6 +107,7 @@ exercises:
   audio:
     ar: بنام الساعة عشرة
     heTranslit: בַּנַאם אִסַּאעַה עַשַׁרַה
+  meaningHe: אני {הולך|הולכת} לישון בשעה עשר
   answers:
   - بنام الساعة عشرة
   answersTranslit:
