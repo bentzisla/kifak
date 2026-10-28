@@ -1,0 +1,26 @@
+[
+ {
+  "key": "drill-t1a",
+  "take": 22,
+  "file": "drill-t1a.t22.mp3",
+  "text": "بِدّي أَشرَب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1a",
+  "take": 23,
+  "file": "drill-t1a.t23.mp3",
+  "text": "بِدّي أَشرَب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ },
+ {
+  "key": "drill-t1a",
+  "take": 24,
+  "file": "drill-t1a.t24.mp3",
+  "text": "بِدّي أَشرَب أَهْوِهْ.",
+  "model": "eleven_multilingual_v2",
+  "voice": "IYnFszSKzmym2OstwHS0"
+ }
+]
