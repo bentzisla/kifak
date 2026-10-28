@@ -322,13 +322,13 @@ check(
 );
 
 const badHe = mutated((edit) => edit(L1, (d) => {
-  d.exercises.find((e) => e.kind === 'read_select').prompt = { ar: 'مرحبا', heTranslit: 'בננה' };
+  d.exercises.find((e) => e.kind === 'read_select').prompt = { ar: 'مرحبا', heTranslit: 'בּננה' };
 }));
 check('heTranslit mismatch is a warning (not error)', badHe.code === 0 && hasWarn(badHe, /heTranslit mismatch/) &&
   !(badHe.json.errors || []).some((e) => /heTranslit mismatch/.test(e.message)));
 const overrideOk = mutated((edit) => edit(L1, (d) => {
   d.exercises.find((e) => e.kind === 'read_select').prompt = {
-    ar: 'أهلين', heTranslit: 'בננה', translitOverride: true,
+    ar: 'أهلين', heTranslit: 'בּננה', translitOverride: true,
   };
 }));
 check(
@@ -442,11 +442,11 @@ const heSingle = withItem(heItem({ heExamples: ['אני כאן'] }, { ar: 'أن�
 check('heExamples on an item whose Arabic has no " · " is an error', heSingle.code === 1 && heErr(heSingle).some((e) => /no " · "/.test(e.message)), JSON.stringify(heErr(heSingle)));
 const heSingleNoWarn = withItem(heItem({}, { ar: 'أنا هون', heTranslit: 'אַנַא הוֹן' }));
 check('a single-phrase item needs no heExamples (no warning)', heWarn(heSingleNoWarn).length === 0);
-const genderM = { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב' };
-const genderF3 = { ar: 'أنا تعبانة · أنا مبسوطة · أنا زعلانة', heTranslit: 'א · ב · ג' };
-const heGender = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: genderF3 } }));
+const genderM = { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ' };
+const genderF3 = { ar: 'أنا تعبانة · أنا مبسوطة · أنا زعلانة', heTranslit: 'א · בּ · ג' };
+const heGender = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ', byGender: { m: genderM, f: genderF3 } }));
 check('every byGender variant must have the same example count as heExamples', heGender.code === 1 && heErr(heGender).some((e) => /byGender\.f/.test(e.message)), JSON.stringify(heErr(heGender)));
-const heGenderOk = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · ב', byGender: { m: genderM, f: { ar: 'أنا تعبانة · أنا مبسوطة', heTranslit: 'א · ב' } } }));
+const heGenderOk = withItem(heItem({ heExamples: ['עייף', 'שמח'] }, { ar: 'أنا تعبان · أنا مبسوط', heTranslit: 'א · בּ', byGender: { m: genderM, f: { ar: 'أنا تعبانة · أنا مبسوطة', heTranslit: 'א · בּ' } } }));
 check('one heExamples list serves both byGender variants of equal length', heGenderOk.code === 0 && heErr(heGenderOk).length === 0 && heWarn(heGenderOk).length === 0, JSON.stringify(heErr(heGenderOk)));
 
 console.log('ADR 0014: the story exercise and the story lesson');
@@ -866,7 +866,13 @@ check('an alsoAccept is held to the same rule', hasErr(sayLineAt({ alsoAccept: [
 check('a taught alsoAccept passes', sayLineAt({ alsoAccept: [SALAM] }).code === 0);
 check('an alsoAccept without heTranslit is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'السلام' }] }), /missing heTranslit/));
 check('MSA in an alsoAccept is an error', hasErr(sayLineAt({ alsoAccept: [{ ar: 'ماذا', heTranslit: 'מַאדַא' }] }), /MSA blocklist hit: "ماذا"/));
-check('alsoAccept on a speak line is an error', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })), /alsoAccept is only for a userTask "say" line/));
+check('alsoAccept on a speak line is an error', hasErr(mutated((edit) => edit(L2, (d) => { d.exercises[DLG_AT].lines[1].alsoAccept = [SALAM]; })), /alsoAccept is only for a userTask "say" or "tile_build" line/));
+const tileLine = (alsoAccept) => mutated((edit) => edit(L2, (d) => {
+  Object.assign(d.exercises[DLG_AT].lines[1], { speaker: 'user', userTask: 'tile_build', text: { ar: 'السلام عليكم', heTranslit: 'אסלאמ עליכם' }, alsoAccept });
+}));
+const tileAltErr = (r) => r.json.errors.filter((e) => /must reorder the line's own words/.test(e.message));
+check('a tile_build line may accept another order of its own words', tileAltErr(tileLine([{ ar: 'عليكم السلام', heTranslit: 'עליכם אסלאמ' }])).length === 0);
+check('a tile_build line alsoAccept with another word is an error', tileAltErr(tileLine([{ ar: 'عليكم مرحبا', heTranslit: 'עליכם מרחבא' }])).length === 1);
 check('a say task on a character line is an error', hasErr(sayLineAt({ speaker: 'sara' }), /only for a learner line/));
 const lineGenderWarn = (r) => r.json.warnings.filter((w) => /line has byGender but hintHe has no \{m\|f\} markup/.test(w.message));
 check('byGender text without {m|f} in hintHe warns (exit 0)', lineGenderWarn(sayLineAt({ text: genderedTarget })).length === 1 && sayLineAt({ text: genderedTarget }).code === 0);
@@ -932,6 +938,12 @@ check('an unknown lexicon item is an error', hasErr(levelVocab([{ level: 'A1', a
 check('items and plan together are an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'], plan: 'u33', late: true }]), /exactly one of items/));
 check('an unknown level is an error', hasErr(levelVocab([{ level: 'B7', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }]), /level "B7" is not one of/));
 check('the same word twice is an error', hasErr(levelVocab([{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }, { level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }]), /listed twice/));
+const lvTier = (importance) => mutated((edit, tmp) => {
+  edit('lexicon/items.yaml', (d) => { d.items.find((i) => i.id === 'w.salam').importance = importance; });
+  fs.mkdirSync(path.join(tmp, 'reference'));
+  writeY(tmp, 'reference/level-vocab.yaml', { levels: LEVELS, words: [{ level: 'A1', ar: 'مرحبا', he: 'שלום', items: ['w.salam'] }] });
+});
+check('an A1 word whose item is tier 4-5 is a warning (CX-01)', hasWarn(lvTier(5), /A1 word, but w\.salam has importance 5/) && !hasWarn(lvTier(2), /A1 word, but/));
 const lvCatchUp = levelVocab([{ level: 'A1', ar: 'هدول', he: 'אלה', catchUp: 'u01' }]);
 check('a word waiting for a catch-up lesson in an existing unit passes (ADR 0023)', lvErrors(lvCatchUp).length === 0, JSON.stringify(lvErrors(lvCatchUp)));
 check('catch-up words are counted in one warning', lvCatchUp.json.warnings.some((w) => /1 of 1 A1 words wait for a catch-up lesson/.test(w.message)));
@@ -991,6 +1003,85 @@ check('addressee and learner forms pass (تعال / تعالي "{בוא|בואי
   bgErrors(bgItem(['بتقدر تيجي؟', 'בְּתִאְדַר תִּיגִ\'י?'], ['بتقدري تيجي؟', 'בְּתִאְדְרִי תִּיגִ\'י?'], ['{אתה יכול|את יכולה} לבוא?'])).length === 0);
 check('words that only contain a pronoun\'s letters are not pronouns ("לוח", "שלום", "להתראות")',
   bgErrors(bgItem(['تعال', 'תַעַאל'], ['تعالي', 'תַעַאלִי'], ['שלום, {בוא|בואי} להתראות ללוח'])).length === 0);
+
+console.log('wave 2 validator rules (audit 2026-10-25)');
+const exOf = (d, kind) => d.exercises.find((e) => e && e.kind === kind);
+// TCP-04
+const laterIntro = mutated((edit) => edit(L1, (d) => { d.exercises.splice(1, 0, { kind: 'intro_card', item: 'w.shu' }); }));
+check('TCP-04: an intro_card of an item a later lesson introduces is an error', hasErr(laterIntro, /intro_card of w\.shu, which is introduced later \(u01\.l3\)/), JSON.stringify(laterIntro.json.errors));
+check('TCP-04: the valid fixture has no such error', !hasErr(v, /which is introduced later/));
+// Dialogue select: the right option is the line's text
+const selectOther = mutated((edit) => edit(L2, (d) => { exOf(d, 'dialogue').lines[2].answer = 0; }));
+check('a dialogue select whose right option is not the line text is an error', hasErr(selectOther, /the right option "السلام" is not the line's text "مرحبا"/), JSON.stringify(selectOther.json.errors));
+const selectMarks = mutated((edit) => edit(L2, (d) => { exOf(d, 'dialogue').lines[2].options[1].ar = 'مَرحبا!'; }));
+check('a select option that differs from the line text only by marks or punctuation passes', !hasErr(selectMarks, /is not the line's text/), JSON.stringify(selectMarks.json.errors));
+const selectGender = mutated((edit) => edit(L2, (d) => {
+  const line = exOf(d, 'dialogue').lines[2];
+  line.text = { ar: 'كيفك؟', heTranslit: 'כִּיפַכּ?', byGender: { m: { ar: 'كيفَك؟', heTranslit: 'כִּיפַכּ?' }, f: { ar: 'كيفِك؟', heTranslit: 'כִּיפִכּ?' } } };
+  line.options[1] = { ar: 'كيفك؟', heTranslit: 'כִּיפַכּ?', byGender: { m: { ar: 'كيفَك؟', heTranslit: 'כִּיפַכּ?' }, f: { ar: 'كيفك يا', heTranslit: 'כִּיפִכּ יַא' } } };
+}));
+check('a select option checked per learner gender (f form differs)', hasErr(selectGender, /\(f learner\)/), JSON.stringify(selectGender.json.errors));
+// Every learner turn has hintHe
+const noHint = mutated((edit) => edit(L1, (d) => { delete exOf(d, 'dialogue').lines[1].hintHe; }));
+check('a learner turn without hintHe is an error', hasErr(noHint, /learner turn \(speaker: user\) needs a non-empty hintHe/), JSON.stringify(noHint.json.errors));
+const blankHint = mutated((edit) => edit(L2, (d) => { exOf(d, 'dialogue').lines[2].hintHe = '  '; }));
+check('a blank hintHe on a select turn is an error', hasErr(blankHint, /needs a non-empty hintHe/));
+const cpNoHint = mutated((edit) => edit('units/u01-test/unit.yaml', (d) => {
+  d.checkpoint = { promptHe: 'ש', rubricHe: ['ר'], turns: [{ speaker: 'sara', text: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } }, { speaker: 'user', text: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' }, userTask: 'speak' }] };
+}));
+check('a checkpoint learner turn without hintHe is an error too', hasErr(cpNoHint, /checkpoint|learner turn/) && cpNoHint.json.errors.some((e) => /^checkpoint\.turns\[1\]/.test(e.path) && /hintHe/.test(e.message)), JSON.stringify(cpNoHint.json.errors));
+// Unicode hygiene (built from code points so the source shows no invisible characters)
+const ch = (cp) => String.fromCodePoint(cp);
+const uniMut = (fn) => mutated((edit) => edit(L1, (d) => { fn(exOf(d, 'read_select')); }));
+check('a Persian yeh in Arabic is an error', hasErr(uniMut((e) => { e.prompt.ar = `مرحبا ${ch(0x06cc)}`; }), /Persian yeh/));
+check('a Persian keheh in Arabic is an error', hasErr(uniMut((e) => { e.prompt.ar = `${ch(0x06a9)}يفك`; }), /Persian keheh/));
+check('an Arabic presentation form (lam-alef ligature) is an error', hasErr(uniMut((e) => { e.prompt.ar = `${ch(0xfefb)} مرحبا`; }), /presentation form/));
+check('a bidi control character in Hebrew copy is an error', hasErr(uniMut((e) => { e.options[0] = `hello${ch(0x200f)}`; }), /bidi control/));
+check('a zero-width joiner in heTranslit is an error', hasErr(uniMut((e) => { e.prompt.heTranslit = `מַרְחַ${ch(0x200d)}בַּא`; }), /zero-width/));
+check('the valid fixture has no unicode-hygiene error', !hasErr(v, /Persian|presentation form|bidi control|zero-width/));
+// TCP-06: MSA inside {ar:} in Hebrew copy
+const tipMsa = mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind: 'tip_card', titleHe: 'טיפ', bodyHe: 'אצלנו לא אומרים {ar:ماذا}' }); }));
+check('TCP-06: MSA inside {ar:} in a tip card is a warning (not an error)', hasWarn(tipMsa, /MSA blocklist hit: "ماذا".*in Arabic markup/) && !hasErr(tipMsa, /in Arabic markup/), JSON.stringify(tipMsa.json.warnings.slice(0, 3)));
+const explainMsa = mutated((edit) => edit(L1, (d) => { exOf(d, 'read_select').explainHe = 'לא {ar:ليس}'; }));
+check('TCP-06: an MSA pattern inside {ar:} in explainHe warns', hasWarn(explainMsa, /MSA pattern hit: laysa in Arabic markup/));
+const contrastMsa = mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].msaContrast = { ar: 'ماذا', note: 'בספרותית {ar:ماذا}' }; }));
+check('TCP-06: {ar:} under msaContrast is not linted', !hasWarn(contrastMsa, /in Arabic markup/));
+// TCP-07: fill_gap structure
+const fillGap = (fn) => mutated((edit) => edit(L1, (d) => { fn(exOf(d, 'fill_gap')); }));
+const gapFar = fillGap((e) => { e.gapIndex = 99; });
+check('TCP-07: a gapIndex past the last word is an error', hasErr(gapFar, /gapIndex 99 is past the last word of "مرحبا كيفك" \(2 words\)/), JSON.stringify(gapFar.json.errors));
+const gapWrong = fillGap((e) => { e.answer = 1; });
+check('TCP-07: a gap word that is not the right option is an error', hasErr(gapWrong, /word 0 of "مرحبا كيفك" is "مرحبا", not the right option "سلام"/), JSON.stringify(gapWrong.json.errors));
+check('TCP-07: a written ___ at the gap passes', !hasErr(fillGap((e) => { e.sentence = { ar: '___ كيفك', heTranslit: '___ קיפַק' }; }), /gapIndex/));
+const gapGender = fillGap((e) => { e.gapIndex = 1; e.options = ['كيفك', 'سلام']; e.sentence = { ar: 'مرحبا كيفك', heTranslit: 'מַרְחַבַּא קיפַק', byGender: { m: { ar: 'مرحبا كيفَك', heTranslit: 'מַרְחַבַּא קִיפַכּ' }, f: { ar: 'مرحبا', heTranslit: 'מַרְחַבַּא' } } }; });
+check('TCP-07: the gap is checked in every gender form', hasErr(gapGender, /past the last word of "مرحبا" \(f learner\)/), JSON.stringify(gapGender.json.errors));
+const gapTr = fillGap((e) => { e.sentence.heTranslit = 'מַרְחַבַּא'; });
+check('TCP-07: Arabic and transliteration word counts that differ warn', hasWarn(gapTr, /2 Arabic words but 1 in heTranslit/) && !hasErr(gapTr, /heTranslit/));
+check('TCP-07: the valid fixture fill_gaps pass', !hasErr(v, /gapIndex/));
+
+check('a heTranslit with ב for ب without dagesh is an error (CA-01)', hasErr(mutated((edit) => edit(L1, (d) => {
+  d.exercises.find((e) => e.kind === 'fill_gap').sentence.heTranslit = 'מַרְחַבַא קיפַק';
+})), /ב without dagesh/));
+
+const arOutside = (text) => mutated((edit) => edit(L1, (d) => { d.exercises.find((e) => e.kind === 'fill_gap').explainHe = text; }));
+check('Arabic outside {ar:} in Hebrew copy is a warning (QA-07)', hasWarn(arOutside('אומרים مرحبا'), /outside \{ar:/) && arOutside('אומרים مرحبا').code === 0);
+check('...and Arabic inside {ar:} is not', !hasWarn(arOutside('אומרים {ar:مرحبا}'), /outside \{ar:/));
+
+const msaNote = (m) => mutated((edit) => edit('lexicon/items.yaml', (d) => { d.items[0].msaContrast = m; }));
+check('an msaContrast note with authoring words or Latin is a warning (CB-03)', hasWarn(msaNote({ ar: 'أهلاً', note: 'בבלוק-ליסט' }), /authoring words or Latin/) && hasWarn(msaNote({ ar: 'أهلاً', note: 'בדיבור marhaba' }), /authoring words or Latin/));
+check('...a learner sentence with {ar:} passes', !hasWarn(msaNote({ ar: 'تحية', note: 'כך כותבים בספרים; בדיבור {ar:مرحبا}' }), /authoring words|spelled like/));
+check('an msaContrast spelled like the spoken word is a warning (CB-03)', hasWarn(msaNote({ ar: 'مرحبا', note: 'אותו דבר' }), /spelled like the spoken word/));
+
+const introRun = (n) => mutated((edit) => edit(L1, (d) => {
+  const intros = d.exercises.filter((e) => e.kind === 'intro_card');
+  d.exercises = [...Array(n).fill(intros[0]), ...d.exercises.filter((e) => e.kind !== 'intro_card'), ...intros];
+}));
+check('more than 3 intro cards in a row is a warning (PED-02)', hasWarn(introRun(4), /More than 3 intro cards in a row/));
+check('...3 in a row is not', !hasWarn(mutated((edit) => edit(L1, (d) => {
+  const intros = d.exercises.filter((e) => e.kind === 'intro_card');
+  const others = d.exercises.filter((e) => e.kind !== 'intro_card');
+  d.exercises = intros.flatMap((c, i) => (i % 3 === 2 ? [c, ...others.splice(0, 1)] : [c])).concat(others);
+})), /More than 3 intro cards in a row/));
 
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

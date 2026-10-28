@@ -23,7 +23,7 @@ items:
   reviewStatus: draft
 - id: f.shu_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: شو ___؟
     heTranslit: שוּ ___?
@@ -36,7 +36,7 @@ items:
   reviewStatus: draft
 - id: c.shu_hada
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: شو هاد؟ / شو هاي؟
     heTranslit: שוּ הַאד? / שוּ הַאי?
@@ -93,14 +93,14 @@ items:
   importance: 2
   text:
     ar: شو بتعمل؟ / شو بتعملي؟
-    heTranslit: שוּ בְתִעְמַל? / שוּ בְתִעְמְלִי?
+    heTranslit: שוּ בְּתִעְמַל? / שוּ בְּתִעְמְלִי?
     byGender:
       m:
         ar: شو بتعمل؟
-        heTranslit: שוּ בְתִעְמַל?
+        heTranslit: שוּ בְּתִעְמַל?
       f:
         ar: شو بتعملي؟
-        heTranslit: שוּ בְתִעְמְלִי?
+        heTranslit: שוּ בְּתִעְמְלִי?
   he:
     - "{מה אתה עושה?|מה את עושה?}"
   pos: phrase
@@ -129,7 +129,7 @@ items:
   reviewStatus: draft
 - id: w.leesh
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: ليش
     heTranslit: לֵיש
@@ -146,7 +146,7 @@ items:
   reviewStatus: draft
 - id: f.leesh_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: ليش ___؟
     heTranslit: לֵיש ___?
@@ -196,7 +196,7 @@ items:
   reviewStatus: draft
 - id: w.hek
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: هيك
     heTranslit: הֵיכּ
@@ -230,7 +230,7 @@ items:
 # TODO(native): إيمتى — spelling إيمتى / إمتى / أيمتى, pronunciation ʔēmta vs ʔimta (spec §11 q2).
 - id: w.emta
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: إيمتى
     heTranslit: אֵימְתַא
@@ -281,7 +281,7 @@ items:
   reviewStatus: draft
 - id: c.maa_meen
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: مع مين؟
     heTranslit: מַע מִין?
@@ -295,7 +295,7 @@ items:
   reviewStatus: draft
 - id: w.yaani
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: يعني
     heTranslit: יַעְנִי
@@ -310,10 +310,10 @@ items:
   reviewStatus: draft
 - id: g.question_order
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: شو بتعمل؟ · ليش لأ؟
-    heTranslit: שוּ בְתִעְמַל? · לֵיש לַאא?
+    heTranslit: שוּ בְּתִעְמַל? · לֵיש לַאא?
   he:
     - מילת השאלה פותחת את המשפט, והשאר כמו בהצהרה (בלי "האם")
   heExamples:
@@ -326,7 +326,7 @@ items:
   reviewStatus: draft
 - id: c.shu_yaani
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: شو يعني ___؟
     heTranslit: שוּ יַעְנִי ___?
@@ -344,7 +344,7 @@ items:
 # TODO(native): ما فهمت — same form for male/female speaker about themselves; frozen past, no ما…ش (spec §11 q5).
 - id: c.ma_fhimt
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: ما فهمت
     heTranslit: מַא פְהִמְת
@@ -384,7 +384,7 @@ items:
 # Catch-up lessons (ADR 0023): u08.l6 (words, sentences, "again", "explain") and u08.l7 (questions, answers, "someone").
 - id: w.kilme
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: كلمة
     heTranslit: כִּלְמֶה
@@ -413,7 +413,7 @@ items:
 # TODO(native): أيّ (ayy) for "which" before a noun; ياتو / أنو are heard too. Confirm أيّ as the taught form.
 - id: w.ayy
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: أيّ
     heTranslit: אַיּ
@@ -428,7 +428,7 @@ items:
   reviewStatus: draft
 - id: c.kaman_marra
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: كمان مرّة
     heTranslit: כַּמַאן מַרַּה
@@ -438,7 +438,7 @@ items:
   pos: phrase
   msaContrast:
     ar: مرّة أخرى
-    note: "{ar:مرّة أخرى} ספרותי; בדיבור: كمان مرّة"
+    note: "{ar:مرّة أخرى} ספרותי; בדיבור: {ar:كمان مرّة}"
   audio: []
   introducedIn: u08.l6
   tags:
@@ -468,7 +468,7 @@ items:
   reviewStatus: draft
 - id: w.su2al
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: سؤال
     heTranslit: סֻאַאל
@@ -483,7 +483,7 @@ items:
 # TODO(native): بدّي أسألَك / أسألِك (as'alak): the spoken form of "ask" here.
 - id: c.biddi_as2alak
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بدّي أسألَك / بدّي أسألِك
     heTranslit: בִּדִּי אַסְאַלַכּ / בִּדִּי אַסְאַלִכּ
@@ -504,7 +504,7 @@ items:
   reviewStatus: draft
 - id: w.jawab
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: جواب
     heTranslit: ג'ַוַאבּ
@@ -513,7 +513,7 @@ items:
   pos: noun
   msaContrast:
     ar: إجابة
-    note: "{ar:إجابة} ספרותי; בדיבור: جواب"
+    note: "{ar:إجابة} ספרותי; בדיבור: {ar:جواب}"
   audio: []
   introducedIn: u08.l7
   tags:
@@ -530,7 +530,7 @@ items:
   pos: pron
   msaContrast:
     ar: أحد
-    note: "{ar:أحد} ספרותי; בדיבור: حدا"
+    note: "{ar:أحد} ספרותי; בדיבור: {ar:حدا}"
   audio: []
   introducedIn: u08.l7
   tags:

@@ -1,41 +1,40 @@
-import {
-  BookOpen,
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  CircleCheck,
-  Clock,
-  CloudOff,
-  Download,
-  EqualApproximately,
-  Flag,
-  Flame,
-  Hand,
-  Info,
-  Lightbulb,
-  Lock,
-  MapPin,
-  MessageCircle,
-  Mic,
-  Play,
-  Rabbit,
-  Repeat,
-  Route,
-  Search,
-  Settings,
-  Snail,
-  Sparkles,
-  Star,
-  Target,
-  Trophy,
-  Trash,
-  User,
-  Volume2,
-  VolumeX,
-  X,
-  type LucideIcon,
-} from 'lucide-react-native';
+// One module per icon (audit PERF-03): the package's index pulls in all of its ~1,900 icons.
+import BookOpen from 'lucide-react-native/icons/book-open';
+import Check from 'lucide-react-native/icons/check';
+import ChevronDown from 'lucide-react-native/icons/chevron-down';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
+import CircleCheck from 'lucide-react-native/icons/circle-check';
+import Clock from 'lucide-react-native/icons/clock';
+import CloudOff from 'lucide-react-native/icons/cloud-off';
+import Download from 'lucide-react-native/icons/download';
+import EqualApproximately from 'lucide-react-native/icons/equal-approximately';
+import Flag from 'lucide-react-native/icons/flag';
+import Flame from 'lucide-react-native/icons/flame';
+import Hand from 'lucide-react-native/icons/hand';
+import Info from 'lucide-react-native/icons/info';
+import Lightbulb from 'lucide-react-native/icons/lightbulb';
+import Lock from 'lucide-react-native/icons/lock';
+import MapPin from 'lucide-react-native/icons/map-pin';
+import MessageCircle from 'lucide-react-native/icons/message-circle';
+import Mic from 'lucide-react-native/icons/mic';
+import Play from 'lucide-react-native/icons/play';
+import Rabbit from 'lucide-react-native/icons/rabbit';
+import Repeat from 'lucide-react-native/icons/repeat';
+import Route from 'lucide-react-native/icons/route';
+import Search from 'lucide-react-native/icons/search';
+import Settings from 'lucide-react-native/icons/settings';
+import Snail from 'lucide-react-native/icons/snail';
+import Sparkles from 'lucide-react-native/icons/sparkles';
+import Star from 'lucide-react-native/icons/star';
+import Target from 'lucide-react-native/icons/target';
+import Trophy from 'lucide-react-native/icons/trophy';
+import Trash from 'lucide-react-native/icons/trash';
+import User from 'lucide-react-native/icons/user';
+import Volume2 from 'lucide-react-native/icons/volume-2';
+import VolumeX from 'lucide-react-native/icons/volume-x';
+import X from 'lucide-react-native/icons/x';
+import type { LucideIcon } from 'lucide-react-native';
 
 import { useTheme } from './theme';
 import type { Theme } from './tokens';

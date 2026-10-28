@@ -32,14 +32,6 @@ exercises:
   item: w.taksi
 - kind: intro_card
   item: w.sayyaara
-- kind: intro_card
-  item: f.bil_X
-- kind: intro_card
-  item: f.keef_bawsal_la_X
-- kind: intro_card
-  item: c.biddi_arooh
-- kind: intro_card
-  item: c.biddi_aji
 - kind: tip_card
   titleHe: ללכת ולבוא
   bodyHe: |-
@@ -82,6 +74,12 @@ exercises:
   - אוטובוס
   - מכונית
   answer: 3
+- kind: intro_card
+  item: f.bil_X
+- kind: intro_card
+  item: f.keef_bawsal_la_X
+- kind: intro_card
+  item: c.biddi_arooh
 - kind: match_pairs
   pairs:
   - ar:
@@ -104,6 +102,8 @@ exercises:
       ar: بدّي أروح
       heTranslit: בִּדִּי אַרוּח
     he: אני רוצה ללכת
+- kind: intro_card
+  item: c.biddi_aji
 - kind: translate_select
   promptHe: איך אני {מגיע|מגיעה} לתחנה?
   options:

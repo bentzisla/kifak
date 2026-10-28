@@ -147,6 +147,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
           <AlmostDiff typed={answer.text} diff={result.diff} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
         )}
+        {v === 'wrong' && !isPairs && answer?.kind === 'typed' && <TypedAttempt typed={answer.text} diff={result.typedDiff} />}
         {answerLabel !== null && (
           <LabelCard label={answerLabel} tone="good">
             <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} bothForms={bothForms} />
@@ -317,6 +318,46 @@ function AlmostDiff({
         </AppText>
       )}
     </>
+  );
+}
+
+/**
+ * A wrong typed answer as the learner wrote it, the parts that differ from the nearest accepted answer marked, and what is
+ * missing or extra (Ben, 2026-10-26: after 1.9.81 narrowed "almost", a wrong answer showed only the right one). The right
+ * answer follows in its own card, with its audio.
+ */
+function TypedAttempt({ typed, diff }: { typed: string; diff: DiffSegment[] | undefined }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const missing = diff?.filter((s) => s.type === 'added').map((s) => s.text.trim()).filter(Boolean) ?? [];
+  const extra = diff?.filter((s) => s.type === 'removed').map((s) => s.text.trim()).filter(Boolean) ?? [];
+  const hint = [missing.length ? `החסר: ${missing.join(' ')}` : '', extra.length ? `המיותר: ${extra.join(' ')}` : ''].filter(Boolean);
+  return (
+    <LabelCard label="מה שכתבת" tone="bad">
+      <Text testID="feedback-typed" style={[isArabicAnswer(typed) ? styles.arL : styles.heL, { color: c.text }]}>
+        {diff
+          ? diff
+              .filter((s) => s.type !== 'added')
+              .map((s, i) =>
+                s.type === 'same' ? (
+                  <Text key={i}>{s.typed ?? s.text}</Text>
+                ) : (
+                  <Text
+                    key={i}
+                    style={{ fontWeight: '800', color: c.onErrorSoft, backgroundColor: c.errorSoft, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: c.error }}
+                  >
+                    {s.text}
+                  </Text>
+                ),
+              )
+          : typed}
+      </Text>
+      {hint.length > 0 && (
+        <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
+          {hint.join('   ·   ')}
+        </AppText>
+      )}
+    </LabelCard>
   );
 }
 

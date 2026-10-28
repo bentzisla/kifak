@@ -23,14 +23,6 @@ exercises:
   item: c.ma_btisma3ni
 - kind: intro_card
   item: c.ihki_shway_shway
-- kind: intro_card
-  item: w.dawsha
-- kind: intro_card
-  item: w.3unwaan
-- kind: intro_card
-  item: c.bib3at
-- kind: intro_card
-  item: g.phone_formula
 - kind: grammar_tip
 - kind: tip_card
   titleHe: ך בסוף הפועל פירושה "אותך"
@@ -43,6 +35,23 @@ exercises:
     heTranslit: מַא בִּסְמַעַכּ.
   - ar: احكي شوي شوي.
     heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+- kind: listen_select
+  prompt: c.ma_btisma3ni
+  options:
+  - אני לא {שומע|שומעת} אותך
+  - "{אתה לא שומע|את לא שומעת} אותי?"
+  - "{דבר|דברי} לאט"
+  - "{שלח|שלחי} לי את הכתובת"
+  answer: 1
+  explainHe: 'בטלפון: {ar:ما بتسمعني؟} לגבר ו-{ar:ما بتسمعيني؟} לאישה ({אתה לא שומע|את לא שומעת} אותי?). הסיומת {ar:ـني} היא "אותי", וב-{ar:ما بسمعك} הסיומת {ar:ـك} היא "אותך".'
+- kind: intro_card
+  item: w.dawsha
+- kind: intro_card
+  item: w.3unwaan
+- kind: intro_card
+  item: c.bib3at
+- kind: intro_card
+  item: g.phone_formula
 - kind: fill_gap
   meaningHe: אדבר איתך אחר כך (מדברים עם גבר)
   sentence:
@@ -102,22 +111,13 @@ exercises:
     ar: آه، بسمعك.
     heTranslit: אַהּ, בִּסְמַעַכּ.
   answers:
-    - آه، بسمعك.
+  - آه، بسمعك.
   explainHe: "{ar:بسمعك} (אני שומע אותך) היא ההפך מ-{ar:ما بسمعك}. היא לכרים (גבר), ובלי י אחרי הסיומת."
 - kind: say_he_to_ar
   promptHe: שלח לי את התמונה (פונים לגבר)
   target:
     ar: ابعتلي الصورة.
     heTranslit: אִבְּעַתְלִי אִצּוּרַה.
-- kind: listen_select
-  prompt: c.ma_btisma3ni
-  options:
-  - אני לא {שומע|שומעת} אותך
-  - "{אתה לא שומע|את לא שומעת} אותי?"
-  - "{דבר|דברי} לאט"
-  - "{שלח|שלחי} לי את הכתובת"
-  answer: 1
-  explainHe: 'בטלפון: {ar:ما بتسمعني؟} לגבר ו-{ar:ما بتسمعيني؟} לאישה ({אתה לא שומע|את לא שומעת} אותי?). הסיומת {ar:ـني} היא "אותי", וב-{ar:ما بسمعك} הסיומת {ar:ـك} היא "אותך".'
 - kind: say_he_to_ar
   promptHe: אני רוצה מטען, בבקשה
   target:

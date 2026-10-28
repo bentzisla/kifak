@@ -1,6 +1,6 @@
 # Unit pack format (`unit-pack/1`)
 
-> Checked against the importer (`tools/unit-pack/index.mjs`) and the validator (`tools/validate-content/index.mjs`) on 2026-10-15: `TEMPLATE.yaml`, filled with dummy values and the exercise snippets of §5, imports and validates with 0 errors; `example-u03.pack.yaml` is a fresh export of the unit and does too.
+> Checked against the importer (`tools/unit-pack/index.mjs`) and the validator (`tools/validate-content/index.mjs`) on 2026-10-26. `tools/unit-pack/index.test.mjs` (run by `pnpm test`) enforces it: `example-u03.pack.yaml` (a fresh export of the unit) imports into the course and validates with 0 errors, a u27+ unit round-trips with `characterVoices`, and `TEMPLATE.yaml` uses only fields the importer knows. **This file is the one authoring reference**: `delegation/templates/lesson-content.md` and `review-checklist.md` point here instead of restating counts.
 
 One YAML file = one complete unit: vocabulary with translations and transliteration, explanation cards, five lessons of exercises (plus, from u09 on, a short story lesson `l6`), a dialogue and a checkpoint. The repo's importer turns it into the real content files (`node tools/unit-pack/index.mjs import pack.yaml`), so **you write only the pack**, never `content/` files.
 
@@ -10,6 +10,7 @@ You are an authoring model. Hand back **one file**: `<unitId>.pack.yaml`. Start 
 - `docs/04-curriculum.md` §2 (dialect), §3 (MSA guard), §4 (Hebrew transliteration) are binding.
 - `content/lint/msa-blocklist.yaml`: forms you must not write.
 - The unit's row in `docs/04-curriculum.md` §5 and the previous unit packs / `docs/curriculum/uNN.md`: words already taught may be reused (put them in `review`), **never redefined** in `vocab`.
+- `content/reference/level-vocab.yaml` (ADR 0022): every word with `plan: <this unit>` must be taught in this unit. After the import the integrator replaces its `plan` with `items: [<the lexicon ids>]`; the validator fails a `plan` that names a unit that exists.
 
 ## 1. Pack skeleton
 
@@ -31,6 +32,7 @@ characters:  # optional: only if you need a speaker not in content/characters.ya
 | `grammarTip` | no | `{titleHe, bodyHe, examples[]}`, body ≤ 40 words (see §6) |
 | `cultureCards` | no | `[{titleHe, bodyHe}]`, 0-2 |
 | `checkpoint` | no | `{promptHe, turns[], rubricHe[]}`; turns are dialogue lines (§5 `dialogue`) |
+| `characterVoices` | from u27: yes (`true`) | each character (and a story's narrator) speaks in its own ElevenLabs voice (ADR 0015 §1a). Required `true` from u27 on, allowed only from u25 on (validator errors) |
 | `openQuestions` | no | list of strings: everything you are unsure about (words, spelling, translation, gender forms). They become `# TODO(native)` comments. **Doubts go here, never silently into the content.** |
 
 ## 3. `vocab`: the word list
@@ -73,11 +75,19 @@ Rules the validator enforces:
 - 12-16 exercises per lesson (`intro_card` counts; `grammar_tip` / `tip_card` do not); `real_life` 8-16; a `story` lesson has the exact shape below instead of a length range (ADR 0014). From l2 on, ≥ 50% production exercises (kinds marked **P** in §5), denominator excluding `intro_card`, `grammar_tip`, `tip_card`; not applied to a `story` lesson.
 - Only items from this unit, earlier units and character names should appear in Arabic. No new Arabic outside `vocab`. (The validator only **warns** about a sentence made of unknown words, and warnings still have to be read: they usually mean an unlisted word.)
 - Gender: text addressed to the learner uses `byGender`; the learner's gender is unknown. (Not checked by the validator; the review checks it.)
+- **Recall from meaning** (ADR 0017 §5, ADR 0019 §1, a validator **error**): every non-story lesson from l2 on has at least 1 `say_he_to_ar`, from l3 on at least 2. Aim for about a third of them recalling items of earlier units. Every word of a `say_he_to_ar` target (and of each `alsoAccept`) must be taught in an earlier lesson, or by an `intro_card` at least 3 exercises earlier in this lesson (error).
+- **Dialogue recall lines** (ADR 0021): from l3 on, a learner `speak` line made only of items of earlier lessons should become a `userTask: say` line (a validator warning when a lesson's dialogue has such a line and no `say` at all). Convert at most half of the learner lines of a dialogue (at most two), so it stays a conversation. Not in checkpoints (error) or stories. Shape in §5.
+- Every learner turn of a dialogue or checkpoint (`speaker: user`) has a non-empty `hintHe` (error).
+- **Intro cards in batches** (audit PED-02, warning): at most 3 `intro_card`s in a row; after each group, an exercise on those items before the next cards.
+- **Level words** (ADR 0022): start from the words `content/reference/level-vocab.yaml` plans for the unit; when the unit teaches one, its row moves from `plan` to `items`.
+- **Copy**: Arabic letters inside Hebrew text are always `{ar:…}` (warning); an `msaContrast.note` is plain Hebrew for the learner ("כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:…}"), no "MSA" or linguistic jargon (warning); ب is בּ with dagesh in `heTranslit` (error).
 - Suggested arc: l1 and l2 introduce items (≤ 7 each); l3 more items or a skill (listening); l4 grammar / contrast; l5 real life: a `dialogue` with 6-10 lines, plus speaking.
 - **Story lesson** (`type: story`, the unit's `l6`, ADR 0014 §2): `newItems: []` (no vocab entry points at it), no `intro_card`, and exactly these exercises in this order: optionally one `tip_card`; one `story` (§5); one comprehension question about the story as a whole (`translate_select`, `read_select` or `listen_select`); one `speak_respond` (the learner says in their own words what happened, or what they would say in that situation). The validator rejects any other shape, a story lesson that starts with a `dialogue` (the old ADR 0013 form), and a `story` exercise in any other lesson type. Use only items introduced before the lesson; real example: `content/units/u09-food-drink/l6.yaml`.
+- **Catch-up lesson** (ADR 0023, for a word a released unit should have taught): a NEW lesson of that unit with the next free id (`l7`, `l8`, …), listed last in `unit.lessons`. Never add the word to an existing lesson (a learner who finished it would never see the intro card). It is an ordinary `intro` or `frame` lesson (≤ 7 new items, 12-16 exercises, the say_he_to_ar minimums above) that uses only what its unit and earlier units teach. In `level-vocab.yaml` the word's `catchUp: uNN` becomes `items`. Its audio goes through the ElevenLabs flow like any new line (§10).
 
 ## 5. Exercise kinds (use only these)
-Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…}` for Arabic words and `{b:…}` for bold. `ArText` below = `{ar, heTranslit, byGender?}`.
+Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…}` for Arabic words and `{b:…}` for bold. `ArText` below = `{ar, heTranslit, byGender?, speaker?}`.
+- `speaker` (ADR 0015 §1b): who says a text outside a dialogue or story: a character id of `content/characters.yaml` with a gender, or `m` / `f` for an unnamed man or woman. Put it on a text a character says: a `speak_respond` `questionAudio`, a `listen_*` / `read_select` sentence, a `fill_gap` sentence, a tip example. Its clip is then that voice for both learner genders (a character's own voice in a `characterVoices` unit); without it the learner's gender picks the voice, so Samira's question would sound like a man. Not on a lexicon item (error).
 
 ```yaml
 - {kind: intro_card, item: w.ahwe}                       # shows the item with audio. ungraded
@@ -101,8 +111,8 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
 - kind: match_pairs          # 4-5 pairs (fewer or more is a validator warning)
   pairs: [{ar: {ar: قهوة, heTranslit: אַהְוֶה}, he: קפה}, ...]
 - kind: fill_gap            # sentence = the FULL correct sentence; the app blanks the word at gapIndex
-  sentence: {ar: أنا اسمي سميرة. أنا طالبة, heTranslit: ...}
-  gapIndex: 4                # 0-based word index (أنا=0 اسمي=1 سميرة=2 أنا=3 طالبة=4)
+  sentence: {ar: أنا اسمي سميرة. أنا طالبة, heTranslit: ...}   # same number of words in ar and heTranslit, or the transliteration row is hidden (warning)
+  gapIndex: 4                # 0-based word index (أنا=0 اسمي=1 سميرة=2 أنا=3 طالبة=4); must exist in every byGender form and be options[answer] there (errors)
   options: [طالب, طالبة, معلّم]   # the correct word + wrong ones
   answer: 1                  # index of the correct word in options
   meaningHe: קוראים לי סמירה. אני סטודנטית   # REQUIRED (validator error if missing or empty): Hebrew meaning of the full sentence, shown above it so only one option fits
@@ -148,10 +158,16 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
   - {speaker: abu_samir, text: ArText}                       # character line (audio)
   - speaker: user
     text: ArText
-    userTask: speak          # speak | select | tile_build
-    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # expected on every user turn: what to say, in meaning (the validator does not check it; the review does)
-    # select:     options: [ArText...] (at least 2), answer: 0; `text` is still required (the correct answer's text)
+    userTask: speak          # speak | select | tile_build | say
+    hintHe: אמרו לאבו סמיר שאתם רוצים קפה, בבקשה   # REQUIRED on every user turn (validator error): what to say, in meaning
+    # select:     options: [ArText...] (at least 2), answer: 0; `text` is still required and options[answer] must be the same Arabic (error: the transcript and the clip show `text`)
     # tile_build: distractors: [word, word]
+  - speaker: user            # a recall line (ADR 0021): the learner sees only "איך אומרים בערבית?" and hintHe, and says the line from memory
+    text: {ar: بدّي قهوة، لو سمحت, heTranslit: 'בִּדִּי אַהְוֶה, לַו סַמַחְתּ'}
+    userTask: say
+    hintHe: אני רוצה קפה, בבקשה   # REQUIRED: the meaning in DIRECT speech, never "אמרו ש..." / "שאלו" / "ענו" / "תגידו" (error); {m|f} when text has byGender
+    alsoAccept: [{ar: بدّي قهوة, heTranslit: בִּדִּי אַהְוֶה}]   # optional ArText: other correct answers (never voiced, never shown first)
+    # every word of text and alsoAccept must be taught earlier (same rule as say_he_to_ar); not in a checkpoint or a story
 # only inside a story lesson (see "Story lesson" in §4); not production (ungraded as one exercise, its checks are graded):
 - kind: story
   titleHe: סמירה במסעדה של אבו סמיר
@@ -177,7 +193,7 @@ Hebrew `promptHe` may contain `{m|f}` gender choices (`{אתה|את}`), `{ar:…
 ```
 Story rules in short: two characters who talk **to each other** (not to the learner), a small goal, something in the way, an ending; short lines the learner could say themselves; narration only sets the scene or bridges time. Arabic follows every rule of §7, uses only items introduced earlier, and every doubt goes to `unit.openQuestions`. Characters outside `content/characters.yaml` go in the pack's `characters` list.
 Every exercise may carry `explainHe`: one short sentence shown after answering ("why").
-Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_samir` (f), `karim` (m), `judy` (f), `sawwaq` (m, bus driver) or `user` (a `dialogue` or checkpoint line only; `narrator` exists only in a `story`). Check `content/characters.yaml`. **Max two unique speakers per dialogue** (learner + one character).
+Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_samir` (f), `karim` (m), `judy` (f), `sawwaq` (m, bus driver), `shir` (f), `gilad` (m), `dr_nadia` (f), `majd` (m), `rana` (f) or `user` (a `dialogue` or checkpoint line only; `narrator` exists only in a `story`). Check `content/characters.yaml` (descriptions and who knows whom). **Max two unique speakers per dialogue** (learner + one character). A new character also needs an ElevenLabs voice in `tools/tts-eleven/voices.json`, chosen by Ben (until then it is `pending` and its lines are not voiced).
 
 ## 6. Writing for the learner (the part models get wrong)
 1. **Every instruction says exactly what to do and with whom.** Name the intended answer in meaning ("סרבו בנימוס", "מדברים עם אישה: סמירה"). Never leave open whether the learner should accept or refuse, or whether the address is to a man or a woman. When the answer depends on a gender, the instruction states who is addressed; do not hide it in a name alone.
@@ -197,7 +213,8 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
 - **Spoken Palestinian/Israeli Levantine only.** No MSA outside `msaContrast`; no Egyptian/Gulf forms. Forbidden: tanween, سوف, لن, لم, ليس, ماذا/لماذا/أين/متى/كيف حالك, أريد, dual/feminine plural verb forms. Check `content/lint/msa-blocklist.yaml`.
 - Pronunciation default: ق = glottal stop (written א in the transliteration), ث = ת (t), ذ = ד (d), ج = ג' (ž). Other pronunciations only in `hearAlso` / `acceptedVariants`.
 - Spelling: the common educated-WhatsApp spelling of colloquial Arabic (`قلب`, `ثلاثة`, `كتير`, `شوي`, `منيح`, `هلّق`). Always write shadda (ّ). Do not write full vowel marks, only where meaning is ambiguous.
-- Hebrew copy (`bodyHe`, `promptHe`, `hintHe`, `explainHe`, `he`, …) is linted: no « », no slash-gender forms (`תוכל/י` is an error, write `{תוכל|תוכלי}`; `ו/או` is fine), no Hebrew letters inside `{ar:…}`, no markup other than `{ar:…}`, `{b:…}` and `{m|f}`.
+- Hebrew copy (`bodyHe`, `promptHe`, `hintHe`, `explainHe`, `he`, …) is linted: no « », no slash-gender forms (`תוכל/י` is an error, write `{תוכל|תוכלי}`; `ו/או` is fine), no Hebrew letters inside `{ar:…}`, no markup other than `{ar:…}`, `{b:…}` and `{m|f}`. Arabic inside `{ar:…}` gets the MSA lint too (a warning: name an MSA form only as a deliberate contrast that says it is MSA).
+- No look-alike characters (errors): Persian yeh and keheh (write the Arabic ي ك), Urdu heh, Persian digits, Arabic presentation forms (ligatures such as lam-alef), bidi controls (RLM, LRM) and zero-width characters. They come in with copy-paste from PDFs, the web or a Persian keyboard and break answer matching and the clip key.
 - `heTranslit`: required on every Arabic text; must contain a Hebrew letter and no Arabic vowel marks (error). Hebrew letters with partial niqqud, following `docs/04-curriculum.md` §4: ء/ق(ʔ)=א, ج=ג', خ=ח', غ=ע', ض=צ', ص=צ, ط=ט, ع=ע, ث=ת, ذ=ד. Vowels: a=ַ i=ִ u=ֻ/וּ e=ֶ/ֵ o=וֹ. Double letters get dagesh only on בּ כּ פּ. The transliteration of a sentence includes the punctuation of the Arabic.
 - Gendered text: `ar` shows both `m / f` joined with ` / ` and `byGender` has both forms. Example: `ar: بدّك شاي؟ / بدِّك شاي؟`.
 - `reviewStatus` is always draft (the importer sets it). Never claim native approval.
@@ -217,7 +234,12 @@ Characters (`speaker`): `samira` (f, guide), `abu_samir` (m, café owner), `umm_
 - [ ] 12-16 exercises per lesson (`real_life` 8-16; a story lesson has the exact story shape of §4), ≥ 50% production from l2, ≤ 7 new items per lesson.
 - [ ] No Arabic that is not in `vocab`, earlier units, or character names.
 - [ ] No MSA / tanween; transliteration present everywhere an Arabic text appears.
-- [ ] Every user turn in a dialogue has `hintHe`; every story line has 1-3 `phrases` that rebuild `text.ar`; every instruction states what to do (§6.1).
+- [ ] Every user turn in a dialogue or checkpoint has `hintHe`; a `select` line's right option is its `text`; every story line has 1-3 `phrases` that rebuild `text.ar`; every instruction states what to do (§6.1).
+- [ ] No more than 3 intro cards in a row; Arabic in Hebrew copy wrapped as `{ar:…}`.
+- [ ] `say_he_to_ar`: at least 1 in l2, at least 2 in every later non-story lesson, about a third of them on earlier units; every word taught before it is recalled.
+- [ ] From l3, dialogues have `say` lines (at most half of the learner lines, at most two), each `hintHe` in direct speech.
+- [ ] A text a character says outside a dialogue has `speaker`; from u27 `unit.characterVoices: true`.
+- [ ] Every word `level-vocab.yaml` plans for this unit (`plan: <unit>`) is in `vocab`.
 - [ ] All doubts are in `unit.openQuestions`.
 
 ## 10. After you hand it back (done by the integrator, not by you)
@@ -226,3 +248,4 @@ node tools/unit-pack/index.mjs import <unitId>.pack.yaml --dry   # lists the fil
 node tools/unit-pack/index.mjs import <unitId>.pack.yaml   # writes content/lexicon/items.<id>.yaml, content/units/<dir>/*.yaml, registers the unit in course.yaml
 node tools/validate-content/index.mjs content                # fix what it reports (usually in the pack), re-import with --force
 ```
+Audio comes last and only from ElevenLabs (ADR 0015 §5b: no Azure clip, ever): `pnpm build-content`, `pnpm tts:manifest`, then the flow in `tools/tts-eleven/README.md` up to Ben's listening page. The unit's lines are silent, and `node --test tools/tts-eleven` fails, until Ben picks a take for each.

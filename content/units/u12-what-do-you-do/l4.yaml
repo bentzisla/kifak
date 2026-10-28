@@ -24,14 +24,6 @@ exercises:
   item: w.huwwe
 - kind: intro_card
   item: w.hiyye
-- kind: intro_card
-  item: w.ihna
-- kind: intro_card
-  item: c.byishtghil
-- kind: intro_card
-  item: c.mnishtghil
-- kind: intro_card
-  item: c.am
 - kind: grammar_tip
 - kind: tip_card
   titleHe: אחרי {ar:بدّي} בלי ב'
@@ -49,9 +41,36 @@ exercises:
   - ar: بكتب
     heTranslit: בַּכְּתֻבּ
   - ar: بتكتبي
-    heTranslit: בְּתִכְּתְבִי
+    heTranslit: בְּתִכְּתְבִּי
   - ar: منكتب
     heTranslit: מְנִכְּתֻבּ
+- kind: intro_card
+  item: w.ihna
+- kind: intro_card
+  item: c.byishtghil
+- kind: intro_card
+  item: c.mnishtghil
+- kind: listen_type
+  audio:
+    ar: إحنا منشتغل
+    heTranslit: אִחְנַא מְנִשְתְע'ֵל
+  answers:
+  - إحنا منشتغل
+  explainHe: "הצורה שלנו היא {ar:منشتغل} (אנחנו עובדים). {ar:بنشتغل} אפשר לשמוע, אבל היא לא התשובה."
+- kind: intro_card
+  item: c.am
+- kind: tile_build
+  promptHe: עכשיו אני {עובד|עובדת}
+  answer:
+    ar: هلّق عم بشتغل
+    heTranslit: הַלַּא עַם בַּשְתְע'ֵל
+  alsoAccept:
+  - ar: عم بشتغل هلّق
+    heTranslit: עַם בַּשְתְע'ֵל הַלַּא
+  distractors:
+  - منكتب
+  - بيكتب
+  - بتكتبي
 - kind: fill_gap
   meaningHe: אני {כותב|כותבת}
   explainHe: "{ar:بكتب} פירושה \"אני כותב\" (הווה), ולא \"אני אכתוב\"."
@@ -70,7 +89,7 @@ exercises:
   explainHe: "לאישה שמדברים אליה אומרים {ar:إنتِ بتكتبي}, עם י בסוף. על {ar:هي} (היא) אומרים {ar:بتكتب} בלי י, כמו על {ar:إنتَ} (אתה)."
   sentence:
     ar: إنتِ بتكتبي
-    heTranslit: אִנְתִ בְּתִכְּתְבִי
+    heTranslit: אִנְתִ בְּתִכְּתְבִּי
   gapIndex: 1
   options:
   - بتكتبي
@@ -87,25 +106,6 @@ exercises:
   - منشتغل
   - بكتب
   - عم
-- kind: listen_type
-  audio:
-    ar: إحنا منشتغل
-    heTranslit: אִחְנַא מְנִשְתְע'ֵל
-  answers:
-    - إحنا منشتغل
-  explainHe: "הצורה שלנו היא {ar:منشتغل} (אנחנו עובדים). {ar:بنشتغل} אפשר לשמוע, אבל היא לא התשובה."
-- kind: tile_build
-  promptHe: עכשיו אני {עובד|עובדת}
-  answer:
-    ar: هلّق عم بشتغل
-    heTranslit: הַלַּא עַם בַּשְתְע'ֵל
-  alsoAccept:
-  - ar: عم بشتغل هلّق
-    heTranslit: עַם בַּשְתְע'ֵל הַלַּא
-  distractors:
-  - منكتب
-  - بيكتب
-  - بتكتبي
 - kind: say_he_to_ar
   promptHe: כרים רוצה קפה
   target:

@@ -53,6 +53,24 @@ exercises:
   examples:
   - ar: خلص، بكفّي
     heTranslit: חַ'לַצ, בִּכַּפִּי
+- kind: tile_build
+  promptHe: זהו, מספיק
+  answer:
+    ar: خلص، بكفّي.
+    heTranslit: חַ'לַצ, בִּכַּפִּי.
+  distractors:
+  - بطّيخ
+  - تفاح
+  - موز
+- kind: tile_build
+  promptHe: האבטיח יקר. יש יותר זול?
+  answer:
+    ar: البطّيخ غالي. في أرخص؟
+    heTranslit: אִלְבַּטִּיח' ע'ַאלִי. פִי אַרְחַ'צ?
+  distractors:
+  - تفاح
+  - موز
+  - خيار
 - kind: dialogue
   lines:
   - speaker: abu_samir
@@ -154,24 +172,6 @@ exercises:
     text:
       ar: مع السلامة!
       heTranslit: מַע אִסַּלַאמֶה!
-- kind: tile_build
-  promptHe: זהו, מספיק
-  answer:
-    ar: خلص، بكفّي.
-    heTranslit: חַ'לַצ, בִּכַּפִּי.
-  distractors:
-  - بطّيخ
-  - تفاح
-  - موز
-- kind: tile_build
-  promptHe: האבטיח יקר. יש יותר זול?
-  answer:
-    ar: البطّيخ غالي. في أرخص؟
-    heTranslit: אִלְבַּטִּיח' ע'ַאלִי. פִי אַרְחַ'צ?
-  distractors:
-  - تفاح
-  - موز
-  - خيار
 - kind: what_would_you_say
   situationHe: סיימת לקנות במכולת. {אמור|אמרי} שזהו, שמספיק.
   options:

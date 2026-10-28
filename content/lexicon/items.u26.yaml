@@ -13,7 +13,7 @@ items:
         heTranslit: תַעַאלִי זוּרִינַא
   he:
   - "{בוא|בואי} לבקר אותנו"
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u26.l1
@@ -28,7 +28,7 @@ items:
   he:
   - אצלנו
   - יש לנו
-  importance: 2
+  importance: 3
   pos: prep
   hearAlso:
   - ar: عندنا
@@ -66,7 +66,7 @@ items:
     heTranslit: זִיַארַה
   he:
   - ביקור
-  importance: 3
+  importance: 4
   pos: noun
   audio: []
   introducedIn: u26.l1
@@ -94,7 +94,7 @@ items:
     heTranslit: מַרַּה תַאנְיֶה
   he:
   - פעם אחרת
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u26.l1
@@ -165,7 +165,7 @@ items:
   pos: verb
   msaContrast:
     ar: اجلس
-    note: נשמע כמו ספר; אומרים اقعد
+    note: נשמע כמו ספר; אומרים {ar:اقعد}
   audio: []
   introducedIn: u26.l2
   tags:
@@ -185,7 +185,7 @@ items:
         heTranslit: אִלְבֵּית בֵּיתִכּ
   he:
   - "{תרגיש|תרגישי} בבית"
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u26.l2
@@ -206,7 +206,7 @@ items:
         heTranslit: נַוַּרְתִי
   he:
   - כמה טוב שבאת (מילולית "הארת את הבית")
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u26.l2
@@ -235,7 +235,7 @@ items:
     heTranslit: הַאי אִלְכֻּם
   he:
   - זה בשבילכם (כשנותנים מתנה)
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u26.l2
@@ -246,14 +246,14 @@ items:
   kind: chunk
   text:
     ar: شو بتشرب؟ / شو بتشربي؟
-    heTranslit: שוּ בְּתִשְרַבּ? / שוּ בְּתִשְרְבִי?
+    heTranslit: שוּ בְּתִשְרַבּ? / שוּ בְּתִשְרְבִּי?
     byGender:
       m:
         ar: شو بتشرب؟
         heTranslit: שוּ בְּתִשְרַבּ?
       f:
         ar: شو بتشربي؟
-        heTranslit: שוּ בְּתִשְרְבִי?
+        heTranslit: שוּ בְּתִשְרְבִּי?
   he:
   - מה {תשתה|תשתי}?
   importance: 2
@@ -288,7 +288,7 @@ items:
     heTranslit: אַהְוֶה ___
   he:
   - קפה ___
-  importance: 3
+  importance: 2
   audio: []
   introducedIn: u26.l3
   tags:
@@ -301,7 +301,7 @@ items:
     heTranslit: סַאדֶה
   he:
   - בלי סוכר (קפה)
-  importance: 3
+  importance: 4
   pos: adj
   audio: []
   introducedIn: u26.l3
@@ -331,7 +331,7 @@ items:
   he:
   - בינוני (סוכר)
   - אמצע
-  importance: 4
+  importance: 5
   pos: adj
   audio: []
   introducedIn: u26.l3
@@ -342,14 +342,14 @@ items:
   kind: chunk
   text:
     ar: لا تغلّب حالك / لا تغلّبي حالِك
-    heTranslit: לַא תְע'ַלִּבּ חַאלַכּ / לַא תְע'ַלְּבִי חַאלִכּ
+    heTranslit: לַא תְע'ַלִּבּ חַאלַכּ / לַא תְע'ַלְּבִּי חַאלִכּ
     byGender:
       m:
         ar: لا تغلّب حالك
         heTranslit: לַא תְע'ַלִּבּ חַאלַכּ
       f:
         ar: لا تغلّبي حالِك
-        heTranslit: לַא תְע'ַלְּבִי חַאלִכּ
+        heTranslit: לַא תְע'ַלְּבִּי חַאלִכּ
   he:
   - אל {תטרח|תטרחי}
   importance: 3
@@ -363,14 +363,14 @@ items:
   kind: chunk
   text:
     ar: بلاش تعذّب حالك / بلاش تعذّبي حالِك
-    heTranslit: בַּלַאש תְעַדִּבּ חַאלַכּ / בַּלַאש תְעַדְּבִי חַאלִכּ
+    heTranslit: בַּלַאש תְעַדִּבּ חַאלַכּ / בַּלַאש תְעַדְּבִּי חַאלִכּ
     byGender:
       m:
         ar: بلاش تعذّب حالك
         heTranslit: בַּלַאש תְעַדִּבּ חַאלַכּ
       f:
         ar: بلاش تعذّبي حالِك
-        heTranslit: בַּלַאש תְעַדְּבִי חַאלִכּ
+        heTranslit: בַּלַאש תְעַדְּבִּי חַאלִכּ
   he:
   - חבל {שתטרח|שתטרחי}
   - אל {תטרח|תטרחי}
@@ -403,7 +403,7 @@ items:
     heTranslit: מַא בְּצִיר
   he:
   - אי אפשר ככה; זה לא בסדר
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u26.l4
@@ -450,10 +450,10 @@ items:
   kind: chunk
   text:
     ar: شبعت
-    heTranslit: שְבִעְת
+    heTranslit: שְבִּעְת
   he:
   - שבעתי
-  importance: 2
+  importance: 3
   pos: verb
   audio: []
   introducedIn: u26.l4
@@ -468,7 +468,7 @@ items:
   he:
   - אנחנו צריכים ללכת
   - הגיע הזמן שנלך
-  importance: 2
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u26.l5
@@ -503,7 +503,7 @@ items:
         heTranslit: ח'ַלִּיכִּ שְוַיּ
   he:
   - "{תישאר|תישארי} עוד קצת"
-  importance: 3
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u26.l5
@@ -542,7 +542,7 @@ items:
     heTranslit: מִנְשׁוּפְכֻּם
   he:
   - נתראה (אתכם)
-  importance: 2
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: بنشوفكم

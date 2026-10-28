@@ -26,6 +26,8 @@ exercises:
   item: c.sahha
 - kind: intro_card
   item: c.3ala_albak
+- kind: intro_card
+  item: c.tislam_iidak
 - kind: tip_card
   titleHe: בתיאבון, לבריאות, ועל הלב שלך
   bodyHe: |-
@@ -36,20 +38,18 @@ exercises:
   examples:
   - ar: صحتين! على قلبك!
     heTranslit: צַחְתֵין! עַלַא אַלְבַּכּ!
-- kind: listen_select
-  prompt: c.3ala_albak
+- kind: fill_gap
+  sentence:
+    ar: صحّة! على قلبك.
+    heTranslit: צַחַּה! עַלַא אַלְבַּכּ.
+  gapIndex: 2
   options:
-  - בתיאבון
-  - יישר כוח
-  - תודה, גם לך (תשובה ל"בתיאבון")
-  - על לא דבר
-  answer: 2
-- kind: intro_card
-  item: c.tislam_iidak
-- kind: intro_card
-  item: f.tislam_iid_X
-- kind: intro_card
-  item: c.sufra_dayme
+  - إيدك
+  - قلبك
+  - راسي
+  answer: 1
+  meaningHe: לבריאות! – תודה, על הלב שלך (גם לך).
+  explainHe: על {ar:صحّة} ועל {ar:صحتين} עונים {ar:على قلبك}.
 - kind: what_would_you_say
   situationHe: אכלת אצל אם סמיר, והיא בישלה את הכול. מה {תגיד|תגידי} לה?
   options:
@@ -64,7 +64,19 @@ exercises:
   answer: 0
   explainHe: 'למי שבישל אומרים {ar:يسلمو إيديك}, ולאישה {ar:يسلمو إيديكِ}. מילולית: "שיישמרו הידיים שלך". גם {ar:تسلم إيدك} נשמע ומתקבל.'
 - kind: intro_card
+  item: f.tislam_iid_X
+- kind: intro_card
+  item: c.sufra_dayme
+- kind: intro_card
   item: w.walaw
+- kind: tile_build
+  promptHe: תודה לאם סמיר על האוכל! האוכל טעים מאוד.
+  answer:
+    ar: يسلمو إيدين أم سمير! الأكل زاكي كتير.
+    heTranslit: יִסְלַמוּ אִידֵין אֻמּ סַמִיר! אִלְאַכֶל זַאכִּי כְּתִיר.
+  distractors:
+  - قلبك
+  - صحّة
 - kind: intro_card
   item: c.tikram
 - kind: match_pairs
@@ -89,26 +101,14 @@ exercises:
       ar: تكرم
       heTranslit: תִכְרַם
     he: בשמחה
-- kind: tile_build
-  promptHe: תודה לאם סמיר על האוכל! האוכל טעים מאוד.
-  answer:
-    ar: يسلمو إيدين أم سمير! الأكل زاكي كتير.
-    heTranslit: יִסְלַמוּ אִידֵין אֻמּ סַמִיר! אִלְאַכֶל זַאכִּי כְּתִיר.
-  distractors:
-  - قلبك
-  - صحّة
-- kind: fill_gap
-  sentence:
-    ar: صحّة! على قلبك.
-    heTranslit: צַחַּה! עַלַא אַלְבַּכּ.
-  gapIndex: 2
+- kind: listen_select
+  prompt: c.3ala_albak
   options:
-  - إيدك
-  - قلبك
-  - راسي
-  answer: 1
-  meaningHe: לבריאות! – תודה, על הלב שלך (גם לך).
-  explainHe: על {ar:صحّة} ועל {ar:صحتين} עונים {ar:على قلبك}.
+  - בתיאבון
+  - יישר כוח
+  - תודה, גם לך (תשובה ל"בתיאבון")
+  - על לא דבר
+  answer: 2
 - kind: type_ar
   promptHe: תודה על האוכל (לגבר שבישל)
   answers:

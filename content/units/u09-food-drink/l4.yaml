@@ -27,14 +27,6 @@ exercises:
   item: f.bahibb_X
 - kind: intro_card
   item: c.ma_bahibb
-- kind: intro_card
-  item: w.milh
-- kind: intro_card
-  item: w.zeit
-- kind: intro_card
-  item: w.basal
-- kind: intro_card
-  item: w.toom
 - kind: grammar_tip
 - kind: tip_card
   titleHe: שני צלילים שמתחלפים
@@ -51,6 +43,49 @@ exercises:
     heTranslit: מִלְח
   - ar: زيت
     heTranslit: זֵית
+- kind: intro_card
+  item: w.milh
+- kind: intro_card
+  item: w.zeit
+- kind: intro_card
+  item: w.basal
+- kind: listen_select
+  prompt: w.milh
+  options:
+  - סוכר
+  - מלח
+  - שמן
+  - שום
+  answer: 1
+  explainHe: "{ar:ملح} = מלח (כמו בעברית). שמן זית: {ar:زيت}."
+- kind: tile_build
+  promptHe: אני {אוהב|אוהבת} לחם עם שמן
+  answer:
+    ar: بحبّ الخبز مع الزيت
+    heTranslit: בַּחִבּ אִלְח'ֻבְּז מַע אִזֵּית
+  distractors:
+  - ملح
+  - جبنة
+  - بيض
+- kind: listen_select
+  prompt: w.basal
+  options:
+  - בצל
+  - שום
+  - מלח
+  - שמן
+  answer: 0
+- kind: intro_card
+  item: w.toom
+- kind: tile_build
+  promptHe: אני {אוהב|אוהבת} בשר עם שום
+  answer:
+    ar: بحبّ اللحم مع الثوم
+    heTranslit: בַּחִבּ אִלַּחְם מַע אִתּוּם
+  distractors:
+  - بصل
+  - رز
+  - خبز
 - kind: fill_gap
   meaningHe: אני רוצה לאכול לחם עם גבינה
   sentence:
@@ -62,14 +97,6 @@ exercises:
   - تاكل
   - تاكلي
   answer: 0
-- kind: listen_select
-  prompt: w.basal
-  options:
-  - בצל
-  - שום
-  - מלח
-  - שמן
-  answer: 0
 - kind: tile_build
   promptHe: אני לא {אוהב|אוהבת} בצל
   answer:
@@ -79,29 +106,11 @@ exercises:
   - ثوم
   - زيت
   - ملح
-- kind: tile_build
-  promptHe: אני {אוהב|אוהבת} בשר עם שום
-  answer:
-    ar: بحبّ اللحم مع الثوم
-    heTranslit: בַּחִבּ אִלַּחְם מַע אִתּוּם
-  distractors:
-  - بصل
-  - رز
-  - خبز
-- kind: tile_build
-  promptHe: אני {אוהב|אוהבת} לחם עם שמן
-  answer:
-    ar: بحبّ الخبز مع الزيت
-    heTranslit: בַּחִבּ אִלְח'ֻבְּז מַע אִזֵּית
-  distractors:
-  - ملح
-  - جبنة
-  - بيض
 - kind: say_he_to_ar
   promptHe: אני רוצה לשתות קפה עם חלב
   target:
     ar: بدّي أشرب قهوة مع حليب
-    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיב
+    heTranslit: בִּדִּי אַשְרַבּ אַהְוֶה מַע חַלִיבּ
 - kind: say_he_to_ar
   promptHe: אני רוצה קפה ולא רוצה סוכר
   target:
@@ -119,12 +128,3 @@ exercises:
   - מַא בַּחִב אִתּוּם
   - מַא בַּחִבּ תוּם
   - מַא בַּחִב תוּם
-- kind: listen_select
-  prompt: w.milh
-  options:
-  - סוכר
-  - מלח
-  - שמן
-  - שום
-  answer: 1
-  explainHe: "{ar:ملح} = מלח (כמו בעברית). שמן זית: {ar:زيت}."

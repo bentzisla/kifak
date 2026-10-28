@@ -1,7 +1,7 @@
 items:
 - id: w.shughol
   kind: word
-  importance: 3
+  importance: 1
   text:
     ar: شغل
     heTranslit: שֻׁע'וֹל
@@ -36,7 +36,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما عملك؟ / ماذا تعمل؟
-    note: ماذا בבלוק-ליסט; השאלה למקצוע היא شو بتشتغل לא شو بتعمل
+    note: "כך מדברים בחדשות ובספרים; בדיבור שואלים {ar:شو بتشتغل}, ולא {ar:شو بتعمل}"
   hearAlso:
   - ar: شو شغلك؟
     heTranslit: שוּ שֻׁע'לַכּ?
@@ -51,7 +51,7 @@ items:
   reviewStatus: draft
 - id: f.bashtghil_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بشتغل ___
     heTranslit: בַּשְתְע'ֵל ___
@@ -117,7 +117,7 @@ items:
   reviewStatus: draft
 - id: w.doktor
   kind: word
-  importance: 3
+  importance: 2
   text:
     ar: دكتور / دكتورة
     heTranslit: דֹכְּתוֹר / דֹכְּתוֹרַה
@@ -133,7 +133,7 @@ items:
   pos: noun
   msaContrast:
     ar: طبيب / طبيبة
-    note: طبيب שלט וחדשות; אומרים دكتور
+    note: "{ar:طبيب} שלט וחדשות; אומרים {ar:دكتور}"
   hearAlso:
   - ar: بشتغل دكتور
     heTranslit: בַּשְתְע'ֵל דֹכְּתוֹר
@@ -168,7 +168,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أتكلّم / أتحدّث
-    note: تكلّم בבלוק-ליסט
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:بحكي}"
   hearAlso:
   - ar: بحكي بالعربي
     heTranslit: בַּחְכִּי בִּלְעַרַבִּי
@@ -180,7 +180,7 @@ items:
   reviewStatus: draft
 - id: c.btahki
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بتحكي؟
     heTranslit: בְּתִחְכִּי?
@@ -190,7 +190,7 @@ items:
   pos: phrase
   msaContrast:
     ar: هل تتكلّم العربيّة؟
-    note: האם + צורה ספרותית; אצלנו בלי יידוע ובלי عربيّة
+    note: "כך מדברים בחדשות ובספרים; בדיבור שואלים רק {ar:بتحكي عربي؟}"
   audio: []
   introducedIn: u12.l2
   tags:
@@ -198,7 +198,7 @@ items:
   reviewStatus: draft
 - id: w.arabi
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: عربيّ
     heTranslit: עַרַבִּי
@@ -252,7 +252,7 @@ items:
   reviewStatus: draft
 - id: f.ba3ref_X
   kind: frame
-  importance: 2
+  importance: 1
   text:
     ar: بعرف ___
     heTranslit: בַּעְרֵף ___
@@ -261,7 +261,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أعرف
-    note: בלי ב נשמע ספרותי, או צורת הבקשה שאחרי بدّي
+    note: בלי ב נשמע ספרותי, או צורת הבקשה שאחרי {ar:بدّي}
   hearAlso:
   - ar: بأعرف
     heTranslit: בְּאַעְרֵף
@@ -282,7 +282,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لا أعرف
-    note: لا + צורה ספרותית; בדיבור ما + ב
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:ما بعرف}"
   audio: []
   introducedIn: u12.l2
   tags:
@@ -290,10 +290,10 @@ items:
   reviewStatus: draft
 - id: c.bil3ab
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بلعب
-    heTranslit: בִּלְעַב
+    heTranslit: בִּלְעַבּ
   he:
   - אני {משחק|משחקת}
   pos: verb
@@ -304,7 +304,7 @@ items:
   reviewStatus: draft
 - id: c.batbukh
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بطبخ
     heTranslit: בַּטְבֻּח'
@@ -332,7 +332,7 @@ items:
   reviewStatus: draft
 - id: c.bisma3
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: بسمع
     heTranslit: בִּסְמַע
@@ -360,7 +360,7 @@ items:
   reviewStatus: draft
 - id: w.riyaada
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: رياضة
     heTranslit: רִיַאצַ'ה
@@ -396,10 +396,10 @@ items:
   reviewStatus: draft
 - id: g.present_b
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: بكتب · بتكتب · بتكتبي · بيكتب · منكتب
-    heTranslit: בַּכְּתֻבּ · בְּתִכְּתֻבּ · בְּתִכְּתְבִי · בִּיכְּתֻבּ · מְנִכְּתֻבּ
+    heTranslit: בַּכְּתֻבּ · בְּתִכְּתֻבּ · בְּתִכְּתְבִּי · בִּיכְּתֻבּ · מְנִכְּתֻבּ
   he:
   - הווה עם ב; תחיליות א־ת־י־נ
   heExamples:
@@ -410,7 +410,7 @@ items:
   - אנחנו כותבים
   msaContrast:
     ar: تكتبين / نكتب / سوف نكتب
-    note: סיומת נקבה ספרותית, או בלי ב, או سوف האסור
+    note: סיומת נקבה ספרותית, או בלי ב, או {ar:سوف} האסור
   hearAlso:
   - ar: بنكتب
     heTranslit: בִּנִכְּתֻבּ
@@ -467,7 +467,7 @@ items:
   pos: pron
   msaContrast:
     ar: نحن
-    note: בבלוק-ליסט; בדיבור إحنا
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:إحنا}"
   audio: []
   introducedIn: u12.l4
   tags:
@@ -512,7 +512,7 @@ items:
   pos: particle
   msaContrast:
     ar: إنّني أقوم بـ
-    note: אין إنّني בדיבור
+    note: "כך מדברים בחדשות ובספרים; בדיבור מספיק {ar:عم} לפני הפועל"
   hearAlso:
   - ar: عمّال بشتغل
     heTranslit: עַמַּאל בַּשְתְע'ֵל
@@ -533,7 +533,7 @@ items:
   pos: noun
   msaContrast:
     ar: حاسوب
-    note: תרגום ספרותי; אומרים كمبيوتر
+    note: תרגום ספרותי; אומרים {ar:كمبيوتر}
   audio: []
   introducedIn: u12.l5
   tags:
@@ -573,7 +573,7 @@ items:
   reviewStatus: draft
 - id: c.sawa
   kind: chunk
-  importance: 1
+  importance: 2
   text:
     ar: سوا
     heTranslit: סַוַא
@@ -645,7 +645,7 @@ items:
   reviewStatus: draft
 - id: w.imti7aan
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: امتحان
     heTranslit: אִמְתִחַאן
@@ -675,7 +675,7 @@ items:
   reviewStatus: draft
 - id: w.lugha
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: لغة
     heTranslit: לֻע'ַה
@@ -689,7 +689,7 @@ items:
   reviewStatus: draft
 - id: c.bit3allam
   kind: chunk
-  importance: 1
+  importance: 3
   text:
     ar: بتعلّم
     heTranslit: בִּתְעַלַּם
@@ -698,7 +698,7 @@ items:
   pos: verb
   msaContrast:
     ar: أتعلّم
-    note: בלי ب נשמע ספרותי
+    note: בלי {ar:ب} נשמע ספרותי
   audio: []
   introducedIn: u12.l7
   tags:
@@ -846,7 +846,7 @@ items:
   reviewStatus: draft
 - id: c.bas7a
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بصحى
     heTranslit: בַּצְחַא
@@ -855,7 +855,7 @@ items:
   pos: verb
   msaContrast:
     ar: أستيقظ
-    note: استيقظ ספרותי; בדיבור صحي
+    note: "{ar:استيقظ} ספרותי; בדיבור {ar:صحي}"
   audio: []
   introducedIn: u12.l9
   tags:
@@ -863,7 +863,7 @@ items:
   reviewStatus: draft
 - id: c.b2oom
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بقوم
     heTranslit: בְּאוּם
@@ -877,7 +877,7 @@ items:
   reviewStatus: draft
 - id: c.ba2ra
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بقرا
     heTranslit: בַּאְרַא
@@ -886,7 +886,7 @@ items:
   pos: verb
   msaContrast:
     ar: أقرأ
-    note: עם همزة ובלי ب; בדיבור بقرا
+    note: עם {ar:همزة} ובלי {ar:ب}; בדיבור {ar:بقرا}
   audio: []
   introducedIn: u12.l9
   tags:
@@ -895,7 +895,7 @@ items:
 # TODO(native): دايما dāyman (דַּאיְמַן), written without tanwin like شكرا.
 - id: w.daayman
   kind: word
-  importance: 1
+  importance: 2
   text:
     ar: دايما
     heTranslit: דַּאיְמַן
@@ -911,7 +911,7 @@ items:
 # TODO(native): أحيانا is taught (the level list's word); is مرّات the more everyday "sometimes" here? It is hear-also.
 - id: w.a7yaanan
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: أحيانا
     heTranslit: אַחְיַאנַן
@@ -931,7 +931,7 @@ items:
 # TODO(native): موسيقى musīʔa (מוּסִיאַא) with ق as א, or musīqa (מוּסִיקַא) with q as in a "high" word? (musīqa would be a hear-also.)
 - id: w.museeqa
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: موسيقى
     heTranslit: מוּסִיאַא
@@ -959,7 +959,7 @@ items:
   reviewStatus: draft
 - id: w.li3be
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: لعبة
     heTranslit: לִעְבֶּה
@@ -974,7 +974,7 @@ items:
 # TODO(native): كورة kōra (כּוֹרַה) for a ball and for football (بلعب كورة)? كرة accepted as a spelling.
 - id: w.koora
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: كورة
     heTranslit: כּוֹרַה
@@ -1059,7 +1059,7 @@ items:
 # TODO(native): بحضر baḥḍar (בַּחְצַ'ר) for watching (بحضر الكورة), or بتفرّج more common?
 - id: c.ba7dar
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بحضر
     heTranslit: בַּחְצַ'ר

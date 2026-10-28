@@ -24,6 +24,7 @@ import type { ProgressRepo } from '../types';
 import { hasChanges, rebuildCaches, STALE_KEY, type CacheChanges, type ImportanceLexicon } from './rebuild';
 import { recordRejectedEvents } from './rejected';
 import { SyncTransportError, type SyncTransport, type TransportFailureKind } from './transport';
+import { addUnparsed, loadUnparsedEvents, saveUnparsedEvents } from './unparsed';
 
 /** Requests per `syncNow` at most: bounds the work of one call (50 events and 500 pulled events per round). */
 export const DEFAULT_MAX_ROUNDS = 20;
@@ -54,6 +55,13 @@ export type SyncInput = {
   maxPushBytes?: number;
   /** Requests per call. Default 20. */
   maxRounds?: number;
+  /**
+   * The app's version (`expo.version`). Pulled events this app cannot read are kept with it (`./unparsed`) and read again
+   * by the first run of another version. Without it they are read again on every run.
+   */
+  appVersion?: string;
+  /** Reads one pulled event; null when this app cannot. Default: the protocol schema. Tests pass a "newer app" here. */
+  parseEvent?: (raw: unknown) => SyncEvent | null;
 };
 
 export type SyncReport = {
@@ -67,8 +75,13 @@ export type SyncReport = {
   rejected: number;
   /** Events the server sent that this device did not have yet (appended to the log). */
   pulled: number;
-  /** Pulled events the protocol schema did not accept: skipped, the cursor still moves past them. */
+  /**
+   * Pulled events the protocol schema did not accept. The cursor still moves past them, but each one that looks like an
+   * event (an object with an id) is kept raw and read again after an app update (`./unparsed`).
+   */
   skipped: number;
+  /** Kept events (see `skipped`) that this app could read now and appended to the log. */
+  recovered: number;
   /** Nothing is left to push and the server has nothing more to send. False after an early stop or `maxRounds`. */
   complete: boolean;
   /** What the cache rebuild wrote; null when none ran. */
@@ -119,14 +132,59 @@ function parseResponse(raw: unknown):
 
 const failureKind = (e: unknown): TransportFailureKind => (e instanceof SyncTransportError ? e.kind : 'error');
 
+function schemaParse(raw: unknown): SyncEvent | null {
+  const parsed = SyncEventSchema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
+}
+
+/** The store was reset or renewed while a request was on the wire: its answer belongs to the log that is gone. */
+class SyncStateChanged extends Error {
+  constructor() {
+    super('the sync state changed while the request was on the wire');
+  }
+}
+
+/**
+ * Reads the kept unreadable events again (`./unparsed`) when this is another app version than the one that kept them:
+ * the readable ones join the log (synced: they came from the server). A list that overflowed instead forgets the
+ * cursor, so the next request pulls the whole history again. Returns how many events were new.
+ */
+async function rereadUnparsed(repo: ProgressRepo, parse: (raw: unknown) => SyncEvent | null, appVersion: string | null): Promise<number> {
+  const kept = await loadUnparsedEvents(repo);
+  if (kept.events.length === 0 && !kept.overflow) return 0;
+  if (appVersion !== null && kept.appVersion === appVersion) return 0; // the same app that could not read them
+  return repo.transaction(async () => {
+    if (kept.overflow && appVersion !== null) {
+      await repo.setSyncState({ cursor: null });
+      await saveUnparsedEvents(repo, { appVersion, overflow: false, events: [] });
+      return 0;
+    }
+    const readable: SyncEvent[] = [];
+    const still: typeof kept.events = [];
+    for (const e of kept.events) {
+      const event = parse(e.raw);
+      if (event) readable.push(event);
+      else still.push(e);
+    }
+    const added = await repo.appendEvents(readable);
+    await repo.markSynced(readable.map((e) => e.id));
+    if (added > 0) await repo.setKv(STALE_KEY, '1');
+    await saveUnparsedEvents(repo, { appVersion, overflow: kept.overflow, events: still });
+    return added;
+  });
+}
+
 async function run(input: SyncInput): Promise<SyncReport> {
   const { repo, transport, now } = input;
   const maxEvents = Math.min(MAX_PUSH_EVENTS, Math.max(1, Math.trunc(input.maxPushPerRequest ?? DEFAULT_MAX_PUSH_PER_REQUEST)));
   const maxBytes = input.maxPushBytes ?? DEFAULT_MAX_PUSH_BYTES;
   const maxRounds = Math.max(1, Math.trunc(input.maxRounds ?? DEFAULT_MAX_ROUNDS));
-  const report: SyncReport = { status: 'ok', rounds: 0, accepted: 0, rejected: 0, pulled: 0, skipped: 0, complete: false, rebuilt: null, changed: false };
+  const parse = input.parseEvent ?? schemaParse;
+  const appVersion = input.appVersion ?? null;
+  const report: SyncReport = { status: 'ok', rounds: 0, accepted: 0, rejected: 0, pulled: 0, skipped: 0, recovered: 0, complete: false, rebuilt: null, changed: false };
 
   try {
+    report.recovered = await rereadUnparsed(repo, parse, appVersion);
     for (let round = 0; round < maxRounds; round++) {
       const { deviceId, cursor } = await repo.getSyncState();
       const push = await nextBatch(repo, maxEvents, maxBytes);
@@ -151,20 +209,33 @@ async function run(input: SyncInput): Promise<SyncReport> {
       const pushed = new Set(push.map((e) => e.id));
       const accepted = push.filter((e) => answer.accepted.has(e.id)).map((e) => e.id);
       const rejected = answer.rejected.filter((r) => pushed.has(r.id));
-      // Pulled events are untrusted: keep the valid ones (as the schema returns them, unknown keys dropped).
+      // Pulled events are untrusted: keep the valid ones (as the schema returns them, unknown keys dropped). The others
+      // are kept raw for a newer app (`./unparsed`).
       const pulled: SyncEvent[] = [];
+      const unreadable: unknown[] = [];
       for (const item of answer.pull) {
-        const parsed = SyncEventSchema.safeParse(item);
-        if (parsed.success) pulled.push(parsed.data);
-        else report.skipped += 1;
+        const event = parse(item);
+        if (event) pulled.push(event);
+        else unreadable.push(item);
       }
+      report.skipped += unreadable.length;
 
       const appended = await repo.transaction(async () => {
+        // The answer is for the log the request was built from. A reset or a new device id meanwhile (another
+        // caller, while the request was on the wire) makes it someone else's: storing its cursor would skip, for
+        // good, everything the server holds before it (audit DATA-01).
+        const live = await repo.getSyncState();
+        if (live.deviceId !== deviceId || live.cursor !== cursor) throw new SyncStateChanged();
         const added = await repo.appendEvents(pulled);
         // Everything the server holds is synced: what it accepted or rejected, and what it sent (this includes our own
         // events from an earlier request whose answer got lost, which are still unsynced here).
         await repo.markSynced([...accepted, ...rejected.map((r) => r.id), ...pulled.map((e) => e.id)]);
         await recordRejectedEvents(repo, rejected, now);
+        if (unreadable.length > 0) {
+          const kept = await loadUnparsedEvents(repo);
+          addUnparsed(kept, unreadable, appVersion);
+          await saveUnparsedEvents(repo, kept);
+        }
         // Events this device did not have: the caches no longer match the log (set here, so a crash cannot lose it).
         if (added > 0) await repo.setKv(STALE_KEY, '1');
         await repo.setSyncState({ cursor: answer.cursor, lastSyncAt: now.toISOString() });
@@ -201,7 +272,7 @@ async function finish(input: SyncInput, report: SyncReport): Promise<SyncReport>
     report.complete = false;
     report.message ??= e instanceof Error ? e.message : String(e);
   }
-  report.changed = report.pulled > 0 || (report.rebuilt !== null && hasChanges(report.rebuilt));
+  report.changed = report.pulled + report.recovered > 0 || (report.rebuilt !== null && hasChanges(report.rebuilt));
   return report;
 }
 

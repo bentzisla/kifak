@@ -20,8 +20,6 @@ exercises:
   item: w.inta
 - kind: intro_card
   item: c.w_inta
-- kind: intro_card
-  item: c.kullo_tamam
 - kind: grammar_tip
 - kind: tip_card
   titleHe: "{ar:و} נצמדת למילה"
@@ -31,39 +29,6 @@ exercises:
     heTranslit: וּאִנְתֶה?
   - ar: وإنتِ؟
     heTranslit: וּאִנְתִ?
-- kind: fill_gap
-  meaningHe: מה שלומך, אבו סמיר?
-  explainHe: "פונים לגבר ב־ـَك: {ar:كيفَك}. ו{ar:أبو سمير} בא אחרי {ar:يا}."
-  sentence:
-    ar: كيفَك يا أبو سمير؟
-    heTranslit: כִּיפַכּ יַא אַבּוּ סַמִיר?
-  gapIndex: 0
-  options:
-  - كيفَك
-  - كيفِك
-  answer: 0
-- kind: fill_gap
-  meaningHe: מה שלומך, סמירה?
-  explainHe: "פונים לאישה ב־ـِك: {ar:كيفِك}. סמירה אישה."
-  sentence:
-    ar: كيفِك يا سميرة؟
-    heTranslit: כִּיפִכּ יַא סַמִירַה?
-  gapIndex: 0
-  options:
-  - كيفَك
-  - كيفِك
-  answer: 1
-- kind: fill_gap
-  meaningHe: טוב, ברוך השם. ואת, ג'ודי?
-  explainHe: "جودي היא אישה, לכן {ar:وإنتِ} עם ـِ. השם בא אחרי {ar:يا}."
-  sentence:
-    ar: منيح، الحمد لله، وإنتِ يا جودي؟
-    heTranslit: מְנִיח, אִלְחַמְדִלְלַה, וּאִנְתִ יַא ג'וּדִי?
-  gapIndex: 3
-  options:
-  - وإنتَ
-  - وإنتِ
-  answer: 1
 - kind: tile_build
   explainHe: "גבר אומר {ar:منيح}, אישה אומרת {ar:منيحة}. {ar:أنا} אפשר גם להשמיט: {ar:منيح} לבד נכון — כאן מתרגלים את המשפט המלא."
   promptHe: אני בסדר
@@ -81,6 +46,50 @@ exercises:
   - مرحبا
   - إنتَ
   - لأ
+- kind: fill_gap
+  meaningHe: טוב, ברוך השם. ואת, ג'ודי?
+  explainHe: "{ar:جودي} היא אישה, לכן {ar:وإنتِ} עם {ar:ـِ}. השם בא אחרי {ar:يا}."
+  sentence:
+    ar: منيح، الحمد لله، وإنتِ يا جودي؟
+    heTranslit: מְנִיח, אִלְחַמְדִלְלַה, וּאִנְתִ יַא ג'וּדִי?
+  gapIndex: 3
+  options:
+  - وإنتَ
+  - وإنتِ
+  answer: 1
+- kind: intro_card
+  item: c.kullo_tamam
+- kind: tile_build
+  promptHe: הכל בסדר, ברוך השם
+  answer:
+    ar: كلّه تمام، الحمد لله
+    heTranslit: כֻּלּוֹ תַמַאם, אִלְחַמְדִלְלַה
+  distractors:
+  - لأ
+  - أنا
+  - يا
+- kind: fill_gap
+  meaningHe: מה שלומך, אבו סמיר?
+  explainHe: "פונים לגבר ב־{ar:ـَك}: {ar:كيفَك}. ו{ar:أبو سمير} בא אחרי {ar:يا}."
+  sentence:
+    ar: كيفَك يا أبو سمير؟
+    heTranslit: כִּיפַכּ יַא אַבּוּ סַמִיר?
+  gapIndex: 0
+  options:
+  - كيفَك
+  - كيفِك
+  answer: 0
+- kind: fill_gap
+  meaningHe: מה שלומך, סמירה?
+  explainHe: "פונים לאישה ב־{ar:ـِك}: {ar:كيفِك}. סמירה אישה."
+  sentence:
+    ar: كيفِك يا سميرة؟
+    heTranslit: כִּיפִכּ יַא סַמִירַה?
+  gapIndex: 0
+  options:
+  - كيفَك
+  - كيفِك
+  answer: 1
 - kind: translate_select
   promptHe: אני בסדר, ברוך השם
   options:
@@ -113,9 +122,9 @@ exercises:
     ar: وإنتِ؟
     heTranslit: וּאִנְתִ?
   options:
-    - ואתה? (שואלים גבר)
-    - ואת? (שואלים אישה)
-    - מה שלומך?
+  - ואתה? (שואלים גבר)
+  - ואת? (שואלים אישה)
+  - מה שלומך?
   answer: 1
 - kind: say_he_to_ar
   promptHe: בוקר טוב
@@ -127,15 +136,6 @@ exercises:
     ar: وإنتِ؟
     heTranslit: וּאִנְתִ?
   promptHe: '{שאל|שאלי} את ג''ודי: ואת?'
-- kind: tile_build
-  promptHe: הכל בסדר, ברוך השם
-  answer:
-    ar: كلّه تمام، الحمد لله
-    heTranslit: כֻּלּוֹ תַמַאם, אִלְחַמְדִלְלַה
-  distractors:
-  - لأ
-  - أنا
-  - يا
 - kind: say_he_to_ar
   promptHe: מה {שְׁלוֹמְךָ|שְׁלוֹמֵךְ}?
   target:

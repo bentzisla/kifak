@@ -1,0 +1,37 @@
+{
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "test": {
+      "dependsOn": [
+        "transit",
+        "build-packs#build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/content/**",
+        "$TURBO_ROOT$/tools/build-packs/src/**"
+      ]
+    },
+    "export:web": {
+      "cache": false,
+      "dependsOn": [
+        "transit",
+        "build-packs#build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!e2e/**",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "$TURBO_ROOT$/tools/build-packs/src/**"
+      ],
+      "env": [
+        "E2E_NO_ACCOUNTS",
+        "E2E_GOOGLE_WEB_CLIENT_ID",
+        "EXPO_PUBLIC_*"
+      ]
+    }
+  }
+}

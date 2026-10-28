@@ -209,7 +209,7 @@ export function useMicRecording() {
         } catch {
           // ignore
         }
-        restorePlaybackMode();
+        void restorePlaybackMode();
         // A start still waiting for its earcon or the recorder must not record after the exercise is gone.
         armed.current = false;
       }

@@ -2,118 +2,118 @@ id: u06.l4
 type: grammar
 titleHe: "שלושה עשר ומעלה"
 newItems:
-  - w.tlatta3sh
-  - w.arba3ta3sh
-  - w.khamsta3sh
-  - w.sitta3sh
-  - w.saba3ta3sh
-  - w.tmanta3sh
-  - g.number_noun
+- w.tlatta3sh
+- w.arba3ta3sh
+- w.khamsta3sh
+- w.sitta3sh
+- w.saba3ta3sh
+- w.tmanta3sh
+- g.number_noun
 reviewItems:
-  - w.talaate
-  - w.arbaa
-  - w.khamse
-  - w.sitte
-  - w.sabaa
-  - w.hda3sh
-  - w.tna3sh
-  - w.shekel
-  - w.addesh
-  - f.addesh_X
-  - f.endi_X
-  - w.fluus
+- w.talaate
+- w.arbaa
+- w.khamse
+- w.sitte
+- w.sabaa
+- w.hda3sh
+- w.tna3sh
+- w.shekel
+- w.addesh
+- f.addesh_X
+- f.endi_X
+- w.fluus
 exercises:
-  - kind: intro_card
-    item: w.tlatta3sh
-  - kind: intro_card
-    item: w.arba3ta3sh
-  - kind: intro_card
-    item: w.khamsta3sh
-  - kind: intro_card
-    item: w.sitta3sh
-  - kind: intro_card
-    item: w.saba3ta3sh
-  - kind: intro_card
-    item: w.tmanta3sh
-  - kind: intro_card
-    item: g.number_noun
-  - kind: grammar_tip
-  - kind: tip_card
-    titleHe: "13 עד 19: מוסיפים טעש"
-    bodyHe: 'את 11 ו-12 צריך לזכור כמו שהם (احدعش, اطنعش). מ-13 עד 19 לוקחים את המספר ומוסיפים -طعش (טַעְש), שהיא "עשר" מקוצרת: ארבע + טעש = אַרְבַּעְטַעְש. אותו דפוס חוזר כמעט בכולם. היוצא מן הכלל הוא 16: {ar:ستّعش} (סִתַּעְש).'
-    examples:
-      - ar: أربعطعش
-        heTranslit: אַרְבַּעְטַעְש
-      - ar: خمسطعش
-        heTranslit: ח'ַמְסְטַעְש
-  - kind: tile_build
-    promptHe: יש לי ארבעה עשר שקלים
-    answer:
-      ar: عندي أربعطعش شيكل
-      heTranslit: עִנְדִי אַרְבַּעְטַעְש שֵיכֶּל
-    distractors:
-      - أربعة
-      - ستّعش
-      - فلوس
-    explainHe: גם אחרי 14 השקל נשאר ביחיד.
-  - kind: say_he_to_ar
-    promptHe: המיץ זול
-    target:
-      ar: العصير رخيص
-      heTranslit: אִלְעַצִיר רְח'ִיץ
-  - kind: tile_build
-    promptHe: המיץ שישה עשר שקלים
-    answer:
-      ar: العصير ستّعش شيكل
-      heTranslit: אִלְעַצִיר סִתַּעְש שֵיכֶּל
-    distractors:
-      - ستّة
-      - سبعطعش
-      - قدّيش
-  - kind: tile_build
-    promptHe: יש לי שבעה עשר שקלים
-    answer:
-      ar: عندي سبعطعش شيكل
-      heTranslit: עִנְדִי סַבַעְטַעְש שֵיכֶּל
-    distractors:
-      - سبعة
-      - ثمنطعش
-      - فلوس
-  - kind: listen_select
-    prompt:
-      ar: عندي سبعطعش شيكل
-      heTranslit: עִנְדִי סַבַעְטַעְש שֵיכֶּל
-    options:
-      - המיץ שישה עשר שקלים
-      - יש לי שבעה עשר שקלים
-      - יש לי ארבעה עשר שקלים
-      - הקפה שלושה עשר שקלים
-    answer: 1
-  - kind: listen_select
-    prompt: w.khamsta3sh
-    options:
-      - שלושה עשר (13)
-      - שישה עשר (16)
-      - חמישה עשר (15)
-      - חמישה (5)
-    answer: 2
-    explainHe: "{ar:خمسطعش} = חמישה עשר (15). {ar:خمسة} ועוד {ar:ـطعش} בסוף."
-  - kind: say_he_to_ar
-    promptHe: יש לי כסף
-    target:
-      ar: عندي فلوس
-      heTranslit: עִנְדִי פְלוּס
-  - kind: tile_build
-    promptHe: הקפה שלושה עשר שקלים
-    answer:
-      ar: القهوة ثلطعش شيكل
-      heTranslit: אִלְאַהְוֶה תְלַטַּעְש שֵיכֶּל
-    distractors:
-      - ثلاثة
-      - خمسطعش
-      - غالي
-  - kind: say_he_to_ar
-    promptHe: המיץ שבעה שקלים
-    target:
-      ar: العصير سبعة شيكل
-      heTranslit: אִלְעַצִיר סַבְעַה שֵיכֶּל
+- kind: intro_card
+  item: w.tlatta3sh
+- kind: intro_card
+  item: w.arba3ta3sh
+- kind: intro_card
+  item: w.khamsta3sh
+- kind: grammar_tip
+- kind: tip_card
+  titleHe: "13 עד 19: מוסיפים טעש"
+  bodyHe: 'את 11 ו-12 צריך לזכור כמו שהם ({ar:احدعش}, {ar:اطنعش}). מ-13 עד 19 לוקחים את המספר ומוסיפים -{ar:طعش} (טַעְש), שהיא "עשר" מקוצרת: ארבע + טעש = אַרְבַּעְטַעְש. אותו דפוס חוזר כמעט בכולם. היוצא מן הכלל הוא 16: {ar:ستّعش} (סִתַּעְש).'
+  examples:
+  - ar: أربعطعش
+    heTranslit: אַרְבַּעְטַעְש
+  - ar: خمسطعش
+    heTranslit: ח'ַמְסְטַעְש
+- kind: tile_build
+  promptHe: הקפה שלושה עשר שקלים
+  answer:
+    ar: القهوة ثلطعش شيكل
+    heTranslit: אִלְאַהְוֶה תְלַטַּעְש שֵיכֶּל
+  distractors:
+  - ثلاثة
+  - خمسطعش
+  - غالي
+- kind: listen_select
+  prompt: w.khamsta3sh
+  options:
+  - שלושה עשר (13)
+  - שישה עשר (16)
+  - חמישה עשר (15)
+  - חמישה (5)
+  answer: 2
+  explainHe: "{ar:خمسطعش} = חמישה עשר (15). {ar:خمسة} ועוד {ar:ـطعش} בסוף."
+- kind: intro_card
+  item: w.sitta3sh
+- kind: intro_card
+  item: w.saba3ta3sh
+- kind: intro_card
+  item: w.tmanta3sh
+- kind: tile_build
+  promptHe: המיץ שישה עשר שקלים
+  answer:
+    ar: العصير ستّعش شيكل
+    heTranslit: אִלְעַצִיר סִתַּעְש שֵיכֶּל
+  distractors:
+  - ستّة
+  - سبعطعش
+  - قدّيش
+- kind: tile_build
+  promptHe: יש לי שבעה עשר שקלים
+  answer:
+    ar: عندي سبعطعش شيكل
+    heTranslit: עִנְדִי סַבַּעְטַעְש שֵיכֶּל
+  distractors:
+  - سبعة
+  - ثمنطعش
+  - فلوس
+- kind: intro_card
+  item: g.number_noun
+- kind: tile_build
+  promptHe: יש לי ארבעה עשר שקלים
+  answer:
+    ar: عندي أربعطعش شيكل
+    heTranslit: עִנְדִי אַרְבַּעְטַעְש שֵיכֶּל
+  distractors:
+  - أربعة
+  - ستّعش
+  - فلوس
+  explainHe: גם אחרי 14 השקל נשאר ביחיד.
+- kind: say_he_to_ar
+  promptHe: המיץ זול
+  target:
+    ar: العصير رخيص
+    heTranslit: אִלְעַצִיר רְח'ִיץ
+- kind: listen_select
+  prompt:
+    ar: عندي سبعطعش شيكل
+    heTranslit: עִנְדִי סַבַּעְטַעְש שֵיכֶּל
+  options:
+  - המיץ שישה עשר שקלים
+  - יש לי שבעה עשר שקלים
+  - יש לי ארבעה עשר שקלים
+  - הקפה שלושה עשר שקלים
+  answer: 1
+- kind: say_he_to_ar
+  promptHe: יש לי כסף
+  target:
+    ar: عندي فلوس
+    heTranslit: עִנְדִי פְלוּס
+- kind: say_he_to_ar
+  promptHe: המיץ שבעה שקלים
+  target:
+    ar: العصير سبعة شيكل
+    heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל

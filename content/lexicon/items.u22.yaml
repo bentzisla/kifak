@@ -1,7 +1,7 @@
 items:
 - id: g.kaan_past
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كنت · كنتي · كان · كانت · كنّا · كانوا
     heTranslit: כֻּנְת · כֻּנְתִי · כַּאן · כַּאנַת · כֻּנַּא · כַּאנוּ
@@ -21,7 +21,7 @@ items:
   reviewStatus: draft
 - id: f.kunt_X
   kind: frame
-  importance: 3
+  importance: 2
   text:
     ar: كنت ___ / كنتي ___
     heTranslit: כֻּנְת ___ / כֻּנְתִי ___
@@ -41,7 +41,7 @@ items:
   reviewStatus: draft
 - id: c.kunt
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: كنت
     heTranslit: כֻּנְת
@@ -51,7 +51,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كنتُ
-    note: עם תנועה סופית; בפה אומרים كنت
+    note: עם תנועה סופית; בפה אומרים {ar:كنت}
   audio: []
   introducedIn: u22.l1
   tags:
@@ -73,7 +73,7 @@ items:
   reviewStatus: draft
 - id: c.kaan
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: كان
     heTranslit: כַּאן
@@ -102,7 +102,7 @@ items:
   reviewStatus: draft
 - id: c.ween_kunt
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: وين كنت؟ / وين كنتي؟
     heTranslit: וֵין כֻּנְת? / וֵין כֻּנְתִי?
@@ -136,7 +136,7 @@ items:
   reviewStatus: draft
 - id: g.kaan_endi_fi
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كان عندي · كان في · ما كان عندي · ما كان في
     heTranslit: כַּאן עִנְדִי · כַּאן פִי · מַא כַּאן עִנְדִי · מַא כַּאן פִי
@@ -163,7 +163,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كان لديّ
-    note: لدى נשמע בחדשות ובספרים; בפה אומרים عند
+    note: "{ar:لدى} נשמע בחדשות ובספרים; בפה אומרים {ar:عند}"
   hearAlso:
   - ar: كانت عندي سيّارة
     heTranslit: כַּאנַת עִנְדִי סַיַּארַה
@@ -184,7 +184,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كان هناك / كان يوجد
-    note: يوجد ספרותי; בפה אומרים كان في
+    note: "{ar:يوجد} ספרותי; בפה אומרים {ar:كان في}"
   audio: []
   introducedIn: u22.l2
   tags:
@@ -192,7 +192,7 @@ items:
   reviewStatus: draft
 - id: c.ma_kaan_fi
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: ما كان في
     heTranslit: מַא כַּאן פִי
@@ -201,7 +201,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لم يكن
-    note: ספרותי; בפה אומרים ما كان
+    note: ספרותי; בפה אומרים {ar:ما كان}
   audio: []
   introducedIn: u22.l2
   tags:
@@ -241,12 +241,12 @@ items:
   reviewStatus: draft
 - id: g.kaan_b
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: كنت بشتغل · كان بيشتغل · كانت بتشتغل · كنّا منشتغل
     heTranslit: כֻּנְת בַּשְׁתְעֵ'ל · כַּאן בִּישְׁתְעֵ'ל · כַּאנַת בְּתִשְׁתְעֵ'ל · כֻּנַּא מְנִשְׁתְעֵ'ל
   he:
-  - 'הרגל בעבר: كان + הווה עם ב = "הייתי עובד"'
+  - 'הרגל בעבר: {ar:كان} + הווה עם ב = "הייתי עובד"'
   heExamples:
   - "הייתי {עובד|עובדת}"
   - הוא היה עובד
@@ -272,7 +272,7 @@ items:
   reviewStatus: draft
 - id: c.kunt_bashtghil
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: كنت بشتغل
     heTranslit: כֻּנְת בַּשְׁתְעֵ'ל
@@ -282,7 +282,7 @@ items:
   pos: phrase
   msaContrast:
     ar: كنت أعمل
-    note: ספרותי; בפה אומרים كنت بشتغل
+    note: ספרותי; בפה אומרים {ar:كنت بشتغل}
   hearAlso:
   - ar: كنت أشتغل هناك
     heTranslit: כֻּנְת אַשְׁתְעֵ'ל הֻנַאכּ
@@ -331,7 +331,7 @@ items:
   pos: adv
   msaContrast:
     ar: قديماً / في الماضي
-    note: בפה אומרים زمان
+    note: בפה אומרים {ar:زمان}
   audio: []
   introducedIn: u22.l3
   tags:
@@ -339,7 +339,7 @@ items:
   reviewStatus: draft
 - id: w.sana
   kind: word
-  importance: 5
+  importance: 2
   text:
     ar: سنة
     heTranslit: סִנֶה
@@ -384,7 +384,7 @@ items:
   reviewStatus: draft
 - id: c.kaanu
   kind: chunk
-  importance: 3
+  importance: 4
   text:
     ar: كانوا
     heTranslit: כַּאנוּ
@@ -398,7 +398,7 @@ items:
   reviewStatus: draft
 - id: w.qarye
   kind: word
-  importance: 4
+  importance: 2
   text:
     ar: قرية
     heTranslit: אַרְיֶה
@@ -434,7 +434,7 @@ items:
   reviewStatus: draft
 - id: w.hmaar
   kind: word
-  importance: 4
+  importance: 5
   text:
     ar: حمار
     heTranslit: חִמַאר
@@ -452,7 +452,7 @@ items:
   reviewStatus: draft
 - id: w.naas
   kind: word
-  importance: 5
+  importance: 1
   text:
     ar: ناس
     heTranslit: נַאס
@@ -466,7 +466,7 @@ items:
   reviewStatus: draft
 - id: c.keef_kaan
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كيف كان؟
     heTranslit: כִּיף כַּאן?
@@ -480,7 +480,7 @@ items:
   reviewStatus: draft
 - id: c.kaan_endu
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: كان عنده / كان عندها
     heTranslit: כַּאן עִנְדוֹ / כַּאן עִנְדְהַא

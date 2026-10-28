@@ -30,14 +30,6 @@ exercises:
   item: w.bukra
 - kind: intro_card
   item: w.mbareh
-- kind: intro_card
-  item: w.issobh
-- kind: intro_card
-  item: w.elmasa
-- kind: intro_card
-  item: w.elduhr
-- kind: intro_card
-  item: w.leel
 - kind: tip_card
   titleHe: בלילה = {ar:بالليل}
   bodyHe: |-
@@ -66,33 +58,6 @@ exercises:
     heTranslit: בֻּכְּרַא
   - ar: الظهر
     heTranslit: אִטּ'ֻהְר
-- kind: tile_build
-  promptHe: היום בבוקר
-  answer:
-    ar: اليوم الصبح
-    heTranslit: אִלְיוֹם אִצֻּבְּח
-  distractors:
-  - مبارح
-  - بالليل
-  - المسا
-- kind: tile_build
-  promptHe: מחר בערב
-  answer:
-    ar: بكرا المسا
-    heTranslit: בֻּכְּרַא אִלְמַסַא
-  distractors:
-  - اليوم
-  - مبارح
-  - الظهر
-- kind: tile_build
-  promptHe: ארוחת הצהריים בצהריים
-  answer:
-    ar: الغدا الظهر
-    heTranslit: אִלְע'ַדַא אִטּ'ֻהְר
-  distractors:
-  - الفطور
-  - العشا
-  - بالليل
 - kind: listen_select
   prompt: w.mbareh
   options:
@@ -101,6 +66,12 @@ exercises:
   - אתמול
   - עכשיו
   answer: 2
+- kind: intro_card
+  item: w.issobh
+- kind: intro_card
+  item: w.elmasa
+- kind: intro_card
+  item: w.elduhr
 - kind: match_pairs
   pairs:
   - ar:
@@ -123,11 +94,40 @@ exercises:
       ar: الظهر
       heTranslit: אִטּ'ֻהְר
     he: בצהריים
+- kind: tile_build
+  promptHe: מחר בערב
+  answer:
+    ar: بكرا المسا
+    heTranslit: בֻּכְּרַא אִלְמַסַא
+  distractors:
+  - اليوم
+  - مبارح
+  - الظهر
+- kind: intro_card
+  item: w.leel
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: אני כאן בלילה"
   target:
     ar: أنا هون بالليل
     heTranslit: אַנַא הוֹן בִּלֵּיל
+- kind: tile_build
+  promptHe: היום בבוקר
+  answer:
+    ar: اليوم الصبح
+    heTranslit: אִלְיוֹם אִצֻּבְּח
+  distractors:
+  - مبارح
+  - بالليل
+  - المسا
+- kind: tile_build
+  promptHe: ארוחת הצהריים בצהריים
+  answer:
+    ar: الغدا الظهر
+    heTranslit: אִלְע'ַדַא אִטּ'ֻהְר
+  distractors:
+  - الفطور
+  - العشا
+  - بالليل
 - kind: type_ar
   promptHe: אתמול
   answers:

@@ -36,6 +36,8 @@ exercises:
   item: w.yimkin
 - kind: intro_card
   item: c.mish_mit2akked
+- kind: intro_card
+  item: c.3an_jadd
 - kind: tip_card
   titleHe: אולי, לא בטוח
   bodyHe: |-
@@ -48,6 +50,18 @@ exercises:
     heTranslit: יִמְכִּן בִּיגִ'י בֻּכְּרַא.
   - ar: مش متأكّد.
     heTranslit: מִש מִתְאַכֵּד.
+- kind: tile_build
+  promptHe: אולי הוא יבוא מחר, זה לא בטוח
+  answer:
+    ar: يمكن بيجي بكرا، مش أكيد.
+    heTranslit: יִמְכִּן בִּיגִ'י בֻּכְּרַא, מִש אַכִּיד.
+  alsoAccept:
+  - ar: يمكن بكرا بيجي، مش أكيد.
+    heTranslit: יִמְכִּן בֻּכְּרַא בִּיגִ'י, מִש אַכִּיד.
+  distractors:
+  - مبارح
+  - رحت
+  - ما
 - kind: listen_select
   prompt:
     ar: مش متأكّدة.
@@ -58,10 +72,18 @@ exercises:
   - אני לא בטוחה.
   - אני לא מסכימה.
   answer: 2
-- kind: intro_card
-  item: c.3an_jadd
+- kind: listen_type
+  audio:
+    ar: عن جدّ؟ يمكن مش جاي.
+    heTranslit: עַן גַ'ד? יִמְכִּן מִש גַ'אי.
+  answers:
+  - عن جدّ؟ يمكن مش جاي
 - kind: intro_card
   item: c.mish_daroori
+- kind: intro_card
+  item: f.btfakker_innu_X
+- kind: intro_card
+  item: c.ma_bfakker_hek
 - kind: listen_select
   prompt: c.mish_daroori
   options:
@@ -70,10 +92,6 @@ exercises:
   - אסור
   - להפך
   answer: 1
-- kind: intro_card
-  item: f.btfakker_innu_X
-- kind: intro_card
-  item: c.ma_bfakker_hek
 - kind: dialogue
   lines:
   - speaker: karim
@@ -150,18 +168,6 @@ exercises:
       heTranslit: לַאא, מִש הֵיכּ.
     answer: 1
     hintHe: אמרו לכרים שאין בעיה, פעם אחרת
-- kind: tile_build
-  promptHe: אולי הוא יבוא מחר, זה לא בטוח
-  answer:
-    ar: يمكن بيجي بكرا، مش أكيد.
-    heTranslit: יִמְכִּן בִּיגִ'י בֻּכְּרַא, מִש אַכִּיד.
-  alsoAccept:
-  - ar: يمكن بكرا بيجي، مش أكيد.
-    heTranslit: יִמְכִּן בֻּכְּרַא בִּיגִ'י, מִש אַכִּיד.
-  distractors:
-  - مبارح
-  - رحت
-  - ما
 - kind: say_he_to_ar
   promptHe: עוד לא ראיתי את הסרט
   target:
@@ -184,12 +190,6 @@ exercises:
   target:
     ar: ما بفكّر هيك. بالعكس!
     heTranslit: מַא בְּפַכֵּר הֵיכּ. בִּלְעַכְּס!
-- kind: listen_type
-  audio:
-    ar: عن جدّ؟ يمكن مش جاي.
-    heTranslit: עַן גַ'ד? יִמְכִּן מִש גַ'אי.
-  answers:
-  - عن جدّ؟ يمكن مش جاي
 - kind: speak_respond
   questionAudio:
     ar: لازم نروح بكرا؟

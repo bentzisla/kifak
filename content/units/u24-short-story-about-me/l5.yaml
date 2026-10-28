@@ -21,8 +21,6 @@ exercises:
   item: c.akher_usbu3
 - kind: intro_card
   item: c.rje3t
-- kind: intro_card
-  item: c.ahsan_shi
 - kind: tip_card
   titleHe: לספר על סוף שבוע
   bodyHe: |-
@@ -32,6 +30,10 @@ exercises:
   examples:
   - ar: آخر الأسبوع رحت على حيفا.
     heTranslit: אַאח'ִר אִלְאֻסְבּוּע רֻחְת עַלַא חֵיפַא.
+- kind: listen_type
+  audio: c.akher_usbu3
+  answers:
+  - آخر الأسبوع
 - kind: tile_build
   promptHe: אחרי שעבדתי חזרתי הביתה
   answer:
@@ -44,6 +46,8 @@ exercises:
   - قبل
   - عشان
   - بكرا
+- kind: intro_card
+  item: c.ahsan_shi
 - kind: speak
   target:
     ar: أحسن شي كان البحر.
@@ -69,10 +73,6 @@ exercises:
       f:
         ar: أنا صرت تعبانة بعد الشغل.
         heTranslit: אַנַא צִרְת תַּעְבַּאנֶה בַּעְד אִשֻּׁע'וֹל.
-- kind: listen_type
-  audio: c.akher_usbu3
-  answers:
-  - آخر الأسبوع
 - kind: dialogue
   lines:
   - speaker: samira

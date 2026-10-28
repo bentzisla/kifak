@@ -13,11 +13,11 @@ items:
         heTranslit: שוּ רַאְיִכּ?
   he:
   - מה דעתך?
-  importance: 1
+  importance: 3
   pos: phrase
   msaContrast:
     ar: ما رأيك؟
-    note: נשמע כמו ראיון בטלוויזיה; בדיבור شو رأيك
+    note: נשמע כמו ראיון בטלוויזיה; בדיבור {ar:شو رأيك}
   audio: []
   introducedIn: u28.l1
   tags:
@@ -30,7 +30,7 @@ items:
     heTranslit: בְּרַאְיִי
   he:
   - לדעתי
-  importance: 2
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: حسب رأيي
@@ -48,10 +48,10 @@ items:
     heTranslit: בְּפַכֵּר אִנּוּ ___
   he:
   - אני {חושב|חושבת} ש___
-  importance: 1
+  importance: 3
   msaContrast:
     ar: أعتقد أنّ
-    note: ספרותי; בדיבור بفكّر إنّو
+    note: ספרותי; בדיבור {ar:بفكّر إنّو}
   audio: []
   introducedIn: u28.l1
   tags:
@@ -64,7 +64,7 @@ items:
     heTranslit: פִכְּרַה
   he:
   - רעיון
-  importance: 2
+  importance: 3
   pos: noun
   audio: []
   introducedIn: u28.l1
@@ -99,7 +99,7 @@ items:
         heTranslit: מַעִכּ חַא
   he:
   - "{אתה צודק|את צודקת}"
-  importance: 1
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u28.l1
@@ -113,7 +113,7 @@ items:
     heTranslit: צַח
   he:
   - נכון
-  importance: 1
+  importance: 3
   pos: adj
   audio: []
   introducedIn: u28.l1
@@ -128,7 +128,7 @@ items:
   he:
   - לא נכון
   - טעות
-  importance: 2
+  importance: 3
   pos: adj
   audio: []
   introducedIn: u28.l2
@@ -142,7 +142,7 @@ items:
     heTranslit: לַאא, מִש הֵיכּ
   he:
   - לא, זה לא ככה
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u28.l2
@@ -156,7 +156,7 @@ items:
     heTranslit: צַח, בַּס ___
   he:
   - נכון, אבל ___
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u28.l2
   tags:
@@ -170,7 +170,7 @@ items:
   he:
   - אני {מסכים|מסכימה} איתך (לגבר) / אני {מסכים|מסכימה} איתך (לאישה)
   - "מילולית: \"אני איתך\""
-  importance: 2
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u28.l2
@@ -201,7 +201,7 @@ items:
   he:
   - כמובן
   - בטח
-  importance: 1
+  importance: 3
   pos: adv
   audio: []
   introducedIn: u28.l2
@@ -230,11 +230,11 @@ items:
     heTranslit: יִמְכִּן
   he:
   - אולי
-  importance: 1
+  importance: 3
   pos: adv
   msaContrast:
     ar: ربّما
-    note: ספרותי; בדיבור يمكن
+    note: ספרותי; בדיבור {ar:يمكن}
   audio: []
   introducedIn: u28.l3
   tags:
@@ -254,7 +254,7 @@ items:
         heTranslit: מִש מִתְאַכְּדֶה
   he:
   - אני לא {בטוח|בטוחה}
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u28.l3
@@ -268,7 +268,7 @@ items:
     heTranslit: עַן גַ'ד?
   he:
   - באמת? ברצינות?
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u28.l3
@@ -283,7 +283,7 @@ items:
   he:
   - לא בהכרח
   - לא חייבים
-  importance: 3
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u28.l3
@@ -304,7 +304,7 @@ items:
         heTranslit: בִּתְפַכְּרִי אִנּוּ ___?
   he:
   - "{אתה חושב|את חושבת} ש___?"
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u28.l3
   tags:
@@ -331,10 +331,10 @@ items:
     heTranslit: בְּפַכֵּר אִנּוּ מְנִיח · בַּעְרֵף אִנּוּ בַּעִיד · אָאל אִנּוּ גַ'אי · סְמִעְת אִנּוּ ע'ַאלִי
   he:
   - ש- (אחרי חושב, יודע, אמר, שמע)
-  importance: 1
+  importance: 3
   msaContrast:
     ar: أنّ
-    note: ספרותי; בדיבור إنّو
+    note: ספרותי; בדיבור {ar:إنّو}
   heExamples:
   - אני חושב שזה טוב
   - אני יודע שזה רחוק
@@ -352,11 +352,11 @@ items:
     heTranslit: פַכַּרְת
   he:
   - חשבתי (וטעיתי)
-  importance: 2
+  importance: 4
   pos: verb
   msaContrast:
     ar: ظننت
-    note: ספרותי; בדיבור فكّرت
+    note: ספרותי; בדיבור {ar:فكّرت}
   audio: []
   introducedIn: u28.l4
   tags:
@@ -369,11 +369,11 @@ items:
     heTranslit: מַא כֻּנְת בַּעְרֵף
   he:
   - לא ידעתי
-  importance: 2
+  importance: 4
   pos: phrase
   msaContrast:
     ar: لم أكن أعرف
-    note: ספרותי (لم); בדיבור ما كنت بعرف
+    note: ספרותי ({ar:لم}); בדיבור {ar:ما كنت بعرف}
   audio: []
   introducedIn: u28.l4
   tags:
@@ -386,7 +386,7 @@ items:
     heTranslit: נְסִית
   he:
   - שכחתי
-  importance: 2
+  importance: 3
   pos: verb
   audio: []
   introducedIn: u28.l4
@@ -400,7 +400,7 @@ items:
     heTranslit: שַכְּלוֹ ___
   he:
   - נראה ש___ (מילולית "הצורה שלו")
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u28.l4
   tags:
@@ -413,7 +413,7 @@ items:
     heTranslit: הַאד רַאְיִי
   he:
   - זאת הדעה שלי
-  importance: 2
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u28.l4
@@ -427,7 +427,7 @@ items:
     heTranslit: חַארַה
   he:
   - שכונה
-  importance: 2
+  importance: 5
   pos: noun
   audio: []
   introducedIn: u28.l5
@@ -448,7 +448,7 @@ items:
         heTranslit: מִאְתִנְעַה
   he:
   - "{משוכנע|משוכנעת}"
-  importance: 3
+  importance: 5
   pos: adj
   audio: []
   introducedIn: u28.l5
@@ -462,11 +462,11 @@ items:
     heTranslit: עַלַא כֻּלּ חַאל
   he:
   - בכל מקרה
-  importance: 2
+  importance: 4
   pos: phrase
   msaContrast:
     ar: على أيّ حال
-    note: נשמע כמו ספר; בדיבור على كلّ حال
+    note: נשמע כמו ספר; בדיבור {ar:على كلّ حال}
   audio: []
   introducedIn: u28.l5
   tags:
@@ -479,7 +479,7 @@ items:
     heTranslit: כֻּלּ וַאחַד אִלוֹ רַאְיוֹ
   he:
   - לכל אחד דעה משלו
-  importance: 3
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u28.l5
@@ -495,7 +495,7 @@ items:
   - סגרנו
   - מוסכם
   - הסכמנו
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u28.l5

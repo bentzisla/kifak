@@ -28,7 +28,9 @@ export function serveDist(here) {
 }
 
 export const loadCourse = (here) => JSON.parse(fs.readFileSync(path.resolve(here, '../../../generated/content/course.json'), 'utf8'));
-export const checkpointLessonOf = (unit) => ({ id: 'checkpoint.' + unit.id, exercises: [{ kind: 'dialogue', lines: unit.checkpoint.turns }] });
+/** As core's `checkpointLesson`: a speak turn with a hintHe is played as a say line (ADR 0021 §4, amended 2026-10-25). */
+export const checkpointLinesOf = (unit) => unit.checkpoint.turns.map((l) => (l.speaker === 'user' && l.userTask === 'speak' && l.hintHe ? { ...l, userTask: 'say' } : l));
+export const checkpointLessonOf = (unit) => ({ id: 'checkpoint.' + unit.id, exercises: [{ kind: 'dialogue', lines: checkpointLinesOf(unit) }] });
 
 /** The units named by E2E_UNITS (default `fallback`); they must start at the first unit of the course and have no gap. */
 export function unitsFromEnv(course, fallback) {
@@ -300,5 +302,5 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     await click('goal-10'); await click('onb-next'); await click('onb-skip-reminder'); await pause(1500);
   }
 
-  return { problems, fail, pause, shot, sel, visible, click, rg, strip, digits, state, typeArabic, tiles, verdictOf, playLesson, readComplete, openRow, onboard };
+  return { problems, fail, pause, shot, sel, visible, click, rg, strip, digits, state, typeArabic, tiles, verdictOf, playExercise, playLesson, readComplete, openRow, onboard };
 }

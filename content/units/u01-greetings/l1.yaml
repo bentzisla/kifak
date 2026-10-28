@@ -17,14 +17,6 @@ exercises:
   item: c.ahlen
 - kind: intro_card
   item: c.ahlan_wa_sahlan
-- kind: intro_card
-  item: c.ahlan_feek
-- kind: intro_card
-  item: c.maa_issalame
-- kind: intro_card
-  item: w.aah
-- kind: intro_card
-  item: w.laa
 - kind: tip_card
   titleHe: "שלוש דרכים להגיד שלום"
   bodyHe: "{ar:مرحبا} מתאים לכל אדם ובכל שעה. {ar:أهلين} חם וקליל יותר. {ar:أهلا وسهلا} אומרים למי שמגיע אליך — כמו {b:ברוך הבא} — והוא עונה {ar:أهلا فيك}. בין {ar:مرحبا} ל{ar:أهلين} אפשר להחליף בחופשיות."
@@ -49,6 +41,23 @@ exercises:
   - היי
   - לא
   answer: 2
+- kind: intro_card
+  item: c.ahlan_feek
+- kind: intro_card
+  item: c.maa_issalame
+- kind: intro_card
+  item: w.aah
+- kind: listen_select
+  explainHe: "{ar:مع السلامة} אומרים כשנפרדים (מילולית: ״עם שלום/בשלום״). זו ברכת פרידה — לא תודה."
+  prompt: c.maa_issalame
+  options:
+  - ברוך הבא
+  - כן
+  - להתראות
+  - לא
+  answer: 2
+- kind: intro_card
+  item: w.laa
 - kind: match_pairs
   pairs:
   - ar: &id004
@@ -71,15 +80,6 @@ exercises:
       arVocalized: لَأ
       heTranslit: לַאא
     he: לא
-- kind: listen_select
-  explainHe: "{ar:مع السلامة} אומרים כשנפרדים (מילולית: ״עם שלום/בשלום״). זו ברכת פרידה — לא תודה."
-  prompt: c.maa_issalame
-  options:
-  - ברוך הבא
-  - כן
-  - להתראות
-  - לא
-  answer: 2
 - kind: translate_select
   promptHe: כן
   options:

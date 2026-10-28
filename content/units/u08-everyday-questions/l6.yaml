@@ -5,159 +5,159 @@ id: u08.l6
 type: intro
 titleHe: "מילה, משפט ועוד פעם"
 newItems:
-  - w.kilme
-  - w.jumle
-  - c.kaman_marra
-  - w.ayy
-  - c.ishrahli
+- w.kilme
+- w.jumle
+- c.kaman_marra
+- w.ayy
+- c.ishrahli
 reviewItems:
-  - c.shu_yaani
-  - w.yaani
-  - c.ma_fhimt
-  - c.keef_btool
-  - c.law_samaht
-  - w.shu
-  - w.meen
-  - w.hay
-  - w.hada
-  - w.hon
-  - c.ahlen
-  - c.marhaba
-  - g.al_article
+- c.shu_yaani
+- w.yaani
+- c.ma_fhimt
+- c.keef_btool
+- c.law_samaht
+- w.shu
+- w.meen
+- w.hay
+- w.hada
+- w.hon
+- c.ahlen
+- c.marhaba
+- g.al_article
 exercises:
-  - kind: intro_card
-    item: w.kilme
-  - kind: intro_card
-    item: w.jumle
-  - kind: listen_select
-    prompt:
-      ar: شو يعني هاي الكلمة؟
-      heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
-    options:
-      - מה פירוש המילה הזאת?
-      - איך אומרים את המשפט הזה בערבית?
-      - לא הבנתי את המשפט
-      - מי זאת?
-    answer: 0
-  - kind: tile_build
-    promptHe: איך אומרים את המשפט הזה בערבית?
-    answer:
-      ar: كيف بقولو هاي الجملة بالعربي؟
-      heTranslit: כִּיף בִּאוּלוּ הַאי אִלְג'ֻמְלֶה בִּלְעַרַבִּי?
+- kind: intro_card
+  item: w.kilme
+- kind: intro_card
+  item: w.jumle
+- kind: intro_card
+  item: c.kaman_marra
+- kind: tip_card
+  titleHe: "מַרַּה ומַרַה"
+  bodyHe: "{ar:مرّة} עם שדה ({ar:ّ}) היא {b:פעם}: {ar:كمان مرّة} = עוד פעם. {ar:مرة} בלי שדה היא {b:אישה}, מיחידת המשפחה. כשלא שמעת טוב אומרים {ar:ما فهمت. كمان مرّة}."
+  examples:
+  - ar: كمان مرّة
+    heTranslit: כַּמַאן מַרַּה
+  - ar: ما فهمت. كمان مرّة
+    heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
+- kind: listen_select
+  prompt:
+    ar: شو يعني هاي الكلمة؟
+    heTranslit: שוּ יַעְנִי הַאי אִלְכִּלְמֶה?
+  options:
+  - מה פירוש המילה הזאת?
+  - איך אומרים את המשפט הזה בערבית?
+  - לא הבנתי את המשפט
+  - מי זאת?
+  answer: 0
+- kind: tile_build
+  promptHe: איך אומרים את המשפט הזה בערבית?
+  answer:
+    ar: كيف بقولو هاي الجملة بالعربي؟
+    heTranslit: כִּיף בִּאוּלוּ הַאי אִלְג'ֻמְלֶה בִּלְעַרַבִּי?
+  distractors:
+  - الكلمة
+  - شو
+  - هاد
+  explainHe: "{ar:جملة} נקבה, ולכן {ar:هاي الجملة}."
+- kind: intro_card
+  item: w.ayy
+- kind: intro_card
+  item: c.ishrahli
+- kind: tile_build
+  promptHe: איזו מילה?
+  answer:
+    ar: أيّ كلمة؟
+    heTranslit: אַיּ כִּלְמֶה?
+  distractors:
+  - شو
+  - مين
+  - جملة
+  explainHe: "{ar:أيّ} באה לפני השם, בלי {ar:ال}, ולא משתנה בין זכר לנקבה."
+- kind: tile_build
+  promptHe: סמירה, תסבירי לי את המילה הזאת
+  answer:
+    ar: يا سميرة، اشرحيلي هاي الكلمة
+    heTranslit: יַא סַמִירַה, אִשְרַחִילִי הַאי אִלְכִּלְמֶה
+  distractors:
+  - جملة
+  - مين
+  - هاد
+  explainHe: "לאישה {ar:اشرحيلي}, לגבר {ar:اشرحلي}."
+- kind: say_he_to_ar
+  promptHe: לא הבנתי. עוד פעם
+  target:
+    ar: ما فهمت. كمان مرّة
+    heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
+- kind: fill_gap
+  meaningHe: איזה משפט?
+  sentence:
+    ar: ___ جملة؟
+    heTranslit: ___ ג'ֻמְלֶה?
+  gapIndex: 0
+  options:
+  - أيّ
+  - شو
+  - مين
+  answer: 0
+  explainHe: "\"איזה\" לפני שם הוא {ar:أيّ}. {ar:شو} שואלת \"מה\" ו-{ar:مين} שואלת \"מי\"."
+- kind: say_he_to_ar
+  promptHe: איזו מילה?
+  target:
+    ar: أيّ كلمة؟
+    heTranslit: אַיּ כִּלְמֶה?
+- kind: listen_type
+  audio:
+    ar: ما فهمت الجملة
+    heTranslit: מַא פְהִמְת אִלְג'ֻמְלֶה
+  answers:
+  - ما فهمت الجملة
+  answersTranslit:
+  - מַא פְהִמְת אִלְג'ֻמְלֶה
+  - מא פהמת אלג'ומלה
+- kind: speak
+  target:
+    ar: يا كريم، اشرحلي شو يعني هاي الكلمة
+    heTranslit: יַא כַּרִים, אִשְרַחְלִי שוּ יַעְנִי הַאי אִלְכִּלְמֶה
+  promptHe: "{בקש|בקשי} מכרים: כרים, תסביר לי מה פירוש המילה הזאת"
+- kind: dialogue
+  lines:
+  - speaker: user
+    text:
+      ar: يا سميرة، اشرحيلي هاي الكلمة.
+      heTranslit: יַא סַמִירַה, אִשְרַחִילִי הַאי אִלְכִּלְמֶה.
+    userTask: tile_build
+    hintHe: '{בקש|בקשי} מסמירה שתסביר לך את המילה הזאת'
     distractors:
-      - الكلمة
-      - شو
-      - هاد
-    explainHe: "{ar:جملة} נקבה, ולכן {ar:هاي الجملة}."
-  - kind: intro_card
-    item: c.kaman_marra
-  - kind: tip_card
-    titleHe: "מַרַּה ומַרַה"
-    bodyHe: "{ar:مرّة} עם שדה (ّ) היא {b:פעם}: {ar:كمان مرّة} = עוד פעם. {ar:مرة} בלי שדה היא {b:אישה}, מיחידת המשפחה. כשלא שמעת טוב אומרים {ar:ما فهمت. كمان مرّة}."
-    examples:
-      - ar: كمان مرّة
-        heTranslit: כַּמַאן מַרַּה
-      - ar: ما فهمت. كمان مرّة
-        heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
-  - kind: intro_card
-    item: w.ayy
-  - kind: tile_build
-    promptHe: איזו מילה?
-    answer:
+    - جملة
+    - مين
+    - هاد
+  - speaker: samira
+    text:
       ar: أيّ كلمة؟
       heTranslit: אַיּ כִּלְמֶה?
-    distractors:
-      - شو
-      - مين
-      - جملة
-    explainHe: "{ar:أيّ} באה לפני השם, בלי {ar:ال}, ולא משתנה בין זכר לנקבה."
-  - kind: say_he_to_ar
-    promptHe: לא הבנתי. עוד פעם
-    target:
-      ar: ما فهمت. كمان مرّة
-      heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
-  - kind: intro_card
-    item: c.ishrahli
-  - kind: fill_gap
-    meaningHe: איזה משפט?
-    sentence:
-      ar: ___ جملة؟
-      heTranslit: ___ ג'ֻמְלֶה?
-    gapIndex: 0
-    options:
-      - أيّ
-      - شو
-      - مين
-    answer: 0
-    explainHe: "\"איזה\" לפני שם הוא {ar:أيّ}. {ar:شو} שואלת \"מה\" ו-{ar:مين} שואלת \"מי\"."
-  - kind: tile_build
-    promptHe: סמירה, תסבירי לי את המילה הזאת
-    answer:
-      ar: يا سميرة، اشرحيلي هاي الكلمة
-      heTranslit: יַא סַמִירַה, אִשְרַחִילִי הַאי אִלְכִּלְמֶה
-    distractors:
-      - جملة
-      - مين
-      - هاد
-    explainHe: "לאישה {ar:اشرحيلي}, לגבר {ar:اشرحلي}."
-  - kind: say_he_to_ar
-    promptHe: איזו מילה?
-    target:
-      ar: أيّ كلمة؟
-      heTranslit: אַיּ כִּלְמֶה?
-  - kind: listen_type
-    audio:
-      ar: ما فهمت الجملة
-      heTranslit: מַא פְהִמְת אִלְג'ֻמְלֶה
-    answers:
-      - ما فهمت الجملة
-    answersTranslit:
-      - מַא פְהִמְת אִלְג'ֻמְלֶה
-      - מא פהמת אלג'ומלה
-  - kind: speak
-    target:
-      ar: يا كريم، اشرحلي شو يعني هاي الكلمة
-      heTranslit: יַא כַּרִים, אִשְרַחְלִי שוּ יַעְנִי הַאי אִלְכִּלְמֶה
-    promptHe: "{בקש|בקשי} מכרים: כרים, תסביר לי מה פירוש המילה הזאת"
-  - kind: dialogue
-    lines:
-      - speaker: user
-        text:
-          ar: يا سميرة، اشرحيلي هاي الكلمة.
-          heTranslit: יַא סַמִירַה, אִשְרַחִילִי הַאי אִלְכִּלְמֶה.
-        userTask: tile_build
-        hintHe: '{בקש|בקשי} מסמירה שתסביר לך את המילה הזאת'
-        distractors:
-          - جملة
-          - مين
-          - هاد
-      - speaker: samira
-        text:
-          ar: أيّ كلمة؟
-          heTranslit: אַיּ כִּלְמֶה?
-      - speaker: user
-        text:
-          ar: أهلين. شو يعني؟
-          heTranslit: אַהְלֵין. שוּ יַעְנִי?
-        userTask: speak
-        hintHe: '{אמור|אמרי} את המילה "אהלין" ו{שאל|שאלי} מה פירושה'
-      - speaker: samira
-        text:
-          ar: أهلين يعني مرحبا.
-          heTranslit: אַהְלֵין יַעְנִי מַרְחַבַּא.
-      - speaker: user
-        text:
-          ar: ما فهمت. كمان مرّة، لو سمحتِ.
-          heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתִּי.
-          translitOverride: true
-        userTask: say
-        hintHe: 'לא הבנתי. עוד פעם, בבקשה.'
-        alsoAccept:
-          - ar: ما فهمت. كمان مرّة.
-            heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה.
-          - ar: ما فهمت. كمان مرّة، من فضلِك.
-            heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, מִן פַצְ'לִכּ.
-      - speaker: samira
-        text:
-          ar: أهلين، يعني مرحبا!
-          heTranslit: אַהְלֵין, יַעְנִי מַרְחַבַּא!
+  - speaker: user
+    text:
+      ar: أهلين. شو يعني؟
+      heTranslit: אַהְלֵין. שוּ יַעְנִי?
+    userTask: speak
+    hintHe: '{אמור|אמרי} את המילה "אהלין" ו{שאל|שאלי} מה פירושה'
+  - speaker: samira
+    text:
+      ar: أهلين يعني مرحبا.
+      heTranslit: אַהְלֵין יַעְנִי מַרְחַבַּא.
+  - speaker: user
+    text:
+      ar: ما فهمت. كمان مرّة، لو سمحتِ.
+      heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, לַו סַמַחְתִּי.
+      translitOverride: true
+    userTask: say
+    hintHe: 'לא הבנתי. עוד פעם, בבקשה.'
+    alsoAccept:
+    - ar: ما فهمت. كمان مرّة.
+      heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה.
+    - ar: ما فهمت. كمان مرّة، من فضلِك.
+      heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה, מִן פַצְ'לִכּ.
+  - speaker: samira
+    text:
+      ar: أهلين، يعني مرحبا!
+      heTranslit: אַהְלֵין, יַעְנִי מַרְחַבַּא!

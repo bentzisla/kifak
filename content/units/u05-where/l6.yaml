@@ -31,6 +31,8 @@ exercises:
   item: w.bein
 - kind: intro_card
   item: w.foo
+- kind: intro_card
+  item: w.bosta
 - kind: tip_card
   titleHe: "בין שני מקומות"
   bodyHe: "{ar:بين} בא לפני שני שמות שמחוברים ב-{ar:و}: {ar:بين البنك والمطعم} = בין הבנק למסעדה. {ar:فوق} בלי שם אחריו = למעלה: {ar:الحمّام فوق، مش هون} = השירותים למעלה, לא כאן."
@@ -59,8 +61,12 @@ exercises:
   - هناك
   - بعيد
   - يمين
-- kind: intro_card
-  item: w.bosta
+- kind: listen_type
+  audio:
+    ar: وين البوسطة؟
+    heTranslit: וֵין אִלְבּוֹסְטַה?
+  answers:
+  - وين البوسطة؟
 - kind: intro_card
   item: w.maktabe
 - kind: intro_card
@@ -150,9 +156,3 @@ exercises:
   - ar: فوق البنك
     heTranslit: פוֹא אִלְבַּנְכּ
   promptHe: כרים שואל איפה הספרייה. {ענה|עני} שהיא מעל הבנק.
-- kind: listen_type
-  audio:
-    ar: وين البوسطة؟
-    heTranslit: וֵין אִלְבּוֹסְטַה?
-  answers:
-  - وين البوسطة؟

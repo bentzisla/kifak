@@ -1,7 +1,7 @@
 items:
 - id: w.raas
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: راس
     heTranslit: רַאס
@@ -19,7 +19,7 @@ items:
   reviewStatus: draft
 - id: w.batn
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: بطن
     heTranslit: בַּטֶן
@@ -33,7 +33,7 @@ items:
   reviewStatus: draft
 - id: w.iid
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: إيد
     heTranslit: אִיד
@@ -42,7 +42,7 @@ items:
   pos: noun
   msaContrast:
     ar: يد
-    note: נשמעת כמו ספר; אומרים إيد
+    note: נשמעת כמו ספר; אומרים {ar:إيد}
   audio: []
   introducedIn: u16.l1
   tags:
@@ -50,7 +50,7 @@ items:
   reviewStatus: draft
 - id: w.3een
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: عين
     heTranslit: עֵין
@@ -64,7 +64,7 @@ items:
   reviewStatus: draft
 - id: w.sinn
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: سنّ
     heTranslit: סִנּ
@@ -78,7 +78,7 @@ items:
   reviewStatus: draft
 - id: w.ijr
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: إجر
     heTranslit: אִגְ'ר
@@ -102,7 +102,7 @@ items:
   reviewStatus: draft
 - id: w.dahr
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: ضهر
     heTranslit: צַ'הַר
@@ -137,7 +137,7 @@ items:
   reviewStatus: draft
 - id: w.udn
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: دان
     heTranslit: דַאן
@@ -146,7 +146,7 @@ items:
   pos: noun
   msaContrast:
     ar: أذن
-    note: צורה מילונית; התשובה הנדרשת دان
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:دان}"
   hearAlso:
   - ar: أذن
     heTranslit: אֻדְ'ן
@@ -177,7 +177,7 @@ items:
   pos: phrase
   msaContrast:
     ar: ما بك
-    note: ماذا בבלוק-ליסט; אומרים شو مالك
+    note: "כך מדברים בחדשות ובספרים; בדיבור שואלים {ar:شو مالك}"
   hearAlso:
   - ar: شو فيك؟
     heTranslit: שוּ פִיכּ?
@@ -227,7 +227,7 @@ items:
   reviewStatus: draft
 - id: f.booja3ni_X
   kind: frame
-  importance: 2
+  importance: 3
   text:
     ar: بوجعني ___ / بتوجعني ___
     heTranslit: בּוֹגַ'עְנִי ___ / בְּתוּגַ'עְנִי ___
@@ -284,7 +284,7 @@ items:
   reviewStatus: draft
 - id: w.mabsoot
   kind: word
-  importance: 2
+  importance: 1
   text:
     ar: مبسوط / مبسوطة
     heTranslit: מַבְּסוּט / מַבְּסוּטַה
@@ -301,7 +301,7 @@ items:
   pos: adj
   msaContrast:
     ar: سعيد
-    note: שמח של ספר; אומרים مبسوط
+    note: שמח של ספר; אומרים {ar:مبسوط}
   audio: []
   introducedIn: u16.l3
   tags:
@@ -309,7 +309,7 @@ items:
   reviewStatus: draft
 - id: w.za3laan
   kind: word
-  importance: 4
+  importance: 3
   text:
     ar: زعلان / زعلانة
     heTranslit: זַעְלַאן / זַעְלַאנֶה
@@ -325,7 +325,7 @@ items:
   pos: adj
   msaContrast:
     ar: حزين
-    note: עצוב של ספר; زعلان רחב יותר
+    note: עצוב של ספר; {ar:زعلان} רחב יותר
   audio: []
   introducedIn: u16.l3
   tags:
@@ -333,7 +333,7 @@ items:
   reviewStatus: draft
 - id: w.mareed
   kind: word
-  importance: 4
+  importance: 1
   text:
     ar: مريض / مريضة
     heTranslit: מַרִיץ' / מַרִיצַ'ה
@@ -361,7 +361,7 @@ items:
   reviewStatus: draft
 - id: w.khaayef
   kind: word
-  importance: 4
+  importance: 5
   text:
     ar: خايف / خايفة
     heTranslit: ח'ַאיֵף / ח'ַאיְפֶה
@@ -382,7 +382,7 @@ items:
   reviewStatus: draft
 - id: f.ana_mood_X
   kind: frame
-  importance: 1
+  importance: 3
   text:
     ar: أنا ___
     heTranslit: אַנַא ___
@@ -396,7 +396,7 @@ items:
   reviewStatus: draft
 - id: c.salamtak
   kind: chunk
-  importance: 3
+  importance: 2
   text:
     ar: سلامتك / سلامتكِ
     heTranslit: סַלַאמִתַכּ / סַלַאמִתִכּ
@@ -418,7 +418,7 @@ items:
   reviewStatus: draft
 - id: w.sukhune
   kind: word
-  importance: 2
+  importance: 3
   text:
     ar: سخونة
     heTranslit: סֻח'וּנֶה
@@ -430,7 +430,7 @@ items:
   pos: noun
   msaContrast:
     ar: حمّى
-    note: חום בטקסט רפואי; אומרים سخونة
+    note: חום בטקסט רפואי; אומרים {ar:سخونة}
   hearAlso:
   - ar: سخنة
     heTranslit: סֻחְ'נֶה
@@ -445,7 +445,7 @@ items:
   reviewStatus: draft
 - id: c.endi_sukhune
   kind: chunk
-  importance: 2
+  importance: 1
   text:
     ar: عندي سخونة
     heTranslit: עִנְדִי סֻח'וּנֶה
@@ -503,7 +503,7 @@ items:
   reviewStatus: draft
 - id: g.feel_agree
   kind: grammar
-  importance: 5
+  importance: 3
   text:
     ar: راسي بوجعني · إيدي بتوجعني · أنا تعبان/تعبانة · أنا مبسوط/مبسوطة · أنا زعلان/زعلانة · أنا مريض/مريضة · أنا خايف/خايفة
     heTranslit: רַאסִי בּוֹגַ'עְנִי · אִידִי בְּתוּגַ'עְנִי · אַנַא תַּעְבַּאן/תַּעְבַּאנֶה · אַנַא מַבְּסוּט/מַבְּסוּטַה · אַנַא זַעְלַאן/זַעְלַאנֶה · אַנַא מַרִיץ'/מַרִיצַ'ה · אַנַא ח'ַאיֵף/ח'ַאיְפֶה
@@ -540,7 +540,7 @@ items:
   pos: phrase
   msaContrast:
     ar: لست
-    note: ليس בבלוק-ליסט; אומרים مش
+    note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:مش}"
   audio: []
   introducedIn: u16.l4
   tags:
@@ -548,7 +548,7 @@ items:
   reviewStatus: draft
 - id: w.tumm
   kind: word
-  importance: 5
+  importance: 3
   text:
     ar: تمّ
     heTranslit: תֻמּ
@@ -557,7 +557,7 @@ items:
   pos: noun
   msaContrast:
     ar: فم
-    note: פה בטקסט כתוב; אומרים تمّ
+    note: פה בטקסט כתוב; אומרים {ar:تمّ}
   hearAlso:
   - ar: فم
     heTranslit: פַם
@@ -569,7 +569,7 @@ items:
   reviewStatus: draft
 - id: c.ruh_doktor
   kind: chunk
-  importance: 4
+  importance: 3
   text:
     ar: روح عند الدكتور / روحي عند الدكتور
     heTranslit: רוּח עִנְד אִדֹּכְּתוֹר / רוּחִי עִנְד אִדֹּכְּתוֹר
@@ -585,7 +585,7 @@ items:
   pos: phrase
   msaContrast:
     ar: اذهب إلى الطبيب
-    note: ذهب ו-إلى מספר הלימוד; אומרים روح عند الدكتور
+    note: "{ar:ذهب} ו-{ar:إلى} מספר הלימוד; אומרים {ar:روح عند الدكتور}"
   audio: []
   introducedIn: u16.l5
   tags:
@@ -602,7 +602,7 @@ items:
   pos: phrase
   msaContrast:
     ar: أريد أن أرى الطبيب
-    note: أريد בבלוק-ליסט; אחרי بدّي ולא העבר شاف
+    note: "כך מדברים בחדשות ובספרים; בדיבור {ar:بدّي أشوف}: אחרי {ar:بدّي} הפועל בלי {ar:ب}"
   audio: []
   introducedIn: u16.l5
   tags:
@@ -610,7 +610,7 @@ items:
   reviewStatus: draft
 - id: c.biddi_artah
   kind: chunk
-  importance: 2
+  importance: 3
   text:
     ar: بدّي أرتاح
     heTranslit: בִּדִּי אַרְתַּאח

@@ -25,14 +25,6 @@ exercises:
   item: w.hadi
 - kind: intro_card
   item: w.tayyeb
-- kind: intro_card
-  item: w.kaslaan
-- kind: intro_card
-  item: w.shatreen
-- kind: intro_card
-  item: w.kbaar
-- kind: intro_card
-  item: g.adjective
 - kind: grammar_tip
 - kind: tip_card
   titleHe: ⚠ {ar:شاطر} היא חרוץ, לא שוטר
@@ -46,6 +38,44 @@ exercises:
     heTranslit: כַּרִים טַיֵּבּ וְהַאדִי
   - ar: سميرة شاطرة
     heTranslit: סַמִירַה שַאטְרֶה
+- kind: intro_card
+  item: w.kaslaan
+- kind: intro_card
+  item: w.shatreen
+- kind: intro_card
+  item: w.kbaar
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: אני לא {עצלן|עצלנית}."
+  target:
+    ar: أنا مش كسلان. / أنا مش كسلانة.
+    heTranslit: אַנַא מִש כַּסְלַאן. / אַנַא מִש כַּסְלַאנֶה.
+    byGender:
+      m:
+        ar: أنا مش كسلان.
+        heTranslit: אַנַא מִש כַּסְלַאן.
+      f:
+        ar: أنا مش كسلانة.
+        heTranslit: אַנַא מִש כַּסְלַאנֶה.
+- kind: tile_build
+  promptHe: הילדים חרוצים
+  answer:
+    ar: الولاد شاطرين.
+    heTranslit: אִלְוְלַאד שַאטְרִין.
+  distractors:
+  - كسلان
+  - هادي
+- kind: listen_select
+  prompt:
+    ar: هنّي كبار، وهو زغير.
+    heTranslit: הֻנִּי כְּבַּאר, וְהֻוֶּה זְע'ִיר.
+  options:
+  - הם גדולים, והוא קטן
+  - הם קטנים, והוא גדול
+  - היא גדולה, והוא קטן
+  - אני גדול, והם קטנים
+  answer: 0
+- kind: intro_card
+  item: g.adjective
 - kind: tile_build
   promptHe: כרים חרוץ
   answer:
@@ -62,42 +92,12 @@ exercises:
   distractors:
   - كسلانة
   - هادية
-- kind: tile_build
-  promptHe: הילדים חרוצים
-  answer:
-    ar: الولاد شاطرين.
-    heTranslit: אִלְוְלַאד שַאטְרִין.
-  distractors:
-  - كسلان
-  - هادي
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: אני לא {עצלן|עצלנית}."
-  target:
-    ar: أنا مش كسلان. / أنا مش كسلانة.
-    heTranslit: אַנַא מִש כַּסְלַאן. / אַנַא מִש כַּסְלַאנֶה.
-    byGender:
-      m:
-        ar: أنا مش كسلان.
-        heTranslit: אַנַא מִש כַּסְלַאן.
-      f:
-        ar: أنا مش كسلانة.
-        heTranslit: אַנַא מִש כַּסְלַאנֶה.
 - kind: type_translit
   prompt:
     ar: شاطرين
     heTranslit: שַאטְרִין
   answers:
   - שאטרין
-- kind: listen_select
-  prompt:
-    ar: هنّي كبار، وهو زغير.
-    heTranslit: הֻנִּי כְּבַּאר, וְהֻוֶּה זְע'ִיר.
-  options:
-  - הם גדולים, והוא קטן
-  - הם קטנים, והוא גדול
-  - היא גדולה, והוא קטן
-  - אני גדול, והם קטנים
-  answer: 0
 - kind: translate_select
   promptHe: אחותי עצלנית, אבל היא טובת לב
   options:
@@ -106,9 +106,9 @@ exercises:
   - ar: كريم طيّب وهادي.
     heTranslit: כַּרִים טַיֵּבּ וְהַאדִי.
   - ar: أختي كسلانة، بس هي طيّبة.
-    heTranslit: אֻח'ְתִי כַּסְלַאנֶה, בַּס הִיֶּה טַיְּבֶה.
+    heTranslit: אֻח'ְתִי כַּסְלַאנֶה, בַּס הִיֶּה טַיְּבֶּה.
   - ar: جودي طيّبة وشاطرة، بس مش هادية.
-    heTranslit: ג'וּדִי טַיְּבֶה וְשַאטְרֶה, בַּס מִש הַאדְיֶה.
+    heTranslit: ג'וּדִי טַיְּבֶּה וְשַאטְרֶה, בַּס מִש הַאדְיֶה.
   answer: 2
 - kind: what_would_you_say
   situationHe: מספרים על ג'ודי, שהיא חרוצה.

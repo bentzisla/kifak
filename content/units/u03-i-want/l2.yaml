@@ -26,35 +26,33 @@ exercises:
   item: c.shu_biddak
 - kind: intro_card
   item: w.sukkar
-- kind: intro_card
-  item: w.haleeb
-- kind: intro_card
-  item: w.shway
-- kind: intro_card
-  item: w.shi
-- kind: intro_card
-  item: w.bas
 - kind: tip_card
-  titleHe: 'לגבר بدّك, לאישה بدِّك'
-  bodyHe: 'כשפונים למישהו, הסיומת היא ـك, והתנועה שלפניה מגלה למי מדברים: לגבר بدَّك (בִּדַּכּ, עם "אַ"), לאישה بدِّك (בִּדִּכּ, עם "אִ"). בכתיב הרגיל שתיהן נראות אותו דבר. שאלה אפשר לשאול בלי מילת שאלה בכלל — רק בטון עולה (בספרים אומרים هل تريد).'
+  titleHe: 'לגבר {ar:بدّك}, לאישה {ar:بدِّك}'
+  bodyHe: 'כשפונים למישהו, הסיומת היא {ar:ـك}, והתנועה שלפניה מגלה למי מדברים: לגבר {ar:بدَّك} (בִּדַּכּ, עם "אַ"), לאישה {ar:بدِّك} (בִּדִּכּ, עם "אִ"). בכתיב הרגיל שתיהן נראות אותו דבר. שאלה אפשר לשאול בלי מילת שאלה בכלל — רק בטון עולה (בספרים אומרים {ar:هل تريد}).'
   examples:
   - ar: بدّك قهوة؟
     heTranslit: בִּדַּכּ אַהְוֶה?
   - ar: بدِّك قهوة؟
     heTranslit: בִּדִּכּ אַהְוֶה?
 - kind: tile_build
-  promptHe: רוצה סוכר, כרים?
-  explainHe: 'כרים הוא גבר, לכן بدّك עם "אַ" (בִּדַּכּ). את השם מוסיפים בסוף עם يا.'
+  promptHe: מה את רוצה, סמירה?
+  explainHe: 'סמירה היא אישה, לכן {ar:بدِّك} עם "אִ" (בִּדִּכּ). שוּ ({ar:شو}) פותחת את השאלה במקום "מה".'
   answer:
-    ar: بدّك سكّر يا كريم؟
-    heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
+    ar: شو بدِّك يا سميرة؟
+    heTranslit: שוּ בִּדִּכּ יַא סַמִירַה?
   alsoAccept:
-  - ar: يا كريم، بدّك سكّر؟
-    heTranslit: יַא כַּרִים, בִּדַּכּ סֻכַּר?
+  - ar: يا سميرة، شو بدِّك؟
+    heTranslit: יַא סַמִירַה, שוּ בִּדִּכּ?
   distractors:
-  - شوي
-  - حليب
-  - بس
+  - قهوة
+  - بدّي
+  - أنا
+- kind: intro_card
+  item: w.haleeb
+- kind: intro_card
+  item: w.shway
+- kind: intro_card
+  item: w.shi
 - kind: listen_select
   prompt: w.haleeb
   options:
@@ -64,8 +62,8 @@ exercises:
   - קצת
   answer: 0
 - kind: what_would_you_say
-  situationHe: 'אבו סמיר שואל "شو بدّك؟" ו{אתה|את} רוצה קפה עם קצת סוכר.'
-  explainHe: 'ו- נדבקת למילה הבאה: وشوي = ו + קצת. אין צורך לחזור על بدّي.'
+  situationHe: 'אבו סמיר שואל "{ar:شو بدّك؟}" ו{אתה|את} רוצה קפה עם קצת סוכר.'
+  explainHe: 'ו- נדבקת למילה הבאה: {ar:وشوي} = ו + קצת. אין צורך לחזור על {ar:بدّي}.'
   options:
   - ar: شو بدّك يا أبو سمير؟
     heTranslit: שוּ בִּדַּכּ יַא אַבּוּ סַמִיר?
@@ -78,24 +76,13 @@ exercises:
     arVocalized: الحَمْد لِله
     heTranslit: אִלְחַמְדִלְלַה
   answer: 1
-- kind: say_he_to_ar
-  promptHe: בוקר טוב
+- kind: speak
   target:
-    ar: صباح الخير
-    heTranslit: צַבַּאח אִלְח'ֵיר
-- kind: tile_build
-  promptHe: מה את רוצה, סמירה?
-  explainHe: 'סמירה היא אישה, לכן بدِّك עם "אִ" (בִּדִּכּ). שוּ (شو) פותחת את השאלה במקום "מה".'
-  answer:
-    ar: شو بدِّك يا سميرة؟
-    heTranslit: שוּ בִּדִּכּ יַא סַמִירַה?
-  alsoAccept:
-  - ar: يا سميرة، شو بدِّك؟
-    heTranslit: יַא סַמִירַה, שוּ בִּדִּכּ?
-  distractors:
-  - قهوة
-  - بدّي
-  - أنا
+    ar: بدِّك شي؟
+    heTranslit: בִּדִּכּ שִי?
+  promptHe: '{שאל|שאלי} את סמירה: את רוצה משהו?'
+- kind: intro_card
+  item: w.bas
 - kind: tile_build
   promptHe: אני רוצה רק קפה
   explainHe: '{ar:بس} פירושה "רק / זה הכול": {ar:بدّي قهوة بس} וגם {ar:بدّي بس قهوة}.'
@@ -106,6 +93,24 @@ exercises:
   - شاي
   - سكّر
   - شوي
+- kind: tile_build
+  promptHe: רוצה סוכר, כרים?
+  explainHe: 'כרים הוא גבר, לכן {ar:بدّك} עם "אַ" (בִּדַּכּ). את השם מוסיפים בסוף עם {ar:يا}.'
+  answer:
+    ar: بدّك سكّر يا كريم؟
+    heTranslit: בִּדַּכּ סֻכַּר יַא כַּרִים?
+  alsoAccept:
+  - ar: يا كريم، بدّك سكّر؟
+    heTranslit: יַא כַּרִים, בִּדַּכּ סֻכַּר?
+  distractors:
+  - شوي
+  - حليب
+  - بس
+- kind: say_he_to_ar
+  promptHe: בוקר טוב
+  target:
+    ar: صباح الخير
+    heTranslit: צַבַּאח אִלְח'ֵיר
 - kind: say_he_to_ar
   promptHe: אני רוצה מים
   target:
@@ -116,8 +121,3 @@ exercises:
     ar: شو بدّك؟
     heTranslit: שוּ בִּדַּכּ?
   promptHe: '{שאל|שאלי} את כרים: מה אתה רוצה?'
-- kind: speak
-  target:
-    ar: بدِّك شي؟
-    heTranslit: בִּדִּכּ שִי?
-  promptHe: '{שאל|שאלי} את סמירה: את רוצה משהו?'

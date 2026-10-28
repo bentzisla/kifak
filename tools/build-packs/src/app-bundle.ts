@@ -68,13 +68,17 @@ export interface AppClipsInput {
 
 /**
  * Keys of the mp3s the app bundles, sorted.
- *  - `full`: every mp3 present, the manifest is not consulted (what the app always did).
+ *  - `full`: every mp3 present that the manifest lists. An mp3 with no manifest row is an orphan (its line was re-keyed by a
+ *    content fix) that nothing can play: it stays out (audit AUD-03, 4.4 MB on 2026-10-25).
  *  - `section1`: the mp3s present whose manifest row has a source in Section 0 or 1: a lesson, checkpoint or tip of
  *    one of its units, or a lexicon item one of its units introduces (`unitOfSource`, the rule the audio packs use).
  *    A clip shared with a later unit stays, since the earlier unit needs it; one only later units need goes.
  */
 export function appClipKeys({ bundle, ttsRows, scope, present }: AppClipsInput): string[] {
-  if (scope === "full") return [...present].sort();
+  if (scope === "full") {
+    const listed = new Set(ttsRows.map((r) => r.key));
+    return present.filter((key) => listed.has(key)).sort();
+  }
   const bundled = section1UnitIds(bundle.course);
   const wanted = new Set<string>();
   for (const row of ttsRows) {

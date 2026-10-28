@@ -39,12 +39,6 @@ exercises:
   item: w.khudra
 - kind: intro_card
   item: w.fawake
-- kind: intro_card
-  item: w.burtaan
-- kind: intro_card
-  item: w.tult
-- kind: intro_card
-  item: c.btbee3
 - kind: tip_card
   titleHe: ירקות ופירות, בלי ספירה
   bodyHe: |-
@@ -54,6 +48,29 @@ exercises:
   examples:
   - ar: بدّي خضرة وفواكه
     heTranslit: בִּדִּי ח'ֻצְ'רַה וּפַוַאכֶּה
+- kind: tile_build
+  promptHe: יש סופרמרקט קרוב לכאן?
+  answer:
+    ar: في سوبرماركت قريب من هون؟
+    heTranslit: פִי סוּבֶּרְמַארְכֶּת אַרִיבּ מִן הוֹן?
+  distractors:
+  - بعيد
+  - خضرة
+  - فواكه
+- kind: listen_type
+  audio:
+    ar: الخضرة في السوق أرخص
+    heTranslit: אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
+  answers:
+  - الخضرة في السوق أرخص
+  answersTranslit:
+  - אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
+- kind: intro_card
+  item: w.burtaan
+- kind: intro_card
+  item: w.tult
+- kind: intro_card
+  item: c.btbee3
 - kind: match_pairs
   pairs:
   - ar:
@@ -84,15 +101,6 @@ exercises:
   - תפוזים
   - לימון
   answer: 2
-- kind: tile_build
-  promptHe: יש סופרמרקט קרוב לכאן?
-  answer:
-    ar: في سوبرماركت قريب من هون؟
-    heTranslit: פִי סוּבֶּרְמַארְכֶּת אַרִיבּ מִן הוֹן?
-  distractors:
-  - بعيد
-  - خضرة
-  - فواكه
 - kind: tile_build
   promptHe: "{תן|תני} לי שליש קילו גבינה"
   answer:
@@ -158,14 +166,6 @@ exercises:
   target:
     ar: بدّي خضرة وفواكه
     heTranslit: בִּדִּי ח'ֻצְ'רַה וּפַוַאכֶּה
-- kind: listen_type
-  audio:
-    ar: الخضرة في السوق أرخص
-    heTranslit: אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
-  answers:
-  - الخضرة في السوق أرخص
-  answersTranslit:
-  - אִלְח'ֻצְ'רַה פִי אִסּוּא אַרְחַ'צ
 - kind: say_he_to_ar
   promptHe: "אתה מוכר תפוזים? (לאבו סמיר)"
   target:

@@ -14,7 +14,7 @@ items:
   he:
   - יישר כוח (למי שעובד)
   - כל הכבוד על העבודה
-  importance: 1
+  importance: 2
   pos: phrase
   hearAlso:
   - ar: الله يعطيك العافية
@@ -39,7 +39,7 @@ items:
         heTranslit: אַלְלַה יְעַאפִיכִּ
   he:
   - תודה (תשובה ל"יישר כוח")
-  importance: 1
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u25.l1
@@ -53,7 +53,7 @@ items:
     heTranslit: זַמִיל / זַמִילֶה
   he:
   - עמית לעבודה / עמיתה
-  importance: 3
+  importance: 5
   pos: noun
   audio: []
   introducedIn: u25.l1
@@ -67,7 +67,7 @@ items:
     heTranslit: מֻדִיר / מֻדִירַה
   he:
   - מנהל / מנהלת
-  importance: 3
+  importance: 5
   pos: noun
   audio: []
   introducedIn: u25.l1
@@ -82,7 +82,7 @@ items:
   he:
   - שעות העבודה
   - משמרת
-  importance: 3
+  importance: 5
   pos: noun
   audio: []
   introducedIn: u25.l1
@@ -114,7 +114,7 @@ items:
   pos: phrase
   msaContrast:
     ar: حظّ سعيد
-    note: תרגום מילולי של "בהצלחה"; אומרים بالتوفيق
+    note: תרגום מילולי של "בהצלחה"; אומרים {ar:بالتوفيق}
   audio: []
   introducedIn: u25.l1
   tags:
@@ -127,7 +127,7 @@ items:
     heTranslit: צַחַּה
   he:
   - לבריאות! (למי ששתה או אכל)
-  importance: 2
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: صحّة وعافية
@@ -216,7 +216,7 @@ items:
     heTranslit: סֻפְרַה דַאיְמֶה
   he:
   - "תודה על הארוחה (מילולית: שהשולחן תמיד יהיה ערוך)"
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u25.l2
@@ -231,7 +231,7 @@ items:
   he:
   - אין בעד מה
   - ברור!
-  importance: 2
+  importance: 3
   pos: particle
   audio: []
   introducedIn: u25.l2
@@ -252,7 +252,7 @@ items:
         heTranslit: תִכְרַמִי
   he:
   - בשמחה (כשמבקשים ממך משהו)
-  importance: 2
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u25.l2
@@ -267,7 +267,7 @@ items:
   he:
   - טוב שחזרת בשלום
   - ברוך שובך
-  importance: 1
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u25.l3
@@ -281,7 +281,7 @@ items:
     heTranslit: אִגַ'אזֶה
   he:
   - חופשה
-  importance: 2
+  importance: 3
   pos: noun
   audio: []
   introducedIn: u25.l3
@@ -344,7 +344,7 @@ items:
         heTranslit: אַלְלַה יִשְׁפִיכִּ
   he:
   - "רפואה שלמה (מילולית: שאלוהים ירפא אותך)"
-  importance: 3
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u25.l3
@@ -358,7 +358,7 @@ items:
     heTranslit: אַלְלַה ___
   he:
   - שאלוהים ___ אותך (תשובה קבועה)
-  importance: 2
+  importance: 3
   audio: []
   introducedIn: u25.l3
   tags:
@@ -371,7 +371,7 @@ items:
     heTranslit: יַעְטִיכּ אִלְעַאפְיֶה, אַלְלַה יְעַאפִיכּ · צַחַּה, עַלַא אַלְבַּכּ · נַעִימַן, אַלְלַה יִנְעִם עַלֵיכּ · אִלְחַמְדִלְלַה עַלַא אִסַּלַאמֶה, אַלְלַה יְסַלְמַכּ
   he:
   - ברכה ותשובה קבועה
-  importance: 4
+  importance: 3
   heExamples:
   - יישר כוח! – תודה
   - לבריאות! – תודה, גם לך
@@ -390,7 +390,7 @@ items:
     translitOverride: true
   he:
   - שיהיה לך נעים (אחרי מקלחת או תספורת)
-  importance: 3
+  importance: 2
   pos: phrase
   audio: []
   introducedIn: u25.l4
@@ -425,7 +425,7 @@ items:
     heTranslit: תְחַמַּמְת
   he:
   - התקלחתי
-  importance: 3
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u25.l4
@@ -439,7 +439,7 @@ items:
     heTranslit: אַצֵּית שַעְרִי
   he:
   - הסתפרתי
-  importance: 3
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u25.l4
@@ -460,11 +460,11 @@ items:
         heTranslit: תִצְבְּחִי עַלַא ח'ֵיר
   he:
   - לילה טוב
-  importance: 1
+  importance: 2
   pos: phrase
   msaContrast:
     ar: ليلة سعيدة
-    note: תרגום של "לילה טוב"; אומרים تصبح على خير
+    note: תרגום של "לילה טוב"; אומרים {ar:تصبح على خير}
   audio: []
   introducedIn: u25.l4
   tags:
@@ -484,7 +484,7 @@ items:
         heTranslit: וּאִנְתִ מִן אַהְלוֹ
   he:
   - גם לך (תשובה ל"לילה טוב")
-  importance: 2
+  importance: 3
   pos: phrase
   hearAlso:
   - ar: تلاقي الخير
@@ -509,7 +509,7 @@ items:
         heTranslit: כִּיף צַחְתִכּ?
   he:
   - איך הבריאות שלך?
-  importance: 2
+  importance: 4
   pos: phrase
   audio: []
   introducedIn: u25.l5
@@ -531,7 +531,7 @@ items:
   he:
   - 'בבקשה, בחום (מילולית: שאלוהים ישמור אותך)'
   - תודה רבה (בחום)
-  importance: 2
+  importance: 1
   pos: phrase
   audio: []
   introducedIn: u25.l5
@@ -545,7 +545,7 @@ items:
     heTranslit: מִן עְיוּנִי
   he:
   - בשמחה (כשמבקשים ממך משהו)
-  importance: 2
+  importance: 3
   pos: phrase
   audio: []
   introducedIn: u25.l5

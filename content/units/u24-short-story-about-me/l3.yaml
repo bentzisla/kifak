@@ -25,12 +25,6 @@ exercises:
   item: f.lamma_X
 - kind: intro_card
   item: c.lamma_jiit
-- kind: intro_card
-  item: c.lamma_ruht
-- kind: intro_card
-  item: c.lamma_shuft
-- kind: intro_card
-  item: w.bil3aks
 - kind: tip_card
   titleHe: כש- ולא "למה"
   bodyHe: |-
@@ -40,11 +34,6 @@ exercises:
   examples:
   - ar: لمّا جيت، نمت.
     heTranslit: לַמַּא גִ'ית, נִמְת.
-- kind: say_he_to_ar
-  promptHe: לפני שאלך, אני רוצה לאכול
-  target:
-    ar: قبل ما أروح، بدّي آكل.
-    heTranslit: אַבְּל מַא אַרוּח, בִּדִּי אַאכוֹל.
 - kind: tile_build
   promptHe: כשהגעתי הביתה, ישנתי
   answer:
@@ -57,6 +46,39 @@ exercises:
   - بعد
   - رح
   - مبارح
+- kind: intro_card
+  item: c.lamma_ruht
+- kind: intro_card
+  item: c.lamma_shuft
+- kind: intro_card
+  item: w.bil3aks
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: لمّا جيت
+      heTranslit: לַמַּא גִ'ית
+    he: כשבאתי
+  - ar:
+      ar: لمّا رحت
+      heTranslit: לַמַּא רֻחְת
+    he: כשהלכתי
+  - ar:
+      ar: لمّا شفت
+      heTranslit: לַמַּא שֻפְת
+    he: כשראיתי
+  - ar:
+      ar: بالعكس
+      heTranslit: בִּלְעַכְּס
+    he: להפך
+  - ar:
+      ar: بس
+      heTranslit: בַּס
+    he: אבל
+- kind: say_he_to_ar
+  promptHe: לפני שאלך, אני רוצה לאכול
+  target:
+    ar: قبل ما أروح، بدّي آكل.
+    heTranslit: אַבְּל מַא אַרוּח, בִּדִּי אַאכוֹל.
 - kind: tile_build
   promptHe: כשראיתי את אחי, הלכנו לים
   answer:
@@ -81,28 +103,6 @@ exercises:
   answer: 2
   meaningHe: כשהגעתי הביתה, ישנתי.
   explainHe: כשמספרים מה קרה כשהגעתי, אומרים {ar:لمّا} ואחריה פועל בעבר.
-- kind: match_pairs
-  pairs:
-  - ar:
-      ar: لمّا جيت
-      heTranslit: לַמַּא גִ'ית
-    he: כשבאתי
-  - ar:
-      ar: لمّا رحت
-      heTranslit: לַמַּא רֻחְת
-    he: כשהלכתי
-  - ar:
-      ar: لمّا شفت
-      heTranslit: לַמַּא שֻפְת
-    he: כשראיתי
-  - ar:
-      ar: بالعكس
-      heTranslit: בִּלְעַכְּס
-    he: להפך
-  - ar:
-      ar: بس
-      heTranslit: בַּס
-    he: אבל
 - kind: type_ar
   promptHe: כשבאתי, ישנתי
   answers:

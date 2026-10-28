@@ -4,6 +4,7 @@ import { Platform, Pressable, View } from 'react-native';
 
 import { heG, type ChallengeMode } from '@app/core';
 import { appVersion, changelog, contentDownloadsEnabled, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
+import { voiceStore } from '@/data/voice';
 import { AppText, Button, Card, Icon, ListRow, Screen, useTheme } from '@/ui';
 
 import { useAccountStore } from '@/features/account';
@@ -32,6 +33,53 @@ import { ResetProgress } from './ResetProgress';
  * here moved from the bottom of Profile unchanged: every setting, the report row, storage, About with the version (and
  * its easter egg), What's new and the progress reset. Grouped in cards; the testIDs are the same as before.
  */
+
+/**
+ * "Delete my recordings" (audit SEC-01: the microphone permission text says the recordings stay on this device and can be
+ * deleted here). Two taps: the row, then the confirmation. The progress stays; only where recordings can be kept.
+ */
+function DeleteRecordingsRow() {
+  const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!voiceStore.available()) return null;
+  return (
+    <>
+      <Divider />
+      <View style={{ gap: 8, paddingVertical: 8 }}>
+        <AppText variant="heSmall" color="textSecondary">
+          הקלטות מהתרגילים נשמרות רק במכשיר הזה, ולא נשלחות לשום מקום.
+        </AppText>
+        {confirming ? (
+          <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+            <Button
+              testID="settings-recordings-delete-confirm"
+              title="למחוק את כל ההקלטות"
+              size="sm"
+              variant="danger"
+              loading={busy}
+              onPress={() => {
+                setBusy(true);
+                void voiceStore
+                  .removeAll()
+                  .then(() => showToast('ההקלטות נמחקו', 'success'))
+                  .catch(() => showToast('לא הצלחנו למחוק את ההקלטות'))
+                  .finally(() => {
+                    setBusy(false);
+                    setConfirming(false);
+                  });
+              }}
+            />
+            <Button title="ביטול" size="sm" variant="ghost" disabled={busy} onPress={() => setConfirming(false)} />
+          </View>
+        ) : (
+          <View style={{ alignItems: 'flex-start' }}>
+            <Button testID="settings-recordings-delete" title="מחיקת ההקלטות שלי" size="sm" variant="secondary" onPress={() => setConfirming(true)} />
+          </View>
+        )}
+      </View>
+    </>
+  );
+}
 
 function ChangelogEntry({ version, date, items }: { version: string; date: string; items: string[] }) {
   const [open, toggle] = useSessionOpen(`whats-new-${version}`, true);
@@ -230,7 +278,7 @@ export function SettingsScreen() {
             <SwitchRow
               testID="settings-speech-check"
               title="בדיקת דיבור אוטומטית"
-              note="בזיהוי הדיבור של הטלפון. אם הוא לא עובד, אפשר לבדוק לבד."
+              note="בזיהוי הדיבור של הטלפון. אם הוא לא עובד, אפשר לבדוק לבד. כשאין בטלפון זיהוי ערבית מובנה, הדיבור נשלח לזיהוי בשירות של Google (באתר: בשירות הדיבור של הדפדפן)."
               value={prefs.speechCheck}
               onChange={(v) => void updatePrefs({ speechCheck: v })}
             />
@@ -253,6 +301,7 @@ export function SettingsScreen() {
                 }
               />
             )}
+            <DeleteRecordingsRow />
           </Card>
 
           <SectionTitle>תצוגה ותזכורת</SectionTitle>

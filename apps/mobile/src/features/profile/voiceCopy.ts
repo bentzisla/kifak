@@ -3,7 +3,7 @@
 export const VOICE_TITLE = 'הקול שלך';
 export const VOICE_INTRO = 'בתרגיל הדיבור האחרון של כל יחידה נשמרות ההקלטה הראשונה שלך והאחרונה. כך שומעים איך הערבית שלך משתפרת.';
 /** The privacy sentence (also in docs/screens/profile.md). */
-export const VOICE_PRIVACY = 'ההקלטות נשמרות רק במכשיר הזה: הן לא נשלחות לשום מקום, ונמחקות באיפוס ההתקדמות.';
+export const VOICE_PRIVACY = 'ההקלטות נשמרות רק במכשיר הזה: הן לא נשלחות לשום מקום. אפשר למחוק אותן בהגדרות, והן נמחקות גם באיפוס ההתקדמות.';
 export const EARLY_VS_NOW = 'פעם ועכשיו';
 export const PLAY_UNIT = 'השמעה';
 export const STOP = 'עצירה';

@@ -24,14 +24,6 @@ exercises:
   item: f.mamnoo3_X
 - kind: intro_card
   item: c.mamnoo3_tdakhkhin
-- kind: intro_card
-  item: c.mamnoo3_takol
-- kind: intro_card
-  item: w.mudtarr
-- kind: intro_card
-  item: c.mudtarr_arooh
-- kind: intro_card
-  item: g.modal_neg
 - kind: tip_card
   titleHe: שלילה משנה משמעות
   bodyHe: |-
@@ -75,41 +67,6 @@ exercises:
     - c.mudtarr_arooh
     mistakes:
     - gender
-- kind: say_he_to_ar
-  promptHe: אפשר שאבוא מחר?
-  target:
-    ar: ممكن أجي بكرا؟
-    heTranslit: מֻמְכִּן אַגִ'י בֻּכְּרַא?
-  alsoAccept:
-  - ar: بكرا ممكن أجي؟
-    heTranslit: בֻּכְּרַא מֻמְכִּן אַגִ'י?
-- kind: tile_build
-  promptHe: אסור לאכול כאן
-  answer: *a1
-  alsoAccept:
-  - ar: هون ممنوع تاكل.
-    heTranslit: הוֹן מַמְנוּע תַאכוֹל.
-  distractors:
-  - مش
-  - هلّق
-  - بكرا
-- kind: say_he_to_ar
-  promptHe: מותר לי לאכול כאן?
-  target:
-    ar: مسموح آكل هون؟
-    heTranslit: מַסְמוּח אַאכוֹל הוֹן?
-- kind: fill_gap
-  sentence:
-    ar: "كريم: أنا مضطرّ أروح عند الدكتور."
-    heTranslit: "כַּרִים: אַנַא מֻצְ'טַר אַרוּח עִנְד אִדֹּכְּתוֹר."
-  gapIndex: 2
-  options:
-  - مسموح
-  - ممنوع
-  - مضطرّ
-  answer: 2
-  meaningHe: "כרים אומר: אני נאלץ ללכת לרופא."
-  explainHe: '{ar:مضطرّ} פירושו "נאלץ", ולכן הוא מתאים כאן.'
 - kind: fill_gap
   sentence:
     ar: ممنوع تدخّن هون.
@@ -122,6 +79,49 @@ exercises:
   answer: 2
   meaningHe: אסור לעשן כאן.
   explainHe: כשאומרים שאסור, משתמשים ב-{ar:ممنوع}.
+- kind: intro_card
+  item: c.mamnoo3_takol
+- kind: intro_card
+  item: w.mudtarr
+- kind: intro_card
+  item: c.mudtarr_arooh
+- kind: tile_build
+  promptHe: אסור לאכול כאן
+  answer: *a1
+  alsoAccept:
+  - ar: هون ممنوع تاكل.
+    heTranslit: הוֹן מַמְנוּע תַאכוֹל.
+  distractors:
+  - مش
+  - هلّق
+  - بكرا
+- kind: fill_gap
+  sentence:
+    ar: "كريم: أنا مضطرّ أروح عند الدكتور."
+    heTranslit: "כַּרִים: אַנַא מֻצְ'טַר אַרוּח עִנְד אִדֹּכְּתוֹר."
+  gapIndex: 2
+  options:
+  - مسموح
+  - ممنوع
+  - مضطرّ
+  answer: 2
+  meaningHe: "כרים אומר: אני נאלץ ללכת לרופא."
+  explainHe: '{ar:مضطرّ} פירושו "נאלץ", ולכן הוא מתאים כאן.'
+- kind: intro_card
+  item: g.modal_neg
+- kind: say_he_to_ar
+  promptHe: אפשר שאבוא מחר?
+  target:
+    ar: ممكن أجي بكرا؟
+    heTranslit: מֻמְכִּן אַגִ'י בֻּכְּרַא?
+  alsoAccept:
+  - ar: بكرا ممكن أجي؟
+    heTranslit: בֻּכְּרַא מֻמְכִּן אַגִ'י?
+- kind: say_he_to_ar
+  promptHe: מותר לי לאכול כאן?
+  target:
+    ar: مسموح آكل هون؟
+    heTranslit: מַסְמוּח אַאכוֹל הוֹן?
 - kind: type_ar
   promptHe: אסור לעשן כאן
   answers:

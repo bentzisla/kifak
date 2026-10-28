@@ -4,7 +4,7 @@
 items:
   - id: w.wahed
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: واحد
       heTranslit: וַאחֵד
@@ -19,7 +19,7 @@ items:
     reviewStatus: draft
   - id: w.itnen
     kind: word
-    importance: 4
+    importance: 2
     text:
       ar: اثنين
       heTranslit: אִתְנֵין
@@ -30,7 +30,7 @@ items:
       - اتنين
     msaContrast:
       ar: اثنان
-      note: "{ar:اثنان} נשמע ספרותי; בדיבור itnēn"
+      note: "כך מדברים בחדשות ובספרים; בדיבור אומרים {ar:اثنين} (אִתְנֵין)"
     introducedIn: u06.l1
     audio: []
     tags:
@@ -39,7 +39,7 @@ items:
     reviewStatus: draft
   - id: w.talaate
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: ثلاثة
       heTranslit: תַלַאתֶה
@@ -60,7 +60,7 @@ items:
     reviewStatus: draft
   - id: w.arbaa
     kind: word
-    importance: 4
+    importance: 2
     text:
       ar: أربعة
       heTranslit: אַרְבַּעַה
@@ -90,7 +90,7 @@ items:
     reviewStatus: draft
   - id: w.addesh
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: قدّيش
       heTranslit: אַדֵּיש
@@ -99,7 +99,7 @@ items:
     pos: adv
     msaContrast:
       ar: بكم
-      note: "{ar:بكم} לשאלת מחיר בכתב; בדיבור قدّيش ({ar:كم} רק לספירה: כמה כיסאות)"
+      note: "{ar:بكم} לשאלת מחיר בכתב; בדיבור {ar:قدّيش} ({ar:كم} רק לספירה: כמה כיסאות)"
     hearAlso:
       - ar: كدّيش
         heTranslit: כַּדֵּיש
@@ -111,7 +111,7 @@ items:
     reviewStatus: draft
   - id: w.shekel
     kind: word
-    importance: 1
+    importance: 3
     text:
       ar: شيكل
       heTranslit: שֵיכֶּל
@@ -132,7 +132,7 @@ items:
     reviewStatus: draft
   - id: w.sitte
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: ستّة
       heTranslit: סִתֶּה
@@ -147,10 +147,10 @@ items:
     reviewStatus: draft
   - id: w.sabaa
     kind: word
-    importance: 3
+    importance: 2
     text:
       ar: سبعة
-      heTranslit: סַבְעַה
+      heTranslit: סַבְּעַה
     he:
       - שבע (7)
     pos: noun
@@ -162,7 +162,7 @@ items:
     reviewStatus: draft
   - id: w.tmaane
     kind: word
-    importance: 4
+    importance: 2
     text:
       ar: ثمانية
       heTranslit: תְמַאנֶה
@@ -171,9 +171,6 @@ items:
     pos: noun
     acceptedVariants:
       - تمانية
-    msaContrast:
-      ar: ثمانية (θamāniya)
-      note: "אותו כתיב, הגייה אחרת: בדיבור tmāne"
     introducedIn: u06.l2
     audio: []
     tags:
@@ -182,7 +179,7 @@ items:
     reviewStatus: draft
   - id: w.tisaa
     kind: word
-    importance: 4
+    importance: 2
     text:
       ar: تسعة
       heTranslit: תִסְעַה
@@ -197,7 +194,7 @@ items:
     reviewStatus: draft
   - id: w.ashra
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: عشرة
       heTranslit: עַשְׁרַה
@@ -212,7 +209,7 @@ items:
     reviewStatus: draft
   - id: f.addesh_X
     kind: frame
-    importance: 2
+    importance: 1
     text:
       ar: قدّيش ___؟
       heTranslit: אַדֵּיש ___?
@@ -238,7 +235,7 @@ items:
     reviewStatus: draft
   - id: w.fluus
     kind: word
-    importance: 3
+    importance: 2
     text:
       ar: فلوس
       heTranslit: פְלוּס
@@ -259,7 +256,7 @@ items:
     reviewStatus: draft
   - id: w.ghali
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: غالي
       heTranslit: ע'ַאלִי
@@ -277,7 +274,7 @@ items:
     reviewStatus: draft
   - id: w.rakhees
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: رخيص
       heTranslit: רְח'ִיץ
@@ -300,7 +297,7 @@ items:
     pos: noun
     msaContrast:
       ar: نصف
-      note: "{ar:نصف} ספרותי; בדיבור نص"
+      note: "{ar:نصف} ספרותי; בדיבור {ar:نص}"
     introducedIn: u06.l3
     audio: []
     tags:
@@ -308,7 +305,7 @@ items:
     reviewStatus: draft
   - id: w.miyye
     kind: word
-    importance: 2
+    importance: 1
     text:
       ar: مية
       heTranslit: מִיֶּה
@@ -317,7 +314,7 @@ items:
     pos: noun
     msaContrast:
       ar: مئة
-      note: "{ar:مئة} נכתב עם همزة; בדיבור مية"
+      note: "{ar:مئة} נכתב עם {ar:همزة}; בדיבור {ar:مية}"
     introducedIn: u06.l3
     audio: []
     tags:
@@ -326,7 +323,7 @@ items:
     reviewStatus: draft
   - id: w.hda3sh
     kind: word
-    importance: 4
+    importance: 2
     text:
       ar: احدعش
       heTranslit: חְדַעְש
@@ -342,7 +339,7 @@ items:
     reviewStatus: draft
   - id: w.tna3sh
     kind: word
-    importance: 4
+    importance: 2
     text:
       ar: اطنعش
       heTranslit: אִטְנַעְש
@@ -358,7 +355,7 @@ items:
     reviewStatus: draft
   - id: w.tlatta3sh
     kind: word
-    importance: 5
+    importance: 2
     text:
       ar: ثلطعش
       heTranslit: תְלַטַּעְש
@@ -374,7 +371,7 @@ items:
     reviewStatus: draft
   - id: w.arba3ta3sh
     kind: word
-    importance: 5
+    importance: 2
     text:
       ar: أربعطعش
       heTranslit: אַרְבַּעְטַעְש
@@ -390,7 +387,7 @@ items:
     reviewStatus: draft
   - id: w.khamsta3sh
     kind: word
-    importance: 5
+    importance: 4
     text:
       ar: خمسطعش
       heTranslit: ח'ַמְסְטַעְש
@@ -406,7 +403,7 @@ items:
     reviewStatus: draft
   - id: w.sitta3sh
     kind: word
-    importance: 5
+    importance: 4
     text:
       ar: ستّعش
       heTranslit: סִתַּעְש
@@ -425,7 +422,7 @@ items:
     importance: 4
     text:
       ar: سبعطعش
-      heTranslit: סַבַעְטַעְש
+      heTranslit: סַבַּעְטַעְש
     he:
       - שבעה עשר (17)
     pos: noun
@@ -459,7 +456,7 @@ items:
       ar: خمسة شيكل
       heTranslit: ח'ַמְסֶה שֵיכֶּל
     he:
-      - 'אחרי מספר, מטבע ביחיד: خمسة شيكل (לא "שקלים")'
+      - 'אחרי מספר, מטבע ביחיד: {ar:خمسة شيكل} (לא "שקלים")'
     introducedIn: u06.l4
     audio: []
     tags:
@@ -467,7 +464,7 @@ items:
     reviewStatus: draft
   - id: w.tisi3ta3sh
     kind: word
-    importance: 5
+    importance: 4
     text:
       ar: تسعطعش
       heTranslit: תִסְעַטַעְש
@@ -483,7 +480,7 @@ items:
     reviewStatus: draft
   - id: w.ishreen
     kind: word
-    importance: 3
+    importance: 1
     text:
       ar: عشرين
       heTranslit: עִשְׁרִין
@@ -507,7 +504,7 @@ items:
     pos: phrase
     msaContrast:
       ar: ليس غاليا
-      note: "{ar:ليس} ספרותי; בדיבור مش"
+      note: "{ar:ليس} ספרותי; בדיבור {ar:مش}"
     introducedIn: u06.l5
     audio: []
     tags:
@@ -559,7 +556,7 @@ items:
     pos: noun
     msaContrast:
       ar: مئتان
-      note: "{ar:مئتان} בכתב; בדיבור ميتين"
+      note: "{ar:مئتان} בכתב; בדיבור {ar:ميتين}"
     introducedIn: u06.l6
     audio: []
     tags:
@@ -581,7 +578,7 @@ items:
       - ثلاثمية
     msaContrast:
       ar: ثلاثمائة
-      note: "{ar:ثلاثمائة} בכתב; בדיבור ثلثمية"
+      note: "{ar:ثلاثمائة} בכתב; בדיבור {ar:ثلثمية}"
     introducedIn: u06.l6
     audio: []
     tags:
@@ -638,7 +635,7 @@ items:
     importance: 3
     text:
       ar: سبعمية
-      heTranslit: סַבַעְמִיֶּה
+      heTranslit: סַבַּעְמִיֶּה
     he:
       - שבע מאות (700)
     pos: noun
@@ -684,7 +681,7 @@ items:
     reviewStatus: draft
   - id: w.alf
     kind: word
-    importance: 2
+    importance: 3
     text:
       ar: ألف
       heTranslit: אַלְף
@@ -708,7 +705,7 @@ items:
     pos: noun
     msaContrast:
       ar: ألفان
-      note: "{ar:ألفان} בכתב; בדיבור ألفين"
+      note: "{ar:ألفان} בכתב; בדיבור {ar:ألفين}"
     introducedIn: u06.l7
     audio: []
     tags:

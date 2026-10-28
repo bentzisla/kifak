@@ -32,7 +32,7 @@ exercises:
 - kind: intro_card
   item: g.fi_vs_end
 - kind: tip_card
-  titleHe: 'אותן סיומות כמו بدّي'
+  titleHe: 'אותן סיומות כמו {ar:بدّي}'
   bodyHe: |-
     {ar:عنده} ו-{ar:عندها} בנויות כמו {ar:بدّو} ו-{ar:بدّها}: אותה סיומת, אותו כלל.
     - {ar:ـي} = אני
@@ -46,6 +46,22 @@ exercises:
   - ar: بدّها قهوة، عندها جوّال
     heTranslit: בִּדְּהַא אַהְוֶה, עִנְדְהַא ג'ַוַּאל
 - kind: grammar_tip
+- kind: tile_build
+  promptHe: לכרים יש מטען
+  explainHe: 'כרים הוא "הוא", לכן {ar:عنده} ({ar:ـو}) ולא {ar:عندها}.'
+  answer:
+    ar: كريم عنده شاحن
+    heTranslit: כַּרִים עִנְדוֹ שַאחֶן
+  distractors:
+  - عندي
+  - في
+  - وقت
+- kind: listen_type
+  audio:
+    ar: عندها فكّة
+    heTranslit: עִנְדְהַא פַכֶּה
+  answers:
+  - عندها فكّة
 - kind: fill_gap
   meaningHe: יש ויי-פיי?
   sentence:
@@ -57,7 +73,7 @@ exercises:
   - عندي
   - عندك
   answer: 0
-  explainHe: 'ויי-פיי הוא משהו שקיים במקום, לא שייך לאדם מסוים, לכן في.'
+  explainHe: 'ויי-פיי הוא משהו שקיים במקום, לא שייך לאדם מסוים, לכן {ar:في}.'
 - kind: fill_gap
   meaningHe: יש לי מטען
   sentence:
@@ -68,17 +84,7 @@ exercises:
   - في
   - عندي
   answer: 1
-  explainHe: 'המטען שייך לך ("אצלי"), לכן عندي. أنا רק מדגישה — אפשר גם בלעדיה.'
-- kind: tile_build
-  promptHe: לכרים יש מטען
-  explainHe: 'כרים הוא "הוא", לכן عنده (ـو) ולא عندها.'
-  answer:
-    ar: كريم عنده شاحن
-    heTranslit: כַּרִים עִנְדוֹ שַאחֶן
-  distractors:
-  - عندي
-  - في
-  - وقت
+  explainHe: 'המטען שייך לך ("אצלי"), לכן {ar:عندي}. {ar:أنا} רק מדגישה — אפשר גם בלעדיה.'
 - kind: type_ar
   promptHe: לסמירה יש נייד
   answers:
@@ -100,7 +106,7 @@ exercises:
   - وقت
 - kind: tile_build
   promptHe: אין לי זמן
-  explainHe: 'הזמן שלך, לכן ما عندي. ما + عندي = אין לי.'
+  explainHe: 'הזמן שלך, לכן {ar:ما عندي}. {ar:ما} + {ar:عندي} = אין לי.'
   answer:
     ar: ما عندي وقت
     heTranslit: מַא עִנְדִי וַאְת
@@ -118,7 +124,7 @@ exercises:
     heTranslit: בִּדִּי מַיּ, מִן פַצְ'לַכּ
 - kind: tile_build
   promptHe: אין ויי-פיי
-  explainHe: 'ויי-פיי לא שייך לאדם, לכן ما في (אין במקום) ולא ما عندي.'
+  explainHe: 'ויי-פיי לא שייך לאדם, לכן {ar:ما في} (אין במקום) ולא {ar:ما عندي}.'
   answer:
     ar: ما في واي فاي
     heTranslit: מַא פִי וַאי פַאי
@@ -126,12 +132,6 @@ exercises:
   - عندي
   - طاولة
   - شاحن
-- kind: listen_type
-  audio:
-    ar: عندها فكّة
-    heTranslit: עִנְדְהַא פַכֶּה
-  answers:
-    - عندها فكّة
 - kind: say_he_to_ar
   promptHe: אין מקום
   target:
@@ -141,7 +141,7 @@ exercises:
   promptHe: 'אין חלב. אני רוצה רק קפה'
   answer:
     ar: ما في حليب. بدّي قهوة بس
-    heTranslit: מַא פִי חַלִיב. בִּדִּי אַהְוֶה בַּס
+    heTranslit: מַא פִי חַלִיבּ. בִּדִּי אַהְוֶה בַּס
   distractors:
   - عندي
   - شاي
@@ -156,7 +156,7 @@ exercises:
     heTranslit: בִּדִּי שַאי, לַו סַמַחְתּ
   - ar: بدّي شاي
     heTranslit: בִּדִּי שַאי
-  promptHe: 'ביקשת קפה, ואבו סמיר אומר: "ما في قهوة، في شاي". {בקש|בקשי} תה.'
+  promptHe: 'ביקשת קפה, ואבו סמיר אומר: "{ar:ما في قهوة، في شاي}". {בקש|בקשי} תה.'
 - kind: speak
   target:
     ar: عندها جوّال

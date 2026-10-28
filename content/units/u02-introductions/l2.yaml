@@ -22,28 +22,25 @@ exercises:
   item: c.min_ween_inta
 - kind: intro_card
   item: f.ana_min_X
+- kind: tip_card
+  titleHe: "למה {ar:الناصرة} נשמעת {b:אִנַּאצְרַה}?"
+  bodyHe: "{ar:ال} היא ה״ה׳ הידיעה״. כשהאות שאחריה היא אות ‘קדמית’ כמו {ar:ن}, {ar:ش}, {ar:س}, {ar:د}, {ar:ر}, {ar:ت} — ה־{ar:ل} נבלעת ומכפילה אותה: {ar:ال+ناصرة} נשמע {b:אִנּ־אצרה}. באות כמו {ar:ق}, {ar:ب}, {ar:ج}, {ar:ح} זה לא קורה: {ar:القدس} נשמע {b:אִלְ־אֻדְס}. כך נכתב וכך נשמע — לא טעות."
+  examples:
+  - ar: الناصرة
+    heTranslit: אִנַּאצְרַה
+  - ar: القدس
+    heTranslit: אִלְאֻדְס
+- kind: speak
+  target:
+    ar: من وين إنتَ؟
+    heTranslit: מִן וֵין אִנְתֶה?
+  promptHe: '{שאל|שאלי} את כרים: מאיפה אתה?'
 - kind: intro_card
   item: w.haifa
 - kind: intro_card
   item: w.akka
 - kind: intro_card
   item: w.nasra
-- kind: tip_card
-  titleHe: "למה {ar:الناصرة} נשמעת {b:אִנַּאצְרַה}?"
-  bodyHe: "{ar:ال} היא ה״ה׳ הידיעה״. כשהאות שאחריה היא אות ‘קדמית’ כמו ن, ش, س, د, ر, ت — ה־{ar:ل} נבלעת ומכפילה אותה: {ar:ال+ناصرة} נשמע {b:אִנּ־אצרה}. באות כמו ق, ب, ج, ح זה לא קורה: {ar:القدس} נשמע {b:אִלְ־אֻדְס}. כך נכתב וכך נשמע — לא טעות."
-  examples:
-  - ar: الناصرة
-    heTranslit: אִנַּאצְרַה
-  - ar: القدس
-    heTranslit: אִלְאֻדְס
-- kind: listen_select
-  prompt: c.min_ween_inta
-  options:
-  - מאיפה {אתה|את}?
-  - מה שמך?
-  - מה שלומך?
-  - נעים מאוד
-  answer: 0
 - kind: tile_build
   explainHe: "אפשר גם בלי {ar:أنا}: {ar:من حيفا} נכון לגמרי. כאן מתרגלים את המשפט המלא."
   promptHe: אני מחיפה
@@ -66,6 +63,14 @@ exercises:
   - ar: أنا اسمي سميرة
     heTranslit: אַנַא אִסְמִי סַמִירַה
   answer: 2
+- kind: listen_select
+  prompt: c.min_ween_inta
+  options:
+  - מאיפה {אתה|את}?
+  - מה שמך?
+  - מה שלומך?
+  - נעים מאוד
+  answer: 0
 - kind: listen_select
   prompt: w.nasra
   options:
@@ -104,7 +109,7 @@ exercises:
     ar: تشرّفنا
     heTranslit: תְשַׁרַּפְנַא
 - kind: tile_build
-  explainHe: "פונים לאישה ב־{ar:إنتِ} (ـِ), ואחרי השאלה אפשר להוסיף את שמה עם {ar:يا}: {ar:يا سميرة}. גם בלי השם התשובה נכונה."
+  explainHe: "פונים לאישה ב־{ar:إنتِ} ({ar:ـِ}), ואחרי השאלה אפשר להוסיף את שמה עם {ar:يا}: {ar:يا سميرة}. גם בלי השם התשובה נכונה."
   promptHe: סמירה הציגה את עצמה. {שאל|שאלי} אותה מאיפה היא
   answer:
     ar: من وين إنتِ يا سميرة؟
@@ -116,8 +121,3 @@ exercises:
   - أنا
   - حيفا
   - مرحبا
-- kind: speak
-  target:
-    ar: من وين إنتَ؟
-    heTranslit: מִן וֵין אִנְתֶה?
-  promptHe: '{שאל|שאלי} את כרים: מאיפה אתה?'

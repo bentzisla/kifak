@@ -72,6 +72,26 @@ exercises:
         heTranslit: נַוַּרְתִי!
   - ar: منوّر بأهله.
     heTranslit: מְנַוַּר בְּאַהְלוֹ.
+- kind: tile_build
+  promptHe: בבקשה, היכנס! תרגיש בבית (מדברים עם כרים)
+  answer:
+    ar: تفضّل ادخل، البيت بيتك.
+    heTranslit: תְפַצַּ'ל אֻדְח'ֻל, אִלְבֵּית בֵּיתַכּ.
+  distractors:
+  - رحت
+  - بكرا
+  - ما
+- kind: what_would_you_say
+  situationHe: 'אם סמיר פותחת לך את הדלת ואומרת: "הארת את הבית!". מה {תענה|תעני}?'
+  options:
+  - ar: منوّر بأهله.
+    heTranslit: מְנַוַּר בְּאַהְלוֹ.
+  - ar: تفضّلي اقعدي.
+    heTranslit: תְפַצַּ'לִי אֻאְעֹדִי.
+  - ar: مع السلامة!
+    heTranslit: מַע אִסַּלַאמֶה!
+  answer: 0
+  explainHe: "על {ar:نوّرت} עונים {ar:منوّر بأهله}: הבית מואר בזכות בעליו."
 - kind: intro_card
   item: c.hay_ilkum
 - kind: match_pairs
@@ -96,26 +116,6 @@ exercises:
       ar: هاي إلكم
       heTranslit: הַאי אִלְכֻּם
     he: זה בשבילכם
-- kind: what_would_you_say
-  situationHe: 'אם סמיר פותחת לך את הדלת ואומרת: "הארת את הבית!". מה {תענה|תעני}?'
-  options:
-  - ar: منوّر بأهله.
-    heTranslit: מְנַוַּר בְּאַהְלוֹ.
-  - ar: تفضّلي اقعدي.
-    heTranslit: תְפַצַּ'לִי אֻאְעֹדִי.
-  - ar: مع السلامة!
-    heTranslit: מַע אִסַּלַאמֶה!
-  answer: 0
-  explainHe: "על {ar:نوّرت} עונים {ar:منوّر بأهله}: הבית מואר בזכות בעליו."
-- kind: tile_build
-  promptHe: בבקשה, היכנס! תרגיש בבית (מדברים עם כרים)
-  answer:
-    ar: تفضّل ادخل، البيت بيتك.
-    heTranslit: תְפַצַּ'ל אֻדְח'ֻל, אִלְבֵּית בֵּיתַכּ.
-  distractors:
-  - رحت
-  - بكرا
-  - ما
 - kind: tile_build
   promptHe: היי! זה בשבילכם
   answer:

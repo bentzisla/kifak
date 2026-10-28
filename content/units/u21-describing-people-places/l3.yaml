@@ -23,12 +23,6 @@ exercises:
   item: f.lawno_X
 - kind: intro_card
   item: w.ahmar
-- kind: intro_card
-  item: w.azraq
-- kind: intro_card
-  item: w.akhdar
-- kind: intro_card
-  item: w.aswad
 - kind: tip_card
   titleHe: הצבע בזכר ובנקבה
   bodyHe: |-
@@ -45,14 +39,17 @@ exercises:
     heTranslit: שוּ לוֹנְהַא? לוֹנְהַא אַזְרַא.
   - ar: الباب مش أسود، لونو أخضر.
     heTranslit: אִלְבַּאבּ מִש אַסְוַד, לוֹנוֹ אַחְ'צַ'ר.
-- kind: tile_build
-  promptHe: הצבע שלו אדום
-  answer:
-    ar: لونو أحمر.
-    heTranslit: לוֹנוֹ אַחְמַר.
-  distractors:
-  - لونها
-  - أزرق
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול: המכונית אדומה."
+  target:
+    ar: السيّارة حمرا.
+    heTranslit: אִסַּיַּארַה חַמְרַא.
+- kind: intro_card
+  item: w.azraq
+- kind: intro_card
+  item: w.akhdar
+- kind: intro_card
+  item: w.aswad
 - kind: tile_build
   promptHe: הבית כחול, והדלת שחורה
   answer:
@@ -73,11 +70,14 @@ exercises:
   answer: 0
   meaningHe: הדלת לא שחורה, הצבע שלה ירוק
   explainHe: "המילה {ar:لون} היא זכר, ולכן הצבע שאחריה נשאר בזכר: {ar:أخضر}."
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול: המכונית אדומה."
-  target:
-    ar: السيّارة حمرا.
-    heTranslit: אִסַּיַּארַה חַמְרַא.
+- kind: tile_build
+  promptHe: הצבע שלו אדום
+  answer:
+    ar: لونو أحمر.
+    heTranslit: לוֹנוֹ אַחְמַר.
+  distractors:
+  - لونها
+  - أزرق
 - kind: tile_build
   promptHe: המכונית של כרים שחורה
   answer:

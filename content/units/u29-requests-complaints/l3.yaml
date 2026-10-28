@@ -53,10 +53,16 @@ exercises:
   - אני מאוד מצטערת!
   - תודה רבה!
   answer: 2
+- kind: listen_type
+  audio: c.ma3lesh
+  answers:
+  - معلش
 - kind: intro_card
   item: c.samehni
 - kind: intro_card
   item: c.mish_qasdi
+- kind: intro_card
+  item: c.mumkin_twatti_elsawt
 - kind: tip_card
   titleHe: מקבלים התנצלות
   bodyHe: |-
@@ -79,8 +85,6 @@ exercises:
     heTranslit: מֻמְכִּן תְסַאעִדְנִי?
   answer: 1
   explainHe: על התנצלות עונים {ar:معلش} ("לא נורא") ו-{ar:ولا يهمّك} ("אל תדאג").
-- kind: intro_card
-  item: c.mumkin_twatti_elsawt
 - kind: listen_select
   prompt:
     ar: في دوشة كتير. ممكن توطّي الصوت؟
@@ -183,10 +187,6 @@ exercises:
   alsoAccept:
   - ar: بعتذر، مش قصدي.
     heTranslit: בַּעְתַזֵר, מִש אַצְדִי.
-- kind: listen_type
-  audio: c.ma3lesh
-  answers:
-  - معلش
 - kind: speak_respond
   questionAudio:
     ar: آسف، مش قصدي!

@@ -4,6 +4,7 @@ import {
   matchHeTiles,
   matchTiles,
   matchTyped,
+  nearestDiff,
   normalizeArabic,
   knownWordTokens,
   normalizeTranslit,
@@ -121,6 +122,11 @@ export interface CheckResult {
   verdict: Verdict;
   correctAnswer: ArText | string;
   diff?: DiffSegment[];
+  /**
+   * A WRONG typed answer: where it differs from the nearest accepted answer (`nearestDiff`), for the feedback sheet only.
+   * Never graded (item blame is `blamed`).
+   */
+  typedDiff?: DiffSegment[];
   /** dialogue: one result per user task line. story: one result per answered check, in the answer's order. */
   lines?: CheckResult[];
   /**
@@ -575,7 +581,8 @@ function typed(
   if (r.diff) return { verdict: r.verdict, correctAnswer, diff: r.diff };
   if (r.verdict !== 'wrong') return { verdict: r.verdict, correctAnswer };
   const blamed = typedBlame(text, mode, candidates, translitArabic);
-  return blamed ? { verdict: 'wrong', correctAnswer, blamed } : { verdict: 'wrong', correctAnswer };
+  const typedDiff = nearestDiff(text, candidates, mode);
+  return { verdict: 'wrong', correctAnswer, ...(blamed ? { blamed } : {}), ...(typedDiff ? { typedDiff } : {}) };
 }
 
 /**
@@ -762,9 +769,14 @@ function checkDialogueLine(line: Line, a: SimpleAnswer, ctx: AnswerContext): Che
       const correct = o ? resolveGender(o, g) : text;
       return a.kind === 'dont_know' ? wrong(correct) : choice(need(a, 'choice').index, line.answer ?? -1, correct);
     }
-    case 'tile_build':
+    case 'tile_build': {
       if (a.kind === 'dont_know') return wrong(text);
-      return { verdict: matchTiles(need(a, 'tiles').tiles, text.ar), correctAnswer: text };
+      // `alsoAccept`: other orders of the same tiles that are right too (Ben's report 2026-10-25, u08.l7).
+      const placed = need(a, 'tiles').tiles;
+      const others = (line.alsoAccept ?? []).map((t) => resolveGender(t, g).ar);
+      if (others.some((t) => matchTiles(placed, t) === 'correct')) return { verdict: 'correct', correctAnswer: text };
+      return { verdict: matchTiles(placed, text.ar), correctAnswer: text };
+    }
     case 'say': {
       // ADR 0021 §3: graded as a `say_he_to_ar` with `hintHe` and `text`; typed (speaking off) as its `type_ar`.
       const say = sayLineExercise(line);

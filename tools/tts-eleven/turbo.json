@@ -1,0 +1,19 @@
+{
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "test": {
+      "dependsOn": [
+        "transit",
+        "build-packs#build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/content/**",
+        "$TURBO_ROOT$/packages/core/src/**",
+        "$TURBO_ROOT$/apps/mobile/assets/audio/**"
+      ]
+    }
+  }
+}

@@ -31,6 +31,8 @@ exercises:
   item: w.shahr
 - kind: intro_card
   item: g.months
+- kind: intro_card
+  item: w.tareekh
 - kind: tip_card
   titleHe: חודשים עם שמות מהלוח העברי
   bodyHe: |-
@@ -42,6 +44,49 @@ exercises:
     heTranslit: נִיסַאן
   - ar: شهر خمسة
     heTranslit: שַהְר ח'ַמְסֶה
+- kind: tip_card
+  titleHe: אחר הצהריים ושעות היום
+  bodyHe: |-
+    {ar:العصر} = אחר הצהריים, בין {ar:الظهر} ל-{ar:المسا}. בלי ב', כמו {ar:الصبح}.
+    {ar:بالنهار} = ביום, בשעות האור, מול {ar:بالليل} (בלילה).
+    {ar:شو التاريخ اليوم؟} = מה התאריך היום?
+  examples:
+  - ar: عندي موعد العصر
+    heTranslit: עִנְדִי מַוְעֵד אִלְעַצְר
+  - ar: بالنهار وبالليل
+    heTranslit: בִּנְּהַאר וּבִּלֵּיל
+    translitOverride: true
+- kind: translate_select
+  promptHe: בעוד חודש
+  options:
+  - ar: بعد شهر
+    heTranslit: בַּעְד שַהְר
+  - ar: بعد يومين
+    heTranslit: בַּעְד יוֹמֵין
+  - ar: بعد أسبوع
+    heTranslit: בַּעְד אֻסְבּוּע
+  - ar: قبل شهر
+    heTranslit: אַבְּל שַהְר
+  answer: 0
+- kind: listen_type
+  audio:
+    ar: شو التاريخ اليوم؟
+    heTranslit: שוּ אִתַּארִיח' אִלְיוֹם?
+  answers:
+  - شو التاريخ اليوم؟
+- kind: intro_card
+  item: w.el3asr
+- kind: intro_card
+  item: w.nahar
+- kind: tile_build
+  promptHe: יש לי תור ביום חמישי אחר הצהריים
+  answer:
+    ar: عندي موعد يوم الخميس العصر
+    heTranslit: עִנְדִי מַוְעֵד יוֹם אִלְח'ַמִיס אִלְעַצְר
+  distractors:
+  - الصبح
+  - شهر
+  - بالليل
 - kind: listen_select
   prompt:
     ar: نيسان
@@ -74,39 +119,6 @@ exercises:
       ar: أيلول
       heTranslit: אֵילוּל
     he: ספטמבר
-- kind: intro_card
-  item: w.tareekh
-- kind: intro_card
-  item: w.el3asr
-- kind: intro_card
-  item: w.nahar
-- kind: tip_card
-  titleHe: אחר הצהריים ושעות היום
-  bodyHe: |-
-    {ar:العصر} = אחר הצהריים, בין {ar:الظهر} ל-{ar:المسا}. בלי ב', כמו {ar:الصبح}.
-    {ar:بالنهار} = ביום, בשעות האור, מול {ar:بالليل} (בלילה).
-    {ar:شو التاريخ اليوم؟} = מה התאריך היום?
-  examples:
-  - ar: عندي موعد العصر
-    heTranslit: עִנְדִי מַוְעֵד אִלְעַצְר
-  - ar: بالنهار وبالليل
-    heTranslit: בִּנְּהַאר וּבִּלֵּיל
-    translitOverride: true
-- kind: tile_build
-  promptHe: יש לי תור ביום חמישי אחר הצהריים
-  answer:
-    ar: عندي موعد يوم الخميس العصر
-    heTranslit: עִנְדִי מַוְעֵד יוֹם אִלְח'ַמִיס אִלְעַצְר
-  distractors:
-  - الصبح
-  - شهر
-  - بالليل
-- kind: listen_type
-  audio:
-    ar: شو التاريخ اليوم؟
-    heTranslit: שוּ אִתַּארִיח' אִלְיוֹם?
-  answers:
-  - شو التاريخ اليوم؟
 - kind: dialogue
   lines:
   - speaker: judy
@@ -173,18 +185,6 @@ exercises:
     text:
       ar: يلّا! مع السلامة!
       heTranslit: יַלַּא! מַע אִסַּלַאמֶה!
-- kind: translate_select
-  promptHe: בעוד חודש
-  options:
-  - ar: بعد شهر
-    heTranslit: בַּעְד שַהְר
-  - ar: بعد يومين
-    heTranslit: בַּעְד יוֹמֵין
-  - ar: بعد أسبوع
-    heTranslit: בַּעְד אֻסְבּוּע
-  - ar: قبل شهر
-    heTranslit: אַבְּל שַהְר
-  answer: 0
 - kind: speak
   promptHe: "{אמור|אמרי} בקול: היום עשרים באפריל"
   target:

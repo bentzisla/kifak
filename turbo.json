@@ -1,0 +1,54 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "envMode": "loose",
+  "globalDependencies": [
+    "tsconfig.base.json"
+  ],
+  "tasks": {
+    "transit": {
+      "dependsOn": [
+        "^transit"
+      ]
+    },
+    "validate": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/content/**"
+      ],
+      "outputs": []
+    },
+    "build": {
+      "dependsOn": [
+        "transit"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/content/**",
+        "$TURBO_ROOT$/packages/core/src/tts/**",
+        "$TURBO_ROOT$/tools/tts-azure/manifest.json",
+        "$TURBO_ROOT$/tools/tts-eleven/applied/**",
+        "$TURBO_ROOT$/apps/mobile/assets/audio/**"
+      ],
+      "env": [
+        "APP_BUNDLE"
+      ],
+      "cache": false
+    },
+    "typecheck": {
+      "dependsOn": [
+        "transit",
+        "build-packs#build"
+      ],
+      "outputs": [
+        "tsconfig.tsbuildinfo"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "transit"
+      ],
+      "outputs": []
+    }
+  }
+}

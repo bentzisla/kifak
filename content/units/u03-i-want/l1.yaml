@@ -20,15 +20,9 @@ exercises:
   item: w.ahwe
 - kind: intro_card
   item: w.shay
-- kind: intro_card
-  item: w.mayy
-- kind: intro_card
-  item: w.aseer
-- kind: intro_card
-  item: w.shukran
 - kind: tip_card
-  titleHe: 'למה אין "אני רוצה"? — بدّي'
-  bodyHe: 'בערבית מדוברת אין פועל "לרצות". יש מילה אחת, بدّ ("רצון"), ומוסיפים לה סיומת שאומרת של מי הרצון: بدّ + ي = "הרצון שלי" = אני רוצה. לכן אין צורך להגיד "אני" — بدّي קפה כבר אומר הכול. בספרים {תפגוש|תפגשי} את أريد; בשיחה היא נשמעת כמו קריין חדשות, אז נשארים עם بدّي.'
+  titleHe: 'למה אין "אני רוצה"? — {ar:بدّي}'
+  bodyHe: 'בערבית מדוברת אין פועל "לרצות". יש מילה אחת, {ar:بدّ} ("רצון"), ומוסיפים לה סיומת שאומרת של מי הרצון: {ar:بدّ} + {ar:ي} = "הרצון שלי" = אני רוצה. לכן אין צורך להגיד "אני" — {ar:بدّي} קפה כבר אומר הכול. בספרים {תפגוש|תפגשי} את {ar:أريد}; בשיחה היא נשמעת כמו קריין חדשות, אז נשארים עם {ar:بدّي}.'
   examples:
   - ar: بدّي قهوة
     heTranslit: בִּדִּי אַהְוֶה
@@ -42,6 +36,7 @@ exercises:
   - מים
   - מיץ
   answer: 0
+  explainHe: 'ה-{ar:ق} בתחילת {ar:قهوة} נהגית כמו א, עצירה קצרה בגרון: אַהְוֶה. בכפרים {תשמע|תשמעי} גם כַּהְוֶה.'
 - kind: listen_select
   prompt: w.shay
   options:
@@ -50,6 +45,12 @@ exercises:
   - קפה
   - תודה
   answer: 1
+- kind: intro_card
+  item: w.mayy
+- kind: intro_card
+  item: w.aseer
+- kind: intro_card
+  item: w.shukran
 - kind: match_pairs
   pairs:
   - ar:
@@ -78,7 +79,7 @@ exercises:
   answer: 0
 - kind: tile_build
   promptHe: אני רוצה קפה
-  explainHe: 'הסיומת ـي ב-بدّي כבר אומרת "אני", אז אין צורך להוסיף أنا.'
+  explainHe: 'הסיומת {ar:ـي} ב-{ar:بدّي} כבר אומרת "אני", אז אין צורך להוסיף {ar:أنا}.'
   answer:
     ar: بدّي قهوة
     heTranslit: בִּדִּי אַהְוֶה
@@ -88,7 +89,7 @@ exercises:
   - مي
 - kind: tile_build
   promptHe: אני רוצה מים
-  explainHe: '"מים" בדיבור הם مي. המילה ماء קיימת בספרים ובחדשות, לא בשיחה.'
+  explainHe: '"מים" בדיבור הם {ar:مي}. המילה {ar:ماء} קיימת בספרים ובחדשות, לא בשיחה.'
   answer:
     ar: بدّي مي
     heTranslit: בִּדִּי מַיּ

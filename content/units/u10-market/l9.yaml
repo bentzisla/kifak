@@ -36,8 +36,28 @@ exercises:
   item: w.amees
 - kind: intro_card
   item: w.kundara
+- kind: listen_type
+  audio:
+    ar: الأواعي في السوق أرخص
+    heTranslit: אִלְאַוַאעִי פִי אִסּוּא אַרְחַ'צ
+  answers:
+  - الأواعي في السوق أرخص
+  answersTranslit:
+  - אִלְאַוַאעִי פִי אִסּוּא אַרְחַ'צ
+- kind: listen_select
+  prompt: w.kundara
+  options:
+  - חולצה
+  - נעליים
+  - תיק
+  - בגדים
+  answer: 1
 - kind: intro_card
   item: w.shante
+- kind: intro_card
+  item: c.jeeb
+- kind: intro_card
+  item: c.ihmil
 - kind: tip_card
   titleHe: "ציווי: {ar:جيب} / {ar:جيبي}"
   bodyHe: |-
@@ -49,27 +69,6 @@ exercises:
     heTranslit: ג'ִיבּ אִשַּנְטַה
   - ar: احملي الكيس
     heTranslit: אִחְמְלִי אִלְכִּיס
-- kind: intro_card
-  item: c.jeeb
-- kind: intro_card
-  item: c.ihmil
-- kind: listen_select
-  prompt: w.kundara
-  options:
-  - חולצה
-  - נעליים
-  - תיק
-  - בגדים
-  answer: 1
-- kind: tile_build
-  promptHe: כמה עולה החולצה?
-  answer:
-    ar: قدّيش القميص؟
-    heTranslit: אַדֵּיש אִלְאַמִיצ?
-  distractors:
-  - كندرة
-  - شنطة
-  - أواعي
 - kind: tile_build
   promptHe: "{אמור|אמרי} לכרים: תביא את התיק, בבקשה"
   answer:
@@ -79,6 +78,20 @@ exercises:
   - كندرة
   - قميص
   - كيس
+- kind: speak
+  promptHe: "{אמור|אמרי} בקול לכרים: תסחוב את השקית"
+  target:
+    ar: احمل الكيس
+    heTranslit: אִחְמִל אִלְכִּיס
+- kind: tile_build
+  promptHe: כמה עולה החולצה?
+  answer:
+    ar: قدّيش القميص؟
+    heTranslit: אַדֵּיש אִלְאַמִיצ?
+  distractors:
+  - كندرة
+  - شنطة
+  - أواعي
 - kind: dialogue
   lines:
   - speaker: samira
@@ -165,14 +178,6 @@ exercises:
       ar: ببلاش
       heTranslit: בִּבַּלַאש
     he: בחינם
-- kind: listen_type
-  audio:
-    ar: الأواعي في السوق أرخص
-    heTranslit: אִלְאַוַאעִי פִי אִסּוּא אַרְחַ'צ
-  answers:
-  - الأواعي في السوق أرخص
-  answersTranslit:
-  - אִלְאַוַאעִי פִי אִסּוּא אַרְחַ'צ
 - kind: say_he_to_ar
   promptHe: "תסחבי את התיק (לסמירה)"
   target:
@@ -186,8 +191,3 @@ exercises:
   promptHe: תיק
   answers:
   - شنطة
-- kind: speak
-  promptHe: "{אמור|אמרי} בקול לכרים: תסחוב את השקית"
-  target:
-    ar: احمل الكيس
-    heTranslit: אִחְמִל אִלְכִּיס

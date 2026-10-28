@@ -1,0 +1,79 @@
+[
+ {
+  "key": "drill-t1a",
+  "takes": 3
+ },
+ {
+  "key": "drill-t1b",
+  "takes": 3
+ },
+ {
+  "key": "drill-t2a",
+  "takes": 3
+ },
+ {
+  "key": "drill-t2b",
+  "takes": 3
+ },
+ {
+  "key": "drill-t4a",
+  "takes": 3
+ },
+ {
+  "key": "drill-t4b",
+  "takes": 3
+ },
+ {
+  "key": "drill-t4d",
+  "takes": 3
+ },
+ {
+  "key": "ear-p06-sef-gilad",
+  "takes": 3
+ },
+ {
+  "key": "ear-p07-tin2-m",
+  "takes": 1
+ },
+ {
+  "key": "ear-p07-tin2-m",
+  "text": "تِين",
+  "takes": 2
+ },
+ {
+  "key": "ear-p07-tin2-f",
+  "takes": 1
+ },
+ {
+  "key": "ear-p07-tin2-f",
+  "text": "تِين",
+  "takes": 2
+ },
+ {
+  "key": "ear-p07-tin2-gilad",
+  "takes": 1
+ },
+ {
+  "key": "ear-p07-tin2-gilad",
+  "text": "تِين",
+  "takes": 2
+ },
+ {
+  "key": "ear-p10-hamam-f",
+  "takes": 1
+ },
+ {
+  "key": "ear-p10-hamam-f",
+  "text": "حَمَام",
+  "takes": 2
+ },
+ {
+  "key": "ear-p10-hamam-gilad",
+  "takes": 1
+ },
+ {
+  "key": "ear-p10-hamam-gilad",
+  "text": "حَمَام",
+  "takes": 2
+ }
+]

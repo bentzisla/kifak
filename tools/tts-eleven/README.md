@@ -1,20 +1,22 @@
 # ElevenLabs audio tools (Eleven v4, piloted unit by unit)
 
-Generates Arabic clips with ElevenLabs for the lines of one lesson or unit, so that a person can listen to them next to the Azure clip and copy the good ones into the app. Method, results per unit, licence and the Ben-by-ear rules are in [`docs/plans/2026-10-elevenlabs-tts.md`](../../docs/plans/2026-10-elevenlabs-tts.md). The scripts write into a folder you name (the gitignored `tts-samples/`); only `apply.mjs` touches the app.
+Generates Arabic clips with ElevenLabs for the lines of one lesson or unit, so that a person can listen to them (next to the legacy Azure clip, where one exists) and copy the good ones into the app. Method, results per unit, licence and the Ben-by-ear rules are in [`docs/plans/2026-10-elevenlabs-tts.md`](../../docs/plans/2026-10-elevenlabs-tts.md). The scripts write into a folder you name (the gitignored `tts-samples/`); only `apply.mjs` touches the app.
 
-**ElevenLabs clips overwrite Azure files.** A clip that Ben approves is copied over `apps/mobile/assets/audio/tts/<key>.mp3`, the Azure file of the same key, and recorded in `applied/eleven-<unit>.json` (key, gender, voice, model, take, authored `ar`, the text sent). Nothing in the mp3 says which service made it; the applied lists do. `pnpm tts:generate` never revoices or prunes an applied key, and never makes a clip of u25 or later with Azure (ADR 0015 as amended 2026-10-20; `tools/tts-azure/README.md`).
+**ElevenLabs clips overwrite Azure files.** A clip that Ben approves is copied over `apps/mobile/assets/audio/tts/<key>.mp3`, the Azure file of the same key, and recorded in `applied/eleven-<unit>.json` (key, gender, voice, model, take, authored `ar`, the text sent). Nothing in the mp3 says which service made it; the applied lists do. `pnpm tts:generate` never revoices or prunes an applied key, and since ADR 0015 §5b (Ben, 2026-10-23: "There's no Azure anymore") makes no Azure clip at all without `--allow-azure` (`tools/tts-azure/README.md`).
 
-## Section 4 and later (u25+): ElevenLabs only
+**Every unit: no new Azure clip.** The flow below is for any new or changed line in any unit, not only u25+. The Azure clips that remain are frozen in `tools/tts-azure/azure-legacy.json` (it may only shrink; `apply.mjs` removes the keys it applies), and `azure-legacy.test.mjs` fails while a manifest key is neither applied nor legacy, so a changed line is silent and blocks the release until Ben picks a take. `node tools/tts-azure/legacy.mjs` lists those keys.
 
-Azure makes no clip of these units, so a line without an applied take is silent, and `eleven-only.test.mjs` (run by `pnpm test`) fails while any clip of u25+ has no mp3 or is in no applied list. A unit goes in like this (Ben hears every clip, ADR 0015 §4):
+## The flow (every unit; Section 4 and later, u25+, were never Azure)
 
-1. `pnpm build-content && pnpm tts:manifest`; `pnpm tts:generate` reports the rows waiting for ElevenLabs.
+Azure makes no clip, so a line without an applied take is silent, and `eleven-only.test.mjs` (run by `pnpm test`) fails while any clip of u25+ has no mp3 or is in no applied list. A unit goes in like this (Ben hears every clip, ADR 0015 §4):
+
+1. `pnpm build-content && pnpm tts:manifest`; `node tools/tts-azure/legacy.mjs` (or `pnpm tts:generate`) reports the keys waiting for ElevenLabs.
 2. `node --experimental-strip-types --no-warnings tools/tts-eleven/lines.mjs u25` (the whole unit: lessons, intro cards, stories, grammar tip, checkpoint).
 3. `node tools/tts-eleven/pilot.mjs tts-samples/eleven-u25/lines.json tts-samples/eleven-u25/v4 --respell tools/tts-eleven/respell.json --qaf --imala` (voices from `voices.json`, below; `--m` / `--f` override the gender voices only)
 4. `node tools/tts-eleven/page.mjs mark tts-samples/eleven-u25/lines.json tts-samples/eleven-u25/v4 tts-samples/eleven-u25/mark.html`; Ben marks the bad lines (each line names its voice, and its speaker in a character-voice unit).
 5. `retake.mjs` for the marked lines (new respell rows as needed), then `page.mjs pick`; Ben picks a take per line or rejects it.
 6. `node tools/tts-eleven/apply.mjs u25 tts-samples/eleven-u25/lines.json tts-samples/eleven-u25/v4 --takes <retake dir> --take <key>=t2,... --exclude <key>,...`
-7. `pnpm build-content` and `node --test tools/tts-eleven`. A rejected line (`--exclude`) keeps the gate red: it needs another take, or a text change.
+7. `pnpm build-content` and `node --test tools/tts-eleven`. A rejected line (`--exclude`) keeps the gate red: it needs another take, or a text change. Commit `tools/tts-azure/azure-legacy.json` with the mp3s when `apply.mjs` shrank it.
 
 A key that an earlier unit already has as ElevenLabs is kept (`apply.mjs` names it); a key shared with an earlier unit's Azure clip needs a take like any other line, and the earlier unit then plays it too.
 
@@ -71,7 +73,7 @@ A new row comes from a bad word Ben names while listening; a retake of the same 
 node --test tools/tts-eleven
 ```
 
-Covers `text.mjs` (table rows, `--qaf`, `--imala`, `heard: false` reporting), the request retries, `apply.mjs`, the voice map (`voice-map.test.mjs`), character voices on the real course (`character-voices.test.mjs`: no key outside a `characterVoices` unit changes, each character of such a unit has its own voice), `lines.mjs` against the manifest, the rules of `tools/tts-azure/eleven-only.mjs` (what `generate.mjs` may synthesize, revoice or prune), and two checks on the real course (they skip without `generated/content/course.json`): every review item of an ElevenLabs unit plays its ElevenLabs clip (`items.test.mjs`), and every clip of u25 or later is an mp3 in an applied list (the Section 4 gate, `eleven-only.test.mjs`). The folder is a workspace package (`@tools/tts-eleven`) with a `test` script, so `pnpm test` (and `pnpm check`) runs it.
+Covers `text.mjs` (table rows, `--qaf`, `--imala`, `heard: false` reporting), the request retries, `apply.mjs`, the voice map (`voice-map.test.mjs`), character voices on the real course (`character-voices.test.mjs`: no key outside a `characterVoices` unit changes, each character of such a unit has its own voice), `lines.mjs` against the manifest, the rules of `tools/tts-azure/eleven-only.mjs` (what `generate.mjs` may synthesize, revoice or prune), and two checks on the real course (they skip without `generated/content/course.json`): every review item of an ElevenLabs unit plays its ElevenLabs clip (`items.test.mjs`), every clip of u25 or later is an mp3 in an applied list (the Section 4 gate, `eleven-only.test.mjs`), and every clip of the course is applied or a frozen legacy Azure clip, with a legacy list that only shrinks (`azure-legacy.test.mjs`, ADR 0015 §5b). The folder is a workspace package (`@tools/tts-eleven`) with a `test` script, so `pnpm test` (and `pnpm check`) runs it.
 
 **Lines Ben already accepted are not made or shown again.** `pilot.mjs` skips, and `page.mjs mark` leaves out, every line whose key is already in an applied list (the same text in the same voice accepted in this or another unit); `--include-applied` overrides. (Ben, 2026-10-23: 30 lines of u27–u32 were clips he had already approved.)
 
