@@ -164,7 +164,7 @@ exercises:
 - kind: speak_respond
   questionAudio:
     ar: شو عملت جودي؟
-    heTranslit: שוּ עְמִלְת ג'וּדִי?
+    heTranslit: שוּ עִמְלַת ג'וּדִי?
   promptHe: "{ענה|עני} במשפט אחד: מה ג'ודי עשתה? (ג'ודי הלכה…)"
   expected:
   - ar: جودي راحت على البحر.
