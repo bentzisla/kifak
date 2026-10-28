@@ -1,6 +1,6 @@
 # 02 · Technical Architecture
 
-Status: **baseline (2026-10), updated for ADR 0004 and ADRs 0007–0014 ([adr/](adr/)) and the audit [plans/2026-10-audit.md](plans/2026-10-audit.md); checked against the code on 2026-10-15**. Changes to anything marked 🔒 require an ADR in `docs/adr/`.
+Status: **baseline (2026-10), updated for the ADRs in [adr/README.md](adr/README.md) through 0024; checked against the code on 2026-10-28**. Changes to anything marked 🔒 require an ADR in `docs/adr/`.
 
 ## 1. Stack decisions
 
@@ -22,17 +22,19 @@ Status: **baseline (2026-10), updated for ADR 0004 and ADRs 0007–0014 ([adr/](
 | Analytics | **None in v1** (ADR 0002) | Fewer SDKs and privacy forms. |
 | Crash/perf | Own error reports: the app posts scrubbed reports (no user or device id) to `POST /v1/client-errors`, which only writes Workers Logs; a daily GitHub Actions job alerts at 70% of the D1/Workers free limits | No third-party crash SDK (R-03; privacy, ADR 0007 §7). |
 | Reminders | expo-notifications, **local** scheduled notification only | No push server. |
-| CI/CD | GitHub Actions: `ci.yml` (job `check`: validate-content, build-content, typecheck, test; job `e2e-web`; job `deploy-api` runs `wrangler deploy` when `vars.CF_DEPLOY == '1'`) and `quota.yml` (daily free-tier check). No lint step and no store pipeline. **Actions are currently blocked by the account's billing**, so the merge gate is the local `pnpm check` (one command on the owner's PC since `managePackageManagerVersions: false` in `pnpm-workspace.yaml`); `tools/phone-build/phone-build.ps1` runs it and the audio gate (`node --test tools/tts-eleven`) on the commit it builds before Gradle, and the Worker is deployed from the owner's PC only for a commit that passed it | Content validation, typecheck, tests, web e2e, backend deploy. |
+| CI/CD | GitHub Actions: `ci.yml` (job `check`: validate-content, build-content, typecheck, test; job `e2e-web`; job `deploy-api` runs `wrangler deploy` when `vars.CF_DEPLOY == '1'`) and `quota.yml` (daily free-tier check). No lint step and no store pipeline. **Actions are currently blocked by the account's billing**, so the merge gate is the local `pnpm check` (one command on the owner's PC since `managePackageManagerVersions: false` in `pnpm-workspace.yaml`); `tools/phone-build/phone-build.ps1` runs it and the audio gate (`node --test tools/tts-eleven`) on the commit it builds before Gradle, and every push to `main` deploys the Worker, the web app and the packs through Cloudflare Workers Builds (`backend/api/README.md`, "Deploy"), so only a commit that passed it is merged (`docs/release.md`). With Actions off, `quota.yml`'s free-tier alert does not run either: check D1 usage in the Cloudflare dashboard by hand | Content validation, typecheck, tests, web e2e, backend deploy. |
 | Web app | Expo web export served by the Worker, installable from Safari (ADR 0007 §5) | iPhone users until an iOS store build exists. |
 
-## 2. Monorepo layout (pnpm workspaces; no Turborepo)
+## 2. Monorepo layout (pnpm workspaces, Turborepo for `pnpm check`)
 
 ```
 apps/
   mobile/                 # Expo app (Expo Router: src/app, src/ui tokens + primitives, src/data stores/repo/sync, src/features/*)
     e2e/                  # Playwright scripts against the web export (*.web.mjs)
 packages/
-  core/                   # PURE TS, no RN imports: lesson engine, answer-match, SRS adapter, XP/streak rules
+  core/                   # PURE TS, no RN imports: engine/ (lesson session, KIND_TRAITS per exercise kind), lesson/ (glosses
+                          # and hints), answer-match/, srs/, progress/ (XP, streak, path, Continue), practice/, challenge/,
+                          # sync/, signals/, text/, tts/
   content-schema/         # Zod schema mirroring docs/05-content-schema.md + generated TS types
   sync-protocol/          # Zod wire format shared by the app and the Worker (events, sync, auth)
 backend/
@@ -61,8 +63,8 @@ state = createSession(lesson, prefs, opts)          // packages/core/src/engine/
   1. Take the authored exercises.
   2. Apply prefs: "can't speak now" → skip speak* exercises; "can't listen now" → skip listen* exercises. Skipping only,
      no substitution (skipSpeakingFromHere / skipListeningFromHere do the same mid-lesson).
-  (ADR 0008 replaces the old "exactly as authored" rule with three bounded additions: up to 3 warm-up reviews at the
-   start of a lesson (WARMUP_MAX_EXERCISES), whitelisted difficulty transforms from the challenge controller, and
+  (ADR 0008 replaces the old "exactly as authored" rule with three bounded additions: 3 to 8 warm-up reviews at the
+   start of a lesson, more under review pressure (warmupSizeFor, ADR 0019 §2), whitelisted difficulty transforms from the challenge controller, and
    per-item transliteration fading. Generated exercises are single-item reviews built from lexicon data only.)
 current(state) → the exercise to show; submit(state, answer) → new state with { verdict: correct | almost | wrong, correctAnswer, diff? }
   - wrong → exercise re-queued at the end (Duolingo pattern); advance(state) moves on.
@@ -119,7 +121,7 @@ Only on the unit's final `speak_respond` (`voiceCaptureOf`) the recognizer also 
 | Cold start | < 2s on mid-range Android (Pixel 6a class) |
 | Lesson load | < 300ms from tap (content is bundled) |
 | Animation | 60fps sustained; no JS-thread animations |
-| App size | < 80MB install with Section 0–1 content and audio bundled (`APP_BUNDLE=section1`). Today's phone builds use `full` (all 24 units bundled, APK about 100 MB) |
+| App size | < 80MB install with Section 0–1 content and audio bundled (`APP_BUNDLE=section1`). Today's phone builds use `full` (every released unit bundled, APK about 120 MB; R8 is open item PERF-02 of the 2026-10-25 scan) |
 | Offline | Everything works offline once content is on the device (Section 1 bundled; completed, current and next 2 units kept as packs). Sign-in, sync, friends and pack downloads need the network and never block learning |
 | Accessibility | WCAG 2.2 AA; screen reader labels on every tile (Arabic spoken via `accessibilityLanguage="ar"`); dynamic type up to 200%; reduce-motion respected |
 | Privacy | GDPR + Israeli Privacy Protection Law (Amendment 13). Accounts are optional; server stores only Google `sub`, email, display name, optional avatar URL and learning events; no personal data in logs; in-app and web account deletion; no product analytics |
@@ -140,7 +142,7 @@ Only on the unit's final `speak_respond` (`voiceCaptureOf`) the recognizer also 
 
 ## 9. Planned spikes (before committing)
 
-S3 and S4 block v1. S1 tunes STT thresholds but doesn't gate shipping (ADR 0003). S2 gates only Rive (later).
+S3 and S4 are done (they ended in the current fonts, docs/06). S1 tunes STT thresholds but doesn't gate shipping (ADR 0003). S2 gates only Rive (later).
 
 | ID | Question | Exit criterion |
 |---|---|---|
