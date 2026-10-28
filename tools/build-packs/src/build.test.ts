@@ -11,8 +11,8 @@ describe("buildBundle (real content)", () => {
     expect(u01?.lessonsData.map((l) => l.id)).toEqual(["u01.l1", "u01.l2", "u01.l3", "u01.l4", "u01.l5", "u01.l6"]);
   });
 
-  it("orders lessons from u01.l1", () => {
-    expect(lessonOrder(bundle)[0]).toBe("u01.l1");
+  it("orders lessons from u00.l1 (Section 0, off the guided path), then u01.l1", () => {
+    expect(lessonOrder(bundle).slice(0, 4)).toEqual(["u00.l1", "u00.l2", "u00.l3", "u01.l1"]);
   });
 
   it("every lesson has exercises", () => {

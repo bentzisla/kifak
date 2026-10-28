@@ -144,3 +144,14 @@ exercises:
     text:
       ar: يلّا، مع السلامة!
       heTranslit: יַלַּא, מַע אִסַּלַאמֶה!
+- kind: listen_type
+  # Longer dictation (full scan #20): a line of the previous unit's story, with its clip.
+  meaningHe: "את יכולה לקבוע את התור? אני עסוקה, וגם בעלי."
+  audio:
+    ar: "بتقدري تعملي الموعد؟ أنا مشغولة، وجوزي كمان."
+    heTranslit: "בְּתִאְדְרִי תִעְמְלִי אִלְמַוְעֵד? אַנַא מַשְׁע'וּלֶה, וּג'וֹזִי כַּמַאן."
+    speaker: f
+  answers:
+  - "بتقدري تعملي الموعد؟ أنا مشغولة، وجوزي كمان."
+  answersTranslit:
+  - "בְּתִאְדְרִי תִעְמְלִי אִלְמַוְעֵד? אַנַא מַשְׁע'וּלֶה, וּג'וֹזִי כַּמַאן."

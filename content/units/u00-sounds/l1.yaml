@@ -1,0 +1,175 @@
+# Section 0, "צלילים" (docs/07 U00; full scan #22, MTH-01): minimal pairs heard in three voices (Hadi N, Salma,
+# Gilad), clips Ben chose in the ear-drill rounds (tools/tts-eleven/pilots/ear-drills.picks.json). The words are only
+# material for the ear: none is a lexicon item, nothing here is reviewed later. Off the guided path; opened from Practice.
+id: u00.l1
+type: listening
+titleHe: "מהגרון"
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: "{ar:ء} או {ar:ع}?"
+  bodyHe: |-
+    {ar:ء} (א) היא עצירה קצרה בגרון. {ar:ع} (ע) יוצאת עמוק יותר מהגרון, כמו ע של דוברים מזרחיים.
+    {ar:أرض} אַרְצ' (אדמה), {ar:عرض} עַרְצ' (מבצע).
+  examples:
+  - ar: "أَرْض"
+    heTranslit: "אַרְצ'"
+    speaker: m
+  - ar: "عَرْض"
+    heTranslit: "עַרְצ'"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "أَرْض"
+    heTranslit: "אַרְצ'"
+    speaker: m
+  options:
+  - "אַרְצ' (אדמה, רצפה)"
+  - "עַרְצ' (מבצע, הצעה)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "عَرْض"
+    heTranslit: "עַרְצ'"
+    speaker: gilad
+  options:
+  - "אַרְצ' (אדמה, רצפה)"
+  - "עַרְצ' (מבצע, הצעה)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "أَرْض"
+    heTranslit: "אַרְצ'"
+    speaker: f
+  options:
+  - "עַרְצ' (מבצע, הצעה)"
+  - "אַרְצ' (אדמה, רצפה)"
+  answer: 1
+- kind: tip_card
+  titleHe: "{ar:ح} או {ar:ه}?"
+  bodyHe: |-
+    {ar:ح} (ח) היא ח חזקה מהגרון, כמו ח של דוברים מזרחיים. {ar:ه} (ה) היא נשיפה רכה.
+    {ar:حال} חַאל (מצב), {ar:هال} הַאל (הל, התבלין).
+  examples:
+  - ar: "حال"
+    heTranslit: "חַאל"
+    speaker: m
+  - ar: "هال"
+    heTranslit: "הַאל"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "هال"
+    heTranslit: "הַאל"
+    speaker: m
+  options:
+  - "הַאל (הל (תבלין))"
+  - "חַאל (מצב)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "حال"
+    heTranslit: "חַאל"
+    speaker: f
+  options:
+  - "הַאל (הל (תבלין))"
+  - "חַאל (מצב)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "هال"
+    heTranslit: "הַאל"
+    speaker: gilad
+  options:
+  - "הַאל (הל (תבלין))"
+  - "חַאל (מצב)"
+  answer: 0
+- kind: tip_card
+  titleHe: "ר מתגלגלת"
+  bodyHe: |-
+    את {ar:ر} אומרים בקצה הלשון, בגלגול, כמו ר ספרדית או ר של סבתא מרוקאית.
+    הר הישראלית, מהגרון, קרובה דווקא ל-{ar:غ}. מי שאומר אותה כך נשמע כאילו אמר ע'.
+  examples:
+  - ar: راس
+    heTranslit: רַאס
+  - ar: رز
+    heTranslit: רֻזּ
+- kind: tip_card
+  titleHe: "{ar:ح} או {ar:خ}?"
+  bodyHe: |-
+    {ar:ح} (ח) חלקה, מהגרון, בלי חרחור. {ar:خ} (ח') היא ה-ח העברית הרגילה (כמו כ רפה), עם חרחור מאחור בפה.
+    {ar:حال} חַאל (מצב), {ar:خال} ח'ַאל (אח של אמא).
+  examples:
+  - ar: "حال"
+    heTranslit: "חַאל"
+    speaker: m
+  - ar: "خال"
+    heTranslit: "ח'ַאל"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "حال"
+    heTranslit: "חַאל"
+    speaker: m
+  options:
+  - "חַאל (מצב)"
+  - "ח'ַאל (דוד (אח של אמא))"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "خال"
+    heTranslit: "ח'ַאל"
+    speaker: gilad
+  options:
+  - "חַאל (מצב)"
+  - "ח'ַאל (דוד (אח של אמא))"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "حال"
+    heTranslit: "חַאל"
+    speaker: f
+  options:
+  - "חַאל (מצב)"
+  - "ח'ַאל (דוד (אח של אמא))"
+  answer: 0
+- kind: tip_card
+  titleHe: "{ar:خ} או {ar:غ}?"
+  bodyHe: |-
+    {ar:خ} (ח') וְ-{ar:غ} (ע') נאמרות באותו מקום. {ar:غ} היא עם קול, כמו ר גרונית.
+    {ar:خالي} ח'ַאלִי (הדוד שלי), {ar:غالي} ע'ַאלִי (יקר).
+  examples:
+  - ar: "خالي"
+    heTranslit: "ח'ַאלִי"
+    speaker: m
+  - ar: "غالي"
+    heTranslit: "ע'ַאלִי"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "غالي"
+    heTranslit: "ע'ַאלִי"
+    speaker: m
+  options:
+  - "ע'ַאלִי (יקר)"
+  - "ח'ַאלִי (הדוד שלי)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "خالي"
+    heTranslit: "ח'ַאלִי"
+    speaker: f
+  options:
+  - "ע'ַאלִי (יקר)"
+  - "ח'ַאלִי (הדוד שלי)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "غالي"
+    heTranslit: "ע'ַאלִי"
+    speaker: gilad
+  options:
+  - "ח'ַאלִי (הדוד שלי)"
+  - "ע'ַאלִי (יקר)"
+  answer: 1

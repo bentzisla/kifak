@@ -177,3 +177,14 @@ exercises:
     text:
       ar: العفو! مع السلامة.
       heTranslit: אִלְעַפוּ! מַע אִסַּלַאמֶה.
+- kind: listen_type
+  # Longer dictation (full scan #20): a line of the previous unit's story, with its clip.
+  meaningHe: "היה אוטובוס אחד, והוא נסע לירושלים! באתי במונית."
+  audio:
+    ar: "كان في باص واحد، وكان رايح على القدس! جيت بالتكسي."
+    heTranslit: "כַּאן פִי בַּאס וַאחֵד, וְכַּאן רַאיֵח עַלַא אִלְאֻדְס! גִ'ית בִּתַּכְּסִי."
+    speaker: m
+  answers:
+  - "كان في باص واحد، وكان رايح على القدس! جيت بالتكسي."
+  answersTranslit:
+  - "כַּאן פִי בַּאס וַאחֵד, וְכַּאן רַאיֵח עַלַא אִלְאֻדְס! גִ'ית בִּתַּכְּסִי."

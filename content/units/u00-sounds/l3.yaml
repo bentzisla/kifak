@@ -1,0 +1,168 @@
+# Section 0, "צלילים" (docs/07 U00; full scan #22, MTH-01): minimal pairs heard in three voices (Hadi N, Salma,
+# Gilad), clips Ben chose in the ear-drill rounds (tools/tts-eleven/pilots/ear-drills.picks.json). The words are only
+# material for the ear: none is a lexicon item, nothing here is reviewed later. Off the guided path; opened from Practice.
+id: u00.l3
+type: listening
+titleHe: "תנועות ואות כפולה"
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: "התנועה שבין ִ ל-ֶ"
+  bodyHe: |-
+    בערבית יש רק שלוש תנועות קצרות: פתחה ({ar:َ}, a), צ'מה ({ar:ُ}, u) וכסרה ({ar:ِ}, i).
+    הכסרה היא אחת, אבל בדיבור היא זזה בין i ל-e. לאוזן עברית היא נשמעת "בין חיריק לסגול", וזה בסדר: זו אותה תנועה.
+    בתעתיק שלנו היא תמיד ִ. את ֶ כותבים רק כשאומרים e ממש, למשל בסוף {ar:قهوة} (אַהְוֶה).
+  examples:
+  - ar: بدّي قهوة
+    heTranslit: בִּדִּי אַהְוֶה
+- kind: tip_card
+  titleHe: "ֵי ו-וֹ, לא ay ו-aw"
+  bodyHe: |-
+    איפה שבערבית הכתובה יש ay או aw, בדיבור אומרים תנועה אחת ארוכה: ֵי (e ארוכה) או וֹ (o ארוכה).
+  examples:
+  - ar: بيت
+    heTranslit: בֵּית
+  - ar: يوم
+    heTranslit: יוֹם
+- kind: tip_card
+  titleHe: "{ar:ة} בסוף: e או a"
+  bodyHe: |-
+    {ar:ة} בסוף מילה נשמעת ברוב המילים e, ובתעתיק ֶה. אחרי אותיות גרוניות וכבדות כמו {ar:ع} היא נשמעת a, ובתעתיק ַה.
+  examples:
+  - ar: قهوة
+    heTranslit: אַהְוֶה
+  - ar: ساعة
+    heTranslit: סַאעַה
+- kind: tip_card
+  titleHe: "תנועה קצרה או ארוכה?"
+  bodyHe: |-
+    תנועה ארוכה ({ar:ا}, {ar:و}, {ar:ي}) נמשכת בערך פי שניים, וזה כל ההבדל.
+    {ar:جمل} ג'ַמַל (גמל), {ar:جمال} ג'ַמַאל (יופי).
+  examples:
+  - ar: "جَمَل"
+    heTranslit: "ג'ַמַל"
+    speaker: m
+  - ar: "جَمال"
+    heTranslit: "ג'ַמַאל"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "جَمَل"
+    heTranslit: "ג'ַמַל"
+    speaker: f
+  options:
+  - "ג'ַמַל (גמל)"
+  - "ג'ַמַאל (יופי)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "جَمال"
+    heTranslit: "ג'ַמַאל"
+    speaker: m
+  options:
+  - "ג'ַמַאל (יופי)"
+  - "ג'ַמַל (גמל)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "جَمَل"
+    heTranslit: "ג'ַמַל"
+    speaker: gilad
+  options:
+  - "ג'ַמַל (גמל)"
+  - "ג'ַמַאל (יופי)"
+  answer: 0
+- kind: tip_card
+  titleHe: "אות אחת או כפולה?"
+  bodyHe: |-
+    שַׁדָּה ({ar:ّ}) מעל אות אומרת שמחזיקים אותה רגע. בתעתיק היא דגש.
+    {ar:حمام} חַמַאם (יונים), {ar:حمّام} חַמַּאם (מקלחת, שירותים).
+  examples:
+  - ar: "حَمام"
+    heTranslit: "חַמַאם"
+    speaker: m
+  - ar: "حَمّام"
+    heTranslit: "חַמַּאם"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "حَمّام"
+    heTranslit: "חַמַּאם"
+    speaker: f
+  options:
+  - "חַמַּאם (מקלחת, שירותים)"
+  - "חַמַאם (יונים)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "حَمام"
+    heTranslit: "חַמַאם"
+    speaker: m
+  options:
+  - "חַמַּאם (מקלחת, שירותים)"
+  - "חַמַאם (יונים)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "حَمّام"
+    heTranslit: "חַמַּאם"
+    speaker: gilad
+  options:
+  - "חַמַּאם (מקלחת, שירותים)"
+  - "חַמַאם (יונים)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "كَلْب"
+    heTranslit: "כַּלְבּ"
+    speaker: f
+  options:
+  - "כַּלְבּ (כלב)"
+  - "אַלְבּ (לב)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "أَرْض"
+    heTranslit: "אַרְצ'"
+    speaker: f
+  options:
+  - "אַרְצ' (אדמה, רצפה)"
+  - "עַרְצ' (מבצע, הצעה)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "حال"
+    heTranslit: "חַאל"
+    speaker: f
+  options:
+  - "הַאל (הל (תבלין))"
+  - "חַאל (מצב)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "خالي"
+    heTranslit: "ח'ַאלִי"
+    speaker: m
+  options:
+  - "ע'ַאלִי (יקר)"
+  - "ח'ַאלִי (הדוד שלי)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "صيف"
+    heTranslit: "צֵיף"
+    speaker: gilad
+  options:
+  - "סֵיף (חרב)"
+  - "צֵיף (קיץ)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "تين"
+    heTranslit: "תִין"
+    speaker: gilad
+  options:
+  - "טִין (בוץ)"
+  - "תִין (תאנים)"
+  answer: 1

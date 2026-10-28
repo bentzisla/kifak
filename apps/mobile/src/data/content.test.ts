@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { CourseBundle } from '@app/content-schema';
 
-import { applyPacks, buildPath, bundledUnitIds, characterVoicesOf, course, getLesson, getUnit, lexicon, onContentChanged, setContentGender } from './content';
+import { applyPacks, buildPath, bundledUnitIds, characterVoicesOf, course, getLesson, getUnit, lexicon, onContentChanged, setContentGender, soundLessons } from './content';
 import type { CorePack, UnitPack } from './packs/types';
 
 /** content.ts is the one place the app reads the course from: downloaded packs must show up through its unchanged API. */
@@ -12,7 +12,8 @@ const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o)) as T;
 
 const bundledCourse = course;
 const bundledLexicon = lexicon;
-const firstId = bundledUnitIds[0]!;
+// The first unit on the guided path (u00, Section 0, is bundled but off the path).
+const firstId = bundledUnitIds.find((id) => id !== 'u00')!;
 const lastId = bundledUnitIds[bundledUnitIds.length - 1]!;
 const bundledSteps = buildPath(true);
 
@@ -31,9 +32,15 @@ afterEach(() => {
 });
 
 describe('content source', () => {
+  it('keeps Section 0 (u00) off the guided path, and soundLessons lists its lessons', () => {
+    expect(buildPath(true).some((st) => st.kind === 'lesson' && st.lessonId.startsWith('u00.'))).toBe(false);
+    expect(buildPath(false)[0]).toEqual({ kind: 'lesson', lessonId: 'u01.l1' });
+    expect(soundLessons().map((l) => l.id)).toEqual(['u00.l1', 'u00.l2', 'u00.l3']);
+  });
+
   it('serves the bundled course until packs are applied', () => {
     expect(course.units.map((u) => u.id)).toEqual(bundledUnitIds);
-    expect(getUnit(firstId)).toBe(course.units[0]);
+    expect(getUnit(firstId)).toBe(course.units[bundledUnitIds.indexOf(firstId)]);
     expect(applyPacks({ units: [] }).ignored).toEqual([]);
     expect(course).toBe(bundledCourse);
   });
@@ -47,7 +54,7 @@ describe('content source', () => {
     expect(characterVoicesOf(`checkpoint.${firstId}`)).toBe(true);
     expect(characterVoicesOf(`unittest.${firstId}`)).toBe(true);
     const flagged = course.units.filter((u) => u.characterVoices).map((u) => u.id);
-    expect(flagged.every((id) => id === firstId || Number(id.slice(1)) >= 27)).toBe(true);
+    expect(flagged.every((id) => id === firstId || id === 'u00' || Number(id.slice(1)) >= 27)).toBe(true);
   });
 
   it('serves a downloaded unit through getUnit, getLesson, course and buildPath, and tells the listeners', () => {
@@ -60,16 +67,16 @@ describe('content source', () => {
     expect(report.used.units).toEqual([firstId]);
     expect(listener).toHaveBeenCalledTimes(1);
     expect(getUnit(firstId)!.titleHe).toBe('כותרת חדשה');
-    expect(course.units[0]!.titleHe).toBe('כותרת חדשה');
+    expect(course.units[bundledUnitIds.indexOf(firstId)]!.titleHe).toBe('כותרת חדשה');
     expect(course.units.map((u) => u.id)).toEqual(bundledUnitIds);
     expect(getLesson(keep[0]!)).toEqual(edited.unit.lessonsData[0]);
     expect(buildPath(true).filter((s) => s.kind === 'lesson' && keep.includes(s.lessonId))).toHaveLength(keep.length);
-    expect(getUnit(bundledUnitIds[1]!)).toEqual(bundledCourse.units[1]);
+    expect(getUnit(bundledUnitIds[2]!)).toEqual(bundledCourse.units[2]);
 
     // applying nothing puts the bundle back (a rollback)
     applyPacks({ units: [] });
     expect(listener).toHaveBeenCalledTimes(2);
-    expect(getUnit(firstId)!.titleHe).toBe(bundledCourse.units[0]!.titleHe);
+    expect(getUnit(firstId)!.titleHe).toBe(bundledCourse.units[bundledUnitIds.indexOf(firstId)]!.titleHe);
     expect(course).toBe(bundledCourse);
     expect(buildPath(true)).toEqual(bundledSteps);
 

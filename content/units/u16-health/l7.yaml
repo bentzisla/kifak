@@ -1,0 +1,129 @@
+# Transformation drill (full scan #21, MTH-05, PED-05): one sentence in four forms, heard, built and then changed
+# from memory. Clips: the ear-drill takes Ben chose (tools/tts-eleven/pilots/ear-drills.picks.json). No new items.
+id: u16.l7
+type: grammar
+titleHe: "עייף או עייפה?"
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: "לגבר, לאישה, עליו, עליה"
+  bodyHe: |-
+    {ar:تعبان} לגבר, {ar:تعبانة} לאישה. {ar:إنتَ} / {ar:إنتِ} כשמדברים אליהם, {ar:هو} / {ar:هي} כשמדברים עליהם.
+  examples:
+  - ar: "إنتَ تعبان؟"
+    heTranslit: "אִנְתֶה תַּעְבַּאן?"
+    speaker: f
+  - ar: "إنتِ تعبانة؟"
+    heTranslit: "אִנְתִ תַּעְבַּאנֶה?"
+    speaker: f
+  - ar: "هو تعبان."
+    heTranslit: "הֻוֶּה תַּעְבַּאן."
+    speaker: m
+  - ar: "هي تعبانة."
+    heTranslit: "הִיֶּה תַּעְבַּאנֶה."
+    speaker: f
+- kind: listen_select
+  prompt:
+    ar: "إنتَ تعبان؟"
+    heTranslit: "אִנְתֶה תַּעְבַּאן?"
+    speaker: f
+  options:
+  - "אתה עייף?"
+  - "את עייפה?"
+  - "הוא עייף."
+  - "היא עייפה."
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "إنتِ تعبانة؟"
+    heTranslit: "אִנְתִ תַּעְבַּאנֶה?"
+    speaker: f
+  options:
+  - "אתה עייף?"
+  - "את עייפה?"
+  - "הוא עייף."
+  - "היא עייפה."
+  answer: 1
+- kind: tile_build
+  promptHe: "(לגבר) אתה עייף?"
+  answer:
+    ar: "إنتَ تعبان؟"
+    heTranslit: "אִנְתֶה תַּעְבַּאן?"
+    speaker: f
+  distractors:
+  - هي
+  - تعبانة
+- kind: say_he_to_ar
+  promptHe: "(לאישה) את עייפה?"
+  target:
+    ar: "إنتِ تعبانة؟"
+    heTranslit: "אִנְתִ תַּעְבַּאנֶה?"
+    speaker: f
+- kind: listen_select
+  prompt:
+    ar: "هو تعبان."
+    heTranslit: "הֻוֶּה תַּעְבַּאן."
+    speaker: m
+  options:
+  - "אתה עייף?"
+  - "את עייפה?"
+  - "הוא עייף."
+  - "היא עייפה."
+  answer: 2
+- kind: say_he_to_ar
+  promptHe: "ועכשיו עליו: הוא עייף."
+  target:
+    ar: "هو تعبان."
+    heTranslit: "הֻוֶּה תַּעְבַּאן."
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "هي تعبانة."
+    heTranslit: "הִיֶּה תַּעְבַּאנֶה."
+    speaker: f
+  options:
+  - "אתה עייף?"
+  - "את עייפה?"
+  - "הוא עייף."
+  - "היא עייפה."
+  answer: 3
+- kind: say_he_to_ar
+  promptHe: "ועכשיו עליה: היא עייפה."
+  target:
+    ar: "هي تعبانة."
+    heTranslit: "הִיֶּה תַּעְבַּאנֶה."
+    speaker: f
+- kind: tile_build
+  promptHe: "(לאישה) את עייפה?"
+  answer:
+    ar: "إنتِ تعبانة؟"
+    heTranslit: "אִנְתִ תַּעְבַּאנֶה?"
+    speaker: f
+  distractors:
+  - هو
+  - تعبان
+- kind: tile_build
+  promptHe: "הוא עייף."
+  answer:
+    ar: "هو تعبان."
+    heTranslit: "הֻוֶּה תַּעְבַּאן."
+    speaker: m
+  distractors:
+  - هي
+  - تعبانة
+- kind: tile_build
+  promptHe: "היא עייפה."
+  answer:
+    ar: "هي تعبانة."
+    heTranslit: "הִיֶּה תַּעְבַּאנֶה."
+    speaker: f
+  distractors:
+  - هو
+  - تعبان
+- kind: say_he_to_ar
+  promptHe: "(לגבר) אתה עייף?"
+  target:
+    ar: "إنتَ تعبان؟"
+    heTranslit: "אִנְתֶה תַּעְבַּאן?"
+    speaker: f

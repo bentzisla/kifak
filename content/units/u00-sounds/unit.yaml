@@ -1,0 +1,18 @@
+# Section 0, "צלילים" (docs/07 U00; full scan #22, MTH-01): minimal pairs heard in three voices (Hadi N, Salma,
+# Gilad), clips Ben chose in the ear-drill rounds (tools/tts-eleven/pilots/ear-drills.picks.json). The words are only
+# material for the ear: none is a lexicon item, nothing here is reviewed later. Off the guided path; opened from Practice.
+id: u00
+section: 0
+titleHe: צלילים
+goalHe: 'לשמוע את הצלילים של הערבית שאין בעברית, ולהבדיל בין מילים שנבדלות בצליל אחד.'
+canDoHe:
+- 'לשמוע את ההבדל בין {ar:ع} ל-{ar:ء}, בין {ar:ح} ל-{ar:ه} ול-{ar:خ}'
+- 'לזהות את האותיות הכבדות: {ar:ص}, {ar:ط}, {ar:ض}'
+- 'לשמוע תנועה ארוכה ואות כפולה'
+frames: []
+newItems: []
+characterVoices: true
+lessons:
+- l1
+- l2
+- l3

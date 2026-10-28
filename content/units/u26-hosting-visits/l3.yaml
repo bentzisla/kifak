@@ -205,3 +205,14 @@ exercises:
   audio: c.3a_rriha
   answers:
   - ع الريحة
+- kind: listen_type
+  # Longer dictation (full scan #20): a line of the previous unit's story, with its clip.
+  meaningHe: "ואני חזרתי היום מהחופשה. הייתי בעכו חודש."
+  audio:
+    ar: "وأنا رجعت اليوم من الإجازة. كنت في عكّا شهر."
+    heTranslit: "וַאנַא רְגִ'עְת אִלְיוֹם מִן אִלְאִגַ'אזֶה. כֻּנְת פִי עַכַּא שַהְר."
+    speaker: f
+  answers:
+  - "وأنا رجعت اليوم من الإجازة. كنت في عكّا شهر."
+  answersTranslit:
+  - "וַאנַא רְגִ'עְת אִלְיוֹם מִן אִלְאִגַ'אזֶה. כֻּנְת פִי עַכַּא שַהְר."
