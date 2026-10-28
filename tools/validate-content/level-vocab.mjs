@@ -5,10 +5,32 @@
 import fs from 'fs';
 import path from 'path';
 import { parse as parseYaml } from 'yaml';
+import { normalizeArabic } from './answer-normalize.mjs';
 
 export const LEVEL_VOCAB_FILE = 'reference/level-vocab.yaml';
 const UNIT_RE = /^u\d\d$/;
-const WORD_KEYS = new Set(['level', 'ar', 'he', 'items', 'plan', 'catchUp', 'late', 'belongs', 'note']);
+const WORD_KEYS = new Set(['level', 'ar', 'he', 'items', 'plan', 'catchUp', 'late', 'belongs', 'note', 'lemma']);
+/** Every Arabic form an item teaches or accepts: text (both genders, each side of "A / B"), hearAlso, acceptedVariants. */
+function itemForms(item) {
+  const out = [];
+  const add = (t) => {
+    if (typeof t === 'string') out.push(t);
+    else if (t && typeof t === 'object') {
+      if (typeof t.ar === 'string') out.push(t.ar);
+      if (t.byGender) { add(t.byGender.m); add(t.byGender.f); }
+    }
+  };
+  add(item.text);
+  for (const h of item.hearAlso ?? []) add(h);
+  for (const v of item.acceptedVariants ?? []) add(v);
+  return out.flatMap((s) => s.split(/\s*\/\s*/)).map((s) => normalizeArabic(s.replace(/_{3}/g, ' ')).trim());
+}
+/** True when `ar` is one of the forms, or a whole word sequence inside one (هلّق in هلّق بدّي قهوة does not count: a
+ * listed word must be what the item teaches, so only multi-word forms built around it match). */
+const formsInclude = (forms, ar) => {
+  const w = normalizeArabic(ar).trim();
+  return forms.some((f) => f === w || ` ${f} `.includes(` ${w} `));
+};
 const unitOf = (lessonId) => (typeof lessonId === 'string' ? lessonId.slice(0, 3) : null);
 
 /**
@@ -58,6 +80,7 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
     stats.count++;
     const hasItems = w.items !== undefined, hasPlan = w.plan !== undefined, hasCatchUp = w.catchUp !== undefined;
     if (hasItems + hasPlan + hasCatchUp !== 1) return report.error(file, where, `${label}: give exactly one of items (the lexicon items that teach it), plan (an unwritten unit that will) or catchUp (the released unit whose catch-up lesson will)`);
+    if (!hasItems && w.lemma !== undefined) report.error(file, where, `${label}: lemma is for a taught word (items)`);
     if (hasCatchUp) {
       if (!UNIT_RE.test(w.catchUp)) return report.error(file, where, `${label}: catchUp must be a unit id like u07`);
       if (!unitIds.has(w.catchUp)) report.error(file, where, `${label}: catchUp ${w.catchUp} is not a unit yet; use plan for a unit that is not written`);
@@ -69,6 +92,11 @@ export function checkLevelVocab(contentDir, lexicon, unitIds, report) {
     if (hasItems) {
       if (!Array.isArray(w.items) || w.items.length === 0) return report.error(file, where, `${label}: items must be a non-empty list of lexicon ids`);
       if (w.late !== undefined) report.error(file, where, `${label}: late is only for a planned word (a taught word's unit is known)`);
+      if (w.lemma !== undefined && w.lemma !== true) report.error(file, where, `${label}: lemma is true or absent`);
+      const known = w.items.map((id) => lexicon.get(id)).filter(Boolean);
+      if (w.lemma !== true && typeof w.ar === 'string' && known.length === w.items.length && !formsInclude(known.flatMap((e) => itemForms(e.item)), w.ar)) {
+        report.error(file, where, `${label}: none of ${w.items.join(', ')} teaches or accepts ${w.ar}; list the form the course teaches, or lemma: true when ar is the dictionary form of what the items teach`);
+      }
       let first = null;
       for (const id of w.items) {
         const entry = lexicon.get(id);
