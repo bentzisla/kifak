@@ -81,30 +81,30 @@ From [docs/audit/2026-10-25-full-scan](audit/2026-10-25-full-scan/README.md) (§
 | CA-05 | Is قريب also said adverbially for a feminine place ("nearby": الصيدلية قريب)? The wave-1 tip now says قريبة / بعيدة are said too. | u05 tip, `g.place_words` | Nothing more |
 | CA-06 | Number + noun: short forms before a noun (تلات / خمس شيكل) and teens in -ar (سبعطعشر شيكل), where the course drills citation forms (خمسة شيكل, سبعطعش شيكل). | u06 throughout | Keep; accept the short forms where typed |
 | CA-19 | `c.allah_ysalmak`: arVocalized يِسْلَمَك vs heTranslit יְסַלְמַכּ; is it ysallmak (يسلّمك)? | `items.yaml` | Keep |
-| CA-22 | u08 checkpoint questions: is كيف كريم؟ natural, or كيفو كريم؟ / شو أخبار كريم؟ | u08 `unit.yaml` checkpoint | Rewrite the scene from taught lines if needed |
+| CA-22 | u08 checkpoint questions: is كيف كريم؟ natural, or كيفو كريم؟ / شو أخبار كريم؟ | u08 `unit.yaml` checkpoint | Done 2026-10-28 (R1): Samira answers "why now?" with لأنّو بعدين ما عندي وقت. كيف كريم؟ is unchanged and still waits |
 | CA-31 | "يسار is never said" (u05 tip): ع اليسار is heard in cities too? And ع اليمين / ع الشمال as the taught pair. | u05 l3 tip, `w.shmaal` | Tip softened (2026-10-28) |
 | CA-34 | Feminine professions: elided (מְהַנְדְסֶה) or not (טַאלִבֶה, מְעַלֵּמֶה)? | `items.u02.yaml` | Keep |
 | CB-14 | سلامتك: סַלַאמְתַכּ (two earlier answers) or סַלַאמִתַכּ (the course)? | `c.salamtak`, u16 l3/l5/l6 | Keep |
 | CB-22 | امبارح labelled "מצרית" on `w.mbareh`: everyday Palestinian too? | `items.u11.yaml` | Keep the label until checked |
 | CB-26 | وظيفة glossed only "שיעורי בית"; is أنا كمان عندي وظيفة natural after "do you work?" | u12 catch-up (`w.wazeefe`, l7) | Gloss "משרה" added (2026-10-28) |
-| CB-28 | u12.l10 dialogue: "I only watch" then "I always lose"; is بس أنا ما بعرف ألعب كورة natural? | u12 l10 | Rewrite from taught lines |
-| Dialogues | Lines that do not follow each other: u15.l5 phone call (CB-02), u12.l5 job question (CB-08), u16.l5 ending (CB-17), u17.l5 (CC-1704), u18.l5 (CC-1805), u19.l5 (CC-1902), u21.l5 (CC-2104), u17.l6 story ending (CC-1705). | those lessons | Rewrite from taught lines; a native read-through of turn-taking later |
+| CB-28 | u12.l10 dialogue: "I only watch" then "I always lose" | u12 l10 | Done 2026-10-28 (R1): the learner says بس أنا ما بلعب منيح! Is it natural? |
+| Dialogues | Lines that did not follow each other, rewritten 2026-10-28 (R1) from taught Arabic: u15.l5 phone call (CB-02: Karim asks what you want, sends the address and the photo; الخطّ مشغول stays in its own exercises), u12.l5 (CB-08: شو بتشتغل هون؟, بكتب برنامج على الكمبيوتر, also in the u12.l6 story), u16.l5 (CB-17: ends يسلمو! مع السلامة!), u17.l5 (CC-1704: Samira asks وقبل شوي شو عملت؟), u18.l5 (CC-1805: مين إجا معك؟, Samira says goodbye), u19.l5 (CC-1902: Samira asks ليش؟ instead of لسّا؟), u21.l5 (CC-2104: أحلى من بيتي, تعال بكرا الصبح!), u17.l6 story (CC-1705: بطبخ كمان مرّة; كتير! kept). A native read of turn-taking, and of على الكمبيوتر, still waits | those lessons | Done (Ben hears each new clip) |
 | CC-1706 | كلت hear-also: כִּלְת or כַּלְת? | `items.u17.yaml` | Keep |
 | CC-1905 | لسّا: gloss only "עוד לא"? hear-also لسه as לִסֶּה? | `items.u19.yaml` | Gloss "עדיין" added (2026-10-28) |
 | CC-2004 | ناوي أسبح على البحر: natural, or بالبحر? | u20 l5 | Keep; accept the variant if attested |
-| CC-2103 | Answer to شو لونها؟: also زرقا. / السيّارة زرقا.? | u21 l3 | Accepting them adds `expected` lines, so new clips: with the dialogue rewrites |
-| CC-2201 | fill_gap: الناس كانت is a correct agreement too? | u22 l4 | With the dialogue rewrites (an option change can add a clip) |
+| CC-2103 | Answer to شو لونها؟: also زرقا. / السيّارة زرقا.? | u21 l3 | Done 2026-10-28 (R1): both accepted (both forms are taught) |
+| CC-2201 | fill_gap: الناس كانت is a correct agreement too? | u22 l4 | Done 2026-10-28 (R1): the distractor كانت became كنت |
 | CC-2203 | كنت جوعانة كتير while still waiting to eat: صرت / أنا جوعانة? | u22 l6 | Keep |
 | CC-2301 | Missing correct answers: مش مسموح أدخل هلّق, مسموح آكل هون, ممنوع تدخّن هون and their word orders. | u23 l3, l4 | ممكن آكل هون؟ accepted in u23.l4 (2026-10-28, taught words); the rest wait |
 | CC-2401 | شو عملت جودي؟ transliterated "I/you did" (עְמִלְת); she did is עִמְלַת. The clip probably says ʕmilt too. | u24 l6 | Fix heTranslit; new take for Ben |
-| CC-2402 | Closing answer about Judy in the first person: جودي راحت … وبعدين أكلت (she ate, אַכְלַת)? | u24 l6 | Change the prompt to "what did Judy tell?" |
+| CC-2402 | Closing answer about Judy in the first person: جودي راحت … وبعدين أكلت (she ate, אַכְלַת)? | u24 l6 | Done 2026-10-28 (R1): the prompt now asks what Judy says, so the first person fits |
 | CC-2406 | عشان: עַשַּׁאן or עַשַאן? | `items.u24.yaml` | Keep |
 | CD-02 | توفّى or the spoken اتوفّى? | `c.itwaffa`, u27 | Keep |
 | CD-11 | About 80 open questions in u26–u29 (بعتذر z/d, إذا iza/ida, عرس ʕurs/ʕirs, the coffee and sugar terms…), in their `unit.yaml` TODOs and spec §11. | u26–u29 | Counted in §6–§7 |
 | CD-12 | The 3rd-person suffix: ـو or ـه in writing (منوّر بأهلو / بأهله, عندو / عنده)? The sound is the same. | u25–u29 | Keep both until decided |
 | CD-14 | صحّتين over coffee (u29.l6) vs u25's rule (صحّة for a drink): which is natural? | u29 l6 | Keep |
 | CD-15 | Feminine kasra placement: يعطيكِ / قلبكِ vs بيتِك / حالِك. | u25–u29 | Keep (with K35 q20) |
-| CD-18 | سفرة دايمة after an order in Abu Samir's café (it is a host's formula at home). | u25 l5 | Set the scene at his home |
+| CD-18 | سفرة دايمة after an order in Abu Samir's café (it is a host's formula at home). | u25 l5 | Done 2026-10-28 (R1): the learner ends with لأ، شكرا. الله يخلّيك! (سفرة دايمة stays in l2–l3) |
 | CD-27 | اتجوّز (Cairene-looking) or تجوّز? | `c.itjawwaz`, u27, u28 | Keep |
 | CX-02 | Arabic for the missing core verb forms: ما بفهم, بشوفك بكرا, شو بتعمل؟ بعمل…, بياكل, بنام بكّير, باجي بكرا. | new catch-up lessons | Listed as catch-up words (PR 212); written as draft (ADR 0024 §4) |
 | SRC-05 | الظهر as אִטּ'ֻהְר (iẓ-ẓuhr) or iḍ-ḍuhr? Also لحظة, نظّارات. | `w.elduhr`, u11, u16 tips | Keep |

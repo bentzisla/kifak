@@ -121,10 +121,10 @@ exercises:
       heTranslit: אַהְלֵין! שוּ צַאר אִלְיוֹם?
   - speaker: user
     text:
-      ar: ما رحت على الشغل. الباص ما إجا.
-      heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל. אִלְבַּאס מַא אִגַ'א.
+      ar: ما رحت على الشغل.
+      heTranslit: מַא רֻחְת עַלַא אִשֻּׁע'וֹל.
     userTask: say
-    hintHe: 'לא הלכתי לעבודה. האוטובוס לא בא.'
+    hintHe: 'לא הלכתי לעבודה.'
   - speaker: samira
     text:
       ar: ليش ما رحت؟ / ليش ما رحتي؟
@@ -192,8 +192,8 @@ exercises:
           heTranslit: מִש רַאיְחַה. מִש רַח אַרוּח הַלַּא.
   - speaker: samira
     text:
-      ar: لسّا؟
-      heTranslit: לִסַּא?
+      ar: ليش؟
+      heTranslit: לֵיש?
   - speaker: user
     text:
       ar: لسّا ما نمت. صرت تعبان. / صرت تعبانة. ما زبط ولا إشي. مع السلامة.

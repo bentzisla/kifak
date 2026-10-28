@@ -1,0 +1,254 @@
+[
+ {
+  "key": "eb935fee7dd0e48a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأنّو بعدين ما عندي وقت.",
+  "sent": "لأنّو بعدين ما عندي وَءْت."
+ },
+ {
+  "key": "b92f590cfd53ba15",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس أنا ما بلعب منيح!",
+  "sent": "بس أنا ما بلعب منيح!"
+ },
+ {
+  "key": "dd01aceceb5dc5b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه. شو بتشتغل هون؟",
+  "sent": "آه. شو بتشتغل هون؟"
+ },
+ {
+  "key": "f665f756d705cfa1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مبرمج. بكتب برنامج على الكمبيوتر.",
+  "sent": "أنا مبرمج. بكتب برنامج على الكمبيوتر."
+ },
+ {
+  "key": "4a1bc24edb28273b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشتغل كلّ يوم على الكمبيوتر. بكتب برنامج.",
+  "sent": "بَشْتْغِل كُلّ يوم على الكمبيوتر. بكتب برنامج."
+ },
+ {
+  "key": "2cc80ff667238f21",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق منيح. شو بدّك؟",
+  "sent": "هلّأ منيح. شو بِدَّك؟"
+ },
+ {
+  "key": "2569e848ac371713",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هلّق منيح. شو بدِّك؟",
+  "sent": "هلّأ منيح. شو بِدِّك؟"
+ },
+ {
+  "key": "3a7ce48eec3a5c19",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ابعتلي العنوان على الواتساب.",
+  "sent": "ابعتلي العنوان على الواتساب."
+ },
+ {
+  "key": "9abd8aeca50ed41b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. ببعت العنوان هلّق.",
+  "sent": "تمام. ببعت العنوان هلّأ."
+ },
+ {
+  "key": "d996e0012af3c334",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وابعتلي الصورة كمان.",
+  "sent": "وابعتلي الصورة كمان."
+ },
+ {
+  "key": "5397145783be03f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوف الرسالة. العنوان والصورة على الواتساب.",
+  "sent": "شوف الرسالِهْ. العنوان والصورة على الواتساب."
+ },
+ {
+  "key": "05bd32705e3522ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوفي الرسالة. العنوان والصورة على الواتساب.",
+  "sent": "شوفي الرسالِهْ. العنوان والصورة على الواتساب."
+ },
+ {
+  "key": "8c7d9deb13000662",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يسلمو! مع السلامة!",
+  "sent": "يسلمو! مع السلامِهْ!"
+ },
+ {
+  "key": "3e6b80236a77a023",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! وقبل شوي شو عملت؟",
+  "sent": "تمام! وأَبْل شوي شو عْمِلْت؟"
+ },
+ {
+  "key": "6b558319eb979fb9",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام! وقبل شوي شو عملتي؟",
+  "sent": "تمام! وأَبْل شوي شو عملتي؟"
+ },
+ {
+  "key": "9b320f913d1daccf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعالي بكرا. بطبخ كمان مرّة.",
+  "sent": "تعالي بكرا. بطبخ كمان مرّة."
+ },
+ {
+  "key": "42a92bd7da95b20f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مين إجا معك؟",
+  "sent": "مين إجا معك؟"
+ },
+ {
+  "key": "09bbb503c4888955",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مين إجا معكِ؟",
+  "sent": "مين إجا معِك؟"
+ },
+ {
+  "key": "d790e016c8925562",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قلت: منيح. وصرت تعبان.",
+  "sent": "أنا أُلْت: منيح. وصرت تعبان."
+ },
+ {
+  "key": "e4a765fbd5b55454",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا قلت: منيح. وصرت تعبانة.",
+  "sent": "أنا أُلْت: منيح. وصرت تعبانِهْ."
+ },
+ {
+  "key": "b76b839cee3e10fd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما رحت على الشغل.",
+  "sent": "ما رُحْت على الشغل."
+ },
+ {
+  "key": "59fe4225ad785526",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ليش؟",
+  "sent": "ليش؟"
+ },
+ {
+  "key": "7c7f0f716ec0660b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "زرقا.",
+  "sent": "زرأا."
+ },
+ {
+  "key": "72c42b94c6d54648",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "السيّارة زرقا.",
+  "sent": "السيّارة زرأا."
+ },
+ {
+  "key": "cf40b38d8dbcd176",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حلوة! هي أحلى من بيتي.",
+  "sent": "حلوِهْ! هِيِّهْ أحلى من بيتي."
+ },
+ {
+  "key": "45631dbb90017225",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعال بكرا الصبح!",
+  "sent": "تعال بكرا الصبح!"
+ },
+ {
+  "key": "60979662a460ff53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تعالي بكرا الصبح!",
+  "sent": "تعالي بكرا الصبح!"
+ },
+ {
+  "key": "6f1c3de82e2d50f4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، شكرا. الله يخلّيك!",
+  "sent": "لأ، شكرا. الله يخلّيك!"
+ }
+]

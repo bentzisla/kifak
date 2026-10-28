@@ -265,8 +265,8 @@ Waves 0–2 are done, and so is most of waves 3–4 (PR 212, see §3). Ben, 2026
 
 | Step | Content | Findings | Needs |
 |---|---|---|---|
-| R1 | Dialogues and stories that do not hold together, rewritten from lines the course already teaches (preferably lines with clips) | CB-02, CB-08, CB-17, CB-28, CC-1704, CC-1705, CC-1805, CC-1902, CC-2104, CC-2402, CA-22, CD-18 | Ben's ear for new clips |
-| R2 | **Done 2026-10-28** in part: glosses "משרה" (CB-26) and "עדיין" (CC-1905), the u05 يسار tip softened (CA-31), ممكن آكل هون؟ accepted (CC-2301). CC-2103 and CC-2201 add or change played lines, so they go with R1's clips | backlog §5 | nothing |
+| R1 | **Content done 2026-10-28; waits on clips.** Dialogues and stories that did not hold together, rewritten from taught Arabic (backlog §5 says how), plus CC-2103 and CC-2201: 28 new clip keys, silent until Ben picks their ElevenLabs takes | CB-02, CB-08, CB-17, CB-28, CC-1704, CC-1705, CC-1805, CC-1902, CC-2104, CC-2402, CA-22, CD-18, CC-2103, CC-2201 | Ben's ear for the 28 clips |
+| R2 | **Done 2026-10-28**: glosses "משרה" (CB-26) and "עדיין" (CC-1905), the u05 يسار tip softened (CA-31), ممكن آكل هون؟ accepted (CC-2301). CC-2103 and CC-2201 went with R1 | backlog §5 | nothing |
 | R3 | **Done 2026-10-28.** Validator: a taught word in `level-vocab.yaml` must be one of its items' forms, or carry `lemma: true` (66 rows); 8 rows now name the taught form (دان, احدعش, ثلطعش, ولّا, آخر الأسبوع, جدّي, معلّم, قهوة) | SRC-06 | nothing |
 | R4 | Recycling: recall sentences of earlier units in u17–u24 (`say_he_to_ar`, existing Arabic only, ADR 0019); the catch-up lessons of the core verbs (CX-02) written as draft | CX-03, CC-X02, CX-02 | Ben's ear for catch-up clips |
 | R5 | Unit specs synced with the content, or marked "content is the authority" | CB-10, CA-33, CD-28 | nothing |
