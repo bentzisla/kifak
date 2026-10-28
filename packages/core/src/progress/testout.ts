@@ -114,7 +114,7 @@ export function testOutOffer(input: {
 // ---- the unit test --------------------------------------------------------------------------------
 
 /** Kinds a unit test never uses: teaching-only cards, dialogues and stories (as in a review), and speaking (the test is silent). */
-const EXCLUDED_KINDS: ReadonlySet<string> = new Set<string>([...REVIEW_EXCLUDED_KINDS, ...SPEAK_KINDS]);
+const EXCLUDED_KINDS: ReadonlySet<Exercise['kind']> = new Set([...REVIEW_EXCLUDED_KINDS, ...SPEAK_KINDS]);
 
 /** A unit test passes at `UNIT_TEST_PASS_SCORE` first-try accuracy or better. */
 export function passesUnitTest(accuracy: number): boolean {

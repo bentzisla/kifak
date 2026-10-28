@@ -3,6 +3,7 @@ import { normalizeArabic } from '../answer-match/arabic';
 import { normalizeTranslit } from '../answer-match/translit';
 import { resolveGender } from '../engine/answers';
 import { constituentMatches } from '../engine/constituents';
+import { kindTraits, kindsWhere } from '../engine/kinds';
 import { heG } from './gendered';
 import {
   arabicTokenSpans,
@@ -57,15 +58,12 @@ export interface TapGloss {
  */
 export type GlossHintMode = 'none' | 'exercise' | 'items';
 
-const EXERCISE_HINT_KINDS: ReadonlySet<Exercise['kind']> = new Set(['listen_select', 'read_select', 'translate_select', 'what_would_you_say', 'tile_build_he']);
-const ITEM_HINT_KINDS: ReadonlySet<Exercise['kind']> = new Set(['tile_build', 'type_ar', 'say_he_to_ar', 'fill_gap', 'dialogue']);
-
 /** The exercises in which a gloss can be a hint (either mode). */
-export const HINT_KINDS: ReadonlySet<Exercise['kind']> = new Set([...EXERCISE_HINT_KINDS, ...ITEM_HINT_KINDS]);
+export const HINT_KINDS: ReadonlySet<Exercise['kind']> = kindsWhere('glossHint', (h) => h !== null);
 
 export function glossHintMode(kind: Exercise['kind'] | undefined, answered: boolean): GlossHintMode {
   if (answered || kind === undefined) return 'none';
-  return EXERCISE_HINT_KINDS.has(kind) ? 'exercise' : ITEM_HINT_KINDS.has(kind) ? 'items' : 'none';
+  return kindTraits(kind).glossHint ?? 'none';
 }
 
 /** True when a gloss in `kind` can be a hint now (`glossHintMode` is not `none`). */

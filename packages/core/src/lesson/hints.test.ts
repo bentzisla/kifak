@@ -1,7 +1,7 @@
-import type { WordGloss } from '@app/core';
 import { describe, expect, it } from 'vitest';
 
-import { inGlossSpan, isGlossActive, isRevealedAt, nextGlossHint, revealedOf, submitHintMode, withRevealed, type GlossHint } from './glossHint';
+import { inGlossSpan, isGlossActive, isRevealedAt, nextGlossHint, revealedOf, submitHintMode, withRevealed, type GlossHint } from './hints';
+import type { WordGloss } from '../text/word-gloss';
 
 const g = (he: string): WordGloss => ({ itemId: 'c.x', ar: 'كتبت', he });
 

@@ -32,7 +32,9 @@ export const EXERCISE_KINDS = [
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
   'match_pairs', 'fill_gap', 'speak', 'say_he_to_ar', 'speak_respond', 'what_would_you_say', 'dialogue', 'story',
 ];
-const PRODUCTION_KINDS = new Set([
+// The authoring rule's production share (CLAUDE.md "≥ 50% production"): speaking and dialogues count as the learner
+// producing Arabic. Wider than core's `production` trait (`KIND_TRAITS`, engine/kinds.ts), which is about built or typed Arabic.
+const AUTHORING_PRODUCTION_KINDS = new Set([
   'tile_build', 'tile_build_he', 'type_ar', 'type_translit', 'listen_type',
   'speak', 'say_he_to_ar', 'speak_respond', 'dialogue',
 ]);
@@ -1211,7 +1213,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   }
   const denomList = exercises.filter((e) => isObj(e) && e.kind !== 'intro_card' && !UNGRADED_EXTRA.has(e.kind));
   if (num >= 2 && denomList.length > 0 && lesson.type !== 'story') {
-    const prod = denomList.filter((e) => PRODUCTION_KINDS.has(e.kind)).length;
+    const prod = denomList.filter((e) => AUTHORING_PRODUCTION_KINDS.has(e.kind)).length;
     if (prod / denomList.length < 0.5) {
       report.error(file, 'exercises', `Production exercises are ${prod}/${denomList.length} = ${Math.round((100 * prod) / denomList.length)}% (must be >= 50% from L2 onward)`);
     }

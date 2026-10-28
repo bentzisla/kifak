@@ -12,6 +12,8 @@ Keeps the Markdown docs honest against the code. `node tools/doc-lint/index.mjs`
 2. **Backticked repo paths.** An inline code span that starts with `apps/`, `packages/`, `tools/`, `backend/`, `content/`, `docs/`, `delegation/`, `.github/` or `.cursor/` must exist. A trailing `:line` or punctuation is stripped; only the first word of the span is read. Spans with `*`, `<…>`, `{a,b}`, `{{X}}`, `…`, `...`, `XX` or `uNN` / `lN` placeholders are patterns and pass when anything matches. Paths through `generated/`, `android/`, `ios/` and `node_modules/`, and paths git ignores (for example a local `.dev.vars`), are not checked. Fenced blocks are not scanned for paths.
 3. **pnpm scripts.** In code spans and fenced blocks, `pnpm <name>`, `pnpm run <name>`, `pnpm --filter <pkg> <name>` (also `-F`, `--filter=`) and `pnpm -r <name>` must name a script in the root `package.json` or in the workspace package called `<pkg>` (found through `pnpm-workspace.yaml`). pnpm builtins (`install`, `add`, `exec`, `dlx` and so on) are ignored, except that `pnpm [--filter x] deploy` is flagged when a `deploy` script exists, because the builtin runs instead: write `run deploy`.
 
+4. **ADRs** (`adr.mjs`). An ADR's `- Amends:` / `- Also amends` / `- Supersedes:` lines name the ADRs it changes (links up to "Not amended"); each of those must list it in its own `- Amended by:` header line, and `docs/adr/README.md` must have a row for every ADR whose "Amends" and "Amended by" columns say the same. (The ADR bodies are still not scanned for links and paths.)
+
 Anything the checker cannot interpret with confidence (glob or path filters, `...pkg` selectors, `-C <dir>`, placeholders) is skipped, never flagged.
 
 ## Fixing a problem

@@ -1,6 +1,7 @@
 # ADR 0019 · Recall from meaning in every unit, enough reviews on the path, and grades that know recognition from recall
 
 - Status: **accepted** (Ben, 2026-10-18, after a review of the learning method: "מוזמן לממש, קריטי נקודה 3 - קריטי!" — point 3 is §1 here).
+- Amended by: [ADR 0020](0020-contextual-glosses-and-hints.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Amends: [ADR 0017](0017-say-he-to-ar.md) §9 (the rollout: every unit now, not a section at a time after the pilot; §1 here); [ADR 0008](0008-retention-and-challenge.md) §1 (what a correct answer grades, §3 here), §3 (the warm-up size, §2 here) and §6 (the cards of a test-out, §4 here); [ADR 0018](0018-learning-signals.md) §6 (one more line in the course-health report, §5 here). **Not** amended: [ADR 0009](0009-refresh-unseen-items.md)'s withdrawal of the forced due review (nothing here blocks the learner), ADR 0012's mastery rule, FSRS as the only scheduler.
 - ADR 0016: §1 and §3 serve goal 1 (retrieval, speaking), §2 goal 1 and 3 (spacing), §3 and §5 goal 2 (an honest picture of what the learner knows).
 
