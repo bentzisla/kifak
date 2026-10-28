@@ -3,6 +3,7 @@
 > Note, 2026-10-13: the `story` row of §2 and the u13 exception in §3 are superseded by [ADR 0014](0014-story-player.md) (a story lesson is `story` + a question + `speak_respond`; `u13.l6` exists).
 
 - Status: **accepted** (Ben, 2026-10-11, on a learner's problem report for `u17.l5`: "יש שני סיפורים באותו פרק, זה יותר מדי לפעם אחת". Offered three ways out (shorten that one lesson, shorten all sixteen, split the story into its own lesson), he chose the split; offered three ways to deal with the lessons that the split leaves under 12 exercises, he chose short lessons over writing new exercises.)
+- Amended by: [ADR 0014](0014-story-player.md) (what each changes: its "Amends" line; the index is [README.md](README.md)).
 - Amends: [docs/05-content-schema.md](../05-content-schema.md) §2 (`Lesson.type` gains `story`) and §3 (the 12–16 exercise rule and the production ratio, §2 here); `docs/04-curriculum.md` §5 and `docs/07-syllabus.md` where they fix a unit at five lessons. **Not** amended: ADR 0003's fixed guided path, ADR 0002's "the lesson runs exactly as authored", the limit of 7 new items per lesson.
 
 ## Context

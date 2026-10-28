@@ -1,7 +1,7 @@
 # ADR 0023 · Catch-up lessons: missing words go where they belong, and learners already past them get them as catch-up
 
 - Status: **accepted** (2026-10-24, Ben). Closes open item D12 (ADR 0022's 152 missing A1–A2 words). Built without waiting for the teacher's check of the word list (K36), which Ben postponed.
-- Amends, once accepted: [ADR 0007](0007-accounts-backend-sync-friends.md) §3 only in that a step behind the frontier is no longer drawn as done; [ADR 0003](0003-typing-speech-guided-path.md)'s fixed path (Continue gains one gate, §4); Profile's level estimate (`packages/core/src/progress/level.ts`). **Not** amended: the event log, the step ids, the frontier rule, the content schema (no new field, no version bump), ≤ 7 new items per lesson.
+- Amends: [ADR 0007](0007-accounts-backend-sync-friends.md) §3 only in that a step behind the frontier is no longer drawn as done; [ADR 0003](0003-typing-speech-guided-path.md)'s fixed path (Continue gains one gate, §4); Profile's level estimate (`packages/core/src/progress/level.ts`). **Not** amended: the event log, the step ids, the frontier rule, the content schema (no new field, no version bump), ≤ 7 new items per lesson.
 
 ## Context
 
