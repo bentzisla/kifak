@@ -907,5 +907,230 @@
   "take": "t2",
   "ar": "سميرة طالبة في الجامعة",
   "sent": "سميرة طالبِهْ، في الجامعة"
+ },
+ {
+  "key": "9da04e98cf7419ee",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعمل",
+  "sent": "بعمل"
+ },
+ {
+  "key": "0a267af59cc18301",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بشوف",
+  "sent": "بشوف"
+ },
+ {
+  "key": "71789f0f35d477c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بفهم",
+  "sent": "ما بفهم"
+ },
+ {
+  "key": "f4c6b18e97c0fa0a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باكل",
+  "sent": "باكل"
+ },
+ {
+  "key": "30cb6aecb26ac015",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بشرب",
+  "sent": "بَشْرَب"
+ },
+ {
+  "key": "83ec940aca1b90f5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بنام",
+  "sent": "بَنام"
+ },
+ {
+  "key": "5dbed1303727e8c5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باجي",
+  "sent": "باجي"
+ },
+ {
+  "key": "e22ad2fd2b503659",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بفهم. كمان مرّة",
+  "sent": "ما بفهم. كمان مرّة"
+ },
+ {
+  "key": "078cf2bd431b2e9e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "بشوف كريم كلّ يوم",
+  "sent": "بشوف كريم كول يوم"
+ },
+ {
+  "key": "09fc09ce020e744b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بشرب قهوة كلّ يوم",
+  "sent": "بَشْرَب أَهْوِهْ كول يوم"
+ },
+ {
+  "key": "38d8054eb1c4b0a7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بنام الساعة عشرة",
+  "sent": "بَنام الساعة عشرة"
+ },
+ {
+  "key": "8941140bcb512566",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتعمل المسا؟",
+  "sent": "شو بتعمل المسا؟"
+ },
+ {
+  "key": "947b2ec5f5fcfc36",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بتعملي المسا؟",
+  "sent": "شو بتعملي المسا؟"
+ },
+ {
+  "key": "9eae85a1fcb492f2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باكل وبسمع موسيقى.",
+  "sent": "باكل وبسمع مُوسِيأا."
+ },
+ {
+  "key": "97837e2d41592242",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإيمتى بتنام؟",
+  "sent": "وإيمتى بتنام؟"
+ },
+ {
+  "key": "7081832556a629ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وإيمتى بتنامي؟",
+  "sent": "وإيمتى بتنامي؟"
+ },
+ {
+  "key": "5bc18db81137f8cb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنام الساعة عشرة.",
+  "sent": "بنام الساعة عشرة."
+ },
+ {
+  "key": "2715a541c6b4b22e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وبكرا بتيجي على الشغل؟",
+  "sent": "وبكرا بتيجي على الشغل؟"
+ },
+ {
+  "key": "7c0bfe373df31a79",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، باجي الساعة تسعة.",
+  "sent": "آه، باجي الساعة تسعة."
+ },
+ {
+  "key": "a46e30d87807c29e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بفهم.",
+  "sent": "ما بفهم."
+ },
+ {
+  "key": "40eb27a68a83a068",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بشرب قهوة.",
+  "sent": "بَشْرَب أَهْوِهْ."
+ },
+ {
+  "key": "805b9a390edcb9b5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. بشوفك بكرا!",
+  "sent": "تمام. بشوفك بكرا!"
+ },
+ {
+  "key": "d0d5888669adf28f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام. بشوفِك بكرا!",
+  "sent": "تمام. بشوفِك بكرا!"
+ },
+ {
+  "key": "447380af8e744846",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يلّا، بشوفك بكرا!",
+  "sent": "يلّا، بشوفك بكرا!"
+ },
+ {
+  "key": "d57c1e35f85c3d03",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باكل حمّص كلّ يوم",
+  "sent": "باكل حمّص كُلّ يوم"
  }
 ]

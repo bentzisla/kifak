@@ -173,7 +173,7 @@ exercises:
     ar: إحنا أكلنا حمص
     heTranslit: אִחְנַא אַכַלְנַא חֻמֻּצ
 - kind: say_he_to_ar
-  promptHe: כרים אכל חומוס
+  promptHe: יש לי שאלה
   target:
-    ar: كريم أكل حمص
-    heTranslit: כַּרִים אַכַל חֻמֻּצ
+    ar: عندي سؤال
+    heTranslit: עִנְדִי סֻאַאל

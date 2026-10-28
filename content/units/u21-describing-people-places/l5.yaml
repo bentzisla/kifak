@@ -67,10 +67,10 @@ exercises:
   - بدّي
   - البيت
 - kind: say_he_to_ar
-  promptHe: הים יפה יותר מהעבודה
+  promptHe: התה חם מאוד
   target:
-    ar: البحر أحلى من الشغل.
-    heTranslit: אִלְבַּחְר אַחְלַא מִן אִשֻּׁע'וֹל.
+    ar: الشاي حامي كتير
+    heTranslit: אִשָּאי חַאמִי כְּתִיר
 - kind: listen_select
   prompt:
     ar: البحر أحلى من الشغل.
@@ -81,10 +81,10 @@ exercises:
   - הים יפה יותר מהעבודה
   answer: 2
 - kind: say_he_to_ar
-  promptHe: הצבע שלו אדום
+  promptHe: אני רוצה צלחת גדולה
   target:
-    ar: لونو أحمر.
-    heTranslit: לוֹנוֹ אַחְמַר.
+    ar: بدّي صحن كبير
+    heTranslit: בִּדִּי צַחְן כְּבִּיר
 - kind: dialogue
   lines:
   - speaker: karim

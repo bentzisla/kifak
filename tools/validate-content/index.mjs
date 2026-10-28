@@ -1007,6 +1007,32 @@ function practiceStrings(node, out = []) {
   return out;
 }
 
+/**
+ * ADR 0019 §1: about a third of a unit's say_he_to_ar recall sentences of earlier units (CC-X02). A unit after the first
+ * whose say_he_to_ar targets are all new to it (no target text, either gender, appears anywhere in an earlier unit's
+ * lessons or checkpoint) gets a warning. `units` is in course order: { file, texts: Set, targets: string[] }.
+ */
+function warnNoEarlierRecall(ctx, units) {
+  const earlier = new Set();
+  units.forEach(({ file, texts, targets }, i) => {
+    if (i > 0 && targets.length > 0 && !targets.some((t) => earlier.has(t))) {
+      ctx.report.warn(file, '', `no say_he_to_ar of this unit recalls a sentence of an earlier unit (ADR 0019 §1: about a third should, verbatim)`);
+    }
+    texts.forEach((t) => earlier.add(t));
+  });
+}
+
+/** The normalized Arabic sentences of a unit's lessons and checkpoint, and of its say_he_to_ar targets. */
+function unitRecallTexts(file, loadedLessons, unit) {
+  const norm = (s) => normalizeArabic(s).trim();
+  const texts = new Set(practiceStrings([loadedLessons.map((l) => l.lesson), isObj(unit) ? unit.checkpoint : null]).map(norm));
+  const targets = loadedLessons.flatMap(({ lesson }) => (Array.isArray(lesson.exercises) ? lesson.exercises : [])
+    .filter((ex) => isObj(ex) && ex.kind === 'say_he_to_ar')
+    .flatMap((ex) => sayHeToArStrings({ target: ex.target }).flatMap((s) => s.split(' / ')))
+    .map(norm));
+  return { file, texts, targets };
+}
+
 /** Token sequences of an item's forms: base text (each side of an "A / B" text) and both gender variants. */
 function itemFormTokens(item) {
   const text = isObj(item) ? item.text : undefined;
@@ -1328,6 +1354,7 @@ export function validate(contentDir, options = {}) {
   const unitLessons = []; // { id, file, newItems }: every lesson that loaded, by its expected id (unit.id + file key)
   const unitIds = new Map(); // directory under units/ -> the id in its unit.yaml
   ctx.unitIds = unitIds;
+  const recallUnits = []; // per unit in course order, for warnNoEarlierRecall
   const frameItems = new Set(); // ItemIds listed in some unit's `frames`
   ctx.frameItems = frameItems;
 
@@ -1400,6 +1427,7 @@ export function validate(contentDir, options = {}) {
         } catch (e) { report.error(rel(lf), '', e.message); }
       }
       warnUngradedNewItems(ctx, loadedLessons, unit);
+      recallUnits.push(unitRecallTexts(rel(unitFile), loadedLessons, unit));
 
       // Unit newItems should be covered by some lesson's newItems
       try {
@@ -1418,6 +1446,7 @@ export function validate(contentDir, options = {}) {
 
   checkCourseUnits(ctx, contentDir, course, unitsDir);
   checkIntroducedIn(ctx, unitLessons);
+  warnNoEarlierRecall(ctx, recallUnits);
   checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report);
 
   // Hebrew copy of course.yaml (titles) and characters.yaml (names, descriptions): markup and slash-gender rules.

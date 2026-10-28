@@ -100,10 +100,10 @@ exercises:
   - كتب
   - كتبنا
 - kind: say_he_to_ar
-  promptHe: אני כתבתי אימייל
+  promptHe: לא הבנתי. עוד פעם
   target:
-    ar: أنا كتبت إيميل
-    heTranslit: אַנַא כַּתַבְּת אִימֵיל
+    ar: ما فهمت. كمان مرّة
+    heTranslit: מַא פְהִמְת. כַּמַאן מַרַּה
 - kind: say_he_to_ar
   promptHe: ביום שישי שעבר שיחקתי ספורט
   target:

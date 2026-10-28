@@ -176,13 +176,15 @@ exercises:
   - ar: زمان كان في القرية بير.
     heTranslit: זַמַאן כַּאן פִי אִלְאַרְיֶה בִּיר.
 - kind: say_he_to_ar
-  promptHe: פעם היו כאן הרבה אנשים
+  promptHe: אני תמיד {קם|קמה} בשבע
   target:
-    ar: زمان كان في ناس كتير هون.
-    heTranslit: זַמַאן כַּאן פִי נַאס כְּתִיר הוֹן.
+    ar: دايما بقوم الساعة سبعة
+    heTranslit: דַּאיְמַן בְּאוּם אִסַּאעַה סַבְּעַה
+    translitOverride: true
   alsoAccept:
-  - ar: زمان كان هون في ناس كتير.
-    heTranslit: זַמַאן כַּאן הוֹן פִי נַאס כְּתִיר.
+  - ar: بقوم دايما الساعة سبعة
+    heTranslit: בְּאוּם דַּאיְמַן אִסַּאעַה סַבְּעַה
+    translitOverride: true
 - kind: say_he_to_ar
   promptHe: לא היה לי זמן
   target:

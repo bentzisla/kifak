@@ -1094,5 +1094,19 @@ check('...3 in a row is not', !hasWarn(mutated((edit) => edit(L1, (d) => {
   d.exercises = intros.flatMap((c, i) => (i % 3 === 2 ? [c, ...others.splice(0, 1)] : [c])).concat(others);
 })), /More than 3 intro cards in a row/));
 
+console.log('ADR 0019 §1: say_he_to_ar recalls an earlier unit (CC-X02)');
+/** The valid fixture with a second unit u02 copied from u01; `mutate(edit)` edits the copy. */
+const withSecondUnit = (mutate) => mutated((edit, tmp) => {
+  fs.cpSync(path.join(tmp, 'units/u01-test'), path.join(tmp, 'units/u02-test'), { recursive: true });
+  edit('units/u02-test/unit.yaml', (d) => { d.id = 'u02'; });
+  if (mutate) mutate(edit);
+});
+const noRecall = /no say_he_to_ar of this unit recalls a sentence of an earlier unit/;
+check('a unit whose say_he_to_ar repeats an earlier unit\'s sentence has no recall warning', !hasWarn(withSecondUnit(), noRecall));
+check('a unit whose say_he_to_ar are all new gets the recall warning', hasWarn(withSecondUnit((edit) => edit('units/u02-test/l2.yaml', (d) => {
+  for (const e of d.exercises) if (e.kind === 'say_he_to_ar') e.target = { ar: 'مرحبا السلام', heTranslit: 'מַרְחַבַּא אִסַּלַאם' };
+})), noRecall));
+check('the first unit never gets the recall warning', !hasWarn(mutated(() => {}), noRecall));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

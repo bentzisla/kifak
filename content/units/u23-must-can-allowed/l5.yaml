@@ -70,13 +70,10 @@ exercises:
     heTranslit: בִּדִּי אַעְמַל מַוְעֵד.
   promptHe: "{אמור|אמרי} בקול: אני רוצה לקבוע תור."
 - kind: say_he_to_ar
-  promptHe: אני לא {יכול|יכולה} לבוא היום
+  promptHe: יש לי תור אחר הצהריים
   target:
-    ar: ما بقدر أجي اليوم.
-    heTranslit: מַא בַּאְדַר אַגִ'י אִלְיוֹם.
-  alsoAccept:
-  - ar: اليوم ما بقدر أجي.
-    heTranslit: אִלְיוֹם מַא בַּאְדַר אַגִ'י.
+    ar: عندي موعد العصر
+    heTranslit: עִנְדִי מַוְעֵד אִלְעַצְר
 - kind: say_he_to_ar
   promptHe: אני {נאלץ|נאלצת} ללכת
   target:
