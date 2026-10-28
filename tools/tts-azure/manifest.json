@@ -16502,15 +16502,6 @@
     ]
   },
   {
-    "key": "842c5b51d3628b41",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "لَاأ، مَا بِسْمَعَك. فِي دُوشِه! مَا بَفْهَم.",
-    "heTranslit": "לַאא, מַא בִּסְמַעַכּ. פִי דּוֹשֶה! מַא בַּפְהַם.",
-    "sources": [
-      "u15.l6#0:story"
-    ]
-  },
-  {
     "key": "843ef4502524bd1b",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "بَلَاش تِعَدّبِي حَالِك",
@@ -17845,6 +17836,15 @@
     "sources": [
       "u06.l3#15:speak_respond",
       "u06.l5#7:speak_respond"
+    ]
+  },
+  {
+    "key": "8dabb8a5d4e89436",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "لَاأ، مَا بِسْمَعَك. فِي دُوشِه!",
+    "heTranslit": "לַאא, מַא בִּסְמַעַכּ. פִי דּוֹשֶה!",
+    "sources": [
+      "u15.l6#0:story"
     ]
   },
   {
@@ -21408,6 +21408,15 @@
     "sources": [
       "u05.l2#5:tile_build",
       "u05.l3#14:say_he_to_ar"
+    ]
+  },
+  {
+    "key": "a9ceb76e723763c6",
+    "voice": "ar-LB-LaylaNeural",
+    "ttsText": "شُفْنَا إِسُّوأ. وَكَرِيم نَام فِي إِلْبَاس!",
+    "heTranslit": "שֻפְנַא אִסּוּא. וּכַּרִים נַאם פִי אִלְבַּאס!",
+    "sources": [
+      "u18.l6#0:story"
     ]
   },
   {
@@ -27227,15 +27236,6 @@
     "heTranslit": "וּבֻּכְּרַא?",
     "sources": [
       "u11.l8#12:dialogue"
-    ]
-  },
-  {
-    "key": "d70f9f4dedc67092",
-    "voice": "ar-LB-LaylaNeural",
-    "ttsText": "شُفْنَا إِسُّوأ وَأَكَلْنَا فَلَافِل. وَكَرِيم نَام فِي إِلْبَاس!",
-    "heTranslit": "שֻפְנַא אִסּוּא וּאַכַלְנַא פַלַאפֶל. וּכַּרִים נַאם פִי אִלְבַּאס!",
-    "sources": [
-      "u18.l6#0:story"
     ]
   },
   {
