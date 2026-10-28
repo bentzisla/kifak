@@ -107,6 +107,7 @@ export function StoryLineRow({
   text,
   phrases,
   hidden,
+  hiddenLabel = 'הקשיבו ובנו את המשפט…',
   mark,
   playing,
   showTranslit,
@@ -124,6 +125,8 @@ export function StoryLineRow({
   phrases: readonly Phrase[];
   /** A `build` check is open: the line has been played and its text is hidden. */
   hidden: boolean;
+  /** What a hidden line says in its place (a check of the "straight to the questions" pass asks about it). */
+  hiddenLabel?: string;
   /** After a `build` check: the right order was built first try (`right`) or is shown as the answer (`wrong`). */
   mark?: 'right' | 'wrong';
   playing: boolean;
@@ -142,7 +145,7 @@ export function StoryLineRow({
       <View style={styles.narrator} testID={`story-line-${index}`} accessibilityLabel="קריינות">
         {hidden ? (
           <AppText variant="heBody" color="textSecondary" testID={`story-hidden-${index}`}>
-            הקשיבו ובנו את המשפט…
+            {hiddenLabel}
           </AppText>
         ) : (
           <StoryText text={text} phrases={phrases} showTranslit={showTranslit} size="S" align="center" activePhrase={activePhrase} onPhrase={onPhrase} />
@@ -163,7 +166,7 @@ export function StoryLineRow({
     // The line is heard, not read: a dashed outline in the speaker's place, with the clip to play again.
     <View style={[styles.bubble, styles.hidden, { borderColor: c.primary, [bottomCorner(mine ? 'left' : 'right')]: radius.sm / 2 }]}>
       <AppText variant="heBodyStrong" color="primary" testID={`story-hidden-${index}`}>
-        הקשיבו ובנו את המשפט…
+        {hiddenLabel}
       </AppText>
     </View>
   ) : (
