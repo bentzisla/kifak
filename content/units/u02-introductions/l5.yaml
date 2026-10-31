@@ -275,8 +275,8 @@ exercises:
     hintHe: '{וגם אני סטודנט|וגם אני סטודנטית}.'
   - speaker: samira
     text:
-      ar: تمام!
-      heTranslit: תַמַאם!
+      ar: تمام! أهلا وسهلا!
+      heTranslit: תַמַאם! אַהְלַן וּסַהְלַן!
   - speaker: user
     text:
       ar: تشرّفنا يا سميرة!

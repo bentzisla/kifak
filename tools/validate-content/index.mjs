@@ -1028,12 +1028,40 @@ function warnNoEarlierRecall(ctx, units) {
 /** The normalized Arabic sentences of a unit's lessons and checkpoint, and of its say_he_to_ar targets. */
 function unitRecallTexts(file, loadedLessons, unit) {
   const norm = (s) => normalizeArabic(s).trim();
-  const texts = new Set(practiceStrings([loadedLessons.map((l) => l.lesson), isObj(unit) ? unit.checkpoint : null]).map(norm));
+  const raw = practiceStrings([loadedLessons.map((l) => l.lesson), isObj(unit) ? unit.checkpoint : null]);
+  const texts = new Set(raw.map(norm));
   const targets = loadedLessons.flatMap(({ lesson }) => (Array.isArray(lesson.exercises) ? lesson.exercises : [])
     .filter((ex) => isObj(ex) && ex.kind === 'say_he_to_ar')
     .flatMap((ex) => sayHeToArStrings({ target: ex.target }).flatMap((s) => s.split(' / ')))
     .map(norm));
-  return { file, texts, targets };
+  return { file, unitId: isObj(unit) ? unit.id : undefined, texts, targets, words: raw.map((t) => tokenizeArabic(t)) };
+}
+
+/** CX-03: a word or chunk of tier 1-3 should come back within the RECYCLE_WINDOW units after the one that teaches it. */
+const RECYCLE_WINDOW = 4;
+const RECYCLE_MAX_TIER = 3;
+
+/**
+ * One warning per unit (on its unit.yaml) listing its words and chunks of tier 1-3 that appear in none of the next
+ * RECYCLE_WINDOW units' lessons or checkpoints (distractors and explainHe aside), counted only once those units are all
+ * written. Grammar items and frames are not checked. Warning (CX-03, full scan 2026-10-25).
+ */
+function warnNotRecycled(ctx, units) {
+  units.forEach(({ file, unitId }, i) => {
+    if (!unitId || i + RECYCLE_WINDOW >= units.length) return;
+    const later = units.slice(i + 1, i + 1 + RECYCLE_WINDOW).flatMap((u) => u.words);
+    const missed = [];
+    for (const { item } of ctx.lexicon.values()) {
+      if (!isObj(item) || !isStr(item.introducedIn) || !item.introducedIn.startsWith(`${unitId}.`)) continue;
+      if (item.kind !== 'word' && item.kind !== 'chunk') continue;
+      if ((item.importance ?? 3) > RECYCLE_MAX_TIER) continue;
+      const forms = itemFormTokens(item);
+      if (forms.length > 0 && !later.some((t) => forms.some((f) => containsForm(t, f)))) missed.push(item.id);
+    }
+    if (missed.length > 0) {
+      ctx.report.warn(file, '', `${missed.length} word(s)/chunk(s) of tier 1-${RECYCLE_MAX_TIER} taught here appear in none of the next ${RECYCLE_WINDOW} units (CX-03: reuse them in a later dialogue or story): ${missed.join(', ')}`);
+    }
+  });
 }
 
 /** Token sequences of an item's forms: base text (each side of an "A / B" text) and both gender variants. */
@@ -1453,6 +1481,7 @@ export function validate(contentDir, options = {}) {
   checkCourseUnits(ctx, contentDir, course, unitsDir);
   checkIntroducedIn(ctx, unitLessons);
   warnNoEarlierRecall(ctx, recallUnits);
+  warnNotRecycled(ctx, recallUnits);
   checkLevelVocab(contentDir, ctx.lexicon, new Set(unitIds.values()), report);
 
   // Hebrew copy of course.yaml (titles) and characters.yaml (names, descriptions): markup and slash-gender rules.
