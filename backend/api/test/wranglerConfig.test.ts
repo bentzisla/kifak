@@ -33,9 +33,9 @@ describe("wrangler.jsonc", () => {
     expect(observability).toEqual({ enabled: true, logs: { invocation_logs: false } });
   });
 
-  it("sends only the API, the invite page and the account page to the Worker first, so _headers cannot touch them (F3)", () => {
+  it("sends only the API, the invite page, the account page and the download link to the Worker first, so _headers cannot touch them (F3)", () => {
     const assets = JSON.parse(withoutComments(block("assets")));
-    expect(assets.run_worker_first).toEqual(["/v1/*", "/i/*", "/account/*"]);
+    expect(assets.run_worker_first).toEqual(["/v1/*", "/i/*", "/account/*", "/download"]);
     expect(assets.not_found_handling).toBe("single-page-application");
   });
 });

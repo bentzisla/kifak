@@ -4,6 +4,7 @@ import { defaultDeps, type AppDeps } from "./deps";
 import type { AppEnv } from "./env";
 import { onError } from "./http";
 import { accountRoutes } from "./routes/account";
+import { appReleaseRoutes, downloadRoutes } from "./routes/appRelease";
 import { clientErrorRoutes } from "./routes/clientErrors";
 import { invitePageRoutes } from "./routes/invitePage";
 import { createV1 } from "./routes/v1";
@@ -21,12 +22,15 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
 
   // Before /v1 on purpose: public (guests report too) and outside the auth gate, which never sees this request.
   app.route("/v1/client-errors", clientErrorRoutes(deps));
+  // Public too: the Android update channel (no sign-in, no D1), read by every installed app.
+  app.route("/v1/app", appReleaseRoutes());
+  app.route("/download", downloadRoutes());
   app.route("/v1", createV1(deps));
   app.route("/account", accountRoutes());
   app.route("/i", invitePageRoutes(deps));
 
   // Not the API: the web app, content packs and placeholder page. With `run_worker_first` in wrangler.jsonc
-  // only /v1, /i and /account reach this Worker, so this serves the asset layer for those that are not code yet.
+  // only /v1, /i, /account and /download reach this Worker, so this serves the asset layer for those that are not code yet.
   app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
 
   app.onError(onError);
