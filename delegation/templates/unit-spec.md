@@ -5,6 +5,7 @@
 **Tier:** T2 (Sonnet-class) · **Output:** `docs/curriculum/{{UNIT_ID}}.md` · **Language of the doc:** Hebrew prose, Arabic items, English field names.
 
 ## Read first (required)
+- For an earlier unit you build on, its content YAML (`content/units/`, `content/lexicon/`) is the authority, not its spec in `docs/curriculum/`: each spec opens with a "התוכן הוא הסמכות" banner listing its known drift (R5, 2026-10-28).
 - `docs/04-curriculum.md` — whole file. §2 dialect, §3 MSA Guard, §4 transliteration are binding.
 - `docs/curriculum/u01.md` — the exemplar. Match its structure exactly.
 - The previous unit specs in `docs/curriculum/` — items already taught (you may reuse, not re-introduce).

@@ -14,6 +14,11 @@
     }
   ],
 
+  // The Android app's update channel (routes/appRelease.ts): the APKs and android/latest.json, uploaded by
+  // tools/phone-build/phone-build.ps1 after a build of origin/main. Created once with `wrangler r2 bucket create kifak-releases`
+  // (R2 free tier: 10 GB stored, downloads free).
+  "r2_buckets": [{ "binding": "APP_RELEASES", "bucket_name": "kifak-releases" }],
+
   // Not secret. JWT_SECRET is, so it is never in this file: `wrangler secret put JWT_SECRET`.
   "vars": {
     // Comma-separated Google OAuth client ids accepted as the ID token aud and azp: the Web client (the aud of every
@@ -43,6 +48,6 @@
     "directory": "./dist-public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/v1/*", "/i/*", "/account/*"]
+    "run_worker_first": ["/v1/*", "/i/*", "/account/*", "/download"]
   }
 }

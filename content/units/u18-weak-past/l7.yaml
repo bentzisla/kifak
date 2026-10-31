@@ -1,0 +1,129 @@
+# Transformation drill (full scan #21, MTH-05, PED-05): one sentence in four forms, heard, built and then changed
+# from memory. Clips: the ear-drill takes Ben chose (tools/tts-eleven/pilots/ear-drills.picks.json). No new items.
+id: u18.l7
+type: grammar
+titleHe: "מי הלך?"
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: "הלכתי, הלך, הלכה, הלכנו"
+  bodyHe: |-
+    אותו פועל בעבר: {ar:رحت} (אני), {ar:راح} (הוא), {ar:راحت} (היא), {ar:رحنا} (אנחנו). שאר המשפט לא זז.
+  examples:
+  - ar: "رحت على السوق."
+    heTranslit: "רֻחְת עַלַא אִסּוּא."
+    speaker: f
+  - ar: "راح على السوق."
+    heTranslit: "רַאח עַלַא אִסּוּא."
+    speaker: m
+  - ar: "راحت على السوق."
+    heTranslit: "רַאחַת עַלַא אִסּוּא."
+    speaker: f
+  - ar: "رحنا على السوق."
+    heTranslit: "רֻחְנַא עַלַא אִסּוּא."
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "رحت على السوق."
+    heTranslit: "רֻחְת עַלַא אִסּוּא."
+    speaker: f
+  options:
+  - "הלכתי לשוק."
+  - "הוא הלך לשוק."
+  - "היא הלכה לשוק."
+  - "הלכנו לשוק."
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "راح على السوق."
+    heTranslit: "רַאח עַלַא אִסּוּא."
+    speaker: m
+  options:
+  - "הלכתי לשוק."
+  - "הוא הלך לשוק."
+  - "היא הלכה לשוק."
+  - "הלכנו לשוק."
+  answer: 1
+- kind: tile_build
+  promptHe: "הלכתי לשוק."
+  answer:
+    ar: "رحت على السوق."
+    heTranslit: "רֻחְת עַלַא אִסּוּא."
+    speaker: f
+  distractors:
+  - راح
+  - رحنا
+- kind: say_he_to_ar
+  promptHe: "ועכשיו עליו: הוא הלך לשוק."
+  target:
+    ar: "راح على السوق."
+    heTranslit: "רַאח עַלַא אִסּוּא."
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "راحت على السوق."
+    heTranslit: "רַאחַת עַלַא אִסּוּא."
+    speaker: f
+  options:
+  - "הלכתי לשוק."
+  - "הוא הלך לשוק."
+  - "היא הלכה לשוק."
+  - "הלכנו לשוק."
+  answer: 2
+- kind: say_he_to_ar
+  promptHe: "ועכשיו עליה: היא הלכה לשוק."
+  target:
+    ar: "راحت على السوق."
+    heTranslit: "רַאחַת עַלַא אִסּוּא."
+    speaker: f
+- kind: listen_select
+  prompt:
+    ar: "رحنا على السوق."
+    heTranslit: "רֻחְנַא עַלַא אִסּוּא."
+    speaker: m
+  options:
+  - "הלכתי לשוק."
+  - "הוא הלך לשוק."
+  - "היא הלכה לשוק."
+  - "הלכנו לשוק."
+  answer: 3
+- kind: say_he_to_ar
+  promptHe: "ועכשיו כולנו: הלכנו לשוק."
+  target:
+    ar: "رحنا على السوق."
+    heTranslit: "רֻחְנַא עַלַא אִסּוּא."
+    speaker: m
+- kind: tile_build
+  promptHe: "הוא הלך לשוק."
+  answer:
+    ar: "راح على السوق."
+    heTranslit: "רַאח עַלַא אִסּוּא."
+    speaker: m
+  distractors:
+  - رحت
+  - راحت
+- kind: tile_build
+  promptHe: "היא הלכה לשוק."
+  answer:
+    ar: "راحت على السوق."
+    heTranslit: "רַאחַת עַלַא אִסּוּא."
+    speaker: f
+  distractors:
+  - راح
+  - رحنا
+- kind: tile_build
+  promptHe: "הלכנו לשוק."
+  answer:
+    ar: "رحنا على السوق."
+    heTranslit: "רֻחְנַא עַלַא אִסּוּא."
+    speaker: m
+  distractors:
+  - رحت
+  - راحت
+- kind: say_he_to_ar
+  promptHe: "הלכתי לשוק."
+  target:
+    ar: "رحت على السوق."
+    heTranslit: "רֻחְת עַלַא אִסּוּא."
+    speaker: f

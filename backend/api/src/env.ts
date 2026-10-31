@@ -3,6 +3,8 @@ export type Env = {
   DB: D1Database;
   /** Static assets: the web app, content packs, the placeholder page. */
   ASSETS: Fetcher;
+  /** R2 bucket `kifak-releases`: the Android APKs and `android/latest.json` (routes/appRelease.ts, tools/phone-build). */
+  APP_RELEASES: R2Bucket;
   /** Comma-separated Google OAuth client ids accepted as the ID token audience (wrangler.jsonc vars). Empty = sign-in off. */
   GOOGLE_CLIENT_IDS: string;
   /** Public origin of this Worker, used for invite links (wrangler.jsonc vars). */

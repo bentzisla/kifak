@@ -1,0 +1,133 @@
+# Transformation drill (full scan #21, MTH-05, PED-05): one sentence in four forms, heard, built and then changed
+# from memory. Clips: the ear-drill takes Ben chose (tools/tts-eleven/pilots/ear-drills.picks.json). No new items.
+id: u09.l9
+type: grammar
+titleHe: "מי רוצה?"
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: "אותו משפט, ארבעה אנשים"
+  bodyHe: |-
+    משנים רק את {ar:بدّ} ואת הפועל: {ar:بدّي أشرب} (אני), {ar:بدّك تشرب} (אתה), {ar:بدّو يشرب} (הוא), {ar:بدّها تشرب} (היא).
+    הפועל משתנה יחד עם {ar:بدّ}: {ar:أ} לאני, {ar:ت} לאתה ולהיא, {ar:ي} להוא.
+  examples:
+  - ar: "بدّي أشرب قهوة."
+    heTranslit: "בִּדִּי אַשְרַבּ אַהְוֶה."
+    speaker: m
+  - ar: "بدّك تشرب قهوة؟"
+    heTranslit: "בִּדַּכּ תִשְרַבּ אַהְוֶה?"
+    speaker: m
+  - ar: "بدّو يشرب قهوة."
+    heTranslit: "בִּדּוֹ יִשְרַבּ אַהְוֶה."
+    speaker: m
+  - ar: "بدّها تشرب قهوة."
+    heTranslit: "בִּדְּהַא תִשְרַבּ אַהְוֶה."
+    speaker: f
+- kind: listen_select
+  prompt:
+    ar: "بدّي أشرب قهوة."
+    heTranslit: "בִּדִּי אַשְרַבּ אַהְוֶה."
+    speaker: m
+  options:
+  - "אני רוצה לשתות קפה."
+  - "אתה רוצה לשתות קפה?"
+  - "הוא רוצה לשתות קפה."
+  - "היא רוצה לשתות קפה."
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "بدّك تشرب قهوة؟"
+    heTranslit: "בִּדַּכּ תִשְרַבּ אַהְוֶה?"
+    speaker: m
+  options:
+  - "אני רוצה לשתות קפה."
+  - "אתה רוצה לשתות קפה?"
+  - "הוא רוצה לשתות קפה."
+  - "היא רוצה לשתות קפה."
+  answer: 1
+- kind: tile_build
+  promptHe: "אני רוצה לשתות קפה."
+  answer:
+    ar: "بدّي أشرب قهوة."
+    heTranslit: "בִּדִּי אַשְרַבּ אַהְוֶה."
+    speaker: m
+  distractors:
+  - بدّو
+  - تشرب
+- kind: say_he_to_ar
+  promptHe: "(לגבר) אתה רוצה לשתות קפה?"
+  target:
+    ar: "بدّك تشرب قهوة؟"
+    heTranslit: "בִּדַּכּ תִשְרַבּ אַהְוֶה?"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "بدّو يشرب قهوة."
+    heTranslit: "בִּדּוֹ יִשְרַבּ אַהְוֶה."
+    speaker: m
+  options:
+  - "אני רוצה לשתות קפה."
+  - "אתה רוצה לשתות קפה?"
+  - "הוא רוצה לשתות קפה."
+  - "היא רוצה לשתות קפה."
+  answer: 2
+- kind: tile_build_he
+  prompt:
+    ar: "بدّو يشرب قهوة."
+    heTranslit: "בִּדּוֹ יִשְרַבּ אַהְוֶה."
+    speaker: m
+  answerHe: "הוא רוצה לשתות קפה"
+  distractorsHe:
+  - היא
+  - אני
+- kind: listen_select
+  prompt:
+    ar: "بدّها تشرب قهوة."
+    heTranslit: "בִּדְּהַא תִשְרַבּ אַהְוֶה."
+    speaker: f
+  options:
+  - "אני רוצה לשתות קפה."
+  - "אתה רוצה לשתות קפה?"
+  - "הוא רוצה לשתות קפה."
+  - "היא רוצה לשתות קפה."
+  answer: 3
+- kind: say_he_to_ar
+  promptHe: "ועכשיו עליה: היא רוצה לשתות קפה."
+  target:
+    ar: "بدّها تشرب قهوة."
+    heTranslit: "בִּדְּהַא תִשְרַבּ אַהְוֶה."
+    speaker: f
+- kind: tile_build
+  promptHe: "(לגבר) אתה רוצה לשתות קפה?"
+  answer:
+    ar: "بدّك تشرب قهوة؟"
+    heTranslit: "בִּדַּכּ תִשְרַבּ אַהְוֶה?"
+    speaker: m
+  distractors:
+  - بدّي
+  - أشرب
+- kind: tile_build
+  promptHe: "הוא רוצה לשתות קפה."
+  answer:
+    ar: "بدّو يشرب قهوة."
+    heTranslit: "בִּדּוֹ יִשְרַבּ אַהְוֶה."
+    speaker: m
+  distractors:
+  - بدّها
+  - تشرب
+- kind: tile_build
+  promptHe: "היא רוצה לשתות קפה."
+  answer:
+    ar: "بدّها تشرب قهوة."
+    heTranslit: "בִּדְּהַא תִשְרַבּ אַהְוֶה."
+    speaker: f
+  distractors:
+  - بدّو
+  - يشرب
+- kind: say_he_to_ar
+  promptHe: "אני רוצה לשתות קפה."
+  target:
+    ar: "بدّي أشرب قهوة."
+    heTranslit: "בִּדִּי אַשְרַבּ אַהְוֶה."
+    speaker: m

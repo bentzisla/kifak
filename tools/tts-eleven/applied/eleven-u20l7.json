@@ -1,0 +1,38 @@
+[
+ {
+  "key": "ae6756e3e5ff74de",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "بشتغل اليوم.",
+  "sent": "بَشتغِل اليوم."
+ },
+ {
+  "key": "68e7e0f7698bb368",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "ما بشتغل اليوم.",
+  "sent": "ما بشتغل اليوم."
+ },
+ {
+  "key": "e988eebbdfce1c9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اشتغلت مبارح.",
+  "sent": "اشتغلت مبارح."
+ },
+ {
+  "key": "dfb56a91f0b07bd2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رح أشتغل بكرا.",
+  "sent": "رح أشتغل بكرا."
+ }
+]

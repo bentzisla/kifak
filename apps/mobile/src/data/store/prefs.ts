@@ -1,7 +1,7 @@
 import type { StateCreator } from 'zustand';
 
 import { buildPath } from '../content';
-import { defaultNudgePrefs, loadEggDiscoveries, saveEggDiscoveries, saveHintCostSeen, saveNudgePrefs, type NudgePrefs } from '../deviceState';
+import { defaultNudgePrefs, loadEggDiscoveries, saveAudioSpeed, saveEggDiscoveries, saveHintCostSeen, saveNudgePrefs, type AudioSpeed, type NudgePrefs } from '../deviceState';
 import { newId } from '../ids';
 import { defaultPrefs, type UserPrefs } from '../repo';
 import { prefsEventFor } from '../sync';
@@ -32,12 +32,17 @@ export type PrefsSlice = {
   /** A hint was taken once on this device after its cost was said: later hints open at once. Device-only, never synced. */
   hintCostSeen: boolean;
   markHintCostSeen(): Promise<void>;
+
+  /** How fast Arabic clips play (Settings, full scan #20). Device-only, never synced. */
+  audioSpeed: AudioSpeed;
+  setAudioSpeed(speed: AudioSpeed): Promise<void>;
 };
 
 export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set, get) => ({
   prefs: { ...defaultPrefs },
   nudgePrefs: { ...defaultNudgePrefs },
   hintCostSeen: false,
+  audioSpeed: 'normal',
 
   async completeOnboarding(partial) {
     const prefs: UserPrefs = { ...get().prefs, ...partial, onboarded: true };
@@ -84,6 +89,11 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
     if (get().hintCostSeen) return;
     set({ hintCostSeen: true });
     await saveHintCostSeen(getRepo());
+  },
+
+  async setAudioSpeed(speed) {
+    set({ audioSpeed: speed });
+    await saveAudioSpeed(getRepo(), speed);
   },
 
   async setNudgePrefs(partial) {

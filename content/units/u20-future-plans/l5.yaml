@@ -163,3 +163,14 @@ exercises:
       heTranslit: תַמַאם, אִנְשַאלְלַה. מַע אִסַּלַאמֶה!
     userTask: speak
     hintHe: "{אמור|אמרי} בסדר, בעזרת השם, ו{היפרד|היפרדי}"
+- kind: listen_type
+  # Longer dictation (full scan #20): a line of the previous unit's story, with its clip.
+  meaningHe: "אין לחם! אין גבינה! אין כלום!"
+  audio:
+    ar: "ما في خبز! ما في جبنة! ما في ولا إشي!"
+    heTranslit: "מַא פִי ח'ֻבְּז! מַא פִי ג'ִבְּנֶה! מַא פִי וַלַא אִשִי!"
+    speaker: m
+  answers:
+  - "ما في خبز! ما في جبنة! ما في ولا إشي!"
+  answersTranslit:
+  - "מַא פִי ח'ֻבְּז! מַא פִי ג'ִבְּנֶה! מַא פִי וַלַא אִשִי!"

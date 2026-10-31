@@ -75,7 +75,8 @@ describe('unitBestSentence on the real course', () => {
     it(`gives every unit a playable sentence for ${gender}, from its finishing step`, () => {
       const missing: string[] = [];
       for (const unit of units) {
-        if (unit.lessonsData.length === 0) continue;
+        // Section 0 (u00) is off the guided path: no milestone, and its sound lessons have no sentence to say.
+        if (unit.lessonsData.length === 0 || unit.section === 0) continue;
         const by = unit.checkpoint ? 'checkpoint' : 'lesson';
         const s = unitBestSentence(unit, by, lexicon, gender);
         if (!s || !s.text.ar || !s.source.ar) missing.push(unit.id);

@@ -205,3 +205,14 @@ exercises:
   - ar: يمكن، مش متأكّدة.
     heTranslit: יִמְכִּן, מִש מִתְאַכְּדֶה.
   promptHe: "שואלים אותך אם חייבים ללכת מחר. {ענה|עני} בקול: לא בהכרח."
+- kind: listen_type
+  # Longer dictation (full scan #20): a line of the previous unit's story, with its clip.
+  meaningHe: "לא, \"מזל טוב\" זה לחתונה. לחג אומרים \"חג שמח\"!"
+  audio:
+    ar: "لأ، مبروك للعرس. للعيد كلّ عام وإنتو بخير!"
+    heTranslit: "לַאא, מַבְּרוּכּ לַלְעֻרְס. לַלְעִיד כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר!"
+    speaker: samira
+  answers:
+  - "لأ، مبروك للعرس. للعيد كلّ عام وإنتو بخير!"
+  answersTranslit:
+  - "לַאא, מַבְּרוּכּ לַלְעֻרְס. לַלְעִיד כֻּלּ עַאם וּאִנְתוּ בִּח'ֵיר!"

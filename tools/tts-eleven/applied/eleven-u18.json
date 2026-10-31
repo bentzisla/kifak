@@ -1015,5 +1015,41 @@
   "take": "t1",
   "ar": "جودي حكت عبراني",
   "sent": "جودي حكت عبراني"
+ },
+ {
+  "key": "fcfdbf4c510918b5",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "رحت على السوق.",
+  "sent": "رُحْت على السّوءْ."
+ },
+ {
+  "key": "be524d8ca23c25b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راح على السوق.",
+  "sent": "راح على السّوءْ."
+ },
+ {
+  "key": "5288d94db2825c43",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راحت على السوق.",
+  "sent": "راحت على السّوءْ."
+ },
+ {
+  "key": "470c889c582241a3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "رحنا على السوق.",
+  "sent": "رحنا على السّوءْ."
  }
 ]

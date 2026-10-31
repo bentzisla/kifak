@@ -11,9 +11,9 @@ import { buildLines } from './lines.mjs';
 const skip = !existsSync(coursePath) && 'run pnpm build-content first';
 const load = () => JSON.parse(readFileSync(coursePath, 'utf8'));
 
-test('u27-u32 opt in, u01-u26 do not', { skip }, () => {
+test('u27-u32 opt in, u01-u26 do not (Section 0 may: its minimal pairs have a third voice)', { skip }, () => {
   const course = load();
-  const on = course.units.filter((u) => u.characterVoices).map((u) => u.id);
+  const on = course.units.filter((u) => u.characterVoices && u.section !== 0).map((u) => u.id);
   assert.deepEqual(on, ['u27', 'u28', 'u29', 'u30', 'u31', 'u32'].filter((id) => course.units.some((u) => u.id === id)));
 });
 

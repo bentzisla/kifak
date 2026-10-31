@@ -257,6 +257,15 @@ The web app is served from the Worker's own URL (`https://arabic-api.<account>.w
 4. In `wrangler.jsonc` set `vars.GOOGLE_CLIENT_IDS` to the comma-separated Google OAuth client ids (Android, iOS, Web) and `vars.APP_ORIGIN` to the Worker's public origin. Neither is secret.
 5. Deploy once by hand (below) to check it works. The first `wrangler deploy` prints the `*.workers.dev` URL.
 
+## Android update channel
+
+`GET /v1/app/android/latest` (the `AndroidRelease` descriptor of `@app/sync-protocol`, or 404 `no_release`),
+`GET /v1/app/android/kifak-<version>.apk` (the APK, streamed from R2) and `GET /download` (a 302 to the newest APK) are
+public: no sign-in, no D1 (`src/routes/appRelease.ts`). They read the R2 bucket `kifak-releases` (binding
+`APP_RELEASES`), which `tools/phone-build/phone-build.ps1` fills after a build of `origin/main`. Create the bucket once,
+before the first deploy that has the binding: `npx wrangler r2 bucket create kifak-releases` (R2's free tier: 10 GB
+stored, downloads free; enabling R2 on the account may ask for a payment method).
+
 ## Deploy
 
 ```bash
