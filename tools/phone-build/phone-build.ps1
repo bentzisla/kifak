@@ -190,7 +190,7 @@ else {
       Run npx @('wrangler', 'r2', 'object', 'put', "$bucket/android/$file", '--file', $apk, '--content-type', 'application/vnd.android.package-archive', '--remote')
       Run npx @('wrangler', 'r2', 'object', 'put', "$bucket/android/latest.json", '--file', $latest, '--content-type', 'application/json', '--remote')
     } finally { Pop-Location }
-    Write-Host "published $version: $apiOrigin/download"
+    Write-Host "published ${version}: $apiOrigin/download"
   }
 }
 
