@@ -501,11 +501,13 @@ describe("access tokens and the auth gate", () => {
     expect(await countRows("auth_sessions", first.user.id)).toBe(1);
   });
 
-  it("protects every /v1 route by default: only health, the sign-in routes and the error reports are public", async () => {
+  it("protects every /v1 route by default: only health, the sign-in routes, the error reports and the Android update channel are public", async () => {
     const app = makeApp();
     const c = client(app);
     // POST /v1/client-errors is public on purpose (guests report too) and covered by test/clientErrors.test.ts.
-    const publicRoutes = new Set(["GET /v1/health", "POST /v1/auth/google", "POST /v1/auth/google/web-callback", "POST /v1/auth/refresh", "POST /v1/client-errors"]);
+    const publicRoutes = new Set(["GET /v1/health", "POST /v1/auth/google", "POST /v1/auth/google/web-callback", "POST /v1/auth/refresh", "POST /v1/client-errors",
+      // The Android update channel is public too (every installed app reads it, signed in or not): test/appRelease.test.ts.
+      "GET /v1/app/android/latest", "GET /v1/app/android/:file", "HEAD /v1/app/android/:file"]);
     const routes = app.routes.filter((r) => r.path.startsWith("/v1/") && r.method !== "ALL");
     expect(routes.map((r) => `${r.method} ${r.path}`)).toEqual(expect.arrayContaining(["POST /v1/auth/logout", "GET /v1/me", "PATCH /v1/me", "DELETE /v1/me", "POST /v1/sync"]));
     for (const r of routes) {

@@ -5,7 +5,7 @@ one the current android/ folder was generated from; otherwise Gradle rebuilds in
 
 Usage (PowerShell, from anywhere):
   powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
-                 [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-Arch arm64-v8a]
+                 [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-NoPublish] [-Arch arm64-v8a]
 
 Before Gradle it runs the release gate on the commit it builds (CI is blocked, so nothing else does, audit OPS-01/AUD-07):
 `pnpm check` (validate-content, build-content, typecheck, every package's tests) and `node --test tools/tts-eleven` (the
@@ -14,6 +14,9 @@ the build before anything is installed. -SkipChecks skips them (only to rebuild 
 
 versionCode = major*10000 + minor*100 + patch of app.json expo.version (1.9.5 -> 10905). The install is refused when the
 phone already has a higher versionCode; the app is never uninstalled (that wipes local progress).
+A build of origin/main is then published to the app's update channel (backend/api/src/routes/appRelease.ts): the APK and
+android/latest.json go to the R2 bucket kifak-releases with wrangler, and every installed app offers the new version.
+-NoPublish skips that. A version lower than the one already published is never published.
 Build alone: tests, agents or another Gradle build running at the same time make it several times slower.
 #>
 param(
@@ -24,12 +27,15 @@ param(
   [switch]$ForcePrebuild,
   [switch]$NoInstall,
   [switch]$KeepDaemon,
-  [switch]$SkipChecks
+  [switch]$SkipChecks,
+  [switch]$NoPublish
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
 # Renamed 2026-10-25 (was com.bentzisla.arabicduolingo, which stays installed as a separate app). Release builds are signed
 # with the Kifak release key when ~/.gradle/gradle.properties has KIFAK_UPLOAD_* (apps/mobile/AUTH-SETUP.md 1a).
 $package = 'com.bentzisla.kifak'
+$bucket = 'kifak-releases'
+$apiOrigin = 'https://arabic-api.arabic-v1.workers.dev'
 $clock = [Diagnostics.Stopwatch]::StartNew()
 $times = [ordered]@{}
 function Step([string]$name, [scriptblock]$body) {
@@ -152,6 +158,39 @@ if (-not $NoInstall) {
     Run adb @('install', '-r', $apk)
     adb shell dumpsys package $package | Select-String 'versionName|versionCode' | Select-Object -First 2 | ForEach-Object { Write-Host $_.Line.Trim() }
     adb shell monkey -p $package 1 | Out-Null
+  }
+}
+
+# Publish only what is on main: a branch build never reaches other learners.
+$isMain = (git rev-parse HEAD) -eq (git rev-parse origin/main)
+if ($NoPublish) { Write-Host 'publish skipped (-NoPublish)' }
+elseif (-not $isMain) { Write-Host "publish skipped: $Ref is not origin/main" }
+else {
+  Step 'publish' {
+    $published = $null
+    try { $published = Invoke-RestMethod "$apiOrigin/v1/app/android/latest" -TimeoutSec 20 } catch { }
+    if ($published -and [int]$published.versionCode -gt $versionCode) {
+      Write-Warning "The update channel already has $($published.version) > $version; not published."
+      return
+    }
+    $file = "kifak-$version.apk"
+    $descriptor = [ordered]@{
+      version     = $version
+      versionCode = $versionCode
+      apk         = "/v1/app/android/$file"
+      sizeBytes   = (Get-Item $apk).Length
+      sha256      = (Get-FileHash $apk -Algorithm SHA256).Hash.ToLower()
+      publishedAt = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+    }
+    $latest = Join-Path $env:TEMP 'kifak-latest.json'
+    [IO.File]::WriteAllText($latest, ($descriptor | ConvertTo-Json -Compress))
+    Push-Location (Join-Path $Worktree 'backend\api')
+    try {
+      # The APK first: latest.json must never point at a file that is not there yet.
+      Run npx @('wrangler', 'r2', 'object', 'put', "$bucket/android/$file", '--file', $apk, '--content-type', 'application/vnd.android.package-archive', '--remote')
+      Run npx @('wrangler', 'r2', 'object', 'put', "$bucket/android/latest.json", '--file', $latest, '--content-type', 'application/json', '--remote')
+    } finally { Pop-Location }
+    Write-Host "published $version: $apiOrigin/download"
   }
 }
 
