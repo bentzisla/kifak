@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CourseBundle, Exercise, Lesson, LexiconItem } from '@app/content-schema';
 import course from '../../../../generated/content/course.json';
-import { advance, createSession, current, isFinished, isGraded, promptKey, separateRepeats, skipListeningFromHere, submit, type AnswerContext, type SessionState } from './index';
+import { advance, createSession, promptKey, separateRepeats, skipListeningFromHere, submit, type AnswerContext, type SessionState } from './index';
 
 const ar = (text: string) => ({ ar: text, heTranslit: text });
 const lexicon: Record<string, LexiconItem> = {

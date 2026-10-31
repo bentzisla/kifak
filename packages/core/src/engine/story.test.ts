@@ -21,7 +21,6 @@ import {
   testedItems,
   type Answer,
   type AnswerContext,
-  type SessionState,
 } from './index';
 
 type Story = Extract<Exercise, { kind: 'story' }>;
@@ -157,14 +156,6 @@ describe('checkAnswer for a story', () => {
     expect(testedItems(s, lexicon).sort()).toEqual(['w.bikheir', 'w.kifak', 'w.marhaba']);
   });
 });
-
-function playStory(s: Story, answer: Answer, prefs = open): SessionState {
-  const lesson = lessonOf([s, select()]);
-  let st = createSession(lesson, prefs);
-  st = submit(st, answer, ctx).state;
-  st = advance(st);
-  return st;
-}
 
 describe('a story in a session', () => {
   it('is one slot that counts one graded answer per asked check, and the story itself none', () => {

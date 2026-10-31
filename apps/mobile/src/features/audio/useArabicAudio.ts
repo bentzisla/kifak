@@ -223,9 +223,9 @@ export function playLocalFile(uri: string, hooks: ClipHooks): boolean {
 
 /** The listening earcons (docs/03-design-system.md §8 sfx.micOn / sfx.micOff; written by tools/sfx/earcons.mjs). */
 const EARCONS = {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
+   
   on: require('../../../assets/sfx/mic-on.wav') as number,
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
+   
   off: require('../../../assets/sfx/mic-off.wav') as number,
 };
 /** An earcon lasts 110 ms; this caps the wait for its end (a player that never reports it must not hold up the microphone). */

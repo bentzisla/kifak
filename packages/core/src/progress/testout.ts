@@ -3,7 +3,7 @@ import { isProductionKind } from '../challenge/skills';
 import { introducedByLesson, testedItems } from '../engine/answers';
 import { constituentMatches, constituentTexts } from '../engine/constituents';
 import { SPEAK_KINDS } from '../engine/session';
-import { isUnitTestLessonId, unitIdOfUnitTest, unitTestLessonId } from '../engine/unittest';
+import { unitTestLessonId } from '../engine/unittest';
 import type { SessionSummary } from '../engine/finish';
 import { hash, rng, shuffle } from '../practice/rng';
 import { REVIEW_EXCLUDED_KINDS } from '../practice/review';

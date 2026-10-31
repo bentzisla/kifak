@@ -661,6 +661,7 @@ export default function LearnScreen() {
         clearTimeout(soon);
         clearTimeout(later);
       };
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- nextIndex re-runs the jump when the path moves on
     }, [jumpToNext, nextIndex]),
   );
 

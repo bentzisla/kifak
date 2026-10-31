@@ -362,7 +362,8 @@ export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconI
     case 'tip_card':
       break;
     case 'listen_select':
-      typeof exercise.prompt === 'string' ? add([exercise.prompt]) : ar(exercise.prompt);
+      if (typeof exercise.prompt === 'string') add([exercise.prompt]);
+      else ar(exercise.prompt);
       break;
     case 'read_select':
       ar(exercise.prompt);
@@ -385,7 +386,8 @@ export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconI
       ar(exercise.prompt);
       break;
     case 'listen_type':
-      typeof exercise.audio === 'string' ? add([exercise.audio]) : ar(exercise.audio);
+      if (typeof exercise.audio === 'string') add([exercise.audio]);
+      else ar(exercise.audio);
       strs(exercise.answers);
       break;
     case 'match_pairs':

@@ -42,7 +42,6 @@ import {
   BackHandler,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   View,
@@ -248,7 +247,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   // The production hints shown in this showing (ADR 0020 §5): their words keep a mark, the feedback lists them, and the
   // items they showed grade `hard`.
   const [revealedState, setRevealedState] = useState<{ showing: string; list: RevealedHint[] }>({ showing: '', list: [] });
-  const revealed = revealedState.showing === showing ? revealedState.list : [];
+  const revealed = useMemo(() => (revealedState.showing === showing ? revealedState.list : []), [revealedState, showing]);
   const revealedRef = useRef(revealed);
   revealedRef.current = revealed;
   const hintModeRef = useRef(hintMode);

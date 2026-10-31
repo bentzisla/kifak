@@ -8,10 +8,11 @@
 // "Already in origin/main" means: merging the branch into origin/main would change nothing (`git merge-tree`
 // gives origin/main's own tree). That covers merge commits, squash merges and branches whose changes landed another
 // way, and never touches a branch with work main does not have. Never touched: the main worktree, a detached
-// worktree (the phone build's), a locked one, a worktree with any uncommitted or untracked file, `main`, `section4`
+// worktree (the phone build's), a locked one, a worktree with any uncommitted or untracked file (deleted files alone excepted), `main`, `section4`
 // and the branch this checkout is on, and any branch or worktree whose last commit is less than 3 days old (a thread may
 // have just branched off main; `--min-age-days N` changes the 3).
 import { execFileSync } from 'node:child_process';
+import { rmSync } from 'node:fs';
 
 const args = new Set(process.argv.slice(2));
 const apply = args.has('--apply');
@@ -50,6 +51,12 @@ for (const line of git(['worktree', 'list', '--porcelain']).split('\n')) {
   else if (line === 'prunable' || line.startsWith('prunable ')) cur.prunable = true;
 }
 const [mainWt, ...others] = worktrees;
+// Any change but a deleted tracked file: a worktree an earlier `--apply` half removed ("Filename too long") lists only
+// deletions, which lose nothing once its branch is in main.
+const dirty = (path) => {
+  const r = tryGit(['-c', 'core.longpaths=true', '-C', path, 'status', '--porcelain']);
+  return !r.ok || r.out.split('\n').some((l) => l && !/^D{1,2} /.test(l.trim()));
+};
 const removeWt = [];
 const keptWt = [];
 for (const wt of others) {
@@ -61,7 +68,7 @@ for (const wt of others) {
         ? 'locked'
         : KEEP.has(wt.branch)
           ? 'kept branch'
-          : tryGit(['-C', wt.path, 'status', '--porcelain']).out !== ''
+          : dirty(wt.path)
             ? 'uncommitted or untracked files'
             : !inMain(wt.branch)
               ? 'work not in origin/main, or newer than --min-age-days'
@@ -93,7 +100,18 @@ if (!apply) {
 
 let failed = 0;
 for (const w of removeWt) {
-  const r = w.prunable ? { ok: true } : tryGit(['worktree', 'remove', w.path]);
+  // `dirty` let through deleted files only, so --force loses nothing. core.longpaths: on Windows a node_modules path
+  // deeper than 260 characters otherwise fails with "Filename too long".
+  let r = w.prunable ? { ok: true } : tryGit(['-c', 'core.longpaths=true', 'worktree', 'remove', '--force', w.path]);
+  if (!r.ok && /too long/i.test(r.out)) {
+    // The worktree was checked clean above; Node deletes long paths itself, and `worktree prune` below drops its entry.
+    try {
+      rmSync(w.path, { recursive: true, force: true, maxRetries: 3 });
+      r = { ok: true };
+    } catch (e) {
+      r = { ok: false, out: String(e.message) };
+    }
+  }
   if (!r.ok) {
     failed++;
     console.error(`could not remove ${w.path}: ${r.out}`);

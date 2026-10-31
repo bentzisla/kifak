@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { learningReport, CORE_AT_RISK_R, TARGET_BAND, type AccuracyBand, type LearningReport } from './report';
+import { learningReport, type AccuracyBand } from './report';
 import { newCard, review, type CardJson } from '../srs/fsrs';
 import { type LocalDay } from './localDay';
 import type { SyncEvent } from '../sync/types';

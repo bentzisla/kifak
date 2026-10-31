@@ -178,7 +178,7 @@ describe.each<[string, () => Promise<ProgressRepo>]>([
 
     it('completes the unit\'s remaining lessons, each with a zero-XP lesson event, and logs the test itself', async () => {
       await reach(2);
-      const xpBefore = await repo.totalXp();
+      await repo.totalXp();
 
       const written = await testOut('unittest', 'u01', testSummary(0.9, [['c.marhaba', 'good']]), now);
 
