@@ -4,6 +4,7 @@ import { Platform, Pressable, View } from 'react-native';
 
 import { heG, type ChallengeMode } from '@app/core';
 import { appVersion, changelog, contentDownloadsEnabled, useAppStore, type ArabicScale, type DailyGoalMinutes, type ThemePref } from '@/data';
+import type { AudioSpeed } from '@/data/deviceState';
 import { voiceStore } from '@/data/voice';
 import { AppText, Button, Card, Icon, ListRow, Screen, useTheme } from '@/ui';
 
@@ -157,6 +158,8 @@ export function SettingsScreen() {
   const prefs = useAppStore((s) => s.prefs);
   const signedIn = useAccountStore((s) => s.status === 'signed-in');
   const updatePrefs = useAppStore((s) => s.updatePrefs);
+  const audioSpeed = useAppStore((s) => s.audioSpeed);
+  const setAudioSpeed = useAppStore((s) => s.setAudioSpeed);
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const [reminderDenied, setReminderDenied] = useState(false);
@@ -267,6 +270,20 @@ export function SettingsScreen() {
               value={prefs.audioOn}
               onChange={(v) => void updatePrefs({ audioOn: v })}
             />
+            <Divider />
+            <SegmentedRow<AudioSpeed>
+              title="מהירות השמע"
+              value={audioSpeed}
+              onChange={(v) => void setAudioSpeed(v)}
+              options={[
+                { value: 'slow', label: 'איטי', testID: 'settings-speed-slow' },
+                { value: 'normal', label: 'רגיל', testID: 'settings-speed-normal' },
+                { value: 'fast', label: 'מהיר', testID: 'settings-speed-fast' },
+              ]}
+            />
+            <AppText variant="heSmall" color="textSecondary">
+              "מהיר" מרגיל את האוזן לקצב של דיבור אמיתי. כפתור החילזון (השמעה איטית) עובד בכל מהירות.
+            </AppText>
             <Divider />
             <SwitchRow
               testID="settings-mic"

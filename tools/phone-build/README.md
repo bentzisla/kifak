@@ -5,7 +5,7 @@ the phone; `docs/release.md` says when.
 
 ```powershell
 powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
-               [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-Arch arm64-v8a]
+               [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-NoPublish] [-Arch arm64-v8a]
 ```
 
 What it does, in order (the script's header has the details):
@@ -21,6 +21,12 @@ What it does, in order (the script's header has the details):
    `android/gradle.properties` keeps the full list for store builds; the script overrides it on the command line.
 5. Installs with `adb install -r` and starts the app. The install is refused when the phone has a higher versionCode;
    the app is never uninstalled (that wipes local progress).
+6. **Publishes** a build of `origin/main` to the app's update channel (`backend/api/src/routes/appRelease.ts`): uploads
+   `kifak-<version>.apk` and then `android/latest.json` to the R2 bucket `kifak-releases` with `wrangler r2 object put`.
+   Every installed app (1.9.90 and later) then offers the new version on the Learn screen, and
+   `https://arabic-api.arabic-v1.workers.dev/download` always downloads the newest APK (the link for a new learner).
+   A branch build, `-NoPublish`, or a version lower than the one already published is not published. The APK holds only
+   `-Arch` (arm64-v8a: almost every phone since 2017); a 32-bit-only phone cannot install it.
 
 ## The PC it runs on
 
@@ -29,6 +35,7 @@ What it does, in order (the script's header has the details):
 - Release builds are signed with the Kifak key when `~/.gradle/gradle.properties` has `KIFAK_UPLOAD_*`
   (`apps/mobile/AUTH-SETUP.md`). The package is `com.bentzisla.kifak`; the old `com.bentzisla.arabicduolingo` stays
   installed as a separate app.
+- Publishing needs wrangler signed in to the Cloudflare account (`npx wrangler login` once, from `backend/api`).
 - Build alone: tests, agents or another Gradle build at the same time make it 5 to 10 times slower. The script warns
   below 6 GB of free RAM.
 - The phone drops off adb when it locks: re-enable Wireless debugging. With two adb entries for the same phone, set

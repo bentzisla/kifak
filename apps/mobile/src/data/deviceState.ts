@@ -28,6 +28,7 @@ export const EGG_DISCOVERIES_KEY = 'egg_discoveries';
 export const NUDGE_PREFS_KEY = 'nudge_prefs';
 export const SPOKEN_BY_DAY_KEY = 'spoken_by_day';
 export const HINT_COST_SEEN_KEY = 'hint_cost_seen';
+export const AUDIO_SPEED_KEY = 'audio_speed';
 
 /** The history keeps this many of the most recent samples (`medianLatenciesByKind` only looks at the last 50 per kind). */
 export const LATENCY_HISTORY_MAX = 300;
@@ -121,6 +122,25 @@ export async function loadHintCostSeen(r: ProgressRepo): Promise<boolean> {
 
 export async function saveHintCostSeen(r: ProgressRepo): Promise<void> {
   await r.setKv(HINT_COST_SEEN_KEY, '1');
+}
+
+/**
+ * How fast the Arabic clips play (full scan #20, MTH-03): `normal`, `slow` for a new learner, `fast` to train the ear for
+ * speech at real speed. Device-only, never synced; anything unknown reads as `normal`.
+ */
+export type AudioSpeed = 'slow' | 'normal' | 'fast';
+export const AUDIO_SPEEDS: readonly AudioSpeed[] = ['slow', 'normal', 'fast'];
+
+export function parseAudioSpeed(raw: string | null): AudioSpeed {
+  return raw === 'slow' || raw === 'fast' ? raw : 'normal';
+}
+
+export async function loadAudioSpeed(r: ProgressRepo): Promise<AudioSpeed> {
+  return parseAudioSpeed(await r.getKv(AUDIO_SPEED_KEY));
+}
+
+export async function saveAudioSpeed(r: ProgressRepo, speed: AudioSpeed): Promise<void> {
+  await r.setKv(AUDIO_SPEED_KEY, speed);
 }
 
 /**

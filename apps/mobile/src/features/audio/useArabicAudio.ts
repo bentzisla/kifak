@@ -75,6 +75,16 @@ function voiceOptions(source: TtsText, opts: PlayOptions, characterVoices: boole
 const SLOW_RATE = 0.7;
 
 /**
+ * Rate of every other play, by the Settings speed (full scan #20, MTH-03): `fast` trains the ear for speech at real speed
+ * (the audit's 1.15-1.3), `slow` helps at the start. The "slow" button keeps its own rate.
+ */
+export const SPEED_RATES = { slow: 0.85, normal: 1, fast: 1.2 } as const;
+
+function playRate(slow: boolean): number {
+  return slow ? SLOW_RATE : SPEED_RATES[useAppStore.getState().audioSpeed] ?? 1;
+}
+
+/**
  * Every playback request and how it was served, for the e2e (`window.__audioTrace` on web): `downloaded` = an Azure
  * clip from a content pack (native only), `bundled` = the Azure clip bundled in the app, `none` = no clip at all
  * (the device voice is never used: it reads Arabic as MSA). Recorded only in development and under the web e2e
@@ -307,7 +317,7 @@ function playBundled(
       const p = getPlayer();
       currentHooks = hooks;
       p.replace(asset);
-      p.setPlaybackRate(slow ? SLOW_RATE : 1, 'high');
+      p.setPlaybackRate(playRate(slow), 'high');
       hooks.onStart();
       p.play();
       return via;

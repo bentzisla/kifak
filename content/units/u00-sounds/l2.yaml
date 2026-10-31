@@ -1,0 +1,185 @@
+# Section 0, "צלילים" (docs/07 U00; full scan #22, MTH-01): minimal pairs heard in three voices (Hadi N, Salma,
+# Gilad), clips Ben chose in the ear-drill rounds (tools/tts-eleven/pilots/ear-drills.picks.json). The words are only
+# material for the ear: none is a lexicon item, nothing here is reviewed later. Off the guided path; opened from Practice.
+id: u00.l2
+type: listening
+titleHe: "אותיות כבדות ו-ק"
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: "כותבים כך, אומרים אחרת"
+  bodyHe: |-
+    בדיבור שלנו שלוש אותיות נאמרות אחרת ממה שנכתב: {ar:ق} נאמרת א, {ar:ث} נאמרת ת, {ar:ذ} נאמרת ד.
+    הכתיב שומר על האות המקורית, והתעתיק כותב את מה שאומרים.
+  examples:
+  - ar: قهوة
+    heTranslit: אַהְוֶה
+  - ar: ثلاثة
+    heTranslit: תַלַאתֶה
+- kind: tip_card
+  titleHe: "{ar:ق} או {ar:ك}?"
+  bodyHe: |-
+    {ar:ق} נשמעת אצלנו כמו א: עצירה קצרה בגרון. {ar:ك} היא כּ רגילה.
+    תקשיבו להתחלה: {ar:قلب} אַלְבּ (לב), {ar:كلب} כַּלְבּ (כלב).
+  examples:
+  - ar: "قَلْب"
+    heTranslit: "אַלְבּ"
+    speaker: m
+  - ar: "كَلْب"
+    heTranslit: "כַּלְבּ"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "كَلْب"
+    heTranslit: "כַּלְבּ"
+    speaker: f
+  options:
+  - "אַלְבּ (לב)"
+  - "כַּלְבּ (כלב)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "قَلْب"
+    heTranslit: "אַלְבּ"
+    speaker: gilad
+  options:
+  - "כַּלְבּ (כלב)"
+  - "אַלְבּ (לב)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "كَلْب"
+    heTranslit: "כַּלְבּ"
+    speaker: m
+  options:
+  - "כַּלְבּ (כלב)"
+  - "אַלְבּ (לב)"
+  answer: 0
+- kind: tip_card
+  titleHe: "{ar:ص} או {ar:س}?"
+  bodyHe: |-
+    {ar:ص} (צ) היא ס "כבדה": הלשון נמוכה, והתנועה אחריה נשמעת עמוקה יותר. {ar:س} היא ס רגילה.
+    {ar:صيف} צֵיף (קיץ), {ar:سيف} סֵיף (חרב).
+  examples:
+  - ar: "صيف"
+    heTranslit: "צֵיף"
+    speaker: m
+  - ar: "سيف"
+    heTranslit: "סֵיף"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "صيف"
+    heTranslit: "צֵיף"
+    speaker: f
+  options:
+  - "סֵיף (חרב)"
+  - "צֵיף (קיץ)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "سيف"
+    heTranslit: "סֵיף"
+    speaker: m
+  options:
+  - "צֵיף (קיץ)"
+  - "סֵיף (חרב)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "صيف"
+    heTranslit: "צֵיף"
+    speaker: gilad
+  options:
+  - "צֵיף (קיץ)"
+  - "סֵיף (חרב)"
+  answer: 0
+- kind: tip_card
+  titleHe: "{ar:ج} היא ז'"
+  bodyHe: |-
+    את {ar:ج} אומרים כמו ז' ב"ז'קט", לא כמו ג' ב"ג'ירפה". בתעתיק כותבים ג', ואומרים ז'.
+    את ג' של ג'ירפה תשמעו בגליל ובכפרים, וזה גם נכון.
+  examples:
+  - ar: جاج
+    heTranslit: ג'ַאג'
+  - ar: جوزي
+    heTranslit: ג'וֹזִי
+- kind: tip_card
+  titleHe: "{ar:ط} או {ar:ت}?"
+  bodyHe: |-
+    {ar:ط} (ט) היא ת "כבדה", והתנועה אחריה עמומה יותר. {ar:ت} היא ת רגילה.
+    {ar:طين} טִין (בוץ), {ar:تين} תִין (תאנים).
+  examples:
+  - ar: "طين"
+    heTranslit: "טִין"
+    speaker: m
+  - ar: "تين"
+    heTranslit: "תִין"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "تين"
+    heTranslit: "תִין"
+    speaker: f
+  options:
+  - "טִין (בוץ)"
+  - "תִין (תאנים)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "طين"
+    heTranslit: "טִין"
+    speaker: m
+  options:
+  - "תִין (תאנים)"
+  - "טִין (בוץ)"
+  answer: 1
+- kind: listen_select
+  prompt:
+    ar: "تين"
+    heTranslit: "תִין"
+    speaker: gilad
+  options:
+  - "טִין (בוץ)"
+  - "תִין (תאנים)"
+  answer: 1
+- kind: tip_card
+  titleHe: "{ar:ض} או {ar:د}?"
+  bodyHe: |-
+    {ar:ض} (צ') היא ד "כבדה". {ar:د} היא ד רגילה.
+    {ar:ضرب} צ'ַרַבּ (הכה), {ar:درب} דַרְבּ (שביל).
+  examples:
+  - ar: "ضَرَب"
+    heTranslit: "צ'ַרַבּ"
+    speaker: m
+  - ar: "دَرْب"
+    heTranslit: "דַרְבּ"
+    speaker: m
+- kind: listen_select
+  prompt:
+    ar: "ضَرَب"
+    heTranslit: "צ'ַרַבּ"
+    speaker: gilad
+  options:
+  - "צ'ַרַבּ (הכה)"
+  - "דַרְבּ (שביל)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "دَرْب"
+    heTranslit: "דַרְבּ"
+    speaker: m
+  options:
+  - "דַרְבּ (שביל)"
+  - "צ'ַרַבּ (הכה)"
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: "ضَرَب"
+    heTranslit: "צ'ַרַבּ"
+    speaker: f
+  options:
+  - "צ'ַרַבּ (הכה)"
+  - "דַרְבּ (שביל)"
+  answer: 0

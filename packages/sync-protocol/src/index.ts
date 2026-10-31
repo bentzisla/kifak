@@ -7,3 +7,4 @@ export * from "./friends";
 export * from "./nudges";
 export * from "./clientError";
 export * from "./problemReport";
+export * from "./appRelease";

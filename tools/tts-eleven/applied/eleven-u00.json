@@ -1,0 +1,318 @@
+[
+ {
+  "key": "e69147ff7c87a5a1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أَرْض",
+  "sent": "أَرْض"
+ },
+ {
+  "key": "cd45aab1f9f9a213",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عَرْض",
+  "sent": "عَرْض"
+ },
+ {
+  "key": "047374e275d23c50",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عَرْض",
+  "sent": "عَرْض"
+ },
+ {
+  "key": "43fcfc6fe316ee5c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أَرْض",
+  "sent": "أَرْض"
+ },
+ {
+  "key": "5ab79494d614100d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حال",
+  "sent": "حال"
+ },
+ {
+  "key": "39861212fd8fbcd2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هال",
+  "sent": "هال"
+ },
+ {
+  "key": "652f387231b2b998",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حال",
+  "sent": "حال"
+ },
+ {
+  "key": "2a9956ee6f154a11",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هال",
+  "sent": "هال"
+ },
+ {
+  "key": "17d8f3d31bc042c4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خال",
+  "sent": "خال"
+ },
+ {
+  "key": "f5716a57d5cc65b7",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خال",
+  "sent": "خال"
+ },
+ {
+  "key": "394f01f6089c48fb",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "خالي",
+  "sent": "خالي"
+ },
+ {
+  "key": "0ce0db2e5f720149",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غالي",
+  "sent": "غالي"
+ },
+ {
+  "key": "8c97024822969741",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قَلْب",
+  "sent": "أَلْب"
+ },
+ {
+  "key": "9b9f82a5d31e0738",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كَلْب",
+  "sent": "كَلْب"
+ },
+ {
+  "key": "1d9e8d36643b2c95",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كَلْب",
+  "sent": "كَلْب"
+ },
+ {
+  "key": "ed7658f64970a58a",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قَلْب",
+  "sent": "أَلْب"
+ },
+ {
+  "key": "e1d27c760c6fd5a4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سيف",
+  "sent": "سيف"
+ },
+ {
+  "key": "0f65b37e5d0ab52b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صيف",
+  "sent": "صيف"
+ },
+ {
+  "key": "738ad9196d688399",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "صيف",
+  "sent": "صِيف"
+ },
+ {
+  "key": "8d18e10c8125d135",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طين",
+  "sent": "طين"
+ },
+ {
+  "key": "6c7fe20c95a36aaa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تين",
+  "sent": "تين"
+ },
+ {
+  "key": "ebd95c678c9f362b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تين",
+  "sent": "تِين"
+ },
+ {
+  "key": "6c90cd8c97d22f99",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تين",
+  "sent": "تِين"
+ },
+ {
+  "key": "6091f5a6e2086ce4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضَرَب",
+  "sent": "ضَرَب"
+ },
+ {
+  "key": "8d2490894a6340cb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "دَرْب",
+  "sent": "دَرْب"
+ },
+ {
+  "key": "d51af42dad2ba597",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضَرَب",
+  "sent": "ضَرَب"
+ },
+ {
+  "key": "efd9ecf222e73449",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ضَرَب",
+  "sent": "ضَرَب"
+ },
+ {
+  "key": "5c6b42df8c25f95a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جَمَل",
+  "sent": "جَمَل"
+ },
+ {
+  "key": "7682a46b91a76eb3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جَمال",
+  "sent": "جَمال"
+ },
+ {
+  "key": "5fd3b7b24cab28b3",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جَمَل",
+  "sent": "جَمَل"
+ },
+ {
+  "key": "9c54f4bb6c2846cd",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جَمَل",
+  "sent": "جَمَل"
+ },
+ {
+  "key": "68ba65ac6379b4eb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حَمام",
+  "sent": "حَمام"
+ },
+ {
+  "key": "429870364a31a960",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حَمّام",
+  "sent": "حَمّام"
+ },
+ {
+  "key": "4fab9cd776b2794e",
+  "gender": "m",
+  "speaker": "gilad",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حَمّام",
+  "sent": "حَمّام"
+ }
+]

@@ -51,7 +51,8 @@ powershell -File tools/phone-build/phone-build.ps1
 ```
 
 It builds `origin/main` in `C:\dev\ArabicLearning-build` (never the working tree), runs the gate of step 2 there first
-and stops on a failure, and installs over adb. Details, flags and troubleshooting: `tools/phone-build/README.md`. From
+and stops on a failure, installs over adb, and publishes the APK to the app's update channel, so every installed app
+offers the new version (`/download` is the link for a new learner). Details, flags and troubleshooting: `tools/phone-build/README.md`. From
 a cloud session, run it through Remote Control on `C:\dev\ArabicLearning`.
 
 ## 5. After

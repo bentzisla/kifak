@@ -10,6 +10,7 @@ import { getQueuedReasonShort } from '@/features/storage/labels';
 import { AccountNotice } from '@/features/account/AccountNotice';
 import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
+import { UpdatePrompt } from '@/features/update/UpdatePrompt';
 import { canDoShort } from './canDo';
 import { CatchUpCard } from './CatchUpCard';
 import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
@@ -840,6 +841,7 @@ export default function LearnScreen() {
         })}
       </View>
       <WhatsNew />
+      <UpdatePrompt />
     </Screen>
     {!lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
       <View

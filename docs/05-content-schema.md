@@ -21,7 +21,7 @@ content/
       l1.yaml … l5.yaml       # Lesson: ordered exercise lists; u09–u24 also l6.yaml (type: story, ADR 0013/0014)
 ```
 
-Units u01–u24 exist on disk and play. `course.yaml` also lists u00 and u25–u82 (docs/07-syllabus.md) as titles **without** `dir`: placeholders for units not written yet; `build-content` skips them, and the validator accepts a listed unit without `dir`.
+Units u00–u29 exist on disk and play (u00, Section 0 "צלילים", is off the guided path and opened from Practice). `course.yaml` also lists u30–u82 (docs/07-syllabus.md) as titles **without** `dir`: placeholders for units not written yet; `build-content` skips them, and the validator accepts a listed unit without `dir`.
 
 There is no `story.yaml` (a story is the `story` exercise of an `l6.yaml`; a stray `story.yaml` is ignored) and no `audio/manifest.yaml`: clips are pre-generated mp3s in `apps/mobile/assets/audio/tts/<key>.mp3` by `tools/tts-azure` (and `tools/tts-eleven`), named by a key derived from the voice and the respelled text (`packages/core/src/tts/ttsKey.ts`), listed in `tools/tts-azure/manifest.json`, and bundled or packed by `pnpm build-content`. The `audio: AudioRef[]` field of a lexicon item and the `{itemId}.{voiceId}.m4a` naming below are the original design and are not what the app plays: the field is required by the schema but `[]` for almost every item (the unit-pack importer writes `[]`).
 
@@ -205,6 +205,7 @@ author/LLM writes YAML ─▶ validate-content (hand-written structure + lint + 
 - Unit: a non-empty `lessons` list whose files all exist, lesson `id` = `<unit id>.<file key>`, a valid lesson `type`, `grammarTip.bodyHe` ≤ 40 words, a `grammar_tip` exercise only in a unit that has a `grammarTip`, `characterVoices` a boolean, only from u25 and set to true from u27 (ADR 0015 §1a).
 
 **Lesson shape**
+- **Section 0** (`u00`, docs/07 U00, 2026-10-28): its lessons are listening and discrimination only, so the production ratio, the `say_he_to_ar` coverage and the known-token warning do not apply there, and its unit may set `characterVoices` (a third voice for its minimal pairs). Its words are not lexicon items.
 - `newItems.length ≤ 7`; `exercises.length` (excluding `grammar_tip` and `tip_card`; `intro_card` counts) in 12..16 and for `real_life` 8..16; production exercises ≥ 50% from L2 onward (the lesson file key `l2`, `l3`, …), where the denominator excludes `intro_card`, `grammar_tip` and `tip_card`, and the production kinds are `tile_build`, `tile_build_he`, `type_ar`, `type_translit`, `listen_type`, `speak`, `say_he_to_ar`, `speak_respond` and every `dialogue` (whatever its learner tasks).
 - Every item in `newItems` has its own `intro_card` in that lesson.
 - Warning (audit PED-02): more than 3 `intro_card`s in a row. New items come in batches of at most 3, each batch followed by recognition practice of its items before the next batch (recall waits its 3 screens).

@@ -1,0 +1,38 @@
+[
+ {
+  "key": "3949a603b17bc65e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "إنتَ تعبان؟",
+  "sent": "إنْتِهْ تعبان؟"
+ },
+ {
+  "key": "5f4941cafab82eab",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "إنتِ تعبانة؟",
+  "sent": "إنتِ تعبانِهْ؟"
+ },
+ {
+  "key": "82ef8a46f5958385",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "هو تعبان.",
+  "sent": "هُوِّهْ تعبان."
+ },
+ {
+  "key": "9e1edad91a13f1e0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_multilingual_v2",
+  "take": "t0",
+  "ar": "هي تعبانة.",
+  "sent": "هِيِّهْ تعبانِهْ."
+ }
+]

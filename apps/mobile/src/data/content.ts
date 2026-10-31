@@ -139,6 +139,19 @@ export function getUnit(id: string): CourseUnit | undefined {
  * Whether the dialogues and stories of this lesson (`u27.l3`, `checkpoint.u27`, `unittest.u27`) give each character its own
  * voice (`Unit.characterVoices`, ADR 0015 §1a): their clip keys are then `char:<id>|…` (core `lineVoices`).
  */
+/** The course section of the optional sound lessons (u00, docs/07 U00): off the guided path, opened from Practice. */
+export const SOUNDS_SECTION_ID = 0;
+
+/** The lessons of Section 0 ("צלילים"), in course order: the minimal-pair ear training the Practice tab opens. */
+export function soundLessons(): Lesson[] {
+  const out: Lesson[] = [];
+  for (const section of course.course.sections) {
+    if (section.id !== SOUNDS_SECTION_ID) continue;
+    for (const cu of section.units) out.push(...(unitsById.get(cu.id)?.lessonsData ?? []));
+  }
+  return out;
+}
+
 export function characterVoicesOf(lessonId: string | undefined): boolean {
   const unitId = lessonId === undefined ? undefined : unitIdOfLessonId(lessonId);
   return !!(unitId && getUnit(unitId)?.characterVoices);
@@ -148,14 +161,15 @@ export function characterVoicesOf(lessonId: string | undefined): boolean {
  * Linear guided path (ADR 0003): lessons in course order (section, unit, lesson), with a
  * checkpoint step after each unit whose data has a `checkpoint`.
  *
- * `includeSection0` is accepted for the onboarding choice ("starting from zero" puts section 0
- * on the path). Section 0 has no content yet, so it currently changes nothing; once it exists,
- * skip its units here when the flag is false.
+ * Section 0 ("צלילים", u00) is never on the path: it is optional ear training (docs/07 U00), opened from the Practice tab
+ * and played like a replay, so it gates nothing, is never a catch-up lesson and moves no level. `includeSection0` (the
+ * onboarding choice "starting from zero", not asked since onboarding was shortened) is kept for the stored prefs only.
  */
 export function buildPath(includeSection0: boolean): PathStep[] {
   void includeSection0;
   const steps: PathStep[] = [];
   for (const section of course.course.sections) {
+    if (section.id === SOUNDS_SECTION_ID) continue;
     for (const cu of section.units) {
       const unit = unitsById.get(cu.id);
       if (!unit) continue;

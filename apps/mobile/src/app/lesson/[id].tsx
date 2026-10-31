@@ -6,7 +6,7 @@ import { LessonPlayer } from '@/features/lesson/LessonPlayer';
 import { AppText, Button, Screen } from '@/ui';
 
 /**
- * `/lesson/<lessonId>?step=<path step index>` (lesson id like "u01.l1"). The current step waits for the section refresh
+ * `/lesson/<lessonId>?step=<path step index>` (lesson id like "u01.l1"; without `step`, the lesson's own path step, or -1 off the path). The current step waits for the section refresh
  * like it does on the Learn screen (ADR 0009 §3), so a link cannot open the next section around it. That is decided once,
  * when the route opens (`gateBeforeStep`, audit PLY-01): a gate that turns during the lesson never throws it away.
  */
@@ -16,7 +16,8 @@ export default function LessonRoute() {
   const lesson = id ? getLesson(String(id)) : undefined;
   const parsed = step === undefined ? NaN : Number.parseInt(String(step), 10);
   const fromPath = steps.findIndex((s) => s.kind === 'lesson' && s.lessonId === lesson?.id);
-  const stepIndex = Number.isInteger(parsed) && parsed >= 0 ? parsed : Math.max(fromPath, 0);
+  // A lesson off the path (Section 0's sound lessons, opened from Practice) has no step: -1, played like a replay.
+  const stepIndex = Number.isInteger(parsed) && parsed >= 0 ? parsed : fromPath;
   // The section refresh (ADR 0009 §3) or a review step inside the unit (ADR 0019 §2) comes before the current step.
   const [refreshFirst] = useState(() => gateBeforeStep(useAppStore.getState(), stepIndex, new Date(), 'lesson'));
 

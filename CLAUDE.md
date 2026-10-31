@@ -99,7 +99,7 @@ node tools/tts-azure/legacy.mjs [--shrink]          # the audio gate's gaps (key
 
 ## Working with delegation
 
-Unit specs follow `delegation/templates/unit-spec.md` (exemplar `docs/curriculum/u01.md`); lesson YAML follows
+Unit specs follow `delegation/templates/unit-spec.md` (exemplar `docs/curriculum/u01.md`; for a written unit its content YAML wins over its spec, whose banner lists the known drift); lesson YAML follows
 `delegation/templates/lesson-content.md` (exemplar `content/units/u01-greetings/`). When delegating to a cheaper model,
 hand it a filled template with exact file paths and acceptance checks; don't ask it to explore. Review its output with
 `delegation/templates/review-checklist.md`. A whole unit in one file: `delegation/unit-pack/FORMAT.md` + `TEMPLATE.yaml`,

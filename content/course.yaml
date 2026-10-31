@@ -32,6 +32,7 @@ sections:
   units:
   - id: u00
     titleHe: צלילים
+    dir: u00-sounds
 - id: 1
   titleHe: השיחה הראשונה
   cefr: Pre-A1 → A1

@@ -6,7 +6,7 @@ Status: **baseline (2026-10), updated for the ADRs in [adr/README.md](adr/README
 
 | Layer | Choice | Why |
 |---|---|---|
-| App 🔒 | **React Native + Expo (latest SDK), TypeScript strict, New Architecture** | One codebase for iOS/Android; mature RTL support. Android release APKs are built on the owner's PC with Gradle (`tools/phone-build`); EAS Build/Submit and OTA updates (`expo-updates`) are **not set up** (no `eas.json`). |
+| App 🔒 | **React Native + Expo (latest SDK), TypeScript strict, New Architecture** | One codebase for iOS/Android; mature RTL support. Android release APKs are built on the owner's PC with Gradle (`tools/phone-build`); EAS Build/Submit and OTA updates (`expo-updates`) are **not set up** (no `eas.json`). Installed apps learn of a new build from the Worker's update channel (`GET /v1/app/android/latest`, the APK in the R2 bucket `kifak-releases`, uploaded by phone-build) and offer to download it; content already updates through the packs. |
 | Navigation | Expo Router (file-based) | Deep links, typed routes. |
 | Animation / "juice" | Reanimated 4 (with `react-native-worklets`), Gesture Handler, expo-haptics; static character illustrations (SVG/PNG). Rive and Skia are **later** (ADR 0002) | Smooth, low-risk feel at 60fps on the UI thread. |
 | Styling | Design tokens in `apps/mobile/src/ui/tokens.ts` (spec: docs/03) over plain React Native `StyleSheet`, read through `useTheme()` | Dark mode; dynamic type. No Unistyles/NativeWind. |
