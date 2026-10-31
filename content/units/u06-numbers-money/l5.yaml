@@ -86,10 +86,10 @@ exercises:
       heTranslit: אִלְעַצִיר סַבְּעַה שֵיכֶּל.
   - speaker: user
     text:
-      ar: غالي!
-      heTranslit: ע'ַאלִי!
+      ar: غالي! ما بدّي.
+      heTranslit: ע'ַאלִי! מַא בִּדִּי.
     userTask: say
-    hintHe: 'יקר!'
+    hintHe: יקר! אני לא רוצה.
   - speaker: abu_samir
     text:
       ar: لأ، مش غالي! تفضّل. / لأ، مش غالي! تفضّلي.
