@@ -736,5 +736,77 @@
   "heTranslit": "בַּנַאם",
   "send": "بَنام",
   "note": "I sleep; plain heard binām (u12.l11, Ben 2026-10-28). Ben approved the retake."
+ },
+ {
+  "ar": "سكّر",
+  "heTranslit": "סֻכַּר",
+  "send": "سُكَّر",
+  "note": "sugar; u03 2026-10-31: v4 read sakker. Ben approved the retake."
+ },
+ {
+  "ar": "بدّها",
+  "heTranslit": "בִּדְּהַא",
+  "send": "بِدّها",
+  "note": "she wants; u03 2026-10-31: read badha. Ben picked this spelling over بِدّْها."
+ },
+ {
+  "ar": "مي",
+  "heTranslit": "מַיּ",
+  "send": "مَيّ",
+  "note": "water; marked (u03, Ben 2026-10-31). Ben approved the retake."
+ },
+ {
+  "ar": "رز",
+  "heTranslit": "רֻזּ",
+  "send": "رُزّ",
+  "note": "rice; marked (u00, Ben 2026-10-31). Ben approved the retake."
+ },
+ {
+  "ar": "طالبة",
+  "heTranslit": "טַאלִבֶּה",
+  "send": "طالِبِهْ",
+  "note": "student (f); marked (u02, Ben 2026-10-31). Ben approved the retake."
+ },
+ {
+  "ar": "مهندسة",
+  "heTranslit": "מְהַנְדְסֶה",
+  "send": "مْهَنْدْسِهْ",
+  "note": "engineer (f); plain مهندسِهْ wrong, the word is mhandse (u02, Ben 2026-10-31). Ben approved the retake."
+ },
+ {
+  "ar": "ممرّض",
+  "heTranslit": "מְמַרֵּצ'",
+  "send": "مِمَرِّض",
+  "note": "nurse (m); a pause before the word, in وأنا كمان ممرّض (u02, Ben 2026-11-01). Ben approved the retake."
+ },
+ {
+  "ar": "فكّة",
+  "heTranslit": "פַכֶּה",
+  "send": "فَكِّه",
+  "note": "change (coins); فكِّهْ gave a pause before the word (u04, Ben 2026-11-01). Ben approved the retake."
+ },
+ {
+  "ar": "عندَك",
+  "heTranslit": "עִנְדַכּ",
+  "send": "عِنْدَكْ",
+  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+ },
+ {
+  "ar": "عندك",
+  "heTranslit": "עִנְדַכּ",
+  "send": "عِنْدَكْ",
+  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+ },
+ {
+  "ar": "عندِك",
+  "heTranslit": "עִנְדִכּ",
+  "send": "عندِكْ",
+  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+ },
+ {
+  "ar": "عندك",
+  "heTranslit": "עִנְדִכּ",
+  "send": "عندِكْ",
+  "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
  }
 ]
