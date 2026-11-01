@@ -54,8 +54,8 @@ describe('unusedItems (ADR 0009 §3)', () => {
       expect(unusedItems(states, day(MAX_UNSEEN_DAYS), { lessonCompletedAt: [], importanceOf: tier3 }).map((s) => s.itemId)).toEqual(['w.known']);
     });
 
-    it('a leech is unused like any other item (never mastered)', () => {
-      const states = [card('w.leech', 12, 60, { lapses: 4 })];
+    it('a leech is unused like any other item (never mastered); a recovered one (stability back at 21+ days) can be mastered', () => {
+      const states = [card('w.leech', 12, 15, { lapses: 4 }), card('w.recovered', 12, 60, { lapses: 4 })];
       expect(unusedItems(states, day(20), { lessonCompletedAt: [], importanceOf: tier3 }).map((s) => s.itemId)).toEqual(['w.leech']);
     });
 
