@@ -6,6 +6,7 @@ the phone; `docs/release.md` says when.
 ```powershell
 powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
                [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-NoPublish] [-Arch arm64-v8a]
+               [-Bundle section1|full]
 ```
 
 What it does, in order (the script's header has the details):
@@ -14,6 +15,13 @@ What it does, in order (the script's header has the details):
    so unmerged changes never reach the phone. One build at a time: a lock file in the worktree names the process holding it.
 2. Installs dependencies when the lockfile changed, builds the content, and runs the release gate (`pnpm check` and
    `node --test tools/tts-eleven`). A failure stops the build. `-SkipChecks` only to rebuild a commit that already passed.
+   Then it rebuilds the app's content for `-Bundle` (`APP_BUNDLE`, `tools/build-packs/src/app-bundle.ts`). A build of
+   `origin/main` defaults to `section1`: the APK holds Sections 0–1 (U00–U08) and their audio, about 11 MB of the 56 MB,
+   and the app downloads every later unit with its audio from the Worker (ADR 0007 §4, audit D9): the units with a
+   completed step, the current one and the next two. Any other ref defaults to `full`, because the Worker only has packs
+   for what `main` deployed and the app ignores packs built for an older version than itself, so a branch build would
+   lose U09 and later. The gate always runs on the full course (the app's tests assume it). Right after a merge the
+   Worker's deploy may still be running: until it lands the app downloads nothing and tries again on its next refresh.
 3. Runs `expo prebuild --clean` only when the native fingerprint (`fingerprint.mjs`: native dependencies and config)
    differs from the one `android/` was generated from (`-ForcePrebuild` to force it); otherwise Gradle builds
    incrementally, about 4 minutes.

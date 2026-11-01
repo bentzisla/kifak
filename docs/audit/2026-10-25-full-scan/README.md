@@ -104,7 +104,7 @@ Each of these changes what the learner gets, so none is fixed without your word.
 | D6 | Checkpoints with recall turns (amends ADR 0021 §4) | Yes (PED-01) |
 | D7 | New exercise kinds `hear_pair` (minimal pairs) and `transform` (needs ADR plus schema bump) | Start without new kinds; add them after the first content proves useful |
 | D8 | Rename the app id away from "duolingo" now, while yours is the only install | Yes (GAP-05) |
-| D9 | Ship Sections 0–1 in the APK and download the rest | Yes before ~U40 (PERF-01) |
+| D9 | Ship Sections 0–1 in the APK and download the rest | Yes before ~U40 (PERF-01). **Done 2026-11-01:** phone builds of `origin/main` bundle `section1` (`tools/phone-build/README.md`) |
 | D10 | SRS grading changes (amends ADR 0019) | Yes, after the simulation rerun (SRS-01) |
 | D11 | Lower ElevenLabs bitrate (needs one listening pass) | Try 40 kbps on one unit (PERF-11) |
 | D12 | Normalize loudness between voices (gain only, no re-listening needed) | Yes (AUD-04) |
