@@ -12,15 +12,17 @@ import { Prompt } from '../components/Prompt';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
+import { useSectionTranslit } from '../components/useTranslitFade';
 
 /** tile_build: Hebrew sentence -> Arabic tiles (answer words + distractors, fixed shuffle). */
 export function TileBuild({ exercise, gender, showTranslit, onAnswerChange, disabled, result }: ExerciseProps<'tile_build'>) {
   const target = resolveGender(exercise.answer, gender);
+  const tilesTranslit = useSectionTranslit(showTranslit);
   const tiles = useMemo<TileSpec[]>(() => {
     const trMap = translitByWord(target, gender, exercise.distractors);
     const all = [...words(target.ar), ...exercise.distractors];
-    return seededShuffle(all, target.ar).map((text) => ({ text, translit: showTranslit ? trMap.get(text) : undefined }));
-  }, [target, gender, exercise.distractors, showTranslit]);
+    return seededShuffle(all, target.ar).map((text) => ({ text, translit: tilesTranslit ? trMap.get(text) : undefined }));
+  }, [target, gender, exercise.distractors, tilesTranslit]);
 
   return (
     <View style={styles.wrap}>

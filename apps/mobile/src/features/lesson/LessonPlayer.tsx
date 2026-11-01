@@ -71,6 +71,7 @@ import { ExplanationSheet } from './components/ExplanationSheet';
 import { LessonHeader } from './components/LessonHeader';
 import { alignStart } from './components/layout';
 import { GlossProvider, WordGlossHint, type GlossWhere } from './components/WordGloss';
+import { TranslitSectionContext } from './components/useTranslitFade';
 import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
@@ -117,8 +118,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         : pathStep.unitId
       : undefined);
   const unitSection = getUnit(unitId ?? '')?.section ?? 1;
-  // Global transliteration switch; null = the section default (on in sections 0-2, docs/03 §10.1).
-  const showTranslit = prefs.translit ?? unitSection <= 2;
+  // Global transliteration switch; null = "auto": shown, and faded per text by `useTranslitFade` (single items once
+  // known, in every section; sentences from section 3; docs/03 §10.1, audit PED-03).
+  const showTranslit = prefs.translit ?? true;
   const gender = prefs.addressGender;
 
   // The challenge engine's inputs (ADR 0008 §3-§5): challenge levels, the warm-up of due reviews, the learner's median
@@ -525,6 +527,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     <TopProvider store={topStore}>
     {/* A text's speaker speaks in its own voice in a characterVoices unit (ADR 0015 §1b): the unit of the exercise on screen. */}
     <CharacterVoicesContext.Provider value={characterVoicesOf(cur?.remedy?.lessonId ?? lesson.id)}>
+    <TranslitSectionContext.Provider value={unitSection}>
     <Screen gutter={false}>
       <KeyboardAvoidingView
         style={[styles.flex, keyboardPadding > 0 ? { paddingBottom: keyboardPadding } : null]}
@@ -651,6 +654,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       ) : null}
       <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={stay} onLeave={leave} />
     </Screen>
+    </TranslitSectionContext.Provider>
     </CharacterVoicesContext.Provider>
     </TopProvider>
     </BarProvider>
