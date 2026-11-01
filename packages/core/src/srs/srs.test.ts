@@ -361,6 +361,19 @@ describe('leeches', () => {
     expect(card.lapses).toBe(LEECH_LAPSES);
     expect(isLeech(card)).toBe(true);
   });
+  it('four failures on one day are one lapse, not a leech (audit SRS-02)', () => {
+    let card = learned();
+    for (let h = 0; h < 4; h++) card = review(card, 'again', new Date(days(10).getTime() + h * 3_600_000), { importance: 1 });
+    expect(card.lapses).toBe(1);
+    expect(isLeech(card)).toBe(false);
+    // The next day's failure is forgetting across an interval again.
+    expect(review(card, 'again', days(11), { importance: 1 }).lapses).toBe(2);
+  });
+  it('a leech is a current state: back at 21 days of stability it is not one any more (audit SRS-03)', () => {
+    expect(isLeech({ ...newCard(t0), lapses: 4, stability: 20.9 })).toBe(true);
+    expect(isLeech({ ...newCard(t0), lapses: 4, stability: 21 })).toBe(false);
+    expect(isLeech({ ...newCard(t0), lapses: 9, stability: 300 })).toBe(false);
+  });
 });
 
 describe('review when the clock moved back', () => {

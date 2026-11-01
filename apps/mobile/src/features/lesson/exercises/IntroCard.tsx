@@ -10,10 +10,12 @@ import { AudioButton } from '../components/AudioButton';
 import { TipBody } from '../components/TipBody';
 import { exampleRowGloss, splitExamples } from '../introExamples';
 import type { ExerciseProps } from '../types';
+import { useSectionTranslit } from '../components/useTranslitFade';
 
 /** intro_card: shows one new item with audio; no answer, the shell shows "המשך" immediately. */
 export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'intro_card'>) {
   const { theme } = useTheme();
+  const joinedTranslit = useSectionTranslit(showTranslit);
   const c = theme.colors;
   const item = lexicon[exercise.item];
   const { play, playing, enabled } = useArabicAudio();
@@ -62,7 +64,7 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
                 )}
               </View>
             ))}
-            {showTranslit && examples.translitJoined ? (
+            {joinedTranslit && examples.translitJoined ? (
               <AppText variant="trM" color="textSecondary" style={{ textAlign: 'center' }}>
                 {examples.translitJoined}
               </AppText>

@@ -37,6 +37,7 @@ All rules below are **pure functions in `packages/core`** (time passed in), dete
 - **Review pressure** = Σ `w/1.5` over due items. With only tier-3 items this equals the due count, so the ADR 0003 threshold carries over. Continue starts a review when review pressure ≥ 10. **Withdrawn:** Continue never starts a due review any more (ADR 0009 §2, 2026-10-07); review pressure now only ranks and counts due items. What forces repetition instead is the section refresh ([ADR 0009](0009-refresh-unseen-items.md) §3), and an item not reviewed for 60 days is due (ADR 0009 §1).
   - This was a **soft cap**: the next lesson could always be opened from the path.
 - **Leeches:** an item with ≥ 4 lapses is re-taught. Its intro card is shown again inside the next review, followed by an easier (recognition) exercise.
+  - **Amended 2026-11-01 (audit SRS-02, SRS-03; decision D10):** a leech is a current state: ≥ 4 lapses **and** stability under 21 days (`LEECH_RECOVERED_STABILITY_DAYS`), so a word learned well again stops being re-taught and can be mastered. A lapse is counted at most once per FSRS day: an `again` on the day of the card's last review adds none (without short-term steps, D1, four failed sessions in one afternoon made a permanent leech). Both live in core's `isLeech` and `review`, so replayed cards follow them too.
 
 ### 3. Generated single-item review exercises
 - An item with no usable authored exercise gets one generated exercise. These use **existing kinds and components only**, built from lexicon data:

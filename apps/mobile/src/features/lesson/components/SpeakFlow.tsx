@@ -307,10 +307,10 @@ function SttPanel({
 }
 
 /** Mic / stop / waiting glyph inside the round mic button (icons, not emoji). */
-function MicGlyph({ state }: { state: 'mic' | 'stop' | 'wait' }) {
-  if (state === 'stop') return <View style={[styles.stopSquare, { backgroundColor: '#FFFFFF' }]} />;
-  if (state === 'wait') return <AppText variant="heH2" style={{ color: '#FFFFFF' }}>...</AppText>;
-  return <Icon name="mic" size={32} color="#FFFFFF" />;
+function MicGlyph({ state, color }: { state: 'mic' | 'stop' | 'wait'; color: string }) {
+  if (state === 'stop') return <View style={[styles.stopSquare, { backgroundColor: color }]} />;
+  if (state === 'wait') return <AppText variant="heH2" style={{ color }}>...</AppText>;
+  return <Icon name="mic" size={32} color={color} />;
 }
 
 const IDLE_HINT = '{לחץ|לחצי} על המיקרופון {ודבר|ודברי}';
@@ -386,7 +386,7 @@ function MicButton({
           testID="mic-listening"
           style={[
             styles.micRing,
-            { borderColor: c.error, backgroundColor: c.error },
+            { borderColor: c.errorFill, backgroundColor: c.errorFill },
             follow
               ? {
                   opacity: level.interpolate({ inputRange: [0, 1], outputRange: [0.18, 0.4], extrapolate: 'clamp' }),
@@ -405,10 +405,12 @@ function MicButton({
         onPress={onPress}
         style={[
           styles.mic,
-          { backgroundColor: live ? c.error : c.primary, borderColor: live ? c.errorDepth : c.primaryDepth, opacity: phase === 'processing' ? 0.6 : 1 },
+          // The *Fill / on*Fill pairs (docs/03 §5): in dark the bright `primary` / `error` are text colours, and a light
+          // glyph on them fails 3:1 (audit UI-02).
+          { backgroundColor: live ? c.errorFill : c.primaryFill, borderColor: live ? c.errorDepth : c.primaryDepth, opacity: phase === 'processing' ? 0.6 : 1 },
         ]}
       >
-        <MicGlyph state={live ? 'stop' : phase === 'processing' ? 'wait' : 'mic'} />
+        <MicGlyph state={live ? 'stop' : phase === 'processing' ? 'wait' : 'mic'} color={live ? c.onErrorFill : c.onPrimaryFill} />
       </Pressable>
     </View>
   );

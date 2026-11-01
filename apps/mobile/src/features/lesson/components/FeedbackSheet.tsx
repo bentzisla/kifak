@@ -15,6 +15,7 @@ import { AudioButton } from './AudioButton';
 import { ExplainFeedbackIcons } from './CardFeedback';
 import { rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
+import { useSectionTranslit } from './useTranslitFade';
 
 const CORRECT_TITLES = ['נכון!', 'בול!', 'מצוין!', 'יפה מאוד!'];
 // Never "כמעט…" here: that word belongs to the amber "almost" verdict (docs/plans/2026-10-ui-redesign.md §6).
@@ -235,6 +236,7 @@ function LabelCard({ label, tone, children }: { label: string; tone: 'good' | 'b
 function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { value: ArText | string; gender: Gender; showTranslit: boolean; bothForms?: boolean }) {
   const { play, enabled, hasClip } = useArabicAudio();
   const { theme } = useTheme();
+  const plainTranslit = useSectionTranslit(showTranslit);
   const fg = theme.colors.text;
   // AUD-01: no speaker for an answer no clip is keyed by (it would look active and stay silent).
   const audible = hasClip(value);
@@ -250,7 +252,7 @@ function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { val
   }
   // Only an Arabic answer goes to the Arabic face; a Hebrew option or gloss (it may quote Arabic as {ar:…}) is AppText.
   if (isArabicAnswer(value)) {
-    const tr = showTranslit ? lexiconTranslit(value, gender) : undefined;
+    const tr = plainTranslit ? lexiconTranslit(value, gender) : undefined;
     return (
       <View style={styles.answerRow}>
         {audible ? <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" /> : null}
@@ -270,7 +272,8 @@ function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { val
 
 /**
  * Two labelled cards (what you wrote / the correct answer). The differing characters are bold coloured text on a
- * light tint with a dotted underline (never a dark fill behind text), plus a one-line plain-language hint.
+ * light tint with a solid underline (never dotted: dots under Arabic read as letter dots, audit LIVE-01; never a dark
+ * fill behind text), plus a one-line plain-language hint.
  */
 function AlmostDiff({
   typed,
@@ -286,10 +289,11 @@ function AlmostDiff({
   showTranslit: boolean;
 }) {
   const { theme } = useTheme();
+  const plainTranslit = useSectionTranslit(showTranslit);
   const c = theme.colors;
   // The diff lines are plain Text: a Hebrew answer that quotes Arabic shows its words, not its {ar:…} markup.
   const correctText = stripRich(typeof correct === 'string' ? correct : resolveGender(correct, gender).ar);
-  const tr = showTranslit && isArabicAnswer(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
+  const tr = plainTranslit && isArabicAnswer(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
   const line = (skip: DiffSegment['type'], fallback: string, bg: string, fg: string, accent: string) => (
     <Text style={[isArabicAnswer(fallback) ? styles.arL : styles.heL, { color: c.text }]}>
       {diff
@@ -302,7 +306,7 @@ function AlmostDiff({
               ) : (
                 <Text
                   key={i}
-                  style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: accent }}
+                  style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: accent }}
                 >
                   {s.text}
                 </Text>
@@ -355,7 +359,7 @@ function TypedAttempt({ typed, diff }: { typed: string; diff: DiffSegment[] | un
                 ) : (
                   <Text
                     key={i}
-                    style={{ fontWeight: '800', color: c.onErrorSoft, backgroundColor: c.errorSoft, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: c.error }}
+                    style={{ fontWeight: '800', color: c.onErrorSoft, backgroundColor: c.errorSoft, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: c.error }}
                   >
                     {s.text}
                   </Text>

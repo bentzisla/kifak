@@ -106,9 +106,11 @@ describe('isMastered (ADR 0012 §1)', () => {
     expect(isMastered(cards[17]!, at(32))).toBe(true);
   });
 
-  it('a leech is never mastered, and an item unseen for 60 days is due and so not mastered', () => {
+  it('a current leech is never mastered, a recovered one can be, and an item unseen for 60 days is due and so not mastered', () => {
     const strong = learner(1, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])[10]!;
-    expect(isMastered({ ...strong, lapses: LEECH_LAPSES }, at(10))).toBe(false);
+    expect(isMastered({ ...strong, lapses: LEECH_LAPSES, stability: 20 }, at(10))).toBe(false);
+    // Audit SRS-03: lapses never go down, so a leech is one only while its stability is under 21 days.
+    expect(isMastered({ ...strong, lapses: LEECH_LAPSES, stability: 500, due: at(400).toISOString() }, at(10))).toBe(true);
     expect(isMastered({ ...strong, lapses: LEECH_LAPSES - 1, stability: 500, due: at(400).toISOString() }, at(10))).toBe(true);
     const unseen = { ...strong, stability: 500, due: at(400).toISOString() };
     expect(isMastered(unseen, at(10 + MAX_UNSEEN_DAYS - 1))).toBe(true);
