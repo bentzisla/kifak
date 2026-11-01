@@ -1,0 +1,641 @@
+[
+ {
+  "key": "57ba7441279eb3bd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي",
+  "sent": "بدّي"
+ },
+ {
+  "key": "d6154fb0282c2958",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شاي",
+  "sent": "شاي"
+ },
+ {
+  "key": "9fc278ec63d4fa21",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "مي",
+  "sent": "مَيّ"
+ },
+ {
+  "key": "28f75f95cbafe2bf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عصير",
+  "sent": "عصير"
+ },
+ {
+  "key": "25d3331449020fad",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا",
+  "sent": "شكرا"
+ },
+ {
+  "key": "7f00f7cac045670f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي مي",
+  "sent": "بدّي مي"
+ },
+ {
+  "key": "06c589723739ed01",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّك ؟",
+  "sent": "بِدَّك ؟"
+ },
+ {
+  "key": "4de734c98a019d5a",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدِّك ؟",
+  "sent": "بِدِّك ؟"
+ },
+ {
+  "key": "dcbead2cb82da34d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بدِّك؟",
+  "sent": "شو بِدِّك؟"
+ },
+ {
+  "key": "f01ccb8a0ebc2748",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "سكّر",
+  "sent": "سُكَّر"
+ },
+ {
+  "key": "4e0a5d289afc2996",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حليب",
+  "sent": "حليب"
+ },
+ {
+  "key": "63d3db82133092a7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شوي",
+  "sent": "شوي"
+ },
+ {
+  "key": "0fea88e1f4f9a20f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شي",
+  "sent": "شي"
+ },
+ {
+  "key": "de5ae78d84d8ac07",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بس",
+  "sent": "بس"
+ },
+ {
+  "key": "1c07f9148969f624",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّك قهوة؟",
+  "sent": "بِدَّك أَهْوِهْ؟"
+ },
+ {
+  "key": "72ae8d2ab6064e66",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدِّك قهوة؟",
+  "sent": "بِدِّك أَهْوِهْ؟"
+ },
+ {
+  "key": "2b98bedd12a7caff",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بدِّك يا سميرة؟",
+  "sent": "شو بِدِّك يا سميرة؟"
+ },
+ {
+  "key": "372b74de7a3db543",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو بدّك يا أبو سمير؟",
+  "sent": "شو بِدَّك يا أبو سمير؟"
+ },
+ {
+  "key": "1b93181d15b14b0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بدّي قهوة وشوي سكّر",
+  "sent": "بدّي أَهْوِهْ وشوي سُكَّر"
+ },
+ {
+  "key": "ae589f9fe54a7801",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدِّك شي؟",
+  "sent": "بِدِّك شي؟"
+ },
+ {
+  "key": "3951a1cb3028c99c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي قهوة بس",
+  "sent": "بدّي أَهْوِهْ بس"
+ },
+ {
+  "key": "224ffc884c2c5fa3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بدّك سكّر يا كريم؟",
+  "sent": "بِدَّك سُكَّر يا كريم؟"
+ },
+ {
+  "key": "fa90d86f6599476d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، شكرا",
+  "sent": "لأ، شكرا"
+ },
+ {
+  "key": "95fac4920aeae87a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحت",
+  "sent": "لو سمحت"
+ },
+ {
+  "key": "f314c041a393a5eb",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لو سمحتِ",
+  "sent": "لو سمحتِ"
+ },
+ {
+  "key": "579c6856428aa3d6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو",
+  "sent": "العفو"
+ },
+ {
+  "key": "f756433177074f0b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كتير",
+  "sent": "كتير"
+ },
+ {
+  "key": "6351e453906b855b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي قهوة، لو سمحت",
+  "sent": "بدّي أَهْوِهْ، لو سمحت"
+ },
+ {
+  "key": "b8e459fed84a0c5d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا كتير",
+  "sent": "شكرا كتير"
+ },
+ {
+  "key": "57b37f3eef3e2ab2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي مي، لو سمحت",
+  "sent": "بدّي مي، لو سمحت"
+ },
+ {
+  "key": "fc5ae85e5aef4b4a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي عصير، لو سمحتِ",
+  "sent": "بدّي عصير، لو سمحتِ"
+ },
+ {
+  "key": "ae122e5f1ed4e072",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي · بدّك",
+  "sent": "بدّي · بِدَّك"
+ },
+ {
+  "key": "b91aaf415f5d21fe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّو",
+  "sent": "بدّو"
+ },
+ {
+  "key": "c037aecb2a101311",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّها",
+  "sent": "بدّها"
+ },
+ {
+  "key": "3cfe698f2d58e7cf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بدّي",
+  "sent": "ما بدّي"
+ },
+ {
+  "key": "ad60b63c571ddf79",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم بدّو قهوة",
+  "sent": "كريم بدّو أَهْوِهْ"
+ },
+ {
+  "key": "a0e709d33da1fa3d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي بدّها عصير",
+  "sent": "جودي بدّها عصير"
+ },
+ {
+  "key": "3bd42100be7a44fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "ما بدّي سكّر",
+  "sent": "ما بدّي سُكَّر"
+ },
+ {
+  "key": "a9b8e8101491b947",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "يا كريم بدّك سكّر؟",
+  "sent": "يا كريم بِدَّك سُكَّر؟"
+ },
+ {
+  "key": "e491c35732e2d5fb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما بدّي شي",
+  "sent": "ما بدّي شي"
+ },
+ {
+  "key": "0b61cb4f3b8e7b28",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سميرة بدّها حليب",
+  "sent": "سميرة بدّها حليب"
+ },
+ {
+  "key": "dc82bfc50ff81fe3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بدّي قهوة، ما بدّي سكّر",
+  "sent": "بدّي أَهْوِهْ، ما بدّي سُكَّر"
+ },
+ {
+  "key": "d8f17526f957cc46",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بدّي سكّر",
+  "sent": "بدّي سُكَّر"
+ },
+ {
+  "key": "e00005972c8647f7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدِّك قهوة يا سميرة؟",
+  "sent": "بِدِّك أَهْوِهْ يا سميرة؟"
+ },
+ {
+  "key": "347b07c6d5cf26df",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي شاي، لو سمحت",
+  "sent": "بدّي شاي، لو سمحت"
+ },
+ {
+  "key": "b7bf9b041bcf3de1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، شكرا. ما بدّي شي",
+  "sent": "لأ، شكرا. ما بدّي شي"
+ },
+ {
+  "key": "4f500d5217b74161",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي قهوة وشوي حليب",
+  "sent": "بدّي أَهْوِهْ وشوي حليب"
+ },
+ {
+  "key": "313912aa1c9427fa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي شاي",
+  "sent": "بدّي شاي"
+ },
+ {
+  "key": "4fc278aa2d34bc5d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي عصير",
+  "sent": "بدّي عصير"
+ },
+ {
+  "key": "9e06954eea2633d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بدّك سكّر؟",
+  "sent": "بِدَّك سُكَّر؟"
+ },
+ {
+  "key": "f7e443acea59a56d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بدِّك سكّر؟",
+  "sent": "بِدِّك سُكَّر؟"
+ },
+ {
+  "key": "7f9ce91bb5211a36",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لأ، شكرا. ما بدّي سكّر",
+  "sent": "لأ، شكرا. ما بدّي سُكَّر"
+ },
+ {
+  "key": "5d4f98b10b7bf854",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّل!",
+  "sent": "تفضّل!"
+ },
+ {
+  "key": "0efe00f358cdb00d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تفضّلي!",
+  "sent": "تفضّلي!"
+ },
+ {
+  "key": "3de0a76823a16faa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! شو بدّك؟",
+  "sent": "صباح الخير! شو بِدَّك؟"
+ },
+ {
+  "key": "35919f350444358c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح الخير! شو بدِّك؟",
+  "sent": "صباح الخير! شو بِدِّك؟"
+ },
+ {
+  "key": "dcf1f3e03361f3a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صباح النور! بدّي قهوة، لو سمحت.",
+  "sent": "صباح النور! بدّي أَهْوِهْ، لو سمحت."
+ },
+ {
+  "key": "674ed9a2b8dc3ce7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّل. بدّك سكّر؟",
+  "sent": "تفضّل. بِدَّك سُكَّر؟"
+ },
+ {
+  "key": "e8f2dbd4330de897",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّلي. بدِّك سكّر؟",
+  "sent": "تفضّلي. بِدِّك سُكَّر؟"
+ },
+ {
+  "key": "f8ba3214c73f56c8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "لأ، شكرا. ما بدّي سكّر.",
+  "sent": "لأ، شكرا. ما بدّي سُكَّر."
+ },
+ {
+  "key": "8ca0a6ed84406060",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جودي بدّها عصير، وإنتِ بدِّك قهوة. تمام!",
+  "sent": "جودي بدّها عصير، وإنتِ بِدِّك أَهْوِهْ. تمام!"
+ },
+ {
+  "key": "f8c5ab75cca24e18",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو!",
+  "sent": "العفو!"
+ },
+ {
+  "key": "ef4cc888b9c4678a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدِّك شاي؟",
+  "sent": "بِدِّك شاي؟"
+ },
+ {
+  "key": "4edfa79a8502fe31",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "سميرة بدّها عصير",
+  "sent": "سميرة بِدّها عصير"
+ },
+ {
+  "key": "b797d5cbc2b952ec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! شو بدّك؟",
+  "sent": "أهلين! شو بِدَّك؟"
+ },
+ {
+  "key": "1151ddf9f5c1718a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! شو بدِّك؟",
+  "sent": "أهلين! شو بِدِّك؟"
+ },
+ {
+  "key": "ba2ef59c84a8f70e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّل. بدّك سكّر؟",
+  "sent": "تفضّل. بِدَّك سُكَّر؟"
+ },
+ {
+  "key": "c2a0ead30af3bc56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تفضّلي. بدِّك سكّر؟",
+  "sent": "تفضّلي. بِدِّك سُكَّر؟"
+ },
+ {
+  "key": "052f815e1f3f24bb",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّك شي كمان؟",
+  "sent": "بِدَّك شي كمان؟"
+ },
+ {
+  "key": "7da68ad53f14672d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدِّك شي كمان؟",
+  "sent": "بِدِّك شي كمان؟"
+ },
+ {
+  "key": "45918fdb97908d79",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام!",
+  "sent": "تمام!"
+ }
+]
