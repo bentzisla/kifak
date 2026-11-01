@@ -77,7 +77,8 @@ export function StoryText({
                   arStyle,
                   {
                     textDecorationLine: 'underline',
-                    textDecorationStyle: on ? 'solid' : 'dotted',
+                    // Solid even at rest: dots under Arabic read as letter dots (audit LIVE-01).
+                    textDecorationStyle: 'solid',
                     textDecorationColor: onFill ? c.onPrimaryFill : c.primary,
                   },
                   on ? { color: onFill ? c.onPrimaryFill : c.primary, fontFamily: fonts.fontAr[700] } : null,

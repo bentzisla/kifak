@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useAppStore, type CardRef } from '@/data';
-import { AppText, Icon, space, useTheme } from '@/ui';
+import { AppText, Icon, space, touch, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 
@@ -41,7 +41,7 @@ export function CardFeedbackButtons({ cardRef }: { cardRef: CardRef }) {
         accessibilityLabel={label}
         accessibilityState={{ selected }}
         onPress={() => choose(kind)}
-        style={[styles.option, { borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.primarySoft : 'transparent' }]}
+        style={[styles.option, { borderColor: selected ? c.primary : c.outline, backgroundColor: selected ? c.primarySoft : 'transparent' }]}
       >
         <AppText variant="heSmall" style={{ color: selected ? c.onPrimarySoft : c.textSecondary }}>
           {label}
@@ -82,9 +82,10 @@ export function ExplainFeedbackIcons({ cardRef }: { cardRef: CardRef }) {
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityState={{ selected }}
-        hitSlop={6}
+        // 32 + 2 × 8 = the 48 dp minimum target (audit UI-11).
+        hitSlop={(touch.minHit - 32) / 2}
         onPress={() => choose(kind)}
-        style={[styles.icon, { borderColor: selected ? c.primary : c.border, backgroundColor: selected ? c.primarySoft : 'transparent' }]}
+        style={[styles.icon, { borderColor: selected ? c.primary : c.outline, backgroundColor: selected ? c.primarySoft : 'transparent' }]}
       >
         {kind === 'helped' ? (
           <Icon name="check" size={16} color={fg} strokeWidth={2.5} />
@@ -107,6 +108,6 @@ export function ExplainFeedbackIcons({ cardRef }: { cardRef: CardRef }) {
 const styles = StyleSheet.create({
   wrap: { gap: space.s2 },
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
-  option: { minHeight: 40, paddingHorizontal: space.s4, borderWidth: 1, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  option: { minHeight: touch.minHit, paddingHorizontal: space.s4, borderWidth: 1, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   icon: { width: 32, height: 32, borderWidth: 1, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
 });

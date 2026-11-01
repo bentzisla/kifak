@@ -270,7 +270,8 @@ function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { val
 
 /**
  * Two labelled cards (what you wrote / the correct answer). The differing characters are bold coloured text on a
- * light tint with a dotted underline (never a dark fill behind text), plus a one-line plain-language hint.
+ * light tint with a solid underline (never dotted: dots under Arabic read as letter dots, audit LIVE-01; never a dark
+ * fill behind text), plus a one-line plain-language hint.
  */
 function AlmostDiff({
   typed,
@@ -302,7 +303,7 @@ function AlmostDiff({
               ) : (
                 <Text
                   key={i}
-                  style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: accent }}
+                  style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: accent }}
                 >
                   {s.text}
                 </Text>
@@ -355,7 +356,7 @@ function TypedAttempt({ typed, diff }: { typed: string; diff: DiffSegment[] | un
                 ) : (
                   <Text
                     key={i}
-                    style={{ fontWeight: '800', color: c.onErrorSoft, backgroundColor: c.errorSoft, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: c.error }}
+                    style={{ fontWeight: '800', color: c.onErrorSoft, backgroundColor: c.errorSoft, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: c.error }}
                   >
                     {s.text}
                   </Text>
