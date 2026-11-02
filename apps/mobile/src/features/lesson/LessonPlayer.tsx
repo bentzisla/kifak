@@ -28,6 +28,7 @@ import {
   voiceCaptureOf,
   type Answer,
   type CheckResult,
+  type InputMode,
   type GlossHint,
   type GlossPlace,
   type RevealedHint,
@@ -322,6 +323,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     (exercise: Exercise) => hintSubmitOptions({ exercise, hinted: hintedRef.current, revealed: revealedRef.current, ctx }),
     [ctx],
   );
+  // A typing exercise's wrong answer, by slot: when the exercise comes back (re-queued), its field starts with it.
+  const wrongTyped = useRef(new Map<number, { text: string; mode: InputMode }>());
   const doSubmit = useCallback(
     (a: Answer | undefined): CheckResult | undefined => {
       const s = sessionRef.current;
@@ -329,6 +332,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       // The keyboard closes with the check (the "Done" key, "בדיקה", "לא יודע"): the feedback sheet sits at the bottom.
       dismissKeyboard();
       const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() }, hintOptions(current(s)!.exercise));
+      const slot = current(s)!.slot;
+      if (a.kind === 'typed' && result.verdict === 'wrong') wrongTyped.current.set(slot, { text: a.text, mode: a.mode });
+      else wrongTyped.current.delete(slot);
       sessionRef.current = state;
       submittedRef.current = a;
       setSession(state);
@@ -565,6 +571,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               showTranslit={showTranslit}
               // Challenge level 3 hides the slow-audio button until the first wrong answer (the re-queued retry shows it).
               hideSlowAudio={!!cur.ui?.hideSlowAudio && !cur.isRetry}
+              previousTyped={cur.isRetry ? wrongTyped.current.get(cur.slot) : undefined}
               onAnswerChange={handleAnswerChange}
               disabled={session.phase === 'feedback'}
               result={feedback}

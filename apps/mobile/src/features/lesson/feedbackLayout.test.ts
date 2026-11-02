@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Exercise, LexiconItem } from '@app/content-schema';
 
-import { answerCardLabel, FEEDBACK_BODY_MAX, feedbackBodyMaxHeight, listenMeaning } from './feedbackLayout';
+import { answerCardLabel, FEEDBACK_BODY_MAX, feedbackBodyMaxHeight, listenMeaning, WORD_CHANGE_LINES_MAX, wordChangeLines } from './feedbackLayout';
 
 describe('feedbackBodyMaxHeight', () => {
   it('leaves most of a small phone to the exercise and its revealed translation', () => {
@@ -50,5 +50,30 @@ describe('listenMeaning', () => {
 
   it('is undefined for other kinds', () => {
     expect(listenMeaning({ kind: 'type_translit', prompt: 'w.hon', answers: ['הון'] } as never, lexicon)).toBeUndefined();
+  });
+});
+
+describe('wordChangeLines', () => {
+  it('names the word written instead of the answer word, and the change of number', () => {
+    expect(
+      wordChangeLines([
+        { type: 'same', typed: 'كل', expected: 'كلّ' },
+        { type: 'changed', typed: 'وانت', expected: 'وإنتو', addressNumber: 'sg' },
+      ]),
+    ).toEqual(['כתבת {ar:وانت} במקום {ar:وإنتو}', '{ar:وانت} פונה לאדם אחד, וכאן פונים לכמה אנשים']);
+  });
+
+  it('lists missing and extra words; a transliteration word is bold', () => {
+    expect(wordChangeLines([{ type: 'missing', expected: 'بدون' }, { type: 'extra', typed: 'כְּתִיר' }])).toEqual([
+      'חסרה המילה {ar:بدون}',
+      'המילה {b:כְּתִיר} מיותרת',
+    ]);
+  });
+
+  it('says nothing when nothing changed or too much changed', () => {
+    expect(wordChangeLines(undefined)).toEqual([]);
+    expect(wordChangeLines([{ type: 'same', typed: 'a', expected: 'a' }])).toEqual([]);
+    const many = Array.from({ length: WORD_CHANGE_LINES_MAX + 1 }, () => ({ type: 'missing' as const, expected: 'و' }));
+    expect(wordChangeLines(many)).toEqual([]);
   });
 });

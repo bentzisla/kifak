@@ -4,7 +4,9 @@ import {
   matchHeTiles,
   matchTiles,
   matchTyped,
+  nearestCandidate,
   nearestDiff,
+  wordDiff,
   normalizeArabic,
   knownWordTokens,
   normalizeTranslit,
@@ -12,8 +14,10 @@ import {
   scoreSpeech,
   slashAlternatives,
   subjectDrop,
+  type AddressNumber,
   type DiffSegment,
   type InputMode,
+  type WordDiff,
   type Verdict,
   withOptionalYom,
 } from '../answer-match';
@@ -128,6 +132,13 @@ export interface CheckResult {
    * Never graded (item blame is `blamed`).
    */
   typedDiff?: DiffSegment[];
+  /**
+   * An "almost" or wrong typed answer, word by word against the accepted answer it was compared with (`wordDiff`): the
+   * feedback sheet marks whole words and says which word stands for which. Display only, never graded.
+   */
+  words?: WordDiff[];
+  /** An "almost" typed answer that addresses the other number (`TypedResult.addressNumber`): the number the learner wrote. */
+  addressNumber?: AddressNumber;
   /** dialogue: one result per user task line. story: one result per answered check, in the answer's order. */
   lines?: CheckResult[];
   /**
@@ -581,11 +592,22 @@ function typed(
 ): CheckResult {
   const candidates = mode === 'ar' ? arCandidates : translitCandidates;
   const r = matchTyped(text, candidates, mode, mode === 'ar' ? { rivals: arRivals, knownWords } : { knownWords });
-  if (r.diff) return { verdict: r.verdict, correctAnswer, diff: r.diff };
+  if (r.diff) {
+    const words = r.matched !== undefined ? wordDiff(text, r.matched, mode) : undefined;
+    return {
+      verdict: r.verdict,
+      correctAnswer,
+      diff: r.diff,
+      ...(words ? { words } : {}),
+      ...(r.addressNumber ? { addressNumber: r.addressNumber } : {}),
+    };
+  }
   if (r.verdict !== 'wrong') return { verdict: r.verdict, correctAnswer };
   const blamed = typedBlame(text, mode, candidates, translitArabic);
   const typedDiff = nearestDiff(text, candidates, mode);
-  return { verdict: 'wrong', correctAnswer, ...(blamed ? { blamed } : {}), ...(typedDiff ? { typedDiff } : {}) };
+  const nearest = nearestCandidate(text, candidates, mode);
+  const words = nearest !== undefined ? wordDiff(text, nearest, mode) : undefined;
+  return { verdict: 'wrong', correctAnswer, ...(blamed ? { blamed } : {}), ...(typedDiff ? { typedDiff } : {}), ...(words ? { words } : {}) };
 }
 
 /**

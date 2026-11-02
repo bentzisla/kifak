@@ -2,6 +2,7 @@ import { arabicUnits, normalizeArabic, normalizeArabicCarrier } from './arabic';
 import { basOrderVariants, expandBasAnswers } from './bas-order';
 import { normalizeTranslit, stripHebrewForTiles, translitUnits } from './translit';
 import { compactUnits, diffUnits, levenshtein, typoDistance, type DiffSegment } from './distance';
+import { addressNumberSwap, type AddressNumber } from './address-number';
 
 export type Verdict = 'correct' | 'almost' | 'wrong';
 export type InputMode = 'ar' | 'translit';
@@ -10,6 +11,11 @@ export interface TypedResult {
   verdict: Verdict;
   matched?: string;
   diff?: DiffSegment[];
+  /**
+   * An "almost" answer that addresses another number than the accepted one (`addressNumberSwap`: وانت for وإنتو): the
+   * number the learner wrote. The feedback sheet says so; grading treats it as any "almost".
+   */
+  addressNumber?: AddressNumber;
 }
 
 /** One edit allowed per 6 characters of the normalized candidate (none below 6). */
@@ -99,19 +105,34 @@ function wordTypo(t: string, c: string, mode: InputMode, known?: ReadonlySet<str
 }
 
 /**
- * Whether normalized typed text `t` is "almost" normalized candidate `c` (audit ENG-01). The old whole-text allowance
- * (`allowedEdits`, at least 1) still caps the total, and on top of it the answer must
+ * Whether normalized typed text `t` is "almost" normalized candidate `c` (audit ENG-01), and if so whether a word of it
+ * addresses the other number (`addressNumber`). The old whole-text allowance (`allowedEdits`, at least 1) caps the
+ * typos, and on top of it the answer must
  *  - have the candidate's words: the same number (a word left out or added is never a typo) or the same letters with
  *    only the spacing different (مابحب for ما بحب);
  *  - match word by word, each word within its own allowance (`allowedWordEdits`), with no negation word changed and no
- *    person or gender affix changed (`affixChange`).
+ *    person or gender affix changed (`affixChange`). A word that is the candidate's second-person form for the other
+ *    number (`addressNumberSwap`: وانت for وإنتو) is not a typo but is allowed, outside the typo allowance.
  */
-function typoOf(t: string, c: string, mode: InputMode, known?: ReadonlySet<string>): boolean {
-  if (typoDistance(t, c) > Math.max(1, allowedEdits(c))) return false;
+function typoOf(t: string, c: string, mode: InputMode, known?: ReadonlySet<string>): { addressNumber?: AddressNumber } | undefined {
   const tw = t.split(' ');
   const cw = c.split(' ');
-  if (tw.length !== cw.length) return t.replace(/ /g, '') === c.replace(/ /g, '');
-  return tw.every((w, i) => w === cw[i] || wordTypo(w, cw[i]!, mode, known));
+  if (tw.length !== cw.length) {
+    if (typoDistance(t, c) > Math.max(1, allowedEdits(c))) return undefined;
+    return t.replace(/ /g, '') === c.replace(/ /g, '') ? {} : undefined;
+  }
+  let addressNumber: AddressNumber | undefined;
+  const fixed = tw.map((w, i) => {
+    const n = w === cw[i] ? undefined : addressNumberSwap(w, cw[i]!, mode);
+    if (!n) return w;
+    addressNumber = n;
+    return cw[i]!;
+  });
+  const rest = fixed.join(' ');
+  const found = addressNumber ? { addressNumber } : {};
+  if (rest === c) return found;
+  if (typoDistance(rest, c) > Math.max(1, allowedEdits(c))) return undefined;
+  return fixed.every((w, i) => w === cw[i] || wordTypo(w, cw[i]!, mode, known)) ? found : undefined;
 }
 
 export function matchTyped(input: string, candidates: string[], mode: InputMode, opts: MatchOptions = {}): TypedResult {
@@ -119,18 +140,30 @@ export function matchTyped(input: string, candidates: string[], mode: InputMode,
   // spelling (سوال for سؤال) is accepted; the smaller distance counts.
   const norms = mode === 'ar' ? [normalizeArabic, normalizeArabicCarrier] : [normalizeTranslit];
   const typedForms = norms.map((n) => n(input));
-  let best: { candidate: string; distance: number } | undefined;
+  let best: { candidate: string; distance: number; addressNumber?: AddressNumber } | undefined;
   const expanded = candidates.flatMap((c) => expandBasAnswers(c, mode));
   for (const candidate of expanded) {
     let distance = Infinity;
+    let addressNumber: AddressNumber | undefined;
     norms.forEach((n, k) => {
       const c = n(candidate);
       const t = typedForms[k]!;
       if (t === c) distance = 0;
-      else if (typoOf(t, c, mode, opts.knownWords)) distance = Math.min(distance, typoDistance(t, c));
+      else {
+        const typo = typoOf(t, c, mode, opts.knownWords);
+        const d = typo ? typoDistance(t, c) : Infinity;
+        if (typo && d < distance) {
+          distance = d;
+          addressNumber = typo.addressNumber;
+        }
+      }
     });
     if (distance === 0) return { verdict: 'correct', matched: candidate };
-    if (distance < Infinity && (!best || distance < best.distance)) best = { candidate, distance };
+    // A plain typo is nearer than a change of number at the same distance.
+    const rank = (d: number, a: AddressNumber | undefined) => d + (a ? 0.5 : 0);
+    if (distance < Infinity && (!best || rank(distance, addressNumber) < rank(best.distance, best.addressNumber))) {
+      best = { candidate, distance, ...(addressNumber ? { addressNumber } : {}) };
+    }
   }
   if (best && !nearerRival(typedForms, norms, best.distance, candidates, opts.rivals ?? [], mode)) {
     const units = mode === 'ar' ? arabicUnits : translitUnits;
@@ -138,6 +171,7 @@ export function matchTyped(input: string, candidates: string[], mode: InputMode,
       verdict: 'almost',
       matched: best.candidate,
       diff: diffUnits(compactUnits(units(input)), compactUnits(units(best.candidate))),
+      ...(best.addressNumber ? { addressNumber: best.addressNumber } : {}),
     };
   }
   const first = candidates[0];
@@ -151,6 +185,17 @@ export function matchTyped(input: string, candidates: string[], mode: InputMode,
  * letters to change). Display only: grading never reads it.
  */
 export function nearestDiff(input: string, candidates: string[], mode: InputMode): DiffSegment[] | undefined {
+  const nearest = nearestCandidate(input, candidates, mode);
+  if (nearest === undefined) return undefined;
+  const units = mode === 'ar' ? arabicUnits : translitUnits;
+  return diffUnits(compactUnits(units(input)), compactUnits(units(nearest)));
+}
+
+/**
+ * The accepted answer (a candidate or one of its بس orders) nearest to a typed answer that is not equal to it, or
+ * undefined when even the nearest one is too far for a comparison to mean anything (more than half its letters to change).
+ */
+export function nearestCandidate(input: string, candidates: string[], mode: InputMode): string | undefined {
   const norms = mode === 'ar' ? [normalizeArabic, normalizeArabicCarrier] : [normalizeTranslit];
   let best: { candidate: string; distance: number; length: number } | undefined;
   for (const candidate of candidates.flatMap((c) => expandBasAnswers(c, mode))) {
@@ -161,8 +206,7 @@ export function nearestDiff(input: string, candidates: string[], mode: InputMode
     }
   }
   if (!best || best.distance === 0 || best.distance > Math.ceil(best.length / 2)) return undefined;
-  const units = mode === 'ar' ? arabicUnits : translitUnits;
-  return diffUnits(compactUnits(units(input)), compactUnits(units(best.candidate)));
+  return best.candidate;
 }
 
 /** Whether the typed text is at most as far from a rival (that is not itself a candidate) as `distance`. */
