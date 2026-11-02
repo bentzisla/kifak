@@ -32,8 +32,8 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
   // ---- optional extras supplied by the shell -------------------------------------------------------
   /**
    * A re-queued typing exercise (`type_ar`, `listen_type`, `type_translit`): the learner's wrong answer from the last time
-   * it was shown. The field starts with it, so a slip is fixed in place instead of typing the whole sentence again (Ben,
-   * 2026-11-02).
+   * it was shown. The field starts empty and offers a button that puts it back, so a slip can be fixed in place instead of
+   * typing the whole sentence again (Ben, 2026-11-02).
    */
   previousTyped?: { text: string; mode: InputMode };
   /** Present after submit: components use it only to mark the correct / wrong option. */

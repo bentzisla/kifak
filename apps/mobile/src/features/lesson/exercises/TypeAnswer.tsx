@@ -1,10 +1,10 @@
 import { translitAnswerable, type InputMode } from '@app/core';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Card, space, type, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, Card, PillButton, space, type, useKeyboardInput, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { GlossableHebrew } from '../components/WordGloss';
@@ -21,7 +21,10 @@ interface FieldProps {
   disabled: boolean;
   onAnswerChange: ExerciseProps['onAnswerChange'];
   onSubmit?: () => void;
-  /** The text (and mode) the field starts with: the learner's previous wrong answer when the exercise comes back. */
+  /**
+   * The learner's previous wrong answer when the exercise comes back. The field still starts empty (the retry is recall);
+   * a "start from my previous answer" button puts it in the field, to fix a slip without retyping (Ben, 2026-11-02).
+   */
   initial?: { text: string; mode: InputMode };
 }
 
@@ -31,20 +34,26 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
   const c = theme.colors;
   const typingInputMode = useAppStore((s) => s.prefs.typingInputMode);
   const updatePrefs = useAppStore((s) => s.updatePrefs);
-  const start = initial && (forcedMode ?? (allowModes ? initial.mode : 'ar')) === initial.mode ? initial : undefined;
-  const [mode, setMode] = useState<InputMode>(forcedMode ?? (allowModes ? (start?.mode ?? typingInputMode) : 'ar'));
-  const [text, setText] = useState(start?.text ?? '');
+  const [mode, setMode] = useState<InputMode>(forcedMode ?? (allowModes ? typingInputMode : 'ar'));
+  const [text, setText] = useState('');
   const [focused, setFocused] = useState(false);
   // The player lifts its bottom bar above the keyboard only while this field is focused (see ui/keyboardState).
   const keyboard = useKeyboardInput();
+  // The previous answer can go in only in a mode this field offers.
+  const previous = initial && (forcedMode ?? (allowModes ? initial.mode : 'ar')) === initial.mode ? initial : undefined;
 
   const emit = (t: string, m: InputMode) => onAnswerChange(t.trim() ? { kind: 'typed', text: t, mode: m } : undefined);
-  // A prefilled answer is a draft like any other: "בדיקה" is enabled at once (the learner may also check it unchanged).
-  useEffect(() => {
-    if (start) emit(start.text, start.mode);
-    // Once, on mount: the field is re-mounted for each showing of the exercise.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+
+  const fillPrevious = () => {
+    if (!previous) return;
+    if (previous.mode !== mode) {
+      keyboard.onBlur();
+      setMode(previous.mode);
+    }
+    setText(previous.text);
+    emit(previous.text, previous.mode);
+    lightHaptic();
+  };
 
   const toggle = () => {
     const next: InputMode = mode === 'ar' ? 'translit' : 'ar';
@@ -110,6 +119,9 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
           { backgroundColor: c.bgSunken, color: c.text, borderColor: focused ? c.primary : c.border },
         ]}
       />
+      {previous && text === '' && !disabled ? (
+        <PillButton label="להתחיל מהתשובה הקודמת" icon="repeat" onPress={fillPrevious} testID="use-previous-answer" />
+      ) : null}
     </View>
   );
 }
