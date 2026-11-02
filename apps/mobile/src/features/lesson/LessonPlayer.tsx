@@ -63,6 +63,7 @@ import { AppText, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKe
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
+import { retryDraft } from './retryDraft';
 import type { ExerciseFooter } from './types';
 import { BarHost, BarLink, BarProvider, TopHost, TopProvider, createBarStore } from './components/BottomBar';
 import { ExerciseEnter } from './components/ExerciseEnter';
@@ -323,7 +324,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     (exercise: Exercise) => hintSubmitOptions({ exercise, hinted: hintedRef.current, revealed: revealedRef.current, ctx }),
     [ctx],
   );
-  // A typing exercise's wrong answer, by slot: when the exercise comes back (re-queued), its field starts with it.
+  // A typing exercise's wrong answer without its marked words (`retryDraft`), by slot: the field starts with it when the
+  // exercise comes back (re-queued).
   const wrongTyped = useRef(new Map<number, { text: string; mode: InputMode }>());
   const doSubmit = useCallback(
     (a: Answer | undefined): CheckResult | undefined => {
@@ -333,7 +335,8 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       dismissKeyboard();
       const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() }, hintOptions(current(s)!.exercise));
       const slot = current(s)!.slot;
-      if (a.kind === 'typed' && result.verdict === 'wrong') wrongTyped.current.set(slot, { text: a.text, mode: a.mode });
+      const draft = a.kind === 'typed' && result.verdict === 'wrong' ? retryDraft(result.words) : '';
+      if (a.kind === 'typed' && draft !== '') wrongTyped.current.set(slot, { text: draft, mode: a.mode });
       else wrongTyped.current.delete(slot);
       sessionRef.current = state;
       submittedRef.current = a;
