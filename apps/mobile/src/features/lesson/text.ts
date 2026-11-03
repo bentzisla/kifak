@@ -4,6 +4,7 @@ import { itemsForArabic } from '@app/core';
 import { lexicon } from '@/data';
 
 import { formTranslit } from './formTranslit';
+import { inlineTranslit, wordTranslits } from './inlineTranslit';
 
 export { hasArabic, isArabicAnswer } from './arabicAnswer';
 
@@ -47,20 +48,12 @@ export function lexiconMeaning(ar: string): string | undefined {
   return id ? lexicon[id]?.he[0] : undefined;
 }
 
-/**
- * Per-word transliteration for the words of `text` (already gender-resolved). Aligned by position when the
- * transliteration has the same number of words; otherwise falls back to lexicon forms per word.
- */
+/** Per-word transliteration for the tiles of `text` (already gender-resolved) and its distractors: `wordTranslits`. */
 export function translitByWord(text: ArText, gender: Gender, extraWords: readonly string[] = []): Map<string, string> {
-  const out = new Map<string, string>();
-  const ar = words(text.ar);
-  const tr = words(text.heTranslit);
-  if (ar.length === tr.length) ar.forEach((w, i) => out.set(w, tr[i]!));
-  for (const w of [...ar, ...extraWords]) {
-    if (!out.has(w)) {
-      const t = lexiconTranslit(w, gender);
-      if (t) out.set(w, t);
-    }
-  }
-  return out;
+  return wordTranslits(text, gender, extraWords, lexicon);
+}
+
+/** The transliteration beside Arabic quoted in an explanation: `inlineTranslit`. */
+export function explanationTranslit(run: string, gender: Gender, context: readonly ArText[] = []): string | undefined {
+  return inlineTranslit(run, gender, lexicon, context);
 }

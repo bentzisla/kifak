@@ -6,6 +6,14 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.94',
+    date: '2026-11-03',
+    items: [
+      'לכל אריח בערבית יש עכשיו תעתיק, גם למילים מתוך ביטוי כמו {ar:الحمد لله}',
+      'מילים בערבית בתוך הסברים ("למה?", טיפים) מופיעות עם תעתיק בסוגריים, ואפשר להקיש עליהן לתרגום',
+    ],
+  },
+  {
     version: '1.9.93',
     date: '2026-11-02',
     items: [
