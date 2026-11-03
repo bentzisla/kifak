@@ -6,6 +6,13 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.96',
+    date: '2026-11-03',
+    items: [
+      'ההתחברות עם Google באנדרואיד עובדת שוב, ואיתה חוזר הדיווח על בעיה בצביטה של ארבע אצבעות',
+    ],
+  },
+  {
     version: '1.9.95',
     date: '2026-11-03',
     items: ['כשהתעתיק מופעל בהגדרות, הקלדת תשובות מתחילה בתעתיק ולא בערבית (המתג עדיין מחליף לערבית)'],
