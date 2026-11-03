@@ -6,7 +6,7 @@ import { AppText, Icon, useTheme } from '@/ui';
 
 import { copy } from './copy';
 import { useAccountStore } from './runtime';
-import { showSyncHint } from './syncHint';
+import { showSyncHint } from './syncHintPolicy';
 
 /**
  * A small chip beside the streak on Learn when this device was signed in to an account and no longer is (signed out,

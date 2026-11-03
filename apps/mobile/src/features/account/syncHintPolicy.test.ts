@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { showSyncHint } from './syncHint';
+import { showSyncHint } from './syncHintPolicy';
 
 const base = { initialized: true, status: 'signed-out' as const, accountOwner: 'u1' };
 
