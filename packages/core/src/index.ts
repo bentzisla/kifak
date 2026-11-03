@@ -14,4 +14,5 @@ export * from './sync';
 export * from './signals';
 export * from './text/hebrew';
 export * from './text/translit';
+export * from './text/letters';
 export * from './lesson';

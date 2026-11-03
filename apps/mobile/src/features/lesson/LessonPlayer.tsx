@@ -73,6 +73,7 @@ import { ExplanationSheet } from './components/ExplanationSheet';
 import { LessonHeader } from './components/LessonHeader';
 import { alignStart } from './components/layout';
 import { GlossProvider, WordGlossHint, type GlossWhere } from './components/WordGloss';
+import { promptAids } from './readingDrill';
 import { TranslitSectionContext } from './components/useTranslitFade';
 import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
@@ -197,10 +198,18 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     return () => clearTimeout(t);
   }, [keyboardPadding, scrollToEnd]);
 
+  // A reading drill (ADR 0025 §6) hides the prompt's aids until answered and grades a one-letter slip wrong.
+  const readingDrill = !!getUnit(unitId ?? '')?.readingDrill;
   // Arabic shared by several lexicon items is graded as the one this lesson has already introduced (BUG-06).
   const ctx = useMemo(
-    () => ({ addressGender: gender, lexicon, knownWords: knownWords(), introducedBefore: introducedByLesson(lexicon, lessonOrder(course), lesson.id) }),
-    [gender, lesson.id],
+    () => ({
+      addressGender: gender,
+      lexicon,
+      knownWords: knownWords(),
+      introducedBefore: introducedByLesson(lexicon, lessonOrder(course), lesson.id),
+      strictLetters: readingDrill,
+    }),
+    [gender, lesson.id, readingDrill],
   );
   const cur = current(session);
   const feedback = session.phase === 'feedback' ? session.lastResult : undefined;
@@ -313,9 +322,11 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
   );
   const warmupNow = !!cur?.warmup;
   const isNew = useCallback((token: string) => !warmupNow && isNewWord(newKeys, token), [warmupNow, newKeys]);
+  const aids = promptAids(readingDrill, session.phase, showTranslit);
+  const glossOff = aids.glossOff;
   const glossApi = useMemo(
-    () => ({ lookup: lookupGloss, tapGloss, activeId: hint?.id ?? null, inSpan, isRevealed, toggle: toggleGloss, dismiss: dismissGloss, hinted, takeHint, isNew }),
-    [lookupGloss, tapGloss, hint, inSpan, isRevealed, toggleGloss, dismissGloss, hinted, takeHint, isNew],
+    () => ({ lookup: lookupGloss, tapGloss, activeId: hint?.id ?? null, inSpan, isRevealed, toggle: toggleGloss, dismiss: dismissGloss, hinted, takeHint, isNew, readOnly: glossOff }),
+    [lookupGloss, tapGloss, hint, inSpan, isRevealed, toggleGloss, dismissGloss, hinted, takeHint, isNew, glossOff],
   );
 
   // ---- engine wiring -------------------------------------------------------------------------------
@@ -571,7 +582,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
             <ExerciseView
               exercise={cur.exercise}
               gender={gender}
-              showTranslit={showTranslit}
+              showTranslit={aids.showTranslit}
               // Challenge level 3 hides the slow-audio button until the first wrong answer (the re-queued retry shows it).
               hideSlowAudio={!!cur.ui?.hideSlowAudio && !cur.isRetry}
               previousTyped={cur.isRetry ? wrongTyped.current.get(cur.slot) : undefined}
