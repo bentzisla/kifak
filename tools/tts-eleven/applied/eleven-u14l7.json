@@ -106,5 +106,14 @@
   "take": "t0",
   "ar": "بيتنا هون",
   "sent": "بيتنا هون"
+ },
+ {
+  "key": "34d27ac597b51b79",
+  "gender": "m",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "بيتهن",
+  "sent": "بيت-هون"
  }
 ]
