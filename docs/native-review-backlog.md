@@ -33,6 +33,7 @@ These need a person, not an answer to one question. From the full scan's [curric
 | P7 | A one-time pass over the about 180 tip cards (grammar and usage claims), in six sets by unit. A sample of 15 found no wrong grammar but some overclaims. | Claims about what people say. | SRC-15 |
 | P8 | The level word list `content/reference/level-vocab.yaml` (ADR 0022) is model-written: are the levels right, which basic words are missing, are the forms the teacher's? The catch-up lessons go ahead on the draft (Ben, 2026-10-24). | See K36 in §4. | K36, SRC-06 |
 | P9 | The importance tier-1 list (the words reviews favour most). Tiers now come from the level word lists first (PR 212, CX-01); a native confirms tier 1 later. | ADR 0008 asks for a native check of tier 1. | ADR 0008, CX-01, CA-11 |
+| P10 | Stress of مسا (مسا الخير, المسا): ma-SĀ with a long final ā, or MA-sa? Ben hears the ElevenLabs takes as MA-sa and asked for ma-SĀ (2026-11-03); the clips of PR 236 were respelled toward ma-SĀ. Same question for العفو (il-ʕAfu or il-ʕaFU). | `c.masa_elkheer`, `c.masa_ennoor`, `c.el_afu`; u04, u05, u12 | Keep |
 
 ## 3. Owner decisions waiting on a native
 
