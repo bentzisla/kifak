@@ -836,6 +836,25 @@ const section0 = mutated((edit) => {
   });
 });
 check('a Section 0 lesson needs no production or say_he_to_ar, and may set characterVoices', !hasErr(section0, /Production exercises|say_he_to_ar \(ADR 0017|characterVoices is only/), JSON.stringify(section0.json.errors));
+// ADR 0025 §8: a reading unit (Section 0, readingDrill) keeps the production ratio, needs no say_he_to_ar coverage, and
+// uses only the letters it or an earlier reading unit declares.
+const readingUnit = (unitEdit, reads = 11) => mutated((edit) => {
+  edit('units/u01-test/unit.yaml', (d) => { d.section = 0; d.readingDrill = true; d.newLetters = ['ا', 'ل', 'س', 'م', 'ر', 'ح', 'ب', 'ك', 'ي', 'ف', 'و', 'د', 'ع']; unitEdit?.(d); });
+  edit(L2, (d) => {
+    const read = { kind: 'read_select', prompt: SALAM, options: ['a', 'b'], answer: 0 };
+    d.exercises = [d.exercises[0], ...Array(reads).fill(read)];
+  });
+});
+const reading = readingUnit();
+check('a reading unit keeps the production ratio', hasErr(reading, /Production exercises/));
+check('... but needs no say_he_to_ar coverage', !hasErr(reading, /say_he_to_ar \(ADR 0017/));
+check('a reading unit using only declared letters has no letter error', !hasErr(reading, /letters not taught yet/), JSON.stringify(reading.json.errors.filter((e) => /letters/.test(e.message))));
+const missingLetter = readingUnit((d) => { d.newLetters = ['ا', 'ل', 'م', 'ر', 'ح', 'ب', 'ك', 'ي', 'ف', 'و', 'د', 'ع']; });
+check('a letter no reading unit declared yet is an error', hasErr(missingLetter, /letters not taught yet \(س\)/));
+check('a reading unit without newLetters is an error', hasErr(readingUnit((d) => { delete d.newLetters; }), /lists the letters it teaches in newLetters/));
+check('newLetters must be letters the track teaches', hasErr(readingUnit((d) => { d.newLetters.push('ab'); }), /not a letter the reading track teaches/));
+check('readingDrill outside Section 0 is an error', hasErr(readingUnit((d) => { d.section = 1; }), /readingDrill is only for the reading units/));
+check('newLetters without readingDrill is an error', hasErr(readingUnit((d) => { d.readingDrill = false; }), /newLetters is only for a reading unit/));
 // Coverage (ADR 0017 §5, ADR 0019 §1): an error, on by default; the valid fixture's l2 has one say_he_to_ar.
 const coverage = (r) => r.json.errors.filter((w) => /say_he_to_ar \(ADR 0017/.test(w.message));
 const dropSay = (d) => { d.exercises = d.exercises.filter((e) => e.kind !== 'say_he_to_ar'); };
