@@ -7,6 +7,7 @@ Usage (PowerShell, from anywhere):
   powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
                  [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-NoPublish] [-Arch arm64-v8a]
 
+After Gradle, r8-check.mjs stops the build when R8 removed a class the app loads by name (Google sign-in).
 Before Gradle it runs the release gate on the commit it builds (CI is blocked, so nothing else does, audit OPS-01/AUD-07):
 `pnpm check` (validate-content, build-content, typecheck, every package's tests) and `node --test tools/tts-eleven` (the
 audio gate: no clip outside the ElevenLabs applied lists and the frozen Azure legacy list, ADR 0015 5b). A failure stops
@@ -141,6 +142,12 @@ Step 'gradle' {
   } finally { Pop-Location }
 }
 $apk = Join-Path $android 'app\build\outputs\apk\release\app-release.apk'
+
+# R8 cannot see classes loaded by name (Google sign-in's Credential Manager provider): no test runs the release APK, so
+# this is the one place that notices R8 removed one, before the APK reaches the phone or the update channel.
+Step 'r8-check' {
+  Run node @((Join-Path $Worktree 'tools\phone-build\r8-check.mjs'), (Join-Path $android 'app\build\outputs\mapping\release\mapping.txt'))
+}
 
 if (-not $NoInstall) {
   Step 'adb' {
