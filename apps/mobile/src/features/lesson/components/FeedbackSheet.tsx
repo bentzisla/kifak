@@ -1,6 +1,6 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
-import { correctRunTitle, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment, type WordDiff } from '@app/core';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { correctRunTitle, heG, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment, type WordDiff } from '@app/core';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
@@ -9,12 +9,14 @@ import { AppText, Button, Icon, elevation, space, surfaceShadow, type, useReduce
 
 import { lexicon, type CardRef } from '@/data';
 import { answerCardLabel, feedbackBodyMaxHeight, listenMeaning, wordChangeLines } from '../feedbackLayout';
+import { arTextsOf } from '../inlineTranslit';
 import { isArabicAnswer, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 import { ExplainFeedbackIcons } from './CardFeedback';
 import { rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
+import { markArabic, RichLine, RLM, useRunTranslit } from './TipBody';
 import { useSectionTranslit } from './useTranslitFade';
 
 const CORRECT_TITLES = ['נכון!', 'בול!', 'מצוין!', 'יפה מאוד!'];
@@ -53,6 +55,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   const bothForms = exercise.kind === 'translate_select';
   const v = result.verdict;
   const meaning = listenMeaning(exercise, lexicon);
+  // Arabic quoted in the "למה?" note gets its transliteration, the exercise's own first (Ben's report 2026-11-03).
+  const exerciseTexts = useMemo(() => arTextsOf(exercise), [exercise]);
+  const explainTranslit = useRunTranslit(showTranslit, exerciseTexts);
   // The "correct answer" card (D4: also after a correct speak_respond, so its model answer is always seen and heard).
   const answerLabel = answerCardLabel({
     kind: exercise.kind,
@@ -201,9 +206,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
               </AppText>
               {explainRef ? <ExplainFeedbackIcons cardRef={explainRef} /> : null}
             </View>
-            <AppText variant="heSmall" style={{ textAlign: 'auto' }}>
-              {exercise.explainHe}
-            </AppText>
+            <RichLine line={RLM + markArabic(heG(exercise.explainHe, gender))} variant="heSmall" translit={explainTranslit} />
           </View>
         )}
         {requeued && (

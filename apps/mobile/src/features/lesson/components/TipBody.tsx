@@ -1,11 +1,31 @@
+import type { ArText } from '@app/content-schema';
 import { splitRich } from '@app/core';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useAppStore } from '@/data';
 import { AppText, fonts, inlineArabicFontSize, lineHeightWithInlineArabic, space, type, useTheme } from '@/ui';
 
+import { explanationTranslit } from '../text';
 import { rowFromRight } from './layout';
 import { tipLines } from './tipLines';
+import { useSectionTranslit } from './useTranslitFade';
 import { GlossWord } from './WordGloss';
+
+/** The transliteration of an Arabic run quoted in Hebrew copy, or nothing (transliteration off, a lone letter). */
+export type RunTranslit = (run: string) => string | undefined;
+
+/**
+ * Transliteration for the Arabic quoted in an explanation, following the learner's setting like a tile does
+ * (`useSectionTranslit`): `showTranslit` is what the screen resolved, the store's setting when not given. `context` is
+ * the exercise's own Arabic, whose authored transliteration wins.
+ */
+export function useRunTranslit(showTranslit?: boolean, context?: readonly ArText[]): RunTranslit | undefined {
+  const pref = useAppStore((s) => s.prefs.translit);
+  const gender = useAppStore((s) => s.prefs.addressGender) ?? 'm';
+  const on = useSectionTranslit(showTranslit ?? pref ?? true);
+  return useMemo(() => (on ? (run: string) => explanationTranslit(run, gender, context) : undefined), [on, gender, context]);
+}
 
 /** Right-to-left mark: forces the paragraph direction to RTL even when the line starts with Arabic. */
 export const RLM = '\u200f';
@@ -27,8 +47,22 @@ export function markArabic(s: string): string {
  * Arabic is marked `{ar:…}` (added automatically when missing) so each run keeps its own direction.
  * Inside a lesson, those Arabic words open a gloss; outside one they stay inline.
  */
-/** One tip line. `{ar:…}` words are tappable inside a lesson; elsewhere they stay inline Arabic. */
-function RichLine({ line, variant, color }: { line: string; variant: 'heBody' | 'heSmall'; color?: string }) {
+/**
+ * One line of Hebrew copy with `{ar:…}` / `{b:…}` markup. `{ar:…}` words are tappable inside a lesson (elsewhere they stay
+ * inline Arabic), and each Arabic run is followed by its transliteration in brackets when `translit` gives one (Ben's
+ * report 2026-11-03: an explanation in Arabic alone is lost on a learner who does not read the script).
+ */
+export function RichLine({
+  line,
+  variant,
+  color,
+  translit,
+}: {
+  line: string;
+  variant: 'heBody' | 'heSmall';
+  color?: string;
+  translit?: RunTranslit;
+}) {
   const { theme } = useTheme();
   const ui = type[variant];
   const textColor = (color && theme.colors[color as keyof typeof theme.colors]) || theme.colors.text;
@@ -48,16 +82,26 @@ function RichLine({ line, variant, color }: { line: string; variant: 'heBody' | 
         }
         if (p.type !== 'ar') return <Text key={i}>{p.text}</Text>;
         const ws = p.text.split(/\s+/).filter(Boolean);
-        return ws.map((w, j) => (
-          <Text key={`${i}-${j}`}>
-            {j > 0 ? ' ' : ''}
-            <GlossWord
-              token={w}
-              quiet
-              style={{ fontFamily: type.arS.fontFamily, fontSize: arSize, lineHeight, color: textColor, writingDirection: 'rtl' }}
-            />
+        const tr = translit?.(p.text);
+        return (
+          <Text key={i}>
+            {ws.map((w, j) => (
+              <Text key={j}>
+                {j > 0 ? ' ' : ''}
+                <GlossWord
+                  token={w}
+                  quiet
+                  style={{ fontFamily: type.arS.fontFamily, fontSize: arSize, lineHeight, color: textColor, writingDirection: 'rtl' }}
+                />
+              </Text>
+            ))}
+            {tr ? (
+              <Text testID="inline-translit" style={{ fontFamily: type.trS.fontFamily, color: theme.colors.textSecondary }}>
+                {` (${tr})`}
+              </Text>
+            ) : null}
           </Text>
-        ));
+        );
       })}
     </Text>
   );
@@ -75,19 +119,20 @@ export function TipBody({
   /** More air between lines, for a full-screen card. */
   relaxed?: boolean;
 }) {
+  const translit = useRunTranslit();
   return (
     <View style={[styles.wrap, relaxed && styles.relaxed]}>
       {tipLines(text).map((raw, i) => {
         const item = raw.startsWith('- ');
         const line = RLM + markArabic(item ? raw.slice(2) : raw);
-        if (!item) return <RichLine key={i} line={line} variant={variant} color={color} />;
+        if (!item) return <RichLine key={i} line={line} variant={variant} color={color} translit={translit} />;
         return (
           <View key={i} style={styles.item}>
             <AppText variant={variant} color="primary">
               •
             </AppText>
             <View style={{ flex: 1 }}>
-              <RichLine line={line} variant={variant} color={color} />
+              <RichLine line={line} variant={variant} color={color} translit={translit} />
             </View>
           </View>
         );
