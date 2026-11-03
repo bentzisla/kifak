@@ -11,6 +11,7 @@ import { GlossableHebrew, GlossWord } from '../components/WordGloss';
 import { gapTranslit } from '../gapTranslit';
 import { lexiconTranslit, words } from '../text';
 import type { ExerciseProps } from '../types';
+import { useSectionTranslit } from '../components/useTranslitFade';
 
 /** fill_gap: Arabic sentence with one word replaced by a gap; pick the word that fits. */
 export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabled, result }: ExerciseProps<'fill_gap'>) {
@@ -20,7 +21,8 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
   const sentence = resolveGender(exercise.sentence, gender);
   const ws = words(sentence.ar);
   const pickedText = picked !== undefined ? exercise.options[picked] : undefined;
-  const translit = showTranslit ? gapTranslit(sentence.ar, sentence.heTranslit, exercise.gapIndex) : undefined;
+  const tilesTranslit = useSectionTranslit(showTranslit);
+  const translit = tilesTranslit ? gapTranslit(sentence.ar, sentence.heTranslit, exercise.gapIndex) : undefined;
 
   return (
     <View style={styles.wrap}>
@@ -57,7 +59,7 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
           node: (
             <View style={{ alignItems: 'center' }}>
               <Text style={[styles.ar, { color: c.text }]}>{o}</Text>
-              {showTranslit && lexiconTranslit(o, gender) ? (
+              {tilesTranslit && lexiconTranslit(o, gender) ? (
                 <AppText variant="trS" color="textSecondary">
                   {lexiconTranslit(o, gender)!}
                 </AppText>

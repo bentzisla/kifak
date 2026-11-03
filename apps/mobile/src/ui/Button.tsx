@@ -172,6 +172,12 @@ export function Button({
         disabled={isDisabled}
         accessibilityLabel={accessibilityLabel || title}
         accessible
+        // A button to screen readers, with its disabled and busy state (audit UI-01). The aria props are for React
+        // Native Web, which drops parts of `accessibilityState`; native reads both.
+        accessibilityRole="button"
+        accessibilityState={{ disabled: isDisabled, busy: loading }}
+        aria-disabled={isDisabled}
+        aria-busy={loading}
         {...props}
         onFocus={(e) => {
           setFocused(true);

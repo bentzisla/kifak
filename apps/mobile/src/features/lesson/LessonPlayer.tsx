@@ -28,6 +28,7 @@ import {
   voiceCaptureOf,
   type Answer,
   type CheckResult,
+  type InputMode,
   type GlossHint,
   type GlossPlace,
   type RevealedHint,
@@ -62,6 +63,7 @@ import { AppText, Button, PillButton, Screen, Tag, dismissKeyboard, space, useKe
 
 import { cardRefOf, explainRefOf } from './cardRef';
 import { ExerciseView } from './exercises';
+import { retryDraft } from './retryDraft';
 import type { ExerciseFooter } from './types';
 import { BarHost, BarLink, BarProvider, TopHost, TopProvider, createBarStore } from './components/BottomBar';
 import { ExerciseEnter } from './components/ExerciseEnter';
@@ -71,6 +73,7 @@ import { ExplanationSheet } from './components/ExplanationSheet';
 import { LessonHeader } from './components/LessonHeader';
 import { alignStart } from './components/layout';
 import { GlossProvider, WordGlossHint, type GlossWhere } from './components/WordGloss';
+import { TranslitSectionContext } from './components/useTranslitFade';
 import { isNewWord, newWordKeys } from './newWords';
 import { e2ePlain } from './e2e';
 import { backChipLabel, explanationToRemember, showBackChip, type LastExplanation } from './explanation';
@@ -117,8 +120,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
         : pathStep.unitId
       : undefined);
   const unitSection = getUnit(unitId ?? '')?.section ?? 1;
-  // Global transliteration switch; null = the section default (on in sections 0-2, docs/03 §10.1).
-  const showTranslit = prefs.translit ?? unitSection <= 2;
+  // Global transliteration switch; null = "auto": shown, and faded per text by `useTranslitFade` (single items once
+  // known, in every section; sentences from section 3; docs/03 §10.1, audit PED-03).
+  const showTranslit = prefs.translit ?? true;
   const gender = prefs.addressGender;
 
   // The challenge engine's inputs (ADR 0008 §3-§5): challenge levels, the warm-up of due reviews, the learner's median
@@ -320,6 +324,9 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     (exercise: Exercise) => hintSubmitOptions({ exercise, hinted: hintedRef.current, revealed: revealedRef.current, ctx }),
     [ctx],
   );
+  // A typing exercise's wrong answer without its marked words (`retryDraft`), by slot: the field starts with it when the
+  // exercise comes back (re-queued).
+  const wrongTyped = useRef(new Map<number, { text: string; mode: InputMode }>());
   const doSubmit = useCallback(
     (a: Answer | undefined): CheckResult | undefined => {
       const s = sessionRef.current;
@@ -327,6 +334,10 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       // The keyboard closes with the check (the "Done" key, "בדיקה", "לא יודע"): the feedback sheet sits at the bottom.
       dismissKeyboard();
       const { state, result } = submit(s, a, ctx, { shownAt: shownAt.current, answeredAt: Date.now() }, hintOptions(current(s)!.exercise));
+      const slot = current(s)!.slot;
+      const draft = a.kind === 'typed' && result.verdict === 'wrong' ? retryDraft(result.words) : '';
+      if (a.kind === 'typed' && draft !== '') wrongTyped.current.set(slot, { text: draft, mode: a.mode });
+      else wrongTyped.current.delete(slot);
       sessionRef.current = state;
       submittedRef.current = a;
       setSession(state);
@@ -525,6 +536,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
     <TopProvider store={topStore}>
     {/* A text's speaker speaks in its own voice in a characterVoices unit (ADR 0015 §1b): the unit of the exercise on screen. */}
     <CharacterVoicesContext.Provider value={characterVoicesOf(cur?.remedy?.lessonId ?? lesson.id)}>
+    <TranslitSectionContext.Provider value={unitSection}>
     <Screen gutter={false}>
       <KeyboardAvoidingView
         style={[styles.flex, keyboardPadding > 0 ? { paddingBottom: keyboardPadding } : null]}
@@ -562,6 +574,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               showTranslit={showTranslit}
               // Challenge level 3 hides the slow-audio button until the first wrong answer (the re-queued retry shows it).
               hideSlowAudio={!!cur.ui?.hideSlowAudio && !cur.isRetry}
+              previousTyped={cur.isRetry ? wrongTyped.current.get(cur.slot) : undefined}
               onAnswerChange={handleAnswerChange}
               disabled={session.phase === 'feedback'}
               result={feedback}
@@ -651,6 +664,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
       ) : null}
       <ExitDialog visible={exitOpen} hasProgress={session.completedGraded > 0} onStay={stay} onLeave={leave} />
     </Screen>
+    </TranslitSectionContext.Provider>
     </CharacterVoicesContext.Provider>
     </TopProvider>
     </BarProvider>

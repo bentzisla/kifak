@@ -34,6 +34,7 @@ import {
 import { translitByWord } from '../text';
 import type { ExerciseProps } from '../types';
 import { CheckFrame, StoryChatHeader, StoryIntro, StoryLineRow, StoryOptions, type OptionMark, type StoryCast } from './story/StoryParts';
+import { useSectionTranslit } from '../components/useTranslitFade';
 
 type Line = ExerciseProps<'story'>['exercise']['lines'][number];
 
@@ -418,12 +419,13 @@ function BuildCheck({
   onCantListen?: () => void;
 }) {
   const [placed, setPlaced] = useState<string[] | undefined>();
+  const tilesTranslit = useSectionTranslit(showTranslit);
   const tiles = useMemo<TileSpec[]>(() => {
     const check = line.check;
     const distractors = check?.kind === 'build' ? (check.distractors ?? []) : [];
     const tr = translitByWord(line.text, gender, distractors);
-    return storyBuildTiles(line).map((text) => ({ text, translit: showTranslit ? tr.get(text) : undefined }));
-  }, [line, gender, showTranslit]);
+    return storyBuildTiles(line).map((text) => ({ text, translit: tilesTranslit ? tr.get(text) : undefined }));
+  }, [line, gender, tilesTranslit]);
   return (
     <View style={{ gap: space.s4, alignSelf: 'stretch' }}>
       <TileBuilder tiles={tiles} script="ar" disabled={false} onChange={setPlaced} />

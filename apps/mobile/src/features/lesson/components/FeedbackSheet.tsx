@@ -1,6 +1,6 @@
 import type { ArText, Exercise, Gender } from '@app/content-schema';
-import { correctRunTitle, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment } from '@app/core';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { correctRunTitle, heG, isCorrectRunMilestone, resolveGender, stripRich, type Answer, type CheckResult, type DiffSegment, type WordDiff } from '@app/core';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { AccessibilityInfo, Animated, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
@@ -8,13 +8,16 @@ import { ReportButton } from '@/features/reports/ReportButton';
 import { AppText, Button, Icon, elevation, space, surfaceShadow, type, useReduceMotion, useTheme, type IconName } from '@/ui';
 
 import { lexicon, type CardRef } from '@/data';
-import { answerCardLabel, feedbackBodyMaxHeight, listenMeaning } from '../feedbackLayout';
+import { answerCardLabel, feedbackBodyMaxHeight, listenMeaning, wordChangeLines } from '../feedbackLayout';
+import { arTextsOf } from '../inlineTranslit';
 import { isArabicAnswer, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 import { ExplainFeedbackIcons } from './CardFeedback';
 import { rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
+import { markArabic, RichLine, RLM, useRunTranslit } from './TipBody';
+import { useSectionTranslit } from './useTranslitFade';
 
 const CORRECT_TITLES = ['נכון!', 'בול!', 'מצוין!', 'יפה מאוד!'];
 // Never "כמעט…" here: that word belongs to the amber "almost" verdict (docs/plans/2026-10-ui-redesign.md §6).
@@ -52,6 +55,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   const bothForms = exercise.kind === 'translate_select';
   const v = result.verdict;
   const meaning = listenMeaning(exercise, lexicon);
+  // Arabic quoted in the "למה?" note gets its transliteration, the exercise's own first (Ben's report 2026-11-03).
+  const exerciseTexts = useMemo(() => arTextsOf(exercise), [exercise]);
+  const explainTranslit = useRunTranslit(showTranslit, exerciseTexts);
   // The "correct answer" card (D4: also after a correct speak_respond, so its model answer is always seen and heard).
   const answerLabel = answerCardLabel({
     kind: exercise.kind,
@@ -86,7 +92,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
           ? correctRunTitle(correctRun)
           : CORRECT_TITLES[attempts % CORRECT_TITLES.length]!
         : v === 'almost'
-          ? 'כמעט. {שים|שימי} לב לכתיב'
+          ? result.addressNumber
+            ? 'כמעט. {שים|שימי} לב למי פונים'
+            : 'כמעט. {שים|שימי} לב לכתיב'
           : WRONG_TITLES[attempts % WRONG_TITLES.length]!;
 
   useEffect(() => {
@@ -146,9 +154,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
 
       <ScrollView style={[styles.body, { maxHeight: feedbackBodyMaxHeight(windowHeight) }]} contentContainerStyle={{ gap: space.s3 }} showsVerticalScrollIndicator={false}>
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
-          <AlmostDiff typed={answer.text} diff={result.diff} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
+          <AlmostDiff typed={answer.text} diff={result.diff} words={result.words} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
         )}
-        {v === 'wrong' && !isPairs && answer?.kind === 'typed' && <TypedAttempt typed={answer.text} diff={result.typedDiff} />}
+        {v === 'wrong' && !isPairs && answer?.kind === 'typed' && <TypedAttempt typed={answer.text} diff={result.typedDiff} words={result.words} />}
         {answerLabel !== null && (
           <LabelCard label={answerLabel} tone="good">
             <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} bothForms={bothForms} />
@@ -198,9 +206,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
               </AppText>
               {explainRef ? <ExplainFeedbackIcons cardRef={explainRef} /> : null}
             </View>
-            <AppText variant="heSmall" style={{ textAlign: 'auto' }}>
-              {exercise.explainHe}
-            </AppText>
+            <RichLine line={RLM + markArabic(heG(exercise.explainHe, gender))} variant="heSmall" translit={explainTranslit} />
           </View>
         )}
         {requeued && (
@@ -235,6 +241,7 @@ function LabelCard({ label, tone, children }: { label: string; tone: 'good' | 'b
 function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { value: ArText | string; gender: Gender; showTranslit: boolean; bothForms?: boolean }) {
   const { play, enabled, hasClip } = useArabicAudio();
   const { theme } = useTheme();
+  const plainTranslit = useSectionTranslit(showTranslit);
   const fg = theme.colors.text;
   // AUD-01: no speaker for an answer no clip is keyed by (it would look active and stay silent).
   const audible = hasClip(value);
@@ -250,7 +257,7 @@ function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { val
   }
   // Only an Arabic answer goes to the Arabic face; a Hebrew option or gloss (it may quote Arabic as {ar:…}) is AppText.
   if (isArabicAnswer(value)) {
-    const tr = showTranslit ? lexiconTranslit(value, gender) : undefined;
+    const tr = plainTranslit ? lexiconTranslit(value, gender) : undefined;
     return (
       <View style={styles.answerRow}>
         {audible ? <AudioButton size="sm" muted={!enabled} onPress={() => play(value)} testID="feedback-audio" /> : null}
@@ -270,26 +277,30 @@ function CorrectAnswer({ value, gender, showTranslit, bothForms = false }: { val
 
 /**
  * Two labelled cards (what you wrote / the correct answer). The differing characters are bold coloured text on a
- * light tint with a dotted underline (never a dark fill behind text), plus a one-line plain-language hint.
+ * light tint with a solid underline (never dotted: dots under Arabic read as letter dots, audit LIVE-01; never a dark
+ * fill behind text), plus a one-line plain-language hint.
  */
 function AlmostDiff({
   typed,
   diff,
+  words,
   correct,
   gender,
   showTranslit,
 }: {
   typed: string;
   diff: DiffSegment[] | undefined;
+  words: WordDiff[] | undefined;
   correct: ArText | string;
   gender: Gender;
   showTranslit: boolean;
 }) {
   const { theme } = useTheme();
+  const plainTranslit = useSectionTranslit(showTranslit);
   const c = theme.colors;
   // The diff lines are plain Text: a Hebrew answer that quotes Arabic shows its words, not its {ar:…} markup.
   const correctText = stripRich(typeof correct === 'string' ? correct : resolveGender(correct, gender).ar);
-  const tr = showTranslit && isArabicAnswer(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
+  const tr = plainTranslit && isArabicAnswer(correctText) ? lexiconTranslit(typeof correct === 'string' ? correct : correctText, gender) : undefined;
   const line = (skip: DiffSegment['type'], fallback: string, bg: string, fg: string, accent: string) => (
     <Text style={[isArabicAnswer(fallback) ? styles.arL : styles.heL, { color: c.text }]}>
       {diff
@@ -302,7 +313,7 @@ function AlmostDiff({
               ) : (
                 <Text
                   key={i}
-                  style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: accent }}
+                  style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: accent }}
                 >
                   {s.text}
                 </Text>
@@ -311,24 +322,78 @@ function AlmostDiff({
         : fallback}
     </Text>
   );
-  const missing = diff?.filter((s) => s.type === 'added').map((s) => s.text.trim()).filter(Boolean) ?? [];
-  const extra = diff?.filter((s) => s.type === 'removed').map((s) => s.text.trim()).filter(Boolean) ?? [];
-  const hint = [missing.length ? `החסר: ${missing.join(' ')}` : '', extra.length ? `המיותר: ${extra.join(' ')}` : ''].filter(Boolean);
   return (
     <>
       <LabelCard label="מה שכתבת" tone="bad">
-        {line('added', typed, c.errorSoft, c.onErrorSoft, c.error)}
+        {words ? (
+          <WordLine words={words} side="typed" bg={c.errorSoft} fg={c.onErrorSoft} accent={c.error} />
+        ) : (
+          line('added', typed, c.errorSoft, c.onErrorSoft, c.error)
+        )}
+        <ChangeLines words={words} diff={diff} color={c.onWarningSoft} />
       </LabelCard>
       <LabelCard label="התשובה הנכונה" tone="good">
-        {line('removed', correctText, c.successSoft, c.onSuccessSoft, c.success)}
+        {words ? (
+          <WordLine words={words} side="expected" bg={c.successSoft} fg={c.onSuccessSoft} accent={c.success} />
+        ) : (
+          line('removed', correctText, c.successSoft, c.onSuccessSoft, c.success)
+        )}
         {tr ? <AppText variant="trM" color="textSecondary" style={{ textAlign: 'auto' }}>{tr}</AppText> : null}
       </LabelCard>
-      {hint.length > 0 && (
-        <AppText variant="heSmall" style={{ color: c.onWarningSoft, textAlign: 'auto' }}>
-          {hint.join('   ·   ')}
-        </AppText>
-      )}
     </>
+  );
+}
+
+/**
+ * One side of a word diff (`CheckResult.words`): the learner's words (`typed`) or the answer's (`expected`), each word that
+ * differs marked whole (Ben, 2026-11-02: a letter marked inside a sentence, or a missing letter not marked at all, was
+ * hard to find). A word the other side lacks is marked too; on the learner's side a missing word shows as a marked gap.
+ */
+function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 'typed' | 'expected'; bg: string; fg: string; accent: string }) {
+  const { theme } = useTheme();
+  const shown = words.flatMap((w): { text: string; marked: boolean }[] => {
+    if (w.type === 'same') return [{ text: side === 'typed' ? w.typed : w.expected, marked: false }];
+    if (w.type === 'changed') return [{ text: side === 'typed' ? w.typed : w.expected, marked: true }];
+    if (w.type === 'missing') return side === 'typed' ? [{ text: '＿', marked: true }] : [{ text: w.expected, marked: true }];
+    return side === 'typed' ? [{ text: w.typed, marked: true }] : [];
+  });
+  const arabic = shown.some((w) => isArabicAnswer(w.text));
+  return (
+    <Text testID={side === 'typed' ? 'feedback-typed' : 'feedback-expected'} style={[arabic ? styles.arL : styles.heL, { color: theme.colors.text }]}>
+      {shown.map((w, i) => (
+        <Text key={i}>
+          {i > 0 ? ' ' : ''}
+          {w.marked ? (
+            <Text style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: accent }}>
+              {w.text}
+            </Text>
+          ) : (
+            w.text
+          )}
+        </Text>
+      ))}
+    </Text>
+  );
+}
+
+/** What changed, in words (`wordChangeLines`); without a word diff, the older "missing / extra letters" line. */
+function ChangeLines({ words, diff, color }: { words: WordDiff[] | undefined; diff: DiffSegment[] | undefined; color: string }) {
+  let lines: string[];
+  if (words) lines = wordChangeLines(words);
+  else {
+    const missing = diff?.filter((s) => s.type === 'added').map((s) => s.text.trim()).filter(Boolean) ?? [];
+    const extra = diff?.filter((s) => s.type === 'removed').map((s) => s.text.trim()).filter(Boolean) ?? [];
+    lines = [missing.length ? `החסר: ${missing.join(' ')}` : '', extra.length ? `המיותר: ${extra.join(' ')}` : ''].filter(Boolean);
+  }
+  if (lines.length === 0) return null;
+  return (
+    <View testID="feedback-changes" style={{ gap: space.s1 }}>
+      {lines.map((l, i) => (
+        <AppText key={i} variant="heSmall" style={{ color, textAlign: 'auto' }}>
+          {l}
+        </AppText>
+      ))}
+    </View>
   );
 }
 
@@ -337,37 +402,34 @@ function AlmostDiff({
  * missing or extra (Ben, 2026-10-26: after 1.9.81 narrowed "almost", a wrong answer showed only the right one). The right
  * answer follows in its own card, with its audio.
  */
-function TypedAttempt({ typed, diff }: { typed: string; diff: DiffSegment[] | undefined }) {
+function TypedAttempt({ typed, diff, words }: { typed: string; diff: DiffSegment[] | undefined; words: WordDiff[] | undefined }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const missing = diff?.filter((s) => s.type === 'added').map((s) => s.text.trim()).filter(Boolean) ?? [];
-  const extra = diff?.filter((s) => s.type === 'removed').map((s) => s.text.trim()).filter(Boolean) ?? [];
-  const hint = [missing.length ? `החסר: ${missing.join(' ')}` : '', extra.length ? `המיותר: ${extra.join(' ')}` : ''].filter(Boolean);
   return (
     <LabelCard label="מה שכתבת" tone="bad">
-      <Text testID="feedback-typed" style={[isArabicAnswer(typed) ? styles.arL : styles.heL, { color: c.text }]}>
-        {diff
-          ? diff
-              .filter((s) => s.type !== 'added')
-              .map((s, i) =>
-                s.type === 'same' ? (
-                  <Text key={i}>{s.typed ?? s.text}</Text>
-                ) : (
-                  <Text
-                    key={i}
-                    style={{ fontWeight: '800', color: c.onErrorSoft, backgroundColor: c.errorSoft, textDecorationLine: 'underline', textDecorationStyle: 'dotted', textDecorationColor: c.error }}
-                  >
-                    {s.text}
-                  </Text>
-                ),
-              )
-          : typed}
-      </Text>
-      {hint.length > 0 && (
-        <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
-          {hint.join('   ·   ')}
-        </AppText>
+      {words ? (
+        <WordLine words={words} side="typed" bg={c.errorSoft} fg={c.onErrorSoft} accent={c.error} />
+      ) : (
+        <Text testID="feedback-typed" style={[isArabicAnswer(typed) ? styles.arL : styles.heL, { color: c.text }]}>
+          {diff
+            ? diff
+                .filter((s) => s.type !== 'added')
+                .map((s, i) =>
+                  s.type === 'same' ? (
+                    <Text key={i}>{s.typed ?? s.text}</Text>
+                  ) : (
+                    <Text
+                      key={i}
+                      style={{ fontWeight: '800', color: c.onErrorSoft, backgroundColor: c.errorSoft, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: c.error }}
+                    >
+                      {s.text}
+                    </Text>
+                  ),
+                )
+            : typed}
+        </Text>
       )}
+      <ChangeLines words={words} diff={diff} color={c.textSecondary} />
     </LabelCard>
   );
 }

@@ -7,9 +7,12 @@ export { otherGenderArabic } from './rivals';
 export { knownWordTokens } from './known-words';
 export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
+export { addressNumberSwap, type AddressNumber } from './address-number';
+export { wordDiff, type WordDiff } from './word-diff';
 export {
   matchTyped,
   nearestDiff,
+  nearestCandidate,
   blameTypedWords,
   matchTiles,
   matchHeTiles,
