@@ -78,7 +78,12 @@ export async function verifyGoogleIdToken(
     // A token problem is the client's (401). Google's key endpoint being unreachable or answering badly is ours (503).
     const tokenProblem = err instanceof errors.JOSEError && !KEY_FETCH_PROBLEMS.has(err.code);
     if (!tokenProblem) return { ok: false, status: 503, code: "auth_unavailable" };
-    const claim = err instanceof errors.JWTClaimValidationFailed || err instanceof errors.JWTExpired ? ` ${err.claim} ${err.reason}` : "";
+    let claim = "";
+    if (err instanceof errors.JWTClaimValidationFailed || err instanceof errors.JWTExpired) {
+      claim = ` ${err.claim} ${err.reason}`;
+      // aud and iss are public values (OAuth client ids, Google's issuer): naming them says which id to configure.
+      if (err.claim === "aud" || err.claim === "iss") claim += ` ${JSON.stringify(err.payload[err.claim] ?? null).slice(0, 300)}`;
+    }
     return invalid(`${(err as errors.JOSEError).code}${claim}`);
   }
 }
