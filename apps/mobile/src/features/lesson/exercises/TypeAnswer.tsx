@@ -32,7 +32,9 @@ interface FieldProps {
 export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, onSubmit, initial }: FieldProps) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const typingInputMode = useAppStore((s) => s.prefs.typingInputMode);
+  // With transliteration switched on in Settings every field starts in transliteration (Ben, 2026-11-03); otherwise
+  // it starts in the mode the learner last switched to.
+  const typingInputMode = useAppStore((s) => (s.prefs.translit === true ? 'translit' : s.prefs.typingInputMode));
   const updatePrefs = useAppStore((s) => s.updatePrefs);
   // The draft can go in only in a mode this field offers.
   const start = initial && (forcedMode ?? (allowModes ? initial.mode : 'ar')) === initial.mode ? initial : undefined;

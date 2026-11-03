@@ -8,6 +8,7 @@ import { AppText, Card, Icon, ProgressBar, Screen, elevation, surfaceShadow, use
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
+import { SyncHint } from '@/features/account/SyncHint';
 import { NudgeCard } from '@/features/friends/NudgeCard';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { UpdatePrompt } from '@/features/update/UpdatePrompt';
@@ -123,6 +124,7 @@ function LearnHeader() {
       <AppText variant="heH1" accessibilityRole="header" style={{ flex: 1 }}>
         למידה
       </AppText>
+      <SyncHint />
       <View
         testID="learn-streak"
         accessible
