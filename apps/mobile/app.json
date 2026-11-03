@@ -2,7 +2,7 @@
   "expo": {
     "name": "כיפכ",
     "slug": "kifak",
-    "version": "1.9.94",
+    "version": "1.9.95",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": ["kifak", "arabicduolingo"],
