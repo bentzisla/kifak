@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { dialectVariants } from './dialect-variants';
+import { matchTyped, scoreSpeech } from './match';
+
+const ok = (typed: string, answer: string, mode: 'ar' | 'translit' = 'ar') =>
+  matchTyped(typed, [answer], mode).verdict;
+
+describe('dialectVariants', () => {
+  it('keeps the authored text first', () => {
+    expect(dialectVariants('رح أروح', 'ar')[0]).toBe('رح أروح');
+  });
+
+  it('accepts راح for the future رح, never رح for the verb راح', () => {
+    expect(ok('راح أروح بكرا', 'رح أروح بكرا')).toBe('correct');
+    expect(ok('رح على البيت', 'راح على البيت')).not.toBe('correct');
+  });
+
+  it('accepts the ش negation beside ما', () => {
+    expect(ok('ما بحكيش عربي', 'ما بحكي عربي')).toBe('correct');
+    expect(ok('بحكيش عربي', 'ما بحكي عربي')).toBe('correct');
+    expect(ok('مابحكيش عربي', 'ما بحكي عربي')).toBe('correct');
+    expect(ok('ما رحتش', 'ما رحت')).toBe('correct');
+    expect(ok('مكنش في ناس', 'ما كان في ناس')).toBe('correct');
+    expect(ok('فش حليب', 'ما في حليب')).toBe('correct');
+    expect(ok('مفش حليب', 'ما في حليب')).toBe('correct');
+  });
+
+  it('leaves ما alone where it is not negation', () => {
+    expect(dialectVariants('قبل ما أروح', 'ar')).toEqual(['قبل ما أروح']);
+    expect(dialectVariants('ما شاء الله', 'ar')).toEqual(['ما شاء الله']);
+    // A past verb without ما stays a positive sentence.
+    expect(ok('رحتش', 'ما رحت')).not.toBe('correct');
+  });
+
+  it('accepts هداك / الماضي for اللي فات after a time word', () => {
+    expect(ok('الأسبوع هداك', 'الأسبوع اللي فات')).toBe('correct');
+    expect(ok('الأسبوع الماضي', 'الأسبوع اللي فات')).toBe('correct');
+    expect(ok('السنة هديك', 'السنة اللي فاتت')).toBe('correct');
+    expect(dialectVariants('اللي فات مات', 'ar')).toEqual(['اللي فات مات']);
+  });
+
+  it('accepts كيف حالك for كيفك', () => {
+    expect(ok('كيف حالك؟', 'كيفك؟')).toBe('correct');
+    expect(ok('כיף חאלכ', 'כִּיפַכּ', 'translit')).toBe('correct');
+  });
+
+  it('treats ـكو / ـكم and ـهن / ـهم as one ending', () => {
+    expect(ok('بيتكم', 'بيتكو')).toBe('correct');
+    expect(ok('ولادهم', 'ولادهن')).toBe('correct');
+    expect(ok('هاي إلكو', 'هاي إلكم')).toBe('correct');
+    expect(dialectVariants('بفهم', 'ar')).toEqual(['بفهم']);
+  });
+
+  it('works in transliteration', () => {
+    expect(ok('רַאח אַרוּח', 'רַח אַרוּח', 'translit')).toBe('correct');
+    expect(ok('מַא בַּחְכִּיש', 'מַא בַּחְכִּי', 'translit')).toBe('correct');
+    expect(ok('אִלְאֻסְבּוּע הַדַאכּ', 'אִלְאֻסְבּוּע אִלִּי פַאת', 'translit')).toBe('correct');
+  });
+
+  it('accepts the variants in speech', () => {
+    expect(scoreSpeech('راح اروح بكرا', ['رح أروح بكرا']).verdict).toBe('correct');
+  });
+});

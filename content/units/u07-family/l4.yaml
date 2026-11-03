@@ -33,6 +33,9 @@ exercises:
     heTranslit: אִסְמוֹ
   - ar: أخوه
     heTranslit: אַח'וּה
+- kind: tip_card
+  titleHe: "{ar:ة} נהיית {ar:ت} לפני {ar:ـي}, {ar:ـك}, {ar:ـو}, {ar:ـها}"
+  bodyHe: "מילה שנגמרת ב-{ar:ة} מקבלת ת לפני סיומת הקניין, כמו בעברית (משפחה ← משפחתי): {ar:عيلة} ← {ar:عيلتي} (המשפחה שלי), {ar:عمّة} ← {ar:عمّتي} (הדודה שלי)."
 - kind: tile_build
   promptHe: מה שם אחיך, כרים?
   answer:

@@ -1,0 +1,121 @@
+# ADR 0023 catch-up lesson: the plural possessive endings ـنا, ـكو, ـهن, from the teacher's notes (Ben, 2026-11-03,
+# docs/curriculum/audit/native-teacher-2026-11-03.md G1). Uses only u01-u14 items.
+# TODO(native): ـكو (-kō) and ـهن (-hon) as the teacher writes them; ـكم / ـهم are accepted in every answer.
+id: u14.l7
+type: grammar
+titleHe: "שלנו, שלכם ושלהם"
+newItems:
+- g.poss_plural
+- w.beitna
+- w.beitku
+- w.beithon
+- w.eeletna
+- w.wladku
+reviewItems:
+- g.poss_suffix
+- w.bayt
+- w.eele
+- w.wlad
+- w.areeb
+- w.baaeed
+- w.kbeer
+- w.zghir
+- w.hon
+- w.ween
+- w.ihna
+exercises:
+- kind: intro_card
+  item: g.poss_plural
+- kind: tip_card
+  titleHe: "שלנו, שלכם, שלהם"
+  bodyHe: |-
+    אחרי {ar:ـي}, {ar:ـك}, {ar:ـو} ו-{ar:ـها} באות הסיומות של הרבים: {ar:بيتنا} = הבית שלנו, {ar:بيتكو} = הבית שלכם, {ar:بيتهن} = הבית שלהם. הן אותו דבר לזכר ולנקבה.
+    יש שאומרים {ar:ـكم} ו-{ar:ـهم} ({ar:بيتكم}, {ar:بيتهم}), כמו ב-{ar:هاي إلكم}. שתי הצורות נכונות ומובנות, והתשובות מקבלות את שתיהן.
+    מילה עם {ar:ة} מקבלת ת גם כאן: {ar:عيلة} ← {ar:عيلتنا}.
+- kind: intro_card
+  item: w.beitna
+- kind: intro_card
+  item: w.beitku
+- kind: intro_card
+  item: w.beithon
+- kind: listen_select
+  prompt: w.beitku
+  options:
+  - הבית שלנו
+  - הבית שלכם
+  - הבית שלהם
+  - הבית שלך
+  answer: 1
+- kind: tile_build
+  promptHe: הבית שלנו קרוב.
+  answer:
+    ar: بيتنا قريب.
+    heTranslit: בֵּיתְנַא אַרִיבּ.
+  distractors:
+  - بيتكو
+  - بعيد
+  - هون
+- kind: intro_card
+  item: w.eeletna
+- kind: intro_card
+  item: w.wladku
+- kind: fill_gap
+  meaningHe: המשפחה שלנו גדולה
+  explainHe: "{ar:عيلة} + {ar:ـنا} = {ar:عيلتنا}: ה-{ar:ة} נהיית ת לפני הסיומת."
+  sentence:
+    ar: عيلتنا كبيرة
+    heTranslit: עֵילִתְנַא כְּבִּירֶה
+  gapIndex: 0
+  options:
+  - عيلتنا
+  - بيتنا
+  - ولادكو
+  - عيلة
+  answer: 0
+- kind: tile_build
+  promptHe: איפה הבית שלכם?
+  answer:
+    ar: وين بيتكو؟
+    heTranslit: וֵין בֵּיתְכּוֹ?
+  distractors:
+  - بيتنا
+  - هون
+  - شو
+- kind: type_ar
+  promptHe: איך אומרים {b:הבית שלהם}?
+  answers:
+  - بيتهن
+  answersTranslit:
+  - בֵּיתְהֹן
+  - ביתהון
+  - ביתהן
+- kind: say_he_to_ar
+  promptHe: הילדים שלכם כאן?
+  target:
+    ar: ولادكو هون؟
+    heTranslit: וְלַאדְכּוֹ הוֹן?
+- kind: tile_build
+  promptHe: הבית שלהם רחוק.
+  answer:
+    ar: بيتهن بعيد.
+    heTranslit: בֵּיתְהֹן בַּעִיד.
+  distractors:
+  - بيتنا
+  - قريب
+  - وين
+- kind: say_he_to_ar
+  promptHe: המשפחה שלנו קטנה.
+  target:
+    ar: عيلتنا زغيرة.
+    heTranslit: עֵילִתְנַא זְע'ִירֶה.
+- kind: speak_respond
+  questionAudio:
+    ar: وين بيتكو؟
+    heTranslit: וֵין בֵּיתְכּוֹ?
+    speaker: abu_samir
+  expected:
+  - ar: بيتنا قريب
+    heTranslit: בֵּיתְנַא אַרִיבּ
+  - ar: بيتنا هون
+    heTranslit: בֵּיתְנַא הוֹן
+  promptHe: "אבו סמיר שואל איפה הבית שלכם. {ענה|עני}: הבית שלנו קרוב."

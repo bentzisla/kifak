@@ -714,3 +714,104 @@ items:
   tags:
   - u11
   reviewStatus: draft
+# Catch-up lesson (ADR 0023): u11.l9, duals, plurals and two times of day from the teacher's notes (2026-11-03).
+- id: w.usbu3een
+  kind: word
+  importance: 2
+  text:
+    ar: أسبوعين
+    heTranslit: אֻסְבּוּעֵין
+  he:
+  - שבועיים
+  pos: noun
+  audio: []
+  introducedIn: u11.l9
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.shahreen
+  kind: word
+  importance: 2
+  text:
+    ar: شهرين
+    heTranslit: שַהְרֵין
+  he:
+  - חודשיים
+  pos: noun
+  audio: []
+  introducedIn: u11.l9
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.sinteen
+  kind: word
+  importance: 2
+  text:
+    ar: سنتين
+    heTranslit: סִנְתֵין
+  he:
+  - שנתיים
+  pos: noun
+  audio: []
+  introducedIn: u11.l9
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.asabee3
+  kind: word
+  importance: 3
+  text:
+    ar: أسابيع
+    heTranslit: אַסַאבִּיע
+  he:
+  - שבועות
+  pos: noun
+  audio: []
+  introducedIn: u11.l9
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.ashhur
+  kind: word
+  importance: 3
+  text:
+    ar: أشهر
+    heTranslit: אַשְהֻר
+  he:
+  - חודשים
+  pos: noun
+  audio: []
+  introducedIn: u11.l9
+  tags:
+  - u11
+  reviewStatus: draft
+- id: w.nuss_elleil
+  kind: word
+  importance: 3
+  text:
+    ar: نصّ الليل
+    heTranslit: נֻצּ אִלֵּיל
+  he:
+  - חצות
+  - בחצות
+  pos: noun
+  audio: []
+  introducedIn: u11.l9
+  tags:
+  - u11
+  reviewStatus: draft
+# TODO(native): the teacher gives مسا and مغرب for evening (كل يوم المغرب); taught as "at sunset, in the evening".
+- id: w.elmaghrib
+  kind: word
+  importance: 3
+  text:
+    ar: المغرب
+    heTranslit: אִלְמִע'ְרִבּ
+  he:
+  - בערב (בשקיעה)
+  pos: noun
+  audio: []
+  introducedIn: u11.l9
+  tags:
+  - u11
+  reviewStatus: draft

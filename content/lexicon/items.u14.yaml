@@ -566,3 +566,98 @@ items:
   tags:
   - u14
   reviewStatus: draft
+# Catch-up lesson (ADR 0023): u14.l7, the plural "our / your / their" endings from the teacher's notes (2026-11-03).
+- id: g.poss_plural
+  kind: grammar
+  importance: 2
+  text:
+    ar: بيتنا · بيتكو · بيتهن
+    heTranslit: בֵּיתְנַא · בֵּיתְכּוֹ · בֵּיתְהֹן
+  he:
+  - "סיומות קניין ברבים: שלנו, שלכם, שלהם"
+  heExamples:
+  - הבית שלנו
+  - הבית שלכם
+  - הבית שלהם
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.beitna
+  kind: word
+  importance: 2
+  text:
+    ar: بيتنا
+    heTranslit: בֵּיתְנַא
+  he:
+  - הבית שלנו
+  pos: noun
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+# TODO(native): the teacher writes ـكو (כּוֹ) and ـهن (הֹן); ـكم / ـهم are accepted everywhere (dialect-variants.ts).
+- id: w.beitku
+  kind: word
+  importance: 2
+  text:
+    ar: بيتكو
+    heTranslit: בֵּיתְכּוֹ
+  he:
+  - הבית שלכם
+  pos: noun
+  acceptedVariants:
+  - بيتكم
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.beithon
+  kind: word
+  importance: 2
+  text:
+    ar: بيتهن
+    heTranslit: בֵּיתְהֹן
+  he:
+  - הבית שלהם
+  pos: noun
+  acceptedVariants:
+  - بيتهم
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.eeletna
+  kind: word
+  importance: 2
+  text:
+    ar: عيلتنا
+    heTranslit: עֵילִתְנַא
+  he:
+  - המשפחה שלנו
+  pos: noun
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft
+- id: w.wladku
+  kind: word
+  importance: 2
+  text:
+    ar: ولادكو
+    heTranslit: וְלַאדְכּוֹ
+  he:
+  - הילדים שלכם
+  pos: noun
+  acceptedVariants:
+  - ولادكم
+  audio: []
+  introducedIn: u14.l7
+  tags:
+  - u14
+  reviewStatus: draft

@@ -609,3 +609,81 @@ words:
   - { level: A2, ar: طفى, he: כיבה, catchUp: u14 }
   - { level: A2, ar: عجب, he: מצא חן, items: [c.ajabni, c.ajabak], lemma: true }
   - { level: A2, ar: تمشّى, he: טייל ברגל, catchUp: u17 }
+  # From the teacher's lesson notes, second pass (Ben, 2026-11-03; docs/curriculum/audit/native-teacher-2026-11-03.md §4)
+  - { level: A2, ar: أسبوعين, he: שבועיים, items: [w.usbu3een] }
+  - { level: A2, ar: شهرين, he: חודשיים, items: [w.shahreen] }
+  - { level: A2, ar: سنتين, he: שנתיים, items: [w.sinteen] }
+  - { level: A2, ar: أسابيع, he: שבועות, items: [w.asabee3] }
+  - { level: A2, ar: أشهر, he: חודשים, items: [w.ashhur] }
+  - { level: A2, ar: نصّ الليل, he: חצות, items: [w.nuss_elleil] }
+  - { level: A2, ar: مغرب, he: ערב (שקיעה), items: [w.elmaghrib], lemma: true }
+  - { level: A2, ar: مرحبتين, he: 'תשובה ל"מרחבא"', catchUp: u25 }
+  - { level: A2, ar: نهارك سعيد, he: יום טוב, catchUp: u25 }
+  - { level: A2, ar: متأسف, he: מצטער, catchUp: u25 }
+  - { level: A2, ar: ما صار إشي, he: לא קרה כלום, catchUp: u25 }
+  - { level: A2, ar: منحكي, he: נדבר (בפרידה), catchUp: u25 }
+  - { level: A2, ar: منلتقي, he: ניפגש, catchUp: u25 }
+  - { level: A2, ar: دير بالك, he: שמור על עצמך, catchUp: u25 }
+  - { level: A2, ar: بتعمل معروف, he: תעשה טובה (בבקשה), catchUp: u25 }
+  - { level: B1, ar: أغلبك, he: להטריח (בבקשה), catchUp: u25 }
+  - { level: A2, ar: نشكر الله, he: תודה לאל, catchUp: u25 }
+  - { level: A2, ar: شو الوضع, he: מה המצב, catchUp: u01 }
+  - { level: A2, ar: كيف أمورك, he: מה העניינים, catchUp: u01 }
+  - { level: A1, ar: هيك هيك, he: ככה ככה, catchUp: u01 }
+  - { level: A1, ar: ممتاز, he: מצוין, catchUp: u01 }
+  - { level: A2, ar: حاسس, he: מרגיש, catchUp: u16 }
+  - { level: A2, ar: أصل, he: מקור (מאיפה במקור), catchUp: u02 }
+  - { level: A2, ar: جنوب, he: דרום, catchUp: u05 }
+  - { level: A2, ar: مركز, he: מרכז, catchUp: u05 }
+  - { level: A2, ar: متقاعد, he: גמלאי, catchUp: u12 }
+  - { level: A2, ar: لغة الأم, he: שפת אם, catchUp: u12 }
+  - { level: A2, ar: مسلسل, he: סדרה (בטלוויזיה), catchUp: u12 }
+  - { level: A2, ar: إحكيلي عن حالك, he: ספר לי על עצמך, catchUp: u24 }
+  - { level: A2, ar: فاهم, he: מבין (עכשיו), catchUp: u08 }
+  - { level: A2, ar: مفهوم, he: מובן, catchUp: u08 }
+  - { level: A2, ar: واضح, he: ברור, catchUp: u08 }
+  - { level: A2, ar: ترجم, he: תרגם, catchUp: u08 }
+  - { level: A2, ar: شو معنى, he: מה הפירוש של, catchUp: u08 }
+  - { level: A2, ar: تمرين, he: תרגיל, catchUp: u08 }
+  - { level: A2, ar: على فكرة, he: דרך אגב, catchUp: u28 }
+  - { level: A2, ar: رائع, he: מדהים, catchUp: u28 }
+  - { level: A2, ar: بالزبط, he: בדיוק, catchUp: u28 }
+  - { level: A2, ar: راس السنة, he: ראש השנה, catchUp: u27 }
+  - { level: A2, ar: يوم الغفران, he: יום כיפור, catchUp: u27 }
+  - { level: A2, ar: عيد العرش, he: סוכות, catchUp: u27 }
+  - { level: A2, ar: معايدة, he: ברכה לחג, catchUp: u27 }
+  - { level: A2, ar: صلاة, he: תפילה, catchUp: u27 }
+  - { level: A2, ar: صلّى, he: התפלל, catchUp: u27 }
+  - { level: B1, ar: طلب السماح, he: ביקש סליחה, catchUp: u27 }
+  - { level: A2, ar: احتفل, he: חגג, catchUp: u27 }
+  - { level: B1, ar: عرض, he: מופע, catchUp: u27 }
+  - { level: B1, ar: فرقة موسيقية, he: "להקה, תזמורת", catchUp: u27 }
+  - { level: B1, ar: مباشر, he: בשידור חי, catchUp: u27 }
+  - { level: A2, ar: عسل, he: דבש, catchUp: u09 }
+  - { level: A2, ar: نبيذ, he: יין, catchUp: u09 }
+  - { level: A2, ar: شوربة, he: מרק, catchUp: u09 }
+  - { level: A2, ar: وجبة, he: "ארוחה, מנה", catchUp: u09 }
+  - { level: A2, ar: أكلة, he: מאכל, catchUp: u09 }
+  - { level: B1, ar: جزيرة, he: אי, catchUp: u13 }
+  - { level: A2, ar: مشوار, he: "טיול קצר, סיבוב", catchUp: u13 }
+  - { level: A2, ar: برّا البلاد, he: חוץ לארץ, catchUp: u20 }
+  - { level: A2, ar: تخرّج, he: סיים לימודים, catchUp: u20 }
+  - { level: A2, ar: فرشاية, he: מברשת, catchUp: u14 }
+  - { level: A2, ar: رتّب, he: סידר, catchUp: u14 }
+  - { level: A2, ar: شريك, he: שותף, catchUp: u14 }
+  - { level: A2, ar: صديقة, he: "ידידה, חברה", catchUp: u07 }
+  - { level: A2, ar: زوج, he: בעל, catchUp: u07 }
+  - { level: A2, ar: دراسة, he: לימודים, catchUp: u12 }
+  - { level: A2, ar: ضغط, he: "עומס, לחץ", catchUp: u12 }
+  - { level: A2, ar: بيانو, he: פסנתר, catchUp: u12 }
+  - { level: B1, ar: عزف, he: ניגן, catchUp: u12 }
+  - { level: B1, ar: حلقة, he: פרק (בסדרה), catchUp: u12 }
+  - { level: A2, ar: اتمرّن, he: התאמן, catchUp: u16 }
+  - { level: A2, ar: مليان, he: מלא, catchUp: u21 }
+  - { level: A2, ar: واطي, he: נמוך, catchUp: u21 }
+  - { level: A2, ar: شخص, he: "אדם, איש", catchUp: u21 }
+  - { level: A2, ar: أشخاص, he: אנשים (אחרי מספר), catchUp: u21 }
+  - { level: B1, ar: خلفية, he: רקע, catchUp: u28 }
+  - { level: B1, ar: جودة, he: איכות, catchUp: u28 }
+  - { level: B1, ar: مدّة, he: משך זמן, catchUp: u22 }
+  - { level: A2, ar: حاول, he: ניסה, catchUp: u24 }
