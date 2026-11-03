@@ -1192,6 +1192,15 @@
     ]
   },
   {
+    "key": "09220fa2e0c54503",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "إِلْمَغْرِب",
+    "heTranslit": "אִלְמַע'ְרִבּ",
+    "sources": [
+      "lexicon:w.elmaghrib"
+    ]
+  },
+  {
     "key": "09256ffa7308fe90",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تَعَال عِنَّا عَلَا إِلْعَشَا.",
@@ -1537,15 +1546,6 @@
     "sources": [
       "lexicon:c.booja3ni",
       "lexicon:f.booja3ni_X"
-    ]
-  },
-  {
-    "key": "0ba90286eb0e2335",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "إِلْمِغْرِب",
-    "heTranslit": "אִלְמִע'ְרִבּ",
-    "sources": [
-      "lexicon:w.elmaghrib"
     ]
   },
   {
