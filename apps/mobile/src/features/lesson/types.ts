@@ -1,5 +1,5 @@
 import type { Exercise, Gender } from '@app/content-schema';
-import type { Answer, CheckResult } from '@app/core';
+import type { Answer, CheckResult, InputMode } from '@app/core';
 
 import type { CardRef } from '@/data';
 
@@ -30,6 +30,12 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
   disabled: boolean;
 
   // ---- optional extras supplied by the shell -------------------------------------------------------
+  /**
+   * A re-queued typing exercise (`type_ar`, `listen_type`, `type_translit`): the learner's wrong answer from the last time
+   * it was shown, without the words the feedback marked (`retryDraft`). The field starts with it, so only the wrong words
+   * are typed again (Ben, 2026-11-02).
+   */
+  previousTyped?: { text: string; mode: InputMode };
   /** Present after submit: components use it only to mark the correct / wrong option. */
   result?: CheckResult;
   /** Enter on a text field: ask the shell to press "בדיקה". */

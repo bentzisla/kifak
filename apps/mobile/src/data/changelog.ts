@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.9.93',
+    date: '2026-11-02',
+    items: [
+      'בהקלדה, פנייה ליחיד במקום לרבים (כמו {ar:وانت} במקום {ar:وإنتو}) נחשבת "כמעט", עם הסבר, ולא טעות',
+      'אחרי תשובה מוקלדת שגויה רואים איזו מילה לא נכונה ומה היה צריך לכתוב במקומה',
+      'כשתרגיל הקלדה חוזר אחרי טעות, המילים הנכונות מהתשובה הקודמת כבר כתובות, וצריך להקליד רק את המילים שהיו שגויות',
+    ],
+  },
+  {
     version: '1.9.92',
     date: '2026-11-01',
     items: [
