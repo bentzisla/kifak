@@ -1,6 +1,6 @@
 // Checks that R8 kept, under their own names, the classes the app only reaches by reflection. R8 cannot see a class that
 // is loaded from a name in a manifest or a string, so it removes or renames it, and the release APK fails at run time
-// while every test passes (1.9.87 to 1.9.95: Google sign-in failed on Android because Credential Manager's Play Services
+// while every test passes (1.9.87 to 1.9.96: Google sign-in failed on Android because Credential Manager's Play Services
 // provider was gone). phone-build.ps1 runs this after Gradle and before installing; it reads R8's mapping.txt.
 //
 //   node tools/phone-build/r8-check.mjs <path to mapping.txt>

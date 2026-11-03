@@ -20,7 +20,7 @@ What it does, in order (the script's header has the details):
 4. Builds only the phone's ABI (`-Arch`, default `arm64-v8a`; read a new phone's with `adb shell getprop ro.product.cpu.abi`).
    `android/gradle.properties` keeps the full list for store builds; the script overrides it on the command line.
 5. **R8 check** (`r8-check.mjs`): reads R8's `mapping.txt` and stops the build when R8 removed or renamed a class the app
-   only loads by name, such as Google sign-in's Credential Manager provider (lost from 1.9.87 to 1.9.95, while every test
+   only loads by name, such as Google sign-in's Credential Manager provider (lost from 1.9.87 to 1.9.96, while every test
    passed). A new library that loads a class by name adds its keep rule to `apps/mobile/app.json`
    (`expo-build-properties` `extraProguardRules`) and the class to `REQUIRED`. `node --test tools/phone-build` tests it.
 6. Installs with `adb install -r` and starts the app. The install is refused when the phone has a higher versionCode;
