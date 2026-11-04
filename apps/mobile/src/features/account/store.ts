@@ -22,8 +22,11 @@ export type AccountStatus = 'unavailable' | 'signed-out' | 'signing-in' | 'signe
 /** The profile of the signed-in account. `email` is null until GET /v1/me has answered once. */
 export type AccountUser = PublicUser & { email: string | null };
 
-/** `unverified`: Google says the account's email is not verified (the Worker's `email_not_verified`). */
-export type SignInFailure = 'cancelled' | 'network' | 'server' | 'google' | 'unverified' | 'unavailable';
+/**
+ * `unverified`: Google says the account's email is not verified (the Worker's `email_not_verified`).
+ * `misconfigured`: the Worker does not know the Google client this build signs in with (`unknown_client`): our problem.
+ */
+export type SignInFailure = 'cancelled' | 'network' | 'server' | 'google' | 'unverified' | 'misconfigured' | 'unavailable';
 export type SignInResult = { ok: true } | { ok: false; reason: SignInFailure };
 export type DeleteResult = 'ok' | 'network' | 'server' | 'expired' | 'unknown';
 export type UpdateNameResult = 'ok' | 'invalid' | 'network' | 'server' | 'expired';
@@ -231,6 +234,7 @@ export function createAccount(deps: AccountDeps) {
           const kind = kindOf(e);
           if (kind === 'network' || kind === 'timeout') return { ok: false, reason: 'network' };
           if (kind === 'unauthorized' && e instanceof ApiRequestError && e.code === 'email_not_verified') return { ok: false, reason: 'unverified' };
+          if (kind === 'unauthorized' && e instanceof ApiRequestError && e.code === 'unknown_client') return { ok: false, reason: 'misconfigured' };
           if (kind === 'unauthorized' || kind === 'client') return { ok: false, reason: 'google' };
           return { ok: false, reason: 'server' };
         }

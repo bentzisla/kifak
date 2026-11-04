@@ -242,4 +242,9 @@ else {
 Write-Host ''
 foreach ($k in $times.Keys) { Write-Host ("{0,-12} {1,5} s" -f $k, $times[$k]) }
 Write-Host ("{0,-12} {1,5} s   APK: {2}" -f 'total', [int]$clock.Elapsed.TotalSeconds, $apk) -ForegroundColor Green
+if (-not $NoInstall) {
+  # No test signs in with Google on a real phone, and a refresh token keeps an old session alive for weeks, so a broken
+  # sign-in (R8, a client id missing from GOOGLE_CLIENT_IDS) went unseen for 10 days (2026-10-25 to 2026-11-04).
+  Write-Host 'Check on the phone: Profile > sign out, then sign in again with Google (the whole chain: Google, the app, the Worker).' -ForegroundColor Yellow
+}
 Remove-Item $lock -ErrorAction SilentlyContinue
