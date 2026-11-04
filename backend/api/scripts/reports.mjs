@@ -5,6 +5,10 @@
 //   pnpm --filter @app/api reports list [--json] [--all] [--local] [--limit N] [--shots <dir>]
 //   pnpm --filter @app/api reports shot <user_id:id> [<out.jpg>] [--local]
 //   pnpm --filter @app/api reports handle <user_id:id> [<user_id:id>...] [--local]
+//   pnpm --filter @app/api reports alerts [clear] [--json] [--local]
+//
+// `alerts` prints the sign-ins the Worker refused because of our own configuration (`sign_in_alerts`, migration 0012: a
+// Google client id of our project missing from GOOGLE_CLIENT_IDS); `alerts clear` empties the table once that is fixed.
 //
 // `list` prints the unhandled reports (`--all`: handled ones too), newest first, grouped by lesson then exercise, as Markdown
 // (`--json`: the rows as JSON); each row says whether the report has a screenshot (ADR 0011 §4a), and `--shots <dir>` saves
@@ -18,7 +22,10 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  ALERTS_SQL,
+  CLEAR_ALERTS_SQL,
   databaseNameFrom,
+  formatAlerts,
   DEFAULT_LIMIT,
   formatMarkdown,
   handleSql,
@@ -41,7 +48,8 @@ function fail(message) {
 const USAGE = `Usage:
   reports list [--json] [--all] [--local] [--limit N] [--shots <dir>]
   reports shot <user_id:id> [<out.jpg>] [--local]
-  reports handle <user_id:id> [<user_id:id>...] [--local]   (the reference is printed by list as: id \`user_id:id\`)`;
+  reports handle <user_id:id> [<user_id:id>...] [--local]   (the reference is printed by list as: id \`user_id:id\`)
+  reports alerts [clear] [--json] [--local]`;
 
 /** Runs one SQL statement through wrangler (no shell: the SQL is one argument) and returns its rows and change count. */
 function execute(sql, local) {
@@ -95,7 +103,7 @@ for (let i = 0; i < rest.length; i++) {
     positional.push(arg);
   }
 }
-const known = command === "list" ? ["--json", "--all", "--local", "--limit", "--shots"] : ["--local"];
+const known = command === "list" ? ["--json", "--all", "--local", "--limit", "--shots"] : command === "alerts" ? ["--json", "--local"] : ["--local"];
 for (const flag of flags) if (!known.includes(flag)) fail(`unknown option ${flag}\n${USAGE}`);
 const local = flags.has("--local");
 
@@ -145,6 +153,15 @@ if (command === "list") {
   console.log(`${handled.size} of ${wanted.length} report(s) are handled now`);
   const missing = wanted.filter((id) => !handled.has(id));
   if (missing.length > 0) console.log(`no such report: ${missing.join(" ")}`);
+} else if (command === "alerts") {
+  if (positional.length > 1 || (positional.length === 1 && positional[0] !== "clear")) fail(`alerts takes only "clear"\n${USAGE}`);
+  if (positional[0] === "clear") {
+    execute(CLEAR_ALERTS_SQL, local);
+    console.log("sign-in alerts cleared");
+  } else {
+    const { rows } = execute(ALERTS_SQL, local);
+    process.stdout.write(flags.has("--json") ? `${JSON.stringify(rows, null, 2)}\n` : formatAlerts(rows));
+  }
 } else {
   fail(USAGE);
 }

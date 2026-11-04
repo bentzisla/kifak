@@ -53,6 +53,24 @@ export function listSql({ all = false, limit = DEFAULT_LIMIT } = {}) {
   return `SELECT ${COLUMNS.join(", ")}, ${HAS_SCREENSHOT} FROM problem_reports${where} ORDER BY created_at DESC LIMIT ${limit}`;
 }
 
+/** `SELECT` for `alerts`: the sign-ins our own configuration refused (migration 0012), latest first. */
+export const ALERTS_SQL = "SELECT key, first_at, last_at, count FROM sign_in_alerts ORDER BY last_at DESC";
+
+/** `DELETE` for `alerts clear`, once the configuration is fixed: a row that comes back means it is not. */
+export const CLEAR_ALERTS_SQL = "DELETE FROM sign_in_alerts";
+
+/** The `alerts` rows as Markdown, each with what to do; "none" when the table is empty. */
+export function formatAlerts(rows) {
+  if (rows.length === 0) return "No sign-in alerts.\n";
+  const lines = ["# Sign-in alerts", "", "| Problem | First | Last | Sign-ins refused |", "|---|---|---|---|"];
+  for (const r of rows) lines.push(`| ${r.key} | ${r.first_at} | ${r.last_at} | ${r.count} |`);
+  lines.push(
+    "",
+    "auth_client_unknown: add the client id to GOOGLE_CLIENT_IDS (backend/api/wrangler.jsonc) and apps/mobile/AUTH-SETUP.md, deploy, then `reports alerts clear`.",
+  );
+  return `${lines.join("\n")}\n`;
+}
+
 /** A user id as stored in `users.id` (a UUID; the pattern is wider only so test ids work). Nothing else is ever put into SQL. */
 export const USER_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 

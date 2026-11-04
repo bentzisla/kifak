@@ -1,8 +1,11 @@
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import {
+  ALERTS_SQL,
+  CLEAR_ALERTS_SQL,
   COLUMNS,
   databaseNameFrom,
+  formatAlerts,
   DEFAULT_LIMIT,
   formatMarkdown,
   groupReports,
@@ -209,6 +212,23 @@ describe("parseWranglerResult", () => {
     expect(() => parseWranglerResult("Resource location: remote")).toThrow(/JSON/);
     expect(() => parseWranglerResult(JSON.stringify([{ results: [], success: false }]))).toThrow(/failed/);
     expect(() => parseWranglerResult("[]")).toThrow();
+  });
+});
+
+describe("sign-in alerts", () => {
+  it("lists the rows latest first, then clears them", async () => {
+    await env.DB.prepare("DELETE FROM sign_in_alerts").run();
+    await env.DB.prepare("INSERT INTO sign_in_alerts (key, first_at, last_at, count) VALUES ('a', '2026-11-01', '2026-11-01', 1), ('b', '2026-11-02', '2026-11-03', 4)").run();
+    expect((await env.DB.prepare(ALERTS_SQL).all()).results.map((r) => r["key"])).toEqual(["b", "a"]);
+    await env.DB.prepare(CLEAR_ALERTS_SQL).run();
+    expect((await env.DB.prepare(ALERTS_SQL).all()).results).toEqual([]);
+  });
+
+  it("formats them with the fix, or says there are none", () => {
+    expect(formatAlerts([])).toBe("No sign-in alerts.\n");
+    const md = formatAlerts([{ key: "auth_client_unknown azp 1-x.apps.googleusercontent.com", first_at: "f", last_at: "l", count: 3 }]);
+    expect(md).toContain("| auth_client_unknown azp 1-x.apps.googleusercontent.com | f | l | 3 |");
+    expect(md).toContain("GOOGLE_CLIENT_IDS");
   });
 });
 

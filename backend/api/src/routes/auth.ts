@@ -10,7 +10,7 @@ import { jwtSecretConfigured, newRefreshToken, signAccessToken } from "../auth/t
 import { REVOKED_SESSION_KEEP_DAYS } from "../auth/sweep";
 import { authResponse } from "../auth/view";
 import { db } from "../db/client";
-import { authSessions, users } from "../db/schema";
+import { authSessions, signInAlerts, users } from "../db/schema";
 import type { AppDeps } from "../deps";
 import type { AppEnv } from "../env";
 import { apiError } from "../http";
@@ -32,6 +32,23 @@ type SignInOutcome =
   | { ok: false; status: 401 | 503; code: string; message: string };
 
 /**
+ * Counts a sign-in our configuration refused in `sign_in_alerts` (migration 0012), where `reports alerts` and the
+ * triage-reports skill find it. Best effort: a failed write (say, the migration not applied yet) is logged and never changes
+ * the answer the learner gets.
+ */
+async function recordSignInAlert(c: Context<AppEnv>, key: string, now: Date): Promise<void> {
+  const nowIso = now.toISOString();
+  try {
+    await db(c.env)
+      .insert(signInAlerts)
+      .values({ key: key.slice(0, 300), firstAt: nowIso, lastAt: nowIso, count: 1 })
+      .onConflictDoUpdate({ target: signInAlerts.key, set: { lastAt: nowIso, count: sql`${signInAlerts.count} + 1` } });
+  } catch (e) {
+    console.error(JSON.stringify({ type: "sign_in_alert_not_recorded", error: e instanceof Error ? e.message.slice(0, 200) : "unknown" }));
+  }
+}
+
+/**
  * Verifies a Google ID token and opens an auth session for its account (creating the account on first sign-in).
  * Shared by `POST /google` (the app sends the token as JSON) and `POST /google/web-callback` (the browser posts it as
  * a form), so both check the token exactly the same way. The caller has already checked the server is configured.
@@ -48,6 +65,10 @@ async function signInWithGoogle(
     // Which check refused a sign-in (no token, claim value or account data, except an unknown azp client id): without it a
     // 401 on the phone cannot be told apart from a replayed token (2026-11-03, Android sign-in).
     console.warn(JSON.stringify({ type: "google_sign_in_refused", code: verdict.code, why: verdict.why ?? null }));
+    if (verdict.code === "auth_client_unknown") {
+      await recordSignInAlert(c, `${verdict.code} ${verdict.why ?? ""}`.trim(), now);
+      return { ok: false, status: 503, code: verdict.code, message: "Sign-in is temporarily unavailable. Try again in a moment." };
+    }
     if (verdict.code === "invalid_token") return { ok: false, status: 401, code: "invalid_token", message: "The Google sign-in token was not accepted." };
     if (verdict.code === "email_not_verified") {
       return { ok: false, status: 401, code: "email_not_verified", message: "The email of this Google account is not verified." };
