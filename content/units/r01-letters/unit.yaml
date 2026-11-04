@@ -1,0 +1,26 @@
+# Reading track (ADR 0025), unit 1: ا ب ت (l1), ي ن و (l2), words (l3), reading from life (l4).
+# The words are reading material, not lexicon items (like u00). Words also in the lexicon keep its heTranslit, so they
+# reuse its clip. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r01
+section: 0
+titleHe: כמו עברית
+goalHe: 'לקרוא מילים ראשונות באותיות ערביות: {ar:باب}, {ar:بيت}, {ar:بنت}.'
+canDoHe:
+- לזהות את {ar:ا} {ar:ب} {ar:ت} {ar:ي} {ar:ن} {ar:و} ולקרוא אותן
+- לקרוא מילה מחוברת
+- לקרוא את {ar:وين} בהודעה
+frames: []
+newItems: []
+readingDrill: true
+newLetters:
+- ا
+- ب
+- ت
+- ي
+- ن
+- و
+lessons:
+- l1
+- l2
+- l3
+- l4

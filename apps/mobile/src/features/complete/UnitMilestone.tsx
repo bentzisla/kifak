@@ -1,5 +1,6 @@
 import {
   checkpointLessonId,
+  isReadingUnitId,
   unitBestSentence,
   unitCanDoHeadingHe,
   unitFinishedByStep,
@@ -14,7 +15,7 @@ import { useArabicAudio } from '@/features/audio';
 import { ArabicBlock } from '@/features/lesson/components/ArabicBlock';
 import { AudioButton } from '@/features/lesson/components/AudioButton';
 import { canDoShort } from '@/features/learn/canDo';
-import { unitNumberOf } from '@/features/learn/ContinuePath';
+import { unitLabelHe, unitNumberOf } from '@/features/learn/ContinuePath';
 import { AppText, Card, Icon, useTheme } from '@/ui';
 
 import { Celebration } from './Celebration';
@@ -63,7 +64,7 @@ export function UnitMilestone({ lessonId, stepIndex, showTranslit }: { lessonId:
     <View testID="unit-milestone" onLayout={(e) => setBox(e.nativeEvent.layout)} style={{ position: 'relative' }}>
       <Card variant="raised" style={{ gap: theme.space.s4 }}>
         <AppText variant="heH2" accessibilityRole="header" testID="unit-milestone-title" style={{ textAlign: 'center' }}>
-          {unitFinishedTitleHe(unitNumberOf(milestone.unitId, includeSection0), milestone.titleHe)}
+          {isReadingUnitId(milestone.unitId) ? `סיימת את ${unitLabelHe(milestone.unitId)} · ${milestone.titleHe}` : unitFinishedTitleHe(unitNumberOf(milestone.unitId, includeSection0), milestone.titleHe)}
         </AppText>
         {milestone.canDo.length > 0 ? (
           <View style={{ gap: theme.space.s3 }} testID="unit-milestone-can-do">

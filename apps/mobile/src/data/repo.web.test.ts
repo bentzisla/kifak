@@ -54,7 +54,7 @@ describe('web repo: transaction covers every kind of write, not only the event l
       repo.transaction(async () => {
         await repo.appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-05' });
         await repo.setStreak({ current: 3, longest: 3, lastDay: '2026-10-05' });
-        await repo.setPath({ nextIndex: 4, includeSection0: true });
+        await repo.setPath({ nextIndex: 4, includeSection0: false });
         await repo.recordLessonCompletion({ lessonId: 'u01.l1', accuracy: 1, now: new Date('2026-10-05T08:00:00Z') });
         expect(await repo.totalXp()).toBe(15); // reads see the open transaction's writes
         throw new Error('boom');
@@ -63,7 +63,7 @@ describe('web repo: transaction covers every kind of write, not only the event l
 
     expect(await repo.totalXp()).toBe(5);
     expect(await repo.getStreak()).toEqual({ current: 0, longest: 0, lastDay: null });
-    expect(await repo.getPath()).toEqual({ nextIndex: 0, includeSection0: true });
+    expect(await repo.getPath()).toEqual({ nextIndex: 0, includeSection0: false });
     expect(await repo.getLessonProgress()).toEqual([]);
   });
 
@@ -71,7 +71,7 @@ describe('web repo: transaction covers every kind of write, not only the event l
     const repo = await freshRepo(fakeLocalStorage());
     await repo.transaction(async () => {
       await repo.appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-05' });
-      await repo.setPath({ nextIndex: 4, includeSection0: true });
+      await repo.setPath({ nextIndex: 4, includeSection0: false });
     });
     expect(await repo.totalXp()).toBe(10);
     expect((await repo.getPath()).nextIndex).toBe(4);
@@ -80,8 +80,8 @@ describe('web repo: transaction covers every kind of write, not only the event l
   it('writes straight through outside a transaction', async () => {
     const storage = fakeLocalStorage();
     const repo = await freshRepo(storage);
-    await repo.setPath({ nextIndex: 2, includeSection0: true });
-    expect(JSON.parse(storage.getItem('arabic.path')!)).toEqual({ nextIndex: 2, includeSection0: true });
+    await repo.setPath({ nextIndex: 2, includeSection0: false });
+    expect(JSON.parse(storage.getItem('arabic.path')!)).toEqual({ nextIndex: 2, includeSection0: false });
   });
 });
 

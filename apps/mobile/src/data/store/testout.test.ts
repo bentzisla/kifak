@@ -28,7 +28,7 @@ import { loadStoreState } from './load';
  * `persist.testout.test.ts`; this checks the store state around them.
  */
 
-const steps: PathStep[] = buildPath(true);
+const steps: PathStep[] = buildPath(false);
 const store = () => useAppStore.getState();
 const repo = () => getRepo();
 const lessonsOf = (unitId: string): string[] =>

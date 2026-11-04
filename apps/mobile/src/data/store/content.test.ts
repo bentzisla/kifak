@@ -57,7 +57,7 @@ import { useAppStore } from './index';
 
 const store = () => useAppStore.getState();
 const repo = () => getRepo();
-const steps = buildPath(true);
+const steps = buildPath(false);
 const day1 = new Date('2026-10-05T08:00:00.000Z');
 
 const summary = (over: Partial<SessionSummary> = {}): SessionSummary => ({
@@ -91,7 +91,7 @@ function u01WithExtraFirstLesson(): UnitPack {
 /** An install that finished every bundled unit: the policy then wants ABSENT1 (not on the device) and the two after it. */
 async function finishedTheBundle(): Promise<void> {
   await repo().appendXp({ amount: 5, source: 'lesson', localDay: '2026-10-01' }); // legacy data: the baseline marks the path done
-  await repo().setPath({ nextIndex: steps.length, includeSection0: true });
+  await repo().setPath({ nextIndex: steps.length, includeSection0: false });
 }
 // Derived from the course, so adding units to the bundle does not break these tests.
 const ALL_BUNDLED = [...new Set(steps.map((s) => unitOfStep(s)!))]; // every unit of the bundle, in path order
@@ -133,7 +133,7 @@ describe('init: boot first', () => {
   it('applies the downloaded content before it builds the path and reads the saved progress', async () => {
     const getPath = vi.spyOn(repo(), 'getPath').mockImplementation(async () => {
       fake.calls.push('getPath');
-      return { nextIndex: 0, includeSection0: true };
+      return { nextIndex: 0, includeSection0: false };
     });
     fake.bootImpl = async () => {
       applyPacks({ units: [u01WithExtraFirstLesson()] });
@@ -143,7 +143,7 @@ describe('init: boot first', () => {
     await store().init();
 
     expect(fake.calls.slice(0, 2)).toEqual(['boot', 'getPath']);
-    expect(store().steps).toEqual(buildPath(true));
+    expect(store().steps).toEqual(buildPath(false));
     expect(store().steps).toHaveLength(steps.length + 1);
     expect(store().steps[0]).toEqual({ kind: 'lesson', lessonId: 'u01.l0' });
     getPath.mockRestore();
@@ -578,10 +578,10 @@ describe('contentStatus', () => {
   it('lists every unit of the course: the bundled ones as bundled, the rest as missing', async () => {
     await store().init();
     const status = store().contentStatus;
-    expect(Object.keys(status)).toHaveLength(83); // u00..u82
+    expect(Object.keys(status)).toHaveLength(84); // u00, r01, u01..u82
     expect(status.u00).toEqual({ state: 'bundled' }); // Section 0 (צלילים), off the path
     expect(status.u01).toEqual({ state: 'bundled' });
-    expect(Object.values(status).filter((s) => s.state === 'bundled')).toHaveLength(ALL_BUNDLED.length + 1); // + u00, off the path
+    expect(Object.values(status).filter((s) => s.state === 'bundled')).toHaveLength(ALL_BUNDLED.length + 2); // + u00 and r01, off the default path
   });
 
   it('reports the size of a downloaded unit, and of a newer download of a bundled one', async () => {

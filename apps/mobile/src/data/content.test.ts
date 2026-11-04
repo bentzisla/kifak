@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { CourseBundle } from '@app/content-schema';
 
-import { applyPacks, buildPath, bundledUnitIds, characterVoicesOf, course, getLesson, getUnit, lexicon, onContentChanged, setContentGender, soundLessons } from './content';
+import { applyPacks, buildPath, bundledUnitIds, characterVoicesOf, course, getLesson, getUnit, lexicon, onContentChanged, readingLessons, setContentGender, soundLessons } from './content';
 import type { CorePack, UnitPack } from './packs/types';
 
 /** content.ts is the one place the app reads the course from: downloaded packs must show up through its unchanged API. */
@@ -36,6 +36,15 @@ describe('content source', () => {
     expect(buildPath(true).some((st) => st.kind === 'lesson' && st.lessonId.startsWith('u00.'))).toBe(false);
     expect(buildPath(false)[0]).toEqual({ kind: 'lesson', lessonId: 'u01.l1' });
     expect(soundLessons().map((l) => l.id)).toEqual(['u00.l1', 'u00.l2', 'u00.l3']);
+  });
+
+  it('puts the reading units before u01 only when includeSection0 is on (ADR 0025 §3)', () => {
+    const reading = readingLessons().map((l) => l.id);
+    expect(reading.slice(0, 4)).toEqual(['r01.l1', 'r01.l2', 'r01.l3', 'r01.l4']);
+    const on = buildPath(true).map((st) => (st.kind === 'lesson' ? st.lessonId : st.kind));
+    expect(on.slice(0, reading.length)).toEqual(reading);
+    expect(on[reading.length]).toBe('u01.l1');
+    expect(buildPath(false).some((st) => st.kind === 'lesson' && st.lessonId.startsWith('r'))).toBe(false);
   });
 
   it('serves the bundled course until packs are applied', () => {

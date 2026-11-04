@@ -74,13 +74,18 @@ export function lessonOrdinal(lessonId: string): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
-/** Unit of a lesson id: `u05.l3`, `checkpoint.u05` and `unittest.u05` → `u05`; reviews (`review.<day>`) and anything else → undefined. */
+/** Unit of a lesson id: `u05.l3`, `checkpoint.u05` and `unittest.u05` → `u05` (a reading unit's `r01.l2` → `r01`, ADR 0025); reviews (`review.<day>`) and anything else → undefined. */
 export function unitIdOfLessonId(lessonId: string): string | undefined {
   if (isCheckpointLessonId(lessonId)) return lessonId.slice(CHECKPOINT_LESSON_PREFIX.length);
   if (isUnitTestLessonId(lessonId)) return unitIdOfUnitTest(lessonId);
   if (isReviewLessonId(lessonId)) return undefined;
-  const m = /^(u\d+)\.l\d+$/i.exec(lessonId);
+  const m = /^([ur]\d+)\.l\d+$/i.exec(lessonId);
   return m ? m[1] : undefined;
+}
+
+/** A reading unit of Section 0 (`r01`–`r06`, ADR 0025), as opposed to the sounds unit `u00` and the course units. */
+export function isReadingUnitId(unitId: string | undefined): boolean {
+  return unitId !== undefined && /^r\d+$/i.test(unitId);
 }
 
 /** The unit a path step belongs to: `u05.l3` -> `u05`, a checkpoint -> its unit. */

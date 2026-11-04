@@ -1,4 +1,4 @@
-import { continueAction, resolveGender, type ContinueAction } from '@app/core';
+import { continueAction, isReadingUnitId, resolveGender, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 
@@ -15,20 +15,24 @@ function unitIdOf(action: ContinueAction): string | undefined {
   return undefined;
 }
 
-/** Planned unit number (section 0 is 0; later units count from 1). */
-export function unitNumberOf(unitId: string, includeSection0: boolean): number | undefined {
+/** Planned unit number: units after Section 0 count from 1; Section 0's units (sounds, reading) have none. */
+export function unitNumberOf(unitId: string, includeSection0?: boolean): number | undefined {
+  void includeSection0;
   let n = 0;
   for (const s of course.course.sections) {
-    if (!includeSection0 && s.id === 0) continue;
+    if (s.id === 0) continue;
     for (const u of s.units) {
-      if (s.id === 0) {
-        if (u.id === unitId) return 0;
-        continue;
-      }
       n += 1;
       if (u.id === unitId) return n;
     }
   }
+}
+
+/** The unit's caption: "יחידה 3", or "קריאה 2" for a reading unit (ADR 0025: U01 stays unit 1); undefined for u00. */
+export function unitLabelHe(unitId: string): string | undefined {
+  if (isReadingUnitId(unitId)) return `קריאה ${Number(unitId.slice(1))}`;
+  const n = unitNumberOf(unitId);
+  return n === undefined ? undefined : `יחידה ${n}`;
 }
 
 /**
@@ -80,7 +84,6 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   const translitPref = useAppStore((s) => s.prefs.translit);
   // The hero follows the transliteration switch; "by stage" (null) shows it, as the early sections do.
   const showTranslit = translitPref !== false;
-  const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
   const todayXp = useAppStore((s) => s.todayXp);
   const goalXp = useAppStore((s) => s.goalXp);
   const dueCount = useAppStore((s) => s.dueCount);
@@ -91,7 +94,7 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
   // The path is finished and nothing is due: LearnScreen shows the "כל הכבוד" notice instead.
   if (action.kind === 'finished') return null;
 
-  const unitNumber = unitId ? unitNumberOf(unitId, includeSection0) : undefined;
+  const unitLabel = unitId ? unitLabelHe(unitId) : undefined;
   const title = heroTitle(action, { lessonType: lesson?.type, lessonTitle: lesson?.titleHe });
   const subtitle = heroSubtitle(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
   const waiting = waitingLine(action.kind, dueCount);
@@ -156,7 +159,7 @@ export function ContinuePath({ onContinue }: { onContinue: () => void }) {
         size="lg"
         onPress={onContinue}
         fullWidth
-        accessibilityLabel={`המשך, ${title}${unitNumber !== undefined ? `, יחידה ${unitNumber}` : ''}, ${subtitle}`}
+        accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
       />
     </View>
   );

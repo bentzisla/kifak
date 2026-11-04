@@ -1,0 +1,137 @@
+# Reading track (ADR 0025), unit 1: ا ب ت (l1), ي ن و (l2), words (l3), reading from life (l4).
+# The words are reading material, not lexicon items (like u00). Words also in the lexicon keep its heTranslit, so they
+# reuse its clip. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r01.l3
+type: frame
+titleHe: מילים ראשונות
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: מילה מחוברת
+  bodyHe: 'רוב האותיות נוגעות באות שאחריהן ומשתנות מעט לפי המקום, כמו אותיות סופיות בעברית, רק שכאן זה קורה לכולן. {ar:ا} ו-{ar:و} לא נוגעות באות שאחריהן, אז אחריהן המילה מתחילה מחדש. נסו לזהות כל אות ב-{ar:بنت} בִּנְת (ילדה): {ar:ب}, {ar:ن}, {ar:ت}.'
+  examples:
+  - ar: بنت
+    heTranslit: בִּנְת
+  - ar: توت
+    heTranslit: תוּת
+- kind: read_select
+  prompt:
+    ar: بنت
+    heTranslit: בִּנְת
+  options:
+  - בִּנְת
+  - בֵּית
+  - בֵּין
+  answer: 0
+- kind: listen_select
+  prompt:
+    ar: بنت
+    heTranslit: בִּנְת
+  options:
+  - בִּנְת
+  - בֵּית
+  - תִין
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بنت
+    heTranslit: בִּנְת
+  answers:
+  - בנת
+  - בינת
+- kind: translate_select
+  promptHe: איך כותבים בֵּית (בית)?
+  options:
+  - ar: بنت
+    heTranslit: בִּנְת
+  - ar: بيت
+    heTranslit: בֵּית
+  - ar: بين
+    heTranslit: בֵּין
+  answer: 1
+- kind: type_translit
+  prompt:
+    ar: بيت
+    heTranslit: בֵּית
+  answers:
+  - בית
+- kind: tip_card
+  titleHe: מילים שאתם כבר מכירים
+  bodyHe: 'הרבה מילים בערבית קרובות לעברית, כי שתי השפות שמיות: {ar:بيت} בֵּית (בית), {ar:بنت} בִּנְת (בת, ילדה), {ar:توت} תוּת (תות), {ar:تين} תִין (תאנה). כשמילה נראית מוכרת, כדאי לנחש.'
+  examples:
+  - ar: بيت
+    heTranslit: בֵּית
+  - ar: توت
+    heTranslit: תוּת
+  - ar: تين
+    heTranslit: תִין
+- kind: type_translit
+  prompt:
+    ar: توت
+    heTranslit: תוּת
+  answers:
+  - תות
+- kind: read_select
+  prompt:
+    ar: تين
+    heTranslit: תִין
+  options:
+  - תִין
+  - בֵּין
+  - נִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: تين
+    heTranslit: תִין
+  answers:
+  - תין
+- kind: type_translit
+  prompt:
+    ar: بيبي
+    heTranslit: בֵּיבִּי
+  answers:
+  - ביבי
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بيت
+      heTranslit: בֵּית
+    he: בֵּית
+  - ar:
+      ar: بنت
+      heTranslit: בִּנְת
+    he: בִּנְת
+  - ar:
+      ar: بين
+      heTranslit: בֵּין
+    he: בֵּין
+  - ar:
+      ar: توت
+      heTranslit: תוּת
+    he: תוּת
+- kind: tile_build_he
+  prompt:
+    ar: بيبي
+    heTranslit: בֵּיבִּי
+  answerHe: בֵּי בִּי
+  distractorsHe:
+  - תִי
+  - נִי
+- kind: type_translit
+  prompt:
+    ar: ابني
+    heTranslit: אִבְּנִי
+  answers:
+  - אבני
+- kind: speak
+  target:
+    ar: بنت
+    heTranslit: בִּנְת
+  promptHe: 'קראו בקול: ילדה'
+- kind: speak
+  target:
+    ar: توت
+    heTranslit: תוּת
+  promptHe: 'קראו בקול: תות'

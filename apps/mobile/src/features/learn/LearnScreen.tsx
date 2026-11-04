@@ -1,4 +1,4 @@
-import { doneReviewSteps, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
+import { doneReviewSteps, isReadingUnitId, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -14,7 +14,7 @@ import { TipBody } from '@/features/lesson/components/TipBody';
 import { UpdatePrompt } from '@/features/update/UpdatePrompt';
 import { canDoShort } from './canDo';
 import { CatchUpCard } from './CatchUpCard';
-import { ContinuePath, useContinueAction, useReviewFirst } from './ContinuePath';
+import { ContinuePath, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
 import { WhatsNew } from './WhatsNew';
 
 type Item = { step: PathStep; index: number };
@@ -372,7 +372,7 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
 
 function UnitCard({
   unitId,
-  number,
+  label,
   title,
   items,
   state,
@@ -386,7 +386,7 @@ function UnitCard({
   catchUpRef,
 }: {
   unitId: string;
-  number: number;
+  label: string;
   title: string;
   items: Item[];
   state: UnitState;
@@ -467,7 +467,7 @@ function UnitCard({
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <View style={{ flex: 1, gap: 2 }}>
-              <AppText variant="heCaption" color="textSecondary">{`יחידה ${number}`}</AppText>
+              <AppText variant="heCaption" color="textSecondary">{label}</AppText>
               <AppText variant="heH2" color={soon ? 'textSecondary' : 'text'}>{title}</AppText>
               {showDownloadBadge && contentStatus && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
@@ -753,14 +753,16 @@ export default function LearnScreen() {
     return m;
   }, [steps]);
 
-  // Planned unit numbering runs across sections (section 0 / unit u00 is not numbered).
+  // Planned unit numbering runs across sections from u01 ("יחידה 1"); Section 0 shows only its reading units ("קריאה 1",
+  // ADR 0025), and only when they are on the path. u00 (sounds) lives in Practice.
   const sections = useMemo(() => {
-    let n = 0;
     return course.course.sections
       .filter((s) => includeSection0 || s.id !== 0)
       .map((s) => ({
         ...s,
-        units: s.units.map((u) => ({ ...u, number: s.id === 0 ? 0 : ++n, items: byUnit.get(u.id) ?? [] })),
+        units: s.units
+          .filter((u) => s.id !== 0 || isReadingUnitId(u.id))
+          .map((u) => ({ ...u, label: unitLabelHe(u.id) ?? '', items: byUnit.get(u.id) ?? [] })),
       }));
   }, [byUnit, includeSection0]);
 
@@ -829,7 +831,7 @@ export default function LearnScreen() {
                     <UnitCard
                       key={u.id}
                       unitId={u.id}
-                      number={u.number}
+                      label={u.label}
                       title={unit?.titleHe ?? u.titleHe}
                       items={u.items}
                       state={states[ui]!}

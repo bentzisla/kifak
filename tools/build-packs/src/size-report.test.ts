@@ -26,7 +26,7 @@ describe("measureScope", () => {
 
   it("counts the units and clips of its scope", () => {
     expect(full.units).toBe(bundle.units.length);
-    expect(slim.units).toBe(9); // u00 (Section 0) and u01-u08
+    expect(slim.units).toBe(10); // u00 and r01 (Section 0) and u01-u08
     expect(full.clips).toBe(2);
     expect(full.clipsBytes).toBe(6000);
     expect(slim.clips).toBe(appClipKeys({ bundle, ttsRows: rows, scope: "section1", present }).length);

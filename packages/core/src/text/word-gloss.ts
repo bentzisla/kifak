@@ -350,7 +350,7 @@ export function glossConcealFor(exercise: Exercise, gender: Gender): GlossConcea
   }
 }
 
-const COURSE_LESSON = /^u\d+\.l\d+$/;
+const COURSE_LESSON = /^[ur]\d+\.l\d+$/;
 
 /**
  * Lexicon ids introduced by the time the learner is on `exerciseIndex` (authored order).

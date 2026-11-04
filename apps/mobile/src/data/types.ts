@@ -36,7 +36,7 @@ export type UserPrefs = {
 
 export const defaultPrefs: UserPrefs = {
   addressGender: 'm',
-  includeSection0: true,
+  includeSection0: false,
   dailyGoalMinutes: 10,
   translit: null,
   typingInputMode: 'ar',
@@ -51,7 +51,7 @@ export const defaultPrefs: UserPrefs = {
   challenge: 'adaptive',
 };
 
-export const defaultPath: StoredPath = { nextIndex: 0, includeSection0: true };
+export const defaultPath: StoredPath = { nextIndex: 0, includeSection0: false };
 
 export type StoredPath = PathState & { includeSection0: boolean };
 

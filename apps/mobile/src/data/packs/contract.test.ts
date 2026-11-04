@@ -78,7 +78,8 @@ describe('app code vs. the packs tools/build-packs writes for the real course', 
     const io = new MemoryIO();
     serve(io, built);
     const summary = await runUpdate({ io, baseUrl: BASE_URL, baseline: emptySlots() }, { unitIds });
-    expect(summary).toMatchObject({ status: 'updated', units: unitIds });
+    expect(summary.status).toBe('updated');
+    expect([...(summary.units ?? [])].sort()).toEqual([...unitIds].sort()); // pack order is by id (r01 before u00)
     expect(summary.downloaded).toHaveLength(2 + unitIds.length + Object.values(built.manifest.units).filter((u) => u.audio).length);
 
     const local = await loadLocal(io);

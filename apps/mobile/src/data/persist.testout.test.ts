@@ -50,7 +50,7 @@ import type { ProgressRepo } from './types';
  * on the real course path (unit 1 has its lessons, a catch-up lesson among them since ADR 0023, and a checkpoint; unit 9 has none).
  */
 
-const steps: PathStep[] = buildPath(true);
+const steps: PathStep[] = buildPath(false);
 const lessonsOf = (unitId: string): string[] =>
   steps.flatMap((s) => (s.kind === 'lesson' && unitIdOfLessonId(s.lessonId) === unitId ? [s.lessonId] : []));
 const U1 = lessonsOf('u01'); // u01.l1 ... the unit's last lesson
