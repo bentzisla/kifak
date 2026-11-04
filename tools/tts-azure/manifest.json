@@ -12591,6 +12591,7 @@
     "ttsText": "بِيتْنَا هُون",
     "heTranslit": "בֵּיתְנַא הוֹן",
     "sources": [
+      "u14.l7#13:tile_build",
       "u14.l7#15:speak_respond"
     ]
   },
@@ -32325,15 +32326,6 @@
     "heTranslit": "מַרְתֵין בִּלְיוֹם",
     "sources": [
       "u11.l7#15:say_he_to_ar"
-    ]
-  },
-  {
-    "key": "f8368fe13993d218",
-    "voice": "ar-JO-TaimNeural",
-    "ttsText": "بِيتْنَا بَعِيد.",
-    "heTranslit": "בֵּיתְנַא בַּעִיד.",
-    "sources": [
-      "u14.l7#13:tile_build"
     ]
   },
   {

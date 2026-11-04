@@ -94,12 +94,13 @@ exercises:
   target:
     ar: ولادكو هون؟
     heTranslit: וְלַאדְכּוֹ הוֹן?
-# The line said بيتهن بعيد; no ElevenLabs take kept بيتهن whole before بعيد (Ben, 2026-11-03), so this one says "ours".
+# The line said بيتهن بعيد, then بيتنا بعيد; no ElevenLabs take said either well (Ben, 2026-11-03/04), so it reuses
+# the take of بيتنا هون (the speak_respond answer below).
 - kind: tile_build
-  promptHe: הבית שלנו רחוק.
+  promptHe: הבית שלנו כאן.
   answer:
-    ar: بيتنا بعيد.
-    heTranslit: בֵּיתְנַא בַּעִיד.
+    ar: بيتنا هون
+    heTranslit: בֵּיתְנַא הוֹן
   distractors:
   - بيتهن
   - قريب
