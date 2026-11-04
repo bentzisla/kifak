@@ -23,7 +23,7 @@ export default defineConfig(async () => {
       setupFiles: ["./test/setup.ts"],
       // tools/phone-build sets VITEST_MAX_WORKERS on Ben's PC, where a workerd per core ran out of memory and tests
       // timed out (2026-11-04): fewer workers there, and a longer per-test limit for the slow start.
-      ...(process.env.VITEST_MAX_WORKERS ? { maxWorkers: Number(process.env.VITEST_MAX_WORKERS), testTimeout: 30_000 } : {}),
+      ...(process.env.VITEST_MAX_WORKERS ? { maxWorkers: Number(process.env.VITEST_MAX_WORKERS), testTimeout: 600_000 } : {}),
     },
   };
 });
