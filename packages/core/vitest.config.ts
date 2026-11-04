@@ -3,5 +3,9 @@ import { defineConfig } from 'vitest/config';
 // Several suites play or transform every lesson of the real course (generated/content/course.json); they are
 // compute-bound and take seconds, so the 5 s default fails them on a busy CI runner.
 export default defineConfig({
-  test: { testTimeout: 60_000 },
+  test: {
+    testTimeout: 60_000,
+    // tools/phone-build sets VITEST_MAX_WORKERS (Ben's PC ran out of memory with a worker per core, 2026-11-04).
+    ...(process.env.VITEST_MAX_WORKERS ? { maxWorkers: Number(process.env.VITEST_MAX_WORKERS) } : {}),
+  },
 });
