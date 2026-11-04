@@ -13,6 +13,9 @@ What it does, in order (the script's header has the details):
 
 1. Checks out `-Ref` (default `origin/main`) in the build worktree `C:\dev\ArabicLearning-build`, never the working tree,
    so unmerged changes never reach the phone. One build at a time: a lock file in the worktree names the process holding it.
+   If the copy of `phone-build.ps1` that was started differs from the one `-Ref` just checked out (the working tree is
+   often on an old branch), it hands over to the checked-out copy with the same arguments, so the script that runs is
+   always the one of the commit it builds.
 2. Installs dependencies when the lockfile changed, builds the content, and runs the release gate (`pnpm check` and
    `node --test tools/tts-eleven`). A failure stops the build. `-SkipChecks` only to rebuild a commit that already passed.
    Then it rebuilds the app's content for `-Bundle` (`APP_BUNDLE`, `tools/build-packs/src/app-bundle.ts`). A build of
