@@ -102,7 +102,7 @@ Step 'checkout' {
 # in the build worktree differs, hand over to it with the same arguments.
 $current = Join-Path $Worktree 'tools\phone-build\phone-build.ps1'
 if ((Test-Path $current) -and ((Get-FileHash $current).Hash -ne (Get-FileHash $PSCommandPath).Hash)) {
-  Write-Warning "This phone-build.ps1 differs from the one in $Ref: running $current instead."
+  Write-Warning "This phone-build.ps1 differs from the one in ${Ref}: running $current instead."
   $argv = @()
   foreach ($k in $PSBoundParameters.Keys) {
     $v = $PSBoundParameters[$k]
