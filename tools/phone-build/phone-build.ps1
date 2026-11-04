@@ -97,6 +97,23 @@ Step 'checkout' {
   Write-Host (git log --oneline -1)
 }
 
+# The copy of this script that runs may be older than the one in $Ref (C:\dev\ArabicLearning sits on whatever branch it
+# was left on): 2026-11-04 every build of 1.10.0 ran a copy without -Bundle and bundled the full course. When the copy
+# in the build worktree differs, hand over to it with the same arguments.
+$current = Join-Path $Worktree 'tools\phone-build\phone-build.ps1'
+if ((Test-Path $current) -and ((Get-FileHash $current).Hash -ne (Get-FileHash $PSCommandPath).Hash)) {
+  Write-Warning "This phone-build.ps1 differs from the one in $Ref: running $current instead."
+  $argv = @()
+  foreach ($k in $PSBoundParameters.Keys) {
+    $v = $PSBoundParameters[$k]
+    if ($v -is [System.Management.Automation.SwitchParameter]) { if ($v.IsPresent) { $argv += "-$k" } }
+    else { $argv += "-$k"; $argv += "$v" }
+  }
+  Remove-Item $lock -ErrorAction SilentlyContinue
+  & powershell -NoProfile -File $current @argv
+  exit $LASTEXITCODE
+}
+
 Step 'install' {
   $lockHash = (Get-FileHash (Join-Path $Worktree 'pnpm-lock.yaml')).Hash
   if ((Test-Path $lockFile) -and ((Get-Content $lockFile) -eq $lockHash)) { Write-Host 'lockfile unchanged: skipped' }
