@@ -2,7 +2,7 @@ import { ApiError } from "@app/sync-protocol";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { sha256Hex } from "../src/lib/crypto";
-import { CLIENT_ID, client, clock, googleToken, OTHER_CLIENT_ID, T0 } from "./helpers";
+import { CLIENT_ID, client, clock, googleToken, OTHER_CLIENT_ID, T0, testEnv } from "./helpers";
 
 // Audit B11: a Google ID token signs in once, and `azp` (when present) must be one of our client ids.
 
@@ -121,5 +121,54 @@ describe("azp", () => {
       expect(code(res)).toBe("invalid_token");
     }
     expect(await rows()).toHaveLength(before);
+  });
+});
+
+describe("a client id of our own Google project that is not configured (auth_client_unknown)", () => {
+  const WEB = "787077342280-webclient.apps.googleusercontent.com";
+  const ANDROID = "787077342280-androidone.apps.googleusercontent.com";
+  const MISSING = "787077342280-androidtwo.apps.googleusercontent.com";
+  const ours = () => client(undefined, testEnv({ GOOGLE_CLIENT_IDS: `${WEB},${ANDROID}` }));
+  const alerts = async () =>
+    (await env.DB.prepare("SELECT key, count FROM sign_in_alerts ORDER BY key").all<{ key: string; count: number }>()).results;
+
+  beforeEach(async () => {
+    await env.DB.prepare("DELETE FROM sign_in_alerts").run();
+  });
+
+  it("answers 503 for an unlisted azp of our project, records it once per id with a count, and burns nothing", async () => {
+    const c = ours();
+    for (let i = 0; i < 2; i++) {
+      const res = await c.send("POST", "/v1/auth/google", { idToken: await googleToken({ aud: WEB, azp: MISSING }) });
+      expect(res.status).toBe(503);
+      expect(code(res)).toBe("auth_client_unknown");
+    }
+    expect(await alerts()).toEqual([{ key: `auth_client_unknown azp ${MISSING}`, count: 2 }]);
+    expect(await rows()).toHaveLength(0);
+  });
+
+  it("answers 503 for an unlisted aud of our project, but not when the token is expired", async () => {
+    const c = ours();
+    const res = await c.send("POST", "/v1/auth/google", { idToken: await googleToken({ aud: MISSING, azp: undefined }) });
+    expect(res.status).toBe(503);
+    expect(code(res)).toBe("auth_client_unknown");
+    const old = await googleToken({ aud: MISSING, azp: undefined }, { nowMs: T0 - 2 * 3600_000 });
+    expect((await c.send("POST", "/v1/auth/google", { idToken: old })).status).toBe(401);
+    expect(await alerts()).toEqual([{ key: `auth_client_unknown aud ${MISSING}`, count: 1 }]);
+  });
+
+  it("keeps a client of another project, or a token not signed by Google, an invalid_token with no alert", async () => {
+    const c = ours();
+    const foreign = "999-other.apps.googleusercontent.com";
+    for (const idToken of [
+      await googleToken({ aud: WEB, azp: foreign }),
+      await googleToken({ aud: foreign, azp: undefined }),
+      await googleToken({ aud: WEB, azp: MISSING }, { signWith: "attacker" }),
+    ]) {
+      const res = await c.send("POST", "/v1/auth/google", { idToken });
+      expect(res.status).toBe(401);
+      expect(code(res)).toBe("invalid_token");
+    }
+    expect(await alerts()).toEqual([]);
   });
 });

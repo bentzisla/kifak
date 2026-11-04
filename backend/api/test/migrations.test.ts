@@ -16,9 +16,9 @@ const columns = async (table: string) => {
   return results.map((r) => r.name);
 };
 
-describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received + 0010_used_google_tokens + 0011_problem_report_screenshots migrations", () => {
-  it("creates the thirteen tables", async () => {
-    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_report_screenshots", "problem_reports", "reports", "used_google_tokens", "user_stats", "users"]);
+describe("0001_init + 0002_auth + 0003_friends + 0004_event_device + 0005_event_limits + 0006_activity_and_byte_budget + 0007_recent_days_and_nudges + 0008_problem_reports + 0009_event_received + 0010_used_google_tokens + 0011_problem_report_screenshots + 0012_sign_in_alerts migrations", () => {
+  it("creates the fourteen tables", async () => {
+    expect(await tables()).toEqual(["account_prefs", "auth_sessions", "blocks", "events", "follows", "invite_codes", "nudges", "problem_report_screenshots", "problem_reports", "reports", "sign_in_alerts", "used_google_tokens", "user_stats", "users"]);
   });
 
   it("creates the columns the Drizzle schema expects", async () => {

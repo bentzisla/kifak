@@ -47,3 +47,7 @@ export function screenshotFileName(ref: string): string;
 export function parseWranglerResult(stdout: string): { rows: ReportRow[]; changes: number };
 export function groupReports(rows: readonly ReportRow[]): LessonGroup[];
 export function formatMarkdown(rows: readonly ReportRow[], options?: { all?: boolean }): string;
+export type AlertRow = { key: string; first_at: string; last_at: string; count: number };
+export const ALERTS_SQL: string;
+export const CLEAR_ALERTS_SQL: string;
+export function formatAlerts(rows: AlertRow[]): string;

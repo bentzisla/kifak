@@ -90,6 +90,14 @@ export const usedGoogleTokens = sqliteTable(
   (t) => [index("idx_used_google_tokens_expires").on(t.expiresAt)],
 );
 
+/** Sign-ins refused by our own misconfiguration, one row per thing to fix (migration 0012). WITHOUT ROWID in SQL. */
+export const signInAlerts = sqliteTable("sign_in_alerts", {
+  key: text("key").primaryKey(),
+  firstAt: text("first_at").notNull(),
+  lastAt: text("last_at").notNull(),
+  count: integer("count").notNull().default(1),
+});
+
 export const accountPrefs = sqliteTable("account_prefs", {
   userId: text("user_id")
     .primaryKey()
