@@ -127,6 +127,8 @@ if ($SkipChecks) {
   # full parallel run times out on this PC (2026-11-04: workerd and vitest timeouts only, no failed assertion).
   Step 'checks' {
     $env:APP_BUNDLE = 'full'
+    # And two vitest workers per package instead of one per core: the load that timed out was inside @app/mobile's run.
+    $env:VITEST_MAX_WORKERS = '2'
     Run pnpm @('check', '--concurrency=2')
     Run node @('--test', 'tools/tts-eleven')
   }
