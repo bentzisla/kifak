@@ -409,7 +409,20 @@ function UnitCard({
   const doneReviews = useMemo(() => new Set(doneReviewSteps(steps, new Set(Object.keys(sectionRefreshes)))), [steps, sectionRefreshes]);
   const first = useReviewFirst();
   const standingAfter = first?.kind === 'review' ? first.stepId : undefined;
-  const soon = state === 'soon';
+  // Mark only what does not simply work offline: a kept unit that is being fetched, waits, or is not on the device.
+  const contentStatus = useAppStore((s) => s.contentStatus[unitId]);
+  const kept = useAppStore((s) => s.contentKeep[unitId] !== undefined);
+  // A unit with no lessons is "soon" only when the server has no pack for it either. One the app leaves to a download
+  // (APP_BUNDLE=section1) and has not fetched yet shows its download state instead (Ben, 2026-11-04: finished units
+  // read "בקרוב" on mobile data).
+  const awaitingDownload =
+    state === 'soon' &&
+    contentDownloadsEnabled() &&
+    contentStatus !== undefined &&
+    contentStatus.state !== 'bundled' &&
+    contentStatus.state !== 'downloaded' &&
+    !(contentStatus.state === 'missing' && contentStatus.reason === 'unpublished');
+  const soon = state === 'soon' && !awaitingDownload;
   const [override, setOverride] = useState<boolean | undefined>(undefined);
   const [notesOpen, setNotesOpen] = useState(false);
   // A finished unit with a catch-up lesson opens too, so the lesson is on screen (Ben, 2026-10-24).
@@ -417,14 +430,12 @@ function UnitCard({
   const expanded = !soon && (override ?? (state === 'current' || hasCatchUp));
   const canDo = (unit?.canDoHe ?? []).slice(0, CAN_DO_SHOWN).map(canDoShort);
 
-  // Mark only what does not simply work offline: a kept unit that is being fetched, waits, or is not on the device.
-  const contentStatus = useAppStore((s) => s.contentStatus[unitId]);
-  const kept = useAppStore((s) => s.contentKeep[unitId] !== undefined);
   const showDownloadBadge =
     contentDownloadsEnabled() &&
     !soon &&
     contentStatus !== undefined &&
-    (contentStatus.state === 'downloading' ||
+    (awaitingDownload ||
+      contentStatus.state === 'downloading' ||
       contentStatus.state === 'queued' ||
       (contentStatus.state === 'missing' && contentStatus.reason !== 'unpublished' && (kept || state !== 'locked')));
 
@@ -473,6 +484,14 @@ function UnitCard({
                       <Icon name="clock" size={16} color="textSecondary" />
                       <AppText variant="heSmall" color="textSecondary">
                         {`ממתינה להורדה${getQueuedReasonShort(contentStatus.reason) ? ` · ${getQueuedReasonShort(contentStatus.reason)}` : ''}`}
+                      </AppText>
+                    </>
+                  )}
+                  {contentStatus.state === 'failed' && (
+                    <>
+                      <Icon name="cloudOff" size={16} color="textSecondary" />
+                      <AppText variant="heSmall" color="textSecondary">
+                        ההורדה נכשלה, ננסה שוב
                       </AppText>
                     </>
                   )}

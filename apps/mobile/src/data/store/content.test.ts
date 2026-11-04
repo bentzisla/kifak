@@ -345,6 +345,32 @@ describe('without an apiBaseUrl (downloading disabled) and on web', () => {
   });
 });
 
+describe('on mobile data, units the learner already played still download (Ben, 2026-11-04)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+  it('a unit with a completed step that is not on the device is fetched, and nothing else that is missing', async () => {
+    fake.connection = 'metered';
+    const real = repo().getCompletedSteps.bind(repo());
+    vi.spyOn(repo(), 'getCompletedSteps').mockImplementation(async () => {
+      const out = new Map(await real());
+      out.set(`checkpoint:${OUTSIDE_POLICY}` as never, '2026-10-01T00:00:00.000Z' as never);
+      return out as Awaited<ReturnType<typeof real>>;
+    });
+    await finishedTheBundle();
+    await store().init();
+    await whenContentIdle();
+
+    expect(store().contentKeep[OUTSIDE_POLICY]).toBe('completed');
+    expect(fake.refreshCalls).toHaveLength(1);
+    const asked = fake.refreshCalls[0]!.unitIds!;
+    expect(asked).toContain(OUTSIDE_POLICY);
+    // only what is already on the device besides it: the current and look-ahead units still wait for Wi-Fi
+    // (the network-rule tests below: on mobile data a learner with no played unit off the device downloads nothing)
+    for (const u of asked) expect(u === OUTSIDE_POLICY || ALL_BUNDLED.includes(u), u).toBe(true);
+  });
+});
+
 describe('the network rule', () => {
   beforeEach(async () => {
     await finishedTheBundle();

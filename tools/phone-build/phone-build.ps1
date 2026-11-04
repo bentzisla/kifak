@@ -123,10 +123,11 @@ Step 'install' {
 if ($SkipChecks) {
   Write-Warning 'Checks skipped (-SkipChecks): this commit goes to the phone untested.'
 } else {
-  # The gate runs on the full course: the app's tests assume every unit is bundled.
+  # The gate runs on the full course: the app's tests assume every unit is bundled. Two turbo tasks at a time: the
+  # full parallel run times out on this PC (2026-11-04: workerd and vitest timeouts only, no failed assertion).
   Step 'checks' {
     $env:APP_BUNDLE = 'full'
-    Run pnpm @('check')
+    Run pnpm @('check', '--concurrency=2')
     Run node @('--test', 'tools/tts-eleven')
   }
 }
