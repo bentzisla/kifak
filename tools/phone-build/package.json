@@ -1,0 +1,13 @@
+{
+  "name": "@tools/phone-build",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Android release build for Ben's phone; r8-check guards reflection-loaded classes",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}

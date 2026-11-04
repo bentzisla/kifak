@@ -17,7 +17,13 @@ export type GoogleIdentity = {
 
 export type GoogleVerdict =
   | { ok: true; identity: GoogleIdentity }
-  | { ok: false; status: 401 | 503; code: "invalid_token" | "email_not_verified" | "auth_not_configured" | "auth_unavailable" };
+  | {
+      ok: false;
+      status: 401 | 503;
+      code: "invalid_token" | "email_not_verified" | "auth_not_configured" | "auth_unavailable";
+      /** Which check refused it, for the Worker's log only (never sent to the client): a jose error code and claim, or a name. */
+      why?: string;
+    };
 
 /** Google's two documented spellings of the issuer. */
 const GOOGLE_ISSUERS = ["accounts.google.com", "https://accounts.google.com"];
@@ -58,20 +64,28 @@ export async function verifyGoogleIdToken(
       currentDate: deps.now(),
       requiredClaims: ["sub", "exp", "iss", "aud"],
     });
-    if (typeof payload.sub !== "string" || !payload.sub || payload.sub.length > 255) return invalid();
+    if (typeof payload.sub !== "string" || !payload.sub || payload.sub.length > 255) return invalid("sub");
     // Strictly boolean true: an unverified address must never create or sign in to an account.
     if (payload["email_verified"] !== true) return { ok: false, status: 401, code: "email_not_verified" };
     const email = payload["email"];
-    if (typeof email !== "string" || !email || email.length > 320) return invalid();
+    if (typeof email !== "string" || !email || email.length > 320) return invalid("email");
     // `azp` (the client the token was issued to) is optional in Google's tokens; when present it must be one of ours.
     const azp = payload["azp"];
-    if (azp !== undefined && (typeof azp !== "string" || !clientIds.includes(azp))) return invalid();
+    // The azp is an OAuth client id (public, never a secret): naming it in the log says which client to add.
+    if (azp !== undefined && (typeof azp !== "string" || !clientIds.includes(azp))) return invalid(`azp ${String(azp).slice(0, 120)}`);
     return { ok: true, identity: { expiresAtSec: payload.exp!, sub: payload.sub, email, givenName: payload["given_name"], name: payload["name"], picture: payload["picture"] } };
   } catch (err) {
     // A token problem is the client's (401). Google's key endpoint being unreachable or answering badly is ours (503).
     const tokenProblem = err instanceof errors.JOSEError && !KEY_FETCH_PROBLEMS.has(err.code);
-    return tokenProblem ? invalid() : { ok: false, status: 503, code: "auth_unavailable" };
+    if (!tokenProblem) return { ok: false, status: 503, code: "auth_unavailable" };
+    let claim = "";
+    if (err instanceof errors.JWTClaimValidationFailed || err instanceof errors.JWTExpired) {
+      claim = ` ${err.claim} ${err.reason}`;
+      // aud and iss are public values (OAuth client ids, Google's issuer): naming them says which id to configure.
+      if (err.claim === "aud" || err.claim === "iss") claim += ` ${JSON.stringify(err.payload[err.claim] ?? null).slice(0, 300)}`;
+    }
+    return invalid(`${(err as errors.JOSEError).code}${claim}`);
   }
 }
 
-const invalid = (): GoogleVerdict => ({ ok: false, status: 401, code: "invalid_token" });
+const invalid = (why: string): GoogleVerdict => ({ ok: false, status: 401, code: "invalid_token", why });

@@ -58,6 +58,11 @@ export interface AnswerContext extends TestedItemsOptions {
    * 3–4 letters that makes one of these is wrong, not a typo. Absent: the lexicon's words (cached per lexicon).
    */
   knownWords?: ReadonlySet<string>;
+  /**
+   * A reading-drill unit (`Unit.readingDrill`, ADR 0025 §6): the point is the letter, so a typed answer that would be
+   * "almost" (a slip of one letter) is wrong. Choice and speaking verdicts are unchanged (they are never "almost").
+   */
+  strictLetters?: boolean;
 }
 
 const lexiconWords = new WeakMap<object, ReadonlySet<string>>();
@@ -838,6 +843,20 @@ function checkStoryLine(line: StoryLine, a: SimpleAnswer): CheckResult {
 
 /** Grade one answer. Throws for intro_card / grammar_tip (not graded) or a mismatched answer kind. */
 export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerContext): CheckResult {
+  const result = checkAnswerLoose(exercise, answer, ctx);
+  return ctx.strictLetters ? strictLetters(result) : result;
+}
+
+/** `ctx.strictLetters`: every "almost" verdict (the result's and its lines') becomes wrong; the diffs stay for the sheet. */
+function strictLetters(result: CheckResult): CheckResult {
+  const lines = result.lines?.map(strictLetters);
+  // A dialogue is "almost" exactly when a line is "almost" and none is wrong, so it becomes wrong with that line.
+  const verdict: Verdict = result.verdict === 'almost' ? 'wrong' : result.verdict;
+  if (verdict === result.verdict && lines === undefined) return result;
+  return { ...result, verdict, ...(lines ? { lines } : {}) };
+}
+
+function checkAnswerLoose(exercise: Exercise, answer: Answer, ctx: AnswerContext): CheckResult {
   const g = ctx.addressGender;
   switch (exercise.kind) {
     case 'intro_card':

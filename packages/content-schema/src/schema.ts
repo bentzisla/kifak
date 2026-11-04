@@ -123,6 +123,12 @@ export const Unit = z.strictObject({
   checkpoint: SpeakingChallenge.optional(),
   // ADR 0015 §1a: each character (and a story's narrator) speaks with its own voice; clip keys `char:<id>|…` (schema 5).
   characterVoices: z.boolean().optional(),
+  // ADR 0025 §6: a reading unit (r01–r06). The player hides the transliteration and the gloss of an exercise's Arabic
+  // prompt until it is answered, and a transliteration answer with a wrong letter is wrong, not "almost" (schema 7).
+  readingDrill: z.boolean().optional(),
+  // ADR 0025 §4, §8: the letters this reading unit teaches. A reading lesson may only use letters its unit or an
+  // earlier reading unit declares (validator); the reading test sends a learner to the unit that teaches a weak letter.
+  newLetters: z.array(z.string()).optional(),
 });
 export type Unit = z.infer<typeof Unit>;
 

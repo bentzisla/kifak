@@ -48,6 +48,10 @@ export const copy = {
   signInSuccess: '{מחובר|מחוברת}. ההתקדמות נשמרת בחשבון.',
   signInMerged: 'מצאנו התקדמות בחשבון ואיחדנו אותה עם המכשיר הזה.', // account.signIn.merged
   emailLabel: 'אימייל',
+  syncHint: {
+    text: 'לא מסונכרן', // account.syncHint.text (the chip beside the streak on Learn)
+    label: 'לא מסונכרן: ההתקדמות נשמרת רק במכשיר הזה. פתיחת החשבון להתחברות מחדש', // account.syncHint.label
+  },
   sync: {
     title: 'סנכרון', // account.sync.title
     last: (ago: string) => `סונכרן ${ago}`, // account.sync.last

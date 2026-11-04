@@ -6,7 +6,9 @@ one the current android/ folder was generated from; otherwise Gradle rebuilds in
 Usage (PowerShell, from anywhere):
   powershell -File tools\phone-build\phone-build.ps1 [-Ref origin/main] [-Worktree C:\dev\ArabicLearning-build]
                  [-ForcePrebuild] [-NoInstall] [-KeepDaemon] [-SkipChecks] [-NoPublish] [-Arch arm64-v8a]
+                 [-Bundle section1|full]
 
+After Gradle, r8-check.mjs stops the build when R8 removed a class the app loads by name (Google sign-in).
 Before Gradle it runs the release gate on the commit it builds (CI is blocked, so nothing else does, audit OPS-01/AUD-07):
 `pnpm check` (validate-content, build-content, typecheck, every package's tests) and `node --test tools/tts-eleven` (the
 audio gate: no clip outside the ElevenLabs applied lists and the frozen Azure legacy list, ADR 0015 5b). A failure stops
@@ -17,6 +19,14 @@ phone already has a higher versionCode; the app is never uninstalled (that wipes
 A build of origin/main is then published to the app's update channel (backend/api/src/routes/appRelease.ts): the APK and
 android/latest.json go to the R2 bucket kifak-releases with wrangler, and every installed app offers the new version.
 -NoPublish skips that. A version lower than the one already published is never published.
+
+What the APK bundles (-Bundle, the APP_BUNDLE scope of tools/build-packs/src/app-bundle.ts; audit D9, PERF-01):
+  section1  (default for origin/main) Sections 0-1 (U00-U08) with their audio; every later unit and its audio arrive as
+            per-unit packs from the Worker (ADR 0007 4), which every push to main deploys. About 45 MB less audio.
+  full      (default for any other ref) every unit and every clip. A branch build has no matching packs on the
+            Worker (packs built for an older app are ignored, ADR 0007 4), so it would lose U09 and later.
+The gate always runs on the full course (the app's tests assume it); the scope is applied by rebuilding the content
+right before Gradle.
 Build alone: tests, agents or another Gradle build running at the same time make it several times slower.
 #>
 param(
@@ -28,7 +38,8 @@ param(
   [switch]$NoInstall,
   [switch]$KeepDaemon,
   [switch]$SkipChecks,
-  [switch]$NoPublish
+  [switch]$NoPublish,
+  [ValidateSet('', 'section1', 'full')][string]$Bundle = ''
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
 # Renamed 2026-10-25 (was com.bentzisla.arabicduolingo, which stays installed as a separate app). Release builds are signed
@@ -50,6 +61,7 @@ function Run([string]$exe, [string[]]$argv) {
 }
 
 $env:JAVA_HOME = $JavaHome
+if (-not $Bundle) { $Bundle = if ($Ref -eq 'origin/main') { 'section1' } else { 'full' } }
 # The global pnpm cannot switch to the repo's pinned version here. pnpm-workspace.yaml sets managePackageManagerVersions: false
 # (which also reaches nested pnpm calls); the variable covers building an older ref that predates that setting.
 $env:npm_config_manage_package_manager_versions = 'false'
@@ -93,16 +105,20 @@ Step 'install' {
 
 if ($SkipChecks) {
   Write-Warning 'Checks skipped (-SkipChecks): this commit goes to the phone untested.'
-  Step 'content' {
-    Push-Location (Join-Path $Worktree 'tools\build-packs')
-    try { Run npx @('tsx', 'src/index.ts', '../../content', '../../generated/content') } finally { Pop-Location }
-  }
 } else {
-  # `pnpm check` includes build-content, so it also writes generated/content for the APK (the content step above).
+  # The gate runs on the full course: the app's tests assume every unit is bundled.
   Step 'checks' {
+    $env:APP_BUNDLE = 'full'
     Run pnpm @('check')
     Run node @('--test', 'tools/tts-eleven')
   }
+}
+# What the APK bundles: generated/content/app-course.json and app-tts-assets.ts for the -Bundle scope.
+Step 'content' {
+  $env:APP_BUNDLE = $Bundle
+  Push-Location (Join-Path $Worktree 'tools\build-packs')
+  try { Run npx @('tsx', 'src/index.ts', '../../content', '../../generated/content') } finally { Pop-Location; Remove-Item Env:APP_BUNDLE }
+  Write-Host "APP_BUNDLE=$Bundle"
 }
 
 $fingerprint = (node (Join-Path $Worktree 'tools\phone-build\fingerprint.mjs') $app)
@@ -141,6 +157,12 @@ Step 'gradle' {
   } finally { Pop-Location }
 }
 $apk = Join-Path $android 'app\build\outputs\apk\release\app-release.apk'
+
+# R8 cannot see classes loaded by name (Google sign-in's Credential Manager provider): no test runs the release APK, so
+# this is the one place that notices R8 removed one, before the APK reaches the phone or the update channel.
+Step 'r8-check' {
+  Run node @((Join-Path $Worktree 'tools\phone-build\r8-check.mjs'), (Join-Path $android 'app\build\outputs\mapping\release\mapping.txt'))
+}
 
 if (-not $NoInstall) {
   Step 'adb' {

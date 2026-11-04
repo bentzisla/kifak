@@ -10,8 +10,8 @@ change it. The ADR itself is the authority; read it before changing what it cove
 | ADR | Accepted | In force | Amends | Amended by |
 |---|---|---|---|---|
 | [0001](0001-no-business-features.md) | 2026-10-01 | No payments, ads or in-app purchases (§1), no usage limits or hearts (§3), no product analytics (§7). Its accounts, local-only, friends and backend sections are replaced by 0007. | | 0007, 0011, 0018 |
-| [0002](0002-v1-reliability-first.md) | 2026-10-01 | v1 is reliability-first: content and audio bundled and offline, lessons run as authored, minimal gamification (XP, streak, daily goal). What it still lists as cut needs a new ADR. | | 0003, 0008, 0016 |
-| [0003](0003-typing-speech-guided-path.md) | 2026-10-01 | Typing exercises accept Arabic or Hebrew transliteration with typo tolerance; speaking is optional, always with "I said it right" and record-and-compare; a fixed linear guided path with one Continue (its order is in docs/02 §3). | 0002 | 0004, 0017, 0023 |
+| [0002](0002-v1-reliability-first.md) | 2026-10-01 | v1 is reliability-first: content and audio bundled and offline, lessons run as authored, minimal gamification (XP, streak, daily goal). What it still lists as cut needs a new ADR. | | 0003, 0008, 0016, 0025 |
+| [0003](0003-typing-speech-guided-path.md) | 2026-10-01 | Typing exercises accept Arabic or Hebrew transliteration with typo tolerance; speaking is optional, always with "I said it right" and record-and-compare; a fixed linear guided path with one Continue (its order is in docs/02 §3). | 0002 | 0004, 0017, 0023, 0025 |
 | [0004](0004-on-device-speech-recognition.md) | 2026-10-01 | Speech is checked by the device's own recognizer (`expo-speech-recognition`); no backend, no `stt-proxy`. | 0003 | |
 | [0005](0005-learner-feedback-explanations-levels.md) | 2026-10-01 | `tip_card`, `explainHe` on every exercise, gendered Hebrew, the level map, the changelog / What's new. | | 0020 |
 | [0006](0006-full-syllabus-to-c2.md) | 2026-10-02 | The full syllabus to C2 in docs/07 (authority for U33+), the Hebrew bridge, and the tiered content pipeline (`delegation/`). | | |
@@ -33,3 +33,5 @@ change it. The ADR itself is the authority; read it before changing what it cove
 | [0022](0022-level-vocabulary-standard.md) | 2026-10-24 | `content/reference/level-vocab.yaml` lists each level's words, taught or planned; the validator checks them. | | |
 | [0023](0023-catch-up-lessons.md) | 2026-10-24 | Missing words go into new lessons of the released unit they belong to; a learner past them gets a Learn catch-up card, and the level estimate waits for them. | 0003, 0007 | |
 | [0024](0024-work-without-a-native-reviewer.md) | 2026-10-28 | While no native reviewer is available: content merges as `draft`, no taught form is replaced on a model's opinion, fixes reuse taught Arabic, every native question goes to `docs/native-review-backlog.md`. | | |
+| [0025](0025-reading-course.md) | 2026-11-03 | A six-unit reading track (`r01`–`r06`, Section 0) built on the Hebrew script: on the path before U01 for a non-reader, skippable by a reading test or hidden; a letters panel in Practice; reading drills hide the transliteration until answered (`readingDrill`, `newLetters`, schema 7); the learner is told about dialect variation. | 0002, 0003 | |
+
