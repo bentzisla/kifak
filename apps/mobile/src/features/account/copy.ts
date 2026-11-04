@@ -122,6 +122,7 @@ export const copy = {
     serverTitle: 'משהו השתבש אצלנו',
     serverBody: 'ההתקדמות שלך שמורה במכשיר. {נסה|נסי} שוב בעוד כמה דקות.',
     googleBody: 'ההתחברות עם Google לא הושלמה. {נסה|נסי} שוב.',
+    misconfigured: 'ההתחברות עם Google לא עובדת כרגע בגלל תקלה אצלנו, לא אצלך. דיווח עליה כבר נשלח אלינו. ההתקדמות שלך שמורה במכשיר.', // account.error.misconfigured
     unverified: 'כתובת האימייל בחשבון Google הזה לא מאומתת. {אמת|אמתי} אותה ב-Google {ונסה|ונסי} שוב.', // account.error.unverified
     gisLoad: 'לא הצלחנו לטעון את כפתור ההתחברות של Google. {בדוק|בדקי} את החיבור {ונסה|ונסי} שוב.',
     cancelledA11y: 'ההתחברות בוטלה',

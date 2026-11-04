@@ -39,6 +39,8 @@ What it does, in order (the script's header has the details):
    `https://arabic-api.arabic-v1.workers.dev/download` always downloads the newest APK (the link for a new learner).
    A branch build, `-NoPublish`, or a version lower than the one already published is not published. The APK holds only
    `-Arch` (arm64-v8a: almost every phone since 2017); a 32-bit-only phone cannot install it.
+8. Ends with a reminder to sign out and sign in again with Google on the phone: no test covers that chain, and a refresh
+   token keeps an old session alive, so a broken sign-in once went unseen for 10 days.
 
 ## The PC it runs on
 

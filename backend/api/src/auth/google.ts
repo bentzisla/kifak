@@ -20,7 +20,7 @@ export type GoogleVerdict =
   | {
       ok: false;
       status: 401 | 503;
-      code: "invalid_token" | "email_not_verified" | "auth_not_configured" | "auth_unavailable";
+      code: "invalid_token" | "unknown_client" | "email_not_verified" | "auth_not_configured" | "auth_unavailable";
       /** Which check refused it, for the Worker's log only (never sent to the client): a jose error code and claim, or a name. */
       why?: string;
     };
@@ -72,7 +72,11 @@ export async function verifyGoogleIdToken(
     // `azp` (the client the token was issued to) is optional in Google's tokens; when present it must be one of ours.
     const azp = payload["azp"];
     // The azp is an OAuth client id (public, never a secret): naming it in the log says which client to add.
-    if (azp !== undefined && (typeof azp !== "string" || !clientIds.includes(azp))) return invalid(`azp ${String(azp).slice(0, 120)}`);
+    // A genuine Google token (signature, issuer, expiry checked) for OUR audience, issued to an app client we do not list,
+    // is our configuration problem, not the learner's: `unknown_client`, so the app can say so and report it (2026-11-04:
+    // every Android sign-in was refused for 10 days because one Android client was missing from GOOGLE_CLIENT_IDS).
+    if (azp !== undefined && typeof azp !== "string") return invalid("azp not a string");
+    if (azp !== undefined && !clientIds.includes(azp)) return unknownClient(`azp ${azp.slice(0, 120)}`);
     return { ok: true, identity: { expiresAtSec: payload.exp!, sub: payload.sub, email, givenName: payload["given_name"], name: payload["name"], picture: payload["picture"] } };
   } catch (err) {
     // A token problem is the client's (401). Google's key endpoint being unreachable or answering badly is ours (503).
@@ -89,3 +93,4 @@ export async function verifyGoogleIdToken(
 }
 
 const invalid = (why: string): GoogleVerdict => ({ ok: false, status: 401, code: "invalid_token", why });
+const unknownClient = (why: string): GoogleVerdict => ({ ok: false, status: 401, code: "unknown_client", why });

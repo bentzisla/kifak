@@ -126,6 +126,7 @@ describe('signInWithIdToken', () => {
     ['offline', 'network-error', 'network'],
     ['Google token refused', { status: 401, json: apiError('invalid_token') }, 'google'],
     ['the Google email is not verified', { status: 401, json: apiError('email_not_verified') }, 'unverified'],
+    ['the Google client is not configured on the server', { status: 401, json: apiError('unknown_client') }, 'misconfigured'],
     ['not configured', { status: 503, json: apiError('auth_not_configured') }, 'server'],
     ['Google keys down', { status: 503, json: apiError('auth_unavailable') }, 'server'],
     ['rate limited', { status: 429, json: apiError('rate_limited') }, 'server'],
