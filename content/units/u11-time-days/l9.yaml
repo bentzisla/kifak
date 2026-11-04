@@ -1,0 +1,116 @@
+# ADR 0023 catch-up lesson: duals and plurals of time words, and نصّ الليل / المغرب, from the teacher's notes (Ben,
+# 2026-11-03, docs/curriculum/audit/native-teacher-2026-11-03.md G7, G10). Uses only u01-u11 items.
+# TODO(native): ثلاث أسابيع (number + plural, as the teacher writes it) and أشهر (אַשְהֻר) for "months".
+id: u11.l9
+type: intro
+titleHe: "שבועיים, חודשיים ושנתיים"
+newItems:
+- w.usbu3een
+- w.shahreen
+- w.sinteen
+- w.asabee3
+- w.ashhur
+- w.nuss_elleil
+- w.elmaghrib
+reviewItems:
+- w.usbu3
+- w.shahr
+- w.yomeen
+- w.sa3teen
+- w.abl
+- w.ba3d
+- w.bukra
+- w.emta
+- w.maw3ed
+- w.talaate
+- w.elmasa
+exercises:
+- kind: intro_card
+  item: w.usbu3een
+- kind: intro_card
+  item: w.shahreen
+- kind: intro_card
+  item: w.sinteen
+- kind: tip_card
+  titleHe: "שניים: {ar:ـين}, כמו ב-{ar:يومين}"
+  bodyHe: |-
+    כמו {ar:يومين} ו-{ar:ساعتين}: {ar:أسبوع} ← {ar:أسبوعين}, {ar:شهر} ← {ar:شهرين}, ושנה ← {ar:سنتين} (ה-{ar:ة} נהיית ת).
+    משלוש עד עשר באים רבים: {ar:أسابيع} (שבועות), {ar:أشهر} (חודשים).
+- kind: tile_build
+  promptHe: לפני שבועיים
+  answer:
+    ar: قبل أسبوعين
+    heTranslit: אַבְּל אֻסְבּוּעֵין
+  distractors:
+  - بعد
+  - يومين
+  - شهر
+- kind: listen_select
+  prompt: w.shahreen
+  options:
+  - חודשיים
+  - שבועיים
+  - שנתיים
+  - יומיים
+  answer: 0
+- kind: intro_card
+  item: w.asabee3
+- kind: intro_card
+  item: w.ashhur
+- kind: listen_select
+  prompt: w.ashhur
+  options:
+  - חודשים
+  - שבועות
+  - חודשיים
+  - שנים
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: אחרי חודשיים
+  target:
+    ar: بعد شهرين
+    heTranslit: בַּעְד שַהְרֵין
+- kind: tile_build
+  promptHe: לפני שלושה שבועות
+  answer:
+    ar: قبل ثلاث أسابيع
+    heTranslit: אַבְּל תְלַאת אַסַאבִּיע
+  distractors:
+  - أسبوعين
+  - بعد
+  - شهر
+- kind: intro_card
+  item: w.nuss_elleil
+- kind: intro_card
+  item: w.elmaghrib
+- kind: listen_select
+  prompt: w.elmaghrib
+  options:
+  - בערב (בשקיעה)
+  - בבוקר
+  - בחצות
+  - אחר הצהריים
+  answer: 0
+- kind: type_ar
+  promptHe: איך אומרים {b:שנתיים}?
+  answers:
+  - سنتين
+  answersTranslit:
+  - סִנְתֵין
+  - סנתין
+- kind: say_he_to_ar
+  promptHe: מחר בחצות
+  target:
+    ar: بكرا نصّ الليل
+    heTranslit: בֻּכְּרַא נֻצּ אִלֵּיל
+- kind: speak_respond
+  questionAudio:
+    ar: إيمتى الموعد؟
+    heTranslit: אֵימְתַא אִלְמַוְעֵד?
+    speaker: f
+  expected:
+  - ar: بعد أسبوعين
+    heTranslit: בַּעְד אֻסְבּוּעֵין
+  - ar: الموعد بعد أسبوعين
+    heTranslit: אִלְמַוְעֵד בַּעְד אֻסְבּוּעֵין
+  promptHe: "שואלים אותך מתי התור. {ענה|עני}: בעוד שבועיים."

@@ -6,6 +6,15 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.0',
+    date: '2026-11-04',
+    items: [
+      'שני שיעורי השלמה: "שלנו, שלכם ושלהם" ביחידה 14, ו"שבועיים, חודשיים ושנתיים" ביחידה 11',
+      'התשובות מקבלות גם צורות נפוצות אחרות: {ar:راح} לעתיד, שלילה עם {ar:ش} ({ar:ما بحكيش}, {ar:فش}), {ar:هداك} ל"שעבר" ו-{ar:كيف حالك}',
+      'הסברים חדשים: {ar:ة} שנהיית {ar:ت} לפני סיומת, {ar:ظ} שנאמרת כמו {ar:ض}, ואיך אומרים {ar:ق} באזורים שונים',
+    ],
+  },
+  {
     version: '1.9.99',
     date: '2026-11-03',
     items: ['האפליקציה קטנה יותר: יחידות 9 ואילך והשמע שלהן יורדים מהשרת כשמגיעים אליהן, ונשמרים במכשיר לשימוש בלי אינטרנט'],

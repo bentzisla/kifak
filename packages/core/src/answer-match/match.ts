@@ -1,5 +1,11 @@
 import { arabicUnits, normalizeArabic, normalizeArabicCarrier } from './arabic';
-import { basOrderVariants, expandBasAnswers } from './bas-order';
+import { basOrderVariants, expandBasAnswers as expandBasOnly, type AnswerScript } from './bas-order';
+import { withDialectVariants } from './dialect-variants';
+
+/** The bas-order forms of a candidate and the spoken variants the course also accepts for each (`dialectVariants`). */
+function expandBasAnswers(text: string, mode: AnswerScript): string[] {
+  return withDialectVariants(expandBasOnly(text, mode), mode);
+}
 import { normalizeTranslit, stripHebrewForTiles, translitUnits } from './translit';
 import { compactUnits, diffUnits, levenshtein, typoDistance, type DiffSegment } from './distance';
 import { addressNumberSwap, type AddressNumber } from './address-number';
@@ -55,6 +61,7 @@ const NEGATIONS: Record<InputMode, ReadonlySet<string>> = {
   ar: new Set(['ما', 'مش', 'لا', 'مو']),
   translit: new Set(['מא', 'מש', 'לא', 'מו', 'מיש']),
 };
+const NEGATION_SUFFIX: Record<InputMode, string> = { ar: 'ش', translit: 'ש' };
 /** Letters of the verb person prefixes (ب بت بي بن، أ ت ي ن) and of the person, gender and pronoun suffixes. */
 const PREFIX_LETTERS: Record<InputMode, ReadonlySet<string>> = {
   ar: new Set(Array.from('بتينا')),
@@ -100,6 +107,8 @@ const soundKey: Record<InputMode, (w: string) => string> = {
 function wordTypo(t: string, c: string, mode: InputMode, known?: ReadonlySet<string>): boolean {
   if (soundKey[mode](t) === soundKey[mode](c)) return true;
   if (NEGATIONS[mode].has(t) || NEGATIONS[mode].has(c)) return false;
+  // The ش of the negation (ما بحكيش، بحكيش; `dialectVariants`) is never a typo either: بحب for بحبش drops it.
+  if (t.endsWith(NEGATION_SUFFIX[mode]) !== c.endsWith(NEGATION_SUFFIX[mode])) return false;
   if (typoDistance(t, c) > allowedWordEdits(c, t, known)) return false;
   return !affixChange(t, c, mode);
 }
@@ -444,7 +453,7 @@ const better = (a: Fit, b: Fit) => a.score > b.score || (a.score === b.score && 
 export function scoreSpeech(transcript: string, expected: string[], opts: MatchOptions = {}): SpeechResult {
   let best: SpeechResult = { score: 0, verdict: 'wrong', missedTokens: [] };
   let bestFit: Fit | undefined;
-  const candidates = expected.flatMap((c) => basOrderVariants(c, 'ar'));
+  const candidates = withDialectVariants(expected.flatMap((c) => basOrderVariants(c, 'ar')), 'ar', { speech: true });
   for (const candidate of candidates) {
     const fit = fitOf(transcript, candidate);
     if (!fit) continue;
