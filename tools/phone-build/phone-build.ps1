@@ -164,6 +164,12 @@ $gradle = $gradle -replace 'versionCode \d+', "versionCode $versionCode" -replac
 Write-Host "version $version, versionCode $versionCode"
 
 Step 'gradle' {
+  # The JS bundle task only watches apps/mobile, not generated/content (content edits, the -Bundle scope): without this,
+  # Gradle calls it UP-TO-DATE and packages the previous build's JS and mp3s (2026-11-04: a section1 build kept the full
+  # course's 3498 clips). Deleting its outputs makes it run on every build.
+  foreach ($d in @('generated\assets\createBundleReleaseJsAndAssets', 'generated\res\createBundleReleaseJsAndAssets')) {
+    Remove-Item -Recurse -Force (Join-Path $android "app\build\$d") -ErrorAction SilentlyContinue
+  }
   Push-Location $android
   try {
     Run '.\gradlew.bat' @('assembleRelease', "-PreactNativeArchitectures=$Arch")
