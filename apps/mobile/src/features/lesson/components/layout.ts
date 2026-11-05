@@ -35,3 +35,5 @@ export function bottomCorner(side: 'right' | 'left'): 'borderBottomRightRadius' 
 export const endEdge: 'left' | 'end' = Platform.OS !== 'web' && I18nManager.isRTL ? 'end' : 'left';
 /** The padding key on the END (left) side of the Hebrew layout, by the same rule as `endEdge`. */
 export const endPadding: 'paddingLeft' | 'paddingEnd' = endEdge === 'left' ? 'paddingLeft' : 'paddingEnd';
+/** The opposite of `endEdge`: the right side in Hebrew, where a row starts. */
+export const startEdge: 'right' | 'start' = endEdge === 'left' ? 'right' : 'start';

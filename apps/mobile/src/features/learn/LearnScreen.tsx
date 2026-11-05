@@ -7,7 +7,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
 import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, elevation, fonts, surfaceShadow, mk, useNow, useTheme } from '@/ui';
-import { endEdge, endPadding, textAlignStart } from '@/features/lesson/components/layout';
+import { endEdge, endPadding, startEdge, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
@@ -63,12 +63,12 @@ function SectionBanner({
       accessibilityLabel={`${name}, ${count}, ${Math.round(fraction * 100)}%`}
       style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3, flexWrap: 'wrap' }}
     >
-      <View style={{ height: 36, borderRadius: 18, paddingHorizontal: 14, justifyContent: 'center', backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken }}>
-        <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold' }}>
+      <View style={{ borderRadius: 999, paddingHorizontal: mk(10), paddingVertical: mk(3), backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken }}>
+        <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11), lineHeight: mk(16) }}>
           {name}
         </AppText>
       </View>
-      <AppText variant="heCaption" color="textTertiary">
+      <AppText variant="heCaption" color="textTertiary" style={{ fontSize: mk(11), lineHeight: mk(16) }}>
         {count}
       </AppText>
     </View>
@@ -174,23 +174,26 @@ function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: Ste
   return (
     <View
       style={{
-        width: 32,
-        height: 32,
-        borderRadius: 16,
+        width: mk(30),
+        height: mk(30),
+        borderRadius: mk(15),
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: done || current ? c.primaryFill : c.bg,
         borderWidth: done || current ? 0 : 2,
         borderColor: c.border,
         // The current step wears a soft halo of the unit's colour (docs/plans/2026-11-redesign.md, screen 2).
-        ...(current ? { outlineWidth: 5, outlineColor: c.primarySoft, outlineStyle: 'solid' as const } : {}),
+        ...(current ? { outlineWidth: mk(5), outlineColor: c.primarySoft, outlineStyle: 'solid' as const } : {}),
       }}
     >
-      {done || current || status === 'new' || kind === 'checkpoint' ? (
+      {current ? (
+        // The mockup's `.dot.cur::after`: a solid white triangle.
+        <View style={{ width: 0, height: 0, marginLeft: mk(2), borderTopWidth: mk(5), borderBottomWidth: mk(5), borderLeftWidth: mk(8), borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: c.onPrimaryFill }} />
+      ) : done || status === 'new' || kind === 'checkpoint' ? (
         <Icon
-          name={done ? 'check' : current ? 'play' : status === 'new' ? 'sparkles' : 'flag'}
-          size={done ? 16 : 14}
-          color={done || current ? 'onPrimaryFill' : 'textTertiary'}
+          name={done ? 'check' : status === 'new' ? 'sparkles' : 'flag'}
+          size={done ? mk(13) : mk(12)}
+          color={done ? 'onPrimaryFill' : 'textTertiary'}
           strokeWidth={done ? 3 : 2.25}
         />
       ) : null}
@@ -221,7 +224,7 @@ function PathRow({
   /** Set on the row of the first catch-up lesson (ADR 0023), the target of the "לשיעור ההשלמה" button. */
   catchUpRef?: RefObject<View | null>;
 }) {
-  const { theme } = useTheme();
+  const { colorScheme, theme } = useTheme();
   const c = theme.colors;
   const status = useAppStore((s) => stepStatus(s.path, index));
   const best = useAppStore((s) => (step.kind === 'lesson' ? s.lessonProgress[step.lessonId]?.bestAccuracy : undefined));
@@ -245,9 +248,7 @@ function PathRow({
     .join(' · ');
   const stateLabel =
     status === 'done'
-      ? best !== undefined
-        ? `הושלם · דיוק ${Math.round(best * 100)}%`
-        : 'הושלם'
+      ? ''
       : status === 'new'
         ? 'שיעור השלמה · חדש'
         : status === 'current'
@@ -272,30 +273,33 @@ function PathRow({
       accessibilityRole="button"
       accessibilityHint={tappable ? undefined : LOCKED_HINT}
       style={{
+        // The mockup's `.ls`: dot, name over its Arabic, and a trailing chip.
         flexDirection: 'row',
         alignItems: 'center',
-        gap: theme.space.s3,
-        minHeight: 56,
-        paddingHorizontal: theme.space.s2,
-        paddingVertical: theme.space.s2,
-        borderRadius: 20,
-        backgroundColor: status === 'current' ? c.bgSunken : 'transparent',
+        gap: mk(10),
+        paddingHorizontal: mk(4),
+        paddingVertical: mk(7),
+        borderRadius: mk(18),
+        backgroundColor: status === 'current' ? (colorScheme === 'dark' ? c.surface : c.bgSunken) : 'transparent',
       }}
     >
       <StepNode kind={isLesson ? 'lesson' : 'checkpoint'} status={status} />
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={status === 'locked' ? 'textTertiary' : 'text'}>{title}</AppText>
+        <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13.5), lineHeight: mk(19), color: status === 'locked' ? c.textTertiary : c.text, textAlign: textAlignStart, writingDirection: 'rtl' }}>{title}</Text>
         {arabic ? (
-          <Text numberOfLines={1} accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: 16, lineHeight: 28, color: c.textSecondary, writingDirection: 'rtl', textAlign: textAlignStart }}>
+          <Text numberOfLines={1} accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(13), lineHeight: mk(22), color: c.textSecondary, writingDirection: 'rtl', textAlign: textAlignStart }}>
             {arabic}
           </Text>
         ) : null}
-        {stateLabel ? <AppText variant="heCaption" color="textSecondary">{stateLabel}</AppText> : null}
+        {stateLabel ? <Text style={{ fontFamily: fonts.fontUi[600], fontSize: mk(11), lineHeight: mk(16), color: c.textSecondary, textAlign: textAlignStart, writingDirection: 'rtl' }}>{stateLabel}</Text> : null}
       </View>
       {status === 'current' && isLesson && !reviewFirst ? (
-        <View style={{ backgroundColor: c.primaryFill, borderRadius: 14, paddingHorizontal: theme.space.s3, paddingVertical: 4 }}>
-          <AppText variant="heCaption" color="onPrimaryFill" style={{ fontFamily: 'Heebo_800ExtraBold' }}>{`${LESSON_MINUTES} דק׳`}</AppText>
+        <View style={{ backgroundColor: c.primaryFill, borderRadius: mk(12), paddingHorizontal: mk(10), paddingVertical: mk(4) }}>
+          <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(15), color: c.onPrimaryFill }}>{`${LESSON_MINUTES} דק׳`}</Text>
         </View>
+      ) : status === 'done' && best !== undefined ? (
+        // The best accuracy, kept small at the end of a finished lesson.
+        <Text accessibilityLabel={`הושלם, דיוק ${Math.round(best * 100)}%`} style={{ fontFamily: fonts.fontUi[700], fontSize: mk(11), color: c.textTertiary }}>{`${Math.round(best * 100)}%`}</Text>
       ) : null}
     </Pressable>
   );
@@ -379,6 +383,12 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
  * faded); the open unit is a tall cover with its host character behind a fade of its colour, so a title never sits on
  * the art (Ben, 2026-11-05).
  */
+/** The mockup's `.cov small` and `.cov b`. */
+const coverText = StyleSheet.create({
+  small: { fontFamily: 'Heebo_700Bold', fontSize: mk(11), lineHeight: mk(16), opacity: 0.9, textAlign: 'auto', writingDirection: 'rtl' },
+  b: { fontFamily: 'Heebo_700Bold', fontSize: mk(13), lineHeight: mk(18), textAlign: 'auto', writingDirection: 'rtl' },
+});
+
 function UnitCover({ unitId, label, title, state, big }: { unitId: string; label: string; title: string; state: UnitState; big: boolean }) {
   const { theme } = useTheme();
   const c = theme.colors;
@@ -393,37 +403,37 @@ function UnitCover({ unitId, label, title, state, big }: { unitId: string; label
     return (
       <View
         testID={`unit-cover-${unitId}`}
-        style={{ minHeight: 64, borderRadius: 22, backgroundColor: c.primaryFill, opacity: fade, flexDirection: 'row', alignItems: 'center', paddingHorizontal: theme.space.s5, gap: theme.space.s3 }}
+        style={{ minHeight: mk(52), borderRadius: mk(20), backgroundColor: c.primaryFill, opacity: fade, flexDirection: 'row', alignItems: 'center', paddingHorizontal: mk(14), gap: mk(10) }}
       >
-        <View style={{ flex: 1, paddingVertical: theme.space.s2 }}>
-          <AppText variant="heCaption" color="onPrimaryFillMuted">{label}</AppText>
-          <AppText variant="heBodyStrong" color="onPrimaryFill" numberOfLines={2}>{title}</AppText>
+        <View style={{ flex: 1, paddingVertical: mk(6) }}>
+          <Text style={[coverText.small, { color: c.onPrimaryFill }]}>{label}</Text>
+          <Text style={[coverText.b, { color: c.onPrimaryFill }]} numberOfLines={2}>{title}</Text>
         </View>
-        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: 24, lineHeight: 42, maxWidth: '45%' }]}>{keyWord}</Text> : null}
+        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: mk(22), lineHeight: mk(36), maxWidth: '45%' }]}>{keyWord}</Text> : null}
       </View>
     );
   }
   return (
-    <View testID={`unit-cover-${unitId}`} style={{ height: 168, borderRadius: 28, backgroundColor: c.primaryFill, overflow: 'hidden', opacity: fade }}>
+    <View testID={`unit-cover-${unitId}`} style={{ height: mk(128), borderRadius: mk(24), backgroundColor: c.primaryFill, overflow: 'hidden', opacity: fade }}>
       {art ? (
         <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Image source={art.full} contentFit="contain" contentPosition="bottom" style={{ position: 'absolute', bottom: -36, [endEdge]: -10, width: 170, height: 200 }} />
+          <Image source={art.full} contentFit="contain" contentPosition="bottom" style={{ position: 'absolute', bottom: mk(-30), [endEdge]: mk(-8), width: mk(130), height: mk(150) }} />
           {/* The fade of the unit's colour between the text and the figure. */}
           <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none">
             <Defs>
               <LinearGradient id={`fade-${unitId}`} x1="1" y1="0" x2="0" y2="0">
-                <Stop offset="0.42" stopColor={c.primaryFill} stopOpacity={1} />
-                <Stop offset="0.7" stopColor={c.primaryFill} stopOpacity={0} />
+                <Stop offset="0.4" stopColor={c.primaryFill} stopOpacity={1} />
+                <Stop offset="0.66" stopColor={c.primaryFill} stopOpacity={0} />
               </LinearGradient>
             </Defs>
             <Rect x="0" y="0" width="100%" height="100%" fill={`url(#fade-${unitId})`} />
           </Svg>
         </View>
       ) : null}
-      <View style={{ flex: 1, justifyContent: 'flex-end', padding: theme.space.s5, [endPadding]: art ? 150 : theme.space.s5 }}>
-        <AppText variant="heCaption" color="onPrimaryFillMuted">{label}</AppText>
-        <AppText variant="heH2" color="onPrimaryFill" numberOfLines={2}>{title}</AppText>
-        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: 36, lineHeight: 60, textAlign: textAlignStart }]}>{keyWord}</Text> : null}
+      <View style={{ flex: 1, justifyContent: 'flex-end', paddingVertical: mk(12), paddingHorizontal: mk(14), [endPadding]: art ? mk(96) : mk(14) }}>
+        <Text style={[coverText.small, { color: c.onPrimaryFill }]}>{label}</Text>
+        <Text style={[coverText.b, { color: c.onPrimaryFill, fontSize: mk(18), lineHeight: mk(25) }]} numberOfLines={2}>{title}</Text>
+        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: mk(34), lineHeight: mk(46), marginTop: mk(2), textAlign: textAlignStart }]}>{keyWord}</Text> : null}
       </View>
     </View>
   );
@@ -500,7 +510,7 @@ function UnitCard({
 
   return (
     <View testID={`unit-header-${unitId}`}>
-      <View style={{ marginBottom: theme.space.s3, borderRadius: 22, backgroundColor: soon ? c.bgSunken : 'transparent' }}>
+      <View style={{ marginBottom: mk(8), borderRadius: mk(20), backgroundColor: soon ? c.bgSunken : 'transparent' }}>
         <Pressable
           disabled={soon}
           onPress={() => setOverride(!expanded)}
@@ -583,10 +593,10 @@ function UnitCard({
         </Pressable>
 
         {expanded && (
-          <View style={{ paddingHorizontal: theme.space.s1, paddingTop: theme.space.s3, paddingBottom: theme.space.s3, gap: theme.space.s4 }}>
-            <View style={{ gap: theme.space.s1 }}>
+          <View style={{ paddingHorizontal: mk(2), paddingTop: mk(4), paddingBottom: theme.space.s3, gap: theme.space.s4 }}>
+            <View>
               {/* The lessons hang on a dashed seam (the mockups' path). */}
-              <View style={{ position: 'absolute', top: 24, bottom: 24, start: theme.space.s2 + 15, borderStartWidth: 2, borderStyle: 'dashed', borderColor: c.border }} />
+              <View style={{ position: 'absolute', top: mk(16), bottom: mk(16), [startEdge]: mk(2) + mk(4) + mk(15) - 1, borderStartWidth: 2, borderStyle: 'dashed', borderColor: c.border }} />
               {items.map(({ step, index }) => (
                 <View key={index} style={{ gap: theme.space.s2 }}>
                   <PathRow
@@ -891,7 +901,7 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
             <MoreToPractice />
           </>
         ) : (
-          <AppText variant="heDisplay" accessibilityRole="header">
+          <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>
             המסלול
           </AppText>
         )}
