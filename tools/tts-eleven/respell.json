@@ -808,5 +808,23 @@
   "heTranslit": "עִנְדִכּ",
   "send": "عندِكْ",
   "note": "you have; heard andaka / andika, a sukun on the final ك worked (u04, Ben 2026-11-01). Ben approved the retake."
+ },
+ {
+  "ar": "مسا",
+  "heTranslit": "מַסַא",
+  "send": "مَسَاءْ",
+  "note": "evening; plain مسا and the vowelled مَسَا, مْسَا, مَسَاا were stressed MA-sa; مَسَاءْ gave ma-SĀ in 2 of 2 lines (Ben, 2026-11-04, PR 236)"
+ },
+ {
+  "ar": "المسا",
+  "heTranslit": "אִלְמַסַא",
+  "send": "المَسَاءْ",
+  "note": "the evening; same as مسا: evening; plain مسا and the vowelled مَسَا, مْسَا, مَسَاا were stressed MA-sa; مَسَاءْ gave ma-SĀ in 2 of 2 lines (Ben, 2026-11-04, PR 236)"
+ },
+ {
+  "ar": "العفو",
+  "heTranslit": "אִלְעַפוּ",
+  "send": "العَفُوءْ",
+  "note": "you are welcome; plain العفو and العَفُو, العْفُو, العَفْو, العَفُوّ, العَفُووْ were stressed on the ع; العَفُوءْ gave il-ʕa-FU in 2 of 2 lines (Ben, 2026-11-05, PR 236)"
  }
 ]

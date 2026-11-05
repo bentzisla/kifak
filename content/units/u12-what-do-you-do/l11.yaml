@@ -127,11 +127,11 @@ exercises:
           heTranslit: שוּ בְּתִעְמְלִי אִלְמַסַא?
   - speaker: user
     text:
-      ar: باكل وبسمع موسيقى.
-      heTranslit: בַּאכֻל וּבִּסְמַע מוּסִיאַא.
+      ar: باكل عشا وبسمع موسيقى.
+      heTranslit: בַּאכֻל עַשַא וּבִּסְמַע מוּסִיאַא.
       translitOverride: true
     userTask: say
-    hintHe: אני {אוכל|אוכלת} ו{שומע|שומעת} מוזיקה.
+    hintHe: אני {אוכל|אוכלת} ארוחת ערב ו{שומע|שומעת} מוזיקה.
   - speaker: karim
     text:
       ar: وإيمتى بتنام؟ / وإيمتى بتنامي؟

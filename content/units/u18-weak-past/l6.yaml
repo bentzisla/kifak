@@ -89,11 +89,13 @@ exercises:
               heTranslit: אַנַא נִמְת פִי אִלְבֵּית.
       - speaker: samira
         text:
-          ar: شو شفتي؟
-          heTranslit: שוּ שֻפְתִי?
+          ar: شو شفتي؟ ابعتيلي صورة!
+          heTranslit: שוּ שֻפְתִי? אִבְּעַתִילִי צוּרַה!
         phrases:
           - ar: شو شفتي؟
             he: מה ראית?
+          - ar: ابعتيلي صورة!
+            he: שלחי לי תמונה!
       - speaker: judy
         text:
           ar: شفنا السوق. وكريم نام في الباص!
@@ -114,11 +116,13 @@ exercises:
           answer: 0
       - speaker: samira
         text:
-          ar: كريم نام؟ شو قال؟
-          heTranslit: כַּרִים נַאם? שוּ אָאל?
+          ar: كريم نام؟ هو مريض؟ شو قال؟
+          heTranslit: כַּרִים נַאם? הֻוֶּה מַרִיץ'? שוּ אָאל?
         phrases:
           - ar: كريم نام؟
             he: כרים ישן?
+          - ar: هو مريض؟
+            he: הוא חולה?
           - ar: شو قال؟
             he: מה הוא אמר?
       - speaker: judy
