@@ -1,0 +1,157 @@
+# Reading track (ADR 0025), unit 2: ل and لا, م (l1), د ر ز (l2), the short vowel marks and sukun (l3), reading from life (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r02.l3
+type: frame
+titleHe: תנועות קצרות
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: הניקוד בערבית
+  bodyHe: כמו בעברית, בערבית אפשר לסמן תנועות קצרות בסימנים קטנים מעל האות ומתחתיה. רוב הטקסטים כתובים בלי ניקוד, כמו בעברית, אבל בספרי ילדים ובמילים שקל לטעות בהן מנקדים. יש שלוש תנועות קצרות וסימן אחד שאומר "אין תנועה".
+- kind: tip_card
+  titleHe: 'קו מעל: ַ'
+  bodyHe: 'קו קטן ומלוכסן מעל האות הוא ַ (a), כמו פתח בעברית. ב-{ar:وَلَد} וַלַד יש שניים: אחד מעל {ar:و} ואחד מעל {ar:ل}. ל-{ar:د} שבסוף אין סימן.'
+  examples:
+  - ar: وَلَد
+    heTranslit: וַלַד
+- kind: read_select
+  prompt:
+    ar: وَلَد
+    heTranslit: וַלַד
+  options:
+  - וַלַד
+  - וִלִד
+  - וֻלֻד
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: وَلَد
+    heTranslit: וַלַד
+  answers:
+  - ולד
+- kind: tip_card
+  titleHe: 'קו מתחת: ִ'
+  bodyHe: 'אותו קו, מתחת לאות, הוא ִ (i), כמו חיריק: {ar:مِن} מִן (מ-, מן). כשאחרי הקו באה {ar:ي}, התנועה ארוכה: {ar:مين} מִין.'
+  examples:
+  - ar: مِن
+    heTranslit: מִן
+  - ar: مين
+    heTranslit: מִין
+- kind: read_select
+  prompt:
+    ar: مِن
+    heTranslit: מִן
+  options:
+  - מִן
+  - מַן
+  - מֻן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: مِن
+    heTranslit: מִן
+  answers:
+  - מן
+- kind: tip_card
+  titleHe: 'עיגול קטן: אין תנועה'
+  bodyHe: 'עיגול קטן מעל האות אומר שאין אחריה תנועה, כמו שווא נח: ב-{ar:بِنْت} בִּנְת יש קו מתחת ל-{ar:ب} ועיגול מעל {ar:ن}. ב-{ar:بَرْد} בַּרְד יש קו מעל {ar:ب} ועיגול מעל {ar:ر}.'
+  examples:
+  - ar: بِنْت
+    heTranslit: בִּנְת
+  - ar: بَرْد
+    heTranslit: בַּרְד
+- kind: read_select
+  prompt:
+    ar: بِنْت
+    heTranslit: בִּנְת
+  options:
+  - בִּנְת
+  - בַּנְת
+  - בֻּנְת
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بِنْت
+    heTranslit: בִּנְת
+  answers:
+  - בנת
+  - בינת
+- kind: read_select
+  prompt:
+    ar: بَرْد
+    heTranslit: בַּרְד
+  options:
+  - בַּרְד
+  - בִּרְד
+  - בֻּרְד
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بَرْد
+    heTranslit: בַּרְד
+  answers:
+  - ברד
+- kind: tip_card
+  titleHe: 'ו קטנה מעל: ֻ'
+  bodyHe: 'ו קטנטנה מעל האות היא ֻ (u), כמו קובוץ: ב-{ar:تُلْت} תֻלְת (שליש) יש ו קטנה מעל ה-{ar:ت} הראשונה ועיגול מעל {ar:ل}.'
+  examples:
+  - ar: تُلْت
+    heTranslit: תֻלְת
+- kind: read_select
+  prompt:
+    ar: تُلْت
+    heTranslit: תֻלְת
+  options:
+  - תֻלְת
+  - תַלְת
+  - תִלְת
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: تُلْت
+    heTranslit: תֻלְת
+  answers:
+  - תלת
+  - תולת
+- kind: read_select
+  prompt:
+    ar: زَمان
+    heTranslit: זַמַאן
+  options:
+  - זַמַאן
+  - זִמַאן
+  - זֻמַאן
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: زَمان
+    heTranslit: זַמַאן
+  answers:
+  - זמאן
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مِن
+      heTranslit: מִן
+    he: מִן
+  - ar:
+      ar: وَلَد
+      heTranslit: וַלַד
+    he: וַלַד
+  - ar:
+      ar: بَرْد
+      heTranslit: בַּרְד
+    he: בַּרְד
+  - ar:
+      ar: تُلْت
+      heTranslit: תֻלְת
+    he: תֻלְת
+- kind: type_translit
+  prompt:
+    ar: يَمين
+    heTranslit: יַמִין
+  answers:
+  - ימין

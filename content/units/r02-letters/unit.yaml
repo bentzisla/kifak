@@ -1,0 +1,24 @@
+# Reading track (ADR 0025), unit 2: ل and لا, م, the letters that never join forward (د ر ز), the short vowel marks
+# and sukun. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r02
+section: 0
+titleHe: עוד אותיות וניקוד
+goalHe: 'לקרוא מילים מהשוק ומהתפריט: {ar:ليمون}, {ar:زيتون}, {ar:تمام}.'
+canDoHe:
+- לזהות את {ar:ل} {ar:م} {ar:د} {ar:ر} {ar:ز} ואת הצורה {ar:لا}
+- לקרוא את סימני התנועות הקצרות ואת סימן ה"אין תנועה"
+- לקרוא מילים מוכרות בלי ניקוד
+frames: []
+newItems: []
+readingDrill: true
+newLetters:
+- ل
+- م
+- د
+- ر
+- ز
+lessons:
+- l1
+- l2
+- l3
+- l4
