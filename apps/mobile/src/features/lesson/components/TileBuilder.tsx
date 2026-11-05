@@ -111,7 +111,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
     <View
       style={[
         styles.tile,
-        { backgroundColor: c.surface, borderColor: lifted ? c.primary : c.border, borderBottomColor: lifted ? c.primary : c.outline },
+        { backgroundColor: c.surface, borderColor: lifted ? c.primary : c.border, borderBottomColor: lifted ? c.primary : c.border },
         ghost && styles.ghost,
       ]}
     >
@@ -121,7 +121,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
   );
   // The answer is written on a notebook line (docs/plans/2026-10-ui-redesign.md §6): a rule under the row, tinted with
   // the verdict after "בדיקה"; a second, fainter rule below shows where a long answer continues.
-  const rule = verdict === 'correct' ? c.success : verdict === 'wrong' ? c.error : verdict === 'almost' ? c.warning : c.outline;
+  const rule = verdict === 'correct' ? c.success : verdict === 'wrong' ? c.error : verdict === 'almost' ? c.warning : c.border;
 
   return (
     <View style={styles.wrap}>
@@ -225,17 +225,18 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: space.tileGapH,
     rowGap: space.tileGapV,
-    minHeight: 80,
+    minHeight: 92,
     paddingHorizontal: space.s2,
     paddingTop: space.s3,
     paddingBottom: space.s3,
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
-    borderBottomWidth: 2,
+    borderBottomWidth: 1.5,
     alignContent: 'flex-end',
     alignItems: 'flex-end',
   },
-  secondRule: { height: 1, marginTop: 34, marginBottom: space.s6, opacity: 0.9 },
+  // The mockup's two notebook lines, the same grey, a line apart.
+  secondRule: { height: 1.5, marginTop: 62, marginBottom: space.s6 },
   // The bank is open paper, its tiles centred under the answer lines (the mockups' sentence builder).
   bank: {
     flexDirection: rowFromRight,

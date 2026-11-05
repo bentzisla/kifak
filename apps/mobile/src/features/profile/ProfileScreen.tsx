@@ -29,6 +29,7 @@ function NameField() {
   const updatePrefs = useAppStore((s) => s.updatePrefs);
   const gender = useAppStore((s) => s.prefs.addressGender);
   const [text, setText] = useState(name ?? '');
+  const [editing, setEditing] = useState(false);
   useEffect(() => setText(name ?? ''), [name]);
   const save = () => {
     const trimmed = text.trim();
@@ -39,7 +40,11 @@ function NameField() {
       testID="profile-name"
       value={text}
       onChangeText={setText}
-      onBlur={save}
+      onFocus={() => setEditing(true)}
+      onBlur={() => {
+        setEditing(false);
+        save();
+      }}
       onSubmitEditing={save}
       placeholder={heG('{לומד|לומדת}', gender)}
       placeholderTextColor={theme.colors.textTertiary}
@@ -47,13 +52,14 @@ function NameField() {
       maxLength={30}
       returnKeyType="done"
       style={{
-        fontFamily: theme.type.heH1.fontFamily,
+        fontFamily: 'Heebo_900Black',
         fontSize: theme.type.heH1.fontSize,
         color: theme.colors.text,
         textAlign: 'center',
         writingDirection: 'rtl',
         minHeight: 48,
-        borderBottomWidth: 1,
+        // The name reads as a plain heading (the mockup); its underline shows only while it is being edited, or while empty.
+        borderBottomWidth: editing || !text ? 1 : 0,
         borderBottomColor: theme.colors.border,
       }}
     />
@@ -115,10 +121,13 @@ function LevelBar() {
   const done = useAppStore((s) => s.lessonProgress);
   const section = course.course.sections.find((sec) => sec.units.some((u) => u.id === unitId));
   if (!section) return null;
-  const lessons = section.units.flatMap((u) => getUnit(u.id)?.lessons ?? []);
+  // A unit lists its lessons by local id (`l1`); progress is keyed by the full id (`u01.l1`).
+  const lessons = section.units.flatMap((u) => (getUnit(u.id)?.lessons ?? []).map((l) => (l.includes('.') ? l : `${u.id}.${l}`)));
   if (lessons.length === 0) return null;
   const ratio = lessons.filter((id) => id in done).length / lessons.length;
-  const name = section.cefr ? `${section.cefr} · ${section.titleHe}` : section.titleHe;
+  // "Pre-A1 → A1": the level this part leads to.
+  const level = section.cefr?.split('→').pop()?.trim();
+  const name = level ? `${level} · ${section.titleHe}` : section.titleHe;
   return (
     <AccentProvider accent={accentForUnit(unitId)}>
       <View testID="profile-level" style={{ gap: theme.space.s2 }} accessible accessibilityLabel={`${name}, ${Math.round(ratio * 100)}%`}>

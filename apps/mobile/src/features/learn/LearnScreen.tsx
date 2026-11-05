@@ -52,7 +52,7 @@ function SectionBanner({
   const { theme, colorScheme } = useTheme();
   const total = section.units.length;
   const soon = total === 0;
-  const name = section.id === 0 ? `פתיחה · ${section.titleHe}` : section.cefr ? `${section.cefr} · ${section.titleHe}` : section.titleHe;
+  const name = section.id === 0 ? `פתיחה · ${section.titleHe}` : section.cefr ? `${section.cefr.split('→').pop()!.trim()} · ${section.titleHe}` : section.titleHe;
   const count = soon ? 'היחידות יתפרסמו בהמשך' : doneUnits > 0 ? `${doneUnits} מתוך ${total} יחידות` : `${total} יחידות`;
   // The mockup's path: each part of the course is a small chip ("A1 · השיחה הראשונה"), not a heading with a progress bar.
   return (
