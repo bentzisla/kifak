@@ -48,7 +48,7 @@ package, so the new app gets `DEVELOPER_ERROR` until this is done):
    name: `com.bentzisla.kifak`. SHA-1 certificate fingerprint: the SHA-1 above. Create. Nothing to copy into the app
    (Google matches package + SHA-1, and the app keeps using the Web client id), but **add the new client id to
    `GOOGLE_CLIENT_IDS` in `backend/api/wrangler.jsonc` and redeploy the Worker**: the ID token names the Android client
-   as `azp`, and the Worker refuses an `azp` it does not know. Done on 2026-10-25 for `787077342280-a4iltdmk…`.
+   as `azp`, and the Worker refuses an `azp` it does not know. Done on 2026-10-25 for `787077342280-a4iltdmk…`. The phone's tokens name a second Android client, `787077342280-cji50tocc…`, as `azp` (found 2026-11-04 from the Worker's `google_sign_in_refused` log line); it is in `GOOGLE_CLIENT_IDS` too. Which of the two is the duplicate is for Ben to check in the Cloud Console.
 3. Optional, only for debug builds (`npx expo run:android`, or a machine without the key): one more Android client with
    the same package and the debug keystore's SHA-1 (`keytool -list -v -keystore apps/mobile/android/app/debug.keystore
    -storepass android`, after a prebuild).
@@ -150,6 +150,6 @@ Accounts switch on per platform when their settings are present:
 | Web: Google says "origin is not allowed" | The page's origin is not in the Web client's Authorized JavaScript origins. |
 | Web: `redirect_uri_mismatch` | `<origin>/v1/auth/google/web-callback` is not in Authorized redirect URIs. |
 | Web: lands on `/account?signInError=1` | The callback refused the post (CSRF cookie missing, token rejected, or the Worker is not configured: `GOOGLE_CLIENT_IDS`, `JWT_SECRET`). Check the response status in the browser's network tab. |
-| App says Google sign-in "did not complete" right after the Google sheet | `POST /v1/auth/google` answered 401 `invalid_token`: the ID token's audience is not in `GOOGLE_CLIENT_IDS`, or the email is not verified. |
+| App says Google sign-in "did not complete" right after the Google sheet | `POST /v1/auth/google` answered 401 `invalid_token`. Run `npx wrangler tail` (backend/api) during a sign-in: the `google_sign_in_refused` line names the failed check, e.g. `azp <client id>` (add that client id to `GOOGLE_CLIENT_IDS`). |
 | App says "something went wrong on our side" | `POST /v1/auth/google` answered 503 (`GOOGLE_CLIENT_IDS` or `JWT_SECRET` not set, or Google's keys unreachable) or another server error. |
 | Web sign-in button missing after editing `app.json` | Stale Metro cache: export with `--clear`. |

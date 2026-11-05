@@ -14,7 +14,7 @@ import { IsoTimestamp } from "./primitives";
  */
 
 export const CLIENT_ERROR_PLATFORMS = ["android", "ios", "web"] as const;
-export const CLIENT_ERROR_KINDS = ["render", "init", "unhandled", "promise"] as const;
+export const CLIENT_ERROR_KINDS = ["render", "init", "unhandled", "promise", "sign-in"] as const;
 
 /** Maximum lengths (UTF-16 code units, as `String.length` counts) of the free-text fields. */
 export const CLIENT_ERROR_LIMITS = { appVersion: 32, name: 80, message: 300, stack: 2000, route: 120 } as const;
@@ -26,7 +26,7 @@ export const MAX_CLIENT_ERROR_BODY_BYTES = 8 * 1024;
 export const ClientErrorReport = z.strictObject({
   appVersion: z.string().min(1).max(CLIENT_ERROR_LIMITS.appVersion),
   platform: z.enum(CLIENT_ERROR_PLATFORMS),
-  /** render: an Expo Router error boundary caught it; init: loading the saved progress failed; unhandled: a global error handler; promise: an unhandled rejection (web). */
+  /** render: an Expo Router error boundary caught it; init: loading the saved progress failed; unhandled: a global error handler; promise: an unhandled rejection (web); sign-in: Google sign-in failed on our side (a build or server configuration problem, not the learner). */
   kind: z.enum(CLIENT_ERROR_KINDS),
   name: z.string().min(1).max(CLIENT_ERROR_LIMITS.name),
   message: z.string().max(CLIENT_ERROR_LIMITS.message),

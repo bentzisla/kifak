@@ -112,13 +112,20 @@ describe("azp", () => {
     }
   });
 
-  it("refuses a foreign azp (and one that is not a string) as invalid_token, and burns nothing", async () => {
+  // A genuine token for our audience from an app client we do not list is our configuration problem (a client id missing
+  // from GOOGLE_CLIENT_IDS, 2026-11-04): its own code, so the app says so and reports it. A malformed azp is only invalid.
+  it("refuses an unlisted azp as unknown_client and one that is not a string as invalid_token, and burns nothing", async () => {
     const c = client();
     const before = (await rows()).length;
-    for (const azp of ["attacker.apps.googleusercontent.com", "", 42, [CLIENT_ID]]) {
+    for (const [azp, expected] of [
+      ["attacker.apps.googleusercontent.com", "unknown_client"],
+      ["", "unknown_client"],
+      [42, "invalid_token"],
+      [[CLIENT_ID], "invalid_token"],
+    ] as const) {
       const res = await c.send("POST", "/v1/auth/google", { idToken: await googleToken({ azp }) });
       expect(res.status, JSON.stringify(azp)).toBe(401);
-      expect(code(res)).toBe("invalid_token");
+      expect(code(res), JSON.stringify(azp)).toBe(expected);
     }
     expect(await rows()).toHaveLength(before);
   });

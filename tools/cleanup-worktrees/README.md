@@ -15,5 +15,7 @@ main lacks never does. It never touches the main worktree, a detached worktree (
 a worktree with any uncommitted or untracked file, `main`, `section4`, the branch the checkout is on, or anything whose
 last commit is younger than 3 days (`--min-age-days N`), so a thread that just branched off main keeps its branch.
 
-On Windows a worktree whose `node_modules` has paths over 260 characters can fail to remove; the script reports it and
-goes on. Delete that folder with `rmdir /s /q \\?\C:\…`, then run the script again (`git worktree prune` runs each time).
+On Windows a `node_modules` path over 260 characters ("Filename too long") used to stop `git worktree remove`
+halfway. The script now removes with `core.longpaths`, and if git still fails it deletes the folder itself (the worktree
+was checked clean first) and `git worktree prune` drops its entry. A worktree an earlier run half removed shows only
+deleted files; that counts as clean, so running the script again finishes it.

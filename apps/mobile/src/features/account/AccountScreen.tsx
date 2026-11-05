@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Linking, Platform, Pressable, View } from 'react-native';
 
 import { useAppStore } from '@/data';
+import { reportError } from '@/features/errors/report';
 import { AppText, Button, Card, Icon, Screen, Star8, useTheme } from '@/ui';
 import { personInitialSource, personName } from '@/features/friends/display';
 import { FriendsSettingsLink } from '@/features/friends/FriendsSettingsLink';
@@ -24,7 +25,7 @@ import { SignOutModal } from './SignOutModal';
 import { SyncCard } from './SyncCard';
 import { useOnline } from './useOnline';
 
-type SignInError = 'network' | 'server' | 'google' | 'unverified';
+type SignInError = 'network' | 'server' | 'google' | 'unverified' | 'misconfigured';
 
 /** `?signInError=` of the web redirect's failure page: `unverified` (the Google email is not verified), else any value is the generic one. */
 const redirectError = (raw: string | undefined): SignInError | null => (raw === 'unverified' ? 'unverified' : raw ? 'google' : null);
@@ -119,13 +120,23 @@ export function AccountScreen() {
       if (!result.ok) {
         // A dismissed dialog is the learner's choice: no message, no toast, only a screen reader announcement.
         if (result.reason === 'cancelled') announce(copy.error.cancelledA11y);
-        else setError(result.reason === 'network' ? 'network' : 'google');
+        else if (result.reason === 'unavailable') {
+          // Google's own step failed in a way the learner cannot fix (a wrong client or SHA-1, a class R8 removed: 1.9.87 to
+          // 1.9.96). Our problem: say so, and report it so it is seen the first time, not ten days later.
+          reportError('sign-in', { name: 'GoogleUnavailable', message: 'requestGoogleIdToken: unavailable' });
+          setError('misconfigured');
+        } else setError(result.reason === 'network' ? 'network' : 'google');
         return;
       }
       setError(null);
       const res = await useAccountStore.getState().signInWithIdToken(result.idToken);
       if (!res.ok) {
-        setError(res.reason === 'network' || res.reason === 'server' || res.reason === 'unverified' ? res.reason : 'google');
+        if (res.reason === 'misconfigured') {
+          reportError('sign-in', { name: 'UnknownClient', message: 'POST /v1/auth/google: unknown_client' });
+        }
+        setError(
+          res.reason === 'network' || res.reason === 'server' || res.reason === 'unverified' || res.reason === 'misconfigured' ? res.reason : 'google',
+        );
         return;
       }
       setSignedInNote(true);
@@ -208,6 +219,8 @@ function SignedOutView({
       <InfoCard testID="account-error" title={copy.error.serverTitle} body={copy.error.serverBody} actionTitle={copy.error.retry} onAction={onRetry} />
     ) : error === 'unverified' ? (
       <InfoCard testID="account-error" body={copy.error.unverified} actionTitle={copy.error.retry} onAction={onRetry} />
+    ) : error === 'misconfigured' ? (
+      <InfoCard testID="account-error" title={copy.error.serverTitle} body={copy.error.misconfigured} />
     ) : error === 'google' ? (
       <InfoCard testID="account-error" body={copy.error.googleBody} actionTitle={copy.error.retry} onAction={onRetry} />
     ) : null;

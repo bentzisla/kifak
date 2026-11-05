@@ -25,7 +25,7 @@ import { defaultPrefs, type LessonProgress } from '../repo';
 import { activeStoreId, restoreActiveStore } from '../stores';
 import { clearVoiceRecordings } from '../voice';
 import { publishStatus, resetContentSync, settlePath } from './contentSync';
-import { afterSaved, getRepo, goalFor, loadCardSnapshot, today } from './helpers';
+import { afterSaved, getRepo, loadCardSnapshot, today } from './helpers';
 import { cardPatch, loadNumbers, loadStoreState } from './load';
 import { loadDerivedSignals } from './signals';
 import { outcomeOf, type SessionOutcome } from './outcome';

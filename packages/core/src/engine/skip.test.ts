@@ -51,7 +51,6 @@ describe('skipSpeakingFromHere', () => {
     ]);
     let state = createSession(lesson, { skipSpeaking: false, skipListening: false });
 
-    const initialGraded = state.totalGraded;
     const speakCount = state.exercises.filter((x) => x.exercise.kind === 'speak').length;
     expect(speakCount).toBeGreaterThanOrEqual(2);
 

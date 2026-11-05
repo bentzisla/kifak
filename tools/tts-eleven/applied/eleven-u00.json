@@ -314,5 +314,95 @@
   "take": "t0",
   "ar": "حَمّام",
   "sent": "حَمّام"
+ },
+ {
+  "key": "25ff24d49ccca39d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "راس",
+  "sent": "راس"
+ },
+ {
+  "key": "599b6ea513fab176",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "رز",
+  "sent": "رُزّ"
+ },
+ {
+  "key": "e582755e16f707a6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "غالي",
+  "sent": "غالي"
+ },
+ {
+  "key": "41dce7e591e42e10",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ثلاثة",
+  "sent": "تَلاتِهْ"
+ },
+ {
+  "key": "48f38af5c537ebaa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "صيف",
+  "sent": "صيف"
+ },
+ {
+  "key": "d60fd69fff8ec4be",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي قهوة",
+  "sent": "بدّي أَهْوِهْ"
+ },
+ {
+  "key": "187abb4d83d22c49",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيت",
+  "sent": "بيت"
+ },
+ {
+  "key": "6c6bf1be1875b3ed",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يوم",
+  "sent": "يوم"
+ },
+ {
+  "key": "c4843082e16706aa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ساعة",
+  "sent": "ساعة"
+ },
+ {
+  "key": "2cb0cd2139eeccbd",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حَمّام",
+  "sent": "حَمّام"
  }
 ]

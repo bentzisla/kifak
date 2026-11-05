@@ -1,0 +1,659 @@
+[
+ {
+  "key": "82e8bb576e0df7d1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "اسمي",
+  "sent": "اسمي"
+ },
+ {
+  "key": "46801be40e954cb2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي",
+  "sent": "أنا اسمي"
+ },
+ {
+  "key": "9865491ec13acb64",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو اسمَك؟",
+  "sent": "شو اسمَك؟"
+ },
+ {
+  "key": "85dfecf375f81d6d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو اسمِك؟",
+  "sent": "شو اسمِك؟"
+ },
+ {
+  "key": "0fc1f4e4ce8595a7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تشرّفنا",
+  "sent": "تشرّفنا"
+ },
+ {
+  "key": "0eebf6480a4e5179",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشرف إلنا",
+  "sent": "الشرف إلنا"
+ },
+ {
+  "key": "c2dfa0d478523192",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شو اسمِك؟",
+  "sent": "شو اسمِك؟"
+ },
+ {
+  "key": "542c3cb483f71da1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من",
+  "sent": "من"
+ },
+ {
+  "key": "4ef738b7d0ba3950",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من وين إنتِ؟",
+  "sent": "من وين إنتِ؟"
+ },
+ {
+  "key": "84c3482bf3d95372",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من",
+  "sent": "أنا من"
+ },
+ {
+  "key": "f192043be88b4258",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "حيفا",
+  "sent": "حيفا"
+ },
+ {
+  "key": "3dfeff93755b344b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عكّا",
+  "sent": "عكّا"
+ },
+ {
+  "key": "c83b89a99ed2cab8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الناصرة",
+  "sent": "الناصرة"
+ },
+ {
+  "key": "0d78a16f99884777",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "القدس",
+  "sent": "الأُدْس"
+ },
+ {
+  "key": "3911fbff4e1b5f53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من حيفا",
+  "sent": "أنا من حيفا"
+ },
+ {
+  "key": "b8b99311919e057f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من الناصرة",
+  "sent": "أنا من الناصرة"
+ },
+ {
+  "key": "7ae162b17cd4ff34",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من عكّا",
+  "sent": "أنا من عكّا"
+ },
+ {
+  "key": "d230b40af171af38",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي سميرة",
+  "sent": "أنا اسمي سميرة"
+ },
+ {
+  "key": "a62f5d241eba3938",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "من وين إنتِ يا سميرة؟",
+  "sent": "من وين إنتِ يا سميرة؟"
+ },
+ {
+  "key": "3912e8909c2938f1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تل أبيب",
+  "sent": "تل أبيب"
+ },
+ {
+  "key": "709f4b91fd7cd388",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "يافا",
+  "sent": "يافا"
+ },
+ {
+  "key": "6799c4570c19f76d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كمان",
+  "sent": "كمان"
+ },
+ {
+  "key": "136714f512278166",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طالب",
+  "sent": "طالب"
+ },
+ {
+  "key": "5296941f5174816e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "طالبة",
+  "sent": "طالِبِهْ"
+ },
+ {
+  "key": "94d81a60a9fd1541",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا كمان من يافا",
+  "sent": "وأنا كمان من يافا"
+ },
+ {
+  "key": "d5441eec2a95630d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا طالب",
+  "sent": "أنا طالب"
+ },
+ {
+  "key": "c99fa6a7defb189f",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا طالبة",
+  "sent": "أنا طالبِهْ"
+ },
+ {
+  "key": "cca91ac7edd396a0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من القدس",
+  "sent": "أنا من الأُدْس"
+ },
+ {
+  "key": "60798d17d4358d80",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من تل أبيب",
+  "sent": "أنا من تل أبيب"
+ },
+ {
+  "key": "8135d8a85368abec",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا طالب · هو معلّم",
+  "sent": "أنا طالب · هُوِّهْ معلّم"
+ },
+ {
+  "key": "352078064dde2ef5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممرّض",
+  "sent": "ممرّض"
+ },
+ {
+  "key": "6dfc06b0522562bf",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ممرّضة",
+  "sent": "ممرّضة"
+ },
+ {
+  "key": "134e149b335d8002",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلّم",
+  "sent": "معلّم"
+ },
+ {
+  "key": "464e112c2cb13dea",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "معلّمة",
+  "sent": "معلّمِهْ"
+ },
+ {
+  "key": "e7035afa4cf7b064",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مهندس",
+  "sent": "مهندس"
+ },
+ {
+  "key": "0dc8b94cde940e74",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مهندسة",
+  "sent": "مهندسِهْ"
+ },
+ {
+  "key": "9b24fd0a78de3040",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي كريم. أنا مهندس",
+  "sent": "أنا اسمي كريم. أنا مهندس"
+ },
+ {
+  "key": "2535b6196a2657db",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مهندس",
+  "sent": "أنا مهندس"
+ },
+ {
+  "key": "2aad9f6e1aafaaa1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا مهندسة",
+  "sent": "أنا مْهَنْدْسِهْ"
+ },
+ {
+  "key": "7c2baa866c1c7d41",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا معلّم",
+  "sent": "أنا معلّم"
+ },
+ {
+  "key": "2fc2ec970b030143",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا معلّمة",
+  "sent": "أنا معلّمِهْ"
+ },
+ {
+  "key": "0634da609667c7ba",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ممرّض",
+  "sent": "أنا ممرّض"
+ },
+ {
+  "key": "bd26a79ad5cfd5fe",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ممرّضة",
+  "sent": "أنا ممرّضة"
+ },
+ {
+  "key": "7e4e2a48a40b6c5f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا مهندس من تل أبيب",
+  "sent": "أنا مهندس من تل أبيب"
+ },
+ {
+  "key": "d109b0f6ea1f5edd",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أنا مهندسة من تل أبيب",
+  "sent": "أنا مْهَنْدْسِهْ من تل أبيب"
+ },
+ {
+  "key": "0aea6179e54d19e4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "وأنا كمان ممرّض",
+  "sent": "وأنا كمان مِمَرِّض"
+ },
+ {
+  "key": "96cf51328f12b476",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا كمان ممرّضة",
+  "sent": "وأنا كمان ممرّضة"
+ },
+ {
+  "key": "6a00745bc59593c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبرمج",
+  "sent": "مبرمج"
+ },
+ {
+  "key": "9061460bb2458996",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مبرمجة",
+  "sent": "مبرمجِهْ"
+ },
+ {
+  "key": "efb6fa98e0f7ee7a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي كريم. أنا مبرمج",
+  "sent": "أنا اسمي كريم. أنا مبرمج"
+ },
+ {
+  "key": "e1323ab1410749ce",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "وأنا كمان من عكّا",
+  "sent": "وأنا كمان من عكا"
+ },
+ {
+  "key": "2106cf73c75d7d74",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي دانيال",
+  "sent": "أنا اسمي دانيال"
+ },
+ {
+  "key": "bc5f2e4052b127de",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي دانيالا",
+  "sent": "أنا اسمي دانيالا"
+ },
+ {
+  "key": "65a75db8cbdf44b8",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! أنا اسمي سميرة. شو اسمَك؟",
+  "sent": "مرحبى! أنا اسمي سميرة. شو اسمَك؟"
+ },
+ {
+  "key": "c8d8f580786d3a6e",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! أنا اسمي سميرة. شو اسمِك؟",
+  "sent": "مرحبى! أنا اسمي سميرة. شو اسمِك؟"
+ },
+ {
+  "key": "755ea246cdb4081e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أنا اسمي دانيال. تشرّفنا.",
+  "sent": "أهلين! أنا اسمي دانيال. تشرّفنا."
+ },
+ {
+  "key": "623623ee984b8f60",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أهلين! أنا اسمي دانيالا. تشرّفنا.",
+  "sent": "أهلين! أنا اسمي دانيالا. تشرّفنا."
+ },
+ {
+  "key": "988a164ce3651d07",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشرف إلنا! من وين إنتِ؟",
+  "sent": "الشرف إلنا! من وين إنتِ؟"
+ },
+ {
+  "key": "10503380b6630040",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من تل أبيب. وإنتِ؟",
+  "sent": "أنا من تل أبيب. وإنتِ؟"
+ },
+ {
+  "key": "342e1c815fdab973",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من الناصرة. أنا طالبة.",
+  "sent": "أنا من الناصرة. أنا طالبِهْ."
+ },
+ {
+  "key": "202d413beb0df767",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا كمان طالب.",
+  "sent": "وأنا كمان طالب."
+ },
+ {
+  "key": "3df488e8262b813b",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وأنا كمان طالبة.",
+  "sent": "وأنا كمان طالبِهْ."
+ },
+ {
+  "key": "161ba4cef407ee16",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تمام!",
+  "sent": "تمام!"
+ },
+ {
+  "key": "f09986f6c03c789d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تشرّفنا يا سميرة!",
+  "sent": "تشرّفنا يا سميرة!"
+ },
+ {
+  "key": "bf9d1965dbbdb4d1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مع السلامة يا سميرة!",
+  "sent": "مع السلامِهْ يا سميرة!"
+ },
+ {
+  "key": "9a710798442c877b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا اسمي سميرة!",
+  "sent": "أنا اسمي سميرة!"
+ },
+ {
+  "key": "c49996e3e4d722e4",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمَك!",
+  "sent": "الله يسلمَك!"
+ },
+ {
+  "key": "7a9465e97bffff52",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الله يسلمِك!",
+  "sent": "الله يسلمِك!"
+ },
+ {
+  "key": "a944d46983143888",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الشرف إلنا!",
+  "sent": "الشرف إلنا!"
+ },
+ {
+  "key": "de7651bb589dc4d9",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا ممرّضة",
+  "sent": "أنا ممرّضة"
+ },
+ {
+  "key": "7e4c18ebd21998f1",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! شو اسمَك؟",
+  "sent": "مرحبى! شو اسمَك؟"
+ },
+ {
+  "key": "baa292678facd103",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مرحبا! شو اسمِك؟",
+  "sent": "مرحبى! شو اسمِك؟"
+ },
+ {
+  "key": "0484013cba1a654d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا من الناصرة. تشرّفنا!",
+  "sent": "أنا من الناصرة. تشرّفنا!"
+ }
+]

@@ -2,7 +2,7 @@
   "expo": {
     "name": "כיפכ",
     "slug": "kifak",
-    "version": "1.9.90",
+    "version": "1.10.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": ["kifak", "arabicduolingo"],
@@ -33,7 +33,8 @@
         {
           "android": {
             "enableMinifyInReleaseBuilds": true,
-            "enableShrinkResourcesInReleaseBuilds": true
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "# Google sign-in under R8 (1.9.97). Credential Manager finds its Play Services provider by reflection\n# (a class name in the manifest), so R8 removed it and every sign-in failed. androidx's documented rule:\n-if class androidx.credentials.CredentialManager\n-keep class androidx.credentials.playservices.** { *; }\n-keep class com.google.android.libraries.identity.googleid.** { *; }\n"
           }
         }
       ],

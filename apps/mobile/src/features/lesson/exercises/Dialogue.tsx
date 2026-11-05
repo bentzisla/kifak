@@ -23,6 +23,7 @@ import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
 import { Avatar, speakerTint, type CharacterLike } from './dialogue/parts';
 import { TypingField } from './TypeAnswer';
+import { useSectionTranslit } from '../components/useTranslitFade';
 
 const TYPING_MS = 700;
 
@@ -108,7 +109,6 @@ export function Dialogue({
   const isTask = !!line && line.speaker === 'user' && line.userTask !== undefined;
   const isDone = cur >= lines.length;
   const isCharLine = !!line && line.speaker !== 'user';
-  const currentSpeaker = isDone ? undefined : line?.speaker;
 
   useEffect(() => {
     if (!line || isTask) return;
@@ -629,12 +629,13 @@ function SayTyped({ gender, disabled, onCommit }: { gender: ExerciseProps['gende
 
 function LineTiles({ line, gender, showTranslit, disabled, onCommit }: Omit<TaskProps, 'skipSpeaking' | 'onCantSpeak' | 'wrongPicks' | 'misses' | 'onGiveUp' | 'revealed' | 'onReveal'>) {
   const target = resolveGender(line.text, gender);
-  const distractors = line.distractors ?? [];
+  const distractors = useMemo(() => line.distractors ?? [], [line.distractors]);
   const [placed, setPlaced] = useState<string[] | undefined>();
+  const tilesTranslit = useSectionTranslit(showTranslit);
   const tiles = useMemo<TileSpec[]>(() => {
     const tr = translitByWord(target, gender, distractors);
-    return seededShuffle([...words(target.ar), ...distractors], target.ar).map((text) => ({ text, translit: showTranslit ? tr.get(text) : undefined }));
-  }, [target, gender, distractors, showTranslit]);
+    return seededShuffle([...words(target.ar), ...distractors], target.ar).map((text) => ({ text, translit: tilesTranslit ? tr.get(text) : undefined }));
+  }, [target, gender, distractors, tilesTranslit]);
   return (
     <View style={{ gap: space.s4, alignSelf: 'stretch' }}>
       <TileBuilder tiles={tiles} script="ar" disabled={disabled} onChange={setPlaced} />

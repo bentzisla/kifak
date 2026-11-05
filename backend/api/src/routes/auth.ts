@@ -45,7 +45,13 @@ async function signInWithGoogle(
   const now = deps.now();
   const verdict = await verifyGoogleIdToken(idToken, parseClientIds(c.env.GOOGLE_CLIENT_IDS), deps);
   if (!verdict.ok) {
+    // Which check refused a sign-in (no token, claim value or account data, except an unknown azp client id): without it a
+    // 401 on the phone cannot be told apart from a replayed token (2026-11-03, Android sign-in).
+    console.warn(JSON.stringify({ type: "google_sign_in_refused", code: verdict.code, why: verdict.why ?? null }));
     if (verdict.code === "invalid_token") return { ok: false, status: 401, code: "invalid_token", message: "The Google sign-in token was not accepted." };
+    if (verdict.code === "unknown_client") {
+      return { ok: false, status: 401, code: "unknown_client", message: "This app's Google client is not configured on the server (GOOGLE_CLIENT_IDS)." };
+    }
     if (verdict.code === "email_not_verified") {
       return { ok: false, status: 401, code: "email_not_verified", message: "The email of this Google account is not verified." };
     }
@@ -58,6 +64,7 @@ async function signInWithGoogle(
   // After every other check, so only a genuine token is remembered, and before the account is touched. A sign-in whose answer
   // was lost needs a new token; the app asks Google again on each tap.
   if (!(await consumeGoogleToken(d, idToken, identity.expiresAtSec, now))) {
+    console.warn(JSON.stringify({ type: "google_sign_in_refused", code: "invalid_token", why: "replay" }));
     return { ok: false, status: 401, code: "invalid_token", message: "The Google sign-in token was not accepted." };
   }
   const nowIso = now.toISOString();

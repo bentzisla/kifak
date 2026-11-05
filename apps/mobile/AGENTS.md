@@ -15,7 +15,7 @@ Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
 ```bash
 npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
 npx expo start              # start the dev server
-# (no lint step: this project has no ESLint config, and `npx expo lint` would only offer to install one; do not run it)
+pnpm lint                   # from the repo root: ESLint for the whole workspace (eslint.config.mjs); not `npx expo lint`
 npx tsc --noEmit            # typecheck (or `pnpm typecheck` from the repo root)
 pnpm --filter @app/mobile test   # Vitest (pure and data layers)
 npx expo-doctor             # diagnose dependency and config issues

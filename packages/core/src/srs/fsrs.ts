@@ -88,7 +88,13 @@ export function review(card: CardJson, grade: Grade, now: Date, opts: ReviewOpti
   // review from a device whose clock was ahead). Review at the last-review time instead of losing the session.
   const last = card.last_review ? Date.parse(card.last_review) : NaN;
   const at = Number.isFinite(last) && last > now.getTime() ? new Date(last) : now;
-  return toJson(s.next(fromJson(card), at, RATINGS[grade]).card);
+  const next = toJson(s.next(fromJson(card), at, RATINGS[grade]).card);
+  // A lapse is forgetting across an interval (ADR 0008 §2). Without short-term steps (D1) ts-fsrs counts every `again` of
+  // a review card as one, also a second, third or fourth failure on the same FSRS day, so one bad afternoon made a
+  // permanent leech (audit SRS-02). An `again` on the day of the card's last review adds none: at most the first failure
+  // after an interval counts. Applied here, so live grading and `replayCard` agree.
+  if (grade === 'again' && card.state === State.Review && next.elapsed_days === 0) next.lapses = card.lapses;
+  return next;
 }
 
 /**

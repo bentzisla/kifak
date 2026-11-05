@@ -4,7 +4,9 @@ import {
   matchHeTiles,
   matchTiles,
   matchTyped,
+  nearestCandidate,
   nearestDiff,
+  wordDiff,
   normalizeArabic,
   knownWordTokens,
   normalizeTranslit,
@@ -12,8 +14,10 @@ import {
   scoreSpeech,
   slashAlternatives,
   subjectDrop,
+  type AddressNumber,
   type DiffSegment,
   type InputMode,
+  type WordDiff,
   type Verdict,
   withOptionalYom,
 } from '../answer-match';
@@ -54,6 +58,11 @@ export interface AnswerContext extends TestedItemsOptions {
    * 3–4 letters that makes one of these is wrong, not a typo. Absent: the lexicon's words (cached per lexicon).
    */
   knownWords?: ReadonlySet<string>;
+  /**
+   * A reading-drill unit (`Unit.readingDrill`, ADR 0025 §6): the point is the letter, so a typed answer that would be
+   * "almost" (a slip of one letter) is wrong. Choice and speaking verdicts are unchanged (they are never "almost").
+   */
+  strictLetters?: boolean;
 }
 
 const lexiconWords = new WeakMap<object, ReadonlySet<string>>();
@@ -128,6 +137,13 @@ export interface CheckResult {
    * Never graded (item blame is `blamed`).
    */
   typedDiff?: DiffSegment[];
+  /**
+   * An "almost" or wrong typed answer, word by word against the accepted answer it was compared with (`wordDiff`): the
+   * feedback sheet marks whole words and says which word stands for which. Display only, never graded.
+   */
+  words?: WordDiff[];
+  /** An "almost" typed answer that addresses the other number (`TypedResult.addressNumber`): the number the learner wrote. */
+  addressNumber?: AddressNumber;
   /** dialogue: one result per user task line. story: one result per answered check, in the answer's order. */
   lines?: CheckResult[];
   /**
@@ -362,7 +378,8 @@ export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconI
     case 'tip_card':
       break;
     case 'listen_select':
-      typeof exercise.prompt === 'string' ? add([exercise.prompt]) : ar(exercise.prompt);
+      if (typeof exercise.prompt === 'string') add([exercise.prompt]);
+      else ar(exercise.prompt);
       break;
     case 'read_select':
       ar(exercise.prompt);
@@ -385,7 +402,8 @@ export function testedItems(exercise: Exercise, lexicon: Record<string, LexiconI
       ar(exercise.prompt);
       break;
     case 'listen_type':
-      typeof exercise.audio === 'string' ? add([exercise.audio]) : ar(exercise.audio);
+      if (typeof exercise.audio === 'string') add([exercise.audio]);
+      else ar(exercise.audio);
       strs(exercise.answers);
       break;
     case 'match_pairs':
@@ -579,11 +597,22 @@ function typed(
 ): CheckResult {
   const candidates = mode === 'ar' ? arCandidates : translitCandidates;
   const r = matchTyped(text, candidates, mode, mode === 'ar' ? { rivals: arRivals, knownWords } : { knownWords });
-  if (r.diff) return { verdict: r.verdict, correctAnswer, diff: r.diff };
+  if (r.diff) {
+    const words = r.matched !== undefined ? wordDiff(text, r.matched, mode) : undefined;
+    return {
+      verdict: r.verdict,
+      correctAnswer,
+      diff: r.diff,
+      ...(words ? { words } : {}),
+      ...(r.addressNumber ? { addressNumber: r.addressNumber } : {}),
+    };
+  }
   if (r.verdict !== 'wrong') return { verdict: r.verdict, correctAnswer };
   const blamed = typedBlame(text, mode, candidates, translitArabic);
   const typedDiff = nearestDiff(text, candidates, mode);
-  return { verdict: 'wrong', correctAnswer, ...(blamed ? { blamed } : {}), ...(typedDiff ? { typedDiff } : {}) };
+  const nearest = nearestCandidate(text, candidates, mode);
+  const words = nearest !== undefined ? wordDiff(text, nearest, mode) : undefined;
+  return { verdict: 'wrong', correctAnswer, ...(blamed ? { blamed } : {}), ...(typedDiff ? { typedDiff } : {}), ...(words ? { words } : {}) };
 }
 
 /**
@@ -814,6 +843,20 @@ function checkStoryLine(line: StoryLine, a: SimpleAnswer): CheckResult {
 
 /** Grade one answer. Throws for intro_card / grammar_tip (not graded) or a mismatched answer kind. */
 export function checkAnswer(exercise: Exercise, answer: Answer, ctx: AnswerContext): CheckResult {
+  const result = checkAnswerLoose(exercise, answer, ctx);
+  return ctx.strictLetters ? strictLetters(result) : result;
+}
+
+/** `ctx.strictLetters`: every "almost" verdict (the result's and its lines') becomes wrong; the diffs stay for the sheet. */
+function strictLetters(result: CheckResult): CheckResult {
+  const lines = result.lines?.map(strictLetters);
+  // A dialogue is "almost" exactly when a line is "almost" and none is wrong, so it becomes wrong with that line.
+  const verdict: Verdict = result.verdict === 'almost' ? 'wrong' : result.verdict;
+  if (verdict === result.verdict && lines === undefined) return result;
+  return { ...result, verdict, ...(lines ? { lines } : {}) };
+}
+
+function checkAnswerLoose(exercise: Exercise, answer: Answer, ctx: AnswerContext): CheckResult {
   const g = ctx.addressGender;
   switch (exercise.kind) {
     case 'intro_card':

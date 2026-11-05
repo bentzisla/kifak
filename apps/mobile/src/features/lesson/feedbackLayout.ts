@@ -1,4 +1,7 @@
 import type { Exercise, LexiconItem } from '@app/content-schema';
+import type { WordDiff } from '@app/core';
+
+import { isArabicAnswer } from './arabicAnswer';
 
 /**
  * Height budget of the feedback sheet's scrolling body (the "למה?" explanation, the correct answer, diffs).
@@ -53,4 +56,31 @@ export function listenMeaning(exercise: Exercise, lexicon: Readonly<Record<strin
   const authored = exercise.meaningHe?.trim();
   if (authored) return authored;
   return typeof exercise.audio === 'string' ? lexicon[exercise.audio]?.he[0] : undefined;
+}
+
+/** How many word changes the feedback sheet spells out; more than that and the marked words say it better. */
+export const WORD_CHANGE_LINES_MAX = 3;
+
+/**
+ * The plain-language lines under a typed answer that was almost or wrong (Ben, 2026-11-02: a bare "החסר: و" did not say
+ * that the و was the end of وإنتو): which word was written instead of which, which word is missing or extra, and a note
+ * when a word addresses one person where the answer addresses several (or the reverse). Hebrew copy with `{ar:…}` marks
+ * (a transliteration word is `{b:…}`), for `AppText`. Empty when the answer has too many changes to list
+ * (`WORD_CHANGE_LINES_MAX`): the marked words carry it alone then.
+ */
+export function wordChangeLines(words: readonly WordDiff[] | undefined): string[] {
+  if (!words) return [];
+  const changes = words.filter((w) => w.type !== 'same');
+  if (changes.length === 0 || changes.length > WORD_CHANGE_LINES_MAX) return [];
+  const mark = (w: string) => (isArabicAnswer(w) ? `{ar:${w}}` : `{b:${w}}`);
+  const lines: string[] = [];
+  for (const w of changes) {
+    if (w.type === 'changed') {
+      lines.push(`כתבת ${mark(w.typed)} במקום ${mark(w.expected)}`);
+      if (w.addressNumber === 'sg') lines.push(`${mark(w.typed)} פונה לאדם אחד, וכאן פונים לכמה אנשים`);
+      if (w.addressNumber === 'pl') lines.push(`${mark(w.typed)} פונה לכמה אנשים, וכאן פונים לאדם אחד`);
+    } else if (w.type === 'missing') lines.push(`חסרה המילה ${mark(w.expected)}`);
+    else if (w.type === 'extra') lines.push(`המילה ${mark(w.typed)} מיותרת`);
+  }
+  return lines;
 }

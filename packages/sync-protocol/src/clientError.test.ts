@@ -23,7 +23,7 @@ describe("ClientErrorReport", () => {
 
   it("accepts every platform and kind and nothing else", () => {
     for (const platform of ["android", "ios", "web"]) expect(ok({ ...report, platform })).toBe(true);
-    for (const kind of ["render", "init", "unhandled", "promise"]) expect(ok({ ...report, kind })).toBe(true);
+    for (const kind of ["render", "init", "unhandled", "promise", "sign-in"]) expect(ok({ ...report, kind })).toBe(true);
     expect(ok({ ...report, platform: "windows" })).toBe(false);
     expect(ok({ ...report, kind: "fatal" })).toBe(false);
   });

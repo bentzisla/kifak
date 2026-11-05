@@ -1,15 +1,19 @@
 export { normalizeArabic, normalizeArabicCarrier } from './arabic';
 export { basOrderVariants, expandBasAnswers, type AnswerScript } from './bas-order';
 export { subjectDrop } from './subject-drop';
+export { dialectVariants, withDialectVariants } from './dialect-variants';
 export { optionalYomVariants, withOptionalYom } from './optional-words';
 export { slashAlternatives } from './alternatives';
 export { otherGenderArabic } from './rivals';
 export { knownWordTokens } from './known-words';
 export { normalizeTranslit } from './translit';
 export { levenshtein, diffChars, type DiffSegment } from './distance';
+export { addressNumberSwap, type AddressNumber } from './address-number';
+export { wordDiff, type WordDiff } from './word-diff';
 export {
   matchTyped,
   nearestDiff,
+  nearestCandidate,
   blameTypedWords,
   matchTiles,
   matchHeTiles,

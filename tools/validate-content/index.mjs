@@ -18,6 +18,7 @@ import {
 import { arabicTiles, normalizeArabic, stripHebrewForTiles } from './answer-normalize.mjs';
 import { checkTranslitTree } from './translit-check.mjs';
 import { checkLevelVocab } from './level-vocab.mjs';
+import { isReadingLetter, lettersNotIn } from './letters.mjs';
 
 const LEXICON_KINDS = ['word', 'chunk', 'frame', 'grammar'];
 const REVIEW_STATUSES = ['draft', 'model_reviewed', 'native_approved'];
@@ -467,6 +468,21 @@ function validateUnit(ctx, file, unit) {
     });
   }
   if (!Array.isArray(unit.lessons) || unit.lessons.length === 0) report.error(file, 'lessons', 'Unit.lessons must be a non-empty array');
+  // ADR 0025 §8: a reading unit (Section 0, `readingDrill: true`) declares the letters it teaches.
+  if (unit.readingDrill !== undefined && typeof unit.readingDrill !== 'boolean') {
+    report.error(file, 'readingDrill', 'Unit.readingDrill must be true or false');
+  } else if (unit.readingDrill && unit.section !== 0) {
+    report.error(file, 'readingDrill', 'readingDrill is only for the reading units of Section 0 (ADR 0025 §1)');
+  } else if (unit.readingDrill && (!Array.isArray(unit.newLetters) || unit.newLetters.length === 0)) {
+    report.error(file, 'newLetters', 'a reading unit lists the letters it teaches in newLetters (ADR 0025 §4)');
+  }
+  if (unit.newLetters !== undefined) {
+    if (!unit.readingDrill) report.error(file, 'newLetters', 'newLetters is only for a reading unit (readingDrill: true)');
+    if (!Array.isArray(unit.newLetters)) report.error(file, 'newLetters', 'Unit.newLetters must be an array of letters');
+    else unit.newLetters.forEach((l, i) => {
+      if (typeof l !== 'string' || [...l].length !== 1 || !isReadingLetter(l)) report.error(file, `newLetters[${i}]`, `not a letter the reading track teaches: ${JSON.stringify(l)}`);
+    });
+  }
   // ADR 0015 §1a: per-character voices are ElevenLabs only (char:<id> keys), so only a unit from u25 on (§5a) may opt in,
   // and every unit from u27 on (the first new units after Ben's request) must. Section 0 (u00, all ElevenLabs, a third voice
   // for its minimal pairs) may too.
@@ -1225,11 +1241,13 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
 
   // Production ratio (L2 onward); denominator excludes intro_card and grammar_tip.
   const num = Number((/l(\d+)$/.exec(fileLessonKey) || [])[1] || (/\.l(\d+)$/.exec(lesson.id || '') || [])[1] || 1);
-  // Section 0 (docs/07 U00) is listening and discrimination only: no vocabulary to recall, so neither the say_he_to_ar
-  // coverage nor the production ratio applies.
-  const soundsOnly = unit?.section === 0;
+  // Section 0's sounds unit (docs/07 U00) is listening and discrimination only: no vocabulary to recall, so neither the
+  // say_he_to_ar coverage nor the production ratio applies. A reading unit (ADR 0025 §8) has no vocabulary either (no
+  // say_he_to_ar coverage) but is production from lesson 2 like any unit.
+  const readingUnit = unit?.section === 0 && unit?.readingDrill === true;
+  const soundsOnly = unit?.section === 0 && !readingUnit;
   // ADR 0017 §5 / ADR 0019 §1 coverage (an error, see SAY_HE_TO_AR_COVERAGE).
-  if (ctx.sayHeToArCoverage && !isStoryLesson && !soundsOnly) {
+  if (ctx.sayHeToArCoverage && !isStoryLesson && unit?.section !== 0) {
     const have = exercises.filter((e) => isObj(e) && e.kind === 'say_he_to_ar').length;
     const [, need] = SAY_HE_TO_AR_MIN.find(([from]) => num >= from) || [0, 0];
     if (have < need) report.error(file, 'exercises', `lesson ${fileLessonKey} has ${have} say_he_to_ar (ADR 0017 §5: at least ${need} from l${SAY_HE_TO_AR_MIN.find(([from]) => num >= from)[0]} on)`);
@@ -1361,6 +1379,30 @@ function checkIntroducedIn(ctx, unitLessons) {
   }
 }
 
+/**
+ * ADR 0025 §2: a reading lesson's Arabic uses only letters its unit or an earlier reading unit teaches (`newLetters`).
+ * Reading units are validated in directory order (r01 … r06), so `ctx.readingLetters` holds the letters taught so far.
+ * Teaching text (`tip_card`, `grammar_tip`) may show any letter: it is read to the learner, not by them.
+ */
+function checkReadingLetters(ctx, loadedLessons, unit) {
+  ctx.readingLetters ??= new Set();
+  for (const l of Array.isArray(unit.newLetters) ? unit.newLetters : []) if (typeof l === 'string') ctx.readingLetters.add(l);
+  const known = ctx.readingLetters;
+  for (const { file, lesson } of loadedLessons) {
+    (Array.isArray(lesson.exercises) ? lesson.exercises : []).forEach((ex, i) => {
+      if (!isObj(ex) || ex.kind === 'tip_card' || ex.kind === 'grammar_tip') return;
+      const visit = (node, where) => {
+        if (typeof node === 'string') {
+          const missing = lettersNotIn(node, known);
+          if (missing.length > 0) ctx.report.error(file, where, `uses letters not taught yet (${missing.join(' ')}): ${node}`);
+        } else if (Array.isArray(node)) node.forEach((v, k) => visit(v, `${where}[${k}]`));
+        else if (isObj(node)) for (const [k, v] of Object.entries(node)) visit(v, `${where}.${k}`);
+      };
+      visit(ex, `exercises[${i}]`);
+    });
+  }
+}
+
 export function validate(contentDir, options = {}) {
   const report = new Report();
   const ctx = {
@@ -1461,6 +1503,7 @@ export function validate(contentDir, options = {}) {
         } catch (e) { report.error(rel(lf), '', e.message); }
       }
       warnUngradedNewItems(ctx, loadedLessons, unit);
+      if (isObj(unit) && unit.section === 0 && unit.readingDrill === true) checkReadingLetters(ctx, loadedLessons, unit);
       recallUnits.push(unitRecallTexts(rel(unitFile), loadedLessons, unit));
 
       // Unit newItems should be covered by some lesson's newItems

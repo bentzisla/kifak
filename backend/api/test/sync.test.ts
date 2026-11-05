@@ -1,5 +1,5 @@
 import { mergePrefs } from "@app/core";
-import { MAX_PULL_EVENTS, MAX_SESSIONS_PER_DAY, MAX_XP_PER_SESSION, SyncResponse, type PrefsEvent, type SessionEvent } from "@app/sync-protocol";
+import { MAX_PULL_EVENTS, MAX_SESSIONS_PER_DAY, MAX_XP_PER_SESSION, SyncResponse, type PrefsEvent } from "@app/sync-protocol";
 import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { MAX_EVENT_BYTES_PER_USER, MAX_EVENTS_PER_USER } from "../src/sync/limits";

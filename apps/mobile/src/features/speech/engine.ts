@@ -21,7 +21,7 @@ export function getSpeechModule(): SpeechModule | null {
   if (Platform.OS === 'web') return null;
   if (moduleRef !== undefined) return moduleRef;
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
+     
     moduleRef = (require('expo-speech-recognition') as typeof import('expo-speech-recognition')).ExpoSpeechRecognitionModule ?? null;
   } catch {
     moduleRef = null;

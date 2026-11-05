@@ -15,6 +15,7 @@ import {
   levelsOf,
   recordOutcome,
   shouldHideTranslit,
+  translitStartsHidden,
   skillOf,
   transformExercise,
   type ChallengeLevel,
@@ -548,5 +549,32 @@ describe('typed answers may add the subject pronoun of the Hebrew prompt', () =>
     expect(out.answers).toEqual(['مش رايح', 'إنتَ مش رايح']);
     expect(typed(synth('אנחנו הולכים', 'رايحين', 'רַאיחִין')).answers).toEqual(['رايحين', 'إحنا رايحين']);
     expect(typed(synth('אתם הולכים', 'رايحين', 'רַאיחִין')).answers).toEqual(['رايحين', 'إنتو رايحين']);
+  });
+});
+
+describe('translitStartsHidden (audit PED-03, D1)', () => {
+  const auto = (section: number, singleItem: boolean, itemStability?: number) =>
+    translitStartsHidden({ globalPref: null, section, singleItem, itemStability });
+
+  it('a new or weak item keeps its transliteration in every section, a known one fades in every section', () => {
+    for (const section of [1, 2, 3, 4]) {
+      expect(auto(section, true, undefined)).toBe(false);
+      expect(auto(section, true, 20.9)).toBe(false);
+      expect(auto(section, true, 21)).toBe(true);
+    }
+  });
+
+  it('a sentence shows it in sections 0-2 and starts behind the reveal from section 3', () => {
+    expect(auto(0, false)).toBe(false);
+    expect(auto(2, false)).toBe(false);
+    expect(auto(3, false)).toBe(true);
+    expect(auto(4, false)).toBe(true);
+  });
+
+  it('an explicit setting always wins', () => {
+    for (const globalPref of [true, false]) {
+      expect(translitStartsHidden({ globalPref, section: 4, singleItem: false, itemStability: undefined })).toBe(false);
+      expect(translitStartsHidden({ globalPref, section: 1, singleItem: true, itemStability: 300 })).toBe(false);
+    }
   });
 });

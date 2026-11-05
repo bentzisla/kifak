@@ -723,7 +723,10 @@ describe('convergence of two devices (property tests, 200 random event logs)', {
         const p = r.next();
         if (p < 0.4) a.push(e);
         else if (p < 0.8) b.push(e);
-        else (a.push(e), b.push(e)); // seen by both devices
+        else {
+          a.push(e); // seen by both devices
+          b.push(e);
+        }
       }
       const deviceA = r.shuffle(a);
       const deviceB = r.shuffle(b);

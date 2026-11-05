@@ -4,9 +4,18 @@ import type { CardJson } from './fsrs';
 import { LEECH_LAPSES } from './importance';
 import type { ItemState } from './practice';
 
-/** A leech keeps being forgotten (>= 4 lapses, ADR 0008 §2): it is re-taught rather than reviewed again as is. */
+/**
+ * A leech recovers once its stability is back at this many days (the transliteration-fade threshold): FSRS lapses never
+ * go down, so without it a word failed four times long ago stayed a leech forever (audit SRS-03, decision D10).
+ */
+export const LEECH_RECOVERED_STABILITY_DAYS = 21;
+
+/**
+ * A leech keeps being forgotten (>= 4 lapses, ADR 0008 §2) and is not yet held again (stability < 21 days): it is
+ * re-taught rather than reviewed again as is. It is a current state, not a history.
+ */
 export function isLeech(card: CardJson): boolean {
-  return card.lapses >= LEECH_LAPSES;
+  return card.lapses >= LEECH_LAPSES && card.stability < LEECH_RECOVERED_STABILITY_DAYS;
 }
 
 /** The leeches among `states`, most lapses first (ties by itemId for determinism). */

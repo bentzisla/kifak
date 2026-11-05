@@ -1,0 +1,128 @@
+[
+ {
+  "key": "42b30cca32b597f1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أسبوعين",
+  "sent": "أسبوعين"
+ },
+ {
+  "key": "952e1ba9f5901a83",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شهرين",
+  "sent": "شهرين"
+ },
+ {
+  "key": "26865d18dfea1382",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "سنتين",
+  "sent": "سنتين"
+ },
+ {
+  "key": "4b7b7be6dff8b991",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أسابيع",
+  "sent": "أسابيع"
+ },
+ {
+  "key": "7cdb41e6e3078027",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "أشهر",
+  "sent": "أشهُر"
+ },
+ {
+  "key": "32ed23346d8cdf0f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "نصّ الليل",
+  "sent": "نُصّ الليل"
+ },
+ {
+  "key": "09220fa2e0c54503",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "المغرب",
+  "sent": "المغرب"
+ },
+ {
+  "key": "4ba3691ea31d5e53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "قبل أسبوعين",
+  "sent": "أَبْل أسبوعين"
+ },
+ {
+  "key": "e875549dac5861c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد شهرين",
+  "sent": "بَعْدْ شهرين"
+ },
+ {
+  "key": "d7899660917b7b53",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t19",
+  "ar": "قبل ثلاث أسابيع",
+  "sent": "أَبْل تلات أسا-بيع"
+ },
+ {
+  "key": "79831c0a67372263",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بكرا نصّ الليل",
+  "sent": "بكرا نصّ الليل"
+ },
+ {
+  "key": "314f47cd5b2ef03d",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "إيمتى الموعد؟",
+  "sent": "إيمتى الموعد؟"
+ },
+ {
+  "key": "0998a96289ad69b1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بعد أسبوعين",
+  "sent": "بَعْدْ أسبوعين"
+ },
+ {
+  "key": "8cd6f719fd998813",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "الموعد بعد أسبوعين",
+  "sent": "الموعد بَعْدْ أسبوعين"
+ }
+]

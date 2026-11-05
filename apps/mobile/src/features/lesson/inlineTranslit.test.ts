@@ -1,0 +1,108 @@
+import type { ArText, CourseBundle } from '@app/content-schema';
+import { resolveGender, splitRich } from '@app/core';
+import { describe, expect, it } from 'vitest';
+
+import course from '../../../../../generated/content/course.json';
+import { lexicon } from '@/data/content';
+
+import { arTextsOf, inlineTranslit, wordTranslits } from './inlineTranslit';
+
+const bundle = course as unknown as CourseBundle;
+const words = (s: string) => s.split(/\s+/).filter(Boolean);
+
+/** Every Arabic tile bank of the course: tile_build, a dialogue line's tiles, a story's build check. */
+function tileBanks(): { text: ArText; distractors: string[]; where: string }[] {
+  const out: { text: ArText; distractors: string[]; where: string }[] = [];
+  const walk = (o: unknown, where: string): void => {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o)) return o.forEach((x) => walk(x, where));
+    const r = o as Record<string, any>;
+    if (r.kind === 'tile_build') out.push({ text: r.answer, distractors: r.distractors ?? [], where });
+    else if (Array.isArray(r.distractors) && r.text?.ar) out.push({ text: r.text, distractors: r.distractors, where });
+    if (r.check?.kind === 'build' && r.text?.ar) out.push({ text: r.text, distractors: r.check.distractors ?? [], where });
+    for (const v of Object.values(r)) walk(v, typeof r.id === 'string' ? r.id : where);
+  };
+  walk(bundle.units, '');
+  return out;
+}
+
+describe('wordTranslits: every Arabic tile has a transliteration', () => {
+  it('الحمد and لله, cut out of the one-word «אִלְחַמְדִלְלַה», each get one (Ben 2026-11-03, u01.l3)', () => {
+    const text = { ar: 'منيح، الحمد لله', heTranslit: 'מְנִיח, אִלְחַמְדִלְלַה' };
+    const m = wordTranslits(text, 'm', ['مسا'], lexicon);
+    expect(m.get('منيح،')).toBeTruthy();
+    expect(m.get('الحمد')).toBeTruthy();
+    expect(m.get('لله')).toBeTruthy();
+    expect(m.get('مسا')).toBeTruthy();
+  });
+
+  it('the sentence transliteration still wins when it lines up', () => {
+    const m = wordTranslits({ ar: 'صباح الخير', heTranslit: 'צַבַּאח אִלְח׳ֵיר' }, 'm', [], lexicon);
+    expect(m.get('صباح')).toBe('צַבַּאח');
+    expect(m.get('الخير')).toBe('אִלְח׳ֵיר');
+  });
+
+  it('holds for every tile of the course, both genders', () => {
+    const banks = tileBanks();
+    expect(banks.length).toBeGreaterThan(300);
+    const missing: string[] = [];
+    for (const b of banks) {
+      for (const g of ['m', 'f'] as const) {
+        const t = resolveGender(b.text, g);
+        const m = wordTranslits(t, g, b.distractors, lexicon);
+        for (const w of [...words(t.ar), ...b.distractors]) if (!m.get(w)) missing.push(`${b.where}: ${w}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+});
+
+describe('inlineTranslit: Arabic quoted in an explanation', () => {
+  it('منيح / منيحة in the u01 note get their lexicon transliteration', () => {
+    expect(inlineTranslit('منيح', 'm', lexicon)).toBe('מְנִיח');
+    expect(inlineTranslit('منيحة', 'm', lexicon)).toBe('מְנִיחַה');
+  });
+
+  it("the exercise's own text wins over the rules, and a part of it lines up word for word", () => {
+    const ctx = [{ ar: 'كيفِك سميرة؟', heTranslit: 'כִּיפִכּ סַמִירַה?' }];
+    expect(inlineTranslit('كيفِك سميرة؟', 'm', lexicon, ctx)).toBe('כִּיפִכּ סַמִירַה');
+    expect(inlineTranslit('سميرة', 'm', lexicon, ctx)).toBe('סַמִירַה');
+  });
+
+  it('falls back to the rules for a word nobody transliterated', () => {
+    expect(inlineTranslit('يا سميرة', 'm', lexicon)).toMatch(/סמירה/);
+  });
+
+  it('gives nothing for a lone letter or a written-out suffix', () => {
+    expect(inlineTranslit('ق', 'm', lexicon)).toBeUndefined();
+    expect(inlineTranslit('ـِك', 'm', lexicon)).toBeUndefined();
+  });
+
+  it('every {ar:…} word in the course notes and tips has one, or is a letter or suffix', () => {
+    const missing: string[] = [];
+    const walk = (o: unknown): void => {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) return o.forEach(walk);
+      const r = o as Record<string, unknown>;
+      for (const k of ['explainHe', 'bodyHe']) {
+        if (typeof r[k] !== 'string') continue;
+        const ctx = arTextsOf(r);
+        for (const p of splitRich(r[k] as string)) {
+          if (p.type !== 'ar') continue;
+          const letters = p.text.match(/[ء-ي]/g)?.length ?? 0;
+          if (letters >= 2 && !p.text.includes('ـ') && !inlineTranslit(p.text, 'm', lexicon, ctx)) missing.push(p.text);
+        }
+      }
+      Object.values(r).forEach(walk);
+    };
+    walk(bundle.units);
+    expect(missing).toEqual([]);
+  });
+});
+
+describe('arTextsOf', () => {
+  it('collects the texts of an exercise with their gender variants', () => {
+    const ex = { kind: 'x', target: { ar: 'a', heTranslit: 'א', byGender: { m: { ar: 'b', heTranslit: 'ב' }, f: { ar: 'c', heTranslit: 'ג' } } } };
+    expect(arTextsOf(ex).map((t) => t.ar)).toEqual(['a', 'b', 'c']);
+  });
+});

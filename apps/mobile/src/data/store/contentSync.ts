@@ -207,13 +207,26 @@ async function doRefresh(opts: RefreshContentOptions & { auto?: { at: number } }
   const missing = wanted.filter(notOnDevice);
 
   const gate = downloadGate(await getConnection(), { allowCellular: get().downloadOnCellular, ...(opts.force !== undefined ? { force: opts.force } : {}) });
+  // On mobile data the units the learner already played still download: the app no longer bundles them, and waiting
+  // for Wi-Fi hid finished units and their reviews (Ben, 2026-11-04). The current and look-ahead units wait for Wi-Fi
+  // as before (the Learn screen marks them "ממתינה להורדה").
+  const essential =
+    !gate.ok && gate.reason === 'wifi' && !opts.unitIds
+      ? missing.filter((id) => !bundledUnitIds.includes(id) && plan.some((e) => e.unitId === id && e.reason === 'completed'))
+      : [];
   if (!gate.ok) {
     for (const id of missing) {
+      if (essential.includes(id)) continue;
       sync.failed.delete(id);
       sync.queued.set(id, gate.reason);
     }
-    publishStatus();
-    return;
+    if (essential.length === 0) {
+      publishStatus();
+      return;
+    }
+    // Fetch the essential units now; the rest stays queued for Wi-Fi (`retryWaitingDownloads`).
+    wanted = wanted.filter((id) => !missing.includes(id) || essential.includes(id));
+    missing.splice(0, missing.length, ...essential);
   }
 
   if (opts.auto) sync.lastAutoAt = opts.auto.at; // only a refresh that reaches the server counts for the 10 minutes
@@ -230,7 +243,8 @@ async function doRefresh(opts: RefreshContentOptions & { auto?: { at: number } }
       warnOnce(`refresh:${summary.error ?? 'storage'}`, `refresh failed (${summary.error ?? 'storage'}): ${summary.message ?? ''}`);
     } else if (summary.status !== 'skipped') {
       for (const id of wanted) sync.failed.delete(id);
-      sync.lastRequestedKey = key;
+      // A partial run (the look-ahead still waits for Wi-Fi) must not make the next automatic refresh a no-op.
+      if (essential.length === 0) sync.lastRequestedKey = key;
     }
   } catch (e) {
     for (const id of missing) sync.failed.set(id, 'storage');

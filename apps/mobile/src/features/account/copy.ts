@@ -48,6 +48,10 @@ export const copy = {
   signInSuccess: '{מחובר|מחוברת}. ההתקדמות נשמרת בחשבון.',
   signInMerged: 'מצאנו התקדמות בחשבון ואיחדנו אותה עם המכשיר הזה.', // account.signIn.merged
   emailLabel: 'אימייל',
+  syncHint: {
+    text: 'לא מסונכרן', // account.syncHint.text (the chip beside the streak on Learn)
+    label: 'לא מסונכרן: ההתקדמות נשמרת רק במכשיר הזה. פתיחת החשבון להתחברות מחדש', // account.syncHint.label
+  },
   sync: {
     title: 'סנכרון', // account.sync.title
     last: (ago: string) => `סונכרן ${ago}`, // account.sync.last
@@ -118,6 +122,7 @@ export const copy = {
     serverTitle: 'משהו השתבש אצלנו',
     serverBody: 'ההתקדמות שלך שמורה במכשיר. {נסה|נסי} שוב בעוד כמה דקות.',
     googleBody: 'ההתחברות עם Google לא הושלמה. {נסה|נסי} שוב.',
+    misconfigured: 'ההתחברות עם Google לא עובדת כרגע בגלל תקלה אצלנו, לא אצלך. דיווח עליה כבר נשלח אלינו. ההתקדמות שלך שמורה במכשיר.', // account.error.misconfigured
     unverified: 'כתובת האימייל בחשבון Google הזה לא מאומתת. {אמת|אמתי} אותה ב-Google {ונסה|ונסי} שוב.', // account.error.unverified
     gisLoad: 'לא הצלחנו לטעון את כפתור ההתחברות של Google. {בדוק|בדקי} את החיבור {ונסה|ונסי} שוב.',
     cancelledA11y: 'ההתחברות בוטלה',

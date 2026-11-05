@@ -1,0 +1,722 @@
+[
+ {
+  "key": "26f50864d9ebe449",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في",
+  "sent": "في"
+ },
+ {
+  "key": "3f3ed83adb973234",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في ؟",
+  "sent": "في ؟"
+ },
+ {
+  "key": "b0497af9d477cc91",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في",
+  "sent": "آه، في"
+ },
+ {
+  "key": "2c5cedb66dea6dcf",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في",
+  "sent": "ما في"
+ },
+ {
+  "key": "1e9c00503dd1b134",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "واي فاي",
+  "sent": "واي فاي"
+ },
+ {
+  "key": "c657e00ead7e1593",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في واي فاي؟",
+  "sent": "في واي فاي؟"
+ },
+ {
+  "key": "fd45742f3270af9d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في حليب؟",
+  "sent": "في حليب؟"
+ },
+ {
+  "key": "cbd2840f87caf910",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في واي فاي",
+  "sent": "ما في واي فاي"
+ },
+ {
+  "key": "0f5db67033e4907a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في حمّام؟",
+  "sent": "في حمّام؟"
+ },
+ {
+  "key": "0b95586c74165a62",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في حليب",
+  "sent": "ما في حليب"
+ },
+ {
+  "key": "023728615cc5e400",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي",
+  "sent": "عندي"
+ },
+ {
+  "key": "846a1dc57f3ee594",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندَك ؟",
+  "sent": "عندَك ؟"
+ },
+ {
+  "key": "110713a519ad9b53",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندِك ؟",
+  "sent": "عندِك ؟"
+ },
+ {
+  "key": "11efdbf9332c0512",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عندي",
+  "sent": "ما عندي"
+ },
+ {
+  "key": "8c4a45f610e3d8a8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي",
+  "sent": "آه، عندي"
+ },
+ {
+  "key": "c35692d9b62815d5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "فكّة",
+  "sent": "فكِّهْ"
+ },
+ {
+  "key": "e358689ded4f12d3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وقت",
+  "sent": "وَءْت"
+ },
+ {
+  "key": "59c7f311dee16bfe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "جوّال",
+  "sent": "جوّال"
+ },
+ {
+  "key": "fada766e939813c6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي وقت",
+  "sent": "عندي وَءْت"
+ },
+ {
+  "key": "9bb17e39a2ae8cbe",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "ما عندي فكّة",
+  "sent": "ما عندي فَكِّه"
+ },
+ {
+  "key": "60d386ff136b6a63",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندِك وقت يا سميرة؟",
+  "sent": "عندِك وَءْت يا سميرة؟"
+ },
+ {
+  "key": "932d6683e98c2f98",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "عندَك وقت؟",
+  "sent": "عِنْدَكْ وَءْت؟"
+ },
+ {
+  "key": "fcdcece82c63f279",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t4",
+  "ar": "عندِك وقت؟",
+  "sent": "عندِكْ وَءْت؟"
+ },
+ {
+  "key": "56fc2e1acf8ac20c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي وقت",
+  "sent": "لأ، ما عندي وَءْت"
+ },
+ {
+  "key": "b7216c14d4c5d7b2",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t2",
+  "ar": "عندَك فكّة؟",
+  "sent": "عِنْدَك فكّه؟"
+ },
+ {
+  "key": "c78d0806019e037e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي فكّة",
+  "sent": "لأ، ما عندي فكِّهْ"
+ },
+ {
+  "key": "a52454bb061d57ac",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "طاولة",
+  "sent": "طاولِهْ"
+ },
+ {
+  "key": "12876ee56bf0676e",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كرسي",
+  "sent": "كرسي"
+ },
+ {
+  "key": "d801a47edf06bc22",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شاحن",
+  "sent": "شاحن"
+ },
+ {
+  "key": "26e68861d81ceda5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "مكان",
+  "sent": "مكان"
+ },
+ {
+  "key": "d7b77076f203494f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي شاحن",
+  "sent": "عندي شاحن"
+ },
+ {
+  "key": "1c78b7441e0c459a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "في مكان؟",
+  "sent": "في مكان؟"
+ },
+ {
+  "key": "8efc4292540e8673",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t7",
+  "ar": "في طاولة؟",
+  "sent": "في طاوْلِه؟"
+ },
+ {
+  "key": "1924ac8bf08c5a9a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في كرسي",
+  "sent": "ما في كرسي"
+ },
+ {
+  "key": "d3926a630ab14c29",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "في كرسي؟",
+  "sent": "في كرسي؟"
+ },
+ {
+  "key": "c26fc90afd90e9d8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في طاولة",
+  "sent": "ما في طاولِهْ"
+ },
+ {
+  "key": "758c4378766455c1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في مكان",
+  "sent": "ما في مكان"
+ },
+ {
+  "key": "9bec728a7e6497c3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي طاولة، لو سمحت",
+  "sent": "بدّي طاولِهْ، لو سمحت"
+ },
+ {
+  "key": "09d5295283a9788f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما في",
+  "sent": "لأ، ما في"
+ },
+ {
+  "key": "30f35d617836d00f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عنده",
+  "sent": "عنده"
+ },
+ {
+  "key": "7a635ef768583921",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندها",
+  "sent": "عندها"
+ },
+ {
+  "key": "3c59873cc7540a9c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "في شاي · عندي شاي",
+  "sent": "في شاي · عندي شاي"
+ },
+ {
+  "key": "8a4af6d5e8a61e36",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّو شاي، عنده شاحن",
+  "sent": "بدّو شاي، عنده شاحن"
+ },
+ {
+  "key": "74493247ed8fbea5",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t99",
+  "ar": "بدّها قهوة، عندها جوّال",
+  "sent": "بِدّْها أَهْوِهْ، عندها جوّال"
+ },
+ {
+  "key": "e52b3dc1ef2d72e4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "كريم عنده شاحن",
+  "sent": "كريم عنده شاحن"
+ },
+ {
+  "key": "d922773c6cf387e3",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "عندها فكّة",
+  "sent": "عندها فَكِّه"
+ },
+ {
+  "key": "e83a62c0374eafa6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "أنا عندي شاحن",
+  "sent": "أنا عندي شاحن"
+ },
+ {
+  "key": "d520d0339be4e09d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندَك شاحن؟",
+  "sent": "عندَك شاحن؟"
+ },
+ {
+  "key": "13cb14ca72b99b4c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عندي وقت",
+  "sent": "ما عندي وَءْت"
+ },
+ {
+  "key": "540239bef5c3aa65",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في حليب. بدّي قهوة بس",
+  "sent": "ما في حليب. بدّي أَهْوِهْ بس"
+ },
+ {
+  "key": "e70e1c0cdb9a0995",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في قهوة، في شاي",
+  "sent": "ما في أَهْوِهْ، في شاي"
+ },
+ {
+  "key": "30c5830f81f6bb3c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندها جوّال",
+  "sent": "عندها جوّال"
+ },
+ {
+  "key": "321561cdf77c9d1a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تلفون",
+  "sent": "تلفون"
+ },
+ {
+  "key": "c5912bfaa4dcf7b7",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي تلفون",
+  "sent": "عندي تلفون"
+ },
+ {
+  "key": "1c90ee0a3356ff8a",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v3",
+  "take": "t4",
+  "ar": "لو سمحت، في طاولة؟",
+  "sent": "لو سمحت، في طاولِهْ؟"
+ },
+ {
+  "key": "5a718ddfc36d9c75",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندي طاولة",
+  "sent": "عندي طاولِهْ"
+ },
+ {
+  "key": "c3abcafd4003c18d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بدّي شاحن، لو سمحت",
+  "sent": "بدّي شاحن، لو سمحت"
+ },
+ {
+  "key": "9b8d4334e0e78241",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما عندي شاحن",
+  "sent": "ما عندي شاحن"
+ },
+ {
+  "key": "3b9536c2b2adec16",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندَك شاحن يا كريم؟",
+  "sent": "عندَك شاحن يا كريم؟"
+ },
+ {
+  "key": "9f08b8bf56350e11",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندَك جوّال؟",
+  "sent": "عندَك جوّال؟"
+ },
+ {
+  "key": "55d8a9704cd8f4d0",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندِك جوّال؟",
+  "sent": "عندِك جوّال؟"
+ },
+ {
+  "key": "9ce401d31b80f333",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، عندي جوّال",
+  "sent": "آه، عندي جوّال"
+ },
+ {
+  "key": "2c80e799e19cd00d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي جوّال",
+  "sent": "لأ، ما عندي جوّال"
+ },
+ {
+  "key": "9590ea303ea654ea",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في واي فاي",
+  "sent": "آه، في واي فاي"
+ },
+ {
+  "key": "d66c1b559574d9d0",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما في واي فاي",
+  "sent": "لأ، ما في واي فاي"
+ },
+ {
+  "key": "cc80d8e21378fe2c",
+  "gender": "f",
+  "voice": "Salma",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عندِك شاحن؟",
+  "sent": "عندِك شاحن؟"
+ },
+ {
+  "key": "d2956f3b485ff981",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي شاحن",
+  "sent": "لأ، ما عندي شاحن"
+ },
+ {
+  "key": "af64002f0125be36",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في! تفضّل.",
+  "sent": "آه، في! تفضّل."
+ },
+ {
+  "key": "338b7c30ccf2a414",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في! تفضّلي.",
+  "sent": "آه، في! تفضّلي."
+ },
+ {
+  "key": "cb92b3fa74a2090c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في واي فاي.",
+  "sent": "آه، في واي فاي."
+ },
+ {
+  "key": "30581b2c4b29f95c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "لأ، ما عندي شاحن. كريم عنده شاحن.",
+  "sent": "لأ، ما عندي شاحن. كريم عنده شاحن."
+ },
+ {
+  "key": "1fa9d629b58767e1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "شكرا كتير يا أبو سمير!",
+  "sent": "شكرا كتير يا أبو سمير!"
+ },
+ {
+  "key": "236fd836a1b1ef56",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو يا أبو سمير!",
+  "sent": "العفو يا أبو سمير!"
+ },
+ {
+  "key": "6969429311949e68",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "العفو.",
+  "sent": "العفو."
+ },
+ {
+  "key": "2779177c054706fc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ما في سكّر",
+  "sent": "ما في سُكَّر"
+ },
+ {
+  "key": "9029e2a2606c723f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في. تفضّل.",
+  "sent": "آه، في. تفضّل."
+ },
+ {
+  "key": "1ba9714e5305679d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "آه، في. تفضّلي.",
+  "sent": "آه، في. تفضّلي."
+ },
+ {
+  "key": "bdb4484449b10220",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t3",
+  "ar": "لأ، ما عندي شاحن. عندَك فكّة؟",
+  "sent": "لأ، ما عندي شاحن. عندك فَكّة؟؟"
+ },
+ {
+  "key": "b0df886bac3b1c32",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t9",
+  "ar": "لأ، ما عندي شاحن. عندِك فكّة؟",
+  "sent": "لأ، ما عندي شاحن. عندِكْ فَكِّه؟؟"
+ },
+ {
+  "key": "3b123497f2005eb4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t6",
+  "ar": "آه، عندي فكّة",
+  "sent": "آه عندي فَكِّه"
+ }
+]

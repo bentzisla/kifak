@@ -41,7 +41,7 @@ export function ProgressBar({
     animatedWidth.value = withTiming(clampedRatio, {
       duration: motion.duration.base,
     });
-  }, [clampedRatio]);
+  }, [clampedRatio, animatedWidth]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     width: `${animatedWidth.value * 100}%`,

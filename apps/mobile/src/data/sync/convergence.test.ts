@@ -70,6 +70,7 @@ describe.each(pairs)('random offline play and syncs: %s', (_name, makePair) => {
       } else {
         server.pageSize = 1 + r.int(6);
         if (r.chance(0.2)) server.failNext(new SyncTransportError('offline'));
+        // eslint-disable-next-line no-dupe-else-if -- a second, independent random draw, not the same condition
         else if (r.chance(0.2)) server.loseNextAnswer();
         await d.sync(server, clock(), { maxPushPerRequest: 1 + r.int(4) });
       }

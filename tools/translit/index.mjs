@@ -20,6 +20,11 @@
  *
  * Compare authored heTranslit with normalizeTranslit() so niqqud / geresh / finals
  * do not create false mismatches (same folding as packages/core answer-match).
+ *
+ * The app shows this transliteration where the content has none (a tile word cut out of
+ * a fused phrase, Arabic quoted in an explanation): `packages/core/src/text/translit.ts`
+ * is a TypeScript port. Change both; `translit.parity.test.ts` there fails when they
+ * differ on any Arabic string of the course.
  */
 
 const GERESH = '׳';

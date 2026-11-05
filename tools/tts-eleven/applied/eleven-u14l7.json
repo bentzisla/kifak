@@ -1,0 +1,119 @@
+[
+ {
+  "key": "479da0eef7076b39",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيتنا · بيتكو · بيتهن",
+  "sent": "بيتنا · بيتكو · بيتهن"
+ },
+ {
+  "key": "1c75448adfe78b6b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيتنا",
+  "sent": "بيتنا"
+ },
+ {
+  "key": "775d1ea060eb8a5b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيتكو",
+  "sent": "بيتكو"
+ },
+ {
+  "key": "4697d651558487a8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عيلتنا",
+  "sent": "عيلتنا"
+ },
+ {
+  "key": "e165920d1bb2c399",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولادكو",
+  "sent": "ولادكو"
+ },
+ {
+  "key": "bef968e9f27aea4c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيتنا قريب.",
+  "sent": "بيتنا أريب."
+ },
+ {
+  "key": "3cea0807d9c6277d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عيلتنا كبيرة",
+  "sent": "عيلتنا كبيرِهْ"
+ },
+ {
+  "key": "9ad9099fa3cf9dbc",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين بيتكو؟",
+  "sent": "وين بيتكو؟"
+ },
+ {
+  "key": "19c05a509b3849b8",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ولادكو هون؟",
+  "sent": "ولادكو هون؟"
+ },
+ {
+  "key": "1fd578687679f76d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "عيلتنا زغيرة.",
+  "sent": "عيلتنا زغيرِهْ."
+ },
+ {
+  "key": "eafbfaa42474ceaa",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيتنا قريب",
+  "sent": "بيتنا أريب"
+ },
+ {
+  "key": "635482416797179f",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بيتنا هون",
+  "sent": "بيتنا هون"
+ },
+ {
+  "key": "34d27ac597b51b79",
+  "gender": "m",
+  "voice": "Faris",
+  "model": "eleven_v4",
+  "take": "t5",
+  "ar": "بيتهن",
+  "sent": "بيت-هون"
+ }
+]
