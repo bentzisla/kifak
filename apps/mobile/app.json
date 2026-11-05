@@ -5,7 +5,7 @@
     "version": "1.10.3",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": ["kifak", "arabicduolingo"],
+    "scheme": "kifak",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png",

@@ -334,7 +334,6 @@ describe("scrubRoute", () => {
     expect(scrubRoute("/add/abcdefghjk")).toBe("/add/:param");
     expect(scrubRoute("/add/dana/extra")).toBe("/add/:param/:param");
     expect(scrubRoute("kifak://add/ABCDEFGHJK")).toBe("/add/:param");
-    expect(scrubRoute("arabicduolingo://add/ABCDEFGHJK")).toBe("/add/:param"); // the old scheme still opens the app
     expect(scrubRoute("/I/xyz")).toBe("/I/:param");
   });
 

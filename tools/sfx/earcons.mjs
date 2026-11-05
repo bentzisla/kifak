@@ -2,7 +2,7 @@
 /**
  * Writes the two listening earcons (docs/03-design-system.md §8, sfx.micOn / sfx.micOff) to apps/mobile/assets/sfx.
  *
- * Ben, 2026-10-24: the first version (two bell notes up to A5) was "unpleasant; take inspiration from Duolingo". Now each is
+ * Ben, 2026-10-24: the first version (two bell notes up to A5) was "unpleasant; make it softer". Now each is
  * one soft, rounded "blip": a pure sine (no harmonics), a pitch glide inside the D major pentatonic (A4 -> D5 when listening
  * starts, D5 -> A4 when it stops), a slow 15 ms attack, a half-cosine fade to silence, 110 ms, at a low level.
  * 22.05 kHz mono 16-bit WAV, about 5 KB each. Run: node tools/sfx/earcons.mjs

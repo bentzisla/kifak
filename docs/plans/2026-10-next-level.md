@@ -177,7 +177,7 @@ The local SQLite database stays the source of truth for the UI. User data is sto
 
 - **New 4th tab "חברים".** When signed out it shows a sign-in call to action. When signed in it shows the people you follow, **sorted by recent activity (not by XP rank)**. Each row has avatar or initials, name, streak, this week's active days (7 dots), words strengthened this week, current unit and level (from `useLevel`), and "last active today / yesterday / N days".
 - **Friend profile:** the same stats, the level-map position, completed units, a 7- and 30-day activity chart (reusing `ProgressHistory`), and follow / unfollow / remove follower / block.
-- **Add friend:** search by **handle** (never by email or name), or share an **invite link** (`https://<worker>/i/<code>` → deep link `arabicduolingo://add/<code>`).
+- **Add friend:** search by **handle** (never by email or name), or share an **invite link** (`https://<worker>/i/<code>` → deep link `kifak://add/<code>`).
 - **Privacy:** visibility can be followers or private (private means follows need approval) and searchable can be switched off. Handles are moderated with a length and charset rule plus a blocklist. Every friends endpoint checks the follow relationship and blocks (IDOR tests).
 - **Offline:** the last fetched friends list is cached per account and shows "updated N ago".
 
@@ -345,7 +345,7 @@ D-01, D-02, D-03 (T1) · D-04 (T2 spike: Google sign-in on Expo SDK 57, results 
 | S-03 | T2 | App `friends` slice, per-account offline cache, refresh | S-02, A-11 |
 | S-04 | T3 | Friends tab (list, empty and signed-out states) | S-03 |
 | S-05 | T3 | Friend profile screen (follow, unfollow, remove, block) | S-03 |
-| S-06 | T3 | Add friend: handle search, share invite link, deep link `arabicduolingo://add/<code>` | S-03 |
+| S-06 | T3 | Add friend: handle search, share invite link, deep link `kifak://add/<code>` | S-03 |
 | S-07 | T3 | Profile → choose handle, visibility, searchable | S-01, A-09 |
 
 **Lane W: web app for iPhone users** (Q4, ADR 0007 §5)
@@ -400,7 +400,7 @@ Each brief is built from `delegation/templates/code-task.md` (D-06) and contains
 1. A **Cloudflare** account (free). Create a D1 database (`wrangler d1 create`) and an API token with Workers + D1 edit rights. Add GitHub secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 2. A **Google Cloud project** (free):
    - OAuth consent screen (External; app name, privacy policy URL),
-   - OAuth client IDs: **Android** (package `com.bentzisla.arabicduolingo` plus the SHA-1 of the release keystore and of the debug keystore), **iOS** (bundle id), and **Web** (for `expo-auth-session` and e2e).
+   - OAuth client IDs: **Android** (package `com.bentzisla.kifak` plus the SHA-1 of the release keystore and of the debug keystore), **iOS** (bundle id), and **Web** (for `expo-auth-session` and e2e).
 3. A Worker secret `JWT_SECRET` (`wrangler secret put`). The client IDs go into `app.json` `extra` (public).
 4. Later, for iOS: an Apple Developer account and the Sign in with Apple capability (R-01).
 

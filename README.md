@@ -1,6 +1,6 @@
 # כיפכ (Kifak)
 
-**כיפכ** (from كيفك, "how are you?") is a Duolingo-style app (iOS + Android + web) for learning **spoken Israeli/Palestinian Levantine Arabic** as a Hebrew speaker, as fast as possible. Android package and iOS bundle id: `com.bentzisla.kifak`; URL scheme `kifak://` (the old `arabicduolingo://` still opens the app).
+**כיפכ** (from كيفك, "how are you?") is a short-lesson app (iOS + Android + web) for learning **spoken Israeli/Palestinian Levantine Arabic** as a Hebrew speaker, as fast as possible. Android package and iOS bundle id: `com.bentzisla.kifak`; URL scheme `kifak://`.
 
 ## Goals
 - Focus on the spoken dialect, not Modern Standard Arabic

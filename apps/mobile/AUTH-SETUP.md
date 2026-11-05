@@ -23,9 +23,8 @@ so Google posts the sign-in result to `/v1/auth/google/web-callback` and refuses
 
 ## 1a. Release signing key and the 2026-10-25 rename
 
-The app was renamed **כיפכ** on 2026-10-25 (audit GAP-05): package and bundle id `com.bentzisla.kifak` (was
-`com.bentzisla.arabicduolingo`), scheme `kifak` (`arabicduolingo` stays registered as a second scheme so old invite
-links open). Release builds are signed with the Kifak release key instead of the public debug keystore (SEC-06, OPS-09):
+The app was renamed **כיפכ** on 2026-10-25 (audit GAP-05): package and bundle id `com.bentzisla.kifak`, scheme `kifak` (the old package id and scheme are retired; invite
+links made before the rename no longer open the app). Release builds are signed with the Kifak release key instead of the public debug keystore (SEC-06, OPS-09):
 
 | | |
 |---|---|
@@ -52,7 +51,7 @@ package, so the new app gets `DEVELOPER_ERROR` until this is done):
 3. Optional, only for debug builds (`npx expo run:android`, or a machine without the key): one more Android client with
    the same package and the debug keystore's SHA-1 (`keytool -list -v -keystore apps/mobile/android/app/debug.keystore
    -storepass android`, after a prebuild).
-4. Keep the old `com.bentzisla.arabicduolingo` client until the old app is gone from the phone, then delete it.
+4. Keep the Android client of the old (pre-rename) package until the old app is gone from the phone, then delete it.
 5. Optional: Google Auth Platform > Branding > App name `כיפכ`, so Google's account sheet shows the new name.
 
 Nothing changes on the Web client or in `app.json` `extra`: the ID token's audience is still the Web client id. Every
