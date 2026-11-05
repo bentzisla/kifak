@@ -648,7 +648,7 @@ function LessonPlayerInner({ lesson, stepIndex, onFinish }: Props) {
           />
         ) : cur && !graded ? (
           <View style={styles.bar}>
-            <Button title="המשך" fullWidth testID="continue" onPress={goNext} />
+            <Button title={cur.exercise.kind === 'intro_card' ? 'הבנתי' : 'המשך'} fullWidth testID="continue" onPress={goNext} />
           </View>
         ) : cur && traits?.ownsFooter ? (
           footer ? (
