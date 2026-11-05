@@ -11,7 +11,7 @@
 - Plan: [docs/plans/2026-10-next-level.md](../plans/2026-10-next-level.md) §4–§5.
 
 ## Context
-The 2026-10 audit found that 162 of 447 taught items never enter spaced repetition, and that reviews pick by "most overdue" with no notion of how useful a word is. The app also rewards replays and skipping. Every lesson earns at least 10 XP, a checkpoint "passes" at 0%, and nothing gets harder for a learner who finds everything easy. These are the patterns critics fault Duolingo for. The product goal (00-vision) is speaking everyday Palestinian Arabic as fast as possible.
+The 2026-10 audit found that 162 of 447 taught items never enter spaced repetition, and that reviews pick by "most overdue" with no notion of how useful a word is. The app also rewards replays and skipping. Every lesson earns at least 10 XP, a checkpoint "passes" at 0%, and nothing gets harder for a learner who finds everything easy. These are the patterns critics fault gamified language apps for. The product goal (00-vision) is speaking everyday Palestinian Arabic as fast as possible.
 
 All rules below are **pure functions in `packages/core`** (time passed in), deterministic and unit-tested. Thresholds are constants in one file per module, so tuning them is a one-line change.
 

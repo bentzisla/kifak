@@ -1,7 +1,7 @@
 # ADR 0016 · Teacher, not game: fun that teaches, nothing that only keeps you here
 
 - Status: **accepted**, **revised 2026-10-17 and 2026-10-18**.
-  - Principle (Ben, 2026-10-16): "Many people criticize Duolingo for being more a game than a language learning app … This app must thrive to be the best digital teacher possible. Anything that's just for the 'game' feel or to make a user stay in the app for the XP, or the long streak and not for really feeling progress should not be there."
+  - Principle (Ben, 2026-10-16): "Many people criticize [the big language apps] for being more a game than a language learning app … This app must thrive to be the best digital teacher possible. Anything that's just for the 'game' feel or to make a user stay in the app for the XP, or the long streak and not for really feeling progress should not be there."
   - Revision (Ben, 2026-10-17): "Don't remove anything the app already has. Only take into account additional features to help users learn, or at most you can modify an existing feature." The first accepted version (PR #100) removed XP, the streak and the celebrations from the learner's screens; that is **withdrawn**. Every feature the app has today stays (§3). The principle governs what is **added**, and how an existing feature may be **modified**.
   - Second revision (Ben, 2026-10-18): "I actually do want to add anything that would making the learning more fun and enjoyable, but without adding anything that is just there to make a user stay longer if it's not directly connected to making the app OBJECTIVELY BETTER as a language learning app." Fun and enjoyment are **welcome** when they make the learning better (§1 goal 4, §5); the blanket "not planned" for ADR 0002's game features is replaced by a case-by-case test (§5).
   - **Built** (§2–§4): Lesson Complete recap 1.9.17 (#126), Learn/Profile measures and practice calendar 1.9.18 (#127), unit milestone 1.9.20 (#132), your own voice 1.9.22 (#135); practice days on the friend profile already existed. The §5 candidates are [open-items.md](../open-items.md) I22.
@@ -10,7 +10,7 @@
 
 ## Context
 
-The common criticism of Duolingo is that it optimises for time in the app and streak length, not for what the learner can do. This app's goal ([00-vision.md](../00-vision.md) §1) is that a Hebrew speaker *speaks* Palestinian Arabic with the people around them, so new work goes where it makes the learner learn more, or see more honestly what they can do.
+The common criticism of the big gamified language apps is that it optimises for time in the app and streak length, not for what the learner can do. This app's goal ([00-vision.md](../00-vision.md) §1) is that a Hebrew speaker *speaks* Palestinian Arabic with the people around them, so new work goes where it makes the learner learn more, or see more honestly what they can do.
 
 The engagement elements the app has today (1.9.11). **They all stay** (§3):
 

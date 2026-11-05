@@ -5,7 +5,7 @@ rules and pointers; the detail lives in the docs it links (audit DOC-17: keep it
 
 ## What this is
 
-**כיפכ** (Kifak; bundle id `com.bentzisla.kifak`, scheme `kifak://`), a Duolingo-style app (iOS, Android, web) teaching
+**כיפכ** (Kifak; bundle id `com.bentzisla.kifak`, scheme `kifak://`), a short-lesson app (iOS, Android, web) teaching
 **spoken Palestinian/Israeli Levantine Arabic** to Hebrew speakers, built to get learners speaking everyday sentences as
 fast as possible. The spec phase is closed: scope changes go through a new ADR (`docs/adr/README.md` is the index). The
 app plays Units 1–29 (u30–u32 wait on the `section4` branch for Ben's listening); the syllabus runs to C2 (docs/07).
