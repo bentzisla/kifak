@@ -117,8 +117,8 @@ exercises:
   lines:
   - speaker: samira
     text:
-      ar: أهلين! شو صار اليوم؟
-      heTranslit: אַהְלֵין! שוּ צַאר אִלְיוֹם?
+      ar: ألو؟ مين معي؟ آه، أهلين! شو صار اليوم؟
+      heTranslit: אַלוֹ? מִין מַעִי? אַהּ, אַהְלֵין! שוּ צַאר אִלְיוֹם?
   - speaker: user
     text:
       ar: ما رحت على الشغل.

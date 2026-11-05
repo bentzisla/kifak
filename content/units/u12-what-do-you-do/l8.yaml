@@ -169,10 +169,10 @@ exercises:
       heTranslit: וּאִלְאַכֶל זַאכִּי?
   - speaker: user
     text:
-      ar: آه، الأكل زاكي كتير!
-      heTranslit: אַהּ, אִלְאַכֶל זַאכִּי כְּתִיר!
+      ar: آه، الأكل زاكي وحامي!
+      heTranslit: אַהּ, אִלְאַכֶל זַאכִּי וּחַאמִי!
     userTask: speak
-    hintHe: "{אמור|אמרי} שכן, האוכל טעים מאוד"
+    hintHe: '{אמור|אמרי} שכן, האוכל טעים וחם'
   - speaker: karim
     text:
       ar: كلّ العيلة بتشتغل!

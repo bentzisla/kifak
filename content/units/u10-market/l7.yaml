@@ -115,10 +115,10 @@ exercises:
   lines:
   - speaker: user
     userTask: tile_build
-    hintHe: "{שאל|שאלי} את אבו סמיר אם הוא מוכר תפוזים"
+    hintHe: '{שאל|שאלי}: מה זה? תפוזים?'
     text:
-      ar: بتبيع برتقان؟
-      heTranslit: בִּתְבִּיע בֻּרְתְאַאן?
+      ar: شو هاد؟ برتقان؟
+      heTranslit: שוּ הַאד? בֻּרְתְאַאן?
     distractors:
     - تفاح
     - موز
@@ -158,10 +158,10 @@ exercises:
           heTranslit: תְפַצַּ'לִי. בִּדִּכּ שִי כַּמַאן?
   - speaker: user
     userTask: speak
-    hintHe: "{בקש|בקשי} גם ירקות"
+    hintHe: '{אמור|אמרי} שכן, {אתה רוצה|את רוצה} גם אורז וירקות'
     text:
-      ar: آه، بدّي خضرة كمان.
-      heTranslit: אַהּ, בִּדִּי ח'ֻצְ'רַה כַּמַאן.
+      ar: آه، بدّي رز وخضرة كمان.
+      heTranslit: אַהּ, בִּדִּי רֻזּ וּח'ֻצְ'רַה כַּמַאן.
 - kind: say_he_to_ar
   promptHe: אני רוצה ירקות ופירות
   target:

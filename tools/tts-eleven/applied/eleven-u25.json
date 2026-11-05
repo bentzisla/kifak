@@ -976,18 +976,18 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "العفو!",
-  "sent": "العفو!"
+  "sent": "العَفُوءْ!"
  },
  {
   "key": "92592ab88f03ac7d",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "ولو، العفو!",
-  "sent": "ولو، العفو!"
+  "sent": "ولو، العَفُوءْ!"
  },
  {
   "key": "06d52bfed0eaa8fc",
