@@ -68,10 +68,10 @@ exercises:
     check:
       kind: reply
       distractors:
-      - ar: لأ، أنا نايمة.
-        heTranslit: לַאא, אַנַא נַאיְמֶה.
-      - ar: أنا بالباص.
-        heTranslit: אַנַא בִּלְבַּאס.
+      - ar: شو عم بتعملي بالبيت؟
+        heTranslit: שוּ עַם בְּתִעְמְלִי בִּלְבֵּית?
+      - ar: إنتِ لسّا نايمة؟
+        heTranslit: אִנְתִ לִסַּא נַאיְמֶה?
   - speaker: samira
     text:
       ar: في ناس كتير. البيّاع واقف قدّام الدكّان، ومشغول بالتلفون.

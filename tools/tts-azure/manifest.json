@@ -2614,6 +2614,17 @@
     ]
   },
   {
+    "key": "1221da6939cd4d0e",
+    "voice": "char:karim",
+    "ttsText": "شُو عَم بِتِعْمِلِي بِلْبِيت؟",
+    "heTranslit": "שוּ עַם בְּתִעְמְלִי בִּלְבֵּית?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u33.l6#0:story"
+    ]
+  },
+  {
     "key": "122dd516f45868f2",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "مَا رُحْت",
@@ -4900,17 +4911,6 @@
     ]
   },
   {
-    "key": "21946628e6e5eb2a",
-    "voice": "char:karim",
-    "ttsText": "تِصْبِحِي عَلَا خِير.",
-    "heTranslit": "תִצְבְּחִי עַלַא ח'ֵיר.",
-    "speaker": "karim",
-    "gender": "m",
-    "sources": [
-      "u33.l6#0:story"
-    ]
-  },
-  {
     "key": "21c8f9c00ce2011e",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَوَّل شِي، وَبَعْدِين، بِلْأَاخِر، لَأَنُّو، عَشَّان، بَس، لَمَّا",
@@ -5216,17 +5216,6 @@
     "heTranslit": "אִסַּאעַה תַאְרִיבַּן תַלַאתֶה",
     "sources": [
       "u11.l7#4:tip_card"
-    ]
-  },
-  {
-    "key": "248070202572a327",
-    "voice": "char:samira",
-    "ttsText": "مِش مَعْأُول! صَارْلِي سَاعَه بَسْتَنَّا بِسُّوأ!",
-    "heTranslit": "מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא בִּסּוּא!",
-    "speaker": "samira",
-    "gender": "f",
-    "sources": [
-      "u33.l6#0:story"
     ]
   },
   {
@@ -17702,6 +17691,17 @@
     ]
   },
   {
+    "key": "820f6c80e48d1ed8",
+    "voice": "char:samira",
+    "ttsText": "مِش مَعْأُول! صَارْلِي سَاعَه بِدَوِّر عَلَا سَمَك!",
+    "heTranslit": "מִש מַעְאוּל! צַארְלִי סַאעַה בְּדַוֵּר עַלַא סַמַךְ!",
+    "speaker": "samira",
+    "gender": "f",
+    "sources": [
+      "u33.l6#0:story"
+    ]
+  },
+  {
     "key": "821005d6d746051a",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "تِفَضَّل، شُو بِدَّك؟",
@@ -24128,17 +24128,6 @@
     "heTranslit": "לַאא, בַּס. יִסְלַמוּ יַא אַבּוּ סַמִיר!",
     "sources": [
       "u10.l6#0:story"
-    ]
-  },
-  {
-    "key": "b085944d91b49bd0",
-    "voice": "char:karim",
-    "ttsText": "مَبْرُوك!",
-    "heTranslit": "מַבְּרוּכּ!",
-    "speaker": "karim",
-    "gender": "m",
-    "sources": [
-      "u33.l6#0:story"
     ]
   },
   {
@@ -33762,6 +33751,17 @@
     "sources": [
       "lexicon:c.u_nuss",
       "u11.l1#13:match_pairs"
+    ]
+  },
+  {
+    "key": "f6ad8a600582386c",
+    "voice": "char:karim",
+    "ttsText": "إِنْتِ لِسَّا نَايْمِه؟",
+    "heTranslit": "אִנְתִ לִסַּא נַאיְמֶה?",
+    "speaker": "karim",
+    "gender": "m",
+    "sources": [
+      "u33.l6#0:story"
     ]
   },
   {
