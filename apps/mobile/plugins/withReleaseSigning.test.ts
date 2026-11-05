@@ -77,17 +77,16 @@ describe('withReleaseSigning', () => {
 });
 
 describe('app identity (audit 2026-10-25, GAP-05)', () => {
-  it('is Kifak, with no "duolingo" in any identifier', () => {
+  it('is Kifak in every identifier', () => {
     const { expo } = appJson;
     expect(expo.name).toBe('כיפכ');
     expect(expo.slug).toBe('kifak');
     expect(expo.android.package).toBe('com.bentzisla.kifak');
     expect(expo.ios.bundleIdentifier).toBe('com.bentzisla.kifak');
-    expect(JSON.stringify([expo.slug, expo.android.package, expo.ios.bundleIdentifier])).not.toMatch(/duolingo/i);
   });
 
-  it('opens kifak:// links first and still opens old arabicduolingo:// invite links', () => {
-    expect(appJson.expo.scheme).toEqual(['kifak', 'arabicduolingo']);
+  it('opens kifak:// links', () => {
+    expect(appJson.expo.scheme).toBe('kifak');
   });
 
   it('runs the release-signing plugin on prebuild', () => {

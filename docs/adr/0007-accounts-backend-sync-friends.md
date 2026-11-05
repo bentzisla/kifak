@@ -76,7 +76,7 @@ Learners lose everything when they change or reset a phone, cannot learn on two 
 - A service worker for full offline web use is a later step. The web app needs the network on first load and works from cache after that, as far as the browser keeps it.
 
 ### 6. Friends (no chat, no leagues)
-- One-way **follow**, by **handle** search (never by email or name) or by **invite link** (`/i/<code>` → `arabicduolingo://add/<code>`).
+- One-way **follow**, by **handle** search (never by email or name) or by **invite link** (`/i/<code>` → `kifak://add/<code>`).
 - A **private account** switch makes follows need approval. Users can remove a follower or block someone, and hide from search.
 - **Friends tab:** the people you follow, **sorted by recent activity, never ranked by XP**. Each shows streak, active days this week, words strengthened this week, current unit, level and last active day. The friend profile adds the 7- and 30-day activity chart.
 - **Out of scope:** chat, leagues, leaderboards, comments, reactions and notifications about friends. Each needs its own ADR.
