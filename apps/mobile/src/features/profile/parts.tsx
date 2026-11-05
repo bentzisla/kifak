@@ -4,7 +4,8 @@ import { AppText, SegmentedControl, useTheme } from '@/ui';
 
 export function SectionTitle({ children }: { children: string }) {
   return (
-    <AppText variant="heH3" accessibilityRole="header" style={{ marginTop: 8 }}>
+    // The mockup's settings: a small grey label over each group, like a phone's settings.
+    <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ marginTop: 4, marginBottom: -8, paddingHorizontal: 6, fontWeight: '700' }}>
       {children}
     </AppText>
   );

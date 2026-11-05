@@ -1,5 +1,7 @@
 # Screen Spec · Practice (תרגול)
 
+> **עדכון 2026-11-05 ([תוכנית העיצוב 2026-11](../plans/2026-11-redesign.md), שלב 2):** כרטיס החזרה קומפקטי: "חזרה של N דקות" (או "אין מילים לחזרה היום", `practice-done`), "N מילים מתחילות להישכח" (`practice-count`), ושלוש המילים שהכי נשכחות עם פסי חוזק (`practice-words`).
+
 > **עדכון 2026-11-05 ([תוכנית העיצוב 2026-11](../plans/2026-11-redesign.md), שלב 2):** אין יותר טאב תרגול. כרטיס החזרה (`ReviewCard`) ושיעורי הקריאה והצלילים (`MoreToPractice`, `features/practice/PracticeParts.tsx`) נמצאים במסך **היום**, והמילים הן טאב משלהן. חזרה שהסתיימה חוזרת ל"היום" (`completeDestination`). התוכן וה-testIDs (`practice-hero`, `start-review`, `open-reading-*`, `open-sounds-*`) לא השתנו.
 
 **Tier:** T2 · **מקורות:** [01-product-spec §5](../01-product-spec.md), [02-architecture §3](../02-architecture.md), [03-design-system](../03-design-system.md), [ADR 0002](../adr/0002-v1-reliability-first.md)

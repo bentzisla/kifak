@@ -28,6 +28,7 @@ import { Divider, SectionTitle, SegmentedRow, SwitchRow } from './parts';
 import { ProverbCard } from './ProverbCard';
 import { proverbs, type Proverb } from './proverbs';
 import { ResetProgress } from './ResetProgress';
+import { SettingsPreview } from './SettingsPreview';
 
 /*
  * Settings, on their own screen behind the gear on Profile (docs/plans/2026-10-ui-redesign.md §9, decision 3). Everything
@@ -211,12 +212,13 @@ export function SettingsScreen() {
       <Screen scroll>
         <View style={{ gap: theme.space.s5 }} testID="app-settings-screen">
           <BackLink onPress={back} testID="app-settings-back" />
-          <AppText variant="heH1" accessibilityRole="header">
+          <AppText variant="heDisplay" accessibilityRole="header">
             הגדרות
           </AppText>
+          <SettingsPreview />
 
           <SectionTitle>לימוד</SectionTitle>
-          <Card style={{ gap: 4 }}>
+          <Card variant="soft" style={{ gap: 4, borderRadius: 18 }}>
             <SegmentedRow
               title="מגדר פנייה"
               value={prefs.addressGender}
@@ -275,7 +277,7 @@ export function SettingsScreen() {
           </Card>
 
           <SectionTitle>שמע ודיבור</SectionTitle>
-          <Card style={{ gap: 4 }}>
+          <Card variant="soft" style={{ gap: 4, borderRadius: 18 }}>
             <SwitchRow
               testID="settings-audio"
               title="שמע"
@@ -334,7 +336,7 @@ export function SettingsScreen() {
           </Card>
 
           <SectionTitle>תצוגה ותזכורת</SectionTitle>
-          <Card style={{ gap: 4 }}>
+          <Card variant="soft" style={{ gap: 4, borderRadius: 18 }}>
             <SegmentedRow<ThemePref>
               title="מצב תצוגה"
               value={prefs.theme}
@@ -371,7 +373,7 @@ export function SettingsScreen() {
           </Card>
 
           {contentDownloadsEnabled() || reportsOn ? (
-            <Card style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
+            <Card variant="soft" style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden', borderRadius: 18 }}>
               {contentDownloadsEnabled() ? (
                 <ListRow icon="download" title="אחסון ואופליין" onPress={() => router.push('/settings/storage')} divider={reportsOn} />
               ) : null}
@@ -388,15 +390,7 @@ export function SettingsScreen() {
           ) : null}
 
           <SectionTitle>אודות</SectionTitle>
-          <Card style={{ gap: 8 }}>
-            <Pressable
-              testID="version-line"
-              accessible={false}
-              onPress={onVersionTap}
-              style={Platform.OS === 'web' ? ({ cursor: 'default' } as object) : undefined}
-            >
-              <AppText variant="heBody">{`גרסה ${appVersion}`}</AppText>
-            </Pressable>
+          <Card variant="soft" style={{ gap: 8, borderRadius: 18 }}>
             <AppText variant="heSmall" color="textSecondary">
               {signedIn
                 ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
@@ -407,6 +401,16 @@ export function SettingsScreen() {
           <WhatsNewList />
 
           <ResetProgress />
+
+          {/* The version, small and centred at the very bottom (the mockup); 7 quick taps still open a proverb. */}
+          <Pressable
+            testID="version-line"
+            accessible={false}
+            onPress={onVersionTap}
+            style={[{ alignSelf: 'center', paddingVertical: theme.space.s2 }, Platform.OS === 'web' ? ({ cursor: 'default' } as object) : null]}
+          >
+            <AppText variant="heCaption" color="textTertiary">{`כיפכ ${appVersion}`}</AppText>
+          </Pressable>
         </View>
       </Screen>
       <ProverbCard proverb={proverb} onClose={closeProverb} />

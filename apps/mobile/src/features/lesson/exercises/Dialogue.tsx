@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { characterVoicesOf, course, knownWords, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, Icon, elevation, fonts, radius, space, surfaceShadow, useTheme } from '@/ui';
+import { AppText, Button, Icon, elevation, fonts, space, surfaceShadow, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
@@ -349,7 +349,7 @@ function TypingRow({ id, name, first, colors }: { id: string; name: string; firs
       ) : null}
       <View style={styles.charRow}>
         {first ? <Avatar id={id} label={name} size={32} talking /> : <View style={{ width: 32 }} />}
-        <View style={[styles.bubble, { backgroundColor: colors.surface, flexDirection: rowFromRight, gap: 5, paddingVertical: space.s4 }]}>
+        <View style={[styles.bubble, { backgroundColor: colors.bgSunken, flexDirection: rowFromRight, gap: 5, paddingVertical: space.s4 }]}>
           {[0, 1, 2].map((k) => (
             <View key={k} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.textTertiary, opacity: 0.7 }} />
           ))}
@@ -404,12 +404,11 @@ function Turn({
   onReplay?: () => void;
   onReplaySlow?: () => void;
 }) {
-  const { colorScheme } = useTheme();
   const side = atEnd ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
   const verdict = result && result !== 'skipped' ? result.verdict : undefined;
-  // The learner's own lines (and a second speaker of a narrated scene) sit on the other side, in the deep sea bubble.
+  // The learner's own lines (and a second speaker of a narrated scene) sit on the other side, in the soft unit tint.
   const filled = atEnd && !pending;
-  const corner = { [bottomCorner(atEnd ? 'left' : 'right')]: radius.sm / 2 };
+  const corner = { [bottomCorner(atEnd ? 'left' : 'right')]: 4 };
   const label = mine && pending ? 'התור שלך' : name;
   const bubble = pending && recall ? (
     <View style={[styles.bubble, styles.pending, { borderColor: colors.primary, gap: space.s2 }, corner]} testID={`dialogue-say-${index}`}>
@@ -443,9 +442,8 @@ function Turn({
     <View
       style={[
         styles.bubble,
-        filled
-          ? { backgroundColor: colors.primaryFill }
-          : { backgroundColor: colors.surface, ...(colorScheme === 'dark' ? { borderWidth: 1, borderColor: colors.border } : surfaceShadow(elevation.shadowSm, colorScheme)) },
+        // The mockup's chat: characters on the sunken paper, your own lines on a soft tint of the unit colour, both in ink.
+        { backgroundColor: filled ? colors.primarySoft : colors.bgSunken },
         corner,
       ]}
     >
@@ -455,18 +453,16 @@ function Turn({
         showTranslit={showTranslit}
         size="S"
         align="start"
-        // Your own line is not glossed (you just said it); on the sea fill its text is light.
+        // Your own line is not glossed (you just said it).
         glossable={!filled}
-        color={filled ? 'onPrimaryFill' : undefined}
-        translitColor={filled ? 'onPrimaryFillMuted' : undefined}
       />
       {verdict ? (
-        <AppText variant="heSmall" style={{ color: filled ? colors.onPrimaryFill : verdict === 'wrong' ? colors.error : colors.success, fontFamily: fonts.fontUi[600] }}>
+        <AppText variant="heSmall" style={{ color: verdict === 'wrong' ? colors.error : colors.success, fontFamily: fonts.fontUi[600] }}>
           {verdict === 'wrong' ? '✕ זו התשובה הנכונה' : '✓ נכון!'}
         </AppText>
       ) : null}
       {result === 'skipped' ? (
-        <AppText variant="heSmall" testID={`dialogue-skipped-${index}`} style={{ color: filled ? colors.onPrimaryFillMuted : colors.textSecondary }}>
+        <AppText variant="heSmall" testID={`dialogue-skipped-${index}`} style={{ color: colors.textSecondary }}>
           {'דילגת על הדיבור'}
         </AppText>
       ) : null}
@@ -479,7 +475,7 @@ function Turn({
           testID={`dialogue-replay-${index}`}
           style={{ alignSelf: 'flex-start', paddingTop: space.s1 }}
         >
-          <Icon name="speaker" size={16} color={filled ? 'onPrimaryFillMuted' : 'textTertiary'} />
+          <Icon name="speaker" size={16} color="textTertiary" />
         </Pressable>
       ) : null}
     </View>
@@ -655,7 +651,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     minWidth: 0,
     maxWidth: '100%',
-    borderRadius: 20,
+    borderRadius: 18,
     paddingHorizontal: space.s4,
     paddingVertical: space.s3,
     gap: space.s1,
