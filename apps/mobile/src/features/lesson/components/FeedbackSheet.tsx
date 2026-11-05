@@ -349,23 +349,38 @@ function AlmostDiff({
  * differs marked whole (Ben, 2026-11-02: a letter marked inside a sentence, or a missing letter not marked at all, was
  * hard to find). A word the other side lacks is marked too; on the learner's side a missing word shows as a marked gap.
  */
-function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 'typed' | 'expected'; bg: string; fg: string; accent: string }) {
+function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 'typed' | 'expected' | 'edit'; bg: string; fg: string; accent: string }) {
   const { theme } = useTheme();
-  const shown = words.flatMap((w): { text: string; marked: boolean }[] => {
-    if (w.type === 'same') return [{ text: side === 'typed' ? w.typed : w.expected, marked: false }];
-    if (w.type === 'changed') return [{ text: side === 'typed' ? w.typed : w.expected, marked: true }];
-    if (w.type === 'missing') return side === 'typed' ? [{ text: '＿', marked: true }] : [{ text: w.expected, marked: true }];
-    return side === 'typed' ? [{ text: w.typed, marked: true }] : [];
+  const c = theme.colors;
+  // `edit`: the learner's answer as a suggested edit (docs/plans/2026-11-redesign.md, the wrong-answer sheet): a wrong or
+  // extra word struck through, the word that belongs there inserted beside it.
+  type Shown = { text: string; mark?: 'marked' | 'struck' | 'inserted' };
+  const shown = words.flatMap((w): Shown[] => {
+    if (w.type === 'same') return [{ text: side === 'expected' ? w.expected : w.typed }];
+    if (side === 'edit') {
+      if (w.type === 'changed') return [{ text: w.typed, mark: 'struck' }, { text: w.expected, mark: 'inserted' }];
+      if (w.type === 'missing') return [{ text: w.expected, mark: 'inserted' }];
+      return [{ text: w.typed, mark: 'struck' }];
+    }
+    if (w.type === 'changed') return [{ text: side === 'typed' ? w.typed : w.expected, mark: 'marked' }];
+    if (w.type === 'missing') return side === 'typed' ? [{ text: '＿', mark: 'marked' }] : [{ text: w.expected, mark: 'marked' }];
+    return side === 'typed' ? [{ text: w.typed, mark: 'marked' }] : [];
   });
   const arabic = shown.some((w) => isArabicAnswer(w.text));
+  const markStyle = (m: NonNullable<Shown['mark']>) =>
+    m === 'struck'
+      ? { color: c.error, textDecorationLine: 'line-through' as const, textDecorationStyle: 'solid' as const, textDecorationColor: c.error }
+      : m === 'inserted'
+        ? { fontWeight: '800' as const, color: c.onSuccessSoft, backgroundColor: c.successSoft }
+        : { fontWeight: '800' as const, color: fg, backgroundColor: bg, textDecorationLine: 'underline' as const, textDecorationStyle: 'solid' as const, textDecorationColor: accent };
   return (
-    <Text testID={side === 'typed' ? 'feedback-typed' : 'feedback-expected'} style={[arabic ? styles.arL : styles.heL, { color: theme.colors.text }]}>
+    <Text testID={side === 'expected' ? 'feedback-expected' : 'feedback-typed'} style={[arabic ? styles.arL : styles.heL, { color: c.text }]}>
       {shown.map((w, i) => (
         <Text key={i}>
           {i > 0 ? ' ' : ''}
-          {w.marked ? (
-            <Text style={{ fontWeight: '800', color: fg, backgroundColor: bg, textDecorationLine: 'underline', textDecorationStyle: 'solid', textDecorationColor: accent }}>
-              {w.text}
+          {w.mark ? (
+            <Text testID={w.mark === 'marked' ? undefined : `diff-${w.mark}`} style={markStyle(w.mark)}>
+              {w.mark === 'inserted' ? `\u00A0${w.text}\u00A0` : w.text}
             </Text>
           ) : (
             w.text
@@ -408,7 +423,7 @@ function TypedAttempt({ typed, diff, words }: { typed: string; diff: DiffSegment
   return (
     <LabelCard label="מה שכתבת" tone="bad">
       {words ? (
-        <WordLine words={words} side="typed" bg={c.errorSoft} fg={c.onErrorSoft} accent={c.error} />
+        <WordLine words={words} side="edit" bg={c.errorSoft} fg={c.onErrorSoft} accent={c.error} />
       ) : (
         <Text testID="feedback-typed" style={[isArabicAnswer(typed) ? styles.arL : styles.heL, { color: c.text }]}>
           {diff

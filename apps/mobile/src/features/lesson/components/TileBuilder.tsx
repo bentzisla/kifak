@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Animated as RNAnimated, PanResponder, Platform, StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 
-import { FocusPressable, radius, space, type, useTheme } from '@/ui';
+import { FocusPressable, radius, space, type, useReduceMotion, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
+import { dropTarget, moveTo } from './tileOrder';
 
 export interface TileSpec {
   text: string;
@@ -24,8 +25,10 @@ interface Props {
 }
 
 /**
- * Tap-to-move tile builder. A tapped bank tile jumps to the answer row (leaving a dotted slot in the bank so
- * the layout does not jump); tapping a placed tile returns it. Both rows start at the RIGHT edge.
+ * Tap-to-move tile builder. A tapped bank tile flies up to the answer row (leaving a dotted slot in the bank so
+ * the layout does not jump); tapping a placed tile returns it. A placed tile can also be dragged: dropped on another
+ * placed tile it takes that place, dropped below the answer row it goes back to the bank (Ben, 2026-11-04; screen
+ * readers get "move earlier" / "move later" actions). Both rows start at the RIGHT edge.
  * testIDs: bank `tile-<i>` (i = index in the displayed bank), placed `answer-tile-<n>`.
  */
 export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Props) {
@@ -40,11 +43,78 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
   };
 
   const placedSet = useMemo(() => new Set(placed), [placed]);
+  // Where each placed tile sits in the answer row (by tile index), for finding the drop target.
+  const rects = useRef(new Map<number, LayoutRectangle>());
+  const rowHeight = useRef(0);
+  const placedRef = useRef(placed);
+  placedRef.current = placed;
+  const disabledRef = useRef(disabled);
+  disabledRef.current = disabled;
+  const [dragging, setDragging] = useState<number | undefined>();
+  const drag = useRef(new RNAnimated.ValueXY()).current;
+
+  const drop = (idx: number, dx: number, dy: number) => {
+    const from = rects.current.get(idx);
+    const list = placedRef.current;
+    if (!from) return;
+    const x = from.x + from.width / 2 + dx;
+    const y = from.y + from.height / 2 + dy;
+    if (y > rowHeight.current + 24) {
+      emit(list.filter((p) => p !== idx));
+      return;
+    }
+    const target = dropTarget(
+      list.map((i) => rects.current.get(i)),
+      x,
+      y,
+    );
+    const next = target === undefined ? list : moveTo(list, list.indexOf(idx), target);
+    if (next !== list) emit(next);
+  };
+
+  // The responders are made once per tile; they reach this render's `drop` through a ref.
+  const dropRef = useRef(drop);
+  dropRef.current = drop;
+  const responders = useRef(new Map<number, ReturnType<typeof PanResponder.create>>());
+  const responderFor = (idx: number) => {
+    let r = responders.current.get(idx);
+    if (!r) {
+      const moved = (g: { dx: number; dy: number }) => Math.abs(g.dx) > 8 || Math.abs(g.dy) > 8;
+      r = PanResponder.create({
+        // A tap stays the tile's own (it removes the tile); a move of a few points becomes a drag.
+        onMoveShouldSetPanResponderCapture: (_e, g) => !disabledRef.current && moved(g),
+        onMoveShouldSetPanResponder: (_e, g) => !disabledRef.current && moved(g),
+        onPanResponderGrant: () => {
+          drag.setValue({ x: 0, y: 0 });
+          setDragging(idx);
+        },
+        onPanResponderMove: RNAnimated.event([null, { dx: drag.x, dy: drag.y }], { useNativeDriver: false }),
+        onPanResponderRelease: (_e, g) => {
+          setDragging(undefined);
+          drag.setValue({ x: 0, y: 0 });
+          dropRef.current(idx, g.dx, g.dy);
+        },
+        onPanResponderTerminate: () => {
+          setDragging(undefined);
+          drag.setValue({ x: 0, y: 0 });
+        },
+        onPanResponderTerminationRequest: () => false,
+      });
+      responders.current.set(idx, r);
+    }
+    return r;
+  };
   const rowTint =
     verdict === 'correct' ? c.successSoft : verdict === 'wrong' ? c.errorSoft : verdict === 'almost' ? c.warningSoft : undefined;
 
-  const face = (t: TileSpec, ghost?: boolean) => (
-    <View style={[styles.tile, { backgroundColor: c.surface, borderColor: c.border, borderBottomColor: c.outline }, ghost && styles.ghost]}>
+  const face = (t: TileSpec, ghost?: boolean, lifted?: boolean) => (
+    <View
+      style={[
+        styles.tile,
+        { backgroundColor: c.surface, borderColor: lifted ? c.primary : c.border, borderBottomColor: lifted ? c.primary : c.outline },
+        ghost && styles.ghost,
+      ]}
+    >
       <Text style={[script === 'ar' ? styles.ar : styles.he, { color: c.text }]}>{t.text}</Text>
       {t.translit ? <Text style={[styles.tr, { color: c.textSecondary }]}>{t.translit}</Text> : null}
     </View>
@@ -56,24 +126,41 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
   return (
     <View style={styles.wrap}>
       <View
-        style={[styles.answerRow, { borderBottomColor: rule, backgroundColor: rowTint }]}
+        style={[styles.answerRow, { borderBottomColor: rule, backgroundColor: rowTint }, dragging !== undefined && styles.raised]}
+        onLayout={(e) => {
+          rowHeight.current = e.nativeEvent.layout.height;
+        }}
         accessibilityLabel={`תשובה: ${placed.map((i) => tiles[i]!.text).join(' ')}`}
         testID="answer-row"
       >
         {placed.map((idx, n) => (
-          <FocusPressable
-            key={idx}
-            ringRadius={radius.tile}
-            ringInset={3}
-            testID={`answer-tile-${n}`}
-            disabled={disabled}
-            accessibilityRole="button"
-            accessibilityHint="הקשה כפולה מסירה"
-            onPress={() => emit(placed.filter((p) => p !== idx))}
-            style={({ pressed }) => (pressed && !disabled ? styles.pressed : null)}
-          >
-            {face(tiles[idx]!)}
-          </FocusPressable>
+          <FlyIn key={idx} onLayout={(e) => rects.current.set(idx, e.nativeEvent.layout)} lifted={dragging === idx}>
+            <RNAnimated.View
+              {...responderFor(idx).panHandlers}
+              style={[dragging === idx && { transform: [...drag.getTranslateTransform(), { scale: 1.06 }] }, webNoSelect]}
+            >
+              <FocusPressable
+                ringRadius={radius.tile}
+                ringInset={3}
+                testID={`answer-tile-${n}`}
+                disabled={disabled}
+                accessibilityRole="button"
+                accessibilityHint="הקשה כפולה מסירה, אפשר גם לגרור"
+                accessibilityActions={[
+                  { name: 'earlier', label: 'להזיז קודם' },
+                  { name: 'later', label: 'להזיז אחר כך' },
+                ]}
+                onAccessibilityAction={(e) => {
+                  const to = e.nativeEvent.actionName === 'earlier' ? n - 1 : n + 1;
+                  if (to >= 0 && to < placed.length) emit(moveTo(placed, n, to));
+                }}
+                onPress={() => emit(placed.filter((p) => p !== idx))}
+                style={({ pressed }) => (pressed && !disabled ? styles.pressed : null)}
+              >
+                {face(tiles[idx]!, false, dragging === idx)}
+              </FocusPressable>
+            </RNAnimated.View>
+          </FlyIn>
         ))}
       </View>
       <View style={[styles.secondRule, { backgroundColor: c.border }]} />
@@ -103,6 +190,32 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
     </View>
   );
 }
+
+/**
+ * A placed tile rises into the answer row from the bank below. React Native's own Animated with the native driver, never a
+ * Reanimated `entering` animation, which on Android can leave a button drawn away from its touch target (nativeLayoutRules).
+ */
+function FlyIn({ children, lifted, onLayout }: { children: ReactNode; lifted: boolean; onLayout: (e: { nativeEvent: { layout: LayoutRectangle } }) => void }) {
+  const reduceMotion = useReduceMotion();
+  const t = useRef(new RNAnimated.Value(reduceMotion ? 1 : 0)).current;
+  useEffect(() => {
+    if (!reduceMotion) RNAnimated.spring(t, { toValue: 1, useNativeDriver: true, speed: 18, bounciness: 6 }).start();
+  }, [t, reduceMotion]);
+  return (
+    <RNAnimated.View
+      onLayout={onLayout}
+      style={[
+        { opacity: t, transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [36, 0] }) }] },
+        lifted ? styles.lifted : null,
+      ]}
+    >
+      {children}
+    </RNAnimated.View>
+  );
+}
+
+/** On the web a mouse drag would otherwise select the tile's text. */
+const webNoSelect = Platform.OS === 'web' ? ({ userSelect: 'none', cursor: 'grab' } as object) : null;
 
 const styles = StyleSheet.create({
   wrap: { alignSelf: 'stretch' },
@@ -144,6 +257,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   ghost: { opacity: 0.4 },
+  lifted: { zIndex: 10, elevation: 6 },
+  raised: { zIndex: 5 },
   slot: { borderWidth: 1, borderStyle: 'dashed', borderRadius: radius.tile },
   ar: { fontFamily: type.arS.fontFamily, fontSize: 26, lineHeight: 44, writingDirection: 'rtl' },
   he: { fontFamily: type.heBody.fontFamily, fontSize: 18, lineHeight: 26, writingDirection: 'rtl' },
