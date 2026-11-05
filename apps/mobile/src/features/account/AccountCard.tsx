@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, useTheme } from '@/ui';
+import { AppText, Card, Icon, fonts, mk, mockBg2, useTheme } from '@/ui';
 
 import { personInitialSource, personName } from '@/features/friends/display';
 
@@ -16,8 +16,12 @@ import { syncedText } from './syncLine';
  * In a build without a backend or Google client ids it is a quiet, disabled "not available" card, and learning never
  * depends on it.
  */
-export function AccountCard() {
-  const { theme } = useTheme();
+/**
+ * `compact`: the mockup's `.acct` row at the top of Settings: an arch with the initial, the name and how the progress is
+ * kept, and a "‹".
+ */
+export function AccountCard({ compact = false }: { compact?: boolean } = {}) {
+  const { theme, colorScheme } = useTheme();
   const router = useRouter();
   const gender = useAppStore((s) => s.prefs.addressGender);
   const prefsName = useAppStore((s) => s.prefs.name);
@@ -51,6 +55,66 @@ export function AccountCard() {
       <Icon name={expired ? 'info' : 'user'} size={28} color={unavailable ? 'textTertiary' : 'primary'} />
     </View>
   );
+
+  if (compact) {
+    const c = theme.colors;
+    const initial = signedIn ? personInitialSource(person).trim().charAt(0) : '';
+    return (
+      <Pressable
+        testID="settings-account"
+        accessibilityRole="button"
+        accessibilityLabel={unavailable ? `${title}. ${body}` : `${title}, ${body}. לפתיחת ניהול החשבון`}
+        accessibilityState={{ disabled: unavailable }}
+        disabled={unavailable}
+        onPress={() => router.push('/account?from=profile')}
+        style={({ pressed }) => ({
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: mk(10),
+          paddingVertical: mk(10),
+          paddingHorizontal: mk(12),
+          borderRadius: mk(18),
+          backgroundColor: mockBg2(c, colorScheme),
+          opacity: unavailable ? 0.7 : pressed ? 0.8 : 1,
+        })}
+      >
+        <View
+          style={{
+            width: mk(40),
+            height: mk(46),
+            borderTopLeftRadius: mk(20),
+            borderTopRightRadius: mk(20),
+            borderBottomLeftRadius: mk(8),
+            borderBottomRightRadius: mk(8),
+            backgroundColor: signedIn ? c.primaryFill : c.primarySoft,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {initial ? (
+            <AppText variant="heH3" style={{ color: c.onPrimaryFill, fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(24) }}>
+              {initial}
+            </AppText>
+          ) : (
+            <Icon name={expired ? 'info' : 'user'} size={mk(20)} color={unavailable ? 'textTertiary' : 'primary'} />
+          )}
+        </View>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <AppText variant="heH3" color={unavailable ? 'textSecondary' : 'text'} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(14), lineHeight: mk(19) }}>
+            {title}
+          </AppText>
+          <AppText variant="heSmall" color="textSecondary" style={{ fontSize: mk(11.5), lineHeight: mk(16) }}>
+            {body}
+          </AppText>
+        </View>
+        {unavailable ? null : (
+          <AppText variant="heSmall" color="textSecondary" style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13) }}>
+            ‹
+          </AppText>
+        )}
+      </Pressable>
+    );
+  }
 
   return (
     <Pressable

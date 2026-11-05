@@ -5,7 +5,7 @@ import { AccessibilityInfo, Animated, ScrollView, StyleSheet, Text, View, useWin
 
 import { useArabicAudio } from '@/features/audio';
 import { ReportButton } from '@/features/reports/ReportButton';
-import { AppText, Button, Icon, elevation, space, surfaceShadow, type, useReduceMotion, useTheme, type IconName } from '@/ui';
+import { AppText, Button, Icon, fonts, mk, space, type, useReduceMotion, useTheme, type IconName } from '@/ui';
 
 import { lexicon, type CardRef } from '@/data';
 import { answerCardLabel, feedbackBodyMaxHeight, listenMeaning, wordChangeLines } from '../feedbackLayout';
@@ -14,7 +14,7 @@ import { isArabicAnswer, lexiconTranslit } from '../text';
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 import { ExplainFeedbackIcons } from './CardFeedback';
-import { rowFromRight } from './layout';
+import { alignStart, rowFromRight } from './layout';
 import { StreakBurst } from './StreakBurst';
 import { markArabic, RichLine, RLM, useRunTranslit } from './TipBody';
 import { useSectionTranslit } from './useTranslitFade';
@@ -61,7 +61,10 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   // The "correct answer" card (D4: also after a correct speak_respond, so its model answer is always seen and heard).
   // The mockup's wrong answer: a typed sentence shown as an edit (struck word, inserted word) already shows the right
   // answer, so it gets no second card; its audio sits beside the edit.
-  const editShowsAnswer = v === 'wrong' && !isPairs && answer?.kind === 'typed' && !!result.words && typeof result.correctAnswer !== 'string';
+  // The mockup's wrong sheet: the learner's own sentence with the wrong word struck and the right one beside it. A typed
+  // answer, or tiles with a wrong, missing or extra tile (core leaves `words` out for tiles only in the wrong order).
+  const attempt = answer?.kind === 'typed' ? answer.text : answer?.kind === 'tiles' ? answer.tiles.join(' ') : undefined;
+  const editShowsAnswer = v === 'wrong' && !isPairs && attempt !== undefined && !!result.words && typeof result.correctAnswer !== 'string';
   const answerLabel = answerCardLabel({
     kind: exercise.kind,
     verdict: v,
@@ -127,8 +130,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
       style={[
         styles.sheet,
         { backgroundColor: palette.bg },
-        // Light: a soft upward shadow; dark: no shadow, a hairline where the sheet meets the exercise (docs/03 §4.3).
-        colorScheme === 'dark' ? { borderTopWidth: 1, borderTopColor: c.border } : surfaceShadow(elevation.shadowLg, colorScheme),
+        // The mockup's sheet is its tint alone, no shadow; in dark a hairline marks where it meets the exercise.
+        colorScheme === 'dark' ? { borderTopWidth: 1, borderTopColor: c.border } : null,
         enterStyle,
       ]}
     >
@@ -136,7 +139,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         <View testID={`verdict-${v}`} style={styles.titleRow}>
           <View style={styles.verdict}>
             <View style={[styles.iconCircle, { backgroundColor: palette.accent }]}>
-              <Icon name={palette.icon} size={19} color={palette.onAccent} strokeWidth={3} />
+              <Icon name={palette.icon} size={mk(14)} color={palette.onAccent} strokeWidth={3.5} />
             </View>
             {/* A milestone title stays on one line (it shrinks to fit beside the badge), so the celebration never makes the sheet taller. */}
             <AppText
@@ -145,7 +148,8 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
               numberOfLines={runMilestone ? 1 : undefined}
               adjustsFontSizeToFit={runMilestone}
               minimumFontScale={0.7}
-              style={{ color: palette.fg, flexShrink: 1 }}
+              // The mockup's `.okh` / `.noh`: 18 pt black, in the verdict's own colour.
+              style={{ color: tone === 'almost' ? palette.fg : palette.accent, flexShrink: 1, fontFamily: fonts.fontUi[900], fontSize: mk(18), lineHeight: mk(25) }}
             >
               {title}
             </AppText>
@@ -155,12 +159,15 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         </View>
       </View>
 
-      <ScrollView style={[styles.body, { maxHeight: feedbackBodyMaxHeight(windowHeight) }]} contentContainerStyle={{ gap: space.s3 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={[styles.body, { maxHeight: feedbackBodyMaxHeight(windowHeight) }]} contentContainerStyle={{ gap: mk(6) }} showsVerticalScrollIndicator={false}>
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
           <AlmostDiff typed={answer.text} diff={result.diff} words={result.words} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
         )}
         {v === 'wrong' && !isPairs && answer?.kind === 'typed' && (
           <TypedAttempt typed={answer.text} diff={result.typedDiff} words={result.words} correct={editShowsAnswer ? result.correctAnswer : undefined} />
+        )}
+        {editShowsAnswer && answer?.kind === 'tiles' && (
+          <TypedAttempt typed={attempt!} diff={undefined} words={result.words} correct={result.correctAnswer} verb="בחרת" />
         )}
         {answerLabel !== null && !editShowsAnswer && (
           <LabelCard label={answerLabel} tone="good">
@@ -215,7 +222,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
           </View>
         )}
         {requeued && (
-          <AppText variant="heSmall" style={{ color: palette.fg, textAlign: 'auto' }}>
+          <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mk(11.5), lineHeight: mk(16) }}>
             עוד ננסה את זה שוב בהמשך
           </AppText>
         )}
@@ -353,7 +360,7 @@ function AlmostDiff({
  * hard to find). A word the other side lacks is marked too; on the learner's side a missing word shows as a marked gap.
  */
 function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 'typed' | 'expected' | 'edit'; bg: string; fg: string; accent: string }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   // `edit`: the learner's answer as a suggested edit (docs/plans/2026-11-redesign.md, the wrong-answer sheet): a wrong or
   // extra word struck through, the word that belongs there inserted beside it.
@@ -374,7 +381,7 @@ function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 't
     m === 'struck'
       ? { color: c.error, textDecorationLine: 'line-through' as const, textDecorationStyle: 'solid' as const, textDecorationColor: c.error }
       : m === 'inserted'
-        ? { fontWeight: '800' as const, color: c.onSuccessSoft, backgroundColor: c.successSoft }
+        ? { fontWeight: '700' as const, color: c.success, backgroundColor: colorScheme === 'dark' ? 'rgba(76,200,140,0.18)' : 'rgba(19,128,79,0.18)', borderRadius: 8 }
         : { fontWeight: '800' as const, color: fg, backgroundColor: bg, textDecorationLine: 'underline' as const, textDecorationStyle: 'solid' as const, textDecorationColor: accent };
   return (
     <Text testID={side === 'expected' ? 'feedback-expected' : 'feedback-typed'} style={[arabic ? styles.arL : styles.heL, { color: c.text }]}>
@@ -395,9 +402,9 @@ function WordLine({ words, side, bg, fg, accent }: { words: WordDiff[]; side: 't
 }
 
 /** What changed, in words (`wordChangeLines`); without a word diff, the older "missing / extra letters" line. */
-function ChangeLines({ words, diff, color }: { words: WordDiff[] | undefined; diff: DiffSegment[] | undefined; color: string }) {
+function ChangeLines({ words, diff, color, verb }: { words: WordDiff[] | undefined; diff: DiffSegment[] | undefined; color: string; verb?: 'כתבת' | 'בחרת' }) {
   let lines: string[];
-  if (words) lines = wordChangeLines(words);
+  if (words) lines = wordChangeLines(words, verb);
   else {
     const missing = diff?.filter((s) => s.type === 'added').map((s) => s.text.trim()).filter(Boolean) ?? [];
     const extra = diff?.filter((s) => s.type === 'removed').map((s) => s.text.trim()).filter(Boolean) ?? [];
@@ -407,7 +414,7 @@ function ChangeLines({ words, diff, color }: { words: WordDiff[] | undefined; di
   return (
     <View testID="feedback-changes" style={{ gap: space.s1 }}>
       {lines.map((l, i) => (
-        <AppText key={i} variant="heSmall" style={{ color, textAlign: 'auto' }}>
+        <AppText key={i} variant="heSmall" style={{ color, textAlign: 'auto', fontSize: mk(12.5), lineHeight: mk(18) }}>
           {l}
         </AppText>
       ))}
@@ -420,7 +427,20 @@ function ChangeLines({ words, diff, color }: { words: WordDiff[] | undefined; di
  * missing or extra (Ben, 2026-10-26: after 1.9.81 narrowed "almost", a wrong answer showed only the right one). The right
  * answer follows in its own card, with its audio.
  */
-function TypedAttempt({ typed, diff, words, correct }: { typed: string; diff: DiffSegment[] | undefined; words: WordDiff[] | undefined; correct?: ArText | string }) {
+function TypedAttempt({
+  typed,
+  diff,
+  words,
+  correct,
+  verb,
+}: {
+  typed: string;
+  diff: DiffSegment[] | undefined;
+  words: WordDiff[] | undefined;
+  correct?: ArText | string;
+  /** "בחרת" for tiles; "כתבת" by default. */
+  verb?: 'כתבת' | 'בחרת';
+}) {
   const { theme } = useTheme();
   const c = theme.colors;
   const { play, enabled, hasClip } = useArabicAudio();
@@ -434,7 +454,7 @@ function TypedAttempt({ typed, diff, words, correct }: { typed: string; diff: Di
           </View>
           {hasClip(correct) ? <AudioButton size="sm" muted={!enabled} onPress={() => play(correct)} testID="feedback-audio" /> : null}
         </View>
-        <ChangeLines words={words} diff={diff} color={c.textSecondary} />
+        <ChangeLines words={words} diff={diff} color={c.text} verb={verb} />
       </View>
     );
   }
@@ -468,19 +488,20 @@ function TypedAttempt({ typed, diff, words, correct }: { typed: string; diff: Di
 }
 
 const styles = StyleSheet.create({
+  // The mockup's `.sheet` / `.fb.open`: 30 pt top corners, 18 pt inset.
   sheet: {
     flexShrink: 1,
-    paddingHorizontal: space.gutter,
-    paddingTop: space.s5,
-    paddingBottom: space.s5,
-    gap: space.s4,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
+    paddingHorizontal: mk(18),
+    paddingTop: mk(18),
+    paddingBottom: mk(22),
+    gap: mk(8),
+    borderTopLeftRadius: mk(30),
+    borderTopRightRadius: mk(30),
   },
-  iconCircle: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  iconCircle: { width: mk(26), height: mk(26), borderRadius: mk(13), alignItems: 'center', justifyContent: 'center' },
   // Verdict (check + title) at the start edge, the report icon at the opposite corner.
   titleRow: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
-  verdict: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexShrink: 1 },
+  verdict: { flexDirection: rowFromRight, alignItems: 'center', gap: mk(8), flexShrink: 1 },
   body: { flexShrink: 1 },
   // On the tinted sheet itself (the mockup), no inset white cards.
   labelCard: { gap: space.s1 },
@@ -489,10 +510,11 @@ const styles = StyleSheet.create({
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
   hintRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexWrap: 'wrap' },
   hintAr: { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight, writingDirection: 'rtl' },
-  arL: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize + 6, lineHeight: type.arM.lineHeight + 10, writingDirection: 'rtl', textAlign: 'auto' },
+  // The mockup's `.diff`: 24 pt Arabic with room for the marks (line height 2.1).
+  arL: { fontFamily: type.arM.fontFamily, fontSize: mk(24), lineHeight: mk(24 * 1.9), writingDirection: 'rtl', textAlign: 'auto' },
   heL: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize + 4, lineHeight: type.heBody.lineHeight + 6, writingDirection: 'rtl', textAlign: 'auto' },
   answerRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: space.s3 },
-  answerText: { flex: 1, minWidth: 0, alignItems: 'center' },
+  answerText: { flex: 1, minWidth: 0, alignItems: alignStart },
   ar: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize, lineHeight: type.arM.lineHeight, writingDirection: 'rtl', textAlign: 'auto' },
   he: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize, lineHeight: type.heBody.lineHeight, writingDirection: 'rtl', textAlign: 'auto' },
 });

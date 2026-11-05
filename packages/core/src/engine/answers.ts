@@ -138,8 +138,9 @@ export interface CheckResult {
    */
   typedDiff?: DiffSegment[];
   /**
-   * An "almost" or wrong typed answer, word by word against the accepted answer it was compared with (`wordDiff`): the
-   * feedback sheet marks whole words and says which word stands for which. Display only, never graded.
+   * An "almost" or wrong typed answer, or a wrong tile answer with a wrong, missing or extra tile, word by word against
+   * the accepted answer it was compared with (`wordDiff`): the feedback sheet marks whole words and says which word
+   * stands for which. Display only, never graded.
    */
   words?: WordDiff[];
   /** An "almost" typed answer that addresses the other number (`TypedResult.addressNumber`): the number the learner wrote. */
@@ -889,7 +890,7 @@ function checkAnswerLoose(exercise: Exercise, answer: Answer, ctx: AnswerContext
       // `alsoAccept`: other complete answers buildable from the same tiles (e.g. the same question without the name).
       const texts = [target, ...(exercise.alsoAccept ?? [])].map((t) => resolveGender(t, g));
       const matched = texts.findIndex((t) => matchTiles(placed, t.ar) === 'correct');
-      if (matched < 0) return { verdict: 'wrong', correctAnswer: target };
+      if (matched < 0) return { verdict: 'wrong', correctAnswer: target, ...tileWords(placed, texts[0]!.ar) };
       return { verdict: 'correct', correctAnswer: target, ...(texts.length > 1 ? { matched } : {}) };
     }
     case 'tile_build_he': {
@@ -1020,4 +1021,16 @@ export function correctAnswerFor(exercise: Exercise, ctx: AnswerContext): Answer
         }),
       };
   }
+}
+
+/**
+ * A wrong tile answer word by word against the answer (the mockup's edit view: the wrong tile struck, the right one beside
+ * it). Only when a tile is wrong, missing or extra: the right tiles in another order would read as a list of wrong
+ * words, so an order mistake keeps the plain correct answer.
+ */
+function tileWords(placed: readonly string[], answer: string): { words: WordDiff[] } | Record<string, never> {
+  const sorted = (xs: readonly string[]) => [...xs].sort().join(' ');
+  if (sorted(placed) === sorted(answer.trim().split(/\s+/))) return {};
+  const words = wordDiff(placed.join(' '), answer, 'ar');
+  return words ? { words } : {};
 }

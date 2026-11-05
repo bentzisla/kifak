@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated as RNAnimated, PanResponder, Platform, StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 
-import { FocusPressable, radius, space, type, useReduceMotion, useTheme } from '@/ui';
+import { fonts, FocusPressable, mk, mockBg2, useReduceMotion, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 import { dropTarget, moveTo } from './tileOrder';
@@ -32,8 +32,9 @@ interface Props {
  * testIDs: bank `tile-<i>` (i = index in the displayed bank), placed `answer-tile-<n>`.
  */
 export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Props) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
+  const [rowH, setRowH] = useState(0);
   // placed: indices into `tiles`, in placement order.
   const [placed, setPlaced] = useState<number[]>([]);
 
@@ -104,14 +105,11 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
     }
     return r;
   };
-  const rowTint =
-    verdict === 'correct' ? c.successSoft : verdict === 'wrong' ? c.errorSoft : verdict === 'almost' ? c.warningSoft : undefined;
-
   const face = (t: TileSpec, ghost?: boolean, lifted?: boolean) => (
     <View
       style={[
         styles.tile,
-        { backgroundColor: c.surface, borderColor: lifted ? c.primary : c.border, borderBottomColor: lifted ? c.primary : c.border },
+        { backgroundColor: c.bg, borderColor: lifted ? c.primary : c.border, borderBottomColor: lifted ? c.primary : c.border },
         ghost && styles.ghost,
       ]}
     >
@@ -119,20 +117,24 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
       {t.translit ? <Text style={[styles.tr, { color: c.textSecondary }]}>{t.translit}</Text> : null}
     </View>
   );
-  // The answer is written on a notebook line (docs/plans/2026-10-ui-redesign.md §6): a rule under the row, tinted with
-  // the verdict after "בדיקה"; a second, fainter rule below shows where a long answer continues.
+  // The answer is written on notebook lines (the mockup's `.ansline`): a rule every mk(51), at least two, more as the
+  // answer wraps; after "בדיקה" the rules take the verdict's colour.
   const rule = verdict === 'correct' ? c.success : verdict === 'wrong' ? c.error : verdict === 'almost' ? c.warning : c.border;
-
+  const lines = Math.max(2, Math.round(rowH / LINE));
   return (
     <View style={styles.wrap}>
       <View
-        style={[styles.answerRow, { borderBottomColor: rule, backgroundColor: rowTint }, dragging !== undefined && styles.raised]}
+        style={[styles.answerRow, dragging !== undefined && styles.raised]}
         onLayout={(e) => {
           rowHeight.current = e.nativeEvent.layout.height;
+          setRowH(e.nativeEvent.layout.height);
         }}
         accessibilityLabel={`תשובה: ${placed.map((i) => tiles[i]!.text).join(' ')}`}
         testID="answer-row"
       >
+        {Array.from({ length: lines }, (_, k) => (
+          <View key={`rule-${k}`} pointerEvents="none" style={[styles.rule, { top: LINE * (k + 1) - RULE, backgroundColor: rule }]} />
+        ))}
         {placed.map((idx, n) => (
           <FlyIn key={idx} onLayout={(e) => rects.current.set(idx, e.nativeEvent.layout)} lifted={dragging === idx}>
             <RNAnimated.View
@@ -140,7 +142,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
               style={[dragging === idx && { transform: [...drag.getTranslateTransform(), { scale: 1.06 }] }, webNoSelect]}
             >
               <FocusPressable
-                ringRadius={radius.tile}
+                ringRadius={TILE_RADIUS}
                 ringInset={3}
                 testID={`answer-tile-${n}`}
                 disabled={disabled}
@@ -163,14 +165,13 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
           </FlyIn>
         ))}
       </View>
-      <View style={[styles.secondRule, { backgroundColor: c.border }]} />
       <View style={styles.bank}>
         {tiles.map((t, i) => {
           const used = placedSet.has(i);
           return (
             <FocusPressable
               key={i}
-              ringRadius={radius.tile}
+              ringRadius={TILE_RADIUS}
               ringInset={3}
               testID={`tile-${i}`}
               disabled={disabled || used}
@@ -182,7 +183,8 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
               style={({ pressed }) => (pressed && !disabled && !used ? styles.pressed : null)}
             >
               {used ? <View style={{ opacity: 0 }}>{face(t)}</View> : face(t)}
-              {used && <View style={[StyleSheet.absoluteFill, styles.slot, { borderColor: c.border }]} />}
+              {/* The mockup's `.ghost`: a filled grey place where the tile was, so it is clear where it goes back. */}
+              {used && <View style={[StyleSheet.absoluteFill, styles.slot, { backgroundColor: mockBg2(c, colorScheme) }]} />}
             </FocusPressable>
           );
         })}
@@ -217,53 +219,51 @@ function FlyIn({ children, lifted, onLayout }: { children: ReactNode; lifted: bo
 /** On the web a mouse drag would otherwise select the tile's text. */
 const webNoSelect = Platform.OS === 'web' ? ({ userSelect: 'none', cursor: 'grab' } as object) : null;
 
+/** One notebook line: a tile row is mk(49) tall and sits on a 2-pt rule (the mockup's 51-px repeating gradient). */
+const LINE = mk(51);
+const RULE = 2;
+const TILE_RADIUS = mk(14);
+
 const styles = StyleSheet.create({
   wrap: { alignSelf: 'stretch' },
   pressed: { transform: [{ scale: 0.96 }] },
   answerRow: {
     flexDirection: rowFromRight,
     flexWrap: 'wrap',
-    gap: space.tileGapH,
-    rowGap: space.tileGapV,
-    minHeight: 92,
-    paddingHorizontal: space.s2,
-    paddingTop: space.s3,
-    paddingBottom: space.s3,
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-    borderBottomWidth: 1.5,
-    alignContent: 'flex-end',
-    alignItems: 'flex-end',
+    gap: mk(6),
+    rowGap: LINE - mk(49),
+    minHeight: LINE * 2,
+    alignContent: 'flex-start',
+    alignItems: 'flex-start',
   },
-  // The mockup's two notebook lines, the same grey, a line apart.
-  secondRule: { height: 1.5, marginTop: 62, marginBottom: space.s6 },
-  // The bank is open paper, its tiles centred under the answer lines (the mockups' sentence builder).
+  rule: { position: 'absolute', start: 0, end: 0, height: RULE },
+  // The bank: open paper, tiles centred under the lines (`.bank`).
   bank: {
     flexDirection: rowFromRight,
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: space.tileGapH,
-    rowGap: space.tileGapV,
-    padding: space.s4,
-    borderRadius: 20,
-    minHeight: 76,
+    gap: mk(7),
+    marginTop: mk(18),
   },
+  // `.tile`: a 1.5 line inside and a 2-pt line under it, so the bottom edge reads a little deeper.
   tile: {
-    minHeight: 56,
-    minWidth: 56,
-    paddingHorizontal: space.s4,
-    paddingVertical: space.s2,
-    borderRadius: radius.tile,
-    borderWidth: 1,
-    borderBottomWidth: 3,
+    minHeight: mk(49) - 2,
+    minWidth: mk(40),
+    // The mockup draws its lines as shadows; here they are borders, so the padding gives back their width.
+    paddingTop: mk(4) - 1.5,
+    paddingBottom: mk(5) - 3.5,
+    paddingHorizontal: mk(12),
+    borderRadius: TILE_RADIUS,
+    borderWidth: 1.5,
+    borderBottomWidth: 3.5,
     alignItems: 'center',
     justifyContent: 'center',
   },
   ghost: { opacity: 0.4 },
   lifted: { zIndex: 10, elevation: 6 },
   raised: { zIndex: 5 },
-  slot: { borderWidth: 1, borderStyle: 'dashed', borderRadius: radius.tile },
-  ar: { fontFamily: type.arS.fontFamily, fontSize: 26, lineHeight: 44, writingDirection: 'rtl' },
-  he: { fontFamily: type.heBody.fontFamily, fontSize: 18, lineHeight: 26, writingDirection: 'rtl' },
-  tr: { fontFamily: type.trS.fontFamily, fontSize: 12, lineHeight: 16, writingDirection: 'rtl' },
+  slot: { borderRadius: TILE_RADIUS },
+  ar: { fontFamily: fonts.fontAr[500], fontSize: mk(21), lineHeight: Math.round(mk(21) * 1.35), writingDirection: 'rtl' },
+  he: { fontFamily: fonts.fontUi[700], fontSize: mk(15), lineHeight: mk(24), writingDirection: 'rtl' },
+  tr: { fontFamily: fonts.fontUi[400], fontSize: mk(10), lineHeight: mk(11), writingDirection: 'rtl' },
 });

@@ -126,7 +126,7 @@ outer: for (const unit of units) {
       fail(`the offer appeared after ${lesson.id}, which the authored course does not predict (runs: ${(runs ?? []).map(runLine).join(' ; ')})`);
     }
     if (isOfferLesson) break outer;
-    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await h.throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
     if (unit.checkpoint && lesson === unit.lessonsData[unit.lessonsData.length - 1]) {
       await openRow('checkpoint-' + unit.id);
       await p.locator(sel('checkpoint-start')).first().waitFor({ timeout: 8000 });

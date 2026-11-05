@@ -7,7 +7,7 @@ import { space } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
-import { Prompt, PromptWithSentence } from '../components/Prompt';
+import { AskBubble, Prompt } from '../components/Prompt';
 import { TileBuilder, type TileSpec } from '../components/TileBuilder';
 import { seededShuffle, translitByWord, words } from '../text';
 import type { ExerciseProps } from '../types';
@@ -25,7 +25,7 @@ export function TileBuild({ exercise, gender, showTranslit, onAnswerChange, disa
 
   return (
     <View style={styles.wrap}>
-      <PromptWithSentence instruction="{תרגם|תרגמי} לערבית" sentence={exercise.promptHe} />
+      <AskBubble instruction="{תרגם|תרגמי} לערבית" sentence={exercise.promptHe} />
       <TileBuilder
         tiles={tiles}
         script="ar"

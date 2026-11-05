@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, space, type, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, mk, space, type, useKeyboardInput, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { AudioButton } from '../components/AudioButton';
@@ -178,7 +178,8 @@ const styles = StyleSheet.create({
   // The mode switch as two short ink pills (as in Settings), and the field as the mockup's white box with a hairline.
   toggle: { flexDirection: 'row', gap: 2, padding: 3, borderRadius: 999, borderWidth: 1 },
   half: { minHeight: 36, minWidth: 44, paddingHorizontal: 12, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  input: { minHeight: 76, borderWidth: 1.5, borderRadius: 26, paddingHorizontal: space.s5, writingDirection: 'rtl', textAlign: 'auto' },
-  inputAr: { fontFamily: type.arM.fontFamily, fontSize: 31 },
+  // The mockup's `.typed`: an 18-pt-round box, a 1.5 line, 64 pt tall, the Arabic at 22.
+  input: { minHeight: mk(64), borderWidth: 1.5, borderRadius: mk(18), paddingHorizontal: mk(14), paddingVertical: mk(10), writingDirection: 'rtl', textAlign: 'auto' },
+  inputAr: { fontFamily: type.arM.fontFamily, fontSize: mk(22) },
   inputHe: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize },
 });

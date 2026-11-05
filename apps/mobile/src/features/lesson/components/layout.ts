@@ -28,6 +28,12 @@ export function bottomCorner(side: 'right' | 'left'): 'borderBottomRightRadius' 
   return side === 'right' ? 'borderBottomRightRadius' : 'borderBottomLeftRadius';
 }
 
+/** The top-corner twin of `bottomCorner` (a speech bubble whose tail is at the top, beside the portrait). */
+export function topCorner(side: 'right' | 'left'): 'borderTopRightRadius' | 'borderTopLeftRadius' | 'borderTopStartRadius' | 'borderTopEndRadius' {
+  if (Platform.OS !== 'web' && I18nManager.isRTL) return side === 'right' ? 'borderTopStartRadius' : 'borderTopEndRadius';
+  return side === 'right' ? 'borderTopRightRadius' : 'borderTopLeftRadius';
+}
+
 /**
  * The style key that places an absolutely positioned view at the END (left) edge of the Hebrew layout. The web and an LTR
  * first launch draw `left` as written; a native RTL layout swaps it, so there the logical `end` is used (end = left).
