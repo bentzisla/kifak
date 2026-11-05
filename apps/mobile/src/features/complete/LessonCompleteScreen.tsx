@@ -26,13 +26,13 @@ import {
 import { e2ePlain } from '@/features/lesson/e2e';
 import { correctHaptic } from '@/features/lesson/haptics';
 import { useLastResult } from '@/features/lesson/result';
-import { AppText, Button, Card, Icon, ProgressBar, Screen, Star8, useTheme } from '@/ui';
+import { AccentProvider, AppText, Button, Card, Icon, ProgressBar, Screen, Star8, accentForUnit, useTheme } from '@/ui';
 import { CharacterArt } from '@/features/characters/CharacterArt';
 import { fromMemoryLine } from '@/features/checkpoint/rubric';
 
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
-import { AccuracyBandLine, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
+import { AccuracyBandLine, CanSayRow, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
 import { UnitMilestone } from './UnitMilestone';
 import { useCountUp } from './useCountUp';
 
@@ -149,10 +149,12 @@ export default function LessonCompleteScreen() {
     : pct === 100 ? 'מושלם!' : pct >= 60 ? 'כל הכבוד!' : 'סיימת. כל חזרה מחזקת';
 
   // One column of the quiet row of numbers (hairline dividers between columns are separate views: web does not flip borderStart).
+  // On the unit-coloured hero of a lesson (docs/plans/2026-11-redesign.md, screen 7) the numbers take the fill's own colours.
+  const onHero = !isReview && !isCheckpoint && !testOut;
   const stat = (value: string, label: string, testID: string, color: 'text' | 'streakText' | 'xpText' = 'text', extra?: { onLayout?: (box: LayoutRectangle) => void; a11y?: string }) => (
     <View onLayout={extra?.onLayout ? (e) => extra.onLayout!(e.nativeEvent.layout) : undefined} style={{ flex: 1, alignItems: 'center', paddingVertical: theme.space.s2 }}>
-      <AppText variant="heNumber" color={color} testID={testID} accessibilityLabel={extra?.a11y} style={{ textAlign: 'center', fontVariant: ['tabular-nums'] }}>{value}</AppText>
-      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'center' }}>{label}</AppText>
+      <AppText variant="heNumber" color={onHero ? 'onPrimaryFill' : color} testID={testID} accessibilityLabel={extra?.a11y} style={{ textAlign: 'center', fontVariant: ['tabular-nums'] }}>{value}</AppText>
+      <AppText variant="heSmall" color={onHero ? 'onPrimaryFillMuted' : 'textSecondary'} style={{ textAlign: 'center' }}>{label}</AppText>
     </View>
   );
 
@@ -168,7 +170,7 @@ export default function LessonCompleteScreen() {
     </Card>
   );
 
-  const divider = <View style={{ width: 1, alignSelf: 'stretch', marginVertical: theme.space.s2, backgroundColor: theme.colors.border }} />;
+  const divider = <View style={{ width: 1, alignSelf: 'stretch', marginVertical: theme.space.s2, backgroundColor: onHero ? 'rgba(255,255,255,0.28)' : theme.colors.border }} />;
 
   // The longest run of consecutive correct answers, from 3 up (a summary restored without it shows nothing).
   const longestRun = summary.longestCorrectRun ?? 0;
@@ -192,7 +194,7 @@ export default function LessonCompleteScreen() {
       </View>
       {longestRun >= 3 && (
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: theme.space.s2 }}>
-          <AppText variant="heSmall" color="textSecondary" testID="complete-correct-run" style={{ textAlign: 'center' }}>
+          <AppText variant="heSmall" color={onHero ? 'onPrimaryFillMuted' : 'textSecondary'} testID="complete-correct-run" style={{ textAlign: 'center' }}>
             {`${longestRun} תשובות נכונות ברצף`}
           </AppText>
         </View>
@@ -223,7 +225,7 @@ export default function LessonCompleteScreen() {
     <Button
       testID="complete-continue"
       title="סיום"
-      variant={nextCatchUp && !offerSave ? 'ghost' : 'primary'}
+      variant={nextCatchUp && !offerSave ? 'ghost' : 'ink'}
       disabled={!armed}
       onPress={() => {
         if (!armed) return;
@@ -448,6 +450,52 @@ export default function LessonCompleteScreen() {
     );
   }
 
+  // A lesson ends on a hero in the unit's colour (docs/plans/2026-11-redesign.md, screen 7): Samira celebrating, what the
+  // learner can say now (each with its audio), and one quiet row of numbers. The rest of the recap follows on paper.
+  if (!isReview) {
+    const canSay = words.slice(0, 3);
+    return layout(
+      <>
+        <AccentProvider accent={accentForUnit(last.lessonId)}>
+          <HeroFill>
+            <View style={{ alignItems: 'center', gap: theme.space.s3 }}>
+              <CharacterArt id="samira" state="celebrate" width={104} initial="ס" testID="complete-character" />
+              <AppText variant="heH1" color="onPrimaryFill" style={{ textAlign: 'center' }} accessibilityRole="header">
+                {canSay.length > 0 ? 'עכשיו {אתה יכול|את יכולה} להגיד' : title}
+              </AppText>
+            </View>
+            {canSay.length > 0 ? (
+              <View style={{ gap: theme.space.s2 }} testID="complete-can-say">
+                {canSay.map((w) => (
+                  <CanSayRow key={w.id} item={w} gender={gender} showTranslit={showTranslit} />
+                ))}
+              </View>
+            ) : null}
+            {stats}
+          </HeroFill>
+        </AccentProvider>
+        {canSay.length > 0 ? <AppText variant="heH2" style={{ textAlign: 'center' }}>{title}</AppText> : null}
+        <AccuracyBandLine accuracy={summary.accuracy} mode={challengeMode} />
+        {learning}
+        {sayable ? <SayableCard sentence={sayable} showTranslit={showTranslit} /> : null}
+        <UnitMilestone lessonId={last.lessonId} stepIndex={last.stepIndex} showTranslit={showTranslit} />
+        <WorthAnotherLook items={worthALook} showTranslit={showTranslit} />
+        {offer ? <TestOutOfferCard offer={offer} armed={armed} /> : null}
+        {goalCard}
+        {words.length > canSay.length && (
+          <View style={{ gap: theme.space.s3 }}>
+            <AppText variant="heH2" accessibilityRole="header">מילים חדשות ({words.length})</AppText>
+            {words.map((w) => (
+              <WordPairRow key={w.id} he={w.he.join(' / ')} item={w} tier="T3" gender={gender} />
+            ))}
+          </View>
+        )}
+      </>,
+      action,
+      { gap: theme.space.s5 },
+    );
+  }
+
   return layout(
     <>
       <View style={{ alignItems: 'center', gap: theme.space.s4 }}>
@@ -479,5 +527,15 @@ export default function LessonCompleteScreen() {
     </>,
     action,
     { gap: theme.space.s5 },
+  );
+}
+
+/** The lesson-end hero's surface: its own component, so it reads the unit's colour from the AccentProvider around it. */
+function HeroFill({ children }: { children: ReactNode }) {
+  const { theme } = useTheme();
+  return (
+    <View testID="complete-hero" style={{ backgroundColor: theme.colors.primaryFill, borderRadius: 28, padding: theme.space.s5, gap: theme.space.s4, position: 'relative', zIndex: 1 }}>
+      {children}
+    </View>
   );
 }

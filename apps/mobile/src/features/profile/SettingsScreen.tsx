@@ -258,7 +258,9 @@ export function SettingsScreen() {
               ]}
             />
             <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
-              מותאמת מעלה את הקושי במה שקל לכם; עדינה משאירה את התרגילים כפי שנכתבו.
+              {prefs.challenge === 'gentle'
+                ? 'עדינה: כל תרגיל מגיע כמו שנכתב, עם האריחים והאפשרויות שלו.'
+                : 'מותאמת: במה שכבר קל לך, התרגיל נהיה קשה יותר. למשל {תקליד|תקלידי} את התשובה במקום לבחור אריחים, או {תשמע|תשמעי} ו{תכתוב|תכתבי} במקום לבחור. במה שעוד קשה, הוא נשאר כמו שנכתב.'}
             </AppText>
             <Divider />
             <SwitchRow
