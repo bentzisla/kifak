@@ -15,11 +15,10 @@ reviewItems:
 - w.jawaan
 - w.walla
 - c.mish_ma3ool
-- c.saarli_sa3a_bastanna
 exercises:
 - kind: story
   titleHe: איפה הדגים?
-  sceneHe: כרים מחכה לסמירה בבית הקפה של אבו סמיר בעכו, והיא עדיין בשוק. הוא מתקשר אליה.
+  sceneHe: כרים מחכה לסמירה במסעדה של אבו סמיר בעכו, והיא עדיין בשוק. הוא מתקשר אליה.
   lines:
   - speaker: narrator
     text:
@@ -54,7 +53,7 @@ exercises:
       kind: meaning
       promptHe: מה סמירה עושה עכשיו?
       optionsHe:
-      - יושבת בבית הקפה
+      - יושבת במסעדה
       - מחפשת דג בשוק
       - מבשלת ארוחת צהריים
       - נוסעת באוטובוס
@@ -69,10 +68,10 @@ exercises:
     check:
       kind: reply
       distractors:
-      - ar: تصبحي على خير.
-        heTranslit: תִצְבְּחִי עַלַא ח'ֵיר.
-      - ar: مبروك!
-        heTranslit: מַבְּרוּכּ!
+      - ar: لأ، أنا نايمة.
+        heTranslit: לַאא, אַנַא נַאיְמֶה.
+      - ar: أنا بالباص.
+        heTranslit: אַנַא בִּלְבַּאס.
   - speaker: samira
     text:
       ar: في ناس كتير. البيّاع واقف قدّام الدكّان، ومشغول بالتلفون.
@@ -152,13 +151,13 @@ exercises:
       he: לאבו סמיר יש היום דג.
   - speaker: samira
     text:
-      ar: مش معقول! صارلي ساعة بستنّى بالسوق!
-      heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא בִּסּוּא!
+      ar: مش معقول! صارلي ساعة بدوّر على سمك!
+      heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בְּדַוֵּר עַלַא סַמַךְ!
     phrases:
     - ar: مش معقول!
       he: לא ייאמן!
-    - ar: صارلي ساعة بستنّى بالسوق!
-      he: אני מחכה כבר שעה בשוק!
+    - ar: صارلي ساعة بدوّر على سمك!
+      he: כבר שעה אני מחפשת דג!
 - kind: translate_select
   promptHe: איך נגמר הסיפור?
   options:
