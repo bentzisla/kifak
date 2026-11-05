@@ -16,8 +16,8 @@ document how ElevenLabs sound problems were solved").
 | Symptom | What works | What does not | Source |
 |---|---|---|---|
 | A question sounds flat (no rising tone) | Send the line to `eleven_v3` with a plain `؟` (`--model eleven_v3`). 3 of 3 single questions in u04, then every u05–u08 question. Exception: for three u05 questions with وين (daf7d9bc2f7143ae, ba369ed02228226f, 6a109cadee9c0e9a) Ben picked the v4 take with `؟؟` over the v3 ones | `eleven_v4` with `؟؟` or `...؟`; three earlier v4 rounds (open item A6) | u04, Ben 2026-11-01 |
-| Stress on the wrong syllable of a final long vowel (العفو said ʕAfu, مسا said MAsa) | End the word with a glottal stop and sukun: `العَفُوءْ`, `مَسَاءْ`. Works best when the word ends the phrase (`العَفُوءْ!` then the rest) | `العَفُو`, `العْفُو`, `العَفْو`, `العَفُوّ`, `العَفُووْ`, `مَسَاا` | PR 236, Ben 2026-11-05 |
-| An extra vowel after a final consonant (kuntu, baʕda, andaka, il-bētu) | A sukun on the last letter: `كُنتْ`, `بَعْدْ`, `عِنْدَكْ`, `البيتْ` | The plain or fully vowelled word | u22, u11 catch-up, u04 |
+| Stress on the wrong syllable of a final long vowel (العفو said ʕAfu, مسا said MAsa) | End the word with a glottal stop and sukun: `العَفُوءْ`, `مَسَاءْ`. It needs a comma or `!` right after it: u05 picked `العَفُوءْ، يا كريم!` (the `العفو` row in `respell.json` does not add the comma, so write it into the line sent) | `العَفُو`, `العْفُو`, `العَفْو`, `العَفُوّ`, `العَفُووْ`, `مَسَاا`; in u05 also `اِلْعَفُو`, `إلْعَفو`, v3 `العفُو`, and `العَفُوءْ` with no mark after it | PR 236, u05, Ben 2026-11-05 |
+| An extra vowel after a final consonant (kuntu, baʕda, andaka, il-bētu) | A sukun on the last letter: `كُنتْ`, `بَعْدْ`, `عِنْدَكْ`. For البيت (il-bētu) the sukun alone was not enough: `إلْبيتْ` (إلْ plus the sukun, a `respell.json` row) | The plain or fully vowelled word | u22, u11 catch-up, u04 |
 | A final ة read -a where the course says -e | `--imala`: `ِهْ` (kasra, ه, sukun). Without the sukun v4 adds -hu or -i inside a sentence | `ِه` alone; `ِة` | u21 (README) |
 | A pause before a word that ends in shadda + ة (فكّة) | No sukun: `فَكِّه` | `فَكِّهْ` (the --imala form) | u04, Ben 2026-11-01 |
 | ق said q or g | `--qaf` writes أ where the heTranslit has no ק; a row in `respell.json` where أ is misread (`وَءْت`, `أَرِيب`, `إسُّوءْ`) | `أ` before a long vowel at the end (`السوأ`, `فوأ`): read -ʔa | README, u10/u05 catch-up |
@@ -32,8 +32,6 @@ document how ElevenLabs sound problems were solved").
 
 | Line | Symptom | Tried | Next |
 |---|---|---|---|
-| u05 `العفو يا كريم!` (`31a3be40b5df4204`) | Stress on the ع | Plain `العفو يا كريم!` (the first take: the `العفو` row was not applied there), `العَفُو`, `إلْعَفو`, `العفو،`, `اِلْعَفُو`, `اِلعفو`, `العَفُوو`, `اِلْعَفُوْ`, `إلْعَفُو!`, v3 `العفُو` (2026-11-05) | Waiting for Ben on the u05 pick 3 page: `العَفُوءْ! يا كريم!` (t11, t12), `العَفُوءْ، يا كريم!` (t13, t15), `العَفُوءْ! يا كَريم!` (t14) |
-| u05 `البيت قريب من السوق` (`562d4c4c0f3e769d`) | البيت said il-bētu in every take | `البيت`, `إلْبيت`, `اِلْبيت` | Waiting for Ben on the u05 pick 3 page: `البيتْ أَرِيب من إسُّوءْ` (t8, t9), `إلْبيتْ` (t10), `البيت، أَرِيب` (t11), `البيتْ أَرِيب مِن السّوءْ` (t12) |
 | u33 `كلّ` | Said wrong in v4 | | `كول`, which worked in 2 of 3 lines in u22 |
 | u33 `رح أروح على السوق.` | A pause before السوق | | Probably the `إسُّوءْ` row after على; try `عَلى السّوءْ` / `عَالسّوءْ` |
 | u33 | Ben: many takes have a "new, odd sound" next to the earlier ones | | Being compared against u05/u06 lines re-made with the same settings |
