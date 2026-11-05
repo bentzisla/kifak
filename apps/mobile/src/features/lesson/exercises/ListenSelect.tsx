@@ -64,10 +64,10 @@ export function ListenSelect({ exercise, gender, showTranslit, onAnswerChange, d
   );
 }
 
-export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result }: ExerciseProps<'read_select'>) {
+export function ReadSelect({ exercise, gender, showTranslit, onAnswerChange, disabled, result, readingDrill }: ExerciseProps<'read_select'>) {
   return (
     <View style={styles.wrap}>
-      <Prompt>מה זה אומר?</Prompt>
+      <Prompt>{readingDrill ? 'איך קוראים את זה?' : 'מה זה אומר?'}</Prompt>
       <ArabicBlock text={exercise.prompt} gender={gender} showTranslit={showTranslit} size="XL" glossable bothForms />
       <ChoiceList
         items={exercise.options.map((o, i) => ({ key: String(i), node: <GlossableHebrew text={o} variant="heBody" style={{ textAlign: 'auto' }} asPhrase /> }))}

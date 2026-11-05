@@ -583,6 +583,7 @@ export function LessonPlayer({ lesson, stepIndex, onFinish }: Props) {
               exercise={cur.exercise}
               gender={gender}
               showTranslit={aids.showTranslit}
+              readingDrill={readingDrill}
               // Challenge level 3 hides the slow-audio button until the first wrong answer (the re-queued retry shows it).
               hideSlowAudio={!!cur.ui?.hideSlowAudio && !cur.isRetry}
               previousTyped={cur.isRetry ? wrongTyped.current.get(cur.slot) : undefined}

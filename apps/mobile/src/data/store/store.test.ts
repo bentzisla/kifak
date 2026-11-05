@@ -565,6 +565,15 @@ describe('sessionOptionsFor', () => {
     for (const e of warmup) expect(l0.exercises).not.toContainEqual(e);
   });
 
+  it('plays a reading lesson as authored: no warm-up, no levels, no remedy, however much is due (ADR 0025 §10)', async () => {
+    await store().init();
+    await record(0);
+    useAppStore.setState({ challengeState: { ...store().challengeState, recognition: { level: 3, window: [] } } });
+
+    expect(store().sessionOptionsFor(getLesson('r01.l2')!, dueDay)).toEqual({});
+    expect(store().sessionOptionsFor(getLesson(lessonAt(1))!, dueDay).warmup!.length).toBeGreaterThan(0); // the same cards do warm up a lesson
+  });
+
   it('uses the levels of the challenge state, zero for gentle', async () => {
     await store().init();
     useAppStore.setState({ challengeState: { ...store().challengeState, recognition: { level: 3, window: [] } } });
