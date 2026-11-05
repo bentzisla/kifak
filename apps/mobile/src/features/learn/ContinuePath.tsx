@@ -147,7 +147,7 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
           style={{ position: 'absolute', [endEdge]: mk(-14), bottom: mk(52), width: mk(110), height: mk(150) }}
         />
       ) : null}
-      <View style={{ [endPadding]: art ? mk(92) : 0 }}>
+      <View style={{ [endPadding]: art ? mk(80) : 0 }}>
         <Text testID="continue-detail" style={[styles.k, muted]}>
           {detail}
         </Text>
