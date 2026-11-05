@@ -1,0 +1,101 @@
+[
+ {
+  "key": "de5ad38d84d88a0b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "با",
+  "sent": "با"
+ },
+ {
+  "key": "b50612275f6ca413",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "باب",
+  "sent": "باب"
+ },
+ {
+  "key": "914f69ee06c92a55",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "تا",
+  "sent": "تا"
+ },
+ {
+  "key": "2b1ceab5cc0c420d",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "تاب",
+  "sent": "تَاب"
+ },
+ {
+  "key": "64768a8d3fa1313b",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بي",
+  "sent": "بي"
+ },
+ {
+  "key": "adf917f3c51ff26c",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ني",
+  "sent": "ني"
+ },
+ {
+  "key": "e9fb558d8c4668e4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t1",
+  "ar": "بو",
+  "sent": "بُو"
+ },
+ {
+  "key": "27bffbab7567ad09",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "وين",
+  "sent": "وين"
+ },
+ {
+  "key": "14c8c3251aa665d6",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "بنت",
+  "sent": "بنت"
+ },
+ {
+  "key": "0efdd172ade5fbf4",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "توت",
+  "sent": "توت"
+ },
+ {
+  "key": "0920fe6d11e49ad1",
+  "gender": "m",
+  "voice": "Hadi N",
+  "model": "eleven_v4",
+  "take": "t0",
+  "ar": "ابني",
+  "sent": "ابني"
+ }
+]
