@@ -1,5 +1,5 @@
 # Reading track (ADR 0025), unit 1: ب ا ت (l1), ي ن و (l2), words (l3), reading from life (l4).
-# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# A reading lesson drills reading only (ADR 0025 §8): no speaking, no listening-only choice, no warm-up; a letter is asked
 # only after its card, and a distractor uses only sounds taught by then. The words are reading material, not lexicon
 # items (like u00); words also in the lexicon keep its heTranslit, so they reuse its clip.
 # TODO(native): nothing here is native-reviewed (ADR 0024).
@@ -17,10 +17,10 @@ exercises:
   bodyHe: ערבית מדוברת נשמעת אחרת בכל מקום, גם בישראל. כאן לומדים את ההגייה העירונית ששומעים בירושלים, בגליל ובמשולש, והיא מובנת לכולם. הכתב זהה בכל הלהגים, אז מה שתלמדו לקרוא כאן תקראו בכל מקום.
 - kind: tip_card
   titleHe: '{ar:ب} היא בּ'
-  bodyHe: 'נקודה אחת מתחת לאות. תמיד b, עם דגש: בערבית אין ב רפה. כמו באותיות סופיות בעברית, הצורה משתנה מעט לפי המקום: בתחילת מילה ובאמצע היא סירה קטנה, {ar:بـ}, ובסוף יש לה זנב, {ar:ـب}. כדי לקרוא אותה צריך תנועה, והיא בכרטיס הבא.'
+  bodyHe: 'כמו אותיות סופיות בעברית, הצורה תלויה במקום במילה. לבד ובסוף מילה יש לה זנב: {ar:ب}. בתחילת מילה ובאמצע היא סירה קטנה בלי זנב: {ar:بـ}. מה שלא משתנה: נקודה אחת מתחת. הצליל תמיד בּ (b), כי בערבית אין ב רפה. כדי לקרוא אותה צריך תנועה, והיא בכרטיס הבא.'
 - kind: tip_card
   titleHe: '{ar:ا} היא ַא ארוכה'
-  bodyHe: 'קו ישר. היא לא אות שקטה כמו א בעברית: היא תנועה, ַא שנמשכת קצת יותר. והיא לא מתחברת לאות שאחריה, אז האות הבאה מתחילה מחדש. ב-{ar:باب} רואים את זה: ה-{ar:ب} הראשונה נוגעת ב-{ar:ا}, והאחרונה עומדת לבד.'
+  bodyHe: 'קו ישר מלמעלה למטה. היא לא אות שקטה כמו א בעברית: היא התנועה ַא, קצת ארוכה. היא מתחברת רק לאות שלפניה, אף פעם לא לאות שאחריה. ב-{ar:با} בַּא, ה-{ar:بـ} נוגעת ב-{ar:ا}. ב-{ar:باب} בַּאבּ, ה-{ar:ب} האחרונה באה אחרי {ar:ا}, אז היא לא מחוברת ונכתבת כמו לבד.'
   examples:
   - ar: با
     heTranslit: בַּא
@@ -56,12 +56,14 @@ exercises:
   - באב
 - kind: tip_card
   titleHe: '{ar:ت} היא ת'
-  bodyHe: אותה צורה בדיוק כמו {ar:ب}, רק עם שתי נקודות למעלה במקום נקודה אחת למטה. בערבית הרבה אותיות נבדלות רק בנקודות, אז קודם מסתכלים איפה הנקודות וכמה הן.
+  bodyHe: 'אותה צורה בדיוק כמו {ar:ب} בכל מקום במילה, רק עם שתי נקודות למעלה במקום נקודה אחת למטה: {ar:تـ} בהתחלה, {ar:ت} בסוף. הצליל: ת. בערבית הרבה אותיות נבדלות רק בנקודות, אז תמיד בודקים איפה הנקודות וכמה הן.'
   examples:
   - ar: تا
     heTranslit: תַא
   - ar: با
     heTranslit: בַּא
+  - ar: تاب
+    heTranslit: תַאבּ
 - kind: read_select
   prompt:
     ar: تا
