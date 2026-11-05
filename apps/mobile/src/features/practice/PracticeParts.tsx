@@ -5,7 +5,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { lexicon, readingLessons, reviewStatesOf, soundLessons, useAppStore } from '@/data';
-import { AppText, Button, Card, Icon, fonts, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, fonts, mk, useTheme } from '@/ui';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
 export const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
@@ -18,7 +18,6 @@ export const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(it
  *  - nothing learned yet: disabled button + explanation.
  */
 export function ReviewCard() {
-  const { theme } = useTheme();
   const router = useRouter();
   const dueCount = useAppStore((s) => s.dueCount);
   const learned = useAppStore((s) => s.learnedCount);
@@ -52,13 +51,14 @@ export function ReviewCard() {
   const title = none ? 'חזרה' : allDone ? 'אין מילים לחזרה היום' : `חזרה של ${minutesFor(session)} דקות`;
 
   return (
-    <View testID="practice-hero" style={{ gap: theme.space.s3 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: theme.space.s3, flexWrap: 'wrap' }}>
-        <AppText variant="heH3" testID={allDone ? 'practice-done' : undefined}>
+    <View testID="practice-hero" style={{ gap: mk(6) }}>
+      {/* The mockup's `.rev`: the title in bold 13, the count beside it in grey 11.5. */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: mk(8), flexWrap: 'wrap', paddingHorizontal: mk(4) }}>
+        <AppText variant="heBody" testID={allDone ? 'practice-done' : undefined} style={{ fontFamily: fonts.fontUi[800], fontSize: mk(13), lineHeight: mk(19) }}>
           {title}
         </AppText>
         {!none && !allDone ? (
-          <AppText variant="heSmall" color="textSecondary" testID="practice-count">
+          <AppText variant="heSmall" color="textSecondary" testID="practice-count" style={{ fontSize: mk(11.5), lineHeight: mk(17) }}>
             {countText}
           </AppText>
         ) : null}
@@ -113,17 +113,17 @@ function FadingWords() {
   }, [cards]);
   if (words.length === 0) return null;
   return (
-    <View style={{ flexDirection: 'row', gap: theme.space.s2 }} testID="practice-words">
+    <View style={{ flexDirection: 'row', gap: mk(6) }} testID="practice-words">
       {words.map((w) => {
         const bars = Math.max(1, Math.min(4, Math.ceil(w.r * 4)));
         return (
-          <View key={w.id} style={{ flex: 1, borderRadius: 16, borderWidth: 1, borderColor: c.border, paddingHorizontal: theme.space.s2, paddingVertical: theme.space.s2, alignItems: 'center', gap: 2 }}>
-            <Text numberOfLines={1} adjustsFontSizeToFit accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: 20, lineHeight: 34, color: c.text, writingDirection: 'rtl' }}>
+          <View key={w.id} style={{ flex: 1, borderRadius: mk(14), borderWidth: 1, borderColor: c.border, paddingHorizontal: mk(8), paddingVertical: mk(6), alignItems: 'center' }}>
+            <Text numberOfLines={1} adjustsFontSizeToFit accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: mk(17), lineHeight: mk(25.5), color: c.text, writingDirection: 'rtl' }}>
               {resolveGender(lexicon[w.id]!.text, gender).ar}
             </Text>
-            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 2, height: 12 }} accessibilityLabel={`חוזק ${bars} מתוך 4`}>
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: mk(2), height: mk(10) }} accessibilityLabel={`חוזק ${bars} מתוך 4`}>
               {[1, 2, 3, 4].map((i) => (
-                <View key={i} style={{ width: 4, height: 3 + i * 2.25, borderRadius: 1, backgroundColor: i <= bars ? c.text : c.border }} />
+                <View key={i} style={{ width: mk(3), height: mk(2 + i * 2), borderRadius: 1, backgroundColor: i <= bars ? c.text : c.border }} />
               ))}
             </View>
           </View>

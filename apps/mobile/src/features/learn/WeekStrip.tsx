@@ -2,14 +2,14 @@ import { View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 import { deviceTimeZone, useAppStore } from '@/data';
-import { AppText, Icon, useNow, useTheme } from '@/ui';
+import { AppText, Icon, mk, useNow, useTheme } from '@/ui';
 import { toLocalDay } from '@app/core';
 
 import { ringState } from './continueHero';
 import { weekStrip, type WeekDayState } from './weekStrip';
 
-const DOT = 32;
-const STROKE = 3;
+const DOT = mk(26);
+const STROKE = mk(2.5);
 
 /**
  * Today's week strip (docs/plans/2026-11-redesign.md, screen 1): seven days from Sunday, a filled ink disc with a check
@@ -35,7 +35,7 @@ export function WeekStrip() {
     >
       {days.map((d) => (
         <View key={d.day} style={{ alignItems: 'center', gap: 4, flex: 1 }}>
-          <AppText variant="heCaption" style={{ color: d.state === 'today' ? theme.colors.text : theme.colors.textTertiary, fontFamily: 'Heebo_700Bold' }}>
+          <AppText variant="heCaption" style={{ color: d.state === 'today' ? theme.colors.text : theme.colors.textTertiary, fontFamily: 'Heebo_700Bold', fontSize: mk(10.5), lineHeight: mk(14) }}>
             {d.letter}
           </AppText>
           <Dot state={d.state} fraction={goal.fraction} reached={goal.reached} />
@@ -51,7 +51,7 @@ function Dot({ state, fraction, reached }: { state: WeekDayState; fraction: numb
   if (state === 'done' || (state === 'today' && reached)) {
     return (
       <View style={{ width: DOT, height: DOT, borderRadius: DOT / 2, backgroundColor: c.text, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name="check" size={16} color="bg" strokeWidth={3} />
+        <Icon name="check" size={mk(13)} color="bg" strokeWidth={3} />
       </View>
     );
   }
@@ -76,5 +76,5 @@ function Dot({ state, fraction, reached }: { state: WeekDayState; fraction: numb
       </Svg>
     );
   }
-  return <View style={{ width: DOT, height: DOT, borderRadius: DOT / 2, borderWidth: 2, borderColor: c.border }} />;
+  return <View style={{ width: DOT, height: DOT, borderRadius: DOT / 2, borderWidth: mk(2), borderColor: c.border }} />;
 }

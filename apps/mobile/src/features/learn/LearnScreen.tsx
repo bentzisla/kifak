@@ -6,7 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
-import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, elevation, fonts, surfaceShadow, useNow, useTheme } from '@/ui';
+import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, elevation, fonts, surfaceShadow, mk, useNow, useTheme } from '@/ui';
 import { endEdge, endPadding, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
@@ -21,7 +21,7 @@ import { canDoShort } from './canDo';
 import { LESSON_MINUTES } from './continueHero';
 import { useUnitHost } from './useUnitHost';
 import { CatchUpCard } from './CatchUpCard';
-import { ContinuePath, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
+import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
 import { WeekStrip } from './WeekStrip';
 import { WhatsNew } from './WhatsNew';
 
@@ -117,13 +117,13 @@ function TodayHeader() {
   const now = useNow(60_000);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s4 }}>
-      <AppText variant="heH1" accessibilityRole="header" testID="today-greeting" style={{ flex: 1, fontFamily: 'Heebo_900Black' }}>
+      <AppText variant="heH1" accessibilityRole="header" testID="today-greeting" style={{ flex: 1, fontFamily: 'Heebo_900Black', fontSize: mk(22), lineHeight: mk(30), letterSpacing: -0.4 }}>
         {greetingHe(new Date(now).getHours(), name)}
       </AppText>
       <SyncHint />
       <View testID="learn-streak" accessible accessibilityLabel={`רצף: ${streak} ימים`} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s1, minHeight: 36 }}>
-        <Icon name="flame" size={18} color="streak" />
-        <AppText variant="heBodyStrong" color="text" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'] }}>
+        <Icon name="flame" size={mk(15)} color="streak" />
+        <AppText variant="heBodyStrong" color="text" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'], fontFamily: 'Heebo_800ExtraBold', fontSize: mk(13), lineHeight: mk(18) }}>
           {streak === 1 ? 'יום אחד' : `${streak} ימים`}
         </AppText>
       </View>
@@ -668,7 +668,8 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
   // Behind the frontier and played: a catch-up lesson not played yet (ADR 0023) does not count as done.
   const isDone = (i: number) => i < nextIndex && !(newBefore ?? []).includes(i);
   const includeSection0 = useAppStore((s) => s.prefs.includeSection0);
-  const continueKind = useContinueAction().kind;
+  const continueNow = useContinueAction();
+  const continueKind = continueNow.kind;
   const first = useReviewFirst();
   const finishedSection = finishedSectionId(steps, nextIndex);
   const scrollRef = useRef<ScrollView>(null);
@@ -869,9 +870,11 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
         {variant === 'today' ? (
           <>
-            <View style={{ gap: theme.space.s4 }}>
+            <View style={{ gap: mk(10) }}>
               <TodayHeader />
-              <WeekStrip />
+              <AccentProvider accent={accentForUnit(unitIdOf(continueNow) ?? 'u01')}>
+                <WeekStrip />
+              </AccentProvider>
             </View>
             <AccountNotice />
             <NudgeCard onGo={onContinue} />

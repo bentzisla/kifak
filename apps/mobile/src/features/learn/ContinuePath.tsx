@@ -1,15 +1,15 @@
-import { continueAction, isReadingUnitId, resolveGender, type ContinueAction } from '@app/core';
+import { continueAction, heG, isReadingUnitId, resolveGender, type ContinueAction } from '@app/core';
 import { useMemo } from 'react';
 import { Image } from 'expo-image';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { catchUpGateState, course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { endEdge, endPadding, rowFromRight } from '@/features/lesson/components/layout';
 import { useArabicAudio } from '@/features/audio';
 import { characterImages } from '@/features/characters/art';
-import { AccentProvider, AppText, Button, Icon, accentForUnit, useTheme } from '@/ui';
+import { AccentProvider, Icon, accentForUnit, mk, useTheme } from '@/ui';
 
-import { heroSubtitle, heroTitle, waitingLine } from './continueHero';
+import { heroDetail, heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { useUnitHost } from './useUnitHost';
 
 export function unitIdOf(action: ContinueAction): string | undefined {
@@ -125,16 +125,18 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const title = heroTitle(action, { lessonType: lesson?.type, lessonTitle: lesson?.titleHe });
   const subtitle = heroSubtitle(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined });
   const waiting = waitingLine(action.kind, dueCount);
-  const detail = [unitLabel, subtitle].filter(Boolean).join(' · ');
+  const detail = heroDetail(action.kind, { refreshCount: action.kind === 'refresh' || action.kind === 'review' ? action.count : undefined, unitLabel });
   const say = sayId ? resolveGender(lexicon[sayId]!.text, gender) : undefined;
   const meaning = sayId ? lexicon[sayId]!.he[0] : undefined;
-  // The figure's zone: the art never sits under the text (Ben, 2026-11-05), so the text keeps clear of it.
-  const ART_W = 120;
+  const white = c.onPrimaryFill;
+  const muted = { color: white, opacity: 0.85 };
 
+  // The mockup's `.heroC`, every size through `mk` (the mockup's 284 pt phone scaled to this one). The figure stands on
+  // the far side above the button; the text keeps clear of it (Ben, 2026-11-05: no text over a character).
   return (
     <View
       testID="continue-block"
-      style={{ backgroundColor: c.primaryFill, borderRadius: 28, padding: theme.space.s5, paddingBottom: theme.space.s4, gap: theme.space.s4, overflow: 'hidden' }}
+      style={{ backgroundColor: c.primaryFill, borderRadius: mk(28), paddingTop: mk(16), paddingHorizontal: mk(16), paddingBottom: mk(14), minHeight: mk(236), overflow: 'hidden' }}
     >
       {art ? (
         <Image
@@ -142,57 +144,67 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
           contentFit="contain"
           contentPosition="bottom"
           accessibilityIgnoresInvertColors
-          style={{ position: 'absolute', [endEdge]: -12, bottom: 64, width: ART_W + 24, height: 170 }}
+          style={{ position: 'absolute', [endEdge]: mk(-14), bottom: mk(52), width: mk(110), height: mk(150) }}
         />
       ) : null}
-      <View style={{ gap: 2, [endPadding]: art ? ART_W : 0 }}>
-        <AppText variant="heSmall" color="onPrimaryFillMuted" testID="continue-detail">
+      <View style={{ [endPadding]: art ? mk(92) : 0 }}>
+        <Text testID="continue-detail" style={[styles.k, muted]}>
           {detail}
-        </AppText>
-        <AppText variant="heH1" color="onPrimaryFill" testID="continue-caption">
+        </Text>
+        <Text testID="continue-caption" style={[styles.h5, { color: white }]} accessibilityRole="header">
           {title}
-        </AppText>
-      </View>
-      {say ? (
-        <View style={{ gap: 2, [endPadding]: art ? ART_W : 0 }} testID="continue-preview">
-          <AppText variant="heSmall" color="onPrimaryFillMuted">
-            {'אחרי השיעור {תדע|תדעי} להגיד'}
-          </AppText>
-          <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: theme.space.s3 }}>
-            <Text accessibilityLanguage="ar" style={{ fontFamily: theme.type.arM.fontFamily, fontSize: 30, lineHeight: 52, color: c.onPrimaryFill, writingDirection: 'rtl', flexShrink: 1 }}>
-              {say.ar}
-            </Text>
-            <Pressable
-              testID="continue-say-audio"
-              accessibilityRole="button"
-              accessibilityLabel="השמעה"
-              onPress={() => play(sayId!)}
-              hitSlop={8}
-              style={({ pressed }) => ({ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.22)', opacity: pressed ? 0.7 : 1 })}
-            >
-              <Icon name={playing ? 'speaker' : 'play'} size={18} color="onPrimaryFill" />
-            </Pressable>
+        </Text>
+        {say ? (
+          <View testID="continue-preview">
+            <Text style={[styles.say, muted]}>{heG('אחרי השיעור {תדע|תדעי} להגיד', gender)}</Text>
+            <View style={{ flexDirection: rowFromRight, alignItems: 'center', gap: mk(8) }}>
+              <Text accessibilityLanguage="ar" style={[styles.ar, { color: white }]}>
+                {say.ar}
+              </Text>
+              <Pressable
+                testID="continue-say-audio"
+                accessibilityRole="button"
+                accessibilityLabel="השמעה"
+                onPress={() => play(sayId!)}
+                hitSlop={8}
+                style={({ pressed }) => ({ width: mk(28), height: mk(28), borderRadius: mk(14), alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.25)', opacity: pressed ? 0.7 : 1 })}
+              >
+                {playing ? (
+                  <Icon name="speaker" size={mk(13)} color="onPrimaryFill" />
+                ) : (
+                  <View style={{ width: 0, height: 0, marginLeft: 3, borderTopWidth: mk(6), borderBottomWidth: mk(6), borderLeftWidth: mk(9), borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: white }} />
+                )}
+              </Pressable>
+            </View>
+            <Text style={[styles.trw, { color: white, opacity: 0.9 }]}>{[showTranslit ? say.heTranslit : undefined, meaning].filter(Boolean).join(' · ')}</Text>
           </View>
-          <AppText variant="heSmall" color="onPrimaryFillMuted">
-            {[showTranslit ? say.heTranslit : undefined, meaning].filter(Boolean).join(' · ')}
-          </AppText>
-        </View>
-      ) : null}
-      {/* What is waiting, in words (ADR 0016 §3): the due reviews, then the step Continue starts. */}
-      {waiting ? (
-        <AppText variant="heSmall" color="onPrimaryFillMuted" testID="continue-waiting" style={{ [endPadding]: art ? ART_W : 0 }}>
-          {waiting}
-        </AppText>
-      ) : null}
-      <Button
+        ) : null}
+        {/* What is waiting, in words (ADR 0016 §3): the due reviews, then the step Continue starts. */}
+        {waiting ? (
+          <Text testID="continue-waiting" style={[styles.say, muted]}>
+            {waiting}
+          </Text>
+        ) : null}
+      </View>
+      <View style={{ flex: 1, minHeight: mk(14) }} />
+      <Pressable
         testID="continue-path"
-        title={action.kind === 'lesson' ? 'יאללה, מתחילים' : 'המשך'}
-        variant="secondary"
-        size="lg"
-        onPress={onContinue}
-        fullWidth
+        accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
-      />
+        onPress={onContinue}
+        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
+      >
+        <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' ? 'יאללה, מתחילים' : 'המשך'}</Text>
+      </Pressable>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  k: { fontFamily: 'Heebo_700Bold', fontSize: mk(11), lineHeight: mk(16), textAlign: 'auto', writingDirection: 'rtl' },
+  h5: { fontFamily: 'Heebo_900Black', fontSize: mk(21), lineHeight: mk(28), marginTop: mk(2), letterSpacing: -0.4, textAlign: 'auto', writingDirection: 'rtl' },
+  say: { fontFamily: 'Heebo_600SemiBold', fontSize: mk(11), lineHeight: mk(16), marginTop: mk(12), textAlign: 'auto', writingDirection: 'rtl' },
+  ar: { fontFamily: 'NotoNaskhArabic_500Medium', fontSize: mk(30), lineHeight: mk(45), marginTop: mk(-2), writingDirection: 'rtl', flexShrink: 1 },
+  trw: { fontFamily: 'Heebo_500Medium', fontSize: mk(12), lineHeight: mk(17), textAlign: 'auto', writingDirection: 'rtl' },
+  go: { fontFamily: 'Heebo_900Black', fontSize: mk(15) },
+});

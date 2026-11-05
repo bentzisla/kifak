@@ -58,6 +58,27 @@ export function heroSubtitle(step: HeroStep, opts: { refreshCount?: number }): s
 }
 
 /**
+ * The hero's short caption, the mockup's `.k`: what comes next, the unit, the minutes, joined by dots
+ * ("השיעור הבא · יחידה 3 · 6 דק׳"). The long sentence (`heroSubtitle`) stays the accessibility label.
+ */
+export function heroDetail(step: HeroStep, opts: { refreshCount?: number; unitLabel?: string }): string {
+  const minutes = `${heroMinutes(step)} דק׳`;
+  const what =
+    (step === 'review' || step === 'refresh') && opts.refreshCount !== undefined
+      ? opts.refreshCount === 1
+        ? 'מילה אחת לרענון'
+        : `${opts.refreshCount} מילים לרענון`
+      : step === 'checkpoint'
+        ? 'סוף היחידה'
+        : step === 'lesson'
+          ? 'השיעור הבא'
+          : step === 'catchUp'
+            ? 'קודם השלמה קצרה'
+            : undefined;
+  return [what, opts.unitLabel, minutes].filter(Boolean).join(' · ');
+}
+
+/**
  * The line under the headline that says what is waiting in Practice (ADR 0016 §3): "12 מילים מחכות לחזרה בתרגול".
  * Null when nothing is due or the path is finished (the card then says nothing about it).
  */

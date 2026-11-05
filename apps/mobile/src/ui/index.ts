@@ -30,3 +30,4 @@ export { useReduceMotion } from './useReduceMotion';
 export { useNow } from './useNow';
 export { dismissKeyboard, useKeyboardHeight, useKeyboardInput } from './useKeyboardHeight';
 export type { IconName } from './Icon';
+export { MOCK_SCALE, mk } from './mockScale';
