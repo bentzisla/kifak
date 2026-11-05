@@ -1,5 +1,5 @@
-import { accuracyBandLineHe, accuracyBandOf, heG, resolveGender, type ChallengeMode, type SayableSentence } from '@app/core';
-import type { Gender, LexiconItem } from '@app/content-schema';
+import { accuracyBandLineHe, accuracyBandOf, heG, type ChallengeMode, type SayableSentence } from '@app/core';
+import type { LexiconItem } from '@app/content-schema';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
@@ -118,30 +118,6 @@ export function WordPairRow({
       <View style={{ flexShrink: 1, minWidth: 0, maxWidth: '60%' }}>
         <ArabicText text={item.text} size="S" tier={tier} gender={gender} />
       </View>
-    </View>
-  );
-}
-
-/**
- * One thing the learner can say now, on the lesson-end hero (docs/plans/2026-11-redesign.md, screen 7): the Arabic, its
- * transliteration and meaning, and a play button, on a translucent row over the unit's colour.
- */
-export function CanSayRow({ item, gender, showTranslit }: { item: LexiconItem; gender: Gender | undefined; showTranslit: boolean }) {
-  const { theme, colorScheme } = useTheme();
-  const { play, enabled } = useArabicAudio();
-  const t = resolveGender(item.text, gender ?? 'm');
-  return (
-    <View
-      testID={`can-say-${item.id}`}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3, borderRadius: 18, paddingHorizontal: theme.space.s4, paddingVertical: theme.space.s2, backgroundColor: colorScheme === 'dark' ? 'rgba(0,0,0,0.22)' : 'rgba(255,255,255,0.16)' }}
-    >
-      <View style={{ flex: 1 }}>
-        <ArabicText text={item.text} gender={gender} tier="T0" size="M" color="onPrimaryFill" />
-        <AppText variant="heSmall" color="onPrimaryFillMuted" style={{ textAlign: 'auto' }}>
-          {[showTranslit ? t.heTranslit : undefined, item.he.join(' / ')].filter(Boolean).join(' · ')}
-        </AppText>
-      </View>
-      <AudioButton size="sm" testID={`can-say-audio-${item.id}`} label="השמעה" muted={!enabled} onPress={() => play(item.id)} />
     </View>
   );
 }

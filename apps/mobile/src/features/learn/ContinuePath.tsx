@@ -192,7 +192,7 @@ function ContinueHero({ onContinue }: { onContinue: () => void }) {
         accessibilityRole="button"
         accessibilityLabel={`המשך, ${title}${unitLabel !== undefined ? `, ${unitLabel}` : ''}, ${subtitle}`}
         onPress={onContinue}
-        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
+        style={({ pressed }) => ({ height: mk(44), borderRadius: mk(22), backgroundColor: c.onPrimaryFill, alignItems: 'center', justifyContent: 'center', transform: [{ scale: pressed ? 0.97 : 1 }] })}
       >
         <Text style={[styles.go, { color: c.primaryFill }]}>{action.kind === 'lesson' ? 'יאללה, מתחילים' : 'המשך'}</Text>
       </Pressable>

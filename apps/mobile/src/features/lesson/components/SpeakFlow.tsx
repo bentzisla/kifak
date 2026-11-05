@@ -6,7 +6,7 @@ import { Animated, Linking, Platform, Pressable, StyleSheet, Text, View } from '
 import { afterListening, useArabicAudio, useMicPermission, useMicRecording } from '@/features/audio';
 import { useAppStore } from '@/data';
 import { getSpeechStatus, recordAttempt, useSpeechCheck, type SpeechCheck } from '@/features/speech';
-import { AppText, Button, Icon, fonts, space, useReduceMotion, useTheme } from '@/ui';
+import { AppText, Button, Icon, fonts, mk, space, useReduceMotion, useTheme } from '@/ui';
 
 import { AudioButton } from './AudioButton';
 import { BarSlot, BarSlotLink } from './BottomBar';
@@ -310,7 +310,7 @@ function SttPanel({
 function MicGlyph({ state, color }: { state: 'mic' | 'stop' | 'wait'; color: string }) {
   if (state === 'stop') return <View style={[styles.stopSquare, { backgroundColor: color }]} />;
   if (state === 'wait') return <AppText variant="heH2" style={{ color }}>...</AppText>;
-  return <Icon name="mic" size={32} color={color} />;
+  return <Icon name="mic" size={mk(28)} color={color} />;
 }
 
 const IDLE_HINT = '{לחץ|לחצי} על המיקרופון {ודבר|ודברי}';
@@ -407,7 +407,11 @@ function MicButton({
           styles.mic,
           // The *Fill / on*Fill pairs (docs/03 §5): in dark the bright `primary` / `error` are text colours, and a light
           // glyph on them fails 3:1 (audit UI-02).
-          { backgroundColor: live ? c.errorFill : c.primaryFill, borderColor: live ? c.errorDepth : c.primaryDepth, opacity: phase === 'processing' ? 0.6 : 1 },
+          {
+            backgroundColor: live ? c.errorFill : c.primaryFill,
+            opacity: phase === 'processing' ? 0.6 : 1,
+            ...(live ? {} : { outlineWidth: mk(8), outlineColor: c.primarySoft, outlineStyle: 'solid' as const }),
+          },
         ]}
       >
         <MicGlyph state={live ? 'stop' : phase === 'processing' ? 'wait' : 'mic'} color={live ? c.onErrorFill : c.onPrimaryFill} />
@@ -821,9 +825,10 @@ const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: space.s4 },
   audioRow: { flexDirection: 'row', alignItems: 'center', gap: space.s5 },
   selfRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space.s4 },
-  micWrap: { width: 120, height: 120, alignItems: 'center', justifyContent: 'center' },
-  micRing: { position: 'absolute', width: 80, height: 80, borderRadius: 40, borderWidth: 4 },
-  mic: { width: 80, height: 80, borderRadius: 40, borderWidth: 3, alignItems: 'center', justifyContent: 'center' },
+  micWrap: { width: mk(66) + 2 * mk(8) + 16, height: mk(66) + 2 * mk(8) + 16, alignItems: 'center', justifyContent: 'center' },
+  micRing: { position: 'absolute', width: mk(66), height: mk(66), borderRadius: mk(33), borderWidth: 4 },
+  // The mockup's `.mic`: a 66 pt disc in the unit colour inside an 8 pt halo of it.
+  mic: { width: mk(66), height: mk(66), borderRadius: mk(33), alignItems: 'center', justifyContent: 'center' },
   wordRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   stopSquare: { width: 22, height: 22, borderRadius: 4 },
   heard: { alignItems: 'center', gap: space.s2, alignSelf: 'stretch' },

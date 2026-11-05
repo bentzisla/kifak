@@ -3,7 +3,7 @@ import { resolveGender, type FirstTryDot } from '@app/core';
 import { Modal, Pressable, ScrollView, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, ArabicText, Button, useTheme } from '@/ui';
+import { AppText, ArabicText, Button, mk, useTheme } from '@/ui';
 
 function dotsLabel(dots: readonly FirstTryDot[]): string {
   const n = (k: FirstTryDot) => dots.filter((d) => d === k).length;
@@ -35,29 +35,29 @@ export function AccuracySheet({
   /** One dot per graded first try, in order (the mockup's row of dots); none when the summary has no list. */
   firstTries?: readonly FirstTryDot[];
 }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const c = theme.colors;
   const gender = useAppStore((s) => s.prefs.addressGender);
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable accessibilityLabel="סגירה" onPress={onClose} style={{ flex: 1, backgroundColor: c.scrim }} />
-      <View testID="accuracy-sheet" style={{ backgroundColor: c.surface, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: theme.space.s5, paddingBottom: theme.space.s7, gap: theme.space.s4, maxHeight: '80%' }}>
+      <View testID="accuracy-sheet" style={{ backgroundColor: colorScheme === 'dark' ? c.surface : c.bg, borderTopLeftRadius: mk(30), borderTopRightRadius: mk(30), paddingTop: mk(12), paddingHorizontal: mk(16), paddingBottom: mk(22), gap: mk(8), maxHeight: '80%' }}>
         <View style={{ alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: c.border }} />
-        <AppText variant="heH2" accessibilityRole="header" testID="accuracy-sheet-title">
+        <AppText variant="heH2" accessibilityRole="header" testID="accuracy-sheet-title" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(18), lineHeight: mk(25) }}>
           {`${firstTryCorrect} מתוך ${graded} נכונות בניסיון הראשון`}
         </AppText>
         {firstTries && firstTries.length > 0 ? (
-          <View testID="accuracy-dots" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5 }} accessible accessibilityLabel={dotsLabel(firstTries)}>
+          <View testID="accuracy-dots" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: mk(3) }} accessible accessibilityLabel={dotsLabel(firstTries)}>
             {firstTries.map((d, i) => (
               <View
                 key={i}
                 testID={`accuracy-dot-${i}`}
-                style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: d === 'wrong' ? c.error : d === 'correct' ? c.success : c.warning }}
+                style={{ width: mk(12), height: mk(12), borderRadius: mk(6), backgroundColor: d === 'wrong' ? c.errorFill : d === 'correct' ? c.success : '#C99A10' }}
               />
             ))}
           </View>
         ) : null}
-        <AppText variant="heBody" color="textSecondary">
+        <AppText variant="heBody" color="textSecondary" style={{ fontSize: mk(12), lineHeight: mk(17.5) }}>
           {'האחוז סופר רק את הניסיון הראשון בכל תרגיל. "כמעט" (טעות כתיב קטנה) נחשב נכון, ורמז לא מוריד אחוזים.'}
         </AppText>
         {missed.length > 0 ? (
@@ -66,7 +66,7 @@ export function AccuracySheet({
               {missed.length === 1 ? 'כאן הלך החלק החסר:' : 'כאן הלכו החלקים החסרים:'}
             </AppText>
             {missed.map((w) => (
-              <View key={w.id} testID={`accuracy-missed-${w.id}`} style={{ borderRadius: 16, backgroundColor: c.bgSunken, paddingHorizontal: theme.space.s4, paddingVertical: theme.space.s2 }}>
+              <View key={w.id} testID={`accuracy-missed-${w.id}`} style={{ borderRadius: mk(18), backgroundColor: colorScheme === 'dark' ? c.bg : c.bgSunken, paddingHorizontal: mk(12), paddingVertical: mk(10) }}>
                 <ArabicText text={w.text} gender={gender} tier="T0" size="M" />
                 <AppText variant="heSmall" color="textSecondary">
                   {[showTranslit ? resolveGender(w.text, gender ?? 'm').heTranslit : undefined, w.he.join(' / ')].filter(Boolean).join(' · ')}

@@ -1,7 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, useTheme, type } from '@/ui';
+import { AppText, Card, fonts, mk, useTheme, type } from '@/ui';
 
 import type { WordRow } from './learned';
 
@@ -22,7 +22,8 @@ type Props = {
 function ArabicLine({ ar, small }: { ar: string; small?: boolean }) {
   const { theme } = useTheme();
   const scale = useAppStore((s) => s.prefs.arabicScale);
-  const base = small ? type.arS : type.arM;
+  // The mockup's `.wr .ar`: 21 pt on its 284 pt screen.
+  const base = small ? { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight } : { fontFamily: fonts.fontAr[500], fontSize: mk(21), lineHeight: mk(30.5) };
   return (
     <Text
       style={{
@@ -54,9 +55,9 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
       testID={`word-audio-${row.id}`}
       hitSlop={4}
       style={{
-        width: 40,
-        height: 40,
-        borderRadius: 20,
+        width: mk(28),
+        height: mk(28),
+        borderRadius: mk(14),
         alignItems: 'center',
         justifyContent: 'center',
         // The mockup's list: a soft grey disc, no outline.
@@ -64,7 +65,8 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
         opacity: enabled ? 1 : 0.5,
       }}
     >
-      <Icon name="play" size={15} color={enabled ? 'text' : 'disabledText'} strokeWidth={1} fill={enabled ? theme.colors.text : theme.colors.disabledText} />
+      {/* The mockup's `.pl::before`: a small solid triangle. */}
+      <View style={{ width: 0, height: 0, marginLeft: 1, borderTopWidth: mk(4), borderBottomWidth: mk(4), borderLeftWidth: mk(7), borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: enabled ? theme.colors.text : theme.colors.disabledText }} />
     </Pressable>
   );
 }
@@ -121,9 +123,9 @@ function PairHalf({ row, arabicFirst, onPlay, audioEnabled, selfTest, revealed, 
 export function StrengthBars({ n }: { n: number }) {
   const { theme } = useTheme();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 2, height: 12 }} accessible accessibilityLabel={`חוזק ${n} מתוך 4`}>
+    <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: mk(2), height: mk(10) }} accessible accessibilityLabel={`חוזק ${n} מתוך 4`}>
       {[1, 2, 3, 4].map((i) => (
-        <View key={i} style={{ width: 3, height: 3 + i * 2.25, borderRadius: 1, backgroundColor: i <= n ? theme.colors.text : theme.colors.border }} />
+        <View key={i} style={{ width: mk(3), height: mk(2 + i * 2), borderRadius: 1, backgroundColor: i <= n ? theme.colors.text : theme.colors.border }} />
       ))}
     </View>
   );
@@ -160,8 +162,8 @@ export function WordRowCard({ row, strength, arabicFirst, selfTest, revealed, on
   // transliteration on the second line, so six or seven words fit on a screen.
   // Arabic first (the mockups' list): "transliteration · Hebrew" under it.
   const second = arabicFirst ? (
-    <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
-      {row.heTranslit ? <AppText variant="trS" color="textTertiary">{`${row.heTranslit} · `}</AppText> : null}
+    <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mk(12), lineHeight: mk(17) }}>
+      {row.heTranslit ? <AppText variant="trS" color="textSecondary" style={{ fontSize: mk(12), lineHeight: mk(17) }}>{`${row.heTranslit} · `}</AppText> : null}
       {row.he}
     </AppText>
   ) : (
@@ -176,8 +178,8 @@ export function WordRowCard({ row, strength, arabicFirst, selfTest, revealed, on
       style={{
         flexDirection: 'row',
         alignItems: 'center',
-        gap: theme.space.s3,
-        paddingVertical: theme.space.s3,
+        gap: mk(10),
+        paddingVertical: mk(6),
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.border,
       }}

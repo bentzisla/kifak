@@ -1,6 +1,6 @@
 import { Pressable, TextInput, View } from 'react-native';
 
-import { AppText, Icon, useTheme } from '@/ui';
+import { AppText, Icon, mk, useTheme } from '@/ui';
 
 /** "‹ אחורה" link at the top of the words screen. */
 export function BackLink({ onPress, testID = 'words-back' }: { onPress: () => void; testID?: string }) {
@@ -32,11 +32,11 @@ export function CountChip({ count }: { count: number }) {
       style={{
         backgroundColor: theme.colors.bgSunken,
         borderRadius: theme.radius.pill,
-        paddingHorizontal: 14,
-        paddingVertical: 6,
+        paddingHorizontal: mk(10),
+        paddingVertical: mk(3),
       }}
     >
-      <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold' }}>{String(count)}</AppText>
+      <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11), lineHeight: mk(16) }}>{String(count)}</AppText>
     </View>
   );
 }
@@ -52,9 +52,9 @@ export function SearchField({ value, onChange }: { value: string; onChange: (v: 
         alignItems: 'center',
         gap: theme.space.s2,
         // The mockup's search: a grey pill with no outline.
-        minHeight: 54,
-        paddingHorizontal: theme.space.s5,
-        borderRadius: 27,
+        minHeight: mk(38),
+        paddingHorizontal: mk(14),
+        borderRadius: mk(19),
         backgroundColor: c.bgSunken,
       }}
     >
@@ -73,7 +73,7 @@ export function SearchField({ value, onChange }: { value: string; onChange: (v: 
           flex: 1,
           paddingVertical: theme.space.s2,
           fontFamily: theme.type.heBody.fontFamily,
-          fontSize: theme.type.heBody.fontSize,
+          fontSize: mk(13),
           color: c.text,
           textAlign: 'auto',
           writingDirection: 'rtl',

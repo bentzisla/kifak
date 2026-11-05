@@ -31,6 +31,9 @@ const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m
 let badVerdicts = 0;
 const pause = (ms = 350) => p.waitForTimeout(ms);
 const click = async (id) => { await p.locator(`[data-testid="${id}"]:visible`).first().click({ timeout: 8000 }); await pause(); };
+
+/** A path lesson ends on story cards (LessonStories): "הבא" until the last one, where "סיום" is. */
+const throughStories = async () => { for (let i = 0; i < 4 && (await p.locator('[data-testid="complete-next"]:visible').count()) > 0; i++) await click('complete-next'); };
 // Dialogues are paced (one line at a time): tap "הבא" until the learner's control for this line shows up.
 const awaitTask = async (line) => {
   // A `say` line (ADR 0021) offers "לא יודע/ת" before its attempt, spoken or typed.
@@ -116,7 +119,7 @@ for (const unit of course.units.slice(0, 1)) {
     if (stepNo++ > 0) { await click('continue-path'); await pause(1000); }
     await playLesson(lesson);
     await pause(1500); await shot('complete-' + lesson.id);
-    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
   if (unit.checkpoint) {
     await click('continue-path'); await pause(1000);
@@ -125,7 +128,7 @@ for (const unit of course.units.slice(0, 1)) {
     await playLesson(checkpointLesson(unit));
     await p.locator('[data-testid="complete-checkpoint-title"]:visible').first().waitFor({ timeout: 8000 });
     await shot('checkpoint-' + unit.id);
-    await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
+    await throughStories(); await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
   }
 }
 await shot('learn-end');

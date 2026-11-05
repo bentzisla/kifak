@@ -16,7 +16,7 @@ const STROKE = mk(2.5);
  * for a day with practice, an empty ring for a missed one, and today as the daily-goal ring. It shows keeping at it
  * without the pressure of a lone streak number.
  */
-export function WeekStrip() {
+export function WeekStrip({ onFill = false }: { onFill?: boolean } = {}) {
   const { theme } = useTheme();
   const now = useNow(60_000);
   const xpHistory = useAppStore((s) => s.xpHistory);
@@ -35,23 +35,25 @@ export function WeekStrip() {
     >
       {days.map((d) => (
         <View key={d.day} style={{ alignItems: 'center', gap: 4, flex: 1 }}>
-          <AppText variant="heCaption" style={{ color: d.state === 'today' ? theme.colors.text : theme.colors.textTertiary, fontFamily: 'Heebo_700Bold', fontSize: mk(10.5), lineHeight: mk(14) }}>
+          <AppText variant="heCaption" style={{ color: onFill ? 'rgba(255,255,255,0.8)' : d.state === 'today' ? theme.colors.text : theme.colors.textTertiary, fontFamily: 'Heebo_700Bold', fontSize: mk(10.5), lineHeight: mk(14) }}>
             {d.letter}
           </AppText>
-          <Dot state={d.state} fraction={goal.fraction} reached={goal.reached} />
+          <Dot state={d.state} fraction={goal.fraction} reached={goal.reached} onFill={onFill} />
         </View>
       ))}
     </View>
   );
 }
 
-function Dot({ state, fraction, reached }: { state: WeekDayState; fraction: number; reached: boolean }) {
+/** `onFill`: on the unit's colour (the lesson end's week card): white discs and translucent rings. */
+function Dot({ state, fraction, reached, onFill }: { state: WeekDayState; fraction: number; reached: boolean; onFill: boolean }) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const line = onFill ? 'rgba(255,255,255,0.4)' : c.border;
   if (state === 'done' || (state === 'today' && reached)) {
     return (
-      <View style={{ width: DOT, height: DOT, borderRadius: DOT / 2, backgroundColor: c.text, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name="check" size={mk(13)} color="bg" strokeWidth={3} />
+      <View style={{ width: DOT, height: DOT, borderRadius: DOT / 2, backgroundColor: onFill ? c.onPrimaryFill : c.text, alignItems: 'center', justifyContent: 'center' }}>
+        <Icon name="check" size={mk(13)} color={onFill ? 'primaryFill' : 'bg'} strokeWidth={3} />
       </View>
     );
   }
@@ -60,12 +62,12 @@ function Dot({ state, fraction, reached }: { state: WeekDayState; fraction: numb
     const circ = 2 * Math.PI * r;
     return (
       <Svg width={DOT} height={DOT}>
-        <Circle cx={DOT / 2} cy={DOT / 2} r={r} stroke={c.border} strokeWidth={STROKE} fill="none" />
+        <Circle cx={DOT / 2} cy={DOT / 2} r={r} stroke={line} strokeWidth={STROKE} fill="none" />
         <Circle
           cx={DOT / 2}
           cy={DOT / 2}
           r={r}
-          stroke={c.primary}
+          stroke={onFill ? c.onPrimaryFill : c.primary}
           strokeWidth={STROKE}
           strokeLinecap="round"
           fill="none"
@@ -76,5 +78,5 @@ function Dot({ state, fraction, reached }: { state: WeekDayState; fraction: numb
       </Svg>
     );
   }
-  return <View style={{ width: DOT, height: DOT, borderRadius: DOT / 2, borderWidth: mk(2), borderColor: c.border }} />;
+  return <View style={{ width: DOT, height: DOT, borderRadius: DOT / 2, borderWidth: mk(2), borderColor: line }} />;
 }

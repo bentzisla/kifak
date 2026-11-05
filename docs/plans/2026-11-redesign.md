@@ -52,7 +52,7 @@ over the whole line box (a tall block at Arabic line heights; see `WordGloss.tsx
 | 2 | היום and מסלול: the Today screen (week strip, Continue card with "after the lesson you can say", review of fading words), the path with unit covers, the pill tab bar | done (PR #260); the deep lesson card comes with the deep lesson |
 | 3 | Lesson player: segmented progress, "×0.7" slow button, tiles that fly and can be dragged, the wrong answer as a suggested edit (struck word, inserted word), intro card with the highlighter, chat bubbles on paper | done (PR #260) |
 | 4 | Word-by-word audio (word timings for the ElevenLabs clips; the only stage that touches the audio tools) | |
-| 5 | Lesson end (story cards, tappable accuracy breakdown), words, me and settings | in PR #260: the lesson end in the unit colour with "now you can say" and the accuracy sheet, words as chips with strength bars, Me with the centred portrait and KPIs, settings in grouped lists with a live preview. Open: the lesson end as full-screen story cards |
+| 5 | Lesson end (story cards, tappable accuracy breakdown), words, me and settings | in PR #260: the lesson end in the unit colour with "now you can say" and the accuracy sheet, words as chips with strength bars, Me with the centred portrait and KPIs, settings in grouped lists with a live preview, and the lesson end as three full-screen story cards in the unit colour (`LessonStories`). Every size is the mockup's through `mk()` (its phone is 284 pt wide) |
 | 6 | Characters: expressions by state, scenery per unit, cleaned art and new head crops; then the Rive pilot with Samira | |
 
 The deep lesson ("שיעור מעמיק") is built in its own thread on top of stages 1–3.

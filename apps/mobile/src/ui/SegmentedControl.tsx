@@ -5,6 +5,7 @@ import { AppText } from './AppText';
 import { FocusPressable } from './FocusRing';
 import { useTheme } from './theme';
 import { fonts, radius } from './tokens';
+import { mk } from './mockScale';
 
 export type SegmentOption<T> = { value: T; label: string; testID?: string };
 
@@ -38,9 +39,10 @@ export function SegmentedControl<T extends string | number | boolean | null>({
       style={{
         flexDirection: 'row',
         flexWrap: 'wrap',
-        gap: compact ? 2 : 4,
-        padding: compact ? 3 : 4,
-        borderRadius: compact ? 999 : radius.md,
+        gap: compact ? 0 : 4,
+        padding: compact ? 2 : 4,
+        // compact: the mockup's `.sg` (12 pt corners, 2 pt inset on its 284 pt screen).
+        borderRadius: compact ? mk(12) : radius.md,
         backgroundColor: c.bg,
         borderWidth: 1,
         borderColor: c.border,
@@ -52,7 +54,7 @@ export function SegmentedControl<T extends string | number | boolean | null>({
         return (
           <FocusPressable
             key={String(o.value)}
-            ringRadius={compact ? 18 : radius.sm}
+            ringRadius={compact ? mk(10) : radius.sm}
             hitSlop={compact ? 4 : undefined}
             ringInset={-1}
             testID={o.testID}
@@ -64,11 +66,11 @@ export function SegmentedControl<T extends string | number | boolean | null>({
             onPress={() => onChange(o.value)}
             style={[
               {
-                ...(compact ? { minHeight: 36, paddingHorizontal: 10 } : { flexGrow: 1, flexBasis: 0, minHeight: 44, paddingHorizontal: 8 }),
+                ...(compact ? { minHeight: 34, paddingHorizontal: mk(9), paddingVertical: mk(4) } : { flexGrow: 1, flexBasis: 0, minHeight: 44, paddingHorizontal: 8 }),
                 minWidth: compact ? 38 : 44,
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: compact ? 18 : radius.sm,
+                borderRadius: compact ? mk(10) : radius.sm,
               },
               selected ? { backgroundColor: c.text } : null,
             ]}
@@ -77,7 +79,7 @@ export function SegmentedControl<T extends string | number | boolean | null>({
               variant={compact ? 'heSmall' : selected ? 'heBodyStrong' : 'heBody'}
               color={selected ? 'bg' : 'textSecondary'}
               maxFontSizeMultiplier={1.4}
-              style={[{ textAlign: 'center' }, compact && selected ? { fontFamily: fonts.fontUi[700] } : null]}
+              style={[{ textAlign: 'center' }, compact ? { fontFamily: fonts.fontUi[800], fontSize: mk(11.5), lineHeight: mk(16) } : null]}
             >
               {o.label}
             </AppText>

@@ -6,7 +6,7 @@ import { FlatList, Pressable, ScrollView, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, Screen, mk, useTheme } from '@/ui';
 import { minutesFor } from '@/features/practice/PracticeParts';
 
 import { filterWords } from './filter';
@@ -167,8 +167,8 @@ export function WordsScreen() {
   return (
     <Screen>
       <View style={{ gap: theme.space.s3, paddingTop: theme.space.s4, paddingBottom: theme.space.s3 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s3 }}>
-          <AppText variant="heDisplay" accessibilityRole="header">מילים</AppText>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: theme.space.s3 }}>
+          <AppText variant="heDisplay" accessibilityRole="header" style={{ fontFamily: 'Heebo_900Black', fontSize: mk(28), lineHeight: mk(36), letterSpacing: -0.8 }}>מילים</AppText>
           {empty ? null : <CountChip count={rows.length} />}
         </View>
         {empty ? null : <SearchField value={query} onChange={setQuery} />}
@@ -205,7 +205,7 @@ export function WordsScreen() {
           renderItem={({ item }) =>
             item.kind === 'header' ? (
               <View style={{ backgroundColor: theme.colors.bg, paddingTop: theme.space.s3, paddingBottom: theme.space.s2 }}>
-                <AppText variant="heCaption" color="textSecondary" accessibilityRole="header">
+                <AppText variant="heCaption" color="textTertiary" accessibilityRole="header" style={{ fontFamily: 'Heebo_800ExtraBold', fontSize: mk(11.5), lineHeight: mk(16) }}>
                   {item.title}
                 </AppText>
               </View>
@@ -279,9 +279,10 @@ function Chip({ label, on, onPress, testID, toggle }: { label: string; on: boole
       accessibilityRole={toggle ? 'switch' : 'button'}
       accessibilityState={toggle ? { checked: on } : { selected: on }}
       style={({ pressed }) => ({
-        minHeight: 40,
-        paddingHorizontal: theme.space.s4,
-        borderRadius: 20,
+        // The mockup's `.fchips span`.
+        paddingVertical: mk(5),
+        paddingHorizontal: mk(10),
+        borderRadius: mk(14),
         alignItems: 'center',
         justifyContent: 'center',
         flexDirection: 'row',
@@ -293,7 +294,7 @@ function Chip({ label, on, onPress, testID, toggle }: { label: string; on: boole
       })}
     >
       {toggle && on ? <Icon name="check" size={14} color="bg" strokeWidth={2.5} /> : null}
-      <AppText variant="heSmall" style={{ color: on ? c.bg : c.text, fontFamily: 'Heebo_700Bold' }}>
+      <AppText variant="heSmall" style={{ color: on ? c.bg : c.text, fontFamily: 'Heebo_800ExtraBold', fontSize: mk(12), lineHeight: mk(17) }}>
         {label}
       </AppText>
     </Pressable>
