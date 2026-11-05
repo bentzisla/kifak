@@ -40,7 +40,7 @@ items:
   kind: chunk
   text:
     ar: بحضّر
-    heTranslit: בַּחַצֵּ'ר
+    heTranslit: בְּחַצֵּ'ר
   he:
   - אני {מכין|מכינה}
   importance: 3
@@ -297,7 +297,7 @@ items:
   kind: chunk
   text:
     ar: شو عم بصير؟
-    heTranslit: שוּ עַם בִּצִיר?
+    heTranslit: שוּ עַם בְּצִיר?
   he:
   - מה קורה (עכשיו)?
   importance: 2
