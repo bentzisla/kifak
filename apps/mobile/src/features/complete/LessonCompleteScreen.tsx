@@ -11,7 +11,7 @@ import {
 } from '@app/core';
 import { Redirect, useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Animated, ScrollView, View, type LayoutRectangle } from 'react-native';
+import { Animated, Pressable, ScrollView, View, type LayoutRectangle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getLesson, getUnit, lexicon, useAppStore, wordCatchUpLessons } from '@/data';
@@ -30,6 +30,7 @@ import { AccentProvider, AppText, Button, Card, Icon, ProgressBar, Screen, Star8
 import { CharacterArt } from '@/features/characters/CharacterArt';
 import { fromMemoryLine } from '@/features/checkpoint/rubric';
 
+import { AccuracySheet } from './AccuracySheet';
 import { Celebration } from './Celebration';
 import { completeDestination } from './destination';
 import { AccuracyBandLine, CanSayRow, SayableCard, WordPairRow, WorthAnotherLook } from './RecapBlocks';
@@ -74,6 +75,7 @@ export default function LessonCompleteScreen() {
   }, [lessonId, gender]);
 
   const [armed, setArmed] = useState(false);
+  const [accOpen, setAccOpen] = useState(false);
   /** "Try again" of a failed save is running (PLY-10). */
   const [retrying, setRetrying] = useState(false);
   const fade = useRef(new Animated.Value(0.4)).current;
@@ -181,7 +183,14 @@ export default function LessonCompleteScreen() {
         {/* LRM keeps the plus sign on the left of the digits in RTL ("+15", not "15+"). */}
         {stat(`\u200E+${shownXp}`, 'XP', 'complete-xp', 'xpText', { onLayout: setXpBox, a11y: `${xp} XP` })}
         {checkpoint && !checkpoint.assessed ? null : divider}
-        {checkpoint ? (checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null) : stat(`${pct}%`, 'דיוק', 'complete-accuracy')}
+        {checkpoint ? (
+          checkpoint.assessed ? stat(`${pct}%`, 'ציון', 'complete-score') : null
+        ) : (
+          // A tap on the percentage explains it (docs/plans/2026-11-redesign.md, "למה לא 100%").
+          <Pressable testID="complete-accuracy-open" accessibilityRole="button" accessibilityLabel={`דיוק ${pct}%. הסבר`} onPress={() => setAccOpen(true)} style={{ flex: 1 }}>
+            {stat(`${pct}%`, pct < 100 ? 'דיוק ›' : 'דיוק', 'complete-accuracy')}
+          </Pressable>
+        )}
         {divider}
         {stat(String(streak), 'ימי רצף', 'complete-streak', 'streakText')}
         {/* "Words strengthened" joins the quiet row (vibe-coded audit, finding 7): one row of numbers, not a second block. */}
@@ -482,6 +491,14 @@ export default function LessonCompleteScreen() {
         <WorthAnotherLook items={worthALook} showTranslit={showTranslit} />
         {offer ? <TestOutOfferCard offer={offer} armed={armed} /> : null}
         {goalCard}
+        <AccuracySheet
+          visible={accOpen}
+          onClose={() => setAccOpen(false)}
+          graded={summary.graded}
+          firstTryCorrect={summary.firstTryCorrect}
+          missed={worthALook}
+          showTranslit={showTranslit}
+        />
         {words.length > canSay.length && (
           <View style={{ gap: theme.space.s3 }}>
             <AppText variant="heH2" accessibilityRole="header">מילים חדשות ({words.length})</AppText>
