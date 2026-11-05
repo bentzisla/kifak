@@ -1154,5 +1154,21 @@ check('a word the next 4 units use gets no recycling warning', !hasWarn(withUnit
 check('a tier-2 word the next 4 units never use gets the recycling warning', hasWarn(withUnits(5, unused), notRecycled));
 check('no recycling warning while fewer than 4 units follow', !hasWarn(withUnits(4, unused), /CX-03/));
 
+console.log('Form tip cards: every form with its meaning (Ben, 2026-11-05)');
+const formTip = (titleHe, examples) => mutated((edit) => edit(L1, (d) => {
+  d.exercises.push({ kind: 'tip_card', titleHe, bodyHe: 'הסיומת אומרת של מי', ...(examples ? { examples } : {}) });
+}));
+const exM = (ar, heTranslit, meaningHe) => ({ ar, heTranslit, ...(meaningHe ? { meaningHe } : {}) });
+const mine = exM('اسمي', 'אִסְמִי', 'השם שלי');
+const his = exM('اسمو', 'אִסְמוֹ', 'השם שלו');
+check('a form card without examples gets a warning', hasWarn(formTip('{ar:ـي} ו-{ar:ـو}'), /explains a form but shows 0 example/));
+check('a form card with one example gets a warning', hasWarn(formTip('{ar:ـي} ו-{ar:ـو}', [mine]), /explains a form but shows 1 example/));
+check('a form example without meaningHe gets a warning', hasWarn(formTip('{ar:ـي} ו-{ar:ـو}', [mine, exM('اسمو', 'אִסְמוֹ')]), /1 of its examples have no meaningHe/));
+check('a suffix the title names that no example shows gets a warning', hasWarn(formTip('{ar:ـي} ו-{ar:ـها}', [mine, his]), /title names -ها but no example/));
+const full = formTip('{ar:ـي} ו-{ar:ـو}', [mine, his]);
+check('a form card that shows every form with its meaning passes clean', full.code === 0 && !hasWarn(full, /tip_card/), JSON.stringify(full.json?.warnings));
+check('a card that explains no form needs no examples', !hasWarn(mutated((edit) => edit(L1, (d) => { d.exercises.push({ kind: 'tip_card', titleHe: 'טיפ', bodyHe: 'אומרים {ar:مرحبا}' }); })), /tip_card/));
+check('an empty meaningHe is an error', hasErr(formTip('{ar:ـي} ו-{ar:ـو}', [mine, { ...his, meaningHe: ' ' }]), /meaningHe must be a non-empty string/));
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed === 0 ? 0 : 1);

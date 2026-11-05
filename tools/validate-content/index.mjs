@@ -810,6 +810,35 @@ function checkFillGap(ctx, file, ex, where) {
   }
 }
 
+const TIP_SUFFIX_RE = /\{ar:\u0640([^}]+)\}/g; // a suffix named in teaching text: {ar:ـها}
+const ARABIC_MARKS_RE = /[\u064B-\u0652\u0670\u0640]/g;
+
+/**
+ * Warnings (Ben, 2026-11-05): a tip_card that explains a form (its title or body names a suffix as `{ar:ـX}` or says
+ * סיומת) shows every form with its meaning: at least 2 examples, each with a `meaningHe`, and every suffix its title
+ * names borne by a word of some example. Section 0 (sounds, letters) is exempt: its cards name letters, not suffixes.
+ */
+function checkFormTipCard(report, file, ex, where) {
+  if (!isStr(ex.titleHe) || !isStr(ex.bodyHe)) return;
+  const named = (text) => [...new Set([...text.matchAll(TIP_SUFFIX_RE)].map((m) => m[1].replace(ARABIC_MARKS_RE, '')))];
+  const titleSuffixes = named(ex.titleHe);
+  if (titleSuffixes.length === 0 && named(ex.bodyHe).length === 0 && !/סיומ/.test(ex.titleHe + ex.bodyHe)) return;
+  const examples = Array.isArray(ex.examples) ? ex.examples.filter(isObj) : [];
+  if (examples.length < 2) {
+    report.warn(file, where, `tip_card explains a form but shows ${examples.length} example(s): show every form it names (at least 2), each with meaningHe`);
+    return;
+  }
+  const missingMeaning = examples.filter((e) => !isStr(e.meaningHe)).length;
+  if (missingMeaning > 0) report.warn(file, where, `tip_card explains a form: ${missingMeaning} of its examples have no meaningHe (the Hebrew meaning shown under each form)`);
+  const words = examples
+    .flatMap((e) => [e.ar, ...['m', 'f'].map((g) => (isObj(e.byGender) && isObj(e.byGender[g]) ? e.byGender[g].ar : undefined))])
+    .filter(isStr)
+    .flatMap((s) => s.replace(ARABIC_MARKS_RE, '').split(/[\s\u060C\u061F,.?!/:]+/))
+    .filter(Boolean);
+  const unshown = titleSuffixes.filter((suf) => !words.some((w) => w.length > suf.length && w.endsWith(suf)));
+  if (unshown.length > 0) report.warn(file, where, `tip_card title names ${unshown.map((x) => `-${x}`).join(', ')} but no example shows a word with it`);
+}
+
 /** ADR 0018 §4: `remedyFor` (tip_card / grammar_tip only): the items and mistake types the card explains. */
 const REMEDY_MISTAKES = ['gender', 'msa', 'order'];
 function validateRemedyFor(ctx, file, ex, where) {
@@ -896,6 +925,13 @@ function validateExercise(ctx, file, ex, where) {
       break;
     case 'tip_card':
       if (!isStr(ex.titleHe) || !isStr(ex.bodyHe)) report.error(file, where, 'tip_card needs titleHe and bodyHe');
+      if (Array.isArray(ex.examples)) {
+        ex.examples.forEach((e, i) => {
+          if (isObj(e) && 'meaningHe' in e && !(isStr(e.meaningHe) && e.meaningHe.trim() !== '')) {
+            report.error(file, `${where}.examples[${i}].meaningHe`, 'tip_card example meaningHe must be a non-empty string (the Hebrew meaning shown under the example)');
+          }
+        });
+      }
       break;
     case 'story':
       validateStory(ctx, file, ex, where);
@@ -1194,6 +1230,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     const where = `exercises[${i}]`;
     validateExercise(ctx, file, ex, where);
     if (!isObj(ex)) return;
+    if (ex.kind === 'tip_card' && unit?.section !== 0) checkFormTipCard(report, file, ex, where);
     if (ex.kind === 'intro_card') {
       const entry = ctx.lexicon.get(ex.item);
       if (!entry) report.error(file, where, `intro_card references unknown item: ${ex.item}`);

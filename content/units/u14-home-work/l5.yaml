@@ -46,6 +46,19 @@ exercises:
   bodyHe: |-
     כמו בעברית, הסיומת קובעת: {ar:إلو} (שלו), {ar:إلها} (שלה).
     {ar:عليه} (עליו), {ar:عليها} (עליה)
+  examples:
+  - ar: إلو / إلها
+    heTranslit: אִלֹו / אִלְהַא
+    meaningHe: "שלו / שלה"
+  - ar: عليه / عليها
+    heTranslit: עַלֵיה / עַלֵיהַא
+    meaningHe: "עליו / עליה"
+  - ar: المفتاح إلو.
+    heTranslit: אִלְמִפְתַאח אִלֹו.
+    meaningHe: "המפתח שלו."
+  - ar: الشغل عليه.
+    heTranslit: "אִשֻּׁע'וֹל עַלֵיה."
+    meaningHe: "העבודה עליו."
 - kind: tip_card
   titleHe: בתוך זכר ובתוך נקבה
   bodyHe: |-

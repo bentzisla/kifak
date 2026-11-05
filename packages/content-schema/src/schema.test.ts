@@ -32,6 +32,13 @@ describe("Lesson schema", () => {
     };
     expect(Lesson.safeParse(bad).success).toBe(false);
   });
+
+  it("accepts a meaningHe on tip_card examples only", () => {
+    const tip = { kind: "tip_card", titleHe: "סיומת", bodyHe: "גוף", examples: [{ ...t("اسمي", "אִסְמִי"), meaningHe: "השם שלי" }] };
+    expect(Lesson.safeParse({ ...validLesson, exercises: [...validLesson.exercises, tip] }).success).toBe(true);
+    const onPrompt = { kind: "read_select", prompt: { ...t("مرحبا", "מַרְחַבַּא"), meaningHe: "שלום" }, options: ["a", "b"], answer: 0 };
+    expect(Lesson.safeParse({ ...validLesson, exercises: [onPrompt] }).success).toBe(false);
+  });
 });
 
 const validItem = {

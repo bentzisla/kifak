@@ -33,8 +33,17 @@ exercises:
   examples:
   - ar: ما بسمعك.
     heTranslit: מַא בִּסְמַעַכּ.
+    meaningHe: "אני לא {שומע|שומעת} אותך."
+  - ar: بحكيك بعدين.
+    heTranslit: בַּחְכִּיכּ בַּעְדֵין.
+    meaningHe: "אדבר איתך אחר כך (לגבר)"
+  - ar: بحكيكِ بعدين.
+    heTranslit: בַּחְכִּיכִּ בַּעְדֵין.
+    meaningHe: "אדבר איתך אחר כך (לאישה)"
+    speaker: f
   - ar: احكي شوي شوي.
     heTranslit: אִחְכִּי שְוַיּ שְוַיּ.
+    meaningHe: "דבר לאט / דברי לאט"
 - kind: listen_select
   prompt: c.ma_btisma3ni
   options:

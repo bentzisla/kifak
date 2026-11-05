@@ -29,8 +29,10 @@ exercises:
   examples:
   - ar: معلّم / معلّمة
     heTranslit: מְעַלֵּם / מְעַלֵּמֶה
+    meaningHe: "מוֹרֶה / מוֹרָה"
   - ar: مهندس / مهندسة
     heTranslit: מְהַנְדֶס / מְהַנְדְסֶה
+    meaningHe: "מהנדס / מהנדסת"
 - kind: fill_gap
   meaningHe: קוראים לי סמירה. אני אחות (בבית חולים)
   explainHe: "סמירה אישה, לכן {ar:ممرّضة} עם {ar:ـة}."
