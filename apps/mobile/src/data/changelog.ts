@@ -6,6 +6,27 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.6',
+    date: '2026-11-05',
+    items: [
+      'כל אות חדשה בשיעורי הקריאה נפתחת בכרטיס משלה: האות בגדול, הצורות שלה בתחילת מילה, באמצע ובסוף, ואז ההסבר והדוגמאות',
+      'הסברים חדשים לאותיות של קריאה 1, ול-{ar:ي} כרטיס נפרד על התנועה הארוכה',
+    ],
+  },
+  {
+    version: '1.10.5',
+    date: '2026-11-05',
+    items: ['קישורי הזמנה ישנים, מלפני שהאפליקציה קיבלה את השם כיפכ, כבר לא פותחים אותה'],
+  },
+  {
+    version: '1.10.4',
+    date: '2026-11-05',
+    items: [
+      'שיעורי הקריאה מתרגלים רק קריאה: בלי חזרות על מילים מהקורס, בלי דיבור ובלי האזנה',
+      'בשיעורי הקריאה שום אות לא נבדקת לפני שלמדת אותה, והשאלה היא "איך קוראים את זה?"',
+    ],
+  },
+  {
     version: '1.10.3',
     date: '2026-11-05',
     items: [

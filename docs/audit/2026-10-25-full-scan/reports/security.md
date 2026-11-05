@@ -27,7 +27,7 @@ Cross-checked against `docs/open-items.md`, `docs/plans/2026-10-audit.md`, `docs
 - **Deep links:** `/account?returnTo=` is an allowlist of three internal route regexes (`features/account/navigation.ts:11-17`); the invite landing needs a button press to follow; codes are validated with `InviteCode`.
 - **Scrubbers** (`packages/sync-protocol/src/clientError.ts`, `problemReport.ts`): strict schemas with no id/email fields, scrubbing on device and again in the Worker, linear regexes, digit-group phone numbers now caught (audit B10 fixed). Screenshot field is JPEG-magic-checked and size-capped.
 - **Content packs:** sha256-verified, clip keys restricted so they cannot name another path (`data/packs/manifest.ts:25`).
-- **Android exported components:** only `MainActivity` (launcher + `arabicduolingo://` VIEW) plus library components protected by signature/system permissions (`RevocationBoundService`, `FirebaseInstanceIdReceiver` with `c2dm.SEND`, `ProfileInstallReceiver` with `DUMP`).
+- **Android exported components:** only `MainActivity` (launcher + custom-scheme VIEW) plus library components protected by signature/system permissions (`RevocationBoundService`, `FirebaseInstanceIdReceiver` with `c2dm.SEND`, `ProfileInstallReceiver` with `DUMP`).
 - **Account deletion:** in-app `DELETE /v1/me` (cascades, per A-12) plus the web page `/account/delete` (Play's web-deletion requirement). No analytics/ads SDK in the dependency tree (ADR 0001 holds). pnpm 10 blocks dependency install scripts by default (no `onlyBuiltDependencies`).
 
 ---
@@ -94,8 +94,8 @@ Cross-checked against `docs/open-items.md`, `docs/plans/2026-10-audit.md`, `docs
 
 ### SEC-09 — Invite links use an unverified custom scheme (hijackable), and an invite follow is instant
 - **Severity:** low · **Confidence:** medium · **NEW**
-- **Location:** `apps/mobile/app.json` `"scheme": "arabicduolingo"`; manifest VIEW filter for `arabicduolingo://`; `features/friends/InviteLandingScreen.tsx` (`arabicduolingo://add/<code>`); A-12 F9 ("a follow through the user's own invite link stays instant").
-- **Evidence:** no `autoVerify` https App Link / iOS universal link. Any other app can register `arabicduolingo://` and receive invite codes the learner taps.
+- **Location:** `apps/mobile/app.json` `"scheme"`; manifest VIEW filter for the custom scheme; `features/friends/InviteLandingScreen.tsx` (`<scheme>://add/<code>`); A-12 F9 ("a follow through the user's own invite link stays instant").
+- **Evidence:** no `autoVerify` https App Link / iOS universal link. Any other app can register the same scheme and receive invite codes the learner taps.
 - **Why it matters:** a captured code lets a stranger follow the inviter without approval (seeing streak, activity, unit) until the code is rotated (`DELETE /v1/invites`). Low likelihood, but it is the one path that bypasses the private-by-default approval.
 - **Best fix:** serve invite links as `https://<origin>/i/<code>` with Android App Links (`intentFilters` with `autoVerify: true` + `/.well-known/assetlinks.json` from the Worker, which already serves `/i/*`) and iOS associated domains later; keep the custom scheme only as a fallback. Effort **M**.
 

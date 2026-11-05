@@ -41,10 +41,22 @@ exercises:
     - {ar:ـها} = היא
     מי שכבר יודע את {ar:بدّ} + כינוי, יודע גם את {ar:عند} + כינוי.
   examples:
+  - ar: عندي وقت
+    heTranslit: עִנְדִי וַאְת
+    meaningHe: "יש לי זמן"
+  - ar: عندَك وقت؟
+    heTranslit: "עִנְדַכּ וַאְת?"
+    meaningHe: "יש לך זמן? (לגבר)"
+  - ar: عندِك وقت؟
+    heTranslit: "עִנְדִכּ וַאְת?"
+    meaningHe: "יש לך זמן? (לאישה)"
+    speaker: f
   - ar: بدّو شاي، عنده شاحن
     heTranslit: בִּדּוֹ שַאי, עִנְדוֹ שַאחֶן
+    meaningHe: "הוא רוצה תה, יש לו מטען"
   - ar: بدّها قهوة، عندها جوّال
-    heTranslit: בִּדְּהַא אַהְוֶה, עִנְדְהַא ג'ַוַּאל
+    heTranslit: "בִּדְּהַא אַהְוֶה, עִנְדְהַא ג'ַוַּאל"
+    meaningHe: "היא רוצה קפה, יש לה נייד"
 - kind: grammar_tip
 - kind: tile_build
   promptHe: לכרים יש מטען

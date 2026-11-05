@@ -810,6 +810,35 @@ function checkFillGap(ctx, file, ex, where) {
   }
 }
 
+const TIP_SUFFIX_RE = /\{ar:\u0640([^}]+)\}/g; // a suffix named in teaching text: {ar:ـها}
+const ARABIC_MARKS_RE = /[\u064B-\u0652\u0670\u0640]/g;
+
+/**
+ * Warnings (Ben, 2026-11-05): a tip_card that explains a form (its title or body names a suffix as `{ar:ـX}` or says
+ * סיומת) shows every form with its meaning: at least 2 examples, each with a `meaningHe`, and every suffix its title
+ * names borne by a word of some example. Section 0 (sounds, letters) is exempt: its cards name letters, not suffixes.
+ */
+function checkFormTipCard(report, file, ex, where) {
+  if (!isStr(ex.titleHe) || !isStr(ex.bodyHe)) return;
+  const named = (text) => [...new Set([...text.matchAll(TIP_SUFFIX_RE)].map((m) => m[1].replace(ARABIC_MARKS_RE, '')))];
+  const titleSuffixes = named(ex.titleHe);
+  if (titleSuffixes.length === 0 && named(ex.bodyHe).length === 0 && !/סיומ/.test(ex.titleHe + ex.bodyHe)) return;
+  const examples = Array.isArray(ex.examples) ? ex.examples.filter(isObj) : [];
+  if (examples.length < 2) {
+    report.warn(file, where, `tip_card explains a form but shows ${examples.length} example(s): show every form it names (at least 2), each with meaningHe`);
+    return;
+  }
+  const missingMeaning = examples.filter((e) => !isStr(e.meaningHe)).length;
+  if (missingMeaning > 0) report.warn(file, where, `tip_card explains a form: ${missingMeaning} of its examples have no meaningHe (the Hebrew meaning shown under each form)`);
+  const words = examples
+    .flatMap((e) => [e.ar, ...['m', 'f'].map((g) => (isObj(e.byGender) && isObj(e.byGender[g]) ? e.byGender[g].ar : undefined))])
+    .filter(isStr)
+    .flatMap((s) => s.replace(ARABIC_MARKS_RE, '').split(/[\s\u060C\u061F,.?!/:]+/))
+    .filter(Boolean);
+  const unshown = titleSuffixes.filter((suf) => !words.some((w) => w.length > suf.length && w.endsWith(suf)));
+  if (unshown.length > 0) report.warn(file, where, `tip_card title names ${unshown.map((x) => `-${x}`).join(', ')} but no example shows a word with it`);
+}
+
 /** ADR 0018 §4: `remedyFor` (tip_card / grammar_tip only): the items and mistake types the card explains. */
 const REMEDY_MISTAKES = ['gender', 'msa', 'order'];
 function validateRemedyFor(ctx, file, ex, where) {
@@ -896,6 +925,13 @@ function validateExercise(ctx, file, ex, where) {
       break;
     case 'tip_card':
       if (!isStr(ex.titleHe) || !isStr(ex.bodyHe)) report.error(file, where, 'tip_card needs titleHe and bodyHe');
+      if (Array.isArray(ex.examples)) {
+        ex.examples.forEach((e, i) => {
+          if (isObj(e) && 'meaningHe' in e && !(isStr(e.meaningHe) && e.meaningHe.trim() !== '')) {
+            report.error(file, `${where}.examples[${i}].meaningHe`, 'tip_card example meaningHe must be a non-empty string (the Hebrew meaning shown under the example)');
+          }
+        });
+      }
       break;
     case 'story':
       validateStory(ctx, file, ex, where);
@@ -1176,8 +1212,8 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
   });
 
   // A spoken-language course needs the ear in every lesson: warn (open-items I26) when a non-story lesson never has
-  // the learner listen and answer (listen_select / listen_type).
-  if (!isStoryLesson && !exercises.some((e) => isObj(e) && typeof e.kind === 'string' && e.kind.startsWith('listen_'))) {
+  // the learner listen and answer (listen_select / listen_type). A reading lesson drills reading only (ADR 0025 §10).
+  if (!isStoryLesson && !(unit?.section === 0 && unit?.readingDrill === true) && !exercises.some((e) => isObj(e) && typeof e.kind === 'string' && e.kind.startsWith('listen_'))) {
     report.warn(file, 'exercises', 'Lesson has no listening exercise (listen_select or listen_type): add or convert one, using Arabic of the lesson itself');
   }
 
@@ -1194,6 +1230,7 @@ function validateLesson(ctx, file, lesson, unit, fileLessonKey) {
     const where = `exercises[${i}]`;
     validateExercise(ctx, file, ex, where);
     if (!isObj(ex)) return;
+    if (ex.kind === 'tip_card' && unit?.section !== 0) checkFormTipCard(report, file, ex, where);
     if (ex.kind === 'intro_card') {
       const entry = ctx.lexicon.get(ex.item);
       if (!entry) report.error(file, where, `intro_card references unknown item: ${ex.item}`);
@@ -1386,11 +1423,23 @@ function checkIntroducedIn(ctx, unitLessons) {
  */
 function checkReadingLetters(ctx, loadedLessons, unit) {
   ctx.readingLetters ??= new Set();
-  for (const l of Array.isArray(unit.newLetters) ? unit.newLetters : []) if (typeof l === 'string') ctx.readingLetters.add(l);
+  const newLetters = (Array.isArray(unit.newLetters) ? unit.newLetters : []).filter((l) => typeof l === 'string');
+  // A letter this unit teaches with a card (a tip_card whose title shows the letter alone, `{ar:ب} היא בּ`) is known from
+  // that card on; one without a card is known from the unit's start. Earlier reading units' letters are known throughout.
+  const cardOf = (ex) => (isObj(ex) && ex.kind === 'tip_card' && isStr(ex.titleHe) ? newLetters.find((l) => ex.titleHe.includes(`{ar:${l}}`)) : undefined);
+  const carded = new Set(loadedLessons.flatMap(({ lesson }) => (Array.isArray(lesson.exercises) ? lesson.exercises : []).map(cardOf)).filter(Boolean));
+  for (const l of newLetters) if (!carded.has(l)) ctx.readingLetters.add(l);
   const known = ctx.readingLetters;
   for (const { file, lesson } of loadedLessons) {
     (Array.isArray(lesson.exercises) ? lesson.exercises : []).forEach((ex, i) => {
-      if (!isObj(ex) || ex.kind === 'tip_card' || ex.kind === 'grammar_tip') return;
+      if (!isObj(ex)) return;
+      const taught = cardOf(ex);
+      if (taught) known.add(taught);
+      if (ex.kind === 'tip_card' || ex.kind === 'grammar_tip') return;
+      // ADR 0025 §10: a reading lesson drills reading and nothing else (no speaking, no listening-only choice, no vocabulary).
+      if (!READING_DRILL_KINDS.has(ex.kind)) {
+        ctx.report.error(file, `exercises[${i}].kind`, `${ex.kind} is not a reading exercise (a reading unit uses ${[...READING_DRILL_KINDS].join(', ')}; ADR 0025 §10)`);
+      }
       const visit = (node, where) => {
         if (typeof node === 'string') {
           const missing = lettersNotIn(node, known);
@@ -1401,7 +1450,11 @@ function checkReadingLetters(ctx, loadedLessons, unit) {
       visit(ex, `exercises[${i}]`);
     });
   }
+  for (const l of newLetters) known.add(l);
 }
+
+/** The exercise kinds of a reading unit (ADR 0025 §10): each one shows Arabic script to read, or asks for it. */
+const READING_DRILL_KINDS = new Set(['read_select', 'type_translit', 'translate_select', 'match_pairs', 'tile_build_he']);
 
 export function validate(contentDir, options = {}) {
   const report = new Report();

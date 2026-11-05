@@ -42,7 +42,7 @@ param(
   [ValidateSet('', 'section1', 'full')][string]$Bundle = ''
 )
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; Run and throw check every failure
-# Renamed 2026-10-25 (was com.bentzisla.arabicduolingo, which stays installed as a separate app). Release builds are signed
+# Renamed 2026-10-25 (the app under the old package id stays installed as a separate app). Release builds are signed
 # with the Kifak release key when ~/.gradle/gradle.properties has KIFAK_UPLOAD_* (apps/mobile/AUTH-SETUP.md 1a).
 $package = 'com.bentzisla.kifak'
 $bucket = 'kifak-releases'

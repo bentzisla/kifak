@@ -50,8 +50,8 @@ What it does, in order (the script's header has the details):
 - JDK 17 (`C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot`, `-JavaHome`), not JDK 24.
 - Gradle's home is the default `C:\Users\bentz\.gradle`. Never a longer one (a sandbox's Gradle cache): Ninja paths must stay under 260 characters.
 - Release builds are signed with the Kifak key when `~/.gradle/gradle.properties` has `KIFAK_UPLOAD_*`
-  (`apps/mobile/AUTH-SETUP.md`). The package is `com.bentzisla.kifak`; the old `com.bentzisla.arabicduolingo` stays
-  installed as a separate app.
+  (`apps/mobile/AUTH-SETUP.md`). The package is `com.bentzisla.kifak`; the app from before the
+  2026-10-25 rename stays installed as a separate app.
 - Publishing needs wrangler signed in to the Cloudflare account (`npx wrangler login` once, from `backend/api`).
 - Build alone: tests, agents or another Gradle build at the same time make it 5 to 10 times slower. The script warns
   below 6 GB of free RAM.

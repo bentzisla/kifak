@@ -48,6 +48,11 @@ export interface ExerciseProps<K extends ExerciseKind = ExerciseKind> {
   cardRef?: CardRef;
   /** Session-level "I can't speak now": speak lines of a dialogue are answered `{kind:'skipped'}` automatically. */
   skipSpeaking?: boolean;
+  /**
+   * A reading unit's drill (ADR 0025 §10): the question is how the Arabic is read, not what it means, so the prompts say
+   * so and nothing reads the answer aloud before it is given.
+   */
+  readingDrill?: boolean;
   /** "לא יכול/ה לדבר עכשיו" was pressed in a speak exercise. */
   onCantSpeak?: () => void;
   /** "לא יכול/ה להקשיב עכשיו" was pressed in a listening exercise. */
