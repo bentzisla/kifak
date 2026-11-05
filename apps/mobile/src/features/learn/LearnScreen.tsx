@@ -22,7 +22,7 @@ import { LESSON_MINUTES } from './continueHero';
 import { useUnitHost } from './useUnitHost';
 import { CatchUpCard } from './CatchUpCard';
 import { ContinuePath, unitIdOf, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
-import { WeekStrip } from './WeekStrip';
+import { WeekStrip } from './WeekRow';
 import { WhatsNew } from './WhatsNew';
 
 type Item = { step: PathStep; index: number };

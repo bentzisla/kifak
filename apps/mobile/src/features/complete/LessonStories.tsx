@@ -13,7 +13,7 @@ import { useArabicAudio } from '@/features/audio';
 import { characterImages } from '@/features/characters/art';
 import { useContinueAction } from '@/features/learn/ContinuePath';
 import { LESSON_MINUTES } from '@/features/learn/continueHero';
-import { WeekStrip } from '@/features/learn/WeekStrip';
+import { WeekStrip } from '@/features/learn/WeekRow';
 import { LevelUpChips, TestOutOfferCard } from '@/features/lesson/components/CompleteParts';
 import { rowFromRight, textAlignStart } from '@/features/lesson/components/layout';
 import { fonts, mk, useTheme } from '@/ui';
