@@ -498,6 +498,7 @@ export default function LessonCompleteScreen() {
           firstTryCorrect={summary.firstTryCorrect}
           missed={worthALook}
           showTranslit={showTranslit}
+          firstTries={summary.firstTries}
         />
         {words.length > canSay.length && (
           <View style={{ gap: theme.space.s3 }}>

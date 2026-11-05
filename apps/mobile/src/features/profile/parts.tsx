@@ -66,12 +66,24 @@ export function SegmentedRow<T extends string | number | boolean | null>({
   value: T;
   onChange: (v: T) => void;
 }) {
+  // A short choice sits beside its title (the mockup's settings rows); a long one (the daily goal, the reminder times)
+  // goes under it.
+  const inline = options.length <= 3 && options.reduce((n, o) => n + o.label.length, 0) <= 20;
+  if (inline)
+    return (
+      <View style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 }}>
+        <AppText variant="heBody" accessibilityRole="header" style={{ flex: 1, minWidth: 0 }}>
+          {title}
+        </AppText>
+        <SegmentedControl<T> compact label={title} options={options} value={value} onChange={onChange} />
+      </View>
+    );
   return (
     <View style={{ paddingVertical: 8, gap: 8 }}>
       <AppText variant="heBody" accessibilityRole="header">
         {title}
       </AppText>
-      <SegmentedControl<T> label={title} options={options} value={value} onChange={onChange} />
+      <SegmentedControl<T> compact label={title} options={options} value={value} onChange={onChange} />
     </View>
   );
 }

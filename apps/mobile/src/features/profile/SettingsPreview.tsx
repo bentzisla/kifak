@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { CharacterArt } from '@/features/characters/CharacterArt';
+import { textAlignStart } from '@/features/lesson/components/layout';
 import { AppText, ArabicText, useTheme } from '@/ui';
 
 /** A taught line the preview shows (u03), addressed to the learner, so the address setting visibly changes it. */
@@ -30,7 +31,7 @@ export function SettingsPreview() {
           ככה זה ייראה בשיעור
         </AppText>
         {/* "By stage" shows the transliteration here: it is what a new learner sees. */}
-        <ArabicText text={resolveGender(item.text, gender)} size="S" tier={translit === false ? 'T0' : 'T3'} />
+        <ArabicText text={resolveGender(item.text, gender)} size="S" tier={translit === false ? 'T0' : 'T3'} style={{ textAlign: textAlignStart }} />
       </View>
     </View>
   );
