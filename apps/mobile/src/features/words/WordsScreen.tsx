@@ -1,11 +1,13 @@
 import { lessonOrder } from '@app/content-schema';
-import { completedPathLessonIds, hardItems, retrievability } from '@app/core';
+import { PRACTICE_MAX_ITEMS, completedPathLessonIds, hardItems, retrievability } from '@app/core';
+import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, View } from 'react-native';
 
 import { course, getUnit, lexicon, useAppStore } from '@/data';
 import { useArabicAudio } from '@/features/audio';
-import { AppText, Card, Icon, Screen, useTheme } from '@/ui';
+import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
+import { minutesFor } from '@/features/practice/PracticeParts';
 
 import { filterWords } from './filter';
 import { groupWords, unitNumber, type GroupMode } from './group';
@@ -143,7 +145,7 @@ export function WordsScreen() {
   const controls = (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: theme.space.s3 }} contentContainerStyle={{ gap: theme.space.s2, paddingVertical: 2 }} testID="words-filters">
       <Chip label="הכול" on={view === 'all'} onPress={() => setView('all')} testID="words-view-all" />
-      <Chip label="קשות לך" on={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
+      <Chip label="כדאי לחזק" on={view === 'hard'} onPress={() => setView('hard')} testID="words-view-hard" />
       {view === 'all' ? (
         <>
           <ChipGap />
@@ -199,7 +201,7 @@ export function WordsScreen() {
               </Card>
             )
           }
-          contentContainerStyle={{ paddingBottom: theme.space.s9 }}
+          contentContainerStyle={{ paddingBottom: theme.space.s9 + 72 }}
           renderItem={({ item }) =>
             item.kind === 'header' ? (
               <View style={{ backgroundColor: theme.colors.bg, paddingTop: theme.space.s3, paddingBottom: theme.space.s2 }}>
@@ -228,7 +230,41 @@ export function WordsScreen() {
           }
         />
       )}
+      {empty ? null : <ReviewFab />}
     </Screen>
+  );
+}
+
+/**
+ * The mockup's "לחזק 8 מילים · 3 דק׳": a floating ink button over the list that starts a review of the words that are
+ * starting to fade (the same review as Today's card). Hidden when nothing is due.
+ */
+function ReviewFab() {
+  const { theme } = useTheme();
+  const router = useRouter();
+  const dueCount = useAppStore((s) => s.dueCount);
+  const [busy, setBusy] = useState(false);
+  if (dueCount === 0) return null;
+  const session = Math.min(dueCount, PRACTICE_MAX_ITEMS);
+  const start = async () => {
+    setBusy(true);
+    try {
+      if (await useAppStore.getState().startReview(new Date())) router.push('/review');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <View pointerEvents="box-none" style={{ position: 'absolute', left: theme.space.gutter, right: theme.space.gutter, bottom: theme.space.s3 }}>
+      <Button
+        testID="words-review"
+        title={`לחזק ${session === 1 ? 'מילה אחת' : `${session} מילים`} · ${minutesFor(session)} דק׳`}
+        variant="ink"
+        fullWidth
+        disabled={busy}
+        onPress={() => void start()}
+      />
+    </View>
   );
 }
 

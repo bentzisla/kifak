@@ -4,13 +4,13 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Card, space, type, useKeyboardInput, useTheme } from '@/ui';
+import { AppText, space, type, useKeyboardInput, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
-import { GlossableHebrew } from '../components/WordGloss';
 import { AudioButton } from '../components/AudioButton';
 import { CantListenButton } from '../components/CantListenButton';
-import { Prompt } from '../components/Prompt';
+import { Prompt, PromptWithSentence } from '../components/Prompt';
+import { alignStart } from '../components/layout';
 import { lightHaptic } from '../haptics';
 import type { ExerciseProps } from '../types';
 
@@ -73,11 +73,11 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
           disabled={disabled}
           accessibilityRole="button"
           accessibilityLabel={`שיטת הקלדה: ${mode === 'ar' ? 'ערבית' : 'תעתיק'}. הקשה מחליפה`}
-          style={[styles.toggle, { backgroundColor: c.bgSunken, borderColor: c.border }]}
+          style={[styles.toggle, { alignSelf: alignStart, backgroundColor: c.bg, borderColor: c.border }]}
         >
           {(['ar', 'translit'] as const).map((m) => (
-            <View key={m} testID={`mode-${m}`} style={[styles.half, mode === m && { backgroundColor: c.primary }]}>
-              <AppText variant="heBodyStrong" style={{ color: mode === m ? c.textInverse : c.textSecondary }}>
+            <View key={m} testID={`mode-${m}`} style={[styles.half, mode === m && { backgroundColor: c.text }]}>
+              <AppText variant="heSmall" style={{ color: mode === m ? c.bg : c.textSecondary, fontFamily: mode === m ? 'Heebo_700Bold' : undefined }}>
                 {m === 'ar' ? 'ערבית' : 'תעתיק'}
               </AppText>
             </View>
@@ -114,7 +114,7 @@ export function TypingField({ allowModes, forcedMode, disabled, onAnswerChange, 
         style={[
           styles.input,
           mode === 'ar' ? styles.inputAr : styles.inputHe,
-          { backgroundColor: c.bgSunken, color: c.text, borderColor: focused ? c.primary : c.border },
+          { backgroundColor: c.bg, color: c.text, borderColor: focused ? c.textTertiary : c.border },
         ]}
       />
     </View>
@@ -130,10 +130,7 @@ function canTranslit(exercise: ExerciseProps<'type_ar' | 'listen_type'>['exercis
 export function TypeAr({ exercise, gender, onAnswerChange, disabled, onSubmit, previousTyped }: ExerciseProps<'type_ar'>) {
   return (
     <View style={styles.wrap}>
-      <Prompt>{'{כתוב|כתבי} בערבית'}</Prompt>
-      <Card variant="soft">
-        <GlossableHebrew text={exercise.promptHe} variant="heBody" style={{ textAlign: 'auto' }} />
-      </Card>
+      <PromptWithSentence instruction="{כתוב|כתבי} בערבית" sentence={exercise.promptHe} />
       <TypingField allowModes={canTranslit(exercise, gender)} disabled={disabled} onAnswerChange={onAnswerChange} onSubmit={onSubmit} initial={previousTyped} />
     </View>
   );
@@ -178,9 +175,10 @@ const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   audio: { alignItems: 'center', gap: space.s3 },
   field: { gap: space.s4, alignSelf: 'stretch' },
-  toggle: { flexDirection: 'row', height: 48, borderRadius: 14, borderWidth: 2, overflow: 'hidden' },
-  half: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  input: { minHeight: 56, borderWidth: 2, borderRadius: 16, paddingHorizontal: space.s5, writingDirection: 'rtl', textAlign: 'auto' },
-  inputAr: { fontFamily: type.arM.fontFamily, fontSize: type.arM.fontSize },
+  // The mode switch as two short ink pills (as in Settings), and the field as the mockup's white box with a hairline.
+  toggle: { flexDirection: 'row', gap: 2, padding: 3, borderRadius: 999, borderWidth: 1 },
+  half: { minHeight: 36, minWidth: 44, paddingHorizontal: 12, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  input: { minHeight: 76, borderWidth: 1.5, borderRadius: 26, paddingHorizontal: space.s5, writingDirection: 'rtl', textAlign: 'auto' },
+  inputAr: { fontFamily: type.arM.fontFamily, fontSize: 31 },
   inputHe: { fontFamily: type.heBody.fontFamily, fontSize: type.heBody.fontSize },
 });

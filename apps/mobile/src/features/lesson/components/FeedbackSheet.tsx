@@ -59,6 +59,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   const exerciseTexts = useMemo(() => arTextsOf(exercise), [exercise]);
   const explainTranslit = useRunTranslit(showTranslit, exerciseTexts);
   // The "correct answer" card (D4: also after a correct speak_respond, so its model answer is always seen and heard).
+  // The mockup's wrong answer: a typed sentence shown as an edit (struck word, inserted word) already shows the right
+  // answer, so it gets no second card; its audio sits beside the edit.
+  const editShowsAnswer = v === 'wrong' && !isPairs && answer?.kind === 'typed' && !!result.words && typeof result.correctAnswer !== 'string';
   const answerLabel = answerCardLabel({
     kind: exercise.kind,
     verdict: v,
@@ -156,14 +159,16 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         {v === 'almost' && !isPairs && answer?.kind === 'typed' && (
           <AlmostDiff typed={answer.text} diff={result.diff} words={result.words} correct={result.correctAnswer} gender={gender} showTranslit={showTranslit} />
         )}
-        {v === 'wrong' && !isPairs && answer?.kind === 'typed' && <TypedAttempt typed={answer.text} diff={result.typedDiff} words={result.words} />}
-        {answerLabel !== null && (
+        {v === 'wrong' && !isPairs && answer?.kind === 'typed' && (
+          <TypedAttempt typed={answer.text} diff={result.typedDiff} words={result.words} correct={editShowsAnswer ? result.correctAnswer : undefined} />
+        )}
+        {answerLabel !== null && !editShowsAnswer && (
           <LabelCard label={answerLabel} tone="good">
             <CorrectAnswer value={result.correctAnswer} gender={gender} showTranslit={showTranslit} bothForms={bothForms} />
           </LabelCard>
         )}
         {meaning ? (
-          <View testID="feedback-meaning" style={[styles.explain, { backgroundColor: c.surface }]}>
+          <View testID="feedback-meaning" style={styles.explain}>
             <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
               פירוש
             </AppText>
@@ -181,7 +186,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
             ) : null,
           )}
         {hints && hints.length > 0 ? (
-          <View testID="feedback-hints" style={[styles.explain, { backgroundColor: c.surface }]}>
+          <View testID="feedback-hints" style={styles.explain}>
             <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
               {hints.length === 1 ? 'רמז שקיבלת' : 'רמזים שקיבלת'} (יחזרו לתרגול מוקדם יותר)
             </AppText>
@@ -198,7 +203,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
           </View>
         ) : null}
         {!!exercise.explainHe && (
-          <View testID="feedback-explain" style={[styles.explain, { backgroundColor: c.surface }]}>
+          <View testID="feedback-explain" style={styles.explain}>
             <View style={styles.explainHead}>
               <Icon name="lightbulb" size={18} color="primary" />
               <AppText variant="heSmall" color="primary" style={{ flex: 1 }}>
@@ -216,17 +221,15 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         )}
       </ScrollView>
 
-      <Button title="המשך" variant={tone === 'correct' ? 'success' : 'ink'} fullWidth testID="continue" onPress={onContinue} />
+      <Button title={tone === 'correct' ? 'המשך' : 'הבנתי'} variant={tone === 'correct' ? 'success' : 'ink'} fullWidth testID="continue" onPress={onContinue} />
     </Animated.View>
   );
 }
 
 /** A white inset card on the tinted sheet with a small label above its content; the label carries the tone's colour. */
 function LabelCard({ label, tone, children }: { label: string; tone: 'good' | 'bad'; children: ReactNode }) {
-  const { theme } = useTheme();
-  const c = theme.colors;
   return (
-    <View style={[styles.labelCard, { backgroundColor: c.surface }]}>
+    <View style={styles.labelCard}>
       <View style={styles.labelHead}>
         <Icon name={tone === 'good' ? 'check' : 'close'} size={14} color={tone === 'good' ? 'success' : 'error'} strokeWidth={3} />
         <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
@@ -417,9 +420,24 @@ function ChangeLines({ words, diff, color }: { words: WordDiff[] | undefined; di
  * missing or extra (Ben, 2026-10-26: after 1.9.81 narrowed "almost", a wrong answer showed only the right one). The right
  * answer follows in its own card, with its audio.
  */
-function TypedAttempt({ typed, diff, words }: { typed: string; diff: DiffSegment[] | undefined; words: WordDiff[] | undefined }) {
+function TypedAttempt({ typed, diff, words, correct }: { typed: string; diff: DiffSegment[] | undefined; words: WordDiff[] | undefined; correct?: ArText | string }) {
   const { theme } = useTheme();
   const c = theme.colors;
+  const { play, enabled, hasClip } = useArabicAudio();
+  if (words && correct !== undefined) {
+    // The mockup: the sentence as an edit straight on the sheet (no card, no label), what changed under it.
+    return (
+      <View style={{ gap: space.s2 }}>
+        <View style={styles.answerRow}>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <WordLine words={words} side="edit" bg={c.errorSoft} fg={c.onErrorSoft} accent={c.error} />
+          </View>
+          {hasClip(correct) ? <AudioButton size="sm" muted={!enabled} onPress={() => play(correct)} testID="feedback-audio" /> : null}
+        </View>
+        <ChangeLines words={words} diff={diff} color={c.textSecondary} />
+      </View>
+    );
+  }
   return (
     <LabelCard label="מה שכתבת" tone="bad">
       {words ? (
@@ -464,9 +482,10 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: rowFromRight, alignItems: 'center', justifyContent: 'space-between', gap: space.s3 },
   verdict: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexShrink: 1 },
   body: { flexShrink: 1 },
-  labelCard: { borderRadius: 18, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
+  // On the tinted sheet itself (the mockup), no inset white cards.
+  labelCard: { gap: space.s1 },
   labelHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
-  explain: { borderRadius: 18, paddingHorizontal: space.s4, paddingVertical: space.s3, gap: space.s2 },
+  explain: { gap: space.s1 },
   explainHead: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s2 },
   hintRow: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, flexWrap: 'wrap' },
   hintAr: { fontFamily: type.arS.fontFamily, fontSize: type.arS.fontSize, lineHeight: type.arS.lineHeight, writingDirection: 'rtl' },

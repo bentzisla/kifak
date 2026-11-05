@@ -6,7 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
-import { AccentProvider, AppText, Card, Icon, ProgressBar, Screen, accentForUnit, elevation, fonts, surfaceShadow, useNow, useTheme } from '@/ui';
+import { AccentProvider, AppText, Card, Icon, Screen, accentForUnit, elevation, fonts, surfaceShadow, useNow, useTheme } from '@/ui';
 import { endEdge, endPadding, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
@@ -49,20 +49,28 @@ function SectionBanner({
   doneUnits: number;
   fraction: number;
 }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const total = section.units.length;
   const soon = total === 0;
+  const name = section.id === 0 ? `פתיחה · ${section.titleHe}` : section.cefr ? `${section.cefr} · ${section.titleHe}` : section.titleHe;
+  const count = soon ? 'היחידות יתפרסמו בהמשך' : doneUnits > 0 ? `${doneUnits} מתוך ${total} יחידות` : `${total} יחידות`;
+  // The mockup's path: each part of the course is a small chip ("A1 · השיחה הראשונה"), not a heading with a progress bar.
   return (
-    <View testID={`section-header-${section.id}`} style={{ gap: theme.space.s2, paddingTop: theme.space.s3 }}>
-      {/* The CEFR level lives on Profile's level card only (vibe-coded audit, finding 10). */}
-      <AppText variant="heSmall" color="textSecondary">
-        {section.id === 0 ? 'פתיחה' : `חלק ${section.id}`}
+    <View
+      testID={`section-header-${section.id}`}
+      accessible
+      accessibilityRole="header"
+      accessibilityLabel={`${name}, ${count}, ${Math.round(fraction * 100)}%`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3, flexWrap: 'wrap' }}
+    >
+      <View style={{ height: 36, borderRadius: 18, paddingHorizontal: 14, justifyContent: 'center', backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken }}>
+        <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold' }}>
+          {name}
+        </AppText>
+      </View>
+      <AppText variant="heCaption" color="textTertiary">
+        {count}
       </AppText>
-      <AppText variant="heH1" accessibilityRole="header">{section.titleHe}</AppText>
-      <AppText variant="heSmall" color="textSecondary">
-        {soon ? 'היחידות יתפרסמו בהמשך' : doneUnits > 0 ? `${doneUnits} מתוך ${total} יחידות` : `${total} יחידות`}
-      </AppText>
-      {!soon && <ProgressBar ratio={fraction} variant="thin" />}
     </View>
   );
 }
@@ -109,13 +117,13 @@ function TodayHeader() {
   const now = useNow(60_000);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s4 }}>
-      <AppText variant="heH1" accessibilityRole="header" testID="today-greeting" style={{ flex: 1 }}>
+      <AppText variant="heH1" accessibilityRole="header" testID="today-greeting" style={{ flex: 1, fontFamily: 'Heebo_900Black' }}>
         {greetingHe(new Date(now).getHours(), name)}
       </AppText>
       <SyncHint />
       <View testID="learn-streak" accessible accessibilityLabel={`רצף: ${streak} ימים`} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s1, minHeight: 36 }}>
         <Icon name="flame" size={18} color="streak" />
-        <AppText variant="heBodyStrong" color="streakText" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'] }}>
+        <AppText variant="heBodyStrong" color="text" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'] }}>
           {streak === 1 ? 'יום אחד' : `${streak} ימים`}
         </AppText>
       </View>
@@ -895,7 +903,7 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
               }, 0) / section.units.length
             : 0;
           return (
-            <View key={section.id} style={{ gap: theme.space.s5, marginTop: theme.space.s5 }}>
+            <View key={section.id} style={{ gap: theme.space.s3, marginTop: theme.space.s2 }}>
               <SectionBanner section={section} doneUnits={doneUnits} fraction={fraction} />
               <View>
                 {section.units.map((u, ui) => {

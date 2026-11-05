@@ -8,7 +8,7 @@ import { lexicon, readingLessons, reviewStatesOf, soundLessons, useAppStore } fr
 import { AppText, Button, Card, Icon, fonts, useTheme } from '@/ui';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
-const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
+export const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
 
 /**
  * What the Practice tab held, on Today since the 2026-11 redesign (docs/plans/2026-11-redesign.md §4; docs/screens/practice.md):

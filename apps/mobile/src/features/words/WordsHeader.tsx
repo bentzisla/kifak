@@ -30,13 +30,13 @@ export function CountChip({ count }: { count: number }) {
       accessible
       accessibilityLabel={`${count} מילים`}
       style={{
-        backgroundColor: theme.colors.primarySoft,
+        backgroundColor: theme.colors.bgSunken,
         borderRadius: theme.radius.pill,
-        paddingHorizontal: theme.space.s3,
-        paddingVertical: theme.space.s1,
+        paddingHorizontal: 14,
+        paddingVertical: 6,
       }}
     >
-      <AppText variant="heCaption" color="onPrimarySoft">{`${count} מילים`}</AppText>
+      <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold' }}>{String(count)}</AppText>
     </View>
   );
 }
@@ -51,12 +51,11 @@ export function SearchField({ value, onChange }: { value: string; onChange: (v: 
         flexDirection: 'row',
         alignItems: 'center',
         gap: theme.space.s2,
-        minHeight: 48,
-        paddingHorizontal: theme.space.s4,
-        borderRadius: theme.radius.md,
-        borderWidth: 2,
-        borderColor: c.border,
-        backgroundColor: c.surface,
+        // The mockup's search: a grey pill with no outline.
+        minHeight: 54,
+        paddingHorizontal: theme.space.s5,
+        borderRadius: 27,
+        backgroundColor: c.bgSunken,
       }}
     >
       <Icon name="search" size={18} color="textTertiary" />

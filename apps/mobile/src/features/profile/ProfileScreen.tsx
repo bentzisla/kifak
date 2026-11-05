@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { heG } from '@app/core';
-import { useAppStore } from '@/data';
+import { course, getUnit, useAppStore } from '@/data';
 import { AccentProvider, AppText, ArchFrame, Card, Icon, ListRow, Screen, StatRow, accentForUnit, useTheme } from '@/ui';
 import { endEdge } from '@/features/lesson/components/layout';
 import { unitIdOf, useContinueAction } from '@/features/learn/ContinuePath';
@@ -67,6 +67,8 @@ function NameField() {
 function ProfileHeader({ onSettings }: { onSettings: () => void }) {
   const { theme } = useTheme();
   const name = useAppStore((s) => s.prefs.name);
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const since = sinceOf(useAppStore((s) => s.xpHistory));
   const initial = name?.trim().charAt(0);
   const unitId = unitIdOf(useContinueAction());
   return (
@@ -87,6 +89,54 @@ function ProfileHeader({ onSettings }: { onSettings: () => void }) {
       <View style={{ alignSelf: 'stretch', paddingHorizontal: theme.space.s9 }}>
         <NameField />
       </View>
+      {since ? (
+        <AppText variant="heSmall" color="textSecondary" testID="profile-since">
+          {heG(`{לומד|לומדת} מ${since}`, gender)}
+        </AppText>
+      ) : null}
+    </View>
+  );
+}
+
+const MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+
+/** "אוקטובר 2026": the month of the first day with XP, or undefined before any practice. */
+function sinceOf(xpHistory: Readonly<Record<string, number>>): string | undefined {
+  const first = Object.keys(xpHistory).filter((d) => (xpHistory[d] ?? 0) > 0).sort()[0];
+  if (!first) return undefined;
+  const [y, m] = first.split('-');
+  return `${MONTHS[Number(m) - 1]} ${y}`;
+}
+
+/** The mockup's level line: the part of the course being learned ("A1 · השיחה הראשונה"), its share done, as a bar. */
+function LevelBar() {
+  const { theme } = useTheme();
+  const unitId = unitIdOf(useContinueAction()) ?? 'u01';
+  const done = useAppStore((s) => s.lessonProgress);
+  const section = course.course.sections.find((sec) => sec.units.some((u) => u.id === unitId));
+  if (!section) return null;
+  const lessons = section.units.flatMap((u) => getUnit(u.id)?.lessons ?? []);
+  if (lessons.length === 0) return null;
+  const ratio = lessons.filter((id) => id in done).length / lessons.length;
+  const name = section.cefr ? `${section.cefr} · ${section.titleHe}` : section.titleHe;
+  return (
+    <AccentProvider accent={accentForUnit(unitId)}>
+      <View testID="profile-level" style={{ gap: theme.space.s2 }} accessible accessibilityLabel={`${name}, ${Math.round(ratio * 100)}%`}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold' }}>{name}</AppText>
+          <AppText variant="heSmall" style={{ fontFamily: 'Heebo_800ExtraBold', fontVariant: ['tabular-nums'] }}>{`${Math.round(ratio * 100)}%`}</AppText>
+        </View>
+        <LevelTrack ratio={ratio} />
+      </View>
+    </AccentProvider>
+  );
+}
+
+function LevelTrack({ ratio }: { ratio: number }) {
+  const { theme } = useTheme();
+  return (
+    <View style={{ height: 12, borderRadius: 6, backgroundColor: theme.colors.bgSunken, overflow: 'hidden', flexDirection: 'row' }}>
+      <View style={{ width: `${Math.max(2, ratio * 100)}%`, backgroundColor: theme.colors.primaryFill, borderRadius: 6 }} />
     </View>
   );
 }
@@ -137,15 +187,19 @@ export function ProfileScreen() {
   const longest = useAppStore((s) => s.streak.longest);
   const totalXp = useAppStore((s) => s.totalXp);
   const measures = useProfileMeasures();
+  const continueAction = useContinueAction();
   const openSettings = () => router.push('/settings');
 
   return (
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }}>
         <ProfileHeader onSettings={openSettings} />
+        <LevelBar />
         <Kpis />
-        {/* Activity: 7 days of XP bars and 30 days of squares, one card (ADR 0016 §4). */}
-        <PracticeCalendar data={measures} />
+        {/* Activity: the last 15 weeks in the unit colour (the mockup's Me; ADR 0016 §4). */}
+        <AccentProvider accent={accentForUnit(unitIdOf(continueAction) ?? 'u01')}>
+          <PracticeCalendar data={measures} />
+        </AccentProvider>
 
         {/* Language measures first (ADR 0016 §3): the weekly report, then what the learner knows and can do. */}
         <LearningReportCard />

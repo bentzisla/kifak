@@ -40,7 +40,7 @@ function ArabicLine({ ar, small }: { ar: string; small?: boolean }) {
 }
 
 function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void; enabled: boolean }) {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   return (
     <Pressable
       onPress={(e) => {
@@ -59,11 +59,12 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
         borderRadius: 20,
         alignItems: 'center',
         justifyContent: 'center',
-        borderWidth: 1.5,
-        borderColor: enabled ? theme.colors.border : theme.colors.bgSunken,
+        // The mockup's list: a soft grey disc, no outline.
+        backgroundColor: colorScheme === 'dark' ? theme.colors.surface : theme.colors.bgSunken,
+        opacity: enabled ? 1 : 0.5,
       }}
     >
-      <Icon name="play" size={16} color={enabled ? 'text' : 'disabledText'} />
+      <Icon name="play" size={15} color={enabled ? 'text' : 'disabledText'} strokeWidth={1} fill={enabled ? theme.colors.text : theme.colors.disabledText} />
     </Pressable>
   );
 }

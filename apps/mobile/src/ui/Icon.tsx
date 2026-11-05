@@ -1,5 +1,6 @@
 // One module per icon (audit PERF-03): the package's index pulls in all of its ~1,900 icons.
 import BookOpen from 'lucide-react-native/icons/book-open';
+import BookText from 'lucide-react-native/icons/book-text';
 import Check from 'lucide-react-native/icons/check';
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
@@ -27,6 +28,7 @@ import Settings from 'lucide-react-native/icons/settings';
 import Snail from 'lucide-react-native/icons/snail';
 import Sparkles from 'lucide-react-native/icons/sparkles';
 import Star from 'lucide-react-native/icons/star';
+import Sun from 'lucide-react-native/icons/sun';
 import Target from 'lucide-react-native/icons/target';
 import Trophy from 'lucide-react-native/icons/trophy';
 import Trash from 'lucide-react-native/icons/trash';
@@ -45,6 +47,7 @@ import type { Theme } from './tokens';
  */
 const ICONS = {
   book: BookOpen,
+  bookText: BookText,
   check: Check,
   chevron: ChevronLeft,
   // "Back" in a right-to-left screen points right.
@@ -76,6 +79,7 @@ const ICONS = {
   sparkles: Sparkles,
   star: Star,
   target: Target,
+  sun: Sun,
   trash: Trash,
   trophy: Trophy,
   speaker: Volume2,
@@ -89,15 +93,18 @@ export function Icon({
   size = 24,
   color = 'text',
   strokeWidth = 2.25,
+  fill,
 }: {
   name: IconName;
   size?: number;
   /** A theme colour token, or any CSS colour. */
   color?: keyof Theme['colors'] | (string & {});
   strokeWidth?: number;
+  /** A solid shape (the mockup's filled play triangle); any CSS colour. */
+  fill?: string;
 }) {
   const { theme } = useTheme();
   const c = (theme.colors as Record<string, string>)[color] ?? color;
   const Cmp = ICONS[name];
-  return <Cmp size={size} color={c} strokeWidth={strokeWidth} />;
+  return <Cmp size={size} color={c} strokeWidth={strokeWidth} {...(fill ? { fill } : null)} />;
 }
