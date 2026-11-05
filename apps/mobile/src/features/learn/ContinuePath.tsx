@@ -12,7 +12,7 @@ import { AccentProvider, AppText, Button, Icon, accentForUnit, useTheme } from '
 import { heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { useUnitHost } from './useUnitHost';
 
-function unitIdOf(action: ContinueAction): string | undefined {
+export function unitIdOf(action: ContinueAction): string | undefined {
   if (action.kind === 'lesson') return action.lessonId.split('.')[0];
   if (action.kind === 'checkpoint' || action.kind === 'review') return action.unitId;
   return undefined;

@@ -4,7 +4,9 @@ import { Pressable, TextInput, View } from 'react-native';
 
 import { heG } from '@app/core';
 import { useAppStore } from '@/data';
-import { ArchFrame, Card, Icon, ListRow, Screen, StatRow, useTheme } from '@/ui';
+import { AccentProvider, AppText, ArchFrame, Card, Icon, ListRow, Screen, StatRow, accentForUnit, useTheme } from '@/ui';
+import { endEdge } from '@/features/lesson/components/layout';
+import { unitIdOf, useContinueAction } from '@/features/learn/ContinuePath';
 
 import { AccountCard } from '@/features/account/AccountCard';
 import { LevelCard } from '@/features/learn/LevelCard';
@@ -48,7 +50,7 @@ function NameField() {
         fontFamily: theme.type.heH1.fontFamily,
         fontSize: theme.type.heH1.fontSize,
         color: theme.colors.text,
-        textAlign: 'auto',
+        textAlign: 'center',
         writingDirection: 'rtl',
         minHeight: 48,
         borderBottomWidth: 1,
@@ -58,29 +60,73 @@ function NameField() {
   );
 }
 
-/** The arch with the learner's initial, the name field and the gear that opens Settings. */
+/**
+ * The top of Me (docs/plans/2026-11-redesign.md, screens 8-9): a large arch in the colour of the unit being learned with
+ * the learner's initial, the name under it, and the gear that opens Settings in the corner.
+ */
 function ProfileHeader({ onSettings }: { onSettings: () => void }) {
   const { theme } = useTheme();
   const name = useAppStore((s) => s.prefs.name);
   const initial = name?.trim().charAt(0);
+  const unitId = unitIdOf(useContinueAction());
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s4 }}>
-      <ArchFrame width={56} initial={initial || undefined} testID="profile-avatar">
-        {initial ? undefined : <Icon name="user" size={28} color="onPrimarySoft" />}
-      </ArchFrame>
-      <View style={{ flex: 1 }}>
-        <NameField />
-      </View>
+    <View style={{ alignItems: 'center', gap: theme.space.s2 }}>
       <Pressable
         testID="profile-settings"
         onPress={onSettings}
         accessibilityRole="button"
         accessibilityLabel="הגדרות"
         hitSlop={8}
-        style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+        style={{ position: 'absolute', top: 0, [endEdge]: 0, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', zIndex: 1 }}
       >
         <Icon name="settings" size={24} color="textSecondary" />
       </Pressable>
+      <AccentProvider accent={accentForUnit(unitId ?? 'u01')}>
+        <Avatar initial={initial} />
+      </AccentProvider>
+      <View style={{ alignSelf: 'stretch', paddingHorizontal: theme.space.s9 }}>
+        <NameField />
+      </View>
+    </View>
+  );
+}
+
+function Avatar({ initial }: { initial: string | undefined }) {
+  const { theme } = useTheme();
+  return (
+    <ArchFrame width={96} testID="profile-avatar" style={{ backgroundColor: theme.colors.primaryFill, justifyContent: 'center' }}>
+      {initial ? (
+        <AppText variant="heDisplay" color="onPrimaryFill" style={{ fontSize: 44, lineHeight: 58 }}>
+          {initial}
+        </AppText>
+      ) : (
+        <Icon name="user" size={40} color="onPrimaryFill" />
+      )}
+    </ArchFrame>
+  );
+}
+
+/** Three numbers that say something (the mockups' Me): words learned, lessons played, days in a row. */
+function Kpis() {
+  const { theme } = useTheme();
+  const words = useAppStore((s) => s.learnedCount);
+  const lessons = useAppStore((s) => Object.keys(s.lessonProgress).length);
+  const streak = useAppStore((s) => s.displayedStreak());
+  const tile = (value: number, label: string, testID: string) => (
+    <View key={testID} testID={testID} accessible accessibilityLabel={`${label}: ${value}`} style={{ flex: 1, borderRadius: 20, backgroundColor: theme.colors.bgSunken, paddingVertical: theme.space.s4, alignItems: 'center' }}>
+      <AppText variant="heNumber" style={{ fontFamily: 'Heebo_800ExtraBold', fontVariant: ['tabular-nums'] }}>
+        {String(value)}
+      </AppText>
+      <AppText variant="heSmall" color="textSecondary">
+        {label}
+      </AppText>
+    </View>
+  );
+  return (
+    <View style={{ flexDirection: 'row', gap: theme.space.s3 }} testID="profile-kpis">
+      {tile(words, 'מילים', 'kpi-words')}
+      {tile(lessons, 'שיעורים', 'kpi-lessons')}
+      {tile(streak, 'ימים ברצף', 'kpi-streak')}
     </View>
   );
 }
@@ -90,7 +136,6 @@ export function ProfileScreen() {
   const router = useRouter();
   const longest = useAppStore((s) => s.streak.longest);
   const totalXp = useAppStore((s) => s.totalXp);
-  const lessons = useAppStore((s) => Object.keys(s.lessonProgress).length);
   const measures = useProfileMeasures();
   const openSettings = () => router.push('/settings');
 
@@ -98,6 +143,9 @@ export function ProfileScreen() {
     <Screen scroll>
       <View style={{ gap: theme.space.s5 }}>
         <ProfileHeader onSettings={openSettings} />
+        <Kpis />
+        {/* Activity: 7 days of XP bars and 30 days of squares, one card (ADR 0016 §4). */}
+        <PracticeCalendar data={measures} />
 
         {/* Language measures first (ADR 0016 §3): the weekly report, then what the learner knows and can do. */}
         <LearningReportCard />
@@ -112,15 +160,12 @@ export function ProfileScreen() {
         <Card variant="outlined" style={{ gap: 0 }} testID="profile-stats">
           <StatRow
             stats={[
-              { value: String(lessons), label: 'שיעורים', icon: 'book' },
               { value: String(totalXp), label: 'סה״כ XP', icon: 'star', color: 'xpText' },
               { value: String(longest), label: 'שיא רצף', icon: 'trophy', color: 'streakText' },
             ]}
           />
         </Card>
 
-        {/* Activity: 7 days of XP bars and 30 days of squares, one card (ADR 0016 §4). */}
-        <PracticeCalendar data={measures} />
         <VoiceCard />
 
         <LevelCard testID="profile-level-map" />

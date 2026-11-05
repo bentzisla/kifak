@@ -1,12 +1,14 @@
 import { Pressable, Text, View } from 'react-native';
 
 import { useAppStore } from '@/data';
-import { AppText, Card, Icon, fonts, useTheme, type } from '@/ui';
+import { AppText, Card, Icon, useTheme, type } from '@/ui';
 
 import type { WordRow } from './learned';
 
 type Props = {
   row: WordRow;
+  /** How well the word is held, 1 to 4 (signal bars, from its FSRS retrievability); none for a word without a card. */
+  strength?: number;
   /** Arabic on the first line (and as the only visible language in self-test mode). */
   arabicFirst: boolean;
   /** Self-test: only the first language shows until the row is tapped. */
@@ -57,10 +59,11 @@ function PlayButton({ row, onPlay, enabled }: { row: WordRow; onPlay: () => void
         borderRadius: 20,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: enabled ? theme.colors.primarySoft : theme.colors.bgSunken,
+        borderWidth: 1.5,
+        borderColor: enabled ? theme.colors.border : theme.colors.bgSunken,
       }}
     >
-      <Icon name="speaker" size={20} color={enabled ? 'onPrimarySoft' : 'disabledText'} />
+      <Icon name="play" size={16} color={enabled ? 'text' : 'disabledText'} />
     </Pressable>
   );
 }
@@ -113,6 +116,18 @@ function PairHalf({ row, arabicFirst, onPlay, audioEnabled, selfTest, revealed, 
   );
 }
 
+/** A word's strength as four small signal bars. */
+export function StrengthBars({ n }: { n: number }) {
+  const { theme } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 2, height: 12 }} accessible accessibilityLabel={`חוזק ${n} מתוך 4`}>
+      {[1, 2, 3, 4].map((i) => (
+        <View key={i} style={{ width: 3, height: 3 + i * 2.25, borderRadius: 1, backgroundColor: i <= n ? theme.colors.text : theme.colors.border }} />
+      ))}
+    </View>
+  );
+}
+
 /** Two items the learner keeps mixing up (ADR 0018 §3), side by side, each with its own play button. */
 export function PairRowCard({ a, b, arabicFirst, onPlay, audioEnabled, ...test }: { a: WordRow; b: WordRow; arabicFirst: boolean; onPlay: (row: WordRow) => void; audioEnabled: boolean } & SelfTest) {
   const { theme } = useTheme();
@@ -126,15 +141,10 @@ export function PairRowCard({ a, b, arabicFirst, onPlay, audioEnabled, ...test }
 }
 
 /** One learned word as a compact two-line row (first language, then the other one and the transliteration), with a play button. */
-export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, onPlay, audioEnabled }: Props) {
+export function WordRowCard({ row, strength, arabicFirst, selfTest, revealed, onToggle, onPlay, audioEnabled }: Props) {
   const { theme } = useTheme();
   const hebrew = (
     <AppText variant="heBodyStrong" style={{ textAlign: 'auto' }}>
-      {row.he}
-    </AppText>
-  );
-  const hebrewSmall = (
-    <AppText variant="heSmall" style={{ textAlign: 'auto', fontFamily: fonts.fontUi[600] }}>
       {row.he}
     </AppText>
   );
@@ -147,9 +157,15 @@ export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, on
 
   // A compact two-line row with a hairline under it (R8): the first language large, the other one and the
   // transliteration on the second line, so six or seven words fit on a screen.
-  const second = (
+  // Arabic first (the mockups' list): "transliteration · Hebrew" under it.
+  const second = arabicFirst ? (
+    <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
+      {row.heTranslit ? <AppText variant="trS" color="textTertiary">{`${row.heTranslit} · `}</AppText> : null}
+      {row.he}
+    </AppText>
+  ) : (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: theme.space.s3 }}>
-      {arabicFirst ? hebrewSmall : <ArabicLine ar={row.ar} small />}
+      <ArabicLine ar={row.ar} small />
       {translit}
     </View>
   );
@@ -169,6 +185,7 @@ export function WordRowCard({ row, arabicFirst, selfTest, revealed, onToggle, on
         {arabicFirst ? arabic : hebrew}
         {shown ? <View testID={selfTest ? `word-gloss-${row.id}` : undefined}>{second}</View> : null}
       </View>
+      {strength !== undefined ? <StrengthBars n={strength} /> : null}
       <PlayButton row={row} onPlay={onPlay} enabled={audioEnabled} />
     </View>
   );
