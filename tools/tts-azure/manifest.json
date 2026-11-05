@@ -441,7 +441,8 @@
     "heTranslit": "סַאעְתֵין",
     "sources": [
       "lexicon:w.sa3teen",
-      "u11.l4#5:tip_card"
+      "u11.l4#5:tip_card",
+      "u11.l9#3:tip_card"
     ]
   },
   {
@@ -774,7 +775,7 @@
     "key": "0657200cf446d896",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "إِبْعَتْلِي إِصُّورَه.",
-    "heTranslit": "אִבְּעַתְלִי אִצּוּרַה.",
+    "heTranslit": "אִבְּעַתְלִי אִצּוּרַה.",
     "sources": [
       "u15.l3#4:tip_card",
       "u15.l3#9:listen_type",
@@ -1923,7 +1924,8 @@
     "heTranslit": "אִבְּעַתִילִי",
     "sources": [
       "lexicon:c.ib3atli",
-      "lexicon:f.ib3atli_X"
+      "lexicon:f.ib3atli_X",
+      "u15.l3#4:tip_card"
     ]
   },
   {
@@ -2203,7 +2205,8 @@
     "ttsText": "إِلْمِفْتَاح إِلِي",
     "heTranslit": "אִלְמִפְתַאח אִלִי",
     "sources": [
-      "u14.l3#10:fill_gap"
+      "u14.l3#10:fill_gap",
+      "u14.l3#4:tip_card"
     ]
   },
   {
@@ -3751,6 +3754,7 @@
     "ttsText": "بِدَّك أَهْوِه؟",
     "heTranslit": "בִּדַּכּ אַהְוֶה?",
     "sources": [
+      "u03.l1#3:tip_card",
       "u03.l2#3:tip_card"
     ]
   },
@@ -3798,7 +3802,8 @@
     "ttsText": "بِيتْنَا",
     "heTranslit": "בֵּיתְנַא",
     "sources": [
-      "lexicon:w.beitna"
+      "lexicon:w.beitna",
+      "u14.l7#1:tip_card"
     ]
   },
   {
@@ -7111,7 +7116,8 @@
     "ttsText": "بِيتْهُن",
     "heTranslit": "בֵּיתְהֹן",
     "sources": [
-      "lexicon:w.beithon"
+      "lexicon:w.beithon",
+      "u14.l7#1:tip_card"
     ]
   },
   {
@@ -8177,6 +8183,7 @@
     "ttsText": "عِيلِتْنَا كِبِيرِه",
     "heTranslit": "עֵילִתְנַא כְּבִּירֶה",
     "sources": [
+      "u14.l7#1:tip_card",
       "u14.l7#9:fill_gap"
     ]
   },
@@ -8496,6 +8503,7 @@
     "ttsText": "إِشُّغُول عَلَيّ.",
     "heTranslit": "אִשֻּׁע'וֹל עַלַיּ.",
     "sources": [
+      "u14.l3#4:tip_card",
       "u14.l3#5:tip_card",
       "u14:grammarTip"
     ]
@@ -8809,7 +8817,8 @@
     "ttsText": "أُسْبُوعِين",
     "heTranslit": "אֻסְבּוּעֵין",
     "sources": [
-      "lexicon:w.usbu3een"
+      "lexicon:w.usbu3een",
+      "u11.l9#3:tip_card"
     ]
   },
   {
@@ -10541,7 +10550,8 @@
     "ttsText": "إِشُّغُول عَلَيْه.",
     "heTranslit": "אִשֻּׁע'וֹל עַלֵיה.",
     "sources": [
-      "u14.l5#13:what_would_you_say"
+      "u14.l5#13:what_would_you_say",
+      "u14.l5#3:tip_card"
     ]
   },
   {
@@ -11350,7 +11360,8 @@
     "heTranslit": "יוֹמֵין",
     "sources": [
       "lexicon:w.yomeen",
-      "u11.l4#5:tip_card"
+      "u11.l4#5:tip_card",
+      "u11.l9#3:tip_card"
     ]
   },
   {
@@ -12776,6 +12787,7 @@
     "heTranslit": "ח'ַאלְתִי",
     "sources": [
       "lexicon:w.khalti",
+      "u07.l4#5:tip_card",
       "u07.l8#12:match_pairs"
     ]
   },
@@ -13475,7 +13487,8 @@
     "ttsText": "مَرْتِي",
     "heTranslit": "מַרְתִי",
     "sources": [
-      "lexicon:w.marti"
+      "lexicon:w.marti",
+      "u07.l4#5:tip_card"
     ]
   },
   {
@@ -14875,6 +14888,7 @@
     "ttsText": "بِدِّك أَهْوِه؟",
     "heTranslit": "בִּדִּכּ אַהְוֶה?",
     "sources": [
+      "u03.l1#3:tip_card",
       "u03.l2#3:tip_card"
     ]
   },
@@ -15334,6 +15348,7 @@
     "heTranslit": "עַמַּתִי",
     "sources": [
       "lexicon:w.3ammti",
+      "u07.l4#5:tip_card",
       "u07.l8#12:match_pairs"
     ]
   },
@@ -15610,7 +15625,8 @@
     "ttsText": "بِيتْكُو",
     "heTranslit": "בֵּיתְכּוֹ",
     "sources": [
-      "lexicon:w.beitku"
+      "lexicon:w.beitku",
+      "u14.l7#1:tip_card"
     ]
   },
   {
@@ -19016,7 +19032,8 @@
     "ttsText": "إِلْمِفْتَاح إِلُو.",
     "heTranslit": "אִלְמִפְתַאח אִלֹו.",
     "sources": [
-      "u14.l5#13:what_would_you_say"
+      "u14.l5#13:what_would_you_say",
+      "u14.l5#3:tip_card"
     ]
   },
   {
@@ -19200,7 +19217,9 @@
     "ttsText": "عِنْدَك وَأْت؟",
     "heTranslit": "עִנְדַכּ וַאְת?",
     "sources": [
-      "u04.l2#15:speak_respond"
+      "u04.l2#15:speak_respond",
+      "u04.l2#3:tip_card",
+      "u04.l4#3:tip_card"
     ]
   },
   {
@@ -20706,6 +20725,7 @@
     "heTranslit": "בַּחְכִּיכִּ בַּעְדֵין.",
     "sources": [
       "lexicon:c.bahkiik_baadeen",
+      "u15.l4#4:tip_card",
       "u15:grammarTip"
     ]
   },
@@ -21134,6 +21154,7 @@
       "u15.l2#4:tile_build",
       "u15.l2#8:what_would_you_say",
       "u15.l3#15:say_he_to_ar",
+      "u15.l4#4:tip_card",
       "u15:grammarTip"
     ]
   },
@@ -24314,7 +24335,8 @@
     "ttsText": "بِدُّو",
     "heTranslit": "בִּדּוֹ",
     "sources": [
-      "lexicon:w.biddo"
+      "lexicon:w.biddo",
+      "u03.l1#3:tip_card"
     ]
   },
   {
@@ -25327,7 +25349,8 @@
     "ttsText": "بِدّهَا",
     "heTranslit": "בִּדְּהַא",
     "sources": [
-      "lexicon:w.biddha"
+      "lexicon:w.biddha",
+      "u03.l1#3:tip_card"
     ]
   },
   {
@@ -25582,7 +25605,8 @@
     "ttsText": "جِيبِي",
     "heTranslit": "ג'ִיבִּי",
     "sources": [
-      "lexicon:c.jeeb"
+      "lexicon:c.jeeb",
+      "u10.l9#8:tip_card"
     ]
   },
   {
@@ -25885,7 +25909,8 @@
     "ttsText": "إِحْمِل إِلْكِيس",
     "heTranslit": "אִחְמִל אִלְכִּיס",
     "sources": [
-      "u10.l9#10:speak"
+      "u10.l9#10:speak",
+      "u10.l9#8:tip_card"
     ]
   },
   {
@@ -27983,7 +28008,8 @@
     "ttsText": "إِلُو",
     "heTranslit": "אִלֹו / אִלְהַא",
     "sources": [
-      "lexicon:c.ilo"
+      "lexicon:c.ilo",
+      "u14.l5#3:tip_card"
     ]
   },
   {
@@ -30480,6 +30506,7 @@
     "heTranslit": "הַאי אֻח'ְתוֹ",
     "sources": [
       "u07.l4#12:listen_select",
+      "u07.l4#4:tip_card",
       "u07.l4#9:tile_build"
     ]
   },
@@ -32441,7 +32468,8 @@
     "ttsText": "عَلَيْه",
     "heTranslit": "עַלֵיה / עַלֵיהַא",
     "sources": [
-      "lexicon:c.3aleeh"
+      "lexicon:c.3aleeh",
+      "u14.l5#3:tip_card"
     ]
   },
   {
@@ -32943,6 +32971,7 @@
       "u04.l2#10:tile_build",
       "u04.l2#3:tip_card",
       "u04.l3#11:say_he_to_ar",
+      "u04.l4#3:tip_card",
       "u04:grammarTip",
       "u11.l5#13:say_he_to_ar"
     ]
@@ -33289,7 +33318,9 @@
     "ttsText": "عِنْدِك وَأْت؟",
     "heTranslit": "עִנְדִכּ וַאְת?",
     "sources": [
-      "u04.l2#15:speak_respond"
+      "u04.l2#15:speak_respond",
+      "u04.l2#3:tip_card",
+      "u04.l4#3:tip_card"
     ]
   },
   {

@@ -26,8 +26,22 @@ exercises:
   examples:
   - ar: بدّي قهوة
     heTranslit: בִּדִּי אַהְוֶה
+    meaningHe: "אני רוצה קפה"
   - ar: بدّي مي
     heTranslit: בִּדִּי מַיּ
+    meaningHe: "אני רוצה מים"
+  - ar: بدّك قهوة؟
+    heTranslit: "בִּדַּכּ אַהְוֶה?"
+    meaningHe: "אתה רוצה קפה?"
+  - ar: بدِّك قهوة؟
+    heTranslit: "בִּדִּכּ אַהְוֶה?"
+    meaningHe: "את רוצה קפה?"
+  - ar: بدّو
+    heTranslit: בִּדּוֹ
+    meaningHe: "הוא רוצה"
+  - ar: بدّها
+    heTranslit: בִּדְּהַא
+    meaningHe: "היא רוצה"
 - kind: listen_select
   prompt: w.ahwe
   options:

@@ -33,10 +33,13 @@ exercises:
   examples:
   - ar: هو طويل
     heTranslit: הֻוֶּה טַוִיל
+    meaningHe: "הוא גבוה"
   - ar: هي طويلة
     heTranslit: הִיֶּה טַוִילֶה
+    meaningHe: "היא גבוהה"
   - ar: شعرو قصير
     heTranslit: שַעְרוֹ אַצִיר
+    meaningHe: "השיער שלו קצר"
 - kind: listen_select
   prompt:
     ar: هي طويلة.

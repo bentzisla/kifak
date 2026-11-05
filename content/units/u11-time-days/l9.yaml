@@ -36,6 +36,16 @@ exercises:
   bodyHe: |-
     כמו {ar:يومين} ו-{ar:ساعتين}: {ar:أسبوع} ← {ar:أسبوعين}, {ar:شهر} ← {ar:شهرين}, ושנה ← {ar:سنتين} (ה-{ar:ة} נהיית ת).
     משלוש עד עשר באים רבים: {ar:أسابيع} (שבועות), {ar:أشهر} (חודשים).
+  examples:
+  - ar: يومين
+    heTranslit: יוֹמֵין
+    meaningHe: "יומיים"
+  - ar: ساعتين
+    heTranslit: סַאעְתֵין
+    meaningHe: "שעתיים"
+  - ar: أسبوعين
+    heTranslit: אֻסְבּוּעֵין
+    meaningHe: "שבועיים"
 - kind: tile_build
   promptHe: לפני שבועיים
   answer:

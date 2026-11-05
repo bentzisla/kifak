@@ -1,18 +1,20 @@
-import type { ArText, Gender } from '@app/content-schema';
+import type { Gender, TipExample } from '@app/content-schema';
+import { heG } from '@app/core';
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useArabicAudio } from '@/features/audio';
-import { Card, space, useTheme } from '@/ui';
+import { AppText, Card, space, useTheme } from '@/ui';
 
 import { ArabicBlock } from './ArabicBlock';
 import { AudioButton } from './AudioButton';
 
 /**
  * The examples of a tip card: one card with a hairline between the rows instead of a bordered box per example (R7). Each
- * row has its audio at the start and the Arabic (with the transliteration the example carries) centred.
+ * row has its audio at the start and the Arabic (with the transliteration the example carries) centred, and under it the
+ * Hebrew meaning when the example has one (`meaningHe`, Ben 2026-11-05: every form with its meaning).
  */
-export function ExampleRows({ examples, gender }: { examples: ArText[]; gender: Gender }) {
+export function ExampleRows({ examples, gender }: { examples: TipExample[]; gender: Gender }) {
   const { theme } = useTheme();
   const { play, enabled } = useArabicAudio();
   if (examples.length === 0) return null;
@@ -25,6 +27,11 @@ export function ExampleRows({ examples, gender }: { examples: ArText[]; gender: 
             <AudioButton size="sm" muted={!enabled} onPress={() => play(ex)} testID="example-audio" />
             <View style={{ flex: 1, minWidth: 0, alignItems: 'center' }}>
               <ArabicBlock text={ex} gender={gender} showTranslit size="M" glossable />
+              {ex.meaningHe ? (
+                <AppText variant="heBody" color="textSecondary" style={{ textAlign: 'center' }} testID="example-meaning">
+                  {heG(ex.meaningHe, gender)}
+                </AppText>
+              ) : null}
             </View>
           </View>
         </Fragment>

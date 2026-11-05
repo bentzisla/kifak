@@ -34,10 +34,13 @@ exercises:
   examples:
   - ar: ابني
     heTranslit: אִבְּנִי
+    meaningHe: "הבן שלי"
   - ar: بنتي
     heTranslit: בִּנְתִי
+    meaningHe: "הבת שלי"
   - ar: ستّي
     heTranslit: סִתִּי
+    meaningHe: "סבתא שלי"
 - kind: tile_build
   promptHe: יש לי ילדים
   answer:

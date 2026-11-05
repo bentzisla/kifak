@@ -35,8 +35,17 @@ exercises:
   examples:
   - ar: عندي وقت
     heTranslit: עִנְדִי וַאְת
+    meaningHe: "יש לי זמן"
+  - ar: عندَك وقت؟
+    heTranslit: "עִנְדַכּ וַאְת?"
+    meaningHe: "יש לך זמן? (לגבר)"
+  - ar: عندِك وقت؟
+    heTranslit: "עִנְדִכּ וַאְת?"
+    meaningHe: "יש לך זמן? (לאישה)"
+    speaker: f
   - ar: ما عندي فكّة
     heTranslit: מַא עִנְדִי פַכֶּה
+    meaningHe: "אין לי עודף"
 - kind: intro_card
   item: c.ah_endi
 - kind: intro_card

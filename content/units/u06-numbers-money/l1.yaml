@@ -26,8 +26,10 @@ exercises:
   examples:
   - ar: ثلاثة
     heTranslit: תַלַאתֶה
+    meaningHe: "שלוש"
   - ar: اثنين
     heTranslit: אִתְנֵין
+    meaningHe: "שתיים"
 - kind: listen_select
   prompt: w.talaate
   options:

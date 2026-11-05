@@ -33,9 +33,15 @@ exercises:
     {ar:ابعتيلي} (שלחי לי) לאישה.
   examples:
   - ar: ابعتلي الصورة.
-    heTranslit: אִבְּעַתְלִי אִצּוּרַה.
+    heTranslit: אִבְּעַתְלִי אִצּוּרַה.
+    meaningHe: "שלח לי את התמונה."
+  - ar: ابعتيلي
+    heTranslit: אִבְּעַתִילִי
+    meaningHe: "שלחי לי"
+    speaker: f
   - ar: رنّ عليّ.
     heTranslit: רִנּ עַלַיּ.
+    meaningHe: "תתקשר אליי."
 - kind: listen_select
   prompt: w.watsab
   options:
