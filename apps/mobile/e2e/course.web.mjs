@@ -93,6 +93,10 @@ let itemHintChecked = false;
 async function openRow(id) {
   const close = p.locator('[data-testid="whats-new-close"]:visible').first();
   if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+  // The rows live on the path tab since the 2026-11 redesign.
+  if (!(await p.locator(`[data-testid="lesson-row-${id}"]:visible`).count()) && (await p.locator('[data-testid="tab-path"]:visible').count())) {
+    await p.locator('[data-testid="tab-path"]:visible').first().click(); await pause(600);
+  }
   await p.locator(`[data-testid="lesson-row-${id}"]:visible`).first().click({ timeout: 8000 }); await pause(1000);
 }
 // Audio: every speaker button on screen must be served by a bundled clip (window.__audioTrace, see useArabicAudio).
@@ -253,10 +257,10 @@ for (const lesson of onlyLessons.length ? [] : soundUnits.flatMap((u) => u.lesso
   await p.waitForTimeout(1200); await click('complete-continue'); await pause(800);
 }
 await shot('learn-end');
-// END_SHOTS=1: Practice and Words after the run, with the data it learned (UI review).
+// END_SHOTS=1: Today (with the review) and Words after the run, with the data it learned (UI review).
 if (process.env.END_SHOTS) {
-  await click('tab-practice'); await pause(1000); await shot('end-practice');
-  await click('open-words'); await pause(1200); await shot('end-words');
+  await click('tab-learn'); await pause(1000); await shot('end-today');
+  await click('tab-words'); await pause(1200); await shot('end-words');
   await click('words-selftest'); await pause(600); await shot('end-words-selftest');
   await click('words-direction'); await pause(600); await shot('end-words-arabic-first');
   await click('words-view-hard'); await pause(800); await shot('end-words-hard');

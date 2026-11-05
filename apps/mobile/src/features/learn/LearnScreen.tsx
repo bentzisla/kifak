@@ -1,18 +1,22 @@
 import { doneReviewSteps, isReadingUnitId, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
+import { Image } from 'expo-image';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
-import { AccentProvider, AppText, Card, Icon, ProgressBar, Screen, accentForUnit, elevation, surfaceShadow, useTheme } from '@/ui';
+import { AccentProvider, AppText, Card, Icon, ProgressBar, Screen, accentForUnit, elevation, surfaceShadow, useNow, useTheme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
 import { SyncHint } from '@/features/account/SyncHint';
 import { NudgeCard } from '@/features/friends/NudgeCard';
+import { MoreToPractice, ReviewCard } from '@/features/practice/PracticeParts';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { UpdatePrompt } from '@/features/update/UpdatePrompt';
+import { characterImages, hasCharacterArt } from '@/features/characters/art';
 import { canDoShort } from './canDo';
+import { unitHost } from './unitHost';
 import { CatchUpCard } from './CatchUpCard';
 import { ContinuePath, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
 import { WhatsNew } from './WhatsNew';
@@ -115,14 +119,23 @@ function Node({ state }: { state: UnitState }) {
   );
 }
 
-/** The top of Learn: the tab's title (as on Practice and Friends) and the streak as a small chip, the same number as Profile's "ימים ברצף". */
-function LearnHeader() {
+/** "בוקר טוב" / "צהריים טובים" / "ערב טוב" / "לילה טוב" by the hour, with the learner's name when there is one. */
+export function greetingHe(hour: number, name?: string | null): string {
+  const part = hour >= 5 && hour < 12 ? 'בוקר טוב' : hour >= 12 && hour < 17 ? 'צהריים טובים' : hour >= 17 && hour < 22 ? 'ערב טוב' : 'לילה טוב';
+  const n = name?.trim();
+  return n ? `${part}, ${n}` : part;
+}
+
+/** The top of Today: a greeting and the streak as a small chip, the same number as Profile's "ימים ברצף". */
+function TodayHeader() {
   const { theme } = useTheme();
   const streak = useAppStore((s) => s.displayedStreak());
+  const name = useAppStore((s) => s.prefs.name);
+  const now = useNow(60_000);
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s4 }}>
-      <AppText variant="heH1" accessibilityRole="header" style={{ flex: 1 }}>
-        למידה
+      <AppText variant="heH1" accessibilityRole="header" testID="today-greeting" style={{ flex: 1 }}>
+        {greetingHe(new Date(now).getHours(), name)}
       </AppText>
       <SyncHint />
       <View
@@ -370,6 +383,50 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
   );
 }
 
+/**
+ * A unit's cover on the path (docs/plans/2026-11-redesign.md §4, stage 2): the unit's colour, its number and name on the
+ * start side, and its host character on the other side. Text and figure sit in separate zones, so a title can never fall
+ * on the art (Ben, 2026-11-05). A locked unit's cover is the soft tint of its colour.
+ */
+function UnitCover({ unitId, label, title, locked }: { unitId: string; label: string; title: string; locked: boolean }) {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const host = useMemo(() => {
+    const unit = getUnit(unitId);
+    return unit ? unitHost(unit.lessons.map(getLesson), unit.checkpoint?.turns, hasCharacterArt) : undefined;
+  }, [unitId]);
+  const art = host ? characterImages(host, 'idle') : undefined;
+  return (
+    <View
+      testID={`unit-cover-${unitId}`}
+      style={{
+        height: 104,
+        borderRadius: theme.radius.lg,
+        backgroundColor: locked ? c.primarySoft : c.primaryFill,
+        overflow: 'hidden',
+        flexDirection: 'row',
+      }}
+    >
+      <View style={{ flex: 1, justifyContent: 'flex-end', paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s4, gap: 2 }}>
+        <AppText variant="heCaption" color={locked ? 'onPrimarySoft' : 'onPrimaryFillMuted'}>{label}</AppText>
+        <AppText variant="heH2" color={locked ? 'onPrimarySoft' : 'onPrimaryFill'} numberOfLines={2}>
+          {title}
+        </AppText>
+      </View>
+      {art ? (
+        <View style={{ width: 112 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Image
+            source={art.full}
+            contentFit="contain"
+            contentPosition="bottom"
+            style={{ position: 'absolute', bottom: -24, start: 0, end: -6, height: 126, opacity: locked ? 0.55 : 1 }}
+          />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
 function UnitCard({
   unitId,
   label,
@@ -465,10 +522,15 @@ function UnitCard({
           accessibilityState={{ expanded: soon ? undefined : expanded, disabled: soon }}
           style={{ padding: theme.space.s5, gap: theme.space.s2 }}
         >
+          {soon ? null : <UnitCover unitId={unitId} label={label} title={title} locked={state === 'locked'} />}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <View style={{ flex: 1, gap: 2 }}>
-              <AppText variant="heCaption" color="textSecondary">{label}</AppText>
-              <AppText variant="heH2" color={soon ? 'textSecondary' : 'text'}>{title}</AppText>
+              {soon ? (
+                <>
+                  <AppText variant="heCaption" color="textSecondary">{label}</AppText>
+                  <AppText variant="heH2" color="textSecondary">{title}</AppText>
+                </>
+              ) : null}
               {showDownloadBadge && contentStatus && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
                   {contentStatus.state === 'downloading' && (
@@ -588,11 +650,26 @@ function UnitCard({
   );
 }
 
-export default function LearnScreen() {
+/** Today (`/learn`, the first tab): greeting, Continue, the review card and the reading and sound lessons. */
+export default function TodayScreen() {
+  return <LearnScreen variant="today" />;
+}
+
+/** The path (`/path`): every section and unit, the floating "next lesson" buttons. */
+export function PathScreen() {
+  return <LearnScreen variant="path" />;
+}
+
+/**
+ * Today and the path share one component (docs/plans/2026-11-redesign.md §4, stage 2): both open steps through the same
+ * gates (`onContinue`, `openStep`), and each shows its part.
+ */
+function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
+  const router = useRouter();
+
   const { theme } = useTheme();
   const open = useOpenLesson();
   const openCheckpoint = useOpenCheckpoint();
-  const router = useRouter();
   const steps = useAppStore((s) => s.steps);
   const nextIndex = useAppStore((s) => s.path.nextIndex);
   const newBefore = useAppStore((s) => s.path.newBefore);
@@ -798,20 +875,30 @@ export default function LearnScreen() {
       }}
     >
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
-        <LearnHeader />
-        <AccountNotice />
-        <NudgeCard onGo={onContinue} />
-        <CatchUpCard onOpen={openStep} />
-        <ContinuePath onContinue={onContinue} />
+        {variant === 'today' ? (
+          <>
+            <TodayHeader />
+            <AccountNotice />
+            <NudgeCard onGo={onContinue} />
+            <CatchUpCard onOpen={openStep} />
+            <ContinuePath onContinue={onContinue} />
 
-        {continueKind === 'finished' && (
-          <Card variant="soft" testID="notice-finished">
-            <AppText variant="heH3">כל הכבוד!</AppText>
-            <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד יחידות בדרך.</AppText>
-          </Card>
+            {continueKind === 'finished' && (
+              <Card variant="soft" testID="notice-finished">
+                <AppText variant="heH3">כל הכבוד!</AppText>
+                <AppText variant="heBody">סיימת את כל השיעורים שקיימים כרגע. עוד יחידות בדרך.</AppText>
+              </Card>
+            )}
+            <ReviewCard />
+            <MoreToPractice />
+          </>
+        ) : (
+          <AppText variant="heH1" accessibilityRole="header">
+            מסלול
+          </AppText>
         )}
 
-        {sections.map((section) => {
+        {variant === 'path' && sections.map((section) => {
           const states = section.units.map((u) => statusOf(u.items));
           const doneUnits = states.filter((s) => s === 'done').length;
           const fraction = section.units.length
@@ -865,10 +952,14 @@ export default function LearnScreen() {
           );
         })}
       </View>
-      <WhatsNew />
-      <UpdatePrompt />
+      {variant === 'today' ? (
+        <>
+          <WhatsNew />
+          <UpdatePrompt />
+        </>
+      ) : null}
     </Screen>
-    {!lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
+    {variant === 'path' && !lockedNote && (away.next || (catchUp.length > 0 && away.catchUp)) ? (
       <View
         testID="jump-buttons"
         pointerEvents="box-none"
@@ -882,7 +973,7 @@ export default function LearnScreen() {
         ) : null}
       </View>
     ) : null}
-    {lockedNote ? (
+    {variant === 'path' && lockedNote ? (
       <View
         testID="locked-note"
         pointerEvents="none"

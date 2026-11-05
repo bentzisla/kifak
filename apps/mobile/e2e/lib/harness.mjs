@@ -288,10 +288,12 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     if (strengthened === undefined) fail(`${lessonId}: Lesson Complete has no "מילים שהתחזקו" stat`);
     if (proceed) { await click('complete-continue'); await pause(800); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {}); }
   }
-  /** Opens a path row of the (expanded) current unit on Learn: `lesson-row-<id>`, a lesson id or `checkpoint-<unit>`. */
+  /** Opens a path row of the (expanded) current unit on the path tab: `lesson-row-<id>`, a lesson id or `checkpoint-<unit>`. */
   async function openRow(id) {
     const close = p.locator(sel('whats-new-close')).first();
     if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+    // The rows live on the path tab since the 2026-11 redesign (Today holds Continue and the review).
+    if (!(await visible('lesson-row-' + id)) && (await visible('tab-path'))) { await click('tab-path'); await pause(600); }
     await p.locator(sel('lesson-row-' + id)).first().click({ timeout: 8000 }); await pause(1000);
   }
 

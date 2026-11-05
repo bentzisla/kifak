@@ -180,6 +180,7 @@ console.log(`test-out passed: ${passed.replace(/\n/g, ' ')}`);
 await click('complete-continue'); await pause(1200); await p.locator('[data-testid="account-skip"]:visible').first().click({ timeout: 1500 }).catch(() => {});
 const close = p.locator(sel('whats-new-close')).first();
 if (await close.count()) await close.click({ timeout: 2000 }).catch(() => {});
+await click('tab-path'); await pause(800); // the rows are on the path tab since the 2026-11 redesign
 const header = p.locator(sel('unit-header-' + offerUnit.id)).first();
 if (!(await visible('lesson-row-' + skipped[0].id))) { await header.click({ timeout: 8000 }); await pause(600); } // a finished unit is folded
 const steps = offerUnit.lessonsData.length + (offerUnit.checkpoint ? 1 : 0);
@@ -193,6 +194,7 @@ console.log(`Learn: ${skipped[0].id} -> ${rowText.replace(/\n/g, ' | ')}`);
 await shot('learn-after');
 
 const nextUnit = course.units[course.units.indexOf(offerUnit) + 1];
+await click('tab-learn'); await pause(600); // Continue is on Today
 await click('continue-path'); await pause(1500);
 const url = p.url();
 if (!url.includes(`/lesson/${nextUnit.lessonsData[0].id}`)) fail(`Continue opened ${url}, expected the first lesson of ${nextUnit.id} (${nextUnit.lessonsData[0].id})`);

@@ -1,6 +1,5 @@
 import { lessonOrder } from '@app/content-schema';
 import { completedPathLessonIds, hardItems } from '@app/core';
-import { useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
@@ -14,7 +13,7 @@ import { groupWords, unitNumber, type GroupMode } from './group';
 import { filterHardEntries, hardEntries, type HardEntry } from './hard';
 import { buildWordRows, type WordRow } from './learned';
 import { PairRowCard, WordRowCard } from './WordRowCard';
-import { BackLink, CountChip, SearchField } from './WordsHeader';
+import { CountChip, SearchField } from './WordsHeader';
 
 type ListItem = { kind: 'header'; key: string; title: string } | { kind: 'row'; key: string; row: WordRow } | { kind: 'hard'; key: string; entry: HardEntry };
 
@@ -35,7 +34,6 @@ function unitHeading(unitId: string | undefined): string {
  * (docs/screens/words.md). The top (back, title, count, search) stays put while the list scrolls.
  */
 export function WordsScreen() {
-  const router = useRouter();
   const { theme } = useTheme();
   const gender = useAppStore((s) => s.prefs.addressGender);
   const steps = useAppStore((s) => s.steps);
@@ -192,9 +190,8 @@ export function WordsScreen() {
   return (
     <Screen>
       <View style={{ gap: theme.space.s3, paddingTop: theme.space.s4, paddingBottom: theme.space.s3 }}>
-        <BackLink onPress={() => router.back()} />
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: theme.space.s3 }}>
-          <AppText variant="heH1" accessibilityRole="header">המילים שלמדת</AppText>
+          <AppText variant="heH1" accessibilityRole="header">מילים</AppText>
           {empty ? null : <CountChip count={rows.length} />}
         </View>
         {empty ? null : <SearchField value={query} onChange={setQuery} />}

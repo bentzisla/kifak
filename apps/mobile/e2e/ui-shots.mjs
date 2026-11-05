@@ -130,13 +130,13 @@ for (const unit of course.units.slice(0, 1)) {
 }
 await shot('learn-end');
 const full = (n) => p.screenshot({ path: `${shotsDir}/${n}.png`, fullPage: true });
-await click('tab-practice'); await pause(800); await full('practice');
+await click('tab-learn'); await pause(800); await full('today');
 await click('start-review'); await pause(1200); await shot('review-first');
 await p.goBack(); await pause(800);
 await click('tab-profile'); await pause(800); await full('profile');
 await click('profile-settings'); await pause(1000); await full('settings');
 await click('app-settings-back'); await pause(800);
-await click('tab-learn'); await pause(800); await full('learn-full');
+await click('tab-path'); await pause(800); await full('path-full');
 await b.close(); server.close();
 if (badVerdicts) { console.log(`${badVerdicts} exercise(s) did not grade correct`); process.exit(1); }
 if (errs.length) { console.log('console errors:', errs.slice(0, 8)); process.exit(1); }

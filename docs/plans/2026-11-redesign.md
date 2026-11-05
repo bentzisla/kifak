@@ -41,8 +41,8 @@ run (`E2E_CHANGED=1`, or the touched units) runs at the end of each stage that c
 
 | # | Stage | Status |
 |---|---|---|
-| 1 | Tokens (paper and ink, unit accents), Heebo, tab bar in ink, accent on the lesson player, the Continue card and the unit cards | in progress |
-| 2 | היום and מסלול: the Today screen (Continue card, review, deep lesson card, goal), the path with unit covers, the five tabs | |
+| 1 | Tokens (paper and ink, unit accents), Heebo, tab bar in ink, accent on the lesson player, the Continue card and the unit cards | done (PR #260) |
+| 2 | היום and מסלול: the Today screen (Continue card, review, deep lesson card, goal), the path with unit covers, the five tabs | in progress |
 | 3 | Lesson player: segmented progress, thumb zone, tiles that fly and can be dragged, Check that becomes the feedback sheet, wrong-answer diff, the highlighter | |
 | 4 | Word-by-word audio (word timings for the ElevenLabs clips; the only stage that touches the audio tools) | |
 | 5 | Lesson end (story cards, tappable accuracy breakdown), words, me and settings | |

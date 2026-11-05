@@ -47,14 +47,17 @@ export default function TabsLayout() {
         tabBarLabel: tabLabel,
       }}
     >
-      <Tabs.Screen name="learn" options={{ title: 'למידה', tabBarIcon: icon('route'), tabBarButtonTestID: 'tab-learn' }} />
-      <Tabs.Screen name="practice" options={{ title: 'תרגול', tabBarIcon: icon('repeat'), tabBarButtonTestID: 'tab-practice' }} />
+      {/* Five tabs since the 2026-11 redesign (docs/plans/2026-11-redesign.md §1): Today holds Continue and the review, the
+          path is its own tab, the words became a tab. The route names (and testIDs) of Learn and Profile stay. */}
+      <Tabs.Screen name="learn" options={{ title: 'היום', tabBarIcon: icon('target'), tabBarButtonTestID: 'tab-learn' }} />
+      <Tabs.Screen name="path" options={{ title: 'מסלול', tabBarIcon: icon('route'), tabBarButtonTestID: 'tab-path' }} />
+      <Tabs.Screen name="words" options={{ title: 'מילים', tabBarIcon: icon('book'), tabBarButtonTestID: 'tab-words' }} />
       {/* Friends need an account: a build with no backend configured has no Friends tab (docs/screens/friends.md). A guest in a build WITH accounts keeps the tab, which shows the sign-in prompt. */}
       <Tabs.Screen
         name="friends"
         options={{ title: 'חברים', tabBarIcon: friendsIcon, tabBarButtonTestID: 'tab-friends', ...(accountAvailable ? {} : { href: null }) }}
       />
-      <Tabs.Screen name="profile" options={{ title: 'פרופיל', tabBarIcon: icon('user'), tabBarButtonTestID: 'tab-profile' }} />
+      <Tabs.Screen name="profile" options={{ title: 'אני', tabBarIcon: icon('user'), tabBarButtonTestID: 'tab-profile' }} />
     </Tabs>
   );
 }

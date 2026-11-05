@@ -138,7 +138,8 @@ async function main() {
   // ---- UI readers --------------------------------------------------------------------------------------------------------
   const { sel } = A.h;
   const closeWhatsNew = async (d) => { const c = d.page.locator(sel('whats-new-close')).first(); if (await c.count()) await c.click({ timeout: 2000 }).catch(() => {}); };
-  const toLearn = async (d) => { await closeWhatsNew(d); await d.h.click('tab-learn'); await d.h.pause(600); await closeWhatsNew(d); };
+  // The path rows (rowText, openRow) are on the path tab since the 2026-11 redesign.
+  const toLearn = async (d) => { await closeWhatsNew(d); await d.h.click('tab-learn'); await d.h.pause(600); await closeWhatsNew(d); await d.h.click('tab-path'); await d.h.pause(600); };
   const toProfile = async (d) => { await closeWhatsNew(d); await d.h.click('tab-profile'); await d.h.pause(800); };
   async function toAccount(d) {
     if (await d.h.visible('account-sync')) return;
@@ -165,14 +166,14 @@ async function main() {
     const read = await d.page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[aria-label]')]
       .filter((el) => el.offsetParent !== null).map((el) => /^(\d+) (ימים ברצף|סה״כ XP|שיעורים)$/.exec(el.getAttribute('aria-label')))
       .filter(Boolean).map((m) => [m[2], Number(m[1])])));
-    // The words the learner has learned (Practice > "המילים שלמדת"): the count chip, since the list is virtualized.
-    await d.h.click('tab-practice'); await d.h.pause(600);
-    await d.h.click('open-words'); await d.h.pause(900);
+    // The words the learner has learned (the Words tab): the count chip, since the list is virtualized.
+    await d.h.click('tab-words'); await d.h.pause(900);
     const words = Number(((await d.page.locator(sel('words-count')).first().getAttribute('aria-label')) ?? '').replace(/[^0-9]/g, '')) || 0;
-    await d.h.click('words-back'); await d.h.pause(500);
     return { streak: read['ימים ברצף'], xp: read['סה״כ XP'], lessons: read['שיעורים'], words };
   }
-  const rowText = async (d, id) => { const row = d.page.locator(`[data-testid="lesson-row-${id}"]:visible`).first(); return (await row.count()) ? (await row.innerText()).replace(/\s+/g, ' ') : '(no row)'; };
+  const rowText = async (d, id) => {
+    if (!(await d.h.visible('lesson-row-' + id)) && (await d.h.visible('tab-path'))) await d.h.click('tab-path');
+    const row = d.page.locator(`[data-testid="lesson-row-${id}"]:visible`).first(); return (await row.count()) ? (await row.innerText()).replace(/\s+/g, ' ') : '(no row)'; };
   const isDone = async (d, id) => /הושלם/.test(await rowText(d, id));
   const isNext = async (d, id) => /השיעור הבא/.test(await rowText(d, id));
   /** Re-syncs (Sync now) up to `tries` times until `pred()` holds: a 429 pacing or a race with the other device is not a failure. */
@@ -221,6 +222,7 @@ async function main() {
   }
   await eventually(B, 'u01.l1 is not shown as done after the first sync', () => isDone(B, lessons[0].id));
   check(await isNext(B, lessons[1].id), `device B: u01.l2 should be the next lesson; its row says: ${await rowText(B, lessons[1].id)}`);
+  await B.h.click('tab-learn'); await B.h.pause(600); // Continue is on Today
   await B.h.click('continue-path'); await B.h.pause(1500);
   check(B.page.url().includes(lessons[1].id), `device B: Continue should open ${lessons[1].id}, but the page is ${B.page.url()}`);
   await B.page.goBack(); await B.h.pause(1000);

@@ -1,5 +1,7 @@
 # Screen Spec · המילים שלמדת (Words)
 
+> **עדכון 2026-11-05 ([תוכנית העיצוב 2026-11](../plans/2026-11-redesign.md), שלב 2):** המילים הן טאב (`src/app/(tabs)/words.tsx`, `tab-words`), בכותרת "מילים" ובלי קישור חזרה. הנתיב `/words` לא השתנה.
+
 > **נבדק מול הקוד ב-2026-10-15** (`apps/mobile/src/features/words/*`, `src/app/words.tsx`).
 
 **Tier:** T2 · **מקורות:** [practice.md](practice.md), [03-design-system](../03-design-system.md), [ADR 0005](../adr/0005-learner-feedback-explanations-levels.md)
