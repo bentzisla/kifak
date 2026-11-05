@@ -1,0 +1,140 @@
+# Reading track (ADR 0025), unit 1: ا ب ت (l1), ي ن و (l2), words (l3), reading from life (l4).
+# The words are reading material, not lexicon items (like u00). Words also in the lexicon keep its heTranslit, so they
+# reuse its clip. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r01.l2
+type: intro
+titleHe: י, נ ו-ו
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ي} היא י'
+  bodyHe: 'שתי נקודות למטה. כמו בעברית, היא גם עיצור, כמו ב-{ar:يا} יַא, וגם תנועה ארוכה: ִי ב-{ar:بي} בִּי, ו-ֵי ב-{ar:بيت} בֵּית. בסוף מילה יש לה זנב שמתעקל למטה.'
+  examples:
+  - ar: يا
+    heTranslit: יַא
+  - ar: بي
+    heTranslit: בִּי
+  - ar: بيت
+    heTranslit: בֵּית
+- kind: read_select
+  prompt:
+    ar: بي
+    heTranslit: בִּי
+  options:
+  - בִּי
+  - בַּא
+  - בּוּ
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بي
+    heTranslit: בִּי
+  answers:
+  - בי
+- kind: type_translit
+  prompt:
+    ar: بيت
+    heTranslit: בֵּית
+  answers:
+  - בית
+- kind: tip_card
+  titleHe: '{ar:ن} היא נ'
+  bodyHe: נקודה אחת למעלה. בתחילת מילה ובאמצע היא נראית כמו {ar:ب} ו-{ar:ت}, ורק הנקודות מבדילות ביניהן. בסוף מילה היא קערה עמוקה עם נקודה, כמו ב-{ar:بين} בֵּין.
+  examples:
+  - ar: ني
+    heTranslit: נִי
+  - ar: بين
+    heTranslit: בֵּין
+- kind: read_select
+  prompt:
+    ar: ني
+    heTranslit: נִי
+  options:
+  - נִי
+  - בִּי
+  - תִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بين
+    heTranslit: בֵּין
+  answers:
+  - בין
+  - ביין
+- kind: tile_build_he
+  prompt:
+    ar: ني
+    heTranslit: נִי
+  answerHe: נ ִי
+  distractorsHe:
+  - ב
+  - ת
+- kind: tip_card
+  titleHe: '{ar:و} היא ו, אבל לא v'
+  bodyHe: 'אף פעם לא v: היא w, כמו ב-{ar:وين} וֵין (איפה), או תנועה ארוכה וּ, כמו ב-{ar:بو} בּוּ. כמו {ar:ا}, היא לא מתחברת לאות שאחריה.'
+  examples:
+  - ar: بو
+    heTranslit: בּוּ
+  - ar: وين
+    heTranslit: וֵין
+- kind: listen_select
+  prompt:
+    ar: بو
+    heTranslit: בּוּ
+  options:
+  - בּוּ
+  - בִּי
+  - בַּא
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: تا
+    heTranslit: תַא
+  options:
+  - תַא
+  - נַא
+  - בַּא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بو
+    heTranslit: בּוּ
+  answers:
+  - בו
+- kind: type_translit
+  prompt:
+    ar: وين
+    heTranslit: וֵין
+  answers:
+  - וין
+  - ויין
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بي
+      heTranslit: בִּי
+    he: בִּי
+  - ar:
+      ar: بو
+      heTranslit: בּוּ
+    he: בּוּ
+  - ar:
+      ar: با
+      heTranslit: בַּא
+    he: בַּא
+  - ar:
+      ar: ني
+      heTranslit: נִי
+    he: נִי
+- kind: type_translit
+  prompt:
+    ar: تا
+    heTranslit: תַא
+  answers:
+  - תא
+- kind: speak
+  target:
+    ar: بيت
+    heTranslit: בֵּית
+  promptHe: 'קראו בקול: בית'

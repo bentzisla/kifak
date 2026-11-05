@@ -1,0 +1,123 @@
+# Reading track (ADR 0025), unit 1: ا ب ت (l1), ي ن و (l2), words (l3), reading from life (l4).
+# The words are reading material, not lexicon items (like u00). Words also in the lexicon keep its heTranslit, so they
+# reuse its clip. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r01.l4
+type: real_life
+titleHe: קריאה מהחיים
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: קריאה מהחיים
+  bodyHe: 'עכשיו קוראים כמו ברחוב ובטלפון: שלט על דלת, הודעה מחבר. בחיים רוב הטקסטים כתובים בלי ניקוד, והתנועות הארוכות {ar:ا} {ar:و} {ar:ي} הן מה שעוזר לקרוא. כל המילים כאן מוכרות לכם מהשיעורים.'
+- kind: listen_select
+  prompt:
+    ar: وين
+    heTranslit: וֵין
+  options:
+  - בֵּין
+  - וֵין
+  - בֵּית
+  answer: 1
+- kind: read_select
+  prompt:
+    ar: وين
+    heTranslit: וֵין
+  options:
+  - וֵין
+  - בֵּין
+  - בֵּית
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: وين
+    heTranslit: וֵין
+  answers:
+  - וין
+  - ויין
+- kind: read_select
+  prompt:
+    ar: باب
+    heTranslit: בַּאבּ
+  options:
+  - בַּאבּ
+  - בִּנְת
+  - בֵּית
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: باب
+    heTranslit: בַּאבּ
+  answers:
+  - באב
+- kind: read_select
+  prompt:
+    ar: يا
+    heTranslit: יַא
+  options:
+  - יַא
+  - בַּא
+  - נַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بين
+    heTranslit: בֵּין
+  answers:
+  - בין
+  - ביין
+- kind: type_translit
+  prompt:
+    ar: بيبي
+    heTranslit: בֵּיבִּי
+  answers:
+  - ביבי
+- kind: read_select
+  prompt:
+    ar: ابني
+    heTranslit: אִבְּנִי
+  options:
+  - אִבְּנִי
+  - בֵּיבִּי
+  - בִּנְת
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ابني
+    heTranslit: אִבְּנִי
+  answers:
+  - אבני
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: وين
+      heTranslit: וֵין
+    he: וֵין
+  - ar:
+      ar: يا
+      heTranslit: יַא
+    he: יַא
+  - ar:
+      ar: ابني
+      heTranslit: אִבְּנִי
+    he: אִבְּנִי
+  - ar:
+      ar: بيبي
+      heTranslit: בֵּיבִּי
+    he: בֵּיבִּי
+- kind: type_translit
+  prompt:
+    ar: تين
+    heTranslit: תִין
+  answers:
+  - תין
+- kind: speak
+  target:
+    ar: وين
+    heTranslit: וֵין
+  promptHe: 'קראו בקול: איפה'
+- kind: speak
+  target:
+    ar: بيبي
+    heTranslit: בֵּיבִּי
+  promptHe: 'קראו בקול: תינוק'

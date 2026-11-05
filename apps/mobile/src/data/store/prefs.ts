@@ -3,6 +3,7 @@ import type { StateCreator } from 'zustand';
 import { buildPath } from '../content';
 import { defaultNudgePrefs, loadEggDiscoveries, saveAudioSpeed, saveEggDiscoveries, saveHintCostSeen, saveNudgePrefs, type AudioSpeed, type NudgePrefs } from '../deviceState';
 import { newId } from '../ids';
+import { loadPathState } from '../persist';
 import { defaultPrefs, type UserPrefs } from '../repo';
 import { prefsEventFor } from '../sync';
 import { getRepo, goalFor } from './helpers';
@@ -75,6 +76,14 @@ export const createPrefsSlice: StateCreator<AppState, [], [], PrefsSlice> = (set
       }
     });
     set({ prefs, goalXp: await goalFor(r, prefs.dailyGoalMinutes, new Date()) });
+    // The reading units on or off the path (ADR 0025 §3, the settings switch): the path is rebuilt and Continue re-derived
+    // from the completed steps, so no progress is lost either way.
+    if ('includeSection0' in changed) {
+      const steps = buildPath(prefs.includeSection0);
+      const path = await loadPathState(r, steps);
+      await r.setPath({ nextIndex: path.nextIndex, includeSection0: prefs.includeSection0 });
+      set({ steps, path });
+    }
     if (synced) get().scheduleSync();
   },
 

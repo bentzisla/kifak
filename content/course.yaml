@@ -27,12 +27,15 @@ enabledExerciseKinds:
 - story
 sections:
 - id: 0
-  titleHe: צלילים
+  titleHe: מסלול הקריאה
   cefr: —
   units:
   - id: u00
     titleHe: צלילים
     dir: u00-sounds
+  - id: r01
+    titleHe: כמו עברית
+    dir: r01-letters
 - id: 1
   titleHe: השיחה הראשונה
   cefr: Pre-A1 → A1

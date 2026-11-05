@@ -34,7 +34,7 @@ import { computeClientStats } from '../sync/clientStats';
 import { syncNow, type SyncReport } from '../sync/engine';
 import type { FakeServer } from './fakeServer';
 
-export const steps: PathStep[] = buildPath(true);
+export const steps: PathStep[] = buildPath(false);
 
 export const lessonTarget = (index: number): Extract<PathStep, { kind: 'lesson' }> => {
   const step = steps[index];
@@ -90,7 +90,7 @@ export async function createDevice(name: string, repo: ProgressRepo, idBase: num
     async play(target, result, now) {
       const day = toLocalDay(now, 'UTC');
       device.streak = recordActivity(device.streak, day);
-      const { event } = await writeSession(repo, { target, result, now, day, eventId: nextId(), streak: device.streak, steps, includeSection0: true });
+      const { event } = await writeSession(repo, { target, result, now, day, eventId: nextId(), streak: device.streak, steps, includeSection0: false });
       return event;
     },
     async setPrefs(partial, now) {

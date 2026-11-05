@@ -6,6 +6,14 @@ export const appVersion: string = Constants.expoConfig?.version ?? '0.0.0';
 /** "What's new", newest first. Add an entry with every version bump (Hebrew, short, learner-facing). */
 export const changelog: { version: string; date: string; items: string[] }[] = [
   {
+    version: '1.10.3',
+    date: '2026-11-05',
+    items: [
+      'מסלול קריאה חדש למי שלא קורא ערבית: ארבעה שיעורים ראשונים עם שש אותיות שדומות לעברית ({ar:ا ب ت ي ن و}), עם שמע לכל הברה ומילה',
+      'בהתחלה האפליקציה שואלת כמה ערבית {אתה קורא|את קוראת}. את המסלול אפשר להדליק ולכבות בהגדרות, ושיעורי הקריאה נמצאים גם במסך התרגול',
+    ],
+  },
+  {
     version: '1.10.2',
     date: '2026-11-04',
     items: [

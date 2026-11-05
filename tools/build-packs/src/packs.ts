@@ -88,7 +88,8 @@ export interface BuiltPacks {
   unassigned: string[];
 }
 
-const UNIT_ID = /(?:^|[^A-Za-z0-9_])(u\d+)(?![A-Za-z0-9_])/;
+// u05, or a reading unit r01 (ADR 0025).
+const UNIT_ID = /(?:^|[^A-Za-z0-9_])([ur]\d+)(?![A-Za-z0-9_])/;
 
 /**
  * The unit a TTS manifest `source` points at, or undefined.

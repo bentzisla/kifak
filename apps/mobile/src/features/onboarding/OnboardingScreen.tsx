@@ -12,17 +12,24 @@ import { REMINDER_TIMES, reminderPrefsAfterAsk } from "@/features/reminder/remin
 import { Choice } from "./Choice";
 
 /**
- * Section 0 has no content yet, so the first lesson is u01.l1 and the "how much Arabic do you read?" step is left out:
- * it would change nothing. It returns with Section 0 (the `includeSection0` pref and `buildPath` param are kept).
+ * "How much Arabic do you read?" (ADR 0025 §3): a learner who does not read yet, or reads a little, gets the reading
+ * units on the path before U01 (`includeSection0`) and starts with r01.l1; a good reader starts with u01.l1 and finds
+ * the reading units in Practice.
  */
-const FIRST_LESSON_ID = "u01.l1";
+type Reading = "none" | "some" | "good";
+const FIRST_LESSON_ID: Record<Reading, string> = { none: "r01.l1", some: "r01.l1", good: "u01.l1" };
+const READING: { id: Reading; title: string; subtitle: string }[] = [
+  { id: "none", title: "עוד לא {קורא|קוראת}", subtitle: "נתחיל מהאותיות, בערך שעתיים, בעזרת הדמיון לעברית" },
+  { id: "some", title: "{קורא|קוראת} קצת", subtitle: "נתחיל מהאותיות, ואפשר לדלג קדימה בכל שיעור" },
+  { id: "good", title: "{קורא|קוראת} טוב", subtitle: "נתחיל ישר מהמשפטים. האותיות יחכו בתרגול" },
+];
 const GOALS: { minutes: UserPrefs["dailyGoalMinutes"]; label: string }[] = [
   { minutes: 5, label: "קליל" },
   { minutes: 10, label: "רגיל" },
   { minutes: 15, label: "רציני" },
   { minutes: 20, label: "אינטנסיבי" },
 ];
-const STEP_COUNT = 4;
+const STEP_COUNT = 5;
 const TIME_NOTES: Record<string, string> = {
   "08:00": "בוקר",
   "13:00": "צהריים",
@@ -39,12 +46,13 @@ export default function OnboardingScreen() {
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [gender, setGender] = useState<"m" | "f" | null>(null);
+  const [reading, setReading] = useState<Reading | null>(null);
   const [goal, setGoal] = useState<UserPrefs["dailyGoalMinutes"]>(10);
   const [reminderTime, setReminderTime] = useState(defaultPrefs.reminderTime);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const canNext = step === 1 ? gender !== null : true;
+  const canNext = step === 1 ? gender !== null : step === 2 ? reading !== null : true;
   const last = step === STEP_COUNT - 1;
   // The reminder step comes after the gender step, so the learner's gender is known.
   const g = (text: string) => heG(text, gender ?? "m");
@@ -71,15 +79,15 @@ export default function OnboardingScreen() {
         ...reminder,
         name: trimmed.length > 0 ? trimmed : undefined,
         addressGender: gender ?? "m",
-        // No level step until Section 0 has content; the pref stays so it can come back.
-        includeSection0: false,
+        // The reading units go on the path before U01 for a learner who does not read well yet (ADR 0025 §3).
+        includeSection0: reading !== "good",
         dailyGoalMinutes: goal,
         // A brand-new install has nothing "new" to see yet.
         lastSeenVersion: appVersion,
       });
       router.replace({
         pathname: "/lesson/[id]",
-        params: { id: FIRST_LESSON_ID, step: "0" },
+        params: { id: FIRST_LESSON_ID[reading ?? "good"], step: "0" },
       });
     } catch {
       // A storage error must not leave the learner stuck: say so, and the same button tries again.
@@ -169,6 +177,25 @@ export default function OnboardingScreen() {
 
         {step === 2 && (
           <View style={{ gap: theme.space.s4 }}>
+            <AppText variant="heH1">{g("כמה ערבית {אתה קורא|את קוראת}?")}</AppText>
+            <AppText color="textSecondary">
+              באותיות ערביות. בעזרת הדמיון לעברית לומדים לקרוא בערך בשעתיים. אפשר לשנות אחר כך בהגדרות.
+            </AppText>
+            {READING.map((o) => (
+              <Choice
+                key={o.id}
+                testID={`reading-${o.id}`}
+                title={g(o.title)}
+                subtitle={o.subtitle}
+                selected={reading === o.id}
+                onPress={() => setReading(o.id)}
+              />
+            ))}
+          </View>
+        )}
+
+        {step === 3 && (
+          <View style={{ gap: theme.space.s4 }}>
             <AppText variant="heH1">כמה זמן ביום?</AppText>
             <AppText color="textSecondary">
               יעד קטן שמצליחים לעמוד בו עדיף על יעד גדול. אפשר לשנות אחר כך.
@@ -186,7 +213,7 @@ export default function OnboardingScreen() {
           </View>
         )}
 
-        {step === 3 && (
+        {step === 4 && (
           <View style={{ gap: theme.space.s4 }}>
             <AppText variant="heH1">רוצה שנזכיר לך לתרגל כל יום?</AppText>
             <AppText color="textSecondary">

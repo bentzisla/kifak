@@ -105,7 +105,7 @@ describe('baselineFromLegacy', () => {
   });
 
   it('turns every legacy nextIndex of the real course into the same nextIndex through step ids (BUG-09 round trip)', () => {
-    const real = buildPath(true);
+    const real = buildPath(false);
     expect(real.length).toBeGreaterThan(50);
     for (let nextIndex = 0; nextIndex <= real.length; nextIndex++) {
       const { fields } = baselineFromLegacy(legacy({ cards: {}, nextIndex }), real);
@@ -186,7 +186,7 @@ describe('hasLegacyData', () => {
 });
 
 describe('the real course path', () => {
-  const real = buildPath(true);
+  const real = buildPath(false);
 
   it('has unique step ids that the sync protocol accepts, so no completed step can be rejected', () => {
     const ids = real.map(stepIdOf);

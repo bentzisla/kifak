@@ -117,7 +117,7 @@ describe('native repo: everything that existed before the event log still works'
     await repo.upsertCards([{ itemId: 'w.a', card: newCard(new Date('2026-10-01T08:00:00Z')) }]);
     await repo.appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-05' });
     await repo.setStreak({ current: 1, longest: 1, lastDay: '2026-10-05' });
-    await repo.setPath({ nextIndex: 3, includeSection0: true });
+    await repo.setPath({ nextIndex: 3, includeSection0: false });
     await repo.recordLessonCompletion({ lessonId: 'u01.l1', accuracy: 1, now: new Date('2026-10-05T08:00:00Z') });
     await repo.savePrefs({ ...(await repo.loadPrefs()), name: 'Dana' });
     await repo.appendEvent(session(1, '2026-10-05T08:00:00.000Z'));
@@ -131,7 +131,7 @@ describe('native repo: everything that existed before the event log still works'
     expect(await repo.countCards()).toBe(0);
     expect(await repo.totalXp()).toBe(0);
     expect(await repo.getStreak()).toEqual({ current: 0, longest: 0, lastDay: null });
-    expect(await repo.getPath()).toEqual({ nextIndex: 0, includeSection0: true });
+    expect(await repo.getPath()).toEqual({ nextIndex: 0, includeSection0: false });
     expect(await repo.getLessonProgress()).toEqual([]);
     expect((await repo.loadPrefs()).name).toBeUndefined();
     expect(await repo.countEvents()).toBe(0);

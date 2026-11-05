@@ -23,7 +23,7 @@ export function createWalker(course, emit) {
   const genderMap = new Map(course.characters.filter((c) => c.gender === 'm' || c.gender === 'f').map((c) => [c.id, c.gender]));
   const genderOf = (s) => genderMap.get(s);
   const characterVoiceUnits = new Set(course.units.filter((u) => u.characterVoices).map((u) => u.id));
-  const characterVoices = (source) => characterVoiceUnits.has(/^(u\d+)[.:]/.exec(source)?.[1]);
+  const characterVoices = (source) => characterVoiceUnits.has(/^([ur]\d+)[.:]/.exec(source)?.[1]);
 
   /**
    * A text outside a dialogue or story (intro cards, prompts, options, a speak_respond question): the learner-gender rule of

@@ -25,7 +25,7 @@ const U = '0199c3a0-aaaa-7000-8000-00000000000a';
 const V = '0199c3a0-bbbb-7000-8000-00000000000b';
 const W = '0199c3a0-cccc-7000-8000-00000000000c';
 
-const steps = buildPath(true);
+const steps = buildPath(false);
 const store = () => useAppStore.getState();
 const lessonAt = (index: number): string => {
   const step = steps[index];
@@ -267,6 +267,8 @@ describe('a sync that brings changes', () => {
     await otherDevicePushed();
     expect(store().learnedCount).toBe(0);
     expect(store().prefs.onboarded).toBe(false);
+    // This device had the reading units on the path (ADR 0025); the account says off.
+    useAppStore.setState((s) => ({ prefs: { ...s.prefs, includeSection0: true }, steps: buildPath(true) }));
     const stepsBefore = store().steps;
 
     await signIn(U);
@@ -284,7 +286,7 @@ describe('a sync that brings changes', () => {
     expect(store().prefs).toMatchObject({ name: 'דנה', includeSection0: false, dailyGoalMinutes: 20, addressGender: 'f' });
     // Section 0 was switched off on the other device: the steps are the path without it, and the learner stands after lesson 1.
     expect(store().steps).toEqual(buildPath(false));
-    expect(store().steps).not.toBe(stepsBefore); // rebuilt for the new choice (today's course has no Section 0 content, so equal in content)
+    expect(store().steps).not.toEqual(stepsBefore); // rebuilt for the new choice: the reading units are gone
     expect(store().path.nextIndex).toBe(buildPath(false).findIndex((s) => stepIdOf(s) === stepIdOf(steps[0]!)) + 1);
     expect(store().goalXp).toBeGreaterThan(0);
     // The account has been through onboarding, so this device is too; device prefs are the device's own.
@@ -356,7 +358,7 @@ describe('settings are events', () => {
     await expect(store().completeOnboarding({ name: 'דנה', addressGender: 'f', includeSection0: false, dailyGoalMinutes: 15, lastSeenVersion: '1.0.0' })).rejects.toThrow('disk full');
     repo.appendEvent = original;
     expect((await repo.loadPrefs()).onboarded).toBe(false);
-    expect(await repo.getPath()).toEqual({ nextIndex: 0, includeSection0: true });
+    expect(await repo.getPath()).toEqual({ nextIndex: 0, includeSection0: false });
     expect(store().prefs.onboarded).toBe(false);
 
     await store().completeOnboarding({ name: 'דנה', addressGender: 'f', includeSection0: false, dailyGoalMinutes: 15, lastSeenVersion: '1.0.0' });
@@ -375,7 +377,7 @@ describe('settings are events', () => {
     await afterDebounce();
     expect(accounts.server(U).events.filter((e) => e.type === 'prefs')).toHaveLength(1);
 
-    await getRepo().setPath({ nextIndex: 0, includeSection0: true }); // a stale legacy row
+    await getRepo().setPath({ nextIndex: 0, includeSection0: false }); // a stale legacy row
     await startApp();
 
     expect(store().steps).toEqual(buildPath(false));

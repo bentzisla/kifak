@@ -10,7 +10,8 @@ import { appliedDir } from './paths.mjs';
  */
 export const ELEVEN_ONLY_FROM_UNIT = 25;
 
-const UNIT_ID = /(?:^|[^A-Za-z0-9_])(u\d+)(?![A-Za-z0-9_])/;
+// u05, or a reading unit r01 (ADR 0025).
+const UNIT_ID = /(?:^|[^A-Za-z0-9_])([ur]\d+)(?![A-Za-z0-9_])/;
 
 /**
  * The unit a manifest `source` points at, or undefined (same rule as unitOfSource in tools/build-packs/src/packs.ts):
@@ -25,7 +26,9 @@ export function unitOfSource(source, lexicon) {
   return UNIT_ID.exec(source)?.[1];
 }
 
-export const isElevenOnlyUnit = (unitId) => typeof unitId === 'string' && Number(unitId.slice(1)) >= ELEVEN_ONLY_FROM_UNIT;
+// The reading units (r01-r06, ADR 0025 §9) were never Azure either.
+export const isElevenOnlyUnit = (unitId) =>
+  typeof unitId === 'string' && (/^r\d+$/.test(unitId) || (/^u\d+$/.test(unitId) && Number(unitId.slice(1)) >= ELEVEN_ONLY_FROM_UNIT));
 
 /** Every unit a manifest row's sources point at. */
 export const rowUnits = (row, lexicon) => new Set(row.sources.map((s) => unitOfSource(s, lexicon)).filter(Boolean));
@@ -47,7 +50,7 @@ export function loadApplied(dir = appliedDir) {
 
 /** Units whose audio is ElevenLabs: a whole-unit list (`eleven-u17.json`, not `eleven-u15l5.json`) or unit >= 25. */
 export function elevenUnits(applied, unitIds) {
-  const units = new Set([...applied.values()].map((f) => /^eleven-(u\d+)\.json$/.exec(f)?.[1]).filter(Boolean));
+  const units = new Set([...applied.values()].map((f) => /^eleven-([ur]\d+)\.json$/.exec(f)?.[1]).filter(Boolean));
   for (const u of unitIds) if (isElevenOnlyUnit(u)) units.add(u);
   return units;
 }

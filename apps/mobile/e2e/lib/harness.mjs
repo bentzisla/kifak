@@ -295,10 +295,11 @@ export function createHarness({ page: p, course, G, shotsDir, shotPrefix, die })
     await p.locator(sel('lesson-row-' + id)).first().click({ timeout: 8000 }); await pause(1000);
   }
 
-  /** The onboarding of a new learner: name, gender, start from letters, 10-minute goal. */
+  /** The onboarding of a new learner: name, gender, reads well (u01 first, ADR 0025 §3), 10-minute goal. */
   async function onboard(name = 'בן') {
     await p.getByTestId('name-input').fill(name); await click('onb-next');
     await click('gender-' + G); await click('onb-next');
+    await click('reading-good'); await click('onb-next');
     await click('goal-10'); await click('onb-next'); await click('onb-skip-reminder'); await pause(1500);
   }
 

@@ -30,7 +30,7 @@ import { getRepo } from './helpers';
  * here as the app drives it.
  */
 
-const steps = buildPath(true);
+const steps = buildPath(false);
 const store = () => useAppStore.getState();
 const repo = () => getRepo();
 
@@ -83,7 +83,7 @@ describe('init', () => {
     await r.appendXp({ amount: 25, source: 'lesson', localDay: '2026-10-04' });
     await r.setStreak({ current: 1, longest: 1, lastDay: '2026-10-04' });
     await r.recordLessonCompletion({ lessonId: lessonAt(0), accuracy: 0.9, now: day1 });
-    await r.setPath({ nextIndex: 7, includeSection0: true });
+    await r.setPath({ nextIndex: 7, includeSection0: false });
 
     await store().init();
 
@@ -107,12 +107,12 @@ describe('init', () => {
   });
 
   it('is idempotent, and never reads the legacy path index again', async () => {
-    await repo().setPath({ nextIndex: 5, includeSection0: true });
+    await repo().setPath({ nextIndex: 5, includeSection0: false });
     await repo().appendXp({ amount: 10, source: 'lesson', localDay: '2026-10-04' });
     await store().init();
     const [baseline] = await repo().listEvents();
 
-    await repo().setPath({ nextIndex: 0, includeSection0: true }); // stale / corrupt legacy row
+    await repo().setPath({ nextIndex: 0, includeSection0: false }); // stale / corrupt legacy row
     await store().init();
     await store().init();
 
@@ -121,7 +121,7 @@ describe('init', () => {
   });
 
   it('shows the retry screen when the baseline cannot be written, and recovers on retry', async () => {
-    await repo().setPath({ nextIndex: 5, includeSection0: true });
+    await repo().setPath({ nextIndex: 5, includeSection0: false });
     const original = repo().appendEvent;
     repo().appendEvent = async () => {
       throw new Error('disk full');
@@ -183,7 +183,7 @@ describe('recordLessonResult', () => {
     expect(store().learnedCount).toBe(1);
     expect(store().lessonProgress[lessonAt(0)]).toMatchObject({ bestAccuracy: 1 });
     expect(store().streak).toMatchObject({ current: 1, lastDay: '2026-10-05' });
-    expect(await repo().getPath()).toEqual({ nextIndex: 1, includeSection0: true });
+    expect(await repo().getPath()).toEqual({ nextIndex: 1, includeSection0: false });
     const events = await repo().listEvents();
     expect(events).toHaveLength(1);
     expect(events[0]).toMatchObject({
@@ -252,7 +252,7 @@ describe('recordLessonResult', () => {
     expect(await repo().countCards()).toBe(0);
     expect(await repo().getLessonProgress()).toEqual([]);
     expect(await repo().getStreak()).toEqual({ current: 0, longest: 0, lastDay: null });
-    expect(await repo().getPath()).toEqual({ nextIndex: 0, includeSection0: true });
+    expect(await repo().getPath()).toEqual({ nextIndex: 0, includeSection0: false });
 
     repo().appendEvent = original;
     await store().recordLessonResult({ lessonId: lessonAt(0), stepIndex: 0, result: summary(), now: day1 });
@@ -264,7 +264,7 @@ describe('recordLessonResult', () => {
 describe('recordCheckpointResult', () => {
   it('completes the unit checkpoint by its unit id, with accuracy XP', async () => {
     expect(firstCheckpoint).toBeGreaterThan(0);
-    await repo().setPath({ nextIndex: firstCheckpoint, includeSection0: true });
+    await repo().setPath({ nextIndex: firstCheckpoint, includeSection0: false });
     await repo().appendXp({ amount: 5, source: 'lesson', localDay: '2026-10-01' }); // legacy data, so a baseline marks the lessons before it done
     await store().init();
     expect(store().path.nextIndex).toBe(firstCheckpoint);
@@ -776,7 +776,7 @@ describe('startTargetedReview', () => {
   });
 
   it('follows a failed checkpoint: the path stays, the missed items are reviewed, and a pass moves on', async () => {
-    await repo().setPath({ nextIndex: firstCheckpoint, includeSection0: true });
+    await repo().setPath({ nextIndex: firstCheckpoint, includeSection0: false });
     await repo().appendXp({ amount: 5, source: 'lesson', localDay: '2026-10-01' }); // legacy data: the lessons before the checkpoint count as done
     await store().init();
     const checkpoint = steps[firstCheckpoint]!;

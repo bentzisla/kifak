@@ -1,5 +1,5 @@
 import type { CourseBundle, Gender, Lesson, LexiconItem } from '@app/content-schema';
-import { heG, knownWordTokens, unitIdOfLessonId, type PathStep } from '@app/core';
+import { heG, knownWordTokens, isReadingUnitId, unitIdOfLessonId, type PathStep } from '@app/core';
 
 import courseJson from '../../../../generated/content/app-course.json';
 import msaFormsJson from '../../../../generated/content/app-msa-forms.json';
@@ -142,12 +142,21 @@ export function getUnit(id: string): CourseUnit | undefined {
 /** The course section of the optional sound lessons (u00, docs/07 U00): off the guided path, opened from Practice. */
 export const SOUNDS_SECTION_ID = 0;
 
-/** The lessons of Section 0 ("צלילים"), in course order: the minimal-pair ear training the Practice tab opens. */
+/** The lessons of Section 0's sounds unit ("צלילים"), in course order: the minimal-pair ear training the Practice tab opens. */
 export function soundLessons(): Lesson[] {
+  return section0Lessons(false);
+}
+
+/** The lessons of the reading units (ADR 0025), in course order: on the path for a non-reader, in Practice for everyone. */
+export function readingLessons(): Lesson[] {
+  return section0Lessons(true);
+}
+
+function section0Lessons(reading: boolean): Lesson[] {
   const out: Lesson[] = [];
   for (const section of course.course.sections) {
     if (section.id !== SOUNDS_SECTION_ID) continue;
-    for (const cu of section.units) out.push(...(unitsById.get(cu.id)?.lessonsData ?? []));
+    for (const cu of section.units) if (isReadingUnitId(cu.id) === reading) out.push(...(unitsById.get(cu.id)?.lessonsData ?? []));
   }
   return out;
 }
@@ -161,16 +170,16 @@ export function characterVoicesOf(lessonId: string | undefined): boolean {
  * Linear guided path (ADR 0003): lessons in course order (section, unit, lesson), with a
  * checkpoint step after each unit whose data has a `checkpoint`.
  *
- * Section 0 ("צלילים", u00) is never on the path: it is optional ear training (docs/07 U00), opened from the Practice tab
- * and played like a replay, so it gates nothing, is never a catch-up lesson and moves no level. `includeSection0` (the
- * onboarding choice "starting from zero", not asked since onboarding was shortened) is kept for the stored prefs only.
+ * Section 0's sounds unit ("צלילים", u00) is never on the path: it is optional ear training (docs/07 U00), opened from the
+ * Practice tab and played like a replay, so it gates nothing, is never a catch-up lesson and moves no level. The reading
+ * units of Section 0 (r01–r06, ADR 0025 §3) come first on the path when `includeSection0` is on (the onboarding answer
+ * "I don't read Arabic yet", or the settings switch); otherwise they are only in Practice.
  */
 export function buildPath(includeSection0: boolean): PathStep[] {
-  void includeSection0;
   const steps: PathStep[] = [];
   for (const section of course.course.sections) {
-    if (section.id === SOUNDS_SECTION_ID) continue;
     for (const cu of section.units) {
+      if (section.id === SOUNDS_SECTION_ID && !(includeSection0 && isReadingUnitId(cu.id))) continue;
       const unit = unitsById.get(cu.id);
       if (!unit) continue;
       for (const lesson of unit.lessonsData) steps.push({ kind: 'lesson', lessonId: lesson.id });

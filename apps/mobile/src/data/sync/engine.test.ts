@@ -210,7 +210,7 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
       await A.repo.setStreak({ current: 2, longest: 4, lastDay: '2026-10-03' });
       await A.repo.recordLessonCompletion({ lessonId: 'u01.l1', accuracy: 0.9, now: at(2, 8) });
       await A.repo.recordLessonCompletion({ lessonId: 'u01.l2', accuracy: 0.8, now: at(3, 8) });
-      await A.repo.setPath({ nextIndex: 2, includeSection0: true });
+      await A.repo.setPath({ nextIndex: 2, includeSection0: false });
       expect(await ensureBaseline(A.repo, steps, at(4, 9), () => idN(5000))).toMatchObject({ written: true });
       A.streak = await A.repo.getStreak();
       await A.play(lessonTarget(2), summary(gradesOf('u01.l3', 'good')), at(4, 10));
@@ -252,7 +252,7 @@ describe.each(pairs)('sync engine: %s', (_name, makePair) => {
 
       for (const who of [A, B, A, B]) await who.sync(server);
 
-      const want = { name: 'Ben', dailyGoalMinutes: 15, speechCheck: true, translit: true, addressGender: 'm', includeSection0: true, challenge: 'adaptive' };
+      const want = { name: 'Ben', dailyGoalMinutes: 15, speechCheck: true, translit: true, addressGender: 'm', includeSection0: false, challenge: 'adaptive' };
       expect((await snapshot(A.repo)).accountPrefs).toEqual(want);
       expect((await snapshot(B.repo)).accountPrefs).toEqual(want);
       expect((await A.repo.loadPrefs()).micOn).toBe(false);

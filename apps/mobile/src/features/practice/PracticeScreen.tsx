@@ -1,10 +1,10 @@
-import { lessonOrder } from '@app/content-schema';
+import { lessonOrder, type Lesson } from '@app/content-schema';
 import { PRACTICE_MAX_ITEMS, completedPathLessonIds } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { course, lexicon, soundLessons, useAppStore } from '@/data';
+import { course, lexicon, readingLessons, soundLessons, useAppStore } from '@/data';
 import { learnedWordCount } from '@/features/words/learned';
 import { AppText, Button, Card, Icon, Screen, useTheme } from '@/ui';
 
@@ -39,6 +39,7 @@ export default function PracticeScreen() {
   );
   const noWords = wordCount === 0;
   const sounds = useMemo(soundLessons, []);
+  const reading = useMemo(readingLessons, []);
   const [busy, setBusy] = useState(false);
   const [empty, setEmpty] = useState(false);
 
@@ -170,37 +171,70 @@ export default function PracticeScreen() {
           </Pressable>
         </Card>
 
-        {sounds.length > 0 ? (
-          <Card variant="flat" style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
-            <View style={{ paddingHorizontal: theme.space.s5, paddingTop: theme.space.s4, gap: 2 }}>
-              <AppText variant="heBodyStrong">צלילים</AppText>
-              <AppText variant="heSmall" color="textSecondary">
-                לשמוע את מה שאין בעברית: זוגות מילים שנבדלות בצליל אחד
-              </AppText>
-            </View>
-            {sounds.map((l, i) => {
-              const done = lessonProgress[l.id] !== undefined;
-              const title = l.titleHe ?? `שיעור ${i + 1}`;
-              return (
-                <Pressable
-                  key={l.id}
-                  testID={`open-sounds-${l.id}`}
-                  accessibilityRole="button"
-                  accessibilityLabel={`צלילים, ${title}${done ? ', עשית' : ''}`}
-                  onPress={() => router.push(`/lesson/${l.id}`)}
-                  style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s3 }}
-                >
-                  <Icon name={done ? 'checkCircle' : 'speaker'} size={22} color={done ? 'success' : 'primary'} />
-                  <AppText variant="heBody" style={{ flex: 1 }}>
-                    {title}
-                  </AppText>
-                  <Icon name="chevron" size={18} color="textTertiary" />
-                </Pressable>
-              );
-            })}
-          </Card>
-        ) : null}
+        {/* ADR 0025 §3: the reading units are here for everyone, also when they are not on the path. */}
+        <LessonListCard
+          title="קריאה"
+          note="ללמוד לקרוא את האותיות הערביות, או לחדד אותן"
+          lessons={reading}
+          idPrefix="open-reading"
+          icon="book"
+          done={(id) => lessonProgress[id] !== undefined}
+          onOpen={(id) => router.push(`/lesson/${id}`)}
+        />
+        <LessonListCard
+          title="צלילים"
+          note="לשמוע את מה שאין בעברית: זוגות מילים שנבדלות בצליל אחד"
+          lessons={sounds}
+          idPrefix="open-sounds"
+          icon="speaker"
+          done={(id) => lessonProgress[id] !== undefined}
+          onOpen={(id) => router.push(`/lesson/${id}`)}
+        />
       </ScrollView>
     </Screen>
+  );
+}
+
+/** A titled list of Section 0 lessons (reading, sounds): one row per lesson, a check once it was played. */
+function LessonListCard(props: {
+  title: string;
+  note: string;
+  lessons: readonly Lesson[];
+  idPrefix: string;
+  icon: 'book' | 'speaker';
+  done: (lessonId: string) => boolean;
+  onOpen: (lessonId: string) => void;
+}) {
+  const { theme } = useTheme();
+  if (props.lessons.length === 0) return null;
+  return (
+    <Card variant="flat" style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden' }}>
+      <View style={{ paddingHorizontal: theme.space.s5, paddingTop: theme.space.s4, gap: 2 }}>
+        <AppText variant="heBodyStrong">{props.title}</AppText>
+        <AppText variant="heSmall" color="textSecondary">
+          {props.note}
+        </AppText>
+      </View>
+      {props.lessons.map((l, i) => {
+        const done = props.done(l.id);
+        const title = l.titleHe ?? `שיעור ${i + 1}`;
+        return (
+          <Pressable
+            key={l.id}
+            testID={`${props.idPrefix}-${l.id}`}
+            accessibilityRole="button"
+            accessibilityLabel={`${props.title}, ${title}${done ? ', עשית' : ''}`}
+            onPress={() => props.onOpen(l.id)}
+            style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: theme.space.s4, paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s3 }}
+          >
+            <Icon name={done ? 'checkCircle' : props.icon} size={22} color={done ? 'success' : 'primary'} />
+            <AppText variant="heBody" style={{ flex: 1 }}>
+              {title}
+            </AppText>
+            <Icon name="chevron" size={18} color="textTertiary" />
+          </Pressable>
+        );
+      })}
+    </Card>
   );
 }

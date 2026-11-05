@@ -4,6 +4,7 @@ import { getAccountOwner } from '../accountOwner';
 import { buildPath } from '../content';
 import { loadAudioSpeed, loadChallengeState, loadHintCostSeen, loadLatencyHistory, loadNudgePrefs } from '../deviceState';
 import { newId } from '../ids';
+import { effectiveIncludeSection0 } from '../readingTrack';
 import { ensureBaseline, loadLessonRuns, loadPathState, loadSectionRefreshes } from '../persist';
 import type { ProgressRepo, UserPrefs } from '../types';
 import { loadContentState, settlePath } from './contentSync';
@@ -38,6 +39,18 @@ export async function loadNumbers(r: ProgressRepo, now: Date, dailyGoalMinutes: 
 }
 
 /**
+ * ADR 0025 §3: an `includeSection0` stored before the reading units existed is turned off, once and on this device only,
+ * for a learner already past the start of U01 (`effectiveIncludeSection0`), so Continue never sends them back to r01.
+ */
+async function legacyReadingTrackOff(r: ProgressRepo, prefs: UserPrefs): Promise<UserPrefs> {
+  if (!prefs.includeSection0) return prefs;
+  if (effectiveIncludeSection0(true, (await r.getCompletedSteps()).keys())) return prefs;
+  const off = { ...prefs, includeSection0: false };
+  await r.savePrefs(off);
+  return off;
+}
+
+/**
  * Everything the store holds that comes from the active store, as one patch (`ready: true`): prefs, the path (from the
  * completed step ids, for the path of the prefs' Section 0 choice, never from the legacy path row), streak, XP, cards,
  * lesson progress, the challenge state, the recent lesson plays of the test-out offer, the device settings of the downloaded content, who owns the store and when it
@@ -45,7 +58,7 @@ export async function loadNumbers(r: ProgressRepo, now: Date, dailyGoalMinutes: 
  * changes nothing (the caller shows the retry screen, or leaves the old store active).
  */
 export async function loadStoreState(r: ProgressRepo, now: Date): Promise<Partial<AppState>> {
-  const prefs = await r.loadPrefs();
+  const prefs = await legacyReadingTrackOff(r, await r.loadPrefs());
   const steps = buildPath(prefs.includeSection0);
   // A failure stops init (retry screen), because playing without a baseline would leave the pre-sync progress out of the log for good.
   const baseline = await ensureBaseline(r, steps, now, newId);
@@ -107,7 +120,7 @@ type Api = {
  * Does nothing when `r` is no longer the active store's repo (a store switch happened meanwhile).
  */
 export async function reloadAfterSync(r: ProgressRepo, { set, get }: Api, now: Date, stillActive: () => boolean): Promise<void> {
-  const loaded = await r.loadPrefs();
+  const loaded = await legacyReadingTrackOff(r, await r.loadPrefs());
   const onboardedByHistory = !loaded.onboarded && (await r.listEvents({ limit: 1 })).length > 0;
   if (onboardedByHistory) await r.savePrefs({ ...loaded, onboarded: true });
 

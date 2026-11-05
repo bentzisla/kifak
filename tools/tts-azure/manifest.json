@@ -1179,6 +1179,10 @@
     "heTranslit": "אִבְּנִי",
     "sources": [
       "lexicon:w.ibni",
+      "r01.l3#13:type_translit",
+      "r01.l4#10:type_translit",
+      "r01.l4#11:match_pairs",
+      "r01.l4#9:read_select",
       "u07.l3#3:tip_card"
     ]
   },
@@ -1943,6 +1947,19 @@
       "u02.l1#4:tip_card",
       "u02.l5#14:speak_respond",
       "u02.l5#3:what_would_you_say"
+    ]
+  },
+  {
+    "key": "0efdd172ade5fbf4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تُوت",
+    "heTranslit": "תוּת",
+    "sources": [
+      "r01.l3#0:tip_card",
+      "r01.l3#11:match_pairs",
+      "r01.l3#15:speak",
+      "r01.l3#6:tip_card",
+      "r01.l3#7:type_translit"
     ]
   },
   {
@@ -2725,7 +2742,14 @@
     "ttsText": "بِنْت",
     "heTranslit": "בִּנְת",
     "sources": [
-      "lexicon:w.bint"
+      "lexicon:w.bint",
+      "r01.l3#0:tip_card",
+      "r01.l3#11:match_pairs",
+      "r01.l3#14:speak",
+      "r01.l3#1:read_select",
+      "r01.l3#2:listen_select",
+      "r01.l3#3:type_translit",
+      "r01.l3#4:translate_select"
     ]
   },
   {
@@ -3171,7 +3195,12 @@
     "ttsText": "بِين",
     "heTranslit": "בֵּין",
     "sources": [
-      "lexicon:w.bein"
+      "lexicon:w.bein",
+      "r01.l2#4:tip_card",
+      "r01.l2#6:type_translit",
+      "r01.l3#11:match_pairs",
+      "r01.l3#4:translate_select",
+      "r01.l4#7:type_translit"
     ]
   },
   {
@@ -3202,6 +3231,13 @@
     "heTranslit": "בֵּית",
     "sources": [
       "lexicon:w.bayt",
+      "r01.l2#0:tip_card",
+      "r01.l2#15:speak",
+      "r01.l2#3:type_translit",
+      "r01.l3#11:match_pairs",
+      "r01.l3#4:translate_select",
+      "r01.l3#5:type_translit",
+      "r01.l3#6:tip_card",
       "u00.l3#1:tip_card"
     ]
   },
@@ -5373,6 +5409,13 @@
     "heTranslit": "וֵין",
     "sources": [
       "lexicon:w.ween",
+      "r01.l2#12:type_translit",
+      "r01.l2#8:tip_card",
+      "r01.l4#11:match_pairs",
+      "r01.l4#13:speak",
+      "r01.l4#1:listen_select",
+      "r01.l4#2:read_select",
+      "r01.l4#3:type_translit",
       "u05.l1#3:tip_card",
       "u05.l1#9:match_pairs"
     ]
@@ -5753,6 +5796,17 @@
     "heTranslit": "אַנַא מַעַכּ / אַנַא מַעִכּ",
     "sources": [
       "lexicon:c.ana_ma3ak"
+    ]
+  },
+  {
+    "key": "2b1ceab5cc0c420d",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تَاب",
+    "heTranslit": "תַאבּ",
+    "sources": [
+      "r01.l1#11:match_pairs",
+      "r01.l1#12:translate_select",
+      "r01.l1#13:read_select"
     ]
   },
   {
@@ -7495,7 +7549,12 @@
     "ttsText": "بِيبِي",
     "heTranslit": "בֵּיבִּי",
     "sources": [
-      "lexicon:w.beebi"
+      "lexicon:w.beebi",
+      "r01.l3#10:type_translit",
+      "r01.l3#12:tile_build_he",
+      "r01.l4#11:match_pairs",
+      "r01.l4#14:speak",
+      "r01.l4#8:type_translit"
     ]
   },
   {
@@ -12803,6 +12862,18 @@
     ]
   },
   {
+    "key": "64768a8d3fa1313b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بِي",
+    "heTranslit": "בִּי",
+    "sources": [
+      "r01.l2#0:tip_card",
+      "r01.l2#13:match_pairs",
+      "r01.l2#1:read_select",
+      "r01.l2#2:type_translit"
+    ]
+  },
+  {
     "key": "647c7d4f56702d7d",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "أَبْل إِلْمَسَا",
@@ -14028,6 +14099,10 @@
     "ttsText": "تِين",
     "heTranslit": "תִין",
     "sources": [
+      "r01.l3#6:tip_card",
+      "r01.l3#8:read_select",
+      "r01.l3#9:type_translit",
+      "r01.l4#12:type_translit",
       "u00.l2#10:tip_card"
     ]
   },
@@ -17079,7 +17154,10 @@
     "ttsText": "يَا",
     "heTranslit": "יַא",
     "sources": [
-      "lexicon:w.ya"
+      "lexicon:w.ya",
+      "r01.l2#0:tip_card",
+      "r01.l4#11:match_pairs",
+      "r01.l4#6:read_select"
     ]
   },
   {
@@ -18874,6 +18952,20 @@
     "heTranslit": "בַּעְד בֻּכְּרַא אִצֻּבְּח רַח אַרַוֵּח.",
     "sources": [
       "u20.l4#15:tile_build"
+    ]
+  },
+  {
+    "key": "914f69ee06c92a55",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "تَا",
+    "heTranslit": "תַא",
+    "sources": [
+      "r01.l1#11:match_pairs",
+      "r01.l1#15:type_translit",
+      "r01.l1#8:tip_card",
+      "r01.l1#9:read_select",
+      "r01.l2#10:read_select",
+      "r01.l2#14:type_translit"
     ]
   },
   {
@@ -22651,6 +22743,18 @@
     ]
   },
   {
+    "key": "adf917f3c51ff26c",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "نِي",
+    "heTranslit": "נִי",
+    "sources": [
+      "r01.l2#13:match_pairs",
+      "r01.l2#4:tip_card",
+      "r01.l2#5:read_select",
+      "r01.l2#7:tile_build_he"
+    ]
+  },
+  {
     "key": "ae0c2ab40477c0d4",
     "voice": "ar-LB-LaylaNeural",
     "ttsText": "نَوَّرْتِي",
@@ -23652,6 +23756,16 @@
     "heTranslit": "בַּאבּ",
     "sources": [
       "lexicon:w.bab",
+      "r01.l1#11:match_pairs",
+      "r01.l1#12:translate_select",
+      "r01.l1#14:type_translit",
+      "r01.l1#16:speak",
+      "r01.l1#2:tip_card",
+      "r01.l1#5:tip_card",
+      "r01.l1#6:listen_select",
+      "r01.l1#7:read_select",
+      "r01.l4#4:read_select",
+      "r01.l4#5:type_translit",
       "u14.l1#13:match_pairs",
       "u14.l1#14:translate_select"
     ]
@@ -29086,6 +29200,22 @@
     ]
   },
   {
+    "key": "de5ad38d84d88a0b",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بَا",
+    "heTranslit": "בַּא",
+    "sources": [
+      "r01.l1#10:read_select",
+      "r01.l1#11:match_pairs",
+      "r01.l1#2:tip_card",
+      "r01.l1#3:listen_select",
+      "r01.l1#4:read_select",
+      "r01.l1#5:tip_card",
+      "r01.l1#8:tip_card",
+      "r01.l2#13:match_pairs"
+    ]
+  },
+  {
     "key": "de5ae78d84d8ac07",
     "voice": "ar-JO-TaimNeural",
     "ttsText": "بَس",
@@ -30589,6 +30719,18 @@
     "heTranslit": "וֵין ___?",
     "sources": [
       "lexicon:f.ween_X"
+    ]
+  },
+  {
+    "key": "e9fb558d8c4668e4",
+    "voice": "ar-JO-TaimNeural",
+    "ttsText": "بُو",
+    "heTranslit": "בּוּ",
+    "sources": [
+      "r01.l2#11:type_translit",
+      "r01.l2#13:match_pairs",
+      "r01.l2#8:tip_card",
+      "r01.l2#9:listen_select"
     ]
   },
   {

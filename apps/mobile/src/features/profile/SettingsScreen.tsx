@@ -260,6 +260,16 @@ export function SettingsScreen() {
             <AppText testID="settings-challenge-note" variant="heSmall" color="textSecondary">
               מותאמת מעלה את הקושי במה שקל לכם; עדינה משאירה את התרגילים כפי שנכתבו.
             </AppText>
+            <Divider />
+            <SwitchRow
+              testID="settings-reading-track"
+              title="מסלול הקריאה במסך הלמידה"
+              value={prefs.includeSection0}
+              onChange={(v) => void updatePrefs({ includeSection0: v })}
+            />
+            <AppText testID="settings-reading-note" variant="heSmall" color="textSecondary">
+              שיעורי האותיות לפני יחידה 1. כבוי, הם נשארים בתרגול. ההתקדמות נשמרת בשני המצבים.
+            </AppText>
           </Card>
 
           <SectionTitle>שמע ודיבור</SectionTitle>

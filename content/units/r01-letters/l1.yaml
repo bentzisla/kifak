@@ -1,0 +1,140 @@
+# Reading track (ADR 0025), unit 1: ا ب ت (l1), ي ن و (l2), words (l3), reading from life (l4).
+# The words are reading material, not lexicon items (like u00). Words also in the lexicon keep its heTranslit, so they
+# reuse its clip. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r01.l1
+type: intro
+titleHe: ב, ת ו-א
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: איך לומדים כאן
+  bodyHe: 'בערך שעתיים ותקראו כל מילה מנוקדת בקורס. רוב העבודה כבר עשיתם: ערבית נכתבת מימין לשמאל, בעיצורים ועם ניקוד, כמו עברית. כל אות תקבל את האות העברית שלה, וכשהצליל שונה נעצור ונשמע אותו ביחד. התעתיק העברי כותב תמיד את מה שאומרים.'
+- kind: tip_card
+  titleHe: איזו ערבית לומדים כאן?
+  bodyHe: ערבית מדוברת נשמעת אחרת בכל מקום, גם בישראל. כאן לומדים את ההגייה העירונית ששומעים בירושלים, בגליל ובמשולש, והיא מובנת לכולם. הכתב זהה בכל הלהגים, אז מה שתלמדו לקרוא כאן תקראו בכל מקום.
+- kind: tip_card
+  titleHe: '{ar:ب} היא בּ'
+  bodyHe: 'נקודה אחת מתחת לאות. תמיד b, עם דגש: בערבית אין ב רפה. כמו באותיות סופיות בעברית, הצורה משתנה מעט לפי המקום: בתחילת מילה ובאמצע היא סירה קטנה, {ar:بـ}, ובסוף יש לה זנב, {ar:ـب}.'
+  examples:
+  - ar: با
+    heTranslit: בַּא
+  - ar: باب
+    heTranslit: בַּאבּ
+- kind: listen_select
+  prompt:
+    ar: با
+    heTranslit: בַּא
+  options:
+  - בַּא
+  - תַא
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: با
+    heTranslit: בַּא
+  options:
+  - בַּא
+  - תַא
+  - נַא
+  answer: 0
+- kind: tip_card
+  titleHe: '{ar:ا} היא ַא ארוכה'
+  bodyHe: 'קו ישר. היא לא אות שקטה כמו א בעברית: היא תנועה, ַא שנמשכת קצת יותר. והיא לא מתחברת לאות שאחריה, אז האות הבאה מתחילה מחדש. ב-{ar:باب} רואים את זה: ה-{ar:ب} הראשונה נוגעת ב-{ar:ا}, והאחרונה עומדת לבד.'
+  examples:
+  - ar: با
+    heTranslit: בַּא
+  - ar: باب
+    heTranslit: בַּאבּ
+- kind: listen_select
+  prompt:
+    ar: باب
+    heTranslit: בַּאבּ
+  options:
+  - בַּאבּ
+  - תַאבּ
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: باب
+    heTranslit: בַּאבּ
+  options:
+  - בַּאבּ
+  - בִּי
+  - תַאבּ
+  answer: 0
+- kind: tip_card
+  titleHe: '{ar:ت} היא ת'
+  bodyHe: אותה צורה בדיוק כמו {ar:ب}, רק עם שתי נקודות למעלה במקום נקודה אחת למטה. בערבית הרבה אותיות נבדלות רק בנקודות, אז קודם מסתכלים איפה הנקודות וכמה הן.
+  examples:
+  - ar: تا
+    heTranslit: תַא
+  - ar: با
+    heTranslit: בַּא
+- kind: read_select
+  prompt:
+    ar: تا
+    heTranslit: תַא
+  options:
+  - תַא
+  - בַּא
+  answer: 0
+- kind: read_select
+  prompt:
+    ar: با
+    heTranslit: בַּא
+  options:
+  - תַא
+  - בַּא
+  answer: 1
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: با
+      heTranslit: בַּא
+    he: בַּא
+  - ar:
+      ar: تا
+      heTranslit: תַא
+    he: תַא
+  - ar:
+      ar: باب
+      heTranslit: בַּאבּ
+    he: בַּאבּ
+  - ar:
+      ar: تاب
+      heTranslit: תַאבּ
+    he: תַאבּ
+- kind: translate_select
+  promptHe: איך כותבים בַּאבּ (דלת)?
+  options:
+  - ar: تاب
+    heTranslit: תַאבּ
+  - ar: باب
+    heTranslit: בַּאבּ
+  answer: 1
+- kind: read_select
+  prompt:
+    ar: تاب
+    heTranslit: תַאבּ
+  options:
+  - בַּאבּ
+  - תַאבּ
+  answer: 1
+- kind: type_translit
+  prompt:
+    ar: باب
+    heTranslit: בַּאבּ
+  answers:
+  - באב
+- kind: type_translit
+  prompt:
+    ar: تا
+    heTranslit: תַא
+  answers:
+  - תא
+- kind: speak
+  target:
+    ar: باب
+    heTranslit: בַּאבּ
+  promptHe: 'קראו בקול: דלת'
