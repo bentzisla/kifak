@@ -89,12 +89,12 @@ exercises:
   answer: 0
 - kind: read_select
   prompt:
-    ar: تو
-    heTranslit: תוּ
+    ar: تا
+    heTranslit: תַא
   options:
-  - תוּ
-  - נוּ
-  - בּוּ
+  - תַא
+  - נַא
+  - בַּא
   answer: 0
 - kind: type_translit
   prompt:
@@ -129,10 +129,10 @@ exercises:
     he: נִי
 - kind: type_translit
   prompt:
-    ar: تو
-    heTranslit: תוּ
+    ar: تا
+    heTranslit: תַא
   answers:
-  - תו
+  - תא
 - kind: speak
   target:
     ar: بيت
