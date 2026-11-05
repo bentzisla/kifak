@@ -6,6 +6,7 @@ import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
 import { AppText, Card, space, type, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
+import { alignStart } from '../components/layout';
 import { AudioButton } from '../components/AudioButton';
 import { TipBody } from '../components/TipBody';
 import { exampleRowGloss, splitExamples } from '../introExamples';
@@ -28,16 +29,27 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
   // A grammar item that lists several examples ("a · b · c"): the explanation first, then one row per example
   // (Arabic, transliteration, and the Hebrew meaning of that example when the item has `heExamples`).
   const examples = splitExamples(item.text, gender, item.heExamples);
+  // One short line of XL Arabic (it fits the screen's width): only then does the highlighter's bar match the word.
+  const highlight = !grammarHe && spoken.length <= 14;
 
   return (
     <View style={styles.wrap}>
-      <Card variant="raised" style={styles.card}>
-        <View style={[styles.chip, { backgroundColor: c.warningSoft }]}>
-          <AppText variant="heCaption" style={{ color: c.onWarningSoft }}>
-            חדש!
+      <View style={styles.card}>
+        {/* "מילה חדשה" with the highlighter's dot (docs/plans/2026-11-redesign.md, screen 3). */}
+        <View style={[styles.chip, { alignSelf: alignStart }]}>
+          <View style={[styles.chipDot, { backgroundColor: c.mark }]} />
+          <AppText variant="heSmall" style={{ fontFamily: 'Heebo_700Bold' }}>
+            {grammarHe ? 'כלל חדש' : 'מילה חדשה'}
           </AppText>
         </View>
-        {examples ? null : <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" glossable />}
+        {examples ? null : (
+          <View style={styles.headword}>
+            {/* The highlighter under a short headword: its own view behind one line of XL Arabic, never a text background
+                (Android paints a nested text's background over the whole line box). */}
+            {highlight ? <View testID="intro-highlight" style={[styles.highlight, { backgroundColor: c.mark }]} /> : null}
+            <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" glossable />
+          </View>
+        )}
         {grammarHe ? (
           <TipBody text={item.he.join('\n')} />
         ) : (
@@ -81,7 +93,7 @@ export function IntroCard({ exercise, gender, showTranslit }: ExerciseProps<'int
             <AppText variant="heSmall" color="textSecondary">{`לנקבה: ${resolveGender(item.text, 'f').ar}`}</AppText>
           </View>
         )}
-      </Card>
+      </View>
       {item.msaContrast && (
         <Card variant="soft" style={styles.msa} testID="msa-contrast">
           <View style={styles.msaRow}>
@@ -111,7 +123,11 @@ const styles = StyleSheet.create({
   wrap: { gap: space.s5, alignSelf: 'stretch' },
   card: { alignItems: 'center', gap: space.s4 },
   // In the flow at the card's end corner, not absolute: an absolute chip sat over the tall XL Arabic line.
-  chip: { alignSelf: 'flex-end', paddingHorizontal: space.s4, paddingVertical: space.s1, borderRadius: 999, marginBottom: -space.s3 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: space.s2, marginBottom: -space.s3 },
+  chipDot: { width: 10, height: 10, borderRadius: 5 },
+  headword: { alignSelf: 'center', paddingHorizontal: space.s2 },
+  // On the lower half of the first line of XL Arabic (type.arXL: line height 88).
+  highlight: { position: 'absolute', top: 44, height: 30, left: -4, right: -4, borderRadius: 8, opacity: 0.9 },
   examples: { alignSelf: 'stretch' },
   example: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: space.s3, borderTopWidth: 1 },
   exampleFirst: { borderTopWidth: 0 },

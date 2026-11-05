@@ -71,9 +71,9 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
   // match_pairs "wrong" = pairs were matched after mistakes: a gentle "done" sheet without the answer.
   const tone: 'correct' | 'almost' | 'wrong' = isPairs && v === 'wrong' ? 'almost' : v;
   const palette = {
-    correct: { bg: c.successSoft, fg: c.onSuccessSoft, accent: c.success, onAccent: c.textInverse, button: 'success' as const, icon: 'check' as IconName },
-    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, button: 'amber' as const, icon: 'almost' as IconName },
-    wrong: { bg: c.errorSoft, fg: c.onErrorSoft, accent: c.error, onAccent: c.textInverse, button: 'danger' as const, icon: 'close' as IconName },
+    correct: { bg: c.successSoft, fg: c.onSuccessSoft, accent: c.success, onAccent: c.textInverse, icon: 'check' as IconName },
+    almost: { bg: c.warningSoft, fg: c.onWarningSoft, accent: c.warning, onAccent: c.onWarning, icon: 'almost' as IconName },
+    wrong: { bg: c.errorSoft, fg: c.onErrorSoft, accent: c.error, onAccent: c.textInverse, icon: 'close' as IconName },
   }[tone];
 
   // Only a plain correct answer celebrates; match_pairs and dialogue keep their own titles.
@@ -216,7 +216,7 @@ export function FeedbackSheet({ exercise, result, answer, gender, showTranslit, 
         )}
       </ScrollView>
 
-      <Button title="המשך" variant={palette.button} fullWidth testID="continue" onPress={onContinue} />
+      <Button title="המשך" variant={tone === 'correct' ? 'success' : 'ink'} fullWidth testID="continue" onPress={onContinue} />
     </Animated.View>
   );
 }

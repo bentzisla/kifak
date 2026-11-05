@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Pressable,
   PressableProps,
@@ -18,9 +18,9 @@ import Animated, {
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { useTheme } from './theme';
-import { type, space, motion, elevation } from './tokens';
+import { type, space, motion } from './tokens';
 
-type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'ember' | 'amber' | 'ghost';
+type ButtonVariant = 'primary' | 'ink' | 'secondary' | 'success' | 'danger' | 'ember' | 'amber' | 'ghost';
 type ButtonSize = 'lg' | 'sm';
 
 interface ButtonProps extends Omit<PressableProps, 'style' | 'onPress'> {
@@ -38,6 +38,8 @@ interface ButtonProps extends Omit<PressableProps, 'style' | 'onPress'> {
 // light text instead of bright faces.
 const variantColors: Record<ButtonVariant, { face: string; depth: string; text: string }> = {
   primary: { face: 'primaryFill', depth: 'primaryDepth', text: 'onPrimaryFill' },
+  // The lesson's own actions (Check, Continue, Got it): ink, so the screen stays calm (docs/plans/2026-11-redesign.md).
+  ink: { face: 'text', depth: 'text', text: 'bg' },
   secondary: { face: 'surface', depth: 'outline', text: 'primary' },
   success: { face: 'successFill', depth: 'successDepth', text: 'onSuccessFill' },
   danger: { face: 'errorFill', depth: 'errorDepth', text: 'onErrorFill' },
@@ -46,10 +48,11 @@ const variantColors: Record<ButtonVariant, { face: string; depth: string; text: 
   ghost: { face: 'transparent', depth: 'transparent', text: 'primary' },
 };
 
-// Size configurations
+// Size configurations. Since the 2026-11 redesign a button is a flat pill that gives a little under the finger; the
+// press depth edge of the 2026-10 look is gone (depth 0).
 const sizeConfig: Record<ButtonSize, { height: number; radius: number; depth: number }> = {
-  lg: { height: 56, radius: 16, depth: elevation.depth.button },
-  sm: { height: 48, radius: 16, depth: elevation.depth.button },
+  lg: { height: 54, radius: 27, depth: 0 },
+  sm: { height: 48, radius: 24, depth: 0 },
 };
 
 // Only what does not depend on props or theme lives here; sizes and colours are applied inline per render.
@@ -58,10 +61,6 @@ const styles = StyleSheet.create({
   containerFull: { alignSelf: 'stretch', width: '100%' },
   pressable: { position: 'relative', overflow: 'visible' },
   pressableFull: { position: 'relative', overflow: 'visible', width: '100%' },
-  // Depth at the bottom (§5); face stays in normal flow so non-fullWidth buttons size to their label.
-  // The pressable reserves the depth edge as bottom padding, so the depth layer fills the rest and follows the face
-  // when a large system font makes the face grow past its minimum height.
-  depth: { position: 'absolute', bottom: 0, start: 0, end: 0 },
   faceContainer: {
     overflow: 'hidden',
     flexDirection: 'row',
@@ -82,14 +81,14 @@ const styles = StyleSheet.create({
 });
 
 /**
- * Button: 3D pressable component with depth animation (§5).
+ * Button: a flat pill that shrinks a little under the finger (2026-11 redesign; it replaced the 3D depth edge of §5).
  * Haptic feedback on press (light for primary variant).
  * RTL-safe: uses logical properties.
  */
 export function Button({
   title,
   onPress,
-  variant = 'primary',
+  variant = 'ink',
   size = 'lg',
   disabled = false,
   loading = false,
@@ -106,27 +105,18 @@ export function Button({
   const debounceRef = useRef(false);
   const [focused, setFocused] = useState(false);
 
-  // Reanimated shared values for depth animation
-  const translateY = useSharedValue(0);
+  // The face shrinks a little while pressed.
+  const scale = useSharedValue(1);
   const isDisabled = disabled || loading;
-
-  // §5 disabled: flat (face flush down), no visible depth edge.
-  useEffect(() => {
-    translateY.value = disabled ? config.depth : 0;
-  }, [disabled, config.depth, translateY]);
 
   const handlePressIn = () => {
     if (isDisabled) return;
     pressedRef.current = true;
     // A tap also focuses the button on web; the ring is for keyboard focus only.
     setFocused(false);
-    // Animate face down to match depth
-    translateY.value = withTiming(config.depth, {
-      duration: motion.duration.instant,
-      easing: Easing.out(Easing.cubic),
-    });
+    scale.value = withTiming(0.97, { duration: motion.duration.instant, easing: Easing.out(Easing.cubic) });
     // Haptic feedback for primary variant
-    if (variant === 'primary' && !loading) {
+    if ((variant === 'primary' || variant === 'ink') && !loading) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {
         // Web and some platforms don't support haptics
       });
@@ -135,8 +125,7 @@ export function Button({
 
   const handlePressOut = () => {
     pressedRef.current = false;
-    // Spring back up
-    translateY.value = withSpring(0, motion.spring.press);
+    scale.value = withSpring(1, motion.spring.press);
   };
 
   const handlePress = (e: GestureResponderEvent) => {
@@ -153,11 +142,10 @@ export function Button({
 
   // Animate text and other content
   const animatedFaceStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: translateY.value }],
+    transform: [{ scale: scale.value }],
   }));
 
   const faceColor = disabled ? theme.colors.disabledFace : theme.colors[colors.face as keyof typeof theme.colors];
-  const depthColor = disabled ? 'transparent' : theme.colors[colors.depth as keyof typeof theme.colors];
   const textColor = disabled ? theme.colors.disabledText : theme.colors[colors.text as keyof typeof theme.colors];
 
   const dotStyle = [styles.dot, { backgroundColor: textColor }];
@@ -165,7 +153,7 @@ export function Button({
   return (
     <View style={fullWidth ? styles.containerFull : styles.container}>
       <Pressable
-        style={[fullWidth ? styles.pressableFull : styles.pressable, { paddingBottom: config.depth }]}
+        style={fullWidth ? styles.pressableFull : styles.pressable}
         onPressIn={handlePressIn}
         onPressOut={handlePressOut}
         onPress={handlePress}
@@ -193,9 +181,6 @@ export function Button({
             pointerEvents="none"
             style={[styles.focusRing, { borderRadius: config.radius + 5, borderColor: theme.colors.focusRing }]}
           />
-        )}
-        {!disabled && (
-          <View style={[styles.depth, { top: config.depth, borderRadius: config.radius, backgroundColor: depthColor }]} />
         )}
 
         {/* Face layer (animates down on press) */}

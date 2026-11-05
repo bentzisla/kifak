@@ -164,7 +164,7 @@ export function TileBuilder({ tiles, script, disabled, onChange, verdict }: Prop
         ))}
       </View>
       <View style={[styles.secondRule, { backgroundColor: c.border }]} />
-      <View style={[styles.bank, { backgroundColor: c.bgSunken }]}>
+      <View style={styles.bank}>
         {tiles.map((t, i) => {
           const used = placedSet.has(i);
           return (
@@ -236,9 +236,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   secondRule: { height: 1, marginTop: 34, marginBottom: space.s6, opacity: 0.9 },
+  // The bank is open paper, its tiles centred under the answer lines (the mockups' sentence builder).
   bank: {
     flexDirection: rowFromRight,
     flexWrap: 'wrap',
+    justifyContent: 'center',
     gap: space.tileGapH,
     rowGap: space.tileGapV,
     padding: space.s4,

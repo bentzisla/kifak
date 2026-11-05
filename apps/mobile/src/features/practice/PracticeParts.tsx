@@ -1,11 +1,11 @@
 import type { Lesson } from '@app/content-schema';
-import { PRACTICE_MAX_ITEMS } from '@app/core';
+import { PRACTICE_MAX_ITEMS, isDue, resolveGender, retrievability } from '@app/core';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
-import { readingLessons, soundLessons, useAppStore } from '@/data';
-import { AppText, Button, Card, Icon, useTheme } from '@/ui';
+import { lexicon, readingLessons, reviewStatesOf, soundLessons, useAppStore } from '@/data';
+import { AppText, Button, Card, Icon, fonts, useTheme } from '@/ui';
 
 /** ~20 seconds per exercise, 1.2 exercises per item, rounded up. */
 const minutesFor = (items: number) => Math.max(1, Math.round((Math.min(items, PRACTICE_MAX_ITEMS) * 1.2 * 20) / 60));
@@ -48,73 +48,87 @@ export function ReviewCard() {
   const none = learned === 0;
   const allDone = !none && dueCount === 0;
   const session = Math.min(dueCount, PRACTICE_MAX_ITEMS);
-  const countText =
-    dueCount === 1 ? 'מילה אחת מחכה לחזרה' : `${dueCount} מילים מחכות לחזרה`;
-
-  const filled = !none && !allDone;
-  const fg = filled ? 'onPrimaryFill' : 'text';
-  const muted = filled ? 'onPrimaryFillMuted' : 'textSecondary';
+  const countText = dueCount === 1 ? 'מילה אחת מתחילה להישכח' : `${dueCount} מילים מתחילות להישכח`;
+  const title = none ? 'חזרה' : allDone ? 'אין מילים לחזרה היום' : `חזרה של ${minutesFor(session)} דקות`;
 
   return (
-    <View
-      testID="practice-hero"
-      style={{
-        backgroundColor: filled ? theme.colors.primaryFill : theme.colors.surface,
-        borderWidth: filled ? 0 : 1,
-        borderColor: theme.colors.border,
-        borderRadius: theme.radius.xl,
-        padding: theme.space.s6,
-        gap: theme.space.s4,
-      }}
-    >
-      <AppText variant="heSmall" color={muted}>
-        חזרה
-      </AppText>
+    <View testID="practice-hero" style={{ gap: theme.space.s3 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: theme.space.s3, flexWrap: 'wrap' }}>
+        <AppText variant="heH3" testID={allDone ? 'practice-done' : undefined}>
+          {title}
+        </AppText>
+        {!none && !allDone ? (
+          <AppText variant="heSmall" color="textSecondary" testID="practice-count">
+            {countText}
+          </AppText>
+        ) : null}
+      </View>
       {none ? (
         <AppText variant="heBody" color="textSecondary" testID="practice-empty">
           עוד אין מה לתרגל. אחרי השיעור הראשון נתחיל לחזור על מה שלמדת.
         </AppText>
       ) : allDone ? (
-        <View style={{ gap: theme.space.s2 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
-            <Icon name="checkCircle" size={28} color="success" />
-            <AppText variant="heH2" testID="practice-done" style={{ flex: 1 }}>
-              אין מילים לחזרה היום.
-            </AppText>
-          </View>
-          <AppText variant="heBody" color="textSecondary">
-            אפשר לתרגל את המילים הקשות לך.
-          </AppText>
-        </View>
+        <AppText variant="heSmall" color="textSecondary">
+          אפשר לתרגל את המילים הקשות לך.
+        </AppText>
       ) : (
-        <View style={{ gap: theme.space.s1 }}>
-          <AppText variant="heDisplay" color={fg} style={{ fontVariant: ['tabular-nums'] }} accessibilityElementsHidden importantForAccessibility="no">
-            {`⁦${dueCount}⁩`}
-          </AppText>
-          <AppText variant="heBodyStrong" color={fg} testID="practice-count">
-            {countText}
-          </AppText>
-          <AppText variant="heSmall" color={muted}>
-            {dueCount > PRACTICE_MAX_ITEMS
-              ? `${session} מתוך ${dueCount}, כ-${minutesFor(session)} דקות`
-              : `כ-${minutesFor(session)} דקות`}
-          </AppText>
-        </View>
+        <FadingWords />
       )}
       {empty && (
-        <AppText variant="heBody" color={filled ? 'onPrimaryFill' : 'error'}>
+        <AppText variant="heBody" color="error">
           לא הצלחנו להכין חזרה כרגע.
         </AppText>
       )}
-      <Button
-        testID="start-review"
-        title={allDone ? 'תרגול נוסף' : 'התחלת החזרה'}
-        size="lg"
-        variant={filled ? 'secondary' : 'primary'}
-        fullWidth
-        disabled={none || busy}
-        onPress={start}
-      />
+      {!none ? (
+        <Button
+          testID="start-review"
+          title={allDone ? 'תרגול נוסף' : dueCount > PRACTICE_MAX_ITEMS ? `חזרה על ${session} מתוך ${dueCount}` : 'התחלת החזרה'}
+          size="sm"
+          variant={allDone ? 'secondary' : 'ink'}
+          fullWidth
+          disabled={busy}
+          onPress={start}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+/**
+ * The due words themselves, the three closest to being forgotten, each with a small strength meter like signal bars
+ * (docs/plans/2026-11-redesign.md, screen 1), instead of a bare count.
+ */
+function FadingWords() {
+  const { theme } = useTheme();
+  const c = theme.colors;
+  const cards = useAppStore((s) => s.cards);
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const words = useMemo(() => {
+    const now = new Date();
+    return reviewStatesOf(cards)
+      .filter((st) => isDue(st.card, now) && lexicon[st.itemId])
+      .map((st) => ({ id: st.itemId, r: retrievability(st.card, now) }))
+      .sort((a, b) => a.r - b.r)
+      .slice(0, 3);
+  }, [cards]);
+  if (words.length === 0) return null;
+  return (
+    <View style={{ flexDirection: 'row', gap: theme.space.s2 }} testID="practice-words">
+      {words.map((w) => {
+        const bars = Math.max(1, Math.min(4, Math.ceil(w.r * 4)));
+        return (
+          <View key={w.id} style={{ flex: 1, borderRadius: 16, borderWidth: 1, borderColor: c.border, paddingHorizontal: theme.space.s2, paddingVertical: theme.space.s2, alignItems: 'center', gap: 2 }}>
+            <Text numberOfLines={1} adjustsFontSizeToFit accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: 20, lineHeight: 34, color: c.text, writingDirection: 'rtl' }}>
+              {resolveGender(lexicon[w.id]!.text, gender).ar}
+            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 2, height: 12 }} accessibilityLabel={`חוזק ${bars} מתוך 4`}>
+              {[1, 2, 3, 4].map((i) => (
+                <View key={i} style={{ width: 4, height: 3 + i * 2.25, borderRadius: 1, backgroundColor: i <= bars ? c.text : c.border }} />
+              ))}
+            </View>
+          </View>
+        );
+      })}
     </View>
   );
 }

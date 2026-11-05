@@ -1,11 +1,13 @@
-import { doneReviewSteps, isReadingUnitId, lessonNameHe, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
+import { doneReviewSteps, isReadingUnitId, lessonNameHe, resolveGender, stepIdOf, stepOpens, stepStatus, type PathStep, type StepStatus } from '@app/core';
 import { Image } from 'expo-image';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
-import { AccentProvider, AppText, Card, Icon, ProgressBar, Screen, accentForUnit, elevation, surfaceShadow, useNow, useTheme } from '@/ui';
+import { course, finishedSectionId, getLesson, getUnit, lexicon, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
+import { AccentProvider, AppText, Card, Icon, ProgressBar, Screen, accentForUnit, elevation, fonts, surfaceShadow, useNow, useTheme } from '@/ui';
+import { endEdge, endPadding, textAlignStart } from '@/features/lesson/components/layout';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
@@ -14,11 +16,13 @@ import { NudgeCard } from '@/features/friends/NudgeCard';
 import { MoreToPractice, ReviewCard } from '@/features/practice/PracticeParts';
 import { TipBody } from '@/features/lesson/components/TipBody';
 import { UpdatePrompt } from '@/features/update/UpdatePrompt';
-import { characterImages, hasCharacterArt } from '@/features/characters/art';
+import { characterImages } from '@/features/characters/art';
 import { canDoShort } from './canDo';
-import { unitHost } from './unitHost';
+import { LESSON_MINUTES } from './continueHero';
+import { useUnitHost } from './useUnitHost';
 import { CatchUpCard } from './CatchUpCard';
 import { ContinuePath, unitLabelHe, useContinueAction, useReviewFirst } from './ContinuePath';
+import { WeekStrip } from './WeekStrip';
 import { WhatsNew } from './WhatsNew';
 
 type Item = { step: PathStep; index: number };
@@ -90,35 +94,6 @@ function CultureNote({ title, body, testID }: { title: string; body: string; tes
   );
 }
 
-function Node({ state }: { state: UnitState }) {
-  const { theme } = useTheme();
-  const c = theme.colors;
-  const bg = state === 'done' ? c.successFill : state === 'current' ? c.primaryFill : c.bgSunken;
-  const border = state === 'done' ? c.successFill : state === 'current' ? c.primaryFill : c.border;
-  return (
-    <View
-      style={{
-        width: 28,
-        height: 28,
-        borderRadius: 14,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: bg,
-        borderWidth: 2,
-        borderColor: border,
-      }}
-    >
-      {state === 'done' ? (
-        <Icon name="check" size={14} color="onSuccessFill" strokeWidth={3} />
-      ) : state === 'current' ? (
-        <Icon name="play" size={12} color="onPrimaryFill" strokeWidth={3} />
-      ) : state === 'locked' ? (
-        <Icon name="lock" size={12} color="disabledText" />
-      ) : null}
-    </View>
-  );
-}
-
 /** "בוקר טוב" / "צהריים טובים" / "ערב טוב" / "לילה טוב" by the hour, with the learner's name when there is one. */
 export function greetingHe(hour: number, name?: string | null): string {
   const part = hour >= 5 && hour < 12 ? 'בוקר טוב' : hour >= 12 && hour < 17 ? 'צהריים טובים' : hour >= 17 && hour < 22 ? 'ערב טוב' : 'לילה טוב';
@@ -138,24 +113,10 @@ function TodayHeader() {
         {greetingHe(new Date(now).getHours(), name)}
       </AppText>
       <SyncHint />
-      <View
-        testID="learn-streak"
-        accessible
-        accessibilityLabel={`רצף: ${streak} ימים`}
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: theme.space.s2,
-          minHeight: 36,
-          paddingHorizontal: theme.space.s4,
-          borderRadius: theme.radius.pill,
-          // A label (no border): only buttons carry an outline (Ben's report 2026-10-21).
-          backgroundColor: theme.colors.bgSunken,
-        }}
-      >
+      <View testID="learn-streak" accessible accessibilityLabel={`רצף: ${streak} ימים`} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s1, minHeight: 36 }}>
         <Icon name="flame" size={18} color="streak" />
         <AppText variant="heBodyStrong" color="streakText" maxFontSizeMultiplier={1.4} style={{ fontVariant: ['tabular-nums'] }}>
-          {String(streak)}
+          {streak === 1 ? 'יום אחד' : `${streak} ימים`}
         </AppText>
       </View>
     </View>
@@ -201,7 +162,7 @@ function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: Ste
   const { theme } = useTheme();
   const c = theme.colors;
   const done = status === 'done';
-  const current = status === 'current' || status === 'new';
+  const current = status === 'current';
   return (
     <View
       style={{
@@ -210,17 +171,21 @@ function StepNode({ kind, status }: { kind: 'lesson' | 'checkpoint'; status: Ste
         borderRadius: 16,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: done ? c.successFill : current ? c.surface : c.bgSunken,
-        borderWidth: current ? 2 : done ? 0 : 1,
-        borderColor: current ? c.primary : c.border,
+        backgroundColor: done || current ? c.primaryFill : c.bg,
+        borderWidth: done || current ? 0 : 2,
+        borderColor: c.border,
+        // The current step wears a soft halo of the unit's colour (docs/plans/2026-11-redesign.md, screen 2).
+        ...(current ? { outlineWidth: 5, outlineColor: c.primarySoft, outlineStyle: 'solid' as const } : {}),
       }}
     >
-      <Icon
-        name={done ? 'check' : kind === 'checkpoint' ? 'flag' : status === 'new' ? 'sparkles' : current ? 'play' : 'lock'}
-        size={done ? 16 : 14}
-        color={done ? 'onSuccessFill' : current ? 'primary' : 'textTertiary'}
-        strokeWidth={done ? 3 : 2.25}
-      />
+      {done || current || status === 'new' || kind === 'checkpoint' ? (
+        <Icon
+          name={done ? 'check' : current ? 'play' : status === 'new' ? 'sparkles' : 'flag'}
+          size={done ? 16 : 14}
+          color={done || current ? 'onPrimaryFill' : 'textTertiary'}
+          strokeWidth={done ? 3 : 2.25}
+        />
+      ) : null}
     </View>
   );
 }
@@ -263,11 +228,18 @@ function PathRow({
   const lesson = isLesson ? getLesson(lessonId) : undefined;
   const title = isLesson ? lesson?.titleHe?.trim() || lessonNameHe(lessonId, lesson?.type) : 'נקודת ביקורת';
   const tappable = status !== 'locked';
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  // What the lesson teaches, in Arabic, under its name: the path reads as a phrasebook (docs/plans/2026-11-redesign.md, screen 2).
+  const arabic = status === 'locked' ? '' : (lesson?.newItems ?? [])
+    .filter((id) => !id.startsWith('g.') && lexicon[id])
+    .slice(0, 3)
+    .map((id) => resolveGender(lexicon[id]!.text, gender).ar)
+    .join(' · ');
   const stateLabel =
     status === 'done'
       ? best !== undefined
-        ? `דיוק ${Math.round(best * 100)}%`
-        : ''
+        ? `הושלם · דיוק ${Math.round(best * 100)}%`
+        : 'הושלם'
       : status === 'new'
         ? 'שיעור השלמה · חדש'
         : status === 'current'
@@ -276,7 +248,7 @@ function PathRow({
             ? 'קודם חזרה קצרה'
             : 'קודם רענון סוף החלק'
           : isLesson
-            ? 'השיעור הבא'
+            ? ''
             : 'סוף היחידה'
         : '';
   const testID = `lesson-row-${isLesson ? lessonId : `checkpoint-${step.kind === 'checkpoint' ? step.unitId : ''}`}`;
@@ -294,19 +266,29 @@ function PathRow({
       style={{
         flexDirection: 'row',
         alignItems: 'center',
-        gap: theme.space.s4,
-        minHeight: status === 'current' ? 64 : 52,
-        paddingHorizontal: theme.space.s3,
-        paddingVertical: status === 'current' ? theme.space.s3 : 0,
-        borderRadius: theme.radius.lg,
-        backgroundColor: status === 'current' ? c.primarySoft : 'transparent',
+        gap: theme.space.s3,
+        minHeight: 56,
+        paddingHorizontal: theme.space.s2,
+        paddingVertical: theme.space.s2,
+        borderRadius: 20,
+        backgroundColor: status === 'current' ? c.bgSunken : 'transparent',
       }}
     >
       <StepNode kind={isLesson ? 'lesson' : 'checkpoint'} status={status} />
       <View style={{ flex: 1 }}>
-        <AppText variant="heBodyStrong" color={status === 'locked' ? 'textSecondary' : 'text'}>{title}</AppText>
-        {stateLabel ? <AppText variant="heSmall" color="textSecondary">{stateLabel}</AppText> : null}
+        <AppText variant="heBodyStrong" color={status === 'locked' ? 'textTertiary' : 'text'}>{title}</AppText>
+        {arabic ? (
+          <Text numberOfLines={1} accessibilityLanguage="ar" style={{ fontFamily: fonts.fontAr[500], fontSize: 16, lineHeight: 28, color: c.textSecondary, writingDirection: 'rtl', textAlign: textAlignStart }}>
+            {arabic}
+          </Text>
+        ) : null}
+        {stateLabel ? <AppText variant="heCaption" color="textSecondary">{stateLabel}</AppText> : null}
       </View>
+      {status === 'current' && isLesson && !reviewFirst ? (
+        <View style={{ backgroundColor: c.primaryFill, borderRadius: 14, paddingHorizontal: theme.space.s3, paddingVertical: 4 }}>
+          <AppText variant="heCaption" color="onPrimaryFill" style={{ fontFamily: 'Heebo_800ExtraBold' }}>{`${LESSON_MINUTES} דק׳`}</AppText>
+        </View>
+      ) : null}
     </Pressable>
   );
 }
@@ -384,45 +366,57 @@ function SectionRefreshRow({ state, count, onOpen }: { state: 'locked' | 'curren
 }
 
 /**
- * A unit's cover on the path (docs/plans/2026-11-redesign.md §4, stage 2): the unit's colour, its number and name on the
- * start side, and its host character on the other side. Text and figure sit in separate zones, so a title can never fall
- * on the art (Ben, 2026-11-05). A locked unit's cover is the soft tint of its colour.
+ * A unit's cover on the path (docs/plans/2026-11-redesign.md, screen 2): the unit's colour with its number and name on
+ * the start side and a key word in Arabic on the other. A finished or locked unit folds to a slim band (a locked one
+ * faded); the open unit is a tall cover with its host character behind a fade of its colour, so a title never sits on
+ * the art (Ben, 2026-11-05).
  */
-function UnitCover({ unitId, label, title, locked }: { unitId: string; label: string; title: string; locked: boolean }) {
+function UnitCover({ unitId, label, title, state, big }: { unitId: string; label: string; title: string; state: UnitState; big: boolean }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const host = useMemo(() => {
-    const unit = getUnit(unitId);
-    return unit ? unitHost(unit.lessons.map(getLesson), unit.checkpoint?.turns, hasCharacterArt) : undefined;
-  }, [unitId]);
+  const gender = useAppStore((s) => s.prefs.addressGender);
+  const host = useUnitHost(big ? unitId : undefined);
   const art = host ? characterImages(host, 'idle') : undefined;
-  return (
-    <View
-      testID={`unit-cover-${unitId}`}
-      style={{
-        height: 104,
-        borderRadius: theme.radius.lg,
-        backgroundColor: locked ? c.primarySoft : c.primaryFill,
-        overflow: 'hidden',
-        flexDirection: 'row',
-      }}
-    >
-      <View style={{ flex: 1, justifyContent: 'flex-end', paddingHorizontal: theme.space.s5, paddingVertical: theme.space.s4, gap: 2 }}>
-        <AppText variant="heCaption" color={locked ? 'onPrimarySoft' : 'onPrimaryFillMuted'}>{label}</AppText>
-        <AppText variant="heH2" color={locked ? 'onPrimarySoft' : 'onPrimaryFill'} numberOfLines={2}>
-          {title}
-        </AppText>
+  const keyId = (getUnit(unitId)?.newItems ?? []).find((id) => !id.startsWith('g.') && lexicon[id]);
+  const keyWord = keyId ? resolveGender(lexicon[keyId]!.text, gender).ar : undefined;
+  const fade = state === 'locked' ? 0.55 : 1;
+  const arStyle = { fontFamily: fonts.fontAr[500], color: c.onPrimaryFill, writingDirection: 'rtl' as const };
+  if (!big) {
+    return (
+      <View
+        testID={`unit-cover-${unitId}`}
+        style={{ minHeight: 64, borderRadius: 22, backgroundColor: c.primaryFill, opacity: fade, flexDirection: 'row', alignItems: 'center', paddingHorizontal: theme.space.s5, gap: theme.space.s3 }}
+      >
+        <View style={{ flex: 1, paddingVertical: theme.space.s2 }}>
+          <AppText variant="heCaption" color="onPrimaryFillMuted">{label}</AppText>
+          <AppText variant="heBodyStrong" color="onPrimaryFill" numberOfLines={2}>{title}</AppText>
+        </View>
+        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: 24, lineHeight: 42, maxWidth: '45%' }]}>{keyWord}</Text> : null}
       </View>
+    );
+  }
+  return (
+    <View testID={`unit-cover-${unitId}`} style={{ height: 168, borderRadius: 28, backgroundColor: c.primaryFill, overflow: 'hidden', opacity: fade }}>
       {art ? (
-        <View style={{ width: 112 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Image
-            source={art.full}
-            contentFit="contain"
-            contentPosition="bottom"
-            style={{ position: 'absolute', bottom: -24, start: 0, end: -6, height: 126, opacity: locked ? 0.55 : 1 }}
-          />
+        <View style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Image source={art.full} contentFit="contain" contentPosition="bottom" style={{ position: 'absolute', bottom: -36, [endEdge]: -10, width: 170, height: 200 }} />
+          {/* The fade of the unit's colour between the text and the figure. */}
+          <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none">
+            <Defs>
+              <LinearGradient id={`fade-${unitId}`} x1="1" y1="0" x2="0" y2="0">
+                <Stop offset="0.42" stopColor={c.primaryFill} stopOpacity={1} />
+                <Stop offset="0.7" stopColor={c.primaryFill} stopOpacity={0} />
+              </LinearGradient>
+            </Defs>
+            <Rect x="0" y="0" width="100%" height="100%" fill={`url(#fade-${unitId})`} />
+          </Svg>
         </View>
       ) : null}
+      <View style={{ flex: 1, justifyContent: 'flex-end', padding: theme.space.s5, [endPadding]: art ? 150 : theme.space.s5 }}>
+        <AppText variant="heCaption" color="onPrimaryFillMuted">{label}</AppText>
+        <AppText variant="heH2" color="onPrimaryFill" numberOfLines={2}>{title}</AppText>
+        {keyWord ? <Text accessibilityLanguage="ar" numberOfLines={1} style={[arStyle, { fontSize: 36, lineHeight: 60, textAlign: textAlignStart }]}>{keyWord}</Text> : null}
+      </View>
     </View>
   );
 }
@@ -457,7 +451,7 @@ function UnitCard({
   catchUp: readonly string[];
   catchUpRef: RefObject<View | null>;
 }) {
-  const { theme, colorScheme } = useTheme();
+  const { theme } = useTheme();
   const c = theme.colors;
   const unit = getUnit(unitId);
   // ADR 0019 §2: finished review steps stay on the path; the one that stands now is the current row.
@@ -497,32 +491,24 @@ function UnitCard({
       (contentStatus.state === 'missing' && contentStatus.reason !== 'unpublished' && (kept || state !== 'locked')));
 
   return (
-    <View testID={`unit-header-${unitId}`} style={{ flexDirection: 'row', gap: theme.space.s4, alignItems: 'stretch' }}>
-      {/* timeline rail: a hairline through the node of every unit */}
-      <View style={{ width: 26, alignItems: 'center' }}>
-        <View style={{ position: 'absolute', top: 0, bottom: 0, width: 2, backgroundColor: c.border }} />
-        <View style={{ marginTop: 20 }}>
-          <Node state={state} />
-        </View>
-      </View>
-
-      <View
-        style={{
-          flex: 1,
-          marginBottom: theme.space.s5,
-          borderRadius: theme.radius.lg,
-          backgroundColor: soon ? c.bgSunken : c.surface,
-          ...(soon ? {} : colorScheme === 'dark' ? { borderWidth: 1, borderColor: c.border } : surfaceShadow(elevation.shadowMd, colorScheme)),
-        }}
-      >
+    <View testID={`unit-header-${unitId}`}>
+      <View style={{ marginBottom: theme.space.s3, borderRadius: 22, backgroundColor: soon ? c.bgSunken : 'transparent' }}>
         <Pressable
           disabled={soon}
           onPress={() => setOverride(!expanded)}
           accessibilityRole={soon ? undefined : 'button'}
           accessibilityState={{ expanded: soon ? undefined : expanded, disabled: soon }}
-          style={{ padding: theme.space.s5, gap: theme.space.s2 }}
+          style={{ padding: soon ? theme.space.s5 : 0, gap: theme.space.s2 }}
         >
-          {soon ? null : <UnitCover unitId={unitId} label={label} title={title} locked={state === 'locked'} />}
+          {soon ? null : (
+            <UnitCover
+              unitId={unitId}
+              label={state === 'done' ? `${label} · הושלמה` : state === 'current' ? `${label} · ${doneCount} מתוך ${items.length}` : label}
+              title={title}
+              state={state}
+              big={expanded}
+            />
+          )}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.s3 }}>
             <View style={{ flex: 1, gap: 2 }}>
               {soon ? (
@@ -581,20 +567,18 @@ function UnitCard({
               </View>
             ) : (
               <>
-                {/* Locked and finished units say nothing more than their name (vibe-coded audit, finding 11). */}
-                {state === 'current' && !expanded ? <AppText variant="heSmall" color="textSecondary">{`${doneCount}/${items.length}`}</AppText> : null}
-                <View style={{ transform: [{ rotate: expanded ? '180deg' : '0deg' }] }}>
-                  <Icon name="chevronDown" size={20} color="textSecondary" />
-                </View>
+                {/* The cover is the header: it says the unit's state, a tap opens or folds it. The count stays for screen readers. */}
+                <AppText variant="heCaption" style={{ position: 'absolute', opacity: 0 }} accessibilityElementsHidden importantForAccessibility="no">{`${doneCount}/${items.length}`}</AppText>
               </>
             )}
           </View>
         </Pressable>
 
         {expanded && (
-          <View style={{ paddingHorizontal: theme.space.s5, paddingBottom: theme.space.s5, gap: theme.space.s4 }}>
-            <ProgressBar ratio={items.length ? doneCount / items.length : 0} variant="thin" />
-            <View style={{ gap: theme.space.s2 }}>
+          <View style={{ paddingHorizontal: theme.space.s1, paddingTop: theme.space.s3, paddingBottom: theme.space.s3, gap: theme.space.s4 }}>
+            <View style={{ gap: theme.space.s1 }}>
+              {/* The lessons hang on a dashed seam (the mockups' path). */}
+              <View style={{ position: 'absolute', top: 24, bottom: 24, start: theme.space.s2 + 15, borderStartWidth: 2, borderStyle: 'dashed', borderColor: c.border }} />
               {items.map(({ step, index }) => (
                 <View key={index} style={{ gap: theme.space.s2 }}>
                   <PathRow
@@ -877,7 +861,10 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
       <View style={{ gap: theme.space.s5, paddingBottom: theme.space.s9 }}>
         {variant === 'today' ? (
           <>
-            <TodayHeader />
+            <View style={{ gap: theme.space.s4 }}>
+              <TodayHeader />
+              <WeekStrip />
+            </View>
             <AccountNotice />
             <NudgeCard onGo={onContinue} />
             <CatchUpCard onOpen={openStep} />
@@ -893,8 +880,8 @@ function LearnScreen({ variant }: { variant: 'today' | 'path' }) {
             <MoreToPractice />
           </>
         ) : (
-          <AppText variant="heH1" accessibilityRole="header">
-            מסלול
+          <AppText variant="heDisplay" accessibilityRole="header">
+            המסלול
           </AppText>
         )}
 

@@ -13,3 +13,4 @@ export { onConnectionChange } from './packs/network';
 export { clearReports, enqueueReport, flushReports, setReportTransport } from './reports/runtime';
 export type { ReportTransport } from './reports/queue';
 export { ReportTransportError } from './reports/queue';
+export { reviewStatesOf } from './reviewable';
