@@ -26,14 +26,16 @@ function ArabicChoices({
   disabled,
   result,
   onAnswerChange,
-}: Shared & Pick<ExerciseProps, 'gender' | 'showTranslit' | 'disabled' | 'result' | 'onAnswerChange'>) {
+  readingDrill,
+}: Shared & Pick<ExerciseProps, 'gender' | 'showTranslit' | 'disabled' | 'result' | 'onAnswerChange' | 'readingDrill'>) {
   return (
     <ChoiceList
       items={options.map((o, i) => {
         const r = bothForms ? bothGenders(o) : resolveGender(o, gender);
         return {
           key: String(i),
-          audio: o,
+          // A reading drill (ADR 0025 §10) asks for the spelling: the options' sound would answer it, so it waits for the result.
+          audio: readingDrill && !result ? undefined : o,
           a11y: `${r.heTranslit}, ערבית`,
           node: <ArabicBlock text={o} gender={gender} showTranslit={showTranslit} size={showTranslit ? 'S' : 'M'} glossable asPhrase bothForms={bothForms} />,
         };
@@ -49,7 +51,7 @@ function ArabicChoices({
 export function TranslateSelect({ exercise, ...rest }: ExerciseProps<'translate_select'>) {
   return (
     <View style={styles.wrap}>
-      <Prompt>איך אומרים:</Prompt>
+      <Prompt>{rest.readingDrill ? 'איך כותבים:' : 'איך אומרים:'}</Prompt>
       <GlossableHebrew text={exercise.promptHe} variant="heH2" style={{ textAlign: 'auto' }} />
       <ArabicChoices options={exercise.options} answer={exercise.answer} bothForms {...rest} />
     </View>

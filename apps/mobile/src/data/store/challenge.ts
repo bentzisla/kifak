@@ -2,6 +2,7 @@ import { lessonOrder, type Exercise, type Lesson } from '@app/content-schema';
 import {
   emptyChallengeState,
   isCheckpointLessonId,
+  isReadingUnitId,
   isLeech,
   isUnlearned,
   isReviewLessonId,
@@ -48,7 +49,7 @@ export type ChallengeSlice = {
    *  - `levels`: the challenge level of each skill (`challengeState`); all 0 when `prefs.challenge` is 'gentle';
    *  - `lexicon` and `lessonType`: what the challenge transforms read (`real_life` lessons are never transformed);
    *  - `medianLatencyMs`: the learner's median answer time per exercise kind, for the easy / slow FSRS grades;
-   *  - a unit test (ADR 0008 §6) gets `{}`: no levels, no warm-up, no medians, the authored exercises as they are;
+   *  - a unit test (ADR 0008 §6) and a reading lesson (ADR 0025 §10) get `{}`: no levels, no warm-up, no medians, the authored exercises as they are;
    *  - `warmup`: 3 to 8 review exercises by review pressure (`warmupSizeFor`, ADR 0019 §2) to play before the lesson (ADR 0008 §3; the most neglected due or never-graded
    *    items, never a mastered one, ADR 0012 §4), `[]` for a checkpoint, a review, a learner with no card yet (so never
    *    in the very first lesson) and when nothing is eligible. The lesson being started is never a source of its own warm-up.
@@ -66,6 +67,9 @@ export const createChallengeSlice: StateCreator<AppState, [], [], ChallengeSlice
   sessionOptionsFor(lesson, now = new Date()) {
     // A unit test (ADR 0008 §6) plays the authored exercises as they are: no warm-up, no levels, no transforms, no latency grades.
     if (isUnitTestLessonId(lesson.id)) return {};
+    // A reading lesson (ADR 0025 §10) teaches reading only: no warm-up of earlier vocabulary (in letters not taught yet),
+    // no challenge transforms, no remedy card, the authored drill as it is.
+    if (isReadingUnitId(unitIdOfLessonId(lesson.id) ?? '')) return {};
     const { prefs, challengeState, latencyHistory, cards, steps, path, lessonProgress, introduced, confusionPairs } = get();
     const states = reviewStatesOf(cards);
     const contrastPartners = partnersOf(confusionPairs);
