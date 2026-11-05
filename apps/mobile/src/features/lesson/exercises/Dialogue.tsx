@@ -340,6 +340,7 @@ function ChatHeader({ cast, title, status, counter }: { cast: CharacterLike[]; t
 }
 
 function TypingRow({ id, name, first, colors }: { id: string; name: string; first: boolean; colors: Colors }) {
+  const paper = useTheme().colorScheme === 'dark' ? colors.surface : colors.bgSunken;
   return (
     <View style={[styles.turn, { alignSelf: alignStart, marginTop: first ? space.s3 : 0 }]} testID="dialogue-typing" accessibilityLabel={`${name}, מקליד`}>
       {first ? (
@@ -349,7 +350,7 @@ function TypingRow({ id, name, first, colors }: { id: string; name: string; firs
       ) : null}
       <View style={styles.charRow}>
         {first ? <Avatar id={id} label={name} size={32} talking /> : <View style={{ width: 32 }} />}
-        <View style={[styles.bubble, { backgroundColor: colors.bgSunken, flexDirection: rowFromRight, gap: 5, paddingVertical: space.s4 }]}>
+        <View style={[styles.bubble, { backgroundColor: paper, flexDirection: rowFromRight, gap: 5, paddingVertical: space.s4 }]}>
           {[0, 1, 2].map((k) => (
             <View key={k} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.textTertiary, opacity: 0.7 }} />
           ))}
@@ -404,6 +405,8 @@ function Turn({
   onReplay?: () => void;
   onReplaySlow?: () => void;
 }) {
+  // Sunken paper in light; in dark the sunken tone is darker than the page, so the bubble takes the raised surface.
+  const paper = useTheme().colorScheme === 'dark' ? colors.surface : colors.bgSunken;
   const side = atEnd ? (alignStart === 'flex-end' ? 'flex-start' : 'flex-end') : alignStart;
   const verdict = result && result !== 'skipped' ? result.verdict : undefined;
   // The learner's own lines (and a second speaker of a narrated scene) sit on the other side, in the soft unit tint.
@@ -443,7 +446,7 @@ function Turn({
       style={[
         styles.bubble,
         // The mockup's chat: characters on the sunken paper, your own lines on a soft tint of the unit colour, both in ink.
-        { backgroundColor: filled ? colors.primarySoft : colors.bgSunken },
+        { backgroundColor: filled ? colors.primarySoft : paper },
         corner,
       ]}
     >

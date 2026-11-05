@@ -64,8 +64,8 @@ export function SegmentedControl<T extends string | number | boolean | null>({
             onPress={() => onChange(o.value)}
             style={[
               {
-                ...(compact ? { minHeight: 36, paddingHorizontal: 12 } : { flexGrow: 1, flexBasis: 0, minHeight: 44, paddingHorizontal: 8 }),
-                minWidth: 44,
+                ...(compact ? { minHeight: 36, paddingHorizontal: 10 } : { flexGrow: 1, flexBasis: 0, minHeight: 44, paddingHorizontal: 8 }),
+                minWidth: compact ? 38 : 44,
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderRadius: compact ? 18 : radius.sm,

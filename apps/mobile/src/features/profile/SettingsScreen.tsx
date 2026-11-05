@@ -154,8 +154,10 @@ function useSpeechStatus(enabled: boolean): SpeechStatus | undefined {
 }
 
 export function SettingsScreen() {
-  const { theme } = useTheme();
+  const { theme, colorScheme } = useTheme();
   const router = useRouter();
+  // The groups sit on sunken paper in light; in dark the sunken tone is darker than the page, so they take the surface.
+  const groupBg = colorScheme === 'dark' ? { backgroundColor: theme.colors.surface } : null;
   const prefs = useAppStore((s) => s.prefs);
   const signedIn = useAccountStore((s) => s.status === 'signed-in');
   const updatePrefs = useAppStore((s) => s.updatePrefs);
@@ -218,7 +220,7 @@ export function SettingsScreen() {
           <SettingsPreview />
 
           <SectionTitle>לימוד</SectionTitle>
-          <Card variant="soft" style={{ gap: 4, borderRadius: 18 }}>
+          <Card variant="soft" style={{ ...groupBg, gap: 4, borderRadius: 18 }}>
             <SegmentedRow
               title="מגדר פנייה"
               value={prefs.addressGender}
@@ -277,7 +279,7 @@ export function SettingsScreen() {
           </Card>
 
           <SectionTitle>שמע ודיבור</SectionTitle>
-          <Card variant="soft" style={{ gap: 4, borderRadius: 18 }}>
+          <Card variant="soft" style={{ ...groupBg, gap: 4, borderRadius: 18 }}>
             <SwitchRow
               testID="settings-audio"
               title="שמע"
@@ -336,7 +338,7 @@ export function SettingsScreen() {
           </Card>
 
           <SectionTitle>תצוגה ותזכורת</SectionTitle>
-          <Card variant="soft" style={{ gap: 4, borderRadius: 18 }}>
+          <Card variant="soft" style={{ ...groupBg, gap: 4, borderRadius: 18 }}>
             <SegmentedRow<ThemePref>
               title="מצב תצוגה"
               value={prefs.theme}
@@ -373,7 +375,7 @@ export function SettingsScreen() {
           </Card>
 
           {contentDownloadsEnabled() || reportsOn ? (
-            <Card variant="soft" style={{ paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden', borderRadius: 18 }}>
+            <Card variant="soft" style={{ ...groupBg, paddingHorizontal: 0, paddingVertical: 0, overflow: 'hidden', borderRadius: 18 }}>
               {contentDownloadsEnabled() ? (
                 <ListRow icon="download" title="אחסון ואופליין" onPress={() => router.push('/settings/storage')} divider={reportsOn} />
               ) : null}
@@ -390,7 +392,7 @@ export function SettingsScreen() {
           ) : null}
 
           <SectionTitle>אודות</SectionTitle>
-          <Card variant="soft" style={{ gap: 8, borderRadius: 18 }}>
+          <Card variant="soft" style={{ ...groupBg, gap: 8, borderRadius: 18 }}>
             <AppText variant="heSmall" color="textSecondary">
               {signedIn
                 ? 'ההתקדמות נשמרת במכשיר ומגובה בחשבון שלך. לא נאספים נתוני שימוש.'
