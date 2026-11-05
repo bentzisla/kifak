@@ -17,6 +17,7 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
+import { mk } from './mockScale';
 import { useTheme } from './theme';
 import { type, space, motion } from './tokens';
 
@@ -51,9 +52,12 @@ const variantColors: Record<ButtonVariant, { face: string; depth: string; text: 
 // Size configurations. Since the 2026-11 redesign a button is a flat pill that gives a little under the finger; the
 // press depth edge of the 2026-10 look is gone (depth 0).
 const sizeConfig: Record<ButtonSize, { height: number; radius: number; depth: number }> = {
-  lg: { height: 54, radius: 27, depth: 0 },
+  // The mockup's `.btn` (46 pt high, 15 pt heavy text on its 284 pt screen), through `mk`.
+  lg: { height: mk(46), radius: mk(23), depth: 0 },
   sm: { height: 48, radius: 24, depth: 0 },
 };
+
+const lgText = { fontFamily: 'Heebo_800ExtraBold', fontSize: mk(15), lineHeight: mk(20) };
 
 // Only what does not depend on props or theme lives here; sizes and colours are applied inline per render.
 const styles = StyleSheet.create({
@@ -194,7 +198,7 @@ export function Button({
               <View style={dotStyle} />
             </View>
           ) : (
-            <Text style={[styles.buttonText, { color: textColor }]} allowFontScaling maxFontSizeMultiplier={1.4}>
+            <Text style={[styles.buttonText, size === 'lg' && lgText, { color: textColor }]} allowFontScaling maxFontSizeMultiplier={1.4}>
               {title}
             </Text>
           )}

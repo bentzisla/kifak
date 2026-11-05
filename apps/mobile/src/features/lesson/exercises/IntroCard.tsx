@@ -5,7 +5,7 @@ import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getLesson, lexicon, useAppStore } from '@/data';
 import { useArabicAudio, useAutoPlayOnce } from '@/features/audio';
-import { AppText, Card, Icon, fonts, space, type, useReduceMotion, useTheme } from '@/ui';
+import { AppText, Card, Icon, fonts, mk, space, type, useReduceMotion, useTheme } from '@/ui';
 
 import { ArabicBlock } from '../components/ArabicBlock';
 import { alignStart, rowFromRight } from '../components/layout';
@@ -16,18 +16,16 @@ import { useSectionTranslit, useTranslitFade } from '../components/useTranslitFa
 
 /*
  * intro_card, built from the 2026-11 mockup's "מסך 3 · מילה חדשה" (docs/plans/2026-11-redesign.md; the mockup is a 284 pt
- * screen, so its sizes are ×1.3 here): the "מילה חדשה" tag, the word filling the screen in heavy ink with the highlighter
+ * screen, so its sizes go through `mk`): the "מילה חדשה" tag, the word filling the screen in heavy ink with the highlighter
  * drawn under it from right to left, the transliteration bold under it and the meaning in grey, one big play button in
  * the unit colour between "×0.7" and "שוב", and a "במשפט" box with a sentence of this lesson that uses the word.
  * No answer: the shell shows "הבנתי" at once.
  */
 
-const K = 1.3;
-
 /** The headword's size: as big as fits one line of the screen (68 pt in the mockup for a short word). */
 function headSize(ar: string): number {
   const letters = ar.replace(/[ً-ْٰ\s؟?!.،]/g, '').length;
-  if (letters <= 5) return Math.round(68 * K);
+  if (letters <= 5) return mk(68);
   if (letters <= 8) return 72;
   if (letters <= 12) return 58;
   return 46;
@@ -205,7 +203,7 @@ function Headword({ ar, glossText, gender }: { ar: string; glossText?: ArText; g
 function BigPlay({ playing, muted, onPress }: { playing: boolean; muted: boolean; onPress: () => void }) {
   const { theme } = useTheme();
   const c = theme.colors;
-  const d = Math.round(60 * K);
+  const d = mk(60);
   return (
     <Pressable
       testID="audio"
@@ -222,9 +220,9 @@ function BigPlay({ playing, muted, onPress }: { playing: boolean; muted: boolean
         opacity: muted ? 0.45 : 1,
         transform: [{ scale: pressed && !muted ? 0.95 : 1 }],
         shadowColor: c.primaryFill,
-        shadowOpacity: 0.45,
-        shadowRadius: 14,
-        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.5,
+        shadowRadius: mk(14),
+        shadowOffset: { width: 0, height: mk(8) },
         elevation: 6,
       })}
     >
@@ -232,7 +230,7 @@ function BigPlay({ playing, muted, onPress }: { playing: boolean; muted: boolean
         <Icon name="muted" size={30} color="onPrimaryFill" />
       ) : (
         // A solid play triangle (the mockup's), pointing right as on every player, nudged right to look centred.
-        <View style={{ width: 0, height: 0, marginLeft: 5, borderTopWidth: 12, borderBottomWidth: 12, borderLeftWidth: 19, borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: c.onPrimaryFill }} />
+        <View style={{ width: 0, height: 0, marginLeft: mk(3), borderTopWidth: mk(9), borderBottomWidth: mk(9), borderLeftWidth: mk(14), borderTopColor: 'transparent', borderBottomColor: 'transparent', borderLeftColor: c.onPrimaryFill }} />
       )}
     </Pressable>
   );
@@ -250,9 +248,9 @@ function Pill({ label, a11y, testID, muted, onPress, ltr }: { label: string; a11
       accessibilityLabel={a11y}
       hitSlop={6}
       style={({ pressed }) => ({
-        height: Math.round(36 * K),
-        borderRadius: Math.round(18 * K),
-        paddingHorizontal: Math.round(14 * K),
+        height: mk(36),
+        borderRadius: mk(18),
+        paddingHorizontal: mk(14),
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: colorScheme === 'dark' ? c.surface : c.bgSunken,
@@ -260,7 +258,7 @@ function Pill({ label, a11y, testID, muted, onPress, ltr }: { label: string; a11
         transform: [{ scale: pressed && !muted ? 0.95 : 1 }],
       })}
     >
-      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: 16, color: c.text, writingDirection: ltr ? 'ltr' : 'rtl' }}>{label}</Text>
+      <Text style={{ fontFamily: fonts.fontUi[800], fontSize: mk(12), color: c.text, writingDirection: ltr ? 'ltr' : 'rtl' }}>{label}</Text>
     </Pressable>
   );
 }
@@ -273,7 +271,7 @@ function InSentence({ example, gender, showTranslit }: { example: IntroExample; 
   const resolved = resolveGender(example.text, gender);
   const ar = resolved.ar;
   const [from, to] = example.mark;
-  const size = Math.round(24 * K * scale);
+  const size = Math.round(mk(24) * scale);
   const line = Math.round(size * 1.6);
   const arStyle = { fontFamily: fonts.fontAr[500], fontSize: size, lineHeight: line, color: c.text, writingDirection: 'rtl' as const };
   const parts = [ar.slice(0, from).trim(), ar.slice(from, to), ar.slice(to).trim()];
@@ -290,7 +288,7 @@ function InSentence({ example, gender, showTranslit }: { example: IntroExample; 
         </View>
         {parts[2] ? <Text style={arStyle}>{parts[2]}</Text> : null}
       </View>
-      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto' }}>
+      <AppText variant="heSmall" color="textSecondary" style={{ textAlign: 'auto', fontSize: mk(11.5), lineHeight: mk(17) }}>
         {[showTranslit ? resolved.heTranslit : undefined, example.he].filter(Boolean).join(' · ')}
       </AppText>
     </View>
@@ -298,25 +296,25 @@ function InSentence({ example, gender, showTranslit }: { example: IntroExample; 
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: space.s5, alignSelf: 'stretch' },
-  card: { alignItems: 'center', gap: space.s4 },
-  tag: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: -space.s2 },
-  tagDot: { width: 10, height: 10, borderRadius: 5 },
-  tagText: { fontFamily: fonts.fontUi[800], fontSize: 14, lineHeight: 18 },
-  word: { alignItems: 'center', alignSelf: 'stretch', marginTop: Math.round(10 * K) },
+  wrap: { gap: mk(22), alignSelf: 'stretch' },
+  card: { alignItems: 'center', gap: mk(12) },
+  tag: { flexDirection: 'row', alignItems: 'center', gap: mk(6), marginTop: mk(8) },
+  tagDot: { width: mk(8), height: mk(8), borderRadius: mk(4) },
+  tagText: { fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(16) },
+  word: { alignItems: 'center', alignSelf: 'stretch', marginTop: mk(6) },
   headword: { alignSelf: 'center', paddingHorizontal: space.s2 },
-  hl: { alignSelf: 'center', paddingHorizontal: Math.round(12 * K), maxWidth: '100%' },
+  hl: { alignSelf: 'center', paddingHorizontal: mk(12), maxWidth: '100%' },
   // The mockup's `.hl::before`: on the lower half of the line, anchored right (it grows the way Arabic is written).
   hlBar: { position: 'absolute', right: 0, borderTopLeftRadius: 8, borderTopRightRadius: 18, borderBottomRightRadius: 10, borderBottomLeftRadius: 16 },
-  t1: { fontFamily: fonts.fontUi[700], fontSize: 26, lineHeight: 34, marginTop: -5, textAlign: 'center', writingDirection: 'rtl' },
-  t2: { fontFamily: fonts.fontUi[400], fontSize: 20, lineHeight: 28, textAlign: 'center', writingDirection: 'rtl' },
+  t1: { fontFamily: fonts.fontUi[700], fontSize: mk(20), lineHeight: mk(28), marginTop: mk(-4), textAlign: 'center', writingDirection: 'rtl' },
+  t2: { fontFamily: fonts.fontUi[400], fontSize: mk(15), lineHeight: mk(21), textAlign: 'center', writingDirection: 'rtl' },
   examples: { alignSelf: 'stretch' },
   example: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: space.s3, borderTopWidth: 1 },
   exampleFirst: { borderTopWidth: 0 },
-  aud: { alignItems: 'center', justifyContent: 'center', gap: 13, marginTop: space.s2 },
+  aud: { alignItems: 'center', justifyContent: 'center', gap: mk(10), marginTop: mk(4) },
   genderRow: { flexDirection: 'row', gap: space.s6 },
-  ex: { borderRadius: 26, paddingVertical: 16, paddingHorizontal: 18, gap: 3 },
-  exLabel: { fontFamily: fonts.fontUi[800], fontSize: 14, lineHeight: 18 },
+  ex: { borderRadius: mk(20), paddingVertical: mk(12), paddingHorizontal: mk(14), gap: mk(2) },
+  exLabel: { fontFamily: fonts.fontUi[800], fontSize: mk(11), lineHeight: mk(16) },
   msa: { alignItems: 'stretch', gap: space.s2, paddingVertical: space.s3 },
   msaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.s3 },
   msaLabel: { minWidth: 56, textAlign: 'center' },

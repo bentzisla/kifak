@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 
-import { Icon, ProgressBar, motion, radius, space, useTheme } from '@/ui';
+import { Icon, ProgressBar, mk, motion, radius, space, useTheme } from '@/ui';
 
 import { rowFromRight } from './layout';
 
@@ -75,14 +75,15 @@ function Segment({ index, segments, value }: { index: number; segments: number; 
     return { width: `${f * 100}%` };
   });
   return (
-    <View style={[styles.segment, { backgroundColor: theme.colors.bgSunken }]}>
+    <View style={[styles.segment, { backgroundColor: theme.colors.border }]}>
       <Animated.View style={[styles.segmentFill, { backgroundColor: theme.colors.primary }, fill]} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  segments: { flexDirection: rowFromRight, gap: 4, height: 10 },
+  // The mockup's `.segs`: 5 pt bars 3 pt apart on its 284 pt screen.
+  segments: { flexDirection: rowFromRight, gap: mk(3), height: mk(5) },
   segment: { flex: 1, borderRadius: radius.pill, overflow: 'hidden', flexDirection: rowFromRight },
   segmentFill: { height: '100%', borderRadius: radius.pill },
   row: { flexDirection: rowFromRight, alignItems: 'center', gap: space.s3, height: 56, paddingHorizontal: space.gutter },
