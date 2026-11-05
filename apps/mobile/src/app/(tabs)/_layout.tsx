@@ -19,7 +19,7 @@ const friendsIcon = ({ color, focused }: { color: ColorValue; focused: boolean }
 
 // The bar has a fixed height, so the label stops growing at 1.2x the system font size (larger text would be clipped).
 const tabLabel = ({ color, children }: { color: ColorValue; children: string }) => (
-  <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ color: String(color),fontFamily: 'Rubik_500Medium', fontSize: 13, textAlign: 'center' }}>
+  <Text maxFontSizeMultiplier={1.2} numberOfLines={1} style={{ color: String(color), fontFamily: 'Heebo_600SemiBold', fontSize: 13, textAlign: 'center' }}>
     {children}
   </Text>
 );
@@ -31,13 +31,14 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.colors.primary,
+        // Ink for the active tab: the accent belongs to the unit being learned, not to the app's chrome.
+        tabBarActiveTintColor: theme.colors.text,
         tabBarInactiveTintColor: theme.colors.textTertiary,
         // An explicit height: with the default one the label under the icon was squeezed to 3 px and could not be read.
         tabBarStyle: {
           backgroundColor: theme.colors.surface,
           borderTopColor: theme.colors.border,
-          borderTopWidth: 2,
+          borderTopWidth: 1,
           paddingTop: 6,
           paddingBottom: insets.bottom + 6,
           height: 64 + insets.bottom,

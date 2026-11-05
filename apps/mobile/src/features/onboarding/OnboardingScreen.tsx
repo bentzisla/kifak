@@ -143,7 +143,7 @@ export default function OnboardingScreen() {
                 backgroundColor: theme.colors.surface,
                 color: theme.colors.text,
                 paddingHorizontal: theme.space.s5,
-                fontFamily: "Rubik_400Regular",
+                fontFamily: "Heebo_400Regular",
                 fontSize: 17,
                 writingDirection: "rtl",
               }}

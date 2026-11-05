@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 
 import { catchUpGateState, course, getLesson, lexicon, reviewStepState, sectionRefreshState, useAppStore } from '@/data';
 import { rowFromRight } from '@/features/lesson/components/layout';
-import { AppText, Button, useTheme } from '@/ui';
+import { AccentProvider, AppText, Button, accentForUnit, useTheme } from '@/ui';
 
 import { heroSubtitle, heroTitle, waitingLine } from './continueHero';
 import { GoalRing } from './GoalRing';
@@ -78,7 +78,17 @@ export function useReviewFirst(): { kind: 'refresh'; count: number } | { kind: '
  * Primary Learn CTA, a hero card: the next step (caption, title, unit and minutes), the daily-goal ring at the end, a
  * line that says what is waiting (`waitingLine`), and one full-width Continue button underneath. `testID="continue-path"` stays on the button the e2e presses.
  */
-export function ContinuePath({ onContinue }: { onContinue: () => void }) {
+/** The Continue hero, in the colour of the unit it continues (one accent per unit). */
+export function ContinuePath(props: { onContinue: () => void }) {
+  const unitId = unitIdOf(useContinueAction());
+  return (
+    <AccentProvider accent={accentForUnit(unitId)}>
+      <ContinueHero {...props} />
+    </AccentProvider>
+  );
+}
+
+function ContinueHero({ onContinue }: { onContinue: () => void }) {
   const { theme, colorScheme } = useTheme();
   const gender = useAppStore((s) => s.prefs.addressGender);
   const translitPref = useAppStore((s) => s.prefs.translit);

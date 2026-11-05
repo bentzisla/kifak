@@ -1,113 +1,174 @@
-// Colour tokens, "quiet page, bright thread" (docs/plans/2026-10-ui-redesign.md §4.1, docs/03 §2.2–2.4).
-// Every text pair is checked by `tokens.contrast.test.ts`. Large fills (buttons, the hero card, the current path node)
-// use the `*Fill` / `on*Fill` pairs: in dark they are deep colours with light text, never the bright text colours.
+// Colour tokens: "paper and ink" with one accent per unit (docs/plans/2026-11-redesign.md §2, docs/03 §2.2–2.4).
+// The page is white paper and near-black ink; colour comes from the unit being learned (`accents`, applied with
+// `withAccent` / `AccentProvider`). Every text pair, for every accent, is checked by `tokens.contrast.test.ts`.
+// Large fills (buttons, the hero card, the current path node) use the `*Fill` / `on*Fill` pairs.
 
-// Light mode color tokens (§2.2)
+// Light mode color tokens (§2.2). The `primary*` values are the default accent (lapis).
 export const light = {
-  bg: '#FAF5EC',
-  bgSunken: '#F2EADC',
+  bg: '#FFFFFF',
+  bgSunken: '#F3F4F7',
   surface: '#FFFFFF',
   surfaceRaised: '#FFFFFF',
-  border: '#E8DDCA',
-  outline: '#93826D',
-  text: '#221A13',
-  textSecondary: '#64554A',
-  textTertiary: '#7A6A5A',
+  border: '#E6E8ED',
+  outline: '#8A90A0',
+  text: '#12141A',
+  textSecondary: '#555B6B',
+  textTertiary: '#666C7B',
   textInverse: '#FFFFFF',
-  primary: '#0D6E7A',
-  primaryFill: '#0D6E7A',
+  primary: '#2B47D0',
+  primaryFill: '#2B47D0',
   onPrimaryFill: '#FFFFFF',
-  // Secondary text on a primary fill (the Learn hero's caption and details).
-  onPrimaryFillMuted: '#CFE7E9',
-  primaryDepth: '#08505A',
-  primarySoft: '#DCEEEE',
-  onPrimarySoft: '#0A5560',
+  // Secondary text on a primary fill (the hero's caption and details).
+  onPrimaryFillMuted: '#D9E0FB',
+  primaryDepth: '#1E3399',
+  primarySoft: '#E8ECFC',
+  onPrimarySoft: '#1F3699',
   secondary: '#B8460F',
   secondaryDepth: '#8A330A',
-  success: '#3B7525',
-  successFill: '#3B7525',
+  success: '#13804F',
+  successFill: '#13804F',
   onSuccessFill: '#FFFFFF',
-  successDepth: '#2A561A',
-  successSoft: '#E5EFD9',
-  onSuccessSoft: '#2C5A1B',
-  // "Clay": a calm red for "not yet" (decision 5).
-  error: '#A9473F',
-  errorFill: '#A9473F',
+  successDepth: '#0D5E39',
+  successSoft: '#E2F4EA',
+  onSuccessSoft: '#0C5C38',
+  // A calm red for "not yet".
+  error: '#B83B25',
+  errorFill: '#B83B25',
   onErrorFill: '#FFFFFF',
-  errorDepth: '#7F332D',
-  errorSoft: '#F6E4DF',
-  onErrorSoft: '#7E2F29',
+  errorDepth: '#86291A',
+  errorSoft: '#FBE8E3',
+  onErrorSoft: '#7E2A1A',
   // "Amber": the whole "almost" state in one hue (sheet, icon, button).
   warning: '#8A5A08',
   warningDepth: '#664206',
-  warningSoft: '#F8ECD2',
+  warningSoft: '#FBF0D6',
   onWarningSoft: '#6A4708',
   onWarning: '#FFFFFF',
   xp: '#E5B53E',
   xpText: '#7A5A0E',
-  // A word in the lesson that teaches it, with Arabic 700: lapis, the blue of the old city's tiles. Not gold: gold is XP,
-  // the "almost" amber is next to it, and the two read as one (Ben, 2026-10-20).
-  newWord: '#2F52C4',
-  onXp: '#221A13',
+  // A word in the lesson that teaches it, with Arabic 700.
+  newWord: '#2B47D0',
+  // The highlighter behind a word met for the first time, and the ink on it.
+  mark: '#FFE15A',
+  onMark: '#12141A',
+  onXp: '#12141A',
   streak: '#E26A2C',
   streakText: '#B8460F',
-  lapis: '#2F52C4',
-  disabledFace: '#EDE3D2',
-  disabledText: '#8F7F6C',
-  scrim: 'rgba(34,26,19,0.55)',
-  focusRing: '#0D6E7A',
+  lapis: '#2B47D0',
+  disabledFace: '#EEF0F3',
+  disabledText: '#7D8392',
+  scrim: 'rgba(10,12,18,0.5)',
+  focusRing: '#2B47D0',
 } as const;
 
-// Dark mode color tokens (§2.3): warm night, elevation by lighter surfaces, no neon fills.
+// Dark mode color tokens (§2.3): ink-black night, elevation by lighter surfaces, no neon fills.
 export const dark = {
-  bg: '#15110D',
-  bgSunken: '#110E0B',
-  surface: '#1F1A15',
-  surfaceRaised: '#29221C',
-  border: '#352D25',
-  outline: '#7D6F60',
-  text: '#F2E9DA',
-  textSecondary: '#BBAD9B',
-  textTertiary: '#9D8F7E',
-  textInverse: '#15110D',
-  primary: '#6EC1C8',
-  primaryFill: '#1E6C74',
-  onPrimaryFill: '#F2E9DA',
-  onPrimaryFillMuted: '#CDE3E5',
-  primaryDepth: '#124A50',
-  primarySoft: '#173B3E',
-  onPrimarySoft: '#A8DDE1',
+  bg: '#0D0F14',
+  bgSunken: '#08090C',
+  surface: '#181B22',
+  surfaceRaised: '#20242C',
+  border: '#2A2F39',
+  outline: '#7C8394',
+  text: '#F1F2F5',
+  textSecondary: '#A9AFBC',
+  textTertiary: '#9399A6',
+  textInverse: '#0D0F14',
+  primary: '#9AACFF',
+  primaryFill: '#3D58DA',
+  onPrimaryFill: '#F1F2F5',
+  onPrimaryFillMuted: '#F1F3FF',
+  primaryDepth: '#1F318A',
+  primarySoft: '#1B2347',
+  onPrimarySoft: '#C4CFFF',
   secondary: '#F08A4B',
   secondaryDepth: '#B05A24',
-  success: '#93C276',
-  successFill: '#3D6B2A',
-  onSuccessFill: '#F2E9DA',
-  successDepth: '#2A4A1D',
-  successSoft: '#1E2D18',
-  onSuccessSoft: '#C3E0AE',
-  error: '#E79A90',
-  errorFill: '#8E3D36',
-  onErrorFill: '#F2E9DA',
-  errorDepth: '#642A25',
-  errorSoft: '#35201C',
-  onErrorSoft: '#F3C4BD',
+  success: '#4CC88C',
+  successFill: '#17734A',
+  onSuccessFill: '#F1F2F5',
+  successDepth: '#0F4F33',
+  successSoft: '#13291F',
+  onSuccessSoft: '#9EE3BF',
+  error: '#FF8A73',
+  errorFill: '#9B3524',
+  onErrorFill: '#F1F2F5',
+  errorDepth: '#6C2418',
+  errorSoft: '#33191A',
+  onErrorSoft: '#FFC2B5',
   warning: '#E7B964',
   warningDepth: '#A8823C',
   warningSoft: '#33280F',
   onWarningSoft: '#F0D79F',
-  onWarning: '#15110D',
+  onWarning: '#0D0F14',
   xp: '#E5B53E',
   xpText: '#E5B53E',
-  newWord: '#8FA8FF',
-  onXp: '#15110D',
+  newWord: '#9AACFF',
+  mark: '#C9A92A',
+  onMark: '#0D0F14',
+  onXp: '#0D0F14',
   streak: '#F08A4B',
   streakText: '#F08A4B',
-  lapis: '#8FA8FF',
-  disabledFace: '#29221C',
-  disabledText: '#8C7D6C',
+  lapis: '#9AACFF',
+  disabledFace: '#20242C',
+  disabledText: '#8A90A0',
   scrim: 'rgba(0,0,0,0.65)',
-  focusRing: '#6EC1C8',
+  focusRing: '#9AACFF',
 } as const;
+
+/** The accent tokens a unit colour replaces (Ben, 2026-11-05: one colour per unit). */
+export type AccentColors = Record<
+  'primary' | 'primaryFill' | 'onPrimaryFill' | 'onPrimaryFillMuted' | 'primaryDepth' | 'primarySoft' | 'onPrimarySoft' | 'focusRing',
+  string
+>;
+export type AccentName = 'lapis' | 'sea' | 'plum' | 'olive' | 'ink';
+
+function accent(primary: string, primaryFill: string, primaryDepth: string, primarySoft: string, onPrimarySoft: string,
+  onPrimaryFillMuted: string, onPrimaryFill: string): AccentColors {
+  return { primary, primaryFill, onPrimaryFill, onPrimaryFillMuted, primaryDepth, primarySoft, onPrimarySoft, focusRing: primary };
+}
+
+/** Unit accents, light and dark. `ink` belongs to the reading course (ADR 0025); the others rotate through the units. */
+export const accents: Record<AccentName, { light: AccentColors; dark: AccentColors }> = {
+  lapis: {
+    light: accent('#2B47D0', '#2B47D0', '#1E3399', '#E8ECFC', '#1F3699', '#D9E0FB', '#FFFFFF'),
+    dark: accent('#9AACFF', '#3D58DA', '#1F318A', '#1B2347', '#C4CFFF', '#F1F3FF', '#F1F2F5'),
+  },
+  sea: {
+    light: accent('#0B6A7A', '#0B6A7A', '#074C58', '#DDF0F2', '#08515D', '#CFE9EC', '#FFFFFF'),
+    dark: accent('#6FC6D2', '#13707F', '#0C4E59', '#12303A', '#A9E2EA', '#D2EEF2', '#F1F2F5'),
+  },
+  plum: {
+    light: accent('#8A2C5C', '#8A2C5C', '#661F43', '#F6E6EE', '#6C2148', '#F2D9E5', '#FFFFFF'),
+    dark: accent('#E393BC', '#A23A70', '#5F1F41', '#341A27', '#F4C2DA', '#F5D8E6', '#F1F2F5'),
+  },
+  olive: {
+    light: accent('#53701F', '#53701F', '#3B5113', '#EAF1DC', '#3E5517', '#E0EBCB', '#FFFFFF'),
+    dark: accent('#B2D27A', '#4D6A1D', '#344A12', '#212B12', '#D3E8AE', '#E2EFC9', '#F1F2F5'),
+  },
+  ink: {
+    light: accent('#1F3A5F', '#1F3A5F', '#132640', '#E3E9F2', '#1A3150', '#D3DDEA', '#FFFFFF'),
+    dark: accent('#9DB8DD', '#3A6098', '#1D3352', '#172131', '#C9DAF0', '#D6E1F0', '#F1F2F5'),
+  },
+};
+
+const UNIT_ROTATION: readonly AccentName[] = ['lapis', 'sea', 'plum', 'olive'];
+
+/**
+ * The accent of a unit (or of a lesson id that carries one): reading units (`r01`…) are `ink`; course units rotate lapis, sea, plum, olive by their number
+ * (`u00` lapis, `u01` sea, …), so neighbours never share a colour. Anything else gets the default, lapis.
+ */
+export function accentForUnit(unitId: string | null | undefined): AccentName {
+  if (!unitId) return 'lapis';
+  // A unit id, or any id that carries one after a prefix (a lesson "u03.l2", a checkpoint or unit-test lesson id).
+  const m = /(?:^|[^a-z])([ur])(\d+)/.exec(unitId);
+  if (!m) return 'lapis';
+  if (m[1] === 'r') return 'ink';
+  return UNIT_ROTATION[Number(m[2]) % UNIT_ROTATION.length] ?? 'lapis';
+}
+
+/** The scheme's colours with a unit accent laid over them. */
+export function withAccent<C extends ThemeColors>(colors: C, name: AccentName, scheme: 'light' | 'dark'): C {
+  return { ...colors, ...accents[name][scheme] } as C;
+}
 
 // Spacing tokens (§4.1, base 4dp)
 export const space = {
@@ -194,67 +255,67 @@ type TypeStyle = {
   fontFamily: string;
   fontSize: number;
   lineHeight: number;
-  fontWeight?: '400' | '500' | '600' | '700' | '800';
+  fontWeight?: '400' | '500' | '600' | '700' | '800' | '900';
 };
 
-// One Hebrew family (Rubik, 400/500/600/700): hierarchy from size and weight, no ExtraBold (plan §4.2).
+// One Hebrew family (Heebo, 400–900; Ben chose it over Rubik on 2026-11-05): hierarchy from size and weight.
 // Arabic is Noto Naskh Arabic only (Ben, 2026-10-20: Scheherazade New was tried and dropped).
 export const type = {
   // Hebrew UI styles
   heDisplay: {
-    fontFamily: 'Rubik_700Bold',
+    fontFamily: 'Heebo_800ExtraBold',
     fontSize: 34,
     lineHeight: 42,
   },
   heH1: {
-    fontFamily: 'Rubik_700Bold',
+    fontFamily: 'Heebo_800ExtraBold',
     fontSize: 26,
     lineHeight: 32,
   },
   heH2: {
-    fontFamily: 'Rubik_600SemiBold',
+    fontFamily: 'Heebo_600SemiBold',
     fontSize: 20,
     lineHeight: 26,
   },
   heH3: {
-    fontFamily: 'Rubik_600SemiBold',
+    fontFamily: 'Heebo_600SemiBold',
     fontSize: 17,
     lineHeight: 24,
   },
   heBody: {
-    fontFamily: 'Rubik_400Regular',
+    fontFamily: 'Heebo_400Regular',
     fontSize: 16,
     lineHeight: 26,
   },
   heBodyStrong: {
-    fontFamily: 'Rubik_600SemiBold',
+    fontFamily: 'Heebo_600SemiBold',
     fontSize: 16,
     lineHeight: 26,
   },
   heButton: {
-    fontFamily: 'Rubik_700Bold',
+    fontFamily: 'Heebo_700Bold',
     fontSize: 18,
     lineHeight: 22,
   },
   heSmall: {
-    fontFamily: 'Rubik_500Medium',
+    fontFamily: 'Heebo_500Medium',
     fontSize: 14,
     lineHeight: 22,
   },
   heCaption: {
-    fontFamily: 'Rubik_500Medium',
+    fontFamily: 'Heebo_500Medium',
     fontSize: 12,
     lineHeight: 16,
   },
   // Stat numbers (Lesson Complete, Profile); add `fontVariant: ['tabular-nums']` where digits must align.
   heNumber: {
-    fontFamily: 'Rubik_600SemiBold',
+    fontFamily: 'Heebo_600SemiBold',
     fontSize: 32,
     lineHeight: 38,
   },
   // The Hebrew prompt of an exercise.
   hePrompt: {
-    fontFamily: 'Rubik_600SemiBold',
+    fontFamily: 'Heebo_600SemiBold',
     fontSize: 21,
     lineHeight: 30,
   },
@@ -288,17 +349,17 @@ export const type = {
 
   // Transliteration styles (stacked below Arabic)
   trS: {
-    fontFamily: 'Rubik_500Medium',
+    fontFamily: 'Heebo_500Medium',
     fontSize: 13,
     lineHeight: 22,
   },
   trM: {
-    fontFamily: 'Rubik_500Medium',
+    fontFamily: 'Heebo_500Medium',
     fontSize: 15,
     lineHeight: 24,
   },
   trL: {
-    fontFamily: 'Rubik_500Medium',
+    fontFamily: 'Heebo_500Medium',
     fontSize: 18,
     lineHeight: 28,
   },
@@ -307,10 +368,12 @@ export const type = {
 // Font families (§3.1). Names match the expo-google-fonts exports.
 export const fonts = {
   fontUi: {
-    400: 'Rubik_400Regular',
-    500: 'Rubik_500Medium',
-    600: 'Rubik_600SemiBold',
-    700: 'Rubik_700Bold',
+    400: 'Heebo_400Regular',
+    500: 'Heebo_500Medium',
+    600: 'Heebo_600SemiBold',
+    700: 'Heebo_700Bold',
+    800: 'Heebo_800ExtraBold',
+    900: 'Heebo_900Black',
   } as const,
   fontAr: {
     500: 'NotoNaskhArabic_500Medium',

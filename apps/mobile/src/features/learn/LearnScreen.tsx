@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { course, finishedSectionId, getLesson, getUnit, reviewStepState, sectionRefreshState, useAppStore, contentDownloadsEnabled, wordCatchUpLessons } from '@/data';
-import { AppText, Card, Icon, ProgressBar, Screen, elevation, surfaceShadow, useTheme } from '@/ui';
+import { AccentProvider, AppText, Card, Icon, ProgressBar, Screen, accentForUnit, elevation, surfaceShadow, useTheme } from '@/ui';
 import { getQueuedReasonShort } from '@/features/storage/labels';
 
 import { AccountNotice } from '@/features/account/AccountNotice';
@@ -828,22 +828,23 @@ export default function LearnScreen() {
                   const unit = getUnit(u.id);
                   const doneCount = u.items.filter((i) => isDone(i.index)).length;
                   return (
-                    <UnitCard
-                      key={u.id}
-                      unitId={u.id}
-                      label={u.label}
-                      title={unit?.titleHe ?? u.titleHe}
-                      items={u.items}
-                      state={states[ui]!}
-                      doneCount={doneCount}
-                      onOpen={openStep}
-                      onOpenCheckpoint={openStepCheckpoint}
-                      onLocked={showLockedNote}
-                      anchorRef={nextRowRef}
-                      catchUp={catchUp}
-                      catchUpRef={catchUpRowRef}
-                      onReviewStep={onContinue}
-                    />
+                    <AccentProvider key={u.id} accent={accentForUnit(u.id)}>
+                      <UnitCard
+                        unitId={u.id}
+                        label={u.label}
+                        title={unit?.titleHe ?? u.titleHe}
+                        items={u.items}
+                        state={states[ui]!}
+                        doneCount={doneCount}
+                        onOpen={openStep}
+                        onOpenCheckpoint={openStepCheckpoint}
+                        onLocked={showLockedNote}
+                        anchorRef={nextRowRef}
+                        catchUp={catchUp}
+                        catchUpRef={catchUpRowRef}
+                        onReviewStep={onContinue}
+                      />
+                    </AccentProvider>
                   );
                 })}
               </View>
