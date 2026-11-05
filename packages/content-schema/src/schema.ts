@@ -200,6 +200,54 @@ export type Lesson = z.infer<typeof Lesson>;
 const exerciseKinds = Exercise.options.map((o) => o.shape.kind.value) as [ExerciseKind, ...ExerciseKind[]];
 export const ExerciseKindSchema = z.enum(exerciseKinds);
 
+/*
+ * Deep lesson (ADR 0026): a chapter teaches one path lesson's material like a private tutor, in about 5-15 minutes:
+ * a scene, a guess before the explanation, intuition cards, the lesson's practice, and a short check that decides
+ * whether the chapter completes its path lesson. `content/units/<unit>/deep.yaml`; older apps ignore it.
+ */
+const DeepExamples = { examples: z.array(ArText).optional(), items: z.array(ItemId).optional() };
+export const DeepMove = z.enum(["why", "anchor", "contrast", "story", "trap", "culture"]);
+export type DeepMove = z.infer<typeof DeepMove>;
+export const DeepBeat = z.discriminatedUnion("kind", [
+  // Where the chapter happens: a short situation in Hebrew, with the Arabic it will be about.
+  z.strictObject({ kind: z.literal("scene"), titleHe: z.string().optional(), bodyHe: z.string(), ...DeepExamples }),
+  // A guess before the explanation (never graded): the learner picks, then `revealHe` explains.
+  z.strictObject({
+    kind: z.literal("predict"),
+    promptHe: z.string(),
+    optionsHe: z.array(z.string()).min(2).max(4),
+    answer: idx,
+    revealHe: z.string(),
+  }),
+  // The tutor's explanation. `simplerHe` is shown on "לא הבנתי"; `for` limits it to a struggling or a strong learner;
+  // `source` says where a story or fact comes from (a story with no source is not told as fact).
+  z.strictObject({
+    kind: z.literal("insight"),
+    move: DeepMove,
+    titleHe: z.string(),
+    bodyHe: z.string(),
+    simplerHe: z.string().optional(),
+    for: z.enum(["struggling", "challenge"]).optional(),
+    source: z.string().optional(),
+    ...DeepExamples,
+  }),
+  z.strictObject({ kind: z.literal("exercise"), exercise: Exercise }),
+]);
+export type DeepBeat = z.infer<typeof DeepBeat>;
+
+export const DeepChapter = z.strictObject({
+  id: z.string(), // "u03.d1"
+  covers: z.string(), // the path lesson it completes when passed ("u03.l1")
+  titleHe: z.string(),
+  minutes: z.number().int().min(3).max(30),
+  steps: z.array(DeepBeat).min(1),
+  // Graded first try without a hint; passing (ADR 0026 §4) completes `covers`.
+  check: z.array(Exercise).min(3),
+  // A task for real life, shown at the end ("next time you order, ...").
+  missionHe: z.string().optional(),
+});
+export type DeepChapter = z.infer<typeof DeepChapter>;
+
 export const Course = z.strictObject({
   id: z.string(),
   titleHe: z.string(),

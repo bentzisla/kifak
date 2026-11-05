@@ -19,6 +19,7 @@ content/
     u01-greetings/            # `<unitId>-<slug>`, named by `dir` in course.yaml
       unit.yaml               # Unit (§2): metadata, frames, grammar tip, culture cards, checkpoint
       l1.yaml … l5.yaml       # Lesson: ordered exercise lists; u09–u24 also l6.yaml (type: story, ADR 0013/0014)
+      deep.yaml               # optional { chapters: DeepChapter[] }: the unit's deep-lesson chapters (ADR 0026), compiled into the unit as `deepChapters`
 ```
 
 Units u00–u29 exist on disk and play (u00, Section 0 "צלילים", is off the guided path and opened from Practice). `course.yaml` also lists u30–u82 (docs/07-syllabus.md) as titles **without** `dir`: placeholders for units not written yet; `build-content` skips them, and the validator accepts a listed unit without `dir`.
@@ -144,6 +145,25 @@ type StoryCheck =
 
 interface SpeakingChallenge { promptHe: string; turns: DialogueLine[]; rubricHe: string[] } // the unit's checkpoint; turns are validated like dialogue lines (speaker cap included)
 
+interface DeepChapter {        // ADR 0026: content/units/<dir>/deep.yaml → chapters[]; older apps ignore it (no schema raise)
+  id: string;                  // "u03.d1" = `<unit id>.d<n>`
+  covers: string;              // a lesson of this unit ("u03.l1"); passing the check completes it; one chapter per lesson
+  titleHe: string;             // ≤ 24 characters, no "!"
+  minutes: number;             // integer 3–30, what the planner adds up against 20 / 40 / 60
+  steps: DeepBeat[];           // an intro_card for every newItem of `covers`; intro cards only for those items
+  check: Exercise[];           // ≥ 3 graded exercises (no intro_card, grammar_tip, tip_card or story); pass = 80% first try, no hint
+  missionHe?: string;          // a task for real life, shown at the end
+}
+type DeepBeat =
+  | { kind: "scene"; titleHe?: string; bodyHe: string; examples?: ArText[]; items?: ItemId[] }
+  | { kind: "predict"; promptHe: string; optionsHe: string[]; answer: number; revealHe: string }   // a guess, never graded; 2–4 options
+  | { kind: "insight"; move: "why" | "anchor" | "contrast" | "story" | "trap" | "culture"; titleHe: string; bodyHe: string;
+      simplerHe?: string;      // shown on "לא הבנתי"
+      for?: "struggling" | "challenge"; // only for that learner
+      source?: string;         // where a told story or fact comes from (a story without one is a warning)
+      examples?: ArText[]; items?: ItemId[] }
+  | { kind: "exercise"; exercise: Exercise };
+
 interface Character {          // content/characters.yaml → characters[]
   id: string; nameAr: string; nameHe: string;
   gender: "m" | "f" | "user";  // "user" = the learner's avatar; the gender is the learner's choice
@@ -207,6 +227,8 @@ author/LLM writes YAML ─▶ validate-content (hand-written structure + lint + 
 - Level vocabulary (ADR 0022, `reference/level-vocab.yaml`): every word has exactly one of `items` (existing lexicon ids), `plan` (a unit that does not exist yet) or `catchUp` (an existing unit whose catch-up lesson will teach it, ADR 0023); a `plan` after the level's last unit needs `late: true` (and `late` within the level is an error); once a unit of a level's section exists, the level has words; the file is required once a unit from u09 on exists. Warnings: per level, how many words reach a learner after its last unit, and how many wait for a catch-up lesson.
 - `course.yaml` `sections[].units` and the directories under `units/` agree: every listed `dir` exists and is `<id>` or `<id>-<name>`, every directory is listed, ids and dirs are unique, and `unit.yaml` `id` equals the listed id. A listed unit without `dir` is a placeholder. `enabledExerciseKinds`, when present, restricts the kinds an exercise may have; an unknown kind is always an error.
 - Unit: a non-empty `lessons` list whose files all exist, lesson `id` = `<unit id>.<file key>`, a valid lesson `type`, `grammarTip.bodyHe` ≤ 40 words, a `grammar_tip` exercise only in a unit that has a `grammarTip`, `characterVoices` a boolean, only from u25 and set to true from u27 (ADR 0015 §1a).
+
+- Deep lesson (ADR 0026, `deep.yaml`): chapter ids `<unit id>.d<n>` and unique; `covers` is a lesson of the unit, one chapter per lesson; `titleHe` ≤ 24 characters without "!"; `minutes` 3–30; every step exercise and check exercise is validated like a lesson's; an `intro_card` for every new item of the covered lesson and for no other item; a check of ≥ 3 graded exercises; `insight.move` from the list; `items` are lexicon ids. Errors (a `story` insight with no `source` is a warning). Its Arabic needs clips like any other (the audio gate).
 
 **Lesson shape**
 - **Section 0** (`u00`, docs/07 U00, 2026-10-28): its lessons are listening and discrimination only, so the production ratio, the `say_he_to_ar` coverage and the known-token warning do not apply there, and its unit may set `characterVoices` (a third voice for its minimal pairs). Its words are not lexicon items.

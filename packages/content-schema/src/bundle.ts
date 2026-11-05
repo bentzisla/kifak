@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { Character, Course, Lesson, LexiconItem, Unit } from "./schema";
+import { Character, Course, DeepChapter, Lesson, LexiconItem, Unit } from "./schema";
 
-export const CourseUnitBundle = Unit.extend({ lessonsData: z.array(Lesson) });
+// `deepChapters` (ADR 0026): the unit's deep.yaml; absent when it has none. Older apps ignore it.
+export const CourseUnitBundle = Unit.extend({ lessonsData: z.array(Lesson), deepChapters: z.array(DeepChapter).optional() });
 
 export const CourseBundle = z.strictObject({
   version: z.string(),
@@ -23,3 +24,4 @@ export function lessonOrder(bundle: CourseBundle): string[] {
 /** Shapes of the YAML files that wrap a list. */
 export const CharactersFile = z.strictObject({ characters: z.array(Character) });
 export const LexiconFile = z.strictObject({ items: z.array(LexiconItem) });
+export const DeepFile = z.strictObject({ chapters: z.array(DeepChapter) });

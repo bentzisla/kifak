@@ -4,6 +4,7 @@ import { latencyFlag, type LatencyFlag } from '../challenge/latency';
 import type { Skill } from '../challenge/skills';
 import { transformExercise, type TransformUi } from '../challenge/transforms';
 import { isUnitTestLessonId } from './unittest';
+import { isDeepLessonId } from '../deep/chapter';
 import { KIND_TRAITS, kindTraits, kindsWhere, type Evidence } from './kinds';
 import {
   allForms,
@@ -372,7 +373,7 @@ export function createSession(lesson: Lesson, prefs: SessionPrefs, opts?: Sessio
     .map((x): SessionExercise => (x.exercise.kind === 'story' ? { ...x, storyChecks: storyAskedChecks(x.exercise, prefs).length } : x))
     .map((x, slot): SessionExercise => (seed === undefined ? x : { ...x, exercise: presentChoices(x.exercise, presentationSeed(seed, slot, 0)) }));
   // A unit test is a test of the authored exercises, played exactly as authored: no neighbour separation for it.
-  const promptKeys = isUnitTestLessonId(lesson.id) || opts?.authoredOrder ? undefined : exercises.map((x) => promptKey(x.exercise, opts?.lexicon));
+  const promptKeys = isUnitTestLessonId(lesson.id) || isDeepLessonId(lesson.id) || opts?.authoredOrder ? undefined : exercises.map((x) => promptKey(x.exercise, opts?.lexicon));
   return {
     lessonId: lesson.id,
     exercises,

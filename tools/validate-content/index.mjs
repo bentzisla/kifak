@@ -1403,6 +1403,66 @@ function checkReadingLetters(ctx, loadedLessons, unit) {
   }
 }
 
+// ADR 0026: a unit's deep.yaml, the chapters of the deep lesson. Each chapter covers one lesson of its unit and teaches
+// that lesson's new items (an intro card for each); its check is graded exercises only.
+const DEEP_MOVES = ['why', 'anchor', 'contrast', 'story', 'trap', 'culture'];
+const DEEP_CHECK_EXCLUDED = new Set(['intro_card', 'grammar_tip', 'tip_card', 'story']);
+function validateDeep(ctx, file, data, unit, loadedLessons) {
+  const { report } = ctx;
+  if (!isObj(data) || !Array.isArray(data.chapters)) return report.error(file, '', 'deep.yaml must be { chapters: [...] }');
+  const lessons = new Map(loadedLessons.map(({ lesson }) => [lesson.id, lesson]));
+  const ids = new Set(), covered = new Set();
+  data.chapters.forEach((ch, c) => {
+    const at = `chapters[${c}]`;
+    if (!isObj(ch)) return report.error(file, at, 'Chapter is not an object');
+    if (!isStr(ch.id) || !new RegExp(`^${unit?.id}\\.d\\d+$`).test(ch.id)) report.error(file, `${at}.id`, `Chapter id must be "${unit?.id}.d<n>"`);
+    else if (ids.has(ch.id)) report.error(file, `${at}.id`, `Duplicate chapter id ${ch.id}`);
+    ids.add(ch.id);
+    const lesson = lessons.get(ch.covers);
+    if (!lesson) report.error(file, `${at}.covers`, `covers must be a lesson of this unit (got ${JSON.stringify(ch.covers)})`);
+    else if (covered.has(ch.covers)) report.error(file, `${at}.covers`, `Two chapters cover ${ch.covers}`);
+    covered.add(ch.covers);
+    if (!isStr(ch.titleHe) || ch.titleHe.length > 24 || ch.titleHe.includes('!')) report.error(file, `${at}.titleHe`, 'titleHe must be a Hebrew name of at most 24 characters, without "!"');
+    if (!Number.isInteger(ch.minutes) || ch.minutes < 3 || ch.minutes > 30) report.error(file, `${at}.minutes`, 'minutes must be an integer 3-30');
+    const steps = Array.isArray(ch.steps) ? ch.steps : [];
+    if (steps.length === 0) report.error(file, `${at}.steps`, 'A chapter needs steps');
+    const intros = new Set();
+    steps.forEach((st, i) => {
+      const w = `${at}.steps[${i}]`;
+      if (!isObj(st)) return report.error(file, w, 'Step is not an object');
+      for (const id of Array.isArray(st.items) ? st.items : []) if (!ctx.lexicon.has(id)) report.error(file, `${w}.items`, `Unknown item: ${id}`);
+      switch (st.kind) {
+        case 'scene': if (!isStr(st.bodyHe)) report.error(file, w, 'scene needs bodyHe'); break;
+        case 'predict':
+          if (!isStr(st.promptHe) || !isStr(st.revealHe)) report.error(file, w, 'predict needs promptHe and revealHe');
+          if (!Array.isArray(st.optionsHe) || st.optionsHe.length < 2 || !Number.isInteger(st.answer) || st.answer < 0 || st.answer >= st.optionsHe.length) report.error(file, w, 'predict needs 2-4 optionsHe and an answer index');
+          break;
+        case 'insight':
+          if (!DEEP_MOVES.includes(st.move)) report.error(file, `${w}.move`, `move must be one of ${DEEP_MOVES.join(', ')}`);
+          if (!isStr(st.titleHe) || !isStr(st.bodyHe)) report.error(file, w, 'insight needs titleHe and bodyHe');
+          // A told story or fact says where it comes from (ADR 0026 §2); a story without one is not told as fact.
+          if (st.move === 'story' && !isStr(st.source)) report.warn(file, `${w}.source`, 'a story insight should name its source');
+          break;
+        case 'exercise':
+          validateExercise(ctx, file, st.exercise, `${w}.exercise`);
+          if (isObj(st.exercise) && st.exercise.kind === 'intro_card') {
+            if (lesson && !lesson.newItems.includes(st.exercise.item)) report.error(file, `${w}.exercise.item`, `intro_card for ${st.exercise.item}, which is not a new item of ${ch.covers}`);
+            intros.add(st.exercise.item);
+          }
+          break;
+        default: report.error(file, `${w}.kind`, `Unknown step kind ${JSON.stringify(st.kind)}`);
+      }
+    });
+    if (lesson) for (const id of lesson.newItems) if (!intros.has(id)) report.error(file, `${at}.steps`, `No intro_card for ${id}, a new item of ${ch.covers}`);
+    const check = Array.isArray(ch.check) ? ch.check : [];
+    if (check.length < 3) report.error(file, `${at}.check`, 'check needs at least 3 exercises');
+    check.forEach((ex, i) => {
+      validateExercise(ctx, file, ex, `${at}.check[${i}]`);
+      if (isObj(ex) && DEEP_CHECK_EXCLUDED.has(ex.kind)) report.error(file, `${at}.check[${i}]`, `${ex.kind} is not a graded check exercise`);
+    });
+  });
+}
+
 export function validate(contentDir, options = {}) {
   const report = new Report();
   const ctx = {
@@ -1503,6 +1563,15 @@ export function validate(contentDir, options = {}) {
         } catch (e) { report.error(rel(lf), '', e.message); }
       }
       warnUngradedNewItems(ctx, loadedLessons, unit);
+      const deepPath = path.join(unitPath, 'deep.yaml');
+      if (fs.existsSync(deepPath)) {
+        try {
+          const deep = loadYaml(deepPath);
+          validateDeep(ctx, rel(deepPath), deep, unit, loadedLessons);
+          checkArTexts(deep, '', rel(deepPath), report, ctx.characters);
+          lintFiles.push({ file: rel(deepPath), data: deep });
+        } catch (e) { report.error(rel(deepPath), '', e.message); }
+      }
       if (isObj(unit) && unit.section === 0 && unit.readingDrill === true) checkReadingLetters(ctx, loadedLessons, unit);
       recallUnits.push(unitRecallTexts(rel(unitFile), loadedLessons, unit));
 
