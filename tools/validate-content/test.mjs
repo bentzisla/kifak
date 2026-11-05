@@ -851,6 +851,21 @@ check('... but needs no say_he_to_ar coverage', !hasErr(reading, /say_he_to_ar \
 check('a reading unit using only declared letters has no letter error', !hasErr(reading, /letters not taught yet/), JSON.stringify(reading.json.errors.filter((e) => /letters/.test(e.message))));
 const missingLetter = readingUnit((d) => { d.newLetters = ['ا', 'ل', 'م', 'ر', 'ح', 'ب', 'ك', 'ي', 'ف', 'و', 'د', 'ع']; });
 check('a letter no reading unit declared yet is an error', hasErr(missingLetter, /letters not taught yet \(س\)/));
+const cardFirst = mutated((edit) => {
+  edit('units/u01-test/unit.yaml', (d) => { d.section = 0; d.readingDrill = true; d.newLetters = ['ا', 'ل', 'س', 'م', 'ر', 'ح', 'ب', 'ك', 'ي', 'ف', 'و', 'د', 'ع']; });
+  edit(L2, (d) => {
+    const read = { kind: 'read_select', prompt: SALAM, options: ['a', 'b'], answer: 0 };
+    const card = { kind: 'tip_card', titleHe: '{ar:س} היא ס', bodyHe: 'גוף' };
+    d.exercises = [d.exercises[0], read, card, ...Array(10).fill(read)];
+  });
+});
+check('a letter asked before its card is an error, and known after it', cardFirst.json.errors.filter((e) => e.file === L2 && /letters not taught yet \(س\)/.test(e.message)).length === 1, JSON.stringify(cardFirst.json.errors.filter((e) => /letters/.test(e.message))));
+const speaking = mutated((edit) => {
+  edit('units/u01-test/unit.yaml', (d) => { d.section = 0; d.readingDrill = true; d.newLetters = ['ا', 'ل', 'س', 'م', 'ر', 'ح', 'ب', 'ك', 'ي', 'ف', 'و', 'د', 'ع']; });
+  edit(L2, (d) => { d.exercises = [d.exercises[0], { kind: 'speak', target: SALAM, promptHe: 'קראו בקול: שלום' }, ...Array(11).fill({ kind: 'read_select', prompt: SALAM, options: ['a', 'b'], answer: 0 })]; });
+});
+check('a reading unit has only reading exercises (no speak)', hasErr(speaking, /speak is not a reading exercise/));
+check('... and no listening warning', !speaking.json.warnings.some((w) => w.file === L2 && /no listening exercise/.test(w.message)));
 check('a reading unit without newLetters is an error', hasErr(readingUnit((d) => { delete d.newLetters; }), /lists the letters it teaches in newLetters/));
 check('newLetters must be letters the track teaches', hasErr(readingUnit((d) => { d.newLetters.push('ab'); }), /not a letter the reading track teaches/));
 check('readingDrill outside Section 0 is an error', hasErr(readingUnit((d) => { d.section = 1; }), /readingDrill is only for the reading units/));

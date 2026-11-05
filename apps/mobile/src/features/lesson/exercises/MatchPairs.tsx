@@ -20,7 +20,7 @@ import type { ExerciseProps } from '../types';
  * testIDs use the PAIR index for both columns: `pair-ar-<i>` and `pair-he-<i>` belong together
  * (the Hebrew column is shuffled on screen).
  */
-export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, disabled }: ExerciseProps<'match_pairs'>) {
+export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, disabled, readingDrill }: ExerciseProps<'match_pairs'>) {
   const { theme } = useTheme();
   const c = theme.colors;
   const { play } = useArabicAudio();
@@ -50,6 +50,8 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
   const resolve = (ai: number, hi: number) => {
     if (ai === hi) {
       correctHaptic();
+      // A reading drill (ADR 0025 §10) plays the word once it is matched: before, the sound would give the reading away.
+      if (readingDrill) play(exercise.pairs[ai]!.ar);
       const next = new Set(matched).add(ai);
       setMatched(next);
       setSelAr(undefined);
@@ -75,7 +77,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
 
   const pickAr = (i: number) => {
     if (disabled || matched.has(i) || flash) return;
-    play(exercise.pairs[i]!.ar);
+    if (!readingDrill) play(exercise.pairs[i]!.ar);
     setSelAr(i);
     if (selHe !== undefined) resolve(i, selHe);
   };
@@ -113,7 +115,7 @@ export function MatchPairs({ exercise, gender, showTranslit, onAnswerChange, dis
 
   return (
     <View style={styles.wrap}>
-      <Prompt>{'{התאם|התאימי} כל מילה לפירוש שלה'}</Prompt>
+      <Prompt>{readingDrill ? '{התאם|התאימי} כל מילה לקריאה שלה' : '{התאם|התאימי} כל מילה לפירוש שלה'}</Prompt>
       <View style={styles.cols}>
         <View style={styles.col}>
           {exercise.pairs.map((p, i) => (
