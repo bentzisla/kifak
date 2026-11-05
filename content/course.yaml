@@ -160,6 +160,7 @@ sections:
   units:
   - id: u33
     titleHe: מה קורה עכשיו
+    dir: u33-right-now
   - id: u34
     titleHe: הוראות ואיסורים
   - id: u35

@@ -1,0 +1,220 @@
+id: u33.l5
+type: real_life
+titleHe: שיחה מהדרך
+newItems:
+- c.shu_3am_bisir
+- c.ba3d_khams_daqayeq
+reviewItems:
+- w.baas
+- w.jaay
+- c.btisma3ni
+- c.ma_bisma3ak
+- w.dawsha
+- w.emta
+- c.inshallah
+- c.maa_issalame
+- c.allah_ysalmak
+- w.mit2akhkher
+- c.mish_hallaq
+- f.endi_ijtimaa3_X
+- c.bahkiik_baadeen
+- w.shughol
+exercises:
+- kind: intro_card
+  item: c.shu_3am_bisir
+- kind: intro_card
+  item: c.ba3d_khams_daqayeq
+- kind: listen_select
+  prompt:
+    ar: أنا جاي، بعد خمس دقايق بوصل.
+    heTranslit: אַנַא גַ'אי, בַּעְד ח'ַמְס דַאאַיֶא בַּוְצַל.
+  options:
+  - אני כבר כאן.
+  - אני בא, אגיע בעוד חמש דקות.
+  - אני מחכה כבר חמש דקות.
+  - אני לא בא היום.
+  answer: 1
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: ألو؟ وين إنتَ؟ / ألو؟ وين إنتِ؟
+      heTranslit: אַלוֹ? וֵין אִנְתֶה? / אַלוֹ? וֵין אִנְתִ?
+      byGender:
+        m:
+          ar: ألو؟ وين إنتَ؟
+          heTranslit: אַלוֹ? וֵין אִנְתֶה?
+        f:
+          ar: ألو؟ وين إنتِ؟
+          heTranslit: אַלוֹ? וֵין אִנְתִ?
+  - speaker: user
+    text:
+      ar: أنا بالباص، جاي. / أنا بالباص، جايّة.
+      heTranslit: אַנַא בִּלְבַּאס, גַ'אי. / אַנַא בִּלְבַּאס, גַ'איֶּה.
+      byGender:
+        m:
+          ar: أنا بالباص، جاي.
+          heTranslit: אַנַא בִּלְבַּאס, גַ'אי.
+        f:
+          ar: أنا بالباص، جايّة.
+          heTranslit: אַנַא בִּלְבַּאס, גַ'איֶּה.
+    userTask: speak
+    hintHe: אמרו לו {שאתה|שאת} באוטובוס, בדרך אליו
+  - speaker: karim
+    text:
+      ar: أنا قاعد عند أبو سمير ومستنّي. شو عم بصير؟
+      heTranslit: אַנַא אַאעֵד עִנְד אַבּוּ סַמִיר וּמִסְתַנִּי. שוּ עַם בִּצִיר?
+  - speaker: user
+    text:
+      ar: في دوشة كتير بالباص، وما بسمعك منيح.
+      heTranslit: פִי דּוֹשֶה כְּתִיר בִּלְבַּאס, וּמַא בִּסְמַעַכּ מְנִיח.
+    userTask: say
+    hintHe: יש הרבה רעש באוטובוס, ואני לא {שומע|שומעת} אותך טוב
+  - speaker: karim
+    text:
+      ar: لحظة. هلّق سامع؟ / لحظة. هلّق سامعة؟
+      heTranslit: לַחְטַ'ה. הַלַּא סַאמֵע? / לַחְטַ'ה. הַלַּא סַאמְעַה?
+      byGender:
+        m:
+          ar: لحظة. هلّق سامع؟
+          heTranslit: לַחְטַ'ה. הַלַּא סַאמֵע?
+        f:
+          ar: لحظة. هلّق سامعة؟
+          heTranslit: לַחְטַ'ה. הַלַּא סַאמְעַה?
+  - speaker: user
+    text:
+      ar: آه، هلّق سامع منيح. / آه، هلّق سامعة منيح.
+      heTranslit: אַהּ, הַלַּא סַאמֵע מְנִיח. / אַהּ, הַלַּא סַאמְעַה מְנִיח.
+      byGender:
+        m:
+          ar: آه، هلّق سامع منيح.
+          heTranslit: אַהּ, הַלַּא סַאמֵע מְנִיח.
+        f:
+          ar: آه، هلّق سامعة منيح.
+          heTranslit: אַהּ, הַלַּא סַאמְעַה מְנִיח.
+    userTask: select
+    options:
+    - ar: آه، هلّق سامع منيح. / آه، هلّق سامعة منيح.
+      heTranslit: אַהּ, הַלַּא סַאמֵע מְנִיח. / אַהּ, הַלַּא סַאמְעַה מְנִיח.
+      byGender:
+        m:
+          ar: آه، هلّق سامع منيح.
+          heTranslit: אַהּ, הַלַּא סַאמֵע מְנִיח.
+        f:
+          ar: آه، هلّق سامعة منيح.
+          heTranslit: אַהּ, הַלַּא סַאמְעַה מְנִיח.
+    - ar: لأ، أنا نايم. / لأ، أنا نايمة.
+      heTranslit: לַאא, אַנַא נַאיֵם. / לַאא, אַנַא נַאיְמֶה.
+      byGender:
+        m:
+          ar: لأ، أنا نايم.
+          heTranslit: לַאא, אַנַא נַאיֵם.
+        f:
+          ar: لأ، أنا نايمة.
+          heTranslit: לַאא, אַנַא נַאיְמֶה.
+    - ar: آه، أنا مسافر. / آه، أنا مسافرة.
+      heTranslit: אַהּ, אַנַא מְסַאפֵר. / אַהּ, אַנַא מְסַאפְרַה.
+      byGender:
+        m:
+          ar: آه، أنا مسافر.
+          heTranslit: אַהּ, אַנַא מְסַאפֵר.
+        f:
+          ar: آه، أنا مسافرة.
+          heTranslit: אַהּ, אַנַא מְסַאפְרַה.
+    answer: 0
+    hintHe: אמרו לו שעכשיו {אתה שומע|את שומעת} טוב
+  - speaker: karim
+    text:
+      ar: منيح. إيمتى جاي؟ / منيح. إيمتى جايّة؟
+      heTranslit: מְנִיח. אֵימְתַא גַ'אי? / מְנִיח. אֵימְתַא גַ'איֶּה?
+      byGender:
+        m:
+          ar: منيح. إيمتى جاي؟
+          heTranslit: מְנִיח. אֵימְתַא גַ'אי?
+        f:
+          ar: منيح. إيمتى جايّة؟
+          heTranslit: מְנִיח. אֵימְתַא גַ'איֶּה?
+  - speaker: user
+    text:
+      ar: بعد خمس دقايق، إن شاء الله.
+      heTranslit: בַּעְד ח'ַמְס דַאאַיֶא, אִנְשַאלְלַה.
+    userTask: tile_build
+    distractors:
+    - مبارح
+    - قاعد
+    - ساعة
+    hintHe: אמרו לו שתגיעו בעוד חמש דקות, בעזרת השם
+  - speaker: karim
+    text:
+      ar: تمام، أنا مستنّي. مع السلامة!
+      heTranslit: תַמַאם, אַנַא מִסְתַנִּי. מַע אִסַּלַאמֶה!
+  - speaker: user
+    text:
+      ar: الله يسلمك!
+      heTranslit: אַלְלַה יְסַלְמַכּ!
+    userTask: say
+    hintHe: שאלוהים ישמור עליך! (התשובה להתראות)
+- kind: say_he_to_ar
+  promptHe: מה קורה עכשיו?
+  target:
+    ar: شو عم بصير؟
+    heTranslit: שוּ עַם בִּצִיר?
+- kind: say_he_to_ar
+  promptHe: אני קצת {מאחר|מאחרת}
+  target:
+    ar: أنا متأخّر شوي. / أنا متأخّرة شوي.
+    heTranslit: אַנַא מִתְאַחַּ'ר שְוַיּ. / אַנַא מִתְאַחַּ'רַה שְוַיּ.
+    byGender:
+      m:
+        ar: أنا متأخّر شوي.
+        heTranslit: אַנַא מִתְאַחַּ'ר שְוַיּ.
+      f:
+        ar: أنا متأخّرة شوي.
+        heTranslit: אַנַא מִתְאַחַּ'רַה שְוַיּ.
+- kind: what_would_you_say
+  situationHe: כרים מתקשר, ו{אתה|את} באמצע ישיבה בעבודה. מה {תגיד|תגידי} לו?
+  options:
+  - ar: آه، فاهم عليّ.
+    heTranslit: אַהּ, פַאהֵם עַלַיּ.
+  - ar: أنا نايم. تصبح على خير.
+    heTranslit: אַנַא נַאיֵם. תִצְבַּח עַלַא ח'ֵיר.
+  - ar: مش هلّق، عندي اجتماع. بحكيك بعدين.
+    heTranslit: מִש הַלַּא, עִנְדִי אִגְ'תִמַאע. בַּחְכִּיכּ בַּעְדֵין.
+  answer: 2
+- kind: tile_build_he
+  prompt:
+    ar: كريم لسّا مستنّي عند أبو سمير.
+    heTranslit: כַּרִים לִסַּא מִסְתַנִּי עִנְד אַבּוּ סַמִיר.
+  answerHe: כרים עדיין מחכה אצל אבו סמיר
+  distractorsHe:
+  - יושבת
+  - אתמול
+- kind: speak_respond
+  questionAudio:
+    ar: شو عم بتعمل هلّق؟ / شو عم بتعملي هلّق؟
+    heTranslit: שוּ עַם בְּתִעְמַל הַלַּא? / שוּ עַם בְּתִעְמְלִי הַלַּא?
+    speaker: samira
+    byGender:
+      m:
+        ar: شو عم بتعمل هلّق؟
+        heTranslit: שוּ עַם בְּתִעְמַל הַלַּא?
+      f:
+        ar: شو عم بتعملي هلّق؟
+        heTranslit: שוּ עַם בְּתִעְמְלִי הַלַּא?
+  expected:
+  - ar: أنا بالبيت، عم بتفرّج على مسلسل.
+    heTranslit: אַנַא בִּלְבֵּית, עַם בַּתְפַרַּג' עַלַא מֻסַלְסַל.
+  - ar: أنا بالشغل، عم بشتغل.
+    heTranslit: אַנַא בִּשֻּׁע'וֹל, עַם בַּשְתְע'ֵל.
+  - ar: عم بحضّر العشا.
+    heTranslit: עַם בַּחַצֵּ'ר אִלְעַשַא.
+  - ar: ولا إشي، قاعد. / ولا إشي، قاعدة.
+    heTranslit: וַלַא אִשִי, אַאעֵד. / וַלַא אִשִי, אַאעְדֶה.
+    byGender:
+      m:
+        ar: ولا إشي، قاعد.
+        heTranslit: וַלַא אִשִי, אַאעֵד.
+      f:
+        ar: ولا إشي، قاعدة.
+        heTranslit: וַלַא אִשִי, אַאעְדֶה.
+  promptHe: סמירה שואלת מה {אתה עושה|את עושה} עכשיו. ספרו לה איפה אתם ומה אתם עושים.
