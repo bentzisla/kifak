@@ -17,9 +17,10 @@ A path lesson is 3 to 5 minutes: a few new words, practice, done. A learner who 
 5. **The tutor is text.** No Hebrew voice. The test on 2026-11-05 (ElevenLabs `eleven_v4`, the most used Hebrew library voice, 20 tutor sentences, each plain and with niqqud on ambiguous words) had Ben mark 7 of 40 clips wrong, mostly homographs (סֵפֶר/סַפָּר, בִּירָה, מוֹכֵר/מֻכָּר), some even with niqqud: not good enough to ship without listening to every line. The tutor's Hebrew is written text; the Arabic plays its existing clips.
 6. **Arabic.** Chapters reuse the Arabic their unit (or an earlier one) already teaches and has clips for: exercises are copied from the lesson, `{ar:}` forms in the Hebrew are taught ones. A new Arabic line in a chapter needs a take Ben picked (the audio gate fails until then), and a new form is a native question (ADR 0024).
 7. **Engine.** `buildChapterLesson` turns a chapter into a lesson (`deep.<chapter id>`) the existing engine and player run: each teaching beat is a `tip_card` slot the deep player draws from the beat, then the exercises and the check, in authored order (a deep lesson id is never reordered).
+8. **Review before release** (Ben, 2026-11-06). The beats of a unit Ben has already learned (up to U28 today) need his approval before learners see them: until then each of its chapters carries `draft: true`, and the app does not offer it (only e2e builds, `E2E_NO_ACCOUNTS=1`, do). Chapters of the units he has not learned yet ship without `draft`; he reviews them while he learns and reports what is wrong.
 
 ## Consequences
 
-- Deep content is written per lesson. U03 has the first five chapters; a unit without `deep.yaml` simply has no deep lesson, and the button is offered only when the next step has a chapter.
-- The UI (length chooser, beat cards, the button on Learn) is built on the redesigned components; until then the content and the engine land and are tested on their own.
+- Deep content is written per lesson. U03 has the first five chapters (drafts, §8) and U29 the next five; a unit without `deep.yaml` simply has no deep lesson, and the button is offered only when the next step has a chapter.
+- The UI (length chooser, beat cards, the Today card) is built on the redesigned components.
 - The Hebrew of the beats is a draft written without a reviewer, like the rest of the course's Hebrew copy.

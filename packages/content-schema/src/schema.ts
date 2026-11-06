@@ -252,6 +252,8 @@ export const DeepChapter = z.strictObject({
   check: z.array(Exercise).min(3),
   // A task for real life, shown at the end ("next time you order, ...").
   missionHe: z.string().optional(),
+  // Its beats wait for Ben's review (ADR 0026 §8): the app does not offer it; only e2e builds do.
+  draft: z.boolean().optional(),
 });
 export type DeepChapter = z.infer<typeof DeepChapter>;
 

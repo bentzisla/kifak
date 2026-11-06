@@ -2,7 +2,8 @@
 // from Today, picks 20 minutes, and plays its chapters answering everything right: every beat (scene, guess, insight with
 // "לא הבנתי"), the exercises, the check, the minute of recall, and the end screen. Asserts that both chapters completed
 // their lessons on the path. Screenshots of each beat go to e2e-shots/deep-*.png.
-// Usage: E2E_NO_ACCOUNTS=1 pnpm --filter @app/mobile export:web && node e2e/deep.web.mjs  (G=f, SCHEME=dark)
+// Usage: E2E_NO_ACCOUNTS=1 pnpm --filter @app/mobile export:web && node e2e/deep.web.mjs  (G=f, SCHEME=dark). U03's chapters are
+// drafts (ADR 0026 §8), shown only by the E2E_NO_ACCOUNTS build: export with `-- --clear` the first time (expo.extra).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';

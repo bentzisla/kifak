@@ -153,6 +153,7 @@ interface DeepChapter {        // ADR 0026: content/units/<dir>/deep.yaml → ch
   steps: DeepBeat[];           // an intro_card for every newItem of `covers`; intro cards only for those items
   check: Exercise[];           // ≥ 3 graded exercises (no intro_card, grammar_tip, tip_card or story); pass = 80% first try, no hint
   missionHe?: string;          // a task for real life, shown at the end
+  draft?: boolean;             // beats await Ben's review (ADR 0026 §8): the app does not offer it
 }
 type DeepBeat =
   | { kind: "scene"; titleHe?: string; bodyHe: string; examples?: ArText[]; items?: ItemId[] }

@@ -1,16 +1,21 @@
 import type { DeepBeat, DeepChapter, DeepMove } from '@app/content-schema';
 import { planDeepLesson, unitIdOfLessonId, type ChapterLesson, type DeepPlan, type PathStep } from '@app/core';
 
+import Constants from 'expo-constants';
+
 import { getUnit } from '@/data';
+
+/** Draft chapters (ADR 0026 §8) are offered only by e2e builds (app.config.js). */
+const showDrafts = (Constants.expoConfig?.extra as Record<string, unknown> | undefined)?.['deepDrafts'] === true;
 
 /** The lengths the learner picks from (ADR 0026 §3). */
 export const DEEP_LENGTHS = [20, 40, 60] as const;
 export type DeepLength = (typeof DEEP_LENGTHS)[number];
 
-/** The chapter that covers a path lesson, from its unit's `deepChapters`; undefined when it has none. */
-export function deepChapterFor(lessonId: string): DeepChapter | undefined {
+/** The chapter that covers a path lesson, from its unit's `deepChapters`; undefined when it has none or it is a draft. */
+export function deepChapterFor(lessonId: string, drafts = showDrafts): DeepChapter | undefined {
   const unit = getUnit(unitIdOfLessonId(lessonId) ?? '');
-  return unit?.deepChapters?.find((c) => c.covers === lessonId);
+  return unit?.deepChapters?.find((c) => c.covers === lessonId && (drafts || !c.draft));
 }
 
 /** The plan for each length from the learner's next step. */

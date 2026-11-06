@@ -1,6 +1,6 @@
 # Deep lesson chapters of U29 (ADR 0026). Each chapter is its lesson's own exercises, copied verbatim (no new Arabic,
 # ADR 0024), with the tutor's Hebrew beats between them; the listed exercises moved to the check.
-# Hebrew beats are drafts that wait for Ben's review before release; every {ar:} form is taught by this unit.
+# Every {ar:} form is taught by this unit. Ben reviews the beats while he learns the unit (ADR 0026 §8).
 chapters:
 - id: u29.d1
   covers: u29.l1

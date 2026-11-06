@@ -2,9 +2,11 @@ import type { DeepChapter, Exercise, Lesson } from '@app/content-schema';
 import { buildChapterLesson, type PathStep } from '@app/core';
 import { describe, expect, it, vi } from 'vitest';
 
-vi.mock('@/data', () => ({ getUnit: () => undefined }));
+const units: Record<string, unknown> = {};
+vi.mock('@/data', () => ({ getUnit: (id: string) => units[id] }));
+vi.mock('expo-constants', () => ({ default: { expoConfig: { extra: {} } } }));
 
-import { chapterSegments, deepPlans, segmentAt, timeLeft } from './plan';
+import { chapterSegments, deepChapterFor, deepPlans, segmentAt, timeLeft } from './plan';
 
 const pick: Exercise = { kind: 'read_select', prompt: { ar: 'ك', heTranslit: 'כ' }, options: ['a', 'b'], answer: 0 };
 const covered: Lesson = { id: 'u03.l1', type: 'frame', newItems: [], reviewItems: [], exercises: [] };
@@ -44,5 +46,15 @@ describe('deep lesson screen helpers', () => {
     expect(timeLeft(20, 0)).toBe('20:00');
     expect(timeLeft(20, 90_500)).toBe('18:30');
     expect(timeLeft(1, 120_000)).toBe('00:00');
+  });
+});
+
+describe('deepChapterFor (ADR 0026 §8)', () => {
+  it('skips a draft chapter unless drafts are shown', () => {
+    units['u03'] = { deepChapters: [{ ...chapter, draft: true }] };
+    expect(deepChapterFor('u03.l1')).toBeUndefined();
+    expect(deepChapterFor('u03.l1', true)?.id).toBe('u03.d1');
+    units['u03'] = { deepChapters: [chapter] };
+    expect(deepChapterFor('u03.l1')?.id).toBe('u03.d1');
   });
 });

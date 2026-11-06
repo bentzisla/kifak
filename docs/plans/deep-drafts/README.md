@@ -7,4 +7,4 @@ A chapter copies its lesson's exercises verbatim, so regenerate the file from th
 before moving it: the beats stay, the copied exercises must match the lessons as they ship. Both files were
 validated and played (m and f) against the `section4` lessons of 2026-10-23.
 
-The Hebrew beats wait for Ben's review before release, like every chapter's beats.
+Ben has not learned these units yet, so they ship without `draft` and he reviews them while he learns (ADR 0026 §8).
