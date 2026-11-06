@@ -6,9 +6,15 @@ measured it is §16 of the [ElevenLabs plan](../../docs/plans/2026-10-elevenlabs
 
 ## The rule
 
-**Gemini never replaces Ben's listening.** Every clip still ships only after Ben heard it (ADR 0015 §4). Gemini runs
-**after** his pass and sends back the few clips worth a second listen. On its own it misses about half of what Ben
-hears.
+**Gemini runs first, Ben hears what ships** (Ben, 2026-11-06: "שקודם יעבור ב-gemini ורק אז יגיע אלי", and in the
+CX-03d thread: "לא לשכוח להעביר אצל gemini קודם"). Every new recording goes through Gemini before Ben's listening page:
+
+1. Run both models on all first takes (Steps below).
+2. A line both models flag with a trusted claim gets a retake before Ben hears it (`retake.mjs`, the rules in
+   `FIXES.md`); if every take of it is flagged, it goes on the page in a separate section with Gemini's reason.
+3. Ben's page then holds every line, with Gemini's notes next to the clips it flagged. Every clip still ships only
+   after Ben heard it (ADR 0015 §4): Gemini misses about half of what he hears, so it narrows nothing, it only clears
+   the faults it can catch before he listens.
 
 ## What it is good for
 
@@ -31,11 +37,10 @@ can hear. Most of them are small, the kind that slips past a pass over a whole u
 
 ## When to run it
 
-1. **A new unit, after Ben's mark page.** Run it on the first takes he did **not** mark, and give him the flags as a
-   claims page. Expect 5–10 lines in a unit of 150.
+1. **Every new recording, before Ben's mark page** (the rule above). Expect 5–10 flagged lines in a unit of 150.
 2. **A sweep of a released unit**, on the clips in the app (`app` as the clips dir). The full u18–u29 sweep found 51
    flags still in the app; Ben confirmed 42 of them (25 blind, 17 once named) and retook 22 (1.10.11).
-3. **Before a pick page, optionally,** on the retakes, to spot one that still has the old fault.
+3. **Before a pick page,** on the retakes, to spot one that still has the old fault.
 
 Do not use it to skip a listening page, to choose between takes Ben has not heard, or for ق, consonants, intonation or
 stress.
