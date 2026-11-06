@@ -1,0 +1,147 @@
+# Reading track (ADR 0025), unit 3: س ش (l1), ف ك and و as וֹ (l2), ه ة ج (l3), reading from life (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r03.l2
+type: intro
+titleHe: פ ו-כ
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ف} היא פ'
+  bodyHe: 'עיגול קטן עם נקודה אחת מעל. לבד ובסוף מילה יש לו זנב שנמשך על השורה: {ar:ف}. בתחילת מילה ובאמצע אין זנב: {ar:فـ}. הצליל תמיד f, כמו פ רפה: בערבית אין פּ.'
+  examples:
+  - ar: في
+    heTranslit: פִי
+  - ar: فلفل
+    heTranslit: פִלְפִל
+- kind: read_select
+  prompt:
+    ar: في
+    heTranslit: פִי
+  options:
+  - פִי
+  - בִּי
+  - שִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: في
+    heTranslit: פִי
+  answers:
+  - פי
+- kind: read_select
+  prompt:
+    ar: فلوس
+    heTranslit: פְלוּס
+  options:
+  - פְלוּס
+  - בְּלוּס
+  - פִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: فلفل
+    heTranslit: פִלְפִל
+  answers:
+  - פלפל
+- kind: tip_card
+  titleHe: '{ar:ك} היא כּ'
+  bodyHe: 'בתחילת מילה ובאמצע היא קו גבוה ומלוכסן עם בסיס: {ar:كـ}. לבד ובסוף מילה יש לה בסיס רחב וסימן קטן בפנים: {ar:ك}. הצליל תמיד k, כמו כּ עם דגש: בערבית אין כ רפה.'
+  examples:
+  - ar: كيف
+    heTranslit: כִּיף
+  - ar: بنك
+    heTranslit: בַּנְכּ
+- kind: read_select
+  prompt:
+    ar: كيف
+    heTranslit: כִּיף
+  options:
+  - כִּיף
+  - כִּיס
+  - לֵיש
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: كيف
+    heTranslit: כִּיף
+  answers:
+  - כיף
+- kind: read_select
+  prompt:
+    ar: كيس
+    heTranslit: כִּיס
+  options:
+  - כִּיס
+  - כִּיף
+  - בִּיס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: كمان
+    heTranslit: כַּמַאן
+  answers:
+  - כמאן
+- kind: read_select
+  prompt:
+    ar: بنك
+    heTranslit: בַּנְכּ
+  options:
+  - בַּנְכּ
+  - בַּנְת
+  - בַּס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: سمك
+    heTranslit: סַמַכּ
+  answers:
+  - סמכ
+  - סמך
+- kind: tip_card
+  titleHe: 'עוד צליל של {ar:و}: וֹ'
+  bodyHe: '{ar:و} כתנועה ארוכה היא לא רק וּ. במילים רבות היא וֹ (o), כמו ב-{ar:كيلو} כִּילוֹ. כמו בעברית בכתיב מלא, ו אחת כותבת גם וּ וגם וֹ, והמילה מראה איזו מהן.'
+  examples:
+  - ar: كيلو
+    heTranslit: כִּילוֹ
+- kind: read_select
+  prompt:
+    ar: كيلو
+    heTranslit: כִּילוֹ
+  options:
+  - כִּילוֹ
+  - כִּילִי
+  - כִּיס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: كيلو
+    heTranslit: כִּילוֹ
+  answers:
+  - כילו
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: في
+      heTranslit: פִי
+    he: פִי
+  - ar:
+      ar: كيف
+      heTranslit: כִּיף
+    he: כִּיף
+  - ar:
+      ar: كيس
+      heTranslit: כִּיס
+    he: כִּיס
+  - ar:
+      ar: فلوس
+      heTranslit: פְלוּס
+    he: פְלוּס
+- kind: type_translit
+  prompt:
+    ar: شيكل
+    heTranslit: שֵיכֶּל
+  answers:
+  - שיכל

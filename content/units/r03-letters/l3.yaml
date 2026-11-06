@@ -1,0 +1,151 @@
+# Reading track (ADR 0025), unit 3: س ش (l1), ف ك and و as וֹ (l2), ه ة ج (l3), reading from life (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r03.l3
+type: frame
+titleHe: ה, ה סופית ו-ג'
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ه} היא ה'
+  bodyHe: 'האות שמשנה הכי הרבה את הצורה שלה, אז כדאי להסתכל טוב על ארבע הצורות למעלה. לבד: עיגול, {ar:ه}. בתחילת מילה: {ar:هـ}, כמו ב-{ar:هاد} הַאד. באמצע: {ar:ـهـ}, כמו ב-{ar:نهار} נְהַאר. בסוף: {ar:ـه}. הצליל: ה, ונשמעת גם בסוף מילה.'
+  examples:
+  - ar: هاد
+    heTranslit: הַאד
+  - ar: نهار
+    heTranslit: נְהַאר
+- kind: read_select
+  prompt:
+    ar: هاد
+    heTranslit: הַאד
+  options:
+  - הַאד
+  - הַאי
+  - בַּאד
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: هاي
+    heTranslit: הַאי
+  answers:
+  - האי
+- kind: read_select
+  prompt:
+    ar: نهار
+    heTranslit: נְהַאר
+  options:
+  - נְהַאר
+  - נְמַאר
+  - שַהְר
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: شهر
+    heTranslit: שַהְר
+  answers:
+  - שהר
+- kind: tip_card
+  titleHe: '{ar:ة} היא ה בסוף מילה'
+  bodyHe: '{ar:ه} עם שתי נקודות מעל, ורק בסוף מילה: {ar:ة} או אחרי אות מחוברת {ar:ـة}. היא מסמנת נקבה, כמו ה בסוף מלכה. קוראים אותה כתנועה: ֶה או ַה, לפי המילה: {ar:مدينة} מַדִינֶה, {ar:مرة} מַרַה. ה-ת שבתוכה נשמעת רק כשמוסיפים לה סיומת, ונראה את זה בהמשך הקורס.'
+  examples:
+  - ar: مدينة
+    heTranslit: מַדִינֶה
+  - ar: مرة
+    heTranslit: מַרַה
+- kind: read_select
+  prompt:
+    ar: مدينة
+    heTranslit: מַדִינֶה
+  options:
+  - מַדִינֶה
+  - מַדִינַת
+  - מַדִין
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: مرة
+    heTranslit: מַרַה
+  answers:
+  - מרה
+- kind: read_select
+  prompt:
+    ar: كلمة
+    heTranslit: כִּלְמֶה
+  options:
+  - כִּלְמֶה
+  - כִּלְמַת
+  - כִּיס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: سنة
+    heTranslit: סִנֶה
+  answers:
+  - סנה
+- kind: tip_card
+  titleHe: '{ar:ج} היא ג'''
+  bodyHe: 'קו מלוכסן עם קערה, ונקודה אחת בתוכה: {ar:ج} לבד ובסוף, {ar:جـ} בהתחלה ובאמצע. הצליל כאן הוא ז'', כמו ב-ז''קט, ובתעתיק כותבים ג''. בחלק מהמקומות אומרים אותה ג'' כמו בג''ינס, ושני הצלילים נכונים.'
+  examples:
+  - ar: جاج
+    heTranslit: ג'ַאג'
+  - ar: جبنة
+    heTranslit: ג'ִבְּנֶה
+- kind: read_select
+  prompt:
+    ar: جاج
+    heTranslit: ג'ַאג'
+  options:
+  - ג'ַאג'
+  - שַאש
+  - הַאד
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: جاج
+    heTranslit: ג'ַאג'
+  answers:
+  - ג'אג'
+  - גאג
+- kind: read_select
+  prompt:
+    ar: جبنة
+    heTranslit: ג'ִבְּנֶה
+  options:
+  - ג'ִבְּנֶה
+  - שִבְּנֶה
+  - כִּלְמֶה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: جزر
+    heTranslit: ג'ַזַר
+  answers:
+  - ג'זר
+  - גזר
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: هاد
+      heTranslit: הַאד
+    he: הַאד
+  - ar:
+      ar: مدينة
+      heTranslit: מַדִינֶה
+    he: מַדִינֶה
+  - ar:
+      ar: جاج
+      heTranslit: ג'ַאג'
+    he: ג'ַאג'
+  - ar:
+      ar: نهار
+      heTranslit: נְהַאר
+    he: נְהַאר
+- kind: type_translit
+  prompt:
+    ar: جواب
+    heTranslit: ג'ַוַאבּ
+  answers:
+  - ג'ואב
+  - גואב
