@@ -51,7 +51,9 @@ export function FillGap({ exercise, gender, showTranslit, onAnswerChange, disabl
                 ]}
               >
                 {pickedText ? (
-                  <GlossWord token={pickedText} style={[styles.gapAr, { color: c.onMark }]} />
+                  // Plain ink on the highlighter (the mockup's `.gap`): as a glossable word a new word took its purple and
+                  // underline, purple on yellow (Ben's report, 2026-11-06).
+                  <Text accessibilityLanguage="ar" style={[styles.gapAr, { color: c.onMark }]}>{pickedText}</Text>
                 ) : (
                   <Text style={[styles.gapAr, { color: c.text }]}>{'\u2003\u2003'}</Text>
                 )}

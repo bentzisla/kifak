@@ -51,7 +51,8 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
   // A grammar item that lists several examples ("a · b · c"): the explanation first, then one row per example
   // (Arabic, transliteration, and the Hebrew meaning of that example when the item has `heExamples`).
   const examples = splitExamples(item.text, gender, item.heExamples);
-  // One short line of big Arabic (it fits the screen's width): only then does the highlighter's bar match the word.
+  // Every word and chunk gets the same headword layout (Ben, 2026-11-06: long chunks still showed the older underlined
+  // style); only one short line of big Arabic gets the highlighter's bar, which would cover a block of two lines.
   const highlight = !grammarHe && spoken.length <= 14;
   const multiWord = spoken.trim().includes(' ');
 
@@ -64,13 +65,13 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
             {grammarHe ? 'כלל חדש' : 'מילה חדשה'}
           </AppText>
         </View>
-        {examples ? null : grammarHe || !highlight ? (
+        {examples ? null : grammarHe ? (
           <View style={styles.headword}>
             <ArabicBlock text={item.text} gender={gender} showTranslit={showTranslit} size="XL" glossable />
           </View>
         ) : (
           <View style={styles.word}>
-            <Headword ar={spoken} glossText={multiWord ? item.text : undefined} gender={gender} />
+            <Headword ar={spoken} glossText={multiWord ? item.text : undefined} gender={gender} bar={highlight} />
             {showTranslit && !fade.hidden ? (
               <Text style={[styles.t1, { color: c.text }]}>{resolved.heTranslit}</Text>
             ) : fade.hidden ? (
@@ -85,7 +86,7 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
         )}
         {grammarHe ? (
           <TipBody text={item.he.join('\n')} />
-        ) : examples || !highlight ? (
+        ) : examples ? (
           <AppText variant="heBodyStrong" style={{ textAlign: 'center' }}>
             {item.he.join(' / ')}
           </AppText>
@@ -159,7 +160,7 @@ export function IntroCard({ exercise, gender, showTranslit, lessonId }: Exercise
  * view behind the text, never a text background: Android paints a nested text's background over the whole line box).
  * A multi-word chunk keeps the tap-a-word gloss.
  */
-function Headword({ ar, glossText, gender }: { ar: string; glossText?: ArText; gender: Gender }) {
+function Headword({ ar, glossText, gender, bar = true }: { ar: string; glossText?: ArText; gender: Gender; bar?: boolean }) {
   const { theme } = useTheme();
   const c = theme.colors;
   const scale = useAppStore((s) => s.prefs.arabicScale);
@@ -179,7 +180,7 @@ function Headword({ ar, glossText, gender }: { ar: string; glossText?: ArText; g
   return (
     <View style={styles.hl}>
       <View onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} style={styles.hlWord}>
-        <Animated.View
+        {bar ? <Animated.View
           testID="intro-highlight"
           pointerEvents="none"
           style={[
@@ -192,7 +193,7 @@ function Headword({ ar, glossText, gender }: { ar: string; glossText?: ArText; g
               width: grow.interpolate({ inputRange: [0, 1], outputRange: [0, (box?.w ?? 0) + mk(12)] }),
             },
           ]}
-        />
+        /> : null}
         {glossText ? (
           // Ink like the single word, no underline: a long press still opens a word's meaning.
           <GlossOnLongPress>
