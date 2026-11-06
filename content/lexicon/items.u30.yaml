@@ -1,0 +1,490 @@
+items:
+- id: w.wallah
+  kind: word
+  text:
+    ar: والله
+    heTranslit: וַלְלַה
+    translitOverride: true
+  he:
+  - באמת
+  - ואללה
+  importance: 1
+  pos: particle
+  audio: []
+  introducedIn: u30.l1
+  tags:
+  - u30
+  reviewStatus: draft
+- id: w.tayyeb_ok
+  kind: word
+  text:
+    ar: طيّب
+    heTranslit: טַיֵּבּ
+  he:
+  - טוב, אז…
+  - בסדר
+  importance: 1
+  pos: particle
+  msaContrast:
+    ar: حسنا
+    note: נשמע כמו ספר; בדיבור אומרים طيّب או ماشي
+  audio: []
+  introducedIn: u30.l1
+  tags:
+  - u30
+  reviewStatus: draft
+- id: w.maashi
+  kind: word
+  text:
+    ar: ماشي
+    heTranslit: מַאשִי
+  he:
+  - בסדר
+  - סגור
+  - סבבה
+  importance: 1
+  pos: particle
+  audio: []
+  introducedIn: u30.l1
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.ya_zalame
+  kind: chunk
+  text:
+    ar: يا زلمة
+    heTranslit: יַא זַלַמֶה
+  he:
+  - נו באמת!
+  - אחי! (לגבר)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l1
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.habibi
+  kind: chunk
+  text:
+    ar: حبيبي / حبيبتي
+    heTranslit: חַבִּיבִּי / חַבִּיבְּתִי
+    byGender:
+      m:
+        ar: حبيبي
+        heTranslit: חַבִּיבִּי
+      f:
+        ar: حبيبتي
+        heTranslit: חַבִּיבְּתִי
+  he:
+  - "{חביבי|חביבתי}"
+  - "{יקירי|יקירתי}"
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u30.l1
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.ya_salaam
+  kind: chunk
+  text:
+    ar: يا سلام
+    heTranslit: יַא סַלַאם
+  he:
+  - וואו!
+  - איזה יופי!
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u30.l2
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.bijannin
+  kind: chunk
+  text:
+    ar: بجنّن / بتجنّن
+    heTranslit: בִּגַ'נִּן / בִּתְגַ'נִּן
+  he:
+  - מטורף / מטורפת (מדהים)
+  - מדהים / מדהימה
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l2
+  tags:
+  - u30
+  reviewStatus: draft
+- id: w.mumtaaz
+  kind: word
+  text:
+    ar: ممتاز / ممتازة
+    heTranslit: מֻמְתַאז / מֻמְתַאזֶה
+  he:
+  - מצוין / מצוינת
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u30.l2
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.brafo_3aleek
+  kind: chunk
+  text:
+    ar: برافو عليك / برافو عليكِ
+    heTranslit: בְּרַאפוֹ עַלֵיכּ / בְּרַאפוֹ עַלֵיכִּ
+    byGender:
+      m:
+        ar: برافو عليك
+        heTranslit: בְּרַאפוֹ עַלֵיכּ
+      f:
+        ar: برافو عليكِ
+        heTranslit: בְּרַאפוֹ עַלֵיכִּ
+  he:
+  - כל הכבוד!
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u30.l2
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.ya_reet
+  kind: chunk
+  text:
+    ar: يا ريت
+    heTranslit: יַא רֵית
+  he:
+  - הלוואי!
+  - הייתי שמח!
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u30.l2
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.mish_mushkile
+  kind: chunk
+  text:
+    ar: مش مشكلة
+    heTranslit: מִש מֻשְכְּלֶה
+  he:
+  - לא נורא
+  - אין בעיה
+  importance: 1
+  pos: phrase
+  msaContrast:
+    ar: لا مشكلة
+    note: נשמע כמו ספר; בדיבור مش مشكلة
+  hearAlso:
+  - ar: مش مشكلة
+    heTranslit: מִש מִשְכְּלֶה
+    region: הגייה נפוצה גם כך
+  audio: []
+  introducedIn: u30.l3
+  tags:
+  - u30
+  reviewStatus: draft
+- id: w.3aadi
+  kind: word
+  text:
+    ar: عادي
+    heTranslit: עַאדִי
+  he:
+  - רגיל
+  - זה בסדר
+  importance: 1
+  pos: adj
+  audio: []
+  introducedIn: u30.l3
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.baseeta
+  kind: chunk
+  text:
+    ar: بسيطة
+    heTranslit: בַּסִיטַה
+  he:
+  - זה כלום
+  - עניין קטן
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u30.l3
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.ya_haram
+  kind: chunk
+  text:
+    ar: يا حرام
+    heTranslit: יַא חַרַאם
+  he:
+  - מסכן!
+  - חבל!
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u30.l3
+  tags:
+  - u30
+  reviewStatus: draft
+- id: w.miskeen
+  kind: word
+  text:
+    ar: مسكين / مسكينة
+    heTranslit: מִסְכִּין / מִסְכִּינֶה
+  he:
+  - מסכן / מסכנה
+  importance: 2
+  pos: adj
+  audio: []
+  introducedIn: u30.l3
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.shu_biddna_na3mal
+  kind: chunk
+  text:
+    ar: شو بدّنا نعمل؟
+    heTranslit: שוּ בִּדְּנַא נַעְמַל?
+  he:
+  - מה אפשר לעשות?
+  importance: 2
+  pos: phrase
+  msaContrast:
+    ar: ماذا نفعل؟
+    note: ماذا ספרותי; בדיבור شو
+  audio: []
+  introducedIn: u30.l3
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.hek_iddinye
+  kind: chunk
+  text:
+    ar: هيك الدنيا
+    heTranslit: הֵיכּ אִדִּנְיַא
+  he:
+  - ככה זה בחיים
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l3
+  tags:
+  - u30
+  reviewStatus: draft
+- id: w.saahbi
+  kind: word
+  text:
+    ar: صاحبي / صاحبتي
+    heTranslit: צַאחְבִּי / צַאחְבְּתִי
+  he:
+  - החבר שלי / החברה שלי
+  importance: 2
+  pos: noun
+  audio: []
+  introducedIn: u30.l4
+  tags:
+  - u30
+  reviewStatus: draft
+- id: w.fadeeha
+  kind: word
+  text:
+    ar: فضيحة
+    heTranslit: פַצִ'יחַה
+  he:
+  - שערורייה
+  - פדיחה
+  importance: 4
+  pos: noun
+  audio: []
+  introducedIn: u30.l4
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.3ala_keefak
+  kind: chunk
+  text:
+    ar: على كيفك / على كيفِك
+    heTranslit: עַלַא כֵּיפַכּ / עַלַא כֵּיפִכּ
+    translitOverride: true
+    byGender:
+      m:
+        ar: على كيفك
+        heTranslit: עַלַא כֵּיפַכּ
+      f:
+        ar: على كيفِك
+        heTranslit: עַלַא כֵּיפִכּ
+  he:
+  - איך שנוח לך
+  - בקצב שלך
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l4
+  tags:
+  - u30
+  reviewStatus: draft
+- id: w.majnoon
+  kind: word
+  text:
+    ar: مجنون / مجنونة
+    heTranslit: מַגְ'נוּן / מַגְ'נוּנֶה
+  he:
+  - משוגע / משוגעת
+  importance: 3
+  pos: adj
+  audio: []
+  introducedIn: u30.l4
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.yalla_bay
+  kind: chunk
+  text:
+    ar: يلّا باي
+    heTranslit: יַלַּא בַּאי
+  he:
+  - יאללה ביי
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u30.l4
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.ma_fi_ishi
+  kind: chunk
+  text:
+    ar: ما في إشي
+    heTranslit: מַא פִי אִשִי
+  he:
+  - לא קרה כלום
+  - הכול בסדר
+  importance: 2
+  pos: phrase
+  audio: []
+  introducedIn: u30.l4
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.inshallah_kheer
+  kind: chunk
+  text:
+    ar: إن شاء الله خير
+    heTranslit: אִנְשַאלְלַה ח'ֵיר
+  he:
+  - מקווה שהכול בסדר
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l5
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.zhiqt
+  kind: chunk
+  text:
+    ar: زهقت
+    heTranslit: זְהִאְת
+  he:
+  - נמאס לי
+  - השתעממתי
+  importance: 3
+  pos: verb
+  audio: []
+  introducedIn: u30.l5
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.allah_y3eenak
+  kind: chunk
+  text:
+    ar: الله يعينك / الله يعينِك
+    heTranslit: אַלְלַה יְעִינַכּ / אַלְלַה יְעִינִכּ
+    byGender:
+      m:
+        ar: الله يعينك
+        heTranslit: אַלְלַה יְעִינַכּ
+      f:
+        ar: الله يعينِك
+        heTranslit: אַלְלַה יְעִינִכּ
+  he:
+  - שאלוהים יעזור לך
+  - בהצלחה עם זה (השתתפות)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l5
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.allah_kareem
+  kind: chunk
+  text:
+    ar: الله كريم
+    heTranslit: אַלְלַה כַּרִים
+  he:
+  - יהיה בסדר (מילולית "אלוהים נדיב")
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l5
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.allah_ma3ak
+  kind: chunk
+  text:
+    ar: الله معك / الله معكِ
+    heTranslit: אַלְלַה מַעַכּ / אַלְלַה מַעִכּ
+    byGender:
+      m:
+        ar: الله معك
+        heTranslit: אַלְלַה מַעַכּ
+      f:
+        ar: الله معكِ
+        heTranslit: אַלְלַה מַעִכּ
+  he:
+  - שלום
+  - שיהיה לך טוב (בפרידה)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l5
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.illi_faat_maat
+  kind: chunk
+  text:
+    ar: اللي فات مات
+    heTranslit: אִלִּי פַאת מַאת
+  he:
+  - מה שהיה היה (פתגם)
+  importance: 3
+  pos: phrase
+  audio: []
+  introducedIn: u30.l5
+  tags:
+  - u30
+  reviewStatus: draft
+- id: c.kull_ta2kheera
+  kind: chunk
+  text:
+    ar: كل تأخيرة فيها خيرة
+    heTranslit: כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה
+  he:
+  - כל עיכוב לטובה (פתגם)
+  importance: 4
+  pos: phrase
+  audio: []
+  introducedIn: u30.l5
+  tags:
+  - u30
+  reviewStatus: draft

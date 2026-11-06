@@ -1,0 +1,193 @@
+id: u30.l3
+type: listening
+titleHe: "לא נורא ומסכן"
+newItems:
+- c.mish_mushkile
+- w.3aadi
+- c.baseeta
+- c.ya_haram
+- w.miskeen
+- c.shu_biddna_na3mal
+- c.hek_iddinye
+reviewItems:
+- c.mish_ma3ool
+- c.saarli_sa3a_bastanna
+- c.ma_zabat
+- c.wala_ishi
+- c.shu_saar
+- w.mudeer
+- w.za3laan
+- w.mit2akhkher
+- c.bahkiik_baadeen
+- w.akeed
+- w.ahsan
+- c.inshallah
+- w.yaani
+- w.wallah
+- c.salamtak
+- c.wala_yhimmak
+- c.marra_tanye
+- c.ya_reet
+- c.3an_jadd
+exercises:
+- kind: intro_card
+  item: c.mish_mushkile
+- kind: intro_card
+  item: w.3aadi
+- kind: intro_card
+  item: c.baseeta
+- kind: tip_card
+  titleHe: לא נורא! שלוש דרכים
+  bodyHe: |-
+    כשמשהו קטן משתבש, מרגיעים:
+    - {ar:مش مشكلة} = לא נורא, אין בעיה
+    - {ar:بسيطة} = זה כלום, עניין קטן
+    - {ar:عادي} = זה רגיל, לא סיפור
+    ואם מישהו מתנצל בפניך, מתאים גם {ar:ولا يهمّك} שכבר למדנו.
+  examples:
+  - ar: مش مشكلة، بسيطة.
+    heTranslit: מִש מֻשְכְּלֶה, בַּסִיטַה.
+- kind: listen_select
+  prompt: c.baseeta
+  options:
+  - זה כלום, עניין קטן
+  - זה רציני מאוד
+  - זה פשוט יקר
+  - זה לא שלי
+  answer: 0
+- kind: intro_card
+  item: c.ya_haram
+- kind: intro_card
+  item: w.miskeen
+- kind: tip_card
+  titleHe: מסכן! = {ar:يا حرام}
+  bodyHe: |-
+    כשמישהו מספר על משהו רע שקרה לו, אומרים {ar:يا حرام!} ("מסכן!", "חבל!").
+    מילולית {ar:حرام} היא "אסור", אבל כאן זו השתתפות בצער.
+    {ar:مسكين} היא בדיוק "מסכן" של העברית, ולאישה {ar:مسكينة}.
+  examples:
+  - ar: يا حرام! شو صار؟
+    heTranslit: יַא חַרַאם! שוּ צַאר?
+  - ar: كريم مسكين، الباص ما إجا.
+    heTranslit: כַּרִים מִסְכִּין, אִלְבַּאס מַא אִגַ'א.
+- kind: what_would_you_say
+  situationHe: סמירה כותבת לך שהיא חולה היום. מה {תענה|תעני} לה?
+  options:
+  - ar: يا حرام! سلامتكِ.
+    heTranslit: יַא חַרַאם! סַלַאמִתִכּ.
+  - ar: يا سلام! سلامتكِ.
+    heTranslit: יַא סַלַאם! סַלַאמִתִכּ.
+  - ar: برافو عليكِ!
+    heTranslit: בְּרַאפוֹ עַלֵיכִּ!
+  answer: 0
+  explainHe: "{ar:يا حرام} היא השתתפות בצער; {ar:يا سلام} היא התלהבות, והיא לא מתאימה כאן."
+- kind: intro_card
+  item: c.shu_biddna_na3mal
+- kind: intro_card
+  item: c.hek_iddinye
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: مش مشكلة
+      heTranslit: מִש מֻשְכְּלֶה
+    he: אין בעיה
+  - ar:
+      ar: يا حرام
+      heTranslit: יַא חַרַאם
+    he: חבל! (בצער)
+  - ar:
+      ar: مسكين
+      heTranslit: מִסְכִּין
+    he: מסכן
+  - ar:
+      ar: هيك الدنيا
+      heTranslit: הֵיכּ אִדִּנְיַא
+    he: ככה זה בחיים
+  - ar:
+      ar: شو بدّنا نعمل؟
+      heTranslit: שוּ בִּדְּנַא נַעְמַל?
+    he: מה אפשר לעשות?
+- kind: dialogue
+  lines:
+  - speaker: karim
+    text:
+      ar: أهلين. والله اليوم ما زبط ولا إشي.
+      heTranslit: אַהְלֵין. וַלְלַה אִלְיוֹם מַא זַבַּט וַלַא אִשִי.
+  - speaker: user
+    text:
+      ar: يا حرام! شو صار؟
+      heTranslit: יַא חַרַאם! שוּ צַאר?
+    userTask: speak
+    hintHe: הביעו צער, ושאלו את כרים מה קרה
+  - speaker: karim
+    text:
+      ar: الباص ما إجا، وصرت متأخّر على الشغل.
+      heTranslit: אִלְבַּאס מַא אִגַ'א, וְצִרְת מִתְאַחַּ'ר עַלַא אִשֻּׁע'וֹל.
+  - speaker: user
+    text:
+      ar: مش مشكلة، بسيطة.
+      heTranslit: מִש מֻשְכְּלֶה, בַּסִיטַה.
+    userTask: tile_build
+    distractors:
+    - كتير
+    - مبارح
+    - هون
+    hintHe: "הרגיעו אותו: לא נורא, זה עניין קטן"
+  - speaker: karim
+    text:
+      ar: بس المدير زعلان كتير.
+      heTranslit: בַּס אִלְמֻדִיר זַעְלַאן כְּתִיר.
+  - speaker: user
+    text:
+      ar: عادي. شو بدّنا نعمل؟ هيك الدنيا.
+      heTranslit: עַאדִי. שוּ בִּדְּנַא נַעְמַל? הֵיכּ אִדִּנְיַא.
+    userTask: select
+    options:
+    - ar: عادي. شو بدّنا نعمل؟ هيك الدنيا.
+      heTranslit: עַאדִי. שוּ בִּדְּנַא נַעְמַל? הֵיכּ אִדִּנְיַא.
+    - ar: يا سلام! هيك الدنيا.
+      heTranslit: יַא סַלַאם! הֵיכּ אִדִּנְיַא.
+    - ar: برافو عليك! المدير زعلان.
+      heTranslit: בְּרַאפוֹ עַלֵיכּ! אִלְמֻדִיר זַעְלַאן.
+    answer: 0
+    hintHe: אמרו לו שזה רגיל, שאין מה לעשות, ושככה זה בחיים
+  - speaker: karim
+    text:
+      ar: يعني، إن شاء الله بكرا أحسن.
+      heTranslit: יַעְנִי, אִנְשַאלְלַה בֻּכְּרַא אַחְסַן.
+  - speaker: user
+    text:
+      ar: أكيد! يلّا، بحكيك بعدين.
+      heTranslit: אַכִּיד! יַלַּא, בַּחְכִּיכּ בַּעְדֵין.
+    userTask: speak
+    hintHe: 'הסכימו איתו בביטחון ("בטח!"), והיפרדו: נדבר אחר כך'
+- kind: translate_select
+  promptHe: אין בעיה, פעם אחרת! (כרים מתנצל שהוא לא יכול לבוא)
+  options:
+  - ar: ولا يهمّك، مرّة ثانية!
+    heTranslit: וַלַא יְהִמַּכּ, מַרַּה תַאנְיֶה!
+  - ar: يا حرام، مرّة ثانية!
+    heTranslit: יַא חַרַאם, מַרַּה תַאנְיֶה!
+  - ar: يا سلام، مرّة ثانية!
+    heTranslit: יַא סַלַאם, מַרַּה תַאנְיֶה!
+  answer: 0
+  explainHe: 'למי שמתנצל עונים {ar:ولا يهمّك}: "אין בעיה, אל תדאג".'
+- kind: listen_type
+  audio: c.mish_mushkile
+  answers:
+  - مش مشكلة
+- kind: say_he_to_ar
+  promptHe: לא ייאמן! אני מחכה כבר שעה.
+  target:
+    ar: مش معقول! صارلي ساعة بستنّى.
+    heTranslit: מִש מַעְאוּל! צַארְלִי סַאעַה בַּסְתַנַּא.
+- kind: say_he_to_ar
+  promptHe: באמת? ברצינות?
+  target:
+    ar: والله؟ عن جدّ؟
+    heTranslit: וַלְלַה? עַן גַ'ד?
+- kind: say_he_to_ar
+  promptHe: הלוואי! אבל אני לא {יכול|יכולה} היום
+  target:
+    ar: يا ريت! بس ما بقدر اليوم.
+    heTranslit: יַא רֵית! בַּס מַא בַּאְדַר אִלְיוֹם.

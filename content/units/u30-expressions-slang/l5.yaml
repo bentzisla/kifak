@@ -1,0 +1,196 @@
+id: u30.l5
+type: real_life
+titleHe: "תשובות ופתגמים"
+newItems:
+- c.inshallah_kheer
+- c.zhiqt
+- c.allah_y3eenak
+- c.allah_kareem
+- c.allah_ma3ak
+- c.illi_faat_maat
+- c.kull_ta2kheera
+reviewItems:
+- c.bra2yi
+- c.alo
+- c.baqdar_ahki
+- c.ma3ak
+- c.shu_saar
+- c.badrus
+- w.mbareh
+- c.ma_zabat
+- c.yalla_nrooh
+- w.emta
+- w.issobh
+- w.ashra
+- c.ma_baqdar
+- c.ya_haram
+- c.ma_fi_ishi
+- c.baseeta
+- c.yalla_bay
+- w.mumtaaz
+- w.fikra
+- c.ya_salaam
+- c.3ala_keefak
+- c.shu_biddna_na3mal
+- c.hek_iddinye
+exercises:
+- kind: intro_card
+  item: c.inshallah_kheer
+- kind: intro_card
+  item: c.zhiqt
+- kind: intro_card
+  item: c.allah_y3eenak
+- kind: tip_card
+  titleHe: מה עונה חבר טוב
+  bodyHe: |-
+    כשחבר אומר "אני צריך לספר לך משהו", שואלים בדאגה {ar:إن شاء الله خير؟} ("מקווה שהכול בסדר?").
+    {ar:زهقت} פירושו "נמאס לי" או "השתעממתי".
+    למי שעמוס ועייף אומרים {ar:الله يعينك} ("שאלוהים יעזור לך"), ולאישה {ar:الله يعينِك}.
+  examples:
+  - ar: زهقت! كل يوم بدرس.
+    heTranslit: זְהִאְת! כֻּלּ יוֹם בַּדְרֻס.
+  - ar: يا حرام! الله يعينك.
+    heTranslit: יַא חַרַאם! אַלְלַה יְעִינַכּ.
+- kind: listen_select
+  prompt:
+    ar: زهقت! كل يوم بشتغل.
+    heTranslit: זְהִאְת! כֻּלּ יוֹם בַּשְׁתְעֵ'ל.
+  options:
+  - נמאס לי! כל יום אני עובד.
+  - אני שמח! כל יום אני עובד.
+  - התעייפתי אתמול בעבודה.
+  - אני לא עובד כל יום.
+  answer: 0
+- kind: intro_card
+  item: c.allah_kareem
+- kind: intro_card
+  item: c.allah_ma3ak
+- kind: intro_card
+  item: c.illi_faat_maat
+- kind: intro_card
+  item: c.kull_ta2kheera
+- kind: tip_card
+  titleHe: שני פתגמים שאומרים כל הזמן
+  bodyHe: |-
+    - {ar:اللي فات مات} = מה שהיה היה (מילולית: "מה שעבר, מת")
+    - {ar:كل تأخيرة فيها خيرة} = כל עיכוב לטובה
+    שניהם נאמרים כשמשהו לא הסתדר, כדי לעודד.
+    גם {ar:الله كريم} מעודד: "יהיה בסדר" (מילולית "אלוהים נדיב").
+  examples:
+  - ar: مش مشكلة، اللي فات مات!
+    heTranslit: מִש מֻשְכְּלֶה, אִלִּי פַאת מַאת!
+  - ar: كل تأخيرة فيها خيرة.
+    heTranslit: כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה.
+- kind: dialogue
+  lines:
+  - speaker: majd
+    text:
+      ar: ألو! بدّي أحكي معك إشي. / ألو! بدّي أحكي معكِ إشي.
+      heTranslit: אַלוֹ! בִּדִּי אַחְכִּי מַעַכּ אִשִי. / אַלוֹ! בִּדִּי אַחְכִּי מַעִכּ אִשִי.
+      byGender:
+        m:
+          ar: ألو! بدّي أحكي معك إشي.
+          heTranslit: אַלוֹ! בִּדִּי אַחְכִּי מַעַכּ אִשִי.
+        f:
+          ar: ألو! بدّي أحكي معكِ إشي.
+          heTranslit: אַלוֹ! בִּדִּי אַחְכִּי מַעִכּ אִשִי.
+  - speaker: user
+    text:
+      ar: إن شاء الله خير؟ شو صار؟
+      heTranslit: אִנְשַאלְלַה ח'ֵיר? שוּ צַאר?
+    userTask: speak
+    hintHe: שאלו את מג'ד בדאגה אם הכול בסדר, ומה קרה
+  - speaker: majd
+    text:
+      ar: ما في إشي، بسيطة. بس زهقت! كل يوم بدرس.
+      heTranslit: מַא פִי אִשִי, בַּסִיטַה. בַּס זְהִאְת! כֻּלּ יוֹם בַּדְרֻס.
+  - speaker: user
+    text:
+      ar: يا حرام! الله يعينك.
+      heTranslit: יַא חַרַאם! אַלְלַה יְעִינַכּ.
+    userTask: tile_build
+    distractors:
+    - مبارح
+    - هون
+    - ما
+    hintHe: "הביעו השתתפות, ואמרו לו: שאלוהים יעזור לך (מדברים עם גבר)"
+  - speaker: majd
+    text:
+      ar: ومبارح كان بدّي أروح على البحر، بس ما زبط.
+      heTranslit: וּמְבַּארֵח כַּאן בִּדִּי אַרוּח עַלַא אִלְבַּחְר, בַּס מַא זַבַּט.
+  - speaker: user
+    text:
+      ar: مش مشكلة، اللي فات مات! يلّا نروح بكرا؟
+      heTranslit: מִש מֻשְכְּלֶה, אִלִּי פַאת מַאת! יַלַּא נְרוּח בֻּכְּרַא?
+    userTask: select
+    options:
+    - ar: مش مشكلة، اللي فات مات! يلّا نروح بكرا؟
+      heTranslit: מִש מֻשְכְּלֶה, אִלִּי פַאת מַאת! יַלַּא נְרוּח בֻּכְּרַא?
+    - ar: فضيحة! ما بدّي أروح.
+      heTranslit: פַצִ'יחַה! מַא בִּדִּי אַרוּח.
+    - ar: يا سلام! ما زبط.
+      heTranslit: יַא סַלַאם! מַא זַבַּט.
+    answer: 0
+    hintHe: עודדו אותו (מה שהיה היה), והציעו ללכת לים מחר
+  - speaker: majd
+    text:
+      ar: يا سلام! فكرة ممتازة. إيمتى؟
+      heTranslit: יַא סַלַאם! פִכְּרַה מֻמְתַאזֶה. אֵימְתַא?
+  - speaker: user
+    text:
+      ar: الساعة عشرة الصبح، ماشي؟
+      heTranslit: אִסַּאעַה עַשְׁרַה אִצֻּבְּח, מַאשִי?
+    userTask: speak
+    hintHe: הציעו בעשר בבוקר, ושאלו אם זה בסדר
+  - speaker: majd
+    text:
+      ar: ماشي! يلّا باي.
+      heTranslit: מַאשִי! יַלַּא בַּאי.
+  - speaker: user
+    text:
+      ar: يلّا، الله معك!
+      heTranslit: יַלַּא, אַלְלַה מַעַכּ!
+    userTask: speak
+    hintHe: "היפרדו ממנו: יאללה, שיהיה לך טוב (מדברים עם גבר)"
+- kind: read_select
+  prompt:
+    ar: الباص ما إجا؟ ما في إشي، كل تأخيرة فيها خيرة!
+    heTranslit: אִלְבַּאס מַא אִגַ'א? מַא פִי אִשִי, כֻּלּ תַאְח'ִירַה פִיהַא ח'ֵירַה!
+  options:
+  - האוטובוס לא הגיע? זה כלום, כל עיכוב לטובה!
+  - האוטובוס לא הגיע? איזו שערורייה, אני מאחר!
+  - האוטובוס הגיע? מצוין, יאללה נלך!
+  - האוטובוס לא הגיע? נמאס לי, אני הולך הביתה!
+  answer: 0
+- kind: say_he_to_ar
+  promptHe: לדעתי, זה רעיון מצוין!
+  target:
+    ar: برأيي، هاي فكرة ممتازة!
+    heTranslit: בְּרַאְיִי, הַאי פִכְּרַה מֻמְתַאזֶה!
+  alsoAccept:
+  - ar: برأيي، فكرة ممتازة!
+    heTranslit: בְּרַאְיִי, פִכְּרַה מֻמְתַאזֶה!
+- kind: say_he_to_ar
+  promptHe: איך שנוח לך, אין בעיה (מדברים עם סמירה)
+  target:
+    ar: على كيفِك، مش مشكلة.
+    heTranslit: עַלַא כֵּיפִכּ, מִש מֻשְכְּלֶה.
+- kind: say_he_to_ar
+  promptHe: זה רגיל. מה אפשר לעשות? ככה זה בחיים.
+  target:
+    ar: عادي. شو بدّنا نعمل؟ هيك الدنيا.
+    heTranslit: עַאדִי. שוּ בִּדְּנַא נַעְמַל? הֵיכּ אִדִּנְיַא.
+- kind: speak_respond
+  questionAudio:
+    ar: اليوم ما زبط ولا إشي! زهقت.
+    heTranslit: אִלְיוֹם מַא זַבַּט וַלַא אִשִי! זְהִאְת.
+  expected:
+  - ar: يا حرام! الله يعينك.
+    heTranslit: יַא חַרַאם! אַלְלַה יְעִינַכּ.
+  - ar: مش مشكلة، الله كريم.
+    heTranslit: מִש מֻשְכְּלֶה, אַלְלַה כַּרִים.
+  - ar: اللي فات مات!
+    heTranslit: אִלִּי פַאת מַאת!
+  - ar: بسيطة! بكرا أحسن، إن شاء الله.
+    heTranslit: בַּסִיטַה! בֻּכְּרַא אַחְסַן, אִנְשַאלְלַה.
+  promptHe: חבר מספר שהיום שום דבר לא הצליח לו ושנמאס לו. {עודד|עודדי} אותו בקול.

@@ -156,10 +156,16 @@ sections:
     dir: u29-requests-complaints
   - id: u30
     titleHe: ביטויים וסלנג נפוץ
+    dir: u30-expressions-slang
   - id: u31
     titleHe: מקום עבודה מעורב
+    dir: u31-mixed-workplace
   - id: u32
     titleHe: בתי חולים ומרפאות
+    dir: u32-clinics-hospitals
+  checkpoint:
+    id: cp4
+    titleHe: 'Checkpoint 4: ביקור במרפאה + הבעת דעה (2–3 דקות)'
 - id: 5
   titleHe: לדבר על הכול
   cefr: B1

@@ -1,0 +1,185 @@
+id: u31.l5
+type: real_life
+titleHe: "שלחתי, הגיע אליך?"
+newItems:
+- c.ba3attlak
+- c.wasalak
+- c.wasalni
+- c.bshoofo
+reviewItems:
+- w.imeel
+- c.ib3atli
+- w.milaff
+- w.taqreer
+- c.maw3ed_eltasleem
+- w.la7add
+- c.mit2akhkhreen
+- f.mumkin_n2ajjil_X
+- f.laazem_nsallim_X
+- c.3al_waat
+- c.kullna_hon
+- c.yalla_nballish
+- w.jahez
+- c.ya3teek_el3afye
+- c.allah_y3afeek
+- c.sabah_elkheer
+- c.sabah_ennoor
+- w.akeed
+- c.boo3dak
+- c.rah_arooh
+- c.bi3tazer
+- w.maashi
+exercises:
+- kind: intro_card
+  item: c.ba3attlak
+- kind: intro_card
+  item: c.wasalak
+- kind: intro_card
+  item: c.wasalni
+- kind: tip_card
+  titleHe: "קיבלת? בערבית: הגיע אליך?"
+  bodyHe: |-
+    בעברית שואלים "קיבלת את המייל?".
+    בערבית שואלים אם הוא הגיע אליך: {ar:وصلك الإيميل؟}, ולאישה {ar:وصلكِ الإيميل؟}
+    עונים {ar:آه، وصلني} = כן, קיבלתי.
+    מי ששלח אומר {ar:بعتّلك إيميل} = שלחתי לך מייל.
+  examples:
+  - ar: وصلك الإيميل؟ آه، وصلني.
+    heTranslit: וִצְלַכּ אִלְאִימֵיל? אַהּ, וִצִלְנִי.
+- kind: intro_card
+  item: c.bshoofo
+- kind: listen_select
+  prompt:
+    ar: آه، وصلني. بشوفو هلّق.
+    heTranslit: אַהּ, וִצִלְנִי. בְּשׁוּפוֹ הַלַּא.
+  options:
+  - כן, קיבלתי. אסתכל עליו עכשיו.
+  - לא, עוד לא קיבלתי.
+  - כן, שלחתי לך. תסתכל עכשיו.
+  - קיבלתי, אבל אסתכל מחר.
+  answer: 0
+- kind: tile_build
+  promptHe: שלחתי לך את הדוח. קיבלת? (מדברים עם כרים)
+  answer:
+    ar: بعتّلك التقرير. وصلك؟
+    heTranslit: בַּעַתְּלַכּ אִתַּאְרִיר. וִצְלַכּ?
+  distractors:
+  - جاهز
+  - ولّا
+  - صفحة
+- kind: listen_type
+  audio: c.wasalni
+  answers:
+  - وصلني
+- kind: say_he_to_ar
+  promptHe: אפשר לדחות את הישיבה למחר?
+  target:
+    ar: ممكن نأجّل الاجتماع لبكرا؟
+    heTranslit: מֻמְכִּן נְאַגֵּ'ל אִלְאִגְ'תִמַאע לַבֻּכְּרַא?
+- kind: say_he_to_ar
+  promptHe: מחר אני אלך לעבודה
+  target:
+    ar: بكرا رح أروح على الشغل.
+    heTranslit: בֻּכְּרַא רַח אַרוּח עַלַא אִשֻּׁע'וֹל.
+- kind: say_he_to_ar
+  promptHe: כן, קיבלתי. אסתכל עליו עכשיו
+  target:
+    ar: آه، وصلني. بشوفو هلّق.
+    heTranslit: אַהּ, וִצִלְנִי. בְּשׁוּפוֹ הַלַּא.
+- kind: dialogue
+  lines:
+  - speaker: rana
+    text:
+      ar: صباح الخير! كلّنا هون؟ يلّا نبلّش.
+      heTranslit: צַבַּאח אִלְח'ֵיר! כֻּלְּנַא הוֹן? יַלַּא נְבַּלֵּש.
+  - speaker: user
+    text:
+      ar: صباح النور! آه، يلّا.
+      heTranslit: צַבַּאח אִנּוּר! אַהּ, יַלַּא.
+    userTask: speak
+    hintHe: ענו לרנא "בוקר אור", ואמרו שאפשר להתחיל
+  - speaker: rana
+    text:
+      ar: بعتّلك إيميل مبارح. وصلك؟ / بعتّلِك إيميل مبارح. وصلكِ؟
+      heTranslit: בַּעַתְּלַכּ אִימֵיל מְבַּארֵח. וִצְלַכּ? / בַּעַתְּלִכּ אִימֵיל מְבַּארֵח. וִצְלִכּ?
+      byGender:
+        m:
+          ar: بعتّلك إيميل مبارح. وصلك؟
+          heTranslit: בַּעַתְּלַכּ אִימֵיל מְבַּארֵח. וִצְלַכּ?
+        f:
+          ar: بعتّلِك إيميل مبارح. وصلكِ؟
+          heTranslit: בַּעַתְּלִכּ אִימֵיל מְבַּארֵח. וִצְלִכּ?
+  - speaker: user
+    text:
+      ar: آه، وصلني. شكرا.
+      heTranslit: אַהּ, וִצִלְנִי. שֻכְּרַן.
+    userTask: select
+    options:
+    - ar: آه، وصلني. شكرا.
+      heTranslit: אַהּ, וִצִלְנִי. שֻכְּרַן.
+    - ar: بعتّلك إيميل.
+      heTranslit: בַּעַתְּלַכּ אִימֵיל.
+    - ar: ممتاز! برافو عليكِ.
+      heTranslit: מֻמְתַאז! בְּרַאפוֹ עַלֵיכִּ.
+    answer: 0
+    hintHe: אמרו שכן, קיבלתם את המייל, והודו לה
+  - speaker: rana
+    text:
+      ar: تمام. التقرير جاهز؟ موعد التسليم بكرا.
+      heTranslit: תַמַאם. אִתַּאְרִיר ג'ַאהֵז? מַוְעֵד אִתַּסְלִים בֻּכְּרַא.
+  - speaker: user
+    text:
+      ar: بعتذر، إحنا متأخّرين شوي. ممكن نأجّل لحدّ يوم الخميس؟
+      heTranslit: בַּעְתַזֵר, אִחְנַא מִתְאַחְּ'רִין שְוַיּ. מֻמְכִּן נְאַגֵּ'ל לַחַדּ יוֹם אִלְח'ַמִיס?
+    userTask: tile_build
+    distractors:
+    - مبارح
+    - جاهز
+    - ممتاز
+    hintHe: התנצלו, אמרו שאתם קצת מאחרים, ושאלו אם אפשר לדחות עד יום חמישי
+  - speaker: rana
+    text:
+      ar: ماشي، لحدّ يوم الخميس. بس لازم نسلّم ع الوقت!
+      heTranslit: מַאשִי, לַחַדּ יוֹם אִלְח'ַמִיס. בַּס לַאזִם נְסַלֵּם עַ לְוַאְת!
+  - speaker: user
+    text:
+      ar: أكيد! بوعدكِ.
+      heTranslit: אַכִּיד! בּוּעְדִכּ.
+    userTask: speak
+    hintHe: אמרו לה "בטח!", והבטיחו לה שתגישו בזמן (מדברים עם אישה)
+  - speaker: rana
+    text:
+      ar: يعطيك العافية! / يعطيكِ العافية!
+      heTranslit: יַעְטִיכּ אִלְעַאפְיֶה! / יַעְטִיכִּ אִלְעַאפְיֶה!
+      byGender:
+        m:
+          ar: يعطيك العافية!
+          heTranslit: יַעְטִיכּ אִלְעַאפְיֶה!
+        f:
+          ar: يعطيكِ العافية!
+          heTranslit: יַעְטִיכִּ אִלְעַאפְיֶה!
+  - speaker: user
+    text:
+      ar: الله يعافيكِ!
+      heTranslit: אַלְלַה יְעַאפִיכִּ!
+    userTask: speak
+    hintHe: ענו לה בתשובה הקבועה (מדברים עם אישה)
+- kind: speak_respond
+  questionAudio:
+    ar: وصلك الملفّ؟ / وصلكِ الملفّ؟
+    heTranslit: וִצְלַכּ אִלְמִלַפּ? / וִצְלִכּ אִלְמִלַפּ?
+    byGender:
+      m:
+        ar: وصلك الملفّ؟
+        heTranslit: וִצְלַכּ אִלְמִלַפּ?
+      f:
+        ar: وصلكِ الملفّ؟
+        heTranslit: וִצְלִכּ אִלְמִלַפּ?
+  expected:
+  - ar: آه، وصلني. بشوفو هلّق.
+    heTranslit: אַהּ, וִצִלְנִי. בְּשׁוּפוֹ הַלַּא.
+  - ar: آه، وصلني.
+    heTranslit: אַהּ, וִצִלְנִי.
+  - ar: آه، وصلني. شكرا.
+    heTranslit: אַהּ, וִצִלְנִי. שֻכְּרַן.
+  promptHe: "שואלים אם קיבלת את הקובץ. {ענה|עני} בקול: כן, קיבלתי, ואסתכל עליו עכשיו."
