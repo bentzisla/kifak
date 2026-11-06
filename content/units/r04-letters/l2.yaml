@@ -1,0 +1,140 @@
+# Reading track (ADR 0025), unit 4: ح خ (l1), ع غ (l2), ء and its seats (l3), signs and messages (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r04.l2
+type: intro
+titleHe: ע ו-ע'
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:ع} היא ע'
+  bodyHe: 'צורה של 3 הפוך, שמשתנה הרבה, אז הסתכלו טוב על ארבע הצורות: {ar:ع} לבד, {ar:عـ} בהתחלה, {ar:ـعـ} באמצע, {ar:ـع} בסוף. הצליל: ע אמיתית מהגרון. מכווצים את הגרון כמו בתחילת "אהה" של מאמץ, ומשמיעים קול. רוב הישראלים אומרים ע כמו א, אבל בערבית ההבדל משנה מילים.'
+  examples:
+  - ar: عين
+    heTranslit: עֵין
+  - ar: شارع
+    heTranslit: שַארִע
+- kind: read_select
+  prompt:
+    ar: عين
+    heTranslit: עֵין
+  options:
+  - עֵין
+  - חֵין
+  - בֵּין
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: عين
+    heTranslit: עֵין
+  answers:
+  - עין
+- kind: read_select
+  prompt:
+    ar: شارع
+    heTranslit: שַארִע
+  options:
+  - שַארִע
+  - שַארִי
+  - שַאעִר
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: سعر
+    heTranslit: סִעְר
+  answers:
+  - סער
+- kind: read_select
+  prompt:
+    ar: ساعة
+    heTranslit: סַאעַה
+  options:
+  - סַאעַה
+  - סַאחַה
+  - סַאבַּה
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: عنب
+    heTranslit: עִנַבּ
+  answers:
+  - ענב
+- kind: read_select
+  prompt:
+    ar: يعني
+    heTranslit: יַעְנִי
+  options:
+  - יַעְנִי
+  - יַחְנִי
+  - יַנִּי
+  answer: 0
+- kind: tip_card
+  titleHe: '{ar:غ} היא ע'''
+  bodyHe: 'אותה צורה עם נקודה מעל: {ar:غ}, {ar:غـ}, {ar:ـغـ}, {ar:ـغ}. הצליל: ר גרונית, כמו ר של רוב הישראלים, ב"רגע". בתחילת דרך זה מבלבל: ע'' נשמעת כמו ר עברית, ו-{ar:ر} היא ר מתגלגלת. בתעתיק כותבים ע''.'
+  examples:
+  - ar: غالي
+    heTranslit: ע'ַאלִי
+  - ar: لغة
+    heTranslit: לֻע'ַה
+- kind: read_select
+  prompt:
+    ar: غالي
+    heTranslit: ע'ַאלִי
+  options:
+  - ע'ַאלִי
+  - עַאלִי
+  - ח'ַאלִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: غالي
+    heTranslit: ע'ַאלִי
+  answers:
+  - ע'אלי
+- kind: read_select
+  prompt:
+    ar: غدا
+    heTranslit: ע'ַדַא
+  options:
+  - ע'ַדַא
+  - עַדַא
+  - רַדַא
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: غرب
+    heTranslit: ע'ַרְבּ
+  answers:
+  - ע'רב
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: عين
+      heTranslit: עֵין
+    he: עֵין
+  - ar:
+      ar: غالي
+      heTranslit: ע'ַאלִי
+    he: ע'ַאלִי
+  - ar:
+      ar: شارع
+      heTranslit: שַארִע
+    he: שַארִע
+  - ar:
+      ar: غدا
+      heTranslit: ע'ַדַא
+    he: ע'ַדַא
+- kind: type_translit
+  prompt:
+    ar: ممنوع
+    heTranslit: מַמְנוּע
+  answers:
+  - ממנוע
+- kind: type_translit
+  prompt:
+    ar: عيد
+    heTranslit: עִיד
+  answers:
+  - עיד
