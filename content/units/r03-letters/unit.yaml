@@ -1,0 +1,25 @@
+# Reading track (ADR 0025), unit 3: س ش ف ك ه ة ج, and و as וֹ. TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r03
+section: 0
+titleHe: השוק
+goalHe: 'לקרוא מה כתוב בשוק ובתפריט: {ar:فلافل}, {ar:سمك}, {ar:جبنة}, {ar:شاي}.'
+canDoHe:
+- לזהות את {ar:س} {ar:ش} {ar:ف} {ar:ك} {ar:ه} {ar:ة} {ar:ج} בכל הצורות שלהן
+- לקרוא {ar:ة} בסוף מילה
+- לקרוא מילים מהשוק ומהתפריט
+frames: []
+newItems: []
+readingDrill: true
+newLetters:
+- س
+- ش
+- ف
+- ك
+- ه
+- ة
+- ج
+lessons:
+- l1
+- l2
+- l3
+- l4

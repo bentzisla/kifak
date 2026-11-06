@@ -400,10 +400,10 @@ describe("POST /v1/problem-reports with a screenshot (ADR 0011 §4a)", () => {
     expect(await shots(a.user.id)).toEqual([]);
   });
 
-  it("stores the report without its screenshot past 10 screenshots in 24 hours, and says screenshotDropped", async () => {
+  it("stores the report without its screenshot past 25 screenshots in 24 hours, and says screenshotDropped", async () => {
     const c = client();
     const a = await c.signIn();
-    expect(PROBLEM_REPORT_SCREENSHOTS_PER_DAY).toBe(10);
+    expect(PROBLEM_REPORT_SCREENSHOTS_PER_DAY).toBe(25);
     const recent = await seed(a.user.id, PROBLEM_REPORT_SCREENSHOTS_PER_DAY, iso(T0 - DAY_MS + 60_000));
     await seedShots(a.user.id, recent, iso(T0 - DAY_MS + 60_000));
     const body = report({ screenshot: jpeg(1000) });
@@ -423,7 +423,7 @@ describe("POST /v1/problem-reports with a screenshot (ADR 0011 §4a)", () => {
   it("stores the report without its screenshot once the user has 100 stored", async () => {
     const c = client();
     const a = await c.signIn();
-    expect(PROBLEM_REPORT_SCREENSHOTS_STORED).toBe(100);
+    expect(PROBLEM_REPORT_SCREENSHOTS_STORED).toBe(300);
     const old = await seed(a.user.id, PROBLEM_REPORT_SCREENSHOTS_STORED, iso(T0 - 10 * DAY_MS));
     await seedShots(a.user.id, old, iso(T0 - 10 * DAY_MS));
     const res = await c.send("POST", "/v1/problem-reports", report({ screenshot: jpeg(1000) }), a.bearer);
