@@ -112,27 +112,27 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "بقدر",
-  "sent": "بقدر"
+  "sent": "بَأْدَرْ"
  },
  {
   "key": "6ad0ef718fe8fb81",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "بقدر",
-  "sent": "بأدر"
+  "sent": "بَأْدَرْ"
  },
  {
   "key": "9c6b771be41e35b7",
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t2",
   "ar": "ما بقدر",
-  "sent": "ما بأدر"
+  "sent": "ما بَءْدَر"
  },
  {
   "key": "1cef85330e53cc87",
@@ -166,9 +166,9 @@
   "gender": "f",
   "voice": "Salma",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "بتقدر",
-  "sent": "بتأدر"
+  "sent": "بْتِأْدَرْ"
  },
  {
   "key": "85de6175385f2ecd",
@@ -184,9 +184,9 @@
   "gender": "m",
   "voice": "Hadi N",
   "model": "eleven_v4",
-  "take": "t0",
+  "take": "t1",
   "ar": "بتقدر تيجي؟",
-  "sent": "بتأدر تيجي؟"
+  "sent": "بْتِأْدَرْ تيجي؟"
  },
  {
   "key": "3bd3601b15b7894b",
