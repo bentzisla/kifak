@@ -1,0 +1,142 @@
+# Reading track (ADR 0025), unit 3: س ش (l1), ف ك and و as וֹ (l2), ه ة ج (l3), reading from life (l4).
+# A reading lesson drills reading only (ADR 0025 §10): no speaking, no listening-only choice, no warm-up; a letter is asked
+# only after its card, and a distractor uses only sounds taught by then. Words are course vocabulary with the lexicon's
+# heTranslit, so they reuse its clips. No shadda and no ال yet (r06). TODO(native): nothing here is native-reviewed (ADR 0024).
+id: r03.l1
+type: intro
+titleHe: ס ו-ש
+newItems: []
+reviewItems: []
+exercises:
+- kind: tip_card
+  titleHe: '{ar:س} היא ס'
+  bodyHe: 'שלוש שיניים קטנות על השורה. לבד ובסוף מילה יש לה גם קערה: {ar:س}. בתחילת מילה ובאמצע נשארות רק השיניים: {ar:سـ}. אין לה נקודות. הצליל: ס.'
+  examples:
+  - ar: بس
+    heTranslit: בַּס
+  - ar: ناس
+    heTranslit: נַאס
+- kind: read_select
+  prompt:
+    ar: بس
+    heTranslit: בַּס
+  options:
+  - בַּס
+  - בַּאבּ
+  - בִּנְת
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: بس
+    heTranslit: בַּס
+  answers:
+  - בס
+- kind: read_select
+  prompt:
+    ar: ناس
+    heTranslit: נַאס
+  options:
+  - נַאס
+  - רַאס
+  - בַּס
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: راس
+    heTranslit: רַאס
+  answers:
+  - ראס
+- kind: tip_card
+  titleHe: '{ar:ش} היא ש'
+  bodyHe: 'בדיוק כמו {ar:س}, עם שלוש נקודות מעל: {ar:ش} לבד ובסוף, {ar:شـ} בהתחלה ובאמצע. הצליל: ש (sh). שלוש הנקודות הן כל ההבדל בין ס ל-ש, כמו הנקודה של שׁ בעברית.'
+  examples:
+  - ar: شي
+    heTranslit: שִי
+  - ar: ليش
+    heTranslit: לֵיש
+- kind: read_select
+  prompt:
+    ar: شي
+    heTranslit: שִי
+  options:
+  - שִי
+  - סִי
+  - לִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: شي
+    heTranslit: שִי
+  answers:
+  - שי
+- kind: read_select
+  prompt:
+    ar: ليش
+    heTranslit: לֵיש
+  options:
+  - לֵיש
+  - לֵיס
+  - בֵּית
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: ليش
+    heTranslit: לֵיש
+  answers:
+  - ליש
+- kind: read_select
+  prompt:
+    ar: شمال
+    heTranslit: שְמַאל
+  options:
+  - שְמַאל
+  - סְמַאל
+  - שִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: شمال
+    heTranslit: שְמַאל
+  answers:
+  - שמאל
+- kind: read_select
+  prompt:
+    ar: مشمش
+    heTranslit: מִשְמִש
+  options:
+  - מִשְמִש
+  - מִסְמִס
+  - שִי
+  answer: 0
+- kind: type_translit
+  prompt:
+    ar: سنتين
+    heTranslit: סִנְתֵין
+  answers:
+  - סנתין
+- kind: match_pairs
+  pairs:
+  - ar:
+      ar: بس
+      heTranslit: בַּס
+    he: בַּס
+  - ar:
+      ar: شي
+      heTranslit: שִי
+    he: שִי
+  - ar:
+      ar: ليش
+      heTranslit: לֵיש
+    he: לֵיש
+  - ar:
+      ar: ناس
+      heTranslit: נַאס
+    he: נַאס
+- kind: translate_select
+  promptHe: שַאי
+  options:
+  - ar: شاي
+    heTranslit: שַאי
+  - ar: شي
+    heTranslit: שִי
+  answer: 0
